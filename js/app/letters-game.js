@@ -32,8 +32,8 @@ function letgameSetup() {
     QuizUI.chips('letgame', LettersCore.LEVELS.map(l => ({ id: l, label: t('letgame.level_' + l) })), letgameLevel, l => { letgameLevel = l; letgameSavePrefs(); letgameSetup(); }, 'modes');
     // Les deux rangées de boutons ont des identifiants à part : « mode » et « niveau ».
     document.querySelectorAll('#letgame-modes .tool-history-chip').forEach(b => { b.id = b.id.replace('-section-', '-level-'); });
-    // Les syllabes et l'écriture Rachi ont leur propre matière : pas de niveau de lettres à choisir.
-    document.getElementById('letgame-modes').classList.toggle('hidden', letgameMode === 'syllabes' || letgameMode === 'rachi');
+    // Les syllabes, l'écriture Rachi et les mots ont leur propre matière : pas de niveau de lettres à choisir.
+    document.getElementById('letgame-modes').classList.toggle('hidden', ['syllabes', 'rachi', 'mots'].indexOf(letgameMode) >= 0);
 }
 
 function letgameStart() {
@@ -47,11 +47,31 @@ function letgameRender() {
     const g = letgame;
     const q = LettersCore.question(g);
     QuizUI.status('letgame', g);
-    document.getElementById('letgame-question').textContent = t('letgame.ask_' + q.type + (q.syl ? '_syl' : '') + (q.rashi ? '_rashi' : ''));
+    const rite = riteGet();
+    document.getElementById('letgame-question').textContent = q.type === 'hunt' ? t('letgame.ask_hunt', { name: q.name, n: q.targets.length }) : t('letgame.ask_' + q.type + (q.syl ? '_syl' : '') + (q.rashi ? '_rashi' : ''));
     const board = document.getElementById('letgame-board');
     board.className = 'let-board';
     document.getElementById('letgame-feedback').classList.add('hidden');
-    if (q.type === 'odd') {
+    if (q.type === 'type') {
+        // Un mot à écrire : sa lecture et sa traduction (ou le mot en Rachi) au-dessus du clavier.
+        const prompt = q.rashi ? LettersUI.he('p', 'let-word is-rashi', q.he) : LettersUI.el('p', 'let-prompt', t('letgame.type_prompt', { tr: q.tr, fr: q.fr, n: q.he.length }));
+        LettersUI.typeBoard(board, { prompt: prompt, length: q.he.length, keys: q.keys, onDone: (typed, slots) => {
+            const right = LettersCore.checkTyped(q, typed);
+            slots.classList.add(right ? 'is-right' : 'is-wrong');
+            letgameAnswer(right ? 0 : 1, { typed: typed });
+        } });
+    } else if (q.type === 'build') {
+        const prompt = LettersUI.el('p', 'let-prompt', t('letgame.build_prompt', { tr: q.tr, fr: q.fr }));
+        LettersUI.buildBoard(board, { prompt: prompt, parts: q.parts, onDone: (placed, line) => {
+            const right = LettersCore.checkBuilt(q, placed);
+            line.classList.add(right ? 'is-right' : 'is-wrong');
+            letgameAnswer(right ? 0 : 1);
+        } });
+    } else if (q.type === 'flash') {
+        LettersUI.flashBoard(board, { he: q.he, tr: q.tr, fr: q.fr, how: q.how, onDone: known => letgameAnswer(known ? 0 : 1) });
+    } else if (q.type === 'hunt') {
+        LettersUI.huntBoard(board, { cells: q.cells, targets: q.targets, onDone: errors => letgameAnswer(errors) });
+    } else if (q.type === 'odd') {
         LettersUI.oddBoard(board, { cells: q.cells, index: q.answer, rashi: !!q.rashi, onPick: i => letgameAnswer(i), quiet: true });
     } else {
         LettersUI.pairsBoard(board, { items: q.items, onDone: errors => letgameAnswer(errors) });
@@ -59,8 +79,18 @@ function letgameRender() {
 }
 
 // La fiche après la manche : l'intrus et ce qui le distingue ; ou les paires et le nombre d'erreurs.
-function letgameInfo(q, errors) {
+// Les mots hébreux sont isolés du texte français (FSI/PDI) : la ponctuation autour ne s'inverse pas.
+const letgameHe = text => '\u2068' + text + '\u2069';
+
+function letgameInfo(q, errors, extra) {
     const rite = riteGet();
+    if (q.type === 'type') {
+        const right = errors === 0;
+        return { line: t(right ? 'letgame.line_type_right' : 'letgame.line_type_wrong', { he: letgameHe(q.he), tr: q.tr, typed: extra && extra.typed ? letgameHe(extra.typed) : '' }), note: q.fr };
+    }
+    if (q.type === 'build') return { line: t('letgame.line_build', { he: letgameHe(q.he), tr: q.tr }), note: q.fr };
+    if (q.type === 'flash') return { line: t('letgame.line_flash', { he: letgameHe(q.he), tr: q.tr, fr: q.fr }), note: q.how || '' };
+    if (q.type === 'hunt') return { line: t(errors === 0 ? 'letgame.line_hunt_clean' : 'letgame.line_hunt_errors', { n: q.targets.length, e: errors }), note: '' };
     if (q.type === 'odd' && q.rashi) {
         const group = LettersCore.RASHI_GROUPS.filter(x => x.id === q.group)[0];
         const base = LettersCore.nameOf(LettersCore.squareOf(q.base), rite);
@@ -86,11 +116,11 @@ function letgameInfo(q, errors) {
     return { line: t(errors === 0 ? 'letgame.line_pairs_clean' : 'letgame.line_pairs_errors', { n: errors }), note: names };
 }
 
-function letgameAnswer(choice) {
+function letgameAnswer(choice, extra) {
     const g = letgame;
     const q = LettersCore.question(g);
     if (!LettersCore.answer(g, choice).length) return;
-    QuizUI.resolve('letgame', g, q, choice, letgameInfo(q, choice));
+    QuizUI.resolve('letgame', g, q, choice, letgameInfo(q, choice, extra));
 }
 
 function letgameContinue() {

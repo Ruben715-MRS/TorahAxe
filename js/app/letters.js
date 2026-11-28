@@ -123,7 +123,151 @@ const LettersUI = (function () {
         });
     }
 
-    return { el: el, he: he, clear: clear, oddBoard: oddBoard, pairsBoard: pairsBoard };
+
+    // Écrire un mot : un clavier hébreu à l'écran (chaque lettre et chaque finale), les lettres posées de droite à gauche, « Effacer » et « Valider ».
+    // `opts` : { prompt (un nœud, au-dessus), length (le nombre de lettres du mot : des cases vides), keys, onDone(typed) }.
+    function typeBoard(host, opts) {
+        clear(host);
+        host.classList.remove('let-grid', 'let-pairs');
+        if (opts.prompt) host.appendChild(opts.prompt);
+        const slots = he('div', 'let-slots');
+        host.appendChild(slots);
+        const keysBox = he('div', 'let-keys');
+        host.appendChild(keysBox);
+        const actions = el('div', 'let-type-actions');
+        host.appendChild(actions);
+        let typed = '';
+        let over = false;
+        const draw = () => {
+            clear(slots);
+            const n = Math.max(opts.length, typed.length);
+            for (let i = 0; i < n; i++) slots.appendChild(he('span', 'let-slot-cell' + (i < typed.length ? ' is-filled' : ''), i < typed.length ? typed.charAt(i) : ''));
+            ok.disabled = over || !typed.length;
+            back.disabled = over || !typed.length;
+        };
+        const back = el('button', 'btn lexgame-dict-btn', t('letgame.key_back'));
+        back.type = 'button';
+        back.onclick = () => { if (over) return; typed = typed.slice(0, -1); draw(); };
+        const ok = el('button', 'btn', t('letgame.key_ok'));
+        ok.type = 'button';
+        ok.onclick = () => {
+            if (over || !typed.length) return;
+            over = true;
+            keysBox.querySelectorAll('button').forEach(b => { b.disabled = true; });
+            draw();
+            opts.onDone(typed, slots);
+        };
+        actions.append(back, ok);
+        opts.keys.forEach(ch => {
+            const b = he('button', 'let-key', ch);
+            b.type = 'button';
+            b.onclick = () => { if (over || typed.length >= opts.length + 2) return; typed += ch; draw(); };
+            keysBox.appendChild(b);
+        });
+        draw();
+    }
+
+    // Assembler un mot : les syllabes mélangées dans la réserve ; on les touche dans l'ordre pour les poser, on touche une syllabe posée pour la remettre dans la réserve.
+    // `opts` : { prompt, parts: [{ he, at }], onDone(placed (les `at` dans l'ordre posé), line) }.
+    function buildBoard(host, opts) {
+        clear(host);
+        host.classList.remove('let-grid', 'let-pairs');
+        if (opts.prompt) host.appendChild(opts.prompt);
+        const built = he('div', 'let-built');
+        const bank = he('div', 'let-bank');
+        host.append(built, bank);
+        const actions = el('div', 'let-type-actions');
+        host.appendChild(actions);
+        let placed = [];   // indices dans opts.parts
+        let over = false;
+        const draw = () => {
+            clear(built);
+            clear(bank);
+            placed.forEach(i => {
+                const b = he('button', 'let-chip is-placed', opts.parts[i].he);
+                b.type = 'button';
+                b.onclick = () => { if (over) return; placed = placed.filter(x => x !== i); draw(); };
+                built.appendChild(b);
+            });
+            opts.parts.forEach((part, i) => {
+                if (placed.indexOf(i) >= 0) return;
+                const b = he('button', 'let-chip', part.he);
+                b.type = 'button';
+                b.onclick = () => { if (over) return; placed.push(i); draw(); };
+                bank.appendChild(b);
+            });
+            if (!placed.length) built.appendChild(el('span', 'let-built-hint', t('letgame.build_hint')));
+            ok.disabled = over || placed.length !== opts.parts.length;
+        };
+        const ok = el('button', 'btn', t('letgame.key_ok'));
+        ok.type = 'button';
+        ok.onclick = () => {
+            if (over || placed.length !== opts.parts.length) return;
+            over = true;
+            draw();
+            built.querySelectorAll('.let-chip').forEach(b => { b.disabled = true; });
+            opts.onDone(placed.map(i => opts.parts[i].at), built);
+        };
+        actions.appendChild(ok);
+        draw();
+    }
+
+    // Lecture éclair : le mot à lire ; « Voir la lecture » ; puis on dit soi-même si on l'avait bien lu. `opts` : { he, tr, fr, how, onDone(known) }.
+    function flashBoard(host, opts) {
+        clear(host);
+        host.classList.remove('let-grid', 'let-pairs');
+        host.appendChild(he('p', 'let-flash-word', opts.he));
+        const reveal = el('div', 'let-reveal hidden');
+        reveal.appendChild(el('p', 'let-tr', opts.tr));
+        reveal.appendChild(el('p', 'let-fr', opts.fr));
+        if (opts.how) reveal.appendChild(el('p', 'tool-small', opts.how));
+        const show = el('button', 'btn', t('letgame.flash_show'));
+        show.type = 'button';
+        const verdict = el('div', 'lexgame-actions hidden');
+        [['flash_known', true], ['flash_unknown', false]].forEach(x => {
+            const b = el('button', x[1] ? 'btn' : 'btn lexgame-dict-btn', t('letgame.' + x[0]));
+            b.type = 'button';
+            b.onclick = () => { verdict.querySelectorAll('button').forEach(y => { y.disabled = true; }); opts.onDone(x[1]); };
+            verdict.appendChild(b);
+        });
+        show.onclick = () => { reveal.classList.remove('hidden'); show.classList.add('hidden'); verdict.classList.remove('hidden'); };
+        host.append(show, reveal, verdict);
+    }
+
+    // Chasse à la lettre : toucher toutes les cases d'une lettre parmi des lettres voisines. `opts` : { cells, targets: [indices], onProgress(errors, left), onDone(errors) }.
+    function huntBoard(host, opts) {
+        clear(host);
+        host.classList.remove('let-pairs');
+        host.classList.add('let-grid');
+        host.classList.toggle('is-six', false);
+        let errors = 0;
+        let left = opts.targets.length;
+        opts.cells.forEach((ch, i) => {
+            const b = he('button', 'let-cell', ch);
+            b.type = 'button';
+            b.setAttribute('aria-label', t('letters.cell_aria', { n: i + 1 }));
+            b.onclick = () => {
+                if (b.classList.contains('correct')) return;
+                if (opts.targets.indexOf(i) >= 0) {
+                    b.classList.add('correct');
+                    b.disabled = true;
+                    left -= 1;
+                    if (typeof arcadeSound === 'function') arcadeSound('good');
+                    if (opts.onProgress) opts.onProgress(errors, left);
+                    if (!left) { host.querySelectorAll('button').forEach(x => { x.disabled = true; }); opts.onDone(errors); }
+                } else {
+                    errors += 1;
+                    b.classList.add('wrong');
+                    setTimeout(() => b.classList.remove('wrong'), 450);
+                    if (typeof arcadeSound === 'function') arcadeSound('bad');
+                    if (opts.onProgress) opts.onProgress(errors, left);
+                }
+            };
+            host.appendChild(b);
+        });
+    }
+
+    return { el: el, he: he, clear: clear, oddBoard: oddBoard, pairsBoard: pairsBoard, typeBoard: typeBoard, buildBoard: buildBoard, flashBoard: flashBoard, huntBoard: huntBoard };
 })();
 
 // --- La mémoire des leçons ----------------------------------------------------------------------------------------------------------------------

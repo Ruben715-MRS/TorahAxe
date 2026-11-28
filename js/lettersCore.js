@@ -164,7 +164,7 @@
         { he: 'שַׁבָּת', tr: 'Chabbat', trAsh: 'Chabbos', fr: 'le Chabbat', lesson: 9, how: 'Le point dans le Bet le double : « bb ». Le Tav final, sans point, se lit « t » (séfarade) ou « s » (ashkénaze).' },
         { he: 'בְּרֵאשִׁית', tr: 'béréchit', trAsh: 'béréchis', fr: 'au commencement', lesson: 9 },
         { he: 'יִשְׂרָאֵל', tr: 'Yisraël', trAsh: 'Yisroël', fr: 'Israël', lesson: 9, how: 'Le Chéva, à la fin de la syllabe « yis », ne se lit pas.' },
-        { he: 'אַבְרָהָם', tr: 'Avraham', trAsh: 'Avroham', fr: 'Abraham', lesson: 9 },
+        { he: 'אַבְרָהָם', tr: 'Avraham', trAsh: 'Avrohom', fr: 'Abraham', lesson: 9 },
         { he: 'מֹשֶׁה', tr: 'Moché', fr: 'Moïse', lesson: 9 },
         { he: 'תּוֹרָה', tr: 'tora', trAsh: 'toro', fr: 'Torah', lesson: 9 },
         { he: 'דָּוִד', tr: 'David', trAsh: 'Dovid', fr: 'David', lesson: 9 }
@@ -549,18 +549,23 @@
     }
 
     // --- Les jeux --------------------------------------------------------------------------------------------------------------------------------
-    // Deux niveaux de lettres : les 18 premières (leçons 1 à 3) ou toutes (22 lettres et les 5 finales). Le mode « syllabes » joue sur les voyelles et n'a pas de niveau.
+    // Deux niveaux de lettres : les 18 premières (leçons 1 à 3) ou toutes (22 lettres et les 5 finales). Les modes « syllabes », « rachi » et « mots » ont leur propre matière et n'ont pas de niveau.
+    // Sept formats de manche : l'intrus (odd), les paires (pairs), la chasse à la lettre (hunt), écrire un mot au clavier (type, rtype : d'après un mot Rachi), assembler un mot syllabe par
+    // syllabe (build) et la lecture éclair (flash).
     var LEVELS = ['debut', 'toutes'];
-    var MODES = ['all', 'paires', 'intrus', 'syllabes', 'rachi'];
+    var MODES = ['all', 'paires', 'intrus', 'syllabes', 'rachi', 'mots'];
     var PAIRS_SIZE = 4;            // paires associées par manche
     var PAIRS_MAX_ERRORS = 2;      // au plus deux erreurs pour que la manche compte
     var ODD_SIZE = 12;             // cases d'une grille d'intrus
+    var HUNT_TARGETS = 4;          // occurrences à trouver dans une chasse à la lettre
+    var HUNT_MAX_ERRORS = 1;       // au plus une erreur pour que la manche compte
     var PLANS = {
-        all: ['odd', 'pairs', 'odd', 'odd', 'pairs', 'odd', 'pairs', 'odd'],
+        all: ['odd', 'pairs', 'hunt', 'odd', 'pairs', 'hunt', 'odd', 'pairs'],
         paires: ['pairs', 'pairs', 'pairs', 'pairs', 'pairs'],
         intrus: ['odd', 'odd', 'odd', 'odd', 'odd', 'odd', 'odd', 'odd', 'odd', 'odd'],
         syllabes: ['odd', 'pairs', 'odd', 'odd', 'pairs', 'odd', 'pairs', 'odd'],
-        rachi: ['odd', 'pairs', 'odd', 'odd', 'pairs', 'odd', 'pairs', 'odd']
+        rachi: ['odd', 'pairs', 'odd', 'odd', 'pairs', 'odd', 'pairs', 'odd'],
+        mots: ['type', 'build', 'flash', 'type', 'build', 'rtype', 'flash', 'rtype']
     };
 
     function poolOf(level) { return level === 'toutes' ? LETTERS.slice() : lettersUpTo(3); }
@@ -619,15 +624,119 @@
         return { type: 'pairs', rashi: true, id: 'rp' + chars.join(''), items: rashiItems(chars), options: [0, 1], answer: 0 };
     }
 
+
+    // --- Les mots : écrire, assembler, lire --------------------------------------------------------------------------------------------------------
+    // Le clavier hébreu à l'écran : les 22 lettres et les 5 finales, dans l'ordre de l'alphabet (chaque finale à côté de sa lettre).
+    var KEYBOARD = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט', 'י', 'כ', 'ך', 'ל', 'מ', 'ם', 'נ', 'ן', 'ס', 'ע', 'פ', 'ף', 'צ', 'ץ', 'ק', 'ר', 'ש', 'ת'];
+
+    // Des mots coupés en syllabes (avec leur voyelle) : à remettre dans l'ordre. Chaque syllabe a sa lecture ; mis bout à bout, les morceaux redonnent le mot et sa lecture (WORDS, leçons 6 à 9).
+    var SYLLABLE_WORDS = [
+        { parts: [{ he: 'סֵ', tr: 'sé' }, { he: 'פֶר', tr: 'fèr' }] },
+        { parts: [{ he: 'אֶ', tr: 'é' }, { he: 'רֶץ', tr: 'rèts' }] },
+        { parts: [{ he: 'עוֹ', tr: 'o' }, { he: 'לָם', tr: 'lam', trAsh: 'lom' }] },
+        { parts: [{ he: 'שָׁ', tr: 'cha', trAsh: 'cho' }, { he: 'נָה', tr: 'na', trAsh: 'no' }] },
+        { parts: [{ he: 'שָׂ', tr: 'Sa', trAsh: 'So' }, { he: 'רָה', tr: 'ra', trAsh: 'ro' }] },
+        { parts: [{ he: 'שְׁ', tr: 'ché' }, { he: 'מַע', tr: 'ma' }] },
+        { parts: [{ he: 'זְ', tr: 'zé' }, { he: 'מַן', tr: 'man' }] },
+        { parts: [{ he: 'בְּ', tr: 'bé' }, { he: 'רָ', tr: 'ra', trAsh: 'ro' }, { he: 'כָה', tr: 'kha', trAsh: 'kho' }] },
+        { parts: [{ he: 'שָׁ', tr: 'cha', trAsh: 'cho' }, { he: 'לוֹם', tr: 'lom' }] },
+        { parts: [{ he: 'שַׁ', tr: 'Cha' }, { he: 'בָּת', tr: 'bbat', trAsh: 'bbos' }] },
+        { parts: [{ he: 'בְּ', tr: 'bé' }, { he: 'רֵא', tr: 'ré' }, { he: 'שִׁית', tr: 'chit', trAsh: 'chis' }] },
+        { parts: [{ he: 'יִשְׂ', tr: 'Yis' }, { he: 'רָ', tr: 'ra', trAsh: 'ro' }, { he: 'אֵל', tr: 'ël' }] },
+        { parts: [{ he: 'אַבְ', tr: 'Av' }, { he: 'רָ', tr: 'ra', trAsh: 'ro' }, { he: 'הָם', tr: 'ham', trAsh: 'hom' }] },
+        { parts: [{ he: 'מֹ', tr: 'Mo' }, { he: 'שֶׁה', tr: 'ché' }] },
+        { parts: [{ he: 'תּוֹ', tr: 'to' }, { he: 'רָה', tr: 'ra', trAsh: 'ro' }] },
+        { parts: [{ he: 'דָּ', tr: 'Da', trAsh: 'Do' }, { he: 'וִד', tr: 'vid' }] }
+    ];
+    SYLLABLE_WORDS.forEach(function (w) { w.he = w.parts.map(function (p) { return p.he; }).join(''); });
+
+    // La lecture d'un mot d'après ses syllabes, selon le rite.
+    function partTr(part, rite) { return riteOf(rite) === 'ashkenaze' && part.trAsh ? part.trAsh : part.tr; }
+    function syllableWordTr(w, rite) { return w.parts.map(function (p) { return partTr(p, rite); }).join(''); }
+    // Le mot du cours (WORDS) qui a ces mêmes lettres : sa traduction.
+    function wordOfHe(he) {
+        var key = he.normalize('NFC');
+        return WORDS.filter(function (w) { return w.he.normalize('NFC') === key; })[0] || null;
+    }
+
+    // Une chasse à la lettre : une lettre à trouver quatre fois parmi des lettres qui lui ressemblent. `used` : les lettres déjà posées.
+    function qHunt(pool, used, rite, rng) {
+        var chars = pool.map(function (l) { return l.ch; });
+        var groups = groupsWithin(chars);
+        if (!groups.length) return null;
+        var couples = [];
+        groups.forEach(function (g) { g.letters.forEach(function (a) { couples.push({ target: a, mates: g.letters.filter(function (b) { return b !== a; }), group: g }); }); });
+        var fresh = couples.filter(function (c) { return !used[c.target]; });
+        var c = Quiz.shuffle(fresh.length ? fresh : couples, rng)[0];
+        used[c.target] = true;
+        var index = Quiz.shuffle(Array.apply(null, Array(ODD_SIZE)).map(function (x, i) { return i; }), rng).slice(0, HUNT_TARGETS).sort(function (a, b) { return a - b; });
+        var cells = [];
+        for (var i = 0; i < ODD_SIZE; i++) cells.push(index.indexOf(i) >= 0 ? c.target : Quiz.shuffle(c.mates, rng)[0]);
+        return { type: 'hunt', id: 'h' + c.target + index.join(''), target: c.target, name: nameOf(BY_CH[c.target], rite), group: c.group.id, cells: cells, targets: index, options: [0, 1], answer: 0 };
+    }
+
+    // Écrire un mot en lettres hébraïques, d'après sa lecture et sa traduction (leçons 1 à 5 : des mots sans voyelles).
+    function qType(used, rite, rng) {
+        var pool = WORDS.filter(function (w) { return w.lesson <= 5 && w.he.indexOf(' ') < 0 && w.he.length >= 2 && w.he.length <= 5 && !used[w.he]; });
+        var w = Quiz.shuffle(pool, rng)[0];
+        if (!w) return null;
+        used[w.he] = true;
+        return { type: 'type', id: 't' + w.he, he: w.he, tr: wordTr(w, rite), fr: w.fr, keys: KEYBOARD, options: [0, 1], answer: 0 };
+    }
+
+    // Recopier en lettres carrées un mot écrit en Rachi (un seul mot : ceux des leçons 10 à 13, et « Israël »).
+    function qRashiType(used, rite, rng) {
+        var pool = RASHI_WORDS.filter(function (w) { return w.he.indexOf(' ') < 0 && w.he.length >= 2 && w.he.length <= 5 && !used[w.he]; });
+        var w = Quiz.shuffle(pool, rng)[0];
+        if (!w) return null;
+        used[w.he] = true;
+        return { type: 'type', rashi: true, id: 'rt' + w.he, he: w.he, tr: wordTr(w, rite), fr: w.fr, keys: KEYBOARD, options: [0, 1], answer: 0 };
+    }
+
+    // Remettre dans l'ordre les syllabes d'un mot, d'après sa lecture. `parts` est déjà mélangé (jamais dans l'ordre) ; `order` : la place de chaque morceau dans le mot.
+    function qBuild(used, rite, rng) {
+        var pool = SYLLABLE_WORDS.filter(function (w) { return !used[w.he]; });
+        var w = Quiz.shuffle(pool, rng)[0];
+        if (!w) return null;
+        used[w.he] = true;
+        var order = w.parts.map(function (p, i) { return i; });
+        var shuffled = order;
+        for (var tries = 0; tries < 20; tries++) {
+            shuffled = Quiz.shuffle(order, rng);
+            if (shuffled.some(function (x, i) { return x !== i; })) break;
+        }
+        var known = wordOfHe(w.he);
+        return { type: 'build', id: 'b' + w.he, he: w.he, tr: syllableWordTr(w, rite), fr: known ? known.fr : '', parts: shuffled.map(function (i) { return { he: w.parts[i].he, tr: partTr(w.parts[i], rite), at: i }; }), options: [0, 1], answer: 0 };
+    }
+
+    // Lecture éclair : un mot à lire, puis sa lecture à vérifier ; on dit soi-même si on l'avait lue juste.
+    function qFlash(used, rite, rng) {
+        var pool = WORDS.filter(function (w) { return w.he.indexOf(' ') < 0 && w.he.length >= 2 && !used[w.he]; });
+        var w = Quiz.shuffle(pool, rng)[0];
+        if (!w) return null;
+        used[w.he] = true;
+        return { type: 'flash', id: 'f' + w.he, he: w.he, tr: wordTr(w, rite), fr: w.fr, how: w.how || '', options: [0, 1], answer: 0 };
+    }
+
+    // Ce que l'on a écrit est-il le mot ? (les lettres, dans l'ordre ; rien de plus)
+    function checkTyped(q, typed) { return String(typed) === q.he; }
+    // Les syllabes posées (la liste des `at` dans l'ordre où on les a placées) forment-elles le mot ?
+    function checkBuilt(q, placed) {
+        return placed.length === q.parts.length && placed.every(function (at, i) { return at === i; });
+    }
+
     function pick(mode, level, rng, rite) {
         var pool = poolOf(level);
         var usedOdd = {};
         var usedPairs = {};
+        var usedWords = { type: {}, rtype: {}, build: {}, flash: {}, hunt: {} };
         var out = [];
         Quiz.shuffle(PLANS[mode] || PLANS.all, rng).forEach(function (type) {
             var q;
             if (mode === 'syllabes') q = type === 'odd' ? qSylOdd(VOWEL_GROUPS, usedOdd, rite, rng) : qSylPairs(rite, rng);
             else if (mode === 'rachi') q = type === 'odd' ? qRashiOdd(usedOdd, rng) : qRashiPairs(usedPairs, rng);
+            else if (type === 'hunt') q = qHunt(pool, usedWords.hunt, rite, rng);
+            else if (mode === 'mots') q = type === 'type' ? qType(usedWords.type, rite, rng) : type === 'rtype' ? qRashiType(usedWords.rtype, rite, rng) : type === 'build' ? qBuild(usedWords.build, rite, rng) : qFlash(usedWords.flash, rite, rng);
             else q = type === 'odd' ? qOdd(pool, usedOdd, rng) : qPairs(pool, usedPairs, rite, rng);
             if (q) out.push(q);
         });
@@ -647,7 +756,8 @@
     function answer(state, choice) {
         var q = Quiz.question(state);
         if (!q) return [];
-        var c = q.type === 'pairs' ? (choice <= PAIRS_MAX_ERRORS ? 0 : 1) : choice;
+        // Paires et chasse : `choice` est le nombre d'erreurs ; écrire, assembler, lire : 0 (réussi) ou 1 (raté) ; intrus : la case touchée.
+        var c = q.type === 'pairs' ? (choice <= PAIRS_MAX_ERRORS ? 0 : 1) : q.type === 'hunt' ? (choice <= HUNT_MAX_ERRORS ? 0 : 1) : choice;
         return Quiz.answer(state, c, function (qq, right) { return { id: qq.id, right: right, type: qq.type }; });
     }
     function next(state) { return Quiz.next(state); }
@@ -665,9 +775,9 @@
     return {
         LETTERS: LETTERS, GROUPS: GROUPS, WORDS: WORDS, LESSONS: LESSONS, CHAPTERS: CHAPTERS, LEVELS: LEVELS, MODES: MODES, ROUNDS: Quiz.ROUNDS, POINTS: Quiz.POINTS,
         VOWELS: VOWELS, VOWEL_GROUPS: VOWEL_GROUPS, SYL_CONSONANTS: SYL_CONSONANTS, RASHI: RASHI, RASHI_GROUPS: RASHI_GROUPS, RASHI_WORDS: RASHI_WORDS,
-        PAIRS_SIZE: PAIRS_SIZE, PAIRS_MAX_ERRORS: PAIRS_MAX_ERRORS, ODD_SIZE: ODD_SIZE,
+        PAIRS_SIZE: PAIRS_SIZE, PAIRS_MAX_ERRORS: PAIRS_MAX_ERRORS, ODD_SIZE: ODD_SIZE, HUNT_TARGETS: HUNT_TARGETS, HUNT_MAX_ERRORS: HUNT_MAX_ERRORS, KEYBOARD: KEYBOARD, SYLLABLE_WORDS: SYLLABLE_WORDS,
         byChar: byChar, nameOf: nameOf, soundOf: soundOf, wordTr: wordTr, vowel: vowel, vowelSound: vowelSound, syllable: syllable, lesson: lesson, lettersOf: lettersOf, lettersUpTo: lettersUpTo, wordsOf: wordsOf,
         groupsOf: groupsOf, groupsWithin: groupsWithin, vowelsOf: vowelsOf, vowelsUpTo: vowelsUpTo, rashiOf: rashiOf, rashiUpTo: rashiUpTo, squareOf: squareOf, rashiWordsOf: rashiWordsOf,
-        lessonCards: lessonCards, oddCells: oddCells, pairTiles: pairTiles, poolOf: poolOf, qOdd: qOdd, qPairs: qPairs, qSylOdd: qSylOdd, qSylPairs: qSylPairs, pick: pick, createGame: createGame, question: question, answer: answer, next: next
+        lessonCards: lessonCards, oddCells: oddCells, pairTiles: pairTiles, poolOf: poolOf, qOdd: qOdd, qPairs: qPairs, qSylOdd: qSylOdd, qSylPairs: qSylPairs, qHunt: qHunt, qType: qType, qRashiType: qRashiType, qBuild: qBuild, qFlash: qFlash, checkTyped: checkTyped, checkBuilt: checkBuilt, syllableWordTr: syllableWordTr, wordOfHe: wordOfHe, pick: pick, createGame: createGame, question: question, answer: answer, next: next
     };
 }));

@@ -113,10 +113,15 @@ test('jeu : manches d\'intrus (une seule case différente, une lettre qui ressem
     L.MODES.forEach(mode => L.LEVELS.forEach(level => {
         const g = L.createGame({ mode, level, rng: seeded(7) });
         assert.ok(g.questions.length >= 5, mode + '/' + level);
-        if (mode === 'syllabes' || mode === 'rachi') return;
+        if (['syllabes', 'rachi', 'mots'].includes(mode)) return;
         const pool = L.poolOf(level).map(l => l.ch);
         g.questions.forEach(q => {
-            if (mode === 'syllabes' || mode === 'rachi') return;   // jouées à part, plus bas
+            if (['syllabes', 'rachi', 'mots'].includes(mode)) return;   // jouées à part, plus bas
+            if (q.type === 'hunt') {
+                assert.ok(pool.includes(q.target));
+                q.cells.forEach(c => assert.ok(pool.includes(c)));
+                return;
+            }
             if (q.type === 'odd') {
                 assert.strictEqual(q.cells.length, L.ODD_SIZE);
                 assert.strictEqual(q.cells.filter(c => c === q.intruder).length, 1);
@@ -143,7 +148,7 @@ test('jeu : le score, 100 points par manche, jusqu\'à deux erreurs aux paires',
     const results = [];
     g.questions.forEach(() => {
         const q = L.question(g);
-        const choice = q.type === 'odd' ? q.answer : 2;
+        const choice = q.type === 'odd' ? q.answer : q.type === 'pairs' ? 2 : q.type === 'hunt' ? 1 : 0;
         results.push(L.answer(g, choice)[0]);
         L.next(g);
     });
@@ -359,4 +364,93 @@ test('Rachi : les deux polices sont dans le dépôt avec leur licence ; l\'impri
     assert.match(css, /:root\[data-rashi-font="noto"\] \{ --rashi-font: 'HX Rashi Noto'/);
     // Le script de conversion est dans le dépôt : la police d'origine n'a pas de lettres Unicode hébraïques.
     assert.ok(fs.existsSync(path.join(root, 'scripts/rashi_font_convert.py')));
+});
+
+// --- Les formats de manche : chasse, écrire, assembler, lecture éclair -------------------------------------------------------------------------------
+test('mots syllabés : les morceaux redonnent un mot du cours, avec sa lecture, dans les deux rites', () => {
+    assert.ok(L.SYLLABLE_WORDS.length >= 12);
+    L.SYLLABLE_WORDS.forEach(w => {
+        const word = L.wordOfHe(w.he);
+        assert.ok(word, w.he + ' : absent des mots du cours (WORDS)');
+        assert.strictEqual(L.syllableWordTr(w, 'sefarade'), word.tr, w.he + ' : lecture séfarade');
+        assert.strictEqual(L.syllableWordTr(w, 'ashkenaze'), word.trAsh || word.tr, w.he + ' : lecture ashkénaze');
+        assert.ok(w.parts.length >= 2 && w.parts.length <= 3);
+        w.parts.forEach(p => assert.ok(/[\u05B0-\u05BC]/.test(p.he), p.he + ' : syllabe sans voyelle'));
+    });
+});
+
+test('chasse à la lettre : quatre cases de la lettre, les autres sont ses voisines', () => {
+    for (let seed = 1; seed <= 30; seed++) {
+        ['debut', 'toutes'].forEach(level => {
+            const pool = L.poolOf(level);
+            const q = L.qHunt(pool, {}, 'sefarade', seeded(seed));
+            assert.strictEqual(q.cells.length, L.ODD_SIZE);
+            assert.strictEqual(q.targets.length, L.HUNT_TARGETS);
+            assert.strictEqual(new Set(q.targets).size, L.HUNT_TARGETS);
+            q.cells.forEach((c, i) => assert.strictEqual(c === q.target, q.targets.includes(i)));
+            const group = L.GROUPS.filter(x => x.id === q.group)[0];
+            q.cells.forEach(c => assert.ok(group.letters.includes(c)));
+            assert.ok(q.cells.some(c => c !== q.target), 'rien à écarter');
+        });
+    }
+    const g = L.createGame({ mode: 'all', level: 'debut', rng: seeded(5) });
+    assert.ok(g.questions.some(q => q.type === 'hunt'));
+    const h = L.createGame({ questions: [L.qHunt(L.poolOf('debut'), {}, 'sefarade', seeded(8))], mode: 'all' });
+    assert.deepStrictEqual(L.answer(h, 1), ['right']);   // une erreur permise
+    const h2 = L.createGame({ questions: [L.qHunt(L.poolOf('debut'), {}, 'sefarade', seeded(8))], mode: 'all' });
+    assert.deepStrictEqual(L.answer(h2, 2), ['wrong']);
+});
+
+test('jeu « Les mots » : écrire, recopier le Rachi, assembler, lecture éclair', () => {
+    ['sefarade', 'ashkenaze'].forEach(rite => {
+        for (let seed = 1; seed <= 12; seed++) {
+            const g = L.createGame({ mode: 'mots', rite, rng: seeded(seed) });
+            assert.strictEqual(g.questions.length, 8);
+            const types = g.questions.map(q => q.type);
+            assert.ok(types.includes('type') && types.includes('build') && types.includes('flash'));
+            g.questions.forEach(q => {
+                if (q.type === 'type') {
+                    assert.ok(q.he.length >= 2 && q.he.length <= 5 && !q.he.includes(' '));
+                    Array.from(q.he).forEach(c => assert.ok(L.KEYBOARD.includes(c), q.he + ' : « ' + c + ' » absent du clavier'));
+                    assert.ok(L.checkTyped(q, q.he));
+                    assert.ok(!L.checkTyped(q, q.he.slice(1)));
+                    assert.ok(!L.checkTyped(q, q.he + q.he.charAt(0)));
+                    assert.ok(q.tr && q.fr);
+                }
+                if (q.type === 'build') {
+                    assert.ok(q.parts.length >= 2);
+                    assert.ok(q.parts.some((p, i) => p.at !== i), 'syllabes déjà dans l\'ordre');
+                    const right = q.parts.slice().sort((a, b) => a.at - b.at).map(p => p.at);
+                    assert.ok(L.checkBuilt(q, right));
+                    assert.ok(!L.checkBuilt(q, q.parts.map(p => p.at)));
+                    assert.ok(!L.checkBuilt(q, right.slice(1)));
+                    assert.strictEqual(q.parts.slice().sort((a, b) => a.at - b.at).map(p => p.tr).join(''), q.tr);
+                }
+                if (q.type === 'flash') assert.ok(q.he && q.tr && q.fr);
+            });
+            // Pas deux fois le même mot dans une partie.
+            const ids = g.questions.map(q => q.id);
+            assert.strictEqual(new Set(ids).size, ids.length);
+        }
+    });
+    // Les mots Rachi à recopier : un seul mot, lettres carrées identiques.
+    const rt = L.createGame({ mode: 'mots', rng: seeded(3) }).questions.filter(q => q.rashi);
+    assert.ok(rt.length >= 1);
+    rt.forEach(q => assert.ok(L.RASHI_WORDS.some(w => w.he === q.he)));
+    // Le score : 100 points par manche, quel que soit le format.
+    const g = L.createGame({ mode: 'mots', rng: seeded(9) });
+    g.questions.forEach(() => { assert.deepStrictEqual(L.answer(g, 0), ['right']); L.next(g); });
+    assert.strictEqual(g.score, 800);
+    const w = L.createGame({ mode: 'mots', rng: seeded(9) });
+    assert.deepStrictEqual(L.answer(w, 1), ['wrong']);
+});
+
+test('écran : les plateaux et les chaînes du jeu « Les mots » existent', () => {
+    const root = path.join(__dirname, '..');
+    const ui = JSON.parse(fs.readFileSync(path.join(root, 'ui/fr.json'), 'utf8'));
+    const app = fs.readFileSync(path.join(root, 'js/app/letters.js'), 'utf8') + fs.readFileSync(path.join(root, 'js/app/letters-game.js'), 'utf8');
+    ['typeBoard', 'buildBoard', 'flashBoard', 'huntBoard'].forEach(f => assert.match(app, new RegExp('function ' + f + '\\(')));
+    ['section_mots', 'ask_type', 'ask_type_rashi', 'type_prompt', 'ask_build', 'build_prompt', 'build_hint', 'ask_hunt', 'key_back', 'key_ok', 'flash_show', 'flash_known', 'flash_unknown',
+        'line_type_right', 'line_type_wrong', 'line_build', 'line_flash', 'line_hunt_clean', 'line_hunt_errors'].forEach(k => assert.strictEqual(typeof ui.letgame[k], 'string', k));
+    L.MODES.forEach(m => assert.ok(ui.letgame['section_' + m], m));
 });
