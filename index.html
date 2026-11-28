@@ -521,6 +521,27 @@
         </div>
     </div>
 
+<div id="screen-tool-letters" class="list-screen hidden">
+        <button class="back-btn" onclick="lettersBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="letters.title">Lire l'hébreu</h2>
+        <p class="modes-header-subtitle" data-i18n="letters.intro">Pour apprendre l'alphabet pas à pas : cinq leçons courtes, des lettres qui se ressemblent aux lettres finales. Les voyelles et l'écriture de Rachi viendront ensuite.</p>
+        <div class="tool-panel">
+            <div id="letters-rite"></div>
+            <div id="letters-menu"></div>
+            <button type="button" class="btn lex-train-btn" id="letters-train" onclick="openLetGame('screen-tool-letters')"><span data-i18n="letters.train">S'entraîner : Lettres et lecture</span></button>
+            <div id="letters-lesson" class="hidden">
+                <h3 class="let-lesson-title" id="letters-lesson-title"></h3>
+                <div class="lexgame-bar let-bar" role="presentation"><i id="letters-bar-fill"></i></div>
+                <p class="tool-small" id="letters-progress" role="status"></p>
+                <div class="let-card" id="letters-card"></div>
+                <div class="lexgame-actions">
+                    <button type="button" class="btn" id="letters-next" onclick="lettersNext()"></button>
+                </div>
+            </div>
+            <p class="tool-small" data-i18n="letters.caveat">Transcription en lettres françaises, simplifiée. La prononciation de quelques lettres change d'une communauté à l'autre : elle suit le rite choisi. Outil d'étude ; à compléter avec un enseignant.</p>
+        </div>
+    </div>
+
 <div id="screen-tool-lexicon" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('lexicon')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="tools.lexicon_title">Dictionnaire français – hébreu</h2>
@@ -921,6 +942,7 @@
     <script src="js/app/wheel.js"></script>
     <script src="js/srs.js"></script>
     <script src="js/quizCore.js"></script>
+    <script src="js/lettersCore.js"></script>
     <script src="js/memoryStore.js"></script>
     <script src="js/lexiconGameCore.js"></script>
     <script src="js/gemaraGameCore.js"></script>
@@ -961,6 +983,8 @@
     <script src="js/app/author-game.js"></script>
     <script src="js/app/gim-game.js"></script>
     <script src="js/app/root-game.js"></script>
+    <script src="js/app/letters.js"></script>
+    <script src="js/app/letters-game.js"></script>
     <script src="js/app/parasha-quiz.js"></script>
     <script src="js/app/who-game.js"></script>
     <script src="js/app/order-game.js"></script>

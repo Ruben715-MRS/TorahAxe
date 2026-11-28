@@ -18885,3 +18885,57 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 :root[data-theme="dark"] .kev-item.is-selected { border-color: var(--text-dark); }
 .kev-check { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 14px; font-weight: 600; color: var(--text-dark); cursor: pointer; min-height: 32px; }
 .kev-check input { width: 18px; height: 18px; flex: none; }
+
+/* « Lire l'hébreu » (js/app/letters.js) et « Lettres et lecture » (js/app/letters-game.js) : les lettres sont en Frank Ruhl (sans voyelles, mais avec le point du daguesh et du chin) */
+.let-cell, .let-tile.is-letter, .let-big, .let-choice, .let-word, .let-lesson-letters, .let-two-letter, .let-compare-cell .let-big {
+    font-family: 'HX Frank', 'Frank Ruhl Libre', 'SBL Hebrew', serif;
+}
+.let-chapter { margin: 18px 0 6px; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted-text); }
+.let-lesson { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin: 0 0 8px; padding: 12px 14px; text-align: left; font: inherit; color: var(--text-dark); background: var(--surface); border: 1px solid var(--border-soft); border-radius: 14px; box-shadow: var(--card-shadow); cursor: pointer; }
+.let-lesson.is-next { border-color: var(--primary-blue); }
+.let-lesson.is-done { border-color: #2CA85A; }
+.let-lesson-head { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.let-lesson-head small { color: var(--muted-text); font-size: 12px; }
+.let-lesson-letters { direction: rtl; font-size: 22px; letter-spacing: .12em; white-space: nowrap; }
+.let-lesson-title { margin: 6px 0 8px; font-size: 18px; }
+.let-bar { margin-bottom: 6px; }
+.let-card { margin: 12px 0; padding: 18px 14px; text-align: center; background: var(--surface); border: 1px solid var(--border-soft); border-radius: 18px; box-shadow: var(--card-shadow); }
+.let-text, .let-note { margin: 0 0 10px; line-height: 1.5; text-align: left; }
+.let-note { font-size: 14px; color: var(--muted-text); }
+.let-ask { margin: 0 0 14px; font-weight: 600; line-height: 1.4; }
+.let-big { display: block; margin: 0 0 6px; font-size: 96px; line-height: 1.15; color: var(--text-dark); }
+.let-name { margin: 0 0 4px; font-size: 22px; }
+.let-sound { margin: 0 0 10px; font-size: 18px; font-weight: 600; }
+.let-two { display: flex; justify-content: center; gap: 12px; margin: 6px 0 12px; }
+.let-two-cell { flex: 1; max-width: 160px; padding: 8px; border: 1px solid var(--border-soft); border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.let-two-letter { font-size: 52px; line-height: 1.2; }
+.let-two-cell small { color: var(--muted-text); font-size: 12px; }
+.let-compare { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; direction: rtl; }
+.let-compare-cell { flex: 1 1 100px; max-width: 170px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; gap: 2px; border: 1px solid var(--border-soft); border-radius: 12px; direction: ltr; }
+.let-compare-cell .let-big { font-size: 64px; margin: 0; }
+.let-compare-cell small { color: var(--muted-text); font-size: 12px; line-height: 1.35; }
+.let-choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; direction: rtl; }
+.let-choices-text { direction: ltr; }
+.let-choice, .let-cell, .let-tile { font-size: 36px; line-height: 1.2; min-height: 64px; padding: 6px; color: var(--text-dark); background: var(--surface); border: 1.5px solid var(--border-soft); border-radius: 14px; cursor: pointer; }
+.let-choices-text .let-choice { font-family: inherit; font-size: 20px; font-weight: 600; }
+.let-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; direction: rtl; }
+.let-cell.is-small { font-size: 32px; }
+.let-grid.let-board .let-cell, #letgame-board .let-cell { min-height: 72px; font-size: 44px; }
+.let-choice.correct, .let-cell.correct, .let-tile.matched { background: rgba(44, 168, 90, 0.14); border-color: #2CA85A; color: var(--success-text); }
+.let-choice.wrong, .let-cell.wrong, .let-tile.wrong { background: rgba(217, 83, 79, 0.12); border-color: var(--danger-red); color: var(--danger-red-text); }
+.let-tile.selected { border-color: var(--primary-blue); box-shadow: 0 0 0 2px var(--primary-blue) inset; }
+.let-pairs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.let-tile.is-letter { font-size: 40px; direction: rtl; }
+.let-tile.is-name { font-size: 18px; font-weight: 600; }
+.let-tile:disabled, .let-cell:disabled, .let-choice:disabled { cursor: default; }
+.let-word { margin: 0 0 12px; font-size: 64px; line-height: 1.25; direction: rtl; }
+.let-reveal { margin-top: 12px; }
+.let-tr { margin: 0; font-size: 24px; font-weight: 700; }
+.let-fr { margin: 2px 0 6px; color: var(--muted-text); }
+#letgame-board { margin: 6px 0 14px; }
+@media (max-width: 380px) { .let-choices { gap: 6px; } .let-big { font-size: 80px; } }
+.let-grid.is-six { grid-template-columns: repeat(3, 1fr); }
+#letgame-play .wheel-feedback { margin-top: 12px; }
+#letgame-feedback strong { display: block; margin-bottom: 4px; }
+#letgame-feedback p { margin: 0 0 8px; }
+#letgame-feedback .lexgame-actions { margin-top: 12px; }

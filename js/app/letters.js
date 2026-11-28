@@ -1,0 +1,424 @@
+// =========================================================================
+// === « LIRE L'HÉBREU » : L'APPRENTISSAGE DES LETTRES (Étude, « Autour des textes ») ===
+// =========================================================================
+// Les leçons, les lettres et les mots sont dans js/lettersCore.js (pur, testé). Ici : l'écran. Un menu de cinq leçons ; une leçon est une suite de cartes variées (fiche de lettre,
+// lettres qui se ressemblent, trouver une lettre, associer un son, trouver l'intrus, associer des paires, lire un mot). Les cartes à réponse se refont jusqu'à la bonne réponse :
+// on compte les erreurs, on ne bloque jamais. La prononciation suit le rite des réglages (riteGet). Ce fichier fournit aussi les deux plateaux de jeu (`LettersUI.oddBoard`,
+// `LettersUI.pairsBoard`), repris par le jeu « Lettres et lecture » (js/app/letters-game.js). Tout ce qui vient des données passe par textContent.
+
+const LETTERS_KEY = 'torahaxe_letters_v1';
+
+const LettersUI = (function () {
+    'use strict';
+
+    function el(tag, cls, text) {
+        const node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text !== undefined) node.textContent = text;
+        return node;
+    }
+
+    // Une lettre ou un mot en hébreu : de droite à gauche, dans sa propre langue.
+    function he(tag, cls, text) {
+        const node = el(tag, cls, text);
+        node.lang = 'he';
+        node.dir = 'rtl';
+        return node;
+    }
+
+    function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+    // Une rangée de cases où il faut toucher celle qui est différente. `opts` : { cells, index, onPick(i, right), retry (refaire jusqu'à la bonne case), quiet (pas de son), cls }.
+    // Renvoie { reveal() } : montre la bonne case (fin de manche).
+    function oddBoard(host, opts) {
+        clear(host);
+        host.classList.add('let-grid');
+        host.classList.toggle('is-six', opts.cells.length <= 6);
+        const buttons = [];
+        let over = false;
+        opts.cells.forEach((ch, i) => {
+            const b = he('button', 'let-cell ' + (opts.cls || ''), ch);
+            b.type = 'button';
+            b.setAttribute('aria-label', t('letters.cell_aria', { n: i + 1 }));
+            b.onclick = () => {
+                if (over) return;
+                const right = i === opts.index;
+                if (right) {
+                    over = true;
+                    b.classList.add('correct');
+                    buttons.forEach(x => { x.disabled = true; });
+                } else if (opts.retry) {
+                    b.classList.add('wrong');
+                    b.disabled = true;
+                } else {
+                    over = true;
+                    b.classList.add('wrong');
+                    buttons[opts.index].classList.add('correct');
+                    buttons.forEach(x => { x.disabled = true; });
+                }
+                if (!opts.quiet && typeof arcadeSound === 'function') arcadeSound(right ? 'good' : 'bad');
+                opts.onPick(i, right);
+            };
+            buttons.push(b);
+            host.appendChild(b);
+        });
+        return { reveal: () => { over = true; buttons[opts.index].classList.add('correct'); buttons.forEach(x => { x.disabled = true; }); } };
+    }
+
+    // Les paires à associer : des lettres et leurs noms mélangés ; on touche une tuile, puis celle qui lui correspond. `opts` : { letters, rite, onProgress(errors, left), onDone(errors) }.
+    function pairsBoard(host, opts) {
+        clear(host);
+        host.classList.add('let-pairs');
+        const tiles = LettersCore.pairTiles(opts.letters, opts.rite);
+        let selected = null;
+        let errors = 0;
+        let left = opts.letters.length;
+        tiles.forEach(tile => {
+            const b = tile.side === 'letter' ? he('button', 'let-tile is-letter', tile.text) : el('button', 'let-tile is-name', tile.text);
+            b.type = 'button';
+            b.dataset.id = tile.id;
+            b.dataset.side = tile.side;
+            b.onclick = () => {
+                if (b.classList.contains('matched')) return;
+                if (!selected) { selected = b; b.classList.add('selected'); return; }
+                if (selected === b) { b.classList.remove('selected'); selected = null; return; }
+                // Deux tuiles du même côté : la nouvelle remplace la première.
+                if (selected.dataset.side === tile.side) { selected.classList.remove('selected'); selected = b; b.classList.add('selected'); return; }
+                const first = selected;
+                selected = null;
+                first.classList.remove('selected');
+                if (first.dataset.id === tile.id) {
+                    first.classList.add('matched'); b.classList.add('matched');
+                    first.disabled = true; b.disabled = true;
+                    left -= 1;
+                    if (typeof arcadeSound === 'function') arcadeSound('good');
+                    if (opts.onProgress) opts.onProgress(errors, left);
+                    if (!left) opts.onDone(errors);
+                } else {
+                    errors += 1;
+                    [first, b].forEach(x => { x.classList.add('wrong'); setTimeout(() => x.classList.remove('wrong'), 450); });
+                    if (typeof arcadeSound === 'function') arcadeSound('bad');
+                    if (opts.onProgress) opts.onProgress(errors, left);
+                }
+            };
+            host.appendChild(b);
+        });
+    }
+
+    return { el: el, he: he, clear: clear, oddBoard: oddBoard, pairsBoard: pairsBoard };
+})();
+
+// --- La mémoire des leçons ----------------------------------------------------------------------------------------------------------------------
+// { done: { '1': { mistakes: 2 }, … } } : la meilleure fois (le moins d'erreurs) de chaque leçon terminée.
+function lettersStore() {
+    const raw = QuizUI.loadPrefs(LETTERS_KEY);
+    const done = {};
+    if (raw && raw.done && typeof raw.done === 'object') {
+        LettersCore.LESSONS.forEach(l => {
+            const d = raw.done[l.n];
+            if (d && typeof d.mistakes === 'number' && d.mistakes >= 0) done[l.n] = { mistakes: Math.floor(d.mistakes) };
+        });
+    }
+    return { done: done };
+}
+
+function lettersMarkDone(n, mistakes) {
+    const store = lettersStore();
+    const before = store.done[n];
+    if (!before || mistakes < before.mistakes) store.done[n] = { mistakes: mistakes };
+    QuizUI.savePrefs(LETTERS_KEY, store);
+}
+
+let lettersLessonState = null;   // { n, cards, i, mistakes, solved }
+
+function toolLettersInit() {
+    lettersLessonState = null;
+    lettersMenuShow();
+}
+
+// --- Le menu ----------------------------------------------------------------------------------------------------------------------------------
+function lettersMenuShow() {
+    toolEl('letters-lesson').classList.add('hidden');
+    toolEl('letters-menu').classList.remove('hidden');
+    toolEl('letters-train').classList.remove('hidden');
+    lettersRiteDraw();
+    lettersMenuDraw();
+}
+
+// Le rite des réglages : la prononciation de quelques lettres et le nom de deux autres en dépendent. Les mêmes boutons que dans les Réglages.
+function lettersRiteDraw() {
+    const host = toolEl('letters-rite');
+    LettersUI.clear(host);
+    host.classList.remove('hidden');
+    host.appendChild(LettersUI.el('p', 'tool-small', t('letters.rite_label')));
+    const seg = LettersUI.el('div', 'ben-rites');
+    seg.setAttribute('role', 'group');
+    seg.setAttribute('aria-label', t('letters.rite_label'));
+    ['sefarade', 'ashkenaze'].forEach(id => {
+        const b = LettersUI.el('button', 'ben-rite', t(RITE_NAMES[id]));
+        b.type = 'button';
+        b.setAttribute('aria-pressed', riteGet() === id ? 'true' : 'false');
+        b.onclick = () => { riteSet(id); lettersRiteDraw(); };
+        seg.appendChild(b);
+    });
+    host.appendChild(seg);
+}
+
+function lettersMenuDraw() {
+    const host = toolEl('letters-menu');
+    LettersUI.clear(host);
+    const store = lettersStore();
+    let chapter = 0;
+    let firstUndone = null;
+    LettersCore.LESSONS.forEach(l => { if (!store.done[l.n] && firstUndone === null) firstUndone = l.n; });
+    LettersCore.LESSONS.forEach(l => {
+        if (l.chapter !== chapter) {
+            chapter = l.chapter;
+            host.appendChild(LettersUI.el('h3', 'let-chapter', t('letters.chapter_' + chapter)));
+        }
+        const done = store.done[l.n];
+        const row = LettersUI.el('button', 'let-lesson' + (done ? ' is-done' : '') + (l.n === firstUndone ? ' is-next' : ''));
+        row.type = 'button';
+        row.onclick = () => lettersOpen(l.n);
+        const head = LettersUI.el('span', 'let-lesson-head');
+        head.appendChild(LettersUI.el('strong', '', t('letters.lesson_n', { n: l.n }) + ' · ' + l.title));
+        head.appendChild(LettersUI.el('small', '', done ? t(done.mistakes === 0 ? 'letters.done_clean' : 'letters.done_errors', { n: done.mistakes }) : (l.n === firstUndone ? t('letters.next_up') : t('letters.todo'))));
+        row.appendChild(head);
+        row.appendChild(LettersUI.he('span', 'let-lesson-letters', LettersCore.lettersOf(l.n).map(x => x.ch).join(' ')));
+        host.appendChild(row);
+    });
+}
+
+// --- Une leçon ---------------------------------------------------------------------------------------------------------------------------------
+function lettersOpen(n) {
+    const cards = LettersCore.lessonCards(n, riteGet());
+    if (!cards.length) return;
+    lettersLessonState = { n: n, cards: cards, i: 0, mistakes: 0, solved: false };
+    toolEl('letters-menu').classList.add('hidden');
+    toolEl('letters-rite').classList.add('hidden');
+    toolEl('letters-train').classList.add('hidden');
+    toolEl('letters-lesson').classList.remove('hidden');
+    toolEl('letters-next').classList.remove('hidden');
+    lettersRender();
+    const screen = toolEl('screen-tool-letters');
+    if (screen) screen.scrollTop = 0;
+}
+
+function lettersLessonExit() {
+    lettersLessonState = null;
+    lettersMenuShow();
+}
+
+// Le retour de l'écran : de la leçon au menu, du menu à l'accueil.
+function lettersBack() {
+    if (lettersLessonState) { lettersLessonExit(); return; }
+    toolBack('letters');
+}
+
+function lettersCard() { return lettersLessonState.cards[lettersLessonState.i]; }
+
+// Une carte à réponse n'est résolue qu'à la bonne réponse ; les autres sont lues, puis on passe.
+const LETTERS_ANSWER_KINDS = ['find', 'sound', 'odd', 'pairs'];
+
+function lettersSolved() {
+    lettersLessonState.solved = true;
+    lettersNextDraw();
+}
+
+function lettersMistake() { lettersLessonState.mistakes += 1; }
+
+function lettersNextDraw() {
+    const s = lettersLessonState;
+    const btn = toolEl('letters-next');
+    const last = s.i >= s.cards.length - 1;
+    btn.textContent = t(last ? 'letters.finish' : 'letters.next');
+    btn.disabled = LETTERS_ANSWER_KINDS.indexOf(lettersCard().kind) >= 0 && !s.solved;
+}
+
+function lettersNext() {
+    const s = lettersLessonState;
+    if (!s) return;
+    if (s.i >= s.cards.length - 1) { lettersEnd(); return; }
+    s.i += 1;
+    s.solved = false;
+    lettersRender();
+}
+
+function lettersRender() {
+    const s = lettersLessonState;
+    const card = lettersCard();
+    const host = toolEl('letters-card');
+    LettersUI.clear(host);
+    const l = LettersCore.lesson(s.n);
+    toolEl('letters-lesson-title').textContent = t('letters.lesson_n', { n: s.n }) + ' · ' + l.title;
+    toolEl('letters-progress').textContent = t('letters.progress', { i: s.i + 1, total: s.cards.length });
+    const bar = toolEl('letters-bar-fill');
+    bar.style.width = Math.round(100 * (s.i + 1) / s.cards.length) + '%';
+    const draw = {
+        intro: lettersDrawIntro, letter: lettersDrawLetter, compare: lettersDrawCompare, find: lettersDrawFind,
+        sound: lettersDrawSound, odd: lettersDrawOdd, pairs: lettersDrawPairs, read: lettersDrawRead
+    }[card.kind];
+    if (draw) draw(host, card);
+    lettersNextDraw();
+}
+
+const lettersRite = () => riteGet();
+
+function lettersDrawIntro(host, card) {
+    host.appendChild(LettersUI.el('p', 'let-text', card.text));
+}
+
+// Une phrase de consigne, en haut de la carte.
+function lettersAsk(host, key, params) {
+    host.appendChild(LettersUI.el('p', 'let-ask', t(key, params)));
+}
+
+// La fiche d'une lettre : en grand, son nom, comment elle se lit, ce qu'il faut savoir.
+function lettersDrawLetter(host, card) {
+    const letter = LettersCore.byChar(card.ch);
+    const rite = lettersRite();
+    host.appendChild(LettersUI.he('p', 'let-big', letter.ch));
+    host.appendChild(LettersUI.el('h3', 'let-name', LettersCore.nameOf(letter, rite)));
+    if (letter.dagesh) {
+        const row = LettersUI.el('div', 'let-two');
+        [[letter.ch + 'ּ', letter.dagesh.tr, 'letters.with_dot'], [letter.ch, LettersCore.soundOf(letter, rite), 'letters.without_dot']].forEach(x => {
+            const cell = LettersUI.el('div', 'let-two-cell');
+            cell.appendChild(LettersUI.he('span', 'let-two-letter', x[0]));
+            cell.appendChild(LettersUI.el('strong', '', '« ' + x[1] + ' »'));
+            cell.appendChild(LettersUI.el('small', '', t(x[2])));
+            row.appendChild(cell);
+        });
+        host.appendChild(row);
+    } else {
+        const sound = LettersCore.soundOf(letter, rite);
+        host.appendChild(LettersUI.el('p', 'let-sound', sound ? t('letters.reads', { tr: sound }) : t('letters.no_sound')));
+    }
+    host.appendChild(LettersUI.el('p', 'let-note', letter.note));
+}
+
+// Les lettres d'un groupe côte à côte, avec ce qui les distingue.
+function lettersDrawCompare(host, card) {
+    lettersAsk(host, 'letters.compare_ask');
+    const rite = lettersRite();
+    const row = LettersUI.el('div', 'let-compare');
+    card.letters.forEach(ch => {
+        const letter = LettersCore.byChar(ch);
+        const cell = LettersUI.el('div', 'let-compare-cell');
+        cell.appendChild(LettersUI.he('span', 'let-big', ch));
+        cell.appendChild(LettersUI.el('strong', '', LettersCore.nameOf(letter, rite)));
+        cell.appendChild(LettersUI.el('small', '', card.tips[ch]));
+        row.appendChild(cell);
+    });
+    host.appendChild(row);
+}
+
+// « Touche le Lamed » ou « Touche la lettre qui se lit « m » » : quatre lettres.
+function lettersDrawFind(host, card) {
+    const target = LettersCore.byChar(card.target);
+    const rite = lettersRite();
+    if (card.by === 'sound') lettersAsk(host, 'letters.find_sound', { tr: LettersCore.soundOf(target, rite) });
+    else lettersAsk(host, 'letters.find_name', { name: LettersCore.nameOf(target, rite) });
+    const grid = LettersUI.el('div', 'let-choices');
+    card.options.forEach(ch => {
+        const b = LettersUI.he('button', 'let-choice', ch);
+        b.type = 'button';
+        b.onclick = () => {
+            const right = ch === card.target;
+            if (typeof arcadeSound === 'function') arcadeSound(right ? 'good' : 'bad');
+            if (right) {
+                grid.querySelectorAll('button').forEach(x => { x.disabled = true; });
+                b.classList.add('correct');
+                lettersSolved();
+            } else { b.classList.add('wrong'); b.disabled = true; lettersMistake(); }
+        };
+        grid.appendChild(b);
+    });
+    host.appendChild(grid);
+}
+
+// « Comment se lit cette lettre ? » : quatre transcriptions.
+function lettersDrawSound(host, card) {
+    lettersAsk(host, 'letters.sound_ask');
+    host.appendChild(LettersUI.he('p', 'let-big', card.shown));
+    const grid = LettersUI.el('div', 'let-choices let-choices-text');
+    card.options.forEach(tr => {
+        const b = LettersUI.el('button', 'let-choice', tr);
+        b.type = 'button';
+        b.onclick = () => {
+            const right = tr === card.answer;
+            if (typeof arcadeSound === 'function') arcadeSound(right ? 'good' : 'bad');
+            if (right) {
+                grid.querySelectorAll('button').forEach(x => { x.disabled = true; });
+                b.classList.add('correct');
+                lettersSolved();
+            } else { b.classList.add('wrong'); b.disabled = true; lettersMistake(); }
+        };
+        grid.appendChild(b);
+    });
+    host.appendChild(grid);
+}
+
+function lettersDrawOdd(host, card) {
+    lettersAsk(host, 'letters.odd_ask');
+    const grid = LettersUI.el('div');
+    host.appendChild(grid);
+    LettersUI.oddBoard(grid, {
+        cells: card.cells, index: card.index, retry: true, cls: 'is-small',
+        onPick: (i, right) => { if (right) lettersSolved(); else lettersMistake(); }
+    });
+}
+
+function lettersDrawPairs(host, card) {
+    lettersAsk(host, 'letters.pairs_ask');
+    const grid = LettersUI.el('div');
+    host.appendChild(grid);
+    LettersUI.pairsBoard(grid, {
+        letters: card.letters, rite: lettersRite(),
+        onDone: errors => { lettersLessonState.mistakes += Math.min(errors, 2); lettersSolved(); }
+    });
+}
+
+// Un mot : on le lit (ou on essaie), puis on voit sa lecture. Rien n'est noté : c'est l'occasion de s'exercer.
+function lettersDrawRead(host, card) {
+    lettersAsk(host, 'letters.read_ask');
+    host.appendChild(LettersUI.he('p', 'let-word', card.word.he));
+    const reveal = LettersUI.el('div', 'let-reveal hidden');
+    reveal.appendChild(LettersUI.el('p', 'let-tr', card.word.tr));
+    reveal.appendChild(LettersUI.el('p', 'let-fr', card.word.fr));
+    if (card.word.how) reveal.appendChild(LettersUI.el('p', 'tool-small', card.word.how));
+    const btn = LettersUI.el('button', 'btn', t('letters.read_show'));
+    btn.type = 'button';
+    btn.onclick = () => { reveal.classList.remove('hidden'); btn.classList.add('hidden'); };
+    host.appendChild(btn);
+    host.appendChild(reveal);
+}
+
+// --- La fin ------------------------------------------------------------------------------------------------------------------------------------
+function lettersEnd() {
+    const s = lettersLessonState;
+    lettersMarkDone(s.n, s.mistakes);
+    const host = toolEl('letters-card');
+    LettersUI.clear(host);
+    toolEl('letters-next').classList.add('hidden');
+    toolEl('letters-bar-fill').style.width = '100%';
+    toolEl('letters-progress').textContent = '';
+    host.appendChild(LettersUI.el('h3', 'let-name', t('letters.end_title')));
+    host.appendChild(LettersUI.el('p', 'let-text', t(s.mistakes === 0 ? 'letters.end_clean' : 'letters.end_errors', { n: s.mistakes })));
+    const actions = LettersUI.el('div', 'lexgame-actions');
+    const nextLesson = LettersCore.lesson(s.n + 1);
+    if (nextLesson) {
+        const b = LettersUI.el('button', 'btn', t('letters.end_next', { n: nextLesson.n }));
+        b.type = 'button';
+        b.onclick = () => lettersOpen(nextLesson.n);
+        actions.appendChild(b);
+    }
+    const game = LettersUI.el('button', 'btn lexgame-dict-btn', t('letters.end_train'));
+    game.type = 'button';
+    game.onclick = () => { lettersLessonExit(); openLetGame('screen-tool-letters'); };
+    actions.appendChild(game);
+    const menu = LettersUI.el('button', 'btn lexgame-dict-btn', t('letters.end_menu'));
+    menu.type = 'button';
+    menu.onclick = () => lettersLessonExit();
+    actions.appendChild(menu);
+    host.appendChild(actions);
+}
