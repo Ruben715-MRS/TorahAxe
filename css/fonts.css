@@ -424,14 +424,14 @@
 
 /* Écriture Rachi, cours « Lire l'hébreu ». Police par défaut : « Rashi » (Aaron D. Schmiedel, 1992, d'après la version imprimée du commentaire de Rachi), fournie par Ruben ; la
    police d'origine n'a aucune lettre à l'emplacement Unicode hébreu, elle est convertie par scripts/rashi_font_convert.py (voir assets/fonts/torah/LICENSE-rashi-imprime.txt pour sa provenance et
-   sa licence, qui n'est pas précisée). Autre choix, dans l'écran « Lire l'hébreu » : Noto Rashi Hebrew, libre (SIL OFL, LICENSE-noto-rashi-hebrew.txt). Sous-ensembles de 8,5 Ko et 7,5 Ko. */
+   sa licence, qui n'est pas précisée). Autre choix, dans l'écran « Lire l'hébreu » : Noto Rashi Hebrew, libre (SIL OFL, LICENSE-noto-rashi-hebrew.txt). Sous-ensembles de 8 Ko et 7,5 Ko. La police imprimée a de vraies voyelles (signes combinants fabriqués par le script de conversion) : le commentaire de Rachi vocalisé s'y affiche. */
 @font-face {
     font-family: 'HX Rashi';
     font-style: normal;
     font-weight: 400;
     font-display: swap;
     src: url('../assets/fonts/torah/rashi-imprime-400.woff2') format('woff2');
-    unicode-range: U+0020, U+002E, U+003A, U+05BE, U+05D0-05EA, U+05F3-05F4;
+    unicode-range: U+0020-003F, U+2013-2014, U+05B0-05C7, U+05D0-05EA, U+05F3-05F4;
 }
 @font-face {
     font-family: 'HX Rashi Noto';

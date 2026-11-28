@@ -58,6 +58,7 @@ let tanakhWeekDate = null;   // la date choisie pour « Paracha et haftara par d
 let tanakhWeekOpen = false;
 let tanakhParashot = null;  // data/torah/parashot.json : { books, parashot[] } (null tant qu'il n'est pas chargé)
 const TANAKH_FLOW_KEY = 'tanakhFlow';
+const TANAKH_RASHI_SCRIPT_KEY = 'torahaxe_tanakh_rashiscript_v1';   // '1' : le commentaire de Rachi s'affiche en écriture Rachi (désactivé par défaut)
 const TANAKH_FLOW_CHUNK = 8;   // en texte continu, hébreu et français ensemble : un paragraphe de 8 versets au plus, pour que le français reste en face de son hébreu
 
 const TANAKH_SUMMARY_KEY = 'tanakhSummary';
@@ -65,6 +66,16 @@ const TANAKH_SUMMARY_KEY = 'tanakhSummary';
 // La case « Résumé » est cochée par défaut ; le choix est gardé sur l'appareil.
 function tanakhStoredSummary() {
     try { return localStorage.getItem(TANAKH_SUMMARY_KEY) !== '0'; } catch (e) { return true; }
+}
+
+// Le commentaire de Rachi en écriture Rachi ? (réglage du panneau « Commentateurs », gardé sur l'appareil). La police est celle de l'écran « Lire l'hébreu » (la police imprimée par défaut).
+// Les voyelles suivent le réglage « Voyelles et accents / Sans voyelles » du texte ; les accents ne sont pas dans la police et sont retirés (TorahCore.rashiScriptText).
+let tanakhRashiScript = (() => { try { return localStorage.getItem(TANAKH_RASHI_SCRIPT_KEY) === '1'; } catch (e) { return false; } })();
+
+function tanakhToggleRashiScript(checked) {
+    tanakhRashiScript = !!checked;
+    try { localStorage.setItem(TANAKH_RASHI_SCRIPT_KEY, tanakhRashiScript ? '1' : '0'); } catch (e) { /* valable pour cette séance */ }
+    tanakhRender();
 }
 
 function tanakhStoredFlow() {
@@ -737,6 +748,10 @@ function tanakhRenderCommPanel() {
         box.checked = !!tanakhState.comm[comm.id];
         box.disabled = !available.includes(comm);
     });
+    // Le choix de l'écriture de Rachi : seulement quand Rachi commente le livre.
+    const script = toolEl('tool-tanakh-rashiscript');
+    toolEl('tool-tanakh-rashiscript-label').hidden = !available.some(c => c.id === 'rashi');
+    script.checked = tanakhRashiScript;
     const active = tanakhCommActive();
     toolEl('tool-tanakh-comm-summary').textContent = active.length
         ? t('tools.tanakh_comm_title') + ' · ' + (active.length <= 3 ? active.map(c => c.name).join(', ') : active.length)
@@ -998,12 +1013,16 @@ function tanakhCommComment(comm, raw, lang) {
     p.style.setProperty('--comm-color', comm.color);
     p.lang = lang;
     p.dir = lang === 'fr' ? 'ltr' : 'rtl';
+    // Rachi en écriture Rachi (réglage) : la police des éditions imprimées ; sans voyelles, les consonnes seules, comme dans les éditions courantes.
+    const script = comm.id === 'rashi' && lang === 'he' && tanakhRashiScript;
+    if (script) p.classList.add('tanakh-comm-script');
     let target = p;
     raw.split(/(<\/?(?:b|i|small)>)/).forEach(part => {
         const tag = /^<(\/?)(b|i|small)>$/.exec(part);
         if (!tag) {
             if (!part) return;
-            const text = tanakhState.vowels === 'full' || lang === 'fr' ? part : TorahCore.stripMarks(part, 'consonants');
+            const mode = tanakhState.vowels === 'full' || lang === 'fr' ? 'full' : 'consonants';
+            const text = script ? TorahCore.rashiScriptText(part, mode) : TorahCore.stripMarks(part, mode);
             target.appendChild(document.createTextNode(text));
         } else if (tag[1]) {
             target = p;

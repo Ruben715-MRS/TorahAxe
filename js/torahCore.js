@@ -45,6 +45,14 @@
         throw new Error('Torah : mode inconnu « ' + mode + ' »');
     }
 
+    // Un texte hébreu pour l'écriture Rachi (police « Rashi », js/app/tanakh.js) : la police pose les voyelles, le daguesh et les points du chin et du sin, pas les accents (te'amim) ni
+    // le meteg, le rafé et les points de lecture : ils sont retirés, sinon ils s'afficheraient dans une autre police, mal placés. Les voyelles restent (`vowels`) ou sont retirées aussi
+    // (`consonants` : on garde le maqaf, le sof pasouk, le paseq).
+    var RASHI_UNSUPPORTED = /[\u0591-\u05AF\u05BD\u05BF\u05C4\u05C5\u05C6]/g;
+    function rashiScriptText(text, mode) {
+        return stripMarks(String(text), mode === 'consonants' ? 'consonants' : 'full').replace(RASHI_UNSUPPORTED, '');
+    }
+
     // Transforme le format compact en blocs au format de la source.
     function decode(compact) {
         if (!compact || FORMAT_VERSIONS.indexOf(compact.v) < 0) throw new Error('Torah : version de format inconnue');
@@ -316,6 +324,7 @@
         READINGS: READINGS,
         PETUCHA_TOKEN: PETUCHA_TOKEN,
         stripMarks: stripMarks,
+        rashiScriptText: rashiScriptText,
         decode: decode,
         blockLines: blockLines,
         chapterIndex: chapterIndex,

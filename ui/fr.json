@@ -7320,7 +7320,10 @@
     "sd_atom_shabbatCh": "Chabbat 'Hol haMoed",
     "sd_atom_shabbatSpecial": "Chabbat Roch 'Hodesh, 'Hol haMoed ou Hanouka",
     "sd_atom_mevarchim": "Chabbat qui précède Roch 'Hodesh",
-    "sd_atom_shabbatZachor": "Chabbat Zakhor (avant Pourim)"
+    "sd_atom_shabbatZachor": "Chabbat Zakhor (avant Pourim)",
+    "tanakh_rashiscript": "Rachi en écriture Rachi",
+    "tanakh_rashiscript_help": "Le commentaire de Rachi dans l'écriture où il est imprimé dans un Houmach ou un Talmud",
+    "tanakh_rashiscript_note": "Les voyelles suivent le réglage « Voyelles et accents / Sans voyelles ». Les accents ne sont pas dans cette police : ils sont retirés. La police se choisit dans « Lire l'hébreu » (Étude)."
   },
   "geoquiz": {
     "title": "Quiz des pays",

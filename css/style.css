@@ -19001,3 +19001,10 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .let-flash-word { margin: 6px 0 14px; text-align: center; font-size: 72px; line-height: 1.3; direction: rtl; font-family: 'HX Frank', 'Frank Ruhl Libre', 'SBL Hebrew', serif; }
 #letgame-board .let-reveal { text-align: center; }
 #letgame-board .let-word.is-rashi { margin: 4px 0 12px; text-align: center; }
+
+/* Le commentaire de Rachi en écriture Rachi (js/app/tanakh.js : réglage du panneau « Commentateurs ») : la police des éditions imprimées, plus grande (ses lettres sont petites) et plus aérée (les
+   voyelles se posent sous et sur les lettres). Le mot commenté (<b>) reste net : pas de gras simulé, qui épaissirait les voyelles. */
+.tanakh-comm.tanakh-comm-script { font-family: var(--rashi-font); font-size: calc(17px * var(--rashi-scale)); line-height: 2.1; color: var(--text-dark); }
+.tanakh-comm.tanakh-comm-script b { font-weight: 400; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.tanakh-rashiscript { margin-top: 10px; }
+.tanakh-rashiscript-note { margin: 4px 0 0; }
