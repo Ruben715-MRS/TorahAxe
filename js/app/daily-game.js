@@ -1,8 +1,8 @@
 // =========================================================================
-// === « DÉFI DU JOUR » : CINQ QUESTIONS SUR LA DATE (onglet « Aujourd'hui » et onglet « Jouer ») ===
+// === « DÉFI DU JOUR » : CINQ QUESTIONS SUR LA DATE ET SUR LA PARACHA (onglet « Aujourd'hui » et onglet « Jouer ») ===
 // =========================================================================
 // Les règles, le tirage du jour et le registre sont dans js/dailyGameCore.js (pur, testé). Ici : le contexte du jour (le jour et le lieu de l'écran Zmanim, comme l'accueil), les
-// noms (mois et fêtes, de ui/fr.json), l'écran de jeu (son déroulé vient de js/app/quiz-ui.js, préfixe `dailygame`) et l'enregistrement du premier défi terminé de chaque jour
+// sources chargées à l'ouverture (montées, hilloulot, quiz de la paracha de la semaine), les noms (mois et fêtes, de ui/fr.json), l'écran de jeu (son déroulé vient de js/app/quiz-ui.js, préfixe `dailygame`) et l'enregistrement du premier défi terminé de chaque jour
 // (localStorage, `torahaxe_daily_v1`). Pas de défi le Chabbat ni les jours de fête : l'écran le dit et ne propose rien.
 // La carte de l'accueil (js/app/home.js) lit `dailygameResult()` et `dailygameIsRestDay()`.
 
@@ -11,6 +11,8 @@ let dailygameReturn = 'screen-main';
 let dailygameData = null;        // { calendar, parashot } : data/torah/calendar.json et parashot.json, une fois chargés
 let dailygameLoading = false;
 let dailygameCtx = null;         // le contexte du défi en cours (la date est figée au lancement)
+let dailygameExtra = null;       // { aliyot, hilloulot, quizIndex } : data/torah/aliyot.json, hilloulot.json (ou celles de l'accueil), quiz/index.json, une fois chargés
+const dailygameQuizzes = {};     // indice de paracha -> data/torah/quiz/<paracha>.json
 
 const DAILYGAME_KEY = 'torahaxe_daily_v1';
 
@@ -77,14 +79,35 @@ function dailygameSetup() {
     today.textContent = done ? t('dailygame.done', { score: done.score, max: done.total * DailyGameCore.POINTS, found: done.found, total: done.total }) : t('dailygame.today');
 }
 
+function dailygameJson(url) { return fetch(url).then(r => (r.ok ? r.json() : null)).catch(() => null); }
+
+// Les sources des questions de culture : la montée du jour, les hilloulot et le quiz de la paracha de la semaine. Chacune est facultative : sans elle, le défi remplace la question
+// (js/dailyGameCore.js) et reste complet. `ctx` : le contexte du jour (sans ces sources) ; on lit la paracha de la semaine pour ne charger que son quiz.
+function dailygameLoadExtra(ctx, then) {
+    const first = dailygameExtra ? Promise.resolve(dailygameExtra) : Promise.all([
+        dailygameJson('data/torah/aliyot.json'),
+        typeof homeHil !== 'undefined' && homeHil ? Promise.resolve(homeHil) : dailygameJson('data/hilloulot/hilloulot.json').then(j => (j && j.entries) || null),
+        dailygameJson('data/torah/quiz/index.json')
+    ]).then(all => { dailygameExtra = { aliyot: all[0], hilloulot: all[1], quizIndex: all[2] }; return dailygameExtra; });
+    first.then(extra => {
+        const week = (DailyGameCore.facts(ctx).parashaIdx || []).filter(i => !dailygameQuizzes[i]);
+        const slugOf = i => { const list = (extra.quizIndex && extra.quizIndex.parashot) || {}; return Object.keys(list).find(k => list[k].index === i); };
+        return Promise.all(week.map(i => { const slug = slugOf(i); return slug ? dailygameJson('data/torah/quiz/' + slug + '.json').then(data => { if (data) dailygameQuizzes[i] = data; }) : null; }));
+    }).then(() => then(), () => then());
+}
+
 function dailygameStart() {
     if (dailygameIsRestDay()) return;
     dailygameLoad(() => {
         const d = dailygameDay();
-        dailygameCtx = { civil: d.civil, israel: d.israel, calendar: dailygameData.calendar, parashot: dailygameData.parashot, names: DAILYGAME_NAMES };
-        dailygame = DailyGameCore.createGame(dailygameCtx);
-        QuizUI.phase('dailygame', 'play');
-        dailygameRender();
+        const base = { civil: d.civil, israel: d.israel, calendar: dailygameData.calendar, parashot: dailygameData.parashot, names: DAILYGAME_NAMES };
+        dailygameLoadExtra(base, () => {
+            const extra = dailygameExtra || {};
+            dailygameCtx = Object.assign({}, base, { aliyot: extra.aliyot, hilloulot: (typeof homeHil !== 'undefined' && homeHil) || extra.hilloulot, quizzes: dailygameQuizzes });
+            dailygame = DailyGameCore.createGame(dailygameCtx);
+            QuizUI.phase('dailygame', 'play');
+            dailygameRender();
+        });
     });
 }
 
