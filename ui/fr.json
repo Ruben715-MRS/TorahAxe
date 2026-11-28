@@ -8647,8 +8647,8 @@
   },
   "letters": {
     "title": "Lire l'hébreu",
-    "intro": "Pour apprendre à lire pas à pas : l'alphabet, puis les voyelles, puis les premiers mots, en neuf leçons courtes. L'écriture de Rachi viendra ensuite.",
-    "caveat": "Transcription en lettres françaises, simplifiée. La prononciation de quelques lettres et voyelles change d'une communauté à l'autre : elle suit le rite choisi (chez les ashkénazes, seuls le Kamats « o » et le Tav sans point « s » sont retenus ; les autres usages varient). Outil d'étude ; à compléter avec un enseignant.",
+    "intro": "Pour apprendre à lire pas à pas : l'alphabet, les voyelles, les premiers mots, puis l'écriture de Rachi, celle du commentaire dans un Houmach ou un Talmud, en quatorze leçons courtes.",
+    "caveat": "Transcription en lettres françaises, simplifiée. La prononciation de quelques lettres et voyelles change d'une communauté à l'autre : elle suit le rite choisi (chez les ashkénazes, seuls le Kamats « o » et le Tav sans point « s » sont retenus ; les autres usages varient). Outil d'étude ; à compléter avec un enseignant. L'écriture Rachi est celle d'une police (Noto Rashi Hebrew) : les imprimeries en ont des dessins un peu différents.",
     "train": "S'entraîner : Lettres et lecture",
     "rite_label": "Prononciation selon le rite",
     "chapter_1": "Pour commencer",
@@ -8669,7 +8669,7 @@
     "compare_ask": "Ces lettres se ressemblent. Regardez bien ce qui les distingue :",
     "find_name": "Touchez la lettre qui s'appelle {name}.",
     "find_sound": "Touchez la lettre qui se lit « {tr} ».",
-    "sound_ask": "Comment se lit cette lettre ?",
+    "sound_ask": "Comment se lit cette lettre ?",
     "odd_ask": "Une lettre est différente des autres : touchez-la.",
     "pairs_ask": "Associez chaque lettre à son nom : touchez une lettre, puis son nom.",
     "read_ask": "Essayez de lire ce mot, lettre après lettre, de droite à gauche.",
@@ -8690,9 +8690,20 @@
     "compose_vowels": "Une voyelle :",
     "compare_ask_vowel": "Ces voyelles se ressemblent. Regardez bien ce qui les distingue :",
     "find_sound_syl": "Touchez la syllabe qui se lit « {tr} ».",
-    "sound_ask_syl": "Comment se lit cette syllabe ?",
+    "sound_ask_syl": "Comment se lit cette syllabe ?",
     "odd_ask_syl": "Une syllabe est différente des autres : touchez-la.",
-    "pairs_ask_syl": "Associez chaque syllabe à sa lecture : touchez une syllabe, puis sa lecture."
+    "pairs_ask_syl": "Associez chaque syllabe à sa lecture : touchez une syllabe, puis sa lecture.",
+    "chapter_6": "L'écriture Rachi",
+    "chapter_7": "Lire du Rachi",
+    "rashi_form": "en Rachi",
+    "square_form": "en lettres carrées",
+    "rashi_generic": "Elle se lit comme la lettre carrée. Regardez bien sa forme, puis retrouvez-la dans les exercices.",
+    "compare_ask_rashi": "Ces formes Rachi se ressemblent. Regardez bien ce qui les distingue :",
+    "rpick_square": "Quelle est cette lettre, en écriture carrée ?",
+    "rpick_rashi": "Quelle est cette lettre, en écriture Rachi ?",
+    "odd_ask_rashi": "Une forme Rachi est différente des autres : touchez-la.",
+    "pairs_ask_rashi": "Associez chaque forme Rachi à la même lettre en écriture carrée : touchez l'une, puis l'autre.",
+    "read_ask_rashi": "Essayez de lire ce mot en écriture Rachi, de droite à gauche."
   },
   "letgame": {
     "title": "Lettres et lecture",
@@ -8715,10 +8726,13 @@
     "next": "Manche suivante",
     "finish": "Voir le score",
     "found": "{found} manches réussies sur {total} : {score} points.",
-    "how": "Quatre formats. L'intrus : douze lettres (ou syllabes) presque identiques, une seule est différente, on a un seul essai. Les paires : quatre lettres à associer à leur nom, ou quatre syllabes à leur lecture, avec au plus deux erreurs. « Les syllabes » joue sur les voyelles. 100 points par manche réussie. Les noms et les lectures suivent le rite des Réglages. Pour apprendre d'abord, voir « Lire l'hébreu » dans l'onglet Étude.",
+    "how": "Cinq formats. L'intrus : douze lettres (ou syllabes, ou formes Rachi) presque identiques, une seule est différente, on a un seul essai. Les paires : quatre lettres à associer à leur nom, quatre syllabes à leur lecture, ou quatre formes Rachi à leur lettre carrée, avec au plus deux erreurs. « Les syllabes » joue sur les voyelles, « Écriture Rachi » sur les formes Rachi. 100 points par manche réussie. Les noms et les lectures suivent le rite des Réglages. Pour apprendre d'abord, voir « Lire l'hébreu » dans l'onglet Étude.",
     "section_syllabes": "Les syllabes",
     "line_odd_syl": "L'intrus était {odd} ({oddTr}), parmi des {base} ({baseTr}).",
     "ask_odd_syl": "Une syllabe est différente des autres : touchez-la.",
-    "ask_pairs_syl": "Associez chaque syllabe à sa lecture : touchez une syllabe, puis sa lecture."
+    "ask_pairs_syl": "Associez chaque syllabe à sa lecture : touchez une syllabe, puis sa lecture.",
+    "section_rachi": "Écriture Rachi",
+    "ask_odd_rashi": "Une forme Rachi est différente des autres : touchez-la.",
+    "ask_pairs_rashi": "Associez chaque forme Rachi à la même lettre en écriture carrée : touchez l'une, puis l'autre."
   }
 }

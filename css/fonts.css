@@ -421,3 +421,14 @@
     src: url('../assets/fonts/torah/ShlomosemiStam.woff2') format('woff2');
 }
 
+
+/* Noto Rashi Hebrew : l'écriture Rachi (celle du commentaire de Rachi dans un Houmach ou un Talmud imprimé), pour le cours « Lire l'hébreu ». Police libre (SIL OFL, voir
+   assets/fonts/torah/LICENSE-noto-rashi-hebrew.txt), sous-ensemble hébreu seulement : 7,5 Ko. Pas de voyelles, pas de guillemets hébraïques (״ vient de la police voisine). */
+@font-face {
+    font-family: 'HX Rashi';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/torah/noto-rashi-hebrew-400.woff2') format('woff2');
+    unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}

@@ -71,9 +71,9 @@ test('mots : seulement des lettres et des voyelles déjà vues ; le tav final a 
         assert.strictEqual(L.wordTr(w, 'sefarade'), w.tr);
         assert.strictEqual(L.wordTr(w, 'ashkenaze'), w.trAsh || w.tr);
     });
-    for (let n = 1; n <= L.LESSONS.length; n++) assert.ok(L.wordsOf(n).length >= 4, 'leçon ' + n + ' : trop peu de mots');
-    assert.strictEqual(L.LESSONS.length, 9);
-    assert.strictEqual(L.CHAPTERS, 5);
+    for (let n = 1; n <= 9; n++) assert.ok(L.wordsOf(n).length >= 4, 'leçon ' + n + ' : trop peu de mots');
+    assert.strictEqual(L.LESSONS.length, 14);
+    assert.strictEqual(L.CHAPTERS, 7);
 });
 
 test('leçons : chaque lettre est présentée une fois ; les cartes ont leur contenu', () => {
@@ -113,9 +113,10 @@ test('jeu : manches d\'intrus (une seule case différente, une lettre qui ressem
     L.MODES.forEach(mode => L.LEVELS.forEach(level => {
         const g = L.createGame({ mode, level, rng: seeded(7) });
         assert.ok(g.questions.length >= 5, mode + '/' + level);
+        if (mode === 'syllabes' || mode === 'rachi') return;
         const pool = L.poolOf(level).map(l => l.ch);
         g.questions.forEach(q => {
-            if (mode === 'syllabes') return;   // jouées à part, plus bas
+            if (mode === 'syllabes' || mode === 'rachi') return;   // jouées à part, plus bas
             if (q.type === 'odd') {
                 assert.strictEqual(q.cells.length, L.ODD_SIZE);
                 assert.strictEqual(q.cells.filter(c => c === q.intruder).length, 1);
@@ -262,4 +263,88 @@ test('jeu des syllabes : l\'intrus change la voyelle d\'une même consonne ; les
     const g = L.createGame({ mode: 'syllabes', rite: 'ashkenaze', rng: seeded(12) });
     g.questions.filter(q => q.type === 'pairs').forEach(q => q.items.forEach(i => { if (/\u05B8/.test(i.he) && !/\u05D4/.test(i.he)) assert.ok(i.label.endsWith('o'), i.he + ' ' + i.label); }));
     assert.strictEqual(ash.tr, 'mo');
+});
+
+// --- L'écriture Rachi ----------------------------------------------------------------------------------------------------------------------------
+test('Rachi : les 22 lettres et les 5 finales, chacune dans une seule leçon, et chacune avec sa lettre carrée', () => {
+    assert.strictEqual(L.RASHI.length, 27);
+    assert.strictEqual(new Set(L.RASHI.map(r => r.ch)).size, 27);
+    L.RASHI.forEach(r => {
+        assert.ok(r.lesson >= 10 && r.lesson <= 13, r.ch);
+        const sq = L.squareOf(r.ch);
+        assert.ok(sq, r.ch + ' : pas de lettre carrée');
+        assert.strictEqual(sq.ch.charAt(0), r.ch);
+    });
+    // Toutes les lettres du cours (hors le Sin, qui a le dessin du Chin) ont une forme Rachi.
+    L.LETTERS.filter(l => l.ch !== 'ש\u05C2').forEach(l => assert.ok(L.RASHI.some(r => L.squareOf(r.ch) === l), l.ch + ' sans forme Rachi'));
+    L.RASHI_GROUPS.forEach(g => g.letters.forEach(c => { assert.ok(L.RASHI.some(r => r.ch === c)); assert.ok(g.tips[c] && g.tips[c].length > 5, c); }));
+});
+
+test('Rachi : mots seulement avec des lettres déjà vues en Rachi ; les phrases sont à la leçon 14', () => {
+    L.RASHI_WORDS.forEach(w => {
+        Array.from(w.he).filter(c => c !== ' ').forEach(c => {
+            const r = L.RASHI.filter(x => x.ch === c)[0];
+            assert.ok(r, w.he + ' : lettre ' + c + ' absente du Rachi');
+            if (w.lesson < 14) assert.ok(r.lesson <= w.lesson, w.he + ' : « ' + c + ' » (leçon ' + r.lesson + ') dans un mot de la leçon ' + w.lesson);
+        });
+        assert.ok(!/[\u05B0-\u05C7]/.test(w.he), w.he + ' : le Rachi n\'a pas de voyelles');
+        assert.ok(w.tr && w.fr);
+        if (/ת(\s|$)/.test(w.he)) assert.ok(w.trAsh, w.he + ' : tav final sans lecture ashkénaze');
+        assert.strictEqual(L.wordTr(w, 'ashkenaze'), w.trAsh || w.tr);
+    });
+    for (let n = 10; n <= 14; n++) assert.ok(L.rashiWordsOf(n).length >= 4, 'leçon ' + n);
+});
+
+test('leçons Rachi : fiches de chaque lettre, exercices bien formés dans les deux sens', () => {
+    const seen = {};
+    for (let n = 10; n <= 14; n++) {
+        for (let seed = 1; seed <= 12; seed++) {
+            const cards = L.lessonCards(n, 'sefarade', seeded(seed * 17 + n));
+            assert.strictEqual(cards[0].kind, 'intro');
+            assert.deepStrictEqual(cards.filter(c => c.kind === 'rletter').map(c => c.ch), L.rashiOf(n).map(r => r.ch));
+            if (seed === 1) cards.filter(c => c.kind === 'rletter').forEach(c => { assert.ok(!seen[c.ch]); seen[c.ch] = true; assert.ok(c.name); });
+            cards.forEach(c => {
+                if (c.kind === 'rpick') {
+                    assert.ok(['toSquare', 'toRashi'].includes(c.dir));
+                    assert.strictEqual(c.options.length, 4);
+                    assert.strictEqual(new Set(c.options).size, 4);
+                    assert.ok(c.options.includes(c.answer));
+                    c.options.forEach(o => assert.ok(L.RASHI.some(r => r.ch === o && r.lesson <= Math.min(n, 13))));
+                }
+                if (c.kind === 'odd') { assert.ok(c.rashi); assert.strictEqual(c.cells[c.index], c.odd); assert.strictEqual(c.cells.filter(x => x === c.odd).length, 1); assert.notStrictEqual(c.base, c.odd); }
+                if (c.kind === 'pairs') { assert.ok(c.rashi); assert.strictEqual(new Set(c.items.map(i => i.id)).size, L.PAIRS_SIZE); c.items.forEach(i => assert.ok(i.labelHe && i.rashi && i.he === i.label)); }
+                if (c.kind === 'read') { assert.ok(c.rashi); assert.strictEqual(c.word.lesson, n); }
+                if (c.kind === 'compare') { assert.ok(c.rashi); c.items.forEach(i => assert.ok(i.tip)); }
+            });
+        }
+    }
+    assert.strictEqual(Object.keys(seen).length, 27);
+});
+
+test('jeu Rachi : intrus parmi des formes voisines, paires forme Rachi / lettre carrée', () => {
+    const g = L.createGame({ mode: 'rachi', rng: seeded(21) });
+    assert.ok(g.questions.length >= 6);
+    g.questions.forEach(q => {
+        assert.ok(q.rashi);
+        if (q.type === 'odd') {
+            assert.strictEqual(q.cells.length, L.ODD_SIZE);
+            assert.strictEqual(q.cells.filter(c => c === q.intruder).length, 1);
+            assert.strictEqual(q.cells[q.answer], q.intruder);
+            const grp = L.RASHI_GROUPS.filter(x => x.id === q.group)[0];
+            assert.ok(grp.letters.includes(q.base) && grp.letters.includes(q.intruder));
+        } else {
+            assert.strictEqual(q.items.length, L.PAIRS_SIZE);
+            assert.strictEqual(new Set(q.items.map(i => i.id)).size, L.PAIRS_SIZE);
+        }
+    });
+    g.questions.forEach(q => { assert.deepStrictEqual(L.answer(g, q.type === 'odd' ? q.answer : 1), ['right']); L.next(g); });
+    assert.strictEqual(g.score, g.questions.length * 100);
+});
+
+test('Rachi : la police est dans le dépôt, avec sa licence, et chargée par fonts.css', () => {
+    const root = path.join(__dirname, '..');
+    assert.ok(fs.existsSync(path.join(root, 'assets/fonts/torah/noto-rashi-hebrew-400.woff2')));
+    assert.match(fs.readFileSync(path.join(root, 'assets/fonts/torah/LICENSE-noto-rashi-hebrew.txt'), 'utf8'), /SIL OPEN FONT LICENSE/i);
+    assert.match(fs.readFileSync(path.join(root, 'css/fonts.css'), 'utf8'), /font-family: 'HX Rashi'[\s\S]*noto-rashi-hebrew-400\.woff2/);
+    assert.ok(fs.statSync(path.join(root, 'assets/fonts/torah/noto-rashi-hebrew-400.woff2')).size < 20000, 'police trop lourde');
 });

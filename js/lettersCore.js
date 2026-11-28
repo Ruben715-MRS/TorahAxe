@@ -184,9 +184,14 @@
         { n: 6, chapter: 4, title: 'Les voyelles : a, é, i', intro: 'Les voyelles sont de petits signes posés sous (ou sur) la consonne : on lit d\'abord la consonne, puis la voyelle qui lui est attachée. Cinq voyelles pour commencer, toutes sous la lettre : deux se lisent « a » (on les distingue à leur forme), les autres « è », « é » et « i ».' },
         { n: 7, chapter: 4, title: 'Les voyelles : o et ou', intro: 'Pour « o » et « ou », la voyelle peut être un simple point, ou le Vav lui-même : un Vav avec un point au-dessus se lit « o », un Vav avec un point au milieu se lit « ou ».' },
         { n: 8, chapter: 4, title: 'Chéva, Yod et Hé muets', intro: 'Deux petits points l\'un au-dessus de l\'autre sous une lettre : le Chéva, un « é » très bref (ou rien du tout). Et quelques lettres, le Yod et le Hé, qui ne se lisent pas : elles allongent seulement la voyelle qui les précède.' },
-        { n: 9, chapter: 5, title: 'Syllabes et premiers mots', intro: 'Vous connaissez les lettres et les voyelles : on assemble. Une consonne plus une voyelle font une syllabe ; plusieurs syllabes font un mot. Lisez de droite à gauche, syllabe après syllabe.' }
+        { n: 9, chapter: 5, title: 'Syllabes et premiers mots', intro: 'Vous connaissez les lettres et les voyelles : on assemble. Une consonne plus une voyelle font une syllabe ; plusieurs syllabes font un mot. Lisez de droite à gauche, syllabe après syllabe.' },
+        { n: 10, chapter: 6, title: 'Découvrir l\'écriture Rachi', intro: 'Dans un Houmach ou un Talmud imprimé, le texte est en lettres carrées, et le commentaire de Rachi dans une autre écriture : l\'écriture Rachi. Rachi ne l\'a pas écrite lui-même : elle porte son nom parce que son commentaire est imprimé ainsi depuis les premières éditions, à la fin du XVe siècle. Ce sont les mêmes lettres, avec les mêmes sons, mais dessinées autrement, et sans voyelles. Huit lettres pour commencer, parmi les plus proches des lettres carrées.' },
+        { n: 11, chapter: 6, title: 'Traits et lettres finales', intro: 'Beaucoup de lettres, en Rachi, sont de simples traits : Vav, Zayin, Yod, et les finales qui descendent sous la ligne. Elles se ressemblent : on apprend à les distinguer.' },
+        { n: 12, chapter: 6, title: 'Des lettres qui changent beaucoup', intro: 'Cinq lettres dont la forme Rachi est très éloignée de la forme carrée : on ne peut pas les deviner, il faut les reconnaître. Regardez-les bien.' },
+        { n: 13, chapter: 6, title: 'Rondeurs et dernières lettres', intro: 'Les dernières lettres : les formes rondes (Samekh, Mem final), le Mem, le Kaf, le Pé, le Tsadi, et le Chin, très différent de la lettre carrée.' },
+        { n: 14, chapter: 7, title: 'Lire du Rachi', intro: 'On lit ! Des mots, puis des morceaux du tout début du commentaire de Rachi sur la Torah (Béréchit 1:1). Chaque mot est en écriture Rachi, sa lecture et sa traduction apparaissent ensuite, avec les lettres carrées pour vérifier.' }
     ];
-    var CHAPTERS = 5;
+    var CHAPTERS = 7;
 
     function lesson(n) { return LESSONS[n - 1] || null; }
     function lettersOf(n) { return LETTERS.filter(function (l) { return l.lesson === n; }); }
@@ -272,6 +277,63 @@
         return out;
     }
 
+    // --- L'écriture Rachi --------------------------------------------------------------------------------------------------------------------------
+    // Ce sont les mêmes lettres, dans une autre écriture (la police « HX Rashi », Noto Rashi Hebrew) : aucune lettre nouvelle, donc aucun son nouveau. Chaque lettre est donnée par sa forme
+    // CARRÉE (ch) ; le Chin est ici sans point, comme dans un texte non vocalisé (la lettre carrée du cours est, elle, avec son point). `note` : ce qu'on voit sur la forme Rachi,
+    // seulement quand c'est sûr (relevé sur le dessin de la police) ; les autres lettres sont à reconnaître sans description.
+    var RASHI = [
+        { ch: 'ל', lesson: 10, note: 'La plus haute des lettres, comme en écriture carrée.' },
+        { ch: 'ק', lesson: 10, note: 'Une longue jambe descend sous la ligne.' },
+        { ch: 'ח', lesson: 10, note: 'Une arche posée sur deux jambes.' },
+        { ch: 'ת', lesson: 10, note: 'Comme le \'Het, avec un pied qui dépasse à gauche.' },
+        { ch: 'ט', lesson: 10 }, { ch: 'ע', lesson: 10 }, { ch: 'ג', lesson: 10 }, { ch: 'נ', lesson: 10 },
+        { ch: 'י', lesson: 11, note: 'Une petite virgule en haut de la ligne.' },
+        { ch: 'ו', lesson: 11, note: 'Un simple trait courbé.' },
+        { ch: 'ז', lesson: 11, note: 'Un trait droit, avec une petite barre en haut.' },
+        { ch: 'ן', lesson: 11, note: 'Un long trait droit, qui descend sous la ligne.' },
+        { ch: 'ך', lesson: 11, note: 'Un long trait qui descend sous la ligne, avec une barre en haut.' },
+        { ch: 'ף', lesson: 11 }, { ch: 'ץ', lesson: 11 },
+        { ch: 'א', lesson: 12 }, { ch: 'ב', lesson: 12 }, { ch: 'ד', lesson: 12 }, { ch: 'ה', lesson: 12 }, { ch: 'ר', lesson: 12 },
+        { ch: 'ס', lesson: 13, note: 'Un ovale avec une petite pointe en bas à gauche.' },
+        { ch: 'ם', lesson: 13, note: 'Un ovale fermé, sans pointe.' },
+        { ch: 'ש', lesson: 13, note: 'Très éloignée du Chin carré : une forme anguleuse. Sans point, on devine « ch » ou « s » d\'après le mot.' },
+        { ch: 'כ', lesson: 13 }, { ch: 'מ', lesson: 13 }, { ch: 'פ', lesson: 13 }, { ch: 'צ', lesson: 13 }
+    ];
+    var BY_RASHI = {};
+    RASHI.forEach(function (r) { BY_RASHI[r.ch] = r; });
+    // La lettre du cours (forme carrée, avec ses sons et son nom) qui correspond à une forme Rachi.
+    function squareOf(ch) { return BY_CH[ch === 'ש' ? 'ש\u05C1' : ch]; }
+    function rashiOf(n) { return RASHI.filter(function (r) { return r.lesson === n; }); }
+    function rashiUpTo(n) { return RASHI.filter(function (r) { return r.lesson <= n; }); }
+
+    // Les lettres dont la forme Rachi se ressemble (celles dont on sait dire la différence).
+    var RASHI_GROUPS = [
+        { id: 'ht', letters: ['ח', 'ת'], tips: { 'ח': 'une arche posée sur deux jambes', 'ת': 'une arche, avec un pied qui dépasse à gauche' } },
+        { id: 'vzn', letters: ['ו', 'ז', 'ן'], tips: { 'ו': 'un trait courbé', 'ז': 'un trait droit avec une petite barre en haut', 'ן': 'un long trait droit qui descend sous la ligne' } },
+        { id: 'sm', letters: ['ס', 'ם'], tips: { 'ס': 'un ovale avec une petite pointe en bas à gauche', 'ם': 'un ovale fermé, sans pointe' } }
+    ];
+    function rgroupLesson(g) { return Math.max.apply(null, g.letters.map(function (c) { return BY_RASHI[c].lesson; })); }
+
+    // Des mots en écriture Rachi (sans voyelles) : `lesson` est la leçon Rachi où ils apparaissent (leurs lettres sont déjà vues). Aux leçons 10 à 13 : des mots courts ; à la leçon 14 : des
+    // morceaux du commentaire de Rachi sur Béréchit 1:1 (« Bereshit bara. Amar Rabbi Yits'hak… »). trAsh : kamats lu « o », tav sans point lu « s ».
+    var RASHI_WORDS = [
+        { he: 'חג', tr: '\'hag', fr: 'fête', lesson: 10 }, { he: 'טל', tr: 'tal', fr: 'rosée', lesson: 10 }, { he: 'גל', tr: 'gal', fr: 'vague', lesson: 10 },
+        { he: 'קל', tr: 'kal', fr: 'léger', lesson: 10 }, { he: 'נח', tr: 'No\'ha', fr: 'Noé', lesson: 10 }, { he: 'לח', tr: 'la\'h', fr: 'humide', lesson: 10 },
+        { he: 'גן', tr: 'gan', fr: 'jardin', lesson: 11 }, { he: 'עץ', tr: 'ets', fr: 'arbre', lesson: 11 }, { he: 'קץ', tr: 'kets', fr: 'fin', lesson: 11 },
+        { he: 'זוג', tr: 'zoug', fr: 'couple', lesson: 11 }, { he: 'קול', tr: 'kol', fr: 'voix', lesson: 11 }, { he: 'חוג', tr: '\'houg', fr: 'cercle', lesson: 11 },
+        { he: 'אב', tr: 'av', fr: 'père', lesson: 12 }, { he: 'דג', tr: 'dag', fr: 'poisson', lesson: 12 }, { he: 'הר', tr: 'har', fr: 'montagne', lesson: 12 },
+        { he: 'אור', tr: 'or', fr: 'lumière', lesson: 12 }, { he: 'ארץ', tr: 'érèts', fr: 'terre', lesson: 12 }, { he: 'דרך', tr: 'dérèkh', fr: 'chemin', lesson: 12 },
+        { he: 'שלום', tr: 'chalom', fr: 'paix, bonjour', lesson: 13 }, { he: 'מלך', tr: 'mélèkh', fr: 'roi', lesson: 13 }, { he: 'ספר', tr: 'séfèr', fr: 'livre', lesson: 13 },
+        { he: 'פסח', tr: 'Péssa\'h', fr: 'Pessah', lesson: 13 }, { he: 'צום', tr: 'tsom', fr: 'jeûne', lesson: 13 }, { he: 'משה', tr: 'Moché', fr: 'Moïse', lesson: 13 },
+        { he: 'בראשית ברא', tr: 'béréchit bara', trAsh: 'béréchis boro', fr: 'au commencement il créa : le mot-titre du premier commentaire', lesson: 14 },
+        { he: 'אמר רבי יצחק', tr: 'amar rabbi Yits\'hak', trAsh: 'omar rabbi Yits\'hak', fr: 'a dit Rabbi Yits\'hak', lesson: 14 },
+        { he: 'לא היה צריך', tr: 'lo haya tsarikh', trAsh: 'lo hoyo tsorikh', fr: 'il n\'était pas nécessaire', lesson: 14 },
+        { he: 'מצוה ראשונה', tr: 'mitsva richona', trAsh: 'mitsvo richono', fr: 'première mitsva', lesson: 14 },
+        { he: 'דיבור המתחיל', tr: 'dibbour hamat\'hil', trAsh: 'dibbour hamas\'hil', fr: 'le mot qui commence : le mot-titre de chaque commentaire de Rachi', lesson: 14 },
+        { he: 'ישראל', tr: 'Yisraël', trAsh: 'Yisroël', fr: 'Israël', lesson: 14 }
+    ];
+    function rashiWordsOf(n) { return RASHI_WORDS.filter(function (w) { return w.lesson === n; }); }
+
     // --- Les cartes d'une leçon ------------------------------------------------------------------------------------------------------------------
     // Une carte : { kind, … }. Les cartes à réponse ont `options` (les lettres ou les sons proposés), `answer` (la bonne) ; elles se refont jusqu'à la bonne réponse.
     //   intro   { text }
@@ -284,6 +346,9 @@
     //   odd     { cells, index, base, odd }   la lettre (la syllabe) différente, dans une rangée de six (index : sa place)
     //   pairs   { items: [{ id, he, label }] } associer quatre lettres à leur nom, ou quatre syllabes à leur lecture
     //   compose { tr, ch, vtr, consonants, vowels: [{ id, label, tr }] }   écrire une syllabe en choisissant sa consonne et sa voyelle
+    //   rletter { ch, name, tr, note }        la fiche d'une lettre en écriture Rachi (leçons 10 à 13)
+    //   rpick   { dir, shown, answer, options } d'une forme Rachi à la lettre carrée (dir 'toSquare'), ou l'inverse ('toRashi')
+    //   (`rashi: true` sur compare, odd, pairs et read : les formes sont en écriture Rachi)
     //   read    { word }                      lire un mot, puis voir sa lecture
     function pickDistinct(pool, target, n, rng) {
         return Quiz.shuffle(pool.filter(function (l) { return l.ch !== target.ch; }), rng).slice(0, n);
@@ -335,6 +400,7 @@
     function lessonCards(n, rite, rng) {
         var l = lesson(n);
         if (!l) return [];
+        if (n >= 10) return rashiCards(n, rite, rng);
         if (n >= 6) return vowelCards(n, rite, rng);
         var cards = [{ kind: 'intro', text: l.intro }];
         var mine = lettersOf(n);
@@ -400,6 +466,49 @@
         return cards;
     }
 
+    // Les leçons Rachi (10 à 14) : une fiche par lettre (la forme Rachi en grand, la forme carrée à côté), les formes qui se ressemblent, puis des exercices dans les deux sens
+    // (reconnaître la lettre carrée d'une forme Rachi, et l'inverse), l'intrus, les paires, et la lecture de mots en Rachi.
+    function rashiCards(n, rite, rng) {
+        var cards = [{ kind: 'intro', text: lesson(n).intro }];
+        var mine = rashiOf(n);
+        var pool = rashiUpTo(Math.min(n, 13));
+        mine.forEach(function (r) {
+            var sq = squareOf(r.ch);
+            cards.push({ kind: 'rletter', ch: r.ch, name: nameOf(sq, rite), tr: soundOf(sq, rite), note: r.note || '' });
+        });
+        RASHI_GROUPS.filter(function (g) { return rgroupLesson(g) === n; }).forEach(function (g) {
+            cards.push({ kind: 'compare', rashi: true, items: g.letters.map(function (ch) { return { he: ch, name: nameOf(squareOf(ch), rite), tip: g.tips[ch] }; }) });
+        });
+        var targets = Quiz.shuffle(mine.length ? mine : pool, rng);
+        // Deux sens : d'une forme Rachi vers la lettre carrée, puis de la lettre carrée vers la forme Rachi. Les propositions sont de préférence des formes qui se ressemblent.
+        targets.slice(0, 3).forEach(function (r, i) { cards.push(rpickCard(pool, r.ch, i % 2 === 0 ? 'toSquare' : 'toRashi', rng)); });
+        targets.slice(3, 5).forEach(function (r, i) { cards.push(rpickCard(pool, r.ch, i % 2 === 0 ? 'toRashi' : 'toSquare', rng)); });
+        var groups = RASHI_GROUPS.filter(function (g) { return rgroupLesson(g) <= n && (n >= 13 || g.letters.some(function (c) { return BY_RASHI[c].lesson === n; })); });
+        Quiz.shuffle(groups, rng).slice(0, 2).forEach(function (g) {
+            var pair = Quiz.shuffle(g.letters, rng);
+            var grid = oddCells(pair[0], pair[1], 6, rng);
+            cards.push({ kind: 'odd', rashi: true, base: pair[0], odd: pair[1], cells: grid.cells, index: grid.index, group: g.id });
+        });
+        if (n < 14) cards.push({ kind: 'pairs', rashi: true, items: rashiItems(Quiz.shuffle(mine.length >= PAIRS_SIZE ? mine : pool, rng).slice(0, PAIRS_SIZE).map(function (r) { return r.ch; })) });
+        else cards.push({ kind: 'pairs', rashi: true, items: rashiItems(Quiz.shuffle(RASHI, rng).slice(0, PAIRS_SIZE).map(function (r) { return r.ch; })) });
+        Quiz.shuffle(rashiWordsOf(n), rng).slice(0, n === 14 ? 6 : 4).forEach(function (w) { cards.push({ kind: 'read', rashi: true, word: w }); });
+        return cards;
+    }
+
+    // « Quelle est cette forme en lettre carrée ? » (dir 'toSquare') ou l'inverse (dir 'toRashi') : quatre propositions, dont des formes voisines (celles du groupe, s'il y en a un).
+    function rpickCard(pool, ch, dir, rng) {
+        var mates = [];
+        RASHI_GROUPS.forEach(function (g) { if (g.letters.indexOf(ch) >= 0) g.letters.forEach(function (c) { if (c !== ch && mates.indexOf(c) < 0 && BY_RASHI[c] && pool.some(function (p) { return p.ch === c; })) mates.push(c); }); });
+        var others = Quiz.shuffle(pool.map(function (r) { return r.ch; }).filter(function (c) { return c !== ch && mates.indexOf(c) < 0; }), rng);
+        var wrong = Quiz.shuffle(mates, rng).concat(others).slice(0, 3);
+        return { kind: 'rpick', dir: dir, shown: ch, answer: ch, options: Quiz.shuffle(wrong.concat(ch), rng) };
+    }
+
+    // Les paires de la forme Rachi et de la forme carrée.
+    function rashiItems(chars) {
+        return chars.map(function (ch) { return { id: ch, he: ch, label: ch, rashi: true, labelHe: true }; });
+    }
+
     // Écrire une syllabe : choisir sa consonne parmi quatre, sa voyelle parmi quatre. Bonne réponse : la bonne consonne, et une voyelle qui se lit pareil (Patah et Kamats se lisent
     // tous deux « a » chez les séfarades).
     function composeCard(ch, v, pool, rite, rng) {
@@ -442,7 +551,7 @@
     // --- Les jeux --------------------------------------------------------------------------------------------------------------------------------
     // Deux niveaux de lettres : les 18 premières (leçons 1 à 3) ou toutes (22 lettres et les 5 finales). Le mode « syllabes » joue sur les voyelles et n'a pas de niveau.
     var LEVELS = ['debut', 'toutes'];
-    var MODES = ['all', 'paires', 'intrus', 'syllabes'];
+    var MODES = ['all', 'paires', 'intrus', 'syllabes', 'rachi'];
     var PAIRS_SIZE = 4;            // paires associées par manche
     var PAIRS_MAX_ERRORS = 2;      // au plus deux erreurs pour que la manche compte
     var ODD_SIZE = 12;             // cases d'une grille d'intrus
@@ -450,7 +559,8 @@
         all: ['odd', 'pairs', 'odd', 'odd', 'pairs', 'odd', 'pairs', 'odd'],
         paires: ['pairs', 'pairs', 'pairs', 'pairs', 'pairs'],
         intrus: ['odd', 'odd', 'odd', 'odd', 'odd', 'odd', 'odd', 'odd', 'odd', 'odd'],
-        syllabes: ['odd', 'pairs', 'odd', 'odd', 'pairs', 'odd', 'pairs', 'odd']
+        syllabes: ['odd', 'pairs', 'odd', 'odd', 'pairs', 'odd', 'pairs', 'odd'],
+        rachi: ['odd', 'pairs', 'odd', 'odd', 'pairs', 'odd', 'pairs', 'odd']
     };
 
     function poolOf(level) { return level === 'toutes' ? LETTERS.slice() : lettersUpTo(3); }
@@ -489,6 +599,26 @@
         return { type: 'pairs', id: 'sp' + items.map(function (i) { return i.he; }).join(''), syl: true, items: items, options: [0, 1], answer: 0 };
     }
 
+    // Une grille d'intrus en écriture Rachi : une forme répétée onze fois, la forme voisine une fois.
+    function qRashiOdd(used, rng) {
+        var couples = [];
+        RASHI_GROUPS.forEach(function (g) { g.letters.forEach(function (a) { g.letters.forEach(function (b) { if (a !== b) couples.push({ base: a, odd: b, group: g }); }); }); });
+        var fresh = couples.filter(function (c) { return !used[c.base + c.odd]; });
+        var c = Quiz.shuffle(fresh.length ? fresh : couples, rng)[0];
+        used[c.base + c.odd] = true;
+        var grid = oddCells(c.base, c.odd, ODD_SIZE, rng);
+        return { type: 'odd', rashi: true, id: 'ro' + c.base + c.odd + grid.index, base: c.base, intruder: c.odd, group: c.group.id, cells: grid.cells, options: grid.cells, answer: grid.index };
+    }
+
+    // Une manche de paires en écriture Rachi : quatre formes Rachi à associer à leur lettre carrée.
+    function qRashiPairs(used, rng) {
+        var fresh = RASHI.filter(function (r) { return !used[r.ch]; });
+        var source = fresh.length >= PAIRS_SIZE ? fresh : RASHI;
+        var chars = Quiz.shuffle(source, rng).slice(0, PAIRS_SIZE).map(function (r) { return r.ch; });
+        chars.forEach(function (c) { used[c] = true; });
+        return { type: 'pairs', rashi: true, id: 'rp' + chars.join(''), items: rashiItems(chars), options: [0, 1], answer: 0 };
+    }
+
     function pick(mode, level, rng, rite) {
         var pool = poolOf(level);
         var usedOdd = {};
@@ -497,6 +627,7 @@
         Quiz.shuffle(PLANS[mode] || PLANS.all, rng).forEach(function (type) {
             var q;
             if (mode === 'syllabes') q = type === 'odd' ? qSylOdd(VOWEL_GROUPS, usedOdd, rite, rng) : qSylPairs(rite, rng);
+            else if (mode === 'rachi') q = type === 'odd' ? qRashiOdd(usedOdd, rng) : qRashiPairs(usedPairs, rng);
             else q = type === 'odd' ? qOdd(pool, usedOdd, rng) : qPairs(pool, usedPairs, rite, rng);
             if (q) out.push(q);
         });
@@ -525,18 +656,18 @@
     function pairTiles(items, rng) {
         var tiles = [];
         items.forEach(function (it) {
-            tiles.push({ id: it.id, side: 'letter', text: it.he });
-            tiles.push({ id: it.id, side: 'name', text: it.label });
+            tiles.push({ id: it.id, side: 'letter', text: it.he, rashi: !!it.rashi });
+            tiles.push({ id: it.id, side: 'name', text: it.label, hebrew: !!it.labelHe });
         });
         return Quiz.shuffle(tiles, rng);
     }
 
     return {
         LETTERS: LETTERS, GROUPS: GROUPS, WORDS: WORDS, LESSONS: LESSONS, CHAPTERS: CHAPTERS, LEVELS: LEVELS, MODES: MODES, ROUNDS: Quiz.ROUNDS, POINTS: Quiz.POINTS,
-        VOWELS: VOWELS, VOWEL_GROUPS: VOWEL_GROUPS, SYL_CONSONANTS: SYL_CONSONANTS,
+        VOWELS: VOWELS, VOWEL_GROUPS: VOWEL_GROUPS, SYL_CONSONANTS: SYL_CONSONANTS, RASHI: RASHI, RASHI_GROUPS: RASHI_GROUPS, RASHI_WORDS: RASHI_WORDS,
         PAIRS_SIZE: PAIRS_SIZE, PAIRS_MAX_ERRORS: PAIRS_MAX_ERRORS, ODD_SIZE: ODD_SIZE,
         byChar: byChar, nameOf: nameOf, soundOf: soundOf, wordTr: wordTr, vowel: vowel, vowelSound: vowelSound, syllable: syllable, lesson: lesson, lettersOf: lettersOf, lettersUpTo: lettersUpTo, wordsOf: wordsOf,
-        groupsOf: groupsOf, groupsWithin: groupsWithin, vowelsOf: vowelsOf, vowelsUpTo: vowelsUpTo,
+        groupsOf: groupsOf, groupsWithin: groupsWithin, vowelsOf: vowelsOf, vowelsUpTo: vowelsUpTo, rashiOf: rashiOf, rashiUpTo: rashiUpTo, squareOf: squareOf, rashiWordsOf: rashiWordsOf,
         lessonCards: lessonCards, oddCells: oddCells, pairTiles: pairTiles, poolOf: poolOf, qOdd: qOdd, qPairs: qPairs, qSylOdd: qSylOdd, qSylPairs: qSylPairs, pick: pick, createGame: createGame, question: question, answer: answer, next: next
     };
 }));
