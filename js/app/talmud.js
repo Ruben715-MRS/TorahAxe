@@ -357,6 +357,7 @@ function talmudRenderCommPanel() {
         box.disabled = !available.includes(comm);
         box.parentElement.hidden = !available.includes(comm);   // un exégète qui ne couvre pas le traité n'est pas proposé : la liste reste courte
     });
+    RashiScript.mount(toolEl('tool-talmud-rashiscript'), talmudRender, available.map(c => c.id));
     const active = talmudCommActive();
     const parts = [t('tools.talmud_options')];
     if (active.length) parts.push(active.map(c => c.name).join(', '));
@@ -370,8 +371,9 @@ function talmudComment(comm, raw) {
     p.style.setProperty('--comm-color', comm.color);
     p.lang = 'he';
     p.dir = 'rtl';
+    const script = RashiScript.mark(p, comm.id);   // écriture Rachi (réglage partagé : js/app/rashi-script.js)
     TalmudCore.parseComment(raw).forEach(part => {
-        const text = talmudVow(part.s);
+        const text = script ? RashiScript.text(part.s, talmudState.vowels) : talmudVow(part.s);
         if (part.k) p.appendChild(talmudNode(part.k, '', text));
         else p.appendChild(document.createTextNode(text));
     });

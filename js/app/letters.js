@@ -7,24 +7,13 @@
 // `LettersUI.pairsBoard`), repris par le jeu « Lettres et lecture » (js/app/letters-game.js). Tout ce qui vient des données passe par textContent.
 
 const LETTERS_KEY = 'torahaxe_letters_v1';
-const RASHI_FONT_KEY = 'torahaxe_rashi_font_v1';   // 'imprime' (par défaut) ou 'noto'
-
-// La police de l'écriture Rachi : appliquée au document (<html data-rashi-font>), lue par le CSS. La police imprimée est celle par défaut ; Noto Rashi Hebrew est libre de droits.
-function lettersRashiFont() {
-    const raw = QuizUI.loadPrefs(RASHI_FONT_KEY);
-    return raw && raw.font === 'noto' ? 'noto' : 'imprime';
-}
-function lettersRashiFontApply() {
-    if (lettersRashiFont() === 'noto') document.documentElement.setAttribute('data-rashi-font', 'noto');
-    else document.documentElement.removeAttribute('data-rashi-font');
-}
+// La police de l'écriture Rachi (imprimée par défaut, ou Noto) est un réglage partagé avec les commentaires du Tanakh, de la Michna et du Talmud : js/app/rashi-script.js.
+function lettersRashiFont() { return RashiScript.getFont(); }
 function lettersRashiFontSet(font) {
-    QuizUI.savePrefs(RASHI_FONT_KEY, { font: font === 'noto' ? 'noto' : 'imprime' });
-    lettersRashiFontApply();
+    RashiScript.setFont(font);
     lettersRiteDraw();
     lettersMenuDraw();
 }
-lettersRashiFontApply();
 
 const LettersUI = (function () {
     'use strict';

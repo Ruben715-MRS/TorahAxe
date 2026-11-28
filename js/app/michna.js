@@ -269,6 +269,7 @@ function michnaRenderCommPanel() {
         box.checked = !!michnaState.comm[comm.id];
         box.disabled = !available.includes(comm);
     });
+    RashiScript.mount(toolEl('tool-michna-rashiscript'), michnaRender, available.map(c => c.id));
     const active = michnaCommActive();
     toolEl('tool-michna-comm-summary').textContent = active.length
         ? t('tools.tanakh_comm_title') + ' · ' + (active.length <= 3 ? active.map(c => c.name).join(', ') : active.length)
@@ -281,8 +282,9 @@ function michnaComment(comm, raw) {
     p.style.setProperty('--comm-color', comm.color);
     p.lang = 'he';
     p.dir = 'rtl';
+    const script = RashiScript.mark(p, comm.id);   // écriture Rachi (réglage partagé : js/app/rashi-script.js)
     MichnaCore.parseComment(raw).forEach(part => {
-        const text = michnaVow(part.s);
+        const text = script ? RashiScript.text(part.s, michnaState.vowels) : michnaVow(part.s);
         if (part.k) p.appendChild(michnaNode(part.k, '', text));
         else p.appendChild(document.createTextNode(text));
     });

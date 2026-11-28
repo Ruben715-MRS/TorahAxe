@@ -199,7 +199,9 @@ def main(src, dst):
     opts.glyph_names = False
     sub = subset.load_font(tmp, opts)
     s = subset.Subsetter(opts)
-    keep = list(range(0x20, 0x40)) + [0x2013, 0x2014, 0x5BE, 0x5F3, 0x5F4] + list(range(0x5B0, 0x5C8)) + list(range(0x5D0, 0x5EB))
+    # Pas U+2013 ni U+2014 : à ces emplacements la police d'origine range des lettres en double (jeu de 0x80 à 0x9F), pas des tirets ; les tirets viennent de la police voisine.
+    # Ni # & < > : leurs glyphes sont vides dans la police d'origine.
+    keep = [u for u in range(0x20, 0x40) if u not in (0x23, 0x26, 0x3C, 0x3E)] + [0x5BE, 0x5F3, 0x5F4] + list(range(0x5B0, 0x5C8)) + list(range(0x5D0, 0x5EB))
     s.populate(unicodes=[u for u in keep if u in unicode_map or u in old])
     s.subset(sub)
     subset.save_font(sub, dst, opts)

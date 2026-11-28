@@ -16,35 +16,95 @@ test('écriture Rachi : les accents et signes que la police ne pose pas sont ret
     assert.strictEqual(T.rashiScriptText('abc, (שלום) "x"', 'full'), 'abc, (שלום) "x"', 'le reste est intact');
 });
 
-test('écriture Rachi : dans tout le commentaire de Rachi, plus aucun signe que la police ne sait pas poser', () => {
-    const files = fs.readdirSync(path.join(root, 'data/tanakh')).filter(f => /^rashi-[a-z]/.test(f) && !f.startsWith('rashi-fr-'));
-    assert.ok(files.length >= 20, 'fichiers de Rachi');
-    const strip = s => s.replace(/<[^>]+>/g, '');
-    let checked = 0;
+// Les signes hébraïques (U+0591 à U+05C7) qui se trouvent dans les commentaires d'un dossier de données, sans lire le texte lettre à lettre : l'ensemble des signes distincts.
+function marksIn(dir, filePattern) {
+    const found = new Set();
+    const files = fs.readdirSync(path.join(root, dir)).filter(f => filePattern.test(f));
     files.forEach(f => {
-        const raw = strip(fs.readFileSync(path.join(root, 'data/tanakh', f), 'utf8'));
-        const out = T.rashiScriptText(raw, 'full');
-        for (const c of out) {
-            const u = c.codePointAt(0);
-            if (u >= 0x591 && u <= 0x5C7) { assert.ok(SUPPORTED.has(u), f + ' : U+' + u.toString(16) + ' ne serait pas dans la police'); checked++; }
-        }
+        const raw = fs.readFileSync(path.join(root, dir, f), 'utf8');
+        const m = raw.match(/[֑-ׇ]/g);
+        if (m) m.forEach(c => found.add(c));
     });
-    assert.ok(checked > 1000000, 'beaucoup de signes vérifiés');
+    return { found, count: files.length };
+}
+
+test('écriture Rachi : dans tous les commentaires (Tanakh, Michna, Talmud), plus aucun signe que la police ne sait pas poser', () => {
+    const sources = [
+        ['data/tanakh', /^(rashi|rashbam|ibnezra|radak|ramban|baalhaturim|daatzekenim|abarbanel|sforno|kliyakar|orhachaim|malbim|netziv)-[a-z0-9-]+\.json$/],
+        ['data/michna', /^(rambam|rash|bartenura|melekhet|tyt|gra|tiferet)-[a-z-]+\.json$/],
+        ['data/talmud', /^(rashi|rashbam|ran|rabbeinu-gershom|tosafot)-[a-z-]+\.json$/]
+    ];
+    sources.forEach(([dir, pattern]) => {
+        const { found, count } = marksIn(dir, pattern);
+        assert.ok(count >= 20, dir + ' : fichiers de commentaires trouvés (' + count + ')');
+        const out = T.rashiScriptText(Array.from(found).join(''), 'full');
+        for (const c of out) assert.ok(SUPPORTED.has(c.codePointAt(0)), dir + ' : U+' + c.codePointAt(0).toString(16) + ' ne serait pas dans la police');
+        // Ce que la police ne pose pas est bien retiré, sans toucher aux signes qu'elle pose.
+        for (const c of found) assert.strictEqual(out.includes(c), SUPPORTED.has(c.codePointAt(0)), dir + ' : U+' + c.codePointAt(0).toString(16));
+    });
 });
 
-test('écriture Rachi : le réglage du lecteur du Tanakh est branché (case, fonction, mémoire, textes, style)', () => {
-    const app = fs.readFileSync(path.join(root, 'js/app/tanakh.js'), 'utf8');
-    const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-    const ui = JSON.parse(fs.readFileSync(path.join(root, 'ui/fr.json'), 'utf8'));
-    const css = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8');
-    assert.match(app, /function tanakhToggleRashiScript\(/);
-    assert.match(app, /torahaxe_tanakh_rashiscript_v1/);
-    assert.match(app, /comm\.id === 'rashi' && lang === 'he' && tanakhRashiScript/);
-    assert.match(app, /TorahCore\.rashiScriptText\(/);
-    ['tool-tanakh-rashiscript', 'tool-tanakh-rashiscript-label'].forEach(id => assert.ok(html.includes('id="' + id + '"'), id));
-    ['tanakh_rashiscript', 'tanakh_rashiscript_help', 'tanakh_rashiscript_note'].forEach(k => assert.strictEqual(typeof ui.tools[k], 'string', k));
+// --- Le réglage partagé : trois niveaux, repris de l'ancienne case, appliqué par exégète ---------------------------------------------------------
+const R = require('../js/rashiScriptCore.js');
+
+test('réglage : trois niveaux, tout le reste est « lettres carrées »', () => {
+    assert.deepStrictEqual(R.SCOPES, ['off', 'rashi', 'all']);
+    ['off', 'rashi', 'all'].forEach(v => assert.strictEqual(R.normalizeScope(v), v));
+    [undefined, null, '', 'x', 1, 'ALL'].forEach(v => assert.strictEqual(R.normalizeScope(v), 'off'));
+    assert.strictEqual(R.normalizeFont('noto'), 'noto');
+    [undefined, '', 'x'].forEach(v => assert.strictEqual(R.normalizeFont(v), 'imprime'));
+});
+
+test('réglage : l\'ancienne case du Tanakh est reprise une fois, sans écraser un choix déjà fait', () => {
+    assert.strictEqual(R.resolveScope(null, '1'), 'rashi');
+    assert.strictEqual(R.resolveScope(null, '0'), 'off');
+    assert.strictEqual(R.resolveScope(null, null), 'off');
+    assert.strictEqual(R.resolveScope('all', '1'), 'all');
+    assert.strictEqual(R.resolveScope('off', '1'), 'off');
+    assert.strictEqual(R.resolveScope('n\'importe quoi', '1'), 'rashi');
+});
+
+test('réglage : « Rachi seul » ne touche que Rachi, « Tous » touche tout le monde, « Lettres carrées » personne', () => {
+    ['rashi', 'rashbam', 'ibnezra', 'ramban', 'bartenura', 'rambam', 'tosafot'].forEach(id => {
+        assert.strictEqual(R.applies('off', id), false, id);
+        assert.strictEqual(R.applies('all', id), true, id);
+        assert.strictEqual(R.applies('rashi', id), id === 'rashi', id);
+    });
+    // Dans la Michna, il n'y a pas de commentaire de Rachi : « Rachi seul » n'y change rien (le réglage le dit), « Tous » si.
+    const michna = ['rambam', 'rash', 'bartenura', 'melekhet', 'tosafot-yom-tov', 'gra', 'tiferet-yisrael'];
+    assert.strictEqual(R.hasEffect('rashi', michna), false);
+    assert.strictEqual(R.hasEffect('all', michna), true);
+    assert.strictEqual(R.hasEffect('off', michna), false);
+    assert.strictEqual(R.hasEffect('rashi', ['rashi', 'ramban']), true);
+});
+
+test('réglage : branché dans les trois lecteurs (panneau, application au commentaire, mémoire, textes, style)', () => {
+    const read = f => fs.readFileSync(path.join(root, f), 'utf8');
+    const html = read('index.html');
+    const ui = JSON.parse(read('ui/fr.json'));
+    const css = read('css/style.css');
+    const tanakh = read('js/app/tanakh.js');
+    const michna = read('js/app/michna.js');
+    const talmud = read('js/app/talmud.js');
+    const shared = read('js/app/rashi-script.js');
+    // Chaque lecteur : l'emplacement du réglage, son montage, et l'application au passage de commentaire.
+    [['tanakh', tanakh, 'tanakhRender'], ['michna', michna, 'michnaRender'], ['talmud', talmud, 'talmudRender']].forEach(([name, src, render]) => {
+        assert.ok(html.includes('id="tool-' + name + '-rashiscript"'), name + ' : emplacement du réglage');
+        assert.match(src, new RegExp("RashiScript\\.mount\\(toolEl\\('tool-" + name + "-rashiscript'\\), " + render + ','), name + ' : montage');
+        assert.match(src, /RashiScript\.mark\(p, comm\.id\)/, name + ' : application');
+        assert.match(src, /RashiScript\.text\(/, name + ' : texte');
+    });
+    assert.ok(html.indexOf('js/rashiScriptCore.js') < html.indexOf('js/app/rashi-script.js') && html.indexOf('js/app/rashi-script.js') < html.indexOf('js/app/tanakh.js'));
+    assert.match(shared, /torahaxe_rashiscript_v1/);
+    assert.match(shared, /torahaxe_tanakh_rashiscript_v1/);
+    assert.match(shared, /torahaxe_rashi_font_v1/);
+    ['label', 'off', 'rashi', 'all', 'font_label', 'font_imprime', 'font_noto', 'note', 'note_none'].forEach(k => assert.strictEqual(typeof ui.rashiscript[k], 'string', k));
     assert.match(css, /\.tanakh-comm\.tanakh-comm-script \{ font-family: var\(--rashi-font\)/);
-    // La plage de caractères de la police couvre les voyelles et la ponctuation du commentaire.
-    const fonts = fs.readFileSync(path.join(root, 'css/fonts.css'), 'utf8');
-    assert.match(fonts, /font-family: 'HX Rashi';[\s\S]*?unicode-range: U\+0020-003F, U\+2013-2014, U\+05B0-05C7, U\+05D0-05EA, U\+05F3-05F4;/);
+    const fonts = read('css/fonts.css');
+    assert.match(fonts, /font-family: 'HX Rashi';[\s\S]*?unicode-range: U\+0020-0022, U\+0024-0025, U\+0027-003B, U\+003D, U\+003F, U\+05B0-05C7, U\+05D0-05EA, U\+05F3-05F4;/);
+    // L'ancienne case du Tanakh a disparu.
+    assert.ok(!tanakh.includes('tanakhToggleRashiScript'));
+    assert.ok(!html.includes('tool-tanakh-rashiscript-label'));
+    // Le cours « Lire l'hébreu » partage la même police.
+    assert.match(read('js/app/letters.js'), /RashiScript\.getFont\(\)/);
 });
