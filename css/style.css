@@ -16478,6 +16478,17 @@ body[data-view-profile="religieux"] .league-btn {
 .gem-chip .gem-value { font-size: 13px; font-weight: 700; color: var(--text-dark); direction: ltr; }
 /* Comparer : deux textes (A et B) empilés, avec le bandeau de comparaison dessous ; côte à côte dès qu'il y a la place (tablette, ordinateur). */
 .gem-actions { display: flex; }
+.gem-examples { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-soft); }
+.gem-examples-title { margin: 0; font-size: 18px; font-weight: 800; color: var(--text-dark); }
+.gem-examples-list { display: flex; flex-direction: column; gap: 12px; }
+.gem-example { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); }
+.gem-example h4 { margin: 0; font-size: 16px; font-weight: 700; color: var(--text-dark); }
+.gem-example-eq { margin: 0; font-size: 22px; line-height: 1.4; direction: ltr; unicode-bidi: isolate; overflow-wrap: anywhere; }
+.gem-example-eq .gem-example-sep { color: var(--text-muted, #646464); padding: 0 6px; }
+.gem-example-eq strong { font-weight: 800; }
+.gem-example-words { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.gem-example-note { margin: 0; font-size: 14px; line-height: 1.5; }
+.gem-example .tool-history-chip { align-self: flex-start; }
 .gem-pair { display: flex; flex-direction: column; gap: 14px; }
 .gem-slot { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .gem-slot-a { order: 1; }

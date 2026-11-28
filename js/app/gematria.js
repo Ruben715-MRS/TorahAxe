@@ -12,8 +12,11 @@
 let gematriaMode = 'standard';
 let gematriaCompare = false;
 
+let gematriaExamplesTheme = 'all';
+
 function toolGematriaInit() {
     toolGematriaRender();
+    toolGematriaExamplesRender();
 }
 
 function toolGematriaPick(mode) {
@@ -174,4 +177,104 @@ function toolGematriaUpdate() {
         gematriaShow('-b', b.text, b.calc, common);
         gematriaShowCompare(a.calc, b.calc);
     }
+}
+
+// === Guématriot célèbres (js/gematriaExamples.js) ===
+// Une fiche par exemple : l'égalité, les mots, l'explication traditionnelle, et un bouton qui charge les mots dans le calculateur (mode standard, sans option ;
+// les deux mots en comparaison quand l'exemple en a deux, les premiers additionnés contre le dernier pour « père + mère = enfant »).
+
+function toolGematriaExamplesPick(theme) {
+    gematriaExamplesTheme = theme;
+    toolGematriaExamplesRender();
+}
+
+function gematriaExampleEquation(ex) {
+    const eq = document.createElement('p');
+    eq.className = 'gem-example-eq';
+    const hebrew = ex.words.map(w => w.he);
+    const sep = (txt) => { const s = document.createElement('span'); s.className = 'gem-example-sep'; s.textContent = txt; return s; };
+    const word = (txt) => { const s = document.createElement('span'); s.lang = 'he'; s.dir = 'rtl'; s.textContent = txt; return s; };
+    if (ex.kind === 'sum') {
+        hebrew.slice(0, -1).forEach((h, i) => { if (i) eq.appendChild(sep('+')); eq.appendChild(word(h)); });
+        eq.appendChild(sep('='));
+        eq.appendChild(word(hebrew[hebrew.length - 1]));
+    } else {
+        hebrew.forEach((h, i) => { if (i) eq.appendChild(sep('=')); eq.appendChild(word(h)); });
+    }
+    eq.appendChild(sep('='));
+    const value = document.createElement('strong');
+    value.textContent = String(ex.value);
+    eq.appendChild(value);
+    return eq;
+}
+
+function gematriaExampleCard(ex) {
+    const card = document.createElement('article');
+    card.className = 'gem-example';
+    const title = document.createElement('h4');
+    title.textContent = ex.title;
+    card.appendChild(title);
+    card.appendChild(gematriaExampleEquation(ex));
+    const words = document.createElement('ul');
+    words.className = 'gem-example-words tool-small';
+    ex.words.forEach(w => {
+        const li = document.createElement('li');
+        li.textContent = w.tr + ' — ' + w.fr;
+        words.appendChild(li);
+    });
+    card.appendChild(words);
+    const note = document.createElement('p');
+    note.className = 'gem-example-note';
+    note.textContent = ex.note;
+    card.appendChild(note);
+    if (ex.source) {
+        const src = document.createElement('p');
+        src.className = 'tool-small';
+        src.textContent = t('tools.gematria_examples_source', { s: ex.source });
+        card.appendChild(src);
+    }
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tool-history-chip';
+    btn.textContent = t('tools.gematria_examples_try');
+    btn.onclick = () => toolGematriaTryExample(ex.id);
+    card.appendChild(btn);
+    return card;
+}
+
+function toolGematriaExamplesRender() {
+    const themes = toolEl('tool-gematria-examples-themes');
+    toolClear(themes);
+    [{ id: 'all', label: t('tools.gematria_examples_all') }].concat(GematriaExamples.THEMES).forEach(th => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tool-history-chip';
+        btn.setAttribute('aria-pressed', th.id === gematriaExamplesTheme ? 'true' : 'false');
+        btn.textContent = th.label;
+        btn.onclick = () => toolGematriaExamplesPick(th.id);
+        themes.appendChild(btn);
+    });
+    const list = toolEl('tool-gematria-examples-list');
+    toolClear(list);
+    GematriaExamples.LIST
+        .filter(ex => gematriaExamplesTheme === 'all' || ex.theme === gematriaExamplesTheme)
+        .forEach(ex => list.appendChild(gematriaExampleCard(ex)));
+}
+
+// Charge un exemple dans le calculateur, puis remonte à lui.
+function toolGematriaTryExample(id) {
+    const ex = GematriaExamples.LIST.find(e => e.id === id);
+    if (!ex) return;
+    const hebrew = ex.words.map(w => w.he);
+    let a, b = null;
+    if (ex.kind === 'sum') { a = hebrew.slice(0, -1).join(' '); b = hebrew[hebrew.length - 1]; }
+    else { a = hebrew[0]; b = hebrew.length > 1 ? hebrew[1] : null; }
+    gematriaMode = 'standard';
+    toolEl('tool-gematria-gadol').checked = false;
+    toolEl('tool-gematria-reduce').checked = false;
+    toolEl('tool-gematria-input').value = a;
+    toolEl('tool-gematria-input-b').value = b || '';
+    gematriaCompare = b !== null;
+    toolGematriaRender();
+    toolEl('tool-gematria-input').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
