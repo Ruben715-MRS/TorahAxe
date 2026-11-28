@@ -49,23 +49,36 @@ test('groupes : les lettres existent, et chaque groupe a une indication par lett
     assert.deepStrictEqual(L.groupsOf(1), []);
 });
 
-test('mots : seulement des lettres déjà vues, aucun mot en tav final (la lecture dépend du rite)', () => {
+// Le niveau de leçon de chaque signe d'un mot pointé (les points du daguesh et du chin sont connus dès la leçon 4).
+const MARK_LESSON = { '\u05B7': 6, '\u05B8': 6, '\u05B6': 6, '\u05B5': 6, '\u05B4': 6, '\u05B9': 7, '\u05BB': 7, '\u05B0': 8, '\u05BC': 4, '\u05C1': 1, '\u05C2': 4 };
+
+test('mots : seulement des lettres et des voyelles déjà vues ; le tav final a sa lecture ashkénaze', () => {
     L.WORDS.forEach(w => {
-        const chars = Array.from(w.he);
+        Array.from(w.he).filter(c => /[\u05B0-\u05C2]/.test(c)).forEach(m => {
+            assert.ok(MARK_LESSON[m] !== undefined, w.he + ' : signe ' + m.charCodeAt(0).toString(16) + ' inconnu');
+            assert.ok(MARK_LESSON[m] <= w.lesson, w.he + ' : voyelle de la leçon ' + MARK_LESSON[m] + ' dans un mot de la leçon ' + w.lesson);
+        });
+        if (w.lesson >= 6) assert.ok(/[\u05B0-\u05BC]/.test(w.he), w.he + ' : un mot de voyelles sans voyelle');
+        else assert.ok(!/[\u05B0-\u05BB]/.test(w.he), w.he + ' : un mot sans voyelles avec une voyelle');
+        const chars = Array.from(w.he.replace(/[\u05B0-\u05C7]/g, ''));
         chars.forEach(c => {
             const letter = L.byChar(c === 'ש' ? 'ש\u05C1' : c);   // les mots sont écrits sans points
             assert.ok(letter, w.he + ' : lettre ' + c + ' inconnue');
             assert.ok(letter.lesson <= w.lesson, w.he + ' : « ' + c + ' » (leçon ' + letter.lesson + ') dans un mot de la leçon ' + w.lesson);
         });
-        assert.notStrictEqual(chars[chars.length - 1], 'ת', w.he + ' : finit par un tav');
+        if (chars[chars.length - 1] === 'ת') assert.ok(w.trAsh, w.he + ' : finit par un tav, sans lecture ashkénaze');
         assert.ok(w.tr && w.fr);
+        assert.strictEqual(L.wordTr(w, 'sefarade'), w.tr);
+        assert.strictEqual(L.wordTr(w, 'ashkenaze'), w.trAsh || w.tr);
     });
     for (let n = 1; n <= L.LESSONS.length; n++) assert.ok(L.wordsOf(n).length >= 4, 'leçon ' + n + ' : trop peu de mots');
+    assert.strictEqual(L.LESSONS.length, 9);
+    assert.strictEqual(L.CHAPTERS, 5);
 });
 
 test('leçons : chaque lettre est présentée une fois ; les cartes ont leur contenu', () => {
     const seen = {};
-    for (let n = 1; n <= L.LESSONS.length; n++) {
+    for (let n = 1; n <= 5; n++) {
         ['sefarade', 'ashkenaze'].forEach(rite => {
             const cards = L.lessonCards(n, rite, seeded(n));
             assert.strictEqual(cards[0].kind, 'intro');
@@ -73,10 +86,11 @@ test('leçons : chaque lettre est présentée une fois ; les cartes ont leur con
             assert.deepStrictEqual(fiches, L.lettersOf(n).map(l => l.ch));
             if (rite === 'sefarade') fiches.forEach(c => { assert.ok(!seen[c], c + ' vue deux fois'); seen[c] = true; });
             cards.forEach(c => {
-                if (c.kind === 'find') { assert.strictEqual(c.options.length, 4); assert.ok(c.options.includes(c.target)); assert.strictEqual(new Set(c.options).size, 4); }
+                if (c.kind === 'find') { assert.strictEqual(c.options.length, 4); assert.ok(c.options.includes(c.target)); assert.strictEqual(new Set(c.options).size, 4); assert.ok(c.by === 'name' ? c.name : c.tr); }
                 if (c.kind === 'sound') { assert.strictEqual(c.options.length, 4); assert.ok(c.options.includes(c.answer)); assert.strictEqual(new Set(c.options).size, 4); }
                 if (c.kind === 'odd') { assert.strictEqual(c.cells.length, 6); assert.strictEqual(c.cells.filter(x => x === c.odd).length, 1); assert.strictEqual(c.cells[c.index], c.odd); assert.notStrictEqual(c.base, c.odd); }
-                if (c.kind === 'pairs') { assert.strictEqual(c.letters.length, L.PAIRS_SIZE); assert.strictEqual(new Set(c.letters).size, L.PAIRS_SIZE); }
+                if (c.kind === 'pairs') { assert.strictEqual(c.items.length, L.PAIRS_SIZE); assert.strictEqual(new Set(c.items.map(i => i.id)).size, L.PAIRS_SIZE); }
+                if (c.kind === 'compare') c.items.forEach(i => assert.ok(i.he && i.name && i.tip));
                 if (c.kind === 'read') assert.strictEqual(c.word.lesson, n);
             });
             // Une carte « trouver » ne tombe que sur des lettres déjà vues.
@@ -101,6 +115,7 @@ test('jeu : manches d\'intrus (une seule case différente, une lettre qui ressem
         assert.ok(g.questions.length >= 5, mode + '/' + level);
         const pool = L.poolOf(level).map(l => l.ch);
         g.questions.forEach(q => {
+            if (mode === 'syllabes') return;   // jouées à part, plus bas
             if (q.type === 'odd') {
                 assert.strictEqual(q.cells.length, L.ODD_SIZE);
                 assert.strictEqual(q.cells.filter(c => c === q.intruder).length, 1);
@@ -109,8 +124,8 @@ test('jeu : manches d\'intrus (une seule case différente, une lettre qui ressem
                 const group = L.GROUPS.filter(x => x.id === q.group)[0];
                 assert.ok(group.letters.includes(q.base) && group.letters.includes(q.intruder));
             } else {
-                assert.strictEqual(q.letters.length, L.PAIRS_SIZE);
-                q.letters.forEach(c => assert.ok(pool.includes(c)));
+                assert.strictEqual(q.items.length, L.PAIRS_SIZE);
+                q.items.forEach(i => assert.ok(pool.includes(i.he)));
             }
         });
     }));
@@ -118,6 +133,8 @@ test('jeu : manches d\'intrus (une seule case différente, une lettre qui ressem
     assert.strictEqual(only.questions.length, 10);
     assert.ok(only.questions.every(q => q.type === 'odd'));
     assert.ok(!L.poolOf('debut').some(l => l.lesson > 3));
+    const rite = L.createGame({ mode: 'paires', level: 'toutes', rite: 'ashkenaze', rng: seeded(9) });
+    rite.questions.forEach(q => q.items.forEach(i => assert.strictEqual(i.label, L.nameOf(L.byChar(i.he), 'ashkenaze'))));
 });
 
 test('jeu : le score, 100 points par manche, jusqu\'à deux erreurs aux paires', () => {
@@ -142,7 +159,7 @@ test('jeu : le score, 100 points par manche, jusqu\'à deux erreurs aux paires',
 });
 
 test('paires : une tuile de lettre et une tuile de nom par lettre, le nom suit le rite', () => {
-    const tiles = L.pairTiles(['ת', 'ו', 'ל', 'מ'], 'ashkenaze', seeded(2));
+    const tiles = L.pairTiles(['ת', 'ו', 'ל', 'מ'].map(ch => ({ id: ch, he: ch, label: L.nameOf(L.byChar(ch), 'ashkenaze') })), seeded(2));
     assert.strictEqual(tiles.length, 8);
     assert.strictEqual(tiles.filter(t => t.side === 'letter').length, 4);
     assert.ok(tiles.some(t => t.side === 'name' && t.text === 'Sav' && t.id === 'ת'));
@@ -167,6 +184,82 @@ test('écran : les fonctions et les identifiants que le HTML et le catalogue app
     });
     for (let n = 1; n <= L.CHAPTERS; n++) assert.ok(ui.letters['chapter_' + n]);
     L.MODES.forEach(m => assert.ok(ui.letgame['section_' + m]));
+    assert.ok(app.includes('letgame-modes'));
     L.LEVELS.forEach(l => assert.ok(ui.letgame['level_' + l]));
     ['odd', 'pairs'].forEach(k => assert.ok(ui.letgame['ask_' + k]));
+});
+
+// --- Les voyelles et les syllabes ----------------------------------------------------------------------------------------------------------------
+test('voyelles : chaque voyelle a sa leçon, sa forme et sa lecture ; le Kamats se lit « o » chez les ashkénazes', () => {
+    L.VOWELS.forEach(v => {
+        assert.ok(v.lesson >= 6 && v.lesson <= 8, v.id);
+        assert.ok(v.fmt.includes('{c}') && v.note.length > 10 && v.name && v.tr, v.id);
+    });
+    assert.strictEqual(new Set(L.VOWELS.map(v => v.id)).size, L.VOWELS.length);
+    assert.strictEqual(L.vowelSound(L.vowel('kamats'), 'sefarade'), 'a');
+    assert.strictEqual(L.vowelSound(L.vowel('kamats'), 'ashkenaze'), 'o');
+    assert.strictEqual(L.vowelSound(L.vowel('patah'), 'ashkenaze'), 'a');
+    assert.strictEqual(L.syllable('מ', 'kamats', 'ashkenaze').tr, 'mo');
+    assert.strictEqual(L.syllable('מ', 'kamats', 'sefarade').tr, 'ma');
+    assert.strictEqual(L.syllable('מ', 'shuruk', 'sefarade').he, 'מוּ');
+    assert.strictEqual(L.syllable('מ', 'hirikm', 'sefarade').he, 'מִי');
+    assert.ok(!L.vowelsUpTo(9).some(v => v.silent), 'le Chéva n\'entre pas dans les syllabes à lire');
+    L.VOWEL_GROUPS.forEach(g => g.forms.forEach(id => { assert.ok(L.vowel(id)); assert.ok(g.tips[id]); }));
+});
+
+test('leçons de voyelles : fiches, exercices bien formés, lectures distinctes dans les propositions', () => {
+    for (let n = 6; n <= 9; n++) {
+        ['sefarade', 'ashkenaze'].forEach(rite => {
+            for (let seed = 1; seed <= 15; seed++) {
+                const cards = L.lessonCards(n, rite, seeded(seed * 31 + n));
+                assert.strictEqual(cards[0].kind, 'intro');
+                assert.deepStrictEqual(cards.filter(c => c.kind === 'vowel').map(c => c.id), L.vowelsOf(n).map(v => v.id));
+                cards.forEach(c => {
+                    if (c.kind === 'find') { assert.strictEqual(new Set(c.options).size, c.options.length); assert.ok(c.options.length >= 3); assert.ok(c.options.includes(c.target)); }
+                    if (c.kind === 'sound') { assert.ok(c.options.includes(c.answer)); assert.strictEqual(new Set(c.options).size, c.options.length); }
+                    if (c.kind === 'odd') { assert.strictEqual(c.cells[c.index], c.odd); assert.strictEqual(c.cells.filter(x => x === c.odd).length, 1); }
+                    if (c.kind === 'pairs') { assert.strictEqual(new Set(c.items.map(i => i.label)).size, L.PAIRS_SIZE, 'deux syllabes se lisent pareil'); }
+                    if (c.kind === 'compose') {
+                        assert.ok(c.consonants.includes(c.ch));
+                        assert.ok(c.vowels.some(v => v.tr === c.vtr), 'aucune voyelle ne donne la bonne lecture');
+                        assert.strictEqual(c.vowels.filter(v => v.tr === c.vtr).length, 1);
+                        assert.strictEqual(new Set(c.consonants).size, c.consonants.length);
+                    }
+                    if (c.kind === 'read') assert.strictEqual(c.word.lesson, n);
+                });
+                // Seules des voyelles déjà vues dans les exercices.
+                cards.filter(c => c.kind === 'compose').forEach(c => c.vowels.forEach(v => assert.ok(L.vowel(v.id).lesson <= n)));
+            }
+        });
+    }
+});
+
+test('jeu des syllabes : l\'intrus change la voyelle d\'une même consonne ; les paires associent syllabe et lecture', () => {
+    ['sefarade', 'ashkenaze'].forEach(rite => {
+        const g = L.createGame({ mode: 'syllabes', rite, rng: seeded(4) });
+        assert.ok(g.questions.length >= 6);
+        g.questions.forEach(q => {
+            if (q.type === 'odd') {
+                assert.ok(q.syl);
+                assert.strictEqual(q.cells.length, L.ODD_SIZE);
+                assert.strictEqual(q.cells.filter(c => c === q.intruder).length, 1);
+                assert.strictEqual(q.cells[q.answer], q.intruder);
+                // La même consonne, deux voyelles qui se ressemblent.
+                const strip = x => x.replace(/[\u05B0-\u05C7]/g, '');
+                assert.strictEqual(strip(q.base)[0], strip(q.intruder)[0]);
+                assert.ok(L.VOWEL_GROUPS.some(x => x.id === q.group));
+            } else {
+                assert.strictEqual(q.items.length, L.PAIRS_SIZE);
+                assert.strictEqual(new Set(q.items.map(i => i.label)).size, L.PAIRS_SIZE);
+                q.items.forEach(i => assert.ok(/[\u05B0-\u05BC]/.test(i.he)));
+            }
+        });
+        const asked = L.createGame({ mode: 'syllabes', rite, rng: seeded(4) });
+        asked.questions.forEach(q => { const r = L.answer(asked, q.type === 'odd' ? q.answer : 0); assert.deepStrictEqual(r, ['right']); L.next(asked); });
+        assert.strictEqual(asked.score, asked.questions.length * 100);
+    });
+    const ash = L.syllable('מ', 'kamats', 'ashkenaze');
+    const g = L.createGame({ mode: 'syllabes', rite: 'ashkenaze', rng: seeded(12) });
+    g.questions.filter(q => q.type === 'pairs').forEach(q => q.items.forEach(i => { if (/\u05B8/.test(i.he) && !/\u05D4/.test(i.he)) assert.ok(i.label.endsWith('o'), i.he + ' ' + i.label); }));
+    assert.strictEqual(ash.tr, 'mo');
 });

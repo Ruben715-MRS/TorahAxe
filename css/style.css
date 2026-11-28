@@ -18939,3 +18939,8 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 #letgame-feedback strong { display: block; margin-bottom: 4px; }
 #letgame-feedback p { margin: 0 0 8px; }
 #letgame-feedback .lexgame-actions { margin-top: 12px; }
+.let-cell.is-syl, .let-choice.is-syl, .let-tile.is-letter.is-syl { font-size: 48px; }
+.let-vowels .let-choice, .let-slot { font-size: 48px; }
+.let-slot { min-height: 1.3em; margin-bottom: 10px; }
+.let-slot.correct { color: var(--success-text); }
+.let-slot.wrong { color: var(--danger-red-text); }

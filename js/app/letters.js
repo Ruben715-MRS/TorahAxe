@@ -65,16 +65,16 @@ const LettersUI = (function () {
         return { reveal: () => { over = true; buttons[opts.index].classList.add('correct'); buttons.forEach(x => { x.disabled = true; }); } };
     }
 
-    // Les paires à associer : des lettres et leurs noms mélangés ; on touche une tuile, puis celle qui lui correspond. `opts` : { letters, rite, onProgress(errors, left), onDone(errors) }.
+    // Les paires à associer : des textes hébreux (lettres, syllabes) et leurs noms ou lectures, mélangés ; on touche une tuile, puis celle qui lui correspond. `opts` : { items: [{ id, he, label }], onProgress(errors, left), onDone(errors) }.
     function pairsBoard(host, opts) {
         clear(host);
         host.classList.add('let-pairs');
-        const tiles = LettersCore.pairTiles(opts.letters, opts.rite);
+        const tiles = LettersCore.pairTiles(opts.items);
         let selected = null;
         let errors = 0;
-        let left = opts.letters.length;
+        let left = opts.items.length;
         tiles.forEach(tile => {
-            const b = tile.side === 'letter' ? he('button', 'let-tile is-letter', tile.text) : el('button', 'let-tile is-name', tile.text);
+            const b = tile.side === 'letter' ? he('button', 'let-tile is-letter' + (/[\u05B0-\u05C7]/.test(tile.text) ? ' is-syl' : ''), tile.text) : el('button', 'let-tile is-name', tile.text);
             b.type = 'button';
             b.dataset.id = tile.id;
             b.dataset.side = tile.side;
@@ -151,7 +151,7 @@ function lettersRiteDraw() {
     LettersUI.clear(host);
     host.classList.remove('hidden');
     host.appendChild(LettersUI.el('p', 'tool-small', t('letters.rite_label')));
-    const seg = LettersUI.el('div', 'ben-rites');
+    const seg = LettersUI.el('div', 'ben-rites seg-2');
     seg.setAttribute('role', 'group');
     seg.setAttribute('aria-label', t('letters.rite_label'));
     ['sefarade', 'ashkenaze'].forEach(id => {
@@ -162,6 +162,13 @@ function lettersRiteDraw() {
         seg.appendChild(b);
     });
     host.appendChild(seg);
+}
+
+// Ce que montre la ligne d'une leçon : ses lettres, ou ses voyelles posées sur un Mem (les premiers mots pour la dernière).
+function lettersPreview(n) {
+    if (n < 6) return LettersCore.lettersOf(n).map(x => x.ch).join(' ');
+    if (n === 9) return LettersCore.wordsOf(9).slice(0, 2).map(w => w.he).join(' ');
+    return LettersCore.vowelsOf(n).slice(0, 4).map(v => LettersCore.syllable('מ', v.id, 'sefarade').he).join(' ');
 }
 
 function lettersMenuDraw() {
@@ -184,7 +191,7 @@ function lettersMenuDraw() {
         head.appendChild(LettersUI.el('strong', '', t('letters.lesson_n', { n: l.n }) + ' · ' + l.title));
         head.appendChild(LettersUI.el('small', '', done ? t(done.mistakes === 0 ? 'letters.done_clean' : 'letters.done_errors', { n: done.mistakes }) : (l.n === firstUndone ? t('letters.next_up') : t('letters.todo'))));
         row.appendChild(head);
-        row.appendChild(LettersUI.he('span', 'let-lesson-letters', LettersCore.lettersOf(l.n).map(x => x.ch).join(' ')));
+        row.appendChild(LettersUI.he('span', 'let-lesson-letters', lettersPreview(l.n)));
         host.appendChild(row);
     });
 }
@@ -218,7 +225,7 @@ function lettersBack() {
 function lettersCard() { return lettersLessonState.cards[lettersLessonState.i]; }
 
 // Une carte à réponse n'est résolue qu'à la bonne réponse ; les autres sont lues, puis on passe.
-const LETTERS_ANSWER_KINDS = ['find', 'sound', 'odd', 'pairs'];
+const LETTERS_ANSWER_KINDS = ['find', 'sound', 'odd', 'pairs', 'compose'];
 
 function lettersSolved() {
     lettersLessonState.solved = true;
@@ -255,8 +262,8 @@ function lettersRender() {
     const bar = toolEl('letters-bar-fill');
     bar.style.width = Math.round(100 * (s.i + 1) / s.cards.length) + '%';
     const draw = {
-        intro: lettersDrawIntro, letter: lettersDrawLetter, compare: lettersDrawCompare, find: lettersDrawFind,
-        sound: lettersDrawSound, odd: lettersDrawOdd, pairs: lettersDrawPairs, read: lettersDrawRead
+        intro: lettersDrawIntro, letter: lettersDrawLetter, vowel: lettersDrawVowel, compare: lettersDrawCompare, find: lettersDrawFind,
+        sound: lettersDrawSound, odd: lettersDrawOdd, pairs: lettersDrawPairs, compose: lettersDrawCompose, read: lettersDrawRead
     }[card.kind];
     if (draw) draw(host, card);
     lettersNextDraw();
@@ -296,31 +303,35 @@ function lettersDrawLetter(host, card) {
     host.appendChild(LettersUI.el('p', 'let-note', letter.note));
 }
 
-// Les lettres d'un groupe côte à côte, avec ce qui les distingue.
+// La fiche d'une voyelle, posée sur un Mem : la syllabe en grand, son nom, sa lecture, ce qu'il faut savoir.
+function lettersDrawVowel(host, card) {
+    host.appendChild(LettersUI.he('p', 'let-big', card.shown));
+    host.appendChild(LettersUI.el('h3', 'let-name', card.name));
+    host.appendChild(LettersUI.el('p', 'let-sound', card.silent ? t('letters.vowel_silent') : t('letters.vowel_reads', { tr: card.tr })));
+    host.appendChild(LettersUI.el('p', 'let-note', card.note));
+}
+
+// Les lettres (ou les voyelles) d'un groupe côte à côte, avec ce qui les distingue.
 function lettersDrawCompare(host, card) {
-    lettersAsk(host, 'letters.compare_ask');
-    const rite = lettersRite();
+    lettersAsk(host, card.syl ? 'letters.compare_ask_vowel' : 'letters.compare_ask');
     const row = LettersUI.el('div', 'let-compare');
-    card.letters.forEach(ch => {
-        const letter = LettersCore.byChar(ch);
+    card.items.forEach(item => {
         const cell = LettersUI.el('div', 'let-compare-cell');
-        cell.appendChild(LettersUI.he('span', 'let-big', ch));
-        cell.appendChild(LettersUI.el('strong', '', LettersCore.nameOf(letter, rite)));
-        cell.appendChild(LettersUI.el('small', '', card.tips[ch]));
+        cell.appendChild(LettersUI.he('span', 'let-big', item.he));
+        cell.appendChild(LettersUI.el('strong', '', item.name));
+        cell.appendChild(LettersUI.el('small', '', item.tip));
         row.appendChild(cell);
     });
     host.appendChild(row);
 }
 
-// « Touche le Lamed » ou « Touche la lettre qui se lit « m » » : quatre lettres.
+// « Touche le Lamed » ou « Touche la lettre (la syllabe) qui se lit « m » » : quatre lettres ou syllabes.
 function lettersDrawFind(host, card) {
-    const target = LettersCore.byChar(card.target);
-    const rite = lettersRite();
-    if (card.by === 'sound') lettersAsk(host, 'letters.find_sound', { tr: LettersCore.soundOf(target, rite) });
-    else lettersAsk(host, 'letters.find_name', { name: LettersCore.nameOf(target, rite) });
+    if (card.by === 'sound') lettersAsk(host, card.syl ? 'letters.find_sound_syl' : 'letters.find_sound', { tr: card.tr });
+    else lettersAsk(host, 'letters.find_name', { name: card.name });
     const grid = LettersUI.el('div', 'let-choices');
     card.options.forEach(ch => {
-        const b = LettersUI.he('button', 'let-choice', ch);
+        const b = LettersUI.he('button', 'let-choice' + (card.syl ? ' is-syl' : ''), ch);
         b.type = 'button';
         b.onclick = () => {
             const right = ch === card.target;
@@ -338,7 +349,7 @@ function lettersDrawFind(host, card) {
 
 // « Comment se lit cette lettre ? » : quatre transcriptions.
 function lettersDrawSound(host, card) {
-    lettersAsk(host, 'letters.sound_ask');
+    lettersAsk(host, card.syl ? 'letters.sound_ask_syl' : 'letters.sound_ask');
     host.appendChild(LettersUI.he('p', 'let-big', card.shown));
     const grid = LettersUI.el('div', 'let-choices let-choices-text');
     card.options.forEach(tr => {
@@ -359,22 +370,69 @@ function lettersDrawSound(host, card) {
 }
 
 function lettersDrawOdd(host, card) {
-    lettersAsk(host, 'letters.odd_ask');
+    lettersAsk(host, card.syl ? 'letters.odd_ask_syl' : 'letters.odd_ask');
     const grid = LettersUI.el('div');
     host.appendChild(grid);
     LettersUI.oddBoard(grid, {
-        cells: card.cells, index: card.index, retry: true, cls: 'is-small',
+        cells: card.cells, index: card.index, retry: true, cls: card.syl ? '' : 'is-small',
         onPick: (i, right) => { if (right) lettersSolved(); else lettersMistake(); }
     });
 }
 
 function lettersDrawPairs(host, card) {
-    lettersAsk(host, 'letters.pairs_ask');
+    lettersAsk(host, card.syl ? 'letters.pairs_ask_syl' : 'letters.pairs_ask');
     const grid = LettersUI.el('div');
     host.appendChild(grid);
     LettersUI.pairsBoard(grid, {
-        letters: card.letters, rite: lettersRite(),
+        items: card.items,
         onDone: errors => { lettersLessonState.mistakes += Math.min(errors, 2); lettersSolved(); }
+    });
+}
+
+// Écrire une syllabe : une consonne, puis une voyelle. La syllabe composée apparaît au centre ; si elle se lit comme demandé, la carte est résolue.
+function lettersDrawCompose(host, card) {
+    lettersAsk(host, 'letters.compose_ask', { tr: card.tr });
+    let ch = null;
+    let vowel = null;
+    let busy = false;   // pendant que l'erreur est montrée
+    const slot = LettersUI.he('p', 'let-big let-slot', '◌');
+    host.appendChild(slot);
+    const rowC = LettersUI.el('div', 'let-choices');
+    const rowV = LettersUI.el('div', 'let-choices let-vowels');
+    host.appendChild(LettersUI.el('p', 'tool-small', t('letters.compose_consonants')));
+    host.appendChild(rowC);
+    host.appendChild(LettersUI.el('p', 'tool-small', t('letters.compose_vowels')));
+    host.appendChild(rowV);
+    const tiles = [];
+    const draw = () => {
+        const v = vowel ? LettersCore.vowel(vowel.id) : null;
+        slot.textContent = ch ? (v ? v.fmt.replace('{c}', ch) : ch) : (v ? v.fmt.replace('{c}', '◌') : '◌');
+        slot.classList.remove('correct', 'wrong');
+    };
+    const check = () => {
+        if (!ch || !vowel) return;
+        const right = ch === card.ch && vowel.tr === card.vtr;
+        if (typeof arcadeSound === 'function') arcadeSound(right ? 'good' : 'bad');
+        slot.classList.add(right ? 'correct' : 'wrong');
+        if (right) { tiles.forEach(x => { x.disabled = true; }); lettersSolved(); return; }
+        lettersMistake();
+        busy = true;
+        setTimeout(() => { busy = false; tiles.forEach(x => x.classList.remove('selected')); ch = null; vowel = null; draw(); }, 700);
+    };
+    const pick = (row, tile, set) => b => { if (busy) return; row.querySelectorAll('.let-choice').forEach(x => x.classList.remove('selected')); b.classList.add('selected'); set(tile); draw(); check(); };
+    card.consonants.forEach(c => {
+        const b = LettersUI.he('button', 'let-choice', c);
+        b.type = 'button';
+        b.onclick = () => pick(rowC, c, x => { ch = x; })(b);
+        tiles.push(b);
+        rowC.appendChild(b);
+    });
+    card.vowels.forEach(tile => {
+        const b = LettersUI.he('button', 'let-choice', tile.label);
+        b.type = 'button';
+        b.onclick = () => pick(rowV, tile, x => { vowel = x; })(b);
+        tiles.push(b);
+        rowV.appendChild(b);
     });
 }
 
@@ -383,7 +441,7 @@ function lettersDrawRead(host, card) {
     lettersAsk(host, 'letters.read_ask');
     host.appendChild(LettersUI.he('p', 'let-word', card.word.he));
     const reveal = LettersUI.el('div', 'let-reveal hidden');
-    reveal.appendChild(LettersUI.el('p', 'let-tr', card.word.tr));
+    reveal.appendChild(LettersUI.el('p', 'let-tr', LettersCore.wordTr(card.word, lettersRite())));
     reveal.appendChild(LettersUI.el('p', 'let-fr', card.word.fr));
     if (card.word.how) reveal.appendChild(LettersUI.el('p', 'tool-small', card.word.how));
     const btn = LettersUI.el('button', 'btn', t('letters.read_show'));

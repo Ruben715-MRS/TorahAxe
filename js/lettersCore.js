@@ -83,7 +83,7 @@
     function groupLesson(g) { return Math.max.apply(null, g.letters.map(function (c) { return BY_CH[c].lesson; })); }
 
     // --- Les mots à lire -----------------------------------------------------------------------------------------------------------------------
-    // Des mots écrits sans voyelles, avec les seules lettres déjà vues : on reconnaît les lettres, la transcription dit comment le mot se lit. `how` : pourquoi une lettre ne se lit pas
+    // Aux leçons 1 à 5 : des mots écrits sans voyelles, avec les seules lettres déjà vues ; aux leçons 6 à 9 : des mots avec leurs voyelles, et seulement celles déjà vues. La transcription dit comment le mot se lit. `how` : pourquoi une lettre ne se lit pas
     // comme on l'attend (les voyelles s'apprennent à l'étape suivante). Aucun mot ne finit par un tav : sa lecture dépend du rite.
     var WORDS = [
         { he: 'מי', tr: 'mi', fr: 'qui', lesson: 1, how: 'Le Yod porte le son « i ».' },
@@ -128,8 +128,50 @@
         { he: 'ארץ', tr: 'érèts', fr: 'terre', lesson: 5 },
         { he: 'אדם', tr: 'adam', fr: 'homme', lesson: 5 },
         { he: 'לחם', tr: 'lé\'hèm', fr: 'pain', lesson: 5 },
-        { he: 'דרך', tr: 'dérèkh', fr: 'chemin', lesson: 5, how: 'Le Kaf final, sans point, se lit « kh ».' }
+        { he: 'דרך', tr: 'dérèkh', fr: 'chemin', lesson: 5, how: 'Le Kaf final, sans point, se lit « kh ».' },
+        { he: 'אָב', tr: 'av', trAsh: 'ov', fr: 'père', lesson: 6 },
+        { he: 'יָד', tr: 'yad', trAsh: 'yod', fr: 'main', lesson: 6 },
+        { he: 'דָּג', tr: 'dag', trAsh: 'dog', fr: 'poisson', lesson: 6 },
+        { he: 'לֵב', tr: 'lév', fr: 'cœur', lesson: 6 },
+        { he: 'סֵפֶר', tr: 'séfèr', fr: 'livre', lesson: 6 },
+        { he: 'אֶרֶץ', tr: 'érèts', fr: 'terre', lesson: 6 },
+        { he: 'בֵּן', tr: 'bén', fr: 'fils', lesson: 6 },
+        { he: 'גַּן', tr: 'gan', fr: 'jardin', lesson: 6 },
+        { he: 'הַר', tr: 'har', fr: 'montagne', lesson: 6 },
+        { he: 'נֵר', tr: 'nér', fr: 'bougie', lesson: 6 },
+        { he: 'אוֹר', tr: 'or', fr: 'lumière', lesson: 7, how: 'Le Vav porte le point : le Holam « o » est écrit avec lui. L\'Alef est muette.' },
+        { he: 'טוֹב', tr: 'tov', fr: 'bon', lesson: 7 },
+        { he: 'יוֹם', tr: 'yom', fr: 'jour', lesson: 7 },
+        { he: 'קוֹל', tr: 'kol', fr: 'voix', lesson: 7 },
+        { he: 'סוּס', tr: 'sous', fr: 'cheval', lesson: 7, how: 'Un Vav avec un point au milieu se lit « ou » : c\'est le Chourouk.' },
+        { he: 'גּוּף', tr: 'gouf', fr: 'corps', lesson: 7 },
+        { he: 'קוּם', tr: 'koum', fr: 'lève-toi', lesson: 7 },
+        { he: 'סוֹף', tr: 'sof', fr: 'fin', lesson: 7 },
+        { he: 'דּוֹד', tr: 'dod', fr: 'oncle', lesson: 7 },
+        { he: 'עוֹלָם', tr: 'olam', trAsh: 'olom', fr: 'monde', lesson: 7 },
+        { he: 'שׁוֹר', tr: 'chor', fr: 'taureau', lesson: 7 },
+        { he: 'מִי', tr: 'mi', fr: 'qui', lesson: 8, how: 'Le Yod après le Hirik ne se lit pas : il allonge le « i ».' },
+        { he: 'שִׁיר', tr: 'chir', fr: 'chant', lesson: 8 },
+        { he: 'אִישׁ', tr: 'ich', fr: 'homme', lesson: 8 },
+        { he: 'עִיר', tr: 'ir', fr: 'ville', lesson: 8 },
+        { he: 'מָה', tr: 'ma', trAsh: 'mo', fr: 'quoi', lesson: 8, how: 'Le Hé final est muet : il porte la voyelle.' },
+        { he: 'שָׁנָה', tr: 'chana', trAsh: 'chono', fr: 'année', lesson: 8 },
+        { he: 'שָׂרָה', tr: 'Sara', trAsh: 'Soro', fr: 'Sarah', lesson: 8 },
+        { he: 'שְׁמַע', tr: 'chéma', fr: 'écoute', lesson: 8, how: 'Le Chéva, au début du mot, se lit « é » très bref.' },
+        { he: 'זְמַן', tr: 'zéman', fr: 'temps', lesson: 8, how: 'Le Chéva, au début du mot, se lit « é » très bref.' },
+        { he: 'בְּרָכָה', tr: 'bérakha', trAsh: 'bérokho', fr: 'bénédiction', lesson: 8, how: 'Le Chéva, au début du mot, se lit « é » très bref. Le point dans le Bet : « b ».' },
+        { he: 'שָׁלוֹם', tr: 'chalom', trAsh: 'cholom', fr: 'paix, bonjour', lesson: 9 },
+        { he: 'שַׁבָּת', tr: 'Chabbat', trAsh: 'Chabbos', fr: 'le Chabbat', lesson: 9, how: 'Le point dans le Bet le double : « bb ». Le Tav final, sans point, se lit « t » (séfarade) ou « s » (ashkénaze).' },
+        { he: 'בְּרֵאשִׁית', tr: 'béréchit', trAsh: 'béréchis', fr: 'au commencement', lesson: 9 },
+        { he: 'יִשְׂרָאֵל', tr: 'Yisraël', trAsh: 'Yisroël', fr: 'Israël', lesson: 9, how: 'Le Chéva, à la fin de la syllabe « yis », ne se lit pas.' },
+        { he: 'אַבְרָהָם', tr: 'Avraham', trAsh: 'Avroham', fr: 'Abraham', lesson: 9 },
+        { he: 'מֹשֶׁה', tr: 'Moché', fr: 'Moïse', lesson: 9 },
+        { he: 'תּוֹרָה', tr: 'tora', trAsh: 'toro', fr: 'Torah', lesson: 9 },
+        { he: 'דָּוִד', tr: 'David', trAsh: 'Dovid', fr: 'David', lesson: 9 }
     ];
+
+    // La lecture d'un mot selon le rite (les ashkénazes lisent le kamats « o » et le tav sans point « s » : ces mots ont `trAsh`).
+    function wordTr(word, rite) { return riteOf(rite) === 'ashkenaze' && word.trAsh ? word.trAsh : word.tr; }
 
     // --- Les leçons ------------------------------------------------------------------------------------------------------------------------------
     // `chapter` regroupe les leçons à l'écran. Les textes d'introduction sont ici : ce sont des données de cours, comme les mots.
@@ -138,9 +180,13 @@
         { n: 2, chapter: 2, title: 'Dalet et Rech, Vav et Zayin…', intro: 'Six lettres de plus, dont deux paires qui se ressemblent : on apprend à les distinguer au premier coup d\'œil.' },
         { n: 3, chapter: 2, title: 'Les lettres qui se ressemblent', intro: 'Six lettres de plus. Le Hé, le \'Het et le Tav ne se distinguent que par un détail de forme : c\'est ce détail qu\'il faut regarder.' },
         { n: 4, chapter: 3, title: 'Un point, deux sons', intro: 'Quatre lettres encore. Trois d\'entre elles (Bet, Kaf, Pé) se lisent de deux façons : un point au milieu de la lettre change le son. Le Chin lui aussi change de son selon le point qu\'il porte.' },
-        { n: 5, chapter: 3, title: 'Les lettres finales', intro: 'Cinq lettres changent de forme à la fin d\'un mot : Kaf, Mem, Noun, Pé et Tsadi. Elles gardent le même son ; seule la forme change, souvent avec un trait qui descend sous la ligne.' }
+        { n: 5, chapter: 3, title: 'Les lettres finales', intro: 'Cinq lettres changent de forme à la fin d\'un mot : Kaf, Mem, Noun, Pé et Tsadi. Elles gardent le même son ; seule la forme change, souvent avec un trait qui descend sous la ligne.' },
+        { n: 6, chapter: 4, title: 'Les voyelles : a, é, i', intro: 'Les voyelles sont de petits signes posés sous (ou sur) la consonne : on lit d\'abord la consonne, puis la voyelle qui lui est attachée. Cinq voyelles pour commencer, toutes sous la lettre : deux se lisent « a » (on les distingue à leur forme), les autres « è », « é » et « i ».' },
+        { n: 7, chapter: 4, title: 'Les voyelles : o et ou', intro: 'Pour « o » et « ou », la voyelle peut être un simple point, ou le Vav lui-même : un Vav avec un point au-dessus se lit « o », un Vav avec un point au milieu se lit « ou ».' },
+        { n: 8, chapter: 4, title: 'Chéva, Yod et Hé muets', intro: 'Deux petits points l\'un au-dessus de l\'autre sous une lettre : le Chéva, un « é » très bref (ou rien du tout). Et quelques lettres, le Yod et le Hé, qui ne se lisent pas : elles allongent seulement la voyelle qui les précède.' },
+        { n: 9, chapter: 5, title: 'Syllabes et premiers mots', intro: 'Vous connaissez les lettres et les voyelles : on assemble. Une consonne plus une voyelle font une syllabe ; plusieurs syllabes font un mot. Lisez de droite à gauche, syllabe après syllabe.' }
     ];
-    var CHAPTERS = 3;
+    var CHAPTERS = 5;
 
     function lesson(n) { return LESSONS[n - 1] || null; }
     function lettersOf(n) { return LETTERS.filter(function (l) { return l.lesson === n; }); }
@@ -150,21 +196,95 @@
     function groupsOf(n) { return GROUPS.filter(function (g) { return groupLesson(g) === n; }); }
     function groupsWithin(chars) { return GROUPS.filter(function (g) { return g.letters.every(function (c) { return chars.indexOf(c) >= 0; }); }); }
 
+    // --- Les voyelles ------------------------------------------------------------------------------------------------------------------------------
+    // fmt : la voyelle posée sur une consonne `{c}` (certaines s'écrivent avec une lettre : le Vav du Holam, du Chourouk ; le Yod du Hirik plein ; le Hé final du Kamats). tr : la lecture
+    // (trAsh : chez les ashkénazes, le Kamats se lit « o »). Les autres voyelles ne changent pas dans cette transcription simplifiée : les ashkénazes en ont d'autres (Tséré « éï »,
+    // Holam « oï »…) selon les communautés, que ce cours ne détaille pas.
+    var VOWELS = [
+        { id: 'patah', name: 'Patah', fmt: '{c}ַ', tr: 'a', lesson: 6, note: 'Un petit trait sous la lettre. Se lit « a ».' },
+        { id: 'kamats', name: 'Kamats', fmt: '{c}ָ', tr: 'a', trAsh: 'o', lesson: 6, note: 'Un trait avec une petite jambe en dessous, comme un T, sous la lettre. Les séfarades le lisent « a », les ashkénazes « o ».' },
+        { id: 'segol', name: 'Ségol', fmt: '{c}ֶ', tr: 'è', lesson: 6, note: 'Trois points en triangle sous la lettre. Se lit « è », comme dans « père ».' },
+        { id: 'tsere', name: 'Tséré', fmt: '{c}ֵ', tr: 'é', lesson: 6, note: 'Deux points côte à côte sous la lettre. Se lit « é ».' },
+        { id: 'hirik', name: 'Hirik', fmt: '{c}ִ', tr: 'i', lesson: 6, note: 'Un seul point sous la lettre. Se lit « i ».' },
+        { id: 'holam', name: 'Holam', fmt: '{c}ֹ', tr: 'o', lesson: 7, note: 'Un point au-dessus de la lettre, à gauche. Se lit « o ».' },
+        { id: 'holamv', name: 'Holam plein', fmt: '{c}וֹ', tr: 'o', lesson: 7, note: 'Le même « o », écrit avec un Vav : le point est au-dessus du Vav, qui ne se lit pas comme « v ».' },
+        { id: 'qubuts', name: 'Koubouts', fmt: '{c}ֻ', tr: 'ou', lesson: 7, note: 'Trois points en diagonale sous la lettre. Se lit « ou ».' },
+        { id: 'shuruk', name: 'Chourouk', fmt: '{c}וּ', tr: 'ou', lesson: 7, note: 'Un Vav avec un point au milieu : « ou ».' },
+        { id: 'sheva', name: 'Chéva', fmt: '{c}ְ', tr: 'é', lesson: 8, silent: true, note: 'Deux points l\'un au-dessus de l\'autre sous la lettre. Au début d\'un mot : un « é » très bref (בְּרָכָה : « bé-ra-kha »). À la fin d\'une syllabe : on ne l\'entend pas (יִשְׂרָאֵל : « Yis-ra-èl »).' },
+        { id: 'hirikm', name: 'Hirik plein', fmt: '{c}ִי', tr: 'i', lesson: 8, note: 'Le Yod après le Hirik ne se lit pas : il allonge le « i » (מִי : « mi »).' },
+        { id: 'tseremi', name: 'Tséré plein', fmt: '{c}ֵי', tr: 'é', lesson: 8, note: 'Le Yod après le Tséré ne se lit pas : il allonge le « é ».' },
+        { id: 'kamatsh', name: 'Kamats et Hé', fmt: '{c}ָה', tr: 'a', trAsh: 'o', lesson: 8, note: 'Un Hé en fin de mot, après un Kamats, ne se lit pas : il porte la voyelle (מָה : « ma »).' }
+    ];
+    var BY_VOWEL = {};
+    VOWELS.forEach(function (v) { BY_VOWEL[v.id] = v; });
+    function vowel(id) { return BY_VOWEL[id] || null; }
+    function vowelSound(v, rite) { return riteOf(rite) === 'ashkenaze' && v.trAsh ? v.trAsh : v.tr; }
+    function vowelsOf(n) { return VOWELS.filter(function (v) { return v.lesson === n; }); }
+    // Les voyelles qui se lisent (le Chéva, qui se lit parfois « é » et parfois pas du tout, n'entre pas dans les syllabes à lire).
+    function vowelsUpTo(n) { return VOWELS.filter(function (v) { return v.lesson <= n && !v.silent; }); }
+
+    // Les voyelles qui se ressemblent : à reconnaître au premier coup d'œil. Les consonnes d'entraînement sont celles dont le son ne change pas.
+    var VOWEL_GROUPS = [
+        { id: 'pk', forms: ['patah', 'kamats'], tips: { patah: 'un simple trait sous la lettre', kamats: 'un trait avec une petite jambe en dessous, comme un T' } },
+        { id: 'st', forms: ['segol', 'tsere'], tips: { segol: 'trois points, en triangle', tsere: 'deux points, côte à côte' } },
+        { id: 'qs', forms: ['qubuts', 'segol'], tips: { qubuts: 'trois points, en diagonale', segol: 'trois points, en triangle' } },
+        { id: 'ou', forms: ['holamv', 'shuruk'], tips: { holamv: 'le point est au-dessus du Vav', shuruk: 'le point est dans le Vav' } }
+    ];
+    var SYL_CONSONANTS = ['ל', 'מ', 'נ', 'ר', 'ס', 'ז', 'ק', 'ט'];
+
+    function vgroupLesson(g) { return Math.max.apply(null, g.forms.map(function (id) { return BY_VOWEL[id].lesson; })); }
+
+    // Une syllabe : la consonne et sa voyelle. { he, tr, ch, vowel }.
+    function syllable(ch, vowelId, rite) {
+        var v = BY_VOWEL[vowelId];
+        return { he: v.fmt.replace('{c}', ch), tr: soundOf(BY_CH[ch], rite) + vowelSound(v, rite), ch: ch, vowel: vowelId };
+    }
+
+    // `n` syllabes de lecture distincte (aucune transcription en double), pour des propositions sans ambiguïté. `mustHave` : une syllabe à y garder.
+    function distinctSyllables(vowelPool, rite, n, rng, mustHave) {
+        var out = mustHave ? [mustHave] : [];
+        var seen = {};
+        if (mustHave) seen[mustHave.tr] = true;
+        var combos = [];
+        SYL_CONSONANTS.forEach(function (c) { vowelPool.forEach(function (v) { combos.push([c, v.id]); }); });
+        Quiz.shuffle(combos, rng).forEach(function (cv) {
+            if (out.length >= n) return;
+            var sy = syllable(cv[0], cv[1], rite);
+            if (seen[sy.tr]) return;
+            seen[sy.tr] = true;
+            out.push(sy);
+        });
+        return out;
+    }
+
+    // Une consonne, quatre voyelles de lecture distincte : lesquelles se lisent différemment.
+    function sameConsonantSyllables(ch, vowelPool, rite, rng, mustHave) {
+        var out = mustHave ? [mustHave] : [];
+        var seen = {};
+        if (mustHave) seen[mustHave.tr] = true;
+        Quiz.shuffle(vowelPool, rng).forEach(function (v) {
+            if (out.length >= 4) return;
+            var sy = syllable(ch, v.id, rite);
+            if (seen[sy.tr]) return;
+            seen[sy.tr] = true;
+            out.push(sy);
+        });
+        return out;
+    }
+
     // --- Les cartes d'une leçon ------------------------------------------------------------------------------------------------------------------
     // Une carte : { kind, … }. Les cartes à réponse ont `options` (les lettres ou les sons proposés), `answer` (la bonne) ; elles se refont jusqu'à la bonne réponse.
     //   intro   { text }
     //   letter  { ch }                        la fiche d'une lettre
-    //   compare { letters, tips }             les lettres d'un groupe côte à côte
-    //   find    { by: 'name' | 'sound', target, options }   « Touche le Lamed » / « Touche la lettre qui se lit « m » »
-    //   sound   { ch, shown, options, answer } « Comment se lit cette lettre ? » (options : des transcriptions ; `shown` : la lettre avec son point s'il y a lieu)
-    //   odd     { cells, index, base, odd }   la lettre différente, dans une rangée de six (index : sa place)
-    //   pairs   { letters }                   associer quatre lettres à leur nom
+    //   vowel   { id, shown, tr }             la fiche d'une voyelle, posée sur un Mem (shown : la syllabe, tr : sa lecture)
+    //   (`syl: true` sur les cartes des leçons de voyelles : la consigne parle de syllabes ou de voyelles, pas de lettres)
+//   compare { items: [{ he, name, tip }] } les lettres (ou les voyelles) d'un groupe côte à côte
+    //   find    { by: 'name' | 'sound', target, name | tr, options }   « Touche le Lamed » / « Touche la lettre (la syllabe) qui se lit « m » »
+    //   sound   { shown, options, answer }    « Comment se lit cela ? » (options : des transcriptions ; `shown` : la lettre avec son point, ou la syllabe)
+    //   odd     { cells, index, base, odd }   la lettre (la syllabe) différente, dans une rangée de six (index : sa place)
+    //   pairs   { items: [{ id, he, label }] } associer quatre lettres à leur nom, ou quatre syllabes à leur lecture
+    //   compose { tr, ch, vtr, consonants, vowels: [{ id, label, tr }] }   écrire une syllabe en choisissant sa consonne et sa voyelle
     //   read    { word }                      lire un mot, puis voir sa lecture
-    function sameSoundIn(pool, letter, rite) {
-        var s = soundOf(letter, rite);
-        return pool.filter(function (l) { return l.ch !== letter.ch && s && soundOf(l, rite) === s; });
-    }
-
     function pickDistinct(pool, target, n, rng) {
         return Quiz.shuffle(pool.filter(function (l) { return l.ch !== target.ch; }), rng).slice(0, n);
     }
@@ -174,7 +294,7 @@
         var s = soundOf(target, rite);
         // Par le son quand il est propre à cette lettre parmi les quatre ; sinon par le nom.
         var bySound = !!s && !others.some(function (l) { return soundOf(l, rite) === s; });
-        return { kind: 'find', by: bySound ? 'sound' : 'name', target: target.ch, options: Quiz.shuffle(others.concat(target), rng).map(function (l) { return l.ch; }) };
+        return { kind: 'find', by: bySound ? 'sound' : 'name', target: target.ch, name: nameOf(target, rite), tr: s, options: Quiz.shuffle(others.concat(target), rng).map(function (l) { return l.ch; }) };
     }
 
     function soundCard(pool, target, rite, rng) {
@@ -182,7 +302,7 @@
         if (!s) return null;
         // Une lettre à deux sons se montre une fois sur deux avec son point.
         var shown = target.ch;
-        if (target.dagesh && (rng || Math.random)() < 0.5) { shown = target.ch + '\u05BC'; s = target.dagesh.tr; }
+        if (target.dagesh && (rng || Math.random)() < 0.5) { shown = target.ch + 'ּ'; s = target.dagesh.tr; }
         var wrong = [];
         Quiz.shuffle(pool, rng).forEach(function (l) {
             var ls = soundOf(l, rite);
@@ -207,14 +327,22 @@
         return { kind: 'odd', base: pair[0], odd: pair[1], cells: grid.cells, index: grid.index, group: group.id };
     }
 
+    // Les paires de lettres et de leurs noms.
+    function letterItems(chars, rite) {
+        return chars.map(function (ch) { return { id: ch, he: ch, label: nameOf(BY_CH[ch], rite) }; });
+    }
+
     function lessonCards(n, rite, rng) {
         var l = lesson(n);
         if (!l) return [];
+        if (n >= 6) return vowelCards(n, rite, rng);
         var cards = [{ kind: 'intro', text: l.intro }];
         var mine = lettersOf(n);
         var pool = lettersUpTo(n);
         mine.forEach(function (c) { cards.push({ kind: 'letter', ch: c.ch }); });
-        groupsOf(n).forEach(function (g) { cards.push({ kind: 'compare', letters: g.letters, tips: g.tips }); });
+        groupsOf(n).forEach(function (g) {
+            cards.push({ kind: 'compare', items: g.letters.map(function (ch) { return { he: ch, name: nameOf(BY_CH[ch], rite), tip: g.tips[ch] }; }) });
+        });
         // Les lettres de la leçon à trouver, puis à lire. On ne mélange que ce qui est déjà vu.
         Quiz.shuffle(mine, rng).slice(0, 3).forEach(function (c) { cards.push(findCard(pool, c, rite, rng)); });
         Quiz.shuffle(mine, rng).forEach(function (c) {
@@ -226,22 +354,103 @@
         Quiz.shuffle(groups, rng).slice(0, 2).forEach(function (g) {
             cards.push(oddCard(g, rng));
         });
-        cards.push({ kind: 'pairs', letters: Quiz.shuffle(mine.length >= PAIRS_SIZE ? mine : pool, rng).slice(0, PAIRS_SIZE).map(function (c) { return c.ch; }) });
+        cards.push({ kind: 'pairs', items: letterItems(Quiz.shuffle(mine.length >= PAIRS_SIZE ? mine : pool, rng).slice(0, PAIRS_SIZE).map(function (c) { return c.ch; }), rite) });
         Quiz.shuffle(wordsOf(n), rng).slice(0, 4).forEach(function (w) { cards.push({ kind: 'read', word: w }); });
         return cards;
     }
 
+    // Les leçons de voyelles (6 à 9) : fiches, voyelles qui se ressemblent, puis les mêmes exercices que pour les lettres, avec des syllabes.
+    function vowelCards(n, rite, rng) {
+        var cards = [{ kind: 'intro', text: lesson(n).intro }];
+        var mine = vowelsOf(n);
+        var pool = vowelsUpTo(n);
+        var heard = pool.filter(function (v) { return v.lesson === n; });
+        // Les fiches : chaque voyelle sur un Mem, qui ne change jamais de son.
+        mine.forEach(function (v) { var sy = syllable('מ', v.id, rite); cards.push({ kind: 'vowel', id: v.id, name: v.name, shown: sy.he, tr: sy.tr, silent: !!v.silent, note: v.note }); });
+        VOWEL_GROUPS.filter(function (g) { return vgroupLesson(g) === n; }).forEach(function (g) {
+            cards.push({ kind: 'compare', syl: true, items: g.forms.map(function (id) { return { he: syllable('מ', id, rite).he, name: BY_VOWEL[id].name, tip: g.tips[id] }; }) });
+        });
+        // « Touchez la syllabe qui se lit « mé » » : même consonne, voyelles différentes.
+        Quiz.shuffle(heard.length ? heard : pool, rng).slice(0, 3).forEach(function (v) {
+            var ch = Quiz.shuffle(SYL_CONSONANTS, rng)[0];
+            var target = syllable(ch, v.id, rite);
+            var options = sameConsonantSyllables(ch, pool, rite, rng, target);
+            if (options.length < 3) return;
+            cards.push({ kind: 'find', syl: true, by: 'sound', target: target.he, tr: target.tr, options: Quiz.shuffle(options, rng).map(function (x) { return x.he; }) });
+        });
+        // « Comment se lit cette syllabe ? »
+        Quiz.shuffle(heard.length ? heard : pool, rng).slice(0, 2).forEach(function (v) {
+            var target = syllable(Quiz.shuffle(SYL_CONSONANTS, rng)[0], v.id, rite);
+            var options = distinctSyllables(pool, rite, 4, rng, target);
+            cards.push({ kind: 'sound', syl: true, shown: target.he, answer: target.tr, options: Quiz.shuffle(options.map(function (x) { return x.tr; }), rng) });
+        });
+        // L'intrus : même consonne, voyelle qui lui ressemble.
+        var groups = VOWEL_GROUPS.filter(function (g) { return vgroupLesson(g) <= n && (n >= 8 || g.forms.some(function (id) { return BY_VOWEL[id].lesson === n; })); });
+        Quiz.shuffle(groups, rng).slice(0, 2).forEach(function (g) {
+            var q = qSylOdd([g], {}, rite, rng, 6);
+            if (q) cards.push({ kind: 'odd', syl: true, base: q.base, odd: q.intruder, cells: q.cells, index: q.answer, group: g.id });
+        });
+        // Composer une syllabe.
+        Quiz.shuffle(heard.length ? heard : pool, rng).slice(0, 2).forEach(function (v) {
+            var c = composeCard(Quiz.shuffle(SYL_CONSONANTS, rng)[0], v, pool, rite, rng);
+            if (c) cards.push(c);
+        });
+        cards.push({ kind: 'pairs', syl: true, items: syllableItems(pool, rite, rng) });
+        Quiz.shuffle(wordsOf(n), rng).slice(0, n === 9 ? 6 : 4).forEach(function (w) { cards.push({ kind: 'read', word: w }); });
+        return cards;
+    }
+
+    // Écrire une syllabe : choisir sa consonne parmi quatre, sa voyelle parmi quatre. Bonne réponse : la bonne consonne, et une voyelle qui se lit pareil (Patah et Kamats se lisent
+    // tous deux « a » chez les séfarades).
+    function composeCard(ch, v, pool, rite, rng) {
+        var target = syllable(ch, v.id, rite);
+        var consonants = Quiz.shuffle(SYL_CONSONANTS.filter(function (c) { return c !== ch; }), rng).slice(0, 3).concat(ch);
+        var seen = {};
+        seen[vowelSound(v, rite)] = true;
+        var tiles = [{ id: v.id, label: v.fmt.replace('{c}', '◌'), tr: vowelSound(v, rite) }];
+        Quiz.shuffle(pool, rng).forEach(function (w) {
+            var t = vowelSound(w, rite);
+            if (tiles.length >= 4 || seen[t]) return;
+            seen[t] = true;
+            tiles.push({ id: w.id, label: w.fmt.replace('{c}', '◌'), tr: t });
+        });
+        if (tiles.length < 3) return null;
+        return { kind: 'compose', tr: target.tr, ch: ch, vtr: vowelSound(v, rite), consonants: Quiz.shuffle(consonants, rng), vowels: Quiz.shuffle(tiles, rng) };
+    }
+
+    // Quatre syllabes (consonnes et voyelles variées, lectures distinctes) à associer à leur lecture.
+    function syllableItems(pool, rite, rng) {
+        return distinctSyllables(pool, rite, PAIRS_SIZE, rng).map(function (sy) { return { id: sy.he, he: sy.he, label: sy.tr }; });
+    }
+
+    // Une grille d'intrus de syllabes : la même consonne, onze fois avec une voyelle, une fois avec la voyelle qui lui ressemble. `groups` : les groupes de voyelles permis.
+    function qSylOdd(groups, used, rite, rng, size) {
+        var couples = [];
+        groups.forEach(function (g) { g.forms.forEach(function (a) { g.forms.forEach(function (b) { if (a !== b) couples.push({ a: a, b: b, group: g }); }); }); });
+        if (!couples.length) return null;
+        var fresh = couples.filter(function (c) { return !used[c.a + c.b]; });
+        var c = Quiz.shuffle(fresh.length ? fresh : couples, rng)[0];
+        used[c.a + c.b] = true;
+        var ch = Quiz.shuffle(SYL_CONSONANTS, rng)[0];
+        var base = syllable(ch, c.a, rite);
+        var odd = syllable(ch, c.b, rite);
+        var grid = oddCells(base.he, odd.he, size || ODD_SIZE, rng);
+        return { type: 'odd', id: 'so' + base.he + odd.he + grid.index, syl: true, base: base.he, intruder: odd.he, baseTr: base.tr, intruderTr: odd.tr, baseName: BY_VOWEL[c.a].name, intruderName: BY_VOWEL[c.b].name,
+            group: c.group.id, tips: { base: c.group.tips[c.a], intruder: c.group.tips[c.b] }, cells: grid.cells, options: grid.cells, answer: grid.index };
+    }
+
     // --- Les jeux --------------------------------------------------------------------------------------------------------------------------------
-    // Deux niveaux de lettres : les 18 premières (leçons 1 à 3) ou toutes (22 lettres et les 5 finales).
+    // Deux niveaux de lettres : les 18 premières (leçons 1 à 3) ou toutes (22 lettres et les 5 finales). Le mode « syllabes » joue sur les voyelles et n'a pas de niveau.
     var LEVELS = ['debut', 'toutes'];
-    var MODES = ['all', 'paires', 'intrus'];
+    var MODES = ['all', 'paires', 'intrus', 'syllabes'];
     var PAIRS_SIZE = 4;            // paires associées par manche
     var PAIRS_MAX_ERRORS = 2;      // au plus deux erreurs pour que la manche compte
     var ODD_SIZE = 12;             // cases d'une grille d'intrus
     var PLANS = {
         all: ['odd', 'pairs', 'odd', 'odd', 'pairs', 'odd', 'pairs', 'odd'],
         paires: ['pairs', 'pairs', 'pairs', 'pairs', 'pairs'],
-        intrus: ['odd', 'odd', 'odd', 'odd', 'odd', 'odd', 'odd', 'odd', 'odd', 'odd']
+        intrus: ['odd', 'odd', 'odd', 'odd', 'odd', 'odd', 'odd', 'odd', 'odd', 'odd'],
+        syllabes: ['odd', 'pairs', 'odd', 'odd', 'pairs', 'odd', 'pairs', 'odd']
     };
 
     function poolOf(level) { return level === 'toutes' ? LETTERS.slice() : lettersUpTo(3); }
@@ -264,34 +473,42 @@
     }
 
     // Une manche de paires : quatre lettres, à associer à leur nom. `used` : les lettres déjà posées, qu'on évite tant qu'il en reste d'autres.
-    function qPairs(pool, used, rng) {
+    function qPairs(pool, used, rite, rng) {
         var fresh = pool.filter(function (l) { return !used[l.ch]; });
         var source = fresh.length >= PAIRS_SIZE ? fresh : pool;
         var letters = Quiz.shuffle(source, rng).slice(0, PAIRS_SIZE).map(function (l) { return l.ch; });
         if (letters.length < PAIRS_SIZE) return null;
         letters.forEach(function (c) { used[c] = true; });
         // `options` : les deux issues possibles de la manche (réussie / ratée), pour passer par le moteur commun.
-        return { type: 'pairs', id: 'p' + letters.join(''), letters: letters, options: [0, 1], answer: 0 };
+        return { type: 'pairs', id: 'p' + letters.join(''), items: letterItems(letters, rite), options: [0, 1], answer: 0 };
     }
 
-    function pick(mode, level, rng) {
+    // Une manche de paires de syllabes : quatre syllabes à associer à leur lecture.
+    function qSylPairs(rite, rng) {
+        var items = syllableItems(vowelsUpTo(9), rite, rng);
+        return { type: 'pairs', id: 'sp' + items.map(function (i) { return i.he; }).join(''), syl: true, items: items, options: [0, 1], answer: 0 };
+    }
+
+    function pick(mode, level, rng, rite) {
         var pool = poolOf(level);
         var usedOdd = {};
         var usedPairs = {};
         var out = [];
         Quiz.shuffle(PLANS[mode] || PLANS.all, rng).forEach(function (type) {
-            var q = type === 'odd' ? qOdd(pool, usedOdd, rng) : qPairs(pool, usedPairs, rng);
+            var q;
+            if (mode === 'syllabes') q = type === 'odd' ? qSylOdd(VOWEL_GROUPS, usedOdd, rite, rng) : qSylPairs(rite, rng);
+            else q = type === 'odd' ? qOdd(pool, usedOdd, rng) : qPairs(pool, usedPairs, rite, rng);
             if (q) out.push(q);
         });
         return out;
     }
 
-    // options : { mode, level, rng, questions } ; `questions` fixe les manches (tests).
+    // options : { mode, level, rite, rng, questions } ; `questions` fixe les manches (tests). Le rite règle les noms et les lectures.
     function createGame(options) {
         var o = options || {};
         var mode = MODES.indexOf(o.mode) >= 0 ? o.mode : 'all';
         var level = LEVELS.indexOf(o.level) >= 0 ? o.level : 'debut';
-        return Quiz.createState(o.questions || pick(mode, level, o.rng), { mode: mode, level: level });
+        return Quiz.createState(o.questions || pick(mode, level, o.rng, riteOf(o.rite)), { mode: mode, level: level });
     }
 
     function question(state) { return Quiz.question(state); }
@@ -304,20 +521,22 @@
     }
     function next(state) { return Quiz.next(state); }
 
-    // Les paires d'une manche, à l'écran : les tuiles mélangées (lettres et noms) et la table des paires.
-    function pairTiles(letters, rite, rng) {
+    // Les paires d'une manche, à l'écran : les tuiles mélangées (le texte hébreu et son nom ou sa lecture).
+    function pairTiles(items, rng) {
         var tiles = [];
-        letters.forEach(function (ch) {
-            tiles.push({ id: ch, side: 'letter', text: ch });
-            tiles.push({ id: ch, side: 'name', text: nameOf(BY_CH[ch], rite) });
+        items.forEach(function (it) {
+            tiles.push({ id: it.id, side: 'letter', text: it.he });
+            tiles.push({ id: it.id, side: 'name', text: it.label });
         });
         return Quiz.shuffle(tiles, rng);
     }
 
     return {
         LETTERS: LETTERS, GROUPS: GROUPS, WORDS: WORDS, LESSONS: LESSONS, CHAPTERS: CHAPTERS, LEVELS: LEVELS, MODES: MODES, ROUNDS: Quiz.ROUNDS, POINTS: Quiz.POINTS,
+        VOWELS: VOWELS, VOWEL_GROUPS: VOWEL_GROUPS, SYL_CONSONANTS: SYL_CONSONANTS,
         PAIRS_SIZE: PAIRS_SIZE, PAIRS_MAX_ERRORS: PAIRS_MAX_ERRORS, ODD_SIZE: ODD_SIZE,
-        byChar: byChar, nameOf: nameOf, soundOf: soundOf, lesson: lesson, lettersOf: lettersOf, lettersUpTo: lettersUpTo, wordsOf: wordsOf, groupsOf: groupsOf, groupsWithin: groupsWithin,
-        lessonCards: lessonCards, oddCells: oddCells, pairTiles: pairTiles, poolOf: poolOf, qOdd: qOdd, qPairs: qPairs, pick: pick, createGame: createGame, question: question, answer: answer, next: next
+        byChar: byChar, nameOf: nameOf, soundOf: soundOf, wordTr: wordTr, vowel: vowel, vowelSound: vowelSound, syllable: syllable, lesson: lesson, lettersOf: lettersOf, lettersUpTo: lettersUpTo, wordsOf: wordsOf,
+        groupsOf: groupsOf, groupsWithin: groupsWithin, vowelsOf: vowelsOf, vowelsUpTo: vowelsUpTo,
+        lessonCards: lessonCards, oddCells: oddCells, pairTiles: pairTiles, poolOf: poolOf, qOdd: qOdd, qPairs: qPairs, qSylOdd: qSylOdd, qSylPairs: qSylPairs, pick: pick, createGame: createGame, question: question, answer: answer, next: next
     };
 }));

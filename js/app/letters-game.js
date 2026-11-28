@@ -32,10 +32,12 @@ function letgameSetup() {
     QuizUI.chips('letgame', LettersCore.LEVELS.map(l => ({ id: l, label: t('letgame.level_' + l) })), letgameLevel, l => { letgameLevel = l; letgameSavePrefs(); letgameSetup(); }, 'modes');
     // Les deux rangées de boutons ont des identifiants à part : « mode » et « niveau ».
     document.querySelectorAll('#letgame-modes .tool-history-chip').forEach(b => { b.id = b.id.replace('-section-', '-level-'); });
+    // Les syllabes jouent sur les voyelles : pas de niveau de lettres à choisir.
+    document.getElementById('letgame-modes').classList.toggle('hidden', letgameMode === 'syllabes');
 }
 
 function letgameStart() {
-    letgame = LettersCore.createGame({ mode: letgameMode, level: letgameLevel });
+    letgame = LettersCore.createGame({ mode: letgameMode, level: letgameLevel, rite: riteGet() });
     QuizUI.phase('letgame', 'play');
     letgameRender();
 }
@@ -45,20 +47,26 @@ function letgameRender() {
     const g = letgame;
     const q = LettersCore.question(g);
     QuizUI.status('letgame', g);
-    document.getElementById('letgame-question').textContent = t('letgame.ask_' + q.type);
+    document.getElementById('letgame-question').textContent = t('letgame.ask_' + q.type + (q.syl ? '_syl' : ''));
     const board = document.getElementById('letgame-board');
     board.className = 'let-board';
     document.getElementById('letgame-feedback').classList.add('hidden');
     if (q.type === 'odd') {
         LettersUI.oddBoard(board, { cells: q.cells, index: q.answer, onPick: i => letgameAnswer(i), quiet: true });
     } else {
-        LettersUI.pairsBoard(board, { letters: q.letters, rite: riteGet(), onDone: errors => letgameAnswer(errors) });
+        LettersUI.pairsBoard(board, { items: q.items, onDone: errors => letgameAnswer(errors) });
     }
 }
 
 // La fiche après la manche : l'intrus et ce qui le distingue ; ou les paires et le nombre d'erreurs.
 function letgameInfo(q, errors) {
     const rite = riteGet();
+    if (q.type === 'odd' && q.syl) {
+        return {
+            line: t('letgame.line_odd_syl', { odd: q.intruder, oddTr: q.intruderTr, base: q.base, baseTr: q.baseTr }),
+            note: q.baseName + ' : ' + q.tips.base + '. ' + q.intruderName + ' : ' + q.tips.intruder + '.'
+        };
+    }
     if (q.type === 'odd') {
         const base = LettersCore.byChar(q.base);
         const odd = LettersCore.byChar(q.intruder);
@@ -68,7 +76,7 @@ function letgameInfo(q, errors) {
             note: group ? LettersCore.nameOf(base, rite) + ' : ' + group.tips[q.base] + '. ' + LettersCore.nameOf(odd, rite) + ' : ' + group.tips[q.intruder] + '.' : ''
         };
     }
-    const names = q.letters.map(ch => ch + ' ' + LettersCore.nameOf(LettersCore.byChar(ch), rite)).join(' · ');
+    const names = q.items.map(i => i.he + ' ' + i.label).join(' · ');
     return { line: t(errors === 0 ? 'letgame.line_pairs_clean' : 'letgame.line_pairs_errors', { n: errors }), note: names };
 }
 

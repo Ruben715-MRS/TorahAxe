@@ -8639,8 +8639,8 @@
   },
   "letters": {
     "title": "Lire l'hébreu",
-    "intro": "Pour apprendre l'alphabet pas à pas : cinq leçons courtes, des lettres qui se ressemblent aux lettres finales. Les voyelles et l'écriture de Rachi viendront ensuite.",
-    "caveat": "Transcription en lettres françaises, simplifiée. La prononciation de quelques lettres change d'une communauté à l'autre : elle suit le rite choisi. Outil d'étude ; à compléter avec un enseignant.",
+    "intro": "Pour apprendre à lire pas à pas : l'alphabet, puis les voyelles, puis les premiers mots, en neuf leçons courtes. L'écriture de Rachi viendra ensuite.",
+    "caveat": "Transcription en lettres françaises, simplifiée. La prononciation de quelques lettres et voyelles change d'une communauté à l'autre : elle suit le rite choisi (chez les ashkénazes, seuls le Kamats « o » et le Tav sans point « s » sont retenus ; les autres usages varient). Outil d'étude ; à compléter avec un enseignant.",
     "train": "S'entraîner : Lettres et lecture",
     "rite_label": "Prononciation selon le rite",
     "chapter_1": "Pour commencer",
@@ -8654,13 +8654,13 @@
     "progress": "Carte {i} sur {total}",
     "next": "Continuer",
     "finish": "Terminer la leçon",
-    "reads": "Elle se lit « {tr} ».",
+    "reads": "Elle se lit « {tr} ».",
     "no_sound": "Elle n'a pas de son propre.",
     "with_dot": "avec un point",
     "without_dot": "sans point",
     "compare_ask": "Ces lettres se ressemblent. Regardez bien ce qui les distingue :",
     "find_name": "Touchez la lettre qui s'appelle {name}.",
-    "find_sound": "Touchez la lettre qui se lit « {tr} ».",
+    "find_sound": "Touchez la lettre qui se lit « {tr} ».",
     "sound_ask": "Comment se lit cette lettre ?",
     "odd_ask": "Une lettre est différente des autres : touchez-la.",
     "pairs_ask": "Associez chaque lettre à son nom : touchez une lettre, puis son nom.",
@@ -8672,7 +8672,19 @@
     "end_errors": "{n} erreurs en route. Rien de grave : refaites la leçon quand vous voulez, ou entraînez-vous avec le jeu.",
     "end_next": "Leçon {n}",
     "end_train": "S'entraîner avec le jeu",
-    "end_menu": "Retour aux leçons"
+    "end_menu": "Retour aux leçons",
+    "chapter_4": "Les voyelles",
+    "chapter_5": "Lire des mots",
+    "vowel_reads": "Posée sur un Mem, elle donne « {tr} ».",
+    "vowel_silent": "Elle ne se lit pas toujours : tout dépend de sa place.",
+    "compose_ask": "Composez la syllabe « {tr} ».",
+    "compose_consonants": "Une consonne :",
+    "compose_vowels": "Une voyelle :",
+    "compare_ask_vowel": "Ces voyelles se ressemblent. Regardez bien ce qui les distingue :",
+    "find_sound_syl": "Touchez la syllabe qui se lit « {tr} ».",
+    "sound_ask_syl": "Comment se lit cette syllabe ?",
+    "odd_ask_syl": "Une syllabe est différente des autres : touchez-la.",
+    "pairs_ask_syl": "Associez chaque syllabe à sa lecture : touchez une syllabe, puis sa lecture."
   },
   "letgame": {
     "title": "Lettres et lecture",
@@ -8695,6 +8707,10 @@
     "next": "Manche suivante",
     "finish": "Voir le score",
     "found": "{found} manches réussies sur {total} : {score} points.",
-    "how": "Deux formats. L'intrus : douze lettres presque identiques, une seule est différente, on a un seul essai. Les paires : quatre lettres à associer à leur nom, avec au plus deux erreurs. 100 points par manche réussie. Les noms suivent le rite des Réglages. Pour apprendre les lettres d'abord, voir « Lire l'hébreu » dans l'onglet Étude."
+    "how": "Quatre formats. L'intrus : douze lettres (ou syllabes) presque identiques, une seule est différente, on a un seul essai. Les paires : quatre lettres à associer à leur nom, ou quatre syllabes à leur lecture, avec au plus deux erreurs. « Les syllabes » joue sur les voyelles. 100 points par manche réussie. Les noms et les lectures suivent le rite des Réglages. Pour apprendre d'abord, voir « Lire l'hébreu » dans l'onglet Étude.",
+    "section_syllabes": "Les syllabes",
+    "line_odd_syl": "L'intrus était {odd} ({oddTr}), parmi des {base} ({baseTr}).",
+    "ask_odd_syl": "Une syllabe est différente des autres : touchez-la.",
+    "ask_pairs_syl": "Associez chaque syllabe à sa lecture : touchez une syllabe, puis sa lecture."
   }
 }
