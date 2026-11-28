@@ -108,3 +108,29 @@ test('réglage : branché dans les trois lecteurs (panneau, application au comme
     // Le cours « Lire l'hébreu » partage la même police.
     assert.match(read('js/app/letters.js'), /RashiScript\.getFont\(\)/);
 });
+
+// --- Tailles : une lettre Rachi a la hauteur de la lettre carrée voisine (mesuré dans Chromium : rapport 1,00 à 1,03) ----------------------------------------------------------------------
+test('CSS Rachi : aucune taille « à la main », une règle de police pour les tuiles, un facteur par police', () => {
+    const css = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8');
+    // Toute règle de taille d'une lettre Rachi passe par le facteur de la police : jamais « font-size: 44px ».
+    const rules = css.split('\n').filter(l => /\.is-rashi(?!\))/.test(l) && /font-size:/.test(l));   // « :not(.is-rashi) » désigne la lettre carrée
+    assert.ok(rules.length >= 8, 'règles de taille Rachi trouvées');
+    rules.forEach(l => assert.match(l, /font-size: calc\(\d+px \* var\(--rashi-scale\)\)/, l.trim()));
+    // Les tuiles « .let-tile.is-letter » ont leur police carrée : sans cette règle, les tuiles Rachi des paires s'affichaient en carré.
+    assert.match(css, /\.is-rashi, \.let-tile\.is-letter\.is-rashi \{ font-family: var\(--rashi-font\); \}/);
+    // Un facteur par police : la police imprimée est plus petite que Frank Ruhl à corps égal, Noto plus grande.
+    const imprime = /:root \{ --rashi-font: 'HX Rashi'[^}]*--rashi-scale: ([\d.]+);/.exec(css);
+    const noto = /:root\[data-rashi-font="noto"\] \{[^}]*--rashi-scale: ([\d.]+);/.exec(css);
+    assert.ok(imprime && noto);
+    assert.ok(Number(imprime[1]) > 1 && Number(noto[1]) < 1);
+    // Les tailles carrées auxquelles les tailles Rachi se rapportent existent bien (fiche 96, choix et cases 36, tuiles 40, cases de jeu 44).
+    assert.match(css, /\.let-big \{[^}]*font-size: 96px/);
+    assert.match(css, /\.let-tile\.is-letter \{ font-size: 40px/);
+});
+
+test('fiche Rachi : les deux lettres sont sur la même ligne de base (grille alignée sur la base)', () => {
+    const css = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8');
+    assert.match(css, /\.let-rashi-pair \{[^}]*display: grid;[^}]*align-items: baseline;/);
+    const app = fs.readFileSync(path.join(root, 'js/app/letters.js'), 'utf8');
+    assert.match(app, /let-big is-rashi', card\.ch\)[\s\S]*?let-big', card\.ch\)/);
+});

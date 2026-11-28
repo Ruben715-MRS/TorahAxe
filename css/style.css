@@ -18956,27 +18956,30 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .let-slot.correct { color: var(--success-text); }
 .let-slot.wrong { color: var(--danger-red-text); }
 /* Écriture Rachi : la police par défaut est « HX Rashi » (Rashi, d'après la version imprimée) ; le réglage de l'écran « Lire l'hébreu » peut prendre « HX Rashi Noto » (<html data-rashi-font="noto">).
-   Chaque police a son échelle : la première est plus petite à corps égal. */
+   RÈGLE DE TAILLE : une lettre Rachi a la taille de la lettre carrée voisine × --rashi-scale, le facteur propre à chaque police qui donne la MÊME HAUTEUR D'ENCRE que Frank Ruhl (mesuré sur un
+   Dalet, un Mem final, un Yod : la police imprimée est 15 % plus petite à corps égal, Noto 12 % plus grande). Ne jamais fixer une taille Rachi « à la main » : écrire calc(<taille carrée> * var(--rashi-scale)). */
 :root { --rashi-font: 'HX Rashi', 'HX Rashi Noto', 'Frank Ruhl Libre', serif; --rashi-scale: 1.15; }
-:root[data-rashi-font="noto"] { --rashi-font: 'HX Rashi Noto', 'Frank Ruhl Libre', serif; --rashi-scale: 1; }
-.is-rashi { font-family: var(--rashi-font); }
-.let-big.is-rashi { font-size: calc(110px * var(--rashi-scale)); }
-.let-cell.is-rashi, .let-choice.is-rashi, .let-tile.is-rashi.is-letter { font-size: calc(44px * var(--rashi-scale)); }
-#letgame-board .let-cell.is-rashi { font-size: calc(52px * var(--rashi-scale)); }
-.let-word.is-rashi { font-size: calc(56px * var(--rashi-scale)); }
+:root[data-rashi-font="noto"] { --rashi-font: 'HX Rashi Noto', 'Frank Ruhl Libre', serif; --rashi-scale: 0.89; }
+.is-rashi, .let-tile.is-letter.is-rashi { font-family: var(--rashi-font); }   /* le second sélecteur l'emporte sur « .let-tile.is-letter » (police carrée) : sans lui, les tuiles Rachi des paires s'affichaient en carré */
+.let-big.is-rashi { font-size: calc(96px * var(--rashi-scale)); }
+.let-compare-cell .let-big.is-rashi { font-size: calc(64px * var(--rashi-scale)); }
+.let-cell.is-rashi, .let-choice.is-rashi { font-size: calc(36px * var(--rashi-scale)); }
+.let-cell.is-small.is-rashi { font-size: calc(32px * var(--rashi-scale)); }
+.let-tile.is-rashi.is-letter { font-size: calc(40px * var(--rashi-scale)); }
+#letgame-board .let-cell.is-rashi { font-size: calc(44px * var(--rashi-scale)); }
+.let-word.is-rashi { font-size: calc(64px * var(--rashi-scale)); }
 .let-lesson-letters.is-rashi { font-size: calc(22px * var(--rashi-scale)); }
 .let-tile.is-rashi { background: var(--surface-2); }
 .let-rashi-sample { margin: 4px 0 0; font-size: calc(30px * var(--rashi-scale)); direction: rtl; text-align: center; }
 .let-word-square { margin-top: 8px; font-size: 40px; color: var(--muted-text); }
-.let-rashi-pair { display: flex; justify-content: center; gap: 12px; margin-bottom: 6px; }
-.let-rashi-cell { flex: 1; max-width: 190px; display: flex; flex-direction: column; align-items: center; }
-.let-rashi-cell .let-big { font-size: 96px; margin: 0; }
-.let-rashi-cell .let-big.is-rashi { font-size: calc(110px * var(--rashi-scale)); }
-.let-rashi-cell small { color: var(--muted-text); font-size: 12px; }
+.let-rashi-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 190px)); justify-content: center; column-gap: 12px; align-items: baseline; text-align: center; margin-bottom: 6px; }
+.let-rashi-pair .let-big { margin: 0; line-height: 1.25; }
+.let-rashi-pair .let-big:not(.is-rashi) { font-size: 96px; }
+.let-rashi-pair .let-big.is-rashi { font-size: calc(96px * var(--rashi-scale)); }
+.let-rashi-caption { color: var(--muted-text); font-size: 12px; margin-top: 4px; }
 .let-lesson-head { flex: 1 1 auto; }
 .let-lesson-letters { flex: 0 0 auto; max-width: 50%; overflow: hidden; }
 .let-lesson-letters.is-rashi { letter-spacing: .06em; }
-.let-rashi-pair { align-items: flex-end; }
 .let-font-label { margin-top: 12px; }
 
 /* Jeu « Les mots » : le clavier hébreu à l'écran, les cases du mot, les syllabes à assembler, la lecture éclair */

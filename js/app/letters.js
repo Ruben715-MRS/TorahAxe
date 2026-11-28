@@ -619,16 +619,14 @@ function lettersDrawRead(host, card) {
     host.appendChild(reveal);
 }
 
-// La fiche d'une lettre en écriture Rachi : la forme Rachi en grand, la lettre carrée à côté, son nom et sa lecture.
+// La fiche d'une lettre en écriture Rachi : la forme Rachi en grand, la lettre carrée à côté, son nom et sa lecture. Les deux lettres sont sur la MÊME LIGNE DE BASE (grille alignée sur la base) :
+// les deux polices n'ont pas les mêmes proportions, deux colonnes indépendantes les feraient flotter à des hauteurs différentes. Les légendes sont dessous, sur leur propre rangée.
 function lettersDrawRashiLetter(host, card) {
     const row = LettersUI.el('div', 'let-rashi-pair');
-    const a = LettersUI.el('div', 'let-rashi-cell');
-    a.appendChild(LettersUI.he('span', 'let-big is-rashi', card.ch));
-    a.appendChild(LettersUI.el('small', '', t('letters.rashi_form')));
-    const b = LettersUI.el('div', 'let-rashi-cell');
-    b.appendChild(LettersUI.he('span', 'let-big', card.ch));
-    b.appendChild(LettersUI.el('small', '', t('letters.square_form')));
-    row.append(a, b);
+    row.appendChild(LettersUI.he('span', 'let-big is-rashi', card.ch));
+    row.appendChild(LettersUI.he('span', 'let-big', card.ch));
+    row.appendChild(LettersUI.el('small', 'let-rashi-caption', t('letters.rashi_form')));
+    row.appendChild(LettersUI.el('small', 'let-rashi-caption', t('letters.square_form')));
     host.appendChild(row);
     host.appendChild(LettersUI.el('h3', 'let-name', card.name));
     host.appendChild(LettersUI.el('p', 'let-sound', card.tr ? t('letters.reads', { tr: card.tr }) : t('letters.no_sound')));
