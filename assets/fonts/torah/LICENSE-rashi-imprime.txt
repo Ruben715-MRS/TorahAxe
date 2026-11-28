@@ -1,0 +1,9 @@
+Police « Rashi » (écriture Rachi imprimée) : rashi-imprime-400.woff2
+
+Origine : « Rashi », (C) 1992 Aaron D. Schmiedel (nom interne : FontMonger:Rashi), récupérée par Ruben sur un site de téléchargement de polices gratuites (ffonts.net, « Webfonts »).
+Le fichier ne contient aucun texte de licence ni aucune mention de redistribution. Le droit de la redistribuer dans une application publiée N'EST PAS ÉTABLI : à vérifier auprès de
+l'auteur ou à remplacer. Le choix de Noto Rashi Hebrew (SIL OFL 1.1, libre, LICENSE-noto-rashi-hebrew.txt) dans le réglage de l'écran « Lire l'hébreu » reste toujours possible ;
+pour en faire le choix par défaut, il suffit d'inverser les deux lignes de --rashi-font et --rashi-scale dans css/style.css (voir « :root » de la section « Écriture Rachi »).
+
+Modifications : la police d'origine n'a aucune lettre à l'emplacement Unicode hébreu (les lettres sont sur les capitales latines A à Z, le tav sur « š »). scripts/rashi_font_convert.py
+ajoute les points de code Unicode hébreux à la table de caractères, sans modifier les dessins, puis ne garde que l'hébreu, l'espace et la ponctuation utiles.

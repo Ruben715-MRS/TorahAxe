@@ -341,10 +341,22 @@ test('jeu Rachi : intrus parmi des formes voisines, paires forme Rachi / lettre 
     assert.strictEqual(g.score, g.questions.length * 100);
 });
 
-test('Rachi : la police est dans le dépôt, avec sa licence, et chargée par fonts.css', () => {
+test('Rachi : les deux polices sont dans le dépôt avec leur licence ; l\'imprimée est celle par défaut, Noto est un réglage', () => {
     const root = path.join(__dirname, '..');
-    assert.ok(fs.existsSync(path.join(root, 'assets/fonts/torah/noto-rashi-hebrew-400.woff2')));
-    assert.match(fs.readFileSync(path.join(root, 'assets/fonts/torah/LICENSE-noto-rashi-hebrew.txt'), 'utf8'), /SIL OPEN FONT LICENSE/i);
-    assert.match(fs.readFileSync(path.join(root, 'css/fonts.css'), 'utf8'), /font-family: 'HX Rashi'[\s\S]*noto-rashi-hebrew-400\.woff2/);
-    assert.ok(fs.statSync(path.join(root, 'assets/fonts/torah/noto-rashi-hebrew-400.woff2')).size < 20000, 'police trop lourde');
+    const dir = path.join(root, 'assets/fonts/torah');
+    ['rashi-imprime-400.woff2', 'noto-rashi-hebrew-400.woff2'].forEach(f => {
+        assert.ok(fs.existsSync(path.join(dir, f)), f);
+        assert.ok(fs.statSync(path.join(dir, f)).size < 20000, f + ' : police trop lourde');
+        assert.strictEqual(fs.readFileSync(path.join(dir, f)).slice(0, 4).toString(), 'wOF2', f + ' : pas un woff2');
+    });
+    assert.match(fs.readFileSync(path.join(dir, 'LICENSE-noto-rashi-hebrew.txt'), 'utf8'), /SIL OPEN FONT LICENSE/i);
+    assert.match(fs.readFileSync(path.join(dir, 'LICENSE-rashi-imprime.txt'), 'utf8'), /Schmiedel/);
+    const fonts = fs.readFileSync(path.join(root, 'css/fonts.css'), 'utf8');
+    assert.match(fonts, /font-family: 'HX Rashi';[\s\S]*?rashi-imprime-400\.woff2/);
+    assert.match(fonts, /font-family: 'HX Rashi Noto';[\s\S]*?noto-rashi-hebrew-400\.woff2/);
+    const css = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8');
+    assert.match(css, /:root \{ --rashi-font: 'HX Rashi',/);
+    assert.match(css, /:root\[data-rashi-font="noto"\] \{ --rashi-font: 'HX Rashi Noto'/);
+    // Le script de conversion est dans le dépôt : la police d'origine n'a pas de lettres Unicode hébraïques.
+    assert.ok(fs.existsSync(path.join(root, 'scripts/rashi_font_convert.py')));
 });

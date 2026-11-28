@@ -7,6 +7,24 @@
 // `LettersUI.pairsBoard`), repris par le jeu « Lettres et lecture » (js/app/letters-game.js). Tout ce qui vient des données passe par textContent.
 
 const LETTERS_KEY = 'torahaxe_letters_v1';
+const RASHI_FONT_KEY = 'torahaxe_rashi_font_v1';   // 'imprime' (par défaut) ou 'noto'
+
+// La police de l'écriture Rachi : appliquée au document (<html data-rashi-font>), lue par le CSS. La police imprimée est celle par défaut ; Noto Rashi Hebrew est libre de droits.
+function lettersRashiFont() {
+    const raw = QuizUI.loadPrefs(RASHI_FONT_KEY);
+    return raw && raw.font === 'noto' ? 'noto' : 'imprime';
+}
+function lettersRashiFontApply() {
+    if (lettersRashiFont() === 'noto') document.documentElement.setAttribute('data-rashi-font', 'noto');
+    else document.documentElement.removeAttribute('data-rashi-font');
+}
+function lettersRashiFontSet(font) {
+    QuizUI.savePrefs(RASHI_FONT_KEY, { font: font === 'noto' ? 'noto' : 'imprime' });
+    lettersRashiFontApply();
+    lettersRiteDraw();
+    lettersMenuDraw();
+}
+lettersRashiFontApply();
 
 const LettersUI = (function () {
     'use strict';
@@ -162,6 +180,20 @@ function lettersRiteDraw() {
         seg.appendChild(b);
     });
     host.appendChild(seg);
+    // La police de l'écriture Rachi : imprimée (par défaut) ou Noto, avec un échantillon.
+    host.appendChild(LettersUI.el('p', 'tool-small let-font-label', t('letters.rashi_font_label')));
+    const fonts = LettersUI.el('div', 'ben-rites seg-2');
+    fonts.setAttribute('role', 'group');
+    fonts.setAttribute('aria-label', t('letters.rashi_font_label'));
+    ['imprime', 'noto'].forEach(id => {
+        const b = LettersUI.el('button', 'ben-rite', t('letters.rashi_font_' + id));
+        b.type = 'button';
+        b.setAttribute('aria-pressed', lettersRashiFont() === id ? 'true' : 'false');
+        b.onclick = () => lettersRashiFontSet(id);
+        fonts.appendChild(b);
+    });
+    host.appendChild(fonts);
+    host.appendChild(LettersUI.he('p', 'let-rashi-sample is-rashi', 'בראשית ברא'));
 }
 
 // Ce que montre la ligne d'une leçon : ses lettres, ou ses voyelles posées sur un Mem (les premiers mots pour la dernière).

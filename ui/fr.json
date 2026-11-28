@@ -8648,7 +8648,7 @@
   "letters": {
     "title": "Lire l'hébreu",
     "intro": "Pour apprendre à lire pas à pas : l'alphabet, les voyelles, les premiers mots, puis l'écriture de Rachi, celle du commentaire dans un Houmach ou un Talmud, en quatorze leçons courtes.",
-    "caveat": "Transcription en lettres françaises, simplifiée. La prononciation de quelques lettres et voyelles change d'une communauté à l'autre : elle suit le rite choisi (chez les ashkénazes, seuls le Kamats « o » et le Tav sans point « s » sont retenus ; les autres usages varient). Outil d'étude ; à compléter avec un enseignant. L'écriture Rachi est celle d'une police (Noto Rashi Hebrew) : les imprimeries en ont des dessins un peu différents.",
+    "caveat": "Transcription en lettres françaises, simplifiée. La prononciation de quelques lettres et voyelles change d'une communauté à l'autre : elle suit le rite choisi (chez les ashkénazes, seuls le Kamats « o » et le Tav sans point « s » sont retenus ; les autres usages varient). Outil d'étude ; à compléter avec un enseignant. L'écriture Rachi est celle d'une police (celle de la version imprimée par défaut, ou Noto Rashi Hebrew) : les imprimeries en ont des dessins un peu différents.",
     "train": "S'entraîner : Lettres et lecture",
     "rite_label": "Prononciation selon le rite",
     "chapter_1": "Pour commencer",
@@ -8703,7 +8703,10 @@
     "rpick_rashi": "Quelle est cette lettre, en écriture Rachi ?",
     "odd_ask_rashi": "Une forme Rachi est différente des autres : touchez-la.",
     "pairs_ask_rashi": "Associez chaque forme Rachi à la même lettre en écriture carrée : touchez l'une, puis l'autre.",
-    "read_ask_rashi": "Essayez de lire ce mot en écriture Rachi, de droite à gauche."
+    "read_ask_rashi": "Essayez de lire ce mot en écriture Rachi, de droite à gauche.",
+    "rashi_font_label": "Police de l'écriture Rachi",
+    "rashi_font_imprime": "Imprimée",
+    "rashi_font_noto": "Noto (libre)"
   },
   "letgame": {
     "title": "Lettres et lecture",
