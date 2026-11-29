@@ -28,6 +28,7 @@ try { zmHe = localStorage.getItem('zmanimHebrew') === '1'; } catch (e) { /* stoc
 let zmParasha = null;        // { calendar, parashot } une fois chargés
 let zmParashaLoading = false;
 let zmRem = null;            // les réglages des rappels (voir js/zmanimReminderCore.js)
+let zmNotifOffer = false;    // vrai : la carte « Activer les notifications ? » est affichée (une seule fois, à la première ouverture avec un lieu)
 
 // Les groupes d'horaires : [clé] pour une ligne simple, [clé Magen Avraham, clé Gra] pour une ligne à deux colonnes.
 const ZM_GROUPS = [
@@ -177,6 +178,7 @@ function toolZmanimInit() {
     zmLoadParasha();
     zmLoadHaftarot();
     zmRender();
+    zmNotifCheck();
     clearInterval(zmTimer);
     zmTimer = setInterval(() => {
         const screen = toolEl('screen-tool-zmanim');
@@ -216,6 +218,7 @@ function zmRender(keepScroll) {
     } else {
         zmPlaceBar(body);
         if (zmEditing) zmPlaceEditor(body);
+        else if (zmPlace) zmNotifCard(body);
         const travel = profileTravelNoteEl(zmPlace);   // domicile et lieu qui se contredisent : une mention discrète
         if (travel) body.appendChild(travel);
         if (zmPlace && zmDate) {
@@ -312,6 +315,7 @@ function zmUsePlace(place) {
     zmDate = zmToday();
     zmResched();
     zmRender();
+    zmNotifCheck();
     window.scrollTo && window.scrollTo(0, 0);
 }
 
@@ -1371,6 +1375,59 @@ function zmResched() {
 }
 function zmRemRerender() {
     zmRender(true);
+}
+
+// --- Proposition d'activer les notifications ---------------------------------------------------------------------------------------------------
+// À la première ouverture des Zmanim avec un lieu enregistré, dans l'app iPhone : une carte propose d'activer les rappels (la fenêtre du système
+// n'apparaît qu'une fois, autant la déclencher au bon moment). La réponse (« Activer » ou « Plus tard ») est retenue : la carte ne revient pas.
+const ZM_NOTIF_ASKED = 'zmanimNotifAsked';
+function zmNotifAsked() { try { return localStorage.getItem(ZM_NOTIF_ASKED) === '1'; } catch (e) { return true; } }
+function zmNotifMarkAsked() { try { localStorage.setItem(ZM_NOTIF_ASKED, '1'); } catch (e) { /* stockage indisponible */ } }
+
+function zmNotifCheck() {
+    if (zmNotifOffer || !zmPlace || zmNotifAsked()) return;
+    if (typeof TorahAxeNotifications === 'undefined' || !TorahAxeNotifications.isSupported || !TorahAxeNotifications.isSupported()) return;
+    if (!zmRem) zmRemLoad();
+    if (zmRem.on) { zmNotifMarkAsked(); return; }
+    TorahAxeNotifications.permission().then(state => {
+        if (state === 'denied') { zmNotifMarkAsked(); return; }   // refusées dans les réglages de l'iPhone : inutile de proposer
+        zmNotifOffer = true;
+        zmRender(true);
+    });
+}
+
+function zmNotifCard(body) {
+    if (!zmNotifOffer) return;
+    const card = zmEl('section', 'tool-panel zm-notif-offer');
+    card.id = 'zm-notif-offer';
+    card.setAttribute('role', 'group');
+    card.setAttribute('aria-label', t('tools.zm_notif_title'));
+    card.appendChild(zmEl('h3', 'tool-h', '🔔 ' + t('tools.zm_notif_title')));
+    card.appendChild(zmEl('p', 'tool-small', t('tools.zm_notif_text')));
+    const actions = zmEl('div', 'zm-actions');
+    const yes = zmEl('button', 'btn', t('tools.zm_notif_yes'));
+    yes.type = 'button';
+    yes.id = 'zm-notif-yes';
+    yes.onclick = () => {
+        yes.disabled = true;
+        TorahAxeNotifications.enableZmanim().then(ok => {
+            zmNotifMarkAsked();
+            zmNotifOffer = false;
+            if (!zmRem) zmRemLoad();
+            zmRem.on = ok;
+            zmRemSave();
+            showToast(t(ok ? 'tools.zm_notif_done' : 'tools.zm_rem_denied'));
+            zmRender(true);
+        });
+    };
+    const later = zmEl('button', 'tool-history-chip', t('tools.zm_notif_later'));
+    later.type = 'button';
+    later.id = 'zm-notif-later';
+    later.onclick = () => { zmNotifMarkAsked(); zmNotifOffer = false; zmRender(true); };
+    actions.appendChild(yes);
+    actions.appendChild(later);
+    card.appendChild(actions);
+    body.appendChild(card);
 }
 
 function zmRemSelect(parent, id, labelText, options, current, onChange) {
