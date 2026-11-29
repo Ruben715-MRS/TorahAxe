@@ -730,10 +730,9 @@
                     id: 'p-jeune-5',
                     q: 'Qui est dispensé du jeûne d’Esther ?',
                     choices: ['Les femmes enceintes ou qui allaitent, et les malades', 'Personne', 'Seulement les enfants de moins de 5 ans', 'Ceux qui travaillent ce jour-là'],
-                    explain: 'Le jeûne d’Esther est plus léger que les autres jeûnes : les femmes enceintes ou qui allaitent et les malades n’ont pas à jeûner.',
+                    explain: 'Le jeûne d’Esther est plus léger que les autres jeûnes : les femmes enceintes ou qui allaitent, celles qui viennent d’accoucher, et les malades, même légèrement (fièvre, migraine…), n’ont pas à jeûner.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 686:2 ; Yalkout Yossef',
-                    review: true,
-                    doubt: 'Faut-il nuancer pour un malade léger (« celui qui souffre ») et pour la femme qui vient d’accoucher ?'
+                    review: false
                 },
                 {
                     id: 'p-jeune-6',
@@ -744,10 +743,9 @@
                         'C’était l’amende imposée par Haman',
                         'C’est le cadeau donné à Esther par le roi'
                     ],
-                    explain: 'Le demi-sicle était collecté en Adar pour les sacrifices du Temple. Les Sages disent que ce don a devancé et annulé les sicles d’argent que Haman offrait au roi pour détruire les Juifs.',
-                    src: 'Chemot 30:13 ; Méguila 13b ; Rama, Ora’h ’Haïm 694:1',
-                    review: true,
-                    doubt: 'Usage séfarade du demi-sicle : quel montant (pièces de la monnaie locale, ou la valeur de 9 g d’argent) et quand le donner (avant Min’ha du jeûne) ?'
+                    explain: 'Le demi-sicle était collecté en Adar pour les sacrifices du Temple. Les Sages disent que ce don a devancé et annulé les sicles d’argent que Haman offrait au roi pour détruire les Juifs. Beaucoup de séfarades donnent la valeur d’environ 9 g d’argent pur, d’autres trois demi-pièces de la monnaie locale, de préférence avant Min’ha du jeûne d’Esther.',
+                    src: 'Chemot 30:13 ; Méguila 13b ; Rama, Ora’h ’Haïm 694:1 ; Yalkout Yossef',
+                    review: false
                 },
                 {
                     id: 'p-jeune-7',
@@ -811,9 +809,8 @@
                     choices: ['Non : on la dit seulement le soir', 'Oui, le soir et le jour', 'Seulement le jour', 'Jamais'],
                     explain: 'Le soir, on dit trois bénédictions : « al mikra Méguila », « ché’assa nissim » et « Chéhé’héyanou ». Le jour, Maran ne fait pas répéter Chéhé’héyanou ; les ashkénazes, eux, la redisent le jour.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 692:1 et le Rama',
-                    review: true,
-                    rite: 'sefarade',
-                    doubt: 'À confirmer : usage séfarade de ne pas répéter Chéhé’héyanou le jour (Maran 692:1, Yalkout Yossef).'
+                    review: false,
+                    rite: 'sefarade'
                 },
                 {
                     id: 'p-meguila-6',
@@ -874,8 +871,7 @@
                     ],
                     explain: 'Le Talmud parle de boire « jusqu’à ne plus distinguer entre maudit soit Haman et béni soit Mordekhaï ». Les décisionnaires l’appliquent avec mesure : boire un peu plus que d’habitude, ou boire puis dormir. Celui qui risque de mal se conduire, de ne pas prier ou de se mettre en danger ne boit pas plus que d’habitude. Et l’on ne prend jamais le volant.',
                     src: 'Méguila 7b ; Choulhan Aroukh, Ora’h ’Haïm 695:2 et le Rama',
-                    review: true,
-                    doubt: 'Formulation séfarade (Yalkout Yossef) sur la mesure du vin : à valider, c’est la question la plus sensible du monde de Pourim.'
+                    review: false
                 },
                 {
                     id: 'p-festin-4',
@@ -971,8 +967,7 @@
                     choices: ['Oui', 'Non', 'Seulement les dons aux pauvres', 'Seulement si leur mari ne le fait pas'],
                     explain: 'Elles ont eu part au miracle : elles ont les mêmes obligations. Une femme mariée peut s’acquitter avec son mari, mais il est bien qu’elle envoie elle-même ses colis.',
                     src: 'Rama, Ora’h ’Haïm 695:4 ; Yalkout Yossef',
-                    review: true,
-                    doubt: 'Usage séfarade pour la femme mariée (s’acquitter avec son mari ou envoyer elle-même) : à préciser.'
+                    review: false
                 }
             ]
         },
@@ -1099,6 +1094,469 @@
                     review: true
                 }
             ]
+        },
+
+        // =====================================================================================================================================
+        // ’HANOUKA (arc « L’année ») · Choulhan Aroukh, Ora’h ’Haïm 670 à 684 ; le 10 Tévet : 549 et 550
+        // =====================================================================================================================================
+        'h-miracle': {
+            title: 'Le miracle et la fête',
+            questions: [
+                {
+                    id: 'h-miracle-1',
+                    q: 'Quand commence ’Hanouka, et combien de jours dure la fête ?',
+                    choices: ['Le 25 Kislev, huit jours', 'Le 25 Kislev, sept jours', 'Le 15 Kislev, huit jours', 'Le 1er Tévet, huit jours'],
+                    explain: 'Huit jours à partir du 25 Kislev : on allume le premier soir à la veille du 25, et la fête se termine le 2 ou le 3 Tévet selon la longueur de Kislev.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 670:1 ; Chabbat 21b',
+                    review: true
+                },
+                {
+                    id: 'h-miracle-2',
+                    q: 'Selon le Talmud, quel miracle explique les huit jours ?',
+                    choices: [
+                        'Une seule fiole d’huile pure, scellée par le Cohen Gadol, a brûlé huit jours au lieu d’un',
+                        'Le soleil s’est arrêté huit jours',
+                        'L’armée grecque a fui pendant huit jours',
+                        'La manne est tombée huit jours de suite'
+                    ],
+                    explain: 'En entrant dans le Temple, les Hasmonéens ne trouvèrent qu’une fiole d’huile encore scellée du sceau du Cohen Gadol, de quoi allumer la ménora un jour. Elle brûla huit jours, le temps de préparer de l’huile pure.',
+                    src: 'Chabbat 21b',
+                    review: true
+                },
+                {
+                    id: 'h-miracle-3',
+                    q: 'Que voulait le pouvoir grec contre lequel les Hasmonéens se sont levés ?',
+                    choices: [
+                        'Faire oublier la Torah au peuple et l’empêcher de pratiquer les mitsvot',
+                        'Seulement lever un impôt',
+                        'Construire un nouveau Temple',
+                        'Faire sortir les Juifs de la Terre d’Israël'
+                    ],
+                    explain: 'Al hanissim le dit : « pour leur faire oublier Ta Torah et les détourner des lois de Ta volonté ». Le danger visait l’âme plus que le corps : d’où une fête de louange et de lumière, plutôt que de festin.',
+                    src: 'Al hanissim ; Rambam, lois de ’Hanouka 3:1',
+                    review: true
+                },
+                {
+                    id: 'h-miracle-4',
+                    q: 'Que dit-on chaque matin de ’Hanouka, après la Amida ?',
+                    choices: ['Le Hallel complet', 'Le demi-Hallel', 'Les Seli’hot', 'Rien de particulier'],
+                    explain: 'Les huit jours, on dit le Hallel complet, pour louer D.ieu du miracle. On ne dit pas Ta’hanoun.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 683:1',
+                    review: true
+                },
+                {
+                    id: 'h-miracle-5',
+                    q: 'On a oublié « Al hanissim » dans la Amida de ’Hanouka et terminé la bénédiction. Que fait-on ?',
+                    choices: ['On ne recommence pas', 'On recommence toute la Amida', 'On le dit à la fin de la prière, avec bénédiction', 'On jeûne le lendemain'],
+                    explain: 'Comme à Pourim : Al hanissim est un ajout de louange ; celui qui l’a oublié ne revient pas en arrière, ni dans la Amida ni dans le Birkat haMazon.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 682:1',
+                    review: true
+                },
+                {
+                    id: 'h-miracle-6',
+                    q: 'Le travail est-il interdit pendant ’Hanouka ?',
+                    choices: [
+                        'Non ; mais les femmes ont l’usage de ne pas travailler tant que les lumières brûlent',
+                        'Oui, comme le Chabbat',
+                        'Oui, le premier et le dernier jour',
+                        'Seulement le travail agricole'
+                    ],
+                    explain: '’Hanouka n’est pas un Yom Tov. Les femmes ont pris l’usage de s’abstenir de travaux pendant la demi-heure où les lumières brûlent, car le miracle est venu aussi par une femme.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 670:1 ; Michna Beroura 670',
+                    review: true
+                },
+                {
+                    id: 'h-miracle-7',
+                    q: 'Pourquoi a-t-on l’usage de manger des beignets ou des mets frits à ’Hanouka ?',
+                    choices: ['En souvenir du miracle de l’huile', 'Parce que le blé est récolté en Kislev', 'Pour remplacer le jeûne', 'C’est une loi de la Torah'],
+                    explain: 'C’est une coutume, pas une obligation : on rappelle le miracle par des mets cuits dans l’huile (beignets, sfenj…).',
+                    src: 'Usage cité par les décisionnaires (Rama, Ora’h ’Haïm 670:2 ; Michna Beroura 670)',
+                    review: true
+                }
+            ]
+        },
+
+        'h-allumage': {
+            title: 'Où et quand allumer',
+            questions: [
+                {
+                    id: 'h-allumage-1',
+                    q: 'Combien de lumières allume-t-on, selon l’usage de tout Israël aujourd’hui ?',
+                    choices: ['Une le premier soir, puis une de plus chaque soir, jusqu’à huit', 'Huit chaque soir', 'Huit le premier soir, une de moins chaque soir', 'Une seule chaque soir'],
+                    explain: 'Le strict minimum est une lumière par maison chaque soir. L’usage, de la façon la plus belle (méhadrin min ha-méhadrin), est d’ajouter une lumière chaque soir : le miracle grandit de jour en jour.',
+                    src: 'Chabbat 21b ; Choulhan Aroukh, Ora’h ’Haïm 671:2',
+                    review: true
+                },
+                {
+                    id: 'h-allumage-2',
+                    q: 'Selon l’usage séfarade, qui allume dans une famille ?',
+                    choices: [
+                        'Le chef de famille, pour toute la maison',
+                        'Chaque membre de la famille, sa propre ’hanoukia',
+                        'Seulement les enfants',
+                        'Chacun à tour de rôle, un soir sur deux'
+                    ],
+                    explain: 'Selon Maran, une ’hanoukia par maison : le chef de famille allume pour tous, et l’on ajoute une lumière chaque soir. Les ashkénazes, suivant le Rama, ont l’usage que chacun allume la sienne.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 671:2 et le Rama',
+                    review: true,
+                    rite: 'sefarade'
+                },
+                {
+                    id: 'h-allumage-3',
+                    q: 'À quel moment allume-t-on, selon l’usage séfarade ?',
+                    choices: ['Au coucher du soleil', 'À midi', 'Juste avant d’aller dormir', 'Au lever du soleil'],
+                    explain: 'Maran fixe l’allumage à la fin du coucher du soleil ; les séfarades allument donc au coucher du soleil. Beaucoup d’ashkénazes attendent la sortie des étoiles. Celui qui n’a pas pu allumer à l’heure peut encore allumer plus tard dans la nuit, tant que des gens de la maison sont réveillés.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 672:1-2 ; Yalkout Yossef',
+                    review: true,
+                    rite: 'sefarade',
+                    doubt: 'Heure d’allumage séfarade (au coucher du soleil, selon Rav Ovadia Yossef) et limite pour allumer tard avec bénédiction : à confirmer.'
+                },
+                {
+                    id: 'h-allumage-4',
+                    q: 'Combien de temps les lumières doivent-elles pouvoir brûler ?',
+                    choices: ['Au moins une demi-heure après la sortie des étoiles', 'Cinq minutes', 'Toute la nuit', 'Jusqu’à minuit exactement'],
+                    explain: 'On met assez d’huile, ou des bougies assez longues, pour une demi-heure au moins après la sortie des étoiles : le temps où les passants voient la lumière.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 672:2 ; Michna Beroura 672',
+                    review: true
+                },
+                {
+                    id: 'h-allumage-5',
+                    q: 'Où place-t-on la ’hanoukia, idéalement ?',
+                    choices: [
+                        'À l’entrée de la maison, du côté gauche, en face de la mézouza',
+                        'Dans la chambre à coucher',
+                        'Au-dessus de la porte, le plus haut possible',
+                        'Dans un placard fermé'
+                    ],
+                    explain: 'Le but est de faire connaître le miracle (pirsoumé nissa) : à l’entrée, côté gauche, pour être « entouré de mitsvot », la mézouza à droite et ’Hanouka à gauche. Celui qui habite en hauteur allume à une fenêtre qui donne sur la rue, ou à la porte de son appartement.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 671:5-7 ; Chabbat 21b-22a',
+                    review: true,
+                    doubt: 'Pour un appartement : fenêtre sur la rue ou porte de l’appartement, que préférer selon l’usage séfarade ?'
+                },
+                {
+                    id: 'h-allumage-6',
+                    q: 'Peut-on lire ou travailler à la lumière des bougies de ’Hanouka ?',
+                    choices: [
+                        'Non : on ne s’en sert pas, on les regarde seulement ; d’où le chamach, la lumière à part',
+                        'Oui, c’est même recommandé',
+                        'Seulement pour lire la Torah',
+                        'Oui, après la première heure'
+                    ],
+                    explain: '« Ces lumières sont saintes, nous n’avons pas le droit de nous en servir, seulement de les regarder. » Le chamach, placé à part, éclaire si l’on a besoin de lumière.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 673:1 ; texte de Hanérot halalou',
+                    review: true
+                },
+                {
+                    id: 'h-allumage-7',
+                    q: 'Quel combustible est le meilleur pour la ’hanoukia ?',
+                    choices: ['L’huile d’olive', 'La paraffine', 'L’électricité', 'Le gaz'],
+                    explain: 'Toutes les huiles et les mèches conviennent, mais l’huile d’olive est la meilleure : elle rappelle le miracle et donne une flamme claire. Une ampoule électrique ne permet pas de faire la mitsva.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 673:1',
+                    review: true,
+                    doubt: 'Formulation sur l’ampoule électrique (pas de mitsva selon l’usage séfarade ; un malade à l’hôpital, par exemple) : à valider.'
+                },
+                {
+                    id: 'h-allumage-8',
+                    q: 'Vendredi soir de ’Hanouka : que fait-on ?',
+                    choices: [
+                        'On allume ’Hanouka avant les bougies de Chabbat, avec de quoi brûler jusqu’à une demi-heure après la nuit',
+                        'On n’allume pas ’Hanouka ce soir-là',
+                        'On allume ’Hanouka après la sortie de Chabbat seulement',
+                        'On allume les bougies de Chabbat d’abord'
+                    ],
+                    explain: 'Une fois Chabbat accueilli, on ne peut plus allumer. On allume donc ’Hanouka juste avant les bougies de Chabbat, avec plus d’huile ou de plus grandes bougies, pour qu’elles brûlent jusqu’à une demi-heure après la sortie des étoiles.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 679:1 ; Michna Beroura 679',
+                    review: true
+                },
+                {
+                    id: 'h-allumage-9',
+                    q: 'Les femmes ont-elles l’obligation des lumières de ’Hanouka ?',
+                    choices: ['Oui, car elles aussi ont été sauvées par ce miracle', 'Non', 'Seulement si elles vivent seules, et sans bénédiction', 'Seulement le dernier soir'],
+                    explain: 'Elles ont part au miracle, et le miracle est venu aussi par une femme. Une femme mariée est acquittée par l’allumage de son mari ; une femme qui vit seule allume elle-même, avec les bénédictions.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 675:3 ; Chabbat 23a',
+                    review: true
+                }
+            ]
+        },
+
+        'h-berakhot': {
+            title: 'Les bénédictions',
+            questions: [
+                {
+                    id: 'h-berakhot-1',
+                    q: 'Combien de bénédictions dit-on le premier soir ?',
+                    choices: ['Trois', 'Deux', 'Une', 'Quatre'],
+                    explain: '« Léhadlik ner ’Hanouka », « ché’assa nissim » et « Chéhé’héyanou ». Les autres soirs, seulement les deux premières.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 676:1 ; Siddour Edot haMizra’h',
+                    review: true
+                },
+                {
+                    id: 'h-berakhot-2',
+                    q: 'Comment se termine la première bénédiction, dans le siddour séfarade ?',
+                    choices: ['« … léhadlik ner ’Hanouka »', '« … léhadlik ner chel ’Hanouka »', '« … léhadlik ner chel Chabbat »', '« … al nétilat yadaïm »'],
+                    explain: 'Les séfarades disent « léhadlik ner ’Hanouka » ; beaucoup d’ashkénazes disent « ner chel ’Hanouka ».',
+                    src: 'Siddour Edot haMizra’h (allumage de ’Hanouka)',
+                    review: true,
+                    rite: 'sefarade'
+                },
+                {
+                    id: 'h-berakhot-3',
+                    q: 'Que remercie-t-on dans « ché’assa nissim » ?',
+                    choices: [
+                        'D.ieu, qui a fait des miracles pour nos pères, en ces jours-là, à cette époque',
+                        'D.ieu, qui nous a fait vivre jusqu’à ce moment',
+                        'D.ieu, qui crée les lumières du feu',
+                        'D.ieu, qui a donné la Torah'
+                    ],
+                    explain: 'La deuxième bénédiction rappelle le miracle ; c’est « Chéhé’héyanou » qui remercie d’être arrivé jusqu’à ce moment, et « boré méoré haèch » se dit à la Havdala.',
+                    src: 'Siddour Edot haMizra’h ; Choulhan Aroukh, Ora’h ’Haïm 676:1',
+                    review: true
+                },
+                {
+                    id: 'h-berakhot-4',
+                    type: 'ordre',
+                    q: 'Le premier soir, selon le siddour séfarade : remettez dans l’ordre.',
+                    steps: ['Dire « léhadlik ner ’Hanouka »', 'Dire « ché’assa nissim »', 'Dire « Chéhé’héyanou »', 'Allumer la lumière', 'Dire « Hanérot halalou »'],
+                    explain: 'Les bénédictions se disent avant d’allumer. Le siddour séfarade place « Hanérot halalou » après avoir allumé la première lumière ; les soirs suivants, on la dit en allumant les autres.',
+                    src: 'Siddour Edot haMizra’h ; Choulhan Aroukh, Ora’h ’Haïm 676:4',
+                    review: true,
+                    rite: 'sefarade'
+                },
+                {
+                    id: 'h-berakhot-5',
+                    q: 'Quelqu’un n’a pas allumé le premier soir. Le deuxième soir, dit-il Chéhé’héyanou ?',
+                    choices: ['Oui : il la dit le premier soir où il allume', 'Non : il l’a perdue', 'Seulement s’il allume deux lumières', 'Il la dit le dernier soir'],
+                    explain: 'Chéhé’héyanou se dit la première fois que l’on allume pendant la fête, quel que soit le soir.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 676:1',
+                    review: true
+                },
+                {
+                    id: 'h-berakhot-6',
+                    q: 'Pourquoi allume-t-on aussi à la synagogue ?',
+                    choices: [
+                        'Pour faire connaître le miracle en public',
+                        'Parce que ceux qui y allument sont quittes à la maison',
+                        'Pour éclairer la lecture de la Torah',
+                        'Parce que c’est le seul endroit où l’on dit le Hallel'
+                    ],
+                    explain: 'On allume à la synagogue, avec les bénédictions, entre Min’ha et Arvit, pour publier le miracle. Celui qui y a allumé doit quand même allumer chez lui.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 671:7',
+                    review: true
+                },
+                {
+                    id: 'h-berakhot-7',
+                    q: 'Comment place-t-on et allume-t-on les lumières, selon l’usage expliqué dans TorahAxe ?',
+                    choices: [
+                        'On les place de droite à gauche et l’on commence par la plus récente, à gauche',
+                        'On les place de gauche à droite et l’on commence par la plus ancienne',
+                        'On allume toujours de droite à gauche',
+                        'L’ordre n’a aucune importance'
+                    ],
+                    explain: 'Le premier soir, la lumière est à droite ; chaque soir on en ajoute une à sa gauche, et l’on commence par celle du jour, qui rappelle que le miracle a grandi.',
+                    src: 'Rama, Ora’h ’Haïm 676:5 ; Michna Beroura 676',
+                    review: true,
+                    doubt: 'Ordre de placement et d’allumage selon l’usage séfarade (Maran 676:5, Kaf Ha’haïm, Yalkout Yossef) : est-ce bien le même que celui du Rama ? L’écran ’Hanouka de l’application l’enseigne déjà ainsi.'
+                }
+            ]
+        },
+
+        'h-tevet': {
+            title: 'Le 10 Tévet',
+            questions: [
+                {
+                    id: 'h-tevet-1',
+                    q: 'Quel événement rappelle le jeûne du 10 Tévet ?',
+                    choices: [
+                        'Le début du siège de Jérusalem par Nabuchodonosor',
+                        'La destruction du premier Temple',
+                        'Le décret de Haman',
+                        'La mort de Moché'
+                    ],
+                    explain: 'Le 10 Tévet, le roi de Babylone commença le siège de Jérusalem : le début de la chute, qui mena à la destruction du Temple.',
+                    src: 'Melakhim II 25:1 ; Yé’hezkel 24:1-2',
+                    review: true
+                },
+                {
+                    id: 'h-tevet-2',
+                    q: 'De quand à quand jeûne-t-on le 10 Tévet ?',
+                    choices: ['De l’aube à la sortie des étoiles', 'Du coucher du soleil la veille à la sortie des étoiles', 'Du lever au coucher du soleil', 'De minuit à midi'],
+                    explain: 'C’est un des petits jeûnes : il commence à l’aube et finit à la sortie des étoiles.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 550:2',
+                    review: true
+                },
+                {
+                    id: 'h-tevet-3',
+                    q: 'Le 10 Tévet tombe un vendredi. Que fait-on ?',
+                    choices: [
+                        'On jeûne le vendredi, jusqu’à la sortie des étoiles, et l’on entre dans Chabbat à jeun',
+                        'On avance le jeûne au jeudi',
+                        'On le repousse au dimanche',
+                        'On ne jeûne pas cette année'
+                    ],
+                    explain: 'Les autres petits jeûnes sont déplacés s’ils tombent un Chabbat ; le 10 Tévet, lui, peut tomber un vendredi et se jeûne alors jusqu’à la nuit, même après l’entrée de Chabbat. Il ne tombe jamais un Chabbat.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 550:3 ; Michna Beroura 550',
+                    review: true,
+                    doubt: 'Référence exacte (550:3, ou Michna Beroura et Avoudraham) pour le jeûne du vendredi jusqu’à la nuit.'
+                },
+                {
+                    id: 'h-tevet-4',
+                    q: 'Qui est dispensé du jeûne du 10 Tévet ?',
+                    choices: ['Les femmes enceintes ou qui allaitent, et les malades', 'Personne', 'Les hommes de plus de 60 ans', 'Ceux qui travaillent'],
+                    explain: 'Les petits jeûnes ne s’imposent pas à la femme enceinte ou qui allaite, ni au malade. Ceux qui ne jeûnent pas mangent avec discrétion.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 550:1 et 554:5 ; Yalkout Yossef',
+                    review: true,
+                    doubt: 'Usage séfarade pour la femme enceinte ou qui allaite aux petits jeûnes (dispense complète ?), et pour le malade léger, comme au jeûne d’Esther.'
+                },
+                {
+                    id: 'h-tevet-5',
+                    q: 'Qu’ajoute-t-on dans la prière d’un jour de jeûne public ?',
+                    choices: ['« Anénou », et l’on lit « Vaye’hal » à la Torah', 'Le Hallel complet', 'Al hanissim', 'Ya’alé véyavo'],
+                    explain: '« Réponds-nous (anénou) au jour de notre jeûne » s’ajoute à la Amida. À Min’ha, on lit à la Torah le passage où Moché implore D.ieu après la faute du veau d’or.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 565 et 566',
+                    review: true
+                },
+                {
+                    id: 'h-tevet-6',
+                    q: 'En Israël, quel souvenir le grand rabbinat a-t-il fixé au 10 Tévet ?',
+                    choices: [
+                        'Le Kaddich général pour les victimes de la Shoah dont on ne connaît pas la date de décès',
+                        'La fête de l’indépendance',
+                        'La fin de la guerre des Six Jours',
+                        'La naissance de Rachi'
+                    ],
+                    explain: 'Depuis 1949, c’est le « Yom haKaddich haKelali » : on dit le Kaddich et l’on étudie pour ceux dont on ignore le jour de la mort.',
+                    src: 'Grand rabbinat d’Israël (1949)',
+                    review: true
+                }
+            ]
+        },
+
+        // =====================================================================================================================================
+        // ÎLE · LES HASMONÉENS (rattachée à ’Hanouka)
+        // =====================================================================================================================================
+        'hs-revolte': {
+            title: 'La révolte',
+            questions: [
+                {
+                    id: 'hs-revolte-1',
+                    q: 'Quel roi grec a persécuté les Juifs à l’époque de ’Hanouka ?',
+                    choices: ['Antiochos IV', 'Alexandre le Grand', 'Ptolémée Ier', 'Cyrus'],
+                    explain: 'Antiochos IV, roi séleucide de Syrie, profane le Temple et interdit la pratique juive vers 167 avant l’ère commune.',
+                    src: 'Maccabées I, 1 ; Méguilat Antiochos',
+                    review: true
+                },
+                {
+                    id: 'hs-revolte-2',
+                    q: 'Quels commandements les décrets grecs ont-ils interdits ?',
+                    choices: ['Le Chabbat, la circoncision et Roch ’Hodech', 'La tsédaka et la prière', 'Les sacrifices seulement', 'Aucun : ils voulaient seulement un impôt'],
+                    explain: 'Ils visaient ce qui rythme et distingue la vie juive : le Chabbat, la brit mila et la sanctification du mois, et ils interdisaient l’étude de la Torah.',
+                    src: 'Méguilat Antiochos ; Rambam, lois de ’Hanouka 3:1',
+                    review: true
+                },
+                {
+                    id: 'hs-revolte-3',
+                    q: 'Qui a déclenché la révolte ?',
+                    choices: ['Matityahou, fils de Yo’hanan, le Cohen, et ses fils', 'Le roi David', 'Ezra le scribe', 'Rabbi Akiva'],
+                    explain: 'Al hanissim le nomme : « Matityahou, fils de Yo’hanan, Cohen Gadol, l’Hasmonéen, et ses fils ».',
+                    src: 'Al hanissim ; Maccabées I, 2',
+                    review: true
+                },
+                {
+                    id: 'hs-revolte-4',
+                    q: 'Dans quelle ville la révolte a-t-elle commencé ?',
+                    choices: ['Modiïn', 'Jérusalem', 'Tibériade', 'Hébron'],
+                    explain: 'À Modiïn, Matityahou refuse d’offrir un sacrifice idolâtre et appelle : « Qui est pour D.ieu, à moi ! »',
+                    src: 'Maccabées I, 2',
+                    review: true
+                },
+                {
+                    id: 'hs-revolte-5',
+                    q: 'Quel fils de Matityahou a pris la tête des combattants ?',
+                    choices: ['Yehouda, surnommé le Maccabi', 'Chimon', 'Yo’hanan', 'Eléazar'],
+                    explain: 'Yehouda haMaccabi mène la guerre après la mort de son père. On explique « Maccabi » par « marteau », ou par les initiales de « Mi kamokha baélim Hachem » (« qui est comme Toi parmi les puissants, ô D.ieu »).',
+                    src: 'Maccabées I, 3',
+                    review: true
+                },
+                {
+                    id: 'hs-revolte-6',
+                    type: 'ordre',
+                    q: 'Remettez l’histoire de ’Hanouka dans l’ordre.',
+                    steps: [
+                        'Antiochos interdit la pratique juive',
+                        'Matityahou se soulève à Modiïn',
+                        'Yehouda haMaccabi remporte ses victoires',
+                        'Le Temple est purifié',
+                        'La fiole d’huile brûle huit jours'
+                    ],
+                    explain: 'La victoire militaire permet de reprendre et purifier le Temple, le 25 Kislev ; c’est en rallumant la ménora que se produit le miracle de l’huile.',
+                    src: 'Maccabées I, 1 à 4 ; Chabbat 21b',
+                    review: true
+                }
+            ]
+        },
+
+        'hs-sens': {
+            title: 'Le sens de ’Hanouka',
+            questions: [
+                {
+                    id: 'hs-sens-1',
+                    q: 'Que signifie le mot « ’Hanouka » ?',
+                    choices: ['Inauguration', 'Lumière', 'Victoire', 'Huile'],
+                    explain: 'L’inauguration, ou nouvelle dédicace, du Temple et de son autel. On lit aussi ’Hanou-Kah : « ils se sont reposés le 25 » (kaf-hé vaut 25).',
+                    src: 'Tour, Ora’h ’Haïm 670 ; Maccabées I, 4',
+                    review: true
+                },
+                {
+                    id: 'hs-sens-2',
+                    q: 'Comment Al hanissim décrit-il la victoire ?',
+                    choices: [
+                        'Les forts livrés aux faibles, les nombreux aux peu nombreux',
+                        'Une victoire facile, sans combat',
+                        'Une victoire obtenue grâce à une alliance avec Rome',
+                        'Une victoire due au nombre des combattants'
+                    ],
+                    explain: '« Tu as livré les forts aux mains des faibles, les nombreux aux mains des peu nombreux, les impurs aux mains des purs… » : la victoire elle-même était un miracle.',
+                    src: 'Al hanissim',
+                    review: true
+                },
+                {
+                    id: 'hs-sens-3',
+                    q: 'Combien de fils avait Matityahou ?',
+                    choices: ['Cinq', 'Trois', 'Sept', 'Douze'],
+                    explain: 'Yo’hanan, Chimon, Yehouda, Eléazar et Yonathan.',
+                    src: 'Maccabées I, 2:2-5',
+                    review: true
+                },
+                {
+                    id: 'hs-sens-4',
+                    q: 'Selon le Rambam, que retrouva Israël après la victoire des Hasmonéens ?',
+                    choices: ['Sa royauté, pour plus de deux cents ans', 'L’arche d’alliance', 'Les dix tribus perdues', 'Le don de prophétie'],
+                    explain: 'Les Hasmonéens rétablissent un royaume juif, jusqu’à la destruction du second Temple, plus de deux siècles plus tard.',
+                    src: 'Rambam, lois de ’Hanouka 3:1',
+                    review: true
+                },
+                {
+                    id: 'hs-sens-5',
+                    q: 'Quelle héroïne est associée à ’Hanouka, et à l’usage de manger des laitages ?',
+                    choices: ['Yehoudit', 'Esther', 'Devora', 'Ruth'],
+                    explain: 'La tradition raconte que Yehoudit fit manger du fromage au chef ennemi, puis le tua quand il s’endormit. D’où l’usage de certains de manger des laitages à ’Hanouka.',
+                    src: 'Rama, Ora’h ’Haïm 670:2 ; Kol Bo',
+                    review: true
+                },
+                {
+                    id: 'hs-sens-6',
+                    q: 'Pourquoi a-t-on cherché une fiole d’huile encore scellée ?',
+                    choices: [
+                        'Les Grecs avaient rendu impures toutes les autres huiles du Temple',
+                        'Il n’y avait plus d’oliviers en Judée',
+                        'Les autres fioles avaient été volées',
+                        'L’huile scellée était plus parfumée'
+                    ],
+                    explain: 'En entrant dans le Temple, les Grecs avaient rendu impures les huiles : seule une fiole scellée par le Cohen Gadol était sûre.',
+                    src: 'Chabbat 21b',
+                    review: true
+                }
+            ]
         }
     };
 
@@ -1176,8 +1634,8 @@
         'pourim-1': {
             points: [
                 'Le jeûne d’Esther : le 13 Adar, de l’aube à la sortie des étoiles ; avancé au jeudi si le 13 tombe un Chabbat.',
-                'Il rappelle le jeûne des Juifs le jour de la bataille. Femmes enceintes ou qui allaitent et malades en sont dispensés.',
-                'Avant Pourim, un don en souvenir du demi-sicle ; le Chabbat d’avant, la lecture de Zakhor (souviens-toi d’Amalek).'
+                'Il rappelle le jeûne des Juifs le jour de la bataille. Femmes enceintes, qui allaitent ou qui viennent d’accoucher, et malades (même légers) en sont dispensés.',
+                'Avant Min’ha du jeûne, un don en souvenir du demi-sicle (environ 9 g d’argent, ou trois demi-pièces) ; le Chabbat d’avant, la lecture de Zakhor.'
             ],
             src: 'Choulhan Aroukh, Ora’h ’Haïm 685 et 686'
         },
@@ -1221,6 +1679,56 @@
                 'Le Nom de D.ieu n’apparaît pas dans la Méguila : le miracle est caché dans la nature.'
             ],
             src: 'Esther 3 à 7 ; ’Houlin 139b'
+        },
+        'hanouka-1': {
+            points: [
+                'Huit jours à partir du 25 Kislev, pour le miracle de la fiole d’huile pure qui brûla huit jours.',
+                'Les Grecs voulaient faire oublier la Torah : la fête est de louange et de lumière.',
+                'Hallel complet chaque matin, Al hanissim (oublié : on ne recommence pas), pas de Ta’hanoun.',
+                'Le travail n’est pas interdit ; les femmes s’abstiennent tant que les lumières brûlent. Beignets frits, en souvenir de l’huile.'
+            ],
+            src: 'Chabbat 21b ; Choulhan Aroukh, Ora’h ’Haïm 670 à 683'
+        },
+        'hanouka-2': {
+            points: [
+                'Une lumière de plus chaque soir ; chez les séfarades, le chef de famille allume pour toute la maison.',
+                'Au coucher du soleil (usage séfarade), avec de quoi brûler une demi-heure après la sortie des étoiles.',
+                'À l’entrée, à gauche, face à la mézouza, ou à une fenêtre sur la rue ; huile d’olive de préférence.',
+                'On ne se sert pas des lumières (d’où le chamach). Vendredi : ’Hanouka avant les bougies de Chabbat.'
+            ],
+            src: 'Choulhan Aroukh, Ora’h ’Haïm 671 à 679'
+        },
+        'hanouka-3': {
+            points: [
+                'Le premier soir : « léhadlik ner ’Hanouka », « ché’assa nissim », « Chéhé’héyanou » ; ensuite, les deux premières.',
+                'Les bénédictions avant d’allumer, puis « Hanérot halalou ».',
+                'Chéhé’héyanou se dit le premier soir où l’on allume. On allume aussi à la synagogue, sans être quitte pour la maison.'
+            ],
+            src: 'Choulhan Aroukh, Ora’h ’Haïm 671 et 676 ; Siddour Edot haMizra’h'
+        },
+        'hanouka-4': {
+            points: [
+                'Le 10 Tévet rappelle le début du siège de Jérusalem par Nabuchodonosor.',
+                'Jeûne de l’aube à la sortie des étoiles ; s’il tombe un vendredi, on jeûne jusqu’à la nuit.',
+                'Anénou dans la Amida, lecture de Vaye’hal ; en Israël, Kaddich général pour les victimes de la Shoah.'
+            ],
+            src: 'Melakhim II 25:1 ; Choulhan Aroukh, Ora’h ’Haïm 549 et 550'
+        },
+        'ile-hasmoneens-1': {
+            points: [
+                'Antiochos IV interdit le Chabbat, la circoncision, Roch ’Hodech et l’étude de la Torah.',
+                'Matityahou, le Cohen, se soulève à Modiïn ; son fils Yehouda haMaccabi mène la guerre.',
+                'Le Temple est purifié le 25 Kislev, et la fiole d’huile brûle huit jours.'
+            ],
+            src: 'Maccabées I, 1 à 4 ; Al hanissim ; Chabbat 21b'
+        },
+        'ile-hasmoneens-2': {
+            points: [
+                '’Hanouka : l’inauguration du Temple ; ’Hanou-Kah, « ils se sont reposés le 25 ».',
+                '« Les forts livrés aux faibles, les nombreux aux peu nombreux » : la victoire aussi est un miracle.',
+                'Les Hasmonéens rendent à Israël sa royauté pour plus de deux siècles.'
+            ],
+            src: 'Al hanissim ; Rambam, lois de ’Hanouka 3:1'
         }
     };
 

@@ -78,6 +78,19 @@ test('leçons du Chemin : l’ordre des bénédictions du matin est celui du sid
     assert.ok(plain.includes('בתשעה באב וביום הכיפורים'));
 });
 
+test('leçons du Chemin : les bénédictions de ’Hanouka suivent le siddour séfarade de l’application', () => {
+    const sid = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'siddur', 'hanouka-allumage.json'), 'utf8'));
+    const plain = sid.segments.join('\n').replace(/<[^>]+>/g, '').replace(/[\u0591-\u05C7]/g, '');
+    // « léhadlik ner ’Hanouka », sans « chel ».
+    assert.ok(plain.includes('להדליק נר חנכה') && !plain.includes('נר של חנכה'));
+    const q = L.set('h-berakhot').questions.find(x => x.type === 'ordre');
+    const markers = ['להדליק נר חנכה', 'שעשה נסים', 'שהחיינו', 'אחר שידליק נר אחד', 'הנרות הללו'];
+    const at = markers.map(m => { const i = plain.indexOf(m); assert.ok(i >= 0, m); return i; });
+    assert.deepStrictEqual(at, at.slice().sort((x, y) => x - y));
+    assert.strictEqual(q.steps.length, 5);
+    assert.ok(q.steps[3].startsWith('Allumer') && q.steps[4].includes('Hanérot halalou'));
+});
+
 test('leçons du Chemin : la liste de relecture publiée est à jour (node scripts/path_review.js)', () => {
     const doc = fs.readFileSync(path.join(__dirname, '..', 'docs', 'le-chemin-relecture.md'), 'utf8');
     const { render } = require('../scripts/path_review.js');

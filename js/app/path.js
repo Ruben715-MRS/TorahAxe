@@ -81,7 +81,7 @@ function pathSetView(view) {
 // La ligne du Chemin dans l'onglet « Jouer » et la carte de l'accueil : le prochain niveau et les étoiles.
 function pathHomeDesc() {
     const progress = pathProgress();
-    const target = PathCore.nextTarget(progress, pathSeason());
+    const target = PathCore.focusTarget(progress, pathSeason());
     const stars = t('path.stars_short', { stars: PathCore.totalStars(progress), max: PathCore.totalMaxStars() });
     if (!target) return t('path.home_done') + ' · ' + stars;
     const located = PathCore.findLevel(target.levelId);
@@ -91,7 +91,7 @@ function pathHomeDesc() {
 // La carte de l'onglet « Aujourd'hui » : le titre du prochain niveau en grand, son monde et les étoiles dessous.
 function pathCardParts() {
     const progress = pathProgress();
-    const target = PathCore.nextTarget(progress, pathSeason());
+    const target = PathCore.focusTarget(progress, pathSeason());
     const stars = t('path.stars_short', { stars: PathCore.totalStars(progress), max: PathCore.totalMaxStars() });
     if (!target) return { value: t('path.card_done'), sub: stars };
     const located = PathCore.findLevel(target.levelId);
@@ -142,7 +142,7 @@ function renderPath() {
     toolClear(map);
     document.getElementById('path-subtitle').textContent = t('path.subtitle', { stars: PathCore.totalStars(progress), max: PathCore.totalMaxStars() });
     pathRenderSeason();
-    const target = PathCore.nextTarget(progress, season);
+    const target = PathCore.focusTarget(progress, season);
     let currentNode = null;
     document.getElementById('path-season').classList.toggle('hidden', !!pathIsland || document.getElementById('path-season').classList.contains('hidden'));
     if (pathIsland) {

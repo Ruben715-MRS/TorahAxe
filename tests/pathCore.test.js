@@ -34,8 +34,8 @@ test('chemin : mondes et îles, identifiants uniques, arcs connus, titres partou
 
 test('chemin : niveaux des mondes jouables (boss en dernier, identifiants stables)', () => {
     const playable = P.WORLDS.filter(P.isPlayable);
-    assert.deepStrictEqual(playable.map(w => w.id), ['fondations', 'reveil', 'pourim']);
-    assert.deepStrictEqual(P.ISLANDS.filter(P.isPlayable).map(w => w.id), ['ile-esther']);
+    assert.deepStrictEqual(playable.map(w => w.id), ['fondations', 'reveil', 'hanouka', 'pourim']);
+    assert.deepStrictEqual(P.ISLANDS.filter(P.isPlayable).map(w => w.id), ['ile-hasmoneens', 'ile-esther']);
     assert.deepStrictEqual(P.levelsOf(P.findWorld('ile-esther')).map(l => l.id), ['ile-esther-1', 'ile-esther-2', 'ile-esther-boss']);
     assert.strictEqual(P.findLevel('ile-esther-2').world.id, 'ile-esther');
     const fond = P.levelsOf(P.findWorld('fondations'));
@@ -105,35 +105,46 @@ test('chemin : déblocage niveau par niveau, monde par monde, « je connais déj
     assert.ok(P.isWorldUnlocked(reveil, skipped));
     assert.strictEqual(P.totalStars(skipped), 0);
     assert.deepStrictEqual(P.skipWorld(P.normalizeProgress(null), 'reveil').skipped, []);
-    // Les mondes annoncés sont sautés : le réveil fini ouvre Pourim, le monde jouable suivant.
+    // Les mondes annoncés sont sautés : le réveil fini ouvre ’Hanouka, le monde jouable suivant ; ’Hanouka fini ouvre Pourim.
+    const hanouka = P.findWorld('hanouka');
     const pourim = P.findWorld('pourim');
-    assert.ok(!P.isWorldUnlocked(pourim, p));
+    assert.ok(!P.isWorldUnlocked(hanouka, p));
     const afterReveil = beat(p, reveil);
     assert.ok(!P.isWorldUnlocked(P.findWorld('talith'), afterReveil));
-    assert.ok(P.isWorldUnlocked(pourim, afterReveil));
-    assert.deepStrictEqual(P.nextTarget(afterReveil), { worldId: 'pourim', levelId: 'pourim-1' });
+    assert.ok(P.isWorldUnlocked(hanouka, afterReveil));
+    assert.ok(!P.isWorldUnlocked(pourim, afterReveil));
+    assert.deepStrictEqual(P.nextTarget(afterReveil), { worldId: 'hanouka', levelId: 'hanouka-1' });
+    const afterHanouka = beat(afterReveil, hanouka);
+    assert.deepStrictEqual(P.nextTarget(afterHanouka), { worldId: 'pourim', levelId: 'pourim-1' });
     // Tout fini : plus rien à jouer sur le chemin principal (les îles restent facultatives).
-    const done = beat(afterReveil, pourim);
+    const done = beat(afterHanouka, pourim);
     assert.strictEqual(P.nextTarget(done), null);
-    const all = beat(done, P.findWorld('ile-esther'));
+    const all = beat(beat(done, P.findWorld('ile-esther')), P.findWorld('ile-hasmoneens'));
     assert.strictEqual(P.totalStars(all), P.totalMaxStars());
-    assert.strictEqual(P.totalMaxStars(), 54);
+    assert.strictEqual(P.totalMaxStars(), 78);
 });
 
 test('chemin : le monde du moment, d’après le vrai calendrier', () => {
     const feasts = year => C.feastsOf(year, false, false);
     const g = (y, m, d) => C.gregorianToHebrew(y, m, d);
-    // 29 novembre 2026 (19 Kislev 5787) : ’Hanouka dans 6 jours, monde annoncé seulement.
+    // 29 novembre 2026 (19 Kislev 5787) : ’Hanouka dans 6 jours ; son monde est ouvert à tous, même sans avoir fini les précédents.
     const today = g(2026, 11, 29);
     const s = P.seasonOf(feasts(today.year).concat(feasts(today.year + 1)), today.fixed);
-    assert.deepStrictEqual(s, { worldId: 'hanouka', feast: 'hanouka', days: 6, ongoing: false, playable: false });
+    assert.deepStrictEqual(s, { worldId: 'hanouka', feast: 'hanouka', days: 6, ongoing: false, playable: true });
+    assert.ok(P.isWorldUnlocked(P.findWorld('hanouka'), P.normalizeProgress(null), s.worldId));
+    assert.ok(P.isUnlocked(P.findWorld('hanouka'), 'hanouka-1', P.normalizeProgress(null), s.worldId));
+    // Le niveau mis en avant : celui du monde du moment, puis la suite du Chemin une fois ce monde fini.
+    assert.deepStrictEqual(P.focusTarget(P.normalizeProgress(null), 'hanouka'), { worldId: 'hanouka', levelId: 'hanouka-1', season: true });
+    const hanoukaDone = beat(P.normalizeProgress(null), P.findWorld('hanouka'));
+    assert.deepStrictEqual(P.focusTarget(hanoukaDone, 'hanouka'), { worldId: 'fondations', levelId: 'fondations-1' });
+    assert.deepStrictEqual(P.focusTarget(P.normalizeProgress(null), null), { worldId: 'fondations', levelId: 'fondations-1' });
     // Pendant la fête.
     const during = g(2026, 12, 7);
     assert.strictEqual(P.seasonOf(feasts(during.year), during.fixed).ongoing, true);
     // Trop loin de toute fête qui a un monde (mi-août, entre le 9 Av et Elloul) : rien.
     const far = g(2026, 8, 10);
     assert.strictEqual(P.seasonOf(feasts(far.year).concat(feasts(far.year + 1)), far.fixed), null);
-    assert.ok(!P.isWorldUnlocked(P.findWorld('hanouka'), P.normalizeProgress(null), 'hanouka'), 'un monde annoncé reste fermé');
+    assert.ok(!P.isWorldUnlocked(P.findWorld('pessah'), P.normalizeProgress(null), 'pessah'), 'un monde annoncé reste fermé');
     // Pourim 5787 (23 mars 2027) : le monde s'ouvre 30 jours avant, même sans avoir fini le réveil, et pendant la fête ; pas 31 jours avant.
     const fresh = P.normalizeProgress(null);
     const pourim = P.findWorld('pourim');

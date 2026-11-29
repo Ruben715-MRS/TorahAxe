@@ -79,7 +79,7 @@ disponible à part.
 |---|---|---|---|
 | ⏳ | 🍯 Roch Hachana et Kippour | Elloul et les Seli'hot · Le chofar · Les dix jours de téchouva · Kippour | 🐏 La Akéda et Yona |
 | ⏳ | 🌿 Souccot | La soucca · Les quatre espèces · Hochaana Rabba · Sim'hat Torah | ☁️ Le désert et les nuées |
-| ⏳ | 🕎 'Hanouka | Le miracle · Où et quand allumer · Les bénédictions · Le 10 Tévet | 🛡️ Les Hasmonéens |
+| ✅ | 🕎 **'Hanouka** (OH 670 à 684 ; 549-550) | Le miracle et la fête · Où et quand allumer · Les bénédictions · Le 10 Tévet · 👑 Les huit jours de lumière | ✅ 🛡️ **Les Hasmonéens** : La révolte · Le sens de 'Hanouka · 👑 De Modiïn au Temple |
 | ✅ | 🎭 **Pourim** (OH 685 à 697) | Le jeûne d'Esther et Zakhor · La lecture de la Méguila · La joie et le festin · Les colis et les dons aux pauvres · 👑 Pourim, de la veille au festin | ✅ 👑 **La Méguila d'Esther** : L'histoire d'Esther · Le sens de Pourim · 👑 Toute la Méguila |
 | ⏳ | 🫓 Pessah | Le 'hamets · La recherche et la vente · Le Séder · 'Hol hamo'èd | 🌊 La sortie d'Égypte |
 | ⏳ | 🌾 L'Omer et Chavouot | Compter l'Omer · Le deuil de l'Omer · Chavouot | ⛰️ Le Sinaï et Ruth |
@@ -100,10 +100,12 @@ Au total : 22 mondes (dont le Monde 0), 9 îles, une centaine de niveaux, de l'o
 ## Ordre de rédaction proposé
 
 1. ✅ Les 13 doutes du Monde 0 et du « Réveil » ont été tranchés (relecture de novembre 2026) ; les autres questions restent à relire.
-2. ✅ Le monde de **Pourim** et son île : à relire avant le 21 février 2027, date où il s'ouvre comme monde du moment (30 jours avant Pourim 5787).
-   Ensuite **Pessah**, à relire avant fin mars 2027.
-3. La suite de « Ma journée » : Talith et Téfilines, la prière, à table, l'étude.
-4. Chabbat, puis les autres fêtes avant leur date, puis la maison.
+2. ✅ Le monde de **'Hanouka** et son île : en ligne le 29 novembre 2026, déjà ouvert comme monde du moment ('Hanouka 5787 commence le 4 décembre
+   au soir) : à relire en priorité.
+3. ✅ Le monde de **Pourim** et son île (les 5 doutes tranchés) : il s'ouvre comme monde du moment le 21 février 2027.
+4. Ensuite **Pessah**, à relire avant fin mars 2027.
+5. La suite de « Ma journée » : Talith et Téfilines, la prière, à table, l'étude.
+6. Chabbat, puis les autres fêtes avant leur date, puis la maison.
 
 ## Ajouter un monde
 

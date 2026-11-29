@@ -76,7 +76,16 @@
 
         { id: 'tichri', arc: 'annee', icon: '🍯', title: 'Roch Hachana et Kippour', feast: 'rosh', soon: true, levels: ['Elloul et les Seli’hot', 'Le chofar', 'Les dix jours de téchouva', 'Kippour'] },
         { id: 'souccot', arc: 'annee', icon: '🌿', title: 'Souccot', feast: 'souccot', soon: true, levels: ['La soucca', 'Les quatre espèces', 'Hochaana Rabba', 'Sim’hat Torah'] },
-        { id: 'hanouka', arc: 'annee', icon: '🕎', title: '’Hanouka', feast: 'hanouka', soon: true, levels: ['Le miracle', 'Où et quand allumer', 'Les bénédictions', 'Le 10 Tévet'] },
+        {
+            id: 'hanouka', arc: 'annee', icon: '🕎', title: '’Hanouka', feast: 'hanouka',
+            levels: [
+                { title: 'Le miracle et la fête', stages: [lesson('h-miracle')] },
+                { title: 'Où et quand allumer', stages: [lesson('h-allumage')] },
+                { title: 'Les bénédictions', stages: [lesson('h-berakhot')] },
+                { title: 'Le 10 Tévet', stages: [lesson('h-tevet')] }
+            ],
+            boss: { title: 'Les huit jours de lumière', stages: [lesson(['h-miracle', 'h-allumage', 'h-berakhot', 'h-tevet'], BOSS_TAKE)] }
+        },
         {
             id: 'pourim', arc: 'annee', icon: '🎭', title: 'Pourim', feast: 'pourim',
             levels: [
@@ -105,7 +114,14 @@
         { id: 'ile-creation', parent: 'chabbat-accueil', icon: '🌍', title: 'La Création et le Chabbat', soon: true },
         { id: 'ile-akeda', parent: 'tichri', icon: '🐏', title: 'La Akéda et Yona', soon: true },
         { id: 'ile-desert', parent: 'souccot', icon: '☁️', title: 'Le désert et les nuées', soon: true },
-        { id: 'ile-hasmoneens', parent: 'hanouka', icon: '🛡️', title: 'Les Hasmonéens', soon: true },
+        {
+            id: 'ile-hasmoneens', parent: 'hanouka', icon: '🛡️', title: 'Les Hasmonéens',
+            levels: [
+                { title: 'La révolte', stages: [lesson('hs-revolte')] },
+                { title: 'Le sens de ’Hanouka', stages: [lesson('hs-sens')] }
+            ],
+            boss: { title: 'De Modiïn au Temple', stages: [lesson(['hs-revolte', 'hs-sens'], BOSS_TAKE)] }
+        },
         {
             id: 'ile-esther', parent: 'pourim', icon: '👑', title: 'La Méguila d’Esther',
             levels: [
@@ -255,6 +271,18 @@
             }
         }
         return null;
+    }
+
+    // Le niveau à mettre en avant : celui du monde du moment s'il en reste un à réussir (la fête approche), sinon le suivant du Chemin.
+    function focusTarget(progress, season) {
+        var w = season ? findWorld(season) : null;
+        if (w && isWorldUnlocked(w, progress, season)) {
+            var levels = levelsOf(w);
+            for (var i = 0; i < levels.length; i++) {
+                if (starsOf(progress, levels[i].id) === 0 && isUnlocked(w, levels[i].id, progress, season)) return { worldId: w.id, levelId: levels[i].id, season: true };
+            }
+        }
+        return nextTarget(progress, season);
     }
 
     // Les étoiles de tout le Chemin, îles comprises.
@@ -410,7 +438,7 @@
         findWorld: findWorld, mainWorlds: mainWorlds, islandsOf: islandsOf, isPlayable: isPlayable, levelsOf: levelsOf, levelTitles: levelTitles, findLevel: findLevel, worldsWithIslands: worldsWithIslands, nextInWorld: nextInWorld,
         normalizeProgress: normalizeProgress, starsOf: starsOf, starsFor: starsFor, recordResult: recordResult, skipWorld: skipWorld,
         worldStars: worldStars, worldMaxStars: worldMaxStars, worldDone: worldDone, levelsCleared: levelsCleared,
-        isWorldUnlocked: isWorldUnlocked, isUnlocked: isUnlocked, nextTarget: nextTarget, totalStars: totalStars, totalMaxStars: totalMaxStars,
+        isWorldUnlocked: isWorldUnlocked, isUnlocked: isUnlocked, nextTarget: nextTarget, focusTarget: focusTarget, totalStars: totalStars, totalMaxStars: totalMaxStars,
         seasonOf: seasonOf, shuffle: shuffle, fromLesson: fromLesson, buildQuestions: buildQuestions,
         createRun: createRun, current: current, answerChoice: answerChoice, answerOrder: answerOrder, next: next, summary: summary, earnedFiches: earnedFiches
     };
