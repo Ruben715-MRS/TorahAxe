@@ -106,10 +106,48 @@
             boss: { title: 'De la Torah jusqu’au sommeil', stages: [lesson(['et-etude', 'et-livres', 'et-coucher'], BOSS_TAKE)] }
         },
 
-        { id: 'chabbat-accueil', arc: 'chabbat', icon: '🕯️', title: 'Accueillir Chabbat', soon: true, levels: ['Préparer Chabbat', 'Les bougies', 'Le Kiddouch', 'Les repas', 'Un jour à part'] },
-        { id: 'chabbat-travaux', arc: 'chabbat', icon: '🔥', title: 'Les travaux interdits', soon: true, levels: ['Les 39 travaux', 'Le feu et l’électricité', 'Cuisiner et réchauffer', 'Trier', 'Couper, laver, écrire'] },
-        { id: 'chabbat-fin', arc: 'chabbat', icon: '🍷', title: 'Porter, mouktsé, Havdala', soon: true, levels: ['Porter et l’érouv', 'Le mouktsé', 'La santé et le danger', 'La sortie de Chabbat'] },
-        { id: 'yom-tov', arc: 'chabbat', icon: '🎉', title: 'Yom Tov', soon: true, levels: ['Ce qui change par rapport à Chabbat', 'Cuisiner le jour de fête', 'La joie de la fête', 'Le deuxième jour en diaspora'] },
+        {
+            id: 'chabbat-accueil', arc: 'chabbat', icon: '🕯️', title: 'Accueillir Chabbat',
+            levels: [
+                { title: 'Préparer Chabbat', stages: [lesson('cha-prepa')] },
+                { title: 'Les bougies', stages: [lesson('cha-bougies')] },
+                { title: 'Le Kiddouch', stages: [lesson('cha-kiddouch')] },
+                { title: 'Les repas', stages: [lesson('cha-repas')] },
+                { title: 'Un jour à part', stages: [lesson('cha-jour')] }
+            ],
+            boss: { title: 'Chabbat chalom', stages: [lesson(['cha-prepa', 'cha-bougies', 'cha-kiddouch', 'cha-repas', 'cha-jour'], BOSS_TAKE)] }
+        },
+        {
+            id: 'chabbat-travaux', arc: 'chabbat', icon: '🔥', title: 'Les travaux interdits',
+            levels: [
+                { title: 'Les 39 travaux', stages: [lesson('tr-39')] },
+                { title: 'Le feu et l’électricité', stages: [lesson('tr-feu')] },
+                { title: 'Cuisiner et réchauffer', stages: [lesson('tr-cuisine')] },
+                { title: 'Trier', stages: [lesson('tr-trier')] },
+                { title: 'Couper, laver, écrire', stages: [lesson('tr-autres')] }
+            ],
+            boss: { title: 'Garder le Chabbat', stages: [lesson(['tr-39', 'tr-feu', 'tr-cuisine', 'tr-trier', 'tr-autres'], BOSS_TAKE)] }
+        },
+        {
+            id: 'chabbat-fin', arc: 'chabbat', icon: '🍷', title: 'Porter, mouktsé, Havdala',
+            levels: [
+                { title: 'Porter et l’érouv', stages: [lesson('pm-porter')] },
+                { title: 'Le mouktsé', stages: [lesson('pm-mouktse')] },
+                { title: 'La santé et le danger', stages: [lesson('pm-sante')] },
+                { title: 'La sortie de Chabbat', stages: [lesson('pm-havdala')] }
+            ],
+            boss: { title: 'Jusqu’à la Havdala', stages: [lesson(['pm-porter', 'pm-mouktse', 'pm-sante', 'pm-havdala'], BOSS_TAKE)] }
+        },
+        {
+            id: 'yom-tov', arc: 'chabbat', icon: '🎉', title: 'Yom Tov',
+            levels: [
+                { title: 'Ce qui change par rapport à Chabbat', stages: [lesson('yt-diff')] },
+                { title: 'Cuisiner le jour de fête', stages: [lesson('yt-cuisine')] },
+                { title: 'La joie de la fête', stages: [lesson('yt-joie')] },
+                { title: 'Le deuxième jour en diaspora', stages: [lesson('yt-diaspora')] }
+            ],
+            boss: { title: 'Jours de fête', stages: [lesson(['yt-diff', 'yt-cuisine', 'yt-joie', 'yt-diaspora'], BOSS_TAKE)] }
+        },
 
         { id: 'tichri', arc: 'annee', icon: '🍯', title: 'Roch Hachana et Kippour', feast: 'rosh', soon: true, levels: ['Elloul et les Seli’hot', 'Le chofar', 'Les dix jours de téchouva', 'Kippour'] },
         { id: 'souccot', arc: 'annee', icon: '🌿', title: 'Souccot', feast: 'souccot', soon: true, levels: ['La soucca', 'Les quatre espèces', 'Hochaana Rabba', 'Sim’hat Torah'] },
@@ -173,7 +211,14 @@
             ],
             boss: { title: 'D’Avraham à Daniel', stages: [lesson(['pa-patriarches', 'pa-modeles'], BOSS_TAKE)] }
         },
-        { id: 'ile-creation', parent: 'chabbat-accueil', icon: '🌍', title: 'La Création et le Chabbat', soon: true },
+        {
+            id: 'ile-creation', parent: 'chabbat-accueil', icon: '🌍', title: 'La Création et le Chabbat',
+            levels: [
+                { title: 'Les six jours', stages: [lesson('cr-jours')] },
+                { title: 'Le Chabbat dans la Torah', stages: [lesson('cr-torah')] }
+            ],
+            boss: { title: 'Le septième jour', stages: [lesson(['cr-jours', 'cr-torah'], BOSS_TAKE)] }
+        },
         { id: 'ile-akeda', parent: 'tichri', icon: '🐏', title: 'La Akéda et Yona', soon: true },
         { id: 'ile-desert', parent: 'souccot', icon: '☁️', title: 'Le désert et les nuées', soon: true },
         {

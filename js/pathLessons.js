@@ -3735,10 +3735,9 @@
                     id: 'et-livres-3',
                     q: 'Un livre saint est tombé par terre. Que fait-on, selon l’usage ?',
                     choices: ['On le ramasse et on l’embrasse', 'On le laisse', 'On le jette', 'On jeûne toute la journée'],
-                    explain: 'Embrasser le livre montre qu’on le relève avec amour et respect. (Pour un séfer Torah tombé, l’usage d’un jeûne existe : on demande à son Rav.)',
-                    src: 'Usage rapporté par les décisionnaires ; Kitsour Choulhan Aroukh 28',
-                    review: true,
-                    doubt: 'Formulation de la parenthèse sur le séfer Torah tombé (usage de jeûner) : à garder ou à retirer ?'
+                    explain: 'On le ramasse et on l’embrasse, par respect. Pour un séfer Torah tombé, il existe un usage de jeûner, y compris pour ceux qui ont vu la chute ; ce n’est pas une obligation uniforme (Rav Ovadia Yossef conseille de donner de la tsédaka si le jeûne est difficile) : on demande à son Rav.',
+                    src: 'Kitsour Choulhan Aroukh 28:9 et 28:12 ; ’Aroukh haChoulhan, Yoré Dé’a 282:8',
+                    review: false
                 },
                 {
                     id: 'et-livres-4',
@@ -3845,6 +3844,1398 @@
                     src: 'Siddour Edot haMizra’h (Chéma du coucher) ; Rav Pé’alim',
                     review: true,
                     rite: 'sefarade'
+                }
+            ]
+        },
+
+        // =====================================================================================================================================
+        // ACCUEILLIR CHABBAT (arc « Chabbat ») · Choulhan Aroukh, Ora’h ’Haïm 242 à 300
+        // =====================================================================================================================================
+        'cha-prepa': {
+            title: 'Préparer Chabbat',
+            questions: [
+                {
+                    id: 'cha-prepa-1',
+                    q: 'Quels sont les deux mots de la Torah pour le Chabbat, dans les deux versions des dix commandements ?',
+                    choices: ['« Souviens-toi » (zakhor) et « garde » (chamor)', '« Repose-toi » et « mange »', '« Prie » et « étudie »', '« Allume » et « éteins »'],
+                    explain: '« Souviens-toi du jour du Chabbat » (Chemot) et « Garde le jour du Chabbat » (Devarim) : les mitsvot à faire et les interdits à respecter. Les Sages disent qu’ils ont été prononcés en une seule parole.',
+                    src: 'Chemot 20:8 ; Devarim 5:12 ; Chevouot 20b',
+                    review: true
+                },
+                {
+                    id: 'cha-prepa-2',
+                    q: 'Celui qui a des gens pour l’aider doit-il lui-même préparer quelque chose pour Chabbat ?',
+                    choices: [
+                        'Oui : c’est un honneur de préparer Chabbat de ses propres mains',
+                        'Non, il peut tout laisser faire',
+                        'Seulement s’il est rabbin',
+                        'Seulement les fêtes'
+                    ],
+                    explain: 'Le Talmud raconte que de grands Sages coupaient eux-mêmes le bois ou salaient le poisson pour Chabbat. Chacun fait au moins une chose de ses mains.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 250:1 ; Kiddouchin 41a ; Chabbat 119a',
+                    review: true
+                },
+                {
+                    id: 'cha-prepa-3',
+                    q: 'Que fait-on, selon l’usage, le vendredi en l’honneur de Chabbat ?',
+                    choices: [
+                        'On se lave, on se coupe les ongles et l’on met des habits de Chabbat',
+                        'On jeûne jusqu’au soir',
+                        'On reste à la synagogue toute la journée',
+                        'Rien de particulier'
+                    ],
+                    explain: 'On se lave à l’eau chaude, on se coupe les ongles et les cheveux si besoin, et l’on garde des vêtements propres et beaux pour Chabbat.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 260:1 et 262:2',
+                    review: true
+                },
+                {
+                    id: 'cha-prepa-4',
+                    q: 'Quand commence Chabbat ?',
+                    choices: [
+                        'Le vendredi au coucher du soleil, et l’on ajoute un peu de temps avant',
+                        'Le samedi matin',
+                        'Le vendredi à minuit',
+                        'Le vendredi à midi'
+                    ],
+                    explain: 'Chabbat commence au coucher du soleil ; on l’accueille un peu plus tôt (tossefet Chabbat). L’heure de l’allumage, pour le lieu choisi, est dans l’écran Zmanim.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 261:2 ; Yoma 81b',
+                    review: true
+                },
+                {
+                    id: 'cha-prepa-5',
+                    q: 'Qui a composé le chant « Lekha dodi », qui accueille Chabbat comme une fiancée ?',
+                    choices: ['Rabbi Chlomo Alkabets, à Safed', 'Le roi David', 'Rabbi Yehouda haLévi', 'Le Baal Chem Tov'],
+                    explain: 'Les kabbalistes de Safed, au XVIe siècle, sortaient dans les champs pour accueillir Chabbat ; « Lekha dodi » est né là. Ses initiales forment le nom de l’auteur.',
+                    src: 'Chabbat 119a ; siddour (Kabbalat Chabbat)',
+                    review: true
+                },
+                {
+                    id: 'cha-prepa-6',
+                    q: 'Comment bénit-on ses fils le vendredi soir, selon l’usage ?',
+                    choices: [
+                        '« Que D.ieu te rende comme Éfraïm et Ménaché », puis la bénédiction des Cohanim',
+                        '« Que D.ieu te rende comme Avraham et Its’hak »',
+                        '« Sois fort comme un lion »',
+                        'On ne bénit pas les enfants'
+                    ],
+                    explain: 'C’est la bénédiction de Ya’akov à ses petits-fils ; pour les filles : « comme Sarah, Rivka, Ra’hel et Léa ».',
+                    src: 'Béréchit 48:20 ; Siddour Edot haMizra’h (Birkat habanim)',
+                    review: true
+                }
+            ]
+        },
+
+        'cha-bougies': {
+            title: 'Les bougies',
+            questions: [
+                {
+                    id: 'cha-bougies-1',
+                    q: 'À qui revient en premier la mitsva d’allumer les bougies de Chabbat ?',
+                    choices: ['À la femme de la maison', 'Au plus jeune enfant', 'Au rabbin', 'Au voisin'],
+                    explain: 'La femme, qui veille sur la maison, allume pour toute la famille. Un homme qui vit seul allume lui-même.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 263:2-3 ; Chabbat 31b',
+                    review: true
+                },
+                {
+                    id: 'cha-bougies-2',
+                    q: 'Pourquoi allume-t-on des lumières le vendredi soir ?',
+                    choices: [
+                        'Pour la paix de la maison et l’honneur de Chabbat : on ne mange pas dans le noir',
+                        'Pour se réchauffer',
+                        'Pour lire la Torah toute la nuit',
+                        'En souvenir de ’Hanouka'
+                    ],
+                    explain: 'La lumière évite de trébucher et de se disputer dans l’obscurité : le Talmud y voit la paix du foyer (chalom bayit) et l’honneur du repas de Chabbat.',
+                    src: 'Chabbat 23b et 25b ; Choulhan Aroukh, Ora’h ’Haïm 263:1',
+                    review: true
+                },
+                {
+                    id: 'cha-bougies-3',
+                    q: 'Selon l’usage séfarade, quand dit-on la bénédiction sur les bougies ?',
+                    choices: [
+                        'Avant d’allumer',
+                        'Après avoir allumé, en se couvrant les yeux',
+                        'Le lendemain matin',
+                        'Pendant le Kiddouch'
+                    ],
+                    explain: 'Comme pour toute mitsva, les séfarades bénissent avant d’agir : le siddour séfarade place la bénédiction avant l’allumage. Les ashkénazes allument d’abord, puis bénissent en se couvrant les yeux.',
+                    src: 'Siddour Edot haMizra’h (allumage des bougies) ; Choulhan Aroukh, Ora’h ’Haïm 263:5 et le Rama',
+                    review: true,
+                    rite: 'sefarade'
+                },
+                {
+                    id: 'cha-bougies-4',
+                    q: 'Comment se termine la bénédiction des bougies de Chabbat, dans le siddour séfarade ?',
+                    choices: ['« … léhadlik ner chel Chabbat »', '« … léhadlik ner ’Hanouka »', '« … chéhé’héyanou »', '« … bessamim »'],
+                    explain: '« Béni sois-Tu… qui nous as ordonné d’allumer la lumière de Chabbat. » Pour ’Hanouka, au contraire, le siddour séfarade dit « ner ’Hanouka », sans « chel ».',
+                    src: 'Siddour Edot haMizra’h (allumage des bougies)',
+                    review: true,
+                    rite: 'sefarade'
+                },
+                {
+                    id: 'cha-bougies-5',
+                    q: 'Combien de bougies allume-t-on au minimum ?',
+                    choices: ['Deux, pour « souviens-toi » et « garde »', 'Une seule', 'Sept', 'Autant que de personnes à table, obligatoirement'],
+                    explain: 'L’usage est d’en allumer au moins deux. Beaucoup en ajoutent, par exemple une pour chaque enfant.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 263:1 et le Rama',
+                    review: true
+                },
+                {
+                    id: 'cha-bougies-6',
+                    q: 'Après avoir allumé les bougies, la femme peut-elle encore faire un travail interdit le Chabbat ?',
+                    choices: [
+                        'Non : par l’allumage, elle a accueilli Chabbat',
+                        'Oui, jusqu’au coucher du soleil',
+                        'Oui, jusqu’au Kiddouch',
+                        'Oui, jusqu’à minuit'
+                    ],
+                    explain: 'L’allumage marque pour elle l’entrée de Chabbat. Les autres membres de la famille, eux, peuvent encore terminer jusqu’au coucher du soleil.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 263:10',
+                    review: true,
+                    doubt: 'Usage séfarade : la femme peut-elle « conditionner » son acceptation de Chabbat (par exemple pour conduire à la synagogue) ? Faut-il le mentionner ?'
+                }
+            ]
+        },
+
+        'cha-kiddouch': {
+            title: 'Le Kiddouch',
+            questions: [
+                {
+                    id: 'cha-kiddouch-1',
+                    q: 'D’où vient la mitsva du Kiddouch ?',
+                    choices: [
+                        'De « Souviens-toi du jour du Chabbat pour le sanctifier »',
+                        'D’une coutume de Safed',
+                        'Du livre d’Esther',
+                        'Des lois du Temple seulement'
+                    ],
+                    explain: 'On « se souvient » de Chabbat en le sanctifiant par la parole, à son entrée ; les Sages ont institué de le faire sur une coupe de vin.',
+                    src: 'Chemot 20:8 ; Pessa’him 106a',
+                    review: true
+                },
+                {
+                    id: 'cha-kiddouch-2',
+                    type: 'ordre',
+                    q: 'Remettez dans l’ordre le Kiddouch du vendredi soir, selon le siddour séfarade.',
+                    steps: ['« Vayekhoulou »', '« Savri maranan »', 'Boré péri haguéfen', 'Mekadech haChabbat', 'S’asseoir et boire'],
+                    explain: 'On témoigne que D.ieu a créé le monde et s’est reposé le septième jour, puis on bénit le vin et le jour, et l’on boit assis.',
+                    src: 'Siddour Edot haMizra’h (Kiddouch du soir) ; Béréchit 2:1-3',
+                    review: true,
+                    rite: 'sefarade'
+                },
+                {
+                    id: 'cha-kiddouch-3',
+                    q: 'Les femmes ont-elles l’obligation du Kiddouch ?',
+                    choices: [
+                        'Oui : qui doit « garder » Chabbat doit aussi s’en « souvenir »',
+                        'Non, jamais',
+                        'Seulement si elles vivent seules',
+                        'Seulement le samedi midi'
+                    ],
+                    explain: 'Les femmes sont tenues aux interdits de Chabbat (« garde ») ; les Sages en déduisent qu’elles sont aussi tenues au Kiddouch (« souviens-toi »).',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 271:2 ; Berakhot 20b',
+                    review: true
+                },
+                {
+                    id: 'cha-kiddouch-4',
+                    q: 'Pourquoi couvre-t-on les pains pendant le Kiddouch ?',
+                    choices: [
+                        'En souvenir de la manne, couverte de rosée, et pour ne pas « faire honte » au pain',
+                        'Pour qu’ils restent chauds',
+                        'Pour les protéger des mouches',
+                        'Parce qu’on ne doit pas les voir le Chabbat'
+                    ],
+                    explain: 'Le pain, qui d’habitude passe avant le vin, attend son tour ; et la manne était entre deux couches de rosée.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 271:9 ; Tour 271',
+                    review: true
+                },
+                {
+                    id: 'cha-kiddouch-5',
+                    q: 'Où doit avoir lieu le Kiddouch ?',
+                    choices: [
+                        'Là où l’on prend le repas',
+                        'N’importe où dans la maison',
+                        'À la synagogue seulement',
+                        'Dehors, devant la porte'
+                    ],
+                    explain: '« Pas de Kiddouch sans repas » : on fait le Kiddouch là où l’on va manger, pour le relier à la séouda.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 273:1 ; Pessa’him 101a',
+                    review: true
+                },
+                {
+                    id: 'cha-kiddouch-6',
+                    q: 'Peut-on manger ou boire avant le Kiddouch du vendredi soir ?',
+                    choices: ['Non', 'Oui, librement', 'Seulement des fruits', 'Seulement du café'],
+                    explain: 'Une fois Chabbat commencé, on ne mange ni ne boit avant d’avoir fait le Kiddouch.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 271:4',
+                    review: true
+                },
+                {
+                    id: 'cha-kiddouch-7',
+                    q: 'On n’a pas de vin le vendredi soir. Sur quoi fait-on le Kiddouch ?',
+                    choices: ['Sur le pain (les deux pains)', 'Sur l’eau', 'On ne fait pas de Kiddouch', 'Sur un fruit'],
+                    explain: 'Le soir, sans vin ni jus de raisin, on fait le Kiddouch sur le pain : on dit Hamotsi à la place de Boré péri haguéfen.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 272:9',
+                    review: true
+                }
+            ]
+        },
+
+        'cha-repas': {
+            title: 'Les repas',
+            questions: [
+                {
+                    id: 'cha-repas-1',
+                    q: 'Combien de repas prend-on le Chabbat ?',
+                    choices: ['Trois', 'Deux', 'Un', 'Quatre, obligatoirement'],
+                    explain: 'Le vendredi soir, le samedi midi, et la séouda chlichit l’après-midi. La Torah dit trois fois « aujourd’hui » à propos de la manne de Chabbat.',
+                    src: 'Chemot 16:25 ; Chabbat 117b ; Choulhan Aroukh, Ora’h ’Haïm 291:1',
+                    review: true
+                },
+                {
+                    id: 'cha-repas-2',
+                    q: 'Pourquoi met-on deux pains entiers (le’hem michné) sur la table ?',
+                    choices: [
+                        'En souvenir de la double part de manne tombée le vendredi',
+                        'Parce qu’il y a deux repas',
+                        'Pour en donner un aux invités',
+                        'Pour les deux tables de la Loi, sans autre raison'
+                    ],
+                    explain: 'La veille de Chabbat, la manne tombait en double, et il n’en tombait pas le Chabbat.',
+                    src: 'Chemot 16:22-26 ; Choulhan Aroukh, Ora’h ’Haïm 274:1',
+                    review: true
+                },
+                {
+                    id: 'cha-repas-3',
+                    q: 'À partir de quand peut-on prendre la séouda chlichit ?',
+                    choices: [
+                        'À partir d’une demi-heure après midi (Min’ha guedola)',
+                        'Dès le matin',
+                        'Seulement après la sortie de Chabbat',
+                        'Seulement avant midi'
+                    ],
+                    explain: 'Le troisième repas se prend l’après-midi ; l’usage est de le faire après la prière de Min’ha. Selon Maran, on le fait de préférence avec du pain.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 291:2 et 291:5',
+                    review: true
+                },
+                {
+                    id: 'cha-repas-4',
+                    q: 'Comment le prophète Isaïe appelle-t-il le Chabbat ?',
+                    choices: ['« Un délice » (oneg)', '« Un fardeau »', '« Un jeûne »', '« Une fête des lumières »'],
+                    explain: '« Si tu appelles le Chabbat un délice… » : bons plats, viande et vin selon ses moyens, repos et joie font partie de la mitsva.',
+                    src: 'Yecha’ya 58:13 ; Choulhan Aroukh, Ora’h ’Haïm 242:1',
+                    review: true
+                },
+                {
+                    id: 'cha-repas-5',
+                    q: 'Que recommande Pirké Avot pour un repas ?',
+                    choices: [
+                        'D’y dire des paroles de Torah',
+                        'De manger en silence',
+                        'De manger debout',
+                        'De ne pas avoir d’invités'
+                    ],
+                    explain: '« Trois qui ont mangé à une même table et y ont dit des paroles de Torah, c’est comme s’ils avaient mangé à la table de D.ieu. » Le Chabbat s’y prête particulièrement, avec les chants (zemirot).',
+                    src: 'Pirké Avot 3:3',
+                    review: true
+                },
+                {
+                    id: 'cha-repas-6',
+                    q: 'Peut-on jeûner le Chabbat ?',
+                    choices: ['Non, c’est un jour de délice', 'Oui, librement', 'Seulement le matin', 'Seulement en été'],
+                    explain: 'On ne jeûne pas le Chabbat ; seul Kippour, quand il tombe un Chabbat, se jeûne quand même. Un jeûne public qui tombe un Chabbat est repoussé.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 288:1',
+                    review: true
+                }
+            ]
+        },
+
+        'cha-jour': {
+            title: 'Un jour à part',
+            questions: [
+                {
+                    id: 'cha-jour-1',
+                    q: 'Peut-on parler de ses affaires le Chabbat ?',
+                    choices: [
+                        'On évite les conversations de travail et d’achats',
+                        'Oui, sans restriction',
+                        'Seulement par écrit',
+                        'Seulement en hébreu'
+                    ],
+                    explain: '« … en t’abstenant de faire tes affaires et de tenir des propos ordinaires » : on ne prépare pas la semaine, on ne parle pas de ce qu’on achètera.',
+                    src: 'Yecha’ya 58:13 ; Choulhan Aroukh, Ora’h ’Haïm 307:1',
+                    review: true
+                },
+                {
+                    id: 'cha-jour-2',
+                    q: 'Comment marche-t-on le Chabbat ?',
+                    choices: [
+                        'Tranquillement, sans courir, sauf pour une mitsva',
+                        'En courant, pour gagner du temps',
+                        'Seulement en voiture',
+                        'On ne sort pas de chez soi'
+                    ],
+                    explain: 'Le pas du Chabbat n’est pas celui de la semaine ; on peut courir pour aller à la synagogue ou faire une mitsva.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 301:1 ; Chabbat 113a',
+                    review: true
+                },
+                {
+                    id: 'cha-jour-3',
+                    q: 'Combien de personnes monte-t-on à la Torah le Chabbat matin ?',
+                    choices: ['Sept, au moins', 'Trois', 'Quatre', 'Une seule'],
+                    explain: 'Trois les jours de semaine, quatre à Roch ’Hodech, cinq aux fêtes, six à Kippour, sept le Chabbat ; on ajoute le maftir.',
+                    src: 'Méguila 21a ; Choulhan Aroukh, Ora’h ’Haïm 282:1',
+                    review: true
+                },
+                {
+                    id: 'cha-jour-4',
+                    q: 'Jusqu’où peut-on marcher le Chabbat hors de la ville ?',
+                    choices: ['2 000 coudées (environ un kilomètre)', 'Sans limite', '100 mètres', 'Jusqu’à la ville voisine'],
+                    explain: '« Que personne ne sorte de son lieu le septième jour » : au-delà de la ville, on ne marche pas plus de 2 000 coudées (le téhoum).',
+                    src: 'Chemot 16:29 ; Choulhan Aroukh, Ora’h ’Haïm 396:1',
+                    review: true
+                },
+                {
+                    id: 'cha-jour-5',
+                    q: 'Quelle prière s’ajoute le Chabbat matin, après la lecture de la Torah ?',
+                    choices: ['Moussaf', 'Né’ila', 'Les Seli’hot', 'Le Hallel'],
+                    explain: 'Moussaf, « l’ajout », rappelle le sacrifice supplémentaire offert au Temple le Chabbat.',
+                    src: 'Bamidbar 28:9-10 ; Choulhan Aroukh, Ora’h ’Haïm 286',
+                    review: true
+                },
+                {
+                    id: 'cha-jour-6',
+                    q: 'Comment la Torah appelle-t-elle le Chabbat entre D.ieu et Israël ?',
+                    choices: ['« Un signe, une alliance éternelle »', '« Un jour de deuil »', '« Un jour comme les autres »', '« Une fête de la moisson »'],
+                    explain: '« Les enfants d’Israël garderont le Chabbat… une alliance éternelle ; entre Moi et les enfants d’Israël, c’est un signe pour toujours. »',
+                    src: 'Chemot 31:16-17',
+                    review: true
+                }
+            ]
+        },
+
+        // =====================================================================================================================================
+        // ÎLE · LA CRÉATION ET LE CHABBAT (rattachée à Accueillir Chabbat)
+        // =====================================================================================================================================
+        'cr-jours': {
+            title: 'Les six jours',
+            questions: [
+                {
+                    id: 'cr-jours-1',
+                    type: 'ordre',
+                    q: 'Remettez dans l’ordre les six jours de la Création.',
+                    steps: ['La lumière', 'Le firmament', 'La terre sèche et les plantes', 'Le soleil, la lune et les étoiles', 'Les poissons et les oiseaux', 'Les animaux et l’homme'],
+                    explain: 'Les trois premiers jours préparent les espaces, les trois suivants les peuplent ; au septième, D.ieu cesse.',
+                    src: 'Béréchit 1',
+                    review: true
+                },
+                {
+                    id: 'cr-jours-2',
+                    q: 'Quel jour l’homme est-il créé ?',
+                    choices: ['Le sixième', 'Le premier', 'Le quatrième', 'Le septième'],
+                    explain: 'L’homme est créé en dernier, le sixième jour, quand tout est prêt pour lui.',
+                    src: 'Béréchit 1:26-31 ; Sanhédrin 38a',
+                    review: true
+                },
+                {
+                    id: 'cr-jours-3',
+                    q: 'Que fait D.ieu le septième jour, selon « Vayekhoulou » ?',
+                    choices: [
+                        'Il cesse Son œuvre, bénit le septième jour et le sanctifie',
+                        'Il crée l’homme',
+                        'Il crée la lumière',
+                        'Il donne la Torah'
+                    ],
+                    explain: 'C’est ce passage que l’on dit au Kiddouch : en gardant Chabbat, on témoigne que D.ieu a créé le monde.',
+                    src: 'Béréchit 2:1-3',
+                    review: true
+                },
+                {
+                    id: 'cr-jours-4',
+                    q: 'Pourquoi la journée juive commence-t-elle le soir ?',
+                    choices: [
+                        '« Il y eut un soir, il y eut un matin » : le soir vient d’abord',
+                        'Parce que le Temple ouvrait le soir',
+                        'Par commodité',
+                        'Parce que la lune est créée avant le soleil'
+                    ],
+                    explain: 'Chaque jour de la Création se termine par « il y eut un soir, il y eut un matin » : c’est pourquoi Chabbat et les fêtes commencent la veille au soir.',
+                    src: 'Béréchit 1:5 ; Berakhot 2a',
+                    review: true
+                },
+                {
+                    id: 'cr-jours-5',
+                    q: 'Comment le Talmud décrit-il le Chabbat ?',
+                    choices: ['Un soixantième du monde futur', 'Un jour de tristesse', 'Un jour ordinaire', 'Une simple coutume'],
+                    explain: 'Le Chabbat donne un avant-goût du monde à venir, « le jour qui sera tout entier Chabbat ».',
+                    src: 'Berakhot 57b',
+                    review: true
+                }
+            ]
+        },
+
+        'cr-torah': {
+            title: 'Le Chabbat dans la Torah',
+            questions: [
+                {
+                    id: 'cr-torah-1',
+                    q: 'Comment la manne apprend-elle le Chabbat aux Hébreux dans le désert ?',
+                    choices: [
+                        'Le vendredi elle tombe en double, et le Chabbat il n’en tombe pas',
+                        'Elle tombe sept fois le Chabbat',
+                        'Elle devient amère le Chabbat',
+                        'Elle ne tombe que le Chabbat'
+                    ],
+                    explain: 'Avant même le Sinaï, le peuple apprend à préparer Chabbat la veille et à ne pas sortir ramasser le septième jour.',
+                    src: 'Chemot 16:22-30',
+                    review: true
+                },
+                {
+                    id: 'cr-torah-2',
+                    q: 'D’où viennent les 39 travaux interdits le Chabbat ?',
+                    choices: [
+                        'Des travaux nécessaires à la construction du Michkan',
+                        'D’une liste écrite dans les dix commandements',
+                        'Des travaux des esclaves en Égypte',
+                        'Des lois du roi David'
+                    ],
+                    explain: 'La Torah place l’ordre de garder Chabbat juste avant la construction du Michkan : les Sages en déduisent que les travaux du Michkan sont ceux qu’on ne fait pas le Chabbat.',
+                    src: 'Chemot 35:1-3 ; Chabbat 49b ; Michna Chabbat 7:2',
+                    review: true
+                },
+                {
+                    id: 'cr-torah-3',
+                    q: 'Quelle raison du Chabbat donnent les dix commandements dans le livre de Devarim ?',
+                    choices: [
+                        'Le souvenir de la sortie d’Égypte, quand nous étions esclaves',
+                        'La Création du monde',
+                        'Le don de la manne',
+                        'La construction du Temple'
+                    ],
+                    explain: 'Dans Chemot, la Création ; dans Devarim, la sortie d’Égypte : un esclave ne choisit pas son repos, un homme libre le peut. Le Kiddouch mentionne les deux.',
+                    src: 'Chemot 20:11 ; Devarim 5:15',
+                    review: true
+                },
+                {
+                    id: 'cr-torah-4',
+                    q: 'Quel interdit la Torah mentionne-t-elle explicitement pour le Chabbat, à propos du feu ?',
+                    choices: [
+                        '« Vous n’allumerez pas de feu dans toutes vos demeures le jour du Chabbat »',
+                        '« Vous n’éteindrez pas le soleil »',
+                        '« Vous ne mangerez pas de pain »',
+                        '« Vous ne chanterez pas »'
+                    ],
+                    explain: 'C’est l’un des rares travaux nommés dans la Torah ; d’où l’usage de préparer à l’avance la lumière et les plats chauds.',
+                    src: 'Chemot 35:3',
+                    review: true
+                },
+                {
+                    id: 'cr-torah-5',
+                    q: 'Quel prophète a reproché au peuple de porter des fardeaux et de faire commerce le Chabbat ?',
+                    choices: ['Yirmeyahou et Né’hémia', 'Yona', 'Élie', 'Ezé’hiel seulement'],
+                    explain: 'Yirmeyahou appelle à ne pas porter de fardeau par les portes de Jérusalem le Chabbat ; Né’hémia ferme les portes de la ville aux marchands.',
+                    src: 'Yirmeyahou 17:21-22 ; Né’hémia 13:15-22',
+                    review: true
+                }
+            ]
+        },
+
+        // =====================================================================================================================================
+        // LES TRAVAUX INTERDITS (arc « Chabbat ») · Michna Chabbat 7:2 ; Choulhan Aroukh, Ora’h ’Haïm 252 à 340
+        // =====================================================================================================================================
+        'tr-39': {
+            title: 'Les 39 travaux',
+            questions: [
+                {
+                    id: 'tr-39-1',
+                    q: 'Combien de travaux principaux (avot mélakhot) sont interdits le Chabbat ?',
+                    choices: ['39', '613', '10', '18'],
+                    explain: 'La Michna énumère « quarante moins un » travaux : semer, labourer, moissonner… écrire, effacer, construire, allumer, éteindre, porter.',
+                    src: 'Michna Chabbat 7:2',
+                    review: true
+                },
+                {
+                    id: 'tr-39-2',
+                    q: 'Qu’est-ce qu’une « tolda » ?',
+                    choices: [
+                        'Un travail dérivé d’un des 39, de même nature',
+                        'Un travail permis le Chabbat',
+                        'Une prière de Chabbat',
+                        'Un repas de Chabbat'
+                    ],
+                    explain: 'Chaque travail principal a des « descendants » (toldot), interdits comme lui par la Torah : arroser une plante, par exemple, relève de « semer ».',
+                    src: 'Chabbat 73b ; Bava Kama 2a',
+                    review: true
+                },
+                {
+                    id: 'tr-39-3',
+                    q: 'Lequel de ces gestes fait partie des 39 travaux ?',
+                    choices: ['Écrire', 'Lire un livre', 'Marcher dans la maison', 'Chanter'],
+                    explain: 'Écrire et effacer sont deux des 39 travaux (ils servaient à marquer les planches du Michkan). Lire, marcher ou chanter ne sont pas des travaux.',
+                    src: 'Michna Chabbat 7:2 et 12:3',
+                    review: true
+                },
+                {
+                    id: 'tr-39-4',
+                    q: 'Arroser une plante le Chabbat, c’est…',
+                    choices: ['Interdit : c’est une forme de « semer »', 'Permis, ce n’est pas un travail', 'Permis seulement à l’intérieur', 'Permis seulement l’été'],
+                    explain: 'Tout ce qui fait pousser une plante relève de « semer ». On évite aussi de laisser couler de l’eau sur l’herbe, par exemple en se lavant les mains dehors.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 336:3 ; Chabbat 73b',
+                    review: true
+                },
+                {
+                    id: 'tr-39-5',
+                    q: 'Peut-on demander à un non-Juif de faire pour nous un travail interdit le Chabbat ?',
+                    choices: [
+                        'Non, en règle générale ; il existe des exceptions (un malade, une grande perte) à voir avec un Rav',
+                        'Oui, toujours',
+                        'Oui, si on le paie',
+                        'Seulement par écrit'
+                    ],
+                    explain: 'Les Sages ont interdit de faire faire un travail par un non-Juif (amira lénokhri), même en le lui demandant avant Chabbat. Pour un malade, ou dans certains cas de perte, des permissions existent.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 307:2 et 307:5',
+                    review: true,
+                    doubt: 'Formulation des exceptions (malade, grande perte, mitsva) selon l’usage séfarade : à valider.'
+                },
+                {
+                    id: 'tr-39-6',
+                    q: 'Faire un nœud permanent est-il permis le Chabbat ?',
+                    choices: [
+                        'Non ; un nœud qu’on défait chaque jour, comme celui des chaussures, est permis',
+                        'Oui, tous les nœuds',
+                        'Non, aucun nœud, même pour les chaussures',
+                        'Seulement avec une corde neuve'
+                    ],
+                    explain: 'Nouer (kochère) est l’un des 39 travaux quand le nœud est fait pour durer. Une boucle ou un nœud défait le jour même, comme les lacets, est permis.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 317:1',
+                    review: true
+                }
+            ]
+        },
+
+        'tr-feu': {
+            title: 'Le feu et l’électricité',
+            questions: [
+                {
+                    id: 'tr-feu-1',
+                    q: 'Peut-on allumer ou éteindre une flamme le Chabbat ?',
+                    choices: ['Non, ni l’un ni l’autre', 'On peut allumer, pas éteindre', 'On peut éteindre, pas allumer', 'Oui, si c’est petit'],
+                    explain: 'Allumer (mav’ir) et éteindre (mekhabé) sont deux des 39 travaux. Celui qui fume, par exemple, ne fume pas le Chabbat.',
+                    src: 'Chemot 35:3 ; Michna Chabbat 7:2',
+                    review: true
+                },
+                {
+                    id: 'tr-feu-2',
+                    q: 'Peut-on allumer ou éteindre la lumière électrique le Chabbat ?',
+                    choices: [
+                        'Non ; on peut en revanche laisser une lumière allumée, ou utiliser une minuterie réglée avant Chabbat',
+                        'Oui, ce n’est pas du feu',
+                        'Seulement pour lire',
+                        'Seulement dans la chambre'
+                    ],
+                    explain: 'Les décisionnaires interdisent d’allumer et d’éteindre l’électricité. On prépare donc les lumières avant Chabbat, et une minuterie (« horloge de Chabbat ») réglée à l’avance est permise selon Rav Ovadia Yossef.',
+                    src: 'Yalkout Yossef, Chabbat ; Yabia Omer',
+                    review: true,
+                    doubt: 'Statut de l’électricité (de la Torah ou des Sages selon le type d’appareil) et permission de la minuterie selon Rav Ovadia Yossef : formulation à valider.'
+                },
+                {
+                    id: 'tr-feu-3',
+                    q: 'Que fait-on de la lampe du réfrigérateur avant Chabbat ?',
+                    choices: [
+                        'On la débranche ou on retire l’ampoule, pour ne pas l’allumer en ouvrant la porte',
+                        'Rien, ce n’est pas grave',
+                        'On n’ouvre pas le réfrigérateur de tout Chabbat',
+                        'On le laisse ouvert'
+                    ],
+                    explain: 'Ouvrir la porte allumerait la lampe : on la neutralise avant Chabbat. Pour les réfrigérateurs modernes (capteurs, écrans), on se renseigne sur le « mode Chabbat ».',
+                    src: 'Usage courant ; Yalkout Yossef, Chabbat',
+                    review: true
+                },
+                {
+                    id: 'tr-feu-4',
+                    q: 'Peut-on profiter des bougies de Chabbat, allumées avant Chabbat ?',
+                    choices: ['Oui, de leur lumière', 'Non, il faut les cacher', 'Seulement après minuit', 'Seulement pour cuisiner'],
+                    explain: 'Elles ont été allumées pour éclairer la maison de Chabbat ; on ne les déplace pas (elles sont mouktsé), et l’on n’en rapproche pas l’huile ou la mèche.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 263 et 277',
+                    review: true
+                },
+                {
+                    id: 'tr-feu-5',
+                    q: 'Peut-on régler la flamme d’une gazinière le Chabbat ?',
+                    choices: ['Non : augmenter ou baisser la flamme est interdit', 'Oui, seulement la baisser', 'Oui, seulement l’augmenter', 'Oui, sans restriction'],
+                    explain: 'Augmenter une flamme, c’est allumer ; la baisser, c’est éteindre. On ne touche pas aux boutons du gaz.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 277:1 et 334',
+                    review: true
+                },
+                {
+                    id: 'tr-feu-6',
+                    q: 'Peut-on utiliser son téléphone le Chabbat ?',
+                    choices: [
+                        'Non, sauf pour sauver une vie',
+                        'Oui, pour envoyer des messages',
+                        'Seulement pour regarder l’heure',
+                        'Oui, s’il est en silencieux'
+                    ],
+                    explain: 'Allumer l’écran, écrire et faire fonctionner l’appareil sont interdits ; le téléphone est aussi mouktsé. Pour une urgence vitale, on appelle les secours sans hésiter.',
+                    src: 'Yalkout Yossef, Chabbat ; Choulhan Aroukh, Ora’h ’Haïm 328:2',
+                    review: true
+                }
+            ]
+        },
+
+        'tr-cuisine': {
+            title: 'Cuisiner et réchauffer',
+            questions: [
+                {
+                    id: 'tr-cuisine-1',
+                    q: 'Comment a-t-on des plats chauds le Chabbat sans cuisiner ?',
+                    choices: [
+                        'On les cuit avant Chabbat et on les garde au chaud sur une plaque couverte (plata)',
+                        'On les cuit le Chabbat matin',
+                        'On ne mange jamais chaud le Chabbat',
+                        'On demande à un voisin juif de les cuire'
+                    ],
+                    explain: 'La cuisson est interdite ; mais un plat entièrement cuit avant Chabbat peut rester sur un feu couvert ou une plaque. C’est ainsi qu’on mange chaud la dafina (’hamin) du samedi midi.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 253:1 et 257',
+                    review: true
+                },
+                {
+                    id: 'tr-cuisine-2',
+                    q: 'Quel est le plat chaud traditionnel du Chabbat midi, cuit toute la nuit ?',
+                    choices: ['La dafina, ou ’hamin (tfina, skhina…)', 'Les beignets', 'La matsa', 'Le couscous du vendredi seulement'],
+                    explain: 'Préparée avant Chabbat et laissée toute la nuit sur le feu, elle honore le Chabbat. Les Guéonim y voyaient aussi une réponse à ceux qui refusaient la Torah orale et mangeaient froid.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 257:8 ; Baal haMaor sur Chabbat 3',
+                    review: true
+                },
+                {
+                    id: 'tr-cuisine-3',
+                    q: 'Peut-on réchauffer le Chabbat un aliment sec déjà cuit (un gâteau, une viande sans sauce) ?',
+                    choices: [
+                        'Selon Maran, un aliment sec entièrement cuit ne « recuit » pas, mais on le réchauffe d’une façon permise (pas directement sur le feu)',
+                        'Non, jamais rien de chaud',
+                        'Oui, sur le feu, sans restriction',
+                        'Seulement s’il est cru'
+                    ],
+                    explain: '« Pas de cuisson après cuisson » pour un aliment sec déjà cuit. Les façons permises de le réchauffer (sur une plata, au-dessus d’une marmite…) ont des règles précises : on les apprend avec un Rav.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 318:4 et 253 ; Yalkout Yossef',
+                    review: true,
+                    doubt: 'Réchauffer le Chabbat : sec / liquide refroidi, plata couverte ou non (usage séfarade, Rav Ovadia Yossef). Question à simplifier ou à reformuler ?'
+                },
+                {
+                    id: 'tr-cuisine-4',
+                    q: 'Et un aliment liquide (une soupe) cuit puis refroidi ?',
+                    choices: [
+                        'Selon Maran, le réchauffer serait le recuire : c’est interdit',
+                        'Permis, comme un aliment sec',
+                        'Permis s’il est encore tiède, sans condition',
+                        'Permis au four'
+                    ],
+                    explain: 'Pour un liquide refroidi, Maran considère qu’il y a de nouveau cuisson. On garde donc les soupes au chaud depuis l’entrée de Chabbat.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 318:4',
+                    review: true,
+                    rite: 'sefarade',
+                    doubt: 'Liquide « tiède » mais pas entièrement refroidi selon Maran et le Rama : formulation à valider.'
+                },
+                {
+                    id: 'tr-cuisine-5',
+                    q: 'Peut-on remettre sur la plata une casserole qu’on vient d’en retirer pour servir ?',
+                    choices: [
+                        'Oui, à certaines conditions : plat entièrement cuit, garder la casserole en main ou avoir l’intention de la remettre, feu couvert',
+                        'Non, jamais',
+                        'Oui, sans aucune condition',
+                        'Seulement le vendredi soir'
+                    ],
+                    explain: 'C’est la règle de la ’hazara (remettre sur le feu). Les conditions évitent de donner l’impression qu’on cuisine. Pour les cas particuliers, on demande à un Rav.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 253:2',
+                    review: true,
+                    doubt: 'Conditions de la ’hazara selon l’usage séfarade : formulation à valider.'
+                },
+                {
+                    id: 'tr-cuisine-6',
+                    q: 'Peut-on couper une salade en tout petits morceaux le Chabbat ?',
+                    choices: [
+                        'Oui, juste avant le repas, avec un couteau, mais pas avec une râpe ou un hachoir',
+                        'Non, jamais',
+                        'Oui, avec un robot électrique',
+                        'Oui, la veille au soir pour le lendemain'
+                    ],
+                    explain: 'Réduire en miettes un produit de la terre relève de « moudre » (to’hen). Couper finement au couteau juste avant de manger reste permis ; on évite les ustensiles faits pour hacher ou râper.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 321:12',
+                    review: true,
+                    doubt: 'Permission séfarade de couper finement juste avant le repas (Yalkout Yossef) : à valider.'
+                }
+            ]
+        },
+
+        'tr-trier': {
+            title: 'Trier',
+            questions: [
+                {
+                    id: 'tr-trier-1',
+                    q: 'Quelles sont les trois conditions pour pouvoir trier le Chabbat ?',
+                    choices: [
+                        'Prendre le bon parmi le mauvais, à la main, pour l’utiliser tout de suite',
+                        'Trier vite, avec un outil, pour plus tard',
+                        'Trier seulement des fruits',
+                        'Trier seulement à la cuisine'
+                    ],
+                    explain: 'Trier (borère) est l’un des 39 travaux. On peut prendre ce que l’on veut (et non retirer ce qu’on ne veut pas), à la main, pour un usage immédiat.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 319:1-2 ; Chabbat 74a',
+                    review: true
+                },
+                {
+                    id: 'tr-trier-2',
+                    q: 'On mange un poisson avec des arêtes. Que fait-on ?',
+                    choices: [
+                        'On prend la chair et on laisse les arêtes, plutôt que de retirer les arêtes',
+                        'On retire toutes les arêtes avant de manger',
+                        'On ne mange pas de poisson le Chabbat',
+                        'On utilise une pince à arêtes'
+                    ],
+                    explain: 'Prendre le bon (la chair) parmi le mauvais est permis en mangeant ; retirer le mauvais (les arêtes) serait trier.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 319:4',
+                    review: true,
+                    doubt: 'Usage séfarade pour retirer les arêtes en mangeant (Yalkout Yossef permet-il de retirer une arête de la bouche ?) : à valider.'
+                },
+                {
+                    id: 'tr-trier-3',
+                    q: 'Peut-on éplucher un fruit le Chabbat ?',
+                    choices: ['Oui, juste avant de le manger, à la main ou au couteau', 'Non, jamais', 'Seulement la veille', 'Seulement avec un éplucheur'],
+                    explain: 'On épluche pour manger tout de suite ; éplucher à l’avance pour plus tard serait trier. On évite l’éplucheur, outil fait pour cela.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 321:19 ; Michna Beroura 321',
+                    review: true,
+                    doubt: 'Statut de l’éplucheur selon l’usage séfarade : à valider.'
+                },
+                {
+                    id: 'tr-trier-4',
+                    q: 'Peut-on utiliser une passoire le Chabbat, pour égoutter des pâtes ?',
+                    choices: [
+                        'Non : séparer le liquide avec un outil, c’est trier',
+                        'Oui, sans problème',
+                        'Seulement avec une passoire en plastique',
+                        'Seulement pour le riz'
+                    ],
+                    explain: 'Un outil fait pour séparer (passoire, tamis) rend le tri interdit. On peut verser le liquide en retenant les aliments avec le couvercle, selon des conditions qu’on apprend avec un Rav.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 319:1 et 319:10',
+                    review: true,
+                    doubt: 'Vider le liquide d’une casserole en retenant avec le couvercle : formulation et usage séfarade à valider.'
+                },
+                {
+                    id: 'tr-trier-5',
+                    q: 'Après le repas, peut-on ranger les couverts en séparant fourchettes et cuillères ?',
+                    choices: [
+                        'Oui, si on les range pour les utiliser bientôt le Chabbat ; sinon, on les range sans trier',
+                        'Oui, toujours',
+                        'Non, jamais',
+                        'Seulement le samedi soir'
+                    ],
+                    explain: 'Trier des ustensiles pour plus tard est aussi du tri. Pour un usage proche, au repas suivant, c’est permis selon beaucoup de décisionnaires.',
+                    src: 'Michna Beroura 319 ; Yalkout Yossef, Chabbat',
+                    review: true,
+                    doubt: 'Tri des couverts pour le repas suivant selon l’usage séfarade : à valider.'
+                }
+            ]
+        },
+
+        'tr-autres': {
+            title: 'Couper, laver, écrire',
+            questions: [
+                {
+                    id: 'tr-autres-1',
+                    q: 'Peut-on faire la vaisselle le Chabbat ?',
+                    choices: [
+                        'Oui, seulement ce dont on a besoin pour Chabbat, pas pour après',
+                        'Non, jamais',
+                        'Oui, toute la vaisselle, pour la semaine',
+                        'Seulement au lave-vaisselle'
+                    ],
+                    explain: 'Préparer le Chabbat pour la semaine est interdit (hakhana). On lave ce qui servira encore pendant Chabbat, sans éponge qu’on presserait.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 323:6',
+                    review: true,
+                    doubt: 'Éponge et produit vaisselle selon l’usage séfarade (Yalkout Yossef) : faut-il préciser ?'
+                },
+                {
+                    id: 'tr-autres-2',
+                    q: 'Peut-on laver une tache sur un vêtement le Chabbat ?',
+                    choices: ['Non : c’est « blanchir », l’un des 39 travaux', 'Oui, avec un peu d’eau', 'Oui, au savon', 'Seulement si la tache est petite'],
+                    explain: 'Mouiller un tissu pour le nettoyer relève de « blanchir » (mélaben) ; on ne frotte pas non plus une tache.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 302:9 et 319 ; Zeva’him 94b',
+                    review: true
+                },
+                {
+                    id: 'tr-autres-3',
+                    q: 'Peut-on déchirer du papier toilette le Chabbat ?',
+                    choices: [
+                        'On prépare du papier déjà détaché avant Chabbat',
+                        'Oui, en suivant les pointillés',
+                        'Oui, avec des ciseaux',
+                        'Il n’y a aucune règle'
+                    ],
+                    explain: 'Couper à la mesure ou déchirer relève de travaux interdits ; on prépare donc à l’avance du papier détaché, ou des mouchoirs en papier.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 340:13 ; Yalkout Yossef, Chabbat',
+                    review: true,
+                    doubt: 'Cas où l’on n’a pas préparé (déchirer de façon inhabituelle) : faut-il le mentionner ?'
+                },
+                {
+                    id: 'tr-autres-4',
+                    q: 'Peut-on ouvrir un paquet de biscuits le Chabbat ?',
+                    choices: [
+                        'Oui, pour manger, en évitant de déchirer les lettres et de faire un emballage réutilisable',
+                        'Non, jamais',
+                        'Seulement avec des ciseaux',
+                        'Seulement s’il est déjà ouvert'
+                    ],
+                    explain: 'Ouvrir un emballage pour en sortir la nourriture est permis par beaucoup ; on évite de déchirer à travers les lettres et de créer un récipient fait pour durer. Le plus simple est d’ouvrir avant Chabbat.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 314:8 et 340:4 ; Yalkout Yossef',
+                    review: true,
+                    doubt: 'Ouverture des emballages (paquets, bouteilles) selon l’usage séfarade : formulation à valider.'
+                },
+                {
+                    id: 'tr-autres-5',
+                    q: 'Peut-on écrire ou dessiner le Chabbat ?',
+                    choices: ['Non', 'Oui, au crayon à papier', 'Oui, sur une ardoise', 'Seulement des chiffres'],
+                    explain: 'Écrire et effacer sont des travaux. Les enfants aussi apprennent à ne pas dessiner ; on joue à des jeux qui ne demandent pas d’écrire.',
+                    src: 'Michna Chabbat 7:2 et 12:3',
+                    review: true
+                },
+                {
+                    id: 'tr-autres-6',
+                    q: 'Peut-on se peigner le Chabbat ?',
+                    choices: [
+                        'Avec une brosse douce, sans arracher de cheveux ; pas avec un peigne serré',
+                        'Oui, avec n’importe quel peigne',
+                        'Non, jamais',
+                        'Seulement les enfants'
+                    ],
+                    explain: 'Arracher des cheveux relève de « tondre » (gozez). On utilise une brosse douce, réservée au Chabbat selon beaucoup.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 303:27 ; Yalkout Yossef',
+                    review: true,
+                    doubt: 'Usage séfarade pour le peigne et la brosse (Rav Ovadia Yossef) : à valider.'
+                }
+            ]
+        },
+
+        // =====================================================================================================================================
+        // PORTER, MOUKTSÉ, HAVDALA (arc « Chabbat ») · Choulhan Aroukh, Ora’h ’Haïm 293 à 300, 301 à 312, 328 à 330, 345 à 349
+        // =====================================================================================================================================
+        'pm-porter': {
+            title: 'Porter et l’érouv',
+            questions: [
+                {
+                    id: 'pm-porter-1',
+                    q: 'Qu’interdit le travail de « porter » (hotsaa) ?',
+                    choices: [
+                        'Faire passer un objet d’un domaine privé à un domaine public, ou l’y porter sur quatre coudées',
+                        'Porter un objet dans sa maison',
+                        'Porter ses vêtements',
+                        'Porter un enfant dans ses bras à la maison'
+                    ],
+                    explain: 'On peut porter librement chez soi. Ce qui est interdit, c’est de faire sortir un objet vers la rue (ou l’inverse) et de le porter dans la rue.',
+                    src: 'Michna Chabbat 1:1 ; Choulhan Aroukh, Ora’h ’Haïm 345 et 346',
+                    review: true
+                },
+                {
+                    id: 'pm-porter-2',
+                    q: 'Qu’est-ce qu’un érouv ?',
+                    choices: [
+                        'Une enceinte qui fait d’un quartier ou d’une ville un seul domaine, où l’on peut porter',
+                        'Un repas de Chabbat',
+                        'Une prière du soir',
+                        'Un livre de lois'
+                    ],
+                    explain: 'Un érouv (fils, murs, poteaux) entoure un espace ; on peut y porter, s’il est valable et vérifié. On se renseigne sur celui de sa ville avant Chabbat.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 363 et 366',
+                    review: true
+                },
+                {
+                    id: 'pm-porter-3',
+                    q: 'Sans érouv, peut-on sortir avec ses lunettes ?',
+                    choices: ['Oui : on les porte comme un vêtement', 'Non, jamais', 'Seulement dans la poche', 'Seulement des lunettes de soleil'],
+                    explain: 'Ce qu’on porte sur soi comme vêtement ou accessoire habituel n’est pas « porter ». Les lunettes de vue en font partie ; ce qu’on met dans la poche, non.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 301 ; Yalkout Yossef',
+                    review: true,
+                    doubt: 'Lunettes de soleil, et lunettes qu’on n’utilise que pour lire : usage séfarade à préciser ?'
+                },
+                {
+                    id: 'pm-porter-4',
+                    q: 'Sans érouv, peut-on pousser une poussette dans la rue ?',
+                    choices: ['Non', 'Oui, toujours', 'Seulement si l’enfant dort', 'Seulement sur le trottoir'],
+                    explain: 'Pousser un objet dans la rue revient à le porter. Là où il n’y a pas d’érouv, on ne sort ni poussette ni sac.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 349 ; Michna Beroura',
+                    review: true
+                },
+                {
+                    id: 'pm-porter-5',
+                    q: 'Qui a « institué » les érouvin, selon le Talmud ?',
+                    choices: ['Le roi Chlomo', 'Moché', 'Ezra', 'Rabbi Akiva'],
+                    explain: 'Une voix céleste approuva Chlomo quand il institua les érouvin et l’ablution des mains.',
+                    src: 'Chabbat 14b ; ’Erouvin 21b',
+                    review: true
+                }
+            ]
+        },
+
+        'pm-mouktse': {
+            title: 'Le mouktsé',
+            questions: [
+                {
+                    id: 'pm-mouktse-1',
+                    q: 'Qu’est-ce qu’un objet « mouktsé » ?',
+                    choices: [
+                        'Un objet mis à l’écart pour le Chabbat, qu’on ne déplace pas',
+                        'Un objet trop lourd',
+                        'Un objet cassé',
+                        'Un objet qui appartient à un non-Juif'
+                    ],
+                    explain: 'Les Sages ont interdit de déplacer ce qui ne sert pas au Chabbat (argent, stylo, téléphone, pierres…), pour que le Chabbat ne ressemble pas à un jour de semaine.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 308:1 ; Rambam, lois du Chabbat 24:12-13',
+                    review: true
+                },
+                {
+                    id: 'pm-mouktse-2',
+                    q: 'Lequel de ces objets est mouktsé ?',
+                    choices: ['L’argent', 'Une assiette', 'Un livre de prière', 'Une chaise'],
+                    explain: 'L’argent n’a aucun usage permis le Chabbat. L’assiette, le livre et la chaise servent pendant Chabbat.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 310:7 ; Michna Beroura 308',
+                    review: true
+                },
+                {
+                    id: 'pm-mouktse-3',
+                    q: 'Un marteau (outil pour un travail interdit) peut-il être déplacé le Chabbat ?',
+                    choices: [
+                        'Oui, pour s’en servir d’une façon permise (casser une noix) ou pour libérer sa place',
+                        'Jamais, sous aucun prétexte',
+                        'Oui, pour planter un clou',
+                        'Oui, seulement pour le ranger'
+                    ],
+                    explain: 'Un « outil dont l’usage est interdit » se déplace pour un usage permis ou pour avoir besoin de sa place, mais pas pour le protéger.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 308:3',
+                    review: true
+                },
+                {
+                    id: 'pm-mouktse-4',
+                    q: 'Les chandeliers allumés pour Chabbat sont posés sur un plateau. Peut-on déplacer le plateau ?',
+                    choices: [
+                        'Non : il sert de base à un objet mouktsé',
+                        'Oui, librement',
+                        'Seulement pour débarrasser la table',
+                        'Seulement après minuit'
+                    ],
+                    explain: 'Ce qui sert de support à un objet mouktsé à l’entrée de Chabbat (bassis) devient lui-même mouktsé.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 309:4 et 310:7',
+                    review: true
+                },
+                {
+                    id: 'pm-mouktse-5',
+                    q: 'Peut-on déplacer un objet mouktsé autrement qu’avec les mains ?',
+                    choices: [
+                        'Oui, avec le corps ou indirectement (le pousser du pied), pour un besoin permis',
+                        'Non, d’aucune façon',
+                        'Oui, avec un bâton, pour le ranger',
+                        'Seulement avec des gants'
+                    ],
+                    explain: 'Le déplacement « inhabituel » (avec le corps, le pied, le coude), pour un besoin permis comme passer, est plus léger que le déplacement à la main.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 311:8 ; Michna Beroura 308',
+                    review: true
+                }
+            ]
+        },
+
+        'pm-sante': {
+            title: 'La santé et le danger',
+            questions: [
+                {
+                    id: 'pm-sante-1',
+                    q: 'Une vie est en danger le Chabbat. Que fait-on ?',
+                    choices: [
+                        'On fait tout ce qu’il faut, aussitôt : la vie passe avant le Chabbat',
+                        'On attend la fin du Chabbat',
+                        'On demande à un non-Juif uniquement',
+                        'On demande d’abord l’avis d’un rabbin, même si c’est long'
+                    ],
+                    explain: '« Vous vivrez par elles » : sauver une vie (pikoua’h néfech) passe avant le Chabbat. Celui qui s’empresse est loué ; celui qui demande s’il le peut perd un temps précieux.',
+                    src: 'Vayikra 18:5 ; Yoma 85b ; Choulhan Aroukh, Ora’h ’Haïm 328:2',
+                    review: true
+                },
+                {
+                    id: 'pm-sante-2',
+                    q: 'Qui doit agir pour sauver une vie le Chabbat ?',
+                    choices: [
+                        'Chacun, et même les plus grands Sages, sans chercher à faire faire par d’autres',
+                        'Seulement un non-Juif',
+                        'Seulement un enfant',
+                        'Seulement un médecin'
+                    ],
+                    explain: 'On ne confie pas cela à un non-Juif ou à un enfant pour « éviter » de profaner le Chabbat : cela montre que la Torah donne la vie.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 328:12',
+                    review: true
+                },
+                {
+                    id: 'pm-sante-3',
+                    q: 'Une femme va accoucher le Chabbat. Peut-on l’emmener à l’hôpital ?',
+                    choices: ['Oui : c’est un cas de danger, on fait ce qu’il faut', 'Non, on attend la fin du Chabbat', 'Seulement à pied', 'Seulement avec un non-Juif'],
+                    explain: 'Une femme en travail est considérée comme en danger : on fait pour elle tout ce qui est nécessaire.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 330:1',
+                    review: true
+                },
+                {
+                    id: 'pm-sante-4',
+                    q: 'Peut-on prendre un médicament pour un petit mal de tête le Chabbat ?',
+                    choices: [
+                        'Les Sages l’ont interdit pour un mal léger ; un vrai malade, ou un traitement régulier, c’est autre chose : on demande à un Rav',
+                        'Oui, toujours',
+                        'Non, jamais, même pour un malade',
+                        'Seulement en sirop'
+                    ],
+                    explain: 'Les Sages ont interdit les remèdes pour un simple inconfort, de peur qu’on en vienne à les préparer. Pour un malade (même sans danger) et pour un traitement qu’on prend chaque jour, il y a des permissions.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 328:1 et 328:37 ; Yalkout Yossef',
+                    review: true,
+                    doubt: 'Médicaments le Chabbat selon Rav Ovadia Yossef (douleur, traitement régulier) : formulation à valider.'
+                },
+                {
+                    id: 'pm-sante-5',
+                    q: 'Peut-on appeler les secours le Chabbat pour une urgence ?',
+                    choices: ['Oui, sans hésiter', 'Non', 'Seulement après la prière', 'Seulement avec le téléphone d’un voisin'],
+                    explain: 'Devant un danger, on appelle aussitôt les secours, et l’on fait ce qu’ils demandent.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 328:2',
+                    review: true
+                }
+            ]
+        },
+
+        'pm-havdala': {
+            title: 'La sortie de Chabbat',
+            questions: [
+                {
+                    id: 'pm-havdala-1',
+                    q: 'Quand se termine Chabbat ?',
+                    choices: [
+                        'À la sortie des étoiles, le samedi soir ; beaucoup attendent davantage (l’heure de Rabbénou Tam)',
+                        'Au coucher du soleil',
+                        'À minuit',
+                        'Le dimanche matin'
+                    ],
+                    explain: 'On attend que trois étoiles moyennes soient visibles. Beaucoup ajoutent du temps, jusqu’à l’heure de Rabbénou Tam. L’écran Zmanim donne la fin de Chabbat pour le lieu choisi.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 293:2 ; Chabbat 35b',
+                    review: true,
+                    doubt: 'Usage séfarade de la fin de Chabbat (Rav Ovadia Yossef : heure des Guéonim, et Rabbénou Tam par rigueur) : formulation à valider.'
+                },
+                {
+                    id: 'pm-havdala-2',
+                    q: 'Peut-on faire un travail le samedi soir avant la Havdala ?',
+                    choices: [
+                        'Seulement après avoir dit Ata ’honantanou dans la prière, ou « Baroukh hamavdil bein kodech lé’hol »',
+                        'Oui, dès le coucher du soleil',
+                        'Non, jusqu’au dimanche',
+                        'Oui, sans rien dire'
+                    ],
+                    explain: 'On marque d’abord la sortie de Chabbat par une parole de séparation. On ne mange pas avant la Havdala sur le vin.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 294:1 et 299:1 et 299:10',
+                    review: true
+                },
+                {
+                    id: 'pm-havdala-3',
+                    type: 'ordre',
+                    q: 'Remettez dans l’ordre les bénédictions de la Havdala, selon le siddour séfarade.',
+                    steps: ['Boré péri haguéfen (le vin)', 'Les aromates (bessamim)', 'Boré méoré haèch (la flamme)', 'Hamavdil bein kodech lé’hol'],
+                    explain: 'Le vin, puis l’odeur qui console de la fin de Chabbat, puis la lumière du feu, et enfin la séparation entre le sacré et le profane.',
+                    src: 'Siddour Edot haMizra’h (Havdala) ; Berakhot 52b',
+                    review: true,
+                    rite: 'sefarade'
+                },
+                {
+                    id: 'pm-havdala-4',
+                    q: 'Pourquoi respire-t-on des aromates à la Havdala ?',
+                    choices: [
+                        'Pour consoler l’âme supplémentaire qui part à la fin de Chabbat',
+                        'Pour se réveiller',
+                        'Pour masquer l’odeur du vin',
+                        'Parce que les aromates sont mouktsé'
+                    ],
+                    explain: 'Le Talmud dit que l’on reçoit le Chabbat une « âme supplémentaire » (néchama yetéra) ; la bonne odeur réconforte quand elle s’en va.',
+                    src: 'Beitsa 16a ; Choulhan Aroukh, Ora’h ’Haïm 297:1',
+                    review: true
+                },
+                {
+                    id: 'pm-havdala-5',
+                    q: 'Que regarde-t-on en bénissant la flamme de la Havdala ?',
+                    choices: ['Ses ongles, à la lumière de la flamme', 'Le ciel', 'Le vin', 'Ses chaussures'],
+                    explain: 'On profite de la lumière en regardant ses ongles, les doigts repliés dans la paume, comme l’indique le siddour séfarade.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 298:3 ; Siddour Edot haMizra’h',
+                    review: true
+                },
+                {
+                    id: 'pm-havdala-6',
+                    q: 'Qu’est-ce que la « mélavé malka » ?',
+                    choices: [
+                        'Le repas du samedi soir, qui « raccompagne la reine » Chabbat',
+                        'La prière du vendredi soir',
+                        'Un jeûne',
+                        'Le chant du samedi matin'
+                    ],
+                    explain: 'On raccompagne Chabbat comme on accompagne un roi qui part : par un repas, même modeste. Le siddour séfarade l’appelle quatrième repas.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 300:1 ; Chabbat 119b',
+                    review: true
+                }
+            ]
+        },
+
+        // =====================================================================================================================================
+        // YOM TOV (arc « Chabbat ») · Choulhan Aroukh, Ora’h ’Haïm 495 à 529
+        // =====================================================================================================================================
+        'yt-diff': {
+            title: 'Ce qui change par rapport à Chabbat',
+            questions: [
+                {
+                    id: 'yt-diff-1',
+                    q: 'Quel travail la Torah permet-elle le jour de fête, contrairement au Chabbat ?',
+                    choices: [
+                        'Ce qui sert à préparer la nourriture du jour (cuire, porter, transférer le feu)',
+                        'Tout travail',
+                        'Écrire et coudre',
+                        'Aucun, comme le Chabbat'
+                    ],
+                    explain: '« Aucun travail ne sera fait, seulement ce qui se mange pour chacun » : l’ « okhel néfech » est permis.',
+                    src: 'Chemot 12:16 ; Choulhan Aroukh, Ora’h ’Haïm 495:1',
+                    review: true
+                },
+                {
+                    id: 'yt-diff-2',
+                    q: 'Peut-on allumer une allumette neuve le jour de fête ?',
+                    choices: [
+                        'Non : on peut seulement transférer une flamme déjà allumée',
+                        'Oui, sans restriction',
+                        'Oui, si c’est pour fumer',
+                        'Seulement le soir'
+                    ],
+                    explain: 'Créer un feu nouveau est interdit ; on garde donc une bougie allumée tout le jour de fête pour en reprendre la flamme. On n’éteint pas non plus.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 502:1 et 514:1',
+                    review: true
+                },
+                {
+                    id: 'yt-diff-3',
+                    q: 'Peut-on porter dans la rue le jour de fête, sans érouv ?',
+                    choices: [
+                        'Oui, pour un besoin de la fête',
+                        'Non, comme le Chabbat',
+                        'Seulement de la nourriture',
+                        'Seulement pendant la journée'
+                    ],
+                    explain: 'Le transport est permis le Yom Tov quand il sert au jour de fête (un livre, des clés, un enfant). Le mouktsé s’applique en revanche comme le Chabbat.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 518:1 et 495:4',
+                    review: true
+                },
+                {
+                    id: 'yt-diff-4',
+                    q: 'Le premier soir de fête est un samedi soir (fin de Chabbat). Que fait-on au Kiddouch ?',
+                    choices: [
+                        'On y joint la Havdala, avec la flamme mais sans aromates',
+                        'On ne fait pas de Kiddouch',
+                        'On fait la Havdala complète, puis le lendemain le Kiddouch',
+                        'On fait deux Kiddouch'
+                    ],
+                    explain: 'On passe d’une sainteté à une autre : on fait le Kiddouch de la fête avec la Havdala, sans les aromates (la joie de la fête suffit à consoler).',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 473:1 ; Pessa’him 102b ; Siddour Edot haMizra’h',
+                    review: true
+                },
+                {
+                    id: 'yt-diff-5',
+                    q: 'Peut-on préparer le premier jour de fête ce qui servira le deuxième ?',
+                    choices: [
+                        'Non : chaque jour se prépare pour lui-même, on attend la sortie des étoiles',
+                        'Oui, sans restriction',
+                        'Seulement le dîner',
+                        'Seulement les bougies, dès midi'
+                    ],
+                    explain: 'On ne prépare pas d’un jour de fête pour l’autre (ni pour Chabbat, sauf avec un érouv tavchilin). Les bougies du second soir s’allument après la sortie des étoiles, d’une flamme existante.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 503:1',
+                    review: true
+                }
+            ]
+        },
+
+        'yt-cuisine': {
+            title: 'Cuisiner le jour de fête',
+            questions: [
+                {
+                    id: 'yt-cuisine-1',
+                    q: 'La fête tombe un vendredi. Comment peut-on cuisiner pour Chabbat ?',
+                    choices: [
+                        'Grâce à l’érouv tavchilin, préparé la veille de la fête',
+                        'On ne peut pas',
+                        'On cuisine le samedi',
+                        'On demande à un voisin'
+                    ],
+                    explain: 'La veille de la fête, on met de côté un pain (ou une matsa) et un plat cuit, avec la bénédiction « al mitsvat érouv ». On commence ainsi les préparatifs de Chabbat avant la fête.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 527:1-2 ; Beitsa 15b',
+                    review: true
+                },
+                {
+                    id: 'yt-cuisine-2',
+                    q: 'Celui qui a oublié de faire l’érouv tavchilin peut-il quand même cuisiner pour Chabbat ?',
+                    choices: [
+                        'Le rabbin de la ville l’inclut souvent dans le sien ; sinon, on demande à un Rav',
+                        'Oui, sans aucun problème',
+                        'Non, il mange froid tout Chabbat, sans exception',
+                        'Il fait l’érouv le jour de fête'
+                    ],
+                    explain: 'Beaucoup de rabbins font l’érouv tavchilin pour toute leur communauté ; mais on ne compte pas sur lui de propos délibéré.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 527:7',
+                    review: true
+                },
+                {
+                    id: 'yt-cuisine-3',
+                    q: 'Peut-on cuisiner le jour de fête pour le lendemain, jour ordinaire ?',
+                    choices: ['Non : seulement pour le jour même', 'Oui', 'Seulement le dessert', 'Seulement pour les invités'],
+                    explain: 'La permission de cuisiner vaut pour la nourriture du jour de fête lui-même.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 503:1',
+                    review: true
+                },
+                {
+                    id: 'yt-cuisine-4',
+                    q: 'Peut-on cuisiner le jour de fête pour un non-Juif ?',
+                    choices: ['Non, la permission vaut pour les Juifs qui fêtent', 'Oui', 'Seulement s’il est voisin', 'Seulement du pain'],
+                    explain: 'La Torah dit « pour vous » : la permission concerne ceux qui célèbrent la fête. On n’invite donc pas un non-Juif pour qui l’on cuisinerait exprès.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 512:1 ; Beitsa 21b',
+                    review: true
+                },
+                {
+                    id: 'yt-cuisine-5',
+                    q: 'Peut-on faire la vaisselle le jour de fête ?',
+                    choices: [
+                        'Oui, pour s’en resservir le jour même',
+                        'Non, jamais',
+                        'Oui, pour toute la semaine',
+                        'Seulement au lave-vaisselle'
+                    ],
+                    explain: 'Comme le Chabbat : on lave ce qui servira encore pendant la fête, pas pour après.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 323:6 et 503',
+                    review: true
+                }
+            ]
+        },
+
+        'yt-joie': {
+            title: 'La joie de la fête',
+            questions: [
+                {
+                    id: 'yt-joie-1',
+                    q: 'Quelle mitsva propre aux fêtes la Torah ordonne-t-elle ?',
+                    choices: ['« Tu te réjouiras en ta fête »', '« Tu jeûneras »', '« Tu resteras silencieux »', '« Tu travailleras »'],
+                    explain: 'La joie (sim’ha) est une mitsva de la Torah pendant les fêtes : on la vit avec sa famille et en associant les plus démunis.',
+                    src: 'Devarim 16:14 ; Choulhan Aroukh, Ora’h ’Haïm 529:2',
+                    review: true
+                },
+                {
+                    id: 'yt-joie-2',
+                    q: 'Comment le Talmud conseille-t-il de réjouir chacun ?',
+                    choices: [
+                        'Les hommes par la viande et le vin, les femmes par des vêtements ou des bijoux, les enfants par des friandises',
+                        'Tout le monde par le jeûne',
+                        'Seulement les enfants',
+                        'Seulement par la prière'
+                    ],
+                    explain: 'Chacun selon ce qui le réjouit vraiment : on prépare des cadeaux avant la fête.',
+                    src: 'Pessa’him 109a ; Choulhan Aroukh, Ora’h ’Haïm 529:2',
+                    review: true
+                },
+                {
+                    id: 'yt-joie-3',
+                    q: 'Qui faut-il associer à la joie de la fête ?',
+                    choices: [
+                        'Le Lévi, l’étranger, l’orphelin et la veuve',
+                        'Seulement sa famille proche',
+                        'Seulement les riches',
+                        'Personne'
+                    ],
+                    explain: 'Le Rambam dit sévèrement que celui qui se réjouit seul avec sa famille sans nourrir les pauvres ne fait qu’une joie de son ventre.',
+                    src: 'Devarim 16:14 ; Rambam, lois du Yom Tov 6:18',
+                    review: true
+                },
+                {
+                    id: 'yt-joie-4',
+                    q: 'Comment partager le jour de fête, selon le Talmud ?',
+                    choices: [
+                        'Une moitié pour D.ieu (prière, étude), une moitié pour soi (repas, joie)',
+                        'Tout le jour à la synagogue',
+                        'Tout le jour à table',
+                        'Dormir la moitié du jour'
+                    ],
+                    explain: '« La moitié pour vous, la moitié pour D.ieu » : la fête est à la fois sainte et joyeuse.',
+                    src: 'Pessa’him 68b ; Beitsa 15b',
+                    review: true
+                },
+                {
+                    id: 'yt-joie-5',
+                    q: 'Quelles sont les trois fêtes de pèlerinage (chaloch régalim) ?',
+                    choices: ['Pessah, Chavouot et Souccot', 'Roch Hachana, Kippour et Souccot', '’Hanouka, Pourim et Pessah', 'Chabbat, Roch ’Hodech et Pessah'],
+                    explain: '« Trois fois par an, tout homme se présentera devant l’Éternel » : au temps du Temple, on montait à Jérusalem pour ces fêtes.',
+                    src: 'Devarim 16:16',
+                    review: true
+                }
+            ]
+        },
+
+        'yt-diaspora': {
+            title: 'Le deuxième jour en diaspora',
+            questions: [
+                {
+                    id: 'yt-diaspora-1',
+                    q: 'Pourquoi fête-t-on deux jours en diaspora ?',
+                    choices: [
+                        'Autrefois on ne savait pas à temps quel jour le mois avait commencé ; on garde l’usage des pères',
+                        'Pour avoir plus de vacances',
+                        'Parce que la Torah le dit',
+                        'Pour compenser l’absence de Temple'
+                    ],
+                    explain: 'Les messagers du tribunal de Jérusalem n’arrivaient pas à temps dans les communautés lointaines. Même avec un calendrier fixé, les Sages ont demandé de garder l’usage des pères.',
+                    src: 'Beitsa 4b',
+                    review: true
+                },
+                {
+                    id: 'yt-diaspora-2',
+                    q: 'Quelle fête dure deux jours même en Terre d’Israël ?',
+                    choices: ['Roch Hachana', 'Pessah', 'Chavouot', 'Souccot'],
+                    explain: 'Roch Hachana tombe le premier jour du mois : même à Jérusalem, on ne pouvait pas toujours savoir à temps. Ses deux jours forment « un seul long jour ».',
+                    src: 'Beitsa 5a ; Choulhan Aroukh, Ora’h ’Haïm 600',
+                    review: true
+                },
+                {
+                    id: 'yt-diaspora-3',
+                    q: 'Un Israélien de passage en diaspora pendant la fête : que fait-il le deuxième jour ?',
+                    choices: [
+                        'Il garde un jour, mais ne fait pas de travail en public le deuxième jour',
+                        'Il garde deux jours complets',
+                        'Il travaille normalement, même en public',
+                        'Il rentre en Israël'
+                    ],
+                    explain: 'Il garde l’usage de son lieu de résidence, sans se distinguer de la communauté qui l’accueille.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 496:3 ; Yalkout Yossef',
+                    review: true,
+                    doubt: 'Prière et téfilines de l’Israélien en diaspora le deuxième jour (usage séfarade) : faut-il préciser ?'
+                },
+                {
+                    id: 'yt-diaspora-4',
+                    q: 'Et un habitant de la diaspora qui passe la fête en Israël, selon Maran ?',
+                    choices: [
+                        'Il garde deux jours, selon l’usage de son lieu de résidence',
+                        'Il garde un seul jour, comme les Israéliens',
+                        'Il ne fête pas du tout',
+                        'Il garde trois jours'
+                    ],
+                    explain: 'Celui qui compte rentrer garde l’usage de son pays ; certains décisionnaires lui font garder un seul jour : on demande à son Rav.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 496:3 ; Yalkout Yossef',
+                    review: true,
+                    doubt: 'Visiteur de diaspora en Israël : Rav Ovadia Yossef (deux jours) et avis contraires ; formulation à valider.'
+                },
+                {
+                    id: 'yt-diaspora-5',
+                    q: 'Dit-on Chéhé’héyanou le deuxième soir de la fête ?',
+                    choices: ['Oui, au Kiddouch', 'Non, seulement le premier soir', 'Seulement en Israël', 'Seulement à Pessah'],
+                    explain: 'Le deuxième jour de diaspora est traité comme un jour de fête à part entière : on redit Chéhé’héyanou au Kiddouch. Selon l’usage séfarade, la femme ne le dit pas à l’allumage des bougies, et répond amen au Kiddouch.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 600:2 et 661:1',
+                    review: true,
+                    doubt: 'Usage séfarade : la femme ne dit pas Chéhé’héyanou à l’allumage des bougies de fête, mais au Kiddouch (Rav Ovadia Yossef) ; à confirmer.'
                 }
             ]
         }
@@ -4268,6 +5659,166 @@
                 'Après Hamapil, ne plus parler ; après ’hatsot, Hamapil sans le Nom divin (usage séfarade).'
             ],
             src: 'Choulhan Aroukh, Ora’h ’Haïm 235 et 239 ; Siddour Edot haMizra’h'
+        },
+        'chabbat-accueil-1': {
+            points: [
+                '« Souviens-toi » et « garde » : les mitsvot et les interdits de Chabbat.',
+                'Préparer de ses mains ; se laver, se couper les ongles, beaux habits.',
+                'Chabbat commence au coucher du soleil, accueilli un peu avant ; « Lekha dodi » ; bénir ses enfants.'
+            ],
+            src: 'Chemot 20:8 ; Devarim 5:12 ; Choulhan Aroukh, Ora’h ’Haïm 250 à 262'
+        },
+        'chabbat-accueil-2': {
+            points: [
+                'La femme allume, pour la paix du foyer et l’honneur de Chabbat ; au moins deux bougies.',
+                'Séfarades : la bénédiction « léhadlik ner chel Chabbat » avant d’allumer.',
+                'Après l’allumage, la femme a accueilli Chabbat.'
+            ],
+            src: 'Chabbat 23b et 25b ; Choulhan Aroukh, Ora’h ’Haïm 263'
+        },
+        'chabbat-accueil-3': {
+            points: [
+                '« Souviens-toi… pour le sanctifier » : le Kiddouch, hommes et femmes.',
+                'Vayekhoulou, Boré péri haguéfen, Mekadech haChabbat ; on boit assis.',
+                'Pains couverts ; Kiddouch là où l’on mange ; rien avant ; sans vin, sur le pain.'
+            ],
+            src: 'Pessa’him 106a ; Choulhan Aroukh, Ora’h ’Haïm 271 à 273'
+        },
+        'chabbat-accueil-4': {
+            points: [
+                'Trois repas, avec deux pains entiers en souvenir de la manne.',
+                'Séouda chlichit l’après-midi ; Chabbat est un « délice » : on ne jeûne pas.',
+                'Paroles de Torah et chants à table.'
+            ],
+            src: 'Chemot 16 ; Yecha’ya 58:13 ; Choulhan Aroukh, Ora’h ’Haïm 274 à 291'
+        },
+        'chabbat-accueil-5': {
+            points: [
+                'Pas de conversations d’affaires ; un pas tranquille.',
+                'Sept montées à la Torah et Moussaf.',
+                '2 000 coudées hors de la ville ; Chabbat, signe d’alliance éternelle.'
+            ],
+            src: 'Yecha’ya 58:13 ; Chemot 31:16-17 ; Choulhan Aroukh, Ora’h ’Haïm 301 à 307 et 396'
+        },
+        'ile-creation-1': {
+            points: [
+                'Six jours de Création, puis D.ieu cesse, bénit et sanctifie le septième jour.',
+                'Le jour commence le soir : « il y eut un soir, il y eut un matin ».',
+                'Le Chabbat, un soixantième du monde à venir.'
+            ],
+            src: 'Béréchit 1 et 2 ; Berakhot 57b'
+        },
+        'ile-creation-2': {
+            points: [
+                'La manne tombe en double le vendredi.',
+                'Les 39 travaux viennent de la construction du Michkan.',
+                'Création (Chemot) et sortie d’Égypte (Devarim) : les deux raisons du Chabbat.'
+            ],
+            src: 'Chemot 16, 20 et 35 ; Devarim 5'
+        },
+        'chabbat-travaux-1': {
+            points: [
+                '39 travaux principaux et leurs dérivés (toldot), venus du Michkan.',
+                'Écrire, arroser, nouer pour durer sont interdits ; un nœud de lacets est permis.',
+                'Pas de travail par un non-Juif, sauf exceptions à voir avec un Rav.'
+            ],
+            src: 'Michna Chabbat 7:2 ; Choulhan Aroukh, Ora’h ’Haïm 307 et 317'
+        },
+        'chabbat-travaux-2': {
+            points: [
+                'Ni allumer ni éteindre : ni flamme, ni gaz, ni électricité.',
+                'Lumières préparées avant Chabbat ; minuterie réglée à l’avance ; lampe du réfrigérateur neutralisée.',
+                'Le téléphone seulement pour sauver une vie.'
+            ],
+            src: 'Chemot 35:3 ; Yalkout Yossef, Chabbat'
+        },
+        'chabbat-travaux-3': {
+            points: [
+                'Pas de cuisson ; plats cuits avant Chabbat gardés au chaud (dafina, ’hamin).',
+                'Sec déjà cuit : pas de recuisson ; liquide refroidi : interdit de le réchauffer (Maran).',
+                'Remettre sur la plata sous conditions ; salade coupée finement juste avant le repas.'
+            ],
+            src: 'Choulhan Aroukh, Ora’h ’Haïm 253, 257, 318 et 321'
+        },
+        'chabbat-travaux-4': {
+            points: [
+                'Trier : le bon parmi le mauvais, à la main, pour tout de suite.',
+                'Poisson : prendre la chair, laisser les arêtes ; éplucher juste avant de manger.',
+                'Pas de passoire ; ranger les couverts pour bientôt seulement.'
+            ],
+            src: 'Choulhan Aroukh, Ora’h ’Haïm 319 et 321'
+        },
+        'chabbat-travaux-5': {
+            points: [
+                'Vaisselle seulement pour Chabbat ; pas de lessive ni de tache frottée.',
+                'Papier toilette détaché à l’avance ; emballages : ouvrir avec précaution, ou avant Chabbat.',
+                'Pas d’écriture ni de dessin ; brosse douce sans arracher de cheveux.'
+            ],
+            src: 'Choulhan Aroukh, Ora’h ’Haïm 302 à 340'
+        },
+        'chabbat-fin-1': {
+            points: [
+                'Interdit : faire passer un objet d’un domaine à l’autre, ou le porter dans la rue.',
+                'Un érouv valable permet de porter ; se renseigner avant Chabbat.',
+                'Sans érouv : lunettes portées oui, poussette non.'
+            ],
+            src: 'Michna Chabbat 1:1 ; Choulhan Aroukh, Ora’h ’Haïm 301 et 345 à 366'
+        },
+        'chabbat-fin-2': {
+            points: [
+                'Mouktsé : ce qui ne sert pas au Chabbat (argent, stylo, téléphone) ne se déplace pas.',
+                'Un outil pour travail interdit se déplace pour un usage permis ou pour sa place.',
+                'Le support d’un objet mouktsé l’est aussi ; déplacement avec le corps pour un besoin permis.'
+            ],
+            src: 'Choulhan Aroukh, Ora’h ’Haïm 308 à 311'
+        },
+        'chabbat-fin-3': {
+            points: [
+                'Sauver une vie passe avant le Chabbat, sans attendre, et par soi-même.',
+                'Une femme qui accouche : on fait le nécessaire ; on appelle les secours.',
+                'Médicaments pour un mal léger : interdits par les Sages ; un malade : demander à un Rav.'
+            ],
+            src: 'Yoma 85b ; Choulhan Aroukh, Ora’h ’Haïm 328 à 330'
+        },
+        'chabbat-fin-4': {
+            points: [
+                'Fin de Chabbat à la sortie des étoiles ; Ata ’honantanou ou « Baroukh hamavdil » avant tout travail.',
+                'Havdala : le vin, les aromates, la flamme (regarder ses ongles), Hamavdil.',
+                'Mélavé malka : raccompagner la reine.'
+            ],
+            src: 'Choulhan Aroukh, Ora’h ’Haïm 293 à 300'
+        },
+        'yom-tov-1': {
+            points: [
+                'Le jour de fête, on peut cuisiner, porter et transférer une flamme pour les besoins du jour.',
+                'Pas de feu nouveau ni d’extinction ; le mouktsé s’applique.',
+                'Fête un samedi soir : Kiddouch avec Havdala, sans aromates ; rien d’un jour pour l’autre.'
+            ],
+            src: 'Chemot 12:16 ; Choulhan Aroukh, Ora’h ’Haïm 495 à 518'
+        },
+        'yom-tov-2': {
+            points: [
+                'Fête un vendredi : l’érouv tavchilin permet de cuisiner pour Chabbat.',
+                'On cuisine pour le jour même, pour ceux qui fêtent.',
+                'Vaisselle pour le jour même.'
+            ],
+            src: 'Choulhan Aroukh, Ora’h ’Haïm 503, 512 et 527'
+        },
+        'yom-tov-3': {
+            points: [
+                '« Tu te réjouiras en ta fête » : chacun selon ce qui le réjouit, et les pauvres avec soi.',
+                'La moitié du jour pour D.ieu, la moitié pour soi.',
+                'Pessah, Chavouot, Souccot : les fêtes de pèlerinage.'
+            ],
+            src: 'Devarim 16 ; Pessa’him 68b et 109a ; Rambam, lois du Yom Tov 6:18'
+        },
+        'yom-tov-4': {
+            points: [
+                'Deux jours en diaspora : usage des pères ; Roch Hachana deux jours partout.',
+                'Israélien en diaspora : un jour, sans travail en public le second.',
+                'Chéhé’héyanou aussi le deuxième soir, au Kiddouch.'
+            ],
+            src: 'Beitsa 4b-5a ; Choulhan Aroukh, Ora’h ’Haïm 496 et 600'
         }
     };
 

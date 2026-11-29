@@ -146,6 +146,24 @@ test('leçons du Chemin : le Chéma du coucher suit le siddour séfarade de l’
     assert.ok(plain.includes('אם ישן אחר חצות הלילה יאמר ברכת המפיל ללא שם ומלכות'));
 });
 
+test('leçons du Chemin : bougies, Kiddouch et Havdala suivent le siddour séfarade de l’application', () => {
+    const read = f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'siddur', f), 'utf8')).segments.join('\n').replace(/<[^>]+>/g, '').replace(/[\u0591-\u05C7]/g, '');
+    const order = (plain, markers, steps) => {
+        assert.strictEqual(steps.length, markers.length);
+        const at = markers.map(m => { const i = plain.indexOf(m); assert.ok(i >= 0, m); return i; });
+        assert.deepStrictEqual(at, at.slice().sort((x, y) => x - y));
+    };
+    // Bougies : « léhadlik ner chel Chabbat », bénédiction avant l’allumage.
+    const bougies = read('chabbat-bougies.json');
+    assert.ok(bougies.includes('לפני הדלקת נרות שבת תברך') && bougies.includes('להדליק נר של שבת'));
+    // Kiddouch du soir.
+    const kid = L.set('cha-kiddouch').questions.find(x => x.type === 'ordre');
+    order(read('chabbat-kiddouch-soir.json'), ['ויכלו השמים', 'סברי מרנן', 'בורא פרי הגפן', 'מקדש השבת', 'ישב וישתה'], kid.steps);
+    // Havdala : le vin, les aromates, la flamme, Hamavdil.
+    const hav = L.set('pm-havdala').questions.find(x => x.type === 'ordre');
+    order(read('chabbat-havdala.json'), ['בורא פרי הגפן', 'בשמים', 'בורא מאורי האש', 'המבדיל בין קדש לחול'], hav.steps);
+});
+
 test('leçons du Chemin : la liste de relecture publiée est à jour (node scripts/path_review.js)', () => {
     const doc = fs.readFileSync(path.join(__dirname, '..', 'docs', 'le-chemin-relecture.md'), 'utf8');
     const { render } = require('../scripts/path_review.js');

@@ -3,91 +3,238 @@
 > Généré par `node scripts/path_review.js` à partir de `js/pathLessons.js` : ne pas modifier à la main.
 > Une question relue passe à `review: false` dans `js/pathLessons.js` ; elle sort alors de cette liste.
 
-**298 questions à relire**, dont **1 avec un doute précis** (en premier). Toutes les réponses suivent l’usage séfarade (Maran) ; la mention « usage séfarade » signale celles où l’usage ashkénaze diffère ou peut différer.
+**408 questions à relire**, dont **21 avec un doute précis** (en premier). Toutes les réponses suivent l’usage séfarade (Maran) ; la mention « usage séfarade » signale celles où l’usage ashkénaze diffère ou peut différer.
 
 Pour chaque question : la réponse attendue est-elle juste ? Les réponses fausses le sont-elles vraiment, sans ambiguïté ? L’explication est-elle exacte et bien formulée ? La source est-elle la bonne ?
 
 ## 1. Les doutes, à trancher en priorité
 
-### L’étude et le soir · niveau 2 : Respecter les livres saints
+### Accueillir Chabbat · niveau 2 : Les bougies
 
-1. **Un livre saint est tombé par terre. Que fait-on, selon l’usage ?** `et-livres-3`
-   - Réponse attendue : On le ramasse et on l’embrasse
-   - Autres réponses proposées (fausses) : On le laisse ; On le jette ; On jeûne toute la journée
-   - Explication affichée : Embrasser le livre montre qu’on le relève avec amour et respect. (Pour un séfer Torah tombé, l’usage d’un jeûne existe : on demande à son Rav.)
-   - Source : Usage rapporté par les décisionnaires ; Kitsour Choulhan Aroukh 28
-   - **Mon doute** : Formulation de la parenthèse sur le séfer Torah tombé (usage de jeûner) : à garder ou à retirer ?
+1. **Après avoir allumé les bougies, la femme peut-elle encore faire un travail interdit le Chabbat ?** `cha-bougies-6`
+   - Réponse attendue : Non : par l’allumage, elle a accueilli Chabbat
+   - Autres réponses proposées (fausses) : Oui, jusqu’au coucher du soleil ; Oui, jusqu’au Kiddouch ; Oui, jusqu’à minuit
+   - Explication affichée : L’allumage marque pour elle l’entrée de Chabbat. Les autres membres de la famille, eux, peuvent encore terminer jusqu’au coucher du soleil.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 263:10
+   - **Mon doute** : Usage séfarade : la femme peut-elle « conditionner » son acceptation de Chabbat (par exemple pour conduire à la synagogue) ? Faut-il le mentionner ?
+
+### Les travaux interdits · niveau 1 : Les 39 travaux
+
+2. **Peut-on demander à un non-Juif de faire pour nous un travail interdit le Chabbat ?** `tr-39-5`
+   - Réponse attendue : Non, en règle générale ; il existe des exceptions (un malade, une grande perte) à voir avec un Rav
+   - Autres réponses proposées (fausses) : Oui, toujours ; Oui, si on le paie ; Seulement par écrit
+   - Explication affichée : Les Sages ont interdit de faire faire un travail par un non-Juif (amira lénokhri), même en le lui demandant avant Chabbat. Pour un malade, ou dans certains cas de perte, des permissions existent.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 307:2 et 307:5
+   - **Mon doute** : Formulation des exceptions (malade, grande perte, mitsva) selon l’usage séfarade : à valider.
+
+### Les travaux interdits · niveau 2 : Le feu et l’électricité
+
+3. **Peut-on allumer ou éteindre la lumière électrique le Chabbat ?** `tr-feu-2`
+   - Réponse attendue : Non ; on peut en revanche laisser une lumière allumée, ou utiliser une minuterie réglée avant Chabbat
+   - Autres réponses proposées (fausses) : Oui, ce n’est pas du feu ; Seulement pour lire ; Seulement dans la chambre
+   - Explication affichée : Les décisionnaires interdisent d’allumer et d’éteindre l’électricité. On prépare donc les lumières avant Chabbat, et une minuterie (« horloge de Chabbat ») réglée à l’avance est permise selon Rav Ovadia Yossef.
+   - Source : Yalkout Yossef, Chabbat ; Yabia Omer
+   - **Mon doute** : Statut de l’électricité (de la Torah ou des Sages selon le type d’appareil) et permission de la minuterie selon Rav Ovadia Yossef : formulation à valider.
+
+### Les travaux interdits · niveau 3 : Cuisiner et réchauffer
+
+4. **Peut-on réchauffer le Chabbat un aliment sec déjà cuit (un gâteau, une viande sans sauce) ?** `tr-cuisine-3`
+   - Réponse attendue : Selon Maran, un aliment sec entièrement cuit ne « recuit » pas, mais on le réchauffe d’une façon permise (pas directement sur le feu)
+   - Autres réponses proposées (fausses) : Non, jamais rien de chaud ; Oui, sur le feu, sans restriction ; Seulement s’il est cru
+   - Explication affichée : « Pas de cuisson après cuisson » pour un aliment sec déjà cuit. Les façons permises de le réchauffer (sur une plata, au-dessus d’une marmite…) ont des règles précises : on les apprend avec un Rav.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 318:4 et 253 ; Yalkout Yossef
+   - **Mon doute** : Réchauffer le Chabbat : sec / liquide refroidi, plata couverte ou non (usage séfarade, Rav Ovadia Yossef). Question à simplifier ou à reformuler ?
+5. **Et un aliment liquide (une soupe) cuit puis refroidi ?** `tr-cuisine-4`
+   - Réponse attendue : Selon Maran, le réchauffer serait le recuire : c’est interdit
+   - Autres réponses proposées (fausses) : Permis, comme un aliment sec ; Permis s’il est encore tiède, sans condition ; Permis au four
+   - Explication affichée : Pour un liquide refroidi, Maran considère qu’il y a de nouveau cuisson. On garde donc les soupes au chaud depuis l’entrée de Chabbat.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 318:4 · réponse selon l’usage séfarade
+   - **Mon doute** : Liquide « tiède » mais pas entièrement refroidi selon Maran et le Rama : formulation à valider.
+6. **Peut-on remettre sur la plata une casserole qu’on vient d’en retirer pour servir ?** `tr-cuisine-5`
+   - Réponse attendue : Oui, à certaines conditions : plat entièrement cuit, garder la casserole en main ou avoir l’intention de la remettre, feu couvert
+   - Autres réponses proposées (fausses) : Non, jamais ; Oui, sans aucune condition ; Seulement le vendredi soir
+   - Explication affichée : C’est la règle de la ’hazara (remettre sur le feu). Les conditions évitent de donner l’impression qu’on cuisine. Pour les cas particuliers, on demande à un Rav.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 253:2
+   - **Mon doute** : Conditions de la ’hazara selon l’usage séfarade : formulation à valider.
+7. **Peut-on couper une salade en tout petits morceaux le Chabbat ?** `tr-cuisine-6`
+   - Réponse attendue : Oui, juste avant le repas, avec un couteau, mais pas avec une râpe ou un hachoir
+   - Autres réponses proposées (fausses) : Non, jamais ; Oui, avec un robot électrique ; Oui, la veille au soir pour le lendemain
+   - Explication affichée : Réduire en miettes un produit de la terre relève de « moudre » (to’hen). Couper finement au couteau juste avant de manger reste permis ; on évite les ustensiles faits pour hacher ou râper.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 321:12
+   - **Mon doute** : Permission séfarade de couper finement juste avant le repas (Yalkout Yossef) : à valider.
+
+### Les travaux interdits · niveau 4 : Trier
+
+8. **On mange un poisson avec des arêtes. Que fait-on ?** `tr-trier-2`
+   - Réponse attendue : On prend la chair et on laisse les arêtes, plutôt que de retirer les arêtes
+   - Autres réponses proposées (fausses) : On retire toutes les arêtes avant de manger ; On ne mange pas de poisson le Chabbat ; On utilise une pince à arêtes
+   - Explication affichée : Prendre le bon (la chair) parmi le mauvais est permis en mangeant ; retirer le mauvais (les arêtes) serait trier.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 319:4
+   - **Mon doute** : Usage séfarade pour retirer les arêtes en mangeant (Yalkout Yossef permet-il de retirer une arête de la bouche ?) : à valider.
+9. **Peut-on éplucher un fruit le Chabbat ?** `tr-trier-3`
+   - Réponse attendue : Oui, juste avant de le manger, à la main ou au couteau
+   - Autres réponses proposées (fausses) : Non, jamais ; Seulement la veille ; Seulement avec un éplucheur
+   - Explication affichée : On épluche pour manger tout de suite ; éplucher à l’avance pour plus tard serait trier. On évite l’éplucheur, outil fait pour cela.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 321:19 ; Michna Beroura 321
+   - **Mon doute** : Statut de l’éplucheur selon l’usage séfarade : à valider.
+10. **Peut-on utiliser une passoire le Chabbat, pour égoutter des pâtes ?** `tr-trier-4`
+   - Réponse attendue : Non : séparer le liquide avec un outil, c’est trier
+   - Autres réponses proposées (fausses) : Oui, sans problème ; Seulement avec une passoire en plastique ; Seulement pour le riz
+   - Explication affichée : Un outil fait pour séparer (passoire, tamis) rend le tri interdit. On peut verser le liquide en retenant les aliments avec le couvercle, selon des conditions qu’on apprend avec un Rav.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 319:1 et 319:10
+   - **Mon doute** : Vider le liquide d’une casserole en retenant avec le couvercle : formulation et usage séfarade à valider.
+11. **Après le repas, peut-on ranger les couverts en séparant fourchettes et cuillères ?** `tr-trier-5`
+   - Réponse attendue : Oui, si on les range pour les utiliser bientôt le Chabbat ; sinon, on les range sans trier
+   - Autres réponses proposées (fausses) : Oui, toujours ; Non, jamais ; Seulement le samedi soir
+   - Explication affichée : Trier des ustensiles pour plus tard est aussi du tri. Pour un usage proche, au repas suivant, c’est permis selon beaucoup de décisionnaires.
+   - Source : Michna Beroura 319 ; Yalkout Yossef, Chabbat
+   - **Mon doute** : Tri des couverts pour le repas suivant selon l’usage séfarade : à valider.
+
+### Les travaux interdits · niveau 5 : Couper, laver, écrire
+
+12. **Peut-on faire la vaisselle le Chabbat ?** `tr-autres-1`
+   - Réponse attendue : Oui, seulement ce dont on a besoin pour Chabbat, pas pour après
+   - Autres réponses proposées (fausses) : Non, jamais ; Oui, toute la vaisselle, pour la semaine ; Seulement au lave-vaisselle
+   - Explication affichée : Préparer le Chabbat pour la semaine est interdit (hakhana). On lave ce qui servira encore pendant Chabbat, sans éponge qu’on presserait.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 323:6
+   - **Mon doute** : Éponge et produit vaisselle selon l’usage séfarade (Yalkout Yossef) : faut-il préciser ?
+13. **Peut-on déchirer du papier toilette le Chabbat ?** `tr-autres-3`
+   - Réponse attendue : On prépare du papier déjà détaché avant Chabbat
+   - Autres réponses proposées (fausses) : Oui, en suivant les pointillés ; Oui, avec des ciseaux ; Il n’y a aucune règle
+   - Explication affichée : Couper à la mesure ou déchirer relève de travaux interdits ; on prépare donc à l’avance du papier détaché, ou des mouchoirs en papier.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 340:13 ; Yalkout Yossef, Chabbat
+   - **Mon doute** : Cas où l’on n’a pas préparé (déchirer de façon inhabituelle) : faut-il le mentionner ?
+14. **Peut-on ouvrir un paquet de biscuits le Chabbat ?** `tr-autres-4`
+   - Réponse attendue : Oui, pour manger, en évitant de déchirer les lettres et de faire un emballage réutilisable
+   - Autres réponses proposées (fausses) : Non, jamais ; Seulement avec des ciseaux ; Seulement s’il est déjà ouvert
+   - Explication affichée : Ouvrir un emballage pour en sortir la nourriture est permis par beaucoup ; on évite de déchirer à travers les lettres et de créer un récipient fait pour durer. Le plus simple est d’ouvrir avant Chabbat.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 314:8 et 340:4 ; Yalkout Yossef
+   - **Mon doute** : Ouverture des emballages (paquets, bouteilles) selon l’usage séfarade : formulation à valider.
+15. **Peut-on se peigner le Chabbat ?** `tr-autres-6`
+   - Réponse attendue : Avec une brosse douce, sans arracher de cheveux ; pas avec un peigne serré
+   - Autres réponses proposées (fausses) : Oui, avec n’importe quel peigne ; Non, jamais ; Seulement les enfants
+   - Explication affichée : Arracher des cheveux relève de « tondre » (gozez). On utilise une brosse douce, réservée au Chabbat selon beaucoup.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 303:27 ; Yalkout Yossef
+   - **Mon doute** : Usage séfarade pour le peigne et la brosse (Rav Ovadia Yossef) : à valider.
+
+### Porter, mouktsé, Havdala · niveau 1 : Porter et l’érouv
+
+16. **Sans érouv, peut-on sortir avec ses lunettes ?** `pm-porter-3`
+   - Réponse attendue : Oui : on les porte comme un vêtement
+   - Autres réponses proposées (fausses) : Non, jamais ; Seulement dans la poche ; Seulement des lunettes de soleil
+   - Explication affichée : Ce qu’on porte sur soi comme vêtement ou accessoire habituel n’est pas « porter ». Les lunettes de vue en font partie ; ce qu’on met dans la poche, non.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 301 ; Yalkout Yossef
+   - **Mon doute** : Lunettes de soleil, et lunettes qu’on n’utilise que pour lire : usage séfarade à préciser ?
+
+### Porter, mouktsé, Havdala · niveau 3 : La santé et le danger
+
+17. **Peut-on prendre un médicament pour un petit mal de tête le Chabbat ?** `pm-sante-4`
+   - Réponse attendue : Les Sages l’ont interdit pour un mal léger ; un vrai malade, ou un traitement régulier, c’est autre chose : on demande à un Rav
+   - Autres réponses proposées (fausses) : Oui, toujours ; Non, jamais, même pour un malade ; Seulement en sirop
+   - Explication affichée : Les Sages ont interdit les remèdes pour un simple inconfort, de peur qu’on en vienne à les préparer. Pour un malade (même sans danger) et pour un traitement qu’on prend chaque jour, il y a des permissions.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 328:1 et 328:37 ; Yalkout Yossef
+   - **Mon doute** : Médicaments le Chabbat selon Rav Ovadia Yossef (douleur, traitement régulier) : formulation à valider.
+
+### Porter, mouktsé, Havdala · niveau 4 : La sortie de Chabbat
+
+18. **Quand se termine Chabbat ?** `pm-havdala-1`
+   - Réponse attendue : À la sortie des étoiles, le samedi soir ; beaucoup attendent davantage (l’heure de Rabbénou Tam)
+   - Autres réponses proposées (fausses) : Au coucher du soleil ; À minuit ; Le dimanche matin
+   - Explication affichée : On attend que trois étoiles moyennes soient visibles. Beaucoup ajoutent du temps, jusqu’à l’heure de Rabbénou Tam. L’écran Zmanim donne la fin de Chabbat pour le lieu choisi.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 293:2 ; Chabbat 35b
+   - **Mon doute** : Usage séfarade de la fin de Chabbat (Rav Ovadia Yossef : heure des Guéonim, et Rabbénou Tam par rigueur) : formulation à valider.
+
+### Yom Tov · niveau 4 : Le deuxième jour en diaspora
+
+19. **Un Israélien de passage en diaspora pendant la fête : que fait-il le deuxième jour ?** `yt-diaspora-3`
+   - Réponse attendue : Il garde un jour, mais ne fait pas de travail en public le deuxième jour
+   - Autres réponses proposées (fausses) : Il garde deux jours complets ; Il travaille normalement, même en public ; Il rentre en Israël
+   - Explication affichée : Il garde l’usage de son lieu de résidence, sans se distinguer de la communauté qui l’accueille.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 496:3 ; Yalkout Yossef
+   - **Mon doute** : Prière et téfilines de l’Israélien en diaspora le deuxième jour (usage séfarade) : faut-il préciser ?
+20. **Et un habitant de la diaspora qui passe la fête en Israël, selon Maran ?** `yt-diaspora-4`
+   - Réponse attendue : Il garde deux jours, selon l’usage de son lieu de résidence
+   - Autres réponses proposées (fausses) : Il garde un seul jour, comme les Israéliens ; Il ne fête pas du tout ; Il garde trois jours
+   - Explication affichée : Celui qui compte rentrer garde l’usage de son pays ; certains décisionnaires lui font garder un seul jour : on demande à son Rav.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 496:3 ; Yalkout Yossef
+   - **Mon doute** : Visiteur de diaspora en Israël : Rav Ovadia Yossef (deux jours) et avis contraires ; formulation à valider.
+21. **Dit-on Chéhé’héyanou le deuxième soir de la fête ?** `yt-diaspora-5`
+   - Réponse attendue : Oui, au Kiddouch
+   - Autres réponses proposées (fausses) : Non, seulement le premier soir ; Seulement en Israël ; Seulement à Pessah
+   - Explication affichée : Le deuxième jour de diaspora est traité comme un jour de fête à part entière : on redit Chéhé’héyanou au Kiddouch. Selon l’usage séfarade, la femme ne le dit pas à l’allumage des bougies, et répond amen au Kiddouch.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 600:2 et 661:1
+   - **Mon doute** : Usage séfarade : la femme ne dit pas Chéhé’héyanou à l’allumage des bougies de fête, mais au Kiddouch (Rav Ovadia Yossef) ; à confirmer.
 
 ## 2. Les autres questions
 
 ### Les fondations · niveau 1 : Torah écrite, Torah orale
 
-2. **Combien de livres compte la Torah écrite (le ’Houmach) ?** `f-torah-1`
+22. **Combien de livres compte la Torah écrite (le ’Houmach) ?** `f-torah-1`
    - Réponse attendue : Cinq
    - Autres réponses proposées (fausses) : Vingt-quatre ; Six ; Dix
    - Explication affichée : Berechit, Chemot, Vayikra, Bamidbar et Devarim : les cinq livres de Moché, que l’on lit en entier au fil des Chabbatot de l’année.
    - Source : Baba Batra 14b
-3. **Le Tanakh compte traditionnellement combien de livres ?** `f-torah-2`
+23. **Le Tanakh compte traditionnellement combien de livres ?** `f-torah-2`
    - Réponse attendue : Vingt-quatre
    - Autres réponses proposées (fausses) : Trente-neuf ; Cinq ; Soixante-trois
    - Explication affichée : Cinq livres de la Torah, huit livres de Prophètes (les Douze petits prophètes ne forment qu’un livre) et onze Écrits. Le mot Tanakh réunit leurs initiales : Torah, Nevi’im, Ketouvim.
    - Source : Baba Batra 14b
-4. **Que désigne la « Torah orale » ?** `f-torah-3`
+24. **Que désigne la « Torah orale » ?** `f-torah-3`
    - Réponse attendue : Les explications données à Moché au Sinaï avec la Torah écrite, transmises de maître à élève
    - Autres réponses proposées (fausses) : Les livres des Prophètes ; Les prières composées après la destruction du Temple ; Les commentaires de Rachi
    - Explication affichée : La Torah écrite renvoie souvent à une explication qu’elle ne donne pas. Elle ordonne par exemple d’abattre les animaux « comme Je te l’ai ordonné », sans dire comment : la manière de faire vient de la Torah orale.
    - Source : Devarim 12:21 ; ’Houlin 28a
-5. **Pourquoi la Torah orale a-t-elle fini par être mise par écrit ?** `f-torah-4`
+25. **Pourquoi la Torah orale a-t-elle fini par être mise par écrit ?** `f-torah-4`
    - Réponse attendue : Pour qu’elle ne soit pas oubliée, à cause des persécutions et de la dispersion
    - Autres réponses proposées (fausses) : Parce que Moché l’avait demandé avant sa mort ; Pour pouvoir la traduire en grec ; Pour remplacer la Torah écrite
    - Explication affichée : Les élèves se faisaient moins nombreux et les malheurs se succédaient : Rabbi Yehouda haNassi a rassemblé l’enseignement oral dans la Michna pour qu’il ne se perde pas.
    - Source : Rambam, introduction au Michné Torah
-6. **Qui a mis en forme la Michna ?** `f-torah-5`
+26. **Qui a mis en forme la Michna ?** `f-torah-5`
    - Réponse attendue : Rabbi Yehouda haNassi
    - Autres réponses proposées (fausses) : Rabbi Akiva ; Rav Achi ; Hillel l’Ancien
    - Explication affichée : Rabbi Yehouda haNassi, que l’on appelle simplement « Rabbi », achève la Michna en Terre d’Israël vers l’an 200 de l’ère commune.
    - Source : Rambam, introduction au Michné Torah
-7. **Combien d’ordres (sedarim) compte la Michna ?** `f-torah-6`
+27. **Combien d’ordres (sedarim) compte la Michna ?** `f-torah-6`
    - Réponse attendue : Six
    - Autres réponses proposées (fausses) : Quatre ; Douze ; Soixante-trois
    - Explication affichée : Zeraïm, Mo’èd, Nachim, Nezikin, Kodachim et Taharot. D’où le nom de « Chass », les initiales de « Chicha Sedarim », les six ordres. Ils regroupent 63 traités.
    - Source : Chabbat 31a
-8. **Qu’est-ce que la Guémara ?** `f-torah-7`
+28. **Qu’est-ce que la Guémara ?** `f-torah-7`
    - Réponse attendue : La discussion des Sages, les Amoraïm, sur la Michna
    - Autres réponses proposées (fausses) : La traduction araméenne de la Torah ; Un recueil de prières ; Le code de lois du Rambam
    - Explication affichée : Michna et Guémara forment ensemble le Talmud. Le Talmud de Babylone est clos vers l’an 500 ; la tradition en attribue la mise en forme à Rav Achi et Ravina.
    - Source : Baba Metsia 86a
-9. **Remettez dans l’ordre, du plus ancien au plus récent.** `f-torah-8`
+29. **Remettez dans l’ordre, du plus ancien au plus récent.** `f-torah-8`
    - Réponse attendue : 1. Le don de la Torah au Sinaï ; 2. La Michna ; 3. Le Talmud de Babylone ; 4. Le Michné Torah du Rambam ; 5. Le Choulhan Aroukh
    - Explication affichée : Le Sinaï ; la Michna vers 200 ; le Talmud de Babylone vers 500 ; le Michné Torah vers 1180 ; le Choulhan Aroukh en 1565.
    - Source : Bibliothèque de TorahAxe
 
 ### Les fondations · niveau 2 : La chaîne de la transmission
 
-10. **Le premier enseignement de Pirké Avot décrit la transmission de la Torah. Remettez-la dans l’ordre.** `f-chaine-1`
+30. **Le premier enseignement de Pirké Avot décrit la transmission de la Torah. Remettez-la dans l’ordre.** `f-chaine-1`
    - Réponse attendue : 1. Moché ; 2. Yehochoua ; 3. Les Anciens ; 4. Les Prophètes ; 5. Les hommes de la Grande Assemblée
    - Explication affichée : Moché reçoit la Torah au Sinaï et la transmet à Yehochoua, Yehochoua aux Anciens, les Anciens aux Prophètes, et les Prophètes aux hommes de la Grande Assemblée.
    - Source : Pirké Avot 1:1
-11. **À qui Moché a-t-il transmis la Torah ?** `f-chaine-2`
+31. **À qui Moché a-t-il transmis la Torah ?** `f-chaine-2`
    - Réponse attendue : Yehochoua
    - Autres réponses proposées (fausses) : Aharon ; Pin’has ; Calev
    - Explication affichée : Yehochoua bin Noun, son élève, qui fait entrer le peuple en Terre d’Israël.
    - Source : Pirké Avot 1:1
-12. **Quels trois conseils donnent les hommes de la Grande Assemblée ?** `f-chaine-3`
+32. **Quels trois conseils donnent les hommes de la Grande Assemblée ?** `f-chaine-3`
    - Réponse attendue : Prendre son temps pour juger, former beaucoup d’élèves, faire une haie autour de la Torah
    - Autres réponses proposées (fausses) : Prier trois fois par jour, donner la dîme, respecter le Chabbat ; Aimer la paix, poursuivre la paix, aimer les créatures ; Parler peu, agir beaucoup, accueillir chacun avec bienveillance
    - Explication affichée : La « haie » (seyag), ce sont les mesures de prudence des Sages, qui éloignent d’une faute. « Aimer la paix… » est un enseignement d’Hillel, et « parler peu… », un enseignement de Chamaï.
    - Source : Pirké Avot 1:1, 1:12 et 1:15
-13. **Remettez dans l’ordre les époques des Sages.** `f-chaine-4`
+33. **Remettez dans l’ordre les époques des Sages.** `f-chaine-4`
    - Réponse attendue : 1. Les Tannaïm ; 2. Les Amoraïm ; 3. Les Guéonim ; 4. Les Richonim ; 5. Les A’haronim
    - Explication affichée : Les Tannaïm enseignent la Michna, les Amoraïm la Guémara ; les Guéonim dirigent les académies de Babylone après le Talmud ; les Richonim (« premiers ») vont jusqu’au Choulhan Aroukh, et les A’haronim (« derniers ») viennent après.
    - Source : Bibliothèque de TorahAxe (les époques)
-14. **Comment appelle-t-on les Sages de la Michna ?** `f-chaine-5`
+34. **Comment appelle-t-on les Sages de la Michna ?** `f-chaine-5`
    - Réponse attendue : Les Tannaïm
    - Autres réponses proposées (fausses) : Les Amoraïm ; Les Guéonim ; Les Richonim
    - Explication affichée : Le mot vient de l’araméen tena, « répéter, enseigner » : on apprenait la Michna en la répétant.
    - Source : Bibliothèque de TorahAxe (les époques)
-15. **Rachi, le Rambam, le Ramban : à quelle époque appartiennent-ils ?** `f-chaine-6`
+35. **Rachi, le Rambam, le Ramban : à quelle époque appartiennent-ils ?** `f-chaine-6`
    - Réponse attendue : Aux Richonim
    - Autres réponses proposées (fausses) : Aux Tannaïm ; Aux Amoraïm ; Aux A’haronim
    - Explication affichée : Les Richonim vivent à peu près de l’an 1000 à la parution du Choulhan Aroukh, au XVIe siècle.
@@ -95,42 +242,42 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### Les fondations · niveau 3 : Les grands livres de la halakha
 
-16. **Que signifie « Choulhan Aroukh » ?** `f-livres-1`
+36. **Que signifie « Choulhan Aroukh » ?** `f-livres-1`
    - Réponse attendue : La table dressée
    - Autres réponses proposées (fausses) : Le livre des lois ; Le chemin des justes ; La lumière de la vie
    - Explication affichée : Comme une table servie, où tout est prêt : la loi y est présentée de façon claire, prête à être appliquée. Les gloses ashkénazes du Rama, qui la recouvrent, s’appellent la Mappa, « la nappe ».
    - Source : Rachi sur Chemot 21:1
-17. **Qui a écrit le Choulhan Aroukh ?** `f-livres-2`
+37. **Qui a écrit le Choulhan Aroukh ?** `f-livres-2`
    - Réponse attendue : Rabbi Yossef Karo
    - Autres réponses proposées (fausses) : Le Rambam ; Rabbi Moché Isserlès ; Le ’Hafets ’Haïm
    - Explication affichée : Rabbi Yossef Karo, que l’on appelle Maran (« notre maître »), le publie en 1565. Il vit à Safed, en Terre d’Israël.
    - Source : Bibliothèque de TorahAxe
-18. **Sur quels trois maîtres Rabbi Yossef Karo fonde-t-il en général ses décisions ?** `f-livres-3`
+38. **Sur quels trois maîtres Rabbi Yossef Karo fonde-t-il en général ses décisions ?** `f-livres-3`
    - Réponse attendue : Le Rif, le Rambam et le Roch
    - Autres réponses proposées (fausses) : Rachi, Tossafot et le Ramban ; Hillel, Chamaï et Rabbi Akiva ; Le Rachba, le Ran et le Ritva
    - Explication affichée : Il retient en général l’avis de la majorité de ces trois « piliers de la décision ». Il l’explique dans l’introduction de son Beth Yossef.
    - Source : Introduction au Beth Yossef
-19. **Le Choulhan Aroukh a quatre parties. Laquelle traite de la vie de tous les jours : prière, bénédictions, Chabbat, fêtes ?** `f-livres-5`
+39. **Le Choulhan Aroukh a quatre parties. Laquelle traite de la vie de tous les jours : prière, bénédictions, Chabbat, fêtes ?** `f-livres-5`
    - Réponse attendue : Ora’h ’Haïm
    - Autres réponses proposées (fausses) : Yoré Dé’a ; Even Ha’ezer ; ’Hochen Michpat
    - Explication affichée : Ora’h ’Haïm, « le chemin de la vie ». Yoré Dé’a traite surtout de la cacheroute, du deuil et de la tsédaka ; Even Ha’ezer, du mariage ; ’Hochen Michpat, du droit et des affaires. Ce plan vient des Arba’a Tourim de Rabbi Ya’akov ben Acher.
    - Source : Arba’a Tourim ; Choulhan Aroukh
-20. **Dans quelle partie du Choulhan Aroukh trouve-t-on les lois de la cacheroute ?** `f-livres-6`
+40. **Dans quelle partie du Choulhan Aroukh trouve-t-on les lois de la cacheroute ?** `f-livres-6`
    - Réponse attendue : Yoré Dé’a
    - Autres réponses proposées (fausses) : Ora’h ’Haïm ; Even Ha’ezer ; ’Hochen Michpat
    - Explication affichée : Yoré Dé’a : l’abattage rituel, le lait et la viande, mais aussi le deuil, la mézouza, la tsédaka.
    - Source : Choulhan Aroukh, Yoré Dé’a
-21. **Qu’est-ce que la Michna Beroura ?** `f-livres-7`
+41. **Qu’est-ce que la Michna Beroura ?** `f-livres-7`
    - Réponse attendue : Le commentaire du ’Hafets ’Haïm sur Ora’h ’Haïm, de référence chez les ashkénazes
    - Autres réponses proposées (fausses) : Un résumé de la Michna pour les enfants ; Le code de lois de Rabbi Yossef Karo ; Un recueil de prières séfarade
    - Explication affichée : Rabbi Israël Méir Kagan, le ’Hafets ’Haïm, l’écrit à la fin du XIXe siècle. Il y explique chaque loi d’Ora’h ’Haïm et donne la pratique.
    - Source : Bibliothèque de TorahAxe
-22. **Quel livre de halakha, rangé selon les parachiot de la semaine, est très suivi dans les communautés séfarades ?** `f-livres-8`
+42. **Quel livre de halakha, rangé selon les parachiot de la semaine, est très suivi dans les communautés séfarades ?** `f-livres-8`
    - Réponse attendue : Le Ben Ich ’Haï
    - Autres réponses proposées (fausses) : La Michna Beroura ; Le Kitsour Choulhan Aroukh ; L’Arokh haChoulhan
    - Explication affichée : Rabbi Yossef ’Haïm de Bagdad (XIXe siècle) y présente, pour chaque paracha, des lois et des explications. Le Kaf Ha’haïm et le Yalkout Yossef sont d’autres références séfarades.
    - Source : Bibliothèque de TorahAxe
-23. **Le Yalkout Yossef présente les décisions de…** `f-livres-9`
+43. **Le Yalkout Yossef présente les décisions de…** `f-livres-9`
    - Réponse attendue : Rav Ovadia Yossef
    - Autres réponses proposées (fausses) : Rabbi Yossef Karo ; Rav Moché Feinstein ; Rabbi Yossef ’Haïm de Bagdad
    - Explication affichée : Son fils, Rav Its’hak Yossef, y rassemble les décisions de Rav Ovadia Yossef, qui suit Maran.
@@ -138,37 +285,37 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### Les fondations · niveau 4 : Qu’est-ce qu’une halakha ?
 
-24. **De quel mot hébreu vient « halakha » ?** `f-halakha-1`
+44. **De quel mot hébreu vient « halakha » ?** `f-halakha-1`
    - Réponse attendue : Halakh, « marcher »
    - Autres réponses proposées (fausses) : ’Hok, « décret » ; Lekah, « enseignement » ; Kahal, « assemblée »
    - Explication affichée : La halakha est le chemin dans lequel on marche. Yitro conseille à Moché : « fais-leur connaître le chemin dans lequel ils marcheront ».
    - Source : Chemot 18:20
-25. **Combien de commandements compte la Torah ?** `f-halakha-2`
+45. **Combien de commandements compte la Torah ?** `f-halakha-2`
    - Réponse attendue : 613
    - Autres réponses proposées (fausses) : 248 ; 365 ; 10
    - Explication affichée : 248 commandements positifs (« fais ») et 365 négatifs (« ne fais pas »).
    - Source : Makot 23b
-26. **Que signifie qu’une loi est « dé-Oraïta » ?** `f-halakha-3`
+46. **Que signifie qu’une loi est « dé-Oraïta » ?** `f-halakha-3`
    - Réponse attendue : Elle vient de la Torah elle-même
    - Autres réponses proposées (fausses) : Elle a été instituée par les Sages ; C’est une coutume locale ; Elle ne concerne que les Cohanim
    - Explication affichée : Dé-Oraïta : « de la Torah ». Une loi « dé-Rabbanan » a été instituée par les Sages.
    - Source : Vocabulaire du Talmud
-27. **Laquelle de ces mitsvot a été instituée par les Sages (dé-Rabbanan) ?** `f-halakha-4`
+47. **Laquelle de ces mitsvot a été instituée par les Sages (dé-Rabbanan) ?** `f-halakha-4`
    - Réponse attendue : Allumer les bougies de ’Hanouka
    - Autres réponses proposées (fausses) : Manger de la matsa le soir du Séder ; Mettre les téfilines ; Lire le Chéma
    - Explication affichée : On dit pourtant « qui nous a ordonné d’allumer » : la Torah ordonne d’écouter les Sages (« tu ne t’écarteras pas de ce qu’ils te diront »).
    - Source : Chabbat 23a ; Devarim 17:11
-28. **Quand on a un doute sur une loi de la Torah, comment tranche-t-on ?** `f-halakha-5`
+48. **Quand on a un doute sur une loi de la Torah, comment tranche-t-on ?** `f-halakha-5`
    - Réponse attendue : Avec rigueur
    - Autres réponses proposées (fausses) : Avec souplesse ; Selon ce que fait la majorité des gens ; On fait comme on préfère
    - Explication affichée : Un doute sur une loi de la Torah se tranche avec rigueur ; un doute sur une loi des Sages, avec souplesse.
    - Source : Beitsa 3b
-29. **Qu’est-ce qu’un minhag ?** `f-halakha-6`
+49. **Qu’est-ce qu’un minhag ?** `f-halakha-6`
    - Réponse attendue : Une coutume reçue par une communauté, qu’elle doit continuer de suivre
    - Autres réponses proposées (fausses) : Une loi écrite dans la Torah ; Un jour de jeûne ; Une prière du soir
    - Explication affichée : Les Sages demandent de garder l’usage de ses pères. C’est pourquoi séfarades et ashkénazes ont parfois des pratiques différentes.
    - Source : Beitsa 4b
-30. **Selon Pirké Avot, que faut-il faire pour savoir comment agir ?** `f-halakha-7`
+50. **Selon Pirké Avot, que faut-il faire pour savoir comment agir ?** `f-halakha-7`
    - Réponse attendue : Se donner un maître, un Rav
    - Autres réponses proposées (fausses) : Faire ce que l’on pense être juste ; Suivre la majorité ; Chercher dans un seul livre
    - Explication affichée : « Fais-toi un maître. » Ce jeu aide à étudier, mais il ne remplace pas un Rav : pour une question pratique, on lui pose la question.
@@ -176,27 +323,27 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### Le réveil · niveau 1 : Se lever comme un lion
 
-31. **Comment la toute première loi du Choulhan Aroukh demande-t-elle de se lever le matin ?** `r-lever-1`
+51. **Comment la toute première loi du Choulhan Aroukh demande-t-elle de se lever le matin ?** `r-lever-1`
    - Réponse attendue : Avec force, comme un lion, pour servir son Créateur
    - Autres réponses proposées (fausses) : Lentement, en prenant le temps de se réveiller ; Seulement après le lever du soleil ; Après avoir récité tout le Chéma au lit
    - Explication affichée : « On se renforce comme un lion pour se lever le matin au service de son Créateur. » Le Choulhan Aroukh ajoute qu’idéalement, on « réveille l’aurore » : on se lève avant elle.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 1:1
-32. **L’image du lion vient de Pirké Avot. Qui y dit : « sois fort comme le léopard, léger comme l’aigle, rapide comme le cerf et vaillant comme le lion » ?** `r-lever-2`
+52. **L’image du lion vient de Pirké Avot. Qui y dit : « sois fort comme le léopard, léger comme l’aigle, rapide comme le cerf et vaillant comme le lion » ?** `r-lever-2`
    - Réponse attendue : Yehouda ben Téma
    - Autres réponses proposées (fausses) : Hillel ; Rabbi Akiva ; Chamaï
    - Explication affichée : Il ajoute : « pour faire la volonté de ton Père qui est aux cieux ».
    - Source : Pirké Avot 5:20
-33. **Quelle phrase dit-on dès que l’on ouvre les yeux ?** `r-lever-3`
+53. **Quelle phrase dit-on dès que l’on ouvre les yeux ?** `r-lever-3`
    - Réponse attendue : Modé ani
    - Autres réponses proposées (fausses) : Chéma Israël ; Acher yatsar ; Elohaï nechama
    - Explication affichée : « Je reconnais devant Toi, Roi vivant et éternel, que Tu m’as rendu mon âme avec bonté ; grande est Ta fidélité. »
    - Source : Michna Beroura 1:8
-34. **Peut-on dire Modé ani avant de s’être lavé les mains ?** `r-lever-4`
+54. **Peut-on dire Modé ani avant de s’être lavé les mains ?** `r-lever-4`
    - Réponse attendue : Oui : la phrase ne contient pas le Nom de D.ieu
    - Autres réponses proposées (fausses) : Non, jamais ; Seulement le Chabbat ; Seulement si l’on a dormi moins de six heures
    - Explication affichée : Les mains n’ont pas encore été lavées, mais Modé ani ne contient aucun Nom divin : on peut le dire tout de suite.
    - Source : Michna Beroura 1:8
-35. **Pour quoi remercie-t-on dans Modé ani ?** `r-lever-5`
+55. **Pour quoi remercie-t-on dans Modé ani ?** `r-lever-5`
    - Réponse attendue : De nous avoir rendu notre âme
    - Autres réponses proposées (fausses) : Pour la nourriture ; Pour le don de la Torah ; Pour la pluie
    - Explication affichée : Le Talmud appelle le sommeil « un soixantième de la mort ». Au réveil, on remercie D.ieu de nous avoir rendu la vie, avec confiance pour la journée.
@@ -204,22 +351,22 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### Le réveil · niveau 2 : L’ablution du matin
 
-36. **Pourquoi se lave-t-on les mains au réveil ?** `r-netila-1`
+56. **Pourquoi se lave-t-on les mains au réveil ?** `r-netila-1`
    - Réponse attendue : Pour se préparer à servir D.ieu, comme le Cohen avant son service, et retirer l’impureté de la nuit
    - Autres réponses proposées (fausses) : Seulement par hygiène ; Parce que l’on va prendre le petit déjeuner ; Parce que l’on a touché le sol
    - Explication affichée : Chaque matin, on est comme une créature nouvelle : on se sanctifie pour servir D.ieu, comme le Cohen lavait ses mains au bassin du Temple. Les mains, qui ont pu toucher pendant la nuit des endroits couverts, doivent aussi être lavées.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 4:1 ; Michna Beroura 4:1
-37. **Combien de fois verse-t-on l’eau sur chaque main ?** `r-netila-3`
+57. **Combien de fois verse-t-on l’eau sur chaque main ?** `r-netila-3`
    - Réponse attendue : Trois fois, en alternant la droite et la gauche
    - Autres réponses proposées (fausses) : Une seule fois ; Sept fois ; Deux fois
    - Explication affichée : Trois fois sur chaque main, en alternant : droite, gauche, droite, gauche, droite, gauche. C’est ce qui retire l’impureté de la nuit.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 4:2 ; Michna Beroura 4:10
-38. **Par quelle main commence-t-on ?** `r-netila-4`
+58. **Par quelle main commence-t-on ?** `r-netila-4`
    - Réponse attendue : Par la droite
    - Autres réponses proposées (fausses) : Par la gauche ; Peu importe ; Par les deux en même temps
    - Explication affichée : On prend le récipient de la main droite, on le passe dans la main gauche, et l’on verse d’abord sur la droite.
    - Source : Kitsour Choulhan Aroukh 2:2 ; Michna Beroura 4:10
-39. **Quelle bénédiction dit-on sur l’ablution du matin ?** `r-netila-7`
+59. **Quelle bénédiction dit-on sur l’ablution du matin ?** `r-netila-7`
    - Réponse attendue : « … al nétilat yadaïm »
    - Autres réponses proposées (fausses) : « … acher yatsar » ; « … hamotsi le’hem min haarets » ; « … chéhakol nihya bidvaro »
    - Explication affichée : « Béni sois-Tu… qui nous as sanctifiés par Tes commandements et nous as ordonné l’ablution des mains. »
@@ -227,22 +374,22 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### Le réveil · niveau 3 : Les autres ablutions
 
-40. **Après être allé aux toilettes, quelle bénédiction dit-on ?** `r-ablutions-1`
+60. **Après être allé aux toilettes, quelle bénédiction dit-on ?** `r-ablutions-1`
    - Réponse attendue : Acher yatsar
    - Autres réponses proposées (fausses) : Al nétilat yadaïm ; Modé ani ; Elohaï nechama
    - Explication affichée : Chaque fois que l’on sort des toilettes, on se lave les mains et l’on dit Acher yatsar.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 7:1
-41. **Pour quoi remercie-t-on dans Acher yatsar ?** `r-ablutions-2`
+61. **Pour quoi remercie-t-on dans Acher yatsar ?** `r-ablutions-2`
    - Réponse attendue : Pour les merveilles du corps humain, qui fonctionne grâce à ses ouvertures
    - Autres réponses proposées (fausses) : Pour la nourriture ; Pour le don de la Torah ; Pour le jour qui se lève
    - Explication affichée : Si une seule de ces ouvertures se bouchait, ou s’ouvrait quand elle doit rester fermée, on ne pourrait pas vivre, même une heure. La bénédiction se termine par « qui guérit toute chair et agit de façon merveilleuse ».
    - Source : Berakhot 60b
-42. **Entre l’ablution pour le pain et la bénédiction Hamotsi, il faut éviter…** `r-ablutions-5`
+62. **Entre l’ablution pour le pain et la bénédiction Hamotsi, il faut éviter…** `r-ablutions-5`
    - Réponse attendue : De parler ou de s’interrompre
    - Autres réponses proposées (fausses) : De s’asseoir ; De s’essuyer les mains ; De découper le pain
    - Explication affichée : On s’essuie les mains et on se met à table pour dire Hamotsi aussitôt, sans conversation entre les deux.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 166
-43. **Dans laquelle de ces situations se lave-t-on les mains (sans bénédiction) ?** `r-ablutions-7`
+63. **Dans laquelle de ces situations se lave-t-on les mains (sans bénédiction) ?** `r-ablutions-7`
    - Réponse attendue : Après s’être coupé les ongles
    - Autres réponses proposées (fausses) : Après avoir bu un verre d’eau ; Après avoir lu un livre ; Après avoir allumé la lumière
    - Explication affichée : Le Choulhan Aroukh énumère les cas : en sortant des toilettes, après s’être coupé les ongles ou les cheveux, après avoir touché ses pieds ou un endroit du corps habituellement couvert, en sortant d’un cimetière…
@@ -250,41 +397,41 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### Le réveil · niveau 4 : Les bénédictions du matin
 
-44. **Dans le siddour séfarade, remettez dans l’ordre les premières bénédictions du matin.** `r-birkhot-1`
+64. **Dans le siddour séfarade, remettez dans l’ordre les premières bénédictions du matin.** `r-birkhot-1`
    - Réponse attendue : 1. Al nétilat yadaïm ; 2. Acher yatsar ; 3. Elohaï nechama ; 4. Hanoten lasékhvi bina ; 5. Pokéa’h ivrim
    - Explication affichée : Après l’ablution et Acher yatsar viennent Elohaï nechama (« l’âme que Tu as mise en moi est pure »), puis les bénédictions sur le nouveau jour.
    - Source : Siddour Edot haMizra’h (Birkhot ha-Cha’har) · réponse selon l’usage séfarade
-45. **« Pokéa’h ivrim » (qui ouvre les yeux des aveugles) : à quel moment du réveil correspond cette bénédiction ?** `r-birkhot-2`
+65. **« Pokéa’h ivrim » (qui ouvre les yeux des aveugles) : à quel moment du réveil correspond cette bénédiction ?** `r-birkhot-2`
    - Réponse attendue : Ouvrir les yeux et voir
    - Autres réponses proposées (fausses) : S’habiller ; Se lever du lit ; Mettre ses chaussures
    - Explication affichée : Le Talmud associe chaque bénédiction du matin à un geste du réveil, pour remercier de tout ce que l’on retrouve.
    - Source : Berakhot 60b
-46. **« Malbich aroumim » (qui habille ceux qui sont nus) correspond à…** `r-birkhot-3`
+66. **« Malbich aroumim » (qui habille ceux qui sont nus) correspond à…** `r-birkhot-3`
    - Réponse attendue : S’habiller
    - Autres réponses proposées (fausses) : Se laver ; Manger ; Marcher
    - Explication affichée : On remercie D.ieu pour les vêtements que l’on met.
    - Source : Berakhot 60b
-47. **« Zokef kéfoufim » (qui redresse ceux qui sont courbés) correspond à…** `r-birkhot-4`
+67. **« Zokef kéfoufim » (qui redresse ceux qui sont courbés) correspond à…** `r-birkhot-4`
    - Réponse attendue : Se redresser, se lever
    - Autres réponses proposées (fausses) : Ouvrir les yeux ; Mettre ses chaussures ; Se laver les mains
    - Explication affichée : Après la nuit allongé, on retrouve la force de se tenir droit.
    - Source : Berakhot 60b
-48. **« Ché’assa li kol tsorkhi » (qui a pourvu à tous mes besoins) correspond à…** `r-birkhot-5`
+68. **« Ché’assa li kol tsorkhi » (qui a pourvu à tous mes besoins) correspond à…** `r-birkhot-5`
    - Réponse attendue : Mettre ses chaussures
    - Autres réponses proposées (fausses) : Prendre son petit déjeuner ; Partir au travail ; Compter son argent
    - Explication affichée : Une fois chaussé, on peut aller où l’on a besoin d’aller.
    - Source : Berakhot 60b
-49. **Selon le siddour séfarade, quels jours ne dit-on pas « ché’assa li kol tsorkhi » ?** `r-birkhot-6`
+69. **Selon le siddour séfarade, quels jours ne dit-on pas « ché’assa li kol tsorkhi » ?** `r-birkhot-6`
    - Réponse attendue : Le 9 Av et Kippour
    - Autres réponses proposées (fausses) : Le Chabbat ; Roch ’Hodech ; Pourim
    - Explication affichée : Ces jours-là, on ne porte pas de chaussures de cuir. Le siddour note que ceux qui la disent quand même ont sur quoi s’appuyer.
    - Source : Siddour Edot haMizra’h (Birkhot ha-Cha’har) · réponse selon l’usage séfarade
-50. **Que faut-il faire avant d’étudier la Torah le matin ?** `r-birkhot-7`
+70. **Que faut-il faire avant d’étudier la Torah le matin ?** `r-birkhot-7`
    - Réponse attendue : Dire les bénédictions de la Torah
    - Autres réponses proposées (fausses) : Manger quelque chose ; Mettre les téfilines ; Attendre la prière de Cha’harit
    - Explication affichée : Même lire un verset ou enseigner une loi demande d’avoir dit d’abord les bénédictions de la Torah.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 47
-51. **Les femmes disent-elles les bénédictions de la Torah ?** `r-birkhot-9`
+71. **Les femmes disent-elles les bénédictions de la Torah ?** `r-birkhot-9`
    - Réponse attendue : Oui
    - Autres réponses proposées (fausses) : Non ; Seulement le Chabbat ; Seulement si elles étudient le Talmud
    - Explication affichée : Elles étudient les lois qui les concernent et disent elles aussi ces bénédictions.
@@ -292,32 +439,32 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### Talith et Téfilines · niveau 1 : Les tsitsit
 
-52. **Où la Torah ordonne-t-elle de porter des tsitsit ?** `t-tsitsit-1`
+72. **Où la Torah ordonne-t-elle de porter des tsitsit ?** `t-tsitsit-1`
    - Réponse attendue : Dans le troisième paragraphe du Chéma, que l’on dit matin et soir
    - Autres réponses proposées (fausses) : Dans les dix commandements ; Dans le livre de Béréchit ; Dans le livre d’Esther
    - Explication affichée : « Ils se feront des franges aux coins de leurs vêtements… vous les verrez, et vous vous souviendrez de tous les commandements de l’Éternel. »
    - Source : Bamidbar 15:37-41
-53. **Quel vêtement doit porter des tsitsit ?** `t-tsitsit-2`
+73. **Quel vêtement doit porter des tsitsit ?** `t-tsitsit-2`
    - Réponse attendue : Un vêtement à quatre coins
    - Autres réponses proposées (fausses) : Toute chemise ; Tout vêtement de laine ; Seulement le manteau du Chabbat
    - Explication affichée : « Aux quatre coins de ton vêtement » : un vêtement à quatre coins (ou plus) porte des tsitsit à ses quatre coins. Comme nos habits n’en ont plus, on porte exprès un talith katan pour accomplir la mitsva.
    - Source : Devarim 22:12 ; Choulhan Aroukh, Ora’h ’Haïm 10:1 et 24:1
-54. **Combien de fils pendent à chaque coin, et combien de nœuds doubles y fait-on ?** `t-tsitsit-3`
+74. **Combien de fils pendent à chaque coin, et combien de nœuds doubles y fait-on ?** `t-tsitsit-3`
    - Réponse attendue : Huit fils, cinq nœuds doubles
    - Autres réponses proposées (fausses) : Quatre fils, trois nœuds ; Douze fils, sept nœuds ; Deux fils, un nœud
    - Explication affichée : Quatre fils passés dans le trou et repliés font huit fils qui pendent ; on y fait cinq nœuds doubles, séparés par des enroulements.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 11:12-14
-55. **Selon Rachi, comment les tsitsit rappellent-ils les 613 commandements ?** `t-tsitsit-4`
+75. **Selon Rachi, comment les tsitsit rappellent-ils les 613 commandements ?** `t-tsitsit-4`
    - Réponse attendue : Le mot tsitsit vaut 600, plus huit fils et cinq nœuds : 613
    - Autres réponses proposées (fausses) : Ils ont 613 fils ; On les noue 613 fois ; On les embrasse 613 fois par an
    - Explication affichée : La valeur numérique de « tsitsit » (ציצית) est 600 ; avec les huit fils et les cinq nœuds, on arrive à 613 : « vous vous souviendrez de tous les commandements ».
    - Source : Rachi sur Bamidbar 15:39
-56. **Les femmes ont-elles l’obligation des tsitsit ?** `t-tsitsit-5`
+76. **Les femmes ont-elles l’obligation des tsitsit ?** `t-tsitsit-5`
    - Réponse attendue : Non : c’est une mitsva liée au temps (elle se fait le jour)
    - Autres réponses proposées (fausses) : Oui, comme les hommes ; Seulement le Chabbat ; Seulement après le mariage
    - Explication affichée : La Torah dit « vous les verrez » : la mitsva s’applique le jour, et les femmes sont dispensées des mitsvot positives liées au temps.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 17:2 ; Mena’hot 43a
-57. **Que fait-on avant de réciter la bénédiction sur les tsitsit ?** `t-tsitsit-6`
+77. **Que fait-on avant de réciter la bénédiction sur les tsitsit ?** `t-tsitsit-6`
    - Réponse attendue : On vérifie que les fils sont entiers et bien attachés
    - Autres réponses proposées (fausses) : On les lave ; On les compte à voix haute ; Rien de particulier
    - Explication affichée : Un fil arraché peut rendre le talith non valable : on vérifie rapidement les franges avant la bénédiction.
@@ -325,27 +472,27 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### Talith et Téfilines · niveau 2 : Le talith
 
-58. **Quelle bénédiction dit-on avant de s’envelopper du talith, selon le siddour séfarade ?** `t-talith-1`
+78. **Quelle bénédiction dit-on avant de s’envelopper du talith, selon le siddour séfarade ?** `t-talith-1`
    - Réponse attendue : « … léhit’atef bétsitsit »
    - Autres réponses proposées (fausses) : « … al mitsvat tsitsit » ; « … léhaniah téfilin » ; « … Chéhé’héyanou »
    - Explication affichée : « Béni sois-Tu… qui nous as ordonné de nous envelopper de tsitsit. »
    - Source : Siddour Edot haMizra’h (’atifat tsitsit) ; Choulhan Aroukh, Ora’h ’Haïm 8
-59. **Comment s’enveloppe-t-on du talith ?** `t-talith-2`
+79. **Comment s’enveloppe-t-on du talith ?** `t-talith-2`
    - Réponse attendue : Debout, en se couvrant d’abord la tête et le corps un instant, puis en le posant sur les épaules
    - Autres réponses proposées (fausses) : Assis, en le posant sur les genoux ; En le portant plié sur le bras ; En le nouant autour de la taille
    - Explication affichée : La mitsva est de « s’envelopper » : on s’en couvre la tête, comme les gens d’Orient, le temps de quelques pas, puis on le laisse sur les épaules.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 8:1-2
-60. **Que met-on d’abord le matin : le talith ou les téfilines ?** `t-talith-3`
+80. **Que met-on d’abord le matin : le talith ou les téfilines ?** `t-talith-3`
    - Réponse attendue : Le talith, parce que c’est la mitsva la plus fréquente
    - Autres réponses proposées (fausses) : Les téfilines, parce que leur mitsva est plus grande ; Les deux en même temps ; Peu importe
    - Explication affichée : Le talith se porte aussi le Chabbat et les fêtes, les téfilines non : « la mitsva la plus fréquente passe d’abord » (tadir).
    - Source : Choulhan Aroukh, Ora’h ’Haïm 25:1 ; Zeva’him 89a
-61. **Que fait-on des tsitsit en récitant le Chéma ?** `t-talith-5`
+81. **Que fait-on des tsitsit en récitant le Chéma ?** `t-talith-5`
    - Réponse attendue : On les rassemble avant le Chéma et on les embrasse au paragraphe des tsitsit
    - Autres réponses proposées (fausses) : On les cache sous la chemise ; On les dénoue ; Rien de particulier
    - Explication affichée : On rassemble les quatre franges à « véhavi’énou léchalom » et on les tient pendant le Chéma ; on les embrasse chaque fois que le mot « tsitsit » est dit.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 24:2-4
-62. **Le talith se porte-t-il à la prière du soir ?** `t-talith-6`
+82. **Le talith se porte-t-il à la prière du soir ?** `t-talith-6`
    - Réponse attendue : Non : la mitsva est de jour ; on le met seulement à Kol Nidré, avant la nuit
    - Autres réponses proposées (fausses) : Oui, à toutes les prières ; Seulement le vendredi soir ; Seulement à Roch Hachana
    - Explication affichée : « Vous les verrez » : la mitsva est liée au jour. À Kippour, on s’enveloppe du talith avant le coucher du soleil, pour Kol Nidré.
@@ -353,27 +500,27 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### Talith et Téfilines · niveau 3 : Ce que contiennent les téfilines
 
-63. **Combien de paragraphes de la Torah sont écrits dans les téfilines ?** `t-contenu-1`
+83. **Combien de paragraphes de la Torah sont écrits dans les téfilines ?** `t-contenu-1`
    - Réponse attendue : Quatre
    - Autres réponses proposées (fausses) : Deux ; Dix ; Un seul
    - Explication affichée : Kadech et Véhaya ki yéviakha (Chemot 13), Chéma et Véhaya im chamo’a (Devarim 6 et 11) : chacun parle des téfilines.
    - Source : Mena’hot 34b ; Choulhan Aroukh, Ora’h ’Haïm 32
-64. **Quelle différence entre la téfila de la tête et celle du bras ?** `t-contenu-2`
+84. **Quelle différence entre la téfila de la tête et celle du bras ?** `t-contenu-2`
    - Réponse attendue : Celle de la tête a quatre compartiments, chacun avec un parchemin ; celle du bras, un seul parchemin
    - Autres réponses proposées (fausses) : Celle du bras est plus grande ; Celle de la tête ne contient que le Chéma ; Aucune
    - Explication affichée : Dans la téfila de la tête, les quatre paragraphes sont sur quatre parchemins séparés ; dans celle du bras, ils sont écrits sur un seul.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 32:1-2 ; Mena’hot 34b
-65. **Quelle lettre est gravée sur les côtés de la téfila de la tête ?** `t-contenu-3`
+85. **Quelle lettre est gravée sur les côtés de la téfila de la tête ?** `t-contenu-3`
    - Réponse attendue : Un chin, à trois branches d’un côté et à quatre de l’autre
    - Autres réponses proposées (fausses) : Un alef ; Un youd ; Un hé
    - Explication affichée : Avec le nœud de la tête (dalet) et celui du bras (youd), il forme le Nom « Chaddaï ».
    - Source : Choulhan Aroukh, Ora’h ’Haïm 32:42 ; Mena’hot 35b
-66. **De quelle couleur doivent être les boîtiers et les lanières ?** `t-contenu-4`
+86. **De quelle couleur doivent être les boîtiers et les lanières ?** `t-contenu-4`
    - Réponse attendue : Noirs
    - Autres réponses proposées (fausses) : Blancs ; Bleus ; Couleur naturelle du cuir
    - Explication affichée : Les lanières noires sont une loi transmise à Moché au Sinaï ; on noircit aussi les boîtiers.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 32:40 et 33:3 ; Mena’hot 35a
-67. **Qui peut écrire les parchemins des téfilines ?** `t-contenu-5`
+87. **Qui peut écrire les parchemins des téfilines ?** `t-contenu-5`
    - Réponse attendue : Un sofer, scribe qualifié, à la main, sur parchemin
    - Autres réponses proposées (fausses) : N’importe qui, avec une imprimante ; Seulement un Cohen ; Le père de l’enfant de bar-mitsva
    - Explication affichée : Chaque lettre doit être écrite à la main, à l’encre, dans l’ordre, avec l’intention de la mitsva. D’où l’importance d’acheter des téfilines chez un sofer de confiance.
@@ -381,37 +528,37 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### Talith et Téfilines · niveau 4 : Mettre les téfilines
 
-68. **À partir de quand un garçon met-il les téfilines ?** `t-mettre-1`
+88. **À partir de quand un garçon met-il les téfilines ?** `t-mettre-1`
    - Réponse attendue : À sa bar-mitsva, à 13 ans
    - Autres réponses proposées (fausses) : À 3 ans ; À 18 ans ; Après son mariage
    - Explication affichée : L’obligation commence à la bar-mitsva. Beaucoup commencent à s’entraîner un peu avant.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 37:3
-69. **Quels jours ne met-on pas les téfilines ?** `t-mettre-2`
+89. **Quels jours ne met-on pas les téfilines ?** `t-mettre-2`
    - Réponse attendue : Le Chabbat et les jours de fête
    - Autres réponses proposées (fausses) : Le dimanche ; Les jours de jeûne ; Roch ’Hodech
    - Explication affichée : Le Chabbat et les fêtes sont eux-mêmes un « signe » entre D.ieu et Israël, comme les téfilines. Les séfarades ne les mettent pas non plus à ’Hol hamo’èd.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 31:1-2 ; Mena’hot 36b
-70. **Sur quel bras met-on la téfila ?** `t-mettre-3`
+90. **Sur quel bras met-on la téfila ?** `t-mettre-3`
    - Réponse attendue : Sur le bras le plus faible : le gauche pour un droitier
    - Autres réponses proposées (fausses) : Toujours sur le bras droit ; Sur les deux bras ; Sur le bras le plus fort
    - Explication affichée : On lit « yadkha » (ta main) comme « yad kéha », la main faible. Un gaucher la met sur le bras droit.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 27:1 et 27:6 ; Mena’hot 36b-37a
-71. **Selon l’usage séfarade, combien de bénédictions dit-on sur les téfilines ?** `t-mettre-4`
+91. **Selon l’usage séfarade, combien de bénédictions dit-on sur les téfilines ?** `t-mettre-4`
    - Réponse attendue : Une seule, « léhaniah téfilin », sur celle du bras, qui couvre aussi celle de la tête
    - Autres réponses proposées (fausses) : Deux : une sur chaque téfila ; Aucune ; Trois
    - Explication affichée : Le siddour séfarade : avant de serrer la téfila du bras, on dit la bénédiction en pensant aussi à celle de la tête. Les ashkénazes, suivant le Rama, ajoutent « al mitsvat téfilin » sur celle de la tête.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 25:5 et le Rama ; Siddour Edot haMizra’h · réponse selon l’usage séfarade
-72. **Peut-on parler entre la téfila du bras et celle de la tête ?** `t-mettre-6`
+92. **Peut-on parler entre la téfila du bras et celle de la tête ?** `t-mettre-6`
    - Réponse attendue : Non : on ne s’interrompt pas
    - Autres réponses proposées (fausses) : Oui, librement ; Seulement pour dire bonjour ; Seulement en hébreu
    - Explication affichée : La bénédiction du bras couvre aussi la tête : on ne s’interrompt pas entre les deux, même pour répondre amen si possible.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 25:9-10
-73. **Où place-t-on la téfila de la tête ?** `t-mettre-7`
+93. **Où place-t-on la téfila de la tête ?** `t-mettre-7`
    - Réponse attendue : Au-dessus de la racine des cheveux, au milieu, en face de l’espace entre les yeux
    - Autres réponses proposées (fausses) : Sur le front, entre les sourcils ; Au sommet du crâne, à l’arrière ; Sur la tempe gauche
    - Explication affichée : « Entre tes yeux » désigne l’endroit, au-dessus du front, où les cheveux commencent, dans l’axe du nez.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 27:9 ; Mena’hot 37a
-74. **On a oublié de mettre les téfilines le matin. Que fait-on ?** `t-mettre-8`
+94. **On a oublié de mettre les téfilines le matin. Que fait-on ?** `t-mettre-8`
    - Réponse attendue : On les met plus tard dans la journée, jusqu’au coucher du soleil
    - Autres réponses proposées (fausses) : On attend le lendemain ; On les met le soir ; On les met deux fois le lendemain
    - Explication affichée : La mitsva vaut toute la journée : celui qui les a oubliées les met dès qu’il s’en souvient, avant le coucher du soleil.
@@ -419,32 +566,32 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### La prière · niveau 1 : Les trois prières
 
-75. **Quelles sont les trois prières de chaque jour ?** `pr-trois-1`
+95. **Quelles sont les trois prières de chaque jour ?** `pr-trois-1`
    - Réponse attendue : Cha’harit, Min’ha, Arvit
    - Autres réponses proposées (fausses) : Cha’harit, Moussaf, Né’ila ; Min’ha, Arvit, Seli’hot ; Hallel, Chéma, Amida
    - Explication affichée : Le matin, l’après-midi et le soir. Le Chabbat, les fêtes et Roch ’Hodech, on ajoute Moussaf ; à Kippour, Né’ila.
    - Source : Berakhot 26b ; Choulhan Aroukh, Ora’h ’Haïm 89, 232 et 235
-76. **Selon le Talmud, qui a institué chacune des trois prières ?** `pr-trois-2`
+96. **Selon le Talmud, qui a institué chacune des trois prières ?** `pr-trois-2`
    - Réponse attendue : Avraham le matin, Its’hak l’après-midi, Ya’akov le soir
    - Autres réponses proposées (fausses) : Moché les trois ; David le matin, Chlomo l’après-midi, Ezra le soir ; Les hommes de la Grande Assemblée, sans lien avec les Patriarches
    - Explication affichée : Le Talmud donne aussi une autre raison : les prières correspondent aux sacrifices quotidiens du Temple. Les deux explications se complètent.
    - Source : Berakhot 26b
-77. **Jusqu’à quand peut-on dire la Amida de Cha’harit ?** `pr-trois-3`
+97. **Jusqu’à quand peut-on dire la Amida de Cha’harit ?** `pr-trois-3`
    - Réponse attendue : Jusqu’à la fin de la quatrième heure du jour (heures proportionnelles)
    - Autres réponses proposées (fausses) : Jusqu’à midi pile ; Jusqu’au coucher du soleil ; Jusqu’au lever du soleil seulement
    - Explication affichée : L’idéal est de prier au lever du soleil (vatikin). La limite est la fin de la quatrième heure ; l’écran Zmanim donne l’heure du jour. Après, et jusqu’à midi, on peut encore prier, sans avoir le mérite de la prière en son temps.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 89:1
-78. **Combien d’hommes faut-il pour un minyan ?** `pr-trois-5`
+98. **Combien d’hommes faut-il pour un minyan ?** `pr-trois-5`
    - Réponse attendue : Dix hommes de plus de treize ans
    - Autres réponses proposées (fausses) : Sept ; Trois ; Douze
    - Explication affichée : Le Kaddich, la Kedoucha, Barekhou et la lecture de la Torah demandent un minyan. Il faut s’efforcer de prier avec la communauté.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 55:1 et 90:9 ; Méguila 23b
-79. **Vers où se tourne-t-on pour la Amida ?** `pr-trois-6`
+99. **Vers où se tourne-t-on pour la Amida ?** `pr-trois-6`
    - Réponse attendue : Vers Jérusalem et le lieu du Temple
    - Autres réponses proposées (fausses) : Vers l’est, où que l’on soit ; Vers la fenêtre la plus proche ; Vers l’arche, sans considération de direction
    - Explication affichée : Hors d’Israël, vers la Terre d’Israël ; en Israël, vers Jérusalem ; à Jérusalem, vers le Temple. La boussole Kotel de l’application donne la direction.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 94:1 ; Berakhot 30a
-80. **On a manqué une Amida par erreur ou empêchement. Que fait-on ?** `pr-trois-7`
+100. **On a manqué une Amida par erreur ou empêchement. Que fait-on ?** `pr-trois-7`
    - Réponse attendue : On dit deux fois la Amida à la prière suivante (tachloumin)
    - Autres réponses proposées (fausses) : On ne peut plus la rattraper ; On jeûne le lendemain ; On la rattrape le Chabbat
    - Explication affichée : On la « compense » à la prière suivante : la première Amida pour la prière du moment, la seconde pour celle manquée. Cela ne vaut pas pour celui qui l’a manquée volontairement.
@@ -452,32 +599,32 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### La prière · niveau 2 : Le Chéma
 
-81. **Combien de fois par jour lit-on le Chéma ?** `pr-chema-1`
+101. **Combien de fois par jour lit-on le Chéma ?** `pr-chema-1`
    - Réponse attendue : Deux fois : le soir et le matin
    - Autres réponses proposées (fausses) : Une fois ; Trois fois, à chaque prière ; Seulement le Chabbat
    - Explication affichée : « Quand tu te couches et quand tu te lèves » : le soir et le matin. On le redit aussi au coucher, pour se protéger la nuit.
    - Source : Devarim 6:7 ; Berakhot 2a
-82. **Quels sont les trois paragraphes du Chéma ?** `pr-chema-2`
+102. **Quels sont les trois paragraphes du Chéma ?** `pr-chema-2`
    - Réponse attendue : Chéma, Véhaya im chamo’a, Vayomer (les tsitsit)
    - Autres réponses proposées (fausses) : Chéma, Kadech, Véhaya ki yéviakha ; Chéma, les dix commandements, le Hallel ; Chéma, Achré, Alénou
    - Explication affichée : L’acceptation du joug du Ciel, celle des mitsvot, et le souvenir de la sortie d’Égypte avec les tsitsit.
    - Source : Devarim 6:4-9 et 11:13-21 ; Bamidbar 15:37-41 ; Berakhot 13a
-83. **Jusqu’à quand peut-on lire le Chéma du matin ?** `pr-chema-3`
+103. **Jusqu’à quand peut-on lire le Chéma du matin ?** `pr-chema-3`
    - Réponse attendue : Jusqu’à la fin de la troisième heure du jour (heures proportionnelles)
    - Autres réponses proposées (fausses) : Jusqu’à midi ; Jusqu’au coucher du soleil ; Jusqu’à la fin de la quatrième heure
    - Explication affichée : « Quand tu te lèves » : le temps où les gens se lèvent, les trois premières heures. L’écran Zmanim donne l’heure du jour.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 58:1 ; Berakhot 10b
-84. **Que fait-on en disant le premier verset, « Chéma Israël » ?** `pr-chema-4`
+104. **Que fait-on en disant le premier verset, « Chéma Israël » ?** `pr-chema-4`
    - Réponse attendue : On se couvre les yeux de la main droite, pour se concentrer
    - Autres réponses proposées (fausses) : On se lève et on lève les mains ; On s’incline jusqu’à terre ; On se tourne vers la porte
    - Explication affichée : On se couvre les yeux pour ne penser qu’à ce que l’on dit : D.ieu est notre D.ieu, D.ieu est Un.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 61:5 ; Berakhot 13b
-85. **Comment dit-on « Baroukh chem kevod malkhouto lé’olam va’èd », après le premier verset ?** `pr-chema-5`
+105. **Comment dit-on « Baroukh chem kevod malkhouto lé’olam va’èd », après le premier verset ?** `pr-chema-5`
    - Réponse attendue : À voix basse, sauf à Kippour où on le dit à voix haute
    - Autres réponses proposées (fausses) : À voix haute, tous les jours ; On ne le dit jamais ; En chantant
    - Explication affichée : Cette louange vient des anges ; Ya’akov la dit à ses fils. On la murmure toute l’année et on la proclame à Kippour, quand on est comme des anges.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 61:13 ; Pessa’him 56a ; Devarim Rabba 2:36
-86. **On a dit le premier verset du Chéma sans y penser. Qu’en est-il ?** `pr-chema-6`
+106. **On a dit le premier verset du Chéma sans y penser. Qu’en est-il ?** `pr-chema-6`
    - Réponse attendue : On le redit avec intention : le premier verset demande l’attention
    - Autres réponses proposées (fausses) : Ce n’est pas grave ; On recommence tout le Chéma depuis le début de la prière ; On le dira le soir
    - Explication affichée : Pour tout le Chéma, l’intention est souhaitée ; pour le premier verset, elle est indispensable. Celui qui ne s’est pas concentré le redit à voix basse.
@@ -485,36 +632,36 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### La prière · niveau 3 : La Amida
 
-87. **Combien de bénédictions compte la Amida de semaine ?** `pr-amida-1`
+107. **Combien de bénédictions compte la Amida de semaine ?** `pr-amida-1`
    - Réponse attendue : Dix-neuf
    - Autres réponses proposées (fausses) : Dix-huit ; Sept ; Treize
    - Explication affichée : On l’appelle Chemoné Essré, « dix-huit » ; une dix-neuvième, contre les délateurs (Vélamalchinim), a été ajoutée à Yavné du temps de Rabban Gamliel.
    - Source : Berakhot 28b
-88. **Remettez dans l’ordre le début de la Amida.** `pr-amida-2`
+108. **Remettez dans l’ordre le début de la Amida.** `pr-amida-2`
    - Réponse attendue : 1. Les Patriarches (Magen Avraham) ; 2. Les puissances (Mé’hayé hamétim) ; 3. La sainteté (Ha-El hakadoch) ; 4. L’intelligence (’Honen hadaat) ; 5. Le retour (Harotsé bitchouva) ; 6. Le pardon (Hamarbé lisloa’h)
    - Explication affichée : Trois bénédictions de louange, puis les demandes, qui commencent par l’intelligence, le retour vers D.ieu et le pardon.
    - Source : Siddour Edot haMizra’h (Amida) ; Méguila 17b
-89. **Comment la Amida est-elle construite ?** `pr-amida-3`
+109. **Comment la Amida est-elle construite ?** `pr-amida-3`
    - Réponse attendue : Trois louanges, treize demandes, trois remerciements
    - Autres réponses proposées (fausses) : Dix-neuf demandes ; Une louange, dix-sept demandes, une conclusion ; Neuf louanges et dix demandes
    - Explication affichée : Comme un serviteur devant son roi : il le loue d’abord, présente ses demandes, puis prend congé en remerciant.
    - Source : Berakhot 34a
-90. **Comment se tient-on pour la Amida ?** `pr-amida-4`
+110. **Comment se tient-on pour la Amida ?** `pr-amida-4`
    - Réponse attendue : Debout, les pieds joints, comme les anges
    - Autres réponses proposées (fausses) : Assis, les yeux fermés ; Debout, les bras levés ; À genoux
    - Explication affichée : Les anges sont décrits avec « une jambe droite », comme un seul pied. On prie à voix basse, en articulant les mots, sans que les voisins entendent, comme ’Hanna.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 95:1 et 101:2 ; Berakhot 10b et 31a
-91. **Combien de fois s’incline-t-on pendant la Amida ?** `pr-amida-5`
+111. **Combien de fois s’incline-t-on pendant la Amida ?** `pr-amida-5`
    - Réponse attendue : Quatre : au début et à la fin de la première bénédiction, et de Modim
    - Autres réponses proposées (fausses) : Une seule fois, au début ; À chaque bénédiction ; Jamais
    - Explication affichée : On s’incline à « Baroukh » et on se redresse au Nom de D.ieu, au début et à la fin des Patriarches et de Modim. On ne multiplie pas les inclinaisons ailleurs.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 113:1
-92. **Que fait-on à la fin de la Amida ?** `pr-amida-6`
+112. **Que fait-on à la fin de la Amida ?** `pr-amida-6`
    - Réponse attendue : On recule de trois pas, comme on prend congé d’un roi
    - Autres réponses proposées (fausses) : On se retourne aussitôt ; On s’assoit tout de suite ; On frappe trois fois dans les mains
    - Explication affichée : En disant « ’Ossé chalom bimromav », on recule de trois pas en s’inclinant à gauche, à droite et devant.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 123:1 ; Yoma 53b
-93. **Peut-on passer devant quelqu’un qui dit la Amida ?** `pr-amida-7`
+113. **Peut-on passer devant quelqu’un qui dit la Amida ?** `pr-amida-7`
    - Réponse attendue : Non, à moins de quatre coudées devant lui
    - Autres réponses proposées (fausses) : Oui, sans problème ; Seulement le Chabbat ; Seulement derrière l’officiant
    - Explication affichée : On ne passe pas devant lui, à moins de quatre coudées (environ deux mètres), pour ne pas déranger sa concentration.
@@ -522,37 +669,37 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### La prière · niveau 4 : Amen, Kaddich, Kedoucha
 
-94. **Que signifie « Amen » ?** `pr-amen-1`
+114. **Que signifie « Amen » ?** `pr-amen-1`
    - Réponse attendue : « C’est vrai », j’adhère à ce qui vient d’être dit
    - Autres réponses proposées (fausses) : « Merci » ; « Fin » ; « Bonjour »
    - Explication affichée : Répondre amen, c’est faire sienne la bénédiction. Le Talmud en fait un grand mérite.
    - Source : Chevouot 36a ; Choulhan Aroukh, Ora’h ’Haïm 124:6
-95. **Répond-on amen à une bénédiction qu’on n’a pas entendue ?** `pr-amen-2`
+115. **Répond-on amen à une bénédiction qu’on n’a pas entendue ?** `pr-amen-2`
    - Réponse attendue : Non : on ne répond pas un « amen orphelin », sans savoir à quoi
    - Autres réponses proposées (fausses) : Oui, toujours ; Seulement si tout le monde répond ; Seulement le Chabbat
    - Explication affichée : On répond amen à une bénédiction que l’on a entendue et comprise, ni trop tôt ni en avalant le mot.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 124:8 ; Berakhot 47a
-96. **Quelle est la réponse la plus importante du Kaddich ?** `pr-amen-3`
+116. **Quelle est la réponse la plus importante du Kaddich ?** `pr-amen-3`
    - Réponse attendue : « Yehé chemé rabba mévarakh… »
    - Autres réponses proposées (fausses) : « Baroukh hou » ; « Kadoch kadoch kadoch » ; « Barekhou »
    - Explication affichée : « Que Son grand Nom soit béni à jamais » : le Talmud dit que celui qui répond de toutes ses forces voit ses fautes effacées. On la répond avec attention.
    - Source : Chabbat 119b ; Choulhan Aroukh, Ora’h ’Haïm 56:1
-97. **En quelle langue est le Kaddich ?** `pr-amen-4`
+117. **En quelle langue est le Kaddich ?** `pr-amen-4`
    - Réponse attendue : En araméen
    - Autres réponses proposées (fausses) : En hébreu biblique ; En grec ; En ladino
    - Explication affichée : L’araméen était la langue parlée en Babylone et en Terre d’Israël à l’époque du Talmud : chacun pouvait comprendre.
    - Source : Tossafot, Berakhot 3a
-98. **D’où vient la Kedoucha, « Kadoch, kadoch, kadoch » ?** `pr-amen-5`
+118. **D’où vient la Kedoucha, « Kadoch, kadoch, kadoch » ?** `pr-amen-5`
    - Réponse attendue : De la vision d’Isaïe, où les anges louent D.ieu
    - Autres réponses proposées (fausses) : Des dix commandements ; Du cantique de la mer ; Du livre de Ruth
    - Explication affichée : « Saint, saint, saint est l’Éternel des armées, toute la terre est pleine de Sa gloire. » On la dit pieds joints, en se haussant sur la pointe des pieds.
    - Source : Yecha’ya 6:3 ; Choulhan Aroukh, Ora’h ’Haïm 125:1-2
-99. **Que répond-on à « Barekhou et Hachem hamévorakh » ?** `pr-amen-6`
+119. **Que répond-on à « Barekhou et Hachem hamévorakh » ?** `pr-amen-6`
    - Réponse attendue : « Baroukh Hachem hamévorakh lé’olam va’èd »
    - Autres réponses proposées (fausses) : « Amen » ; « Yehé chemé rabba » ; « Kadoch »
    - Explication affichée : L’officiant invite l’assemblée à bénir ; elle répond, et lui-même répète la réponse.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 57:1 ; Berakhot 50a
-100. **Pendant combien de temps un fils dit-il le Kaddich pour un parent décédé ?** `pr-amen-7`
+120. **Pendant combien de temps un fils dit-il le Kaddich pour un parent décédé ?** `pr-amen-7`
    - Réponse attendue : Onze mois
    - Autres réponses proposées (fausses) : Douze mois ; Trente jours ; Sept jours
    - Explication affichée : On s’arrête un mois avant l’année, pour ne pas laisser penser que le parent aurait besoin de toute l’année de purification. Ensuite, on le dit chaque année au jour du décès (hazkara).
@@ -560,22 +707,22 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### La prière · niveau 5 : La prière des femmes
 
-101. **Les femmes ont-elles l’obligation de prier ?** `pr-femmes-1`
+121. **Les femmes ont-elles l’obligation de prier ?** `pr-femmes-1`
    - Réponse attendue : Oui : la prière est une demande de miséricorde, qui concerne chacun
    - Autres réponses proposées (fausses) : Non, jamais ; Seulement le Chabbat ; Seulement avant leur mariage
    - Explication affichée : Le Talmud l’explique ainsi : la prière n’est pas liée au temps comme une mitsva ordinaire, elle est une demande de miséricorde.
    - Source : Berakhot 20b ; Choulhan Aroukh, Ora’h ’Haïm 106:1
-102. **Les femmes lisent-elles le Chéma ?** `pr-femmes-3`
+122. **Les femmes lisent-elles le Chéma ?** `pr-femmes-3`
    - Réponse attendue : Elles en sont dispensées, mais il est bien qu’elles disent au moins le premier verset
    - Autres réponses proposées (fausses) : Oui, comme une obligation de la Torah ; Non, c’est interdit ; Seulement le soir
    - Explication affichée : C’est une mitsva liée au temps ; mais on leur enseigne à dire le premier verset, pour accepter le joug du Ciel.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 70:1 ; Berakhot 20a-b
-103. **Quelle femme de la Bible a appris aux Sages comment dire la Amida ?** `pr-femmes-4`
+123. **Quelle femme de la Bible a appris aux Sages comment dire la Amida ?** `pr-femmes-4`
    - Réponse attendue : ’Hanna, la mère de Chemouel
    - Autres réponses proposées (fausses) : Sarah ; Myriam ; Esther
    - Explication affichée : « Seules ses lèvres remuaient, et sa voix ne s’entendait pas » : d’où l’on apprend à prier en articulant, à voix basse, avec le cœur.
    - Source : Chemouel I 1:13 ; Berakhot 31a
-104. **Selon le siddour séfarade, comment une femme dit-elle la bénédiction « ché’assani kirtsono » ?** `pr-femmes-5`
+124. **Selon le siddour séfarade, comment une femme dit-elle la bénédiction « ché’assani kirtsono » ?** `pr-femmes-5`
    - Réponse attendue : Sans le Nom de D.ieu ni la mention de la royauté
    - Autres réponses proposées (fausses) : Avec le Nom de D.ieu, comme les autres bénédictions ; Elle ne la dit pas ; Seulement le Chabbat
    - Explication affichée : Le siddour séfarade indique que la femme dit « Baroukh ché’assani kirtsono » sans « Ata Hachem Elohénou Mélekh ha’olam ».
@@ -583,59 +730,59 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### Les Patriarches et la prière · niveau 1 : Les Patriarches en prière
 
-105. **D’où le Talmud apprend-il qu’Avraham a institué la prière du matin ?** `pa-patriarches-1`
+125. **D’où le Talmud apprend-il qu’Avraham a institué la prière du matin ?** `pa-patriarches-1`
    - Réponse attendue : « Avraham se leva de bon matin vers le lieu où il s’était tenu devant l’Éternel »
    - Autres réponses proposées (fausses) : « Avraham planta un tamaris » ; « Avraham reçut les anges » ; « Avraham partit de Haran »
    - Explication affichée : Après la destruction de Sodome, Avraham revient le matin à l’endroit où il avait prié : « se tenir » désigne la prière.
    - Source : Béréchit 19:27 ; Berakhot 26b
-106. **Que fait Its’hak lorsqu’il voit arriver Rivka ?** `pa-patriarches-2`
+126. **Que fait Its’hak lorsqu’il voit arriver Rivka ?** `pa-patriarches-2`
    - Réponse attendue : Il est sorti « méditer » dans les champs vers le soir : la prière de Min’ha
    - Autres réponses proposées (fausses) : Il fait un festin ; Il creuse un puits ; Il dort sous un arbre
    - Explication affichée : « Its’hak sortit pour s’entretenir (lassoua’h) dans les champs, à l’approche du soir » : le Talmud y voit la prière.
    - Source : Béréchit 24:63 ; Berakhot 26b
-107. **Quel verset rattache la prière du soir à Ya’akov ?** `pa-patriarches-3`
+127. **Quel verset rattache la prière du soir à Ya’akov ?** `pa-patriarches-3`
    - Réponse attendue : « Il rencontra (vayifga) l’endroit et y passa la nuit »
    - Autres réponses proposées (fausses) : « Ya’akov fit un plat de lentilles » ; « Ya’akov embrassa Ra’hel » ; « Ya’akov lutta avec l’ange »
    - Explication affichée : « Rencontrer » (pegia) désigne la prière. C’est cette nuit-là que Ya’akov voit l’échelle qui monte jusqu’au ciel.
    - Source : Béréchit 28:11-12 ; Berakhot 26b
-108. **Pour qui Avraham prie-t-il avec insistance ?** `pa-patriarches-4`
+128. **Pour qui Avraham prie-t-il avec insistance ?** `pa-patriarches-4`
    - Réponse attendue : Pour les habitants de Sodome
    - Autres réponses proposées (fausses) : Pour Pharaon seulement ; Pour Yichma’ël seulement ; Pour les Égyptiens
    - Explication affichée : « Le Juge de toute la terre ne ferait-il pas justice ? » Avraham plaide pour la ville s’il s’y trouve cinquante, puis jusqu’à dix justes.
    - Source : Béréchit 18:23-32
-109. **Remettez ces grandes prières dans l’ordre de la Bible.** `pa-patriarches-5`
+129. **Remettez ces grandes prières dans l’ordre de la Bible.** `pa-patriarches-5`
    - Réponse attendue : 1. Avraham pour Sodome ; 2. Its’hak dans les champs ; 3. Ya’akov à Béthel ; 4. Moché pour Myriam ; 5. ’Hanna à Chilo ; 6. Daniel à Babylone
    - Explication affichée : Des Patriarches à l’exil : la prière accompagne toute l’histoire d’Israël.
    - Source : Béréchit 18, 24, 28 ; Bamidbar 12 ; Chemouel I 1 ; Daniel 6
 
 ### Les Patriarches et la prière · niveau 2 : Les grandes prières de la Bible
 
-110. **Quelle est la prière de Moché pour la guérison de Myriam ?** `pa-modeles-1`
+130. **Quelle est la prière de Moché pour la guérison de Myriam ?** `pa-modeles-1`
    - Réponse attendue : « El na, refa na la » : D.ieu, de grâce, guéris-la
    - Autres réponses proposées (fausses) : « Chéma Israël » ; « Kadoch, kadoch, kadoch » ; « Modé ani »
    - Explication affichée : Cinq mots seulement : une prière peut être très courte, quand elle vient du cœur.
    - Source : Bamidbar 12:13 ; Berakhot 34a
-111. **Selon le Midrach, combien de prières Moché a-t-il dites pour entrer en Terre d’Israël ?** `pa-modeles-2`
+131. **Selon le Midrach, combien de prières Moché a-t-il dites pour entrer en Terre d’Israël ?** `pa-modeles-2`
    - Réponse attendue : 515, la valeur du mot « Vaét’hanan »
    - Autres réponses proposées (fausses) : 40 ; 613 ; 7
    - Explication affichée : « Vaét’hanan », « j’implorai », vaut 515 : autant de prières, selon le Midrach. D.ieu lui permet seulement de voir le pays.
    - Source : Devarim 3:23-27 ; Devarim Rabba 11:10
-112. **Comment Daniel prie-t-il à Babylone, malgré l’interdiction du roi ?** `pa-modeles-3`
+132. **Comment Daniel prie-t-il à Babylone, malgré l’interdiction du roi ?** `pa-modeles-3`
    - Réponse attendue : Trois fois par jour, à genoux, les fenêtres ouvertes vers Jérusalem
    - Autres réponses proposées (fausses) : Une fois par semaine, en cachette ; Seulement dans la fosse aux lions ; Il cesse de prier
    - Explication affichée : Daniel continue comme avant, ce qui le fait jeter dans la fosse aux lions, d’où il sort sain et sauf.
    - Source : Daniel 6:11
-113. **Pourquoi ’Hanna prie-t-elle au sanctuaire de Chilo ?** `pa-modeles-4`
+133. **Pourquoi ’Hanna prie-t-elle au sanctuaire de Chilo ?** `pa-modeles-4`
    - Réponse attendue : Elle demande un fils
    - Autres réponses proposées (fausses) : Elle demande la pluie ; Elle demande la victoire ; Elle remercie pour une récolte
    - Explication affichée : Exaucée, elle donne naissance à Chemouel et le consacre au service de D.ieu. Son cantique se lit à Roch Hachana.
    - Source : Chemouel I 1 et 2
-114. **Comment les Sages appellent-ils la prière ?** `pa-modeles-5`
+134. **Comment les Sages appellent-ils la prière ?** `pa-modeles-5`
    - Réponse attendue : « Le service du cœur »
    - Autres réponses proposées (fausses) : « Le service des mains » ; « Le pain du ciel » ; « La lumière des yeux »
    - Explication affichée : « Le servir de tout votre cœur » : quel service se fait dans le cœur ? C’est la prière.
    - Source : Devarim 11:13 ; Ta’anit 2a
-115. **Que fait le roi ’Hizkiyahou, malade, pour prier ?** `pa-modeles-6`
+135. **Que fait le roi ’Hizkiyahou, malade, pour prier ?** `pa-modeles-6`
    - Réponse attendue : Il tourne son visage vers le mur
    - Autres réponses proposées (fausses) : Il monte sur le toit ; Il jeûne quarante jours ; Il part au désert
    - Explication affichée : « ’Hizkiyahou tourna son visage vers le mur et pria » : D.ieu lui ajoute quinze années de vie.
@@ -643,32 +790,32 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### À table · niveau 1 : Les six bénédictions
 
-116. **Pourquoi dit-on une bénédiction avant de manger ?** `ta-six-1`
+136. **Pourquoi dit-on une bénédiction avant de manger ?** `ta-six-1`
    - Réponse attendue : Il est interdit de profiter de ce monde sans bénir D.ieu
    - Autres réponses proposées (fausses) : Pour que la nourriture soit cachère ; Pour avoir plus d’appétit ; Seulement par politesse envers l’hôte
    - Explication affichée : « À l’Éternel la terre et tout ce qu’elle contient » : en bénissant, on reconnaît que tout vient de D.ieu, et l’on reçoit la permission d’en profiter.
    - Source : Berakhot 35a ; Téhilim 24:1
-117. **Qu’est-ce qui distingue un fruit « de l’arbre » (Haets) d’un fruit « de la terre » (Haadama) ?** `ta-six-2`
+137. **Qu’est-ce qui distingue un fruit « de l’arbre » (Haets) d’un fruit « de la terre » (Haadama) ?** `ta-six-2`
    - Réponse attendue : L’arbre garde son tronc d’une année à l’autre et redonne des fruits
    - Autres réponses proposées (fausses) : La taille de la plante ; La couleur du fruit ; Le prix du fruit
    - Explication affichée : Une plante dont les branches restent et refleurissent chaque année est un arbre ; une plante qui repart de la racine est « de la terre ». C’est pourquoi la fraise est Haadama.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 203:2
-118. **Quelle bénédiction dit-on sur un verre d’eau, quand on a soif ?** `ta-six-3`
+138. **Quelle bénédiction dit-on sur un verre d’eau, quand on a soif ?** `ta-six-3`
    - Réponse attendue : Chéhakol
    - Autres réponses proposées (fausses) : Haadama ; Aucune ; Haguefen
    - Explication affichée : Chéhakol, comme sur toute boisson autre que le vin. Celui qui boit de l’eau sans soif, pour avaler un médicament par exemple, ne dit pas de bénédiction.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 204:7
-119. **Un plat mélange un aliment principal et un accompagnement. Sur quoi dit-on la bénédiction ?** `ta-six-4`
+139. **Un plat mélange un aliment principal et un accompagnement. Sur quoi dit-on la bénédiction ?** `ta-six-4`
    - Réponse attendue : Sur l’aliment principal : l’accompagnement est couvert par lui
    - Autres réponses proposées (fausses) : Sur chaque ingrédient séparément ; Sur l’ingrédient le plus cher ; Sur l’ingrédient le plus petit
    - Explication affichée : C’est la règle de l’essentiel et de l’accessoire (ikar et tafel) : la bénédiction de l’essentiel couvre ce qui l’accompagne.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 212:1
-120. **Quelqu’un a dit Chéhakol sur une pomme, par erreur. Est-il quitte ?** `ta-six-5`
+140. **Quelqu’un a dit Chéhakol sur une pomme, par erreur. Est-il quitte ?** `ta-six-5`
    - Réponse attendue : Oui, a posteriori : Chéhakol couvre tout
    - Autres réponses proposées (fausses) : Non, il doit redire Haets ; Seulement si la pomme était cuite ; Non, il ne peut plus manger de pomme ce jour-là
    - Explication affichée : Chéhakol, « tout existe par Sa parole », vaut a posteriori pour tout aliment. De même, Haadama dit sur un fruit de l’arbre est valable, mais pas l’inverse.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 206:1
-121. **Peut-on parler entre la bénédiction et la première bouchée ?** `ta-six-6`
+141. **Peut-on parler entre la bénédiction et la première bouchée ?** `ta-six-6`
    - Réponse attendue : Non : on mange aussitôt
    - Autres réponses proposées (fausses) : Oui, sans problème ; Seulement pour souhaiter bon appétit ; Seulement en hébreu
    - Explication affichée : La bénédiction se rapporte à ce que l’on va manger : on ne s’interrompt pas avant d’avoir goûté. On tient l’aliment en main en disant la bénédiction.
@@ -676,22 +823,22 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### À table · niveau 2 : Qui passe en premier ?
 
-122. **Quelles sont les sept espèces dont la Terre d’Israël est louée ?** `ta-ordre-2`
+142. **Quelles sont les sept espèces dont la Terre d’Israël est louée ?** `ta-ordre-2`
    - Réponse attendue : Blé, orge, raisin, figue, grenade, olive, datte
    - Autres réponses proposées (fausses) : Blé, riz, maïs, pomme, poire, orange, citron ; Orge, avoine, seigle, épeautre, blé, millet, sorgho ; Raisin, olive, amande, noix, pistache, pomme, datte
    - Explication affichée : « Un pays de blé et d’orge, de vigne, de figuier et de grenadier, un pays d’olivier à huile et de miel » (le miel des dattes).
    - Source : Devarim 8:8
-123. **Deux fruits de même bénédiction, une datte et une pomme : sur lequel dit-on Haets ?** `ta-ordre-3`
+143. **Deux fruits de même bénédiction, une datte et une pomme : sur lequel dit-on Haets ?** `ta-ordre-3`
    - Réponse attendue : Sur la datte, l’une des sept espèces
    - Autres réponses proposées (fausses) : Sur la pomme, plus courante ; Sur le plus gros ; On dit deux fois Haets
    - Explication affichée : À bénédiction égale, un fruit des sept espèces passe d’abord ; une seule bénédiction couvre ensuite les deux.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 211:1
-124. **Entre une datte et une figue, laquelle a la priorité ?** `ta-ordre-4`
+144. **Entre une datte et une figue, laquelle a la priorité ?** `ta-ordre-4`
    - Réponse attendue : La datte : elle est plus proche du mot « pays » dans le verset
    - Autres réponses proposées (fausses) : La figue : elle est citée en premier ; Celle qu’on préfère ; Aucune différence
    - Explication affichée : Le verset dit deux fois « pays » : ce qui en est le plus proche passe d’abord. Olive et datte suivent le second « pays », la figue vient loin après le premier.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 211:4 ; Berakhot 41b
-125. **Pendant un repas avec du pain, dit-on une bénédiction sur la viande ou les légumes ?** `ta-ordre-5`
+145. **Pendant un repas avec du pain, dit-on une bénédiction sur la viande ou les légumes ?** `ta-ordre-5`
    - Réponse attendue : Non : Hamotsi couvre tout ce qui fait partie du repas
    - Autres réponses proposées (fausses) : Oui, une sur chaque plat ; Seulement sur la viande ; Seulement sur les légumes
    - Explication affichée : Le pain est l’essentiel du repas. Le vin et les fruits du dessert, qui ne font pas partie du repas, demandent en revanche leur propre bénédiction.
@@ -699,27 +846,27 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### À table · niveau 3 : Les bénédictions finales
 
-126. **D’où vient l’obligation de bénir après avoir mangé du pain ?** `ta-finales-1`
+146. **D’où vient l’obligation de bénir après avoir mangé du pain ?** `ta-finales-1`
    - Réponse attendue : De la Torah : « tu mangeras, tu te rassasieras, et tu béniras »
    - Autres réponses proposées (fausses) : D’une décision des Sages seulement ; D’une coutume de Babylone ; Du livre des Psaumes
    - Explication affichée : Le Birkat haMazon est une mitsva de la Torah quand on est rassasié ; les Sages l’ont étendue dès un kazayit de pain.
    - Source : Devarim 8:10 ; Berakhot 20b
-127. **Quelle bénédiction finale dit-on après un gâteau (Mezonot) ?** `ta-finales-2`
+147. **Quelle bénédiction finale dit-on après un gâteau (Mezonot) ?** `ta-finales-2`
    - Réponse attendue : Al hami’hya
    - Autres réponses proposées (fausses) : Boré néfachot ; Le Birkat haMazon ; Aucune
    - Explication affichée : Al hami’hya est une bénédiction « résumé » des trois premières du Birkat haMazon ; on la dit aussi, avec ses variantes, après le vin (al haguéfen) et les fruits des sept espèces (al ha’èts).
    - Source : Choulhan Aroukh, Ora’h ’Haïm 208
-128. **Quelle bénédiction finale dit-on après une pomme ou un morceau de fromage ?** `ta-finales-3`
+148. **Quelle bénédiction finale dit-on après une pomme ou un morceau de fromage ?** `ta-finales-3`
    - Réponse attendue : Boré néfachot
    - Autres réponses proposées (fausses) : Al ha’èts ; Al hami’hya ; Le Birkat haMazon
    - Explication affichée : Après les aliments qui ne sont ni du pain, ni des sept espèces, ni des céréales, on dit Boré néfachot.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 207:1
-129. **Quelle quantité faut-il manger pour dire une bénédiction finale ?** `ta-finales-4`
+149. **Quelle quantité faut-il manger pour dire une bénédiction finale ?** `ta-finales-4`
    - Réponse attendue : Un kazayit (le volume d’une olive), mangé en peu de temps
    - Autres réponses proposées (fausses) : N’importe quelle quantité ; Un repas complet ; Au moins un kilo
    - Explication affichée : Pour un aliment, un kazayit mangé dans le temps de manger un petit morceau de pain ; pour une boisson, un révi’it. Les équivalences en grammes varient selon les avis : on demande à son Rav.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 210:1
-130. **Où dit-on le Birkat haMazon ?** `ta-finales-5`
+150. **Où dit-on le Birkat haMazon ?** `ta-finales-5`
    - Réponse attendue : À l’endroit où l’on a mangé
    - Autres réponses proposées (fausses) : N’importe où, plus tard dans la journée ; Seulement à la synagogue ; Dehors
    - Explication affichée : On bénit là où l’on a mangé, assis. Celui qui est parti sans bénir revient à sa place, s’il le peut.
@@ -727,36 +874,36 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### À table · niveau 4 : Le pain et le Birkat haMazon
 
-131. **Avant de manger le pain après Hamotsi, on a l’usage de…** `ta-pain-1`
+151. **Avant de manger le pain après Hamotsi, on a l’usage de…** `ta-pain-1`
    - Réponse attendue : Le tremper dans le sel
    - Autres réponses proposées (fausses) : Le tremper dans le vin ; Le couper en sept ; Le saupoudrer de sucre
    - Explication affichée : La table est comparée à l’autel du Temple, où toute offrande était salée.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 167:5 ; Vayikra 2:13
-132. **Combien de bénédictions compte le Birkat haMazon ?** `ta-pain-2`
+152. **Combien de bénédictions compte le Birkat haMazon ?** `ta-pain-2`
    - Réponse attendue : Quatre
    - Autres réponses proposées (fausses) : Trois ; Sept ; Dix-huit
    - Explication affichée : Trois viennent de la Torah (la nourriture, la terre, Jérusalem) ; la quatrième, « Hatov véhamétiv », a été ajoutée après la tragédie de Bétar.
    - Source : Berakhot 48b
-133. **Remettez dans l’ordre la fin du repas, selon le siddour séfarade.** `ta-pain-3`
+153. **Remettez dans l’ordre la fin du repas, selon le siddour séfarade.** `ta-pain-3`
    - Réponse attendue : 1. Mayim a’haronim ; 2. Le zimoun (à trois ou plus) ; 3. Hazan èt hakol ; 4. Al haarets véal hamazon ; 5. Boné Yerouchalayim ; 6. Hatov véhamétiv
    - Explication affichée : On se lave le bout des doigts, on s’invite à bénir si l’on est trois, puis les quatre bénédictions : la nourriture, la terre, Jérusalem, la bonté de D.ieu.
    - Source : Siddour Edot haMizra’h (Birkat haMazon) ; Berakhot 48b · réponse selon l’usage séfarade
-134. **Selon l’usage séfarade, les mayim a’haronim (eau de la fin du repas) sont-ils obligatoires ?** `ta-pain-4`
+154. **Selon l’usage séfarade, les mayim a’haronim (eau de la fin du repas) sont-ils obligatoires ?** `ta-pain-4`
    - Réponse attendue : Oui, on y tient strictement, selon le Choulhan Aroukh et la Kabbale
    - Autres réponses proposées (fausses) : Non, c’est seulement une coutume ashkénaze ; Seulement le Chabbat ; Seulement pour les Cohanim
    - Explication affichée : Maran les présente comme une obligation ; les séfarades y sont très attentifs. Beaucoup d’ashkénazes s’en montrent moins stricts aujourd’hui.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 181:1 ; ’Houlin 105a · réponse selon l’usage séfarade
-135. **À partir de combien d’hommes fait-on le zimoun, l’invitation à bénir ?** `ta-pain-5`
+155. **À partir de combien d’hommes fait-on le zimoun, l’invitation à bénir ?** `ta-pain-5`
    - Réponse attendue : Trois ; à dix, on ajoute « Elohénou »
    - Autres réponses proposées (fausses) : Deux ; Dix seulement ; Sept
    - Explication affichée : Trois hommes qui ont mangé ensemble s’invitent à bénir ; à dix, on mentionne le Nom de D.ieu : « Bénissons notre D.ieu dont nous avons mangé ».
    - Source : Choulhan Aroukh, Ora’h ’Haïm 192:1 ; Berakhot 45a
-136. **Des gâteaux (Mezonot) mangés en grande quantité, comme un vrai repas : quelle bénédiction ?** `ta-pain-6`
+156. **Des gâteaux (Mezonot) mangés en grande quantité, comme un vrai repas : quelle bénédiction ?** `ta-pain-6`
    - Réponse attendue : Hamotsi et le Birkat haMazon, comme pour du pain
    - Autres réponses proposées (fausses) : Mezonot et Al hami’hya, quelle que soit la quantité ; Chéhakol ; Aucune
    - Explication affichée : Celui qui en fait la base d’un repas (kéviat séouda) les traite comme du pain : ablution, Hamotsi et Birkat haMazon. La quantité exacte se demande à un Rav.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 168:6
-137. **Comment répond-on après sa propre bénédiction « Boné Yerouchalayim » ?** `ta-pain-7`
+157. **Comment répond-on après sa propre bénédiction « Boné Yerouchalayim » ?** `ta-pain-7`
    - Réponse attendue : On dit « amen » à voix basse
    - Autres réponses proposées (fausses) : On ne dit rien ; On dit « Baroukh hou » ; On chante Hatikva
    - Explication affichée : C’est la seule bénédiction après laquelle on répond amen à sa propre bénédiction : elle clôt la partie qui vient de la Torah. Le siddour séfarade le note.
@@ -764,37 +911,37 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### L’étude et le soir · niveau 1 : L’obligation d’étudier
 
-138. **D’où vient l’obligation d’étudier la Torah ?** `et-etude-1`
+158. **D’où vient l’obligation d’étudier la Torah ?** `et-etude-1`
    - Réponse attendue : Du Chéma : « tu les enseigneras à tes enfants et tu en parleras »
    - Autres réponses proposées (fausses) : D’une coutume récente ; Seulement des livres des Prophètes ; D’une loi réservée aux rabbins
    - Explication affichée : Chacun doit étudier lui-même et enseigner à ses enfants. La Michna conclut : « l’étude de la Torah équivaut à toutes les autres mitsvot », car elle mène à les accomplir.
    - Source : Devarim 6:7 ; Michna Péa 1:1 ; Choulhan Aroukh, Yoré Dé’a 246:1
-139. **Celui qui travaille toute la journée est-il dispensé d’étudier ?** `et-etude-2`
+159. **Celui qui travaille toute la journée est-il dispensé d’étudier ?** `et-etude-2`
    - Réponse attendue : Non : il fixe des moments d’étude, le jour et la nuit
    - Autres réponses proposées (fausses) : Oui, complètement ; Oui, sauf le Chabbat ; Seulement s’il est riche
    - Explication affichée : Chacun, riche ou pauvre, jeune ou âgé, fixe des temps d’étude. Le Talmud dit qu’au jugement on demande : « As-tu fixé des moments pour la Torah ? »
    - Source : Choulhan Aroukh, Yoré Dé’a 246:1 ; Chabbat 31a
-140. **Qui a l’obligation d’enseigner la Torah à un enfant ?** `et-etude-3`
+160. **Qui a l’obligation d’enseigner la Torah à un enfant ?** `et-etude-3`
    - Réponse attendue : Son père, en premier lieu
    - Autres réponses proposées (fausses) : Seulement l’école ; Seulement le rabbin de la ville ; Personne avant la bar-mitsva
    - Explication affichée : Le père doit enseigner à son fils, ou lui payer un maître. Tout Israël porte aussi la responsabilité d’ouvrir des écoles.
    - Source : Choulhan Aroukh, Yoré Dé’a 245:1 ; Kiddouchin 29a
-141. **Les femmes étudient-elles la Torah ?** `et-etude-4`
+161. **Les femmes étudient-elles la Torah ?** `et-etude-4`
    - Réponse attendue : Elles étudient les lois qu’elles ont à pratiquer, et ce qui renforce leur foi
    - Autres réponses proposées (fausses) : Non, jamais ; Seulement le Chabbat ; Exactement comme les hommes, avec la même obligation
    - Explication affichée : Elles ne sont pas soumises à l’obligation générale d’étude, mais doivent connaître les lois qui les concernent ; et elles ont un grand mérite à aider à l’étude de leur mari et de leurs enfants.
    - Source : Choulhan Aroukh, Yoré Dé’a 246:6 et le Rama ; Berakhot 17a
-142. **Que fait-on chaque semaine avec la paracha (« chnayim mikra véé’had targoum ») ?** `et-etude-5`
+162. **Que fait-on chaque semaine avec la paracha (« chnayim mikra véé’had targoum ») ?** `et-etude-5`
    - Réponse attendue : On la lit deux fois en hébreu et une fois avec sa traduction (le Targoum ou Rachi)
    - Autres réponses proposées (fausses) : On l’écoute une fois à la synagogue, c’est tout ; On l’apprend par cœur ; On la recopie
    - Explication affichée : Chacun lit la paracha de la semaine, deux fois le texte et une fois le Targoum Onkelos ; Rachi peut remplacer le Targoum. On termine de préférence avant le repas du Chabbat midi.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 285:1-2 ; Berakhot 8a
-143. **Que conseille Pirké Avot pour bien étudier ?** `et-etude-6`
+163. **Que conseille Pirké Avot pour bien étudier ?** `et-etude-6`
    - Réponse attendue : « Acquiers-toi un compagnon » d’étude (’havrouta)
    - Autres réponses proposées (fausses) : « Étudie seul, en silence » ; « N’étudie que le Chabbat » ; « Étudie seulement ce qui est facile »
    - Explication affichée : « Fais-toi un maître, acquiers-toi un compagnon. » En étudiant à deux, on se pose des questions et l’on comprend mieux.
    - Source : Pirké Avot 1:6 ; Ta’anit 7a
-144. **Celui qui n’a lu que le Chéma le matin et le soir a-t-il étudié la Torah ?** `et-etude-7`
+164. **Celui qui n’a lu que le Chéma le matin et le soir a-t-il étudié la Torah ?** `et-etude-7`
    - Réponse attendue : Il a rempli le minimum, mais chacun doit faire plus selon ses forces
    - Autres réponses proposées (fausses) : Non, cela ne compte pas ; Oui, il n’a plus rien à faire ; Seulement s’il l’a dit en araméen
    - Explication affichée : Le Talmud dit que même le Chéma du matin et du soir accomplit « que ce livre ne quitte pas ta bouche » ; mais il ajoute qu’il ne faut pas l’enseigner aux ignorants, pour qu’ils ne s’en contentent pas.
@@ -802,27 +949,27 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### L’étude et le soir · niveau 2 : Respecter les livres saints
 
-145. **Comment pose-t-on un livre saint ?** `et-livres-1`
+165. **Comment pose-t-on un livre saint ?** `et-livres-1`
    - Réponse attendue : À l’endroit, jamais à l’envers ni par terre
    - Autres réponses proposées (fausses) : N’importe comment, tant qu’il est fermé ; Toujours ouvert ; Sous un oreiller
    - Explication affichée : Un livre de Torah se traite avec honneur : on ne le retourne pas, on ne le pose pas par terre ni sur un banc où l’on s’assoit.
    - Source : Choulhan Aroukh, Yoré Dé’a 282 ; Kitsour Choulhan Aroukh 28
-146. **Quand on empile des livres, lequel met-on au-dessus ?** `et-livres-2`
+166. **Quand on empile des livres, lequel met-on au-dessus ?** `et-livres-2`
    - Réponse attendue : Le ’Houmach (Torah) au-dessus des Prophètes et des Écrits, puis du Talmud
    - Autres réponses proposées (fausses) : Le plus gros en dessous, sans autre règle ; Le Talmud au-dessus de tout ; Le livre le plus récent
    - Explication affichée : Ce qui est plus saint est placé plus haut : la Torah écrite au-dessus du reste du Tanakh, celui-ci au-dessus des livres de la Torah orale.
    - Source : Choulhan Aroukh, Yoré Dé’a 282:19 ; Méguila 27a
-147. **Que fait-on d’un livre saint trop abîmé pour servir ?** `et-livres-4`
+167. **Que fait-on d’un livre saint trop abîmé pour servir ?** `et-livres-4`
    - Réponse attendue : On le dépose dans une guéniza, pour qu’il soit enterré avec respect
    - Autres réponses proposées (fausses) : On le jette à la poubelle ; On le brûle ; On le recycle avec le papier
    - Explication affichée : Les textes qui contiennent des paroles de Torah ou le Nom divin ne se détruisent pas : on les dépose dans une guéniza, puis ils sont enterrés.
    - Source : Choulhan Aroukh, Yoré Dé’a 282 ; Méguila 26b
-148. **Que fait-on quand on porte un séfer Torah devant nous ?** `et-livres-5`
+168. **Que fait-on quand on porte un séfer Torah devant nous ?** `et-livres-5`
    - Réponse attendue : On se lève
    - Autres réponses proposées (fausses) : On reste assis ; On sort de la synagogue ; On applaudit
    - Explication affichée : On se lève devant un séfer Torah, comme devant un sage, jusqu’à ce qu’il soit posé ou qu’il ait disparu à nos yeux.
    - Source : Choulhan Aroukh, Yoré Dé’a 282:2 ; Kiddouchin 33b
-149. **Peut-on réfléchir à des paroles de Torah dans les toilettes ?** `et-livres-6`
+169. **Peut-on réfléchir à des paroles de Torah dans les toilettes ?** `et-livres-6`
    - Réponse attendue : Non : on n’y pense pas à la Torah
    - Autres réponses proposées (fausses) : Oui, c’est même recommandé ; Seulement en lisant un livre ; Seulement le Chabbat
    - Explication affichée : Dans les toilettes et la salle de bains, on évite toute parole et toute pensée de Torah, et l’on n’y entre pas avec un livre saint découvert.
@@ -830,69 +977,576 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### L’étude et le soir · niveau 3 : Arvit et le Chéma du coucher
 
-150. **Jusqu’à quand dit-on, idéalement, le Chéma d’Arvit ?** `et-coucher-1`
+170. **Jusqu’à quand dit-on, idéalement, le Chéma d’Arvit ?** `et-coucher-1`
    - Réponse attendue : Avant le milieu de la nuit (’hatsot)
    - Autres réponses proposées (fausses) : Avant le coucher du soleil ; Avant l’aube, sans préférence ; Avant 20 heures
    - Explication affichée : Le Chéma du soir se dit après la sortie des étoiles. La Torah permet toute la nuit, mais les Sages ont fixé la limite à ’hatsot, pour qu’on ne remette pas à plus tard. A posteriori, on peut le dire jusqu’à l’aube.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 235:3 ; Berakhot 2a et 4b
-151. **Pourquoi lit-on encore le Chéma au moment de se coucher ?** `et-coucher-2`
+171. **Pourquoi lit-on encore le Chéma au moment de se coucher ?** `et-coucher-2`
    - Réponse attendue : Pour se placer sous la protection de D.ieu pendant la nuit
    - Autres réponses proposées (fausses) : Parce que le Chéma d’Arvit ne compte pas ; Pour s’endormir plus vite ; Seulement pour les enfants
    - Explication affichée : Même celui qui a déjà dit le Chéma d’Arvit le redit au lit : le Talmud le décrit comme une protection, « comme une épée à double tranchant ».
    - Source : Choulhan Aroukh, Ora’h ’Haïm 239:1 ; Berakhot 5a
-152. **Que dit-on avant le Chéma du coucher, dans le siddour séfarade ?** `et-coucher-3`
+172. **Que dit-on avant le Chéma du coucher, dans le siddour séfarade ?** `et-coucher-3`
    - Réponse attendue : « Ribono chel ’olam, haréni mo’hel » : on pardonne à tous ceux qui nous ont fait du tort
    - Autres réponses proposées (fausses) : Le Hallel ; Les dix commandements ; Le Kaddich
    - Explication affichée : Avant de dormir, on pardonne de tout cœur, en paroles comme en actes. Le Talmud promet de longs jours à celui qui ne se couche pas avec de la rancune.
    - Source : Siddour Edot haMizra’h (Chéma du coucher) ; Méguila 28a
-153. **Quelle bénédiction dit-on sur le sommeil ?** `et-coucher-4`
+173. **Quelle bénédiction dit-on sur le sommeil ?** `et-coucher-4`
    - Réponse attendue : « Hamapil » : qui fait tomber les liens du sommeil sur mes yeux
    - Autres réponses proposées (fausses) : « Modé ani » ; « Hachkivénou » seulement ; « Chéhé’héyanou »
    - Explication affichée : « … qui fait tomber les liens du sommeil sur mes yeux, et l’assoupissement sur mes paupières ». Après Hamapil, on évite de parler jusqu’à s’endormir ; s’il le faut vraiment, on peut boire, ou dire Acher yatsar.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 239:1 ; Berakhot 60b ; Siddour Edot haMizra’h
-154. **Remettez dans l’ordre le Chéma du coucher, selon le siddour séfarade.** `et-coucher-5`
+174. **Remettez dans l’ordre le Chéma du coucher, selon le siddour séfarade.** `et-coucher-5`
    - Réponse attendue : 1. « Ribono chel ’olam, haréni mo’hel » ; 2. La bénédiction Hamapil ; 3. Le Chéma ; 4. « Yochev béssèter ’elyon » (psaume 91) ; 5. « Béyadkha afkid rou’hi »
    - Explication affichée : Les séfarades disent Hamapil au début, avant le Chéma ; beaucoup d’ashkénazes la disent à la fin, juste avant de s’endormir.
    - Source : Siddour Edot haMizra’h (Chéma du coucher) ; Choulhan Aroukh, Ora’h ’Haïm 239:1 · réponse selon l’usage séfarade
-155. **Selon le siddour séfarade, que fait celui qui se couche après le milieu de la nuit ?** `et-coucher-6`
+175. **Selon le siddour séfarade, que fait celui qui se couche après le milieu de la nuit ?** `et-coucher-6`
    - Réponse attendue : Il dit Hamapil sans le Nom divin
    - Autres réponses proposées (fausses) : Il ne dit plus le Chéma du coucher ; Il dit deux fois Hamapil ; Il attend le matin
    - Explication affichée : Le siddour indique de dire Hamapil « sans le Nom et sans la royauté » après ’hatsot, et de s’efforcer de dire le Chéma du coucher avant.
    - Source : Siddour Edot haMizra’h (Chéma du coucher) ; Rav Pé’alim · réponse selon l’usage séfarade
 
+### Accueillir Chabbat · niveau 1 : Préparer Chabbat
+
+176. **Quels sont les deux mots de la Torah pour le Chabbat, dans les deux versions des dix commandements ?** `cha-prepa-1`
+   - Réponse attendue : « Souviens-toi » (zakhor) et « garde » (chamor)
+   - Autres réponses proposées (fausses) : « Repose-toi » et « mange » ; « Prie » et « étudie » ; « Allume » et « éteins »
+   - Explication affichée : « Souviens-toi du jour du Chabbat » (Chemot) et « Garde le jour du Chabbat » (Devarim) : les mitsvot à faire et les interdits à respecter. Les Sages disent qu’ils ont été prononcés en une seule parole.
+   - Source : Chemot 20:8 ; Devarim 5:12 ; Chevouot 20b
+177. **Celui qui a des gens pour l’aider doit-il lui-même préparer quelque chose pour Chabbat ?** `cha-prepa-2`
+   - Réponse attendue : Oui : c’est un honneur de préparer Chabbat de ses propres mains
+   - Autres réponses proposées (fausses) : Non, il peut tout laisser faire ; Seulement s’il est rabbin ; Seulement les fêtes
+   - Explication affichée : Le Talmud raconte que de grands Sages coupaient eux-mêmes le bois ou salaient le poisson pour Chabbat. Chacun fait au moins une chose de ses mains.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 250:1 ; Kiddouchin 41a ; Chabbat 119a
+178. **Que fait-on, selon l’usage, le vendredi en l’honneur de Chabbat ?** `cha-prepa-3`
+   - Réponse attendue : On se lave, on se coupe les ongles et l’on met des habits de Chabbat
+   - Autres réponses proposées (fausses) : On jeûne jusqu’au soir ; On reste à la synagogue toute la journée ; Rien de particulier
+   - Explication affichée : On se lave à l’eau chaude, on se coupe les ongles et les cheveux si besoin, et l’on garde des vêtements propres et beaux pour Chabbat.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 260:1 et 262:2
+179. **Quand commence Chabbat ?** `cha-prepa-4`
+   - Réponse attendue : Le vendredi au coucher du soleil, et l’on ajoute un peu de temps avant
+   - Autres réponses proposées (fausses) : Le samedi matin ; Le vendredi à minuit ; Le vendredi à midi
+   - Explication affichée : Chabbat commence au coucher du soleil ; on l’accueille un peu plus tôt (tossefet Chabbat). L’heure de l’allumage, pour le lieu choisi, est dans l’écran Zmanim.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 261:2 ; Yoma 81b
+180. **Qui a composé le chant « Lekha dodi », qui accueille Chabbat comme une fiancée ?** `cha-prepa-5`
+   - Réponse attendue : Rabbi Chlomo Alkabets, à Safed
+   - Autres réponses proposées (fausses) : Le roi David ; Rabbi Yehouda haLévi ; Le Baal Chem Tov
+   - Explication affichée : Les kabbalistes de Safed, au XVIe siècle, sortaient dans les champs pour accueillir Chabbat ; « Lekha dodi » est né là. Ses initiales forment le nom de l’auteur.
+   - Source : Chabbat 119a ; siddour (Kabbalat Chabbat)
+181. **Comment bénit-on ses fils le vendredi soir, selon l’usage ?** `cha-prepa-6`
+   - Réponse attendue : « Que D.ieu te rende comme Éfraïm et Ménaché », puis la bénédiction des Cohanim
+   - Autres réponses proposées (fausses) : « Que D.ieu te rende comme Avraham et Its’hak » ; « Sois fort comme un lion » ; On ne bénit pas les enfants
+   - Explication affichée : C’est la bénédiction de Ya’akov à ses petits-fils ; pour les filles : « comme Sarah, Rivka, Ra’hel et Léa ».
+   - Source : Béréchit 48:20 ; Siddour Edot haMizra’h (Birkat habanim)
+
+### Accueillir Chabbat · niveau 2 : Les bougies
+
+182. **À qui revient en premier la mitsva d’allumer les bougies de Chabbat ?** `cha-bougies-1`
+   - Réponse attendue : À la femme de la maison
+   - Autres réponses proposées (fausses) : Au plus jeune enfant ; Au rabbin ; Au voisin
+   - Explication affichée : La femme, qui veille sur la maison, allume pour toute la famille. Un homme qui vit seul allume lui-même.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 263:2-3 ; Chabbat 31b
+183. **Pourquoi allume-t-on des lumières le vendredi soir ?** `cha-bougies-2`
+   - Réponse attendue : Pour la paix de la maison et l’honneur de Chabbat : on ne mange pas dans le noir
+   - Autres réponses proposées (fausses) : Pour se réchauffer ; Pour lire la Torah toute la nuit ; En souvenir de ’Hanouka
+   - Explication affichée : La lumière évite de trébucher et de se disputer dans l’obscurité : le Talmud y voit la paix du foyer (chalom bayit) et l’honneur du repas de Chabbat.
+   - Source : Chabbat 23b et 25b ; Choulhan Aroukh, Ora’h ’Haïm 263:1
+184. **Selon l’usage séfarade, quand dit-on la bénédiction sur les bougies ?** `cha-bougies-3`
+   - Réponse attendue : Avant d’allumer
+   - Autres réponses proposées (fausses) : Après avoir allumé, en se couvrant les yeux ; Le lendemain matin ; Pendant le Kiddouch
+   - Explication affichée : Comme pour toute mitsva, les séfarades bénissent avant d’agir : le siddour séfarade place la bénédiction avant l’allumage. Les ashkénazes allument d’abord, puis bénissent en se couvrant les yeux.
+   - Source : Siddour Edot haMizra’h (allumage des bougies) ; Choulhan Aroukh, Ora’h ’Haïm 263:5 et le Rama · réponse selon l’usage séfarade
+185. **Comment se termine la bénédiction des bougies de Chabbat, dans le siddour séfarade ?** `cha-bougies-4`
+   - Réponse attendue : « … léhadlik ner chel Chabbat »
+   - Autres réponses proposées (fausses) : « … léhadlik ner ’Hanouka » ; « … chéhé’héyanou » ; « … bessamim »
+   - Explication affichée : « Béni sois-Tu… qui nous as ordonné d’allumer la lumière de Chabbat. » Pour ’Hanouka, au contraire, le siddour séfarade dit « ner ’Hanouka », sans « chel ».
+   - Source : Siddour Edot haMizra’h (allumage des bougies) · réponse selon l’usage séfarade
+186. **Combien de bougies allume-t-on au minimum ?** `cha-bougies-5`
+   - Réponse attendue : Deux, pour « souviens-toi » et « garde »
+   - Autres réponses proposées (fausses) : Une seule ; Sept ; Autant que de personnes à table, obligatoirement
+   - Explication affichée : L’usage est d’en allumer au moins deux. Beaucoup en ajoutent, par exemple une pour chaque enfant.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 263:1 et le Rama
+
+### Accueillir Chabbat · niveau 3 : Le Kiddouch
+
+187. **D’où vient la mitsva du Kiddouch ?** `cha-kiddouch-1`
+   - Réponse attendue : De « Souviens-toi du jour du Chabbat pour le sanctifier »
+   - Autres réponses proposées (fausses) : D’une coutume de Safed ; Du livre d’Esther ; Des lois du Temple seulement
+   - Explication affichée : On « se souvient » de Chabbat en le sanctifiant par la parole, à son entrée ; les Sages ont institué de le faire sur une coupe de vin.
+   - Source : Chemot 20:8 ; Pessa’him 106a
+188. **Remettez dans l’ordre le Kiddouch du vendredi soir, selon le siddour séfarade.** `cha-kiddouch-2`
+   - Réponse attendue : 1. « Vayekhoulou » ; 2. « Savri maranan » ; 3. Boré péri haguéfen ; 4. Mekadech haChabbat ; 5. S’asseoir et boire
+   - Explication affichée : On témoigne que D.ieu a créé le monde et s’est reposé le septième jour, puis on bénit le vin et le jour, et l’on boit assis.
+   - Source : Siddour Edot haMizra’h (Kiddouch du soir) ; Béréchit 2:1-3 · réponse selon l’usage séfarade
+189. **Les femmes ont-elles l’obligation du Kiddouch ?** `cha-kiddouch-3`
+   - Réponse attendue : Oui : qui doit « garder » Chabbat doit aussi s’en « souvenir »
+   - Autres réponses proposées (fausses) : Non, jamais ; Seulement si elles vivent seules ; Seulement le samedi midi
+   - Explication affichée : Les femmes sont tenues aux interdits de Chabbat (« garde ») ; les Sages en déduisent qu’elles sont aussi tenues au Kiddouch (« souviens-toi »).
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 271:2 ; Berakhot 20b
+190. **Pourquoi couvre-t-on les pains pendant le Kiddouch ?** `cha-kiddouch-4`
+   - Réponse attendue : En souvenir de la manne, couverte de rosée, et pour ne pas « faire honte » au pain
+   - Autres réponses proposées (fausses) : Pour qu’ils restent chauds ; Pour les protéger des mouches ; Parce qu’on ne doit pas les voir le Chabbat
+   - Explication affichée : Le pain, qui d’habitude passe avant le vin, attend son tour ; et la manne était entre deux couches de rosée.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 271:9 ; Tour 271
+191. **Où doit avoir lieu le Kiddouch ?** `cha-kiddouch-5`
+   - Réponse attendue : Là où l’on prend le repas
+   - Autres réponses proposées (fausses) : N’importe où dans la maison ; À la synagogue seulement ; Dehors, devant la porte
+   - Explication affichée : « Pas de Kiddouch sans repas » : on fait le Kiddouch là où l’on va manger, pour le relier à la séouda.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 273:1 ; Pessa’him 101a
+192. **Peut-on manger ou boire avant le Kiddouch du vendredi soir ?** `cha-kiddouch-6`
+   - Réponse attendue : Non
+   - Autres réponses proposées (fausses) : Oui, librement ; Seulement des fruits ; Seulement du café
+   - Explication affichée : Une fois Chabbat commencé, on ne mange ni ne boit avant d’avoir fait le Kiddouch.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 271:4
+193. **On n’a pas de vin le vendredi soir. Sur quoi fait-on le Kiddouch ?** `cha-kiddouch-7`
+   - Réponse attendue : Sur le pain (les deux pains)
+   - Autres réponses proposées (fausses) : Sur l’eau ; On ne fait pas de Kiddouch ; Sur un fruit
+   - Explication affichée : Le soir, sans vin ni jus de raisin, on fait le Kiddouch sur le pain : on dit Hamotsi à la place de Boré péri haguéfen.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 272:9
+
+### Accueillir Chabbat · niveau 4 : Les repas
+
+194. **Combien de repas prend-on le Chabbat ?** `cha-repas-1`
+   - Réponse attendue : Trois
+   - Autres réponses proposées (fausses) : Deux ; Un ; Quatre, obligatoirement
+   - Explication affichée : Le vendredi soir, le samedi midi, et la séouda chlichit l’après-midi. La Torah dit trois fois « aujourd’hui » à propos de la manne de Chabbat.
+   - Source : Chemot 16:25 ; Chabbat 117b ; Choulhan Aroukh, Ora’h ’Haïm 291:1
+195. **Pourquoi met-on deux pains entiers (le’hem michné) sur la table ?** `cha-repas-2`
+   - Réponse attendue : En souvenir de la double part de manne tombée le vendredi
+   - Autres réponses proposées (fausses) : Parce qu’il y a deux repas ; Pour en donner un aux invités ; Pour les deux tables de la Loi, sans autre raison
+   - Explication affichée : La veille de Chabbat, la manne tombait en double, et il n’en tombait pas le Chabbat.
+   - Source : Chemot 16:22-26 ; Choulhan Aroukh, Ora’h ’Haïm 274:1
+196. **À partir de quand peut-on prendre la séouda chlichit ?** `cha-repas-3`
+   - Réponse attendue : À partir d’une demi-heure après midi (Min’ha guedola)
+   - Autres réponses proposées (fausses) : Dès le matin ; Seulement après la sortie de Chabbat ; Seulement avant midi
+   - Explication affichée : Le troisième repas se prend l’après-midi ; l’usage est de le faire après la prière de Min’ha. Selon Maran, on le fait de préférence avec du pain.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 291:2 et 291:5
+197. **Comment le prophète Isaïe appelle-t-il le Chabbat ?** `cha-repas-4`
+   - Réponse attendue : « Un délice » (oneg)
+   - Autres réponses proposées (fausses) : « Un fardeau » ; « Un jeûne » ; « Une fête des lumières »
+   - Explication affichée : « Si tu appelles le Chabbat un délice… » : bons plats, viande et vin selon ses moyens, repos et joie font partie de la mitsva.
+   - Source : Yecha’ya 58:13 ; Choulhan Aroukh, Ora’h ’Haïm 242:1
+198. **Que recommande Pirké Avot pour un repas ?** `cha-repas-5`
+   - Réponse attendue : D’y dire des paroles de Torah
+   - Autres réponses proposées (fausses) : De manger en silence ; De manger debout ; De ne pas avoir d’invités
+   - Explication affichée : « Trois qui ont mangé à une même table et y ont dit des paroles de Torah, c’est comme s’ils avaient mangé à la table de D.ieu. » Le Chabbat s’y prête particulièrement, avec les chants (zemirot).
+   - Source : Pirké Avot 3:3
+199. **Peut-on jeûner le Chabbat ?** `cha-repas-6`
+   - Réponse attendue : Non, c’est un jour de délice
+   - Autres réponses proposées (fausses) : Oui, librement ; Seulement le matin ; Seulement en été
+   - Explication affichée : On ne jeûne pas le Chabbat ; seul Kippour, quand il tombe un Chabbat, se jeûne quand même. Un jeûne public qui tombe un Chabbat est repoussé.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 288:1
+
+### Accueillir Chabbat · niveau 5 : Un jour à part
+
+200. **Peut-on parler de ses affaires le Chabbat ?** `cha-jour-1`
+   - Réponse attendue : On évite les conversations de travail et d’achats
+   - Autres réponses proposées (fausses) : Oui, sans restriction ; Seulement par écrit ; Seulement en hébreu
+   - Explication affichée : « … en t’abstenant de faire tes affaires et de tenir des propos ordinaires » : on ne prépare pas la semaine, on ne parle pas de ce qu’on achètera.
+   - Source : Yecha’ya 58:13 ; Choulhan Aroukh, Ora’h ’Haïm 307:1
+201. **Comment marche-t-on le Chabbat ?** `cha-jour-2`
+   - Réponse attendue : Tranquillement, sans courir, sauf pour une mitsva
+   - Autres réponses proposées (fausses) : En courant, pour gagner du temps ; Seulement en voiture ; On ne sort pas de chez soi
+   - Explication affichée : Le pas du Chabbat n’est pas celui de la semaine ; on peut courir pour aller à la synagogue ou faire une mitsva.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 301:1 ; Chabbat 113a
+202. **Combien de personnes monte-t-on à la Torah le Chabbat matin ?** `cha-jour-3`
+   - Réponse attendue : Sept, au moins
+   - Autres réponses proposées (fausses) : Trois ; Quatre ; Une seule
+   - Explication affichée : Trois les jours de semaine, quatre à Roch ’Hodech, cinq aux fêtes, six à Kippour, sept le Chabbat ; on ajoute le maftir.
+   - Source : Méguila 21a ; Choulhan Aroukh, Ora’h ’Haïm 282:1
+203. **Jusqu’où peut-on marcher le Chabbat hors de la ville ?** `cha-jour-4`
+   - Réponse attendue : 2 000 coudées (environ un kilomètre)
+   - Autres réponses proposées (fausses) : Sans limite ; 100 mètres ; Jusqu’à la ville voisine
+   - Explication affichée : « Que personne ne sorte de son lieu le septième jour » : au-delà de la ville, on ne marche pas plus de 2 000 coudées (le téhoum).
+   - Source : Chemot 16:29 ; Choulhan Aroukh, Ora’h ’Haïm 396:1
+204. **Quelle prière s’ajoute le Chabbat matin, après la lecture de la Torah ?** `cha-jour-5`
+   - Réponse attendue : Moussaf
+   - Autres réponses proposées (fausses) : Né’ila ; Les Seli’hot ; Le Hallel
+   - Explication affichée : Moussaf, « l’ajout », rappelle le sacrifice supplémentaire offert au Temple le Chabbat.
+   - Source : Bamidbar 28:9-10 ; Choulhan Aroukh, Ora’h ’Haïm 286
+205. **Comment la Torah appelle-t-elle le Chabbat entre D.ieu et Israël ?** `cha-jour-6`
+   - Réponse attendue : « Un signe, une alliance éternelle »
+   - Autres réponses proposées (fausses) : « Un jour de deuil » ; « Un jour comme les autres » ; « Une fête de la moisson »
+   - Explication affichée : « Les enfants d’Israël garderont le Chabbat… une alliance éternelle ; entre Moi et les enfants d’Israël, c’est un signe pour toujours. »
+   - Source : Chemot 31:16-17
+
+### La Création et le Chabbat · niveau 1 : Les six jours
+
+206. **Remettez dans l’ordre les six jours de la Création.** `cr-jours-1`
+   - Réponse attendue : 1. La lumière ; 2. Le firmament ; 3. La terre sèche et les plantes ; 4. Le soleil, la lune et les étoiles ; 5. Les poissons et les oiseaux ; 6. Les animaux et l’homme
+   - Explication affichée : Les trois premiers jours préparent les espaces, les trois suivants les peuplent ; au septième, D.ieu cesse.
+   - Source : Béréchit 1
+207. **Quel jour l’homme est-il créé ?** `cr-jours-2`
+   - Réponse attendue : Le sixième
+   - Autres réponses proposées (fausses) : Le premier ; Le quatrième ; Le septième
+   - Explication affichée : L’homme est créé en dernier, le sixième jour, quand tout est prêt pour lui.
+   - Source : Béréchit 1:26-31 ; Sanhédrin 38a
+208. **Que fait D.ieu le septième jour, selon « Vayekhoulou » ?** `cr-jours-3`
+   - Réponse attendue : Il cesse Son œuvre, bénit le septième jour et le sanctifie
+   - Autres réponses proposées (fausses) : Il crée l’homme ; Il crée la lumière ; Il donne la Torah
+   - Explication affichée : C’est ce passage que l’on dit au Kiddouch : en gardant Chabbat, on témoigne que D.ieu a créé le monde.
+   - Source : Béréchit 2:1-3
+209. **Pourquoi la journée juive commence-t-elle le soir ?** `cr-jours-4`
+   - Réponse attendue : « Il y eut un soir, il y eut un matin » : le soir vient d’abord
+   - Autres réponses proposées (fausses) : Parce que le Temple ouvrait le soir ; Par commodité ; Parce que la lune est créée avant le soleil
+   - Explication affichée : Chaque jour de la Création se termine par « il y eut un soir, il y eut un matin » : c’est pourquoi Chabbat et les fêtes commencent la veille au soir.
+   - Source : Béréchit 1:5 ; Berakhot 2a
+210. **Comment le Talmud décrit-il le Chabbat ?** `cr-jours-5`
+   - Réponse attendue : Un soixantième du monde futur
+   - Autres réponses proposées (fausses) : Un jour de tristesse ; Un jour ordinaire ; Une simple coutume
+   - Explication affichée : Le Chabbat donne un avant-goût du monde à venir, « le jour qui sera tout entier Chabbat ».
+   - Source : Berakhot 57b
+
+### La Création et le Chabbat · niveau 2 : Le Chabbat dans la Torah
+
+211. **Comment la manne apprend-elle le Chabbat aux Hébreux dans le désert ?** `cr-torah-1`
+   - Réponse attendue : Le vendredi elle tombe en double, et le Chabbat il n’en tombe pas
+   - Autres réponses proposées (fausses) : Elle tombe sept fois le Chabbat ; Elle devient amère le Chabbat ; Elle ne tombe que le Chabbat
+   - Explication affichée : Avant même le Sinaï, le peuple apprend à préparer Chabbat la veille et à ne pas sortir ramasser le septième jour.
+   - Source : Chemot 16:22-30
+212. **D’où viennent les 39 travaux interdits le Chabbat ?** `cr-torah-2`
+   - Réponse attendue : Des travaux nécessaires à la construction du Michkan
+   - Autres réponses proposées (fausses) : D’une liste écrite dans les dix commandements ; Des travaux des esclaves en Égypte ; Des lois du roi David
+   - Explication affichée : La Torah place l’ordre de garder Chabbat juste avant la construction du Michkan : les Sages en déduisent que les travaux du Michkan sont ceux qu’on ne fait pas le Chabbat.
+   - Source : Chemot 35:1-3 ; Chabbat 49b ; Michna Chabbat 7:2
+213. **Quelle raison du Chabbat donnent les dix commandements dans le livre de Devarim ?** `cr-torah-3`
+   - Réponse attendue : Le souvenir de la sortie d’Égypte, quand nous étions esclaves
+   - Autres réponses proposées (fausses) : La Création du monde ; Le don de la manne ; La construction du Temple
+   - Explication affichée : Dans Chemot, la Création ; dans Devarim, la sortie d’Égypte : un esclave ne choisit pas son repos, un homme libre le peut. Le Kiddouch mentionne les deux.
+   - Source : Chemot 20:11 ; Devarim 5:15
+214. **Quel interdit la Torah mentionne-t-elle explicitement pour le Chabbat, à propos du feu ?** `cr-torah-4`
+   - Réponse attendue : « Vous n’allumerez pas de feu dans toutes vos demeures le jour du Chabbat »
+   - Autres réponses proposées (fausses) : « Vous n’éteindrez pas le soleil » ; « Vous ne mangerez pas de pain » ; « Vous ne chanterez pas »
+   - Explication affichée : C’est l’un des rares travaux nommés dans la Torah ; d’où l’usage de préparer à l’avance la lumière et les plats chauds.
+   - Source : Chemot 35:3
+215. **Quel prophète a reproché au peuple de porter des fardeaux et de faire commerce le Chabbat ?** `cr-torah-5`
+   - Réponse attendue : Yirmeyahou et Né’hémia
+   - Autres réponses proposées (fausses) : Yona ; Élie ; Ezé’hiel seulement
+   - Explication affichée : Yirmeyahou appelle à ne pas porter de fardeau par les portes de Jérusalem le Chabbat ; Né’hémia ferme les portes de la ville aux marchands.
+   - Source : Yirmeyahou 17:21-22 ; Né’hémia 13:15-22
+
+### Les travaux interdits · niveau 1 : Les 39 travaux
+
+216. **Combien de travaux principaux (avot mélakhot) sont interdits le Chabbat ?** `tr-39-1`
+   - Réponse attendue : 39
+   - Autres réponses proposées (fausses) : 613 ; 10 ; 18
+   - Explication affichée : La Michna énumère « quarante moins un » travaux : semer, labourer, moissonner… écrire, effacer, construire, allumer, éteindre, porter.
+   - Source : Michna Chabbat 7:2
+217. **Qu’est-ce qu’une « tolda » ?** `tr-39-2`
+   - Réponse attendue : Un travail dérivé d’un des 39, de même nature
+   - Autres réponses proposées (fausses) : Un travail permis le Chabbat ; Une prière de Chabbat ; Un repas de Chabbat
+   - Explication affichée : Chaque travail principal a des « descendants » (toldot), interdits comme lui par la Torah : arroser une plante, par exemple, relève de « semer ».
+   - Source : Chabbat 73b ; Bava Kama 2a
+218. **Lequel de ces gestes fait partie des 39 travaux ?** `tr-39-3`
+   - Réponse attendue : Écrire
+   - Autres réponses proposées (fausses) : Lire un livre ; Marcher dans la maison ; Chanter
+   - Explication affichée : Écrire et effacer sont deux des 39 travaux (ils servaient à marquer les planches du Michkan). Lire, marcher ou chanter ne sont pas des travaux.
+   - Source : Michna Chabbat 7:2 et 12:3
+219. **Arroser une plante le Chabbat, c’est…** `tr-39-4`
+   - Réponse attendue : Interdit : c’est une forme de « semer »
+   - Autres réponses proposées (fausses) : Permis, ce n’est pas un travail ; Permis seulement à l’intérieur ; Permis seulement l’été
+   - Explication affichée : Tout ce qui fait pousser une plante relève de « semer ». On évite aussi de laisser couler de l’eau sur l’herbe, par exemple en se lavant les mains dehors.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 336:3 ; Chabbat 73b
+220. **Faire un nœud permanent est-il permis le Chabbat ?** `tr-39-6`
+   - Réponse attendue : Non ; un nœud qu’on défait chaque jour, comme celui des chaussures, est permis
+   - Autres réponses proposées (fausses) : Oui, tous les nœuds ; Non, aucun nœud, même pour les chaussures ; Seulement avec une corde neuve
+   - Explication affichée : Nouer (kochère) est l’un des 39 travaux quand le nœud est fait pour durer. Une boucle ou un nœud défait le jour même, comme les lacets, est permis.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 317:1
+
+### Les travaux interdits · niveau 2 : Le feu et l’électricité
+
+221. **Peut-on allumer ou éteindre une flamme le Chabbat ?** `tr-feu-1`
+   - Réponse attendue : Non, ni l’un ni l’autre
+   - Autres réponses proposées (fausses) : On peut allumer, pas éteindre ; On peut éteindre, pas allumer ; Oui, si c’est petit
+   - Explication affichée : Allumer (mav’ir) et éteindre (mekhabé) sont deux des 39 travaux. Celui qui fume, par exemple, ne fume pas le Chabbat.
+   - Source : Chemot 35:3 ; Michna Chabbat 7:2
+222. **Que fait-on de la lampe du réfrigérateur avant Chabbat ?** `tr-feu-3`
+   - Réponse attendue : On la débranche ou on retire l’ampoule, pour ne pas l’allumer en ouvrant la porte
+   - Autres réponses proposées (fausses) : Rien, ce n’est pas grave ; On n’ouvre pas le réfrigérateur de tout Chabbat ; On le laisse ouvert
+   - Explication affichée : Ouvrir la porte allumerait la lampe : on la neutralise avant Chabbat. Pour les réfrigérateurs modernes (capteurs, écrans), on se renseigne sur le « mode Chabbat ».
+   - Source : Usage courant ; Yalkout Yossef, Chabbat
+223. **Peut-on profiter des bougies de Chabbat, allumées avant Chabbat ?** `tr-feu-4`
+   - Réponse attendue : Oui, de leur lumière
+   - Autres réponses proposées (fausses) : Non, il faut les cacher ; Seulement après minuit ; Seulement pour cuisiner
+   - Explication affichée : Elles ont été allumées pour éclairer la maison de Chabbat ; on ne les déplace pas (elles sont mouktsé), et l’on n’en rapproche pas l’huile ou la mèche.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 263 et 277
+224. **Peut-on régler la flamme d’une gazinière le Chabbat ?** `tr-feu-5`
+   - Réponse attendue : Non : augmenter ou baisser la flamme est interdit
+   - Autres réponses proposées (fausses) : Oui, seulement la baisser ; Oui, seulement l’augmenter ; Oui, sans restriction
+   - Explication affichée : Augmenter une flamme, c’est allumer ; la baisser, c’est éteindre. On ne touche pas aux boutons du gaz.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 277:1 et 334
+225. **Peut-on utiliser son téléphone le Chabbat ?** `tr-feu-6`
+   - Réponse attendue : Non, sauf pour sauver une vie
+   - Autres réponses proposées (fausses) : Oui, pour envoyer des messages ; Seulement pour regarder l’heure ; Oui, s’il est en silencieux
+   - Explication affichée : Allumer l’écran, écrire et faire fonctionner l’appareil sont interdits ; le téléphone est aussi mouktsé. Pour une urgence vitale, on appelle les secours sans hésiter.
+   - Source : Yalkout Yossef, Chabbat ; Choulhan Aroukh, Ora’h ’Haïm 328:2
+
+### Les travaux interdits · niveau 3 : Cuisiner et réchauffer
+
+226. **Comment a-t-on des plats chauds le Chabbat sans cuisiner ?** `tr-cuisine-1`
+   - Réponse attendue : On les cuit avant Chabbat et on les garde au chaud sur une plaque couverte (plata)
+   - Autres réponses proposées (fausses) : On les cuit le Chabbat matin ; On ne mange jamais chaud le Chabbat ; On demande à un voisin juif de les cuire
+   - Explication affichée : La cuisson est interdite ; mais un plat entièrement cuit avant Chabbat peut rester sur un feu couvert ou une plaque. C’est ainsi qu’on mange chaud la dafina (’hamin) du samedi midi.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 253:1 et 257
+227. **Quel est le plat chaud traditionnel du Chabbat midi, cuit toute la nuit ?** `tr-cuisine-2`
+   - Réponse attendue : La dafina, ou ’hamin (tfina, skhina…)
+   - Autres réponses proposées (fausses) : Les beignets ; La matsa ; Le couscous du vendredi seulement
+   - Explication affichée : Préparée avant Chabbat et laissée toute la nuit sur le feu, elle honore le Chabbat. Les Guéonim y voyaient aussi une réponse à ceux qui refusaient la Torah orale et mangeaient froid.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 257:8 ; Baal haMaor sur Chabbat 3
+
+### Les travaux interdits · niveau 4 : Trier
+
+228. **Quelles sont les trois conditions pour pouvoir trier le Chabbat ?** `tr-trier-1`
+   - Réponse attendue : Prendre le bon parmi le mauvais, à la main, pour l’utiliser tout de suite
+   - Autres réponses proposées (fausses) : Trier vite, avec un outil, pour plus tard ; Trier seulement des fruits ; Trier seulement à la cuisine
+   - Explication affichée : Trier (borère) est l’un des 39 travaux. On peut prendre ce que l’on veut (et non retirer ce qu’on ne veut pas), à la main, pour un usage immédiat.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 319:1-2 ; Chabbat 74a
+
+### Les travaux interdits · niveau 5 : Couper, laver, écrire
+
+229. **Peut-on laver une tache sur un vêtement le Chabbat ?** `tr-autres-2`
+   - Réponse attendue : Non : c’est « blanchir », l’un des 39 travaux
+   - Autres réponses proposées (fausses) : Oui, avec un peu d’eau ; Oui, au savon ; Seulement si la tache est petite
+   - Explication affichée : Mouiller un tissu pour le nettoyer relève de « blanchir » (mélaben) ; on ne frotte pas non plus une tache.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 302:9 et 319 ; Zeva’him 94b
+230. **Peut-on écrire ou dessiner le Chabbat ?** `tr-autres-5`
+   - Réponse attendue : Non
+   - Autres réponses proposées (fausses) : Oui, au crayon à papier ; Oui, sur une ardoise ; Seulement des chiffres
+   - Explication affichée : Écrire et effacer sont des travaux. Les enfants aussi apprennent à ne pas dessiner ; on joue à des jeux qui ne demandent pas d’écrire.
+   - Source : Michna Chabbat 7:2 et 12:3
+
+### Porter, mouktsé, Havdala · niveau 1 : Porter et l’érouv
+
+231. **Qu’interdit le travail de « porter » (hotsaa) ?** `pm-porter-1`
+   - Réponse attendue : Faire passer un objet d’un domaine privé à un domaine public, ou l’y porter sur quatre coudées
+   - Autres réponses proposées (fausses) : Porter un objet dans sa maison ; Porter ses vêtements ; Porter un enfant dans ses bras à la maison
+   - Explication affichée : On peut porter librement chez soi. Ce qui est interdit, c’est de faire sortir un objet vers la rue (ou l’inverse) et de le porter dans la rue.
+   - Source : Michna Chabbat 1:1 ; Choulhan Aroukh, Ora’h ’Haïm 345 et 346
+232. **Qu’est-ce qu’un érouv ?** `pm-porter-2`
+   - Réponse attendue : Une enceinte qui fait d’un quartier ou d’une ville un seul domaine, où l’on peut porter
+   - Autres réponses proposées (fausses) : Un repas de Chabbat ; Une prière du soir ; Un livre de lois
+   - Explication affichée : Un érouv (fils, murs, poteaux) entoure un espace ; on peut y porter, s’il est valable et vérifié. On se renseigne sur celui de sa ville avant Chabbat.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 363 et 366
+233. **Sans érouv, peut-on pousser une poussette dans la rue ?** `pm-porter-4`
+   - Réponse attendue : Non
+   - Autres réponses proposées (fausses) : Oui, toujours ; Seulement si l’enfant dort ; Seulement sur le trottoir
+   - Explication affichée : Pousser un objet dans la rue revient à le porter. Là où il n’y a pas d’érouv, on ne sort ni poussette ni sac.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 349 ; Michna Beroura
+234. **Qui a « institué » les érouvin, selon le Talmud ?** `pm-porter-5`
+   - Réponse attendue : Le roi Chlomo
+   - Autres réponses proposées (fausses) : Moché ; Ezra ; Rabbi Akiva
+   - Explication affichée : Une voix céleste approuva Chlomo quand il institua les érouvin et l’ablution des mains.
+   - Source : Chabbat 14b ; ’Erouvin 21b
+
+### Porter, mouktsé, Havdala · niveau 2 : Le mouktsé
+
+235. **Qu’est-ce qu’un objet « mouktsé » ?** `pm-mouktse-1`
+   - Réponse attendue : Un objet mis à l’écart pour le Chabbat, qu’on ne déplace pas
+   - Autres réponses proposées (fausses) : Un objet trop lourd ; Un objet cassé ; Un objet qui appartient à un non-Juif
+   - Explication affichée : Les Sages ont interdit de déplacer ce qui ne sert pas au Chabbat (argent, stylo, téléphone, pierres…), pour que le Chabbat ne ressemble pas à un jour de semaine.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 308:1 ; Rambam, lois du Chabbat 24:12-13
+236. **Lequel de ces objets est mouktsé ?** `pm-mouktse-2`
+   - Réponse attendue : L’argent
+   - Autres réponses proposées (fausses) : Une assiette ; Un livre de prière ; Une chaise
+   - Explication affichée : L’argent n’a aucun usage permis le Chabbat. L’assiette, le livre et la chaise servent pendant Chabbat.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 310:7 ; Michna Beroura 308
+237. **Un marteau (outil pour un travail interdit) peut-il être déplacé le Chabbat ?** `pm-mouktse-3`
+   - Réponse attendue : Oui, pour s’en servir d’une façon permise (casser une noix) ou pour libérer sa place
+   - Autres réponses proposées (fausses) : Jamais, sous aucun prétexte ; Oui, pour planter un clou ; Oui, seulement pour le ranger
+   - Explication affichée : Un « outil dont l’usage est interdit » se déplace pour un usage permis ou pour avoir besoin de sa place, mais pas pour le protéger.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 308:3
+238. **Les chandeliers allumés pour Chabbat sont posés sur un plateau. Peut-on déplacer le plateau ?** `pm-mouktse-4`
+   - Réponse attendue : Non : il sert de base à un objet mouktsé
+   - Autres réponses proposées (fausses) : Oui, librement ; Seulement pour débarrasser la table ; Seulement après minuit
+   - Explication affichée : Ce qui sert de support à un objet mouktsé à l’entrée de Chabbat (bassis) devient lui-même mouktsé.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 309:4 et 310:7
+239. **Peut-on déplacer un objet mouktsé autrement qu’avec les mains ?** `pm-mouktse-5`
+   - Réponse attendue : Oui, avec le corps ou indirectement (le pousser du pied), pour un besoin permis
+   - Autres réponses proposées (fausses) : Non, d’aucune façon ; Oui, avec un bâton, pour le ranger ; Seulement avec des gants
+   - Explication affichée : Le déplacement « inhabituel » (avec le corps, le pied, le coude), pour un besoin permis comme passer, est plus léger que le déplacement à la main.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 311:8 ; Michna Beroura 308
+
+### Porter, mouktsé, Havdala · niveau 3 : La santé et le danger
+
+240. **Une vie est en danger le Chabbat. Que fait-on ?** `pm-sante-1`
+   - Réponse attendue : On fait tout ce qu’il faut, aussitôt : la vie passe avant le Chabbat
+   - Autres réponses proposées (fausses) : On attend la fin du Chabbat ; On demande à un non-Juif uniquement ; On demande d’abord l’avis d’un rabbin, même si c’est long
+   - Explication affichée : « Vous vivrez par elles » : sauver une vie (pikoua’h néfech) passe avant le Chabbat. Celui qui s’empresse est loué ; celui qui demande s’il le peut perd un temps précieux.
+   - Source : Vayikra 18:5 ; Yoma 85b ; Choulhan Aroukh, Ora’h ’Haïm 328:2
+241. **Qui doit agir pour sauver une vie le Chabbat ?** `pm-sante-2`
+   - Réponse attendue : Chacun, et même les plus grands Sages, sans chercher à faire faire par d’autres
+   - Autres réponses proposées (fausses) : Seulement un non-Juif ; Seulement un enfant ; Seulement un médecin
+   - Explication affichée : On ne confie pas cela à un non-Juif ou à un enfant pour « éviter » de profaner le Chabbat : cela montre que la Torah donne la vie.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 328:12
+242. **Une femme va accoucher le Chabbat. Peut-on l’emmener à l’hôpital ?** `pm-sante-3`
+   - Réponse attendue : Oui : c’est un cas de danger, on fait ce qu’il faut
+   - Autres réponses proposées (fausses) : Non, on attend la fin du Chabbat ; Seulement à pied ; Seulement avec un non-Juif
+   - Explication affichée : Une femme en travail est considérée comme en danger : on fait pour elle tout ce qui est nécessaire.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 330:1
+243. **Peut-on appeler les secours le Chabbat pour une urgence ?** `pm-sante-5`
+   - Réponse attendue : Oui, sans hésiter
+   - Autres réponses proposées (fausses) : Non ; Seulement après la prière ; Seulement avec le téléphone d’un voisin
+   - Explication affichée : Devant un danger, on appelle aussitôt les secours, et l’on fait ce qu’ils demandent.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 328:2
+
+### Porter, mouktsé, Havdala · niveau 4 : La sortie de Chabbat
+
+244. **Peut-on faire un travail le samedi soir avant la Havdala ?** `pm-havdala-2`
+   - Réponse attendue : Seulement après avoir dit Ata ’honantanou dans la prière, ou « Baroukh hamavdil bein kodech lé’hol »
+   - Autres réponses proposées (fausses) : Oui, dès le coucher du soleil ; Non, jusqu’au dimanche ; Oui, sans rien dire
+   - Explication affichée : On marque d’abord la sortie de Chabbat par une parole de séparation. On ne mange pas avant la Havdala sur le vin.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 294:1 et 299:1 et 299:10
+245. **Remettez dans l’ordre les bénédictions de la Havdala, selon le siddour séfarade.** `pm-havdala-3`
+   - Réponse attendue : 1. Boré péri haguéfen (le vin) ; 2. Les aromates (bessamim) ; 3. Boré méoré haèch (la flamme) ; 4. Hamavdil bein kodech lé’hol
+   - Explication affichée : Le vin, puis l’odeur qui console de la fin de Chabbat, puis la lumière du feu, et enfin la séparation entre le sacré et le profane.
+   - Source : Siddour Edot haMizra’h (Havdala) ; Berakhot 52b · réponse selon l’usage séfarade
+246. **Pourquoi respire-t-on des aromates à la Havdala ?** `pm-havdala-4`
+   - Réponse attendue : Pour consoler l’âme supplémentaire qui part à la fin de Chabbat
+   - Autres réponses proposées (fausses) : Pour se réveiller ; Pour masquer l’odeur du vin ; Parce que les aromates sont mouktsé
+   - Explication affichée : Le Talmud dit que l’on reçoit le Chabbat une « âme supplémentaire » (néchama yetéra) ; la bonne odeur réconforte quand elle s’en va.
+   - Source : Beitsa 16a ; Choulhan Aroukh, Ora’h ’Haïm 297:1
+247. **Que regarde-t-on en bénissant la flamme de la Havdala ?** `pm-havdala-5`
+   - Réponse attendue : Ses ongles, à la lumière de la flamme
+   - Autres réponses proposées (fausses) : Le ciel ; Le vin ; Ses chaussures
+   - Explication affichée : On profite de la lumière en regardant ses ongles, les doigts repliés dans la paume, comme l’indique le siddour séfarade.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 298:3 ; Siddour Edot haMizra’h
+248. **Qu’est-ce que la « mélavé malka » ?** `pm-havdala-6`
+   - Réponse attendue : Le repas du samedi soir, qui « raccompagne la reine » Chabbat
+   - Autres réponses proposées (fausses) : La prière du vendredi soir ; Un jeûne ; Le chant du samedi matin
+   - Explication affichée : On raccompagne Chabbat comme on accompagne un roi qui part : par un repas, même modeste. Le siddour séfarade l’appelle quatrième repas.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 300:1 ; Chabbat 119b
+
+### Yom Tov · niveau 1 : Ce qui change par rapport à Chabbat
+
+249. **Quel travail la Torah permet-elle le jour de fête, contrairement au Chabbat ?** `yt-diff-1`
+   - Réponse attendue : Ce qui sert à préparer la nourriture du jour (cuire, porter, transférer le feu)
+   - Autres réponses proposées (fausses) : Tout travail ; Écrire et coudre ; Aucun, comme le Chabbat
+   - Explication affichée : « Aucun travail ne sera fait, seulement ce qui se mange pour chacun » : l’ « okhel néfech » est permis.
+   - Source : Chemot 12:16 ; Choulhan Aroukh, Ora’h ’Haïm 495:1
+250. **Peut-on allumer une allumette neuve le jour de fête ?** `yt-diff-2`
+   - Réponse attendue : Non : on peut seulement transférer une flamme déjà allumée
+   - Autres réponses proposées (fausses) : Oui, sans restriction ; Oui, si c’est pour fumer ; Seulement le soir
+   - Explication affichée : Créer un feu nouveau est interdit ; on garde donc une bougie allumée tout le jour de fête pour en reprendre la flamme. On n’éteint pas non plus.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 502:1 et 514:1
+251. **Peut-on porter dans la rue le jour de fête, sans érouv ?** `yt-diff-3`
+   - Réponse attendue : Oui, pour un besoin de la fête
+   - Autres réponses proposées (fausses) : Non, comme le Chabbat ; Seulement de la nourriture ; Seulement pendant la journée
+   - Explication affichée : Le transport est permis le Yom Tov quand il sert au jour de fête (un livre, des clés, un enfant). Le mouktsé s’applique en revanche comme le Chabbat.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 518:1 et 495:4
+252. **Le premier soir de fête est un samedi soir (fin de Chabbat). Que fait-on au Kiddouch ?** `yt-diff-4`
+   - Réponse attendue : On y joint la Havdala, avec la flamme mais sans aromates
+   - Autres réponses proposées (fausses) : On ne fait pas de Kiddouch ; On fait la Havdala complète, puis le lendemain le Kiddouch ; On fait deux Kiddouch
+   - Explication affichée : On passe d’une sainteté à une autre : on fait le Kiddouch de la fête avec la Havdala, sans les aromates (la joie de la fête suffit à consoler).
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 473:1 ; Pessa’him 102b ; Siddour Edot haMizra’h
+253. **Peut-on préparer le premier jour de fête ce qui servira le deuxième ?** `yt-diff-5`
+   - Réponse attendue : Non : chaque jour se prépare pour lui-même, on attend la sortie des étoiles
+   - Autres réponses proposées (fausses) : Oui, sans restriction ; Seulement le dîner ; Seulement les bougies, dès midi
+   - Explication affichée : On ne prépare pas d’un jour de fête pour l’autre (ni pour Chabbat, sauf avec un érouv tavchilin). Les bougies du second soir s’allument après la sortie des étoiles, d’une flamme existante.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 503:1
+
+### Yom Tov · niveau 2 : Cuisiner le jour de fête
+
+254. **La fête tombe un vendredi. Comment peut-on cuisiner pour Chabbat ?** `yt-cuisine-1`
+   - Réponse attendue : Grâce à l’érouv tavchilin, préparé la veille de la fête
+   - Autres réponses proposées (fausses) : On ne peut pas ; On cuisine le samedi ; On demande à un voisin
+   - Explication affichée : La veille de la fête, on met de côté un pain (ou une matsa) et un plat cuit, avec la bénédiction « al mitsvat érouv ». On commence ainsi les préparatifs de Chabbat avant la fête.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 527:1-2 ; Beitsa 15b
+255. **Celui qui a oublié de faire l’érouv tavchilin peut-il quand même cuisiner pour Chabbat ?** `yt-cuisine-2`
+   - Réponse attendue : Le rabbin de la ville l’inclut souvent dans le sien ; sinon, on demande à un Rav
+   - Autres réponses proposées (fausses) : Oui, sans aucun problème ; Non, il mange froid tout Chabbat, sans exception ; Il fait l’érouv le jour de fête
+   - Explication affichée : Beaucoup de rabbins font l’érouv tavchilin pour toute leur communauté ; mais on ne compte pas sur lui de propos délibéré.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 527:7
+256. **Peut-on cuisiner le jour de fête pour le lendemain, jour ordinaire ?** `yt-cuisine-3`
+   - Réponse attendue : Non : seulement pour le jour même
+   - Autres réponses proposées (fausses) : Oui ; Seulement le dessert ; Seulement pour les invités
+   - Explication affichée : La permission de cuisiner vaut pour la nourriture du jour de fête lui-même.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 503:1
+257. **Peut-on cuisiner le jour de fête pour un non-Juif ?** `yt-cuisine-4`
+   - Réponse attendue : Non, la permission vaut pour les Juifs qui fêtent
+   - Autres réponses proposées (fausses) : Oui ; Seulement s’il est voisin ; Seulement du pain
+   - Explication affichée : La Torah dit « pour vous » : la permission concerne ceux qui célèbrent la fête. On n’invite donc pas un non-Juif pour qui l’on cuisinerait exprès.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 512:1 ; Beitsa 21b
+258. **Peut-on faire la vaisselle le jour de fête ?** `yt-cuisine-5`
+   - Réponse attendue : Oui, pour s’en resservir le jour même
+   - Autres réponses proposées (fausses) : Non, jamais ; Oui, pour toute la semaine ; Seulement au lave-vaisselle
+   - Explication affichée : Comme le Chabbat : on lave ce qui servira encore pendant la fête, pas pour après.
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 323:6 et 503
+
+### Yom Tov · niveau 3 : La joie de la fête
+
+259. **Quelle mitsva propre aux fêtes la Torah ordonne-t-elle ?** `yt-joie-1`
+   - Réponse attendue : « Tu te réjouiras en ta fête »
+   - Autres réponses proposées (fausses) : « Tu jeûneras » ; « Tu resteras silencieux » ; « Tu travailleras »
+   - Explication affichée : La joie (sim’ha) est une mitsva de la Torah pendant les fêtes : on la vit avec sa famille et en associant les plus démunis.
+   - Source : Devarim 16:14 ; Choulhan Aroukh, Ora’h ’Haïm 529:2
+260. **Comment le Talmud conseille-t-il de réjouir chacun ?** `yt-joie-2`
+   - Réponse attendue : Les hommes par la viande et le vin, les femmes par des vêtements ou des bijoux, les enfants par des friandises
+   - Autres réponses proposées (fausses) : Tout le monde par le jeûne ; Seulement les enfants ; Seulement par la prière
+   - Explication affichée : Chacun selon ce qui le réjouit vraiment : on prépare des cadeaux avant la fête.
+   - Source : Pessa’him 109a ; Choulhan Aroukh, Ora’h ’Haïm 529:2
+261. **Qui faut-il associer à la joie de la fête ?** `yt-joie-3`
+   - Réponse attendue : Le Lévi, l’étranger, l’orphelin et la veuve
+   - Autres réponses proposées (fausses) : Seulement sa famille proche ; Seulement les riches ; Personne
+   - Explication affichée : Le Rambam dit sévèrement que celui qui se réjouit seul avec sa famille sans nourrir les pauvres ne fait qu’une joie de son ventre.
+   - Source : Devarim 16:14 ; Rambam, lois du Yom Tov 6:18
+262. **Comment partager le jour de fête, selon le Talmud ?** `yt-joie-4`
+   - Réponse attendue : Une moitié pour D.ieu (prière, étude), une moitié pour soi (repas, joie)
+   - Autres réponses proposées (fausses) : Tout le jour à la synagogue ; Tout le jour à table ; Dormir la moitié du jour
+   - Explication affichée : « La moitié pour vous, la moitié pour D.ieu » : la fête est à la fois sainte et joyeuse.
+   - Source : Pessa’him 68b ; Beitsa 15b
+263. **Quelles sont les trois fêtes de pèlerinage (chaloch régalim) ?** `yt-joie-5`
+   - Réponse attendue : Pessah, Chavouot et Souccot
+   - Autres réponses proposées (fausses) : Roch Hachana, Kippour et Souccot ; ’Hanouka, Pourim et Pessah ; Chabbat, Roch ’Hodech et Pessah
+   - Explication affichée : « Trois fois par an, tout homme se présentera devant l’Éternel » : au temps du Temple, on montait à Jérusalem pour ces fêtes.
+   - Source : Devarim 16:16
+
+### Yom Tov · niveau 4 : Le deuxième jour en diaspora
+
+264. **Pourquoi fête-t-on deux jours en diaspora ?** `yt-diaspora-1`
+   - Réponse attendue : Autrefois on ne savait pas à temps quel jour le mois avait commencé ; on garde l’usage des pères
+   - Autres réponses proposées (fausses) : Pour avoir plus de vacances ; Parce que la Torah le dit ; Pour compenser l’absence de Temple
+   - Explication affichée : Les messagers du tribunal de Jérusalem n’arrivaient pas à temps dans les communautés lointaines. Même avec un calendrier fixé, les Sages ont demandé de garder l’usage des pères.
+   - Source : Beitsa 4b
+265. **Quelle fête dure deux jours même en Terre d’Israël ?** `yt-diaspora-2`
+   - Réponse attendue : Roch Hachana
+   - Autres réponses proposées (fausses) : Pessah ; Chavouot ; Souccot
+   - Explication affichée : Roch Hachana tombe le premier jour du mois : même à Jérusalem, on ne pouvait pas toujours savoir à temps. Ses deux jours forment « un seul long jour ».
+   - Source : Beitsa 5a ; Choulhan Aroukh, Ora’h ’Haïm 600
+
 ### ’Hanouka · niveau 1 : Le miracle et la fête
 
-156. **Quand commence ’Hanouka, et combien de jours dure la fête ?** `h-miracle-1`
+266. **Quand commence ’Hanouka, et combien de jours dure la fête ?** `h-miracle-1`
    - Réponse attendue : Le 25 Kislev, huit jours
    - Autres réponses proposées (fausses) : Le 25 Kislev, sept jours ; Le 15 Kislev, huit jours ; Le 1er Tévet, huit jours
    - Explication affichée : Huit jours à partir du 25 Kislev : on allume le premier soir à la veille du 25, et la fête se termine le 2 ou le 3 Tévet selon la longueur de Kislev.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 670:1 ; Chabbat 21b
-157. **Selon le Talmud, quel miracle explique les huit jours ?** `h-miracle-2`
+267. **Selon le Talmud, quel miracle explique les huit jours ?** `h-miracle-2`
    - Réponse attendue : Une seule fiole d’huile pure, scellée par le Cohen Gadol, a brûlé huit jours au lieu d’un
    - Autres réponses proposées (fausses) : Le soleil s’est arrêté huit jours ; L’armée grecque a fui pendant huit jours ; La manne est tombée huit jours de suite
    - Explication affichée : En entrant dans le Temple, les Hasmonéens ne trouvèrent qu’une fiole d’huile encore scellée du sceau du Cohen Gadol, de quoi allumer la ménora un jour. Elle brûla huit jours, le temps de préparer de l’huile pure.
    - Source : Chabbat 21b
-158. **Que voulait le pouvoir grec contre lequel les Hasmonéens se sont levés ?** `h-miracle-3`
+268. **Que voulait le pouvoir grec contre lequel les Hasmonéens se sont levés ?** `h-miracle-3`
    - Réponse attendue : Faire oublier la Torah au peuple et l’empêcher de pratiquer les mitsvot
    - Autres réponses proposées (fausses) : Seulement lever un impôt ; Construire un nouveau Temple ; Faire sortir les Juifs de la Terre d’Israël
    - Explication affichée : Al hanissim le dit : « pour leur faire oublier Ta Torah et les détourner des lois de Ta volonté ». Le danger visait l’âme plus que le corps : d’où une fête de louange et de lumière, plutôt que de festin.
    - Source : Al hanissim ; Rambam, lois de ’Hanouka 3:1
-159. **Que dit-on chaque matin de ’Hanouka, après la Amida ?** `h-miracle-4`
+269. **Que dit-on chaque matin de ’Hanouka, après la Amida ?** `h-miracle-4`
    - Réponse attendue : Le Hallel complet
    - Autres réponses proposées (fausses) : Le demi-Hallel ; Les Seli’hot ; Rien de particulier
    - Explication affichée : Les huit jours, on dit le Hallel complet, pour louer D.ieu du miracle. On ne dit pas Ta’hanoun.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 683:1
-160. **On a oublié « Al hanissim » dans la Amida de ’Hanouka et terminé la bénédiction. Que fait-on ?** `h-miracle-5`
+270. **On a oublié « Al hanissim » dans la Amida de ’Hanouka et terminé la bénédiction. Que fait-on ?** `h-miracle-5`
    - Réponse attendue : On ne recommence pas
    - Autres réponses proposées (fausses) : On recommence toute la Amida ; On le dit à la fin de la prière, avec bénédiction ; On jeûne le lendemain
    - Explication affichée : Comme à Pourim : Al hanissim est un ajout de louange ; celui qui l’a oublié ne revient pas en arrière, ni dans la Amida ni dans le Birkat haMazon.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 682:1
-161. **Le travail est-il interdit pendant ’Hanouka ?** `h-miracle-6`
+271. **Le travail est-il interdit pendant ’Hanouka ?** `h-miracle-6`
    - Réponse attendue : Non ; mais les femmes ont l’usage de ne pas travailler tant que les lumières brûlent
    - Autres réponses proposées (fausses) : Oui, comme le Chabbat ; Oui, le premier et le dernier jour ; Seulement le travail agricole
    - Explication affichée : ’Hanouka n’est pas un Yom Tov. Les femmes ont pris l’usage de s’abstenir de travaux pendant la demi-heure où les lumières brûlent, car le miracle est venu aussi par une femme.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 670:1 ; Michna Beroura 670
-162. **Pourquoi a-t-on l’usage de manger des beignets ou des mets frits à ’Hanouka ?** `h-miracle-7`
+272. **Pourquoi a-t-on l’usage de manger des beignets ou des mets frits à ’Hanouka ?** `h-miracle-7`
    - Réponse attendue : En souvenir du miracle de l’huile
    - Autres réponses proposées (fausses) : Parce que le blé est récolté en Kislev ; Pour remplacer le jeûne ; C’est une loi de la Torah
    - Explication affichée : C’est une coutume, pas une obligation : on rappelle le miracle par des mets cuits dans l’huile (beignets, sfenj…).
@@ -900,32 +1554,32 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### ’Hanouka · niveau 2 : Où et quand allumer
 
-163. **Combien de lumières allume-t-on, selon l’usage de tout Israël aujourd’hui ?** `h-allumage-1`
+273. **Combien de lumières allume-t-on, selon l’usage de tout Israël aujourd’hui ?** `h-allumage-1`
    - Réponse attendue : Une le premier soir, puis une de plus chaque soir, jusqu’à huit
    - Autres réponses proposées (fausses) : Huit chaque soir ; Huit le premier soir, une de moins chaque soir ; Une seule chaque soir
    - Explication affichée : Le strict minimum est une lumière par maison chaque soir. L’usage, de la façon la plus belle (méhadrin min ha-méhadrin), est d’ajouter une lumière chaque soir : le miracle grandit de jour en jour.
    - Source : Chabbat 21b ; Choulhan Aroukh, Ora’h ’Haïm 671:2
-164. **Selon l’usage séfarade, qui allume dans une famille ?** `h-allumage-2`
+274. **Selon l’usage séfarade, qui allume dans une famille ?** `h-allumage-2`
    - Réponse attendue : Le chef de famille, pour toute la maison
    - Autres réponses proposées (fausses) : Chaque membre de la famille, sa propre ’hanoukia ; Seulement les enfants ; Chacun à tour de rôle, un soir sur deux
    - Explication affichée : Selon Maran, une ’hanoukia par maison : le chef de famille allume pour tous, et l’on ajoute une lumière chaque soir. Les ashkénazes, suivant le Rama, ont l’usage que chacun allume la sienne.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 671:2 et le Rama · réponse selon l’usage séfarade
-165. **Combien de temps les lumières doivent-elles pouvoir brûler ?** `h-allumage-4`
+275. **Combien de temps les lumières doivent-elles pouvoir brûler ?** `h-allumage-4`
    - Réponse attendue : Au moins une demi-heure après la sortie des étoiles
    - Autres réponses proposées (fausses) : Cinq minutes ; Toute la nuit ; Jusqu’à minuit exactement
    - Explication affichée : On met assez d’huile, ou des bougies assez longues, pour une demi-heure au moins après la sortie des étoiles : le temps où les passants voient la lumière.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 672:2 ; Michna Beroura 672
-166. **Peut-on lire ou travailler à la lumière des bougies de ’Hanouka ?** `h-allumage-6`
+276. **Peut-on lire ou travailler à la lumière des bougies de ’Hanouka ?** `h-allumage-6`
    - Réponse attendue : Non : on ne s’en sert pas, on les regarde seulement ; d’où le chamach, la lumière à part
    - Autres réponses proposées (fausses) : Oui, c’est même recommandé ; Seulement pour lire la Torah ; Oui, après la première heure
    - Explication affichée : « Ces lumières sont saintes, nous n’avons pas le droit de nous en servir, seulement de les regarder. » Le chamach, placé à part, éclaire si l’on a besoin de lumière.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 673:1 ; texte de Hanérot halalou
-167. **Vendredi soir de ’Hanouka : que fait-on ?** `h-allumage-8`
+277. **Vendredi soir de ’Hanouka : que fait-on ?** `h-allumage-8`
    - Réponse attendue : On allume ’Hanouka avant les bougies de Chabbat, avec de quoi brûler jusqu’à une demi-heure après la nuit
    - Autres réponses proposées (fausses) : On n’allume pas ’Hanouka ce soir-là ; On allume ’Hanouka après la sortie de Chabbat seulement ; On allume les bougies de Chabbat d’abord
    - Explication affichée : Une fois Chabbat accueilli, on ne peut plus allumer. On allume donc ’Hanouka juste avant les bougies de Chabbat, avec plus d’huile ou de plus grandes bougies, pour qu’elles brûlent jusqu’à une demi-heure après la sortie des étoiles.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 679:1 ; Michna Beroura 679
-168. **Les femmes ont-elles l’obligation des lumières de ’Hanouka ?** `h-allumage-9`
+278. **Les femmes ont-elles l’obligation des lumières de ’Hanouka ?** `h-allumage-9`
    - Réponse attendue : Oui, car elles aussi ont été sauvées par ce miracle
    - Autres réponses proposées (fausses) : Non ; Seulement si elles vivent seules, et sans bénédiction ; Seulement le dernier soir
    - Explication affichée : Elles ont part au miracle, et le miracle est venu aussi par une femme. Une femme mariée est acquittée par l’allumage de son mari ; une femme qui vit seule allume elle-même, avec les bénédictions.
@@ -933,31 +1587,31 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### ’Hanouka · niveau 3 : Les bénédictions
 
-169. **Combien de bénédictions dit-on le premier soir ?** `h-berakhot-1`
+279. **Combien de bénédictions dit-on le premier soir ?** `h-berakhot-1`
    - Réponse attendue : Trois
    - Autres réponses proposées (fausses) : Deux ; Une ; Quatre
    - Explication affichée : « Léhadlik ner ’Hanouka », « ché’assa nissim » et « Chéhé’héyanou ». Les autres soirs, seulement les deux premières.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 676:1 ; Siddour Edot haMizra’h
-170. **Comment se termine la première bénédiction, dans le siddour séfarade ?** `h-berakhot-2`
+280. **Comment se termine la première bénédiction, dans le siddour séfarade ?** `h-berakhot-2`
    - Réponse attendue : « … léhadlik ner ’Hanouka »
    - Autres réponses proposées (fausses) : « … léhadlik ner chel ’Hanouka » ; « … léhadlik ner chel Chabbat » ; « … al nétilat yadaïm »
    - Explication affichée : Les séfarades disent « léhadlik ner ’Hanouka » ; beaucoup d’ashkénazes disent « ner chel ’Hanouka ».
    - Source : Siddour Edot haMizra’h (allumage de ’Hanouka) · réponse selon l’usage séfarade
-171. **Que remercie-t-on dans « ché’assa nissim » ?** `h-berakhot-3`
+281. **Que remercie-t-on dans « ché’assa nissim » ?** `h-berakhot-3`
    - Réponse attendue : D.ieu, qui a fait des miracles pour nos pères, en ces jours-là, à cette époque
    - Autres réponses proposées (fausses) : D.ieu, qui nous a fait vivre jusqu’à ce moment ; D.ieu, qui crée les lumières du feu ; D.ieu, qui a donné la Torah
    - Explication affichée : La deuxième bénédiction rappelle le miracle ; c’est « Chéhé’héyanou » qui remercie d’être arrivé jusqu’à ce moment, et « boré méoré haèch » se dit à la Havdala.
    - Source : Siddour Edot haMizra’h ; Choulhan Aroukh, Ora’h ’Haïm 676:1
-172. **Le premier soir, selon le siddour séfarade : remettez dans l’ordre.** `h-berakhot-4`
+282. **Le premier soir, selon le siddour séfarade : remettez dans l’ordre.** `h-berakhot-4`
    - Réponse attendue : 1. Dire « léhadlik ner ’Hanouka » ; 2. Dire « ché’assa nissim » ; 3. Dire « Chéhé’héyanou » ; 4. Allumer la lumière ; 5. Dire « Hanérot halalou »
    - Explication affichée : Les bénédictions se disent avant d’allumer. Le siddour séfarade place « Hanérot halalou » après avoir allumé la première lumière ; les soirs suivants, on la dit en allumant les autres.
    - Source : Siddour Edot haMizra’h ; Choulhan Aroukh, Ora’h ’Haïm 676:4 · réponse selon l’usage séfarade
-173. **Quelqu’un n’a pas allumé le premier soir. Le deuxième soir, dit-il Chéhé’héyanou ?** `h-berakhot-5`
+283. **Quelqu’un n’a pas allumé le premier soir. Le deuxième soir, dit-il Chéhé’héyanou ?** `h-berakhot-5`
    - Réponse attendue : Oui : il la dit le premier soir où il allume
    - Autres réponses proposées (fausses) : Non : il l’a perdue ; Seulement s’il allume deux lumières ; Il la dit le dernier soir
    - Explication affichée : Chéhé’héyanou se dit la première fois que l’on allume pendant la fête, quel que soit le soir.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 676:1
-174. **Pourquoi allume-t-on aussi à la synagogue ?** `h-berakhot-6`
+284. **Pourquoi allume-t-on aussi à la synagogue ?** `h-berakhot-6`
    - Réponse attendue : Pour faire connaître le miracle en public
    - Autres réponses proposées (fausses) : Parce que ceux qui y allument sont quittes à la maison ; Pour éclairer la lecture de la Torah ; Parce que c’est le seul endroit où l’on dit le Hallel
    - Explication affichée : On allume à la synagogue, avec les bénédictions, entre Min’ha et Arvit, pour publier le miracle. Celui qui y a allumé doit quand même allumer chez lui.
@@ -965,22 +1619,22 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### ’Hanouka · niveau 4 : Le 10 Tévet
 
-175. **Quel événement rappelle le jeûne du 10 Tévet ?** `h-tevet-1`
+285. **Quel événement rappelle le jeûne du 10 Tévet ?** `h-tevet-1`
    - Réponse attendue : Le début du siège de Jérusalem par Nabuchodonosor
    - Autres réponses proposées (fausses) : La destruction du premier Temple ; Le décret de Haman ; La mort de Moché
    - Explication affichée : Le 10 Tévet, le roi de Babylone commença le siège de Jérusalem : le début de la chute, qui mena à la destruction du Temple.
    - Source : Melakhim II 25:1 ; Yé’hezkel 24:1-2
-176. **De quand à quand jeûne-t-on le 10 Tévet ?** `h-tevet-2`
+286. **De quand à quand jeûne-t-on le 10 Tévet ?** `h-tevet-2`
    - Réponse attendue : De l’aube à la sortie des étoiles
    - Autres réponses proposées (fausses) : Du coucher du soleil la veille à la sortie des étoiles ; Du lever au coucher du soleil ; De minuit à midi
    - Explication affichée : C’est un des petits jeûnes : il commence à l’aube et finit à la sortie des étoiles.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 550:2
-177. **Qu’ajoute-t-on dans la prière d’un jour de jeûne public ?** `h-tevet-5`
+287. **Qu’ajoute-t-on dans la prière d’un jour de jeûne public ?** `h-tevet-5`
    - Réponse attendue : « Anénou », et l’on lit « Vaye’hal » à la Torah
    - Autres réponses proposées (fausses) : Le Hallel complet ; Al hanissim ; Ya’alé véyavo
    - Explication affichée : « Réponds-nous (anénou) au jour de notre jeûne » s’ajoute à la Amida. À Min’ha, on lit à la Torah le passage où Moché implore D.ieu après la faute du veau d’or.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 565 et 566
-178. **En Israël, quel souvenir le grand rabbinat a-t-il fixé au 10 Tévet ?** `h-tevet-6`
+288. **En Israël, quel souvenir le grand rabbinat a-t-il fixé au 10 Tévet ?** `h-tevet-6`
    - Réponse attendue : Le Kaddich général pour les victimes de la Shoah dont on ne connaît pas la date de décès
    - Autres réponses proposées (fausses) : La fête de l’indépendance ; La fin de la guerre des Six Jours ; La naissance de Rachi
    - Explication affichée : Depuis 1949, c’est le « Yom haKaddich haKelali » : on dit le Kaddich et l’on étudie pour ceux dont on ignore le jour de la mort.
@@ -988,64 +1642,64 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### Les Hasmonéens · niveau 1 : La révolte
 
-179. **Quel roi grec a persécuté les Juifs à l’époque de ’Hanouka ?** `hs-revolte-1`
+289. **Quel roi grec a persécuté les Juifs à l’époque de ’Hanouka ?** `hs-revolte-1`
    - Réponse attendue : Antiochos IV
    - Autres réponses proposées (fausses) : Alexandre le Grand ; Ptolémée Ier ; Cyrus
    - Explication affichée : Antiochos IV, roi séleucide de Syrie, profane le Temple et interdit la pratique juive vers 167 avant l’ère commune.
    - Source : Maccabées I, 1 ; Méguilat Antiochos
-180. **Quels commandements les décrets grecs ont-ils interdits ?** `hs-revolte-2`
+290. **Quels commandements les décrets grecs ont-ils interdits ?** `hs-revolte-2`
    - Réponse attendue : Le Chabbat, la circoncision et Roch ’Hodech
    - Autres réponses proposées (fausses) : La tsédaka et la prière ; Les sacrifices seulement ; Aucun : ils voulaient seulement un impôt
    - Explication affichée : Ils visaient ce qui rythme et distingue la vie juive : le Chabbat, la brit mila et la sanctification du mois, et ils interdisaient l’étude de la Torah.
    - Source : Méguilat Antiochos ; Rambam, lois de ’Hanouka 3:1
-181. **Qui a déclenché la révolte ?** `hs-revolte-3`
+291. **Qui a déclenché la révolte ?** `hs-revolte-3`
    - Réponse attendue : Matityahou, fils de Yo’hanan, le Cohen, et ses fils
    - Autres réponses proposées (fausses) : Le roi David ; Ezra le scribe ; Rabbi Akiva
    - Explication affichée : Al hanissim le nomme : « Matityahou, fils de Yo’hanan, Cohen Gadol, l’Hasmonéen, et ses fils ».
    - Source : Al hanissim ; Maccabées I, 2
-182. **Dans quelle ville la révolte a-t-elle commencé ?** `hs-revolte-4`
+292. **Dans quelle ville la révolte a-t-elle commencé ?** `hs-revolte-4`
    - Réponse attendue : Modiïn
    - Autres réponses proposées (fausses) : Jérusalem ; Tibériade ; Hébron
    - Explication affichée : À Modiïn, Matityahou refuse d’offrir un sacrifice idolâtre et appelle : « Qui est pour D.ieu, à moi ! »
    - Source : Maccabées I, 2
-183. **Quel fils de Matityahou a pris la tête des combattants ?** `hs-revolte-5`
+293. **Quel fils de Matityahou a pris la tête des combattants ?** `hs-revolte-5`
    - Réponse attendue : Yehouda, surnommé le Maccabi
    - Autres réponses proposées (fausses) : Chimon ; Yo’hanan ; Eléazar
    - Explication affichée : Yehouda haMaccabi mène la guerre après la mort de son père. On explique « Maccabi » par « marteau », ou par les initiales de « Mi kamokha baélim Hachem » (« qui est comme Toi parmi les puissants, ô D.ieu »).
    - Source : Maccabées I, 3
-184. **Remettez l’histoire de ’Hanouka dans l’ordre.** `hs-revolte-6`
+294. **Remettez l’histoire de ’Hanouka dans l’ordre.** `hs-revolte-6`
    - Réponse attendue : 1. Antiochos interdit la pratique juive ; 2. Matityahou se soulève à Modiïn ; 3. Yehouda haMaccabi remporte ses victoires ; 4. Le Temple est purifié ; 5. La fiole d’huile brûle huit jours
    - Explication affichée : La victoire militaire permet de reprendre et purifier le Temple, le 25 Kislev ; c’est en rallumant la ménora que se produit le miracle de l’huile.
    - Source : Maccabées I, 1 à 4 ; Chabbat 21b
 
 ### Les Hasmonéens · niveau 2 : Le sens de ’Hanouka
 
-185. **Que signifie le mot « ’Hanouka » ?** `hs-sens-1`
+295. **Que signifie le mot « ’Hanouka » ?** `hs-sens-1`
    - Réponse attendue : Inauguration
    - Autres réponses proposées (fausses) : Lumière ; Victoire ; Huile
    - Explication affichée : L’inauguration, ou nouvelle dédicace, du Temple et de son autel. On lit aussi ’Hanou-Kah : « ils se sont reposés le 25 » (kaf-hé vaut 25).
    - Source : Tour, Ora’h ’Haïm 670 ; Maccabées I, 4
-186. **Comment Al hanissim décrit-il la victoire ?** `hs-sens-2`
+296. **Comment Al hanissim décrit-il la victoire ?** `hs-sens-2`
    - Réponse attendue : Les forts livrés aux faibles, les nombreux aux peu nombreux
    - Autres réponses proposées (fausses) : Une victoire facile, sans combat ; Une victoire obtenue grâce à une alliance avec Rome ; Une victoire due au nombre des combattants
    - Explication affichée : « Tu as livré les forts aux mains des faibles, les nombreux aux mains des peu nombreux, les impurs aux mains des purs… » : la victoire elle-même était un miracle.
    - Source : Al hanissim
-187. **Combien de fils avait Matityahou ?** `hs-sens-3`
+297. **Combien de fils avait Matityahou ?** `hs-sens-3`
    - Réponse attendue : Cinq
    - Autres réponses proposées (fausses) : Trois ; Sept ; Douze
    - Explication affichée : Yo’hanan, Chimon, Yehouda, Eléazar et Yonathan.
    - Source : Maccabées I, 2:2-5
-188. **Selon le Rambam, que retrouva Israël après la victoire des Hasmonéens ?** `hs-sens-4`
+298. **Selon le Rambam, que retrouva Israël après la victoire des Hasmonéens ?** `hs-sens-4`
    - Réponse attendue : Sa royauté, pour plus de deux cents ans
    - Autres réponses proposées (fausses) : L’arche d’alliance ; Les dix tribus perdues ; Le don de prophétie
    - Explication affichée : Les Hasmonéens rétablissent un royaume juif, jusqu’à la destruction du second Temple, plus de deux siècles plus tard.
    - Source : Rambam, lois de ’Hanouka 3:1
-189. **Quelle héroïne est associée à ’Hanouka, et à l’usage de manger des laitages ?** `hs-sens-5`
+299. **Quelle héroïne est associée à ’Hanouka, et à l’usage de manger des laitages ?** `hs-sens-5`
    - Réponse attendue : Yehoudit
    - Autres réponses proposées (fausses) : Esther ; Devora ; Ruth
    - Explication affichée : La tradition raconte que Yehoudit fit manger du fromage au chef ennemi, puis le tua quand il s’endormit. D’où l’usage de certains de manger des laitages à ’Hanouka.
    - Source : Rama, Ora’h ’Haïm 670:2 ; Kol Bo
-190. **Pourquoi a-t-on cherché une fiole d’huile encore scellée ?** `hs-sens-6`
+300. **Pourquoi a-t-on cherché une fiole d’huile encore scellée ?** `hs-sens-6`
    - Réponse attendue : Les Grecs avaient rendu impures toutes les autres huiles du Temple
    - Autres réponses proposées (fausses) : Il n’y avait plus d’oliviers en Judée ; Les autres fioles avaient été volées ; L’huile scellée était plus parfumée
    - Explication affichée : En entrant dans le Temple, les Grecs avaient rendu impures les huiles : seule une fiole scellée par le Cohen Gadol était sûre.
@@ -1053,27 +1707,27 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### Pourim · niveau 1 : Le jeûne d’Esther et Zakhor
 
-191. **Quel jour tombe le jeûne d’Esther, d’habitude ?** `p-jeune-1`
+301. **Quel jour tombe le jeûne d’Esther, d’habitude ?** `p-jeune-1`
    - Réponse attendue : Le 13 Adar, la veille de Pourim
    - Autres réponses proposées (fausses) : Le 14 Adar, le jour de Pourim ; Le 10 Tévet ; Le 1er Adar
    - Explication affichée : Le 13 Adar, le jour où les Juifs devaient affronter leurs ennemis. Une année de deux mois d’Adar, Pourim et le jeûne tombent en Adar II.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 686:2
-192. **Le 13 Adar tombe un Chabbat. Quand jeûne-t-on ?** `p-jeune-2`
+302. **Le 13 Adar tombe un Chabbat. Quand jeûne-t-on ?** `p-jeune-2`
    - Réponse attendue : Le jeudi qui précède
    - Autres réponses proposées (fausses) : Le vendredi ; Le dimanche suivant ; Le Chabbat même
    - Explication affichée : On ne jeûne pas le Chabbat, et le vendredi on prépare Chabbat : le jeûne est avancé au jeudi.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 686:2
-193. **En souvenir de quoi jeûne-t-on le 13 Adar ?** `p-jeune-3`
+303. **En souvenir de quoi jeûne-t-on le 13 Adar ?** `p-jeune-3`
    - Réponse attendue : Du jeûne des Juifs le jour où ils durent combattre leurs ennemis
    - Autres réponses proposées (fausses) : De la destruction du Temple ; De la mort de Moché ; Du siège de Jérusalem
    - Explication affichée : Les Juifs jeûnaient et priaient le jour de la bataille, comme Esther avait jeûné trois jours avant d’aller voir le roi. On rappelle ainsi que D.ieu écoute ceux qui se tournent vers Lui dans la détresse.
    - Source : Michna Beroura 686:2 ; Esther 4:16
-194. **De quand à quand dure le jeûne d’Esther ?** `p-jeune-4`
+304. **De quand à quand dure le jeûne d’Esther ?** `p-jeune-4`
    - Réponse attendue : De l’aube à la sortie des étoiles
    - Autres réponses proposées (fausses) : Du coucher du soleil la veille à la sortie des étoiles ; Du lever au coucher du soleil ; De minuit à midi
    - Explication affichée : Comme les autres petits jeûnes (sauf Kippour et le 9 Av), il commence à l’aube (’alot ha-cha’har) et finit à la sortie des étoiles.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 562 et 686
-195. **Le Chabbat qui précède Pourim, on lit en plus la section « Zakhor ». Que demande-t-elle ?** `p-jeune-7`
+305. **Le Chabbat qui précède Pourim, on lit en plus la section « Zakhor ». Que demande-t-elle ?** `p-jeune-7`
    - Réponse attendue : De se souvenir de ce qu’Amalek a fait au peuple d’Israël
    - Autres réponses proposées (fausses) : De se souvenir de la sortie d’Égypte ; De se souvenir du Chabbat ; De se souvenir de Myriam
    - Explication affichée : « Souviens-toi de ce que t’a fait Amalek. » Haman descendait d’Agag, roi d’Amalek : on lit ce passage juste avant Pourim. L’entendre est une obligation de la Torah selon beaucoup de décisionnaires.
@@ -1081,32 +1735,32 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### Pourim · niveau 2 : La lecture de la Méguila
 
-196. **Combien de fois lit-on la Méguila à Pourim ?** `p-meguila-1`
+306. **Combien de fois lit-on la Méguila à Pourim ?** `p-meguila-1`
    - Réponse attendue : Deux fois : le soir et le jour
    - Autres réponses proposées (fausses) : Une fois, le matin ; Une fois, le soir ; Trois fois, à chaque prière
    - Explication affichée : On l’entend le soir, puis on l’entend de nouveau le jour.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 687:1
-197. **Les femmes sont-elles obligées d’entendre la Méguila ?** `p-meguila-2`
+307. **Les femmes sont-elles obligées d’entendre la Méguila ?** `p-meguila-2`
    - Réponse attendue : Oui, car elles aussi ont été sauvées par ce miracle
    - Autres réponses proposées (fausses) : Non ; Seulement le soir ; Seulement si elles sont mariées
    - Explication affichée : Les femmes étaient concernées par le décret et ont eu part au miracle, qui est même venu par une femme, Esther.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 689:1 ; Méguila 4a
-198. **Quelqu’un a manqué un mot pendant la lecture. Qu’en est-il ?** `p-meguila-3`
+308. **Quelqu’un a manqué un mot pendant la lecture. Qu’en est-il ?** `p-meguila-3`
    - Réponse attendue : Il doit entendre chaque mot : il rattrape le mot manqué, au besoin en le lisant dans un livre
    - Autres réponses proposées (fausses) : Ce n’est pas grave, il est quitte ; Il doit attendre l’année prochaine ; Il dit seulement la bénédiction finale
    - Explication affichée : Il faut entendre toute la Méguila, mot après mot. Celui qui a manqué un mot le lit aussitôt lui-même, même dans un livre imprimé, et rattrape le lecteur.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 690 ; Michna Beroura 690
-199. **Sur quoi est écrite la Méguila que l’on lit ?** `p-meguila-4`
+309. **Sur quoi est écrite la Méguila que l’on lit ?** `p-meguila-4`
    - Réponse attendue : Sur un rouleau de parchemin, à l’encre, comme un séfer Torah
    - Autres réponses proposées (fausses) : Sur du papier imprimé ; Sur des tablettes de pierre ; Sur n’importe quel support
    - Explication affichée : Une Méguila valable est écrite à la main, à l’encre, sur parchemin. Le lecteur la déploie entièrement, « comme une lettre », car le livre d’Esther est appelé une lettre (iguéret).
    - Source : Choulhan Aroukh, Ora’h ’Haïm 690:17 et 691:1
-200. **Comment lit-on les noms des dix fils de Haman ?** `p-meguila-6`
+310. **Comment lit-on les noms des dix fils de Haman ?** `p-meguila-6`
    - Réponse attendue : D’un seul souffle
    - Autres réponses proposées (fausses) : Lentement, un par un, en s’arrêtant ; En chantant ; On ne les lit pas
    - Explication affichée : Ils ont été pendus ensemble : on lit leurs noms d’une seule respiration.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 690:15 ; Méguila 16b
-201. **Pourquoi Jérusalem fête-t-elle Pourim le 15 Adar (Chouchan Pourim) ?** `p-meguila-7`
+311. **Pourquoi Jérusalem fête-t-elle Pourim le 15 Adar (Chouchan Pourim) ?** `p-meguila-7`
    - Réponse attendue : Les villes entourées d’une muraille depuis Yehochoua fêtent Pourim le 15, comme Chouchan
    - Autres réponses proposées (fausses) : Parce que la Méguila y a été écrite ; Parce qu’il y fait plus chaud ; Pour ne pas fêter Pourim en même temps que le reste du monde
    - Explication affichée : À Chouchan, la capitale, les Juifs se sont battus aussi le 14 et se sont reposés le 15. Pour honorer la Terre d’Israël, les Sages ont lié la date aux villes fortifiées depuis l’époque de Yehochoua : Jérusalem en est une.
@@ -1114,27 +1768,27 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### Pourim · niveau 3 : La joie et le festin
 
-202. **Quelles sont les quatre mitsvot de Pourim ?** `p-festin-1`
+312. **Quelles sont les quatre mitsvot de Pourim ?** `p-festin-1`
    - Réponse attendue : La Méguila, le festin, les colis aux amis, les dons aux pauvres
    - Autres réponses proposées (fausses) : La Méguila, le jeûne, les bougies, le Hallel ; Le festin, les déguisements, le Hallel, la soucca ; La Méguila, les bougies, la matsa, le chofar
    - Explication affichée : Le livre d’Esther demande d’en faire des « jours de festin et de joie, d’envoi de portions l’un à l’autre et de dons aux pauvres » ; s’y ajoute la lecture de la Méguila. On ne dit pas le Hallel à Pourim : la lecture de la Méguila en tient lieu.
    - Source : Esther 9:22 ; Méguila 14a ; Choulhan Aroukh, Ora’h ’Haïm 687 à 695
-203. **Quand prend-on le festin de Pourim (la séouda) ?** `p-festin-2`
+313. **Quand prend-on le festin de Pourim (la séouda) ?** `p-festin-2`
    - Réponse attendue : Le jour de Pourim
    - Autres réponses proposées (fausses) : Le soir de Pourim ; La veille au soir, après le jeûne ; Le lendemain
    - Explication affichée : Le festin se fait de jour. Un repas pris le soir de Pourim est une joie, mais il ne remplit pas l’obligation. Beaucoup le commencent après Min’ha, en veillant à en faire l’essentiel avant le coucher du soleil.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 695:1-2
-204. **On a oublié « Al hanissim » dans la Amida de Pourim. Que fait-on ?** `p-festin-4`
+314. **On a oublié « Al hanissim » dans la Amida de Pourim. Que fait-on ?** `p-festin-4`
    - Réponse attendue : On ne recommence pas la Amida
    - Autres réponses proposées (fausses) : On recommence toute la Amida ; On recommence depuis le début de la prière ; On le dit après Alénou
    - Explication affichée : Al hanissim rappelle le miracle ; celui qui l’a oublié et a terminé la bénédiction ne revient pas en arrière. Même chose dans le Birkat haMazon.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 693:2 et 695:3
-205. **Peut-on travailler le jour de Pourim ?** `p-festin-5`
+315. **Peut-on travailler le jour de Pourim ?** `p-festin-5`
    - Réponse attendue : Ce n’est pas interdit comme un jour de fête, mais on évite de travailler : on n’en voit pas de bénédiction
    - Autres réponses proposées (fausses) : Non, c’est interdit comme le Chabbat ; Oui, sans aucune réserve ; Seulement le matin
    - Explication affichée : Pourim n’est pas un Yom Tov. Mais les Sages disent que celui qui travaille à Pourim n’en voit pas de bénédiction : on se consacre à la fête. Un travail pour la fête elle-même, ou pour éviter une perte, reste permis.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 696:1
-206. **Une année de deux mois d’Adar, que fait-on le 14 Adar I (Pourim Katan) ?** `p-festin-6`
+316. **Une année de deux mois d’Adar, que fait-on le 14 Adar I (Pourim Katan) ?** `p-festin-6`
    - Réponse attendue : On ne lit pas la Méguila, mais on ne dit pas Ta’hanoun et l’on ajoute un peu de joie
    - Autres réponses proposées (fausses) : On fait tout comme à Pourim ; On jeûne ; Rien ne change
    - Explication affichée : Pourim se fête en Adar II, le mois le plus proche de Nissan, mois de la délivrance. Le 14 Adar I garde un peu de la fête : pas de Ta’hanoun, et il est bien de faire un repas un peu plus riche.
@@ -1142,32 +1796,32 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### Pourim · niveau 4 : Les colis et les dons aux pauvres
 
-207. **Que faut-il envoyer au minimum pour les « michloa’h manot » ?** `p-dons-1`
+317. **Que faut-il envoyer au minimum pour les « michloa’h manot » ?** `p-dons-1`
    - Réponse attendue : Deux mets différents à une même personne
    - Autres réponses proposées (fausses) : Un mets à deux personnes ; Une somme d’argent à un ami ; Un cadeau à chaque voisin
    - Explication affichée : « Envoyer des portions l’un à l’autre » : deux portions (au pluriel) à une personne (« l’un à l’autre ») suffisent. Il est beau d’en envoyer davantage.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 695:4 ; Méguila 7a
-208. **Que met-on dans les michloa’h manot ?** `p-dons-2`
+318. **Que met-on dans les michloa’h manot ?** `p-dons-2`
    - Réponse attendue : De la nourriture ou de la boisson, prête à être consommée
    - Autres réponses proposées (fausses) : Des vêtements ; De l’argent ; Des livres
    - Explication affichée : Ce sont des « portions » : des mets que le destinataire peut servir à son festin. Des vêtements ou de l’argent ne conviennent pas pour cette mitsva.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 695:4 ; Michna Beroura 695
-209. **Combien de pauvres faut-il aider au minimum (« matanot laévionim ») ?** `p-dons-3`
+319. **Combien de pauvres faut-il aider au minimum (« matanot laévionim ») ?** `p-dons-3`
    - Réponse attendue : Deux pauvres, un don à chacun
    - Autres réponses proposées (fausses) : Un seul pauvre ; Dix pauvres ; Autant que de membres de la famille
    - Explication affichée : « Des dons aux pauvres » : au moins un don à chacun de deux pauvres, de quoi leur permettre de faire la fête.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 694:1
-210. **À Pourim, faut-il vérifier que celui qui tend la main est vraiment pauvre ?** `p-dons-4`
+320. **À Pourim, faut-il vérifier que celui qui tend la main est vraiment pauvre ?** `p-dons-4`
    - Réponse attendue : Non : on donne à quiconque tend la main
    - Autres réponses proposées (fausses) : Oui, toujours ; Seulement si on le connaît ; On ne donne qu’aux institutions
    - Explication affichée : Ce jour-là, on ne fait pas d’enquête : on donne à tous ceux qui demandent.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 694:3
-211. **S’il faut choisir, à quoi vaut-il mieux consacrer son argent à Pourim ?** `p-dons-5`
+321. **S’il faut choisir, à quoi vaut-il mieux consacrer son argent à Pourim ?** `p-dons-5`
    - Réponse attendue : Aux dons aux pauvres
    - Autres réponses proposées (fausses) : Au festin ; Aux michloa’h manot ; Aux déguisements
    - Explication affichée : Le Rambam enseigne qu’il n’est pas de plus grande joie que de réjouir le cœur des pauvres, des orphelins, des veuves et des convertis : mieux vaut donner davantage aux pauvres que d’enrichir son festin ou ses colis.
    - Source : Rambam, lois de la Méguila 2:17
-212. **Quand donne-t-on les michloa’h manot et les dons aux pauvres ?** `p-dons-6`
+322. **Quand donne-t-on les michloa’h manot et les dons aux pauvres ?** `p-dons-6`
    - Réponse attendue : Le jour de Pourim
    - Autres réponses proposées (fausses) : Le soir de Pourim ; Pendant le jeûne d’Esther ; N’importe quand dans le mois d’Adar
    - Explication affichée : Ces mitsvot se font le jour de Pourim, comme le festin. Donner de l’argent aux pauvres avant Pourim est bien, à condition qu’il leur parvienne le jour même.
@@ -1175,64 +1829,64 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### La Méguila d’Esther · niveau 1 : L’histoire d’Esther
 
-213. **Quel roi règne au début de la Méguila ?** `e-histoire-1`
+323. **Quel roi règne au début de la Méguila ?** `e-histoire-1`
    - Réponse attendue : A’hachvéroch (Assuérus)
    - Autres réponses proposées (fausses) : Nabuchodonosor ; Cyrus ; Pharaon
    - Explication affichée : A’hachvéroch règne sur cent vingt-sept provinces, « de l’Inde à l’Éthiopie », depuis sa capitale, Chouchan.
    - Source : Esther 1:1-2
-214. **Pourquoi la reine Vachti est-elle répudiée ?** `e-histoire-2`
+324. **Pourquoi la reine Vachti est-elle répudiée ?** `e-histoire-2`
    - Réponse attendue : Elle refuse de paraître au festin du roi
    - Autres réponses proposées (fausses) : Elle a comploté contre le roi ; Elle a refusé de se convertir ; Elle a quitté le palais
    - Explication affichée : Le roi la fait appeler au septième jour du festin ; elle refuse de venir. Ses conseillers lui recommandent de choisir une autre reine.
    - Source : Esther 1:10-19
-215. **Quel est le nom hébreu d’Esther ?** `e-histoire-3`
+325. **Quel est le nom hébreu d’Esther ?** `e-histoire-3`
    - Réponse attendue : Hadassa
    - Autres réponses proposées (fausses) : Myriam ; Tamar ; Noémi
    - Explication affichée : Hadassa, « le myrte ». Orpheline, elle est élevée par son cousin Mordekhaï.
    - Source : Esther 2:7
-216. **De quelle tribu est Mordekhaï ?** `e-histoire-4`
+326. **De quelle tribu est Mordekhaï ?** `e-histoire-4`
    - Réponse attendue : Binyamin
    - Autres réponses proposées (fausses) : Yehouda ; Lévi ; Efraïm
    - Explication affichée : « Un homme juif, Mordekhaï, fils de Yaïr, fils de Chim’i, fils de Kich, de la tribu de Binyamin. »
    - Source : Esther 2:5
-217. **Quel complot Mordekhaï déjoue-t-il ?** `e-histoire-5`
+327. **Quel complot Mordekhaï déjoue-t-il ?** `e-histoire-5`
    - Réponse attendue : Celui de Bigtan et Térech, qui voulaient tuer le roi
    - Autres réponses proposées (fausses) : Celui de Haman contre Esther ; Celui de Vachti contre le roi ; Celui des Perses contre les Mèdes
    - Explication affichée : Mordekhaï l’apprend, Esther prévient le roi au nom de Mordekhaï, et l’affaire est inscrite dans les chroniques du roi.
    - Source : Esther 2:21-23
-218. **Remettez l’histoire dans l’ordre.** `e-histoire-6`
+328. **Remettez l’histoire dans l’ordre.** `e-histoire-6`
    - Réponse attendue : 1. Vachti est répudiée ; 2. Esther devient reine ; 3. Mordekhaï déjoue le complot contre le roi ; 4. Haman obtient un décret contre les Juifs ; 5. Esther invite le roi et Haman à un festin ; 6. Haman est pendu
    - Explication affichée : Chaque étape prépare la suivante, et la délivrance est en place avant même que le danger apparaisse.
    - Source : Esther 1 à 7
 
 ### La Méguila d’Esther · niveau 2 : Le sens de Pourim
 
-219. **Pourquoi Mordekhaï refuse-t-il de se prosterner devant Haman ?** `e-sens-1`
+329. **Pourquoi Mordekhaï refuse-t-il de se prosterner devant Haman ?** `e-sens-1`
    - Réponse attendue : Parce qu’il est juif : il ne se prosterne que devant D.ieu
    - Autres réponses proposées (fausses) : Parce qu’il ne le connaît pas ; Parce que le roi l’a interdit ; Parce qu’il est malade
    - Explication affichée : Aux serviteurs du roi qui lui demandent pourquoi, Mordekhaï répond qu’il est juif. Furieux, Haman décide de s’en prendre à tout le peuple.
    - Source : Esther 3:2-6
-220. **D’où vient le nom « Pourim » ?** `e-sens-2`
+330. **D’où vient le nom « Pourim » ?** `e-sens-2`
    - Réponse attendue : Du « pour », le sort que Haman a tiré pour choisir la date
    - Autres réponses proposées (fausses) : Du mot « pur » ; Du nom d’une ville perse ; Du nom de la mère d’Esther
    - Explication affichée : Haman tire au sort le jour où il frappera les Juifs : le sort tombe sur le 13 Adar. La fête garde le nom de ce sort (« pour », au pluriel « pourim »).
    - Source : Esther 3:7 et 9:24-26
-221. **De quel peuple Haman descend-il ?** `e-sens-3`
+331. **De quel peuple Haman descend-il ?** `e-sens-3`
    - Réponse attendue : D’Amalek, par Agag
    - Autres réponses proposées (fausses) : De Moav ; D’Égypte ; De Babylone
    - Explication affichée : Haman est appelé « l’Agaguite » : il descend d’Agag, roi d’Amalek. D’où la lecture de Zakhor juste avant Pourim.
    - Source : Esther 3:1 ; Chemouel I 15
-222. **Que dit Esther avant d’aller voir le roi sans y être appelée ?** `e-sens-4`
+332. **Que dit Esther avant d’aller voir le roi sans y être appelée ?** `e-sens-4`
    - Réponse attendue : « Jeûnez pour moi trois jours… et si je dois périr, je périrai »
    - Autres réponses proposées (fausses) : « Le roi m’aime, je ne crains rien » ; « Mordekhaï ira à ma place » ; « Attendons que le roi m’appelle »
    - Explication affichée : Entrer chez le roi sans être appelé était passible de mort. Esther demande à tous les Juifs de Chouchan de jeûner pour elle, puis elle y va.
    - Source : Esther 4:16
-223. **Que fait le roi, la nuit où il ne trouve pas le sommeil ?** `e-sens-5`
+333. **Que fait le roi, la nuit où il ne trouve pas le sommeil ?** `e-sens-5`
    - Réponse attendue : Il se fait lire les chroniques du royaume
    - Autres réponses proposées (fausses) : Il se promène dans le jardin ; Il convoque Haman ; Il écrit une lettre à Esther
    - Explication affichée : Il y découvre que Mordekhaï lui a sauvé la vie sans être récompensé ; au matin, Haman doit lui-même honorer Mordekhaï.
    - Source : Esther 6:1-11
-224. **Quel nom n’apparaît jamais dans la Méguila ?** `e-sens-6`
+334. **Quel nom n’apparaît jamais dans la Méguila ?** `e-sens-6`
    - Réponse attendue : Le Nom de D.ieu
    - Autres réponses proposées (fausses) : Le nom de Haman ; Le nom de Mordekhaï ; Le nom de Chouchan
    - Explication affichée : D.ieu agit de façon cachée, à travers des événements qui semblent naturels. Le Talmud rapproche le nom d’Esther du verset « je cacherai (astir) Ma face ».
@@ -1240,32 +1894,32 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### Pessah · niveau 1 : Le ’hamets
 
-225. **Qu’est-ce que le ’hamets ?** `ps-hamets-1`
+335. **Qu’est-ce que le ’hamets ?** `ps-hamets-1`
    - Réponse attendue : Une des cinq céréales, mêlée d’eau, qui a levé
    - Autres réponses proposées (fausses) : Toute nourriture qui contient du sucre ; Le pain seulement, pas les gâteaux ; Tout aliment acheté dans un magasin non cacher
    - Explication affichée : Blé, orge, épeautre, seigle ou avoine : une pâte de ces céréales et d’eau, laissée sans être travaillée environ 18 minutes, fermente et devient ’hamets.
    - Source : Pessa’him 35a ; Choulhan Aroukh, Ora’h ’Haïm 453 et 459:2
-226. **Quels sont les deux interdits de la Torah sur le ’hamets pendant Pessah ?** `ps-hamets-2`
+336. **Quels sont les deux interdits de la Torah sur le ’hamets pendant Pessah ?** `ps-hamets-2`
    - Réponse attendue : En manger, et en posséder (qu’il ne soit ni vu ni trouvé chez soi)
    - Autres réponses proposées (fausses) : En manger, et en parler ; En toucher, et en acheter pour d’autres ; En sentir l’odeur, et en voir
    - Explication affichée : « Il ne sera pas mangé de ’hamets » et « il ne sera vu chez toi ni ’hamets ni levain » (bal yéraé ou bal yimatsé). D’où la recherche, la destruction et la vente du ’hamets.
    - Source : Chemot 12:19-20 et 13:3-7
-227. **Jusqu’à quand peut-on manger du ’hamets la veille de Pessah ?** `ps-hamets-3`
+337. **Jusqu’à quand peut-on manger du ’hamets la veille de Pessah ?** `ps-hamets-3`
    - Réponse attendue : Jusqu’à la fin de la quatrième heure du jour (en heures proportionnelles)
    - Autres réponses proposées (fausses) : Jusqu’au coucher du soleil ; Jusqu’à midi pile ; Jusqu’au début du Séder
    - Explication affichée : Les heures se comptent en douzièmes de la journée (heures proportionnelles) : on cesse de manger du ’hamets à la fin de la quatrième, et on le brûle avant la fin de la cinquième. Les horaires du jour sont dans l’écran Zmanim.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 443:1
-228. **Du ’hamets qu’un Juif a gardé chez lui pendant Pessah, sans le vendre : peut-on en profiter après la fête ?** `ps-hamets-5`
+338. **Du ’hamets qu’un Juif a gardé chez lui pendant Pessah, sans le vendre : peut-on en profiter après la fête ?** `ps-hamets-5`
    - Réponse attendue : Non : il reste interdit pour toujours
    - Autres réponses proposées (fausses) : Oui, dès la sortie de la fête ; Oui, après une semaine ; Seulement pour le donner à un animal
    - Explication affichée : Les Sages ont interdit le « ’hamets sur lequel Pessah est passé », pour que personne ne soit tenté de garder son ’hamets. D’où l’attention, après la fête, à n’acheter que dans des magasins qui ont vendu leur ’hamets.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 448:3
-229. **Comment rend-on cachères pour Pessah des casseroles en métal utilisées toute l’année ?** `ps-hamets-6`
+339. **Comment rend-on cachères pour Pessah des casseroles en métal utilisées toute l’année ?** `ps-hamets-6`
    - Réponse attendue : Par la hag’ala : on les plonge dans l’eau bouillante, après les avoir nettoyées
    - Autres réponses proposées (fausses) : En les lavant au savon ; En les laissant 24 heures au soleil ; Il n’existe aucun moyen
    - Explication affichée : Un ustensile rend ce qu’il a absorbé de la même façon qu’il l’a absorbé : ce qui a servi dans l’eau bouillante se cachérise à l’eau bouillante (hag’ala), ce qui a servi directement sur le feu, comme une grille, au feu (liboun).
    - Source : Choulhan Aroukh, Ora’h ’Haïm 451
-230. **Selon Maran, que faut-il faire à la vaisselle en verre utilisée avec du ’hamets ?** `ps-hamets-7`
+340. **Selon Maran, que faut-il faire à la vaisselle en verre utilisée avec du ’hamets ?** `ps-hamets-7`
    - Réponse attendue : La laver soigneusement : le verre n’absorbe pas
    - Autres réponses proposées (fausses) : La jeter ; La plonger dans l’eau bouillante trois fois ; La passer au feu
    - Explication affichée : Pour Maran, le verre lisse n’absorbe rien : un bon lavage suffit. Les ashkénazes, suivant le Rama, ne cachérisent pas le verre pour Pessah et en gardent un à part.
@@ -1273,37 +1927,37 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### Pessah · niveau 2 : La recherche, la vente et la veille
 
-231. **Quand fait-on la recherche du ’hamets (bedikat ’hamets) ?** `ps-veille-1`
+341. **Quand fait-on la recherche du ’hamets (bedikat ’hamets) ?** `ps-veille-1`
    - Réponse attendue : Le soir du 14 Nissan, à la nuit tombée
    - Autres réponses proposées (fausses) : Le matin du 14 Nissan ; Le premier soir de Pessah ; Un mois avant Pessah
    - Explication affichée : Au début de la nuit du 14 Nissan, quand on est chez soi et que la lumière d’une bougie permet de bien chercher dans les coins.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 431:1 et 433:1
-232. **Quelle bénédiction dit-on avant la recherche ?** `ps-veille-2`
+342. **Quelle bénédiction dit-on avant la recherche ?** `ps-veille-2`
    - Réponse attendue : « … al bi’our ’hamets »
    - Autres réponses proposées (fausses) : « … al bedikat ’hamets » ; « … Chéhé’héyanou » ; Aucune
    - Explication affichée : On dit « sur la destruction du ’hamets » : la recherche en est la première étape, et la bénédiction couvre aussi ce qu’on brûlera le lendemain.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 432:1
-233. **Après la recherche, que dit-on ?** `ps-veille-3`
+343. **Après la recherche, que dit-on ?** `ps-veille-3`
    - Réponse attendue : Une annulation du ’hamets (« kol ’hamira »), dans une langue que l’on comprend
    - Autres réponses proposées (fausses) : Le Hallel ; Les dix commandements ; Rien jusqu’au lendemain
    - Explication affichée : On déclare que tout ’hamets qu’on n’aurait pas trouvé est sans valeur, « comme la poussière de la terre ». Il faut comprendre ce que l’on dit : on peut le dire en français. Le matin, après avoir brûlé le ’hamets, on fait une seconde annulation.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 434:2
-234. **Cette année, la veille de Pessah tombe un Chabbat. Quand fait-on la recherche ?** `ps-veille-4`
+344. **Cette année, la veille de Pessah tombe un Chabbat. Quand fait-on la recherche ?** `ps-veille-4`
    - Réponse attendue : Le jeudi soir
    - Autres réponses proposées (fausses) : Le vendredi soir ; Le Chabbat soir ; On ne la fait pas
    - Explication affichée : On ne peut pas chercher à la bougie le vendredi soir, déjà Chabbat : on avance la recherche au jeudi soir.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 444:1
-235. **Que fait-on du ’hamets qu’on ne peut pas détruire, comme une réserve d’alcool ou de pâtes ?** `ps-veille-5`
+345. **Que fait-on du ’hamets qu’on ne peut pas détruire, comme une réserve d’alcool ou de pâtes ?** `ps-veille-5`
    - Réponse attendue : On le vend à un non-Juif, par l’intermédiaire d’un rav
    - Autres réponses proposées (fausses) : On le cache au fond d’un placard ; On le prête à un voisin juif ; On le mange le premier soir
    - Explication affichée : La vente du ’hamets est une vraie vente : le ’hamets n’appartient plus au Juif pendant la fête. On le range dans un endroit fermé, et le rav le rachète après Pessah.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 448:3
-236. **Qui a l’usage de jeûner la veille de Pessah ?** `ps-veille-6`
+346. **Qui a l’usage de jeûner la veille de Pessah ?** `ps-veille-6`
    - Réponse attendue : Les premiers-nés, en souvenir de leur sauvetage en Égypte
    - Autres réponses proposées (fausses) : Tout le monde ; Les Cohanim ; Les enfants avant leur bar-mitsva
    - Explication affichée : Les premiers-nés d’Israël ont été épargnés lors de la dixième plaie. L’usage est d’assister le matin à la fin de l’étude d’un traité (siyoum) : le repas de fête qui suit dispense du jeûne.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 470:1
-237. **Peut-on manger de la matsa le jour de la veille de Pessah ?** `ps-veille-7`
+347. **Peut-on manger de la matsa le jour de la veille de Pessah ?** `ps-veille-7`
    - Réponse attendue : Non : on la garde pour le Séder, pour la manger avec appétit
    - Autres réponses proposées (fausses) : Oui, autant qu’on veut ; Seulement de la matsa faite à la main ; Seulement le matin
    - Explication affichée : Les Sages comparent celui qui mange de la matsa la veille de Pessah à un fiancé qui ne peut attendre le mariage.
@@ -1311,40 +1965,40 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### Pessah · niveau 3 : Le Séder
 
-238. **Remettez dans l’ordre le début du Séder.** `ps-seder-1`
+348. **Remettez dans l’ordre le début du Séder.** `ps-seder-1`
    - Réponse attendue : 1. Kadech ; 2. Our’hats ; 3. Karpas ; 4. Ya’hats ; 5. Maguid ; 6. Ra’htsa
    - Explication affichée : Le Kiddouch, l’ablution sans bénédiction, le légume trempé, la matsa du milieu partagée en deux, le récit de la sortie d’Égypte, puis l’ablution avec bénédiction avant de manger la matsa.
    - Source : Haggada de Pessah (les quinze étapes du Séder)
-239. **Et la suite du Séder ?** `ps-seder-2`
+349. **Et la suite du Séder ?** `ps-seder-2`
    - Réponse attendue : 1. Maror ; 2. Korekh ; 3. Choul’han orekh ; 4. Tsafoun ; 5. Barekh ; 6. Hallel
    - Explication affichée : Les herbes amères, le sandwich de Hillel, le repas, l’afikoman, le Birkat haMazon, puis le Hallel et Nirtsa.
    - Source : Haggada de Pessah (les quinze étapes du Séder)
-240. **Combien de coupes de vin boit-on au Séder ?** `ps-seder-3`
+350. **Combien de coupes de vin boit-on au Séder ?** `ps-seder-3`
    - Réponse attendue : Quatre
    - Autres réponses proposées (fausses) : Deux ; Trois ; Sept
    - Explication affichée : Elles rappellent les quatre expressions de la délivrance : « Je vous ferai sortir, Je vous sauverai, Je vous délivrerai, Je vous prendrai ». Les femmes aussi boivent les quatre coupes.
    - Source : Chemot 6:6-7 ; Choulhan Aroukh, Ora’h ’Haïm 472:8 et 472:14
-241. **Comment boit-on les coupes et mange-t-on la matsa ?** `ps-seder-4`
+351. **Comment boit-on les coupes et mange-t-on la matsa ?** `ps-seder-4`
    - Réponse attendue : Accoudé sur le côté gauche, comme un homme libre
    - Autres réponses proposées (fausses) : Debout, prêt à partir ; Accoudé sur le côté droit ; Assis bien droit
    - Explication affichée : L’accoudement (hessev) est la posture des hommes libres. Sur la gauche, pour que la main droite reste libre et pour ne pas risquer de s’étouffer.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 472:3
-242. **Quel légume est préférable pour le maror ?** `ps-seder-5`
+352. **Quel légume est préférable pour le maror ?** `ps-seder-5`
    - Réponse attendue : La laitue
    - Autres réponses proposées (fausses) : La carotte ; La pomme de terre ; Le céleri
    - Explication affichée : La laitue (’hassa) vient en premier : douce au début, amère ensuite, comme l’esclavage en Égypte. On la vérifie avec soin pour qu’il n’y reste aucun insecte.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 473:5 ; Pessa’him 39a
-243. **Selon Rabban Gamliel, quelles trois choses faut-il absolument expliquer au Séder ?** `ps-seder-6`
+353. **Selon Rabban Gamliel, quelles trois choses faut-il absolument expliquer au Séder ?** `ps-seder-6`
    - Réponse attendue : Pessah, la matsa et le maror
    - Autres réponses proposées (fausses) : Les quatre coupes, le karpas et le Hallel ; Les dix plaies, la mer et le Sinaï ; Moché, Aharon et Myriam
    - Explication affichée : « Celui qui n’a pas dit ces trois choses n’a pas rempli son obligation » : le sacrifice de Pessah, la matsa et le maror, et pourquoi on les mange.
    - Source : Michna Pessa’him 10:5 ; Haggada de Pessah
-244. **Avant quand faut-il manger l’afikoman ?** `ps-seder-7`
+354. **Avant quand faut-il manger l’afikoman ?** `ps-seder-7`
    - Réponse attendue : Avant le milieu de la nuit (’hatsot)
    - Autres réponses proposées (fausses) : Avant l’aube ; Avant le Kiddouch ; À n’importe quelle heure
    - Explication affichée : L’afikoman rappelle le sacrifice de Pessah, qui se mangeait jusqu’au milieu de la nuit. L’heure de ’hatsot est dans l’écran Zmanim.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 477:1
-245. **Que fait Hillel au moment de « Korekh » ?** `ps-seder-8`
+355. **Que fait Hillel au moment de « Korekh » ?** `ps-seder-8`
    - Réponse attendue : Il mange ensemble la matsa et le maror (et, au temps du Temple, le sacrifice)
    - Autres réponses proposées (fausses) : Il boit une cinquième coupe ; Il cache l’afikoman ; Il pose les quatre questions
    - Explication affichée : « Avec des matsot et des herbes amères ils le mangeront » : Hillel réunissait le tout. On le fait en souvenir, en disant « zékher lamikdach kéHillel ».
@@ -1352,32 +2006,32 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### Pessah · niveau 4 : ’Hol hamo’èd et la fin de la fête
 
-246. **Selon l’usage séfarade, met-on les téfilines à ’Hol hamo’èd ?** `ps-moed-1`
+356. **Selon l’usage séfarade, met-on les téfilines à ’Hol hamo’èd ?** `ps-moed-1`
    - Réponse attendue : Non
    - Autres réponses proposées (fausses) : Oui, avec bénédiction ; Oui, sans bénédiction ; Seulement le premier jour de ’Hol hamo’èd
    - Explication affichée : Les jours de ’Hol hamo’èd sont eux-mêmes un « signe », comme les téfilines : les séfarades ne les mettent pas, selon le Zohar et Maran.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 31:2 · réponse selon l’usage séfarade
-247. **Quel Hallel dit-on à ’Hol hamo’èd Pessah et le dernier jour ?** `ps-moed-2`
+357. **Quel Hallel dit-on à ’Hol hamo’èd Pessah et le dernier jour ?** `ps-moed-2`
    - Réponse attendue : Le demi-Hallel, et les séfarades ne disent pas de bénédiction
    - Autres réponses proposées (fausses) : Le Hallel complet avec bénédiction ; Aucun Hallel ; Le Hallel complet sans bénédiction
    - Explication affichée : Le Talmud l’explique par les sacrifices de Pessah, les mêmes chaque jour, à la différence de Souccot ; un midrach ajoute : « Mes créatures se noient dans la mer, et vous chanteriez ? ». On dit donc un Hallel partiel, et selon Maran on ne dit pas de bénédiction sur un Hallel partiel.
    - Source : Arakhin 10b ; Choulhan Aroukh, Ora’h ’Haïm 490:4 et 422:2 ; Beth Yossef 490 · réponse selon l’usage séfarade
-248. **Quel travail est permis à ’Hol hamo’èd ?** `ps-moed-3`
+358. **Quel travail est permis à ’Hol hamo’èd ?** `ps-moed-3`
    - Réponse attendue : Ce qui sert à la fête, ce qui évite une perte, ou un besoin pressant
    - Autres réponses proposées (fausses) : Tout travail, sans restriction ; Aucun travail, comme le Chabbat ; Seulement le travail de bureau
    - Explication affichée : ’Hol hamo’èd n’est ni un jour ordinaire ni un Yom Tov : les travaux sont limités à ce que la fête demande. Pour un cas précis, on demande à un rav.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 530
-249. **À partir de quand commence-t-on à compter l’Omer ?** `ps-moed-4`
+359. **À partir de quand commence-t-on à compter l’Omer ?** `ps-moed-4`
    - Réponse attendue : Le deuxième soir de Pessah
    - Autres réponses proposées (fausses) : Le premier soir de Pessah ; À la fin de Pessah ; À Roch ’Hodech Iyar
    - Explication affichée : Le soir du 16 Nissan, « au lendemain du jour de fête » : on compte quarante-neuf jours jusqu’à Chavouot.
    - Source : Vayikra 23:15 ; Choulhan Aroukh, Ora’h ’Haïm 489:1
-250. **Quelle lecture de la Torah fait-on le septième jour de Pessah ?** `ps-moed-6`
+360. **Quelle lecture de la Torah fait-on le septième jour de Pessah ?** `ps-moed-6`
    - Réponse attendue : Le passage de la mer Rouge et le cantique de la mer
    - Autres réponses proposées (fausses) : Les dix commandements ; La création du monde ; Le livre de Ruth
    - Explication affichée : La traversée de la mer a eu lieu le septième jour après la sortie d’Égypte : on lit la Chirat haYam.
    - Source : Chemot 13:17 à 15:26 ; Meguila 31a
-251. **Quelle bénédiction dit-on, une fois par an au mois de Nissan, en voyant des arbres fruitiers en fleurs ?** `ps-moed-7`
+361. **Quelle bénédiction dit-on, une fois par an au mois de Nissan, en voyant des arbres fruitiers en fleurs ?** `ps-moed-7`
    - Réponse attendue : La bénédiction des arbres (Birkat haIlanot)
    - Autres réponses proposées (fausses) : Chéhé’héyanou ; Boré péri ha’èts ; Ha’tov véhamétiv
    - Explication affichée : « … qui n’a rien laissé manquer à Son monde, et y a créé de belles créatures et de beaux arbres pour en faire jouir les hommes. »
@@ -1385,30 +2039,30 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### La sortie d’Égypte · niveau 1 : De l’esclavage aux plaies
 
-252. **Qui a élevé Moché, sauvé des eaux du Nil ?** `eg-plaies-1`
+362. **Qui a élevé Moché, sauvé des eaux du Nil ?** `eg-plaies-1`
    - Réponse attendue : La fille de Pharaon
    - Autres réponses proposées (fausses) : Myriam ; Yokhévèd seule, en cachette ; Yitro
    - Explication affichée : La fille de Pharaon le trouve dans une corbeille sur le fleuve ; Myriam propose une nourrice, qui n’est autre que Yokhévèd, sa mère. La tradition appelle la fille de Pharaon Bitya.
    - Source : Chemot 2:5-10 ; Méguila 13a
-253. **Où D.ieu se révèle-t-il à Moché pour l’envoyer en Égypte ?** `eg-plaies-2`
+363. **Où D.ieu se révèle-t-il à Moché pour l’envoyer en Égypte ?** `eg-plaies-2`
    - Réponse attendue : Dans un buisson qui brûle sans se consumer
    - Autres réponses proposées (fausses) : Au sommet du mont Sinaï, dans le tonnerre ; Dans un rêve, au palais de Pharaon ; Au bord de la mer Rouge
    - Explication affichée : Au mont ’Horev, Moché fait paître le troupeau de Yitro et voit le buisson ardent : « Ôte tes chaussures, car le lieu où tu te tiens est une terre sainte. »
    - Source : Chemot 3:1-10
-254. **Qui accompagne Moché pour parler à Pharaon ?** `eg-plaies-3`
+364. **Qui accompagne Moché pour parler à Pharaon ?** `eg-plaies-3`
    - Réponse attendue : Son frère Aharon
    - Autres réponses proposées (fausses) : Yehochoua ; Calev ; Son beau-père Yitro
    - Explication affichée : Moché se dit « lourd de bouche » : Aharon, son aîné, sera son porte-parole.
    - Source : Chemot 4:10-16
-255. **Remettez dans l’ordre les six premières plaies.** `eg-plaies-4`
+365. **Remettez dans l’ordre les six premières plaies.** `eg-plaies-4`
    - Réponse attendue : 1. Le sang ; 2. Les grenouilles ; 3. La vermine ; 4. Les bêtes sauvages ; 5. La peste du bétail ; 6. Les ulcères
    - Explication affichée : Dam, Tsefardéa, Kinim, ’Arov, Dèver, Che’hin. Rabbi Yehouda les résumait par des initiales : DeTsa’KH, ’ADa’CH, BeA’HaV.
    - Source : Chemot 7 à 9 ; Haggada de Pessah
-256. **Et les quatre dernières ?** `eg-plaies-5`
+366. **Et les quatre dernières ?** `eg-plaies-5`
    - Réponse attendue : 1. La grêle ; 2. Les sauterelles ; 3. Les ténèbres ; 4. La mort des premiers-nés
    - Explication affichée : Barad, Arbé, ’Hochekh, Makat bekhorot.
    - Source : Chemot 9 à 12
-257. **Pourquoi les Hébreux mettent-ils du sang sur les montants de leurs portes ?** `eg-plaies-6`
+367. **Pourquoi les Hébreux mettent-ils du sang sur les montants de leurs portes ?** `eg-plaies-6`
    - Réponse attendue : Pour que leurs maisons soient épargnées lors de la dixième plaie
    - Autres réponses proposées (fausses) : Pour effrayer les Égyptiens ; Pour marquer les maisons des Lévites ; Pour fêter la fin des plaies
    - Explication affichée : Le sang de l’agneau pascal, sur les montants et le linteau : « Je verrai le sang, et Je passerai par-dessus vous (pessa’hti) ». D’où le nom de Pessah.
@@ -1416,32 +2070,32 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### La sortie d’Égypte · niveau 2 : La sortie et la mer
 
-258. **Pourquoi mange-t-on de la matsa à Pessah, selon la Torah ?** `eg-sortie-1`
+368. **Pourquoi mange-t-on de la matsa à Pessah, selon la Torah ?** `eg-sortie-1`
    - Réponse attendue : Les Hébreux sont partis si vite que leur pâte n’a pas eu le temps de lever
    - Autres réponses proposées (fausses) : Parce que le blé manquait en Égypte ; Parce que Pharaon interdisait le pain levé ; Pour rappeler la manne
    - Explication affichée : « Ils cuisirent la pâte qu’ils avaient sortie d’Égypte en galettes azymes, car elle n’avait pas levé : ils avaient été chassés d’Égypte. »
    - Source : Chemot 12:39
-259. **Combien d’hommes adultes sortent d’Égypte, selon la Torah ?** `eg-sortie-2`
+369. **Combien d’hommes adultes sortent d’Égypte, selon la Torah ?** `eg-sortie-2`
    - Réponse attendue : Environ six cent mille
    - Autres réponses proposées (fausses) : Soixante-dix ; Douze mille ; Un million et demi
    - Explication affichée : « Environ six cent mille hommes à pied, sans compter les enfants. » Soixante-dix personnes étaient descendues en Égypte avec Ya’akov.
    - Source : Chemot 12:37 ; Béréchit 46:27
-260. **Quel mois la Torah appelle-t-elle « le premier des mois » ?** `eg-sortie-3`
+370. **Quel mois la Torah appelle-t-elle « le premier des mois » ?** `eg-sortie-3`
    - Réponse attendue : Nissan, le mois de la sortie d’Égypte
    - Autres réponses proposées (fausses) : Tichri ; Elloul ; Adar
    - Explication affichée : « Ce mois-ci sera pour vous le premier des mois » : les mois se comptent à partir de Nissan, même si l’année change à Roch Hachana, en Tichri.
    - Source : Chemot 12:2
-261. **Selon le Midrach, qui entre le premier dans la mer, avant qu’elle ne s’ouvre ?** `eg-sortie-4`
+371. **Selon le Midrach, qui entre le premier dans la mer, avant qu’elle ne s’ouvre ?** `eg-sortie-4`
    - Réponse attendue : Na’hchon, fils d’Aminadav, de la tribu de Yehouda
    - Autres réponses proposées (fausses) : Moché ; Aharon ; Yehochoua
    - Explication affichée : Le Talmud raconte que Na’hchon s’avança dans l’eau jusqu’au cou, avec confiance ; la mer s’ouvrit alors.
    - Source : Sota 37a
-262. **Qui entraîne les femmes à chanter avec des tambourins après la traversée ?** `eg-sortie-5`
+372. **Qui entraîne les femmes à chanter avec des tambourins après la traversée ?** `eg-sortie-5`
    - Réponse attendue : Myriam la prophétesse
    - Autres réponses proposées (fausses) : Tsipora ; Yokhévèd ; Elichéva
    - Explication affichée : « Myriam la prophétesse, sœur d’Aharon, prit le tambourin, et toutes les femmes sortirent derrière elle. »
    - Source : Chemot 15:20-21
-263. **Quels sont les quatre fils de la Haggada ?** `eg-sortie-6`
+373. **Quels sont les quatre fils de la Haggada ?** `eg-sortie-6`
    - Réponse attendue : Le sage, le méchant, le simple et celui qui ne sait pas poser de question
    - Autres réponses proposées (fausses) : L’aîné, le cadet, le benjamin et l’orphelin ; Le Cohen, le Lévi, l’Israël et le converti ; Le riche, le pauvre, le savant et l’ignorant
    - Explication affichée : La Torah parle quatre fois de raconter la sortie d’Égypte à son fils : la Haggada y voit quatre enfants, et une réponse adaptée à chacun.
@@ -1449,31 +2103,31 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### L’Omer et Chavouot · niveau 1 : Compter l’Omer
 
-264. **Combien de jours compte-t-on, de Pessah à Chavouot ?** `o-compte-1`
+374. **Combien de jours compte-t-on, de Pessah à Chavouot ?** `o-compte-1`
    - Réponse attendue : Quarante-neuf
    - Autres réponses proposées (fausses) : Cinquante ; Quarante ; Trente-trois
    - Explication affichée : « Vous compterez sept semaines complètes… jusqu’au lendemain de la septième semaine : cinquante jours. » On compte quarante-neuf jours ; le cinquantième, c’est Chavouot.
    - Source : Vayikra 23:15-16 ; Choulhan Aroukh, Ora’h ’Haïm 489:1
-265. **D’où vient le nom « Omer » ?** `o-compte-2`
+375. **D’où vient le nom « Omer » ?** `o-compte-2`
    - Réponse attendue : D’une mesure d’orge nouvelle offerte au Temple le 16 Nissan
    - Autres réponses proposées (fausses) : Du nom d’un Sage de la Michna ; D’un mot qui veut dire « semaine » ; Du nom de la montagne du Sinaï
    - Explication affichée : L’omer est une mesure : au deuxième jour de Pessah, on offrait au Temple un omer de la nouvelle récolte d’orge. On compte les jours à partir de cette offrande.
    - Source : Vayikra 23:10-15 ; Mena’hot 65b-66a
-266. **Comment compte-t-on ?** `o-compte-3`
+376. **Comment compte-t-on ?** `o-compte-3`
    - Réponse attendue : Debout, le soir, avec la bénédiction, en disant les jours et les semaines
    - Autres réponses proposées (fausses) : Assis, le matin, sans bénédiction ; Seulement les semaines, le Chabbat ; En silence, sans rien dire
    - Explication affichée : On compte la nuit, à partir de la sortie des étoiles, debout. On dit les jours et les semaines : « Aujourd’hui, dix jours, qui font une semaine et trois jours, du Omer. »
    - Source : Choulhan Aroukh, Ora’h ’Haïm 489:1
-267. **Remettez dans l’ordre le compte de l’Omer, selon le siddour séfarade.** `o-compte-4`
+377. **Remettez dans l’ordre le compte de l’Omer, selon le siddour séfarade.** `o-compte-4`
    - Réponse attendue : 1. La bénédiction « al séfirat ha’omer » ; 2. Le compte du jour ; 3. « Hara’haman, qu’Il rétablisse le service du Temple » ; 4. Le psaume « Lamnatséa’h » ; 5. « Ana békoa’h »
    - Explication affichée : Après le compte, on prie pour le retour du Temple, où l’offrande de l’omer avait lieu, puis on dit le psaume 67 : sept versets et, sans le titre, 49 mots, comme les sept semaines et les 49 jours. Enfin, Ana békoa’h.
    - Source : Siddour Edot haMizra’h (Séfirat ha’Omer) · réponse selon l’usage séfarade
-268. **On a oublié de compter le soir, et l’on s’en souvient le lendemain dans la journée. Que fait-on ?** `o-compte-5`
+378. **On a oublié de compter le soir, et l’on s’en souvient le lendemain dans la journée. Que fait-on ?** `o-compte-5`
    - Réponse attendue : On compte dans la journée sans bénédiction, puis on continue les soirs suivants avec bénédiction
    - Autres réponses proposées (fausses) : On ne peut plus compter du tout cette année ; On compte deux jours le soir suivant ; On compte avec bénédiction, comme si de rien n’était
    - Explication affichée : Compté le jour même, le compte n’est pas interrompu : on continue avec la bénédiction. Celui qui a laissé passer un jour entier, nuit et jour, continue de compter, mais sans bénédiction.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 489:7-8
-269. **Le soir, avant d’avoir compté, quelqu’un vous demande « on est à combien ? ». Que répondre ?** `o-compte-6`
+379. **Le soir, avant d’avoir compté, quelqu’un vous demande « on est à combien ? ». Que répondre ?** `o-compte-6`
    - Réponse attendue : « Hier, c’était tel jour »
    - Autres réponses proposées (fausses) : Le chiffre de ce soir ; Rien : il est interdit de répondre ; Le chiffre de demain
    - Explication affichée : En disant le chiffre de ce soir, on accomplirait déjà la mitsva, sans bénédiction. On répond donc avec le chiffre d’hier, puis on compte avec la bénédiction.
@@ -1481,32 +2135,32 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### L’Omer et Chavouot · niveau 2 : Le deuil de l’Omer et Lag baOmer
 
-270. **Pourquoi observe-t-on des usages de deuil pendant l’Omer ?** `o-deuil-1`
+380. **Pourquoi observe-t-on des usages de deuil pendant l’Omer ?** `o-deuil-1`
    - Réponse attendue : En souvenir des 24 000 élèves de Rabbi Akiva morts à cette période
    - Autres réponses proposées (fausses) : En souvenir de la destruction du Temple ; Parce que les Hébreux ont erré dans le désert ; Parce que c’est la saison des récoltes
    - Explication affichée : Le Talmud raconte qu’ils moururent entre Pessah et Chavouot, parce qu’ils ne se traitaient pas les uns les autres avec respect. On en tire une leçon d’amour du prochain pour cette période.
    - Source : Yevamot 62b ; Choulhan Aroukh, Ora’h ’Haïm 493:1
-271. **Selon l’usage séfarade, jusqu’à quand ne se coupe-t-on pas les cheveux ?** `o-deuil-2`
+381. **Selon l’usage séfarade, jusqu’à quand ne se coupe-t-on pas les cheveux ?** `o-deuil-2`
    - Réponse attendue : Jusqu’au matin du 34e jour
    - Autres réponses proposées (fausses) : Jusqu’au soir de Lag baOmer, le 33e jour ; Jusqu’à Roch ’Hodech Iyar ; Jusqu’à Chavouot
    - Explication affichée : Maran fixe la fin du deuil au matin du 34e jour ; les ashkénazes, suivant le Rama, se coupent les cheveux dès Lag baOmer. Selon l’usage séfarade, les femmes peuvent se couper les cheveux pendant cette période.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 493:2 et le Rama · réponse selon l’usage séfarade
-272. **Peut-on célébrer un mariage pendant l’Omer ?** `o-deuil-3`
+382. **Peut-on célébrer un mariage pendant l’Omer ?** `o-deuil-3`
    - Réponse attendue : Non, mais on peut célébrer des fiançailles, sans musique
    - Autres réponses proposées (fausses) : Oui, sans restriction ; Seulement le Chabbat ; Seulement pendant Pessah
    - Explication affichée : On ne célèbre pas de mariage pendant la période de deuil ; des fiançailles restent permises, sans danse ni musique.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 493:1 ; Michna Beroura 493
-273. **Quel usage de deuil concerne la musique pendant l’Omer ?** `o-deuil-4`
+383. **Quel usage de deuil concerne la musique pendant l’Omer ?** `o-deuil-4`
    - Réponse attendue : On n’écoute pas de musique avec instruments ; les chants sans instruments sont permis
    - Autres réponses proposées (fausses) : On ne chante pas du tout, même à la synagogue ; On n’écoute de la musique que le Chabbat ; Aucun
    - Explication affichée : L’usage est de s’abstenir de musique instrumentale ; les chants a cappella, eux, restent permis.
    - Source : Michna Beroura 493 ; Yalkout Yossef
-274. **Quel jour de l’Omer est Lag baOmer ?** `o-deuil-5`
+384. **Quel jour de l’Omer est Lag baOmer ?** `o-deuil-5`
    - Réponse attendue : Le 33e
    - Autres réponses proposées (fausses) : Le 34e ; Le 18e ; Le 49e
    - Explication affichée : Lag (ל״ג) vaut 33 : c’est le 18 Iyar. On y fait une fête : selon la tradition, les élèves de Rabbi Akiva cessèrent alors de mourir.
    - Source : Rama, Ora’h ’Haïm 493:2 ; Méïri, Yevamot 62b
-275. **Quel Sage est-il associé à Lag baOmer, dont on célèbre la hilloula à Méron ?** `o-deuil-6`
+385. **Quel Sage est-il associé à Lag baOmer, dont on célèbre la hilloula à Méron ?** `o-deuil-6`
    - Réponse attendue : Rabbi Chimon bar Yo’haï
    - Autres réponses proposées (fausses) : Rabbi Akiva ; Hillel ; Rabbi Méïr Baal Haness
    - Explication affichée : Élève de Rabbi Akiva, maître du Zohar, il est enterré à Méron, en Galilée, où l’on se rend en foule ce jour-là. La liste des hilloulot de l’application le rappelle.
@@ -1514,32 +2168,32 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### L’Omer et Chavouot · niveau 3 : Chavouot, le don de la Torah
 
-276. **Quel jour tombe Chavouot ?** `c-fete-1`
+386. **Quel jour tombe Chavouot ?** `c-fete-1`
    - Réponse attendue : Le 6 Sivan (et aussi le 7 en diaspora)
    - Autres réponses proposées (fausses) : Le 15 Sivan ; Le 1er Sivan ; Le 6 Iyar
    - Explication affichée : Le cinquantième jour après le début du compte de l’Omer, le 6 Sivan. En diaspora, on fête un deuxième jour.
    - Source : Vayikra 23:16 ; Chabbat 86b
-277. **Quel événement célèbre-t-on à Chavouot ?** `c-fete-2`
+387. **Quel événement célèbre-t-on à Chavouot ?** `c-fete-2`
    - Réponse attendue : Le don de la Torah au Sinaï
    - Autres réponses proposées (fausses) : La sortie d’Égypte ; L’entrée en Terre d’Israël ; La construction du Temple
    - Explication affichée : La prière l’appelle « zeman matan Toraténou », le temps du don de notre Torah.
    - Source : Chabbat 86b ; Amida de Chavouot
-278. **Quel autre nom la Torah donne-t-elle à Chavouot ?** `c-fete-3`
+388. **Quel autre nom la Torah donne-t-elle à Chavouot ?** `c-fete-3`
    - Réponse attendue : La fête des prémices (Bikourim)
    - Autres réponses proposées (fausses) : La fête des cabanes ; La fête des lumières ; La fête des sorts
    - Explication affichée : Chavouot est aussi « ’Hag ha-Bikourim », la fête des prémices, et « ’Hag ha-Katsir », la fête de la moisson. On commençait à apporter les premiers fruits au Temple.
    - Source : Bamidbar 28:26 ; Chemot 23:16
-279. **Pourquoi attend-on la sortie des étoiles pour faire le Kiddouch du premier soir de Chavouot ?** `c-fete-4`
+389. **Pourquoi attend-on la sortie des étoiles pour faire le Kiddouch du premier soir de Chavouot ?** `c-fete-4`
    - Réponse attendue : Pour que les sept semaines de l’Omer soient complètes
    - Autres réponses proposées (fausses) : Parce que la Torah a été donnée la nuit ; Parce qu’on revient tard de la synagogue ; Pour finir l’étude de la journée
    - Explication affichée : La Torah parle de « sept semaines complètes » : on ne commence pas la fête avant la fin du 49e jour.
    - Source : Michna Beroura 494:1 ; Kaf Ha’haïm 494
-280. **Quel passage de la Torah lit-on le premier jour de Chavouot ?** `c-fete-5`
+390. **Quel passage de la Torah lit-on le premier jour de Chavouot ?** `c-fete-5`
    - Réponse attendue : Le don de la Torah et les dix commandements
    - Autres réponses proposées (fausses) : Le passage de la mer Rouge ; La création du monde ; La bénédiction de Ya’akov
    - Explication affichée : On lit la paracha de Yitro, où le peuple reçoit les dix commandements au Sinaï.
    - Source : Méguila 31a ; Chemot 19-20
-281. **Quel Hallel dit-on à Chavouot ?** `c-fete-6`
+391. **Quel Hallel dit-on à Chavouot ?** `c-fete-6`
    - Réponse attendue : Le Hallel complet
    - Autres réponses proposées (fausses) : Le demi-Hallel ; Aucun ; Seulement le dernier psaume
    - Explication affichée : Chavouot est un Yom Tov : on dit le Hallel complet, avec bénédiction.
@@ -1547,27 +2201,27 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### L’Omer et Chavouot · niveau 4 : Les usages de Chavouot
 
-282. **Que fait-on, selon un usage répandu, la nuit de Chavouot ?** `c-usages-1`
+392. **Que fait-on, selon un usage répandu, la nuit de Chavouot ?** `c-usages-1`
    - Réponse attendue : On veille toute la nuit pour étudier la Torah (Tikkoun leil Chavouot)
    - Autres réponses proposées (fausses) : On jeûne jusqu’au matin ; On allume des feux ; On récite les Seli’hot
    - Explication affichée : Le Midrach raconte que les Hébreux dormaient le matin du don de la Torah ; on répare cela en restant éveillés pour étudier. Les séfarades lisent le Tikkoun : des extraits de toute la Torah écrite et orale.
    - Source : Zohar, Émor 98a ; Michna Beroura 494:1 ; Chir haChirim Rabba 1:12
-283. **Quel aliment a-t-on l’usage de manger à Chavouot ?** `c-usages-2`
+393. **Quel aliment a-t-on l’usage de manger à Chavouot ?** `c-usages-2`
    - Réponse attendue : Des laitages
    - Autres réponses proposées (fausses) : Des beignets à l’huile ; Des herbes amères ; Du pain azyme
    - Explication affichée : Beaucoup donnent comme raison que la Torah reçue, avec les lois de l’abattage, on ne pouvait plus cuisiner tout de suite de la viande dans les ustensiles. On veille à séparer correctement repas lactés et carnés.
    - Source : Rama, Ora’h ’Haïm 494:3 ; Michna Beroura 494
-284. **Quel livre est lié à Chavouot ?** `c-usages-3`
+394. **Quel livre est lié à Chavouot ?** `c-usages-3`
    - Réponse attendue : Ruth
    - Autres réponses proposées (fausses) : Esther ; Les Lamentations ; Kohelet
    - Explication affichée : L’histoire se passe au temps de la moisson ; Ruth accepte la Torah en rejoignant le peuple ; et son descendant le roi David, selon la tradition, est né et mort à Chavouot.
    - Source : Talmud de Jérusalem, ’Haguiga 2:3 ; Ruth Rabba
-285. **Quelle offrande nouvelle apportait-on au Temple à Chavouot ?** `c-usages-5`
+395. **Quelle offrande nouvelle apportait-on au Temple à Chavouot ?** `c-usages-5`
    - Réponse attendue : Deux pains de blé nouveau (chté halé’hem)
    - Autres réponses proposées (fausses) : Un omer d’orge ; L’agneau pascal ; Les quatre espèces
    - Explication affichée : À Pessah, l’omer d’orge ; à Chavouot, deux pains levés de la nouvelle récolte de blé : le compte de l’Omer relie les deux offrandes.
    - Source : Vayikra 23:17
-286. **Chavouot et Pessah tombent-ils le même jour de la semaine ?** `c-usages-6`
+396. **Chavouot et Pessah tombent-ils le même jour de la semaine ?** `c-usages-6`
    - Réponse attendue : Oui : Chavouot tombe toujours le même jour de la semaine que le deuxième jour de Pessah
    - Autres réponses proposées (fausses) : Non, jamais ; Seulement les années embolismiques ; Oui, le même jour que le premier jour de Pessah
    - Explication affichée : Sept semaines complètes séparent le deuxième jour de Pessah, début du compte, de Chavouot : le jour de la semaine est le même.
@@ -1575,32 +2229,32 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### Le Sinaï et Ruth · niveau 1 : Au pied du Sinaï
 
-287. **Quand les Hébreux arrivent-ils au désert du Sinaï ?** `si-sinai-1`
+397. **Quand les Hébreux arrivent-ils au désert du Sinaï ?** `si-sinai-1`
    - Réponse attendue : Au troisième mois après la sortie d’Égypte
    - Autres réponses proposées (fausses) : Une semaine après la sortie ; Un an après la sortie ; Quarante ans après
    - Explication affichée : « Au troisième mois de la sortie des enfants d’Israël du pays d’Égypte, ce jour-là, ils arrivèrent au désert du Sinaï » : le 1er Sivan, selon la tradition.
    - Source : Chemot 19:1 ; Chabbat 86b
-288. **Comment le peuple campe-t-il face à la montagne, selon Rachi ?** `si-sinai-2`
+398. **Comment le peuple campe-t-il face à la montagne, selon Rachi ?** `si-sinai-2`
    - Réponse attendue : « Comme un seul homme, d’un seul cœur »
    - Autres réponses proposées (fausses) : Divisé en tribus rivales ; En silence et dans la peur ; Dispersé dans le désert
    - Explication affichée : Le verset dit « Israël campa » au singulier : Rachi y lit l’unité du peuple, condition pour recevoir la Torah.
    - Source : Chemot 19:2 et Rachi
-289. **Que répond le peuple quand Moché lui lit le livre de l’alliance ?** `si-sinai-3`
+399. **Que répond le peuple quand Moché lui lit le livre de l’alliance ?** `si-sinai-3`
    - Réponse attendue : « Na’assé véNichma » : nous ferons et nous comprendrons
    - Autres réponses proposées (fausses) : « Nous allons réfléchir » ; « Que Moché parle pour nous » ; « Retournons en Égypte »
    - Explication affichée : Le peuple s’engage à faire avant même de comprendre : le Talmud y voit un secret des anges.
    - Source : Chemot 24:7 ; Chabbat 88a
-290. **Comment commence le premier des dix commandements ?** `si-sinai-4`
+400. **Comment commence le premier des dix commandements ?** `si-sinai-4`
    - Réponse attendue : « Je suis l’Éternel ton D.ieu, qui t’ai fait sortir du pays d’Égypte »
    - Autres réponses proposées (fausses) : « Tu ne tueras pas » ; « Souviens-toi du jour du Chabbat » ; « Honore ton père et ta mère »
    - Explication affichée : D.ieu Se présente comme Celui qui a libéré Son peuple : le lien entre Pessah et Chavouot.
    - Source : Chemot 20:2
-291. **Combien de temps Moché reste-t-il sur la montagne pour recevoir les tables ?** `si-sinai-5`
+401. **Combien de temps Moché reste-t-il sur la montagne pour recevoir les tables ?** `si-sinai-5`
    - Réponse attendue : Quarante jours et quarante nuits
    - Autres réponses proposées (fausses) : Sept jours ; Trois jours ; Une année
    - Explication affichée : « Moché fut sur la montagne quarante jours et quarante nuits. »
    - Source : Chemot 24:18
-292. **Qu’entend-on au moment du don de la Torah ?** `si-sinai-6`
+402. **Qu’entend-on au moment du don de la Torah ?** `si-sinai-6`
    - Réponse attendue : Des tonnerres et le son d’un chofar de plus en plus fort
    - Autres réponses proposées (fausses) : Un silence total ; Le chant des Lévites ; Le bruit de la mer
    - Explication affichée : La montagne fume, tonnerres et éclairs, et « la voix du chofar allait en se renforçant beaucoup ».
@@ -1608,32 +2262,32 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### Le Sinaï et Ruth · niveau 2 : Le livre de Ruth
 
-293. **De quel peuple Ruth est-elle issue ?** `si-ruth-1`
+403. **De quel peuple Ruth est-elle issue ?** `si-ruth-1`
    - Réponse attendue : De Moav
    - Autres réponses proposées (fausses) : D’Égypte ; De Babylone ; D’Edom
    - Explication affichée : Ruth est moabite ; elle épouse un fils de Noémi, dont la famille avait quitté Bethléem pendant une famine.
    - Source : Ruth 1:1-4
-294. **Que dit Ruth à Noémi pour ne pas la quitter ?** `si-ruth-2`
+404. **Que dit Ruth à Noémi pour ne pas la quitter ?** `si-ruth-2`
    - Réponse attendue : « Ton peuple sera mon peuple, et ton D.ieu sera mon D.ieu »
    - Autres réponses proposées (fausses) : « Je reviendrai te voir chaque année » ; « Je retourne chez ma mère » ; « Que D.ieu te garde, adieu »
    - Explication affichée : Orpa, l’autre belle-fille, retourne chez les siens ; Ruth s’attache à Noémi et à son peuple.
    - Source : Ruth 1:16
-295. **Comment Ruth nourrit-elle Noémi à Bethléem ?** `si-ruth-3`
+405. **Comment Ruth nourrit-elle Noémi à Bethléem ?** `si-ruth-3`
    - Réponse attendue : Elle glane les épis oubliés dans les champs, une mitsva laissée aux pauvres
    - Autres réponses proposées (fausses) : Elle vend des bijoux ; Elle tisse des vêtements ; Elle reçoit la manne
    - Explication affichée : La Torah ordonne de laisser aux pauvres les épis tombés (léket) et le coin du champ (péa) : Ruth glane dans le champ de Boaz.
    - Source : Ruth 2 ; Vayikra 19:9-10
-296. **Qui Ruth épouse-t-elle ?** `si-ruth-4`
+406. **Qui Ruth épouse-t-elle ?** `si-ruth-4`
    - Réponse attendue : Boaz
    - Autres réponses proposées (fausses) : Elimélekh ; Ichaï ; Oved
    - Explication affichée : Boaz, parent de la famille de Noémi, rachète le champ et épouse Ruth.
    - Source : Ruth 4:9-13
-297. **Quel roi descend de Ruth ?** `si-ruth-5`
+407. **Quel roi descend de Ruth ?** `si-ruth-5`
    - Réponse attendue : David, son arrière-petit-fils
    - Autres réponses proposées (fausses) : Chaoul ; Chlomo, son petit-fils ; Ichaï, son fils
    - Explication affichée : Ruth et Boaz ont Oved, père d’Ichaï, père de David : le livre se termine sur cette généalogie.
    - Source : Ruth 4:17-22
-298. **Remettez l’histoire de Ruth dans l’ordre.** `si-ruth-6`
+408. **Remettez l’histoire de Ruth dans l’ordre.** `si-ruth-6`
    - Réponse attendue : 1. La famine pousse la famille de Noémi à Moav ; 2. Ruth suit Noémi à Bethléem ; 3. Ruth glane dans le champ de Boaz ; 4. Boaz épouse Ruth ; 5. Naissance d’Oved, grand-père de David
    - Explication affichée : De la famine à la royauté : la bonté (’héssed) de Ruth envers Noémi mène jusqu’au roi David.
    - Source : Ruth 1 à 4
@@ -1830,6 +2484,146 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 - Au coucher : pardonner à tous, Hamapil (au début, chez les séfarades), le Chéma, le psaume 91, « Béyadkha afkid rou’hi ».
 - Après Hamapil, ne plus parler ; après ’hatsot, Hamapil sans le Nom divin (usage séfarade).
 - *Source : Choulhan Aroukh, Ora’h ’Haïm 235 et 239 ; Siddour Edot haMizra’h*
+
+### Accueillir Chabbat · niveau 1 : Préparer Chabbat `chabbat-accueil-1`
+
+- « Souviens-toi » et « garde » : les mitsvot et les interdits de Chabbat.
+- Préparer de ses mains ; se laver, se couper les ongles, beaux habits.
+- Chabbat commence au coucher du soleil, accueilli un peu avant ; « Lekha dodi » ; bénir ses enfants.
+- *Source : Chemot 20:8 ; Devarim 5:12 ; Choulhan Aroukh, Ora’h ’Haïm 250 à 262*
+
+### Accueillir Chabbat · niveau 2 : Les bougies `chabbat-accueil-2`
+
+- La femme allume, pour la paix du foyer et l’honneur de Chabbat ; au moins deux bougies.
+- Séfarades : la bénédiction « léhadlik ner chel Chabbat » avant d’allumer.
+- Après l’allumage, la femme a accueilli Chabbat.
+- *Source : Chabbat 23b et 25b ; Choulhan Aroukh, Ora’h ’Haïm 263*
+
+### Accueillir Chabbat · niveau 3 : Le Kiddouch `chabbat-accueil-3`
+
+- « Souviens-toi… pour le sanctifier » : le Kiddouch, hommes et femmes.
+- Vayekhoulou, Boré péri haguéfen, Mekadech haChabbat ; on boit assis.
+- Pains couverts ; Kiddouch là où l’on mange ; rien avant ; sans vin, sur le pain.
+- *Source : Pessa’him 106a ; Choulhan Aroukh, Ora’h ’Haïm 271 à 273*
+
+### Accueillir Chabbat · niveau 4 : Les repas `chabbat-accueil-4`
+
+- Trois repas, avec deux pains entiers en souvenir de la manne.
+- Séouda chlichit l’après-midi ; Chabbat est un « délice » : on ne jeûne pas.
+- Paroles de Torah et chants à table.
+- *Source : Chemot 16 ; Yecha’ya 58:13 ; Choulhan Aroukh, Ora’h ’Haïm 274 à 291*
+
+### Accueillir Chabbat · niveau 5 : Un jour à part `chabbat-accueil-5`
+
+- Pas de conversations d’affaires ; un pas tranquille.
+- Sept montées à la Torah et Moussaf.
+- 2 000 coudées hors de la ville ; Chabbat, signe d’alliance éternelle.
+- *Source : Yecha’ya 58:13 ; Chemot 31:16-17 ; Choulhan Aroukh, Ora’h ’Haïm 301 à 307 et 396*
+
+### La Création et le Chabbat · niveau 1 : Les six jours `ile-creation-1`
+
+- Six jours de Création, puis D.ieu cesse, bénit et sanctifie le septième jour.
+- Le jour commence le soir : « il y eut un soir, il y eut un matin ».
+- Le Chabbat, un soixantième du monde à venir.
+- *Source : Béréchit 1 et 2 ; Berakhot 57b*
+
+### La Création et le Chabbat · niveau 2 : Le Chabbat dans la Torah `ile-creation-2`
+
+- La manne tombe en double le vendredi.
+- Les 39 travaux viennent de la construction du Michkan.
+- Création (Chemot) et sortie d’Égypte (Devarim) : les deux raisons du Chabbat.
+- *Source : Chemot 16, 20 et 35 ; Devarim 5*
+
+### Les travaux interdits · niveau 1 : Les 39 travaux `chabbat-travaux-1`
+
+- 39 travaux principaux et leurs dérivés (toldot), venus du Michkan.
+- Écrire, arroser, nouer pour durer sont interdits ; un nœud de lacets est permis.
+- Pas de travail par un non-Juif, sauf exceptions à voir avec un Rav.
+- *Source : Michna Chabbat 7:2 ; Choulhan Aroukh, Ora’h ’Haïm 307 et 317*
+
+### Les travaux interdits · niveau 2 : Le feu et l’électricité `chabbat-travaux-2`
+
+- Ni allumer ni éteindre : ni flamme, ni gaz, ni électricité.
+- Lumières préparées avant Chabbat ; minuterie réglée à l’avance ; lampe du réfrigérateur neutralisée.
+- Le téléphone seulement pour sauver une vie.
+- *Source : Chemot 35:3 ; Yalkout Yossef, Chabbat*
+
+### Les travaux interdits · niveau 3 : Cuisiner et réchauffer `chabbat-travaux-3`
+
+- Pas de cuisson ; plats cuits avant Chabbat gardés au chaud (dafina, ’hamin).
+- Sec déjà cuit : pas de recuisson ; liquide refroidi : interdit de le réchauffer (Maran).
+- Remettre sur la plata sous conditions ; salade coupée finement juste avant le repas.
+- *Source : Choulhan Aroukh, Ora’h ’Haïm 253, 257, 318 et 321*
+
+### Les travaux interdits · niveau 4 : Trier `chabbat-travaux-4`
+
+- Trier : le bon parmi le mauvais, à la main, pour tout de suite.
+- Poisson : prendre la chair, laisser les arêtes ; éplucher juste avant de manger.
+- Pas de passoire ; ranger les couverts pour bientôt seulement.
+- *Source : Choulhan Aroukh, Ora’h ’Haïm 319 et 321*
+
+### Les travaux interdits · niveau 5 : Couper, laver, écrire `chabbat-travaux-5`
+
+- Vaisselle seulement pour Chabbat ; pas de lessive ni de tache frottée.
+- Papier toilette détaché à l’avance ; emballages : ouvrir avec précaution, ou avant Chabbat.
+- Pas d’écriture ni de dessin ; brosse douce sans arracher de cheveux.
+- *Source : Choulhan Aroukh, Ora’h ’Haïm 302 à 340*
+
+### Porter, mouktsé, Havdala · niveau 1 : Porter et l’érouv `chabbat-fin-1`
+
+- Interdit : faire passer un objet d’un domaine à l’autre, ou le porter dans la rue.
+- Un érouv valable permet de porter ; se renseigner avant Chabbat.
+- Sans érouv : lunettes portées oui, poussette non.
+- *Source : Michna Chabbat 1:1 ; Choulhan Aroukh, Ora’h ’Haïm 301 et 345 à 366*
+
+### Porter, mouktsé, Havdala · niveau 2 : Le mouktsé `chabbat-fin-2`
+
+- Mouktsé : ce qui ne sert pas au Chabbat (argent, stylo, téléphone) ne se déplace pas.
+- Un outil pour travail interdit se déplace pour un usage permis ou pour sa place.
+- Le support d’un objet mouktsé l’est aussi ; déplacement avec le corps pour un besoin permis.
+- *Source : Choulhan Aroukh, Ora’h ’Haïm 308 à 311*
+
+### Porter, mouktsé, Havdala · niveau 3 : La santé et le danger `chabbat-fin-3`
+
+- Sauver une vie passe avant le Chabbat, sans attendre, et par soi-même.
+- Une femme qui accouche : on fait le nécessaire ; on appelle les secours.
+- Médicaments pour un mal léger : interdits par les Sages ; un malade : demander à un Rav.
+- *Source : Yoma 85b ; Choulhan Aroukh, Ora’h ’Haïm 328 à 330*
+
+### Porter, mouktsé, Havdala · niveau 4 : La sortie de Chabbat `chabbat-fin-4`
+
+- Fin de Chabbat à la sortie des étoiles ; Ata ’honantanou ou « Baroukh hamavdil » avant tout travail.
+- Havdala : le vin, les aromates, la flamme (regarder ses ongles), Hamavdil.
+- Mélavé malka : raccompagner la reine.
+- *Source : Choulhan Aroukh, Ora’h ’Haïm 293 à 300*
+
+### Yom Tov · niveau 1 : Ce qui change par rapport à Chabbat `yom-tov-1`
+
+- Le jour de fête, on peut cuisiner, porter et transférer une flamme pour les besoins du jour.
+- Pas de feu nouveau ni d’extinction ; le mouktsé s’applique.
+- Fête un samedi soir : Kiddouch avec Havdala, sans aromates ; rien d’un jour pour l’autre.
+- *Source : Chemot 12:16 ; Choulhan Aroukh, Ora’h ’Haïm 495 à 518*
+
+### Yom Tov · niveau 2 : Cuisiner le jour de fête `yom-tov-2`
+
+- Fête un vendredi : l’érouv tavchilin permet de cuisiner pour Chabbat.
+- On cuisine pour le jour même, pour ceux qui fêtent.
+- Vaisselle pour le jour même.
+- *Source : Choulhan Aroukh, Ora’h ’Haïm 503, 512 et 527*
+
+### Yom Tov · niveau 3 : La joie de la fête `yom-tov-3`
+
+- « Tu te réjouiras en ta fête » : chacun selon ce qui le réjouit, et les pauvres avec soi.
+- La moitié du jour pour D.ieu, la moitié pour soi.
+- Pessah, Chavouot, Souccot : les fêtes de pèlerinage.
+- *Source : Devarim 16 ; Pessa’him 68b et 109a ; Rambam, lois du Yom Tov 6:18*
+
+### Yom Tov · niveau 4 : Le deuxième jour en diaspora `yom-tov-4`
+
+- Deux jours en diaspora : usage des pères ; Roch Hachana deux jours partout.
+- Israélien en diaspora : un jour, sans travail en public le second.
+- Chéhé’héyanou aussi le deuxième soir, au Kiddouch.
+- *Source : Beitsa 4b-5a ; Choulhan Aroukh, Ora’h ’Haïm 496 et 600*
 
 ### ’Hanouka · niveau 1 : Le miracle et la fête `hanouka-1`
 

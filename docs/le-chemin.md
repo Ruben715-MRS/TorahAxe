@@ -68,10 +68,10 @@ disponible à part.
 
 | | Monde | Niveaux | Île |
 |---|---|---|---|
-| ⏳ | 🕯️ Accueillir Chabbat | Préparer Chabbat · Les bougies · Le Kiddouch · Les repas · Un jour à part | 🌍 La Création et le Chabbat |
-| ⏳ | 🔥 Les travaux interdits | Les 39 travaux · Le feu et l'électricité · Cuisiner et réchauffer · Trier · Couper, laver, écrire | |
-| ⏳ | 🍷 Porter, mouktsé, Havdala | Porter et l'érouv · Le mouktsé · La santé et le danger · La sortie de Chabbat | |
-| ⏳ | 🎉 Yom Tov (OH 495 à 529) | Ce qui change par rapport à Chabbat · Cuisiner le jour de fête · La joie de la fête · Le deuxième jour en diaspora | |
+| ✅ | 🕯️ **Accueillir Chabbat** | Préparer Chabbat · Les bougies · Le Kiddouch · Les repas · Un jour à part · 👑 Chabbat chalom | ✅ 🌍 **La Création et le Chabbat** : Les six jours · Le Chabbat dans la Torah · 👑 Le septième jour |
+| ✅ | 🔥 **Les travaux interdits** | Les 39 travaux · Le feu et l'électricité · Cuisiner et réchauffer · Trier · Couper, laver, écrire · 👑 Garder le Chabbat | |
+| ✅ | 🍷 **Porter, mouktsé, Havdala** | Porter et l'érouv · Le mouktsé · La santé et le danger · La sortie de Chabbat · 👑 Jusqu'à la Havdala | |
+| ✅ | 🎉 **Yom Tov** (OH 495 à 529) | Ce qui change par rapport à Chabbat · Cuisiner le jour de fête · La joie de la fête · Le deuxième jour en diaspora · 👑 Jours de fête | |
 
 ### Arc III · L'année (dans l'ordre de Tichri ; chaque monde est « monde du moment » à l'approche de sa fête)
 
@@ -107,7 +107,7 @@ Au total : 22 mondes (dont le Monde 0), 9 îles, une centaine de niveaux, de l'o
 5. ✅ Le monde de **l'Omer et Chavouot** et son île : il s'ouvre comme monde du moment dès la fin de Pessah (30 avril 2027), le compte de
    l'Omer étant en cours, et jusqu'à Chavouot ; à relire avant.
 6. ✅ L'arc « Ma journée » est complet : le réveil, Talith et Téfilines, la prière, à table, l'étude et le soir.
-7. Chabbat, puis les autres fêtes avant leur date, puis la maison.
+7. ✅ L'arc « Chabbat » (quatre mondes et l'île de la Création) ; ensuite les autres fêtes avant leur date, puis la maison.
 
 ## Ajouter un monde
 

@@ -38,19 +38,19 @@ test('chemin : mondes et îles, identifiants uniques, arcs connus, titres partou
 
 test('chemin : niveaux des mondes jouables (boss en dernier, identifiants stables)', () => {
     const playable = P.WORLDS.filter(P.isPlayable);
-    assert.deepStrictEqual(playable.map(w => w.id), ['fondations', 'reveil', 'talith', 'priere', 'table', 'etude', 'hanouka', 'pourim', 'pessah', 'chavouot']);
-    assert.deepStrictEqual(P.ISLANDS.filter(P.isPlayable).map(w => w.id), ['ile-patriarches', 'ile-hasmoneens', 'ile-esther', 'ile-egypte', 'ile-sinai']);
+    assert.deepStrictEqual(playable.map(w => w.id), ['fondations', 'reveil', 'talith', 'priere', 'table', 'etude', 'chabbat-accueil', 'chabbat-travaux', 'chabbat-fin', 'yom-tov', 'hanouka', 'pourim', 'pessah', 'chavouot']);
+    assert.deepStrictEqual(P.ISLANDS.filter(P.isPlayable).map(w => w.id), ['ile-patriarches', 'ile-creation', 'ile-hasmoneens', 'ile-esther', 'ile-egypte', 'ile-sinai']);
     assert.deepStrictEqual(P.levelsOf(P.findWorld('ile-esther')).map(l => l.id), ['ile-esther-1', 'ile-esther-2', 'ile-esther-boss']);
     assert.strictEqual(P.findLevel('ile-esther-2').world.id, 'ile-esther');
     const fond = P.levelsOf(P.findWorld('fondations'));
     assert.deepStrictEqual(fond.map(l => l.id), ['fondations-1', 'fondations-2', 'fondations-3', 'fondations-4', 'fondations-boss']);
     assert.ok(fond[4].boss && !fond[3].boss);
-    assert.deepStrictEqual(P.levelsOf(P.findWorld('chabbat-accueil')), []);
+    assert.deepStrictEqual(P.levelsOf(P.findWorld('tichri')), []);
     const all = [];
     P.worldsWithIslands().forEach(w => P.levelsOf(w).forEach(l => all.push(l.id)));
     assert.strictEqual(new Set(all).size, all.length);
     assert.deepStrictEqual(P.findLevel('reveil-2').level.title, 'L’ablution du matin');
-    assert.strictEqual(P.findLevel('chabbat-accueil-1'), null);
+    assert.strictEqual(P.findLevel('tichri-1'), null);
 });
 
 test('chemin : chaque série nommée existe, chaque série sert, chaque niveau jouable a sa fiche', () => {
@@ -133,11 +133,21 @@ test('chemin : déblocage niveau par niveau, monde par monde, « je connais déj
     assert.ok(P.isWorldUnlocked(etude, afterTable));
     assert.deepStrictEqual(P.nextTarget(afterTable), { worldId: 'etude', levelId: 'etude-1' });
     const afterEtude = beat(afterTable, etude);
-    assert.ok(!P.isWorldUnlocked(P.findWorld('chabbat-accueil'), afterEtude));
-    assert.ok(P.isWorldUnlocked(hanouka, afterEtude));
-    assert.ok(!P.isWorldUnlocked(pourim, afterEtude));
-    assert.deepStrictEqual(P.nextTarget(afterEtude), { worldId: 'hanouka', levelId: 'hanouka-1' });
-    const afterHanouka = beat(afterEtude, hanouka);
+    // L’arc Chabbat, monde après monde.
+    let acc = afterEtude;
+    ['chabbat-accueil', 'chabbat-travaux', 'chabbat-fin', 'yom-tov'].forEach(id => {
+        const w = P.findWorld(id);
+        assert.ok(P.isWorldUnlocked(w, acc), id + ' ouvert');
+        assert.ok(!P.isWorldUnlocked(hanouka, acc), id + ' : ’Hanouka encore fermé');
+        assert.deepStrictEqual(P.nextTarget(acc), { worldId: id, levelId: id + '-1' });
+        acc = beat(acc, w);
+    });
+    const afterYomTov = acc;
+    assert.ok(!P.isWorldUnlocked(P.findWorld('tichri'), afterYomTov));
+    assert.ok(P.isWorldUnlocked(hanouka, afterYomTov));
+    assert.ok(!P.isWorldUnlocked(pourim, afterYomTov));
+    assert.deepStrictEqual(P.nextTarget(afterYomTov), { worldId: 'hanouka', levelId: 'hanouka-1' });
+    const afterHanouka = beat(afterYomTov, hanouka);
     assert.deepStrictEqual(P.nextTarget(afterHanouka), { worldId: 'pourim', levelId: 'pourim-1' });
     // Tout fini : plus rien à jouer sur le chemin principal (les îles restent facultatives).
     const afterPourim = beat(afterHanouka, pourim);
@@ -146,9 +156,9 @@ test('chemin : déblocage niveau par niveau, monde par monde, « je connais déj
     assert.deepStrictEqual(P.nextTarget(afterPessah), { worldId: 'chavouot', levelId: 'chavouot-1' });
     const done = beat(afterPessah, P.findWorld('chavouot'));
     assert.strictEqual(P.nextTarget(done), null);
-    const all = ['ile-patriarches', 'ile-esther', 'ile-hasmoneens', 'ile-egypte', 'ile-sinai'].reduce((acc, id) => beat(acc, P.findWorld(id)), done);
+    const all = ['ile-patriarches', 'ile-creation', 'ile-esther', 'ile-hasmoneens', 'ile-egypte', 'ile-sinai'].reduce((acc, id) => beat(acc, P.findWorld(id)), done);
     assert.strictEqual(P.totalStars(all), P.totalMaxStars());
-    assert.strictEqual(P.totalMaxStars(), 195);
+    assert.strictEqual(P.totalMaxStars(), 270);
 });
 
 test('chemin : le monde du moment, d’après le vrai calendrier', () => {
