@@ -191,12 +191,14 @@ test('Fin de la téfila : Chaharit, Minha et Arvit à Marseille, le 19 novembre 
     assert.strictEqual(chaharit.endLabel, 'Fin de la Téfila');
     assert.strictEqual(chaharit.end, r.zmanim.find(z => z.key === 'tefilaGra' && z.day === '2026-11-19').at);
     assert.deepStrictEqual([chaharit.late.label, chaharit.late.time], ['Midi solaire', '12:24']);
-    // Minha : de Minha Guédola à la sortie des étoiles, sans délai d'après-coup
+    // Minha : de Minha Guédola au coucher du soleil, sans délai d'après-coup
     assert.strictEqual(minha.start, r.zmanim.find(z => z.key === 'minchaGedola' && z.day === '2026-11-19').at);
-    assert.strictEqual(minha.endTime, '17:49');
+    assert.strictEqual(minha.endTime, '17:10');
+    assert.strictEqual(minha.endLabel, 'Coucher du soleil');
+    assert.strictEqual(minha.end, r.zmanim.find(z => z.key === 'shkia' && z.day === '2026-11-19').at);
     assert.strictEqual(minha.late, null);
     // Arvit : de la sortie des étoiles à 'Hatsot laïla (après minuit civil), après-coup jusqu'à l'aube du lendemain
-    assert.strictEqual(arvit.start, minha.end);
+    assert.strictEqual(arvit.start, r.zmanim.find(z => z.key === 'tzeit' && z.day === '2026-11-19').at);   // entre le coucher et la sortie des étoiles : le widget annonce Arvit
     assert.strictEqual(arvit.endTime, '00:24');
     assert.deepStrictEqual([arvit.late.label, arvit.late.time], ['Aube', '06:09']);
     // les fenêtres sont triées et ne se chevauchent pas (le délai d'après-coup compris)
@@ -217,7 +219,7 @@ test('Fin de la téfila : l\'Arvit d\'hier soir dure encore le matin, une fenêt
 });
 
 test('Fin de la téfila : la sortie des étoiles choisie dans les réglages est suivie', () => {
-    const base = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 19, 13, 0), days: 1 }).tefilot.find(t => t.key === 'mincha');
-    const late = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 19, 13, 0), days: 1, opts: { tzeit: 'deg85' } }).tefilot.find(t => t.key === 'mincha');
-    assert.ok(late.end > base.end);
+    const base = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 19, 13, 0), days: 1 }).tefilot.find(t => t.key === 'arvit');
+    const late = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 19, 13, 0), days: 1, opts: { tzeit: 'deg85' } }).tefilot.find(t => t.key === 'arvit');
+    assert.ok(late.start > base.start);
 });

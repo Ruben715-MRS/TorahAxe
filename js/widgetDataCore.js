@@ -226,7 +226,7 @@
     // --- La fin de la téfila ----------------------------------------------------------------------------------------------------------------
     // Les fenêtres de prière du widget « Fin de la téfila » : [{ key, name, start, startTime, end, endLabel, endTime, late }], triées par début.
     //  - Chaharit : de l'aube à la fin de la Téfila (4 heures zmaniot, Gra) ; après-coup (`late`) jusqu'à midi solaire ;
-    //  - Minha : de Minha Guédola à la sortie des étoiles ;
+    //  - Minha : de Minha Guédola au coucher du soleil ;
     //  - Arvit : de la sortie des étoiles à 'Hatsot laïla ; après-coup jusqu'à l'aube suivante.
     // Les heures sont celles de l'écran Zmanim (arrondies, avec les opinions choisies). `zOf(i)` : les horaires du jour civil firstFixed + i ;
     // on part de i = 0 (la veille) : l'Arvit d'hier soir peut durer jusqu'à ce matin.
@@ -243,7 +243,7 @@
         for (var i = 0; i <= days; i++) {
             var z = zOf(i), next = zOf(i + 1);
             add('shacharit', 'Chaharit', Z.rounded(z, 'alot'), Z.rounded(z, 'tefilaGra'), 'Fin de la Téfila', point(Z.rounded(z, 'chatzot'), 'Midi solaire'));
-            add('mincha', 'Minha', Z.rounded(z, 'minchaGedola'), Z.rounded(z, 'tzeit'), 'Sortie des étoiles', null);
+            add('mincha', 'Minha', Z.rounded(z, 'minchaGedola'), Z.rounded(z, 'shkia'), 'Coucher du soleil', null);
             add('arvit', 'Arvit', Z.rounded(z, 'tzeit'), Z.rounded(z, 'chatzotLayla'), 'Hatsot laïla', point(Z.rounded(next, 'alot'), 'Aube'));
         }
         return out.sort(function (a, b) { return a.start - b.start; });

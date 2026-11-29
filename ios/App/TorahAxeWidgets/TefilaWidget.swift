@@ -3,7 +3,7 @@ import WidgetKit
 
 // T10 « Fin de la téfila » (petit, écran verrouillé) : combien d'heures et de minutes il reste pour la prière en cours.
 //  - Chaharit : de l'aube à la fin de la Téfila (4 heures zmaniot, Gra) ; ensuite, après-coup, jusqu'à midi solaire.
-//  - Minha : de Minha Guédola à la sortie des étoiles.
+//  - Minha : de Minha Guédola au coucher du soleil ;
 //  - Arvit : de la sortie des étoiles à 'Hatsot laïla ; ensuite, après-coup, jusqu'à l'aube.
 // Entre midi solaire et Minha Guédola, le widget annonce le début de Minha. Le temps restant est écrit par iOS (Text(style: .relative)) et
 // avance tout seul, sans réveiller le widget. Les horaires viennent de l'app (js/widgetDataCore.js, `tefilot`). Toucher ouvre les Zmanim.
