@@ -202,7 +202,10 @@ function measuresFold(group, titleKey, open) {
     title.type = 'button';
     title.className = 'subcategory-note-title';
     title.setAttribute('aria-expanded', String(open));
-    title.onclick = () => toggleImportantNote(title);
+    title.onclick = () => {
+        const isOpen = box.classList.toggle('is-open');
+        title.setAttribute('aria-expanded', String(isOpen));
+    };
     const label = document.createElement('span');
     label.textContent = t(titleKey);
     const plus = document.createElement('span');

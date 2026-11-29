@@ -21,8 +21,8 @@ function openTransmissionGame(fromScreen) {
 }
 
 function trgameBack() {
-    // Venu de l'écran de la chaîne, qui a pu être rouvert depuis la partie (« Voir la chaîne ») : son « Retour » ramène alors à l'Atelier, pas à la partie.
-    if (trgameReturn === 'screen-tool-transmission' && toolReturns.transmission === 'screen-trgame') toolReturns.transmission = 'screen-tools';
+    // Venu de l'écran de la chaîne, qui a pu être rouvert depuis la partie (« Voir la chaîne ») : son « Retour » ramène alors à l'accueil, pas à la partie.
+    if (trgameReturn === 'screen-tool-transmission' && toolReturns.transmission === 'screen-trgame') toolReturns.transmission = 'screen-main';
     gamesBackTo(trgameReturn);
 }
 

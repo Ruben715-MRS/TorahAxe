@@ -157,6 +157,40 @@ function createPortraitThumb(evt, className) {
     return img;
 }
 
+// La fiche d'un événement touché sur la frise (js/app/modal.js d'HistoriAxe n'est pas repris) : titre, date, axe et lien
+// Wikipédia, dans la fiche des récits (#recit-fiche, fermée par recitCloseFiche). Le second argument (le thème d'origine
+// d'un défi) ne sert pas ici : TorahAxe n'a pas de défis.
+function openEventFiche(evt) {
+    const box = document.getElementById('recit-fiche');
+    const body = document.getElementById('recit-fiche-body');
+    if (!evt || !box || !body) return;
+    body.replaceChildren();
+    const title = document.createElement('h3');
+    title.className = 'recit-fiche-title';
+    title.id = 'recit-fiche-title';
+    title.textContent = evt.titre || '';
+    body.appendChild(title);
+    const date = document.createElement('p');
+    date.className = 'recit-fiche-text';
+    const when = typeof formatEventDate === 'function' ? formatEventDate(evt) : formatYear(evt.date);
+    date.textContent = evt.axe ? when + ' · ' + evt.axe : when;
+    body.appendChild(date);
+    if (typeof evt.wikipedia === 'string' && /^https:\/\/[a-z-]+\.wikipedia\.org\//.test(evt.wikipedia)) {
+        const p = document.createElement('p');
+        p.className = 'recit-fiche-text';
+        const a = document.createElement('a');
+        a.href = evt.wikipedia;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = 'Lire l\'article sur Wikipédia ›';
+        p.appendChild(a);
+        body.appendChild(p);
+    }
+    box.classList.remove('hidden');
+    const close = document.getElementById('recit-fiche-close');
+    if (close) close.focus();
+}
+
 // Repris de js/app/session-end.js (utilisé par les récits pour signaler un lien ou un quiz de fin
 // indisponible : TorahAxe n'a pas la base d'événements d'HistoriAxe à laquelle ces liens renvoient).
 let toastTimeout = null;

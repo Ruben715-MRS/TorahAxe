@@ -159,13 +159,13 @@ function lexgameAnswer(choice) {
 
 // Du retour à l'écran du dictionnaire, on retrouve la partie en cours : le bouton « Voir dans le dictionnaire » y mène.
 // L'écran d'où le dictionnaire a été ouvert avant la partie (ce que son « Retour » doit retrouver au final).
-let lexgameDictOrigin = 'screen-tools';
+let lexgameDictOrigin = 'screen-main';
 
 function lexgameOpenDictionary() {
     const g = lexgame;
     const q = g && LexiconGameCore.question(g);
     if (!q) return;
-    if (toolReturns.lexicon !== 'screen-lexgame') lexgameDictOrigin = toolReturns.lexicon || 'screen-tools';
+    if (toolReturns.lexicon !== 'screen-lexgame') lexgameDictOrigin = toolReturns.lexicon || 'screen-main';
     openTool('lexicon', 'screen-lexgame');
     toolLexiconSearch(q.word.key);
 }

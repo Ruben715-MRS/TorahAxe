@@ -51,6 +51,13 @@ function trShown(p) {
 }
 
 // L'écran « Hassidout » (Atelier, ou picker « Généalogie » du profil Religieux) : un document à part, avec sa propre carte et sa propre légende.
+// L'écran affiché par showScreen (js/app/navigation.js) : sur celui des Sages ou de la Hassidout, le domaine et le préfixe des éléments
+// sont remis aux siens (un « Retour » y revient sans repasser par toolTransmissionInit / toolHassidoutInit).
+function trUseScreen(screenId) {
+    if (screenId === 'screen-tool-transmission') { trDomain = 'sages'; trPrefix = 'tr-'; }
+    else if (screenId === 'screen-tool-hassidout') { trDomain = 'hass'; trPrefix = 'hd-'; }
+}
+
 function toolHassidoutInit() {
     trDomain = 'hass';
     trPrefix = 'hd-';

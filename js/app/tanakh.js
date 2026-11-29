@@ -85,7 +85,7 @@ let tanakhState = { haftara: null, book: null, chapter: 0, parasha: 0, aliyah: 0
 let tanakhPending = null;
 function tanakhOpenAt(book, chapter, show) {
     tanakhPending = { book: book, chapter: chapter, show: show };
-    openTool('tanakh', toolReturns.tanakh || 'screen-tools');
+    openTool('tanakh', toolReturns.tanakh || 'screen-main');
 }
 
 // Une paracha et une montée demandées par l'accueil (« Paracha » du jour) : gi = indice dans data/torah/parashot.json, aliyah comme tanakhGoParasha.

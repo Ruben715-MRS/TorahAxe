@@ -400,9 +400,9 @@ function buildEntry(evt) {
         if (dailyChallengeMode || weeklyChallengeMode) {
             const events = dailyChallengeMode ? dailyChallengeEventsWithLocation : weeklyChallengeEventsWithLocation;
             const ctx = events.find(item => item.event.id === evt.id);
-            openModal(evt, ctx ? { ...ctx, hideRedraw: true } : null);
+            openEventFiche(evt, ctx ? { ...ctx, hideRedraw: true } : null);
         } else {
-            openModal(evt);
+            openEventFiche(evt);
         }
     };
     A11y.activatable(row);

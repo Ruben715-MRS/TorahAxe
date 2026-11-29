@@ -11,10 +11,14 @@ function closeModal(id) {
 // (screen-slide-forward/back, voir css/style.css). Version réduite de js/app/navigation.js
 // d'HistoriAxe : TorahAxe n'a ni Atelier, ni Chemin, ni onboarding à coordonner au passage d'écran.
 function showScreen(screenId, direction) {
+    // Un écran inconnu (un retour mal renseigné) ramène à l'accueil plutôt que de tout masquer et laisser une page vide.
+    let target = document.getElementById(screenId);
+    if (!target) { screenId = 'screen-main'; target = document.getElementById(screenId); }
     document.querySelectorAll('body > div').forEach(div => {
         if (div.id !== 'modal-settings') div.classList.add('hidden');
     });
-    const target = document.getElementById(screenId);
+    // Sages et Hassidout partagent le même code (js/app/transmission.js) : en revenant sur l'un par « Retour », il reprend ses propres éléments.
+    if (typeof trUseScreen === 'function') trUseScreen(screenId);
     target.classList.remove('hidden');
     if (screenId === 'screen-main' && typeof homeRefresh === 'function') homeRefresh();
     target.classList.remove('screen-slide-forward', 'screen-slide-back');

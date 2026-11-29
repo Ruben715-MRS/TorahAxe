@@ -19,6 +19,9 @@ let recitQuizEvents = [];      // les événements du quiz de fin, rejoués tels
 let recitScrollTimer = null;
 
 const RECITS_SIZES = ['s', 'm', 'l', 'xl'];
+// Où sont gardés la position de lecture et les récits finis, et la taille du texte choisie.
+const RECITS_KEY = 'torahaxe_recits_v1';
+const RECITS_PREFS_KEY = 'torahaxe_recits_prefs_v1';
 
 // --- Données ---------------------------------------------------------------------------------------------------
 function recitsLoadCatalog() {
