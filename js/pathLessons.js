@@ -50,10 +50,10 @@
                     id: 'f-torah-3',
                     q: 'Que désigne la « Torah orale » ?',
                     choices: [
-                        'Les explications données à Moché au Sinaï avec la Torah écrite, transmises de maître à élève',
-                        'Les livres des Prophètes',
+                        'L’explication de la Torah écrite, reçue au Sinaï',
+                        'Les livres des Prophètes et des Écrits',
                         'Les prières composées après la destruction du Temple',
-                        'Les commentaires de Rachi'
+                        'Les commentaires de Rachi sur le ’Houmach'
                     ],
                     explain: 'La Torah écrite renvoie souvent à une explication qu’elle ne donne pas. Elle ordonne par exemple d’abattre les animaux « comme Je te l’ai ordonné », sans dire comment : la manière de faire vient de la Torah orale.',
                     src: 'Devarim 12:21 ; ’Houlin 28a',
@@ -63,7 +63,7 @@
                     id: 'f-torah-4',
                     q: 'Pourquoi la Torah orale a-t-elle fini par être mise par écrit ?',
                     choices: [
-                        'Pour qu’elle ne soit pas oubliée, à cause des persécutions et de la dispersion',
+                        'Pour qu’elle ne soit pas oubliée',
                         'Parce que Moché l’avait demandé avant sa mort',
                         'Pour pouvoir la traduire en grec',
                         'Pour remplacer la Torah écrite'
@@ -92,12 +92,12 @@
                     id: 'f-torah-7',
                     q: 'Qu’est-ce que la Guémara ?',
                     choices: [
-                        'La discussion des Sages, les Amoraïm, sur la Michna',
-                        'La traduction araméenne de la Torah',
-                        'Un recueil de prières',
+                        'La discussion des Sages sur la Michna',
+                        'La traduction araméenne de la Torah écrite',
+                        'Un recueil de prières de l’époque du Temple',
                         'Le code de lois du Rambam'
                     ],
-                    explain: 'Michna et Guémara forment ensemble le Talmud. Le Talmud de Babylone est clos vers l’an 500 ; la tradition en attribue la mise en forme à Rav Achi et Ravina.',
+                    explain: 'Les Amoraïm y discutent la Michna. Michna et Guémara forment ensemble le Talmud. Le Talmud de Babylone est clos vers l’an 500 ; la tradition en attribue la mise en forme à Rav Achi et Ravina.',
                     src: 'Baba Metsia 86a',
                     review: true
                 },
@@ -137,7 +137,7 @@
                     id: 'f-chaine-3',
                     q: 'Quels trois conseils donnent les hommes de la Grande Assemblée ?',
                     choices: [
-                        'Prendre son temps pour juger, former beaucoup d’élèves, faire une haie autour de la Torah',
+                        'Juger avec patience, former des élèves, faire une haie à la Torah',
                         'Prier trois fois par jour, donner la dîme, respecter le Chabbat',
                         'Aimer la paix, poursuivre la paix, aimer les créatures',
                         'Parler peu, agir beaucoup, accueillir chacun avec bienveillance'
@@ -204,7 +204,12 @@
                 {
                     id: 'f-livres-4',
                     q: 'Qui a ajouté au Choulhan Aroukh les usages des communautés ashkénazes ?',
-                    choices: ['Le Rama, Rabbi Moché Isserlès', 'Le Gaon de Vilna', 'Rachi', 'Le Baal Chem Tov'],
+                    choices: [
+                        'Le Rama, Rabbi Moché Isserlès',
+                        'Le Gaon de Vilna, Rabbi Eliyahou',
+                        'Rachi, Rabbi Chlomo Its’haki',
+                        'Le Baal Chem Tov, Rabbi Israël'
+                    ],
                     explain: 'Le Rama, rabbin de Cracovie, contemporain de Rabbi Yossef Karo. Les séfarades suivent en général Maran, les ashkénazes en général le Rama.',
                     src: 'Bibliothèque de TorahAxe',
                     review: false
@@ -229,12 +234,12 @@
                     id: 'f-livres-7',
                     q: 'Qu’est-ce que la Michna Beroura ?',
                     choices: [
-                        'Le commentaire du ’Hafets ’Haïm sur Ora’h ’Haïm, de référence chez les ashkénazes',
-                        'Un résumé de la Michna pour les enfants',
-                        'Le code de lois de Rabbi Yossef Karo',
-                        'Un recueil de prières séfarade'
+                        'Le commentaire du ’Hafets ’Haïm sur Ora’h ’Haïm',
+                        'Un résumé de la Michna écrit pour les enfants',
+                        'Le code de lois de Rabbi Yossef Karo, en abrégé',
+                        'Un recueil de prières selon le rite séfarade'
                     ],
-                    explain: 'Rabbi Israël Méir Kagan, le ’Hafets ’Haïm, l’écrit à la fin du XIXe siècle. Il y explique chaque loi d’Ora’h ’Haïm et donne la pratique.',
+                    explain: 'Elle fait référence chez les ashkénazes. Rabbi Israël Méir Kagan, le ’Hafets ’Haïm, l’écrit à la fin du XIXe siècle. Il y explique chaque loi d’Ora’h ’Haïm et donne la pratique.',
                     src: 'Bibliothèque de TorahAxe',
                     review: true
                 },
@@ -309,10 +314,10 @@
                     id: 'f-halakha-6',
                     q: 'Qu’est-ce qu’un minhag ?',
                     choices: [
-                        'Une coutume reçue par une communauté, qu’elle doit continuer de suivre',
-                        'Une loi écrite dans la Torah',
-                        'Un jour de jeûne',
-                        'Une prière du soir'
+                        'Une coutume reçue par une communauté',
+                        'Une loi écrite explicitement dans la Torah',
+                        'Un jour de jeûne fixé par les Sages',
+                        'Une prière que l’on dit le soir'
                     ],
                     explain: 'Les Sages demandent de garder l’usage de ses pères. C’est pourquoi séfarades et ashkénazes ont parfois des pratiques différentes.',
                     src: 'Beitsa 4b',
@@ -339,7 +344,7 @@
                     id: 'r-lever-1',
                     q: 'Comment la toute première loi du Choulhan Aroukh demande-t-elle de se lever le matin ?',
                     choices: [
-                        'Avec force, comme un lion, pour servir son Créateur',
+                        'Avec force, comme un lion',
                         'Lentement, en prenant le temps de se réveiller',
                         'Seulement après le lever du soleil',
                         'Après avoir récité tout le Chéma au lit'
@@ -367,7 +372,12 @@
                 {
                     id: 'r-lever-4',
                     q: 'Peut-on dire Modé ani avant de s’être lavé les mains ?',
-                    choices: ['Oui : la phrase ne contient pas le Nom de D.ieu', 'Non, jamais', 'Seulement le Chabbat', 'Seulement si l’on a dormi moins de six heures'],
+                    choices: [
+                        'Oui, dès le réveil',
+                        'Non, jamais avant l’ablution',
+                        'Seulement le Chabbat',
+                        'Seulement si l’on a dormi moins de six heures'
+                    ],
                     explain: 'Les mains n’ont pas encore été lavées, mais Modé ani ne contient aucun Nom divin : on peut le dire tout de suite.',
                     src: 'Michna Beroura 1:8',
                     review: true
@@ -384,12 +394,12 @@
                     id: 'r-lever-6',
                     q: 'Que veut dire « réveiller l’aurore » ?',
                     choices: [
-                        'Se lever avant l’aube, pour commencer la journée par le service de D.ieu',
+                        'Se lever avant l’aube',
                         'Ouvrir les volets au lever du soleil',
-                        'Réveiller toute la maisonnée',
+                        'Réveiller toute la maisonnée pour la prière',
                         'Prier à voix haute dès le réveil'
                     ],
-                    explain: 'C’est un idéal de zèle, que l’on applique selon ses forces. Le roi David disait : « je réveillerai l’aurore » (Téhilim 57:9).',
+                    explain: 'Se lever avant l’aube, pour commencer la journée par le service de D.ieu. C’est un idéal de zèle, que l’on applique selon ses forces. Le roi David disait : « je réveillerai l’aurore » (Téhilim 57:9).',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 1:1 ; Téhilim 57:9',
                     review: false
                 }
@@ -403,10 +413,10 @@
                     id: 'r-netila-1',
                     q: 'Pourquoi se lave-t-on les mains au réveil ?',
                     choices: [
-                        'Pour se préparer à servir D.ieu, comme le Cohen avant son service, et retirer l’impureté de la nuit',
-                        'Seulement par hygiène',
+                        'Pour se sanctifier, comme le Cohen avant son service',
+                        'Seulement par hygiène, comme avant un repas',
                         'Parce que l’on va prendre le petit déjeuner',
-                        'Parce que l’on a touché le sol'
+                        'Parce que l’on a marché pieds nus sur le sol'
                     ],
                     explain: 'Chaque matin, on est comme une créature nouvelle : on se sanctifie pour servir D.ieu, comme le Cohen lavait ses mains au bassin du Temple. Les mains, qui ont pu toucher pendant la nuit des endroits couverts, doivent aussi être lavées.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 4:1 ; Michna Beroura 4:1',
@@ -415,7 +425,7 @@
                 {
                     id: 'r-netila-2',
                     q: 'Avec quoi se lave-t-on les mains le matin ?',
-                    choices: ['Avec un récipient, en versant l’eau', 'Directement sous le robinet', 'Avec une lingette humide', 'En trempant les doigts dans un bol'],
+                    choices: ['Avec un récipient', 'Directement sous le robinet', 'Avec une lingette humide', 'En trempant les doigts dans un bol'],
                     explain: 'On verse l’eau avec un récipient (kéli), comme pour l’ablution avant le pain ; beaucoup le préparent près du lit le soir. Sans récipient, on se lave sous le robinet, trois fois sur chaque main, et l’on refait l’ablution avec un récipient dès que possible.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 4 ; Kitsour Choulhan Aroukh 2',
                     review: false
@@ -423,7 +433,12 @@
                 {
                     id: 'r-netila-3',
                     q: 'Combien de fois verse-t-on l’eau sur chaque main ?',
-                    choices: ['Trois fois, en alternant la droite et la gauche', 'Une seule fois', 'Sept fois', 'Deux fois'],
+                    choices: [
+                        'Trois fois, en alternant',
+                        'Une seule fois sur chaque main',
+                        'Sept fois sur la main droite',
+                        'Deux fois, en commençant par la gauche'
+                    ],
                     explain: 'Trois fois sur chaque main, en alternant : droite, gauche, droite, gauche, droite, gauche. C’est ce qui retire l’impureté de la nuit.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 4:2 ; Michna Beroura 4:10',
                     review: true
@@ -457,10 +472,10 @@
                     id: 'r-netila-6',
                     q: 'Avant de s’être lavé les mains le matin, il faut éviter…',
                     choices: [
-                        'De toucher la bouche, le nez, les yeux, les oreilles, et la nourriture',
-                        'De parler',
-                        'De marcher dans la chambre',
-                        'D’allumer la lumière'
+                        'De toucher ses yeux ou la nourriture',
+                        'De regarder dehors par la fenêtre',
+                        'De marcher pieds nus dans la chambre',
+                        'D’allumer la lumière de la chambre'
                     ],
                     explain: 'Tant que l’ablution n’est pas faite, on ne touche pas les ouvertures du corps ni les aliments. Beaucoup ont aussi l’usage pieux, venu de la Kabbale, de ne pas marcher quatre coudées avant l’ablution : ce n’est pas une obligation, mais une raison de plus de garder l’eau près du lit.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 4 ; Michna Beroura 4',
@@ -478,9 +493,9 @@
                     id: 'r-netila-8',
                     q: 'Quelqu’un est resté éveillé toute la nuit. Que fait-il le matin ?',
                     choices: [
-                        'Il se lave les mains comme d’habitude, mais sans dire la bénédiction',
+                        'Il se lave les mains, sans bénédiction',
                         'Il se lave les mains et dit la bénédiction',
-                        'Il ne se lave pas les mains',
+                        'Il ne se lave pas les mains ce matin-là',
                         'Il attend midi pour se laver les mains'
                     ],
                     explain: 'Il y a un doute : l’ablution est-elle liée au sommeil, ou au nouveau jour ? On se lave donc les mains, sans la bénédiction.',
@@ -492,10 +507,10 @@
                     id: 'r-netila-9',
                     q: 'Que fait-on de l’eau de l’ablution du matin ?',
                     choices: [
-                        'On ne s’en sert pas : on la jette dans un endroit où l’on ne passe pas',
-                        'On peut la boire',
+                        'On la jette, sans s’en servir',
+                        'On peut la boire si elle est propre',
                         'On arrose les plantes avec',
-                        'On la garde pour le lendemain'
+                        'On la garde pour le lendemain matin'
                     ],
                     explain: 'Cette eau a retiré l’impureté de la nuit : on ne l’utilise pour rien d’autre. Aujourd’hui, on la verse simplement dans l’évier ou le lavabo.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 4 ; Kitsour Choulhan Aroukh 2',
@@ -519,9 +534,9 @@
                     id: 'r-ablutions-2',
                     q: 'Pour quoi remercie-t-on dans Acher yatsar ?',
                     choices: [
-                        'Pour les merveilles du corps humain, qui fonctionne grâce à ses ouvertures',
-                        'Pour la nourriture',
-                        'Pour le don de la Torah',
+                        'Pour le bon fonctionnement du corps',
+                        'Pour la nourriture qu’on va manger',
+                        'Pour le don de la Torah au Sinaï',
                         'Pour le jour qui se lève'
                     ],
                     explain: 'Si une seule de ces ouvertures se bouchait, ou s’ouvrait quand elle doit rester fermée, on ne pourrait pas vivre, même une heure. La bénédiction se termine par « qui guérit toute chair et agit de façon merveilleuse ».',
@@ -545,10 +560,10 @@
                     id: 'r-ablutions-4',
                     q: 'Avant de manger du pain, comment se lave-t-on les mains ?',
                     choices: [
-                        'Avec un récipient, et l’on dit « al nétilat yadaïm »',
-                        'Au robinet, sans bénédiction',
-                        'Ce n’est pas nécessaire',
-                        'Avec un récipient, et l’on dit « acher yatsar »'
+                        'Avec un récipient, et « al nétilat yadaïm »',
+                        'Au robinet, sans aucune bénédiction particulière',
+                        'Ce n’est pas nécessaire avant le pain',
+                        'Avec un récipient, et « acher yatsar »'
                     ],
                     explain: 'On verse l’eau avec un récipient sur toute la main, et l’on dit la même bénédiction que le matin. Selon Maran, une fois suffit si toute la main est couverte ; l’usage répandu est de verser deux fois sur chaque main.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 158 à 162',
@@ -557,7 +572,7 @@
                 {
                     id: 'r-ablutions-5',
                     q: 'Entre l’ablution pour le pain et la bénédiction Hamotsi, il faut éviter…',
-                    choices: ['De parler ou de s’interrompre', 'De s’asseoir', 'De s’essuyer les mains', 'De découper le pain'],
+                    choices: ['De parler', 'De s’asseoir', 'De s’essuyer les mains', 'De découper le pain'],
                     explain: 'On s’essuie les mains et on se met à table pour dire Hamotsi aussitôt, sans conversation entre les deux.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 166',
                     review: true
@@ -566,7 +581,7 @@
                     id: 'r-ablutions-6',
                     q: 'Quelqu’un va manger un tout petit morceau de pain, moins que le volume d’un œuf (kabeitsa). Que fait-il ?',
                     choices: [
-                        'Il se lave les mains sans dire la bénédiction de l’ablution',
+                        'Il se lave les mains sans bénédiction',
                         'Il se lave les mains avec la bénédiction',
                         'Il ne se lave pas les mains',
                         'Il dit seulement Acher yatsar'
@@ -594,8 +609,8 @@
                 {
                     id: 'r-ablutions-9',
                     q: 'Où vaut-il mieux éviter de faire l’ablution du matin ?',
-                    choices: ['Dans les toilettes ou une salle de bains avec toilettes', 'Dans la cuisine', 'Près du lit', 'Sur le balcon'],
-                    explain: 'Si l’on n’a pas d’autre endroit, on se lave les mains là, mais on dit la bénédiction après être sorti.',
+                    choices: ['Dans les toilettes', 'Dans la cuisine, près de l’évier', 'Près du lit, dans la chambre', 'Sur le balcon, à l’air libre'],
+                    explain: 'On évite les toilettes, et une salle de bains qui a des toilettes. Si l’on n’a pas d’autre endroit, on se lave les mains là, mais on dit la bénédiction après être sorti.',
                     src: 'Michna Beroura 4 ; Yalkout Yossef',
                     review: false
                 }
@@ -618,7 +633,7 @@
                 {
                     id: 'r-birkhot-2',
                     q: '« Pokéa’h ivrim » (qui ouvre les yeux des aveugles) : à quel moment du réveil correspond cette bénédiction ?',
-                    choices: ['Ouvrir les yeux et voir', 'S’habiller', 'Se lever du lit', 'Mettre ses chaussures'],
+                    choices: ['Ouvrir les yeux', 'S’habiller', 'Se lever du lit', 'Mettre ses chaussures'],
                     explain: 'Le Talmud associe chaque bénédiction du matin à un geste du réveil, pour remercier de tout ce que l’on retrouve.',
                     src: 'Berakhot 60b',
                     review: true
@@ -634,7 +649,7 @@
                 {
                     id: 'r-birkhot-4',
                     q: '« Zokef kéfoufim » (qui redresse ceux qui sont courbés) correspond à…',
-                    choices: ['Se redresser, se lever', 'Ouvrir les yeux', 'Mettre ses chaussures', 'Se laver les mains'],
+                    choices: ['Se redresser', 'Ouvrir les yeux', 'Mettre ses chaussures', 'Se laver les mains'],
                     explain: 'Après la nuit allongé, on retrouve la force de se tenir droit.',
                     src: 'Berakhot 60b',
                     review: true
@@ -650,7 +665,7 @@
                 {
                     id: 'r-birkhot-6',
                     q: 'Selon le siddour séfarade, quels jours ne dit-on pas « ché’assa li kol tsorkhi » ?',
-                    choices: ['Le 9 Av et Kippour', 'Le Chabbat', 'Roch ’Hodech', 'Pourim'],
+                    choices: ['Le 9 Av et Kippour', 'Le Chabbat et les fêtes', 'Roch ’Hodech et ’Hanouka', 'Pourim et Chouchan Pourim'],
                     explain: 'Ces jours-là, on ne porte pas de chaussures de cuir. Le siddour note que ceux qui la disent quand même ont sur quoi s’appuyer.',
                     src: 'Siddour Edot haMizra’h (Birkhot ha-Cha’har)',
                     review: true,
@@ -659,7 +674,12 @@
                 {
                     id: 'r-birkhot-7',
                     q: 'Que faut-il faire avant d’étudier la Torah le matin ?',
-                    choices: ['Dire les bénédictions de la Torah', 'Manger quelque chose', 'Mettre les téfilines', 'Attendre la prière de Cha’harit'],
+                    choices: [
+                        'Dire les bénédictions de la Torah',
+                        'Manger quelque chose de léger',
+                        'Mettre les téfilines et le talith',
+                        'Attendre la prière de Cha’harit'
+                    ],
                     explain: 'Même lire un verset ou enseigner une loi demande d’avoir dit d’abord les bénédictions de la Torah.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 47',
                     review: true
@@ -692,7 +712,7 @@
                 {
                     id: 'p-jeune-1',
                     q: 'Quel jour tombe le jeûne d’Esther, d’habitude ?',
-                    choices: ['Le 13 Adar, la veille de Pourim', 'Le 14 Adar, le jour de Pourim', 'Le 10 Tévet', 'Le 1er Adar'],
+                    choices: ['Le 13 Adar', 'Le 14 Adar', 'Le 10 Tévet, en hiver', 'Le 1er Adar, à Roch ’Hodech'],
                     explain: 'Le 13 Adar, le jour où les Juifs devaient affronter leurs ennemis. Une année de deux mois d’Adar, Pourim et le jeûne tombent en Adar II.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 686:2',
                     review: true
@@ -709,10 +729,10 @@
                     id: 'p-jeune-3',
                     q: 'En souvenir de quoi jeûne-t-on le 13 Adar ?',
                     choices: [
-                        'Du jeûne des Juifs le jour où ils durent combattre leurs ennemis',
-                        'De la destruction du Temple',
-                        'De la mort de Moché',
-                        'Du siège de Jérusalem'
+                        'Du jeûne des Juifs avant la bataille',
+                        'De la destruction du premier Temple',
+                        'De la mort de Moché le 7 Adar',
+                        'Du siège de Jérusalem par Babylone'
                     ],
                     explain: 'Les Juifs jeûnaient et priaient le jour de la bataille, comme Esther avait jeûné trois jours avant d’aller voir le roi. On rappelle ainsi que D.ieu écoute ceux qui se tournent vers Lui dans la détresse.',
                     src: 'Michna Beroura 686:2 ; Esther 4:16',
@@ -729,7 +749,12 @@
                 {
                     id: 'p-jeune-5',
                     q: 'Qui est dispensé du jeûne d’Esther ?',
-                    choices: ['Les femmes enceintes ou qui allaitent, et les malades', 'Personne', 'Seulement les enfants de moins de 5 ans', 'Ceux qui travaillent ce jour-là'],
+                    choices: [
+                        'Les femmes enceintes, et les malades',
+                        'Personne, même pas les malades',
+                        'Seulement les enfants de moins de 5 ans',
+                        'Ceux qui travaillent ce jour-là'
+                    ],
                     explain: 'Le jeûne d’Esther est plus léger que les autres jeûnes : les femmes enceintes ou qui allaitent, celles qui viennent d’accoucher, et les malades, même légèrement (fièvre, migraine…), n’ont pas à jeûner.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 686:2 ; Yalkout Yossef',
                     review: false
@@ -738,8 +763,8 @@
                     id: 'p-jeune-6',
                     q: 'Avant Pourim, on donne de l’argent « en souvenir du demi-sicle ». Pourquoi ?',
                     choices: [
-                        'Chaque Juif donnait un demi-sicle au Temple en Adar',
-                        'C’était le prix d’une Méguila',
+                        'On donnait un demi-sicle au Temple en Adar',
+                        'C’était le prix d’une Méguila à l’époque',
                         'C’était l’amende imposée par Haman',
                         'C’est le cadeau donné à Esther par le roi'
                     ],
@@ -751,10 +776,10 @@
                     id: 'p-jeune-7',
                     q: 'Le Chabbat qui précède Pourim, on lit en plus la section « Zakhor ». Que demande-t-elle ?',
                     choices: [
-                        'De se souvenir de ce qu’Amalek a fait au peuple d’Israël',
+                        'De se souvenir d’Amalek',
                         'De se souvenir de la sortie d’Égypte',
-                        'De se souvenir du Chabbat',
-                        'De se souvenir de Myriam'
+                        'De se souvenir du jour du Chabbat',
+                        'De se souvenir de ce que Myriam a dit'
                     ],
                     explain: '« Souviens-toi de ce que t’a fait Amalek. » Haman descendait d’Agag, roi d’Amalek : on lit ce passage juste avant Pourim. L’entendre est une obligation de la Torah selon beaucoup de décisionnaires.',
                     src: 'Devarim 25:17-19 ; Choulhan Aroukh, Ora’h ’Haïm 685:7',
@@ -769,7 +794,7 @@
                 {
                     id: 'p-meguila-1',
                     q: 'Combien de fois lit-on la Méguila à Pourim ?',
-                    choices: ['Deux fois : le soir et le jour', 'Une fois, le matin', 'Une fois, le soir', 'Trois fois, à chaque prière'],
+                    choices: ['Deux fois : soir et jour', 'Une fois, le matin seulement', 'Une fois, le soir seulement', 'Trois fois, à chaque prière'],
                     explain: 'On l’entend le soir, puis on l’entend de nouveau le jour.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 687:1',
                     review: true
@@ -777,7 +802,7 @@
                 {
                     id: 'p-meguila-2',
                     q: 'Les femmes sont-elles obligées d’entendre la Méguila ?',
-                    choices: ['Oui, car elles aussi ont été sauvées par ce miracle', 'Non', 'Seulement le soir', 'Seulement si elles sont mariées'],
+                    choices: ['Oui, comme les hommes', 'Non', 'Seulement la lecture du soir', 'Seulement si elles sont mariées'],
                     explain: 'Les femmes étaient concernées par le décret et ont eu part au miracle, qui est même venu par une femme, Esther.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 689:1 ; Méguila 4a',
                     review: true
@@ -786,9 +811,9 @@
                     id: 'p-meguila-3',
                     q: 'Quelqu’un a manqué un mot pendant la lecture. Qu’en est-il ?',
                     choices: [
-                        'Il doit entendre chaque mot : il rattrape le mot manqué, au besoin en le lisant dans un livre',
-                        'Ce n’est pas grave, il est quitte',
-                        'Il doit attendre l’année prochaine',
+                        'Il doit rattraper le mot manqué',
+                        'Ce n’est pas grave : il est quitte',
+                        'Il devra attendre l’année prochaine',
                         'Il dit seulement la bénédiction finale'
                     ],
                     explain: 'Il faut entendre toute la Méguila, mot après mot. Celui qui a manqué un mot le lit aussitôt lui-même, même dans un livre imprimé, et rattrape le lecteur.',
@@ -798,7 +823,12 @@
                 {
                     id: 'p-meguila-4',
                     q: 'Sur quoi est écrite la Méguila que l’on lit ?',
-                    choices: ['Sur un rouleau de parchemin, à l’encre, comme un séfer Torah', 'Sur du papier imprimé', 'Sur des tablettes de pierre', 'Sur n’importe quel support'],
+                    choices: [
+                        'Sur un rouleau de parchemin',
+                        'Sur du papier imprimé, en livre',
+                        'Sur des tablettes de pierre gravées',
+                        'Sur n’importe quel support lisible'
+                    ],
                     explain: 'Une Méguila valable est écrite à la main, à l’encre, sur parchemin. Le lecteur la déploie entièrement, « comme une lettre », car le livre d’Esther est appelé une lettre (iguéret).',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 690:17 et 691:1',
                     review: true
@@ -806,7 +836,7 @@
                 {
                     id: 'p-meguila-5',
                     q: 'Selon l’usage séfarade, dit-on la bénédiction Chéhé’héyanou avant la lecture du jour ?',
-                    choices: ['Non : on la dit seulement le soir', 'Oui, le soir et le jour', 'Seulement le jour', 'Jamais'],
+                    choices: ['Non, seulement le soir', 'Oui, le soir et le jour', 'Seulement le jour', 'Jamais'],
                     explain: 'Le soir, on dit trois bénédictions : « al mikra Méguila », « ché’assa nissim » et « Chéhé’héyanou ». Le jour, Maran ne fait pas répéter Chéhé’héyanou ; les ashkénazes, eux, la redisent le jour.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 692:1 et le Rama',
                     review: false,
@@ -824,10 +854,10 @@
                     id: 'p-meguila-7',
                     q: 'Pourquoi Jérusalem fête-t-elle Pourim le 15 Adar (Chouchan Pourim) ?',
                     choices: [
-                        'Les villes entourées d’une muraille depuis Yehochoua fêtent Pourim le 15, comme Chouchan',
+                        'Elle était entourée d’une muraille',
                         'Parce que la Méguila y a été écrite',
-                        'Parce qu’il y fait plus chaud',
-                        'Pour ne pas fêter Pourim en même temps que le reste du monde'
+                        'Parce que le roi David y a fêté Pourim',
+                        'Pour ne pas fêter en même temps que la diaspora'
                     ],
                     explain: 'À Chouchan, la capitale, les Juifs se sont battus aussi le 14 et se sont reposés le 15. Pour honorer la Terre d’Israël, les Sages ont lié la date aux villes fortifiées depuis l’époque de Yehochoua : Jérusalem en est une.',
                     src: 'Esther 9:18 ; Choulhan Aroukh, Ora’h ’Haïm 688:1 ; Méguila 2b',
@@ -843,10 +873,10 @@
                     id: 'p-festin-1',
                     q: 'Quelles sont les quatre mitsvot de Pourim ?',
                     choices: [
-                        'La Méguila, le festin, les colis aux amis, les dons aux pauvres',
-                        'La Méguila, le jeûne, les bougies, le Hallel',
-                        'Le festin, les déguisements, le Hallel, la soucca',
-                        'La Méguila, les bougies, la matsa, le chofar'
+                        'Méguila, festin, colis, dons aux pauvres',
+                        'Méguila, jeûne, bougies et Hallel complet',
+                        'Festin, déguisements, Hallel et soucca',
+                        'Méguila, bougies, matsa et chofar'
                     ],
                     explain: 'Le livre d’Esther demande d’en faire des « jours de festin et de joie, d’envoi de portions l’un à l’autre et de dons aux pauvres » ; s’y ajoute la lecture de la Méguila. On ne dit pas le Hallel à Pourim : la lecture de la Méguila en tient lieu.',
                     src: 'Esther 9:22 ; Méguila 14a ; Choulhan Aroukh, Ora’h ’Haïm 687 à 695',
@@ -864,7 +894,7 @@
                     id: 'p-festin-3',
                     q: 'Que demande le Talmud à propos du vin à Pourim, et comment l’applique-t-on ?',
                     choices: [
-                        'Boire un peu plus que d’habitude, dans la joie, sans jamais en venir à négliger une mitsva ou à se mettre en danger',
+                        'Boire un peu plus que d’habitude, avec mesure',
                         'S’enivrer jusqu’à ne plus tenir debout, c’est obligatoire',
                         'Ne pas boire de vin du tout ce jour-là',
                         'Boire seulement de l’eau pendant le festin'
@@ -885,10 +915,10 @@
                     id: 'p-festin-5',
                     q: 'Peut-on travailler le jour de Pourim ?',
                     choices: [
-                        'Ce n’est pas interdit comme un jour de fête, mais on évite de travailler : on n’en voit pas de bénédiction',
-                        'Non, c’est interdit comme le Chabbat',
-                        'Oui, sans aucune réserve',
-                        'Seulement le matin'
+                        'On évite de travailler',
+                        'Non, comme le Chabbat',
+                        'Oui, sans aucune réserve ni retenue',
+                        'Seulement le matin, avant la Méguila'
                     ],
                     explain: 'Pourim n’est pas un Yom Tov. Mais les Sages disent que celui qui travaille à Pourim n’en voit pas de bénédiction : on se consacre à la fête. Un travail pour la fête elle-même, ou pour éviter une perte, reste permis.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 696:1',
@@ -898,10 +928,10 @@
                     id: 'p-festin-6',
                     q: 'Une année de deux mois d’Adar, que fait-on le 14 Adar I (Pourim Katan) ?',
                     choices: [
-                        'On ne lit pas la Méguila, mais on ne dit pas Ta’hanoun et l’on ajoute un peu de joie',
-                        'On fait tout comme à Pourim',
-                        'On jeûne',
-                        'Rien ne change'
+                        'Pas de Méguila, mais pas de Ta’hanoun',
+                        'On fait tout comme à Pourim, Méguila comprise',
+                        'On jeûne comme le 13 Adar',
+                        'Rien ne change par rapport aux autres jours'
                     ],
                     explain: 'Pourim se fête en Adar II, le mois le plus proche de Nissan, mois de la délivrance. Le 14 Adar I garde un peu de la fête : pas de Ta’hanoun, et il est bien de faire un repas un peu plus riche.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 697:1 ; Méguila 6b',
@@ -916,7 +946,12 @@
                 {
                     id: 'p-dons-1',
                     q: 'Que faut-il envoyer au minimum pour les « michloa’h manot » ?',
-                    choices: ['Deux mets différents à une même personne', 'Un mets à deux personnes', 'Une somme d’argent à un ami', 'Un cadeau à chaque voisin'],
+                    choices: [
+                        'Deux mets à une personne',
+                        'Un mets à deux personnes différentes',
+                        'Une somme d’argent à un ami',
+                        'Un cadeau à chacun de ses voisins'
+                    ],
                     explain: '« Envoyer des portions l’un à l’autre » : deux portions (au pluriel) à une personne (« l’un à l’autre ») suffisent. Il est beau d’en envoyer davantage.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 695:4 ; Méguila 7a',
                     review: true
@@ -924,7 +959,12 @@
                 {
                     id: 'p-dons-2',
                     q: 'Que met-on dans les michloa’h manot ?',
-                    choices: ['De la nourriture ou de la boisson, prête à être consommée', 'Des vêtements', 'De l’argent', 'Des livres'],
+                    choices: [
+                        'De la nourriture prête à manger',
+                        'Des vêtements neufs pour la fête',
+                        'De l’argent pour acheter le festin',
+                        'Des livres de Torah'
+                    ],
                     explain: 'Ce sont des « portions » : des mets que le destinataire peut servir à son festin. Des vêtements ou de l’argent ne conviennent pas pour cette mitsva.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 695:4 ; Michna Beroura 695',
                     review: true
@@ -940,7 +980,12 @@
                 {
                     id: 'p-dons-4',
                     q: 'À Pourim, faut-il vérifier que celui qui tend la main est vraiment pauvre ?',
-                    choices: ['Non : on donne à quiconque tend la main', 'Oui, toujours', 'Seulement si on le connaît', 'On ne donne qu’aux institutions'],
+                    choices: [
+                        'Non : on donne à tous',
+                        'Oui, il faut toujours vérifier',
+                        'Seulement si on le connaît déjà',
+                        'On ne donne qu’aux institutions reconnues'
+                    ],
                     explain: 'Ce jour-là, on ne fait pas d’enquête : on donne à tous ceux qui demandent.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 694:3',
                     review: true
@@ -981,7 +1026,7 @@
                 {
                     id: 'e-histoire-1',
                     q: 'Quel roi règne au début de la Méguila ?',
-                    choices: ['A’hachvéroch (Assuérus)', 'Nabuchodonosor', 'Cyrus', 'Pharaon'],
+                    choices: ['A’hachvéroch (Assuérus)', 'Nabuchodonosor (Nevoukhadnetsar)', 'Cyrus (Korech)', 'Darius (Daryavech)'],
                     explain: 'A’hachvéroch règne sur cent vingt-sept provinces, « de l’Inde à l’Éthiopie », depuis sa capitale, Chouchan.',
                     src: 'Esther 1:1-2',
                     review: true
@@ -989,7 +1034,12 @@
                 {
                     id: 'e-histoire-2',
                     q: 'Pourquoi la reine Vachti est-elle répudiée ?',
-                    choices: ['Elle refuse de paraître au festin du roi', 'Elle a comploté contre le roi', 'Elle a refusé de se convertir', 'Elle a quitté le palais'],
+                    choices: [
+                        'Elle refuse de venir au festin',
+                        'Elle a comploté contre la vie du roi',
+                        'Elle a refusé de se convertir',
+                        'Elle a quitté le palais sans permission'
+                    ],
                     explain: 'Le roi la fait appeler au septième jour du festin ; elle refuse de venir. Ses conseillers lui recommandent de choisir une autre reine.',
                     src: 'Esther 1:10-19',
                     review: true
@@ -1013,7 +1063,12 @@
                 {
                     id: 'e-histoire-5',
                     q: 'Quel complot Mordekhaï déjoue-t-il ?',
-                    choices: ['Celui de Bigtan et Térech, qui voulaient tuer le roi', 'Celui de Haman contre Esther', 'Celui de Vachti contre le roi', 'Celui des Perses contre les Mèdes'],
+                    choices: [
+                        'Celui de Bigtan et Térech',
+                        'Celui de Haman contre la reine Esther',
+                        'Celui de Vachti contre le roi',
+                        'Celui des Perses contre les Mèdes'
+                    ],
                     explain: 'Mordekhaï l’apprend, Esther prévient le roi au nom de Mordekhaï, et l’affaire est inscrite dans les chroniques du roi.',
                     src: 'Esther 2:21-23',
                     review: true
@@ -1043,7 +1098,12 @@
                 {
                     id: 'e-sens-1',
                     q: 'Pourquoi Mordekhaï refuse-t-il de se prosterner devant Haman ?',
-                    choices: ['Parce qu’il est juif : il ne se prosterne que devant D.ieu', 'Parce qu’il ne le connaît pas', 'Parce que le roi l’a interdit', 'Parce qu’il est malade'],
+                    choices: [
+                        'Il ne se prosterne que devant D.ieu',
+                        'Parce qu’il ne le connaît pas encore',
+                        'Parce que le roi l’a interdit aux Juifs',
+                        'Parce qu’il est malade ce jour-là'
+                    ],
                     explain: 'Aux serviteurs du roi qui lui demandent pourquoi, Mordekhaï répond qu’il est juif. Furieux, Haman décide de s’en prendre à tout le peuple.',
                     src: 'Esther 3:2-6',
                     review: true
@@ -1051,7 +1111,7 @@
                 {
                     id: 'e-sens-2',
                     q: 'D’où vient le nom « Pourim » ?',
-                    choices: ['Du « pour », le sort que Haman a tiré pour choisir la date', 'Du mot « pur »', 'Du nom d’une ville perse', 'Du nom de la mère d’Esther'],
+                    choices: ['Du sort tiré par Haman', 'Du mot français « pur »', 'Du nom d’une ville perse de l’époque', 'Du nom de la mère d’Esther'],
                     explain: 'Haman tire au sort le jour où il frappera les Juifs : le sort tombe sur le 13 Adar. La fête garde le nom de ce sort (« pour », au pluriel « pourim »).',
                     src: 'Esther 3:7 et 9:24-26',
                     review: true
@@ -1059,7 +1119,7 @@
                 {
                     id: 'e-sens-3',
                     q: 'De quel peuple Haman descend-il ?',
-                    choices: ['D’Amalek, par Agag', 'De Moav', 'D’Égypte', 'De Babylone'],
+                    choices: ['D’Amalek, par Agag', 'De Moav, par Balak', 'D’Égypte, par Pharaon', 'De Babylone, par Nimrod'],
                     explain: 'Haman est appelé « l’Agaguite » : il descend d’Agag, roi d’Amalek. D’où la lecture de Zakhor juste avant Pourim.',
                     src: 'Esther 3:1 ; Chemouel I 15',
                     review: true
@@ -1068,8 +1128,8 @@
                     id: 'e-sens-4',
                     q: 'Que dit Esther avant d’aller voir le roi sans y être appelée ?',
                     choices: [
-                        '« Jeûnez pour moi trois jours… et si je dois périr, je périrai »',
-                        '« Le roi m’aime, je ne crains rien »',
+                        '« Si je dois périr, je périrai »',
+                        '« Le roi m’aime, je n’ai rien à craindre »',
                         '« Mordekhaï ira à ma place »',
                         '« Attendons que le roi m’appelle »'
                     ],
@@ -1080,7 +1140,12 @@
                 {
                     id: 'e-sens-5',
                     q: 'Que fait le roi, la nuit où il ne trouve pas le sommeil ?',
-                    choices: ['Il se fait lire les chroniques du royaume', 'Il se promène dans le jardin', 'Il convoque Haman', 'Il écrit une lettre à Esther'],
+                    choices: [
+                        'Il se fait lire les chroniques',
+                        'Il se promène seul dans le jardin',
+                        'Il convoque Haman en pleine nuit',
+                        'Il écrit une lettre à Esther'
+                    ],
                     explain: 'Il y découvre que Mordekhaï lui a sauvé la vie sans être récompensé ; au matin, Haman doit lui-même honorer Mordekhaï.',
                     src: 'Esther 6:1-11',
                     review: true
@@ -1114,8 +1179,8 @@
                     id: 'h-miracle-2',
                     q: 'Selon le Talmud, quel miracle explique les huit jours ?',
                     choices: [
-                        'Une seule fiole d’huile pure, scellée par le Cohen Gadol, a brûlé huit jours au lieu d’un',
-                        'Le soleil s’est arrêté huit jours',
+                        'Une fiole d’huile pure a brûlé huit jours',
+                        'Le soleil s’est arrêté pendant huit jours',
                         'L’armée grecque a fui pendant huit jours',
                         'La manne est tombée huit jours de suite'
                     ],
@@ -1127,9 +1192,9 @@
                     id: 'h-miracle-3',
                     q: 'Que voulait le pouvoir grec contre lequel les Hasmonéens se sont levés ?',
                     choices: [
-                        'Faire oublier la Torah au peuple et l’empêcher de pratiquer les mitsvot',
-                        'Seulement lever un impôt',
-                        'Construire un nouveau Temple',
+                        'Faire oublier la Torah au peuple',
+                        'Seulement lever un lourd impôt sur la Judée',
+                        'Construire un nouveau Temple à Athènes',
                         'Faire sortir les Juifs de la Terre d’Israël'
                     ],
                     explain: 'Al hanissim le dit : « pour leur faire oublier Ta Torah et les détourner des lois de Ta volonté ». Le danger visait l’âme plus que le corps : d’où une fête de louange et de lumière, plutôt que de festin.',
@@ -1156,8 +1221,8 @@
                     id: 'h-miracle-6',
                     q: 'Le travail est-il interdit pendant ’Hanouka ?',
                     choices: [
-                        'Non ; mais les femmes ont l’usage de ne pas travailler tant que les lumières brûlent',
-                        'Oui, comme le Chabbat',
+                        'Non, mais les femmes s’en abstiennent un moment',
+                        'Oui, comme le Chabbat, pendant les huit jours',
                         'Oui, le premier et le dernier jour',
                         'Seulement le travail agricole'
                     ],
@@ -1182,7 +1247,12 @@
                 {
                     id: 'h-allumage-1',
                     q: 'Combien de lumières allume-t-on, selon l’usage de tout Israël aujourd’hui ?',
-                    choices: ['Une le premier soir, puis une de plus chaque soir, jusqu’à huit', 'Huit chaque soir', 'Huit le premier soir, une de moins chaque soir', 'Une seule chaque soir'],
+                    choices: [
+                        'Une de plus chaque soir',
+                        'Huit chaque soir',
+                        'Huit le premier soir, une de moins ensuite',
+                        'Une seule chaque soir, pendant huit jours'
+                    ],
                     explain: 'Le strict minimum est une lumière par maison chaque soir. L’usage, de la façon la plus belle (méhadrin min ha-méhadrin), est d’ajouter une lumière chaque soir : le miracle grandit de jour en jour.',
                     src: 'Chabbat 21b ; Choulhan Aroukh, Ora’h ’Haïm 671:2',
                     review: true
@@ -1205,10 +1275,10 @@
                     id: 'h-allumage-3',
                     q: 'À quel moment allume-t-on, selon l’usage séfarade ?',
                     choices: [
-                        'Juste après la sortie des étoiles (en Israël, environ 15 minutes après le coucher du soleil)',
+                        'Juste après la sortie des étoiles',
                         'Une heure avant le coucher du soleil',
-                        'Juste avant d’aller dormir',
-                        'Au lever du soleil'
+                        'Juste avant d’aller dormir, quelle que soit l’heure',
+                        'Au lever du soleil, le lendemain'
                     ],
                     explain: 'Maran fixe l’allumage « à la fin du coucher du soleil », c’est-à-dire à la sortie des étoiles, comme la plupart des A’haronim (Ben Ich ’Haï, Kaf Ha’haïm). Le Yalkout Yossef retient la sortie des étoiles des Guéonim : en Terre d’Israël, environ 15 minutes après le coucher du soleil ; ailleurs, on l’adapte selon la durée des heures du jour (l’écran Zmanim la donne). On n’allume pas avant le coucher du soleil. Celui qui a manqué l’heure peut encore allumer avec la bénédiction tant que des gens de la maison sont réveillés.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 672:1-2 ; Yalkout Yossef 672:1 ; Ben Ich ’Haï, Vayéchev 7 ; Kaf Ha’haïm 672:2',
@@ -1218,7 +1288,12 @@
                 {
                     id: 'h-allumage-4',
                     q: 'Combien de temps les lumières doivent-elles pouvoir brûler ?',
-                    choices: ['Au moins une demi-heure après la sortie des étoiles', 'Cinq minutes', 'Toute la nuit', 'Jusqu’à minuit exactement'],
+                    choices: [
+                        'Une demi-heure après la nuit',
+                        'Cinq minutes, le temps de la bénédiction',
+                        'Toute la nuit, jusqu’à l’aube',
+                        'Jusqu’à minuit exactement'
+                    ],
                     explain: 'On met assez d’huile, ou des bougies assez longues, pour une demi-heure au moins après la sortie des étoiles : le temps où les passants voient la lumière.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 672:2 ; Michna Beroura 672',
                     review: true
@@ -1227,10 +1302,10 @@
                     id: 'h-allumage-5',
                     q: 'Où place-t-on la ’hanoukia, idéalement ?',
                     choices: [
-                        'À l’entrée de la maison, du côté gauche, en face de la mézouza',
-                        'Dans la chambre à coucher',
+                        'À l’entrée, à gauche de la porte',
+                        'Dans la chambre à coucher, près du lit',
                         'Au-dessus de la porte, le plus haut possible',
-                        'Dans un placard fermé'
+                        'Dans un placard fermé, à l’abri du vent'
                     ],
                     explain: 'Le but est de faire connaître le miracle (pirsoumé nissa) : à l’entrée, côté gauche, pour être « entouré de mitsvot », la mézouza à droite et ’Hanouka à gauche. En appartement, on privilégie une fenêtre visible depuis la rue ; sinon, la porte de l’appartement.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 671:5-7 ; Chabbat 21b-22a',
@@ -1240,8 +1315,8 @@
                     id: 'h-allumage-6',
                     q: 'Peut-on lire ou travailler à la lumière des bougies de ’Hanouka ?',
                     choices: [
-                        'Non : on ne s’en sert pas, on les regarde seulement ; d’où le chamach, la lumière à part',
-                        'Oui, c’est même recommandé',
+                        'Non : on les regarde seulement',
+                        'Oui, c’est même recommandé pour étudier',
                         'Seulement pour lire la Torah',
                         'Oui, après la première heure'
                     ],
@@ -1261,7 +1336,7 @@
                     id: 'h-allumage-8',
                     q: 'Vendredi soir de ’Hanouka : que fait-on ?',
                     choices: [
-                        'On allume ’Hanouka avant les bougies de Chabbat, avec de quoi brûler jusqu’à une demi-heure après la nuit',
+                        'On allume ’Hanouka d’abord, avant Chabbat',
                         'On n’allume pas ’Hanouka ce soir-là',
                         'On allume ’Hanouka après la sortie de Chabbat seulement',
                         'On allume les bougies de Chabbat d’abord'
@@ -1305,10 +1380,10 @@
                     id: 'h-berakhot-3',
                     q: 'Que remercie-t-on dans « ché’assa nissim » ?',
                     choices: [
-                        'D.ieu, qui a fait des miracles pour nos pères, en ces jours-là, à cette époque',
+                        'D.ieu, pour les miracles faits à nos pères',
                         'D.ieu, qui nous a fait vivre jusqu’à ce moment',
                         'D.ieu, qui crée les lumières du feu',
-                        'D.ieu, qui a donné la Torah'
+                        'D.ieu, qui a donné la Torah au Sinaï'
                     ],
                     explain: 'La deuxième bénédiction rappelle le miracle ; c’est « Chéhé’héyanou » qui remercie d’être arrivé jusqu’à ce moment, et « boré méoré haèch » se dit à la Havdala.',
                     src: 'Siddour Edot haMizra’h ; Choulhan Aroukh, Ora’h ’Haïm 676:1',
@@ -1368,10 +1443,10 @@
                     id: 'h-tevet-1',
                     q: 'Quel événement rappelle le jeûne du 10 Tévet ?',
                     choices: [
-                        'Le début du siège de Jérusalem par Nabuchodonosor',
-                        'La destruction du premier Temple',
-                        'Le décret de Haman',
-                        'La mort de Moché'
+                        'Le début du siège de Jérusalem',
+                        'La destruction du premier Temple par Babylone',
+                        'Le décret de Haman contre les Juifs',
+                        'La mort de Moché dans le désert'
                     ],
                     explain: 'Le 10 Tévet, le roi de Babylone commença le siège de Jérusalem : le début de la chute, qui mena à la destruction du Temple.',
                     src: 'Melakhim II 25:1 ; Yé’hezkel 24:1-2',
@@ -1389,10 +1464,10 @@
                     id: 'h-tevet-3',
                     q: 'Le 10 Tévet tombe un vendredi. Que fait-on ?',
                     choices: [
-                        'On jeûne le vendredi, jusqu’à la sortie des étoiles, et l’on entre dans Chabbat à jeun',
-                        'On avance le jeûne au jeudi',
-                        'On le repousse au dimanche',
-                        'On ne jeûne pas cette année'
+                        'On jeûne le vendredi, jusqu’à la nuit',
+                        'On avance le jeûne au jeudi, comme d’habitude',
+                        'On le repousse au dimanche suivant',
+                        'On ne jeûne pas cette année-là'
                     ],
                     explain: 'Les autres petits jeûnes sont déplacés s’ils tombent un Chabbat ; le 10 Tévet, lui, n’est ni avancé ni repoussé. S’il tombe un vendredi, on jeûne jusqu’à la sortie des étoiles et l’on rompt le jeûne avec le Kiddouch du vendredi soir. Il ne tombe jamais un Chabbat.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 550:3 ; Michna Beroura 550:3',
@@ -1401,7 +1476,12 @@
                 {
                     id: 'h-tevet-4',
                     q: 'Qui est dispensé du jeûne du 10 Tévet ?',
-                    choices: ['Les femmes enceintes ou qui allaitent, et les malades', 'Personne', 'Les hommes de plus de 60 ans', 'Ceux qui travaillent'],
+                    choices: [
+                        'Les femmes enceintes ou qui allaitent',
+                        'Personne, pas même les malades',
+                        'Les hommes de plus de 60 ans',
+                        'Ceux qui travaillent ce jour-là'
+                    ],
                     explain: 'La dispense est particulièrement claire pour la femme qui allaite. La femme enceinte est aussi dispensée selon l’usage séfarade, surtout en cas de malaise ; le malade l’est si le jeûne risque de lui nuire. En cas de doute, on demande à un rabbin. Ceux qui ne jeûnent pas mangent avec discrétion.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 550:1 ; Yalkout Yossef',
                     review: false
@@ -1409,7 +1489,7 @@
                 {
                     id: 'h-tevet-5',
                     q: 'Qu’ajoute-t-on dans la prière d’un jour de jeûne public ?',
-                    choices: ['« Anénou », et l’on lit « Vaye’hal » à la Torah', 'Le Hallel complet', 'Al hanissim', 'Ya’alé véyavo'],
+                    choices: ['« Anénou »', 'Le Hallel complet', 'Al hanissim', 'Ya’alé véyavo'],
                     explain: '« Réponds-nous (anénou) au jour de notre jeûne » s’ajoute à la Amida. À Min’ha, on lit à la Torah le passage où Moché implore D.ieu après la faute du veau d’or.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 565 et 566',
                     review: true
@@ -1418,10 +1498,10 @@
                     id: 'h-tevet-6',
                     q: 'En Israël, quel souvenir le grand rabbinat a-t-il fixé au 10 Tévet ?',
                     choices: [
-                        'Le Kaddich général pour les victimes de la Shoah dont on ne connaît pas la date de décès',
-                        'La fête de l’indépendance',
+                        'Le Kaddich général pour la Shoah',
+                        'La fête de l’indépendance de l’État',
                         'La fin de la guerre des Six Jours',
-                        'La naissance de Rachi'
+                        'La naissance de Rachi à Troyes'
                     ],
                     explain: 'Depuis 1949, c’est le « Yom haKaddich haKelali » : on dit le Kaddich et l’on étudie pour ceux dont on ignore le jour de la mort.',
                     src: 'Grand rabbinat d’Israël (1949)',
@@ -1455,7 +1535,12 @@
                 {
                     id: 'hs-revolte-3',
                     q: 'Qui a déclenché la révolte ?',
-                    choices: ['Matityahou, fils de Yo’hanan, le Cohen, et ses fils', 'Le roi David', 'Ezra le scribe', 'Rabbi Akiva'],
+                    choices: [
+                        'Matityahou, le Cohen, et ses fils',
+                        'Le roi David et ses vaillants guerriers',
+                        'Ezra le scribe et les exilés de Babylone',
+                        'Rabbi Akiva et ses élèves'
+                    ],
                     explain: 'Al hanissim le nomme : « Matityahou, fils de Yo’hanan, Cohen Gadol, l’Hasmonéen, et ses fils ».',
                     src: 'Al hanissim ; Maccabées I, 2',
                     review: true
@@ -1471,7 +1556,7 @@
                 {
                     id: 'hs-revolte-5',
                     q: 'Quel fils de Matityahou a pris la tête des combattants ?',
-                    choices: ['Yehouda, surnommé le Maccabi', 'Chimon', 'Yo’hanan', 'Eléazar'],
+                    choices: ['Yehouda, le Maccabi', 'Chimon, appelé Thassi', 'Yo’hanan, appelé Gaddi', 'Eléazar, appelé Avaran'],
                     explain: 'Yehouda haMaccabi mène la guerre après la mort de son père. On explique « Maccabi » par « marteau », ou par les initiales de « Mi kamokha baélim Hachem » (« qui est comme Toi parmi les puissants, ô D.ieu »).',
                     src: 'Maccabées I, 3',
                     review: true
@@ -1529,7 +1614,7 @@
                 {
                     id: 'hs-sens-4',
                     q: 'Selon le Rambam, que retrouva Israël après la victoire des Hasmonéens ?',
-                    choices: ['Sa royauté, pour plus de deux cents ans', 'L’arche d’alliance', 'Les dix tribus perdues', 'Le don de prophétie'],
+                    choices: ['Sa royauté perdue', 'L’arche d’alliance', 'Les dix tribus perdues', 'Le don de prophétie'],
                     explain: 'Les Hasmonéens rétablissent un royaume juif, jusqu’à la destruction du second Temple, plus de deux siècles plus tard.',
                     src: 'Rambam, lois de ’Hanouka 3:1',
                     review: true
@@ -1546,9 +1631,9 @@
                     id: 'hs-sens-6',
                     q: 'Pourquoi a-t-on cherché une fiole d’huile encore scellée ?',
                     choices: [
-                        'Les Grecs avaient rendu impures toutes les autres huiles du Temple',
-                        'Il n’y avait plus d’oliviers en Judée',
-                        'Les autres fioles avaient été volées',
+                        'Les Grecs avaient rendu les autres impures',
+                        'Il n’y avait plus d’oliviers en Judée après la guerre',
+                        'Les autres fioles avaient été volées par les soldats',
                         'L’huile scellée était plus parfumée'
                     ],
                     explain: 'En entrant dans le Temple, les Grecs avaient rendu impures les huiles : seule une fiole scellée par le Cohen Gadol était sûre.',
@@ -1581,10 +1666,10 @@
                     id: 'ps-hamets-2',
                     q: 'Quels sont les deux interdits de la Torah sur le ’hamets pendant Pessah ?',
                     choices: [
-                        'En manger, et en posséder (qu’il ne soit ni vu ni trouvé chez soi)',
-                        'En manger, et en parler',
-                        'En toucher, et en acheter pour d’autres',
-                        'En sentir l’odeur, et en voir'
+                        'En manger et en posséder',
+                        'En manger et en parler',
+                        'En toucher et en acheter pour d’autres',
+                        'En sentir l’odeur et en voir dans la rue'
                     ],
                     explain: '« Il ne sera pas mangé de ’hamets » et « il ne sera vu chez toi ni ’hamets ni levain » (bal yéraé ou bal yimatsé). D’où la recherche, la destruction et la vente du ’hamets.',
                     src: 'Chemot 12:19-20 et 13:3-7',
@@ -1594,9 +1679,9 @@
                     id: 'ps-hamets-3',
                     q: 'Jusqu’à quand peut-on manger du ’hamets la veille de Pessah ?',
                     choices: [
-                        'Jusqu’à la fin de la quatrième heure du jour (en heures proportionnelles)',
-                        'Jusqu’au coucher du soleil',
-                        'Jusqu’à midi pile',
+                        'Jusqu’à la fin de la 4e heure du jour',
+                        'Jusqu’au coucher du soleil la veille',
+                        'Jusqu’à midi pile, quelle que soit la saison',
                         'Jusqu’au début du Séder'
                     ],
                     explain: 'Les heures se comptent en douzièmes de la journée (heures proportionnelles) : on cesse de manger du ’hamets à la fin de la quatrième, et on le brûle avant la fin de la cinquième. Les horaires du jour sont dans l’écran Zmanim.',
@@ -1634,8 +1719,8 @@
                     id: 'ps-hamets-6',
                     q: 'Comment rend-on cachères pour Pessah des casseroles en métal utilisées toute l’année ?',
                     choices: [
-                        'Par la hag’ala : on les plonge dans l’eau bouillante, après les avoir nettoyées',
-                        'En les lavant au savon',
+                        'Par la hag’ala, dans l’eau bouillante',
+                        'En les lavant soigneusement au savon',
                         'En les laissant 24 heures au soleil',
                         'Il n’existe aucun moyen'
                     ],
@@ -1666,7 +1751,12 @@
                 {
                     id: 'ps-veille-1',
                     q: 'Quand fait-on la recherche du ’hamets (bedikat ’hamets) ?',
-                    choices: ['Le soir du 14 Nissan, à la nuit tombée', 'Le matin du 14 Nissan', 'Le premier soir de Pessah', 'Un mois avant Pessah'],
+                    choices: [
+                        'Le soir du 14 Nissan',
+                        'Le matin du 14 Nissan, avant de brûler',
+                        'Le premier soir de Pessah, avant le Séder',
+                        'Un mois avant Pessah'
+                    ],
                     explain: 'Au début de la nuit du 14 Nissan, quand on est chez soi et que la lumière d’une bougie permet de bien chercher dans les coins.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 431:1 et 433:1',
                     review: true
@@ -1683,10 +1773,10 @@
                     id: 'ps-veille-3',
                     q: 'Après la recherche, que dit-on ?',
                     choices: [
-                        'Une annulation du ’hamets (« kol ’hamira »), dans une langue que l’on comprend',
-                        'Le Hallel',
+                        '« Kol ’hamira », l’annulation du ’hamets',
+                        'Le Hallel complet, comme au soir du Séder',
                         'Les dix commandements',
-                        'Rien jusqu’au lendemain'
+                        'Rien jusqu’au lendemain matin'
                     ],
                     explain: 'On déclare que tout ’hamets qu’on n’aurait pas trouvé est sans valeur, « comme la poussière de la terre ». Il faut comprendre ce que l’on dit : on peut le dire en français. Le matin, après avoir brûlé le ’hamets, on fait une seconde annulation.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 434:2',
@@ -1704,9 +1794,9 @@
                     id: 'ps-veille-5',
                     q: 'Que fait-on du ’hamets qu’on ne peut pas détruire, comme une réserve d’alcool ou de pâtes ?',
                     choices: [
-                        'On le vend à un non-Juif, par l’intermédiaire d’un rav',
-                        'On le cache au fond d’un placard',
-                        'On le prête à un voisin juif',
+                        'On le vend à un non-Juif',
+                        'On le cache au fond d’un placard fermé à clé',
+                        'On le prête à un voisin juif pour la fête',
                         'On le mange le premier soir'
                     ],
                     explain: 'La vente du ’hamets est une vraie vente : le ’hamets n’appartient plus au Juif pendant la fête. On le range dans un endroit fermé, et le rav le rachète après Pessah.',
@@ -1716,12 +1806,7 @@
                 {
                     id: 'ps-veille-6',
                     q: 'Qui a l’usage de jeûner la veille de Pessah ?',
-                    choices: [
-                        'Les premiers-nés, en souvenir de leur sauvetage en Égypte',
-                        'Tout le monde',
-                        'Les Cohanim',
-                        'Les enfants avant leur bar-mitsva'
-                    ],
+                    choices: ['Les premiers-nés', 'Tout le monde', 'Les Cohanim, avant le sacrifice', 'Les enfants avant leur bar-mitsva'],
                     explain: 'Les premiers-nés d’Israël ont été épargnés lors de la dixième plaie. L’usage est d’assister le matin à la fin de l’étude d’un traité (siyoum) : le repas de fête qui suit dispense du jeûne.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 470:1',
                     review: true
@@ -1729,12 +1814,7 @@
                 {
                     id: 'ps-veille-7',
                     q: 'Peut-on manger de la matsa le jour de la veille de Pessah ?',
-                    choices: [
-                        'Non : on la garde pour le Séder, pour la manger avec appétit',
-                        'Oui, autant qu’on veut',
-                        'Seulement de la matsa faite à la main',
-                        'Seulement le matin'
-                    ],
+                    choices: ['Non, on la garde pour le Séder', 'Oui', 'Seulement de la matsa faite à la main', 'Seulement le matin, avant 10 heures'],
                     explain: 'Les Sages comparent celui qui mange de la matsa la veille de Pessah à un fiancé qui ne peut attendre le mariage.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 471:2 ; Talmud de Jérusalem, Pessa’him 10:1',
                     review: true
@@ -1774,7 +1854,12 @@
                 {
                     id: 'ps-seder-4',
                     q: 'Comment boit-on les coupes et mange-t-on la matsa ?',
-                    choices: ['Accoudé sur le côté gauche, comme un homme libre', 'Debout, prêt à partir', 'Accoudé sur le côté droit', 'Assis bien droit'],
+                    choices: [
+                        'Accoudé sur le côté gauche',
+                        'Debout, la ceinture serrée, prêt à partir',
+                        'Accoudé sur le côté droit',
+                        'Assis bien droit, comme à la synagogue'
+                    ],
                     explain: 'L’accoudement (hessev) est la posture des hommes libres. Sur la gauche, pour que la main droite reste libre et pour ne pas risquer de s’étouffer.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 472:3',
                     review: true
@@ -1798,7 +1883,7 @@
                 {
                     id: 'ps-seder-7',
                     q: 'Avant quand faut-il manger l’afikoman ?',
-                    choices: ['Avant le milieu de la nuit (’hatsot)', 'Avant l’aube', 'Avant le Kiddouch', 'À n’importe quelle heure'],
+                    choices: ['Avant ’hatsot', 'Avant l’aube', 'Avant le Kiddouch du soir', 'À n’importe quelle heure'],
                     explain: 'L’afikoman rappelle le sacrifice de Pessah, qui se mangeait jusqu’au milieu de la nuit. L’heure de ’hatsot est dans l’écran Zmanim.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 477:1',
                     review: true
@@ -1807,9 +1892,9 @@
                     id: 'ps-seder-8',
                     q: 'Que fait Hillel au moment de « Korekh » ?',
                     choices: [
-                        'Il mange ensemble la matsa et le maror (et, au temps du Temple, le sacrifice)',
-                        'Il boit une cinquième coupe',
-                        'Il cache l’afikoman',
+                        'Il mange la matsa et le maror ensemble',
+                        'Il boit une cinquième coupe de vin',
+                        'Il cache l’afikoman pour les enfants',
                         'Il pose les quatre questions'
                     ],
                     explain: '« Avec des matsot et des herbes amères ils le mangeront » : Hillel réunissait le tout. On le fait en souvenir, en disant « zékher lamikdach kéHillel ».',
@@ -1825,7 +1910,7 @@
                 {
                     id: 'ps-moed-1',
                     q: 'Selon l’usage séfarade, met-on les téfilines à ’Hol hamo’èd ?',
-                    choices: ['Non', 'Oui, avec bénédiction', 'Oui, sans bénédiction', 'Seulement le premier jour de ’Hol hamo’èd'],
+                    choices: ['Non', 'Oui', 'Oui, sans bénédiction', 'Seulement le premier jour de ’Hol hamo’èd'],
                     explain: 'Les jours de ’Hol hamo’èd sont eux-mêmes un « signe », comme les téfilines : les séfarades ne les mettent pas, selon le Zohar et Maran.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 31:2',
                     review: true,
@@ -1835,9 +1920,9 @@
                     id: 'ps-moed-2',
                     q: 'Quel Hallel dit-on à ’Hol hamo’èd Pessah et le dernier jour ?',
                     choices: [
-                        'Le demi-Hallel, et les séfarades ne disent pas de bénédiction',
+                        'Le demi-Hallel, sans bénédiction',
                         'Le Hallel complet avec bénédiction',
-                        'Aucun Hallel',
+                        'Aucun Hallel, à cause des Égyptiens',
                         'Le Hallel complet sans bénédiction'
                     ],
                     explain: 'Le Talmud l’explique par les sacrifices de Pessah, les mêmes chaque jour, à la différence de Souccot ; un midrach ajoute : « Mes créatures se noient dans la mer, et vous chanteriez ? ». On dit donc un Hallel partiel, et selon Maran on ne dit pas de bénédiction sur un Hallel partiel.',
@@ -1849,12 +1934,12 @@
                     id: 'ps-moed-3',
                     q: 'Quel travail est permis à ’Hol hamo’èd ?',
                     choices: [
-                        'Ce qui sert à la fête, ce qui évite une perte, ou un besoin pressant',
-                        'Tout travail, sans restriction',
-                        'Aucun travail, comme le Chabbat',
+                        'Ce dont la fête a besoin',
+                        'Tout travail, sans aucune restriction',
+                        'Aucun travail, exactement comme le Chabbat',
                         'Seulement le travail de bureau'
                     ],
-                    explain: '’Hol hamo’èd n’est ni un jour ordinaire ni un Yom Tov : les travaux sont limités à ce que la fête demande. Pour un cas précis, on demande à un rav.',
+                    explain: 'Ce qui sert à la fête, ce qui évite une perte, ou un besoin pressant. ’Hol hamo’èd n’est ni un jour ordinaire ni un Yom Tov : les travaux sont limités à ce que la fête demande. Pour un cas précis, on demande à un rav.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 530',
                     review: true
                 },
@@ -1870,10 +1955,10 @@
                     id: 'ps-moed-5',
                     q: 'Quel changement fait-on dans la Amida à partir du premier jour de Pessah ?',
                     choices: [
-                        'On remplace « machiv haroua’h oumorid haguéchem » par « morid hatal »',
+                        'On dit « morid hatal »',
                         'On commence à demander la pluie',
-                        'On ajoute Al hanissim',
-                        'On retire Ya’alé véyavo'
+                        'On ajoute Al hanissim dans la Amida',
+                        'On retire Ya’alé véyavo de la Amida'
                     ],
                     explain: 'L’hiver se termine en Terre d’Israël : à partir de Moussaf du premier jour de Pessah (ni la veille au soir, ni le matin), les séfarades disent « morid hatal », « qui fait descendre la rosée », dans la deuxième bénédiction de la Amida. Ya’alé véyavo, lui, se dit pendant toute la fête, et Al hanissim ne s’ajoute pas à Pessah.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 114:1-3 ; Magen Avraham 114:3 ; Ta’anit 2a-b',
@@ -1882,7 +1967,12 @@
                 {
                     id: 'ps-moed-6',
                     q: 'Quelle lecture de la Torah fait-on le septième jour de Pessah ?',
-                    choices: ['Le passage de la mer Rouge et le cantique de la mer', 'Les dix commandements', 'La création du monde', 'Le livre de Ruth'],
+                    choices: [
+                        'Le passage de la mer Rouge',
+                        'Les dix commandements au Sinaï',
+                        'La création du monde en six jours',
+                        'Le livre de Ruth et la moisson'
+                    ],
                     explain: 'La traversée de la mer a eu lieu le septième jour après la sortie d’Égypte : on lit la Chirat haYam.',
                     src: 'Chemot 13:17 à 15:26 ; Meguila 31a',
                     review: true
@@ -1890,7 +1980,7 @@
                 {
                     id: 'ps-moed-7',
                     q: 'Quelle bénédiction dit-on, une fois par an au mois de Nissan, en voyant des arbres fruitiers en fleurs ?',
-                    choices: ['La bénédiction des arbres (Birkat haIlanot)', 'Chéhé’héyanou', 'Boré péri ha’èts', 'Ha’tov véhamétiv'],
+                    choices: ['Birkat haIlanot', 'Chéhé’héyanou, sur les fruits nouveaux', 'Boré péri ha’èts', 'Ha’tov véhamétiv'],
                     explain: '« … qui n’a rien laissé manquer à Son monde, et y a créé de belles créatures et de beaux arbres pour en faire jouir les hommes. »',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 226:1 ; Berakhot 43b',
                     review: true
@@ -1950,8 +2040,8 @@
                     id: 'eg-plaies-6',
                     q: 'Pourquoi les Hébreux mettent-ils du sang sur les montants de leurs portes ?',
                     choices: [
-                        'Pour que leurs maisons soient épargnées lors de la dixième plaie',
-                        'Pour effrayer les Égyptiens',
+                        'Pour que leurs maisons soient épargnées',
+                        'Pour effrayer les Égyptiens qui passaient',
                         'Pour marquer les maisons des Lévites',
                         'Pour fêter la fin des plaies'
                     ],
@@ -1969,10 +2059,10 @@
                     id: 'eg-sortie-1',
                     q: 'Pourquoi mange-t-on de la matsa à Pessah, selon la Torah ?',
                     choices: [
-                        'Les Hébreux sont partis si vite que leur pâte n’a pas eu le temps de lever',
+                        'La pâte n’a pas eu le temps de lever',
                         'Parce que le blé manquait en Égypte',
-                        'Parce que Pharaon interdisait le pain levé',
-                        'Pour rappeler la manne'
+                        'Parce que Pharaon interdisait le pain levé aux esclaves',
+                        'Pour rappeler la manne du désert'
                     ],
                     explain: '« Ils cuisirent la pâte qu’ils avaient sortie d’Égypte en galettes azymes, car elle n’avait pas levé : ils avaient été chassés d’Égypte. »',
                     src: 'Chemot 12:39',
@@ -1989,7 +2079,7 @@
                 {
                     id: 'eg-sortie-3',
                     q: 'Quel mois la Torah appelle-t-elle « le premier des mois » ?',
-                    choices: ['Nissan, le mois de la sortie d’Égypte', 'Tichri', 'Elloul', 'Adar'],
+                    choices: ['Nissan', 'Tichri, le mois de Roch Hachana', 'Elloul', 'Adar, le mois de Pourim'],
                     explain: '« Ce mois-ci sera pour vous le premier des mois » : les mois se comptent à partir de Nissan, même si l’année change à Roch Hachana, en Tichri.',
                     src: 'Chemot 12:2',
                     review: true
@@ -1997,7 +2087,7 @@
                 {
                     id: 'eg-sortie-4',
                     q: 'Selon le Midrach, qui entre le premier dans la mer, avant qu’elle ne s’ouvre ?',
-                    choices: ['Na’hchon, fils d’Aminadav, de la tribu de Yehouda', 'Moché', 'Aharon', 'Yehochoua'],
+                    choices: ['Na’hchon, fils d’Aminadav', 'Moché, le bâton levé', 'Aharon, le Cohen Gadol', 'Yehochoua, le disciple de Moché'],
                     explain: 'Le Talmud raconte que Na’hchon s’avança dans l’eau jusqu’au cou, avec confiance ; la mer s’ouvrit alors.',
                     src: 'Sota 37a',
                     review: true
@@ -2005,7 +2095,7 @@
                 {
                     id: 'eg-sortie-5',
                     q: 'Qui entraîne les femmes à chanter avec des tambourins après la traversée ?',
-                    choices: ['Myriam la prophétesse', 'Tsipora', 'Yokhévèd', 'Elichéva'],
+                    choices: ['Myriam', 'Tsipora', 'Yokhévèd, la mère de Moché', 'Elichéva, la femme d’Aharon'],
                     explain: '« Myriam la prophétesse, sœur d’Aharon, prit le tambourin, et toutes les femmes sortirent derrière elle. »',
                     src: 'Chemot 15:20-21',
                     review: true
@@ -2014,12 +2104,12 @@
                     id: 'eg-sortie-6',
                     q: 'Quels sont les quatre fils de la Haggada ?',
                     choices: [
-                        'Le sage, le méchant, le simple et celui qui ne sait pas poser de question',
-                        'L’aîné, le cadet, le benjamin et l’orphelin',
+                        'Le sage, le méchant, le simple, celui qui ne sait pas',
+                        'L’aîné, le cadet, le benjamin et l’orphelin de la famille',
                         'Le Cohen, le Lévi, l’Israël et le converti',
                         'Le riche, le pauvre, le savant et l’ignorant'
                     ],
-                    explain: 'La Torah parle quatre fois de raconter la sortie d’Égypte à son fils : la Haggada y voit quatre enfants, et une réponse adaptée à chacun.',
+                    explain: 'Le sage, le méchant, le simple, et celui qui ne sait pas poser de question. La Torah parle quatre fois de raconter la sortie d’Égypte à son fils : la Haggada y voit quatre enfants, et une réponse adaptée à chacun.',
                     src: 'Haggada de Pessah ; Mekhilta, Bo 18',
                     review: true
                 }
@@ -2044,10 +2134,10 @@
                     id: 'o-compte-2',
                     q: 'D’où vient le nom « Omer » ?',
                     choices: [
-                        'D’une mesure d’orge nouvelle offerte au Temple le 16 Nissan',
+                        'D’une mesure d’orge offerte au Temple',
                         'Du nom d’un Sage de la Michna',
-                        'D’un mot qui veut dire « semaine »',
-                        'Du nom de la montagne du Sinaï'
+                        'D’un mot araméen qui veut dire « semaine »',
+                        'Du nom de la montagne où campait le peuple'
                     ],
                     explain: 'L’omer est une mesure : au deuxième jour de Pessah, on offrait au Temple un omer de la nouvelle récolte d’orge. On compte les jours à partir de cette offrande.',
                     src: 'Vayikra 23:10-15 ; Mena’hot 65b-66a',
@@ -2057,10 +2147,10 @@
                     id: 'o-compte-3',
                     q: 'Comment compte-t-on ?',
                     choices: [
-                        'Debout, le soir, avec la bénédiction, en disant les jours et les semaines',
+                        'Debout, le soir, avec la bénédiction',
                         'Assis, le matin, sans bénédiction',
-                        'Seulement les semaines, le Chabbat',
-                        'En silence, sans rien dire'
+                        'Seulement les semaines, chaque Chabbat',
+                        'En silence, sans rien dire à voix haute'
                     ],
                     explain: 'On compte la nuit, à partir de la sortie des étoiles, debout. On dit les jours et les semaines : « Aujourd’hui, dix jours, qui font une semaine et trois jours, du Omer. »',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 489:1',
@@ -2080,9 +2170,9 @@
                     id: 'o-compte-5',
                     q: 'On a oublié de compter le soir, et l’on s’en souvient le lendemain dans la journée. Que fait-on ?',
                     choices: [
-                        'On compte dans la journée sans bénédiction, puis on continue les soirs suivants avec bénédiction',
+                        'On compte le jour, sans bénédiction',
                         'On ne peut plus compter du tout cette année',
-                        'On compte deux jours le soir suivant',
+                        'On compte deux jours d’un coup le soir suivant',
                         'On compte avec bénédiction, comme si de rien n’était'
                     ],
                     explain: 'Compté le jour même, le compte n’est pas interrompu : on continue avec la bénédiction. Celui qui a laissé passer un jour entier, nuit et jour, continue de compter, mais sans bénédiction.',
@@ -2106,9 +2196,9 @@
                     id: 'o-compte-7',
                     q: 'Selon l’usage séfarade, les femmes comptent-elles l’Omer avec la bénédiction ?',
                     choices: [
-                        'Non : elles sont dispensées ; si elles veulent compter, elles le font sans bénédiction',
+                        'Non : elles en sont dispensées',
                         'Oui, avec bénédiction, comme les hommes',
-                        'Seulement le premier soir',
+                        'Seulement le premier soir, avec bénédiction',
                         'Seulement à partir de Lag baOmer'
                     ],
                     explain: 'C’est une mitsva positive liée au temps, dont les femmes sont dispensées. Celle qui le souhaite peut compter : selon l’usage séfarade, elle le fait sans bénédiction.',
@@ -2126,8 +2216,8 @@
                     id: 'o-deuil-1',
                     q: 'Pourquoi observe-t-on des usages de deuil pendant l’Omer ?',
                     choices: [
-                        'En souvenir des 24 000 élèves de Rabbi Akiva morts à cette période',
-                        'En souvenir de la destruction du Temple',
+                        'En souvenir des élèves de Rabbi Akiva',
+                        'En souvenir de la destruction du second Temple',
                         'Parce que les Hébreux ont erré dans le désert',
                         'Parce que c’est la saison des récoltes'
                     ],
@@ -2147,13 +2237,8 @@
                 {
                     id: 'o-deuil-3',
                     q: 'Peut-on célébrer un mariage pendant l’Omer ?',
-                    choices: [
-                        'Non, mais on peut célébrer des fiançailles, sans musique',
-                        'Oui, sans restriction',
-                        'Seulement le Chabbat',
-                        'Seulement pendant Pessah'
-                    ],
-                    explain: 'On ne célèbre pas de mariage pendant la période de deuil ; des fiançailles restent permises, sans danse ni musique.',
+                    choices: ['Non, mais des fiançailles oui', 'Oui', 'Seulement le Chabbat après Min’ha', 'Seulement pendant les jours de Pessah'],
+                    explain: 'Non ; mais on peut célébrer des fiançailles, sans musique. On ne célèbre pas de mariage pendant la période de deuil ; des fiançailles restent permises, sans danse ni musique.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 493:1 ; Michna Beroura 493',
                     review: true
                 },
@@ -2161,10 +2246,10 @@
                     id: 'o-deuil-4',
                     q: 'Quel usage de deuil concerne la musique pendant l’Omer ?',
                     choices: [
-                        'On n’écoute pas de musique avec instruments ; les chants sans instruments sont permis',
+                        'Pas de musique avec instruments',
                         'On ne chante pas du tout, même à la synagogue',
                         'On n’écoute de la musique que le Chabbat',
-                        'Aucun'
+                        'Aucun : la musique est toujours permise'
                     ],
                     explain: 'L’usage est de s’abstenir de musique instrumentale ; les chants a cappella, eux, restent permis.',
                     src: 'Michna Beroura 493 ; Yalkout Yossef',
@@ -2189,7 +2274,7 @@
                 {
                     id: 'o-deuil-7',
                     q: 'Dit-on Ta’hanoun à Lag baOmer ?',
-                    choices: ['Non, ni le jour même ni, selon l’usage séfarade, à Min’ha de la veille', 'Oui, comme les autres jours', 'Seulement à Min’ha', 'Seulement en Israël'],
+                    choices: ['Non', 'Oui', 'Seulement à Min’ha', 'Seulement en Israël'],
                     explain: 'Lag baOmer est un jour de joie : on ne dit pas Ta’hanoun. Selon l’usage séfarade, on l’omet déjà à Min’ha de la veille, le 17 Iyar.',
                     src: 'Kaf Ha’haïm, Ora’h ’Haïm 493:26 ; Yalkout Yossef 493:9 ; Rama 493:2',
                     review: false
@@ -2203,7 +2288,7 @@
                 {
                     id: 'c-fete-1',
                     q: 'Quel jour tombe Chavouot ?',
-                    choices: ['Le 6 Sivan (et aussi le 7 en diaspora)', 'Le 15 Sivan', 'Le 1er Sivan', 'Le 6 Iyar'],
+                    choices: ['Le 6 Sivan', 'Le 15 Sivan, à la pleine lune', 'Le 1er Sivan, à Roch ’Hodech', 'Le 6 Iyar'],
                     explain: 'Le cinquantième jour après le début du compte de l’Omer, le 6 Sivan. En diaspora, on fête un deuxième jour.',
                     src: 'Vayikra 23:16 ; Chabbat 86b',
                     review: true
@@ -2219,7 +2304,7 @@
                 {
                     id: 'c-fete-3',
                     q: 'Quel autre nom la Torah donne-t-elle à Chavouot ?',
-                    choices: ['La fête des prémices (Bikourim)', 'La fête des cabanes', 'La fête des lumières', 'La fête des sorts'],
+                    choices: ['La fête des prémices', 'La fête des cabanes (Souccot)', 'La fête des lumières', 'La fête des sorts (Pourim)'],
                     explain: 'Chavouot est aussi « ’Hag ha-Bikourim », la fête des prémices, et « ’Hag ha-Katsir », la fête de la moisson. On commençait à apporter les premiers fruits au Temple.',
                     src: 'Bamidbar 28:26 ; Chemot 23:16',
                     review: true
@@ -2228,7 +2313,7 @@
                     id: 'c-fete-4',
                     q: 'Pourquoi attend-on la sortie des étoiles pour faire le Kiddouch du premier soir de Chavouot ?',
                     choices: [
-                        'Pour que les sept semaines de l’Omer soient complètes',
+                        'Pour compléter les sept semaines',
                         'Parce que la Torah a été donnée la nuit',
                         'Parce qu’on revient tard de la synagogue',
                         'Pour finir l’étude de la journée'
@@ -2240,7 +2325,12 @@
                 {
                     id: 'c-fete-5',
                     q: 'Quel passage de la Torah lit-on le premier jour de Chavouot ?',
-                    choices: ['Le don de la Torah et les dix commandements', 'Le passage de la mer Rouge', 'La création du monde', 'La bénédiction de Ya’akov'],
+                    choices: [
+                        'Les dix commandements',
+                        'Le passage de la mer Rouge',
+                        'La création du monde en six jours',
+                        'La bénédiction de Ya’akov à ses fils'
+                    ],
                     explain: 'On lit la paracha de Yitro, où le peuple reçoit les dix commandements au Sinaï.',
                     src: 'Méguila 31a ; Chemot 19-20',
                     review: true
@@ -2263,10 +2353,10 @@
                     id: 'c-usages-1',
                     q: 'Que fait-on, selon un usage répandu, la nuit de Chavouot ?',
                     choices: [
-                        'On veille toute la nuit pour étudier la Torah (Tikkoun leil Chavouot)',
-                        'On jeûne jusqu’au matin',
-                        'On allume des feux',
-                        'On récite les Seli’hot'
+                        'On veille pour étudier la Torah',
+                        'On jeûne jusqu’au lever du soleil',
+                        'On allume des feux sur les collines',
+                        'On récite les Seli’hot jusqu’à l’aube'
                     ],
                     explain: 'Le Midrach raconte que les Hébreux dormaient le matin du don de la Torah ; on répare cela en restant éveillés pour étudier. Les séfarades lisent le Tikkoun : des extraits de toute la Torah écrite et orale.',
                     src: 'Zohar, Émor 98a ; Michna Beroura 494:1 ; Chir haChirim Rabba 1:12',
@@ -2291,12 +2381,7 @@
                 {
                     id: 'c-usages-4',
                     q: 'Dans beaucoup de communautés séfarades, quel texte lit-on avant de sortir le séfer Torah à Chavouot ?',
-                    choices: [
-                        'La « Ketouba » : un poème qui présente le don de la Torah comme un mariage entre D.ieu et Israël',
-                        'Le livre d’Esther',
-                        'Les Seli’hot',
-                        'Le Kol Nidré'
-                    ],
+                    choices: ['La « Ketouba »', 'Le livre d’Esther, en entier', 'Les Seli’hot du matin', 'Le Kol Nidré'],
                     explain: 'On la lit le premier jour, avant la sortie du séfer Torah, lorsque l’arche est ouverte. Ce poème, le plus souvent celui de Rabbi Israël Najara (XVIe siècle), décrit le Sinaï comme les noces de D.ieu et de Son peuple, avec la Torah pour contrat. Certaines communautés ont un usage local différent.',
                     src: 'Usage séfarade (Ketoubat Chavouot de Rabbi Israël Najara)',
                     review: false,
@@ -2305,7 +2390,12 @@
                 {
                     id: 'c-usages-5',
                     q: 'Quelle offrande nouvelle apportait-on au Temple à Chavouot ?',
-                    choices: ['Deux pains de blé nouveau (chté halé’hem)', 'Un omer d’orge', 'L’agneau pascal', 'Les quatre espèces'],
+                    choices: [
+                        'Deux pains de blé nouveau',
+                        'Un omer d’orge de la nouvelle récolte',
+                        'L’agneau pascal, rôti au feu',
+                        'Les quatre espèces de Souccot'
+                    ],
                     explain: 'À Pessah, l’omer d’orge ; à Chavouot, deux pains levés de la nouvelle récolte de blé : le compte de l’Omer relie les deux offrandes.',
                     src: 'Vayikra 23:17',
                     review: true
@@ -2314,10 +2404,10 @@
                     id: 'c-usages-6',
                     q: 'Chavouot et Pessah tombent-ils le même jour de la semaine ?',
                     choices: [
-                        'Oui : Chavouot tombe toujours le même jour de la semaine que le deuxième jour de Pessah',
-                        'Non, jamais',
+                        'Oui, comme le 2e jour de Pessah',
+                        'Non, jamais le même jour',
                         'Seulement les années embolismiques',
-                        'Oui, le même jour que le premier jour de Pessah'
+                        'Oui, comme le premier jour de Pessah'
                     ],
                     explain: 'Sept semaines complètes séparent le deuxième jour de Pessah, début du compte, de Chavouot : le jour de la semaine est le même.',
                     src: 'Vayikra 23:15-16 ; calcul du calendrier',
@@ -2335,7 +2425,7 @@
                 {
                     id: 'si-sinai-1',
                     q: 'Quand les Hébreux arrivent-ils au désert du Sinaï ?',
-                    choices: ['Au troisième mois après la sortie d’Égypte', 'Une semaine après la sortie', 'Un an après la sortie', 'Quarante ans après'],
+                    choices: ['Au troisième mois', 'Une semaine après', 'Un an après la sortie, jour pour jour', 'Quarante ans après, à la fin du désert'],
                     explain: '« Au troisième mois de la sortie des enfants d’Israël du pays d’Égypte, ce jour-là, ils arrivèrent au désert du Sinaï » : le 1er Sivan, selon la tradition.',
                     src: 'Chemot 19:1 ; Chabbat 86b',
                     review: true
@@ -2343,7 +2433,12 @@
                 {
                     id: 'si-sinai-2',
                     q: 'Comment le peuple campe-t-il face à la montagne, selon Rachi ?',
-                    choices: ['« Comme un seul homme, d’un seul cœur »', 'Divisé en tribus rivales', 'En silence et dans la peur', 'Dispersé dans le désert'],
+                    choices: [
+                        '« Comme un seul homme, d’un seul cœur »',
+                        'Divisé en tribus rivales, chacune à part',
+                        'En silence et dans la peur du lendemain',
+                        'Dispersé dans le désert'
+                    ],
                     explain: 'Le verset dit « Israël campa » au singulier : Rachi y lit l’unité du peuple, condition pour recevoir la Torah.',
                     src: 'Chemot 19:2 et Rachi',
                     review: true
@@ -2351,8 +2446,13 @@
                 {
                     id: 'si-sinai-3',
                     q: 'Que répond le peuple quand Moché lui lit le livre de l’alliance ?',
-                    choices: ['« Na’assé véNichma » : nous ferons et nous comprendrons', '« Nous allons réfléchir »', '« Que Moché parle pour nous »', '« Retournons en Égypte »'],
-                    explain: 'Le peuple s’engage à faire avant même de comprendre : le Talmud y voit un secret des anges.',
+                    choices: [
+                        '« Na’assé véNichma »',
+                        '« Nous allons réfléchir avant de répondre »',
+                        '« Que Moché parle pour nous »',
+                        '« Retournons en Égypte »'
+                    ],
+                    explain: '« Nous ferons et nous comprendrons. » Le peuple s’engage à faire avant même de comprendre : le Talmud y voit un secret des anges.',
                     src: 'Chemot 24:7 ; Chabbat 88a',
                     review: true
                 },
@@ -2360,19 +2460,24 @@
                     id: 'si-sinai-4',
                     q: 'Comment commence le premier des dix commandements ?',
                     choices: [
-                        '« Je suis l’Éternel ton D.ieu, qui t’ai fait sortir du pays d’Égypte »',
-                        '« Tu ne tueras pas »',
+                        '« Je suis l’Éternel ton D.ieu… »',
+                        '« Tu ne tueras pas, tu ne voleras pas »',
                         '« Souviens-toi du jour du Chabbat »',
                         '« Honore ton père et ta mère »'
                     ],
-                    explain: 'D.ieu Se présente comme Celui qui a libéré Son peuple : le lien entre Pessah et Chavouot.',
+                    explain: '« Je suis l’Éternel ton D.ieu, qui t’ai fait sortir du pays d’Égypte. » D.ieu Se présente comme Celui qui a libéré Son peuple : le lien entre Pessah et Chavouot.',
                     src: 'Chemot 20:2',
                     review: true
                 },
                 {
                     id: 'si-sinai-5',
                     q: 'Combien de temps Moché reste-t-il sur la montagne pour recevoir les tables ?',
-                    choices: ['Quarante jours et quarante nuits', 'Sept jours', 'Trois jours', 'Une année'],
+                    choices: [
+                        'Quarante jours et quarante nuits',
+                        'Sept jours, comme la Création',
+                        'Trois jours, comme la préparation',
+                        'Une année entière'
+                    ],
                     explain: '« Moché fut sur la montagne quarante jours et quarante nuits. »',
                     src: 'Chemot 24:18',
                     review: true
@@ -2380,7 +2485,12 @@
                 {
                     id: 'si-sinai-6',
                     q: 'Qu’entend-on au moment du don de la Torah ?',
-                    choices: ['Des tonnerres et le son d’un chofar de plus en plus fort', 'Un silence total', 'Le chant des Lévites', 'Le bruit de la mer'],
+                    choices: [
+                        'Des tonnerres et un chofar',
+                        'Un silence total sur la montagne',
+                        'Le chant des Lévites et des harpes',
+                        'Le bruit de la mer qui se retire'
+                    ],
                     explain: 'La montagne fume, tonnerres et éclairs, et « la voix du chofar allait en se renforçant beaucoup ».',
                     src: 'Chemot 19:16-19',
                     review: true
@@ -2403,12 +2513,12 @@
                     id: 'si-ruth-2',
                     q: 'Que dit Ruth à Noémi pour ne pas la quitter ?',
                     choices: [
-                        '« Ton peuple sera mon peuple, et ton D.ieu sera mon D.ieu »',
+                        '« Ton peuple sera mon peuple »',
                         '« Je reviendrai te voir chaque année »',
-                        '« Je retourne chez ma mère »',
+                        '« Je retourne chez ma mère, à Moav »',
                         '« Que D.ieu te garde, adieu »'
                     ],
-                    explain: 'Orpa, l’autre belle-fille, retourne chez les siens ; Ruth s’attache à Noémi et à son peuple.',
+                    explain: '« Ton peuple sera mon peuple, et ton D.ieu sera mon D.ieu. » Orpa, l’autre belle-fille, retourne chez les siens ; Ruth s’attache à Noémi et à son peuple.',
                     src: 'Ruth 1:16',
                     review: true
                 },
@@ -2416,10 +2526,10 @@
                     id: 'si-ruth-3',
                     q: 'Comment Ruth nourrit-elle Noémi à Bethléem ?',
                     choices: [
-                        'Elle glane les épis oubliés dans les champs, une mitsva laissée aux pauvres',
-                        'Elle vend des bijoux',
-                        'Elle tisse des vêtements',
-                        'Elle reçoit la manne'
+                        'Elle glane les épis oubliés',
+                        'Elle vend les bijoux de sa famille',
+                        'Elle tisse des vêtements pour le marché',
+                        'Elle reçoit la manne chaque matin'
                     ],
                     explain: 'La Torah ordonne de laisser aux pauvres les épis tombés (léket) et le coin du champ (péa) : Ruth glane dans le champ de Boaz.',
                     src: 'Ruth 2 ; Vayikra 19:9-10',
@@ -2468,13 +2578,8 @@
                 {
                     id: 't-tsitsit-1',
                     q: 'Où la Torah ordonne-t-elle de porter des tsitsit ?',
-                    choices: [
-                        'Dans le troisième paragraphe du Chéma, que l’on dit matin et soir',
-                        'Dans les dix commandements',
-                        'Dans le livre de Béréchit',
-                        'Dans le livre d’Esther'
-                    ],
-                    explain: '« Ils se feront des franges aux coins de leurs vêtements… vous les verrez, et vous vous souviendrez de tous les commandements de l’Éternel. »',
+                    choices: ['Dans le Chéma', 'Dans le Décalogue', 'Dans le récit de la Création', 'Dans le livre d’Esther'],
+                    explain: 'Dans le troisième paragraphe du Chéma, que l’on dit matin et soir. « Ils se feront des franges aux coins de leurs vêtements… vous les verrez, et vous vous souviendrez de tous les commandements de l’Éternel. »',
                     src: 'Bamidbar 15:37-41',
                     review: true
                 },
@@ -2498,32 +2603,27 @@
                     id: 't-tsitsit-4',
                     q: 'Selon Rachi, comment les tsitsit rappellent-ils les 613 commandements ?',
                     choices: [
-                        'Le mot tsitsit vaut 600, plus huit fils et cinq nœuds : 613',
-                        'Ils ont 613 fils',
-                        'On les noue 613 fois',
+                        'Par la valeur du mot, des fils et des nœuds',
+                        'Ils ont exactement 613 fils, tressés ensemble',
+                        'On les noue 613 fois au total',
                         'On les embrasse 613 fois par an'
                     ],
-                    explain: 'La valeur numérique de « tsitsit » (ציצית) est 600 ; avec les huit fils et les cinq nœuds, on arrive à 613 : « vous vous souviendrez de tous les commandements ».',
+                    explain: 'Le mot « tsitsit » vaut 600 ; avec huit fils et cinq nœuds, 613. La valeur numérique de « tsitsit » (ציצית) est 600 ; avec les huit fils et les cinq nœuds, on arrive à 613 : « vous vous souviendrez de tous les commandements ».',
                     src: 'Rachi sur Bamidbar 15:39',
                     review: true
                 },
                 {
                     id: 't-tsitsit-5',
                     q: 'Les femmes ont-elles l’obligation des tsitsit ?',
-                    choices: ['Non : c’est une mitsva liée au temps (elle se fait le jour)', 'Oui, comme les hommes', 'Seulement le Chabbat', 'Seulement après le mariage'],
-                    explain: 'La Torah dit « vous les verrez » : la mitsva s’applique le jour, et les femmes sont dispensées des mitsvot positives liées au temps.',
+                    choices: ['Non, elles en sont dispensées', 'Oui', 'Seulement le Chabbat et les fêtes', 'Seulement après leur mariage'],
+                    explain: 'Non : c’est une mitsva liée au temps. La Torah dit « vous les verrez » : la mitsva s’applique le jour, et les femmes sont dispensées des mitsvot positives liées au temps.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 17:2 ; Mena’hot 43a',
                     review: true
                 },
                 {
                     id: 't-tsitsit-6',
                     q: 'Que fait-on avant de réciter la bénédiction sur les tsitsit ?',
-                    choices: [
-                        'On vérifie que les fils sont entiers et bien attachés',
-                        'On les lave',
-                        'On les compte à voix haute',
-                        'Rien de particulier'
-                    ],
+                    choices: ['On vérifie les fils', 'On les lave à l’eau froide', 'On les compte à voix haute', 'Rien de particulier'],
                     explain: 'Un fil arraché peut rendre le talith non valable : on vérifie rapidement les franges avant la bénédiction.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 8:9',
                     review: true
@@ -2531,13 +2631,8 @@
                 {
                     id: 't-tsitsit-7',
                     q: 'Selon l’usage séfarade, quelle bénédiction dit sur son talith katan celui qui va aussi mettre un talith gadol ?',
-                    choices: [
-                        'Aucune : la bénédiction du talith gadol couvre aussi le talith katan',
-                        '« … al mitsvat tsitsit »',
-                        '« … léhit’atef bétsitsit », deux fois',
-                        'Chéhé’héyanou'
-                    ],
-                    explain: 'Celui qui ne porte qu’un talith katan dit « al mitsvat tsitsit » ; celui qui mettra le talith gadol, comme à la prière du matin, l’en couvre en pensant au talith katan.',
+                    choices: ['Aucune bénédiction', '« Al mitsvat tsitsit »', '« Léhit’atef bétsitsit », deux fois', 'Chéhé’héyanou'],
+                    explain: 'Aucune : la bénédiction du talith gadol couvre aussi le talith katan. Celui qui ne porte qu’un talith katan dit « al mitsvat tsitsit » ; celui qui mettra le talith gadol, comme à la prière du matin, l’en couvre en pensant au talith katan.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 8 ; Yalkout Yossef',
                     review: false,
                     rite: 'sefarade'
@@ -2560,9 +2655,9 @@
                     id: 't-talith-2',
                     q: 'Comment s’enveloppe-t-on du talith ?',
                     choices: [
-                        'Debout, en se couvrant d’abord la tête et le corps un instant, puis en le posant sur les épaules',
+                        'Debout, en s’en couvrant la tête un instant',
                         'Assis, en le posant sur les genoux',
-                        'En le portant plié sur le bras',
+                        'En le portant plié sur le bras gauche',
                         'En le nouant autour de la taille'
                     ],
                     explain: 'La mitsva est de « s’envelopper » : on s’en couvre la tête, comme les gens d’Orient, le temps de quelques pas, puis on le laisse sur les épaules.',
@@ -2600,12 +2695,12 @@
                     id: 't-talith-5',
                     q: 'Que fait-on des tsitsit en récitant le Chéma ?',
                     choices: [
-                        'On les rassemble avant le Chéma et on les embrasse au paragraphe des tsitsit',
+                        'On les tient et on les embrasse',
                         'On les cache sous la chemise',
-                        'On les dénoue',
+                        'On les dénoue, puis on les renoue',
                         'Rien de particulier'
                     ],
-                    explain: 'On rassemble les quatre franges à « véhavi’énou léchalom » et on les tient pendant le Chéma ; on les embrasse chaque fois que le mot « tsitsit » est dit.',
+                    explain: 'On rassemble les quatre franges avant le Chéma. On rassemble les quatre franges à « véhavi’énou léchalom » et on les tient pendant le Chéma ; on les embrasse chaque fois que le mot « tsitsit » est dit.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 24:2-4',
                     review: true
                 },
@@ -2613,12 +2708,12 @@
                     id: 't-talith-6',
                     q: 'Le talith se porte-t-il à la prière du soir ?',
                     choices: [
-                        'Non : la mitsva est de jour ; on le met seulement à Kol Nidré, avant la nuit',
-                        'Oui, à toutes les prières',
+                        'Non, sauf à Kol Nidré',
+                        'Oui, à toutes les prières de la journée',
                         'Seulement le vendredi soir',
                         'Seulement à Roch Hachana'
                     ],
-                    explain: '« Vous les verrez » : la mitsva est liée au jour. À Kippour, on s’enveloppe du talith avant le coucher du soleil, pour Kol Nidré.',
+                    explain: 'Non : la mitsva est de jour. « Vous les verrez » : la mitsva est liée au jour. À Kippour, on s’enveloppe du talith avant le coucher du soleil, pour Kol Nidré.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 18:1 et 619:1',
                     review: true
                 }
@@ -2640,20 +2735,20 @@
                     id: 't-contenu-2',
                     q: 'Quelle différence entre la téfila de la tête et celle du bras ?',
                     choices: [
-                        'Celle de la tête a quatre compartiments, chacun avec un parchemin ; celle du bras, un seul parchemin',
-                        'Celle du bras est plus grande',
+                        'Celle de la tête a quatre compartiments',
+                        'Celle du bras est deux fois plus grande',
                         'Celle de la tête ne contient que le Chéma',
-                        'Aucune'
+                        'Aucune : elles sont identiques'
                     ],
-                    explain: 'Dans la téfila de la tête, les quatre paragraphes sont sur quatre parchemins séparés ; dans celle du bras, ils sont écrits sur un seul.',
+                    explain: 'Celle de la tête a quatre compartiments, celle du bras un seul. Dans la téfila de la tête, les quatre paragraphes sont sur quatre parchemins séparés ; dans celle du bras, ils sont écrits sur un seul.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 32:1-2 ; Mena’hot 34b',
                     review: true
                 },
                 {
                     id: 't-contenu-3',
                     q: 'Quelle lettre est gravée sur les côtés de la téfila de la tête ?',
-                    choices: ['Un chin, à trois branches d’un côté et à quatre de l’autre', 'Un alef', 'Un youd', 'Un hé'],
-                    explain: 'Avec le nœud de la tête (dalet) et celui du bras (youd), il forme le Nom « Chaddaï ».',
+                    choices: ['Un chin', 'Un alef', 'Un youd, pour « Yisraël »', 'Un hé, pour « Hachem »'],
+                    explain: 'Un chin, à trois branches d’un côté et à quatre de l’autre. Avec le nœud de la tête (dalet) et celui du bras (youd), il forme le Nom « Chaddaï ».',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 32:42 ; Mena’hot 35b',
                     review: true
                 },
@@ -2668,13 +2763,8 @@
                 {
                     id: 't-contenu-5',
                     q: 'Qui peut écrire les parchemins des téfilines ?',
-                    choices: [
-                        'Un sofer, scribe qualifié, à la main, sur parchemin',
-                        'N’importe qui, avec une imprimante',
-                        'Seulement un Cohen',
-                        'Le père de l’enfant de bar-mitsva'
-                    ],
-                    explain: 'Chaque lettre doit être écrite à la main, à l’encre, dans l’ordre, avec l’intention de la mitsva. D’où l’importance d’acheter des téfilines chez un sofer de confiance.',
+                    choices: ['Un sofer, à la main', 'Un imprimeur', 'Seulement un Cohen de la famille d’Aharon', 'Le père de l’enfant de bar-mitsva'],
+                    explain: 'Un sofer, scribe qualifié, à la main, sur parchemin. Chaque lettre doit être écrite à la main, à l’encre, dans l’ordre, avec l’intention de la mitsva. D’où l’importance d’acheter des téfilines chez un sofer de confiance.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 32 ; Mena’hot 34a',
                     review: true
                 },
@@ -2682,9 +2772,9 @@
                     id: 't-contenu-6',
                     q: 'Rachi et Rabbénou Tam ne sont pas d’accord sur…',
                     choices: [
-                        'L’ordre des paragraphes dans les téfilines',
-                        'Le nombre de paragraphes',
-                        'La couleur des lanières',
+                        'L’ordre des paragraphes',
+                        'Le nombre de paragraphes à l’intérieur',
+                        'La couleur des lanières et des boîtiers',
                         'Le bras sur lequel on les met'
                     ],
                     explain: 'Les téfilines courantes suivent l’ordre de Rachi. Beaucoup de séfarades, suivant le Ben Ich ’Haï et Rav Ovadia Yossef, mettent aussi des téfilines de Rabbénou Tam après la prière ; Rav Ovadia le recommande vivement à qui le peut, surtout une fois marié. Pour la pratique, on demande à son Rav.',
@@ -2696,9 +2786,9 @@
                     id: 't-contenu-7',
                     q: 'Faut-il faire vérifier ses téfilines ?',
                     choices: [
-                        'Oui, de temps en temps, et aussitôt s’ils ont été mouillés ou abîmés',
-                        'Non, jamais',
-                        'Chaque semaine',
+                        'Oui, de temps en temps',
+                        'Non, jamais, une fois achetées',
+                        'Chaque semaine, avant Chabbat',
                         'Seulement le jour de la bar-mitsva'
                     ],
                     explain: 'Selon le strict din, des téfilines portées régulièrement et achetées chez un sofer fiable n’ont pas à être ouvertes. L’usage répandu est pourtant de les faire vérifier environ deux fois en sept ans (beaucoup le font chaque année en Elloul), et sans attendre en cas de doute : eau, choc, boîtier fendu.',
@@ -2714,7 +2804,7 @@
                 {
                     id: 't-mettre-1',
                     q: 'À partir de quand un garçon met-il les téfilines ?',
-                    choices: ['À sa bar-mitsva, à 13 ans', 'À 3 ans', 'À 18 ans', 'Après son mariage'],
+                    choices: ['À 13 ans', 'À 3 ans', 'À 18 ans, à sa majorité', 'Après son mariage'],
                     explain: 'L’obligation commence à la bar-mitsva. Beaucoup commencent à s’entraîner un peu avant.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 37:3',
                     review: true
@@ -2722,7 +2812,7 @@
                 {
                     id: 't-mettre-2',
                     q: 'Quels jours ne met-on pas les téfilines ?',
-                    choices: ['Le Chabbat et les jours de fête', 'Le dimanche', 'Les jours de jeûne', 'Roch ’Hodech'],
+                    choices: ['Le Chabbat et les fêtes', 'Le dimanche et le lundi', 'Les jours de jeûne public', 'Roch ’Hodech et Pourim'],
                     explain: 'Le Chabbat et les fêtes sont eux-mêmes un « signe » entre D.ieu et Israël, comme les téfilines. Les séfarades ne les mettent pas non plus à ’Hol hamo’èd.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 31:1-2 ; Mena’hot 36b',
                     review: true
@@ -2731,25 +2821,20 @@
                     id: 't-mettre-3',
                     q: 'Sur quel bras met-on la téfila ?',
                     choices: [
-                        'Sur le bras le plus faible : le gauche pour un droitier',
+                        'Sur le bras le plus faible',
                         'Toujours sur le bras droit',
-                        'Sur les deux bras',
+                        'Sur les deux bras, un après l’autre',
                         'Sur le bras le plus fort'
                     ],
-                    explain: 'On lit « yadkha » (ta main) comme « yad kéha », la main faible. Un gaucher la met sur le bras droit.',
+                    explain: 'Sur le bras le plus faible : le gauche pour un droitier. On lit « yadkha » (ta main) comme « yad kéha », la main faible. Un gaucher la met sur le bras droit.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 27:1 et 27:6 ; Mena’hot 36b-37a',
                     review: true
                 },
                 {
                     id: 't-mettre-4',
                     q: 'Selon l’usage séfarade, combien de bénédictions dit-on sur les téfilines ?',
-                    choices: [
-                        'Une seule, « léhaniah téfilin », sur celle du bras, qui couvre aussi celle de la tête',
-                        'Deux : une sur chaque téfila',
-                        'Aucune',
-                        'Trois'
-                    ],
-                    explain: 'Le siddour séfarade : avant de serrer la téfila du bras, on dit la bénédiction en pensant aussi à celle de la tête. Les ashkénazes, suivant le Rama, ajoutent « al mitsvat téfilin » sur celle de la tête.',
+                    choices: ['Une seule', 'Deux', 'Aucune, ce n’est pas nécessaire', 'Trois, dont Chéhé’héyanou'],
+                    explain: 'Une seule, « léhaniah téfilin », sur la téfila du bras. Le siddour séfarade : avant de serrer la téfila du bras, on dit la bénédiction en pensant aussi à celle de la tête. Les ashkénazes, suivant le Rama, ajoutent « al mitsvat téfilin » sur celle de la tête.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 25:5 et le Rama ; Siddour Edot haMizra’h',
                     review: true,
                     rite: 'sefarade'
@@ -2782,10 +2867,10 @@
                     id: 't-mettre-7',
                     q: 'Où place-t-on la téfila de la tête ?',
                     choices: [
-                        'Au-dessus de la racine des cheveux, au milieu, en face de l’espace entre les yeux',
+                        'Au-dessus de la racine des cheveux',
                         'Sur le front, entre les sourcils',
-                        'Au sommet du crâne, à l’arrière',
-                        'Sur la tempe gauche'
+                        'Au sommet du crâne, vers l’arrière',
+                        'Sur la tempe gauche, près du cœur'
                     ],
                     explain: '« Entre tes yeux » désigne l’endroit, au-dessus du front, où les cheveux commencent, dans l’axe du nez.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 27:9 ; Mena’hot 37a',
@@ -2795,9 +2880,9 @@
                     id: 't-mettre-8',
                     q: 'On a oublié de mettre les téfilines le matin. Que fait-on ?',
                     choices: [
-                        'On les met plus tard dans la journée, jusqu’au coucher du soleil',
-                        'On attend le lendemain',
-                        'On les met le soir',
+                        'On les met plus tard, avant la nuit',
+                        'On attend le lendemain matin',
+                        'On les met le soir, avant de dormir',
                         'On les met deux fois le lendemain'
                     ],
                     explain: 'La mitsva vaut toute la journée : celui qui les a oubliées les met dès qu’il s’en souvient, avant le coucher du soleil.',
@@ -2838,8 +2923,8 @@
                     id: 'pr-trois-3',
                     q: 'Jusqu’à quand peut-on dire la Amida de Cha’harit ?',
                     choices: [
-                        'Jusqu’à la fin de la quatrième heure du jour (heures proportionnelles)',
-                        'Jusqu’à midi pile',
+                        'Jusqu’à la fin de la 4e heure',
+                        'Jusqu’à midi pile, en toute saison',
                         'Jusqu’au coucher du soleil',
                         'Jusqu’au lever du soleil seulement'
                     ],
@@ -2859,8 +2944,8 @@
                 {
                     id: 'pr-trois-5',
                     q: 'Combien d’hommes faut-il pour un minyan ?',
-                    choices: ['Dix hommes de plus de treize ans', 'Sept', 'Trois', 'Douze'],
-                    explain: 'Le Kaddich, la Kedoucha, Barekhou et la lecture de la Torah demandent un minyan. Il faut s’efforcer de prier avec la communauté.',
+                    choices: ['Dix', 'Sept', 'Trois', 'Douze, comme les tribus'],
+                    explain: 'Dix hommes de plus de treize ans. Le Kaddich, la Kedoucha, Barekhou et la lecture de la Torah demandent un minyan. Il faut s’efforcer de prier avec la communauté.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 55:1 et 90:9 ; Méguila 23b',
                     review: true
                 },
@@ -2876,10 +2961,10 @@
                     id: 'pr-trois-7',
                     q: 'On a manqué une Amida par erreur ou empêchement. Que fait-on ?',
                     choices: [
-                        'On dit deux fois la Amida à la prière suivante (tachloumin)',
+                        'On dit deux fois la Amida suivante',
                         'On ne peut plus la rattraper',
-                        'On jeûne le lendemain',
-                        'On la rattrape le Chabbat'
+                        'On jeûne le lendemain pour la compenser',
+                        'On la rattrape le Chabbat suivant'
                     ],
                     explain: 'On la « compense » à la prière suivante : la première Amida pour la prière du moment, la seconde pour celle manquée. Cela ne vaut pas pour celui qui l’a manquée volontairement.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 108:1',
@@ -2916,10 +3001,10 @@
                     id: 'pr-chema-3',
                     q: 'Jusqu’à quand peut-on lire le Chéma du matin ?',
                     choices: [
-                        'Jusqu’à la fin de la troisième heure du jour (heures proportionnelles)',
-                        'Jusqu’à midi',
+                        'Jusqu’à la fin de la 3e heure',
+                        'Jusqu’à midi pile, en toute saison',
                         'Jusqu’au coucher du soleil',
-                        'Jusqu’à la fin de la quatrième heure'
+                        'Jusqu’à la fin de la 4e heure'
                     ],
                     explain: '« Quand tu te lèves » : le temps où les gens se lèvent, les trois premières heures. L’écran Zmanim donne l’heure du jour.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 58:1 ; Berakhot 10b',
@@ -2929,19 +3014,24 @@
                     id: 'pr-chema-4',
                     q: 'Que fait-on en disant le premier verset, « Chéma Israël » ?',
                     choices: [
-                        'On se couvre les yeux de la main droite, pour se concentrer',
+                        'On se couvre les yeux',
                         'On se lève et on lève les mains',
                         'On s’incline jusqu’à terre',
-                        'On se tourne vers la porte'
+                        'On se tourne vers la porte de la synagogue'
                     ],
-                    explain: 'On se couvre les yeux pour ne penser qu’à ce que l’on dit : D.ieu est notre D.ieu, D.ieu est Un.',
+                    explain: 'On se couvre les yeux de la main droite. On se couvre les yeux pour ne penser qu’à ce que l’on dit : D.ieu est notre D.ieu, D.ieu est Un.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 61:5 ; Berakhot 13b',
                     review: true
                 },
                 {
                     id: 'pr-chema-5',
                     q: 'Comment dit-on « Baroukh chem kevod malkhouto lé’olam va’èd », après le premier verset ?',
-                    choices: ['À voix basse, sauf à Kippour où on le dit à voix haute', 'À voix haute, tous les jours', 'On ne le dit jamais', 'En chantant'],
+                    choices: [
+                        'À voix basse, sauf à Kippour',
+                        'À voix haute, tous les jours de l’année',
+                        'On ne le dit jamais',
+                        'En chantant, avec l’assemblée'
+                    ],
                     explain: 'Cette louange vient des anges ; Ya’akov la dit à ses fils. On la murmure toute l’année et on la proclame à Kippour, quand on est comme des anges.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 61:13 ; Pessa’him 56a ; Devarim Rabba 2:36',
                     review: true
@@ -2999,10 +3089,10 @@
                     id: 'pr-amida-4',
                     q: 'Comment se tient-on pour la Amida ?',
                     choices: [
-                        'Debout, les pieds joints, comme les anges',
+                        'Debout, les pieds joints',
                         'Assis, les yeux fermés',
-                        'Debout, les bras levés',
-                        'À genoux'
+                        'Debout, les bras levés vers le ciel',
+                        'À genoux, le front contre terre'
                     ],
                     explain: 'Les anges sont décrits avec « une jambe droite », comme un seul pied. On prie à voix basse, en articulant les mots, sans que les voisins entendent, comme ’Hanna.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 95:1 et 101:2 ; Berakhot 10b et 31a',
@@ -3011,13 +3101,8 @@
                 {
                     id: 'pr-amida-5',
                     q: 'Combien de fois s’incline-t-on pendant la Amida ?',
-                    choices: [
-                        'Quatre : au début et à la fin de la première bénédiction, et de Modim',
-                        'Une seule fois, au début',
-                        'À chaque bénédiction',
-                        'Jamais'
-                    ],
-                    explain: 'On s’incline à « Baroukh » et on se redresse au Nom de D.ieu, au début et à la fin des Patriarches et de Modim. On ne multiplie pas les inclinaisons ailleurs.',
+                    choices: ['Quatre fois', 'Une fois', 'À chaque bénédiction, dix-neuf fois', 'Jamais pendant la Amida'],
+                    explain: 'Quatre fois. On s’incline à « Baroukh » et on se redresse au Nom de D.ieu, au début et à la fin des Patriarches et de Modim. On ne multiplie pas les inclinaisons ailleurs.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 113:1',
                     review: true
                 },
@@ -3025,8 +3110,8 @@
                     id: 'pr-amida-6',
                     q: 'Que fait-on à la fin de la Amida ?',
                     choices: [
-                        'On recule de trois pas, comme on prend congé d’un roi',
-                        'On se retourne aussitôt',
+                        'On recule de trois pas',
+                        'On se retourne aussitôt vers l’assemblée',
                         'On s’assoit tout de suite',
                         'On frappe trois fois dans les mains'
                     ],
@@ -3037,13 +3122,8 @@
                 {
                     id: 'pr-amida-7',
                     q: 'Peut-on passer devant quelqu’un qui dit la Amida ?',
-                    choices: [
-                        'Non, à moins de quatre coudées devant lui',
-                        'Oui, sans problème',
-                        'Seulement le Chabbat',
-                        'Seulement derrière l’officiant'
-                    ],
-                    explain: 'On ne passe pas devant lui, à moins de quatre coudées (environ deux mètres), pour ne pas déranger sa concentration.',
+                    choices: ['Non, s’il est tout proche', 'Oui, sans problème, à tout moment', 'Seulement le Chabbat', 'Seulement derrière l’officiant'],
+                    explain: 'Non, à moins de quatre coudées devant lui. On ne passe pas devant lui, à moins de quatre coudées (environ deux mètres), pour ne pas déranger sa concentration.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 102:4',
                     review: true
                 },
@@ -3065,7 +3145,7 @@
                 {
                     id: 'pr-amen-1',
                     q: 'Que signifie « Amen » ?',
-                    choices: ['« C’est vrai », j’adhère à ce qui vient d’être dit', '« Merci »', '« Fin »', '« Bonjour »'],
+                    choices: ['« C’est vrai »', '« Merci »', '« Fin de la prière »', '« Que la paix soit sur vous »'],
                     explain: 'Répondre amen, c’est faire sienne la bénédiction. Le Talmud en fait un grand mérite.',
                     src: 'Chevouot 36a ; Choulhan Aroukh, Ora’h ’Haïm 124:6',
                     review: true
@@ -3073,13 +3153,8 @@
                 {
                     id: 'pr-amen-2',
                     q: 'Répond-on amen à une bénédiction qu’on n’a pas entendue ?',
-                    choices: [
-                        'Non : on ne répond pas un « amen orphelin », sans savoir à quoi',
-                        'Oui, toujours',
-                        'Seulement si tout le monde répond',
-                        'Seulement le Chabbat'
-                    ],
-                    explain: 'On répond amen à une bénédiction que l’on a entendue et comprise, ni trop tôt ni en avalant le mot.',
+                    choices: ['Non', 'Oui', 'Seulement si tout le monde répond', 'Seulement le Chabbat'],
+                    explain: 'Non : on ne répond pas un « amen orphelin ». On répond amen à une bénédiction que l’on a entendue et comprise, ni trop tôt ni en avalant le mot.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 124:8 ; Berakhot 47a',
                     review: true
                 },
@@ -3107,15 +3182,15 @@
                 {
                     id: 'pr-amen-5',
                     q: 'D’où vient la Kedoucha, « Kadoch, kadoch, kadoch » ?',
-                    choices: ['De la vision d’Isaïe, où les anges louent D.ieu', 'Des dix commandements', 'Du cantique de la mer', 'Du livre de Ruth'],
-                    explain: '« Saint, saint, saint est l’Éternel des armées, toute la terre est pleine de Sa gloire. » On la dit pieds joints, en se haussant sur la pointe des pieds.',
+                    choices: ['De la vision d’Isaïe', 'Des dix commandements au Sinaï', 'Du cantique de la mer Rouge', 'Du livre de Ruth'],
+                    explain: 'De la vision d’Isaïe, où les anges louent D.ieu. « Saint, saint, saint est l’Éternel des armées, toute la terre est pleine de Sa gloire. » On la dit pieds joints, en se haussant sur la pointe des pieds.',
                     src: 'Yecha’ya 6:3 ; Choulhan Aroukh, Ora’h ’Haïm 125:1-2',
                     review: true
                 },
                 {
                     id: 'pr-amen-6',
                     q: 'Que répond-on à « Barekhou et Hachem hamévorakh » ?',
-                    choices: ['« Baroukh Hachem hamévorakh lé’olam va’èd »', '« Amen »', '« Yehé chemé rabba »', '« Kadoch »'],
+                    choices: ['« Baroukh Hachem hamévorakh… »', '« Amen »', '« Yehé chemé rabba mévarakh… »', '« Kadoch, kadoch, kadoch »'],
                     explain: 'L’officiant invite l’assemblée à bénir ; elle répond, et lui-même répète la réponse.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 57:1 ; Berakhot 50a',
                     review: true
@@ -3137,12 +3212,7 @@
                 {
                     id: 'pr-femmes-1',
                     q: 'Les femmes ont-elles l’obligation de prier ?',
-                    choices: [
-                        'Oui : la prière est une demande de miséricorde, qui concerne chacun',
-                        'Non, jamais',
-                        'Seulement le Chabbat',
-                        'Seulement avant leur mariage'
-                    ],
+                    choices: ['Oui, elles aussi', 'Non', 'Seulement le Chabbat et les fêtes', 'Seulement avant leur mariage'],
                     explain: 'Le Talmud l’explique ainsi : la prière n’est pas liée au temps comme une mitsva ordinaire, elle est une demande de miséricorde.',
                     src: 'Berakhot 20b ; Choulhan Aroukh, Ora’h ’Haïm 106:1',
                     review: true
@@ -3150,13 +3220,8 @@
                 {
                     id: 'pr-femmes-2',
                     q: 'Selon l’usage séfarade, quelles Amidot une femme dit-elle chaque jour ?',
-                    choices: [
-                        'Cha’harit et Min’ha ; Arvit n’est pas une obligation pour elle',
-                        'Les trois, comme les hommes',
-                        'Seulement Arvit',
-                        'Aucune, seulement des Psaumes'
-                    ],
-                    explain: 'Selon Rav Ovadia Yossef, la femme dit Cha’harit et Min’ha ; Arvit n’est pas une obligation pour elle. Une femme très occupée dit au minimum les bénédictions du matin, les bénédictions de la Torah et la Amida, et il est recommandé d’ajouter le Chéma.',
+                    choices: ['Cha’harit et Min’ha', 'Les trois, comme les hommes', 'Seulement Arvit, le soir', 'Aucune, seulement des Psaumes'],
+                    explain: 'Cha’harit et Min’ha ; Arvit n’est pas une obligation pour elle. Selon Rav Ovadia Yossef, la femme dit Cha’harit et Min’ha ; Arvit n’est pas une obligation pour elle. Une femme très occupée dit au minimum les bénédictions du matin, les bénédictions de la Torah et la Amida, et il est recommandé d’ajouter le Chéma.',
                     src: 'Michna Beroura 106:4 ; Yalkout Yossef',
                     review: false,
                     rite: 'sefarade'
@@ -3165,20 +3230,20 @@
                     id: 'pr-femmes-3',
                     q: 'Les femmes lisent-elles le Chéma ?',
                     choices: [
-                        'Elles en sont dispensées, mais il est bien qu’elles disent au moins le premier verset',
+                        'Au moins le premier verset',
                         'Oui, comme une obligation de la Torah',
-                        'Non, c’est interdit',
-                        'Seulement le soir'
+                        'Non, cela leur est interdit',
+                        'Seulement le Chéma du soir'
                     ],
-                    explain: 'C’est une mitsva liée au temps ; mais on leur enseigne à dire le premier verset, pour accepter le joug du Ciel.',
+                    explain: 'Elles en sont dispensées. C’est une mitsva liée au temps ; mais on leur enseigne à dire le premier verset, pour accepter le joug du Ciel.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 70:1 ; Berakhot 20a-b',
                     review: true
                 },
                 {
                     id: 'pr-femmes-4',
                     q: 'Quelle femme de la Bible a appris aux Sages comment dire la Amida ?',
-                    choices: ['’Hanna, la mère de Chemouel', 'Sarah', 'Myriam', 'Esther'],
-                    explain: '« Seules ses lèvres remuaient, et sa voix ne s’entendait pas » : d’où l’on apprend à prier en articulant, à voix basse, avec le cœur.',
+                    choices: ['’Hanna', 'Sarah', 'Myriam, la sœur de Moché', 'Esther, la reine'],
+                    explain: '’Hanna, la mère de Chemouel. « Seules ses lèvres remuaient, et sa voix ne s’entendait pas » : d’où l’on apprend à prier en articulant, à voix basse, avec le cœur.',
                     src: 'Chemouel I 1:13 ; Berakhot 31a',
                     review: true
                 },
@@ -3209,12 +3274,12 @@
                     id: 'pa-patriarches-1',
                     q: 'D’où le Talmud apprend-il qu’Avraham a institué la prière du matin ?',
                     choices: [
-                        '« Avraham se leva de bon matin vers le lieu où il s’était tenu devant l’Éternel »',
-                        '« Avraham planta un tamaris »',
-                        '« Avraham reçut les anges »',
+                        '« Avraham se leva de bon matin… »',
+                        '« Avraham planta un tamaris à Beer-Chéva »',
+                        '« Avraham reçut les anges sous l’arbre »',
                         '« Avraham partit de Haran »'
                     ],
-                    explain: 'Après la destruction de Sodome, Avraham revient le matin à l’endroit où il avait prié : « se tenir » désigne la prière.',
+                    explain: '« Avraham se leva de bon matin vers le lieu où il s’était tenu devant l’Éternel. » Après la destruction de Sodome, Avraham revient le matin à l’endroit où il avait prié : « se tenir » désigne la prière.',
                     src: 'Béréchit 19:27 ; Berakhot 26b',
                     review: true
                 },
@@ -3222,9 +3287,9 @@
                     id: 'pa-patriarches-2',
                     q: 'Que fait Its’hak lorsqu’il voit arriver Rivka ?',
                     choices: [
-                        'Il est sorti « méditer » dans les champs vers le soir : la prière de Min’ha',
-                        'Il fait un festin',
-                        'Il creuse un puits',
+                        'Il est sorti « méditer » dans les champs',
+                        'Il prépare un grand festin pour l’accueillir',
+                        'Il creuse un puits avec ses serviteurs',
                         'Il dort sous un arbre'
                     ],
                     explain: '« Its’hak sortit pour s’entretenir (lassoua’h) dans les champs, à l’approche du soir » : le Talmud y voit la prière.',
@@ -3235,12 +3300,12 @@
                     id: 'pa-patriarches-3',
                     q: 'Quel verset rattache la prière du soir à Ya’akov ?',
                     choices: [
-                        '« Il rencontra (vayifga) l’endroit et y passa la nuit »',
+                        '« Il rencontra l’endroit… »',
                         '« Ya’akov fit un plat de lentilles »',
                         '« Ya’akov embrassa Ra’hel »',
                         '« Ya’akov lutta avec l’ange »'
                     ],
-                    explain: '« Rencontrer » (pegia) désigne la prière. C’est cette nuit-là que Ya’akov voit l’échelle qui monte jusqu’au ciel.',
+                    explain: '« Il rencontra (vayifga) l’endroit et y passa la nuit. » « Rencontrer » (pegia) désigne la prière. C’est cette nuit-là que Ya’akov voit l’échelle qui monte jusqu’au ciel.',
                     src: 'Béréchit 28:11-12 ; Berakhot 26b',
                     review: true
                 },
@@ -3270,16 +3335,16 @@
                 {
                     id: 'pa-modeles-1',
                     q: 'Quelle est la prière de Moché pour la guérison de Myriam ?',
-                    choices: ['« El na, refa na la » : D.ieu, de grâce, guéris-la', '« Chéma Israël »', '« Kadoch, kadoch, kadoch »', '« Modé ani »'],
-                    explain: 'Cinq mots seulement : une prière peut être très courte, quand elle vient du cœur.',
+                    choices: ['« El na, refa na la »', '« Chéma Israël, Hachem Elohénou »', '« Kadoch, kadoch, kadoch »', '« Modé ani léfanékha »'],
+                    explain: '« D.ieu, de grâce, guéris-la. » Cinq mots seulement : une prière peut être très courte, quand elle vient du cœur.',
                     src: 'Bamidbar 12:13 ; Berakhot 34a',
                     review: true
                 },
                 {
                     id: 'pa-modeles-2',
                     q: 'Selon le Midrach, combien de prières Moché a-t-il dites pour entrer en Terre d’Israël ?',
-                    choices: ['515, la valeur du mot « Vaét’hanan »', '40', '613', '7'],
-                    explain: '« Vaét’hanan », « j’implorai », vaut 515 : autant de prières, selon le Midrach. D.ieu lui permet seulement de voir le pays.',
+                    choices: ['515', '40, comme les jours du Sinaï', '613, comme les commandements', '7'],
+                    explain: '515, la valeur du mot « Vaét’hanan ». « Vaét’hanan », « j’implorai », vaut 515 : autant de prières, selon le Midrach. D.ieu lui permet seulement de voir le pays.',
                     src: 'Devarim 3:23-27 ; Devarim Rabba 11:10',
                     review: true
                 },
@@ -3287,10 +3352,10 @@
                     id: 'pa-modeles-3',
                     q: 'Comment Daniel prie-t-il à Babylone, malgré l’interdiction du roi ?',
                     choices: [
-                        'Trois fois par jour, à genoux, les fenêtres ouvertes vers Jérusalem',
+                        'Trois fois par jour, vers Jérusalem',
                         'Une fois par semaine, en cachette',
                         'Seulement dans la fosse aux lions',
-                        'Il cesse de prier'
+                        'Il cesse de prier pendant trente jours'
                     ],
                     explain: 'Daniel continue comme avant, ce qui le fait jeter dans la fosse aux lions, d’où il sort sain et sauf.',
                     src: 'Daniel 6:11',
@@ -3315,7 +3380,7 @@
                 {
                     id: 'pa-modeles-6',
                     q: 'Que fait le roi ’Hizkiyahou, malade, pour prier ?',
-                    choices: ['Il tourne son visage vers le mur', 'Il monte sur le toit', 'Il jeûne quarante jours', 'Il part au désert'],
+                    choices: ['Il se tourne vers le mur', 'Il monte sur le toit du palais', 'Il jeûne quarante jours', 'Il part prier au désert'],
                     explain: '« ’Hizkiyahou tourna son visage vers le mur et pria » : D.ieu lui ajoute quinze années de vie.',
                     src: 'Yecha’ya 38:2-5',
                     review: true
@@ -3333,12 +3398,12 @@
                     id: 'ta-six-1',
                     q: 'Pourquoi dit-on une bénédiction avant de manger ?',
                     choices: [
-                        'Il est interdit de profiter de ce monde sans bénir D.ieu',
-                        'Pour que la nourriture soit cachère',
+                        'Pour reconnaître que tout vient de D.ieu',
+                        'Pour que la nourriture devienne cachère',
                         'Pour avoir plus d’appétit',
                         'Seulement par politesse envers l’hôte'
                     ],
-                    explain: '« À l’Éternel la terre et tout ce qu’elle contient » : en bénissant, on reconnaît que tout vient de D.ieu, et l’on reçoit la permission d’en profiter.',
+                    explain: 'Il est interdit de profiter de ce monde sans bénir D.ieu. « À l’Éternel la terre et tout ce qu’elle contient » : en bénissant, on reconnaît que tout vient de D.ieu, et l’on reçoit la permission d’en profiter.',
                     src: 'Berakhot 35a ; Téhilim 24:1',
                     review: true
                 },
@@ -3346,10 +3411,10 @@
                     id: 'ta-six-2',
                     q: 'Qu’est-ce qui distingue un fruit « de l’arbre » (Haets) d’un fruit « de la terre » (Haadama) ?',
                     choices: [
-                        'L’arbre garde son tronc d’une année à l’autre et redonne des fruits',
-                        'La taille de la plante',
+                        'L’arbre garde son tronc d’année en année',
+                        'La taille de la plante, au-dessus d’un mètre',
                         'La couleur du fruit',
-                        'Le prix du fruit'
+                        'Le prix du fruit au marché'
                     ],
                     explain: 'Une plante dont les branches restent et refleurissent chaque année est un arbre ; une plante qui repart de la racine est « de la terre ». C’est pourquoi la fraise est Haadama.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 203:2',
@@ -3367,9 +3432,9 @@
                     id: 'ta-six-4',
                     q: 'Un plat mélange un aliment principal et un accompagnement. Sur quoi dit-on la bénédiction ?',
                     choices: [
-                        'Sur l’aliment principal : l’accompagnement est couvert par lui',
+                        'Sur l’aliment principal',
                         'Sur chaque ingrédient séparément',
-                        'Sur l’ingrédient le plus cher',
+                        'Sur l’ingrédient le plus cher du plat',
                         'Sur l’ingrédient le plus petit'
                     ],
                     explain: 'C’est la règle de l’essentiel et de l’accessoire (ikar et tafel) : la bénédiction de l’essentiel couvre ce qui l’accompagne.',
@@ -3429,39 +3494,24 @@
                 {
                     id: 'ta-ordre-3',
                     q: 'Deux fruits de même bénédiction, une datte et une pomme : sur lequel dit-on Haets ?',
-                    choices: [
-                        'Sur la datte, l’une des sept espèces',
-                        'Sur la pomme, plus courante',
-                        'Sur le plus gros',
-                        'On dit deux fois Haets'
-                    ],
-                    explain: 'À bénédiction égale, un fruit des sept espèces passe d’abord ; une seule bénédiction couvre ensuite les deux.',
+                    choices: ['Sur la datte', 'Sur la pomme', 'Sur le plus gros des deux fruits', 'On dit deux fois Haets'],
+                    explain: 'La datte est l’une des sept espèces. À bénédiction égale, un fruit des sept espèces passe d’abord ; une seule bénédiction couvre ensuite les deux.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 211:1',
                     review: true
                 },
                 {
                     id: 'ta-ordre-4',
                     q: 'Entre une datte et une figue, laquelle a la priorité ?',
-                    choices: [
-                        'La datte : elle est plus proche du mot « pays » dans le verset',
-                        'La figue : elle est citée en premier',
-                        'Celle qu’on préfère',
-                        'Aucune différence'
-                    ],
-                    explain: 'Le verset dit deux fois « pays » : ce qui en est le plus proche passe d’abord. Olive et datte suivent le second « pays », la figue vient loin après le premier.',
+                    choices: ['La datte', 'La figue', 'Celle qu’on préfère', 'Aucune différence entre les deux'],
+                    explain: 'La datte : elle est plus proche du mot « pays ». Le verset dit deux fois « pays » : ce qui en est le plus proche passe d’abord. Olive et datte suivent le second « pays », la figue vient loin après le premier.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 211:4 ; Berakhot 41b',
                     review: true
                 },
                 {
                     id: 'ta-ordre-5',
                     q: 'Pendant un repas avec du pain, dit-on une bénédiction sur la viande ou les légumes ?',
-                    choices: [
-                        'Non : Hamotsi couvre tout ce qui fait partie du repas',
-                        'Oui, une sur chaque plat',
-                        'Seulement sur la viande',
-                        'Seulement sur les légumes'
-                    ],
-                    explain: 'Le pain est l’essentiel du repas. Le vin et les fruits du dessert, qui ne font pas partie du repas, demandent en revanche leur propre bénédiction.',
+                    choices: ['Non, Hamotsi les couvre', 'Oui', 'Seulement sur la viande et le poisson', 'Seulement sur les légumes'],
+                    explain: 'Non : Hamotsi couvre tout ce qui fait partie du repas. Le pain est l’essentiel du repas. Le vin et les fruits du dessert, qui ne font pas partie du repas, demandent en revanche leur propre bénédiction.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 174:1 et 177:1',
                     review: true
                 }
@@ -3474,13 +3524,8 @@
                 {
                     id: 'ta-finales-1',
                     q: 'D’où vient l’obligation de bénir après avoir mangé du pain ?',
-                    choices: [
-                        'De la Torah : « tu mangeras, tu te rassasieras, et tu béniras »',
-                        'D’une décision des Sages seulement',
-                        'D’une coutume de Babylone',
-                        'Du livre des Psaumes'
-                    ],
-                    explain: 'Le Birkat haMazon est une mitsva de la Torah quand on est rassasié ; les Sages l’ont étendue dès un kazayit de pain.',
+                    choices: ['De la Torah', 'Des Sages', 'D’une coutume des communautés de Babylone', 'Du livre des Psaumes'],
+                    explain: 'De la Torah : « tu mangeras, tu te rassasieras, et tu béniras ». Le Birkat haMazon est une mitsva de la Torah quand on est rassasié ; les Sages l’ont étendue dès un kazayit de pain.',
                     src: 'Devarim 8:10 ; Berakhot 20b',
                     review: true
                 },
@@ -3503,13 +3548,8 @@
                 {
                     id: 'ta-finales-4',
                     q: 'Quelle quantité faut-il manger pour dire une bénédiction finale ?',
-                    choices: [
-                        'Un kazayit (le volume d’une olive), mangé en peu de temps',
-                        'N’importe quelle quantité',
-                        'Un repas complet',
-                        'Au moins un kilo'
-                    ],
-                    explain: 'Pour un aliment, un kazayit mangé dans le temps de manger un petit morceau de pain ; pour une boisson, un révi’it. Les équivalences en grammes varient selon les avis : on demande à son Rav.',
+                    choices: ['Un kazayit', 'N’importe quelle quantité, même une miette', 'Un repas complet', 'Au moins un kilo'],
+                    explain: 'Un kazayit, le volume d’une olive. Pour un aliment, un kazayit mangé dans le temps de manger un petit morceau de pain ; pour une boisson, un révi’it. Les équivalences en grammes varient selon les avis : on demande à son Rav.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 210:1',
                     review: true
                 },
@@ -3525,10 +3565,10 @@
                     id: 'ta-finales-6',
                     q: 'Jusqu’à quand peut-on encore dire la bénédiction finale ?',
                     choices: [
-                        'Tant que l’on n’a pas commencé à digérer, c’est-à-dire tant qu’on n’a pas faim de nouveau',
+                        'Tant qu’on n’a pas de nouveau faim',
                         'Jusqu’au lendemain matin',
                         'Pendant cinq minutes seulement',
-                        'Jusqu’à la prière suivante'
+                        'Jusqu’à la prière suivante de la journée'
                     ],
                     explain: 'La règle est la faim : tant qu’on ne l’a pas retrouvée, on peut bénir ; dès qu’on a de nouveau faim, même avant 72 minutes, c’est trop tard. Les 72 minutes sont une estimation pratique, surtout après un petit repas ; selon le Yalkout Yossef, celui qui est encore rassasié après 72 minutes peut encore bénir. Mieux vaut bénir sans attendre.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 184:5 ; Yalkout Yossef 184:5',
@@ -3569,13 +3609,8 @@
                 {
                     id: 'ta-pain-4',
                     q: 'Selon l’usage séfarade, les mayim a’haronim (eau de la fin du repas) sont-ils obligatoires ?',
-                    choices: [
-                        'Oui, on y tient strictement, selon le Choulhan Aroukh et la Kabbale',
-                        'Non, c’est seulement une coutume ashkénaze',
-                        'Seulement le Chabbat',
-                        'Seulement pour les Cohanim'
-                    ],
-                    explain: 'Maran les présente comme une obligation ; les séfarades y sont très attentifs. Beaucoup d’ashkénazes s’en montrent moins stricts aujourd’hui.',
+                    choices: ['Oui, strictement', 'Non', 'Seulement le Chabbat et les fêtes', 'Seulement pour les Cohanim'],
+                    explain: 'Oui, selon le Choulhan Aroukh et la Kabbale. Maran les présente comme une obligation ; les séfarades y sont très attentifs. Beaucoup d’ashkénazes s’en montrent moins stricts aujourd’hui.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 181:1 ; ’Houlin 105a',
                     review: true,
                     rite: 'sefarade'
@@ -3583,8 +3618,8 @@
                 {
                     id: 'ta-pain-5',
                     q: 'À partir de combien d’hommes fait-on le zimoun, l’invitation à bénir ?',
-                    choices: ['Trois ; à dix, on ajoute « Elohénou »', 'Deux', 'Dix seulement', 'Sept'],
-                    explain: 'Trois hommes qui ont mangé ensemble s’invitent à bénir ; à dix, on mentionne le Nom de D.ieu : « Bénissons notre D.ieu dont nous avons mangé ».',
+                    choices: ['Trois', 'Deux, s’ils ont mangé du pain', 'Dix seulement, comme un minyan', 'Sept'],
+                    explain: 'Trois ; à dix, on ajoute « Elohénou ». Trois hommes qui ont mangé ensemble s’invitent à bénir ; à dix, on mentionne le Nom de D.ieu : « Bénissons notre D.ieu dont nous avons mangé ».',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 192:1 ; Berakhot 45a',
                     review: true
                 },
@@ -3621,13 +3656,8 @@
                 {
                     id: 'et-etude-1',
                     q: 'D’où vient l’obligation d’étudier la Torah ?',
-                    choices: [
-                        'Du Chéma : « tu les enseigneras à tes enfants et tu en parleras »',
-                        'D’une coutume récente',
-                        'Seulement des livres des Prophètes',
-                        'D’une loi réservée aux rabbins'
-                    ],
-                    explain: 'Chacun doit étudier lui-même et enseigner à ses enfants. La Michna conclut : « l’étude de la Torah équivaut à toutes les autres mitsvot », car elle mène à les accomplir.',
+                    choices: ['Du Chéma', 'Des Prophètes', 'D’une coutume récente des communautés', 'D’une loi réservée aux rabbins'],
+                    explain: 'Du Chéma : « tu les enseigneras à tes enfants et tu en parleras ». Chacun doit étudier lui-même et enseigner à ses enfants. La Michna conclut : « l’étude de la Torah équivaut à toutes les autres mitsvot », car elle mène à les accomplir.',
                     src: 'Devarim 6:7 ; Michna Péa 1:1 ; Choulhan Aroukh, Yoré Dé’a 246:1',
                     review: true
                 },
@@ -3635,8 +3665,8 @@
                     id: 'et-etude-2',
                     q: 'Celui qui travaille toute la journée est-il dispensé d’étudier ?',
                     choices: [
-                        'Non : il fixe des moments d’étude, le jour et la nuit',
-                        'Oui, complètement',
+                        'Non : il fixe des moments d’étude',
+                        'Oui, complètement, toute la semaine',
                         'Oui, sauf le Chabbat',
                         'Seulement s’il est riche'
                     ],
@@ -3656,9 +3686,9 @@
                     id: 'et-etude-4',
                     q: 'Les femmes étudient-elles la Torah ?',
                     choices: [
-                        'Elles étudient les lois qu’elles ont à pratiquer, et ce qui renforce leur foi',
-                        'Non, jamais',
-                        'Seulement le Chabbat',
+                        'Elles étudient les lois qu’elles pratiquent',
+                        'Non, jamais, d’aucune façon',
+                        'Seulement le Chabbat, à la synagogue',
                         'Exactement comme les hommes, avec la même obligation'
                     ],
                     explain: 'Elles ne sont pas soumises à l’obligation générale d’étude, mais doivent connaître les lois qui les concernent ; et elles ont un grand mérite à aider à l’étude de leur mari et de leurs enfants.',
@@ -3669,10 +3699,10 @@
                     id: 'et-etude-5',
                     q: 'Que fait-on chaque semaine avec la paracha (« chnayim mikra véé’had targoum ») ?',
                     choices: [
-                        'On la lit deux fois en hébreu et une fois avec sa traduction (le Targoum ou Rachi)',
+                        'On la lit deux fois, et une fois traduite',
                         'On l’écoute une fois à la synagogue, c’est tout',
                         'On l’apprend par cœur',
-                        'On la recopie'
+                        'On la recopie à la main'
                     ],
                     explain: 'Chacun lit la paracha de la semaine, deux fois le texte et une fois le Targoum Onkelos ; Rachi peut remplacer le Targoum. On termine de préférence avant le repas du Chabbat midi.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 285:1-2 ; Berakhot 8a',
@@ -3681,7 +3711,12 @@
                 {
                     id: 'et-etude-6',
                     q: 'Que conseille Pirké Avot pour bien étudier ?',
-                    choices: ['« Acquiers-toi un compagnon » d’étude (’havrouta)', '« Étudie seul, en silence »', '« N’étudie que le Chabbat »', '« Étudie seulement ce qui est facile »'],
+                    choices: [
+                        '« Acquiers-toi un compagnon »',
+                        '« Étudie seul, en silence »',
+                        '« N’étudie que le jour du Chabbat »',
+                        '« Étudie seulement ce qui est facile »'
+                    ],
                     explain: '« Fais-toi un maître, acquiers-toi un compagnon. » En étudiant à deux, on se pose des questions et l’on comprend mieux.',
                     src: 'Pirké Avot 1:6 ; Ta’anit 7a',
                     review: true
@@ -3690,12 +3725,12 @@
                     id: 'et-etude-7',
                     q: 'Celui qui n’a lu que le Chéma le matin et le soir a-t-il étudié la Torah ?',
                     choices: [
-                        'Il a rempli le minimum, mais chacun doit faire plus selon ses forces',
-                        'Non, cela ne compte pas',
+                        'Il a rempli le minimum',
+                        'Non, cela ne compte pas du tout',
                         'Oui, il n’a plus rien à faire',
                         'Seulement s’il l’a dit en araméen'
                     ],
-                    explain: 'Le Talmud dit que même le Chéma du matin et du soir accomplit « que ce livre ne quitte pas ta bouche » ; mais il ajoute qu’il ne faut pas l’enseigner aux ignorants, pour qu’ils ne s’en contentent pas.',
+                    explain: 'Il a rempli le minimum, mais chacun doit faire plus selon ses forces. Le Talmud dit que même le Chéma du matin et du soir accomplit « que ce livre ne quitte pas ta bouche » ; mais il ajoute qu’il ne faut pas l’enseigner aux ignorants, pour qu’ils ne s’en contentent pas.',
                     src: 'Mena’hot 99b ; Yehochoua 1:8',
                     review: true
                 }
@@ -3721,13 +3756,8 @@
                 {
                     id: 'et-livres-2',
                     q: 'Quand on empile des livres, lequel met-on au-dessus ?',
-                    choices: [
-                        'Le ’Houmach (Torah) au-dessus des Prophètes et des Écrits, puis du Talmud',
-                        'Le plus gros en dessous, sans autre règle',
-                        'Le Talmud au-dessus de tout',
-                        'Le livre le plus récent'
-                    ],
-                    explain: 'Ce qui est plus saint est placé plus haut : la Torah écrite au-dessus du reste du Tanakh, celui-ci au-dessus des livres de la Torah orale.',
+                    choices: ['Le ’Houmach', 'Le Talmud', 'Le plus gros, sans autre règle', 'Le livre le plus récent'],
+                    explain: 'Le ’Houmach (Torah) au-dessus des Prophètes et des Écrits, puis du Talmud. Ce qui est plus saint est placé plus haut : la Torah écrite au-dessus du reste du Tanakh, celui-ci au-dessus des livres de la Torah orale.',
                     src: 'Choulhan Aroukh, Yoré Dé’a 282:19 ; Méguila 27a',
                     review: true
                 },
@@ -3742,12 +3772,7 @@
                 {
                     id: 'et-livres-4',
                     q: 'Que fait-on d’un livre saint trop abîmé pour servir ?',
-                    choices: [
-                        'On le dépose dans une guéniza, pour qu’il soit enterré avec respect',
-                        'On le jette à la poubelle',
-                        'On le brûle',
-                        'On le recycle avec le papier'
-                    ],
+                    choices: ['On le dépose dans une guéniza', 'On le jette à la poubelle', 'On le brûle avec respect', 'On le recycle avec le papier'],
                     explain: 'Les textes qui contiennent des paroles de Torah ou le Nom divin ne se détruisent pas : on les dépose dans une guéniza, puis ils sont enterrés.',
                     src: 'Choulhan Aroukh, Yoré Dé’a 282 ; Méguila 26b',
                     review: true
@@ -3791,7 +3816,7 @@
                     id: 'et-coucher-2',
                     q: 'Pourquoi lit-on encore le Chéma au moment de se coucher ?',
                     choices: [
-                        'Pour se placer sous la protection de D.ieu pendant la nuit',
+                        'Pour être protégé la nuit',
                         'Parce que le Chéma d’Arvit ne compte pas',
                         'Pour s’endormir plus vite',
                         'Seulement pour les enfants'
@@ -3804,19 +3829,19 @@
                     id: 'et-coucher-3',
                     q: 'Que dit-on avant le Chéma du coucher, dans le siddour séfarade ?',
                     choices: [
-                        '« Ribono chel ’olam, haréni mo’hel » : on pardonne à tous ceux qui nous ont fait du tort',
-                        'Le Hallel',
-                        'Les dix commandements',
-                        'Le Kaddich'
+                        '« Ribono chel ’olam, haréni mo’hel »',
+                        'Le Hallel complet, à voix basse',
+                        'Les dix commandements du Sinaï',
+                        'Le Kaddich des endeuillés'
                     ],
-                    explain: 'Avant de dormir, on pardonne de tout cœur, en paroles comme en actes. Le Talmud promet de longs jours à celui qui ne se couche pas avec de la rancune.',
+                    explain: 'On pardonne à tous ceux qui nous ont fait du tort. Avant de dormir, on pardonne de tout cœur, en paroles comme en actes. Le Talmud promet de longs jours à celui qui ne se couche pas avec de la rancune.',
                     src: 'Siddour Edot haMizra’h (Chéma du coucher) ; Méguila 28a',
                     review: true
                 },
                 {
                     id: 'et-coucher-4',
                     q: 'Quelle bénédiction dit-on sur le sommeil ?',
-                    choices: ['« Hamapil » : qui fait tomber les liens du sommeil sur mes yeux', '« Modé ani »', '« Hachkivénou » seulement', '« Chéhé’héyanou »'],
+                    choices: ['« Hamapil »', '« Modé ani »', '« Hachkivénou » seulement', '« Chéhé’héyanou »'],
                     explain: '« … qui fait tomber les liens du sommeil sur mes yeux, et l’assoupissement sur mes paupières ». Après Hamapil, on évite de parler jusqu’à s’endormir ; s’il le faut vraiment, on peut boire, ou dire Acher yatsar.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 239:1 ; Berakhot 60b ; Siddour Edot haMizra’h',
                     review: true
@@ -3857,21 +3882,16 @@
                 {
                     id: 'cha-prepa-1',
                     q: 'Quels sont les deux mots de la Torah pour le Chabbat, dans les deux versions des dix commandements ?',
-                    choices: ['« Souviens-toi » (zakhor) et « garde » (chamor)', '« Repose-toi » et « mange »', '« Prie » et « étudie »', '« Allume » et « éteins »'],
-                    explain: '« Souviens-toi du jour du Chabbat » (Chemot) et « Garde le jour du Chabbat » (Devarim) : les mitsvot à faire et les interdits à respecter. Les Sages disent qu’ils ont été prononcés en une seule parole.',
+                    choices: ['« Souviens-toi » et « garde »', '« Repose-toi » et « mange »', '« Prie » et « étudie »', '« Allume » et « éteins »'],
+                    explain: '« Souviens-toi » (zakhor) et « garde » (chamor). « Souviens-toi du jour du Chabbat » (Chemot) et « Garde le jour du Chabbat » (Devarim) : les mitsvot à faire et les interdits à respecter. Les Sages disent qu’ils ont été prononcés en une seule parole.',
                     src: 'Chemot 20:8 ; Devarim 5:12 ; Chevouot 20b',
                     review: true
                 },
                 {
                     id: 'cha-prepa-2',
                     q: 'Celui qui a des gens pour l’aider doit-il lui-même préparer quelque chose pour Chabbat ?',
-                    choices: [
-                        'Oui : c’est un honneur de préparer Chabbat de ses propres mains',
-                        'Non, il peut tout laisser faire',
-                        'Seulement s’il est rabbin',
-                        'Seulement les fêtes'
-                    ],
-                    explain: 'Le Talmud raconte que de grands Sages coupaient eux-mêmes le bois ou salaient le poisson pour Chabbat. Chacun fait au moins une chose de ses mains.',
+                    choices: ['Oui, c’est un honneur', 'Non', 'Seulement s’il est rabbin', 'Seulement pour les fêtes'],
+                    explain: 'Oui : c’est un honneur de préparer Chabbat de ses propres mains. Le Talmud raconte que de grands Sages coupaient eux-mêmes le bois ou salaient le poisson pour Chabbat. Chacun fait au moins une chose de ses mains.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 250:1 ; Kiddouchin 41a ; Chabbat 119a',
                     review: true
                 },
@@ -3879,24 +3899,19 @@
                     id: 'cha-prepa-3',
                     q: 'Que fait-on, selon l’usage, le vendredi en l’honneur de Chabbat ?',
                     choices: [
-                        'On se lave, on se coupe les ongles et l’on met des habits de Chabbat',
+                        'On se lave et l’on se prépare',
                         'On jeûne jusqu’au soir',
                         'On reste à la synagogue toute la journée',
                         'Rien de particulier'
                     ],
-                    explain: 'On se lave à l’eau chaude, on se coupe les ongles et les cheveux si besoin, et l’on garde des vêtements propres et beaux pour Chabbat.',
+                    explain: 'On se lave, on se coupe les ongles et l’on met des habits de Chabbat. On se lave à l’eau chaude, on se coupe les ongles et les cheveux si besoin, et l’on garde des vêtements propres et beaux pour Chabbat.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 260:1 et 262:2',
                     review: true
                 },
                 {
                     id: 'cha-prepa-4',
                     q: 'Quand commence Chabbat ?',
-                    choices: [
-                        'Le vendredi au coucher du soleil, et l’on ajoute un peu de temps avant',
-                        'Le samedi matin',
-                        'Le vendredi à minuit',
-                        'Le vendredi à midi'
-                    ],
+                    choices: ['Le vendredi au coucher du soleil', 'Le samedi matin, à l’aube', 'Le vendredi à minuit', 'Le vendredi à midi'],
                     explain: 'Chabbat commence au coucher du soleil ; on l’accueille un peu plus tôt (tossefet Chabbat). L’heure de l’allumage, pour le lieu choisi, est dans l’écran Zmanim.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 261:2 ; Yoma 81b',
                     review: true
@@ -3904,8 +3919,8 @@
                 {
                     id: 'cha-prepa-5',
                     q: 'Qui a composé le chant « Lekha dodi », qui accueille Chabbat comme une fiancée ?',
-                    choices: ['Rabbi Chlomo Alkabets, à Safed', 'Le roi David', 'Rabbi Yehouda haLévi', 'Le Baal Chem Tov'],
-                    explain: 'Les kabbalistes de Safed, au XVIe siècle, sortaient dans les champs pour accueillir Chabbat ; « Lekha dodi » est né là. Ses initiales forment le nom de l’auteur.',
+                    choices: ['Rabbi Chlomo Alkabets', 'Le roi David, dans les Psaumes', 'Rabbi Yehouda haLévi, en Espagne', 'Le Baal Chem Tov'],
+                    explain: 'Rabbi Chlomo Alkabets, à Safed. Les kabbalistes de Safed, au XVIe siècle, sortaient dans les champs pour accueillir Chabbat ; « Lekha dodi » est né là. Ses initiales forment le nom de l’auteur.',
                     src: 'Chabbat 119a ; siddour (Kabbalat Chabbat)',
                     review: true
                 },
@@ -3913,12 +3928,12 @@
                     id: 'cha-prepa-6',
                     q: 'Comment bénit-on ses fils le vendredi soir, selon l’usage ?',
                     choices: [
-                        '« Que D.ieu te rende comme Éfraïm et Ménaché », puis la bénédiction des Cohanim',
-                        '« Que D.ieu te rende comme Avraham et Its’hak »',
+                        '« Comme Éfraïm et Ménaché »',
+                        '« Comme Avraham et Its’hak, nos pères »',
                         '« Sois fort comme un lion »',
                         'On ne bénit pas les enfants'
                     ],
-                    explain: 'C’est la bénédiction de Ya’akov à ses petits-fils ; pour les filles : « comme Sarah, Rivka, Ra’hel et Léa ».',
+                    explain: '« Que D.ieu te rende comme Éfraïm et Ménaché », puis la bénédiction des Cohanim. C’est la bénédiction de Ya’akov à ses petits-fils ; pour les filles : « comme Sarah, Rivka, Ra’hel et Léa ».',
                     src: 'Béréchit 48:20 ; Siddour Edot haMizra’h (Birkat habanim)',
                     review: true
                 }
@@ -3940,8 +3955,8 @@
                     id: 'cha-bougies-2',
                     q: 'Pourquoi allume-t-on des lumières le vendredi soir ?',
                     choices: [
-                        'Pour la paix de la maison et l’honneur de Chabbat : on ne mange pas dans le noir',
-                        'Pour se réchauffer',
+                        'Pour la paix de la maison',
+                        'Pour se réchauffer pendant la nuit',
                         'Pour lire la Torah toute la nuit',
                         'En souvenir de ’Hanouka'
                     ],
@@ -3983,13 +3998,8 @@
                 {
                     id: 'cha-bougies-6',
                     q: 'Après avoir allumé les bougies, la femme peut-elle encore faire un travail interdit le Chabbat ?',
-                    choices: [
-                        'Non : par l’allumage, elle a accueilli Chabbat',
-                        'Oui, jusqu’au coucher du soleil',
-                        'Oui, jusqu’au Kiddouch',
-                        'Oui, jusqu’à minuit'
-                    ],
-                    explain: 'L’allumage marque pour elle l’entrée de Chabbat. Les autres membres de la famille, eux, peuvent encore terminer jusqu’au coucher du soleil.',
+                    choices: ['Non, elle a accueilli Chabbat', 'Oui', 'Oui, jusqu’au Kiddouch du soir', 'Oui, jusqu’à minuit'],
+                    explain: 'Non : par l’allumage, elle a accueilli Chabbat. L’allumage marque pour elle l’entrée de Chabbat. Les autres membres de la famille, eux, peuvent encore terminer jusqu’au coucher du soleil.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 263:10',
                     review: true,
                     doubt: 'Usage séfarade : la femme peut-elle « conditionner » son acceptation de Chabbat (par exemple pour conduire à la synagogue) ? Faut-il le mentionner ?'
@@ -4004,8 +4014,8 @@
                     id: 'cha-kiddouch-1',
                     q: 'D’où vient la mitsva du Kiddouch ?',
                     choices: [
-                        'De « Souviens-toi du jour du Chabbat pour le sanctifier »',
-                        'D’une coutume de Safed',
+                        'De « Souviens-toi du jour du Chabbat »',
+                        'D’une coutume des kabbalistes de Safed',
                         'Du livre d’Esther',
                         'Des lois du Temple seulement'
                     ],
@@ -4026,13 +4036,8 @@
                 {
                     id: 'cha-kiddouch-3',
                     q: 'Les femmes ont-elles l’obligation du Kiddouch ?',
-                    choices: [
-                        'Oui : qui doit « garder » Chabbat doit aussi s’en « souvenir »',
-                        'Non, jamais',
-                        'Seulement si elles vivent seules',
-                        'Seulement le samedi midi'
-                    ],
-                    explain: 'Les femmes sont tenues aux interdits de Chabbat (« garde ») ; les Sages en déduisent qu’elles sont aussi tenues au Kiddouch (« souviens-toi »).',
+                    choices: ['Oui, comme les hommes', 'Non', 'Seulement si elles vivent seules', 'Seulement le Kiddouch du samedi midi'],
+                    explain: 'Oui : qui doit « garder » Chabbat doit aussi s’en « souvenir ». Les femmes sont tenues aux interdits de Chabbat (« garde ») ; les Sages en déduisent qu’elles sont aussi tenues au Kiddouch (« souviens-toi »).',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 271:2 ; Berakhot 20b',
                     review: true
                 },
@@ -4040,12 +4045,12 @@
                     id: 'cha-kiddouch-4',
                     q: 'Pourquoi couvre-t-on les pains pendant le Kiddouch ?',
                     choices: [
-                        'En souvenir de la manne, couverte de rosée, et pour ne pas « faire honte » au pain',
-                        'Pour qu’ils restent chauds',
+                        'En souvenir de la manne',
+                        'Pour qu’ils restent chauds jusqu’au repas',
                         'Pour les protéger des mouches',
                         'Parce qu’on ne doit pas les voir le Chabbat'
                     ],
-                    explain: 'Le pain, qui d’habitude passe avant le vin, attend son tour ; et la manne était entre deux couches de rosée.',
+                    explain: 'En souvenir de la manne, couverte de rosée, et pour ne pas « faire honte » au pain. Le pain, qui d’habitude passe avant le vin, attend son tour ; et la manne était entre deux couches de rosée.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 271:9 ; Tour 271',
                     review: true
                 },
@@ -4065,7 +4070,7 @@
                 {
                     id: 'cha-kiddouch-6',
                     q: 'Peut-on manger ou boire avant le Kiddouch du vendredi soir ?',
-                    choices: ['Non', 'Oui, librement', 'Seulement des fruits', 'Seulement du café'],
+                    choices: ['Non', 'Oui', 'Seulement des fruits', 'Seulement du café'],
                     explain: 'Une fois Chabbat commencé, on ne mange ni ne boit avant d’avoir fait le Kiddouch.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 271:4',
                     review: true
@@ -4109,8 +4114,8 @@
                     id: 'cha-repas-3',
                     q: 'À partir de quand peut-on prendre la séouda chlichit ?',
                     choices: [
-                        'À partir d’une demi-heure après midi (Min’ha guedola)',
-                        'Dès le matin',
+                        'L’après-midi, après midi et demi',
+                        'Dès le matin, après la prière',
                         'Seulement après la sortie de Chabbat',
                         'Seulement avant midi'
                     ],
@@ -4142,8 +4147,8 @@
                 {
                     id: 'cha-repas-6',
                     q: 'Peut-on jeûner le Chabbat ?',
-                    choices: ['Non, c’est un jour de délice', 'Oui, librement', 'Seulement le matin', 'Seulement en été'],
-                    explain: 'On ne jeûne pas le Chabbat ; seul Kippour, quand il tombe un Chabbat, se jeûne quand même. Un jeûne public qui tombe un Chabbat est repoussé.',
+                    choices: ['Non, c’est un délice', 'Oui, librement', 'Seulement le matin', 'Seulement l’été, quand il fait chaud'],
+                    explain: 'Non : c’est un jour de délice. On ne jeûne pas le Chabbat ; seul Kippour, quand il tombe un Chabbat, se jeûne quand même. Un jeûne public qui tombe un Chabbat est repoussé.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 288:1',
                     review: true
                 }
@@ -4156,12 +4161,7 @@
                 {
                     id: 'cha-jour-1',
                     q: 'Peut-on parler de ses affaires le Chabbat ?',
-                    choices: [
-                        'On évite les conversations de travail et d’achats',
-                        'Oui, sans restriction',
-                        'Seulement par écrit',
-                        'Seulement en hébreu'
-                    ],
+                    choices: ['On évite d’en parler', 'Oui, sans aucune restriction', 'Seulement par écrit, sur un papier', 'Seulement en hébreu'],
                     explain: '« … en t’abstenant de faire tes affaires et de tenir des propos ordinaires » : on ne prépare pas la semaine, on ne parle pas de ce qu’on achètera.',
                     src: 'Yecha’ya 58:13 ; Choulhan Aroukh, Ora’h ’Haïm 307:1',
                     review: true
@@ -4170,9 +4170,9 @@
                     id: 'cha-jour-2',
                     q: 'Comment marche-t-on le Chabbat ?',
                     choices: [
-                        'Tranquillement, sans courir, sauf pour une mitsva',
+                        'Tranquillement, sans courir',
                         'En courant, pour gagner du temps',
-                        'Seulement en voiture',
+                        'Seulement en voiture, pour les longs trajets',
                         'On ne sort pas de chez soi'
                     ],
                     explain: 'Le pas du Chabbat n’est pas celui de la semaine ; on peut courir pour aller à la synagogue ou faire une mitsva.',
@@ -4190,8 +4190,8 @@
                 {
                     id: 'cha-jour-4',
                     q: 'Jusqu’où peut-on marcher le Chabbat hors de la ville ?',
-                    choices: ['2 000 coudées (environ un kilomètre)', 'Sans limite', '100 mètres', 'Jusqu’à la ville voisine'],
-                    explain: '« Que personne ne sorte de son lieu le septième jour » : au-delà de la ville, on ne marche pas plus de 2 000 coudées (le téhoum).',
+                    choices: ['2 000 coudées', 'Sans limite, si l’on reste à pied', '100 mètres', 'Jusqu’à la ville voisine'],
+                    explain: '2 000 coudées, environ un kilomètre. « Que personne ne sorte de son lieu le septième jour » : au-delà de la ville, on ne marche pas plus de 2 000 coudées (le téhoum).',
                     src: 'Chemot 16:29 ; Choulhan Aroukh, Ora’h ’Haïm 396:1',
                     review: true
                 },
@@ -4240,12 +4240,7 @@
                 {
                     id: 'cr-jours-3',
                     q: 'Que fait D.ieu le septième jour, selon « Vayekhoulou » ?',
-                    choices: [
-                        'Il cesse Son œuvre, bénit le septième jour et le sanctifie',
-                        'Il crée l’homme',
-                        'Il crée la lumière',
-                        'Il donne la Torah'
-                    ],
+                    choices: ['Il cesse Son œuvre et le sanctifie', 'Il crée l’homme à Son image', 'Il crée la lumière', 'Il donne la Torah'],
                     explain: 'C’est ce passage que l’on dit au Kiddouch : en gardant Chabbat, on témoigne que D.ieu a créé le monde.',
                     src: 'Béréchit 2:1-3',
                     review: true
@@ -4254,19 +4249,19 @@
                     id: 'cr-jours-4',
                     q: 'Pourquoi la journée juive commence-t-elle le soir ?',
                     choices: [
-                        '« Il y eut un soir, il y eut un matin » : le soir vient d’abord',
+                        'Parce que le soir vient d’abord',
                         'Parce que le Temple ouvrait le soir',
-                        'Par commodité',
+                        'Par simple commodité',
                         'Parce que la lune est créée avant le soleil'
                     ],
-                    explain: 'Chaque jour de la Création se termine par « il y eut un soir, il y eut un matin » : c’est pourquoi Chabbat et les fêtes commencent la veille au soir.',
+                    explain: '« Il y eut un soir, il y eut un matin » : le soir vient d’abord. Chaque jour de la Création se termine par « il y eut un soir, il y eut un matin » : c’est pourquoi Chabbat et les fêtes commencent la veille au soir.',
                     src: 'Béréchit 1:5 ; Berakhot 2a',
                     review: true
                 },
                 {
                     id: 'cr-jours-5',
                     q: 'Comment le Talmud décrit-il le Chabbat ?',
-                    choices: ['Un soixantième du monde futur', 'Un jour de tristesse', 'Un jour ordinaire', 'Une simple coutume'],
+                    choices: ['Un soixantième du monde futur', 'Un jour de tristesse et de jeûne', 'Un jour ordinaire, sans plus', 'Une simple coutume'],
                     explain: 'Le Chabbat donne un avant-goût du monde à venir, « le jour qui sera tout entier Chabbat ».',
                     src: 'Berakhot 57b',
                     review: true
@@ -4281,12 +4276,12 @@
                     id: 'cr-torah-1',
                     q: 'Comment la manne apprend-elle le Chabbat aux Hébreux dans le désert ?',
                     choices: [
-                        'Le vendredi elle tombe en double, et le Chabbat il n’en tombe pas',
-                        'Elle tombe sept fois le Chabbat',
+                        'Elle tombe en double le vendredi',
+                        'Elle tombe sept fois le jour du Chabbat',
                         'Elle devient amère le Chabbat',
                         'Elle ne tombe que le Chabbat'
                     ],
-                    explain: 'Avant même le Sinaï, le peuple apprend à préparer Chabbat la veille et à ne pas sortir ramasser le septième jour.',
+                    explain: 'Le vendredi elle tombe en double, et le Chabbat il n’en tombe pas. Avant même le Sinaï, le peuple apprend à préparer Chabbat la veille et à ne pas sortir ramasser le septième jour.',
                     src: 'Chemot 16:22-30',
                     review: true
                 },
@@ -4306,12 +4301,7 @@
                 {
                     id: 'cr-torah-3',
                     q: 'Quelle raison du Chabbat donnent les dix commandements dans le livre de Devarim ?',
-                    choices: [
-                        'Le souvenir de la sortie d’Égypte, quand nous étions esclaves',
-                        'La Création du monde',
-                        'Le don de la manne',
-                        'La construction du Temple'
-                    ],
+                    choices: ['La sortie d’Égypte', 'La Création du monde en six jours', 'Le don de la manne dans le désert', 'La construction du Temple'],
                     explain: 'Dans Chemot, la Création ; dans Devarim, la sortie d’Égypte : un esclave ne choisit pas son repos, un homme libre le peut. Le Kiddouch mentionne les deux.',
                     src: 'Chemot 20:11 ; Devarim 5:15',
                     review: true
@@ -4320,12 +4310,12 @@
                     id: 'cr-torah-4',
                     q: 'Quel interdit la Torah mentionne-t-elle explicitement pour le Chabbat, à propos du feu ?',
                     choices: [
-                        '« Vous n’allumerez pas de feu dans toutes vos demeures le jour du Chabbat »',
+                        '« Vous n’allumerez pas de feu »',
                         '« Vous n’éteindrez pas le soleil »',
-                        '« Vous ne mangerez pas de pain »',
+                        '« Vous ne mangerez pas de pain levé »',
                         '« Vous ne chanterez pas »'
                     ],
-                    explain: 'C’est l’un des rares travaux nommés dans la Torah ; d’où l’usage de préparer à l’avance la lumière et les plats chauds.',
+                    explain: '« Vous n’allumerez pas de feu dans toutes vos demeures le jour du Chabbat. » C’est l’un des rares travaux nommés dans la Torah ; d’où l’usage de préparer à l’avance la lumière et les plats chauds.',
                     src: 'Chemot 35:3',
                     review: true
                 },
@@ -4358,9 +4348,9 @@
                     id: 'tr-39-2',
                     q: 'Qu’est-ce qu’une « tolda » ?',
                     choices: [
-                        'Un travail dérivé d’un des 39, de même nature',
+                        'Un travail dérivé d’un des 39',
                         'Un travail permis le Chabbat',
-                        'Une prière de Chabbat',
+                        'Une prière de Chabbat dite le matin',
                         'Un repas de Chabbat'
                     ],
                     explain: 'Chaque travail principal a des « descendants » (toldot), interdits comme lui par la Torah : arroser une plante, par exemple, relève de « semer ».',
@@ -4386,13 +4376,8 @@
                 {
                     id: 'tr-39-5',
                     q: 'Peut-on demander à un non-Juif de faire pour nous un travail interdit le Chabbat ?',
-                    choices: [
-                        'Non, en règle générale ; il existe des exceptions (un malade, une grande perte) à voir avec un Rav',
-                        'Oui, toujours',
-                        'Oui, si on le paie',
-                        'Seulement par écrit'
-                    ],
-                    explain: 'Les Sages ont interdit de faire faire un travail par un non-Juif (amira lénokhri), même en le lui demandant avant Chabbat. Pour un malade, ou dans certains cas de perte, des permissions existent.',
+                    choices: ['Non, en règle générale', 'Oui, toujours, il n’est pas concerné', 'Oui, si on le paie correctement', 'Seulement par écrit'],
+                    explain: 'Non, en règle générale ; des exceptions existent (un malade, une grande perte), à voir avec un Rav. Les Sages ont interdit de faire faire un travail par un non-Juif (amira lénokhri), même en le lui demandant avant Chabbat.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 307:2 et 307:5',
                     review: true,
                     doubt: 'Formulation des exceptions (malade, grande perte, mitsva) selon l’usage séfarade : à valider.'
@@ -4401,12 +4386,12 @@
                     id: 'tr-39-6',
                     q: 'Faire un nœud permanent est-il permis le Chabbat ?',
                     choices: [
-                        'Non ; un nœud qu’on défait chaque jour, comme celui des chaussures, est permis',
+                        'Non, mais un nœud de lacets est permis',
                         'Oui, tous les nœuds',
                         'Non, aucun nœud, même pour les chaussures',
                         'Seulement avec une corde neuve'
                     ],
-                    explain: 'Nouer (kochère) est l’un des 39 travaux quand le nœud est fait pour durer. Une boucle ou un nœud défait le jour même, comme les lacets, est permis.',
+                    explain: 'Un nœud qu’on défait chaque jour, comme celui des chaussures, est permis. Nouer (kochère) est l’un des 39 travaux quand le nœud est fait pour durer. Une boucle ou un nœud défait le jour même, comme les lacets, est permis.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 317:1',
                     review: true
                 }
@@ -4427,13 +4412,8 @@
                 {
                     id: 'tr-feu-2',
                     q: 'Peut-on allumer ou éteindre la lumière électrique le Chabbat ?',
-                    choices: [
-                        'Non ; on peut en revanche laisser une lumière allumée, ou utiliser une minuterie réglée avant Chabbat',
-                        'Oui, ce n’est pas du feu',
-                        'Seulement pour lire',
-                        'Seulement dans la chambre'
-                    ],
-                    explain: 'Les décisionnaires interdisent d’allumer et d’éteindre l’électricité. On prépare donc les lumières avant Chabbat, et une minuterie (« horloge de Chabbat ») réglée à l’avance est permise selon Rav Ovadia Yossef.',
+                    choices: ['Non, ni l’un ni l’autre', 'Oui', 'Seulement pour lire un livre saint', 'Seulement dans la chambre'],
+                    explain: 'Non ; on peut laisser une lumière allumée, ou utiliser une minuterie réglée avant Chabbat. Les décisionnaires interdisent d’allumer et d’éteindre l’électricité. On prépare donc les lumières avant Chabbat, et une minuterie (« horloge de Chabbat ») réglée à l’avance est permise selon Rav Ovadia Yossef.',
                     src: 'Yalkout Yossef, Chabbat ; Yabia Omer',
                     review: true,
                     doubt: 'Statut de l’électricité (de la Torah ou des Sages selon le type d’appareil) et permission de la minuterie selon Rav Ovadia Yossef : formulation à valider.'
@@ -4442,12 +4422,12 @@
                     id: 'tr-feu-3',
                     q: 'Que fait-on de la lampe du réfrigérateur avant Chabbat ?',
                     choices: [
-                        'On la débranche ou on retire l’ampoule, pour ne pas l’allumer en ouvrant la porte',
+                        'On la neutralise avant Chabbat',
                         'Rien, ce n’est pas grave',
                         'On n’ouvre pas le réfrigérateur de tout Chabbat',
                         'On le laisse ouvert'
                     ],
-                    explain: 'Ouvrir la porte allumerait la lampe : on la neutralise avant Chabbat. Pour les réfrigérateurs modernes (capteurs, écrans), on se renseigne sur le « mode Chabbat ».',
+                    explain: 'On la débranche ou on retire l’ampoule. Ouvrir la porte allumerait la lampe : on la neutralise avant Chabbat. Pour les réfrigérateurs modernes (capteurs, écrans), on se renseigne sur le « mode Chabbat ».',
                     src: 'Usage courant ; Yalkout Yossef, Chabbat',
                     review: true
                 },
@@ -4462,8 +4442,8 @@
                 {
                     id: 'tr-feu-5',
                     q: 'Peut-on régler la flamme d’une gazinière le Chabbat ?',
-                    choices: ['Non : augmenter ou baisser la flamme est interdit', 'Oui, seulement la baisser', 'Oui, seulement l’augmenter', 'Oui, sans restriction'],
-                    explain: 'Augmenter une flamme, c’est allumer ; la baisser, c’est éteindre. On ne touche pas aux boutons du gaz.',
+                    choices: ['Non', 'Oui', 'Oui, seulement la baisser', 'Oui, seulement l’augmenter'],
+                    explain: 'Non : ni l’augmenter ni la baisser. Augmenter une flamme, c’est allumer ; la baisser, c’est éteindre. On ne touche pas aux boutons du gaz.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 277:1 et 334',
                     review: true
                 },
@@ -4490,7 +4470,7 @@
                     id: 'tr-cuisine-1',
                     q: 'Comment a-t-on des plats chauds le Chabbat sans cuisiner ?',
                     choices: [
-                        'On les cuit avant Chabbat et on les garde au chaud sur une plaque couverte (plata)',
+                        'On les cuit avant et on les garde au chaud',
                         'On les cuit le Chabbat matin',
                         'On ne mange jamais chaud le Chabbat',
                         'On demande à un voisin juif de les cuire'
@@ -4511,12 +4491,12 @@
                     id: 'tr-cuisine-3',
                     q: 'Peut-on réchauffer le Chabbat un aliment sec déjà cuit (un gâteau, une viande sans sauce) ?',
                     choices: [
-                        'Selon Maran, un aliment sec entièrement cuit ne « recuit » pas, mais on le réchauffe d’une façon permise (pas directement sur le feu)',
+                        'Oui, d’une façon permise',
                         'Non, jamais rien de chaud',
-                        'Oui, sur le feu, sans restriction',
-                        'Seulement s’il est cru'
+                        'Oui, directement sur le feu, sans restriction',
+                        'Seulement s’il est encore cru'
                     ],
-                    explain: '« Pas de cuisson après cuisson » pour un aliment sec déjà cuit. Les façons permises de le réchauffer (sur une plata, au-dessus d’une marmite…) ont des règles précises : on les apprend avec un Rav.',
+                    explain: 'Selon Maran, un aliment sec entièrement cuit ne « recuit » pas ; mais on ne le pose pas directement sur le feu. « Pas de cuisson après cuisson » pour un aliment sec déjà cuit. Les façons permises de le réchauffer (sur une plata, au-dessus d’une marmite…) ont des règles précises : on les apprend avec un Rav.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 318:4 et 253 ; Yalkout Yossef',
                     review: true,
                     doubt: 'Réchauffer le Chabbat : sec / liquide refroidi, plata couverte ou non (usage séfarade, Rav Ovadia Yossef). Question à simplifier ou à reformuler ?'
@@ -4525,12 +4505,12 @@
                     id: 'tr-cuisine-4',
                     q: 'Et un aliment liquide (une soupe) cuit puis refroidi ?',
                     choices: [
-                        'Selon Maran, le réchauffer serait le recuire : c’est interdit',
-                        'Permis, comme un aliment sec',
-                        'Permis s’il est encore tiède, sans condition',
-                        'Permis au four'
+                        'Non, selon Maran',
+                        'Oui, comme un aliment sec',
+                        'Oui, s’il est encore tiède, sans condition',
+                        'Oui, mais seulement au four'
                     ],
-                    explain: 'Pour un liquide refroidi, Maran considère qu’il y a de nouveau cuisson. On garde donc les soupes au chaud depuis l’entrée de Chabbat.',
+                    explain: 'Selon Maran, réchauffer un liquide refroidi serait le recuire : c’est interdit. Pour un liquide refroidi, Maran considère qu’il y a de nouveau cuisson. On garde donc les soupes au chaud depuis l’entrée de Chabbat.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 318:4',
                     review: true,
                     rite: 'sefarade',
@@ -4539,13 +4519,8 @@
                 {
                     id: 'tr-cuisine-5',
                     q: 'Peut-on remettre sur la plata une casserole qu’on vient d’en retirer pour servir ?',
-                    choices: [
-                        'Oui, à certaines conditions : plat entièrement cuit, garder la casserole en main ou avoir l’intention de la remettre, feu couvert',
-                        'Non, jamais',
-                        'Oui, sans aucune condition',
-                        'Seulement le vendredi soir'
-                    ],
-                    explain: 'C’est la règle de la ’hazara (remettre sur le feu). Les conditions évitent de donner l’impression qu’on cuisine. Pour les cas particuliers, on demande à un Rav.',
+                    choices: ['Oui, à certaines conditions', 'Non, jamais', 'Oui, sans aucune condition', 'Seulement le vendredi soir'],
+                    explain: 'Oui, si le plat est entièrement cuit, qu’on a gardé la casserole en main (ou l’intention de la remettre), et que le feu est couvert. C’est la règle de la ’hazara (remettre sur le feu). Les conditions évitent de donner l’impression qu’on cuisine. Pour les cas particuliers, on demande à un Rav.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 253:2',
                     review: true,
                     doubt: 'Conditions de la ’hazara selon l’usage séfarade : formulation à valider.'
@@ -4554,12 +4529,12 @@
                     id: 'tr-cuisine-6',
                     q: 'Peut-on couper une salade en tout petits morceaux le Chabbat ?',
                     choices: [
-                        'Oui, juste avant le repas, avec un couteau, mais pas avec une râpe ou un hachoir',
+                        'Oui, au couteau, juste avant le repas',
                         'Non, jamais',
                         'Oui, avec un robot électrique',
                         'Oui, la veille au soir pour le lendemain'
                     ],
-                    explain: 'Réduire en miettes un produit de la terre relève de « moudre » (to’hen). Couper finement au couteau juste avant de manger reste permis ; on évite les ustensiles faits pour hacher ou râper.',
+                    explain: 'Oui, juste avant le repas, avec un couteau, mais pas avec une râpe ou un hachoir. Réduire en miettes un produit de la terre relève de « moudre » (to’hen). Couper finement au couteau juste avant de manger reste permis ; on évite les ustensiles faits pour hacher ou râper.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 321:12',
                     review: true,
                     doubt: 'Permission séfarade de couper finement juste avant le repas (Yalkout Yossef) : à valider.'
@@ -4574,12 +4549,12 @@
                     id: 'tr-trier-1',
                     q: 'Quelles sont les trois conditions pour pouvoir trier le Chabbat ?',
                     choices: [
-                        'Prendre le bon parmi le mauvais, à la main, pour l’utiliser tout de suite',
-                        'Trier vite, avec un outil, pour plus tard',
-                        'Trier seulement des fruits',
-                        'Trier seulement à la cuisine'
+                        'Le bon, à la main, pour tout de suite',
+                        'Vite, avec un outil, pour plus tard',
+                        'Seulement des fruits, jamais autre chose',
+                        'Seulement à la cuisine'
                     ],
-                    explain: 'Trier (borère) est l’un des 39 travaux. On peut prendre ce que l’on veut (et non retirer ce qu’on ne veut pas), à la main, pour un usage immédiat.',
+                    explain: 'Prendre le bon parmi le mauvais, à la main, pour l’utiliser tout de suite. Trier (borère) est l’un des 39 travaux. On peut prendre ce que l’on veut (et non retirer ce qu’on ne veut pas), à la main, pour un usage immédiat.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 319:1-2 ; Chabbat 74a',
                     review: true
                 },
@@ -4587,7 +4562,7 @@
                     id: 'tr-trier-2',
                     q: 'On mange un poisson avec des arêtes. Que fait-on ?',
                     choices: [
-                        'On prend la chair et on laisse les arêtes, plutôt que de retirer les arêtes',
+                        'On prend la chair et on laisse les arêtes',
                         'On retire toutes les arêtes avant de manger',
                         'On ne mange pas de poisson le Chabbat',
                         'On utilise une pince à arêtes'
@@ -4600,8 +4575,8 @@
                 {
                     id: 'tr-trier-3',
                     q: 'Peut-on éplucher un fruit le Chabbat ?',
-                    choices: ['Oui, juste avant de le manger, à la main ou au couteau', 'Non, jamais', 'Seulement la veille', 'Seulement avec un éplucheur'],
-                    explain: 'On épluche pour manger tout de suite ; éplucher à l’avance pour plus tard serait trier. On évite l’éplucheur, outil fait pour cela.',
+                    choices: ['Oui, juste avant de le manger', 'Non, jamais', 'Seulement la veille au soir', 'Seulement avec un éplucheur'],
+                    explain: 'Oui, juste avant de le manger, à la main ou au couteau. On épluche pour manger tout de suite ; éplucher à l’avance pour plus tard serait trier. On évite l’éplucheur, outil fait pour cela.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 321:19 ; Michna Beroura 321',
                     review: true,
                     doubt: 'Statut de l’éplucheur selon l’usage séfarade : à valider.'
@@ -4609,13 +4584,8 @@
                 {
                     id: 'tr-trier-4',
                     q: 'Peut-on utiliser une passoire le Chabbat, pour égoutter des pâtes ?',
-                    choices: [
-                        'Non : séparer le liquide avec un outil, c’est trier',
-                        'Oui, sans problème',
-                        'Seulement avec une passoire en plastique',
-                        'Seulement pour le riz'
-                    ],
-                    explain: 'Un outil fait pour séparer (passoire, tamis) rend le tri interdit. On peut verser le liquide en retenant les aliments avec le couvercle, selon des conditions qu’on apprend avec un Rav.',
+                    choices: ['Non, c’est trier', 'Oui', 'Seulement avec une passoire en plastique', 'Seulement pour le riz'],
+                    explain: 'Non : séparer le liquide avec un outil, c’est trier. Un outil fait pour séparer (passoire, tamis) rend le tri interdit. On peut verser le liquide en retenant les aliments avec le couvercle, selon des conditions qu’on apprend avec un Rav.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 319:1 et 319:10',
                     review: true,
                     doubt: 'Vider le liquide d’une casserole en retenant avec le couvercle : formulation et usage séfarade à valider.'
@@ -4623,13 +4593,8 @@
                 {
                     id: 'tr-trier-5',
                     q: 'Après le repas, peut-on ranger les couverts en séparant fourchettes et cuillères ?',
-                    choices: [
-                        'Oui, si on les range pour les utiliser bientôt le Chabbat ; sinon, on les range sans trier',
-                        'Oui, toujours',
-                        'Non, jamais',
-                        'Seulement le samedi soir'
-                    ],
-                    explain: 'Trier des ustensiles pour plus tard est aussi du tri. Pour un usage proche, au repas suivant, c’est permis selon beaucoup de décisionnaires.',
+                    choices: ['Oui, pour un usage proche', 'Oui, toujours, pour toute la semaine', 'Non, jamais', 'Seulement le samedi soir'],
+                    explain: 'Oui, si on les range pour les utiliser bientôt le Chabbat ; sinon, on les range sans trier. Trier des ustensiles pour plus tard est aussi du tri. Pour un usage proche, au repas suivant, c’est permis selon beaucoup de décisionnaires.',
                     src: 'Michna Beroura 319 ; Yalkout Yossef, Chabbat',
                     review: true,
                     doubt: 'Tri des couverts pour le repas suivant selon l’usage séfarade : à valider.'
@@ -4644,12 +4609,12 @@
                     id: 'tr-autres-1',
                     q: 'Peut-on faire la vaisselle le Chabbat ?',
                     choices: [
-                        'Oui, seulement ce dont on a besoin pour Chabbat, pas pour après',
+                        'Oui, pour les besoins de Chabbat',
                         'Non, jamais',
                         'Oui, toute la vaisselle, pour la semaine',
                         'Seulement au lave-vaisselle'
                     ],
-                    explain: 'Préparer le Chabbat pour la semaine est interdit (hakhana). On lave ce qui servira encore pendant Chabbat, sans éponge qu’on presserait.',
+                    explain: 'Oui, seulement ce dont on a besoin pour Chabbat, pas pour après. Préparer le Chabbat pour la semaine est interdit (hakhana). On lave ce qui servira encore pendant Chabbat, sans éponge qu’on presserait.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 323:6',
                     review: true,
                     doubt: 'Éponge et produit vaisselle selon l’usage séfarade (Yalkout Yossef) : faut-il préciser ?'
@@ -4657,8 +4622,8 @@
                 {
                     id: 'tr-autres-2',
                     q: 'Peut-on laver une tache sur un vêtement le Chabbat ?',
-                    choices: ['Non : c’est « blanchir », l’un des 39 travaux', 'Oui, avec un peu d’eau', 'Oui, au savon', 'Seulement si la tache est petite'],
-                    explain: 'Mouiller un tissu pour le nettoyer relève de « blanchir » (mélaben) ; on ne frotte pas non plus une tache.',
+                    choices: ['Non', 'Oui', 'Oui, avec un peu d’eau froide', 'Seulement si la tache est petite'],
+                    explain: 'Non : c’est « blanchir », l’un des 39 travaux. Mouiller un tissu pour le nettoyer relève de « blanchir » (mélaben) ; on ne frotte pas non plus une tache.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 302:9 et 319 ; Zeva’him 94b',
                     review: true
                 },
@@ -4666,10 +4631,10 @@
                     id: 'tr-autres-3',
                     q: 'Peut-on déchirer du papier toilette le Chabbat ?',
                     choices: [
-                        'On prépare du papier déjà détaché avant Chabbat',
+                        'On le détache avant Chabbat',
                         'Oui, en suivant les pointillés',
                         'Oui, avec des ciseaux',
-                        'Il n’y a aucune règle'
+                        'Il n’y a aucune règle particulière'
                     ],
                     explain: 'Couper à la mesure ou déchirer relève de travaux interdits ; on prépare donc à l’avance du papier détaché, ou des mouchoirs en papier.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 340:13 ; Yalkout Yossef, Chabbat',
@@ -4679,13 +4644,8 @@
                 {
                     id: 'tr-autres-4',
                     q: 'Peut-on ouvrir un paquet de biscuits le Chabbat ?',
-                    choices: [
-                        'Oui, pour manger, en évitant de déchirer les lettres et de faire un emballage réutilisable',
-                        'Non, jamais',
-                        'Seulement avec des ciseaux',
-                        'Seulement s’il est déjà ouvert'
-                    ],
-                    explain: 'Ouvrir un emballage pour en sortir la nourriture est permis par beaucoup ; on évite de déchirer à travers les lettres et de créer un récipient fait pour durer. Le plus simple est d’ouvrir avant Chabbat.',
+                    choices: ['Oui, avec précaution', 'Non, jamais', 'Seulement avec des ciseaux', 'Seulement s’il est déjà ouvert'],
+                    explain: 'Oui, pour manger, en évitant de déchirer les lettres et de faire un emballage réutilisable. Ouvrir un emballage pour en sortir la nourriture est permis par beaucoup ; on évite de déchirer à travers les lettres et de créer un récipient fait pour durer. Le plus simple est d’ouvrir avant Chabbat.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 314:8 et 340:4 ; Yalkout Yossef',
                     review: true,
                     doubt: 'Ouverture des emballages (paquets, bouteilles) selon l’usage séfarade : formulation à valider.'
@@ -4693,7 +4653,7 @@
                 {
                     id: 'tr-autres-5',
                     q: 'Peut-on écrire ou dessiner le Chabbat ?',
-                    choices: ['Non', 'Oui, au crayon à papier', 'Oui, sur une ardoise', 'Seulement des chiffres'],
+                    choices: ['Non', 'Oui', 'Oui, au crayon à papier', 'Seulement des chiffres'],
                     explain: 'Écrire et effacer sont des travaux. Les enfants aussi apprennent à ne pas dessiner ; on joue à des jeux qui ne demandent pas d’écrire.',
                     src: 'Michna Chabbat 7:2 et 12:3',
                     review: true
@@ -4701,13 +4661,8 @@
                 {
                     id: 'tr-autres-6',
                     q: 'Peut-on se peigner le Chabbat ?',
-                    choices: [
-                        'Avec une brosse douce, sans arracher de cheveux ; pas avec un peigne serré',
-                        'Oui, avec n’importe quel peigne',
-                        'Non, jamais',
-                        'Seulement les enfants'
-                    ],
-                    explain: 'Arracher des cheveux relève de « tondre » (gozez). On utilise une brosse douce, réservée au Chabbat selon beaucoup.',
+                    choices: ['Avec une brosse douce', 'Oui, avec n’importe quel peigne', 'Non, jamais', 'Seulement les enfants'],
+                    explain: 'Avec une brosse douce, sans arracher de cheveux ; pas avec un peigne serré. Arracher des cheveux relève de « tondre » (gozez). On utilise une brosse douce, réservée au Chabbat selon beaucoup.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 303:27 ; Yalkout Yossef',
                     review: true,
                     doubt: 'Usage séfarade pour le peigne et la brosse (Rav Ovadia Yossef) : à valider.'
@@ -4725,25 +4680,20 @@
                     id: 'pm-porter-1',
                     q: 'Qu’interdit le travail de « porter » (hotsaa) ?',
                     choices: [
-                        'Faire passer un objet d’un domaine privé à un domaine public, ou l’y porter sur quatre coudées',
-                        'Porter un objet dans sa maison',
-                        'Porter ses vêtements',
+                        'Sortir un objet dans la rue',
+                        'Porter un objet dans sa propre maison',
+                        'Porter ses vêtements sur soi',
                         'Porter un enfant dans ses bras à la maison'
                     ],
-                    explain: 'On peut porter librement chez soi. Ce qui est interdit, c’est de faire sortir un objet vers la rue (ou l’inverse) et de le porter dans la rue.',
+                    explain: 'Faire passer un objet d’un domaine privé à un domaine public, ou l’y porter sur quatre coudées. On peut porter librement chez soi. Ce qui est interdit, c’est de faire sortir un objet vers la rue (ou l’inverse) et de le porter dans la rue.',
                     src: 'Michna Chabbat 1:1 ; Choulhan Aroukh, Ora’h ’Haïm 345 et 346',
                     review: true
                 },
                 {
                     id: 'pm-porter-2',
                     q: 'Qu’est-ce qu’un érouv ?',
-                    choices: [
-                        'Une enceinte qui fait d’un quartier ou d’une ville un seul domaine, où l’on peut porter',
-                        'Un repas de Chabbat',
-                        'Une prière du soir',
-                        'Un livre de lois'
-                    ],
-                    explain: 'Un érouv (fils, murs, poteaux) entoure un espace ; on peut y porter, s’il est valable et vérifié. On se renseigne sur celui de sa ville avant Chabbat.',
+                    choices: ['Une enceinte où l’on peut porter', 'Un repas de Chabbat', 'Une prière du soir', 'Un livre de lois sur le Chabbat'],
+                    explain: 'Une enceinte qui fait d’un quartier ou d’une ville un seul domaine. Un érouv (fils, murs, poteaux) entoure un espace ; on peut y porter, s’il est valable et vérifié. On se renseigne sur celui de sa ville avant Chabbat.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 363 et 366',
                     review: true
                 },
@@ -4759,7 +4709,7 @@
                 {
                     id: 'pm-porter-4',
                     q: 'Sans érouv, peut-on pousser une poussette dans la rue ?',
-                    choices: ['Non', 'Oui, toujours', 'Seulement si l’enfant dort', 'Seulement sur le trottoir'],
+                    choices: ['Non', 'Oui', 'Seulement si l’enfant dort', 'Seulement sur le trottoir'],
                     explain: 'Pousser un objet dans la rue revient à le porter. Là où il n’y a pas d’érouv, on ne sort ni poussette ni sac.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 349 ; Michna Beroura',
                     review: true
@@ -4782,8 +4732,8 @@
                     id: 'pm-mouktse-1',
                     q: 'Qu’est-ce qu’un objet « mouktsé » ?',
                     choices: [
-                        'Un objet mis à l’écart pour le Chabbat, qu’on ne déplace pas',
-                        'Un objet trop lourd',
+                        'Un objet qu’on ne déplace pas',
+                        'Un objet trop lourd pour être porté',
                         'Un objet cassé',
                         'Un objet qui appartient à un non-Juif'
                     ],
@@ -4802,13 +4752,8 @@
                 {
                     id: 'pm-mouktse-3',
                     q: 'Un marteau (outil pour un travail interdit) peut-il être déplacé le Chabbat ?',
-                    choices: [
-                        'Oui, pour s’en servir d’une façon permise (casser une noix) ou pour libérer sa place',
-                        'Jamais, sous aucun prétexte',
-                        'Oui, pour planter un clou',
-                        'Oui, seulement pour le ranger'
-                    ],
-                    explain: 'Un « outil dont l’usage est interdit » se déplace pour un usage permis ou pour avoir besoin de sa place, mais pas pour le protéger.',
+                    choices: ['Oui, pour un usage permis', 'Jamais, sous aucun prétexte', 'Oui, pour planter un clou', 'Oui, seulement pour le ranger'],
+                    explain: 'Oui, pour s’en servir d’une façon permise (casser une noix) ou pour libérer sa place. Un « outil dont l’usage est interdit » se déplace pour un usage permis ou pour avoir besoin de sa place, mais pas pour le protéger.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 308:3',
                     review: true
                 },
@@ -4829,12 +4774,12 @@
                     id: 'pm-mouktse-5',
                     q: 'Peut-on déplacer un objet mouktsé autrement qu’avec les mains ?',
                     choices: [
-                        'Oui, avec le corps ou indirectement (le pousser du pied), pour un besoin permis',
+                        'Oui, avec le corps, pour un besoin permis',
                         'Non, d’aucune façon',
                         'Oui, avec un bâton, pour le ranger',
                         'Seulement avec des gants'
                     ],
-                    explain: 'Le déplacement « inhabituel » (avec le corps, le pied, le coude), pour un besoin permis comme passer, est plus léger que le déplacement à la main.',
+                    explain: 'Oui, avec le corps ou indirectement (le pousser du pied), pour un besoin permis. Le déplacement « inhabituel » (avec le corps, le pied, le coude), pour un besoin permis comme passer, est plus léger que le déplacement à la main.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 311:8 ; Michna Beroura 308',
                     review: true
                 }
@@ -4860,12 +4805,7 @@
                 {
                     id: 'pm-sante-2',
                     q: 'Qui doit agir pour sauver une vie le Chabbat ?',
-                    choices: [
-                        'Chacun, et même les plus grands Sages, sans chercher à faire faire par d’autres',
-                        'Seulement un non-Juif',
-                        'Seulement un enfant',
-                        'Seulement un médecin'
-                    ],
+                    choices: ['Chacun, même un grand Sage', 'Seulement un non-Juif', 'Seulement un enfant', 'Seulement un médecin'],
                     explain: 'On ne confie pas cela à un non-Juif ou à un enfant pour « éviter » de profaner le Chabbat : cela montre que la Torah donne la vie.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 328:12',
                     review: true
@@ -4873,21 +4813,16 @@
                 {
                     id: 'pm-sante-3',
                     q: 'Une femme va accoucher le Chabbat. Peut-on l’emmener à l’hôpital ?',
-                    choices: ['Oui : c’est un cas de danger, on fait ce qu’il faut', 'Non, on attend la fin du Chabbat', 'Seulement à pied', 'Seulement avec un non-Juif'],
-                    explain: 'Une femme en travail est considérée comme en danger : on fait pour elle tout ce qui est nécessaire.',
+                    choices: ['Oui, sans attendre', 'Non', 'Seulement à pied', 'Seulement avec un non-Juif'],
+                    explain: 'Oui : c’est un cas de danger, on fait ce qu’il faut. Une femme en travail est considérée comme en danger : on fait pour elle tout ce qui est nécessaire.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 330:1',
                     review: true
                 },
                 {
                     id: 'pm-sante-4',
                     q: 'Peut-on prendre un médicament pour un petit mal de tête le Chabbat ?',
-                    choices: [
-                        'Les Sages l’ont interdit pour un mal léger ; un vrai malade, ou un traitement régulier, c’est autre chose : on demande à un Rav',
-                        'Oui, toujours',
-                        'Non, jamais, même pour un malade',
-                        'Seulement en sirop'
-                    ],
-                    explain: 'Les Sages ont interdit les remèdes pour un simple inconfort, de peur qu’on en vienne à les préparer. Pour un malade (même sans danger) et pour un traitement qu’on prend chaque jour, il y a des permissions.',
+                    choices: ['Non, pour un mal léger', 'Oui, toujours, sans restriction', 'Non, jamais, même pour un malade', 'Seulement en sirop'],
+                    explain: 'Non pour un mal léger ; un vrai malade, ou un traitement régulier, c’est autre chose : on demande à un Rav. Les Sages ont interdit les remèdes pour un simple inconfort, de peur qu’on en vienne à les préparer. Pour un malade (même sans danger) et pour un traitement qu’on prend chaque jour, il y a des permissions.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 328:1 et 328:37 ; Yalkout Yossef',
                     review: true,
                     doubt: 'Médicaments le Chabbat selon Rav Ovadia Yossef (douleur, traitement régulier) : formulation à valider.'
@@ -4909,12 +4844,7 @@
                 {
                     id: 'pm-havdala-1',
                     q: 'Quand se termine Chabbat ?',
-                    choices: [
-                        'À la sortie des étoiles, le samedi soir ; beaucoup attendent davantage (l’heure de Rabbénou Tam)',
-                        'Au coucher du soleil',
-                        'À minuit',
-                        'Le dimanche matin'
-                    ],
+                    choices: ['À la sortie des étoiles', 'Au coucher du soleil du samedi', 'À minuit', 'Le dimanche matin'],
                     explain: 'On attend que trois étoiles moyennes soient visibles. Beaucoup ajoutent du temps, jusqu’à l’heure de Rabbénou Tam. L’écran Zmanim donne la fin de Chabbat pour le lieu choisi.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 293:2 ; Chabbat 35b',
                     review: true,
@@ -4923,13 +4853,8 @@
                 {
                     id: 'pm-havdala-2',
                     q: 'Peut-on faire un travail le samedi soir avant la Havdala ?',
-                    choices: [
-                        'Seulement après avoir dit Ata ’honantanou dans la prière, ou « Baroukh hamavdil bein kodech lé’hol »',
-                        'Oui, dès le coucher du soleil',
-                        'Non, jusqu’au dimanche',
-                        'Oui, sans rien dire'
-                    ],
-                    explain: 'On marque d’abord la sortie de Chabbat par une parole de séparation. On ne mange pas avant la Havdala sur le vin.',
+                    choices: ['Après une parole de séparation', 'Oui, dès le coucher du soleil', 'Non, jusqu’au dimanche matin', 'Oui, sans rien dire'],
+                    explain: 'Il faut d’abord dire Ata ’honantanou dans la prière, ou « Baroukh hamavdil bein kodech lé’hol » : on marque ainsi la sortie de Chabbat. On ne mange pas avant la Havdala sur le vin.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 294:1 et 299:1 et 299:10',
                     review: true
                 },
@@ -4947,19 +4872,19 @@
                     id: 'pm-havdala-4',
                     q: 'Pourquoi respire-t-on des aromates à la Havdala ?',
                     choices: [
-                        'Pour consoler l’âme supplémentaire qui part à la fin de Chabbat',
-                        'Pour se réveiller',
+                        'Pour consoler l’âme supplémentaire',
+                        'Pour se réveiller après Chabbat',
                         'Pour masquer l’odeur du vin',
                         'Parce que les aromates sont mouktsé'
                     ],
-                    explain: 'Le Talmud dit que l’on reçoit le Chabbat une « âme supplémentaire » (néchama yetéra) ; la bonne odeur réconforte quand elle s’en va.',
+                    explain: 'Pour consoler l’âme supplémentaire qui part à la fin de Chabbat. Le Talmud dit que l’on reçoit le Chabbat une « âme supplémentaire » (néchama yetéra) ; la bonne odeur réconforte quand elle s’en va.',
                     src: 'Beitsa 16a ; Choulhan Aroukh, Ora’h ’Haïm 297:1',
                     review: true
                 },
                 {
                     id: 'pm-havdala-5',
                     q: 'Que regarde-t-on en bénissant la flamme de la Havdala ?',
-                    choices: ['Ses ongles, à la lumière de la flamme', 'Le ciel', 'Le vin', 'Ses chaussures'],
+                    choices: ['Ses ongles', 'Le ciel, pour voir les étoiles', 'Le vin dans la coupe', 'Ses chaussures'],
                     explain: 'On profite de la lumière en regardant ses ongles, les doigts repliés dans la paume, comme l’indique le siddour séfarade.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 298:3 ; Siddour Edot haMizra’h',
                     review: true
@@ -4967,13 +4892,8 @@
                 {
                     id: 'pm-havdala-6',
                     q: 'Qu’est-ce que la « mélavé malka » ?',
-                    choices: [
-                        'Le repas du samedi soir, qui « raccompagne la reine » Chabbat',
-                        'La prière du vendredi soir',
-                        'Un jeûne',
-                        'Le chant du samedi matin'
-                    ],
-                    explain: 'On raccompagne Chabbat comme on accompagne un roi qui part : par un repas, même modeste. Le siddour séfarade l’appelle quatrième repas.',
+                    choices: ['Le repas du samedi soir', 'La prière du vendredi soir', 'Un jeûne à la sortie de Chabbat', 'Le chant du samedi matin'],
+                    explain: 'Le repas du samedi soir, qui « raccompagne la reine » Chabbat. On raccompagne Chabbat comme on accompagne un roi qui part : par un repas, même modeste. Le siddour séfarade l’appelle quatrième repas.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 300:1 ; Chabbat 119b',
                     review: true
                 }
@@ -4989,26 +4909,16 @@
                 {
                     id: 'yt-diff-1',
                     q: 'Quel travail la Torah permet-elle le jour de fête, contrairement au Chabbat ?',
-                    choices: [
-                        'Ce qui sert à préparer la nourriture du jour (cuire, porter, transférer le feu)',
-                        'Tout travail',
-                        'Écrire et coudre',
-                        'Aucun, comme le Chabbat'
-                    ],
-                    explain: '« Aucun travail ne sera fait, seulement ce qui se mange pour chacun » : l’ « okhel néfech » est permis.',
+                    choices: ['Préparer la nourriture du jour', 'Tout travail, sans exception', 'Écrire et coudre', 'Aucun, comme le Chabbat'],
+                    explain: 'Préparer la nourriture du jour : cuire, porter, transférer le feu. « Aucun travail ne sera fait, seulement ce qui se mange pour chacun » : l’ « okhel néfech » est permis.',
                     src: 'Chemot 12:16 ; Choulhan Aroukh, Ora’h ’Haïm 495:1',
                     review: true
                 },
                 {
                     id: 'yt-diff-2',
                     q: 'Peut-on allumer une allumette neuve le jour de fête ?',
-                    choices: [
-                        'Non : on peut seulement transférer une flamme déjà allumée',
-                        'Oui, sans restriction',
-                        'Oui, si c’est pour fumer',
-                        'Seulement le soir'
-                    ],
-                    explain: 'Créer un feu nouveau est interdit ; on garde donc une bougie allumée tout le jour de fête pour en reprendre la flamme. On n’éteint pas non plus.',
+                    choices: ['Non', 'Oui', 'Oui, si c’est pour cuisiner', 'Seulement le soir'],
+                    explain: 'Non : on peut seulement transférer une flamme déjà allumée. Créer un feu nouveau est interdit ; on garde donc une bougie allumée tout le jour de fête pour en reprendre la flamme. On n’éteint pas non plus.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 502:1 et 514:1',
                     review: true
                 },
@@ -5041,13 +4951,8 @@
                 {
                     id: 'yt-diff-5',
                     q: 'Peut-on préparer le premier jour de fête ce qui servira le deuxième ?',
-                    choices: [
-                        'Non : chaque jour se prépare pour lui-même, on attend la sortie des étoiles',
-                        'Oui, sans restriction',
-                        'Seulement le dîner',
-                        'Seulement les bougies, dès midi'
-                    ],
-                    explain: 'On ne prépare pas d’un jour de fête pour l’autre (ni pour Chabbat, sauf avec un érouv tavchilin). Les bougies du second soir s’allument après la sortie des étoiles, d’une flamme existante.',
+                    choices: ['Non', 'Oui', 'Seulement le dîner', 'Seulement les bougies, dès midi'],
+                    explain: 'Non : chaque jour se prépare pour lui-même. On ne prépare pas d’un jour de fête pour l’autre (ni pour Chabbat, sauf avec un érouv tavchilin). Les bougies du second soir s’allument après la sortie des étoiles, d’une flamme existante.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 503:1',
                     review: true
                 }
@@ -5060,13 +4965,8 @@
                 {
                     id: 'yt-cuisine-1',
                     q: 'La fête tombe un vendredi. Comment peut-on cuisiner pour Chabbat ?',
-                    choices: [
-                        'Grâce à l’érouv tavchilin, préparé la veille de la fête',
-                        'On ne peut pas',
-                        'On cuisine le samedi',
-                        'On demande à un voisin'
-                    ],
-                    explain: 'La veille de la fête, on met de côté un pain (ou une matsa) et un plat cuit, avec la bénédiction « al mitsvat érouv ». On commence ainsi les préparatifs de Chabbat avant la fête.',
+                    choices: ['Grâce à l’érouv tavchilin', 'On ne peut pas, on mange froid', 'On cuisine le samedi', 'On demande à un voisin'],
+                    explain: 'Grâce à l’érouv tavchilin, préparé la veille de la fête. La veille de la fête, on met de côté un pain (ou une matsa) et un plat cuit, avec la bénédiction « al mitsvat érouv ». On commence ainsi les préparatifs de Chabbat avant la fête.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 527:1-2 ; Beitsa 15b',
                     review: true
                 },
@@ -5074,12 +4974,12 @@
                     id: 'yt-cuisine-2',
                     q: 'Celui qui a oublié de faire l’érouv tavchilin peut-il quand même cuisiner pour Chabbat ?',
                     choices: [
-                        'Le rabbin de la ville l’inclut souvent dans le sien ; sinon, on demande à un Rav',
+                        'Il demande à un Rav',
                         'Oui, sans aucun problème',
                         'Non, il mange froid tout Chabbat, sans exception',
                         'Il fait l’érouv le jour de fête'
                     ],
-                    explain: 'Beaucoup de rabbins font l’érouv tavchilin pour toute leur communauté ; mais on ne compte pas sur lui de propos délibéré.',
+                    explain: 'Le rabbin de la ville l’inclut souvent dans le sien ; on demande à un Rav. Beaucoup de rabbins font l’érouv tavchilin pour toute leur communauté ; mais on ne compte pas sur lui de propos délibéré.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 527:7',
                     review: true
                 },
@@ -5094,20 +4994,15 @@
                 {
                     id: 'yt-cuisine-4',
                     q: 'Peut-on cuisiner le jour de fête pour un non-Juif ?',
-                    choices: ['Non, la permission vaut pour les Juifs qui fêtent', 'Oui', 'Seulement s’il est voisin', 'Seulement du pain'],
-                    explain: 'La Torah dit « pour vous » : la permission concerne ceux qui célèbrent la fête. On n’invite donc pas un non-Juif pour qui l’on cuisinerait exprès.',
+                    choices: ['Non', 'Oui', 'Seulement s’il est voisin', 'Seulement du pain'],
+                    explain: 'Non : la permission vaut pour les Juifs qui fêtent. La Torah dit « pour vous » : la permission concerne ceux qui célèbrent la fête. On n’invite donc pas un non-Juif pour qui l’on cuisinerait exprès.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 512:1 ; Beitsa 21b',
                     review: true
                 },
                 {
                     id: 'yt-cuisine-5',
                     q: 'Peut-on faire la vaisselle le jour de fête ?',
-                    choices: [
-                        'Oui, pour s’en resservir le jour même',
-                        'Non, jamais',
-                        'Oui, pour toute la semaine',
-                        'Seulement au lave-vaisselle'
-                    ],
+                    choices: ['Oui, pour le jour même', 'Non, jamais', 'Oui, pour toute la semaine', 'Seulement au lave-vaisselle'],
                     explain: 'Comme le Chabbat : on lave ce qui servira encore pendant la fête, pas pour après.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 323:6 et 503',
                     review: true
@@ -5130,24 +5025,19 @@
                     id: 'yt-joie-2',
                     q: 'Comment le Talmud conseille-t-il de réjouir chacun ?',
                     choices: [
-                        'Les hommes par la viande et le vin, les femmes par des vêtements ou des bijoux, les enfants par des friandises',
-                        'Tout le monde par le jeûne',
-                        'Seulement les enfants',
+                        'Chacun selon ce qui le réjouit',
+                        'Tout le monde par le jeûne et la prière',
+                        'Seulement les enfants, avec des friandises',
                         'Seulement par la prière'
                     ],
-                    explain: 'Chacun selon ce qui le réjouit vraiment : on prépare des cadeaux avant la fête.',
+                    explain: 'Les hommes par la viande et le vin, les femmes par des vêtements ou des bijoux, les enfants par des friandises. Chacun selon ce qui le réjouit vraiment : on prépare des cadeaux avant la fête.',
                     src: 'Pessa’him 109a ; Choulhan Aroukh, Ora’h ’Haïm 529:2',
                     review: true
                 },
                 {
                     id: 'yt-joie-3',
                     q: 'Qui faut-il associer à la joie de la fête ?',
-                    choices: [
-                        'Le Lévi, l’étranger, l’orphelin et la veuve',
-                        'Seulement sa famille proche',
-                        'Seulement les riches',
-                        'Personne'
-                    ],
+                    choices: ['Le Lévi, l’orphelin, la veuve', 'Seulement sa famille proche', 'Seulement les riches de la ville', 'Personne'],
                     explain: 'Le Rambam dit sévèrement que celui qui se réjouit seul avec sa famille sans nourrir les pauvres ne fait qu’une joie de son ventre.',
                     src: 'Devarim 16:14 ; Rambam, lois du Yom Tov 6:18',
                     review: true
@@ -5156,12 +5046,12 @@
                     id: 'yt-joie-4',
                     q: 'Comment partager le jour de fête, selon le Talmud ?',
                     choices: [
-                        'Une moitié pour D.ieu (prière, étude), une moitié pour soi (repas, joie)',
+                        'Moitié pour D.ieu, moitié pour soi',
                         'Tout le jour à la synagogue',
-                        'Tout le jour à table',
+                        'Tout le jour à table, sans prière',
                         'Dormir la moitié du jour'
                     ],
-                    explain: '« La moitié pour vous, la moitié pour D.ieu » : la fête est à la fois sainte et joyeuse.',
+                    explain: 'Une moitié pour D.ieu (prière, étude), une moitié pour soi (repas, joie). « La moitié pour vous, la moitié pour D.ieu » : la fête est à la fois sainte et joyeuse.',
                     src: 'Pessa’him 68b ; Beitsa 15b',
                     review: true
                 },
@@ -5182,13 +5072,8 @@
                 {
                     id: 'yt-diaspora-1',
                     q: 'Pourquoi fête-t-on deux jours en diaspora ?',
-                    choices: [
-                        'Autrefois on ne savait pas à temps quel jour le mois avait commencé ; on garde l’usage des pères',
-                        'Pour avoir plus de vacances',
-                        'Parce que la Torah le dit',
-                        'Pour compenser l’absence de Temple'
-                    ],
-                    explain: 'Les messagers du tribunal de Jérusalem n’arrivaient pas à temps dans les communautés lointaines. Même avec un calendrier fixé, les Sages ont demandé de garder l’usage des pères.',
+                    choices: ['Par l’usage des pères', 'Par la Torah', 'Pour avoir plus de jours de repos', 'Pour compenser l’absence de Temple'],
+                    explain: 'Autrefois on ne savait pas à temps quel jour le mois avait commencé. Les messagers du tribunal de Jérusalem n’arrivaient pas à temps dans les communautés lointaines. Même avec un calendrier fixé, les Sages ont demandé de garder l’usage des pères.',
                     src: 'Beitsa 4b',
                     review: true
                 },
@@ -5203,13 +5088,8 @@
                 {
                     id: 'yt-diaspora-3',
                     q: 'Un Israélien de passage en diaspora pendant la fête : que fait-il le deuxième jour ?',
-                    choices: [
-                        'Il garde un jour, mais ne fait pas de travail en public le deuxième jour',
-                        'Il garde deux jours complets',
-                        'Il travaille normalement, même en public',
-                        'Il rentre en Israël'
-                    ],
-                    explain: 'Il garde l’usage de son lieu de résidence, sans se distinguer de la communauté qui l’accueille.',
+                    choices: ['Il garde un jour', 'Il garde deux jours complets', 'Il travaille normalement, même en public', 'Il rentre en Israël'],
+                    explain: 'Il garde un jour, mais ne fait pas de travail en public le deuxième jour. Il garde l’usage de son lieu de résidence, sans se distinguer de la communauté qui l’accueille.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 496:3 ; Yalkout Yossef',
                     review: true,
                     doubt: 'Prière et téfilines de l’Israélien en diaspora le deuxième jour (usage séfarade) : faut-il préciser ?'
@@ -5217,13 +5097,8 @@
                 {
                     id: 'yt-diaspora-4',
                     q: 'Et un habitant de la diaspora qui passe la fête en Israël, selon Maran ?',
-                    choices: [
-                        'Il garde deux jours, selon l’usage de son lieu de résidence',
-                        'Il garde un seul jour, comme les Israéliens',
-                        'Il ne fête pas du tout',
-                        'Il garde trois jours'
-                    ],
-                    explain: 'Celui qui compte rentrer garde l’usage de son pays ; certains décisionnaires lui font garder un seul jour : on demande à son Rav.',
+                    choices: ['Il garde deux jours', 'Il garde un seul jour, comme les Israéliens', 'Il ne fête pas du tout', 'Il garde trois jours'],
+                    explain: 'Il garde deux jours, selon l’usage de son lieu de résidence. Celui qui compte rentrer garde l’usage de son pays ; certains décisionnaires lui font garder un seul jour : on demande à son Rav.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 496:3 ; Yalkout Yossef',
                     review: true,
                     doubt: 'Visiteur de diaspora en Israël : Rav Ovadia Yossef (deux jours) et avis contraires ; formulation à valider.'

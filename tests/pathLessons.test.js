@@ -37,6 +37,24 @@ test('leçons du Chemin : chaque question a son texte, son explication, sa sourc
     });
 });
 
+test('leçons du Chemin : la longueur ne trahit pas la bonne réponse', () => {
+    // Les détails vont dans l’explication, pas dans la réponse : une bonne réponse nettement plus longue (ou plus courte) que toutes les autres
+    // se devinerait sans réfléchir. Sur l’ensemble, la bonne réponse n’est pas plus souvent la plus longue (ou la plus courte) que le hasard ne le voudrait.
+    const qcm = all.map(x => x.question).filter(q => q.choices);
+    let longest = 0, shortest = 0;
+    qcm.forEach(q => {
+        const right = q.choices[0].length;
+        const others = q.choices.slice(1).map(c => c.length);
+        const max = Math.max(...others), min = Math.min(...others);
+        assert.ok(right <= max * 1.15 + 4, q.id + ' : bonne réponse nettement plus longue que les autres');
+        assert.ok(right * 1.4 + 3 >= min, q.id + ' : bonne réponse nettement plus courte que les autres');
+        if (right > max) longest += 1;
+        if (right < min) shortest += 1;
+    });
+    assert.ok(longest / qcm.length <= 0.3, 'bonne réponse la plus longue dans ' + Math.round(100 * longest / qcm.length) + ' % des questions');
+    assert.ok(shortest / qcm.length <= 0.3, 'bonne réponse la plus courte dans ' + Math.round(100 * shortest / qcm.length) + ' % des questions');
+});
+
 test('leçons du Chemin : orthographe maison (D.ieu, apostrophe typographique, pas de double espace)', () => {
     all.forEach(({ question: q }) => {
         const blob = [q.q, q.explain, q.src].concat(q.choices || q.steps).join(' | ');

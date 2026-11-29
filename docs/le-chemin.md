@@ -39,6 +39,9 @@ disponible à part.
 - **Formats** : question à choix (2 à 4 réponses), « dans l'ordre » (3 à 6 étapes), et questions tirées des jeux existants
   (`game('trgame', 'avot', 2)` : deux questions de « Maîtres et élèves »). À venir : « permis, interdit ou ça dépend », cas pratiques, chiffres
   (kazayit, horaires du jour par les Zmanim), bénédiction à remettre en ordre à partir du siddour.
+- **La longueur ne trahit pas la réponse** : la bonne réponse reste brève, du même ordre que les fausses ; les nuances, les
+  conditions et les sources vont dans l'explication affichée après la réponse. Un test le vérifie (aucune bonne réponse nettement
+  plus longue ou plus courte que les autres ; sur l'ensemble, pas plus souvent la plus longue ou la plus courte que le hasard).
 - **Fiche de fin de niveau** : chaque niveau réussi ajoute sa fiche à **« Mon aide-mémoire »** : le joueur construit son propre abrégé.
 - **Progression** : une partie compte comme un jeu du domaine halakha (`path` dans `js/gamesCatalog.js`) : points d'expérience, série, badges.
 - Les identifiants des niveaux (`reveil-2`, `reveil-boss`) sont les clés de la progression enregistrée : ne pas les renommer, ne pas
