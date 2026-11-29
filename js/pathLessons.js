@@ -2106,16 +2106,15 @@
                     id: 'o-compte-7',
                     q: 'Selon l’usage séfarade, les femmes comptent-elles l’Omer avec la bénédiction ?',
                     choices: [
-                        'Non : elles en sont dispensées, et si elles comptent, c’est sans bénédiction',
+                        'Non : elles sont dispensées ; si elles veulent compter, elles le font sans bénédiction',
                         'Oui, avec bénédiction, comme les hommes',
                         'Seulement le premier soir',
                         'Seulement à partir de Lag baOmer'
                     ],
-                    explain: 'C’est une mitsva liée au temps, dont les femmes sont dispensées. Chez les séfarades, celle qui veut compter le fait sans bénédiction.',
-                    src: 'Kaf Ha’haïm 489 ; Yalkout Yossef',
-                    review: true,
-                    rite: 'sefarade',
-                    doubt: 'Usage séfarade pour les femmes : compter sans bénédiction, ou ne pas compter du tout ? Formulation à valider.'
+                    explain: 'C’est une mitsva positive liée au temps, dont les femmes sont dispensées. Celle qui le souhaite peut compter : selon l’usage séfarade, elle le fait sans bénédiction.',
+                    src: 'Kaf Ha’haïm 489 ; Choulhan Aroukh, Ora’h ’Haïm 489:8 ; Yalkout Yossef',
+                    review: false,
+                    rite: 'sefarade'
                 }
             ]
         },
@@ -2190,11 +2189,10 @@
                 {
                     id: 'o-deuil-7',
                     q: 'Dit-on Ta’hanoun à Lag baOmer ?',
-                    choices: ['Non, c’est un jour de joie', 'Oui, comme les autres jours', 'Seulement à Min’ha', 'Seulement en Israël'],
-                    explain: 'Lag baOmer est un jour de joie : on ne dit pas Ta’hanoun.',
-                    src: 'Rama, Ora’h ’Haïm 131:6 et 493:2 ; Kaf Ha’haïm 493',
-                    review: true,
-                    doubt: 'Référence exacte de l’usage de ne pas dire Ta’hanoun à Lag baOmer selon les séfarades.'
+                    choices: ['Non, ni le jour même ni, selon l’usage séfarade, à Min’ha de la veille', 'Oui, comme les autres jours', 'Seulement à Min’ha', 'Seulement en Israël'],
+                    explain: 'Lag baOmer est un jour de joie : on ne dit pas Ta’hanoun. Selon l’usage séfarade, on l’omet déjà à Min’ha de la veille, le 17 Iyar.',
+                    src: 'Kaf Ha’haïm, Ora’h ’Haïm 493:26 ; Yalkout Yossef 493:9 ; Rama 493:2',
+                    review: false
                 }
             ]
         },
@@ -2299,11 +2297,10 @@
                         'Les Seli’hot',
                         'Le Kol Nidré'
                     ],
-                    explain: 'Ce poème de Rabbi Israël Najara (XVIe siècle) décrit le Sinaï comme les noces de D.ieu et de Son peuple, avec la Torah pour contrat.',
+                    explain: 'On la lit le premier jour, avant la sortie du séfer Torah, lorsque l’arche est ouverte. Ce poème, le plus souvent celui de Rabbi Israël Najara (XVIe siècle), décrit le Sinaï comme les noces de D.ieu et de Son peuple, avec la Torah pour contrat. Certaines communautés ont un usage local différent.',
                     src: 'Usage séfarade (Ketoubat Chavouot de Rabbi Israël Najara)',
-                    review: true,
-                    rite: 'sefarade',
-                    doubt: 'Moment exact de la lecture de la Ketouba (avant la sortie du séfer Torah, le premier jour) selon les communautés : à valider.'
+                    review: false,
+                    rite: 'sefarade'
                 },
                 {
                     id: 'c-usages-5',
@@ -2457,6 +2454,359 @@
                     ],
                     explain: 'De la famine à la royauté : la bonté (’héssed) de Ruth envers Noémi mène jusqu’au roi David.',
                     src: 'Ruth 1 à 4',
+                    review: true
+                }
+            ]
+        },
+
+        // =====================================================================================================================================
+        // TALITH ET TÉFILINES (arc « Ma journée ») · Choulhan Aroukh, Ora’h ’Haïm 8 à 45
+        // =====================================================================================================================================
+        't-tsitsit': {
+            title: 'Les tsitsit',
+            questions: [
+                {
+                    id: 't-tsitsit-1',
+                    q: 'Où la Torah ordonne-t-elle de porter des tsitsit ?',
+                    choices: [
+                        'Dans le troisième paragraphe du Chéma, que l’on dit matin et soir',
+                        'Dans les dix commandements',
+                        'Dans le livre de Béréchit',
+                        'Dans le livre d’Esther'
+                    ],
+                    explain: '« Ils se feront des franges aux coins de leurs vêtements… vous les verrez, et vous vous souviendrez de tous les commandements de l’Éternel. »',
+                    src: 'Bamidbar 15:37-41',
+                    review: true
+                },
+                {
+                    id: 't-tsitsit-2',
+                    q: 'Quel vêtement doit porter des tsitsit ?',
+                    choices: ['Un vêtement à quatre coins', 'Toute chemise', 'Tout vêtement de laine', 'Seulement le manteau du Chabbat'],
+                    explain: '« Aux quatre coins de ton vêtement » : un vêtement à quatre coins (ou plus) porte des tsitsit à ses quatre coins. Comme nos habits n’en ont plus, on porte exprès un talith katan pour accomplir la mitsva.',
+                    src: 'Devarim 22:12 ; Choulhan Aroukh, Ora’h ’Haïm 10:1 et 24:1',
+                    review: true
+                },
+                {
+                    id: 't-tsitsit-3',
+                    q: 'Combien de fils pendent à chaque coin, et combien de nœuds doubles y fait-on ?',
+                    choices: ['Huit fils, cinq nœuds doubles', 'Quatre fils, trois nœuds', 'Douze fils, sept nœuds', 'Deux fils, un nœud'],
+                    explain: 'Quatre fils passés dans le trou et repliés font huit fils qui pendent ; on y fait cinq nœuds doubles, séparés par des enroulements.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 11:12-14',
+                    review: true
+                },
+                {
+                    id: 't-tsitsit-4',
+                    q: 'Selon Rachi, comment les tsitsit rappellent-ils les 613 commandements ?',
+                    choices: [
+                        'Le mot tsitsit vaut 600, plus huit fils et cinq nœuds : 613',
+                        'Ils ont 613 fils',
+                        'On les noue 613 fois',
+                        'On les embrasse 613 fois par an'
+                    ],
+                    explain: 'La valeur numérique de « tsitsit » (ציצית) est 600 ; avec les huit fils et les cinq nœuds, on arrive à 613 : « vous vous souviendrez de tous les commandements ».',
+                    src: 'Rachi sur Bamidbar 15:39',
+                    review: true
+                },
+                {
+                    id: 't-tsitsit-5',
+                    q: 'Les femmes ont-elles l’obligation des tsitsit ?',
+                    choices: ['Non : c’est une mitsva liée au temps (elle se fait le jour)', 'Oui, comme les hommes', 'Seulement le Chabbat', 'Seulement après le mariage'],
+                    explain: 'La Torah dit « vous les verrez » : la mitsva s’applique le jour, et les femmes sont dispensées des mitsvot positives liées au temps.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 17:2 ; Mena’hot 43a',
+                    review: true
+                },
+                {
+                    id: 't-tsitsit-6',
+                    q: 'Que fait-on avant de réciter la bénédiction sur les tsitsit ?',
+                    choices: [
+                        'On vérifie que les fils sont entiers et bien attachés',
+                        'On les lave',
+                        'On les compte à voix haute',
+                        'Rien de particulier'
+                    ],
+                    explain: 'Un fil arraché peut rendre le talith non valable : on vérifie rapidement les franges avant la bénédiction.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 8:9',
+                    review: true
+                },
+                {
+                    id: 't-tsitsit-7',
+                    q: 'Selon l’usage séfarade, quelle bénédiction dit sur son talith katan celui qui va aussi mettre un talith gadol ?',
+                    choices: [
+                        'Aucune : la bénédiction du talith gadol couvre aussi le talith katan',
+                        '« … al mitsvat tsitsit »',
+                        '« … léhit’atef bétsitsit », deux fois',
+                        'Chéhé’héyanou'
+                    ],
+                    explain: 'Celui qui ne porte qu’un talith katan dit « al mitsvat tsitsit » ; celui qui mettra le talith gadol, comme à la prière du matin, l’en couvre en pensant au talith katan.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 8 ; Yalkout Yossef',
+                    review: true,
+                    rite: 'sefarade',
+                    doubt: 'Usage séfarade : pas de bénédiction sur le talith katan quand on met le talith gadol (penser à le couvrir) ; formulation à valider.'
+                }
+            ]
+        },
+
+        't-talith': {
+            title: 'Le talith',
+            questions: [
+                {
+                    id: 't-talith-1',
+                    q: 'Quelle bénédiction dit-on avant de s’envelopper du talith, selon le siddour séfarade ?',
+                    choices: ['« … léhit’atef bétsitsit »', '« … al mitsvat tsitsit »', '« … léhaniah téfilin »', '« … Chéhé’héyanou »'],
+                    explain: '« Béni sois-Tu… qui nous as ordonné de nous envelopper de tsitsit. »',
+                    src: 'Siddour Edot haMizra’h (’atifat tsitsit) ; Choulhan Aroukh, Ora’h ’Haïm 8',
+                    review: true
+                },
+                {
+                    id: 't-talith-2',
+                    q: 'Comment s’enveloppe-t-on du talith ?',
+                    choices: [
+                        'Debout, en se couvrant d’abord la tête et le corps un instant, puis en le posant sur les épaules',
+                        'Assis, en le posant sur les genoux',
+                        'En le portant plié sur le bras',
+                        'En le nouant autour de la taille'
+                    ],
+                    explain: 'La mitsva est de « s’envelopper » : on s’en couvre la tête, comme les gens d’Orient, le temps de quelques pas, puis on le laisse sur les épaules.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 8:1-2',
+                    review: true
+                },
+                {
+                    id: 't-talith-3',
+                    q: 'Que met-on d’abord le matin : le talith ou les téfilines ?',
+                    choices: [
+                        'Le talith, parce que c’est la mitsva la plus fréquente',
+                        'Les téfilines, parce que leur mitsva est plus grande',
+                        'Les deux en même temps',
+                        'Peu importe'
+                    ],
+                    explain: 'Le talith se porte aussi le Chabbat et les fêtes, les téfilines non : « la mitsva la plus fréquente passe d’abord » (tadir).',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 25:1 ; Zeva’him 89a',
+                    review: true
+                },
+                {
+                    id: 't-talith-4',
+                    q: 'Selon l’usage séfarade le plus répandu, à partir de quand un garçon porte-t-il le talith gadol à la prière ?',
+                    choices: [
+                        'Dès sa bar-mitsva, sans attendre le mariage',
+                        'Seulement après son mariage',
+                        'Dès l’âge de trois ans, à la synagogue',
+                        'À partir de vingt ans'
+                    ],
+                    explain: 'Beaucoup de séfarades mettent le talith dès la bar-mitsva (certains même enfants) ; dans beaucoup de communautés ashkénazes, on attend le mariage.',
+                    src: 'Yalkout Yossef ; Kaf Ha’haïm 17',
+                    review: true,
+                    rite: 'sefarade',
+                    doubt: 'Âge du talith gadol selon les communautés séfarades (bar-mitsva, ou plus tôt chez certains Marocains) : formulation à valider.'
+                },
+                {
+                    id: 't-talith-5',
+                    q: 'Que fait-on des tsitsit en récitant le Chéma ?',
+                    choices: [
+                        'On les rassemble avant le Chéma et on les embrasse au paragraphe des tsitsit',
+                        'On les cache sous la chemise',
+                        'On les dénoue',
+                        'Rien de particulier'
+                    ],
+                    explain: 'On rassemble les quatre franges à « véhavi’énou léchalom » et on les tient pendant le Chéma ; on les embrasse chaque fois que le mot « tsitsit » est dit.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 24:2-4',
+                    review: true
+                },
+                {
+                    id: 't-talith-6',
+                    q: 'Le talith se porte-t-il à la prière du soir ?',
+                    choices: [
+                        'Non : la mitsva est de jour ; on le met seulement à Kol Nidré, avant la nuit',
+                        'Oui, à toutes les prières',
+                        'Seulement le vendredi soir',
+                        'Seulement à Roch Hachana'
+                    ],
+                    explain: '« Vous les verrez » : la mitsva est liée au jour. À Kippour, on s’enveloppe du talith avant le coucher du soleil, pour Kol Nidré.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 18:1 et 619:1',
+                    review: true
+                }
+            ]
+        },
+
+        't-contenu': {
+            title: 'Ce que contiennent les téfilines',
+            questions: [
+                {
+                    id: 't-contenu-1',
+                    q: 'Combien de paragraphes de la Torah sont écrits dans les téfilines ?',
+                    choices: ['Quatre', 'Deux', 'Dix', 'Un seul'],
+                    explain: 'Kadech et Véhaya ki yéviakha (Chemot 13), Chéma et Véhaya im chamo’a (Devarim 6 et 11) : chacun parle des téfilines.',
+                    src: 'Mena’hot 34b ; Choulhan Aroukh, Ora’h ’Haïm 32',
+                    review: true
+                },
+                {
+                    id: 't-contenu-2',
+                    q: 'Quelle différence entre la téfila de la tête et celle du bras ?',
+                    choices: [
+                        'Celle de la tête a quatre compartiments, chacun avec un parchemin ; celle du bras, un seul parchemin',
+                        'Celle du bras est plus grande',
+                        'Celle de la tête ne contient que le Chéma',
+                        'Aucune'
+                    ],
+                    explain: 'Dans la téfila de la tête, les quatre paragraphes sont sur quatre parchemins séparés ; dans celle du bras, ils sont écrits sur un seul.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 32:1-2 ; Mena’hot 34b',
+                    review: true
+                },
+                {
+                    id: 't-contenu-3',
+                    q: 'Quelle lettre est gravée sur les côtés de la téfila de la tête ?',
+                    choices: ['Un chin, à trois branches d’un côté et à quatre de l’autre', 'Un alef', 'Un youd', 'Un hé'],
+                    explain: 'Avec le nœud de la tête (dalet) et celui du bras (youd), il forme le Nom « Chaddaï ».',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 32:42 ; Mena’hot 35b',
+                    review: true
+                },
+                {
+                    id: 't-contenu-4',
+                    q: 'De quelle couleur doivent être les boîtiers et les lanières ?',
+                    choices: ['Noirs', 'Blancs', 'Bleus', 'Couleur naturelle du cuir'],
+                    explain: 'Les lanières noires sont une loi transmise à Moché au Sinaï ; on noircit aussi les boîtiers.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 32:40 et 33:3 ; Mena’hot 35a',
+                    review: true
+                },
+                {
+                    id: 't-contenu-5',
+                    q: 'Qui peut écrire les parchemins des téfilines ?',
+                    choices: [
+                        'Un sofer, scribe qualifié, à la main, sur parchemin',
+                        'N’importe qui, avec une imprimante',
+                        'Seulement un Cohen',
+                        'Le père de l’enfant de bar-mitsva'
+                    ],
+                    explain: 'Chaque lettre doit être écrite à la main, à l’encre, dans l’ordre, avec l’intention de la mitsva. D’où l’importance d’acheter des téfilines chez un sofer de confiance.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 32 ; Mena’hot 34a',
+                    review: true
+                },
+                {
+                    id: 't-contenu-6',
+                    q: 'Rachi et Rabbénou Tam ne sont pas d’accord sur…',
+                    choices: [
+                        'L’ordre des paragraphes dans les téfilines',
+                        'Le nombre de paragraphes',
+                        'La couleur des lanières',
+                        'Le bras sur lequel on les met'
+                    ],
+                    explain: 'Les téfilines courantes suivent l’ordre de Rachi. Beaucoup de séfarades mettent aussi, après la prière, des téfilines de Rabbénou Tam, selon la Kabbale ; on demande à son Rav.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 34:1-2 ; Mena’hot 34b et Tossafot',
+                    review: true,
+                    rite: 'sefarade',
+                    doubt: 'Formulation sur les téfilines de Rabbénou Tam chez les séfarades (usage répandu, conseillé par Rav Ovadia Yossef à qui le peut) : à valider.'
+                },
+                {
+                    id: 't-contenu-7',
+                    q: 'Faut-il faire vérifier ses téfilines ?',
+                    choices: [
+                        'Oui, de temps en temps, et aussitôt s’ils ont été mouillés ou abîmés',
+                        'Non, jamais',
+                        'Chaque semaine',
+                        'Seulement le jour de la bar-mitsva'
+                    ],
+                    explain: 'Des téfilines portées régulièrement n’ont pas à être ouvertes souvent, mais l’usage est de les faire vérifier par un sofer environ deux fois en sept ans, et sans attendre en cas de doute (eau, choc, boîtier fendu).',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 39:10 ; Michna Beroura 39',
+                    review: true,
+                    doubt: 'Usage de la vérification « deux fois en sept ans » selon les séfarades : à valider.'
+                }
+            ]
+        },
+
+        't-mettre': {
+            title: 'Mettre les téfilines',
+            questions: [
+                {
+                    id: 't-mettre-1',
+                    q: 'À partir de quand un garçon met-il les téfilines ?',
+                    choices: ['À sa bar-mitsva, à 13 ans', 'À 3 ans', 'À 18 ans', 'Après son mariage'],
+                    explain: 'L’obligation commence à la bar-mitsva. Beaucoup commencent à s’entraîner un peu avant.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 37:3',
+                    review: true
+                },
+                {
+                    id: 't-mettre-2',
+                    q: 'Quels jours ne met-on pas les téfilines ?',
+                    choices: ['Le Chabbat et les jours de fête', 'Le dimanche', 'Les jours de jeûne', 'Roch ’Hodech'],
+                    explain: 'Le Chabbat et les fêtes sont eux-mêmes un « signe » entre D.ieu et Israël, comme les téfilines. Les séfarades ne les mettent pas non plus à ’Hol hamo’èd.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 31:1-2 ; Mena’hot 36b',
+                    review: true
+                },
+                {
+                    id: 't-mettre-3',
+                    q: 'Sur quel bras met-on la téfila ?',
+                    choices: [
+                        'Sur le bras le plus faible : le gauche pour un droitier',
+                        'Toujours sur le bras droit',
+                        'Sur les deux bras',
+                        'Sur le bras le plus fort'
+                    ],
+                    explain: 'On lit « yadkha » (ta main) comme « yad kéha », la main faible. Un gaucher la met sur le bras droit.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 27:1 et 27:6 ; Mena’hot 36b-37a',
+                    review: true
+                },
+                {
+                    id: 't-mettre-4',
+                    q: 'Selon l’usage séfarade, combien de bénédictions dit-on sur les téfilines ?',
+                    choices: [
+                        'Une seule, « léhaniah téfilin », sur celle du bras, qui couvre aussi celle de la tête',
+                        'Deux : une sur chaque téfila',
+                        'Aucune',
+                        'Trois'
+                    ],
+                    explain: 'Le siddour séfarade : avant de serrer la téfila du bras, on dit la bénédiction en pensant aussi à celle de la tête. Les ashkénazes, suivant le Rama, ajoutent « al mitsvat téfilin » sur celle de la tête.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 25:5 et le Rama ; Siddour Edot haMizra’h',
+                    review: true,
+                    rite: 'sefarade'
+                },
+                {
+                    id: 't-mettre-5',
+                    type: 'ordre',
+                    q: 'Remettez dans l’ordre, le matin.',
+                    steps: [
+                        'S’envelopper du talith',
+                        'Poser la téfila sur le bras et dire la bénédiction',
+                        'Serrer et enrouler la lanière sept fois autour de l’avant-bras',
+                        'Poser la téfila de la tête',
+                        'Enrouler la lanière autour du majeur et de la main'
+                    ],
+                    explain: 'Talith d’abord (mitsva plus fréquente), puis le bras, puis la tête, sans parler entre les deux ; on termine en enroulant la lanière du bras sur la main.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 25 ; Siddour Edot haMizra’h',
+                    review: true,
+                    rite: 'sefarade',
+                    doubt: 'Détails de l’usage séfarade (téfila du bras mise assis, sens de l’enroulement, moment d’enrouler le majeur) : l’ordre général est-il juste ainsi ?'
+                },
+                {
+                    id: 't-mettre-6',
+                    q: 'Peut-on parler entre la téfila du bras et celle de la tête ?',
+                    choices: ['Non : on ne s’interrompt pas', 'Oui, librement', 'Seulement pour dire bonjour', 'Seulement en hébreu'],
+                    explain: 'La bénédiction du bras couvre aussi la tête : on ne s’interrompt pas entre les deux, même pour répondre amen si possible.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 25:9-10',
+                    review: true
+                },
+                {
+                    id: 't-mettre-7',
+                    q: 'Où place-t-on la téfila de la tête ?',
+                    choices: [
+                        'Au-dessus de la racine des cheveux, au milieu, en face de l’espace entre les yeux',
+                        'Sur le front, entre les sourcils',
+                        'Au sommet du crâne, à l’arrière',
+                        'Sur la tempe gauche'
+                    ],
+                    explain: '« Entre tes yeux » désigne l’endroit, au-dessus du front, où les cheveux commencent, dans l’axe du nez.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 27:9 ; Mena’hot 37a',
+                    review: true
+                },
+                {
+                    id: 't-mettre-8',
+                    q: 'On a oublié de mettre les téfilines le matin. Que fait-on ?',
+                    choices: [
+                        'On les met plus tard dans la journée, jusqu’au coucher du soleil',
+                        'On attend le lendemain',
+                        'On les met le soir',
+                        'On les met deux fois le lendemain'
+                    ],
+                    explain: 'La mitsva vaut toute la journée : celui qui les a oubliées les met dès qu’il s’en souvient, avant le coucher du soleil.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 30:1-2',
                     review: true
                 }
             ]
@@ -2698,7 +3048,7 @@
                 'Deuil en souvenir des 24 000 élèves de Rabbi Akiva, morts faute de respect mutuel.',
                 'Séfarades : pas de coupe de cheveux jusqu’au matin du 34e jour ; pas de mariage ; fiançailles sans musique.',
                 'Pas de musique instrumentale ; les chants sans instruments sont permis.',
-                'Lag baOmer, le 33e jour : jour de joie, hilloula de Rabbi Chimon bar Yo’haï, pas de Ta’hanoun.'
+                'Lag baOmer, le 33e jour : jour de joie, hilloula de Rabbi Chimon bar Yo’haï, pas de Ta’hanoun (ni à Min’ha de la veille, chez les séfarades).'
             ],
             src: 'Yevamot 62b ; Choulhan Aroukh, Ora’h ’Haïm 493'
         },
@@ -2713,7 +3063,7 @@
         'chavouot-4': {
             points: [
                 'Veiller la nuit pour étudier : le Tikkoun leil Chavouot.',
-                'Usage des laitages ; lecture du livre de Ruth ; chez beaucoup de séfarades, la Ketouba de Chavouot.',
+                'Usage des laitages ; lecture du livre de Ruth ; chez beaucoup de séfarades, la Ketouba de Chavouot, lue arche ouverte avant la sortie du séfer Torah.',
                 'Au Temple, les deux pains de blé nouveau. Chavouot tombe le même jour de la semaine que le 2e jour de Pessah.'
             ],
             src: 'Rama, Ora’h ’Haïm 494:3 ; Vayikra 23:17'
@@ -2733,6 +3083,41 @@
                 'Leur fils Oved est le grand-père du roi David.'
             ],
             src: 'Ruth 1 à 4'
+        },
+        'talith-1': {
+            points: [
+                'Des franges aux quatre coins du vêtement, « pour vous souvenir de tous les commandements » ; d’où le talith katan.',
+                'Huit fils et cinq nœuds doubles ; ציצית (600) + 8 + 5 = 613.',
+                'Mitsva du jour : les femmes en sont dispensées. On vérifie les fils avant la bénédiction.',
+                'Séfarades : pas de bénédiction sur le talith katan si l’on met ensuite le talith gadol (on pense à le couvrir).'
+            ],
+            src: 'Bamidbar 15:37-41 ; Choulhan Aroukh, Ora’h ’Haïm 8 à 24'
+        },
+        'talith-2': {
+            points: [
+                '« Léhit’atef bétsitsit », debout ; on s’en couvre un instant la tête, puis on le laisse sur les épaules.',
+                'Le talith avant les téfilines : la mitsva la plus fréquente passe d’abord.',
+                'Pendant le Chéma, on tient les franges et on les embrasse ; pas de talith la nuit, sauf à Kol Nidré.'
+            ],
+            src: 'Choulhan Aroukh, Ora’h ’Haïm 8, 18, 24 et 25'
+        },
+        'talith-3': {
+            points: [
+                'Quatre paragraphes : Kadech, Véhaya ki yéviakha, Chéma, Véhaya im chamo’a.',
+                'Tête : quatre parchemins dans quatre compartiments ; bras : un seul parchemin.',
+                'Boîtiers et lanières noirs ; un chin sur la tête ; écrits à la main par un sofer.',
+                'Rachi et Rabbénou Tam divergent sur l’ordre des paragraphes. Faire vérifier ses téfilines de temps en temps.'
+            ],
+            src: 'Mena’hot 34-35 ; Choulhan Aroukh, Ora’h ’Haïm 32 à 39'
+        },
+        'talith-4': {
+            points: [
+                'Dès la bar-mitsva, chaque jour de semaine ; pas le Chabbat ni les fêtes (ni ’Hol hamo’èd chez les séfarades).',
+                'Bras faible d’abord, avec une seule bénédiction chez les séfarades, puis la tête, sans interruption.',
+                'La téfila de la tête au-dessus de la racine des cheveux, dans l’axe du nez.',
+                'Oubliées le matin : on les met dans la journée, jusqu’au coucher du soleil.'
+            ],
+            src: 'Choulhan Aroukh, Ora’h ’Haïm 25 à 37'
         }
     };
 

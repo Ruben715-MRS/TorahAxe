@@ -65,7 +65,16 @@
             ],
             boss: { title: 'Le matin, de A à Z', stages: [lesson(['r-lever', 'r-netila', 'r-ablutions', 'r-birkhot'], BOSS_TAKE)] }
         },
-        { id: 'talith', arc: 'journee', icon: '🧶', title: 'Talith et Téfilines', soon: true, levels: ['Les tsitsit', 'Le talith', 'Ce que contiennent les téfilines', 'Mettre les téfilines'] },
+        {
+            id: 'talith', arc: 'journee', icon: '🧶', title: 'Talith et Téfilines',
+            levels: [
+                { title: 'Les tsitsit', stages: [lesson('t-tsitsit')] },
+                { title: 'Le talith', stages: [lesson('t-talith')] },
+                { title: 'Ce que contiennent les téfilines', stages: [lesson('t-contenu')] },
+                { title: 'Mettre les téfilines', stages: [lesson('t-mettre')] }
+            ],
+            boss: { title: 'Enveloppé et couronné', stages: [lesson(['t-tsitsit', 't-talith', 't-contenu', 't-mettre'], BOSS_TAKE)] }
+        },
         { id: 'priere', arc: 'journee', icon: '🙏', title: 'La prière', soon: true, levels: ['Les trois prières', 'Le Chéma', 'La Amida', 'Amen, Kaddich, Kedoucha', 'La prière des femmes'] },
         { id: 'table', arc: 'journee', icon: '🍞', title: 'À table', soon: true, levels: ['Les six bénédictions', 'Qui passe en premier ?', 'Les bénédictions finales', 'Le pain et le Birkat haMazon'] },
         { id: 'etude', arc: 'journee', icon: '📖', title: 'L’étude et le soir', soon: true, levels: ['L’obligation d’étudier', 'Respecter les livres saints', 'Le Chéma du coucher'] },
