@@ -90,7 +90,7 @@ const HOME_LAYOUT = {
             return { title: sec.title, as: 'rows', ids: ids.concat('progress'), subs: () => ({ dailygame: homeDailyDesc(), review: homeReviewDesc(), progress: homeProgressDesc() }) };
         }),
         { title: 'Histoire : frises', as: 'rows', ids: ['frCivile', 'frHebraique', 'frHassidisme', 'frIsrael'] },
-        { title: 'Histoire : récits', as: 'rows', ids: ['reEspagne', 'reDreyfus', 're1948', 'reBarKokhba'] },
+        { title: 'Histoire : récits', as: 'rows', ids: ['reBarKokhba', 'reEspagne', 'reDreyfus', 're1948'] },
         { promo: 'jouer' }   // le seul encart de l'onglet, tout en bas
     ]
 };
