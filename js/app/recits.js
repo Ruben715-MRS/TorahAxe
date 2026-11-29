@@ -152,7 +152,7 @@ function renderRecitsList() {
             return;
         }
         const states = recitsAllStates();
-        RecitsCore.byNewest(list).forEach(entry => {
+        RecitsCore.byChronology(list).forEach(entry => {
             box.appendChild(recitCard(entry, states[entry.id] || {}));
         });
     });
