@@ -2844,6 +2844,7 @@
     "zmr_candles_title": "Bougies de Chabbat",
     "zmr_candles_yt_title": "Bougies de fête",
     "zmr_candles_body": "Allumage à {time}, dans {n} min.",
+    "zmr_candles_now": "C'est l'heure d'allumer les bougies ({time}).",
     "zmr_han_title_1": "Hanouka : 1re bougie ce soir",
     "zmr_han_title_n": "Hanouka : {n} bougies ce soir",
     "zmr_han_body": "C'est l'heure d'allumer les bougies de Hanouka. Touchez pour lire les bénédictions et les chants.",

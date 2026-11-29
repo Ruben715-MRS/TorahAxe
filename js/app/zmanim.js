@@ -1490,7 +1490,7 @@ function zmReminders(body) {
 
     // Bougies
     zmRemSelect(details, 'zm-r-candles', t('tools.zm_rem_candles'),
-        [['off', t('tools.zm_rem_off')]].concat(R.CANDLE_BEFORE.map(n => [n, n === 60 ? t('tools.zm_rem_before_h') : t('tools.zm_rem_before_n', { n: n })])),
+        [['off', t('tools.zm_rem_off')]].concat(R.CANDLE_BEFORE.map(n => [n, n === 0 ? t('tools.zm_rem_now') : n === 60 ? t('tools.zm_rem_before_h') : t('tools.zm_rem_before_n', { n: n })])),
         zmRem.candles.on ? zmRem.candles.before : 'off',
         v => { if (v === 'off') zmRem.candles.on = false; else { zmRem.candles.on = true; zmRem.candles.before = Number(v); } });
     // Hanouka

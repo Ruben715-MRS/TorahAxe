@@ -51,3 +51,9 @@ test('rappel de fin de jeûne : uniquement les jours de jeûne (17 Tamouz 5786 =
     const day = Z.civilDateOf(place.tz, items[0].time);
     assert.deepStrictEqual([day.year, day.month, day.day], [2026, 7, 2]);
 });
+
+test('bougies : « à l\'heure » (0 min) est accepté', () => {
+    const R = require('../js/zmanimReminderCore.js');
+    assert.ok(R.CANDLE_BEFORE.includes(0));
+    assert.strictEqual(R.normalize({ on: true, candles: { on: true, before: 0 } }).candles.before, 0);
+});
