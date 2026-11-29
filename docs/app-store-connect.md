@@ -37,16 +37,16 @@ LES TEXTES
 • Les lectures des fêtes, des jeûnes et des Chabbatot spéciaux.
 
 COMPRENDRE ET EXPLORER
-• Les 613 commandements avec leurs sources, les bénédictions de 290 aliments, la cacherout, les périodes de l'année (ce qui est permis ou interdit, selon votre rite).
+• Les 613 commandements avec leurs sources, les bénédictions de 582 aliments, la cacherout, les périodes de l'année (ce qui est permis ou interdit, selon votre rite).
 • Le calendrier hébraïque : convertir une date, les fêtes de l'année, la règle du calendrier.
-• Les Sages de Moïse à nos jours, la Hassidout, la généalogie biblique, la chronologie, six cartes du Levant biblique, le Michkan et le Temple.
+• Les Sages de Moïse à nos jours, la Hassidout, la généalogie biblique, la chronologie, sept cartes du Levant biblique, le Michkan et le Temple.
 • Les tombeaux et hilloulot de 202 grands maîtres, sur un planisphère.
 • La direction de Jérusalem, avec la boussole.
 • Apprendre à lire l'hébreu pas à pas, un dictionnaire de 2 000 mots de la Bible, l'araméen de la Guémara, la guématria, un glossaire de plus de 400 mots de la vie juive.
 
 LE CHEMIN ET LES JEUX
 • Le Chemin : un parcours guidé dans l'ordre de la vie juive. Les fondations, puis la journée, Chabbat, l'année et la maison. Chaque réponse est expliquée, avec sa source.
-• Plus de 20 jeux : quiz de la paracha, verset en désordre, Qui suis-je ?, Mitsva express, la roue des fêtes, Sur la carte, Pur ou impur ?, Quelle bénédiction ?…
+• 18 jeux : quiz de la paracha, verset en désordre, Qui suis-je ?, Mitsva express, la roue des fêtes, Sur la carte, Pur ou impur ?, Quelle bénédiction ?…
 • Un défi chaque jour, des révisions au bon moment, une série de jours et des badges.
 • Des frises et de longs récits d'histoire : Bar Kokhba, l'expulsion d'Espagne, l'affaire Dreyfus, la création de l'État d'Israël.
 
