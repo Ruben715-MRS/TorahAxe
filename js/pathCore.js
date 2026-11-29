@@ -191,7 +191,16 @@
             ],
             boss: { title: 'Sept semaines jusqu’au Sinaï', stages: [lesson(['o-compte', 'o-deuil', 'c-fete', 'c-usages'], BOSS_TAKE)] }
         },
-        { id: 'jeunes', arc: 'annee', icon: '🕍', title: 'Les jeûnes et les trois semaines', feast: 'tamouz17', soon: true, levels: ['Le 17 Tamouz', 'Les neuf jours', 'Le 9 Av'] },
+        {
+            id: 'jeunes', arc: 'annee', icon: '🕍', title: 'Les jeûnes et les trois semaines', feast: 'tamouz17', alsoFeasts: ['tichabav'],
+            levels: [
+                { title: 'Le 17 Tamouz', stages: [lesson('j-tamouz')] },
+                { title: 'Les trois semaines', stages: [lesson('j-semaines')] },
+                { title: 'Les neuf jours', stages: [lesson('j-neufjours')] },
+                { title: 'Le 9 Av', stages: [lesson('j-9av')] }
+            ],
+            boss: { title: 'Du deuil à la consolation', stages: [lesson(['j-tamouz', 'j-semaines', 'j-neufjours', 'j-9av'], BOSS_TAKE)] }
+        },
 
         { id: 'cacheroute', arc: 'maison', icon: '🥩', title: 'La cacheroute', soon: true, levels: ['Les animaux permis', 'Le lait et la viande', 'La vaisselle', 'Pain, vin et fromage', 'Fruits et légumes'] },
         { id: 'mezouza', arc: 'maison', icon: '🚪', title: 'Mézouza et chaatnez', soon: true, levels: ['La mézouza', 'Où et comment la fixer', 'Le chaatnez'] },
@@ -253,7 +262,14 @@
             ],
             boss: { title: 'La Torah reçue', stages: [lesson(['si-sinai', 'si-ruth'], BOSS_TAKE)] }
         },
-        { id: 'ile-temples', parent: 'jeunes', icon: '🏛️', title: 'Les deux Temples', soon: true }
+        {
+            id: 'ile-temples', parent: 'jeunes', icon: '🏛️', title: 'Les deux Temples',
+            levels: [
+                { title: 'Le premier Temple', stages: [lesson('tp-premier')] },
+                { title: 'Le second Temple', stages: [lesson('tp-second')] }
+            ],
+            boss: { title: 'Jérusalem, de la gloire à l’exil', stages: [lesson(['tp-premier', 'tp-second'], BOSS_TAKE)] }
+        }
     ];
 
     var BY_ID = {};

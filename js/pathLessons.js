@@ -5113,6 +5113,361 @@
                     doubt: 'Usage séfarade : la femme ne dit pas Chéhé’héyanou à l’allumage des bougies de fête, mais au Kiddouch (Rav Ovadia Yossef) ; à confirmer.'
                 }
             ]
+        },
+
+        // =====================================================================================================================================
+        // LES JEÛNES ET LES TROIS SEMAINES (arc « L’année ») · Choulhan Aroukh, Ora’h ’Haïm 549 à 561
+        // =====================================================================================================================================
+        'j-tamouz': {
+            title: 'Le 17 Tamouz',
+            questions: [
+                {
+                    id: 'j-tamouz-1',
+                    q: 'Quel malheur du 17 Tamouz est lié à Moché ?',
+                    choices: ['Les tables de la Loi brisées', 'La mort d’Aharon dans le désert', 'Le veau d’or fondu par Aharon', 'Le départ des explorateurs'],
+                    explain: 'La Michna compte cinq malheurs ce jour-là : Moché brise les tables, le sacrifice quotidien cesse, la muraille de Jérusalem est percée, Apostomos brûle la Torah et une idole est placée dans le Temple.',
+                    src: 'Michna Ta’anit 4:6 ; Ta’anit 28b',
+                    review: true
+                },
+                {
+                    id: 'j-tamouz-2',
+                    q: 'Que commémore surtout le jeûne du 17 Tamouz, pour le second Temple ?',
+                    choices: ['La brèche dans les murs', 'La pose de la première pierre', 'L’arrivée des pèlerins', 'Le couronnement d’Hérode'],
+                    explain: 'Les murailles de Jérusalem furent percées le 17 Tamouz ; trois semaines plus tard, le 9 Av, le Temple brûlait.',
+                    src: 'Michna Ta’anit 4:6 ; Choulhan Aroukh, Ora’h ’Haïm 549:2',
+                    review: true
+                },
+                {
+                    id: 'j-tamouz-3',
+                    q: 'De quand à quand jeûne-t-on le 17 Tamouz ?',
+                    choices: ['De l’aube à la nuit', 'Du coucher du soleil la veille à la nuit', 'Du lever du soleil à midi', 'Du matin jusqu’à Min’ha'],
+                    explain: 'C’est un petit jeûne : il commence à l’aube (’alot ha-cha’har) et finit à la sortie des étoiles.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 550:2',
+                    review: true
+                },
+                {
+                    id: 'j-tamouz-4',
+                    q: 'Le 17 Tamouz tombe un Chabbat. Quand jeûne-t-on ?',
+                    choices: ['Le dimanche', 'Le vendredi', 'Le jeudi', 'Le Chabbat même'],
+                    explain: 'On ne jeûne pas le Chabbat (sauf Kippour) : le jeûne est repoussé au dimanche.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 550:3',
+                    review: true
+                },
+                {
+                    id: 'j-tamouz-5',
+                    q: 'Comment s’appellent les trois semaines du 17 Tamouz au 9 Av ?',
+                    choices: ['Bein haMetsarim', 'Les jours redoutables', 'Les jours de l’Omer', 'Les jours de Seli’hot'],
+                    explain: '« Entre les détresses », d’après le verset des Lamentations : « ses poursuivants l’ont rattrapée entre les détresses ».',
+                    src: 'Eikha 1:3 ; Eikha Rabba 1:29',
+                    review: true
+                },
+                {
+                    id: 'j-tamouz-6',
+                    q: 'Selon le Talmud, quel sort attend celui qui porte le deuil de Jérusalem ?',
+                    choices: ['Il verra sa joie', 'Il sera exempté de jeûne', 'Il deviendra prophète', 'Il recevra un double salaire'],
+                    explain: '« Quiconque porte le deuil de Jérusalem mérite de voir sa joie » : le deuil est tourné vers la reconstruction.',
+                    src: 'Ta’anit 30b',
+                    review: true
+                }
+            ]
+        },
+
+        'j-semaines': {
+            title: 'Les trois semaines',
+            questions: [
+                {
+                    id: 'j-semaines-1',
+                    q: 'Écoute-t-on de la musique pendant les trois semaines ?',
+                    choices: ['Non, on s’en abstient', 'Oui, sans restriction', 'Seulement le soir', 'Seulement la musique classique'],
+                    explain: 'L’usage est de s’abstenir de musique instrumentale et de danse pendant les trois semaines ; on peut chanter sans instrument.',
+                    src: 'Michna Beroura 551 ; Yalkout Yossef',
+                    review: true
+                },
+                {
+                    id: 'j-semaines-2',
+                    q: 'Selon l’usage séfarade, jusqu’à quand peut-on célébrer un mariage ?',
+                    choices: ['Jusqu’à Roch ’Hodech Av', 'Jusqu’au 17 Tamouz', 'Jusqu’au 9 Av', 'Toute l’année'],
+                    explain: 'Les séfarades, suivant Maran, permettent les mariages jusqu’à Roch ’Hodech Av ; les ashkénazes s’en abstiennent dès le 17 Tamouz.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 551:2 et le Rama ; Yalkout Yossef',
+                    review: true,
+                    rite: 'sefarade',
+                    doubt: 'Mariages pendant les trois semaines selon l’usage séfarade (jusqu’à Roch ’Hodech Av) : à valider.'
+                },
+                {
+                    id: 'j-semaines-3',
+                    q: 'Dit-on Chéhé’héyanou sur un fruit nouveau pendant les trois semaines ?',
+                    choices: ['On l’évite', 'Oui, plus que jamais', 'Seulement le 9 Av', 'Seulement en Israël'],
+                    explain: 'On évite de dire « qui nous a fait vivre jusqu’à ce moment » pendant une période de deuil ; le Chabbat, c’est permis selon beaucoup.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 551:17',
+                    review: true
+                },
+                {
+                    id: 'j-semaines-4',
+                    q: 'Quelles haftarot lit-on les trois Chabbatot avant le 9 Av ?',
+                    choices: ['Trois haftarot de reproche', 'Trois haftarot de consolation', 'Les haftarot des fêtes', 'Aucune haftara'],
+                    explain: 'Trois « haftarot de malheur » avant le 9 Av, puis sept « de consolation » jusqu’à Roch Hachana. Le Chabbat avant le 9 Av est le Chabbat ’Hazon.',
+                    src: 'Tossafot, Méguila 31b ; Pessikta de-Rav Kahana',
+                    review: true
+                },
+                {
+                    id: 'j-semaines-5',
+                    q: 'Comment s’appelle le Chabbat qui suit le 9 Av ?',
+                    choices: ['Chabbat Na’hamou', 'Chabbat ’Hazon', 'Chabbat Zakhor', 'Chabbat Chouva'],
+                    explain: '« Consolez, consolez Mon peuple » (Yecha’ya 40) : la première haftara de consolation.',
+                    src: 'Yecha’ya 40:1',
+                    review: true
+                },
+                {
+                    id: 'j-semaines-6',
+                    q: 'Que fait-on, toute l’année, en souvenir de la destruction ?',
+                    choices: ['On laisse un coin de mur nu', 'On jeûne chaque lundi', 'On ne mange plus de viande', 'On n’allume plus de bougies'],
+                    explain: 'On laisse un carré de mur non peint face à l’entrée, et l’on brise un verre au mariage : même dans la joie, on se souvient de Jérusalem.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 560:1-2 ; Bava Batra 60b',
+                    review: true
+                }
+            ]
+        },
+
+        'j-neufjours': {
+            title: 'Les neuf jours',
+            questions: [
+                {
+                    id: 'j-neufjours-1',
+                    q: 'À partir de quand diminue-t-on la joie, selon la Michna ?',
+                    choices: ['Dès Roch ’Hodech Av', 'Dès le 17 Tamouz', 'Dès le 1er Elloul', 'Seulement le 9 Av'],
+                    explain: '« Quand Av commence, on diminue la joie. »',
+                    src: 'Michna Ta’anit 4:6 ; Choulhan Aroukh, Ora’h ’Haïm 551:1',
+                    review: true
+                },
+                {
+                    id: 'j-neufjours-2',
+                    q: 'Mange-t-on de la viande pendant les neuf jours ?',
+                    choices: ['Non, sauf le Chabbat', 'Oui, sans restriction', 'Seulement de la volaille', 'Seulement le 9 Av'],
+                    explain: 'L’usage est de ne manger ni viande ni vin à partir de Roch ’Hodech Av, sauf le Chabbat et lors d’un repas de mitsva (comme un siyoum).',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 551:9-10',
+                    review: true,
+                    doubt: 'Usage séfarade pour la viande : dès Roch ’Hodech Av, ou seulement la semaine du 9 Av selon certaines communautés (Yalkout Yossef) ?'
+                },
+                {
+                    id: 'j-neufjours-3',
+                    q: 'Selon l’usage séfarade, quand évite-t-on de se couper les cheveux ?',
+                    choices: ['La semaine du 9 Av', 'Dès le 17 Tamouz', 'Dès Roch ’Hodech Av', 'Le jour du 9 Av seulement'],
+                    explain: 'Maran interdit la coupe de cheveux la semaine où tombe le 9 Av ; les ashkénazes s’en abstiennent dès le 17 Tamouz.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 551:3 et le Rama',
+                    review: true,
+                    rite: 'sefarade'
+                },
+                {
+                    id: 'j-neufjours-4',
+                    q: 'Selon l’usage séfarade, quand évite-t-on de faire la lessive ?',
+                    choices: ['La semaine du 9 Av', 'Pendant les trois semaines', 'Dès Roch ’Hodech Av', 'Jamais'],
+                    explain: 'Maran l’interdit la semaine du 9 Av (sauf pour les vêtements des petits enfants) ; les ashkénazes, dès Roch ’Hodech Av.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 551:3 et le Rama',
+                    review: true,
+                    rite: 'sefarade'
+                },
+                {
+                    id: 'j-neufjours-5',
+                    q: 'Peut-on acheter des vêtements neufs pendant les neuf jours ?',
+                    choices: ['Mieux vaut s’en abstenir', 'Oui, c’est même conseillé', 'Seulement des chaussures', 'Seulement pour Chabbat ’Hazon'],
+                    explain: 'On évite les achats qui réjouissent, et l’on attend après le 9 Av pour porter un vêtement neuf (sauf pour Chabbat).',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 551 ; Michna Beroura 551',
+                    review: true
+                },
+                {
+                    id: 'j-neufjours-6',
+                    q: 'Un siyoum (fin d’un traité) pendant les neuf jours permet…',
+                    choices: ['De manger de la viande au repas', 'De se couper les cheveux', 'D’écouter de la musique', 'De ne pas jeûner le 9 Av'],
+                    explain: 'Le repas qui célèbre la fin d’un traité est un repas de mitsva : on peut y servir viande et vin.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 551:10 ; Michna Beroura 551',
+                    review: true
+                }
+            ]
+        },
+
+        'j-9av': {
+            title: 'Le 9 Av',
+            questions: [
+                {
+                    id: 'j-9av-1',
+                    q: 'Quel est le plus ancien malheur du 9 Av ?',
+                    choices: [
+                        'Le décret contre la génération du désert',
+                        'La destruction du second Temple par Rome',
+                        'La prise de Bétar, dernière place forte',
+                        'L’expulsion des Juifs d’Espagne'
+                    ],
+                    explain: 'Après le rapport des explorateurs, le peuple pleura cette nuit-là : il fut décidé qu’il n’entrerait pas en Israël. Puis les deux Temples furent détruits, Bétar tomba, et Jérusalem fut labourée.',
+                    src: 'Michna Ta’anit 4:6 ; Ta’anit 29a',
+                    review: true
+                },
+                {
+                    id: 'j-9av-2',
+                    q: 'Quand commence le jeûne du 9 Av ?',
+                    choices: ['La veille, au coucher du soleil', 'Le 9 Av, à l’aube', 'Le 9 Av, à minuit', 'Le 9 Av, au lever du soleil'],
+                    explain: 'Comme Kippour, il dure de la veille au coucher du soleil jusqu’à la sortie des étoiles du lendemain.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 553:2',
+                    review: true
+                },
+                {
+                    id: 'j-9av-3',
+                    q: 'Combien d’interdits observe-t-on le 9 Av ?',
+                    choices: ['Cinq', 'Trois', 'Sept', 'Un seul'],
+                    explain: 'Manger et boire, se laver, s’oindre, porter des chaussures de cuir, et les relations conjugales.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 554:1 ; Ta’anit 30a',
+                    review: true
+                },
+                {
+                    id: 'j-9av-4',
+                    q: 'Peut-on étudier la Torah le 9 Av ?',
+                    choices: ['Seulement les textes tristes', 'Oui, comme les autres jours', 'Non, rien du tout', 'Seulement le Talmud'],
+                    explain: '« Les préceptes de l’Éternel sont droits, ils réjouissent le cœur » : l’étude réjouit, on la limite donc à Iyov, aux Lamentations, aux passages de Jérémie et aux lois du deuil.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 554:1-2 ; Téhilim 19:9',
+                    review: true
+                },
+                {
+                    id: 'j-9av-5',
+                    q: 'Comment s’assoit-on le soir et le matin du 9 Av ?',
+                    choices: ['Par terre, jusqu’à midi', 'Sur une chaise haute', 'Debout tout le jour', 'Comme d’habitude'],
+                    explain: 'On s’assoit à même le sol (ou sur un siège très bas) jusqu’à ’hatsot, comme un endeuillé, pour lire Eikha et les Kinot.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 559:3',
+                    review: true
+                },
+                {
+                    id: 'j-9av-6',
+                    q: 'Quand met-on les téfilines le 9 Av ?',
+                    choices: ['À Min’ha', 'À Cha’harit', 'Le soir', 'On ne les met pas'],
+                    explain: 'Les téfilines sont appelées « parure » : le matin, en plein deuil, on ne les met pas ; on les met pour Min’ha.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 555:1',
+                    review: true
+                },
+                {
+                    id: 'j-9av-7',
+                    q: 'Le 9 Av tombe un Chabbat. Que fait-on ?',
+                    choices: ['On jeûne le dimanche', 'On jeûne le Chabbat', 'On jeûne le vendredi', 'On ne jeûne pas'],
+                    explain: 'Le jeûne est « repoussé » (nid’hé) au dimanche ; le Chabbat, on mange même de la viande, sans signe de deuil.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 552:10 et 556',
+                    review: true
+                },
+                {
+                    id: 'j-9av-8',
+                    q: 'Les femmes enceintes ou qui allaitent jeûnent-elles le 9 Av ?',
+                    choices: ['Oui, sauf difficulté', 'Non, jamais', 'Seulement jusqu’à midi', 'Seulement en Israël'],
+                    explain: 'Contrairement aux petits jeûnes, le 9 Av est un jeûne strict : les femmes enceintes ou qui allaitent jeûnent, sauf malaise ou risque ; une malade ne jeûne pas. En cas de doute, on demande à un Rav.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 554:5-6 ; Yalkout Yossef',
+                    review: true,
+                    doubt: 'Usage séfarade pour la femme enceinte ou qui allaite le 9 Av (Rav Ovadia Yossef, et le cas après l’accouchement) : formulation à valider.'
+                }
+            ]
+        },
+
+        // =====================================================================================================================================
+        // ÎLE · LES DEUX TEMPLES (rattachée aux jeûnes et aux trois semaines)
+        // =====================================================================================================================================
+        'tp-premier': {
+            title: 'Le premier Temple',
+            questions: [
+                {
+                    id: 'tp-premier-1',
+                    q: 'Quel roi a construit le premier Temple ?',
+                    choices: ['Chlomo', 'David', 'Chaoul', '’Hizkiyahou'],
+                    explain: 'David avait préparé la construction et acheté le terrain ; c’est son fils Chlomo qui bâtit le Temple à Jérusalem.',
+                    src: 'Melakhim I 6 ; Chemouel II 24:24',
+                    review: true
+                },
+                {
+                    id: 'tp-premier-2',
+                    q: 'Qui a détruit le premier Temple ?',
+                    choices: ['Les Babyloniens', 'Les Romains', 'Les Grecs', 'Les Perses'],
+                    explain: 'Nabuchodonosor, roi de Babylone, prend Jérusalem et brûle le Temple ; le peuple part en exil.',
+                    src: 'Melakhim II 25:8-9',
+                    review: true
+                },
+                {
+                    id: 'tp-premier-3',
+                    q: 'Selon le Talmud, pour quelles fautes le premier Temple a-t-il été détruit ?',
+                    choices: [
+                        'Idolâtrie, immoralité, meurtre',
+                        'La haine gratuite entre Juifs',
+                        'L’oubli du Chabbat et des fêtes',
+                        'Le refus de la manne'
+                    ],
+                    explain: 'Les trois fautes les plus graves régnaient alors.',
+                    src: 'Yoma 9b',
+                    review: true
+                },
+                {
+                    id: 'tp-premier-4',
+                    q: 'Quel prophète a annoncé la destruction et écrit les Lamentations ?',
+                    choices: ['Yirmeyahou', 'Yecha’ya', 'Yona', 'Éliyahou'],
+                    explain: 'Yirmeyahou (Jérémie) avertit longtemps avant la chute de Jérusalem, puis pleura la ville dans Eikha, lue le 9 Av.',
+                    src: 'Bava Batra 15a ; Eikha 1',
+                    review: true
+                },
+                {
+                    id: 'tp-premier-5',
+                    type: 'ordre',
+                    q: 'Remettez dans l’ordre l’histoire des deux Temples.',
+                    steps: ['Chlomo bâtit le Temple', 'Babylone détruit le Temple', 'Cyrus permet le retour', 'Le second Temple est bâti', 'Rome détruit le Temple'],
+                    explain: 'Le premier Temple dure environ 410 ans ; après l’exil de Babylone, le second dure environ 420 ans.',
+                    src: 'Melakhim ; ’Ezra 1 et 6 ; Yoma 9a',
+                    review: true
+                }
+            ]
+        },
+
+        'tp-second': {
+            title: 'Le second Temple',
+            questions: [
+                {
+                    id: 'tp-second-1',
+                    q: 'Quel roi perse permet aux Juifs de rentrer bâtir le Temple ?',
+                    choices: ['Cyrus', 'A’hachvéroch', 'Darius', 'Nabuchodonosor'],
+                    explain: 'Le décret de Cyrus ouvre le retour de Babylone ; ’Ezra et Né’hémia mènent plus tard la reconstruction de la ville et du peuple.',
+                    src: '’Ezra 1:1-4',
+                    review: true
+                },
+                {
+                    id: 'tp-second-2',
+                    q: 'Selon le Talmud, pourquoi le second Temple a-t-il été détruit ?',
+                    choices: ['La haine gratuite', 'L’idolâtrie', 'Le meurtre', 'L’oubli de Pessah'],
+                    explain: 'On étudiait la Torah et l’on faisait des mitsvot, mais la haine gratuite (sinat ’hinam) a pesé autant que les trois fautes du premier Temple.',
+                    src: 'Yoma 9b',
+                    review: true
+                },
+                {
+                    id: 'tp-second-3',
+                    q: 'Quelle histoire du Talmud illustre cette haine gratuite ?',
+                    choices: ['Kamtsa et Bar Kamtsa', 'Hillel et Chamaï', 'Rabbi Akiva et Rachel', 'Honi le traceur de cercles'],
+                    explain: 'Un invité humilié publiquement, sans que les Sages présents ne protestent, se venge en dénonçant les Juifs à Rome.',
+                    src: 'Guittin 55b-56a',
+                    review: true
+                },
+                {
+                    id: 'tp-second-4',
+                    q: 'Qui a détruit le second Temple ?',
+                    choices: ['Les Romains', 'Les Babyloniens', 'Les Grecs', 'Les Perses'],
+                    explain: 'Titus, général romain, prend Jérusalem et brûle le Temple, en l’an 70 de l’ère commune.',
+                    src: 'Guittin 56b ; Flavius Josèphe, Guerre des Juifs 6',
+                    review: true
+                },
+                {
+                    id: 'tp-second-5',
+                    q: 'Que demande Rabban Yo’hanan ben Zakkaï à Vespasien ?',
+                    choices: ['Yavné et ses Sages', 'Les trésors du Temple', 'La vie de l’empereur', 'Une armée pour se défendre'],
+                    explain: 'Sorti de Jérusalem assiégée, il obtient Yavné et ses Sages : l’étude de la Torah survit à la destruction.',
+                    src: 'Guittin 56b',
+                    review: true
+                },
+                {
+                    id: 'tp-second-6',
+                    q: 'Que reste-t-il aujourd’hui de l’enceinte du Temple ?',
+                    choices: ['Le Mur occidental', 'L’autel des sacrifices', 'La porte de Nicanor', 'Le Saint des saints'],
+                    explain: 'Le Kotel, mur de soutènement occidental de l’esplanade : selon le Midrach, la Présence divine ne s’en est jamais retirée. La boussole Kotel de l’application en donne la direction.',
+                    src: 'Chemot Rabba 2:2 ; Bamidbar Rabba 11:2',
+                    review: true
+                }
+            ]
         }
     };
 
@@ -5694,6 +6049,55 @@
                 'Chéhé’héyanou aussi le deuxième soir, au Kiddouch.'
             ],
             src: 'Beitsa 4b-5a ; Choulhan Aroukh, Ora’h ’Haïm 496 et 600'
+        },
+        'jeunes-1': {
+            points: [
+                'Le 17 Tamouz : les tables brisées, le sacrifice quotidien arrêté, la muraille percée, la Torah brûlée, une idole dans le Temple.',
+                'Jeûne de l’aube à la nuit ; repoussé au dimanche s’il tombe un Chabbat.',
+                'Bein haMetsarim : « qui porte le deuil de Jérusalem verra sa joie ».'
+            ],
+            src: 'Michna Ta’anit 4:6 ; Ta’anit 30b ; Choulhan Aroukh, Ora’h ’Haïm 549 et 550'
+        },
+        'jeunes-2': {
+            points: [
+                'Pendant les trois semaines : pas de musique ; on évite Chéhé’héyanou.',
+                'Mariages permis jusqu’à Roch ’Hodech Av chez les séfarades.',
+                'Trois haftarot de reproche, Chabbat ’Hazon, puis Na’hamou. Toute l’année : un coin de mur nu, le verre brisé au mariage.'
+            ],
+            src: 'Choulhan Aroukh, Ora’h ’Haïm 551 et 560'
+        },
+        'jeunes-3': {
+            points: [
+                'Dès Roch ’Hodech Av, on diminue la joie : ni viande ni vin, sauf Chabbat et repas de mitsva.',
+                'Séfarades : cheveux et lessive interdits la semaine du 9 Av.',
+                'On évite les achats qui réjouissent et les vêtements neufs.'
+            ],
+            src: 'Michna Ta’anit 4:6 ; Choulhan Aroukh, Ora’h ’Haïm 551'
+        },
+        'jeunes-4': {
+            points: [
+                'Le 9 Av : les explorateurs, les deux Temples, Bétar, Jérusalem labourée.',
+                'De la veille au soir à la nuit suivante ; cinq interdits.',
+                'Étude limitée aux textes tristes ; assis par terre jusqu’à ’hatsot ; téfilines à Min’ha.',
+                'Un 9 Av qui tombe un Chabbat est repoussé au dimanche.'
+            ],
+            src: 'Michna Ta’anit 4:6 ; Choulhan Aroukh, Ora’h ’Haïm 552 à 559'
+        },
+        'ile-temples-1': {
+            points: [
+                'Chlomo bâtit le premier Temple ; Babylone le détruit.',
+                'Ses fautes : idolâtrie, immoralité, meurtre.',
+                'Yirmeyahou l’annonce et le pleure dans Eikha.'
+            ],
+            src: 'Melakhim ; Yoma 9b ; Bava Batra 15a'
+        },
+        'ile-temples-2': {
+            points: [
+                'Cyrus permet le retour ; le second Temple est bâti.',
+                'Détruit par Rome à cause de la haine gratuite (Kamtsa et Bar Kamtsa).',
+                'Rabban Yo’hanan ben Zakkaï sauve Yavné ; il reste le Mur occidental.'
+            ],
+            src: '’Ezra 1 ; Yoma 9b ; Guittin 55b-56b'
         }
     };
 

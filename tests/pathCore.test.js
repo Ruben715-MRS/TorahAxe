@@ -38,8 +38,8 @@ test('chemin : mondes et îles, identifiants uniques, arcs connus, titres partou
 
 test('chemin : niveaux des mondes jouables (boss en dernier, identifiants stables)', () => {
     const playable = P.WORLDS.filter(P.isPlayable);
-    assert.deepStrictEqual(playable.map(w => w.id), ['fondations', 'reveil', 'talith', 'priere', 'table', 'etude', 'chabbat-accueil', 'chabbat-travaux', 'chabbat-fin', 'yom-tov', 'hanouka', 'pourim', 'pessah', 'chavouot']);
-    assert.deepStrictEqual(P.ISLANDS.filter(P.isPlayable).map(w => w.id), ['ile-patriarches', 'ile-creation', 'ile-hasmoneens', 'ile-esther', 'ile-egypte', 'ile-sinai']);
+    assert.deepStrictEqual(playable.map(w => w.id), ['fondations', 'reveil', 'talith', 'priere', 'table', 'etude', 'chabbat-accueil', 'chabbat-travaux', 'chabbat-fin', 'yom-tov', 'hanouka', 'pourim', 'pessah', 'chavouot', 'jeunes']);
+    assert.deepStrictEqual(P.ISLANDS.filter(P.isPlayable).map(w => w.id), ['ile-patriarches', 'ile-creation', 'ile-hasmoneens', 'ile-esther', 'ile-egypte', 'ile-sinai', 'ile-temples']);
     assert.deepStrictEqual(P.levelsOf(P.findWorld('ile-esther')).map(l => l.id), ['ile-esther-1', 'ile-esther-2', 'ile-esther-boss']);
     assert.strictEqual(P.findLevel('ile-esther-2').world.id, 'ile-esther');
     const fond = P.levelsOf(P.findWorld('fondations'));
@@ -154,11 +154,13 @@ test('chemin : déblocage niveau par niveau, monde par monde, « je connais déj
     assert.deepStrictEqual(P.nextTarget(afterPourim), { worldId: 'pessah', levelId: 'pessah-1' });
     const afterPessah = beat(afterPourim, P.findWorld('pessah'));
     assert.deepStrictEqual(P.nextTarget(afterPessah), { worldId: 'chavouot', levelId: 'chavouot-1' });
-    const done = beat(afterPessah, P.findWorld('chavouot'));
+    const afterChavouot = beat(afterPessah, P.findWorld('chavouot'));
+    assert.deepStrictEqual(P.nextTarget(afterChavouot), { worldId: 'jeunes', levelId: 'jeunes-1' });
+    const done = beat(afterChavouot, P.findWorld('jeunes'));
     assert.strictEqual(P.nextTarget(done), null);
-    const all = ['ile-patriarches', 'ile-creation', 'ile-esther', 'ile-hasmoneens', 'ile-egypte', 'ile-sinai'].reduce((acc, id) => beat(acc, P.findWorld(id)), done);
+    const all = ['ile-patriarches', 'ile-creation', 'ile-esther', 'ile-hasmoneens', 'ile-egypte', 'ile-sinai', 'ile-temples'].reduce((acc, id) => beat(acc, P.findWorld(id)), done);
     assert.strictEqual(P.totalStars(all), P.totalMaxStars());
-    assert.strictEqual(P.totalMaxStars(), 270);
+    assert.strictEqual(P.totalMaxStars(), 294);
 });
 
 test('chemin : le monde du moment, d’après le vrai calendrier', () => {
@@ -206,6 +208,10 @@ test('chemin : le monde du moment, d’après le vrai calendrier', () => {
     assert.deepStrictEqual(at(2027, 4, 30), { worldId: 'chavouot', feast: 'omer', days: 0, ongoing: true, playable: true });
     assert.strictEqual(at(2027, 6, 11).worldId, 'chavouot');
     assert.strictEqual(at(2027, 6, 11).feast, 'chavouot');
+    // Le 17 Tamouz (22 juillet 2027) ouvre les jeûnes 30 jours avant ; le 9 Av (12 août) les garde ouverts pendant les trois semaines.
+    assert.deepStrictEqual(at(2027, 6, 22), { worldId: 'jeunes', feast: 'tamouz17', days: 30, ongoing: false, playable: true });
+    assert.deepStrictEqual(at(2027, 7, 30), { worldId: 'jeunes', feast: 'tichabav', days: 13, ongoing: false, playable: true });
+    assert.strictEqual(at(2027, 8, 14), null);
 });
 
 test('chemin : les questions d’un niveau (réponses justes au bon endroit, ordre mélangé)', () => {
