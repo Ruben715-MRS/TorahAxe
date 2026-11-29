@@ -1205,13 +1205,13 @@
                     id: 'h-allumage-3',
                     q: 'À quel moment allume-t-on, selon l’usage séfarade ?',
                     choices: [
-                        'À la sortie des étoiles, environ 15 minutes après le coucher du soleil',
+                        'Juste après la sortie des étoiles (en Israël, environ 15 minutes après le coucher du soleil)',
                         'Une heure avant le coucher du soleil',
                         'Juste avant d’aller dormir',
                         'Au lever du soleil'
                     ],
-                    explain: 'Maran fixe l’allumage « à la fin du coucher du soleil », c’est-à-dire à la sortie des étoiles : environ 15 minutes après le coucher du soleil selon le Yalkout Yossef. On n’allume pas avant le coucher du soleil. Celui qui a manqué l’heure peut encore allumer avec la bénédiction tant que des gens de la maison sont réveillés.',
-                    src: 'Choulhan Aroukh, Ora’h ’Haïm 672:1-2 ; Yalkout Yossef',
+                    explain: 'Maran fixe l’allumage « à la fin du coucher du soleil », c’est-à-dire à la sortie des étoiles, comme la plupart des A’haronim (Ben Ich ’Haï, Kaf Ha’haïm). Le Yalkout Yossef retient la sortie des étoiles des Guéonim : en Terre d’Israël, environ 15 minutes après le coucher du soleil ; ailleurs, on l’adapte selon la durée des heures du jour (l’écran Zmanim la donne). On n’allume pas avant le coucher du soleil. Celui qui a manqué l’heure peut encore allumer avec la bénédiction tant que des gens de la maison sont réveillés.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 672:1-2 ; Yalkout Yossef 672:1 ; Ben Ich ’Haï, Vayéchev 7 ; Kaf Ha’haïm 672:2',
                     review: false,
                     rite: 'sefarade'
                 },
@@ -1612,11 +1612,10 @@
                         'Seulement le dernier jour',
                         'Seulement s’ils ont été cuits avant Pessah'
                     ],
-                    explain: 'Les kitniyot ne sont pas du ’hamets. Les ashkénazes ont l’usage de s’en abstenir (le Rama) ; la plupart des séfarades les mangent, en vérifiant soigneusement le riz et les légumineuses pour qu’il n’y reste aucun grain de céréale. Certaines familles séfarades s’abstiennent de riz : on suit l’usage de sa famille.',
+                    explain: 'Les kitniyot ne sont pas du ’hamets, et le Choulhan Aroukh ne les interdit pas ; s’en abstenir est un usage ashkénaze, rapporté par le Rama. La majorité des séfarades les mangent, après avoir bien vérifié le riz et les légumineuses pour en retirer tout grain de céréale (une vérification suffit, inutile de la refaire à chaque utilisation). Certaines familles ou communautés séfarades, dont certaines d’origine marocaine, s’abstiennent du riz, et parfois des kitniyot sèches : on suit alors l’usage de sa famille.',
                     src: 'Rama, Ora’h ’Haïm 453:1 ; Yalkout Yossef',
-                    review: true,
-                    rite: 'sefarade',
-                    doubt: 'Formulation sur les communautés séfarades qui s’abstiennent de riz (par exemple certaines familles marocaines) : à valider.'
+                    review: false,
+                    rite: 'sefarade'
                 },
                 {
                     id: 'ps-hamets-5',
@@ -1871,15 +1870,14 @@
                     id: 'ps-moed-5',
                     q: 'Quel changement fait-on dans la Amida à partir du premier jour de Pessah ?',
                     choices: [
-                        'On cesse de demander la pluie (« machiv haroua’h ») et l’on dit « morid hatal »',
+                        'On remplace « machiv haroua’h oumorid haguéchem » par « morid hatal »',
                         'On commence à demander la pluie',
                         'On ajoute Al hanissim',
                         'On retire Ya’alé véyavo'
                     ],
-                    explain: 'L’hiver se termine en Terre d’Israël : à Moussaf du premier jour, on passe à la mention de la rosée, selon l’usage séfarade et de nombreuses communautés.',
-                    src: 'Choulhan Aroukh, Ora’h ’Haïm 114:1-3 ; Ta’anit 2a-b',
-                    review: true,
-                    doubt: '« Morid hatal » : usage séfarade de le dire (contrairement à certains ashkénazes de diaspora qui ne mentionnent rien) ; formulation à valider.'
+                    explain: 'L’hiver se termine en Terre d’Israël : à partir de Moussaf du premier jour de Pessah (ni la veille au soir, ni le matin), les séfarades disent « morid hatal », « qui fait descendre la rosée », dans la deuxième bénédiction de la Amida. Ya’alé véyavo, lui, se dit pendant toute la fête, et Al hanissim ne s’ajoute pas à Pessah.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 114:1-3 ; Magen Avraham 114:3 ; Ta’anit 2a-b',
+                    review: false
                 },
                 {
                     id: 'ps-moed-6',
@@ -2161,7 +2159,7 @@
         'hanouka-2': {
             points: [
                 'Une lumière de plus chaque soir ; chez les séfarades, le chef de famille allume pour toute la maison.',
-                'À la sortie des étoiles, environ 15 minutes après le coucher du soleil (usage séfarade), avec de quoi brûler une demi-heure.',
+                'Juste après la sortie des étoiles (en Israël, environ 15 minutes après le coucher du soleil), avec de quoi brûler une demi-heure.',
                 'À l’entrée, à gauche, face à la mézouza ; en appartement, à une fenêtre visible de la rue. Huile d’olive de préférence ; une ampoule, sans bénédiction et seulement par nécessité.',
                 'On ne se sert pas des lumières (d’où le chamach). Vendredi : ’Hanouka avant les bougies de Chabbat.'
             ],
@@ -2203,7 +2201,7 @@
             points: [
                 '’Hamets : une des cinq céréales, mêlée d’eau, qui a levé. Interdit d’en manger et d’en posséder.',
                 'La veille : on en mange jusqu’à la fin de la 4e heure, on le brûle avant la fin de la 5e.',
-                'Kitniyot : permis chez la plupart des séfarades, après vérification ; on suit l’usage de sa famille.',
+                'Kitniyot : permis chez la majorité des séfarades, après vérification ; certaines familles s’abstiennent du riz : on suit l’usage de sa famille.',
                 'Ustensiles : hag’ala (eau bouillante) ou liboun (feu) ; le verre se lave simplement selon Maran.'
             ],
             src: 'Chemot 12-13 ; Choulhan Aroukh, Ora’h ’Haïm 443, 448, 451 et 453'
@@ -2228,7 +2226,7 @@
         'pessah-4': {
             points: [
                 '’Hol hamo’èd : pas de téfilines (usage séfarade), travaux limités aux besoins de la fête.',
-                'Demi-Hallel, sans bénédiction selon Maran. On passe à « morid hatal » au premier jour.',
+                'Demi-Hallel, sans bénédiction selon Maran. « Morid hatal » à partir de Moussaf du premier jour.',
                 'L’Omer se compte dès le deuxième soir ; le septième jour, la lecture de la mer Rouge.',
                 'En Nissan, la bénédiction des arbres en fleurs.'
             ],
