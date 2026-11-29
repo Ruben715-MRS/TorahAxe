@@ -495,7 +495,7 @@
     m('houpim', '’Houpim', 'חפים', 'benjamin');
     m('ard', 'Ard', 'ארד', 'benjamin');
 
-    // === Suite : toute la Bible jusqu'à Jésus ===
+    // === Suite : toute la Bible (Tanakh) ===
     // Une personne dont la Bible ne donne pas l'ascendance est rattachée à sa tribu ou à son peuple par un lien en pointillés (far).
 
     // Asenath, épouse de Joseph (Genèse 41:45).
@@ -717,25 +717,6 @@
     // Potiphar, officier de Pharaon (Genèse 39), et Abimélec roi de Guérar (Genèse 20).
     m('potiphar', 'Potiphar', 'פוטיפר', 'mitsraim', { far: true });
     m('abimelech_gerar', 'Abimélec de Guérar', 'אבימלך', 'kaftorim', { far: true });
-
-    // Matthieu 1:12-16 : de Zorobabel à Jésus. Joseph, époux de Marie ; Marie et Jésus.
-    m('abiud', 'Abiud', 'אביהוד', 'zerubbabel');
-    m('eliakim_mt', 'Éliakim', 'אליקים', 'abiud');
-    m('azor', 'Azor', 'עזור', 'eliakim_mt');
-    m('sadoc_mt', 'Sadoc', 'צדוק', 'azor');
-    m('achim', 'Achim', 'אכים', 'sadoc_mt');
-    m('eliud', 'Eliud', 'אליהוד', 'achim');
-    m('eleazar_mt', 'Éléazar', 'אלעזר', 'eliud');
-    m('matthan', 'Matthan', 'מתן', 'eleazar_mt');
-    m('jacob_mt', 'Jacob (père de Joseph)', 'יעקב', 'matthan');
-    m('joseph_mari', 'Joseph (époux de Marie)', 'יוסף', 'jacob_mt', { unions: [['marie', 'mariage']] });
-    f('marie', 'Marie', 'מרים', null);
-    m('jesus', 'Jésus', 'ישוע', 'joseph_mari', { mother: 'marie' });
-
-    // Zacharie, prêtre de la classe d'Abia, et Élisabeth, « des filles d'Aaron » ; leur fils Jean-Baptiste (Luc 1:5-25, 57-80).
-    m('zacharie_nt', 'Zacharie (le prêtre)', 'זכריה', 'aaron', { far: true, unions: [['elisabeth', 'mariage']] });
-    f('elisabeth', 'Élisabeth', 'אלישבע', null);
-    m('jean_baptiste', 'Jean-Baptiste', 'יוחנן', 'zacharie_nt', { mother: 'elisabeth' });
 
     // --- Requêtes sur l'arbre -----------------------------------------------------------------------
     var CHILDREN = {};

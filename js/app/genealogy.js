@@ -1,7 +1,7 @@
 // =========================================================================
 // === LA GÉNÉALOGIE BIBLIQUE (écran de la boîte à outils) ===
 // =========================================================================
-// Trois présentations du même arbre, d'Adam à Jésus, au choix (sélecteur « Fiche · Lignées · Arbre », choix mémorisé) :
+// Trois présentations du même arbre, d'Adam à Zorobabel, au choix (sélecteur « Fiche · Lignées · Arbre », choix mémorisé) :
 // - la fiche (par défaut) : une personne au centre, avec sa lignée depuis Adam, ses parents, ses conjoints, ses frères et sœurs et ses enfants
 //   rangés par mère ; toucher un nom ouvre sa fiche ;
 // - les lignées : l'arbre en sommaire, qu'on lit de haut en bas ; une suite père → fils unique tient sur une ligne, et un bandeau rappelle la
