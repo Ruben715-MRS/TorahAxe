@@ -1037,6 +1037,13 @@
         </div>
         <article id="recit-article" class="recit-article" lang="fr"></article>
     </div>
+    <div id="recit-fiche" class="recit-fiche hidden" role="dialog" aria-modal="true" aria-labelledby="recit-fiche-title">
+        <div class="recit-fiche-backdrop"></div>
+        <div class="recit-fiche-sheet">
+            <button type="button" id="recit-fiche-close" class="recit-fiche-close" onclick="recitCloseFiche()" aria-label="Fermer" data-i18n-attr="aria-label:recits.close">×</button>
+            <div id="recit-fiche-body"></div>
+        </div>
+    </div>
 
     <!-- Écran et moteur du mode frise (un seul mode, voir js/app/friseShim.js) -->
 <div id="screen-game" class="hidden">
