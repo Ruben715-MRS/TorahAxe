@@ -1,0 +1,203 @@
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
+const P = require('../js/pathCore.js');
+const L = require('../js/pathLessons.js');
+const C = require('../js/hebrewCalendarCore.js');
+const T = require('../js/transmissionGameCore.js');
+
+// Un générateur déterministe, pour des tirages reproductibles.
+function seeded(seed) {
+    let s = seed >>> 0;
+    return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+}
+const providers = { trgame: (section, take, rng) => T.createGame({ section, rounds: take, rng }).questions };
+const beat = (progress, world, stars = 3) => P.levelsOf(world).reduce((p, l) => P.recordResult(p, l.id, stars, 500), progress);
+
+test('chemin : mondes et îles, identifiants uniques, arcs connus, titres partout', () => {
+    const ids = P.WORLDS.concat(P.ISLANDS).map(w => w.id);
+    assert.strictEqual(new Set(ids).size, ids.length);
+    const arcs = P.ARCS.map(a => a.id);
+    P.WORLDS.forEach(w => {
+        assert.ok(arcs.includes(w.arc), w.id + ' : arc inconnu');
+        assert.ok(w.title && w.icon, w.id);
+        assert.ok(P.levelTitles(w).length >= 3, w.id + ' : au moins trois niveaux annoncés');
+    });
+    P.ISLANDS.forEach(i => assert.ok(P.findWorld(i.parent) && !P.findWorld(i.parent).parent, i.id + ' : monde d’attache'));
+    // Les arcs dans l'ordre : fondations, journée, Chabbat, année, maison.
+    const order = P.WORLDS.map(w => arcs.indexOf(w.arc));
+    assert.deepStrictEqual(order, order.slice().sort((a, b) => a - b));
+    // Les fêtes nommées existent dans le calendrier.
+    P.WORLDS.filter(w => w.feast).forEach(w => assert.ok(C.feastIds().includes(w.feast), w.id + ' : fête ' + w.feast));
+});
+
+test('chemin : niveaux des mondes jouables (boss en dernier, identifiants stables)', () => {
+    const playable = P.WORLDS.filter(P.isPlayable);
+    assert.deepStrictEqual(playable.map(w => w.id), ['fondations', 'reveil']);
+    const fond = P.levelsOf(P.findWorld('fondations'));
+    assert.deepStrictEqual(fond.map(l => l.id), ['fondations-1', 'fondations-2', 'fondations-3', 'fondations-4', 'fondations-boss']);
+    assert.ok(fond[4].boss && !fond[3].boss);
+    assert.deepStrictEqual(P.levelsOf(P.findWorld('talith')), []);
+    const all = [];
+    playable.forEach(w => P.levelsOf(w).forEach(l => all.push(l.id)));
+    assert.strictEqual(new Set(all).size, all.length);
+    assert.deepStrictEqual(P.findLevel('reveil-2').level.title, 'L’ablution du matin');
+    assert.strictEqual(P.findLevel('talith-1'), null);
+});
+
+test('chemin : chaque série nommée existe, chaque série sert, chaque niveau jouable a sa fiche', () => {
+    const used = new Set();
+    P.WORLDS.filter(P.isPlayable).forEach(w => P.levelsOf(w).forEach(l => l.stages.forEach(s => {
+        assert.ok(['lecon', 'jeu'].includes(s.mode), l.id);
+        if (s.mode === 'lecon') s.sets.forEach(id => { assert.ok(L.set(id), l.id + ' : série ' + id); used.add(id); });
+        if (s.mode === 'jeu') assert.ok(providers[s.game], l.id + ' : jeu ' + s.game);
+        if (!l.boss) assert.ok(L.fiche(l.id), l.id + ' : fiche');
+    })));
+    Object.keys(L.SETS).forEach(id => assert.ok(used.has(id), id + ' : série jamais utilisée'));
+    Object.keys(L.FICHES).forEach(id => assert.ok(P.findLevel(id), id + ' : fiche sans niveau'));
+});
+
+test('chemin : étoiles (60 %, 80 %, 100 %)', () => {
+    assert.strictEqual(P.starsFor(0, 0), 0);
+    assert.strictEqual(P.starsFor(4, 8), 0);
+    assert.strictEqual(P.starsFor(5, 8), 1);
+    assert.strictEqual(P.starsFor(6, 8), 1);
+    assert.strictEqual(P.starsFor(7, 8), 2);
+    assert.strictEqual(P.starsFor(8, 8), 3);
+    assert.strictEqual(P.starsFor(6, 10), 1);
+    assert.strictEqual(P.starsFor(8, 10), 2);
+});
+
+test('chemin : progression (normalisation, meilleur résultat gardé)', () => {
+    const p0 = P.normalizeProgress({ levels: { 'fondations-1': { stars: 9, best: -4, plays: 'x' }, bad: null }, skipped: ['fondations', 'nimporte'] });
+    assert.deepStrictEqual(p0, { v: 1, levels: { 'fondations-1': { stars: 3, best: 0, plays: 0 } }, skipped: ['fondations'] });
+    let p = P.recordResult(P.normalizeProgress(null), 'fondations-1', 2, 600);
+    p = P.recordResult(p, 'fondations-1', 1, 700);
+    assert.deepStrictEqual(p.levels['fondations-1'], { stars: 2, best: 700, plays: 2 });
+});
+
+test('chemin : déblocage niveau par niveau, monde par monde, « je connais déjà »', () => {
+    const fond = P.findWorld('fondations');
+    const reveil = P.findWorld('reveil');
+    let p = P.normalizeProgress(null);
+    assert.ok(P.isWorldUnlocked(fond, p));
+    assert.ok(!P.isWorldUnlocked(reveil, p));
+    assert.ok(P.isUnlocked(fond, 'fondations-1', p));
+    assert.ok(!P.isUnlocked(fond, 'fondations-2', p));
+    assert.deepStrictEqual(P.nextTarget(p), { worldId: 'fondations', levelId: 'fondations-1' });
+    p = P.recordResult(p, 'fondations-1', 1, 500);
+    assert.ok(P.isUnlocked(fond, 'fondations-2', p));
+    assert.deepStrictEqual(P.nextTarget(p), { worldId: 'fondations', levelId: 'fondations-2' });
+    // Un niveau raté (0 étoile) n'ouvre rien.
+    p = P.recordResult(p, 'fondations-2', 0, 200);
+    assert.ok(!P.isUnlocked(fond, 'fondations-3', p));
+    // Le monde fini ouvre le suivant.
+    p = beat(p, fond);
+    assert.ok(P.worldDone(fond, p));
+    assert.ok(P.isWorldUnlocked(reveil, p));
+    assert.deepStrictEqual(P.nextTarget(p), { worldId: 'reveil', levelId: 'reveil-1' });
+    // « Je connais déjà » : le Monde 0 passé ouvre le réveil, sans rien gagner.
+    const skipped = P.skipWorld(P.normalizeProgress(null), 'fondations');
+    assert.ok(P.isWorldUnlocked(reveil, skipped));
+    assert.strictEqual(P.totalStars(skipped), 0);
+    assert.deepStrictEqual(P.skipWorld(P.normalizeProgress(null), 'reveil').skipped, []);
+    // Les mondes annoncés restent fermés ; tout fini : plus rien à jouer.
+    const done = beat(p, reveil);
+    assert.ok(!P.isWorldUnlocked(P.findWorld('talith'), done));
+    assert.strictEqual(P.nextTarget(done), null);
+    assert.strictEqual(P.totalStars(done), P.totalMaxStars());
+    assert.strictEqual(P.totalMaxStars(), 30);
+});
+
+test('chemin : le monde du moment, d’après le vrai calendrier', () => {
+    const feasts = year => C.feastsOf(year, false, false);
+    const g = (y, m, d) => C.gregorianToHebrew(y, m, d);
+    // 29 novembre 2026 (19 Kislev 5787) : ’Hanouka dans 6 jours, monde annoncé seulement.
+    const today = g(2026, 11, 29);
+    const s = P.seasonOf(feasts(today.year).concat(feasts(today.year + 1)), today.fixed);
+    assert.deepStrictEqual(s, { worldId: 'hanouka', feast: 'hanouka', days: 6, ongoing: false, playable: false });
+    // Pendant la fête.
+    const during = g(2026, 12, 7);
+    assert.strictEqual(P.seasonOf(feasts(during.year), during.fixed).ongoing, true);
+    // Trop loin de toute fête qui a un monde (mi-août, entre le 9 Av et Elloul) : rien.
+    const far = g(2026, 8, 10);
+    assert.strictEqual(P.seasonOf(feasts(far.year).concat(feasts(far.year + 1)), far.fixed), null);
+    // Un monde de fête jouable s'ouvrirait même sans être atteint (simulation avec un faux monde jouable).
+    assert.ok(!P.isWorldUnlocked(P.findWorld('hanouka'), P.normalizeProgress(null), 'hanouka'), 'un monde annoncé reste fermé');
+});
+
+test('chemin : les questions d’un niveau (réponses justes au bon endroit, ordre mélangé)', () => {
+    const rng = seeded(42);
+    const level = P.findLevel('fondations-2').level;
+    const qs = P.buildQuestions(level, rng, providers);
+    assert.strictEqual(qs.length, L.set('f-chaine').questions.length + 2);
+    assert.strictEqual(qs.filter(q => q.kind === 'jeu').length, 2);
+    qs.forEach(q => {
+        if (q.kind === 'choix') {
+            const raw = L.allQuestions().find(x => x.question.id === q.id).question;
+            assert.strictEqual(q.options[q.answer].label, raw.choices[0], q.id);
+            assert.strictEqual(q.options.length, raw.choices.length);
+        }
+        if (q.kind === 'ordre') {
+            assert.ok(!q.pool.every((v, i) => v === i), q.id + ' : déjà dans l’ordre');
+            assert.deepStrictEqual(q.pool.slice().sort(), q.steps.map((s, i) => i));
+        }
+        if (q.kind === 'jeu') assert.ok(q.options[q.answer]);
+    });
+    // Sans fournisseur, le niveau reste jouable avec ses questions rédigées.
+    assert.strictEqual(P.buildQuestions(level, rng, {}).length, L.set('f-chaine').questions.length);
+    // Le boss : un tirage dans toutes les séries du monde.
+    const boss = P.buildQuestions(P.findLevel('reveil-boss').level, rng, providers);
+    assert.strictEqual(boss.length, P.BOSS_TAKE);
+    assert.strictEqual(new Set(boss.map(q => q.id)).size, boss.length);
+});
+
+test('chemin : une partie (choix, ordre, bilan)', () => {
+    const rng = seeded(7);
+    const qs = P.buildQuestions(P.findLevel('reveil-2').level, rng, providers);
+    const run = P.createRun('reveil-2', qs);
+    let wrong = 0;
+    while (!run.over) {
+        const q = P.current(run);
+        if (q.kind === 'ordre') {
+            assert.deepStrictEqual(P.answerOrder(run, q.steps.map((s, i) => i)), ['right']);
+            assert.deepStrictEqual(P.answerOrder(run, [0]), [], 'déjà répondu');
+        } else if (wrong < 2) {
+            wrong += 1;
+            assert.deepStrictEqual(P.answerChoice(run, (q.answer + 1) % q.options.length), ['wrong']);
+        } else {
+            assert.deepStrictEqual(P.answerChoice(run, q.answer), ['right']);
+        }
+        P.next(run);
+    }
+    const sum = P.summary(run);
+    assert.strictEqual(sum.total, qs.length);
+    assert.strictEqual(sum.found, qs.length - 2);
+    assert.strictEqual(sum.missed.length, 2);
+    assert.strictEqual(sum.stars, P.starsFor(qs.length - 2, qs.length));
+    assert.ok(sum.won);
+    // Un ordre incomplet ou faux.
+    const ordre = P.fromLesson(L.set('r-netila').questions.find(q => q.type === 'ordre'), rng);
+    const r2 = P.createRun('x', [ordre]);
+    assert.deepStrictEqual(P.answerOrder(r2, [0, 1]), []);
+    assert.deepStrictEqual(P.answerOrder(r2, ordre.pool), ['wrong']);
+});
+
+test('chemin : fiches gagnées', () => {
+    let p = P.recordResult(P.normalizeProgress(null), 'fondations-1', 1, 500);
+    const list = P.earnedFiches(p);
+    assert.strictEqual(list.length, Object.keys(L.FICHES).length);
+    assert.deepStrictEqual(list.filter(f => f.earned).map(f => f.levelId), ['fondations-1']);
+});
+
+test('chemin : branché dans l’application (scripts, écran, catalogue, accueil)', () => {
+    const root = path.join(__dirname, '..');
+    const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    ['js/pathLessons.js', 'js/pathCore.js', 'js/app/path.js'].forEach(src => assert.ok(html.includes('<script src="' + src + '"></script>'), src));
+    assert.ok(html.indexOf('js/pathLessons.js') < html.indexOf('js/pathCore.js'));
+    assert.ok(html.includes('id="screen-path"'));
+    const Cat = require('../js/gamesCatalog.js');
+    assert.strictEqual(Cat.byId('path').open, 'openPath');
+    assert.strictEqual(Cat.SECTIONS[0].id, 'chemin');
+});

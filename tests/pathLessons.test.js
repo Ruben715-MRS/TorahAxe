@@ -1,0 +1,85 @@
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
+const L = require('../js/pathLessons.js');
+
+const all = L.allQuestions();
+const text = v => typeof v === 'string' && v.trim().length > 0 && v === v.trim();
+
+test('leçons du Chemin : identifiants uniques, préfixés par leur série', () => {
+    const ids = all.map(x => x.question.id);
+    assert.strictEqual(new Set(ids).size, ids.length);
+    all.forEach(x => assert.ok(x.question.id.startsWith(x.set + '-'), x.question.id));
+    Object.keys(L.SETS).forEach(id => {
+        assert.ok(text(L.SETS[id].title), id);
+        assert.ok(L.SETS[id].questions.length >= 5, id + ' : au moins cinq questions');
+    });
+});
+
+test('leçons du Chemin : chaque question a son texte, son explication, sa source et son état de relecture', () => {
+    all.forEach(({ question: q }) => {
+        ['q', 'explain', 'src'].forEach(k => assert.ok(text(q[k]), q.id + ' : ' + k));
+        assert.strictEqual(typeof q.review, 'boolean', q.id + ' : review');
+        if (q.doubt !== undefined) assert.ok(text(q.doubt), q.id + ' : doubt');
+        if (q.rite !== undefined) assert.strictEqual(q.rite, 'sefarade', q.id + ' : rite');
+        if (q.type === 'ordre') {
+            assert.ok(Array.isArray(q.steps) && q.steps.length >= 3 && q.steps.length <= 6, q.id + ' : étapes');
+            assert.strictEqual(new Set(q.steps).size, q.steps.length, q.id + ' : étapes en double');
+            q.steps.forEach(s => assert.ok(text(s), q.id));
+            assert.strictEqual(q.choices, undefined);
+        } else {
+            assert.strictEqual(q.type, undefined, q.id + ' : type inconnu');
+            assert.ok(Array.isArray(q.choices) && q.choices.length >= 2 && q.choices.length <= 4, q.id + ' : réponses');
+            assert.strictEqual(new Set(q.choices).size, q.choices.length, q.id + ' : réponses en double');
+            q.choices.forEach(c => assert.ok(text(c), q.id));
+        }
+    });
+});
+
+test('leçons du Chemin : orthographe maison (D.ieu, apostrophe typographique, pas de double espace)', () => {
+    all.forEach(({ question: q }) => {
+        const blob = [q.q, q.explain, q.src].concat(q.choices || q.steps).join(' | ');
+        assert.ok(!/\bDieu\b/.test(blob), q.id + ' : écrire D.ieu');
+        assert.ok(!/'/.test(blob), q.id + ' : apostrophe droite');
+        assert.ok(!/ {2}/.test(blob), q.id + ' : double espace');
+    });
+    Object.keys(L.FICHES).forEach(id => L.FICHES[id].points.concat(L.FICHES[id].src).forEach(s => {
+        assert.ok(text(s), id);
+        assert.ok(!/'/.test(s) && !/\bDieu\b/.test(s), id);
+    }));
+});
+
+test('leçons du Chemin : les fiches ont de deux à cinq points et une source', () => {
+    Object.keys(L.FICHES).forEach(id => {
+        const f = L.FICHES[id];
+        assert.ok(f.points.length >= 2 && f.points.length <= 5, id);
+        assert.ok(text(f.src), id);
+    });
+});
+
+test('leçons du Chemin : la liste de relecture met les doutes en premier', () => {
+    const list = L.reviewList();
+    assert.strictEqual(list.length, all.filter(x => x.question.review).length);
+    const firstPlain = list.findIndex(x => !x.question.doubt);
+    if (firstPlain >= 0) assert.ok(list.slice(firstPlain).every(x => !x.question.doubt));
+    assert.ok(list.some(x => x.question.doubt));
+});
+
+test('leçons du Chemin : l’ordre des bénédictions du matin est celui du siddour séfarade de l’application', () => {
+    const sid = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'siddur', 'birkhot-hachahar.json'), 'utf8'));
+    const plain = sid.segments.join('\n').replace(/<[^>]+>/g, '').replace(/[֑-ׇ]/g, '');
+    // Les mots qui ouvrent chaque bénédiction, sans voyelles.
+    const markers = { 'Al nétilat yadaïm': 'על נטילת ידים', 'Acher yatsar': 'אשר יצר את האדם', 'Elohaï nechama': 'נשמה שנתת בי', 'Hanoten lasékhvi bina': 'הנותן לשכוי', 'Pokéa’h ivrim': 'פוקח עורים' };
+    const q = L.set('r-birkhot').questions.find(x => x.type === 'ordre');
+    const positions = q.steps.map(s => { assert.ok(markers[s], s); const at = plain.indexOf(markers[s]); assert.ok(at >= 0, s + ' : absent du siddour'); return at; });
+    assert.deepStrictEqual(positions, positions.slice().sort((a, b) => a - b));
+    // La note du siddour sur « ché’assa li kol tsorkhi » le 9 Av et à Kippour.
+    assert.ok(plain.includes('בתשעה באב וביום הכיפורים'));
+});
+
+test('leçons du Chemin : la liste de relecture publiée est à jour (node scripts/path_review.js)', () => {
+    const doc = fs.readFileSync(path.join(__dirname, '..', 'docs', 'le-chemin-relecture.md'), 'utf8');
+    const { render } = require('../scripts/path_review.js');
+    assert.strictEqual(doc, render(), 'relancer : node scripts/path_review.js');
+});

@@ -978,6 +978,8 @@
     <script src="js/orderGameCore.js"></script>
     <script src="js/mapGameCore.js"></script>
     <script src="js/dailyGameCore.js"></script>
+    <script src="js/pathLessons.js"></script>
+    <script src="js/pathCore.js"></script>
     <script src="js/gamesCatalog.js"></script>
     <script src="js/progressCore.js"></script>
     <script src="js/personalDatesCore.js"></script>
@@ -1003,6 +1005,7 @@
     <script src="js/app/order-game.js"></script>
     <script src="js/app/map-game.js"></script>
     <script src="js/app/daily-game.js"></script>
+    <script src="js/app/path.js"></script>
     <script src="js/app/progress.js"></script>
     <script src="js/app/personal-dates.js"></script>
     <script src="js/app/omer.js"></script>
@@ -1203,6 +1206,69 @@
             <h3 data-i18n="arcade.over">Partie terminée</h3>
             <p id="dailygame-over-text"></p>
             <p id="dailygame-over-progress"></p>
+        </div>
+    </div>
+
+<div id="screen-path" class="list-screen hidden">
+        <button class="back-btn" id="path-back" onclick="pathBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="path.title">Le Chemin</h2>
+        <p class="modes-header-subtitle" id="path-status" role="status"></p>
+        <div id="path-setup" class="path-home">
+            <p class="tool-small path-subtitle" id="path-subtitle"></p>
+            <div class="path-toolbar">
+                <button type="button" class="btn btn-secondary" onclick="pathOpenFiches()" data-i18n="path.fiches_button">Mon aide-mémoire</button>
+            </div>
+            <div id="path-season" class="path-season hidden" role="note"></div>
+            <div id="path-map" class="path-map"></div>
+            <p class="tool-small path-disclaimer" data-i18n="path.disclaimer">Outil d'étude, pas une décision de halakha : pour une question pratique, demandez à votre Rav. Les réponses suivent l'usage séfarade.</p>
+        </div>
+        <div id="path-play" class="hidden path-play">
+            <p class="tool-small path-play-level" id="path-play-level"></p>
+            <p class="cause-question" id="path-question"></p>
+            <p class="tool-small path-rite hidden" id="path-rite"></p>
+            <p class="path-word" id="path-word" lang="fr"></p>
+            <p class="path-he" id="path-he" lang="he" dir="rtl"></p>
+            <div class="cause-cards" id="path-options"></div>
+            <div class="path-order hidden" id="path-order">
+                <p class="tool-small ordergame-help" data-i18n="path.order_help">Touchez les étapes dans l'ordre ; touchez une étape posée pour la retirer.</p>
+                <ol class="ordergame-slots" id="path-order-slots"></ol>
+                <div class="ordergame-pool" id="path-order-pool" role="group" data-i18n-attr="aria-label:path.pool_aria"></div>
+                <div class="lexgame-actions ordergame-actions" id="path-order-actions">
+                    <button type="button" class="btn" id="path-order-check" onclick="pathOrderCheck()" data-i18n="path.check">Vérifier</button>
+                    <button type="button" class="btn btn-secondary" onclick="pathOrderClear()" data-i18n="path.clear">Tout reprendre</button>
+                </div>
+            </div>
+            <div class="wheel-feedback hidden" id="path-feedback" role="status">
+                <strong id="path-feedback-title"></strong>
+                <p id="path-feedback-text"></p>
+                <p class="tool-small hidden" id="path-feedback-extra"></p>
+                <p class="tool-small hidden" id="path-feedback-note"></p>
+                <div class="lexgame-actions">
+                    <button type="button" class="btn" id="path-next" onclick="pathContinue()"></button>
+                </div>
+            </div>
+        </div>
+        <div class="arcade-over hidden path-over" id="path-over">
+            <p class="path-final-stars" id="path-over-stars" role="img"></p>
+            <h3 id="path-over-title"></h3>
+            <p id="path-over-text"></p>
+            <p id="path-over-progress"></p>
+            <div id="path-over-fiche" class="hidden"></div>
+            <div class="lexgame-actions path-over-actions">
+                <button type="button" class="btn" id="path-over-next"></button>
+                <button type="button" class="btn btn-secondary" id="path-over-retry"></button>
+                <button type="button" class="btn btn-secondary" onclick="pathShowMap()" data-i18n="path.back_to_map">Retour à la carte</button>
+            </div>
+        </div>
+        <div id="path-fiches" class="hidden path-fiches"></div>
+        <div id="path-sheet" class="path-sheet hidden" role="dialog" aria-labelledby="path-sheet-title">
+            <button type="button" class="path-sheet-close" id="path-sheet-close" onclick="pathCloseSheet()" aria-label="Fermer" data-i18n-attr="aria-label:path.close">✕</button>
+            <h3 class="path-sheet-title" id="path-sheet-title"></h3>
+            <p class="path-sheet-stages" id="path-sheet-stages"></p>
+            <p class="path-sheet-best" id="path-sheet-best"></p>
+            <p class="path-sheet-lock hidden" id="path-sheet-lock"></p>
+            <button type="button" class="btn path-sheet-play" id="path-sheet-play"></button>
+            <button type="button" class="btn btn-secondary hidden path-sheet-fiche" id="path-sheet-fiche" data-i18n="path.see_fiche">Revoir la fiche</button>
         </div>
     </div>
 

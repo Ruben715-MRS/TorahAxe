@@ -19,6 +19,7 @@
 
     // Les rayons de l'onglet « Jouer », dans l'ordre. Un rayon sans jeu n'est pas affiché.
     var SECTIONS = [
+        { id: 'chemin', title: 'Le Chemin' },
         { id: 'daily', title: 'Chaque jour' },
         { id: 'hebreu', title: 'Hébreu et araméen' },
         { id: 'tanakh', title: 'Tanakh' },
@@ -30,6 +31,8 @@
 
     // L'ordre de cette liste est celui des lignes dans chaque rayon.
     var GAMES = [
+        // Le Chemin : le parcours guidé, monde après monde (js/pathCore.js, écran js/app/path.js). Ses parties comptent pour la halakha.
+        { id: 'path', open: 'openPath', domain: 'halakha', section: 'chemin', he: 'הדרך', fr: 'Le Chemin', desc: 'Pas à pas, monde après monde : les fondations, puis la halakha de la journée, de Chabbat, de l\'année et de la maison', kw: 'chemin parcours niveaux mondes étoiles halakha halakhot lois choulhan aroukh pas à pas apprendre débuter fondations torah orale réveil modé ani nétilat yadaïm ablution mains acher yatsar bénédictions du matin aide-mémoire fiches' },
         { id: 'dailygame', open: 'openDailyGame', domain: 'halakha', section: 'daily', he: 'אתגר', fr: 'Défi du jour', desc: 'Cinq questions du jour : calendrier, étude du jour, hilloula, montée du jour et quiz de la paracha', kw: 'jeu défi quotidien jour date paracha daf yomi mois fête téhilim' },
         { id: 'review', open: 'openReview', domain: 'hebreu', section: 'daily', he: 'חזרה', fr: 'À réviser aujourd\'hui', desc: 'Mots du Tanakh et de la Guémara à revoir aujourd\'hui, en une seule séance', kw: 'réviser révision répétition espacée rappel mémoire jeu' },
         { id: 'letgame', open: 'openLetGame', domain: 'hebreu', section: 'hebreu', he: 'אותיות', fr: 'Lettres et lecture', desc: 'Des jeux pour reconnaître l\'alphabet, les voyelles et le Rachi', kw: 'jeu clavier écrire mots syllabes chasse lecture rachi rashi alphabet lettres voyelles syllabes hébreu alef bet intrus paires lecture débutant ressemblance', screen: { setup: [{ part: 'sections' }, { part: 'el', tag: 'div', id: 'modes', cls: 'lexgame-levels', attrs: { role: 'group', 'data-i18n-attr': 'aria-label:letgame.level_aria' } }, { part: 'start' }, { part: 'how', keys: ['how'] }], play: [{ part: 'question' }, { part: 'el', tag: 'div', id: 'board', cls: 'let-board' }, { part: 'feedback', body: ['text', 'note'] }] } },

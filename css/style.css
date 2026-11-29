@@ -19038,3 +19038,61 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .rashiscript-box .ben-rites { margin: 4px 0 8px; }
 .rashiscript-label { margin: 0; }
 .rashiscript-note { margin: 4px 0 0; }
+
+/* =========================================================================
+   LE CHEMIN DE TORAHAXE (js/app/path.js) : ce qui s'ajoute à la carte héritée (.path-map, .path-track, .path-node, .path-sheet)
+   ========================================================================= */
+.path-home { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.path-subtitle { margin: 0 0 8px; text-align: center; }
+.path-toolbar { display: flex; justify-content: center; margin: 0 0 12px; }
+.path-disclaimer { max-width: 420px; margin: 0 auto 220px; padding: 0 16px; text-align: center; }
+.path-map { padding-bottom: 16px; }
+
+/* Le monde du moment (la fête qui approche). */
+.path-season { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 404px; box-sizing: border-box; margin: 0 0 14px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--favorite-yellow); background: var(--surface); color: var(--text-dark); box-shadow: var(--card-shadow); }
+.path-season.hidden { display: none; }
+.path-season-icon { font-size: 28px; }
+.path-season-text { display: flex; flex-direction: column; gap: 2px; }
+.path-season-text strong { font-size: 15px; }
+.path-season-text small { font-size: 13px; color: var(--muted-text); line-height: 1.35; }
+
+/* Les arcs (Les fondations, Ma journée…) et les mondes annoncés. */
+.path-arc + .path-arc { margin-top: 26px; }
+.path-arc-title { margin: 0 0 10px; text-align: center; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-text); }
+.path-arc .path-world + .path-world, .path-arc .path-soon-card + .path-world { margin-top: 18px; }
+.path-soon-card { padding: 12px 14px; border-radius: 14px; border: 1px dashed var(--border-soft); background: var(--surface-2); color: var(--text-dark); }
+.path-soon-kicker { margin: 0 0 8px; font-size: 12px; font-weight: 700; color: var(--muted-text); text-transform: uppercase; letter-spacing: 0.06em; }
+.path-soon-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.path-soon-list li { display: flex; align-items: flex-start; gap: 10px; }
+.path-soon-icon { font-size: 20px; line-height: 1.2; filter: grayscale(0.4); }
+.path-soon-list strong { display: block; font-size: 14px; }
+.path-soon-list small { display: block; font-size: 12px; line-height: 1.35; color: var(--muted-text); }
+.path-world-note.is-season { color: var(--text-dark); font-weight: 600; }
+.path-sheet-best.is-rule { font-weight: 400; color: var(--muted-text); }
+.path-sheet-fiche { display: block; margin: 8px auto 0; min-width: 200px; }
+
+/* La partie. */
+.path-play { width: 100%; max-width: 560px; box-sizing: border-box; padding: 0 16px; }
+.path-play-level { margin: 0 0 10px; text-align: center; font-weight: 600; }
+.path-rite { margin: -6px 0 10px; text-align: center; font-style: italic; }
+.path-word { margin: 0 0 4px; text-align: center; font-size: 24px; font-weight: 700; color: var(--text-dark); }
+.path-word:empty, .path-he:empty { display: none; }
+.path-he { margin: 0 0 12px; text-align: center; font-size: 22px; color: var(--muted-text); }
+.path-order { margin-top: 4px; }
+#path-play .wheel-feedback { margin-top: 12px; }
+#path-feedback strong { display: block; margin-bottom: 4px; }
+#path-options .lexgame-option { text-align: left; line-height: 1.35; }
+
+/* Le bilan et les fiches (« Mon aide-mémoire »). */
+.path-over { text-align: center; }
+.path-over-actions { flex-wrap: wrap; justify-content: center; }
+.path-fiches { width: 100%; max-width: 560px; box-sizing: border-box; padding: 0 16px 40px; }
+.path-fiches-intro { margin: 0 0 14px; text-align: center; }
+.path-fiches .path-arc-title { margin-top: 18px; }
+.path-fiche { margin: 12px 0 0; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border-soft); border-left: 5px solid var(--favorite-yellow); background: var(--surface); color: var(--text-dark); text-align: left; box-shadow: var(--card-shadow); }
+.path-fiche.is-focus { border-color: var(--favorite-yellow); }
+.path-fiche.is-locked { border-left-color: var(--border-soft); color: var(--muted-text); font-size: 14px; box-shadow: none; background: var(--surface-2); }
+.path-fiche-kicker { margin: 0 0 4px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted-text); }
+.path-fiche-title { margin: 0 0 8px; font-size: 16px; }
+.path-fiche ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.45; }
+.path-fiche-src { margin: 10px 0 0; font-size: 12px; color: var(--muted-text); }

@@ -86,6 +86,7 @@ const HOME_LAYOUT = {
         // Les rayons de jeux viennent du catalogue (GamesCatalog.SECTIONS) ; « Chaque jour » y ajoute la progression, qui n'est pas un jeu.
         ...GamesCatalog.SECTIONS.map(sec => {
             const ids = GamesCatalog.inSection(sec.id).map(g => g.id);
+            if (sec.id === 'chemin') return { title: sec.title, as: 'rows', ids: ids, subs: () => ({ path: typeof pathHomeDesc === 'function' ? pathHomeDesc() : HOME_ENTRIES.path.desc }) };
             if (sec.id !== 'daily') return { title: sec.title, as: 'rows', ids: ids };
             return { title: sec.title, as: 'rows', ids: ids.concat('progress'), subs: () => ({ dailygame: homeDailyDesc(), review: homeReviewDesc(), progress: homeProgressDesc() }) };
         }),
@@ -796,6 +797,16 @@ function homeGamesSection(content, day) {
         }
         if (row.childElementCount === 1) row.firstChild.classList.add('home-card-wide');
         if (row.childElementCount) content.appendChild(row);
+    }
+
+    // Le Chemin : le prochain niveau, un clic.
+    if (typeof pathCardParts === 'function') {
+        const path = hEl('div', 'home-cards');
+        const parts = pathCardParts();
+        const card = homeInfoCard(t('path.card_label'), parts.value, parts.sub, () => openPath('screen-main'));
+        card.classList.add('home-card-wide');
+        path.appendChild(card);
+        content.appendChild(path);
     }
 
     // Le quiz de la paracha de la semaine, s'il existe : trois niveaux, un clic.

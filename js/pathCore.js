@@ -1,0 +1,380 @@
+// =========================================================================
+// === TORAHAXE — LE CHEMIN (הדרך) : MONDES, NIVEAUX, ÉTOILES, DÉBLOCAGE (pur, sans DOM, testé) ===
+// =========================================================================
+// « Halakha » vient de halakh, « marcher » : le Chemin est un parcours commun que tous les joueurs suivent dans le même ordre, celui de la vie juive :
+// les FONDATIONS (Monde 0), puis MA JOURNÉE (du réveil au soir), CHABBAT, L'ANNÉE (les fêtes, dans l'ordre de Tichri) et MA MAISON (cacheroute, mézouza,
+// tsédaka, parole, famille). Chaque monde a quelques NIVEAUX puis un BOSS ; le Tanakh et l'histoire sont dans des ÎLES rattachées au monde qu'elles
+// éclairent (la sortie d'Égypte à Pessah, les Hasmonéens à ’Hanouka…). Le plan complet et ses raisons : docs/le-chemin.md.
+//
+// Ce module ne touche ni au DOM ni au stockage : il dit quels mondes et niveaux existent, ce qui est ouvert, combien d'étoiles vaut une partie, quel est
+// le « monde du moment » (celui de la fête qui approche, ouvert même s'il n'est pas encore atteint) et compose les questions d'un niveau à partir des
+// séries rédigées (js/pathLessons.js) et des jeux existants (js/transmissionGameCore.js…). L'écran est dans js/app/path.js.
+//
+// Un monde « soon » est annoncé sur la carte mais pas encore jouable (son contenu n'est pas écrit). Les identifiants des niveaux (`reveil-2`,
+// `reveil-boss`) servent de clés à la progression enregistrée : ne pas les renommer, ne pas réordonner les niveaux d'un monde jouable.
+
+(function (root, factory) {
+    if (typeof module === 'object' && module.exports) module.exports = factory(require('./pathLessons.js'));
+    else root.PathCore = factory(root.PathLessons);
+}(typeof self !== 'undefined' ? self : this, function (Lessons) {
+    'use strict';
+
+    var MAX_STARS = 3;
+    var BOSS_TAKE = 10;            // questions d'un boss
+    var SEASON_LEAD_DAYS = 30;     // le monde d'une fête s'ouvre ce nombre de jours avant elle (et pendant)
+    var ISLAND_OPENS_AFTER = 2;    // une île s'ouvre quand ce nombre de niveaux de son monde d'attache est réussi
+    // Les seuils des étoiles : la part de bonnes réponses. En dessous du premier, le niveau est à refaire.
+    var STAR_RATIOS = [0.6, 0.8, 1];
+
+    function lesson(sets, take) {
+        var list = typeof sets === 'string' ? [sets] : sets;
+        return take ? { mode: 'lecon', sets: list, take: take } : { mode: 'lecon', sets: list };
+    }
+    // Des questions tirées d'un jeu existant (son moteur pur), sur une de ses séries.
+    function game(id, section, take) { return { mode: 'jeu', game: id, section: section, take: take }; }
+
+    var ARCS = [
+        { id: 'fondations', title: 'Les fondations' },
+        { id: 'journee', title: 'Ma journée' },
+        { id: 'chabbat', title: 'Chabbat' },
+        { id: 'annee', title: 'L’année' },
+        { id: 'maison', title: 'Ma maison et les autres' }
+    ];
+
+    // Les mondes du chemin principal, dans l'ordre. `levels` : les niveaux ordinaires (le boss est ajouté par levelsOf) ; un monde `soon` n'a que des titres.
+    // `feast` : l'identifiant de la fête (js/hebrewCalendarCore.js) qui fait de ce monde le « monde du moment ».
+    var WORLDS = [
+        {
+            id: 'fondations', arc: 'fondations', icon: '📜', title: 'Les fondations', skippable: true,
+            levels: [
+                { title: 'Torah écrite, Torah orale', stages: [lesson('f-torah')] },
+                { title: 'La chaîne de la transmission', stages: [lesson('f-chaine'), game('trgame', 'avot', 2)] },
+                { title: 'Les grands livres de la halakha', stages: [lesson('f-livres')] },
+                { title: 'Qu’est-ce qu’une halakha ?', stages: [lesson('f-halakha')] }
+            ],
+            boss: { title: 'Le grand examen des fondations', stages: [lesson(['f-torah', 'f-chaine', 'f-livres', 'f-halakha'], 8), game('trgame', 'avot', 2)] }
+        },
+        {
+            id: 'reveil', arc: 'journee', icon: '🌅', title: 'Le réveil',
+            levels: [
+                { title: 'Se lever comme un lion', stages: [lesson('r-lever')] },
+                { title: 'L’ablution du matin', stages: [lesson('r-netila')] },
+                { title: 'Les autres ablutions', stages: [lesson('r-ablutions')] },
+                { title: 'Les bénédictions du matin', stages: [lesson('r-birkhot')] }
+            ],
+            boss: { title: 'Le matin, de A à Z', stages: [lesson(['r-lever', 'r-netila', 'r-ablutions', 'r-birkhot'], BOSS_TAKE)] }
+        },
+        { id: 'talith', arc: 'journee', icon: '🧶', title: 'Talith et Téfilines', soon: true, levels: ['Les tsitsit', 'Le talith', 'Ce que contiennent les téfilines', 'Mettre les téfilines'] },
+        { id: 'priere', arc: 'journee', icon: '🙏', title: 'La prière', soon: true, levels: ['Les trois prières', 'Le Chéma', 'La Amida', 'Amen, Kaddich, Kedoucha', 'La prière des femmes'] },
+        { id: 'table', arc: 'journee', icon: '🍞', title: 'À table', soon: true, levels: ['Les six bénédictions', 'Qui passe en premier ?', 'Les bénédictions finales', 'Le pain et le Birkat haMazon'] },
+        { id: 'etude', arc: 'journee', icon: '📖', title: 'L’étude et le soir', soon: true, levels: ['L’obligation d’étudier', 'Respecter les livres saints', 'Le Chéma du coucher'] },
+
+        { id: 'chabbat-accueil', arc: 'chabbat', icon: '🕯️', title: 'Accueillir Chabbat', soon: true, levels: ['Préparer Chabbat', 'Les bougies', 'Le Kiddouch', 'Les repas', 'Un jour à part'] },
+        { id: 'chabbat-travaux', arc: 'chabbat', icon: '🔥', title: 'Les travaux interdits', soon: true, levels: ['Les 39 travaux', 'Le feu et l’électricité', 'Cuisiner et réchauffer', 'Trier', 'Couper, laver, écrire'] },
+        { id: 'chabbat-fin', arc: 'chabbat', icon: '🍷', title: 'Porter, mouktsé, Havdala', soon: true, levels: ['Porter et l’érouv', 'Le mouktsé', 'La santé et le danger', 'La sortie de Chabbat'] },
+        { id: 'yom-tov', arc: 'chabbat', icon: '🎉', title: 'Yom Tov', soon: true, levels: ['Ce qui change par rapport à Chabbat', 'Cuisiner le jour de fête', 'La joie de la fête', 'Le deuxième jour en diaspora'] },
+
+        { id: 'tichri', arc: 'annee', icon: '🍯', title: 'Roch Hachana et Kippour', feast: 'rosh', soon: true, levels: ['Elloul et les Seli’hot', 'Le chofar', 'Les dix jours de téchouva', 'Kippour'] },
+        { id: 'souccot', arc: 'annee', icon: '🌿', title: 'Souccot', feast: 'souccot', soon: true, levels: ['La soucca', 'Les quatre espèces', 'Hochaana Rabba', 'Sim’hat Torah'] },
+        { id: 'hanouka', arc: 'annee', icon: '🕎', title: '’Hanouka', feast: 'hanouka', soon: true, levels: ['Le miracle', 'Où et quand allumer', 'Les bénédictions', 'Le 10 Tévet'] },
+        { id: 'pourim', arc: 'annee', icon: '🎭', title: 'Pourim', feast: 'pourim', soon: true, levels: ['Le jeûne d’Esther', 'La Méguila', 'Le festin', 'Les dons et les colis'] },
+        { id: 'pessah', arc: 'annee', icon: '🫓', title: 'Pessah', feast: 'pessah', soon: true, levels: ['Le ’hamets', 'La recherche et la vente', 'Le Séder', '’Hol hamo’èd'] },
+        { id: 'chavouot', arc: 'annee', icon: '🌾', title: 'L’Omer et Chavouot', feast: 'chavouot', soon: true, levels: ['Compter l’Omer', 'Le deuil de l’Omer', 'Chavouot'] },
+        { id: 'jeunes', arc: 'annee', icon: '🕍', title: 'Les jeûnes et les trois semaines', feast: 'tamouz17', soon: true, levels: ['Le 17 Tamouz', 'Les neuf jours', 'Le 9 Av'] },
+
+        { id: 'cacheroute', arc: 'maison', icon: '🥩', title: 'La cacheroute', soon: true, levels: ['Les animaux permis', 'Le lait et la viande', 'La vaisselle', 'Pain, vin et fromage', 'Fruits et légumes'] },
+        { id: 'mezouza', arc: 'maison', icon: '🚪', title: 'Mézouza et chaatnez', soon: true, levels: ['La mézouza', 'Où et comment la fixer', 'Le chaatnez'] },
+        { id: 'tsedaka', arc: 'maison', icon: '🪙', title: 'La tsédaka', soon: true, levels: ['Donner', 'Le maasser', 'Les degrés de la tsédaka'] },
+        { id: 'parole', arc: 'maison', icon: '🗣️', title: 'La parole', soon: true, levels: ['La médisance', 'Le colportage', 'Blesser par la parole', 'La vérité'] },
+        { id: 'famille', arc: 'maison', icon: '👪', title: 'Parents, maîtres et enfants', soon: true, levels: ['Honorer ses parents', 'Respecter les Sages', 'Éduquer ses enfants'] }
+    ];
+
+    // Les îles : le Tanakh et l'histoire, rattachés au monde qu'ils éclairent. Toutes à écrire ; elles réutiliseront les jeux existants (quiz de la paracha,
+    // verset en désordre, carte, Qui suis-je ?).
+    var ISLANDS = [
+        { id: 'ile-patriarches', parent: 'priere', icon: '⛺', title: 'Les Patriarches et la prière', soon: true },
+        { id: 'ile-creation', parent: 'chabbat-accueil', icon: '🌍', title: 'La Création et le Chabbat', soon: true },
+        { id: 'ile-akeda', parent: 'tichri', icon: '🐏', title: 'La Akéda et Yona', soon: true },
+        { id: 'ile-desert', parent: 'souccot', icon: '☁️', title: 'Le désert et les nuées', soon: true },
+        { id: 'ile-hasmoneens', parent: 'hanouka', icon: '🛡️', title: 'Les Hasmonéens', soon: true },
+        { id: 'ile-esther', parent: 'pourim', icon: '👑', title: 'La Méguila d’Esther', soon: true },
+        { id: 'ile-egypte', parent: 'pessah', icon: '🌊', title: 'La sortie d’Égypte', soon: true },
+        { id: 'ile-sinai', parent: 'chavouot', icon: '⛰️', title: 'Le Sinaï et Ruth', soon: true },
+        { id: 'ile-temples', parent: 'jeunes', icon: '🏛️', title: 'Les deux Temples', soon: true }
+    ];
+
+    var BY_ID = {};
+    WORLDS.concat(ISLANDS).forEach(function (w) { BY_ID[w.id] = w; });
+
+    function findWorld(id) { return BY_ID[id] || null; }
+    function mainWorlds() { return WORLDS.slice(); }
+    function islandsOf(world) { return ISLANDS.filter(function (i) { return i.parent === world.id; }); }
+    function isPlayable(world) { return !!world && !world.soon && Array.isArray(world.levels) && world.levels.length > 0; }
+
+    // Les niveaux d'un monde jouable, boss compris (le dernier) : [{ id, n, title, stages, boss }]. Un monde annoncé n'en a pas.
+    function levelsOf(world) {
+        if (!isPlayable(world)) return [];
+        var out = world.levels.map(function (l, i) { return { id: world.id + '-' + (i + 1), n: i + 1, title: l.title, stages: l.stages, boss: false, world: world.id }; });
+        out.push({ id: world.id + '-boss', n: out.length + 1, title: world.boss.title, stages: world.boss.stages, boss: true, world: world.id });
+        return out;
+    }
+
+    // Le titre des niveaux, jouables ou annoncés.
+    function levelTitles(world) {
+        if (isPlayable(world)) return levelsOf(world).map(function (l) { return l.title; });
+        return (world.levels || []).slice();
+    }
+
+    function findLevel(levelId) {
+        for (var i = 0; i < WORLDS.length; i++) {
+            var levels = levelsOf(WORLDS[i]);
+            for (var j = 0; j < levels.length; j++) if (levels[j].id === levelId) return { world: WORLDS[i], level: levels[j] };
+        }
+        return null;
+    }
+
+    // --- La progression ----------------------------------------------------------------------------------------------------------------------------
+    // { v: 1, levels: { <niveau>: { stars, best, plays } }, skipped: [<monde>] } ; tout ce qui est mal formé est ignoré.
+    function normalizeProgress(raw) {
+        var out = { v: 1, levels: {}, skipped: [] };
+        if (!raw || typeof raw !== 'object') return out;
+        var levels = raw.levels && typeof raw.levels === 'object' ? raw.levels : {};
+        Object.keys(levels).forEach(function (id) {
+            var e = levels[id];
+            if (!e || typeof e !== 'object') return;
+            var stars = Math.max(0, Math.min(MAX_STARS, Math.floor(Number(e.stars) || 0)));
+            out.levels[id] = { stars: stars, best: Math.max(0, Math.floor(Number(e.best) || 0)), plays: Math.max(0, Math.floor(Number(e.plays) || 0)) };
+        });
+        if (Array.isArray(raw.skipped)) out.skipped = raw.skipped.filter(function (id) { return typeof id === 'string' && BY_ID[id]; });
+        return out;
+    }
+
+    function starsOf(progress, levelId) {
+        var e = progress.levels[levelId];
+        return e ? e.stars : 0;
+    }
+
+    // Les étoiles d'une partie : `found` bonnes réponses sur `total`.
+    function starsFor(found, total) {
+        if (!total) return 0;
+        var ratio = found / total;
+        var stars = 0;
+        STAR_RATIOS.forEach(function (r, i) { if (ratio >= r - 1e-9) stars = i + 1; });
+        return stars;
+    }
+
+    // Enregistre une partie : on garde le meilleur nombre d'étoiles et le meilleur score.
+    function recordResult(progress, levelId, stars, score) {
+        var out = normalizeProgress(progress);
+        var e = out.levels[levelId] || { stars: 0, best: 0, plays: 0 };
+        out.levels[levelId] = { stars: Math.max(e.stars, stars), best: Math.max(e.best, score || 0), plays: e.plays + 1 };
+        return out;
+    }
+
+    // « Je connais déjà » : le monde suivant s'ouvre sans finir celui-ci (Monde 0 seulement).
+    function skipWorld(progress, worldId) {
+        var out = normalizeProgress(progress);
+        var w = findWorld(worldId);
+        if (w && w.skippable && out.skipped.indexOf(worldId) < 0) out.skipped.push(worldId);
+        return out;
+    }
+
+    function worldStars(world, progress) {
+        return levelsOf(world).reduce(function (sum, l) { return sum + starsOf(progress, l.id); }, 0);
+    }
+    function worldMaxStars(world) { return levelsOf(world).length * MAX_STARS; }
+    function worldDone(world, progress) {
+        var levels = levelsOf(world);
+        return levels.length > 0 && starsOf(progress, levels[levels.length - 1].id) > 0;
+    }
+    function levelsCleared(world, progress) {
+        return levelsOf(world).filter(function (l) { return !l.boss && starsOf(progress, l.id) > 0; }).length;
+    }
+
+    // Un monde est ouvert : le premier, toujours ; un autre, quand le monde jouable qui le précède est fini (son boss réussi) ou passé (« je connais
+    // déjà »). Les mondes annoncés ne comptent pas comme une étape : le monde jouable suivant s'ouvre après le dernier monde jouable fini.
+    // `season` : l'identifiant du monde du moment (voir seasonOf), ouvert quoi qu'il arrive.
+    function isWorldUnlocked(world, progress, season) {
+        if (!isPlayable(world)) return false;
+        if (world.parent) {
+            var parent = findWorld(world.parent);
+            return isWorldUnlocked(parent, progress, season) && levelsCleared(parent, progress) >= ISLAND_OPENS_AFTER;
+        }
+        if (season && season === world.id) return true;
+        var idx = WORLDS.indexOf(world);
+        for (var i = idx - 1; i >= 0; i--) {
+            var prev = WORLDS[i];
+            if (!isPlayable(prev)) continue;
+            return worldDone(prev, progress) || progress.skipped.indexOf(prev.id) >= 0;
+        }
+        return true;
+    }
+
+    // Un niveau est ouvert quand son monde l'est et que le niveau précédent est réussi (au moins une étoile).
+    function isUnlocked(world, levelId, progress, season) {
+        if (!isWorldUnlocked(world, progress, season)) return false;
+        var levels = levelsOf(world);
+        for (var i = 0; i < levels.length; i++) {
+            if (levels[i].id === levelId) return i === 0 || starsOf(progress, levels[i - 1].id) > 0;
+        }
+        return false;
+    }
+
+    // Le niveau à jouer ensuite : le premier niveau ouvert et pas encore réussi, monde après monde ; null si tout est fait.
+    function nextTarget(progress, season) {
+        for (var i = 0; i < WORLDS.length; i++) {
+            var w = WORLDS[i];
+            if (!isWorldUnlocked(w, progress, season)) continue;
+            var levels = levelsOf(w);
+            for (var j = 0; j < levels.length; j++) {
+                if (starsOf(progress, levels[j].id) === 0 && isUnlocked(w, levels[j].id, progress, season)) return { worldId: w.id, levelId: levels[j].id };
+            }
+        }
+        return null;
+    }
+
+    function totalStars(progress) { return WORLDS.reduce(function (s, w) { return s + worldStars(w, progress); }, 0); }
+    function totalMaxStars() { return WORLDS.reduce(function (s, w) { return s + worldMaxStars(w); }, 0); }
+
+    // --- Le monde du moment --------------------------------------------------------------------------------------------------------------------------
+    // `feasts` : [{ id, fixed, last }] (js/hebrewCalendarCore.js, feastsOf, sur l'année en cours et la suivante) ; `today` : le jour (nombre de jours fixe).
+    // Renvoie { worldId, feast, days, ongoing, playable } pour la fête la plus proche qui a un monde, si elle est dans moins de SEASON_LEAD_DAYS jours ou
+    // en cours ; null sinon. `playable` : faux tant que le monde n'est qu'annoncé (l'écran peut alors dire « bientôt »).
+    function seasonOf(feasts, today) {
+        var best = null;
+        (feasts || []).forEach(function (f) {
+            var world = WORLDS.filter(function (w) { return w.feast === f.id; })[0];
+            if (!world) return;
+            var last = typeof f.last === 'number' ? f.last : f.fixed;
+            if (last < today) return;
+            var days = f.fixed - today;
+            if (days > SEASON_LEAD_DAYS) return;
+            if (!best || f.fixed < best.fixed) best = { worldId: world.id, feast: f.id, fixed: f.fixed, days: Math.max(0, days), ongoing: days <= 0, playable: isPlayable(world) };
+        });
+        if (best) delete best.fixed;
+        return best;
+    }
+
+    // --- Les questions d'un niveau ------------------------------------------------------------------------------------------------------------------
+    function shuffle(list, rng) {
+        var random = rng || Math.random;
+        var out = list.slice();
+        for (var i = out.length - 1; i > 0; i--) {
+            var j = Math.floor(random() * (i + 1));
+            var tmp = out[i]; out[i] = out[j]; out[j] = tmp;
+        }
+        return out;
+    }
+
+    // Une question rédigée, prête à jouer. Choix : { kind: 'choix', id, q, options: [{ label }], answer, explain, src, rite } (réponses mélangées).
+    // Ordre : { kind: 'ordre', id, q, steps (le bon ordre), pool (les indices des étapes, mélangés), explain, src, rite }.
+    function fromLesson(raw, rng) {
+        if (raw.type === 'ordre') {
+            var idx = raw.steps.map(function (s, i) { return i; });
+            var pool = shuffle(idx, rng);
+            // Jamais déjà dans l'ordre : on échange les deux premières si le hasard l'a voulu.
+            if (pool.every(function (v, i) { return v === i; })) { pool[0] = 1; pool[1] = 0; }
+            return { kind: 'ordre', id: raw.id, q: raw.q, steps: raw.steps.slice(), pool: pool, explain: raw.explain, src: raw.src, rite: raw.rite || null };
+        }
+        var order = shuffle(raw.choices.map(function (c, i) { return i; }), rng);
+        return {
+            kind: 'choix', id: raw.id, q: raw.q, options: order.map(function (i) { return { label: raw.choices[i] }; }),
+            answer: order.indexOf(0), explain: raw.explain, src: raw.src, rite: raw.rite || null
+        };
+    }
+
+    // Les questions d'un niveau, mélangées. `providers` : { <jeu>: function (section, take, rng) → questions au format de js/quizCore.js } ; un jeu
+    // sans fournisseur est ignoré (le niveau reste jouable avec ses questions rédigées).
+    function buildQuestions(level, rng, providers) {
+        var out = [];
+        (level.stages || []).forEach(function (stage) {
+            if (stage.mode === 'lecon') {
+                var pool = [];
+                stage.sets.forEach(function (id) { var s = Lessons.set(id); if (s) pool = pool.concat(s.questions); });
+                var picked = stage.take ? shuffle(pool, rng).slice(0, stage.take) : pool;
+                picked.forEach(function (raw) { out.push(fromLesson(raw, rng)); });
+            } else if (stage.mode === 'jeu') {
+                var make = providers && providers[stage.game];
+                var list = make ? make(stage.section, stage.take, rng) || [] : [];
+                list.slice(0, stage.take).forEach(function (q, i) {
+                    out.push({ kind: 'jeu', game: stage.game, id: stage.game + '-' + (q.id || i), raw: q, options: q.options, answer: q.answer });
+                });
+            }
+        });
+        return shuffle(out, rng);
+    }
+
+    // --- Une partie ------------------------------------------------------------------------------------------------------------------------------------
+    var POINTS = 100;
+    function createRun(levelId, questions) {
+        return { levelId: levelId, questions: questions, index: 0, score: 0, found: 0, resolved: null, picked: null, results: [], over: !questions.length };
+    }
+    function current(run) { return run.questions[run.index] || null; }
+
+    function settle(run, right, detail) {
+        var q = current(run);
+        run.resolved = right ? 'right' : 'wrong';
+        if (right) { run.score += POINTS; run.found += 1; }
+        run.results.push({ id: q.id, right: right, detail: detail });
+        return [run.resolved];
+    }
+
+    // Une réponse à une question à choix (ou tirée d'un jeu) : l'indice de la proposition. ['right'], ['wrong'], ou [] si rien ne se passe.
+    function answerChoice(run, choice) {
+        var q = current(run);
+        if (run.over || !q || run.resolved || q.kind === 'ordre' || !(choice >= 0 && choice < q.options.length)) return [];
+        run.picked = choice;
+        return settle(run, choice === q.answer, choice);
+    }
+
+    // Une réponse à une question « dans l'ordre » : la suite des indices d'étapes choisie, complète.
+    function answerOrder(run, order) {
+        var q = current(run);
+        if (run.over || !q || run.resolved || q.kind !== 'ordre' || !Array.isArray(order) || order.length !== q.steps.length) return [];
+        run.picked = order.slice();
+        return settle(run, order.every(function (v, i) { return v === i; }), order.slice());
+    }
+
+    // Question suivante : ['done'] à la fin, [] sinon.
+    function next(run) {
+        if (run.over || !run.resolved) return [];
+        run.resolved = null;
+        run.picked = null;
+        run.index += 1;
+        if (run.index >= run.questions.length) { run.over = true; return ['done']; }
+        return [];
+    }
+
+    // Le bilan d'une partie terminée : { stars, won, score, max, found, total, missed: [ids des questions ratées] }.
+    function summary(run) {
+        var total = run.questions.length;
+        var stars = starsFor(run.found, total);
+        return {
+            stars: stars, won: stars > 0, score: run.score, max: total * POINTS, found: run.found, total: total,
+            missed: run.results.filter(function (r) { return !r.right; }).map(function (r) { return r.id; })
+        };
+    }
+
+    // Les fiches que le joueur a gagnées (niveaux réussis qui en ont une), dans l'ordre du Chemin : [{ levelId, world, title, fiche }].
+    function earnedFiches(progress) {
+        var out = [];
+        WORLDS.forEach(function (w) {
+            levelsOf(w).forEach(function (l) {
+                var f = Lessons.fiche(l.id);
+                if (f) out.push({ levelId: l.id, world: w, title: l.title, fiche: f, earned: starsOf(progress, l.id) > 0 });
+            });
+        });
+        return out;
+    }
+
+    return {
+        MAX_STARS: MAX_STARS, BOSS_TAKE: BOSS_TAKE, SEASON_LEAD_DAYS: SEASON_LEAD_DAYS, ISLAND_OPENS_AFTER: ISLAND_OPENS_AFTER, STAR_RATIOS: STAR_RATIOS, POINTS: POINTS,
+        ARCS: ARCS, WORLDS: WORLDS, ISLANDS: ISLANDS,
+        findWorld: findWorld, mainWorlds: mainWorlds, islandsOf: islandsOf, isPlayable: isPlayable, levelsOf: levelsOf, levelTitles: levelTitles, findLevel: findLevel,
+        normalizeProgress: normalizeProgress, starsOf: starsOf, starsFor: starsFor, recordResult: recordResult, skipWorld: skipWorld,
+        worldStars: worldStars, worldMaxStars: worldMaxStars, worldDone: worldDone, levelsCleared: levelsCleared,
+        isWorldUnlocked: isWorldUnlocked, isUnlocked: isUnlocked, nextTarget: nextTarget, totalStars: totalStars, totalMaxStars: totalMaxStars,
+        seasonOf: seasonOf, shuffle: shuffle, fromLesson: fromLesson, buildQuestions: buildQuestions,
+        createRun: createRun, current: current, answerChoice: answerChoice, answerOrder: answerOrder, next: next, summary: summary, earnedFiches: earnedFiches
+    };
+}));

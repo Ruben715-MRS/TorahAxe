@@ -1,6 +1,14 @@
 # TorahAxe
 L'application tout-en-un de la vie juive et de l'étude de la Torah.
 
+## Le Chemin (הדרך)
+
+Un parcours guidé, monde après monde, dans l'ordre de la vie juive : les fondations, puis la journée, Chabbat, l'année et la maison
+(onglet « Jouer », et une carte dans « Aujourd'hui »). Étoiles, boss, « monde du moment » (celui de la fête qui approche) et un aide-mémoire
+qui se remplit à chaque niveau réussi. Règles : `js/pathCore.js` ; questions et fiches, rédigées pour l'application avec leurs sources :
+`js/pathLessons.js` ; écran : `js/app/path.js`. Le plan complet : `docs/le-chemin.md`. Les questions à faire relire par un rav :
+`docs/le-chemin-relecture.md` (`node scripts/path_review.js`).
+
 ## Widgets de l'iPhone et de l'iPad (WidgetKit)
 
 Une extension WidgetKit, `ios/App/TorahAxeWidgets` (Swift, SwiftUI), pour iOS 17 et suivants (l'app reste compatible avec iOS 15).
