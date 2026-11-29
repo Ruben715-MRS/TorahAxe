@@ -80,8 +80,8 @@ disponible à part.
 
 | | Monde | Niveaux | Île |
 |---|---|---|---|
-| ⏳ | 🍯 Roch Hachana et Kippour | Elloul et les Seli'hot · Le chofar · Les dix jours de téchouva · Kippour | 🐏 La Akéda et Yona |
-| ⏳ | 🌿 Souccot | La soucca · Les quatre espèces · Hochaana Rabba · Sim'hat Torah | ☁️ Le désert et les nuées |
+| ✅ | 🍯 **Roch Hachana et Kippour** (OH 581 à 624) | Elloul et les Seli'hot · Roch Hachana · Les dix jours de téchouva · Kippour · 👑 Le jour du jugement | ✅ 🐏 **La Akéda et Yona** : La Akéda · Le livre de Yona · 👑 Du mont Moriya à Ninive |
+| ✅ | 🌿 **Souccot** (OH 625 à 669) | La soucca · Habiter la soucca · Les quatre espèces · Hochaana Rabba et Sim'hat Torah · 👑 Le temps de notre joie | ✅ ☁️ **Le désert et les nuées** : Quarante ans au désert · La joie de Souccot · 👑 Sous les nuées de gloire |
 | ✅ | 🕎 **'Hanouka** (OH 670 à 684 ; 549-550) | Le miracle et la fête · Où et quand allumer · Les bénédictions · Le 10 Tévet · 👑 Les huit jours de lumière | ✅ 🛡️ **Les Hasmonéens** : La révolte · Le sens de 'Hanouka · 👑 De Modiïn au Temple |
 | ✅ | 🎭 **Pourim** (OH 685 à 697) | Le jeûne d'Esther et Zakhor · La lecture de la Méguila · La joie et le festin · Les colis et les dons aux pauvres · 👑 Pourim, de la veille au festin | ✅ 👑 **La Méguila d'Esther** : L'histoire d'Esther · Le sens de Pourim · 👑 Toute la Méguila |
 | ✅ | 🫓 **Pessah** (OH 429 à 494) | Le 'hamets · La recherche, la vente et la veille · Le Séder · 'Hol hamo'èd et la fin de la fête · 👑 Du 'hamets au septième jour | ✅ 🌊 **La sortie d'Égypte** : De l'esclavage aux plaies · La sortie et la mer · 👑 Des plaies à la mer Rouge |
@@ -112,6 +112,8 @@ Au total : 22 mondes (dont le Monde 0), 9 îles, une centaine de niveaux, de l'o
 6. ✅ L'arc « Ma journée » est complet : le réveil, Talith et Téfilines, la prière, à table, l'étude et le soir.
 7. ✅ L'arc « Chabbat » (quatre mondes et l'île de la Création) ; ensuite les autres fêtes avant leur date, puis la maison.
 8. ✅ Les jeûnes et les trois semaines : monde du moment du 22 juin au 12 août 2027 (30 jours avant le 17 Tamouz, puis jusqu'au 9 Av).
+9. ✅ L'arc « L'année » est complet : Tichri (monde du moment d'Elloul à Kippour) et Souccot (jusqu'à Chemini Atséret).
+10. Reste l'arc « Ma maison et les autres ».
 
 ## Ajouter un monde
 

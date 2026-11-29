@@ -5444,6 +5444,686 @@
                     review: true
                 }
             ]
+        },
+
+        // =====================================================================================================================================
+        // ROCH HACHANA ET KIPPOUR (arc « L’année ») · Choulhan Aroukh, Ora’h ’Haïm 581 à 624
+        // =====================================================================================================================================
+        'ti-elloul': {
+            title: 'Elloul et les Seli’hot',
+            questions: [
+                {
+                    id: 'ti-elloul-1',
+                    q: 'Quel verset les Sages lisent-ils dans les initiales du mot « Elloul » ?',
+                    choices: ['« Je suis à mon bien-aimé… »', '« Écoute, Israël… »', '« Au commencement… »', '« Souviens-toi d’Amalek »'],
+                    explain: '« Ani lédodi védodi li » : « je suis à mon bien-aimé et mon bien-aimé est à moi » (Chir haChirim 6:2). Elloul est le mois où l’on se rapproche de D.ieu avant le jugement.',
+                    src: 'Chir haChirim 6:3 ; Avoudraham',
+                    review: true
+                },
+                {
+                    id: 'ti-elloul-2',
+                    q: 'Selon l’usage séfarade, quand commence-t-on à dire les Seli’hot ?',
+                    choices: ['Le 2 Elloul', 'Le dimanche avant Roch Hachana', 'Le 1er Tichri', 'Après Kippour'],
+                    explain: 'Les séfarades disent les Seli’hot tout le mois d’Elloul, à partir du 2 ; les ashkénazes commencent quelques jours avant Roch Hachana.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 581:1 et le Rama',
+                    review: true,
+                    rite: 'sefarade'
+                },
+                {
+                    id: 'ti-elloul-3',
+                    q: 'Que fait Moché pendant les quarante jours d’Elloul à Kippour ?',
+                    choices: [
+                        'Il remonte chercher les secondes tables',
+                        'Il guide le peuple vers le pays de Canaan',
+                        'Il construit le Michkan avec Betsalel',
+                        'Il combat Amalek'
+                    ],
+                    explain: 'Après le veau d’or, Moché remonte le 1er Elloul et redescend à Kippour avec les secondes tables : un jour de pardon pour toujours.',
+                    src: 'Rachi sur Devarim 9:18 ; Pirké de-Rabbi Eliézer 46',
+                    review: true
+                },
+                {
+                    id: 'ti-elloul-4',
+                    q: 'Quelle prière est au cœur des Seli’hot ?',
+                    choices: ['Les treize attributs', 'Le Hallel complet', 'Les dix commandements', 'La Amida de Moussaf'],
+                    explain: 'Les treize attributs de miséricorde. « Hachem, Hachem, D.ieu miséricordieux et clément… » : le Talmud enseigne que D.ieu a promis de répondre à ceux qui les disent. On ne les dit, comme des paroles saintes, qu’avec un minyan.',
+                    src: 'Chemot 34:6-7 ; Roch Hachana 17b ; Choulhan Aroukh, Ora’h ’Haïm 565:5',
+                    review: true
+                },
+                {
+                    id: 'ti-elloul-5',
+                    q: 'Que fait-on, selon l’usage, la veille de Roch Hachana ?',
+                    choices: ['L’annulation des vœux', 'Le jeûne des premiers-nés', 'La recherche du ’hamets', 'La lecture de la Méguila'],
+                    explain: 'Devant trois personnes formant un tribunal, on annule les vœux faits dans l’année (hatarat nedarim), pour entrer purifié dans le jour du jugement.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 581 ; Michna Beroura 581',
+                    review: true
+                },
+                {
+                    id: 'ti-elloul-6',
+                    q: 'Comment appelle-t-on Roch Hachana dans la Torah ?',
+                    choices: ['Le jour de la sonnerie', 'Le jour du grand pardon', 'La fête des cabanes', 'Le jour du don de la Torah'],
+                    explain: '« Un jour de terou’a (sonnerie) ce sera pour vous » : la Torah ne nomme pas le Nouvel An, elle en donne le chofar.',
+                    src: 'Bamidbar 29:1 ; Vayikra 23:24',
+                    review: true
+                }
+            ]
+        },
+
+        'ti-rosh': {
+            title: 'Roch Hachana',
+            questions: [
+                {
+                    id: 'ti-rosh-1',
+                    q: 'Combien de jours dure Roch Hachana en Terre d’Israël ?',
+                    choices: ['Deux', 'Un', 'Trois', 'Sept'],
+                    explain: 'Même en Israël, Roch Hachana dure deux jours, qui forment « un seul long jour ».',
+                    src: 'Beitsa 5a ; Choulhan Aroukh, Ora’h ’Haïm 600',
+                    review: true
+                },
+                {
+                    id: 'ti-rosh-2',
+                    q: 'De quel animal le chofar est-il de préférence ?',
+                    choices: ['D’un bélier', 'D’une vache', 'D’un taureau', 'D’un cheval'],
+                    explain: 'Le chofar de bélier rappelle le bélier offert à la place d’Its’hak lors de la Akéda. Une corne de vache est exclue, à cause du veau d’or.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 586:1 ; Roch Hachana 16a et 26a',
+                    review: true
+                },
+                {
+                    id: 'ti-rosh-3',
+                    q: 'Quels sont les trois sons du chofar ?',
+                    choices: ['Teki’a, chevarim, terou’a', 'Kadech, our’hats, karpas', 'Barekh, barou’h, amen', 'Alef, bet, guimel'],
+                    explain: 'Un son long (teki’a), trois sons brisés (chevarim), des sons courts et saccadés (terou’a). L’usage est d’en sonner cent, et beaucoup de séfarades cent un.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 590 ; Tossafot, Roch Hachana 33b',
+                    review: true
+                },
+                {
+                    id: 'ti-rosh-4',
+                    q: 'Roch Hachana tombe un Chabbat. Que fait-on du chofar ?',
+                    choices: ['On ne le sonne pas', 'On le sonne deux fois plus', 'On le sonne le soir', 'On le sonne à la maison'],
+                    explain: 'Les Sages ont craint qu’on le porte dans la rue pour apprendre à sonner : on ne sonne pas le chofar le Chabbat.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 588:5 ; Roch Hachana 29b',
+                    review: true
+                },
+                {
+                    id: 'ti-rosh-5',
+                    q: 'Que sont les « simanim » du soir de Roch Hachana ?',
+                    choices: ['Des aliments de bon augure', 'Des sonneries de chofar', 'Des bougies spéciales', 'Des versets de Psaumes'],
+                    explain: 'Dattes, haricots, poireau, blette, courge, grenade, tête : chacun avec un « Yehi ratson », souvent un jeu de mots sur son nom.',
+                    src: 'Keritot 6a ; Choulhan Aroukh, Ora’h ’Haïm 583:1',
+                    review: true
+                },
+                {
+                    id: 'ti-rosh-6',
+                    q: 'Quelles trois parties s’ajoutent à la Amida de Moussaf ?',
+                    choices: ['Royautés, souvenirs, chofars', 'Pardon, guérison, pluie', 'Paix, Torah, vie', 'Lumière, eau, pain'],
+                    explain: 'Malkhouyot, Zikhronot et Chofarot : on proclame D.ieu roi, on Lui demande de Se souvenir de nous, et l’on évoque le chofar du Sinaï et de la délivrance.',
+                    src: 'Roch Hachana 16a et 32a ; Choulhan Aroukh, Ora’h ’Haïm 591',
+                    review: true
+                },
+                {
+                    id: 'ti-rosh-7',
+                    q: 'Selon le Talmud, quels livres sont ouverts à Roch Hachana ?',
+                    choices: ['Justes, méchants et moyens', 'Ceux des riches et des pauvres', 'Les cinq livres de la Torah', 'Les registres des tribus'],
+                    explain: 'Trois livres : ceux des justes, des méchants et des moyens. Les justes sont inscrits pour la vie, les méchants jugés ; ceux du milieu ont jusqu’à Kippour pour faire téchouva.',
+                    src: 'Roch Hachana 16b',
+                    review: true
+                },
+                {
+                    id: 'ti-rosh-8',
+                    q: 'Qu’est-ce que Tachlikh ?',
+                    choices: ['Une prière près d’une eau vive', 'Le repas du deuxième soir', 'La sonnerie finale', 'Le jeûne du 3 Tichri'],
+                    explain: 'On dit des versets près d’une eau, si possible avec des poissons : « Tu jetteras au fond de la mer tous leurs péchés ». C’est un usage, répandu aussi chez les séfarades.',
+                    src: 'Mikha 7:19 ; Rama, Ora’h ’Haïm 583:2',
+                    review: true
+                }
+            ]
+        },
+
+        'ti-dix': {
+            title: 'Les dix jours de téchouva',
+            questions: [
+                {
+                    id: 'ti-dix-1',
+                    q: 'Que rappelle le jeûne du 3 Tichri ?',
+                    choices: ['L’assassinat de Guedalia', 'La destruction du Temple', 'Le décret de Haman', 'La mort de Moché'],
+                    explain: 'Après la destruction, Guedalia ben A’hikam, gouverneur des Juifs restés en Judée, fut assassiné : la dernière autonomie disparut. Petit jeûne, de l’aube à la nuit.',
+                    src: 'Yirmeyahou 41 ; Zekharia 8:19 ; Choulhan Aroukh, Ora’h ’Haïm 549:1',
+                    review: true
+                },
+                {
+                    id: 'ti-dix-2',
+                    q: 'Quel changement fait-on dans la Amida pendant les dix jours ?',
+                    choices: ['« Hamélekh hakadoch »', '« Morid hatal »', '« Al hanissim »', '« Anénou »'],
+                    explain: 'On conclut la troisième bénédiction par « le Roi saint » au lieu de « le D.ieu saint » ; celui qui s’est trompé recommence la Amida.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 582:1 ; Berakhot 12b',
+                    review: true
+                },
+                {
+                    id: 'ti-dix-3',
+                    q: 'Selon le Rambam, quelles sont les étapes de la téchouva ?',
+                    choices: ['Regretter, abandonner, avouer, s’engager', 'Jeûner, donner, prier, partir', 'Pleurer, crier, se taire, oublier', 'Payer, voyager, dormir, attendre'],
+                    explain: 'Regretter la faute, l’abandonner, la confesser devant D.ieu, et prendre la résolution de ne pas recommencer.',
+                    src: 'Rambam, lois de la téchouva 2:2',
+                    review: true
+                },
+                {
+                    id: 'ti-dix-4',
+                    q: 'Kippour efface-t-il une faute commise envers son prochain ?',
+                    choices: ['Pas avant de l’avoir apaisé', 'Oui, toujours', 'Seulement si elle est petite', 'Non, jamais'],
+                    explain: 'Kippour pardonne les fautes envers D.ieu ; pour une faute envers autrui, il faut d’abord réparer et demander pardon. D’où l’usage de se demander pardon la veille de Kippour.',
+                    src: 'Michna Yoma 8:9 ; Choulhan Aroukh, Ora’h ’Haïm 606:1',
+                    review: true
+                },
+                {
+                    id: 'ti-dix-5',
+                    q: 'Que demande-t-on de faire la veille de Kippour ?',
+                    choices: ['Manger et boire', 'Jeûner déjà', 'Dormir toute la journée', 'Ne rien manger de chaud'],
+                    explain: '« Celui qui mange et boit le 9 est considéré comme s’il avait jeûné le 9 et le 10. » On fait un repas avant le jeûne (séouda mafséket).',
+                    src: 'Yoma 81b ; Choulhan Aroukh, Ora’h ’Haïm 604:1',
+                    review: true
+                },
+                {
+                    id: 'ti-dix-6',
+                    q: 'Comment s’appelle le Chabbat entre Roch Hachana et Kippour ?',
+                    choices: ['Chabbat Chouva', 'Chabbat ’Hazon', 'Chabbat Zakhor', 'Chabbat haGadol'],
+                    explain: 'D’après la haftara : « Reviens (chouva), Israël, jusqu’à l’Éternel ton D.ieu ».',
+                    src: 'Hochéa 14:2',
+                    review: true
+                }
+            ]
+        },
+
+        'ti-kippour': {
+            title: 'Kippour',
+            questions: [
+                {
+                    id: 'ti-kippour-1',
+                    q: 'Combien d’interdits observe-t-on à Kippour ?',
+                    choices: ['Cinq', 'Trois', 'Sept', 'Dix'],
+                    explain: 'Manger et boire, se laver, s’oindre, porter des chaussures de cuir, et les relations conjugales ; et les travaux interdits comme le Chabbat.',
+                    src: 'Vayikra 16:29 ; Choulhan Aroukh, Ora’h ’Haïm 611:1',
+                    review: true
+                },
+                {
+                    id: 'ti-kippour-2',
+                    q: 'Combien de prières dit-on le jour de Kippour ?',
+                    choices: ['Cinq', 'Trois', 'Quatre', 'Sept'],
+                    explain: 'Arvit (avec Kol Nidré), Cha’harit, Moussaf, Min’ha et Né’ila, la prière de la « fermeture des portes ».',
+                    src: 'Yoma 87b ; Choulhan Aroukh, Ora’h ’Haïm 623',
+                    review: true
+                },
+                {
+                    id: 'ti-kippour-3',
+                    q: 'Que fait-on au moment de Kol Nidré ?',
+                    choices: ['On annule les vœux', 'On sonne le chofar', 'On lit le livre de Yona', 'On rompt le jeûne'],
+                    explain: 'Avant la nuit, en talith, on déclare nuls les vœux et serments, pour ne pas entrer dans le jour du jugement avec un engagement non tenu.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 619:1',
+                    review: true
+                },
+                {
+                    id: 'ti-kippour-4',
+                    q: 'Quel livre lit-on à Min’ha de Kippour ?',
+                    choices: ['Le livre de Yona', 'Le livre de Ruth', 'Le livre d’Esther', 'Le livre de Kohelet'],
+                    explain: 'L’histoire de Ninive montre que la téchouva sincère annule même un décret sévère.',
+                    src: 'Méguila 31a',
+                    review: true
+                },
+                {
+                    id: 'ti-kippour-5',
+                    q: 'Comment se termine la prière de Né’ila ?',
+                    choices: ['Par le Chéma et le chofar', 'Par le Hallel', 'Par le Kiddouch', 'Par la Havdala seulement'],
+                    explain: 'On proclame une fois le Chéma, trois fois « Baroukh chem », sept fois « Hachem hou haElohim », puis une sonnerie de chofar.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 623:6',
+                    review: true
+                },
+                {
+                    id: 'ti-kippour-6',
+                    q: 'Un malade doit manger à Kippour. Que fait-on ?',
+                    choices: ['On suit l’avis du médecin', 'Il jeûne quand même', 'Il mange en cachette, sans demander', 'Il attend Né’ila'],
+                    explain: 'La vie passe avant tout : on suit le médecin et le Rav, souvent en faisant manger de petites quantités espacées. En cas de doute, on ne prend aucun risque.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 618:1-7 ; Yoma 82a-83a',
+                    review: true,
+                    doubt: 'Mention des petites quantités espacées (pa’hot mi-kechiour) selon l’usage séfarade : à garder ou à laisser au Rav ?'
+                },
+                {
+                    id: 'ti-kippour-7',
+                    q: 'À partir de quel âge habitue-t-on les enfants à jeûner quelques heures ?',
+                    choices: ['Vers neuf ans', 'Dès deux ans', 'À seize ans', 'Seulement après la bar-mitsva'],
+                    explain: 'Un enfant en bonne santé s’habitue peu à peu, à partir de neuf ans environ, en retardant ses repas de quelques heures ; on ne fait pas jeûner les petits enfants.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 616:2 ; Yoma 82a',
+                    review: true,
+                    doubt: 'Âge et méthode de l’entraînement au jeûne selon l’usage séfarade : à valider.'
+                }
+            ]
+        },
+
+        // =====================================================================================================================================
+        // ÎLE · LA AKÉDA ET YONA (rattachée à Roch Hachana et Kippour)
+        // =====================================================================================================================================
+        'ak-akeda': {
+            title: 'La Akéda',
+            questions: [
+                {
+                    id: 'ak-akeda-1',
+                    q: 'Quel jour lit-on l’histoire de la Akéda ?',
+                    choices: ['Le 2e jour de Roch Hachana', 'Le jour de Kippour', 'Le 1er jour de Pessah', 'Le Chabbat Chouva'],
+                    explain: 'Le premier jour, on lit la naissance d’Its’hak et la prière de ’Hanna ; le second, la Akéda, pour rappeler le mérite d’Avraham.',
+                    src: 'Méguila 31a ; Béréchit 22',
+                    review: true
+                },
+                {
+                    id: 'ak-akeda-2',
+                    q: 'Que répond Avraham quand D.ieu l’appelle ?',
+                    choices: ['« Hinéni » : me voici', '« Pourquoi moi ? »', '« Attends demain »', '« Je ne comprends pas »'],
+                    explain: 'Avraham répond aussitôt, prêt à faire la volonté de D.ieu ; il se lève tôt le lendemain.',
+                    src: 'Béréchit 22:1-3',
+                    review: true
+                },
+                {
+                    id: 'ak-akeda-3',
+                    q: 'Sur quelle montagne a lieu la Akéda ?',
+                    choices: ['Le mont Moriya', 'Le mont Sinaï', 'Le mont Carmel', 'Le mont des Oliviers'],
+                    explain: 'Le Temple de Chlomo sera bâti sur le mont Moriya, à Jérusalem.',
+                    src: 'Béréchit 22:2 ; Divré haYamim II 3:1',
+                    review: true
+                },
+                {
+                    id: 'ak-akeda-4',
+                    q: 'Qu’est-ce qui est offert à la place d’Its’hak ?',
+                    choices: ['Un bélier', 'Un agneau sans défaut', 'Une colombe blanche', 'Un jeune veau'],
+                    explain: 'Un bélier pris par ses cornes dans un buisson. D’où le chofar de bélier : on demande à D.ieu de Se souvenir de la Akéda.',
+                    src: 'Béréchit 22:13 ; Roch Hachana 16a',
+                    review: true
+                },
+                {
+                    id: 'ak-akeda-5',
+                    q: 'Combien d’épreuves Avraham a-t-il traversées, selon Pirké Avot ?',
+                    choices: ['Dix', 'Sept', 'Trois', 'Quarante'],
+                    explain: '« Avraham fut éprouvé par dix épreuves et les surmonta toutes. » La Akéda est la plus grande.',
+                    src: 'Pirké Avot 5:3',
+                    review: true
+                }
+            ]
+        },
+
+        'ak-yona': {
+            title: 'Le livre de Yona',
+            questions: [
+                {
+                    id: 'ak-yona-1',
+                    q: 'Vers quelle ville D.ieu envoie-t-Il Yona ?',
+                    choices: ['Ninive', 'Babylone', 'Tarchich', 'Jérusalem'],
+                    explain: 'Ninive, la grande ville d’Assyrie, devait entendre l’annonce de sa destruction.',
+                    src: 'Yona 1:2',
+                    review: true
+                },
+                {
+                    id: 'ak-yona-2',
+                    q: 'Que fait d’abord Yona ?',
+                    choices: ['Il fuit en bateau', 'Il part aussitôt à Ninive', 'Il prie trois jours', 'Il écrit une lettre'],
+                    explain: 'Il s’embarque pour Tarchich, « loin de la face de l’Éternel » ; une tempête s’abat sur le navire.',
+                    src: 'Yona 1:3-4',
+                    review: true
+                },
+                {
+                    id: 'ak-yona-3',
+                    q: 'Combien de temps Yona reste-t-il dans le poisson ?',
+                    choices: ['Trois jours', 'Une heure', 'Quarante jours', 'Sept jours'],
+                    explain: 'Trois jours et trois nuits. Du ventre du poisson, il prie D.ieu, qui le fait rejeter sur la terre ferme.',
+                    src: 'Yona 2:1-11',
+                    review: true
+                },
+                {
+                    id: 'ak-yona-4',
+                    q: 'Comment réagissent les habitants de Ninive ?',
+                    choices: ['Ils changent de conduite', 'Ils chassent Yona de la ville', 'Ils se moquent de lui', 'Ils fuient la ville en masse'],
+                    explain: 'Le roi lui-même s’assoit dans la cendre, et chacun « revient de sa mauvaise voie » : D.ieu renonce au malheur. Le Talmud souligne que ce sont leurs actes, pas leur jeûne, qui ont compté.',
+                    src: 'Yona 3:5-10 ; Ta’anit 16a',
+                    review: true
+                },
+                {
+                    id: 'ak-yona-5',
+                    type: 'ordre',
+                    q: 'Remettez dans l’ordre l’histoire de Yona.',
+                    steps: ['D.ieu envoie Yona à Ninive', 'Yona fuit en bateau', 'La tempête et le poisson', 'Yona prêche à Ninive', 'Le ricin (kikayon) qui sèche'],
+                    explain: 'Le livre se termine sur une question de D.ieu : comment ne pas avoir pitié d’une grande ville et de ses habitants ?',
+                    src: 'Yona 1 à 4',
+                    review: true
+                }
+            ]
+        },
+
+        // =====================================================================================================================================
+        // SOUCCOT (arc « L’année ») · Choulhan Aroukh, Ora’h ’Haïm 625 à 669
+        // =====================================================================================================================================
+        'so-soucca': {
+            title: 'La soucca',
+            questions: [
+                {
+                    id: 'so-soucca-1',
+                    q: 'Pourquoi habite-t-on dans une soucca ?',
+                    choices: ['En souvenir de la sortie d’Égypte', 'Pour fêter les vendanges', 'Pour s’habituer à l’exil', 'Parce que le Temple est détruit'],
+                    explain: '« Afin que vos générations sachent que J’ai fait habiter les enfants d’Israël dans des cabanes, quand Je les ai fait sortir d’Égypte. »',
+                    src: 'Vayikra 23:42-43',
+                    review: true
+                },
+                {
+                    id: 'so-soucca-2',
+                    q: 'Avec quoi fait-on le toit (le skhakh) ?',
+                    choices: ['Des végétaux coupés', 'Des planches clouées', 'Une bâche en plastique', 'Des branches encore fixées à l’arbre'],
+                    explain: 'Il faut un végétal qui a poussé de la terre, détaché du sol, qui n’est ni un aliment ni un ustensile : branches, bambous, palmes.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 629:1',
+                    review: true
+                },
+                {
+                    id: 'so-soucca-3',
+                    q: 'Quelle part d’ombre doit donner le skhakh ?',
+                    choices: ['Plus d’ombre que de soleil', 'Autant de soleil que d’ombre', 'Une ombre totale, sans jour', 'Aucune, c’est symbolique'],
+                    explain: 'La soucca doit être plus ombragée qu’ensoleillée ; idéalement, on voit les étoiles à travers le toit.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 631:1-3',
+                    review: true
+                },
+                {
+                    id: 'so-soucca-4',
+                    q: 'Peut-on construire sa soucca sous un arbre ?',
+                    choices: ['Non, sous le ciel', 'Oui, c’est même mieux', 'Seulement un arbre fruitier', 'Seulement si l’arbre est petit'],
+                    explain: 'Le skhakh doit être directement sous le ciel ; un arbre ou un balcon au-dessus rend la soucca non valable à cet endroit.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 626:1',
+                    review: true
+                },
+                {
+                    id: 'so-soucca-5',
+                    q: 'Combien de murs faut-il au minimum ?',
+                    choices: ['Deux et demi', 'Un seul', 'Quatre complets', 'Trois, en pierre'],
+                    explain: 'Deux murs complets et un troisième d’au moins un téfa’h suffisent selon la loi ; on fait de préférence trois ou quatre murs solides.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 630:2 ; Soucca 6b',
+                    review: true
+                },
+                {
+                    id: 'so-soucca-6',
+                    q: 'Quand commence-t-on à construire la soucca, selon l’usage ?',
+                    choices: ['Dès la sortie de Kippour', 'Le jour de Souccot', 'Un mois avant', 'Après Sim’hat Torah'],
+                    explain: 'On passe ainsi d’une mitsva à une autre : on plante le premier piquet le soir même de Kippour.',
+                    src: 'Rama, Ora’h ’Haïm 624:5 et 625:1',
+                    review: true
+                }
+            ]
+        },
+
+        'so-habiter': {
+            title: 'Habiter la soucca',
+            questions: [
+                {
+                    id: 'so-habiter-1',
+                    q: 'Qu’est-il obligatoire de manger dans la soucca ?',
+                    choices: ['Un repas de pain', 'Les fruits du dessert', 'L’eau et les boissons', 'Rien du tout'],
+                    explain: 'Un repas de pain ou de gâteaux (plus qu’un kabeitsa) se prend dans la soucca ; fruits et boissons peuvent se prendre dehors, mais beaucoup sont plus stricts.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 639:2',
+                    review: true
+                },
+                {
+                    id: 'so-habiter-2',
+                    q: 'Quelle bénédiction dit-on en mangeant dans la soucca ?',
+                    choices: ['« Léychev bassoucca »', '« Al nétilat loulav »', '« Hamotsi » seulement', '« Chéhé’héyanou » chaque jour'],
+                    explain: '« … qui nous as ordonné de résider dans la soucca » : on la dit sur un repas de pain ou de gâteaux, selon l’usage séfarade.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 639:8 ; Yalkout Yossef',
+                    review: true,
+                    rite: 'sefarade'
+                },
+                {
+                    id: 'so-habiter-3',
+                    q: 'Il pleut fort pendant le repas. Que fait-on ?',
+                    choices: ['On peut rentrer manger', 'On reste sous la pluie', 'On jeûne', 'On couvre la soucca d’un toit'],
+                    explain: 'Quand la pluie gâterait le plat, on est dispensé : « on habite la soucca comme sa maison ». Celui qui reste malgré tout n’a pas de mérite.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 639:5',
+                    review: true
+                },
+                {
+                    id: 'so-habiter-4',
+                    q: 'Les femmes ont-elles l’obligation de la soucca ?',
+                    choices: ['Non, elles en sont dispensées', 'Oui, comme les hommes', 'Seulement le premier soir', 'Seulement avec leur mari'],
+                    explain: 'C’est une mitsva liée au temps. Celle qui mange dans la soucca accomplit une mitsva ; selon l’usage séfarade, elle ne dit pas la bénédiction.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 640:1 ; Yalkout Yossef',
+                    review: true,
+                    rite: 'sefarade'
+                },
+                {
+                    id: 'so-habiter-5',
+                    q: 'Qui sont les « ouchpizin » ?',
+                    choices: ['Des invités célestes', 'Les voisins de la soucca', 'Les quatre espèces', 'Les pauvres de la ville'],
+                    explain: 'Selon le Zohar, Avraham, Its’hak, Ya’akov, Moché, Aharon, Yossef et David viennent chaque soir dans la soucca ; on les invite, et l’on accueille aussi les pauvres.',
+                    src: 'Zohar, Émor 103b',
+                    review: true
+                },
+                {
+                    id: 'so-habiter-6',
+                    q: 'Selon Maran, dort-on dans la soucca ?',
+                    choices: ['Oui, comme dans sa maison', 'Non, jamais', 'Seulement le dernier soir', 'Seulement les enfants'],
+                    explain: 'La soucca remplace la maison : on y mange et on y dort. Beaucoup en sont dispensés à cause du froid ou du danger ; on demande à son Rav.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 639:1-2',
+                    review: true,
+                    doubt: 'Dormir dans la soucca selon l’usage séfarade (froid, sécurité, pays) : formulation à valider.'
+                }
+            ]
+        },
+
+        'so-especes': {
+            title: 'Les quatre espèces',
+            questions: [
+                {
+                    id: 'so-especes-1',
+                    q: 'Quelles sont les quatre espèces ?',
+                    choices: ['Loulav, étrog, myrte, saule', 'Blé, orge, vigne, figue', 'Datte, olive, grenade, raisin', 'Cèdre, hysope, laine, bois'],
+                    explain: 'Une branche de palmier (loulav), un cédrat (étrog), trois branches de myrte (hadassim) et deux de saule (aravot).',
+                    src: 'Vayikra 23:40 ; Choulhan Aroukh, Ora’h ’Haïm 651:1',
+                    review: true
+                },
+                {
+                    id: 'so-especes-2',
+                    q: 'Selon le Midrach, que représentent les quatre espèces ?',
+                    choices: ['Quatre sortes de Juifs', 'Les quatre saisons', 'Les quatre Matriarches', 'Les quatre points cardinaux'],
+                    explain: 'L’étrog a goût et parfum (Torah et bonnes actions), le saule ni l’un ni l’autre : on les tient ensemble, comme un seul peuple.',
+                    src: 'Vayikra Rabba 30:12',
+                    review: true
+                },
+                {
+                    id: 'so-especes-3',
+                    q: 'Quelle bénédiction dit-on sur les quatre espèces ?',
+                    choices: ['« Al nétilat loulav »', '« Léychev bassoucca »', '« Boré péri ha’èts »', '« Al bi’our ’hamets »'],
+                    explain: 'On bénit en tenant le loulav dans la main droite et l’étrog dans la gauche ; le premier jour, on ajoute Chéhé’héyanou.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 651:5 et 662:1',
+                    review: true
+                },
+                {
+                    id: 'so-especes-4',
+                    q: 'Prend-on les quatre espèces le Chabbat ?',
+                    choices: ['Non', 'Oui', 'Seulement à la synagogue', 'Seulement l’étrog'],
+                    explain: 'Les Sages ont craint qu’on les porte dans la rue pour apprendre à les agiter : on ne les prend pas le Chabbat.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 658:1 ; Soucca 43a',
+                    review: true
+                },
+                {
+                    id: 'so-especes-5',
+                    q: 'Quand agite-t-on les quatre espèces à la synagogue ?',
+                    choices: ['Pendant le Hallel', 'Pendant la lecture de la Torah', 'Pendant le Kaddich', 'Pendant la Amida'],
+                    explain: 'Aux passages « Hodou » et « Ana Hachem hochi’a na » du Hallel, on agite les espèces dans les six directions.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 651:9',
+                    review: true
+                },
+                {
+                    id: 'so-especes-6',
+                    q: 'Le premier jour, à qui doivent appartenir les quatre espèces ?',
+                    choices: ['À celui qui les prend', 'À la synagogue', 'Au rabbin', 'À n’importe qui'],
+                    explain: '« Vous prendrez pour vous » : le premier jour, il faut qu’elles soient à soi. On peut les recevoir en cadeau, à condition de les rendre en cadeau.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 658:3-4 ; Soucca 41b',
+                    review: true
+                },
+                {
+                    id: 'so-especes-7',
+                    q: 'Dans quel ordre les séfarades agitent-ils les quatre espèces ?',
+                    choices: ['Sud, nord, est, haut, bas, ouest', 'Est, ouest, nord, sud, haut, bas', 'Haut, bas, puis les quatre côtés', 'Au hasard'],
+                    explain: 'Les séfarades suivent l’ordre de l’Arizal : droite (sud), gauche (nord), devant (est), haut, bas, puis derrière (ouest).',
+                    src: 'Kaf Ha’haïm 651 ; Cha’ar haKavanot',
+                    review: true,
+                    rite: 'sefarade',
+                    doubt: 'Ordre séfarade des agitations (Arizal) : à confirmer.'
+                }
+            ]
+        },
+
+        'so-fin': {
+            title: 'Hochaana Rabba et Sim’hat Torah',
+            questions: [
+                {
+                    id: 'so-fin-1',
+                    q: 'Que fait-on le septième jour, Hochaana Rabba ?',
+                    choices: ['Sept tours et les saules', 'Le jeûne et le chofar', 'Le Séder et la matsa', 'La lecture d’Esther'],
+                    explain: 'On fait sept fois le tour de l’estrade avec les espèces, puis l’on frappe un bouquet de saules : c’est la clôture du jugement commencé à Roch Hachana.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 664:1 et 664:4 ; Soucca 43b',
+                    review: true
+                },
+                {
+                    id: 'so-fin-2',
+                    q: 'Qu’est-ce que Chemini Atséret ?',
+                    choices: ['Une fête à part, le 8e jour', 'Le 7e jour de Souccot', 'Un jeûne après Souccot', 'Le jour du chofar'],
+                    explain: 'Le huitième jour est une fête à part : D.ieu retient Ses enfants un jour de plus, « Ton départ M’est difficile ».',
+                    src: 'Bamidbar 29:35 ; Rachi sur Vayikra 23:36',
+                    review: true
+                },
+                {
+                    id: 'so-fin-3',
+                    q: 'Que célèbre-t-on à Sim’hat Torah ?',
+                    choices: ['La fin et le début de la Torah', 'Le don de la Torah au Sinaï', 'La construction du Temple', 'La victoire des Hasmonéens'],
+                    explain: 'On termine la lecture de Devarim et l’on reprend Béréchit aussitôt, avec des danses (hakafot). En Israël, Sim’hat Torah tombe le jour de Chemini Atséret.',
+                    src: 'Méguila 31a ; Rama, Ora’h ’Haïm 669:1',
+                    review: true
+                },
+                {
+                    id: 'so-fin-4',
+                    q: 'Quand recommence-t-on à mentionner la pluie dans la Amida ?',
+                    choices: ['À Chemini Atséret', 'À Roch Hachana', 'Le 1er ’Hechvan', 'À ’Hanouka'],
+                    explain: 'On dit « machiv haroua’h oumorid haguéchem » à partir de Moussaf de Chemini Atséret ; on ne demande la pluie (Barekh ’alénou) que plus tard.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 114:1 ; Ta’anit 2b',
+                    review: true
+                },
+                {
+                    id: 'so-fin-5',
+                    q: 'Qui est le « ’hatan Torah » ?',
+                    choices: ['Celui qui finit la Torah', 'Un jeune marié', 'Le Cohen du jour', 'Celui qui sonne le chofar'],
+                    explain: 'Le ’hatan Torah monte pour la fin de Devarim, le ’hatan Béréchit pour le début : deux honneurs de Sim’hat Torah.',
+                    src: 'Rama, Ora’h ’Haïm 669:1',
+                    review: true
+                },
+                {
+                    id: 'so-fin-6',
+                    q: 'En diaspora, mange-t-on dans la soucca à Chemini Atséret ?',
+                    choices: ['Oui, sans bénédiction', 'Oui, avec bénédiction', 'Non, jamais', 'Seulement les fruits'],
+                    explain: 'Hors d’Israël, le huitième jour pourrait être le septième de Souccot : on mange dans la soucca, mais sans dire « léychev bassoucca ».',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 668:1',
+                    review: true,
+                    doubt: 'Usage séfarade en diaspora à Chemini Atséret (soucca le soir et le jour, sans bénédiction) : à valider.'
+                }
+            ]
+        },
+
+        // =====================================================================================================================================
+        // ÎLE · LE DÉSERT ET LES NUÉES (rattachée à Souccot)
+        // =====================================================================================================================================
+        'de-desert': {
+            title: 'Quarante ans au désert',
+            questions: [
+                {
+                    id: 'de-desert-1',
+                    q: 'Selon Rabbi Eliézer, que rappellent les souccot ?',
+                    choices: ['Les nuées de gloire', 'Les tentes des bergers', 'Les maisons d’Égypte', 'Les cabanes des vendanges'],
+                    explain: 'Pour Rabbi Eliézer, les « cabanes » de la Torah sont les nuées qui entouraient le peuple ; pour Rabbi Akiva, de vraies cabanes.',
+                    src: 'Soucca 11b',
+                    review: true
+                },
+                {
+                    id: 'de-desert-2',
+                    q: 'Par le mérite de qui le peuple avait-il le puits dans le désert ?',
+                    choices: ['Myriam', 'Moché', 'Aharon', 'Yehochoua'],
+                    explain: 'Trois dons : le puits par le mérite de Myriam, les nuées par celui d’Aharon, la manne par celui de Moché.',
+                    src: 'Ta’anit 9a',
+                    review: true
+                },
+                {
+                    id: 'de-desert-3',
+                    q: 'Pourquoi le peuple reste-t-il quarante ans dans le désert ?',
+                    choices: ['À cause des explorateurs', 'À cause du veau d’or', 'Parce que la route était longue', 'Pour construire le Temple'],
+                    explain: 'Les explorateurs ont parlé mal du pays pendant quarante jours : une année pour chaque jour.',
+                    src: 'Bamidbar 14:34',
+                    review: true
+                },
+                {
+                    id: 'de-desert-4',
+                    q: 'Quels invités le Zohar compte-t-il parmi les ouchpizin ?',
+                    choices: [
+                        'Les Patriarches, Moché, Aharon, Yossef, David',
+                        'Les douze fils de Ya’akov et leur père',
+                        'Les prophètes Élie, Élisée et Samuel',
+                        'Les rois de Juda'
+                    ],
+                    explain: 'Sept invités, un par soir : Avraham, Its’hak, Ya’akov, Moché, Aharon, Yossef et David.',
+                    src: 'Zohar, Émor 103b',
+                    review: true
+                },
+                {
+                    id: 'de-desert-5',
+                    q: 'Comment la Torah appelle-t-elle aussi Souccot ?',
+                    choices: ['La fête de la récolte', 'La fête des prémices', 'La fête des lumières', 'La fête des sorts'],
+                    explain: '« La fête de la récolte (assif), à la fin de l’année, quand tu rentres ton travail des champs. »',
+                    src: 'Chemot 23:16',
+                    review: true
+                }
+            ]
+        },
+
+        'de-temple': {
+            title: 'La joie de Souccot',
+            questions: [
+                {
+                    id: 'de-temple-1',
+                    q: 'Quelle fête du Temple était la plus joyeuse ?',
+                    choices: ['Sim’hat beit ha-choéva', 'La fête des prémices', 'Le jour de Kippour', 'La Hanoukat ha-bayit'],
+                    explain: '« Celui qui n’a pas vu la joie de la fête du puisage de l’eau n’a jamais vu de joie de sa vie. »',
+                    src: 'Michna Soucca 5:1 ; Soucca 51a',
+                    review: true
+                },
+                {
+                    id: 'de-temple-2',
+                    q: 'Que versait-on sur l’autel à Souccot ?',
+                    choices: ['De l’eau', 'De l’huile', 'Du lait', 'Du miel'],
+                    explain: 'À Souccot, on était jugé sur l’eau de l’année : on versait de l’eau sur l’autel (nissoukh ha-mayim) en plus du vin.',
+                    src: 'Roch Hachana 16a ; Michna Soucca 4:9',
+                    review: true
+                },
+                {
+                    id: 'de-temple-3',
+                    q: 'Pour qui offrait-on soixante-dix taureaux pendant Souccot ?',
+                    choices: ['Pour les soixante-dix nations', 'Pour les soixante-dix Anciens', 'Pour les tribus', 'Pour les Cohanim'],
+                    explain: 'Les taureaux de Souccot, de treize à sept par jour, font soixante-dix : le Talmud y voit une prière pour les nations du monde.',
+                    src: 'Bamidbar 29 ; Soucca 55b',
+                    review: true
+                },
+                {
+                    id: 'de-temple-4',
+                    q: 'Qu’est-ce que le « Hakhel » ?',
+                    choices: ['Le grand rassemblement', 'La prière du soir de Souccot', 'Le repas de la soucca', 'Le dernier jour de Souccot'],
+                    explain: 'Le rassemblement du peuple tous les sept ans : après l’année sabbatique, à Souccot, le roi lisait la Torah devant tout le peuple : hommes, femmes et enfants.',
+                    src: 'Devarim 31:10-13',
+                    review: true
+                },
+                {
+                    id: 'de-temple-5',
+                    q: 'Quel roi a inauguré le premier Temple pendant Souccot ?',
+                    choices: ['Chlomo', 'David', 'Yochiyahou', '’Hizkiyahou'],
+                    explain: 'Chlomo réunit le peuple au septième mois, à la fête, pour inaugurer le Temple.',
+                    src: 'Melakhim I 8:2',
+                    review: true
+                }
+            ]
         }
     };
 
@@ -6074,6 +6754,102 @@
                 'Rabban Yo’hanan ben Zakkaï sauve Yavné ; il reste le Mur occidental.'
             ],
             src: '’Ezra 1 ; Yoma 9b ; Guittin 55b-56b'
+        },
+        'tichri-1': {
+            points: [
+                'Elloul : « je suis à mon bien-aimé » ; les séfarades disent les Seli’hot dès le 2 Elloul.',
+                'Les quarante jours de Moché, d’Elloul à Kippour ; les treize attributs, avec un minyan.',
+                'La veille de Roch Hachana, l’annulation des vœux.'
+            ],
+            src: 'Choulhan Aroukh, Ora’h ’Haïm 581 ; Roch Hachana 17b'
+        },
+        'tichri-2': {
+            points: [
+                'Deux jours, même en Israël ; le chofar de bélier : teki’a, chevarim, terou’a ; pas de chofar le Chabbat.',
+                'Les simanim du soir ; Malkhouyot, Zikhronot, Chofarot à Moussaf.',
+                'Trois livres ouverts ; Tachlikh près d’une eau vive.'
+            ],
+            src: 'Choulhan Aroukh, Ora’h ’Haïm 583 à 600 ; Roch Hachana 16'
+        },
+        'tichri-3': {
+            points: [
+                'Le jeûne de Guedalia, le 3 Tichri ; « Hamélekh hakadoch » dans la Amida.',
+                'La téchouva : regretter, abandonner, avouer, s’engager.',
+                'Apaiser son prochain avant Kippour ; manger la veille ; Chabbat Chouva.'
+            ],
+            src: 'Rambam, lois de la téchouva 2 ; Choulhan Aroukh, Ora’h ’Haïm 582 à 606'
+        },
+        'tichri-4': {
+            points: [
+                'Cinq interdits et cinq prières, de Kol Nidré à Né’ila.',
+                'Yona à Min’ha ; Né’ila finit par le Chéma et le chofar.',
+                'Un malade suit son médecin et son Rav ; les enfants s’habituent peu à peu.'
+            ],
+            src: 'Vayikra 16 ; Choulhan Aroukh, Ora’h ’Haïm 611 à 623'
+        },
+        'ile-akeda-1': {
+            points: [
+                'La Akéda se lit le deuxième jour de Roch Hachana.',
+                '« Hinéni » ; le mont Moriya ; le bélier pris par ses cornes, rappelé par le chofar.',
+                'La dixième épreuve d’Avraham.'
+            ],
+            src: 'Béréchit 22 ; Pirké Avot 5:3'
+        },
+        'ile-akeda-2': {
+            points: [
+                'Yona fuit Ninive, est avalé par le poisson, puis prêche.',
+                'Ninive se repent par ses actes ; D.ieu renonce au malheur.',
+                'On lit Yona à Min’ha de Kippour.'
+            ],
+            src: 'Yona 1 à 4 ; Ta’anit 16a'
+        },
+        'souccot-1': {
+            points: [
+                'La soucca rappelle la sortie d’Égypte.',
+                'Le skhakh : des végétaux coupés, plus d’ombre que de soleil, sous le ciel.',
+                'Deux murs et un petit troisième ; on commence à construire dès la sortie de Kippour.'
+            ],
+            src: 'Vayikra 23:42-43 ; Choulhan Aroukh, Ora’h ’Haïm 625 à 631'
+        },
+        'souccot-2': {
+            points: [
+                'Le repas de pain ou de gâteaux dans la soucca, avec « léychev bassoucca ».',
+                'La pluie dispense ; les femmes, dispensées, ne disent pas la bénédiction (usage séfarade).',
+                'Les ouchpizin ; selon Maran, on dort aussi dans la soucca.'
+            ],
+            src: 'Choulhan Aroukh, Ora’h ’Haïm 639 et 640 ; Zohar'
+        },
+        'souccot-3': {
+            points: [
+                'Loulav, étrog, trois myrtes, deux saules : quatre sortes de Juifs réunies.',
+                '« Al nétilat loulav » ; on les agite pendant le Hallel ; pas le Chabbat.',
+                'Le premier jour, elles doivent être à soi.'
+            ],
+            src: 'Vayikra 23:40 ; Choulhan Aroukh, Ora’h ’Haïm 651 à 658'
+        },
+        'souccot-4': {
+            points: [
+                'Hochaana Rabba : sept tours et les saules frappés.',
+                'Chemini Atséret, fête à part ; Sim’hat Torah : on finit et l’on recommence la Torah.',
+                '« Machiv haroua’h » dès Moussaf de Chemini Atséret.'
+            ],
+            src: 'Choulhan Aroukh, Ora’h ’Haïm 664 à 669'
+        },
+        'ile-desert-1': {
+            points: [
+                'Les nuées de gloire (Rabbi Eliézer) ou de vraies cabanes (Rabbi Akiva).',
+                'Le puits de Myriam, les nuées d’Aharon, la manne de Moché.',
+                'Quarante ans au désert à cause des explorateurs ; les sept ouchpizin.'
+            ],
+            src: 'Soucca 11b ; Ta’anit 9a ; Bamidbar 14'
+        },
+        'ile-desert-2': {
+            points: [
+                'Sim’hat beit ha-choéva, la plus grande joie du Temple ; l’eau versée sur l’autel.',
+                'Soixante-dix taureaux pour les nations ; le Hakhel tous les sept ans.',
+                'Chlomo inaugure le Temple à Souccot.'
+            ],
+            src: 'Soucca 51a et 55b ; Devarim 31 ; Melakhim I 8'
         }
     };
 

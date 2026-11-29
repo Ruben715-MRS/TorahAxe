@@ -149,8 +149,26 @@
             boss: { title: 'Jours de fête', stages: [lesson(['yt-diff', 'yt-cuisine', 'yt-joie', 'yt-diaspora'], BOSS_TAKE)] }
         },
 
-        { id: 'tichri', arc: 'annee', icon: '🍯', title: 'Roch Hachana et Kippour', feast: 'rosh', soon: true, levels: ['Elloul et les Seli’hot', 'Le chofar', 'Les dix jours de téchouva', 'Kippour'] },
-        { id: 'souccot', arc: 'annee', icon: '🌿', title: 'Souccot', feast: 'souccot', soon: true, levels: ['La soucca', 'Les quatre espèces', 'Hochaana Rabba', 'Sim’hat Torah'] },
+        {
+            id: 'tichri', arc: 'annee', icon: '🍯', title: 'Roch Hachana et Kippour', feast: 'rosh', alsoFeasts: ['kippour'],
+            levels: [
+                { title: 'Elloul et les Seli’hot', stages: [lesson('ti-elloul')] },
+                { title: 'Roch Hachana', stages: [lesson('ti-rosh')] },
+                { title: 'Les dix jours de téchouva', stages: [lesson('ti-dix')] },
+                { title: 'Kippour', stages: [lesson('ti-kippour')] }
+            ],
+            boss: { title: 'Le jour du jugement', stages: [lesson(['ti-elloul', 'ti-rosh', 'ti-dix', 'ti-kippour'], BOSS_TAKE)] }
+        },
+        {
+            id: 'souccot', arc: 'annee', icon: '🌿', title: 'Souccot', feast: 'souccot', alsoFeasts: ['chemini'],
+            levels: [
+                { title: 'La soucca', stages: [lesson('so-soucca')] },
+                { title: 'Habiter la soucca', stages: [lesson('so-habiter')] },
+                { title: 'Les quatre espèces', stages: [lesson('so-especes')] },
+                { title: 'Hochaana Rabba et Sim’hat Torah', stages: [lesson('so-fin')] }
+            ],
+            boss: { title: 'Le temps de notre joie', stages: [lesson(['so-soucca', 'so-habiter', 'so-especes', 'so-fin'], BOSS_TAKE)] }
+        },
         {
             id: 'hanouka', arc: 'annee', icon: '🕎', title: '’Hanouka', feast: 'hanouka',
             levels: [
@@ -228,8 +246,22 @@
             ],
             boss: { title: 'Le septième jour', stages: [lesson(['cr-jours', 'cr-torah'], BOSS_TAKE)] }
         },
-        { id: 'ile-akeda', parent: 'tichri', icon: '🐏', title: 'La Akéda et Yona', soon: true },
-        { id: 'ile-desert', parent: 'souccot', icon: '☁️', title: 'Le désert et les nuées', soon: true },
+        {
+            id: 'ile-akeda', parent: 'tichri', icon: '🐏', title: 'La Akéda et Yona',
+            levels: [
+                { title: 'La Akéda', stages: [lesson('ak-akeda')] },
+                { title: 'Le livre de Yona', stages: [lesson('ak-yona')] }
+            ],
+            boss: { title: 'Du mont Moriya à Ninive', stages: [lesson(['ak-akeda', 'ak-yona'], BOSS_TAKE)] }
+        },
+        {
+            id: 'ile-desert', parent: 'souccot', icon: '☁️', title: 'Le désert et les nuées',
+            levels: [
+                { title: 'Quarante ans au désert', stages: [lesson('de-desert')] },
+                { title: 'La joie de Souccot', stages: [lesson('de-temple')] }
+            ],
+            boss: { title: 'Sous les nuées de gloire', stages: [lesson(['de-desert', 'de-temple'], BOSS_TAKE)] }
+        },
         {
             id: 'ile-hasmoneens', parent: 'hanouka', icon: '🛡️', title: 'Les Hasmonéens',
             levels: [

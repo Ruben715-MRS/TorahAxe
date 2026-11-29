@@ -38,19 +38,19 @@ test('chemin : mondes et îles, identifiants uniques, arcs connus, titres partou
 
 test('chemin : niveaux des mondes jouables (boss en dernier, identifiants stables)', () => {
     const playable = P.WORLDS.filter(P.isPlayable);
-    assert.deepStrictEqual(playable.map(w => w.id), ['fondations', 'reveil', 'talith', 'priere', 'table', 'etude', 'chabbat-accueil', 'chabbat-travaux', 'chabbat-fin', 'yom-tov', 'hanouka', 'pourim', 'pessah', 'chavouot', 'jeunes']);
-    assert.deepStrictEqual(P.ISLANDS.filter(P.isPlayable).map(w => w.id), ['ile-patriarches', 'ile-creation', 'ile-hasmoneens', 'ile-esther', 'ile-egypte', 'ile-sinai', 'ile-temples']);
+    assert.deepStrictEqual(playable.map(w => w.id), ['fondations', 'reveil', 'talith', 'priere', 'table', 'etude', 'chabbat-accueil', 'chabbat-travaux', 'chabbat-fin', 'yom-tov', 'tichri', 'souccot', 'hanouka', 'pourim', 'pessah', 'chavouot', 'jeunes']);
+    assert.deepStrictEqual(P.ISLANDS.filter(P.isPlayable).map(w => w.id), ['ile-patriarches', 'ile-creation', 'ile-akeda', 'ile-desert', 'ile-hasmoneens', 'ile-esther', 'ile-egypte', 'ile-sinai', 'ile-temples']);
     assert.deepStrictEqual(P.levelsOf(P.findWorld('ile-esther')).map(l => l.id), ['ile-esther-1', 'ile-esther-2', 'ile-esther-boss']);
     assert.strictEqual(P.findLevel('ile-esther-2').world.id, 'ile-esther');
     const fond = P.levelsOf(P.findWorld('fondations'));
     assert.deepStrictEqual(fond.map(l => l.id), ['fondations-1', 'fondations-2', 'fondations-3', 'fondations-4', 'fondations-boss']);
     assert.ok(fond[4].boss && !fond[3].boss);
-    assert.deepStrictEqual(P.levelsOf(P.findWorld('tichri')), []);
+    assert.deepStrictEqual(P.levelsOf(P.findWorld('cacheroute')), []);
     const all = [];
     P.worldsWithIslands().forEach(w => P.levelsOf(w).forEach(l => all.push(l.id)));
     assert.strictEqual(new Set(all).size, all.length);
     assert.deepStrictEqual(P.findLevel('reveil-2').level.title, 'L’ablution du matin');
-    assert.strictEqual(P.findLevel('tichri-1'), null);
+    assert.strictEqual(P.findLevel('cacheroute-1'), null);
 });
 
 test('chemin : chaque série nommée existe, chaque série sert, chaque niveau jouable a sa fiche', () => {
@@ -142,12 +142,19 @@ test('chemin : déblocage niveau par niveau, monde par monde, « je connais déj
         assert.deepStrictEqual(P.nextTarget(acc), { worldId: id, levelId: id + '-1' });
         acc = beat(acc, w);
     });
-    const afterYomTov = acc;
-    assert.ok(!P.isWorldUnlocked(P.findWorld('tichri'), afterYomTov));
-    assert.ok(P.isWorldUnlocked(hanouka, afterYomTov));
-    assert.ok(!P.isWorldUnlocked(pourim, afterYomTov));
-    assert.deepStrictEqual(P.nextTarget(afterYomTov), { worldId: 'hanouka', levelId: 'hanouka-1' });
-    const afterHanouka = beat(afterYomTov, hanouka);
+    // L’année, dans l’ordre de Tichri : Roch Hachana et Kippour, puis Souccot, puis ’Hanouka.
+    ['tichri', 'souccot'].forEach(id => {
+        const w = P.findWorld(id);
+        assert.ok(P.isWorldUnlocked(w, acc), id + ' ouvert');
+        assert.ok(!P.isWorldUnlocked(hanouka, acc), id + ' : ’Hanouka encore fermé');
+        assert.deepStrictEqual(P.nextTarget(acc), { worldId: id, levelId: id + '-1' });
+        acc = beat(acc, w);
+    });
+    const afterSouccot = acc;
+    assert.ok(P.isWorldUnlocked(hanouka, afterSouccot));
+    assert.ok(!P.isWorldUnlocked(pourim, afterSouccot));
+    assert.deepStrictEqual(P.nextTarget(afterSouccot), { worldId: 'hanouka', levelId: 'hanouka-1' });
+    const afterHanouka = beat(afterSouccot, hanouka);
     assert.deepStrictEqual(P.nextTarget(afterHanouka), { worldId: 'pourim', levelId: 'pourim-1' });
     // Tout fini : plus rien à jouer sur le chemin principal (les îles restent facultatives).
     const afterPourim = beat(afterHanouka, pourim);
@@ -158,9 +165,9 @@ test('chemin : déblocage niveau par niveau, monde par monde, « je connais déj
     assert.deepStrictEqual(P.nextTarget(afterChavouot), { worldId: 'jeunes', levelId: 'jeunes-1' });
     const done = beat(afterChavouot, P.findWorld('jeunes'));
     assert.strictEqual(P.nextTarget(done), null);
-    const all = ['ile-patriarches', 'ile-creation', 'ile-esther', 'ile-hasmoneens', 'ile-egypte', 'ile-sinai', 'ile-temples'].reduce((acc, id) => beat(acc, P.findWorld(id)), done);
+    const all = ['ile-patriarches', 'ile-creation', 'ile-akeda', 'ile-desert', 'ile-esther', 'ile-hasmoneens', 'ile-egypte', 'ile-sinai', 'ile-temples'].reduce((acc, id) => beat(acc, P.findWorld(id)), done);
     assert.strictEqual(P.totalStars(all), P.totalMaxStars());
-    assert.strictEqual(P.totalMaxStars(), 294);
+    assert.strictEqual(P.totalMaxStars(), 342);
 });
 
 test('chemin : le monde du moment, d’après le vrai calendrier', () => {
@@ -183,7 +190,7 @@ test('chemin : le monde du moment, d’après le vrai calendrier', () => {
     // Trop loin de toute fête qui a un monde (mi-août, entre le 9 Av et Elloul) : rien.
     const far = g(2026, 8, 10);
     assert.strictEqual(P.seasonOf(feasts(far.year).concat(feasts(far.year + 1)), far.fixed), null);
-    assert.ok(!P.isWorldUnlocked(P.findWorld('souccot'), P.normalizeProgress(null), 'souccot'), 'un monde annoncé reste fermé');
+    assert.ok(!P.isWorldUnlocked(P.findWorld('cacheroute'), P.normalizeProgress(null), 'cacheroute'), 'un monde annoncé reste fermé');
     // Pourim 5787 (23 mars 2027) : le monde s'ouvre 30 jours avant, même sans avoir fini le réveil, et pendant la fête ; pas 31 jours avant.
     const fresh = P.normalizeProgress(null);
     const pourim = P.findWorld('pourim');
@@ -212,6 +219,12 @@ test('chemin : le monde du moment, d’après le vrai calendrier', () => {
     assert.deepStrictEqual(at(2027, 6, 22), { worldId: 'jeunes', feast: 'tamouz17', days: 30, ongoing: false, playable: true });
     assert.deepStrictEqual(at(2027, 7, 30), { worldId: 'jeunes', feast: 'tichabav', days: 13, ongoing: false, playable: true });
     assert.strictEqual(at(2027, 8, 14), null);
+    // Tichri : Roch Hachana (2 octobre 2027) ouvre le monde 30 jours avant, Kippour le garde ; puis Souccot jusqu’à Chemini Atséret.
+    assert.strictEqual(at(2027, 9, 2).worldId, 'tichri');
+    assert.deepStrictEqual(at(2027, 10, 8), { worldId: 'tichri', feast: 'kippour', days: 3, ongoing: false, playable: true });
+    assert.deepStrictEqual(at(2027, 10, 12), { worldId: 'souccot', feast: 'souccot', days: 4, ongoing: false, playable: true });
+    assert.strictEqual(at(2027, 10, 23).worldId, 'souccot');
+    assert.strictEqual(at(2027, 10, 25), null);
 });
 
 test('chemin : les questions d’un niveau (réponses justes au bon endroit, ordre mélangé)', () => {
