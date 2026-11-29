@@ -623,10 +623,18 @@ function sdRefreshPinsOnHome() {
     toolEl('screen-tool-siddur').scrollTop = top;
 }
 
+// Le titre de l'écran et la note sur le texte suivent le rite choisi dans les Réglages (séfarade, ashkénaze ou 'Habad).
+function sdTitleText() { const r = sdRite(); return t('tools.sd_title_' + (r === 'ashkenaze' || r === 'habad' ? r : 'sefarade')); }
+function sdSourceText() {
+    const r = sdRite();
+    if (r === 'ashkenaze' || r === 'habad') return t('tools.sd_source_' + r);
+    return t('tools.sd_source', { edition: sdIndex ? sdIndex.edition : '' });
+}
+
 function sdOpenInfo() {
     sdSheet('À propos de ce siddour', (body) => {
         body.appendChild(sdEl('p', 'sd-info', t('tools.sd_intro')));
-        body.appendChild(sdEl('p', 'sd-info', t('tools.sd_source', { edition: sdIndex ? sdIndex.edition : '' })));
+        body.appendChild(sdEl('p', 'sd-info', sdSourceText()));
         body.appendChild(sdEl('p', 'sd-info', t('tools.sd_disclaimer')));
     });
 }
@@ -740,6 +748,8 @@ function sdRender() {
     const body = toolEl('tool-siddur-body');
     const screen = toolEl('screen-tool-siddur');
     toolClear(body);
+    const title = toolEl('sd-title');
+    if (title) title.textContent = sdTitleText();
     sdComputeContext();
     sdShabbatNote = '';
     if (sdView.mode === 'reader' && sdView.ids.length && sdIsShabbatSection(sdView.ids[0])) {
@@ -905,7 +915,7 @@ function sdRenderHome(body) {
 
     // Source
     const foot = sdEl('section', 'sd-foot');
-    foot.appendChild(sdEl('p', 'tool-small', t('tools.sd_source', { edition: sdIndex.edition })));
+    foot.appendChild(sdEl('p', 'tool-small', sdSourceText()));
     foot.appendChild(sdEl('p', 'tool-small sd-disclaimer', t('tools.sd_disclaimer')));
     body.appendChild(foot);
 }
