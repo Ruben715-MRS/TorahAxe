@@ -19,6 +19,7 @@
 //  - les DATES PERSONNELLES (`dates`, T6) : les prochaines Hazkarot et anniversaires hébraïques du registre de l'app (js/personalDatesCore.js).
 //  - les HILLOULOT (T7) : celles de chaque période (`hilloulot`) et les prochaines (`hilloulotNext`), d'après data/hilloulot/hilloulot.json.
 //  - À VENIR (T9) : les prochaines fêtes et les jeûnes (`feasts`), et la fenêtre de Birkat haLévana (`levana`, il faut un lieu).
+//  - la FIN DE LA TÉFILA (`tefilot`, T10) : les fenêtres de Chaharit, Minha et Arvit (début, fin, et délai d'après-coup). Il faut un lieu.
 // Les textes (noms des mois, des fêtes…) sont fournis par l'appelant (i18n) ; à défaut, les libellés français ci-dessous.
 // Testé dans tests/widgetDataCore.test.js.
 
@@ -222,6 +223,32 @@
         return out;
     }
 
+    // --- La fin de la téfila ----------------------------------------------------------------------------------------------------------------
+    // Les fenêtres de prière du widget « Fin de la téfila » : [{ key, name, start, startTime, end, endLabel, endTime, late }], triées par début.
+    //  - Chaharit : de l'aube à la fin de la Téfila (4 heures zmaniot, Gra) ; après-coup (`late`) jusqu'à midi solaire ;
+    //  - Minha : de Minha Guédola à la sortie des étoiles ;
+    //  - Arvit : de la sortie des étoiles à 'Hatsot laïla ; après-coup jusqu'à l'aube suivante.
+    // Les heures sont celles de l'écran Zmanim (arrondies, avec les opinions choisies). `zOf(i)` : les horaires du jour civil firstFixed + i ;
+    // on part de i = 0 (la veille) : l'Arvit d'hier soir peut durer jusqu'à ce matin.
+    function tefilotOf(zOf, days, tz) {
+        var out = [];
+        function point(ms, label) { return ms === null || ms === undefined ? null : { at: ms, label: label, time: Z.formatTime(ms, tz, 'fr') }; }
+        function add(key, name, start, end, endLabel, late) {
+            if (start === null || start === undefined || end === null || end === undefined || end <= start) return;
+            out.push({
+                key: key, name: name, start: start, startTime: Z.formatTime(start, tz, 'fr'), end: end, endLabel: endLabel, endTime: Z.formatTime(end, tz, 'fr'),
+                late: late ? { end: late.at, label: late.label, time: late.time } : null
+            });
+        }
+        for (var i = 0; i <= days; i++) {
+            var z = zOf(i), next = zOf(i + 1);
+            add('shacharit', 'Chaharit', Z.rounded(z, 'alot'), Z.rounded(z, 'tefilaGra'), 'Fin de la Téfila', point(Z.rounded(z, 'chatzot'), 'Midi solaire'));
+            add('mincha', 'Minha', Z.rounded(z, 'minchaGedola'), Z.rounded(z, 'tzeit'), 'Sortie des étoiles', null);
+            add('arvit', 'Arvit', Z.rounded(z, 'tzeit'), Z.rounded(z, 'chatzotLayla'), 'Hatsot laïla', point(Z.rounded(next, 'alot'), 'Aube'));
+        }
+        return out.sort(function (a, b) { return a.start - b.start; });
+    }
+
     // --- Lot 3 ----------------------------------------------------------------------------------------------------------------------------
     // L'Omer : le soir où l'on compte le premier jour (la veille du 16 Nissan), vu du jour `todayFixed`. Pendant le compte, le prochain.
     function omerStart(todayFixed) {
@@ -378,6 +405,7 @@
             periods: periods,
             zmanim: zmanim.filter(function (e) { return e.at > nowMs - DAY_MS; }),
             days: civilDays,
+            tefilot: place ? tefilotOf(zOf, days, tz).filter(function (t) { return (t.late ? t.late.end : t.end) > nowMs; }) : [],
             holy: place ? holyPeriods(firstFixed, days, israel, zOf, tz, input, text).filter(function (h) { return h.end === null || h.end > nowMs; }) : [],
             omerStart: omerStart(firstFixed + 1),
             feasts: upcomingFeasts(firstFixed + 1, israel, text, 6),

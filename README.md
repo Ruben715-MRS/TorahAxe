@@ -17,6 +17,10 @@ Couleurs de l'app (bleu nuit `#001a4b`, or `#d4a017`) ; en mode teinté ou trans
 - **« Aujourd'hui » (T1, T8)** : petit, moyen, écran verrouillé (une ligne, rectangle). Date hébraïque (elle change à la sortie des
   étoiles), paracha, Tahanoun, prochaine fête et prochains horaires du lieu choisi dans les Zmanim, avec les opinions des réglages.
 - **« Prochain horaire » (T8)** : écran verrouillé (rond qui se remplit jusqu'au prochain zman, rectangle avec le temps restant).
+- **« Fin de la téfila » (T10)** : petit, écran verrouillé (rond qui se vide, rectangle, une ligne) ; le temps qui reste (heures et
+  minutes) pour la prière en cours : Chaharit jusqu'à la fin de la Téfila (4 heures zmaniot, Gra), Minha jusqu'à la sortie des étoiles,
+  Arvit jusqu'à 'Hatsot laïla. Après le délai conseillé, le widget passe en « après-coup » (Chaharit jusqu'à midi solaire, Arvit jusqu'à
+  l'aube) puis annonce la prière suivante. Les horaires suivent le lieu et les opinions des Zmanim.
 - **« Zmanim du jour » (T2)** : moyen et grand ; tous les horaires du jour, le prochain en or, ceux qui sont passés estompés.
 - **« Chabbat et fêtes » (T3)** : petit, moyen, écran verrouillé ; allumage, sortie, paracha et haftara du prochain Chabbat ou de la
   prochaine fête (une fête qui touche Chabbat forme une seule période).

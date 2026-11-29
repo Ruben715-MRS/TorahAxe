@@ -180,3 +180,44 @@ test('widgets : « Fin du jeûne » seulement les jours de jeûne (17 Tamouz 578
     assert.strictEqual(fast[0].day, '2026-07-02');
     assert.ok(fast[0].at > r.zmanim.find(z => z.key === 'shkia' && z.day === '2026-07-02').at);
 });
+
+test('Fin de la téfila : Chaharit, Minha et Arvit à Marseille, le 19 novembre 2026', () => {
+    const r = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 19, 9, 0), days: 2 });
+    const [chaharit, minha, arvit] = r.tefilot;
+    assert.deepStrictEqual([chaharit.key, minha.key, arvit.key], ['shacharit', 'mincha', 'arvit']);
+    // Chaharit : de l'aube à la fin de la Téfila (4 h zmaniot), après-coup jusqu'à midi solaire
+    assert.strictEqual(chaharit.start, r.zmanim.find(z => z.key === 'alot' && z.day === '2026-11-19').at);
+    assert.strictEqual(chaharit.endTime, '10:47');
+    assert.strictEqual(chaharit.endLabel, 'Fin de la Téfila');
+    assert.strictEqual(chaharit.end, r.zmanim.find(z => z.key === 'tefilaGra' && z.day === '2026-11-19').at);
+    assert.deepStrictEqual([chaharit.late.label, chaharit.late.time], ['Midi solaire', '12:24']);
+    // Minha : de Minha Guédola à la sortie des étoiles, sans délai d'après-coup
+    assert.strictEqual(minha.start, r.zmanim.find(z => z.key === 'minchaGedola' && z.day === '2026-11-19').at);
+    assert.strictEqual(minha.endTime, '17:49');
+    assert.strictEqual(minha.late, null);
+    // Arvit : de la sortie des étoiles à 'Hatsot laïla (après minuit civil), après-coup jusqu'à l'aube du lendemain
+    assert.strictEqual(arvit.start, minha.end);
+    assert.strictEqual(arvit.endTime, '00:24');
+    assert.deepStrictEqual([arvit.late.label, arvit.late.time], ['Aube', '06:09']);
+    // les fenêtres sont triées et ne se chevauchent pas (le délai d'après-coup compris)
+    for (let i = 1; i < r.tefilot.length; i++) {
+        const prev = r.tefilot[i - 1];
+        assert.ok(prev.start < r.tefilot[i].start);
+        assert.ok((prev.late ? prev.late.end : prev.end) <= r.tefilot[i].start);
+    }
+});
+
+test('Fin de la téfila : l\'Arvit d\'hier soir dure encore le matin, une fenêtre finie disparaît, sans lieu rien', () => {
+    const night = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 19, 4, 0), days: 2 });   // 05:00 à Marseille
+    assert.strictEqual(night.tefilot[0].key, 'arvit');
+    assert.ok(night.tefilot[0].start < Date.UTC(2026, 10, 19, 4, 0) && night.tefilot[0].late.end > Date.UTC(2026, 10, 19, 4, 0));
+    const noon = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 19, 13, 0), days: 2 });   // Chaharit fini, midi passé
+    assert.strictEqual(noon.tefilot[0].key, 'mincha');
+    assert.deepStrictEqual(W.build({ nowMs: Date.UTC(2026, 10, 19, 13, 0), days: 2 }).tefilot, []);
+});
+
+test('Fin de la téfila : la sortie des étoiles choisie dans les réglages est suivie', () => {
+    const base = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 19, 13, 0), days: 1 }).tefilot.find(t => t.key === 'mincha');
+    const late = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 19, 13, 0), days: 1, opts: { tzeit: 'deg85' } }).tefilot.find(t => t.key === 'mincha');
+    assert.ok(late.end > base.end);
+});

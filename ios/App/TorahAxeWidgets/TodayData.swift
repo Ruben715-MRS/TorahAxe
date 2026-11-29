@@ -142,6 +142,35 @@ struct TodayFile: Decodable {
         var endDate: Date? { end.map { Date(timeIntervalSince1970: $0 / 1000) } }
     }
 
+    // Une fenêtre de prière (Chaharit, Minha, Arvit) : du début à la fin conseillée, puis, quand il y en a un, le délai d'après-coup.
+    struct Tefila: Decodable, Hashable {
+        struct Late: Decodable, Hashable {
+            let end: Double
+            let label: String         // « Midi solaire », « Aube »
+            let time: String
+            var endDate: Date { Date(timeIntervalSince1970: end / 1000) }
+        }
+
+        let key: String               // shacharit | mincha | arvit
+        let name: String              // « Chaharit »
+        let start: Double
+        let startTime: String         // « 05:08 »
+        let end: Double
+        let endLabel: String          // « Fin de la Téfila », « Sortie des étoiles », « Hatsot laïla »
+        let endTime: String           // « 10:47 », dans le fuseau du lieu
+        let late: Late?
+
+        var startDate: Date { Date(timeIntervalSince1970: start / 1000) }
+        var endDate: Date { Date(timeIntervalSince1970: end / 1000) }
+    }
+
+    // Où l'on en est de la prière à un instant donné.
+    enum TefilaPhase {
+        case inTime(Tefila)           // dans le temps : jusqu'à la fin conseillée
+        case late(Tefila)             // après-coup : la fin conseillée est passée, il reste le délai d'après-coup
+        case waiting(Tefila)          // aucune prière en cours : la prochaine commence plus tard
+    }
+
     struct StudyCards: Decodable {
         let daf: Bool
         let tehilim: Bool
@@ -157,6 +186,7 @@ struct TodayFile: Decodable {
     let zmanim: [Zman]
     let days: [CivilDay]?
     let holy: [Holy]?
+    let tefilot: [Tefila]?
     let studyCards: StudyCards?
     let omerStart: DayLabel?
     let feasts: [UpcomingFeast]?
@@ -205,12 +235,23 @@ struct TodayFile: Decodable {
         return holy?.first { ($0.end ?? .infinity) > ms }
     }
 
+    // La prière en cours (dans le temps, sinon en après-coup), sinon la prochaine à commencer ; nil sans lieu ou si la liste est épuisée.
+    func tefilaPhase(at date: Date) -> TefilaPhase? {
+        let ms = date.timeIntervalSince1970 * 1000
+        let list = tefilot ?? []
+        if let t = list.first(where: { $0.start <= ms && ms < $0.end }) { return .inTime(t) }
+        if let t = list.first(where: { $0.end <= ms && ms < ($0.late?.end ?? $0.end) }) { return .late(t) }
+        if let t = list.filter({ $0.start > ms }).min(by: { $0.start < $1.start }) { return .waiting(t) }
+        return nil
+    }
+
     // Tous les instants où un widget change d'aspect.
     var changeDates: [Date] {
         var ms: [Double] = zmanim.map(\.at)
         ms += periods.flatMap { [$0.start, $0.end] }
         ms += (days ?? []).flatMap { [$0.start, $0.end] }
         ms += (holy ?? []).flatMap { [$0.start, $0.end].compactMap { $0 } }
+        ms += (tefilot ?? []).flatMap { [$0.start, $0.end] + [$0.late?.end].compactMap { $0 } }
         return ms.map { Date(timeIntervalSince1970: $0 / 1000) }
     }
 }

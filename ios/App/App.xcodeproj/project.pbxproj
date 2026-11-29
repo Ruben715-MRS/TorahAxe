@@ -20,6 +20,7 @@
 		E7ED5242E3CD9B3578329FAD /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FF54ECD0F39FD8E9EBAE1B9 /* Theme.swift */; };
 		C3B8DBE64F094E26941C1F6B /* TodayData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CED096FC8E76C494B15B91B /* TodayData.swift */; };
 		E13FD5BE3D04273EF16E41B1 /* TodayWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5392073D3273E3942285E66 /* TodayWidget.swift */; };
+		41AA70DF1E88B3875EBA7090 /* TefilaWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6480E93AF8084B2B7C3E1F4 /* TefilaWidget.swift */; };
 		85005DD28B011BE86570DD35 /* NextZmanWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52A3D4E36DCD7FADDA645741 /* NextZmanWidget.swift */; };
 		BB61CF6DC3CFFFBF61C248E4 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA8179D18D201F2AB6534139 /* MainViewController.swift */; };
 		3A0BB1A734782BA3A6E75875 /* WidgetBridgePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = E35257AC3086D00FE0E9817F /* WidgetBridgePlugin.swift */; };
@@ -75,6 +76,7 @@
 		5FF54ECD0F39FD8E9EBAE1B9 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		3CED096FC8E76C494B15B91B /* TodayData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayData.swift; sourceTree = "<group>"; };
 		F5392073D3273E3942285E66 /* TodayWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayWidget.swift; sourceTree = "<group>"; };
+		F6480E93AF8084B2B7C3E1F4 /* TefilaWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TefilaWidget.swift; sourceTree = "<group>"; };
 		52A3D4E36DCD7FADDA645741 /* NextZmanWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NextZmanWidget.swift; sourceTree = "<group>"; };
 		19333D074BE64B4E04CFB0EE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		FE43CAA94C294D331C80CDFF /* TorahAxeWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TorahAxeWidgets.entitlements; sourceTree = "<group>"; };
@@ -166,6 +168,7 @@
 				C80281B96C3C33FEF14254D6 /* DatesWidget.swift */,
 				DB96B9DED1B4CA6D3F88236D /* HilloulotWidget.swift */,
 				5E718C66030C5B1C91FB207A /* UpcomingWidget.swift */,
+				F6480E93AF8084B2B7C3E1F4 /* TefilaWidget.swift */,
 			);
 			path = TorahAxeWidgets;
 			sourceTree = "<group>";
@@ -305,6 +308,7 @@
 				1621BFC4551E3A6657B4F81A /* DatesWidget.swift in Sources */,
 				66176212AB2A30C02FC8E76A /* HilloulotWidget.swift in Sources */,
 				3F81A218664B1747A5840953 /* UpcomingWidget.swift in Sources */,
+				41AA70DF1E88B3875EBA7090 /* TefilaWidget.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
