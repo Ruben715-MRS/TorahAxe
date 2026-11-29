@@ -542,11 +542,28 @@ function hallahCalculator() {
 }
 
 // --- Pureté familiale (nidda) : les dates clés d'après les dates saisies (js/niddaCore.js). Profil Femme seulement. Tout reste sur l'appareil ------------
-// Stockage (clé v2) : { starts : [{ date, ona }] (historique des débuts de flux, seulement si les vestot sont activées), last, hefsek, usage, note, vestot }.
+// Stockage (clé v2) : { starts : [{ date, ona, civil?, time? }] (historique des débuts de flux, seulement si les vestot sont activées), last, hefsek, usage, note, vestot, both }.
+// `date` et `ona` suivent js/niddaCore.js (la nuit DE cette date : le jour hébraïque est le lendemain) ; `civil` et `time` : la date et l'heure saisies, quand l'ona a été trouvée d'après l'heure et le lieu des Zmanim.
 // La clé v1 ({ onset, last }) est reprise au premier usage. Rien n'est envoyé.
 const NIDDA_KEY = 'torahaxe_nidda_v2';
 const NIDDA_KEY_V1 = 'torahaxe_nidda_v1';
-function niddaEmpty() { return { starts: [], last: '', hefsek: '', usage: '', note: false, vestot: false }; }
+function niddaEmpty() { return { starts: [], last: '', hefsek: '', usage: '', note: false, vestot: false, both: false }; }
+// Le lieu et les opinions des Zmanim (réglés dans l'écran Zmanim) : ils servent à trouver le jour ou la nuit d'après l'heure. null sans lieu.
+function niddaPlace() {
+    try { return typeof zmRead === 'function' ? ZmanimCore.normalizePlace(zmRead(ZM_KEYS.place, null)) : null; } catch (e) { return null; }
+}
+function niddaZmanimOpts() {
+    try { return typeof zmStoredOpts === 'function' ? zmStoredOpts() : {}; } catch (e) { return {}; }
+}
+// « la nuit du 21 au 22 novembre » : le soir `evening` (date civile) et le matin qui suit.
+function niddaNightLabel(evening) {
+    return t('nidda.when_night', { from: niddaFr(evening), to: niddaFr(NiddaCore.addDays(evening, 1)) });
+}
+// Le moment d'un vesset : de jour, de nuit, ou les deux. `x` : { date, evening, ona } de NiddaCore.vestot.
+function niddaWhen(x) {
+    if (x.ona === 'both') return t('nidda.when_both', { night: niddaNightLabel(x.evening), day: niddaFr(x.date) });
+    return x.ona === 'night' ? niddaNightLabel(x.evening) : t('nidda.when_day', { date: niddaFr(x.date) });
+}
 function niddaLoad() {
     try {
         const raw = JSON.parse(localStorage.getItem(NIDDA_KEY) || 'null');
@@ -610,26 +627,45 @@ function niddaCalculator() {
         return i;
     };
     const cur = () => data.starts[data.starts.length - 1] || null;
-    const onset = field(t('nidda.onset'), 'date', cur() ? cur().date : '');
+    const onset = field(t('nidda.onset'), 'date', cur() ? (cur().civil || cur().date) : '');
     const ona = document.createElement('select');
     ona.className = 'cmd-hallah-input cmd-nidda-ona';
     ona.setAttribute('aria-label', t('nidda.ona'));
     [['day', 'nidda.ona_day'], ['night', 'nidda.ona_night']].forEach(([v, k]) => { const o = document.createElement('option'); o.value = v; o.textContent = t(k); ona.appendChild(o); });
     ona.value = cur() ? cur().ona : 'day';
+    const time = field(t('nidda.time'), 'time', cur() && cur().time ? cur().time : '');
+    time.classList.remove('cmd-nidda-ona');
     fields.appendChild(ona);
+    const timeInfo = document.createElement('p');
+    timeInfo.className = 'tool-small';
+    timeInfo.setAttribute('aria-live', 'polite');
+    fields.appendChild(timeInfo);
     const last = field(t('nidda.last'), 'date', data.last);
     const hefsek = field(t('nidda.hefsek'), 'date', data.hefsek);
     box.appendChild(fields);
 
+    // Le début saisi : { date, ona, civil?, time? }. Avec une heure et un lieu (Zmanim), l'ona et la date viennent du soleil ; sinon, du choix « le jour / la nuit ».
+    let timeResult = null;
+    const entry = () => {
+        const d = onset.value;
+        timeResult = null;
+        if (!d || NiddaCore.dayNumber(d) === null) return null;
+        if (time.value) {
+            const place = niddaPlace();
+            timeResult = place ? NiddaCore.classifyMoment(place, d, time.value, niddaZmanimOpts()) : { ok: false, reason: 'place' };
+            if (timeResult.ok) return { date: timeResult.date, ona: timeResult.ona, civil: d, time: time.value };
+        }
+        return { date: d, ona: ona.value };
+    };
     // Un début de flux nouveau (date postérieure) ouvre un cycle : l'ancien passe dans l'historique, les dates du cycle s'effacent.
     const setStart = () => {
-        const d = onset.value;
-        if (!d || NiddaCore.dayNumber(d) === null) return;
+        const e = entry();
+        if (!e) return;
         const c = cur();
-        if (!c) data.starts.push({ date: d, ona: ona.value });
-        else if (d === c.date) c.ona = ona.value;
-        else if (d > c.date) { data.starts.push({ date: d, ona: ona.value }); data.last = ''; data.hefsek = ''; last.value = ''; hefsek.value = ''; }
-        else { c.date = d; c.ona = ona.value; }
+        if (!c) data.starts.push(e);
+        else if (e.date === c.date) Object.assign(c, { ona: e.ona, civil: e.civil, time: e.time });
+        else if (e.date > c.date) { data.starts.push(e); data.last = ''; data.hefsek = ''; last.value = ''; hefsek.value = ''; }
+        else { Object.keys(c).forEach(k => delete c[k]); Object.assign(c, e); }
         data.starts.sort((x, y) => NiddaCore.dayNumber(x.date) - NiddaCore.dayNumber(y.date));
         trim();
     };
@@ -637,8 +673,9 @@ function niddaCalculator() {
         if (!data.vestot) data.starts = data.starts.slice(-1);
         else data.starts = data.starts.slice(-NiddaCore.MAX_STARTS);
     };
-    onset.oninput = () => { setStart(); niddaSave(data); paint(); };
-    ona.onchange = () => { const c = cur(); if (c) c.ona = ona.value; niddaSave(data); paint(); };
+    onset.oninput = () => { calMonth = null; setStart(); niddaSave(data); paint(); };
+    ona.onchange = () => { setStart(); niddaSave(data); paint(); };
+    time.oninput = () => { setStart(); niddaSave(data); paint(); };
     last.oninput = () => { data.last = last.value; niddaSave(data); paint(); };
     hefsek.oninput = () => { data.hefsek = hefsek.value; niddaSave(data); paint(); };
 
@@ -664,6 +701,13 @@ function niddaCalculator() {
     vestotBox.checked = !!data.vestot;
     vestotBox.onchange = () => { data.vestot = vestotBox.checked; trim(); niddaSave(data); paint(); };
     vestotLabel.append(vestotBox, document.createTextNode(' ' + t('nidda.vestot_toggle')));
+    const bothLabel = document.createElement('label');
+    bothLabel.className = 'cmd-nidda-check';
+    const bothBox = document.createElement('input');
+    bothBox.type = 'checkbox';
+    bothBox.checked = !!data.both;
+    bothBox.onchange = () => { data.both = bothBox.checked; niddaSave(data); paint(); };
+    bothLabel.append(bothBox, document.createTextNode(' ' + t('nidda.both_toggle')));
     const vestotBlock = document.createElement('div');
     vestotBlock.className = 'cmd-nidda-vestot';
 
@@ -672,9 +716,9 @@ function niddaCalculator() {
     clear.className = 'tool-history-chip';
     clear.textContent = t('nidda.clear');
     clear.onclick = () => {
-        const keep = { usage: data.usage, note: data.note, vestot: data.vestot };
+        const keep = { usage: data.usage, note: data.note, vestot: data.vestot, both: data.both };
         Object.assign(data, niddaEmpty(), keep);
-        onset.value = ''; last.value = ''; hefsek.value = ''; ona.value = 'day';
+        onset.value = ''; time.value = ''; last.value = ''; hefsek.value = ''; ona.value = 'day'; calMonth = null;
         niddaSave(data); paint();
     };
 
@@ -684,27 +728,112 @@ function niddaCalculator() {
     const remTitle = document.createElement('p');
     remTitle.className = 'tool-small';
     remTitle.textContent = t('nidda.rem_title');
-    box.append(noteLabel, out, vestotLabel, vestotBlock, clear, remTitle, reminders, note);
+
+    // Le calendrier du mois : les jours de nidda, du hefsek, des jours blancs, de la tevila et des vestot (NiddaCore.marksOf / monthGrid).
+    const calBlock = document.createElement('div');
+    calBlock.className = 'nidda-cal-wrap';
+    let calMonth = null;     // { y, m } du mois montré ; null : le mois du début de flux
+    const CAL_GLYPH = { earliest: '▸', hefsek: 'H', tevila: '💧', beinonit: '30', hodesh: 'M', haflagah: 'F' };
+    const CAL_KINDS = ['nidda', 'earliest', 'hefsek', 'clean', 'tevila', 'beinonit', 'hodesh', 'haflagah'];
+    function paintCalendar(result, vestotResult, startIso) {
+        calBlock.textContent = '';
+        if (!result || !result.ok) return;
+        if (!calMonth) calMonth = { y: +startIso.slice(0, 4), m: +startIso.slice(5, 7) };
+        const marks = NiddaCore.marksOf(result, vestotResult && vestotResult.ok ? vestotResult : null);
+        const shift = k => { const d = new Date(Date.UTC(calMonth.y, calMonth.m - 1 + k, 1)); calMonth = { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1 }; paint(); };
+        const wrap = document.createElement('div');
+        wrap.id = 'nidda-cal-print';
+        wrap.className = 'nidda-cal';
+        const head = document.createElement('div');
+        head.className = 'nidda-cal-head';
+        const prev = document.createElement('button');
+        prev.type = 'button'; prev.className = 'tool-history-chip'; prev.textContent = '‹'; prev.setAttribute('aria-label', t('nidda.cal_prev')); prev.onclick = () => shift(-1);
+        const next = document.createElement('button');
+        next.type = 'button'; next.className = 'tool-history-chip'; next.textContent = '›'; next.setAttribute('aria-label', t('nidda.cal_next')); next.onclick = () => shift(1);
+        const title = document.createElement('strong');
+        title.textContent = new Date(Date.UTC(calMonth.y, calMonth.m - 1, 1)).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+        head.append(prev, title, next);
+        wrap.appendChild(head);
+        const grid = document.createElement('div');
+        grid.className = 'nidda-cal-grid';
+        grid.setAttribute('role', 'table');
+        grid.setAttribute('aria-label', t('nidda.cal_title'));
+        ['D', 'L', 'M', 'M', 'J', 'V', 'S'].forEach(l => { const c = document.createElement('div'); c.className = 'nidda-cal-dow'; c.setAttribute('role', 'columnheader'); c.textContent = l; grid.appendChild(c); });
+        const today = new Date();
+        const todayIso = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+        NiddaCore.monthGrid(calMonth.y, calMonth.m, marks).forEach(week => week.forEach(cell => {
+            const c = document.createElement('div');
+            c.setAttribute('role', 'cell');
+            if (!cell) { c.className = 'nidda-cal-cell nidda-cal-empty'; grid.appendChild(c); return; }
+            const kinds = cell.marks.map(x => x.kind);
+            c.className = 'nidda-cal-cell' + (kinds.includes('nidda') ? ' is-nidda' : '') + (kinds.includes('clean') ? ' is-clean' : '') + (cell.iso === todayIso ? ' is-today' : '');
+            const num = document.createElement('span');
+            num.className = 'nidda-cal-num';
+            num.textContent = String(cell.day);
+            c.appendChild(num);
+            if (cell.hebrew) { const he = document.createElement('span'); he.className = 'nidda-cal-he'; he.textContent = HebrewCalendarCore.hebrewNumeral(cell.hebrew.day); c.appendChild(he); }
+            const glyphs = cell.marks.filter(x => CAL_GLYPH[x.kind]).map(x => CAL_GLYPH[x.kind]);
+            if (glyphs.length) { const g = document.createElement('span'); g.className = 'nidda-cal-marks'; g.textContent = glyphs.join(' '); c.appendChild(g); }
+            c.setAttribute('aria-label', niddaFr(cell.iso) + (kinds.length ? ' : ' + kinds.map(k => t('nidda.cal_kind_' + k)).join(', ') : ''));
+            grid.appendChild(c);
+        }));
+        wrap.appendChild(grid);
+        const legend = document.createElement('p');
+        legend.className = 'tool-small nidda-cal-legend';
+        legend.textContent = CAL_KINDS.filter(k => Object.values(marks).some(list => list.some(x => x.kind === k))).map(k => (CAL_GLYPH[k] ? CAL_GLYPH[k] + ' ' : k === 'nidda' ? '■ ' : '□ ') + t('nidda.cal_kind_' + k)).join(' · ') + ' · ' + t('nidda.cal_legend_he');
+        wrap.appendChild(legend);
+        const printBtn = document.createElement('button');
+        printBtn.type = 'button';
+        printBtn.className = 'tool-history-chip nidda-cal-printbtn';
+        printBtn.textContent = t('nidda.cal_print');
+        printBtn.onclick = () => {
+            document.body.classList.add('nidda-printing');
+            const done = () => { document.body.classList.remove('nidda-printing'); window.removeEventListener('afterprint', done); };
+            window.addEventListener('afterprint', done);
+            try { window.print(); } catch (e) { done(); }
+        };
+        wrap.appendChild(printBtn);
+        calBlock.appendChild(wrap);
+    }
 
     function paint() {
         Object.keys(usageBtns).forEach(u => { const on = data.usage === u; usageBtns[u].className = on ? 'active' : ''; usageBtns[u].setAttribute('aria-pressed', on ? 'true' : 'false'); });
         usageHint.textContent = data.usage ? t('nidda.usage_note_' + data.usage) : t('nidda.usage_hint');
+        bothLabel.hidden = !data.vestot;
+        // L'heure saisie : le moment trouvé d'après le soleil, ou pourquoi on ne peut pas le trouver.
+        const c0 = cur();
+        const auto = !!(c0 && c0.time && timeResult && timeResult.ok);
+        ona.disabled = auto;
+        if (auto) ona.value = c0.ona;
+        if (!time.value) timeInfo.textContent = '';
+        else if (timeResult && timeResult.ok) {
+            timeInfo.textContent = t('nidda.time_' + timeResult.kind, { time: ZmanimCore.formatTime(timeResult.kind === 'predawn' || timeResult.kind === 'day' ? timeResult.netz : timeResult.shkia, niddaPlace().tz, 'fr-FR'), date: niddaFr(timeResult.date), shkia: ZmanimCore.formatTime(timeResult.shkia, niddaPlace().tz, 'fr-FR'), tzeit: ZmanimCore.formatTime(timeResult.tzeit, niddaPlace().tz, 'fr-FR'), netz: ZmanimCore.formatTime(timeResult.netz, niddaPlace().tz, 'fr-FR') });
+        } else timeInfo.textContent = t('nidda.time_err_' + (timeResult ? timeResult.reason : 'place'));
         out.textContent = '';
+        let result = null, vestotResult = null, startIso = '';
         const c = cur();
         if (!c) { line(t('nidda.hint')); }
         else {
-            const r = NiddaCore.compute(c.date, data.last || null, { usage: data.usage || null, hefsek: data.hefsek || null });
+            // Les calculs partent du jour hébraïque : de nuit, c'est le lendemain de la date saisie.
+            const day = NiddaCore.dayOf(c);
+            startIso = day ? day.iso : c.date;
+            const lastIso = data.last && day && data.last < day.iso ? day.iso : data.last;
+            const r = NiddaCore.compute(startIso, lastIso || null, { usage: data.usage || null, hefsek: data.hefsek || null });
             if (!r.ok) line(t('nidda.err_' + r.reason, { date: niddaFr(r.earliest) }));
             else {
+                result = r;
+                if (c.ona === 'night') line(t('nidda.night_start', { evening: niddaFr(c.date), day: niddaFr(startIso) }));
                 line(t('nidda.nidda', { from: niddaFr(r.nidda.from), to: niddaFr(r.nidda.to) }));
                 Object.keys(r.earliest).forEach(u => line(t('nidda.earliest', { usage: t('nidda.usage_' + u), date: niddaFr(r.earliest[u]) })));
                 if (r.hefsek && data.note) line(t('nidda.hefsek_noted', { date: niddaFr(r.hefsek) }), true);
                 else if (r.hefsek) {
                     line(t('nidda.clean', { from: niddaFr(r.clean.from), to: niddaFr(r.clean.to) }));
-                    line(t('nidda.tevila', { date: niddaFr(r.tevila) }), true);
+                    line(t('nidda.tevila', { from: niddaFr(NiddaCore.addDays(r.tevila, -1)), to: niddaFr(r.tevila) }), true);
                 }
             }
         }
+        if (data.vestot && c) vestotResult = NiddaCore.vestot(data.starts, { both: !!data.both });
+        paintCalendar(result, vestotResult, startIso);
         // Historique et vestot
         vestotBlock.textContent = '';
         if (!data.vestot) return;
@@ -717,7 +846,7 @@ function niddaCalculator() {
         data.starts.slice().reverse().forEach((s, idx) => {
             const row = document.createElement('p');
             row.className = 'tool-small';
-            row.textContent = niddaFr(s.date) + ' · ' + t(s.ona === 'night' ? 'nidda.ona_night' : 'nidda.ona_day');
+            row.textContent = niddaFr(s.civil || s.date) + (s.time ? ' ' + s.time : '') + ' · ' + t(s.ona === 'night' ? 'nidda.ona_night' : 'nidda.ona_day');
             const del = document.createElement('button');
             del.type = 'button';
             del.className = 'tool-history-chip';
@@ -728,12 +857,12 @@ function niddaCalculator() {
             starts.appendChild(row);
         });
         vestotBlock.appendChild(starts);
-        const v = NiddaCore.vestot(data.starts);
+        const v = vestotResult || NiddaCore.vestot(data.starts, { both: !!data.both });
         if (!v.ok) { const p = document.createElement('p'); p.className = 'tool-small'; p.textContent = t('nidda.vestot_none'); vestotBlock.appendChild(p); return; }
         v.list.forEach(x => {
             const p = document.createElement('p');
             p.className = x.kind === 'beinonit' ? 'cmd-hallah-result' : 'tool-small';
-            p.textContent = t('nidda.vestot_' + x.kind, { date: niddaFr(x.date), ona: t(x.ona === 'night' ? 'nidda.ona_night' : 'nidda.ona_day') });
+            p.textContent = t('nidda.vestot_' + x.kind, { when: niddaWhen(x) });
             vestotBlock.appendChild(p);
         });
         const u = document.createElement('p');
@@ -741,6 +870,7 @@ function niddaCalculator() {
         u.textContent = t('nidda.vestot_usages');
         vestotBlock.appendChild(u);
     }
+    box.append(noteLabel, out, calBlock, vestotLabel, bothLabel, vestotBlock, clear, remTitle, reminders, note);
     paint();
     return box;
 }

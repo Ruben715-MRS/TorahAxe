@@ -18732,6 +18732,29 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .cmd-nidda-field { display: flex; flex-direction: column; gap: 4px; }
 .cmd-nidda-field .cmd-hallah-input { flex: none; width: 100%; }
 .cmd-hallah-result { font-weight: 700; margin: 8px 0; }
+/* Le calendrier du mois de la pureté familiale (js/app/commandments.js, paintCalendar). Le sens ne passe pas que par la couleur : des repères en lettres et le libellé de chaque case. */
+.nidda-cal { margin: 12px 0; }
+.nidda-cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; text-transform: capitalize; }
+.nidda-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.nidda-cal-dow { text-align: center; font-size: 12px; font-weight: 700; color: var(--muted-text); padding: 2px 0; }
+.nidda-cal-cell { position: relative; min-height: 52px; padding: 3px 4px; border: 1px solid var(--border-soft); border-radius: 8px; background: var(--surface); font-size: 13px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+.nidda-cal-empty { border-color: transparent; background: transparent; }
+.nidda-cal-cell.is-nidda { background: color-mix(in srgb, var(--danger-red) 18%, var(--surface)); }
+.nidda-cal-cell.is-clean { background: color-mix(in srgb, var(--progress-green) 16%, var(--surface)); }
+.nidda-cal-cell.is-today { outline: 2px solid var(--danger-red); outline-offset: -2px; }
+.nidda-cal-num { font-weight: 700; }
+.nidda-cal-he { position: absolute; top: 3px; right: 4px; font-size: 11px; color: var(--muted-text); }
+.nidda-cal-marks { font-size: 11px; font-weight: 700; line-height: 1.2; word-break: break-word; }
+.nidda-cal-legend { margin: 8px 0 4px; }
+.nidda-cal-printbtn { margin-top: 4px; }
+@media print {
+    body.nidda-printing * { visibility: hidden; }
+    body.nidda-printing #nidda-cal-print, body.nidda-printing #nidda-cal-print * { visibility: visible; }
+    body.nidda-printing #nidda-cal-print { position: absolute; left: 0; top: 0; width: 100%; }
+    body.nidda-printing .nidda-cal-printbtn, body.nidda-printing .nidda-cal-head button { display: none; }
+    body.nidda-printing .nidda-cal-cell { background: #fff !important; color: #000; }
+    body.nidda-printing .nidda-cal-cell.is-nidda { background: #ddd !important; }
+}
 /* La bénédiction et la formule : un bloc chacune, l'hébreu au-dessus de sa phonétique et de sa traduction. */
 .cmd-hallah-block { margin: 14px 0 0; padding: 12px 14px; background: var(--surface-2); border-radius: 12px; }
 .cmd-hallah-block .cmd-name { display: block; margin-bottom: 8px; }

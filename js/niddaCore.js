@@ -20,10 +20,18 @@
 //   - le yom haḥodech : le même jour du mois hébraïque, au mois suivant où ce jour existe ;
 //   - la haflagah : le même nombre de jours que l'intervalle entre les deux derniers débuts de flux (il faut au moins deux débuts).
 // Les dates qui suivent un nouveau début de flux ne valent plus : les calculs repartent du dernier début.
+//
+// LE JOUR ET LA NUIT. Le jour hébraïque commence au coucher du soleil. Un début de flux est donc { date, ona } : `date` est la date civile saisie ;
+// `ona` est 'day' (de jour : le jour hébraïque est cette date) ou 'night' (la nuit DE cette date, du soir à l'aube suivante, comme dans le Nidda
+// Calculator : le jour hébraïque est alors le lendemain, `dayOf`). Tous les calculs (les sept jours, le hefsek, les vestot) partent du jour
+// hébraïque. À partir d'une heure et d'un lieu, `classifyMoment` trouve l'ona et la date : avant le lever du soleil, c'est la nuit de la veille ;
+// du lever au coucher, le jour ; après la sortie des étoiles, la nuit ; entre le coucher et la sortie des étoiles, le cas est douteux (donné
+// comme une nuit, avec un avertissement).
+// « Jour + nuit » (`both`) : par rigueur, on garde les deux onot de chaque vesset.
 (function (root, factory) {
-    if (typeof module === 'object' && module.exports) module.exports = factory(require('./calendarYearCore.js'), require('./hebrewCalendarCore.js'));
-    else root.NiddaCore = factory(root.CalendarYearCore, root.HebrewCalendarCore);
-}(typeof self !== 'undefined' ? self : this, function (CY, HC) {
+    if (typeof module === 'object' && module.exports) module.exports = factory(require('./calendarYearCore.js'), require('./hebrewCalendarCore.js'), require('./zmanimCore.js'));
+    else root.NiddaCore = factory(root.CalendarYearCore, root.HebrewCalendarCore, root.ZmanimCore);
+}(typeof self !== 'undefined' ? self : this, function (CY, HC, Z) {
     'use strict';
 
     var NIDDA_DAYS = 7;          // jours de nidda, à compter du début du flux
@@ -123,29 +131,102 @@
         return null;
     }
 
-    // Les vestot à observer après le dernier début de flux. `starts` : [{ date, ona }] du plus ancien au plus récent.
-    // Renvoie { ok, list : [{ kind : 'beinonit' | 'hodesh' | 'haflagah', date, ona }], usages : ['31e jour', '24 heures'] } ou { ok: false, reason }.
-    function vestot(starts) {
-        var list = (starts || []).slice().sort(function (x, y) { return dayNumber(x.date) - dayNumber(y.date); });
-        if (!list.length) return { ok: false, reason: 'none' };
-        var last = list[list.length - 1];
-        var n = dayNumber(last.date);
-        if (n === null) return { ok: false, reason: 'onset' };
-        var ona = last.ona === 'night' ? 'night' : 'day';
+    // Le jour hébraïque d'un début de flux { date, ona } : la date elle-même de jour, le lendemain la nuit (la nuit tombe sur le jour hébraïque suivant).
+    // Renvoie { iso, ona } ou null si la date n'est pas valide.
+    function dayOf(start) {
+        var n = start ? dayNumber(start.date) : null;
+        if (n === null) return null;
+        var ona = start.ona === 'night' ? 'night' : 'day';
+        return { iso: isoOf(ona === 'night' ? n + 1 : n), ona: ona };
+    }
+
+    // Les vestot à observer après le dernier début de flux. `starts` : [{ date, ona }] du plus ancien au plus récent ; `opts.both` : garder le jour ET la nuit.
+    // Renvoie { ok, list : [{ kind : 'beinonit' | 'hodesh' | 'haflagah', date, ona : 'day' | 'night' | 'both', evening }], usages } ou { ok: false, reason }.
+    // `date` est le JOUR hébraïque (date civile de sa journée) ; `evening` : la date civile du soir où sa nuit commence (la veille de `date`).
+    function vestot(starts, opts) {
+        var both = !!(opts && opts.both);
+        var days = (starts || []).map(function (s) { var d = dayOf(s); return d ? { n: dayNumber(d.iso), ona: d.ona } : null; }).filter(Boolean)
+            .sort(function (x, y) { return x.n - y.n; });
+        if (!days.length) return { ok: false, reason: 'none' };
+        var last = days[days.length - 1];
         var out = { ok: true, list: [], usages: ['31e jour', '24 heures'] };
-        out.list.push({ kind: 'beinonit', date: isoOf(n + 29), ona: ona });
-        var hodesh = nextSameHebrewDay(last.date);
-        if (hodesh) out.list.push({ kind: 'hodesh', date: hodesh, ona: ona });
-        if (list.length >= 2) {
-            var prev = dayNumber(list[list.length - 2].date);
-            if (prev !== null && prev < n) out.list.push({ kind: 'haflagah', date: isoOf(n + (n - prev)), ona: ona });
+        var push = function (kind, n) {
+            out.list.push({ kind: kind, date: isoOf(n), ona: both ? 'both' : last.ona, evening: isoOf(n - 1) });
+        };
+        push('beinonit', last.n + 29);
+        var hodesh = nextSameHebrewDay(isoOf(last.n));
+        if (hodesh) push('hodesh', dayNumber(hodesh));
+        if (days.length >= 2) {
+            var prev = days[days.length - 2].n;
+            if (prev < last.n) push('haflagah', last.n + (last.n - prev));
         }
         return out;
     }
 
+    // --- Le moment du début : l'ona et la date, d'après l'heure et le lieu -----------------------------------------------------------------------
+    // `place` { lat, lon, elevation, tz } ; `iso` : la date civile ; `hhmm` : « 21:40 » ; `zopts` : les opinions des Zmanim (pour la sortie des étoiles).
+    // Renvoie { ok: true, ona, date (celle à enregistrer, voir plus haut), kind : 'day' | 'night' | 'predawn' | 'twilight', netz, shkia, tzeit }
+    // ou { ok: false, reason : 'time' | 'date' | 'place' | 'nosun' }.
+    function classifyMoment(place, iso, hhmm, zopts) {
+        var n = dayNumber(iso);
+        if (n === null) return { ok: false, reason: 'date' };
+        var m = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm || ''));
+        if (!m || +m[1] > 23 || +m[2] > 59) return { ok: false, reason: 'time' };
+        if (!place || !Z.isValidTimeZone(place.tz)) return { ok: false, reason: 'place' };
+        var y = +iso.slice(0, 4), mo = +iso.slice(5, 7), d = +iso.slice(8, 10);
+        var z = Z.zmanim(place, y, mo, d, zopts || {});
+        if (z.netz === null || z.shkia === null || z.tzeit === null) return { ok: false, reason: 'nosun' };
+        var t = Z.localToUtc(place.tz, y, mo, d, +m[1]) + +m[2] * 60000;
+        var base = { netz: z.netz, shkia: z.shkia, tzeit: z.tzeit };
+        var r;
+        if (t < z.netz) r = { ona: 'night', date: isoOf(n - 1), kind: 'predawn' };
+        else if (t < z.shkia) r = { ona: 'day', date: iso, kind: 'day' };
+        else if (t < z.tzeit) r = { ona: 'night', date: iso, kind: 'twilight' };
+        else r = { ona: 'night', date: iso, kind: 'night' };
+        return Object.assign({ ok: true }, r, base);
+    }
+
+    // --- Le calendrier du mois ---------------------------------------------------------------------------------------------------------------------
+    // Les repères d'un cycle : { 'AAAA-MM-JJ' : [{ kind, ona? }] }. `r` : le résultat de compute (avec nidda, earliest, hefsek, clean, tevila) ; `v` : celui de vestot (facultatif).
+    // kind : 'nidda', 'earliest' (premier hefsek possible : un repère par usage), 'hefsek', 'clean', 'tevila' (le soir de ce jour civil), 'beinonit', 'hodesh', 'haflagah'.
+    // Pour les vestot, le repère est mis sur le jour hébraïque ; `ona` dit s'il faut aussi garder sa nuit (la veille au soir).
+    function marksOf(r, v) {
+        var marks = {};
+        var put = function (iso, mark) { if (!iso) return; (marks[iso] = marks[iso] || []).push(mark); };
+        var span = function (from, to, kind) { for (var n = dayNumber(from); n <= dayNumber(to); n++) put(isoOf(n), { kind: kind }); };
+        if (r && r.ok) {
+            span(r.nidda.from, r.nidda.to, 'nidda');
+            Object.keys(r.earliest || {}).forEach(function (u) { put(r.earliest[u], { kind: 'earliest', usage: u }); });
+            if (r.hefsek) put(r.hefsek, { kind: 'hefsek' });
+            if (r.clean) span(r.clean.from, r.clean.to, 'clean');
+            if (r.tevila) put(addDays(r.tevila, -1), { kind: 'tevila' });   // le soir qui suit le septième jour blanc
+        }
+        if (v && v.ok) v.list.forEach(function (x) { put(x.date, { kind: x.kind, ona: x.ona }); });
+        return marks;
+    }
+
+    // Le mois civil `month` (1-12) de `year` en semaines de sept cellules (dimanche en premier) : null hors du mois.
+    // Cellule : { iso, day, hebrew : { day, monthId } | null, marks : [...] }.
+    function monthGrid(year, month, marks) {
+        var first = Date.UTC(year, month - 1, 1);
+        var lead = new Date(first).getUTCDay();
+        var count = new Date(Date.UTC(year, month, 0)).getUTCDate();
+        var cells = [];
+        for (var i = 0; i < lead; i++) cells.push(null);
+        for (var d = 1; d <= count; d++) {
+            var iso = year + '-' + (month < 10 ? '0' + month : month) + '-' + (d < 10 ? '0' + d : d);
+            var h = hebrewOf(iso);
+            cells.push({ iso: iso, day: d, hebrew: h ? { day: h.day, monthId: h.monthId } : null, marks: (marks && marks[iso]) || [] });
+        }
+        while (cells.length % 7) cells.push(null);
+        var weeks = [];
+        for (var k = 0; k < cells.length; k += 7) weeks.push(cells.slice(k, k + 7));
+        return weeks;
+    }
+
     return {
         NIDDA_DAYS: NIDDA_DAYS, CLEAN_DAYS: CLEAN_DAYS, MAX_SPAN: MAX_SPAN, MAX_STARTS: MAX_STARTS, USAGES: USAGES,
-        dayNumber: dayNumber, isoOf: isoOf, addDays: addDays, hebrewOf: hebrewOf,
+        dayNumber: dayNumber, isoOf: isoOf, addDays: addDays, hebrewOf: hebrewOf, dayOf: dayOf, classifyMoment: classifyMoment, marksOf: marksOf, monthGrid: monthGrid,
         niddaOf: niddaOf, earliestHefsek: earliestHefsek, compute: compute,
         nextSameHebrewDay: nextSameHebrewDay, vestot: vestot
     };
