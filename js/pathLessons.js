@@ -1556,6 +1556,476 @@
                     review: true
                 }
             ]
+        },
+
+        // =====================================================================================================================================
+        // PESSAH (arc « L’année ») · Choulhan Aroukh, Ora’h ’Haïm 429 à 494
+        // =====================================================================================================================================
+        'ps-hamets': {
+            title: 'Le ’hamets',
+            questions: [
+                {
+                    id: 'ps-hamets-1',
+                    q: 'Qu’est-ce que le ’hamets ?',
+                    choices: [
+                        'Une des cinq céréales, mêlée d’eau, qui a levé',
+                        'Toute nourriture qui contient du sucre',
+                        'Le pain seulement, pas les gâteaux',
+                        'Tout aliment acheté dans un magasin non cacher'
+                    ],
+                    explain: 'Blé, orge, épeautre, seigle ou avoine : une pâte de ces céréales et d’eau, laissée sans être travaillée environ 18 minutes, fermente et devient ’hamets.',
+                    src: 'Pessa’him 35a ; Choulhan Aroukh, Ora’h ’Haïm 453 et 459:2',
+                    review: true
+                },
+                {
+                    id: 'ps-hamets-2',
+                    q: 'Quels sont les deux interdits de la Torah sur le ’hamets pendant Pessah ?',
+                    choices: [
+                        'En manger, et en posséder (qu’il ne soit ni vu ni trouvé chez soi)',
+                        'En manger, et en parler',
+                        'En toucher, et en acheter pour d’autres',
+                        'En sentir l’odeur, et en voir'
+                    ],
+                    explain: '« Il ne sera pas mangé de ’hamets » et « il ne sera vu chez toi ni ’hamets ni levain » (bal yéraé ou bal yimatsé). D’où la recherche, la destruction et la vente du ’hamets.',
+                    src: 'Chemot 12:19-20 et 13:3-7',
+                    review: true
+                },
+                {
+                    id: 'ps-hamets-3',
+                    q: 'Jusqu’à quand peut-on manger du ’hamets la veille de Pessah ?',
+                    choices: [
+                        'Jusqu’à la fin de la quatrième heure du jour (en heures proportionnelles)',
+                        'Jusqu’au coucher du soleil',
+                        'Jusqu’à midi pile',
+                        'Jusqu’au début du Séder'
+                    ],
+                    explain: 'Les heures se comptent en douzièmes de la journée (heures proportionnelles) : on cesse de manger du ’hamets à la fin de la quatrième, et on le brûle avant la fin de la cinquième. Les horaires du jour sont dans l’écran Zmanim.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 443:1',
+                    review: true
+                },
+                {
+                    id: 'ps-hamets-4',
+                    q: 'Selon l’usage de la plupart des séfarades, peut-on manger des kitniyot (riz, légumineuses) à Pessah ?',
+                    choices: [
+                        'Oui, après les avoir bien vérifiés',
+                        'Non, jamais',
+                        'Seulement le dernier jour',
+                        'Seulement s’ils ont été cuits avant Pessah'
+                    ],
+                    explain: 'Les kitniyot ne sont pas du ’hamets. Les ashkénazes ont l’usage de s’en abstenir (le Rama) ; la plupart des séfarades les mangent, en vérifiant soigneusement le riz et les légumineuses pour qu’il n’y reste aucun grain de céréale. Certaines familles séfarades s’abstiennent de riz : on suit l’usage de sa famille.',
+                    src: 'Rama, Ora’h ’Haïm 453:1 ; Yalkout Yossef',
+                    review: true,
+                    rite: 'sefarade',
+                    doubt: 'Formulation sur les communautés séfarades qui s’abstiennent de riz (par exemple certaines familles marocaines) : à valider.'
+                },
+                {
+                    id: 'ps-hamets-5',
+                    q: 'Du ’hamets qu’un Juif a gardé chez lui pendant Pessah, sans le vendre : peut-on en profiter après la fête ?',
+                    choices: [
+                        'Non : il reste interdit pour toujours',
+                        'Oui, dès la sortie de la fête',
+                        'Oui, après une semaine',
+                        'Seulement pour le donner à un animal'
+                    ],
+                    explain: 'Les Sages ont interdit le « ’hamets sur lequel Pessah est passé », pour que personne ne soit tenté de garder son ’hamets. D’où l’attention, après la fête, à n’acheter que dans des magasins qui ont vendu leur ’hamets.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 448:3',
+                    review: true
+                },
+                {
+                    id: 'ps-hamets-6',
+                    q: 'Comment rend-on cachères pour Pessah des casseroles en métal utilisées toute l’année ?',
+                    choices: [
+                        'Par la hag’ala : on les plonge dans l’eau bouillante, après les avoir nettoyées',
+                        'En les lavant au savon',
+                        'En les laissant 24 heures au soleil',
+                        'Il n’existe aucun moyen'
+                    ],
+                    explain: 'Un ustensile rend ce qu’il a absorbé de la même façon qu’il l’a absorbé : ce qui a servi dans l’eau bouillante se cachérise à l’eau bouillante (hag’ala), ce qui a servi directement sur le feu, comme une grille, au feu (liboun).',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 451',
+                    review: true
+                },
+                {
+                    id: 'ps-hamets-7',
+                    q: 'Selon Maran, que faut-il faire à la vaisselle en verre utilisée avec du ’hamets ?',
+                    choices: [
+                        'La laver soigneusement : le verre n’absorbe pas',
+                        'La jeter',
+                        'La plonger dans l’eau bouillante trois fois',
+                        'La passer au feu'
+                    ],
+                    explain: 'Pour Maran, le verre lisse n’absorbe rien : un bon lavage suffit. Les ashkénazes, suivant le Rama, ne cachérisent pas le verre pour Pessah et en gardent un à part.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 451:26 et le Rama',
+                    review: true,
+                    rite: 'sefarade'
+                }
+            ]
+        },
+
+        'ps-veille': {
+            title: 'La recherche, la vente et la veille',
+            questions: [
+                {
+                    id: 'ps-veille-1',
+                    q: 'Quand fait-on la recherche du ’hamets (bedikat ’hamets) ?',
+                    choices: ['Le soir du 14 Nissan, à la nuit tombée', 'Le matin du 14 Nissan', 'Le premier soir de Pessah', 'Un mois avant Pessah'],
+                    explain: 'Au début de la nuit du 14 Nissan, quand on est chez soi et que la lumière d’une bougie permet de bien chercher dans les coins.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 431:1 et 433:1',
+                    review: true
+                },
+                {
+                    id: 'ps-veille-2',
+                    q: 'Quelle bénédiction dit-on avant la recherche ?',
+                    choices: ['« … al bi’our ’hamets »', '« … al bedikat ’hamets »', '« … Chéhé’héyanou »', 'Aucune'],
+                    explain: 'On dit « sur la destruction du ’hamets » : la recherche en est la première étape, et la bénédiction couvre aussi ce qu’on brûlera le lendemain.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 432:1',
+                    review: true
+                },
+                {
+                    id: 'ps-veille-3',
+                    q: 'Après la recherche, que dit-on ?',
+                    choices: [
+                        'Une annulation du ’hamets (« kol ’hamira »), dans une langue que l’on comprend',
+                        'Le Hallel',
+                        'Les dix commandements',
+                        'Rien jusqu’au lendemain'
+                    ],
+                    explain: 'On déclare que tout ’hamets qu’on n’aurait pas trouvé est sans valeur, « comme la poussière de la terre ». Il faut comprendre ce que l’on dit : on peut le dire en français. Le matin, après avoir brûlé le ’hamets, on fait une seconde annulation.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 434:2',
+                    review: true
+                },
+                {
+                    id: 'ps-veille-4',
+                    q: 'Cette année, la veille de Pessah tombe un Chabbat. Quand fait-on la recherche ?',
+                    choices: ['Le jeudi soir', 'Le vendredi soir', 'Le Chabbat soir', 'On ne la fait pas'],
+                    explain: 'On ne peut pas chercher à la bougie le vendredi soir, déjà Chabbat : on avance la recherche au jeudi soir.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 444:1',
+                    review: true
+                },
+                {
+                    id: 'ps-veille-5',
+                    q: 'Que fait-on du ’hamets qu’on ne peut pas détruire, comme une réserve d’alcool ou de pâtes ?',
+                    choices: [
+                        'On le vend à un non-Juif, par l’intermédiaire d’un rav',
+                        'On le cache au fond d’un placard',
+                        'On le prête à un voisin juif',
+                        'On le mange le premier soir'
+                    ],
+                    explain: 'La vente du ’hamets est une vraie vente : le ’hamets n’appartient plus au Juif pendant la fête. On le range dans un endroit fermé, et le rav le rachète après Pessah.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 448:3',
+                    review: true
+                },
+                {
+                    id: 'ps-veille-6',
+                    q: 'Qui a l’usage de jeûner la veille de Pessah ?',
+                    choices: [
+                        'Les premiers-nés, en souvenir de leur sauvetage en Égypte',
+                        'Tout le monde',
+                        'Les Cohanim',
+                        'Les enfants avant leur bar-mitsva'
+                    ],
+                    explain: 'Les premiers-nés d’Israël ont été épargnés lors de la dixième plaie. L’usage est d’assister le matin à la fin de l’étude d’un traité (siyoum) : le repas de fête qui suit dispense du jeûne.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 470:1',
+                    review: true
+                },
+                {
+                    id: 'ps-veille-7',
+                    q: 'Peut-on manger de la matsa le jour de la veille de Pessah ?',
+                    choices: [
+                        'Non : on la garde pour le Séder, pour la manger avec appétit',
+                        'Oui, autant qu’on veut',
+                        'Seulement de la matsa faite à la main',
+                        'Seulement le matin'
+                    ],
+                    explain: 'Les Sages comparent celui qui mange de la matsa la veille de Pessah à un fiancé qui ne peut attendre le mariage.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 471:2 ; Talmud de Jérusalem, Pessa’him 10:1',
+                    review: true
+                }
+            ]
+        },
+
+        'ps-seder': {
+            title: 'Le Séder',
+            questions: [
+                {
+                    id: 'ps-seder-1',
+                    type: 'ordre',
+                    q: 'Remettez dans l’ordre le début du Séder.',
+                    steps: ['Kadech', 'Our’hats', 'Karpas', 'Ya’hats', 'Maguid', 'Ra’htsa'],
+                    explain: 'Le Kiddouch, l’ablution sans bénédiction, le légume trempé, la matsa du milieu partagée en deux, le récit de la sortie d’Égypte, puis l’ablution avec bénédiction avant de manger la matsa.',
+                    src: 'Haggada de Pessah (les quinze étapes du Séder)',
+                    review: true
+                },
+                {
+                    id: 'ps-seder-2',
+                    type: 'ordre',
+                    q: 'Et la suite du Séder ?',
+                    steps: ['Maror', 'Korekh', 'Choul’han orekh', 'Tsafoun', 'Barekh', 'Hallel'],
+                    explain: 'Les herbes amères, le sandwich de Hillel, le repas, l’afikoman, le Birkat haMazon, puis le Hallel et Nirtsa.',
+                    src: 'Haggada de Pessah (les quinze étapes du Séder)',
+                    review: true
+                },
+                {
+                    id: 'ps-seder-3',
+                    q: 'Combien de coupes de vin boit-on au Séder ?',
+                    choices: ['Quatre', 'Deux', 'Trois', 'Sept'],
+                    explain: 'Elles rappellent les quatre expressions de la délivrance : « Je vous ferai sortir, Je vous sauverai, Je vous délivrerai, Je vous prendrai ». Les femmes aussi boivent les quatre coupes.',
+                    src: 'Chemot 6:6-7 ; Choulhan Aroukh, Ora’h ’Haïm 472:8 et 472:14',
+                    review: true
+                },
+                {
+                    id: 'ps-seder-4',
+                    q: 'Comment boit-on les coupes et mange-t-on la matsa ?',
+                    choices: ['Accoudé sur le côté gauche, comme un homme libre', 'Debout, prêt à partir', 'Accoudé sur le côté droit', 'Assis bien droit'],
+                    explain: 'L’accoudement (hessev) est la posture des hommes libres. Sur la gauche, pour que la main droite reste libre et pour ne pas risquer de s’étouffer.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 472:3',
+                    review: true
+                },
+                {
+                    id: 'ps-seder-5',
+                    q: 'Quel légume est préférable pour le maror ?',
+                    choices: ['La laitue', 'La carotte', 'La pomme de terre', 'Le céleri'],
+                    explain: 'La laitue (’hassa) vient en premier : douce au début, amère ensuite, comme l’esclavage en Égypte. On la vérifie avec soin pour qu’il n’y reste aucun insecte.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 473:5 ; Pessa’him 39a',
+                    review: true
+                },
+                {
+                    id: 'ps-seder-6',
+                    q: 'Selon Rabban Gamliel, quelles trois choses faut-il absolument expliquer au Séder ?',
+                    choices: ['Pessah, la matsa et le maror', 'Les quatre coupes, le karpas et le Hallel', 'Les dix plaies, la mer et le Sinaï', 'Moché, Aharon et Myriam'],
+                    explain: '« Celui qui n’a pas dit ces trois choses n’a pas rempli son obligation » : le sacrifice de Pessah, la matsa et le maror, et pourquoi on les mange.',
+                    src: 'Michna Pessa’him 10:5 ; Haggada de Pessah',
+                    review: true
+                },
+                {
+                    id: 'ps-seder-7',
+                    q: 'Avant quand faut-il manger l’afikoman ?',
+                    choices: ['Avant le milieu de la nuit (’hatsot)', 'Avant l’aube', 'Avant le Kiddouch', 'À n’importe quelle heure'],
+                    explain: 'L’afikoman rappelle le sacrifice de Pessah, qui se mangeait jusqu’au milieu de la nuit. L’heure de ’hatsot est dans l’écran Zmanim.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 477:1',
+                    review: true
+                },
+                {
+                    id: 'ps-seder-8',
+                    q: 'Que fait Hillel au moment de « Korekh » ?',
+                    choices: [
+                        'Il mange ensemble la matsa et le maror (et, au temps du Temple, le sacrifice)',
+                        'Il boit une cinquième coupe',
+                        'Il cache l’afikoman',
+                        'Il pose les quatre questions'
+                    ],
+                    explain: '« Avec des matsot et des herbes amères ils le mangeront » : Hillel réunissait le tout. On le fait en souvenir, en disant « zékher lamikdach kéHillel ».',
+                    src: 'Bamidbar 9:11 ; Pessa’him 115a ; Choulhan Aroukh, Ora’h ’Haïm 475:1',
+                    review: true
+                }
+            ]
+        },
+
+        'ps-moed': {
+            title: '’Hol hamo’èd et la fin de la fête',
+            questions: [
+                {
+                    id: 'ps-moed-1',
+                    q: 'Selon l’usage séfarade, met-on les téfilines à ’Hol hamo’èd ?',
+                    choices: ['Non', 'Oui, avec bénédiction', 'Oui, sans bénédiction', 'Seulement le premier jour de ’Hol hamo’èd'],
+                    explain: 'Les jours de ’Hol hamo’èd sont eux-mêmes un « signe », comme les téfilines : les séfarades ne les mettent pas, selon le Zohar et Maran.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 31:2',
+                    review: true,
+                    rite: 'sefarade'
+                },
+                {
+                    id: 'ps-moed-2',
+                    q: 'Quel Hallel dit-on à ’Hol hamo’èd Pessah et le dernier jour ?',
+                    choices: [
+                        'Le demi-Hallel, et les séfarades ne disent pas de bénédiction',
+                        'Le Hallel complet avec bénédiction',
+                        'Aucun Hallel',
+                        'Le Hallel complet sans bénédiction'
+                    ],
+                    explain: 'Le Talmud l’explique par les sacrifices de Pessah, les mêmes chaque jour, à la différence de Souccot ; un midrach ajoute : « Mes créatures se noient dans la mer, et vous chanteriez ? ». On dit donc un Hallel partiel, et selon Maran on ne dit pas de bénédiction sur un Hallel partiel.',
+                    src: 'Arakhin 10b ; Choulhan Aroukh, Ora’h ’Haïm 490:4 et 422:2 ; Beth Yossef 490',
+                    review: true,
+                    rite: 'sefarade'
+                },
+                {
+                    id: 'ps-moed-3',
+                    q: 'Quel travail est permis à ’Hol hamo’èd ?',
+                    choices: [
+                        'Ce qui sert à la fête, ce qui évite une perte, ou un besoin pressant',
+                        'Tout travail, sans restriction',
+                        'Aucun travail, comme le Chabbat',
+                        'Seulement le travail de bureau'
+                    ],
+                    explain: '’Hol hamo’èd n’est ni un jour ordinaire ni un Yom Tov : les travaux sont limités à ce que la fête demande. Pour un cas précis, on demande à un rav.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 530',
+                    review: true
+                },
+                {
+                    id: 'ps-moed-4',
+                    q: 'À partir de quand commence-t-on à compter l’Omer ?',
+                    choices: ['Le deuxième soir de Pessah', 'Le premier soir de Pessah', 'À la fin de Pessah', 'À Roch ’Hodech Iyar'],
+                    explain: 'Le soir du 16 Nissan, « au lendemain du jour de fête » : on compte quarante-neuf jours jusqu’à Chavouot.',
+                    src: 'Vayikra 23:15 ; Choulhan Aroukh, Ora’h ’Haïm 489:1',
+                    review: true
+                },
+                {
+                    id: 'ps-moed-5',
+                    q: 'Quel changement fait-on dans la Amida à partir du premier jour de Pessah ?',
+                    choices: [
+                        'On cesse de demander la pluie (« machiv haroua’h ») et l’on dit « morid hatal »',
+                        'On commence à demander la pluie',
+                        'On ajoute Al hanissim',
+                        'On retire Ya’alé véyavo'
+                    ],
+                    explain: 'L’hiver se termine en Terre d’Israël : à Moussaf du premier jour, on passe à la mention de la rosée, selon l’usage séfarade et de nombreuses communautés.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 114:1-3 ; Ta’anit 2a-b',
+                    review: true,
+                    doubt: '« Morid hatal » : usage séfarade de le dire (contrairement à certains ashkénazes de diaspora qui ne mentionnent rien) ; formulation à valider.'
+                },
+                {
+                    id: 'ps-moed-6',
+                    q: 'Quelle lecture de la Torah fait-on le septième jour de Pessah ?',
+                    choices: ['Le passage de la mer Rouge et le cantique de la mer', 'Les dix commandements', 'La création du monde', 'Le livre de Ruth'],
+                    explain: 'La traversée de la mer a eu lieu le septième jour après la sortie d’Égypte : on lit la Chirat haYam.',
+                    src: 'Chemot 13:17 à 15:26 ; Meguila 31a',
+                    review: true
+                },
+                {
+                    id: 'ps-moed-7',
+                    q: 'Quelle bénédiction dit-on, une fois par an au mois de Nissan, en voyant des arbres fruitiers en fleurs ?',
+                    choices: ['La bénédiction des arbres (Birkat haIlanot)', 'Chéhé’héyanou', 'Boré péri ha’èts', 'Ha’tov véhamétiv'],
+                    explain: '« … qui n’a rien laissé manquer à Son monde, et y a créé de belles créatures et de beaux arbres pour en faire jouir les hommes. »',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 226:1 ; Berakhot 43b',
+                    review: true
+                }
+            ]
+        },
+
+        // =====================================================================================================================================
+        // ÎLE · LA SORTIE D’ÉGYPTE (rattachée à Pessah)
+        // =====================================================================================================================================
+        'eg-plaies': {
+            title: 'De l’esclavage aux plaies',
+            questions: [
+                {
+                    id: 'eg-plaies-1',
+                    q: 'Qui a élevé Moché, sauvé des eaux du Nil ?',
+                    choices: ['La fille de Pharaon', 'Myriam', 'Yokhévèd seule, en cachette', 'Yitro'],
+                    explain: 'La fille de Pharaon le trouve dans une corbeille sur le fleuve ; Myriam propose une nourrice, qui n’est autre que Yokhévèd, sa mère. La tradition appelle la fille de Pharaon Bitya.',
+                    src: 'Chemot 2:5-10 ; Méguila 13a',
+                    review: true
+                },
+                {
+                    id: 'eg-plaies-2',
+                    q: 'Où D.ieu se révèle-t-il à Moché pour l’envoyer en Égypte ?',
+                    choices: ['Dans un buisson qui brûle sans se consumer', 'Au sommet du mont Sinaï, dans le tonnerre', 'Dans un rêve, au palais de Pharaon', 'Au bord de la mer Rouge'],
+                    explain: 'Au mont ’Horev, Moché fait paître le troupeau de Yitro et voit le buisson ardent : « Ôte tes chaussures, car le lieu où tu te tiens est une terre sainte. »',
+                    src: 'Chemot 3:1-10',
+                    review: true
+                },
+                {
+                    id: 'eg-plaies-3',
+                    q: 'Qui accompagne Moché pour parler à Pharaon ?',
+                    choices: ['Son frère Aharon', 'Yehochoua', 'Calev', 'Son beau-père Yitro'],
+                    explain: 'Moché se dit « lourd de bouche » : Aharon, son aîné, sera son porte-parole.',
+                    src: 'Chemot 4:10-16',
+                    review: true
+                },
+                {
+                    id: 'eg-plaies-4',
+                    type: 'ordre',
+                    q: 'Remettez dans l’ordre les six premières plaies.',
+                    steps: ['Le sang', 'Les grenouilles', 'La vermine', 'Les bêtes sauvages', 'La peste du bétail', 'Les ulcères'],
+                    explain: 'Dam, Tsefardéa, Kinim, ’Arov, Dèver, Che’hin. Rabbi Yehouda les résumait par des initiales : DeTsa’KH, ’ADa’CH, BeA’HaV.',
+                    src: 'Chemot 7 à 9 ; Haggada de Pessah',
+                    review: true
+                },
+                {
+                    id: 'eg-plaies-5',
+                    type: 'ordre',
+                    q: 'Et les quatre dernières ?',
+                    steps: ['La grêle', 'Les sauterelles', 'Les ténèbres', 'La mort des premiers-nés'],
+                    explain: 'Barad, Arbé, ’Hochekh, Makat bekhorot.',
+                    src: 'Chemot 9 à 12',
+                    review: true
+                },
+                {
+                    id: 'eg-plaies-6',
+                    q: 'Pourquoi les Hébreux mettent-ils du sang sur les montants de leurs portes ?',
+                    choices: [
+                        'Pour que leurs maisons soient épargnées lors de la dixième plaie',
+                        'Pour effrayer les Égyptiens',
+                        'Pour marquer les maisons des Lévites',
+                        'Pour fêter la fin des plaies'
+                    ],
+                    explain: 'Le sang de l’agneau pascal, sur les montants et le linteau : « Je verrai le sang, et Je passerai par-dessus vous (pessa’hti) ». D’où le nom de Pessah.',
+                    src: 'Chemot 12:7 et 12:13',
+                    review: true
+                }
+            ]
+        },
+
+        'eg-sortie': {
+            title: 'La sortie et la mer',
+            questions: [
+                {
+                    id: 'eg-sortie-1',
+                    q: 'Pourquoi mange-t-on de la matsa à Pessah, selon la Torah ?',
+                    choices: [
+                        'Les Hébreux sont partis si vite que leur pâte n’a pas eu le temps de lever',
+                        'Parce que le blé manquait en Égypte',
+                        'Parce que Pharaon interdisait le pain levé',
+                        'Pour rappeler la manne'
+                    ],
+                    explain: '« Ils cuisirent la pâte qu’ils avaient sortie d’Égypte en galettes azymes, car elle n’avait pas levé : ils avaient été chassés d’Égypte. »',
+                    src: 'Chemot 12:39',
+                    review: true
+                },
+                {
+                    id: 'eg-sortie-2',
+                    q: 'Combien d’hommes adultes sortent d’Égypte, selon la Torah ?',
+                    choices: ['Environ six cent mille', 'Soixante-dix', 'Douze mille', 'Un million et demi'],
+                    explain: '« Environ six cent mille hommes à pied, sans compter les enfants. » Soixante-dix personnes étaient descendues en Égypte avec Ya’akov.',
+                    src: 'Chemot 12:37 ; Béréchit 46:27',
+                    review: true
+                },
+                {
+                    id: 'eg-sortie-3',
+                    q: 'Quel mois la Torah appelle-t-elle « le premier des mois » ?',
+                    choices: ['Nissan, le mois de la sortie d’Égypte', 'Tichri', 'Elloul', 'Adar'],
+                    explain: '« Ce mois-ci sera pour vous le premier des mois » : les mois se comptent à partir de Nissan, même si l’année change à Roch Hachana, en Tichri.',
+                    src: 'Chemot 12:2',
+                    review: true
+                },
+                {
+                    id: 'eg-sortie-4',
+                    q: 'Selon le Midrach, qui entre le premier dans la mer, avant qu’elle ne s’ouvre ?',
+                    choices: ['Na’hchon, fils d’Aminadav, de la tribu de Yehouda', 'Moché', 'Aharon', 'Yehochoua'],
+                    explain: 'Le Talmud raconte que Na’hchon s’avança dans l’eau jusqu’au cou, avec confiance ; la mer s’ouvrit alors.',
+                    src: 'Sota 37a',
+                    review: true
+                },
+                {
+                    id: 'eg-sortie-5',
+                    q: 'Qui entraîne les femmes à chanter avec des tambourins après la traversée ?',
+                    choices: ['Myriam la prophétesse', 'Tsipora', 'Yokhévèd', 'Elichéva'],
+                    explain: '« Myriam la prophétesse, sœur d’Aharon, prit le tambourin, et toutes les femmes sortirent derrière elle. »',
+                    src: 'Chemot 15:20-21',
+                    review: true
+                },
+                {
+                    id: 'eg-sortie-6',
+                    q: 'Quels sont les quatre fils de la Haggada ?',
+                    choices: [
+                        'Le sage, le méchant, le simple et celui qui ne sait pas poser de question',
+                        'L’aîné, le cadet, le benjamin et l’orphelin',
+                        'Le Cohen, le Lévi, l’Israël et le converti',
+                        'Le riche, le pauvre, le savant et l’ignorant'
+                    ],
+                    explain: 'La Torah parle quatre fois de raconter la sortie d’Égypte à son fils : la Haggada y voit quatre enfants, et une réponse adaptée à chacun.',
+                    src: 'Haggada de Pessah ; Mekhilta, Bo 18',
+                    review: true
+                }
+            ]
         }
     };
 
@@ -1728,6 +2198,57 @@
                 'Les Hasmonéens rendent à Israël sa royauté pour plus de deux siècles.'
             ],
             src: 'Al hanissim ; Rambam, lois de ’Hanouka 3:1'
+        },
+        'pessah-1': {
+            points: [
+                '’Hamets : une des cinq céréales, mêlée d’eau, qui a levé. Interdit d’en manger et d’en posséder.',
+                'La veille : on en mange jusqu’à la fin de la 4e heure, on le brûle avant la fin de la 5e.',
+                'Kitniyot : permis chez la plupart des séfarades, après vérification ; on suit l’usage de sa famille.',
+                'Ustensiles : hag’ala (eau bouillante) ou liboun (feu) ; le verre se lave simplement selon Maran.'
+            ],
+            src: 'Chemot 12-13 ; Choulhan Aroukh, Ora’h ’Haïm 443, 448, 451 et 453'
+        },
+        'pessah-2': {
+            points: [
+                'Recherche le soir du 14 Nissan, à la bougie, avec la bénédiction « al bi’our ’hamets », puis « kol ’hamira ».',
+                'Si la veille tombe un Chabbat, recherche le jeudi soir.',
+                'Le ’hamets qu’on garde est vendu à un non-Juif par un rav ; celui qui est resté chez un Juif reste interdit.',
+                'Jeûne des premiers-nés (siyoum) ; pas de matsa le jour de la veille.'
+            ],
+            src: 'Choulhan Aroukh, Ora’h ’Haïm 431 à 471'
+        },
+        'pessah-3': {
+            points: [
+                'Kadech, Our’hats, Karpas, Ya’hats, Maguid, Ra’htsa, Motsi Matsa, Maror, Korekh, Choul’han orekh, Tsafoun, Barekh, Hallel, Nirtsa.',
+                'Quatre coupes, accoudé à gauche ; les femmes aussi.',
+                'Expliquer Pessah, la matsa et le maror ; maror de laitue de préférence ; afikoman avant ’hatsot.'
+            ],
+            src: 'Haggada ; Choulhan Aroukh, Ora’h ’Haïm 472 à 477'
+        },
+        'pessah-4': {
+            points: [
+                '’Hol hamo’èd : pas de téfilines (usage séfarade), travaux limités aux besoins de la fête.',
+                'Demi-Hallel, sans bénédiction selon Maran. On passe à « morid hatal » au premier jour.',
+                'L’Omer se compte dès le deuxième soir ; le septième jour, la lecture de la mer Rouge.',
+                'En Nissan, la bénédiction des arbres en fleurs.'
+            ],
+            src: 'Choulhan Aroukh, Ora’h ’Haïm 31, 114, 226, 489, 490 et 530'
+        },
+        'ile-egypte-1': {
+            points: [
+                'Moché, sauvé des eaux par la fille de Pharaon, reçoit sa mission au buisson ardent ; Aharon parle pour lui.',
+                'Les dix plaies : sang, grenouilles, vermine, bêtes sauvages, peste, ulcères, grêle, sauterelles, ténèbres, premiers-nés.',
+                'Le sang sur les portes : D.ieu « passe par-dessus » (pessa’h) les maisons d’Israël.'
+            ],
+            src: 'Chemot 2 à 12'
+        },
+        'ile-egypte-2': {
+            points: [
+                'La matsa : la pâte n’a pas eu le temps de lever. Environ six cent mille hommes sortent.',
+                'Nissan, « premier des mois ». Na’hchon entre dans la mer ; Myriam mène le chant des femmes.',
+                'La Haggada répond à quatre fils : le sage, le méchant, le simple, celui qui ne sait pas demander.'
+            ],
+            src: 'Chemot 12 à 15 ; Sota 37a ; Haggada'
         }
     };
 

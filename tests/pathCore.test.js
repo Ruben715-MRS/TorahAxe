@@ -34,8 +34,8 @@ test('chemin : mondes et îles, identifiants uniques, arcs connus, titres partou
 
 test('chemin : niveaux des mondes jouables (boss en dernier, identifiants stables)', () => {
     const playable = P.WORLDS.filter(P.isPlayable);
-    assert.deepStrictEqual(playable.map(w => w.id), ['fondations', 'reveil', 'hanouka', 'pourim']);
-    assert.deepStrictEqual(P.ISLANDS.filter(P.isPlayable).map(w => w.id), ['ile-hasmoneens', 'ile-esther']);
+    assert.deepStrictEqual(playable.map(w => w.id), ['fondations', 'reveil', 'hanouka', 'pourim', 'pessah']);
+    assert.deepStrictEqual(P.ISLANDS.filter(P.isPlayable).map(w => w.id), ['ile-hasmoneens', 'ile-esther', 'ile-egypte']);
     assert.deepStrictEqual(P.levelsOf(P.findWorld('ile-esther')).map(l => l.id), ['ile-esther-1', 'ile-esther-2', 'ile-esther-boss']);
     assert.strictEqual(P.findLevel('ile-esther-2').world.id, 'ile-esther');
     const fond = P.levelsOf(P.findWorld('fondations'));
@@ -117,11 +117,13 @@ test('chemin : déblocage niveau par niveau, monde par monde, « je connais déj
     const afterHanouka = beat(afterReveil, hanouka);
     assert.deepStrictEqual(P.nextTarget(afterHanouka), { worldId: 'pourim', levelId: 'pourim-1' });
     // Tout fini : plus rien à jouer sur le chemin principal (les îles restent facultatives).
-    const done = beat(afterHanouka, pourim);
+    const afterPourim = beat(afterHanouka, pourim);
+    assert.deepStrictEqual(P.nextTarget(afterPourim), { worldId: 'pessah', levelId: 'pessah-1' });
+    const done = beat(afterPourim, P.findWorld('pessah'));
     assert.strictEqual(P.nextTarget(done), null);
-    const all = beat(beat(done, P.findWorld('ile-esther')), P.findWorld('ile-hasmoneens'));
+    const all = ['ile-esther', 'ile-hasmoneens', 'ile-egypte'].reduce((acc, id) => beat(acc, P.findWorld(id)), done);
     assert.strictEqual(P.totalStars(all), P.totalMaxStars());
-    assert.strictEqual(P.totalMaxStars(), 78);
+    assert.strictEqual(P.totalMaxStars(), 102);
 });
 
 test('chemin : le monde du moment, d’après le vrai calendrier', () => {
@@ -144,7 +146,7 @@ test('chemin : le monde du moment, d’après le vrai calendrier', () => {
     // Trop loin de toute fête qui a un monde (mi-août, entre le 9 Av et Elloul) : rien.
     const far = g(2026, 8, 10);
     assert.strictEqual(P.seasonOf(feasts(far.year).concat(feasts(far.year + 1)), far.fixed), null);
-    assert.ok(!P.isWorldUnlocked(P.findWorld('pessah'), P.normalizeProgress(null), 'pessah'), 'un monde annoncé reste fermé');
+    assert.ok(!P.isWorldUnlocked(P.findWorld('chavouot'), P.normalizeProgress(null), 'chavouot'), 'un monde annoncé reste fermé');
     // Pourim 5787 (23 mars 2027) : le monde s'ouvre 30 jours avant, même sans avoir fini le réveil, et pendant la fête ; pas 31 jours avant.
     const fresh = P.normalizeProgress(null);
     const pourim = P.findWorld('pourim');
@@ -156,6 +158,14 @@ test('chemin : le monde du moment, d’après le vrai calendrier', () => {
     assert.strictEqual(at(2027, 2, 20), null);
     assert.strictEqual(at(2027, 3, 23).worldId, 'pourim');
     assert.ok(!P.isWorldUnlocked(pourim, fresh, null));
+    // Commencé pendant la saison, le monde reste ouvert après la fête.
+    const started = P.recordResult(fresh, 'pourim-1', 1, 500);
+    assert.ok(P.isWorldUnlocked(pourim, started, null));
+    assert.ok(P.isUnlocked(pourim, 'pourim-2', started, null));
+    assert.ok(!P.isUnlocked(pourim, 'pourim-3', started, null));
+    // Le 23 mars 2027, c’est Pourim ; Pessah (22 avril) prend le relais le lendemain de Chouchan Pourim, 28 jours avant la fête.
+    assert.strictEqual(at(2027, 3, 25).worldId, 'pessah');
+    assert.deepStrictEqual(at(2027, 4, 1), { worldId: 'pessah', feast: 'pessah', days: 21, ongoing: false, playable: true });
 });
 
 test('chemin : les questions d’un niveau (réponses justes au bon endroit, ordre mélangé)', () => {
@@ -224,7 +234,7 @@ test('chemin : les îles s’ouvrent après deux niveaux de leur monde', () => {
     assert.ok(!P.isWorldUnlocked(island, p, season));
     p = P.recordResult(p, 'pourim-2', 1, 500);
     assert.ok(P.isWorldUnlocked(island, p, season));
-    assert.ok(!P.isWorldUnlocked(island, p, null), 'le monde de Pourim lui-même est fermé hors saison');
+    assert.ok(P.isWorldUnlocked(island, p, null), 'Pourim commencé reste ouvert hors saison, son île aussi');
     assert.ok(P.isUnlocked(island, 'ile-esther-1', p, season));
     assert.ok(!P.isUnlocked(island, 'ile-esther-2', p, season));
     assert.strictEqual(P.nextInWorld('pourim-2', p, season), 'pourim-3');

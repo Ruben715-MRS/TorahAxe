@@ -96,7 +96,16 @@
             ],
             boss: { title: 'Pourim, de la veille au festin', stages: [lesson(['p-jeune', 'p-meguila', 'p-festin', 'p-dons'], BOSS_TAKE)] }
         },
-        { id: 'pessah', arc: 'annee', icon: '🫓', title: 'Pessah', feast: 'pessah', soon: true, levels: ['Le ’hamets', 'La recherche et la vente', 'Le Séder', '’Hol hamo’èd'] },
+        {
+            id: 'pessah', arc: 'annee', icon: '🫓', title: 'Pessah', feast: 'pessah',
+            levels: [
+                { title: 'Le ’hamets', stages: [lesson('ps-hamets')] },
+                { title: 'La recherche, la vente et la veille', stages: [lesson('ps-veille')] },
+                { title: 'Le Séder', stages: [lesson('ps-seder')] },
+                { title: '’Hol hamo’èd et la fin de la fête', stages: [lesson('ps-moed')] }
+            ],
+            boss: { title: 'Du ’hamets au septième jour', stages: [lesson(['ps-hamets', 'ps-veille', 'ps-seder', 'ps-moed'], BOSS_TAKE)] }
+        },
         { id: 'chavouot', arc: 'annee', icon: '🌾', title: 'L’Omer et Chavouot', feast: 'chavouot', soon: true, levels: ['Compter l’Omer', 'Le deuil de l’Omer', 'Chavouot'] },
         { id: 'jeunes', arc: 'annee', icon: '🕍', title: 'Les jeûnes et les trois semaines', feast: 'tamouz17', soon: true, levels: ['Le 17 Tamouz', 'Les neuf jours', 'Le 9 Av'] },
 
@@ -130,7 +139,14 @@
             ],
             boss: { title: 'Toute la Méguila', stages: [lesson(['e-histoire', 'e-sens'], BOSS_TAKE)] }
         },
-        { id: 'ile-egypte', parent: 'pessah', icon: '🌊', title: 'La sortie d’Égypte', soon: true },
+        {
+            id: 'ile-egypte', parent: 'pessah', icon: '🌊', title: 'La sortie d’Égypte',
+            levels: [
+                { title: 'De l’esclavage aux plaies', stages: [lesson('eg-plaies')] },
+                { title: 'La sortie et la mer', stages: [lesson('eg-sortie')] }
+            ],
+            boss: { title: 'Des plaies à la mer Rouge', stages: [lesson(['eg-plaies', 'eg-sortie'], BOSS_TAKE)] }
+        },
         { id: 'ile-sinai', parent: 'chavouot', icon: '⛰️', title: 'Le Sinaï et Ruth', soon: true },
         { id: 'ile-temples', parent: 'jeunes', icon: '🏛️', title: 'Les deux Temples', soon: true }
     ];
@@ -241,6 +257,8 @@
             return isWorldUnlocked(parent, progress, season) && levelsCleared(parent, progress) >= ISLAND_OPENS_AFTER;
         }
         if (season && season === world.id) return true;
+        // Un monde déjà commencé (ouvert un temps comme monde du moment, par exemple) reste ouvert : la fête passée, on peut le finir.
+        if (levelsOf(world).some(function (l) { return starsOf(progress, l.id) > 0; })) return true;
         var idx = WORLDS.indexOf(world);
         for (var i = idx - 1; i >= 0; i--) {
             var prev = WORLDS[i];

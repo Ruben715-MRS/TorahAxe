@@ -13,7 +13,7 @@ Le parcours guidé de TorahAxe, sur le modèle du « Chemin du Temps » de Histo
 - **Le Tanakh et l'histoire dans des îles**, rattachées au monde qu'elles éclairent : la sortie d'Égypte au monde de Pessah, les Hasmonéens
   à celui de 'Hanouka. Une île s'ouvre quand deux niveaux de son monde sont réussis ; elle est facultative. Les îles réutiliseront les jeux existants (quiz de la paracha, verset en désordre, carte, Qui suis-je ?).
 - **Le monde du moment.** Le monde d'une fête s'ouvre 30 jours avant elle et pendant, même si le joueur ne l'a pas encore atteint : on révise
-  les lois de Pessah avant Pessah.
+  les lois de Pessah avant Pessah. Un monde commencé reste ouvert après la fête.
 - **Usage par défaut : séfarade** (Maran). Une question dont la réponse est propre à l'usage séfarade porte `rite: 'sefarade'` ; l'écran le
   signale, et prévient le joueur dont le réglage est un autre rite.
 - **Outil d'étude, pas une décision de halakha.** L'écran le dit ; chaque réponse affiche son explication et sa source.
@@ -81,7 +81,7 @@ disponible à part.
 | ⏳ | 🌿 Souccot | La soucca · Les quatre espèces · Hochaana Rabba · Sim'hat Torah | ☁️ Le désert et les nuées |
 | ✅ | 🕎 **'Hanouka** (OH 670 à 684 ; 549-550) | Le miracle et la fête · Où et quand allumer · Les bénédictions · Le 10 Tévet · 👑 Les huit jours de lumière | ✅ 🛡️ **Les Hasmonéens** : La révolte · Le sens de 'Hanouka · 👑 De Modiïn au Temple |
 | ✅ | 🎭 **Pourim** (OH 685 à 697) | Le jeûne d'Esther et Zakhor · La lecture de la Méguila · La joie et le festin · Les colis et les dons aux pauvres · 👑 Pourim, de la veille au festin | ✅ 👑 **La Méguila d'Esther** : L'histoire d'Esther · Le sens de Pourim · 👑 Toute la Méguila |
-| ⏳ | 🫓 Pessah | Le 'hamets · La recherche et la vente · Le Séder · 'Hol hamo'èd | 🌊 La sortie d'Égypte |
+| ✅ | 🫓 **Pessah** (OH 429 à 494) | Le 'hamets · La recherche, la vente et la veille · Le Séder · 'Hol hamo'èd et la fin de la fête · 👑 Du 'hamets au septième jour | ✅ 🌊 **La sortie d'Égypte** : De l'esclavage aux plaies · La sortie et la mer · 👑 Des plaies à la mer Rouge |
 | ⏳ | 🌾 L'Omer et Chavouot | Compter l'Omer · Le deuil de l'Omer · Chavouot | ⛰️ Le Sinaï et Ruth |
 | ⏳ | 🕍 Les jeûnes et les trois semaines | Le 17 Tamouz · Les neuf jours · Le 9 Av | 🏛️ Les deux Temples |
 
@@ -103,7 +103,7 @@ Au total : 22 mondes (dont le Monde 0), 9 îles, une centaine de niveaux, de l'o
 2. ✅ Le monde de **'Hanouka** et son île : en ligne le 29 novembre 2026, déjà ouvert comme monde du moment ('Hanouka 5787 commence le 4 décembre
    au soir) : à relire en priorité.
 3. ✅ Le monde de **Pourim** et son île (les 5 doutes tranchés) : il s'ouvre comme monde du moment le 21 février 2027.
-4. Ensuite **Pessah**, à relire avant fin mars 2027.
+4. ✅ Le monde de **Pessah** et son île : il s'ouvre comme monde du moment le 24 mars 2027 (lendemain de Pourim) ; à relire avant.
 5. La suite de « Ma journée » : Talith et Téfilines, la prière, à table, l'étude.
 6. Chabbat, puis les autres fêtes avant leur date, puis la maison.
 
