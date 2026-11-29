@@ -77,7 +77,16 @@
         { id: 'tichri', arc: 'annee', icon: '🍯', title: 'Roch Hachana et Kippour', feast: 'rosh', soon: true, levels: ['Elloul et les Seli’hot', 'Le chofar', 'Les dix jours de téchouva', 'Kippour'] },
         { id: 'souccot', arc: 'annee', icon: '🌿', title: 'Souccot', feast: 'souccot', soon: true, levels: ['La soucca', 'Les quatre espèces', 'Hochaana Rabba', 'Sim’hat Torah'] },
         { id: 'hanouka', arc: 'annee', icon: '🕎', title: '’Hanouka', feast: 'hanouka', soon: true, levels: ['Le miracle', 'Où et quand allumer', 'Les bénédictions', 'Le 10 Tévet'] },
-        { id: 'pourim', arc: 'annee', icon: '🎭', title: 'Pourim', feast: 'pourim', soon: true, levels: ['Le jeûne d’Esther', 'La Méguila', 'Le festin', 'Les dons et les colis'] },
+        {
+            id: 'pourim', arc: 'annee', icon: '🎭', title: 'Pourim', feast: 'pourim',
+            levels: [
+                { title: 'Le jeûne d’Esther et Zakhor', stages: [lesson('p-jeune')] },
+                { title: 'La lecture de la Méguila', stages: [lesson('p-meguila')] },
+                { title: 'La joie et le festin', stages: [lesson('p-festin')] },
+                { title: 'Les colis et les dons aux pauvres', stages: [lesson('p-dons')] }
+            ],
+            boss: { title: 'Pourim, de la veille au festin', stages: [lesson(['p-jeune', 'p-meguila', 'p-festin', 'p-dons'], BOSS_TAKE)] }
+        },
         { id: 'pessah', arc: 'annee', icon: '🫓', title: 'Pessah', feast: 'pessah', soon: true, levels: ['Le ’hamets', 'La recherche et la vente', 'Le Séder', '’Hol hamo’èd'] },
         { id: 'chavouot', arc: 'annee', icon: '🌾', title: 'L’Omer et Chavouot', feast: 'chavouot', soon: true, levels: ['Compter l’Omer', 'Le deuil de l’Omer', 'Chavouot'] },
         { id: 'jeunes', arc: 'annee', icon: '🕍', title: 'Les jeûnes et les trois semaines', feast: 'tamouz17', soon: true, levels: ['Le 17 Tamouz', 'Les neuf jours', 'Le 9 Av'] },
@@ -89,15 +98,22 @@
         { id: 'famille', arc: 'maison', icon: '👪', title: 'Parents, maîtres et enfants', soon: true, levels: ['Honorer ses parents', 'Respecter les Sages', 'Éduquer ses enfants'] }
     ];
 
-    // Les îles : le Tanakh et l'histoire, rattachés au monde qu'ils éclairent. Toutes à écrire ; elles réutiliseront les jeux existants (quiz de la paracha,
-    // verset en désordre, carte, Qui suis-je ?).
+    // Les îles : le Tanakh et l'histoire, rattachés au monde qu'ils éclairent, ouvertes quand ISLAND_OPENS_AFTER niveaux de ce monde sont réussis.
+    // Elles pourront réutiliser les jeux existants (quiz de la paracha, verset en désordre, carte, Qui suis-je ?).
     var ISLANDS = [
         { id: 'ile-patriarches', parent: 'priere', icon: '⛺', title: 'Les Patriarches et la prière', soon: true },
         { id: 'ile-creation', parent: 'chabbat-accueil', icon: '🌍', title: 'La Création et le Chabbat', soon: true },
         { id: 'ile-akeda', parent: 'tichri', icon: '🐏', title: 'La Akéda et Yona', soon: true },
         { id: 'ile-desert', parent: 'souccot', icon: '☁️', title: 'Le désert et les nuées', soon: true },
         { id: 'ile-hasmoneens', parent: 'hanouka', icon: '🛡️', title: 'Les Hasmonéens', soon: true },
-        { id: 'ile-esther', parent: 'pourim', icon: '👑', title: 'La Méguila d’Esther', soon: true },
+        {
+            id: 'ile-esther', parent: 'pourim', icon: '👑', title: 'La Méguila d’Esther',
+            levels: [
+                { title: 'L’histoire d’Esther', stages: [lesson('e-histoire')] },
+                { title: 'Le sens de Pourim', stages: [lesson('e-sens')] }
+            ],
+            boss: { title: 'Toute la Méguila', stages: [lesson(['e-histoire', 'e-sens'], BOSS_TAKE)] }
+        },
         { id: 'ile-egypte', parent: 'pessah', icon: '🌊', title: 'La sortie d’Égypte', soon: true },
         { id: 'ile-sinai', parent: 'chavouot', icon: '⛰️', title: 'Le Sinaï et Ruth', soon: true },
         { id: 'ile-temples', parent: 'jeunes', icon: '🏛️', title: 'Les deux Temples', soon: true }
@@ -126,11 +142,19 @@
     }
 
     function findLevel(levelId) {
-        for (var i = 0; i < WORLDS.length; i++) {
-            var levels = levelsOf(WORLDS[i]);
-            for (var j = 0; j < levels.length; j++) if (levels[j].id === levelId) return { world: WORLDS[i], level: levels[j] };
+        var all = WORLDS.concat(ISLANDS);
+        for (var i = 0; i < all.length; i++) {
+            var levels = levelsOf(all[i]);
+            for (var j = 0; j < levels.length; j++) if (levels[j].id === levelId) return { world: all[i], level: levels[j] };
         }
         return null;
+    }
+
+    // Les mondes dans l'ordre du Chemin, chacun suivi de ses îles.
+    function worldsWithIslands() {
+        var out = [];
+        WORLDS.forEach(function (w) { out.push(w); islandsOf(w).forEach(function (i) { out.push(i); }); });
+        return out;
     }
 
     // --- La progression ----------------------------------------------------------------------------------------------------------------------------
@@ -233,8 +257,21 @@
         return null;
     }
 
-    function totalStars(progress) { return WORLDS.reduce(function (s, w) { return s + worldStars(w, progress); }, 0); }
-    function totalMaxStars() { return WORLDS.reduce(function (s, w) { return s + worldMaxStars(w); }, 0); }
+    // Les étoiles de tout le Chemin, îles comprises.
+    function totalStars(progress) { return worldsWithIslands().reduce(function (s, w) { return s + worldStars(w, progress); }, 0); }
+    function totalMaxStars() { return worldsWithIslands().reduce(function (s, w) { return s + worldMaxStars(w); }, 0); }
+
+    // Le prochain niveau à jouer dans le même monde (ou la même île) après `levelId`, s'il est ouvert et pas encore réussi ; null sinon.
+    function nextInWorld(levelId, progress, season) {
+        var located = findLevel(levelId);
+        if (!located) return null;
+        var levels = levelsOf(located.world);
+        var at = levels.map(function (l) { return l.id; }).indexOf(levelId);
+        for (var i = at + 1; i < levels.length; i++) {
+            if (starsOf(progress, levels[i].id) === 0) return isUnlocked(located.world, levels[i].id, progress, season) ? levels[i].id : null;
+        }
+        return null;
+    }
 
     // --- Le monde du moment --------------------------------------------------------------------------------------------------------------------------
     // `feasts` : [{ id, fixed, last }] (js/hebrewCalendarCore.js, feastsOf, sur l'année en cours et la suivante) ; `today` : le jour (nombre de jours fixe).
@@ -358,7 +395,7 @@
     // Les fiches que le joueur a gagnées (niveaux réussis qui en ont une), dans l'ordre du Chemin : [{ levelId, world, title, fiche }].
     function earnedFiches(progress) {
         var out = [];
-        WORLDS.forEach(function (w) {
+        worldsWithIslands().forEach(function (w) {
             levelsOf(w).forEach(function (l) {
                 var f = Lessons.fiche(l.id);
                 if (f) out.push({ levelId: l.id, world: w, title: l.title, fiche: f, earned: starsOf(progress, l.id) > 0 });
@@ -370,7 +407,7 @@
     return {
         MAX_STARS: MAX_STARS, BOSS_TAKE: BOSS_TAKE, SEASON_LEAD_DAYS: SEASON_LEAD_DAYS, ISLAND_OPENS_AFTER: ISLAND_OPENS_AFTER, STAR_RATIOS: STAR_RATIOS, POINTS: POINTS,
         ARCS: ARCS, WORLDS: WORLDS, ISLANDS: ISLANDS,
-        findWorld: findWorld, mainWorlds: mainWorlds, islandsOf: islandsOf, isPlayable: isPlayable, levelsOf: levelsOf, levelTitles: levelTitles, findLevel: findLevel,
+        findWorld: findWorld, mainWorlds: mainWorlds, islandsOf: islandsOf, isPlayable: isPlayable, levelsOf: levelsOf, levelTitles: levelTitles, findLevel: findLevel, worldsWithIslands: worldsWithIslands, nextInWorld: nextInWorld,
         normalizeProgress: normalizeProgress, starsOf: starsOf, starsFor: starsFor, recordResult: recordResult, skipWorld: skipWorld,
         worldStars: worldStars, worldMaxStars: worldMaxStars, worldDone: worldDone, levelsCleared: levelsCleared,
         isWorldUnlocked: isWorldUnlocked, isUnlocked: isUnlocked, nextTarget: nextTarget, totalStars: totalStars, totalMaxStars: totalMaxStars,

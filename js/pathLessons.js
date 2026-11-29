@@ -207,8 +207,7 @@
                     choices: ['Le Rama, Rabbi Moché Isserlès', 'Le Gaon de Vilna', 'Rachi', 'Le Baal Chem Tov'],
                     explain: 'Le Rama, rabbin de Cracovie, contemporain de Rabbi Yossef Karo. Les séfarades suivent en général Maran, les ashkénazes en général le Rama.',
                     src: 'Bibliothèque de TorahAxe',
-                    review: true,
-                    doubt: 'La règle générale « séfarades : Maran ; ashkénazes : le Rama » : formulation à valider.'
+                    review: false
                 },
                 {
                     id: 'f-livres-5',
@@ -392,8 +391,7 @@
                     ],
                     explain: 'C’est un idéal de zèle, que l’on applique selon ses forces. Le roi David disait : « je réveillerai l’aurore » (Téhilim 57:9).',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 1:1 ; Téhilim 57:9',
-                    review: true,
-                    doubt: 'Présenter « se lever avant l’aube » comme un idéal (midat ’hassidout) et non une obligation : à valider.'
+                    review: false
                 }
             ]
         },
@@ -418,10 +416,9 @@
                     id: 'r-netila-2',
                     q: 'Avec quoi se lave-t-on les mains le matin ?',
                     choices: ['Avec un récipient, en versant l’eau', 'Directement sous le robinet', 'Avec une lingette humide', 'En trempant les doigts dans un bol'],
-                    explain: 'On verse l’eau avec un récipient (kéli), comme pour l’ablution avant le pain. Beaucoup préparent ce récipient près du lit le soir.',
+                    explain: 'On verse l’eau avec un récipient (kéli), comme pour l’ablution avant le pain ; beaucoup le préparent près du lit le soir. Sans récipient, on se lave sous le robinet, trois fois sur chaque main, et l’on refait l’ablution avec un récipient dès que possible.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 4 ; Kitsour Choulhan Aroukh 2',
-                    review: true,
-                    doubt: 'Le récipient est-il exigé a priori pour l’ablution du matin selon Maran ? Que faire si l’on n’en a pas ?'
+                    review: false
                 },
                 {
                     id: 'r-netila-3',
@@ -451,11 +448,10 @@
                         'Lever les mains et dire la bénédiction',
                         'S’essuyer les mains'
                     ],
-                    explain: 'La bénédiction se dit après l’ablution, avant de s’essuyer, les mains levées : c’est ce qu’indique le siddour séfarade.',
+                    explain: 'La bénédiction se dit après l’ablution, avant de s’essuyer, les mains levées : c’est ce qu’indique le siddour séfarade, et c’est l’usage le plus répandu. Certains la disent plus tard, avec les autres bénédictions du matin.',
                     src: 'Kitsour Choulhan Aroukh 2:2 ; Siddour Edot haMizra’h (Birkhot ha-Cha’har)',
-                    review: true,
-                    rite: 'sefarade',
-                    doubt: 'Moment de la bénédiction (avant de s’essuyer, ou plus tard à la synagogue avec les autres bénédictions) : usage séfarade à confirmer.'
+                    review: false,
+                    rite: 'sefarade'
                 },
                 {
                     id: 'r-netila-6',
@@ -466,10 +462,9 @@
                         'De marcher dans la chambre',
                         'D’allumer la lumière'
                     ],
-                    explain: 'Tant que l’ablution n’est pas faite, on ne touche pas les ouvertures du corps ni les aliments. C’est une raison de plus de garder l’eau près du lit.',
+                    explain: 'Tant que l’ablution n’est pas faite, on ne touche pas les ouvertures du corps ni les aliments. Beaucoup ont aussi l’usage pieux, venu de la Kabbale, de ne pas marcher quatre coudées avant l’ablution : ce n’est pas une obligation, mais une raison de plus de garder l’eau près du lit.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 4 ; Michna Beroura 4',
-                    review: true,
-                    doubt: 'La liste exacte (ouvertures du corps, aliments) et l’usage de ne pas marcher quatre coudées avant l’ablution : à préciser selon l’usage séfarade.'
+                    review: false
                 },
                 {
                     id: 'r-netila-7',
@@ -490,9 +485,8 @@
                     ],
                     explain: 'Il y a un doute : l’ablution est-elle liée au sommeil, ou au nouveau jour ? On se lave donc les mains, sans la bénédiction.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 4:13 ; Siddour Edot haMizra’h',
-                    review: true,
-                    rite: 'sefarade',
-                    doubt: 'Les ashkénazes conseillent d’aller aux toilettes avant l’ablution pour pouvoir dire la bénédiction : faut-il le mentionner ?'
+                    review: false,
+                    rite: 'sefarade'
                 },
                 {
                     id: 'r-netila-9',
@@ -503,10 +497,9 @@
                         'On arrose les plantes avec',
                         'On la garde pour le lendemain'
                     ],
-                    explain: 'Cette eau a retiré l’impureté de la nuit : on ne l’utilise pour rien d’autre.',
+                    explain: 'Cette eau a retiré l’impureté de la nuit : on ne l’utilise pour rien d’autre. Aujourd’hui, on la verse simplement dans l’évier ou le lavabo.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 4 ; Kitsour Choulhan Aroukh 2',
-                    review: true,
-                    doubt: 'Référence exacte et formulation (« endroit où l’on ne passe pas », évier).'
+                    review: false
                 }
             ]
         },
@@ -544,10 +537,9 @@
                         'Avec un récipient et la bénédiction « al nétilat yadaïm »',
                         'On ne se lave pas les mains'
                     ],
-                    explain: 'Ce n’est pas l’ablution du matin : pas besoin de récipient ni de trois versements. On s’essuie, puis on dit Acher yatsar.',
+                    explain: 'Ce n’est pas l’ablution du matin : pas besoin de récipient ni de trois versements. On s’essuie, puis on dit Acher yatsar. Beaucoup versent tout de même trois fois, par embellissement (hidour).',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 4 et 7 ; Michna Beroura 4',
-                    review: true,
-                    doubt: 'Un seul versement par main suffit-il selon l’usage séfarade ? Certains versent trois fois.'
+                    review: false
                 },
                 {
                     id: 'r-ablutions-4',
@@ -558,10 +550,9 @@
                         'Ce n’est pas nécessaire',
                         'Avec un récipient, et l’on dit « acher yatsar »'
                     ],
-                    explain: 'On verse l’eau avec un récipient sur toute la main, et l’on dit la même bénédiction que le matin. Beaucoup versent deux fois sur chaque main.',
+                    explain: 'On verse l’eau avec un récipient sur toute la main, et l’on dit la même bénédiction que le matin. Selon Maran, une fois suffit si toute la main est couverte ; l’usage répandu est de verser deux fois sur chaque main.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 158 à 162',
-                    review: true,
-                    doubt: 'Nombre de versements avant le pain (une fois suffit, deux fois selon d’autres) : quel usage présenter ?'
+                    review: false
                 },
                 {
                     id: 'r-ablutions-5',
@@ -580,10 +571,9 @@
                         'Il ne se lave pas les mains',
                         'Il dit seulement Acher yatsar'
                     ],
-                    explain: 'Pour moins qu’un kabeitsa, on fait l’ablution sans sa bénédiction. Hamotsi se dit, lui, sur n’importe quelle quantité de pain.',
+                    explain: 'Pour moins qu’un kabeitsa (environ 55 g de pain selon les avis séfarades courants), on fait l’ablution sans sa bénédiction. Hamotsi se dit, lui, sur n’importe quelle quantité de pain.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 158:2',
-                    review: true,
-                    doubt: 'Valeur du kabeitsa en grammes (environ 55 à 58 g selon les avis séfarades) : le chiffre n’est volontairement pas donné, à décider.'
+                    review: false
                 },
                 {
                     id: 'r-ablutions-7',
@@ -599,8 +589,7 @@
                     choices: ['En sortant d’un cimetière', 'Après avoir mangé un fruit', 'En rentrant à la maison', 'Après avoir prié'],
                     explain: 'On se lave les mains en sortant d’un cimetière ou d’un enterrement. Beaucoup ont l’usage de ne pas s’essuyer les mains dans ce cas.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 4:18',
-                    review: true,
-                    doubt: 'L’usage de ne pas s’essuyer après le cimetière : à garder ou à retirer de l’explication ?'
+                    review: false
                 },
                 {
                     id: 'r-ablutions-9',
@@ -608,8 +597,7 @@
                     choices: ['Dans les toilettes ou une salle de bains avec toilettes', 'Dans la cuisine', 'Près du lit', 'Sur le balcon'],
                     explain: 'Si l’on n’a pas d’autre endroit, on se lave les mains là, mais on dit la bénédiction après être sorti.',
                     src: 'Michna Beroura 4 ; Yalkout Yossef',
-                    review: true,
-                    doubt: 'Le cas des salles de bains modernes : avis de Rav Ovadia Yossef à vérifier pour la formulation.'
+                    review: false
                 }
             ]
         },
@@ -682,8 +670,7 @@
                     choices: ['Pour toute la journée', 'Pour une heure', 'Jusqu’à midi', 'Pour une seule séance d’étude'],
                     explain: 'Elles couvrent toute l’étude de la journée, même si l’on s’interrompt pour travailler.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 47',
-                    review: true,
-                    doubt: 'Le cas d’un sommeil fixe dans la journée : faut-il le mentionner ?'
+                    review: false
                 },
                 {
                     id: 'r-birkhot-9',
@@ -691,6 +678,424 @@
                     choices: ['Oui', 'Non', 'Seulement le Chabbat', 'Seulement si elles étudient le Talmud'],
                     explain: 'Elles étudient les lois qui les concernent et disent elles aussi ces bénédictions.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 47:14',
+                    review: true
+                }
+            ]
+        },
+
+        // =====================================================================================================================================
+        // POURIM (arc « L’année ») · Choulhan Aroukh, Ora’h ’Haïm 686 à 697
+        // =====================================================================================================================================
+        'p-jeune': {
+            title: 'Le jeûne d’Esther et Zakhor',
+            questions: [
+                {
+                    id: 'p-jeune-1',
+                    q: 'Quel jour tombe le jeûne d’Esther, d’habitude ?',
+                    choices: ['Le 13 Adar, la veille de Pourim', 'Le 14 Adar, le jour de Pourim', 'Le 10 Tévet', 'Le 1er Adar'],
+                    explain: 'Le 13 Adar, le jour où les Juifs devaient affronter leurs ennemis. Une année de deux mois d’Adar, Pourim et le jeûne tombent en Adar II.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 686:2',
+                    review: true
+                },
+                {
+                    id: 'p-jeune-2',
+                    q: 'Le 13 Adar tombe un Chabbat. Quand jeûne-t-on ?',
+                    choices: ['Le jeudi qui précède', 'Le vendredi', 'Le dimanche suivant', 'Le Chabbat même'],
+                    explain: 'On ne jeûne pas le Chabbat, et le vendredi on prépare Chabbat : le jeûne est avancé au jeudi.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 686:2',
+                    review: true
+                },
+                {
+                    id: 'p-jeune-3',
+                    q: 'En souvenir de quoi jeûne-t-on le 13 Adar ?',
+                    choices: [
+                        'Du jeûne des Juifs le jour où ils durent combattre leurs ennemis',
+                        'De la destruction du Temple',
+                        'De la mort de Moché',
+                        'Du siège de Jérusalem'
+                    ],
+                    explain: 'Les Juifs jeûnaient et priaient le jour de la bataille, comme Esther avait jeûné trois jours avant d’aller voir le roi. On rappelle ainsi que D.ieu écoute ceux qui se tournent vers Lui dans la détresse.',
+                    src: 'Michna Beroura 686:2 ; Esther 4:16',
+                    review: true
+                },
+                {
+                    id: 'p-jeune-4',
+                    q: 'De quand à quand dure le jeûne d’Esther ?',
+                    choices: ['De l’aube à la sortie des étoiles', 'Du coucher du soleil la veille à la sortie des étoiles', 'Du lever au coucher du soleil', 'De minuit à midi'],
+                    explain: 'Comme les autres petits jeûnes (sauf Kippour et le 9 Av), il commence à l’aube (’alot ha-cha’har) et finit à la sortie des étoiles.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 562 et 686',
+                    review: true
+                },
+                {
+                    id: 'p-jeune-5',
+                    q: 'Qui est dispensé du jeûne d’Esther ?',
+                    choices: ['Les femmes enceintes ou qui allaitent, et les malades', 'Personne', 'Seulement les enfants de moins de 5 ans', 'Ceux qui travaillent ce jour-là'],
+                    explain: 'Le jeûne d’Esther est plus léger que les autres jeûnes : les femmes enceintes ou qui allaitent et les malades n’ont pas à jeûner.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 686:2 ; Yalkout Yossef',
+                    review: true,
+                    doubt: 'Faut-il nuancer pour un malade léger (« celui qui souffre ») et pour la femme qui vient d’accoucher ?'
+                },
+                {
+                    id: 'p-jeune-6',
+                    q: 'Avant Pourim, on donne de l’argent « en souvenir du demi-sicle ». Pourquoi ?',
+                    choices: [
+                        'Chaque Juif donnait un demi-sicle au Temple en Adar',
+                        'C’était le prix d’une Méguila',
+                        'C’était l’amende imposée par Haman',
+                        'C’est le cadeau donné à Esther par le roi'
+                    ],
+                    explain: 'Le demi-sicle était collecté en Adar pour les sacrifices du Temple. Les Sages disent que ce don a devancé et annulé les sicles d’argent que Haman offrait au roi pour détruire les Juifs.',
+                    src: 'Chemot 30:13 ; Méguila 13b ; Rama, Ora’h ’Haïm 694:1',
+                    review: true,
+                    doubt: 'Usage séfarade du demi-sicle : quel montant (pièces de la monnaie locale, ou la valeur de 9 g d’argent) et quand le donner (avant Min’ha du jeûne) ?'
+                },
+                {
+                    id: 'p-jeune-7',
+                    q: 'Le Chabbat qui précède Pourim, on lit en plus la section « Zakhor ». Que demande-t-elle ?',
+                    choices: [
+                        'De se souvenir de ce qu’Amalek a fait au peuple d’Israël',
+                        'De se souvenir de la sortie d’Égypte',
+                        'De se souvenir du Chabbat',
+                        'De se souvenir de Myriam'
+                    ],
+                    explain: '« Souviens-toi de ce que t’a fait Amalek. » Haman descendait d’Agag, roi d’Amalek : on lit ce passage juste avant Pourim. L’entendre est une obligation de la Torah selon beaucoup de décisionnaires.',
+                    src: 'Devarim 25:17-19 ; Choulhan Aroukh, Ora’h ’Haïm 685:7',
+                    review: true
+                }
+            ]
+        },
+
+        'p-meguila': {
+            title: 'La lecture de la Méguila',
+            questions: [
+                {
+                    id: 'p-meguila-1',
+                    q: 'Combien de fois lit-on la Méguila à Pourim ?',
+                    choices: ['Deux fois : le soir et le jour', 'Une fois, le matin', 'Une fois, le soir', 'Trois fois, à chaque prière'],
+                    explain: 'On l’entend le soir, puis on l’entend de nouveau le jour.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 687:1',
+                    review: true
+                },
+                {
+                    id: 'p-meguila-2',
+                    q: 'Les femmes sont-elles obligées d’entendre la Méguila ?',
+                    choices: ['Oui, car elles aussi ont été sauvées par ce miracle', 'Non', 'Seulement le soir', 'Seulement si elles sont mariées'],
+                    explain: 'Les femmes étaient concernées par le décret et ont eu part au miracle, qui est même venu par une femme, Esther.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 689:1 ; Méguila 4a',
+                    review: true
+                },
+                {
+                    id: 'p-meguila-3',
+                    q: 'Quelqu’un a manqué un mot pendant la lecture. Qu’en est-il ?',
+                    choices: [
+                        'Il doit entendre chaque mot : il rattrape le mot manqué, au besoin en le lisant dans un livre',
+                        'Ce n’est pas grave, il est quitte',
+                        'Il doit attendre l’année prochaine',
+                        'Il dit seulement la bénédiction finale'
+                    ],
+                    explain: 'Il faut entendre toute la Méguila, mot après mot. Celui qui a manqué un mot le lit aussitôt lui-même, même dans un livre imprimé, et rattrape le lecteur.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 690 ; Michna Beroura 690',
+                    review: true
+                },
+                {
+                    id: 'p-meguila-4',
+                    q: 'Sur quoi est écrite la Méguila que l’on lit ?',
+                    choices: ['Sur un rouleau de parchemin, à l’encre, comme un séfer Torah', 'Sur du papier imprimé', 'Sur des tablettes de pierre', 'Sur n’importe quel support'],
+                    explain: 'Une Méguila valable est écrite à la main, à l’encre, sur parchemin. Le lecteur la déploie entièrement, « comme une lettre », car le livre d’Esther est appelé une lettre (iguéret).',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 690:17 et 691:1',
+                    review: true
+                },
+                {
+                    id: 'p-meguila-5',
+                    q: 'Selon l’usage séfarade, dit-on la bénédiction Chéhé’héyanou avant la lecture du jour ?',
+                    choices: ['Non : on la dit seulement le soir', 'Oui, le soir et le jour', 'Seulement le jour', 'Jamais'],
+                    explain: 'Le soir, on dit trois bénédictions : « al mikra Méguila », « ché’assa nissim » et « Chéhé’héyanou ». Le jour, Maran ne fait pas répéter Chéhé’héyanou ; les ashkénazes, eux, la redisent le jour.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 692:1 et le Rama',
+                    review: true,
+                    rite: 'sefarade',
+                    doubt: 'À confirmer : usage séfarade de ne pas répéter Chéhé’héyanou le jour (Maran 692:1, Yalkout Yossef).'
+                },
+                {
+                    id: 'p-meguila-6',
+                    q: 'Comment lit-on les noms des dix fils de Haman ?',
+                    choices: ['D’un seul souffle', 'Lentement, un par un, en s’arrêtant', 'En chantant', 'On ne les lit pas'],
+                    explain: 'Ils ont été pendus ensemble : on lit leurs noms d’une seule respiration.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 690:15 ; Méguila 16b',
+                    review: true
+                },
+                {
+                    id: 'p-meguila-7',
+                    q: 'Pourquoi Jérusalem fête-t-elle Pourim le 15 Adar (Chouchan Pourim) ?',
+                    choices: [
+                        'Les villes entourées d’une muraille depuis Yehochoua fêtent Pourim le 15, comme Chouchan',
+                        'Parce que la Méguila y a été écrite',
+                        'Parce qu’il y fait plus chaud',
+                        'Pour ne pas fêter Pourim en même temps que le reste du monde'
+                    ],
+                    explain: 'À Chouchan, la capitale, les Juifs se sont battus aussi le 14 et se sont reposés le 15. Pour honorer la Terre d’Israël, les Sages ont lié la date aux villes fortifiées depuis l’époque de Yehochoua : Jérusalem en est une.',
+                    src: 'Esther 9:18 ; Choulhan Aroukh, Ora’h ’Haïm 688:1 ; Méguila 2b',
+                    review: true
+                }
+            ]
+        },
+
+        'p-festin': {
+            title: 'La joie et le festin',
+            questions: [
+                {
+                    id: 'p-festin-1',
+                    q: 'Quelles sont les quatre mitsvot de Pourim ?',
+                    choices: [
+                        'La Méguila, le festin, les colis aux amis, les dons aux pauvres',
+                        'La Méguila, le jeûne, les bougies, le Hallel',
+                        'Le festin, les déguisements, le Hallel, la soucca',
+                        'La Méguila, les bougies, la matsa, le chofar'
+                    ],
+                    explain: 'Le livre d’Esther demande d’en faire des « jours de festin et de joie, d’envoi de portions l’un à l’autre et de dons aux pauvres » ; s’y ajoute la lecture de la Méguila. On ne dit pas le Hallel à Pourim : la lecture de la Méguila en tient lieu.',
+                    src: 'Esther 9:22 ; Méguila 14a ; Choulhan Aroukh, Ora’h ’Haïm 687 à 695',
+                    review: true
+                },
+                {
+                    id: 'p-festin-2',
+                    q: 'Quand prend-on le festin de Pourim (la séouda) ?',
+                    choices: ['Le jour de Pourim', 'Le soir de Pourim', 'La veille au soir, après le jeûne', 'Le lendemain'],
+                    explain: 'Le festin se fait de jour. Un repas pris le soir de Pourim est une joie, mais il ne remplit pas l’obligation. Beaucoup le commencent après Min’ha, en veillant à en faire l’essentiel avant le coucher du soleil.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 695:1-2',
+                    review: true
+                },
+                {
+                    id: 'p-festin-3',
+                    q: 'Que demande le Talmud à propos du vin à Pourim, et comment l’applique-t-on ?',
+                    choices: [
+                        'Boire un peu plus que d’habitude, dans la joie, sans jamais en venir à négliger une mitsva ou à se mettre en danger',
+                        'S’enivrer jusqu’à ne plus tenir debout, c’est obligatoire',
+                        'Ne pas boire de vin du tout ce jour-là',
+                        'Boire seulement de l’eau pendant le festin'
+                    ],
+                    explain: 'Le Talmud parle de boire « jusqu’à ne plus distinguer entre maudit soit Haman et béni soit Mordekhaï ». Les décisionnaires l’appliquent avec mesure : boire un peu plus que d’habitude, ou boire puis dormir. Celui qui risque de mal se conduire, de ne pas prier ou de se mettre en danger ne boit pas plus que d’habitude. Et l’on ne prend jamais le volant.',
+                    src: 'Méguila 7b ; Choulhan Aroukh, Ora’h ’Haïm 695:2 et le Rama',
+                    review: true,
+                    doubt: 'Formulation séfarade (Yalkout Yossef) sur la mesure du vin : à valider, c’est la question la plus sensible du monde de Pourim.'
+                },
+                {
+                    id: 'p-festin-4',
+                    q: 'On a oublié « Al hanissim » dans la Amida de Pourim. Que fait-on ?',
+                    choices: ['On ne recommence pas la Amida', 'On recommence toute la Amida', 'On recommence depuis le début de la prière', 'On le dit après Alénou'],
+                    explain: 'Al hanissim rappelle le miracle ; celui qui l’a oublié et a terminé la bénédiction ne revient pas en arrière. Même chose dans le Birkat haMazon.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 693:2 et 695:3',
+                    review: true
+                },
+                {
+                    id: 'p-festin-5',
+                    q: 'Peut-on travailler le jour de Pourim ?',
+                    choices: [
+                        'Ce n’est pas interdit comme un jour de fête, mais on évite de travailler : on n’en voit pas de bénédiction',
+                        'Non, c’est interdit comme le Chabbat',
+                        'Oui, sans aucune réserve',
+                        'Seulement le matin'
+                    ],
+                    explain: 'Pourim n’est pas un Yom Tov. Mais les Sages disent que celui qui travaille à Pourim n’en voit pas de bénédiction : on se consacre à la fête. Un travail pour la fête elle-même, ou pour éviter une perte, reste permis.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 696:1',
+                    review: true
+                },
+                {
+                    id: 'p-festin-6',
+                    q: 'Une année de deux mois d’Adar, que fait-on le 14 Adar I (Pourim Katan) ?',
+                    choices: [
+                        'On ne lit pas la Méguila, mais on ne dit pas Ta’hanoun et l’on ajoute un peu de joie',
+                        'On fait tout comme à Pourim',
+                        'On jeûne',
+                        'Rien ne change'
+                    ],
+                    explain: 'Pourim se fête en Adar II, le mois le plus proche de Nissan, mois de la délivrance. Le 14 Adar I garde un peu de la fête : pas de Ta’hanoun, et il est bien de faire un repas un peu plus riche.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 697:1 ; Méguila 6b',
+                    review: true
+                }
+            ]
+        },
+
+        'p-dons': {
+            title: 'Les colis et les dons aux pauvres',
+            questions: [
+                {
+                    id: 'p-dons-1',
+                    q: 'Que faut-il envoyer au minimum pour les « michloa’h manot » ?',
+                    choices: ['Deux mets différents à une même personne', 'Un mets à deux personnes', 'Une somme d’argent à un ami', 'Un cadeau à chaque voisin'],
+                    explain: '« Envoyer des portions l’un à l’autre » : deux portions (au pluriel) à une personne (« l’un à l’autre ») suffisent. Il est beau d’en envoyer davantage.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 695:4 ; Méguila 7a',
+                    review: true
+                },
+                {
+                    id: 'p-dons-2',
+                    q: 'Que met-on dans les michloa’h manot ?',
+                    choices: ['De la nourriture ou de la boisson, prête à être consommée', 'Des vêtements', 'De l’argent', 'Des livres'],
+                    explain: 'Ce sont des « portions » : des mets que le destinataire peut servir à son festin. Des vêtements ou de l’argent ne conviennent pas pour cette mitsva.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 695:4 ; Michna Beroura 695',
+                    review: true
+                },
+                {
+                    id: 'p-dons-3',
+                    q: 'Combien de pauvres faut-il aider au minimum (« matanot laévionim ») ?',
+                    choices: ['Deux pauvres, un don à chacun', 'Un seul pauvre', 'Dix pauvres', 'Autant que de membres de la famille'],
+                    explain: '« Des dons aux pauvres » : au moins un don à chacun de deux pauvres, de quoi leur permettre de faire la fête.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 694:1',
+                    review: true
+                },
+                {
+                    id: 'p-dons-4',
+                    q: 'À Pourim, faut-il vérifier que celui qui tend la main est vraiment pauvre ?',
+                    choices: ['Non : on donne à quiconque tend la main', 'Oui, toujours', 'Seulement si on le connaît', 'On ne donne qu’aux institutions'],
+                    explain: 'Ce jour-là, on ne fait pas d’enquête : on donne à tous ceux qui demandent.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 694:3',
+                    review: true
+                },
+                {
+                    id: 'p-dons-5',
+                    q: 'S’il faut choisir, à quoi vaut-il mieux consacrer son argent à Pourim ?',
+                    choices: ['Aux dons aux pauvres', 'Au festin', 'Aux michloa’h manot', 'Aux déguisements'],
+                    explain: 'Le Rambam enseigne qu’il n’est pas de plus grande joie que de réjouir le cœur des pauvres, des orphelins, des veuves et des convertis : mieux vaut donner davantage aux pauvres que d’enrichir son festin ou ses colis.',
+                    src: 'Rambam, lois de la Méguila 2:17',
+                    review: true
+                },
+                {
+                    id: 'p-dons-6',
+                    q: 'Quand donne-t-on les michloa’h manot et les dons aux pauvres ?',
+                    choices: ['Le jour de Pourim', 'Le soir de Pourim', 'Pendant le jeûne d’Esther', 'N’importe quand dans le mois d’Adar'],
+                    explain: 'Ces mitsvot se font le jour de Pourim, comme le festin. Donner de l’argent aux pauvres avant Pourim est bien, à condition qu’il leur parvienne le jour même.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 694 et 695',
+                    review: true
+                },
+                {
+                    id: 'p-dons-7',
+                    q: 'Les femmes ont-elles aussi l’obligation des michloa’h manot et des dons aux pauvres ?',
+                    choices: ['Oui', 'Non', 'Seulement les dons aux pauvres', 'Seulement si leur mari ne le fait pas'],
+                    explain: 'Elles ont eu part au miracle : elles ont les mêmes obligations. Une femme mariée peut s’acquitter avec son mari, mais il est bien qu’elle envoie elle-même ses colis.',
+                    src: 'Rama, Ora’h ’Haïm 695:4 ; Yalkout Yossef',
+                    review: true,
+                    doubt: 'Usage séfarade pour la femme mariée (s’acquitter avec son mari ou envoyer elle-même) : à préciser.'
+                }
+            ]
+        },
+
+        // =====================================================================================================================================
+        // ÎLE · LA MÉGUILA D’ESTHER (rattachée à Pourim)
+        // =====================================================================================================================================
+        'e-histoire': {
+            title: 'L’histoire d’Esther',
+            questions: [
+                {
+                    id: 'e-histoire-1',
+                    q: 'Quel roi règne au début de la Méguila ?',
+                    choices: ['A’hachvéroch (Assuérus)', 'Nabuchodonosor', 'Cyrus', 'Pharaon'],
+                    explain: 'A’hachvéroch règne sur cent vingt-sept provinces, « de l’Inde à l’Éthiopie », depuis sa capitale, Chouchan.',
+                    src: 'Esther 1:1-2',
+                    review: true
+                },
+                {
+                    id: 'e-histoire-2',
+                    q: 'Pourquoi la reine Vachti est-elle répudiée ?',
+                    choices: ['Elle refuse de paraître au festin du roi', 'Elle a comploté contre le roi', 'Elle a refusé de se convertir', 'Elle a quitté le palais'],
+                    explain: 'Le roi la fait appeler au septième jour du festin ; elle refuse de venir. Ses conseillers lui recommandent de choisir une autre reine.',
+                    src: 'Esther 1:10-19',
+                    review: true
+                },
+                {
+                    id: 'e-histoire-3',
+                    q: 'Quel est le nom hébreu d’Esther ?',
+                    choices: ['Hadassa', 'Myriam', 'Tamar', 'Noémi'],
+                    explain: 'Hadassa, « le myrte ». Orpheline, elle est élevée par son cousin Mordekhaï.',
+                    src: 'Esther 2:7',
+                    review: true
+                },
+                {
+                    id: 'e-histoire-4',
+                    q: 'De quelle tribu est Mordekhaï ?',
+                    choices: ['Binyamin', 'Yehouda', 'Lévi', 'Efraïm'],
+                    explain: '« Un homme juif, Mordekhaï, fils de Yaïr, fils de Chim’i, fils de Kich, de la tribu de Binyamin. »',
+                    src: 'Esther 2:5',
+                    review: true
+                },
+                {
+                    id: 'e-histoire-5',
+                    q: 'Quel complot Mordekhaï déjoue-t-il ?',
+                    choices: ['Celui de Bigtan et Térech, qui voulaient tuer le roi', 'Celui de Haman contre Esther', 'Celui de Vachti contre le roi', 'Celui des Perses contre les Mèdes'],
+                    explain: 'Mordekhaï l’apprend, Esther prévient le roi au nom de Mordekhaï, et l’affaire est inscrite dans les chroniques du roi.',
+                    src: 'Esther 2:21-23',
+                    review: true
+                },
+                {
+                    id: 'e-histoire-6',
+                    type: 'ordre',
+                    q: 'Remettez l’histoire dans l’ordre.',
+                    steps: [
+                        'Vachti est répudiée',
+                        'Esther devient reine',
+                        'Mordekhaï déjoue le complot contre le roi',
+                        'Haman obtient un décret contre les Juifs',
+                        'Esther invite le roi et Haman à un festin',
+                        'Haman est pendu'
+                    ],
+                    explain: 'Chaque étape prépare la suivante, et la délivrance est en place avant même que le danger apparaisse.',
+                    src: 'Esther 1 à 7',
+                    review: true
+                }
+            ]
+        },
+
+        'e-sens': {
+            title: 'Le sens de Pourim',
+            questions: [
+                {
+                    id: 'e-sens-1',
+                    q: 'Pourquoi Mordekhaï refuse-t-il de se prosterner devant Haman ?',
+                    choices: ['Parce qu’il est juif : il ne se prosterne que devant D.ieu', 'Parce qu’il ne le connaît pas', 'Parce que le roi l’a interdit', 'Parce qu’il est malade'],
+                    explain: 'Aux serviteurs du roi qui lui demandent pourquoi, Mordekhaï répond qu’il est juif. Furieux, Haman décide de s’en prendre à tout le peuple.',
+                    src: 'Esther 3:2-6',
+                    review: true
+                },
+                {
+                    id: 'e-sens-2',
+                    q: 'D’où vient le nom « Pourim » ?',
+                    choices: ['Du « pour », le sort que Haman a tiré pour choisir la date', 'Du mot « pur »', 'Du nom d’une ville perse', 'Du nom de la mère d’Esther'],
+                    explain: 'Haman tire au sort le jour où il frappera les Juifs : le sort tombe sur le 13 Adar. La fête garde le nom de ce sort (« pour », au pluriel « pourim »).',
+                    src: 'Esther 3:7 et 9:24-26',
+                    review: true
+                },
+                {
+                    id: 'e-sens-3',
+                    q: 'De quel peuple Haman descend-il ?',
+                    choices: ['D’Amalek, par Agag', 'De Moav', 'D’Égypte', 'De Babylone'],
+                    explain: 'Haman est appelé « l’Agaguite » : il descend d’Agag, roi d’Amalek. D’où la lecture de Zakhor juste avant Pourim.',
+                    src: 'Esther 3:1 ; Chemouel I 15',
+                    review: true
+                },
+                {
+                    id: 'e-sens-4',
+                    q: 'Que dit Esther avant d’aller voir le roi sans y être appelée ?',
+                    choices: [
+                        '« Jeûnez pour moi trois jours… et si je dois périr, je périrai »',
+                        '« Le roi m’aime, je ne crains rien »',
+                        '« Mordekhaï ira à ma place »',
+                        '« Attendons que le roi m’appelle »'
+                    ],
+                    explain: 'Entrer chez le roi sans être appelé était passible de mort. Esther demande à tous les Juifs de Chouchan de jeûner pour elle, puis elle y va.',
+                    src: 'Esther 4:16',
+                    review: true
+                },
+                {
+                    id: 'e-sens-5',
+                    q: 'Que fait le roi, la nuit où il ne trouve pas le sommeil ?',
+                    choices: ['Il se fait lire les chroniques du royaume', 'Il se promène dans le jardin', 'Il convoque Haman', 'Il écrit une lettre à Esther'],
+                    explain: 'Il y découvre que Mordekhaï lui a sauvé la vie sans être récompensé ; au matin, Haman doit lui-même honorer Mordekhaï.',
+                    src: 'Esther 6:1-11',
+                    review: true
+                },
+                {
+                    id: 'e-sens-6',
+                    q: 'Quel nom n’apparaît jamais dans la Méguila ?',
+                    choices: ['Le Nom de D.ieu', 'Le nom de Haman', 'Le nom de Mordekhaï', 'Le nom de Chouchan'],
+                    explain: 'D.ieu agit de façon cachée, à travers des événements qui semblent naturels. Le Talmud rapproche le nom d’Esther du verset « je cacherai (astir) Ma face ».',
+                    src: '’Houlin 139b ; Devarim 31:18',
                     review: true
                 }
             ]
@@ -755,7 +1160,7 @@
             points: [
                 'Après les toilettes : se laver les mains (le robinet suffit), s’essuyer, dire Acher yatsar.',
                 'Avant le pain : ablution avec récipient et bénédiction, puis Hamotsi sans interruption.',
-                'Pour moins qu’un kabeitsa de pain : ablution sans bénédiction.',
+                'Pour moins qu’un kabeitsa de pain (environ 55 g) : ablution sans bénédiction.',
                 'Aussi sans bénédiction : après s’être coupé les ongles ou les cheveux, en sortant d’un cimetière…'
             ],
             src: 'Choulhan Aroukh, Ora’h ’Haïm 4:18, 7, 158 et 166'
@@ -767,6 +1172,55 @@
                 'Avant toute étude : les bénédictions de la Torah, valables pour toute la journée. Les femmes les disent aussi.'
             ],
             src: 'Berakhot 60b ; Choulhan Aroukh, Ora’h ’Haïm 46 et 47'
+        },
+        'pourim-1': {
+            points: [
+                'Le jeûne d’Esther : le 13 Adar, de l’aube à la sortie des étoiles ; avancé au jeudi si le 13 tombe un Chabbat.',
+                'Il rappelle le jeûne des Juifs le jour de la bataille. Femmes enceintes ou qui allaitent et malades en sont dispensés.',
+                'Avant Pourim, un don en souvenir du demi-sicle ; le Chabbat d’avant, la lecture de Zakhor (souviens-toi d’Amalek).'
+            ],
+            src: 'Choulhan Aroukh, Ora’h ’Haïm 685 et 686'
+        },
+        'pourim-2': {
+            points: [
+                'Entendre la Méguila deux fois, le soir et le jour ; hommes et femmes.',
+                'Entendre chaque mot, lu dans un rouleau de parchemin écrit à la main.',
+                'Le soir : trois bénédictions ; le jour, les séfarades ne répètent pas Chéhé’héyanou.',
+                'Jérusalem, ville fortifiée depuis Yehochoua, fête Pourim le 15 Adar.'
+            ],
+            src: 'Choulhan Aroukh, Ora’h ’Haïm 687 à 692'
+        },
+        'pourim-3': {
+            points: [
+                'Quatre mitsvot : la Méguila, le festin, les michloa’h manot, les dons aux pauvres.',
+                'Le festin se fait de jour. Le vin avec mesure : jamais au point de négliger une mitsva ou de se mettre en danger.',
+                'Al hanissim oublié : on ne recommence pas. On évite de travailler à Pourim.'
+            ],
+            src: 'Choulhan Aroukh, Ora’h ’Haïm 693 à 696'
+        },
+        'pourim-4': {
+            points: [
+                'Michloa’h manot : au moins deux mets, prêts à manger, à une personne.',
+                'Dons aux pauvres : au moins un don à chacun de deux pauvres, le jour de Pourim ; on donne à quiconque tend la main.',
+                'Mieux vaut donner davantage aux pauvres qu’enrichir son festin. Les femmes ont les mêmes obligations.'
+            ],
+            src: 'Choulhan Aroukh, Ora’h ’Haïm 694 et 695 ; Rambam, lois de la Méguila 2:17'
+        },
+        'ile-esther-1': {
+            points: [
+                'A’hachvéroch règne depuis Chouchan ; Vachti refuse de paraître et est répudiée.',
+                'Esther (Hadassa), élevée par son cousin Mordekhaï, de la tribu de Binyamin, devient reine.',
+                'Mordekhaï déjoue le complot de Bigtan et Térech, inscrit dans les chroniques du roi.'
+            ],
+            src: 'Esther 1 et 2'
+        },
+        'ile-esther-2': {
+            points: [
+                'Haman l’Agaguite descend d’Amalek ; il tire au sort (« pour ») la date du 13 Adar.',
+                'Esther jeûne et va voir le roi : « si je dois périr, je périrai ».',
+                'Le Nom de D.ieu n’apparaît pas dans la Méguila : le miracle est caché dans la nature.'
+            ],
+            src: 'Esther 3 à 7 ; ’Houlin 139b'
         }
     };
 

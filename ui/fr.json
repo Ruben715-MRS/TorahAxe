@@ -1281,7 +1281,13 @@
     "over_need": "Il en faut au moins {n} pour réussir le niveau.",
     "next_level": "Niveau suivant : {title}",
     "back_to_map": "Retour à la carte",
-    "card_done": "Tout est fait"
+    "card_done": "Tout est fait",
+    "island": "Île",
+    "island_of": "Île du monde « {world} »",
+    "island_locked_short": "après {n} niveaux",
+    "island_locked": "Réussissez {n} niveaux du monde « {world} » pour ouvrir cette île.",
+    "soon_short": "bientôt",
+    "locked_feast": "Il s’ouvre aussi {n} jours avant la fête."
   },
   "rewards": {
     "coins_aria": "{count} pièces",

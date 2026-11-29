@@ -15,7 +15,7 @@ const OUT = path.join(__dirname, '..', 'docs', 'le-chemin-relecture.md');
 // Les séries de chaque niveau ordinaire, dans l'ordre du Chemin : [{ world, level, sets }].
 function levelsWithSets() {
     const out = [];
-    P.WORLDS.filter(P.isPlayable).forEach(w => P.levelsOf(w).filter(l => !l.boss).forEach(l => {
+    P.worldsWithIslands().filter(P.isPlayable).forEach(w => P.levelsOf(w).filter(l => !l.boss).forEach(l => {
         const sets = [];
         l.stages.forEach(s => { if (s.mode === 'lecon') s.sets.forEach(id => sets.push(id)); });
         out.push({ world: w, level: l, sets });

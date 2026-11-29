@@ -11,7 +11,7 @@ Le parcours guidé de TorahAxe, sur le modèle du « Chemin du Temps » de Histo
 - **L'ordre de la vie juive, pas la chronologie.** Le Choulhan Aroukh commence au réveil (Ora'h 'Haïm 1) ; le Chemin aussi. Les arcs se suivent
   ainsi : **les fondations**, **ma journée**, **Chabbat**, **l'année** (les fêtes, dans l'ordre de Tichri), **ma maison et les autres**.
 - **Le Tanakh et l'histoire dans des îles**, rattachées au monde qu'elles éclairent : la sortie d'Égypte au monde de Pessah, les Hasmonéens
-  à celui de 'Hanouka. Les îles réutiliseront les jeux existants (quiz de la paracha, verset en désordre, carte, Qui suis-je ?).
+  à celui de 'Hanouka. Une île s'ouvre quand deux niveaux de son monde sont réussis ; elle est facultative. Les îles réutiliseront les jeux existants (quiz de la paracha, verset en désordre, carte, Qui suis-je ?).
 - **Le monde du moment.** Le monde d'une fête s'ouvre 30 jours avant elle et pendant, même si le joueur ne l'a pas encore atteint : on révise
   les lois de Pessah avant Pessah.
 - **Usage par défaut : séfarade** (Maran). Une question dont la réponse est propre à l'usage séfarade porte `rite: 'sefarade'` ; l'écran le
@@ -80,7 +80,7 @@ disponible à part.
 | ⏳ | 🍯 Roch Hachana et Kippour | Elloul et les Seli'hot · Le chofar · Les dix jours de téchouva · Kippour | 🐏 La Akéda et Yona |
 | ⏳ | 🌿 Souccot | La soucca · Les quatre espèces · Hochaana Rabba · Sim'hat Torah | ☁️ Le désert et les nuées |
 | ⏳ | 🕎 'Hanouka | Le miracle · Où et quand allumer · Les bénédictions · Le 10 Tévet | 🛡️ Les Hasmonéens |
-| ⏳ | 🎭 Pourim | Le jeûne d'Esther · La Méguila · Le festin · Les dons et les colis | 👑 La Méguila d'Esther |
+| ✅ | 🎭 **Pourim** (OH 685 à 697) | Le jeûne d'Esther et Zakhor · La lecture de la Méguila · La joie et le festin · Les colis et les dons aux pauvres · 👑 Pourim, de la veille au festin | ✅ 👑 **La Méguila d'Esther** : L'histoire d'Esther · Le sens de Pourim · 👑 Toute la Méguila |
 | ⏳ | 🫓 Pessah | Le 'hamets · La recherche et la vente · Le Séder · 'Hol hamo'èd | 🌊 La sortie d'Égypte |
 | ⏳ | 🌾 L'Omer et Chavouot | Compter l'Omer · Le deuil de l'Omer · Chavouot | ⛰️ Le Sinaï et Ruth |
 | ⏳ | 🕍 Les jeûnes et les trois semaines | Le 17 Tamouz · Les neuf jours · Le 9 Av | 🏛️ Les deux Temples |
@@ -99,8 +99,9 @@ Au total : 22 mondes (dont le Monde 0), 9 îles, une centaine de niveaux, de l'o
 
 ## Ordre de rédaction proposé
 
-1. Faire relire le Monde 0 et « Le réveil » (liste de relecture), corriger, passer les questions relues à `review: false`.
-2. Le monde de **Pourim** (et son île), à mettre en ligne environ un mois avant la fête, puis **Pessah** : ils s'ouvriront comme mondes du moment.
+1. ✅ Les 13 doutes du Monde 0 et du « Réveil » ont été tranchés (relecture de novembre 2026) ; les autres questions restent à relire.
+2. ✅ Le monde de **Pourim** et son île : à relire avant le 21 février 2027, date où il s'ouvre comme monde du moment (30 jours avant Pourim 5787).
+   Ensuite **Pessah**, à relire avant fin mars 2027.
 3. La suite de « Ma journée » : Talith et Téfilines, la prière, à table, l'étude.
 4. Chabbat, puis les autres fêtes avant leur date, puis la maison.
 

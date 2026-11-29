@@ -82,4 +82,6 @@ test('leçons du Chemin : la liste de relecture publiée est à jour (node scrip
     const doc = fs.readFileSync(path.join(__dirname, '..', 'docs', 'le-chemin-relecture.md'), 'utf8');
     const { render } = require('../scripts/path_review.js');
     assert.strictEqual(doc, render(), 'relancer : node scripts/path_review.js');
+    // Chaque question à relire y figure (îles comprises), et aucune question relue.
+    L.allQuestions().forEach(({ question: q }) => assert.strictEqual(doc.includes('`' + q.id + '`'), q.review, q.id));
 });

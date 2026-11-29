@@ -23,6 +23,7 @@ let pathReturn = 'screen-main';
 let pathRun = null;          // la partie en cours (PathCore.createRun)
 let pathPlaced = [];         // « dans l'ordre » : les indices d'étapes posés
 let pathView = 'map';        // 'map' | 'play' | 'over' | 'fiches'
+let pathIsland = null;       // l'identifiant de l'île affichée seule sur la carte, ou null (la carte des mondes)
 
 function pathProgress() { return PathCore.normalizeProgress(QuizUI.loadPrefs(PATH_KEY)); }
 function pathSave(progress) { QuizUI.savePrefs(PATH_KEY, progress); }
@@ -55,6 +56,7 @@ function pathSeason() {
 // --- Entrée et sortie ----------------------------------------------------------------------------------------------------------------------------
 function openPath(fromScreen) {
     pathReturn = fromScreen || 'screen-main';
+    pathIsland = null;
     showScreen('screen-path', 'forward');
     pathShowMap();
 }
@@ -62,6 +64,7 @@ function openPath(fromScreen) {
 // La flèche : de la partie, du bilan ou de l'aide-mémoire vers la carte ; de la carte vers l'écran d'où l'on vient.
 function pathBack() {
     if (pathView !== 'map') { pathShowMap(); return; }
+    if (pathIsland) { pathIsland = null; renderPath(); return; }
     pathCloseSheet();
     gamesBackTo(pathReturn);
 }
@@ -141,6 +144,19 @@ function renderPath() {
     pathRenderSeason();
     const target = PathCore.nextTarget(progress, season);
     let currentNode = null;
+    document.getElementById('path-season').classList.toggle('hidden', !!pathIsland || document.getElementById('path-season').classList.contains('hidden'));
+    if (pathIsland) {
+        // Une île : sa seule piste ; son niveau « à jouer » est le premier ouvert qu'on n'a pas réussi.
+        const island = PathCore.findWorld(pathIsland);
+        const first = PathCore.levelsOf(island).find(l => PathCore.isUnlocked(island, l.id, progress, season) && PathCore.starsOf(progress, l.id) === 0);
+        const block = pathEl('section', 'path-arc');
+        block.appendChild(pathEl('h3', 'path-arc-title', t('path.island_of', { world: PathCore.findWorld(island.parent).title })));
+        currentNode = pathRenderWorld(block, island, progress, first ? first.id : null, season);
+        map.appendChild(block);
+        pathCloseSheet();
+        if (currentNode && typeof currentNode.scrollIntoView === 'function') requestAnimationFrame(() => currentNode.scrollIntoView({ block: 'center' }));
+        return;
+    }
     // On gravit la carte : le premier arc en bas, les suivants au-dessus. Dans un arc, les mondes à venir sont réunis en une carte « bientôt ».
     PathCore.ARCS.slice().reverse().forEach(arc => {
         const worlds = PathCore.WORLDS.filter(w => w.arc === arc.id);
@@ -189,12 +205,14 @@ function pathRenderWorld(container, world, progress, currentId, season) {
     head.appendChild(pathEl('span', 'path-world-stars', '★ ' + PathCore.worldStars(world, progress) + ' / ' + PathCore.worldMaxStars(world)));
     section.appendChild(head);
     pathRenderWorldNote(section, world, progress, open, season);
+    if (!world.parent) PathCore.islandsOf(world).forEach(island => section.appendChild(pathIslandCard(island, world, progress, season)));
 
     const count = levels.length;
     const height = PATH_MAP.padTop + PATH_MAP.padBottom + (count - 1) * PATH_MAP.step;
     const track = pathEl('div', 'path-track');
     track.style.height = height + 'px';
-    const ground = PATH_GROUNDS[world.arc] || PATH_GROUNDS.journee;
+    const arc = world.arc || (PathCore.findWorld(world.parent) || {}).arc;
+    const ground = PATH_GROUNDS[arc] || PATH_GROUNDS.journee;
     track.style.setProperty('--sc-ground-a', ground.a);
     track.style.setProperty('--sc-ground-b', ground.b);
     track.style.setProperty('--sc-road', ground.road);
@@ -246,13 +264,44 @@ function pathRenderWorld(container, world, progress, currentId, season) {
     return currentNode;
 }
 
+// La carte d'une île, sous l'en-tête de son monde : fermée tant que le joueur n'a pas réussi assez de niveaux du monde, ouverte ensuite (elle mène à
+// sa piste). Une île pas encore écrite est annoncée.
+function pathIslandCard(island, parent, progress, season) {
+    const playable = PathCore.isPlayable(island);
+    const open = playable && PathCore.isWorldUnlocked(island, progress, season);
+    const card = pathEl('button', 'path-island-card' + (open ? '' : ' is-locked'));
+    card.type = 'button';
+    card.dataset.island = island.id;
+    card.appendChild(pathEl('span', 'path-island-icon', open ? island.icon : (playable ? '🔒' : island.icon)));
+    const text = pathEl('span', 'path-island-text');
+    text.appendChild(pathEl('small', '', t('path.island')));
+    text.appendChild(pathEl('strong', '', island.title));
+    card.appendChild(text);
+    card.appendChild(pathEl('span', 'path-island-stars', !playable ? t('path.soon_short')
+        : (open ? '★ ' + PathCore.worldStars(island, progress) + '/' + PathCore.worldMaxStars(island) : t('path.island_locked_short', { n: PathCore.ISLAND_OPENS_AFTER }))));
+    if (!playable) card.disabled = true;
+    card.onclick = () => {
+        if (open) { pathIsland = island.id; renderPath(); return; }
+        window.alert(t('path.island_locked', { n: PathCore.ISLAND_OPENS_AFTER, world: parent.title }));
+    };
+    return card;
+}
+
+// Pourquoi un monde est fermé : le monde jouable d'avant à finir, et pour le monde d'une fête, son ouverture avant la fête.
+function pathLockedText(world) {
+    if (world.parent) return t('path.island_locked', { n: PathCore.ISLAND_OPENS_AFTER, world: PathCore.findWorld(world.parent).title });
+    const prev = PathCore.WORLDS.slice(0, PathCore.WORLDS.indexOf(world)).filter(PathCore.isPlayable).pop();
+    const base = t('path.locked_world', { world: prev ? prev.title : '' });
+    return world.feast ? base + ' ' + t('path.locked_feast', { n: PathCore.SEASON_LEAD_DAYS }) : base;
+}
+
 // Sous l'en-tête : pourquoi le monde est fermé, que c'est le monde du moment, ou « je connais déjà » (Monde 0).
 function pathRenderWorldNote(section, world, progress, open, season) {
     if (!open) {
-        const prev = PathCore.WORLDS.slice(0, PathCore.WORLDS.indexOf(world)).filter(PathCore.isPlayable).pop();
-        section.appendChild(pathEl('p', 'path-world-note', t('path.locked_world', { world: prev ? prev.title : '' })));
+        section.appendChild(pathEl('p', 'path-world-note', pathLockedText(world)));
         return;
     }
+    if (world.parent) return;
     if (season === world.id) section.appendChild(pathEl('p', 'path-world-note is-season', t('path.season_badge')));
     const mains = PathCore.WORLDS.filter(PathCore.isPlayable);
     const next = mains[mains.indexOf(world) + 1];
@@ -307,8 +356,7 @@ function pathOpenSheet(levelId) {
     best.classList.toggle('is-rule', stars === 0);
     const lock = document.getElementById('path-sheet-lock');
     const worldOpen = PathCore.isWorldUnlocked(world, progress, season);
-    const prev = PathCore.WORLDS.slice(0, PathCore.WORLDS.indexOf(world)).filter(PathCore.isPlayable).pop();
-    lock.textContent = unlocked ? '' : (worldOpen ? t('path.locked_level') : t('path.locked_world', { world: prev ? prev.title : '' }));
+    lock.textContent = unlocked ? '' : (worldOpen ? t('path.locked_level') : pathLockedText(world));
     lock.classList.toggle('hidden', unlocked);
     const play = document.getElementById('path-sheet-play');
     play.classList.toggle('hidden', !unlocked);
@@ -511,7 +559,9 @@ function pathFinish() {
     ficheBox.classList.toggle('hidden', !f);
     if (f) ficheBox.appendChild(pathFicheCard(located.level.title, f, firstClear ? t('path.fiche_new') : t('path.fiche_title')));
     // Les boutons : niveau suivant (s'il s'ouvre), rejouer, la carte.
-    const nextTarget = PathCore.nextTarget(after, pathSeason());
+    // Le niveau suivant : d'abord dans le même monde (ou la même île), sinon le prochain du Chemin (jamais depuis une île : on y revient par la carte).
+    const inWorld = PathCore.nextInWorld(run.levelId, after, pathSeason());
+    const nextTarget = inWorld ? { levelId: inWorld } : (located.world.parent ? null : PathCore.nextTarget(after, pathSeason()));
     const nextBtn = document.getElementById('path-over-next');
     const showNext = sum.won && nextTarget && nextTarget.levelId !== run.levelId;
     nextBtn.classList.toggle('hidden', !showNext);

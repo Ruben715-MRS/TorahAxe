@@ -34,13 +34,16 @@ test('chemin : mondes et îles, identifiants uniques, arcs connus, titres partou
 
 test('chemin : niveaux des mondes jouables (boss en dernier, identifiants stables)', () => {
     const playable = P.WORLDS.filter(P.isPlayable);
-    assert.deepStrictEqual(playable.map(w => w.id), ['fondations', 'reveil']);
+    assert.deepStrictEqual(playable.map(w => w.id), ['fondations', 'reveil', 'pourim']);
+    assert.deepStrictEqual(P.ISLANDS.filter(P.isPlayable).map(w => w.id), ['ile-esther']);
+    assert.deepStrictEqual(P.levelsOf(P.findWorld('ile-esther')).map(l => l.id), ['ile-esther-1', 'ile-esther-2', 'ile-esther-boss']);
+    assert.strictEqual(P.findLevel('ile-esther-2').world.id, 'ile-esther');
     const fond = P.levelsOf(P.findWorld('fondations'));
     assert.deepStrictEqual(fond.map(l => l.id), ['fondations-1', 'fondations-2', 'fondations-3', 'fondations-4', 'fondations-boss']);
     assert.ok(fond[4].boss && !fond[3].boss);
     assert.deepStrictEqual(P.levelsOf(P.findWorld('talith')), []);
     const all = [];
-    playable.forEach(w => P.levelsOf(w).forEach(l => all.push(l.id)));
+    P.worldsWithIslands().forEach(w => P.levelsOf(w).forEach(l => all.push(l.id)));
     assert.strictEqual(new Set(all).size, all.length);
     assert.deepStrictEqual(P.findLevel('reveil-2').level.title, 'L’ablution du matin');
     assert.strictEqual(P.findLevel('talith-1'), null);
@@ -48,7 +51,7 @@ test('chemin : niveaux des mondes jouables (boss en dernier, identifiants stable
 
 test('chemin : chaque série nommée existe, chaque série sert, chaque niveau jouable a sa fiche', () => {
     const used = new Set();
-    P.WORLDS.filter(P.isPlayable).forEach(w => P.levelsOf(w).forEach(l => l.stages.forEach(s => {
+    P.worldsWithIslands().filter(P.isPlayable).forEach(w => P.levelsOf(w).forEach(l => l.stages.forEach(s => {
         assert.ok(['lecon', 'jeu'].includes(s.mode), l.id);
         if (s.mode === 'lecon') s.sets.forEach(id => { assert.ok(L.set(id), l.id + ' : série ' + id); used.add(id); });
         if (s.mode === 'jeu') assert.ok(providers[s.game], l.id + ' : jeu ' + s.game);
@@ -102,12 +105,19 @@ test('chemin : déblocage niveau par niveau, monde par monde, « je connais déj
     assert.ok(P.isWorldUnlocked(reveil, skipped));
     assert.strictEqual(P.totalStars(skipped), 0);
     assert.deepStrictEqual(P.skipWorld(P.normalizeProgress(null), 'reveil').skipped, []);
-    // Les mondes annoncés restent fermés ; tout fini : plus rien à jouer.
-    const done = beat(p, reveil);
-    assert.ok(!P.isWorldUnlocked(P.findWorld('talith'), done));
+    // Les mondes annoncés sont sautés : le réveil fini ouvre Pourim, le monde jouable suivant.
+    const pourim = P.findWorld('pourim');
+    assert.ok(!P.isWorldUnlocked(pourim, p));
+    const afterReveil = beat(p, reveil);
+    assert.ok(!P.isWorldUnlocked(P.findWorld('talith'), afterReveil));
+    assert.ok(P.isWorldUnlocked(pourim, afterReveil));
+    assert.deepStrictEqual(P.nextTarget(afterReveil), { worldId: 'pourim', levelId: 'pourim-1' });
+    // Tout fini : plus rien à jouer sur le chemin principal (les îles restent facultatives).
+    const done = beat(afterReveil, pourim);
     assert.strictEqual(P.nextTarget(done), null);
-    assert.strictEqual(P.totalStars(done), P.totalMaxStars());
-    assert.strictEqual(P.totalMaxStars(), 30);
+    const all = beat(done, P.findWorld('ile-esther'));
+    assert.strictEqual(P.totalStars(all), P.totalMaxStars());
+    assert.strictEqual(P.totalMaxStars(), 54);
 });
 
 test('chemin : le monde du moment, d’après le vrai calendrier', () => {
@@ -123,8 +133,18 @@ test('chemin : le monde du moment, d’après le vrai calendrier', () => {
     // Trop loin de toute fête qui a un monde (mi-août, entre le 9 Av et Elloul) : rien.
     const far = g(2026, 8, 10);
     assert.strictEqual(P.seasonOf(feasts(far.year).concat(feasts(far.year + 1)), far.fixed), null);
-    // Un monde de fête jouable s'ouvrirait même sans être atteint (simulation avec un faux monde jouable).
     assert.ok(!P.isWorldUnlocked(P.findWorld('hanouka'), P.normalizeProgress(null), 'hanouka'), 'un monde annoncé reste fermé');
+    // Pourim 5787 (23 mars 2027) : le monde s'ouvre 30 jours avant, même sans avoir fini le réveil, et pendant la fête ; pas 31 jours avant.
+    const fresh = P.normalizeProgress(null);
+    const pourim = P.findWorld('pourim');
+    const at = (y, m, d) => { const h = g(y, m, d); return P.seasonOf(feasts(h.year).concat(feasts(h.year + 1)), h.fixed); };
+    const feb21 = at(2027, 2, 21);
+    assert.deepStrictEqual(feb21, { worldId: 'pourim', feast: 'pourim', days: 30, ongoing: false, playable: true });
+    assert.ok(P.isWorldUnlocked(pourim, fresh, feb21.worldId));
+    assert.deepStrictEqual(P.nextTarget(fresh, feb21.worldId), { worldId: 'fondations', levelId: 'fondations-1' }, 'le Chemin continue dans l’ordre');
+    assert.strictEqual(at(2027, 2, 20), null);
+    assert.strictEqual(at(2027, 3, 23).worldId, 'pourim');
+    assert.ok(!P.isWorldUnlocked(pourim, fresh, null));
 });
 
 test('chemin : les questions d’un niveau (réponses justes au bon endroit, ordre mélangé)', () => {
@@ -182,6 +202,24 @@ test('chemin : une partie (choix, ordre, bilan)', () => {
     const r2 = P.createRun('x', [ordre]);
     assert.deepStrictEqual(P.answerOrder(r2, [0, 1]), []);
     assert.deepStrictEqual(P.answerOrder(r2, ordre.pool), ['wrong']);
+});
+
+test('chemin : les îles s’ouvrent après deux niveaux de leur monde', () => {
+    const island = P.findWorld('ile-esther');
+    let p = P.normalizeProgress(null);
+    const season = 'pourim';
+    assert.ok(!P.isWorldUnlocked(island, p, season));
+    p = P.recordResult(p, 'pourim-1', 1, 500);
+    assert.ok(!P.isWorldUnlocked(island, p, season));
+    p = P.recordResult(p, 'pourim-2', 1, 500);
+    assert.ok(P.isWorldUnlocked(island, p, season));
+    assert.ok(!P.isWorldUnlocked(island, p, null), 'le monde de Pourim lui-même est fermé hors saison');
+    assert.ok(P.isUnlocked(island, 'ile-esther-1', p, season));
+    assert.ok(!P.isUnlocked(island, 'ile-esther-2', p, season));
+    assert.strictEqual(P.nextInWorld('pourim-2', p, season), 'pourim-3');
+    p = P.recordResult(p, 'ile-esther-1', 2, 500);
+    assert.strictEqual(P.nextInWorld('ile-esther-1', p, season), 'ile-esther-2');
+    assert.strictEqual(P.nextInWorld('ile-esther-boss', p, season), null);
 });
 
 test('chemin : fiches gagnées', () => {
