@@ -1256,11 +1256,13 @@
             <div id="path-over-fiche" class="hidden"></div>
             <div class="lexgame-actions path-over-actions">
                 <button type="button" class="btn" id="path-over-next"></button>
+                <button type="button" class="btn btn-secondary" id="path-over-recap" data-i18n="path.recap_button">📖 Revoir ce qu’on a vu</button>
                 <button type="button" class="btn btn-secondary" id="path-over-retry"></button>
                 <button type="button" class="btn btn-secondary" onclick="pathShowMap()" data-i18n="path.back_to_map">Retour à la carte</button>
             </div>
         </div>
         <div id="path-fiches" class="hidden path-fiches"></div>
+        <div id="path-recap" class="hidden path-fiches path-recap"></div>
         <div id="path-sheet" class="path-sheet hidden" role="dialog" aria-labelledby="path-sheet-title">
             <button type="button" class="path-sheet-close" id="path-sheet-close" onclick="pathCloseSheet()" aria-label="Fermer" data-i18n-attr="aria-label:path.close">✕</button>
             <h3 class="path-sheet-title" id="path-sheet-title"></h3>
@@ -1268,7 +1270,7 @@
             <p class="path-sheet-best" id="path-sheet-best"></p>
             <p class="path-sheet-lock hidden" id="path-sheet-lock"></p>
             <button type="button" class="btn path-sheet-play" id="path-sheet-play"></button>
-            <button type="button" class="btn btn-secondary hidden path-sheet-fiche" id="path-sheet-fiche" data-i18n="path.see_fiche">Revoir la fiche</button>
+            <button type="button" class="btn btn-secondary hidden path-sheet-fiche" id="path-sheet-fiche" data-i18n="path.see_fiche">Revoir la leçon</button>
         </div>
     </div>
 

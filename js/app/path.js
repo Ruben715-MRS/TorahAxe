@@ -22,7 +22,8 @@ const PATH_GROUNDS = {
 let pathReturn = 'screen-main';
 let pathRun = null;          // la partie en cours (PathCore.createRun)
 let pathPlaced = [];         // « dans l'ordre » : les indices d'étapes posés
-let pathView = 'map';        // 'map' | 'play' | 'over' | 'fiches'
+let pathView = 'map';        // 'map' | 'play' | 'over' | 'fiches' | 'recap'
+let pathLastRun = null;      // la dernière partie finie, pour « Revoir ce qu'on a vu » depuis le bilan
 let pathIsland = null;       // l'identifiant de l'île affichée seule sur la carte, ou null (la carte des mondes)
 
 function pathProgress() { return PathCore.normalizeProgress(QuizUI.loadPrefs(PATH_KEY)); }
@@ -63,6 +64,7 @@ function openPath(fromScreen) {
 
 // La flèche : de la partie, du bilan ou de l'aide-mémoire vers la carte ; de la carte vers l'écran d'où l'on vient.
 function pathBack() {
+    if (pathView === 'recap' && pathRecapFromOver) { pathSetView('over'); return; }
     if (pathView !== 'map') { pathShowMap(); return; }
     if (pathIsland) { pathIsland = null; renderPath(); return; }
     pathCloseSheet();
@@ -71,9 +73,10 @@ function pathBack() {
 
 function pathSetView(view) {
     pathView = view;
-    QuizUI.phase('path', view === 'fiches' ? 'setup' : (view === 'map' ? 'setup' : view));
+    QuizUI.phase('path', view === 'fiches' || view === 'recap' || view === 'map' ? 'setup' : view);
     document.getElementById('path-setup').classList.toggle('hidden', view !== 'map');
     document.getElementById('path-fiches').classList.toggle('hidden', view !== 'fiches');
+    document.getElementById('path-recap').classList.toggle('hidden', view !== 'recap');
     const screen = document.getElementById('screen-path');
     if (screen) screen.scrollTop = 0;
 }
@@ -362,10 +365,10 @@ function pathOpenSheet(levelId) {
     play.classList.toggle('hidden', !unlocked);
     play.textContent = t(stars > 0 ? 'path.replay' : 'path.play');
     play.onclick = () => pathStartLevel(level.id);
-    const ficheBtn = document.getElementById('path-sheet-fiche');
-    const hasFiche = stars > 0 && !!PathLessons.fiche(level.id);
-    ficheBtn.classList.toggle('hidden', !hasFiche);
-    ficheBtn.onclick = () => pathOpenFiches(level.id);
+    // « Revoir la leçon » : pour un niveau réussi, sa fiche et toutes ses questions avec leur réponse.
+    const recapBtn = document.getElementById('path-sheet-fiche');
+    recapBtn.classList.toggle('hidden', stars === 0);
+    recapBtn.onclick = () => pathOpenRecap(level.id, null);
     const sheet = document.getElementById('path-sheet');
     sheet.classList.remove('hidden');
     (unlocked ? play : document.getElementById('path-sheet-close')).focus();
@@ -426,31 +429,37 @@ function pathRender() {
     }
     if (q.kind === 'jeu') {
         // Une question d'un autre jeu : sa formulation et son mot en grand, comme dans le jeu lui-même.
-        const raw = q.raw;
-        if (q.game === 'trgame') {
-            document.getElementById('path-question').textContent = t('trgame.ask_' + raw.type);
-            word.textContent = raw.shown;
-            he.textContent = raw.shownHe || '';
-        } else if (q.game === 'blessgame') {
-            document.getElementById('path-question').textContent = t('blessgame.ask_' + raw.type);
-            word.textContent = raw.type === 'blessing' ? raw.food.shown : raw.type === 'food' ? raw.fr : '';
-            he.textContent = raw.type === 'food' ? raw.he : '';
-        } else if (q.game === 'authgame') {
-            const ask = raw.type === 'oldest' ? (raw.last ? 'ask_newest' : 'ask_oldest') : 'ask_' + raw.type;
-            document.getElementById('path-question').textContent = t('authgame.' + ask);
-            word.textContent = raw.type === 'work' ? AuthorGameCore.AUTHORS[raw.authorId].name : (raw.type === 'oldest' ? '' : raw.work.fr);
-        } else if (q.game === 'purgame') {
-            document.getElementById('path-question').textContent = t('purgame.ask_item');
-            word.textContent = raw.shown;
-            he.textContent = raw.shownHe || '';
-            QuizUI.options('path', q, o => ({ label: t('purgame.' + o.label), he: o.he }), pathAnswer);
-            return;
-        }
-        QuizUI.options('path', q, o => ({ label: o.label, he: o.he }), pathAnswer);
+        const g = pathGameAsk(q.game, q.raw);
+        document.getElementById('path-question').textContent = g.ask;
+        word.textContent = g.word;
+        he.textContent = g.he;
+        QuizUI.options('path', q, o => ({ label: pathGameLabel(q.game, o), he: o.he }), pathAnswer);
         return;
     }
     document.getElementById('path-question').textContent = q.q;
     QuizUI.options('path', q, o => ({ label: o.label }), pathAnswer);
+}
+
+// Les questions tirées des autres jeux : leur formulation (et le mot montré en grand), le libellé d'une réponse, et la correction du jeu.
+function pathGameAsk(game, raw) {
+    if (game === 'trgame') return { ask: t('trgame.ask_' + raw.type), word: raw.shown, he: raw.shownHe || '' };
+    if (game === 'blessgame') return { ask: t('blessgame.ask_' + raw.type), word: raw.type === 'blessing' ? raw.food.shown : raw.type === 'food' ? raw.fr : '', he: raw.type === 'food' ? raw.he : '' };
+    if (game === 'purgame') return { ask: t('purgame.ask_item'), word: raw.shown, he: raw.shownHe || '' };
+    if (game === 'authgame') {
+        const ask = raw.type === 'oldest' ? (raw.last ? 'ask_newest' : 'ask_oldest') : 'ask_' + raw.type;
+        return { ask: t('authgame.' + ask), word: raw.type === 'work' ? AuthorGameCore.AUTHORS[raw.authorId].name : (raw.type === 'oldest' ? '' : raw.work.fr), he: '' };
+    }
+    return { ask: '', word: '', he: '' };
+}
+
+function pathGameLabel(game, option) { return game === 'purgame' ? t('purgame.' + option.label) : option.label; }
+
+function pathGameInfo(game, raw) {
+    if (game === 'trgame' && typeof trgameInfo === 'function') return trgameInfo(raw);
+    if (game === 'authgame' && typeof authgameInfo === 'function') return authgameInfo(raw);
+    if (game === 'blessgame' && typeof blessgameInfo === 'function') return blessgameInfo(raw);
+    if (game === 'purgame' && typeof purgameInfo === 'function') return purgameInfo(raw, false);
+    return { line: t('path.answer_was', { answer: pathGameLabel(game, raw.options[raw.answer]) }) };
 }
 
 function pathSourceNote(q) { return q.src ? t('path.source', { src: q.src }) : ''; }
@@ -460,13 +469,7 @@ function pathAnswer(choice) {
     const q = PathCore.current(run);
     if (!PathCore.answerChoice(run, choice).length) return;
     let info = { line: q.explain, note: pathSourceNote(q) };
-    if (q.kind === 'jeu') {
-        if (q.game === 'trgame' && typeof trgameInfo === 'function') info = trgameInfo(q.raw);
-        else if (q.game === 'authgame' && typeof authgameInfo === 'function') info = authgameInfo(q.raw);
-        else if (q.game === 'blessgame' && typeof blessgameInfo === 'function') info = blessgameInfo(q.raw);
-        else if (q.game === 'purgame' && typeof purgameInfo === 'function') info = purgameInfo(q.raw, false);
-        else info = { line: t('path.answer_was', { answer: q.options[q.answer].label }) };
-    }
+    if (q.kind === 'jeu') info = pathGameInfo(q.game, q.raw);
     QuizUI.resolve('path', run, q, choice, info);
 }
 
@@ -584,6 +587,11 @@ function pathFinish() {
         nextBtn.textContent = t('path.next_level', { title: n.level.title });
         nextBtn.onclick = () => pathStartLevel(nextTarget.levelId);
     }
+    // « Revoir ce qu'on a vu » : proposé après chaque partie, gagnée ou non, jamais imposé.
+    pathLastRun = run;
+    const recapBtn = document.getElementById('path-over-recap');
+    recapBtn.textContent = sum.missed.length ? t('path.recap_button_missed', { n: sum.missed.length }) : t('path.recap_button');
+    recapBtn.onclick = () => pathOpenRecap(run.levelId, pathLastRun);
     const retry = document.getElementById('path-over-retry');
     retry.textContent = t(sum.won ? 'path.replay' : 'path.retry');
     retry.onclick = () => pathStartLevel(run.levelId);
@@ -599,6 +607,97 @@ function pathFicheCard(title, f, kicker) {
     card.appendChild(ul);
     card.appendChild(pathEl('p', 'path-fiche-src', t('path.source', { src: f.src })));
     return card;
+}
+
+// --- Revoir ce qu'on a vu -------------------------------------------------------------------------------------------------------------------------------
+// La leçon de fin de niveau, comme dans HistoriAxe : ce qu'il faut retenir (la fiche, si le niveau est réussi), les questions ratées avec leur
+// correction, puis toutes les questions de la partie (ou du niveau, depuis la carte), chacune dépliable pour relire l'explication.
+// La logique est dans PathCore.recapOf (pur, testé).
+let pathRecapFromOver = false;
+
+function pathRecapItem(item, open) {
+    const card = pathEl('details', 'path-recap-item' + (item.missed ? ' is-missed' : ''));
+    if (open) card.open = true;
+    const summary = pathEl('summary', 'path-recap-summary');
+    const body = pathEl('div', 'path-recap-body');
+    let question, answer, info;
+    if (item.kind === 'jeu') {
+        const g = pathGameAsk(item.game, item.raw);
+        question = g.ask + (g.word ? ' ' + g.word : '');
+        answer = pathGameLabel(item.game, item.raw.options[item.raw.answer]);
+        info = pathGameInfo(item.game, item.raw);
+    } else {
+        question = item.q;
+        answer = item.kind === 'ordre' ? null : item.answer;
+        info = { line: item.explain, note: item.src ? t('path.source', { src: item.src }) : '' };
+    }
+    if (item.missed) {
+        const mark = pathEl('span', 'path-recap-mark', '✗');
+        mark.setAttribute('role', 'img');
+        mark.setAttribute('aria-label', t('path.recap_missed_aria'));
+        summary.appendChild(mark);
+    }
+    summary.appendChild(pathEl('span', 'path-recap-q', question));
+    if (answer !== null) summary.appendChild(pathEl('span', 'path-recap-a', '✓ ' + answer));
+    card.appendChild(summary);
+    if (item.kind === 'ordre') {
+        const ol = pathEl('ol', 'path-recap-steps');
+        item.answer.forEach(step => ol.appendChild(pathEl('li', '', step)));
+        body.appendChild(ol);
+    }
+    if (info.line) body.appendChild(pathEl('p', 'path-recap-explain', info.line));
+    if (info.extra) body.appendChild(pathEl('p', 'path-recap-explain', info.extra));
+    if (item.rite) body.appendChild(pathEl('p', 'path-recap-note', t('path.rite_sefarade')));
+    if (info.note) body.appendChild(pathEl('p', 'path-recap-note', info.note));
+    card.appendChild(body);
+    return card;
+}
+
+// `run` : la partie qui vient de se finir (depuis le bilan) ou rien (depuis la carte).
+function pathOpenRecap(levelId, run) {
+    const located = PathCore.findLevel(levelId);
+    if (!located) return;
+    const { world, level } = located;
+    const earned = PathCore.starsOf(pathProgress(), levelId) > 0;
+    const recap = PathCore.recapOf(levelId, run, earned);
+    pathRecapFromOver = !!run;
+    pathCloseSheet();
+    pathSetView('recap');
+    const box = document.getElementById('path-recap');
+    toolClear(box);
+    box.appendChild(pathEl('p', 'path-fiche-kicker path-recap-kicker', world.title + ' · ' + (level.boss ? '👑 ' : t('path.level_n', { n: level.n }) + ' · ') + level.title));
+    box.appendChild(pathEl('h3', 'path-recap-title', t('path.recap_title')));
+    if (recap.fiches.length) {
+        box.appendChild(pathEl('h4', 'path-recap-heading', t(level.boss ? 'path.recap_keys_world' : 'path.recap_keys')));
+        recap.fiches.forEach(f => box.appendChild(pathFicheCard(f.title, f.fiche)));
+    }
+    if (run) {
+        if (recap.missed.length) {
+            box.appendChild(pathEl('h4', 'path-recap-heading', t('path.recap_missed', { n: recap.missed.length })));
+            recap.missed.forEach(item => box.appendChild(pathRecapItem(item, true)));
+        } else {
+            box.appendChild(pathEl('p', 'path-recap-perfect', t('path.recap_perfect')));
+        }
+    }
+    if (recap.seen.length) {
+        box.appendChild(pathEl('h4', 'path-recap-heading', t(run ? 'path.recap_seen' : 'path.recap_all', { n: recap.seen.length })));
+        box.appendChild(pathEl('p', 'tool-small path-recap-hint', t('path.recap_hint')));
+        recap.seen.forEach(item => box.appendChild(pathRecapItem(item, false)));
+    }
+    const actions = pathEl('div', 'lexgame-actions path-recap-actions');
+    const back = pathEl('button', 'btn' + (run ? '' : ' btn-secondary'), t(run ? 'path.recap_back_over' : 'path.back_to_map'));
+    back.type = 'button';
+    back.onclick = () => (run ? pathSetView('over') : pathShowMap());
+    actions.appendChild(back);
+    if (!run && !level.boss) {
+        const play = pathEl('button', 'btn', t('path.replay'));
+        play.type = 'button';
+        play.onclick = () => pathStartLevel(levelId);
+        actions.insertBefore(play, back);
+    }
+    box.appendChild(actions);
+    const title = box.querySelector('.path-recap-title');
+    if (title) { title.setAttribute('tabindex', '-1'); title.focus(); }
 }
 
 // --- Mon aide-mémoire -------------------------------------------------------------------------------------------------------------------------------

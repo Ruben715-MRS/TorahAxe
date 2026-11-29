@@ -335,3 +335,37 @@ test('chemin : branché dans l’application (scripts, écran, catalogue, accuei
     assert.strictEqual(Cat.byId('path').open, 'openPath');
     assert.strictEqual(Cat.SECTIONS[0].id, 'chemin');
 });
+
+test('chemin : « revoir ce qu’on a vu » (la leçon de fin de niveau)', () => {
+    // Une partie jouée : une erreur sur la première question, tout juste ensuite ; la question tirée d'un jeu garde ses données.
+    const level = P.findLevel('fondations-2').level;
+    const run = P.createRun('fondations-2', P.buildQuestions(level, seeded(7), providers));
+    run.questions.forEach((q, i) => {
+        if (q.kind === 'ordre') P.answerOrder(run, i === 0 ? q.steps.map((s, k) => q.steps.length - 1 - k) : q.steps.map((s, k) => k));
+        else P.answerChoice(run, i === 0 ? (q.answer + 1) % q.options.length : q.answer);
+        P.next(run);
+    });
+    const won = P.recapOf('fondations-2', run, true);
+    assert.strictEqual(won.seen.length, run.questions.length);
+    assert.deepStrictEqual(won.missed.map(x => x.id), [run.questions[0].id]);
+    assert.ok(won.seen[0].missed && !won.seen[1].missed);
+    assert.deepStrictEqual(won.fiches.map(f => f.levelId), ['fondations-2']);
+    won.seen.forEach(x => {
+        if (x.kind === 'jeu') { assert.strictEqual(x.game, 'trgame'); assert.ok(x.raw); return; }
+        const raw = L.allQuestions().find(y => y.question.id === x.id).question;
+        assert.deepStrictEqual(x.answer, raw.type === 'ordre' ? raw.steps : raw.choices[0], x.id + ' : la bonne réponse');
+        assert.strictEqual(x.explain, raw.explain);
+    });
+    // Niveau raté : les erreurs, mais pas la fiche (elle se gagne).
+    assert.deepStrictEqual(P.recapOf('fondations-2', run, false).fiches, []);
+    // Depuis la carte : toutes les questions rédigées du niveau, dans l'ordre, rien de raté ; une question d'ordre donne ses étapes.
+    const fromMap = P.recapOf('tsedaka-3', null, true);
+    assert.deepStrictEqual(fromMap.seen.map(x => x.id), L.set('ts-degres').questions.map(q => q.id));
+    assert.deepStrictEqual(fromMap.missed, []);
+    assert.deepStrictEqual(fromMap.seen.find(x => x.id === 'ts-degres-2').answer, L.set('ts-degres').questions[1].steps);
+    // Au boss : les fiches de tout le monde ; depuis la carte, pas la liste des questions.
+    const boss = P.recapOf('mezouza-boss', null, true);
+    assert.deepStrictEqual(boss.fiches.map(f => f.levelId), ['mezouza-1', 'mezouza-2', 'mezouza-3']);
+    assert.deepStrictEqual(boss.seen, []);
+    assert.strictEqual(P.recapOf('nimporte-1', null, true), null);
+});

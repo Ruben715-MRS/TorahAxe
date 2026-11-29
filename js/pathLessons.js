@@ -6210,10 +6210,10 @@
                     id: 'ca-lait-4',
                     q: 'Et après un produit laitier, avant la viande ?',
                     choices: ['Rincer la bouche, laver les mains', 'Attendre six heures', 'Attendre jusqu’au lendemain', 'Rien du tout'],
-                    explain: 'On mange un aliment neutre, on se rince la bouche et l’on se lave les mains. Pour un fromage dur et affiné, beaucoup attendent comme après la viande.',
-                    src: 'Choulhan Aroukh, Yoré Dé’a 89:2 et le Rama',
-                    review: true,
-                    doubt: 'Fromage dur après lequel on attend (usage séfarade, Yalkout Yossef) : faut-il le dire ainsi ?'
+                    explain: 'On mange un aliment neutre, on se rince la bouche et l’on se lave les mains. Pour un fromage dur et affiné, l’usage séfarade dominant ne demande pas six heures (Rav Ovadia Yossef), mais certaines familles attendent une heure, voire six heures : on suit l’usage de sa famille.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 89:2 ; Yalkout Yossef ; Ben Ich ’Haï',
+                    review: false,
+                    rite: 'sefarade'
                 },
                 {
                     id: 'ca-lait-5',
@@ -6287,11 +6287,10 @@
                     id: 'ca-pain-1',
                     q: 'Selon l’usage séfarade, que doit faire un Juif pour qu’un plat cuisiné par un non-Juif soit permis ?',
                     choices: ['Poser le plat sur le feu', 'Seulement allumer le feu', 'Goûter le plat', 'Rien de particulier'],
-                    explain: 'C’est la règle du « bichoul akoum » pour les plats importants. Selon Maran, le Juif doit participer à la cuisson elle-même ; les ashkénazes se contentent qu’il ait allumé le feu.',
-                    src: 'Choulhan Aroukh, Yoré Dé’a 113:7 et le Rama',
-                    review: true,
-                    rite: 'sefarade',
-                    doubt: 'Règle séfarade du bichoul akoum (poser le plat sur le feu) et ses limites (aliments qui se mangent crus, mets non royaux) : formulation à valider.'
+                    explain: 'C’est la règle du « bichoul akoum ». Selon Maran et le Yalkout Yossef, le Juif pose lui-même le plat sur le feu ; allumer le feu ne suffit pas (les ashkénazes, avec le Rama, s’en contentent). Exceptions : un aliment qui se mange cru, et un mets qui n’est pas servi à la table des rois.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 113:1 et 113:7, et le Rama ; Yalkout Yossef',
+                    review: false,
+                    rite: 'sefarade'
                 },
                 {
                     id: 'ca-pain-2',
@@ -6596,10 +6595,9 @@
                     id: 'ts-maasser-2',
                     q: 'Sur quoi calcule-t-on le maasser ?',
                     choices: ['Sur le gain net', 'Sur toute la fortune', 'Sur les dépenses', 'Sur le salaire brut seulement'],
-                    explain: 'On le calcule sur ce qu’on gagne, après les frais liés à ce gain ; pour les cas particuliers, on demande à un Rav.',
+                    explain: 'Sur le gain net : on déduit les frais directement liés au revenu (déplacements, matériel, dépenses de l’activité), pas les dépenses personnelles du foyer. Pour les impôts, les pertes ou les revenus irréguliers, on demande à un Rav.',
                     src: 'Choulhan Aroukh, Yoré Dé’a 249 ; Ahavat ’Hessed',
-                    review: true,
-                    doubt: 'Calcul du maasser (net ou brut, impôts) selon l’usage séfarade : formulation à valider.'
+                    review: false
                 },
                 {
                     id: 'ts-maasser-3',
@@ -7748,7 +7746,7 @@
             points: [
                 'Trois fois dans la Torah : ne pas cuire, ne pas manger, ne pas tirer profit du lait avec la viande.',
                 'La volaille avec le lait : interdite par les Sages.',
-                'Après la viande, six heures selon Maran ; après un laitage, on se rince la bouche et l’on se lave les mains.',
+                'Après la viande, six heures selon Maran ; après un laitage, même un fromage dur, on se rince la bouche et l’on se lave les mains (certaines familles attendent).',
                 'Pas de poisson avec la viande ; un signe sur la table quand l’un mange lait, l’autre viande.'
             ],
             src: 'Choulhan Aroukh, Yoré Dé’a 87 à 89 et 116'
@@ -7763,7 +7761,7 @@
         },
         'cacheroute-4': {
             points: [
-                'Un plat important cuit par un non-Juif : selon Maran, le Juif pose lui-même le plat sur le feu.',
+                'Bichoul akoum : selon Maran, le Juif pose lui-même le plat sur le feu (sauf aliment qui se mange cru ou mets non royal).',
                 'Le vin et le fromage demandent une surveillance juive.',
                 'On prélève la ’hala d’une pâte assez grande, en général par la femme de la maison.'
             ],
@@ -7813,7 +7811,7 @@
         },
         'tsedaka-2': {
             points: [
-                'Le maasser : un dixième de ses gains, sur le net.',
+                'Le maasser : un dixième du gain net (après les frais liés au revenu, pas les dépenses du foyer).',
                 'Le seul domaine où l’on peut « mettre D.ieu à l’épreuve ».',
                 'On ne paie pas ses propres mitsvot avec ; Avraham et Ya’akov donnent déjà la dîme.'
             ],

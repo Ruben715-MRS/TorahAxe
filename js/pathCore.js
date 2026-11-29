@@ -634,6 +634,44 @@
         };
     }
 
+    // « Revoir ce qu'on a vu » : la leçon de fin de niveau (comme dans HistoriAxe), proposée au bilan sans être imposée, et relisible depuis la carte.
+    // `run` : la partie qui vient de se finir (ou rien, depuis la carte) ; `earned` : le niveau est réussi (la fiche est gagnée). Renvoie
+    //   { levelId, boss, fiches: [{ levelId, title, fiche }], missed: [item], seen: [item] } :
+    //   - fiches : ce qu'il faut retenir, seulement si le niveau est réussi : sa fiche ; au boss, celles de tous les niveaux du monde ;
+    //   - missed : les questions ratées, dans l'ordre où elles sont venues ;
+    //   - seen : toutes les questions de la partie ; sans partie, toutes celles du niveau (au boss, rien : les fiches du monde le résument).
+    // Un item rédigé : { kind: 'choix' | 'ordre', id, q, answer (texte, ou liste des étapes pour « dans l'ordre »), explain, src, rite, missed } ;
+    // un item tiré d'un jeu : { kind: 'jeu', id, game, raw, missed } (l'écran le décrit comme le jeu lui-même).
+    function recapItem(q, missed) {
+        if (q.kind === 'jeu') return { kind: 'jeu', id: q.id, game: q.game, raw: q.raw, missed: missed };
+        var ordre = q.kind === 'ordre' || q.type === 'ordre';
+        var answer = ordre ? q.steps.slice() : (q.options ? q.options[q.answer].label : q.choices[0]);
+        return { kind: ordre ? 'ordre' : 'choix', id: q.id, q: q.q, answer: answer, explain: q.explain, src: q.src, rite: q.rite || null, missed: missed };
+    }
+
+    function recapOf(levelId, run, earned) {
+        var located = findLevel(levelId);
+        if (!located) return null;
+        var level = located.level;
+        var fiches = [];
+        if (earned) {
+            (level.boss ? levelsOf(located.world).filter(function (l) { return !l.boss; }) : [level]).forEach(function (l) {
+                var f = Lessons.fiche(l.id);
+                if (f) fiches.push({ levelId: l.id, title: l.title, fiche: f });
+            });
+        }
+        var seen = [];
+        if (run && run.levelId === levelId) {
+            run.results.forEach(function (r, i) { if (run.questions[i]) seen.push(recapItem(run.questions[i], !r.right)); });
+        } else if (!level.boss) {
+            level.stages.forEach(function (stage) {
+                if (stage.mode !== 'lecon') return;
+                stage.sets.forEach(function (id) { var set = Lessons.set(id); if (set) set.questions.forEach(function (q) { seen.push(recapItem(q, false)); }); });
+            });
+        }
+        return { levelId: levelId, boss: !!level.boss, fiches: fiches, missed: seen.filter(function (x) { return x.missed; }), seen: seen };
+    }
+
     // Les fiches que le joueur a gagnées (niveaux réussis qui en ont une), dans l'ordre du Chemin : [{ levelId, world, title, fiche }].
     function earnedFiches(progress) {
         var out = [];
@@ -647,6 +685,7 @@
     }
 
     return {
+        recapOf: recapOf,
         MAX_STARS: MAX_STARS, BOSS_TAKE: BOSS_TAKE, SEASON_LEAD_DAYS: SEASON_LEAD_DAYS, ISLAND_OPENS_AFTER: ISLAND_OPENS_AFTER, STAR_RATIOS: STAR_RATIOS, POINTS: POINTS,
         ARCS: ARCS, WORLDS: WORLDS, ISLANDS: ISLANDS,
         findWorld: findWorld, mainWorlds: mainWorlds, islandsOf: islandsOf, isPlayable: isPlayable, levelsOf: levelsOf, levelTitles: levelTitles, findLevel: findLevel, worldsWithIslands: worldsWithIslands, nextInWorld: nextInWorld,

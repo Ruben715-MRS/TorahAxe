@@ -43,6 +43,10 @@ disponible à part.
   conditions et les sources vont dans l'explication affichée après la réponse. Un test le vérifie (aucune bonne réponse nettement
   plus longue ou plus courte que les autres ; sur l'ensemble, pas plus souvent la plus longue ou la plus courte que le hasard).
 - **Fiche de fin de niveau** : chaque niveau réussi ajoute sa fiche à **« Mon aide-mémoire »** : le joueur construit son propre abrégé.
+- **Revoir ce qu'on a vu** (comme dans HistoriAxe) : après chaque partie, gagnée ou non, un bouton ouvre la leçon de fin de niveau : la fiche
+  (si le niveau est réussi ; au boss, les fiches de tout le monde), les questions ratées avec leur correction, puis toutes les questions de la
+  partie, chacune dépliable pour relire l'explication et la source. Depuis la carte, « Revoir la leçon » montre la fiche et toutes les questions
+  du niveau. Rien de nouveau à rédiger : la leçon reprend les questions, les explications et les fiches (`PathCore.recapOf`).
 - **Progression** : une partie compte comme un jeu du domaine halakha (`path` dans `js/gamesCatalog.js`) : points d'expérience, série, badges.
 - Les identifiants des niveaux (`reveil-2`, `reveil-boss`) sont les clés de la progression enregistrée : ne pas les renommer, ne pas
   réordonner les niveaux d'un monde jouable.

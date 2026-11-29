@@ -19096,3 +19096,24 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .path-fiche-title { margin: 0 0 8px; font-size: 16px; }
 .path-fiche ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.45; }
 .path-fiche-src { margin: 10px 0 0; font-size: 12px; color: var(--muted-text); }
+/* Revoir ce qu’on a vu : la leçon de fin de niveau */
+.path-recap-kicker { margin: 4px 0 0; text-align: center; }
+.path-recap-title { margin: 4px 0 6px; text-align: center; font-size: 20px; font-weight: 700; color: var(--text-dark); }
+.path-recap-title:focus { outline: none; }
+.path-recap-heading { margin: 22px 0 6px; font-size: 15px; font-weight: 700; color: var(--text-dark); }
+.path-recap-hint { margin: 0 0 4px; }
+.path-recap-perfect { margin: 18px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); color: var(--success-text); font-weight: 600; text-align: center; }
+.path-recap-item { margin: 8px 0 0; border-radius: 12px; border: 1px solid var(--border-soft); border-left: 5px solid var(--progress-green); background: var(--surface); color: var(--text-dark); text-align: left; }
+.path-recap-item.is-missed { border-left-color: var(--danger-red); }
+.path-recap-summary { position: relative; padding-right: 34px !important; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding: 10px 14px; cursor: pointer; list-style: none; font-size: 14px; line-height: 1.4; }
+.path-recap-summary::-webkit-details-marker { display: none; }
+.path-recap-summary::after { content: '▾'; position: absolute; right: 14px; top: 10px; color: var(--muted-text); }
+.path-recap-item[open] > .path-recap-summary::after { content: '▴'; }
+.path-recap-mark { color: var(--danger-red-text); font-weight: 700; }
+.path-recap-q { flex: 1 1 70%; font-weight: 600; }
+.path-recap-a { flex: 1 1 100%; color: var(--success-text); font-weight: 600; }
+.path-recap-body { padding: 0 14px 12px; font-size: 14px; line-height: 1.45; }
+.path-recap-explain { margin: 0 0 6px; color: var(--text-dark); }
+.path-recap-note { margin: 4px 0 0; font-size: 12px; color: var(--muted-text); }
+.path-recap-steps { display: flex; flex-direction: column; gap: 4px; margin: 0 0 8px; padding-left: 20px; color: var(--success-text); font-weight: 600; }
+.path-recap-actions { margin-top: 22px; }
