@@ -1249,7 +1249,7 @@
         "done": "Vous savez lire le temps : l'Antiquité vous attend !",
         "levels": {
           "1": "Premiers pas sur la frise",
-          "2": "Avant et après Jésus-Christ",
+          "2": "Avant et après l'ère commune",
           "3": "Compter les années",
           "4": "Calendriers et fêtes",
           "5": "Siècles et millénaires",
@@ -2659,7 +2659,7 @@
     "measures_money_table": "Équivalences entre monnaies",
     "measures_money_worth": "Vaut / Cette monnaie",
     "measures_money_read": "Pour lire le tableau : prenez une monnaie en haut (par exemple le chékel), puis la ligne de l'unité voulue (par exemple le dinar) : elle donne le nombre d'unités que vaut la monnaie. Une sela (chékel) vaut 4 dinars, ou 24 ma'ot, ou 768 proutot.",
-    "measures_money_3": "Attention au Nouveau Testament : le denier romain (≈ 3,5 à 4 g d'argent) n'est pas le dinar (zouz) du Talmud, qui pèse entre 3,5 g (Rashi) et 4,8 g (Rav Naé) selon les avis. Ces poids donnent l'ordre de grandeur de l'argent contenu, pas le prix des choses.",
+    "measures_money_3": "Attention : le denier romain (≈ 3,5 à 4 g d'argent) n'est pas le dinar (zouz) du Talmud, qui pèse entre 3,5 g (Rashi) et 4,8 g (Rav Naé) selon les avis. Ces poids donnent l'ordre de grandeur de l'argent contenu, pas le prix des choses.",
     "measures_u_etzba": "Doigt (etzba)",
     "measures_u_tefach": "Palme (tefach)",
     "measures_u_zeret": "Empan (zeret)",

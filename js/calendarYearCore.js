@@ -33,7 +33,6 @@
         { m: 3, d: 19, label: 'Saint Joseph' },
         { m: 3, d: 25, label: 'Annonciation' },
         { m: 4, d: 23, label: 'Saint Georges' },
-        { m: 6, d: 24, label: 'Nativité de saint Jean-Baptiste' },
         { m: 6, d: 29, label: 'Saints Pierre et Paul' },
         { m: 8, d: 15, label: 'Assomption' },
         { m: 9, d: 29, label: 'Saint Michel Archange' },
