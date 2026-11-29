@@ -135,6 +135,17 @@ test('leçons du Chemin : le Birkat haMazon suit le siddour séfarade de l’app
     assert.ok(plain.includes('בונה ירושלים ואומר בלחש אמן'));
 });
 
+test('leçons du Chemin : le Chéma du coucher suit le siddour séfarade de l’application', () => {
+    const plain = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'siddur', 'chema-coucher.json'), 'utf8')).segments.join('\n').replace(/<[^>]+>/g, '').replace(/[\u0591-\u05C7]/g, '');
+    const q = L.set('et-coucher').questions.find(x => x.type === 'ordre');
+    const markers = ['רבונו של עולם הריני מוחל', 'המפיל חבלי שנה', 'שמע ישראל יהוה', 'יושב בסתר', 'בידך אפקיד'];
+    assert.strictEqual(q.steps.length, markers.length);
+    const at = markers.map(m => { const i = plain.indexOf(m); assert.ok(i >= 0, m); return i; });
+    assert.deepStrictEqual(at, at.slice().sort((x, y) => x - y));
+    // Après ’hatsot, Hamapil sans le Nom divin.
+    assert.ok(plain.includes('אם ישן אחר חצות הלילה יאמר ברכת המפיל ללא שם ומלכות'));
+});
+
 test('leçons du Chemin : la liste de relecture publiée est à jour (node scripts/path_review.js)', () => {
     const doc = fs.readFileSync(path.join(__dirname, '..', 'docs', 'le-chemin-relecture.md'), 'utf8');
     const { render } = require('../scripts/path_review.js');

@@ -3408,11 +3408,10 @@
                     type: 'ordre',
                     q: 'Plusieurs aliments sont sur la table. Remettez les bénédictions dans leur ordre de priorité.',
                     steps: ['Hamotsi', 'Mezonot', 'Haguefen', 'Haets', 'Haadama', 'Chéhakol'],
-                    explain: 'Du plus précis au plus général : le pain, les céréales, le vin, les fruits de l’arbre, ceux de la terre, puis le reste. Chez les séfarades, cet ordre prime sur l’aliment que l’on préfère.',
-                    src: 'Choulhan Aroukh, Ora’h ’Haïm 211 ; Michna Beroura 211 ; Yalkout Yossef',
-                    review: true,
-                    rite: 'sefarade',
-                    doubt: 'Usage séfarade : l’ordre des bénédictions prime-t-il toujours sur l’aliment préféré (’haviv), y compris entre Haets et Haadama ?'
+                    explain: 'Du plus précis au plus général : le pain, les céréales, le vin, les fruits de l’arbre, ceux de la terre, puis le reste. S’il y a du pain, on fait Hamotsi et il couvre le repas. Mais entre un fruit de l’arbre (Haets) et un produit de la terre (Haadama), c’est l’aliment que l’on préfère qui passe en premier.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 211 ; Yalkout Yossef 211:5',
+                    review: false,
+                    rite: 'sefarade'
                 },
                 {
                     id: 'ta-ordre-2',
@@ -3531,10 +3530,9 @@
                         'Pendant cinq minutes seulement',
                         'Jusqu’à la prière suivante'
                     ],
-                    explain: 'Passé ce délai, on ne peut plus bénir. Beaucoup l’estiment à 72 minutes pour un petit repas ; mieux vaut bénir sans attendre.',
-                    src: 'Choulhan Aroukh, Ora’h ’Haïm 184:5 ; Michna Beroura 184',
-                    review: true,
-                    doubt: 'Délai de 72 minutes selon l’usage séfarade (Yalkout Yossef) : à valider.'
+                    explain: 'La règle est la faim : tant qu’on ne l’a pas retrouvée, on peut bénir ; dès qu’on a de nouveau faim, même avant 72 minutes, c’est trop tard. Les 72 minutes sont une estimation pratique, surtout après un petit repas ; selon le Yalkout Yossef, celui qui est encore rassasié après 72 minutes peut encore bénir. Mieux vaut bénir sans attendre.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 184:5 ; Yalkout Yossef 184:5',
+                    review: false
                 }
             ]
         },
@@ -3610,6 +3608,243 @@
                     explain: 'C’est la seule bénédiction après laquelle on répond amen à sa propre bénédiction : elle clôt la partie qui vient de la Torah. Le siddour séfarade le note.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 188:1 ; Berakhot 45b ; Siddour Edot haMizra’h',
                     review: true
+                }
+            ]
+        },
+
+        // =====================================================================================================================================
+        // L’ÉTUDE ET LE SOIR (arc « Ma journée ») · Choulhan Aroukh, Yoré Dé’a 245, 246 et 282 ; Ora’h ’Haïm 235, 239 et 285
+        // =====================================================================================================================================
+        'et-etude': {
+            title: 'L’obligation d’étudier',
+            questions: [
+                {
+                    id: 'et-etude-1',
+                    q: 'D’où vient l’obligation d’étudier la Torah ?',
+                    choices: [
+                        'Du Chéma : « tu les enseigneras à tes enfants et tu en parleras »',
+                        'D’une coutume récente',
+                        'Seulement des livres des Prophètes',
+                        'D’une loi réservée aux rabbins'
+                    ],
+                    explain: 'Chacun doit étudier lui-même et enseigner à ses enfants. La Michna conclut : « l’étude de la Torah équivaut à toutes les autres mitsvot », car elle mène à les accomplir.',
+                    src: 'Devarim 6:7 ; Michna Péa 1:1 ; Choulhan Aroukh, Yoré Dé’a 246:1',
+                    review: true
+                },
+                {
+                    id: 'et-etude-2',
+                    q: 'Celui qui travaille toute la journée est-il dispensé d’étudier ?',
+                    choices: [
+                        'Non : il fixe des moments d’étude, le jour et la nuit',
+                        'Oui, complètement',
+                        'Oui, sauf le Chabbat',
+                        'Seulement s’il est riche'
+                    ],
+                    explain: 'Chacun, riche ou pauvre, jeune ou âgé, fixe des temps d’étude. Le Talmud dit qu’au jugement on demande : « As-tu fixé des moments pour la Torah ? »',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 246:1 ; Chabbat 31a',
+                    review: true
+                },
+                {
+                    id: 'et-etude-3',
+                    q: 'Qui a l’obligation d’enseigner la Torah à un enfant ?',
+                    choices: ['Son père, en premier lieu', 'Seulement l’école', 'Seulement le rabbin de la ville', 'Personne avant la bar-mitsva'],
+                    explain: 'Le père doit enseigner à son fils, ou lui payer un maître. Tout Israël porte aussi la responsabilité d’ouvrir des écoles.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 245:1 ; Kiddouchin 29a',
+                    review: true
+                },
+                {
+                    id: 'et-etude-4',
+                    q: 'Les femmes étudient-elles la Torah ?',
+                    choices: [
+                        'Elles étudient les lois qu’elles ont à pratiquer, et ce qui renforce leur foi',
+                        'Non, jamais',
+                        'Seulement le Chabbat',
+                        'Exactement comme les hommes, avec la même obligation'
+                    ],
+                    explain: 'Elles ne sont pas soumises à l’obligation générale d’étude, mais doivent connaître les lois qui les concernent ; et elles ont un grand mérite à aider à l’étude de leur mari et de leurs enfants.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 246:6 et le Rama ; Berakhot 17a',
+                    review: true
+                },
+                {
+                    id: 'et-etude-5',
+                    q: 'Que fait-on chaque semaine avec la paracha (« chnayim mikra véé’had targoum ») ?',
+                    choices: [
+                        'On la lit deux fois en hébreu et une fois avec sa traduction (le Targoum ou Rachi)',
+                        'On l’écoute une fois à la synagogue, c’est tout',
+                        'On l’apprend par cœur',
+                        'On la recopie'
+                    ],
+                    explain: 'Chacun lit la paracha de la semaine, deux fois le texte et une fois le Targoum Onkelos ; Rachi peut remplacer le Targoum. On termine de préférence avant le repas du Chabbat midi.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 285:1-2 ; Berakhot 8a',
+                    review: true
+                },
+                {
+                    id: 'et-etude-6',
+                    q: 'Que conseille Pirké Avot pour bien étudier ?',
+                    choices: ['« Acquiers-toi un compagnon » d’étude (’havrouta)', '« Étudie seul, en silence »', '« N’étudie que le Chabbat »', '« Étudie seulement ce qui est facile »'],
+                    explain: '« Fais-toi un maître, acquiers-toi un compagnon. » En étudiant à deux, on se pose des questions et l’on comprend mieux.',
+                    src: 'Pirké Avot 1:6 ; Ta’anit 7a',
+                    review: true
+                },
+                {
+                    id: 'et-etude-7',
+                    q: 'Celui qui n’a lu que le Chéma le matin et le soir a-t-il étudié la Torah ?',
+                    choices: [
+                        'Il a rempli le minimum, mais chacun doit faire plus selon ses forces',
+                        'Non, cela ne compte pas',
+                        'Oui, il n’a plus rien à faire',
+                        'Seulement s’il l’a dit en araméen'
+                    ],
+                    explain: 'Le Talmud dit que même le Chéma du matin et du soir accomplit « que ce livre ne quitte pas ta bouche » ; mais il ajoute qu’il ne faut pas l’enseigner aux ignorants, pour qu’ils ne s’en contentent pas.',
+                    src: 'Mena’hot 99b ; Yehochoua 1:8',
+                    review: true
+                }
+            ]
+        },
+
+        'et-livres': {
+            title: 'Respecter les livres saints',
+            questions: [
+                {
+                    id: 'et-livres-1',
+                    q: 'Comment pose-t-on un livre saint ?',
+                    choices: [
+                        'À l’endroit, jamais à l’envers ni par terre',
+                        'N’importe comment, tant qu’il est fermé',
+                        'Toujours ouvert',
+                        'Sous un oreiller'
+                    ],
+                    explain: 'Un livre de Torah se traite avec honneur : on ne le retourne pas, on ne le pose pas par terre ni sur un banc où l’on s’assoit.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 282 ; Kitsour Choulhan Aroukh 28',
+                    review: true
+                },
+                {
+                    id: 'et-livres-2',
+                    q: 'Quand on empile des livres, lequel met-on au-dessus ?',
+                    choices: [
+                        'Le ’Houmach (Torah) au-dessus des Prophètes et des Écrits, puis du Talmud',
+                        'Le plus gros en dessous, sans autre règle',
+                        'Le Talmud au-dessus de tout',
+                        'Le livre le plus récent'
+                    ],
+                    explain: 'Ce qui est plus saint est placé plus haut : la Torah écrite au-dessus du reste du Tanakh, celui-ci au-dessus des livres de la Torah orale.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 282:19 ; Méguila 27a',
+                    review: true
+                },
+                {
+                    id: 'et-livres-3',
+                    q: 'Un livre saint est tombé par terre. Que fait-on, selon l’usage ?',
+                    choices: ['On le ramasse et on l’embrasse', 'On le laisse', 'On le jette', 'On jeûne toute la journée'],
+                    explain: 'Embrasser le livre montre qu’on le relève avec amour et respect. (Pour un séfer Torah tombé, l’usage d’un jeûne existe : on demande à son Rav.)',
+                    src: 'Usage rapporté par les décisionnaires ; Kitsour Choulhan Aroukh 28',
+                    review: true,
+                    doubt: 'Formulation de la parenthèse sur le séfer Torah tombé (usage de jeûner) : à garder ou à retirer ?'
+                },
+                {
+                    id: 'et-livres-4',
+                    q: 'Que fait-on d’un livre saint trop abîmé pour servir ?',
+                    choices: [
+                        'On le dépose dans une guéniza, pour qu’il soit enterré avec respect',
+                        'On le jette à la poubelle',
+                        'On le brûle',
+                        'On le recycle avec le papier'
+                    ],
+                    explain: 'Les textes qui contiennent des paroles de Torah ou le Nom divin ne se détruisent pas : on les dépose dans une guéniza, puis ils sont enterrés.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 282 ; Méguila 26b',
+                    review: true
+                },
+                {
+                    id: 'et-livres-5',
+                    q: 'Que fait-on quand on porte un séfer Torah devant nous ?',
+                    choices: ['On se lève', 'On reste assis', 'On sort de la synagogue', 'On applaudit'],
+                    explain: 'On se lève devant un séfer Torah, comme devant un sage, jusqu’à ce qu’il soit posé ou qu’il ait disparu à nos yeux.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 282:2 ; Kiddouchin 33b',
+                    review: true
+                },
+                {
+                    id: 'et-livres-6',
+                    q: 'Peut-on réfléchir à des paroles de Torah dans les toilettes ?',
+                    choices: ['Non : on n’y pense pas à la Torah', 'Oui, c’est même recommandé', 'Seulement en lisant un livre', 'Seulement le Chabbat'],
+                    explain: 'Dans les toilettes et la salle de bains, on évite toute parole et toute pensée de Torah, et l’on n’y entre pas avec un livre saint découvert.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 85:2 ; Chabbat 150a',
+                    review: true
+                }
+            ]
+        },
+
+        'et-coucher': {
+            title: 'Arvit et le Chéma du coucher',
+            questions: [
+                {
+                    id: 'et-coucher-1',
+                    q: 'Jusqu’à quand dit-on, idéalement, le Chéma d’Arvit ?',
+                    choices: [
+                        'Avant le milieu de la nuit (’hatsot)',
+                        'Avant le coucher du soleil',
+                        'Avant l’aube, sans préférence',
+                        'Avant 20 heures'
+                    ],
+                    explain: 'Le Chéma du soir se dit après la sortie des étoiles. La Torah permet toute la nuit, mais les Sages ont fixé la limite à ’hatsot, pour qu’on ne remette pas à plus tard. A posteriori, on peut le dire jusqu’à l’aube.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 235:3 ; Berakhot 2a et 4b',
+                    review: true
+                },
+                {
+                    id: 'et-coucher-2',
+                    q: 'Pourquoi lit-on encore le Chéma au moment de se coucher ?',
+                    choices: [
+                        'Pour se placer sous la protection de D.ieu pendant la nuit',
+                        'Parce que le Chéma d’Arvit ne compte pas',
+                        'Pour s’endormir plus vite',
+                        'Seulement pour les enfants'
+                    ],
+                    explain: 'Même celui qui a déjà dit le Chéma d’Arvit le redit au lit : le Talmud le décrit comme une protection, « comme une épée à double tranchant ».',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 239:1 ; Berakhot 5a',
+                    review: true
+                },
+                {
+                    id: 'et-coucher-3',
+                    q: 'Que dit-on avant le Chéma du coucher, dans le siddour séfarade ?',
+                    choices: [
+                        '« Ribono chel ’olam, haréni mo’hel » : on pardonne à tous ceux qui nous ont fait du tort',
+                        'Le Hallel',
+                        'Les dix commandements',
+                        'Le Kaddich'
+                    ],
+                    explain: 'Avant de dormir, on pardonne de tout cœur, en paroles comme en actes. Le Talmud promet de longs jours à celui qui ne se couche pas avec de la rancune.',
+                    src: 'Siddour Edot haMizra’h (Chéma du coucher) ; Méguila 28a',
+                    review: true
+                },
+                {
+                    id: 'et-coucher-4',
+                    q: 'Quelle bénédiction dit-on sur le sommeil ?',
+                    choices: ['« Hamapil » : qui fait tomber les liens du sommeil sur mes yeux', '« Modé ani »', '« Hachkivénou » seulement', '« Chéhé’héyanou »'],
+                    explain: '« … qui fait tomber les liens du sommeil sur mes yeux, et l’assoupissement sur mes paupières ». Après Hamapil, on évite de parler jusqu’à s’endormir ; s’il le faut vraiment, on peut boire, ou dire Acher yatsar.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 239:1 ; Berakhot 60b ; Siddour Edot haMizra’h',
+                    review: true
+                },
+                {
+                    id: 'et-coucher-5',
+                    type: 'ordre',
+                    q: 'Remettez dans l’ordre le Chéma du coucher, selon le siddour séfarade.',
+                    steps: ['« Ribono chel ’olam, haréni mo’hel »', 'La bénédiction Hamapil', 'Le Chéma', '« Yochev béssèter ’elyon » (psaume 91)', '« Béyadkha afkid rou’hi »'],
+                    explain: 'Les séfarades disent Hamapil au début, avant le Chéma ; beaucoup d’ashkénazes la disent à la fin, juste avant de s’endormir.',
+                    src: 'Siddour Edot haMizra’h (Chéma du coucher) ; Choulhan Aroukh, Ora’h ’Haïm 239:1',
+                    review: true,
+                    rite: 'sefarade'
+                },
+                {
+                    id: 'et-coucher-6',
+                    q: 'Selon le siddour séfarade, que fait celui qui se couche après le milieu de la nuit ?',
+                    choices: [
+                        'Il dit Hamapil sans le Nom divin',
+                        'Il ne dit plus le Chéma du coucher',
+                        'Il dit deux fois Hamapil',
+                        'Il attend le matin'
+                    ],
+                    explain: 'Le siddour indique de dire Hamapil « sans le Nom et sans la royauté » après ’hatsot, et de s’efforcer de dire le Chéma du coucher avant.',
+                    src: 'Siddour Edot haMizra’h (Chéma du coucher) ; Rav Pé’alim',
+                    review: true,
+                    rite: 'sefarade'
                 }
             ]
         }
@@ -3987,7 +4222,7 @@
         },
         'table-2': {
             points: [
-                'Priorité : Hamotsi, Mezonot, Haguefen, Haets, Haadama, Chéhakol.',
+                'Priorité : Hamotsi, Mezonot, Haguefen, Haets, Haadama, Chéhakol ; mais entre Haets et Haadama, l’aliment préféré passe en premier.',
                 'À bénédiction égale, les sept espèces d’abord, et parmi elles les plus proches du mot « pays ».',
                 'Dans un repas avec du pain, Hamotsi couvre les plats ; pas le vin ni le dessert.'
             ],
@@ -3997,7 +4232,7 @@
             points: [
                 'Après le pain, le Birkat haMazon (de la Torah) ; après céréales, vin et sept espèces, Al hami’hya et ses variantes ; sinon, Boré néfachot.',
                 'Il faut avoir mangé un kazayit, ou bu un révi’it, en peu de temps.',
-                'On bénit sur place, tant qu’on n’a pas recommencé à avoir faim.'
+                'On bénit sur place, tant qu’on n’a pas de nouveau faim (72 minutes : une estimation, pas une limite automatique).'
             ],
             src: 'Devarim 8:10 ; Choulhan Aroukh, Ora’h ’Haïm 183 à 210'
         },
@@ -4008,6 +4243,31 @@
                 'Quatre bénédictions : la nourriture, la terre, Jérusalem (« amen » à voix basse), Hatov véhamétiv.'
             ],
             src: 'Berakhot 45-48 ; Choulhan Aroukh, Ora’h ’Haïm 167 à 192'
+        },
+        'etude-1': {
+            points: [
+                '« Tu les enseigneras à tes enfants » : étudier et enseigner ; l’étude équivaut à toutes les mitsvot.',
+                'Chacun fixe des moments d’étude, le jour et la nuit, avec un compagnon si possible.',
+                'Le père enseigne à son fils ; les femmes étudient les lois qu’elles pratiquent.',
+                'Chaque semaine : la paracha deux fois, et une fois avec le Targoum ou Rachi.'
+            ],
+            src: 'Devarim 6:7 ; Choulhan Aroukh, Yoré Dé’a 245 et 246 ; Ora’h ’Haïm 285'
+        },
+        'etude-2': {
+            points: [
+                'Les livres saints à l’endroit, jamais par terre ; la Torah au-dessus des autres livres.',
+                'Un livre tombé se ramasse et s’embrasse ; un livre usé va à la guéniza.',
+                'On se lève devant un séfer Torah ; pas de pensée de Torah dans les toilettes.'
+            ],
+            src: 'Choulhan Aroukh, Yoré Dé’a 282 ; Ora’h ’Haïm 85'
+        },
+        'etude-3': {
+            points: [
+                'Le Chéma d’Arvit, idéalement avant ’hatsot.',
+                'Au coucher : pardonner à tous, Hamapil (au début, chez les séfarades), le Chéma, le psaume 91, « Béyadkha afkid rou’hi ».',
+                'Après Hamapil, ne plus parler ; après ’hatsot, Hamapil sans le Nom divin (usage séfarade).'
+            ],
+            src: 'Choulhan Aroukh, Ora’h ’Haïm 235 et 239 ; Siddour Edot haMizra’h'
         }
     };
 

@@ -96,7 +96,15 @@
             ],
             boss: { title: 'Un repas béni', stages: [lesson(['ta-six', 'ta-ordre', 'ta-finales', 'ta-pain'], 8), game('blessgame', 'all', 2)] }
         },
-        { id: 'etude', arc: 'journee', icon: '📖', title: 'L’étude et le soir', soon: true, levels: ['L’obligation d’étudier', 'Respecter les livres saints', 'Le Chéma du coucher'] },
+        {
+            id: 'etude', arc: 'journee', icon: '📖', title: 'L’étude et le soir',
+            levels: [
+                { title: 'L’obligation d’étudier', stages: [lesson('et-etude')] },
+                { title: 'Respecter les livres saints', stages: [lesson('et-livres')] },
+                { title: 'Arvit et le Chéma du coucher', stages: [lesson('et-coucher')] }
+            ],
+            boss: { title: 'De la Torah jusqu’au sommeil', stages: [lesson(['et-etude', 'et-livres', 'et-coucher'], BOSS_TAKE)] }
+        },
 
         { id: 'chabbat-accueil', arc: 'chabbat', icon: '🕯️', title: 'Accueillir Chabbat', soon: true, levels: ['Préparer Chabbat', 'Les bougies', 'Le Kiddouch', 'Les repas', 'Un jour à part'] },
         { id: 'chabbat-travaux', arc: 'chabbat', icon: '🔥', title: 'Les travaux interdits', soon: true, levels: ['Les 39 travaux', 'Le feu et l’électricité', 'Cuisiner et réchauffer', 'Trier', 'Couper, laver, écrire'] },
