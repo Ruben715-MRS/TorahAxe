@@ -75,7 +75,17 @@
             ],
             boss: { title: 'Enveloppé et couronné', stages: [lesson(['t-tsitsit', 't-talith', 't-contenu', 't-mettre'], BOSS_TAKE)] }
         },
-        { id: 'priere', arc: 'journee', icon: '🙏', title: 'La prière', soon: true, levels: ['Les trois prières', 'Le Chéma', 'La Amida', 'Amen, Kaddich, Kedoucha', 'La prière des femmes'] },
+        {
+            id: 'priere', arc: 'journee', icon: '🙏', title: 'La prière',
+            levels: [
+                { title: 'Les trois prières', stages: [lesson('pr-trois')] },
+                { title: 'Le Chéma', stages: [lesson('pr-chema')] },
+                { title: 'La Amida', stages: [lesson('pr-amida')] },
+                { title: 'Amen, Kaddich, Kedoucha', stages: [lesson('pr-amen')] },
+                { title: 'La prière des femmes', stages: [lesson('pr-femmes')] }
+            ],
+            boss: { title: 'Le service du cœur', stages: [lesson(['pr-trois', 'pr-chema', 'pr-amida', 'pr-amen', 'pr-femmes'], BOSS_TAKE)] }
+        },
         { id: 'table', arc: 'journee', icon: '🍞', title: 'À table', soon: true, levels: ['Les six bénédictions', 'Qui passe en premier ?', 'Les bénédictions finales', 'Le pain et le Birkat haMazon'] },
         { id: 'etude', arc: 'journee', icon: '📖', title: 'L’étude et le soir', soon: true, levels: ['L’obligation d’étudier', 'Respecter les livres saints', 'Le Chéma du coucher'] },
 
@@ -138,7 +148,14 @@
     // Les îles : le Tanakh et l'histoire, rattachés au monde qu'ils éclairent, ouvertes quand ISLAND_OPENS_AFTER niveaux de ce monde sont réussis.
     // Elles pourront réutiliser les jeux existants (quiz de la paracha, verset en désordre, carte, Qui suis-je ?).
     var ISLANDS = [
-        { id: 'ile-patriarches', parent: 'priere', icon: '⛺', title: 'Les Patriarches et la prière', soon: true },
+        {
+            id: 'ile-patriarches', parent: 'priere', icon: '⛺', title: 'Les Patriarches et la prière',
+            levels: [
+                { title: 'Les Patriarches en prière', stages: [lesson('pa-patriarches')] },
+                { title: 'Les grandes prières de la Bible', stages: [lesson('pa-modeles')] }
+            ],
+            boss: { title: 'D’Avraham à Daniel', stages: [lesson(['pa-patriarches', 'pa-modeles'], BOSS_TAKE)] }
+        },
         { id: 'ile-creation', parent: 'chabbat-accueil', icon: '🌍', title: 'La Création et le Chabbat', soon: true },
         { id: 'ile-akeda', parent: 'tichri', icon: '🐏', title: 'La Akéda et Yona', soon: true },
         { id: 'ile-desert', parent: 'souccot', icon: '☁️', title: 'Le désert et les nuées', soon: true },

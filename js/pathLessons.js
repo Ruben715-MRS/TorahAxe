@@ -2539,9 +2539,8 @@
                     ],
                     explain: 'Celui qui ne porte qu’un talith katan dit « al mitsvat tsitsit » ; celui qui mettra le talith gadol, comme à la prière du matin, l’en couvre en pensant au talith katan.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 8 ; Yalkout Yossef',
-                    review: true,
-                    rite: 'sefarade',
-                    doubt: 'Usage séfarade : pas de bénédiction sur le talith katan quand on met le talith gadol (penser à le couvrir) ; formulation à valider.'
+                    review: false,
+                    rite: 'sefarade'
                 }
             ]
         },
@@ -2592,11 +2591,10 @@
                         'Dès l’âge de trois ans, à la synagogue',
                         'À partir de vingt ans'
                     ],
-                    explain: 'Beaucoup de séfarades mettent le talith dès la bar-mitsva (certains même enfants) ; dans beaucoup de communautés ashkénazes, on attend le mariage.',
+                    explain: 'Chez la plupart des séfarades, on met le talith dès la bar-mitsva, et certaines communautés (marocaines, yéménites…) dès l’enfance ; dans beaucoup de communautés ashkénazes, on attend le mariage.',
                     src: 'Yalkout Yossef ; Kaf Ha’haïm 17',
-                    review: true,
-                    rite: 'sefarade',
-                    doubt: 'Âge du talith gadol selon les communautés séfarades (bar-mitsva, ou plus tôt chez certains Marocains) : formulation à valider.'
+                    review: false,
+                    rite: 'sefarade'
                 },
                 {
                     id: 't-talith-5',
@@ -2689,11 +2687,10 @@
                         'La couleur des lanières',
                         'Le bras sur lequel on les met'
                     ],
-                    explain: 'Les téfilines courantes suivent l’ordre de Rachi. Beaucoup de séfarades mettent aussi, après la prière, des téfilines de Rabbénou Tam, selon la Kabbale ; on demande à son Rav.',
+                    explain: 'Les téfilines courantes suivent l’ordre de Rachi. Beaucoup de séfarades, suivant le Ben Ich ’Haï et Rav Ovadia Yossef, mettent aussi des téfilines de Rabbénou Tam après la prière ; Rav Ovadia le recommande vivement à qui le peut, surtout une fois marié. Pour la pratique, on demande à son Rav.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 34:1-2 ; Mena’hot 34b et Tossafot',
-                    review: true,
-                    rite: 'sefarade',
-                    doubt: 'Formulation sur les téfilines de Rabbénou Tam chez les séfarades (usage répandu, conseillé par Rav Ovadia Yossef à qui le peut) : à valider.'
+                    review: false,
+                    rite: 'sefarade'
                 },
                 {
                     id: 't-contenu-7',
@@ -2704,10 +2701,9 @@
                         'Chaque semaine',
                         'Seulement le jour de la bar-mitsva'
                     ],
-                    explain: 'Des téfilines portées régulièrement n’ont pas à être ouvertes souvent, mais l’usage est de les faire vérifier par un sofer environ deux fois en sept ans, et sans attendre en cas de doute (eau, choc, boîtier fendu).',
+                    explain: 'Selon le strict din, des téfilines portées régulièrement et achetées chez un sofer fiable n’ont pas à être ouvertes. L’usage répandu est pourtant de les faire vérifier environ deux fois en sept ans (beaucoup le font chaque année en Elloul), et sans attendre en cas de doute : eau, choc, boîtier fendu.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 39:10 ; Michna Beroura 39',
-                    review: true,
-                    doubt: 'Usage de la vérification « deux fois en sept ans » selon les séfarades : à valider.'
+                    review: false
                 }
             ]
         },
@@ -2769,11 +2765,10 @@
                         'Poser la téfila de la tête',
                         'Enrouler la lanière autour du majeur et de la main'
                     ],
-                    explain: 'Talith d’abord (mitsva plus fréquente), puis le bras, puis la tête, sans parler entre les deux ; on termine en enroulant la lanière du bras sur la main.',
+                    explain: 'Talith d’abord (mitsva plus fréquente), puis le bras, puis la tête, sans parler entre les deux ; on termine en enroulant la lanière sur la main et le majeur. Beaucoup de séfarades s’assoient pour mettre la téfila du bras, selon la Kabbale.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 25 ; Siddour Edot haMizra’h',
-                    review: true,
-                    rite: 'sefarade',
-                    doubt: 'Détails de l’usage séfarade (téfila du bras mise assis, sens de l’enroulement, moment d’enrouler le majeur) : l’ordre général est-il juste ainsi ?'
+                    review: false,
+                    rite: 'sefarade'
                 },
                 {
                     id: 't-mettre-6',
@@ -2807,6 +2802,525 @@
                     ],
                     explain: 'La mitsva vaut toute la journée : celui qui les a oubliées les met dès qu’il s’en souvient, avant le coucher du soleil.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 30:1-2',
+                    review: true
+                }
+            ]
+        },
+
+        // =====================================================================================================================================
+        // LA PRIÈRE (arc « Ma journée ») · Choulhan Aroukh, Ora’h ’Haïm 46 à 132 et 233 à 237
+        // =====================================================================================================================================
+        'pr-trois': {
+            title: 'Les trois prières',
+            questions: [
+                {
+                    id: 'pr-trois-1',
+                    q: 'Quelles sont les trois prières de chaque jour ?',
+                    choices: ['Cha’harit, Min’ha, Arvit', 'Cha’harit, Moussaf, Né’ila', 'Min’ha, Arvit, Seli’hot', 'Hallel, Chéma, Amida'],
+                    explain: 'Le matin, l’après-midi et le soir. Le Chabbat, les fêtes et Roch ’Hodech, on ajoute Moussaf ; à Kippour, Né’ila.',
+                    src: 'Berakhot 26b ; Choulhan Aroukh, Ora’h ’Haïm 89, 232 et 235',
+                    review: true
+                },
+                {
+                    id: 'pr-trois-2',
+                    q: 'Selon le Talmud, qui a institué chacune des trois prières ?',
+                    choices: [
+                        'Avraham le matin, Its’hak l’après-midi, Ya’akov le soir',
+                        'Moché les trois',
+                        'David le matin, Chlomo l’après-midi, Ezra le soir',
+                        'Les hommes de la Grande Assemblée, sans lien avec les Patriarches'
+                    ],
+                    explain: 'Le Talmud donne aussi une autre raison : les prières correspondent aux sacrifices quotidiens du Temple. Les deux explications se complètent.',
+                    src: 'Berakhot 26b',
+                    review: true
+                },
+                {
+                    id: 'pr-trois-3',
+                    q: 'Jusqu’à quand peut-on dire la Amida de Cha’harit ?',
+                    choices: [
+                        'Jusqu’à la fin de la quatrième heure du jour (heures proportionnelles)',
+                        'Jusqu’à midi pile',
+                        'Jusqu’au coucher du soleil',
+                        'Jusqu’au lever du soleil seulement'
+                    ],
+                    explain: 'L’idéal est de prier au lever du soleil (vatikin). La limite est la fin de la quatrième heure ; l’écran Zmanim donne l’heure du jour. Après, et jusqu’à midi, on peut encore prier, sans avoir le mérite de la prière en son temps.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 89:1',
+                    review: true
+                },
+                {
+                    id: 'pr-trois-4',
+                    q: 'Jusqu’à quand peut-on prier Min’ha, selon l’usage séfarade ?',
+                    choices: ['Jusqu’au coucher du soleil', 'Jusqu’à minuit', 'Jusqu’à midi', 'Jusqu’à la sortie des étoiles, sans limite'],
+                    explain: 'Min’ha commence une demi-heure après midi (Min’ha guedola). Selon Maran et l’usage séfarade, on la termine avant le coucher du soleil.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 233:1 ; Yalkout Yossef',
+                    review: true,
+                    rite: 'sefarade',
+                    doubt: 'Limite de Min’ha selon l’usage séfarade : avant le coucher du soleil a priori, et a posteriori jusqu’à environ 13 minutes après (Yalkout Yossef) ? Faut-il le dire ?'
+                },
+                {
+                    id: 'pr-trois-5',
+                    q: 'Combien d’hommes faut-il pour un minyan ?',
+                    choices: ['Dix hommes de plus de treize ans', 'Sept', 'Trois', 'Douze'],
+                    explain: 'Le Kaddich, la Kedoucha, Barekhou et la lecture de la Torah demandent un minyan. Il faut s’efforcer de prier avec la communauté.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 55:1 et 90:9 ; Méguila 23b',
+                    review: true
+                },
+                {
+                    id: 'pr-trois-6',
+                    q: 'Vers où se tourne-t-on pour la Amida ?',
+                    choices: ['Vers Jérusalem et le lieu du Temple', 'Vers l’est, où que l’on soit', 'Vers la fenêtre la plus proche', 'Vers l’arche, sans considération de direction'],
+                    explain: 'Hors d’Israël, vers la Terre d’Israël ; en Israël, vers Jérusalem ; à Jérusalem, vers le Temple. La boussole Kotel de l’application donne la direction.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 94:1 ; Berakhot 30a',
+                    review: true
+                },
+                {
+                    id: 'pr-trois-7',
+                    q: 'On a manqué une Amida par erreur ou empêchement. Que fait-on ?',
+                    choices: [
+                        'On dit deux fois la Amida à la prière suivante (tachloumin)',
+                        'On ne peut plus la rattraper',
+                        'On jeûne le lendemain',
+                        'On la rattrape le Chabbat'
+                    ],
+                    explain: 'On la « compense » à la prière suivante : la première Amida pour la prière du moment, la seconde pour celle manquée. Cela ne vaut pas pour celui qui l’a manquée volontairement.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 108:1',
+                    review: true
+                }
+            ]
+        },
+
+        'pr-chema': {
+            title: 'Le Chéma',
+            questions: [
+                {
+                    id: 'pr-chema-1',
+                    q: 'Combien de fois par jour lit-on le Chéma ?',
+                    choices: ['Deux fois : le soir et le matin', 'Une fois', 'Trois fois, à chaque prière', 'Seulement le Chabbat'],
+                    explain: '« Quand tu te couches et quand tu te lèves » : le soir et le matin. On le redit aussi au coucher, pour se protéger la nuit.',
+                    src: 'Devarim 6:7 ; Berakhot 2a',
+                    review: true
+                },
+                {
+                    id: 'pr-chema-2',
+                    q: 'Quels sont les trois paragraphes du Chéma ?',
+                    choices: [
+                        'Chéma, Véhaya im chamo’a, Vayomer (les tsitsit)',
+                        'Chéma, Kadech, Véhaya ki yéviakha',
+                        'Chéma, les dix commandements, le Hallel',
+                        'Chéma, Achré, Alénou'
+                    ],
+                    explain: 'L’acceptation du joug du Ciel, celle des mitsvot, et le souvenir de la sortie d’Égypte avec les tsitsit.',
+                    src: 'Devarim 6:4-9 et 11:13-21 ; Bamidbar 15:37-41 ; Berakhot 13a',
+                    review: true
+                },
+                {
+                    id: 'pr-chema-3',
+                    q: 'Jusqu’à quand peut-on lire le Chéma du matin ?',
+                    choices: [
+                        'Jusqu’à la fin de la troisième heure du jour (heures proportionnelles)',
+                        'Jusqu’à midi',
+                        'Jusqu’au coucher du soleil',
+                        'Jusqu’à la fin de la quatrième heure'
+                    ],
+                    explain: '« Quand tu te lèves » : le temps où les gens se lèvent, les trois premières heures. L’écran Zmanim donne l’heure du jour.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 58:1 ; Berakhot 10b',
+                    review: true
+                },
+                {
+                    id: 'pr-chema-4',
+                    q: 'Que fait-on en disant le premier verset, « Chéma Israël » ?',
+                    choices: [
+                        'On se couvre les yeux de la main droite, pour se concentrer',
+                        'On se lève et on lève les mains',
+                        'On s’incline jusqu’à terre',
+                        'On se tourne vers la porte'
+                    ],
+                    explain: 'On se couvre les yeux pour ne penser qu’à ce que l’on dit : D.ieu est notre D.ieu, D.ieu est Un.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 61:5 ; Berakhot 13b',
+                    review: true
+                },
+                {
+                    id: 'pr-chema-5',
+                    q: 'Comment dit-on « Baroukh chem kevod malkhouto lé’olam va’èd », après le premier verset ?',
+                    choices: ['À voix basse, sauf à Kippour où on le dit à voix haute', 'À voix haute, tous les jours', 'On ne le dit jamais', 'En chantant'],
+                    explain: 'Cette louange vient des anges ; Ya’akov la dit à ses fils. On la murmure toute l’année et on la proclame à Kippour, quand on est comme des anges.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 61:13 ; Pessa’him 56a ; Devarim Rabba 2:36',
+                    review: true
+                },
+                {
+                    id: 'pr-chema-6',
+                    q: 'On a dit le premier verset du Chéma sans y penser. Qu’en est-il ?',
+                    choices: [
+                        'On le redit avec intention : le premier verset demande l’attention',
+                        'Ce n’est pas grave',
+                        'On recommence tout le Chéma depuis le début de la prière',
+                        'On le dira le soir'
+                    ],
+                    explain: 'Pour tout le Chéma, l’intention est souhaitée ; pour le premier verset, elle est indispensable. Celui qui ne s’est pas concentré le redit à voix basse.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 60:5 et 63:4',
+                    review: true
+                }
+            ]
+        },
+
+        'pr-amida': {
+            title: 'La Amida',
+            questions: [
+                {
+                    id: 'pr-amida-1',
+                    q: 'Combien de bénédictions compte la Amida de semaine ?',
+                    choices: ['Dix-neuf', 'Dix-huit', 'Sept', 'Treize'],
+                    explain: 'On l’appelle Chemoné Essré, « dix-huit » ; une dix-neuvième, contre les délateurs (Vélamalchinim), a été ajoutée à Yavné du temps de Rabban Gamliel.',
+                    src: 'Berakhot 28b',
+                    review: true
+                },
+                {
+                    id: 'pr-amida-2',
+                    type: 'ordre',
+                    q: 'Remettez dans l’ordre le début de la Amida.',
+                    steps: ['Les Patriarches (Magen Avraham)', 'Les puissances (Mé’hayé hamétim)', 'La sainteté (Ha-El hakadoch)', 'L’intelligence (’Honen hadaat)', 'Le retour (Harotsé bitchouva)', 'Le pardon (Hamarbé lisloa’h)'],
+                    explain: 'Trois bénédictions de louange, puis les demandes, qui commencent par l’intelligence, le retour vers D.ieu et le pardon.',
+                    src: 'Siddour Edot haMizra’h (Amida) ; Méguila 17b',
+                    review: true
+                },
+                {
+                    id: 'pr-amida-3',
+                    q: 'Comment la Amida est-elle construite ?',
+                    choices: [
+                        'Trois louanges, treize demandes, trois remerciements',
+                        'Dix-neuf demandes',
+                        'Une louange, dix-sept demandes, une conclusion',
+                        'Neuf louanges et dix demandes'
+                    ],
+                    explain: 'Comme un serviteur devant son roi : il le loue d’abord, présente ses demandes, puis prend congé en remerciant.',
+                    src: 'Berakhot 34a',
+                    review: true
+                },
+                {
+                    id: 'pr-amida-4',
+                    q: 'Comment se tient-on pour la Amida ?',
+                    choices: [
+                        'Debout, les pieds joints, comme les anges',
+                        'Assis, les yeux fermés',
+                        'Debout, les bras levés',
+                        'À genoux'
+                    ],
+                    explain: 'Les anges sont décrits avec « une jambe droite », comme un seul pied. On prie à voix basse, en articulant les mots, sans que les voisins entendent, comme ’Hanna.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 95:1 et 101:2 ; Berakhot 10b et 31a',
+                    review: true
+                },
+                {
+                    id: 'pr-amida-5',
+                    q: 'Combien de fois s’incline-t-on pendant la Amida ?',
+                    choices: [
+                        'Quatre : au début et à la fin de la première bénédiction, et de Modim',
+                        'Une seule fois, au début',
+                        'À chaque bénédiction',
+                        'Jamais'
+                    ],
+                    explain: 'On s’incline à « Baroukh » et on se redresse au Nom de D.ieu, au début et à la fin des Patriarches et de Modim. On ne multiplie pas les inclinaisons ailleurs.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 113:1',
+                    review: true
+                },
+                {
+                    id: 'pr-amida-6',
+                    q: 'Que fait-on à la fin de la Amida ?',
+                    choices: [
+                        'On recule de trois pas, comme on prend congé d’un roi',
+                        'On se retourne aussitôt',
+                        'On s’assoit tout de suite',
+                        'On frappe trois fois dans les mains'
+                    ],
+                    explain: 'En disant « ’Ossé chalom bimromav », on recule de trois pas en s’inclinant à gauche, à droite et devant.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 123:1 ; Yoma 53b',
+                    review: true
+                },
+                {
+                    id: 'pr-amida-7',
+                    q: 'Peut-on passer devant quelqu’un qui dit la Amida ?',
+                    choices: [
+                        'Non, à moins de quatre coudées devant lui',
+                        'Oui, sans problème',
+                        'Seulement le Chabbat',
+                        'Seulement derrière l’officiant'
+                    ],
+                    explain: 'On ne passe pas devant lui, à moins de quatre coudées (environ deux mètres), pour ne pas déranger sa concentration.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 102:4',
+                    review: true
+                },
+                {
+                    id: 'pr-amida-8',
+                    q: 'Dans le siddour séfarade, quelle bénédiction dit-on en hiver pour demander la pluie ?',
+                    choices: ['« Barekh ’alénou »', '« Barkhénou »', '« Machiv haroua’h »', '« Ya’alé véyavo »'],
+                    explain: 'Les séfarades disent « Barkhénou » en été et « Barekh ’alénou » en hiver. En Israël, on commence le 7 ’Hechvan ; en diaspora, soixante jours après l’équinoxe d’automne, vers le 4 ou 5 décembre. Celui qui s’est trompé en hiver recommence cette bénédiction.',
+                    src: 'Siddour Edot haMizra’h (Amida) ; Choulhan Aroukh, Ora’h ’Haïm 117:1 et 117:5',
+                    review: true,
+                    rite: 'sefarade',
+                    doubt: 'Règle de l’erreur (Barkhénou dit en hiver) : jusqu’où revient-on selon Maran et le Yalkout Yossef ?'
+                }
+            ]
+        },
+
+        'pr-amen': {
+            title: 'Amen, Kaddich, Kedoucha',
+            questions: [
+                {
+                    id: 'pr-amen-1',
+                    q: 'Que signifie « Amen » ?',
+                    choices: ['« C’est vrai », j’adhère à ce qui vient d’être dit', '« Merci »', '« Fin »', '« Bonjour »'],
+                    explain: 'Répondre amen, c’est faire sienne la bénédiction. Le Talmud en fait un grand mérite.',
+                    src: 'Chevouot 36a ; Choulhan Aroukh, Ora’h ’Haïm 124:6',
+                    review: true
+                },
+                {
+                    id: 'pr-amen-2',
+                    q: 'Répond-on amen à une bénédiction qu’on n’a pas entendue ?',
+                    choices: [
+                        'Non : on ne répond pas un « amen orphelin », sans savoir à quoi',
+                        'Oui, toujours',
+                        'Seulement si tout le monde répond',
+                        'Seulement le Chabbat'
+                    ],
+                    explain: 'On répond amen à une bénédiction que l’on a entendue et comprise, ni trop tôt ni en avalant le mot.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 124:8 ; Berakhot 47a',
+                    review: true
+                },
+                {
+                    id: 'pr-amen-3',
+                    q: 'Quelle est la réponse la plus importante du Kaddich ?',
+                    choices: [
+                        '« Yehé chemé rabba mévarakh… »',
+                        '« Baroukh hou »',
+                        '« Kadoch kadoch kadoch »',
+                        '« Barekhou »'
+                    ],
+                    explain: '« Que Son grand Nom soit béni à jamais » : le Talmud dit que celui qui répond de toutes ses forces voit ses fautes effacées. On la répond avec attention.',
+                    src: 'Chabbat 119b ; Choulhan Aroukh, Ora’h ’Haïm 56:1',
+                    review: true
+                },
+                {
+                    id: 'pr-amen-4',
+                    q: 'En quelle langue est le Kaddich ?',
+                    choices: ['En araméen', 'En hébreu biblique', 'En grec', 'En ladino'],
+                    explain: 'L’araméen était la langue parlée en Babylone et en Terre d’Israël à l’époque du Talmud : chacun pouvait comprendre.',
+                    src: 'Tossafot, Berakhot 3a',
+                    review: true
+                },
+                {
+                    id: 'pr-amen-5',
+                    q: 'D’où vient la Kedoucha, « Kadoch, kadoch, kadoch » ?',
+                    choices: ['De la vision d’Isaïe, où les anges louent D.ieu', 'Des dix commandements', 'Du cantique de la mer', 'Du livre de Ruth'],
+                    explain: '« Saint, saint, saint est l’Éternel des armées, toute la terre est pleine de Sa gloire. » On la dit pieds joints, en se haussant sur la pointe des pieds.',
+                    src: 'Yecha’ya 6:3 ; Choulhan Aroukh, Ora’h ’Haïm 125:1-2',
+                    review: true
+                },
+                {
+                    id: 'pr-amen-6',
+                    q: 'Que répond-on à « Barekhou et Hachem hamévorakh » ?',
+                    choices: ['« Baroukh Hachem hamévorakh lé’olam va’èd »', '« Amen »', '« Yehé chemé rabba »', '« Kadoch »'],
+                    explain: 'L’officiant invite l’assemblée à bénir ; elle répond, et lui-même répète la réponse.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 57:1 ; Berakhot 50a',
+                    review: true
+                },
+                {
+                    id: 'pr-amen-7',
+                    q: 'Pendant combien de temps un fils dit-il le Kaddich pour un parent décédé ?',
+                    choices: ['Onze mois', 'Douze mois', 'Trente jours', 'Sept jours'],
+                    explain: 'On s’arrête un mois avant l’année, pour ne pas laisser penser que le parent aurait besoin de toute l’année de purification. Ensuite, on le dit chaque année au jour du décès (hazkara).',
+                    src: 'Rama, Yoré Dé’a 376:4 ; Kaf Ha’haïm',
+                    review: true
+                }
+            ]
+        },
+
+        'pr-femmes': {
+            title: 'La prière des femmes',
+            questions: [
+                {
+                    id: 'pr-femmes-1',
+                    q: 'Les femmes ont-elles l’obligation de prier ?',
+                    choices: [
+                        'Oui : la prière est une demande de miséricorde, qui concerne chacun',
+                        'Non, jamais',
+                        'Seulement le Chabbat',
+                        'Seulement avant leur mariage'
+                    ],
+                    explain: 'Le Talmud l’explique ainsi : la prière n’est pas liée au temps comme une mitsva ordinaire, elle est une demande de miséricorde.',
+                    src: 'Berakhot 20b ; Choulhan Aroukh, Ora’h ’Haïm 106:1',
+                    review: true
+                },
+                {
+                    id: 'pr-femmes-2',
+                    q: 'Selon l’usage séfarade, quelles Amidot une femme dit-elle chaque jour ?',
+                    choices: [
+                        'Cha’harit et Min’ha ; Arvit n’est pas une obligation pour elle',
+                        'Les trois, comme les hommes',
+                        'Seulement Arvit',
+                        'Aucune, seulement des Psaumes'
+                    ],
+                    explain: 'Les femmes ont accepté Cha’harit et Min’ha ; Arvit, à l’origine facultative, ne s’impose pas à elles. Celle qui ne peut pas dire toute la Amida dit au moins une prière avec louange, demande et remerciement.',
+                    src: 'Michna Beroura 106:4 ; Yalkout Yossef',
+                    review: true,
+                    rite: 'sefarade',
+                    doubt: 'Obligation de la femme séfarade : Cha’harit et Min’ha (Rav Ovadia Yossef), et le minimum pour une femme très occupée (Birkhot ha-cha’har et une demande) : formulation à valider.'
+                },
+                {
+                    id: 'pr-femmes-3',
+                    q: 'Les femmes lisent-elles le Chéma ?',
+                    choices: [
+                        'Elles en sont dispensées, mais il est bien qu’elles disent au moins le premier verset',
+                        'Oui, comme une obligation de la Torah',
+                        'Non, c’est interdit',
+                        'Seulement le soir'
+                    ],
+                    explain: 'C’est une mitsva liée au temps ; mais on leur enseigne à dire le premier verset, pour accepter le joug du Ciel.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 70:1 ; Berakhot 20a-b',
+                    review: true
+                },
+                {
+                    id: 'pr-femmes-4',
+                    q: 'Quelle femme de la Bible a appris aux Sages comment dire la Amida ?',
+                    choices: ['’Hanna, la mère de Chemouel', 'Sarah', 'Myriam', 'Esther'],
+                    explain: '« Seules ses lèvres remuaient, et sa voix ne s’entendait pas » : d’où l’on apprend à prier en articulant, à voix basse, avec le cœur.',
+                    src: 'Chemouel I 1:13 ; Berakhot 31a',
+                    review: true
+                },
+                {
+                    id: 'pr-femmes-5',
+                    q: 'Selon le siddour séfarade, comment une femme dit-elle la bénédiction « ché’assani kirtsono » ?',
+                    choices: [
+                        'Sans le Nom de D.ieu ni la mention de la royauté',
+                        'Avec le Nom de D.ieu, comme les autres bénédictions',
+                        'Elle ne la dit pas',
+                        'Seulement le Chabbat'
+                    ],
+                    explain: 'Le siddour séfarade indique que la femme dit « Baroukh ché’assani kirtsono » sans « Ata Hachem Elohénou Mélekh ha’olam ».',
+                    src: 'Siddour Edot haMizra’h (Birkhot ha-Cha’har)',
+                    review: true,
+                    rite: 'sefarade'
+                }
+            ]
+        },
+
+        // =====================================================================================================================================
+        // ÎLE · LES PATRIARCHES ET LA PRIÈRE (rattachée à La prière)
+        // =====================================================================================================================================
+        'pa-patriarches': {
+            title: 'Les Patriarches en prière',
+            questions: [
+                {
+                    id: 'pa-patriarches-1',
+                    q: 'D’où le Talmud apprend-il qu’Avraham a institué la prière du matin ?',
+                    choices: [
+                        '« Avraham se leva de bon matin vers le lieu où il s’était tenu devant l’Éternel »',
+                        '« Avraham planta un tamaris »',
+                        '« Avraham reçut les anges »',
+                        '« Avraham partit de Haran »'
+                    ],
+                    explain: 'Après la destruction de Sodome, Avraham revient le matin à l’endroit où il avait prié : « se tenir » désigne la prière.',
+                    src: 'Béréchit 19:27 ; Berakhot 26b',
+                    review: true
+                },
+                {
+                    id: 'pa-patriarches-2',
+                    q: 'Que fait Its’hak lorsqu’il voit arriver Rivka ?',
+                    choices: [
+                        'Il est sorti « méditer » dans les champs vers le soir : la prière de Min’ha',
+                        'Il fait un festin',
+                        'Il creuse un puits',
+                        'Il dort sous un arbre'
+                    ],
+                    explain: '« Its’hak sortit pour s’entretenir (lassoua’h) dans les champs, à l’approche du soir » : le Talmud y voit la prière.',
+                    src: 'Béréchit 24:63 ; Berakhot 26b',
+                    review: true
+                },
+                {
+                    id: 'pa-patriarches-3',
+                    q: 'Quel verset rattache la prière du soir à Ya’akov ?',
+                    choices: [
+                        '« Il rencontra (vayifga) l’endroit et y passa la nuit »',
+                        '« Ya’akov fit un plat de lentilles »',
+                        '« Ya’akov embrassa Ra’hel »',
+                        '« Ya’akov lutta avec l’ange »'
+                    ],
+                    explain: '« Rencontrer » (pegia) désigne la prière. C’est cette nuit-là que Ya’akov voit l’échelle qui monte jusqu’au ciel.',
+                    src: 'Béréchit 28:11-12 ; Berakhot 26b',
+                    review: true
+                },
+                {
+                    id: 'pa-patriarches-4',
+                    q: 'Pour qui Avraham prie-t-il avec insistance ?',
+                    choices: ['Pour les habitants de Sodome', 'Pour Pharaon seulement', 'Pour Yichma’ël seulement', 'Pour les Égyptiens'],
+                    explain: '« Le Juge de toute la terre ne ferait-il pas justice ? » Avraham plaide pour la ville s’il s’y trouve cinquante, puis jusqu’à dix justes.',
+                    src: 'Béréchit 18:23-32',
+                    review: true
+                },
+                {
+                    id: 'pa-patriarches-5',
+                    type: 'ordre',
+                    q: 'Remettez ces grandes prières dans l’ordre de la Bible.',
+                    steps: ['Avraham pour Sodome', 'Its’hak dans les champs', 'Ya’akov à Béthel', 'Moché pour Myriam', '’Hanna à Chilo', 'Daniel à Babylone'],
+                    explain: 'Des Patriarches à l’exil : la prière accompagne toute l’histoire d’Israël.',
+                    src: 'Béréchit 18, 24, 28 ; Bamidbar 12 ; Chemouel I 1 ; Daniel 6',
+                    review: true
+                }
+            ]
+        },
+
+        'pa-modeles': {
+            title: 'Les grandes prières de la Bible',
+            questions: [
+                {
+                    id: 'pa-modeles-1',
+                    q: 'Quelle est la prière de Moché pour la guérison de Myriam ?',
+                    choices: ['« El na, refa na la » : D.ieu, de grâce, guéris-la', '« Chéma Israël »', '« Kadoch, kadoch, kadoch »', '« Modé ani »'],
+                    explain: 'Cinq mots seulement : une prière peut être très courte, quand elle vient du cœur.',
+                    src: 'Bamidbar 12:13 ; Berakhot 34a',
+                    review: true
+                },
+                {
+                    id: 'pa-modeles-2',
+                    q: 'Selon le Midrach, combien de prières Moché a-t-il dites pour entrer en Terre d’Israël ?',
+                    choices: ['515, la valeur du mot « Vaét’hanan »', '40', '613', '7'],
+                    explain: '« Vaét’hanan », « j’implorai », vaut 515 : autant de prières, selon le Midrach. D.ieu lui permet seulement de voir le pays.',
+                    src: 'Devarim 3:23-27 ; Devarim Rabba 11:10',
+                    review: true
+                },
+                {
+                    id: 'pa-modeles-3',
+                    q: 'Comment Daniel prie-t-il à Babylone, malgré l’interdiction du roi ?',
+                    choices: [
+                        'Trois fois par jour, à genoux, les fenêtres ouvertes vers Jérusalem',
+                        'Une fois par semaine, en cachette',
+                        'Seulement dans la fosse aux lions',
+                        'Il cesse de prier'
+                    ],
+                    explain: 'Daniel continue comme avant, ce qui le fait jeter dans la fosse aux lions, d’où il sort sain et sauf.',
+                    src: 'Daniel 6:11',
+                    review: true
+                },
+                {
+                    id: 'pa-modeles-4',
+                    q: 'Pourquoi ’Hanna prie-t-elle au sanctuaire de Chilo ?',
+                    choices: ['Elle demande un fils', 'Elle demande la pluie', 'Elle demande la victoire', 'Elle remercie pour une récolte'],
+                    explain: 'Exaucée, elle donne naissance à Chemouel et le consacre au service de D.ieu. Son cantique se lit à Roch Hachana.',
+                    src: 'Chemouel I 1 et 2',
+                    review: true
+                },
+                {
+                    id: 'pa-modeles-5',
+                    q: 'Comment les Sages appellent-ils la prière ?',
+                    choices: ['« Le service du cœur »', '« Le service des mains »', '« Le pain du ciel »', '« La lumière des yeux »'],
+                    explain: '« Le servir de tout votre cœur » : quel service se fait dans le cœur ? C’est la prière.',
+                    src: 'Devarim 11:13 ; Ta’anit 2a',
+                    review: true
+                },
+                {
+                    id: 'pa-modeles-6',
+                    q: 'Que fait le roi ’Hizkiyahou, malade, pour prier ?',
+                    choices: ['Il tourne son visage vers le mur', 'Il monte sur le toit', 'Il jeûne quarante jours', 'Il part au désert'],
+                    explain: '« ’Hizkiyahou tourna son visage vers le mur et pria » : D.ieu lui ajoute quinze années de vie.',
+                    src: 'Yecha’ya 38:2-5',
                     review: true
                 }
             ]
@@ -3118,6 +3632,61 @@
                 'Oubliées le matin : on les met dans la journée, jusqu’au coucher du soleil.'
             ],
             src: 'Choulhan Aroukh, Ora’h ’Haïm 25 à 37'
+        },
+        'priere-1': {
+            points: [
+                'Cha’harit, Min’ha, Arvit : instituées par Avraham, Its’hak et Ya’akov, à la place des sacrifices quotidiens.',
+                'Cha’harit jusqu’à la fin de la 4e heure ; Min’ha jusqu’au coucher du soleil (usage séfarade).',
+                'Prier avec un minyan, tourné vers Jérusalem. Une Amida manquée se compense à la suivante.'
+            ],
+            src: 'Berakhot 26b ; Choulhan Aroukh, Ora’h ’Haïm 89 à 108 et 233'
+        },
+        'priere-2': {
+            points: [
+                'Le Chéma, soir et matin : Chéma, Véhaya im chamo’a, Vayomer.',
+                'Le matin, jusqu’à la fin de la 3e heure.',
+                'Premier verset les yeux couverts, avec intention ; « Baroukh chem » à voix basse, sauf à Kippour.'
+            ],
+            src: 'Devarim 6:7 ; Choulhan Aroukh, Ora’h ’Haïm 58 à 63'
+        },
+        'priere-3': {
+            points: [
+                'Dix-neuf bénédictions : trois louanges, treize demandes, trois remerciements.',
+                'Debout, pieds joints, à voix basse ; quatre inclinaisons ; trois pas en arrière à la fin.',
+                'Ne pas passer devant quelqu’un qui prie. En hiver, « Barekh ’alénou » chez les séfarades.'
+            ],
+            src: 'Berakhot 28b et 34a ; Choulhan Aroukh, Ora’h ’Haïm 95 à 123'
+        },
+        'priere-4': {
+            points: [
+                'Amen : « c’est vrai » ; jamais d’amen sur une bénédiction qu’on n’a pas entendue.',
+                'Kaddich en araméen ; « Yehé chemé rabba » de toutes ses forces. Minyan nécessaire.',
+                'Kedoucha d’Isaïe, pieds joints ; Barekhou et sa réponse ; Kaddich du deuil pendant onze mois.'
+            ],
+            src: 'Chabbat 119b ; Choulhan Aroukh, Ora’h ’Haïm 55 à 57 et 124 à 125'
+        },
+        'priere-5': {
+            points: [
+                'Les femmes doivent prier : la prière est une demande de miséricorde.',
+                'Usage séfarade : Cha’harit et Min’ha ; le premier verset du Chéma.',
+                '’Hanna, modèle de la prière à voix basse ; « ché’assani kirtsono » sans le Nom divin.'
+            ],
+            src: 'Berakhot 20b et 31a ; Choulhan Aroukh, Ora’h ’Haïm 70 et 106'
+        },
+        'ile-patriarches-1': {
+            points: [
+                'Avraham « se leva de bon matin » (Cha’harit), Its’hak « médita dans les champs » (Min’ha), Ya’akov « rencontra l’endroit » (Arvit).',
+                'Avraham plaide pour Sodome jusqu’à dix justes.'
+            ],
+            src: 'Béréchit 18, 19, 24 et 28 ; Berakhot 26b'
+        },
+        'ile-patriarches-2': {
+            points: [
+                '« El na, refa na la » : cinq mots de Moché pour Myriam ; 515 prières pour entrer en Israël.',
+                '’Hanna demande un fils ; Daniel prie trois fois par jour vers Jérusalem ; ’Hizkiyahou se tourne vers le mur.',
+                'La prière est « le service du cœur ».'
+            ],
+            src: 'Bamidbar 12:13 ; Devarim Rabba 11:10 ; Daniel 6:11 ; Ta’anit 2a'
         }
     };
 

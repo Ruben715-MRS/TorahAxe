@@ -110,6 +110,20 @@ test('leçons du Chemin : talith et téfilines suivent le siddour séfarade de l
     assert.ok(L.set('t-talith').questions[0].choices[0].includes('léhit’atef bétsitsit'));
 });
 
+test('leçons du Chemin : la Amida suit le siddour séfarade de l’application', () => {
+    const plain = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'siddur', 'chacharit-amida.json'), 'utf8')).segments.join('\n').replace(/<[^>]+>/g, '').replace(/[\u0591-\u05C7]/g, '');
+    const q = L.set('pr-amida').questions.find(x => x.type === 'ordre');
+    const markers = ['מגן אברהם', 'מחיה המתים', 'האל הקדוש', 'חונן הדעת', 'הרוצה בתשובה', 'המרבה לסלח'];
+    assert.strictEqual(q.steps.length, markers.length);
+    const at = markers.map(m => { const i = plain.indexOf(m); assert.ok(i >= 0, m); return i; });
+    assert.deepStrictEqual(at, at.slice().sort((x, y) => x - y));
+    // « Barkhénou » en été, « Barekh ’alénou » en hiver.
+    assert.ok(plain.indexOf('בקיץ') < plain.indexOf('ברכנו') && plain.indexOf('בחורף') < plain.indexOf('ברך עלינו'));
+    // La femme dit « ché’assani kirtsono » sans le Nom divin.
+    const birkhot = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'siddur', 'birkhot-hachahar.json'), 'utf8')).segments.join('\n').replace(/<[^>]+>/g, '').replace(/[\u0591-\u05C7]/g, '');
+    assert.ok(birkhot.includes('האשה מברכת ללא שם ומלכות'));
+});
+
 test('leçons du Chemin : la liste de relecture publiée est à jour (node scripts/path_review.js)', () => {
     const doc = fs.readFileSync(path.join(__dirname, '..', 'docs', 'le-chemin-relecture.md'), 'utf8');
     const { render } = require('../scripts/path_review.js');

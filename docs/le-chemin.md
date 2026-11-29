@@ -60,7 +60,7 @@ disponible à part.
 |---|---|---|---|
 | ✅ | 🌅 **Le réveil** (OH 1 à 7, 46, 47) | Se lever comme un lion · L'ablution du matin · Les autres ablutions · Les bénédictions du matin · 👑 Le matin, de A à Z | |
 | ✅ | 🧶 **Talith et Téfilines** (OH 8 à 45) | Les tsitsit · Le talith · Ce que contiennent les téfilines · Mettre les téfilines · 👑 Enveloppé et couronné | |
-| ⏳ | 🙏 La prière (OH 89 à 132) | Les trois prières · Le Chéma · La Amida · Amen, Kaddich, Kedoucha · La prière des femmes | ⛺ Les Patriarches et la prière |
+| ✅ | 🙏 **La prière** (OH 46 à 132, 233 à 237) | Les trois prières · Le Chéma · La Amida · Amen, Kaddich, Kedoucha · La prière des femmes · 👑 Le service du cœur | ✅ ⛺ **Les Patriarches et la prière** : Les Patriarches en prière · Les grandes prières de la Bible · 👑 D'Avraham à Daniel |
 | ⏳ | 🍞 À table (OH 158 à 225) | Les six bénédictions (+ « Quelle bénédiction ? ») · Qui passe en premier ? · Les bénédictions finales · Le pain et le Birkat haMazon | |
 | ⏳ | 📖 L'étude et le soir (YD 246 ; OH 239) | L'obligation d'étudier · Respecter les livres saints · Le Chéma du coucher | |
 
@@ -106,7 +106,7 @@ Au total : 22 mondes (dont le Monde 0), 9 îles, une centaine de niveaux, de l'o
 4. ✅ Le monde de **Pessah** et son île : il s'ouvre comme monde du moment le 24 mars 2027 (lendemain de Pourim) ; à relire avant.
 5. ✅ Le monde de **l'Omer et Chavouot** et son île : il s'ouvre comme monde du moment dès la fin de Pessah (30 avril 2027), le compte de
    l'Omer étant en cours, et jusqu'à Chavouot ; à relire avant.
-6. La suite de « Ma journée » : ✅ Talith et Téfilines ; ensuite la prière, à table, l'étude.
+6. La suite de « Ma journée » : ✅ Talith et Téfilines, ✅ la prière ; ensuite à table, l'étude.
 7. Chabbat, puis les autres fêtes avant leur date, puis la maison.
 
 ## Ajouter un monde
