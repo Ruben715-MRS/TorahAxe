@@ -42,7 +42,8 @@
     ];
 
     // Les mondes du chemin principal, dans l'ordre. `levels` : les niveaux ordinaires (le boss est ajouté par levelsOf) ; un monde `soon` n'a que des titres.
-    // `feast` : l'identifiant de la fête (js/hebrewCalendarCore.js) qui fait de ce monde le « monde du moment ».
+    // `feast` : l'identifiant de la fête (js/hebrewCalendarCore.js) qui fait de ce monde le « monde du moment » ; `alsoFeasts` : d'autres
+    // périodes qui l'ouvrent aussi (l'Omer, que l'on compte dès Pessah, ouvre le monde de Chavouot une fois Pessah passé).
     var WORLDS = [
         {
             id: 'fondations', arc: 'fondations', icon: '📜', title: 'Les fondations', skippable: true,
@@ -106,7 +107,16 @@
             ],
             boss: { title: 'Du ’hamets au septième jour', stages: [lesson(['ps-hamets', 'ps-veille', 'ps-seder', 'ps-moed'], BOSS_TAKE)] }
         },
-        { id: 'chavouot', arc: 'annee', icon: '🌾', title: 'L’Omer et Chavouot', feast: 'chavouot', soon: true, levels: ['Compter l’Omer', 'Le deuil de l’Omer', 'Chavouot'] },
+        {
+            id: 'chavouot', arc: 'annee', icon: '🌾', title: 'L’Omer et Chavouot', feast: 'chavouot', alsoFeasts: ['omer'],
+            levels: [
+                { title: 'Compter l’Omer', stages: [lesson('o-compte')] },
+                { title: 'Le deuil de l’Omer et Lag baOmer', stages: [lesson('o-deuil')] },
+                { title: 'Chavouot, le don de la Torah', stages: [lesson('c-fete')] },
+                { title: 'Les usages de Chavouot', stages: [lesson('c-usages')] }
+            ],
+            boss: { title: 'Sept semaines jusqu’au Sinaï', stages: [lesson(['o-compte', 'o-deuil', 'c-fete', 'c-usages'], BOSS_TAKE)] }
+        },
         { id: 'jeunes', arc: 'annee', icon: '🕍', title: 'Les jeûnes et les trois semaines', feast: 'tamouz17', soon: true, levels: ['Le 17 Tamouz', 'Les neuf jours', 'Le 9 Av'] },
 
         { id: 'cacheroute', arc: 'maison', icon: '🥩', title: 'La cacheroute', soon: true, levels: ['Les animaux permis', 'Le lait et la viande', 'La vaisselle', 'Pain, vin et fromage', 'Fruits et légumes'] },
@@ -147,7 +157,14 @@
             ],
             boss: { title: 'Des plaies à la mer Rouge', stages: [lesson(['eg-plaies', 'eg-sortie'], BOSS_TAKE)] }
         },
-        { id: 'ile-sinai', parent: 'chavouot', icon: '⛰️', title: 'Le Sinaï et Ruth', soon: true },
+        {
+            id: 'ile-sinai', parent: 'chavouot', icon: '⛰️', title: 'Le Sinaï et Ruth',
+            levels: [
+                { title: 'Au pied du Sinaï', stages: [lesson('si-sinai')] },
+                { title: 'Le livre de Ruth', stages: [lesson('si-ruth')] }
+            ],
+            boss: { title: 'La Torah reçue', stages: [lesson(['si-sinai', 'si-ruth'], BOSS_TAKE)] }
+        },
         { id: 'ile-temples', parent: 'jeunes', icon: '🏛️', title: 'Les deux Temples', soon: true }
     ];
 
@@ -326,7 +343,7 @@
     function seasonOf(feasts, today) {
         var best = null;
         (feasts || []).forEach(function (f) {
-            var world = WORLDS.filter(function (w) { return w.feast === f.id; })[0];
+            var world = WORLDS.filter(function (w) { return w.feast === f.id || (w.alsoFeasts || []).indexOf(f.id) >= 0; })[0];
             if (!world) return;
             var last = typeof f.last === 'number' ? f.last : f.fixed;
             if (last < today) return;

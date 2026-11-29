@@ -2024,6 +2024,442 @@
                     review: true
                 }
             ]
+        },
+
+        // =====================================================================================================================================
+        // L’OMER ET CHAVOUOT (arc « L’année ») · Choulhan Aroukh, Ora’h ’Haïm 489 à 494
+        // =====================================================================================================================================
+        'o-compte': {
+            title: 'Compter l’Omer',
+            questions: [
+                {
+                    id: 'o-compte-1',
+                    q: 'Combien de jours compte-t-on, de Pessah à Chavouot ?',
+                    choices: ['Quarante-neuf', 'Cinquante', 'Quarante', 'Trente-trois'],
+                    explain: '« Vous compterez sept semaines complètes… jusqu’au lendemain de la septième semaine : cinquante jours. » On compte quarante-neuf jours ; le cinquantième, c’est Chavouot.',
+                    src: 'Vayikra 23:15-16 ; Choulhan Aroukh, Ora’h ’Haïm 489:1',
+                    review: true
+                },
+                {
+                    id: 'o-compte-2',
+                    q: 'D’où vient le nom « Omer » ?',
+                    choices: [
+                        'D’une mesure d’orge nouvelle offerte au Temple le 16 Nissan',
+                        'Du nom d’un Sage de la Michna',
+                        'D’un mot qui veut dire « semaine »',
+                        'Du nom de la montagne du Sinaï'
+                    ],
+                    explain: 'L’omer est une mesure : au deuxième jour de Pessah, on offrait au Temple un omer de la nouvelle récolte d’orge. On compte les jours à partir de cette offrande.',
+                    src: 'Vayikra 23:10-15 ; Mena’hot 65b-66a',
+                    review: true
+                },
+                {
+                    id: 'o-compte-3',
+                    q: 'Comment compte-t-on ?',
+                    choices: [
+                        'Debout, le soir, avec la bénédiction, en disant les jours et les semaines',
+                        'Assis, le matin, sans bénédiction',
+                        'Seulement les semaines, le Chabbat',
+                        'En silence, sans rien dire'
+                    ],
+                    explain: 'On compte la nuit, à partir de la sortie des étoiles, debout. On dit les jours et les semaines : « Aujourd’hui, dix jours, qui font une semaine et trois jours, du Omer. »',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 489:1',
+                    review: true
+                },
+                {
+                    id: 'o-compte-4',
+                    type: 'ordre',
+                    q: 'Remettez dans l’ordre le compte de l’Omer, selon le siddour séfarade.',
+                    steps: ['La bénédiction « al séfirat ha’omer »', 'Le compte du jour', '« Hara’haman, qu’Il rétablisse le service du Temple »', 'Le psaume « Lamnatséa’h »', '« Ana békoa’h »'],
+                    explain: 'Après le compte, on prie pour le retour du Temple, où l’offrande de l’omer avait lieu, puis on dit le psaume 67 : sept versets et, sans le titre, 49 mots, comme les sept semaines et les 49 jours. Enfin, Ana békoa’h.',
+                    src: 'Siddour Edot haMizra’h (Séfirat ha’Omer)',
+                    review: true,
+                    rite: 'sefarade'
+                },
+                {
+                    id: 'o-compte-5',
+                    q: 'On a oublié de compter le soir, et l’on s’en souvient le lendemain dans la journée. Que fait-on ?',
+                    choices: [
+                        'On compte dans la journée sans bénédiction, puis on continue les soirs suivants avec bénédiction',
+                        'On ne peut plus compter du tout cette année',
+                        'On compte deux jours le soir suivant',
+                        'On compte avec bénédiction, comme si de rien n’était'
+                    ],
+                    explain: 'Compté le jour même, le compte n’est pas interrompu : on continue avec la bénédiction. Celui qui a laissé passer un jour entier, nuit et jour, continue de compter, mais sans bénédiction.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 489:7-8',
+                    review: true
+                },
+                {
+                    id: 'o-compte-6',
+                    q: 'Le soir, avant d’avoir compté, quelqu’un vous demande « on est à combien ? ». Que répondre ?',
+                    choices: [
+                        '« Hier, c’était tel jour »',
+                        'Le chiffre de ce soir',
+                        'Rien : il est interdit de répondre',
+                        'Le chiffre de demain'
+                    ],
+                    explain: 'En disant le chiffre de ce soir, on accomplirait déjà la mitsva, sans bénédiction. On répond donc avec le chiffre d’hier, puis on compte avec la bénédiction.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 489:4',
+                    review: true
+                },
+                {
+                    id: 'o-compte-7',
+                    q: 'Selon l’usage séfarade, les femmes comptent-elles l’Omer avec la bénédiction ?',
+                    choices: [
+                        'Non : elles en sont dispensées, et si elles comptent, c’est sans bénédiction',
+                        'Oui, avec bénédiction, comme les hommes',
+                        'Seulement le premier soir',
+                        'Seulement à partir de Lag baOmer'
+                    ],
+                    explain: 'C’est une mitsva liée au temps, dont les femmes sont dispensées. Chez les séfarades, celle qui veut compter le fait sans bénédiction.',
+                    src: 'Kaf Ha’haïm 489 ; Yalkout Yossef',
+                    review: true,
+                    rite: 'sefarade',
+                    doubt: 'Usage séfarade pour les femmes : compter sans bénédiction, ou ne pas compter du tout ? Formulation à valider.'
+                }
+            ]
+        },
+
+        'o-deuil': {
+            title: 'Le deuil de l’Omer et Lag baOmer',
+            questions: [
+                {
+                    id: 'o-deuil-1',
+                    q: 'Pourquoi observe-t-on des usages de deuil pendant l’Omer ?',
+                    choices: [
+                        'En souvenir des 24 000 élèves de Rabbi Akiva morts à cette période',
+                        'En souvenir de la destruction du Temple',
+                        'Parce que les Hébreux ont erré dans le désert',
+                        'Parce que c’est la saison des récoltes'
+                    ],
+                    explain: 'Le Talmud raconte qu’ils moururent entre Pessah et Chavouot, parce qu’ils ne se traitaient pas les uns les autres avec respect. On en tire une leçon d’amour du prochain pour cette période.',
+                    src: 'Yevamot 62b ; Choulhan Aroukh, Ora’h ’Haïm 493:1',
+                    review: true
+                },
+                {
+                    id: 'o-deuil-2',
+                    q: 'Selon l’usage séfarade, jusqu’à quand ne se coupe-t-on pas les cheveux ?',
+                    choices: ['Jusqu’au matin du 34e jour', 'Jusqu’au soir de Lag baOmer, le 33e jour', 'Jusqu’à Roch ’Hodech Iyar', 'Jusqu’à Chavouot'],
+                    explain: 'Maran fixe la fin du deuil au matin du 34e jour ; les ashkénazes, suivant le Rama, se coupent les cheveux dès Lag baOmer. Selon l’usage séfarade, les femmes peuvent se couper les cheveux pendant cette période.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 493:2 et le Rama',
+                    review: true,
+                    rite: 'sefarade'
+                },
+                {
+                    id: 'o-deuil-3',
+                    q: 'Peut-on célébrer un mariage pendant l’Omer ?',
+                    choices: [
+                        'Non, mais on peut célébrer des fiançailles, sans musique',
+                        'Oui, sans restriction',
+                        'Seulement le Chabbat',
+                        'Seulement pendant Pessah'
+                    ],
+                    explain: 'On ne célèbre pas de mariage pendant la période de deuil ; des fiançailles restent permises, sans danse ni musique.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 493:1 ; Michna Beroura 493',
+                    review: true
+                },
+                {
+                    id: 'o-deuil-4',
+                    q: 'Quel usage de deuil concerne la musique pendant l’Omer ?',
+                    choices: [
+                        'On n’écoute pas de musique avec instruments ; les chants sans instruments sont permis',
+                        'On ne chante pas du tout, même à la synagogue',
+                        'On n’écoute de la musique que le Chabbat',
+                        'Aucun'
+                    ],
+                    explain: 'L’usage est de s’abstenir de musique instrumentale ; les chants a cappella, eux, restent permis.',
+                    src: 'Michna Beroura 493 ; Yalkout Yossef',
+                    review: true
+                },
+                {
+                    id: 'o-deuil-5',
+                    q: 'Quel jour de l’Omer est Lag baOmer ?',
+                    choices: ['Le 33e', 'Le 34e', 'Le 18e', 'Le 49e'],
+                    explain: 'Lag (ל״ג) vaut 33 : c’est le 18 Iyar. On y fait une fête : selon la tradition, les élèves de Rabbi Akiva cessèrent alors de mourir.',
+                    src: 'Rama, Ora’h ’Haïm 493:2 ; Méïri, Yevamot 62b',
+                    review: true
+                },
+                {
+                    id: 'o-deuil-6',
+                    q: 'Quel Sage est-il associé à Lag baOmer, dont on célèbre la hilloula à Méron ?',
+                    choices: ['Rabbi Chimon bar Yo’haï', 'Rabbi Akiva', 'Hillel', 'Rabbi Méïr Baal Haness'],
+                    explain: 'Élève de Rabbi Akiva, maître du Zohar, il est enterré à Méron, en Galilée, où l’on se rend en foule ce jour-là. La liste des hilloulot de l’application le rappelle.',
+                    src: 'Usage cité par le Kaf Ha’haïm 493 ; Pri ’Ets ’Haïm',
+                    review: true
+                },
+                {
+                    id: 'o-deuil-7',
+                    q: 'Dit-on Ta’hanoun à Lag baOmer ?',
+                    choices: ['Non, c’est un jour de joie', 'Oui, comme les autres jours', 'Seulement à Min’ha', 'Seulement en Israël'],
+                    explain: 'Lag baOmer est un jour de joie : on ne dit pas Ta’hanoun.',
+                    src: 'Rama, Ora’h ’Haïm 131:6 et 493:2 ; Kaf Ha’haïm 493',
+                    review: true,
+                    doubt: 'Référence exacte de l’usage de ne pas dire Ta’hanoun à Lag baOmer selon les séfarades.'
+                }
+            ]
+        },
+
+        'c-fete': {
+            title: 'Chavouot, le don de la Torah',
+            questions: [
+                {
+                    id: 'c-fete-1',
+                    q: 'Quel jour tombe Chavouot ?',
+                    choices: ['Le 6 Sivan (et aussi le 7 en diaspora)', 'Le 15 Sivan', 'Le 1er Sivan', 'Le 6 Iyar'],
+                    explain: 'Le cinquantième jour après le début du compte de l’Omer, le 6 Sivan. En diaspora, on fête un deuxième jour.',
+                    src: 'Vayikra 23:16 ; Chabbat 86b',
+                    review: true
+                },
+                {
+                    id: 'c-fete-2',
+                    q: 'Quel événement célèbre-t-on à Chavouot ?',
+                    choices: ['Le don de la Torah au Sinaï', 'La sortie d’Égypte', 'L’entrée en Terre d’Israël', 'La construction du Temple'],
+                    explain: 'La prière l’appelle « zeman matan Toraténou », le temps du don de notre Torah.',
+                    src: 'Chabbat 86b ; Amida de Chavouot',
+                    review: true
+                },
+                {
+                    id: 'c-fete-3',
+                    q: 'Quel autre nom la Torah donne-t-elle à Chavouot ?',
+                    choices: ['La fête des prémices (Bikourim)', 'La fête des cabanes', 'La fête des lumières', 'La fête des sorts'],
+                    explain: 'Chavouot est aussi « ’Hag ha-Bikourim », la fête des prémices, et « ’Hag ha-Katsir », la fête de la moisson. On commençait à apporter les premiers fruits au Temple.',
+                    src: 'Bamidbar 28:26 ; Chemot 23:16',
+                    review: true
+                },
+                {
+                    id: 'c-fete-4',
+                    q: 'Pourquoi attend-on la sortie des étoiles pour faire le Kiddouch du premier soir de Chavouot ?',
+                    choices: [
+                        'Pour que les sept semaines de l’Omer soient complètes',
+                        'Parce que la Torah a été donnée la nuit',
+                        'Parce qu’on revient tard de la synagogue',
+                        'Pour finir l’étude de la journée'
+                    ],
+                    explain: 'La Torah parle de « sept semaines complètes » : on ne commence pas la fête avant la fin du 49e jour.',
+                    src: 'Michna Beroura 494:1 ; Kaf Ha’haïm 494',
+                    review: true
+                },
+                {
+                    id: 'c-fete-5',
+                    q: 'Quel passage de la Torah lit-on le premier jour de Chavouot ?',
+                    choices: ['Le don de la Torah et les dix commandements', 'Le passage de la mer Rouge', 'La création du monde', 'La bénédiction de Ya’akov'],
+                    explain: 'On lit la paracha de Yitro, où le peuple reçoit les dix commandements au Sinaï.',
+                    src: 'Méguila 31a ; Chemot 19-20',
+                    review: true
+                },
+                {
+                    id: 'c-fete-6',
+                    q: 'Quel Hallel dit-on à Chavouot ?',
+                    choices: ['Le Hallel complet', 'Le demi-Hallel', 'Aucun', 'Seulement le dernier psaume'],
+                    explain: 'Chavouot est un Yom Tov : on dit le Hallel complet, avec bénédiction.',
+                    src: 'Arakhin 10b ; Choulhan Aroukh, Ora’h ’Haïm 494',
+                    review: true
+                }
+            ]
+        },
+
+        'c-usages': {
+            title: 'Les usages de Chavouot',
+            questions: [
+                {
+                    id: 'c-usages-1',
+                    q: 'Que fait-on, selon un usage répandu, la nuit de Chavouot ?',
+                    choices: [
+                        'On veille toute la nuit pour étudier la Torah (Tikkoun leil Chavouot)',
+                        'On jeûne jusqu’au matin',
+                        'On allume des feux',
+                        'On récite les Seli’hot'
+                    ],
+                    explain: 'Le Midrach raconte que les Hébreux dormaient le matin du don de la Torah ; on répare cela en restant éveillés pour étudier. Les séfarades lisent le Tikkoun : des extraits de toute la Torah écrite et orale.',
+                    src: 'Zohar, Émor 98a ; Michna Beroura 494:1 ; Chir haChirim Rabba 1:12',
+                    review: true
+                },
+                {
+                    id: 'c-usages-2',
+                    q: 'Quel aliment a-t-on l’usage de manger à Chavouot ?',
+                    choices: ['Des laitages', 'Des beignets à l’huile', 'Des herbes amères', 'Du pain azyme'],
+                    explain: 'Beaucoup donnent comme raison que la Torah reçue, avec les lois de l’abattage, on ne pouvait plus cuisiner tout de suite de la viande dans les ustensiles. On veille à séparer correctement repas lactés et carnés.',
+                    src: 'Rama, Ora’h ’Haïm 494:3 ; Michna Beroura 494',
+                    review: true
+                },
+                {
+                    id: 'c-usages-3',
+                    q: 'Quel livre est lié à Chavouot ?',
+                    choices: ['Ruth', 'Esther', 'Les Lamentations', 'Kohelet'],
+                    explain: 'L’histoire se passe au temps de la moisson ; Ruth accepte la Torah en rejoignant le peuple ; et son descendant le roi David, selon la tradition, est né et mort à Chavouot.',
+                    src: 'Talmud de Jérusalem, ’Haguiga 2:3 ; Ruth Rabba',
+                    review: true
+                },
+                {
+                    id: 'c-usages-4',
+                    q: 'Dans beaucoup de communautés séfarades, quel texte lit-on avant de sortir le séfer Torah à Chavouot ?',
+                    choices: [
+                        'La « Ketouba » : un poème qui présente le don de la Torah comme un mariage entre D.ieu et Israël',
+                        'Le livre d’Esther',
+                        'Les Seli’hot',
+                        'Le Kol Nidré'
+                    ],
+                    explain: 'Ce poème de Rabbi Israël Najara (XVIe siècle) décrit le Sinaï comme les noces de D.ieu et de Son peuple, avec la Torah pour contrat.',
+                    src: 'Usage séfarade (Ketoubat Chavouot de Rabbi Israël Najara)',
+                    review: true,
+                    rite: 'sefarade',
+                    doubt: 'Moment exact de la lecture de la Ketouba (avant la sortie du séfer Torah, le premier jour) selon les communautés : à valider.'
+                },
+                {
+                    id: 'c-usages-5',
+                    q: 'Quelle offrande nouvelle apportait-on au Temple à Chavouot ?',
+                    choices: ['Deux pains de blé nouveau (chté halé’hem)', 'Un omer d’orge', 'L’agneau pascal', 'Les quatre espèces'],
+                    explain: 'À Pessah, l’omer d’orge ; à Chavouot, deux pains levés de la nouvelle récolte de blé : le compte de l’Omer relie les deux offrandes.',
+                    src: 'Vayikra 23:17',
+                    review: true
+                },
+                {
+                    id: 'c-usages-6',
+                    q: 'Chavouot et Pessah tombent-ils le même jour de la semaine ?',
+                    choices: [
+                        'Oui : Chavouot tombe toujours le même jour de la semaine que le deuxième jour de Pessah',
+                        'Non, jamais',
+                        'Seulement les années embolismiques',
+                        'Oui, le même jour que le premier jour de Pessah'
+                    ],
+                    explain: 'Sept semaines complètes séparent le deuxième jour de Pessah, début du compte, de Chavouot : le jour de la semaine est le même.',
+                    src: 'Vayikra 23:15-16 ; calcul du calendrier',
+                    review: true
+                }
+            ]
+        },
+
+        // =====================================================================================================================================
+        // ÎLE · LE SINAÏ ET RUTH (rattachée à l’Omer et Chavouot)
+        // =====================================================================================================================================
+        'si-sinai': {
+            title: 'Au pied du Sinaï',
+            questions: [
+                {
+                    id: 'si-sinai-1',
+                    q: 'Quand les Hébreux arrivent-ils au désert du Sinaï ?',
+                    choices: ['Au troisième mois après la sortie d’Égypte', 'Une semaine après la sortie', 'Un an après la sortie', 'Quarante ans après'],
+                    explain: '« Au troisième mois de la sortie des enfants d’Israël du pays d’Égypte, ce jour-là, ils arrivèrent au désert du Sinaï » : le 1er Sivan, selon la tradition.',
+                    src: 'Chemot 19:1 ; Chabbat 86b',
+                    review: true
+                },
+                {
+                    id: 'si-sinai-2',
+                    q: 'Comment le peuple campe-t-il face à la montagne, selon Rachi ?',
+                    choices: ['« Comme un seul homme, d’un seul cœur »', 'Divisé en tribus rivales', 'En silence et dans la peur', 'Dispersé dans le désert'],
+                    explain: 'Le verset dit « Israël campa » au singulier : Rachi y lit l’unité du peuple, condition pour recevoir la Torah.',
+                    src: 'Chemot 19:2 et Rachi',
+                    review: true
+                },
+                {
+                    id: 'si-sinai-3',
+                    q: 'Que répond le peuple quand Moché lui lit le livre de l’alliance ?',
+                    choices: ['« Na’assé véNichma » : nous ferons et nous comprendrons', '« Nous allons réfléchir »', '« Que Moché parle pour nous »', '« Retournons en Égypte »'],
+                    explain: 'Le peuple s’engage à faire avant même de comprendre : le Talmud y voit un secret des anges.',
+                    src: 'Chemot 24:7 ; Chabbat 88a',
+                    review: true
+                },
+                {
+                    id: 'si-sinai-4',
+                    q: 'Comment commence le premier des dix commandements ?',
+                    choices: [
+                        '« Je suis l’Éternel ton D.ieu, qui t’ai fait sortir du pays d’Égypte »',
+                        '« Tu ne tueras pas »',
+                        '« Souviens-toi du jour du Chabbat »',
+                        '« Honore ton père et ta mère »'
+                    ],
+                    explain: 'D.ieu Se présente comme Celui qui a libéré Son peuple : le lien entre Pessah et Chavouot.',
+                    src: 'Chemot 20:2',
+                    review: true
+                },
+                {
+                    id: 'si-sinai-5',
+                    q: 'Combien de temps Moché reste-t-il sur la montagne pour recevoir les tables ?',
+                    choices: ['Quarante jours et quarante nuits', 'Sept jours', 'Trois jours', 'Une année'],
+                    explain: '« Moché fut sur la montagne quarante jours et quarante nuits. »',
+                    src: 'Chemot 24:18',
+                    review: true
+                },
+                {
+                    id: 'si-sinai-6',
+                    q: 'Qu’entend-on au moment du don de la Torah ?',
+                    choices: ['Des tonnerres et le son d’un chofar de plus en plus fort', 'Un silence total', 'Le chant des Lévites', 'Le bruit de la mer'],
+                    explain: 'La montagne fume, tonnerres et éclairs, et « la voix du chofar allait en se renforçant beaucoup ».',
+                    src: 'Chemot 19:16-19',
+                    review: true
+                }
+            ]
+        },
+
+        'si-ruth': {
+            title: 'Le livre de Ruth',
+            questions: [
+                {
+                    id: 'si-ruth-1',
+                    q: 'De quel peuple Ruth est-elle issue ?',
+                    choices: ['De Moav', 'D’Égypte', 'De Babylone', 'D’Edom'],
+                    explain: 'Ruth est moabite ; elle épouse un fils de Noémi, dont la famille avait quitté Bethléem pendant une famine.',
+                    src: 'Ruth 1:1-4',
+                    review: true
+                },
+                {
+                    id: 'si-ruth-2',
+                    q: 'Que dit Ruth à Noémi pour ne pas la quitter ?',
+                    choices: [
+                        '« Ton peuple sera mon peuple, et ton D.ieu sera mon D.ieu »',
+                        '« Je reviendrai te voir chaque année »',
+                        '« Je retourne chez ma mère »',
+                        '« Que D.ieu te garde, adieu »'
+                    ],
+                    explain: 'Orpa, l’autre belle-fille, retourne chez les siens ; Ruth s’attache à Noémi et à son peuple.',
+                    src: 'Ruth 1:16',
+                    review: true
+                },
+                {
+                    id: 'si-ruth-3',
+                    q: 'Comment Ruth nourrit-elle Noémi à Bethléem ?',
+                    choices: [
+                        'Elle glane les épis oubliés dans les champs, une mitsva laissée aux pauvres',
+                        'Elle vend des bijoux',
+                        'Elle tisse des vêtements',
+                        'Elle reçoit la manne'
+                    ],
+                    explain: 'La Torah ordonne de laisser aux pauvres les épis tombés (léket) et le coin du champ (péa) : Ruth glane dans le champ de Boaz.',
+                    src: 'Ruth 2 ; Vayikra 19:9-10',
+                    review: true
+                },
+                {
+                    id: 'si-ruth-4',
+                    q: 'Qui Ruth épouse-t-elle ?',
+                    choices: ['Boaz', 'Elimélekh', 'Ichaï', 'Oved'],
+                    explain: 'Boaz, parent de la famille de Noémi, rachète le champ et épouse Ruth.',
+                    src: 'Ruth 4:9-13',
+                    review: true
+                },
+                {
+                    id: 'si-ruth-5',
+                    q: 'Quel roi descend de Ruth ?',
+                    choices: ['David, son arrière-petit-fils', 'Chaoul', 'Chlomo, son petit-fils', 'Ichaï, son fils'],
+                    explain: 'Ruth et Boaz ont Oved, père d’Ichaï, père de David : le livre se termine sur cette généalogie.',
+                    src: 'Ruth 4:17-22',
+                    review: true
+                },
+                {
+                    id: 'si-ruth-6',
+                    type: 'ordre',
+                    q: 'Remettez l’histoire de Ruth dans l’ordre.',
+                    steps: [
+                        'La famine pousse la famille de Noémi à Moav',
+                        'Ruth suit Noémi à Bethléem',
+                        'Ruth glane dans le champ de Boaz',
+                        'Boaz épouse Ruth',
+                        'Naissance d’Oved, grand-père de David'
+                    ],
+                    explain: 'De la famine à la royauté : la bonté (’héssed) de Ruth envers Noémi mène jusqu’au roi David.',
+                    src: 'Ruth 1 à 4',
+                    review: true
+                }
+            ]
         }
     };
 
@@ -2247,6 +2683,56 @@
                 'La Haggada répond à quatre fils : le sage, le méchant, le simple, celui qui ne sait pas demander.'
             ],
             src: 'Chemot 12 à 15 ; Sota 37a ; Haggada'
+        },
+        'chavouot-1': {
+            points: [
+                'Quarante-neuf jours, de l’offrande de l’omer d’orge (16 Nissan) à Chavouot.',
+                'Le soir, debout, avec la bénédiction, en disant jours et semaines ; puis Hara’haman, Lamnatséa’h, Ana békoa’h.',
+                'Oubli le soir : on compte le jour sans bénédiction et l’on continue avec ; un jour entier oublié : on continue sans bénédiction.',
+                'Avant d’avoir compté, répondre « hier, c’était… ».'
+            ],
+            src: 'Vayikra 23:15-16 ; Choulhan Aroukh, Ora’h ’Haïm 489'
+        },
+        'chavouot-2': {
+            points: [
+                'Deuil en souvenir des 24 000 élèves de Rabbi Akiva, morts faute de respect mutuel.',
+                'Séfarades : pas de coupe de cheveux jusqu’au matin du 34e jour ; pas de mariage ; fiançailles sans musique.',
+                'Pas de musique instrumentale ; les chants sans instruments sont permis.',
+                'Lag baOmer, le 33e jour : jour de joie, hilloula de Rabbi Chimon bar Yo’haï, pas de Ta’hanoun.'
+            ],
+            src: 'Yevamot 62b ; Choulhan Aroukh, Ora’h ’Haïm 493'
+        },
+        'chavouot-3': {
+            points: [
+                'Le 6 Sivan (et le 7 en diaspora) : le temps du don de notre Torah.',
+                'Aussi fête des prémices et de la moisson.',
+                'Kiddouch après la sortie des étoiles, pour des semaines complètes ; lecture des dix commandements ; Hallel complet.'
+            ],
+            src: 'Vayikra 23 ; Chabbat 86b ; Michna Beroura 494'
+        },
+        'chavouot-4': {
+            points: [
+                'Veiller la nuit pour étudier : le Tikkoun leil Chavouot.',
+                'Usage des laitages ; lecture du livre de Ruth ; chez beaucoup de séfarades, la Ketouba de Chavouot.',
+                'Au Temple, les deux pains de blé nouveau. Chavouot tombe le même jour de la semaine que le 2e jour de Pessah.'
+            ],
+            src: 'Rama, Ora’h ’Haïm 494:3 ; Vayikra 23:17'
+        },
+        'ile-sinai-1': {
+            points: [
+                'Arrivée au Sinaï au troisième mois, « comme un seul homme, d’un seul cœur ».',
+                '« Na’assé véNichma » : faire avant de comprendre.',
+                'Tonnerres, chofar ; « Je suis l’Éternel ton D.ieu… » ; Moché quarante jours sur la montagne.'
+            ],
+            src: 'Chemot 19, 20 et 24'
+        },
+        'ile-sinai-2': {
+            points: [
+                'Ruth la Moabite s’attache à Noémi : « ton peuple sera mon peuple, ton D.ieu sera mon D.ieu ».',
+                'Elle glane dans le champ de Boaz, qu’elle épouse.',
+                'Leur fils Oved est le grand-père du roi David.'
+            ],
+            src: 'Ruth 1 à 4'
         }
     };
 

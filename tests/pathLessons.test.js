@@ -90,6 +90,16 @@ test('leçons du Chemin : les bénédictions de ’Hanouka suivent le siddour s�
     assert.ok(q.steps[3].startsWith('Allumer') && q.steps[4].includes('Hanérot halalou'));
 });
 
+test('leçons du Chemin : le compte de l’Omer suit le siddour séfarade de l’application', () => {
+    const sid = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'siddur', 'omer.json'), 'utf8'));
+    const plain = sid.segments.join('\n').replace(/<[^>]+>/g, '').replace(/[\u0591-\u05C7]/g, '');
+    const q = L.set('o-compte').questions.find(x => x.type === 'ordre');
+    const markers = ['על ספירת העמר', 'היום יום אחד לעמר', 'הרחמן הוא יחזיר', 'למנצח בנגינת', 'אנא בכח'];
+    assert.strictEqual(q.steps.length, markers.length);
+    const at = markers.map(m => { const i = plain.indexOf(m); assert.ok(i >= 0, m); return i; });
+    assert.deepStrictEqual(at, at.slice().sort((x, y) => x - y));
+});
+
 test('leçons du Chemin : la liste de relecture publiée est à jour (node scripts/path_review.js)', () => {
     const doc = fs.readFileSync(path.join(__dirname, '..', 'docs', 'le-chemin-relecture.md'), 'utf8');
     const { render } = require('../scripts/path_review.js');

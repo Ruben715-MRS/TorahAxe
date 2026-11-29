@@ -29,13 +29,13 @@ test('chemin : mondes et îles, identifiants uniques, arcs connus, titres partou
     const order = P.WORLDS.map(w => arcs.indexOf(w.arc));
     assert.deepStrictEqual(order, order.slice().sort((a, b) => a - b));
     // Les fêtes nommées existent dans le calendrier.
-    P.WORLDS.filter(w => w.feast).forEach(w => assert.ok(C.feastIds().includes(w.feast), w.id + ' : fête ' + w.feast));
+    P.WORLDS.filter(w => w.feast).forEach(w => [w.feast].concat(w.alsoFeasts || []).forEach(f => assert.ok(C.feastIds().includes(f), w.id + ' : fête ' + f)));
 });
 
 test('chemin : niveaux des mondes jouables (boss en dernier, identifiants stables)', () => {
     const playable = P.WORLDS.filter(P.isPlayable);
-    assert.deepStrictEqual(playable.map(w => w.id), ['fondations', 'reveil', 'hanouka', 'pourim', 'pessah']);
-    assert.deepStrictEqual(P.ISLANDS.filter(P.isPlayable).map(w => w.id), ['ile-hasmoneens', 'ile-esther', 'ile-egypte']);
+    assert.deepStrictEqual(playable.map(w => w.id), ['fondations', 'reveil', 'hanouka', 'pourim', 'pessah', 'chavouot']);
+    assert.deepStrictEqual(P.ISLANDS.filter(P.isPlayable).map(w => w.id), ['ile-hasmoneens', 'ile-esther', 'ile-egypte', 'ile-sinai']);
     assert.deepStrictEqual(P.levelsOf(P.findWorld('ile-esther')).map(l => l.id), ['ile-esther-1', 'ile-esther-2', 'ile-esther-boss']);
     assert.strictEqual(P.findLevel('ile-esther-2').world.id, 'ile-esther');
     const fond = P.levelsOf(P.findWorld('fondations'));
@@ -119,11 +119,13 @@ test('chemin : déblocage niveau par niveau, monde par monde, « je connais déj
     // Tout fini : plus rien à jouer sur le chemin principal (les îles restent facultatives).
     const afterPourim = beat(afterHanouka, pourim);
     assert.deepStrictEqual(P.nextTarget(afterPourim), { worldId: 'pessah', levelId: 'pessah-1' });
-    const done = beat(afterPourim, P.findWorld('pessah'));
+    const afterPessah = beat(afterPourim, P.findWorld('pessah'));
+    assert.deepStrictEqual(P.nextTarget(afterPessah), { worldId: 'chavouot', levelId: 'chavouot-1' });
+    const done = beat(afterPessah, P.findWorld('chavouot'));
     assert.strictEqual(P.nextTarget(done), null);
-    const all = ['ile-esther', 'ile-hasmoneens', 'ile-egypte'].reduce((acc, id) => beat(acc, P.findWorld(id)), done);
+    const all = ['ile-esther', 'ile-hasmoneens', 'ile-egypte', 'ile-sinai'].reduce((acc, id) => beat(acc, P.findWorld(id)), done);
     assert.strictEqual(P.totalStars(all), P.totalMaxStars());
-    assert.strictEqual(P.totalMaxStars(), 102);
+    assert.strictEqual(P.totalMaxStars(), 126);
 });
 
 test('chemin : le monde du moment, d’après le vrai calendrier', () => {
@@ -146,7 +148,7 @@ test('chemin : le monde du moment, d’après le vrai calendrier', () => {
     // Trop loin de toute fête qui a un monde (mi-août, entre le 9 Av et Elloul) : rien.
     const far = g(2026, 8, 10);
     assert.strictEqual(P.seasonOf(feasts(far.year).concat(feasts(far.year + 1)), far.fixed), null);
-    assert.ok(!P.isWorldUnlocked(P.findWorld('chavouot'), P.normalizeProgress(null), 'chavouot'), 'un monde annoncé reste fermé');
+    assert.ok(!P.isWorldUnlocked(P.findWorld('souccot'), P.normalizeProgress(null), 'souccot'), 'un monde annoncé reste fermé');
     // Pourim 5787 (23 mars 2027) : le monde s'ouvre 30 jours avant, même sans avoir fini le réveil, et pendant la fête ; pas 31 jours avant.
     const fresh = P.normalizeProgress(null);
     const pourim = P.findWorld('pourim');
@@ -166,6 +168,11 @@ test('chemin : le monde du moment, d’après le vrai calendrier', () => {
     // Le 23 mars 2027, c’est Pourim ; Pessah (22 avril) prend le relais le lendemain de Chouchan Pourim, 28 jours avant la fête.
     assert.strictEqual(at(2027, 3, 25).worldId, 'pessah');
     assert.deepStrictEqual(at(2027, 4, 1), { worldId: 'pessah', feast: 'pessah', days: 21, ongoing: false, playable: true });
+    // Pendant Pessah, c’est Pessah ; dès la fin de Pessah, le compte de l’Omer en cours ouvre le monde de l’Omer et Chavouot, jusqu’à la fête.
+    assert.strictEqual(at(2027, 4, 25).worldId, 'pessah');
+    assert.deepStrictEqual(at(2027, 4, 30), { worldId: 'chavouot', feast: 'omer', days: 0, ongoing: true, playable: true });
+    assert.strictEqual(at(2027, 6, 11).worldId, 'chavouot');
+    assert.strictEqual(at(2027, 6, 11).feast, 'chavouot');
 });
 
 test('chemin : les questions d’un niveau (réponses justes au bon endroit, ordre mélangé)', () => {
