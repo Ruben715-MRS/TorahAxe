@@ -3998,11 +3998,10 @@
                 {
                     id: 'cha-bougies-6',
                     q: 'Après avoir allumé les bougies, la femme peut-elle encore faire un travail interdit le Chabbat ?',
-                    choices: ['Non, elle a accueilli Chabbat', 'Oui', 'Oui, jusqu’au Kiddouch du soir', 'Oui, jusqu’à minuit'],
-                    explain: 'Non : par l’allumage, elle a accueilli Chabbat. L’allumage marque pour elle l’entrée de Chabbat. Les autres membres de la famille, eux, peuvent encore terminer jusqu’au coucher du soleil.',
-                    src: 'Choulhan Aroukh, Ora’h ’Haïm 263:10',
-                    review: true,
-                    doubt: 'Usage séfarade : la femme peut-elle « conditionner » son acceptation de Chabbat (par exemple pour conduire à la synagogue) ? Faut-il le mentionner ?'
+                    choices: ['Non, sauf condition préalable', 'Oui', 'Oui, jusqu’au Kiddouch du soir', 'Oui, jusqu’à minuit'],
+                    explain: 'En principe, en allumant, elle accueille Chabbat. Si elle a fait une condition avant l’allumage, elle peut encore faire un travail interdit (par exemple conduire à la synagogue) ; l’idéal reste d’accueillir Chabbat à l’allumage. Les autres membres de la famille peuvent terminer jusqu’au coucher du soleil.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 263:10 ; Yalkout Yossef',
+                    review: false
                 }
             ]
         },
@@ -4377,10 +4376,9 @@
                     id: 'tr-39-5',
                     q: 'Peut-on demander à un non-Juif de faire pour nous un travail interdit le Chabbat ?',
                     choices: ['Non, en règle générale', 'Oui, toujours, il n’est pas concerné', 'Oui, si on le paie correctement', 'Seulement par écrit'],
-                    explain: 'Non, en règle générale ; des exceptions existent (un malade, une grande perte), à voir avec un Rav. Les Sages ont interdit de faire faire un travail par un non-Juif (amira lénokhri), même en le lui demandant avant Chabbat.',
+                    explain: 'Les Sages ont interdit de faire faire un travail par un non-Juif (amira lénokhri), même en le lui demandant avant Chabbat. Dans certains cas (une vraie maladie, une grande perte, le besoin d’une mitsva), cela peut être permis selon des conditions précises : on demande à un Rav.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 307:2 et 307:5',
-                    review: true,
-                    doubt: 'Formulation des exceptions (malade, grande perte, mitsva) selon l’usage séfarade : à valider.'
+                    review: false
                 },
                 {
                     id: 'tr-39-6',
@@ -4413,10 +4411,9 @@
                     id: 'tr-feu-2',
                     q: 'Peut-on allumer ou éteindre la lumière électrique le Chabbat ?',
                     choices: ['Non, ni l’un ni l’autre', 'Oui', 'Seulement pour lire un livre saint', 'Seulement dans la chambre'],
-                    explain: 'Non ; on peut laisser une lumière allumée, ou utiliser une minuterie réglée avant Chabbat. Les décisionnaires interdisent d’allumer et d’éteindre l’électricité. On prépare donc les lumières avant Chabbat, et une minuterie (« horloge de Chabbat ») réglée à l’avance est permise selon Rav Ovadia Yossef.',
+                    explain: 'On n’allume ni n’éteint l’électricité le Chabbat. Le statut dépend de l’appareil et de l’action : parfois une interdiction des Sages, parfois de la Torah. Une minuterie réglée avant Chabbat est permise selon Rav Ovadia Yossef (lumières, climatisation, plata) ; pendant Chabbat, on peut prolonger son état actuel, mais pas la faire changer d’état plus tôt.',
                     src: 'Yalkout Yossef, Chabbat ; Yabia Omer',
-                    review: true,
-                    doubt: 'Statut de l’électricité (de la Torah ou des Sages selon le type d’appareil) et permission de la minuterie selon Rav Ovadia Yossef : formulation à valider.'
+                    review: false
                 },
                 {
                     id: 'tr-feu-3',
@@ -4496,10 +4493,9 @@
                         'Oui, directement sur le feu, sans restriction',
                         'Seulement s’il est encore cru'
                     ],
-                    explain: 'Selon Maran, un aliment sec entièrement cuit ne « recuit » pas ; mais on ne le pose pas directement sur le feu. « Pas de cuisson après cuisson » pour un aliment sec déjà cuit. Les façons permises de le réchauffer (sur une plata, au-dessus d’une marmite…) ont des règles précises : on les apprend avec un Rav.',
+                    explain: 'Selon Maran, un aliment sec entièrement cuit ne « recuit » pas, même refroidi. On le réchauffe donc d’une façon permise, par exemple sur une plata couverte ou réglée de façon qu’on ne puisse pas ajuster le feu, mais pas directement sur le feu.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 318:4 et 253 ; Yalkout Yossef',
-                    review: true,
-                    doubt: 'Réchauffer le Chabbat : sec / liquide refroidi, plata couverte ou non (usage séfarade, Rav Ovadia Yossef). Question à simplifier ou à reformuler ?'
+                    review: false
                 },
                 {
                     id: 'tr-cuisine-4',
@@ -4510,20 +4506,18 @@
                         'Oui, s’il est encore tiède, sans condition',
                         'Oui, mais seulement au four'
                     ],
-                    explain: 'Selon Maran, réchauffer un liquide refroidi serait le recuire : c’est interdit. Pour un liquide refroidi, Maran considère qu’il y a de nouveau cuisson. On garde donc les soupes au chaud depuis l’entrée de Chabbat.',
+                    explain: 'Selon Maran, un liquide refroidi en dessous de « yad soledet bo » (la chaleur dont on retire la main) ne se réchauffe pas : ce serait une nouvelle cuisson. S’il est encore à « yad soledet bo », on peut le remettre sur la plata selon les règles de la ’hazara. On garde donc les soupes au chaud depuis l’entrée de Chabbat.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 318:4',
-                    review: true,
-                    rite: 'sefarade',
-                    doubt: 'Liquide « tiède » mais pas entièrement refroidi selon Maran et le Rama : formulation à valider.'
+                    review: false,
+                    rite: 'sefarade'
                 },
                 {
                     id: 'tr-cuisine-5',
                     q: 'Peut-on remettre sur la plata une casserole qu’on vient d’en retirer pour servir ?',
                     choices: ['Oui, à certaines conditions', 'Non, jamais', 'Oui, sans aucune condition', 'Seulement le vendredi soir'],
-                    explain: 'Oui, si le plat est entièrement cuit, qu’on a gardé la casserole en main (ou l’intention de la remettre), et que le feu est couvert. C’est la règle de la ’hazara (remettre sur le feu). Les conditions évitent de donner l’impression qu’on cuisine. Pour les cas particuliers, on demande à un Rav.',
+                    explain: 'Oui, si l’aliment est entièrement cuit, qu’on a gardé la casserole en main (ou l’intention de la remettre), et que le feu est couvert ; pour un liquide, il faut en plus qu’il soit encore à « yad soledet bo ». C’est la règle de la ’hazara : elle évite de donner l’impression qu’on cuisine. Pour les cas particuliers, on demande à un Rav.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 253:2',
-                    review: true,
-                    doubt: 'Conditions de la ’hazara selon l’usage séfarade : formulation à valider.'
+                    review: false
                 },
                 {
                     id: 'tr-cuisine-6',
@@ -4536,8 +4530,7 @@
                     ],
                     explain: 'Oui, juste avant le repas, avec un couteau, mais pas avec une râpe ou un hachoir. Réduire en miettes un produit de la terre relève de « moudre » (to’hen). Couper finement au couteau juste avant de manger reste permis ; on évite les ustensiles faits pour hacher ou râper.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 321:12',
-                    review: true,
-                    doubt: 'Permission séfarade de couper finement juste avant le repas (Yalkout Yossef) : à valider.'
+                    review: false
                 }
             ]
         },
@@ -4567,10 +4560,9 @@
                         'On ne mange pas de poisson le Chabbat',
                         'On utilise une pince à arêtes'
                     ],
-                    explain: 'Prendre le bon (la chair) parmi le mauvais est permis en mangeant ; retirer le mauvais (les arêtes) serait trier.',
-                    src: 'Choulhan Aroukh, Ora’h ’Haïm 319:4',
-                    review: true,
-                    doubt: 'Usage séfarade pour retirer les arêtes en mangeant (Yalkout Yossef permet-il de retirer une arête de la bouche ?) : à valider.'
+                    explain: 'Prendre le bon (la chair) parmi le mauvais est permis en mangeant ; retirer le mauvais (les arêtes) serait trier. Pendant qu’on mange, on peut retirer une arête de sa bouche ; si les arêtes sont déjà dans l’assiette, on ne les retire pas, on les pousse sur le côté.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 319:4 ; Yalkout Yossef',
+                    review: false
                 },
                 {
                     id: 'tr-trier-3',
@@ -4578,17 +4570,15 @@
                     choices: ['Oui, juste avant de le manger', 'Non, jamais', 'Seulement la veille au soir', 'Seulement avec un éplucheur'],
                     explain: 'Oui, juste avant de le manger, à la main ou au couteau. On épluche pour manger tout de suite ; éplucher à l’avance pour plus tard serait trier. On évite l’éplucheur, outil fait pour cela.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 321:19 ; Michna Beroura 321',
-                    review: true,
-                    doubt: 'Statut de l’éplucheur selon l’usage séfarade : à valider.'
+                    review: false
                 },
                 {
                     id: 'tr-trier-4',
                     q: 'Peut-on utiliser une passoire le Chabbat, pour égoutter des pâtes ?',
                     choices: ['Non, c’est trier', 'Oui', 'Seulement avec une passoire en plastique', 'Seulement pour le riz'],
-                    explain: 'Non : séparer le liquide avec un outil, c’est trier. Un outil fait pour séparer (passoire, tamis) rend le tri interdit. On peut verser le liquide en retenant les aliments avec le couvercle, selon des conditions qu’on apprend avec un Rav.',
+                    explain: 'Utiliser une passoire pour séparer le liquide des aliments, c’est trier avec un outil. On peut verser le liquide en retenant les aliments avec le couvercle, selon des conditions précises qu’on apprend avec un Rav.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 319:1 et 319:10',
-                    review: true,
-                    doubt: 'Vider le liquide d’une casserole en retenant avec le couvercle : formulation et usage séfarade à valider.'
+                    review: false
                 },
                 {
                     id: 'tr-trier-5',
@@ -4596,8 +4586,7 @@
                     choices: ['Oui, pour un usage proche', 'Oui, toujours, pour toute la semaine', 'Non, jamais', 'Seulement le samedi soir'],
                     explain: 'Oui, si on les range pour les utiliser bientôt le Chabbat ; sinon, on les range sans trier. Trier des ustensiles pour plus tard est aussi du tri. Pour un usage proche, au repas suivant, c’est permis selon beaucoup de décisionnaires.',
                     src: 'Michna Beroura 319 ; Yalkout Yossef, Chabbat',
-                    review: true,
-                    doubt: 'Tri des couverts pour le repas suivant selon l’usage séfarade : à valider.'
+                    review: false
                 }
             ]
         },
@@ -4614,10 +4603,9 @@
                         'Oui, toute la vaisselle, pour la semaine',
                         'Seulement au lave-vaisselle'
                     ],
-                    explain: 'Oui, seulement ce dont on a besoin pour Chabbat, pas pour après. Préparer le Chabbat pour la semaine est interdit (hakhana). On lave ce qui servira encore pendant Chabbat, sans éponge qu’on presserait.',
+                    explain: 'Préparer le Chabbat pour la semaine est interdit (hakhana). On lave ce qui servira encore pendant Chabbat, sans presser d’éponge (on en extrairait du liquide) ; le produit vaisselle s’utilise selon les conditions habituelles.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 323:6',
-                    review: true,
-                    doubt: 'Éponge et produit vaisselle selon l’usage séfarade (Yalkout Yossef) : faut-il préciser ?'
+                    review: false
                 },
                 {
                     id: 'tr-autres-2',
@@ -4636,19 +4624,17 @@
                         'Oui, avec des ciseaux',
                         'Il n’y a aucune règle particulière'
                     ],
-                    explain: 'Couper à la mesure ou déchirer relève de travaux interdits ; on prépare donc à l’avance du papier détaché, ou des mouchoirs en papier.',
+                    explain: 'Couper à la mesure ou déchirer relève de travaux interdits : on prépare du papier détaché, ou des mouchoirs en papier. Si l’on n’a pas préparé, on peut parfois déchirer de façon inhabituelle, en solution de secours, selon les conditions et avec l’accord d’un Rav.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 340:13 ; Yalkout Yossef, Chabbat',
-                    review: true,
-                    doubt: 'Cas où l’on n’a pas préparé (déchirer de façon inhabituelle) : faut-il le mentionner ?'
+                    review: false
                 },
                 {
                     id: 'tr-autres-4',
                     q: 'Peut-on ouvrir un paquet de biscuits le Chabbat ?',
                     choices: ['Oui, avec précaution', 'Non, jamais', 'Seulement avec des ciseaux', 'Seulement s’il est déjà ouvert'],
-                    explain: 'Oui, pour manger, en évitant de déchirer les lettres et de faire un emballage réutilisable. Ouvrir un emballage pour en sortir la nourriture est permis par beaucoup ; on évite de déchirer à travers les lettres et de créer un récipient fait pour durer. Le plus simple est d’ouvrir avant Chabbat.',
+                    explain: 'Oui, pour manger, en évitant de déchirer à travers les lettres et de créer un emballage fait pour durer ; le plus simple est d’ouvrir avant Chabbat. Les bouteilles et les boîtes ont des règles différentes.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 314:8 et 340:4 ; Yalkout Yossef',
-                    review: true,
-                    doubt: 'Ouverture des emballages (paquets, bouteilles) selon l’usage séfarade : formulation à valider.'
+                    review: false
                 },
                 {
                     id: 'tr-autres-5',
@@ -4662,10 +4648,9 @@
                     id: 'tr-autres-6',
                     q: 'Peut-on se peigner le Chabbat ?',
                     choices: ['Avec une brosse douce', 'Oui, avec n’importe quel peigne', 'Non, jamais', 'Seulement les enfants'],
-                    explain: 'Avec une brosse douce, sans arracher de cheveux ; pas avec un peigne serré. Arracher des cheveux relève de « tondre » (gozez). On utilise une brosse douce, réservée au Chabbat selon beaucoup.',
+                    explain: 'Avec une brosse douce, éventuellement réservée au Chabbat, sans arracher de cheveux ; pas avec un peigne serré. Arracher des cheveux relève de « tondre » (gozez).',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 303:27 ; Yalkout Yossef',
-                    review: true,
-                    doubt: 'Usage séfarade pour le peigne et la brosse (Rav Ovadia Yossef) : à valider.'
+                    review: false
                 }
             ]
         },
@@ -4701,10 +4686,9 @@
                     id: 'pm-porter-3',
                     q: 'Sans érouv, peut-on sortir avec ses lunettes ?',
                     choices: ['Oui : on les porte comme un vêtement', 'Non, jamais', 'Seulement dans la poche', 'Seulement des lunettes de soleil'],
-                    explain: 'Ce qu’on porte sur soi comme vêtement ou accessoire habituel n’est pas « porter ». Les lunettes de vue en font partie ; ce qu’on met dans la poche, non.',
+                    explain: 'Ce qu’on porte sur soi comme vêtement n’est pas « porter ». Les lunettes de vue en font partie, et les lunettes de soleil aussi si on les porte habituellement. Celles qu’on ne met que pour lire sont plus délicates : on demande à un Rav.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 301 ; Yalkout Yossef',
-                    review: true,
-                    doubt: 'Lunettes de soleil, et lunettes qu’on n’utilise que pour lire : usage séfarade à préciser ?'
+                    review: false
                 },
                 {
                     id: 'pm-porter-4',
@@ -4822,10 +4806,9 @@
                     id: 'pm-sante-4',
                     q: 'Peut-on prendre un médicament pour un petit mal de tête le Chabbat ?',
                     choices: ['Non, pour un mal léger', 'Oui, toujours, sans restriction', 'Non, jamais, même pour un malade', 'Seulement en sirop'],
-                    explain: 'Non pour un mal léger ; un vrai malade, ou un traitement régulier, c’est autre chose : on demande à un Rav. Les Sages ont interdit les remèdes pour un simple inconfort, de peur qu’on en vienne à les préparer. Pour un malade (même sans danger) et pour un traitement qu’on prend chaque jour, il y a des permissions.',
+                    explain: 'Non pour un simple inconfort : les Sages ont interdit les remèdes dans ce cas, de peur qu’on en vienne à les préparer. Pour un malade, une douleur importante ou un traitement régulier, il y a des permissions, que Rav Ovadia Yossef distingue clairement : on demande à un Rav.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 328:1 et 328:37 ; Yalkout Yossef',
-                    review: true,
-                    doubt: 'Médicaments le Chabbat selon Rav Ovadia Yossef (douleur, traitement régulier) : formulation à valider.'
+                    review: false
                 },
                 {
                     id: 'pm-sante-5',
@@ -4845,10 +4828,9 @@
                     id: 'pm-havdala-1',
                     q: 'Quand se termine Chabbat ?',
                     choices: ['À la sortie des étoiles', 'Au coucher du soleil du samedi', 'À minuit', 'Le dimanche matin'],
-                    explain: 'On attend que trois étoiles moyennes soient visibles. Beaucoup ajoutent du temps, jusqu’à l’heure de Rabbénou Tam. L’écran Zmanim donne la fin de Chabbat pour le lieu choisi.',
-                    src: 'Choulhan Aroukh, Ora’h ’Haïm 293:2 ; Chabbat 35b',
-                    review: true,
-                    doubt: 'Usage séfarade de la fin de Chabbat (Rav Ovadia Yossef : heure des Guéonim, et Rabbénou Tam par rigueur) : formulation à valider.'
+                    explain: 'Chabbat se termine à la sortie des étoiles. Selon l’usage séfarade, on suit en général l’heure des Guéonim, et certains ajoutent du temps par rigueur, jusqu’à l’heure de Rabbénou Tam. L’écran Zmanim donne la fin de Chabbat pour le lieu choisi.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 293:2 ; Chabbat 35b ; Yalkout Yossef',
+                    review: false
                 },
                 {
                     id: 'pm-havdala-2',
@@ -5089,19 +5071,17 @@
                     id: 'yt-diaspora-3',
                     q: 'Un Israélien de passage en diaspora pendant la fête : que fait-il le deuxième jour ?',
                     choices: ['Il garde un jour', 'Il garde deux jours complets', 'Il travaille normalement, même en public', 'Il rentre en Israël'],
-                    explain: 'Il garde un jour, mais ne fait pas de travail en public le deuxième jour. Il garde l’usage de son lieu de résidence, sans se distinguer de la communauté qui l’accueille.',
+                    explain: 'Il garde un jour, mais ne fait pas de travail en public le deuxième jour. Pour la prière et les téfilines, il suit en général son propre usage, sans se distinguer publiquement de la communauté qui l’accueille.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 496:3 ; Yalkout Yossef',
-                    review: true,
-                    doubt: 'Prière et téfilines de l’Israélien en diaspora le deuxième jour (usage séfarade) : faut-il préciser ?'
+                    review: false
                 },
                 {
                     id: 'yt-diaspora-4',
                     q: 'Et un habitant de la diaspora qui passe la fête en Israël, selon Maran ?',
                     choices: ['Il garde deux jours', 'Il garde un seul jour, comme les Israéliens', 'Il ne fête pas du tout', 'Il garde trois jours'],
-                    explain: 'Il garde deux jours, selon l’usage de son lieu de résidence. Celui qui compte rentrer garde l’usage de son pays ; certains décisionnaires lui font garder un seul jour : on demande à son Rav.',
+                    explain: 'Il garde deux jours, selon l’usage de son lieu de résidence : Rav Ovadia Yossef l’enseigne même pour celui qui compte rentrer. Certains décisionnaires sont plus souples : on demande à son Rav.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 496:3 ; Yalkout Yossef',
-                    review: true,
-                    doubt: 'Visiteur de diaspora en Israël : Rav Ovadia Yossef (deux jours) et avis contraires ; formulation à valider.'
+                    review: false
                 },
                 {
                     id: 'yt-diaspora-5',
@@ -5109,8 +5089,7 @@
                     choices: ['Oui, au Kiddouch', 'Non, seulement le premier soir', 'Seulement en Israël', 'Seulement à Pessah'],
                     explain: 'Le deuxième jour de diaspora est traité comme un jour de fête à part entière : on redit Chéhé’héyanou au Kiddouch. Selon l’usage séfarade, la femme ne le dit pas à l’allumage des bougies, et répond amen au Kiddouch.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 600:2 et 661:1',
-                    review: true,
-                    doubt: 'Usage séfarade : la femme ne dit pas Chéhé’héyanou à l’allumage des bougies de fête, mais au Kiddouch (Rav Ovadia Yossef) ; à confirmer.'
+                    review: false
                 }
             ]
         },
@@ -5189,9 +5168,8 @@
                     choices: ['Jusqu’à Roch ’Hodech Av', 'Jusqu’au 17 Tamouz', 'Jusqu’au 9 Av', 'Toute l’année'],
                     explain: 'Les séfarades, suivant Maran, permettent les mariages jusqu’à Roch ’Hodech Av ; les ashkénazes s’en abstiennent dès le 17 Tamouz.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 551:2 et le Rama ; Yalkout Yossef',
-                    review: true,
-                    rite: 'sefarade',
-                    doubt: 'Mariages pendant les trois semaines selon l’usage séfarade (jusqu’à Roch ’Hodech Av) : à valider.'
+                    review: false,
+                    rite: 'sefarade'
                 },
                 {
                     id: 'j-semaines-3',
@@ -5243,10 +5221,9 @@
                     id: 'j-neufjours-2',
                     q: 'Mange-t-on de la viande pendant les neuf jours ?',
                     choices: ['Non, sauf le Chabbat', 'Oui, sans restriction', 'Seulement de la volaille', 'Seulement le 9 Av'],
-                    explain: 'L’usage est de ne manger ni viande ni vin à partir de Roch ’Hodech Av, sauf le Chabbat et lors d’un repas de mitsva (comme un siyoum).',
+                    explain: 'Selon l’usage séfarade dominant, celui de Maran, on ne mange ni viande ni vin à partir de Roch ’Hodech Av, sauf le Chabbat et certains repas de mitsva (comme un siyoum). Certaines familles ont des usages plus souples.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 551:9-10',
-                    review: true,
-                    doubt: 'Usage séfarade pour la viande : dès Roch ’Hodech Av, ou seulement la semaine du 9 Av selon certaines communautés (Yalkout Yossef) ?'
+                    review: false
                 },
                 {
                     id: 'j-neufjours-3',
@@ -5353,10 +5330,9 @@
                     id: 'j-9av-8',
                     q: 'Les femmes enceintes ou qui allaitent jeûnent-elles le 9 Av ?',
                     choices: ['Oui, sauf difficulté', 'Non, jamais', 'Seulement jusqu’à midi', 'Seulement en Israël'],
-                    explain: 'Contrairement aux petits jeûnes, le 9 Av est un jeûne strict : les femmes enceintes ou qui allaitent jeûnent, sauf malaise ou risque ; une malade ne jeûne pas. En cas de doute, on demande à un Rav.',
+                    explain: 'Le 9 Av est un jeûne strict : les femmes enceintes ou qui allaitent jeûnent, sauf malaise ou risque ; une malade ne jeûne pas. Rav Ovadia Yossef tient compte de la faiblesse, d’une grossesse difficile et de l’allaitement. Après l’accouchement, cela dépend de l’état de la femme et du délai : on demande à un Rav.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 554:5-6 ; Yalkout Yossef',
-                    review: true,
-                    doubt: 'Usage séfarade pour la femme enceinte ou qui allaite le 9 Av (Rav Ovadia Yossef, et le cas après l’accouchement) : formulation à valider.'
+                    review: false
                 }
             ]
         },
@@ -5902,7 +5878,7 @@
             points: [
                 'La femme allume, pour la paix du foyer et l’honneur de Chabbat ; au moins deux bougies.',
                 'Séfarades : la bénédiction « léhadlik ner chel Chabbat » avant d’allumer.',
-                'Après l’allumage, la femme a accueilli Chabbat.'
+                'Après l’allumage, la femme a accueilli Chabbat (sauf condition faite avant l’allumage).'
             ],
             src: 'Chabbat 23b et 25b ; Choulhan Aroukh, Ora’h ’Haïm 263'
         },
@@ -5965,7 +5941,7 @@
         'chabbat-travaux-3': {
             points: [
                 'Pas de cuisson ; plats cuits avant Chabbat gardés au chaud (dafina, ’hamin).',
-                'Sec déjà cuit : pas de recuisson ; liquide refroidi : interdit de le réchauffer (Maran).',
+                'Sec déjà cuit : pas de recuisson ; liquide refroidi sous « yad soledet bo » : on ne le réchauffe pas (Maran).',
                 'Remettre sur la plata sous conditions ; salade coupée finement juste avant le repas.'
             ],
             src: 'Choulhan Aroukh, Ora’h ’Haïm 253, 257, 318 et 321'
