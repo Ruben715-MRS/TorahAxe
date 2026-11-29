@@ -438,6 +438,14 @@ function abRender(body) {
     ul.className = 'settings-credits';
     AB_CREDITS.forEach(function (c) { const li = document.createElement('li'); li.textContent = c; ul.appendChild(li); });
     box.appendChild(ul);
+    // Les règles de confidentialité (privacy.html, publiée avec le site) : elles s'ouvrent dans le navigateur.
+    const pv = document.createElement('a');
+    pv.className = 'modal-desc';
+    pv.href = 'https://torahaxe.vercel.app/privacy.html';
+    pv.target = '_blank';
+    pv.rel = 'noopener';
+    pv.textContent = 'Règles de confidentialité ›';
+    box.appendChild(pv);
     rdGroup(body, 'À propos', box, 'Les contenus halakhiques sont à faire relire par une personne compétente avant toute décision pratique.');
     contactRender(body);
 }

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Confidentialité — TorahAxe</title>
+    <meta name="description" content="Règles de confidentialité de TorahAxe : aucune collecte, aucun compte, aucune publicité. Vos données restent sur votre appareil.">
+    <link rel="icon" href="apple_icon.jpg">
+    <style>
+        :root {
+            --bg: #F2F4F7;
+            --paper: #FFFFFF;
+            --ink: #1C2230;
+            --ink-soft: #5A6274;
+            --navy: #001a4b;
+            --gold: #9A7410;
+            --rule: #DDE2EA;
+            --box: #F6F1E3;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0E1320;
+                --paper: #161C2B;
+                --ink: #E6E9F0;
+                --ink-soft: #A3ABBD;
+                --navy: #C9D6F2;
+                --gold: #E2B53A;
+                --rule: #2A3245;
+                --box: #1F2536;
+            }
+        }
+        * { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+            padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+        }
+        main {
+            max-width: 720px;
+            margin: 24px auto 48px;
+            background: var(--paper);
+            border-radius: 18px;
+            padding: 28px 24px 20px;
+            border: 1px solid var(--rule);
+        }
+        header { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+        header img { width: 56px; height: 56px; border-radius: 13px; flex: none; }
+        h1 { margin: 0; font-size: 26px; line-height: 1.2; color: var(--navy); }
+        .date { margin: 0 0 20px; color: var(--ink-soft); font-size: 15px; }
+        h2 { margin: 30px 0 8px; font-size: 19px; color: var(--navy); }
+        p, li { margin: 0 0 10px; }
+        ul { padding-left: 20px; margin: 0 0 10px; }
+        .summary {
+            background: var(--box);
+            border-left: 4px solid var(--gold);
+            border-radius: 10px;
+            padding: 14px 16px 6px;
+            margin: 4px 0 8px;
+        }
+        a { color: var(--gold); text-underline-offset: 2px; }
+        strong { font-weight: 600; }
+        footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--ink-soft); font-size: 15px; }
+        @media (max-width: 480px) {
+            main { margin: 12px auto 32px; padding: 22px 18px 14px; }
+            h1 { font-size: 23px; }
+        }
+    </style>
+</head>
+<body>
+<main>
+    <header>
+        <img src="apple_icon.jpg" alt="">
+        <h1>Règles de confidentialité de TorahAxe</h1>
+    </header>
+    <p class="date">Dernière mise à jour : 29 novembre 2026</p>
+
+    <div class="summary">
+        <p><strong>En bref :</strong> TorahAxe ne collecte aucune donnée personnelle. Il n'y a ni compte, ni publicité, ni outil de mesure
+            d'audience, ni traçage. Tout ce que vous saisissez reste sur votre appareil.</p>
+    </div>
+
+    <h2>1. Qui est responsable de l'application</h2>
+    <p>TorahAxe est éditée par l'éditeur de l'application HistoriAxe. Pour toute question sur ces règles, écrivez à
+        <a href="mailto:historiaxe.app@gmail.com">historiaxe.app@gmail.com</a>.</p>
+
+    <h2>2. Ce que nous ne faisons pas</h2>
+    <ul>
+        <li>Aucune création de compte, aucune connexion, aucun identifiant.</li>
+        <li>Aucune donnée personnelle envoyée sur nos serveurs : nous n'en avons pas pour cela.</li>
+        <li>Aucune publicité, aucun outil de statistiques ou de mesure d'audience, aucun rapport de plantage envoyé.</li>
+        <li>Aucun traçage entre applications ou sites, aucune vente ni aucun partage de données.</li>
+    </ul>
+
+    <h2>3. Ce qui reste sur votre appareil</h2>
+    <p>Pour fonctionner, l'application garde dans son espace de stockage, <strong>sur votre appareil uniquement</strong> :</p>
+    <ul>
+        <li>vos réglages (apparence, rite, opinions des horaires, rappels choisis) et les réponses de la première ouverture (domicile en Israël
+            ou en diaspora, par exemple) ;</li>
+        <li>le lieu choisi pour les Zmanim et vos lieux favoris ;</li>
+        <li>votre progression dans l'étude et les jeux (série de jours, niveaux, révisions, position de lecture) ;</li>
+        <li>les dates personnelles que vous enregistrez (Hazkarot, anniversaires hébraïques, bar et bat-mitsva), avec les noms que vous y
+            inscrivez ;</li>
+        <li>les dates que vous saisissez dans le calcul des dates de la pureté familiale.</li>
+    </ul>
+    <p>Ces données ne quittent pas votre appareil. Les widgets de l'écran d'accueil les lisent dans un espace partagé entre l'application et
+        ses widgets, sur ce même appareil. Les noms des dates personnelles sont marqués comme privés : iOS les masque dans les widgets quand
+        l'iPhone est verrouillé.</p>
+    <p>Vous pouvez tout effacer depuis <em>Réglages › Mes données</em>, ou en supprimant l'application. La sauvegarde proposée dans les réglages
+        crée un fichier que <strong>vous</strong> enregistrez ou partagez où vous le choisissez : nous n'en recevons jamais de copie. Les
+        sauvegardes de l'appareil faites par iOS (iCloud ou ordinateur) peuvent contenir ces données, selon vos propres réglages Apple.</p>
+
+    <h2>4. Votre position</h2>
+    <p>La position sert à deux choses : calculer les horaires (Zmanim) de l'endroit où vous êtes et indiquer la direction de Jérusalem. Elle
+        n'est demandée que si vous utilisez ces fonctions, et seulement pendant l'utilisation de l'application. Vous pouvez la refuser :
+        il suffit alors de choisir un lieu dans la liste ou par une recherche. Elle se règle à tout moment dans <em>Réglages iOS › TorahAxe ›
+        Position</em>.</p>
+    <p>Les calculs se font sur l'appareil. Deux services extérieurs peuvent toutefois être interrogés, au moment où vous en avez besoin :</p>
+    <ul>
+        <li><strong>Nommer votre position.</strong> Pour afficher le nom de votre ville, des coordonnées arrondies à environ un kilomètre sont
+            envoyées à <a href="https://www.bigdatacloud.com" target="_blank" rel="noopener">BigDataCloud</a>, qui renvoie ce nom.</li>
+        <li><strong>Chercher un lieu.</strong> Le nom de lieu que vous tapez dans la recherche est envoyé à
+            <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (service de géocodage), qui renvoie les lieux
+            correspondants.</li>
+    </ul>
+    <p>Ces demandes ne contiennent aucun identifiant ni aucune autre donnée de l'application. Comme toute requête sur Internet, elles font
+        connaître à ces services l'adresse IP de votre connexion ; ils les traitent selon leurs propres règles de confidentialité. Hors
+        connexion, ces deux services ne sont simplement pas utilisés.</p>
+
+    <h2>5. Boussole et capteurs</h2>
+    <p>L'écran du Kotel utilise la boussole et les capteurs de mouvement de l'appareil pour s'orienter vers Jérusalem. Ces mesures sont lues
+        sur place, ne sont pas enregistrées et ne sont envoyées nulle part.</p>
+
+    <h2>6. Rappels</h2>
+    <p>Les rappels (bougies de Chabbat, Omer, horaires, dates personnelles…) sont des notifications locales, programmées par l'application
+        sur votre appareil. Aucun serveur de notification n'est utilisé. Vous pouvez les couper dans l'application ou dans
+        <em>Réglages iOS › Notifications</em>.</p>
+
+    <h2>7. Liens vers d'autres sites</h2>
+    <p>L'application contient des liens vers des sites extérieurs (Wikipédia, sites communautaires, l'App Store pour HistoriAxe). Ils
+        s'ouvrent dans votre navigateur ; ces sites ont leurs propres règles de confidentialité, que nous ne contrôlons pas.</p>
+
+    <h2>8. Version web</h2>
+    <p>TorahAxe existe aussi comme site web. Il est hébergé par Vercel, qui, comme tout hébergeur, traite des journaux techniques (dont
+        l'adresse IP) pour servir les pages et les protéger. Le site n'utilise pas de cookies ni d'outil de mesure d'audience ; il garde
+        dans votre navigateur les mêmes données que l'application (section 3) et une copie de ses fichiers pour fonctionner hors
+        connexion.</p>
+
+    <h2>9. Enfants</h2>
+    <p>L'application ne collecte aucune donnée, y compris celles des enfants. Elle peut être utilisée à tout âge.</p>
+
+    <h2>10. Vos droits</h2>
+    <p>Comme nous ne détenons aucune donnée vous concernant, nous n'avons rien à vous communiquer, corriger ou supprimer : vous gardez la
+        maîtrise complète de vos données sur votre appareil (section 3). Pour toute question, écrivez à
+        <a href="mailto:historiaxe.app@gmail.com">historiaxe.app@gmail.com</a>. Si vous résidez dans l'Union européenne, vous pouvez aussi
+        vous adresser à l'autorité de protection des données de votre pays (en France, la CNIL).</p>
+
+    <h2>11. Modifications</h2>
+    <p>Si ces règles changent, la nouvelle version sera publiée sur cette page avec sa date de mise à jour. Si l'application venait à
+        collecter des données, ces règles le diraient avant, et votre accord serait demandé quand la loi l'exige.</p>
+
+    <footer>TorahAxe · <a href="./">Ouvrir l'application web</a></footer>
+</main>
+</body>
+</html>
