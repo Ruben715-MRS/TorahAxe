@@ -98,6 +98,16 @@
 #screen-tool-siddur.is-reading .sd-nav { padding: 0 16px 40px; }
 .sd-section-box { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 70px); }
 
+/* --- Double-tap : les barres du haut se retirent / reviennent --- */
+#screen-tool-siddur.is-reading { touch-action: manipulation; }
+#screen-tool-siddur.is-reading .sd-readbar,
+#screen-tool-siddur.is-reading > .back-btn { transition: transform 0.22s ease, opacity 0.22s ease; }
+#screen-tool-siddur.is-reading.sd-chrome-off .sd-readbar { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+#screen-tool-siddur.is-reading.sd-chrome-off > .back-btn { transform: translateY(-80px); opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+    #screen-tool-siddur.is-reading .sd-readbar, #screen-tool-siddur.is-reading > .back-btn { transition: none; }
+}
+
 /* --- Feuilles --- */
 .sd-scrim {
     position: fixed;

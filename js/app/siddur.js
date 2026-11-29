@@ -758,6 +758,7 @@ function sdRender() {
         sdCtx = c;
     }
     if (screen) screen.classList.toggle('is-reading', sdView.mode === 'reader');
+    if (screen && sdView.mode !== 'reader') screen.classList.remove('sd-chrome-off');
     if (sdView.mode === 'reader') sdRenderReader(body);
     else sdRenderHome(body);
 }
@@ -925,6 +926,7 @@ function sdRenderHome(body) {
 function sdOpen(ids, title, trim) {
     sdView = { mode: 'reader', ids: ids, title: title, trim: trim || {} };
     sdRestoreTop = null;
+    { const sc = toolEl('screen-tool-siddur'); if (sc) sc.classList.remove('sd-chrome-off'); }
     try { localStorage.setItem(SD_LAST_KEY, JSON.stringify({ ids: ids, title: title, trim: trim || {} })); } catch (e) { /* stockage indisponible */ }
     sdRender();
     const screen = toolEl('screen-tool-siddur');
@@ -951,6 +953,30 @@ function sdBindScroll() {
         requestAnimationFrame(() => { sdScrollQueued = false; sdUpdateReadBar(); });
     }, { passive: true });
     sdScrollBound = true;
+    sdBindDoubleTap(screen);
+}
+
+// Double-tap sur le texte : les barres du haut (retour, titre, parties) se retirent ou reviennent avec un court glissement.
+let sdLastTap = { t: 0, x: 0, y: 0 };
+function sdToggleChrome() {
+    const screen = toolEl('screen-tool-siddur');
+    if (screen && sdView.mode === 'reader') screen.classList.toggle('sd-chrome-off');
+}
+function sdBindDoubleTap(screen) {
+    screen.addEventListener('pointerup', (e) => {
+        if (sdView.mode !== 'reader' || e.pointerType === 'mouse') return;
+        if (e.target.closest && e.target.closest('button, a, input, select, textarea, .sd-readbar, .sd-fab, .sd-scrim')) return;
+        const now = Date.now();
+        if (now - sdLastTap.t < 320 && Math.abs(e.clientX - sdLastTap.x) < 30 && Math.abs(e.clientY - sdLastTap.y) < 30) {
+            sdLastTap.t = 0;
+            sdToggleChrome();
+        } else sdLastTap = { t: now, x: e.clientX, y: e.clientY };
+    }, { passive: true });
+    screen.addEventListener('dblclick', (e) => {
+        if (sdView.mode !== 'reader') return;
+        if (e.target.closest && e.target.closest('button, a, input, select, textarea, .sd-readbar, .sd-fab, .sd-scrim')) return;
+        sdToggleChrome();
+    });
 }
 
 function sdShortHe(he) { return sdTitleNiqqud(String(he).split('›').pop().trim()); }
