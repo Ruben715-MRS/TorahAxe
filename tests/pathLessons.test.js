@@ -63,7 +63,6 @@ test('leçons du Chemin : la liste de relecture met les doutes en premier', () =
     assert.strictEqual(list.length, all.filter(x => x.question.review).length);
     const firstPlain = list.findIndex(x => !x.question.doubt);
     if (firstPlain >= 0) assert.ok(list.slice(firstPlain).every(x => !x.question.doubt));
-    assert.ok(list.some(x => x.question.doubt));
 });
 
 test('leçons du Chemin : l’ordre des bénédictions du matin est celui du siddour séfarade de l’application', () => {

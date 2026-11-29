@@ -1204,12 +1204,16 @@
                 {
                     id: 'h-allumage-3',
                     q: 'À quel moment allume-t-on, selon l’usage séfarade ?',
-                    choices: ['Au coucher du soleil', 'À midi', 'Juste avant d’aller dormir', 'Au lever du soleil'],
-                    explain: 'Maran fixe l’allumage à la fin du coucher du soleil ; les séfarades allument donc au coucher du soleil. Beaucoup d’ashkénazes attendent la sortie des étoiles. Celui qui n’a pas pu allumer à l’heure peut encore allumer plus tard dans la nuit, tant que des gens de la maison sont réveillés.',
+                    choices: [
+                        'À la sortie des étoiles, environ 15 minutes après le coucher du soleil',
+                        'Une heure avant le coucher du soleil',
+                        'Juste avant d’aller dormir',
+                        'Au lever du soleil'
+                    ],
+                    explain: 'Maran fixe l’allumage « à la fin du coucher du soleil », c’est-à-dire à la sortie des étoiles : environ 15 minutes après le coucher du soleil selon le Yalkout Yossef. On n’allume pas avant le coucher du soleil. Celui qui a manqué l’heure peut encore allumer avec la bénédiction tant que des gens de la maison sont réveillés.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 672:1-2 ; Yalkout Yossef',
-                    review: true,
-                    rite: 'sefarade',
-                    doubt: 'Heure d’allumage séfarade (au coucher du soleil, selon Rav Ovadia Yossef) et limite pour allumer tard avec bénédiction : à confirmer.'
+                    review: false,
+                    rite: 'sefarade'
                 },
                 {
                     id: 'h-allumage-4',
@@ -1228,10 +1232,9 @@
                         'Au-dessus de la porte, le plus haut possible',
                         'Dans un placard fermé'
                     ],
-                    explain: 'Le but est de faire connaître le miracle (pirsoumé nissa) : à l’entrée, côté gauche, pour être « entouré de mitsvot », la mézouza à droite et ’Hanouka à gauche. Celui qui habite en hauteur allume à une fenêtre qui donne sur la rue, ou à la porte de son appartement.',
+                    explain: 'Le but est de faire connaître le miracle (pirsoumé nissa) : à l’entrée, côté gauche, pour être « entouré de mitsvot », la mézouza à droite et ’Hanouka à gauche. En appartement, on privilégie une fenêtre visible depuis la rue ; sinon, la porte de l’appartement.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 671:5-7 ; Chabbat 21b-22a',
-                    review: true,
-                    doubt: 'Pour un appartement : fenêtre sur la rue ou porte de l’appartement, que préférer selon l’usage séfarade ?'
+                    review: false
                 },
                 {
                     id: 'h-allumage-6',
@@ -1250,10 +1253,9 @@
                     id: 'h-allumage-7',
                     q: 'Quel combustible est le meilleur pour la ’hanoukia ?',
                     choices: ['L’huile d’olive', 'La paraffine', 'L’électricité', 'Le gaz'],
-                    explain: 'Toutes les huiles et les mèches conviennent, mais l’huile d’olive est la meilleure : elle rappelle le miracle et donne une flamme claire. Une ampoule électrique ne permet pas de faire la mitsva.',
-                    src: 'Choulhan Aroukh, Ora’h ’Haïm 673:1',
-                    review: true,
-                    doubt: 'Formulation sur l’ampoule électrique (pas de mitsva selon l’usage séfarade ; un malade à l’hôpital, par exemple) : à valider.'
+                    explain: 'Toutes les huiles et les mèches conviennent, mais l’huile d’olive est la meilleure : elle rappelle le miracle et donne une flamme claire. Sur une ampoule électrique, on ne dit pas la bénédiction ; en cas de nécessité (un malade à l’hôpital, par exemple), on peut l’allumer sans bénédiction, pour rappeler le miracle.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 673:1 ; Yalkout Yossef',
+                    review: false
                 },
                 {
                     id: 'h-allumage-8',
@@ -1345,17 +1347,16 @@
                 },
                 {
                     id: 'h-berakhot-7',
-                    q: 'Comment place-t-on et allume-t-on les lumières, selon l’usage expliqué dans TorahAxe ?',
+                    q: 'Comment place-t-on et allume-t-on les lumières ?',
                     choices: [
                         'On les place de droite à gauche et l’on commence par la plus récente, à gauche',
                         'On les place de gauche à droite et l’on commence par la plus ancienne',
                         'On allume toujours de droite à gauche',
                         'L’ordre n’a aucune importance'
                     ],
-                    explain: 'Le premier soir, la lumière est à droite ; chaque soir on en ajoute une à sa gauche, et l’on commence par celle du jour, qui rappelle que le miracle a grandi.',
-                    src: 'Rama, Ora’h ’Haïm 676:5 ; Michna Beroura 676',
-                    review: true,
-                    doubt: 'Ordre de placement et d’allumage selon l’usage séfarade (Maran 676:5, Kaf Ha’haïm, Yalkout Yossef) : est-ce bien le même que celui du Rama ? L’écran ’Hanouka de l’application l’enseigne déjà ainsi.'
+                    explain: 'Le premier soir, la lumière est à l’extrême droite ; chaque soir on en ajoute une à sa gauche, et l’on allume de gauche à droite en commençant par celle du jour, qui rappelle que le miracle a grandi. Maran et le Rama s’accordent sur ce point.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 676:5 et le Rama',
+                    review: false
                 }
             ]
         },
@@ -1393,19 +1394,17 @@
                         'On le repousse au dimanche',
                         'On ne jeûne pas cette année'
                     ],
-                    explain: 'Les autres petits jeûnes sont déplacés s’ils tombent un Chabbat ; le 10 Tévet, lui, peut tomber un vendredi et se jeûne alors jusqu’à la nuit, même après l’entrée de Chabbat. Il ne tombe jamais un Chabbat.',
-                    src: 'Choulhan Aroukh, Ora’h ’Haïm 550:3 ; Michna Beroura 550',
-                    review: true,
-                    doubt: 'Référence exacte (550:3, ou Michna Beroura et Avoudraham) pour le jeûne du vendredi jusqu’à la nuit.'
+                    explain: 'Les autres petits jeûnes sont déplacés s’ils tombent un Chabbat ; le 10 Tévet, lui, n’est ni avancé ni repoussé. S’il tombe un vendredi, on jeûne jusqu’à la sortie des étoiles et l’on rompt le jeûne avec le Kiddouch du vendredi soir. Il ne tombe jamais un Chabbat.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 550:3 ; Michna Beroura 550:3',
+                    review: false
                 },
                 {
                     id: 'h-tevet-4',
                     q: 'Qui est dispensé du jeûne du 10 Tévet ?',
                     choices: ['Les femmes enceintes ou qui allaitent, et les malades', 'Personne', 'Les hommes de plus de 60 ans', 'Ceux qui travaillent'],
-                    explain: 'Les petits jeûnes ne s’imposent pas à la femme enceinte ou qui allaite, ni au malade. Ceux qui ne jeûnent pas mangent avec discrétion.',
-                    src: 'Choulhan Aroukh, Ora’h ’Haïm 550:1 et 554:5 ; Yalkout Yossef',
-                    review: true,
-                    doubt: 'Usage séfarade pour la femme enceinte ou qui allaite aux petits jeûnes (dispense complète ?), et pour le malade léger, comme au jeûne d’Esther.'
+                    explain: 'La dispense est particulièrement claire pour la femme qui allaite. La femme enceinte est aussi dispensée selon l’usage séfarade, surtout en cas de malaise ; le malade l’est si le jeûne risque de lui nuire. En cas de doute, on demande à un rabbin. Ceux qui ne jeûnent pas mangent avec discrétion.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 550:1 ; Yalkout Yossef',
+                    review: false
                 },
                 {
                     id: 'h-tevet-5',
@@ -1692,8 +1691,8 @@
         'hanouka-2': {
             points: [
                 'Une lumière de plus chaque soir ; chez les séfarades, le chef de famille allume pour toute la maison.',
-                'Au coucher du soleil (usage séfarade), avec de quoi brûler une demi-heure après la sortie des étoiles.',
-                'À l’entrée, à gauche, face à la mézouza, ou à une fenêtre sur la rue ; huile d’olive de préférence.',
+                'À la sortie des étoiles, environ 15 minutes après le coucher du soleil (usage séfarade), avec de quoi brûler une demi-heure.',
+                'À l’entrée, à gauche, face à la mézouza ; en appartement, à une fenêtre visible de la rue. Huile d’olive de préférence ; une ampoule, sans bénédiction et seulement par nécessité.',
                 'On ne se sert pas des lumières (d’où le chamach). Vendredi : ’Hanouka avant les bougies de Chabbat.'
             ],
             src: 'Choulhan Aroukh, Ora’h ’Haïm 671 à 679'
@@ -1709,7 +1708,7 @@
         'hanouka-4': {
             points: [
                 'Le 10 Tévet rappelle le début du siège de Jérusalem par Nabuchodonosor.',
-                'Jeûne de l’aube à la sortie des étoiles ; s’il tombe un vendredi, on jeûne jusqu’à la nuit.',
+                'Jeûne de l’aube à la sortie des étoiles ; s’il tombe un vendredi, on jeûne jusqu’au Kiddouch du soir.',
                 'Anénou dans la Amida, lecture de Vaye’hal ; en Israël, Kaddich général pour les victimes de la Shoah.'
             ],
             src: 'Melakhim II 25:1 ; Choulhan Aroukh, Ora’h ’Haïm 549 et 550'
