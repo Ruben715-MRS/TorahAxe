@@ -124,6 +124,17 @@ test('leçons du Chemin : la Amida suit le siddour séfarade de l’application'
     assert.ok(birkhot.includes('האשה מברכת ללא שם ומלכות'));
 });
 
+test('leçons du Chemin : le Birkat haMazon suit le siddour séfarade de l’application', () => {
+    const plain = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'siddur', 'birkat-hamazon.json'), 'utf8')).segments.join('\n').replace(/<[^>]+>/g, '').replace(/[\u0591-\u05C7]/g, '');
+    const q = L.set('ta-pain').questions.find(x => x.type === 'ordre');
+    const markers = ['מים אחרונים', 'שאכלנו משלו', 'הזן את הכל', 'על הארץ ועל המזון', 'בונה ירושלים', 'הטוב והמטיב'];
+    assert.strictEqual(q.steps.length, markers.length);
+    const at = markers.map(m => { const i = plain.indexOf(m); assert.ok(i >= 0, m); return i; });
+    assert.deepStrictEqual(at, at.slice().sort((x, y) => x - y));
+    // « Amen » à voix basse après sa propre bénédiction Boné Yerouchalayim.
+    assert.ok(plain.includes('בונה ירושלים ואומר בלחש אמן'));
+});
+
 test('leçons du Chemin : la liste de relecture publiée est à jour (node scripts/path_review.js)', () => {
     const doc = fs.readFileSync(path.join(__dirname, '..', 'docs', 'le-chemin-relecture.md'), 'utf8');
     const { render } = require('../scripts/path_review.js');

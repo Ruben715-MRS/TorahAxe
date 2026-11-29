@@ -86,7 +86,16 @@
             ],
             boss: { title: 'Le service du cœur', stages: [lesson(['pr-trois', 'pr-chema', 'pr-amida', 'pr-amen', 'pr-femmes'], BOSS_TAKE)] }
         },
-        { id: 'table', arc: 'journee', icon: '🍞', title: 'À table', soon: true, levels: ['Les six bénédictions', 'Qui passe en premier ?', 'Les bénédictions finales', 'Le pain et le Birkat haMazon'] },
+        {
+            id: 'table', arc: 'journee', icon: '🍞', title: 'À table',
+            levels: [
+                { title: 'Les six bénédictions', stages: [lesson('ta-six'), game('blessgame', 'all', 3)] },
+                { title: 'Qui passe en premier ?', stages: [lesson('ta-ordre')] },
+                { title: 'Les bénédictions finales', stages: [lesson('ta-finales')] },
+                { title: 'Le pain et le Birkat haMazon', stages: [lesson('ta-pain')] }
+            ],
+            boss: { title: 'Un repas béni', stages: [lesson(['ta-six', 'ta-ordre', 'ta-finales', 'ta-pain'], 8), game('blessgame', 'all', 2)] }
+        },
         { id: 'etude', arc: 'journee', icon: '📖', title: 'L’étude et le soir', soon: true, levels: ['L’obligation d’étudier', 'Respecter les livres saints', 'Le Chéma du coucher'] },
 
         { id: 'chabbat-accueil', arc: 'chabbat', icon: '🕯️', title: 'Accueillir Chabbat', soon: true, levels: ['Préparer Chabbat', 'Les bougies', 'Le Kiddouch', 'Les repas', 'Un jour à part'] },

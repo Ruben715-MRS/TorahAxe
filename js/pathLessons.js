@@ -2851,11 +2851,10 @@
                     id: 'pr-trois-4',
                     q: 'Jusqu’à quand peut-on prier Min’ha, selon l’usage séfarade ?',
                     choices: ['Jusqu’au coucher du soleil', 'Jusqu’à minuit', 'Jusqu’à midi', 'Jusqu’à la sortie des étoiles, sans limite'],
-                    explain: 'Min’ha commence une demi-heure après midi (Min’ha guedola). Selon Maran et l’usage séfarade, on la termine avant le coucher du soleil.',
-                    src: 'Choulhan Aroukh, Ora’h ’Haïm 233:1 ; Yalkout Yossef',
-                    review: true,
-                    rite: 'sefarade',
-                    doubt: 'Limite de Min’ha selon l’usage séfarade : avant le coucher du soleil a priori, et a posteriori jusqu’à environ 13 minutes après (Yalkout Yossef) ? Faut-il le dire ?'
+                    explain: 'Min’ha commence une demi-heure après midi (Min’ha guedola). L’idéal, selon Maran et l’usage séfarade, est de la prier avant le coucher du soleil ; a posteriori, selon le Yalkout Yossef, on peut encore la dire jusqu’à environ 13 minutes et demie après le coucher du soleil, mais pas au-delà. Le plus sûr est de commencer avant le coucher du soleil.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 233:1 ; Yalkout Yossef 233:3',
+                    review: false,
+                    rite: 'sefarade'
                 },
                 {
                     id: 'pr-trois-5',
@@ -3052,11 +3051,10 @@
                     id: 'pr-amida-8',
                     q: 'Dans le siddour séfarade, quelle bénédiction dit-on en hiver pour demander la pluie ?',
                     choices: ['« Barekh ’alénou »', '« Barkhénou »', '« Machiv haroua’h »', '« Ya’alé véyavo »'],
-                    explain: 'Les séfarades disent « Barkhénou » en été et « Barekh ’alénou » en hiver. En Israël, on commence le 7 ’Hechvan ; en diaspora, soixante jours après l’équinoxe d’automne, vers le 4 ou 5 décembre. Celui qui s’est trompé en hiver recommence cette bénédiction.',
+                    explain: 'Les séfarades disent « Barkhénou » en été et « Barekh ’alénou… véten tal oumatar livrakha » en hiver. En Israël, on commence le 7 ’Hechvan ; en diaspora, soixante jours après l’équinoxe d’automne, vers le 4 ou 5 décembre. Celui qui a dit « Barkhénou » en hiver recommence « Barekh ’alénou » depuis son début ; s’il a déjà conclu la bénédiction, il demande la pluie avant « Chéma kolénou », et au-delà il demande à son Rav s’il doit reprendre la Amida.',
                     src: 'Siddour Edot haMizra’h (Amida) ; Choulhan Aroukh, Ora’h ’Haïm 117:1 et 117:5',
-                    review: true,
-                    rite: 'sefarade',
-                    doubt: 'Règle de l’erreur (Barkhénou dit en hiver) : jusqu’où revient-on selon Maran et le Yalkout Yossef ?'
+                    review: false,
+                    rite: 'sefarade'
                 }
             ]
         },
@@ -3158,11 +3156,10 @@
                         'Seulement Arvit',
                         'Aucune, seulement des Psaumes'
                     ],
-                    explain: 'Les femmes ont accepté Cha’harit et Min’ha ; Arvit, à l’origine facultative, ne s’impose pas à elles. Celle qui ne peut pas dire toute la Amida dit au moins une prière avec louange, demande et remerciement.',
+                    explain: 'Selon Rav Ovadia Yossef, la femme dit Cha’harit et Min’ha ; Arvit n’est pas une obligation pour elle. Une femme très occupée dit au minimum les bénédictions du matin, les bénédictions de la Torah et la Amida, et il est recommandé d’ajouter le Chéma.',
                     src: 'Michna Beroura 106:4 ; Yalkout Yossef',
-                    review: true,
-                    rite: 'sefarade',
-                    doubt: 'Obligation de la femme séfarade : Cha’harit et Min’ha (Rav Ovadia Yossef), et le minimum pour une femme très occupée (Birkhot ha-cha’har et une demande) : formulation à valider.'
+                    review: false,
+                    rite: 'sefarade'
                 },
                 {
                     id: 'pr-femmes-3',
@@ -3321,6 +3318,297 @@
                     choices: ['Il tourne son visage vers le mur', 'Il monte sur le toit', 'Il jeûne quarante jours', 'Il part au désert'],
                     explain: '« ’Hizkiyahou tourna son visage vers le mur et pria » : D.ieu lui ajoute quinze années de vie.',
                     src: 'Yecha’ya 38:2-5',
+                    review: true
+                }
+            ]
+        },
+
+        // =====================================================================================================================================
+        // À TABLE (arc « Ma journée ») · Choulhan Aroukh, Ora’h ’Haïm 158 à 216
+        // =====================================================================================================================================
+        'ta-six': {
+            title: 'Les six bénédictions',
+            questions: [
+                {
+                    id: 'ta-six-1',
+                    q: 'Pourquoi dit-on une bénédiction avant de manger ?',
+                    choices: [
+                        'Il est interdit de profiter de ce monde sans bénir D.ieu',
+                        'Pour que la nourriture soit cachère',
+                        'Pour avoir plus d’appétit',
+                        'Seulement par politesse envers l’hôte'
+                    ],
+                    explain: '« À l’Éternel la terre et tout ce qu’elle contient » : en bénissant, on reconnaît que tout vient de D.ieu, et l’on reçoit la permission d’en profiter.',
+                    src: 'Berakhot 35a ; Téhilim 24:1',
+                    review: true
+                },
+                {
+                    id: 'ta-six-2',
+                    q: 'Qu’est-ce qui distingue un fruit « de l’arbre » (Haets) d’un fruit « de la terre » (Haadama) ?',
+                    choices: [
+                        'L’arbre garde son tronc d’une année à l’autre et redonne des fruits',
+                        'La taille de la plante',
+                        'La couleur du fruit',
+                        'Le prix du fruit'
+                    ],
+                    explain: 'Une plante dont les branches restent et refleurissent chaque année est un arbre ; une plante qui repart de la racine est « de la terre ». C’est pourquoi la fraise est Haadama.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 203:2',
+                    review: true
+                },
+                {
+                    id: 'ta-six-3',
+                    q: 'Quelle bénédiction dit-on sur un verre d’eau, quand on a soif ?',
+                    choices: ['Chéhakol', 'Haadama', 'Aucune', 'Haguefen'],
+                    explain: 'Chéhakol, comme sur toute boisson autre que le vin. Celui qui boit de l’eau sans soif, pour avaler un médicament par exemple, ne dit pas de bénédiction.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 204:7',
+                    review: true
+                },
+                {
+                    id: 'ta-six-4',
+                    q: 'Un plat mélange un aliment principal et un accompagnement. Sur quoi dit-on la bénédiction ?',
+                    choices: [
+                        'Sur l’aliment principal : l’accompagnement est couvert par lui',
+                        'Sur chaque ingrédient séparément',
+                        'Sur l’ingrédient le plus cher',
+                        'Sur l’ingrédient le plus petit'
+                    ],
+                    explain: 'C’est la règle de l’essentiel et de l’accessoire (ikar et tafel) : la bénédiction de l’essentiel couvre ce qui l’accompagne.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 212:1',
+                    review: true
+                },
+                {
+                    id: 'ta-six-5',
+                    q: 'Quelqu’un a dit Chéhakol sur une pomme, par erreur. Est-il quitte ?',
+                    choices: [
+                        'Oui, a posteriori : Chéhakol couvre tout',
+                        'Non, il doit redire Haets',
+                        'Seulement si la pomme était cuite',
+                        'Non, il ne peut plus manger de pomme ce jour-là'
+                    ],
+                    explain: 'Chéhakol, « tout existe par Sa parole », vaut a posteriori pour tout aliment. De même, Haadama dit sur un fruit de l’arbre est valable, mais pas l’inverse.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 206:1',
+                    review: true
+                },
+                {
+                    id: 'ta-six-6',
+                    q: 'Peut-on parler entre la bénédiction et la première bouchée ?',
+                    choices: ['Non : on mange aussitôt', 'Oui, sans problème', 'Seulement pour souhaiter bon appétit', 'Seulement en hébreu'],
+                    explain: 'La bénédiction se rapporte à ce que l’on va manger : on ne s’interrompt pas avant d’avoir goûté. On tient l’aliment en main en disant la bénédiction.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 206:3-4',
+                    review: true
+                }
+            ]
+        },
+
+        'ta-ordre': {
+            title: 'Qui passe en premier ?',
+            questions: [
+                {
+                    id: 'ta-ordre-1',
+                    type: 'ordre',
+                    q: 'Plusieurs aliments sont sur la table. Remettez les bénédictions dans leur ordre de priorité.',
+                    steps: ['Hamotsi', 'Mezonot', 'Haguefen', 'Haets', 'Haadama', 'Chéhakol'],
+                    explain: 'Du plus précis au plus général : le pain, les céréales, le vin, les fruits de l’arbre, ceux de la terre, puis le reste. Chez les séfarades, cet ordre prime sur l’aliment que l’on préfère.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 211 ; Michna Beroura 211 ; Yalkout Yossef',
+                    review: true,
+                    rite: 'sefarade',
+                    doubt: 'Usage séfarade : l’ordre des bénédictions prime-t-il toujours sur l’aliment préféré (’haviv), y compris entre Haets et Haadama ?'
+                },
+                {
+                    id: 'ta-ordre-2',
+                    q: 'Quelles sont les sept espèces dont la Terre d’Israël est louée ?',
+                    choices: [
+                        'Blé, orge, raisin, figue, grenade, olive, datte',
+                        'Blé, riz, maïs, pomme, poire, orange, citron',
+                        'Orge, avoine, seigle, épeautre, blé, millet, sorgho',
+                        'Raisin, olive, amande, noix, pistache, pomme, datte'
+                    ],
+                    explain: '« Un pays de blé et d’orge, de vigne, de figuier et de grenadier, un pays d’olivier à huile et de miel » (le miel des dattes).',
+                    src: 'Devarim 8:8',
+                    review: true
+                },
+                {
+                    id: 'ta-ordre-3',
+                    q: 'Deux fruits de même bénédiction, une datte et une pomme : sur lequel dit-on Haets ?',
+                    choices: [
+                        'Sur la datte, l’une des sept espèces',
+                        'Sur la pomme, plus courante',
+                        'Sur le plus gros',
+                        'On dit deux fois Haets'
+                    ],
+                    explain: 'À bénédiction égale, un fruit des sept espèces passe d’abord ; une seule bénédiction couvre ensuite les deux.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 211:1',
+                    review: true
+                },
+                {
+                    id: 'ta-ordre-4',
+                    q: 'Entre une datte et une figue, laquelle a la priorité ?',
+                    choices: [
+                        'La datte : elle est plus proche du mot « pays » dans le verset',
+                        'La figue : elle est citée en premier',
+                        'Celle qu’on préfère',
+                        'Aucune différence'
+                    ],
+                    explain: 'Le verset dit deux fois « pays » : ce qui en est le plus proche passe d’abord. Olive et datte suivent le second « pays », la figue vient loin après le premier.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 211:4 ; Berakhot 41b',
+                    review: true
+                },
+                {
+                    id: 'ta-ordre-5',
+                    q: 'Pendant un repas avec du pain, dit-on une bénédiction sur la viande ou les légumes ?',
+                    choices: [
+                        'Non : Hamotsi couvre tout ce qui fait partie du repas',
+                        'Oui, une sur chaque plat',
+                        'Seulement sur la viande',
+                        'Seulement sur les légumes'
+                    ],
+                    explain: 'Le pain est l’essentiel du repas. Le vin et les fruits du dessert, qui ne font pas partie du repas, demandent en revanche leur propre bénédiction.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 174:1 et 177:1',
+                    review: true
+                }
+            ]
+        },
+
+        'ta-finales': {
+            title: 'Les bénédictions finales',
+            questions: [
+                {
+                    id: 'ta-finales-1',
+                    q: 'D’où vient l’obligation de bénir après avoir mangé du pain ?',
+                    choices: [
+                        'De la Torah : « tu mangeras, tu te rassasieras, et tu béniras »',
+                        'D’une décision des Sages seulement',
+                        'D’une coutume de Babylone',
+                        'Du livre des Psaumes'
+                    ],
+                    explain: 'Le Birkat haMazon est une mitsva de la Torah quand on est rassasié ; les Sages l’ont étendue dès un kazayit de pain.',
+                    src: 'Devarim 8:10 ; Berakhot 20b',
+                    review: true
+                },
+                {
+                    id: 'ta-finales-2',
+                    q: 'Quelle bénédiction finale dit-on après un gâteau (Mezonot) ?',
+                    choices: ['Al hami’hya', 'Boré néfachot', 'Le Birkat haMazon', 'Aucune'],
+                    explain: 'Al hami’hya est une bénédiction « résumé » des trois premières du Birkat haMazon ; on la dit aussi, avec ses variantes, après le vin (al haguéfen) et les fruits des sept espèces (al ha’èts).',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 208',
+                    review: true
+                },
+                {
+                    id: 'ta-finales-3',
+                    q: 'Quelle bénédiction finale dit-on après une pomme ou un morceau de fromage ?',
+                    choices: ['Boré néfachot', 'Al ha’èts', 'Al hami’hya', 'Le Birkat haMazon'],
+                    explain: 'Après les aliments qui ne sont ni du pain, ni des sept espèces, ni des céréales, on dit Boré néfachot.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 207:1',
+                    review: true
+                },
+                {
+                    id: 'ta-finales-4',
+                    q: 'Quelle quantité faut-il manger pour dire une bénédiction finale ?',
+                    choices: [
+                        'Un kazayit (le volume d’une olive), mangé en peu de temps',
+                        'N’importe quelle quantité',
+                        'Un repas complet',
+                        'Au moins un kilo'
+                    ],
+                    explain: 'Pour un aliment, un kazayit mangé dans le temps de manger un petit morceau de pain ; pour une boisson, un révi’it. Les équivalences en grammes varient selon les avis : on demande à son Rav.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 210:1',
+                    review: true
+                },
+                {
+                    id: 'ta-finales-5',
+                    q: 'Où dit-on le Birkat haMazon ?',
+                    choices: ['À l’endroit où l’on a mangé', 'N’importe où, plus tard dans la journée', 'Seulement à la synagogue', 'Dehors'],
+                    explain: 'On bénit là où l’on a mangé, assis. Celui qui est parti sans bénir revient à sa place, s’il le peut.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 183:9 et 184:1',
+                    review: true
+                },
+                {
+                    id: 'ta-finales-6',
+                    q: 'Jusqu’à quand peut-on encore dire la bénédiction finale ?',
+                    choices: [
+                        'Tant que l’on n’a pas commencé à digérer, c’est-à-dire tant qu’on n’a pas faim de nouveau',
+                        'Jusqu’au lendemain matin',
+                        'Pendant cinq minutes seulement',
+                        'Jusqu’à la prière suivante'
+                    ],
+                    explain: 'Passé ce délai, on ne peut plus bénir. Beaucoup l’estiment à 72 minutes pour un petit repas ; mieux vaut bénir sans attendre.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 184:5 ; Michna Beroura 184',
+                    review: true,
+                    doubt: 'Délai de 72 minutes selon l’usage séfarade (Yalkout Yossef) : à valider.'
+                }
+            ]
+        },
+
+        'ta-pain': {
+            title: 'Le pain et le Birkat haMazon',
+            questions: [
+                {
+                    id: 'ta-pain-1',
+                    q: 'Avant de manger le pain après Hamotsi, on a l’usage de…',
+                    choices: ['Le tremper dans le sel', 'Le tremper dans le vin', 'Le couper en sept', 'Le saupoudrer de sucre'],
+                    explain: 'La table est comparée à l’autel du Temple, où toute offrande était salée.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 167:5 ; Vayikra 2:13',
+                    review: true
+                },
+                {
+                    id: 'ta-pain-2',
+                    q: 'Combien de bénédictions compte le Birkat haMazon ?',
+                    choices: ['Quatre', 'Trois', 'Sept', 'Dix-huit'],
+                    explain: 'Trois viennent de la Torah (la nourriture, la terre, Jérusalem) ; la quatrième, « Hatov véhamétiv », a été ajoutée après la tragédie de Bétar.',
+                    src: 'Berakhot 48b',
+                    review: true
+                },
+                {
+                    id: 'ta-pain-3',
+                    type: 'ordre',
+                    q: 'Remettez dans l’ordre la fin du repas, selon le siddour séfarade.',
+                    steps: ['Mayim a’haronim', 'Le zimoun (à trois ou plus)', 'Hazan èt hakol', 'Al haarets véal hamazon', 'Boné Yerouchalayim', 'Hatov véhamétiv'],
+                    explain: 'On se lave le bout des doigts, on s’invite à bénir si l’on est trois, puis les quatre bénédictions : la nourriture, la terre, Jérusalem, la bonté de D.ieu.',
+                    src: 'Siddour Edot haMizra’h (Birkat haMazon) ; Berakhot 48b',
+                    review: true,
+                    rite: 'sefarade'
+                },
+                {
+                    id: 'ta-pain-4',
+                    q: 'Selon l’usage séfarade, les mayim a’haronim (eau de la fin du repas) sont-ils obligatoires ?',
+                    choices: [
+                        'Oui, on y tient strictement, selon le Choulhan Aroukh et la Kabbale',
+                        'Non, c’est seulement une coutume ashkénaze',
+                        'Seulement le Chabbat',
+                        'Seulement pour les Cohanim'
+                    ],
+                    explain: 'Maran les présente comme une obligation ; les séfarades y sont très attentifs. Beaucoup d’ashkénazes s’en montrent moins stricts aujourd’hui.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 181:1 ; ’Houlin 105a',
+                    review: true,
+                    rite: 'sefarade'
+                },
+                {
+                    id: 'ta-pain-5',
+                    q: 'À partir de combien d’hommes fait-on le zimoun, l’invitation à bénir ?',
+                    choices: ['Trois ; à dix, on ajoute « Elohénou »', 'Deux', 'Dix seulement', 'Sept'],
+                    explain: 'Trois hommes qui ont mangé ensemble s’invitent à bénir ; à dix, on mentionne le Nom de D.ieu : « Bénissons notre D.ieu dont nous avons mangé ».',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 192:1 ; Berakhot 45a',
+                    review: true
+                },
+                {
+                    id: 'ta-pain-6',
+                    q: 'Des gâteaux (Mezonot) mangés en grande quantité, comme un vrai repas : quelle bénédiction ?',
+                    choices: [
+                        'Hamotsi et le Birkat haMazon, comme pour du pain',
+                        'Mezonot et Al hami’hya, quelle que soit la quantité',
+                        'Chéhakol',
+                        'Aucune'
+                    ],
+                    explain: 'Celui qui en fait la base d’un repas (kéviat séouda) les traite comme du pain : ablution, Hamotsi et Birkat haMazon. La quantité exacte se demande à un Rav.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 168:6',
+                    review: true
+                },
+                {
+                    id: 'ta-pain-7',
+                    q: 'Comment répond-on après sa propre bénédiction « Boné Yerouchalayim » ?',
+                    choices: ['On dit « amen » à voix basse', 'On ne dit rien', 'On dit « Baroukh hou »', 'On chante Hatikva'],
+                    explain: 'C’est la seule bénédiction après laquelle on répond amen à sa propre bénédiction : elle clôt la partie qui vient de la Torah. Le siddour séfarade le note.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 188:1 ; Berakhot 45b ; Siddour Edot haMizra’h',
                     review: true
                 }
             ]
@@ -3636,7 +3924,7 @@
         'priere-1': {
             points: [
                 'Cha’harit, Min’ha, Arvit : instituées par Avraham, Its’hak et Ya’akov, à la place des sacrifices quotidiens.',
-                'Cha’harit jusqu’à la fin de la 4e heure ; Min’ha jusqu’au coucher du soleil (usage séfarade).',
+                'Cha’harit jusqu’à la fin de la 4e heure ; Min’ha avant le coucher du soleil (a posteriori, jusqu’à environ 13 min 30 après).',
                 'Prier avec un minyan, tourné vers Jérusalem. Une Amida manquée se compense à la suivante.'
             ],
             src: 'Berakhot 26b ; Choulhan Aroukh, Ora’h ’Haïm 89 à 108 et 233'
@@ -3668,7 +3956,7 @@
         'priere-5': {
             points: [
                 'Les femmes doivent prier : la prière est une demande de miséricorde.',
-                'Usage séfarade : Cha’harit et Min’ha ; le premier verset du Chéma.',
+                'Usage séfarade : Cha’harit et Min’ha ; au minimum, bénédictions du matin, de la Torah et la Amida ; le premier verset du Chéma.',
                 '’Hanna, modèle de la prière à voix basse ; « ché’assani kirtsono » sans le Nom divin.'
             ],
             src: 'Berakhot 20b et 31a ; Choulhan Aroukh, Ora’h ’Haïm 70 et 106'
@@ -3687,6 +3975,39 @@
                 'La prière est « le service du cœur ».'
             ],
             src: 'Bamidbar 12:13 ; Devarim Rabba 11:10 ; Daniel 6:11 ; Ta’anit 2a'
+        },
+        'table-1': {
+            points: [
+                'On ne profite pas de ce monde sans bénir : Hamotsi, Mezonot, Haguefen, Haets, Haadama, Chéhakol.',
+                'L’arbre garde son tronc d’année en année ; sinon, Haadama.',
+                'Sur un plat composé, la bénédiction de l’essentiel ; Chéhakol vaut a posteriori pour tout.',
+                'Pas d’interruption entre la bénédiction et la première bouchée.'
+            ],
+            src: 'Berakhot 35a ; Choulhan Aroukh, Ora’h ’Haïm 203 à 212'
+        },
+        'table-2': {
+            points: [
+                'Priorité : Hamotsi, Mezonot, Haguefen, Haets, Haadama, Chéhakol.',
+                'À bénédiction égale, les sept espèces d’abord, et parmi elles les plus proches du mot « pays ».',
+                'Dans un repas avec du pain, Hamotsi couvre les plats ; pas le vin ni le dessert.'
+            ],
+            src: 'Devarim 8:8 ; Choulhan Aroukh, Ora’h ’Haïm 174, 177 et 211'
+        },
+        'table-3': {
+            points: [
+                'Après le pain, le Birkat haMazon (de la Torah) ; après céréales, vin et sept espèces, Al hami’hya et ses variantes ; sinon, Boré néfachot.',
+                'Il faut avoir mangé un kazayit, ou bu un révi’it, en peu de temps.',
+                'On bénit sur place, tant qu’on n’a pas recommencé à avoir faim.'
+            ],
+            src: 'Devarim 8:10 ; Choulhan Aroukh, Ora’h ’Haïm 183 à 210'
+        },
+        'table-4': {
+            points: [
+                'Le pain trempé dans le sel ; des gâteaux qui forment un repas se traitent comme du pain.',
+                'Mayim a’haronim (strictement chez les séfarades), zimoun à trois, « Elohénou » à dix.',
+                'Quatre bénédictions : la nourriture, la terre, Jérusalem (« amen » à voix basse), Hatov véhamétiv.'
+            ],
+            src: 'Berakhot 45-48 ; Choulhan Aroukh, Ora’h ’Haïm 167 à 192'
         }
     };
 

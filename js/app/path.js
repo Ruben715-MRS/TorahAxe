@@ -381,7 +381,8 @@ function pathCloseSheet() {
 // Les jeux existants qui fournissent des questions à un niveau (même format que js/quizCore.js).
 const PATH_PROVIDERS = {
     trgame: (section, take, rng) => TransmissionGameCore.createGame({ section: section, rounds: take, rng: rng }).questions,
-    authgame: (section, take, rng) => AuthorGameCore.createGame({ section: section, rounds: take, rng: rng }).questions
+    authgame: (section, take, rng) => AuthorGameCore.createGame({ section: section, rounds: take, rng: rng }).questions,
+    blessgame: (section, take, rng) => BlessGameCore.createGame({ section: section, rounds: take, rng: rng }).questions
 };
 
 function pathStartLevel(levelId) {
@@ -429,6 +430,10 @@ function pathRender() {
             document.getElementById('path-question').textContent = t('trgame.ask_' + raw.type);
             word.textContent = raw.shown;
             he.textContent = raw.shownHe || '';
+        } else if (q.game === 'blessgame') {
+            document.getElementById('path-question').textContent = t('blessgame.ask_' + raw.type);
+            word.textContent = raw.type === 'blessing' ? raw.food.shown : raw.type === 'food' ? raw.fr : '';
+            he.textContent = raw.type === 'food' ? raw.he : '';
         } else if (q.game === 'authgame') {
             const ask = raw.type === 'oldest' ? (raw.last ? 'ask_newest' : 'ask_oldest') : 'ask_' + raw.type;
             document.getElementById('path-question').textContent = t('authgame.' + ask);
@@ -451,6 +456,7 @@ function pathAnswer(choice) {
     if (q.kind === 'jeu') {
         if (q.game === 'trgame' && typeof trgameInfo === 'function') info = trgameInfo(q.raw);
         else if (q.game === 'authgame' && typeof authgameInfo === 'function') info = authgameInfo(q.raw);
+        else if (q.game === 'blessgame' && typeof blessgameInfo === 'function') info = blessgameInfo(q.raw);
         else info = { line: t('path.answer_was', { answer: q.options[q.answer].label }) };
     }
     QuizUI.resolve('path', run, q, choice, info);

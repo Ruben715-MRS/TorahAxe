@@ -6,13 +6,17 @@ const P = require('../js/pathCore.js');
 const L = require('../js/pathLessons.js');
 const C = require('../js/hebrewCalendarCore.js');
 const T = require('../js/transmissionGameCore.js');
+const B = require('../js/blessGameCore.js');
 
 // Un générateur déterministe, pour des tirages reproductibles.
 function seeded(seed) {
     let s = seed >>> 0;
     return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
 }
-const providers = { trgame: (section, take, rng) => T.createGame({ section, rounds: take, rng }).questions };
+const providers = {
+    trgame: (section, take, rng) => T.createGame({ section, rounds: take, rng }).questions,
+    blessgame: (section, take, rng) => B.createGame({ section, rounds: take, rng }).questions
+};
 const beat = (progress, world, stars = 3) => P.levelsOf(world).reduce((p, l) => P.recordResult(p, l.id, stars, 500), progress);
 
 test('chemin : mondes et îles, identifiants uniques, arcs connus, titres partout', () => {
@@ -34,19 +38,19 @@ test('chemin : mondes et îles, identifiants uniques, arcs connus, titres partou
 
 test('chemin : niveaux des mondes jouables (boss en dernier, identifiants stables)', () => {
     const playable = P.WORLDS.filter(P.isPlayable);
-    assert.deepStrictEqual(playable.map(w => w.id), ['fondations', 'reveil', 'talith', 'priere', 'hanouka', 'pourim', 'pessah', 'chavouot']);
+    assert.deepStrictEqual(playable.map(w => w.id), ['fondations', 'reveil', 'talith', 'priere', 'table', 'hanouka', 'pourim', 'pessah', 'chavouot']);
     assert.deepStrictEqual(P.ISLANDS.filter(P.isPlayable).map(w => w.id), ['ile-patriarches', 'ile-hasmoneens', 'ile-esther', 'ile-egypte', 'ile-sinai']);
     assert.deepStrictEqual(P.levelsOf(P.findWorld('ile-esther')).map(l => l.id), ['ile-esther-1', 'ile-esther-2', 'ile-esther-boss']);
     assert.strictEqual(P.findLevel('ile-esther-2').world.id, 'ile-esther');
     const fond = P.levelsOf(P.findWorld('fondations'));
     assert.deepStrictEqual(fond.map(l => l.id), ['fondations-1', 'fondations-2', 'fondations-3', 'fondations-4', 'fondations-boss']);
     assert.ok(fond[4].boss && !fond[3].boss);
-    assert.deepStrictEqual(P.levelsOf(P.findWorld('table')), []);
+    assert.deepStrictEqual(P.levelsOf(P.findWorld('etude')), []);
     const all = [];
     P.worldsWithIslands().forEach(w => P.levelsOf(w).forEach(l => all.push(l.id)));
     assert.strictEqual(new Set(all).size, all.length);
     assert.deepStrictEqual(P.findLevel('reveil-2').level.title, 'L’ablution du matin');
-    assert.strictEqual(P.findLevel('table-1'), null);
+    assert.strictEqual(P.findLevel('etude-1'), null);
 });
 
 test('chemin : chaque série nommée existe, chaque série sert, chaque niveau jouable a sa fiche', () => {
@@ -120,11 +124,16 @@ test('chemin : déblocage niveau par niveau, monde par monde, « je connais déj
     assert.ok(!P.isWorldUnlocked(hanouka, afterTalith));
     assert.deepStrictEqual(P.nextTarget(afterTalith), { worldId: 'priere', levelId: 'priere-1' });
     const afterPriere = beat(afterTalith, priere);
-    assert.ok(!P.isWorldUnlocked(P.findWorld('table'), afterPriere));
-    assert.ok(P.isWorldUnlocked(hanouka, afterPriere));
-    assert.ok(!P.isWorldUnlocked(pourim, afterPriere));
-    assert.deepStrictEqual(P.nextTarget(afterPriere), { worldId: 'hanouka', levelId: 'hanouka-1' });
-    const afterHanouka = beat(afterPriere, hanouka);
+    const table = P.findWorld('table');
+    assert.ok(P.isWorldUnlocked(table, afterPriere));
+    assert.ok(!P.isWorldUnlocked(hanouka, afterPriere));
+    assert.deepStrictEqual(P.nextTarget(afterPriere), { worldId: 'table', levelId: 'table-1' });
+    const afterTable = beat(afterPriere, table);
+    assert.ok(!P.isWorldUnlocked(P.findWorld('etude'), afterTable));
+    assert.ok(P.isWorldUnlocked(hanouka, afterTable));
+    assert.ok(!P.isWorldUnlocked(pourim, afterTable));
+    assert.deepStrictEqual(P.nextTarget(afterTable), { worldId: 'hanouka', levelId: 'hanouka-1' });
+    const afterHanouka = beat(afterTable, hanouka);
     assert.deepStrictEqual(P.nextTarget(afterHanouka), { worldId: 'pourim', levelId: 'pourim-1' });
     // Tout fini : plus rien à jouer sur le chemin principal (les îles restent facultatives).
     const afterPourim = beat(afterHanouka, pourim);
@@ -135,7 +144,7 @@ test('chemin : déblocage niveau par niveau, monde par monde, « je connais déj
     assert.strictEqual(P.nextTarget(done), null);
     const all = ['ile-patriarches', 'ile-esther', 'ile-hasmoneens', 'ile-egypte', 'ile-sinai'].reduce((acc, id) => beat(acc, P.findWorld(id)), done);
     assert.strictEqual(P.totalStars(all), P.totalMaxStars());
-    assert.strictEqual(P.totalMaxStars(), 168);
+    assert.strictEqual(P.totalMaxStars(), 183);
 });
 
 test('chemin : le monde du moment, d’après le vrai calendrier', () => {
