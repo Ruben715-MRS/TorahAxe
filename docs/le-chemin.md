@@ -92,11 +92,11 @@ disponible à part.
 
 | | Monde | Niveaux |
 |---|---|---|
-| ⏳ | 🥩 La cacheroute (+ « Pur ou impur ? ») | Les animaux permis · Le lait et la viande · La vaisselle · Pain, vin et fromage · Fruits et légumes |
-| ⏳ | 🚪 Mézouza et chaatnez | La mézouza · Où et comment la fixer · Le chaatnez |
-| ⏳ | 🪙 La tsédaka | Donner · Le maasser · Les degrés de la tsédaka |
-| ⏳ | 🗣️ La parole | La médisance · Le colportage · Blesser par la parole · La vérité |
-| ⏳ | 👪 Parents, maîtres et enfants | Honorer ses parents · Respecter les Sages · Éduquer ses enfants |
+| ✅ | 🥩 La cacheroute (+ « Pur ou impur ? ») | Les animaux permis · Le lait et la viande · La vaisselle · Pain, vin et fromage · Fruits et légumes |
+| ✅ | 🚪 Mézouza et chaatnez | La mézouza · Où et comment la fixer · Le chaatnez |
+| ✅ | 🪙 La tsédaka | Donner · Le maasser · Les degrés de la tsédaka |
+| ✅ | 🗣️ La parole | La médisance · Le colportage · Blesser par la parole · La vérité |
+| ✅ | 👪 Parents, maîtres et enfants | Honorer ses parents · Respecter les Sages · Éduquer ses enfants |
 
 Au total : 22 mondes (dont le Monde 0), 9 îles, une centaine de niveaux, de l'ordre de 1 500 questions à terme.
 
@@ -113,7 +113,8 @@ Au total : 22 mondes (dont le Monde 0), 9 îles, une centaine de niveaux, de l'o
 7. ✅ L'arc « Chabbat » (quatre mondes et l'île de la Création) ; ensuite les autres fêtes avant leur date, puis la maison.
 8. ✅ Les jeûnes et les trois semaines : monde du moment du 22 juin au 12 août 2027 (30 jours avant le 17 Tamouz, puis jusqu'au 9 Av).
 9. ✅ L'arc « L'année » est complet : Tichri (monde du moment d'Elloul à Kippour) et Souccot (jusqu'à Chemini Atséret).
-10. Reste l'arc « Ma maison et les autres ».
+10. ✅ L'arc « Ma maison et les autres » : la cacheroute (avec « Pur ou impur ? » au premier niveau), la mézouza et le chaatnez, la tsédaka,
+   la parole, les parents, les maîtres et les enfants. Tous les mondes du Chemin sont jouables ; il reste la relecture.
 
 ## Ajouter un monde
 

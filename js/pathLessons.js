@@ -5680,19 +5680,17 @@
                     id: 'ti-kippour-6',
                     q: 'Un malade doit manger à Kippour. Que fait-on ?',
                     choices: ['On suit l’avis du médecin', 'Il jeûne quand même', 'Il mange en cachette, sans demander', 'Il attend Né’ila'],
-                    explain: 'La vie passe avant tout : on suit le médecin et le Rav, souvent en faisant manger de petites quantités espacées. En cas de doute, on ne prend aucun risque.',
-                    src: 'Choulhan Aroukh, Ora’h ’Haïm 618:1-7 ; Yoma 82a-83a',
-                    review: true,
-                    doubt: 'Mention des petites quantités espacées (pa’hot mi-kechiour) selon l’usage séfarade : à garder ou à laisser au Rav ?'
+                    explain: 'La vie passe avant tout : on suit le médecin et le Rav. Si cela suffit médicalement, on mange ou l’on boit de petites quantités espacées (selon Rav Ovadia Yossef, moins de 30 g de nourriture toutes les 9 minutes environ, moins de 30 ml de boisson toutes les 5 minutes) ; si le médecin exige davantage, on mange selon son besoin.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 618 ; Yoma 82a-83a ; Yalkout Yossef',
+                    review: false
                 },
                 {
                     id: 'ti-kippour-7',
                     q: 'À partir de quel âge habitue-t-on les enfants à jeûner quelques heures ?',
                     choices: ['Vers neuf ans', 'Dès deux ans', 'À seize ans', 'Seulement après la bar-mitsva'],
-                    explain: 'Un enfant en bonne santé s’habitue peu à peu, à partir de neuf ans environ, en retardant ses repas de quelques heures ; on ne fait pas jeûner les petits enfants.',
-                    src: 'Choulhan Aroukh, Ora’h ’Haïm 616:2 ; Yoma 82a',
-                    review: true,
-                    doubt: 'Âge et méthode de l’entraînement au jeûne selon l’usage séfarade : à valider.'
+                    explain: 'Vers neuf ans pour un enfant en bonne santé, vers dix ans s’il est fragile, garçons comme filles : on retarde le petit-déjeuner d’une heure ou deux, puis davantage selon ses forces. Avant neuf ans, on ne le fait pas jeûner, même s’il le veut.',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 616:2 ; Yoma 82a ; Yalkout Yossef',
+                    review: false
                 }
             ]
         },
@@ -5899,10 +5897,9 @@
                     id: 'so-habiter-6',
                     q: 'Selon Maran, dort-on dans la soucca ?',
                     choices: ['Oui, comme dans sa maison', 'Non, jamais', 'Seulement le dernier soir', 'Seulement les enfants'],
-                    explain: 'La soucca remplace la maison : on y mange et on y dort. Beaucoup en sont dispensés à cause du froid ou du danger ; on demande à son Rav.',
+                    explain: 'Selon Maran, la soucca remplace la maison : on y mange et on y dort. Celui qui souffre du froid, de la pluie, d’un danger ou pour une raison médicale en est dispensé.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 639:1-2',
-                    review: true,
-                    doubt: 'Dormir dans la soucca selon l’usage séfarade (froid, sécurité, pays) : formulation à valider.'
+                    review: false
                 }
             ]
         },
@@ -5964,9 +5961,8 @@
                     choices: ['Sud, nord, est, haut, bas, ouest', 'Est, ouest, nord, sud, haut, bas', 'Haut, bas, puis les quatre côtés', 'Au hasard'],
                     explain: 'Les séfarades suivent l’ordre de l’Arizal : droite (sud), gauche (nord), devant (est), haut, bas, puis derrière (ouest).',
                     src: 'Kaf Ha’haïm 651 ; Cha’ar haKavanot',
-                    review: true,
-                    rite: 'sefarade',
-                    doubt: 'Ordre séfarade des agitations (Arizal) : à confirmer.'
+                    review: false,
+                    rite: 'sefarade'
                 }
             ]
         },
@@ -6018,10 +6014,9 @@
                     id: 'so-fin-6',
                     q: 'En diaspora, mange-t-on dans la soucca à Chemini Atséret ?',
                     choices: ['Oui, sans bénédiction', 'Oui, avec bénédiction', 'Non, jamais', 'Seulement les fruits'],
-                    explain: 'Hors d’Israël, le huitième jour pourrait être le septième de Souccot : on mange dans la soucca, mais sans dire « léychev bassoucca ».',
+                    explain: 'En diaspora, le huitième jour pourrait être le septième de Souccot selon l’ancien calendrier : on mange dans la soucca, le soir et le jour, mais sans dire « léychev bassoucca ». En Israël, cette pratique n’existe pas.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 668:1',
-                    review: true,
-                    doubt: 'Usage séfarade en diaspora à Chemini Atséret (soucca le soir et le jour, sans bénédiction) : à valider.'
+                    review: false
                 }
             ]
         },
@@ -6121,6 +6116,896 @@
                     choices: ['Chlomo', 'David', 'Yochiyahou', '’Hizkiyahou'],
                     explain: 'Chlomo réunit le peuple au septième mois, à la fête, pour inaugurer le Temple.',
                     src: 'Melakhim I 8:2',
+                    review: true
+                }
+            ]
+        },
+
+        // =====================================================================================================================================
+        // LA CACHEROUTE (arc « Ma maison et les autres ») · Choulhan Aroukh, Yoré Dé’a 13 à 124 ; 294 à 298
+        // =====================================================================================================================================
+        'ca-animaux': {
+            title: 'Les animaux permis',
+            questions: [
+                {
+                    id: 'ca-animaux-1',
+                    q: 'Quels signes doit avoir un quadrupède pour être permis ?',
+                    choices: ['Ruminer et avoir le sabot fendu', 'Avoir des cornes et une queue', 'Manger de l’herbe seulement', 'Ruminer ou avoir le sabot fendu'],
+                    explain: 'Les deux signes sont exigés ensemble : le chameau rumine sans sabot fendu, le porc a le sabot fendu sans ruminer ; tous deux sont interdits.',
+                    src: 'Vayikra 11:3-8',
+                    review: true
+                },
+                {
+                    id: 'ca-animaux-2',
+                    q: 'Quels signes doit avoir un poisson pour être permis ?',
+                    choices: ['Des nageoires et des écailles', 'Des écailles seulement', 'Une nageoire sur le dos', 'Une chair blanche et ferme'],
+                    explain: '« Tout ce qui a des nageoires et des écailles dans l’eau, vous le mangerez. » Tout poisson à écailles a aussi des nageoires.',
+                    src: 'Vayikra 11:9 ; ’Houlin 66b',
+                    review: true
+                },
+                {
+                    id: 'ca-animaux-3',
+                    q: 'Comment sait-on aujourd’hui qu’un oiseau est permis ?',
+                    choices: ['Par une tradition reçue', 'Par la forme de son bec', 'Par la couleur de ses plumes', 'Par son chant'],
+                    explain: 'La Torah énumère les oiseaux interdits sans donner de signes ; on ne mange que ceux dont la permission est connue par tradition (poule, dinde, canard, oie, pigeon…).',
+                    src: 'Vayikra 11:13-19 ; Choulhan Aroukh, Yoré Dé’a 82:2',
+                    review: true
+                },
+                {
+                    id: 'ca-animaux-4',
+                    q: 'Quel animal permis faut-il abattre rituellement (che’hita) ?',
+                    choices: ['Le bœuf et la volaille', 'Le poisson aussi', 'Seulement le mouton', 'Aucun, s’il est permis'],
+                    explain: 'Quadrupèdes et oiseaux permis demandent la che’hita par un cho’het ; les poissons n’en ont pas besoin.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 13:1 ; ’Houlin 27b',
+                    review: true
+                },
+                {
+                    id: 'ca-animaux-5',
+                    q: 'Pourquoi la viande est-elle salée (cachérisée) après l’abattage ?',
+                    choices: ['Pour en retirer le sang', 'Pour la conserver plus longtemps', 'Pour lui donner du goût', 'Pour la rendre plus tendre'],
+                    explain: 'La Torah interdit de consommer le sang : on trempe et l’on sale la viande pour l’extraire. La viande vendue cachère l’est en général déjà.',
+                    src: 'Vayikra 7:26 ; Choulhan Aroukh, Yoré Dé’a 69',
+                    review: true
+                },
+                {
+                    id: 'ca-animaux-6',
+                    q: 'Que vérifie-t-on en cassant un œuf ?',
+                    choices: ['Qu’il n’a pas de tache de sang', 'Qu’il est bien blanc', 'Qu’il a deux jaunes', 'Qu’il ne flotte pas dans l’eau'],
+                    explain: 'Un œuf avec une tache de sang est écarté ; on casse donc les œufs un par un dans un verre avant de les ajouter.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 66:3',
+                    review: true
+                }
+            ]
+        },
+
+        'ca-lait': {
+            title: 'Le lait et la viande',
+            questions: [
+                {
+                    id: 'ca-lait-1',
+                    q: 'Combien de fois la Torah dit-elle « tu ne feras pas cuire le chevreau dans le lait de sa mère » ?',
+                    choices: ['Trois fois', 'Une fois', 'Deux fois', 'Quatre fois'],
+                    explain: 'Trois fois, d’où trois interdits : cuire ensemble, manger, et en tirer profit.',
+                    src: 'Chemot 23:19 et 34:26 ; Devarim 14:21 ; ’Houlin 115b',
+                    review: true
+                },
+                {
+                    id: 'ca-lait-2',
+                    q: 'La volaille avec du lait est-elle interdite ?',
+                    choices: ['Oui, par les Sages', 'Non, c’est permis', 'Seulement le poulet', 'Seulement le Chabbat'],
+                    explain: 'La Torah parle du « chevreau » ; les Sages ont étendu l’interdit à la volaille, qu’on confondrait facilement avec la viande.',
+                    src: '’Houlin 113a et 116a ; Choulhan Aroukh, Yoré Dé’a 87:3',
+                    review: true
+                },
+                {
+                    id: 'ca-lait-3',
+                    q: 'Selon l’usage séfarade, combien de temps attend-on après la viande avant le lait ?',
+                    choices: ['Six heures', 'Une heure', 'Trois heures', 'Vingt minutes'],
+                    explain: 'Maran suit six heures. D’autres communautés ont l’usage d’attendre une ou trois heures : on garde l’usage de sa famille.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 89:1 ; ’Houlin 105a',
+                    review: true,
+                    rite: 'sefarade'
+                },
+                {
+                    id: 'ca-lait-4',
+                    q: 'Et après un produit laitier, avant la viande ?',
+                    choices: ['Rincer la bouche, laver les mains', 'Attendre six heures', 'Attendre jusqu’au lendemain', 'Rien du tout'],
+                    explain: 'On mange un aliment neutre, on se rince la bouche et l’on se lave les mains. Pour un fromage dur et affiné, beaucoup attendent comme après la viande.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 89:2 et le Rama',
+                    review: true,
+                    doubt: 'Fromage dur après lequel on attend (usage séfarade, Yalkout Yossef) : faut-il le dire ainsi ?'
+                },
+                {
+                    id: 'ca-lait-5',
+                    q: 'Peut-on manger du poisson avec de la viande ?',
+                    choices: ['Non, pas ensemble', 'Oui, sans restriction', 'Seulement du saumon', 'Seulement le Chabbat'],
+                    explain: 'Les Sages l’interdisent par prudence pour la santé : on les mange séparément, en se rinçant la bouche entre les deux.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 116:2 ; Pessa’him 76b',
+                    review: true
+                },
+                {
+                    id: 'ca-lait-6',
+                    q: 'Deux personnes mangent à la même table, l’une de la viande, l’autre du fromage. Que faut-il ?',
+                    choices: ['Un signe qui sépare', 'Rien de particulier', 'Deux pièces différentes', 'Manger en silence'],
+                    explain: 'Une nappe différente ou un objet posé entre eux rappelle de ne pas mélanger.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 88:2',
+                    review: true
+                }
+            ]
+        },
+
+        'ca-vaisselle': {
+            title: 'La vaisselle',
+            questions: [
+                {
+                    id: 'ca-vaisselle-1',
+                    q: 'Pourquoi a-t-on de la vaisselle séparée pour la viande et le lait ?',
+                    choices: ['Les ustensiles absorbent le goût', 'Pour l’ordre de la cuisine', 'Par coutume, sans raison', 'Pour la propreté des plats'],
+                    explain: 'Un ustensile chaud absorbe le goût de ce qu’on y cuit et le rend ensuite : d’où deux séries, viande et lait.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 93 et 94',
+                    review: true
+                },
+                {
+                    id: 'ca-vaisselle-2',
+                    q: 'Que fait-on d’une casserole neuve en métal achetée chez un non-Juif ?',
+                    choices: ['On l’immerge au mikvé', 'On la passe au four', 'On la lave au savon', 'On la laisse un jour au soleil'],
+                    explain: 'Les ustensiles de métal et de verre achetés chez un non-Juif s’immergent dans un mikvé avant usage (tevilat kélim), avec une bénédiction.',
+                    src: 'Bamidbar 31:23 ; Choulhan Aroukh, Yoré Dé’a 120:1',
+                    review: true
+                },
+                {
+                    id: 'ca-vaisselle-3',
+                    q: 'Quelle bénédiction dit-on en immergeant un ustensile ?',
+                    choices: ['« Al tevilat kéli »', '« Al nétilat yadaïm »', '« Chéhé’héyanou »', '« Hamotsi »'],
+                    explain: '« … qui nous as ordonné l’immersion d’un ustensile » ; pour plusieurs, « al tevilat kélim ».',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 120:3',
+                    review: true
+                },
+                {
+                    id: 'ca-vaisselle-4',
+                    q: 'Une cuillère de lait tombe dans une marmite de viande chaude. Que faire ?',
+                    choices: ['Demander à un Rav', 'Jeter tout sans réfléchir', 'Manger, ce n’est rien', 'Rajouter de l’eau'],
+                    explain: 'Tout dépend des proportions (souvent un soixantième), de la chaleur et de l’usage récent de la cuillère : on ne décide pas seul.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 94 et 98',
+                    review: true
+                },
+                {
+                    id: 'ca-vaisselle-5',
+                    q: 'Un ustensile de viande a touché froid un aliment laitier froid. Que faire ?',
+                    choices: ['Le laver suffit', 'Le jeter', 'Le cachériser au feu', 'L’immerger au mikvé'],
+                    explain: 'À froid et sans aliment piquant, rien n’est absorbé : un bon rinçage suffit.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 91:1',
+                    review: true
+                }
+            ]
+        },
+
+        'ca-pain': {
+            title: 'Pain, vin et fromage',
+            questions: [
+                {
+                    id: 'ca-pain-1',
+                    q: 'Selon l’usage séfarade, que doit faire un Juif pour qu’un plat cuisiné par un non-Juif soit permis ?',
+                    choices: ['Poser le plat sur le feu', 'Seulement allumer le feu', 'Goûter le plat', 'Rien de particulier'],
+                    explain: 'C’est la règle du « bichoul akoum » pour les plats importants. Selon Maran, le Juif doit participer à la cuisson elle-même ; les ashkénazes se contentent qu’il ait allumé le feu.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 113:7 et le Rama',
+                    review: true,
+                    rite: 'sefarade',
+                    doubt: 'Règle séfarade du bichoul akoum (poser le plat sur le feu) et ses limites (aliments qui se mangent crus, mets non royaux) : formulation à valider.'
+                },
+                {
+                    id: 'ca-pain-2',
+                    q: 'Pourquoi le vin demande-t-il une surveillance particulière ?',
+                    choices: ['À cause des libations idolâtres', 'Parce qu’il enivre trop vite', 'Parce qu’il est très cher', 'À cause de sa couleur rouge'],
+                    explain: 'Le vin servait aux cultes idolâtres : les Sages ont interdit le vin fait par des non-Juifs. Un vin cachère cuit (mévouchal) reste permis même si un non-Juif le touche.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 123 et 124 ; ’Avoda Zara 29b',
+                    review: true
+                },
+                {
+                    id: 'ca-pain-3',
+                    q: 'Le fromage demande-t-il une surveillance cachère ?',
+                    choices: ['Oui, toujours', 'Non, c’est du lait', 'Seulement le fromage frais', 'Seulement en Israël'],
+                    explain: 'La présure peut venir d’un animal non cachère, et les Sages ont décrété que le fromage doit être fait sous surveillance juive.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 115:2 ; ’Avoda Zara 35a',
+                    review: true
+                },
+                {
+                    id: 'ca-pain-4',
+                    q: 'Qu’est-ce que « prélever la ’hala » ?',
+                    choices: ['Retirer un morceau de pâte', 'Bénir le pain du Chabbat', 'Partager le pain avec un pauvre', 'Saler le pain'],
+                    explain: 'Quand on pétrit une quantité suffisante de farine, on prélève un morceau de pâte, souvenir de la part donnée au Cohen, et on le brûle. L’outil de la ’hala, dans l’application, donne les quantités et la bénédiction.',
+                    src: 'Bamidbar 15:19-21 ; Choulhan Aroukh, Yoré Dé’a 322',
+                    review: true
+                },
+                {
+                    id: 'ca-pain-5',
+                    q: 'Qui a en premier lieu la mitsva de prélever la ’hala ?',
+                    choices: ['La femme de la maison', 'Le boulanger non juif', 'Le rabbin de la ville', 'Le plus jeune enfant'],
+                    explain: 'Elle fait partie des mitsvot confiées en particulier aux femmes, comme l’allumage des bougies de Chabbat ; un homme qui pétrit la prélève aussi.',
+                    src: 'Michna Chabbat 2:6 ; Choulhan Aroukh, Yoré Dé’a 328',
+                    review: true
+                }
+            ]
+        },
+
+        'ca-fruits': {
+            title: 'Fruits et légumes',
+            questions: [
+                {
+                    id: 'ca-fruits-1',
+                    q: 'Pourquoi vérifie-t-on la salade et les herbes ?',
+                    choices: ['À cause des petits insectes', 'Pour enlever la terre', 'Pour voir si elles sont fraîches', 'Par coutume seulement'],
+                    explain: 'La Torah interdit les insectes, même minuscules, s’ils sont visibles à l’œil nu : on lave et l’on vérifie feuille par feuille.',
+                    src: 'Vayikra 11:41-43 ; Choulhan Aroukh, Yoré Dé’a 84',
+                    review: true
+                },
+                {
+                    id: 'ca-fruits-2',
+                    q: 'Que sont les fruits de « ’orla » ?',
+                    choices: ['Ceux des trois premières années', 'Ceux tombés de l’arbre', 'Ceux qui ne sont pas mûrs', 'Ceux de l’année sabbatique'],
+                    explain: 'Les fruits d’un arbre pendant ses trois premières années sont interdits, en Israël comme hors d’Israël.',
+                    src: 'Vayikra 19:23 ; Choulhan Aroukh, Yoré Dé’a 294:1 et 294:8',
+                    review: true
+                },
+                {
+                    id: 'ca-fruits-3',
+                    q: 'Peut-on greffer un pommier sur un poirier ?',
+                    choices: ['Non', 'Oui', 'Seulement en Israël', 'Seulement en hiver'],
+                    explain: 'Greffer deux espèces différentes est interdit (kil’ayim), partout ; manger le fruit d’une telle greffe reste permis.',
+                    src: 'Vayikra 19:19 ; Choulhan Aroukh, Yoré Dé’a 295:1',
+                    review: true
+                },
+                {
+                    id: 'ca-fruits-4',
+                    q: 'Que faut-il faire avec des fruits et légumes cultivés en Israël ?',
+                    choices: ['Prélever les dîmes', 'Les laver trois fois', 'Les bénir deux fois', 'Les garder un an'],
+                    explain: 'Les produits de la Terre d’Israël demandent le prélèvement des térouma et ma’asserot ; une bonne cachérout s’en charge, sinon on les prélève soi-même.',
+                    src: 'Bamidbar 18 ; Choulhan Aroukh, Yoré Dé’a 331',
+                    review: true
+                },
+                {
+                    id: 'ca-fruits-5',
+                    q: 'Qu’est-ce que la chemita ?',
+                    choices: ['L’année de repos de la terre', 'Un fruit qu’on mange à Pessah', 'Une dîme pour les pauvres', 'Un jeûne d’été'],
+                    explain: 'Tous les sept ans, la terre d’Israël se repose ; ses produits ont une sainteté particulière et des lois propres.',
+                    src: 'Vayikra 25:1-7',
+                    review: true
+                }
+            ]
+        },
+
+        // =====================================================================================================================================
+        // MÉZOUZA ET CHAATNEZ · Choulhan Aroukh, Yoré Dé’a 285 à 291 ; 298 à 304
+        // =====================================================================================================================================
+        'mz-mezouza': {
+            title: 'La mézouza',
+            questions: [
+                {
+                    id: 'mz-mezouza-1',
+                    q: 'Quels passages sont écrits dans la mézouza ?',
+                    choices: ['Les deux premiers du Chéma', 'Les dix commandements', 'Le psaume 91', 'La bénédiction des Cohanim'],
+                    explain: '« Chéma Israël » et « Véhaya im chamo’a », qui ordonnent : « tu les écriras sur les montants de ta maison ».',
+                    src: 'Devarim 6:9 et 11:20 ; Choulhan Aroukh, Yoré Dé’a 288:1',
+                    review: true
+                },
+                {
+                    id: 'mz-mezouza-2',
+                    q: 'Qui écrit le parchemin de la mézouza ?',
+                    choices: ['Un sofer', 'Une imprimerie', 'N’importe quel adulte', 'Le propriétaire'],
+                    explain: 'Comme les téfilines, à la main, à l’encre, sur parchemin : un texte imprimé ne vaut pas.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 288',
+                    review: true
+                },
+                {
+                    id: 'mz-mezouza-3',
+                    q: 'Quel Nom est écrit au dos du parchemin ?',
+                    choices: ['Chaddaï', 'Elohim', 'Adonaï', 'Tsevaot'],
+                    explain: 'On l’explique comme les initiales de « Gardien des portes d’Israël » (Chomer Delatot Israël).',
+                    src: 'Rama, Yoré Dé’a 288:15',
+                    review: true
+                },
+                {
+                    id: 'mz-mezouza-4',
+                    q: 'Selon le Rambam, quel est le but de la mézouza ?',
+                    choices: ['Se souvenir de D.ieu en passant', 'Décorer l’entrée de la maison', 'Porter chance seulement', 'Marquer un bien juif'],
+                    explain: 'En entrant et en sortant, on rencontre l’unité de D.ieu et l’on se réveille de la routine ; ce n’est pas une amulette.',
+                    src: 'Rambam, lois de la mézouza 6:13',
+                    review: true
+                },
+                {
+                    id: 'mz-mezouza-5',
+                    q: 'Tous les combien fait-on vérifier les mézouzot d’une maison ?',
+                    choices: ['Deux fois en sept ans', 'Chaque année à Roch Hachana', 'Jamais', 'Chaque mois'],
+                    explain: 'Le parchemin peut s’abîmer avec le temps, l’humidité ou le soleil : on le fait vérifier par un sofer.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 291:1 ; Yoma 11a',
+                    review: true
+                }
+            ]
+        },
+
+        'mz-fixer': {
+            title: 'Où et comment la fixer',
+            questions: [
+                {
+                    id: 'mz-fixer-1',
+                    q: 'Sur quel montant de la porte fixe-t-on la mézouza ?',
+                    choices: ['À droite en entrant', 'À gauche en entrant', 'Au-dessus de la porte', 'Au milieu de la porte'],
+                    explain: 'On la place sur le montant droit, en entrant dans la pièce.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 289:2 ; Mena’hot 34a',
+                    review: true
+                },
+                {
+                    id: 'mz-fixer-2',
+                    q: 'À quelle hauteur ?',
+                    choices: ['Au début du tiers supérieur', 'Tout en bas du montant', 'Au milieu exact', 'Tout en haut'],
+                    explain: 'Au début du tiers supérieur du montant, à environ un téfa’h du haut au moins.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 289:2',
+                    review: true
+                },
+                {
+                    id: 'mz-fixer-3',
+                    q: 'Selon l’usage séfarade, comment pose-t-on la mézouza ?',
+                    choices: ['Verticale', 'Inclinée vers l’intérieur', 'Horizontale', 'À l’envers'],
+                    explain: 'Les séfarades la posent droite, selon Maran ; les ashkénazes l’inclinent, pour concilier Rachi et Rabbénou Tam.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 289:6 et le Rama',
+                    review: true,
+                    rite: 'sefarade'
+                },
+                {
+                    id: 'mz-fixer-4',
+                    q: 'Quelle pièce ne reçoit pas de mézouza ?',
+                    choices: ['Les toilettes', 'La cuisine', 'La chambre', 'Le salon'],
+                    explain: 'Les pièces d’habitation ont une mézouza ; pas les toilettes ni la salle de bains.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 286:2',
+                    review: true
+                },
+                {
+                    id: 'mz-fixer-5',
+                    q: 'Un locataire hors d’Israël : dans quel délai pose-t-il la mézouza ?',
+                    choices: ['Dans les trente jours', 'Le jour même', 'Après un an', 'Jamais, il n’est pas propriétaire'],
+                    explain: 'Hors d’Israël, le locataire a trente jours ; en Israël, on la pose aussitôt.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 286:22 ; Mena’hot 44a',
+                    review: true
+                },
+                {
+                    id: 'mz-fixer-6',
+                    q: 'Quelle bénédiction dit-on en fixant la mézouza ?',
+                    choices: ['« Likboa mézouza »', '« Al nétilat yadaïm »', '« Chéhé’héyanou » seulement', 'Aucune bénédiction'],
+                    explain: '« … qui nous as ordonné de fixer la mézouza » ; une seule bénédiction couvre toutes les portes posées à la suite.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 289:1',
+                    review: true
+                }
+            ]
+        },
+
+        'mz-chaatnez': {
+            title: 'Le chaatnez',
+            questions: [
+                {
+                    id: 'mz-chaatnez-1',
+                    q: 'Qu’est-ce que le chaatnez ?',
+                    choices: ['Laine et lin mêlés', 'Coton et soie mêlés', 'Cuir et laine mêlés', 'Tout tissu synthétique'],
+                    explain: '« Tu ne porteras pas de chaatnez, laine et lin ensemble. »',
+                    src: 'Devarim 22:11 ; Vayikra 19:19',
+                    review: true
+                },
+                {
+                    id: 'mz-chaatnez-2',
+                    q: 'Quelle laine est concernée par l’interdit ?',
+                    choices: ['La laine de mouton', 'Toute laine animale', 'La laine de chèvre', 'La laine de chameau'],
+                    explain: 'Seules la laine de mouton (ou de bélier) et le lin forment le chaatnez.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 298:1',
+                    review: true
+                },
+                {
+                    id: 'mz-chaatnez-3',
+                    q: 'Comment éviter le chaatnez dans un costume ?',
+                    choices: ['Le faire vérifier', 'Lire l’étiquette suffit', 'Le laver à chaud', 'Le porter retourné'],
+                    explain: 'Du lin peut se cacher dans les doublures et les renforts du col : on le fait contrôler dans un laboratoire de chaatnez.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 302',
+                    review: true
+                },
+                {
+                    id: 'mz-chaatnez-4',
+                    q: 'Le chaatnez fait partie de quelle famille d’interdits ?',
+                    choices: ['Les kil’ayim, les mélanges', 'Les interdits de Chabbat', 'Les lois de pureté', 'Les lois des vœux'],
+                    explain: 'La Torah interdit aussi de semer deux espèces ensemble, de greffer et d’accoupler deux espèces animales.',
+                    src: 'Vayikra 19:19 ; Devarim 22:9-11',
+                    review: true
+                },
+                {
+                    id: 'mz-chaatnez-5',
+                    q: 'Pourquoi ces mélanges sont-ils interdits ?',
+                    choices: ['C’est un ’hok, sans raison donnée', 'Pour des raisons d’hygiène', 'Parce que c’est inconfortable', 'Pour soutenir le commerce juif'],
+                    explain: 'Le chaatnez est un des « ’houkim », des décrets dont la Torah ne donne pas la raison : on l’accomplit par fidélité.',
+                    src: 'Rachi sur Vayikra 19:19 ; Yoma 67b',
+                    review: true
+                }
+            ]
+        },
+
+        // =====================================================================================================================================
+        // LA TSÉDAKA · Choulhan Aroukh, Yoré Dé’a 247 à 259
+        // =====================================================================================================================================
+        'ts-donner': {
+            title: 'Donner',
+            questions: [
+                {
+                    id: 'ts-donner-1',
+                    q: 'D’où vient le mot « tsédaka » ?',
+                    choices: ['De tsédek, la justice', 'De ’hessed, la bonté', 'De tsadik, le juste', 'De tsar, la détresse'],
+                    explain: 'Donner au pauvre n’est pas seulement de la générosité : c’est rendre justice, car ce que l’on possède est confié par D.ieu.',
+                    src: 'Devarim 15:7-8 ; Choulhan Aroukh, Yoré Dé’a 247:1',
+                    review: true
+                },
+                {
+                    id: 'ts-donner-2',
+                    q: 'Un pauvre qui reçoit la tsédaka doit-il aussi en donner ?',
+                    choices: ['Oui, même un peu', 'Non, jamais', 'Seulement à Pourim', 'Seulement s’il le veut'],
+                    explain: 'Même celui qui vit de la tsédaka donne selon ses moyens.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 248:1 ; Guittin 7b',
+                    review: true
+                },
+                {
+                    id: 'ts-donner-3',
+                    q: 'À qui donne-t-on d’abord ?',
+                    choices: ['À sa famille proche', 'Au plus lointain d’abord', 'Aux plus riches', 'Au hasard'],
+                    explain: 'Les pauvres de sa famille d’abord, puis ceux de sa ville, puis ceux d’Israël ; les pauvres de Terre d’Israël ont aussi une priorité.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 251:3 ; Bava Metsia 71a',
+                    review: true
+                },
+                {
+                    id: 'ts-donner-4',
+                    q: 'Comment donne-t-on ?',
+                    choices: ['Avec un visage aimable', 'En faisant la leçon', 'En public, pour l’exemple', 'Avec impatience'],
+                    explain: 'Celui qui donne de mauvaise grâce perd son mérite, même s’il donne beaucoup ; une parole bienveillante compte aussi.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 249:3',
+                    review: true
+                },
+                {
+                    id: 'ts-donner-5',
+                    q: 'Peut-on donner plus d’un cinquième de ses biens ?',
+                    choices: ['En général, non', 'Oui, c’est même conseillé', 'Oui, la moitié', 'Seulement à la synagogue'],
+                    explain: 'Les Sages limitent les dons à un cinquième, pour ne pas devenir soi-même dépendant des autres.',
+                    src: 'Ketoubot 50a ; Choulhan Aroukh, Yoré Dé’a 249:1',
+                    review: true
+                },
+                {
+                    id: 'ts-donner-6',
+                    q: 'Que dit le livre des Proverbes de la tsédaka ?',
+                    choices: ['« Elle sauve de la mort »', '« Elle rend riche »', '« Elle est facultative »', '« Elle vient après la prière »'],
+                    explain: '« La tsédaka sauve de la mort » : on la joint à la prière et à la téchouva, notamment pendant les jours redoutables.',
+                    src: 'Michlé 10:2 ; Bava Batra 10a',
+                    review: true
+                }
+            ]
+        },
+
+        'ts-maasser': {
+            title: 'Le maasser',
+            questions: [
+                {
+                    id: 'ts-maasser-1',
+                    q: 'Qu’est-ce que le maasser kessafim ?',
+                    choices: ['Un dixième de ses gains', 'Un impôt de l’État', 'La dîme des récoltes seulement', 'Une offrande au Temple'],
+                    explain: 'On donne un dixième de ses bénéfices nets à la tsédaka ; certains vont jusqu’à un cinquième.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 249:1 ; Ta’anit 9a',
+                    review: true
+                },
+                {
+                    id: 'ts-maasser-2',
+                    q: 'Sur quoi calcule-t-on le maasser ?',
+                    choices: ['Sur le gain net', 'Sur toute la fortune', 'Sur les dépenses', 'Sur le salaire brut seulement'],
+                    explain: 'On le calcule sur ce qu’on gagne, après les frais liés à ce gain ; pour les cas particuliers, on demande à un Rav.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 249 ; Ahavat ’Hessed',
+                    review: true,
+                    doubt: 'Calcul du maasser (net ou brut, impôts) selon l’usage séfarade : formulation à valider.'
+                },
+                {
+                    id: 'ts-maasser-3',
+                    q: 'Peut-on « mettre D.ieu à l’épreuve » par le maasser ?',
+                    choices: ['Oui, c’est même permis', 'Non, c’est interdit', 'Seulement les Cohanim', 'Seulement en Israël'],
+                    explain: '« Mettez-Moi à l’épreuve en cela… si Je ne vous ouvre les fenêtres du ciel » : c’est le seul domaine où c’est permis. Le Talmud lit « asser té’asser » : donne la dîme pour t’enrichir.',
+                    src: 'Malakhi 3:10 ; Ta’anit 9a',
+                    review: true
+                },
+                {
+                    id: 'ts-maasser-4',
+                    q: 'Peut-on payer avec l’argent du maasser une mitsva qu’on doit faire soi-même ?',
+                    choices: ['Non, en règle générale', 'Oui, toujours', 'Oui, pour ses téfilines', 'Oui, pour son étrog'],
+                    explain: 'Le maasser est pour les pauvres et les œuvres de tsédaka, pas pour s’acquitter de ses propres obligations ; certains cas se discutent avec un Rav.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 249:1 et le Rama',
+                    review: true
+                },
+                {
+                    id: 'ts-maasser-5',
+                    q: 'Qui a donné le premier une dîme, dans la Torah ?',
+                    choices: ['Avraham', 'Moché', 'Noa’h', 'Adam'],
+                    explain: 'Avraham donne la dîme de tout à Malki-Tsédek ; Ya’akov promet ensuite de donner le dixième de ce qu’il recevra.',
+                    src: 'Béréchit 14:20 et 28:22',
+                    review: true
+                }
+            ]
+        },
+
+        'ts-degres': {
+            title: 'Les degrés de la tsédaka',
+            questions: [
+                {
+                    id: 'ts-degres-1',
+                    q: 'Selon le Rambam, quel est le plus haut degré de la tsédaka ?',
+                    choices: ['Aider à devenir autonome', 'Donner en public', 'Donner beaucoup d’argent', 'Donner sans y penser'],
+                    explain: 'Donner un prêt, un emploi ou une association, pour que l’autre n’ait plus besoin de personne.',
+                    src: 'Rambam, lois des dons aux pauvres 10:7',
+                    review: true
+                },
+                {
+                    id: 'ts-degres-2',
+                    type: 'ordre',
+                    q: 'Remettez dans l’ordre, du plus haut au plus bas, ces degrés du Rambam.',
+                    steps: ['Rendre le pauvre autonome', 'Donner sans que l’un connaisse l’autre', 'Le donneur connaît le pauvre, pas l’inverse', 'Le pauvre connaît le donneur, pas l’inverse', 'Donner avant qu’on demande', 'Donner après qu’on a demandé'],
+                    explain: 'Plus le pauvre est préservé de la honte et de la dépendance, plus la tsédaka est grande. Viennent ensuite donner moins que ce qu’il faut avec bonne grâce, puis donner de mauvaise grâce.',
+                    src: 'Rambam, lois des dons aux pauvres 10:7-14',
+                    review: true
+                },
+                {
+                    id: 'ts-degres-3',
+                    q: 'Quel est le plus bas des huit degrés ?',
+                    choices: ['Donner de mauvaise grâce', 'Donner peu', 'Donner en secret', 'Donner devant tout le monde'],
+                    explain: 'Même ainsi, c’est encore de la tsédaka ; mais l’attitude compte autant que le don.',
+                    src: 'Rambam, lois des dons aux pauvres 10:14',
+                    review: true
+                },
+                {
+                    id: 'ts-degres-4',
+                    q: 'Que dit le Talmud de celui qui donne une pièce au pauvre et de celui qui l’apaise par des paroles ?',
+                    choices: ['L’apaiser vaut plus encore', 'Seule la pièce compte', 'Les paroles ne comptent pas', 'Il vaut mieux ne rien dire'],
+                    explain: 'Celui qui donne une pièce reçoit six bénédictions, celui qui l’apaise par des paroles, onze.',
+                    src: 'Bava Batra 9b',
+                    review: true
+                },
+                {
+                    id: 'ts-degres-5',
+                    q: 'Qu’est-ce que le ’hessed, à côté de la tsédaka ?',
+                    choices: ['La bonté, de son argent et de soi', 'Un impôt pour la synagogue', 'Une dîme sur les récoltes', 'Une prière du soir'],
+                    explain: 'La tsédaka se donne par l’argent ; le ’hessed (visiter un malade, accueillir, accompagner) se fait aussi de sa personne, pour pauvres et riches, vivants et morts.',
+                    src: 'Soucca 49b',
+                    review: true
+                }
+            ]
+        },
+
+        // =====================================================================================================================================
+        // LA PAROLE · Rambam, lois des comportements 6 et 7 ; ’Hafets ’Haïm
+        // =====================================================================================================================================
+        'pa-medisance': {
+            title: 'La médisance',
+            questions: [
+                {
+                    id: 'pa-medisance-1',
+                    q: 'Qu’est-ce que le « lachon hara » ?',
+                    choices: ['Dire du mal vrai sur quelqu’un', 'Dire un mensonge sur quelqu’un', 'Crier sur quelqu’un', 'Parler trop fort'],
+                    explain: 'Même vrai, un propos qui rabaisse quelqu’un ou peut lui nuire est interdit. Si c’est faux, c’est plus grave encore : « motsi chem ra », la calomnie.',
+                    src: 'Vayikra 19:16 ; ’Hafets ’Haïm 1:1 ; ’Arakhin 15b',
+                    review: true
+                },
+                {
+                    id: 'pa-medisance-2',
+                    q: 'Écouter du lachon hara est-il permis ?',
+                    choices: ['Non, c’est interdit aussi', 'Oui, seul celui qui parle faute', 'Oui, si on n’y croit pas', 'Seulement entre amis'],
+                    explain: 'Écouter et croire la médisance est interdit ; on évite d’entendre, ou l’on change de sujet.',
+                    src: '’Hafets ’Haïm 6 ; Pessa’him 118a',
+                    review: true
+                },
+                {
+                    id: 'pa-medisance-3',
+                    q: 'Quel personnage biblique a été puni pour avoir mal parlé de Moché ?',
+                    choices: ['Myriam', 'Aharon', 'Kora’h', 'Yitro'],
+                    explain: 'Myriam fut frappée de tsaraat ; la Torah demande de « se souvenir de ce que D.ieu a fait à Myriam ».',
+                    src: 'Bamidbar 12 ; Devarim 24:9',
+                    review: true
+                },
+                {
+                    id: 'pa-medisance-4',
+                    q: 'Qui a écrit le grand livre des lois de la parole ?',
+                    choices: ['Le ’Hafets ’Haïm', 'Le Rambam', 'Rachi', 'Le Ben Ich ’Haï'],
+                    explain: 'Rabbi Israël Méïr Kagan a pris le nom de son livre, « ’Hafets ’Haïm » (« qui désire la vie »), d’après le verset : « garde ta langue du mal ».',
+                    src: 'Téhilim 34:13-14',
+                    review: true
+                },
+                {
+                    id: 'pa-medisance-5',
+                    q: 'Peut-on avertir quelqu’un d’un danger réel, même en parlant d’un autre ?',
+                    choices: ['Oui, sous conditions', 'Non, jamais', 'Oui, en exagérant un peu', 'Seulement par écrit'],
+                    explain: 'Pour protéger quelqu’un (to’elet), on peut parler, à condition d’être sûr des faits, de ne pas exagérer, et d’avoir une intention utile ; les détails se demandent à un Rav.',
+                    src: '’Hafets ’Haïm, Lachon hara 10',
+                    review: true
+                }
+            ]
+        },
+
+        'pa-colportage': {
+            title: 'Le colportage',
+            questions: [
+                {
+                    id: 'pa-colportage-1',
+                    q: 'Qu’est-ce que la « rekhilout » ?',
+                    choices: ['Rapporter ce qu’on a dit de lui', 'Faire un petit mensonge', 'Insulter quelqu’un', 'Révéler un secret de famille'],
+                    explain: 'Dire à quelqu’un « untel a dit ceci de toi » sème la discorde, même si c’est vrai.',
+                    src: 'Vayikra 19:16 ; Rambam, lois des comportements 7:2',
+                    review: true
+                },
+                {
+                    id: 'pa-colportage-2',
+                    q: 'Qu’est-ce que la « poussière de lachon hara » ?',
+                    choices: ['Une allusion qui fait médire', 'Un vieux livre abîmé', 'Un mensonge vite oublié', 'Une parole de Torah'],
+                    explain: 'Une remarque comme « ne parlons pas d’untel » ou un éloge exagéré en public peut suffire à provoquer la médisance.',
+                    src: 'Bava Batra 165a ; ’Arakhin 15b',
+                    review: true
+                },
+                {
+                    id: 'pa-colportage-3',
+                    q: 'Selon le Talmud, combien de personnes le lachon hara blesse-t-il ?',
+                    choices: ['Trois', 'Une', 'Deux', 'Quatre'],
+                    explain: 'Celui qui parle, celui qui écoute et celui dont on parle.',
+                    src: '’Arakhin 15b',
+                    review: true
+                },
+                {
+                    id: 'pa-colportage-4',
+                    q: 'Que faire si l’on est pris dans une conversation de médisance ?',
+                    choices: ['Changer de sujet ou partir', 'Écouter sans rien dire', 'Ajouter ce qu’on sait', 'Rire avec les autres'],
+                    explain: 'On essaie de détourner la conversation, de défendre la personne, ou de partir ; on ne croit pas ce qu’on a entendu.',
+                    src: '’Hafets ’Haïm 6',
+                    review: true
+                },
+                {
+                    id: 'pa-colportage-5',
+                    q: 'Peut-on dire du mal de quelqu’un « pour rire » ?',
+                    choices: ['Non, c’est aussi interdit', 'Oui, si tout le monde rit', 'Oui, entre amis proches', 'Oui, s’il n’est pas là'],
+                    explain: 'Même sans haine et sur le ton de la plaisanterie, la parole rabaisse : c’est encore de la médisance.',
+                    src: 'Rambam, lois des comportements 7:4 ; ’Hafets ’Haïm, Lachon hara 3:3',
+                    review: true
+                }
+            ]
+        },
+
+        'pa-blesser': {
+            title: 'Blesser par la parole',
+            questions: [
+                {
+                    id: 'pa-blesser-1',
+                    q: 'Qu’est-ce que « ona’at dévarim » ?',
+                    choices: ['Blesser par des paroles', 'Tromper sur le prix', 'Promettre en vain', 'Parler pendant la prière'],
+                    explain: '« Vous ne vous blesserez pas l’un l’autre » : le Talmud dit que c’est plus grave que tromper sur l’argent.',
+                    src: 'Vayikra 25:17 ; Bava Metsia 58b',
+                    review: true
+                },
+                {
+                    id: 'pa-blesser-2',
+                    q: 'À quoi le Talmud compare-t-il le fait d’humilier quelqu’un en public ?',
+                    choices: ['À verser son sang', 'À le voler', 'À lui mentir', 'À l’oublier'],
+                    explain: 'Le visage rougit puis blanchit : c’est comme verser son sang.',
+                    src: 'Bava Metsia 58b',
+                    review: true
+                },
+                {
+                    id: 'pa-blesser-3',
+                    q: 'Peut-on rappeler à quelqu’un qui a fait téchouva son passé ?',
+                    choices: ['Non', 'Oui', 'Seulement en riant', 'Seulement s’il l’a déjà raconté'],
+                    explain: 'On ne dit pas à un baal téchouva « souviens-toi de tes actes d’avant », ni à un converti « souviens-toi de tes ancêtres ».',
+                    src: 'Bava Metsia 58b ; Choulhan Aroukh, ’Hochen Michpat 228:4',
+                    review: true
+                },
+                {
+                    id: 'pa-blesser-4',
+                    q: 'Comment faire un reproche (tokha’ha) ?',
+                    choices: ['En privé, avec douceur', 'En public, pour l’exemple', 'Par écrit, sans signer', 'En criant, pour être entendu'],
+                    explain: '« Tu reprendras ton prochain, et tu ne porteras pas de faute à cause de lui » : sans l’humilier, en privé, avec douceur.',
+                    src: 'Vayikra 19:17 ; Rambam, lois des comportements 6:7-8',
+                    review: true
+                },
+                {
+                    id: 'pa-blesser-5',
+                    q: 'Peut-on donner un surnom moqueur à quelqu’un ?',
+                    choices: ['Non, c’est interdit', 'Oui, entre amis', 'Oui, s’il est drôle', 'Seulement aux enfants'],
+                    explain: 'Le Talmud compte celui qui affuble son prochain d’un sobriquet humiliant parmi ceux qui « descendent au Guéhinam et n’en remontent pas ».',
+                    src: 'Bava Metsia 58b-59a',
+                    review: true
+                }
+            ]
+        },
+
+        'pa-verite': {
+            title: 'La vérité',
+            questions: [
+                {
+                    id: 'pa-verite-1',
+                    q: 'Que dit la Torah sur le mensonge ?',
+                    choices: ['« Éloigne-toi du mensonge »', '« Mens rarement »', '« Ne mens qu’aux étrangers »', 'Rien de particulier'],
+                    explain: '« Midvar chéker tir’hak » : on ne dit pas seulement « ne mens pas », mais « éloigne-toi » de ce qui est faux.',
+                    src: 'Chemot 23:7',
+                    review: true
+                },
+                {
+                    id: 'pa-verite-2',
+                    q: 'Peut-on modifier un peu la vérité pour la paix ?',
+                    choices: ['Oui, pour la paix', 'Non, jamais', 'Oui, pour gagner de l’argent', 'Oui, pour se vanter'],
+                    explain: 'D.ieu Lui-même a modifié les paroles de Sarah pour ne pas blesser Avraham : pour la paix, on peut arrondir la vérité.',
+                    src: 'Yevamot 65b ; Béréchit 18:12-13',
+                    review: true
+                },
+                {
+                    id: 'pa-verite-3',
+                    q: 'Qu’est-ce que la « gnévat da’at » ?',
+                    choices: ['Tromper sur ses intentions', 'Voler un livre', 'Oublier sa leçon', 'Copier le devoir d’un ami'],
+                    explain: '« Voler l’esprit » de quelqu’un, lui faire croire qu’on lui fait une faveur qu’on ne fait pas, est interdit, même envers un non-Juif.',
+                    src: '’Houlin 94a ; Choulhan Aroukh, ’Hochen Michpat 228:6',
+                    review: true
+                },
+                {
+                    id: 'pa-verite-4',
+                    q: 'Quel est le « sceau » de D.ieu, selon le Talmud ?',
+                    choices: ['La vérité (émet)', 'La lumière', 'La paix (chalom)', 'La force'],
+                    explain: 'Émet s’écrit avec la première, la lettre du milieu et la dernière de l’alphabet : la vérité tient du début à la fin.',
+                    src: 'Chabbat 55a',
+                    review: true
+                },
+                {
+                    id: 'pa-verite-5',
+                    q: 'Pourquoi beaucoup ajoutent-ils « bli néder » à une promesse ?',
+                    choices: ['Pour ne pas en faire un vœu', 'Par simple politesse', 'Pour porter chance', 'Pour la rendre plus forte'],
+                    explain: 'Un engagement de mitsva peut devenir un vœu ; « sans vœu » évite de s’y lier, car manquer à un vœu est grave.',
+                    src: 'Kohelet 5:4 ; Choulhan Aroukh, Yoré Dé’a 203:4',
+                    review: true
+                }
+            ]
+        },
+
+        // =====================================================================================================================================
+        // PARENTS, MAÎTRES ET ENFANTS · Choulhan Aroukh, Yoré Dé’a 240 à 245
+        // =====================================================================================================================================
+        'fa-parents': {
+            title: 'Honorer ses parents',
+            questions: [
+                {
+                    id: 'fa-parents-1',
+                    q: 'Quelles sont les deux mitsvot envers les parents ?',
+                    choices: ['Les honorer et les craindre', 'Les nourrir et les loger', 'Les écouter et les imiter', 'Les visiter et les appeler'],
+                    explain: '« Honore ton père et ta mère » et « chacun craindra sa mère et son père ».',
+                    src: 'Chemot 20:12 ; Vayikra 19:3 ; Kiddouchin 31b',
+                    review: true
+                },
+                {
+                    id: 'fa-parents-2',
+                    q: 'Que comprend l’« honneur » (kavod) dû aux parents ?',
+                    choices: ['Les servir et les aider', 'Ne jamais leur parler', 'Leur obéir en tout', 'Leur donner tout son argent'],
+                    explain: 'Les nourrir, les habiller, les accompagner, de bon cœur.',
+                    src: 'Kiddouchin 31b ; Choulhan Aroukh, Yoré Dé’a 240:4',
+                    review: true
+                },
+                {
+                    id: 'fa-parents-3',
+                    q: 'Que comprend la « crainte » (mora) des parents ?',
+                    choices: ['Ne pas les contredire', 'Avoir peur d’eux', 'Ne pas leur parler', 'Partir loin de la maison'],
+                    explain: 'Ne pas s’asseoir à leur place, ne pas les contredire, ne pas les appeler par leur prénom.',
+                    src: 'Kiddouchin 31b ; Choulhan Aroukh, Yoré Dé’a 240:2',
+                    review: true
+                },
+                {
+                    id: 'fa-parents-4',
+                    q: 'Quelle récompense la Torah promet-elle pour l’honneur des parents ?',
+                    choices: ['Une longue vie', 'La richesse', 'La sagesse', 'La royauté d’Israël'],
+                    explain: '« Afin que tes jours se prolongent sur la terre que l’Éternel ton D.ieu te donne. »',
+                    src: 'Chemot 20:12',
+                    review: true
+                },
+                {
+                    id: 'fa-parents-5',
+                    q: 'Un père demande à son fils de transgresser une mitsva. Que fait le fils ?',
+                    choices: ['Il ne lui obéit pas', 'Il lui obéit', 'Il en fait la moitié', 'Il attend un an'],
+                    explain: '« Chacun craindra sa mère et son père, et Mes Chabbatot vous les garderez » : parents et enfants sont tous tenus d’honorer D.ieu.',
+                    src: 'Vayikra 19:3 ; Choulhan Aroukh, Yoré Dé’a 240:15',
+                    review: true
+                },
+                {
+                    id: 'fa-parents-6',
+                    q: 'Quel non-Juif le Talmud cite-t-il en exemple d’honneur envers son père ?',
+                    choices: ['Dama ben Netina', 'Yitro', 'L’empereur Antonin', 'Onkelos'],
+                    explain: 'Il refusa une grosse affaire plutôt que de réveiller son père endormi sur la clé du coffre.',
+                    src: 'Kiddouchin 31a',
+                    review: true
+                }
+            ]
+        },
+
+        'fa-sages': {
+            title: 'Respecter les Sages',
+            questions: [
+                {
+                    id: 'fa-sages-1',
+                    q: 'Devant qui se lève-t-on, selon la Torah ?',
+                    choices: ['Un vieillard et un Sage', 'Un homme riche', 'Un inconnu de passage', 'Un enfant'],
+                    explain: '« Devant les cheveux blancs tu te lèveras, et tu honoreras la face du vieillard. »',
+                    src: 'Vayikra 19:32 ; Choulhan Aroukh, Yoré Dé’a 244:1',
+                    review: true
+                },
+                {
+                    id: 'fa-sages-2',
+                    q: 'À partir de quelle distance se lève-t-on devant un Sage ?',
+                    choices: ['Quatre coudées', 'Cent mètres', 'Dès qu’on le voit', 'Quand il parle'],
+                    explain: 'On se lève quand il arrive à quatre coudées, et l’on reste debout jusqu’à ce qu’il soit passé.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 244:2 ; Kiddouchin 33a',
+                    review: true
+                },
+                {
+                    id: 'fa-sages-3',
+                    q: 'Quel âge faut-il pour mériter qu’on se lève devant soi, selon le Choulhan Aroukh ?',
+                    choices: ['Soixante-dix ans', 'Quarante ans', 'Cinquante ans', 'Quatre-vingts ans'],
+                    explain: 'Devant toute personne de soixante-dix ans, même sans savoir, on se lève.',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 244:1',
+                    review: true
+                },
+                {
+                    id: 'fa-sages-4',
+                    q: 'Pourquoi le maître qui enseigne la Torah mérite-t-il un grand honneur ?',
+                    choices: ['Il mène au monde futur', 'Il est plus âgé', 'Il est plus riche', 'Il dirige la communauté'],
+                    explain: 'Le père fait entrer dans ce monde, le maître dans le monde à venir : c’est pourquoi le maître a parfois la priorité.',
+                    src: 'Bava Metsia 33a ; Choulhan Aroukh, Yoré Dé’a 242:1',
+                    review: true
+                },
+                {
+                    id: 'fa-sages-5',
+                    q: 'Comment honore-t-on un Cohen, selon l’usage ?',
+                    choices: ['Il passe en premier', 'Il paie moins cher', 'Il porte des habits blancs', 'Il n’étudie pas'],
+                    explain: '« Tu le sanctifieras » : il monte le premier à la Torah, et l’on lui donne la priorité, par exemple pour le zimoun.',
+                    src: 'Vayikra 21:8 ; Guittin 59b',
+                    review: true
+                }
+            ]
+        },
+
+        'fa-enfants': {
+            title: 'Éduquer ses enfants',
+            questions: [
+                {
+                    id: 'fa-enfants-1',
+                    q: 'Qu’un père doit-il apprendre à son fils, selon le Talmud ?',
+                    choices: ['La Torah, un métier, nager', 'La musique et la danse', 'Le commerce seulement', 'Les langues étrangères'],
+                    explain: 'La Torah, un métier pour gagner sa vie, et même à nager, pour sauver sa vie.',
+                    src: 'Kiddouchin 29a et 30b',
+                    review: true
+                },
+                {
+                    id: 'fa-enfants-2',
+                    q: 'Que conseille le livre des Proverbes pour l’éducation ?',
+                    choices: ['« Selon sa voie »', '« Avec sévérité »', '« Le plus tard possible »', '« Seulement à l’école »'],
+                    explain: '« Éduque le jeune selon sa voie ; même quand il vieillira, il ne s’en écartera pas » : à chacun sa manière.',
+                    src: 'Michlé 22:6',
+                    review: true
+                },
+                {
+                    id: 'fa-enfants-3',
+                    q: 'À quel âge un garçon est-il tenu des mitsvot ?',
+                    choices: ['Treize ans', 'Douze ans', 'Dix ans', 'Dix-huit ans'],
+                    explain: 'Un garçon à treize ans (bar-mitsva), une fille à douze ans (bat-mitsva) ; avant, on les éduque peu à peu (’hinoukh).',
+                    src: 'Pirké Avot 5:21 ; Nidda 45b',
+                    review: true
+                },
+                {
+                    id: 'fa-enfants-4',
+                    q: 'Quelle leçon le Talmud tire-t-il de la tunique de Yossef ?',
+                    choices: ['Ne pas préférer un enfant', 'Bien habiller ses enfants', 'Offrir des cadeaux chers', 'Envoyer ses enfants loin'],
+                    explain: 'Pour un peu de laine de plus, ses frères le jalousèrent, et nos ancêtres descendirent en Égypte : on ne distingue pas un enfant des autres.',
+                    src: 'Chabbat 10b ; Béréchit 37:3-4',
+                    review: true
+                },
+                {
+                    id: 'fa-enfants-5',
+                    q: 'Quand commence-t-on à apprendre la Torah à un enfant ?',
+                    choices: ['Dès qu’il sait parler', 'À sa bar-mitsva', 'À dix-huit ans', 'Après le service militaire'],
+                    explain: 'Dès qu’il parle, on lui apprend « Torah tsiva lanou Moché » et le premier verset du Chéma.',
+                    src: 'Soucca 42a ; Choulhan Aroukh, Yoré Dé’a 245:5',
                     review: true
                 }
             ]
@@ -6783,7 +7668,7 @@
             points: [
                 'Cinq interdits et cinq prières, de Kol Nidré à Né’ila.',
                 'Yona à Min’ha ; Né’ila finit par le Chéma et le chofar.',
-                'Un malade suit son médecin et son Rav ; les enfants s’habituent peu à peu.'
+                'Un malade suit son médecin et son Rav (petites quantités espacées si possible) ; les enfants s’habituent vers neuf ans.'
             ],
             src: 'Vayikra 16 ; Choulhan Aroukh, Ora’h ’Haïm 611 à 623'
         },
@@ -6850,6 +7735,155 @@
                 'Chlomo inaugure le Temple à Souccot.'
             ],
             src: 'Soucca 51a et 55b ; Devarim 31 ; Melakhim I 8'
+        },
+        'cacheroute-1': {
+            points: [
+                'Quadrupède : ruminer et avoir le sabot fendu ; poisson : nageoires et écailles ; oiseau : par tradition.',
+                'Bœuf et volaille demandent la che’hita ; le poisson, non.',
+                'On trempe et l’on sale la viande pour en retirer le sang ; on écarte l’œuf taché de sang.'
+            ],
+            src: 'Vayikra 11 ; Choulhan Aroukh, Yoré Dé’a 13, 66, 69 et 82'
+        },
+        'cacheroute-2': {
+            points: [
+                'Trois fois dans la Torah : ne pas cuire, ne pas manger, ne pas tirer profit du lait avec la viande.',
+                'La volaille avec le lait : interdite par les Sages.',
+                'Après la viande, six heures selon Maran ; après un laitage, on se rince la bouche et l’on se lave les mains.',
+                'Pas de poisson avec la viande ; un signe sur la table quand l’un mange lait, l’autre viande.'
+            ],
+            src: 'Choulhan Aroukh, Yoré Dé’a 87 à 89 et 116'
+        },
+        'cacheroute-3': {
+            points: [
+                'Deux séries de vaisselle : l’ustensile chaud absorbe le goût et le rend.',
+                'Métal et verre achetés à un non-Juif : immersion au mikvé, « al tevilat kéli ».',
+                'À froid, un rinçage suffit ; un mélange à chaud se demande à un Rav.'
+            ],
+            src: 'Choulhan Aroukh, Yoré Dé’a 91 à 98 et 120'
+        },
+        'cacheroute-4': {
+            points: [
+                'Un plat important cuit par un non-Juif : selon Maran, le Juif pose lui-même le plat sur le feu.',
+                'Le vin et le fromage demandent une surveillance juive.',
+                'On prélève la ’hala d’une pâte assez grande, en général par la femme de la maison.'
+            ],
+            src: 'Choulhan Aroukh, Yoré Dé’a 113, 115, 123 et 322'
+        },
+        'cacheroute-5': {
+            points: [
+                'On lave et l’on vérifie la salade et les herbes : les insectes visibles sont interdits.',
+                '’Orla : les fruits des trois premières années, même hors d’Israël ; pas de greffe entre espèces.',
+                'Produits d’Israël : prélever les dîmes, respecter la chemita.'
+            ],
+            src: 'Choulhan Aroukh, Yoré Dé’a 84, 294, 295 et 331'
+        },
+        'mezouza-1': {
+            points: [
+                'La mézouza contient « Chéma Israël » et « Véhaya im chamo’a », écrits à la main par un sofer.',
+                'Au dos : Chaddaï, « Gardien des portes d’Israël ».',
+                'Elle rappelle D.ieu en entrant et en sortant ; on la fait vérifier deux fois en sept ans.'
+            ],
+            src: 'Devarim 6:9 ; Choulhan Aroukh, Yoré Dé’a 288 et 291 ; Rambam, mézouza 6:13'
+        },
+        'mezouza-2': {
+            points: [
+                'Montant droit en entrant, au début du tiers supérieur.',
+                'Verticale selon Maran ; inclinée chez les ashkénazes.',
+                'Pas aux toilettes ni à la salle de bains ; un locataire hors d’Israël a trente jours.',
+                'Bénédiction : « likboa mézouza ».'
+            ],
+            src: 'Choulhan Aroukh, Yoré Dé’a 286 et 289'
+        },
+        'mezouza-3': {
+            points: [
+                'Chaatnez : laine de mouton et lin, dans un même vêtement.',
+                'On fait vérifier costumes et manteaux dans un laboratoire.',
+                'C’est un ’hok, comme les autres kil’ayim (semences, greffes, animaux).'
+            ],
+            src: 'Devarim 22:9-11 ; Choulhan Aroukh, Yoré Dé’a 298 et 302'
+        },
+        'tsedaka-1': {
+            points: [
+                'Tsédaka vient de tsédek, la justice ; même le pauvre donne.',
+                'Sa famille d’abord, puis sa ville, puis les autres.',
+                'Avec un visage aimable ; pas plus d’un cinquième de ses biens.',
+                '« La tsédaka sauve de la mort. »'
+            ],
+            src: 'Choulhan Aroukh, Yoré Dé’a 247 à 251 ; Michlé 10:2'
+        },
+        'tsedaka-2': {
+            points: [
+                'Le maasser : un dixième de ses gains, sur le net.',
+                'Le seul domaine où l’on peut « mettre D.ieu à l’épreuve ».',
+                'On ne paie pas ses propres mitsvot avec ; Avraham et Ya’akov donnent déjà la dîme.'
+            ],
+            src: 'Malakhi 3:10 ; Ta’anit 9a ; Choulhan Aroukh, Yoré Dé’a 249'
+        },
+        'tsedaka-3': {
+            points: [
+                'Le plus haut degré : rendre le pauvre autonome ; puis donner sans que l’un connaisse l’autre.',
+                'Le plus bas : donner de mauvaise grâce.',
+                'Apaiser le pauvre par des paroles vaut plus encore que la pièce.'
+            ],
+            src: 'Rambam, dons aux pauvres 10:7-14 ; Bava Batra 9b'
+        },
+        'parole-1': {
+            points: [
+                'Lachon hara : dire du mal, même vrai ; si c’est faux, c’est de la calomnie.',
+                'Écouter et croire la médisance est interdit aussi.',
+                'Myriam punie pour avoir parlé de Moché ; le ’Hafets ’Haïm a rassemblé ces lois.',
+                'Pour protéger quelqu’un, on peut parler, sous conditions.'
+            ],
+            src: 'Vayikra 19:16 ; Bamidbar 12 ; ’Hafets ’Haïm'
+        },
+        'parole-2': {
+            points: [
+                'Rekhilout : rapporter « untel a dit ceci de toi ».',
+                'La « poussière » de lachon hara : allusions et éloges qui font médire.',
+                'La médisance blesse trois personnes ; on change de sujet ou l’on part.'
+            ],
+            src: '’Arakhin 15b ; Bava Batra 165a ; Rambam, comportements 7:2'
+        },
+        'parole-3': {
+            points: [
+                'Ona’at dévarim : blesser par des paroles, plus grave que tromper sur l’argent.',
+                'Humilier en public, c’est comme verser le sang.',
+                'Ni rappeler son passé à un baal téchouva, ni donner de surnom moqueur.',
+                'Le reproche se fait en privé, avec douceur.'
+            ],
+            src: 'Vayikra 19:17 et 25:17 ; Bava Metsia 58b'
+        },
+        'parole-4': {
+            points: [
+                '« Éloigne-toi du mensonge » ; la vérité est le sceau de D.ieu.',
+                'Pour la paix, on peut arrondir la vérité.',
+                'Pas de gnévat da’at ; « bli néder » pour ne pas faire de vœu.'
+            ],
+            src: 'Chemot 23:7 ; Chabbat 55a ; Yevamot 65b ; ’Houlin 94a'
+        },
+        'famille-1': {
+            points: [
+                'Honorer ses parents (les servir) et les craindre (ne pas les contredire, ne pas prendre leur place).',
+                'La récompense : une longue vie.',
+                'On ne leur obéit pas pour transgresser ; Dama ben Netina, l’exemple du Talmud.'
+            ],
+            src: 'Chemot 20:12 ; Vayikra 19:3 ; Kiddouchin 31 ; Choulhan Aroukh, Yoré Dé’a 240'
+        },
+        'famille-2': {
+            points: [
+                'On se lève devant un Sage et devant une personne de soixante-dix ans, dès quatre coudées.',
+                'Le maître de Torah mène au monde à venir.',
+                'On donne la priorité au Cohen.'
+            ],
+            src: 'Vayikra 19:32 ; Choulhan Aroukh, Yoré Dé’a 242 et 244 ; Guittin 59b'
+        },
+        'famille-3': {
+            points: [
+                'Apprendre à son enfant la Torah, un métier, et à nager.',
+                '« Selon sa voie » ; dès qu’il parle, « Torah tsiva lanou Moché ».',
+                'Bar-mitsva à treize ans, bat-mitsva à douze ; ne pas préférer un enfant.'
+            ],
+            src: 'Kiddouchin 29a ; Michlé 22:6 ; Chabbat 10b ; Soucca 42a'
         }
     };
 

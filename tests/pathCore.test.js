@@ -7,6 +7,7 @@ const L = require('../js/pathLessons.js');
 const C = require('../js/hebrewCalendarCore.js');
 const T = require('../js/transmissionGameCore.js');
 const B = require('../js/blessGameCore.js');
+const U = require('../js/purityGameCore.js');
 
 // Un générateur déterministe, pour des tirages reproductibles.
 function seeded(seed) {
@@ -15,7 +16,8 @@ function seeded(seed) {
 }
 const providers = {
     trgame: (section, take, rng) => T.createGame({ section, rounds: take, rng }).questions,
-    blessgame: (section, take, rng) => B.createGame({ section, rounds: take, rng }).questions
+    blessgame: (section, take, rng) => B.createGame({ section, rounds: take, rng }).questions,
+    purgame: (section, take, rng) => U.createGame({ section, rounds: take, rng }).questions
 };
 const beat = (progress, world, stars = 3) => P.levelsOf(world).reduce((p, l) => P.recordResult(p, l.id, stars, 500), progress);
 
@@ -38,19 +40,25 @@ test('chemin : mondes et îles, identifiants uniques, arcs connus, titres partou
 
 test('chemin : niveaux des mondes jouables (boss en dernier, identifiants stables)', () => {
     const playable = P.WORLDS.filter(P.isPlayable);
-    assert.deepStrictEqual(playable.map(w => w.id), ['fondations', 'reveil', 'talith', 'priere', 'table', 'etude', 'chabbat-accueil', 'chabbat-travaux', 'chabbat-fin', 'yom-tov', 'tichri', 'souccot', 'hanouka', 'pourim', 'pessah', 'chavouot', 'jeunes']);
+    assert.deepStrictEqual(playable.map(w => w.id), ['fondations', 'reveil', 'talith', 'priere', 'table', 'etude', 'chabbat-accueil', 'chabbat-travaux', 'chabbat-fin', 'yom-tov', 'tichri', 'souccot', 'hanouka', 'pourim', 'pessah', 'chavouot', 'jeunes', 'cacheroute', 'mezouza', 'tsedaka', 'parole', 'famille']);
+    assert.deepStrictEqual(P.WORLDS.filter(w => !P.isPlayable(w)).map(w => w.id), [], 'tous les mondes sont écrits');
     assert.deepStrictEqual(P.ISLANDS.filter(P.isPlayable).map(w => w.id), ['ile-patriarches', 'ile-creation', 'ile-akeda', 'ile-desert', 'ile-hasmoneens', 'ile-esther', 'ile-egypte', 'ile-sinai', 'ile-temples']);
     assert.deepStrictEqual(P.levelsOf(P.findWorld('ile-esther')).map(l => l.id), ['ile-esther-1', 'ile-esther-2', 'ile-esther-boss']);
     assert.strictEqual(P.findLevel('ile-esther-2').world.id, 'ile-esther');
     const fond = P.levelsOf(P.findWorld('fondations'));
     assert.deepStrictEqual(fond.map(l => l.id), ['fondations-1', 'fondations-2', 'fondations-3', 'fondations-4', 'fondations-boss']);
     assert.ok(fond[4].boss && !fond[3].boss);
-    assert.deepStrictEqual(P.levelsOf(P.findWorld('cacheroute')), []);
+    assert.deepStrictEqual(P.levelsOf(P.findWorld('cacheroute')).map(l => l.id), ['cacheroute-1', 'cacheroute-2', 'cacheroute-3', 'cacheroute-4', 'cacheroute-5', 'cacheroute-boss']);
+    // Un monde annoncé (`soon`, sans contenu) n'a pas de niveaux jouables, seulement des titres.
+    const announced = { id: 'essai', arc: 'maison', icon: '?', title: 'Essai', soon: true, levels: ['Un', 'Deux', 'Trois'] };
+    assert.deepStrictEqual(P.levelsOf(announced), []);
+    assert.deepStrictEqual(P.levelTitles(announced), ['Un', 'Deux', 'Trois']);
     const all = [];
     P.worldsWithIslands().forEach(w => P.levelsOf(w).forEach(l => all.push(l.id)));
     assert.strictEqual(new Set(all).size, all.length);
     assert.deepStrictEqual(P.findLevel('reveil-2').level.title, 'L’ablution du matin');
-    assert.strictEqual(P.findLevel('cacheroute-1'), null);
+    assert.strictEqual(P.findLevel('cacheroute-1').world.id, 'cacheroute');
+    assert.strictEqual(P.findLevel('famille-9'), null);
 });
 
 test('chemin : chaque série nommée existe, chaque série sert, chaque niveau jouable a sa fiche', () => {
@@ -163,11 +171,18 @@ test('chemin : déblocage niveau par niveau, monde par monde, « je connais déj
     assert.deepStrictEqual(P.nextTarget(afterPessah), { worldId: 'chavouot', levelId: 'chavouot-1' });
     const afterChavouot = beat(afterPessah, P.findWorld('chavouot'));
     assert.deepStrictEqual(P.nextTarget(afterChavouot), { worldId: 'jeunes', levelId: 'jeunes-1' });
-    const done = beat(afterChavouot, P.findWorld('jeunes'));
+    // Puis « Ma maison et les autres », monde après monde.
+    let done = beat(afterChavouot, P.findWorld('jeunes'));
+    ['cacheroute', 'mezouza', 'tsedaka', 'parole', 'famille'].forEach(id => {
+        const w = P.findWorld(id);
+        assert.ok(P.isWorldUnlocked(w, done), id + ' ouvert');
+        assert.deepStrictEqual(P.nextTarget(done), { worldId: id, levelId: id + '-1' });
+        done = beat(done, w);
+    });
     assert.strictEqual(P.nextTarget(done), null);
     const all = ['ile-patriarches', 'ile-creation', 'ile-akeda', 'ile-desert', 'ile-esther', 'ile-hasmoneens', 'ile-egypte', 'ile-sinai', 'ile-temples'].reduce((acc, id) => beat(acc, P.findWorld(id)), done);
     assert.strictEqual(P.totalStars(all), P.totalMaxStars());
-    assert.strictEqual(P.totalMaxStars(), 342);
+    assert.strictEqual(P.totalMaxStars(), 411);
 });
 
 test('chemin : le monde du moment, d’après le vrai calendrier', () => {
@@ -190,7 +205,8 @@ test('chemin : le monde du moment, d’après le vrai calendrier', () => {
     // Trop loin de toute fête qui a un monde (mi-août, entre le 9 Av et Elloul) : rien.
     const far = g(2026, 8, 10);
     assert.strictEqual(P.seasonOf(feasts(far.year).concat(feasts(far.year + 1)), far.fixed), null);
-    assert.ok(!P.isWorldUnlocked(P.findWorld('cacheroute'), P.normalizeProgress(null), 'cacheroute'), 'un monde annoncé reste fermé');
+    assert.ok(!P.isWorldUnlocked({ id: 'essai', arc: 'maison', soon: true, levels: ['Un'] }, P.normalizeProgress(null), 'essai'), 'un monde annoncé reste fermé');
+    assert.ok(!P.isWorldUnlocked(P.findWorld('cacheroute'), P.normalizeProgress(null), null), 'un monde sans fête s’ouvre seulement dans l’ordre du Chemin');
     // Pourim 5787 (23 mars 2027) : le monde s'ouvre 30 jours avant, même sans avoir fini le réveil, et pendant la fête ; pas 31 jours avant.
     const fresh = P.normalizeProgress(null);
     const pourim = P.findWorld('pourim');

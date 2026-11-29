@@ -220,11 +220,54 @@
             boss: { title: 'Du deuil à la consolation', stages: [lesson(['j-tamouz', 'j-semaines', 'j-neufjours', 'j-9av'], BOSS_TAKE)] }
         },
 
-        { id: 'cacheroute', arc: 'maison', icon: '🥩', title: 'La cacheroute', soon: true, levels: ['Les animaux permis', 'Le lait et la viande', 'La vaisselle', 'Pain, vin et fromage', 'Fruits et légumes'] },
-        { id: 'mezouza', arc: 'maison', icon: '🚪', title: 'Mézouza et chaatnez', soon: true, levels: ['La mézouza', 'Où et comment la fixer', 'Le chaatnez'] },
-        { id: 'tsedaka', arc: 'maison', icon: '🪙', title: 'La tsédaka', soon: true, levels: ['Donner', 'Le maasser', 'Les degrés de la tsédaka'] },
-        { id: 'parole', arc: 'maison', icon: '🗣️', title: 'La parole', soon: true, levels: ['La médisance', 'Le colportage', 'Blesser par la parole', 'La vérité'] },
-        { id: 'famille', arc: 'maison', icon: '👪', title: 'Parents, maîtres et enfants', soon: true, levels: ['Honorer ses parents', 'Respecter les Sages', 'Éduquer ses enfants'] }
+        {
+            id: 'cacheroute', arc: 'maison', icon: '🥩', title: 'La cacheroute',
+            levels: [
+                { title: 'Les animaux permis', stages: [lesson('ca-animaux'), game('purgame', 'all', 3)] },
+                { title: 'Le lait et la viande', stages: [lesson('ca-lait')] },
+                { title: 'La vaisselle', stages: [lesson('ca-vaisselle')] },
+                { title: 'Pain, vin et fromage', stages: [lesson('ca-pain')] },
+                { title: 'Fruits et légumes', stages: [lesson('ca-fruits')] }
+            ],
+            boss: { title: 'Une cuisine cachère', stages: [lesson(['ca-animaux', 'ca-lait', 'ca-vaisselle', 'ca-pain', 'ca-fruits'], 8), game('purgame', 'all', 2)] }
+        },
+        {
+            id: 'mezouza', arc: 'maison', icon: '🚪', title: 'Mézouza et chaatnez',
+            levels: [
+                { title: 'La mézouza', stages: [lesson('mz-mezouza')] },
+                { title: 'Où et comment la fixer', stages: [lesson('mz-fixer')] },
+                { title: 'Le chaatnez', stages: [lesson('mz-chaatnez')] }
+            ],
+            boss: { title: 'Gardien des portes', stages: [lesson(['mz-mezouza', 'mz-fixer', 'mz-chaatnez'], BOSS_TAKE)] }
+        },
+        {
+            id: 'tsedaka', arc: 'maison', icon: '🪙', title: 'La tsédaka',
+            levels: [
+                { title: 'Donner', stages: [lesson('ts-donner')] },
+                { title: 'Le maasser', stages: [lesson('ts-maasser')] },
+                { title: 'Les degrés de la tsédaka', stages: [lesson('ts-degres')] }
+            ],
+            boss: { title: 'La justice du cœur', stages: [lesson(['ts-donner', 'ts-maasser', 'ts-degres'], BOSS_TAKE)] }
+        },
+        {
+            id: 'parole', arc: 'maison', icon: '🗣️', title: 'La parole',
+            levels: [
+                { title: 'La médisance', stages: [lesson('pa-medisance')] },
+                { title: 'Le colportage', stages: [lesson('pa-colportage')] },
+                { title: 'Blesser par la parole', stages: [lesson('pa-blesser')] },
+                { title: 'La vérité', stages: [lesson('pa-verite')] }
+            ],
+            boss: { title: 'Garde ta langue', stages: [lesson(['pa-medisance', 'pa-colportage', 'pa-blesser', 'pa-verite'], BOSS_TAKE)] }
+        },
+        {
+            id: 'famille', arc: 'maison', icon: '👪', title: 'Parents, maîtres et enfants',
+            levels: [
+                { title: 'Honorer ses parents', stages: [lesson('fa-parents')] },
+                { title: 'Respecter les Sages', stages: [lesson('fa-sages')] },
+                { title: 'Éduquer ses enfants', stages: [lesson('fa-enfants')] }
+            ],
+            boss: { title: 'De génération en génération', stages: [lesson(['fa-parents', 'fa-sages', 'fa-enfants'], BOSS_TAKE)] }
+        }
     ];
 
     // Les îles : le Tanakh et l'histoire, rattachés au monde qu'ils éclairent, ouvertes quand ISLAND_OPENS_AFTER niveaux de ce monde sont réussis.

@@ -382,7 +382,8 @@ function pathCloseSheet() {
 const PATH_PROVIDERS = {
     trgame: (section, take, rng) => TransmissionGameCore.createGame({ section: section, rounds: take, rng: rng }).questions,
     authgame: (section, take, rng) => AuthorGameCore.createGame({ section: section, rounds: take, rng: rng }).questions,
-    blessgame: (section, take, rng) => BlessGameCore.createGame({ section: section, rounds: take, rng: rng }).questions
+    blessgame: (section, take, rng) => BlessGameCore.createGame({ section: section, rounds: take, rng: rng }).questions,
+    purgame: (section, take, rng) => PurityGameCore.createGame({ section: section, rounds: take, rng: rng }).questions
 };
 
 function pathStartLevel(levelId) {
@@ -438,6 +439,12 @@ function pathRender() {
             const ask = raw.type === 'oldest' ? (raw.last ? 'ask_newest' : 'ask_oldest') : 'ask_' + raw.type;
             document.getElementById('path-question').textContent = t('authgame.' + ask);
             word.textContent = raw.type === 'work' ? AuthorGameCore.AUTHORS[raw.authorId].name : (raw.type === 'oldest' ? '' : raw.work.fr);
+        } else if (q.game === 'purgame') {
+            document.getElementById('path-question').textContent = t('purgame.ask_item');
+            word.textContent = raw.shown;
+            he.textContent = raw.shownHe || '';
+            QuizUI.options('path', q, o => ({ label: t('purgame.' + o.label), he: o.he }), pathAnswer);
+            return;
         }
         QuizUI.options('path', q, o => ({ label: o.label, he: o.he }), pathAnswer);
         return;
@@ -457,6 +464,7 @@ function pathAnswer(choice) {
         if (q.game === 'trgame' && typeof trgameInfo === 'function') info = trgameInfo(q.raw);
         else if (q.game === 'authgame' && typeof authgameInfo === 'function') info = authgameInfo(q.raw);
         else if (q.game === 'blessgame' && typeof blessgameInfo === 'function') info = blessgameInfo(q.raw);
+        else if (q.game === 'purgame' && typeof purgameInfo === 'function') info = purgameInfo(q.raw, false);
         else info = { line: t('path.answer_was', { answer: q.options[q.answer].label }) };
     }
     QuizUI.resolve('path', run, q, choice, info);
