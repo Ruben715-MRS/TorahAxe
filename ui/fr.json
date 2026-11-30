@@ -8122,6 +8122,10 @@
     "title": "Hanouka",
     "night": "Soir {n}",
     "none": "Ce n'est pas la période de Hanouka.",
+    "menorah_label": "Le chandelier au soir {n} : bougies allumées de la droite vers la gauche, chamach au centre",
+    "time_friday": "Allumez avant {time} (bougies de Chabbat)",
+    "time_night": "À partir de {time} (sortie des étoiles)",
+    "time_motsei": "À partir de {time} (sortie de Chabbat)",
     "count_1": "1 bougie, plus le chamach",
     "count_n": "{n} bougies, plus le chamach",
     "how": "On place les bougies de droite à gauche, la nouvelle à gauche, et on allume de gauche à droite, en commençant par la plus récente. Les bougies brûlent au moins une demi-heure.",
@@ -8133,6 +8137,7 @@
     "songs": "Les chants",
     "maoz_title": "Maoz Tsour (Rocher, refuge de mon salut)",
     "open_siddur": "Ouvrir le texte complet dans le Siddour",
+    "open_laws": "Lois et coutumes de Hanouka",
     "siddur_title": "Hanouka : l'allumage et Maoz Tsour",
     "load_error": "Le texte n'a pas pu être chargé."
   },
