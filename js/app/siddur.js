@@ -1881,6 +1881,7 @@ const sdFewVowels = s => { const v = (s.match(/[\u05B0-\u05BD\u05BF-\u05C7]/g) |
 // guillemets normalisés, sans « : » final (on le remet). Ce que la liste ne connaît pas reste en hébreu.
 const SD_INLINE_RUBRICS = {
     'ואומר בלחש': 'À voix basse', 'בלחש': 'À voix basse', 'בקול': 'À voix haute', 'יפסיק מעט': 'On marque une courte pause',
+    'בקטע זה המילים בארמית נאמרות בלחש': 'Dans ce passage, les mots en araméen se disent à voix basse',
     'שתי פעמים': 'Deux fois', 'ב\' פעמים': 'Deux fois', 'ג"פ': 'Trois fois', 'ג\' פעמים': 'Trois fois',
     'קהל': 'Assemblée', 'הקהל': 'L\'assemblée', 'חזן': 'Officiant', 'אבל': 'Endeuillé', 'קהל וחזן': 'Assemblée et officiant', 'קהל ואבל': 'Assemblée et endeuillé',
     'והקהל עונים': 'L\'assemblée répond', 'ועונים הקהל': 'L\'assemblée répond', 'הקהל עונים': 'L\'assemblée répond', 'והציבור עונים': 'L\'assemblée répond',
@@ -2465,28 +2466,38 @@ function sdMinyanRange(bares, i) {
     }
     return null;
 }
-// Le texte d'un Kaddich : une phrase par ligne, sans les réponses de l'assemblée entre crochets (« [אמן] », « [אמן - יהא שמיה רבה ...] », « [Amen] »).
-// Une phrase d'un seul mot (« יתברך. וישתבח. ויתפאר… ») reste sur la ligne de la suivante.
+// Le texte d'un Kaddich, présenté comme dans le Maguen Avot : le texte coule (justifié), on ne va à la ligne qu'aux endroits où l'assemblée répond « Amen »
+// (les crochets « [אמן] » du livre, qu'on ne montre pas) et avant la suite « Vé-yichtabbah… » ; les phrases d'une même ligne restent à la suite les unes des autres.
+// Un Kaddich sans crochets : on va à la ligne après chaque phrase d'au moins trois mots.
 const SD_BRACKET_NODE = /^\s*\[[^\]]*\]\s*$/;
+const SD_MARK = '\u0001';
 function sdKaddichTree(tree) {
-    const strip = (n) => n.t !== 'tag' ? n : Object.assign({}, n, { c: (n.c || []).filter(k => !(k.t === 'tag' && k.n === 'small' && SD_BRACKET_NODE.test(SiddurCore.plain(k)))).map(strip) });
-    const t = strip(tree);
-    const texts = [];
-    (function walk(n) { (n.c || []).forEach(k => { if (k.t === 'text') texts.push(k); else if (k.t === 'tag') walk(k); }); })(t);
-    // les textes sont partagés avec l'arbre d'origine : on les copie avant de les couper
-    const copy = (n) => n.t === 'text' ? { t: 'text', v: n.v } : Object.assign({}, n, { c: (n.c || []).map(copy) });
-    const u = copy(t), nodes = [];
+    const copy = (n) => {
+        if (n.t === 'text') return { t: 'text', v: n.v };
+        if (n.t === 'tag' && n.n === 'small' && SD_BRACKET_NODE.test(SiddurCore.plain(n))) return { t: 'text', v: SD_MARK };
+        return Object.assign({}, n, { c: (n.c || []).map(copy) });
+    };
+    const u = copy(tree), nodes = [];
     (function walk(n) { (n.c || []).forEach(k => { if (k.t === 'text') nodes.push(k); else if (k.t === 'tag') walk(k); }); })(u);
     const flat = nodes.map(k => k.v).join('');
-    const cuts = [];
-    let last = 0, m;
-    const re = /[.:](\s+)(?=\S)/g;
-    while ((m = re.exec(flat))) {
-        const at = m.index + m[0].length;
-        if (flat.slice(last, m.index).trim().split(/\s+/).length > 1) cuts.push(at);
-        last = at;
+    const rest = (at) => flat.slice(at).replace(/\u0001|\s/g, '');
+    let cuts = [];
+    for (let i = flat.indexOf(SD_MARK); i >= 0; i = flat.indexOf(SD_MARK, i + 1)) if (i > 0 && rest(i)) cuts.push(i);
+    if (cuts.length) {
+        // « … yitbarakh. Vé-yichtabbah, vé-yitpaar… » : la suite des verbes va à la ligne
+        const re = /[.:]\s+(?=\S)/g;
+        let m;
+        while ((m = re.exec(flat))) { const at = m.index + m[0].length; if (SiddurCore.stripNiqqud(flat.slice(at, at + 16)).indexOf('וישתבח') === 0 && cuts.indexOf(at) < 0) cuts.push(at); }
+    } else {
+        const re = /[.:](\s+)(?=\S)/g;
+        let last = 0, m;
+        while ((m = re.exec(flat))) {
+            const at = m.index + m[0].length;
+            if (flat.slice(last, m.index).trim().split(/\s+/).length > 2) cuts.push(at);
+            last = at;
+        }
     }
-    if (!cuts.length) return u;
+    cuts = cuts.filter((c, i) => cuts.indexOf(c) === i).sort((x, y) => x - y);
     let off = 0;
     const lineBreak = () => ({ t: 'tag', n: 'br', c: [] });
     (function rebuild(n) {
@@ -2497,17 +2508,18 @@ function sdKaddichTree(tree) {
             const from = off, to = off + k.v.length;
             off = to;
             let pos = 0;
-            cuts.filter(c => c > from && c < to).forEach(c => { out.push({ t: 'text', v: k.v.slice(pos, c - from) }, lineBreak()); pos = c - from; });
-            out.push(pos ? { t: 'text', v: k.v.slice(pos) } : k);
+            const put = (v) => { v = v.split(SD_MARK).join(''); if (v) out.push({ t: 'text', v: v }); };
+            cuts.filter(c => c > from && c < to).forEach(c => { put(k.v.slice(pos, c - from)); out.push(lineBreak()); pos = c - from; });
+            put(k.v.slice(pos));
             if (cuts.indexOf(to) >= 0) out.push(lineBreak());
         });
         n.c = out;
     })(u);
     return u;
 }
-// La traduction d'un Kaddich : sans les crochets, une phrase par ligne.
+// La traduction d'un Kaddich : les réponses « [Amen] » du livre font aller à la ligne, comme dans le texte hébreu.
 function sdKaddichFr(fr) {
-    return fr ? fr.replace(/\s*\[[^\]]*\]/g, '').replace(/(\.)\s+(?=[A-ZÀÂÉÈÊÎÔÛ«])/g, '$1\n') : fr;
+    return fr ? fr.replace(/\s*\[[^\]]*\]\s*([,;])\s*/g, '$1\n').replace(/\s*\[[^\]]*\]\s*/g, '\n').replace(/\.\s+(?=Béni, loué)/, '.\n').replace(/\n+$/, '').replace(/\s+\n/g, '\n') : fr;
 }
 // Le dernier segment du Kaddich qui commence en i (ses paragraphes suivants : Titqabal, Yehé chlama, Al Israël…), ou -1.
 function sdKaddichEnd(bares, i, byHeader) {
