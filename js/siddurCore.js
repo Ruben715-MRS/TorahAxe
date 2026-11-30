@@ -539,10 +539,33 @@
         return out;
     }
 
+    // « Atah horeta » (sortie du rouleau, Chabbat et fêtes) : le segment coupé après « ואין כמעשיך » (les deux premiers versets, que l'on saute un jour de fête qui n'est pas Chabbat), avec
+    // sa traduction coupée après « rien n'égale Tes œuvres. ». Rend { first, second, fr1, fr2 } (deux arbres du même genre que le segment), ou null si le texte n'est pas celui qu'on attend :
+    // le segment s'affiche alors entier.
+    var ATA_SPLIT = new RegExp('ואיןכמעשיך'.split('').map(function (l) { return l + '[\\u0591-\\u05C7]*'; }).join('[\\s\\u05BE]*') + '[\\u0591-\\u05C7]*\\s*[:׃]?');
+    function splitAtaHoreta(tree, fr) {
+        if (!tree || !tree.c || !/^אתה הראת/.test(stripNiqqud(plain(tree)).trim())) return null;
+        for (var j = 0; j < tree.c.length; j++) {
+            var k = tree.c[j];
+            if (k.t !== 'text') continue;
+            var m = ATA_SPLIT.exec(k.v);
+            if (!m) continue;
+            var end = m.index + m[0].length;
+            var rest = k.v.slice(end).replace(/^\s+/, '');
+            if (!rest && j === tree.c.length - 1) return null;
+            var first = { t: 'tag', n: 'root', c: tree.c.slice(0, j).concat([{ t: 'text', v: k.v.slice(0, end) }]) };
+            var second = { t: 'tag', n: 'root', c: [{ t: 'text', v: rest }].concat(tree.c.slice(j + 1)) };
+            var f = fr ? /^([\s\S]*?œuvres\.)\s*([\s\S]*)$/.exec(fr) : null;
+            // La traduction de l'ensemble est entre guillemets : chaque moitié a les siens.
+            return { first: first, second: second, fr1: f ? f[1].replace(/^«\s*/, '« ') + ' »' : null, fr2: f ? '« ' + f[2].replace(/^«\s*/, '') : fr };
+        }
+        return null;
+    }
+
     return {
         zimounRole: zimounRole, mcRowKind: mcRowKind, mcTables: mcTables,
         RC_SECTIONS: RC_SECTIONS, OCCASIONS: OCCASIONS, OCC_HE: OCC_HE, HALLEL_TAIL_FROM: HALLEL_TAIL_FROM, occasionsOf: occasionsOf, shabbatOccasionsOf: shabbatOccasionsOf, isRoshChodeshWeekday: isRoshChodeshWeekday, officeFor: officeFor,
-        fingerprint: fingerprint, parse: parse, plain: plain, stripNiqqud: stripNiqqud, conditionOf: conditionOf, analyseSegment: analyseSegment, groups: groups,
+        fingerprint: fingerprint, parse: parse, splitAtaHoreta: splitAtaHoreta, plain: plain, stripNiqqud: stripNiqqud, conditionOf: conditionOf, analyseSegment: analyseSegment, groups: groups,
         contextFor: contextFor, mevarchim: mevarchim, evaluate: evaluate, hebrewDayFixed: hebrewDayFixed, notesFor: notesFor, omerSegment: omerSegment, decemberStart: decemberStart, dayPsalm: dayPsalm
     };
 }));

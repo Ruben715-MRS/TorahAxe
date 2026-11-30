@@ -32,6 +32,7 @@ const SD_REAL_BOLD = ['frank'];
 let sdView = { mode: 'home', ids: [], title: '' };
 let sdPlace = null;
 let sdCtx = null;
+let sdDayCtx = null;   // le contexte du jour d'aujourd'hui (sdCtx peut être celui du Chabbat concerné, pour les textes de Chabbat : sdRender)
 // Une ouverture demandée par un autre écran (l'accueil) : { group } ou { ids, title }, exécutée dès que l'index du siddour est chargé.
 let sdPending = null;
 let sdDirectBack = false;    // ouvert depuis l'écran Bénédictions d'Explorer : le retour de la lecture ramène directement là-bas, sans passer par l'accueil du siddour
@@ -118,6 +119,7 @@ function sdComputeContext() {
         fixed = CalendarYearCore.gregorianToFixed(d.getFullYear(), d.getMonth() + 1, d.getDate());
     }
     sdCtx = SiddurCore.contextFor(fixed, israel);
+    sdDayCtx = sdCtx;
     return sdCtx;
 }
 
@@ -3001,6 +3003,26 @@ function sdRenderSection(section) {
             out.appendChild(sdVarBlock([], forgot.label, SiddurCore.plain(trees[i + 1]), host => sdAppendSegs(host, i, i + 1, bares, byHeader, seg), 'off'));
             i += 2;
             continue;
+        }
+        // Sortie du rouleau de la Torah : « Atah horeta » commence par deux versets que l'on saute un jour de fête qui n'est pas Chabbat (la consigne du livre est au segment précédent ; c'est le JOUR
+        // d'aujourd'hui qui compte, sdDayCtx, non les variantes du Chabbat que montrent les textes de Chabbat, sdCtx) :
+        // ils sont repliés « pas aujourd'hui », le reste du segment s'affiche comme d'habitude.
+        const ata = section.id === 'chabbat-ch-tora' && !byHeader[i] && sdDayCtx && sdDayCtx.flags.yomTov && !sdDayCtx.flags.shabbat ? SiddurCore.splitAtaHoreta(trees[i], frOf(i)) : null;
+        if (ata) {
+            const part = (tr, f) => {
+                const el = sdRenderSegment(tr, i, f);
+                if (!sdPrefs.fr || !f || el.classList.contains('sd-rub')) return el;
+                const wrap = document.createDocumentFragment();
+                wrap.appendChild(el);
+                const frEl = sdEl('p', 'sd-fr-seg', f);
+                frEl.lang = 'fr';
+                wrap.appendChild(frEl);
+                return wrap;
+            };
+            out.appendChild(sdVarBlock([], 'Deux premiers versets d\'« Atah horeta »', SiddurCore.plain(ata.first), host => host.appendChild(part(ata.first, ata.fr1)), 'off'));
+            out.appendChild(part(ata.second, ata.fr2));
+            hatAfter(i, i); flushEnd();
+            i++; continue;
         }
         const g = byHeader[i];
         if (!g) {

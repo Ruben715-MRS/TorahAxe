@@ -332,3 +332,22 @@ test('Chema de Chabbat : « un jour de fête qui n\'est pas Chabbat, on saute ce
     assert.strictEqual(S.evaluate(['notYomTovWeekday'], ctx(2026, 12, 5)), 'on');    // un Chabbat ordinaire
     assert.strictEqual(S.evaluate(['notYomTovWeekday'], ctx(2026, 9, 21)), 'off');   // Yom Kippour (lundi) : le passage est omis
 });
+
+test('« Atah horeta » : les deux premiers versets sont séparés du reste, en hébreu et en français', () => {
+    const d = require('../data/siddur/chabbat-ch-tora.json');
+    const fr = require('../data/siddur/fr/chabbat-ch-tora.json').t['2'][1];
+    const tree = S.parse(d.segments[2]);
+    const r = S.splitAtaHoreta(tree, fr);
+    assert.ok(r);
+    const first = S.stripNiqqud(S.plain(r.first)).trim(), second = S.stripNiqqud(S.plain(r.second)).trim();
+    assert.ok(/^אתה הראת/.test(first) && /ואין כמעשיך:?$/.test(first), first);
+    assert.ok(/^יהי יהוה אלהינו עמנו/.test(second), second);
+    // Rien ne se perd : les deux moitiés rendent exactement le texte d'origine (aux espaces près).
+    const squash = x => x.replace(/\s+/g, '');
+    assert.strictEqual(squash(S.plain(r.first) + S.plain(r.second)), squash(S.plain(tree)));
+    assert.ok(/œuvres\. »$/.test(r.fr1) && /^« Que l’Éternel notre Dieu/.test(r.fr2), r.fr1 + ' | ' + r.fr2);
+    // Sans traduction : la coupure se fait quand même ; un autre segment n'est pas touché.
+    assert.strictEqual(S.splitAtaHoreta(tree, null).fr1, null);
+    assert.strictEqual(S.splitAtaHoreta(S.parse(d.segments[5]), null), null);
+    assert.strictEqual(S.splitAtaHoreta(null, null), null);
+});
