@@ -385,7 +385,8 @@ function genRenderTree() {
     const sizer = document.getElementById('gen-sizer');
     const stage = document.getElementById('gen-stage');
     sizer.style.width = Math.ceil(width * scale + 24) + 'px';
-    sizer.style.height = Math.ceil(height * scale + 24) + 'px';
+    // En hauteur, le bouton « − / + » dépasse de 24 px sous chaque carte : on réserve cette place sous la dernière rangée, sinon il reste hors de l'écran.
+    sizer.style.height = Math.ceil(height * scale + 24 + (vertical ? 24 * scale + 24 : 0)) + 'px';
     stage.style.width = width + 'px';
     stage.style.height = height + 'px';
     stage.style.transform = 'scale(' + scale + ')';
