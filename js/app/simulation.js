@@ -9,7 +9,9 @@
 // - Tout changement recharge la page : les écrans (accueil, Zmanim, Siddour…) gardent leur jour en mémoire, un rechargement les recalcule tous, sans exception.
 //   La simulation reste dans sessionStorage : elle survit au rechargement, et disparaît quand on ferme l'app.
 
-let simDraft = null;   // { date: 'AAAA-MM-JJ', time: 'HH:MM', running: bool, placeId: '' (mon lieu) ou l'id d'un lieu de ClockCore.PLACES }
+let simDraft = null;   // { date: 'AAAA-MM-JJ', time: 'HH:MM', running: bool, place: null (mon lieu) ou un lieu { name, lat, lon, elevation, tz } }
+let simQuery = '';     // la recherche de lieu en cours de saisie
+let simFound = null;   // ses résultats : [{ place, detail }], ou { error }, ou { loading }
 
 function simPad(n) { return (n < 10 ? '0' : '') + n; }
 
@@ -19,9 +21,8 @@ function simUserPlace() {
 }
 
 // Le fuseau dans lequel on lit l'heure de la simulation : celui du lieu simulé, sinon du lieu de l'utilisateur, sinon de l'appareil (null).
-function simTzOf(placeId) {
-    const sim = placeId ? ClockCore.placeById(placeId) : null;
-    if (sim) return sim.tz;
+function simTzOf(place) {
+    if (place) return place.tz;
     const own = simUserPlace();
     return own ? own.tz : null;
 }
@@ -30,19 +31,18 @@ function simTzOf(placeId) {
 function simDraftInit() {
     if (Clock.isOn()) {
         const p = Clock.place();
-        const placeId = p && p.id ? p.id : '';
-        const w = ClockCore.instantToWall(simTzOf(placeId), Clock.now());
-        return { date: w.year + '-' + simPad(w.month) + '-' + simPad(w.day), time: simPad(w.hour) + ':' + simPad(w.minute), running: Clock.isRunning(), placeId: placeId };
+        const w = ClockCore.instantToWall(simTzOf(p), Clock.now());
+        return { date: w.year + '-' + simPad(w.month) + '-' + simPad(w.day), time: simPad(w.hour) + ':' + simPad(w.minute), running: Clock.isRunning(), place: p };
     }
-    const w = ClockCore.instantToWall(simTzOf(''), Clock.realNow());
-    return { date: w.year + '-' + simPad(w.month) + '-' + simPad(w.day), time: simPad(w.hour) + ':' + simPad(w.minute), running: false, placeId: '' };
+    const w = ClockCore.instantToWall(simTzOf(null), Clock.realNow());
+    return { date: w.year + '-' + simPad(w.month) + '-' + simPad(w.day), time: simPad(w.hour) + ':' + simPad(w.minute), running: false, place: null };
 }
 
 // Le texte du formulaire → un instant, ou null s'il est incomplet.
 function simDraftInstant(d) {
     const dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d.date || ''), tm = /^(\d{1,2}):(\d{2})$/.exec(d.time || '');
     if (!dm || !tm) return null;
-    const ms = ClockCore.wallToInstant(simTzOf(d.placeId), { year: +dm[1], month: +dm[2], day: +dm[3], hour: +tm[1], minute: +tm[2] });
+    const ms = ClockCore.wallToInstant(simTzOf(d.place), { year: +dm[1], month: +dm[2], day: +dm[3], hour: +tm[1], minute: +tm[2] });
     return isFinite(ms) ? ms : null;
 }
 
@@ -54,8 +54,9 @@ function simApply() {
     if (!simDraft) simDraft = simDraftInit();
     const at = simDraftInstant(simDraft);
     if (at === null) { if (typeof showToast === 'function') showToast('Choisissez un jour et une heure.'); return; }
-    Clock.start({ at: at, running: simDraft.running, place: simDraft.placeId ? ClockCore.placeById(simDraft.placeId) : null });
+    Clock.start({ at: at, running: simDraft.running, place: simDraft.place });
     simDraft = null;
+    simFound = null;
     simReload();
 }
 
@@ -73,9 +74,9 @@ function simShift(ms) {
 
 // Les prochaines fêtes (avec leur jour), pour y sauter d'un geste : [{ fixed, label, iso }].
 function simUpcomingFeasts() {
-    const israel = simDraft && simDraft.placeId ? ZmanimCore.inIsrael(ClockCore.placeById(simDraft.placeId)) : (typeof profileIsrael === 'function' ? profileIsrael(simUserPlace()) : false);
+    const israel = simDraft && simDraft.place ? ZmanimCore.inIsrael(simDraft.place) : (typeof profileIsrael === 'function' ? profileIsrael(simUserPlace()) : false);
     const base = Clock.isOn() ? Clock.now() : Clock.realNow();
-    const w = ClockCore.instantToWall(simTzOf(simDraft ? simDraft.placeId : ''), base);
+    const w = ClockCore.instantToWall(simTzOf(simDraft ? simDraft.place : null), base);
     const today = CalendarYearCore.gregorianToFixed(w.year, w.month, w.day);
     const hy = HebrewCalendarCore.hebrewFromFixed(today).year;
     const out = [];
@@ -85,6 +86,24 @@ function simUpcomingFeasts() {
         out.push({ fixed: f.fixed, label: t('tools.hcal_f_' + HebrewCalendarCore.feastNameId(f.id, f.fixed, israel) + '_name') + ' — ' + g.day + '/' + g.month + '/' + g.year, iso: g.year + '-' + simPad(g.month) + '-' + simPad(g.day) });
     }));
     return out.sort((a, b) => a.fixed - b.fixed);
+}
+
+// La même recherche de localité que dans Zmanim (Open-Meteo, js/app/zmanim.js) : les résultats sont des lieux complets (coordonnées, altitude, fuseau).
+function simSearch(query) {
+    const q = String(query || '').trim();
+    if (q.length < 2) { simFound = { error: t('tools.zm_search_short') }; apRender(); return; }
+    simFound = { loading: true };
+    apRender();
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timeout = setTimeout(() => { if (controller) controller.abort(); }, 8000);
+    fetch(ZM_GEOCODER + '?name=' + encodeURIComponent(q) + '&count=10&format=json&language=' + encodeURIComponent(zmLocale()), controller ? { signal: controller.signal } : undefined)
+        .then(res => { if (!res.ok) throw new Error('http ' + res.status); return res.json(); })
+        .then(json => {
+            const list = ZmanimCore.parseGeocoding(json);
+            simFound = list.length ? list : { error: t('tools.zm_search_none', { q: q }) };
+        })
+        .catch(() => { simFound = { error: t('tools.zm_search_offline') }; })
+        .then(() => { clearTimeout(timeout); apRender(); });
 }
 
 function simEl(tag, className, text) {
@@ -165,15 +184,59 @@ function simRender(body) {
     simGroup(body, 'Heure', simSeg('Heure', [['frozen', 'Figée'], ['running', 'Qui s\'écoule']], d.running ? 'running' : 'frozen', v => { d.running = v === 'running'; apRender(); }),
         d.running ? 'L\'heure avance à partir de l\'instant choisi : on voit la téfila changer au fil de la journée.' : 'L\'heure reste exactement celle que vous avez choisie.');
 
-    // Lieu (facultatif)
-    const placeSel = simEl('select', 'tool-input sim-input');
-    placeSel.setAttribute('aria-label', 'Lieu simulé');
+    // Lieu (facultatif) : par défaut, le lieu et le profil de l'utilisateur ; sinon un lieu raccourci, ou trouvé par la même recherche que dans Zmanim.
     const own = simUserPlace();
-    placeSel.appendChild(Object.assign(simEl('option', '', 'Mon lieu et mon profil' + (own && own.name ? ' (' + own.name + ')' : '')), { value: '' }));
-    ClockCore.PLACES.forEach(p => placeSel.appendChild(Object.assign(simEl('option', '', p.name + (ZmanimCore.inIsrael(p) ? ' — Israël' : '')), { value: p.id })));
-    placeSel.value = d.placeId;
-    placeSel.onchange = () => { d.placeId = placeSel.value; apRender(); };
-    simGroup(body, 'Lieu (facultatif)', placeSel, d.placeId ? 'Autre lieu : horaires, Israël ou diaspora (fêtes, paracha) suivent ce lieu, pas votre profil.' : 'Par défaut : votre lieu des Zmanim et votre profil (Israël ou diaspora) comme dans le reste de l\'application.');
+    const box = simEl('div', 'sim-place');
+    const current = simEl('p', 'sim-place-current');
+    current.appendChild(simEl('strong', '', d.place ? d.place.name + (ZmanimCore.inIsrael(d.place) ? ' — Israël' : '') : 'Mon lieu et mon profil' + (own && own.name ? ' (' + own.name + ')' : '')));
+    if (d.place) {
+        const reset = simEl('button', 'tool-history-chip', 'Revenir à mon lieu');
+        reset.type = 'button';
+        reset.onclick = () => { d.place = null; apRender(); };
+        current.appendChild(reset);
+    }
+    box.appendChild(current);
+    const chips = simEl('div', 'sim-chips');
+    ClockCore.PLACES.forEach(p => {
+        const on = !!d.place && d.place.name === p.name && d.place.lat === p.lat;
+        const b = simEl('button', 'tool-history-chip' + (on ? ' active' : ''), p.name);
+        b.type = 'button';
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.onclick = () => { d.place = ClockCore.cleanPlace(p); simFound = null; apRender(); };
+        chips.appendChild(b);
+    });
+    box.appendChild(chips);
+    const form = simEl('form', 'tool-inline');
+    const input = simEl('input', 'tool-input');
+    input.type = 'search';
+    input.placeholder = t('tools.zm_search_placeholder');
+    input.setAttribute('aria-label', 'Chercher un lieu');
+    input.autocomplete = 'off';
+    input.enterKeyHint = 'search';
+    input.maxLength = 80;
+    input.value = simQuery;
+    input.oninput = () => { simQuery = input.value; };
+    const searchGo = simEl('button', 'btn tool-today', t('tools.zm_search_go'));
+    searchGo.type = 'submit';
+    form.onsubmit = (e) => { e.preventDefault(); simSearch(input.value); };
+    form.append(input, searchGo);
+    box.appendChild(form);
+    const results = simEl('div', 'zm-results');
+    results.setAttribute('aria-live', 'polite');
+    if (simFound && simFound.loading) results.appendChild(simEl('p', 'tool-small', t('tools.zm_loading')));
+    else if (simFound && simFound.error) results.appendChild(simEl('p', 'tool-msg', simFound.error));
+    else if (Array.isArray(simFound)) {
+        simFound.slice(0, 6).forEach(r => {
+            const b = simEl('button', 'zm-result');
+            b.type = 'button';
+            b.appendChild(simEl('strong', '', r.place.name));
+            b.appendChild(simEl('small', '', [r.detail, r.place.lat.toFixed(2) + '°, ' + r.place.lon.toFixed(2) + '° · ' + r.place.tz].filter(Boolean).join(' — ')));
+            b.onclick = () => { d.place = r.place; simFound = null; simQuery = ''; apRender(); };
+            results.appendChild(b);
+        });
+    }
+    box.appendChild(results);
+    simGroup(body, 'Lieu (facultatif)', box, d.place ? 'Autre lieu : horaires, Israël ou diaspora (fêtes, paracha) suivent ce lieu, pas votre profil.' : 'Par défaut : votre lieu des Zmanim et votre profil (Israël ou diaspora) comme dans le reste de l\'application. Pour un autre lieu, touchez une ville ou cherchez-en une.');
 
     // Boutons
     const actions = simEl('div', 'sim-actions');
