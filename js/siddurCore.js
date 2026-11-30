@@ -76,6 +76,7 @@
         ['yomTov', /ביום טוב|ביו ט|יום טוב|וביו ט|ויו ט/],
         ['musafDay', /ביום שמתפללים( בו)? מוסף/],        // Chabbat, fête, Roch 'Hodesh, 'Hol haMoed : tous les jours de Moussaf
         ['hanukkah', /חנוכה/],
+        ['hallelFull', /בימים שאין גומרים בהם את ההלל/],   // « les jours où l'on ne termine pas le Hallel, on saute ce passage » : le passage ne se dit qu'au Hallel complet
         ['purim', /פורים/],
         ['tishaBav', /תשעה באב/],
         ['fastPublic', /תענית (ציבור|צבור)/],
@@ -114,7 +115,8 @@
         if (!r.head || r.head.length > 110) return null;
         // Une consigne s'écrit sans voyelles ; un texte vocalisé (le corps d'une variante) n'en est pas une.
         var rawHead = text.indexOf(':') >= 0 ? text.slice(0, text.indexOf(':')) : text;
-        if ((rawHead.match(/[\u05B0-\u05C7]/g) || []).length > 1) return null;
+        // (le livre vocalise par erreur un \u00AB \u05D0\u05B5\u05D9\u05DF \u00BB dans les consignes du Hallel : elles restent des consignes)
+        if ((rawHead.match(/[\u05B0-\u05C7]/g) || []).length > 1 && !/\u05D1\u05D9\u05DE\u05D9\u05DD \u05E9\u05D0\u05D9\u05DF \u05D2\u05D5\u05DE\u05E8\u05D9\u05DD \u05D1\u05D4\u05DD \u05D0\u05EA \u05D4\u05D4\u05DC\u05DC/.test(norm(rawHead))) return null;
         // « si l'on a oublié… » n'est pas une variante du jour ; mais « בתענית… אומר כאן…, וכן שליח ציבור ששכח… » en est une (elle commence par sa condition)
         if (/^אם /.test(r.head) || (/שכח/.test(r.head) && !/^ב(תענית|תשעה באב)/.test(r.head))) return null;          // « si l'on a oublié… » : ce n'est pas une variante du jour
         var atoms = [];
@@ -194,14 +196,28 @@
         return kids.length > 0 && kids.every(function (k) { return k.t === 'tag' && k.n === 'small'; });
     }
 
+    // Un segment tout en gras dans la source (<b><small>…</small></b>) se lit à travers le gras.
+    function unwrapBold(tree) {
+        var kids = tree.c.filter(function (k) { return !(k.t === 'text' && !k.v.trim()); });
+        if (kids.length !== 1 || kids[0].t !== 'tag' || kids[0].n !== 'b') return tree;
+        var inner = kids[0].c.filter(function (k) { return !(k.t === 'text' && !k.v.trim()); });
+        return inner.length && inner.every(function (k) { return k.t === 'tag' && k.n === 'small'; }) ? { t: 'tag', n: 'root', c: kids[0].c } : tree;
+    }
+
+    // Les consignes du Hallel (« בימים שאין גומרים בהם את ההלל… ») : dans les sections du Hallel, elles sont vocalisées par endroits et leur corps est en gras (le
+    // reste de la section n'est pas concerné : une consigne vocalisée n'est pas une consigne).
+    var HALLEL_RUBRIC = /בימים שאין גומרים בהם את ההלל/;
+
     function groups(segments) {
-        var trees = segments.map(function (s) { return parse(s); });
+        var hallel = segments.some(function (s) { return HALLEL_RUBRIC.test(norm(plain(parse(s)))); });
+        var trees = segments.map(function (s) { return hallel ? unwrapBold(parse(s)) : parse(s); });
         var out = [];
         var i = 0;
         while (i < segments.length) {
             var tree = trees[i];
             var text = plain(tree);
-            var cond = onlySmall(tree) && !/[֑-ׇ]/.test(text) ? conditionOf(text) : null;
+            var cond = hallel ? (onlySmall(tree) && HALLEL_RUBRIC.test(norm(text)) ? conditionOf(text) : null)
+                : onlySmall(tree) && !/[֑-ׇ]/.test(text) ? conditionOf(text) : null;
             if (!cond || !(cond.endsWithColon || cond.insert || cond.psalm || cond.says) || cond.hasBody) { i++; continue; }
             var from = i + 1;
             if (from >= segments.length) { i++; continue; }
@@ -279,6 +295,9 @@
             roshHashana: roshHashana, moadim: pesach || sukkot || shavuot || shemini, chPesach: chPesach, chSukkot: chSukkot, ch: chPesach || chSukkot,
             shemini: shemini, pesach: pesach, shavuot: shavuot, sukkot: sukkot, yomTov: yomTov,
             hanukkah: inFeast('hanouka'), purim: h.month === purimId && h.day === 14,
+            // Le Hallel complet : le premier jour de Pessa'h (et le deuxième en diaspora), Chavouot, Souccot (les sept jours), Chémini Atséret et Sim'hat Torah, Hanouka.
+            // Les six derniers jours de Pessa'h et Roch 'Hodech (hors Hanouka) : le demi-Hallel.
+            hallelFull: fixed === pesachFirst || (!israel && fixed === pesachFirst + 1) || shavuot || sukkot || shemini || inFeast('hanouka'),
             musafDay: shabbat || yomTov || h.day === 1 || h.day === 30 || chPesach || chSukkot,
             tishaBav: !!fastDay && fastDay.id === 'tichabav', fastPublic: !!fastDay, shabbat: shabbat,
             noTachanun: Z.noTachanun(fixed, israel),
