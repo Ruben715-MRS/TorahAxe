@@ -112,6 +112,15 @@ function hanoukaTimeInfo(friday) {
     } catch (e) { return null; }
 }
 
+// En bas de l'écran : la page « période » de Hanouka (lois et coutumes, js/app/periods.js). Le retour ramène ici.
+function hanoukaLawsButton(parent) {
+    if (typeof openPeriod !== 'function') return;
+    const b = hanoukaEl('button', 'omer-full', t('hanouka.open_laws'));
+    b.type = 'button';
+    b.onclick = () => openPeriod('hanouka', 'screen-hanouka');
+    parent.appendChild(b);
+}
+
 function hanoukaRender() {
     const body = document.getElementById('hanouka-body');
     body.textContent = '';
@@ -153,5 +162,6 @@ function hanoukaRender() {
         text.appendChild(hanoukaEl('h3', 'han-h', t('hanouka.songs')));
         text.appendChild(hanoukaEl('p', 'han-note', t('hanouka.maoz_title')));
         for (let i = 1; i <= 6; i++) hanoukaVerse(text, he(maoz, i), fr(maozFr, i));
-    }).catch(() => { text.textContent = ''; text.appendChild(hanoukaEl('p', 'han-note', t('hanouka.load_error'))); });
+        hanoukaLawsButton(text);
+    }).catch(() => { text.textContent = ''; text.appendChild(hanoukaEl('p', 'han-note', t('hanouka.load_error'))); hanoukaLawsButton(text); });
 }
