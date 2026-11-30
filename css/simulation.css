@@ -32,8 +32,11 @@
 }
 .sim-bar-back { background: #fff; color: #7c2d12; border-color: #fff; }
 
-/* La barre porte déjà la zone de sécurité : les écrans n'ajoutent plus la leur (sinon un vide sous la barre). */
-html.sim-on { --sat: 0px; }
+/* Le décalage du haut, de deux sortes (css/style.css et css/siddur.css ne lisent plus env(safe-area-inset-top) directement) :
+   --sat       : pour ce qui est dans un écran (dans le flux, ou posé dans l'écran) ; l'écran commence sous la barre, qui porte déjà la zone de sécurité, donc 0 en simulation.
+   --sat-fixed : pour ce qui est fixé à la fenêtre (retour, réglages, outils du haut) ; en simulation, la hauteur de la barre, mesurée par js/app/simulation.js. */
+:root { --sat-fixed: var(--sat); }
+html.sim-on { --sat: 0px; --sat-fixed: var(--sim-bar-h, 70px); }
 
 .sim-row { display: flex; gap: 8px; }
 .sim-row .sim-input { flex: 1 1 0; min-width: 0; }

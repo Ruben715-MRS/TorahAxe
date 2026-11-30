@@ -211,12 +211,19 @@ function simBarText() {
     return 'Simulation activée · ' + when + (p ? ' · ' + p.name : '') + (Clock.isRunning() ? ' · heure qui s\'écoule' : '');
 }
 
+// La hauteur de la barre (elle passe sur deux lignes sur un écran étroit) : les boutons fixés à la fenêtre se placent dessous (--sat-fixed, css/simulation.css).
+function simBarMeasure(bar) {
+    const h = Math.round(bar.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty('--sim-bar-h', h + 'px');
+}
+
 function simBarUpdate() {
     const bar = document.getElementById('sim-bar');
     if (!bar) return;
     const on = Clock.isOn();
     bar.classList.toggle('hidden', !on);
     document.documentElement.classList.toggle('sim-on', on);
+    if (on) simBarMeasure(bar);
     if (on) {
         const text = document.getElementById('sim-bar-text');
         if (text) text.textContent = simBarText();
@@ -235,5 +242,7 @@ function simBarEdit() {
     const edit = document.getElementById('sim-bar-edit');
     if (edit) edit.onclick = simBarEdit;
     simBarUpdate();
+    const bar = document.getElementById('sim-bar');
+    if (bar && typeof ResizeObserver === 'function') new ResizeObserver(() => { if (Clock.isOn()) simBarMeasure(bar); }).observe(bar);
     setInterval(simBarUpdate, 15000);   // l'heure qui s'écoule se met à jour dans la barre
 }());

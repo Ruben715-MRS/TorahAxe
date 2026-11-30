@@ -5707,7 +5707,7 @@ textarea.form-input {
 /* --- Bouton de réglages (roue dentée) --- */
 .settings-btn {
     position: fixed;
-    top: calc(env(safe-area-inset-top, 0px) + 14px);
+    top: calc(var(--sat-fixed) + 14px);
     right: 16px;
     z-index: 60;
     width: 42px;
@@ -5745,7 +5745,7 @@ textarea.form-input {
 /* --- Bouton retour (chevron), fixé en haut à gauche de l'écran --- */
 .back-btn {
     position: fixed;
-    top: calc(env(safe-area-inset-top, 0px) + 14px);
+    top: calc(var(--sat-fixed) + 14px);
     left: 16px;
     z-index: 60;
     width: 42px;
@@ -6787,7 +6787,7 @@ textarea {
 .settings-btn,
 .profile-btn,
 .league-btn {
-    top: calc(20px + var(--sat)) !important;
+    top: calc(20px + var(--sat-fixed)) !important;
 }
 
 .modal-content {
@@ -8594,7 +8594,7 @@ input:not([type="range"]), label, select, summary, textarea {
 
 .atlas-status {
     position: absolute;
-    top: calc(env(safe-area-inset-top, 0px) + 68px);
+    top: calc(var(--sat) + 68px);
     left: 50%;
     transform: translateX(-50%);
     z-index: 40;
@@ -8849,7 +8849,7 @@ input:not([type="range"]), label, select, summary, textarea {
 /* Les contrôles de MapLibre (zoom, attribution) passent au-dessus du fond de carte mais
    sous la barre de commandes du bas, et suivent le thème sombre. */
 #screen-atlas .maplibregl-ctrl-top-right {
-    top: calc(env(safe-area-inset-top, 0px) + 8px);
+    top: calc(var(--sat) + 8px);
 }
 
 #screen-atlas .maplibregl-ctrl-bottom-right,
@@ -9116,7 +9116,7 @@ input:not([type="range"]), label, select, summary, textarea {
 /* Recherche : un champ à droite du bouton retour, sa liste en dessous (au-dessus de la carte). */
 .atlas-search {
     position: absolute;
-    top: calc(env(safe-area-inset-top, 0px) + 14px);
+    top: calc(var(--sat) + 14px);
     left: 66px;
     right: 56px;
     max-width: 520px;
@@ -9258,7 +9258,7 @@ input:not([type="range"]), label, select, summary, textarea {
     right: auto;
     width: var(--atlas-side-w);
     box-sizing: border-box;
-    padding: calc(env(safe-area-inset-top, 0px) + 68px) 0 0;
+    padding: calc(var(--sat) + 68px) 0 0;
     gap: 0;
     background: var(--surface);
     border-right: 1px solid var(--border-soft);
@@ -9300,14 +9300,14 @@ input:not([type="range"]), label, select, summary, textarea {
 
 #screen-atlas.atlas-side .atlas-status {
     left: calc(50% + var(--atlas-side-w) / 2);
-    top: calc(env(safe-area-inset-top, 0px) + 18px);
+    top: calc(var(--sat) + 18px);
 }
 
 /* Flèche de repli de la colonne : une languette sur son bord droit (au bord de l'écran une fois repliée). */
 .atlas-panel-toggle {
     display: none;
     position: absolute;
-    top: calc(env(safe-area-inset-top, 0px) + 84px);
+    top: calc(var(--sat) + 84px);
     left: 380px;
     z-index: 55;
     width: 22px;
@@ -11214,7 +11214,7 @@ body[data-view-profile="religieux"] .league-btn {
 .shop-item-emoji.is-drawn { height: 64px; width: 56px; }
 .shop-item-view { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .shop-item.is-locked .shop-item-emoji.is-drawn svg { filter: grayscale(1); opacity: 0.45; }
-.shop-zoom { position: fixed; inset: 0; z-index: 1100; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px)); background: rgba(10, 16, 28, 0.6); }
+.shop-zoom { position: fixed; inset: 0; z-index: 1100; display: grid; place-items: center; padding: max(16px, var(--sat)) 16px max(16px, env(safe-area-inset-bottom, 0px)); background: rgba(10, 16, 28, 0.6); }
 .shop-zoom-card { width: min(360px, 100%); display: grid; justify-items: center; gap: 12px; padding: 18px; border-radius: 20px; background: var(--surface); color: var(--text-dark); box-shadow: var(--card-shadow); }
 .shop-zoom-art { width: min(260px, 70vw); }
 .shop-zoom-art svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -14593,7 +14593,7 @@ body[data-view-profile="religieux"] .league-btn {
 /* --- CARTE DE LA SÉRIE (js/app/streak-card.js) : les 7 jours, 4 à 5 secondes, une fois par jour --- */
 .streak-card {
     position: fixed;
-    top: calc(env(safe-area-inset-top, 0px) + 14px);
+    top: calc(var(--sat-fixed) + 14px);
     left: 50%;
     width: min(92vw, 420px);
     box-sizing: border-box;
@@ -15409,7 +15409,7 @@ body[data-view-profile="religieux"] .league-btn {
 .gen-screen { padding-left: 0; padding-right: 0; }
 .gen-tools {
     position: fixed;
-    top: calc(env(safe-area-inset-top, 0px) + 14px);
+    top: calc(var(--sat-fixed) + 14px);
     right: 16px;
     z-index: 60;
     display: flex;
@@ -15514,7 +15514,7 @@ body[data-view-profile="religieux"] .league-btn {
 .gen-screen .sr-only { padding: 0; margin: -1px; }
 /* Sous la rangée de boutons ronds fixes (14 px du haut, 42 px de haut) : la barre de recherche suit de près, sans l'espace de la page. */
 .list-screen.gen-screen { padding-top: 0; }
-.list-screen.gen-screen .gen-bar { margin-top: calc(env(safe-area-inset-top, 0px) + 70px); }
+.list-screen.gen-screen .gen-bar { margin-top: calc(var(--sat) + 70px); }
 .gen-card { padding-right: 14px; }
 .gen-card[lang="he"] { padding-right: 14px; padding-left: 7px; }
 .gen-view { min-height: 62vh; }
@@ -15653,7 +15653,7 @@ body[data-view-profile="religieux"] .league-btn {
 .gen-screen .gen-view { cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; }
 .gen-screen .gen-view.is-dragging, .gen-screen .gen-view.is-dragging .gen-card, .gen-screen .gen-view.is-dragging .gen-toggle { cursor: grabbing; }
 .tr-help-btn { font-size: 20px; font-weight: bold; color: var(--text-dark); }
-.tr-help { position: fixed; left: 12px; right: 12px; top: calc(env(safe-area-inset-top, 0px) + 66px); bottom: 12px; z-index: 70; overflow: auto; box-sizing: border-box; max-width: 640px; margin: 0 auto; padding: 14px 16px 18px; border: 1px solid var(--glass-border); border-radius: 16px; background: var(--surface, #fff); color: var(--text-dark); box-shadow: var(--card-shadow); text-align: left; }
+.tr-help { position: fixed; left: 12px; right: 12px; top: calc(var(--sat-fixed) + 66px); bottom: 12px; z-index: 70; overflow: auto; box-sizing: border-box; max-width: 640px; margin: 0 auto; padding: 14px 16px 18px; border: 1px solid var(--glass-border); border-radius: 16px; background: var(--surface, #fff); color: var(--text-dark); box-shadow: var(--card-shadow); text-align: left; }
 .tr-help.hidden { display: none; }
 .tr-help h3 { margin: 0 32px 6px 0; font-size: 18px; }
 .tr-help h4 { margin: 14px 0 6px; font-size: 15px; }
@@ -15677,7 +15677,7 @@ body[data-view-profile="religieux"] .league-btn {
    la fiche d'un maître est une feuille flottante, qui n'existe que pour un maître choisi (rien de fixé en bas sinon). */
 .list-screen.tr-screen { padding-top: 0; padding-bottom: 0; }
 /* Sous la rangée de boutons ronds fixes (retour à 20 px, 42 px de haut ; œil, « ? », A/א à 14 px) : aucun espace en plus. */
-.list-screen.tr-screen .tr-bar { margin-top: calc(env(safe-area-inset-top, 0px) + 70px); gap: 6px; }
+.list-screen.tr-screen .tr-bar { margin-top: calc(var(--sat) + 70px); gap: 6px; }
 .tr-row { display: flex; align-items: center; gap: 6px; width: 100%; max-width: 420px; }
 .tr-row #tr-search { flex: 1 1 auto; min-width: 0; width: auto; height: 40px; margin: 0; }
 .tr-mini-btn { flex: none; width: 40px; min-width: 40px; height: 40px; min-height: 40px; padding: 0; font-size: 18px; line-height: 1; margin: 0; }
@@ -17147,7 +17147,7 @@ body[data-view-profile="religieux"] .league-btn {
 /* body > [id^="screen-"] ajoute déjà la zone de sécurité haute à chaque écran ; la barre du rouleau la prend en charge
    elle-même : sans cette règle, elle était appliquée deux fois, d'où l'espace vide au-dessus de « Retour - Béréchit - ? ». */
 #screen-torah-reader { padding-top: 0; }
-.torah-reader-bar { flex: none; display: grid; grid-template-columns: 42px 1fr 42px; align-items: center; gap: 12px; padding: calc(env(safe-area-inset-top, 0px) + 10px) 14px 10px; touch-action: manipulation; background: var(--tk-paper); border-bottom: 1px solid var(--tk-heavy); }
+.torah-reader-bar { flex: none; display: grid; grid-template-columns: 42px 1fr 42px; align-items: center; gap: 12px; padding: calc(var(--sat) + 10px) 14px 10px; touch-action: manipulation; background: var(--tk-paper); border-bottom: 1px solid var(--tk-heavy); }
 .torah-reader .back-btn { position: static; z-index: auto; flex: none; margin: 0; }
 .torah-reader-title { justify-self: center; min-height: 44px; min-width: 180px; padding: 6px 18px; border: 0; border-radius: 14px; background: var(--tk-accent); color: var(--tk-ink); font-size: 18px; font-weight: 600; cursor: pointer; }
 .torah-reader-msg { padding: 12px 16px; }
@@ -17201,7 +17201,7 @@ body[data-view-profile="religieux"] .league-btn {
 .torah-reader .tk-annotations-toggle:focus-visible { outline: 2px solid var(--tk-toggle-active); outline-offset: 3px; }
 
 /* Menu des paraschiyot */
-.torah-picker { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; overflow: hidden; padding: calc(env(safe-area-inset-top, 0px) + 16px) 14px 0; background: var(--bg-color); color: var(--text-dark); touch-action: manipulation; }  /* sous l'encoche : la barre d'état ne doit pas cacher « Retour » ; manipulation : pas de zoom au double toucher */
+.torah-picker { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; overflow: hidden; padding: calc(var(--sat-fixed) + 16px) 14px 0; background: var(--bg-color); color: var(--text-dark); touch-action: manipulation; }  /* sous l'encoche : la barre d'état ne doit pas cacher « Retour » ; manipulation : pas de zoom au double toucher */
 .torah-picker-body, .torah-help-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding-bottom: 40px; }
 .torah-picker-head { flex: none; }
 .torah-picker.hidden { display: none; }
@@ -17593,7 +17593,7 @@ body[data-view-profile="religieux"] .league-btn {
 /* Zmanim en hébreu (bouton « A / א ») : la mise en page s'inverse (dir="rtl") : le nom du moment à droite, l'heure à gauche. */
 /* Le bouton « A / א » : en haut à droite, à la hauteur du bouton « Retour » (fixe), mais posé dans la page : il défile avec elle et disparaît. */
 #screen-tool-zmanim { position: relative; }
-.zm-lang-corner { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 20px); right: 16px; z-index: 5; height: 42px; }
+.zm-lang-corner { position: absolute; top: calc(var(--sat) + 20px); right: 16px; z-index: 5; height: 42px; }
 .zm-lang-corner .gen-lang-btn { height: 42px; min-width: 40px; }
 .zm-group.is-he .zm-row-label strong { font-size: 18px; font-family: 'HX Frank', 'Frank Ruhl Libre', 'SBL Hebrew', serif; }
 .zm-group.is-he .zm-group-title { letter-spacing: 0; font-size: 15px; }
@@ -17823,7 +17823,7 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: calc(env(safe-area-inset-top, 0px) + 10px) 12px 10px;
+    padding: calc(var(--sat) + 10px) 12px 10px;
     background: color-mix(in srgb, var(--recit-paper) 88%, transparent);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
@@ -18462,7 +18462,7 @@ body:has(#screen-recit:not(.hidden))::after {
 /* Même principe que la chaîne de transmission : l'écran est une colonne, la frise prend toute la place restante, une fiche ouverte réserve sa hauteur en bas. */
 .list-screen.chr-screen { padding-top: 0; padding-bottom: 0; }
 /* La barre tient sur une ligne, à la hauteur du bouton retour (fixe, 42 px à 14 px du haut) : la frise gagne le reste de l'écran. */
-.list-screen.chr-screen .chr-bar { position: relative; z-index: 20; margin-top: calc(env(safe-area-inset-top, 0px) + 14px); gap: 6px; max-width: 720px; align-items: stretch; }
+.list-screen.chr-screen .chr-bar { position: relative; z-index: 20; margin-top: calc(var(--sat) + 14px); gap: 6px; max-width: 720px; align-items: stretch; }
 .chr-toolbar { display: flex; align-items: center; gap: 6px; min-height: 42px; }
 @media (max-width: 560px) { .chr-toolbar, .chr-searchrow { margin-left: 50px; } }
 .chr-toolbar.hidden, .chr-searchrow.hidden { display: none; }
