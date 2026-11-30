@@ -309,7 +309,7 @@ function kevRender() {
     kevUpdateMap(list);
 }
 
-// --- Les commandes posées sur la carte : la vue, les frontières, la légende --------------------------------------------
+// --- Les commandes de la carte : la vue et les frontières (au-dessus), la légende (sur la carte) --------------------------------------------
 function kevRenderViews() {
     const host = toolEl('tool-kev-views');
     toolClear(host);
@@ -580,11 +580,11 @@ function kevScheduleLabels() {
     kevLabelFrame = requestAnimationFrame(() => { kevLabelFrame = 0; kevLayoutLabels(); });
 }
 
-// Les rectangles déjà occupés par les commandes posées sur la carte (vue, frontières, légende, zoom), dans le repère de la carte.
+// Les rectangles déjà occupés par les commandes posées sur la carte (légende, zoom), dans le repère de la carte.
 function kevControlRects(wrap) {
     const base = wrap.getBoundingClientRect();
     const out = [];
-    wrap.querySelectorAll('.kev-map-views, .kev-map-tools > .kev-map-pill, .kev-legend, .maplibregl-ctrl-top-right .maplibregl-ctrl').forEach(el => {
+    wrap.querySelectorAll('.kev-legend, .maplibregl-ctrl-top-right .maplibregl-ctrl').forEach(el => {
         if (el.hidden) return;
         const r = el.getBoundingClientRect();
         if (r.width && r.height) out.push({ x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height });

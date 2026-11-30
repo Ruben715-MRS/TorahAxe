@@ -262,13 +262,13 @@
             <div id="tool-kev-filters" class="kev-filters" role="group" aria-label="Filtrer les maîtres" data-i18n-attr="aria-label:tools.kevarim_filters_aria"></div>
             <p class="tool-msg" id="tool-kev-status" role="status"></p>
             <p class="tool-small kev-count" id="tool-kev-count" aria-live="polite"></p>
+            <div class="kev-map-tools">
+                <div class="kev-map-views" id="tool-kev-views" role="group" aria-label="Choisir une vue" data-i18n-attr="aria-label:tools.kevarim_views_aria"></div>
+                <button type="button" class="kev-map-pill" id="tool-kev-borders" aria-pressed="false" onclick="kevToggleBorders(this.getAttribute('aria-pressed') !== 'true')" data-i18n="tools.kevarim_borders_short">Frontières</button>
+            </div>
             <div class="kev-map-wrap">
                 <div id="tool-kev-map" class="tool-countries-map kev-map" role="application" aria-label="Planisphère des tombeaux des grands maîtres" data-i18n-attr="aria-label:tools.kevarim_map_label"></div>
                 <div id="tool-kev-labels" class="kev-labels" aria-hidden="true"></div>
-                <div class="kev-map-tools">
-                    <div class="kev-map-views" id="tool-kev-views" role="group" aria-label="Choisir une vue" data-i18n-attr="aria-label:tools.kevarim_views_aria"></div>
-                    <button type="button" class="kev-map-pill" id="tool-kev-borders" aria-pressed="false" onclick="kevToggleBorders(this.getAttribute('aria-pressed') !== 'true')" data-i18n="tools.kevarim_borders_short">Frontières</button>
-                </div>
                 <div class="kev-legend" id="tool-kev-legend" role="list" aria-label="Couleur des points : statut du tombeau" data-i18n-attr="aria-label:tools.kevarim_legend_aria"></div>
             </div>
             <p class="tool-small tool-countries-credit" data-i18n="tools.kevarim_credit">Fond de carte : Natural Earth (domaine public).</p>
