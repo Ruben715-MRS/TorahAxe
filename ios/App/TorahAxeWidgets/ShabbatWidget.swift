@@ -78,7 +78,7 @@ struct ShabbatWidgetView: View {
                 TimeLine(symbol: "sparkles", day: shortWeekday(holy.endDay), time: time)
             }
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(Color.axeInk)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 
@@ -91,7 +91,7 @@ struct ShabbatWidgetView: View {
                     .axeGold()
                 Spacer(minLength: 4)
                 if let place = entry.placeName {
-                    Text(place).font(.caption2).foregroundStyle(Color.white.opacity(0.7)).lineLimit(1)
+                    Text(place).font(.caption2).foregroundStyle(Color.axeInk.opacity(0.7)).lineLimit(1)
                 }
             }
             Text(holy.name)
@@ -108,16 +108,16 @@ struct ShabbatWidgetView: View {
             if let haftara = holy.haftara {
                 Text("Haftara : \(haftara)")
                     .font(.caption2)
-                    .foregroundStyle(Color.white.opacity(0.7))
+                    .foregroundStyle(Color.axeInk.opacity(0.7))
                     .lineLimit(1)
             } else if !ongoing, let start = holy.startDate, start.timeIntervalSince(entry.date) < 2 * 86400 {
                 (Text("Allumage dans ") + Text(start, style: .relative))
                     .font(.caption2)
-                    .foregroundStyle(Color.white.opacity(0.7))
+                    .foregroundStyle(Color.axeInk.opacity(0.7))
                     .lineLimit(1)
             }
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(Color.axeInk)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 
@@ -151,7 +151,7 @@ private struct TimeLine: View {
                 .axeGold()
             Text(day)
                 .font(.caption)
-                .foregroundStyle(Color.white.opacity(0.75))
+                .foregroundStyle(Color.axeInk.opacity(0.75))
             Spacer(minLength: 2)
             Text(time)
                 .font(.callout.weight(.semibold).monospacedDigit())
@@ -172,7 +172,7 @@ private struct DetailLine: View {
                 .frame(width: 14)
             Text(text)
                 .font(.caption)
-                .foregroundStyle(Color.white.opacity(0.85))
+                .foregroundStyle(Color.axeInk.opacity(0.85))
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
             Spacer(minLength: 4)

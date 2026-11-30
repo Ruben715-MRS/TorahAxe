@@ -58,7 +58,7 @@ struct StudyWidgetView: View {
                     Spacer(minLength: 4)
                     Text(entry.civilDay?.label ?? "")
                         .font(.caption2)
-                        .foregroundStyle(Color.white.opacity(0.7))
+                        .foregroundStyle(Color.axeInk.opacity(0.7))
                         .lineLimit(1)
                 }
                 if lines.isEmpty {
@@ -72,7 +72,7 @@ struct StudyWidgetView: View {
                 }
                 Spacer(minLength: 0)
             }
-            .foregroundStyle(.white)
+            .foregroundStyle(Color.axeInk)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
     }
@@ -97,14 +97,14 @@ private struct StudyRow: View {
                 if let he = line.item.he {
                     Text(he)
                         .font(.caption)
-                        .foregroundStyle(Color.white.opacity(0.7))
+                        .foregroundStyle(Color.axeInk.opacity(0.7))
                         .lineLimit(1)
                 }
             }
             if large {
                 Text(line.item.sub)
                     .font(.caption2)
-                    .foregroundStyle(Color.white.opacity(0.65))
+                    .foregroundStyle(Color.axeInk.opacity(0.65))
                     .lineLimit(1)
                     .padding(.leading, 110)
             }

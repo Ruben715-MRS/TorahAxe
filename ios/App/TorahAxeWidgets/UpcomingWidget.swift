@@ -89,7 +89,7 @@ struct UpcomingView: View {
                                 Spacer(minLength: 4)
                                 Text(f.when)
                                     .font(.caption2.monospacedDigit())
-                                    .foregroundStyle(Color.white.opacity(0.75))
+                                    .foregroundStyle(Color.axeInk.opacity(0.75))
                             }
                         }
                         Spacer(minLength: 0)
@@ -110,7 +110,7 @@ struct UpcomingView: View {
                         .frame(width: 120, alignment: .topLeading)
                     }
                 }
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.axeInk)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             default:
                 VStack(alignment: .leading, spacing: 2) {
@@ -126,7 +126,7 @@ struct UpcomingView: View {
                         if f.days > 1 {
                             Text("jours · \(f.item.label)")
                                 .font(.caption2)
-                                .foregroundStyle(Color.white.opacity(0.7))
+                                .foregroundStyle(Color.axeInk.opacity(0.7))
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.8)
                         }
@@ -136,10 +136,10 @@ struct UpcomingView: View {
                         Label(l, systemImage: "moon.stars.fill")
                             .font(.caption2)
                             .lineLimit(2)
-                            .foregroundStyle(Color.white.opacity(0.8))
+                            .foregroundStyle(Color.axeInk.opacity(0.8))
                     }
                 }
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.axeInk)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
         }

@@ -73,18 +73,18 @@ struct OmerView: View {
                             .font(.system(size: 40, weight: .bold, design: .rounded).monospacedDigit())
                         Text("/49")
                             .font(.callout)
-                            .foregroundStyle(Color.white.opacity(0.6))
+                            .foregroundStyle(Color.axeInk.opacity(0.6))
                     }
                     ProgressView(value: Double(day), total: 49)
                         .tint(Color.axeGold)
                     Text(entry.period?.omerText ?? "")
                         .font(.caption2)
-                        .foregroundStyle(Color.white.opacity(0.8))
+                        .foregroundStyle(Color.axeInk.opacity(0.8))
                         .lineLimit(3)
                         .minimumScaleFactor(0.8)
                     Spacer(minLength: 0)
                 }
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.axeInk)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
         } else {
@@ -119,11 +119,11 @@ struct OmerView: View {
                     }
                     Text(waitText)
                         .font(.caption)
-                        .foregroundStyle(Color.white.opacity(0.8))
+                        .foregroundStyle(Color.axeInk.opacity(0.8))
                         .lineLimit(3)
                     Spacer(minLength: 0)
                 }
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.axeInk)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
         }
