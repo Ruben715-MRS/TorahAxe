@@ -4,7 +4,7 @@
 // Données : data/torah/weekday.json (scripts/build_weekday_readings.py, d'après Hebcal) : les trois montées du lundi et du jeudi pour
 // chaque paracha, et les lectures des jours particuliers (Roch 'Hodech, jeûne public, Pourim, 9 Av). Le lundi et le jeudi, on lit le début
 // de la paracha du Chabbat qui vient (ou de la prochaine paracha lue, si ce Chabbat est une fête). Hanouka et 'Hol hamoèd ont leurs propres
-// lectures : celles de Hanouka sont dans data/torah/special-readings.json (les offrandes des Nessiim, un jour après l'autre) ; celles du Chabbat Hanouka dans data/torah/shabbat-hanouka.json (scripts/build_shabbat_hanouka.mjs) ; celles de 'Hol hamoèd de Souccot et de Pessa'h, dans data/torah/chol-hamoed.json (scripts/build_chol_hamoed.mjs : selon le jour de la semaine où la fête commence, Israël ou diaspora). Contenu halakhique : **à relire**. Testé dans tests/torahReadingCore.test.js.
+// lectures : celles de Hanouka sont dans data/torah/special-readings.json (les offrandes des Nessiim, un jour après l'autre) ; celles de Yom Tov dans data/torah/yom-tov.json (scripts/build_yom_tov.mjs) ; celles du Chabbat Hanouka dans data/torah/shabbat-hanouka.json (scripts/build_shabbat_hanouka.mjs) ; celles de 'Hol hamoèd de Souccot et de Pessa'h, dans data/torah/chol-hamoed.json (scripts/build_chol_hamoed.mjs : selon le jour de la semaine où la fête commence, Israël ou diaspora). Contenu halakhique : **à relire**. Testé dans tests/torahReadingCore.test.js.
 
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./siddurCore.js'), require('./sedraCore.js'), require('./calendarYearCore.js'));
@@ -46,7 +46,12 @@
             var sp = Sedra.parashaOfShabbat(fixed, israel);
             return { kind: 'hanukkah', shabbat: true, day: hanukkahDay(ctx), rc: !!f.rc, parasha: sp && sp.length ? sp[0] : null };
         }
-        if (f.shabbat || f.yomTov) return { kind: 'none' };
+        if (f.yomTov) {                                           // Pessa'h, Chavouot, Souccot, Chémini Atséret, Sim'hat Torah (ni Roch Hachana ni Yom Kippour : leur lecture n'est pas dans l'application)
+            var hm = ctx.hebrew.month, hd = ctx.hebrew.day;
+            var fest = (hm === 'Tishri' && (hd === 15 || hd === 16 || hd === 22 || hd === 23)) || (hm === 'Nisan' && (hd === 15 || hd === 16 || hd === 21 || hd === 22)) || (hm === 'Sivan' && (hd === 6 || hd === 7));
+            return fest ? { kind: 'yomTov', month: hm, day: hd, israel: !!israel, shabbat: !!f.shabbat } : { kind: 'none' };
+        }
+        if (f.shabbat) return { kind: 'none' };
         if (f.hanukkah) return { kind: 'hanukkah', day: hanukkahDay(ctx), rc: !!f.rc };
         if (f.ch || f.hoshanaRabba) return chmReading(ctx, israel);
         if (f.tishaBav) return { kind: 'tishaBav' };
@@ -64,7 +69,8 @@
     }
 
     // Les montées : [{ book, c1, v1, c2, v2 }] ; null si la lecture n'est pas dans les données. `extra` : { special: data/torah/special-readings.json (Hanouka),
-    // cholHamoed: data/torah/chol-hamoed.json ('Hol HaMoèd), shabbatHanukkah: data/torah/shabbat-hanouka.json (Chabbat Hanouka : sept montées de la paracha, puis le maftir) }. Le livre peut changer d'une montée à l'autre (Pessa'h : trois montées de l'Exode, la quatrième dans le second Séfer Torah, en Nombres).
+    // cholHamoed: data/torah/chol-hamoed.json ('Hol HaMoèd), shabbatHanukkah: data/torah/shabbat-hanouka.json (Chabbat Hanouka : sept montées de la paracha, puis le maftir),
+    // yomTov: data/torah/yom-tov.json (Pessa'h, Chavouot, Souccot, Chémini Atséret, Sim'hat Torah : les montées, puis le maftir marqué `maftir`) }. Le livre peut changer d'une montée à l'autre (Pessa'h : trois montées de l'Exode, la quatrième dans le second Séfer Torah, en Nombres).
     // Quand Roch 'Hodech tombe un jour de Hanouka (6e jour, et 7e si Kislev a 30 jours), la liste donne d'abord les trois montées de Roch 'Hodech, puis, dans le second Séfer Torah, les Nessiim du jour (4e montée).
     function aliyot(reading, data, extra) {
         var special = extra && extra.special;
@@ -73,6 +79,10 @@
             var days = chm ? chm[reading.israel ? 'israel' : 'diaspora'][reading.dow15] : null;
             var list = days ? days[reading.day] : null;
             return list ? list.map(function (r) { return { book: r[0], c1: r[1], v1: r[2], c2: r[3], v2: r[4] }; }) : null;
+        }
+        if (reading.kind === 'yomTov') {
+            var yt = extra && extra.yomTov ? extra.yomTov.days[[reading.month, reading.day, reading.israel ? 'il' : 'di', reading.shabbat ? 's' : 'w'].join('|')] : null;
+            return yt ? yt.map(function (r) { return { book: r[0], c1: r[1], v1: r[2], c2: r[3], v2: r[4], maftir: r[5] === 1 }; }) : null;
         }
         if (reading.kind === 'hanukkah' && reading.shabbat) {
             var sh = extra && extra.shabbatHanukkah ? extra.shabbatHanukkah.days[reading.day + '|' + (reading.rc ? 'rc' : '-')] : null;

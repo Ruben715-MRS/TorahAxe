@@ -351,3 +351,77 @@ test('« Atah horeta » : les deux premiers versets sont séparés du reste, en 
     assert.strictEqual(S.splitAtaHoreta(S.parse(d.segments[5]), null), null);
     assert.strictEqual(S.splitAtaHoreta(null, null), null);
 });
+
+// --- Yom Tov : l'office du jour ---------------------------------------------------------------------------------------------------------------
+const F = (y, m, d) => CY.gregorianToFixed(y, m, d);
+const ytIndex = JSON.parse(fs.readFileSync(__dirname + '/../data/siddur/index.json', 'utf8'));
+const ytSections = {};
+ytIndex.groups.forEach(g => g.sections.forEach(x => { ytSections[x.id] = JSON.parse(fs.readFileSync(__dirname + '/../data/siddur/' + x.id + '.json', 'utf8')).segments.length; }));
+
+test('Yom Tov : la fête et son nom, d\'après le jour', () => {
+    const name = (y, m, d, il) => { const c = S.contextFor(F(y, m, d), !!il); return [S.yomTovFestival(c), (S.yomTovName(c) || {}).fr]; };
+    assert.deepStrictEqual(name(2027, 4, 22), ['pessah', 'Pessa\'h']);
+    assert.deepStrictEqual(name(2027, 4, 29), ['pessah', 'Pessa\'h']);              // 8e jour, diaspora
+    assert.deepStrictEqual(name(2027, 6, 11), ['chavouot', 'Chavouot']);
+    assert.deepStrictEqual(name(2026, 9, 26), ['souccot', 'Souccot']);
+    assert.deepStrictEqual(name(2026, 10, 3), ['chemini', 'Chémini Atséret']);
+    assert.deepStrictEqual(name(2026, 10, 4), ['chemini', 'Sim\'hat Torah']);
+    // Ni un jour ordinaire, ni 'Hol haMoed, ni Roch Hachana, ni Yom Kippour : pas d'office de fête ici.
+    assert.strictEqual(S.yomTovFestival(S.contextFor(F(2027, 4, 25), false)), null);   // 'Hol haMoed
+    assert.strictEqual(S.yomTovFestival(S.contextFor(F(2027, 10, 2), false)), null);   // Roch Hachana 5788
+    assert.strictEqual(S.yomTovFestival(S.contextFor(F(2027, 10, 11), false)), null);  // Yom Kippour
+    assert.strictEqual(S.yomTovOffice('chacharit', S.contextFor(F(2027, 10, 2), false)), null);
+    assert.strictEqual(S.yomTovFestival(S.contextFor(F(2027, 4, 29), true)), null);    // en Israël, le 8e jour de Pessa'h n'existe pas
+});
+
+test('Yom Tov : chaque office se compose de sections du livre, tranches comprises', () => {
+    const days = [[2027, 4, 22, false], [2027, 4, 23, false], [2026, 9, 26, false], [2026, 10, 4, false], [2027, 6, 11, false], [2026, 10, 3, true], [2027, 4, 22, true]];
+    days.forEach(([y, m, d, il]) => {
+        const c = S.contextFor(F(y, m, d), il);
+        ['chacharit', 'moussaf', 'minha', 'arvit'].forEach(base => {
+            const o = S.yomTovOffice(base, c);
+            assert.ok(o && o.ids.length, [y, m, d, base].join('/'));
+            o.ids.forEach(id => {
+                const r = S.parseRangeId(id);
+                assert.ok(r.base in ytSections, id + ' : section absente du livre');
+                if (r.range) {
+                    assert.ok(r.from >= 0 && r.from < ytSections[r.base], id + ' : début hors de la section');
+                    assert.ok(r.to === null || (r.to > r.from && r.to <= ytSections[r.base]), id + ' : fin hors de la section');
+                }
+            });
+            Object.keys(o.trim).forEach(id => assert.ok(o.ids.indexOf(id) >= 0 && o.trim[id] < ytSections[id], 'trim ' + id));
+        });
+    });
+});
+
+test('Yom Tov : la place du mizmor de la fête et d\'« Éllé moadé », comme le dit le livre', () => {
+    const c = S.contextFor(F(2027, 4, 22), false);
+    const ch = S.yomTovOffice('chacharit', c);
+    // Cha'harit : après « Yochev bessèter » (segment 6 des psaumes du Chabbat), donc la consigne (7) puis le mizmor, puis la suite des psaumes.
+    assert.deepStrictEqual(ch.ids.slice(0, 3), ['chabbat-ch-psaumes', 'regalim-mizmor-pessah@0-2', 'chabbat-ch-psaumes@8-']);
+    assert.strictEqual(ch.trim['chabbat-ch-psaumes'], 8);
+    const psaumes = JSON.parse(fs.readFileSync(__dirname + '/../data/siddur/chabbat-ch-psaumes.json', 'utf8')).segments;
+    assert.ok(/ביו"ט מוסיפים כאן את המזמור/.test(S.plain(S.parse(psaumes[7]))));
+    // Arvit : le mizmor avant Arvit ; « Éllé moadé » après Hachkivénou (et Véchamrou), avant le demi-Kaddich.
+    const ar = S.yomTovOffice('arvit', c);
+    assert.strictEqual(ar.ids[0], 'regalim-mizmor-pessah@0-2');
+    assert.deepStrictEqual(ar.ids.slice(2, 5), ['chabbat-arvit-chema', 'regalim-mizmor-chemini@3-4', 'chabbat-arvit-chema@13-']);
+    const chema = JSON.parse(fs.readFileSync(__dirname + '/../data/siddur/chabbat-arvit-chema.json', 'utf8')).segments;
+    assert.ok(/^ושמרו בני ישראל/.test(S.stripNiqqud(S.plain(S.parse(chema[12]))).trim()));
+    assert.ok(/ואומר החזן חצי קדיש/.test(S.plain(S.parse(chema[13]))));
+    const chemini = JSON.parse(fs.readFileSync(__dirname + '/../data/siddur/regalim-mizmor-chemini.json', 'utf8')).segments;
+    assert.ok(/^אלה מועדי/.test(S.stripNiqqud(S.plain(S.parse(chemini[3]))).trim()));
+    // Min'ha : de semaine (sans Torah), ou de Chabbat (avec la Torah) quand la fête tombe un Chabbat.
+    assert.ok(S.yomTovOffice('minha', c).ids.indexOf('chabbat-mi-ouva-letsion') < 0);
+    assert.ok(S.yomTovOffice('minha', S.contextFor(F(2026, 9, 26), false)).ids.indexOf('chabbat-mi-ouva-letsion') >= 0);
+    // Le Hallel du livre se termine par la sortie du rouleau de Roch 'Hodech : on ne le montre pas.
+    assert.ok(ch.trim['hm-hallel'] > 0);
+});
+
+test('Yom Tov : une tranche de section', () => {
+    assert.deepStrictEqual(S.parseRangeId('chabbat-ch-psaumes@8-'), { base: 'chabbat-ch-psaumes', from: 8, to: null, range: true });
+    assert.deepStrictEqual(S.parseRangeId('regalim-mizmor-chemini@3-4'), { base: 'regalim-mizmor-chemini', from: 3, to: 4, range: true });
+    assert.deepStrictEqual(S.parseRangeId('chacharit-amida'), { base: 'chacharit-amida', from: 0, to: null, range: false });
+    // Chaque tranche employée par un office a son nom.
+    ['chabbat-ch-psaumes@8-', 'chabbat-arvit-chema@13-', 'regalim-mizmor-chemini@3-4'].forEach(id => assert.ok(S.RANGE_NAMES[id].fr && S.RANGE_NAMES[id].he, id));
+});

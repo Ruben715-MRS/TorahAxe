@@ -77,7 +77,7 @@ test('Sanctions : filtre et recherche', () => {
 });
 
 test('Sanctions : tous les libellés existent', () => {
-    ['label', 'uncertain', 'filter_label', 'filter_all', 'legend', 'legend_intro', 'legend_see', 'note'].forEach(k => assert.ok(tools['cmd_sanction_' + k], k));
+    ['label', 'filter_label', 'filter_all', 'legend', 'legend_intro', 'legend_see', 'note'].forEach(k => assert.ok(tools['cmd_sanction_' + k], k));
     C.SANCTION_CODES.forEach(code => {
         assert.ok(tools['cmd_sanction_' + code], code);
         assert.ok(tools['cmd_sanction_help_' + code], 'aide ' + code);

@@ -510,6 +510,73 @@
         return plain;      // Min'ha : les sections de la semaine (Yaalé véyavo, Al hanissim sont dans l'Amida)
     }
 
+    // --- Yom Tov : Pessa'h, Chavouot, Souccot, Chémini Atséret et Sim'hat Torah (l'office entier) -----------------------------------------------------
+    // Le livre (data/siddur/) n'a pas d'office de fête à lui : il dit « prier comme en Chabbat » et ne range à part que les textes propres aux trois fêtes (groupe « regalim » : l'Amida,
+    // le Moussaf, les mizmorim). On compose donc l'office du jour avec les sections de Chabbat du livre, celles des trois fêtes, et les deux indications du livre sur la place des mizmorim :
+    // « בשלוש רגלים לפני תפילת ערבית, ובשחרית לאחר יושב בסתר עליון » (regalim-priere), et « אחר השכיבנו אומרים אלה מועדי » (regalim-mizmor-chemini). Rosh Hashana et Yom Kippour n'ont pas d'office ici.
+    // Contenu halakhique **à relire par un rav** : le choix des sections de Chabbat et l'ordre. Testé dans tests/siddurCore.test.js.
+    // Une section peut être lue en tranche : « id@a-b » = ses segments a à b-1 (b absent : jusqu'au bout). RANGE_NAMES donne un nom à chaque tranche utilisée.
+    var YT_FESTIVALS = { pesach: 'pessah', shavuot: 'chavouot', sukkot: 'souccot', shemini: 'chemini' };
+    var YT_NAMES = {
+        pessah: { fr: 'Pessa\'h', he: 'פסח' }, chavouot: { fr: 'Chavouot', he: 'שבועות' }, souccot: { fr: 'Souccot', he: 'סוכות' },
+        chemini: { fr: 'Chémini Atséret', he: 'שמיני עצרת' }, simhat: { fr: 'Sim\'hat Torah', he: 'שמחת תורה' }
+    };
+    var RANGE_NAMES = {
+        'chabbat-ch-psaumes@8-': { fr: 'Psaumes du Chabbat (suite)', he: 'שחרית של שבת (המשך)' },
+        'chabbat-arvit-chema@13-': { fr: 'Chéma et ses bénédictions (fin)', he: 'ק"ש וברכותיה (סיום)' },
+        'regalim-mizmor-chemini@3-4': { fr: 'Éllé moadé (après Hachkivénou)', he: 'אלה מועדי' }
+    };
+
+    // « id@a-b » → { base, from, to } (to : null jusqu'au bout) ; une section entière → { base: id, from: 0, to: null, range: false }.
+    function parseRangeId(id) {
+        var m = /^(.+?)@(\d*)-(\d*)$/.exec(String(id));
+        if (!m) return { base: String(id), from: 0, to: null, range: false };
+        return { base: m[1], from: m[2] === '' ? 0 : +m[2], to: m[3] === '' ? null : +m[3], range: true };
+    }
+
+    // La fête d'un jour de Yom Tov : 'pessah' | 'chavouot' | 'souccot' | 'chemini', ou null (un autre jour, Roch Hachana et Yom Kippour compris).
+    function yomTovFestival(ctx) {
+        if (!ctx || !ctx.flags || !ctx.flags.yomTov) return null;
+        for (var k in YT_FESTIVALS) if (ctx.flags[k]) return YT_FESTIVALS[k];
+        return null;
+    }
+
+    // Le nom de la fête du jour : { fr, he } (Chémini Atséret le 22 Tichri, Sim'hat Torah le 23), ou null.
+    function yomTovName(ctx) {
+        var fest = yomTovFestival(ctx);
+        if (!fest) return null;
+        if (fest === 'chemini' && ctx.hebrew && ctx.hebrew.day === 23) return YT_NAMES.simhat;
+        return YT_NAMES[fest];
+    }
+
+    // L'office d'un jour de Yom Tov : { ids, trim } pour `base` ('chacharit', 'moussaf', 'minha', 'arvit'), ou null si le jour n'a pas d'office de fête ici.
+    // `has(id)` : la section existe dans le livre (facultatif ; sans elle, l'office est celui de la liste).
+    function yomTovOffice(base, ctx, has) {
+        var fest = yomTovFestival(ctx);
+        if (!fest) return null;
+        var shabbat = !!ctx.flags.shabbat;
+        var mizmor = 'regalim-mizmor-' + fest + '@0-2';           // le mizmor de la fête (sans la consigne du Moussaf de 'Hol haMoed qui le suit dans le livre)
+        var ids, trim = {};
+        if (base === 'chacharit') {
+            // Psaumes du Chabbat jusqu'à « Yochev besséter » (segment 7 : la consigne « ביו"ט מוסיפים כאן »), le mizmor de la fête, la suite des psaumes, puis comme en Chabbat ;
+            // l'Amida des trois fêtes ; le Hallel après l'Amida (comme à Roch 'Hodech : le livre n'en donne pas la place autrement) ; la Torah, la Haftara, Achré.
+            ids = ['chabbat-ch-psaumes', mizmor, 'chabbat-ch-psaumes@8-', 'chabbat-ch-pessoukei', 'chabbat-ch-chema', 'regalim-amida', 'hm-hallel', 'chabbat-ch-tora', 'chabbat-ch-haftara', 'chabbat-ch-achre'];
+            trim['chabbat-ch-psaumes'] = 8;
+            trim['hm-hallel'] = HALLEL_TAIL_FROM;                  // sans la sortie du rouleau de Roch 'Hodech qui termine le Hallel du livre
+        } else if (base === 'moussaf') {
+            ids = ['regalim-moussaf', 'chabbat-mo-ketoret', 'chabbat-mo-alenou'];
+        } else if (base === 'minha') {
+            // Un jour de semaine : comme Min'ha de semaine (Qorbanot, Achré), sans Tahanoun, avec l'Amida des trois fêtes. Un Chabbat : Min'ha de Chabbat, avec la Torah.
+            ids = shabbat ? ['chabbat-mi-qorbanot', 'chabbat-mi-ouva-letsion', 'regalim-amida', 'chabbat-mi-alenou'] : ['minha-qorbanot', 'regalim-amida', 'minha-alenou'];
+        } else if (base === 'arvit') {
+            // Le mizmor de la fête avant Arvit ; Arvit comme en Chabbat ; après Hachkivénou (et « Véchamrou » en Chabbat), « Éllé moadé » ; l'Amida des trois fêtes.
+            ids = [mizmor, 'chabbat-arvit-barekhou', 'chabbat-arvit-chema', 'regalim-mizmor-chemini@3-4', 'chabbat-arvit-chema@13-', 'regalim-amida', 'arvit-alenou'];
+            trim['chabbat-arvit-chema'] = 13;
+        } else return null;
+        if (has && !ids.every(function (id) { return has(parseRangeId(id).base); })) return null;
+        return { ids: ids, trim: trim };
+    }
+
     // --- Birkat haMazon et Mé'en chaloch : repères de lecture (sans DOM) ---------------------------------------------------------------------
     // Le Zimoun : qui parle ? `bare` est le segment sans voyelles ni ponctuation. Retourne 'lead' (l'officiant), 'resp' (les assistants),
     // 'again' (l'officiant reprend), 'go' (l'officiant poursuit), 'fast' (celui qui n'a pas mangé), ou null.
@@ -565,7 +632,8 @@
     return {
         zimounRole: zimounRole, mcRowKind: mcRowKind, mcTables: mcTables,
         RC_SECTIONS: RC_SECTIONS, OCCASIONS: OCCASIONS, OCC_HE: OCC_HE, HALLEL_TAIL_FROM: HALLEL_TAIL_FROM, occasionsOf: occasionsOf, shabbatOccasionsOf: shabbatOccasionsOf, isRoshChodeshWeekday: isRoshChodeshWeekday, officeFor: officeFor,
-        fingerprint: fingerprint, parse: parse, splitAtaHoreta: splitAtaHoreta, plain: plain, stripNiqqud: stripNiqqud, conditionOf: conditionOf, analyseSegment: analyseSegment, groups: groups,
+        fingerprint: fingerprint, parse: parse, splitAtaHoreta: splitAtaHoreta,
+        YT_NAMES: YT_NAMES, RANGE_NAMES: RANGE_NAMES, parseRangeId: parseRangeId, yomTovFestival: yomTovFestival, yomTovName: yomTovName, yomTovOffice: yomTovOffice, plain: plain, stripNiqqud: stripNiqqud, conditionOf: conditionOf, analyseSegment: analyseSegment, groups: groups,
         contextFor: contextFor, mevarchim: mevarchim, evaluate: evaluate, hebrewDayFixed: hebrewDayFixed, notesFor: notesFor, omerSegment: omerSegment, decemberStart: decemberStart, dayPsalm: dayPsalm
     };
 }));
