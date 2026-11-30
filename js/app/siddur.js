@@ -1852,6 +1852,8 @@ function sdRenderNodes(nodes, parent, skipMark) {
         } else {
             // <small> : une consigne (sans voyelles) passe en police d'interface ; un texte de prière en <small> (vocalisé) garde presque sa taille.
             // Une consigne courte restée dans la ligne, sans voyelles et sans variante : sa traduction française (sauf si l'on a demandé les consignes en hébreu).
+            // « מלעיל » / « מלרע » (place de l'accent de « נא ») : inutiles pour presque tous les fidèles et encombrants, on ne les montre pas (sauf consignes en hébreu).
+            if (node.n === 'small' && !m && !sdPrefs.heRub && /^(מלעיל|מלרע)$/.test(SiddurCore.plain(node).trim())) return;
             const inlineFr = node.n === 'small' && !m && !sdPrefs.heRub && !SD_HAS_NIQQUD.test(SiddurCore.plain(node)) ? sdInlineRubricFr(SiddurCore.plain(node)) : null;
             if (inlineFr) { const r = sdEl('span', 'sd-small sd-small-rub', inlineFr); r.lang = 'fr'; r.dir = 'ltr'; parent.appendChild(r); return; }
             const smallCls = SD_HAS_NIQQUD.test(SiddurCore.plain(node)) ? 'sd-small sd-small-text' : 'sd-small sd-small-rub';
@@ -1879,7 +1881,6 @@ const sdFewVowels = s => { const v = (s.match(/[\u05B0-\u05BD\u05BF-\u05C7]/g) |
 // guillemets normalisés, sans « : » final (on le remet). Ce que la liste ne connaît pas reste en hébreu.
 const SD_INLINE_RUBRICS = {
     'ואומר בלחש': 'À voix basse', 'בלחש': 'À voix basse', 'בקול': 'À voix haute', 'יפסיק מעט': 'On marque une courte pause',
-    'מלעיל': 'Accent sur la 1re syllabe', 'מלרע': 'Accent sur la dernière syllabe',
     'שתי פעמים': 'Deux fois', 'ב\' פעמים': 'Deux fois', 'ג"פ': 'Trois fois', 'ג\' פעמים': 'Trois fois',
     'קהל': 'Assemblée', 'הקהל': 'L\'assemblée', 'חזן': 'Officiant', 'אבל': 'Endeuillé', 'קהל וחזן': 'Assemblée et officiant', 'קהל ואבל': 'Assemblée et endeuillé',
     'והקהל עונים': 'L\'assemblée répond', 'ועונים הקהל': 'L\'assemblée répond', 'הקהל עונים': 'L\'assemblée répond', 'והציבור עונים': 'L\'assemblée répond',
@@ -3115,6 +3116,11 @@ function sdRenderSection(section) {
         if (section.id === 'chabbat-arvit-chema' && !byHeader[i] && /^ושמרו בני ישראל/.test(bares[i]) && sdDayCtx && sdDayCtx.flags.yomTov && !sdDayCtx.flags.shabbat) {
             out.appendChild(sdVarBlock([], 'Véchamrou (Chabbat seulement)', SiddurCore.plain(trees[i]), host => sdAppendSegs(host, i, i, bares, byHeader, seg), 'off'));
             hatAfter(i, i); flushEnd();
+            i++; continue;
+        }
+        // Roch 'Hodech : le texte de la lecture (Pin'has, 4 montées) est remplacé par le bouton « Lecture de la Torah », comme à Cha'harit du lundi et du jeudi.
+        if (section.id === 'rh-hallel' && !byHeader[i] && /^וידבר יהוה אל משה לאמר צו את בני ישראל/.test(bares[i])) {
+            out.appendChild(sdReadingButton());
             i++; continue;
         }
         const g = byHeader[i];
