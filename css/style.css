@@ -18961,8 +18961,11 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .kev-label.is-city.is-he { font-size: 14px; }
 .kev-label.is-country.is-he { font-size: 12.5px; font-weight: 700; }
 .kev-label.is-sea.is-he { font-size: 13px; font-style: normal; }
-.kev-lang .kev-map-pill { min-width: 40px; padding: 4px 10px; }
-.kev-lang .kev-map-pill.is-he { font-family: 'Frank Ruhl Libre', 'David Libre', serif; font-size: 17px; line-height: 1; }
+/* Le bouton A / א, au bout de la ligne des filtres : même hauteur et même bord que les filtres. */
+.kev-lang { display: flex; gap: 2px; margin-left: auto; padding: 3px; min-height: 44px; box-sizing: border-box; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); }
+.kev-lang-btn { min-width: 34px; padding: 0 8px; border: 0; border-radius: 9px; background: transparent; color: var(--text-dark); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.kev-lang-btn.is-he { font-family: 'Frank Ruhl Libre', 'David Libre', serif; font-size: 18px; line-height: 1; }
+.kev-lang-btn[aria-pressed="true"] { background: var(--text-dark); color: var(--surface); }
 .kev-list-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 16px; }
 .kev-list-title { margin: 0; font-size: 17px; color: var(--text-dark); }
 .kev-sort { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--muted-text); }
