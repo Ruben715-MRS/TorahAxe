@@ -13,6 +13,10 @@ qui se remplit à chaque niveau réussi. Règles : `js/pathCore.js` ; questions 
 
 Réglages › Simulation de moment : on choisit un jour, une heure (24 h) et, en option, un lieu, et toute l'app les prend pour « maintenant » (Aujourd'hui, Zmanim, Siddour, calendrier), par exemple pour préparer Chaharit de Hanouka. L'heure est figée par défaut ; une barre « Simulation activée » avec « Revenir à aujourd'hui » reste en haut de l'écran. La série, l'expérience et le défi du jour ne sont pas enregistrés pendant la simulation ; rappels et widgets gardent le vrai moment. Horloge : `js/clockCore.js` (testée dans `tests/clockCore.test.js`) ; écran et barre : `js/app/simulation.js`.
 
+## Office de Yom Tov (Siddour)
+
+Pessa'h, Chavouot, Souccot, Chémini Atséret et Sim'hat Torah ont leur office entier (Cha'harit, Moussaf, Min'ha, Arvit), sur la carte « À cette heure » comme dans le Siddour. Le livre n'a pas d'office de fête à lui : `js/siddurCore.js` (`yomTovOffice`, testé) compose l'office du jour avec les sections de Chabbat et celles des trois fêtes, et place le mizmor de la fête et « Éllé moadé » où le livre le dit (sections lues en tranches, `section@a-b`). Roch Hachana et Yom Kippour n'ont pas d'office ici. La lecture de la Torah du jour de fête (`data/torah/yom-tov.json`) comme celles de 'Hol HaMoèd (`chol-hamoed.json`) et du Chabbat Hanouka (`shabbat-hanouka.json`) sont construites d'après Hebcal par `scripts/build_yom_tov.mjs`, `scripts/build_chol_hamoed.mjs` et `scripts/build_shabbat_hanouka.mjs` (voir l'en-tête de chaque script).
+
 ## Widgets de l'iPhone et de l'iPad (WidgetKit)
 
 Une extension WidgetKit, `ios/App/TorahAxeWidgets` (Swift, SwiftUI), pour iOS 17 et suivants (l'app reste compatible avec iOS 15).

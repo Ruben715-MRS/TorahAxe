@@ -346,7 +346,7 @@ function update613() {
     });
 }
 
-// La ligne « Sanction : lapidation · karet » d'un commandement des 613 ; « (à vérifier) » quand le classement est moins sûr.
+// La ligne « Sanction : lapidation · karet » d'un commandement des 613.
 function sanctionLine(sanction) {
     const p = document.createElement('p');
     p.className = 'cmd-ref cmd-sanction';
@@ -354,12 +354,7 @@ function sanctionLine(sanction) {
     const label = document.createElement('span');
     label.textContent = cmdText('cmd_sanction_label') + ' : ';
     p.append(label, document.createTextNode(sanction.codes.map(code => cmdText('cmd_sanction_' + code)).join(' · ')));
-    if (sanction.uncertain) {
-        const q = document.createElement('em');
-        q.className = 'cmd-sanction-q';
-        q.textContent = ' (' + cmdText('cmd_sanction_uncertain') + ')';
-        p.appendChild(q);
-    }
+    // `sanction.uncertain` (classement moins sûr, un « ? » dans les données) est une note pour le développeur : jamais affichée.
     return p;
 }
 

@@ -406,7 +406,8 @@ function homeHero(content, day) {
     hero.setAttribute('aria-label', 'À cette heure');
     const ctx = day.ctx;
     const service = day.place ? sdCurrentService() : null;
-    const special = ctx.flags.yomTov;
+    // Roch Hachana et Yom Kippour : pas d'office de fête dans le livre (le message le dit) ; Pessa'h, Chavouot et Souccot ont le leur (SiddurCore.yomTovOffice).
+    const special = ctx.flags.yomTov && !SiddurCore.yomTovFestival(ctx);
     if (!service) {
         hero.appendChild(hEl('small', 'home-hero-label', 'La prière du moment'));
         hero.appendChild(hEl('div', 'home-hero-name', 'Indiquez votre lieu'));
@@ -447,12 +448,11 @@ function homeHero(content, day) {
             if (service.occasions && service.occasions.indexOf('hanouka') >= 0) hero.appendChild(hEl('p', 'home-hero-candles', '🕯️ ' + t('welcome.hanouka_friday')));
         }
     }
-    // « Commencer » (la prière de l'heure) à gauche, « Tout le Siddour » à droite. Un jour de fête, le bouton principal ouvre déjà tout le Siddour : un seul bouton.
-    const regel = special && (ctx.flags.pesach || ctx.flags.sukkot || ctx.flags.shemini || ctx.flags.shavuot);
+    // « Commencer » (la prière de l'heure) à gauche, « Tout le Siddour » à droite. Roch Hachana et Yom Kippour : un seul bouton, qui ouvre tout le Siddour.
     const btns = hEl('div', 'home-hero-btns');
-    if (!special || regel) {
-        const b = hButton('home-hero-btn', regel ? () => openSiddurPrayer('regalim') : () => openSiddurPrayer(service.group));
-        b.textContent = regel ? 'Prières des trois fêtes' : 'Commencer';
+    if (!special) {
+        const b = hButton('home-hero-btn', () => openSiddurPrayer(service.group));
+        b.textContent = 'Commencer';
         btns.appendChild(b);
     }
     const all = hButton('home-hero-btn' + (btns.childElementCount ? ' secondary' : ''), () => openTool('siddur', 'screen-main'));

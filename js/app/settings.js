@@ -448,7 +448,7 @@ function abRender(body) {
     pv.rel = 'noopener';
     pv.textContent = 'Règles de confidentialité ›';
     box.appendChild(pv);
-    rdGroup(body, 'À propos', box, 'Les contenus halakhiques sont à faire relire par une personne compétente avant toute décision pratique.');
+    rdGroup(body, 'À propos', box);
     contactRender(body);
 }
 /* Message de contact en pied de réglages : même texte que sur HistoriAxe. */
