@@ -4,7 +4,7 @@
 // Données : data/torah/weekday.json (scripts/build_weekday_readings.py, d'après Hebcal) : les trois montées du lundi et du jeudi pour
 // chaque paracha, et les lectures des jours particuliers (Roch 'Hodech, jeûne public, Pourim, 9 Av). Le lundi et le jeudi, on lit le début
 // de la paracha du Chabbat qui vient (ou de la prochaine paracha lue, si ce Chabbat est une fête). Hanouka et 'Hol hamoèd ont leurs propres
-// lectures : celles de Hanouka sont dans data/torah/special-readings.json (les offrandes des Nessiim, un jour après l'autre) ; celles de 'Hol hamoèd, pas encore. Contenu halakhique : **à relire**. Testé dans tests/torahReadingCore.test.js.
+// lectures : celles de Hanouka sont dans data/torah/special-readings.json (les offrandes des Nessiim, un jour après l'autre) ; celles de 'Hol hamoèd de Souccot et de Pessa'h, dans data/torah/chol-hamoed.json (scripts/build_chol_hamoed.mjs : selon le jour de la semaine où la fête commence, Israël ou diaspora). Contenu halakhique : **à relire**. Testé dans tests/torahReadingCore.test.js.
 
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./siddurCore.js'), require('./sedraCore.js'), require('./calendarYearCore.js'));
@@ -33,12 +33,12 @@
     }
 
     // La lecture du jour hébraïque `fixed` : { kind, parasha?, special? }. kind : 'parasha' (lundi, jeudi), 'rc', 'fast', 'purim', 'tishaBav'
-    // (lectures de la Torah du matin), 'hanukkah' (avec `day` : 1 à 8, et `rc` : Roch 'Hodech Tévet ce jour-là), 'cholHamoed' (lectures propres, pas encore dans l'application) ou 'none'.
+    // (lectures de la Torah du matin), 'hanukkah' (avec `day` : 1 à 8, et `rc` : Roch 'Hodech Tévet ce jour-là), 'cholHamoed' (avec `festival` : 'sukkot' ou 'pesach', `israel`, `dow15` : le jour de la semaine du 15 (0 = dimanche), `day` : le jour du mois hébraïque ; ni Chabbat, qui n'a pas de lecture de semaine) ou 'none'.
     function readingFor(fixed, israel) {
         var ctx = S.contextFor(fixed, israel), f = ctx.flags;
         if (f.shabbat || f.yomTov) return { kind: 'none' };
         if (f.hanukkah) return { kind: 'hanukkah', day: hanukkahDay(ctx), rc: !!f.rc };
-        if (f.ch) return { kind: 'cholHamoed' };
+        if (f.ch || f.hoshanaRabba) return { kind: 'cholHamoed', festival: ctx.hebrew.month === 'Nisan' ? 'pesach' : 'sukkot', israel: !!israel, dow15: ((ctx.weekday - (ctx.hebrew.day - 15)) % 7 + 7) % 7, day: ctx.hebrew.day };
         if (f.tishaBav) return { kind: 'tishaBav' };
         if (f.fastPublic) return { kind: 'fast' };
         if (f.purim) return { kind: 'purim' };
@@ -53,9 +53,17 @@
         return null;
     }
 
-    // Les montées : [{ book, c1, v1, c2, v2 }] ; null si la lecture n'est pas dans les données. Hanouka : `special` = data/torah/special-readings.json.
+    // Les montées : [{ book, c1, v1, c2, v2 }] ; null si la lecture n'est pas dans les données. `extra` : { special: data/torah/special-readings.json (Hanouka),
+    // cholHamoed: data/torah/chol-hamoed.json ('Hol HaMoèd) }. Le livre peut changer d'une montée à l'autre (Pessa'h : trois montées de l'Exode, la quatrième dans le second Séfer Torah, en Nombres).
     // Quand Roch 'Hodech tombe un jour de Hanouka (6e jour, et 7e si Kislev a 30 jours), la liste donne d'abord les trois montées de Roch 'Hodech, puis, dans le second Séfer Torah, les Nessiim du jour (4e montée).
-    function aliyot(reading, data, special) {
+    function aliyot(reading, data, extra) {
+        var special = extra && extra.special;
+        if (reading.kind === 'cholHamoed') {
+            var chm = extra && extra.cholHamoed ? extra.cholHamoed[reading.festival] : null;
+            var days = chm ? chm[reading.israel ? 'israel' : 'diaspora'][reading.dow15] : null;
+            var list = days ? days[reading.day] : null;
+            return list ? list.map(function (r) { return { book: r[0], c1: r[1], v1: r[2], c2: r[3], v2: r[4] }; }) : null;
+        }
         if (reading.kind === 'hanukkah') {
             var item = special && special.items ? special.items.filter(function (it) { return it.id === hanukkahItemId(reading); })[0] : null;
             if (!item || !item.torah) return null;
