@@ -154,3 +154,9 @@ test('Seïr a sept fils (Gn 36:20), dont Ana, frère de Tsivon', () => {
     assert.ok(kids.includes('ana_seir'));
     assert.ok(G.childrenAll('tsivon').includes('ana'));
 });
+
+test('Oholivama, épouse d’Ésaü, prend la lignée et la génération d’Ésaü', () => {
+    assert.deepStrictEqual(G.lineageOf('aholibama'), G.lineageOf('esau').concat(['esau']));
+    assert.strictEqual(G.generationOf('aholibama'), G.generationOf('esau'));
+    assert.strictEqual(G.generationOf('ana'), 0);
+});

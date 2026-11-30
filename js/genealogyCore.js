@@ -821,9 +821,20 @@
         return p && p.father && !p.unplaced ? childrenOf(p.father).filter(function (k) { return !BY[k].unplaced; }) : [];
     }
 
+    // Comme anchorOf, mais une épouse dont le père est dans une branche « unplaced » (Oholivama, fille d'Ana le Horéen) prend la place de son
+    // conjoint (Ésaü) : sa propre branche ne donne ni lignée ni génération.
+    function placedAnchorOf(id) {
+        var a = anchorOf(id);
+        if (a && isUnplaced(a)) {
+            var s = (SPOUSES[id] || []).filter(function (u) { return inTree(u[0]) && !isUnplaced(u[0]); })[0];
+            if (s) return s[0];
+        }
+        return a;
+    }
+
     // La lignée d'Adam jusqu'à la personne (elle exclue). Pour une épouse sans père : la lignée de son conjoint, puis le conjoint.
     function lineageOf(id) {
-        var a = anchorOf(id);
+        var a = placedAnchorOf(id);
         if (!a) return [];
         var out = knownAncestors(a).reverse();
         if (a !== id) out.push(a);
@@ -832,7 +843,7 @@
 
     // La génération, comptée à partir d'Adam (1). Une épouse sans père prend celle de son conjoint ; 0 si inconnue.
     function generationOf(id) {
-        var a = anchorOf(id);
+        var a = placedAnchorOf(id);
         if (!a || isUnplaced(a)) return 0;
         return ancestorsOf(a).length + 1;
     }
