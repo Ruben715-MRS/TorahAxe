@@ -1756,7 +1756,9 @@ function sdRenderNodes(nodes, parent, skipMark) {
 // La variante du jour est en taille normale dans un bloc doré ; une variante qui ne s'applique pas est repliée sur une ligne (son nom en
 // français et ses premiers mots), avec, s'il y en a une, la règle en cas d'erreur. Les consignes du livre (hébreu sans voyelles) sont montrées
 // par leur traduction française (data/siddur/fr/). Rien n'est supprimé : tout se déplie, et « Tout afficher » montre tout comme le livre.
-const SD_HAS_NIQQUD = /[ְ-ׇ]/;
+const SD_HAS_NIQQUD = /[\u05B0-\u05BD\u05BF-\u05C7]/;      // sans le maqaf « ־ » (trait d'union : une consigne qui en a une reste une consigne)
+// Une consigne qui cite quelques mots vocalisés (un Nom divin, un verset) : peu de voyelles par rapport aux lettres.
+const sdFewVowels = s => { const v = (s.match(/[\u05B0-\u05BD\u05BF-\u05C7]/g) || []).length, l = (s.match(/[א-ת]/g) || []).length; return l > 0 && v / l < 0.15; };
 // Les consignes courtes restées dans une ligne de prière (« ואומר בלחש », « קהל: », « ג״פ »…) : leur traduction française. Clé : l'hébreu sans parenthèses,
 // guillemets normalisés, sans « : » final (on le remet). Ce que la liste ne connaît pas reste en hébreu.
 const SD_INLINE_RUBRICS = {
@@ -1770,6 +1772,10 @@ const SD_INLINE_RUBRICS = {
     'משתחוה בברוך וזוקף בשם': 'On s\'incline à « Baroukh » et l\'on se redresse au Nom',
     'האומרים קדיש פוסעים שלוש פסיעות לאחור': 'Ceux qui disent le Kaddich font trois pas en arrière',
     'ויש המוסיפים': 'Certains ajoutent', 'וי"א גם': 'Certains disent aussi', 'או': 'ou',
+    'יקבץ הציציות בידו השמאלית וישימן כנגד לבו': 'On rassemble les tsitsit de la main gauche et on les place contre son cœur',
+    'יסתכל בציציות שבידיו, יעבירם על גבי עיניו וינשקם – שתי פעמים': 'On regarde les tsitsit qu\'on tient, on les passe sur les yeux et on les embrasse, deux fois',
+    'יעביר הציציות על גבי עיניו וינשקם': 'On passe les tsitsit sur les yeux et on les embrasse', 'ידגיש את האות ז': 'On insiste sur le zaïn',
+    'כשאומר לעד ינשק הציציות שבידיו, יעבירם על גבי עיניו ויניחם מידיו': 'En disant « à jamais », on embrasse les tsitsit, on les passe sur les yeux et on les lâche',
     'בחו"ל': 'En diaspora', 'בחוץ לארץ מוסיפים': 'En diaspora, on ajoute'
 };
 function sdInlineRubricFr(he) {
@@ -1900,7 +1906,7 @@ function sdRenderSegment(tree, index, fr) {   // tree peut être remplacé par s
     }
     const kids = tree.c.filter(k => !sdBlank(k));
     const isTitle = index === 0 && kids[0] && kids[0].t === 'tag' && kids[0].n === 'big';
-    if (!isTitle && kids.length && kids.every(k => k.t === 'tag' && k.n === 'small') && !SD_HAS_NIQQUD.test(SiddurCore.plain(tree))) return sdRubricEl(tree, fr);
+    if (!isTitle && kids.length && kids.every(k => k.t === 'tag' && k.n === 'small') && (!SD_HAS_NIQQUD.test(SiddurCore.plain(tree)) || (fr && !sdPrefs.heRub && sdFewVowels(SiddurCore.plain(tree))))) return sdRubricEl(tree, fr);
     // Un intertitre du livre (« מודים דרבנן » suivi de sa consigne, « קריאה ליום הראשון ») : sans voyelles, un titre court en gras ;
     // montré en français comme une consigne, en plus appuyé. Les chants non vocalisés (araméen) ont un texte long : ils ne sont pas concernés.
     if (!isTitle && fr && !sdPrefs.heRub && index > 0 && !SD_HAS_NIQQUD.test(SiddurCore.plain(tree))) {
@@ -2968,7 +2974,7 @@ function sdRenderSection(section) {
         // la consigne d'en-tête (« בראש חודש מוסיפים: ») devient le nom du bloc, en français si on l'a
         const headFr = !sdPrefs.heRub && frOf(g.header);
         // une consigne longue (plus d'une ligne) : le nom court de la condition suffit sur la ligne repliée
-        const label = headFr && headFr.length <= 60 ? headFr.replace(/[\s:.]+$/, '') : sdCap(sdAtomsLabel(g.atoms));
+        const label = headFr && headFr.length <= 60 && !g.atoms.some(a => a === 'hallelFull' || a === 'notYomTovWeekday') ? headFr.replace(/[\s:.]+$/, '') : sdCap(sdAtomsLabel(g.atoms));
         const bodyText = SiddurCore.plain(trees.slice(g.from, g.to + 1));
         const indFast = g.atoms.indexOf('fastIndividual') !== -1 && SiddurCore.evaluate(g.atoms, sdCtx) === 'unknown';
         // 'Anénou : deux passages, à distinguer (celui de l'officiant dans la répétition, celui de chacun dans Chéma' kolénou)

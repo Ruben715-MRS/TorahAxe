@@ -2772,6 +2772,7 @@
     "sd_atom_musafDay": "jour de Moussaf",
     "sd_atom_hanukkah": "Hanouka",
     "sd_atom_hallelFull": "Passage du Hallel complet",
+    "sd_atom_notYomTovWeekday": "Passage omis un jour de fête (hors Chabbat)",
     "sd_atom_purim": "Pourim",
     "sd_atom_tishaBav": "Tich'a beAv",
     "sd_atom_fastPublic": "jeûne public",
