@@ -18938,13 +18938,14 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .kev-sheet-note { margin: 8px 0 0; }
 /* La carte et ce qui est posé dessus : la vue et les frontières en haut à gauche, la légende en bas, les noms des lieux */
 .kev-map-wrap { position: relative; }
-.kev-map-tools { position: absolute; top: 8px; left: 8px; right: 52px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; z-index: 3; }
-.kev-map-views { display: flex; gap: 4px; padding: 3px; border-radius: 999px; background: color-mix(in srgb, var(--surface) 92%, transparent); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); pointer-events: auto; }
-.kev-map-pill { min-height: 32px; padding: 4px 12px; border: 0; border-radius: 999px; background: transparent; color: var(--text-dark); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; pointer-events: auto; }
+/* La vue et les frontières : une rangée juste au-dessus de la carte, pour que rien ne cache un point (ni le bouton retour de l'écran, ni les commandes). */
+.kev-map-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.kev-map-views { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--border-soft); border-radius: 999px; background: var(--surface); }
+.kev-map-pill { min-height: 38px; padding: 4px 14px; border: 0; border-radius: 999px; background: transparent; color: var(--text-dark); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 .kev-map-views .kev-map-pill[aria-pressed="true"] { background: var(--text-dark); color: var(--surface); }
-.kev-map-tools > .kev-map-pill { min-height: 38px; background: color-mix(in srgb, var(--surface) 92%, transparent); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); }
+.kev-map-tools > .kev-map-pill { min-height: 46px; border: 1px solid var(--border-soft); background: var(--surface); }
 .kev-map-tools > .kev-map-pill::before { content: '▢ '; }
-.kev-map-tools > .kev-map-pill[aria-pressed="true"] { background: var(--text-dark); color: var(--surface); }
+.kev-map-tools > .kev-map-pill[aria-pressed="true"] { background: var(--text-dark); color: var(--surface); border-color: var(--text-dark); }
 .kev-map-tools > .kev-map-pill[aria-pressed="true"]::before { content: '✓ '; }
 .kev-legend { position: absolute; left: 8px; bottom: 8px; right: 8px; width: fit-content; max-width: calc(100% - 16px); display: flex; flex-wrap: wrap; gap: 2px 10px; padding: 4px 10px; border-radius: 10px; background: color-mix(in srgb, var(--surface) 92%, transparent); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); color: var(--text-dark); font-size: 12px; font-weight: 600; z-index: 3; pointer-events: none; }
 .kev-legend-item { display: flex; align-items: center; gap: 5px; }
@@ -18955,6 +18956,13 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .kev-label.is-country { font-size: 10px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: color-mix(in srgb, var(--text-dark) 55%, var(--kev-halo)); }
 .kev-label.is-sea { --kev-halo: var(--kev-sea, #a9cde8); font-size: 11px; font-style: italic; font-weight: 500; letter-spacing: 0.04em; color: color-mix(in srgb, var(--text-dark) 50%, #1f5f8b); }
 :root[data-theme="dark"] .kev-label.is-sea { color: #d3e6f5; }
+/* Les noms en hébreu (bouton A / א) : la police hébraïque de l'application, sans capitales ni lettres espacées. */
+.kev-label.is-he { font-family: 'Frank Ruhl Libre', 'David Libre', serif; letter-spacing: 0; text-transform: none; }
+.kev-label.is-city.is-he { font-size: 14px; }
+.kev-label.is-country.is-he { font-size: 12.5px; font-weight: 700; }
+.kev-label.is-sea.is-he { font-size: 13px; font-style: normal; }
+.kev-lang .kev-map-pill { min-width: 40px; padding: 4px 10px; }
+.kev-lang .kev-map-pill.is-he { font-family: 'Frank Ruhl Libre', 'David Libre', serif; font-size: 17px; line-height: 1; }
 .kev-list-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 16px; }
 .kev-list-title { margin: 0; font-size: 17px; color: var(--text-dark); }
 .kev-sort { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--muted-text); }

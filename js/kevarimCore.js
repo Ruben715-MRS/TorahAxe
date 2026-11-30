@@ -260,12 +260,30 @@
         return s.split(/\s+\/\s+/)[0].trim();
     }
 
+    // Les villes en hébreu, sous le nom que leur donnent les livres et les communautés juives (Vilna, Kovno, Magentsa, Wormaisa, Tsanz…).
+    // À RELIRE : les bourgades d'Europe de l'Est ont souvent plusieurs graphies (Berejany, Hannopil, Hnativka, Holešov, Hadiach) ; les noms
+    // babyloniens suivent le Talmud. Un nom absent de la table s'affiche en français.
+    var CITY_HE = {
+        'Jérusalem': 'ירושלים', 'Tibériade': 'טבריה', 'Pumbedita': 'פומבדיתא', 'Safed': 'צפת', 'Hébron': 'חברון', 'Paris': 'פריז', 'Soura': 'סורא',
+        'New York': 'ניו יורק', 'Tolède': 'טולדו', 'Bnei Brak': 'בני ברק', 'Bagdad': 'בגדד', 'Barcelone': 'ברצלונה', 'Livourne': 'ליוורנו', 'Vilnius': 'וילנה',
+        'Méron': 'מירון', 'Cracovie': 'קרקוב', 'Dvinsk': 'דווינסק', 'Kovno': 'קובנה', 'Lublin': 'לובלין', 'Lucena': 'אליסנה', 'Presbourg': 'פרשבורג',
+        'Przysucha': 'פשיסחא', 'Radin': 'ראדין', 'Ramerupt': 'רמרוג', 'Ramla': 'רמלה', 'Worms': 'ורמייזא', 'Al-Kifl': 'אל-כיפל', 'Beit She’arim': 'בית שערים',
+        'Berditchev': 'ברדיטשוב', 'Berejany': 'בריזשאן', 'Bethléem': 'בית לחם', 'Bobowa': 'באבוב', 'Brisk': 'בריסק', 'Damanhur': 'דמנהור', 'Gaza': 'עזה',
+        'Góra Kalwaria': 'גור', 'Grodno': 'הורודנא', 'Hadiach': 'האדיטש', 'Hamadan': 'המדאן', 'Hannopil': 'אניפולי', 'Hnativka': 'הנטיבקה', 'Holešov': 'הולשוי',
+        'Izmir': 'איזמיר', 'Kairouan': 'קירואן', 'Kamenitz': 'קמניץ', 'Kfar Cheres': 'כפר חרס', 'Kock': 'קוצק', 'Königsberg': 'קניגסברג', 'Kozienice': 'קוזניץ',
+        'Le Caire': 'קהיר', 'Leżajsk': 'ליזענסק', 'Lviv': 'לבוב', 'Marseille': 'מרסיי', 'Mayence': 'מגנצא', 'Mé’hoza': 'מחוזא', 'Medzhybizh': 'מעזיבוז',
+        'Meknès': 'מקנס', 'Mogador': 'מוגדור', 'Mossoul': 'מוסול', 'Nabi Samwil': 'נבי סמואל', 'Narash': 'נרש', 'Narbonne': 'נרבונה', 'Nehardea': 'נהרדעא',
+        'Netivot': 'נתיבות', 'Nizhyn': 'ניעזין', 'Novogroudok': 'נובהרדוק', 'Nowy Sącz': 'צאנז', 'Nuremberg': 'נירנברג', 'Ostroh': 'אוסטרהא', 'Ouman': 'אומן',
+        'Perpignan': 'פרפיניאן', 'Posen': 'פוזנא', 'Prague': 'פראג', 'Ratisbonne': 'רגנשבורג', 'Rissani': 'ריסאני', 'Sadagora': 'סדיגורה', 'Séville': 'סביליה',
+        'Suse': 'שושן', 'Tel Aviv': 'תל אביב', 'Troyes': 'טרויש', 'Varsovie': 'ורשה', 'Volodymyr': 'לודמיר', 'Volozhin': 'וולוז׳ין'
+    };
+
     // Les grandes villes connues de tous passent avant les bourgades au même nombre de maîtres : elles aident à se situer.
     var KNOWN_CITIES = ['Jérusalem', 'Paris', 'Bagdad', 'Le Caire', 'New York', 'Prague', 'Varsovie', 'Cracovie', 'Vilnius', 'Tolède', 'Barcelone', 'Séville',
         'Marseille', 'Livourne', 'Izmir', 'Tel Aviv', 'Lviv', 'Kairouan', 'Meknès', 'Mossoul'];
 
     // Les villes à nommer : un nom par ville (les quatre points de Jérusalem n'en font qu'un), posé sur le point qui a le plus de maîtres.
-    // [{ name, lon, lat, n, atPoint }] (atPoint : les maîtres du point où se pose le nom, qui fait la taille du point), par importance : le nombre de maîtres (une grande ville connue compte un et demi de plus), puis l'ordre alphabétique.
+    // [{ name, he, lon, lat, n, atPoint }] (he : le nom hébreu, '' s'il manque ; atPoint : les maîtres du point où se pose le nom, qui fait la taille du point), par importance : le nombre de maîtres (une grande ville connue compte un et demi de plus), puis l'ordre alphabétique.
     function cityLabels(entries) {
         var by = {}, out = [];
         groups(entries).forEach(function (g) {
@@ -278,28 +296,28 @@
         });
         var weight = function (c) { return c.n + (KNOWN_CITIES.indexOf(c.name) !== -1 ? 1.5 : 0); };
         out.sort(function (a, b) { return weight(b) - weight(a) || a.name.localeCompare(b.name, 'fr'); });
-        return out.map(function (c) { return { name: c.name, lon: c.lon, lat: c.lat, n: c.n, atPoint: c.top }; });
+        return out.map(function (c) { return { name: c.name, he: CITY_HE[c.name] || '', lon: c.lon, lat: c.lat, n: c.n, atPoint: c.top }; });
     }
 
-    // Les pays d'aujourd'hui, en français, posés vers le centre de leurs terres : des repères pour se situer (pas de frontières).
+    // Les pays d'aujourd'hui, en français et en hébreu, posés vers le centre de leurs terres : des repères pour se situer (pas de frontières).
     var COUNTRIES = [
-        ['États-Unis', -98, 39], ['Canada', -100, 57], ['Royaume-Uni', -2.2, 53.4], ['Irlande', -8, 53.2], ['France', 2.4, 46.6], ['Espagne', -3.7, 40.0],
-        ['Portugal', -8.2, 39.6], ['Maroc', -6.6, 31.9], ['Algérie', 2.6, 28.8], ['Tunisie', 9.4, 33.8], ['Libye', 17.5, 27.5], ['Égypte', 29.5, 26.6],
-        ['Italie', 12.6, 42.8], ['Suisse', 8.2, 46.8], ['Allemagne', 10.3, 51.1], ['Pays-Bas', 5.6, 52.3], ['Belgique', 4.6, 50.6], ['Autriche', 14.4, 47.5],
-        ['Tchéquie', 15.4, 49.8], ['Pologne', 19.3, 52.1], ['Hongrie', 19.4, 47.1], ['Slovaquie', 19.6, 48.7], ['Roumanie', 24.9, 45.9], ['Bulgarie', 25.3, 42.7],
-        ['Serbie', 20.8, 44.0], ['Grèce', 22.0, 39.4], ['Turquie', 34.8, 39.0], ['Ukraine', 31.4, 49.0], ['Moldavie', 28.5, 47.2], ['Biélorussie', 28.0, 53.6],
-        ['Lituanie', 23.9, 55.4], ['Lettonie', 25.2, 56.9], ['Estonie', 25.5, 58.7], ['Russie', 42.0, 56.0], ['Syrie', 38.5, 35.0], ['Liban', 35.9, 33.9],
-        ['Jordanie', 36.6, 30.8], ['Israël', 34.85, 30.9], ['Irak', 43.6, 33.2], ['Iran', 53.7, 32.4], ['Arabie saoudite', 44.5, 24.5], ['Yémen', 47.5, 15.6],
-        ['Géorgie', 43.4, 42.2], ['Ouzbékistan', 63.5, 41.4], ['Afghanistan', 66.0, 33.9], ['Inde', 79.0, 22.0]
-    ].map(function (c) { return { name: c[0], lon: c[1], lat: c[2] }; });
+        ['États-Unis', 'ארצות הברית', -98, 39], ['Canada', 'קנדה', -100, 57], ['Royaume-Uni', 'בריטניה', -2.2, 53.4], ['Irlande', 'אירלנד', -8, 53.2], ['France', 'צרפת', 2.4, 46.6], ['Espagne', 'ספרד', -3.7, 40.0],
+        ['Portugal', 'פורטוגל', -8.2, 39.6], ['Maroc', 'מרוקו', -6.6, 31.9], ['Algérie', 'אלג׳יריה', 2.6, 28.8], ['Tunisie', 'תוניסיה', 9.4, 33.8], ['Libye', 'לוב', 17.5, 27.5], ['Égypte', 'מצרים', 29.5, 26.6],
+        ['Italie', 'איטליה', 12.6, 42.8], ['Suisse', 'שווייץ', 8.2, 46.8], ['Allemagne', 'גרמניה', 10.3, 51.1], ['Pays-Bas', 'הולנד', 5.6, 52.3], ['Belgique', 'בלגיה', 4.6, 50.6], ['Autriche', 'אוסטריה', 14.4, 47.5],
+        ['Tchéquie', 'צ׳כיה', 15.4, 49.8], ['Pologne', 'פולין', 19.3, 52.1], ['Hongrie', 'הונגריה', 19.4, 47.1], ['Slovaquie', 'סלובקיה', 19.6, 48.7], ['Roumanie', 'רומניה', 24.9, 45.9], ['Bulgarie', 'בולגריה', 25.3, 42.7],
+        ['Serbie', 'סרביה', 20.8, 44.0], ['Grèce', 'יוון', 22.0, 39.4], ['Turquie', 'טורקיה', 34.8, 39.0], ['Ukraine', 'אוקראינה', 31.4, 49.0], ['Moldavie', 'מולדובה', 28.5, 47.2], ['Biélorussie', 'בלארוס', 28.0, 53.6],
+        ['Lituanie', 'ליטא', 23.9, 55.4], ['Lettonie', 'לטביה', 25.2, 56.9], ['Estonie', 'אסטוניה', 25.5, 58.7], ['Russie', 'רוסיה', 42.0, 56.0], ['Syrie', 'סוריה', 38.5, 35.0], ['Liban', 'לבנון', 35.9, 33.9],
+        ['Jordanie', 'ירדן', 36.6, 30.8], ['Israël', 'ישראל', 34.85, 30.9], ['Irak', 'עיראק', 43.6, 33.2], ['Iran', 'איראן', 53.7, 32.4], ['Arabie saoudite', 'ערב הסעודית', 44.5, 24.5], ['Yémen', 'תימן', 47.5, 15.6],
+        ['Géorgie', 'גאורגיה', 43.4, 42.2], ['Ouzbékistan', 'אוזבקיסטן', 63.5, 41.4], ['Afghanistan', 'אפגניסטן', 66.0, 33.9], ['Inde', 'הודו', 79.0, 22.0]
+    ].map(function (c) { return { name: c[0], he: c[1], lon: c[2], lat: c[3] }; });
 
     // Les mers (pas les lacs : le fond de carte ne dessine ni le lac de Tibériade ni la mer Morte, leur nom tomberait sur la terre).
     var SEAS = [
-        { name: 'Mer Méditerranée', lon: 19.5, lat: 33.9, maxZoom: 5.5 },
-        { name: 'Mer Noire', lon: 34.5, lat: 43.3, maxZoom: 6 },
-        { name: 'Mer Caspienne', lon: 50.6, lat: 42, maxZoom: 6 },
-        { name: 'Océan Atlantique', lon: -30, lat: 38, maxZoom: 5 },
-        { name: 'Mer Méditerranée', lon: 34.25, lat: 32.45, minZoom: 6.5 }
+        { name: 'Mer Méditerranée', he: 'הים התיכון', lon: 19.5, lat: 33.9, maxZoom: 5.5 },
+        { name: 'Mer Noire', he: 'הים השחור', lon: 34.5, lat: 43.3, maxZoom: 6 },
+        { name: 'Mer Caspienne', he: 'הים הכספי', lon: 50.6, lat: 42, maxZoom: 6 },
+        { name: 'Océan Atlantique', he: 'האוקיינוס האטלנטי', lon: -30, lat: 38, maxZoom: 5 },
+        { name: 'Mer Méditerranée', he: 'הים התיכון', lon: 34.25, lat: 32.45, minZoom: 6.5 }
     ];
     // Les noms de pays s'effacent quand on zoome (les villes prennent le relais).
     var COUNTRY_MAX_ZOOM = 5.5;
@@ -351,6 +369,6 @@
         STATUSES: STATUSES, ERAS: ERAS, RITES: RITES, PRECISIONS: PRECISIONS, MONTH_FR: MONTH_FR,
         statusOf: statusOf, statusRank: statusRank, normalize: normalize, byId: byId, forAuthor: forAuthor, hilloulaLabel: hilloulaLabel,
         filter: filter, sortBy: sortBy, SORTS: SORTS, deathYear: deathYear, hebKey: hebKey, civilDeathDate: civilDeathDate, deathLabel: deathLabel, count: count, groups: groups, geojson: geojson, hilloulot: hilloulot, precisionLabel: precisionLabel,
-        placeLabel: placeLabel, cityLabels: cityLabels, COUNTRIES: COUNTRIES, SEAS: SEAS, COUNTRY_MAX_ZOOM: COUNTRY_MAX_ZOOM, CITY_TOP: CITY_TOP, CITY_MIN_ZOOM: CITY_MIN_ZOOM, layoutLabels: layoutLabels
+        placeLabel: placeLabel, cityLabels: cityLabels, COUNTRIES: COUNTRIES, SEAS: SEAS, CITY_HE: CITY_HE, COUNTRY_MAX_ZOOM: COUNTRY_MAX_ZOOM, CITY_TOP: CITY_TOP, CITY_MIN_ZOOM: CITY_MIN_ZOOM, layoutLabels: layoutLabels
     };
 }));

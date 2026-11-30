@@ -27,6 +27,8 @@ let kevMapReady = false;
 let kevFilters = { status: 'all', era: 'all', rite: 'all' };
 let kevSort = 'alpha';                // ordre de la liste : alpha, annual ou chrono (réglage gardé sur l'appareil)
 const KEV_SORT_KEY = 'kevarimSort';
+let kevLabelLang = 'fr';              // les noms sur la carte : 'fr' ou 'he' (bouton A / א, réglage gardé sur l'appareil)
+const KEV_LANG_KEY = 'kevarimLabelLang';
 let kevView = 'world';
 let kevSelectedId = '';
 let kevSelectedKey = '';
@@ -85,7 +87,9 @@ function toolKevarimInit() {
     kevView = 'world';
     try { kevBorders = localStorage.getItem(KEV_BORDERS_KEY) === '1'; } catch (e) { kevBorders = false; }
     try { const saved = localStorage.getItem(KEV_SORT_KEY); if (saved && KevarimCore.SORTS.some(x => x.id === saved)) kevSort = saved; } catch (e) { /* réglage non gardé */ }
+    try { kevLabelLang = localStorage.getItem(KEV_LANG_KEY) === 'he' ? 'he' : 'fr'; } catch (e) { kevLabelLang = 'fr'; }
     kevRenderBordersButton();
+    kevRenderLangButtons();
     kevCloseSheet(false);
     kevSelectedId = '';
     kevSelectedKey = '';
@@ -309,7 +313,7 @@ function kevRender() {
     kevUpdateMap(list);
 }
 
-// --- Les commandes posées sur la carte : la vue, les frontières, la légende --------------------------------------------
+// --- Les commandes de la carte : la vue et les frontières (au-dessus), la légende (sur la carte) --------------------------------------------
 function kevRenderViews() {
     const host = toolEl('tool-kev-views');
     toolClear(host);
@@ -320,6 +324,29 @@ function kevRenderViews() {
         b.onclick = () => { kevView = id; kevRenderViews(); kevFitView(); };
         host.appendChild(b);
     });
+}
+
+// Le bouton A / א : les noms des pays, des mers et des villes en français ou en hébreu.
+function kevRenderLangButtons() {
+    const host = toolEl('tool-kev-lang');
+    if (!host) return;
+    toolClear(host);
+    [['fr', 'A'], ['he', 'א']].forEach(([id, text]) => {
+        const b = kevNode('button', 'kev-map-pill', text);
+        b.type = 'button';
+        if (id === 'he') { b.setAttribute('lang', 'he'); b.classList.add('is-he'); }
+        b.setAttribute('aria-label', t('tools.kevarim_lang_' + id));
+        b.setAttribute('aria-pressed', kevLabelLang === id ? 'true' : 'false');
+        b.onclick = () => kevSetLabelLang(id);
+        host.appendChild(b);
+    });
+}
+
+function kevSetLabelLang(id) {
+    kevLabelLang = id === 'he' ? 'he' : 'fr';
+    try { localStorage.setItem(KEV_LANG_KEY, kevLabelLang); } catch (e) { /* stockage indisponible : réglage non gardé */ }
+    kevRenderLangButtons();
+    if (kevMapReady) kevBuildLabels(kevFiltered());
 }
 
 function kevRenderBordersButton() {
@@ -560,15 +587,19 @@ function kevBuildLabels(list) {
     if (!host) return;
     toolClear(host);
     const K = KevarimCore;
+    const he = kevLabelLang === 'he';
     const make = (kind, name, extra) => {
-        const el = kevNode('span', 'kev-label is-' + kind, name);
+        // En hébreu, le nom hébreu quand on l'a (sinon le français reste).
+        const heb = he && extra.he;
+        const el = kevNode('span', 'kev-label is-' + kind + (heb ? ' is-he' : ''), heb ? extra.he : name);
+        if (heb) { el.setAttribute('lang', 'he'); el.setAttribute('dir', 'rtl'); }
         host.appendChild(el);
         return Object.assign({ el, kind, w: 0, h: 0, minZoom: 0, maxZoom: 24 }, extra);
     };
     kevLabels = [];
-    K.cityLabels(list).forEach((c, i) => kevLabels.push(make('city', c.name, { lon: c.lon, lat: c.lat, rank: i, r: kevDotRadius(c.atPoint) })));
-    K.SEAS.forEach(m => kevLabels.push(make('sea', m.name, { lon: m.lon, lat: m.lat, minZoom: m.minZoom || 0, maxZoom: m.maxZoom || 24 })));
-    K.COUNTRIES.forEach(c => kevLabels.push(make('country', c.name, { lon: c.lon, lat: c.lat, maxZoom: K.COUNTRY_MAX_ZOOM })));
+    K.cityLabels(list).forEach((c, i) => kevLabels.push(make('city', c.name, { he: c.he, lon: c.lon, lat: c.lat, rank: i, r: kevDotRadius(c.atPoint) })));
+    K.SEAS.forEach(m => kevLabels.push(make('sea', m.name, { he: m.he, lon: m.lon, lat: m.lat, minZoom: m.minZoom || 0, maxZoom: m.maxZoom || 24 })));
+    K.COUNTRIES.forEach(c => kevLabels.push(make('country', c.name, { he: c.he, lon: c.lon, lat: c.lat, maxZoom: K.COUNTRY_MAX_ZOOM })));
     kevLabelDots = K.groups(list).map(g => ({ lon: g.lon, lat: g.lat, r: kevDotRadius(g.entries.length) }));
     // Une seule mesure par nom (la carte bouge souvent, les noms jamais).
     kevLabels.forEach(l => { l.w = Math.ceil(l.el.offsetWidth); l.h = Math.ceil(l.el.offsetHeight); });
@@ -580,11 +611,11 @@ function kevScheduleLabels() {
     kevLabelFrame = requestAnimationFrame(() => { kevLabelFrame = 0; kevLayoutLabels(); });
 }
 
-// Les rectangles déjà occupés par les commandes posées sur la carte (vue, frontières, légende, zoom), dans le repère de la carte.
+// Les rectangles déjà occupés par les commandes posées sur la carte (légende, zoom), dans le repère de la carte.
 function kevControlRects(wrap) {
     const base = wrap.getBoundingClientRect();
     const out = [];
-    wrap.querySelectorAll('.kev-map-views, .kev-map-tools > .kev-map-pill, .kev-legend, .maplibregl-ctrl-top-right .maplibregl-ctrl').forEach(el => {
+    wrap.querySelectorAll('.kev-legend, .maplibregl-ctrl-top-right .maplibregl-ctrl').forEach(el => {
         if (el.hidden) return;
         const r = el.getBoundingClientRect();
         if (r.width && r.height) out.push({ x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height });
