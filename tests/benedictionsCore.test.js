@@ -5,8 +5,8 @@ const C = require('../js/benedictionsCore.js');
 
 const find = (name) => D.FOODS.filter(f => f.n === name)[0];
 
-test('les données : 584 entrées, 48 notes, toutes les bénédictions connues', () => {
-    assert.strictEqual(D.FOODS.length, 584);
+test('les données : 583 entrées, 48 notes, toutes les bénédictions connues', () => {
+    assert.strictEqual(D.FOODS.length, 583);
     assert.strictEqual(Object.keys(D.NOTES).length, 48);
     D.FOODS.forEach(f => {
         C.blessingsOf(f).forEach(b => assert.ok(D.BLESSINGS[b] || b === 'aucune', f.n + ' : ' + b));
@@ -45,8 +45,8 @@ test('la recherche ignore accents et majuscules, et cherche chaque mot', () => {
     assert.deepStrictEqual(C.filterFoods({ query: 'tarte pomme' }).map(f => f.n), ['Tarte aux pommes']);
     assert.strictEqual(C.filterFoods({ query: 'cotelette veau' }).length, 1);
     assert.strictEqual(C.filterFoods({ query: 'zzzz' }).length, 0);
-    assert.strictEqual(C.filterFoods({}).length, 584);
-    assert.strictEqual(C.filterFoods({ b: 'all', query: '' }).length, 584);
+    assert.strictEqual(C.filterFoods({}).length, 583);
+    assert.strictEqual(C.filterFoods({ b: 'all', query: '' }).length, 583);
 });
 
 test('les fruits et légumes : on retrouve un aliment par son nom usuel', () => {
@@ -79,11 +79,11 @@ test('le filtre par bénédiction : un aliment à deux cas apparaît sous chacun
     assert.ok(mez.indexOf('Glace dans un cornet sucré') !== -1);
     assert.ok(che.indexOf('Glace dans un cornet sucré') !== -1);
     assert.ok(mez.indexOf('Gâteau') !== -1 && che.indexOf('Gâteau') === -1);
-    assert.deepStrictEqual(C.filterFoods({ b: 'aucune' }).map(f => f.n), ["Aspirine n'ayant pas de goût", 'Chewing-gum', 'Foie gras (cacher)', 'Médicament (comprimé, gélule, sirop, pastille)']);
+    assert.deepStrictEqual(C.filterFoods({ b: 'aucune' }).map(f => f.n), ["Aspirine n'ayant pas de goût", 'Chewing-gum', 'Foie gras', 'Médicament']);
 });
 
 test('foie gras et médicament : cas seul/avec pain, amer/agréable', () => {
-    const foie = find('Foie gras (cacher)'), med = find('Médicament (comprimé, gélule, sirop, pastille)');
+    const foie = find('Foie gras'), med = find('Médicament');
     assert.deepStrictEqual(C.blessingsOf(foie), ['chehakol', 'aucune']);
     assert.deepStrictEqual(C.blessingsOf(med), ['aucune', 'chehakol']);
     assert.deepStrictEqual(C.notesOf(foie), [48]);
