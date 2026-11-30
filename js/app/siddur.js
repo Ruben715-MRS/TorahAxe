@@ -1178,6 +1178,7 @@ const SD_ALIYA_NAMES = ['כהן', 'לוי', 'ישראל', 'רביעי'];
 const SD_READING_NAMES = { rc: 'Roch \'Hodech', fast: 'Jeûne public (Vayé\'hal)', purim: 'Pourim', tishaBav: '9 Av', hanukkah: 'Hanouka', cholHamoed: '\'Hol hamoèd' };
 let sdWeekday = null;
 let sdParashot = null;     // data/torah/parashot.json : le nom des parachiot
+let sdSpecial = null;      // data/torah/special-readings.json : les lectures des jours particuliers (Hanouka : les Nessiim, jour après jour)
 const sdBookCache = {};
 function sdLoadBook(n) {
     const id = SD_TORAH_BOOKS[n - 1];
@@ -1200,7 +1201,7 @@ function sdOpenReading() {
     if (typeof TorahReadingCore === 'undefined') return;
     sdSheet('Lecture de la Torah', (body) => {
         body.appendChild(sdEl('p', 'tool-small', t('tools.sd_loading')));
-        const load = sdWeekday ? Promise.resolve(sdWeekday) : Promise.all([sdFetchJson('data/torah/weekday.json'), sdFetchJson('data/torah/parashot.json')]).then(([w, p]) => { sdParashot = p; return (sdWeekday = w); });
+        const load = sdWeekday && sdSpecial ? Promise.resolve(sdWeekday) : Promise.all([sdFetchJson('data/torah/weekday.json'), sdFetchJson('data/torah/parashot.json'), sdFetchJson('data/torah/special-readings.json')]).then(([w, p, s]) => { sdParashot = p; sdSpecial = s; return (sdWeekday = w); });
         load.then(data => {
             const israel = !!(sdCtx && sdCtx.israel);
             const next = TorahReadingCore.nextReading(sdCtx.fixed, israel);
@@ -1209,12 +1210,12 @@ function sdOpenReading() {
             const r = next.reading;
             const parasha = r.kind === 'parasha' && sdParashot ? sdParashot.parashot[r.parasha] : null;
             const head = sdEl('div', 'sd-reading-head');
-            const title = r.kind === 'parasha' ? 'Paracha ' + (parasha ? parasha.fr : '') : SD_READING_NAMES[r.kind];
+            const title = r.kind === 'parasha' ? 'Paracha ' + (parasha ? parasha.fr : '') : r.kind === 'hanukkah' ? 'Hanouka, ' + (r.day === 1 ? '1er' : r.day + 'e') + ' jour' + (r.day === 6 || r.rc ? ' (Roch \'Hodech)' : '') : SD_READING_NAMES[r.kind];
             head.appendChild(sdEl('p', 'sd-reading-title', title));
             if (parasha) { const he = sdEl('p', 'sd-reading-he', 'פרשת ' + parasha.he); he.lang = 'he'; he.dir = 'rtl'; head.appendChild(he); }
             if (next.fixed !== sdCtx.fixed) head.appendChild(sdEl('p', 'sd-reading-when', 'Pas de lecture aujourd\'hui. Prochaine lecture : ' + sdCivilLabel(next.fixed) + '.'));
             body.appendChild(head);
-            const list = TorahReadingCore.aliyot(r, data);
+            const list = TorahReadingCore.aliyot(r, data, sdSpecial);
             if (!list) { body.appendChild(sdEl('p', 'sd-info', 'La lecture de ' + SD_READING_NAMES[r.kind] + ' n\'est pas encore dans l\'application.')); return; }
             return sdLoadBook(list[0].book).then(book => {
                 const text = sdEl('div', 'sd-reading-text');
@@ -1235,7 +1236,12 @@ function sdOpenReading() {
                     text.appendChild(p);
                 });
                 body.appendChild(text);
-                body.appendChild(sdEl('p', 'sd-ix-note', 'Montées d\'après Hebcal ; texte du Tanakh de l\'application (tanach.us). À vérifier sur un Houmach.'));
+                if (r.kind === 'hanukkah') {
+                    // Roch 'Hodech et Hanouka : deux Sifré Torah ; la note de data/torah/special-readings.json explique qui lit quoi.
+                    const item = sdSpecial && sdSpecial.items ? sdSpecial.items.filter(it => it.id === TorahReadingCore.hanukkahItemId(r))[0] : null;
+                    ((item && item.notes) || []).forEach(n => body.appendChild(sdEl('p', 'sd-info', n)));
+                    body.appendChild(sdEl('p', 'sd-ix-note', 'Les Nessiim (Nombres 7), un jour après l\'autre : montées d\'après Hebcal et le Houmach Artscroll ; texte du Tanakh de l\'application (tanach.us). À vérifier sur un Houmach.'));
+                } else body.appendChild(sdEl('p', 'sd-ix-note', 'Montées d\'après Hebcal ; texte du Tanakh de l\'application (tanach.us). À vérifier sur un Houmach.'));
             });
         }).catch(() => { toolClear(body); body.appendChild(sdEl('p', 'sd-info', 'La lecture n\'a pas pu être chargée. Vérifiez votre connexion.')); });
     });
