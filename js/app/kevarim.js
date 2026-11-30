@@ -190,6 +190,13 @@ function kevRenderFilters() {
         }
         host.appendChild(box);
     });
+    // Le bouton A / א (langue des noms sur la carte) termine la ligne des filtres, calé à droite.
+    const lang = kevNode('div', 'kev-lang');
+    lang.id = 'tool-kev-lang';
+    lang.setAttribute('role', 'group');
+    lang.setAttribute('aria-label', t('tools.kevarim_lang_aria'));
+    host.appendChild(lang);
+    kevRenderLangButtons();
 }
 
 // Le volet des choix d'un filtre : il monte du bas de l'écran. Toucher un choix l'applique et ferme le volet.
@@ -332,7 +339,7 @@ function kevRenderLangButtons() {
     if (!host) return;
     toolClear(host);
     [['fr', 'A'], ['he', 'א']].forEach(([id, text]) => {
-        const b = kevNode('button', 'kev-map-pill', text);
+        const b = kevNode('button', 'kev-lang-btn', text);
         b.type = 'button';
         if (id === 'he') { b.setAttribute('lang', 'he'); b.classList.add('is-he'); }
         b.setAttribute('aria-label', t('tools.kevarim_lang_' + id));
