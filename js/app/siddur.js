@@ -2515,6 +2515,27 @@ function sdKaddichTree(tree) {
         });
         n.c = out;
     })(u);
+    // Le livre met parfois lui-même des retours à la ligne (un Kaddich entier dans un segment, ses paragraphes séparés par plusieurs « <br> ») : jamais de ligne vide,
+    // un seul retour à la ligne entre deux lignes de texte, et aucun au début ni à la fin.
+    let afterBreak = true;
+    (function squash(n) {
+        n.c = (n.c || []).filter(k => {
+            if (k.t === 'tag' && k.n === 'br') { if (afterBreak) return false; afterBreak = true; return true; }
+            if (k.t === 'text') { if (k.v.trim()) afterBreak = false; return true; }
+            if (k.t === 'tag') squash(k);
+            return true;
+        });
+    })(u);
+    (function trimEnd(n) {
+        for (let i = (n.c || []).length - 1; i >= 0; i--) {
+            const k = n.c[i];
+            if (k.t === 'tag' && k.n === 'br') { n.c.splice(i, 1); continue; }
+            if (k.t === 'text' && !k.v.trim()) continue;
+            if (k.t === 'tag') { trimEnd(k); if (k.c.some(x => !(x.t === 'text' && !x.v.trim()))) return true; continue; }
+            return true;
+        }
+        return false;
+    })(u);
     return u;
 }
 // La traduction d'un Kaddich : les réponses « [Amen] » du livre font aller à la ligne, comme dans le texte hébreu.
