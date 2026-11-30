@@ -260,3 +260,13 @@ test('les noms sur la carte : jamais deux étiquettes l\'une sur l\'autre', () =
     // Une place prise par une étiquette (non « soft ») arrête tout le monde.
     assert.deepEqual(K.layoutLabels([item('a', 100, 50, { overSoft: true })], [{ x: 0, y: 0, w: 300, h: 200 }], {}), {});
 });
+
+test('les noms sur la carte en hébreu : chaque ville des tombeaux, chaque pays et chaque mer', () => {
+    const hebrew = /^[֐-׿][֐-׿ \-׳״]*$/;
+    K.cityLabels(E).forEach(c => assert.ok(hebrew.test(c.he), 'ville sans nom hébreu : ' + c.name));
+    K.COUNTRIES.concat(K.SEAS).forEach(x => assert.ok(hebrew.test(x.he), 'sans nom hébreu : ' + x.name));
+    assert.equal(K.cityLabels(E)[0].he, 'ירושלים');
+    // La table ne garde pas de ville qui n'existe plus dans les données.
+    const names = new Set(K.cityLabels(E).map(c => c.name));
+    Object.keys(K.CITY_HE).forEach(n => assert.ok(names.has(n), 'nom hébreu sans ville : ' + n));
+});
