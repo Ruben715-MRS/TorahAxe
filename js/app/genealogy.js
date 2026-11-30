@@ -665,14 +665,14 @@ function genRenderFamily() {
 
     // Les parents.
     const parents = genFamilySection(t('tools.genealogy_parents'));
-    if (p.father) {
+    if (p.father && !p.unplaced) {
         const grid = genEl('div', 'gen-fam-grid');
         grid.appendChild(genFamilyCard(p.father, p.far ? t('tools.genealogy_far') : t('tools.genealogy_father')));
         if (p.mother) grid.appendChild(genFamilyCard(p.mother, t('tools.genealogy_mother_label')));
         else grid.appendChild(genEl('p', 'gen-fam-none', t('tools.genealogy_no_mother')));
         parents.appendChild(grid);
     } else {
-        parents.appendChild(genEl('p', 'gen-fam-none', t(id === 'adam' ? 'tools.genealogy_adam_origin' : 'tools.genealogy_no_parents')));
+        parents.appendChild(genEl('p', 'gen-fam-none', t(id === 'adam' ? 'tools.genealogy_adam_origin' : (p.unplaced ? 'tools.genealogy_unplaced' : 'tools.genealogy_no_parents'))));
     }
     box.appendChild(parents);
 

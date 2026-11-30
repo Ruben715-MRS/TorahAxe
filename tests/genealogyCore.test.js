@@ -137,3 +137,20 @@ test('notices : la tradition est introduite par « selon » ou « d\'après » e
         if (/\b(Talmud|Midrash|Rachi|Michna|Haggadah)\b/.test(t)) assert.ok(/\b(Selon|selon|D’après|d’après|La Haggadah|Les Psaumes|Dans la tradition juive)\b/.test(t), id + ' : tradition sans « selon »');
     });
 });
+
+test('Seïr le Horéen : aucun parent connu, ni fratrie, ni génération, ni lignée', () => {
+    assert.strictEqual(G.byId('seir').unplaced, true);
+    assert.deepStrictEqual(G.siblingsOf('seir'), []);
+    assert.strictEqual(G.generationOf('seir'), 0);
+    assert.deepStrictEqual(G.lineageOf('seir'), []);
+    assert.ok(!G.siblingsOf('sem').includes('seir'));
+    assert.deepStrictEqual(G.lineageOf('lotan'), ['seir']);
+    assert.strictEqual(G.generationOf('lotan'), 0);
+});
+
+test('Seïr a sept fils (Gn 36:20), dont Ana, frère de Tsivon', () => {
+    const kids = G.childrenAll('seir');
+    assert.strictEqual(kids.length, 7);
+    assert.ok(kids.includes('ana_seir'));
+    assert.ok(G.childrenAll('tsivon').includes('ana'));
+});
