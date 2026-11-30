@@ -8068,6 +8068,13 @@
     "card_sub": "Deux michnayot par jour · il reste {n} jours avant la fin du cycle",
     "card_sub_short": "{n} jours avant la fin du cycle"
   },
+  "widgets": {
+    "theme_label": "Apparence des widgets",
+    "theme_auto": "Auto",
+    "theme_light": "Clair",
+    "theme_dark": "Sombre",
+    "theme_note": "« Auto » suit le mode clair ou sombre de l'iPhone : fond beige en clair, bleu nuit en sombre. Les widgets de l'écran verrouillé gardent toujours leur style."
+  },
   "study": {
     "group": "Étude du jour",
     "kind_daf": "Daf Yomi",

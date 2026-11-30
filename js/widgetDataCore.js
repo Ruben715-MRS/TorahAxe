@@ -153,6 +153,11 @@
             .format(new Date(Date.UTC(civil.year, civil.month - 1, civil.day, 12)));
     }
 
+    // L'apparence demandée pour les widgets (Réglages › Apparence des widgets) : « auto » (le mode du système), « light » ou « dark ».
+    function appearanceOf(v) {
+        return v === 'light' || v === 'dark' ? v : 'auto';
+    }
+
     // L'étude d'un jour civil, comme les cartes de l'accueil. Le Daf Yomi et les Téhilim se calculent ici ; la Michna Yomit et la Mitsva du jour
     // viennent de l'appelant (input.mishnaOf, input.mitsvaOf : (fixed) → { text, sub } ou null), qui a leurs textes.
     function studyOf(fixed, input, text) {
@@ -416,7 +421,7 @@
     }
 
     return {
-        VERSION: VERSION, ZMANIM: ZMANIM, build: build, nextFeast: nextFeast, parashaOf: parashaOf, studyOf: studyOf,
+        VERSION: VERSION, ZMANIM: ZMANIM, build: build, nextFeast: nextFeast, parashaOf: parashaOf, studyOf: studyOf, appearanceOf: appearanceOf,
         omerStart: omerStart, upcomingFeasts: upcomingFeasts, levanaOf: levanaOf, upcomingHilloulot: upcomingHilloulot, upcomingDates: upcomingDates
     };
 }));

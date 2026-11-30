@@ -53,7 +53,7 @@ struct UpcomingView: View {
     var body: some View {
         content
             .widgetURL(WidgetShared.url("calendar"))
-            .axeContainerBackground(for: family)
+            .axeContainerBackground(for: family, appearance: entry.appearance)
     }
 
     @ViewBuilder

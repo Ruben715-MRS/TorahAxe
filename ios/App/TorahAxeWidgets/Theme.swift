@@ -2,7 +2,8 @@ import SwiftUI
 import UIKit
 import WidgetKit
 
-// Les couleurs de l'app, en deux thèmes qui suivent le mode clair ou sombre du système (mode « Auto ») :
+// Les couleurs de l'app, en deux thèmes : ils suivent le mode clair ou sombre du système (« Auto », par défaut) ou le choix de
+// Réglages › Apparence des widgets (Clair ou Sombre) :
 //  - sombre : le bleu nuit de l'écran de lancement (#001a4b), le texte blanc et l'or (#d4a017) ;
 //  - clair  : le beige parchemin de l'icône (#f1e4d0), le texte brun foncé et un bronze (#8a5f0a) à la place de l'or,
 //    car l'or n'aurait que ~2:1 de contraste sur du beige.
@@ -47,16 +48,39 @@ extension View {
     }
 
     // Le fond d'un widget : dégradé beige ou bleu nuit sur l'écran d'accueil, rien sur l'écran verrouillé.
+    // `appearance` : le choix de Réglages › Apparence des widgets (auto, light ou dark) ; nil ou inconnu = auto.
     // Sur l'écran verrouillé, iOS recolore le contenu à partir de sa luminosité : on force donc la palette
-    // sombre (texte clair), quel que soit le mode du système.
+    // sombre (texte clair), quel que soit le mode du système ou le choix de l'utilisateur.
     @ViewBuilder
-    func axeContainerBackground(for family: WidgetFamily) -> some View {
+    func axeContainerBackground(for family: WidgetFamily, appearance: String?) -> some View {
         switch family {
         case .accessoryInline, .accessoryCircular, .accessoryRectangular:
             containerBackground(for: .widget) { Color.clear }
                 .environment(\.colorScheme, .dark)
         default:
-            containerBackground(for: .widget) { AxeBackground() }
+            modifier(AxeHomeAppearance(appearance: appearance))
         }
+    }
+}
+
+// L'écran d'accueil : impose le thème choisi (clair ou sombre) au contenu et au fond, ou suit le système en « auto ».
+private struct AxeHomeAppearance: ViewModifier {
+    @Environment(\.colorScheme) private var system
+    let appearance: String?
+
+    private var scheme: ColorScheme {
+        switch appearance {
+        case "light": return .light
+        case "dark": return .dark
+        default: return system
+        }
+    }
+
+    func body(content: Content) -> some View {
+        content
+            .environment(\.colorScheme, scheme)
+            .containerBackground(for: .widget) {
+                AxeBackground().environment(\.colorScheme, scheme)
+            }
     }
 }

@@ -188,6 +188,7 @@ struct TodayFile: Decodable {
     let holy: [Holy]?
     let tefilot: [Tefila]?
     let studyCards: StudyCards?
+    let appearance: String?          // auto | light | dark (Réglages › Apparence des widgets)
     let omerStart: DayLabel?
     let feasts: [UpcomingFeast]?
     let levana: Levana?
@@ -277,6 +278,7 @@ struct TodayEntry: TimelineEntry {
     var file: TodayFile? = nil        // tout le fichier, pour les widgets du lot 3
 
     var hasPlace: Bool { placeName != nil }
+    var appearance: String? { file?.appearance }
 
     static func make(from file: TodayFile?, at date: Date) -> TodayEntry {
         guard let file else {

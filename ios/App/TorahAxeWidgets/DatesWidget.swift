@@ -41,7 +41,7 @@ struct DatesView: View {
     var body: some View {
         content
             .widgetURL(WidgetShared.url("dates"))
-            .axeContainerBackground(for: family)
+            .axeContainerBackground(for: family, appearance: entry.appearance)
     }
 
     @ViewBuilder

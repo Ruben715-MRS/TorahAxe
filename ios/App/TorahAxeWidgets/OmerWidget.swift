@@ -23,7 +23,7 @@ struct OmerView: View {
     var body: some View {
         content
             .widgetURL(WidgetShared.url("omer"))
-            .axeContainerBackground(for: family)
+            .axeContainerBackground(for: family, appearance: entry.appearance)
     }
 
     private var day: Int { entry.period?.omer ?? 0 }

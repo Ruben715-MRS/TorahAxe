@@ -29,7 +29,7 @@ struct ShabbatWidgetView: View {
     var body: some View {
         content
             .widgetURL(WidgetShared.shabbatURL)
-            .axeContainerBackground(for: family)
+            .axeContainerBackground(for: family, appearance: entry.appearance)
     }
 
     private var ongoing: Bool {

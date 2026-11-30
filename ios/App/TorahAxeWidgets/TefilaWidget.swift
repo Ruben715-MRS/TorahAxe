@@ -66,7 +66,7 @@ struct TefilaView: View {
     var body: some View {
         content
             .widgetURL(WidgetShared.zmanimURL)
-            .axeContainerBackground(for: family)
+            .axeContainerBackground(for: family, appearance: entry.appearance)
     }
 
     // L'entrée d'exemple (galerie, aperçus) n'a pas de fichier ; une vraie entrée prête en a toujours un.
