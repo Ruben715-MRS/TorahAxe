@@ -8,7 +8,7 @@
 // Contenu en français et en hébreu (sans voyelles). Pur, sans DOM : testé dans tests/genealogyCore.test.js.
 //
 // Une personne : { id, fr, he, sex ('m' | 'f'), father (id de l'arbre : le parent sous lequel on la range), mother (id, quand le père a plusieurs
-// unions), unions: [[id de la partenaire, 'mariage' | 'concubinage' | 'interdite']], far (lien « descendant lointain », ligne en pointillés),
+// unions), unions: [[id de la partenaire, 'mariage' | 'concubinage' | 'interdite']], far (lien « descendant lointain », ligne en pointillés), unplaced (la Bible ne donne aucun parent : la personne n'est rattachée à l'arbre que pour l'affichage ; ni fratrie, ni génération, ni lignée),
 // nation (numéro de 1 à 70 dans le tableau de Genèse 10), ex (hors des soixante-dix de la maison de Jacob : Er et Onan, morts en Canaan) }.
 // L'ordre du tableau PEOPLE est l'ordre d'affichage des enfants d'un même père. Une femme sans père connu (Ève, Tamar, Bilha…) n'a pas de
 // place propre dans l'arbre : elle apparaît à côté de son conjoint.
@@ -26,7 +26,7 @@
         var opts = o || {};
         var p = {
             id: id, fr: fr, he: he, sex: sex, father: father || null, mother: opts.mother || null, unions: opts.unions || [],
-            far: !!opts.far, nation: opts.nation || 0, ex: !!opts.ex
+            far: !!opts.far, unplaced: !!opts.unplaced, nation: opts.nation || 0, ex: !!opts.ex
         };
         PEOPLE.push(p);
         BY[id] = p;
@@ -236,7 +236,8 @@
     m('yeouch', 'Yéouch', 'יעוש', 'esau', { mother: 'aholibama' });
     m('yalam', 'Yalam', 'יעלם', 'esau', { mother: 'aholibama' });
 
-    m('seir', 'Seïr', 'שעיר', 'noe', { far: true, unions: [['femme_seir', 'mariage']] });
+    // Seïr le Horéen n'est pas un fils de Noé : le texte ne lui donne aucun parent (Gn 36:20). Il est rattaché à Noé pour que l'arbre reste d'un seul tenant (unplaced : ni fratrie, ni génération).
+    m('seir', 'Seïr', 'שעיר', 'noe', { far: true, unplaced: true, unions: [['femme_seir', 'mariage']] });
     f('femme_seir', 'La femme de Seïr', 'אשת שעיר', null);
     m('lotan', 'Lotan', 'לוטן', 'seir');
     m('hori', '’Hori', 'חרי', 'lotan');
@@ -248,8 +249,9 @@
     m('chefo', 'Chéfo', 'שפו', 'choval');
     m('onam', 'Onam', 'אונם', 'choval');
     m('tsivon', 'Tsivon', 'צבעון', 'seir', { unions: [['femme_seir', 'interdite']] });
+    m('ana_seir', 'Ana (fils de Seïr)', 'ענה', 'seir');
     m('aya', 'Aya', 'איה', 'tsivon');
-    m('ana', 'Ana', 'ענה', 'tsivon', { mother: 'femme_seir' });
+    m('ana', 'Ana (fils de Tsivon)', 'ענה', 'tsivon', { mother: 'femme_seir' });
     m('dichon_ana', 'Dichon', 'דשן', 'ana');
     f('aholibama', 'Aholibama (Judith)', 'אהליבמה (יהודית)', 'ana');
     m('dichon', 'Dichon', 'דשון', 'seir');
@@ -739,6 +741,27 @@
         return out;
     }
 
+    // Vrai pour une personne « unplaced » ou pour l'un de ses descendants : sa génération n'est pas connue.
+    function isUnplaced(id) {
+        var p = BY[id];
+        while (p) {
+            if (p.unplaced) return true;
+            p = p.father ? BY[p.father] : null;
+        }
+        return false;
+    }
+
+    // Les ancêtres que le texte donne vraiment : la remontée s'arrête à une personne « unplaced » (son rattachement n'est pas une filiation).
+    function knownAncestors(id) {
+        var out = [];
+        var p = BY[id];
+        while (p && p.father && !p.unplaced) {
+            out.push(p.father);
+            p = BY[p.father];
+        }
+        return out;
+    }
+
     // Combien de personnes sous `id` (lui exclu).
     function descendantsCount(id) {
         var n = 0;
@@ -795,22 +818,34 @@
     // Les frères et sœurs, la personne comprise, dans l'ordre de l'arbre ([] sans père).
     function siblingsOf(id) {
         var p = BY[id];
-        return p && p.father ? childrenOf(p.father).slice() : [];
+        return p && p.father && !p.unplaced ? childrenOf(p.father).filter(function (k) { return !BY[k].unplaced; }) : [];
+    }
+
+    // Comme anchorOf, mais une épouse dont le père est dans une branche « unplaced » (Oholivama, fille d'Ana le Horéen) prend la place de son
+    // conjoint (Ésaü) : sa propre branche ne donne ni lignée ni génération.
+    function placedAnchorOf(id) {
+        var a = anchorOf(id);
+        if (a && isUnplaced(a)) {
+            var s = (SPOUSES[id] || []).filter(function (u) { return inTree(u[0]) && !isUnplaced(u[0]); })[0];
+            if (s) return s[0];
+        }
+        return a;
     }
 
     // La lignée d'Adam jusqu'à la personne (elle exclue). Pour une épouse sans père : la lignée de son conjoint, puis le conjoint.
     function lineageOf(id) {
-        var a = anchorOf(id);
+        var a = placedAnchorOf(id);
         if (!a) return [];
-        var out = ancestorsOf(a).reverse();
+        var out = knownAncestors(a).reverse();
         if (a !== id) out.push(a);
         return out;
     }
 
     // La génération, comptée à partir d'Adam (1). Une épouse sans père prend celle de son conjoint ; 0 si inconnue.
     function generationOf(id) {
-        var a = anchorOf(id);
-        return a ? ancestorsOf(a).length + 1 : 0;
+        var a = placedAnchorOf(id);
+        if (!a || isUnplaced(a)) return 0;
+        return ancestorsOf(a).length + 1;
     }
 
     // --- Les lignées : l'arbre en sommaire (vue « Lignées ») ------------------------------------------
@@ -1035,6 +1070,6 @@
         PEOPLE: PEOPLE, byId: function (id) { return BY[id] || null; }, childrenOf: childrenOf, ancestorsOf: ancestorsOf,
         descendantsCount: descendantsCount, parentsIds: parentsIds, layout: layout, normalize: normalize, search: search,
         spousesOf: spousesOf, inTree: inTree, anchorOf: anchorOf, childrenAll: childrenAll, siblingsOf: siblingsOf, lineageOf: lineageOf,
-        generationOf: generationOf, bioOf: bioOf, outline: outline, compactLayout: compactLayout
+        generationOf: generationOf, isUnplaced: isUnplaced, bioOf: bioOf, outline: outline, compactLayout: compactLayout
     };
 }));

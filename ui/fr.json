@@ -3684,6 +3684,7 @@
     "genealogy_far": "ancêtre lointain",
     "genealogy_no_mother": "Mère non nommée",
     "genealogy_no_parents": "Ses parents ne sont pas nommés dans le texte.",
+    "genealogy_unplaced": "Aucun parent connu : le texte ne donne pas son ascendance. Il n’est pas de la famille de Noé ; l’arbre le rattache à Noé pour l’affichage seulement.",
     "genealogy_adam_origin": "Le premier homme, créé par Dieu (Genèse 2:7).",
     "genealogy_generation": "Génération {n}",
     "genealogy_gen_short": "g. {n}",
