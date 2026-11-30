@@ -2770,7 +2770,12 @@ function sdRenderSection(section) {
     if (section.id === 'omer' && sdCtx.omer > 0) box.appendChild(sdEl('p', 'sd-omer-note', t('tools.sd_omer_today', { n: sdCtx.omer })));
     // Les traductions servent toujours aux consignes ; sous chaque segment, seulement si on les a demandées.
     const frAll = section.fr_t || null;
-    const frOf = (i) => { const tr = frAll && frAll[i]; return tr && tr[0] === SiddurCore.fingerprint(section.segments[i]) ? ProfileCore.adaptFr(tr[1], gender) : null; };
+    // Hallel (livre séfarade) : les deux premières phrases (la permission de l'officiant, la bénédiction) ne se disent qu'avec minyan ; au demi-Hallel (Roch 'Hodech,
+    // 'Hol haMoed Pessa'h), la bénédiction se termine par « lir'ot » (lire) et non « ligmor » (terminer) le Hallel.
+    const hallelBless = /^(rh|hm)-hallel$/.test(section.id) && /^בימים שגומרים בהם את ההלל אומר החזן/.test(bares[1] || '') && /^בימים שגומרים בהם את ההלל מברכים/.test(bares[3] || '') && /^ברוך אתה/.test(bares[4] || '');
+    const halfHallel = hallelBless && !sdPrefs.all && sdCtx && sdCtx.flags.hallelFull === false;
+    if (halfHallel) (function swap(n) { (n.c || []).forEach(k => { if (k.t === 'text') k.v = k.v.replace(/לִגְמֹר|לִגְמוֹר/, 'לִקְרוֹא'); else swap(k); }); })(trees[4]);
+    const frOf = (i) => { const tr = frAll && frAll[i]; const r = tr && tr[0] === SiddurCore.fingerprint(section.segments[i]) ? ProfileCore.adaptFr(tr[1], gender) : null; return r && halfHallel && i === 4 ? r.replace('terminer le Hallel', 'lire le Hallel') : r; };
     if (sdPrefs.fr && !frAll) box.appendChild(sdEl('p', 'sd-fr-missing', t('tools.sd_fr_missing')));
     const seg0 = (i) => {
         const role = /^birkat-hamazon/.test(section.id) ? SiddurCore.zimounRole(bares[i]) : null;
@@ -2911,6 +2916,13 @@ function sdRenderSection(section) {
                 continue;
             }
             i = to + 1;
+            continue;
+        }
+        if (hallelBless && i === 1) {
+            const hb = sdMinyanBox('Hallel');
+            for (let k = 1; k <= 4; k++) hb.appendChild(seg(k));
+            out.appendChild(hb);
+            i = 5;
             continue;
         }
         const mr = out === box ? sdMinyanRange(bares, i) : null;
