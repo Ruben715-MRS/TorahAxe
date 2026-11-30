@@ -43,7 +43,7 @@ struct HilloulotView: View {
     var body: some View {
         content
             .widgetURL(WidgetShared.todayURL)
-            .axeContainerBackground(for: family)
+            .axeContainerBackground(for: family, appearance: entry.appearance)
     }
 
     @ViewBuilder
@@ -64,21 +64,21 @@ struct HilloulotView: View {
                         .minimumScaleFactor(0.8)
                     Text(first.he)
                         .font(.caption)
-                        .foregroundStyle(Color.white.opacity(0.75))
+                        .foregroundStyle(Color.axeInk.opacity(0.75))
                     if family == .systemMedium {
                         Text(first.bio)
                             .font(.caption)
-                            .foregroundStyle(Color.white.opacity(0.75))
+                            .foregroundStyle(Color.axeInk.opacity(0.75))
                             .lineLimit(2)
                         if today.count > 1 {
                             Text("Et aussi : " + today.dropFirst().map(\.fr).joined(separator: ", "))
                                 .font(.caption2)
-                                .foregroundStyle(Color.white.opacity(0.65))
+                                .foregroundStyle(Color.axeInk.opacity(0.65))
                                 .lineLimit(1)
                         } else if let next = upcoming.first {
                             Text("Ensuite : \(next.item.fr), \(next.item.hebrew)")
                                 .font(.caption2)
-                                .foregroundStyle(Color.white.opacity(0.65))
+                                .foregroundStyle(Color.axeInk.opacity(0.65))
                                 .lineLimit(1)
                         }
                     }
@@ -95,7 +95,7 @@ struct HilloulotView: View {
                     if family == .systemMedium {
                         Text(next.item.bio)
                             .font(.caption)
-                            .foregroundStyle(Color.white.opacity(0.75))
+                            .foregroundStyle(Color.axeInk.opacity(0.75))
                             .lineLimit(2)
                     }
                 } else {
@@ -103,7 +103,7 @@ struct HilloulotView: View {
                 }
                 Spacer(minLength: 0)
             }
-            .foregroundStyle(.white)
+            .foregroundStyle(Color.axeInk)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
     }

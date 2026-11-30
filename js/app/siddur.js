@@ -100,13 +100,14 @@ function sdEl(tag, className, text) {
 
 // --- Le jour et le lieu ------------------------------------------------------------------------------------------------------------------
 function sdReadPlace() {
+    if (Clock.place()) return Clock.place();   // lieu simulé (Réglages › Simulation de moment)
     try { return ZmanimCore.normalizePlace(JSON.parse(localStorage.getItem('zmanimPlace') || 'null')); } catch (e) { return null; }
 }
 
 // Le contexte du jour hébraïque : celui du lieu de Zmanim ; sans lieu, le jour civil de l'appareil (diaspora), et l'écran le dit.
 function sdComputeContext() {
     sdPlace = sdReadPlace();
-    const now = Date.now();
+    const now = Clock.now();
     let fixed, israel = false;
     if (sdPlace) {
         fixed = SiddurCore.hebrewDayFixed(sdPlace, now, {});
@@ -123,7 +124,7 @@ function sdComputeContext() {
 // La prière à dire maintenant : avant Minha Guedola Chaharit, jusqu'à la sortie des étoiles Minha, ensuite Arvit (après minuit jusqu'à l'aube : Arvit).
 function sdCurrentPrayer() {
     if (!sdPlace) return null;
-    const now = Date.now();
+    const now = Clock.now();
     const d = ZmanimCore.civilDateOf(sdPlace.tz, now);
     const z = ZmanimCore.zmanim(sdPlace, d.year, d.month, d.day, {});
     const r = (k) => ZmanimCore.rounded(z, k);
@@ -136,7 +137,7 @@ function sdCurrentPrayer() {
 // Entre la chkia et la sortie des étoiles : c'est déjà l'heure d'Arvit, mais le jour hébraïque (donc le contexte) n'a pas encore changé.
 function sdBetweenShkiaAndTzeit() {
     if (!sdPlace) return false;
-    const now = Date.now();
+    const now = Clock.now();
     const d = ZmanimCore.civilDateOf(sdPlace.tz, now);
     const z = ZmanimCore.zmanim(sdPlace, d.year, d.month, d.day, {});
     const shkia = ZmanimCore.rounded(z, 'shkia'), tzeit = ZmanimCore.rounded(z, 'tzeit');
@@ -328,7 +329,7 @@ function sdIsShabbatSection(id) {
 
 // Le jour civil de l'appareil ou du lieu (fixe).
 function sdCivilFixed() {
-    const now = Date.now();
+    const now = Clock.now();
     const d = sdPlace ? ZmanimCore.civilDateOf(sdPlace.tz, now) : { year: new Date(now).getFullYear(), month: new Date(now).getMonth() + 1, day: new Date(now).getDate() };
     return CalendarYearCore.gregorianToFixed(d.year, d.month, d.day);
 }
@@ -436,7 +437,7 @@ function sdSeasonItems(ctx) {
     if (!f.yomTov && civilWeekday === 5 && !f.shabbat) {
         let when = '';
         if (sdPlace) {
-            const d = ZmanimCore.civilDateOf(sdPlace.tz, Date.now());
+            const d = ZmanimCore.civilDateOf(sdPlace.tz, Clock.now());
             const s = ZmanimCore.shabbatOf(sdPlace, d.year, d.month, d.day, zmStoredOpts());
             if (s && s.candles !== null) when = 'Bougies à ' + ZmanimCore.formatTime(s.candles, sdPlace.tz, 'fr') + ' : ';
         }
@@ -463,7 +464,7 @@ function sdSeasonItems(ctx) {
     const upcoming = [['Pessa\'h', next('Nisan', 15)], ['Chavouot', next('Sivan', 6)], ['Souccot', toTishri]].filter(x => x[1] > 0 && x[1] <= 15)[0];
     if (festival) add('g:regalim', 'Amida, Moussaf et mizmorim : ' + festival);
     else if (upcoming) add('g:regalim', upcoming[0] + (upcoming[1] === 1 ? ' : demain' : ' : dans ' + upcoming[1] + ' jours'));
-    const lev = sdPlace ? zmLevanaInfo(sdPlace, ZmanimCore.civilDateOf(sdPlace.tz, Date.now()), h, zmStoredOpts()) : null;
+    const lev = sdPlace ? zmLevanaInfo(sdPlace, ZmanimCore.civilDateOf(sdPlace.tz, Clock.now()), h, zmStoredOpts()) : null;
     if (lev) add('s:birkat-halevana', lev);
     return out;
 }
@@ -787,7 +788,7 @@ function sdOpenGroup(groupId) {
 
 function sdArvitTime() {
     if (!sdPlace) return '';
-    const d = ZmanimCore.civilDateOf(sdPlace.tz, Date.now());
+    const d = ZmanimCore.civilDateOf(sdPlace.tz, Clock.now());
     const ms = ZmanimCore.rounded(ZmanimCore.zmanim(sdPlace, d.year, d.month, d.day, zmStoredOpts()), 'tzeit');
     return ms === null ? '' : 'dès ' + ZmanimCore.formatTime(ms, sdPlace.tz, 'fr');
 }
@@ -1173,10 +1174,13 @@ function sdIxGrid(data, cur) {
 // Le texte vient du Tanakh de l'application (data/tanakh/<livre>.json, voyelles et cantillation) ; les montées de data/torah/weekday.json
 // (js/torahReadingCore.js). Seulement les montées du jour : la lecture de toute l'année n'est pas affichée.
 const SD_TORAH_BOOKS = ['genesis', 'exode', 'levitique', 'nombres', 'deuteronome'];
-const SD_ALIYA_NAMES = ['כהן', 'לוי', 'ישראל', 'רביעי'];
+const SD_ALIYA_NAMES = ['כהן', 'לוי', 'ישראל', 'רביעי', 'חמישי', 'שישי', 'שביעי'];
 const SD_READING_NAMES = { rc: 'Roch \'Hodech', fast: 'Jeûne public (Vayé\'hal)', purim: 'Pourim', tishaBav: '9 Av', hanukkah: 'Hanouka', cholHamoed: '\'Hol hamoèd' };
 let sdWeekday = null;
 let sdParashot = null;     // data/torah/parashot.json : le nom des parachiot
+let sdSpecial = null;      // data/torah/special-readings.json : les lectures des jours particuliers (Hanouka : les Nessiim, jour après jour)
+let sdShabbatHan = null;   // data/torah/shabbat-hanouka.json : la lecture du Chabbat Hanouka (paracha en sept montées, puis les Nessiim du jour)
+let sdChm = null;          // data/torah/chol-hamoed.json : les lectures de 'Hol HaMoèd (Souccot, Pessa'h), selon le jour de la semaine et le lieu
 const sdBookCache = {};
 function sdLoadBook(n) {
     const id = SD_TORAH_BOOKS[n - 1];
@@ -1195,34 +1199,44 @@ function sdCivilLabel(fixed) {
     const d = new Date((fixed - 719163) * 86400000);
     return d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
 }
+// Le titre d'un jour de 'Hol HaMoèd : « 'Hol HaMoèd Souccot, 2e jour » ; le 21 Tichri : Hoch'ana Rabba.
+function sdChmTitle(r) {
+    if (r.shabbat) return 'Chabbat \'Hol HaMoèd ' + (r.festival === 'pesach' ? 'Pessa\'h' : 'Souccot');
+    if (r.festival === 'sukkot' && r.day === 21) return 'Hoch\'ana Rabba';
+    const n = r.day - (r.israel ? 15 : 16);
+    return '\'Hol HaMoèd ' + (r.festival === 'pesach' ? 'Pessa\'h' : 'Souccot') + ', ' + (n === 1 ? '1er' : n + 'e') + ' jour';
+}
 function sdOpenReading() {
     if (typeof TorahReadingCore === 'undefined') return;
     sdSheet('Lecture de la Torah', (body) => {
         body.appendChild(sdEl('p', 'tool-small', t('tools.sd_loading')));
-        const load = sdWeekday ? Promise.resolve(sdWeekday) : Promise.all([sdFetchJson('data/torah/weekday.json'), sdFetchJson('data/torah/parashot.json')]).then(([w, p]) => { sdParashot = p; return (sdWeekday = w); });
+        const load = sdWeekday && sdSpecial && sdChm && sdShabbatHan ? Promise.resolve(sdWeekday) : Promise.all([sdFetchJson('data/torah/weekday.json'), sdFetchJson('data/torah/parashot.json'), sdFetchJson('data/torah/special-readings.json'), sdFetchJson('data/torah/chol-hamoed.json'), sdFetchJson('data/torah/shabbat-hanouka.json')]).then(([w, p, s, c, h]) => { sdParashot = p; sdSpecial = s; sdChm = c; sdShabbatHan = h; return (sdWeekday = w); });
         load.then(data => {
             const israel = !!(sdCtx && sdCtx.israel);
             const next = TorahReadingCore.nextReading(sdCtx.fixed, israel);
             toolClear(body);
             if (!next) { body.appendChild(sdEl('p', 'sd-info', 'Pas de lecture de la Torah dans les jours qui viennent.')); return; }
             const r = next.reading;
-            const parasha = r.kind === 'parasha' && sdParashot ? sdParashot.parashot[r.parasha] : null;
+            const parasha = (r.kind === 'parasha' || r.shabbat) && sdParashot && r.parasha !== undefined && r.parasha !== null ? sdParashot.parashot[r.parasha] : null;
             const head = sdEl('div', 'sd-reading-head');
-            const title = r.kind === 'parasha' ? 'Paracha ' + (parasha ? parasha.fr : '') : SD_READING_NAMES[r.kind];
+            const title = r.kind === 'parasha' ? 'Paracha ' + (parasha ? parasha.fr : '') : r.kind === 'hanukkah' ? (r.shabbat ? 'Chabbat Hanouka, ' : 'Hanouka, ') + (r.day === 1 ? '1er' : r.day + 'e') + ' jour' + (r.day === 6 || r.rc ? ' (Roch \'Hodech)' : '') : r.kind === 'cholHamoed' ? sdChmTitle(r) : SD_READING_NAMES[r.kind];
             head.appendChild(sdEl('p', 'sd-reading-title', title));
             if (parasha) { const he = sdEl('p', 'sd-reading-he', 'פרשת ' + parasha.he); he.lang = 'he'; he.dir = 'rtl'; head.appendChild(he); }
+            if (parasha && r.shabbat) head.appendChild(sdEl('p', 'sd-reading-when', 'Paracha ' + parasha.fr + '.'));
             if (next.fixed !== sdCtx.fixed) head.appendChild(sdEl('p', 'sd-reading-when', 'Pas de lecture aujourd\'hui. Prochaine lecture : ' + sdCivilLabel(next.fixed) + '.'));
             body.appendChild(head);
-            const list = TorahReadingCore.aliyot(r, data);
+            const list = TorahReadingCore.aliyot(r, data, { special: sdSpecial, cholHamoed: sdChm, shabbatHanukkah: sdShabbatHan });
             if (!list) { body.appendChild(sdEl('p', 'sd-info', 'La lecture de ' + SD_READING_NAMES[r.kind] + ' n\'est pas encore dans l\'application.')); return; }
-            return sdLoadBook(list[0].book).then(book => {
+            return Promise.all([...new Set(list.map(a => a.book))].map(n => sdLoadBook(n).then(bk => [n, bk]))).then(entries => {
+                const books = new Map(entries);
                 const text = sdEl('div', 'sd-reading-text');
                 text.lang = 'he'; text.dir = 'rtl';
                 text.style.setProperty('--sd-size', SD_SIZES[sdPrefs.size] + 'px');
                 text.style.setProperty('--sd-font', sdFontStack());
                 list.forEach((a, k) => {
+                    const book = books.get(a.book);
                     const p = sdEl('p', 'sd-reading-aliya');
-                    p.appendChild(sdEl('span', 'sd-reading-mark', '(' + SD_ALIYA_NAMES[k] + ')'));
+                    p.appendChild(sdEl('span', 'sd-reading-mark', '(' + (r.shabbat && k === list.length - 1 ? 'מפטיר' : SD_ALIYA_NAMES[k]) + ')'));
                     for (let c = a.c1; c <= a.c2; c++) {
                         const ch = book.chapters[c - 1] || [];
                         const from = c === a.c1 ? a.v1 : 1, to = c === a.c2 ? a.v2 : ch.length;
@@ -1234,7 +1248,21 @@ function sdOpenReading() {
                     text.appendChild(p);
                 });
                 body.appendChild(text);
-                body.appendChild(sdEl('p', 'sd-ix-note', 'Montées d\'après Hebcal ; texte du Tanakh de l\'application (tanach.us). À vérifier sur un Houmach.'));
+                if (r.kind === 'hanukkah') {
+                    // Roch 'Hodech et Hanouka : deux Sifré Torah ; la note de data/torah/special-readings.json explique qui lit quoi.
+                    const itemId = r.shabbat ? 'chabbat-hanouca-1' : TorahReadingCore.hanukkahItemId(r);
+                    const item = sdSpecial && sdSpecial.items ? sdSpecial.items.filter(it => it.id === itemId)[0] : null;
+                    // Le Chabbat : avec Roch 'Hodech, la note des trois Sifré Torah remplace celle des deux Sifré Torah ; sans Roch 'Hodech, seule celle des deux s'affiche.
+                    ((item && item.notes) || []).filter(n => (r.shabbat && r.rc) ? !/^On sort deux/.test(n) : (r.shabbat ? !/^Si Roch/.test(n) : true)).forEach(n => body.appendChild(sdEl('p', 'sd-info', n)));
+                    if (r.shabbat) body.appendChild(sdEl('p', 'sd-info', 'La haftara est dans « Explorer › Lectures ».'));
+                    body.appendChild(sdEl('p', 'sd-ix-note', (r.shabbat ? 'La paracha de la semaine, puis les Nessiim du jour (Nombres 7) en maftir : montées d\'après Hebcal ; ' : 'Les Nessiim (Nombres 7), un jour après l\'autre : montées d\'après Hebcal et le Houmach Artscroll ; ') + 'texte du Tanakh de l\'application (tanach.us). À vérifier sur un Houmach.'));
+                } else if (r.kind === 'cholHamoed') {
+                    if (r.shabbat) body.appendChild(sdEl('p', 'sd-info', 'Chabbat : sept montées dans le premier Séfer Torah ; le maftir lit dans le second le sacrifice de Moussaf du jour de la fête. La haftara est dans « Explorer › Lectures ».'));
+                    else body.appendChild(sdEl('p', 'sd-info', r.festival === 'pesach'
+                        ? 'On sort deux Sifré Torah : trois montées dans le premier, la quatrième lit dans le second les sacrifices de Moussaf de Pessa\'h (Nombres 28:19-25).'
+                        : 'La quatrième montée reprend le début de la lecture, comme l\'usage le veut pour un jour de \'Hol HaMoèd.'));
+                    body.appendChild(sdEl('p', 'sd-ix-note', 'La lecture dépend du lieu (Israël ou diaspora) et du jour de la semaine où commence la fête : elle se décale quand Chabbat tombe pendant \'Hol HaMoèd. Montées d\'après Hebcal ; texte du Tanakh de l\'application (tanach.us). À vérifier sur un Houmach.'));
+                } else body.appendChild(sdEl('p', 'sd-ix-note', 'Montées d\'après Hebcal ; texte du Tanakh de l\'application (tanach.us). À vérifier sur un Houmach.'));
             });
         }).catch(() => { toolClear(body); body.appendChild(sdEl('p', 'sd-info', 'La lecture n\'a pas pu être chargée. Vérifiez votre connexion.')); });
     });
@@ -1755,7 +1783,9 @@ function sdRenderNodes(nodes, parent, skipMark) {
 // La variante du jour est en taille normale dans un bloc doré ; une variante qui ne s'applique pas est repliée sur une ligne (son nom en
 // français et ses premiers mots), avec, s'il y en a une, la règle en cas d'erreur. Les consignes du livre (hébreu sans voyelles) sont montrées
 // par leur traduction française (data/siddur/fr/). Rien n'est supprimé : tout se déplie, et « Tout afficher » montre tout comme le livre.
-const SD_HAS_NIQQUD = /[ְ-ׇ]/;
+const SD_HAS_NIQQUD = /[\u05B0-\u05BD\u05BF-\u05C7]/;      // sans le maqaf « ־ » (trait d'union : une consigne qui en a une reste une consigne)
+// Une consigne qui cite quelques mots vocalisés (un Nom divin, un verset) : peu de voyelles par rapport aux lettres.
+const sdFewVowels = s => { const v = (s.match(/[\u05B0-\u05BD\u05BF-\u05C7]/g) || []).length, l = (s.match(/[א-ת]/g) || []).length; return l > 0 && v / l < 0.15; };
 // Les consignes courtes restées dans une ligne de prière (« ואומר בלחש », « קהל: », « ג״פ »…) : leur traduction française. Clé : l'hébreu sans parenthèses,
 // guillemets normalisés, sans « : » final (on le remet). Ce que la liste ne connaît pas reste en hébreu.
 const SD_INLINE_RUBRICS = {
@@ -1769,6 +1799,10 @@ const SD_INLINE_RUBRICS = {
     'משתחוה בברוך וזוקף בשם': 'On s\'incline à « Baroukh » et l\'on se redresse au Nom',
     'האומרים קדיש פוסעים שלוש פסיעות לאחור': 'Ceux qui disent le Kaddich font trois pas en arrière',
     'ויש המוסיפים': 'Certains ajoutent', 'וי"א גם': 'Certains disent aussi', 'או': 'ou',
+    'יקבץ הציציות בידו השמאלית וישימן כנגד לבו': 'On rassemble les tsitsit de la main gauche et on les place contre son cœur',
+    'יסתכל בציציות שבידיו, יעבירם על גבי עיניו וינשקם – שתי פעמים': 'On regarde les tsitsit qu\'on tient, on les passe sur les yeux et on les embrasse, deux fois',
+    'יעביר הציציות על גבי עיניו וינשקם': 'On passe les tsitsit sur les yeux et on les embrasse', 'ידגיש את האות ז': 'On insiste sur le zaïn',
+    'כשאומר לעד ינשק הציציות שבידיו, יעבירם על גבי עיניו ויניחם מידיו': 'En disant « à jamais », on embrasse les tsitsit, on les passe sur les yeux et on les lâche',
     'בחו"ל': 'En diaspora', 'בחוץ לארץ מוסיפים': 'En diaspora, on ajoute'
 };
 function sdInlineRubricFr(he) {
@@ -1871,6 +1905,20 @@ function sdVarBlock(atoms, label, bodyText, fill, forced) {
     return box;
 }
 
+// La bénédiction finale du Hallel (« … Mélekh méhoulal bétichbahot ») selon le rite : qui la dit, et quand.
+const SD_HALLEL_FINAL = {
+    sefarade: 'Usage séfarade : seul l\'officiant dit cette bénédiction finale, à voix haute, pour l\'assemblée, qui répond « Amen ». Elle se dit au Hallel complet ; au demi-Hallel (Roch \'Hodech…), on ne la dit pas.',
+    ashkenaze: 'Usage ashkénaze : chacun dit cette bénédiction finale, même en priant seul.',
+    habad: 'Usage \'Habad : on dit cette bénédiction finale aussi les jours de demi-Hallel (Roch \'Hodech, \'Hol haMoed Pessa\'h).'
+};
+function sdHallelFinalNote(rite) {
+    const p = sdEl('p', 'sd-origin sd-hallel-final', '');
+    p.appendChild(sdEl('strong', '', 'Bénédiction finale · '));
+    p.appendChild(document.createTextNode(SD_HALLEL_FINAL[rite]));
+    p.lang = 'fr';
+    return p;
+}
+
 // Une consigne seule dans son segment : sa traduction française (ou l'hébreu si on l'a demandé, ou s'il n'y a pas de traduction).
 function sdRubricEl(tree, fr) {
     const kids = tree.c.filter(k => !sdBlank(k));
@@ -1899,7 +1947,7 @@ function sdRenderSegment(tree, index, fr) {   // tree peut être remplacé par s
     }
     const kids = tree.c.filter(k => !sdBlank(k));
     const isTitle = index === 0 && kids[0] && kids[0].t === 'tag' && kids[0].n === 'big';
-    if (!isTitle && kids.length && kids.every(k => k.t === 'tag' && k.n === 'small') && !SD_HAS_NIQQUD.test(SiddurCore.plain(tree))) return sdRubricEl(tree, fr);
+    if (!isTitle && kids.length && kids.every(k => k.t === 'tag' && k.n === 'small') && (!SD_HAS_NIQQUD.test(SiddurCore.plain(tree)) || (fr && !sdPrefs.heRub && sdFewVowels(SiddurCore.plain(tree))))) return sdRubricEl(tree, fr);
     // Un intertitre du livre (« מודים דרבנן » suivi de sa consigne, « קריאה ליום הראשון ») : sans voyelles, un titre court en gras ;
     // montré en français comme une consigne, en plus appuyé. Les chants non vocalisés (araméen) ont un texte long : ils ne sont pas concernés.
     if (!isTitle && fr && !sdPrefs.heRub && index > 0 && !SD_HAS_NIQQUD.test(SiddurCore.plain(tree))) {
@@ -2769,7 +2817,18 @@ function sdRenderSection(section) {
     if (section.id === 'omer' && sdCtx.omer > 0) box.appendChild(sdEl('p', 'sd-omer-note', t('tools.sd_omer_today', { n: sdCtx.omer })));
     // Les traductions servent toujours aux consignes ; sous chaque segment, seulement si on les a demandées.
     const frAll = section.fr_t || null;
-    const frOf = (i) => { const tr = frAll && frAll[i]; return tr && tr[0] === SiddurCore.fingerprint(section.segments[i]) ? ProfileCore.adaptFr(tr[1], gender) : null; };
+    // Hallel (livre séfarade) : les deux premières phrases (la permission de l'officiant, la bénédiction) ne se disent qu'avec minyan ; au demi-Hallel (Roch 'Hodech,
+    // 'Hol haMoed Pessa'h), la bénédiction se termine par « lir'ot » (lire) et non « ligmor » (terminer) le Hallel.
+    const isHallel = /^(rh|hm)-hallel$/.test(section.id);
+    const hallelBless = isHallel && /^בימים שגומרים בהם את ההלל אומר החזן/.test(bares[1] || '') && /^בימים שגומרים בהם את ההלל מברכים/.test(bares[3] || '') && /^ברוך אתה/.test(bares[4] || '');
+    const halfHallel = hallelBless && !sdPrefs.all && sdCtx && sdCtx.flags.hallelFull === false;
+    if (halfHallel) (function swap(n) { (n.c || []).forEach(k => { if (k.t === 'text') k.v = k.v.replace(/לִגְמֹר|לִגְמוֹר/, 'לִקְרוֹא'); else swap(k); }); })(trees[4]);
+    const frOf = (i) => { const tr = frAll && frAll[i]; const r = tr && tr[0] === SiddurCore.fingerprint(section.segments[i]) ? ProfileCore.adaptFr(tr[1], gender) : null; 
+        if (hallelBless && (i === 1 || i === 3) && !sdPrefs.all && sdCtx) {      // les deux consignes disent le jour : Hallel complet ou demi-Hallel
+            const f = sdCtx.flags, kind = f.hallelFull ? 'Au Hallel complet' : (f.rc || f.chPesach) ? 'Au demi-Hallel' : null;
+            if (kind) return kind + ' (aujourd\'hui), ' + (i === 1 ? 'l\'officiant dit :' : 'on bénit :');
+        }
+        return r && halfHallel && i === 4 ? r.replace('terminer le Hallel', 'lire le Hallel') : r; };
     if (sdPrefs.fr && !frAll) box.appendChild(sdEl('p', 'sd-fr-missing', t('tools.sd_fr_missing')));
     const seg0 = (i) => {
         const role = /^birkat-hamazon/.test(section.id) ? SiddurCore.zimounRole(bares[i]) : null;
@@ -2912,6 +2971,13 @@ function sdRenderSection(section) {
             i = to + 1;
             continue;
         }
+        if (hallelBless && i === 1) {
+            const hb = sdMinyanBox('Hallel');
+            for (let k = 1; k <= 4; k++) hb.appendChild(seg(k));
+            out.appendChild(hb);
+            i = 5;
+            continue;
+        }
         const mr = out === box ? sdMinyanRange(bares, i) : null;
         if (mr) {
             const fill = host => { const mb = sdMinyanBox(mr.name); for (let k = mr.from; k <= mr.to; k++) mb.appendChild(seg(k)); host.appendChild(mb); };
@@ -2939,6 +3005,7 @@ function sdRenderSection(section) {
         const g = byHeader[i];
         if (!g) {
             headFor(i, i); out.appendChild(seg(i)); hatAfter(i, i); flushEnd();
+            if (isHallel && sdRite() !== 'sefarade' && /מלך מהלל בתשבחות$/.test(bares[i])) out.appendChild(sdHallelFinalNote(sdRite()));
             const sh = sdPrefs.fr ? null : sdShortHat(section.id, bares[i]);
             if (sh) { const hp = sdEl('p', 'sd-hat', '[… ' + sh + '.]'); hp.lang = 'fr'; out.appendChild(hp); }
             if (/^birkat-hamazon/.test(section.id) && /מים אחרונים/.test(bares[i]) && i < 8) out.appendChild(sdMayimHalakha());
@@ -2950,13 +3017,16 @@ function sdRenderSection(section) {
         // la consigne d'en-tête (« בראש חודש מוסיפים: ») devient le nom du bloc, en français si on l'a
         const headFr = !sdPrefs.heRub && frOf(g.header);
         // une consigne longue (plus d'une ligne) : le nom court de la condition suffit sur la ligne repliée
-        const label = headFr && headFr.length <= 60 ? headFr.replace(/[\s:.]+$/, '') : sdCap(sdAtomsLabel(g.atoms));
+        const label = headFr && headFr.length <= 60 && !g.atoms.some(a => a === 'hallelFull' || a === 'notYomTovWeekday') ? headFr.replace(/[\s:.]+$/, '') : sdCap(sdAtomsLabel(g.atoms));
         const bodyText = SiddurCore.plain(trees.slice(g.from, g.to + 1));
         const indFast = g.atoms.indexOf('fastIndividual') !== -1 && SiddurCore.evaluate(g.atoms, sdCtx) === 'unknown';
         // 'Anénou : deux passages, à distinguer (celui de l'officiant dans la répétition, celui de chacun dans Chéma' kolénou)
         const anenou = /^עננו/.test(bares[g.from]) && g.atoms.some(x => /fast/.test(x));
         const name = anenou ? (indFast ? '\'Anénou (jour de jeûne)' : g.atoms.indexOf('fastPublic') !== -1 && g.atoms.length === 1 ? '\'Anénou de l\'officiant (jeûne public)' : label) : label;
-        out.appendChild(sdVarBlock(g.atoms, name, bodyText, host => sdAppendSegs(host, g.from, g.to, bares, byHeader, seg), indFast ? 'fold-ind' : undefined));
+        const hallelFinal = isHallel && sdRite() === 'sefarade' && g.atoms.indexOf('hallelFull') !== -1 && /^יהללוך/.test(bares[g.from]);
+        out.appendChild(sdVarBlock(g.atoms, name, bodyText, hallelFinal
+            ? host => { const hb = sdMinyanBox('Officiant seul, à voix haute'); hb.appendChild(sdHallelFinalNote('sefarade')); sdAppendSegs(hb, g.from, g.to, bares, byHeader, seg); host.appendChild(hb); }
+            : host => sdAppendSegs(host, g.from, g.to, bares, byHeader, seg), indFast ? 'fold-ind' : undefined));
         // 9 Av (Min'ha) : ce jour-là, la conclusion ordinaire qui suit est repliée.
         if (g.atoms.indexOf('tishaBav') !== -1 && SiddurCore.evaluate(g.atoms, sdCtx) === 'on' && g.to + 1 < trees.length && /^ברוך אתה .*בונה ירושלים/.test(bares[g.to + 1])) {
             const k = g.to + 1;

@@ -41,7 +41,7 @@ struct DatesView: View {
     var body: some View {
         content
             .widgetURL(WidgetShared.url("dates"))
-            .axeContainerBackground(for: family)
+            .axeContainerBackground(for: family, appearance: entry.appearance)
     }
 
     @ViewBuilder
@@ -56,7 +56,7 @@ struct DatesView: View {
                     title
                     Text("Ajoutez vos Hazkarot et anniversaires hébraïques dans TorahAxe : ils s'afficheront ici.")
                         .font(.caption)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Color.axeInk)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
@@ -82,7 +82,7 @@ struct DatesView: View {
                                     .privacySensitive()
                                 Text("\(r.item.kind) · \(r.item.hebrew)\(r.eve ? " · dès la veille au soir" : "")")
                                     .font(.caption2)
-                                    .foregroundStyle(Color.white.opacity(0.7))
+                                    .foregroundStyle(Color.axeInk.opacity(0.7))
                                     .lineLimit(1)
                             }
                             Spacer(minLength: 4)
@@ -94,7 +94,7 @@ struct DatesView: View {
                     }
                     Spacer(minLength: 0)
                 }
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.axeInk)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             default:
                 let r = rows[0]
@@ -107,16 +107,16 @@ struct DatesView: View {
                         .privacySensitive()
                     Text(r.item.kind)
                         .font(.caption)
-                        .foregroundStyle(Color.white.opacity(0.75))
+                        .foregroundStyle(Color.axeInk.opacity(0.75))
                     Spacer(minLength: 2)
                     Text(r.item.hebrew)
                         .font(.caption)
-                        .foregroundStyle(Color.white.opacity(0.75))
+                        .foregroundStyle(Color.axeInk.opacity(0.75))
                     Text(r.when)
                         .font(.callout.weight(.bold))
                         .axeGold()
                 }
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.axeInk)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
         }

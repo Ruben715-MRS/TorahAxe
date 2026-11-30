@@ -54,8 +54,9 @@
     }
     var NIQQUD = /[֑-ׇ]/g;
     function stripNiqqud(s) { return s.replace(NIQQUD, ''); }
+    var HEB_POINTS = /[\u0591-\u05BD\u05BF-\u05C7]/;       // les voyelles et signes de cantillation (pas le maqaf « ־ », qui est un trait d'union)
     function hasHebrew(s) { return /[א-ת]/.test(s); }
-    function norm(s) { return stripNiqqud(s).replace(/["״”“'׳־\-–]/g, ' ').replace(/\s+/g, ' ').trim(); }
+    function norm(s) { return stripNiqqud(s.replace(/\u05BE/g, ' ')).replace(/["״”“'׳־\-–]/g, ' ').replace(/\s+/g, ' ').trim(); }
 
     // --- Les consignes ---------------------------------------------------------------------------------------------------------------------
     // Les mots-clés d'une consigne (sans voyelles ni guillemets) : chacun est une « raison » de dire la variante ; une consigne qui en cite plusieurs
@@ -76,6 +77,7 @@
         ['yomTov', /ביום טוב|ביו ט|יום טוב|וביו ט|ויו ט/],
         ['musafDay', /ביום שמתפללים( בו)? מוסף/],        // Chabbat, fête, Roch 'Hodesh, 'Hol haMoed : tous les jours de Moussaf
         ['hanukkah', /חנוכה/],
+        ['hallelFull', /בימים שאין גומרים בהם את ההלל/],   // « les jours où l'on ne termine pas le Hallel, on saute ce passage » : le passage ne se dit qu'au Hallel complet
         ['purim', /פורים/],
         ['tishaBav', /תשעה באב/],
         ['fastPublic', /תענית (ציבור|צבור)/],
@@ -89,6 +91,7 @@
     // Les consignes propres à Chabbat : elles ne valent pas pour tous les Chabbats (« בשבת שובה » : le Chabbat des dix jours de pénitence ; « בשבת ר"ח » : un Chabbat
     // qui est aussi Roch 'Hodesh…). Une condition de cette liste REMPLACE les atomes simples qu'elle contient (« shabbat » + « rc » seraient lus « Chabbat OU Roch 'Hodesh »).
     var SHABBAT_ATOMS = [
+        ['notYomTovWeekday', /ביום טוב שאינו שבת מדלגים קטע זה/],       // « un jour de fête qui n'est pas Chabbat, on saute ce passage » : le passage se dit tous les autres jours
         ['notShabbatRc', /(כשלא|שלא|לא) חל ראש (חדש|חודש) בשבת/],
         ['shabbatRc', /חל ראש (חדש|חודש) בשבת/],
         ['shabbatZachor', /בשבת זכור|שבת זכור/],
@@ -114,7 +117,8 @@
         if (!r.head || r.head.length > 110) return null;
         // Une consigne s'écrit sans voyelles ; un texte vocalisé (le corps d'une variante) n'en est pas une.
         var rawHead = text.indexOf(':') >= 0 ? text.slice(0, text.indexOf(':')) : text;
-        if ((rawHead.match(/[\u05B0-\u05C7]/g) || []).length > 1) return null;
+        // (le livre vocalise par erreur un \u00AB \u05D0\u05B5\u05D9\u05DF \u00BB dans les consignes du Hallel : elles restent des consignes)
+        if ((rawHead.match(/[\u05B0-\u05BD\u05BF-\u05C7]/g) || []).length > 1 && !/\u05D1\u05D9\u05DE\u05D9\u05DD \u05E9\u05D0\u05D9\u05DF \u05D2\u05D5\u05DE\u05E8\u05D9\u05DD \u05D1\u05D4\u05DD \u05D0\u05EA \u05D4\u05D4\u05DC\u05DC/.test(norm(rawHead))) return null;
         // « si l'on a oublié… » n'est pas une variante du jour ; mais « בתענית… אומר כאן…, וכן שליח ציבור ששכח… » en est une (elle commence par sa condition)
         if (/^אם /.test(r.head) || (/שכח/.test(r.head) && !/^ב(תענית|תשעה באב)/.test(r.head))) return null;          // « si l'on a oublié… » : ce n'est pas une variante du jour
         var atoms = [];
@@ -194,28 +198,42 @@
         return kids.length > 0 && kids.every(function (k) { return k.t === 'tag' && k.n === 'small'; });
     }
 
+    // Un segment tout en gras dans la source (<b><small>…</small></b>) se lit à travers le gras.
+    function unwrapBold(tree) {
+        var kids = tree.c.filter(function (k) { return !(k.t === 'text' && !k.v.trim()); });
+        if (kids.length !== 1 || kids[0].t !== 'tag' || kids[0].n !== 'b') return tree;
+        var inner = kids[0].c.filter(function (k) { return !(k.t === 'text' && !k.v.trim()); });
+        return inner.length && inner.every(function (k) { return k.t === 'tag' && k.n === 'small'; }) ? { t: 'tag', n: 'root', c: kids[0].c } : tree;
+    }
+
+    // Les consignes du Hallel (« בימים שאין גומרים בהם את ההלל… ») : dans les sections du Hallel, elles sont vocalisées par endroits et leur corps est en gras (le
+    // reste de la section n'est pas concerné : une consigne vocalisée n'est pas une consigne).
+    var HALLEL_RUBRIC = /בימים שאין גומרים בהם את ההלל/;
+
     function groups(segments) {
-        var trees = segments.map(function (s) { return parse(s); });
+        var hallel = segments.some(function (s) { return HALLEL_RUBRIC.test(norm(plain(parse(s)))); });
+        var trees = segments.map(function (s) { return hallel ? unwrapBold(parse(s)) : parse(s); });
         var out = [];
         var i = 0;
         while (i < segments.length) {
             var tree = trees[i];
             var text = plain(tree);
-            var cond = onlySmall(tree) && !/[֑-ׇ]/.test(text) ? conditionOf(text) : null;
+            var cond = hallel ? (onlySmall(tree) && HALLEL_RUBRIC.test(norm(text)) ? conditionOf(text) : null)
+                : onlySmall(tree) && !HEB_POINTS.test(text) ? conditionOf(text) : null;
             if (!cond || !(cond.endsWithColon || cond.insert || cond.psalm || cond.says) || cond.hasBody) { i++; continue; }
             var from = i + 1;
             if (from >= segments.length) { i++; continue; }
             var next = trees[from];
             var to;
             if (cond.psalm) {                                                // « …לומר מזמור זה » : le psaume (vocalisé) est le segment suivant, seul
-                if (!/[֑-ׇ]/.test(plain(next))) { i++; continue; }
+                if (!HEB_POINTS.test(plain(next))) { i++; continue; }
                 to = from;
             } else if (!onlySmall(next)) {
                 to = from;                                                   // le corps est un seul segment de texte (été / hiver)
             } else {
                 to = from;
-                while (to + 1 < segments.length && onlySmall(trees[to + 1]) && /[֑-ׇ]/.test(plain(trees[to + 1]))) to++;
-                if (!/[֑-ׇ]/.test(plain(trees[from]))) { i++; continue; }
+                while (to + 1 < segments.length && onlySmall(trees[to + 1]) && HEB_POINTS.test(plain(trees[to + 1]))) to++;
+                if (!HEB_POINTS.test(plain(trees[from]))) { i++; continue; }
             }
             var bodyText = plain(trees.slice(from, to + 1).map(function (t) { return t; }));
             out.push({ header: i, from: from, to: to, atoms: refineSeason(cond.atoms, bodyText), title: text.replace(/\s+/g, ' ').trim() });
@@ -279,12 +297,16 @@
             roshHashana: roshHashana, moadim: pesach || sukkot || shavuot || shemini, chPesach: chPesach, chSukkot: chSukkot, ch: chPesach || chSukkot,
             shemini: shemini, pesach: pesach, shavuot: shavuot, sukkot: sukkot, yomTov: yomTov,
             hanukkah: inFeast('hanouka'), purim: h.month === purimId && h.day === 14,
+            // Le Hallel complet : le premier jour de Pessa'h (et le deuxième en diaspora), Chavouot, Souccot (les sept jours), Chémini Atséret et Sim'hat Torah, Hanouka.
+            // Les six derniers jours de Pessa'h et Roch 'Hodech (hors Hanouka) : le demi-Hallel.
+            hallelFull: fixed === pesachFirst || (!israel && fixed === pesachFirst + 1) || shavuot || sukkot || shemini || inFeast('hanouka'),
             musafDay: shabbat || yomTov || h.day === 1 || h.day === 30 || chPesach || chSukkot,
             tishaBav: !!fastDay && fastDay.id === 'tichabav', fastPublic: !!fastDay, shabbat: shabbat,
             noTachanun: Z.noTachanun(fixed, israel),
             tachanunMorning: Z.tachanunStatus(fixed, israel) === 'morning'
         };
         // Chabbats particuliers : le Chabbat des dix jours de pénitence, un Chabbat qui est aussi Roch 'Hodesh, 'Hol haMoed ou Hanouka, et le Chabbat qui précède Roch 'Hodesh.
+        flags.notYomTovWeekday = !(yomTov && !shabbat);
         flags.shabbatShuva = shabbat && flags.aseret;
         flags.shabbatRc = shabbat && flags.rc;
         flags.notShabbatRc = shabbat && !flags.rc;

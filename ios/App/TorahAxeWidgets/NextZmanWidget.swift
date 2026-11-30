@@ -24,7 +24,7 @@ struct NextZmanView: View {
     var body: some View {
         content
             .widgetURL(WidgetShared.zmanimURL)
-            .axeContainerBackground(for: family)
+            .axeContainerBackground(for: family, appearance: entry.appearance)
     }
 
     @ViewBuilder

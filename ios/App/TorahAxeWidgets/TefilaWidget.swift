@@ -47,7 +47,7 @@ struct TefilaDisplay {
 
     // La jauge se vide jusqu'au but ; l'intervalle ne doit jamais être vide.
     var range: ClosedRange<Date> { from...max(until, from.addingTimeInterval(60)) }
-    var tint: Color { late ? .orange : .axeGold }
+    var tint: Color { late ? .axeAlert : .axeGold }
 
     // Pour la galerie des widgets et les aperçus : Chaharit, à deux heures de la fin.
     static let sample: TefilaDisplay = {
@@ -66,7 +66,7 @@ struct TefilaView: View {
     var body: some View {
         content
             .widgetURL(WidgetShared.zmanimURL)
-            .axeContainerBackground(for: family)
+            .axeContainerBackground(for: family, appearance: entry.appearance)
     }
 
     // L'entrée d'exemple (galerie, aperçus) n'a pas de fichier ; une vraie entrée prête en a toujours un.
@@ -187,16 +187,16 @@ struct TefilaSmall: View {
                 .lineLimit(1)
             Text(d.caption)
                 .font(.caption2)
-                .foregroundStyle(Color.white.opacity(0.75))
+                .foregroundStyle(Color.axeInk.opacity(0.75))
                 .lineLimit(2)
                 .minimumScaleFactor(0.8)
             Spacer(minLength: 0)
             Text(d.prefix)
                 .font(.caption2)
-                .foregroundStyle(Color.white.opacity(0.75))
+                .foregroundStyle(Color.axeInk.opacity(0.75))
             Text(d.until, style: .relative)
                 .font(.title3.weight(.bold))
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.axeInk)
                 .lineLimit(2)
                 .minimumScaleFactor(0.6)
             ProgressView(timerInterval: d.range, countsDown: true) {
@@ -208,7 +208,7 @@ struct TefilaSmall: View {
             .tint(d.tint)
             Text("à \(d.time)")
                 .font(.caption.monospacedDigit())
-                .foregroundStyle(Color.white.opacity(0.75))
+                .foregroundStyle(Color.axeInk.opacity(0.75))
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }

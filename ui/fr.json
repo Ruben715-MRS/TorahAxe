@@ -2771,6 +2771,8 @@
     "sd_atom_yomTov": "jour de fête",
     "sd_atom_musafDay": "jour de Moussaf",
     "sd_atom_hanukkah": "Hanouka",
+    "sd_atom_hallelFull": "Passage du Hallel complet",
+    "sd_atom_notYomTovWeekday": "Passage omis un jour de fête (hors Chabbat)",
     "sd_atom_purim": "Pourim",
     "sd_atom_tishaBav": "Tich'a beAv",
     "sd_atom_fastPublic": "jeûne public",
@@ -3684,6 +3686,7 @@
     "genealogy_far": "ancêtre lointain",
     "genealogy_no_mother": "Mère non nommée",
     "genealogy_no_parents": "Ses parents ne sont pas nommés dans le texte.",
+    "genealogy_unplaced": "Aucun parent connu : le texte ne donne pas son ascendance. Il n’est pas de la famille de Noé ; l’arbre le rattache à Noé pour l’affichage seulement.",
     "genealogy_adam_origin": "Le premier homme, créé par Dieu (Genèse 2:7).",
     "genealogy_generation": "Génération {n}",
     "genealogy_gen_short": "g. {n}",
@@ -8068,6 +8071,13 @@
     "card_sub": "Deux michnayot par jour · il reste {n} jours avant la fin du cycle",
     "card_sub_short": "{n} jours avant la fin du cycle"
   },
+  "widgets": {
+    "theme_label": "Apparence des widgets",
+    "theme_auto": "Auto",
+    "theme_light": "Clair",
+    "theme_dark": "Sombre",
+    "theme_note": "« Auto » suit le mode clair ou sombre de l'iPhone : fond beige en clair, bleu nuit en sombre. Les widgets de l'écran verrouillé gardent toujours leur style."
+  },
   "study": {
     "group": "Étude du jour",
     "kind_daf": "Daf Yomi",
@@ -8112,6 +8122,10 @@
     "title": "Hanouka",
     "night": "Soir {n}",
     "none": "Ce n'est pas la période de Hanouka.",
+    "menorah_label": "Le chandelier au soir {n} : bougies allumées de la droite vers la gauche, chamach au centre",
+    "time_friday": "Allumez avant {time} (bougies de Chabbat)",
+    "time_night": "À partir de {time} (sortie des étoiles)",
+    "time_motsei": "À partir de {time} (sortie de Chabbat)",
     "count_1": "1 bougie, plus le chamach",
     "count_n": "{n} bougies, plus le chamach",
     "how": "On place les bougies de droite à gauche, la nouvelle à gauche, et on allume de gauche à droite, en commençant par la plus récente. Les bougies brûlent au moins une demi-heure.",
@@ -8123,6 +8137,7 @@
     "songs": "Les chants",
     "maoz_title": "Maoz Tsour (Rocher, refuge de mon salut)",
     "open_siddur": "Ouvrir le texte complet dans le Siddour",
+    "open_laws": "Lois et coutumes de Hanouka",
     "siddur_title": "Hanouka : l'allumage et Maoz Tsour",
     "load_error": "Le texte n'a pas pu être chargé."
   },

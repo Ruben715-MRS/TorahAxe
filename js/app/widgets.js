@@ -50,6 +50,49 @@ function widgetDeviceTz() {
     try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { return 'UTC'; }
 }
 
+// L'apparence des widgets : auto (le mode du système), light ou dark. Réglage propre aux widgets, gardé sur l'appareil et envoyé aux widgets
+// avec leurs données (champ « appearance »). Sans choix enregistré : auto.
+const WIDGET_THEME_KEY = 'torahaxe_widget_theme_v1';
+
+function widgetThemeGet() {
+    try { return WidgetDataCore.appearanceOf(localStorage.getItem(WIDGET_THEME_KEY)); } catch (e) { return 'auto'; }
+}
+
+function widgetThemeSet(value) {
+    try { localStorage.setItem(WIDGET_THEME_KEY, WidgetDataCore.appearanceOf(value)); } catch (e) { /* valable pour cette séance */ }
+    widgetsRefresh();
+    if (typeof apRender === 'function') apRender();
+}
+
+// Réglages › Apparence des widgets : visible seulement dans l'app iPhone (le web n'a pas de widget).
+function widgetThemeRender(body) {
+    if (!widgetPlugin()) return;
+    const group = document.createElement('div');
+    group.className = 'settings-group';
+    const label = document.createElement('div');
+    label.className = 'settings-label';
+    label.textContent = t('widgets.theme_label');
+    const seg = document.createElement('div');
+    seg.className = 'segmented';
+    seg.setAttribute('role', 'group');
+    seg.setAttribute('aria-label', t('widgets.theme_label'));
+    const current = widgetThemeGet();
+    ['auto', 'light', 'dark'].forEach(value => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = t('widgets.theme_' + value);
+        b.className = current === value ? 'active' : '';
+        b.setAttribute('aria-pressed', current === value ? 'true' : 'false');
+        b.onclick = () => widgetThemeSet(value);
+        seg.appendChild(b);
+    });
+    const note = document.createElement('p');
+    note.className = 'modal-desc';
+    note.textContent = t('widgets.theme_note');
+    group.append(label, seg, note);
+    body.appendChild(group);
+}
+
 function widgetStudyOn(kind) {
     return typeof studyCardOn === 'function' ? studyCardOn(kind) : kind !== 'mitsva';
 }
@@ -117,6 +160,7 @@ function widgetBuild() {
     });
     // Les cartes d'étude masquées dans Réglages › Cartes d'étude du jour le sont aussi dans le widget.
     data.studyCards = { daf: widgetStudyOn('daf'), tehilim: widgetStudyOn('tehilim'), mishna: widgetStudyOn('mishna'), mitsva: widgetStudyOn('mitsva') };
+    data.appearance = widgetThemeGet();
     return data;
 }
 

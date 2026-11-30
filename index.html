@@ -54,9 +54,19 @@
     <link rel="stylesheet" href="css/home.css">
     <link rel="stylesheet" href="css/siddur.css">
     <link rel="stylesheet" href="css/zmanim.css">
+    <link rel="stylesheet" href="css/simulation.css">
 </head>
 
 <body>
+    <!-- BARRE « SIMULATION ACTIVÉE » : toujours en haut, dans le flux (les écrans se placent dessous). Gérée par js/app/simulation.js. -->
+    <div id="sim-bar" class="sim-bar hidden" role="status" aria-live="polite">
+        <span class="sim-bar-text" id="sim-bar-text"></span>
+        <span class="sim-bar-actions">
+            <button type="button" class="sim-bar-btn" id="sim-bar-edit">Modifier</button>
+            <button type="button" class="sim-bar-btn sim-bar-back" id="sim-bar-back">Revenir à aujourd'hui</button>
+        </span>
+    </div>
+
     <!-- ÉCRAN : ACCUEIL
          Quatre onglets (Aujourd'hui, Étude, Explorer, Jouer). Le contenu et la barre d'onglets sont construits par
          js/app/home.js ; la barre est dans cet écran : elle disparaît avec lui quand un outil s'ouvre. -->
@@ -848,6 +858,7 @@
     <script src="js/torahCore.js"></script>
     <script src="js/rashiScriptCore.js"></script>
     <script src="js/zmanimCore.js"></script>
+    <script src="js/clockCore.js"></script>
     <script src="js/siddurCore.js"></script>
     <script src="js/siddurSoundsCore.js"></script>
     <script src="js/profileCore.js"></script>
@@ -1015,6 +1026,7 @@
     <script src="js/app/navigation.js"></script>
     <script src="js/app/first-profile.js"></script>
     <script src="js/app/settings.js"></script>
+    <script src="js/app/simulation.js"></script>
     <script src="js/app/game-screen.js"></script>
     <script src="js/app/home.js"></script>
     <script src="js/app/widgets.js"></script>

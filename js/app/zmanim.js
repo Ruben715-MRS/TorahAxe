@@ -84,7 +84,7 @@ function zmWrite(key, value) {
     if ((key === ZM_KEYS.place || key === ZM_KEYS.opts) && typeof widgetsRefresh === 'function') widgetsRefresh();
 }
 function zmLoad() {
-    zmPlace = ZmanimCore.normalizePlace(zmRead(ZM_KEYS.place, null));
+    zmPlace = Clock.place() || ZmanimCore.normalizePlace(zmRead(ZM_KEYS.place, null));   // lieu simulé s'il y en a un
     const favs = zmRead(ZM_KEYS.favs, []);
     zmFavs = (Array.isArray(favs) ? favs : []).map(ZmanimCore.normalizePlace).filter(Boolean).slice(0, 30);
     const opts = zmRead(ZM_KEYS.opts, {});
@@ -136,7 +136,7 @@ function zmLevanaInfo(place, civil, h, opts) {
 
 // --- Dates ----------------------------------------------------------------------------------------------------------------------------
 function zmToday() {
-    return ZmanimCore.civilDateOf(zmPlace ? zmPlace.tz : 'UTC', Date.now());
+    return ZmanimCore.civilDateOf(zmPlace ? zmPlace.tz : 'UTC', Clock.now());
 }
 function zmShift(date, days) {
     const d = new Date(Date.UTC(date.year, date.month - 1, date.day) + days * ZM_DAY_MS);
@@ -382,7 +382,7 @@ function zmApplyDetectedNamed(pos, announce, name) {
 
 // Lecture silencieuse de la position (jamais de fenêtre d'autorisation ici) ; ne fait rien si le suivi est coupé.
 function zmAutoFollow() {
-    if (!zmFollowOn() || zmAutoBusy) return;
+    if (!zmFollowOn() || zmAutoBusy || Clock.place()) return;   // pas de suivi de position pendant une simulation de lieu
     if (typeof TorahAxeLocation === 'undefined' || !TorahAxeLocation.isSupported()) return;
     if (Date.now() - zmAutoLast < ZM_AUTO_EVERY_MS) return;
     zmAutoBusy = true;
@@ -844,6 +844,7 @@ function zmCalendar(body) {
 // --- Les informations du jour ---------------------------------------------------------------------------------------------------------------
 // Israël ou diaspora (le domicile choisi, sinon le lieu enregistré) ? (la paracha de la semaine diffère parfois de la diaspora : js/sedraCore.js)
 function zmStoredIsrael() {
+    if (Clock.place()) return profileIsrael(Clock.place());
     try { return profileIsrael(ZmanimCore.normalizePlace(JSON.parse(localStorage.getItem('zmanimPlace') || 'null'))); } catch (e) { return profileIsrael(null); }
 }
 
@@ -909,7 +910,7 @@ function zmDay(body) {
     const h = info.hebrew;
     const z = Z.zmanim(zmPlace, zmDate.year, zmDate.month, zmDate.day, zmOpts);
     const isToday = zmSameDay(zmDate, zmToday());
-    const now = Date.now();
+    const now = Clock.now();
     const fastDay = info.feasts.some(f => f.kind === 'fast');   // la fin des jeûnes ne s'affiche que les jours de jeûne
     const shemaNight = ZmanimCore.rounded(z, 'shemaNight');
     const show = { fastDay: fastDay, shemaNight: shemaNight !== null && shemaNight !== ZmanimCore.rounded(z, 'tzeit') };

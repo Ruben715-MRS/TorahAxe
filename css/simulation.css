@@ -1,0 +1,55 @@
+/* Simulation de moment : la barre « Simulation activée » (js/app/simulation.js) et la section de Réglages. */
+
+/* La barre est un enfant de <body> (colonne flex) : les écrans se placent dessous, rien n'est caché. Elle porte elle-même la zone de sécurité du haut. */
+.sim-bar {
+    flex: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 6px 12px;
+    padding: calc(env(safe-area-inset-top, 0px) + 6px) 12px 6px;
+    background: #b45309;
+    color: #fff;
+    font-size: 13px;
+    line-height: 1.3;
+    position: relative;
+    z-index: 60;
+}
+.sim-bar.hidden { display: none; }
+.sim-bar-text { font-weight: 700; flex: 1 1 100%; min-width: 0; }
+.sim-bar-actions { display: flex; justify-content: center; gap: 8px; flex: 1 1 100%; }
+.sim-bar-btn {
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    background: transparent;
+    color: #fff;
+    border-radius: 9999px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.sim-bar-back { background: #fff; color: #7c2d12; border-color: #fff; }
+
+/* Le décalage du haut, de deux sortes (css/style.css et css/siddur.css ne lisent plus env(safe-area-inset-top) directement) :
+   --sat       : pour ce qui est dans un écran (dans le flux, ou posé dans l'écran) ; l'écran commence sous la barre, qui porte déjà la zone de sécurité, donc 0 en simulation.
+   --sat-fixed : pour ce qui est fixé à la fenêtre (retour, réglages, outils du haut) ; en simulation, la hauteur de la barre, mesurée par js/app/simulation.js. */
+:root { --sat-fixed: var(--sat); }
+html.sim-on { --sat: 0px; --sat-fixed: var(--sim-bar-h, 70px); }
+
+.sim-row { display: flex; gap: 8px; }
+.sim-row .sim-input { flex: 1 1 0; min-width: 0; }
+.sim-input { width: 100%; box-sizing: border-box; }
+.sim-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.sim-btn { flex: 1 1 140px; padding: 10px 16px; font-size: 14px; }
+.sim-btn-alt { background: transparent; color: var(--text-dark); border: 1px solid var(--rule); }
+.sim-steps { margin-top: 4px; }
+.sim-steps .sim-btn { flex: 1 1 70px; padding: 8px 6px; }
+.sim-row { align-items: center; }
+.sim-row .sim-time { flex: 0 0 64px; }
+.sim-colon { font-weight: 700; }
+.sim-place-current { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; }
+.sim-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.sim-chips .tool-history-chip.active { background: var(--primary-blue); color: #fff; }
+.sim-place .zm-results { margin-top: 8px; }

@@ -22,7 +22,7 @@ const HCAL_TABS = [
 function hcalLang() { return (typeof i18n !== 'undefined' && i18n.currentLang) || 'fr'; }
 
 function hcalToday() {
-    const now = new Date();
+    const now = Clock.date();
     return { year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() };
 }
 

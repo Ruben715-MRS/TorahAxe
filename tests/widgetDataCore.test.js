@@ -223,3 +223,9 @@ test('Fin de la téfila : la sortie des étoiles choisie dans les réglages est 
     const late = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 19, 13, 0), days: 1, opts: { tzeit: 'deg85' } }).tefilot.find(t => t.key === 'arvit');
     assert.ok(late.start > base.start);
 });
+
+test('l\'apparence des widgets : auto par défaut, light et dark sinon', () => {
+    assert.strictEqual(W.appearanceOf('light'), 'light');
+    assert.strictEqual(W.appearanceOf('dark'), 'dark');
+    for (const v of ['auto', '', null, undefined, 'sombre', 3]) assert.strictEqual(W.appearanceOf(v), 'auto');
+});

@@ -15,7 +15,8 @@ function showScreen(screenId, direction) {
     let target = document.getElementById(screenId);
     if (!target) { screenId = 'screen-main'; target = document.getElementById(screenId); }
     document.querySelectorAll('body > div').forEach(div => {
-        if (div.id !== 'modal-settings') div.classList.add('hidden');
+        // Les Réglages et la barre « Simulation activée » (js/app/simulation.js) ne sont pas des écrans : ils restent là.
+        if (div.id !== 'modal-settings' && div.id !== 'sim-bar') div.classList.add('hidden');
     });
     // Sages et Hassidout partagent le même code (js/app/transmission.js) : en revenant sur l'un par « Retour », il reprend ses propres éléments.
     if (typeof trUseScreen === 'function') trUseScreen(screenId);

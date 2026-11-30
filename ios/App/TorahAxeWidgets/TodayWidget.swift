@@ -23,7 +23,7 @@ struct TodayWidgetView: View {
     var body: some View {
         content
             .widgetURL(WidgetShared.todayURL)
-            .axeContainerBackground(for: family)
+            .axeContainerBackground(for: family, appearance: entry.appearance)
     }
 
     @ViewBuilder
@@ -64,24 +64,24 @@ struct TodaySmallView: View {
                 .minimumScaleFactor(0.6)
             Text(period.tachanunLabel)
                 .font(.caption2)
-                .foregroundStyle(Color.white.opacity(0.75))
+                .foregroundStyle(Color.axeInk.opacity(0.75))
                 .lineLimit(1)
             Spacer(minLength: 4)
             if let z = entry.next.first {
                 Text(z.label)
                     .font(.caption2)
-                    .foregroundStyle(Color.white.opacity(0.75))
+                    .foregroundStyle(Color.axeInk.opacity(0.75))
                     .lineLimit(1)
                 Text(z.time)
                     .font(.title2.weight(.semibold).monospacedDigit())
             } else if !entry.hasPlace {
                 Text("Choisissez un lieu dans les Zmanim pour les horaires.")
                     .font(.caption2)
-                    .foregroundStyle(Color.white.opacity(0.75))
+                    .foregroundStyle(Color.axeInk.opacity(0.75))
                     .lineLimit(3)
             }
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(Color.axeInk)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 }
@@ -100,7 +100,7 @@ struct TodayMediumView: View {
                         .axeGold()
                     Text(period.hebrewLetters)
                         .font(.caption)
-                        .foregroundStyle(Color.white.opacity(0.75))
+                        .foregroundStyle(Color.axeInk.opacity(0.75))
                 }
                 .lineLimit(1)
                 Text(headline(period))
@@ -109,13 +109,13 @@ struct TodayMediumView: View {
                     .minimumScaleFactor(0.6)
                 Text(period.tachanunLabel)
                     .font(.caption)
-                    .foregroundStyle(Color.white.opacity(0.75))
+                    .foregroundStyle(Color.axeInk.opacity(0.75))
                     .lineLimit(1)
                 Spacer(minLength: 2)
                 if let feast = period.feast {
                     Text(feast.ongoing ? feast.name : "\(feast.name) · \(feast.when.lowercased())")
                         .font(.caption2)
-                        .foregroundStyle(Color.white.opacity(0.75))
+                        .foregroundStyle(Color.axeInk.opacity(0.75))
                         .lineLimit(1)
                 }
             }
@@ -133,7 +133,7 @@ struct TodayMediumView: View {
                     if entry.next.isEmpty {
                         Text(entry.hasPlace ? "Plus d'horaire préparé : ouvrez TorahAxe." : "Choisissez un lieu dans les Zmanim pour les horaires.")
                             .font(.caption2)
-                            .foregroundStyle(Color.white.opacity(0.75))
+                            .foregroundStyle(Color.axeInk.opacity(0.75))
                     }
                     ForEach(Array(entry.next.enumerated()), id: \.offset) { index, z in
                         HStack(spacing: 6) {
@@ -145,14 +145,14 @@ struct TodayMediumView: View {
                             Text(z.time)
                                 .font((index == 0 ? Font.callout.weight(.bold) : Font.caption).monospacedDigit())
                         }
-                        .foregroundStyle(Color.white.opacity(index == 0 ? 1 : 0.75))
+                        .foregroundStyle(Color.axeInk.opacity(index == 0 ? 1 : 0.75))
                     }
                     Spacer(minLength: 0)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(Color.axeInk)
     }
 }
 
@@ -210,7 +210,7 @@ struct TodayMessageView: View {
         default:
             VStack(alignment: .leading, spacing: 4) {
                 Text("TorahAxe").font(.caption.weight(.semibold)).axeGold()
-                Text(text).font(.footnote).foregroundStyle(.white)
+                Text(text).font(.footnote).foregroundStyle(Color.axeInk)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }

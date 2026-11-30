@@ -7,7 +7,7 @@
 /* --- Boutons ronds en haut à droite (Kotel, à propos) --- */
 .sd-topbtns {
     position: fixed;
-    top: calc(env(safe-area-inset-top, 0px) + 14px);
+    top: calc(var(--sat-fixed) + 20px);   /* à la hauteur du bouton Retour (règle « .back-btn » de style.css : 20 px) */
     right: 16px;
     z-index: 60;
     display: flex;
@@ -56,12 +56,12 @@
     background: color-mix(in srgb, var(--bg-color) 94%, transparent);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    padding: calc(env(safe-area-inset-top, 0px) + 8px) 16px 0 66px;
+    padding: calc(var(--sat) + 20px) 16px 0 66px;   /* « Aa » et le titre centrés sur le bouton Retour (fixé à 20 px du haut) */
     display: grid;
     grid-template-columns: 1fr 42px;
     align-items: center;
     gap: 8px;
-    min-height: calc(env(safe-area-inset-top, 0px) + 66px);
+    min-height: calc(var(--sat) + 66px);
 }
 .sd-read-title {
     border: 0;
@@ -96,7 +96,7 @@
 .sd-read-prog i { display: block; height: 100%; width: 0; background: var(--favorite-yellow, #d4a017); }
 #screen-tool-siddur.is-reading .sd-content { padding: 14px 16px 24px; }
 #screen-tool-siddur.is-reading .sd-nav { padding: 0 16px 40px; }
-.sd-section-box { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 70px); }
+.sd-section-box { scroll-margin-top: calc(var(--sat) + 70px); }
 
 /* --- Double-tap : les barres du haut se retirent / reviennent --- */
 #screen-tool-siddur.is-reading { touch-action: manipulation; }
@@ -264,7 +264,7 @@
 .sd-part[aria-current="true"] { color: var(--text-dark); font-weight: 700; box-shadow: inset 0 -2.5px 0 var(--favorite-yellow, #d4a017); }
 .sd-part:focus-visible { outline: 2px solid var(--home-gold, #96621a); outline-offset: -2px; border-radius: 8px; }
 .sd-readbar:has(.sd-parts) .sd-read-prog { margin-top: 0; }
-#screen-tool-siddur .sd-section-box { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 116px); }
+#screen-tool-siddur .sd-section-box { scroll-margin-top: calc(var(--sat) + 116px); }
 /* Un intertitre du livre, en français : plus appuyé qu'une consigne. */
 .sd-rub.sd-rub-head { margin-top: 20px; color: var(--text-dark); font-weight: 600; font-size: max(14px, calc(var(--sd-size) * 0.64)); }
 

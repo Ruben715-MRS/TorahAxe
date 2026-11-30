@@ -23,7 +23,7 @@ struct ZmanimWidgetView: View {
     var body: some View {
         content
             .widgetURL(WidgetShared.zmanimURL)
-            .axeContainerBackground(for: family)
+            .axeContainerBackground(for: family, appearance: entry.appearance)
     }
 
     @ViewBuilder
@@ -52,7 +52,7 @@ struct ZmanimWidgetView: View {
                     }
                 }
             }
-            .foregroundStyle(.white)
+            .foregroundStyle(Color.axeInk)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
     }
@@ -69,7 +69,7 @@ struct ZmanimWidgetView: View {
             Spacer(minLength: 4)
             Text([entry.civilDay?.label, entry.period?.hebrewShort].compactMap { $0 }.joined(separator: " · "))
                 .font(.caption2)
-                .foregroundStyle(Color.white.opacity(0.75))
+                .foregroundStyle(Color.axeInk.opacity(0.75))
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
         }
@@ -110,8 +110,8 @@ private struct ZmanRowStyle: ViewModifier {
     func body(content: Content) -> some View {
         switch state {
         case .next: content.axeGold()
-        case .past: content.foregroundStyle(Color.white.opacity(0.4))
-        case .future: content.foregroundStyle(Color.white)
+        case .past: content.foregroundStyle(Color.axeInk.opacity(0.4))
+        case .future: content.foregroundStyle(Color.axeInk)
         }
     }
 }
@@ -123,7 +123,7 @@ struct PlaceNeededView: View {
             Text("TorahAxe").font(.caption.weight(.semibold)).axeGold()
             Text("Choisissez votre lieu dans les Zmanim de TorahAxe pour afficher les horaires.")
                 .font(.footnote)
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.axeInk)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }

@@ -359,7 +359,7 @@ function homeRenderBrowse(content) {
 function homeDay() {
     const ctx = sdComputeContext();   // fixe aussi sdPlace
     const place = sdPlace;
-    const now = Date.now();
+    const now = Clock.now();
     let civil;
     if (place) civil = ZmanimCore.civilDateOf(place.tz, now);
     else { const d = new Date(now); civil = { year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate() }; }

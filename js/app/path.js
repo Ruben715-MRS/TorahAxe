@@ -35,7 +35,7 @@ function pathToday() {
     if (typeof homeDay === 'function') {
         try { const d = homeDay(); return { fixed: d.fixed, hebrew: d.ctx.hebrew, israel: d.israel }; } catch (e) { /* lieu indisponible : le jour de l'appareil */ }
     }
-    const now = new Date();
+    const now = Clock.date();
     const h = HebrewCalendarCore.gregorianToHebrew(now.getFullYear(), now.getMonth() + 1, now.getDate());
     return { fixed: h.fixed, hebrew: h, israel: false };
 }

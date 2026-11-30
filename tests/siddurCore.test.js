@@ -289,3 +289,46 @@ test('Hodou : « יְהֹוָה הוּא הָאֱלֹהִים » (dix jours de p
     assert.strictEqual(on(2026, 10, 1), 'off');       // 20 Tichri
     assert.strictEqual(on(2026, 11, 23), 'off');      // un jour ordinaire
 });
+
+test('Hallel complet ou demi-Hallel : le drapeau suit les jours de la liste', () => {
+    const full = (fixed, israel) => S.contextFor(fixed, !!israel).flags.hallelFull;
+    const at = (month, day, y) => CY.hebrewToFixed(y || 5787, month, day);
+    // Hanouka : les huit jours, même quand Roch 'Hodech (Tévet) y tombe
+    const h1 = CY.gregorianToFixed(2026, 12, 5);                      // 25 Kislev 5787
+    for (let k = 0; k < 8; k++) assert.strictEqual(full(h1 + k), true, 'Hanouka, jour ' + (k + 1));
+    // Roch 'Hodech ordinaire : le demi-Hallel
+    assert.strictEqual(full(at('Kislev', 1)), false);
+    // Pessa'h : le premier jour (et le deuxième en diaspora) ; les six derniers jours, le demi-Hallel
+    const p = at('Nisan', 15);
+    assert.deepStrictEqual([0, 1, 2, 3, 6, 7].map(k => full(p + k)), [true, true, false, false, false, false]);
+    assert.strictEqual(full(p + 1, true), false);                      // en Israël, le deuxième jour est déjà 'Hol haMoed
+    // Chavouot, Souccot (les sept jours), Chémini Atséret et Sim'hat Torah
+    assert.strictEqual(full(at('Sivan', 6)), true);
+    for (let k = 0; k < 9; k++) assert.strictEqual(full(at('Tishri', 15 + k)), true, 'Souccot et Chémini Atséret, jour ' + (k + 1));
+    // un jour ordinaire
+    assert.strictEqual(full(at('Heshvan', 10)), false);
+});
+
+test('Hallel : les passages omis au demi-Hallel sont des blocs « Hallel complet », même quand la consigne est vocalisée', () => {
+    for (const f of ['rh-hallel', 'hm-hallel']) {
+        const segs = JSON.parse(fs.readFileSync(__dirname + '/../data/siddur/' + f + '.json', 'utf8')).segments;
+        const g = S.groups(segs);
+        assert.deepStrictEqual(g.map(x => [x.header, x.from, x.to]), [[7, 8, 8], [10, 11, 11], [23, 24, 24]], f);
+        g.forEach(x => assert.deepStrictEqual(x.atoms, ['hallelFull']));
+        assert.ok(/^לא לנו/.test(S.stripNiqqud(S.plain(S.parse(segs[8]))).trim()), 'le premier passage omis est « Lo lanou »');
+        assert.ok(/^אהבתי/.test(S.stripNiqqud(S.plain(S.parse(segs[11]))).trim()), 'le second est « Ahavti »');
+    }
+    const ctx = (y, m, d) => S.contextFor(CY.gregorianToFixed(y, m, d), false);
+    assert.strictEqual(S.evaluate(['hallelFull'], ctx(2026, 12, 6)), 'on');       // Hanouka
+    assert.strictEqual(S.evaluate(['hallelFull'], ctx(2026, 11, 11)), 'off');     // Roch 'Hodech Kislev : demi-Hallel
+    assert.deepStrictEqual(S.conditionOf('בימים שאֵין גומרים בהם את ההלל אֵין אומרים קטע זה:').atoms, ['hallelFull']);
+});
+
+test('Chema de Chabbat : « un jour de fête qui n\'est pas Chabbat, on saute ce passage » est un bloc, malgré le maqaf de « יום־טוב »', () => {
+    const segs = JSON.parse(fs.readFileSync(__dirname + '/../data/siddur/chabbat-ch-chema.json', 'utf8')).segments;
+    const g = S.groups(segs);
+    assert.deepStrictEqual(g.map(x => [x.header, x.from, x.to, x.atoms]), [[4, 5, 5, ['notYomTovWeekday']]]);
+    const ctx = (y, m, d) => S.contextFor(CY.gregorianToFixed(y, m, d), false);
+    assert.strictEqual(S.evaluate(['notYomTovWeekday'], ctx(2026, 12, 5)), 'on');    // un Chabbat ordinaire
+    assert.strictEqual(S.evaluate(['notYomTovWeekday'], ctx(2026, 9, 21)), 'off');   // Yom Kippour (lundi) : le passage est omis
+});

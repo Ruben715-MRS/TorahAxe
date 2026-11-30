@@ -59,6 +59,7 @@ function apRender() {
         group.append(label, seg, note);
         body.appendChild(group);
     });
+    if (typeof widgetThemeRender === 'function') widgetThemeRender(body);
     profileRender(body);
     ritRender(body);
     if (typeof stCardsRender === 'function') stCardsRender(body);
@@ -66,6 +67,7 @@ function apRender() {
     rdRender(body);
     fbRender(body);
     dtRender(body);
+    if (typeof simRender === 'function') simRender(body);
     abRender(body);
 }
 

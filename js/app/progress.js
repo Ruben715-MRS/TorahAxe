@@ -28,6 +28,7 @@ function progressStreakText(n) { return t(n === 1 ? 'progress.streak_one' : 'pro
 // un registre qui ne s'écrit pas ne doit jamais gêner la fin d'une partie. `xp` (facultatif) remplace le calcul d'après le score.
 function progressRecord(game, score, max, xp) {
     try {
+        if (Clock.isOn()) return '';   // simulation de moment : la série et l'expérience ne doivent pas être écrites à une fausse date
         if (!ProgressCore.GAMES[game]) return '';
         const d = progressToday();
         const before = progressStore();
