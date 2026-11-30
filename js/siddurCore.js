@@ -195,7 +195,12 @@
     // terminent pas par « : » (sauf « אומר כאן ») ne forment pas de bloc : le segment suivant n'est pas forcément à elles (« בראש חדש יש לומר כאן הלל… »).
     function onlySmall(tree) {
         var kids = tree.c.filter(function (k) { return !(k.t === 'text' && !k.v.trim()); });
-        return kids.length > 0 && kids.every(function (k) { return k.t === 'tag' && k.n === 'small'; });
+        return kids.length > 0 && kids.every(function (k) { return k.t === 'tag' && (k.n === 'small' || (k.n === 'b' && smallsOrEmpty(k))); });
+    }
+    // Un gras qui n'entoure que des consignes (ou rien) : le segment reste une consigne (« <small><b></b></small><b> <small>על הניסים…</small></b> »).
+    function smallsOrEmpty(b) {
+        var kids = b.c.filter(function (k) { return !(k.t === 'text' && !k.v.trim()); });
+        return kids.every(function (k) { return k.t === 'tag' && (k.n === 'small' || (k.n === 'b' && smallsOrEmpty(k))); });
     }
 
     // Un segment tout en gras dans la source (<b><small>…</small></b>) se lit à travers le gras.
