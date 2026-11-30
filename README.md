@@ -9,6 +9,10 @@ qui se remplit à chaque niveau réussi. Règles : `js/pathCore.js` ; questions 
 `js/pathLessons.js` ; écran : `js/app/path.js`. Le plan complet : `docs/le-chemin.md`. Les questions à faire relire par un rav :
 `docs/le-chemin-relecture.md` (`node scripts/path_review.js`).
 
+## Simulation de moment
+
+Réglages › Simulation de moment : on choisit un jour, une heure (24 h) et, en option, un lieu, et toute l'app les prend pour « maintenant » (Aujourd'hui, Zmanim, Siddour, calendrier), par exemple pour préparer Chaharit de Hanouka. L'heure est figée par défaut ; une barre « Simulation activée » avec « Revenir à aujourd'hui » reste en haut de l'écran. La série, l'expérience et le défi du jour ne sont pas enregistrés pendant la simulation ; rappels et widgets gardent le vrai moment. Horloge : `js/clockCore.js` (testée dans `tests/clockCore.test.js`) ; écran et barre : `js/app/simulation.js`.
+
 ## Widgets de l'iPhone et de l'iPad (WidgetKit)
 
 Une extension WidgetKit, `ios/App/TorahAxeWidgets` (Swift, SwiftUI), pour iOS 17 et suivants (l'app reste compatible avec iOS 15).
