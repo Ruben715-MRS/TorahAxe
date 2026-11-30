@@ -15409,7 +15409,7 @@ body[data-view-profile="religieux"] .league-btn {
 .gen-screen { padding-left: 0; padding-right: 0; }
 .gen-tools {
     position: fixed;
-    top: calc(var(--sat-fixed) + 14px);
+    top: calc(var(--sat-fixed) + 20px);   /* à la hauteur du bouton Retour (20 px) */
     right: 16px;
     z-index: 60;
     display: flex;

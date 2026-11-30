@@ -276,7 +276,7 @@ function simBarText() {
 
 // La hauteur de la barre (elle passe sur deux lignes sur un écran étroit) : les boutons fixés à la fenêtre se placent dessous (--sat-fixed, css/simulation.css).
 function simBarMeasure(bar) {
-    const h = Math.round(bar.getBoundingClientRect().height);
+    const h = bar.getBoundingClientRect().height;   // sans arrondi : les boutons fixés doivent tomber exactement sous la barre
     if (h > 0) document.documentElement.style.setProperty('--sim-bar-h', h + 'px');
 }
 
