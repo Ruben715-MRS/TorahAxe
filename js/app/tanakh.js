@@ -1220,7 +1220,7 @@ function tanakhRenderCycle() {
 }
 
 function tanakhWeekValue() {
-    const d = tanakhWeekDate || new Date();
+    const d = tanakhWeekDate || Clock.date();
     const pad = n => (n < 10 ? '0' + n : String(n));
     return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 }
@@ -1250,7 +1250,7 @@ function tanakhRenderWeek() {
     const result = tanakhCycleNode('div', 'tanakh-week-result');
     result.id = 'tool-tanakh-week-result';
     result.setAttribute('role', 'status');
-    const date = tanakhWeekDate || new Date();
+    const date = tanakhWeekDate || Clock.date();
     const israel = typeof zmStoredIsrael === 'function' && zmStoredIsrael();
     const info = HaftarotCore.sabbathInfo(TorahCore.parashaForDate(null, date, israel), tanakhHaftarot, date);
     if (!info) {
@@ -1270,7 +1270,7 @@ function tanakhRenderWeek() {
         open.id = 'tool-tanakh-week-open';
         open.onclick = () => tanakhGoParasha(info.indices[0]);
         result.appendChild(open);
-        const dayAliyah = TANAKH_DAY_ALIYAH[new Date().getDay()];
+        const dayAliyah = TANAKH_DAY_ALIYAH[Clock.date().getDay()];
         const day = tanakhCycleNode('button', 'tool-history-chip', t('tools.tanakh_week_day'));
         day.type = 'button';
         day.id = 'tool-tanakh-week-day';

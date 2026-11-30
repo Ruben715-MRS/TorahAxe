@@ -67,6 +67,7 @@ function apRender() {
     rdRender(body);
     fbRender(body);
     dtRender(body);
+    if (typeof simRender === 'function') simRender(body);
     abRender(body);
 }
 

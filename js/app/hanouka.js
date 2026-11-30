@@ -66,7 +66,7 @@ function hanoukaRender() {
     body.appendChild(hanoukaEl('p', 'han-count', t(night === 1 ? 'hanouka.count_1' : 'hanouka.count_n', { n: night })));
     body.appendChild(hanoukaEl('p', 'han-note', t('hanouka.how')));
     if (friday) body.appendChild(hanoukaEl('p', 'han-note han-warn', t('hanouka.friday')));
-    else if (new Date().getDay() === 6) body.appendChild(hanoukaEl('p', 'han-note han-warn', t('hanouka.motsei')));
+    else if (Clock.date().getDay() === 6) body.appendChild(hanoukaEl('p', 'han-note han-warn', t('hanouka.motsei')));
 
     const text = hanoukaEl('div', 'han-text');
     body.appendChild(text);

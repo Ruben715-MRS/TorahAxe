@@ -100,13 +100,14 @@ function sdEl(tag, className, text) {
 
 // --- Le jour et le lieu ------------------------------------------------------------------------------------------------------------------
 function sdReadPlace() {
+    if (Clock.place()) return Clock.place();   // lieu simulé (Réglages › Simulation de moment)
     try { return ZmanimCore.normalizePlace(JSON.parse(localStorage.getItem('zmanimPlace') || 'null')); } catch (e) { return null; }
 }
 
 // Le contexte du jour hébraïque : celui du lieu de Zmanim ; sans lieu, le jour civil de l'appareil (diaspora), et l'écran le dit.
 function sdComputeContext() {
     sdPlace = sdReadPlace();
-    const now = Date.now();
+    const now = Clock.now();
     let fixed, israel = false;
     if (sdPlace) {
         fixed = SiddurCore.hebrewDayFixed(sdPlace, now, {});
@@ -123,7 +124,7 @@ function sdComputeContext() {
 // La prière à dire maintenant : avant Minha Guedola Chaharit, jusqu'à la sortie des étoiles Minha, ensuite Arvit (après minuit jusqu'à l'aube : Arvit).
 function sdCurrentPrayer() {
     if (!sdPlace) return null;
-    const now = Date.now();
+    const now = Clock.now();
     const d = ZmanimCore.civilDateOf(sdPlace.tz, now);
     const z = ZmanimCore.zmanim(sdPlace, d.year, d.month, d.day, {});
     const r = (k) => ZmanimCore.rounded(z, k);
@@ -136,7 +137,7 @@ function sdCurrentPrayer() {
 // Entre la chkia et la sortie des étoiles : c'est déjà l'heure d'Arvit, mais le jour hébraïque (donc le contexte) n'a pas encore changé.
 function sdBetweenShkiaAndTzeit() {
     if (!sdPlace) return false;
-    const now = Date.now();
+    const now = Clock.now();
     const d = ZmanimCore.civilDateOf(sdPlace.tz, now);
     const z = ZmanimCore.zmanim(sdPlace, d.year, d.month, d.day, {});
     const shkia = ZmanimCore.rounded(z, 'shkia'), tzeit = ZmanimCore.rounded(z, 'tzeit');
@@ -328,7 +329,7 @@ function sdIsShabbatSection(id) {
 
 // Le jour civil de l'appareil ou du lieu (fixe).
 function sdCivilFixed() {
-    const now = Date.now();
+    const now = Clock.now();
     const d = sdPlace ? ZmanimCore.civilDateOf(sdPlace.tz, now) : { year: new Date(now).getFullYear(), month: new Date(now).getMonth() + 1, day: new Date(now).getDate() };
     return CalendarYearCore.gregorianToFixed(d.year, d.month, d.day);
 }
@@ -436,7 +437,7 @@ function sdSeasonItems(ctx) {
     if (!f.yomTov && civilWeekday === 5 && !f.shabbat) {
         let when = '';
         if (sdPlace) {
-            const d = ZmanimCore.civilDateOf(sdPlace.tz, Date.now());
+            const d = ZmanimCore.civilDateOf(sdPlace.tz, Clock.now());
             const s = ZmanimCore.shabbatOf(sdPlace, d.year, d.month, d.day, zmStoredOpts());
             if (s && s.candles !== null) when = 'Bougies à ' + ZmanimCore.formatTime(s.candles, sdPlace.tz, 'fr') + ' : ';
         }
@@ -463,7 +464,7 @@ function sdSeasonItems(ctx) {
     const upcoming = [['Pessa\'h', next('Nisan', 15)], ['Chavouot', next('Sivan', 6)], ['Souccot', toTishri]].filter(x => x[1] > 0 && x[1] <= 15)[0];
     if (festival) add('g:regalim', 'Amida, Moussaf et mizmorim : ' + festival);
     else if (upcoming) add('g:regalim', upcoming[0] + (upcoming[1] === 1 ? ' : demain' : ' : dans ' + upcoming[1] + ' jours'));
-    const lev = sdPlace ? zmLevanaInfo(sdPlace, ZmanimCore.civilDateOf(sdPlace.tz, Date.now()), h, zmStoredOpts()) : null;
+    const lev = sdPlace ? zmLevanaInfo(sdPlace, ZmanimCore.civilDateOf(sdPlace.tz, Clock.now()), h, zmStoredOpts()) : null;
     if (lev) add('s:birkat-halevana', lev);
     return out;
 }
@@ -787,7 +788,7 @@ function sdOpenGroup(groupId) {
 
 function sdArvitTime() {
     if (!sdPlace) return '';
-    const d = ZmanimCore.civilDateOf(sdPlace.tz, Date.now());
+    const d = ZmanimCore.civilDateOf(sdPlace.tz, Clock.now());
     const ms = ZmanimCore.rounded(ZmanimCore.zmanim(sdPlace, d.year, d.month, d.day, zmStoredOpts()), 'tzeit');
     return ms === null ? '' : 'dès ' + ZmanimCore.formatTime(ms, sdPlace.tz, 'fr');
 }

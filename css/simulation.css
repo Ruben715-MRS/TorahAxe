@@ -1,0 +1,44 @@
+/* Simulation de moment : la barre « Simulation activée » (js/app/simulation.js) et la section de Réglages. */
+
+/* La barre est un enfant de <body> (colonne flex) : les écrans se placent dessous, rien n'est caché. Elle porte elle-même la zone de sécurité du haut. */
+.sim-bar {
+    flex: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    padding: calc(env(safe-area-inset-top, 0px) + 6px) 12px 6px;
+    background: #b45309;
+    color: #fff;
+    font-size: 13px;
+    line-height: 1.3;
+    position: relative;
+    z-index: 60;
+}
+.sim-bar.hidden { display: none; }
+.sim-bar-text { font-weight: 700; flex: 1 1 220px; min-width: 0; }
+.sim-bar-actions { display: flex; gap: 8px; flex: none; }
+.sim-bar-btn {
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    background: transparent;
+    color: #fff;
+    border-radius: 9999px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.sim-bar-back { background: #fff; color: #7c2d12; border-color: #fff; }
+
+/* La barre porte déjà la zone de sécurité : les écrans n'ajoutent plus la leur (sinon un vide sous la barre). */
+html.sim-on { --sat: 0px; }
+
+.sim-row { display: flex; gap: 8px; }
+.sim-row .sim-input { flex: 1 1 0; min-width: 0; }
+.sim-input { width: 100%; box-sizing: border-box; }
+.sim-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.sim-btn { flex: 1 1 140px; padding: 10px 16px; font-size: 14px; }
+.sim-btn-alt { background: transparent; color: var(--text-dark); border: 1px solid var(--rule); }
+.sim-steps { margin-top: 4px; }
+.sim-steps .sim-btn { flex: 1 1 70px; padding: 8px 6px; }

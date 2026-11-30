@@ -31,7 +31,7 @@ function perDay() {
             return { fixed: d.ctx.fixed, israel: d.israel };
         }
     } catch (e) { /* on se rabat sur l'appareil */ }
-    const d = new Date();
+    const d = Clock.date();
     return { fixed: CalendarYearCore.gregorianToFixed(d.getFullYear(), d.getMonth() + 1, d.getDate()), israel: typeof profileIsrael === 'function' ? profileIsrael(null) : false };
 }
 

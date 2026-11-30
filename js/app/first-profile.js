@@ -51,6 +51,8 @@ function profileDomicileGuess() {
 
 // Israël (vrai) ou diaspora (faux) pour les jours de fête, la paracha et la prière : le domicile s'il est choisi, sinon le lieu (comme avant).
 function profileIsrael(place) {
+    // Un lieu simulé (Réglages › Simulation de moment) décide seul : Israël ou diaspora, quel que soit le domicile du profil.
+    if (Clock.place()) return ZmanimCore.inIsrael(Clock.place());
     return ProfileCore.isIsrael(profileDomicile(), place ? ZmanimCore.inIsrael(place) : false);
 }
 

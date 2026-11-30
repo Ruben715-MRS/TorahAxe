@@ -759,7 +759,7 @@ function niddaCalculator() {
         grid.setAttribute('role', 'table');
         grid.setAttribute('aria-label', t('nidda.cal_title'));
         ['D', 'L', 'M', 'M', 'J', 'V', 'S'].forEach(l => { const c = document.createElement('div'); c.className = 'nidda-cal-dow'; c.setAttribute('role', 'columnheader'); c.textContent = l; grid.appendChild(c); });
-        const today = new Date();
+        const today = Clock.date();
         const todayIso = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
         NiddaCore.monthGrid(calMonth.y, calMonth.m, marks).forEach(week => week.forEach(cell => {
             const c = document.createElement('div');

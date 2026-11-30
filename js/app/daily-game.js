@@ -136,7 +136,7 @@ function dailygameFinish() {
     // Le premier défi terminé du jour est enregistré ; un défi rejoué ne change rien.
     const before = dailygameStore();
     const after = DailyGameCore.record(before, dailygame);
-    const first = !!after.days[dailygame.key] && !before.days[dailygame.key];
+    const first = !!after.days[dailygame.key] && !before.days[dailygame.key] && !Clock.isOn();   // en simulation de moment : rien n'est enregistré
     if (first) QuizUI.savePrefs(DAILYGAME_KEY, after);
     QuizUI.finish('dailygame', dailygame, 'daily', t(first ? 'dailygame.recorded' : 'dailygame.not_recorded'));
 }
