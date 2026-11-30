@@ -1179,6 +1179,7 @@ const SD_READING_NAMES = { rc: 'Roch \'Hodech', fast: 'Jeûne public (Vayé\'hal
 let sdWeekday = null;
 let sdParashot = null;     // data/torah/parashot.json : le nom des parachiot
 let sdSpecial = null;      // data/torah/special-readings.json : les lectures des jours particuliers (Hanouka : les Nessiim, jour après jour)
+let sdShabbatHan = null;   // data/torah/shabbat-hanouka.json : la lecture du Chabbat Hanouka (paracha en sept montées, puis les Nessiim du jour)
 let sdChm = null;          // data/torah/chol-hamoed.json : les lectures de 'Hol HaMoèd (Souccot, Pessa'h), selon le jour de la semaine et le lieu
 const sdBookCache = {};
 function sdLoadBook(n) {
@@ -1209,21 +1210,22 @@ function sdOpenReading() {
     if (typeof TorahReadingCore === 'undefined') return;
     sdSheet('Lecture de la Torah', (body) => {
         body.appendChild(sdEl('p', 'tool-small', t('tools.sd_loading')));
-        const load = sdWeekday && sdSpecial && sdChm ? Promise.resolve(sdWeekday) : Promise.all([sdFetchJson('data/torah/weekday.json'), sdFetchJson('data/torah/parashot.json'), sdFetchJson('data/torah/special-readings.json'), sdFetchJson('data/torah/chol-hamoed.json')]).then(([w, p, s, c]) => { sdParashot = p; sdSpecial = s; sdChm = c; return (sdWeekday = w); });
+        const load = sdWeekday && sdSpecial && sdChm && sdShabbatHan ? Promise.resolve(sdWeekday) : Promise.all([sdFetchJson('data/torah/weekday.json'), sdFetchJson('data/torah/parashot.json'), sdFetchJson('data/torah/special-readings.json'), sdFetchJson('data/torah/chol-hamoed.json'), sdFetchJson('data/torah/shabbat-hanouka.json')]).then(([w, p, s, c, h]) => { sdParashot = p; sdSpecial = s; sdChm = c; sdShabbatHan = h; return (sdWeekday = w); });
         load.then(data => {
             const israel = !!(sdCtx && sdCtx.israel);
             const next = TorahReadingCore.nextReading(sdCtx.fixed, israel);
             toolClear(body);
             if (!next) { body.appendChild(sdEl('p', 'sd-info', 'Pas de lecture de la Torah dans les jours qui viennent.')); return; }
             const r = next.reading;
-            const parasha = r.kind === 'parasha' && sdParashot ? sdParashot.parashot[r.parasha] : null;
+            const parasha = (r.kind === 'parasha' || r.shabbat) && sdParashot && r.parasha !== undefined && r.parasha !== null ? sdParashot.parashot[r.parasha] : null;
             const head = sdEl('div', 'sd-reading-head');
-            const title = r.kind === 'parasha' ? 'Paracha ' + (parasha ? parasha.fr : '') : r.kind === 'hanukkah' ? 'Hanouka, ' + (r.day === 1 ? '1er' : r.day + 'e') + ' jour' + (r.day === 6 || r.rc ? ' (Roch \'Hodech)' : '') : r.kind === 'cholHamoed' ? sdChmTitle(r) : SD_READING_NAMES[r.kind];
+            const title = r.kind === 'parasha' ? 'Paracha ' + (parasha ? parasha.fr : '') : r.kind === 'hanukkah' ? (r.shabbat ? 'Chabbat Hanouka, ' : 'Hanouka, ') + (r.day === 1 ? '1er' : r.day + 'e') + ' jour' + (r.day === 6 || r.rc ? ' (Roch \'Hodech)' : '') : r.kind === 'cholHamoed' ? sdChmTitle(r) : SD_READING_NAMES[r.kind];
             head.appendChild(sdEl('p', 'sd-reading-title', title));
             if (parasha) { const he = sdEl('p', 'sd-reading-he', 'פרשת ' + parasha.he); he.lang = 'he'; he.dir = 'rtl'; head.appendChild(he); }
+            if (parasha && r.shabbat) head.appendChild(sdEl('p', 'sd-reading-when', 'Paracha ' + parasha.fr + '.'));
             if (next.fixed !== sdCtx.fixed) head.appendChild(sdEl('p', 'sd-reading-when', 'Pas de lecture aujourd\'hui. Prochaine lecture : ' + sdCivilLabel(next.fixed) + '.'));
             body.appendChild(head);
-            const list = TorahReadingCore.aliyot(r, data, { special: sdSpecial, cholHamoed: sdChm });
+            const list = TorahReadingCore.aliyot(r, data, { special: sdSpecial, cholHamoed: sdChm, shabbatHanukkah: sdShabbatHan });
             if (!list) { body.appendChild(sdEl('p', 'sd-info', 'La lecture de ' + SD_READING_NAMES[r.kind] + ' n\'est pas encore dans l\'application.')); return; }
             return Promise.all([...new Set(list.map(a => a.book))].map(n => sdLoadBook(n).then(bk => [n, bk]))).then(entries => {
                 const books = new Map(entries);
@@ -1248,9 +1250,12 @@ function sdOpenReading() {
                 body.appendChild(text);
                 if (r.kind === 'hanukkah') {
                     // Roch 'Hodech et Hanouka : deux Sifré Torah ; la note de data/torah/special-readings.json explique qui lit quoi.
-                    const item = sdSpecial && sdSpecial.items ? sdSpecial.items.filter(it => it.id === TorahReadingCore.hanukkahItemId(r))[0] : null;
-                    ((item && item.notes) || []).forEach(n => body.appendChild(sdEl('p', 'sd-info', n)));
-                    body.appendChild(sdEl('p', 'sd-ix-note', 'Les Nessiim (Nombres 7), un jour après l\'autre : montées d\'après Hebcal et le Houmach Artscroll ; texte du Tanakh de l\'application (tanach.us). À vérifier sur un Houmach.'));
+                    const itemId = r.shabbat ? 'chabbat-hanouca-1' : TorahReadingCore.hanukkahItemId(r);
+                    const item = sdSpecial && sdSpecial.items ? sdSpecial.items.filter(it => it.id === itemId)[0] : null;
+                    // Le Chabbat : avec Roch 'Hodech, la note des trois Sifré Torah remplace celle des deux Sifré Torah ; sans Roch 'Hodech, seule celle des deux s'affiche.
+                    ((item && item.notes) || []).filter(n => (r.shabbat && r.rc) ? !/^On sort deux/.test(n) : (r.shabbat ? !/^Si Roch/.test(n) : true)).forEach(n => body.appendChild(sdEl('p', 'sd-info', n)));
+                    if (r.shabbat) body.appendChild(sdEl('p', 'sd-info', 'La haftara est dans « Explorer › Lectures ».'));
+                    body.appendChild(sdEl('p', 'sd-ix-note', (r.shabbat ? 'La paracha de la semaine, puis les Nessiim du jour (Nombres 7) en maftir : montées d\'après Hebcal ; ' : 'Les Nessiim (Nombres 7), un jour après l\'autre : montées d\'après Hebcal et le Houmach Artscroll ; ') + 'texte du Tanakh de l\'application (tanach.us). À vérifier sur un Houmach.'));
                 } else if (r.kind === 'cholHamoed') {
                     if (r.shabbat) body.appendChild(sdEl('p', 'sd-info', 'Chabbat : sept montées dans le premier Séfer Torah ; le maftir lit dans le second le sacrifice de Moussaf du jour de la fête. La haftara est dans « Explorer › Lectures ».'));
                     else body.appendChild(sdEl('p', 'sd-info', r.festival === 'pesach'

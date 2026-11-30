@@ -33,13 +33,13 @@ test('les jours particuliers remplacent la lecture de la paracha', () => {
 
 test('Hanouka : le jour (1 à 8) et les Nessiim de chaque jour, d\'après special-readings.json', () => {
     const special = require('../data/torah/special-readings.json');
-    assert.strictEqual(R.readingFor(F(2026, 12, 5), false).kind, 'none');   // 25 Kislev 5787, 1er jour, un samedi : pas de lecture de semaine
+    assert.strictEqual(R.readingFor(F(2026, 12, 5), false).shabbat, true);  // 25 Kislev 5787, 1er jour, un samedi : la lecture de Chabbat Hanouka (test plus bas)
     const d2 = R.readingFor(F(2026, 12, 6), false);                         // dimanche 26 Kislev : 2e jour
     assert.deepStrictEqual([d2.kind, d2.day, d2.rc], ['hanukkah', 2, false]);
     const a2 = R.aliyot(d2, data, { special });
     assert.strictEqual(a2.length, 3);
     assert.deepStrictEqual(a2[0], { book: 4, c1: 7, v1: 18, c2: 7, v2: 20 });
-    assert.strictEqual(R.readingFor(F(2026, 12, 12), false).kind, 'none');  // le 8e jour tombe un samedi
+    assert.strictEqual(R.readingFor(F(2026, 12, 12), false).shabbat, true); // le 8e jour tombe un samedi
     assert.deepStrictEqual(R.aliyot({ kind: 'hanukkah', day: 8, rc: false }, data, { special })[2], { book: 4, c1: 7, v1: 60, c2: 8, v2: 4 });   // le 8e jour va jusqu'en Nombres 8:4
 });
 
@@ -120,4 +120,52 @@ test('Chabbat \'Hol HaMoèd : sept montées d\'Exode 33:12-34:26, puis le maftir
     assert.deepStrictEqual([il[7].v1, il[7].v2], [26, 31]);
     // Un Chabbat ordinaire n'a toujours pas de lecture de semaine.
     assert.strictEqual(R.readingFor(F(2026, 11, 21), false).kind, 'none');
+});
+
+test('Chabbat Hanouka : la paracha en sept montées, puis les Nessiim du jour (data/torah/shabbat-hanouka.json)', () => {
+    const sh = require('../data/torah/shabbat-hanouka.json');
+    // Samedi 5 décembre 2026 : 25 Kislev, 1er jour, Vayéchev ; Nombres 7:1-17 en maftir.
+    const d1 = R.readingFor(F(2026, 12, 5), false);
+    assert.deepStrictEqual([d1.kind, d1.shabbat, d1.day, d1.rc], ['hanukkah', true, 1, false]);
+    assert.strictEqual(d1.parasha, Sedra.parashaOfShabbat(F(2026, 12, 5), false)[0]);
+    const a1 = R.aliyot(d1, data, { shabbatHanukkah: sh });
+    assert.strictEqual(a1.length, 8);
+    assert.deepStrictEqual([a1[0].book, a1[0].c1, a1[0].v1], [1, 37, 1]);
+    assert.deepStrictEqual([a1[7].book, a1[7].c1, a1[7].v1, a1[7].c2, a1[7].v2], [4, 7, 1, 7, 17]);
+    // Samedi 12 décembre 2026 : 8e jour, Mikets ; maftir Nombres 7:54-8:4.
+    const d8 = R.readingFor(F(2026, 12, 12), false);
+    assert.strictEqual(d8.day, 8);
+    const a8 = R.aliyot(d8, data, { shabbatHanukkah: sh });
+    assert.deepStrictEqual([a8[0].c1, a8[0].v1, a8[6].c2, a8[6].v2], [41, 1, 44, 17]);
+    assert.deepStrictEqual([a8[7].c1, a8[7].v1, a8[7].c2, a8[7].v2], [7, 54, 8, 4]);
+    // Chabbat Hanouka et Roch 'Hodech (30 Kislev 5800, 17 décembre 2039) : 7e montée = Nombres 28:9-15 (troisième Séfer Torah), puis les Nessiim du 6e jour.
+    const rc = R.readingFor(F(2039, 12, 17), false);
+    assert.deepStrictEqual([rc.day, rc.rc], [6, true]);
+    const ar = R.aliyot(rc, data, { shabbatHanukkah: sh });
+    assert.strictEqual(ar.length, 8);
+    assert.deepStrictEqual([ar[6].book, ar[6].c1, ar[6].v1, ar[6].v2], [4, 28, 9, 15]);
+    assert.deepStrictEqual([ar[7].c1, ar[7].v1, ar[7].c2, ar[7].v2], [7, 42, 7, 47]);
+    // Sans les données : rien. Un jour de semaine de Hanouka garde sa lecture des Nessiim.
+    assert.strictEqual(R.aliyot(d1, data, {}), null);
+    assert.strictEqual(R.readingFor(F(2026, 12, 6), false).shabbat, undefined);
+});
+
+test('Chabbat Hanouka : chaque Chabbat de Hanouka de 46 ans a sa lecture (Israël et diaspora), avec la bonne paracha', () => {
+    const sh = require('../data/torah/shabbat-hanouka.json');
+    let n = 0;
+    for (const israel of [false, true]) {
+        for (let y = 5785; y <= 5830; y++) {
+            const start = CY.hebrewToFixed(y, 'Kislev', 25);
+            for (let d = 0; d < 8; d++) {
+                const r = R.readingFor(start + d, israel);
+                if (!r.shabbat) continue;
+                const list = R.aliyot(r, data, { shabbatHanukkah: sh });
+                assert.ok(list && list.length === 8, JSON.stringify(r));
+                assert.ok(list[0].c1 === 37 || list[0].c1 === 41, 'Vayéchev (37) ou Mikets (41) : ' + list[0].c1);
+                assert.strictEqual(r.parasha === Sedra.parashaOfShabbat(start + d, israel)[0], true);
+                n++;
+            }
+        }
+    }
+    assert.ok(n >= 100, 'Chabbatot vérifiés : ' + n);
 });

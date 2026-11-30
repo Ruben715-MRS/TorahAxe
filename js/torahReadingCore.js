@@ -4,7 +4,7 @@
 // Données : data/torah/weekday.json (scripts/build_weekday_readings.py, d'après Hebcal) : les trois montées du lundi et du jeudi pour
 // chaque paracha, et les lectures des jours particuliers (Roch 'Hodech, jeûne public, Pourim, 9 Av). Le lundi et le jeudi, on lit le début
 // de la paracha du Chabbat qui vient (ou de la prochaine paracha lue, si ce Chabbat est une fête). Hanouka et 'Hol hamoèd ont leurs propres
-// lectures : celles de Hanouka sont dans data/torah/special-readings.json (les offrandes des Nessiim, un jour après l'autre) ; celles de 'Hol hamoèd de Souccot et de Pessa'h, dans data/torah/chol-hamoed.json (scripts/build_chol_hamoed.mjs : selon le jour de la semaine où la fête commence, Israël ou diaspora). Contenu halakhique : **à relire**. Testé dans tests/torahReadingCore.test.js.
+// lectures : celles de Hanouka sont dans data/torah/special-readings.json (les offrandes des Nessiim, un jour après l'autre) ; celles du Chabbat Hanouka dans data/torah/shabbat-hanouka.json (scripts/build_shabbat_hanouka.mjs) ; celles de 'Hol hamoèd de Souccot et de Pessa'h, dans data/torah/chol-hamoed.json (scripts/build_chol_hamoed.mjs : selon le jour de la semaine où la fête commence, Israël ou diaspora). Contenu halakhique : **à relire**. Testé dans tests/torahReadingCore.test.js.
 
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./siddurCore.js'), require('./sedraCore.js'), require('./calendarYearCore.js'));
@@ -38,10 +38,14 @@
     }
 
     // La lecture du jour hébraïque `fixed` : { kind, parasha?, special? }. kind : 'parasha' (lundi, jeudi), 'rc', 'fast', 'purim', 'tishaBav'
-    // (lectures de la Torah du matin), 'hanukkah' (avec `day` : 1 à 8, et `rc` : Roch 'Hodech Tévet ce jour-là), 'cholHamoed' (avec `festival` : 'sukkot' ou 'pesach', `israel`, `dow15` : le jour de la semaine du 15 (0 = dimanche), `day` : le jour du mois hébraïque, `shabbat` : vrai le Chabbat 'Hol HaMoèd, avec sept montées et le maftir) ou 'none'.
+    // (lectures de la Torah du matin), 'hanukkah' (avec `day` : 1 à 8, et `rc` : Roch 'Hodech Tévet ce jour-là ; `shabbat` : vrai le Chabbat Hanouka, avec `parasha`), 'cholHamoed' (avec `festival` : 'sukkot' ou 'pesach', `israel`, `dow15` : le jour de la semaine du 15 (0 = dimanche), `day` : le jour du mois hébraïque, `shabbat` : vrai le Chabbat 'Hol HaMoèd, avec sept montées et le maftir) ou 'none'.
     function readingFor(fixed, israel) {
         var ctx = S.contextFor(fixed, israel), f = ctx.flags;
         if (f.shabbat && f.ch) return chmReading(ctx, israel);   // Chabbat 'Hol HaMoèd : sept montées, puis le maftir
+        if (f.shabbat && f.hanukkah) {                            // Chabbat Hanouka : la paracha, puis les Nessiim du jour dans un second Séfer Torah
+            var sp = Sedra.parashaOfShabbat(fixed, israel);
+            return { kind: 'hanukkah', shabbat: true, day: hanukkahDay(ctx), rc: !!f.rc, parasha: sp && sp.length ? sp[0] : null };
+        }
         if (f.shabbat || f.yomTov) return { kind: 'none' };
         if (f.hanukkah) return { kind: 'hanukkah', day: hanukkahDay(ctx), rc: !!f.rc };
         if (f.ch || f.hoshanaRabba) return chmReading(ctx, israel);
@@ -60,7 +64,7 @@
     }
 
     // Les montées : [{ book, c1, v1, c2, v2 }] ; null si la lecture n'est pas dans les données. `extra` : { special: data/torah/special-readings.json (Hanouka),
-    // cholHamoed: data/torah/chol-hamoed.json ('Hol HaMoèd) }. Le livre peut changer d'une montée à l'autre (Pessa'h : trois montées de l'Exode, la quatrième dans le second Séfer Torah, en Nombres).
+    // cholHamoed: data/torah/chol-hamoed.json ('Hol HaMoèd), shabbatHanukkah: data/torah/shabbat-hanouka.json (Chabbat Hanouka : sept montées de la paracha, puis le maftir) }. Le livre peut changer d'une montée à l'autre (Pessa'h : trois montées de l'Exode, la quatrième dans le second Séfer Torah, en Nombres).
     // Quand Roch 'Hodech tombe un jour de Hanouka (6e jour, et 7e si Kislev a 30 jours), la liste donne d'abord les trois montées de Roch 'Hodech, puis, dans le second Séfer Torah, les Nessiim du jour (4e montée).
     function aliyot(reading, data, extra) {
         var special = extra && extra.special;
@@ -69,6 +73,10 @@
             var days = chm ? chm[reading.israel ? 'israel' : 'diaspora'][reading.dow15] : null;
             var list = days ? days[reading.day] : null;
             return list ? list.map(function (r) { return { book: r[0], c1: r[1], v1: r[2], c2: r[3], v2: r[4] }; }) : null;
+        }
+        if (reading.kind === 'hanukkah' && reading.shabbat) {
+            var sh = extra && extra.shabbatHanukkah ? extra.shabbatHanukkah.days[reading.day + '|' + (reading.rc ? 'rc' : '-')] : null;
+            return sh ? sh.map(function (r) { return { book: r[0], c1: r[1], v1: r[2], c2: r[3], v2: r[4] }; }) : null;
         }
         if (reading.kind === 'hanukkah') {
             var item = special && special.items ? special.items.filter(function (it) { return it.id === hanukkahItemId(reading); })[0] : null;
