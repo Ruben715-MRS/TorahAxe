@@ -134,12 +134,20 @@ function simRender(body) {
     date.value = d.date;
     date.setAttribute('aria-label', 'Jour simulé');
     date.onchange = () => { d.date = date.value; };
-    const time = simEl('input', 'tool-input sim-input');
-    time.type = 'time';
-    time.value = d.time;
-    time.setAttribute('aria-label', 'Heure simulée');
-    time.onchange = () => { d.time = time.value; };
-    row.append(date, time);
+    // L'heure : deux listes en 24 h (le sélecteur d'heure du navigateur suit ses propres réglages et peut afficher AM/PM).
+    const tm = /^(\d{1,2}):(\d{2})$/.exec(d.time) || ['', '9', '00'];
+    const hourSel = simEl('select', 'tool-input sim-input sim-time');
+    hourSel.setAttribute('aria-label', 'Heure simulée : heures');
+    for (let h = 0; h < 24; h++) hourSel.appendChild(Object.assign(simEl('option', '', simPad(h)), { value: simPad(h) }));
+    hourSel.value = simPad(+tm[1]);
+    const minSel = simEl('select', 'tool-input sim-input sim-time');
+    minSel.setAttribute('aria-label', 'Heure simulée : minutes');
+    for (let m = 0; m < 60; m++) minSel.appendChild(Object.assign(simEl('option', '', simPad(m)), { value: simPad(m) }));
+    minSel.value = tm[2];
+    const setTime = () => { d.time = hourSel.value + ':' + minSel.value; };
+    hourSel.onchange = setTime;
+    minSel.onchange = setTime;
+    row.append(date, hourSel, simEl('span', 'sim-colon', ':'), minSel);
     simGroup(body, 'Jour et heure', row, 'L\'heure est celle du lieu choisi plus bas (par défaut, votre lieu des Zmanim, sinon celle de l\'appareil).');
 
     // Aller à une fête

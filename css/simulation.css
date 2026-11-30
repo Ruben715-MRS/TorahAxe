@@ -6,7 +6,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
+    text-align: center;
     gap: 6px 12px;
     padding: calc(env(safe-area-inset-top, 0px) + 6px) 12px 6px;
     background: #b45309;
@@ -17,8 +18,8 @@
     z-index: 60;
 }
 .sim-bar.hidden { display: none; }
-.sim-bar-text { font-weight: 700; flex: 1 1 220px; min-width: 0; }
-.sim-bar-actions { display: flex; gap: 8px; flex: none; }
+.sim-bar-text { font-weight: 700; flex: 1 1 100%; min-width: 0; }
+.sim-bar-actions { display: flex; justify-content: center; gap: 8px; flex: 1 1 100%; }
 .sim-bar-btn {
     border: 1px solid rgba(255, 255, 255, 0.7);
     background: transparent;
@@ -42,3 +43,6 @@ html.sim-on { --sat: 0px; }
 .sim-btn-alt { background: transparent; color: var(--text-dark); border: 1px solid var(--rule); }
 .sim-steps { margin-top: 4px; }
 .sim-steps .sim-btn { flex: 1 1 70px; padding: 8px 6px; }
+.sim-row { align-items: center; }
+.sim-row .sim-time { flex: 0 0 64px; }
+.sim-colon { font-weight: 700; }
