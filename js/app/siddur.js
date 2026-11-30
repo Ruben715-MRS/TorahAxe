@@ -1905,6 +1905,7 @@ const sdFewVowels = s => { const v = (s.match(/[\u05B0-\u05BD\u05BF-\u05C7]/g) |
 const SD_INLINE_RUBRICS = {
     'ואומר בלחש': 'À voix basse', 'בלחש': 'À voix basse', 'בקול': 'À voix haute', 'יפסיק מעט': 'On marque une courte pause',
     'בקטע זה המילים בארמית נאמרות בלחש': 'Dans ce passage, les mots en araméen se disent à voix basse',
+    'בחזרת הש"ץ כשהוא אומר מודים, הקהל אומרים': 'Pendant la répétition de l\'officiant, l\'assemblée dit',
     'שתי פעמים': 'Deux fois', 'ב\' פעמים': 'Deux fois', 'ג"פ': 'Trois fois', 'ג\' פעמים': 'Trois fois',
     'קהל': 'Assemblée', 'הקהל': 'L\'assemblée', 'חזן': 'Officiant', 'אבל': 'Endeuillé', 'קהל וחזן': 'Assemblée et officiant', 'קהל ואבל': 'Assemblée et endeuillé',
     'והקהל עונים': 'L\'assemblée répond', 'ועונים הקהל': 'L\'assemblée répond', 'הקהל עונים': 'L\'assemblée répond', 'והציבור עונים': 'L\'assemblée répond',
@@ -2489,6 +2490,22 @@ function sdMinyanRange(bares, i) {
     }
     return null;
 }
+// « Modim dérabbanan » : le livre écrit le titre « מודים דרבנן » (déjà dit par le nom du bloc) puis la consigne dans le même segment que le texte. On ne garde que la consigne
+// (traduite), suivie d'un retour à la ligne.
+function sdModimTree(tree) {
+    const fix = (n) => {
+        if (n.t !== 'tag') return n;
+        const kids = (n.c || []).map(fix), out = [];
+        for (let i = 0; i < kids.length; i++) {
+            const k = kids[i], nx = kids[i + 1];
+            if (k.t === 'text' && k.v.trim() === 'מודים דרבנן' && nx && nx.t === 'tag' && nx.n === 'small') continue;
+            out.push(k);
+            if (k.t === 'tag' && k.n === 'small' && /הקהל אומרים:?\s*$/.test(SiddurCore.plain(k)) && i > 0 && kids[i - 1].t === 'text' && kids[i - 1].v.trim() === 'מודים דרבנן') out.push({ t: 'tag', n: 'br', c: [] });
+        }
+        return Object.assign({}, n, { c: out });
+    };
+    return fix(tree);
+}
 // Le texte d'un Kaddich, présenté comme dans le Maguen Avot : le texte coule (justifié), on ne va à la ligne qu'aux endroits où l'assemblée répond « Amen »
 // (les crochets « [אמן] » du livre, qu'on ne montre pas) et avant la suite « Vé-yichtabbah… » ; les phrases d'une même ligne restent à la suite les unes des autres.
 // Un Kaddich sans crochets : on va à la ligne après chaque phrase d'au moins trois mots.
@@ -3058,7 +3075,8 @@ function sdRenderSection(section) {
         if (role) { const r = sdEl('p', 'sd-role is-' + role, SD_ROLES[role]); r.lang = 'fr'; return r; }
         const kad = inKaddich(i);
         const fr = kad ? sdKaddichFr(frOf(i)) : frOf(i);
-        let el = sdRenderSegment(kad ? sdKaddichTree(trees[i]) : trees[i], i, fr);
+        const modim = /^מודים דרבנן/.test(bares[i]) && trees[i].c.length && /הקהל אומרים/.test(bares[i]);
+        let el = sdRenderSegment(kad ? sdKaddichTree(trees[i]) : modim ? sdModimTree(trees[i]) : trees[i], i, fr);
         if (amida && sdPrefs.jx && /^(אדני שפתי|ברוך אתה .*אלהינו ואלהי אבותינו)/.test(bares[i])) {
             if (el.matches('.sd-seg')) { const holder = sdEl('div', 'sd-segbox'); holder.appendChild(el); el = holder; }
             Array.prototype.slice.call(el.querySelectorAll('.sd-seg')).forEach(sdJuxta);
