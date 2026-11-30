@@ -1778,7 +1778,9 @@ function sdRenderNodes(nodes, parent, skipMark) {
 // La variante du jour est en taille normale dans un bloc doré ; une variante qui ne s'applique pas est repliée sur une ligne (son nom en
 // français et ses premiers mots), avec, s'il y en a une, la règle en cas d'erreur. Les consignes du livre (hébreu sans voyelles) sont montrées
 // par leur traduction française (data/siddur/fr/). Rien n'est supprimé : tout se déplie, et « Tout afficher » montre tout comme le livre.
-const SD_HAS_NIQQUD = /[ְ-ׇ]/;
+const SD_HAS_NIQQUD = /[\u05B0-\u05BD\u05BF-\u05C7]/;      // sans le maqaf « ־ » (trait d'union : une consigne qui en a une reste une consigne)
+// Une consigne qui cite quelques mots vocalisés (un Nom divin, un verset) : peu de voyelles par rapport aux lettres.
+const sdFewVowels = s => { const v = (s.match(/[\u05B0-\u05BD\u05BF-\u05C7]/g) || []).length, l = (s.match(/[א-ת]/g) || []).length; return l > 0 && v / l < 0.15; };
 // Les consignes courtes restées dans une ligne de prière (« ואומר בלחש », « קהל: », « ג״פ »…) : leur traduction française. Clé : l'hébreu sans parenthèses,
 // guillemets normalisés, sans « : » final (on le remet). Ce que la liste ne connaît pas reste en hébreu.
 const SD_INLINE_RUBRICS = {
@@ -1792,6 +1794,10 @@ const SD_INLINE_RUBRICS = {
     'משתחוה בברוך וזוקף בשם': 'On s\'incline à « Baroukh » et l\'on se redresse au Nom',
     'האומרים קדיש פוסעים שלוש פסיעות לאחור': 'Ceux qui disent le Kaddich font trois pas en arrière',
     'ויש המוסיפים': 'Certains ajoutent', 'וי"א גם': 'Certains disent aussi', 'או': 'ou',
+    'יקבץ הציציות בידו השמאלית וישימן כנגד לבו': 'On rassemble les tsitsit de la main gauche et on les place contre son cœur',
+    'יסתכל בציציות שבידיו, יעבירם על גבי עיניו וינשקם – שתי פעמים': 'On regarde les tsitsit qu\'on tient, on les passe sur les yeux et on les embrasse, deux fois',
+    'יעביר הציציות על גבי עיניו וינשקם': 'On passe les tsitsit sur les yeux et on les embrasse', 'ידגיש את האות ז': 'On insiste sur le zaïn',
+    'כשאומר לעד ינשק הציציות שבידיו, יעבירם על גבי עיניו ויניחם מידיו': 'En disant « à jamais », on embrasse les tsitsit, on les passe sur les yeux et on les lâche',
     'בחו"ל': 'En diaspora', 'בחוץ לארץ מוסיפים': 'En diaspora, on ajoute'
 };
 function sdInlineRubricFr(he) {
@@ -1894,6 +1900,20 @@ function sdVarBlock(atoms, label, bodyText, fill, forced) {
     return box;
 }
 
+// La bénédiction finale du Hallel (« … Mélekh méhoulal bétichbahot ») selon le rite : qui la dit, et quand.
+const SD_HALLEL_FINAL = {
+    sefarade: 'Usage séfarade : seul l\'officiant dit cette bénédiction finale, à voix haute, pour l\'assemblée, qui répond « Amen ». Elle se dit au Hallel complet ; au demi-Hallel (Roch \'Hodech…), on ne la dit pas.',
+    ashkenaze: 'Usage ashkénaze : chacun dit cette bénédiction finale, même en priant seul.',
+    habad: 'Usage \'Habad : on dit cette bénédiction finale aussi les jours de demi-Hallel (Roch \'Hodech, \'Hol haMoed Pessa\'h).'
+};
+function sdHallelFinalNote(rite) {
+    const p = sdEl('p', 'sd-origin sd-hallel-final', '');
+    p.appendChild(sdEl('strong', '', 'Bénédiction finale · '));
+    p.appendChild(document.createTextNode(SD_HALLEL_FINAL[rite]));
+    p.lang = 'fr';
+    return p;
+}
+
 // Une consigne seule dans son segment : sa traduction française (ou l'hébreu si on l'a demandé, ou s'il n'y a pas de traduction).
 function sdRubricEl(tree, fr) {
     const kids = tree.c.filter(k => !sdBlank(k));
@@ -1922,7 +1942,7 @@ function sdRenderSegment(tree, index, fr) {   // tree peut être remplacé par s
     }
     const kids = tree.c.filter(k => !sdBlank(k));
     const isTitle = index === 0 && kids[0] && kids[0].t === 'tag' && kids[0].n === 'big';
-    if (!isTitle && kids.length && kids.every(k => k.t === 'tag' && k.n === 'small') && !SD_HAS_NIQQUD.test(SiddurCore.plain(tree))) return sdRubricEl(tree, fr);
+    if (!isTitle && kids.length && kids.every(k => k.t === 'tag' && k.n === 'small') && (!SD_HAS_NIQQUD.test(SiddurCore.plain(tree)) || (fr && !sdPrefs.heRub && sdFewVowels(SiddurCore.plain(tree))))) return sdRubricEl(tree, fr);
     // Un intertitre du livre (« מודים דרבנן » suivi de sa consigne, « קריאה ליום הראשון ») : sans voyelles, un titre court en gras ;
     // montré en français comme une consigne, en plus appuyé. Les chants non vocalisés (araméen) ont un texte long : ils ne sont pas concernés.
     if (!isTitle && fr && !sdPrefs.heRub && index > 0 && !SD_HAS_NIQQUD.test(SiddurCore.plain(tree))) {
@@ -2794,7 +2814,8 @@ function sdRenderSection(section) {
     const frAll = section.fr_t || null;
     // Hallel (livre séfarade) : les deux premières phrases (la permission de l'officiant, la bénédiction) ne se disent qu'avec minyan ; au demi-Hallel (Roch 'Hodech,
     // 'Hol haMoed Pessa'h), la bénédiction se termine par « lir'ot » (lire) et non « ligmor » (terminer) le Hallel.
-    const hallelBless = /^(rh|hm)-hallel$/.test(section.id) && /^בימים שגומרים בהם את ההלל אומר החזן/.test(bares[1] || '') && /^בימים שגומרים בהם את ההלל מברכים/.test(bares[3] || '') && /^ברוך אתה/.test(bares[4] || '');
+    const isHallel = /^(rh|hm)-hallel$/.test(section.id);
+    const hallelBless = isHallel && /^בימים שגומרים בהם את ההלל אומר החזן/.test(bares[1] || '') && /^בימים שגומרים בהם את ההלל מברכים/.test(bares[3] || '') && /^ברוך אתה/.test(bares[4] || '');
     const halfHallel = hallelBless && !sdPrefs.all && sdCtx && sdCtx.flags.hallelFull === false;
     if (halfHallel) (function swap(n) { (n.c || []).forEach(k => { if (k.t === 'text') k.v = k.v.replace(/לִגְמֹר|לִגְמוֹר/, 'לִקְרוֹא'); else swap(k); }); })(trees[4]);
     const frOf = (i) => { const tr = frAll && frAll[i]; const r = tr && tr[0] === SiddurCore.fingerprint(section.segments[i]) ? ProfileCore.adaptFr(tr[1], gender) : null; 
@@ -2979,6 +3000,7 @@ function sdRenderSection(section) {
         const g = byHeader[i];
         if (!g) {
             headFor(i, i); out.appendChild(seg(i)); hatAfter(i, i); flushEnd();
+            if (isHallel && sdRite() !== 'sefarade' && /מלך מהלל בתשבחות$/.test(bares[i])) out.appendChild(sdHallelFinalNote(sdRite()));
             const sh = sdPrefs.fr ? null : sdShortHat(section.id, bares[i]);
             if (sh) { const hp = sdEl('p', 'sd-hat', '[… ' + sh + '.]'); hp.lang = 'fr'; out.appendChild(hp); }
             if (/^birkat-hamazon/.test(section.id) && /מים אחרונים/.test(bares[i]) && i < 8) out.appendChild(sdMayimHalakha());
@@ -2990,13 +3012,16 @@ function sdRenderSection(section) {
         // la consigne d'en-tête (« בראש חודש מוסיפים: ») devient le nom du bloc, en français si on l'a
         const headFr = !sdPrefs.heRub && frOf(g.header);
         // une consigne longue (plus d'une ligne) : le nom court de la condition suffit sur la ligne repliée
-        const label = headFr && headFr.length <= 60 ? headFr.replace(/[\s:.]+$/, '') : sdCap(sdAtomsLabel(g.atoms));
+        const label = headFr && headFr.length <= 60 && !g.atoms.some(a => a === 'hallelFull' || a === 'notYomTovWeekday') ? headFr.replace(/[\s:.]+$/, '') : sdCap(sdAtomsLabel(g.atoms));
         const bodyText = SiddurCore.plain(trees.slice(g.from, g.to + 1));
         const indFast = g.atoms.indexOf('fastIndividual') !== -1 && SiddurCore.evaluate(g.atoms, sdCtx) === 'unknown';
         // 'Anénou : deux passages, à distinguer (celui de l'officiant dans la répétition, celui de chacun dans Chéma' kolénou)
         const anenou = /^עננו/.test(bares[g.from]) && g.atoms.some(x => /fast/.test(x));
         const name = anenou ? (indFast ? '\'Anénou (jour de jeûne)' : g.atoms.indexOf('fastPublic') !== -1 && g.atoms.length === 1 ? '\'Anénou de l\'officiant (jeûne public)' : label) : label;
-        out.appendChild(sdVarBlock(g.atoms, name, bodyText, host => sdAppendSegs(host, g.from, g.to, bares, byHeader, seg), indFast ? 'fold-ind' : undefined));
+        const hallelFinal = isHallel && sdRite() === 'sefarade' && g.atoms.indexOf('hallelFull') !== -1 && /^יהללוך/.test(bares[g.from]);
+        out.appendChild(sdVarBlock(g.atoms, name, bodyText, hallelFinal
+            ? host => { const hb = sdMinyanBox('Officiant seul, à voix haute'); hb.appendChild(sdHallelFinalNote('sefarade')); sdAppendSegs(hb, g.from, g.to, bares, byHeader, seg); host.appendChild(hb); }
+            : host => sdAppendSegs(host, g.from, g.to, bares, byHeader, seg), indFast ? 'fold-ind' : undefined));
         // 9 Av (Min'ha) : ce jour-là, la conclusion ordinaire qui suit est repliée.
         if (g.atoms.indexOf('tishaBav') !== -1 && SiddurCore.evaluate(g.atoms, sdCtx) === 'on' && g.to + 1 < trees.length && /^ברוך אתה .*בונה ירושלים/.test(bares[g.to + 1])) {
             const k = g.to + 1;

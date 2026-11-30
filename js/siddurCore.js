@@ -54,8 +54,9 @@
     }
     var NIQQUD = /[֑-ׇ]/g;
     function stripNiqqud(s) { return s.replace(NIQQUD, ''); }
+    var HEB_POINTS = /[\u0591-\u05BD\u05BF-\u05C7]/;       // les voyelles et signes de cantillation (pas le maqaf « ־ », qui est un trait d'union)
     function hasHebrew(s) { return /[א-ת]/.test(s); }
-    function norm(s) { return stripNiqqud(s).replace(/["״”“'׳־\-–]/g, ' ').replace(/\s+/g, ' ').trim(); }
+    function norm(s) { return stripNiqqud(s.replace(/\u05BE/g, ' ')).replace(/["״”“'׳־\-–]/g, ' ').replace(/\s+/g, ' ').trim(); }
 
     // --- Les consignes ---------------------------------------------------------------------------------------------------------------------
     // Les mots-clés d'une consigne (sans voyelles ni guillemets) : chacun est une « raison » de dire la variante ; une consigne qui en cite plusieurs
@@ -90,6 +91,7 @@
     // Les consignes propres à Chabbat : elles ne valent pas pour tous les Chabbats (« בשבת שובה » : le Chabbat des dix jours de pénitence ; « בשבת ר"ח » : un Chabbat
     // qui est aussi Roch 'Hodesh…). Une condition de cette liste REMPLACE les atomes simples qu'elle contient (« shabbat » + « rc » seraient lus « Chabbat OU Roch 'Hodesh »).
     var SHABBAT_ATOMS = [
+        ['notYomTovWeekday', /ביום טוב שאינו שבת מדלגים קטע זה/],       // « un jour de fête qui n'est pas Chabbat, on saute ce passage » : le passage se dit tous les autres jours
         ['notShabbatRc', /(כשלא|שלא|לא) חל ראש (חדש|חודש) בשבת/],
         ['shabbatRc', /חל ראש (חדש|חודש) בשבת/],
         ['shabbatZachor', /בשבת זכור|שבת זכור/],
@@ -116,7 +118,7 @@
         // Une consigne s'écrit sans voyelles ; un texte vocalisé (le corps d'une variante) n'en est pas une.
         var rawHead = text.indexOf(':') >= 0 ? text.slice(0, text.indexOf(':')) : text;
         // (le livre vocalise par erreur un \u00AB \u05D0\u05B5\u05D9\u05DF \u00BB dans les consignes du Hallel : elles restent des consignes)
-        if ((rawHead.match(/[\u05B0-\u05C7]/g) || []).length > 1 && !/\u05D1\u05D9\u05DE\u05D9\u05DD \u05E9\u05D0\u05D9\u05DF \u05D2\u05D5\u05DE\u05E8\u05D9\u05DD \u05D1\u05D4\u05DD \u05D0\u05EA \u05D4\u05D4\u05DC\u05DC/.test(norm(rawHead))) return null;
+        if ((rawHead.match(/[\u05B0-\u05BD\u05BF-\u05C7]/g) || []).length > 1 && !/\u05D1\u05D9\u05DE\u05D9\u05DD \u05E9\u05D0\u05D9\u05DF \u05D2\u05D5\u05DE\u05E8\u05D9\u05DD \u05D1\u05D4\u05DD \u05D0\u05EA \u05D4\u05D4\u05DC\u05DC/.test(norm(rawHead))) return null;
         // « si l'on a oublié… » n'est pas une variante du jour ; mais « בתענית… אומר כאן…, וכן שליח ציבור ששכח… » en est une (elle commence par sa condition)
         if (/^אם /.test(r.head) || (/שכח/.test(r.head) && !/^ב(תענית|תשעה באב)/.test(r.head))) return null;          // « si l'on a oublié… » : ce n'est pas une variante du jour
         var atoms = [];
@@ -217,21 +219,21 @@
             var tree = trees[i];
             var text = plain(tree);
             var cond = hallel ? (onlySmall(tree) && HALLEL_RUBRIC.test(norm(text)) ? conditionOf(text) : null)
-                : onlySmall(tree) && !/[֑-ׇ]/.test(text) ? conditionOf(text) : null;
+                : onlySmall(tree) && !HEB_POINTS.test(text) ? conditionOf(text) : null;
             if (!cond || !(cond.endsWithColon || cond.insert || cond.psalm || cond.says) || cond.hasBody) { i++; continue; }
             var from = i + 1;
             if (from >= segments.length) { i++; continue; }
             var next = trees[from];
             var to;
             if (cond.psalm) {                                                // « …לומר מזמור זה » : le psaume (vocalisé) est le segment suivant, seul
-                if (!/[֑-ׇ]/.test(plain(next))) { i++; continue; }
+                if (!HEB_POINTS.test(plain(next))) { i++; continue; }
                 to = from;
             } else if (!onlySmall(next)) {
                 to = from;                                                   // le corps est un seul segment de texte (été / hiver)
             } else {
                 to = from;
-                while (to + 1 < segments.length && onlySmall(trees[to + 1]) && /[֑-ׇ]/.test(plain(trees[to + 1]))) to++;
-                if (!/[֑-ׇ]/.test(plain(trees[from]))) { i++; continue; }
+                while (to + 1 < segments.length && onlySmall(trees[to + 1]) && HEB_POINTS.test(plain(trees[to + 1]))) to++;
+                if (!HEB_POINTS.test(plain(trees[from]))) { i++; continue; }
             }
             var bodyText = plain(trees.slice(from, to + 1).map(function (t) { return t; }));
             out.push({ header: i, from: from, to: to, atoms: refineSeason(cond.atoms, bodyText), title: text.replace(/\s+/g, ' ').trim() });
@@ -304,6 +306,7 @@
             tachanunMorning: Z.tachanunStatus(fixed, israel) === 'morning'
         };
         // Chabbats particuliers : le Chabbat des dix jours de pénitence, un Chabbat qui est aussi Roch 'Hodesh, 'Hol haMoed ou Hanouka, et le Chabbat qui précède Roch 'Hodesh.
+        flags.notYomTovWeekday = !(yomTov && !shabbat);
         flags.shabbatShuva = shabbat && flags.aseret;
         flags.shabbatRc = shabbat && flags.rc;
         flags.notShabbatRc = shabbat && !flags.rc;

@@ -323,3 +323,12 @@ test('Hallel : les passages omis au demi-Hallel sont des blocs « Hallel complet
     assert.strictEqual(S.evaluate(['hallelFull'], ctx(2026, 11, 11)), 'off');     // Roch 'Hodech Kislev : demi-Hallel
     assert.deepStrictEqual(S.conditionOf('בימים שאֵין גומרים בהם את ההלל אֵין אומרים קטע זה:').atoms, ['hallelFull']);
 });
+
+test('Chema de Chabbat : « un jour de fête qui n\'est pas Chabbat, on saute ce passage » est un bloc, malgré le maqaf de « יום־טוב »', () => {
+    const segs = JSON.parse(fs.readFileSync(__dirname + '/../data/siddur/chabbat-ch-chema.json', 'utf8')).segments;
+    const g = S.groups(segs);
+    assert.deepStrictEqual(g.map(x => [x.header, x.from, x.to, x.atoms]), [[4, 5, 5, ['notYomTovWeekday']]]);
+    const ctx = (y, m, d) => S.contextFor(CY.gregorianToFixed(y, m, d), false);
+    assert.strictEqual(S.evaluate(['notYomTovWeekday'], ctx(2026, 12, 5)), 'on');    // un Chabbat ordinaire
+    assert.strictEqual(S.evaluate(['notYomTovWeekday'], ctx(2026, 9, 21)), 'off');   // Yom Kippour (lundi) : le passage est omis
+});
