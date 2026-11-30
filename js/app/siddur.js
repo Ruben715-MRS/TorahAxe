@@ -2437,7 +2437,7 @@ function sdMonThuBlock(sectionId, bares, i) {
 }
 
 // Ce qui se dit avec un minyan (Kaddich, Qédoucha) : dans un bloc gris, marqué « Avec minyan ».
-const SD_KADDICH_START = /^(.{0,45} )?יתגדל ויתקדש/;
+const SD_KADDICH_START = /^(.{0,45}[ )])?יתגדל ויתקדש/;
 const SD_KADDICH_NEXT = /^(תתקבל|יהא שלמא|על ישראל ועל רבנן|עושה שלום)/;
 function sdMinyanBox(name) {
     const b = sdEl('div', 'sd-qed sd-minyan');
@@ -2469,13 +2469,43 @@ function sdMinyanRange(bares, i) {
 // Le texte d'un Kaddich, présenté comme dans le Maguen Avot : le texte coule (justifié), on ne va à la ligne qu'aux endroits où l'assemblée répond « Amen »
 // (les crochets « [אמן] » du livre, qu'on ne montre pas) et avant la suite « Vé-yichtabbah… » ; les phrases d'une même ligne restent à la suite les unes des autres.
 // Un Kaddich sans crochets : on va à la ligne après chaque phrase d'au moins trois mots.
+// Les réponses de l'assemblée, sous toutes les formes du livre : « [אמן] », « (אמן) », « ועונים: אמן », « אמן » en petit, « [קהל: אמן] »…
 const SD_BRACKET_NODE = /^\s*\[[^\]]*\]\s*$/;
+const SD_RESPONSE = /^\s*[\[(]?\s*((ו?עונים|ו?עונה|קהל|הקהל|הציבור|קהל וחזן)\s*:?\s*)?(אמן|בריך הוא)\s*[:.]?\s*[\])]?\s*$/;
+// « [אמן] » ou « (אמן) » écrit tel quel dans le texte (voyelles possibles)
+const SD_PLAIN_RESPONSE = /\s*[\[(]\s*(?:א[\u05B0-\u05C7]*מ[\u05B0-\u05C7]*ן|ב[\u05B0-\u05C7]*ר[\u05B0-\u05C7]*י[\u05B0-\u05C7]*ך[\u05B0-\u05C7]* ה[\u05B0-\u05C7]*ו[\u05B0-\u05C7]*א)[\u05B0-\u05C7]*\s*[\])]/g;
+const SD_RESP_LABEL = /^\s*(קהל|הקהל|הציבור)\s*:?\s*$/;
+const sdIsResponse = (n) => n.t === 'tag' && n.n === 'small' && (SD_BRACKET_NODE.test(SiddurCore.plain(n)) || SD_RESPONSE.test(SiddurCore.stripNiqqud(SiddurCore.plain(n))));
 const SD_MARK = '\u0001';
+// « […] <small>קהל:</small> אמן] » : la réponse écrite entre crochets (ou parenthèses) autour d'une étiquette en petit.
+function sdBracketedResponses(kids) {
+    const out = [];
+    for (let i = 0; i < kids.length; i++) {
+        const a = kids[i], b = kids[i + 1], c = kids[i + 2];
+        if (a && b && c && a.t === 'text' && /[\[(]\s*$/.test(a.v) && b.t === 'tag' && b.n === 'small' && SD_RESP_LABEL.test(SiddurCore.stripNiqqud(SiddurCore.plain(b))) && c.t === 'text') {
+            const m = /^\s*(אמן|בריך הוא)\s*[:.]?\s*[\])]/.exec(SiddurCore.stripNiqqud(c.v));
+            if (m) {
+                const cut = c.v.search(/[\])]/) + 1;
+                out.push({ t: 'text', v: a.v.replace(/[\[(]\s*$/, '') }, { t: 'text', v: SD_MARK }, { t: 'text', v: c.v.slice(cut) });
+                i += 2;
+                continue;
+            }
+        }
+        // « ( <b>אמן</b> ) »
+        if (a && b && c && a.t === 'text' && /[\[(]\s*$/.test(a.v) && b.t === 'tag' && b.n === 'b' && /^\s*(אמן|בריך הוא)\s*[:.]?\s*$/.test(SiddurCore.stripNiqqud(SiddurCore.plain(b))) && c.t === 'text' && /^\s*[:.]?\s*[\])]/.test(c.v)) {
+            out.push({ t: 'text', v: a.v.replace(/\s*[\[(]\s*$/, '') }, { t: 'text', v: SD_MARK }, { t: 'text', v: c.v.replace(/^\s*[:.]?\s*[\])]/, '') });
+            i += 2;
+            continue;
+        }
+        out.push(a);
+    }
+    return out;
+}
 function sdKaddichTree(tree) {
     const copy = (n) => {
-        if (n.t === 'text') return { t: 'text', v: n.v };
-        if (n.t === 'tag' && n.n === 'small' && SD_BRACKET_NODE.test(SiddurCore.plain(n))) return { t: 'text', v: SD_MARK };
-        return Object.assign({}, n, { c: (n.c || []).map(copy) });
+        if (n.t === 'text') return { t: 'text', v: n.v.replace(SD_PLAIN_RESPONSE, SD_MARK) };
+        if (sdIsResponse(n)) return { t: 'text', v: SD_MARK };
+        return Object.assign({}, n, { c: sdBracketedResponses(n.c || []).map(copy) });
     };
     const u = copy(tree), nodes = [];
     (function walk(n) { (n.c || []).forEach(k => { if (k.t === 'text') nodes.push(k); else if (k.t === 'tag') walk(k); }); })(u);
@@ -2540,7 +2570,7 @@ function sdKaddichTree(tree) {
 }
 // La traduction d'un Kaddich : les réponses « [Amen] » du livre font aller à la ligne, comme dans le texte hébreu.
 function sdKaddichFr(fr) {
-    return fr ? fr.replace(/\s*\[[^\]]*\]\s*([,;])\s*/g, '$1\n').replace(/\s*\[[^\]]*\]\s*/g, '\n').replace(/\.\s+(?=Béni, loué)/, '.\n').replace(/\n+$/, '').replace(/\s+\n/g, '\n') : fr;
+    return fr ? fr.replace(/\s*\((?:[^()]*:\s*)?Amen\.?\)/g, '').replace(/\s*\[[^\]]*\]\s*([,;])\s*/g, '$1\n').replace(/\s*\[[^\]]*\]\s*/g, '\n').replace(/\.\s+(?=Béni, loué)/, '.\n').replace(/\n+$/, '').replace(/\s+\n/g, '\n') : fr;
 }
 // Le dernier segment du Kaddich qui commence en i (ses paragraphes suivants : Titqabal, Yehé chlama, Al Israël…), ou -1.
 function sdKaddichEnd(bares, i, byHeader) {
