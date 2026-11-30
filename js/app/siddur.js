@@ -2465,6 +2465,50 @@ function sdMinyanRange(bares, i) {
     }
     return null;
 }
+// Le texte d'un Kaddich : une phrase par ligne, sans les réponses de l'assemblée entre crochets (« [אמן] », « [אמן - יהא שמיה רבה ...] », « [Amen] »).
+// Une phrase d'un seul mot (« יתברך. וישתבח. ויתפאר… ») reste sur la ligne de la suivante.
+const SD_BRACKET_NODE = /^\s*\[[^\]]*\]\s*$/;
+function sdKaddichTree(tree) {
+    const strip = (n) => n.t !== 'tag' ? n : Object.assign({}, n, { c: (n.c || []).filter(k => !(k.t === 'tag' && k.n === 'small' && SD_BRACKET_NODE.test(SiddurCore.plain(k)))).map(strip) });
+    const t = strip(tree);
+    const texts = [];
+    (function walk(n) { (n.c || []).forEach(k => { if (k.t === 'text') texts.push(k); else if (k.t === 'tag') walk(k); }); })(t);
+    // les textes sont partagés avec l'arbre d'origine : on les copie avant de les couper
+    const copy = (n) => n.t === 'text' ? { t: 'text', v: n.v } : Object.assign({}, n, { c: (n.c || []).map(copy) });
+    const u = copy(t), nodes = [];
+    (function walk(n) { (n.c || []).forEach(k => { if (k.t === 'text') nodes.push(k); else if (k.t === 'tag') walk(k); }); })(u);
+    const flat = nodes.map(k => k.v).join('');
+    const cuts = [];
+    let last = 0, m;
+    const re = /[.:](\s+)(?=\S)/g;
+    while ((m = re.exec(flat))) {
+        const at = m.index + m[0].length;
+        if (flat.slice(last, m.index).trim().split(/\s+/).length > 1) cuts.push(at);
+        last = at;
+    }
+    if (!cuts.length) return u;
+    let off = 0;
+    const lineBreak = () => ({ t: 'tag', n: 'br', c: [] });
+    (function rebuild(n) {
+        const out = [];
+        (n.c || []).forEach(k => {
+            if (k.t === 'tag') { rebuild(k); out.push(k); return; }
+            if (k.t !== 'text') { out.push(k); return; }
+            const from = off, to = off + k.v.length;
+            off = to;
+            let pos = 0;
+            cuts.filter(c => c > from && c < to).forEach(c => { out.push({ t: 'text', v: k.v.slice(pos, c - from) }, lineBreak()); pos = c - from; });
+            out.push(pos ? { t: 'text', v: k.v.slice(pos) } : k);
+            if (cuts.indexOf(to) >= 0) out.push(lineBreak());
+        });
+        n.c = out;
+    })(u);
+    return u;
+}
+// La traduction d'un Kaddich : sans les crochets, une phrase par ligne.
+function sdKaddichFr(fr) {
+    return fr ? fr.replace(/\s*\[[^\]]*\]/g, '').replace(/(\.)\s+(?=[A-ZÀÂÉÈÊÎÔÛ«])/g, '$1\n') : fr;
+}
 // Le dernier segment du Kaddich qui commence en i (ses paragraphes suivants : Titqabal, Yehé chlama, Al Israël…), ou -1.
 function sdKaddichEnd(bares, i, byHeader) {
     if (!SD_KADDICH_START.test(bares[i])) return -1;
@@ -2918,13 +2962,17 @@ function sdRenderSection(section) {
             const f = sdCtx.flags, kind = f.hallelFull ? 'Au Hallel complet' : (f.rc || f.chPesach) ? 'Au demi-Hallel' : null;
             if (kind) return kind + ' (aujourd\'hui), ' + (i === 1 ? 'l\'officiant dit :' : 'on bénit :');
         }
+        if (r && !sdPrefs.all && sdCtx && !sdCtx.flags.hanukkah && /à Hanouka il ne dit que le demi-Kaddich/.test(r)) return r.replace(/ ; à Hanouka il ne dit que le demi-Kaddich/, '');      // Hanouka n'est pas aujourd'hui
         return r && halfHallel && i === 4 ? r.replace('terminer le Hallel', 'lire le Hallel') : r; };
     if (sdPrefs.fr && !frAll) box.appendChild(sdEl('p', 'sd-fr-missing', t('tools.sd_fr_missing')));
+    // Un segment du Kaddich (de « Yitgadal » à « Ossé chalom ») : même présentation partout.
+    const inKaddich = (i) => { for (let j = i; j >= 0 && i - j < 6; j--) if (SD_KADDICH_START.test(bares[j])) return sdKaddichEnd(bares, j, byHeader) >= i; return false; };
     const seg0 = (i) => {
         const role = /^birkat-hamazon/.test(section.id) ? SiddurCore.zimounRole(bares[i]) : null;
         if (role) { const r = sdEl('p', 'sd-role is-' + role, SD_ROLES[role]); r.lang = 'fr'; return r; }
-        const fr = frOf(i);
-        let el = sdRenderSegment(trees[i], i, fr);
+        const kad = inKaddich(i);
+        const fr = kad ? sdKaddichFr(frOf(i)) : frOf(i);
+        let el = sdRenderSegment(kad ? sdKaddichTree(trees[i]) : trees[i], i, fr);
         if (amida && sdPrefs.jx && /^(אדני שפתי|ברוך אתה .*אלהינו ואלהי אבותינו)/.test(bares[i])) {
             if (el.matches('.sd-seg')) { const holder = sdEl('div', 'sd-segbox'); holder.appendChild(el); el = holder; }
             Array.prototype.slice.call(el.querySelectorAll('.sd-seg')).forEach(sdJuxta);
