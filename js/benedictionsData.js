@@ -247,6 +247,7 @@
         {"id": 351, "n": "Flageolet", "b": "haadama", "alt": ["haricot flageolet"]},
         {"id": 102, "n": "Flan", "b": "chehakol"},
         {"id": 103, "n": "Flocon d'avoine", "b": "mezonot"},
+        {"id": 586, "n": "Foie gras (cacher)", "alt": ["foie gras d'oie","foie gras de canard","foie gras cacher"], "steps": [{"t": "Mangé seul (sans pain) : Chéhakol avant, puis Boré Nefachot après", "b": "chehakol", "notes": [48]}, {"t": "Mangé avec du pain ou au cours d'un repas : aucune bénédiction spécifique, il est acquitté par le Hamotsi récité sur le pain", "b": "aucune"}]},
         {"id": 104, "n": "Foie de bœuf", "b": "chehakol"},
         {"id": 105, "n": "Foie de volaille", "b": "chehakol"},
         {"id": 551, "n": "Foul medames", "b": "haadama", "alt": ["ful medames","fèves à l'égyptienne","foul"], "notes": [36]},
@@ -394,6 +395,7 @@
         {"id": 418, "n": "Mayonnaise", "b": "chehakol", "alt": ["mayo"]},
         {"id": 550, "n": "Mbakbaka", "b": "mezonot", "alt": ["mbakbaka libyenne","pâtes à la sauce"], "notes": [36]},
         {"id": 495, "n": "Mechouia", "b": "haadama", "alt": ["salade mechouia","salade de poivrons grillés"], "notes": [36]},
+        {"id": 587, "n": "Médicament (comprimé, gélule, sirop, pastille)", "alt": ["médicament","cachet","comprimé","gélule","sirop","pastille","médicaments"], "steps": [{"t": "Comprimés, gélules et sirops amers : aucune bénédiction, ni avant ni après", "b": "aucune", "notes": [49]}, {"t": "Sirops sucrés, pastilles ou comprimés à sucer au goût agréable : Chéhakol avant la prise", "b": "chehakol", "notes": [49]}]},
         {"id": 165, "n": "Médicaments ayant un bon goût", "b": "chehakol"},
         {"id": 476, "n": "Mekbouba", "b": "haadama", "alt": ["mkabbaa","mekbouba tunisienne"], "notes": [36]},
         {"id": 166, "n": "Melon", "b": "haadama", "alt": ["melons"]},
@@ -693,6 +695,8 @@
         45: "Fricassé : la pâte est frite (et non cuite au four), donc Mezonot, que la pâte soit sucrée ou non (Choul'han 'Aroukh 168, 13, selon la source retenue). On dit Al Hamihya après l'avoir consommé.",
         42: "Tchoutchouka (chakchouka) : au cours d'un repas introduit par Hamotsi, aucune bénédiction particulière : Hamotsi couvre les plats qui l'accompagnent. Sans pain, la bénédiction dépend de la préparation (voir les étapes). Le cas de la purée lisse est un avis de certains décisionnaires.",
         41: "Kneidlach (boulettes de matsa) : Mezonot, selon l'usage courant. Certains avis plus anciens pourraient pencher vers Hamotsi si les boulettes sont grosses. La bénédiction de la matsa elle-même dépend du rite : à vérifier selon la communauté.",
+        48: "Foie gras : on dit Boré Nefachot après si l'on en a mangé au moins un kazayit (environ 27 à 30 grammes) en moins de quatre minutes. Avec du pain ou au cours d'un repas, il est couvert par le Hamotsi du pain : pas de bénédiction propre, ni avant ni après.",
+        49: "Médicament : une bénédiction ne se dit que sur ce qui nourrit ou procure un plaisir gustatif. Pour un comprimé, une gélule ou un sirop amer : aucune bénédiction, ni avant ni après. Si l'on boit un peu d'eau uniquement pour faire passer un cachet, sans avoir soif, on ne dit pas non plus de bénédiction sur l'eau. Si le goût est plaisant et que le palais en tire un réel agrément (sirop sucré, pastille ou comprimé à sucer), on dit Chéhakol avant la prise.",
         36: "Plat composé : la bénédiction dépend de ce qui domine entre l'enveloppe (pâte, galette, riz) et la garniture. Voir la section Halakha (« Plat mélangé : Ikar veTafel ») ou l'outil « Mon plat ». Le classement indiqué est indicatif."
     };
 

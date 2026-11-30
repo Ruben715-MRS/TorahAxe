@@ -5,9 +5,9 @@ const C = require('../js/benedictionsCore.js');
 
 const find = (name) => D.FOODS.filter(f => f.n === name)[0];
 
-test('les données : 582 entrées, 46 notes, toutes les bénédictions connues', () => {
-    assert.strictEqual(D.FOODS.length, 582);
-    assert.strictEqual(Object.keys(D.NOTES).length, 46);
+test('les données : 584 entrées, 48 notes, toutes les bénédictions connues', () => {
+    assert.strictEqual(D.FOODS.length, 584);
+    assert.strictEqual(Object.keys(D.NOTES).length, 48);
     D.FOODS.forEach(f => {
         C.blessingsOf(f).forEach(b => assert.ok(D.BLESSINGS[b] || b === 'aucune', f.n + ' : ' + b));
         C.notesOf(f).forEach(n => assert.ok(D.NOTES[n], f.n + ' : note ' + n));
@@ -45,8 +45,8 @@ test('la recherche ignore accents et majuscules, et cherche chaque mot', () => {
     assert.deepStrictEqual(C.filterFoods({ query: 'tarte pomme' }).map(f => f.n), ['Tarte aux pommes']);
     assert.strictEqual(C.filterFoods({ query: 'cotelette veau' }).length, 1);
     assert.strictEqual(C.filterFoods({ query: 'zzzz' }).length, 0);
-    assert.strictEqual(C.filterFoods({}).length, 582);
-    assert.strictEqual(C.filterFoods({ b: 'all', query: '' }).length, 582);
+    assert.strictEqual(C.filterFoods({}).length, 584);
+    assert.strictEqual(C.filterFoods({ b: 'all', query: '' }).length, 584);
 });
 
 test('les fruits et légumes : on retrouve un aliment par son nom usuel', () => {
@@ -69,7 +69,7 @@ test('les fruits et légumes : on retrouve un aliment par son nom usuel', () => 
 
 test('les aliments ajoutés : une bénédiction valide, et seules les notes qui les concernent', () => {
     D.FOODS.filter(f => f.id >= 292).forEach(f => {
-        assert.ok(D.ORDER.indexOf(f.b) !== -1, f.n);
+        C.blessingsOf(f).forEach(b => assert.ok(D.ORDER.indexOf(b) !== -1, f.n));
     });
 });
 
@@ -79,14 +79,24 @@ test('le filtre par bénédiction : un aliment à deux cas apparaît sous chacun
     assert.ok(mez.indexOf('Glace dans un cornet sucré') !== -1);
     assert.ok(che.indexOf('Glace dans un cornet sucré') !== -1);
     assert.ok(mez.indexOf('Gâteau') !== -1 && che.indexOf('Gâteau') === -1);
-    assert.deepStrictEqual(C.filterFoods({ b: 'aucune' }).map(f => f.n), ["Aspirine n'ayant pas de goût", 'Chewing-gum']);
+    assert.deepStrictEqual(C.filterFoods({ b: 'aucune' }).map(f => f.n), ["Aspirine n'ayant pas de goût", 'Chewing-gum', 'Foie gras (cacher)', 'Médicament (comprimé, gélule, sirop, pastille)']);
+});
+
+test('foie gras et médicament : cas seul/avec pain, amer/agréable', () => {
+    const foie = find('Foie gras (cacher)'), med = find('Médicament (comprimé, gélule, sirop, pastille)');
+    assert.deepStrictEqual(C.blessingsOf(foie), ['chehakol', 'aucune']);
+    assert.deepStrictEqual(C.blessingsOf(med), ['aucune', 'chehakol']);
+    assert.deepStrictEqual(C.notesOf(foie), [48]);
+    assert.deepStrictEqual(C.notesOf(med), [49]);
+    assert.ok(C.filterFoods({ query: 'foie gras' }).indexOf(foie) !== -1);
+    assert.ok(C.filterFoods({ query: 'médicament' }).indexOf(med) !== -1);
 });
 
 test('les compteurs : chaque aliment est compté au moins une fois', () => {
     const counts = C.countByBlessing();
     const total = Object.keys(counts).reduce((s, k) => s + counts[k], 0);
     assert.ok(total >= D.FOODS.length);
-    assert.strictEqual(counts.aucune, 2);
+    assert.strictEqual(counts.aucune, 4);
 });
 
 test('les rites : \'Habad est la liste telle quelle, les autres ont leurs écarts', () => {
