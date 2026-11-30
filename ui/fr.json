@@ -3793,7 +3793,7 @@
     "library_open_kever": "Tombeau et hilloula de {name}",
     "kevarim_title": "Tombeaux des maîtres",
     "kevarim_desc": "Les 202 grandes hilloulot, de la Bible à nos jours, tous rites et tous pays, sur un planisphère.",
-    "kevarim_intro": "Les tombeaux (kevarim) de 202 grands maîtres : patriarches, tannaïm, guéonim, richonim, a'haronim, maîtres du hassidout et du monde séfarade, de tous les pays. Touchez un point ou un nom pour sa fiche, avec la date de la hilloula quand elle est connue, le statut du tombeau (documenté, tradition, contesté, inconnu) et le lien vers ses œuvres dans la bibliothèque.",
+    "kevarim_intro": "Les tombeaux de 202 grands maîtres, de la Bible à nos jours, de tous les rites et de tous les pays. Touchez un point ou un nom pour sa fiche : hilloula, statut du tombeau, œuvres.",
     "kevarim_search": "Chercher un maître, une ville, un livre",
     "kevarim_loading": "Chargement…",
     "kevarim_error": "Les données des tombeaux n'ont pas pu être chargées. Vérifiez votre connexion et réessayez.",

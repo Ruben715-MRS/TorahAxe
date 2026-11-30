@@ -18906,6 +18906,8 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 
 /* Tombeaux des maîtres : le planisphère, la liste et la fiche (l'habillage des pastilles de la bibliothèque, .lib-pill et .lib-facts, sert aussi ici) */
 .kev-map { height: min(54vh, 440px); min-height: 280px; }
+/* L'introduction, sous le titre (le bouton retour n'est pas à sa hauteur) : toute la largeur, au lieu des 60 px de marge des autres écrans. */
+#screen-tool-kevarim .modes-header-subtitle { margin: 0 4px 16px; }
 /* Les filtres : trois boutons sur une ligne (statut, époque, rite), qui ouvrent chacun un volet. Le choix fait s'affiche dans le bouton. */
 .kev-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .kev-filter { display: flex; align-items: stretch; min-height: 44px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); color: var(--text-dark); max-width: 100%; }
