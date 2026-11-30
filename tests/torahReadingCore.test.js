@@ -28,5 +28,79 @@ test('les jours particuliers remplacent la lecture de la paracha', () => {
     assert.strictEqual(R.readingFor(F(2026, 12, 7), false).kind, 'hanukkah');
     assert.strictEqual(R.readingFor(F(2026, 12, 20), false).kind, 'fast');             // 10 Tevet
     assert.strictEqual(R.readingFor(F(2027, 3, 23), false).kind, 'purim');
-    assert.strictEqual(R.aliyot({ kind: 'hanukkah' }, data), null);
+    assert.strictEqual(R.aliyot({ kind: 'hanukkah', day: 2 }, data), null);   // sans les lectures spéciales : rien
+});
+
+test('Hanouka : le jour (1 à 8) et les Nessiim de chaque jour, d\'après special-readings.json', () => {
+    const special = require('../data/torah/special-readings.json');
+    assert.strictEqual(R.readingFor(F(2026, 12, 5), false).kind, 'none');   // 25 Kislev 5787, 1er jour, un samedi : pas de lecture de semaine
+    const d2 = R.readingFor(F(2026, 12, 6), false);                         // dimanche 26 Kislev : 2e jour
+    assert.deepStrictEqual([d2.kind, d2.day, d2.rc], ['hanukkah', 2, false]);
+    const a2 = R.aliyot(d2, data, { special });
+    assert.strictEqual(a2.length, 3);
+    assert.deepStrictEqual(a2[0], { book: 4, c1: 7, v1: 18, c2: 7, v2: 20 });
+    assert.strictEqual(R.readingFor(F(2026, 12, 12), false).kind, 'none');  // le 8e jour tombe un samedi
+    assert.deepStrictEqual(R.aliyot({ kind: 'hanukkah', day: 8, rc: false }, data, { special })[2], { book: 4, c1: 7, v1: 60, c2: 8, v2: 4 });   // le 8e jour va jusqu'en Nombres 8:4
+});
+
+test('Hanouka et Roch \'Hodech : trois montées de Roch \'Hodech, puis les Nessiim du jour dans le second Séfer Torah', () => {
+    const special = require('../data/torah/special-readings.json');
+    const d6 = R.readingFor(F(2026, 12, 10), false);                        // 30 Kislev 5787 : 6e jour, Roch 'Hodech
+    assert.strictEqual(d6.day, 6);
+    const a = R.aliyot(d6, data, { special });
+    assert.strictEqual(a.length, 4);
+    assert.strictEqual(a[0].c1, 28);                                        // les sacrifices de Roch 'Hodech
+    assert.deepStrictEqual(a[3], { book: 4, c1: 7, v1: 42, c2: 7, v2: 47 });
+    for (let n = 1; n <= 8; n++) assert.ok(special.items.some(it => it.id === R.hanukkahItemId({ day: n, rc: false })), 'jour ' + n);
+    // Kislev de 30 jours (5787) : le 7e jour est le 1er Tévet, Roch 'Hodech aussi.
+    const d7 = R.readingFor(F(2026, 12, 11), false);
+    assert.deepStrictEqual([d7.day, d7.rc], [7, true]);
+    assert.strictEqual(R.hanukkahItemId(d7), 'hanouca-7-rh');
+    assert.strictEqual(R.aliyot(d7, data, { special }).length, 4);
+    assert.strictEqual(R.hanukkahItemId({ day: 7, rc: false }), 'hanouca-7');
+});
+
+test('\'Hol HaMoèd : la lecture selon la fête, le lieu et le jour de la semaine où elle commence (data/torah/chol-hamoed.json)', () => {
+    const chm = require('../data/torah/chol-hamoed.json');
+    // Souccot 5787 (commence un samedi), diaspora : lundi 17 Tichri = 1er jour de 'Hol HaMoèd, Nombres 29:17-25, la 4e montée reprend le début.
+    const d = R.readingFor(F(2026, 9, 28), false);
+    assert.deepStrictEqual([d.kind, d.festival, d.day, d.dow15, d.israel], ['cholHamoed', 'sukkot', 17, 6, false]);
+    const a = R.aliyot(d, data, { cholHamoed: chm });
+    assert.deepStrictEqual(a.map(x => [x.c1, x.v1, x.c2, x.v2]), [[29, 17, 29, 19], [29, 20, 29, 22], [29, 23, 29, 25], [29, 17, 29, 22]]);
+    // Même jour en Israël : le 17 Tichri est le 2e jour de 'Hol HaMoèd, Nombres 29:20-28.
+    const il = R.aliyot(R.readingFor(F(2026, 9, 28), true), data, { cholHamoed: chm });
+    assert.deepStrictEqual([il[0].c1, il[0].v1, il[2].c2, il[2].v2], [29, 20, 29, 28]);
+    // Hoch'ana Rabba (vendredi 21 Tichri 5787) : Nombres 29:26-34.
+    const hr = R.readingFor(F(2026, 10, 2), false);
+    assert.strictEqual(hr.kind, 'cholHamoed');
+    assert.deepStrictEqual(R.aliyot(hr, data, { cholHamoed: chm }).slice(0, 3).map(x => [x.c1, x.v1]), [[29, 26], [29, 29], [29, 32]]);
+    // Pessa'h 5787 : dimanche 18 Nissan = 1er jour de 'Hol HaMoèd (diaspora) : Exode 13:1-16, puis dans le second Séfer Torah Nombres 28:19-25 (autre livre).
+    const p = R.aliyot(R.readingFor(F(2027, 4, 25), false), data, { cholHamoed: chm });
+    assert.deepStrictEqual(p.map(x => x.book), [2, 2, 2, 4]);
+    assert.deepStrictEqual([p[0].c1, p[0].v1, p[2].c2, p[2].v2], [13, 1, 13, 16]);
+    assert.deepStrictEqual([p[3].c1, p[3].v1, p[3].c2, p[3].v2], [28, 19, 28, 25]);
+    // Chabbat 'Hol HaMoèd : pas de lecture de semaine ; sans les données : rien.
+    assert.strictEqual(R.readingFor(F(2027, 4, 24), false).kind, 'none');
+    assert.strictEqual(R.aliyot(d, data, {}), null);
+});
+
+test('\'Hol HaMoèd : chaque jour de \'Hol HaMoèd (hors Chabbat) de 46 ans a sa lecture, 3 ou 4 montées', () => {
+    const chm = require('../data/torah/chol-hamoed.json');
+    const HC = require('../js/hebrewCalendarCore.js');
+    let n = 0;
+    for (const israel of [false, true]) {
+        for (let y = 5785; y <= 5830; y++) {
+            const start = CY.hebrewToFixed(y, 'Tishri', 15), pesach = CY.hebrewToFixed(y, 'Nisan', 15);
+            for (let d = 0; d < 7; d++) {
+                for (const fixed of [start + d, pesach + d]) {
+                    const r = R.readingFor(fixed, israel);
+                    if (r.kind !== 'cholHamoed') continue;
+                    const list = R.aliyot(r, data, { cholHamoed: chm });
+                    assert.ok(list && list.length >= 3 && list.length <= 4, JSON.stringify(r));
+                    n++;
+                }
+            }
+        }
+    }
+    assert.ok(n > 700, 'jours vérifiés : ' + n);
 });
