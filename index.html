@@ -259,14 +259,27 @@
         <p class="modes-header-subtitle" data-i18n="tools.kevarim_intro">Les tombeaux (kevarim) de 179 grands maîtres, de tous les rites et de tous les pays. Touchez un point ou un nom pour sa fiche.</p>
         <div class="tool-panel">
             <input type="search" id="tool-kev-search" class="tool-input" autocomplete="off" placeholder="Chercher un maître, une ville, un livre" aria-label="Chercher un maître, une ville, un livre" data-i18n-attr="placeholder:tools.kevarim_search;aria-label:tools.kevarim_search">
-            <div id="tool-kev-filters"></div>
-            <div class="tool-history-chips" id="tool-kev-views" role="group" aria-label="Choisir une vue" data-i18n-attr="aria-label:tools.kevarim_views_aria"></div>
-            <label class="kev-check"><input type="checkbox" id="tool-kev-borders" onchange="kevToggleBorders(this.checked)"> <span data-i18n="tools.kevarim_borders">Frontières actuelles</span></label>
+            <div id="tool-kev-filters" class="kev-filters" role="group" aria-label="Filtrer les maîtres" data-i18n-attr="aria-label:tools.kevarim_filters_aria"></div>
             <p class="tool-msg" id="tool-kev-status" role="status"></p>
-            <p class="tool-small" id="tool-kev-count" aria-live="polite"></p>
-            <div id="tool-kev-map" class="tool-countries-map kev-map" role="application" aria-label="Planisphère des tombeaux des grands maîtres" data-i18n-attr="aria-label:tools.kevarim_map_label"></div>
+            <p class="tool-small kev-count" id="tool-kev-count" aria-live="polite"></p>
+            <div class="kev-map-wrap">
+                <div id="tool-kev-map" class="tool-countries-map kev-map" role="application" aria-label="Planisphère des tombeaux des grands maîtres" data-i18n-attr="aria-label:tools.kevarim_map_label"></div>
+                <div id="tool-kev-labels" class="kev-labels" aria-hidden="true"></div>
+                <div class="kev-map-tools">
+                    <div class="kev-map-views" id="tool-kev-views" role="group" aria-label="Choisir une vue" data-i18n-attr="aria-label:tools.kevarim_views_aria"></div>
+                    <button type="button" class="kev-map-pill" id="tool-kev-borders" aria-pressed="false" onclick="kevToggleBorders(this.getAttribute('aria-pressed') !== 'true')" data-i18n="tools.kevarim_borders_short">Frontières</button>
+                </div>
+                <div class="kev-legend" id="tool-kev-legend" role="list" aria-label="Couleur des points : statut du tombeau" data-i18n-attr="aria-label:tools.kevarim_legend_aria"></div>
+            </div>
             <p class="tool-small tool-countries-credit" data-i18n="tools.kevarim_credit">Fond de carte : Natural Earth (domaine public).</p>
             <div class="tool-result tool-countries-fiche" id="tool-kev-fiche" role="region" aria-live="polite" aria-label="Fiche du maître" data-i18n-attr="aria-label:tools.kevarim_fiche_label"></div>
+            <div class="kev-list-head">
+                <h3 class="kev-list-title" id="tool-kev-list-title"></h3>
+                <label class="kev-sort"><span data-i18n="tools.kevarim_sort_short">Trier</span>
+                    <select id="tool-kev-sort" class="kev-sort-select" onchange="kevSetSort(this.value)" aria-label="Trier la liste" data-i18n-attr="aria-label:tools.kevarim_sort_label"></select>
+                </label>
+            </div>
+            <p class="tool-small" id="tool-kev-sort-note" hidden></p>
             <div id="tool-kev-list" class="kev-list"></div>
         </div>
     </div>

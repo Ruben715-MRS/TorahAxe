@@ -249,9 +249,108 @@
     // Les points sont des repères (centre de ville, zone) : jamais une adresse. Le texte d'avertissement de la fiche.
     function precisionLabel(place) { return place && PRECISIONS[place.precision] ? PRECISIONS[place.precision] : ''; }
 
+    // --- Les noms sur la carte ---------------------------------------------------------------------------------------
+    // Le nom court d'un lieu, pour l'étiquette posée à côté de son point : « Ma'arat HaMakhpéla, Hébron » → « Hébron »,
+    // « Kovno (Kaunas, Lituanie) » → « Kovno », « Hnativka (Ignatovka), près de Kiev (Ukraine) » → « Hnativka ».
+    function placeLabel(name) {
+        var s = String(name || '').replace(/\s*\([^)]*\)/g, '').trim();
+        var parts = s.split(/\s*,\s*/).filter(Boolean);
+        var last = parts[parts.length - 1] || '';
+        s = parts.length > 1 && !/^près d/i.test(last) ? last : (parts[0] || '');
+        return s.split(/\s+\/\s+/)[0].trim();
+    }
+
+    // Les grandes villes connues de tous passent avant les bourgades au même nombre de maîtres : elles aident à se situer.
+    var KNOWN_CITIES = ['Jérusalem', 'Paris', 'Bagdad', 'Le Caire', 'New York', 'Prague', 'Varsovie', 'Cracovie', 'Vilnius', 'Tolède', 'Barcelone', 'Séville',
+        'Marseille', 'Livourne', 'Izmir', 'Tel Aviv', 'Lviv', 'Kairouan', 'Meknès', 'Mossoul'];
+
+    // Les villes à nommer : un nom par ville (les quatre points de Jérusalem n'en font qu'un), posé sur le point qui a le plus de maîtres.
+    // [{ name, lon, lat, n, atPoint }] (atPoint : les maîtres du point où se pose le nom, qui fait la taille du point), par importance : le nombre de maîtres (une grande ville connue compte un et demi de plus), puis l'ordre alphabétique.
+    function cityLabels(entries) {
+        var by = {}, out = [];
+        groups(entries).forEach(function (g) {
+            var name = placeLabel(g.name);
+            if (!name) return;
+            var c = by[name];
+            if (!c) { c = by[name] = { name: name, lon: g.lon, lat: g.lat, n: 0, top: 0 }; out.push(c); }
+            c.n += g.entries.length;
+            if (g.entries.length > c.top) { c.top = g.entries.length; c.lon = g.lon; c.lat = g.lat; }
+        });
+        var weight = function (c) { return c.n + (KNOWN_CITIES.indexOf(c.name) !== -1 ? 1.5 : 0); };
+        out.sort(function (a, b) { return weight(b) - weight(a) || a.name.localeCompare(b.name, 'fr'); });
+        return out.map(function (c) { return { name: c.name, lon: c.lon, lat: c.lat, n: c.n, atPoint: c.top }; });
+    }
+
+    // Les pays d'aujourd'hui, en français, posés vers le centre de leurs terres : des repères pour se situer (pas de frontières).
+    var COUNTRIES = [
+        ['États-Unis', -98, 39], ['Canada', -100, 57], ['Royaume-Uni', -2.2, 53.4], ['Irlande', -8, 53.2], ['France', 2.4, 46.6], ['Espagne', -3.7, 40.0],
+        ['Portugal', -8.2, 39.6], ['Maroc', -6.6, 31.9], ['Algérie', 2.6, 28.8], ['Tunisie', 9.4, 33.8], ['Libye', 17.5, 27.5], ['Égypte', 29.5, 26.6],
+        ['Italie', 12.6, 42.8], ['Suisse', 8.2, 46.8], ['Allemagne', 10.3, 51.1], ['Pays-Bas', 5.6, 52.3], ['Belgique', 4.6, 50.6], ['Autriche', 14.4, 47.5],
+        ['Tchéquie', 15.4, 49.8], ['Pologne', 19.3, 52.1], ['Hongrie', 19.4, 47.1], ['Slovaquie', 19.6, 48.7], ['Roumanie', 24.9, 45.9], ['Bulgarie', 25.3, 42.7],
+        ['Serbie', 20.8, 44.0], ['Grèce', 22.0, 39.4], ['Turquie', 34.8, 39.0], ['Ukraine', 31.4, 49.0], ['Moldavie', 28.5, 47.2], ['Biélorussie', 28.0, 53.6],
+        ['Lituanie', 23.9, 55.4], ['Lettonie', 25.2, 56.9], ['Estonie', 25.5, 58.7], ['Russie', 42.0, 56.0], ['Syrie', 38.5, 35.0], ['Liban', 35.9, 33.9],
+        ['Jordanie', 36.6, 30.8], ['Israël', 34.85, 30.9], ['Irak', 43.6, 33.2], ['Iran', 53.7, 32.4], ['Arabie saoudite', 44.5, 24.5], ['Yémen', 47.5, 15.6],
+        ['Géorgie', 43.4, 42.2], ['Ouzbékistan', 63.5, 41.4], ['Afghanistan', 66.0, 33.9], ['Inde', 79.0, 22.0]
+    ].map(function (c) { return { name: c[0], lon: c[1], lat: c[2] }; });
+
+    // Les mers (pas les lacs : le fond de carte ne dessine ni le lac de Tibériade ni la mer Morte, leur nom tomberait sur la terre).
+    var SEAS = [
+        { name: 'Mer Méditerranée', lon: 19.5, lat: 33.9, maxZoom: 5.5 },
+        { name: 'Mer Noire', lon: 34.5, lat: 43.3, maxZoom: 6 },
+        { name: 'Mer Caspienne', lon: 50.6, lat: 42, maxZoom: 6 },
+        { name: 'Océan Atlantique', lon: -30, lat: 38, maxZoom: 5 },
+        { name: 'Mer Méditerranée', lon: 34.25, lat: 32.45, minZoom: 6.5 }
+    ];
+    // Les noms de pays s'effacent quand on zoome (les villes prennent le relais).
+    var COUNTRY_MAX_ZOOM = 5.5;
+    // Les villes : au plus CITY_TOP noms en vue d'ensemble, toutes (sans chevauchement) à partir de CITY_MIN_ZOOM.
+    var CITY_TOP = 10;
+    var CITY_MIN_ZOOM = 3.6;
+
+    // Place les étiquettes sans qu'elles se chevauchent, ni entre elles ni sur les obstacles (les points) : la plus importante d'abord.
+    // `items` : [{ id, w, h, spots: [{ x, y }] }] (x, y : coin haut gauche de chaque emplacement possible, du préféré au dernier recours),
+    // déjà dans l'ordre d'importance. `taken` : [{ x, y, w, h, soft }], les places prises (les points, les étiquettes déjà posées) ; complété au fur et à mesure.
+    // Une place `soft` (un point) peut être recouverte par une étiquette `overSoft` (une grande ville dans un groupe de points serrés).
+    // `opts` : { box: { w, h } (rien n'est posé hors de la carte), gap (marge entre deux étiquettes, 2 px), max (nombre d'étiquettes au plus) }.
+    // Renvoie { id: { x, y } } pour les étiquettes posées ; les autres sont cachées.
+    function layoutLabels(items, taken, opts) {
+        var o = opts || {};
+        var pad = o.gap === undefined ? 2 : o.gap;
+        var max = o.max === undefined ? Infinity : o.max;
+        var out = {}, n = 0;
+        var meets = function (r, t) { return r.x < t.x + t.w + pad && t.x < r.x + r.w + pad && r.y < t.y + t.h + pad && t.y < r.y + r.h + pad; };
+        // -1 : la place est prise ; sinon le nombre de points recouverts (toujours 0 pour une étiquette qui ne peut pas en recouvrir).
+        var cost = function (r, overSoft) {
+            var n = 0;
+            for (var i = 0; i < taken.length; i++) {
+                var t = taken[i];
+                if (!meets(r, t)) continue;
+                if (overSoft && t.soft) { n++; continue; }
+                return -1;
+            }
+            return n;
+        };
+        for (var k = 0; k < items.length && n < max; k++) {
+            var it = items[k], best = null, bestCost = Infinity;
+            // La première place libre ; pour une étiquette qui peut recouvrir des points, celle qui en recouvre le moins.
+            for (var i = 0; i < it.spots.length && bestCost > 0; i++) {
+                var r = { x: it.spots[i].x, y: it.spots[i].y, w: it.w, h: it.h };
+                if (o.box && (r.x < 0 || r.y < 0 || r.x + r.w > o.box.w || r.y + r.h > o.box.h)) continue;
+                var c = cost(r, it.overSoft);
+                if (c >= 0 && c < bestCost) { best = r; bestCost = c; }
+            }
+            if (!best) continue;
+            taken.push(best);
+            out[it.id] = { x: best.x, y: best.y };
+            n++;
+        }
+        return out;
+    }
+
     return {
         STATUSES: STATUSES, ERAS: ERAS, RITES: RITES, PRECISIONS: PRECISIONS, MONTH_FR: MONTH_FR,
         statusOf: statusOf, statusRank: statusRank, normalize: normalize, byId: byId, forAuthor: forAuthor, hilloulaLabel: hilloulaLabel,
-        filter: filter, sortBy: sortBy, SORTS: SORTS, deathYear: deathYear, hebKey: hebKey, civilDeathDate: civilDeathDate, deathLabel: deathLabel, count: count, groups: groups, geojson: geojson, hilloulot: hilloulot, precisionLabel: precisionLabel
+        filter: filter, sortBy: sortBy, SORTS: SORTS, deathYear: deathYear, hebKey: hebKey, civilDeathDate: civilDeathDate, deathLabel: deathLabel, count: count, groups: groups, geojson: geojson, hilloulot: hilloulot, precisionLabel: precisionLabel,
+        placeLabel: placeLabel, cityLabels: cityLabels, COUNTRIES: COUNTRIES, SEAS: SEAS, COUNTRY_MAX_ZOOM: COUNTRY_MAX_ZOOM, CITY_TOP: CITY_TOP, CITY_MIN_ZOOM: CITY_MIN_ZOOM, layoutLabels: layoutLabels
     };
 }));
