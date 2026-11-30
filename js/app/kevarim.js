@@ -1,7 +1,7 @@
 // =========================================================================
 // === LES TOMBEAUX DES GRANDS MAÎTRES (écran de la boîte à outils, onglet Explorer) ===
 // =========================================================================
-// Les 202 hilloulot majeures, tous rites et toutes époques, sur un planisphère MapLibre (sans frontières : seulement les terres), avec une liste, des filtres
+// Les 202 hilloulot majeures, tous rites et toutes époques, sur un planisphère MapLibre (les terres, les noms des pays, des mers et des villes des tombeaux), avec une liste, des filtres
 // (statut du tombeau, époque, rite), une recherche et une fiche par maître. Chaque fiche renvoie à la bibliothèque (ses œuvres) et à la chaîne de transmission.
 // Les points sont des REPÈRES (centre d'une ville, zone) et jamais l'emplacement exact d'une tombe : la fiche le dit. Les maîtres dont le lieu est inconnu,
 // multiple ou vague restent dans la liste, sans point. Les données : data/kevarim/kevarim.json (js/kevarimCore.js, testé). Tout passe par textContent.
@@ -10,7 +10,8 @@
 const KEV_BORDERS_KEY = 'kevarimBorders';
 const KEV_LAND = { light: '#e6dcc3', dark: '#3a3428' };
 const KEV_VIEWS = {
-    world: { bounds: [[-82, 24], [52, 58]] },
+    // Le planisphère s'ouvre sur l'Europe, l'Afrique du Nord et le Moyen-Orient, où sont presque tous les points (New York : en dézoomant).
+    world: { bounds: [[-11, 25], [52, 58.5]] },
     israel: { bounds: [[34.1, 30.6], [36.0, 33.3]] }
 };
 
@@ -84,8 +85,8 @@ function toolKevarimInit() {
     kevView = 'world';
     try { kevBorders = localStorage.getItem(KEV_BORDERS_KEY) === '1'; } catch (e) { kevBorders = false; }
     try { const saved = localStorage.getItem(KEV_SORT_KEY); if (saved && KevarimCore.SORTS.some(x => x.id === saved)) kevSort = saved; } catch (e) { /* réglage non gardé */ }
-    const box = toolEl('tool-kev-borders');
-    if (box) box.checked = kevBorders;
+    kevRenderBordersButton();
+    kevCloseSheet(false);
     kevSelectedId = '';
     kevSelectedKey = '';
     const input = toolEl('tool-kev-search');
@@ -118,6 +119,12 @@ function toolKevarimInit() {
 }
 
 // --- Les filtres -------------------------------------------------------------------------------------------------
+// Trois boutons sur une ligne (statut, époque, rite) : chacun ouvre un volet avec ses choix et leur effectif. Le choix fait s'affiche
+// dans le bouton, avec une croix pour le retirer.
+const KEV_FILTER_KINDS = ['status', 'era', 'rite'];
+let kevSheetKind = '';
+let kevSheetReturn = null;      // le bouton qui a ouvert le volet : il reprend le focus à la fermeture
+
 function kevFiltered() {
     if (!kevEntries) return [];
     const input = toolEl('tool-kev-search');
@@ -125,7 +132,7 @@ function kevFiltered() {
 }
 
 function kevSetFilter(kind, id) {
-    kevFilters[kind] = kevFilters[kind] === id ? 'all' : id;
+    kevFilters[kind] = id || 'all';
     kevRender();
 }
 
@@ -139,42 +146,150 @@ function kevChip(label, pressed, onclick, color) {
     return btn;
 }
 
-function kevRenderFilters(list) {
+// Les choix d'un filtre, avec leur effectif : celui-ci tient compte des AUTRES filtres et de la recherche, pas du filtre lui-même.
+function kevFilterOptions(kind) {
     const K = KevarimCore;
+    const input = toolEl('tool-kev-search');
+    const counts = K.count(K.filter(kevEntries || [], Object.assign({}, kevFilters, { [kind]: 'all', query: input ? input.value : '' })), kind);
+    const list = kind === 'status' ? K.STATUSES : kind === 'era' ? K.ERAS : K.RITES;
+    const prefix = kind === 'status' ? 'tools.kevarim_status_' : kind === 'era' ? 'tools.kevarim_era_' : 'tools.kevarim_rite_';
+    return list.map(x => ({ id: x.id, fr: t(prefix + x.id), color: x.color || '', n: counts[x.id] || 0 }));
+}
+
+function kevRenderFilters() {
     const host = toolEl('tool-kev-filters');
     toolClear(host);
-    const row = (kind, items, label) => {
-        const r = kevNode('div', 'tool-history-chips is-scroll');
-        r.setAttribute('role', 'group');
-        r.setAttribute('aria-label', label);
-        items.forEach(it => r.appendChild(kevChip(it.fr + ' · ' + (it.n || 0), kevFilters[kind] === it.id, () => kevSetFilter(kind, it.id), it.color)));
-        host.appendChild(r);
-    };
-    // Les effectifs tiennent compte des AUTRES filtres et de la recherche, pas du filtre de la rangée elle-même.
-    const input = toolEl('tool-kev-search');
-    const q = input ? input.value : '';
-    const countFor = (kind) => K.count(K.filter(kevEntries || [], Object.assign({}, kevFilters, { [kind]: 'all', query: q })), kind);
-    const cs = countFor('status'), ce = countFor('era'), cr = countFor('rite');
-    row('status', K.STATUSES.map(s => ({ id: s.id, fr: t('tools.kevarim_status_' + s.id), color: s.color, n: cs[s.id] })), t('tools.kevarim_filter_status'));
-    row('era', K.ERAS.map(s => ({ id: s.id, fr: t('tools.kevarim_era_' + s.id), n: ce[s.id] })), t('tools.kevarim_filter_era'));
-    row('rite', K.RITES.map(s => ({ id: s.id, fr: t('tools.kevarim_rite_' + s.id), n: cr[s.id] })), t('tools.kevarim_filter_rite'));
-    // L'ordre de la liste : un choix unique (pas de désélection), gardé sur l'appareil.
-    // Même habillage que la bande des rites (Séfarade / Ashkénaze / 'Habad) : classes .ben-rites et .ben-rite.
-    const sortRow = kevNode('div', 'ben-rites');
-    sortRow.setAttribute('role', 'group');
-    sortRow.setAttribute('aria-label', t('tools.kevarim_sort_label'));
-    K.SORTS.forEach(so => {
-        const b = kevNode('button', 'ben-rite', t('tools.kevarim_sort_' + so.id));
-        b.type = 'button';
-        b.setAttribute('aria-pressed', kevSort === so.id ? 'true' : 'false');
-        b.onclick = () => kevSetSort(so.id);
-        sortRow.appendChild(b);
+    KEV_FILTER_KINDS.forEach(kind => {
+        const current = kevFilters[kind];
+        const chosen = current !== 'all' ? kevFilterOptions(kind).find(o => o.id === current) : null;
+        const box = kevNode('div', 'kev-filter' + (chosen ? ' is-on' : ''));
+        const open = kevNode('button', 'kev-filter-open');
+        open.type = 'button';
+        open.setAttribute('aria-haspopup', 'dialog');
+        if (chosen && chosen.color) {
+            const dot = kevNode('span', 'kev-dot');
+            dot.style.setProperty('--kev-c', chosen.color);
+            dot.setAttribute('aria-hidden', 'true');
+            open.appendChild(dot);
+        }
+        open.appendChild(kevNode('span', 'kev-filter-text', chosen ? chosen.fr : t('tools.kevarim_btn_' + kind)));
+        if (!chosen) open.appendChild(kevNode('span', 'kev-filter-caret', '▾'));
+        open.setAttribute('aria-label', t('tools.kevarim_filter_' + kind) + ' : ' + (chosen ? chosen.fr : t('tools.kevarim_filter_all')));
+        open.onclick = () => kevOpenSheet(kind, open);
+        box.appendChild(open);
+        if (chosen) {
+            const clear = kevNode('button', 'kev-filter-clear', '✕');
+            clear.type = 'button';
+            clear.setAttribute('aria-label', t('tools.kevarim_filter_clear', { name: chosen.fr }));
+            clear.onclick = () => { kevSetFilter(kind, 'all'); const b = toolEl('tool-kev-filters').querySelectorAll('.kev-filter-open')[KEV_FILTER_KINDS.indexOf(kind)]; if (b) b.focus(); };
+            box.appendChild(clear);
+        }
+        host.appendChild(box);
     });
-    host.appendChild(sortRow);
-    if (kevSort === 'chrono') host.appendChild(kevNode('p', 'tool-small', t('tools.kevarim_sort_chrono_note')));
+}
+
+// Le volet des choix d'un filtre : il monte du bas de l'écran. Toucher un choix l'applique et ferme le volet.
+function kevOpenSheet(kind, from) {
+    kevSheetKind = kind;
+    kevSheetReturn = from || null;
+    let back = toolEl('tool-kev-sheet');
+    if (!back) {
+        back = kevNode('div', 'kev-sheet-back');
+        back.id = 'tool-kev-sheet';
+        back.onclick = ev => { if (ev.target === back) kevCloseSheet(true); };
+        back.addEventListener('keydown', ev => {
+            if (ev.key === 'Escape') { ev.preventDefault(); kevCloseSheet(true); }
+            if (ev.key === 'Tab') {     // le focus reste dans le volet
+                const items = Array.from(back.querySelectorAll('button'));
+                if (!items.length) return;
+                const first = items[0], last = items[items.length - 1];
+                if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+                else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+            }
+        });
+        toolEl('screen-tool-kevarim').appendChild(back);
+    }
+    toolClear(back);
+    const sheet = kevNode('div', 'kev-sheet');
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-modal', 'true');
+    sheet.setAttribute('aria-labelledby', 'tool-kev-sheet-title');
+    const head = kevNode('div', 'kev-sheet-head');
+    const title = kevNode('h3', 'kev-sheet-title', t('tools.kevarim_filter_' + kind));
+    title.id = 'tool-kev-sheet-title';
+    head.appendChild(title);
+    const close = kevNode('button', 'kev-sheet-close', '✕');
+    close.type = 'button';
+    close.setAttribute('aria-label', t('tools.kevarim_sheet_close'));
+    close.onclick = () => kevCloseSheet(true);
+    head.appendChild(close);
+    sheet.appendChild(head);
+    const opts = kevFilterOptions(kind);
+    const total = opts.reduce((sum, o) => sum + o.n, 0);
+    const list = kevNode('div', 'kev-sheet-list');
+    const add = (id, label, n, color) => {
+        const on = kevFilters[kind] === id;
+        const b = kevNode('button', 'kev-opt' + (on ? ' is-on' : ''));
+        b.type = 'button';
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        const name = kevNode('span', 'kev-opt-name');
+        if (color) {
+            const dot = kevNode('span', 'kev-dot');
+            dot.style.setProperty('--kev-c', color);
+            dot.setAttribute('aria-hidden', 'true');
+            name.appendChild(dot);
+        }
+        name.appendChild(kevNode('span', '', label));
+        b.appendChild(name);
+        b.appendChild(kevNode('span', 'kev-opt-n', String(n)));
+        if (!n && !on) b.classList.add('is-empty');
+        b.onclick = () => { kevCloseSheet(true); kevSetFilter(kind, id); };
+        list.appendChild(b);
+    };
+    add('all', t('tools.kevarim_filter_all_' + kind), total, '');
+    opts.forEach(o => add(o.id, o.fr, o.n, o.color));
+    sheet.appendChild(list);
+    // Les maîtres sans rite indiqué (patriarches, tannaïm…) ne relèvent d'aucun des trois : le total « Tous les rites » les compte.
+    if (kind === 'rite') sheet.appendChild(kevNode('p', 'tool-small kev-sheet-note', t('tools.kevarim_rite_note')));
+    back.appendChild(sheet);
+    back.hidden = false;
+    document.body.classList.add('kev-sheet-open');
+    const on = sheet.querySelector('.kev-opt.is-on') || sheet.querySelector('.kev-opt');
+    if (on) on.focus();
+}
+
+function kevCloseSheet(restoreFocus) {
+    const back = toolEl('tool-kev-sheet');
+    if (back) back.hidden = true;
+    document.body.classList.remove('kev-sheet-open');
+    kevSheetKind = '';
+    if (restoreFocus && kevSheetReturn && kevSheetReturn.isConnected) kevSheetReturn.focus();
+    kevSheetReturn = null;
+}
+
+// --- Le tri de la liste (au-dessus de la liste) ---------------------------------------------------------------------
+function kevRenderSort(list) {
+    const title = toolEl('tool-kev-list-title');
+    if (title) title.textContent = t('tools.kevarim_list_title', { n: list.length });
+    const sel = toolEl('tool-kev-sort');
+    if (sel && !sel.options.length) {
+        KevarimCore.SORTS.forEach(so => {
+            const o = document.createElement('option');
+            o.value = so.id;
+            o.textContent = t('tools.kevarim_sort_' + so.id);
+            sel.appendChild(o);
+        });
+    }
+    if (sel) sel.value = kevSort;
+    const note = toolEl('tool-kev-sort-note');
+    if (note) {
+        note.textContent = t('tools.kevarim_sort_chrono_note');
+        note.hidden = kevSort !== 'chrono';
+    }
 }
 
 function kevSetSort(id) {
+    if (!KevarimCore.SORTS.some(x => x.id === id)) return;
     kevSort = id;
     try { localStorage.setItem(KEV_SORT_KEY, id); } catch (e) { /* stockage indisponible : réglage non gardé */ }
     kevRender();
@@ -183,22 +298,54 @@ function kevSetSort(id) {
 function kevRender() {
     if (!kevEntries) return;
     const list = kevFiltered();
-    kevRenderFilters(list);
+    kevRenderFilters();
     const placed = list.filter(e => e.place).length;
     toolEl('tool-kev-count').textContent = t('tools.kevarim_count', { n: list.length, placed: placed });
     kevRenderViews();
+    kevRenderLegend(list);
+    kevRenderSort(list);
     kevRenderList(KevarimCore.sortBy(list, kevSort));
     kevRenderFiche(list);
     kevUpdateMap(list);
 }
 
+// --- Les commandes posées sur la carte : la vue, les frontières, la légende --------------------------------------------
 function kevRenderViews() {
     const host = toolEl('tool-kev-views');
     toolClear(host);
     ['world', 'israel'].forEach(id => {
-        const b = kevChip(t('tools.kevarim_view_' + id), kevView === id, () => { kevView = id; kevRenderViews(); kevFitView(); }, '');
+        const b = kevNode('button', 'kev-map-pill', t('tools.kevarim_view_' + id));
+        b.type = 'button';
+        b.setAttribute('aria-pressed', kevView === id ? 'true' : 'false');
+        b.onclick = () => { kevView = id; kevRenderViews(); kevFitView(); };
         host.appendChild(b);
     });
+}
+
+function kevRenderBordersButton() {
+    const b = toolEl('tool-kev-borders');
+    if (b) b.setAttribute('aria-pressed', kevBorders ? 'true' : 'false');
+}
+
+// La légende : la couleur des points dit le statut du tombeau. Seuls les statuts présents sur la carte y figurent.
+function kevRenderLegend(list) {
+    const host = toolEl('tool-kev-legend');
+    if (!host) return;
+    toolClear(host);
+    const present = {};
+    KevarimCore.groups(list).forEach(g => { present[g.status] = true; });
+    KevarimCore.STATUSES.forEach(s => {
+        if (!present[s.id]) return;
+        const item = kevNode('span', 'kev-legend-item');
+        item.setAttribute('role', 'listitem');
+        const dot = kevNode('span', 'kev-dot');
+        dot.style.setProperty('--kev-c', s.color);
+        dot.setAttribute('aria-hidden', 'true');
+        item.appendChild(dot);
+        item.appendChild(kevNode('span', '', t('tools.kevarim_legend_' + s.id)));
+        host.appendChild(item);
+    });
+    host.hidden = !host.childNodes.length;
 }
 
 // --- La liste -----------------------------------------------------------------------------------------------------
@@ -336,6 +483,11 @@ function kevEnsureMap() {
     }
     kevMap = map;
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+    const wrap = map.getContainer().parentNode;
+    if (wrap) {
+        wrap.style.setProperty('--kev-land', KEV_LAND[theme]);
+        wrap.style.setProperty('--kev-sea', COUNTRIES_OCEAN[theme]);
+    }
     map.touchZoomRotate.disableRotation();
     map.on('load', () => {
         map.addSource('land', { type: 'geojson', data: kevLand });
@@ -372,6 +524,8 @@ function kevEnsureMap() {
             const fiche = toolEl('tool-kev-fiche');
             if (fiche && fiche.scrollIntoView) fiche.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         });
+        map.on('move', kevScheduleLabels);
+        map.on('resize', kevScheduleLabels);
         map.on('mouseenter', 'kev-dot', () => { map.getCanvas().style.cursor = 'pointer'; });
         map.on('mouseleave', 'kev-dot', () => { map.getCanvas().style.cursor = ''; });
         // Quand la carte bouge, le bouton « Voir sur la carte » suit : présent si le maître est sorti de la vue, absent sinon.
@@ -387,16 +541,113 @@ function kevUpdateMap(list) {
     const src = kevMap.getSource('kev');
     if (src) src.setData(KevarimCore.geojson(list));
     kevMap.setFilter('kev-selected', ['==', ['get', 'key'], kevSelectedKey]);
+    kevBuildLabels(list);
+}
+
+// --- Les noms sur la carte -------------------------------------------------------------------------------------------
+// Des étiquettes HTML posées par-dessus la carte (la police de l'application, sans fichier de glyphes à embarquer) :
+// les pays d'aujourd'hui et les mers en vue d'ensemble, les villes des tombeaux à côté de leurs points. Les noms ne se
+// chevauchent jamais : le plus important passe d'abord (villes, puis mers, puis pays), les autres sont cachés jusqu'au zoom suivant.
+let kevLabels = [];             // [{ el, kind, lon, lat, w, h, minZoom, maxZoom }]
+let kevLabelDots = [];          // les points visibles [{ lon, lat, r }] : les noms de pays et de mers ne les recouvrent pas
+let kevLabelFrame = 0;
+
+// Le rayon d'un point avec son liseré blanc, comme dans la couche « kev-halo » (7, 9 ou 11 px selon le nombre de maîtres).
+function kevDotRadius(n) { return n >= 4 ? 11 : n >= 2 ? 9 : 7; }
+
+function kevBuildLabels(list) {
+    const host = toolEl('tool-kev-labels');
+    if (!host) return;
+    toolClear(host);
+    const K = KevarimCore;
+    const make = (kind, name, extra) => {
+        const el = kevNode('span', 'kev-label is-' + kind, name);
+        host.appendChild(el);
+        return Object.assign({ el, kind, w: 0, h: 0, minZoom: 0, maxZoom: 24 }, extra);
+    };
+    kevLabels = [];
+    K.cityLabels(list).forEach((c, i) => kevLabels.push(make('city', c.name, { lon: c.lon, lat: c.lat, rank: i, r: kevDotRadius(c.atPoint) })));
+    K.SEAS.forEach(m => kevLabels.push(make('sea', m.name, { lon: m.lon, lat: m.lat, minZoom: m.minZoom || 0, maxZoom: m.maxZoom || 24 })));
+    K.COUNTRIES.forEach(c => kevLabels.push(make('country', c.name, { lon: c.lon, lat: c.lat, maxZoom: K.COUNTRY_MAX_ZOOM })));
+    kevLabelDots = K.groups(list).map(g => ({ lon: g.lon, lat: g.lat, r: kevDotRadius(g.entries.length) }));
+    // Une seule mesure par nom (la carte bouge souvent, les noms jamais).
+    kevLabels.forEach(l => { l.w = Math.ceil(l.el.offsetWidth); l.h = Math.ceil(l.el.offsetHeight); });
+    kevLayoutLabels();
+}
+
+function kevScheduleLabels() {
+    if (kevLabelFrame) return;
+    kevLabelFrame = requestAnimationFrame(() => { kevLabelFrame = 0; kevLayoutLabels(); });
+}
+
+// Les rectangles déjà occupés par les commandes posées sur la carte (vue, frontières, légende, zoom), dans le repère de la carte.
+function kevControlRects(wrap) {
+    const base = wrap.getBoundingClientRect();
+    const out = [];
+    wrap.querySelectorAll('.kev-map-views, .kev-map-tools > .kev-map-pill, .kev-legend, .maplibregl-ctrl-top-right .maplibregl-ctrl').forEach(el => {
+        if (el.hidden) return;
+        const r = el.getBoundingClientRect();
+        if (r.width && r.height) out.push({ x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height });
+    });
+    return out;
+}
+
+function kevLayoutLabels() {
+    if (!kevMapReady || !kevMap || !kevLabels.length) return;
+    const K = KevarimCore;
+    const canvas = kevMap.getContainer();
+    const wrap = canvas.parentNode;
+    const box = { w: canvas.clientWidth, h: canvas.clientHeight };
+    if (!box.w || !box.h) return;
+    const z = kevMap.getZoom();
+    const pt = l => kevMap.project([l.lon, l.lat]);
+    const taken = kevControlRects(wrap);
+    // Les points comptent comme des obstacles pour tous les noms : une ville se pose à côté de son point, jamais dessus.
+    kevLabelDots.forEach(d => { const p = pt(d); taken.push({ x: p.x - d.r, y: p.y - d.r, w: 2 * d.r, h: 2 * d.r, soft: true }); });
+    const visible = l => z >= l.minZoom && z < l.maxZoom;
+    // Le nom d'une ville se pose juste à côté de son point (à droite, sinon à gauche, au-dessus, au-dessous), hors de la marge qui l'entoure.
+    const cities = kevLabels.filter(l => l.kind === 'city' && visible(l)).map(l => {
+        const p = pt(l);
+        const d = l.r + 4;
+        // Les grandes villes (les CITY_TOP premières) peuvent recouvrir un point voisin : sinon Jérusalem, entourée de points, n'aurait jamais son nom.
+        return { id: l, w: l.w, h: l.h, overSoft: l.rank < K.CITY_TOP, spots: [
+            { x: p.x + d, y: p.y - l.h / 2 }, { x: p.x - d - l.w, y: p.y - l.h / 2 },
+            { x: p.x - l.w / 2, y: p.y - d - l.h }, { x: p.x - l.w / 2, y: p.y + d }
+        ] };
+    });
+    const centred = kind => kevLabels.filter(l => l.kind === kind && visible(l)).map(l => {
+        const p = pt(l);
+        return { id: l, w: l.w, h: l.h, spots: [{ x: p.x - l.w / 2, y: p.y - l.h / 2 }] };
+    });
+    // Les identifiants sont les objets eux-mêmes : on note le résultat sur chaque étiquette.
+    kevLabels.forEach(l => { l.pos = null; });
+    const place = (items, opts) => {
+        const keyed = items.map((it, i) => Object.assign({}, it, { id: i }));
+        const pos = K.layoutLabels(keyed, taken, Object.assign({ box }, opts));
+        Object.keys(pos).forEach(i => { items[i].id.pos = pos[i]; });
+    };
+    place(cities, { gap: 1, max: z < K.CITY_MIN_ZOOM ? K.CITY_TOP : Infinity });
+    place(centred('sea'), { gap: 4 });
+    place(centred('country'), { gap: 6 });
+    kevLabels.forEach(l => {
+        if (l.pos) {
+            l.el.style.transform = 'translate(' + Math.round(l.pos.x) + 'px,' + Math.round(l.pos.y) + 'px)';
+            l.el.classList.add('is-shown');
+        } else {
+            l.el.classList.remove('is-shown');
+        }
+    });
 }
 
 function kevFitView() {
     if (kevMapReady && kevMap) kevMap.fitBounds(KEV_VIEWS[kevView].bounds, { padding: 12, duration: 600 });
 }
 
-// La case « Frontières actuelles » : charge les lignes au premier affichage, puis montre ou cache les deux couches.
+// Le bouton « Frontières » posé sur la carte : charge les lignes au premier affichage, puis montre ou cache les deux couches.
 function kevToggleBorders(on) {
     kevBorders = !!on;
     try { localStorage.setItem(KEV_BORDERS_KEY, kevBorders ? '1' : '0'); } catch (e) { /* stockage indisponible : réglage non gardé */ }
+    kevRenderBordersButton();
     kevApplyBorders();
 }
 

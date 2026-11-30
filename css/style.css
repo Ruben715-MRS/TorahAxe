@@ -18905,8 +18905,60 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 #nakhgame-hint { width: 100%; margin-bottom: 14px; }
 
 /* Tombeaux des maîtres : le planisphère, la liste et la fiche (l'habillage des pastilles de la bibliothèque, .lib-pill et .lib-facts, sert aussi ici) */
-.kev-map { height: min(54vh, 440px); min-height: 280px; margin-top: 8px; }
-#tool-kev-filters { display: grid; gap: 4px; }
+.kev-map { height: min(54vh, 440px); min-height: 280px; }
+/* Les filtres : trois boutons sur une ligne (statut, époque, rite), qui ouvrent chacun un volet. Le choix fait s'affiche dans le bouton. */
+.kev-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.kev-filter { display: flex; align-items: stretch; min-height: 44px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); color: var(--text-dark); max-width: 100%; }
+.kev-filter.is-on { border-color: var(--text-dark); background: var(--surface-2); box-shadow: var(--card-shadow); }
+.kev-filter-open { display: flex; align-items: center; gap: 6px; min-width: 0; padding: 6px 12px; border: 0; background: transparent; color: inherit; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; border-radius: 12px; }
+.kev-filter.is-on .kev-filter-open { padding-right: 4px; }
+.kev-filter-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kev-filter-caret { font-size: 11px; opacity: 0.7; }
+.kev-filter-clear { flex: none; min-width: 36px; border: 0; background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; border-radius: 12px; opacity: 0.75; }
+.kev-filter-clear:hover, .kev-filter-open:hover { background: color-mix(in srgb, var(--text-dark) 6%, transparent); }
+.kev-dot { flex: none; display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--kev-c); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--border-soft); }
+.kev-count { margin: 10px 0 6px; }
+/* Le volet des choix d'un filtre, qui monte du bas de l'écran */
+.kev-sheet-back { position: fixed; inset: 0; z-index: 1200; display: flex; align-items: flex-end; justify-content: center; background: var(--modal-overlay-bg); }
+.kev-sheet-back[hidden] { display: none; }
+.kev-sheet { width: 100%; max-width: 560px; max-height: 80vh; overflow-y: auto; background: var(--surface); color: var(--text-dark); border-radius: 20px 20px 0 0; padding: 14px max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 16px) max(16px, env(safe-area-inset-left, 0px)); box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.18); animation: kev-sheet-in 0.2s ease-out; }
+@keyframes kev-sheet-in { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .kev-sheet { animation: none; } }
+.kev-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.kev-sheet-title { margin: 0; font-size: 18px; }
+.kev-sheet-close { min-width: 44px; min-height: 44px; border: 0; border-radius: 50%; background: var(--surface-2); color: var(--text-dark); font: inherit; font-size: 15px; cursor: pointer; }
+.kev-sheet-list { display: grid; }
+.kev-opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 8px 4px; border: 0; border-bottom: 1px solid var(--border-soft); background: transparent; color: var(--text-dark); font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+.kev-opt:last-child { border-bottom: 0; }
+.kev-opt-name { display: flex; align-items: center; gap: 8px; }
+.kev-opt-n { color: var(--muted-text); font-variant-numeric: tabular-nums; }
+.kev-opt.is-on { font-weight: 700; }
+.kev-opt.is-on .kev-opt-name::before { content: '✓'; }
+.kev-opt.is-empty { opacity: 0.5; }
+.kev-sheet-note { margin: 8px 0 0; }
+/* La carte et ce qui est posé dessus : la vue et les frontières en haut à gauche, la légende en bas, les noms des lieux */
+.kev-map-wrap { position: relative; }
+.kev-map-tools { position: absolute; top: 8px; left: 8px; right: 52px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; z-index: 3; }
+.kev-map-views { display: flex; gap: 4px; padding: 3px; border-radius: 999px; background: color-mix(in srgb, var(--surface) 92%, transparent); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); pointer-events: auto; }
+.kev-map-pill { min-height: 32px; padding: 4px 12px; border: 0; border-radius: 999px; background: transparent; color: var(--text-dark); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; pointer-events: auto; }
+.kev-map-views .kev-map-pill[aria-pressed="true"] { background: var(--text-dark); color: var(--surface); }
+.kev-map-tools > .kev-map-pill { min-height: 38px; background: color-mix(in srgb, var(--surface) 92%, transparent); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); }
+.kev-map-tools > .kev-map-pill::before { content: '▢ '; }
+.kev-map-tools > .kev-map-pill[aria-pressed="true"] { background: var(--text-dark); color: var(--surface); }
+.kev-map-tools > .kev-map-pill[aria-pressed="true"]::before { content: '✓ '; }
+.kev-legend { position: absolute; left: 8px; bottom: 8px; right: 8px; width: fit-content; max-width: calc(100% - 16px); display: flex; flex-wrap: wrap; gap: 2px 10px; padding: 4px 10px; border-radius: 10px; background: color-mix(in srgb, var(--surface) 92%, transparent); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); color: var(--text-dark); font-size: 12px; font-weight: 600; z-index: 3; pointer-events: none; }
+.kev-legend-item { display: flex; align-items: center; gap: 5px; }
+.kev-labels { position: absolute; inset: 0; overflow: hidden; border-radius: 14px; pointer-events: none; z-index: 2; }
+.kev-label { position: absolute; left: 0; top: 0; white-space: nowrap; line-height: 1.15; visibility: hidden; --kev-halo: var(--kev-land, #e6dcc3); text-shadow: 0 0 2px var(--kev-halo), 0 0 2px var(--kev-halo), 0 0 3px var(--kev-halo), 1px 0 0 var(--kev-halo), -1px 0 0 var(--kev-halo), 0 1px 0 var(--kev-halo), 0 -1px 0 var(--kev-halo); }
+.kev-label.is-shown { visibility: visible; }
+.kev-label.is-city { font-size: 12px; font-weight: 700; color: var(--text-dark); }
+.kev-label.is-country { font-size: 10px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: color-mix(in srgb, var(--text-dark) 55%, var(--kev-halo)); }
+.kev-label.is-sea { --kev-halo: var(--kev-sea, #a9cde8); font-size: 11px; font-style: italic; font-weight: 500; letter-spacing: 0.04em; color: color-mix(in srgb, var(--text-dark) 50%, #1f5f8b); }
+:root[data-theme="dark"] .kev-label.is-sea { color: #d3e6f5; }
+.kev-list-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 16px; }
+.kev-list-title { margin: 0; font-size: 17px; color: var(--text-dark); }
+.kev-sort { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--muted-text); }
+.kev-sort-select { min-height: 40px; max-width: 100%; padding: 6px 10px; border: 1px solid var(--border-soft); border-radius: 10px; background: var(--surface); color: var(--text-dark); font: inherit; font-size: 14px; font-weight: 600; }
 .kev-chip-status { --kev-c: var(--border-soft); border-color: var(--kev-c); }
 .kev-chip-status[aria-pressed="true"] { background: var(--kev-c); color: #fff; }
 .kev-list { display: grid; gap: 6px; margin-top: 12px; }
@@ -18922,8 +18974,6 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .kev-card-title { margin: 0 0 4px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; font-size: 18px; color: var(--text-dark); }
 .kev-precision { opacity: 0.8; }
 :root[data-theme="dark"] .kev-item.is-selected { border-color: var(--text-dark); }
-.kev-check { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 14px; font-weight: 600; color: var(--text-dark); cursor: pointer; min-height: 32px; }
-.kev-check input { width: 18px; height: 18px; flex: none; }
 
 /* « Lire l'hébreu » (js/app/letters.js) et « Lettres et lecture » (js/app/letters-game.js) : les lettres sont en Frank Ruhl (sans voyelles, mais avec le point du daguesh et du chin) */
 .let-cell, .let-tile.is-letter, .let-big, .let-choice, .let-word, .let-lesson-letters, .let-two-letter, .let-compare-cell .let-big {
