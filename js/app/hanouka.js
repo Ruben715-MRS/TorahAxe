@@ -95,6 +95,23 @@ function hanoukaMenorah(night) {
     return wrap;
 }
 
+// L'heure du soir, d'après le lieu et l'opinion des Zmanim réglés : { kind, time } ou null (lieu non réglé).
+//  'friday' : la limite, les bougies de Chabbat ; 'motsei' : la sortie de Chabbat ; 'night' : la sortie des étoiles (un début, pas une limite).
+function hanoukaTimeInfo(friday) {
+    try {
+        const place = ZmanimCore.normalizePlace(JSON.parse(localStorage.getItem('zmanimPlace') || 'null'));
+        if (!place) return null;
+        const now = Clock.now();
+        const d = ZmanimCore.civilDateOf(place.tz, now);
+        const weekday = new Date(Date.UTC(d.year, d.month - 1, d.day)).getUTCDay();
+        const z = ZmanimCore.zmanim(place, d.year, d.month, d.day, typeof zmStoredOpts === 'function' ? zmStoredOpts() : {});
+        const isFriday = !!friday && weekday === 5;
+        const ms = ZmanimCore.rounded(z, isFriday ? 'candles' : 'tzeit');
+        if (ms === null || ms === undefined) return null;
+        return { kind: isFriday ? 'friday' : weekday === 6 ? 'motsei' : 'night', time: ZmanimCore.formatTime(ms, place.tz, 'fr') };
+    } catch (e) { return null; }
+}
+
 function hanoukaRender() {
     const body = document.getElementById('hanouka-body');
     body.textContent = '';
@@ -106,6 +123,8 @@ function hanoukaRender() {
     body.appendChild(hanoukaEl('div', 'han-night', t('hanouka.night', { n: night })));
     body.appendChild(hanoukaMenorah(night));
     body.appendChild(hanoukaEl('p', 'han-count', t(night === 1 ? 'hanouka.count_1' : 'hanouka.count_n', { n: night })));
+    const info = hanoukaTimeInfo(friday);
+    if (info) body.appendChild(hanoukaEl('p', info.kind === 'friday' ? 'han-deadline' : 'han-time', t('hanouka.time_' + info.kind, { time: info.time })));
     body.appendChild(hanoukaEl('p', 'han-note', t('hanouka.how')));
     if (friday) body.appendChild(hanoukaEl('p', 'han-note han-warn', t('hanouka.friday')));
     else if (Clock.date().getDay() === 6) body.appendChild(hanoukaEl('p', 'han-note han-warn', t('hanouka.motsei')));

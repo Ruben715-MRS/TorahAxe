@@ -18628,6 +18628,8 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .han-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: han-flicker 1.6s ease-in-out infinite alternate; }
 @keyframes han-flicker { from { transform: scale(1, 1); } to { transform: scale(.92, 1.08); } }
 @media (prefers-reduced-motion: reduce) { .han-flame { animation: none; } }
+.han-deadline { text-align: center; margin: 0; padding: 12px 14px; border-radius: 14px; border: 2px solid #d97706; background: rgba(217,119,6,.14); font-size: 1.15rem; font-weight: 700; }
+.han-time { text-align: center; margin: 0; font-size: .95rem; opacity: .8; }
 .han-count { text-align: center; margin: 0; font-weight: 600; }
 .han-text { display: flex; flex-direction: column; gap: 10px; }
 .han-h { margin: 12px 0 0; }
