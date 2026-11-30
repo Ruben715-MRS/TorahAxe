@@ -1263,6 +1263,29 @@ function sdReadingButton() {
     b.onclick = sdOpenReading;
     return b;
 }
+// Roch 'Hodech, chez de nombreux séfarades : on s'arrête après « Kol hamé'hakim la-Adonaï » (on ne dit pas « Beit Yaakov » ni « Chir hama'alot »), on remet le
+// Séfer Torah à sa place (« Yehalélou ») puis on passe au Moussaf. Le bouton fait défiler jusqu'à « Yehalélou », dans la partie suivante de l'office.
+function sdSkipToTorahReturn() {
+    const box = document.getElementById('sd-sec-rh-chir-chel-yom');
+    if (!box) return;
+    const segs = Array.prototype.slice.call(box.querySelectorAll('.sd-seg'));
+    const he = segs.find(p => /^יהללו את שם/.test(SiddurCore.stripNiqqud(p.textContent).trim()));
+    if (!he) { box.scrollIntoView({ block: 'start' }); return; }
+    let target = he.closest('.sd-segbox') || he;
+    const before = target.previousElementSibling;
+    if (before && before.classList.contains('sd-rub')) target = before;       // la consigne « On remet le rouleau de la Torah à sa place et on dit : »
+    target.classList.add('sd-skip-target');
+    target.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+function sdSkipButton() {
+    const b = sdEl('button', 'sd-skip-btn');
+    b.type = 'button';
+    b.appendChild(sdEl('span', 'sd-skip-main', 'Aller directement à la remise du Séfer Torah et au Moussaf'));
+    b.appendChild(sdEl('span', 'sd-skip-sub', 'Usage de nombreuses communautés séfarades à Roch \'Hodech : on s\'arrête ici'));
+    b.appendChild(sdEl('span', 'sd-skip-arrow', '\u2193'));
+    b.onclick = sdSkipToTorahReturn;
+    return b;
+}
 function sdCivilLabel(fixed) {
     const d = new Date((fixed - 719163) * 86400000);
     return d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
@@ -3237,6 +3260,7 @@ function sdRenderSection(section) {
         const g = byHeader[i];
         if (!g) {
             headFor(i, i); out.appendChild(seg(i)); hatAfter(i, i); flushEnd();
+            if (section.id === 'rh-ouva-letsion' && /כל המיחלים ליהוה$/.test(bares[i])) out.appendChild(sdSkipButton());
             if (isHallel && sdRite() !== 'sefarade' && /מלך מהלל בתשבחות$/.test(bares[i])) out.appendChild(sdHallelFinalNote(sdRite()));
             const sh = sdPrefs.fr ? null : sdShortHat(section.id, bares[i]);
             if (sh) { const hp = sdEl('p', 'sd-hat', '[… ' + sh + '.]'); hp.lang = 'fr'; out.appendChild(hp); }
