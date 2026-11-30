@@ -1174,7 +1174,7 @@ function sdIxGrid(data, cur) {
 // Le texte vient du Tanakh de l'application (data/tanakh/<livre>.json, voyelles et cantillation) ; les montées de data/torah/weekday.json
 // (js/torahReadingCore.js). Seulement les montées du jour : la lecture de toute l'année n'est pas affichée.
 const SD_TORAH_BOOKS = ['genesis', 'exode', 'levitique', 'nombres', 'deuteronome'];
-const SD_ALIYA_NAMES = ['כהן', 'לוי', 'ישראל', 'רביעי'];
+const SD_ALIYA_NAMES = ['כהן', 'לוי', 'ישראל', 'רביעי', 'חמישי', 'שישי', 'שביעי'];
 const SD_READING_NAMES = { rc: 'Roch \'Hodech', fast: 'Jeûne public (Vayé\'hal)', purim: 'Pourim', tishaBav: '9 Av', hanukkah: 'Hanouka', cholHamoed: '\'Hol hamoèd' };
 let sdWeekday = null;
 let sdParashot = null;     // data/torah/parashot.json : le nom des parachiot
@@ -1200,6 +1200,7 @@ function sdCivilLabel(fixed) {
 }
 // Le titre d'un jour de 'Hol HaMoèd : « 'Hol HaMoèd Souccot, 2e jour » ; le 21 Tichri : Hoch'ana Rabba.
 function sdChmTitle(r) {
+    if (r.shabbat) return 'Chabbat \'Hol HaMoèd ' + (r.festival === 'pesach' ? 'Pessa\'h' : 'Souccot');
     if (r.festival === 'sukkot' && r.day === 21) return 'Hoch\'ana Rabba';
     const n = r.day - (r.israel ? 15 : 16);
     return '\'Hol HaMoèd ' + (r.festival === 'pesach' ? 'Pessa\'h' : 'Souccot') + ', ' + (n === 1 ? '1er' : n + 'e') + ' jour';
@@ -1233,7 +1234,7 @@ function sdOpenReading() {
                 list.forEach((a, k) => {
                     const book = books.get(a.book);
                     const p = sdEl('p', 'sd-reading-aliya');
-                    p.appendChild(sdEl('span', 'sd-reading-mark', '(' + SD_ALIYA_NAMES[k] + ')'));
+                    p.appendChild(sdEl('span', 'sd-reading-mark', '(' + (r.shabbat && k === list.length - 1 ? 'מפטיר' : SD_ALIYA_NAMES[k]) + ')'));
                     for (let c = a.c1; c <= a.c2; c++) {
                         const ch = book.chapters[c - 1] || [];
                         const from = c === a.c1 ? a.v1 : 1, to = c === a.c2 ? a.v2 : ch.length;
@@ -1251,7 +1252,8 @@ function sdOpenReading() {
                     ((item && item.notes) || []).forEach(n => body.appendChild(sdEl('p', 'sd-info', n)));
                     body.appendChild(sdEl('p', 'sd-ix-note', 'Les Nessiim (Nombres 7), un jour après l\'autre : montées d\'après Hebcal et le Houmach Artscroll ; texte du Tanakh de l\'application (tanach.us). À vérifier sur un Houmach.'));
                 } else if (r.kind === 'cholHamoed') {
-                    body.appendChild(sdEl('p', 'sd-info', r.festival === 'pesach'
+                    if (r.shabbat) body.appendChild(sdEl('p', 'sd-info', 'Chabbat : sept montées dans le premier Séfer Torah ; le maftir lit dans le second le sacrifice de Moussaf du jour de la fête. La haftara est dans « Explorer › Lectures ».'));
+                    else body.appendChild(sdEl('p', 'sd-info', r.festival === 'pesach'
                         ? 'On sort deux Sifré Torah : trois montées dans le premier, la quatrième lit dans le second les sacrifices de Moussaf de Pessa\'h (Nombres 28:19-25).'
                         : 'La quatrième montée reprend le début de la lecture, comme l\'usage le veut pour un jour de \'Hol HaMoèd.'));
                     body.appendChild(sdEl('p', 'sd-ix-note', 'La lecture dépend du lieu (Israël ou diaspora) et du jour de la semaine où commence la fête : elle se décale quand Chabbat tombe pendant \'Hol HaMoèd. Montées d\'après Hebcal ; texte du Tanakh de l\'application (tanach.us). À vérifier sur un Houmach.'));

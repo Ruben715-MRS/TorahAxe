@@ -32,13 +32,19 @@
         return reading.day === 7 && reading.rc ? 'hanouca-7-rh' : 'hanouca-' + reading.day;
     }
 
+    // Un jour de 'Hol HaMoèd : la fête, le lieu, le jour de la semaine du 15 et le jour du mois (la clé de data/torah/chol-hamoed.json).
+    function chmReading(ctx, israel) {
+        return { kind: 'cholHamoed', festival: ctx.hebrew.month === 'Nisan' ? 'pesach' : 'sukkot', israel: !!israel, shabbat: !!ctx.flags.shabbat, dow15: ((ctx.weekday - (ctx.hebrew.day - 15)) % 7 + 7) % 7, day: ctx.hebrew.day };
+    }
+
     // La lecture du jour hébraïque `fixed` : { kind, parasha?, special? }. kind : 'parasha' (lundi, jeudi), 'rc', 'fast', 'purim', 'tishaBav'
-    // (lectures de la Torah du matin), 'hanukkah' (avec `day` : 1 à 8, et `rc` : Roch 'Hodech Tévet ce jour-là), 'cholHamoed' (avec `festival` : 'sukkot' ou 'pesach', `israel`, `dow15` : le jour de la semaine du 15 (0 = dimanche), `day` : le jour du mois hébraïque ; ni Chabbat, qui n'a pas de lecture de semaine) ou 'none'.
+    // (lectures de la Torah du matin), 'hanukkah' (avec `day` : 1 à 8, et `rc` : Roch 'Hodech Tévet ce jour-là), 'cholHamoed' (avec `festival` : 'sukkot' ou 'pesach', `israel`, `dow15` : le jour de la semaine du 15 (0 = dimanche), `day` : le jour du mois hébraïque, `shabbat` : vrai le Chabbat 'Hol HaMoèd, avec sept montées et le maftir) ou 'none'.
     function readingFor(fixed, israel) {
         var ctx = S.contextFor(fixed, israel), f = ctx.flags;
+        if (f.shabbat && f.ch) return chmReading(ctx, israel);   // Chabbat 'Hol HaMoèd : sept montées, puis le maftir
         if (f.shabbat || f.yomTov) return { kind: 'none' };
         if (f.hanukkah) return { kind: 'hanukkah', day: hanukkahDay(ctx), rc: !!f.rc };
-        if (f.ch || f.hoshanaRabba) return { kind: 'cholHamoed', festival: ctx.hebrew.month === 'Nisan' ? 'pesach' : 'sukkot', israel: !!israel, dow15: ((ctx.weekday - (ctx.hebrew.day - 15)) % 7 + 7) % 7, day: ctx.hebrew.day };
+        if (f.ch || f.hoshanaRabba) return chmReading(ctx, israel);
         if (f.tishaBav) return { kind: 'tishaBav' };
         if (f.fastPublic) return { kind: 'fast' };
         if (f.purim) return { kind: 'purim' };

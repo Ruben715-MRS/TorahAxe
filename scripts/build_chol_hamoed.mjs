@@ -1,7 +1,7 @@
 // Construit data/torah/chol-hamoed.json : la lecture de la Torah de chaque jour de 'Hol HaMoèd de Souccot et de Pessa'h (et Hoch'ana Rabba), en Israël et en diaspora.
 // Source : les paquets npm @hebcal/core et @hebcal/leyning (licence BSD-2-Clause). Les règles (quel jour lire quoi, selon le jour de la semaine où la fête commence ; les
 // lectures qui se décalent à cause du Chabbat 'Hol HaMoèd ; Israël ou diaspora) sont celles du paquet : on le fait tourner sur 46 années hébraïques, et l'on vérifie que la même
-// configuration (fête, lieu, jour de la semaine du 15, jour) donne toujours la même lecture. Les Chabbatot de 'Hol HaMoèd (lecture de Chabbat) ne sont pas rangés ici.
+// configuration (fête, lieu, jour de la semaine du 15, jour) donne toujours la même lecture. Le Chabbat 'Hol HaMoèd est rangé aussi : sept montées (Exode 33:12-34:26), puis le maftir du jour (huitième élément de la liste). La haftara n'est pas rangée ici (voir data/torah/special-readings.json).
 // Usage : node scripts/build_chol_hamoed.mjs <dossier contenant node_modules/@hebcal/core et node_modules/@hebcal/leyning>. À relire.
 import fs from 'fs';
 import path from 'path';
@@ -24,11 +24,11 @@ for (const il of [false, true]) {
             const m = /^(Sukkot|Pesach) .*(CH''M|Hoshana)/.exec(desc);
             if (!m) continue;
             const hd = ev.getDate(), dow = hd.greg().getDay();
-            if (dow === 6) continue;                                   // Chabbat 'Hol HaMoèd : lecture de Chabbat, pas rangée ici
             const fest = m[1] === 'Sukkot' ? 'sukkot' : 'pesach';
             const dow15 = ((dow - (hd.getDate() - 15)) % 7 + 7) % 7;
             const fk = getLeyningForHoliday(ev, il).fullkriyah;
-            const aliyot = Object.keys(fk).filter(k => /^\d$/.test(k)).sort().map(k => [BOOKS[fk[k].k], ...cv(fk[k].b), ...cv(fk[k].e)]);
+            // Les montées numérotées (3 ou 4 en semaine ; 7 le Chabbat), puis le maftir (clé « M », le Chabbat seulement).
+            const aliyot = Object.keys(fk).filter(k => /^(\d|M)$/.test(k)).sort((a, b) => (a === 'M') - (b === 'M') || a - b).map(k => [BOOKS[fk[k].k], ...cv(fk[k].b), ...cv(fk[k].e)]);
             const where = il ? 'israel' : 'diaspora';
             const key = fest + '|' + where + '|' + dow15 + '|' + hd.getDate();
             const val = JSON.stringify(aliyot);
