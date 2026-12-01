@@ -533,13 +533,13 @@ function kevEnsureMap() {
             map.addLayer({ id: 'levant-seams', type: 'line', source: 'levant', paint: { 'line-color': KEV_LAND[theme], 'line-width': 1.4 } });
         }
         map.addLayer({ id: 'land-line', type: 'line', source: 'land', paint: { 'line-color': theme === 'dark' ? '#6b6250' : '#bfae86', 'line-width': 0.6 } });
-        // Les frontières (cachées tant que la case n'est pas cochée) : sous les points. Le monde à tous les zooms, le Levant plus fin par-dessus au-delà de 4,5.
+        // Les frontières (cachées tant que la case n'est pas cochée) : sous les points. Le monde hors du Levant, le Levant (plus fin) à tous les zooms : jamais deux tracés pour la même frontière.
         const bcolor = theme === 'dark' ? '#d9cfae' : '#7a6a43';
         const vis = kevBorders ? 'visible' : 'none';
         map.addSource('borders-world', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
         map.addSource('borders-levant', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-        map.addLayer({ id: 'borders-world', type: 'line', source: 'borders-world', layout: { visibility: vis }, paint: { 'line-color': bcolor, 'line-width': 0.9, 'line-opacity': 0.8, 'line-dasharray': [3, 2] } });
-        map.addLayer({ id: 'borders-levant', type: 'line', source: 'borders-levant', minzoom: 4.5, layout: { visibility: vis }, paint: { 'line-color': bcolor, 'line-width': 1.3, 'line-opacity': 0.85, 'line-dasharray': [3, 2] } });
+        map.addLayer({ id: 'borders-world', type: 'line', source: 'borders-world', layout: { visibility: vis }, paint: { 'line-color': bcolor, 'line-width': 1, 'line-opacity': 0.8, 'line-dasharray': [3, 2] } });
+        map.addLayer({ id: 'borders-levant', type: 'line', source: 'borders-levant', layout: { visibility: vis }, paint: { 'line-color': bcolor, 'line-width': 1, 'line-opacity': 0.85, 'line-dasharray': [3, 2] } });
         map.addSource('kev', { type: 'geojson', data: KevarimCore.geojson(kevFiltered()) });
         map.addLayer({ id: 'kev-halo', type: 'circle', source: 'kev', paint: { 'circle-radius': ['step', ['get', 'n'], 7, 2, 9, 4, 11], 'circle-color': '#ffffff', 'circle-opacity': 0.9 } });
         map.addLayer({ id: 'kev-dot', type: 'circle', source: 'kev', paint: { 'circle-radius': ['step', ['get', 'n'], 5, 2, 7, 4, 9], 'circle-color': ['get', 'color'] } });
@@ -697,7 +697,7 @@ function kevApplyBorders() {
     if (!kevBorders) { apply(); return; }
     kevLoadBorders().then(ok => {
         if (!ok) { toolEl('tool-kev-status').textContent = t('tools.countries_error'); return; }
-        kevMap.getSource('borders-world').setData(kevBordersData.world);
+        kevMap.getSource('borders-world').setData(KevarimCore.outsideBox(kevBordersData.world, KevarimCore.bboxOf(kevBordersData.levant)));
         kevMap.getSource('borders-levant').setData(kevBordersData.levant);
         apply();
     });

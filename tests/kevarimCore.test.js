@@ -270,3 +270,16 @@ test('les noms sur la carte en hébreu : chaque ville des tombeaux, chaque pays 
     const names = new Set(K.cityLabels(E).map(c => c.name));
     Object.keys(K.CITY_HE).forEach(n => assert.ok(names.has(n), 'nom hébreu sans ville : ' + n));
 });
+
+test('frontières : le monde ne redessine pas le Levant (ses tronçons dans la boîte du Levant sont retirés)', () => {
+    const W = require('../data/world-borders.json'), L = require('../data/levant-borders.json');
+    const box = K.bboxOf(L);
+    const cut = K.outsideBox(W, box);
+    const inside = p => p[0] >= box.w && p[0] <= box.e && p[1] >= box.s && p[1] <= box.n;
+    const pts = cut.features[0].geometry.coordinates.flat();
+    assert.equal(pts.some(inside), false, 'aucun point du monde dans la boîte du Levant');
+    assert.ok(pts.length > 0 && pts.length < W.features[0].geometry.coordinates.flat().length, 'le reste du monde est conservé');
+    // Un tronçon qui ne touche pas la boîte reste intact.
+    const tiny = { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'LineString', coordinates: [[0, 0], [1, 1]] } }] };
+    assert.deepEqual(K.outsideBox(tiny, box).features[0].geometry.coordinates, [[[0, 0], [1, 1]]]);
+});
