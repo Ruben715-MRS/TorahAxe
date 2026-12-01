@@ -184,28 +184,17 @@ function simRender(body) {
     simGroup(body, 'Heure', simSeg('Heure', [['frozen', 'Figée'], ['running', 'Qui s\'écoule']], d.running ? 'running' : 'frozen', v => { d.running = v === 'running'; apRender(); }),
         d.running ? 'L\'heure avance à partir de l\'instant choisi : on voit la téfila changer au fil de la journée.' : 'L\'heure reste exactement celle que vous avez choisie.');
 
-    // Lieu (facultatif) : par défaut, le lieu et le profil de l'utilisateur ; sinon un lieu raccourci, ou trouvé par la même recherche que dans Zmanim.
-    const own = simUserPlace();
+    // Lieu (facultatif) : par défaut, le lieu et le profil de l'utilisateur ; sinon un lieu trouvé par la même recherche que dans Zmanim.
     const box = simEl('div', 'sim-place');
-    const current = simEl('p', 'sim-place-current');
-    current.appendChild(simEl('strong', '', d.place ? d.place.name + (ZmanimCore.inIsrael(d.place) ? ' — Israël' : '') : 'Mon lieu et mon profil' + (own && own.name ? ' (' + own.name + ')' : '')));
     if (d.place) {
+        const current = simEl('p', 'sim-place-current');
+        current.appendChild(simEl('strong', '', d.place.name + (ZmanimCore.inIsrael(d.place) ? ' — Israël' : '')));
         const reset = simEl('button', 'tool-history-chip', 'Revenir à mon lieu');
         reset.type = 'button';
         reset.onclick = () => { d.place = null; apRender(); };
         current.appendChild(reset);
+        box.appendChild(current);
     }
-    box.appendChild(current);
-    const chips = simEl('div', 'sim-chips');
-    ClockCore.PLACES.forEach(p => {
-        const on = !!d.place && d.place.name === p.name && d.place.lat === p.lat;
-        const b = simEl('button', 'tool-history-chip' + (on ? ' active' : ''), p.name);
-        b.type = 'button';
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        b.onclick = () => { d.place = ClockCore.cleanPlace(p); simFound = null; apRender(); };
-        chips.appendChild(b);
-    });
-    box.appendChild(chips);
     const form = simEl('form', 'tool-inline');
     const input = simEl('input', 'tool-input');
     input.type = 'search';
@@ -236,7 +225,7 @@ function simRender(body) {
         });
     }
     box.appendChild(results);
-    simGroup(body, 'Lieu (facultatif)', box, d.place ? 'Autre lieu : horaires, Israël ou diaspora (fêtes, paracha) suivent ce lieu, pas votre profil.' : 'Par défaut : votre lieu des Zmanim et votre profil (Israël ou diaspora) comme dans le reste de l\'application. Pour un autre lieu, touchez une ville ou cherchez-en une.');
+    simGroup(body, 'Lieu (facultatif)', box, d.place ? 'Autre lieu : horaires, Israël ou diaspora (fêtes, paracha) suivent ce lieu, pas votre profil.' : 'Par défaut : votre lieu des Zmanim et votre profil (Israël ou diaspora) comme dans le reste de l\'application. Pour un autre lieu, cherchez une ville.');
 
     // Boutons
     const actions = simEl('div', 'sim-actions');

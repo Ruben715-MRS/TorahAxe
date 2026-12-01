@@ -2,6 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const ClockCore = require('../js/clockCore.js');
+const JERUSALEM = { name: 'Jérusalem', lat: 31.7683, lon: 35.2137, elevation: 754, tz: 'Asia/Jerusalem' };
 const Z = require('../js/zmanimCore.js');
 const H = require('../js/hebrewCalendarCore.js');
 const S = require('../js/siddurCore.js');
@@ -80,7 +81,7 @@ test('la simulation survit à un rechargement (même stockage), y compris l\'heu
     const store = fakeStorage();
     const real = fakeReal(1000);
     const a = ClockCore.create({ real, storage: store });
-    a.start({ at: 5000000, running: true, place: ClockCore.placeById('jerusalem') });
+    a.start({ at: 5000000, running: true, place: JERUSALEM });
     real.advance(30000);
     const b = ClockCore.create({ real, storage: store });   // « après rechargement »
     assert.strictEqual(b.isOn(), true);
@@ -116,15 +117,14 @@ test('les abonnés sont prévenus à chaque changement', () => {
     assert.strictEqual(n, 4);
 });
 
-test('lieux proposés : tous valides, Israël seulement pour Jérusalem et Tel-Aviv', () => {
-    ClockCore.PLACES.forEach(p => {
-        const n = ClockCore.cleanPlace(p);
-        assert.ok(n, p.id + ' invalide');
-        assert.strictEqual(Z.inIsrael(n), p.id === 'jerusalem' || p.id === 'telaviv', p.id);
-    });
+test('lieu simulé : valide et Israël / diaspora déduit du lieu ; un lieu abîmé est refusé', () => {
+    const jer = ClockCore.cleanPlace(JERUSALEM);
+    assert.ok(jer);
+    assert.strictEqual(Z.inIsrael(jer), true);
+    assert.strictEqual(Z.inIsrael(ClockCore.cleanPlace({ name: 'Lyon', lat: 45.764, lon: 4.8357, elevation: 173, tz: 'Europe/Paris' })), false);
     assert.strictEqual(ClockCore.cleanPlace({ lat: 999, lon: 0, tz: 'Europe/Paris' }), null);
     assert.strictEqual(ClockCore.cleanPlace({ lat: 1, lon: 1, tz: 'Pas/UnFuseau' }), null);
-    assert.strictEqual(ClockCore.placeById('nulle part'), null);
+    assert.strictEqual(ClockCore.cleanPlace(null), null);
 });
 
 test('date et heure du mur <-> instant, dans un fuseau', () => {
@@ -142,7 +142,7 @@ test('date et heure du mur <-> instant, dans un fuseau', () => {
 });
 
 test('cas de référence : dimanche 6 décembre 2026, 9h, Jérusalem = Hanouka (2e jour, 26 Kislev), matin', () => {
-    const place = ClockCore.cleanPlace(ClockCore.placeById('jerusalem'));
+    const place = ClockCore.cleanPlace(JERUSALEM);
     const c = ClockCore.create({ real: fakeReal(0), storage: fakeStorage() });
     c.start({ at: ClockCore.wallToInstant(place.tz, { year: 2026, month: 12, day: 6, hour: 9, minute: 0 }), place });
     const d = Z.civilDateOf(place.tz, c.now());

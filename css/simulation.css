@@ -50,6 +50,4 @@ html.sim-on { --sat: 0px; --sat-fixed: var(--sim-bar-h, 70px); }
 .sim-row .sim-time { flex: 0 0 64px; }
 .sim-colon { font-weight: 700; }
 .sim-place-current { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; }
-.sim-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-.sim-chips .tool-history-chip.active { background: var(--primary-blue); color: #fff; }
 .sim-place .zm-results { margin-top: 8px; }

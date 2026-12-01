@@ -1,6 +1,7 @@
 {
   "plage": [1, 5790],
-  "sources": "Dates en années depuis la création (AM), datation traditionnelle du Séder Olam ; l'année N correspond à 3761 − N av. J.-C. Les rois de Juda et le début des rois d'Israël viennent de js/genealogyChronology.js. Le reste (époques, Michkan et Temple, prophètes, juges, événements) : durées du texte biblique, Séder Olam, et une frise chronologique imprimée de l'histoire juive, dont seuls les faits (pas la mise en page) sont repris. ≈ : date approximative, à ± quelques années. Dates de l’ère commune : année + 3760. De la création à 2400 : âges de la Genèse et Séder Olam. De 2010 à aujourd’hui, les événements sont ajoutés par la rédaction (le livre s’arrête vers 2010). À relire par une personne compétente.",
+  "sources": "Dates en années depuis la création (AM), datation traditionnelle du Séder Olam ; l'année N correspond à 3761 − N av. J.-C. Les rois de Juda et le début des rois d'Israël viennent de js/genealogyChronology.js. Le reste (époques, Michkan et Temple, prophètes, juges, événements) : durées du texte biblique, Séder Olam, et une frise chronologique imprimée de l'histoire juive, dont seuls les faits (pas la mise en page) sont repris. ≈ : date approximative, à ± quelques années. Dates de l’ère commune : année + 3760. De la création à 2400 : âges de la Genèse et Séder Olam. De 2010 à aujourd’hui, les événements sont ajoutés par la rédaction (le livre s’arrête vers 2010).",
+  "relire": "À relire par une personne compétente (note pour le développeur : jamais affichée).",
   "voies": [
     {"id": "eres", "fr": "Époques"},
     {"id": "patriarches", "fr": "Les générations et les patriarches"},
