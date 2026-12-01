@@ -432,6 +432,13 @@ function hcalFeastsTab(body) {
     }
 }
 
+// La période de « Périodes et usages » qui correspond à chaque fête du calendrier (les fêtes absentes n'ont pas de bouton).
+const HCAL_FEAST_PERIOD = {
+    rosh: 'roshhachana', kippour: 'kippour', souccot: 'souccot', chemini: 'cheminiatseret', hanouka: 'hanouka', pourim: 'pourim',
+    pessah: 'pessah', omer: 'omer', lagbaomer: 'omer', chavouot: 'chavouot', tichabav: 'tichabav',
+    guedalia: 'jeunes', tevet10: 'jeunes', esther: 'jeunes', tamouz17: 'jeunes'
+};
+
 function hcalFeastRow(f, isNext) {
     const C = HebrewCalendarCore;
     const details = hcalEl('details', 'hcal-feast is-' + f.kind);
@@ -463,6 +470,14 @@ function hcalFeastRow(f, isNext) {
     // L'événement que la fête rappelle (la sortie d'Égypte, le don de la Torah, la destruction du Temple…), sur la grande frise.
     const chr = hcalEl('div', 'gen-actions');
     content.appendChild(chr);
+    // Les lois et coutumes de la fête : la période correspondante de « Périodes et usages » (avant « Situer dans la chronologie »).
+    const perId = HCAL_FEAST_PERIOD[f.id];
+    if (perId && typeof openPeriod === 'function') {
+        const lois = hcalEl('button', 'btn', t('tools.hcal_laws'));
+        lois.type = 'button';
+        lois.onclick = () => openPeriod(perId, 'screen-tool-hebrew-calendar');
+        chr.appendChild(lois);
+    }
     if (typeof chrAddTargetButton === 'function' && typeof ChronologieCore !== 'undefined') chrAddTargetButton(chr, model => ChronologieCore.forFeast(model, f.id), 'screen-tool-hebrew-calendar');
     details.appendChild(content);
     return details;
