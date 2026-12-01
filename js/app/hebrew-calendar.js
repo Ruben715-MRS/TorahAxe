@@ -436,6 +436,8 @@ function hcalFeastsTab(body) {
 const HCAL_FEAST_PERIOD = {
     rosh: 'roshhachana', kippour: 'kippour', souccot: 'souccot', chemini: 'cheminiatseret', hanouka: 'hanouka', pourim: 'pourim',
     pessah: 'pessah', omer: 'omer', lagbaomer: 'omer', chavouot: 'chavouot', tichabav: 'tichabav',
+    tubichvat: 'toubichvat', pourimkatan: 'pourim', chouchan: 'pourim', pessahcheni: 'pessahcheni', tubeav: 'toubeav',
+    shoah: 'yomimisrael', zikaron: 'yomimisrael', atzmaut: 'yomimisrael', yerushalayim: 'yomimisrael',
     guedalia: 'jeunes', tevet10: 'jeunes', esther: 'jeunes', tamouz17: 'jeunes'
 };
 
