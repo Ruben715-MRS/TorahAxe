@@ -11,8 +11,8 @@ const DATA = require('../data/kevarim/kevarim.json');
 const HIL = require('../data/hilloulot/hilloulot.json').entries;
 const E = DATA.entries;
 
-test('le fichier : 202 maîtres, des identifiants uniques, aucun maître vivant', () => {
-    assert.equal(E.length, 202);
+test('le fichier : 218 maîtres, des identifiants uniques, aucun maître vivant', () => {
+    assert.equal(E.length, 218);
     assert.equal(new Set(E.map(e => e.id)).size, E.length);
     assert.ok(!E.some(e => /baba baroukh|baba baruch/i.test(e.fr)), 'Baba Baroukh est vivant : exclu');
     E.forEach(e => {
@@ -231,7 +231,7 @@ test('les noms sur la carte : une étiquette par ville, les plus importantes d\'
     assert.equal(c.filter(x => x.name === 'Jérusalem').length, 1, 'les points de Jérusalem (mont des Oliviers, mont Sion, Sanhédria) ne font qu\'un nom');
     assert.equal(c[0].name, 'Jérusalem');
     assert.equal(c[0].n, E.filter(e => e.place && K.placeLabel(e.place.name) === 'Jérusalem').length);
-    assert.equal(c.find(x => x.name === 'New York').n, 3, 'New York et Queens');
+    assert.equal(c.find(x => x.name === 'New York').n, 8, 'New York, Queens, Brooklyn, Kiryas Joel et Monsey');
     for (let i = 1; i < c.length; i++) assert.ok(c[i].atPoint >= 1);
     // Un filtre ne laisse que les villes de ses maîtres.
     const talmud = K.cityLabels(K.filter(E, { era: 'talmud' })).map(x => x.name);

@@ -275,7 +275,8 @@
         'Meknès': 'מקנס', 'Mogador': 'מוגדור', 'Mossoul': 'מוסול', 'Nabi Samwil': 'נבי סמואל', 'Narash': 'נרש', 'Narbonne': 'נרבונה', 'Nehardea': 'נהרדעא',
         'Netivot': 'נתיבות', 'Nizhyn': 'ניעזין', 'Novogroudok': 'נובהרדוק', 'Nowy Sącz': 'צאנז', 'Nuremberg': 'נירנברג', 'Ostroh': 'אוסטרהא', 'Ouman': 'אומן',
         'Perpignan': 'פרפיניאן', 'Posen': 'פוזנא', 'Prague': 'פראג', 'Ratisbonne': 'רגנשבורג', 'Rissani': 'ריסאני', 'Sadagora': 'סדיגורה', 'Séville': 'סביליה',
-        'Suse': 'שושן', 'Tel Aviv': 'תל אביב', 'Troyes': 'טרויש', 'Varsovie': 'ורשה', 'Volodymyr': 'לודמיר', 'Volozhin': 'וולוז׳ין'
+        'Suse': 'שושן', 'Tel Aviv': 'תל אביב', 'Troyes': 'טרויש', 'Varsovie': 'ורשה', 'Volodymyr': 'לודמיר', 'Volozhin': 'וולוז׳ין',
+        'Londres': 'לונדון', 'Kiryas Tosh': 'קרית טוש', 'Toronto': 'טורונטו', 'Manaus': 'מנאוס', 'Mexico': 'מקסיקו', 'Buenos Aires': 'בואנוס איירס', 'Moisés Ville': 'מויסס ויל'
     };
 
     // Les grandes villes connues de tous passent avant les bourgades au même nombre de maîtres : elles aident à se situer.

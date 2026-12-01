@@ -108,6 +108,21 @@ PLACES = {
     'hnativka': ('Hnativka (Ignatovka), près de Kiev (Ukraine)', 50.2000, 30.7000, 'region'),
     'berezhany': ('Berejany (Berezhany, Ukraine)', 49.4500, 25.0000, 'ville'),
     'brest': ('Brisk (Brest-Litovsk, Biélorussie)', 52.0976, 23.6877, 'ville'),
+    # Ajouts (tombes du Royaume-Uni, d'Amérique du Nord et d'Amérique latine) : points de la ville, approximatifs (precision « ville »).
+    # Le nom affiché (placeLabel) est la ville : la région ou le pays est entre parenthèses ou après une virgule « New York ».
+    'enfield': ('Londres (Enfield, cimetière d’Adath Yisroel)', 51.6538, -0.0799, 'ville'),
+    'mile_end': ('Londres (Mile End, Alderney Road)', 51.5235, -0.0380, 'ville'),
+    'brady_street': ('Londres (Brady Street)', 51.5228, -0.0650, 'ville'),
+    'kiryas_joel': ('Kiryas Joel, New York', 41.3418, -74.1748, 'ville'),
+    'monsey': ('Monsey, New York', 41.1126, -74.0684, 'ville'),
+    'brooklyn': ('Brooklyn, New York', 40.6782, -73.9442, 'ville'),
+    'queens_cimetiere': ('Queens, New York', 40.7282, -73.7949, 'ville'),
+    'boisbriand': ('Kiryas Tosh (Boisbriand, Québec)', 45.6167, -73.8333, 'ville'),
+    'toronto': ('Toronto (Ontario)', 43.6532, -79.3832, 'ville'),
+    'manaus': ('Manaus (Brésil)', -3.1190, -60.0217, 'ville'),
+    'mexico': ('Mexico (Panteón Israelita)', 19.4326, -99.1332, 'ville'),
+    'buenos_aires': ('Buenos Aires (Argentine)', -34.6037, -58.3816, 'ville'),
+    'moises_ville': ('Moisés Ville (Argentine)', -31.1833, -61.4833, 'ville'),
 }
 
 # Ligne du tableur (à partir de 0, sans l'en-tête) -> clé de PLACES. Toute ligne absente n'a pas de point : plusieurs lieux, lieu vague ou inconnu.
@@ -132,6 +147,10 @@ put('volozhin', 186); put('posen', 187); put('dvinsk', 190); put('jerusalem', 18
 put('worms', 195); put('jerusalem', 196); put('nizhyn', 197); put('kifl_haris', 191)
 put('sanhedria', 198); put('hnativka', 199)
 put('berezhany', 200); put('jerusalem', 201); put('brest', 202)
+# Ajouts (lignes 203 à 218 du tableur) : Royaume-Uni, Amérique du Nord, Amérique latine.
+put('enfield', 203); put('mile_end', 204, 205); put('brady_street', 206); put('kiryas_joel', 207); put('monsey', 208)
+put('brooklyn', 209, 210); put('queens_cimetiere', 211); put('boisbriand', 212); put('toronto', 213); put('manaus', 214)
+put('mexico', 215, 216); put('buenos_aires', 217); put('moises_ville', 218)
 # Les lignes 131 (maître vivant, exclu) ne figurent pas ici ; les indices de PLACE_OF suivent le tableur, 131 compris (décalage géré plus bas).
 
 # Ligne -> identifiant dans la chaîne de transmission (js/transmissionCore.js) ; vérifié par tests/kevarimCore.test.js.
@@ -156,7 +175,7 @@ HIL_OF = {
     90: 'maggid', 149: 'gaon-vilna', 126: 'chida', 94: 'levi-yitshak', 92: 'rabbi-nahman', 91: 'baal-hatanya', 178: 'hatam-sofer',
     197: 'amitsi', 98: 'rabbi-menahem-mendel-kotzk', 99: 'gour', 113: 'ben-ish-haï', 150: 'haffetz-haim', 151: 'rav-kook', 107: 'rabbi-yossef-yitshak', 160: 'rav-feinstein',
     111: 'baba-sali', 114: 'rav-ovadia', 106: 'rebbe', 7: 'moche', 8: 'aharon', 9: 'myriam', 12: 'shmouel', 10: 'david', 3: 'rachel', 27: 'rabbi-meir',
-    26: 'rachbi', 156: 'yisrael-salanter',
+    26: 'rachbi', 156: 'yisrael-salanter', 207: 'satmar',
 }
 
 MONTHS = {'Adar II': 'AdarII', 'Nissan': 'Nisan', 'Iyar': 'Iyar', 'Sivan': 'Sivan', 'Tamouz': 'Tamuz', 'Av': 'Av', 'Eloul': 'Elul', 'Tichri': 'Tishri', "'Hechvan": 'Heshvan',
