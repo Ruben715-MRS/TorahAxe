@@ -1167,6 +1167,13 @@ body {
     box-shadow: 0 0 0 2px rgba(0, 26, 75, 0.15);
 }
 
+/* Tout champ de saisie a au moins 16 px : sous ce seuil, iOS zoome la page à chaque focus (le cas des dates personnelles, en petite police). */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea {
+    font-size: 16px !important;
+}
+/* Zoom désactivé partout sauf sur les cartes : voir js/noPinchZoom.js. */
+html, body { touch-action: manipulation; }
+
 textarea.form-input {
     border-radius: 12px;
 }
