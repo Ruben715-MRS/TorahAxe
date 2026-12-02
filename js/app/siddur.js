@@ -1929,6 +1929,8 @@ const SD_INLINE_RUBRICS = {
     'כשאומר לעד ינשק הציציות שבידיו, יעבירם על גבי עיניו ויניחם מידיו': 'En disant « à jamais », on embrasse les tsitsit, on les passe sur les yeux et on les lâche',
     'בחו"ל': 'En diaspora', 'בחוץ לארץ מוסיפים': 'En diaspora, on ajoute',
     // Brit Mila, Chéva Brakhot, Téfilat Haderekh, térouma et maassérot : les consignes courtes au milieu des textes (le texte à dire, lui, reste en hébreu)
+    'ויענה': 'Il répond', 'ואומר לו הכהן': 'Le Cohen lui dit', 'ועונה האב': 'Le père répond', 'ואחר כך ישאל הכהן לאם הילד': 'Ensuite le Cohen demande à la mère de l\'enfant',
+    'והיא עונה': 'Elle répond', 'אחר־כך יאמר הכהן': 'Ensuite le Cohen dit', 'אחרכך יאמר הכהן': 'Ensuite le Cohen dit',
     'עונים': 'On répond', 'אם חוזר בו ביום מוסיף': 'S\'il revient le jour même, il ajoute',
     'אם מעשר כמה מינים יחד יאמר': 'Si l\'on prélève plusieurs espèces ensemble, on dit', 'ביותר ממין אחד יאמר': 'Pour plus d\'une espèce, on dit',
     'וכשהאב הוא מברך אומר': 'Et quand c\'est le père qui bénit, il dit', 'ואביו יאמר': 'et son père dira',

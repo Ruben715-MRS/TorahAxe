@@ -1,5 +1,5 @@
 // =========================================================================
-// === SIDDOUR : NOTES DE HALAKHA SÉFARADE (Brit Mila, Chéva Brakhot, Téfilat Haderekh, Éliyahou Hanavi) ===
+// === SIDDOUR : NOTES DE HALAKHA SÉFARADE (Brit Mila, Chéva Brakhot, Téfilat Haderekh, Pidyon haBen, Éliyahou Hanavi) ===
 // =========================================================================
 // Textes fournis par Ruben (usage séfarade : Choul'han Aroukh, Ben Ich 'Haï, Kaf Ha'Haïm, Rav Ovadia Yossef / Yalkout Yossef), mis en forme pour l'application.
 // Affichés en dépliant sous le titre du texte, seulement pour le rite séfarade (js/app/siddur.js : sdHalakhaCard).
@@ -157,6 +157,48 @@
             ] }
         ],
         source: 'Sources : Rema sur le Choul\'han Aroukh, Yoré Déa 265:11 (le siège d\'Élie) ; Pirké de-Rabbi Éliézer 29 ; Zohar. En cas de doute, demandez à votre rav : les usages varient selon les communautés.'
+    };
+
+    SECTIONS['pidyon-haben'] = {
+        summary: 'Halakha : Pidyon haBen (rachat du premier-né)',
+        intro: 'Les lois séfarades du Pidyon HaBen reposent principalement sur le Choul\'han Aroukh de Rabbi Yossef Karo (Yoré Déa, chapitre 305), éclairé par le Ben Ich \'Haï (Chana Chéniya, Parachat Kora\'h) et les décisions du Rav Ovadia Yossef (Yalkout Yossef).',
+        blocks: [
+            { h: '1. Conditions d\'éligibilité de l\'enfant', intro: 'Pour qu\'un garçon soit astreint au Pidyon HaBen, quatre conditions cumulatives doivent être réunies :', items: [
+                ['Premier-né de la mère (Péter ré\'hem)', 'L\'enfant doit être le tout premier à ouvrir la matrice de sa mère. Si le père a déjà eu des enfants d\'un précédent mariage mais qu\'il s\'agit du premier enfant de la mère, le rachat est obligatoire. À l\'inverse, si la mère a déjà eu une fille auparavant, le garçon né ensuite n\'est pas racheté.'],
+                ['Accouchement par voie basse', 'Un enfant né par césarienne (Yotsé dofen) est exempté du rachat, car il n\'a pas ouvert la matrice par les voies naturelles. De plus, tout garçon né ultérieurement par voie basse après une première césarienne est également exempté, puisque la matrice a déjà été ouverte.'],
+                ['Absence de fausse couche préalable', 'Si la mère a subi une fausse couche après quarante jours de grossesse (stade où l\'embryon est considéré comme formé selon la halakha), le garçon né par la suite est exempté. Si la fausse couche a eu lieu avant le quarantième jour, l\'enfant suivant est pleinement astreint au rachat avec bénédiction. En cas de doute sur l\'âge gestationnel lors d\'une fausse couche antérieure (autour du quarantième jour), on procède au rachat sans réciter les bénédictions, en vertu du principe séfarade Safek brakhot léhakel (dans le doute concernant une bénédiction, on s\'abstient).'],
+                ['Ascendance Israël des deux parents', 'Ni le père ni la mère (par l\'intermédiaire de son propre père) ne doivent appartenir à la lignée des Kohanim ou des Léviim. Le fils d\'une fille de Kohén (Bat Kohén) ou d\'une fille de Lévi (Bat Lévi) est exempté du rachat, même si le père est un simple Israël.'],
+                ['Cas de la conversion', 'Si la mère s\'est convertie au judaïsme avant la conception de l\'enfant, le fils est pleinement astreint au rachat avec bénédiction. S\'il a été conçu avant la conversion mais est né après, il est racheté sans bénédiction.']
+            ] },
+            { h: '2. Moment du rachat : calcul du trente et unième jour', items: [
+                ['Règle des trente jours complets', 'Le Pidyon HaBen s\'accomplit dès l\'entrée dans le 31e jour de vie de l\'enfant, en comptant le jour même de la naissance comme le premier jour selon le calendrier hébraïque (où chaque journée commence au coucher du soleil, Chékia).'],
+                ['Exemple pratique', 'Si un garçon naît un mardi avant le coucher du soleil, ce mardi compte comme le premier jour ; le 31e jour tombe le jeudi quatre semaines et deux jours plus tard. S\'il naît le mardi soir après la tombée de la nuit, le mercredi constitue le premier jour et le rachat a lieu le vendredi quatre semaines et deux jours plus tard.'],
+                ['Précision horaire des vingt-neuf jours et demi', 'Le Choul\'han Aroukh (Yoré Déa 305, 11) et le Yalkout Yossef exigent qu\'au moment de la cérémonie le 31e jour, au moins vingt-neuf jours et douze heures (durée d\'une lunaison moyenne) se soient écoulés depuis l\'heure exacte de la naissance. En pratique, si le bébé est né en journée, on célèbre le rachat le matin du 31e jour ; s\'il est né après le coucher du soleil, on attend l\'après-midi du 31e jour.'],
+                ['Chabbat et Yom Tov', 'Il est strictement interdit de célébrer un Pidyon HaBen le Chabbat ou un jour de Yom Tov, car l\'acte de rachat s\'apparente à une transaction d\'acquisition. Si le 31e jour tombe un Chabbat ou un Yom Tov, la cérémonie est repoussée au lendemain (dimanche ou Isrou \'Hag).'],
+                ['\'Hol HaMoèd et jours de jeûne', 'Si le 31e jour coïncide avec \'Hol HaMoèd ou un jour de jeûne public (17 Tamouz, Jeûne de Guedalia, 10 Tévet, Jeûne d\'Esther — à l\'exception de Yom Kippour et du 9 Av), on accomplit le rachat le jour même sans le différer (pour un jeûne, la cérémonie se tient en fin de journée et le repas suit la sortie du jeûne).']
+            ] },
+            { h: '3. Montant et validité des cinq sicles d\'argent (\'Haméch Sélaïm)', table: {
+                head: ['Critère halakhique', 'Règle selon la tradition séfarade'],
+                rows: [
+                    ['Poids d\'argent pur', 'Équivalent de cinq Sélaïm, soit 96,15 grammes d\'argent pur selon le Rav Ovadia Yossef (couramment arrondi à 100 grammes par précaution).'],
+                    ['Support du paiement', 'Pièces d\'argent pur (comme des pièces de collection en argent fin à 999 ‰) ou objet en argent massif évalué uniquement selon sa valeur marchande au poids du métal brut (sans tenir compte de la valeur artistique ou de la main-d\'œuvre). Les billets de banque et les chèques ne sont pas valides a priori.'],
+                    ['Propriété absolue', 'L\'argent remis au Kohén doit constituer un don définitif (Matana gémoura). Il est interdit de convenir à l\'avance avec le Kohén qu\'il restituera les pièces (Pidyon al ménat léha\'hazir). Si le Kohén décide librement, après la cérémonie, de rendre l\'argent en cadeau à l\'enfant, le rachat demeure valide, bien qu\'il soit préférable que le Kohén le conserve.']
+                ] } },
+            { h: '4. Acteurs et déroulement de la cérémonie', items: [
+                ['Responsabilité de la mitsva', 'L\'obligation incombe exclusivement au père, et non à la mère. Si le père est éloigné géographiquement, il peut désigner un mandataire (Chalia\'h) devant témoins pour racheter l\'enfant en son nom. Si un premier-né n\'a pas été racheté par son père durant son enfance, l\'obligation repose sur lui-même dès sa Bar Mitsva (treize ans et un jour) ; il doit alors se racheter lui-même auprès d\'un Kohén en récitant la bénédiction « …al pidyon haben » (selon la décision explicite du Choul\'han Aroukh, Yoré Déa 305, 15).'],
+                ['Le Kohén', 'Il doit s\'agir d\'un Kohén reconnu dans la communauté pour son ascendance et son observance religieuse (Kohén méyou\'hass).'],
+                'L\'ordre liturgique suivi par les communautés séfarades se déroule ainsi :',
+                ['1. Présentation de l\'enfant', 'Le père présente son fils au Kohén (souvent allongé sur un plateau d\'argent) en présence d\'un Minyan (dix hommes adultes).'],
+                ['2. Dialogue rituel', 'Le père déclare en hébreu que cet enfant est le premier-né de sa mère israélite et que la Torah lui ordonne de le racheter. Le Kohén demande alors au père ce qu\'il préfère : garder son fils premier-né ou conserver les cinq sicles d\'argent destinés au rachat. Le père répond qu\'il préfère racheter son fils et tend l\'argent.'],
+                ['3. Bénédictions du père', 'Juste avant de remettre les pièces dans la main du Kohén, le père récite debout deux bénédictions : « Baroukh ata Hachem… acher kidéchanou bémitsvotav vétsivanou al pidyon haben » (qui nous a ordonné le rachat du fils), puis « Baroukh ata Hachem… Chéhé\'héyanou vékiyémanou véhigui\'anou lazman hazé ».'],
+                ['4. Remise des pièces et bénédictions du Kohén', 'Le père dépose les cinq sicles dans la main du Kohén. Celui-ci les élève au-dessus de la tête de l\'enfant en proclamant trois fois que l\'enfant est racheté, puis récite la bénédiction sur une coupe de vin (Boré péri haguéfen) suivie de la bénédiction sacerdotale (Birkat Kohanim) sur le nouveau-né.']
+            ] },
+            { h: '5. Coutumes séfarades et repas de mitsva (Séoudat Mitsva)', items: [
+                ['Le repas festif', 'La tradition accorde une importance considérable au repas de Pidyon HaBen comportant du pain (Hamotsi), au point que les Sages assimilent la participation à cette Séouda à quatre-vingt-quatre jours de jeûne. Ce repas a la priorité sur d\'autres réjouissances ordinaires et repousse le Ta\'hanoun (supplications) pour tous les participants présents.'],
+                ['Le plateau de sucre et d\'ail', 'Dans les communautés séfarades d\'Afrique du Nord et du Moyen-Orient (Ben Ich \'Haï, Kaf Ha\'Haïm), on dispose autour de l\'enfant sur le plateau des morceaux de sucre et des gousses d\'ail (parfois accompagnés de clous de girofle et de bijoux prêtés par les femmes de l\'assemblée). À l\'issue de la cérémonie, on distribue ces morceaux de sucre et ces gousses d\'ail aux convives afin que chacun emporte une part de la mitsva chez soi comme signe de bénédiction, d\'abondance et de protection contre le mauvais œil (Ayin Hara).']
+            ] }
+        ],
+        source: 'Sources : Choul\'han Aroukh, Yoré Déa 305 ; Ben Ich \'Haï (Chana Chéniya, Kora\'h) ; Kaf Ha\'Haïm ; Yalkout Yossef (Rav Ovadia Yossef). En cas de doute, demandez à votre rav : les usages varient selon les communautés.'
     };
 
     function forSection(id) { return Object.prototype.hasOwnProperty.call(SECTIONS, id) ? SECTIONS[id] : null; }

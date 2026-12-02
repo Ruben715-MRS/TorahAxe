@@ -8,7 +8,7 @@ const D = require('../js/siddurHalakhaData.js');
 const root = path.join(__dirname, '..');
 
 test('halakha : les quatre textes ont leur note (Brit Mila, Chéva Brakhot, Téfilat Haderekh, Éliyahou Hanavi)', () => {
-    ['brit-mila', 'cheva-berakhot', 'tefilat-haderekh', 'zem-eliyahou-hanavi'].forEach(id => assert.ok(D.forSection(id), id));
+    ['brit-mila', 'cheva-berakhot', 'tefilat-haderekh', 'pidyon-haben', 'zem-eliyahou-hanavi'].forEach(id => assert.ok(D.forSection(id), id));
     assert.strictEqual(D.forSection('modeh-ani'), null);
     assert.strictEqual(D.forSection('constructor'), null);
 });
