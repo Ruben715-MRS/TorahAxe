@@ -790,6 +790,8 @@ function niddaCalculator() {
         printBtn.type = 'button';
         printBtn.className = 'tool-history-chip nidda-cal-printbtn';
         printBtn.textContent = t('nidda.cal_print');
+        // Sur téléphone, Safari n'imprime pas depuis ce bouton (rien ne sort) : il est retiré. Le calendrier reste à l'écran.
+        if (window.matchMedia && matchMedia('(pointer: coarse) and (max-width: 700px)').matches) printBtn.style.display = 'none';
         printBtn.onclick = () => {
             // Le calendrier passe sous <body> le temps de l'impression : dans l'écran qui défile, il sortait de la page imprimée.
             document.body.appendChild(wrap);
