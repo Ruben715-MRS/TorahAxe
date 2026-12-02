@@ -543,6 +543,14 @@ function hallahCalculator() {
 const NIDDA_KEY = 'torahaxe_nidda_v2';
 const NIDDA_KEY_V1 = 'torahaxe_nidda_v1';
 function niddaEmpty() { return { starts: [], last: '', hefsek: '', usage: '', note: false, vestot: false, both: false }; }
+// L'usage du calcul : le choix fait dans le calculateur ('sef', 'ashk', ou 'none' = les deux dates) ; sans choix, celui du rite du profil (Réglages).
+// 'Habad : pas d'usage propre ici, donc les deux dates restent données.
+function niddaUsageNow(data) {
+    if (data.usage === 'none') return '';
+    if (data.usage === 'sef' || data.usage === 'ashk') return data.usage;
+    const rite = typeof riteFull === 'function' ? riteFull() : 'sefarade';
+    return rite === 'ashkenaze' ? 'ashk' : rite === 'sefarade' ? 'sef' : '';
+}
 // Le lieu et les opinions des Zmanim (réglés dans l'écran Zmanim) : ils servent à trouver le jour ou la nuit d'après l'heure. null sans lieu.
 function niddaPlace() {
     try { return typeof zmRead === 'function' ? ZmanimCore.normalizePlace(zmRead(ZM_KEYS.place, null)) : null; } catch (e) { return null; }
@@ -586,17 +594,17 @@ function niddaCalculator() {
     note.textContent = t('nidda.note');
     box.appendChild(h);
 
-    // 1. L'usage : aucun choix imposé. Tant qu'il n'est pas choisi, les deux dates sont données.
+    // 1. L'usage : celui du rite du profil par défaut ; un clic le change, un clic sur le bouton actif donne les deux dates.
     const usageBox = document.createElement('div');
     usageBox.className = 'cmd-nidda-usage segmented';
     usageBox.setAttribute('role', 'group');
     usageBox.setAttribute('aria-label', t('nidda.usage_title'));
     const usageBtns = {};
-    ['ashk', 'sef'].forEach(u => {
+    ['sef', 'ashk'].forEach(u => {
         const b = document.createElement('button');
         b.type = 'button';
         b.textContent = t('nidda.usage_' + u);
-        b.onclick = () => { data.usage = data.usage === u ? '' : u; niddaSave(data); paint(); };
+        b.onclick = () => { data.usage = niddaUsageNow(data) === u ? 'none' : u; niddaSave(data); paint(); };
         usageBtns[u] = b;
         usageBox.appendChild(b);
     });
@@ -792,8 +800,9 @@ function niddaCalculator() {
     }
 
     function paint() {
-        Object.keys(usageBtns).forEach(u => { const on = data.usage === u; usageBtns[u].className = on ? 'active' : ''; usageBtns[u].setAttribute('aria-pressed', on ? 'true' : 'false'); });
-        usageHint.textContent = data.usage ? t('nidda.usage_note_' + data.usage) : t('nidda.usage_hint');
+        const usageEff = niddaUsageNow(data);
+        Object.keys(usageBtns).forEach(u => { const on = usageEff === u; usageBtns[u].className = on ? 'active' : ''; usageBtns[u].setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        usageHint.textContent = usageEff ? t('nidda.usage_note_' + usageEff) : t('nidda.usage_hint');
         bothLabel.hidden = !data.vestot;
         // L'heure saisie : le moment trouvé d'après le soleil, ou pourquoi on ne peut pas le trouver.
         const c0 = cur();
@@ -813,7 +822,7 @@ function niddaCalculator() {
             const day = NiddaCore.dayOf(c);
             startIso = day ? day.iso : c.date;
             const lastIso = data.last && day && data.last < day.iso ? day.iso : data.last;
-            const r = NiddaCore.compute(startIso, lastIso || null, { usage: data.usage || null, hefsek: data.hefsek || null });
+            const r = NiddaCore.compute(startIso, lastIso || null, { usage: usageEff || null, hefsek: data.hefsek || null });
             if (!r.ok) line(t('nidda.err_' + r.reason, { date: niddaFr(r.earliest) }));
             else {
                 result = r;
