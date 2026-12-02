@@ -8,7 +8,7 @@ const D = require('../js/siddurHalakhaData.js');
 const root = path.join(__dirname, '..');
 
 test('halakha : les quatre textes ont leur note (Brit Mila, Chéva Brakhot, Téfilat Haderekh, Éliyahou Hanavi)', () => {
-    ['brit-mila', 'cheva-berakhot', 'tefilat-haderekh', 'zem-eliyahou-hanavi'].forEach(id => assert.ok(D.forSection(id), id));
+    ['brit-mila', 'cheva-berakhot', 'tefilat-haderekh', 'pidyon-haben', 'zem-eliyahou-hanavi', 'chacharit-amida', 'minha-amida', 'arvit-amida'].forEach(id => assert.ok(D.forSection(id), id));
     assert.strictEqual(D.forSection('modeh-ani'), null);
     assert.strictEqual(D.forSection('constructor'), null);
 });
@@ -36,4 +36,9 @@ test('halakha : le siddour charge le fichier et le branche à l\'affichage', () 
 test('consignes : celles du milieu des textes ont une traduction française', () => {
     const src = fs.readFileSync(path.join(root, 'js/app/siddur.js'), 'utf8');
     ['אם מעשר כמה מינים יחד יאמר', 'ביותר ממין אחד יאמר', 'אם חוזר בו ביום מוסיף', 'וכשהאב הוא מברך אומר'].forEach(k => assert.ok(src.includes("'" + k + "'"), k));
+});
+
+test('paragraphes d\'explication non vocalisés : lus en français (halla, Birkat haGomel, repas de Chabbat)', () => {
+    const src = fs.readFileSync(path.join(root, 'js/app/siddur.js'), 'utf8');
+    assert.ok(/SD_EXPLAIN_SECTIONS = \/\^\(hala\|chabbat-ch-gomel\|chabbat-seouda-2\|chabbat-seouda-4\)\$\//.test(src));
 });

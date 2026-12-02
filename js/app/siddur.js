@@ -1929,10 +1929,80 @@ const SD_INLINE_RUBRICS = {
     'כשאומר לעד ינשק הציציות שבידיו, יעבירם על גבי עיניו ויניחם מידיו': 'En disant « à jamais », on embrasse les tsitsit, on les passe sur les yeux et on les lâche',
     'בחו"ל': 'En diaspora', 'בחוץ לארץ מוסיפים': 'En diaspora, on ajoute',
     // Brit Mila, Chéva Brakhot, Téfilat Haderekh, térouma et maassérot : les consignes courtes au milieu des textes (le texte à dire, lui, reste en hébreu)
+    'ויענה': 'Il répond', 'ואומר לו הכהן': 'Le Cohen lui dit', 'ועונה האב': 'Le père répond', 'ואחר כך ישאל הכהן לאם הילד': 'Ensuite le Cohen demande à la mère de l\'enfant',
+    'והיא עונה': 'Elle répond', 'אחר־כך יאמר הכהן': 'Ensuite le Cohen dit', 'אחרכך יאמר הכהן': 'Ensuite le Cohen dit',
     'עונים': 'On répond', 'אם חוזר בו ביום מוסיף': 'S\'il revient le jour même, il ajoute',
     'אם מעשר כמה מינים יחד יאמר': 'Si l\'on prélève plusieurs espèces ensemble, on dit', 'ביותר ממין אחד יאמר': 'Pour plus d\'une espèce, on dit',
     'וכשהאב הוא מברך אומר': 'Et quand c\'est le père qui bénit, il dit', 'ואביו יאמר': 'et son père dira',
-    'נותן יין באצבעו בפי התינוק, וכן בפעם השניה כשחוזר לומר "ואומר לך"': 'On met du vin avec le doigt dans la bouche de l\'enfant, et de même la seconde fois quand on répète « et je te dis »'
+    'נותן יין באצבעו בפי התינוק, וכן בפעם השניה כשחוזר לומר "ואומר לך"': 'On met du vin avec le doigt dans la bouche de l\'enfant, et de même la seconde fois quand on répète « et je te dis »',
+    // Consignes courtes au milieu des textes (tous rites) : leur traduction française
+    'וממשיך הושיענו ...': 'Et l\'on continue : « Hochiénou… »', 'ואחר כך יאמר את התפלה לעלוי הנשמות': 'Ensuite on dit la prière pour l\'élévation des âmes', 'על חמשת מיני דגן—': 'Pour les cinq espèces de céréales —',
+    'על היין—': 'Pour le vin —', 'על פירות משבעת המינים—': 'Pour les fruits des sept espèces —', 'של ארץ ישראל': 'De la terre d\'Israël',
+    'בחנוכה אומרים': 'À Hanouka, on dit', 'בראש חדש': 'À Roch \'Hodech', 'בחוה"מ פסח': 'À \'Hol haMoèd Pessa\'h',
+    'בחוה"מ סוכות': 'À \'Hol haMoèd Souccot', 'בעשרה': 'À dix', 'האומרים קדיש – אומרים': 'Ceux qui disent le Kaddich disent',
+    'פלוני בן פלוני': 'un tel fils d\'un tel', 'לפלוני בן פלוני': 'pour un tel fils d\'un tel', 'פלוני בן פלונית': 'un tel fils d\'une telle',
+    'פלונית בת פלוני': 'une telle fille d\'un tel', 'פלוני ופלוני': 'un tel et un tel', 'פלוני': 'un tel',
+    'פלונית': 'une telle', 'פלונית בת פלונית': 'une telle fille d\'une telle', 'פב"פ': 'un tel fils d\'un tel',
+    'עד כאן מעומד': 'Jusqu\'ici, debout', 'ילדים האוכלים ביו"כ': 'Enfants qui mangent à Yom Kippour', 'נוהגים לכרוע מעט מול הספר תורה': 'On a l\'usage de s\'incliner légèrement devant le rouleau de la Torah',
+    'לש"ע וש"ת': 'Pour Chémini Atséret et Sim\'hat Torah', 'לר"ה': 'Pour Roch Hachana', 'בשמ"ע ובש"ת': 'À Chémini Atséret et à Sim\'hat Torah',
+    'בר"ה': 'À Roch Hachana', 'בש"ת': 'Pendant Chabbat Chouva', 'בעש"ת': 'Pendant les dix jours de pénitence',
+    'אם אכל מזונות': 'Si l\'on a mangé des mézonot', 'אם שתה יין': 'Si l\'on a bu du vin', 'פירות שבעת המינים': 'Fruits des sept espèces',
+    'אם אכל מזונות יאמר': 'Si l\'on a mangé des mézonot, on dit', 'אם שתה יין יאמר': 'Si l\'on a bu du vin, on dit', 'י"ז בתמוז': '17 Tamouz',
+    'ט\' באב': '9 Av', 'צום גדליה': 'jeûne de Guédalia', 'עשרה בטבת': '10 Tévet',
+    'אם סיים לפני השליח ציבור – עונה אמן אחריו': 'S\'il a terminé avant l\'officiant, il répond « Amen » après lui', 'אומר העולה': 'Celui qui est appelé à la Torah dit', 'ואומר העולה': 'Et celui qui est appelé à la Torah dit',
+    'וחוזר העולה': 'Et celui qui est appelé à la Torah répète', 'והעולה חוזר': 'Et celui qui est appelé à la Torah répète', 'אחד כנגד זכור ואחד כנגד שמור': 'l\'un pour « Zakhor », l\'autre pour « Chamor »',
+    'אם אין לו הדס יקח מיני בשמים אחרים': 'S\'il n\'a pas de myrte, qu\'il prenne d\'autres plantes odorantes', 'לוי - חוזר מ"ואמרת להם"': 'Lévi : on reprend à « Véamarta lahem »', 'לעיל בצום גדליה': 'voir plus haut, au jeûne de Guédalia',
+    'לעיל': 'Voir plus haut', 'אם חל בשבת יוסיף': 'Si c\'est Chabbat, on ajoute', 'מנהג ירושלים לומר בערבית של תשעה באב נחם': 'Usage de Jérusalem : à l\'office du soir du 9 Av, on dit « Na\'hem »',
+    'וממשיך: את צמח ...': 'Et l\'on continue : « Et Tsémah… »', 'וממשיכים: את צמח...': 'Et l\'on continue : « Et Tsémah… »', 'וממשיכים "את צמח" וכו\'..': 'Et l\'on continue : « Et Tsémah… »',
+    'בתשעה באב מוסיפים': 'Le 9 Av, on ajoute', 'ידלג ג"פ': 'On saute trois fois', 'שלוש פעמים': 'Trois fois',
+    'שלש פעמים': 'Trois fois', 'שבע פעמים': 'Sept fois', 'ואומרים ג\' פעמים': 'On dit trois fois',
+    'ואם היה ער כל הלילה – לא יברך אלא יטול בלא ברכה': 'si l\'on est resté éveillé toute la nuit, on ne dit pas la bénédiction : on se lave les mains sans bénédiction', 'חוץ מז\' מינים': 'sauf les sept espèces', 'חוץ מן היין': 'sauf le vin',
+    '4 דקות, וי"א 8 דקות': '4 minutes, selon certains 8 minutes', 'המופיע בתפילת ערבית של חול': 'qui figure dans l\'office du soir de la semaine', 'באמרו "ופרש עלינו" יעמוד ויכוון לקבל תוספת נשמה': 'En disant « Ouféros alénou », on se lève avec l\'intention de recevoir l\'âme supplémentaire',
+    'קודם שיר השירים אומרים פסוק זה': 'Avant le Cantique des Cantiques, on dit ce verset', 'ואומר המקדש': 'Et celui qui fait le Kiddouch dit', 'בתיבת איה יכוון לקבל תוספת נשמה דבחינת היום': 'Au mot « Ayé », on a l\'intention de recevoir l\'âme supplémentaire propre au jour',
+    'אומר פסוק "ואמרתם" ז\' פעמים, וי"א אותו כמנין בני הבית': 'On dit sept fois le verset « Véamartem » ; certains le disent autant de fois qu\'il y a de personnes dans la maison', 'ג\' פעמים - בבית שאין שלום בית רח"ל לא יאמרו - רבי מרדכי שרעבי זצוק"ל': 'Trois fois — dans une maison sans paix conjugale, que Dieu nous en préserve, on ne le dit pas — Rabbi Mordekhaï Charabi', 'ואחר כך אומר הש"צ חצי קדיש ...': 'Ensuite l\'officiant dit le demi-Kaddich…',
+    'ויאמר החזן קדיש תתקבל': 'Et l\'officiant dit le Kaddich « Titkabal »', 'כשיאמר "בכל" יתן שלוש מטבעות לצדקה, שתי הפרוטות הראשונות בבת אחת, וח"כ השלישית': 'En disant « Bakol », on donne trois pièces à la tsédaka : les deux premières ensemble, puis la troisième', 'בימים א ג ד ו ממשיכים יהי חסדך .. ואשרי': 'Le dimanche, le mardi, le mercredi et le vendredi, on continue avec « Yehi \'hasdékha… » puis « Achré »',
+    'בלילות החול אומרים': 'Les nuits de semaine, on dit', 'בלילות שבת וימים טובים אומרים': 'Les nuits de Chabbat et de Yom Tov, on dit', 'יש להשתדל בכל עוז שלא להפסיק בדיבור בין ברכת "המפיל" לשינה, זולת בפסוקי "קריאת שמע" ושאר פסוקים שנוהגים לומר. ואם עבר ודיבר, אין ברכתו לבטלה, ואינו חוזר ומברך. ואם צמא למים רשאי לברך "ברכת הנהנין" ולשתות אחר ברכת "המפיל". וכן רשאי לברך ברכת "אשר יצר" אחר ברכת "המפיל". וכן מותר לדבר לצורך גדול, כגון להשתיק תינוק המפריעו לישון (יחו"ד ח"ג)': 'Il faut faire tout son possible pour ne pas parler entre la bénédiction « Hamapil » et le sommeil, sauf pour les versets du Chéma et les autres versets que l\'on a l\'usage de dire. Si l\'on a parlé, la bénédiction n\'est pas vaine et l\'on ne la répète pas. Si l\'on a soif, on peut dire la bénédiction sur la boisson et boire après « Hamapil » ; de même on peut dire « Acher yatsar ». On peut aussi parler pour un besoin important, par exemple pour calmer un bébé qui empêche de dormir',
+    'אם ישן אחר חצות הלילה יאמר ברכת המפיל ללא שם ומלכות': 'Si l\'on a dormi après minuit, on dit la bénédiction « Hamapil » sans le Nom ni la Royauté', 'וחוזר ואומר': 'Et l\'on répète', 'וחוזר': 'Et l\'on répète',
+    'ידגיש את הט\' של מטתו': 'On appuie sur le « Tet » de « mitato »', 'טוב לומר פסוקים אלו לפני יושב בסתר עליון': 'Il est bon de dire ces versets avant « Yochev bésséter Elyon »', 'ואומרים המנחמים': 'Les consolateurs disent',
+    'אם הם שלושה אומרים': 'S\'ils sont trois, ils disent', 'כשיאמר תיבת "את" ימזוג הכוס': 'En disant le mot « Et », on verse le vin dans la coupe', 'בימים המיוחדים: תיקון לאה, בימי בין המיצרים: תיקון רחל': 'Les jours spéciaux : Tikoun Léa ; pendant les Trois Semaines (Bein haMétsarim) : Tikoun Ra\'hel',
+    'הש"ץ אומר': 'L\'officiant dit', 'ואם הם שנים או יותר': 'S\'ils sont deux ou plus', 'כל זה יאמר ג\' פעמים.': 'On dit tout cela trois fois.',
+    'בחוץ לארץ מתחילים': 'En diaspora, on commence', 'כשקורין אותו לתורה יאמר זה': 'Quand on est appelé à la Torah, on dit ceci', 'יברך על הכוס ויאמר': 'On bénit la coupe et l\'on dit',
+    'אם דעתו לחזור מיד אומר': 'S\'il compte revenir tout de suite, il dit', 'המוהל מברך': 'Le Mohel bénit', 'והעומדים שם עונים': 'Et les personnes présentes répondent',
+    'ואומר לחברו': 'Il dit à son prochain', 'וחברו משיב': 'Son prochain répond', 'בימות החמה': 'En été',
+    'בימות הגשמים': 'En hiver', 'לפני אכילת לחם נוטל את ידיו ואומר': 'Avant de manger du pain, on se lave les mains et l\'on dit', 'על הלחם מברך': 'Sur le pain, on bénit',
+    'על תבשיל מחמשת מיני דגן ועל מיני מאפה מברך': 'Sur un plat des cinq espèces de céréales et sur les pâtisseries, on bénit', 'על היין מברך': 'Sur le vin, on bénit', 'על כל פרי העץ מברך': 'Sur tout fruit de l\'arbre, on bénit',
+    'על פרי האדמה מברך': 'Sur un fruit de la terre, on bénit', 'על בשר ודגים. חלב וביצה וגבינה. כמהין ופטריות וכדומה. גם על המשקים חוץ מיין אומר': 'Sur la viande et le poisson, le lait, les œufs et le fromage, les truffes et les champignons et autres, ainsi que sur les boissons autres que le vin, on dit', 'יחיד אומר': 'L\'individu dit',
+    'שליח ציבור': 'L\'officiant', 'לשבת': 'Pour Chabbat', 'לשלש רגלים': 'Pour les trois fêtes de pèlerinage',
+    'לבן': 'Pour un fils', 'לבת': 'Pour une fille', 'כשמכניסים ס"ת להיכל אומרים': 'Quand on remet le rouleau de la Torah dans l\'arche, on dit',
+    'אחר ברכות ההפטרה אומרים': 'Après les bénédictions de la Haftara, on dit', 'יחיד המתפלל בביתו אינו אומר יקום פורקן זה ולא מי שברך': 'Celui qui prie seul chez lui ne dit ni ce « Yekoum Pourkan » ni le « Mi chébérakh »', 'ברכה לקהל': 'Bénédiction pour la communauté',
+    'קודם פתיחת הארון אומרים': 'Avant d\'ouvrir l\'arche, on dit', 'כשפותחין ארון הקודש אומרים': 'Quand on ouvre l\'arche sainte, on dit', 'החזן מניח את ספר התורה על הבימה ואומר': 'L\'officiant pose le rouleau de la Torah sur la table de lecture et dit',
+    'העולה מברך': 'Celui qui est appelé à la Torah bénit', 'והקהל עונין': 'Et l\'assemblée répond', 'והעולה חוזר ואומר': 'Et celui qui est appelé à la Torah répète',
+    'ואח"כ מברך': 'Ensuite il bénit', 'אחר קריאת התורה מברך העולה': 'Après la lecture de la Torah, celui qui est appelé bénit', 'ברכת הגומל': 'Bénédiction de Haguomel',
+    'הקהל עונה אמן. ואומרים': 'L\'assemblée répond « Amen ». Et l\'on dit', 'ליולדת זכר': 'Pour une femme qui a accouché d\'un garçon', 'ליולדת נקבה': 'Pour une femme qui a accouché d\'une fille',
+    'כשמגביהים ס"ת מביטים על הכתב של הספר ואומרים': 'Quand on lève le rouleau de la Torah, on regarde l\'écriture du rouleau et l\'on dit', 'קודם קריאת ההפטרה יברך המפטיר ברכה זו': 'Avant la lecture de la Haftara, celui qui la lit dit cette bénédiction', 'אחרי קריאת ההפטרה אומר המפטיר ברכות אלו': 'Après la lecture de la Haftara, celui qui l\'a lue dit ces bénédictions',
+    'וממשיכים "רצה"': 'Et l\'on continue « Retsé »', 'נשים אומרות': 'Les femmes disent', 'מא\' אלול עד אחר שמיני עצרת אומרים מזמור זה': 'Du 1er Eloul jusqu\'après Chémini Atséret, on dit ce psaume',
+    'כאן צריך להפסיק': 'Il faut s\'arrêter ici', 'ברוב קהילות ארה"ב': 'Dans la plupart des communautés des États-Unis', 'נוסח הגר"א ומנהג ארץ ישראל': 'Texte du Gaon de Vilna et usage de la terre d\'Israël',
+    'ויש נוהגין שהכהנים אומרים בלחש': 'Certains ont l\'usage que les Cohanim le disent à voix basse', 'החזן בלחש': 'L\'officiant, à voix basse', 'החזן בקול רם': 'L\'officiant, à voix haute',
+    'הקהל עונה': 'L\'assemblée répond', 'הכהנים': 'Les Cohanim', 'החזן ממשיך מיד': 'L\'officiant continue aussitôt',
+    'יש נוהגין שהקהל אומר': 'Certains ont l\'usage que l\'assemblée dise', 'ועוד שהכהנים אומרים': 'Et de plus, les Cohanim disent', 'קדיש יתום': 'Kaddich des endeuillés',
+    'הש"ץ אומר קדיש שלם': 'L\'officiant dit le Kaddich complet', 'ע"כ מה שמוסיפין בשני ובחמישי': 'Fin de ce que l\'on ajoute le lundi et le jeudi', 'בראשון בשבת': 'Le dimanche',
+    'בשני בשבת': 'Le lundi', 'בשלישי בשבת': 'Le mardi', 'ברביעי בשבת': 'Le mercredi',
+    'בחמישי בשבת': 'Le jeudi', 'בשישי בשבת': 'Le vendredi', 'לשליח ציבור': 'À l\'officiant',
+    'ואומר השליח צבור חצי קדיש': 'L\'officiant dit le demi-Kaddich', 'יש המוסיפים': 'Certains ajoutent', 'יש אומרים': 'Certains disent',
+    'יש נוהגים לומר': 'Certains ont l\'usage de dire', 'יש מוסיפים': 'Certains ajoutent', 'ואומר השליח ציבור קדיש': 'L\'officiant dit le Kaddich',
+    'ואומרים קדיש יהא שלמא': 'On dit le Kaddich « Yéhé Chelama »', 'הבי"ת בדגש קל': 'Le « Bet » avec un dagech léger', 'כך גרס הרע"ב, ויש גורסים להפך': 'ainsi lit Rabbi Ovadia de Bartenura ; d\'autres lisent l\'inverse',
+    'מזמור ליום ראשון': 'Psaume du premier jour', 'מזמור כנגד יום ראשון': 'Psaume correspondant au premier jour', 'מזמור ליום שני': 'Psaume du deuxième jour',
+    'מזמור כנגד יום שני': 'Psaume correspondant au deuxième jour', 'מזמור ליום שלישי': 'Psaume du troisième jour', 'מזמור כנגד יום שלישי': 'Psaume correspondant au troisième jour',
+    'מזמור ליום רביעי': 'Psaume du quatrième jour', 'מזמור כנגד יום רביעי': 'Psaume correspondant au quatrième jour', 'מזמור ליום חמישי': 'Psaume du cinquième jour',
+    'מזמור כנגד יום חמישי': 'Psaume correspondant au cinquième jour', 'מזמור ליום ששי': 'Psaume du sixième jour', 'מזמור כנגד יום שישי': 'Psaume correspondant au sixième jour',
+    'ליל א': 'Nuit 1', 'ליל ב': 'Nuit 2', 'ליל ג': 'Nuit 3',
+    'ליל ד': 'Nuit 4', 'ליל ה': 'Nuit 5', 'ליל ו': 'Nuit 6',
+    'ליל ז': 'Nuit 7', 'משנה א': 'Michna 1', 'משנה ב': 'Michna 2',
+    'משנה ג': 'Michna 3', 'משנה ד': 'Michna 4', 'משנה ה': 'Michna 5',
+    'משנה ו': 'Michna 6', 'משנה ז': 'Michna 7', 'משנה ח': 'Michna 8',
+    'ואם מקדש בכסף יאמר': 'Si l\'on fiance avec de l\'argent, on dit', 'מלמטה למעלה': 'de bas en haut', 'השייכת לאותו הלילה': 'propre à cette nuit',
+    'הש"ץ חוזר ואומר': 'L\'officiant répète et dit', 'פוסעים שלוש פסיעות לאחור': 'On fait trois pas en arrière', 'מתוך תפילת שמונה עשרה': 'Extrait de la Amida',
+    'ר"ת רפאל אוריאל מיכאל': 'Initiales de Raphaël, Ouriel, Mikhaël'
 };
 function sdInlineRubricFr(he) {
     let k = String(he).replace(/[״“”]/g, '"').replace(/[׳‘’]/g, '\'').replace(/\s+/g, ' ').trim();
@@ -2064,6 +2134,9 @@ function sdHallelFinalNote(rite) {
 }
 
 // Une consigne seule dans son segment : sa traduction française (ou l'hébreu si on l'a demandé, ou s'il n'y a pas de traduction).
+// Les textes dont les paragraphes non vocalisés sont des explications (pas des prières) : Prélèvement de la 'halla, Birkat haGomel, avant le repas de Chabbat.
+const SD_EXPLAIN_SECTIONS = /^(hala|chabbat-ch-gomel|chabbat-seouda-2|chabbat-seouda-4)$/;
+let sdCurSection = '';
 function sdRubricEl(tree, fr) {
     const kids = tree.c.filter(k => !sdBlank(k));
     const mark = kids.length === 1 && kids[0].m && kids[0].m.role === 'rubric' ? kids[0].m : null;
@@ -2085,12 +2158,14 @@ function sdRubricEl(tree, fr) {
 function sdRenderSegment(tree, index, fr) {   // tree peut être remplacé par son contenu (segment tout en gras)
     // Une consigne mise en gras dans la source (<b><small>…</small></b>) est une consigne comme les autres : on la lit à travers le gras, pour la montrer en français.
     const outer = tree.c.filter(k => !sdBlank(k));
-    if (index > 0 && outer.length === 1 && outer[0].t === 'tag' && outer[0].n === 'b' && (!SD_HAS_NIQQUD.test(SiddurCore.plain(tree)) || (fr && sdVocalizedRubric(SiddurCore.plain(tree))))) {
+    if (index > 0 && outer.length === 1 && outer[0].t === 'tag' && outer[0].n === 'b' && (!SD_HAS_NIQQUD.test(SiddurCore.plain(tree)) || (fr && !sdPrefs.heRub && (sdFewVowels(SiddurCore.plain(tree)) || sdVocalizedRubric(SiddurCore.plain(tree)))))) {
         const inner = outer[0].c.filter(k => !sdBlank(k));
         if (inner.length && inner.every(k => k.t === 'tag' && k.n === 'small')) tree = { t: 'tag', n: 'root', c: outer[0].c };
     }
     const kids = tree.c.filter(k => !sdBlank(k));
     const isTitle = index === 0 && kids[0] && kids[0].t === 'tag' && kids[0].n === 'big';
+    // Un paragraphe d'explication (non vocalisé, long) d'un texte qui n'est pas une prière : on le lit en français (sauf consignes en hébreu).
+    if (!isTitle && fr && !sdPrefs.heRub && index > 0 && SD_EXPLAIN_SECTIONS.test(sdCurSection) && sdFewVowels(SiddurCore.plain(tree)) && (SiddurCore.plain(tree).match(/[א-ת]/g) || []).length >= 40) return sdRubricEl(tree, fr);
     if (!isTitle && kids.length && kids.every(k => k.t === 'tag' && k.n === 'small') && (!SD_HAS_NIQQUD.test(SiddurCore.plain(tree)) || (fr && !sdPrefs.heRub && (sdFewVowels(SiddurCore.plain(tree)) || sdVocalizedRubric(SiddurCore.plain(tree)))))) return sdRubricEl(tree, fr);
     // Un intertitre du livre (« מודים דרבנן » suivi de sa consigne, « קריאה ליום הראשון ») : sans voyelles, un titre court en gras ;
     // montré en français comme une consigne, en plus appuyé. Les chants non vocalisés (araméen) ont un texte long : ils ne sont pas concernés.
@@ -2235,7 +2310,7 @@ const SD_SHORT_HATS = [
     [/בורא עצי בשמים$/, 'qui crée des arbustes aromatiques'], [/בורא עשבי בשמים$/, 'qui crée des herbes aromatiques'], [/בורא מיני בשמים$/, 'qui crée toutes sortes d\'aromates'],
     [/הנותן ריח טוב בפרות$/, 'qui donne une bonne odeur aux fruits'], [/שהחי+נו וקימנו והגיענו לזמן הזה$/, 'qui nous a fait vivre, nous a fait subsister et nous a fait parvenir à ce moment'],
     [/וצונו לקבע מזוזה$/, 'et nous a ordonné de fixer une mézouza'], [/וצונו לעשות מעקה$/, 'et nous a ordonné de faire un parapet'], [/וצונו להפריש חלה תרומה$/, 'et nous a ordonné de prélever la \'hala en offrande'],
-    [/וצונו על טבילת כלי/, 'et nous a ordonné l\'immersion des ustensiles (de l\'ustensile)'],
+    [/וצונו על טבילת כלים/, 'et nous a ordonné l\'immersion des ustensiles'], [/וצונו על טבילת כלי/, 'et nous a ordonné l\'immersion d\'un ustensile'],
     [/זוכר הברית נאמן בבריתו וקים במאמרו$/, 'qui se souvient de l\'alliance, fidèle à Son alliance et qui tient Sa parole'],
     [/עושה מעשה בראשית$/, 'qui accomplit l\'œuvre de la Création'], [/שכחו וגבורתו מלא עולם$/, 'dont la force et la puissance remplissent le monde'],
     [/דין האמת$/, 'le véritable Juge'], [/הטוב והמטיב$/, 'qui est bon et fait le bien'],
@@ -3134,6 +3209,7 @@ function sdMenoraFigure() {
     return wrap;
 }
 function sdRenderSection(section) {
+    sdCurSection = String(section.id).replace(/@.*$/, '');
     const box = sdEl('section', 'sd-section-box');
     box.id = 'sd-sec-' + section.id;
     const banner = sdBannerFor(section.id);
