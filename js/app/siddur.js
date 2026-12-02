@@ -3347,7 +3347,10 @@ function sdRenderSection(section) {
     const psalmDay = /chir-chel-yom/.test(section.id);
     let tahanCtrl = false;
     let i = 0;
+    // Le Chéma (séfarade) : la longue consigne d'intention est remplacée par un dépliant de halakha, à la même place.
+    const chemaAt = sdRite() === 'sefarade' && typeof SiddurHalakhaData !== 'undefined' && /^(arvit-chema|chabbat-arvit-chema|chabbat-ch-chema|chacharit-chema)$/.test(section.id) ? bares.findIndex(b => /^יאמר הקריאת שמע באימה/.test(b)) : -1;
     while (i < trees.length) {
+        if (i === chemaAt) { out.appendChild(sdHalakhaCard(SiddurHalakhaData.CHEMA)); i++; continue; }
         if (prof.hidden.has(i)) { i++; continue; }       // la version de l'autre profil
         if (i === 0 && banner) { box.appendChild(sdBannerEl(banner)); i++; continue; }
         if (tahan && !tahanCtrl) { tahanCtrl = true; box.appendChild(sdTahanounControls()); }

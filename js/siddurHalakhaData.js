@@ -216,7 +216,26 @@
     };
     ['arvit-amida', 'chacharit-amida', 'minha-amida', 'chabbat-ch-amida', 'chabbat-mi-amida', 'chabbat-mo-amida', 'regalim-amida', 'regalim-moussaf', 'hm-moussaf', 'rh-moussaf'].forEach(function (id) { SECTIONS[id] = AMIDA; });
 
+    // Le Chéma (Arvit, Chaharit, Chabbat) : remplace la consigne d'intention du siddour ; affiché à sa place, avant « Chéma Israël » (js/app/siddur.js : chemaAt).
+    var CHEMA = {
+        summary: 'Halakha : lire le Chéma',
+        blocks: [
+            { h: 'Comment le lire', items: [
+                ['Concentrez-vous surtout sur le premier paragraphe', 'Le Chéma est d\'abord le premier verset (« Chéma Israël… »), puis tout le premier paragraphe (« Véahavta… ») : c\'est là que l\'on met toute sa concentration.'],
+                ['Accomplir le commandement d\'aimer Hachem', 'En prononçant « Véahavta et Hachem Elokékha… » (Tu aimeras l\'Éternel ton Dieu), ayez l\'intention d\'accomplir, par cette récitation même, le commandement d\'aimer Hachem : dites ces mots avec amour.'],
+                ['Dans quel état d\'esprit', 'On dit le Chéma avec crainte, révérence, tremblement et frémissement. On a l\'intention d\'accomplir le commandement de la Torah de lire le Chéma (du soir ou du matin, selon l\'office), d\'accepter la divinité du Béni et de croire en l\'unité du Nom. On articule soigneusement et on veille à ne pas relier les mots les uns aux autres.'],
+                ['Le sens de « Chéma Israël »', '« Écoute, Israël » : comprends, Israël ; « l\'Éternel » : Maître de tout, Il fut, Il est et Il sera ; « notre Dieu » : notre Dieu, puissant, maître de toutes les forces ; « l\'Éternel » : comme ci-dessus ; « un » : unique et seul, qui règne sur les sept firmaments et sur la terre et gouverne les quatre vents du monde. On a aussi l\'intention d\'être prêt à mourir pour la sanctification du Nom.']
+            ] },
+            { h: 'Ce qui est obligatoire', items: [
+                ['Obligation de la Torah (de-Oraïta)', 'Selon Maran, le Choul\'han Aroukh (Ora\'h \'Haïm 60, 1 ; 63, 4), l\'obligation biblique porte strictement sur le premier verset (« Chéma Israël… »). Selon le Rambam (Hilkhot Kriat Chéma 1, 2), elle porte sur toute la première paracha (« Véahavta »).'],
+                ['Obligation des Sages (de-Rabbanan)', 'Les trois paragraphes (« Chéma », « Véhaya im chamoa » et « Vayomer ») sont obligatoires de par les Sages.'],
+                ['La sortie d\'Égypte', 'Le troisième paragraphe contient en outre l\'obligation, de la Torah, de mentionner la sortie d\'Égypte (Zekhirat Yetsiat Mitsraïm), le jour et la nuit (Ora\'h \'Haïm 67, 1).']
+            ] }
+        ],
+        source: 'Sources : Choul\'han Aroukh, Ora\'h \'Haïm 60, 63 et 67 ; Rambam, Hilkhot Kriat Chéma 1, 2. En cas de doute, demandez à votre rav : les usages varient selon les communautés.'
+    };
+
     function forSection(id) { return Object.prototype.hasOwnProperty.call(SECTIONS, id) ? SECTIONS[id] : null; }
 
-    return { SECTIONS: SECTIONS, forSection: forSection };
+    return { SECTIONS: SECTIONS, CHEMA: CHEMA, forSection: forSection };
 }));
