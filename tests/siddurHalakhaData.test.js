@@ -37,3 +37,8 @@ test('consignes : celles du milieu des textes ont une traduction française', ()
     const src = fs.readFileSync(path.join(root, 'js/app/siddur.js'), 'utf8');
     ['אם מעשר כמה מינים יחד יאמר', 'ביותר ממין אחד יאמר', 'אם חוזר בו ביום מוסיף', 'וכשהאב הוא מברך אומר'].forEach(k => assert.ok(src.includes("'" + k + "'"), k));
 });
+
+test('paragraphes d\'explication non vocalisés : lus en français (halla, Birkat haGomel, repas de Chabbat)', () => {
+    const src = fs.readFileSync(path.join(root, 'js/app/siddur.js'), 'utf8');
+    assert.ok(/SD_EXPLAIN_SECTIONS = \/\^\(hala\|chabbat-ch-gomel\|chabbat-seouda-2\|chabbat-seouda-4\)\$\//.test(src));
+});

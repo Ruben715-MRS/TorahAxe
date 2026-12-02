@@ -2066,6 +2066,9 @@ function sdHallelFinalNote(rite) {
 }
 
 // Une consigne seule dans son segment : sa traduction française (ou l'hébreu si on l'a demandé, ou s'il n'y a pas de traduction).
+// Les textes dont les paragraphes non vocalisés sont des explications (pas des prières) : Prélèvement de la 'halla, Birkat haGomel, avant le repas de Chabbat.
+const SD_EXPLAIN_SECTIONS = /^(hala|chabbat-ch-gomel|chabbat-seouda-2|chabbat-seouda-4)$/;
+let sdCurSection = '';
 function sdRubricEl(tree, fr) {
     const kids = tree.c.filter(k => !sdBlank(k));
     const mark = kids.length === 1 && kids[0].m && kids[0].m.role === 'rubric' ? kids[0].m : null;
@@ -2087,12 +2090,14 @@ function sdRubricEl(tree, fr) {
 function sdRenderSegment(tree, index, fr) {   // tree peut être remplacé par son contenu (segment tout en gras)
     // Une consigne mise en gras dans la source (<b><small>…</small></b>) est une consigne comme les autres : on la lit à travers le gras, pour la montrer en français.
     const outer = tree.c.filter(k => !sdBlank(k));
-    if (index > 0 && outer.length === 1 && outer[0].t === 'tag' && outer[0].n === 'b' && (!SD_HAS_NIQQUD.test(SiddurCore.plain(tree)) || (fr && sdVocalizedRubric(SiddurCore.plain(tree))))) {
+    if (index > 0 && outer.length === 1 && outer[0].t === 'tag' && outer[0].n === 'b' && (!SD_HAS_NIQQUD.test(SiddurCore.plain(tree)) || (fr && !sdPrefs.heRub && (sdFewVowels(SiddurCore.plain(tree)) || sdVocalizedRubric(SiddurCore.plain(tree)))))) {
         const inner = outer[0].c.filter(k => !sdBlank(k));
         if (inner.length && inner.every(k => k.t === 'tag' && k.n === 'small')) tree = { t: 'tag', n: 'root', c: outer[0].c };
     }
     const kids = tree.c.filter(k => !sdBlank(k));
     const isTitle = index === 0 && kids[0] && kids[0].t === 'tag' && kids[0].n === 'big';
+    // Un paragraphe d'explication (non vocalisé, long) d'un texte qui n'est pas une prière : on le lit en français (sauf consignes en hébreu).
+    if (!isTitle && fr && !sdPrefs.heRub && index > 0 && SD_EXPLAIN_SECTIONS.test(sdCurSection) && sdFewVowels(SiddurCore.plain(tree)) && (SiddurCore.plain(tree).match(/[א-ת]/g) || []).length >= 40) return sdRubricEl(tree, fr);
     if (!isTitle && kids.length && kids.every(k => k.t === 'tag' && k.n === 'small') && (!SD_HAS_NIQQUD.test(SiddurCore.plain(tree)) || (fr && !sdPrefs.heRub && (sdFewVowels(SiddurCore.plain(tree)) || sdVocalizedRubric(SiddurCore.plain(tree)))))) return sdRubricEl(tree, fr);
     // Un intertitre du livre (« מודים דרבנן » suivi de sa consigne, « קריאה ליום הראשון ») : sans voyelles, un titre court en gras ;
     // montré en français comme une consigne, en plus appuyé. Les chants non vocalisés (araméen) ont un texte long : ils ne sont pas concernés.
@@ -3136,6 +3141,7 @@ function sdMenoraFigure() {
     return wrap;
 }
 function sdRenderSection(section) {
+    sdCurSection = String(section.id).replace(/@.*$/, '');
     const box = sdEl('section', 'sd-section-box');
     box.id = 'sd-sec-' + section.id;
     const banner = sdBannerFor(section.id);
