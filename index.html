@@ -82,8 +82,10 @@
     <!-- ÉCRAN/MODALE : RÉGLAGES (contenu construit par js/app/settings.js) -->
     <div class="modal-overlay hidden" id="modal-settings" onclick="if (event.target === this) closeSettings()">
         <div class="modal-content">
-            <button class="back-btn" onclick="closeSettings()" aria-label="Fermer">‹</button>
-            <h2 class="header-title">Réglages</h2>
+            <div class="settings-head">
+                <button class="back-btn" onclick="closeSettings()" aria-label="Fermer">‹</button>
+                <h2 class="header-title">Réglages</h2>
+            </div>
             <div id="settings-body"></div>
         </div>
     </div>
@@ -256,7 +258,7 @@
 <div id="screen-tool-kevarim" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('kevarim')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="tools.kevarim_title">Tombeaux des maîtres</h2>
-        <p class="modes-header-subtitle" data-i18n="tools.kevarim_intro">Les tombeaux de 218 grands maîtres, de la Bible à nos jours, de tous les rites et de tous les pays. Touchez un point ou un nom pour sa fiche : hilloula, statut du tombeau, œuvres.</p>
+        <p class="modes-header-subtitle" data-i18n="tools.kevarim_intro">Les tombeaux de 244 grands maîtres, de la Bible à nos jours, de tous les rites et de tous les pays. Touchez un point ou un nom pour sa fiche : hilloula, statut du tombeau, œuvres.</p>
         <div class="tool-panel">
             <input type="search" id="tool-kev-search" class="tool-input" autocomplete="off" placeholder="Chercher un maître, une ville, un livre" aria-label="Chercher un maître, une ville, un livre" data-i18n-attr="placeholder:tools.kevarim_search;aria-label:tools.kevarim_search">
             <div id="tool-kev-filters" class="kev-filters" role="group" aria-label="Filtrer les maîtres" data-i18n-attr="aria-label:tools.kevarim_filters_aria"></div>
@@ -482,10 +484,13 @@
 
 <div id="screen-tool-kotel" class="list-screen hidden">
         <button class="back-btn" onclick="kotelBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
-        <h2 class="header-title" data-i18n="tools.kotel_title">Boussole du Kotel</h2>
-        <p class="modes-header-subtitle" data-i18n="tools.kotel_intro">Tournez-vous jusqu'à ce que la flèche pointe vers le haut : vous faites face au Kotel. Le cap est calculé sur l'appareil, d'après votre lieu.</p>
-        <div class="tool-panel kt-panel">
-            <div id="tool-kotel-body" class="kt-body"></div>
+        <div class="kt-page">
+            <main class="kt-content">
+                <h2 class="kt-title" data-i18n="tools.kotel_title">Boussole du Kotel</h2>
+                <p class="kt-subtitle" data-i18n="tools.kotel_intro">Trouvez la direction de Jérusalem</p>
+                <div id="tool-kotel-body" class="kt-body"></div>
+                <button class="kt-ghost kt-back" type="button" onclick="kotelBack()" data-i18n="nav.back">Retour</button>
+            </main>
         </div>
     </div>
 
@@ -873,6 +878,7 @@
     <script src="js/zmanimCore.js"></script>
     <script src="js/clockCore.js"></script>
     <script src="js/siddurCore.js"></script>
+    <script src="js/siddurHalakhaData.js"></script>
     <script src="js/siddurSoundsCore.js"></script>
     <script src="js/profileCore.js"></script>
     <script src="js/hallahCore.js"></script>
@@ -1008,6 +1014,7 @@
     <script src="js/progressCore.js"></script>
     <script src="js/personalDatesCore.js"></script>
     <script src="js/widgetDataCore.js"></script>
+    <script src="js/prayerCountdownCore.js"></script>
     <script src="js/app/quiz-ui.js"></script>
     <script src="js/app/lexicon-game.js"></script>
     <script src="js/app/gemara-game.js"></script>

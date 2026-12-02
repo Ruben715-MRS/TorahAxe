@@ -177,6 +177,12 @@
 .sd-about-row strong { color: var(--primary-blue); }
 :root[data-theme="dark"] .sd-about-row strong { color: #8fb8e8; }
 .sd-about-fr { margin: 4px 0 8px; }
+.sd-halakha-h { margin: 14px 0 6px; font-size: 15px; font-weight: 700; color: var(--text-dark); }
+.sd-halakha-table { overflow-x: auto; margin: 0 0 10px; }
+.sd-halakha-table table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.4; }
+.sd-halakha-table th, .sd-halakha-table td { padding: 6px 8px; border: 1px solid var(--border-soft); text-align: left; vertical-align: top; }
+.sd-halakha-table thead th { background: var(--surface); color: var(--primary-blue); }
+.sd-halakha-table tbody th { font-weight: 700; }
 .sd-about-note { margin: 0; font-size: 12px; color: var(--muted-text); }
 .sd-fr-seg { white-space: pre-line; }
 
@@ -358,6 +364,8 @@
 .sd-qed > .sd-rub:first-child { margin-top: 10px; }
 .sd-var .sd-minyan, .sd-fold .sd-minyan { margin-inline: 0; }
 .sd-minyan-tag { display: flex; align-items: center; gap: 8px; }
+.sd-minyan.is-skipped { opacity: 0.5; }
+.sd-minyan-skip { margin-inline-start: auto; font-family: var(--font-main); font-size: 12px; font-weight: 600; color: var(--muted-text); }
 .sd-minyan-name { font-family: var(--font-main); font-size: 13px; font-weight: 600; color: var(--text-dark); }
 
 /* La bénédiction de l'invité : réglages (qui reçoit, marié, enfants) au-dessus du texte accordé. */
