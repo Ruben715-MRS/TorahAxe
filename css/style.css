@@ -18032,6 +18032,8 @@ body > #screen-tool-kotel { padding: var(--sat) 0 var(--sab); align-items: stret
 .kt-page { width: 100%; max-width: 390px; margin: 0 auto; }
 .kt-back { display: block; margin: 12px auto 0; }
 .kt-content { padding: 24px 21px 17px; }
+/* Le titre commence sous le bouton retour ‹ (fixe, en haut à gauche), au lieu de passer dessous. */
+#screen-tool-kotel .kt-content { padding-top: calc(var(--sat-fixed, 0px) + 72px); }
 .kt-title { margin: 0 0 7px; padding: 0; font-size: 25px; line-height: 1.2; font-weight: 650; letter-spacing: -.7px; text-align: start; color: var(--kt-navy); }
 .kt-subtitle { font-size: 13px; color: var(--muted-text); margin: 0; }
 .kt-body { display: block; }
