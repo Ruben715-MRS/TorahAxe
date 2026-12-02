@@ -97,6 +97,13 @@ const HOME_LAYOUT = {
 };
 
 const HOME_ICONS = {
+    hanouka: '<path d="M12 3v18M8 22h8M2 7v4c0 5 20 5 20 0V7M4.5 7v4c0 3.5 15 3.5 15 0V7M7 7v4c0 2 10 2 10 0V7M9.5 7v4c0 .7 5 .7 5 0V7"/>',
+    search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/>',
+    language: '<path d="M3 5h12M9 3v2M5 5c0 5 4 9 9 11M13 5c0 5-4 9-9 11M14 21l4-10 4 10M15.5 18h5"/>',
+    settings: '<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    pin: '<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0z"/><circle cx="12" cy="10" r="2"/>',
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 11h18M8 15h2M14 15h2"/>',
     today: '<path d="M4 17h16M7 17a5 5 0 0 1 10 0M12 5v3M4.5 9.5l2 2M19.5 9.5l-2 2M2 21h20"/>',
     etude: '<path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13"/>',
     explorer: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
@@ -112,6 +119,10 @@ const HOME_TABS = [
 let homeTab = 'today';
 let homeQuery = '';
 const homeScroll = {};
+// Garder les volets ouverts lors des mises à jour de la date, des données ou de l'heure.
+const homeDisclosures = {};
+let homeCountdownState = null;
+let homeSchedulePosition = null;
 let homeParasha = null;        // { calendar, parashot } une fois chargés
 let homeParashaLoading = false;
 let homeHil = null;            // les hilloulot, une fois chargées
@@ -129,6 +140,32 @@ function hButton(className, onclick) {
     b.type = 'button';
     b.onclick = onclick;
     return b;
+}
+
+function homeIcon(name) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.classList.add('home-icon');
+    svg.innerHTML = HOME_ICONS[name]; // uniquement les tracés constants de ce fichier
+    return svg;
+}
+
+function homeDisclosure(id, title, icon, description) {
+    const details = hEl('details', 'home-disclosure');
+    details.id = 'home-disclosure-' + id;
+    details.open = !!homeDisclosures[id];
+    const summary = hEl('summary');
+    if (icon) summary.appendChild(homeIcon(icon));
+    const text = hEl('span', 'home-summary-text');
+    text.appendChild(hEl('span', 'home-summary-title', title));
+    if (description) text.appendChild(hEl('span', 'home-summary-description', description));
+    summary.appendChild(text);
+    details.appendChild(summary);
+    details.addEventListener('toggle', () => {
+        if (details.isConnected) homeDisclosures[id] = details.open;
+    });
+    return details;
 }
 
 // --- Entrée ----------------------------------------------------------------------------------------------------------------------------------
@@ -151,6 +188,13 @@ function homeInit() {
     homeRender();
     // L'onglet « Aujourd'hui » vit avec l'heure : on le recalcule chaque minute tant qu'il est à l'écran.
     setInterval(() => { if (homeVisible() && homeTab === 'today') homeRender(true); }, 60000);
+    // Seuls le texte et la couleur du compteur changent chaque seconde ; pas de
+    // reconstruction de l'accueil, pour garder le focus et les volets ouverts.
+    setInterval(homeCountdownTick, 1000);
+    window.addEventListener('resize', () => homeScheduleEdges(document.querySelector('.home-schedule .home-times')));
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && homeVisible() && homeTab === 'today') homeRender(true);
+    });
 }
 
 function homeVisible() {
@@ -179,6 +223,8 @@ function homeRender(keepScroll) {
     // la recherche garde le focus pendant la frappe : on ne reconstruit pas le champ
     const typing = document.activeElement && document.activeElement.id === 'home-search-input';
     toolClear(content);
+    content.classList.toggle('is-today', homeTab === 'today');
+    pane.classList.toggle('is-today', homeTab === 'today');
     HOME_TABS.forEach(tab => {
         const b = document.getElementById('home-tab-' + tab.id);
         if (b) b.setAttribute('aria-selected', tab.id === homeTab ? 'true' : 'false');
@@ -203,7 +249,7 @@ function homeHeader(content, title, kicker, night) {
     }
     head.appendChild(text);
     const gear = hButton('settings-btn', () => openSettings());
-    gear.textContent = '⚙︎';
+    gear.appendChild(homeIcon('settings'));
     gear.setAttribute('aria-label', 'Réglages');
     head.appendChild(gear);
     content.appendChild(head);
@@ -224,8 +270,8 @@ function homeRows(entries, subs) {
     const box = hEl('div', 'home-rows');
     entries.forEach(entry => {
         const b = hButton('home-row', entry.run);
-        const he = hEl('span', 'he', entry.he);
-        he.lang = 'he'; he.dir = 'rtl';
+        const he = entry.icon ? homeIcon(entry.icon) : hEl('span', 'he', entry.he);
+        if (!entry.icon) { he.lang = 'he'; he.dir = 'rtl'; }
         const text = hEl('span');
         text.appendChild(hEl('span', 'fr', entry.fr));
         text.appendChild(hEl('span', 'desc', (subs && subs[entry.id]) || entry.desc));
@@ -269,11 +315,18 @@ function homeReviewDesc() {
 function homeSection(content, section) {
     if (section.promo) { content.appendChild(homePromo(section.promo)); return; }
     if (!section.ids.length) return;   // un thème sans jeu pour l'instant : pas de titre vide
-    content.appendChild(hEl('h2', 'home-section-title', section.title));
     const entries = section.ids.map(id => Object.assign({ id: id }, HOME_ENTRIES[id]));
+    if (section.disclosure) {
+        const details = homeDisclosure(section.disclosure, section.title, section.icon, section.description);
+        details.appendChild(homeRows(entries, section.subs && section.subs()));
+        content.appendChild(details);
+        return;
+    }
+    content.appendChild(hEl('h2', 'home-section-title', section.title));
     if (section.as === 'rows') { content.appendChild(homeRows(entries, section.subs && section.subs())); return; }
     const grid = hEl('div', 'home-tiles c' + (section.cols || 3));
-    entries.forEach(entry => grid.appendChild(homeTile(entry)));
+    const subs = section.subs && section.subs();
+    entries.forEach(entry => grid.appendChild(homeTile(entry, '', subs && subs[entry.id])));
     content.appendChild(grid);
 }
 
@@ -375,10 +428,12 @@ function homeZmanOpts() { return zmStoredOpts(); }
 
 const HOME_ZMAN_NAMES = {
     alot: 'Aube', netz: 'Lever', shemaGra: 'Fin du Chéma', tefilaGra: 'Fin de la Téfila', chatzot: 'Midi solaire', minchaGedola: 'Minha Guédola',
-    plag: 'Plag haMinha', shkia: 'Coucher', tzeit: 'Sortie des étoiles', chatzotLayla: 'Minuit'
+    minchaKetana: 'Minha Kétana', plag: 'Plag haMinha', shkia: 'Coucher', tzeit: 'Sortie des étoiles', chatzotLayla: 'Minuit'
 };
-// Les trois horaires qui comptent pour chaque prière.
-const HOME_PRAYER_TIMES = { chacharit: ['netz', 'shemaGra', 'tefilaGra'], minha: ['plag', 'shkia', 'tzeit'], arvit: ['tzeit', 'chatzotLayla', 'alot'] };
+const HOME_ZMAN_SHORT = {
+    alot: 'Aube', netz: 'Lever', shemaGra: 'Fin Chéma', tefilaGra: 'Fin Téfila', chatzot: 'Midi', minchaGedola: 'Début Minha',
+    minchaKetana: 'Minha kétana', plag: 'Plag', shkia: 'Coucher', tzeit: 'Étoiles', chatzotLayla: 'Minuit'
+};
 
 function homeZmanimOf(day, offset) {
     const c = offset ? homeShiftCivil(day.civil, offset) : day.civil;
@@ -386,6 +441,54 @@ function homeZmanimOf(day, offset) {
 }
 
 function homeTime(day, ms) { return ms === null || ms === undefined ? '—' : ZmanimCore.formatTime(ms, day.place.tz, 'fr'); }
+
+const HOME_PRAYER_BASE = { shacharit: 'chacharit', mincha: 'minha', arvit: 'arvit' };
+
+function homePrayerCountdown(day) {
+    if (!day.place) return null;
+    const cache = {};
+    const zOf = i => {
+        if (!cache[i]) cache[i] = homeZmanimOf(day, i - 1);
+        return cache[i];
+    };
+    // Inclure la veille : Arvit reste possible après minuit civil.
+    return PrayerCountdownCore.select(WidgetDataCore.tefilotOf(zOf, 2, day.place.tz), day.now);
+}
+
+function homeCountdownTick() {
+    if (document.hidden || !homeVisible() || homeTab !== 'today' || !homeCountdownState) return;
+    const now = Clock.now();
+    if (now >= homeCountdownState.target || now < homeCountdownState.at) { homeRender(true); return; }
+    const box = document.getElementById('home-prayer-countdown');
+    if (!box) return;
+    box.querySelector('.home-countdown-value').textContent = PrayerCountdownCore.duration(homeCountdownState.target - now);
+    const urgency = PrayerCountdownCore.urgency(homeCountdownState, now);
+    // Blanc → rouge clair : contraste préservé sur le bleu nuit de la carte.
+    const green = Math.round(255 + (138 - 255) * urgency);
+    const blue = Math.round(255 + (128 - 255) * urgency);
+    box.style.setProperty('--countdown-color', 'rgb(255, ' + green + ', ' + blue + ')');
+}
+
+function homeCountdown(hero, day, state) {
+    if (!state || !homeCountdownEnabled) return;
+    const box = hEl('div', 'home-countdown');
+    box.id = 'home-prayer-countdown';
+    // Le lecteur d'écran ne doit pas annoncer chaque seconde.
+    box.setAttribute('role', 'timer');
+    box.setAttribute('aria-live', 'off');
+    const upcoming = state.phase === 'upcoming', late = state.phase === 'late';
+    const row = hEl('div', 'home-countdown-row');
+    const main = hEl('div', 'home-countdown-main');
+    main.appendChild(hEl('span', 'home-countdown-label', upcoming ? 'Commence dans' : late ? 'Après-coup' : 'Temps restant'));
+    main.appendChild(hEl('strong', 'home-countdown-value', PrayerCountdownCore.duration(state.target - day.now)));
+    const limit = hEl('div', 'home-countdown-limit');
+    const label = upcoming ? 'Début' : late ? state.prayer.late.label : state.prayer.endLabel;
+    limit.append(hEl('span', 'home-countdown-limit-label', label), hEl('strong', 'home-countdown-limit-time', homeTime(day, state.target)));
+    row.append(main, limit);
+    box.appendChild(row);
+    if (late) box.appendChild(hEl('small', 'home-countdown-note', 'Horaire conseillé dépassé à ' + homeTime(day, state.prayer.end)));
+    hero.appendChild(box);
+}
 
 // Le prochain horaire de la journée (le lever du lendemain s'il n'en reste plus).
 // Après le coucher du soleil, le jour civil n'est plus le jour hébraïque : un mot sous la date le dit (le jour hébraïque change à la sortie des étoiles).
@@ -401,33 +504,48 @@ function homeNightNote(day) {
     return '';
 }
 
-function homeHero(content, day) {
+function homeHero(content, day, countdown) {
     const hero = hEl('section', 'home-hero');
     hero.setAttribute('aria-label', 'À cette heure');
     const ctx = day.ctx;
-    const service = day.place ? sdCurrentService() : null;
+    const service = day.place ? sdCurrentService(countdown ? HOME_PRAYER_BASE[countdown.prayer.key] : undefined) : null;
     // Roch Hachana et Yom Kippour : pas d'office de fête dans le livre (le message le dit) ; Pessa'h, Chavouot et Souccot ont le leur (SiddurCore.yomTovOffice).
     const special = ctx.flags.yomTov && !SiddurCore.yomTovFestival(ctx);
+    const top = hEl('div', 'home-hero-top');
+    top.appendChild(hEl('small', 'home-hero-label', !service ? 'La prière du moment' : countdown && countdown.phase === 'upcoming' ? 'La prochaine prière' : 'À cette heure'));
+    const compass = hButton('home-hero-compass', homeTool('kotel'));
+    compass.setAttribute('aria-label', 'Boussole vers le Kotel');
+    compass.title = 'Boussole vers le Kotel';
+    compass.appendChild(homeIcon('explorer'));
+    top.appendChild(compass);
+    hero.appendChild(top);
     if (!service) {
-        hero.appendChild(hEl('small', 'home-hero-label', 'La prière du moment'));
-        hero.appendChild(hEl('div', 'home-hero-name', 'Indiquez votre lieu'));
-        hero.appendChild(hEl('p', 'home-hero-text', 'Le Siddour et les Zmanim s\'adaptent à l\'endroit où vous êtes : prière de l\'heure, horaires du jour, jour hébraïque exact.'));
+        hero.appendChild(hEl('div', 'home-hero-name', 'Vos horaires, ici'));
+        hero.appendChild(hEl('p', 'home-hero-text', 'Choisissez votre ville pour retrouver la prière et les horaires du jour.'));
         const btns = hEl('div', 'home-hero-btns');
         const b = hButton('home-hero-btn', () => openTool('zmanim', 'screen-main'));
-        b.textContent = 'Choisir mon lieu';
+        b.textContent = 'Choisir ma ville';
         const all = hButton('home-hero-btn secondary', () => openTool('siddur', 'screen-main'));
         all.textContent = 'Le Siddour';
         btns.append(b, all);
         hero.appendChild(btns);
         content.appendChild(hero);
-        return;
+        return null;
     }
-    hero.appendChild(hEl('small', 'home-hero-label', 'À cette heure'));
     const row = hEl('div', 'home-hero-row');
     // Le nom, sur une ligne, ou sur deux quand il y a un complément (Roch 'Hodech), en français comme en hébreu.
     const lines = (el, parts) => { parts.forEach((l, i) => { if (i) el.appendChild(document.createElement('br')); el.appendChild(document.createTextNode(l)); }); return el; };
     const nameEl = service.titleLines ? lines(hEl('div', 'home-hero-name is-two'), service.titleLines) : hEl('div', 'home-hero-name' + (service.title.length > 14 ? ' is-long' : ''), service.title);
     row.appendChild(nameEl);
+    const notes = special ? [] : sdDayNoteLabels(ctx, service.base);
+    const tahanounLabels = ['tachanun', 'tachanunMorning', 'noTachanun'].map(id => t('tools.sd_note_' + id));
+    // Garder les longs noms d'offices sur leurs lignes ; dans la présentation
+    // simple, le statut se lit entre les noms français et hébreu.
+    const inlineNote = !service.titleLines && !service.heLines ? notes.find(label => tahanounLabels.includes(label)) : null;
+    if (inlineNote) {
+        row.classList.add('has-tachanun');
+        row.appendChild(hEl('span', 'home-chip home-hero-tachanun', inlineNote));
+    }
     const he = service.heLines ? lines(hEl('span', 'home-hero-he is-two'), service.heLines) : hEl('span', 'home-hero-he', service.he);
     he.lang = 'he'; he.dir = 'rtl';
     row.appendChild(he);
@@ -437,22 +555,24 @@ function homeHero(content, day) {
     } else {
         const chips = hEl('div', 'home-chips');
         if (service.shabbat && !service.titleLines) chips.appendChild(hEl('span', 'home-chip', 'Chabbat'));     // le titre d'un Chabbat d'occasion le dit déjà
-        sdDayNoteLabels(ctx, service.base).forEach(label => chips.appendChild(hEl('span', 'home-chip', label)));
+        notes.filter(label => label !== inlineNote).forEach(label => chips.appendChild(hEl('span', 'home-chip', label)));
         if (chips.childElementCount) hero.appendChild(chips);   // pas de ligne vide quand il n'y a rien à dire (Arvit un jour ordinaire)
     }
     // Le vendredi, jusqu'à l'allumage : l'heure des bougies (pour tous les profils).
     if (HebrewCalendarCore.weekdayOf(day.fixed) === 5 && !special) {
         const candles = ZmanimCore.rounded(homeZmanimOf(day, 0), 'candles');
         if (candles !== null && candles > day.now) {
-            hero.appendChild(hEl('p', 'home-hero-candles', '🕯️ ' + t('welcome.candles') + ' · ' + homeTime(day, candles)));
-            if (service.occasions && service.occasions.indexOf('hanouka') >= 0) hero.appendChild(hEl('p', 'home-hero-candles', '🕯️ ' + t('welcome.hanouka_friday')));
+            hero.appendChild(hEl('p', 'home-hero-candles', t('welcome.candles') + ' · ' + homeTime(day, candles)));
+            if (service.occasions && service.occasions.indexOf('hanouka') >= 0) hero.appendChild(hEl('p', 'home-hero-candles', t('welcome.hanouka_friday')));
         }
     }
+    homeCountdown(hero, day, countdown);
     // « Commencer » (la prière de l'heure) à gauche, « Tout le Siddour » à droite. Roch Hachana et Yom Kippour : un seul bouton, qui ouvre tout le Siddour.
     const btns = hEl('div', 'home-hero-btns');
     if (!special) {
         const b = hButton('home-hero-btn', () => openSiddurPrayer(service.group));
-        b.textContent = 'Commencer';
+        b.textContent = countdown && countdown.phase === 'upcoming' ? 'Pas encore l’heure' : 'Commencer';
+        b.disabled = !!(countdown && countdown.phase === 'upcoming');
         btns.appendChild(b);
     }
     const all = hButton('home-hero-btn' + (btns.childElementCount ? ' secondary' : ''), () => openTool('siddur', 'screen-main'));
@@ -465,21 +585,70 @@ function homeHero(content, day) {
         bed.textContent = t('welcome.bedtime');
         hero.appendChild(bed);
     }
-    // les trois horaires de cette prière ; la sortie des étoiles / l'aube du lendemain après la nuit
-    const keys = HOME_PRAYER_TIMES[service.base];
+    content.appendChild(hero);
+    return service;
+}
+
+function homeScheduleEdges(times) {
+    if (!times) return;
+    times.classList.toggle('can-scroll-left', times.scrollLeft > 1);
+    times.classList.toggle('can-scroll-right', times.scrollLeft < times.scrollWidth - times.clientWidth - 1);
+}
+
+// Frise défilante : le dernier horaire passé précède les prochains repères.
+function homeSchedule(content, day, service, countdown) {
+    if (!service || !day.place) return;
+    const card = hEl('section', 'home-schedule');
+    card.setAttribute('aria-label', 'Horaires : ' + (countdown ? countdown.prayer.name : service.title));
+    const header = hEl('div', 'home-schedule-header');
+    const title = hEl('div', 'home-schedule-title');
+    title.append(homeIcon('clock'), document.createTextNode('Horaires · ' + day.place.name));
+    const all = hButton('home-schedule-more', () => openTool('zmanim', 'screen-main'));
+    all.textContent = 'Tout voir ›';
+    all.setAttribute('aria-label', 'Voir tous les horaires');
+    header.append(title, all);
+    card.appendChild(header);
     const times = hEl('div', 'home-times');
-    const z = homeZmanimOf(day, 0);
-    const zNext = service.base === 'arvit' ? homeZmanimOf(day, 1) : null;
-    keys.forEach(key => {
-        const cell = hEl('div');
-        let ms = ZmanimCore.rounded(z, key);
-        if (key === 'alot' && zNext && day.now > ZmanimCore.rounded(z, 'alot')) ms = ZmanimCore.rounded(zNext, 'alot');
-        cell.appendChild(hEl('b', '', homeTime(day, ms)));
-        cell.appendChild(document.createTextNode(HOME_ZMAN_NAMES[key]));
+    times.tabIndex = 0;
+    times.setAttribute('role', 'group');
+    times.setAttribute('aria-label', 'Horaires du jour. Faites défiler horizontalement pour voir les autres horaires.');
+    // Les repères suivent la date de début de la fenêtre : après minuit,
+    // Arvit utilise bien la veille et l'aube du bon lendemain.
+    const startCivil = countdown ? ZmanimCore.civilDateOf(day.place.tz, countdown.prayer.start) : day.civil;
+    const offset = CalendarYearCore.gregorianToFixed(startCivil.year, startCivil.month, startCivil.day) - day.fixed;
+    const z = homeZmanimOf(day, offset);
+    const entries = Object.keys(HOME_ZMAN_NAMES).map(key => ({ key, at: ZmanimCore.rounded(z, key) }));
+    if (service.base === 'arvit') entries.push({ key: 'alot', at: ZmanimCore.rounded(homeZmanimOf(day, offset + 1), 'alot'), tomorrow: true });
+    const available = entries.filter(entry => Number.isFinite(entry.at)).sort((a, b) => a.at - b.at);
+    const next = available.findIndex(entry => entry.at > day.now);
+    available.forEach((entry, i) => {
+        const passed = entry.at <= day.now;
+        const label = HOME_ZMAN_NAMES[entry.key] + (entry.tomorrow ? ' du lendemain' : '');
+        const cell = hEl('div', 'home-time' + (passed ? ' is-past' : '') + (i === next ? ' is-next' : ''));
+        const accessible = label + ' : ' + homeTime(day, entry.at) + (passed ? ', passé' : i === next ? ', prochain horaire' : ', à venir');
+        cell.setAttribute('aria-label', accessible);
+        cell.title = accessible;
+        cell.appendChild(hEl('b', '', homeTime(day, entry.at)));
+        cell.appendChild(hEl('span', 'home-time-label', HOME_ZMAN_SHORT[entry.key] + (entry.tomorrow ? ' +1j' : '')));
         times.appendChild(cell);
     });
-    hero.appendChild(times);
-    content.appendChild(hero);
+    card.appendChild(times);
+    content.appendChild(card);
+    // Conserver le défilement choisi lors du rafraîchissement de l'accueil.
+    // Au changement de prochain horaire, recentrer sur la nouvelle période.
+    const signature = JSON.stringify([day.place.name, day.place.tz, available.map(entry => entry.at), next]);
+    times.addEventListener('scroll', () => {
+        if (!times.isConnected) return;
+        homeSchedulePosition = { signature, left: times.scrollLeft };
+        homeScheduleEdges(times);
+    }, { passive: true });
+    requestAnimationFrame(() => {
+        if (!times.isConnected) return;
+        const anchor = times.children[Math.max(0, next < 0 ? available.length - 2 : next - 1)];
+        times.scrollLeft = homeSchedulePosition && homeSchedulePosition.signature === signature
+            ? homeSchedulePosition.left : anchor ? anchor.offsetLeft : 0;
+        homeScheduleEdges(times);
+    });
 }
 
 // La prochaine fête (fête de la Torah, fête rabbinique ou, avec le rite 'Habad, date hassidique) : { id, in } ou { id, today }.
@@ -573,6 +742,55 @@ function homeInfoCard(label, value, detail, onclick) {
     return card;
 }
 
+function homeStudyColumn(card) {
+    const heading = hEl('span', 'home-study-column-heading');
+    heading.append(card.querySelector('small'), homeIcon('etude'));
+    const bottom = hEl('span', 'home-study-column-bottom');
+    const detail = card.querySelector('em');
+    if (detail) bottom.appendChild(detail);
+    if (card.tagName === 'BUTTON') {
+        const arrow = hEl('span', 'home-study-column-arrow', '›');
+        arrow.setAttribute('aria-hidden', 'true');
+        bottom.appendChild(arrow);
+    }
+    card.prepend(heading);
+    card.appendChild(bottom);
+    return card;
+}
+
+function homeActionCard(label, value, action, icon, onclick, count) {
+    const card = homeInfoCard(label, value, '', onclick);
+    card.classList.add('home-action-card');
+    const head = hEl('span', 'home-card-heading');
+    const title = hEl('span', 'home-card-title-row');
+    title.appendChild(card.querySelector('strong'));
+    if (count) title.appendChild(count);
+    head.append(card.querySelector('small'), title);
+    card.prepend(head);
+    const visual = hEl('span', 'home-card-visual');
+    visual.setAttribute('aria-hidden', 'true');
+    if (icon === 'hanouka') {
+        const lights = hEl('span', 'home-card-hanoukia');
+        for (let i = 0; i < 9; i++) {
+            const stem = hEl('span');
+            stem.style.left = (i * 9.25) + 'px';
+            lights.appendChild(stem);
+        }
+        visual.appendChild(lights);
+    } else {
+        visual.appendChild(icon === 'wheat' ? hEl('span', 'home-card-wheat') : homeIcon(icon));
+    }
+    card.appendChild(visual);
+    if (onclick) {
+        const cta = hEl('span', 'home-card-action');
+        const arrow = hEl('span', 'home-action-arrow', '›');
+        arrow.setAttribute('aria-hidden', 'true');
+        cta.append(hEl('span', '', action), arrow);
+        card.appendChild(cta);
+    }
+    return card;
+}
+
 function homeHilItem(e) {
     const item = hEl('div', 'zm-hil-item');
     item.appendChild(hEl('strong', '', e.fr));
@@ -592,7 +810,7 @@ function homeHilloulot(content, day) {
     if (!today.length && !tonight.length) return;
     const card = hEl('details', 'zm-hil');
     card.id = 'home-hil';
-    card.appendChild(hEl('summary', 'zm-hil-title', '🕯️ ' + t('tools.zm_hil_summary')));
+    card.appendChild(hEl('summary', 'zm-hil-title', t('tools.zm_hil_summary')));
     if (today.length) {
         card.appendChild(hEl('h3', 'zm-hil-sub', t('tools.zm_hil_title')));
         today.forEach(e => card.appendChild(homeHilItem(e)));
@@ -627,23 +845,23 @@ function homeRenderToday(content) {
     homeHeader(content, hcalHebrewText(day.ctx.hebrew), kicker, homeNightNote(day));
     const travel = profileTravelNoteEl(day.place);   // domicile et lieu qui se contredisent : une mention discrète
     if (travel) content.appendChild(travel);
-    homeHero(content, day);
-
-    // Zmanim : une seule grande tuile, sans horaire (la carte principale donne ceux de la prière en cours). Le Siddour s'ouvre depuis la carte principale.
-    const big = hEl('div', 'home-tiles c1');
-    big.appendChild(homeTile(HOME_ENTRIES.zmanim, '', day.place ? '' : 'Choisir un lieu'));
-    content.appendChild(big);
+    homeCountdownState = homePrayerCountdown(day);
+    const service = homeHero(content, day, homeCountdownState);
+    homeSchedule(content, day, service, homeCountdownState);
+    homeCountdownTick();
 
     const cards = hEl('div', 'home-cards');
     const par = homeParashaName(day);
     // La montée du jour : dimanche = 1re, samedi = 7e (Date.getDay() : 0 = dimanche).
     const aliyahOfDay = new Date(day.civil.year, day.civil.month - 1, day.civil.day).getDay() + 1;
-    cards.appendChild(homeInfoCard('Paracha', par ? par.name : '…', par ? 'Lire dans le Tanakh' : '', par ? () => tanakhOpenParasha(par.index, aliyahOfDay) : null));
+    cards.appendChild(homeActionCard('Paracha', par ? par.name : '…', 'Lire la paracha', 'wheat', par ? () => tanakhOpenParasha(par.index, aliyahOfDay) : null));
     const feast = homeNextFeast(day);
     if (feast) {
         const name = t('tools.hcal_f_' + (feast.ongoing ? HebrewCalendarCore.feastNameId(feast.id, day.ctx.fixed, day.israel) : feast.id) + '_name');
-        cards.appendChild(homeInfoCard(feast.ongoing ? 'En ce moment' : 'Prochaine fête', name,
-            feast.ongoing ? 'Aujourd\'hui' : (feast.days === 1 ? 'demain' : 'dans ' + feast.days + ' jours'), () => hcalOpenFeast(feast.id, feast.year, feast.israel)));
+        const count = hEl('span', 'home-feast-countdown', feast.ongoing ? 'J0' : 'J−' + feast.days);
+        count.setAttribute('aria-label', feast.ongoing ? 'Fête en cours' : feast.days === 1 ? 'Demain' : 'Dans ' + feast.days + ' jours');
+        const card = homeActionCard(feast.ongoing ? 'En ce moment' : 'Prochaine fête', name, 'Voir la fête', feast.id === 'hanouka' ? 'hanouka' : 'calendar', () => hcalOpenFeast(feast.id, feast.year, feast.israel), count);
+        cards.appendChild(card);
     }
     content.appendChild(cards);
 
@@ -686,16 +904,9 @@ function homeRenderToday(content) {
         }
     }
 
-    // L'étude du jour, en deux rangées de deux cases : Daf Yomi et Téhilim ; puis Michna Yomit (à gauche) et mitsva du jour (à droite), réduites.
-    // Chaque case se masque dans Réglages › Cartes d'étude du jour ; une rangée qui n'a plus qu'une case la prend en pleine largeur.
+    // L'étude du jour : une entrée visible et les autres dans un volet. Les réglages
+    // continuent de choisir quelles études proposer ; aucune étude masquée n'est réintroduite.
     const cardOn = kind => (typeof studyCardOn === 'function' ? studyCardOn(kind) : kind !== 'mitsva');
-    const studyRow = cards => {
-        if (!cards.length) return null;
-        const row = hEl('div', 'home-cards');
-        cards.forEach(c => row.appendChild(c));
-        if (cards.length === 1) row.firstChild.classList.add('home-card-wide');
-        return row;
-    };
     const firstRow = [];
     const daf = cardOn('daf') ? ZmanimCore.dafYomi(day.fixed) : null;
     if (daf) {
@@ -722,16 +933,51 @@ function homeRenderToday(content) {
         ? MitsvaOfDayCore.of(day.fixed, { yearOf: f => HebrewCalendarCore.hebrewFromFixed(f).year, shevat16: y => HebrewCalendarCore.hebrewToGregorian(y, 'Shevat', 16).fixed },
             CommandmentsCore.list613('pos'), CommandmentsCore.list613('neg'))
         : null;
+    let mitsvaCard = null;
     if (mitsva) {
         const c = mitsva.items[0];
         const others = mitsva.items.length - 1;
         const more = others > 0 ? ' · ' + (others === 1 ? t('study.mitsva_more_one') : t('study.mitsva_more_many', { n: others })) : '';
         const card = homeInfoCard(t('study.mitsva_label'), c.text, t(c.kind === 'pos' ? 'study.mitsva_pos' : 'study.mitsva_neg', { n: c.n }) + ' · ' + c.ref + more,
             () => homeOpenMitsva(c));
-        card.classList.add('home-card-compact');
-        secondRow.push(card);
+        card.classList.add('home-card-compact', 'home-mitsva-open');
+        mitsvaCard = card;
     }
-    [studyRow(firstRow), studyRow(secondRow)].forEach(row => { if (row) content.appendChild(row); });
+    const study = hEl('section', 'home-study');
+    const studyTitle = hEl('h2', 'home-section-title', 'Mon étude du jour');
+    studyTitle.id = 'home-study-title';
+    study.setAttribute('aria-labelledby', studyTitle.id);
+    // Téhilim en premier si cette étude est activée ; sinon, la première carte disponible.
+    const featured = tehilim ? firstRow.pop() : null;
+    study.appendChild(studyTitle);
+    if (featured) {
+        featured.classList.add('home-study-featured');
+        if (tehilim) {
+            featured.classList.add('home-study-signet');
+            const mark = hEl('span', 'home-study-signet-mark');
+            mark.setAttribute('aria-hidden', 'true');
+            mark.appendChild(homeIcon('etude'));
+            const arrow = hEl('span', 'home-study-signet-arrow', '›');
+            arrow.setAttribute('aria-hidden', 'true');
+            featured.prepend(mark);
+            featured.appendChild(arrow);
+        } else {
+            featured.prepend(homeIcon('etude'));
+        }
+        study.appendChild(featured);
+    }
+    if (mitsvaCard) {
+        study.appendChild(mitsvaCard);
+    }
+    const otherStudies = [...firstRow, ...secondRow];
+    if (otherStudies.length) {
+        const more = homeDisclosure('study', 'Les autres études du jour');
+        const list = hEl('div', 'home-study-list');
+        otherStudies.forEach(card => list.appendChild(homeStudyColumn(card)));
+        more.appendChild(list);
+        study.appendChild(more);
+    }
+    if (featured || mitsvaCard || otherStudies.length) content.appendChild(study);
     // Profil « Femme » (js/app/first-profile.js) : un accès direct aux mitsvot des femmes.
     if (typeof profileGender === 'function' && profileGender() === 'f') {
         const wrow = hEl('div', 'home-cards');
@@ -748,7 +994,7 @@ function homeRenderToday(content) {
         if (my) kinds.push('mishna');
         if (mitsva) kinds.push('mitsva');
         const chips = studyChips(kinds, day.fixed);
-        if (chips) content.appendChild(chips);
+        if (chips) study.appendChild(chips);
     }
 
     // La révision du jour : la carte n'apparaît que s'il y a quelque chose à revoir.
@@ -768,19 +1014,27 @@ function homeRenderToday(content) {
         content.appendChild(hEl('h2', 'home-section-title', 'Reprendre'));
         content.appendChild(homeRows(resume));
     }
-    content.appendChild(hEl('h2', 'home-section-title', 'Pratique'));
-    const practice = [Object.assign({ id: 'kotel' }, HOME_ENTRIES.kotel)];
+    const practice = [];
     if (typeof profileGender === 'function' && profileGender() === 'f') practice.push({ id: 'hallah', he: 'הפרשת חלה', fr: 'Hafrachat halla', desc: t('hallah.row_desc'), run: () => homeOpenHallah() });
     if (typeof profileGender === 'function' && profileGender() === 'f') practice.push({ id: 'nidda', he: 'נידה', fr: 'Pureté familiale', desc: t('nidda.row_desc'), run: () => homeOpenNidda() });
-    practice.push(Object.assign({ id: 'personalDates' }, HOME_ENTRIES.personalDates));
-    content.appendChild(homeRows(practice, { personalDates: datesTodaySub() }));
+    if (practice.length) {
+        const practiceSection = homeDisclosure('practice', 'Pratique', 'explorer', 'Halla et pureté familiale');
+        practiceSection.appendChild(homeRows(practice));
+        content.appendChild(practiceSection);
+    }
     homeGamesSection(content, day);
 }
 
 // « Jouer », sous « Reprendre » et « Pratique » : le défi du jour, la série, et le quiz de la paracha de la semaine.
 function homeGamesSection(content, day) {
-    content.appendChild(hEl('h2', 'home-section-title', 'Jouer'));
-    const title = content.lastChild;
+    // Le parcours reste immédiatement accessible ; les autres jeux sont regroupés.
+    if (typeof pathCardParts === 'function') {
+        const parts = pathCardParts();
+        content.appendChild(homeRows([{ icon: 'jouer', fr: t('path.card_label'), desc: parts.value + ' · ' + parts.sub, run: () => openPath('screen-main') }]));
+    }
+    const more = homeDisclosure('games', 'Défi et autres jeux', 'jouer');
+    const games = hEl('div', 'home-games-list');
+    more.appendChild(games);
     // Le défi du jour et la série : deux cartes côte à côte ; le Chabbat et les jours de fête, il n'y a pas de défi et la série seule s'affiche (gelée, si elle existe).
     if (typeof dailygameIsRestDay === 'function') {
         const row = hEl('div', 'home-cards');
@@ -796,17 +1050,7 @@ function homeGamesSection(content, day) {
             row.appendChild(homeInfoCard(t('progress.card_label'), st.current > 0 ? progressStreakText(st.current) : t('progress.card_none'), sub, () => openProgress('screen-main')));
         }
         if (row.childElementCount === 1) row.firstChild.classList.add('home-card-wide');
-        if (row.childElementCount) content.appendChild(row);
-    }
-
-    // Le Chemin : le prochain niveau, un clic.
-    if (typeof pathCardParts === 'function') {
-        const path = hEl('div', 'home-cards');
-        const parts = pathCardParts();
-        const card = homeInfoCard(t('path.card_label'), parts.value, parts.sub, () => openPath('screen-main'));
-        card.classList.add('home-card-wide');
-        path.appendChild(card);
-        content.appendChild(path);
+        if (row.childElementCount) games.appendChild(row);
     }
 
     // Le quiz de la paracha de la semaine, s'il existe : trois niveaux, un clic.
@@ -818,10 +1062,10 @@ function homeGamesSection(content, day) {
         const card = homeInfoCard(t('pquiz.card_label'), weekPar.name, t('pquiz.card_sub', { n: counts[1] + counts[2] + counts[3] }), () => openParashaQuiz('screen-main', weekSlug));
         card.classList.add('home-card-wide');
         quiz.appendChild(card);
-        content.appendChild(quiz);
+        games.appendChild(quiz);
     }
 
-    if (content.lastChild === title) title.remove();   // rien à proposer (Chabbat, ni quiz) : pas de titre seul
+    if (games.childElementCount) content.appendChild(more);
 }
 
 // --- Réglages --------------------------------------------------------------------------------------------------------------------------------------

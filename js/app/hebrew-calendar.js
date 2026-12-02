@@ -106,6 +106,10 @@ function toolHebrewCalendarInit() {
 function hcalRender() {
     const body = toolEl('tool-hcal-body');
     toolClear(body);
+    const personal = hcalEl('button', 'tool-history-chip hcal-personal-dates', 'Dates personnelles ›');
+    personal.type = 'button';
+    personal.onclick = () => openDates('screen-tool-hebrew-calendar');
+    body.appendChild(personal);
     ({ convert: hcalConvertTab, feasts: hcalFeastsTab, months: hcalMonthsTab, rules: hcalRulesTab }[hcalTab])(body);
 }
 
