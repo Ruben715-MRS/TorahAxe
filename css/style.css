@@ -18021,7 +18021,7 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
 :root[data-theme="dark"] .zm-hamets-head, :root[data-theme="dark"] .zm-hamets .tool-small { color: #a9c0ee; }
 
 /* Boussole du Kotel (js/app/kotel.js) */
-#screen-tool-kotel { --kt-gold: #d4a017; --kt-gold-light: #fed65b; --kt-gold-dark: #96621a; --kt-navy: var(--primary-blue); --kt-near: #91dbac; }
+#screen-tool-kotel { --kt-gold: #d4a017; --kt-gold-light: #fed65b; --kt-gold-dark: #96621a; --kt-navy: var(--primary-blue); --kt-near: #63b583; }
 :root[data-theme="dark"] #screen-tool-kotel { --kt-navy: var(--text-dark); }
 body > #screen-tool-kotel { padding: var(--sat) 0 var(--sab); align-items: stretch; }
 .kt-page { width: 100%; max-width: 390px; margin: 0 auto; }

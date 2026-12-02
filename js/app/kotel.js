@@ -257,13 +257,13 @@ function kotelUpdateNeedle() {
     if (stage) stage.classList.toggle('is-facing', facing);
     if (glow) {
         const error = Math.abs(turn);
-        const span = facing ? 0 : 160 * Math.sqrt(Math.max(0, (error - KOTEL_FACING_DEG) / (180 - KOTEL_FACING_DEG)));
+        const span = facing ? 0 : Math.max(8, 160 * Math.sqrt(Math.max(0, (error - KOTEL_FACING_DEG) / (180 - KOTEL_FACING_DEG))));
         const length = span * Math.PI / 180 * 144;
         const green = Math.round(100 * (1 - Math.min(1, Math.max(0, error - KOTEL_FACING_DEG) / 87)));
         glow.setAttribute('stroke-dasharray', length.toFixed(2) + ' 905');
         glow.setAttribute('transform', 'rotate(' + (c.dir.bearing - 90 - span / 2).toFixed(2) + ' 160 160)');
         glow.style.stroke = 'color-mix(in srgb, var(--kt-near) ' + green + '%, var(--kt-gold))';
-        glow.style.opacity = facing ? '0' : String(Math.min(1, (error - KOTEL_FACING_DEG) / 8));
+        glow.style.opacity = facing ? '0' : '1';
         glow.classList.toggle('is-facing', facing);
     }
     if (status) {

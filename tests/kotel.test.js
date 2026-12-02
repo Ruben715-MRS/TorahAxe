@@ -121,6 +121,8 @@ test('arc de guidage : rétrécit, verdit et disparaît à l’alignement, des d
     update(8); const near = length(); const nearColor = arc.style.stroke;
     assert.ok(far > middle && middle > near && near > 0);
     update(-8); assert.equal(length(),near); assert.equal(arc.style.stroke,nearColor);
+    update(3.01); assert.equal(arc.style.opacity,'1'); assert.ok(length() >= 20);
+    assert.equal(h.body.find('kotel-stage').classList.contains('is-facing'),false);
     update(0); assert.equal(length(),0); assert.equal(arc.style.opacity,'0');
     assert.ok(h.body.find('kotel-stage').classList.contains('is-facing'));
 });
