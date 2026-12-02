@@ -1880,6 +1880,13 @@ function sdRenderNodes(nodes, parent, skipMark) {
             if (node.n === 'small' && !m && !sdPrefs.heRub && /^(מלעיל|מלרע)$/.test(SiddurCore.plain(node).trim())) return;
             const inlineFr = node.n === 'small' && !m && !sdPrefs.heRub && !SD_HAS_NIQQUD.test(SiddurCore.plain(node)) ? sdInlineRubricFr(SiddurCore.plain(node)) : null;
             if (inlineFr) { const r = sdEl('span', 'sd-small sd-small-rub', inlineFr); r.lang = 'fr'; r.dir = 'ltr'; parent.appendChild(r); return; }
+            const split = node.n === 'small' && !m && !sdPrefs.heRub ? sdSplitRubricFr(SiddurCore.plain(node)) : null;
+            if (split) {
+                const r = sdEl('span', 'sd-small sd-small-rub', split.fr + (split.rest ? ' :' : '')); r.lang = 'fr'; r.dir = 'ltr'; parent.appendChild(r);
+                if (split.rest) { const h = sdEl('strong', 'sd-small sd-small-text'); h.lang = 'he'; h.dir = 'rtl'; h.appendChild(sdTextNode(' ' + split.rest)); parent.appendChild(h); }
+                if (split.tail) parent.appendChild(document.createTextNode(split.tail));
+                return;
+            }
             const smallCls = SD_HAS_NIQQUD.test(SiddurCore.plain(node)) ? 'sd-small sd-small-text' : 'sd-small sd-small-rub';
             el = sdEl(node.n === 'b' ? 'strong' : 'span', node.n === 'small' ? smallCls : node.n === 'big' ? 'sd-big' : '');
             if (m) el.className = (el.className + ' ' + sdVariantClass(m)).trim();
@@ -1920,7 +1927,12 @@ const SD_INLINE_RUBRICS = {
     'יסתכל בציציות שבידיו, יעבירם על גבי עיניו וינשקם – שתי פעמים': 'On regarde les tsitsit qu\'on tient, on les passe sur les yeux et on les embrasse, deux fois',
     'יעביר הציציות על גבי עיניו וינשקם': 'On passe les tsitsit sur les yeux et on les embrasse', 'ידגיש את האות ז': 'On insiste sur le zaïn',
     'כשאומר לעד ינשק הציציות שבידיו, יעבירם על גבי עיניו ויניחם מידיו': 'En disant « à jamais », on embrasse les tsitsit, on les passe sur les yeux et on les lâche',
-    'בחו"ל': 'En diaspora', 'בחוץ לארץ מוסיפים': 'En diaspora, on ajoute'
+    'בחו"ל': 'En diaspora', 'בחוץ לארץ מוסיפים': 'En diaspora, on ajoute',
+    // Brit Mila, Chéva Brakhot, Téfilat Haderekh, térouma et maassérot : les consignes courtes au milieu des textes (le texte à dire, lui, reste en hébreu)
+    'עונים': 'On répond', 'אם חוזר בו ביום מוסיף': 'S\'il revient le jour même, il ajoute',
+    'אם מעשר כמה מינים יחד יאמר': 'Si l\'on prélève plusieurs espèces ensemble, on dit', 'ביותר ממין אחד יאמר': 'Pour plus d\'une espèce, on dit',
+    'וכשהאב הוא מברך אומר': 'Et quand c\'est le père qui bénit, il dit', 'ואביו יאמר': 'et son père dira',
+    'נותן יין באצבעו בפי התינוק, וכן בפעם השניה כשחוזר לומר "ואומר לך"': 'On met du vin avec le doigt dans la bouche de l\'enfant, et de même la seconde fois quand on répète « et je te dis »'
 };
 function sdInlineRubricFr(he) {
     let k = String(he).replace(/[״“”]/g, '"').replace(/[׳‘’]/g, '\'').replace(/\s+/g, ' ').trim();
@@ -1932,6 +1944,21 @@ function sdInlineRubricFr(he) {
     if (!fr) return null;
     return (paren ? '(' : '') + fr + (colon ? ' :' : '') + (paren ? ')' : '');
 }
+// Une consigne qui suit son texte (« ביותר ממין אחד יאמר: כל מין על מינו ») ou une consigne vocalisée par erreur de frappe : la consigne en français, puis ce qu'il faut dire en hébreu.
+// → { fr, rest, tail } ou null si la liste ne connaît pas la consigne.
+function sdSplitRubricFr(he) {
+    let t = String(he).replace(/\s+/g, ' ').trim(), paren = false;
+    if (/^\(.*\)$/.test(t)) { paren = true; t = t.slice(1, -1).trim(); }
+    const whole = sdInlineRubricFr(SiddurCore.stripNiqqud(t));
+    if (whole) return { fr: (paren ? '(' : '') + whole + (paren ? ')' : ''), rest: '', tail: '' };
+    const c = t.indexOf(':');
+    if (c < 0) return null;
+    const lead = sdInlineRubricFr(SiddurCore.stripNiqqud(t.slice(0, c + 1)));
+    if (!lead) return null;
+    return { fr: (paren ? '(' : '') + lead, rest: t.slice(c + 1).trim(), tail: paren ? ')' : '' };
+}
+// Une consigne vocalisée seule dans son segment (« וְטוֹעֲמִים הַכּוֹס וְאַחַר־כָּךְ אוֹמְרִים: ») : courte, elle finit par « il dit / ils disent ».
+const sdVocalizedRubric = s => { const b = SiddurCore.stripNiqqud(s).replace(/\s+/g, ' ').trim(); return b.length <= 90 && /(?:^|\s)(?:ו?אומר|ו?אומרים|יאמר)\s*:?$/.test(b); };
 function sdTextNode(v) {
     const n = document.createTextNode(sdText(v));
     sdOrigText.set(n, v);
@@ -2058,13 +2085,13 @@ function sdRubricEl(tree, fr) {
 function sdRenderSegment(tree, index, fr) {   // tree peut être remplacé par son contenu (segment tout en gras)
     // Une consigne mise en gras dans la source (<b><small>…</small></b>) est une consigne comme les autres : on la lit à travers le gras, pour la montrer en français.
     const outer = tree.c.filter(k => !sdBlank(k));
-    if (index > 0 && outer.length === 1 && outer[0].t === 'tag' && outer[0].n === 'b' && !SD_HAS_NIQQUD.test(SiddurCore.plain(tree))) {
+    if (index > 0 && outer.length === 1 && outer[0].t === 'tag' && outer[0].n === 'b' && (!SD_HAS_NIQQUD.test(SiddurCore.plain(tree)) || (fr && sdVocalizedRubric(SiddurCore.plain(tree))))) {
         const inner = outer[0].c.filter(k => !sdBlank(k));
         if (inner.length && inner.every(k => k.t === 'tag' && k.n === 'small')) tree = { t: 'tag', n: 'root', c: outer[0].c };
     }
     const kids = tree.c.filter(k => !sdBlank(k));
     const isTitle = index === 0 && kids[0] && kids[0].t === 'tag' && kids[0].n === 'big';
-    if (!isTitle && kids.length && kids.every(k => k.t === 'tag' && k.n === 'small') && (!SD_HAS_NIQQUD.test(SiddurCore.plain(tree)) || (fr && !sdPrefs.heRub && sdFewVowels(SiddurCore.plain(tree))))) return sdRubricEl(tree, fr);
+    if (!isTitle && kids.length && kids.every(k => k.t === 'tag' && k.n === 'small') && (!SD_HAS_NIQQUD.test(SiddurCore.plain(tree)) || (fr && !sdPrefs.heRub && (sdFewVowels(SiddurCore.plain(tree)) || sdVocalizedRubric(SiddurCore.plain(tree)))))) return sdRubricEl(tree, fr);
     // Un intertitre du livre (« מודים דרבנן » suivi de sa consigne, « קריאה ליום הראשון ») : sans voyelles, un titre court en gras ;
     // montré en français comme une consigne, en plus appuyé. Les chants non vocalisés (araméen) ont un texte long : ils ne sont pas concernés.
     if (!isTitle && fr && !sdPrefs.heRub && index > 0 && !SD_HAS_NIQQUD.test(SiddurCore.plain(tree))) {
@@ -2711,6 +2738,37 @@ function sdAboutCard(about) {
     return card;
 }
 
+// Les notes de halakha séfarade d'un texte (js/siddurHalakhaData.js) : un dépliant fermé sous le titre, avec ses rubriques, ses tableaux et ses sources.
+function sdHalakhaCard(data) {
+    const fold = sdEl('details', 'sd-about sd-halakha');
+    fold.appendChild(sdEl('summary', '', data.summary));
+    const fr = (el) => { el.lang = 'fr'; return el; };
+    if (data.intro) fold.appendChild(fr(sdEl('p', 'sd-about-row', data.intro)));
+    data.blocks.forEach(b => {
+        fold.appendChild(fr(sdEl('h5', 'sd-halakha-h', b.h)));
+        if (b.intro) fold.appendChild(fr(sdEl('p', 'sd-about-row', b.intro)));
+        (b.items || []).forEach(it => {
+            const row = fr(sdEl('p', 'sd-about-row'));
+            if (Array.isArray(it)) { row.appendChild(sdEl('strong', '', it[0] + '. ')); row.appendChild(document.createTextNode(it[1])); } else row.appendChild(document.createTextNode(it));
+            fold.appendChild(row);
+        });
+        if (b.table) {
+            const wrap = sdEl('div', 'sd-halakha-table');
+            const tb = fr(sdEl('table'));
+            const hr = sdEl('tr');
+            b.table.head.forEach(h => hr.appendChild(sdEl('th', '', h)));
+            const th = sdEl('thead'); th.appendChild(hr); tb.appendChild(th);
+            const body = sdEl('tbody');
+            b.table.rows.forEach(r => { const tr = sdEl('tr'); r.forEach((c, k) => tr.appendChild(sdEl(k === 0 ? 'th' : 'td', '', c))); body.appendChild(tr); });
+            tb.appendChild(body);
+            wrap.appendChild(tb);
+            fold.appendChild(wrap);
+        }
+    });
+    if (data.source) fold.appendChild(fr(sdEl('p', 'sd-about-note', data.source)));
+    return fold;
+}
+
 // Birkat haMazon : un « Harahaman » par ligne (la source en met plusieurs dans un segment, séparés par « * » ou par un point).
 const SD_HARAHAMAN = /([.:])\s+(?=ה[֑-ׇ]*ר[֑-ׇ]*ח[֑-ׇ]*מ[֑-ׇ]*ן)/g;
 function sdSplitHarahaman(node) {
@@ -3088,6 +3146,8 @@ function sdRenderSection(section) {
         box.appendChild(head);
     }
     if (section.about) box.appendChild(sdAboutCard(section.about));
+    const halakha = typeof SiddurHalakhaData !== 'undefined' && sdRite() === 'sefarade' ? SiddurHalakhaData.forSection(section.id) : null;       // la halakha séfarade, pour le rite séfarade seulement
+    if (halakha) box.appendChild(sdHalakhaCard(halakha));
     const counter = { n: 1 };
     // Le profil (homme / femme, js/app/first-profile.js) : la version du texte qui le concerne ; les indices restent ceux du livre.
     const gender = typeof profileGender === 'function' ? profileGender() : null;
