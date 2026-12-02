@@ -482,7 +482,7 @@ div.home-card:active { background: var(--surface); }
 .home-card-hanoukia > span::before { content: ''; position: absolute; left: -1px; top: -8px; width: 4px; height: 6px; border: 1px solid currentColor; border-radius: 80% 10% 80% 80%; transform: rotate(-25deg); }
 .home-card-hanoukia::before { content: ''; position: absolute; bottom: 14px; left: 0; right: 0; height: 2px; background: currentColor; }
 .home-card-hanoukia::after { content: ''; position: absolute; bottom: 1px; left: 28px; width: 20px; height: 13px; border-bottom: 2px solid currentColor; background: linear-gradient(to right, transparent 9px, currentColor 9px 11px, transparent 11px); }
-.home-card-wheat { position: relative; width: 76px; height: 66px; background: currentColor; -webkit-mask: url('../assets/home/wheat.svg') center / contain no-repeat; mask: url('../assets/home/wheat.svg') center / contain no-repeat; }
+.home-card-parasha { position: relative; width: 76px; height: 66px; background: currentColor; -webkit-mask: url('../assets/home/joseph-tunic.svg') center / contain no-repeat; mask: url('../assets/home/joseph-tunic.svg') center / contain no-repeat; }
 :root[data-theme="dark"] .home-card-visual { color: var(--text-dark); }
 .home-card-action { display: inline-flex; align-items: center; justify-content: center; gap: 4px; max-width: 100%; align-self: center; min-height: 30px; padding: 0; color: var(--primary-blue); font-size: 12.5px; font-weight: 600; }
 :root[data-theme="dark"] .home-card-action { color: var(--text-dark); }
