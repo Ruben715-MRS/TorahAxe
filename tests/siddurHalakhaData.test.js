@@ -42,3 +42,13 @@ test('paragraphes d\'explication non vocalisés : lus en français (halla, Birka
     const src = fs.readFileSync(path.join(root, 'js/app/siddur.js'), 'utf8');
     assert.ok(/SD_EXPLAIN_SECTIONS = \/\^\(hala\|chabbat-ch-gomel\|chabbat-seouda-2\|chabbat-seouda-4\)\$\//.test(src));
 });
+
+test('Chéma : la note de halakha remplace la consigne d\'intention (séfarade) à sa place', () => {
+    assert.ok(D.CHEMA && D.CHEMA.blocks.length);
+    const src = fs.readFileSync(path.join(root, 'js/app/siddur.js'), 'utf8');
+    assert.ok(/chemaAt/.test(src));
+    ['arvit-chema', 'chabbat-arvit-chema', 'chabbat-ch-chema', 'chacharit-chema'].forEach(id => {
+        const d = JSON.parse(fs.readFileSync(path.join(root, 'data/siddur', id + '.json'), 'utf8'));
+        assert.ok(d.segments.some(s => /^<small>יאמר הקריאת שמע באימה/.test(s)), id);
+    });
+});
