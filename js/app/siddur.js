@@ -402,8 +402,8 @@ function sdYtService(base, ctx) {
     return { base: base, group: 'yt-' + base, title: t('tools.sd_p_' + base) + ' de\u00a0' + name.fr, he: SD_HE_PRAYER[base] + ' של ' + name.he, shabbat: false, yomTov: true };
 }
 
-function sdCurrentService() {
-    const base = sdPlace ? sdCurrentPrayer() : null;
+function sdCurrentService(prayerBase) {
+    const base = sdPlace ? (prayerBase || sdCurrentPrayer()) : null;
     if (!base) return null;
     const ytCtx = sdYtContext(base);
     if (ytCtx) return sdYtService(base, ytCtx);
