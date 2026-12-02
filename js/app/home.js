@@ -452,7 +452,15 @@ function homePrayerCountdown(day) {
         return cache[i];
     };
     // Inclure la veille : Arvit reste possible après minuit civil.
-    return PrayerCountdownCore.select(WidgetDataCore.tefilotOf(zOf, 2, day.place.tz), day.now);
+    const windows = WidgetDataCore.tefilotOf(zOf, 2, day.place.tz);
+    // Arvit peut se dire dès le coucher du soleil (chkia), pas seulement à la sortie des étoiles : on avance son début à la chkia du même jour.
+    const shkiaOfTzeit = new Map();
+    for (let i = 0; i <= 2; i++) {
+        const z = zOf(i), tzeit = ZmanimCore.rounded(z, 'tzeit'), shkia = ZmanimCore.rounded(z, 'shkia');
+        if (tzeit !== null && shkia !== null) shkiaOfTzeit.set(tzeit, shkia);
+    }
+    const adjusted = windows.map(w => (w.key === 'arvit' && shkiaOfTzeit.has(w.start) ? Object.assign({}, w, { start: shkiaOfTzeit.get(w.start), startTime: homeTime(day, shkiaOfTzeit.get(w.start)) }) : w));
+    return PrayerCountdownCore.select(adjusted, day.now);
 }
 
 function homeCountdownTick() {
