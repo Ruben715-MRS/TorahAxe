@@ -4901,7 +4901,7 @@
     "cmd_see_tanakh": "Tanakh : parachiot et méguilot",
     "cmd_see_library": "Bibliothèque : la Michna",
     "cmd_see_transmission": "Transmission : Pirkei Avot",
-    "commandments_intro": "Les listes de commandements et de principes, chacune avec sa source (verset ou traité du Talmud). Les parachiot et les méguilot sont dans le Tanakh ; la Michna et Pirkei Avot, dans la Bibliothèque juive et la Chaîne de transmission.",
+    "commandments_intro": "Les listes de commandements et de principes, chacune avec sa source (verset ou traité du Talmud).",
     "commandments_tabs_aria": "Choisir une liste de commandements",
     "commandments_tab_noah": "7 lois de Noé",
     "commandments_tab_decalogue": "10 commandements",
