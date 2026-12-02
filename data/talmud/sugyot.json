@@ -4915,6 +4915,743 @@
     "title": "Rabbi Chimlaï à un rachat du fils aîné : qui dit la bénédiction, le cohen qui reçoit ou le père qui accomplit ? Il consulte l'académie."
    }
   ],
+  "taanit": [
+   {
+    "from": "2a:1",
+    "to": "2a:11",
+    "title": "Michna 1 : quand commencer à mentionner la pluie dans la prière ? Rabbi Eliézer et Rabbi Yéhochoua ; la puissance des pluies et le service du cœur."
+   },
+   {
+    "from": "2a:12",
+    "to": "2b:2",
+    "title": "Rabbi Yohanan : les trois clés que Dieu ne confie pas à un messager, pluie, naissance et résurrection ; la subsistance est-elle une quatrième clé ?"
+   },
+   {
+    "from": "2b:3",
+    "to": "2b:11",
+    "title": "Rabbi Eliézer : mentionner la pluie dès la prise du loulav ; mention et demande, résurrection des morts et pluies hors saison."
+   },
+   {
+    "from": "2b:12",
+    "to": "3a:7",
+    "title": "Les indices des libations d'eau dans la Torah ; Rabbi Yehouda ben Bétéra et Rabbi Akiva ; les sept jours de libations, tradition reçue au Sinaï."
+   },
+   {
+    "from": "3a:8",
+    "to": "3a:12",
+    "title": "Quel Rabbi Yéhochoua enseigne de commencer à Moussaf ? Rabbi Yéhochoua ben Bétéra, appelé par son nom ou celui de son père."
+   },
+   {
+    "from": "3a:13",
+    "to": "3b:4",
+    "title": "Baraïta : mentionner la rosée et le vent reste facultatif ; Élie et la rosée ; les erreurs dans la mention de la pluie en été et en hiver."
+   },
+   {
+    "from": "3b:5",
+    "to": "4a:1",
+    "title": "Nuages et vents peuvent-ils être retenus ? Vents ordinaires et exceptionnels ; le soleil après la pluie, la neige et les besoins des cultures."
+   },
+   {
+    "from": "4a:2",
+    "to": "4a:3",
+    "title": "La Torah enflamme le sage ; fermeté dans l'étude et maîtrise de la colère ; apprendre à se conduire avec douceur."
+   },
+   {
+    "from": "4a:4",
+    "to": "4a:13",
+    "title": "Les demandes imprudentes d'Éliézer, de Saül et de Jephté ; la réponse reçue ; Israël demande la pluie et reçoit la promesse de la rosée."
+   },
+   {
+    "from": "4a:14",
+    "to": "4b:11",
+    "title": "Demande et mention de la pluie : deux obligations distinctes ; jusqu'à quand Rabbi Yehouda fait-il demander la pluie à Pessa'h ?"
+   },
+   {
+    "from": "4b:12",
+    "to": "5a:2",
+    "title": "Quand commencer à mentionner et à demander la pluie ? Terre d'Israël, Babylonie et retour des pèlerins ; les deux jours de fête en diaspora."
+   },
+   {
+    "from": "5a:3",
+    "to": "5a:8",
+    "title": "Michna 2 : jusqu'à Pessa'h ou jusqu'à la fin de Nissan ? Au temps de Joël, la pluie et la récolte miraculeuse en onze jours."
+   },
+   {
+    "from": "5a:9",
+    "to": "5b:2",
+    "title": "Rav Nahman interroge Rabbi Yitzhak : les sept années de famine ; Jérusalem d'en haut et d'en bas ; la gravité de l'idolâtrie."
+   },
+   {
+    "from": "5b:3",
+    "to": "5b:7",
+    "title": "Le vieillissement soudain de Samuel : sa prière pour Saül et l'avènement de David ; un règne n'empiète pas sur un autre."
+   },
+   {
+    "from": "5b:8",
+    "to": "5b:10",
+    "title": "Rav Nahman et Rabbi Yitzhak au repas : ne pas parler en mangeant ; Jacob vit à travers sa descendance ; l'évocation de Rahav."
+   },
+   {
+    "from": "5b:11",
+    "to": "6a:1",
+    "title": "La bénédiction de Rabbi Yitzhak à Rav Nahman : la parabole de l'arbre aux fruits doux ; que ses descendants lui ressemblent."
+   },
+   {
+    "from": "6a:2",
+    "to": "6a:12",
+    "title": "Baraïta : les premières et dernières pluies, leur nom et leur saison ; les trois périodes de pluie selon Rabbi Meïr, Rabbi Yehouda et Rabbi Yossi."
+   },
+   {
+    "from": "6a:13",
+    "to": "6b:6",
+    "title": "À quoi sert la date de la deuxième pluie ? Vœux, olives laissées aux pauvres, passages dans les champs et élimination des produits de la septième année."
+   },
+   {
+    "from": "6b:7",
+    "to": "6b:14",
+    "title": "La pluie féconde la terre ; quantité et horaire des pluies ; un mois de Tévet sec ou pluvieux ; pluie inégale et signe de malédiction."
+   },
+   {
+    "from": "6b:15",
+    "to": "7a:1",
+    "title": "À partir de quand bénir pour la pluie ? Remercier pour chaque goutte ; la conclusion de la bénédiction selon Rav, Rabbi Yohanan et Rav Papa."
+   },
+   {
+    "from": "7a:2",
+    "to": "7a:5",
+    "title": "La grandeur du jour des pluies : résurrection des morts et don de la Torah ; l'étude devient remède de vie ou poison selon l'intention."
+   },
+   {
+    "from": "7a:6",
+    "to": "7a:12",
+    "title": "Le sage comparé à l'arbre ; les compagnons d'étude s'aiguisent mutuellement ; apprendre des maîtres, des compagnons et des élèves."
+   },
+   {
+    "from": "7a:13",
+    "to": "7b:1",
+    "title": "À quels élèves transmettre la Torah ? L'eau descend vers les humbles ; Rabbi Yéhochoua et la fille de César, le vin conservé dans des récipients modestes."
+   },
+   {
+    "from": "7b:2",
+    "to": "7b:15",
+    "title": "La pluie, création et pardon ; les fautes qui retiennent les pluies : dîmes négligées, médisance, insolence, abandon de l'étude et vol ; multiplier les prières."
+   },
+   {
+    "from": "7b:16",
+    "to": "8a:5",
+    "title": "L'étude difficile comme le fer : réviser sa Michna et obtenir un accueil bienveillant du maître ; la répétition avant d'entrer à la maison d'étude."
+   },
+   {
+    "from": "8a:6",
+    "to": "8a:11",
+    "title": "Qui doit prier lorsque le ciel refuse la pluie ? S'adresser au juste de la génération ; orgueil, discorde entre sages et mal de la médisance."
+   },
+   {
+    "from": "8a:12",
+    "to": "8b:6",
+    "title": "Prière individuelle et prière collective ; la fidélité attire la pluie ; accepter le jugement et les souffrances ; la pluie comparée à une naissance."
+   },
+   {
+    "from": "8b:7",
+    "to": "8b:10",
+    "title": "Famine et épidémie : pour laquelle prier ? Ne pas demander deux délivrances à la fois ; accepter un jeûne pendant la persécution."
+   },
+   {
+    "from": "8b:11",
+    "to": "8b:14",
+    "title": "Pluie la veille de Chabbat et soleil le Chabbat ; la bénédiction repose sur ce qui échappe au regard ; prier avant de mesurer sa récolte."
+   },
+   {
+    "from": "8b:15",
+    "to": "8b:16",
+    "title": "Rabbi Yohanan : pluie, rassemblement des exilés et arrêt des armées ; les promesses de charité non tenues retiennent les pluies."
+   },
+   {
+    "from": "8b:17",
+    "to": "9a:7",
+    "title": "La dîme pour s'enrichir : peut-on mettre Dieu à l'épreuve ? Rabbi Yohanan et le fils de Resh Lakich ; la folie humaine et les reproches adressés à Dieu."
+   },
+   {
+    "from": "9a:8",
+    "to": "9a:13",
+    "title": "La pluie pour un seul, la subsistance pour beaucoup ; le puits, la nuée et la manne au mérite de Myriam, d'Aaron et de Moïse."
+   },
+   {
+    "from": "9a:14",
+    "to": "9b:2",
+    "title": "Les élèves de Rava auprès de Rav Papa ; un rêve inquiétant et des adieux paisibles ; Rav Chimi renonce à embarrasser son maître."
+   },
+   {
+    "from": "9b:3",
+    "to": "9b:9",
+    "title": "La pluie pour une personne, un champ ou une plante ; le jardin arrosé selon ses besoins ; signes des nuages et séjour d'Oulla en Babylonie."
+   },
+   {
+    "from": "9b:10",
+    "to": "10a:1",
+    "title": "Baraïta : la pluie vient-elle de l'océan ou des eaux supérieures ? Rabbi Eliézer et Rabbi Yéhochoua ; les nuages adoucissent et distribuent l'eau."
+   },
+   {
+    "from": "10a:2",
+    "to": "10a:10",
+    "title": "Baraïta : la terre d'Israël reçoit la pluie en premier ; origine des eaux, jardin d'Éden et dimensions du monde ; les réserves de Babylonie."
+   },
+   {
+    "from": "10a:11",
+    "to": "10a:15",
+    "title": "Michna 3 : demander la pluie le trois ou le sept 'Hechvan ; attendre le retour des pèlerins ; en diaspora, le soixantième jour de la saison."
+   },
+   {
+    "from": "10a:16",
+    "to": "10b:4",
+    "title": "Michna 4 : les premiers jeûnes des particuliers, puis de la communauté ; lundi, jeudi et lundi ; qui peut se joindre aux sages ?"
+   },
+   {
+    "from": "10b:5",
+    "to": "10b:6",
+    "title": "Baraïta : achever le jeûne après la disparition du malheur ; changer de ville ou manger par oubli ; ne pas afficher son abondance devant autrui."
+   },
+   {
+    "from": "10b:7",
+    "to": "11a:2",
+    "title": "Les conseils de Joseph à ses frères sur le voyage : étude sans distraction, marche mesurée et arrivée de jour ; limiter les repas en chemin."
+   },
+   {
+    "from": "11a:3",
+    "to": "11a:13",
+    "title": "Se restreindre pendant la famine et partager la peine de la communauté ; Moïse assis sur une pierre ; les témoins des actes et le jugement de l'homme."
+   },
+   {
+    "from": "11a:14",
+    "to": "11b:3",
+    "title": "Celui qui jeûne est-il fautif, saint ou pieux ? La comparaison avec le nazir ; capacité à supporter le jeûne et devoir d'étude du sage."
+   },
+   {
+    "from": "11b:4",
+    "to": "11b:8",
+    "title": "Le jeûne de quelques heures et sa prière ; les questions posées à Mar Oukva, les cruches des non-Juifs et le vêtement de Moïse."
+   },
+   {
+    "from": "11b:9",
+    "to": "12a:4",
+    "title": "Jeûner quelques heures sans avoir mangé de la journée ; faut-il poursuivre jusqu'au coucher du soleil ? Les gardes du Temple et leur fête familiale."
+   },
+   {
+    "from": "12a:5",
+    "to": "12a:9",
+    "title": "Accepter le jeûne dès la veille : à Min'ha ou dans sa prière ? Un engagement antérieur aux fêtes de la Méguilat Taanit."
+   },
+   {
+    "from": "12a:10",
+    "to": "12b:1",
+    "title": "Baraïta : jusqu'à quand manger la nuit précédant le jeûne ? Fin du repas, sommeil et simple assoupissement."
+   },
+   {
+    "from": "12b:2",
+    "to": "12b:4",
+    "title": "Le jeûne individuel interdit-il les chaussures ? Préciser son engagement ; les usages des sages et les jeûnes publics en Babylonie."
+   },
+   {
+    "from": "12b:5",
+    "to": "12b:8",
+    "title": "Reporter un jeûne et le remplacer ; le jeûne pour un rêve, le jour même et même Chabbat ; réparer ensuite le jeûne du Chabbat."
+   },
+   {
+    "from": "12b:9",
+    "to": "12b:11",
+    "title": "Michna 6 : trois jeûnes plus sévères puis sept autres ; restrictions, sonneries et fermeture des boutiques ; après treize jeûnes sans pluie."
+   },
+   {
+    "from": "12b:12",
+    "to": "13a:1",
+    "title": "Pourquoi interdire le travail pendant le jeûne ? Le rassemblement du matin ; examen des affaires de la ville, lectures et supplications."
+   },
+   {
+    "from": "13a:2",
+    "to": "13b:7",
+    "title": "Se laver pendant un jeûne ou un deuil : eau chaude et froide, corps entier et visage ; deuils successifs et conclusion pratique."
+   },
+   {
+    "from": "13b:8",
+    "to": "14a:4",
+    "title": "Où insérer la prière du jeûne individuel ? Dans « Choméa tefila » ou dans une bénédiction distincte ; les vingt-quatre bénédictions du jeûne public."
+   },
+   {
+    "from": "14a:5",
+    "to": "14a:6",
+    "title": "Femmes enceintes et allaitantes : comment concilier les enseignements sur leur participation aux différentes séries de jeûnes ?"
+   },
+   {
+    "from": "14a:7",
+    "to": "14a:13",
+    "title": "Que signifie donner l'alarme ? Sonner du chofar ou dire « Réponds-nous » ; les malheurs pour lesquels on appelle au secours le Chabbat."
+   },
+   {
+    "from": "14a:14",
+    "to": "14b:3",
+    "title": "Peut-on dépasser treize jeûnes publics ? Rabbi Ami et Rabbi Yehouda Nessi'a ; distinguer la sécheresse des autres malheurs."
+   },
+   {
+    "from": "14b:4",
+    "to": "14b:6",
+    "title": "Les habitants de Ninive demandent la pluie en été : demande collective ou individuelle ? La placer dans « Choméa tefila »."
+   },
+   {
+    "from": "14b:7",
+    "to": "14b:10",
+    "title": "Ouvrir les boutiques le lundi et le jeudi ; réduire constructions, plantations de réjouissance et salutations après les jeûnes sans réponse."
+   },
+   {
+    "from": "14b:11",
+    "to": "15a:3",
+    "title": "Rabbi Eléazar : quand un homme éminent peut-il se prosterner ou revêtir le sac ? Déchirement des habits, prosternation, lumière et joie."
+   },
+   {
+    "from": "15a:4",
+    "to": "15a:11",
+    "title": "Michna : sortir l'arche et mettre des cendres ; appel au repentir, choix de l'officiant et vingt-quatre bénédictions avec leurs conclusions."
+   },
+   {
+    "from": "15a:12",
+    "to": "15b:2",
+    "title": "Michna : les sonneries pratiquées par Rabbi Halafta et Rabbi Hanania ben Teradion ; un usage réservé au mont du Temple."
+   },
+   {
+    "from": "15b:3",
+    "to": "15b:5",
+    "title": "Michna : les jeûnes des cohanim de garde ; vin, coupe des cheveux et lessive ; les allègements du jeudi en l'honneur du Chabbat."
+   },
+   {
+    "from": "15b:6",
+    "to": "15b:9",
+    "title": "Michna : les jours protégés par la Méguilat Taanit et leurs veilles ; calendrier des jeûnes, néoménies, Hanoucca et Pourim."
+   },
+   {
+    "from": "15b:10",
+    "to": "16a:1",
+    "title": "La sortie de l'arche pendant les sept derniers jeûnes ; pourquoi commencer les cendres par les dirigeants ? Honneur et humiliation publique."
+   },
+   {
+    "from": "16a:2",
+    "to": "16a:8",
+    "title": "Pourquoi prier dans la rue, porter le sac et les cendres, et se rendre au cimetière ? Exil, humilité et souvenir d'Isaac ; le mont Moria."
+   },
+   {
+    "from": "16a:9",
+    "to": "16a:15",
+    "title": "L'exhortation au repentir : les habitants de Ninive rendent même la poutre volée ; avouer sans abandonner la faute, comme s'immerger avec un reptile en main."
+   },
+   {
+    "from": "16a:16",
+    "to": "16b:2",
+    "title": "Les qualités de l'officiant : expérience, famille à charge, humilité et voix agréable ; une jeunesse sans mauvaise réputation et une maison sans faute."
+   },
+   {
+    "from": "16b:3",
+    "to": "16b:14",
+    "title": "Les six bénédictions ajoutées et celle de la délivrance ; réponses et sonneries hors du Temple et au Temple, où l'on ne répond pas « Amen »."
+   },
+   {
+    "from": "16b:15",
+    "to": "17a:4",
+    "title": "Rabbi Yehouda : remplacer les passages du souvenir et du chofar ; les conclusions pour Samuel, Élie, Jonas, David et Salomon."
+   },
+   {
+    "from": "17a:5",
+    "to": "17a:9",
+    "title": "Le vin interdit aux cohanim de garde ; reconnaître sa semaine et sa maison paternelle ; la permission de boire après la destruction du Temple."
+   },
+   {
+    "from": "17a:10",
+    "to": "17b:8",
+    "title": "Coupe des cheveux et lessive des gardes ; fréquence pour le roi, le grand prêtre et le cohen ; cheveux longs, vin et aptitude au service."
+   },
+   {
+    "from": "17b:9",
+    "to": "18a:8",
+    "title": "Méguilat Taanit : les fêtes de Nissan et les jours voisins ; pourquoi protéger les fêtes instituées par les sages davantage que celles de la Torah ?"
+   },
+   {
+    "from": "18a:9",
+    "to": "18b:6",
+    "title": "Rav, Chmouel et Rabbi Yohanan : les jours voisins des fêtes de la Méguilat Taanit ; Pourim et les lectures anticipées de la Méguila."
+   },
+   {
+    "from": "18b:7",
+    "to": "18b:10",
+    "title": "Les jours de Nicanor et de Tourianous : la défaite du chef grec ; Loulianos et Pappos devant leur bourreau, puni après leur mort."
+   },
+   {
+    "from": "18b:11",
+    "to": "18b:13",
+    "title": "Combien de jeûnes constituent un début de série ? Un jeûne déjà commencé qui tombe un jour de fête : le poursuivre et l'achever."
+   },
+   {
+    "from": "18b:14",
+    "to": "19a:2",
+    "title": "Michna : plantes altérées, interruption des pluies et besoins des arbres ou des réserves d'eau ; sécheresse locale, épidémie et effondrements."
+   },
+   {
+    "from": "19a:3",
+    "to": "19a:5",
+    "title": "Michna : fléaux qui se propagent, récoltes atteintes, sauterelles, bêtes sauvages et guerre ; les appels au secours permis le Chabbat."
+   },
+   {
+    "from": "19a:6",
+    "to": "19a:9",
+    "title": "Michna : Honi trace un cercle et demande la pluie ; averses trop faibles puis trop fortes ; la réaction de Chimon ben Chétah."
+   },
+   {
+    "from": "19a:10",
+    "to": "19a:11",
+    "title": "Michna : faut-il achever le jeûne lorsque la pluie arrive ? À Lod, Rabbi Tarfon fait manger la communauté avant le grand Hallel."
+   },
+   {
+    "from": "19a:12",
+    "to": "19b:2",
+    "title": "Les pluies tardives et les plantes qui changent d'aspect ; quand l'alarme devient-elle immédiate ? Distinguer sécheresse, cherté et famine."
+   },
+   {
+    "from": "19b:3",
+    "to": "19b:9",
+    "title": "Quels types de pluie profitent aux cultures, aux arbres et aux citernes ? Jeûner pour l'eau potable, les maladies et les récoltes de la septième année."
+   },
+   {
+    "from": "19b:10",
+    "to": "19b:14",
+    "title": "Rabbi Eléazar ben Perata : depuis la destruction du Temple, des pluies diminuées ; comparaison des pluies abondantes, rares et mal réparties."
+   },
+   {
+    "from": "19b:15",
+    "to": "20a:8",
+    "title": "Baraïta : Nakdimon ben Gourion emprunte de l'eau pour les pèlerins ; sa prière remplit les réservoirs et fait reparaître le soleil ; Moïse et Josué."
+   },
+   {
+    "from": "20a:9",
+    "to": "20a:15",
+    "title": "La pluie sur une seule ville ; les malédictions qui recèlent une bénédiction ; le roseau d'Ahia résiste mieux que le cèdre de Balaam."
+   },
+   {
+    "from": "20a:16",
+    "to": "20b:3",
+    "title": "Baraïta : être souple comme le roseau ; Rabbi Eléazar fils de Rabbi Chimon offense un homme puis lui demande pardon."
+   },
+   {
+    "from": "20b:4",
+    "to": "20b:8",
+    "title": "Les effondrements qui justifient un jeûne ; le mur dangereux et le mérite de Rav Ada bar Ahava ; ne pas compter sur un miracle."
+   },
+   {
+    "from": "20b:9",
+    "to": "21a:1",
+    "title": "Rav Ada bar Ahava explique sa longévité ; les bonnes actions de Rav Houna : murs dangereux, marché, remèdes et accueil des affamés."
+   },
+   {
+    "from": "21a:2",
+    "to": "21a:7",
+    "title": "Ilfa et Rabbi Yohanan entre commerce et étude ; Rabbi Yohanan revient étudier ; Ilfa démontre sa maîtrise des enseignements à bord d'un navire."
+   },
+   {
+    "from": "21a:8",
+    "to": "21a:10",
+    "title": "Les souffrances de Nahoum Ich Gam Zou : le pauvre secouru trop tard et le regret ; son mérite protège la maison de l'effondrement."
+   },
+   {
+    "from": "21a:11",
+    "to": "21a:14",
+    "title": "Nahoum Ich Gam Zou : « Cela aussi est pour le bien » ; le présent à César remplacé par de la terre et l'intervention d'Élie."
+   },
+   {
+    "from": "21a:15",
+    "to": "21b:6",
+    "title": "Baraïta : combien de décès définissent une épidémie ? Taille de la ville et répartition sur trois jours ; l'homme honore son lieu."
+   },
+   {
+    "from": "21b:7",
+    "to": "21b:13",
+    "title": "Le mérite discret qui protège d'une épidémie ou d'un incendie ; jeûner pour les sauterelles et les maladies, même dans une autre région."
+   },
+   {
+    "from": "21b:14",
+    "to": "22a:3",
+    "title": "Abba le soigneur reçoit chaque jour le salut céleste ; pudeur, soins gratuits et jugement favorable ; Abayé met sa générosité à l'épreuve."
+   },
+   {
+    "from": "22a:4",
+    "to": "22a:7",
+    "title": "Rabbi Beroka et Élie au marché : le gardien de prison qui protège les captives ; les deux frères qui réjouissent les tristes et réconcilient les querelleurs."
+   },
+   {
+    "from": "22a:8",
+    "to": "22a:16",
+    "title": "Baraïta : récoltes atteintes et sauterelles, même en petite quantité ; quels comportements d'une bête sauvage justifient l'alarme ?"
+   },
+   {
+    "from": "22a:17",
+    "to": "22b:6",
+    "title": "Même une armée de passage justifie l'alarme ; Josias affronte le pharaon Néko sans consulter Jérémie ; son acceptation du jugement."
+   },
+   {
+    "from": "22b:7",
+    "to": "22b:9",
+    "title": "Quelle surface de récolte atteinte entraîne un jeûne ? Les enfants dévorés par des loups ; pureté de la chair et impureté des os."
+   },
+   {
+    "from": "22b:10",
+    "to": "22b:13",
+    "title": "Baraïta : appeler au secours le Chabbat ; le jeûne d'un particulier face au danger ; faut-il aussi donner l'alarme pour une épidémie ?"
+   },
+   {
+    "from": "22b:14",
+    "to": "22b:18",
+    "title": "Ne pas prier contre l'abondance de bienfaits ; le danger des pluies excessives en diaspora ; jusqu'où l'eau doit-elle monter ?"
+   },
+   {
+    "from": "22b:19",
+    "to": "23a:3",
+    "title": "Baraïta : les pluies en leur temps, sans excès ; les récoltes du temps de Chimon ben Chétah et la reconstruction du Temple sous Hérode."
+   },
+   {
+    "from": "23a:4",
+    "to": "23a:13",
+    "title": "La prière de Honi dans le cercle : obtenir des pluies de bénédiction puis leur arrêt ; les réponses de Chimon ben Chétah et du grand tribunal."
+   },
+   {
+    "from": "23a:14",
+    "to": "23a:17",
+    "title": "Honi dort soixante-dix ans ; le planteur de caroubier et ses descendants ; revenu parmi les sages, il souffre de ne pas être reconnu."
+   },
+   {
+    "from": "23a:18",
+    "to": "23b:7",
+    "title": "Abba Hilkiya et son épouse prient pour la pluie ; probité du salarié, soin des biens empruntés et charité dont les pauvres profitent aussitôt."
+   },
+   {
+    "from": "23b:8",
+    "to": "23b:10",
+    "title": "Hanan le discret et la prière des enfants ; les sages de Babylonie et Rabbi Yona ; obtenir la pluie à l'abri des regards."
+   },
+   {
+    "from": "23b:11",
+    "to": "23b:14",
+    "title": "Rabbi Mani et son père ; Rabbi Yitzhak ben Éliachiv change la fortune des proches et l'apparence de Hanna ; renoncer au pouvoir des miracles."
+   },
+   {
+    "from": "23b:15",
+    "to": "24a:6",
+    "title": "Rabbi Yossi bar Avin quitte Rabbi Yossi de Youkrat ; la rigueur envers son fils et sa fille ; l'ânesse qui ne rapporte que son dû."
+   },
+   {
+    "from": "24a:7",
+    "to": "24a:9",
+    "title": "Eléazar de Birta donne la dot de sa fille à des orphelins ; le grenier rempli miraculeusement et réservé aux pauvres."
+   },
+   {
+    "from": "24a:10",
+    "to": "24a:14",
+    "title": "Les jeûnes du patriarche : humilité, engagement collectif et responsabilité des dirigeants ; la critique d'Ochaïa et la colère des serviteurs."
+   },
+   {
+    "from": "24a:15",
+    "to": "24a:17",
+    "title": "Des officiants exaucés aussitôt : procurer le vin du Kiddouch aux pauvres et enseigner à tous les enfants ; l'humilité de Rav Nahman."
+   },
+   {
+    "from": "24a:18",
+    "to": "24b:5",
+    "title": "Rabba et Rav Yehouda : étendue du savoir et mérite de la génération ; la famine, la pluie obtenue et la farine miraculeuse."
+   },
+   {
+    "from": "24b:6",
+    "to": "24b:9",
+    "title": "Rava à Hagrounia : un rêve annonce une heure favorable ; Ifra Hormiz demande une pluie en été et Rava reçoit un avertissement en rêve."
+   },
+   {
+    "from": "24b:10",
+    "to": "24b:13",
+    "title": "Rav Papa, le repas pendant le jeûne et la honte ; Rabbi Hanina ben Dossa fait cesser puis revenir la pluie ; la prière du grand prêtre."
+   },
+   {
+    "from": "24b:14",
+    "to": "25a:4",
+    "title": "La pauvreté de Rabbi Hanina ben Dossa ; les pains miraculeux et le pied de table en or ; rendre le don pour préserver la récompense future."
+   },
+   {
+    "from": "25a:5",
+    "to": "25a:10",
+    "title": "Rabbi Hanina ben Dossa : le vinaigre brûle comme l'huile, les chèvres rapportent des ours et les poutres s'allongent ; rendre les animaux perdus."
+   },
+   {
+    "from": "25a:11",
+    "to": "25a:14",
+    "title": "La pauvreté de Rabbi Eléazar ben Pedat ; faut-il recréer le monde pour changer son sort ? Le rêve et la récompense réservée dans le monde futur."
+   },
+   {
+    "from": "25a:15",
+    "to": "25a:19",
+    "title": "Les prières pour la pluie de Rabbi Hama et de Lévi ; ne pas parler durement au Ciel ; Rabbi Hiya demande la pluie destinée à Ammon et Moab."
+   },
+   {
+    "from": "25a:20",
+    "to": "25b:3",
+    "title": "Le juste comparé au palmier et au cèdre : porter des fruits et renaître après la coupe ; les différentes espèces de cèdres."
+   },
+   {
+    "from": "25b:4",
+    "to": "25b:5",
+    "title": "Rabbi Eliézer obtient la pluie par les pleurs ; Rabbi Akiva dit « Notre Père, notre Roi » ; le mérite de celui qui renonce à ses exigences."
+   },
+   {
+    "from": "25b:6",
+    "to": "25b:9",
+    "title": "Quelle pluie permet d'arrêter les jeûnes ? Profondeur du sol humide, eaux d'en haut et abîme ; les libations d'eau de Souccot."
+   },
+   {
+    "from": "25b:10",
+    "to": "26a:2",
+    "title": "Pluie avant l'aube, midi ou la neuvième heure : achever le jeûne ? Chmouel le Petit nuance les signes d'exaucement ; manger avant le Hallel."
+   },
+   {
+    "from": "26a:3",
+    "to": "26a:8",
+    "title": "Michna : les bénédictions des cohanim aux jours de jeûne, aux maamadot et à Kippour ; représentants du peuple, jeûnes et lectures de la Création."
+   },
+   {
+    "from": "26a:9",
+    "to": "26a:13",
+    "title": "Michna : Hallel, offrande supplémentaire et offrande de bois suppriment certains maamadot ; les neuf dates des familles donatrices de bois."
+   },
+   {
+    "from": "26a:14",
+    "to": "26b:3",
+    "title": "Michna : les cinq malheurs du dix-sept Tamouz et du neuf Av ; réduire les réjouissances, la lessive et les repas à l'approche du jeûne."
+   },
+   {
+    "from": "26b:4",
+    "to": "26b:6",
+    "title": "Michna : les fêtes du quinze Av et de Kippour ; vêtements blancs empruntés, danses dans les vignes et choix d'une épouse."
+   },
+   {
+    "from": "26b:7",
+    "to": "26b:15",
+    "title": "Bénédiction des cohanim à Min'ha et à Néila : Rabbi Meïr, Rabbi Yehouda et Rabbi Yossi ; le risque d'ivresse et la prière proche du coucher du soleil."
+   },
+   {
+    "from": "26b:16",
+    "to": "27a:2",
+    "title": "Pourquoi le cohen qui bénit doit-il s'abstenir de vin ? Comparaison avec le nazir et le service du Temple ; pépins de raisin et défaut corporel."
+   },
+   {
+    "from": "27a:3",
+    "to": "27a:6",
+    "title": "L'institution des maamadot et l'organisation des gardes ; cohanim, lévites et israélites ; le rôle du chant vocal ou instrumental dans le sacrifice."
+   },
+   {
+    "from": "27a:7",
+    "to": "27b:2",
+    "title": "De huit à vingt-quatre gardes sacerdotales : Moïse, Samuel et David ; les quatre gardes revenues d'exil et leur répartition par tirage au sort."
+   },
+   {
+    "from": "27b:3",
+    "to": "27b:5",
+    "title": "Lire la Création aux maamadot : les sacrifices soutiennent le monde ; la promesse à Abraham et la lecture des offrandes après la destruction du Temple."
+   },
+   {
+    "from": "27b:6",
+    "to": "27b:9",
+    "title": "Les quatre jours de jeûne des maamadot : voyageurs, enfants et mères ; pourquoi ne pas jeûner le dimanche ? L'âme supplémentaire du Chabbat."
+   },
+   {
+    "from": "27b:10",
+    "to": "28a:1",
+    "title": "Partager les cinq premiers versets de la Création entre deux lecteurs : répéter un verset ou le couper ? Rav et Chmouel ; les entrants et les sortants."
+   },
+   {
+    "from": "28a:2",
+    "to": "28a:4",
+    "title": "La lecture des maamadot dans le rouleau ou de mémoire ; lire ensemble à Min'ha ; Hallel et offrande supplémentaire modifient le rassemblement."
+   },
+   {
+    "from": "28a:5",
+    "to": "28a:12",
+    "title": "Les familles qui donnent le bois gardent leur privilège ; sous la persécution, apporter les prémices sous des figues et le bois sous forme d'échelles."
+   },
+   {
+    "from": "28a:13",
+    "to": "28a:17",
+    "title": "L'identité des familles donatrices de bois : descendants de David ou de Yoav ; comment expliquer leur retour à une deuxième date ?"
+   },
+   {
+    "from": "28a:18",
+    "to": "28b:7",
+    "title": "Quels maamadot sont supprimés par les offrandes ? Le Hallel des néoménies est un usage ; les jours où l'on récite le Hallel entier."
+   },
+   {
+    "from": "28b:8",
+    "to": "29a:1",
+    "title": "Les malheurs du dix-sept Tamouz : calcul des quarante jours de Moïse, brisure des Tables, brèches de Jérusalem et idoles dans le sanctuaire."
+   },
+   {
+    "from": "29a:2",
+    "to": "29a:7",
+    "title": "Les explorateurs et la nuit du neuf Av ; les pleurs sans raison deviennent des pleurs pour les générations ; le calcul des quarante jours."
+   },
+   {
+    "from": "29a:8",
+    "to": "29a:13",
+    "title": "La destruction des deux Temples au neuf Av ; l'incendie commencé le neuf et poursuivi le dix ; le chant des lévites lors de la destruction."
+   },
+   {
+    "from": "29a:14",
+    "to": "29a:17",
+    "title": "Rabban Gamliel sauvé par un dignitaire romain ; les jeunes cohanim rendent au Ciel les clés du sanctuaire avant de se jeter dans le feu."
+   },
+   {
+    "from": "29a:18",
+    "to": "29b:2",
+    "title": "Réduire la joie en Av, l'accroître en Adar ; choisir le moment d'un procès ; les palmiers et le lin de l'exil, le parfum du champ béni."
+   },
+   {
+    "from": "29b:3",
+    "to": "30a:3",
+    "title": "Lessive et vêtements pendant la semaine du neuf Av : laver pour plus tard, vêtements de lin et honneur du Chabbat ; l'étendue de l'interdiction."
+   },
+   {
+    "from": "30a:4",
+    "to": "30a:9",
+    "title": "Le dernier repas avant le neuf Av : après midi, limiter les plats, la viande et le vin ; changer ses habitudes et les restrictions de toilette."
+   },
+   {
+    "from": "30a:10",
+    "to": "30a:12",
+    "title": "Baraïta : les interdits du neuf Av et l'étude de la Torah ; lire Job, les lamentations et les passages douloureux plutôt que les textes qui réjouissent."
+   },
+   {
+    "from": "30a:13",
+    "to": "30b:4",
+    "title": "Viande salée et vin nouveau avant le jeûne ; le repas austère de Rabbi Yehouda bar Ilaï ; travailler le neuf Av et prendre le deuil de Jérusalem."
+   },
+   {
+    "from": "30b:5",
+    "to": "30b:7",
+    "title": "Faut-il renverser les lits le neuf Av ? Rabbi Yehouda et les sages ; femmes enceintes, allaitantes et personnes qui ne le supportent pas."
+   },
+   {
+    "from": "30b:8",
+    "to": "31a:1",
+    "title": "Pourquoi le quinze Av est-il une fête ? Mariages entre tribus, réintégration de Benjamin, fin des morts du désert et accès au pèlerinage."
+   },
+   {
+    "from": "31a:2",
+    "to": "31a:4",
+    "title": "Le quinze Av : sépulture des morts de Beitar et bénédiction du bienfait ; fin de la coupe du bois pour l'autel et augmentation de l'étude nocturne."
+   },
+   {
+    "from": "31a:5",
+    "to": "31a:10",
+    "title": "Les vêtements empruntés pour ne pas humilier les pauvres ; paroles des jeunes filles dans les vignes ; la ronde des justes autour de Dieu au jardin d'Éden."
+   }
+  ],
   "bekhorot": [
    {
     "from": "58a:1",
