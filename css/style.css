@@ -17263,9 +17263,11 @@ body[data-view-profile="religieux"] .league-btn {
 .reader-size { display: inline-flex; gap: 6px; align-items: center; }
 .reader-size-btn { min-width: 44px; font-weight: 700; }
 /* Talmud : « Affichage » à gauche, A− / A+ toujours visibles à droite de la même ligne. */
-.talmud-options-head { display: flex; align-items: flex-start; gap: 10px; width: 100%; max-width: 520px; box-sizing: border-box; }
-.talmud-options-head > details { flex: 1 1 0; min-width: 0; width: 100%; }
-.talmud-options-head > .reader-size { flex: none; margin-top: 6px; }
+/* Le panneau occupe toute la largeur ; A− / A+ sont posés par-dessus, en haut à droite (à côté du titre du panneau). */
+.talmud-options-head { position: relative; width: 100%; box-sizing: border-box; }
+.talmud-options-head > details { display: block; width: 100%; min-width: 0; }
+.talmud-options-head > details > summary { padding-inline-end: 112px; min-height: 44px; box-sizing: border-box; }
+.talmud-options-head > .reader-size { position: absolute; top: 0; inset-inline-end: 0; }
 .reader-size-btn:disabled { opacity: 0.4; cursor: default; }
 .tanakh-verse { margin: 0 0 14px; font-size: calc(22px * var(--reader-scale, 1)); line-height: 1.9; }
 .tanakh-num { font-family: system-ui, sans-serif; font-size: 13px; font-weight: 700; color: var(--muted-text); margin-inline-end: 4px; }
