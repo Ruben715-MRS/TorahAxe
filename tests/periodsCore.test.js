@@ -7,8 +7,8 @@ const H = require('../js/hebrewCalendarCore.js');
 const fixed = (y, m, d) => H.fixedOfGregorian(y, m, d);
 const find = (view, id) => view.groups.reduce((a, g) => a.concat(g.items), []).filter(i => i.id === id)[0];
 
-test('les données : quinze périodes, des règles bien formées, un champ review partout', () => {
-    assert.deepStrictEqual(D.PERIODS.map(p => p.id), ['omer', 'troissemaines', 'kippour', 'chabbat', 'roshhodesh', 'pessah', 'roshhachana', 'souccot', 'chavouot', 'hanouka', 'pourim', 'jeunes', 'tichabav', 'cheminiatseret', 'chabbatot']);
+test('les données : dix-neuf périodes, des règles bien formées, un champ review partout', () => {
+    assert.deepStrictEqual(D.PERIODS.map(p => p.id), ['omer', 'troissemaines', 'kippour', 'chabbat', 'roshhodesh', 'pessah', 'roshhachana', 'souccot', 'chavouot', 'hanouka', 'pourim', 'jeunes', 'tichabav', 'cheminiatseret', 'toubichvat', 'pessahcheni', 'toubeav', 'yomimisrael', 'chabbatot']);
     const ids = [];
     D.PERIODS.forEach(p => {
         p.rules.concat(p.days || []).forEach(r => {

@@ -11,8 +11,8 @@ const DATA = require('../data/kevarim/kevarim.json');
 const HIL = require('../data/hilloulot/hilloulot.json').entries;
 const E = DATA.entries;
 
-test('le fichier : 202 maîtres, des identifiants uniques, aucun maître vivant', () => {
-    assert.equal(E.length, 202);
+test('le fichier : 218 maîtres, des identifiants uniques, aucun maître vivant', () => {
+    assert.equal(E.length, 218);
     assert.equal(new Set(E.map(e => e.id)).size, E.length);
     assert.ok(!E.some(e => /baba baroukh|baba baruch/i.test(e.fr)), 'Baba Baroukh est vivant : exclu');
     E.forEach(e => {
@@ -231,7 +231,7 @@ test('les noms sur la carte : une étiquette par ville, les plus importantes d\'
     assert.equal(c.filter(x => x.name === 'Jérusalem').length, 1, 'les points de Jérusalem (mont des Oliviers, mont Sion, Sanhédria) ne font qu\'un nom');
     assert.equal(c[0].name, 'Jérusalem');
     assert.equal(c[0].n, E.filter(e => e.place && K.placeLabel(e.place.name) === 'Jérusalem').length);
-    assert.equal(c.find(x => x.name === 'New York').n, 3, 'New York et Queens');
+    assert.equal(c.find(x => x.name === 'New York').n, 8, 'New York, Queens, Brooklyn, Kiryas Joel et Monsey');
     for (let i = 1; i < c.length; i++) assert.ok(c[i].atPoint >= 1);
     // Un filtre ne laisse que les villes de ses maîtres.
     const talmud = K.cityLabels(K.filter(E, { era: 'talmud' })).map(x => x.name);
@@ -269,4 +269,17 @@ test('les noms sur la carte en hébreu : chaque ville des tombeaux, chaque pays 
     // La table ne garde pas de ville qui n'existe plus dans les données.
     const names = new Set(K.cityLabels(E).map(c => c.name));
     Object.keys(K.CITY_HE).forEach(n => assert.ok(names.has(n), 'nom hébreu sans ville : ' + n));
+});
+
+test('frontières : le monde ne redessine pas le Levant (ses tronçons dans la boîte du Levant sont retirés)', () => {
+    const W = require('../data/world-borders.json'), L = require('../data/levant-borders.json');
+    const box = K.bboxOf(L);
+    const cut = K.outsideBox(W, box);
+    const inside = p => p[0] >= box.w && p[0] <= box.e && p[1] >= box.s && p[1] <= box.n;
+    const pts = cut.features[0].geometry.coordinates.flat();
+    assert.equal(pts.some(inside), false, 'aucun point du monde dans la boîte du Levant');
+    assert.ok(pts.length > 0 && pts.length < W.features[0].geometry.coordinates.flat().length, 'le reste du monde est conservé');
+    // Un tronçon qui ne touche pas la boîte reste intact.
+    const tiny = { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'LineString', coordinates: [[0, 0], [1, 1]] } }] };
+    assert.deepEqual(K.outsideBox(tiny, box).features[0].geometry.coordinates, [[[0, 0], [1, 1]]]);
 });

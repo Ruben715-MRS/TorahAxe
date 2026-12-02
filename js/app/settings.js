@@ -452,7 +452,7 @@ function dtRender(body) {
 }
 
 // --- À propos ----------------------------------------------------------------------------------------------------------------------------------
-const AB_VERSION = '1.0.0';
+const AB_VERSION = '1.1';
 const AB_CREDITS = [
     'Siddour, Tanakh, Targoum Onkelos : Sefaria (domaine public).',
     'Tikkoun : tikkun.io (licence MIT), d\'après l\'API Sefaria.',

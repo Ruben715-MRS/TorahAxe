@@ -1,7 +1,7 @@
 // =========================================================================
 // === LES TOMBEAUX (KEVARIM) DES GRANDS MAÎTRES (DONNÉES ET RÈGLES, outil de la boîte à outils) ===
 // =========================================================================
-// Les 202 hilloulot majeures du judaïsme orthodoxe (de la Bible à nos jours, tous rites, tous pays) avec leur tombeau, placées sur un planisphère.
+// Les 218 hilloulot majeures du judaïsme orthodoxe (de la Bible à nos jours, tous rites, tous pays) avec leur tombeau, placées sur un planisphère.
 // Pur, sans DOM : testé dans tests/kevarimCore.test.js. Les données viennent de data/kevarim/kevarim.json (généré par scripts/build_kevarim.py
 // d'après le fichier de Ruben, scripts/sources/hiloulot-majeures.xlsx).
 //
@@ -275,7 +275,8 @@
         'Meknès': 'מקנס', 'Mogador': 'מוגדור', 'Mossoul': 'מוסול', 'Nabi Samwil': 'נבי סמואל', 'Narash': 'נרש', 'Narbonne': 'נרבונה', 'Nehardea': 'נהרדעא',
         'Netivot': 'נתיבות', 'Nizhyn': 'ניעזין', 'Novogroudok': 'נובהרדוק', 'Nowy Sącz': 'צאנז', 'Nuremberg': 'נירנברג', 'Ostroh': 'אוסטרהא', 'Ouman': 'אומן',
         'Perpignan': 'פרפיניאן', 'Posen': 'פוזנא', 'Prague': 'פראג', 'Ratisbonne': 'רגנשבורג', 'Rissani': 'ריסאני', 'Sadagora': 'סדיגורה', 'Séville': 'סביליה',
-        'Suse': 'שושן', 'Tel Aviv': 'תל אביב', 'Troyes': 'טרויש', 'Varsovie': 'ורשה', 'Volodymyr': 'לודמיר', 'Volozhin': 'וולוז׳ין'
+        'Suse': 'שושן', 'Tel Aviv': 'תל אביב', 'Troyes': 'טרויש', 'Varsovie': 'ורשה', 'Volodymyr': 'לודמיר', 'Volozhin': 'וולוז׳ין',
+        'Londres': 'לונדון', 'Kiryas Tosh': 'קרית טוש', 'Toronto': 'טורונטו', 'Manaus': 'מנאוס', 'Mexico': 'מקסיקו', 'Buenos Aires': 'בואנוס איירס', 'Moisés Ville': 'מויסס ויל'
     };
 
     // Les grandes villes connues de tous passent avant les bourgades au même nombre de maîtres : elles aident à se situer.
@@ -365,10 +366,48 @@
         return out;
     }
 
+    // Les tronçons (LineString / MultiLineString) d'un GeoJSON, sous forme de listes de points [lon, lat].
+    function lineStrings(fc) {
+        var out = [];
+        (fc && fc.features || []).forEach(function (f) {
+            var g = f.geometry;
+            if (!g) return;
+            if (g.type === 'LineString') out.push(g.coordinates);
+            else if (g.type === 'MultiLineString') g.coordinates.forEach(function (l) { out.push(l); });
+        });
+        return out;
+    }
+
+    // La boîte englobante { w, s, e, n } des lignes d'un GeoJSON.
+    function bboxOf(fc) {
+        var b = { w: Infinity, s: Infinity, e: -Infinity, n: -Infinity };
+        lineStrings(fc).forEach(function (ln) {
+            ln.forEach(function (p) { b.w = Math.min(b.w, p[0]); b.e = Math.max(b.e, p[0]); b.s = Math.min(b.s, p[1]); b.n = Math.max(b.n, p[1]); });
+        });
+        return b;
+    }
+
+    // Les lignes de fc sans leurs points situés dans la boîte box : les frontières de cette zone sont dessinées par un autre jeu de données, plus fin.
+    // Sans ce retrait, deux tracés se superposent (décalés d'une fraction de degré) et le double trait se voit à grande échelle.
+    function outsideBox(fc, box) {
+        var inside = function (p) { return p[0] >= box.w && p[0] <= box.e && p[1] >= box.s && p[1] <= box.n; };
+        var coords = [];
+        lineStrings(fc).forEach(function (ln) {
+            var run = [];
+            ln.forEach(function (p) {
+                if (inside(p)) { if (run.length > 1) coords.push(run); run = []; }
+                else run.push(p);
+            });
+            if (run.length > 1) coords.push(run);
+        });
+        return { type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: { type: 'MultiLineString', coordinates: coords } }] };
+    }
+
     return {
         STATUSES: STATUSES, ERAS: ERAS, RITES: RITES, PRECISIONS: PRECISIONS, MONTH_FR: MONTH_FR,
         statusOf: statusOf, statusRank: statusRank, normalize: normalize, byId: byId, forAuthor: forAuthor, hilloulaLabel: hilloulaLabel,
         filter: filter, sortBy: sortBy, SORTS: SORTS, deathYear: deathYear, hebKey: hebKey, civilDeathDate: civilDeathDate, deathLabel: deathLabel, count: count, groups: groups, geojson: geojson, hilloulot: hilloulot, precisionLabel: precisionLabel,
-        placeLabel: placeLabel, cityLabels: cityLabels, COUNTRIES: COUNTRIES, SEAS: SEAS, CITY_HE: CITY_HE, COUNTRY_MAX_ZOOM: COUNTRY_MAX_ZOOM, CITY_TOP: CITY_TOP, CITY_MIN_ZOOM: CITY_MIN_ZOOM, layoutLabels: layoutLabels
+        placeLabel: placeLabel, cityLabels: cityLabels, COUNTRIES: COUNTRIES, SEAS: SEAS, CITY_HE: CITY_HE, COUNTRY_MAX_ZOOM: COUNTRY_MAX_ZOOM, CITY_TOP: CITY_TOP, CITY_MIN_ZOOM: CITY_MIN_ZOOM, layoutLabels: layoutLabels,
+        bboxOf: bboxOf, outsideBox: outsideBox
     };
 }));
