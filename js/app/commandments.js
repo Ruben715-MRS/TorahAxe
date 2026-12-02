@@ -790,8 +790,14 @@ function niddaCalculator() {
         printBtn.className = 'tool-history-chip nidda-cal-printbtn';
         printBtn.textContent = t('nidda.cal_print');
         printBtn.onclick = () => {
+            // Le calendrier passe sous <body> le temps de l'impression : dans l'écran qui défile, il sortait de la page imprimée.
+            document.body.appendChild(wrap);
             document.body.classList.add('nidda-printing');
-            const done = () => { document.body.classList.remove('nidda-printing'); window.removeEventListener('afterprint', done); };
+            const done = () => {
+                document.body.classList.remove('nidda-printing');
+                if (calBlock.isConnected) calBlock.appendChild(wrap);
+                window.removeEventListener('afterprint', done);
+            };
             window.addEventListener('afterprint', done);
             try { window.print(); } catch (e) { done(); }
         };
