@@ -572,7 +572,7 @@
             ids = ['regalim-moussaf', 'chabbat-mo-ketoret', 'chabbat-mo-alenou'];
         } else if (base === 'minha') {
             // Un jour de semaine : comme Min'ha de semaine (Qorbanot, Achré), sans Tahanoun, avec l'Amida des trois fêtes. Un Chabbat : Min'ha de Chabbat, avec la Torah.
-            ids = shabbat ? ['chabbat-mi-qorbanot', 'chabbat-mi-ouva-letsion', 'regalim-amida', 'chabbat-mi-alenou'] : ['minha-qorbanot', 'regalim-amida', 'minha-alenou'];
+            ids = shabbat ? ['chabbat-mi-qorbanot', 'chabbat-mi-achre', 'chabbat-mi-ouva-letsion', 'regalim-amida', 'chabbat-mi-alenou'] : ['minha-qorbanot', 'minha-achre', 'regalim-amida', 'minha-alenou'];
         } else if (base === 'arvit') {
             // Le mizmor de la fête avant Arvit ; Arvit comme en Chabbat ; après Hachkivénou (et « Véchamrou » en Chabbat), « Éllé moadé » ; l'Amida des trois fêtes.
             ids = [mizmor, 'chabbat-arvit-barekhou', 'chabbat-arvit-chema', 'regalim-mizmor-chemini@3-4', 'chabbat-arvit-chema@13-', 'regalim-amida', 'arvit-alenou'];
