@@ -481,11 +481,13 @@
     </div>
 
 <div id="screen-tool-kotel" class="list-screen hidden">
-        <button class="back-btn" onclick="kotelBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
-        <h2 class="header-title" data-i18n="tools.kotel_title">Boussole du Kotel</h2>
-        <p class="modes-header-subtitle" data-i18n="tools.kotel_intro">Tournez-vous jusqu'à ce que la flèche pointe vers le haut : vous faites face au Kotel. Le cap est calculé sur l'appareil, d'après votre lieu.</p>
-        <div class="tool-panel kt-panel">
-            <div id="tool-kotel-body" class="kt-body"></div>
+        <div class="kt-page">
+            <main class="kt-content">
+                <h2 class="kt-title" data-i18n="tools.kotel_title">Boussole du Kotel</h2>
+                <p class="kt-subtitle" data-i18n="tools.kotel_intro">Trouvez la direction de Jérusalem.</p>
+                <div id="tool-kotel-body" class="kt-body"></div>
+                <button class="kt-ghost kt-back" type="button" onclick="kotelBack()" data-i18n="nav.back">Retour</button>
+            </main>
         </div>
     </div>
 

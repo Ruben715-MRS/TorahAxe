@@ -87,5 +87,7 @@ function openTool(id, from) {
 }
 
 function toolBack(id) {
-    showScreen(toolReturns[id] || 'screen-main', 'back');
+    const destination = toolReturns[id] || 'screen-main';
+    showScreen(destination, 'back');
+    if (destination === 'screen-tool-kotel') toolKotelInit();
 }
