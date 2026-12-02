@@ -758,7 +758,7 @@ function homeStudyColumn(card) {
     return card;
 }
 
-function homeActionCard(label, value, action, icon, onclick, count) {
+function homeActionCard(label, value, action, icon, onclick, count, parashaIndex) {
     const card = homeInfoCard(label, value, '', onclick);
     card.classList.add('home-action-card');
     const head = hEl('span', 'home-card-heading');
@@ -777,8 +777,24 @@ function homeActionCard(label, value, action, icon, onclick, count) {
             lights.appendChild(stem);
         }
         visual.appendChild(lights);
+    } else if (icon === 'parasha') {
+        // Indices du catalogue des parachiot, identiques à ceux du calendrier.
+        const illustrations = {
+            8: 'joseph-tunic.svg',
+            9: 'paracha_miqqets.svg',
+            10: 'paracha_vayigach.svg',
+            11: 'paracha_vayehi.svg'
+        };
+        const file = illustrations[parashaIndex];
+        if (file) {
+            const illustration = hEl('span', 'home-card-parasha');
+            illustration.style.setProperty('--parasha-image', 'url("../assets/home/' + file + '")');
+            visual.appendChild(illustration);
+        } else {
+            visual.appendChild(homeIcon('etude'));
+        }
     } else {
-        visual.appendChild(icon === 'parasha' ? hEl('span', 'home-card-parasha') : homeIcon(icon));
+        visual.appendChild(homeIcon(icon));
     }
     card.appendChild(visual);
     if (onclick) {
@@ -854,7 +870,7 @@ function homeRenderToday(content) {
     const par = homeParashaName(day);
     // La montée du jour : dimanche = 1re, samedi = 7e (Date.getDay() : 0 = dimanche).
     const aliyahOfDay = new Date(day.civil.year, day.civil.month - 1, day.civil.day).getDay() + 1;
-    cards.appendChild(homeActionCard('Paracha', par ? par.name : '…', 'Lire la paracha', 'parasha', par ? () => tanakhOpenParasha(par.index, aliyahOfDay) : null));
+    cards.appendChild(homeActionCard('Paracha', par ? par.name : '…', 'Lire la paracha', 'parasha', par ? () => tanakhOpenParasha(par.index, aliyahOfDay) : null, null, par ? par.index : null));
     const feast = homeNextFeast(day);
     if (feast) {
         const name = t('tools.hcal_f_' + (feast.ongoing ? HebrewCalendarCore.feastNameId(feast.id, day.ctx.fixed, day.israel) : feast.id) + '_name');
