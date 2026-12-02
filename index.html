@@ -82,8 +82,10 @@
     <!-- ÉCRAN/MODALE : RÉGLAGES (contenu construit par js/app/settings.js) -->
     <div class="modal-overlay hidden" id="modal-settings" onclick="if (event.target === this) closeSettings()">
         <div class="modal-content">
-            <button class="back-btn" onclick="closeSettings()" aria-label="Fermer">‹</button>
-            <h2 class="header-title">Réglages</h2>
+            <div class="settings-head">
+                <button class="back-btn" onclick="closeSettings()" aria-label="Fermer">‹</button>
+                <h2 class="header-title">Réglages</h2>
+            </div>
             <div id="settings-body"></div>
         </div>
     </div>
