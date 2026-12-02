@@ -337,7 +337,8 @@ const SD_RAYONS = [
         { key: 's:pidyon-haben', he: 'פדיון הבן', ids: ['pidyon-haben'] }
     ] }
 ];
-const SD_DEFAULT_PINS = ['s:birkat-hamazon', 's:chema-coucher'];
+// Raccourcis proposés par défaut, dans l'ordre : Au réveil, Birkat haMazon, Chéma du coucher.
+const SD_DEFAULT_PINS = ['g:reveil', 's:birkat-hamazon', 's:chema-coucher'];
 const SD_PINS_KEY = 'siddurPins';
 const SD_MAX_PINS = 6;
 const SD_HE_PRAYER = { chacharit: 'שחרית', minha: 'מנחה', arvit: 'ערבית' };
