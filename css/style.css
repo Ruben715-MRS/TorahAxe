@@ -17258,16 +17258,21 @@ body[data-view-profile="religieux"] .league-btn {
 .torah-week-btn { flex: none; max-width: 45%; min-height: 44px; padding: 0 12px; border: 1px solid var(--tk-heavy); border-radius: 12px; background: var(--surface); color: var(--text-dark); font-family: var(--torah-font); font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
 /* Tanakh (js/app/tanakh.js) */
 .tanakh-text { margin: 16px 0 8px; font-family: var(--torah-font); direction: rtl; text-align: justify; color: var(--text-dark); }
-.tanakh-verse { margin: 0 0 14px; font-size: 22px; line-height: 1.9; }
+/* Taille du texte (A− / A+) : --reader-scale vient de js/app/tanakh.js (readerApplySize). */
+:root { --reader-scale: 1; }
+.reader-size { display: inline-flex; gap: 6px; align-items: center; }
+.reader-size-btn { min-width: 44px; font-weight: 700; }
+.reader-size-btn:disabled { opacity: 0.4; cursor: default; }
+.tanakh-verse { margin: 0 0 14px; font-size: calc(22px * var(--reader-scale, 1)); line-height: 1.9; }
 .tanakh-num { font-family: system-ui, sans-serif; font-size: 13px; font-weight: 700; color: var(--muted-text); margin-inline-end: 4px; }
 .tanakh-group { margin: 6px 0 10px; }
 .tanakh-group-title { margin: 10px 0 6px; font-size: 15px; font-weight: 700; color: var(--muted-text); }
 .tanakh-book-select { width: 100%; margin: 10px 0 6px; }
 .tanakh-block { margin: 0 0 14px; }
 .tanakh-block .tanakh-verse { margin: 0 0 4px; }
-.tanakh-fr { margin: 0 0 4px; font-family: system-ui, sans-serif; font-size: 16px; line-height: 1.6; color: var(--muted-text); text-align: start; }
+.tanakh-fr { margin: 0 0 4px; font-family: system-ui, sans-serif; font-size: calc(16px * var(--reader-scale, 1)); line-height: 1.6; color: var(--muted-text); text-align: start; }
 .tanakh-fr .tanakh-num { font-family: system-ui, sans-serif; }
-.tanakh-comm { margin: 6px 0 4px; padding-inline-start: 10px; border-inline-start: 3px solid var(--comm-color, var(--muted-text)); font-size: 17px; line-height: 1.7; color: var(--muted-text); text-align: justify; }
+.tanakh-comm { margin: 6px 0 4px; padding-inline-start: 10px; border-inline-start: 3px solid var(--comm-color, var(--muted-text)); font-size: calc(17px * var(--reader-scale, 1)); line-height: 1.7; color: var(--muted-text); text-align: justify; }
 .tanakh-comm b { color: var(--text-dark); }
 .tanakh-comm small { font-size: 0.8em; }
 .tanakh-comm i { font-style: italic; }
@@ -17292,7 +17297,7 @@ body[data-view-profile="religieux"] .league-btn {
 .tanakh-flow-comm { margin: 0 0 14px; padding: 6px 0 2px; border-top: 1px solid var(--border-soft, #c9ced8); border-bottom: 1px solid var(--border-soft, #c9ced8); direction: ltr; }
 .tanakh-flow-comm-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 700 13px system-ui, sans-serif; color: var(--muted-text); text-align: start; }
 .tanakh-flow-comm-hide { min-height: 32px; padding: 0 10px; border: 0; background: transparent; color: var(--muted-text); font: 700 13px system-ui, sans-serif; text-decoration: underline; cursor: pointer; }
-.tanakh-targum { margin: 0 0 6px; padding-inline-start: 10px; border-inline-start: 3px solid #b8860b; font-family: var(--torah-font); font-size: 20px; line-height: 1.8; color: var(--muted-text); }
+.tanakh-targum { margin: 0 0 6px; padding-inline-start: 10px; border-inline-start: 3px solid #b8860b; font-family: var(--torah-font); font-size: calc(20px * var(--reader-scale, 1)); line-height: 1.8; color: var(--muted-text); }
 .tanakh-comm-badge { margin-inline-start: 8px; padding: 0 8px; min-height: 24px; border: 1px solid var(--border-soft, #c9ced8); border-radius: 12px; background: transparent; color: var(--muted-text); font: 700 12px system-ui, sans-serif; cursor: pointer; vertical-align: middle; }
 .tanakh-comm-badge[aria-expanded="true"] { background: var(--muted-text); color: #fff; }
 .tanakh-comm-panel { margin: 8px 0; }
@@ -18486,7 +18491,7 @@ body:has(#screen-recit:not(.hidden))::after {
 .talmud-panel + .tanakh-text { margin-top: 8px; }
 
 /* Titres de sugya (js/app/talmud.js) : une ligne devant chaque développement, discrète, dans le sens de lecture du français. */
-.talmud-sugya { margin: 16px 0 6px; padding: 6px 10px; border-inline-start: 3px solid var(--accent, #d4a017); background: color-mix(in srgb, var(--surface) 70%, transparent); direction: ltr; text-align: start; font: 600 14px/1.4 system-ui, sans-serif; color: var(--text-dark); border-radius: 0 8px 8px 0; }
+.talmud-sugya { margin: 16px 0 6px; padding: 6px 10px; border-inline-start: 3px solid var(--accent, #d4a017); background: color-mix(in srgb, var(--surface) 70%, transparent); direction: ltr; text-align: start; font: 600 calc(14px * var(--reader-scale, 1))/1.4 system-ui, sans-serif; color: var(--text-dark); border-radius: 0 8px 8px 0; }
 .talmud-sugya.is-continued { font-weight: 500; opacity: 0.85; margin-top: 4px; }
 .talmud-sugya-range { font-weight: 400; color: var(--muted-text); white-space: nowrap; }
 

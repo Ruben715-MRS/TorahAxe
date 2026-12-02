@@ -793,6 +793,7 @@
             </div>
             <details class="tanakh-comm-panel talmud-options" id="tool-talmud-options">
                 <summary id="tool-talmud-options-summary" data-i18n="tools.talmud_options">Affichage</summary>
+                <div class="tanakh-toggles"><span class="reader-size" role="group" aria-label="Taille du texte"><button type="button" class="tool-history-chip reader-size-btn" data-step="-1" onclick="readerSizeStep(-1)" aria-label="Réduire le texte">A−</button><button type="button" class="tool-history-chip reader-size-btn" data-step="1" onclick="readerSizeStep(1)" aria-label="Agrandir le texte">A+</button></span></div>
                 <div id="tool-talmud-comm" hidden>
                     <p class="tool-small talmud-options-title" data-i18n="tools.tanakh_comm_title">Commentateurs</p>
                     <div class="tanakh-comm-list" id="tool-talmud-comm-list" role="group" aria-label="Commentateurs" data-i18n-attr="aria-label:tools.tanakh_comm_title"></div>
@@ -850,6 +851,7 @@
             <div class="tanakh-toggles">
                 <label class="dict-toggle" id="tool-tanakh-chne-label" hidden data-i18n-attr="title:tools.tanakh_chne_help" title="Chaque verset deux fois, puis sa traduction araméenne (Targoum Onkelos)"><input type="checkbox" id="tool-tanakh-chne" onchange="tanakhToggleChne(this.checked)"> <span data-i18n="tools.tanakh_chne">Chné Mikra</span></label>
                 <label class="dict-toggle" id="tool-tanakh-summary-label" data-i18n-attr="title:tools.tanakh_summary_help" title="Une phrase pour le livre et une pour chaque chapitre"><input type="checkbox" id="tool-tanakh-summary-on" onchange="tanakhToggleSummary(this.checked)"> <span data-i18n="tools.tanakh_summary_toggle">Résumé</span></label>
+                <span class="reader-size" role="group" aria-label="Taille du texte"><button type="button" class="tool-history-chip reader-size-btn" data-step="-1" onclick="readerSizeStep(-1)" aria-label="Réduire le texte">A−</button><button type="button" class="tool-history-chip reader-size-btn" data-step="1" onclick="readerSizeStep(1)" aria-label="Agrandir le texte">A+</button></span>
             </div>
             <p class="tool-msg" id="tool-tanakh-msg" role="status"></p>
         </div>
