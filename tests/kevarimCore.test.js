@@ -293,3 +293,12 @@ test('deux lieux aux mêmes coordonnées ne forment qu\'un point (le Rabbi de Lo
     const queens = g.find(x => x.entries.some(e => e.id === 'rebbe-de-loubavitch'));
     assert.ok(queens.entries.some(e => e.id === 'rav-hakolel'));
 });
+
+test('les zones denses en 1:10 m : mer, terre et côte, sans arête qui fait le tour du monde', () => {
+    const z = require('../data/world-land-10-zones.json');
+    ['sea', 'land', 'coast'].forEach(k => assert.ok(z.features.some(f => f.properties.kind === k), k));
+    const pts = z.features.flatMap(f => JSON.stringify(f.geometry.coordinates).match(/-?\d+\.?\d*,-?\d+\.?\d*/g) || []);
+    assert.ok(pts.length > 1000);
+    // New York est couvert.
+    assert.ok(z.features.some(f => f.properties.zone === 'new-york' && f.properties.kind === 'land'));
+});

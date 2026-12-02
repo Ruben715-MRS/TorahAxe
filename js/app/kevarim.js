@@ -18,6 +18,7 @@ const KEV_VIEWS = {
 let kevEntries = null;          // data/kevarim/kevarim.json (ses entrées), chargé une fois
 let kevPromise = null;
 let kevLand = null;
+let kevZones = null;           // data/world-land-10-zones.json : la côte en 1:10 m autour des zones denses (facultatif)
 let kevLandPromise = null;
 let kevBorders = false;         // « Frontières actuelles » cochée (réglage gardé sur l'appareil)
 let kevBordersData = null;      // { world, levant } : data/world-borders.json et data/levant-borders.json
@@ -68,9 +69,11 @@ function kevLoadBorders() {
 function kevLoadLand() {
     if (kevLand) return Promise.resolve(true);
     if (!kevLandPromise) {
+        // Les zones denses en 1:10 m sont un plus : sans elles, le fond 1:50 m suffit.
+        const zones = fetch('data/world-land-10-zones.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
         kevLandPromise = fetch('data/world-land-50.json')
             .then(r => { if (!r.ok) throw new Error('land'); return r.json(); })
-            .then(geo => { kevLand = geo; return true; })
+            .then(geo => zones.then(z => { kevZones = z; kevLand = geo; return true; }))
             .catch(() => { kevLandPromise = null; return false; });
     }
     return kevLandPromise;
@@ -533,6 +536,15 @@ function kevEnsureMap() {
             map.addLayer({ id: 'levant-seams', type: 'line', source: 'levant', paint: { 'line-color': KEV_LAND[theme], 'line-width': 1.4 } });
         }
         map.addLayer({ id: 'land-line', type: 'line', source: 'land', paint: { 'line-color': theme === 'dark' ? '#6b6250' : '#bfae86', 'line-width': 0.6 } });
+        // Les zones denses (New York, Maroc et Andalousie, Europe de l'Ouest, Baltique) : la côte en 1:10 m par-dessus le fond 1:50 m, à partir du zoom 5 ;
+        // un rectangle de mer efface d'abord la côte 1:50 m, pour qu'il ne reste qu'un seul tracé.
+        if (kevZones) {
+            const kind = k => ['==', ['get', 'kind'], k];
+            map.addSource('land-zones', { type: 'geojson', data: kevZones });
+            map.addLayer({ id: 'zones-sea', type: 'fill', source: 'land-zones', minzoom: 5, filter: kind('sea'), paint: { 'fill-color': COUNTRIES_OCEAN[theme] } });
+            map.addLayer({ id: 'zones-land', type: 'fill', source: 'land-zones', minzoom: 5, filter: kind('land'), paint: { 'fill-color': KEV_LAND[theme] } });
+            map.addLayer({ id: 'zones-coast', type: 'line', source: 'land-zones', minzoom: 5, filter: kind('coast'), paint: { 'line-color': theme === 'dark' ? '#6b6250' : '#bfae86', 'line-width': 0.6 } });
+        }
         // Les frontières (cachées tant que la case n'est pas cochée) : sous les points. Le monde hors du Levant, le Levant (plus fin) à tous les zooms : jamais deux tracés pour la même frontière.
         const bcolor = theme === 'dark' ? '#d9cfae' : '#7a6a43';
         const vis = kevBorders ? 'visible' : 'none';
