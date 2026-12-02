@@ -223,6 +223,20 @@
         return out;
     }
 
+    // Deux lieux aux mêmes coordonnées (« Queens, New York (Ohel) » et « Queens, New York ») ne font qu'un point : sinon les ronds se superposent
+    // et l'un des maîtres reste caché sous l'autre. Les entrées reçoivent la clé du premier lieu rencontré à ces coordonnées (modifie `entries`).
+    function mergeSamePoints(entries) {
+        var seen = {};
+        entries.forEach(function (e) {
+            var p = e.place;
+            if (!p) return;
+            var k = p.lat.toFixed(4) + ',' + p.lon.toFixed(4);
+            if (!seen[k]) seen[k] = p;
+            else { p.key = seen[k].key; p.name = seen[k].name; }
+        });
+        return entries;
+    }
+
     // Les points en GeoJSON pour MapLibre : la couleur et la taille sont des propriétés du point.
     function geojson(entries) {
         return {
@@ -409,7 +423,7 @@
     return {
         STATUSES: STATUSES, ERAS: ERAS, RITES: RITES, PRECISIONS: PRECISIONS, MONTH_FR: MONTH_FR,
         statusOf: statusOf, statusRank: statusRank, normalize: normalize, byId: byId, forAuthor: forAuthor, hilloulaLabel: hilloulaLabel,
-        filter: filter, sortBy: sortBy, SORTS: SORTS, deathYear: deathYear, hebKey: hebKey, civilDeathDate: civilDeathDate, deathLabel: deathLabel, count: count, groups: groups, geojson: geojson, hilloulot: hilloulot, precisionLabel: precisionLabel,
+        filter: filter, sortBy: sortBy, SORTS: SORTS, deathYear: deathYear, hebKey: hebKey, civilDeathDate: civilDeathDate, deathLabel: deathLabel, count: count, groups: groups, mergeSamePoints: mergeSamePoints, geojson: geojson, hilloulot: hilloulot, precisionLabel: precisionLabel,
         placeLabel: placeLabel, cityLabels: cityLabels, COUNTRIES: COUNTRIES, SEAS: SEAS, CITY_HE: CITY_HE, COUNTRY_MAX_ZOOM: COUNTRY_MAX_ZOOM, CITY_TOP: CITY_TOP, CITY_MIN_ZOOM: CITY_MIN_ZOOM, layoutLabels: layoutLabels,
         bboxOf: bboxOf, outsideBox: outsideBox
     };

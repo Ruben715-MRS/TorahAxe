@@ -283,3 +283,13 @@ test('frontières : le monde ne redessine pas le Levant (ses tronçons dans la b
     const tiny = { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'LineString', coordinates: [[0, 0], [1, 1]] } }] };
     assert.deepEqual(K.outsideBox(tiny, box).features[0].geometry.coordinates, [[[0, 0], [1, 1]]]);
 });
+
+test('deux lieux aux mêmes coordonnées ne forment qu\'un point (le Rabbi de Loubavitch n\'est plus caché sous Rav HaKolel)', () => {
+    const copy = JSON.parse(JSON.stringify(E));
+    K.mergeSamePoints(copy);
+    const g = K.groups(copy);
+    const seen = {};
+    g.forEach(x => { const k = x.lat + ',' + x.lon; assert.ok(!seen[k], 'point en double : ' + x.key); seen[k] = true; });
+    const queens = g.find(x => x.entries.some(e => e.id === 'rebbe-de-loubavitch'));
+    assert.ok(queens.entries.some(e => e.id === 'rav-hakolel'));
+});

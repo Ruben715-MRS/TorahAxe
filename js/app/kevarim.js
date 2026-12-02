@@ -47,7 +47,7 @@ function kevLoad() {
     if (!kevPromise) {
         kevPromise = fetch('data/kevarim/kevarim.json')
             .then(r => { if (!r.ok) throw new Error('kevarim'); return r.json(); })
-            .then(json => { kevEntries = Array.isArray(json.entries) ? json.entries : null; return kevEntries; })
+            .then(json => { kevEntries = Array.isArray(json.entries) ? KevarimCore.mergeSamePoints(json.entries) : null; return kevEntries; })
             .catch(() => { kevPromise = null; return null; });
     }
     return kevPromise;
