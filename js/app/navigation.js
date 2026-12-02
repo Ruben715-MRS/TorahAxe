@@ -14,6 +14,10 @@ function showScreen(screenId, direction) {
     // Un écran inconnu (un retour mal renseigné) ramène à l'accueil plutôt que de tout masquer et laisser une page vide.
     let target = document.getElementById(screenId);
     if (!target) { screenId = 'screen-main'; target = document.getElementById(screenId); }
+    if (screenId !== 'screen-tool-kotel' && typeof kotelStopSensor === 'function') {
+        const compass = document.getElementById('screen-tool-kotel');
+        if (compass && !compass.classList.contains('hidden')) kotelStopSensor();
+    }
     document.querySelectorAll('body > div').forEach(div => {
         // Les Réglages et la barre « Simulation activée » (js/app/simulation.js) ne sont pas des écrans : ils restent là.
         if (div.id !== 'modal-settings' && div.id !== 'sim-bar') div.classList.add('hidden');

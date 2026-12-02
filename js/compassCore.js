@@ -61,6 +61,20 @@
     // Le cap VRAI d'un cap lu sur une boussole (nord magnétique) : on ajoute la déclinaison (positive à l'est).
     function trueHeading(magneticHeading, declination) { return norm(magneticHeading + (declination || 0)); }
 
+    // L'iPhone donne un cap magnétique ; alpha absolu utilise le repère terrestre.
+    // Un alpha relatif ne permet pas de trouver le nord. L'angle d'écran suit le mode paysage.
+    function deviceHeading(event, screenAngle) {
+        var angle = Number.isFinite(screenAngle) ? screenAngle : 0;
+        if (Number.isFinite(event.webkitCompassHeading) && event.webkitCompassHeading >= 0 &&
+            !(Number.isFinite(event.webkitCompassAccuracy) && event.webkitCompassAccuracy < 0)) {
+            return { degrees: norm(event.webkitCompassHeading + angle), magnetic: true };
+        }
+        if ((event.type === 'deviceorientationabsolute' || event.absolute === true) && Number.isFinite(event.alpha)) {
+            return { degrees: norm(360 - event.alpha + angle), magnetic: false };
+        }
+        return null;
+    }
+
     // De combien tourner (degrés, ]−180, 180]) pour faire face à `bearing` quand on regarde dans la direction `heading` : positif : vers la droite.
     function turnBy(bearing, heading) { return signed(bearing - heading); }
 
@@ -77,6 +91,6 @@
     return {
         KOTEL: KOTEL, WINDS: WINDS, norm: norm, signed: signed, distanceKm: distanceKm,
         greatCircleBearing: greatCircleBearing, rhumbBearing: rhumbBearing, toKotel: toKotel,
-        trueHeading: trueHeading, turnBy: turnBy, smooth: smooth, wind: wind
+        trueHeading: trueHeading, deviceHeading: deviceHeading, turnBy: turnBy, smooth: smooth, wind: wind
     };
 }));

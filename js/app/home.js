@@ -841,6 +841,8 @@ window.onload = async () => {
     homeInit();
     remindersStart();
     if (typeof widgetsStart === 'function') widgetsStart();   // les widgets de l'iPhone (js/app/widgets.js)
+    // Lien direct de partage/test : la boussole n'a pas besoin du profil de prière.
+    if (window.location.hash === '#boussole') { openTool('kotel'); return; }
     // Premier lancement : la fiche d'accueil (profil et rite, js/app/first-profile.js).
     profileWelcomeMaybeShow();
 };
