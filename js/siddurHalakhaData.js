@@ -201,6 +201,21 @@
         source: 'Sources : Choul\'han Aroukh, Yoré Déa 305 ; Ben Ich \'Haï (Chana Chéniya, Kora\'h) ; Kaf Ha\'Haïm ; Yalkout Yossef (Rav Ovadia Yossef). En cas de doute, demandez à votre rav : les usages varient selon les communautés.'
     };
 
+    // La Amida : la même note au début de chaque Amida (jours de semaine, Chabbat, fêtes, Moussaf).
+    var AMIDA = {
+        summary: 'Halakha : la Amida',
+        blocks: [
+            { h: 'Les règles essentielles', items: [
+                ['Concentration indispensable dans la première bénédiction', 'Selon le Choul\'han Aroukh (Ora\'h \'Haïm 101, 1), la concentration sur le sens des mots est obligatoire dans la première bénédiction (Avot). C\'est pourquoi vous trouverez ci-dessous une traduction mot à mot de celle-ci. Toutefois, les décisionnaires séfarades contemporains (notamment le Yalkout Yossef) recommandent de ne pas recommencer la Amida en cas d\'inattention, par crainte de manquer à nouveau de concentration lors de la reprise.'],
+                ['Volume de la voix', 'La Amida se récite à voix basse : le fidèle doit prononcer chaque mot distinctement du bout des lèvres de manière à s\'entendre lui-même, sans que son voisin puisse l\'entendre.'],
+                ['Interdiction d\'interruption', 'Il est formellement interdit de parler, de faire un signe des yeux ou des mains, ou de s\'interrompre pendant la Amida, même pour répondre au Kaddich, à la Kedoucha ou à Amen (on s\'arrête simplement en silence pour écouter attentivement l\'officiant). Seul un danger vital (Pikoua\'h Néfech) justifie une interruption.'],
+                ['Besoin corporel urgent', 'Si un besoin pressant survient pendant la Amida, il faut se retenir jusqu\'à la fin de la prière ; si cela est impossible, on s\'interrompt, on se rend aux toilettes, on se lave les mains et l\'on reprend la prière depuis le début (si l\'interruption a duré le temps de réciter toute la Amida) ou à l\'endroit où l\'on s\'était arrêté.']
+            ] }
+        ],
+        source: 'Source : Choul\'han Aroukh, Ora\'h \'Haïm 101 ; Yalkout Yossef (Rav Ovadia Yossef). En cas de doute, demandez à votre rav : les usages varient selon les communautés.'
+    };
+    ['arvit-amida', 'chacharit-amida', 'minha-amida', 'chabbat-ch-amida', 'chabbat-mi-amida', 'chabbat-mo-amida', 'regalim-amida', 'regalim-moussaf', 'hm-moussaf', 'rh-moussaf'].forEach(function (id) { SECTIONS[id] = AMIDA; });
+
     function forSection(id) { return Object.prototype.hasOwnProperty.call(SECTIONS, id) ? SECTIONS[id] : null; }
 
     return { SECTIONS: SECTIONS, forSection: forSection };
