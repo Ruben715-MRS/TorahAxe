@@ -6790,6 +6790,10 @@ textarea {
     top: calc(20px + var(--sat-fixed)) !important;
 }
 
+/* Réglages : le bouton retour est sur la même ligne que le titre, à gauche (il reste dans la carte, pas dans la fenêtre). */
+#modal-settings .settings-head { position: relative; }
+#modal-settings .settings-head > .back-btn { top: 50% !important; left: 0; margin-top: -21px; }
+
 .modal-content {
     max-height: calc(88vh - var(--sat) - var(--sab)) !important;
 }
