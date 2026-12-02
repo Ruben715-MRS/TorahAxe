@@ -985,7 +985,7 @@ function homeRenderToday(content) {
     if (mitsvaCard) {
         study.appendChild(mitsvaCard);
     }
-    const otherStudies = [...firstRow, ...secondRow];
+    const otherStudies = [...secondRow, ...firstRow];
     if (otherStudies.length) {
         const more = homeDisclosure('study', 'Les autres études du jour');
         const list = hEl('div', 'home-study-list');
