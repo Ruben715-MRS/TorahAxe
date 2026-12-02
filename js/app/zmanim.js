@@ -164,9 +164,11 @@ let zmPrevView = 'day';      // la vue à retrouver en quittant les réglages
 let zmExplain = false;       // vrai : l'explication de chaque horaire est toujours affichée (sinon, au toucher)
 let zmHaftarot = null;       // data/torah/haftarot.json, une fois chargé
 let zmHaftarotLoading = false;
+let zmPlaceReturn = null;    // choix du lieu depuis l'accueil : retourner à cet écran après validation
 try { zmExplain = localStorage.getItem('zmanimExplain') === '1'; } catch (e) { /* stockage indisponible : explications au toucher */ }
 
 function toolZmanimInit() {
+    zmPlaceReturn = null;
     zmLoad();
     zmRemLoad();
     zmFound = null;
@@ -209,15 +211,19 @@ function zmRender(keepScroll) {
     const scroller = body.closest('.list-screen') || document.scrollingElement;
     const top = keepScroll && scroller ? scroller.scrollTop : 0;
     toolClear(body);
-    body.classList.toggle('zm-day-view', zmView === 'day' && !!zmPlace && !!zmDate && zmSupported(zmDate));
-    body.classList.toggle('zm-shabbat-view', zmView === 'shabbat' && !!zmPlace && !!zmDate && zmSupported(zmDate));
-    body.classList.toggle('zm-week-view', zmView === 'week' && !!zmPlace && !!zmDate && zmSupported(zmDate));
+    body.classList.toggle('zm-day-view', !zmPlaceReturn && zmView === 'day' && !!zmPlace && !!zmDate && zmSupported(zmDate));
+    body.classList.toggle('zm-shabbat-view', !zmPlaceReturn && zmView === 'shabbat' && !!zmPlace && !!zmDate && zmSupported(zmDate));
+    body.classList.toggle('zm-week-view', !zmPlaceReturn && zmView === 'week' && !!zmPlace && !!zmDate && zmSupported(zmDate));
     body.parentElement.classList.toggle('zm-panel-day', body.classList.contains('zm-day-view') || body.classList.contains('zm-shabbat-view') || body.classList.contains('zm-week-view'));
     const title = toolEl('zm-title');
-    if (title) title.textContent = zmView === 'settings' ? 'Réglages' : 'Zmanim';
+    if (title) title.textContent = zmPlaceReturn ? t('tools.zm_search_title') : zmView === 'settings' ? 'Réglages' : 'Zmanim';
     const gear = toolEl('zm-gear');
-    if (gear) gear.classList.toggle('hidden', zmView === 'settings');
-    if (zmView === 'settings') {
+    if (gear) gear.classList.toggle('hidden', !!zmPlaceReturn || zmView === 'settings');
+    if (zmPlaceReturn) {
+        zmPlaceEditor(body);
+        if (keepScroll && scroller) scroller.scrollTop = top;
+        return;
+    } else if (zmView === 'settings') {
         zmSettings(body);
     } else {
         zmPlaceBar(body);
@@ -272,6 +278,13 @@ function zmOpenSettings() {
 
 // Retour : des réglages à la vue précédente, sinon à l'écran d'où l'on vient.
 function zmBack() {
+    if (zmPlaceReturn) {
+        zmPlaceReturn = null;
+        zmFound = null;
+        zmEditing = false;
+        toolBack('zmanim');
+        return;
+    }
     if (zmView === 'settings') {
         zmView = zmPrevView;
         zmRender();
@@ -300,6 +313,25 @@ function zmViewTabs(body) {
 }
 
 // --- Le lieu --------------------------------------------------------------------------------------------------------------------------
+// Réutiliser le sélecteur complet sans afficher les horaires lors du parcours de l'accueil.
+function zmChoosePlaceFromHome() {
+    openTool('zmanim', 'screen-main');
+    zmPlaceReturn = 'screen-main';
+    zmEditing = true;
+    clearInterval(zmTimer);
+    zmTimer = null;
+    zmRender();
+}
+
+function zmFinishPlaceChoice() {
+    if (!zmPlaceReturn) return false;
+    const destination = zmPlaceReturn;
+    zmPlaceReturn = null;
+    zmEditing = false;
+    showScreen(destination, 'back'); // showScreen actualise les horaires et la prière sur l'accueil.
+    return true;
+}
+
 function zmPlaceLabel(p) {
     const lat = Math.abs(p.lat).toFixed(2) + '°' + (p.lat >= 0 ? 'N' : 'S');
     const lon = Math.abs(p.lon).toFixed(2) + '°' + (p.lon >= 0 ? 'E' : 'O');
@@ -332,6 +364,7 @@ function zmUsePlace(place) {
     zmFound = null;
     zmDate = zmToday();
     zmResched();
+    if (zmFinishPlaceChoice()) return;
     zmRender();
     zmNotifCheck();
     window.scrollTo && window.scrollTo(0, 0);
@@ -381,11 +414,11 @@ function zmReverseName(pos) {
 }
 
 // Le lieu devient la position détectée (même forme que « Utiliser ma position »), nommé d'après la ville si le réseau répond.
-function zmApplyDetected(pos, announce) {
-    zmReverseName(pos).then(name => zmApplyDetectedNamed(pos, announce, name));
+function zmApplyDetected(pos, announce, finishChoice) {
+    zmReverseName(pos).then(name => zmApplyDetectedNamed(pos, announce, name, finishChoice));
 }
 
-function zmApplyDetectedNamed(pos, announce, name) {
+function zmApplyDetectedNamed(pos, announce, name, finishChoice) {
     const place = ZmanimCore.normalizePlace({ name: name || t('tools.zm_my_position'), lat: pos.lat, lon: pos.lon, elevation: 0, tz: zmDeviceTimeZone() });
     if (!place) return;
     zmWrite(ZM_KEYS.autoPos, { lat: pos.lat, lon: pos.lon });
@@ -394,6 +427,7 @@ function zmApplyDetectedNamed(pos, announce, name) {
     zmFound = null;
     zmDate = zmToday();
     zmResched();
+    if (finishChoice && zmFinishPlaceChoice()) return;
     zmRender(true);
     if (announce) showToast(t('tools.zm_auto_moved'));
 }
@@ -424,7 +458,7 @@ function zmToggleFollow() {
     TorahAxeLocation.locate().then(pos => {
         if (!pos) { showToast(t('tools.zm_gps_failed')); return; }
         zmWrite(ZM_KEYS.follow, true);
-        zmApplyDetected(pos, false);
+        zmApplyDetected(pos, false, true);
     });
 }
 

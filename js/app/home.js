@@ -523,7 +523,7 @@ function homeHero(content, day, countdown) {
         hero.appendChild(hEl('div', 'home-hero-name', 'Vos horaires, ici'));
         hero.appendChild(hEl('p', 'home-hero-text', 'Choisissez votre ville pour retrouver la prière et les horaires du jour.'));
         const btns = hEl('div', 'home-hero-btns');
-        const b = hButton('home-hero-btn', () => openTool('zmanim', 'screen-main'));
+        const b = hButton('home-hero-btn', zmChoosePlaceFromHome);
         b.textContent = 'Choisir ma ville';
         const all = hButton('home-hero-btn secondary', () => openTool('siddur', 'screen-main'));
         all.textContent = 'Le Siddour';
