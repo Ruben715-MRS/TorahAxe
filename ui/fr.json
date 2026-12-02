@@ -2896,7 +2896,7 @@
     "zmr_n_chatzotLayla": "'Hatsot laïla (minuit)",
     "kotel_title": "Boussole du Kotel",
     "kotel_desc": "La direction du Kotel (Jérusalem) depuis chez vous, avec la boussole de votre téléphone corrigée de la déclinaison magnétique.",
-    "kotel_intro": "Trouvez la direction de Jérusalem.",
+    "kotel_intro": "Trouvez la direction de Jérusalem",
     "kotel_target": "KOTEL",
     "kotel_align": "Alignez l’aiguille avec le Kotel",
     "kotel_alignment_wave": "Onde lumineuse lors de l’alignement",

@@ -331,6 +331,17 @@ function kotelRender() {
     stage.appendChild(kotelDial(c.dir.bearing));
     body.appendChild(stage);
 
+    // La boussole de l'appareil : juste sous le cadran, au-dessus de la bulle « Cadran fixe ». Elle disparaît une fois activée.
+    if (!c.dir.here && (kotelSensor === 'off' || kotelSensor === 'denied' || kotelSensor === 'none')) {
+        const btn = kotelEl('button', 'tool-history-chip kt-sensor', '🧭 ' + t('tools.kotel_sensor_on'));
+        btn.type = 'button';
+        btn.id = 'kotel-sensor';
+        btn.onclick = () => kotelStartSensor();
+        body.appendChild(btn);
+        if (kotelSensor === 'denied') body.appendChild(kotelEl('p', 'tool-msg', t('tools.kotel_sensor_denied')));
+    }
+    if (kotelSensor === 'none') body.appendChild(kotelEl('p', 'tool-msg', t('tools.kotel_sensor_none')));
+
     const status = kotelEl('div', 'kt-status', '');
     status.id = 'kotel-status';
     status.setAttribute('aria-live', 'polite');
@@ -368,17 +379,6 @@ function kotelRender() {
     distance.appendChild(kotelEl('span', '', t('tools.kotel_distance_note')));
     destination.appendChild(distance);
     body.appendChild(destination);
-
-    // La boussole de l'appareil
-    if (!c.dir.here && (kotelSensor === 'off' || kotelSensor === 'denied' || kotelSensor === 'none')) {
-        const btn = kotelEl('button', 'tool-history-chip kt-sensor', '🧭 ' + t('tools.kotel_sensor_on'));
-        btn.type = 'button';
-        btn.id = 'kotel-sensor';
-        btn.onclick = () => kotelStartSensor();
-        body.appendChild(btn);
-        if (kotelSensor === 'denied') body.appendChild(kotelEl('p', 'tool-msg', t('tools.kotel_sensor_denied')));
-    }
-    if (kotelSensor === 'none') body.appendChild(kotelEl('p', 'tool-msg', t('tools.kotel_sensor_none')));
 
     // Le calcul de la direction (grand cercle ou ligne droite) et la déclinaison
     const settings = kotelEl('details', 'kt-settings');
