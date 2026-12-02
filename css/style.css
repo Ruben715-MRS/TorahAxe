@@ -18758,7 +18758,9 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
     body.nidda-printing #nidda-cal-print { position: static; width: 100%; margin: 0; padding: 0; }
     body.nidda-printing #nidda-cal-print * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     body.nidda-printing .nidda-cal-printbtn, body.nidda-printing .nidda-cal-head button { display: none; }
-    body.nidda-printing .nidda-cal-cell { background: #fff !important; color: #000; }
+    body.nidda-printing .nidda-cal-cell { background: #fff !important; color: #000; min-height: 20mm; }
+    body.nidda-printing .nidda-cal-num { font-size: 14px; }
+    body.nidda-printing .nidda-cal-marks { font-size: 15px; }
     body.nidda-printing .nidda-cal-cell.is-nidda { background: #ddd !important; }
 }
 /* La bénédiction et la formule : un bloc chacune, l'hébreu au-dessus de sa phonétique et de sa traduction. */
