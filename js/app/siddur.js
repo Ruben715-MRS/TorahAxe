@@ -26,7 +26,7 @@ let sdIndex = null;
 const sdCache = {};
 // v : version des réglages. En v2, la police par défaut passe de Noto Serif à Frank Ruhl Libre (la seule à avoir un vrai gras) ;
 // un « noto-serif » enregistré avant la v2 n'était que l'ancien défaut, pas un choix : il est remplacé.
-let sdPrefs = { v: 2, size: 2, niqqud: true, sounds: false, menora: true, all: false, fr: false, font: 'frank', heRub: false, jx: true, name: 'adonai', fab: true, hideOff: false, zim: 1, zimForm: 'a', zimWed: false, zimWho: {}, zimCohen: 'one', zimHost: 'm' };
+let sdPrefs = { v: 2, size: 2, niqqud: true, sounds: false, menora: true, all: false, fr: false, font: 'frank', heRub: false, jx: true, name: 'adonai', fab: true, hideOff: false, zim: 1, zimForm: 'a', zimWed: false, zimWho: {}, zimCohen: 'one', zimHost: 'm', alone: false };
 // Polices livrées avec leurs vraies graisses (fonts.css) : le gras y est dessiné par la police, pas simulé par un contour.
 const SD_REAL_BOLD = ['frank'];
 let sdView = { mode: 'home', ids: [], title: '' };
@@ -82,6 +82,7 @@ function sdLoadPrefs() {
         if (p.zimWho && typeof p.zimWho === 'object') Object.keys(SD_ZIM_WHO).concat('meCohen').forEach(k => { if (p.zimWho[k] === true) sdPrefs.zimWho[k] = true; });
         if (p.zimCohen === 'one' || p.zimCohen === 'many') sdPrefs.zimCohen = p.zimCohen;
         if (p.zimHost === 'm' || p.zimHost === 'f') sdPrefs.zimHost = p.zimHost;
+        if (typeof p.alone === 'boolean') sdPrefs.alone = p.alone;
         if (p.zimWho && p.zimWho.cohanim === true) { sdPrefs.zimWho.cohen = true; sdPrefs.zimCohen = 'many'; }      // anciennes cases séparées
         if (p.zimWho && p.zimWho.bhf === true) { sdPrefs.zimWho.bh = true; sdPrefs.zimHost = 'f'; }
         if (p.name === 'source' || p.name === 'adonai') sdPrefs.name = p.name;
@@ -2619,9 +2620,67 @@ function sdKaddichEnd(bares, i, byHeader) {
     while (j + 1 < bares.length && !byHeader[j + 1] && SD_KADDICH_NEXT.test(bares[j + 1])) j++;
     return j;
 }
-// Des segments dans un hôte (bloc de variante), les Kaddich en bloc gris.
-function sdAppendSegs(host, from, to, bares, byHeader, seg) {
+// Tahanoun séfarade (Vidouï de Cha'harit et de Min'ha, et les supplications des jeûnes) : « El Mélekh yochev al kissé rahamim » et les treize attributs (« Vayaavor… ») sont un davar chébikdoucha :
+// avec un minyan seulement (Choul'han Aroukh, Ora'h 'Haïm 565:5). Ils vont dans un bloc gris « Avec minyan » ; « El érekh apayim » et « Rahoum véHanoun » se disent aussi seul.
+// Rite séfarade seulement : les livres ashkénaze et 'Habad ont leurs propres usages.
+const SD_TAHANOUN_SECTION = /^((chacharit|minha)-vidoui|jeune-(esther|guedalia|tamouz|tevet))$/;
+function sdTahanounMinyan(bares, i) {
+    if (/^אל מלך יושב על כסא רחמים/.test(bares[i]) && /^ויעבר יהוה על פניו ויקרא/.test(bares[i + 1] || '')) return { from: i, to: i + 1, name: 'El Mélekh yochev et les treize attributs' };
+    if (/^ויעבר יהוה על פניו ויקרא/.test(bares[i])) return { from: i, to: i, name: 'Les treize attributs (Vayaavor)' };
+    return null;
+}
+// Le réglage « Je prie : avec un minyan / seul », en tête du Tahanoun : seul, les blocs « Avec minyan » sont estompés et marqués « on saute ».
+function sdTahanounControls() {
+    const box = sdEl('div', 'sd-guest-ctrls');
+    const r = sdEl('div', 'sd-guest-row');
+    r.appendChild(sdEl('span', 'sd-guest-lab', 'Je prie'));
+    const seg = sdEl('div', 'sd-seg-btns');
+    seg.setAttribute('role', 'group');
+    seg.setAttribute('aria-label', 'Je prie');
+    [[false, 'Avec un minyan'], [true, 'Seul']].forEach(([v, txt]) => {
+        const b = sdEl('button', '', txt);
+        b.type = 'button';
+        b.setAttribute('aria-pressed', sdPrefs.alone === v ? 'true' : 'false');
+        b.onclick = () => { sdPrefs.alone = v; sdSavePrefs(); sdRerender(); };
+        seg.appendChild(b);
+    });
+    r.appendChild(seg);
+    box.appendChild(r);
+    return box;
+}
+// L'encadré de Halakha du Tahanoun : qui dit quoi, seul ou avec un minyan. Écrit pour l'application.
+function sdTahanounHalakha() {
+    const fold = sdEl('details', 'sd-about');
+    fold.appendChild(sdEl('summary', '', 'Halakha : Tahanoun avec ou sans minyan'));
+    [['Pourquoi un minyan ?', 'Les treize attributs de miséricorde (« Vayaavor Adonaï al panav vayikra… ») sont une prière sacrée (davar chébikdoucha), comme le Kaddich et la Qédoucha : on ne les dit comme prière qu\'avec un minyan (dix hommes adultes). « El Mélekh yochev al kissé rahamim », qui les introduit, suit la même règle. Ces passages sont dans un bloc gris « Avec minyan ».'],
+     ['Avec un minyan', 'On dit « El Mélekh yochev » (le lundi et le jeudi) et « Vayaavor », jusqu\'à « vé-Naké » : on s\'arrête là, sans poursuivre par « lo yénaké », pour ne garder que la miséricorde.'],
+     ['Seul', 'On saute « El Mélekh yochev » et « Vayaavor » : un individu ne les dit pas en prière (Choul\'han Aroukh, Ora\'h \'Haïm 565:5). S\'il tient à les dire, il les lit avec les téamim (la cantilation de la Torah), comme un passage de Houmach qu\'on étudie ; mais le Ben Ish Haï, le Kaf haHaïm et le Yalkout Yossef préfèrent qu\'on les omette tout à fait. « El érekh apayim » et « Rahoum véHanoun » se disent normalement.'],
+     ['Posture', 'On dit le Vidouï (« Ana Adonaï… Achamnou ») debout, puis on s\'assoit pour « El Mélekh yochev », « Vayaavor » et la suite de Nefilat Apayim (Ben Ish Haï, Yalkout Yossef).'],
+     ['Cas fréquents', 'Si un dixième homme quitte la synagogue avant le Tahanoun, on ne dit ni « El Mélekh yochev » ni « Vayaavor » : le Tahanoun est distinct de la répétition de la Amida, et la règle qui permet d\'achever à neuf ce qu\'on a commencé à dix ne s\'applique pas ici. Celui qui prie chez lui à l\'heure où la communauté prie à la synagogue reste un orant seul : il saute ces passages.']].forEach(r => {
+        const row = sdEl('p', 'sd-about-row');
+        row.lang = 'fr';
+        row.appendChild(sdEl('strong', '', r[0] + (/\?$/.test(r[0]) ? ' ' : '. ')));
+        row.appendChild(document.createTextNode(r[1]));
+        fold.appendChild(row);
+    });
+    const src = sdEl('p', 'sd-about-note', 'Sources : Choul\'han Aroukh, Ora\'h \'Haïm 565:5 ; Ben Ish Haï ; Kaf haHaïm ; Yalkout Yossef. En cas de doute, demandez à votre rav : les usages varient selon les communautés.');
+    src.lang = 'fr';
+    fold.appendChild(src);
+    return fold;
+}
+// Des segments dans un hôte (bloc de variante), les Kaddich en bloc gris (et, au Tahanoun séfarade, les treize attributs : tahan = true).
+function sdAppendSegs(host, from, to, bares, byHeader, seg, tahan) {
     for (let k = from; k <= to; k++) {
+        const tm = tahan ? sdTahanounMinyan(bares, k) : null;
+        if (tm) {
+            const mb = sdMinyanBox(tm.name);
+            if (sdPrefs.alone) { mb.classList.add('is-skipped'); mb.querySelector('.sd-minyan-tag').appendChild(sdEl('span', 'sd-minyan-skip', 'Seul : on saute')); }
+            const last = Math.min(tm.to, to);
+            for (let m = k; m <= last; m++) mb.appendChild(seg(m));
+            host.appendChild(mb);
+            k = last;
+            continue;
+        }
         const e = sdKaddichEnd(bares, k, byHeader);
         if (e < 0) { host.appendChild(seg(k)); continue; }
         const box = sdMinyanBox('Kaddich');
@@ -3039,6 +3098,7 @@ function sdRenderSection(section) {
     const amida = sdIsAmida(section.id);
     const bkList = sdBerakhotFor(section.id);           // les bénédictions à titrer (Amida, Birkat haMazon), ou null
     const bares = trees.map(sdBare);
+    const tahan = SD_TAHANOUN_SECTION.test(section.id) && sdRite() === 'sefarade';
     const bhSection = /^birkat-hamazon/.test(section.id);
     const mcAt = {};
     if (/^al-hamihya/.test(section.id)) SiddurCore.mcTables(bares).forEach(tb => { mcAt[tb.from] = tb; });
@@ -3149,10 +3209,12 @@ function sdRenderSection(section) {
     };
     // Le psaume du jour : celui du jour (et ceux des jours particuliers) en bloc « Aujourd'hui », les autres repliés.
     const psalmDay = /chir-chel-yom/.test(section.id);
+    let tahanCtrl = false;
     let i = 0;
     while (i < trees.length) {
         if (prof.hidden.has(i)) { i++; continue; }       // la version de l'autre profil
         if (i === 0 && banner) { box.appendChild(sdBannerEl(banner)); i++; continue; }
+        if (tahan && !tahanCtrl) { tahanCtrl = true; box.appendChild(sdTahanounControls()); }
         if (mcAt[i]) { out.appendChild(sdMcTable(trees.slice(i, mcAt[i].to + 1))); i = mcAt[i].to + 1; continue; }
         if (section.id === 'birkat-hamazon' && i === 4 && /^אם המסובים שלושה/.test(bares[4]) && /^ברוך אתה/.test(bares[15] || '')) { out.appendChild(sdZimounSefarade()); i = 15; continue; }
         if (bhSection && section.id !== 'birkat-hamazon' && /^שלושה שאכלו/.test(bares[i])) {
@@ -3228,12 +3290,17 @@ function sdRenderSection(section) {
             i = mr.to + 1;
             continue;
         }
+        if (tahan && out === box) {
+            if (/^אל ארך אפים אתה ובעל הרחמים/.test(bares[i])) out.appendChild(sdTahanounHalakha());
+            const tm = sdTahanounMinyan(bares, i);
+            if (tm) { sdAppendSegs(out, i, tm.to, bares, byHeader, seg, true); i = tm.to + 1; continue; }
+        }
         const kEnd = !byHeader[i] && out === box ? sdKaddichEnd(bares, i, byHeader) : -1;
         if (kEnd >= 0) { const kb = sdMinyanBox('Kaddich'); for (let k = i; k <= kEnd; k++) kb.appendChild(seg(k)); out.appendChild(kb); i = kEnd + 1; continue; }
         const mt = sdMonThuBlock(section.id, bares, i);
         if (mt) {
-            mt.pre.forEach(p => out.appendChild(sdVarBlock([], p.label, SiddurCore.plain(trees.slice(p.from, p.to + 1)), host => sdAppendSegs(host, p.from, p.to, bares, byHeader, seg), p.state)));
-            out.appendChild(sdVarBlock([], mt.label, SiddurCore.plain(trees.slice(mt.from, mt.to + 1)), host => sdAppendSegs(host, mt.from, mt.to, bares, byHeader, seg), mt.state));
+            mt.pre.forEach(p => out.appendChild(sdVarBlock([], p.label, SiddurCore.plain(trees.slice(p.from, p.to + 1)), host => sdAppendSegs(host, p.from, p.to, bares, byHeader, seg, tahan), p.state)));
+            out.appendChild(sdVarBlock([], mt.label, SiddurCore.plain(trees.slice(mt.from, mt.to + 1)), host => sdAppendSegs(host, mt.from, mt.to, bares, byHeader, seg, tahan), mt.state));
             i = mt.to + 1;
             continue;
         }

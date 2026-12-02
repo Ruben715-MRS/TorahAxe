@@ -18753,11 +18753,14 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .nidda-cal-legend { margin: 8px 0 4px; }
 .nidda-cal-printbtn { margin-top: 4px; }
 @media print {
-    body.nidda-printing * { visibility: hidden; }
-    body.nidda-printing #nidda-cal-print, body.nidda-printing #nidda-cal-print * { visibility: visible; }
-    body.nidda-printing #nidda-cal-print { position: absolute; left: 0; top: 0; width: 100%; }
+    /* Pendant l'impression, le calendrier est déplacé sous <body> (voir commandments.js) : le reste de l'écran est retiré de la mise en page. */
+    body.nidda-printing > :not(#nidda-cal-print) { display: none !important; }
+    body.nidda-printing #nidda-cal-print { position: static; width: 100%; margin: 0; padding: 0; }
+    body.nidda-printing #nidda-cal-print * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     body.nidda-printing .nidda-cal-printbtn, body.nidda-printing .nidda-cal-head button { display: none; }
-    body.nidda-printing .nidda-cal-cell { background: #fff !important; color: #000; }
+    body.nidda-printing .nidda-cal-cell { background: #fff !important; color: #000; min-height: 20mm; }
+    body.nidda-printing .nidda-cal-num { font-size: 14px; }
+    body.nidda-printing .nidda-cal-marks { font-size: 15px; }
     body.nidda-printing .nidda-cal-cell.is-nidda { background: #ddd !important; }
 }
 /* La bénédiction et la formule : un bloc chacune, l'hébreu au-dessus de sa phonétique et de sa traduction. */

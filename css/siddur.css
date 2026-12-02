@@ -358,6 +358,8 @@
 .sd-qed > .sd-rub:first-child { margin-top: 10px; }
 .sd-var .sd-minyan, .sd-fold .sd-minyan { margin-inline: 0; }
 .sd-minyan-tag { display: flex; align-items: center; gap: 8px; }
+.sd-minyan.is-skipped { opacity: 0.5; }
+.sd-minyan-skip { margin-inline-start: auto; font-family: var(--font-main); font-size: 12px; font-weight: 600; color: var(--muted-text); }
 .sd-minyan-name { font-family: var(--font-main); font-size: 13px; font-weight: 600; color: var(--text-dark); }
 
 /* La bénédiction de l'invité : réglages (qui reçoit, marié, enfants) au-dessus du texte accordé. */
