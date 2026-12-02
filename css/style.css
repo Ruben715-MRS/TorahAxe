@@ -6790,6 +6790,11 @@ textarea {
     top: calc(20px + var(--sat-fixed)) !important;
 }
 
+/* Réglages : le bouton retour est sur la même ligne que le titre, à gauche (il reste dans la carte, pas dans la fenêtre). */
+#modal-settings .settings-head { display: grid; grid-template-columns: 42px 1fr 42px; align-items: center; }
+#modal-settings .settings-head > .back-btn { position: static !important; top: auto !important; left: auto; margin: 0; transform: none; grid-column: 1; grid-row: 1; }
+#modal-settings .settings-head > .header-title { grid-column: 2; grid-row: 1; margin: 20px 0; padding: 0; }
+
 .modal-content {
     max-height: calc(88vh - var(--sat) - var(--sab)) !important;
 }
@@ -16417,6 +16422,9 @@ body[data-view-profile="religieux"] .league-btn {
 .cmd-nav-btn { flex: 1 1 200px; display: flex; flex-direction: column; gap: 2px; min-height: 44px; }
 .cmd-nav-btn small { font-size: 11px; font-weight: 600; opacity: 0.8; }
 .cmd-613-controls { display: flex; flex-direction: column; gap: 8px; }
+/* Le choix de la liste de commandements : un menu déroulant pleine largeur, sous l'introduction. */
+.cmd-set-picker { margin: 4px 0 18px; }
+.cmd-set-picker select { width: 100%; font-weight: 600; }
 .cmd-613-list { display: flex; flex-direction: column; gap: 18px; }
 .cmd-613-list .cmd-group { scroll-margin-top: 12px; }
 /* Le défilement vers un thème laisse la place au bouton « retour », qui flotte en haut à gauche. */
@@ -17712,6 +17720,11 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
 .zm-hil[open] > summary { margin-bottom: 4px; }
 .zm-hil:not([open]) { padding-top: 0; padding-bottom: 0; gap: 0; }
 .zm-hil-month:not([open]) { padding-bottom: 4px; gap: 0; }
+/* Le titre des hilloulot : la zone de touche de 44 px ne doit pas ajouter de vide autour du titre.
+   Le titre reprend la marge de la carte (14 px) ; sa zone cliquable reste assez grande. */
+.zm-hil > summary { min-height: 0; padding: 14px 0; margin: -14px 0 0; }
+.zm-hil:not([open]) > summary { margin: 0; }
+.zm-hil[open] > summary { padding-bottom: 0; margin-bottom: 0; }
 .zm-options:not([open]) { padding-bottom: 4px; gap: 0; }
 
 .zm-hil { gap: 12px; }
