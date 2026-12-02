@@ -2242,7 +2242,7 @@ const SD_SHORT_HATS = [
     [/בורא עצי בשמים$/, 'qui crée des arbustes aromatiques'], [/בורא עשבי בשמים$/, 'qui crée des herbes aromatiques'], [/בורא מיני בשמים$/, 'qui crée toutes sortes d\'aromates'],
     [/הנותן ריח טוב בפרות$/, 'qui donne une bonne odeur aux fruits'], [/שהחי+נו וקימנו והגיענו לזמן הזה$/, 'qui nous a fait vivre, nous a fait subsister et nous a fait parvenir à ce moment'],
     [/וצונו לקבע מזוזה$/, 'et nous a ordonné de fixer une mézouza'], [/וצונו לעשות מעקה$/, 'et nous a ordonné de faire un parapet'], [/וצונו להפריש חלה תרומה$/, 'et nous a ordonné de prélever la \'hala en offrande'],
-    [/וצונו על טבילת כלי/, 'et nous a ordonné l\'immersion des ustensiles (de l\'ustensile)'],
+    [/וצונו על טבילת כלים/, 'et nous a ordonné l\'immersion des ustensiles'], [/וצונו על טבילת כלי/, 'et nous a ordonné l\'immersion d\'un ustensile'],
     [/זוכר הברית נאמן בבריתו וקים במאמרו$/, 'qui se souvient de l\'alliance, fidèle à Son alliance et qui tient Sa parole'],
     [/עושה מעשה בראשית$/, 'qui accomplit l\'œuvre de la Création'], [/שכחו וגבורתו מלא עולם$/, 'dont la force et la puissance remplissent le monde'],
     [/דין האמת$/, 'le véritable Juge'], [/הטוב והמטיב$/, 'qui est bon et fait le bien'],
