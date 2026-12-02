@@ -736,7 +736,8 @@ function niddaCalculator() {
     const calBlock = document.createElement('div');
     calBlock.className = 'nidda-cal-wrap';
     let calMonth = null;     // { y, m } du mois montré ; null : le mois du début de flux
-    const CAL_GLYPH = { earliest: '▸', hefsek: 'H', tevila: '💧', beinonit: '30', hodesh: 'M', haflagah: 'F' };
+    // Chaque repère a un symbole écrit dans la case : il s'imprime même sans les fonds de couleur (option « Imprimer l'arrière-plan » décochée).
+    const CAL_GLYPH = { nidda: '■', clean: '□', earliest: '▸', hefsek: 'H', tevila: '💧', beinonit: '30', hodesh: 'M', haflagah: 'F' };
     const CAL_KINDS = ['nidda', 'earliest', 'hefsek', 'clean', 'tevila', 'beinonit', 'hodesh', 'haflagah'];
     function paintCalendar(result, vestotResult, startIso) {
         calBlock.textContent = '';
