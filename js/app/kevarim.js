@@ -53,7 +53,7 @@ function kevLoad() {
     return kevPromise;
 }
 
-// Les frontières actuelles (lignes seules) : le monde en 1:110 m, le Levant en 1:50 m par-dessus quand on zoome. Chargées à la première case cochée.
+// Les frontières actuelles (lignes seules) : le monde en 1:50 m, le Levant en 1:50 m par-dessus quand on zoome. Chargées à la première case cochée.
 function kevLoadBorders() {
     if (kevBordersData) return Promise.resolve(true);
     if (!kevBordersPromise) {
@@ -68,7 +68,7 @@ function kevLoadBorders() {
 function kevLoadLand() {
     if (kevLand) return Promise.resolve(true);
     if (!kevLandPromise) {
-        kevLandPromise = fetch('data/world-land.json')
+        kevLandPromise = fetch('data/world-land-50.json')
             .then(r => { if (!r.ok) throw new Error('land'); return r.json(); })
             .then(geo => { kevLand = geo; return true; })
             .catch(() => { kevLandPromise = null; return false; });

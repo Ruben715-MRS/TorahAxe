@@ -127,7 +127,7 @@ test('le GeoJSON : un point par lieu, la couleur du statut le plus sûr', () => 
 });
 
 test('le fond de carte mondial : des terres, sans frontières', () => {
-    const land = require('../data/world-land.json');
+    const land = require('../data/world-land-50.json');
     assert.equal(land.type, 'FeatureCollection');
     assert.ok(land.features.length >= 1);
     assert.ok(land.features.every(f => /Polygon/.test(f.geometry.type)));
