@@ -53,16 +53,20 @@ function renderCommandments() {
     const set = CommandmentsCore.getSet(commandmentsSet);
     const tabs = toolEl('tool-commandments-tabs');
     toolClear(tabs);
+    // Le choix de la liste est un menu déroulant (et non une rangée de boutons) : il ne prend qu'une ligne sur l'écran.
+    const pick = document.createElement('select');
+    pick.id = 'tool-commandments-set';
+    pick.className = 'tool-input';
+    pick.setAttribute('aria-label', cmdText('commandments_tabs_aria'));
     CommandmentsCore.SETS.forEach(s => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'tool-history-chip';
-        btn.id = 'tool-commandments-tab-' + s.id;
-        btn.setAttribute('aria-pressed', s.id === set.id ? 'true' : 'false');
-        btn.textContent = s.icon + ' ' + cmdText('commandments_tab_' + s.id);
-        btn.onclick = () => toolCommandmentsPick(s.id);
-        tabs.appendChild(btn);
+        const option = document.createElement('option');
+        option.value = s.id;
+        option.textContent = s.icon + ' ' + cmdText('commandments_tab_' + s.id);
+        option.selected = s.id === set.id;
+        pick.appendChild(option);
     });
+    pick.onchange = () => toolCommandmentsPick(pick.value);
+    tabs.appendChild(pick);
 
     // Le bouton « A / א » : sans objet pour les 613, dont les énoncés sont en français.
     toolEl('tool-commandments-lang').parentNode.classList.toggle('hidden', set.kind === 'list613');
