@@ -11,8 +11,8 @@ const DATA = require('../data/kevarim/kevarim.json');
 const HIL = require('../data/hilloulot/hilloulot.json').entries;
 const E = DATA.entries;
 
-test('le fichier : 240 maîtres, des identifiants uniques, aucun maître vivant', () => {
-    assert.equal(E.length, 240);
+test('le fichier : 244 maîtres, des identifiants uniques, aucun maître vivant', () => {
+    assert.equal(E.length, 244);
     assert.equal(new Set(E.map(e => e.id)).size, E.length);
     assert.ok(!E.some(e => /baba baroukh|baba baruch/i.test(e.fr)), 'Baba Baroukh est vivant : exclu');
     E.forEach(e => {

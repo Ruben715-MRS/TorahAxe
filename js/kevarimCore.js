@@ -278,7 +278,7 @@
         'Suse': 'שושן', 'Tel Aviv': 'תל אביב', 'Troyes': 'טרויש', 'Varsovie': 'ורשה', 'Volodymyr': 'לודמיר', 'Volozhin': 'וולוז׳ין',
         'Agouim': 'אגווים', 'Asjen': 'אסג׳ן', 'Taroudant': 'טארודנט', 'Casablanca': 'קזבלנקה', 'Tétouan': 'טטואן', 'Gourrama': 'גורמה', 'Rabat': 'רבאט',
         'Salé': 'סאלה', 'El Hamma': 'אל-חמה', 'Testour': 'טסטור', 'Tunis': 'תוניס', 'Djerba': 'ג׳רבה', 'Alger': 'אלג׳יר', 'Tlemcen': 'תלמסן',
-        'Constantine': 'קונסטנטין', 'Tripoli': 'טריפולי',
+        'Constantine': 'קונסטנטין', 'Tripoli': 'טריפולי', 'Kochi': 'קוצ׳ין', 'Boukhara': 'בוכרה', 'Almaty': 'אלמאטי', 'Harbin': 'חרבין',
         'Londres': 'לונדון', 'Kiryas Tosh': 'קרית טוש', 'Toronto': 'טורונטו', 'Manaus': 'מנאוס', 'Mexico': 'מקסיקו', 'Buenos Aires': 'בואנוס איירס', 'Moisés Ville': 'מויסס ויל'
     };
 

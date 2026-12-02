@@ -140,6 +140,11 @@ PLACES = {
     'tlemcen': ('Tlemcen', 34.8783, -1.3150, 'ville'),
     'constantine': ('Constantine', 36.3650, 6.6147, 'ville'),
     'tripoli': ('Tripoli', 32.8872, 13.1913, 'ville'),
+    # Asie (Inde, Asie centrale, Chine). Coordonnées des villes, approximatives (precision « ville »).
+    'kochi': ('Kochi (Cochin, Kerala, Inde)', 9.9312, 76.2673, 'ville'),
+    'boukhara': ('Boukhara (Ouzbékistan)', 39.7681, 64.4556, 'ville'),
+    'almaty': ('Almaty (Kazakhstan)', 43.2220, 76.8512, 'ville'),
+    'harbin': ('Harbin (Chine)', 45.8038, 126.5349, 'ville'),
 }
 
 # Ligne du tableur (à partir de 0, sans l'en-tête) -> clé de PLACES. Toute ligne absente n'a pas de point : plusieurs lieux, lieu vague ou inconnu.
@@ -173,6 +178,8 @@ put('agouim', 219); put('asjen', 220); put('taroudant', 221); put('meknes', 222)
 put('gourrama', 225); put('rabat', 226); put('sale', 227); put('el_hamma', 228); put('testour', 229); put('tunis', 230, 231, 232)
 put('djerba', 233); put('alger', 234, 236); put('tlemcen', 235); put('constantine', 237); put('le_caire', 238); put('damanhur', 239)
 put('tripoli', 240)
+# Ajouts (lignes 241 à 244 du tableur) : Asie.
+put('kochi', 241); put('boukhara', 242); put('almaty', 243); put('harbin', 244)
 # Les lignes 131 (maître vivant, exclu) ne figurent pas ici ; les indices de PLACE_OF suivent le tableur, 131 compris (décalage géré plus bas).
 
 # Ligne -> identifiant dans la chaîne de transmission (js/transmissionCore.js) ; vérifié par tests/kevarimCore.test.js.
