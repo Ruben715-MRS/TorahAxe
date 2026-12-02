@@ -129,7 +129,7 @@
     // Les trois ordres de la liste. Les entrées sans la donnée voulue vont à la fin, dans l'ordre alphabétique.
     var SORTS = [
         { id: 'alpha', fr: 'Alphabétique' },
-        { id: 'annual', fr: 'Année civile juive' },
+        { id: 'annual', fr: 'Année juive' },
         { id: 'chrono', fr: 'Chronologique' }
     ];
     // Ordre des mois à partir de Tichri (le 1er Tichri ouvre l'année civile juive ; Nissan, lui, ouvre l'année liturgique).
