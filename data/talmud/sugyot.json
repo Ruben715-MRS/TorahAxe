@@ -6991,6 +6991,523 @@
     "title": "Dire au mort « Va en paix » et au vivant une parole de paix tournée vers son chemin ; passer de la synagogue à l'étude et avancer sans repos."
    }
   ],
+  "chagigah": [
+   {
+    "from": "2a:1",
+    "to": "2a:3",
+    "title": "Michna 1 : qui doit paraître au Temple lors du pèlerinage ? Dispenses, âge de l'éducation des enfants et valeur des offrandes selon Beit Chamaï et Beit Hillel."
+   },
+   {
+    "from": "2a:4",
+    "to": "2b:2",
+    "title": "Qui inclure dans « tous » ? L'homme à moitié esclave, le boiteux guéri et l'aveugle d'un œil ; affranchir pour permettre le mariage."
+   },
+   {
+    "from": "2b:3",
+    "to": "3a:3",
+    "title": "Sourd, muet et personne privée de discernement ; distinguer l'obligation de paraître au Temple de la joie de la fête ; comparaison avec le Hakhel."
+   },
+   {
+    "from": "3a:4",
+    "to": "3a:14",
+    "title": "Les deux muets qui connaissaient la Torah ; apprendre ou enseigner ; surdité d'une oreille, boiterie et beauté des pas du pèlerin."
+   },
+   {
+    "from": "3a:15",
+    "to": "3b:1",
+    "title": "Rabbi Yéhochoua demande les nouveautés de la maison d'étude ; le Hakhel, la venue des enfants et l'attachement réciproque de Dieu et d'Israël."
+   },
+   {
+    "from": "3b:2",
+    "to": "3b:5",
+    "title": "Les paroles des sages, aiguillons et clous plantés ; des avis opposés issus d'un même berger ; entendre chacun avec un cœur capable de comprendre."
+   },
+   {
+    "from": "3b:6",
+    "to": "3b:11",
+    "title": "Rabbi Yossi ben Dourmaskit auprès de Rabbi Eliézer ; dîme du pauvre en Ammon et Moab pendant la septième année ; tradition du Sinaï et retour de la vue."
+   },
+   {
+    "from": "3b:12",
+    "to": "4a:2",
+    "title": "Baraïta : les signes de perte du discernement ; sortir seul la nuit, dormir au cimetière, déchirer ses habits ou perdre tout ce qu'on reçoit."
+   },
+   {
+    "from": "4a:3",
+    "to": "4a:12",
+    "title": "Femmes, enfant, personne au sexe indéterminé ou double et esclave ; les termes qui fondent les dispenses et l'éducation au pèlerinage."
+   },
+   {
+    "from": "4a:13",
+    "to": "4b:5",
+    "title": "Malade, vieillard et personne incapable de monter à pied ; incirconcis et impur ; paraître devant Dieu et être vu de Lui."
+   },
+   {
+    "from": "4b:6",
+    "to": "4b:10",
+    "title": "Les versets qui font pleurer les sages : éloignement du serviteur, remontrance de Joseph et crainte du jugement ; Samuel cherche l'appui de Moïse."
+   },
+   {
+    "from": "4b:11",
+    "to": "5a:3",
+    "title": "Une mort avant son heure : Rav Bibi et l'ange de la mort ; les deux Myriam confondues et les années ajoutées au sage qui pardonne."
+   },
+   {
+    "from": "5a:4",
+    "to": "5a:17",
+    "title": "Rabbi Yohanan devant les versets du jugement ; confiance dans les justes et témoin divin ; fautes cachées, honte du pauvre et difficultés opposées."
+   },
+   {
+    "from": "5a:18",
+    "to": "5b:6",
+    "title": "Le voilement de la face divine n'efface pas la protection ; Rabbi Yéhochoua ben Hanania face au contradicteur à la cour de César."
+   },
+   {
+    "from": "5b:7",
+    "to": "5b:16",
+    "title": "Les paroles entre époux et le jugement ; pleurs divins dans les lieux cachés, destruction du Temple, exil et abandon de l'étude."
+   },
+   {
+    "from": "5b:17",
+    "to": "5b:23",
+    "title": "Rabbi et Rabbi Hiya visitent un sage aveugle ; bénédiction de celui qui reçoit ses visiteurs ; Rav Idi et le mérite d'un seul jour d'étude."
+   },
+   {
+    "from": "5b:24",
+    "to": "6a:7",
+    "title": "Quel enfant éduquer au pèlerinage ? Le trajet depuis Jérusalem, la mère tenue à la joie et le petit Samuel ; handicap appelé à disparaître."
+   },
+   {
+    "from": "6a:8",
+    "to": "6a:15",
+    "title": "Valeur de l'holocauste de présentation et du sacrifice de fête ; dévotion totale ou double consommation ; offrandes apportées avant le don de la Torah."
+   },
+   {
+    "from": "6a:16",
+    "to": "6b:11",
+    "title": "L'holocauste du désert était-il quotidien ou de pèlerinage ? Enseignement au Sinaï, à la tente et en Moab ; dépouillement et découpe."
+   },
+   {
+    "from": "6b:12",
+    "to": "6b:14",
+    "title": "Bovins ou agneaux dans l'offrande du désert ? Conséquences pour les accents du verset et le vœu d'offrir un sacrifice semblable."
+   },
+   {
+    "from": "6b:15",
+    "to": "7a:13",
+    "title": "La présentation au Temple sans mesure fixée par la Torah ; Rabbi Yohanan et Resh Lakich ; revenir dans la cour avec ou sans nouvelle offrande."
+   },
+   {
+    "from": "7a:14",
+    "to": "7b:2",
+    "title": "Réduire ses visites ou apporter de nombreux sacrifices ? Distinguer expiations et offrandes volontaires ; tous les hommes doivent pouvoir monter ensemble."
+   },
+   {
+    "from": "7b:3",
+    "to": "8a:1",
+    "title": "Michna : holocaustes, sacrifices de joie et de fête ; biens ordinaires ou seconde dîme ; offrandes permises le jour de fête et les jours intermédiaires."
+   },
+   {
+    "from": "8a:2",
+    "to": "8a:8",
+    "title": "Compléter une offrande obligatoire avec la dîme : joindre animaux ou argent ; Hizkiya et Rabbi Yohanan ; première consommation prise sur les biens ordinaires."
+   },
+   {
+    "from": "8a:9",
+    "to": "8b:3",
+    "title": "Accomplir la joie avec des offrandes déjà consacrées ; parts des cohanim ; exclure oiseaux et offrandes de farine ; ne pas mêler fête et mariage."
+   },
+   {
+    "from": "8b:4",
+    "to": "8b:10",
+    "title": "Michna : adapter les offrandes aux ressources et au nombre de convives ; nombreux sacrifices de paix ou holocaustes ; compléter par la dîme."
+   },
+   {
+    "from": "8b:11",
+    "to": "9a:2",
+    "title": "Dix animaux consacrés, cinq offerts le premier jour : peut-on apporter les autres ensuite ? Temps disponible, convives et intention de répartir les offrandes."
+   },
+   {
+    "from": "9a:3",
+    "to": "9a:6",
+    "title": "Michna : rattraper le sacrifice de fête jusqu'au dernier jour ; faute irréparable, enfant né d'une union interdite et sage qui abandonne la Torah."
+   },
+   {
+    "from": "9a:7",
+    "to": "9b:6",
+    "title": "Le huitième jour de Souccot et le rattrapage du premier ; boiteux guéri, impureté et nuit précédant le sacrifice ; Rabbi Yohanan et Rabbi Ochaïa."
+   },
+   {
+    "from": "9b:7",
+    "to": "9b:11",
+    "title": "Ce qui manque et ne peut plus être compté : prière ou Chéma manqués, occasion de mitsva délaissée ; réviser cent fois ou cent une fois."
+   },
+   {
+    "from": "9b:12",
+    "to": "10a:3",
+    "title": "L'épreuve de la pauvreté ; adultère qui interdit une épouse à son mari ; le sage qui quitte la Torah et le passage d'un domaine d'étude à un autre."
+   },
+   {
+    "from": "10a:4",
+    "to": "10a:13",
+    "title": "Michna : déliement des vœux et lois suspendues à peu de texte ; Chmouel tire le pouvoir d'autrui de l'interdiction de délier soi-même sa parole."
+   },
+   {
+    "from": "10a:14",
+    "to": "10b:10",
+    "title": "Chabbat et offrande de fête, montagnes suspendues à un cheveu ; travail réfléchi, excavation nuisible et sens sacrificiel de la célébration."
+   },
+   {
+    "from": "10b:11",
+    "to": "11a:4",
+    "title": "Détournement des biens consacrés : mandant ou messager responsable, souvenir de la consécration, pierre confiée et poutre installée dans une maison."
+   },
+   {
+    "from": "11a:5",
+    "to": "11b:5",
+    "title": "Affections de peau et impureté des tentes ; fondements des dommages, du transport du sang, du bain rituel et des unions interdites ; tous sont corps de la Torah."
+   },
+   {
+    "from": "11b:6",
+    "to": "11b:24",
+    "title": "Michna : limites de l'enseignement des unions interdites, de la Création et du Char ; attention des élèves et questions qu'il ne convient pas de poursuivre."
+   },
+   {
+    "from": "12a:1",
+    "to": "12a:12",
+    "title": "La taille d'Adam avant et après sa faute ; les dix créations du premier jour ; lumière cachée pour les justes et apparition des luminaires."
+   },
+   {
+    "from": "12a:13",
+    "to": "12a:19",
+    "title": "Les dix qualités qui fondent la Création ; Dieu arrête l'expansion du monde ; ciel ou terre créés d'abord ; feu, eau et firmament."
+   },
+   {
+    "from": "12a:20",
+    "to": "12b:3",
+    "title": "Rabbi Ichmaël et Rabbi Akiva discutent les mots de la Création ; sur quoi la terre repose-t-elle ? Colonnes, eaux, souffle et juste, fondement du monde."
+   },
+   {
+    "from": "12b:4",
+    "to": "12b:9",
+    "title": "Deux cieux ou sept cieux ; fonctions de Vilon, Rakia, Chehakim, Zevoul et Maon ; service des anges et mérite de l'étude nocturne."
+   },
+   {
+    "from": "12b:10",
+    "to": "13a:1",
+    "title": "Makhon et Aravot : réserves célestes, âmes, rosée de résurrection et trône de gloire ; obscurité extérieure et lumière intérieure."
+   },
+   {
+    "from": "13a:2",
+    "to": "13a:4",
+    "title": "Limites de la recherche des secrets ; la réponse à l'orgueil de Nabuchodonosor et les distances jusqu'au trône céleste."
+   },
+   {
+    "from": "13a:5",
+    "to": "13a:9",
+    "title": "À qui transmettre les grandes lignes du Char ? Maturité, sagesse et discrétion ; Rav Yossef et les anciens de Poumbedita."
+   },
+   {
+    "from": "13a:10",
+    "to": "13a:13",
+    "title": "Jusqu'où enseigner la vision d'Ézéchiel ? L'enfant consumé par le feu ; Hanania ben Hizkiya défend le livre contre sa mise à l'écart."
+   },
+   {
+    "from": "13a:14",
+    "to": "13b:4",
+    "title": "Le hachmal, les êtres de feu et leur silence ; mouvement des créatures, vent du nord et couronnes liées par l'ange Sandalfon."
+   },
+   {
+    "from": "13b:5",
+    "to": "13b:11",
+    "title": "Isaïe et Ézéchiel devant une même vision ; les faces des créatures, du taureau au chérubin ; ailes diminuées après la destruction du Temple."
+   },
+   {
+    "from": "13b:12",
+    "to": "14a:1",
+    "title": "Nombre des armées célestes et fleuve de feu ; sueur des créatures et sort des méchants ; les générations retranchées avant leur création."
+   },
+   {
+    "from": "14a:2",
+    "to": "14a:6",
+    "title": "Le verset des générations retranchées compris comme bénédiction ; création quotidienne des anges ; apparences du juge et du guerrier, trône et marchepied."
+   },
+   {
+    "from": "14a:7",
+    "to": "14b:1",
+    "title": "Les dix-huit malédictions d'Isaïe ; disparition des maîtres et dirigeants ; jeunes insolents et sages fidèles qui reconnaissent les limites de leur savoir."
+   },
+   {
+    "from": "14b:2",
+    "to": "14b:7",
+    "title": "Rabbi Eléazar ben Arakh expose le Char devant Rabban Yohanan ben Zakkaï ; feu céleste, chant des arbres et enseignement de Rabbi Yéhochoua."
+   },
+   {
+    "from": "14b:8",
+    "to": "14b:9",
+    "title": "Baraïta : les quatre entrés au Pardès ; Ben Azaï, Ben Zoma, Aher et Rabbi Akiva ; avertissement devant les pierres semblables à de l'eau."
+   },
+   {
+    "from": "14b:10",
+    "to": "15a:4",
+    "title": "Les questions posées à Ben Zoma : castration d'un chien et jeune femme enceinte pour le grand prêtre ; sa contemplation des eaux supérieures et inférieures."
+   },
+   {
+    "from": "15a:5",
+    "to": "15a:7",
+    "title": "Aher et la vision de Métatron ; erreur sur les deux pouvoirs, faute et voix qui semble l'exclure du retour ; le nom d'Élicha ben Avouya."
+   },
+   {
+    "from": "15a:8",
+    "to": "15a:11",
+    "title": "Aher dialogue avec Rabbi Meïr : parts du juste et du méchant, Torah comparée à l'or et au verre ; réparer la faute et revenir malgré la voix entendue."
+   },
+   {
+    "from": "15a:12",
+    "to": "15b:2",
+    "title": "Rabbi Meïr suit Aher à cheval le Chabbat ; limite du parcours et invitation au repentir ; les versets récités par les enfants des synagogues."
+   },
+   {
+    "from": "15b:3",
+    "to": "15b:5",
+    "title": "Après la mort d'Aher, Rabbi Meïr puis Rabbi Yohanan interviennent pour lui ; sa fille demande secours à Rabbi au nom de la Torah de son père."
+   },
+   {
+    "from": "15b:6",
+    "to": "15b:11",
+    "title": "Comment Rabbi Meïr apprend-il d'un maître fautif ? Fruit conservé, écorce rejetée ; la Torah du sage ne se souille pas avec ses actes."
+   },
+   {
+    "from": "15b:12",
+    "to": "16a:4",
+    "title": "Doëg, Ahitofel et Aher : grand savoir et cœur corrompu ; chants grecs et livres dissidents ; Rabbi Akiva entre et revient en paix."
+   },
+   {
+    "from": "16a:5",
+    "to": "16a:10",
+    "title": "Baraïta : traits des démons, entre anges et hommes ; traits des hommes, entre anges et animaux ; les questions interdites sur les limites du monde."
+   },
+   {
+    "from": "16a:11",
+    "to": "16a:17",
+    "title": "Respect de la gloire divine : arc-en-ciel, dirigeant et bénédiction des cohanim ; faute cachée, mauvais penchant et témoins des actes de l'homme."
+   },
+   {
+    "from": "16a:18",
+    "to": "16b:2",
+    "title": "Michna : les couples de sages discutent l'imposition des mains le jour de fête ; patriarche et président du tribunal ; Menahem remplacé par Chamaï."
+   },
+   {
+    "from": "16b:3",
+    "to": "16b:9",
+    "title": "Yehouda ben Tabbaï condamne à tort un faux témoin ; Chimon ben Chétah le reprend ; repentir et renoncement à décider seul."
+   },
+   {
+    "from": "16b:10",
+    "to": "17a:1",
+    "title": "Menahem quitte l'étude pour le service royal ; l'interdit rabbinique de s'appuyer sur un animal ; imposition des mains et participation volontaire des femmes."
+   },
+   {
+    "from": "17a:2",
+    "to": "17a:4",
+    "title": "Michna : offrandes et imposition des mains à la fête ; Chavouot un vendredi ou un Chabbat et report des sacrifices ; écarter l'erreur des dissidents."
+   },
+   {
+    "from": "17a:5",
+    "to": "17b:1",
+    "title": "Les sept jours pour rattraper les offrandes de Chavouot ; comparaison avec Pessa'h et Souccot ; obligation de passer la nuit à Jérusalem."
+   },
+   {
+    "from": "17b:2",
+    "to": "18a:1",
+    "title": "Chavouot a-t-il un seul jour de sacrifice ou plusieurs jours de rattrapage ? Compter jours et semaines ; moisson permise après la fête."
+   },
+   {
+    "from": "18a:2",
+    "to": "18a:9",
+    "title": "La fête de la moisson et celle de la récolte ; travail interdit aux jours intermédiaires ; les sages déterminent les jours et les tâches permis."
+   },
+   {
+    "from": "18a:10",
+    "to": "18a:11",
+    "title": "L'éloge funèbre empêché par Rabbi Tarfon au lendemain de Chavouot ; distinguer la fête tombée le dimanche de celle qui tombe le Chabbat."
+   },
+   {
+    "from": "18b:1",
+    "to": "18b:4",
+    "title": "Michna : degrés de pureté pour aliments ordinaires, dîme, terouma, offrandes et eau lustrale ; intention de l'immersion et surveillance des vêtements."
+   },
+   {
+    "from": "18b:5",
+    "to": "18b:11",
+    "title": "Lavage des mains pour la dîme et les aliments ordinaires ; manger ou toucher, pain ou fruits ; Rabbi Meïr et les sages."
+   },
+   {
+    "from": "18b:12",
+    "to": "19a:7",
+    "title": "L'intention dans le lavage et l'immersion des mains ; vague de quarante séa, immersion sans intention et fruits récupérés dans un canal."
+   },
+   {
+    "from": "19a:8",
+    "to": "19a:15",
+    "title": "L'immersion sans intention vaut-elle pour les aliments ordinaires ? Fixer un degré de pureté après être sorti de l'eau, ou tant qu'un pied y demeure."
+   },
+   {
+    "from": "19a:16",
+    "to": "19b:1",
+    "title": "Le bain rituel contenant exactement quarante séa ; deux immersions successives, eau encore sur le corps et lien entre les bassins."
+   },
+   {
+    "from": "19b:2",
+    "to": "20a:4",
+    "title": "Les degrés de la Michna suivent-ils Rabbi Meïr ou les sages ? Aliments ordinaires gardés selon la pureté des offrandes et vêtements des personnes pieuses."
+   },
+   {
+    "from": "20a:5",
+    "to": "20a:12",
+    "title": "Vêtement tombé ou confondu avec un autre ; surveillance adaptée à l'objet et à son niveau de pureté ; panier et cuiller, vin et huile."
+   },
+   {
+    "from": "20a:13",
+    "to": "20b:6",
+    "title": "Les tisserandes interrogées par Rabbi Ichmaël découvrent un contact impur ; oubli de surveillance et vêtement tenu par un ami ou confié aux porteurs."
+   },
+   {
+    "from": "20b:7",
+    "to": "21a:1",
+    "title": "Michna : exigences supplémentaires des offrandes face à la terouma ; immersion des récipients, vêtements, mains, aliments et personnes en attente d'expiation."
+   },
+   {
+    "from": "21a:2",
+    "to": "21b:3",
+    "title": "Immerger un récipient dans un autre : le poids fait-il écran à l'eau ? Défaire, essuyer puis renouer ; les dix ou onze degrés supplémentaires de pureté."
+   },
+   {
+    "from": "21b:4",
+    "to": "22a:9",
+    "title": "Rava : craindre l'immersion d'aiguilles dans un vase à ouverture trop étroite ; paniers, réunion des eaux et purification du récipient extérieur."
+   },
+   {
+    "from": "22a:10",
+    "to": "22a:16",
+    "title": "Pourquoi distinguer offrandes et terouma devant les personnes peu instruites ? Éviter la rupture avec la communauté ; accepter leur témoignage."
+   },
+   {
+    "from": "22a:17",
+    "to": "22b:6",
+    "title": "Emprunter les récipients d'une personne peu instruite ; protection d'une maison contre l'impureté du mort ; Rabbi Yéhochoua reconnaît la raison de Beit Chamaï."
+   },
+   {
+    "from": "22b:7",
+    "to": "22b:13",
+    "title": "Immersion des objets empruntés et confiance accordée à leur propriétaire ; purification du corps, des récipients et délai des troisième et septième jours."
+   },
+   {
+    "from": "22b:14",
+    "to": "22b:19",
+    "title": "Fond, intérieur et prise d'un récipient ; degrés distincts pour la terouma et les offrandes ; les aliments gardés selon la pureté du sacré."
+   },
+   {
+    "from": "22b:20",
+    "to": "23a:2",
+    "title": "Porter un objet souillé par pression avec une offrande ; la sandale tombée dans la jarre ; étendre ou limiter le décret au cas d'origine."
+   },
+   {
+    "from": "23a:3",
+    "to": "23a:6",
+    "title": "Transport des eaux et cendres de la vache rousse sur le Jourdain ; passage en bateau, pont et découverte d'un reste humain ; portée du décret."
+   },
+   {
+    "from": "23a:7",
+    "to": "23b:3",
+    "title": "Objets achevés dans la pureté mais soumis à immersion ; crainte d'une salive restée humide ; le tube destiné à l'eau lustrale et les Sadducéens."
+   },
+   {
+    "from": "23b:4",
+    "to": "23b:6",
+    "title": "Aucune catégorie d'impureté entièrement nouvelle pour la vache rousse ; distinguer les objets faits pour s'asseoir de ceux qu'on utilise autrement."
+   },
+   {
+    "from": "23b:7",
+    "to": "24a:4",
+    "title": "Le récipient réunit son contenu sacré face à l'impureté ; farine, encens, oliban et braises ; source biblique ou mesure des sages."
+   },
+   {
+    "from": "24a:5",
+    "to": "24a:6",
+    "title": "Le quatrième degré rend l'offrande impropre ; preuve par celui qui attend son sacrifice d'expiation ; troisième degré dans la Torah et raisonnement a fortiori."
+   },
+   {
+    "from": "24a:7",
+    "to": "24b:7",
+    "title": "Une main souille-t-elle l'autre ou celle d'un ami ? Main sèche, contact simultané et distinction entre rendre impropre et transmettre l'impureté."
+   },
+   {
+    "from": "24b:8",
+    "to": "24b:11",
+    "title": "Manger un aliment sec avec les mains impures ; faveur accordée aux offrandes et aliments ordinaires associés ; immersion après affliction ou expiation."
+   },
+   {
+    "from": "24b:12",
+    "to": "25a:1",
+    "title": "Michna : confiance dans le vin et l'huile destinés au sacré ; saison des pressoirs et terouma ; une part sacrée dans une jarre et ses récipients."
+   },
+   {
+    "from": "25a:2",
+    "to": "25a:7",
+    "title": "Pourquoi réserver la confiance à la Judée ? Le territoire samaritain sépare la Galilée ; transport sous abri et protection par fermeture hermétique."
+   },
+   {
+    "from": "25a:8",
+    "to": "25b:5",
+    "title": "Vendanges et récolte des olives précoces ou tardives ; jarre reçue hors saison, conservation jusqu'à la saison suivante et partage d'un héritage impur."
+   },
+   {
+    "from": "25b:6",
+    "to": "25b:11",
+    "title": "La part sacrée rend crédible la pureté de toute la jarre ; vérifier un champ funéraire pour Pessa'h permet-il aussi de manger la terouma ?"
+   },
+   {
+    "from": "25b:12",
+    "to": "25b:16",
+    "title": "Confiance dans les jarres vides ou pleines ; vin et huile réservés aux libations ; préparer les récipients soixante-dix jours avant le pressoir."
+   },
+   {
+    "from": "25b:17",
+    "to": "26a:4",
+    "title": "Michna : potiers et acheteurs autour de Modiïn ; limites de la confiance dans les poteries destinées au sacré, petites ou grandes, vides ou pleines."
+   },
+   {
+    "from": "26a:5",
+    "to": "26a:10",
+    "title": "Michna : collecteurs entrés dans une maison et voleurs repentis ; ne pas avoir touché les objets ; Jérusalem et le pèlerinage unissent les degrés de confiance."
+   },
+   {
+    "from": "26a:11",
+    "to": "26a:15",
+    "title": "Michna : jarre ouverte et pâte vendue pendant le pèlerinage ; terminer la vente ou garder pour la fête suivante après le retour des règles habituelles."
+   },
+   {
+    "from": "26a:16",
+    "to": "26b:2",
+    "title": "Michna : purifier la cour du Temple après la fête ; priorité du Chabbat et évacuation des cendres ; récipients de remplacement et surveillance de la table."
+   },
+   {
+    "from": "26b:3",
+    "to": "26b:11",
+    "title": "Table et chandelier du Temple : service continuel et impureté ; montrer aux pèlerins le pain resté chaud ; bois et revêtement du meuble."
+   },
+   {
+    "from": "27a:1",
+    "to": "27a:6",
+    "title": "La table de l'homme remplace l'autel pour l'expiation ; autels de cuivre et d'or, sol ou objets revêtus ; les deux explications de leur pureté."
+   },
+   {
+    "from": "27a:7",
+    "to": "27a:9",
+    "title": "Le feu de la Géhenne n'atteint pas les sages emplis de Torah ; l'autel d'or protège de l'incendie, les mitsvot protègent même les fauteurs d'Israël."
+   }
+  ],
   "bekhorot": [
    {
     "from": "58a:1",
