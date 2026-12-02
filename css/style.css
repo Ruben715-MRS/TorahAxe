@@ -17480,6 +17480,11 @@ body[data-view-profile="religieux"] .league-btn {
 .zm-manual summary, .zm-options summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; color: var(--text-dark); }
 .zm-manual, .zm-options { display: flex; flex-direction: column; gap: 10px; }
 .zm-manual[open], .zm-options[open] { gap: 10px; }
+/* Une flèche après le titre : elle se retourne quand le volet est déplié. */
+.zm-manual summary::after, .zm-options summary::after { content: '▾'; margin-left: 8px; font-size: 14px; color: var(--muted-text); transition: transform 0.2s ease; }
+.zm-manual[open] summary::after, .zm-options[open] summary::after { transform: rotate(180deg); }
+/* Le bouton de validation a sa propre respiration, sous le fuseau horaire. */
+.zm-manual > .btn { margin-top: 16px; }
 .zm-options { padding: 4px 14px 14px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); }
 .zm-datenav { position: relative; display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; }
 .zm-nav-btn { flex: none; width: 30px; height: 40px; border: 0; background: none; color: var(--muted-text); font-size: 26px; line-height: 1; cursor: pointer; }
