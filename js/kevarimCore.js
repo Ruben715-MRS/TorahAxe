@@ -276,6 +276,9 @@
         'Netivot': 'נתיבות', 'Nizhyn': 'ניעזין', 'Novogroudok': 'נובהרדוק', 'Nowy Sącz': 'צאנז', 'Nuremberg': 'נירנברג', 'Ostroh': 'אוסטרהא', 'Ouman': 'אומן',
         'Perpignan': 'פרפיניאן', 'Posen': 'פוזנא', 'Prague': 'פראג', 'Ratisbonne': 'רגנשבורג', 'Rissani': 'ריסאני', 'Sadagora': 'סדיגורה', 'Séville': 'סביליה',
         'Suse': 'שושן', 'Tel Aviv': 'תל אביב', 'Troyes': 'טרויש', 'Varsovie': 'ורשה', 'Volodymyr': 'לודמיר', 'Volozhin': 'וולוז׳ין',
+        'Agouim': 'אגווים', 'Asjen': 'אסג׳ן', 'Taroudant': 'טארודנט', 'Casablanca': 'קזבלנקה', 'Tétouan': 'טטואן', 'Gourrama': 'גורמה', 'Rabat': 'רבאט',
+        'Salé': 'סאלה', 'El Hamma': 'אל-חמה', 'Testour': 'טסטור', 'Tunis': 'תוניס', 'Djerba': 'ג׳רבה', 'Alger': 'אלג׳יר', 'Tlemcen': 'תלמסן',
+        'Constantine': 'קונסטנטין', 'Tripoli': 'טריפולי',
         'Londres': 'לונדון', 'Kiryas Tosh': 'קרית טוש', 'Toronto': 'טורונטו', 'Manaus': 'מנאוס', 'Mexico': 'מקסיקו', 'Buenos Aires': 'בואנוס איירס', 'Moisés Ville': 'מויסס ויל'
     };
 

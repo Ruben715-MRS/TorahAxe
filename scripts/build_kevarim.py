@@ -123,6 +123,23 @@ PLACES = {
     'mexico': ('Mexico (Panteón Israelita)', 19.4326, -99.1332, 'ville'),
     'buenos_aires': ('Buenos Aires (Argentine)', -34.6037, -58.3816, 'ville'),
     'moises_ville': ('Moisés Ville (Argentine)', -31.1833, -61.4833, 'ville'),
+    # Afrique du Nord (Maroc, Tunisie, Algérie, Égypte, Libye). Coordonnées des villes, approximatives (precision « ville »).
+    'agouim': ('Agouim (Timzerit, Haut Atlas)', 31.20, -7.80, 'ville'),
+    'asjen': ('Asjen, près d’Ouazzane', 34.80, -5.62, 'ville'),
+    'taroudant': ('Taroudant (Aghzou n’Bahamou)', 30.4729, -8.8767, 'ville'),
+    'casablanca': ('Casablanca', 33.5731, -7.5898, 'ville'),
+    'tetouan': ('Tétouan', 35.5785, -5.3684, 'ville'),
+    'gourrama': ('Gourrama (Toulal)', 32.10, -4.40, 'ville'),
+    'rabat': ('Rabat', 34.0209, -6.8416, 'ville'),
+    'sale': ('Salé', 34.0531, -6.7985, 'ville'),
+    'el_hamma': ('El Hamma (près de Gabès)', 33.8833, 10.0000, 'ville'),
+    'testour': ('Testour', 36.5466, 9.4524, 'ville'),
+    'tunis': ('Tunis (cimetière du Borgel)', 36.8065, 10.1815, 'ville'),
+    'djerba': ('Djerba', 33.8076, 10.8451, 'ville'),
+    'alger': ('Alger (Bologhine)', 36.7538, 3.0588, 'ville'),
+    'tlemcen': ('Tlemcen', 34.8783, -1.3150, 'ville'),
+    'constantine': ('Constantine', 36.3650, 6.6147, 'ville'),
+    'tripoli': ('Tripoli', 32.8872, 13.1913, 'ville'),
 }
 
 # Ligne du tableur (à partir de 0, sans l'en-tête) -> clé de PLACES. Toute ligne absente n'a pas de point : plusieurs lieux, lieu vague ou inconnu.
@@ -151,6 +168,11 @@ put('berezhany', 200); put('jerusalem', 201); put('brest', 202)
 put('enfield', 203); put('mile_end', 204, 205); put('brady_street', 206); put('kiryas_joel', 207); put('monsey', 208)
 put('brooklyn', 209, 210); put('queens_cimetiere', 211); put('boisbriand', 212); put('toronto', 213); put('manaus', 214)
 put('mexico', 215, 216); put('buenos_aires', 217); put('moises_ville', 218)
+# Ajouts (lignes 219 à 240 du tableur) : Afrique du Nord.
+put('agouim', 219); put('asjen', 220); put('taroudant', 221); put('meknes', 222); put('casablanca', 223); put('tetouan', 224)
+put('gourrama', 225); put('rabat', 226); put('sale', 227); put('el_hamma', 228); put('testour', 229); put('tunis', 230, 231, 232)
+put('djerba', 233); put('alger', 234, 236); put('tlemcen', 235); put('constantine', 237); put('le_caire', 238); put('damanhur', 239)
+put('tripoli', 240)
 # Les lignes 131 (maître vivant, exclu) ne figurent pas ici ; les indices de PLACE_OF suivent le tableur, 131 compris (décalage géré plus bas).
 
 # Ligne -> identifiant dans la chaîne de transmission (js/transmissionCore.js) ; vérifié par tests/kevarimCore.test.js.
