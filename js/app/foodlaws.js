@@ -113,6 +113,17 @@ function foodRender() {
     const todayRow = toolEl('tool-food-today');
     toolClear(todayRow);
     todayRow.classList.toggle('hidden', !inToday);
+    // Lien vers la liste officielle du Consistoire, entre « Liste contemporaine » et ses sous-onglets (ouvert dans un nouvel onglet).
+    const oldLink = document.getElementById('tool-food-consistoire');
+    if (oldLink) oldLink.remove();
+    if (inToday) {
+        const consistoire = foodNode('a', 'final-link food-consistoire', t('tools.food_consistoire_link'));
+        consistoire.id = 'tool-food-consistoire';
+        consistoire.href = 'https://www.consistoire.org/produit/';
+        consistoire.target = '_blank';
+        consistoire.rel = 'noopener noreferrer';
+        todayRow.parentNode.insertBefore(consistoire, todayRow);
+    }
     if (inToday) {
         FOOD_TODAY_TABS.forEach(id => {
             const link = foodNode('button', 'final-link', t('tools.food_tab_' + id));
