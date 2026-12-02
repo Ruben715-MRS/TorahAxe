@@ -26,7 +26,7 @@ let sdIndex = null;
 const sdCache = {};
 // v : version des réglages. En v2, la police par défaut passe de Noto Serif à Frank Ruhl Libre (la seule à avoir un vrai gras) ;
 // un « noto-serif » enregistré avant la v2 n'était que l'ancien défaut, pas un choix : il est remplacé.
-let sdPrefs = { v: 2, size: 2, niqqud: true, sounds: false, menora: true, all: false, fr: false, font: 'frank', heRub: false, jx: true, name: 'adonai', fab: true, hideOff: false, zim: 1, zimForm: 'a', zimWed: false, zimWho: {}, zimCohen: 'one', zimHost: 'm' };
+let sdPrefs = { v: 2, size: 2, niqqud: true, sounds: false, menora: true, all: false, fr: false, font: 'frank', heRub: false, jx: true, name: 'adonai', fab: true, hideOff: false, zim: 1, zimForm: 'a', zimWed: false, zimWho: {}, zimCohen: 'one', zimHost: 'm', alone: false };
 // Polices livrées avec leurs vraies graisses (fonts.css) : le gras y est dessiné par la police, pas simulé par un contour.
 const SD_REAL_BOLD = ['frank'];
 let sdView = { mode: 'home', ids: [], title: '' };
@@ -82,6 +82,7 @@ function sdLoadPrefs() {
         if (p.zimWho && typeof p.zimWho === 'object') Object.keys(SD_ZIM_WHO).concat('meCohen').forEach(k => { if (p.zimWho[k] === true) sdPrefs.zimWho[k] = true; });
         if (p.zimCohen === 'one' || p.zimCohen === 'many') sdPrefs.zimCohen = p.zimCohen;
         if (p.zimHost === 'm' || p.zimHost === 'f') sdPrefs.zimHost = p.zimHost;
+        if (typeof p.alone === 'boolean') sdPrefs.alone = p.alone;
         if (p.zimWho && p.zimWho.cohanim === true) { sdPrefs.zimWho.cohen = true; sdPrefs.zimCohen = 'many'; }      // anciennes cases séparées
         if (p.zimWho && p.zimWho.bhf === true) { sdPrefs.zimWho.bh = true; sdPrefs.zimHost = 'f'; }
         if (p.name === 'source' || p.name === 'adonai') sdPrefs.name = p.name;
@@ -2628,6 +2629,25 @@ function sdTahanounMinyan(bares, i) {
     if (/^ויעבר יהוה על פניו ויקרא/.test(bares[i])) return { from: i, to: i, name: 'Les treize attributs (Vayaavor)' };
     return null;
 }
+// Le réglage « Je prie : avec un minyan / seul », en tête du Tahanoun : seul, les blocs « Avec minyan » sont estompés et marqués « on saute ».
+function sdTahanounControls() {
+    const box = sdEl('div', 'sd-guest-ctrls');
+    const r = sdEl('div', 'sd-guest-row');
+    r.appendChild(sdEl('span', 'sd-guest-lab', 'Je prie'));
+    const seg = sdEl('div', 'sd-seg-btns');
+    seg.setAttribute('role', 'group');
+    seg.setAttribute('aria-label', 'Je prie');
+    [[false, 'Avec un minyan'], [true, 'Seul']].forEach(([v, txt]) => {
+        const b = sdEl('button', '', txt);
+        b.type = 'button';
+        b.setAttribute('aria-pressed', sdPrefs.alone === v ? 'true' : 'false');
+        b.onclick = () => { sdPrefs.alone = v; sdSavePrefs(); sdRerender(); };
+        seg.appendChild(b);
+    });
+    r.appendChild(seg);
+    box.appendChild(r);
+    return box;
+}
 // L'encadré de Halakha du Tahanoun : qui dit quoi, seul ou avec un minyan. Écrit pour l'application.
 function sdTahanounHalakha() {
     const fold = sdEl('details', 'sd-about');
@@ -2654,6 +2674,7 @@ function sdAppendSegs(host, from, to, bares, byHeader, seg, tahan) {
         const tm = tahan ? sdTahanounMinyan(bares, k) : null;
         if (tm) {
             const mb = sdMinyanBox(tm.name);
+            if (sdPrefs.alone) { mb.classList.add('is-skipped'); mb.querySelector('.sd-minyan-tag').appendChild(sdEl('span', 'sd-minyan-skip', 'Seul : on saute')); }
             const last = Math.min(tm.to, to);
             for (let m = k; m <= last; m++) mb.appendChild(seg(m));
             host.appendChild(mb);
@@ -3188,10 +3209,12 @@ function sdRenderSection(section) {
     };
     // Le psaume du jour : celui du jour (et ceux des jours particuliers) en bloc « Aujourd'hui », les autres repliés.
     const psalmDay = /chir-chel-yom/.test(section.id);
+    let tahanCtrl = false;
     let i = 0;
     while (i < trees.length) {
         if (prof.hidden.has(i)) { i++; continue; }       // la version de l'autre profil
         if (i === 0 && banner) { box.appendChild(sdBannerEl(banner)); i++; continue; }
+        if (tahan && !tahanCtrl) { tahanCtrl = true; box.appendChild(sdTahanounControls()); }
         if (mcAt[i]) { out.appendChild(sdMcTable(trees.slice(i, mcAt[i].to + 1))); i = mcAt[i].to + 1; continue; }
         if (section.id === 'birkat-hamazon' && i === 4 && /^אם המסובים שלושה/.test(bares[4]) && /^ברוך אתה/.test(bares[15] || '')) { out.appendChild(sdZimounSefarade()); i = 15; continue; }
         if (bhSection && section.id !== 'birkat-hamazon' && /^שלושה שאכלו/.test(bares[i])) {
