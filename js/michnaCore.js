@@ -76,24 +76,59 @@
     var MARKS = /[֑-ׇ]/g;
     function stripMarks(text) { return String(text || '').replace(MARKS, ''); }
 
-    // Découpe un texte « à la ligne » : une ligne après chaque point, virgule, deux-points ou point-virgule (suivi d'un espace). La ponctuation reste en fin de ligne ;
-    // une ponctuation à l'intérieur d'une parenthèse (une référence comme « (ויקרא כב) ») ne coupe pas. Jamais de ligne vide ; sans ponctuation, une seule ligne.
-    function splitLines(text) {
+    // Où couper « à la ligne » : les positions (dans le texte) où une nouvelle ligne commence, après chaque point, virgule, deux-points, point-virgule, point d'interrogation
+    // ou d'exclamation suivi d'un espace (un guillemet fermant collé à la ponctuation reste sur la ligne). La ponctuation reste en fin de ligne ;
+    // une ponctuation à l'intérieur d'une parenthèse (une référence comme « (ויקרא כב) ») ne coupe pas.
+    function lineBreaks(text) {
+        var s = String(text || '');
         var out = [];
         var depth = 0;
-        var start = 0;
-        var s = String(text || '');
         for (var k = 0; k < s.length; k++) {
             var ch = s.charAt(k);
             if (ch === '(') depth++;
             else if (ch === ')') depth = Math.max(0, depth - 1);
-            else if (depth === 0 && '.,:;'.indexOf(ch) !== -1 && /\s/.test(s.charAt(k + 1))) {
-                out.push(s.slice(start, k + 1).trim());
-                start = k + 1;
+            else if (depth === 0 && '.,:;?!'.indexOf(ch) !== -1) {
+                var j = k + 1;
+                while (j < s.length && '״"”׳\'’'.indexOf(s.charAt(j)) !== -1) j++;
+                if (/\s/.test(s.charAt(j))) { out.push(j); k = j - 1; }
             }
         }
+        return out;
+    }
+
+    // Découpe un texte « à la ligne » en lignes (jamais vides ; sans ponctuation, une seule ligne).
+    function splitLines(text) {
+        var s = String(text || '');
+        var start = 0;
+        var out = lineBreaks(s).map(function (at) { var line = s.slice(start, at).trim(); start = at; return line; });
         out.push(s.slice(start).trim());
         return out.filter(Boolean);
+    }
+
+    // Même découpe pour un texte en morceaux { s, k } (le gras d'un segment du Talmud, par exemple) : des lignes, chacune une liste de morceaux ; la mise en forme de chaque morceau est gardée.
+    function splitLineParts(parts) {
+        var breaks = lineBreaks(parts.map(function (p) { return p.s; }).join(''));
+        var lines = [[]];
+        var pos = 0;
+        var b = 0;
+        parts.forEach(function (part) {
+            var from = 0;
+            while (b < breaks.length && breaks[b] < pos + part.s.length) {
+                lines[lines.length - 1].push({ s: part.s.slice(from, breaks[b] - pos), k: part.k });
+                lines.push([]);
+                from = breaks[b] - pos;
+                b++;
+            }
+            lines[lines.length - 1].push({ s: part.s.slice(from), k: part.k });
+            pos += part.s.length;
+        });
+        return lines.map(function (line, n) {
+            // Les espaces de bout de ligne sautent : la ligne commence au premier mot.
+            var out = line.filter(function (p) { return p.s; });
+            if (n > 0 && out.length) out[0] = { s: out[0].s.replace(/^\s+/, ''), k: out[0].k };
+            if (out.length) out[out.length - 1] = { s: out[out.length - 1].s.replace(/\s+$/, ''), k: out[out.length - 1].k };
+            return out.filter(function (p) { return p.s; });
+        }).filter(function (line) { return line.length; });
     }
 
     // Les résumés de data/michna/resume.json : { sedarim: { <ordre>: phrase }, tractates: { <traité>: { book: phrase, chapters: [phrase par chapitre] } } }.
@@ -116,5 +151,5 @@
         return out;
     }
 
-    return { maskIds: maskIds, summaryOf: summaryOf, hebrewNumber: hebrewNumber, tractates: tractates, find: find, step: step, parseComment: parseComment, stripMarks: stripMarks, splitLines: splitLines };
+    return { maskIds: maskIds, summaryOf: summaryOf, hebrewNumber: hebrewNumber, tractates: tractates, find: find, step: step, parseComment: parseComment, stripMarks: stripMarks, splitLines: splitLines, splitLineParts: splitLineParts };
 }));

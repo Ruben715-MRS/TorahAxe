@@ -143,3 +143,15 @@ test('splitLines : une ligne après chaque ponctuation, sans couper les parenth�
     assert.deepStrictEqual(M.splitLines(''), []);
     assert.strictEqual(M.splitLines(index && 'x. y').length, 2);
 });
+
+test('splitLines : ? et ! coupent, un guillemet fermant reste sur sa ligne', () => {
+    assert.deepStrictEqual(M.splitLines('א ב? ג ד! ה'), ['א ב?', 'ג ד!', 'ה']);
+    assert.deepStrictEqual(M.splitLines('אמר ״ב ג,״ ד ה.'), ['אמר ״ב ג,״', 'ד ה.']);
+});
+
+test('splitLineParts : coupe à travers les morceaux en gras et garde leur mise en forme', () => {
+    const lines = M.splitLineParts([{ s: 'א ב', k: 'b' }, { s: ', ג ד. ה', k: '' }]);
+    assert.deepStrictEqual(lines, [[{ s: 'א ב', k: 'b' }, { s: ',', k: '' }], [{ s: 'ג ד.', k: '' }], [{ s: 'ה', k: '' }]]);
+    assert.deepStrictEqual(M.splitLineParts([{ s: 'א, ', k: 'b' }, { s: 'ב', k: '' }]), [[{ s: 'א,', k: 'b' }], [{ s: 'ב', k: '' }]]);
+    assert.deepStrictEqual(M.splitLineParts([{ s: 'אבג', k: '' }]), [[{ s: 'אבג', k: '' }]]);
+});
