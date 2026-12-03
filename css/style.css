@@ -16232,6 +16232,14 @@ body[data-view-profile="religieux"] .league-btn {
 .hcal-badge.is-next { color: var(--success-text); border-color: var(--success-text); }
 .hcal-feast-body { padding: 8px 12px 12px; }
 .hcal-feast-hebrew { font-weight: 700; }
+/* --- Export vers l'agenda (js/app/ics-export.js) --- */
+.ics-panel > summary { cursor: pointer; font-weight: 700; color: var(--text-dark); min-height: 44px; display: flex; align-items: center; }
+.ics-row { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text-dark); font-size: 15px; }
+.ics-row input[type="checkbox"] { width: 20px; height: 20px; flex: none; }
+.ics-row select { flex: 1; min-width: 0; }
+.ics-note { margin: -4px 0 6px 30px; }
+.ics-button { width: 100%; margin-top: 10px; }
+.ics-status { margin-top: 8px; min-height: 1.2em; }
 .hcal-months { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
 .hcal-month { border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); padding: 10px 12px; }
 .hcal-month .tool-small { margin: 2px 0 4px; }

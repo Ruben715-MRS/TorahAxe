@@ -415,6 +415,8 @@ function hcalFeastsTab(body) {
     hcalYearControls(panel, true);
     if (hcalHabad()) hcalPara(panel, t('tools.hcal_habad_note'), 'tool-small');
     body.appendChild(panel);
+    // Export vers l'agenda (.ics) : le panneau est dans js/app/ics-export.js.
+    if (typeof icsPanel === 'function') body.appendChild(icsPanel({ year: hcalYear, israel: hcalIsrael, habad: hcalHabad() }));
 
     // « À venir » : la première fête qui n'est pas finie, seulement si aujourd'hui est dans l'année affichée.
     const feasts = C.feastsOf(hcalYear, hcalIsrael, hcalHabad());
