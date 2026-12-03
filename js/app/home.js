@@ -795,6 +795,14 @@ function homeActionCard(label, value, action, icon, onclick, count, parashaIndex
     visual.setAttribute('aria-hidden', 'true');
     if (typeof icon !== 'string') {
         visual.appendChild(icon);
+    } else if (icon === 'hanouka') {
+        const lights = hEl('span', 'home-card-hanoukia');
+        for (let i = 0; i < 9; i++) {
+            const stem = hEl('span');
+            stem.style.left = (i * 9.25) + 'px';
+            lights.appendChild(stem);
+        }
+        visual.appendChild(lights);
     } else if (icon === 'parasha') {
         // Indices du catalogue des parachiot, identiques à ceux du calendrier.
         const illustrations = {
