@@ -36327,13 +36327,8 @@
    },
    {
     "from": "2b:9",
-    "to": "3a:2",
-    "title": "L’individu suivant le tribunal est-il exempt ? Attribution à Rabbi Yehouda, avis des Sages et déductions sur la minorité ou la majorité ayant fauté."
-   },
-   {
-    "from": "3a:3",
     "to": "3a:11",
-    "title": "Attribution de l’exemption à Rabbi Meïr : lectures de la baraïta selon la majorité, la participation des juges et les décisions d’un tribunal tribal."
+    "title": "L’individu suivant le tribunal est-il exempt ? Attributions à Rabbi Yehouda ou Rabbi Meïr, avis des Sages et lectures selon la majorité, les juges et les tribus."
    },
    {
     "from": "3a:12",
@@ -36412,13 +36407,8 @@
    },
    {
     "from": "5b:4",
-    "to": "5b:9",
-    "title": "Une seule tribu faute après une décision du grand tribunal : Rabbi Yehouda impose-t-il aussi un sacrifice aux autres tribus ? Preuves et conclusion affirmative."
-   },
-   {
-    "from": "5b:10",
     "to": "5b:13",
-    "title": "Une seule tribu faute après une décision du grand tribunal : obligation selon Rabbi Chimon et identification des Sages de la Michna."
+    "title": "Une seule tribu faute après une décision du grand tribunal : participation des autres tribus selon Rabbi Yehouda et obligation propre selon Rabbi Chimon."
    },
    {
     "from": "5b:14",
@@ -36467,13 +36457,8 @@
    },
    {
     "from": "7b:6",
-    "to": "7b:9",
-    "title": "Erreur sur une partie de la loi : même exigence pour le tribunal, le grand prêtre et l’idolâtrie ; rapprochement des versets sur les « yeux » du public."
-   },
-   {
-    "from": "7b:10",
     "to": "7b:14",
-    "title": "Michna : erreur de décision accompagnée d’un acte involontaire ; règle commune au public et au grand prêtre, y compris pour l’idolâtrie."
+    "title": "Erreur sur une partie de la loi accompagnée d’un acte involontaire : exigences communes au tribunal, au grand prêtre et à l’idolâtrie, fondées sur les versets."
    },
    {
     "from": "7b:15",
@@ -36487,13 +36472,8 @@
    },
    {
     "from": "8a:4",
-    "to": "8a:19",
-    "title": "Michna : faute volontaire passible de retranchement et faute involontaire exigeant un sacrifice expiatoire ; sources pour le public, le dirigeant et le grand prêtre."
-   },
-   {
-    "from": "8a:20",
     "to": "8b:1",
-    "title": "Les versets des sacrifices collectifs visent l’idolâtrie : commandement équivalent à tous les autres et deux premières paroles entendues directement de Dieu."
+    "title": "Michna : faute volontaire passible de retranchement et faute involontaire à sacrifice expiatoire ; sources pour tous les statuts et identification des versets sur l’idolâtrie."
    },
    {
     "from": "8b:2",
@@ -36507,13 +36487,8 @@
    },
    {
     "from": "9a:9",
-    "to": "9a:11",
-    "title": "Michna : tableau des sacrifices du particulier, du dirigeant, du grand prêtre et du tribunal ; idolâtrie, culpabilité certaine ou douteuse et offrande selon les moyens."
-   },
-   {
-    "from": "9a:12",
     "to": "9b:10",
-    "title": "Les règles de Rabbi Chimon sur les offrandes selon les moyens ; exemption du grand prêtre pour l’impureté du Temple et bouc du dirigeant selon Rabbi Eliézer."
+    "title": "Michna : sacrifices selon le statut et la faute ; offrandes selon les moyens, règles de Rabbi Chimon et bouc du dirigeant pour l’impureté du Temple selon Rabbi Eliézer."
    },
    {
     "from": "9b:11",
@@ -36604,6 +36579,41 @@
     "from": "12b:20",
     "to": "13a:7",
     "title": "Michna : priorité du plus fréquent et du plus saint ; sacrifice du grand prêtre avant celui du public, offrandes expiatoires et ordre des autres sacrifices."
+   },
+   {
+    "from": "13a:8",
+    "to": "13a:16",
+    "title": "Michna : priorités pour subsistance, vêtements et rachat des captifs ; parents, maître, sage et roi ; hiérarchie des prêtres et prise en charge d’un mort sans proches."
+   },
+   {
+    "from": "13a:17",
+    "to": "13a:22",
+    "title": "Michna : ordre de priorité selon l’ascendance et primauté du savoir ; un mamzer savant précède un grand prêtre ignorant, convertie et affranchie."
+   },
+   {
+    "from": "13a:23",
+    "to": "13b:1",
+    "title": "Questions sur le chien, le chat et les souris : reconnaissance du maître, oubli lié à la nourriture et dégâts causés par les souris."
+   },
+   {
+    "from": "13b:2",
+    "to": "13b:6",
+    "title": "Baraïta : aliments et habitudes auxquels sont attribués oubli ou retour du savoir ; huile d’olive, vin, parfums et comportements présentés comme nuisibles à l’étude."
+   },
+   {
+    "from": "13b:7",
+    "to": "13b:10",
+    "title": "Baraïta : honneurs à l’entrée du président, du chef du tribunal et du sage ; places des fils de maîtres et retour à sa place après une sortie."
+   },
+   {
+    "from": "13b:11",
+    "to": "14a:2",
+    "title": "Rabban Chimon ben Gamliel distingue les honneurs ; tentative de Rabbi Meïr et Rabbi Nathan de le déposer, exclusion puis retour sous des noms anonymes."
+   },
+   {
+    "from": "14a:3",
+    "to": "14a:7",
+    "title": "Maître érudit ou esprit dialectique : priorité de Rav Yossef et direction de Raba ; choix d’Abayé, vivacité des objections ou lenteur menant à la conclusion."
    }
   ],
   "bekhorot": [
