@@ -278,7 +278,8 @@ const SD_RAYONS = [
         { key: 'g:minha', he: 'מנחה', group: 'minha' },
         { key: 'g:arvit', he: 'ערבית', group: 'arvit' },
         { key: 's:chema-coucher', he: 'על המיטה', ids: ['chema-coucher'] },
-        { key: 'g:hatsot', he: 'חצות', group: 'hatsot' }
+        { key: 'g:hatsot', he: 'חצות', group: 'hatsot' },
+        { key: 's:tikoun-haklali', he: 'תיקון הכללי', ids: ['tikoun-haklali'] }
     ] },
     { id: 'chabbat', he: 'שבת', fr: 'Chabbat', rows: [
         { key: 'g:chabbat-accueil', he: 'קבלת שבת', group: 'chabbat-accueil' },
@@ -309,7 +310,8 @@ const SD_RAYONS = [
         { key: 's:jeune-tora', he: 'קריאה', ids: ['jeune-tora'] },
         { key: 's:selihot-generales', he: 'סליחות', ids: ['selihot-generales'] },
         { key: 't:eikha', he: 'איכה', tanakh: 'lamentations', title: 'Méguilat Eikha (Tich\'a beAv)', desc: 'Dans le Tanakh : le texte, la traduction française, les résumés et le défilement automatique' },
-        { key: 's:deuil', he: 'אבל', ids: ['deuil'] }
+        { key: 's:deuil', he: 'אבל', ids: ['deuil'] },
+        { key: 's:hashkaba', he: 'השכבה', ids: ['hashkaba'] }
     ] },
     { id: 'benedictions', he: 'ברכות', fr: 'Bénédictions', rows: [
         { key: 's:birkat-hamazon', he: 'ברכת המזון', ids: ['birkat-hamazon'] },
