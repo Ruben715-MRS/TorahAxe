@@ -3263,6 +3263,7 @@ function sdRenderSection(section) {
             if (kind) return kind + ' (aujourd\'hui), ' + (i === 1 ? 'l\'officiant dit :' : 'on bénit :');
         }
         if (r && !sdPrefs.all && sdCtx && !sdCtx.flags.hanukkah && /à Hanouka il ne dit que le demi-Kaddich/.test(r)) return r.replace(/ ; à Hanouka il ne dit que le demi-Kaddich/, '');      // Hanouka n'est pas aujourd'hui
+        if (r && !sdPrefs.all && sdCtx && !sdCtx.flags.tishaBav && /Selon l'usage de Jérusalem, à Arvit du 9 Av/.test(r)) return SiddurCore.frWithoutNahem(r);      // « Na'hem » (9 Av) : pas aujourd'hui
         return r && halfHallel && i === 4 ? r.replace('terminer le Hallel', 'lire le Hallel') : r; };
     if (sdPrefs.fr && !frAll) box.appendChild(sdEl('p', 'sd-fr-missing', t('tools.sd_fr_missing')));
     // Un segment du Kaddich (de « Yitgadal » à « Ossé chalom ») : même présentation partout.

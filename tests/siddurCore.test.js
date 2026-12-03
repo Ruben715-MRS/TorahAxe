@@ -290,6 +290,29 @@ test('Hodou : « יְהֹוָה הוּא הָאֱלֹהִים » (dix jours de p
     assert.strictEqual(on(2026, 11, 23), 'off');      // un jour ordinaire
 });
 
+test('Na\'hem (9 Av, Arvit) : un passage replié « pas aujourd\'hui », jusqu\'à « וממשיך : את צמח » ; le « Boné Yérouchalayim » ordinaire reste', () => {
+    const d = JSON.parse(fs.readFileSync(__dirname + '/../data/siddur/arvit-amida.json', 'utf8'));
+    const tree = S.analyseSegment(d.segments[23], { n: 1 });
+    const marker = tree.c.find(k => k.m && k.m.role === 'marker');
+    assert.deepStrictEqual(marker.m.atoms, ['tishaBav']);
+    const body = tree.c.filter(k => k.m && k.m.role === 'body' && k.m.id === marker.m.id);
+    const bodyText = S.stripNiqqud(S.plain(body));
+    assert.ok(/נחם יהוה אלהינו/.test(bodyText));                  // le passage entier
+    assert.ok(/מנחם ציון בבנין ירושלים/.test(bodyText));           // jusqu'à sa conclusion
+    assert.ok(/וממשיך/.test(bodyText));                            // et la consigne « וממשיך : את צמח »
+    assert.ok(!/בונה/.test(bodyText));                             // le « Boné Yérouchalayim » ordinaire est hors du bloc
+    const after = tree.c.filter(k => !k.m || k.m.id !== marker.m.id);
+    assert.ok(/בונה ירושלים/.test(S.stripNiqqud(S.plain(after))));
+});
+
+test('Na\'hem : la traduction française perd le passage hors 9 Av, et garde le reste', () => {
+    const fr = JSON.parse(fs.readFileSync(__dirname + '/../data/siddur/fr/arvit-amida.json', 'utf8')).t['23'][1];
+    const out = S.frWithoutNahem(fr);
+    assert.ok(!/Na'hem|Console, Éternel/.test(out));
+    assert.ok(/Demeure au milieu de Jérusalem/.test(out));
+    assert.ok(out.endsWith('Béni sois-Tu, Éternel, qui bâtis Jérusalem.'));
+});
+
 test('Hallel complet ou demi-Hallel : le drapeau suit les jours de la liste', () => {
     const full = (fixed, israel) => S.contextFor(fixed, !!israel).flags.hallelFull;
     const at = (month, day, y) => CY.hebrewToFixed(y || 5787, month, day);

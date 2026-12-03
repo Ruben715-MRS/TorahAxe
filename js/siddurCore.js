@@ -159,6 +159,19 @@
                 k.m = { id: counter.n++, atoms: refineSeason(cond.atoms, text.slice(text.indexOf(':') + 1)), role: 'self', label: text.slice(0, text.indexOf(':')).trim() };
                 continue;
             }
+            // 9 Av, Arvit : « מנהג ירושלים לומר בערבית של תשעה באב נחם » (sans « : ») annonce tout le passage « Na'hem », jusqu'à « וממשיך : את צמח ».
+            // C'est un bloc replié « pas aujourd'hui » les autres jours ; le « Boné Yérouchalayim » ordinaire qui le suit reste dit.
+            if (!cond.endsWithColon && cond.atoms.length === 1 && cond.atoms[0] === 'tishaBav' && /נחם/.test(text)) {
+                var endAt = -1;
+                for (var f = i + 1; f < kids.length; f++) if (kids[f].t === 'tag' && kids[f].n === 'small' && /^וממשיך/.test(plain(kids[f]).trim())) { endAt = f; break; }
+                if (endAt > i) {
+                    var nahemId = counter.n++;
+                    k.m = { id: nahemId, atoms: cond.atoms, role: 'marker', label: text.trim() };
+                    for (var b = i + 1; b <= endAt; b++) kids[b].m = { id: nahemId, atoms: cond.atoms, role: 'body' };
+                    i = endAt;
+                    continue;
+                }
+            }
             if (!cond.endsWithColon) { k.m = { id: counter.n++, atoms: cond.atoms, role: 'rubric', label: text.trim() }; continue; }
             // Un marqueur qui finit par « : » : son corps est le nœud suivant (une balise <small> qui n'est pas un marqueur), ou la suite du texte
             // jusqu'au marqueur suivant.
@@ -181,6 +194,11 @@
             k.m = { id: id, atoms: atoms, role: 'marker', label: text.trim().replace(/:$/, '') };
             body.forEach(function (b) { b.m = { id: id, atoms: atoms, role: 'body' }; });
         }
+    }
+
+    // La traduction française de l'Arvit (segment « Demeure au milieu de Jérusalem ») contient le passage « Na'hem » du 9 Av : hors 9 Av, on l'ôte, comme on replie le texte.
+    function frWithoutNahem(fr) {
+        return fr.replace(/Selon l'usage de Jérusalem, à Arvit du 9 Av[\s\S]*?Puis on continue : « Fais germer… »\. /, '');
     }
 
     function analyseSegment(html, counter) {
@@ -639,6 +657,6 @@
         RC_SECTIONS: RC_SECTIONS, OCCASIONS: OCCASIONS, OCC_HE: OCC_HE, HALLEL_TAIL_FROM: HALLEL_TAIL_FROM, occasionsOf: occasionsOf, shabbatOccasionsOf: shabbatOccasionsOf, isRoshChodeshWeekday: isRoshChodeshWeekday, officeFor: officeFor,
         fingerprint: fingerprint, parse: parse, splitAtaHoreta: splitAtaHoreta,
         YT_NAMES: YT_NAMES, RANGE_NAMES: RANGE_NAMES, parseRangeId: parseRangeId, yomTovFestival: yomTovFestival, yomTovName: yomTovName, yomTovOffice: yomTovOffice, plain: plain, stripNiqqud: stripNiqqud, conditionOf: conditionOf, analyseSegment: analyseSegment, groups: groups,
-        contextFor: contextFor, mevarchim: mevarchim, evaluate: evaluate, hebrewDayFixed: hebrewDayFixed, notesFor: notesFor, omerSegment: omerSegment, decemberStart: decemberStart, dayPsalm: dayPsalm
+        contextFor: contextFor, mevarchim: mevarchim, evaluate: evaluate, frWithoutNahem: frWithoutNahem, hebrewDayFixed: hebrewDayFixed, notesFor: notesFor, omerSegment: omerSegment, decemberStart: decemberStart, dayPsalm: dayPsalm
     };
 }));
