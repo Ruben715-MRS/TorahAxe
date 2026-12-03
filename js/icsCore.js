@@ -163,5 +163,50 @@
         return { fromFixed: HC.yearInfo(startYear).start, toFixed: HC.yearInfo(startYear + Math.max(1, count) - 1).end };
     }
 
-    return { escapeText: escapeText, foldLine: foldLine, dateValue: dateValue, stampValue: stampValue, events: events, serialize: serialize, rangeOfYears: rangeOfYears };
+    // --- Remettre le fichier à l'appareil -----------------------------------------------------------------------------------------------------
+    // L'utilisateur qui ferme la feuille de partage n'a pas commis d'erreur : on le sait à ce que le plugin ou le navigateur annonce (« Share canceled », AbortError).
+    function isCancel(e) {
+        if (e === undefined || e === null) return false;
+        return /cancel|abort/i.test([e.name, e.message, e.errorMessage, typeof e === 'string' ? e : ''].join(' '));
+    }
+
+    // Où va le fichier, par ordre de préférence :
+    //  1. l'application iOS (Capacitor) : le fichier est écrit dans le cache de l'application (@capacitor/filesystem) puis donné à la feuille de partage d'iOS (@capacitor/share) ;
+    //     un téléchargement par lien ne fonctionne pas dans la WebView de l'application ;
+    //  2. un navigateur qui sait partager un fichier (téléphone) : sa feuille de partage ;
+    //  3. sinon, un téléchargement.
+    // env : { capacitor, navigator, document, URL, Blob, File } (tout est injecté : testable sans appareil). Renvoie 'done', 'cancel' (feuille fermée) ou 'error'.
+    function deliver(env, name, text) {
+        var cap = env.capacitor, plugins = cap && cap.Plugins;
+        var native = false;
+        try { native = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform()); } catch (e) { native = false; }
+        if (native) {
+            var FS = plugins && plugins.Filesystem, Sh = plugins && plugins.Share;
+            if (!(FS && Sh)) return Promise.resolve('error');
+            return Promise.resolve(FS.writeFile({ path: name, data: text, directory: 'CACHE', encoding: 'utf8' }))
+                .then(function (r) { return Sh.share({ title: name, files: [r.uri] }); })
+                .then(function () { return 'done'; }, function (e) { return isCancel(e) ? 'cancel' : 'error'; })
+                .then(function (state) {
+                    // Le fichier du cache n'est plus utile une fois la feuille fermée.
+                    try { Promise.resolve(FS.deleteFile({ path: name, directory: 'CACHE' })).catch(function () { /* déjà parti */ }); } catch (e) { /* rien à retirer */ }
+                    return state;
+                });
+        }
+        var nav = env.navigator, file = null;
+        try { file = new env.File([text], name, { type: 'text/calendar' }); } catch (e) { file = null; }
+        if (file && nav && nav.canShare && nav.share && nav.canShare({ files: [file] })) {
+            return Promise.resolve(nav.share({ files: [file], title: name })).then(function () { return 'done'; }, function (e) { return isCancel(e) ? 'cancel' : 'error'; });
+        }
+        try {
+            var a = env.document.createElement('a');
+            a.href = env.URL.createObjectURL(new env.Blob([text], { type: 'text/calendar;charset=utf-8' }));
+            a.download = name;
+            env.document.body.appendChild(a);
+            a.click();
+            a.remove();
+            return Promise.resolve('done');
+        } catch (e) { return Promise.resolve('error'); }
+    }
+
+    return { escapeText: escapeText, foldLine: foldLine, dateValue: dateValue, stampValue: stampValue, events: events, serialize: serialize, rangeOfYears: rangeOfYears, isCancel: isCancel, deliver: deliver };
 }));

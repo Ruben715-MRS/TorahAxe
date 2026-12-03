@@ -52,22 +52,9 @@ function icsBuild(o) {
     return { text: IcsCore.serialize(list, { calName: t('ics.calname'), nowMs: Date.now() }), count: list.length };
 }
 
-// Remet le fichier à l'appareil : la feuille de partage quand il sait partager un fichier (téléphone), sinon un téléchargement.
+// Remet le fichier à l'appareil (feuille de partage d'iOS dans l'application, sinon celle du navigateur, sinon un téléchargement) : voir IcsCore.deliver.
 function icsDeliver(name, text) {
-    let file = null;
-    try { file = new File([text], name, { type: 'text/calendar' }); } catch (e) { file = null; }
-    if (file && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
-        return navigator.share({ files: [file], title: name }).then(() => true, () => false);
-    }
-    try {
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([text], { type: 'text/calendar;charset=utf-8' }));
-        a.download = name;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        return Promise.resolve(true);
-    } catch (e) { return Promise.resolve(false); }
+    return IcsCore.deliver({ capacitor: window.Capacitor, navigator: navigator, document: document, URL: URL, Blob: Blob, File: typeof File === 'undefined' ? undefined : File }, name, text);
 }
 
 function icsEl(tag, className, text) {
@@ -127,7 +114,7 @@ function icsPanel(ctx) {
             const years = prefs.years === 2 ? 2 : 1;
             const r = icsBuild({ year: ctx.year, israel: ctx.israel, habad: ctx.habad, years: years, feasts: prefs.feasts, roshChodesh: prefs.roshChodesh, shabbat: prefs.shabbat, personal: !!(nPersonal && prefs.personal) });
             const name = 'torahaxe-calendrier-' + ctx.year + (years === 2 ? '-' + (ctx.year + 1) : '') + '.ics';
-            return icsDeliver(name, r.text).then(ok => { status.textContent = ok ? t('ics.done', { file: name, n: r.count }) : t('ics.error'); });
+            return icsDeliver(name, r.text).then(state => { status.textContent = state === 'done' ? t('ics.done', { file: name, n: r.count }) : (state === 'cancel' ? '' : t('ics.error')); });
         }).catch(() => { status.textContent = t('ics.error'); }).then(() => { button.disabled = false; });
     };
     box.appendChild(button);

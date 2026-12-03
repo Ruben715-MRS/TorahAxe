@@ -137,3 +137,92 @@ test('rangeOfYears : de Roch Hachana au dernier jour d\'Elloul de la dernière a
     assert.strictEqual(r.toFixed, fx(2027, 10, 1));
     assert.strictEqual(ICS.rangeOfYears(5787, 2).toFixed, HC.yearInfo(5788).end);
 });
+
+// --- La remise du fichier : application iOS (Capacitor), navigateur qui partage, téléchargement ---------------------------------------------
+class FakeFile { constructor(parts, name, opts) { this.parts = parts; this.name = name; this.type = opts.type; } }
+class FakeBlob { constructor(parts, opts) { this.parts = parts; this.type = opts.type; } }
+function fakeEnv(over) {
+    const calls = { fs: [], share: [], anchor: [], deleted: [] };
+    const doc = {
+        body: { appendChild: el => calls.anchor.push(['append', el.download]) },
+        createElement: () => ({ click() { calls.anchor.push(['click']); }, remove() { calls.anchor.push(['remove']); } })
+    };
+    const env = Object.assign({ capacitor: undefined, navigator: {}, document: doc, URL: { createObjectURL: () => 'blob:x' }, Blob: FakeBlob, File: FakeFile }, over || {});
+    return { env, calls };
+}
+function nativeCap(calls, opts) {
+    opts = opts || {};
+    return {
+        isNativePlatform: () => true,
+        Plugins: {
+            Filesystem: {
+                writeFile: a => { calls.fs.push(a); return Promise.resolve({ uri: 'file:///cache/' + a.path }); },
+                deleteFile: a => { calls.deleted.push(a); return Promise.resolve(); }
+            },
+            Share: { share: a => { calls.share.push(a); return opts.shareError ? Promise.reject(opts.shareError) : Promise.resolve({}); } }
+        }
+    };
+}
+
+test('application iOS : le fichier est écrit dans le cache, partagé par la feuille d\'iOS, puis retiré', async () => {
+    const { env, calls } = fakeEnv();
+    env.capacitor = nativeCap(calls);
+    const state = await ICS.deliver(env, 'torahaxe-calendrier-5787.ics', 'BEGIN:VCALENDAR\r\n');
+    assert.strictEqual(state, 'done');
+    assert.deepStrictEqual(calls.fs, [{ path: 'torahaxe-calendrier-5787.ics', data: 'BEGIN:VCALENDAR\r\n', directory: 'CACHE', encoding: 'utf8' }]);
+    assert.deepStrictEqual(calls.share, [{ title: 'torahaxe-calendrier-5787.ics', files: ['file:///cache/torahaxe-calendrier-5787.ics'] }]);
+    assert.deepStrictEqual(calls.deleted, [{ path: 'torahaxe-calendrier-5787.ics', directory: 'CACHE' }]);
+    assert.deepStrictEqual(calls.anchor, [], 'jamais de téléchargement par lien dans la WebView');
+});
+
+test('application iOS : feuille de partage fermée = « cancel », pas une erreur ; autre échec = « error »', async () => {
+    let r = fakeEnv(); r.env.capacitor = nativeCap(r.calls, { shareError: new Error('Share canceled') });
+    assert.strictEqual(await ICS.deliver(r.env, 'a.ics', 'x'), 'cancel');
+    assert.strictEqual(r.calls.deleted.length, 1, 'le fichier du cache est retiré aussi après une annulation');
+    r = fakeEnv(); r.env.capacitor = nativeCap(r.calls, { shareError: new Error('Unable to share') });
+    assert.strictEqual(await ICS.deliver(r.env, 'a.ics', 'x'), 'error');
+    r = fakeEnv(); r.env.capacitor = nativeCap(r.calls);
+    r.env.capacitor.Plugins.Filesystem.writeFile = () => Promise.reject(new Error('disk full'));
+    assert.strictEqual(await ICS.deliver(r.env, 'a.ics', 'x'), 'error');
+    assert.strictEqual(r.calls.share.length, 0, 'sans fichier écrit, rien n\'est partagé');
+});
+
+test('application iOS sans les plugins (ancienne version native) : « error », pas de téléchargement', async () => {
+    const { env, calls } = fakeEnv();
+    env.capacitor = { isNativePlatform: () => true, Plugins: {} };
+    assert.strictEqual(await ICS.deliver(env, 'a.ics', 'x'), 'error');
+    assert.deepStrictEqual(calls.anchor, []);
+});
+
+test('navigateur sans Capacitor qui sait partager un fichier : sa feuille de partage', async () => {
+    const shared = [];
+    const { env, calls } = fakeEnv({ navigator: { canShare: d => d.files.length === 1, share: d => { shared.push(d); return Promise.resolve(); } } });
+    assert.strictEqual(await ICS.deliver(env, 'a.ics', 'x'), 'done');
+    assert.strictEqual(shared.length, 1);
+    assert.strictEqual(shared[0].files[0].type, 'text/calendar');
+    assert.deepStrictEqual(calls.anchor, []);
+    const abort = fakeEnv({ navigator: { canShare: () => true, share: () => Promise.reject(Object.assign(new Error('x'), { name: 'AbortError' })) } });
+    assert.strictEqual(await ICS.deliver(abort.env, 'a.ics', 'x'), 'cancel');
+});
+
+test('ordinateur (ni Capacitor ni partage de fichier) : téléchargement par un lien', async () => {
+    const { env, calls } = fakeEnv({ navigator: { canShare: () => false } });
+    assert.strictEqual(await ICS.deliver(env, 'torahaxe.ics', 'x'), 'done');
+    assert.deepStrictEqual(calls.anchor, [['append', 'torahaxe.ics'], ['click'], ['remove']]);
+    // Capacitor présent mais pas natif (la page ouverte dans un navigateur) : même chemin
+    const web = fakeEnv({ capacitor: { isNativePlatform: () => false, Plugins: {} }, navigator: {} });
+    assert.strictEqual(await ICS.deliver(web.env, 'torahaxe.ics', 'x'), 'done');
+});
+
+test('un navigateur sans moyen de créer le fichier : « error », sans exception', async () => {
+    const { env } = fakeEnv({ document: { createElement: () => { throw new Error('no dom'); } } });
+    assert.strictEqual(await ICS.deliver(env, 'a.ics', 'x'), 'error');
+});
+
+test('isCancel : reconnaît l\'annulation du plugin et du navigateur', () => {
+    assert.ok(ICS.isCancel(new Error('Share canceled')));
+    assert.ok(ICS.isCancel({ name: 'AbortError' }));
+    assert.ok(ICS.isCancel('cancelled'));
+    assert.ok(!ICS.isCancel(new Error('Unable to share')));
+    assert.ok(!ICS.isCancel(undefined));
+});
