@@ -890,7 +890,7 @@ function genUpdateFocusBar() {
     chrLoadModel().then(model => {
         if (token !== genFocusBarToken) return;
         const button = chrButton(ChronologieCore.forGen(model, id), 'screen-tool-genealogy');
-        if (button) bar.appendChild(button);
+        if (button) { bar.appendChild(button); chrFitButton(button); }
     }).catch(() => {});
 }
 
