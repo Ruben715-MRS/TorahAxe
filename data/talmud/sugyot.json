@@ -30986,6 +30986,56 @@
     "from": "104a:5",
     "to": "104a:8",
     "title": "Paiement de l’excédent de terrain et protection des deux parties : baisse ou hausse de la valeur entre la vente et le règlement, sans avantage indu pour le vendeur."
+   },
+   {
+    "from": "104a:9",
+    "to": "104b:5",
+    "title": "Excédent de terrain restitué comme parcelle autonome : neuf kav au total ou après tolérance calculée pour chaque kor ; jardin devenu champ ou champ devenu jardin."
+   },
+   {
+    "from": "104b:6",
+    "to": "104b:7",
+    "title": "Excédent contigu au champ du vendeur : restitution en terre même pour une petite surface ; effet d’un puits, canal, chemin public ou rangée de palmiers séparant les terrains."
+   },
+   {
+    "from": "104b:8",
+    "to": "104b:8",
+    "title": "Excédent dépassant la tolérance de superficie : restitution de toute la différence, y compris les petites fractions normalement admises, et correction de la formulation de la Michna."
+   },
+   {
+    "from": "104b:9",
+    "to": "105a:1",
+    "title": "Michna : mesure exacte et tolérance énoncées successivement dans une vente ; Ben Nannas retient la dernière formule prononcée."
+   },
+   {
+    "from": "105a:2",
+    "to": "105a:4",
+    "title": "Désaccord des sages avec Ben Nannas : clauses contradictoires et location d’un bain au tarif annuel puis mensuel ; partage du loyer du mois supplémentaire."
+   },
+   {
+    "from": "105a:5",
+    "to": "105b:2",
+    "title": "Clause de superficie la moins favorable à l’acheteur ou dernière formule : position de Chmouel, acquisition progressive des mesures et rôle de la possession dans le doute."
+   },
+   {
+    "from": "105b:3",
+    "to": "105b:5",
+    "title": "Prix exprimé par deux montants incompatibles : pièce puis nombre de petites monnaies, ou ordre inverse ; dernière formule retenue même si elle semble expliquer la première."
+   },
+   {
+    "from": "106a:1",
+    "to": "106a:5",
+    "title": "Michna : terrain vendu par ses repères et limites ; tolérance d’un sixième discutée par Rav Houna et Rav Yehouda, avec comparaison à l’estimation des juges."
+   },
+   {
+    "from": "106a:6",
+    "to": "106b:3",
+    "title": "Terrain connu de l’acheteur mais annoncé plus grand que sa surface réelle : acceptation présumée et chiffre compris comme appréciation de sa valeur."
+   },
+   {
+    "from": "106b:4",
+    "to": "106b:5",
+    "title": "Partage entre frères par tirage au sort : acquisition de tous dès l’attribution d’un premier lot ; comparaison avec le partage de la terre d’Israël et consentement mutuel."
    }
   ],
   "bekhorot": [
