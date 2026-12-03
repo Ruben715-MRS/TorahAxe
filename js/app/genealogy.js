@@ -16,7 +16,7 @@
 const GEN_CARD_W = 132;
 const GEN_COL_STEP = 166;
 const GEN_GAP = 10;
-const GEN_ROW_GAP = 26;
+const GEN_ROW_GAP = 40;
 const GEN_PILE_INDENT = 12;
 const GEN_ZOOMS = [0.4, 0.55, 0.7, 0.85, 1, 1.25];
 const GEN_VIEWS = ['family', 'lines', 'tree'];
@@ -412,7 +412,8 @@ function genRenderTree() {
         if (e.pile) {
             // Une pile : un trait descend le long des cartes, une petite branche va à chacune.
             const first = genBoxes[e.pile[0]], last = genBoxes[e.pile[e.pile.length - 1]];
-            const x1 = a.left + a.w / 2, y1 = a.top + a.h, mid = y1 + GEN_ROW_GAP / 2, sx = first.left - GEN_PILE_INDENT / 2;
+            // Le trait horizontal passe juste au-dessus de la rangée des enfants (pas sous la carte du parent) : sinon il traverse les cartes plus hautes de la même rangée.
+            const x1 = a.left + a.w / 2, y1 = a.top + a.h, mid = first.top - 8, sx = first.left - GEN_PILE_INDENT / 2;
             let d = 'M' + x1 + ' ' + y1 + ' V' + mid + ' H' + sx + ' V' + (last.top + last.h / 2);
             e.pile.forEach(k => { const b = genBoxes[k]; d += ' M' + sx + ' ' + (b.top + b.h / 2) + ' H' + b.left; });
             addPath(d, 'gen-line', false);
@@ -426,7 +427,7 @@ function genRenderTree() {
         const b = genBoxes[e.to];
         let d;
         if (vertical) {
-            const x1 = a.left + a.w / 2, y1 = a.top + a.h, x2 = b.left + b.w / 2, y2 = b.top, mid = y1 + GEN_ROW_GAP / 2;
+            const x1 = a.left + a.w / 2, y1 = a.top + a.h, x2 = b.left + b.w / 2, y2 = b.top, mid = y2 - 8;
             d = 'M' + x1 + ' ' + y1 + ' V' + mid + ' H' + x2 + ' V' + y2;
         } else {
             const x1 = a.left + a.w, y1 = a.top + a.h / 2, x2 = b.left, y2 = b.top + b.h / 2, mid = x1 + (x2 - x1) / 2;
