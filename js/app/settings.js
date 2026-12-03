@@ -62,6 +62,7 @@ function apRender() {
     if (typeof widgetThemeRender === 'function') widgetThemeRender(body);
     profileRender(body);
     ritRender(body);
+    homeCountdownSettingsRender(body);
     if (typeof stCardsRender === 'function') stCardsRender(body);
     if (typeof stRender === 'function') stRender(body);
     rdRender(body);
@@ -69,6 +70,34 @@ function apRender() {
     dtRender(body);
     if (typeof simRender === 'function') simRender(body);
     abRender(body);
+}
+
+const HOME_COUNTDOWN_KEY = 'torahaxe_home_countdown_v1';
+let homeCountdownEnabled = (() => {
+    try { return localStorage.getItem(HOME_COUNTDOWN_KEY) === 'true'; } catch (e) { return false; }
+})();
+
+function homeCountdownSettingsRender(body) {
+    const group = document.createElement('div');
+    group.className = 'settings-group';
+    const title = document.createElement('div');
+    title.className = 'settings-label';
+    title.textContent = 'Accueil';
+    const row = document.createElement('label');
+    row.className = 'settings-check';
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.checked = homeCountdownEnabled;
+    box.onchange = () => {
+        homeCountdownEnabled = box.checked;
+        try { localStorage.setItem(HOME_COUNTDOWN_KEY, String(box.checked)); } catch (e) { /* valable pour cette séance */ }
+        homeRefresh();
+    };
+    const text = document.createElement('span');
+    text.textContent = ' Afficher le compte à rebours de la prière';
+    row.append(box, text);
+    group.append(title, row);
+    body.appendChild(group);
 }
 
 // --- Rite : séfarade ou ashkénaze -------------------------------------------------------------------------------------------------------------------------
@@ -423,7 +452,7 @@ function dtRender(body) {
 }
 
 // --- À propos ----------------------------------------------------------------------------------------------------------------------------------
-const AB_VERSION = '1.0.0';
+const AB_VERSION = '2.0';
 const AB_CREDITS = [
     'Siddour, Tanakh, Targoum Onkelos : Sefaria (domaine public).',
     'Tikkoun : tikkun.io (licence MIT), d\'après l\'API Sefaria.',
@@ -448,7 +477,7 @@ function abRender(body) {
     pv.rel = 'noopener';
     pv.textContent = 'Règles de confidentialité ›';
     box.appendChild(pv);
-    rdGroup(body, 'À propos', box, 'Les contenus halakhiques sont à faire relire par une personne compétente avant toute décision pratique.');
+    rdGroup(body, 'À propos', box);
     contactRender(body);
 }
 /* Message de contact en pied de réglages : même texte que sur HistoriAxe. */

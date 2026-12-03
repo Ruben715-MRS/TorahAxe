@@ -1,6 +1,6 @@
 {
   "name": "torahaxe",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "TorahAxe — L'application de référence pour la vie juive au quotidien (PWA & iOS Native App)",
   "private": true,
   "scripts": {
@@ -15,9 +15,11 @@
   "dependencies": {
     "@capacitor/app": "^8.1.2",
     "@capacitor/core": "^8.5.3",
+    "@capacitor/filesystem": "^8.1.6",
     "@capacitor/haptics": "^8.0.2",
     "@capacitor/ios": "^8.5.3",
     "@capacitor/local-notifications": "^8.3.1",
+    "@capacitor/share": "^8.0.3",
     "@capacitor/splash-screen": "^8.0.2",
     "@capacitor/status-bar": "^8.0.4"
   },
@@ -27,5 +29,8 @@
     "@tailwindcss/forms": "^0.5.11",
     "tailwindcss": "^3.4.19",
     "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "tar": "^8.0.5"
   }
 }

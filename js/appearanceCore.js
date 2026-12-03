@@ -9,7 +9,7 @@
     var WALLPAPERS = ['none', 'sand', 'sky', 'sage', 'slate'];
     var MOTIFS = ['none', 'dots', 'grid', 'meander'];
     var INTENSITIES = ['low', 'medium', 'high'];
-    var DEFAULTS = { theme: 'light', wallpaper: 'none', motif: 'none', intensity: 'medium' };
+    var DEFAULTS = { theme: 'auto', wallpaper: 'none', motif: 'none', intensity: 'medium' };
 
     function pick(v, list, fallback) { return list.indexOf(v) >= 0 ? v : fallback; }
 

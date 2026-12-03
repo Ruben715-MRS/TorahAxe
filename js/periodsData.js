@@ -2,7 +2,7 @@
 // === PÉRIODES ET USAGES : LES DONNÉES (interdits, permissions et obligations propres à certains moments) ===
 // =========================================================================
 // Consommé par js/periodsCore.js (calculs et filtres, testés dans tests/periodsCore.test.js) et js/app/periods.js (l'écran).
-// Treize périodes : Chabbat, Roch ’Hodech, Pessah, Roch Hachana, Souccot, Chavouot, Hanouka, Pourim, les jeûnes mineurs, Tich’a BeAv, la période du Omer, les Trois Semaines (Ben haMétsarim) et Yom Kippour.
+// Les périodes : Chabbat, Roch ’Hodech, Pessah, Roch Hachana, Souccot, Chavouot, Hanouka, Pourim, les jeûnes mineurs, Tich’a BeAv, la période du Omer, les Trois Semaines (Ben haMétsarim), Yom Kippour, Tou Bichvat, Pessah Chéni, Tou BeAv et les jours de mémoire et d’indépendance.
 //
 // Une règle : { id, grp (rubrique), fr (énoncé), st, note, src, rite, sex, review }.
 // Une période : { id, he, fr, sum, lead, src, lead_days, kind, rules, days, phases, until }. `kind` dit comment se calculent ses dates (voir js/periodsCore.js) : « range » (de `from` à `to`, par défaut),
@@ -586,7 +586,10 @@
             days: [
                 { id: 'pu-chouchan', fr: 'Chouchan Pourim (15 Adar)', date: '15 Adar',
                   text: 'À Jérusalem et dans les villes qui étaient entourées d’un mur au temps de Josué, Pourim se fête le 15 Adar. L’application affiche le 14 Adar. Demandez à votre rav si votre ville est concernée.',
-                  src: 'Meguila 2a ; Choulhan Aroukh, Ora’h ’Haïm 688', review: true }
+                  src: 'Meguila 2a ; Choulhan Aroukh, Ora’h ’Haïm 688', review: true },
+                { id: 'pu-katan', fr: 'Pourim Katan (14 Adar I, les années embolismiques)', date: '14 Adar I',
+                  text: 'Les années à deux Adar, le 14 Adar I est un « petit Pourim » : on ne lit pas la Méguila, on ne dit pas « Al hanissim », il n’y a ni michloa’h manot ni matanot laévyonim. On ne jeûne pas, on ne fait pas d’éloge funèbre, on omet Tahanoun, et l’on fait un repas un peu plus festif.',
+                  src: 'Meguila 6b ; Choulhan Aroukh et Rema, Ora’h ’Haïm 697:1', review: true }
             ]
         },
         {
@@ -652,7 +655,7 @@
                 { id: 'tb-assis', grp: 'Autres règles', fr: 'S’asseoir sur une chaise normale', st: 'no',
                   note: 'On s’assoit par terre ou sur un siège bas, comme un endeuillé, jusqu’au milieu du jour.',
                   src: 'Choulhan Aroukh, Ora’h ’Haïm 559:3', review: true },
-                { id: 'tb-travail', grp: 'Autres règles', fr: 'Travailler', st: 'avoid',
+                { id: 'tv-travail', grp: 'Autres règles', fr: 'Travailler', st: 'avoid',
                   note: 'Mieux vaut s’en abstenir au moins jusqu’au milieu du jour.',
                   src: 'Choulhan Aroukh, Ora’h ’Haïm 554:22', review: true },
                 { id: 'tb-tefillin', grp: 'À faire et usages', fr: 'Mettre le talit et les téfilines le matin', st: 'custom',
@@ -694,6 +697,88 @@
                 { id: 'ca-hakafot', grp: 'Simhat Torah', fr: 'Faire les hakafot (tours de la synagogue avec les rouleaux de la Torah), chanter et danser', st: 'custom',
                   note: 'Le soir et le matin (en Israël, aussi le soir qui suit la fête, dans beaucoup de communautés).',
                   src: 'Rema, Ora’h ’Haïm 669:1', review: true }
+            ],
+            days: []
+        },
+        {
+            id: 'toubichvat', he: 'ט״ו בשבט', fr: 'Tou Bichvat',
+            sum: 'Le 15 Chevat : nouvel an des arbres.',
+            lead: 'Le 15 Chevat est le nouvel an des arbres : il fixe l’âge d’un arbre pour les dîmes et pour l’interdit des trois premières années (orla). Ce n’est pas une fête de la Torah : le travail est permis.',
+            src: 'Roch Hachana 2a ; Choulhan Aroukh, Ora’h ’Haïm 131:6 et 572',
+            lead_days: 1, kind: 'feasts', feasts: ['tubichvat'], phases: null,
+            rules: [
+                { id: 'tbv-tahanoun', grp: 'Interdits', fr: 'Dire Tahanoun (supplications), jeûner, faire un éloge funèbre', st: 'no',
+                  note: 'On omet Tahanoun à Chaharit et à Minha, la veille à Minha aussi.',
+                  src: 'Choulhan Aroukh, Ora’h ’Haïm 131:6', review: true },
+                { id: 'tbv-travail', grp: 'Permis', fr: 'Travailler', st: 'ok',
+                  src: 'Choulhan Aroukh, Ora’h ’Haïm 131:6', review: true },
+                { id: 'tbv-fruits', grp: 'Usages', fr: 'Manger des fruits, surtout ceux des sept espèces de la terre d’Israël', st: 'custom',
+                  note: 'Blé, orge, vigne, figuier, grenadier, olivier, datte ; on prend aussi un fruit nouveau et l’on dit la bénédiction qui convient.',
+                  src: 'Deutéronome 8:8 ; usage répandu', review: true },
+                { id: 'tbv-seder', grp: 'Usages', fr: 'Faire un « séder de Tou Bichvat » (fruits, vin, textes)', st: 'custom',
+                  note: 'Usage d’origine kabbalistique, surtout séfarade et ’hassidique.',
+                  src: 'Usage répandu', review: true },
+                { id: 'tbv-planter', grp: 'Usages', fr: 'Planter un arbre', st: 'custom',
+                  src: 'Usage répandu en Israël', review: true }
+            ],
+            days: []
+        },
+        {
+            id: 'pessahcheni', he: 'פסח שני', fr: 'Pessah Chéni',
+            sum: 'Le 14 Iyar : le « second Pessah ».',
+            lead: 'Le 14 Iyar est la date où ceux qui n’avaient pu offrir l’agneau pascal à Pessah (impureté, voyage lointain) pouvaient le faire un mois plus tard. Aujourd’hui, il n’y a plus de sacrifice : le jour garde peu de règles.',
+            src: 'Nombres 9:9-13 ; Pessa’him 93a ; Rema, Ora’h ’Haïm 573:1',
+            lead_days: 1, kind: 'feasts', feasts: ['pessahcheni'], phases: null,
+            rules: [
+                { id: 'pc-tahanoun', grp: 'Interdits', fr: 'Dire Tahanoun', st: 'no',
+                  src: 'Rema, Ora’h ’Haïm 573:1', review: true },
+                { id: 'pc-travail', grp: 'Permis', fr: 'Travailler', st: 'ok',
+                  src: 'Choulhan Aroukh, Ora’h ’Haïm 573', review: true },
+                { id: 'pc-matsa', grp: 'Usages', fr: 'Manger de la matsa', st: 'custom',
+                  note: 'Usage surtout ’hassidique (’Habad en particulier) ; le Omer continue d’être compté chaque soir.',
+                  rite: { sefarade: { note: 'Peu pratiqué chez les séfarades ; suivez l’usage de votre communauté.' } },
+                  src: 'Rema, Ora’h ’Haïm 573:1', review: true }
+            ],
+            days: []
+        },
+        {
+            id: 'toubeav', he: 'ט״ו באב', fr: 'Tou BeAv',
+            sum: 'Le 15 Av : un jour de joie, cinq jours après Tich’a BeAv.',
+            lead: 'Le 15 Av est, avec Yom Kippour, l’un des deux jours les plus joyeux de l’année selon la Michna : les filles de Jérusalem sortaient danser dans les vignes. Il suit de peu le deuil de Tich’a BeAv. Ce n’est pas une fête de la Torah : le travail est permis.',
+            src: 'Taanit 4:8 et 30b-31a ; Choulhan Aroukh, Ora’h ’Haïm 131:6',
+            lead_days: 1, kind: 'feasts', feasts: ['tubeav'], phases: null,
+            rules: [
+                { id: 'ta-tahanoun', grp: 'Interdits', fr: 'Dire Tahanoun, jeûner, faire un éloge funèbre', st: 'no',
+                  src: 'Choulhan Aroukh, Ora’h ’Haïm 131:6', review: true },
+                { id: 'ta-travail', grp: 'Permis', fr: 'Travailler', st: 'ok',
+                  src: 'Choulhan Aroukh, Ora’h ’Haïm 131:6', review: true },
+                { id: 'ta-mariage', grp: 'Usages', fr: 'Choisir ce jour pour des fiançailles ou un mariage', st: 'custom',
+                  note: 'Usage répandu en Israël ; il n’y a pas d’obligation.',
+                  src: 'Taanit 4:8', review: true },
+                { id: 'ta-etude', grp: 'Usages', fr: 'Étudier plus longtemps le soir, les nuits s’allongeant', st: 'custom',
+                  src: 'Usage répandu', review: true }
+            ],
+            days: []
+        },
+        {
+            id: 'yomimisrael', he: 'ימי זיכרון ועצמאות', fr: 'Les jours de mémoire et d’indépendance',
+            sum: 'Yom haChoah, Yom haZikaron, Yom haAtsmaout, Yom Yerouchalaïm.',
+            lead: 'Quatre journées instituées récemment : Yom haChoah (27 Nissan), Yom haZikaron (4 Iyar), Yom haAtsmaout (5 Iyar) et Yom Yerouchalaïm (28 Iyar). Elles ne sont pas dans la Torah et les usages varient beaucoup entre communautés. Le travail y est permis, mais Yom haZikaron et Yom haChoah sont des jours de souvenir.',
+            src: 'Usages récents, instaurés pour la plupart par le Grand Rabbinat d’Israël',
+            lead_days: 1, kind: 'feasts', feasts: ['shoah', 'zikaron', 'atzmaut', 'yerushalayim'], phases: null,
+            rules: [
+                { id: 'yi-travail', grp: 'Permis', fr: 'Travailler', st: 'ok',
+                  src: 'Usage récent', review: true },
+                { id: 'yi-souvenir', grp: 'Usages', fr: 'Se souvenir : bougie, lecture de noms, cérémonies, Kaddich et prières pour les victimes', st: 'custom',
+                  note: 'En Israël, une sirène retentit le matin ; on s’arrête alors en silence.',
+                  src: 'Usage récent', review: true },
+                { id: 'yi-hallel', grp: 'Usages', fr: 'Dire le Hallel (Yom haAtsmaout, Yom Yerouchalaïm)', st: 'custom',
+                  note: 'Usage des communautés sionistes religieuses, souvent avec bénédiction. D’autres le disent sans bénédiction, ou pas du tout.',
+                  rite: { habad: { note: '’Habad ne dit pas le Hallel ce jour-là.' } },
+                  src: 'Usage récent', review: true },
+                { id: 'yi-omer', grp: 'Usages', fr: 'Pendant le Omer : lever ou non les usages de deuil', st: 'custom',
+                  note: 'Selon l’usage de votre communauté ; demandez à votre rav.',
+                  src: 'Usage récent', review: true }
             ],
             days: []
         },

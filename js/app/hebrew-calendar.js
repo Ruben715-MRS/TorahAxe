@@ -106,6 +106,10 @@ function toolHebrewCalendarInit() {
 function hcalRender() {
     const body = toolEl('tool-hcal-body');
     toolClear(body);
+    const personal = hcalEl('button', 'tool-history-chip hcal-personal-dates', 'Dates personnelles ›');
+    personal.type = 'button';
+    personal.onclick = () => openDates('screen-tool-hebrew-calendar');
+    body.appendChild(personal);
     ({ convert: hcalConvertTab, feasts: hcalFeastsTab, months: hcalMonthsTab, rules: hcalRulesTab }[hcalTab])(body);
 }
 
@@ -411,6 +415,8 @@ function hcalFeastsTab(body) {
     hcalYearControls(panel, true);
     if (hcalHabad()) hcalPara(panel, t('tools.hcal_habad_note'), 'tool-small');
     body.appendChild(panel);
+    // Export vers l'agenda (.ics) : le panneau est dans js/app/ics-export.js.
+    if (typeof icsPanel === 'function') body.appendChild(icsPanel({ year: hcalYear, israel: hcalIsrael, habad: hcalHabad() }));
 
     // « À venir » : la première fête qui n'est pas finie, seulement si aujourd'hui est dans l'année affichée.
     const feasts = C.feastsOf(hcalYear, hcalIsrael, hcalHabad());
@@ -431,6 +437,15 @@ function hcalFeastsTab(body) {
         }
     }
 }
+
+// La période de « Périodes et usages » qui correspond à chaque fête du calendrier (les fêtes absentes n'ont pas de bouton).
+const HCAL_FEAST_PERIOD = {
+    rosh: 'roshhachana', kippour: 'kippour', souccot: 'souccot', chemini: 'cheminiatseret', hanouka: 'hanouka', pourim: 'pourim',
+    pessah: 'pessah', omer: 'omer', lagbaomer: 'omer', chavouot: 'chavouot', tichabav: 'tichabav',
+    tubichvat: 'toubichvat', pourimkatan: 'pourim', chouchan: 'pourim', pessahcheni: 'pessahcheni', tubeav: 'toubeav',
+    shoah: 'yomimisrael', zikaron: 'yomimisrael', atzmaut: 'yomimisrael', yerushalayim: 'yomimisrael',
+    guedalia: 'jeunes', tevet10: 'jeunes', esther: 'jeunes', tamouz17: 'jeunes'
+};
 
 function hcalFeastRow(f, isNext) {
     const C = HebrewCalendarCore;
@@ -463,6 +478,14 @@ function hcalFeastRow(f, isNext) {
     // L'événement que la fête rappelle (la sortie d'Égypte, le don de la Torah, la destruction du Temple…), sur la grande frise.
     const chr = hcalEl('div', 'gen-actions');
     content.appendChild(chr);
+    // Les lois et coutumes de la fête : la période correspondante de « Périodes et usages » (avant « Situer dans la chronologie »).
+    const perId = HCAL_FEAST_PERIOD[f.id];
+    if (perId && typeof openPeriod === 'function') {
+        const lois = hcalEl('button', 'btn', t('tools.hcal_laws'));
+        lois.type = 'button';
+        lois.onclick = () => openPeriod(perId, 'screen-tool-hebrew-calendar');
+        chr.appendChild(lois);
+    }
     if (typeof chrAddTargetButton === 'function' && typeof ChronologieCore !== 'undefined') chrAddTargetButton(chr, model => ChronologieCore.forFeast(model, f.id), 'screen-tool-hebrew-calendar');
     details.appendChild(content);
     return details;

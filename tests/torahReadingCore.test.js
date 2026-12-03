@@ -169,3 +169,48 @@ test('Chabbat Hanouka : chaque Chabbat de Hanouka de 46 ans a sa lecture (Israë
     }
     assert.ok(n >= 100, 'Chabbatot vérifiés : ' + n);
 });
+
+test('Yom Tov : la lecture de la Torah (Pessa\'h, Chavouot, Souccot, Chémini Atséret, Sim\'hat Torah), Israël et diaspora', () => {
+    const yt = require('../data/torah/yom-tov.json');
+    const list = (y, m, d, il) => { const rd = R.readingFor(F(y, m, d), il); return [rd, R.aliyot(rd, data, { yomTov: yt })]; };
+    // Pessa'h, jeudi 22 avril 2027 (15 Nissan) : Exode 12:21-51 en cinq montées, maftir Nombres 28:16-25.
+    const [rp, p] = list(2027, 4, 22, false);
+    assert.deepStrictEqual([rp.kind, rp.shabbat], ['yomTov', false]);
+    assert.strictEqual(p.length, 6);
+    assert.deepStrictEqual([p[0].c1, p[0].v1, p[4].c2, p[4].v2], [12, 21, 12, 51]);
+    assert.deepStrictEqual([p[5].book, p[5].c1, p[5].v1, p[5].c2, p[5].v2, p[5].maftir], [4, 28, 16, 28, 25, true]);
+    // 2e jour (diaspora) : Lévitique 22:26-23:44 ; en Israël, ce jour est 'Hol haMoed.
+    assert.strictEqual(list(2027, 4, 23, false)[1][0].book, 3);
+    assert.strictEqual(R.readingFor(F(2027, 4, 23), true).kind, 'cholHamoed');
+    // Chabbat : sept montées et le maftir (Pessa'h 5786 tombait un jeudi ; Souccot 5787 un samedi).
+    const [rs, s] = list(2026, 9, 26, false);
+    assert.deepStrictEqual([rs.shabbat, s.length], [true, 8]);
+    assert.strictEqual(s[7].maftir, true);
+    // Chémini Atséret en diaspora : Deutéronome 14:22 ; Sim'hat Torah : Vézot haBérakha, Béréchit (Hatan Béréchit), maftir ; en Israël, un seul jour : celui de Sim'hat Torah.
+    assert.strictEqual(list(2026, 10, 3, false)[1][0].c1, 14);
+    const [, st] = list(2026, 10, 4, false);
+    assert.deepStrictEqual([st[0].book, st[0].c1, st[6].book, st[6].c1, st[7].maftir], [5, 33, 1, 1, true]);
+    const [ri, il] = list(2026, 10, 3, true);
+    assert.deepStrictEqual([ri.day, il[0].book, il[0].c1], [22, 5, 33]);
+    // Roch Hachana et Yom Kippour : pas de lecture ici. Sans les données : rien.
+    assert.strictEqual(R.readingFor(F(2027, 10, 2), false).kind, 'none');
+    assert.strictEqual(R.aliyot(rp, data, {}), null);
+});
+
+test('Yom Tov : chaque jour de fête de 46 ans (Israël et diaspora) a sa lecture', () => {
+    const yt = require('../data/torah/yom-tov.json');
+    let n = 0;
+    for (const israel of [false, true]) {
+        for (let y = 5785; y <= 5830; y++) {
+            [[ 'Nisan', [15, 16, 21, 22]], ['Sivan', [6, 7]], ['Tishri', [15, 16, 22, 23]]].forEach(([month, days]) => days.forEach(day => {
+                const fixed = CY.hebrewToFixed(y, month, day);
+                const rd = R.readingFor(fixed, israel);
+                if (rd.kind !== 'yomTov') return;
+                const list = R.aliyot(rd, data, { yomTov: yt });
+                assert.ok(list && list.length >= 6 && list[list.length - 1].maftir, JSON.stringify(rd));
+                n++;
+            }));
+        }
+    }
+    assert.ok(n > 500, 'jours vérifiés : ' + n);
+});

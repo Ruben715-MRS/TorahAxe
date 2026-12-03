@@ -11,8 +11,8 @@ const DATA = require('../data/kevarim/kevarim.json');
 const HIL = require('../data/hilloulot/hilloulot.json').entries;
 const E = DATA.entries;
 
-test('le fichier : 202 maîtres, des identifiants uniques, aucun maître vivant', () => {
-    assert.equal(E.length, 202);
+test('le fichier : 244 maîtres, des identifiants uniques, aucun maître vivant', () => {
+    assert.equal(E.length, 244);
     assert.equal(new Set(E.map(e => e.id)).size, E.length);
     assert.ok(!E.some(e => /baba baroukh|baba baruch/i.test(e.fr)), 'Baba Baroukh est vivant : exclu');
     E.forEach(e => {
@@ -127,7 +127,7 @@ test('le GeoJSON : un point par lieu, la couleur du statut le plus sûr', () => 
 });
 
 test('le fond de carte mondial : des terres, sans frontières', () => {
-    const land = require('../data/world-land.json');
+    const land = require('../data/world-land-50.json');
     assert.equal(land.type, 'FeatureCollection');
     assert.ok(land.features.length >= 1);
     assert.ok(land.features.every(f => /Polygon/.test(f.geometry.type)));
@@ -212,4 +212,93 @@ test('le décès : date civile suivie de l\'année juive ; julienne avant 1582 ;
     assert.equal(K.deathLabel(find(/Rambam/)), '13 décembre 1204 julien (4965)');
     assert.equal(K.deathLabel(find(/Yehochoua/)), '26 Nissan (tradition)', 'pas de date civile sans année');
     assert.equal(K.deathLabel(find(/Ketav Sofer/)), '31 décembre 1871 (5632)');
+});
+
+test('les noms sur la carte : le nom court de chaque lieu', () => {
+    assert.equal(K.placeLabel("Ma'arat HaMakhpéla, Hébron"), 'Hébron');
+    assert.equal(K.placeLabel('Kovno (Kaunas, Lituanie)'), 'Kovno');
+    assert.equal(K.placeLabel('Hnativka (Ignatovka), près de Kiev (Ukraine)'), 'Hnativka');
+    assert.equal(K.placeLabel('Nabi Samwil, près de Jérusalem'), 'Nabi Samwil');
+    assert.equal(K.placeLabel("Kfar Cheres / Kifl Haris (Shomron, près d'Ariel)"), 'Kfar Cheres');
+    assert.equal(K.placeLabel('Queens, New York (Ohel)'), 'New York');
+    assert.equal(K.placeLabel('Safed (cimetière ancien)'), 'Safed');
+    // Aucun nom vide ni entre parenthèses pour les lieux du fichier.
+    K.groups(E).forEach(g => assert.ok(/^[^()]+$/.test(K.placeLabel(g.name)), g.name));
+});
+
+test('les noms sur la carte : une étiquette par ville, les plus importantes d\'abord', () => {
+    const c = K.cityLabels(E);
+    assert.equal(c.filter(x => x.name === 'Jérusalem').length, 1, 'les points de Jérusalem (mont des Oliviers, mont Sion, Sanhédria) ne font qu\'un nom');
+    assert.equal(c[0].name, 'Jérusalem');
+    assert.equal(c[0].n, E.filter(e => e.place && K.placeLabel(e.place.name) === 'Jérusalem').length);
+    assert.equal(c.find(x => x.name === 'New York').n, 8, 'New York, Queens, Brooklyn, Kiryas Joel et Monsey');
+    for (let i = 1; i < c.length; i++) assert.ok(c[i].atPoint >= 1);
+    // Un filtre ne laisse que les villes de ses maîtres.
+    const talmud = K.cityLabels(K.filter(E, { era: 'talmud' })).map(x => x.name);
+    assert.ok(talmud.includes('Tibériade') && !talmud.includes('Paris'));
+    // Les pays et les mers ont des coordonnées valides.
+    K.COUNTRIES.concat(K.SEAS).forEach(x => assert.ok(x.name && Math.abs(x.lat) <= 90 && Math.abs(x.lon) <= 180, x.name));
+});
+
+test('les noms sur la carte : jamais deux étiquettes l\'une sur l\'autre', () => {
+    const item = (id, x, y, extra) => Object.assign({ id, w: 40, h: 12, spots: [{ x, y }, { x: x - 60, y }] }, extra);
+    // La seconde tombe sur la première : elle prend sa seconde place.
+    let pos = K.layoutLabels([item('a', 100, 50), item('b', 110, 52)], [], { box: { w: 300, h: 200 } });
+    assert.deepEqual(pos, { a: { x: 100, y: 50 }, b: { x: 50, y: 52 } });
+    // Hors de la carte : cachée.
+    pos = K.layoutLabels([item('a', 280, 50)], [], { box: { w: 300, h: 200 } });
+    assert.deepEqual(pos, { a: { x: 220, y: 50 } });
+    pos = K.layoutLabels([{ id: 'a', w: 40, h: 12, spots: [{ x: 280, y: 50 }] }], [], { box: { w: 300, h: 200 } });
+    assert.deepEqual(pos, {});
+    // Au plus `max` étiquettes.
+    pos = K.layoutLabels([item('a', 10, 10), item('b', 100, 100), item('c', 200, 150)], [], { box: { w: 300, h: 200 }, max: 2 });
+    assert.deepEqual(Object.keys(pos), ['a', 'b']);
+    // Un point (place « soft ») n'arrête qu'une étiquette qui ne peut pas le recouvrir ; celle qui le peut choisit la place qui en recouvre le moins.
+    const dots = () => [{ x: 105, y: 50, w: 10, h: 10, soft: true }, { x: 60, y: 50, w: 10, h: 10, soft: true }, { x: 70, y: 52, w: 10, h: 10, soft: true }];
+    assert.deepEqual(K.layoutLabels([item('a', 100, 50)], dots(), {}), {});
+    assert.deepEqual(K.layoutLabels([item('a', 100, 50, { overSoft: true })], dots(), {}), { a: { x: 100, y: 50 } });
+    // Une place prise par une étiquette (non « soft ») arrête tout le monde.
+    assert.deepEqual(K.layoutLabels([item('a', 100, 50, { overSoft: true })], [{ x: 0, y: 0, w: 300, h: 200 }], {}), {});
+});
+
+test('les noms sur la carte en hébreu : chaque ville des tombeaux, chaque pays et chaque mer', () => {
+    const hebrew = /^[֐-׿][֐-׿ \-׳״]*$/;
+    K.cityLabels(E).forEach(c => assert.ok(hebrew.test(c.he), 'ville sans nom hébreu : ' + c.name));
+    K.COUNTRIES.concat(K.SEAS).forEach(x => assert.ok(hebrew.test(x.he), 'sans nom hébreu : ' + x.name));
+    assert.equal(K.cityLabels(E)[0].he, 'ירושלים');
+    // La table ne garde pas de ville qui n'existe plus dans les données.
+    const names = new Set(K.cityLabels(E).map(c => c.name));
+    Object.keys(K.CITY_HE).forEach(n => assert.ok(names.has(n), 'nom hébreu sans ville : ' + n));
+});
+
+test('frontières : le monde ne redessine pas le Levant (ses tronçons dans la boîte du Levant sont retirés)', () => {
+    const W = require('../data/world-borders.json'), L = require('../data/levant-borders.json');
+    const box = K.bboxOf(L);
+    const cut = K.outsideBox(W, box);
+    const inside = p => p[0] >= box.w && p[0] <= box.e && p[1] >= box.s && p[1] <= box.n;
+    const pts = cut.features[0].geometry.coordinates.flat();
+    assert.equal(pts.some(inside), false, 'aucun point du monde dans la boîte du Levant');
+    assert.ok(pts.length > 0 && pts.length < W.features[0].geometry.coordinates.flat().length, 'le reste du monde est conservé');
+    // Un tronçon qui ne touche pas la boîte reste intact.
+    const tiny = { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'LineString', coordinates: [[0, 0], [1, 1]] } }] };
+    assert.deepEqual(K.outsideBox(tiny, box).features[0].geometry.coordinates, [[[0, 0], [1, 1]]]);
+});
+
+test('deux lieux aux mêmes coordonnées ne forment qu\'un point (le Rabbi de Loubavitch n\'est plus caché sous Rav HaKolel)', () => {
+    const copy = JSON.parse(JSON.stringify(E));
+    K.mergeSamePoints(copy);
+    const g = K.groups(copy);
+    const seen = {};
+    g.forEach(x => { const k = x.lat + ',' + x.lon; assert.ok(!seen[k], 'point en double : ' + x.key); seen[k] = true; });
+    const queens = g.find(x => x.entries.some(e => e.id === 'rebbe-de-loubavitch'));
+    assert.ok(queens.entries.some(e => e.id === 'rav-hakolel'));
+});
+
+test('les zones denses en 1:10 m : mer, terre et côte, sans arête qui fait le tour du monde', () => {
+    const z = require('../data/world-land-10-zones.json');
+    ['sea', 'land', 'coast'].forEach(k => assert.ok(z.features.some(f => f.properties.kind === k), k));
+    const pts = z.features.flatMap(f => JSON.stringify(f.geometry.coordinates).match(/-?\d+\.?\d*,-?\d+\.?\d*/g) || []);
+    assert.ok(pts.length > 1000);
+    // New York est couvert.
+    assert.ok(z.features.some(f => f.properties.zone === 'new-york' && f.properties.kind === 'land'));
 });

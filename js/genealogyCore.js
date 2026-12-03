@@ -236,8 +236,8 @@
     m('yeouch', 'Yéouch', 'יעוש', 'esau', { mother: 'aholibama' });
     m('yalam', 'Yalam', 'יעלם', 'esau', { mother: 'aholibama' });
 
-    // Seïr le Horéen n'est pas un fils de Noé : le texte ne lui donne aucun parent (Gn 36:20). Il est rattaché à Noé pour que l'arbre reste d'un seul tenant (unplaced : ni fratrie, ni génération).
-    m('seir', 'Seïr', 'שעיר', 'noe', { far: true, unplaced: true, unions: [['femme_seir', 'mariage']] });
+    // Seïr le Horéen n'est pas un fils de Téra'h : le texte ne lui donne aucun parent (Gn 36:20). Il vivait du temps des patriarches (sa petite-fille Oholivama épouse Ésaü) : l'arbre le place à la hauteur des fils de Téra'h, en pointillés (unplaced : ni fratrie, ni génération).
+    m('seir', 'Seïr', 'שעיר', 'terah', { far: true, unplaced: true, unions: [['femme_seir', 'mariage']] });
     f('femme_seir', 'La femme de Seïr', 'אשת שעיר', null);
     m('lotan', 'Lotan', 'לוטן', 'seir');
     m('hori', '’Hori', 'חרי', 'lotan');

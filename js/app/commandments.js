@@ -53,16 +53,20 @@ function renderCommandments() {
     const set = CommandmentsCore.getSet(commandmentsSet);
     const tabs = toolEl('tool-commandments-tabs');
     toolClear(tabs);
+    // Le choix de la liste est un menu déroulant (et non une rangée de boutons) : il ne prend qu'une ligne sur l'écran.
+    const pick = document.createElement('select');
+    pick.id = 'tool-commandments-set';
+    pick.className = 'tool-input';
+    pick.setAttribute('aria-label', cmdText('commandments_tabs_aria'));
     CommandmentsCore.SETS.forEach(s => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'tool-history-chip';
-        btn.id = 'tool-commandments-tab-' + s.id;
-        btn.setAttribute('aria-pressed', s.id === set.id ? 'true' : 'false');
-        btn.textContent = s.icon + ' ' + cmdText('commandments_tab_' + s.id);
-        btn.onclick = () => toolCommandmentsPick(s.id);
-        tabs.appendChild(btn);
+        const option = document.createElement('option');
+        option.value = s.id;
+        option.textContent = s.icon + ' ' + cmdText('commandments_tab_' + s.id);
+        option.selected = s.id === set.id;
+        pick.appendChild(option);
     });
+    pick.onchange = () => toolCommandmentsPick(pick.value);
+    tabs.appendChild(pick);
 
     // Le bouton « A / א » : sans objet pour les 613, dont les énoncés sont en français.
     toolEl('tool-commandments-lang').parentNode.classList.toggle('hidden', set.kind === 'list613');
@@ -346,7 +350,7 @@ function update613() {
     });
 }
 
-// La ligne « Sanction : lapidation · karet » d'un commandement des 613 ; « (à vérifier) » quand le classement est moins sûr.
+// La ligne « Sanction : lapidation · karet » d'un commandement des 613.
 function sanctionLine(sanction) {
     const p = document.createElement('p');
     p.className = 'cmd-ref cmd-sanction';
@@ -354,12 +358,7 @@ function sanctionLine(sanction) {
     const label = document.createElement('span');
     label.textContent = cmdText('cmd_sanction_label') + ' : ';
     p.append(label, document.createTextNode(sanction.codes.map(code => cmdText('cmd_sanction_' + code)).join(' · ')));
-    if (sanction.uncertain) {
-        const q = document.createElement('em');
-        q.className = 'cmd-sanction-q';
-        q.textContent = ' (' + cmdText('cmd_sanction_uncertain') + ')';
-        p.appendChild(q);
-    }
+    // `sanction.uncertain` (classement moins sûr, un « ? » dans les données) est une note pour le développeur : jamais affichée.
     return p;
 }
 
@@ -548,6 +547,14 @@ function hallahCalculator() {
 const NIDDA_KEY = 'torahaxe_nidda_v2';
 const NIDDA_KEY_V1 = 'torahaxe_nidda_v1';
 function niddaEmpty() { return { starts: [], last: '', hefsek: '', usage: '', note: false, vestot: false, both: false }; }
+// L'usage du calcul : le choix fait dans le calculateur ('sef', 'ashk', ou 'none' = les deux dates) ; sans choix, celui du rite du profil (Réglages).
+// 'Habad : pas d'usage propre ici, donc les deux dates restent données.
+function niddaUsageNow(data) {
+    if (data.usage === 'none') return '';
+    if (data.usage === 'sef' || data.usage === 'ashk') return data.usage;
+    const rite = typeof riteFull === 'function' ? riteFull() : 'sefarade';
+    return rite === 'ashkenaze' ? 'ashk' : rite === 'sefarade' ? 'sef' : '';
+}
 // Le lieu et les opinions des Zmanim (réglés dans l'écran Zmanim) : ils servent à trouver le jour ou la nuit d'après l'heure. null sans lieu.
 function niddaPlace() {
     try { return typeof zmRead === 'function' ? ZmanimCore.normalizePlace(zmRead(ZM_KEYS.place, null)) : null; } catch (e) { return null; }
@@ -591,17 +598,17 @@ function niddaCalculator() {
     note.textContent = t('nidda.note');
     box.appendChild(h);
 
-    // 1. L'usage : aucun choix imposé. Tant qu'il n'est pas choisi, les deux dates sont données.
+    // 1. L'usage : celui du rite du profil par défaut ; un clic le change, un clic sur le bouton actif donne les deux dates.
     const usageBox = document.createElement('div');
     usageBox.className = 'cmd-nidda-usage segmented';
     usageBox.setAttribute('role', 'group');
     usageBox.setAttribute('aria-label', t('nidda.usage_title'));
     const usageBtns = {};
-    ['ashk', 'sef'].forEach(u => {
+    ['sef', 'ashk'].forEach(u => {
         const b = document.createElement('button');
         b.type = 'button';
         b.textContent = t('nidda.usage_' + u);
-        b.onclick = () => { data.usage = data.usage === u ? '' : u; niddaSave(data); paint(); };
+        b.onclick = () => { data.usage = niddaUsageNow(data) === u ? 'none' : u; niddaSave(data); paint(); };
         usageBtns[u] = b;
         usageBox.appendChild(b);
     });
@@ -733,7 +740,8 @@ function niddaCalculator() {
     const calBlock = document.createElement('div');
     calBlock.className = 'nidda-cal-wrap';
     let calMonth = null;     // { y, m } du mois montré ; null : le mois du début de flux
-    const CAL_GLYPH = { earliest: '▸', hefsek: 'H', tevila: '💧', beinonit: '30', hodesh: 'M', haflagah: 'F' };
+    // Chaque repère a un symbole écrit dans la case : il s'imprime même sans les fonds de couleur (option « Imprimer l'arrière-plan » décochée).
+    const CAL_GLYPH = { nidda: '■', clean: '□', earliest: '▸', hefsek: 'H', tevila: '💧', beinonit: '30', hodesh: 'M', haflagah: 'F' };
     const CAL_KINDS = ['nidda', 'earliest', 'hefsek', 'clean', 'tevila', 'beinonit', 'hodesh', 'haflagah'];
     function paintCalendar(result, vestotResult, startIso) {
         calBlock.textContent = '';
@@ -786,9 +794,17 @@ function niddaCalculator() {
         printBtn.type = 'button';
         printBtn.className = 'tool-history-chip nidda-cal-printbtn';
         printBtn.textContent = t('nidda.cal_print');
+        // Sur téléphone, Safari n'imprime pas depuis ce bouton (rien ne sort) : il est retiré. Le calendrier reste à l'écran.
+        if (window.matchMedia && matchMedia('(pointer: coarse) and (max-width: 700px)').matches) printBtn.style.display = 'none';
         printBtn.onclick = () => {
+            // Le calendrier passe sous <body> le temps de l'impression : dans l'écran qui défile, il sortait de la page imprimée.
+            document.body.appendChild(wrap);
             document.body.classList.add('nidda-printing');
-            const done = () => { document.body.classList.remove('nidda-printing'); window.removeEventListener('afterprint', done); };
+            const done = () => {
+                document.body.classList.remove('nidda-printing');
+                if (calBlock.isConnected) calBlock.appendChild(wrap);
+                window.removeEventListener('afterprint', done);
+            };
             window.addEventListener('afterprint', done);
             try { window.print(); } catch (e) { done(); }
         };
@@ -797,8 +813,9 @@ function niddaCalculator() {
     }
 
     function paint() {
-        Object.keys(usageBtns).forEach(u => { const on = data.usage === u; usageBtns[u].className = on ? 'active' : ''; usageBtns[u].setAttribute('aria-pressed', on ? 'true' : 'false'); });
-        usageHint.textContent = data.usage ? t('nidda.usage_note_' + data.usage) : t('nidda.usage_hint');
+        const usageEff = niddaUsageNow(data);
+        Object.keys(usageBtns).forEach(u => { const on = usageEff === u; usageBtns[u].className = on ? 'active' : ''; usageBtns[u].setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        usageHint.textContent = usageEff ? t('nidda.usage_note_' + usageEff) : t('nidda.usage_hint');
         bothLabel.hidden = !data.vestot;
         // L'heure saisie : le moment trouvé d'après le soleil, ou pourquoi on ne peut pas le trouver.
         const c0 = cur();
@@ -818,7 +835,7 @@ function niddaCalculator() {
             const day = NiddaCore.dayOf(c);
             startIso = day ? day.iso : c.date;
             const lastIso = data.last && day && data.last < day.iso ? day.iso : data.last;
-            const r = NiddaCore.compute(startIso, lastIso || null, { usage: data.usage || null, hefsek: data.hefsek || null });
+            const r = NiddaCore.compute(startIso, lastIso || null, { usage: usageEff || null, hefsek: data.hefsek || null });
             if (!r.ok) line(t('nidda.err_' + r.reason, { date: niddaFr(r.earliest) }));
             else {
                 result = r;

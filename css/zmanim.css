@@ -1,7 +1,7 @@
 /* =========================================================================
    ZMANIM : trois vues (Jour, Chabbat, Semaine) et réglages (js/app/zmanim.js)
-   La carte du jour (.zm-hero), l'arc du soleil, le lieu, le calendrier et la carte
-   Chabbat (.zm-shabbat) restent dans style.css. Les lignes viennent de home.css.
+   Les bases du lieu, du calendrier et des cartes restent dans style.css.
+   La vue Jour adapte ces bases au design « Fil du jour ».
    ========================================================================= */
 
 /* --- Sélecteur de vue --- */
@@ -148,3 +148,246 @@
 .zm-set-rows { padding: 8px; }
 .zm-set-rows .sd-opt { border: 0; border-radius: 10px; box-shadow: none; padding: 6px 8px; background: transparent; }
 .zm-body > .home-section-title { margin-top: 10px; margin-bottom: -4px; }
+
+/* --- Fil du jour : le fond reste celui de l'application et de son thème. --- */
+.zm-panel { padding-inline: 0; }
+#screen-tool-zmanim { padding-inline: 12px; }
+#screen-tool-zmanim .header-title { display: grid; place-items: center; min-height: 44px; margin: 0 0 12px; font-size: 20px; line-height: 1.45; }
+.zm-panel-day { max-width: 366px; padding-block: 0; }
+.zm-day-view { gap: 12px; }
+.zm-day-view .zm-hero { padding: 16px 16px 13px; border-radius: 19px; box-shadow: none; background: radial-gradient(ellipse at 100% 0%, #2a5db0 0%, transparent 68%), linear-gradient(165deg, #001a4b, #0a2766); }
+.zm-hero-top, .zm-hero-dates { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.zm-day-view .zm-hero-greg { min-width: 0; font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.zm-day-view .zm-hero-greg::first-letter { text-transform: uppercase; }
+.zm-day-view .zm-hero-date { margin: 0; font-size: 23px; line-height: 1.2; font-weight: 650; letter-spacing: -.6px; }
+.zm-day-view .zm-hero-he { flex: none; margin: 0; font-size: 17px; }
+.zm-day-view .zm-hero-dates { align-items: baseline; margin-top: 3px; flex-wrap: wrap; }
+.zm-day-view .zm-badges { margin-top: 8px; gap: 5px; }
+.zm-day-view .zm-badge { padding: 2px 8px; font-size: 11px; }
+.zm-day-view .zm-hero-note { margin-top: 8px; font-size: 12px; }
+.zm-hero .zm-placebar { flex: 0 1 auto; width: auto; min-width: 0; max-width: 50%; min-height: 32px; padding: 2px 6px; gap: 5px; border: 0; border-radius: 8px; background: transparent; color: inherit; box-shadow: none; }
+.zm-line-icon { display: inline-block; flex: none; width: 16px; height: 16px; vertical-align: middle; }
+.zm-placebar-icon { display: inline-flex; }
+.zm-hero .zm-placebar-icon .zm-line-icon { width: 13px; height: 13px; }
+.zm-hero .zm-placebar-text strong { display: block; font-size: 12px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zm-hero .zm-placebar-text small { display: none; }
+.zm-hero .zm-placebar-chevron { color: inherit; font-size: 11px; }
+.zm-hero .zm-placebar:focus-visible { outline: 2px solid #fed65b; outline-offset: 3px; }
+.zm-suntrack:empty { display: none; }
+.zm-suntrack { margin: 12px 0 4px; padding-top: 7px; }
+.zm-suntrack-rail { position: relative; height: 2px; margin: 0 0 13px; background: rgba(255,255,255,.3); }
+.zm-suntrack-progress { display: block; height: 100%; width: var(--zm-day-progress); background: #fed65b; }
+.zm-suntrack-sun { position: absolute; top: 50%; left: var(--zm-day-progress); display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #123471; color: #fed65b; box-shadow: 0 0 0 3px rgba(254,214,91,.12); transform: translate(-50%,-50%); }
+.zm-suntrack-sun .zm-line-icon { width: 22px; height: 22px; stroke-width: 1.8; }
+.zm-suntrack-sun path { fill: none; }
+.zm-suntrack-labels { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; color: rgba(255,255,255,.88); }
+.zm-suntrack-labels > span { display: flex; flex-wrap: wrap; gap: 2px 5px; align-items: baseline; }
+.zm-suntrack-labels > span:last-child { justify-content: flex-end; text-align: end; }
+.zm-suntrack-labels b { font-weight: 400; font-variant-numeric: tabular-nums; }
+.zm-day-view .zm-next { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; margin: 0; padding-top: 5px; border: 0; gap: 0 10px; }
+.zm-day-view .zm-next-label { grid-column: 1; font-size: 10px; letter-spacing: 1px; }
+.zm-day-view .zm-next strong { grid-column: 1; font-size: 15px; font-weight: 600; }
+.zm-day-view .zm-next-in { grid-column: 2; grid-row: 1 / 3; margin: 0; font-size: 12px; font-weight: 400; white-space: nowrap; }
+.zm-day-view .zm-next-in::first-letter { text-transform: uppercase; }
+.zm-day-status { display: flex; align-items: center; gap: 5px; margin: 0 3px; font-size: 11px; color: var(--muted-text); }
+.zm-day-view .zm-datenav { min-height: 40px; gap: 2px; }
+.zm-day-view .zm-nav-btn { display: grid; place-items: center; width: 32px; font-size: 20px; color: var(--muted-text); }
+.zm-day-view .zm-datebtn { flex: 0 1 auto; min-height: 40px; padding: 4px 3px; border: 0; background: transparent; }
+.zm-day-view .zm-datebtn strong { font-size: 12px; font-weight: 500; }
+.zm-day-view .zm-datebtn strong::first-letter { text-transform: uppercase; }
+.zm-day-view .zm-datebtn small { display: none; }
+.zm-day-view .zm-today { margin-inline-start: auto; padding: 6px 8px; border-radius: 8px; font-size: 11px; font-weight: 400; }
+.zm-day-view .zm-today:disabled { opacity: 1; }
+.zm-day-view .zm-seg { gap: 3px; border-radius: 12px; }
+.zm-day-view .zm-seg-btn { min-height: 36px; padding: 8px 2px; border-radius: 9px; font-size: 12px; font-weight: 400; }
+.zm-day-view .zm-seg-btn.is-on { font-weight: 650; box-shadow: 0 1px 5px rgba(0,26,75,.05); }
+
+/* Liseré continu et points : la couleur ne porte jamais seule l'état. */
+.zm-day-view .zm-list { padding: 0 0 0 9px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.zm-day-view .zm-list-title { display: flex; align-items: center; gap: 7px; margin: 0; padding: 12px 0 5px; font-size: 10px; letter-spacing: 1.4px; font-weight: 650; }
+.zm-day-view .zm-list-title .zm-line-icon { width: 14px; height: 14px; }
+.zm-day-view .zm-r { position: relative; min-height: 44px; margin-inline-start: 3px; padding: 10px 8px 10px 20px; border: 0; border-inline-start: 1px solid var(--border-soft); align-items: center; }
+.zm-day-view .zm-r::before { content: ''; position: absolute; inset-inline-start: -4px; top: 19px; width: 7px; height: 7px; border-radius: 50%; background: var(--border-soft); }
+.zm-day-view .zm-r-name { font-size: 13px; font-weight: 500; }
+.zm-day-view .zm-r.is-next { border-inline-start-color: var(--home-gold, #96621a); border-radius: 0 13px 13px 0; background: var(--surface); }
+.zm-day-view .zm-r.is-next::before { background: var(--home-gold, #96621a); box-shadow: 0 0 0 4px var(--selected-tint); }
+.zm-r-next-label { display: block; margin-bottom: 1px; font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .7px; color: var(--home-gold, #96621a); }
+.zm-day-view .zm-nowmark { padding: 6px 14px 6px 23px; font-size: 10px; font-weight: 400; letter-spacing: .5px; }
+.zm-day-view .zm-r-times { gap: 7px; }
+.zm-day-view .zm-r-time { gap: 3px; }
+.zm-day-view .zm-r-time b { font-size: 17px; font-weight: 650; }
+.zm-day-view .zm-r.is-past .zm-r-time b { font-weight: 650; }
+.zm-day-view .zm-r-time small { font-size: 9px; font-weight: 500; }
+.zm-day-view .zm-list.is-he { padding-inline: 10px 0; }
+.zm-day-view .zm-list.is-he .zm-r { padding-inline: 20px 10px; }
+.zm-day-view .zm-list.is-he .zm-r.is-next { border-radius: 13px 0 0 13px; }
+.zm-day-view .zm-list.is-he .zm-nowmark { padding-inline: 24px 10px; }
+@media (max-width: 380px) {
+    .zm-day-view .zm-hero { padding: 12px; }
+    .zm-day-view .zm-hero-date { font-size: 19px; }
+    .zm-day-view .zm-hero-he { font-size: 16px; }
+    .zm-day-view .zm-next { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+    .zm-day-view .zm-next-label { grid-column: 1; }
+    .zm-day-view .zm-next strong { font-size: 13px; }
+    .zm-suntrack-labels { gap: 8px; }
+    .zm-suntrack-labels > span { gap: 2px 3px; }
+    .zm-day-view .zm-r { gap: 3px 8px; }
+    .zm-day-view .zm-r-name { font-size: 13px; }
+    .zm-day-view .zm-r-times { gap: 7px; flex-wrap: wrap; }
+    .zm-day-view .zm-r-time { gap: 3px; }
+    .zm-day-view .zm-r-time b { font-size: 16px; }
+}
+@media (pointer: coarse) {
+    .zm-hero .zm-placebar { min-height: 44px; }
+    .zm-day-view .zm-seg-btn { min-height: 44px; }
+}
+
+/* Les repères complémentaires suivent la même hiérarchie que le fil du jour. */
+.zm-day-extra { display: grid; gap: 12px; margin-top: 6px; }
+.zm-extra-title { margin: 0 3px; font-size: 10px; font-weight: 650; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted-text); }
+.zm-info-card { padding: 16px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); }
+.zm-info-title { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--text-dark); font-size: 14px; font-weight: 600; }
+.zm-info-title .zm-line-icon { color: var(--home-gold, #96621a); }
+.zm-info-caption { margin: 6px 0 0; color: var(--muted-text); font-size: 12px; line-height: 1.5; }
+.zm-hours-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0 0; }
+.zm-hours-values > div + div { border-inline-start: 1px solid var(--border-soft); padding-inline-start: 16px; }
+.zm-hours-values dt { font-size: 11px; color: var(--muted-text); overflow-wrap: anywhere; }
+.zm-hours-values dd { margin: 3px 0 0; font-size: 23px; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--text-dark); }
+.zm-day-extra .zm-levana { gap: 0; }
+.zm-levana-range { display: grid; gap: 0; margin-top: 14px; }
+.zm-levana-range > div { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 0 0 14px 18px; margin-inline-start: 3px; border-inline-start: 1px solid var(--border-soft); }
+.zm-levana-range > div:last-child { padding-bottom: 0; }
+.zm-levana-range > div::before { content: ''; position: absolute; inset-inline-start: -4px; top: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--home-gold, #96621a); }
+.zm-levana-range small { color: var(--muted-text); font-size: 11px; }
+.zm-levana-range strong { font-size: 16px; font-weight: 600; }
+.zm-info-help { margin-top: 14px; border-top: 1px solid var(--border-soft); padding-top: 4px; }
+.zm-info-help summary, .zm-info-note summary { min-height: 40px; display: flex; align-items: center; gap: 8px; list-style: none; cursor: pointer; color: var(--text-dark); font-size: 12px; font-weight: 500; }
+.zm-info-help summary::after, .zm-info-note summary::after { content: '⌄'; margin-inline-start: auto; color: var(--muted-text); }
+.zm-info-help[open] summary::after, .zm-info-note[open] summary::after { content: '⌃'; }
+.zm-info-help summary::-webkit-details-marker, .zm-info-note summary::-webkit-details-marker { display: none; }
+.zm-info-help p, .zm-info-full { margin: 4px 0 0; color: var(--muted-text); font-size: 12px; line-height: 1.6; }
+.zm-info-note { margin: 0 3px; padding-top: 4px; border-top: 1px solid var(--border-soft); }
+.zm-info-note .zm-info-caption { display: block; margin-top: 0; }
+.zm-info-note .zm-info-full { display: none; }
+.zm-info-note[open] .zm-info-full { display: block; }
+.zm-info-note-label { flex: 1; }
+.zm-info-note summary .zm-line-icon { color: var(--muted-text); }
+.zm-info-help summary:focus-visible, .zm-info-note summary:focus-visible { outline: 2px solid var(--home-gold, #96621a); outline-offset: 3px; border-radius: 4px; }
+.zm-day-extra[dir="rtl"] .zm-levana-range > div { padding-inline: 18px 0; }
+
+/* Chabbat — « Deux temps », avec les mêmes surfaces que la vue Jour. */
+.zm-shabbat-view { gap: 14px; }
+.zm-shabbat-hero { padding: 16px; border-radius: 19px; box-shadow: none; background: radial-gradient(ellipse at 100% 0%, #2a5db0, transparent 68%), linear-gradient(165deg, #001a4b, #0a2766); }
+.zm-shabbat-hero .zm-hero-top { margin-bottom: 12px; }
+.zm-shabbat-hero .zm-hero-greg { min-width: 0; font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.zm-shabbat-hero .zm-hero-dates { align-items: baseline; flex-wrap: wrap; }
+.zm-shabbat-hero .zm-hero-date { min-width: 0; margin: 0; font-size: 24px; line-height: 1.2; font-weight: 650; letter-spacing: -.6px; }
+.zm-shabbat-hero .zm-hero-he { margin: 0; font-size: 19px; }
+.zm-shabbat-range { margin: 5px 0 0; font-size: 12px; line-height: 1.5; color: rgba(255,255,255,.8); }
+.zm-shabbat-view .zm-datenav { min-height: 40px; gap: 2px; }
+.zm-shabbat-view .zm-nav-btn { display: grid; place-items: center; width: 32px; font-size: 20px; color: var(--muted-text); }
+.zm-shabbat-view .zm-datebtn { flex: 0 1 auto; min-height: 40px; padding: 4px 3px; border: 0; background: transparent; }
+.zm-shabbat-view .zm-datebtn strong { font-size: 12px; font-weight: 500; }
+.zm-shabbat-view .zm-datebtn strong::first-letter { text-transform: uppercase; }
+.zm-shabbat-view .zm-datebtn small { display: none; }
+.zm-shabbat-view .zm-today { margin-inline-start: auto; padding: 6px 8px; border-radius: 8px; font-size: 11px; font-weight: 400; }
+.zm-shabbat-view .zm-today:disabled { opacity: 1; }
+.zm-shabbat-view .zm-seg { gap: 3px; border-radius: 12px; }
+.zm-shabbat-view .zm-seg-btn { min-height: 36px; padding: 8px 2px; border-radius: 9px; font-size: 12px; font-weight: 400; }
+.zm-shabbat-view .zm-seg-btn.is-on { font-weight: 650; box-shadow: 0 1px 5px rgba(0,26,75,.05); }
+.zm-shabbat-section { display: flex; align-items: center; gap: 7px; padding-top: 4px; }
+.zm-shabbat-section .zm-line-icon { width: 14px; height: 14px; }
+.zm-shabbat-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.zm-shabbat-tile { min-width: 0; padding: 16px 13px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); }
+.zm-shabbat-tile > .zm-line-icon { display: block; width: 21px; height: 21px; margin-bottom: 12px; color: var(--home-gold, #96621a); }
+.zm-shabbat-when { margin: 0; font-size: 11px; color: var(--muted-text); text-transform: capitalize; }
+.zm-shabbat-tile h4 { margin: 5px 0 8px; font-size: 13px; font-weight: 500; color: var(--text-dark); }
+.zm-shabbat-time { display: block; margin-bottom: 9px; font-size: 32px; line-height: 1.2; font-weight: 650; letter-spacing: -.6px; font-variant-numeric: tabular-nums; color: var(--primary-blue); }
+:root[data-theme="dark"] .zm-shabbat-time { color: #a4c6ff; }
+.zm-shabbat-caption { margin: 0; font-size: 11px; line-height: 1.5; color: var(--muted-text); }
+.zm-shabbat-tam { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 3px; border-bottom: 1px solid var(--border-soft); font-size: 12px; color: var(--muted-text); }
+.zm-shabbat-tam strong { font-size: 18px; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--text-dark); }
+.zm-shabbat-view .zm-shabbat-rows { overflow: hidden; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); box-shadow: none; }
+.zm-shabbat-rows .home-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 68px; padding: 12px 14px; border: 0; border-radius: 0; background: transparent; box-shadow: none; text-align: start; }
+.zm-shabbat-rows .home-row + .home-row { border-top: 1px solid var(--border-soft); }
+.zm-reading-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: var(--home-gold, #96621a); background: var(--selected-tint); }
+.zm-shabbat-rows .home-row .fr { font-size: 13px; font-weight: 600; }
+.zm-shabbat-rows .home-row .desc { margin-top: 3px; font-size: 11px; line-height: 1.5; color: var(--muted-text); overflow-wrap: anywhere; }
+.zm-shabbat-rows .home-row .chev { color: var(--muted-text); font-size: 18px; font-weight: 400; }
+.zm-shabbat-rows[dir="rtl"] .chev { transform: rotate(180deg); }
+.zm-shabbat-hero[dir="rtl"] .zm-placebar { text-align: right; }
+@media (max-width: 360px) {
+    .zm-shabbat-hero { padding: 14px; }
+    .zm-shabbat-hero .zm-hero-date { font-size: 22px; }
+    .zm-shabbat-time { font-size: 28px; }
+}
+@media (pointer: coarse) {
+    .zm-shabbat-view .zm-seg-btn { min-height: 44px; }
+}
+
+/* Semaine — « Panorama » : comparaison, sélection et détail dans la même vue. */
+.zm-week-view { gap: 14px; }
+.zm-week-hero { padding: 16px; border-radius: 19px; box-shadow: none; background: radial-gradient(ellipse at 100% 0%, #2a5db0, transparent 68%), linear-gradient(165deg, #001a4b, #0a2766); }
+.zm-week-hero .zm-hero-top { margin-bottom: 12px; }
+.zm-week-hero .zm-hero-greg { min-width: 0; font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.zm-week-hero .zm-hero-date { margin: 0; font-size: 23px; line-height: 1.2; font-weight: 650; letter-spacing: -.6px; }
+.zm-week-subtitle { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; margin-top: 6px; font-size: 11px; color: rgba(255,255,255,.8); }
+.zm-week-subtitle .zm-hero-he { margin: 0; font-size: 15px; }
+.zm-week-view .zm-week-nav { gap: 8px; justify-content: space-between; }
+.zm-week-view .zm-week-navbtn { min-height: 40px; padding: 6px 3px; font-size: 11px; font-weight: 400; color: var(--text-dark); }
+.zm-week-view .zm-week-navbtn:disabled { opacity: .4; cursor: default; }
+.zm-week-view .zm-week-current { padding-inline: 8px; border-radius: 8px; background: var(--selected-tint); }
+.zm-week-view .zm-seg { gap: 3px; border-radius: 12px; }
+.zm-week-view .zm-seg-btn { min-height: 36px; padding: 8px 2px; border-radius: 9px; font-size: 12px; font-weight: 400; }
+.zm-week-view .zm-seg-btn.is-on { font-weight: 650; box-shadow: 0 1px 5px rgba(0,26,75,.05); }
+.zm-week-view .zm-week-wrap { overflow: hidden; border-radius: 16px; box-shadow: none; }
+.zm-week-view .zm-week { table-layout: fixed; font-size: 12px; }
+.zm-week-view .zm-week th { padding: 7px 3px 6px; font-size: 10px; font-weight: 500; text-align: center; vertical-align: bottom; text-transform: none; letter-spacing: 0; }
+.zm-week-view .zm-week th > span { display: flex; align-items: center; justify-content: center; min-height: 14px; line-height: 14px; }
+.zm-week-view .zm-week th:first-child > span { justify-content: flex-start; }
+.zm-week-view .zm-week th:first-child { width: 24%; padding-inline-start: 12px; text-align: start; }
+.zm-week-view .zm-week th .zm-line-icon { display: block; width: 13px; height: 13px; margin-inline: auto; margin-bottom: 3px; }
+.zm-week-view .zm-week td { padding: 0 3px; text-align: end; font-weight: 500; }
+.zm-week-view .zm-week td:first-child { padding-inline-start: 12px; text-align: start; }
+.zm-week-view .zm-week th:last-child, .zm-week-view .zm-week td:last-child { padding-inline-end: 10px; }
+.zm-week-view .zm-week-day { width: 100%; min-height: 53px; padding: 8px 0; }
+.zm-week-view .zm-week-day strong { font-size: 12px; font-weight: 600; text-transform: capitalize; }
+.zm-week-view .zm-week-day small { font-size: 10px; margin-top: 1px; overflow-wrap: anywhere; }
+.zm-week-view .zm-week tr.is-today:not(.is-selected) td { background: transparent; }
+.zm-week-view .zm-week tr.is-today.lvl-yomtov:not(.is-selected) td { background: rgba(254,214,91,.16); }
+.zm-week-view .zm-week tr.is-shabbat td { color: var(--text-dark); font-weight: 500; }
+.zm-week-view .zm-week tr.is-shabbat .zm-week-day strong { color: var(--home-gold, #96621a); }
+.zm-week-view .zm-week tr.is-shabbat td:first-child { box-shadow: inset 3px 0 0 var(--home-gold, #96621a); }
+.zm-week-view .zm-week tr.is-selected td { background: var(--selected-tint); color: var(--primary-blue); }
+.zm-week-view .zm-week tr.is-selected .zm-week-day { color: var(--primary-blue); }
+.zm-week-view .zm-week tr.zm-week-note td { padding: 0 12px 9px; border-top: 0; font-size: 11px; line-height: 1.5; font-weight: 400; text-align: start; color: var(--home-gold, #96621a); overflow-wrap: anywhere; }
+.zm-week-detail { padding: 15px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); }
+.zm-week-detail-top { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; }
+.zm-week-detail-top h4 { margin: 0; font-size: 14px; font-weight: 600; text-transform: capitalize; }
+.zm-week-detail-top > span { font-size: 11px; color: var(--muted-text); }
+.zm-week-detail-sub { margin: 3px 0 0; color: var(--muted-text); font-size: 11px; line-height: 1.5; }
+.zm-week-values { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin: 14px 0 0; }
+.zm-week-values dt { font-size: 10px; color: var(--muted-text); margin-bottom: 3px; }
+.zm-week-values dd { margin: 0; font-size: 16px; font-weight: 650; letter-spacing: -.3px; font-variant-numeric: tabular-nums; color: var(--text-dark); }
+.zm-week-all { display: block; min-height: 40px; margin: 10px 0 -7px; padding: 6px 0; border: 0; background: none; color: var(--text-dark); font: inherit; font-size: 12px; cursor: pointer; }
+.zm-week-shabbat { display: flex; align-items: flex-start; gap: 9px; padding: 12px 13px; border: 0; border-radius: 12px; background: color-mix(in srgb, #fed65b 13%, var(--surface)); color: var(--home-gold, #96621a); text-align: start; font: inherit; cursor: pointer; }
+.zm-week-shabbat > .zm-line-icon { margin-top: 1px; }
+.zm-week-shabbat strong { display: block; font-size: 12px; font-weight: 600; }
+.zm-week-shabbat small { display: block; margin-top: 3px; font-size: 11px; line-height: 1.5; }
+.zm-week-shabbat small b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.zm-week-all:focus-visible, .zm-week-shabbat:focus-visible, .zm-week-view .zm-week-navbtn:focus-visible { outline: 2px solid var(--home-gold, #96621a); outline-offset: 3px; border-radius: 6px; }
+:root[data-theme="dark"] .zm-week-view .zm-week tr.is-selected td, :root[data-theme="dark"] .zm-week-view .zm-week tr.is-selected .zm-week-day { color: #a4c6ff; }
+@media (max-width: 360px) {
+    .zm-week-hero { padding: 14px; }
+    .zm-week-hero .zm-hero-date { font-size: 21px; }
+    .zm-week-view .zm-week { font-size: 11px; }
+    .zm-week-view .zm-week th:first-child { width: 25%; padding-inline-start: 9px; }
+    .zm-week-view .zm-week td:first-child { padding-inline-start: 9px; }
+    .zm-week-view .zm-week th:last-child, .zm-week-view .zm-week td:last-child { padding-inline-end: 7px; }
+    .zm-week-view .zm-week-day strong { font-size: 11px; }
+    .zm-week-detail { padding: 13px; }
+    .zm-week-values dd { font-size: 14px; }
+}
+@media (pointer: coarse) {
+    .zm-week-view .zm-seg-btn { min-height: 44px; }
+}

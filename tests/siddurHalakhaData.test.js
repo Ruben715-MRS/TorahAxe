@@ -1,0 +1,54 @@
+'use strict';
+// Les notes de halakha séfarade du siddour (js/siddurHalakhaData.js) : bien formées, pour les bons textes, et se rattachent à un texte qui existe.
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
+const D = require('../js/siddurHalakhaData.js');
+const root = path.join(__dirname, '..');
+
+test('halakha : les quatre textes ont leur note (Brit Mila, Chéva Brakhot, Téfilat Haderekh, Éliyahou Hanavi)', () => {
+    ['brit-mila', 'cheva-berakhot', 'tefilat-haderekh', 'pidyon-haben', 'zem-eliyahou-hanavi', 'chacharit-amida', 'minha-amida', 'arvit-amida'].forEach(id => assert.ok(D.forSection(id), id));
+    assert.strictEqual(D.forSection('modeh-ani'), null);
+    assert.strictEqual(D.forSection('constructor'), null);
+});
+
+test('halakha : chaque note a un titre, des rubriques non vides, des sources, et chaque ligne de tableau a autant de cases que l\'en-tête', () => {
+    Object.keys(D.SECTIONS).forEach(id => {
+        const n = D.SECTIONS[id];
+        assert.ok(n.summary && n.source && n.blocks.length, id);
+        assert.ok(fs.existsSync(path.join(root, 'data/siddur', id + '.json')), id + ' : texte du siddour');
+        n.blocks.forEach(b => {
+            assert.ok(b.h, id);
+            assert.ok((b.items && b.items.length) || b.table, id + ' / ' + b.h);
+            (b.items || []).forEach(it => assert.ok(typeof it === 'string' || (it.length === 2 && it[0] && it[1]), id + ' / ' + b.h));
+            if (b.table) b.table.rows.forEach(r => assert.strictEqual(r.length, b.table.head.length, id + ' / ' + b.h));
+        });
+    });
+});
+
+test('halakha : le siddour charge le fichier et le branche à l\'affichage', () => {
+    assert.ok(fs.readFileSync(path.join(root, 'index.html'), 'utf8').includes('js/siddurHalakhaData.js'));
+    const src = fs.readFileSync(path.join(root, 'js/app/siddur.js'), 'utf8');
+    assert.ok(/SiddurHalakhaData\.forSection\(section\.id\)/.test(src));
+});
+
+test('consignes : celles du milieu des textes ont une traduction française', () => {
+    const src = fs.readFileSync(path.join(root, 'js/app/siddur.js'), 'utf8');
+    ['אם מעשר כמה מינים יחד יאמר', 'ביותר ממין אחד יאמר', 'אם חוזר בו ביום מוסיף', 'וכשהאב הוא מברך אומר'].forEach(k => assert.ok(src.includes("'" + k + "'"), k));
+});
+
+test('paragraphes d\'explication non vocalisés : lus en français (halla, Birkat haGomel, repas de Chabbat)', () => {
+    const src = fs.readFileSync(path.join(root, 'js/app/siddur.js'), 'utf8');
+    assert.ok(/SD_EXPLAIN_SECTIONS = \/\^\(hala\|chabbat-ch-gomel\|chabbat-seouda-2\|chabbat-seouda-4\)\$\//.test(src));
+});
+
+test('Chéma : la note de halakha remplace la consigne d\'intention (séfarade) à sa place', () => {
+    assert.ok(D.CHEMA && D.CHEMA.blocks.length);
+    const src = fs.readFileSync(path.join(root, 'js/app/siddur.js'), 'utf8');
+    assert.ok(/chemaAt/.test(src));
+    ['arvit-chema', 'chabbat-arvit-chema', 'chabbat-ch-chema', 'chacharit-chema'].forEach(id => {
+        const d = JSON.parse(fs.readFileSync(path.join(root, 'data/siddur', id + '.json'), 'utf8'));
+        assert.ok(d.segments.some(s => /^<small>יאמר הקריאת שמע באימה/.test(s)), id);
+    });
+});

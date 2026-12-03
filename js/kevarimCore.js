@@ -1,7 +1,7 @@
 // =========================================================================
 // === LES TOMBEAUX (KEVARIM) DES GRANDS MAÎTRES (DONNÉES ET RÈGLES, outil de la boîte à outils) ===
 // =========================================================================
-// Les 202 hilloulot majeures du judaïsme orthodoxe (de la Bible à nos jours, tous rites, tous pays) avec leur tombeau, placées sur un planisphère.
+// Les 244 hilloulot majeures du judaïsme orthodoxe (de la Bible à nos jours, tous rites, tous pays) avec leur tombeau, placées sur un planisphère.
 // Pur, sans DOM : testé dans tests/kevarimCore.test.js. Les données viennent de data/kevarim/kevarim.json (généré par scripts/build_kevarim.py
 // d'après le fichier de Ruben, scripts/sources/hiloulot-majeures.xlsx).
 //
@@ -129,7 +129,7 @@
     // Les trois ordres de la liste. Les entrées sans la donnée voulue vont à la fin, dans l'ordre alphabétique.
     var SORTS = [
         { id: 'alpha', fr: 'Alphabétique' },
-        { id: 'annual', fr: 'Année civile juive' },
+        { id: 'annual', fr: 'Année juive' },
         { id: 'chrono', fr: 'Chronologique' }
     ];
     // Ordre des mois à partir de Tichri (le 1er Tichri ouvre l'année civile juive ; Nissan, lui, ouvre l'année liturgique).
@@ -223,6 +223,20 @@
         return out;
     }
 
+    // Deux lieux aux mêmes coordonnées (« Queens, New York (Ohel) » et « Queens, New York ») ne font qu'un point : sinon les ronds se superposent
+    // et l'un des maîtres reste caché sous l'autre. Les entrées reçoivent la clé du premier lieu rencontré à ces coordonnées (modifie `entries`).
+    function mergeSamePoints(entries) {
+        var seen = {};
+        entries.forEach(function (e) {
+            var p = e.place;
+            if (!p) return;
+            var k = p.lat.toFixed(4) + ',' + p.lon.toFixed(4);
+            if (!seen[k]) seen[k] = p;
+            else { p.key = seen[k].key; p.name = seen[k].name; }
+        });
+        return entries;
+    }
+
     // Les points en GeoJSON pour MapLibre : la couleur et la taille sont des propriétés du point.
     function geojson(entries) {
         return {
@@ -249,9 +263,168 @@
     // Les points sont des repères (centre de ville, zone) : jamais une adresse. Le texte d'avertissement de la fiche.
     function precisionLabel(place) { return place && PRECISIONS[place.precision] ? PRECISIONS[place.precision] : ''; }
 
+    // --- Les noms sur la carte ---------------------------------------------------------------------------------------
+    // Le nom court d'un lieu, pour l'étiquette posée à côté de son point : « Ma'arat HaMakhpéla, Hébron » → « Hébron »,
+    // « Kovno (Kaunas, Lituanie) » → « Kovno », « Hnativka (Ignatovka), près de Kiev (Ukraine) » → « Hnativka ».
+    function placeLabel(name) {
+        var s = String(name || '').replace(/\s*\([^)]*\)/g, '').trim();
+        var parts = s.split(/\s*,\s*/).filter(Boolean);
+        var last = parts[parts.length - 1] || '';
+        s = parts.length > 1 && !/^près d/i.test(last) ? last : (parts[0] || '');
+        return s.split(/\s+\/\s+/)[0].trim();
+    }
+
+    // Les villes en hébreu, sous le nom que leur donnent les livres et les communautés juives (Vilna, Kovno, Magentsa, Wormaisa, Tsanz…).
+    // À RELIRE : les bourgades d'Europe de l'Est ont souvent plusieurs graphies (Berejany, Hannopil, Hnativka, Holešov, Hadiach) ; les noms
+    // babyloniens suivent le Talmud. Un nom absent de la table s'affiche en français.
+    var CITY_HE = {
+        'Jérusalem': 'ירושלים', 'Tibériade': 'טבריה', 'Pumbedita': 'פומבדיתא', 'Safed': 'צפת', 'Hébron': 'חברון', 'Paris': 'פריז', 'Soura': 'סורא',
+        'New York': 'ניו יורק', 'Tolède': 'טולדו', 'Bnei Brak': 'בני ברק', 'Bagdad': 'בגדד', 'Barcelone': 'ברצלונה', 'Livourne': 'ליוורנו', 'Vilnius': 'וילנה',
+        'Méron': 'מירון', 'Cracovie': 'קרקוב', 'Dvinsk': 'דווינסק', 'Kovno': 'קובנה', 'Lublin': 'לובלין', 'Lucena': 'אליסנה', 'Presbourg': 'פרשבורג',
+        'Przysucha': 'פשיסחא', 'Radin': 'ראדין', 'Ramerupt': 'רמרוג', 'Ramla': 'רמלה', 'Worms': 'ורמייזא', 'Al-Kifl': 'אל-כיפל', 'Beit She’arim': 'בית שערים',
+        'Berditchev': 'ברדיטשוב', 'Berejany': 'בריזשאן', 'Bethléem': 'בית לחם', 'Bobowa': 'באבוב', 'Brisk': 'בריסק', 'Damanhur': 'דמנהור', 'Gaza': 'עזה',
+        'Góra Kalwaria': 'גור', 'Grodno': 'הורודנא', 'Hadiach': 'האדיטש', 'Hamadan': 'המדאן', 'Hannopil': 'אניפולי', 'Hnativka': 'הנטיבקה', 'Holešov': 'הולשוי',
+        'Izmir': 'איזמיר', 'Kairouan': 'קירואן', 'Kamenitz': 'קמניץ', 'Kfar Cheres': 'כפר חרס', 'Kock': 'קוצק', 'Königsberg': 'קניגסברג', 'Kozienice': 'קוזניץ',
+        'Le Caire': 'קהיר', 'Leżajsk': 'ליזענסק', 'Lviv': 'לבוב', 'Marseille': 'מרסיי', 'Mayence': 'מגנצא', 'Mé’hoza': 'מחוזא', 'Medzhybizh': 'מעזיבוז',
+        'Meknès': 'מקנס', 'Mogador': 'מוגדור', 'Mossoul': 'מוסול', 'Nabi Samwil': 'נבי סמואל', 'Narash': 'נרש', 'Narbonne': 'נרבונה', 'Nehardea': 'נהרדעא',
+        'Netivot': 'נתיבות', 'Nizhyn': 'ניעזין', 'Novogroudok': 'נובהרדוק', 'Nowy Sącz': 'צאנז', 'Nuremberg': 'נירנברג', 'Ostroh': 'אוסטרהא', 'Ouman': 'אומן',
+        'Perpignan': 'פרפיניאן', 'Posen': 'פוזנא', 'Prague': 'פראג', 'Ratisbonne': 'רגנשבורג', 'Rissani': 'ריסאני', 'Sadagora': 'סדיגורה', 'Séville': 'סביליה',
+        'Suse': 'שושן', 'Tel Aviv': 'תל אביב', 'Troyes': 'טרויש', 'Varsovie': 'ורשה', 'Volodymyr': 'לודמיר', 'Volozhin': 'וולוז׳ין',
+        'Agouim': 'אגווים', 'Asjen': 'אסג׳ן', 'Taroudant': 'טארודנט', 'Casablanca': 'קזבלנקה', 'Tétouan': 'טטואן', 'Gourrama': 'גורמה', 'Rabat': 'רבאט',
+        'Salé': 'סאלה', 'El Hamma': 'אל-חמה', 'Testour': 'טסטור', 'Tunis': 'תוניס', 'Djerba': 'ג׳רבה', 'Alger': 'אלג׳יר', 'Tlemcen': 'תלמסן',
+        'Constantine': 'קונסטנטין', 'Tripoli': 'טריפולי', 'Kochi': 'קוצ׳ין', 'Boukhara': 'בוכרה', 'Almaty': 'אלמאטי', 'Harbin': 'חרבין',
+        'Londres': 'לונדון', 'Kiryas Tosh': 'קרית טוש', 'Toronto': 'טורונטו', 'Manaus': 'מנאוס', 'Mexico': 'מקסיקו', 'Buenos Aires': 'בואנוס איירס', 'Moisés Ville': 'מויסס ויל'
+    };
+
+    // Les grandes villes connues de tous passent avant les bourgades au même nombre de maîtres : elles aident à se situer.
+    var KNOWN_CITIES = ['Jérusalem', 'Paris', 'Bagdad', 'Le Caire', 'New York', 'Prague', 'Varsovie', 'Cracovie', 'Vilnius', 'Tolède', 'Barcelone', 'Séville',
+        'Marseille', 'Livourne', 'Izmir', 'Tel Aviv', 'Lviv', 'Kairouan', 'Meknès', 'Mossoul'];
+
+    // Les villes à nommer : un nom par ville (les quatre points de Jérusalem n'en font qu'un), posé sur le point qui a le plus de maîtres.
+    // [{ name, he, lon, lat, n, atPoint }] (he : le nom hébreu, '' s'il manque ; atPoint : les maîtres du point où se pose le nom, qui fait la taille du point), par importance : le nombre de maîtres (une grande ville connue compte un et demi de plus), puis l'ordre alphabétique.
+    function cityLabels(entries) {
+        var by = {}, out = [];
+        groups(entries).forEach(function (g) {
+            var name = placeLabel(g.name);
+            if (!name) return;
+            var c = by[name];
+            if (!c) { c = by[name] = { name: name, lon: g.lon, lat: g.lat, n: 0, top: 0 }; out.push(c); }
+            c.n += g.entries.length;
+            if (g.entries.length > c.top) { c.top = g.entries.length; c.lon = g.lon; c.lat = g.lat; }
+        });
+        var weight = function (c) { return c.n + (KNOWN_CITIES.indexOf(c.name) !== -1 ? 1.5 : 0); };
+        out.sort(function (a, b) { return weight(b) - weight(a) || a.name.localeCompare(b.name, 'fr'); });
+        return out.map(function (c) { return { name: c.name, he: CITY_HE[c.name] || '', lon: c.lon, lat: c.lat, n: c.n, atPoint: c.top }; });
+    }
+
+    // Les pays d'aujourd'hui, en français et en hébreu, posés vers le centre de leurs terres : des repères pour se situer (pas de frontières).
+    var COUNTRIES = [
+        ['États-Unis', 'ארצות הברית', -98, 39], ['Canada', 'קנדה', -100, 57], ['Royaume-Uni', 'בריטניה', -2.2, 53.4], ['Irlande', 'אירלנד', -8, 53.2], ['France', 'צרפת', 2.4, 46.6], ['Espagne', 'ספרד', -3.7, 40.0],
+        ['Portugal', 'פורטוגל', -8.2, 39.6], ['Maroc', 'מרוקו', -6.6, 31.9], ['Algérie', 'אלג׳יריה', 2.6, 28.8], ['Tunisie', 'תוניסיה', 9.4, 33.8], ['Libye', 'לוב', 17.5, 27.5], ['Égypte', 'מצרים', 29.5, 26.6],
+        ['Italie', 'איטליה', 12.6, 42.8], ['Suisse', 'שווייץ', 8.2, 46.8], ['Allemagne', 'גרמניה', 10.3, 51.1], ['Pays-Bas', 'הולנד', 5.6, 52.3], ['Belgique', 'בלגיה', 4.6, 50.6], ['Autriche', 'אוסטריה', 14.4, 47.5],
+        ['Tchéquie', 'צ׳כיה', 15.4, 49.8], ['Pologne', 'פולין', 19.3, 52.1], ['Hongrie', 'הונגריה', 19.4, 47.1], ['Slovaquie', 'סלובקיה', 19.6, 48.7], ['Roumanie', 'רומניה', 24.9, 45.9], ['Bulgarie', 'בולגריה', 25.3, 42.7],
+        ['Serbie', 'סרביה', 20.8, 44.0], ['Grèce', 'יוון', 22.0, 39.4], ['Turquie', 'טורקיה', 34.8, 39.0], ['Ukraine', 'אוקראינה', 31.4, 49.0], ['Moldavie', 'מולדובה', 28.5, 47.2], ['Biélorussie', 'בלארוס', 28.0, 53.6],
+        ['Lituanie', 'ליטא', 23.9, 55.4], ['Lettonie', 'לטביה', 25.2, 56.9], ['Estonie', 'אסטוניה', 25.5, 58.7], ['Russie', 'רוסיה', 42.0, 56.0], ['Syrie', 'סוריה', 38.5, 35.0], ['Liban', 'לבנון', 35.9, 33.9],
+        ['Jordanie', 'ירדן', 36.6, 30.8], ['Israël', 'ישראל', 34.85, 30.9], ['Irak', 'עיראק', 43.6, 33.2], ['Iran', 'איראן', 53.7, 32.4], ['Arabie saoudite', 'ערב הסעודית', 44.5, 24.5], ['Yémen', 'תימן', 47.5, 15.6],
+        ['Géorgie', 'גאורגיה', 43.4, 42.2], ['Ouzbékistan', 'אוזבקיסטן', 63.5, 41.4], ['Afghanistan', 'אפגניסטן', 66.0, 33.9], ['Inde', 'הודו', 79.0, 22.0]
+    ].map(function (c) { return { name: c[0], he: c[1], lon: c[2], lat: c[3] }; });
+
+    // Les mers (pas les lacs : le fond de carte ne dessine ni le lac de Tibériade ni la mer Morte, leur nom tomberait sur la terre).
+    var SEAS = [
+        { name: 'Mer Méditerranée', he: 'הים התיכון', lon: 19.5, lat: 33.9, maxZoom: 5.5 },
+        { name: 'Mer Noire', he: 'הים השחור', lon: 34.5, lat: 43.3, maxZoom: 6 },
+        { name: 'Mer Caspienne', he: 'הים הכספי', lon: 50.6, lat: 42, maxZoom: 6 },
+        { name: 'Océan Atlantique', he: 'האוקיינוס האטלנטי', lon: -30, lat: 38, maxZoom: 5 },
+        { name: 'Mer Méditerranée', he: 'הים התיכון', lon: 34.25, lat: 32.45, minZoom: 6.5 }
+    ];
+    // Les noms de pays s'effacent quand on zoome (les villes prennent le relais).
+    var COUNTRY_MAX_ZOOM = 5.5;
+    // Les villes : au plus CITY_TOP noms en vue d'ensemble, toutes (sans chevauchement) à partir de CITY_MIN_ZOOM.
+    var CITY_TOP = 10;
+    var CITY_MIN_ZOOM = 3.6;
+
+    // Place les étiquettes sans qu'elles se chevauchent, ni entre elles ni sur les obstacles (les points) : la plus importante d'abord.
+    // `items` : [{ id, w, h, spots: [{ x, y }] }] (x, y : coin haut gauche de chaque emplacement possible, du préféré au dernier recours),
+    // déjà dans l'ordre d'importance. `taken` : [{ x, y, w, h, soft }], les places prises (les points, les étiquettes déjà posées) ; complété au fur et à mesure.
+    // Une place `soft` (un point) peut être recouverte par une étiquette `overSoft` (une grande ville dans un groupe de points serrés).
+    // `opts` : { box: { w, h } (rien n'est posé hors de la carte), gap (marge entre deux étiquettes, 2 px), max (nombre d'étiquettes au plus) }.
+    // Renvoie { id: { x, y } } pour les étiquettes posées ; les autres sont cachées.
+    function layoutLabels(items, taken, opts) {
+        var o = opts || {};
+        var pad = o.gap === undefined ? 2 : o.gap;
+        var max = o.max === undefined ? Infinity : o.max;
+        var out = {}, n = 0;
+        var meets = function (r, t) { return r.x < t.x + t.w + pad && t.x < r.x + r.w + pad && r.y < t.y + t.h + pad && t.y < r.y + r.h + pad; };
+        // -1 : la place est prise ; sinon le nombre de points recouverts (toujours 0 pour une étiquette qui ne peut pas en recouvrir).
+        var cost = function (r, overSoft) {
+            var n = 0;
+            for (var i = 0; i < taken.length; i++) {
+                var t = taken[i];
+                if (!meets(r, t)) continue;
+                if (overSoft && t.soft) { n++; continue; }
+                return -1;
+            }
+            return n;
+        };
+        for (var k = 0; k < items.length && n < max; k++) {
+            var it = items[k], best = null, bestCost = Infinity;
+            // La première place libre ; pour une étiquette qui peut recouvrir des points, celle qui en recouvre le moins.
+            for (var i = 0; i < it.spots.length && bestCost > 0; i++) {
+                var r = { x: it.spots[i].x, y: it.spots[i].y, w: it.w, h: it.h };
+                if (o.box && (r.x < 0 || r.y < 0 || r.x + r.w > o.box.w || r.y + r.h > o.box.h)) continue;
+                var c = cost(r, it.overSoft);
+                if (c >= 0 && c < bestCost) { best = r; bestCost = c; }
+            }
+            if (!best) continue;
+            taken.push(best);
+            out[it.id] = { x: best.x, y: best.y };
+            n++;
+        }
+        return out;
+    }
+
+    // Les tronçons (LineString / MultiLineString) d'un GeoJSON, sous forme de listes de points [lon, lat].
+    function lineStrings(fc) {
+        var out = [];
+        (fc && fc.features || []).forEach(function (f) {
+            var g = f.geometry;
+            if (!g) return;
+            if (g.type === 'LineString') out.push(g.coordinates);
+            else if (g.type === 'MultiLineString') g.coordinates.forEach(function (l) { out.push(l); });
+        });
+        return out;
+    }
+
+    // La boîte englobante { w, s, e, n } des lignes d'un GeoJSON.
+    function bboxOf(fc) {
+        var b = { w: Infinity, s: Infinity, e: -Infinity, n: -Infinity };
+        lineStrings(fc).forEach(function (ln) {
+            ln.forEach(function (p) { b.w = Math.min(b.w, p[0]); b.e = Math.max(b.e, p[0]); b.s = Math.min(b.s, p[1]); b.n = Math.max(b.n, p[1]); });
+        });
+        return b;
+    }
+
+    // Les lignes de fc sans leurs points situés dans la boîte box : les frontières de cette zone sont dessinées par un autre jeu de données, plus fin.
+    // Sans ce retrait, deux tracés se superposent (décalés d'une fraction de degré) et le double trait se voit à grande échelle.
+    function outsideBox(fc, box) {
+        var inside = function (p) { return p[0] >= box.w && p[0] <= box.e && p[1] >= box.s && p[1] <= box.n; };
+        var coords = [];
+        lineStrings(fc).forEach(function (ln) {
+            var run = [];
+            ln.forEach(function (p) {
+                if (inside(p)) { if (run.length > 1) coords.push(run); run = []; }
+                else run.push(p);
+            });
+            if (run.length > 1) coords.push(run);
+        });
+        return { type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: { type: 'MultiLineString', coordinates: coords } }] };
+    }
+
     return {
         STATUSES: STATUSES, ERAS: ERAS, RITES: RITES, PRECISIONS: PRECISIONS, MONTH_FR: MONTH_FR,
         statusOf: statusOf, statusRank: statusRank, normalize: normalize, byId: byId, forAuthor: forAuthor, hilloulaLabel: hilloulaLabel,
-        filter: filter, sortBy: sortBy, SORTS: SORTS, deathYear: deathYear, hebKey: hebKey, civilDeathDate: civilDeathDate, deathLabel: deathLabel, count: count, groups: groups, geojson: geojson, hilloulot: hilloulot, precisionLabel: precisionLabel
+        filter: filter, sortBy: sortBy, SORTS: SORTS, deathYear: deathYear, hebKey: hebKey, civilDeathDate: civilDeathDate, deathLabel: deathLabel, count: count, groups: groups, mergeSamePoints: mergeSamePoints, geojson: geojson, hilloulot: hilloulot, precisionLabel: precisionLabel,
+        placeLabel: placeLabel, cityLabels: cityLabels, COUNTRIES: COUNTRIES, SEAS: SEAS, CITY_HE: CITY_HE, COUNTRY_MAX_ZOOM: COUNTRY_MAX_ZOOM, CITY_TOP: CITY_TOP, CITY_MIN_ZOOM: CITY_MIN_ZOOM, layoutLabels: layoutLabels,
+        bboxOf: bboxOf, outsideBox: outsideBox
     };
 }));

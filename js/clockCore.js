@@ -13,33 +13,9 @@
 
     var KEY = 'torahaxe_sim_v1';
 
-    // Quelques lieux en raccourci pour la simulation (hors ligne) ; tout autre lieu se cherche, comme dans Zmanim. Israël / diaspora se déduit du lieu (Z.inIsrael).
-    var PLACES = [
-        { id: 'jerusalem', name: 'Jérusalem', lat: 31.7683, lon: 35.2137, elevation: 754, tz: 'Asia/Jerusalem' },
-        { id: 'telaviv', name: 'Tel-Aviv', lat: 32.0853, lon: 34.7818, elevation: 5, tz: 'Asia/Jerusalem' },
-        { id: 'paris', name: 'Paris', lat: 48.8566, lon: 2.3522, elevation: 35, tz: 'Europe/Paris' },
-        { id: 'marseille', name: 'Marseille', lat: 43.2965, lon: 5.3698, elevation: 12, tz: 'Europe/Paris' },
-        { id: 'lyon', name: 'Lyon', lat: 45.764, lon: 4.8357, elevation: 173, tz: 'Europe/Paris' },
-        { id: 'london', name: 'Londres', lat: 51.5072, lon: -0.1276, elevation: 11, tz: 'Europe/London' },
-        { id: 'newyork', name: 'New York', lat: 40.7128, lon: -74.006, elevation: 10, tz: 'America/New_York' },
-        { id: 'miami', name: 'Miami', lat: 25.7617, lon: -80.1918, elevation: 2, tz: 'America/New_York' },
-        { id: 'montreal', name: 'Montréal', lat: 45.5017, lon: -73.5673, elevation: 30, tz: 'America/Toronto' },
-        { id: 'losangeles', name: 'Los Angeles', lat: 34.0522, lon: -118.2437, elevation: 90, tz: 'America/Los_Angeles' },
-        { id: 'dubai', name: 'Dubaï', lat: 25.2048, lon: 55.2708, elevation: 5, tz: 'Asia/Dubai' },
-        { id: 'bangkok', name: 'Bangkok', lat: 13.7563, lon: 100.5018, elevation: 2, tz: 'Asia/Bangkok' }
-    ];
-
-    function placeById(id) {
-        for (var i = 0; i < PLACES.length; i++) if (PLACES[i].id === id) return PLACES[i];
-        return null;
-    }
-
-    // Un lieu de simulation sûr (le lieu de PLACES, ou un lieu déjà valide) ou null.
+    // Un lieu de simulation sûr (un lieu trouvé par la recherche de Zmanim, ou déjà enregistré) ou null. Israël / diaspora se déduit du lieu (Z.inIsrael).
     function cleanPlace(p) {
-        var n = Z.normalizePlace(p);
-        if (!n) return null;
-        if (p && typeof p.id === 'string') n.id = p.id.slice(0, 40);
-        return n;
+        return Z.normalizePlace(p);
     }
 
     // --- Date et heure « du mur » (celles qu'on lit sur une horloge dans un fuseau) <-> instant ------------------------------------------------
@@ -145,7 +121,7 @@
         };
     }
 
-    var api = { KEY: KEY, PLACES: PLACES, placeById: placeById, cleanPlace: cleanPlace, wallToInstant: wallToInstant, instantToWall: instantToWall, create: create };
+    var api = { KEY: KEY, cleanPlace: cleanPlace, wallToInstant: wallToInstant, instantToWall: instantToWall, create: create };
 
     // Navigateur : l'horloge unique de l'app, `Clock`, sur sessionStorage (chargée après js/zmanimCore.js et avant tout écran).
     if (typeof window !== 'undefined' && typeof document !== 'undefined') {

@@ -1286,3 +1286,24 @@ function tanakhRenderWeek() {
     details.appendChild(tanakhCycleNode('p', 'tool-small', t('tools.tanakh_week_note')));
     return details;
 }
+
+// --- Taille du texte du Tanakh et du Talmud (boutons A− / A+ à côté de « Résumé ») -----------------------------------------------------------
+// Un réglage commun aux deux lecteurs : le niveau (0 à 4) multiplie la taille des textes via --reader-scale (style.css). Gardé sur l'appareil.
+const READER_SCALES = [0.85, 1, 1.2, 1.4, 1.7];
+const READER_SIZE_KEY = 'readerTextLevel';
+function readerStoredLevel() {
+    try { const v = parseInt(localStorage.getItem(READER_SIZE_KEY), 10); if (v >= 0 && v < READER_SCALES.length) return v; } catch (e) { /* stockage indisponible */ }
+    return 1;
+}
+let readerLevel = readerStoredLevel();
+function readerApplySize() {
+    document.documentElement.style.setProperty('--reader-scale', String(READER_SCALES[readerLevel]));
+    document.querySelectorAll('.reader-size-btn[data-step="-1"]').forEach(b => { b.disabled = readerLevel === 0; });
+    document.querySelectorAll('.reader-size-btn[data-step="1"]').forEach(b => { b.disabled = readerLevel === READER_SCALES.length - 1; });
+}
+function readerSizeStep(delta) {
+    readerLevel = Math.max(0, Math.min(READER_SCALES.length - 1, readerLevel + delta));
+    try { localStorage.setItem(READER_SIZE_KEY, String(readerLevel)); } catch (e) { /* valable pour cette séance */ }
+    readerApplySize();
+}
+readerApplySize();

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Assistance — TorahAxe</title>
+    <meta name="description" content="Assistance pour TorahAxe : questions, signalements de bug et contact.">
+    <link rel="icon" href="apple_icon.jpg">
+    <style>
+        :root {
+            --bg: #F2F4F7;
+            --paper: #FFFFFF;
+            --ink: #1C2230;
+            --ink-soft: #5A6274;
+            --navy: #001a4b;
+            --gold: #9A7410;
+            --rule: #DDE2EA;
+            --box: #F6F1E3;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0E1320;
+                --paper: #161C2B;
+                --ink: #E6E9F0;
+                --ink-soft: #A3ABBD;
+                --navy: #C9D6F2;
+                --gold: #E2B53A;
+                --rule: #2A3245;
+                --box: #1F2536;
+            }
+        }
+        * { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+            padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+        }
+        main {
+            max-width: 720px;
+            margin: 24px auto 48px;
+            background: var(--paper);
+            border-radius: 18px;
+            padding: 28px 24px 20px;
+            border: 1px solid var(--rule);
+        }
+        header { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+        header img { width: 56px; height: 56px; border-radius: 13px; flex: none; }
+        h1 { margin: 0; font-size: 26px; line-height: 1.2; color: var(--navy); }
+        .date { margin: 0 0 20px; color: var(--ink-soft); font-size: 15px; }
+        h2 { margin: 30px 0 8px; font-size: 19px; color: var(--navy); }
+        p, li { margin: 0 0 10px; }
+        ul { padding-left: 20px; margin: 0 0 10px; }
+        .summary {
+            background: var(--box);
+            border-left: 4px solid var(--gold);
+            border-radius: 10px;
+            padding: 14px 16px 6px;
+            margin: 4px 0 8px;
+        }
+        a { color: var(--gold); text-underline-offset: 2px; }
+        strong { font-weight: 600; }
+        footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--ink-soft); font-size: 15px; }
+        @media (max-width: 480px) {
+            main { margin: 12px auto 32px; padding: 22px 18px 14px; }
+            h1 { font-size: 23px; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <header>
+            <img src="apple_icon.jpg" alt="Icône de TorahAxe">
+            <h1>Assistance — TorahAxe</h1>
+        </header>
+        <p class="date">Dernière mise à jour : novembre 2026</p>
+
+        <p>Une question, un bug, une suggestion ? Écrivez-nous à l'adresse suivante. Nous répondons dès que possible.</p>
+
+        <div class="summary">
+            <p><strong>Contact :</strong> <a href="mailto:historiaxe.app@gmail.com">historiaxe.app@gmail.com</a></p>
+        </div>
+
+        <h2>Avant d'écrire</h2>
+        <ul>
+            <li>Précisez votre appareil (iPhone ou iPad), la version d'iOS et la version de TorahAxe.</li>
+            <li>Décrivez ce que vous faisiez quand le problème est apparu, avec si possible une capture d'écran.</li>
+        </ul>
+
+        <h2>Vos données</h2>
+        <p>TorahAxe ne demande aucun compte et ne collecte aucune donnée personnelle. Pour savoir ce qui reste sur votre appareil, consultez la <a href="privacy.html">page de confidentialité</a>.</p>
+
+        <h2>Avertissement</h2>
+        <p>TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre rav.</p>
+
+        <footer>
+            <p>© 2026 TorahAxe. <a href="privacy.html">Confidentialité</a></p>
+        </footer>
+    </main>
+</body>
+</html>

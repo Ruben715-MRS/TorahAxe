@@ -82,8 +82,10 @@
     <!-- ÉCRAN/MODALE : RÉGLAGES (contenu construit par js/app/settings.js) -->
     <div class="modal-overlay hidden" id="modal-settings" onclick="if (event.target === this) closeSettings()">
         <div class="modal-content">
-            <button class="back-btn" onclick="closeSettings()" aria-label="Fermer">‹</button>
-            <h2 class="header-title">Réglages</h2>
+            <div class="settings-head">
+                <button class="back-btn" onclick="closeSettings()" aria-label="Fermer">‹</button>
+                <h2 class="header-title">Réglages</h2>
+            </div>
             <div id="settings-body"></div>
         </div>
     </div>
@@ -104,20 +106,28 @@
         <div class="gen-bar">
             <input type="search" id="gen-search" class="tool-input" autocomplete="off" placeholder="Chercher un nom" aria-label="Chercher un nom" data-i18n-attr="placeholder:tools.genealogy_search;aria-label:tools.genealogy_search">
             <ul class="gen-results" id="gen-results"></ul>
-            <div class="gen-views" role="group" aria-label="Présentation" data-i18n-attr="aria-label:tools.genealogy_views_aria">
-                <button type="button" class="gen-view-btn" id="gen-view-family" aria-pressed="true" onclick="genSetView('family')" data-i18n="tools.genealogy_view_family">Fiche</button>
-                <button type="button" class="gen-view-btn" id="gen-view-lines" aria-pressed="false" onclick="genSetView('lines')" data-i18n="tools.genealogy_view_lines">Lignées</button>
-                <button type="button" class="gen-view-btn" id="gen-view-tree" aria-pressed="false" onclick="genSetView('tree')" data-i18n="tools.genealogy_view_tree">Arbre</button>
+            <div class="gen-row2">
+                <div class="gen-views" role="group" aria-label="Présentation" data-i18n-attr="aria-label:tools.genealogy_views_aria">
+                    <button type="button" class="gen-view-btn" id="gen-view-family" aria-pressed="true" onclick="genSetView('family')" data-i18n="tools.genealogy_view_family">Fiche</button>
+                    <button type="button" class="gen-view-btn" id="gen-view-lines" aria-pressed="false" onclick="genSetView('lines')" data-i18n="tools.genealogy_view_lines">Lignées</button>
+                    <button type="button" class="gen-view-btn" id="gen-view-tree" aria-pressed="false" onclick="genSetView('tree')" data-i18n="tools.genealogy_view_tree">Arbre</button>
+                </div>
+                <button type="button" class="gen-filter-btn" id="gen-cat-toggle" aria-expanded="false" aria-controls="gen-sheet" aria-label="Filtres" data-i18n-attr="aria-label:tools.genealogy_filters" onclick="genCatToggleMenu()">⚙<span id="gen-cat-dot" class="gen-filter-dot hidden"></span></button>
             </div>
-            <div class="gen-actions">
-                <button type="button" class="btn gen-tree-only" onclick="genZoom(-1)" aria-label="Rétrécir" data-i18n-attr="aria-label:tools.genealogy_zoom_out">−</button>
-                <button type="button" class="btn gen-tree-only" onclick="genZoom(1)" aria-label="Agrandir" data-i18n-attr="aria-label:tools.genealogy_zoom_in">+</button>
-                <button type="button" class="btn" onclick="genCollapseAll()" data-i18n="tools.genealogy_collapse_all">Tout replier</button>
-                <button type="button" class="btn" onclick="genExpandAll()" data-i18n="tools.genealogy_expand_all">Tout déplier</button>
+            <div class="gen-tree-tools gen-tree-only" role="group" aria-label="Arbre" data-i18n-attr="aria-label:tools.genealogy_view_tree">
+                <button type="button" onclick="genZoom(1)" aria-label="Agrandir" data-i18n-attr="aria-label:tools.genealogy_zoom_in">+</button>
+                <button type="button" onclick="genZoom(-1)" aria-label="Rétrécir" data-i18n-attr="aria-label:tools.genealogy_zoom_out">−</button>
+                <button type="button" onclick="genCollapseAll()" aria-label="Tout replier" title="Tout replier" data-i18n-attr="aria-label:tools.genealogy_collapse_all;title:tools.genealogy_collapse_all">⤒</button>
+                <button type="button" onclick="genExpandAll()" aria-label="Tout déplier" title="Tout déplier" data-i18n-attr="aria-label:tools.genealogy_expand_all;title:tools.genealogy_expand_all">⤓</button>
             </div>
             <div class="gen-focus hidden" id="gen-focus" aria-live="polite"></div>
-            <p class="gen-legend"><span class="gen-key is-man" data-i18n="tools.genealogy_men">Hommes</span> <span class="gen-key is-woman" data-i18n="tools.genealogy_women">Femmes</span><button type="button" class="gen-cat-toggle" id="gen-cat-toggle" aria-expanded="false" aria-controls="gen-cat-menu" onclick="genCatToggleMenu()"><span id="gen-cat-dot" class="gen-cat-dot hidden"></span><span id="gen-cat-toggle-label" data-i18n="tools.genealogy_cat_button">Catégories</span> ▾</button></p>
-            <div class="gen-cat-menu hidden" id="gen-cat-menu" role="group" aria-label="Catégories" data-i18n-attr="aria-label:tools.genealogy_cat_button"></div>
+            <div class="gen-sheet hidden" id="gen-sheet" onclick="if (event.target === this) genCatToggleMenu(false)">
+                <div class="gen-sheet-card" role="dialog" aria-label="Filtres" data-i18n-attr="aria-label:tools.genealogy_filters">
+                    <div class="gen-sheet-head"><strong data-i18n="tools.genealogy_filters">Filtres</strong><button type="button" class="gen-cat-close" aria-label="Fermer" data-i18n-attr="aria-label:tools.genealogy_filters_close" onclick="genCatToggleMenu(false)">×</button></div>
+                    <p class="gen-legend"><span class="gen-key is-man" data-i18n="tools.genealogy_men">Hommes</span> <span class="gen-key is-woman" data-i18n="tools.genealogy_women">Femmes</span></p>
+                    <div class="gen-cat-menu" id="gen-cat-menu" role="group" aria-label="Catégories" data-i18n-attr="aria-label:tools.genealogy_cat_button"></div>
+                </div>
+            </div>
             <section class="gen-cat-panel hidden" id="gen-cat-panel" aria-live="polite"></section>
         </div>
         <div class="gen-family" id="gen-family" role="region" aria-label="Fiche de la personne" data-i18n-attr="aria-label:tools.genealogy_family_aria" aria-live="polite"></div>
@@ -256,17 +266,30 @@
 <div id="screen-tool-kevarim" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('kevarim')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="tools.kevarim_title">Tombeaux des maîtres</h2>
-        <p class="modes-header-subtitle" data-i18n="tools.kevarim_intro">Les tombeaux (kevarim) de 179 grands maîtres, de tous les rites et de tous les pays. Touchez un point ou un nom pour sa fiche.</p>
+        <p class="modes-header-subtitle" data-i18n="tools.kevarim_intro">Les tombeaux de 244 grands maîtres, de la Bible à nos jours, de tous les rites et de tous les pays. Touchez un point ou un nom pour sa fiche : hilloula, statut du tombeau, œuvres.</p>
         <div class="tool-panel">
             <input type="search" id="tool-kev-search" class="tool-input" autocomplete="off" placeholder="Chercher un maître, une ville, un livre" aria-label="Chercher un maître, une ville, un livre" data-i18n-attr="placeholder:tools.kevarim_search;aria-label:tools.kevarim_search">
-            <div id="tool-kev-filters"></div>
-            <div class="tool-history-chips" id="tool-kev-views" role="group" aria-label="Choisir une vue" data-i18n-attr="aria-label:tools.kevarim_views_aria"></div>
-            <label class="kev-check"><input type="checkbox" id="tool-kev-borders" onchange="kevToggleBorders(this.checked)"> <span data-i18n="tools.kevarim_borders">Frontières actuelles</span></label>
+            <div id="tool-kev-filters" class="kev-filters" role="group" aria-label="Filtrer les maîtres" data-i18n-attr="aria-label:tools.kevarim_filters_aria"></div>
             <p class="tool-msg" id="tool-kev-status" role="status"></p>
-            <p class="tool-small" id="tool-kev-count" aria-live="polite"></p>
-            <div id="tool-kev-map" class="tool-countries-map kev-map" role="application" aria-label="Planisphère des tombeaux des grands maîtres" data-i18n-attr="aria-label:tools.kevarim_map_label"></div>
+            <p class="tool-small kev-count" id="tool-kev-count" aria-live="polite"></p>
+            <div class="kev-map-tools">
+                <div class="kev-map-views" id="tool-kev-views" role="group" aria-label="Choisir une vue" data-i18n-attr="aria-label:tools.kevarim_views_aria"></div>
+                <button type="button" class="kev-map-pill" id="tool-kev-borders" aria-pressed="false" onclick="kevToggleBorders(this.getAttribute('aria-pressed') !== 'true')" data-i18n="tools.kevarim_borders_short">Frontières</button>
+            </div>
+            <div class="kev-map-wrap">
+                <div id="tool-kev-map" class="tool-countries-map kev-map" role="application" aria-label="Planisphère des tombeaux des grands maîtres" data-i18n-attr="aria-label:tools.kevarim_map_label"></div>
+                <div id="tool-kev-labels" class="kev-labels" aria-hidden="true"></div>
+                <div class="kev-legend" id="tool-kev-legend" role="list" aria-label="Couleur des points : statut du tombeau" data-i18n-attr="aria-label:tools.kevarim_legend_aria"></div>
+            </div>
             <p class="tool-small tool-countries-credit" data-i18n="tools.kevarim_credit">Fond de carte : Natural Earth (domaine public).</p>
             <div class="tool-result tool-countries-fiche" id="tool-kev-fiche" role="region" aria-live="polite" aria-label="Fiche du maître" data-i18n-attr="aria-label:tools.kevarim_fiche_label"></div>
+            <div class="kev-list-head">
+                <h3 class="kev-list-title" id="tool-kev-list-title"></h3>
+                <label class="kev-sort"><span data-i18n="tools.kevarim_sort_short">Trier</span>
+                    <select id="tool-kev-sort" class="kev-sort-select" onchange="kevSetSort(this.value)" aria-label="Trier la liste" data-i18n-attr="aria-label:tools.kevarim_sort_label"></select>
+                </label>
+            </div>
+            <p class="tool-small" id="tool-kev-sort-note" hidden></p>
             <div id="tool-kev-list" class="kev-list"></div>
         </div>
     </div>
@@ -336,7 +359,7 @@
 <div id="screen-tool-periods" class="list-screen hidden">
         <button class="back-btn" onclick="periodsBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="tools.per_title">Périodes et usages</h2>
-        <p class="modes-header-subtitle" data-i18n="tools.per_intro">Ce qui est interdit, permis ou obligatoire à certains moments de l'année, selon votre rite. Outil d'étude, pas une décision de halakha.</p>
+        <p class="modes-header-subtitle" data-i18n="tools.per_intro">Ce qui est interdit, permis ou obligatoire à certains moments de l'année, selon votre rite.</p>
         <div class="tool-panel kor-panel">
             <div id="tool-per-body" class="kor-body"></div>
         </div>
@@ -435,7 +458,7 @@
                     <button type="button" class="gen-lang-btn" id="tool-commandments-lang-he" aria-pressed="false" lang="he" onclick="commandmentsSetLang('he')">א</button>
                 </div>
             </div>
-            <div class="tool-history-chips" id="tool-commandments-tabs" role="group" aria-label="Choisir une liste de commandements" data-i18n-attr="aria-label:tools.commandments_tabs_aria"></div>
+            <div class="cmd-set-picker" id="tool-commandments-tabs"></div>
             <div id="tool-commandments-body" class="cmd-body"></div>
         </div>
     </div>
@@ -469,10 +492,13 @@
 
 <div id="screen-tool-kotel" class="list-screen hidden">
         <button class="back-btn" onclick="kotelBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
-        <h2 class="header-title" data-i18n="tools.kotel_title">Boussole du Kotel</h2>
-        <p class="modes-header-subtitle" data-i18n="tools.kotel_intro">Tournez-vous jusqu'à ce que la flèche pointe vers le haut : vous faites face au Kotel. Le cap est calculé sur l'appareil, d'après votre lieu.</p>
-        <div class="tool-panel kt-panel">
-            <div id="tool-kotel-body" class="kt-body"></div>
+        <div class="kt-page">
+            <main class="kt-content">
+                <h2 class="kt-title" data-i18n="tools.kotel_title">Boussole du Kotel</h2>
+                <p class="kt-subtitle" data-i18n="tools.kotel_intro">Trouvez la direction de Jérusalem</p>
+                <div id="tool-kotel-body" class="kt-body"></div>
+                <button class="kt-ghost kt-back" type="button" onclick="kotelBack()" data-i18n="nav.back">Retour</button>
+            </main>
         </div>
     </div>
 
@@ -612,7 +638,7 @@
             </div>
             <p class="tool-msg" id="tool-gemara-msg" role="status"></p>
             <div class="lex-list" id="tool-gemara-list"></div>
-            <p class="tool-small" data-i18n="tools.gemara_caveat">Dictionnaire en cours de construction. Les traductions, les vocalisations (qui varient selon les éditions) et les transcriptions simplifiées restent à relire par une personne compétente en araméen talmudique.</p>
+            <p class="tool-small" data-i18n="tools.gemara_caveat">Dictionnaire en cours de construction. Les traductions, les vocalisations (qui varient selon les éditions) et les transcriptions simplifiées sont indicatives.</p>
         </div>
     </div>
 
@@ -748,7 +774,11 @@
                 <div class="rashiscript-box" id="tool-michna-rashiscript"></div>
             </details>
             <div class="tool-history-chips" id="tool-michna-vowels" role="group" aria-label="Affichage du texte" data-i18n-attr="aria-label:tools.torah_vowels_label"></div>
+            <div class="tool-history-chips" id="tool-michna-layout" role="group" aria-label="Disposition du texte" data-i18n-attr="aria-label:tools.michna_layout_label"></div>
+            <div class="tanakh-toggles">
             <label class="dict-toggle" data-i18n-attr="title:tools.michna_summary_help" title="Une phrase pour l'ordre, une pour le traité et une pour le chapitre"><input type="checkbox" id="tool-michna-summary-on" checked onchange="michnaToggleSummary(this.checked)"> <span data-i18n="tools.tanakh_summary_toggle">Résumé</span></label>
+                <span class="reader-size" role="group" aria-label="Taille du texte"><button type="button" class="tool-history-chip reader-size-btn" data-step="-1" onclick="readerSizeStep(-1)" aria-label="Réduire le texte">A−</button><button type="button" class="tool-history-chip reader-size-btn" data-step="1" onclick="readerSizeStep(1)" aria-label="Agrandir le texte">A+</button></span>
+            </div>
             <div class="tanakh-cycle" id="tool-michna-summary" hidden></div>
             <p class="tool-msg" id="tool-michna-msg" role="status"></p>
         </div>
@@ -773,6 +803,7 @@
                 <button type="button" class="tool-history-chip" id="tool-talmud-next" onclick="talmudGo(1)" aria-label="Amoud suivant" data-i18n-attr="aria-label:tools.talmud_next">›</button>
                 <select id="tool-talmud-chapter" class="tool-input torah-chapter" aria-label="Chapitre" data-i18n-attr="aria-label:tools.torah_chapter_label" onchange="talmudSelectChapter(this.value)"></select>
             </div>
+            <div class="talmud-options-head">
             <details class="tanakh-comm-panel talmud-options" id="tool-talmud-options">
                 <summary id="tool-talmud-options-summary" data-i18n="tools.talmud_options">Affichage</summary>
                 <div id="tool-talmud-comm" hidden>
@@ -781,10 +812,13 @@
                     <div class="rashiscript-box" id="tool-talmud-rashiscript"></div>
                 </div>
                 <div class="tool-history-chips" id="tool-talmud-vowels" role="group" aria-label="Affichage du texte" data-i18n-attr="aria-label:tools.torah_vowels_label"></div>
+                <div class="tool-history-chips" id="tool-talmud-layout" role="group" aria-label="Disposition du texte" data-i18n-attr="aria-label:tools.michna_layout_label"></div>
                 <label class="dict-toggle" data-i18n-attr="title:tools.talmud_lookup_help" title="Touchez un mot du texte pour voir sa fiche dans le dictionnaire de la Guémara"><input type="checkbox" id="tool-talmud-lookup-on" checked onchange="talmudToggleLookup(this.checked)"> <span data-i18n="tools.talmud_lookup_toggle">Dictionnaire au toucher</span></label>
                 <label class="dict-toggle" data-i18n-attr="title:tools.talmud_sugyot_help" title="Un titre devant chaque développement (sugya) là où il est écrit, et la michna citée avec un lien vers l'écran de la Michna"><input type="checkbox" id="tool-talmud-sugyot-on" checked onchange="talmudToggleSugyot(this.checked)"> <span data-i18n="tools.talmud_sugyot_toggle">Repères : sugya et michna</span></label>
                 <label class="dict-toggle" data-i18n-attr="title:tools.talmud_summary_help" title="Une phrase pour l'ordre, une pour le traité et une pour le chapitre"><input type="checkbox" id="tool-talmud-summary-on" checked onchange="talmudToggleSummary(this.checked)"> <span data-i18n="tools.tanakh_summary_toggle">Résumé</span></label>
             </details>
+                <span class="reader-size" role="group" aria-label="Taille du texte"><button type="button" class="tool-history-chip reader-size-btn" data-step="-1" onclick="readerSizeStep(-1)" aria-label="Réduire le texte">A−</button><button type="button" class="tool-history-chip reader-size-btn" data-step="1" onclick="readerSizeStep(1)" aria-label="Agrandir le texte">A+</button></span>
+            </div>
             <details class="tanakh-cycle talmud-summary" id="tool-talmud-summary" hidden></details>
             <p class="tool-msg" id="tool-talmud-msg" role="status"></p>
         </div>
@@ -832,6 +866,7 @@
             <div class="tanakh-toggles">
                 <label class="dict-toggle" id="tool-tanakh-chne-label" hidden data-i18n-attr="title:tools.tanakh_chne_help" title="Chaque verset deux fois, puis sa traduction araméenne (Targoum Onkelos)"><input type="checkbox" id="tool-tanakh-chne" onchange="tanakhToggleChne(this.checked)"> <span data-i18n="tools.tanakh_chne">Chné Mikra</span></label>
                 <label class="dict-toggle" id="tool-tanakh-summary-label" data-i18n-attr="title:tools.tanakh_summary_help" title="Une phrase pour le livre et une pour chaque chapitre"><input type="checkbox" id="tool-tanakh-summary-on" onchange="tanakhToggleSummary(this.checked)"> <span data-i18n="tools.tanakh_summary_toggle">Résumé</span></label>
+                <span class="reader-size" role="group" aria-label="Taille du texte"><button type="button" class="tool-history-chip reader-size-btn" data-step="-1" onclick="readerSizeStep(-1)" aria-label="Réduire le texte">A−</button><button type="button" class="tool-history-chip reader-size-btn" data-step="1" onclick="readerSizeStep(1)" aria-label="Agrandir le texte">A+</button></span>
             </div>
             <p class="tool-msg" id="tool-tanakh-msg" role="status"></p>
         </div>
@@ -860,6 +895,7 @@
     <script src="js/zmanimCore.js"></script>
     <script src="js/clockCore.js"></script>
     <script src="js/siddurCore.js"></script>
+    <script src="js/siddurHalakhaData.js"></script>
     <script src="js/siddurSoundsCore.js"></script>
     <script src="js/profileCore.js"></script>
     <script src="js/hallahCore.js"></script>
@@ -994,7 +1030,9 @@
     <script src="js/gamesCatalog.js"></script>
     <script src="js/progressCore.js"></script>
     <script src="js/personalDatesCore.js"></script>
+    <script src="js/icsCore.js"></script>
     <script src="js/widgetDataCore.js"></script>
+    <script src="js/prayerCountdownCore.js"></script>
     <script src="js/app/quiz-ui.js"></script>
     <script src="js/app/lexicon-game.js"></script>
     <script src="js/app/gemara-game.js"></script>
@@ -1019,6 +1057,7 @@
     <script src="js/app/path.js"></script>
     <script src="js/app/progress.js"></script>
     <script src="js/app/personal-dates.js"></script>
+    <script src="js/app/ics-export.js"></script>
     <script src="js/app/omer.js"></script>
     <script src="js/app/hanouka.js"></script>
     <script src="js/app/study.js"></script>
@@ -1028,6 +1067,7 @@
     <script src="js/app/settings.js"></script>
     <script src="js/app/simulation.js"></script>
     <script src="js/app/game-screen.js"></script>
+    <script src="js/noPinchZoom.js"></script>
     <script src="js/app/home.js"></script>
     <script src="js/app/widgets.js"></script>
     <script src="js/app/offline.js"></script>

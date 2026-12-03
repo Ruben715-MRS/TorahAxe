@@ -29,7 +29,7 @@ const talmudLoaded = {};        // traité -> data/talmud/<traité>.json
 const talmudCommLoaded = {};    // commentateur -> traité -> { pages } : commentaire chargé
 const talmudCommPending = {};   // « commentateur/traité » -> promesse en cours, pour ne charger qu'une fois
 const talmudCounts = {};        // traité -> counts-<traité>.json : { order, pages[amoud][segment] = masque }
-let talmudState = { id: 'berakhot', page: 0, vowels: 'full', comm: { rashi: true }, open: {}, lookup: true, summary: true, sugyot: true };
+let talmudState = { id: 'berakhot', page: 0, vowels: 'full', layout: 'paragraph', comm: { rashi: true }, open: {}, lookup: true, summary: true, sugyot: true };
 
 let talmudPrefsLoaded = false;
 function talmudLoadPrefs() {
@@ -41,6 +41,7 @@ function talmudLoadPrefs() {
             if (typeof p.id === 'string') talmudState.id = p.id;
             if (Number.isInteger(p.page) && p.page >= 0) talmudState.page = p.page;
             if (p.vowels === 'consonants') talmudState.vowels = 'consonants';
+            if (p.layout === 'lines') talmudState.layout = 'lines';
             if (p.comm && typeof p.comm === 'object') talmudState.comm = p.comm;
             if (p.lookup === false) talmudState.lookup = false;
             if (typeof p.summary === 'boolean') talmudState.summary = p.summary;
@@ -50,7 +51,7 @@ function talmudLoadPrefs() {
 }
 
 function talmudSavePrefs() {
-    try { localStorage.setItem(TALMUD_KEY, JSON.stringify({ id: talmudState.id, page: talmudState.page, vowels: talmudState.vowels, comm: talmudState.comm, lookup: talmudState.lookup, summary: talmudState.summary, sugyot: talmudState.sugyot })); } catch (e) {}
+    try { localStorage.setItem(TALMUD_KEY, JSON.stringify({ id: talmudState.id, page: talmudState.page, vowels: talmudState.vowels, layout: talmudState.layout, comm: talmudState.comm, lookup: talmudState.lookup, summary: talmudState.summary, sugyot: talmudState.sugyot })); } catch (e) {}
 }
 
 function talmudNode(tag, cls, text) {
@@ -462,6 +463,8 @@ function talmudRender() {
     toolEl('tool-talmud-nav-label').textContent = '↑ ' + tr.he + ' ' + TalmudCore.hebrewAmoud(TalmudCore.amoudLabel(tr.start, page));
     talmudChips(toolEl('tool-talmud-vowels'), [['full', t('tools.tanakh_vowels_full')], ['consonants', t('tools.tanakh_vowels_consonants')]], talmudState.vowels,
         key => { talmudState.vowels = key; talmudSavePrefs(); talmudRender(); });
+    talmudChips(toolEl('tool-talmud-layout'), [['paragraph', t('tools.michna_layout_paragraph')], ['lines', t('tools.michna_layout_lines')]], talmudState.layout,
+        key => { talmudState.layout = key; talmudSavePrefs(); talmudRender(); });
     toolEl('tool-talmud-lookup-on').checked = !!talmudState.lookup;
     toolEl('tool-talmud-sugyot-on').checked = !!talmudState.sugyot;
     talmudRenderCommPanel();
@@ -474,11 +477,22 @@ function talmudRender() {
 function talmudSegment(raw) {
     const p = talmudNode('p', 'tanakh-verse talmud-seg' + (TalmudCore.isHadran(raw) ? ' talmud-hadran' : ''));
     p.lang = 'he';
-    TalmudCore.parseComment(raw).forEach(part => {
+    const fill = (el, parts) => parts.forEach(part => {
         const text = talmudVow(part.s);
-        if (part.k) p.appendChild(talmudNode('b', '', text));
-        else p.appendChild(document.createTextNode(text));
+        if (part.k) el.appendChild(talmudNode('b', '', text));
+        else el.appendChild(document.createTextNode(text));
     });
+    const parts = TalmudCore.parseComment(raw);
+    // « À la ligne » : une ligne après chaque ponctuation ; la pastille de commentaires se pose au bout de la dernière (talmudRenderText : p.lastLine).
+    if (talmudState.layout === 'lines') {
+        p.classList.add('talmud-lines');
+        TalmudCore.splitLineParts(parts).forEach(line => {
+            const row = talmudNode('span', 'michna-line');
+            fill(row, line);
+            p.appendChild(row);
+            p.lastLine = row;
+        });
+    } else fill(p, parts);
     return p;
 }
 
@@ -529,7 +543,7 @@ function talmudRenderText(tr) {
             const block = talmudNode('div', 'tanakh-block talmud-block');
             const p = talmudSegment(raw);
             const inSegment = talmudSegmentComms(wanted.page, i);
-            if (inSegment.length) p.appendChild(talmudBadge(wanted.page, i, inSegment));
+            if (inSegment.length) (p.lastLine || p).appendChild(talmudBadge(wanted.page, i, inSegment));
             block.appendChild(p);
             talmudCommParagraphs(wanted.page, i, inSegment).forEach(x => block.appendChild(x));
             box.appendChild(block);
