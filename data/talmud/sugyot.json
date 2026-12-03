@@ -46049,6 +46049,156 @@
     "title": "Michna : double part du premier-né dans les biens paternels, non maternels ; plus-value et biens à venir, kétouba, entretien des filles et droits du beau-frère ayant accompli le lévirat."
    },
    {
+    "from": "52a:8",
+    "to": "52b:2",
+    "title": "Plus-value spontanée et biens encore à recevoir : limites des droits successoraux ; récolte mûrie après le décès et héritage du grand-père."
+   },
+   {
+    "from": "52b:3",
+    "to": "52b:11",
+    "title": "Michna : biens restitués au Jubilé ou conservés ; double part, héritage de l’épouse, lévirat et cadeau, fondements des avis sur le don et la succession."
+   },
+   {
+    "from": "52b:12",
+    "to": "52b:14",
+    "title": "Frères ayant partagé considérés comme acquéreurs ; restitution au Jubilé et sens d’une restitution qui annule définitivement l’attribution."
+   },
+   {
+    "from": "52b:15",
+    "to": "52b:18",
+    "title": "Héritage du cimetière familial par le mari : restitution contre paiement pour préserver l’honneur de la famille, déduction du prix de la tombe de l’épouse."
+   },
+   {
+    "from": "53a:1",
+    "to": "53a:2",
+    "title": "Michna : dîme du bétail en Israël et à l’étranger, avec ou sans Temple ; animaux profanes, espèces réunies ou séparées et années de naissance distinctes."
+   },
+   {
+    "from": "53a:3",
+    "to": "53a:6",
+    "title": "Dîme du bétail à l’étranger selon Rabbi Akiva : consécration possible et offrande exclue ; consommation après apparition d’un défaut."
+   },
+   {
+    "from": "53a:7",
+    "to": "53b:5",
+    "title": "Abandon de la dîme du bétail sans Temple : risque de faute avec les animaux consacrés ; premiers-nés, défauts préalables et perspective de reconstruction du Temple."
+   },
+   {
+    "from": "53b:6",
+    "to": "53b:12",
+    "title": "Animaux déjà consacrés exclus de la dîme, même pour les sacrifices dont les propriétaires gardent des droits ; absence de cumul des consécrations et conséquences sur la vente."
+   },
+   {
+    "from": "53b:13",
+    "to": "53b:16",
+    "title": "Séparation des années pour la dîme du bétail, malgré la réunion des chèvres et des moutons ; rapprochement avec la dîme des récoltes et portée de l’analogie."
+   },
+   {
+    "from": "53b:17",
+    "to": "54a:4",
+    "title": "Prélèvements agricoles d’une espèce pour une autre : sources bibliques pour vin, huile et céréales ; extension aux espèces soumises à une obligation rabbinique."
+   },
+   {
+    "from": "54a:5",
+    "to": "54b:9",
+    "title": "Séparation des bovins et des ovins pour la dîme ; sens de « dixième » et de « troupeau », rapprochement avec les récoltes et versions de l’avis de Rava."
+   },
+   {
+    "from": "54b:10",
+    "to": "54b:12",
+    "title": "Michna : réunion des troupeaux dans un rayon de seize milles ; animaux intermédiaires et Jourdain comme séparation selon Rabbi Meïr."
+   },
+   {
+    "from": "54b:13",
+    "to": "55a:4",
+    "title": "Troupeau intermédiaire reliant deux groupes : nombre d’animaux requis selon Rav et Chmouel ; berger, objets du berger et doute sur son chien."
+   },
+   {
+    "from": "55a:5",
+    "to": "55a:14",
+    "title": "Jourdain séparant les troupeaux : présence d’un pont ou frontière biblique autonome ; comparaison avec les autres limites d’Israël et avis des Sages."
+   },
+   {
+    "from": "55a:15",
+    "to": "55a:18",
+    "title": "Cours du Jourdain et portée de son nom pour la dîme ; source de la rivière et conséquences des formulations d’un vœu interdisant ses eaux."
+   },
+   {
+    "from": "55a:19",
+    "to": "55b:4",
+    "title": "Origine du sang dans le foie et origine des eaux dans l’Euphrate ; vœu portant sur les eaux issues du fleuve, sources et sens de son nom."
+   },
+   {
+    "from": "55b:5",
+    "to": "55b:8",
+    "title": "Crues de l’Euphrate : eaux propres au fleuve ou pluies ; précautions pour l’immersion des filles du père de Chmouel et distinction des saisons."
+   },
+   {
+    "from": "55b:9",
+    "to": "56a:5",
+    "title": "Michna : animaux achetés ou reçus en cadeau exemptés de dîme ; comparaison avec les fils et exclusion des autres sacrifices comme objet du verset."
+   },
+   {
+    "from": "56a:6",
+    "to": "56a:10",
+    "title": "Fœtus achetés avant la naissance soumis à la dîme ; moment où l’achat devient exonératoire et cas des animaux n’ayant pas encore l’âge du sacrifice."
+   },
+   {
+    "from": "56a:11",
+    "to": "56b:6",
+    "title": "Animal donné comme salaire de prostitution puis racheté : cas du fœtus ; distinction entre femme juive et étrangère, salaire interdit et descendance du prêtre."
+   },
+   {
+    "from": "56b:7",
+    "to": "56b:10",
+    "title": "Michna : frères et associés, dîme du bétail et supplément du demi-sicle ; acquisition sur l’héritage indivis, partage puis nouvelle association."
+   },
+   {
+    "from": "56b:11",
+    "to": "56b:15",
+    "title": "Quatre combinaisons d’obligations selon le partage de l’argent et du bétail ; partage partiel ne prouvant pas une intention de diviser tout l’héritage."
+   },
+   {
+    "from": "56b:16",
+    "to": "57a:3",
+    "title": "Partage entre frères : restitution du lot initial ou acquisition nouvelle ; animaux de même catégorie, lots égaux et rapprochement avec la restitution au Jubilé."
+   },
+   {
+    "from": "57a:4",
+    "to": "57a:5",
+    "title": "Partage comprenant un chien : animaux reçus en échange interdits à l’autel ; différence de valeur répartissant l’échange interdit sur plusieurs bêtes."
+   },
+   {
+    "from": "57a:6",
+    "to": "57a:8",
+    "title": "Michna : animaux exclus de la dîme, croisement, bête mortellement atteinte, césarienne, âge insuffisant et orphelin ; définition de l’orphelin."
+   },
+   {
+    "from": "57a:9",
+    "to": "57a:16",
+    "title": "Animaux admis à la dîme malgré une exclusion des sacrifices ; débauche, idolâtrie et défaut corporel, avis sur les animaux de sexe incertain."
+   },
+   {
+    "from": "57a:17",
+    "to": "57b:2",
+    "title": "Baraïta : exclusions de la dîme selon les traditions de Rabbi Yéhochoua ; césarienne, âge insuffisant et petit dont la peau maternelle est conservée."
+   },
+   {
+    "from": "57b:3",
+    "to": "57b:5",
+    "title": "Peau de la mère servant à faire adopter le petit ; témoignages sur des animaux et un cèdre gigantesques, œuf du bar yokhni tombé et non viable."
+   },
+   {
+    "from": "57b:6",
+    "to": "57b:9",
+    "title": "Michna : trois échéances annuelles pour la dîme du bétail ; dates selon les Sages, nouvel an et réunion des naissances avant ou après les échéances."
+   },
+   {
+    "from": "57b:10",
+    "to": "57b:11",
+    "title": "Trois échéances correspondant aux différentes périodes de mise bas ; ouverture de l’explication du choix de leurs dates."
+   },
+   {
     "from": "58a:1",
     "to": "58a:16",
     "title": "Les dates de la dîme du bétail (29 Adar, 29 Av, 29 Elloul) et le début de son année : Ben Azaï, Rabbi Eléazar, Rabbi Chimon et Rabbi Méïr."
@@ -46112,6 +46262,11 @@
     "from": "61a:10",
     "to": "61a:13",
     "title": "L'envoyé à qui l'on dit « va dîmer pour moi » : comment il dîme, et la comparaison avec la teroumah."
+   },
+   {
+    "from": "61a:14",
+    "to": "61a:14",
+    "title": "Conclusion du chapitre sur la dîme du bétail et clôture du traité Bekhorot."
    }
   ],
   "arakhin": [
