@@ -9,6 +9,7 @@
 // quels exégètes commentent la michna). Aujourd'hui : Rambam, Rash de Sens (Zeraïm et Tohorot), Bartenura, Melekhet Shelomoh, Tosafot Yom Tov, Gra (Tohorot
 // et Avot) et Tiferet Israël (Yachin). Pour en ajouter un : une entrée du registre, ses fichiers data/michna/<préfixe><traité>.json et son id dans `comm`
 // de index.json (scripts/build_michna.js).
+// « À la ligne » (réglage Paragraphes / À la ligne) : le texte de la michna passe à la ligne après chaque ponctuation, pour l'apprendre par cœur.
 // « Sans voyelles » s'applique à la Michna et aux commentaires. Tout le texte passe par des nœuds texte ; la police est celle des Réglages (--torah-font).
 // Le choix (traité, chapitre, commentateurs cochés, résumé, voyelles) est gardé dans localStorage, sans jamais bloquer si le stockage est refusé.
 // Les résumés (case « Résumé », data/michna/resume.json) : texte écrit pour l'application, en français, à relire par une personne compétente.
@@ -31,7 +32,7 @@ const michnaLoaded = {};        // traité -> data/michna/<traité>.json
 const michnaCommLoaded = {};    // commentateur -> traité -> { chapters } : commentaire chargé
 const michnaCommPending = {};   // « commentateur/traité » -> promesse en cours, pour ne charger qu'une fois
 const michnaCounts = {};        // traité -> counts-<traité>.json : { order, chapters[c][i] = masque }
-let michnaState = { id: 'berakhot', chapter: 1, vowels: 'full', summary: true, comm: { bartenura: true }, open: {} };
+let michnaState = { id: 'berakhot', chapter: 1, vowels: 'full', layout: 'paragraph', summary: true, comm: { bartenura: true }, open: {} };
 let michnaResume = null;        // data/michna/resume.json (une phrase par ordre, par traité et par chapitre) ; null tant qu'il n'est pas chargé ou s'il manque
 
 function michnaLoadPrefs() {
@@ -41,6 +42,7 @@ function michnaLoadPrefs() {
             if (typeof p.id === 'string') michnaState.id = p.id;
             if (Number.isInteger(p.chapter) && p.chapter > 0) michnaState.chapter = p.chapter;
             if (p.vowels === 'consonants') michnaState.vowels = 'consonants';
+            if (p.layout === 'lines') michnaState.layout = 'lines';
             if (typeof p.summary === 'boolean') michnaState.summary = p.summary;
             if (p.comm && typeof p.comm === 'object') michnaState.comm = p.comm;
             else if (typeof p.bart === 'boolean') michnaState.comm = { bartenura: p.bart };   // l'ancien choix « Avec Bartenura / Michna seule »
@@ -49,7 +51,7 @@ function michnaLoadPrefs() {
 }
 
 function michnaSavePrefs() {
-    try { localStorage.setItem(MICHNA_KEY, JSON.stringify({ id: michnaState.id, chapter: michnaState.chapter, vowels: michnaState.vowels, summary: michnaState.summary, comm: michnaState.comm })); } catch (e) {}
+    try { localStorage.setItem(MICHNA_KEY, JSON.stringify({ id: michnaState.id, chapter: michnaState.chapter, vowels: michnaState.vowels, layout: michnaState.layout, summary: michnaState.summary, comm: michnaState.comm })); } catch (e) {}
 }
 
 function toolMichnaInit() {
@@ -358,6 +360,8 @@ function michnaRender() {
 
     michnaChips(toolEl('tool-michna-vowels'), [['full', t('tools.tanakh_vowels_full')], ['consonants', t('tools.tanakh_vowels_consonants')]], michnaState.vowels,
         key => { michnaState.vowels = key; michnaSavePrefs(); michnaRender(); });
+    michnaChips(toolEl('tool-michna-layout'), [['paragraph', t('tools.michna_layout_paragraph')], ['lines', t('tools.michna_layout_lines')]], michnaState.layout,
+        key => { michnaState.layout = key; michnaSavePrefs(); michnaRender(); });
     michnaRenderCommPanel();
     michnaRenderSummary();
     michnaRenderText(tr);
@@ -388,12 +392,26 @@ function michnaRenderText(tr) {
             const block = michnaNode('div', 'tanakh-block michna-block');
             const p = michnaNode('p', 'tanakh-verse michna-mishna');
             p.lang = 'he';
-            p.appendChild(michnaNode('span', 'tanakh-num', MichnaCore.hebrewNumber(i + 1)));
-            p.appendChild(document.createTextNode(' ' + michnaVow(text)));
+            const num = michnaNode('span', 'tanakh-num', MichnaCore.hebrewNumber(i + 1));
+            // « À la ligne » : une ligne par segment (après chaque point, virgule ou deux-points) ; le numéro, la pastille et le repère Talmud restent sur la première et la dernière ligne.
+            let last = p;
+            if (michnaState.layout === 'lines') {
+                p.classList.add('michna-lines');
+                MichnaCore.splitLines(michnaVow(text)).forEach((line, n) => {
+                    const row = michnaNode('span', 'michna-line');
+                    if (n === 0) row.appendChild(num);
+                    row.appendChild(document.createTextNode((n === 0 ? ' ' : '') + line));
+                    p.appendChild(row);
+                    last = row;
+                });
+            } else {
+                p.appendChild(num);
+                p.appendChild(document.createTextNode(' ' + michnaVow(text)));
+            }
             const inMishna = michnaMishnaComms(c, i);
-            if (inMishna.length) p.appendChild(michnaBadge(c, i, inMishna));
+            if (inMishna.length) last.appendChild(michnaBadge(c, i, inMishna));
             const toTalmud = michnaTalmudChip(c, i);
-            if (toTalmud) p.appendChild(toTalmud);
+            if (toTalmud) last.appendChild(toTalmud);
             block.appendChild(p);
             michnaCommParagraphs(c, i, inMishna).forEach(x => block.appendChild(x));
             box.appendChild(block);

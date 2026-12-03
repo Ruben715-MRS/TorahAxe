@@ -135,3 +135,11 @@ test('summaryOf : l\'ordre, le traité et le chapitre ; vide si inconnu', () => 
     assert.strictEqual(M.summaryOf(null, index, 'berakhot', 1).book, '');
     assert.strictEqual(M.summaryOf(resume, index, 'berakhot', 99).chapter, '');
 });
+
+test('splitLines : une ligne après chaque ponctuation, sans couper les parenthèses', () => {
+    assert.deepStrictEqual(M.splitLines('א ב. ג ד, ה ו: ז'), ['א ב.', 'ג ד,', 'ה ו:', 'ז']);
+    assert.deepStrictEqual(M.splitLines('א (ויקרא כ, ב) ב. ג'), ['א (ויקרא כ, ב) ב.', 'ג']);
+    assert.deepStrictEqual(M.splitLines('אבג'), ['אבג']);
+    assert.deepStrictEqual(M.splitLines(''), []);
+    assert.strictEqual(M.splitLines(index && 'x. y').length, 2);
+});

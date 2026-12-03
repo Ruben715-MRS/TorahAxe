@@ -76,6 +76,26 @@
     var MARKS = /[֑-ׇ]/g;
     function stripMarks(text) { return String(text || '').replace(MARKS, ''); }
 
+    // Découpe un texte « à la ligne » : une ligne après chaque point, virgule, deux-points ou point-virgule (suivi d'un espace). La ponctuation reste en fin de ligne ;
+    // une ponctuation à l'intérieur d'une parenthèse (une référence comme « (ויקרא כב) ») ne coupe pas. Jamais de ligne vide ; sans ponctuation, une seule ligne.
+    function splitLines(text) {
+        var out = [];
+        var depth = 0;
+        var start = 0;
+        var s = String(text || '');
+        for (var k = 0; k < s.length; k++) {
+            var ch = s.charAt(k);
+            if (ch === '(') depth++;
+            else if (ch === ')') depth = Math.max(0, depth - 1);
+            else if (depth === 0 && '.,:;'.indexOf(ch) !== -1 && /\s/.test(s.charAt(k + 1))) {
+                out.push(s.slice(start, k + 1).trim());
+                start = k + 1;
+            }
+        }
+        out.push(s.slice(start).trim());
+        return out.filter(Boolean);
+    }
+
     // Les résumés de data/michna/resume.json : { sedarim: { <ordre>: phrase }, tractates: { <traité>: { book: phrase, chapters: [phrase par chapitre] } } }.
     // Les trois phrases d'un chapitre : celle de son ordre, celle de son traité et la sienne ('' si le fichier ne la donne pas).
     function summaryOf(resume, index, id, chapter) {
@@ -96,5 +116,5 @@
         return out;
     }
 
-    return { maskIds: maskIds, summaryOf: summaryOf, hebrewNumber: hebrewNumber, tractates: tractates, find: find, step: step, parseComment: parseComment, stripMarks: stripMarks };
+    return { maskIds: maskIds, summaryOf: summaryOf, hebrewNumber: hebrewNumber, tractates: tractates, find: find, step: step, parseComment: parseComment, stripMarks: stripMarks, splitLines: splitLines };
 }));
