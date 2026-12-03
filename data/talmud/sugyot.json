@@ -32386,6 +32386,41 @@
     "from": "160b:15",
     "to": "161a:2",
     "title": "Prévention des ajouts frauduleux dans l’acte plié : formule finale unique, suppression possible de cette formule et invalidité d’une rature située à son emplacement."
+   },
+   {
+    "from": "161a:3",
+    "to": "161b:4",
+    "title": "Signatures au dos de l’acte plié : sens de l’écriture, découpe possible des noms et des dernières lignes ; nécessité de terminer les signatures au même niveau."
+   },
+   {
+    "from": "161b:5",
+    "to": "162a:3",
+    "title": "Ratures expressément validées et reprise du contenu en dernière ligne : impossibilité de tirer une nouvelle obligation de cette ligne, exposée à un ajout avant les signatures."
+   },
+   {
+    "from": "162b:1",
+    "to": "162b:3",
+    "title": "Espace entre texte et signatures : deux lignes invalidantes, mais intervalle inférieur admis ; discussion d’une ligne et demie puis précision de la Baraïta."
+   },
+   {
+    "from": "162b:4",
+    "to": "162b:6",
+    "title": "Signatures de proches ou de témoins inaptes remplissant un blanc : maintien de l’acte grâce aux témoins valables, avec comparaison aux matériaux invalidants de la soukkah."
+   },
+   {
+    "from": "162b:7",
+    "to": "163a:6",
+    "title": "Mesure des deux lignes de blanc : écriture des témoins plutôt que du scribe et espace nécessaire aux lettres montantes et descendantes selon plusieurs modèles."
+   },
+   {
+    "from": "163a:7",
+    "to": "163b:2",
+    "title": "Blanc entre signatures et validation judiciaire : tolérance selon Rav si l’espace est marqué, crainte de découpe et de réécriture sur grattage ; contrôle par les témoins eux-mêmes."
+   },
+   {
+    "from": "163b:3",
+    "to": "163b:7",
+    "title": "Rabbi Yohanan interdit même une ligne avant la validation judiciaire : risque de faux texte signé sur une ligne unique et priorité des premières signatures pour vérifier l’acte."
    }
   ],
   "bekhorot": [
