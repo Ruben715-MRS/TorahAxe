@@ -37,6 +37,7 @@
     var ID_BASE = 7340000;       // la plage réservée : ID_BASE … ID_BASE + 999
     var ID_SPAN = 1000;
     var HORIZON_DAYS = 7;
+    var HANOUKA_HORIZON_DAYS = 10;
     var chain = Promise.resolve();   // les programmations se suivent : jamais deux à la fois
 
     function isSupported() { return !!deps.plugin(); }
@@ -70,7 +71,16 @@
         if (!p || !core) return Promise.resolve(0);
         var settings = core.normalize(deps.settings());
         var place = deps.place();
-        var zmanimItems = core.anyEnabled(settings) && place ? core.plan(settings, place, deps.opts(), deps.now(), HORIZON_DAYS, deps.israel ? deps.israel() : undefined) : [];
+        var israelNow = deps.israel ? deps.israel() : undefined;
+        var zmanimItems = core.anyEnabled(settings) && place ? core.plan(settings, place, deps.opts(), deps.now(), HORIZON_DAYS, israelNow) : [];
+        // Hanouka dure 8 soirs : on programme ses rappels sur 10 jours, pour que toute la fête soit couverte même si l'app n'est pas rouverte pendant une semaine.
+        if (core.anyEnabled(settings) && settings.hanouka.on && place) {
+            var have = {};
+            zmanimItems.forEach(function (x) { if (x.kind === 'hanouka') have[x.night] = true; });
+            core.plan({ on: true, hanouka: { on: true }, candles: { on: false }, omer: { on: false } }, place, deps.opts(), deps.now(), HANOUKA_HORIZON_DAYS, israelNow)
+                .filter(function (x) { return x.kind === 'hanouka' && !have[x.night]; })
+                .forEach(function (x) { zmanimItems.push(x); });
+        }
         // Les rappels des dates personnelles ne dépendent pas du réglage des Zmanim : ils ont leur choix par date. Ils ont besoin du lieu (lever du soleil, coucher, sortie des étoiles).
         var dates = deps.datesCore ? deps.datesCore() : null;
         var rite = deps.rite ? deps.rite() : 'sefarade';

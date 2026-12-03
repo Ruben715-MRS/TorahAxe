@@ -158,3 +158,11 @@ test('Birkat haLévana : un rappel chaque soir de la fenêtre, avec les nuits re
     assert.ok(ends.length < every.length);
     assert.deepStrictEqual(Reminder.normalize({ on: true, levana: { on: true } }).levana, { on: true, every: true });
 });
+
+test('Hanouka : app ouverte le 1er décembre, les 8 soirs de la fête sont programmés (horizon de 10 jours), les autres rappels restent sur 7 jours', async () => {
+    const settings = { on: true, candles: { on: false }, omer: { on: false }, roshChodesh: { on: false }, levana: { on: false }, hanouka: { on: true }, days: [], custom: {} };
+    const { api, plugin } = build({ permission: 'granted', pending: [] }, settings, { now: () => Date.parse('2026-12-01T10:00:00+01:00') });
+    assert.strictEqual(await api.scheduleZmanim(), 8);
+    const list = plugin.calls.schedule[0].notifications;
+    assert.deepStrictEqual(list.map(n => n.extra.night), [1, 2, 3, 4, 5, 6, 7, 8]);
+});
