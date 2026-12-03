@@ -167,11 +167,15 @@
                 if (endAt > i) {
                     var nahemId = counter.n++;
                     k.m = { id: nahemId, atoms: cond.atoms, role: 'marker', label: text.trim() };
-                    for (var b = i + 1; b <= endAt; b++) kids[b].m = { id: nahemId, atoms: cond.atoms, role: 'body' };
-                    // Les sauts de ligne qui entourent le bloc (« <br><br> ») sont repliés avec lui : sinon ils laissent un grand vide au-dessus et au-dessous.
+                    // Les sauts de ligne qui entourent le passage (« <br><br> ») sont des « écarts » : ni dans le corps (ils feraient un grand vide dans le bloc
+                    // déplié), ni dans le texte voisin (ils feraient un grand vide autour du bloc replié). Le rendu les ignore.
                     var isGap = function (n) { return (n.t === 'tag' && n.n === 'br') || (n.t === 'text' && !n.v.trim()); };
-                    for (var g = i - 1; g >= 0 && isGap(kids[g]) && !kids[g].m; g--) kids[g].m = { id: nahemId, atoms: cond.atoms, role: 'body' };
-                    for (var h = endAt + 1; h < kids.length && isGap(kids[h]); h++) kids[h].m = { id: nahemId, atoms: cond.atoms, role: 'body' };
+                    var gapM = { id: nahemId, atoms: cond.atoms, role: 'gap' };
+                    var from = i + 1;
+                    while (from < endAt && isGap(kids[from])) kids[from++].m = gapM;
+                    for (var b = from; b <= endAt; b++) kids[b].m = { id: nahemId, atoms: cond.atoms, role: 'body' };
+                    for (var g = i - 1; g >= 0 && isGap(kids[g]) && !kids[g].m; g--) kids[g].m = gapM;
+                    for (var h = endAt + 1; h < kids.length && isGap(kids[h]); h++) kids[h].m = gapM;
                     i = endAt;
                     continue;
                 }

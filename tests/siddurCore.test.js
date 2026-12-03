@@ -301,6 +301,9 @@ test('Na\'hem (9 Av, Arvit) : un passage replié « pas aujourd\'hui », jusqu\'
     assert.ok(/מנחם ציון בבנין ירושלים/.test(bodyText));           // jusqu'à sa conclusion
     assert.ok(/וממשיך/.test(bodyText));                            // et la consigne « וממשיך : את צמח »
     assert.ok(!/בונה/.test(bodyText));                             // le « Boné Yérouchalayim » ordinaire est hors du bloc
+    // les « <br> » qui entourent le passage ne sont ni dans le corps (vide dans le bloc déplié) ni dans le texte voisin (vide autour du bloc replié)
+    assert.ok(!body.some(k => k.t === 'tag' && k.n === 'br'));
+    assert.ok(!tree.c.some(k => !k.m && k.t === 'tag' && k.n === 'br'));
     const after = tree.c.filter(k => !k.m || k.m.id !== marker.m.id);
     assert.ok(/בונה ירושלים/.test(S.stripNiqqud(S.plain(after))));
 });
