@@ -91,6 +91,8 @@ function kotelOnOrientation(e) {
     const reading = CompassCore.deviceHeading(e, angle);
     if (!reading) return;
     clearTimeout(kotelAutoTimer);
+    clearTimeout(kotelSlowTimer);
+    kotelSlow = false;
     if (kotelMagnetic !== reading.magnetic) kotelRawHeading = null;
     kotelMagnetic = reading.magnetic;
     kotelRawHeading = CompassCore.smooth(kotelRawHeading, reading.degrees, 0.25);
@@ -100,20 +102,66 @@ function kotelOnOrientation(e) {
     if (!kotelRaf) kotelRaf = requestAnimationFrame(() => { kotelRaf = 0; kotelUpdateNeedle(); });
 }
 
-// La boussole démarre d'elle-même partout où le système le permet (Android, navigateurs) et, sur iPhone, dès que l'autorisation a déjà été
-// accordée. Sinon (« auto » vrai, aucun geste de l'utilisateur) iOS refuse de poser la question : le bouton « Activer la boussole » reste
+// Dans l'app iPhone, le cap vient du plugin natif Compass (ios/App/App/CompassPlugin.swift, Core Location) : aucune autorisation à demander,
+// aucun bouton à toucher, l'aiguille tourne dès l'ouverture de l'écran. Sans ce plugin (navigateur, ancienne version de l'app), on passe par
+// les événements « deviceorientation » de la WebView.
+function kotelNativeCompass() {
+    const c = window.Capacitor;
+    try { return c && c.isNativePlatform && c.isNativePlatform() && c.Plugins && c.Plugins.Compass ? c.Plugins.Compass : null; }
+    catch (e) { return null; }
+}
+let kotelNativeHandle = null;
+let kotelSlow = false;                // aucune mesure depuis un moment : on invite à bouger le téléphone
+
+// Hors app native, la boussole démarre d'elle-même partout où le système le permet (Android, navigateurs) et, sur iPhone, dès que l'autorisation a
+// déjà été accordée. Sinon (« auto » vrai, aucun geste de l'utilisateur) iOS refuse de poser la question : le bouton « Activer la boussole » reste
 // alors le seul moyen, car la fenêtre d'autorisation d'Apple ne peut s'ouvrir que sur un toucher.
 let kotelAutoTimer = 0;
+let kotelSlowTimer = 0;
+function kotelWatchSlow(session) {
+    clearTimeout(kotelSlowTimer);
+    kotelSlow = false;
+    kotelSlowTimer = setTimeout(() => {
+        if (session !== kotelSession || kotelSensor !== 'on' || kotelHeading !== null) return;
+        kotelSlow = true;
+        kotelRender();
+    }, 2500);
+}
+function kotelStartNative(plugin, session) {
+    kotelSensor = 'on';
+    kotelWatchSlow(session);
+    const onHeading = data => {
+        if (session !== kotelSession || !data) return;
+        kotelOnOrientation({ webkitCompassHeading: data.magneticHeading, webkitCompassAccuracy: data.accuracy });
+    };
+    try {
+        Promise.resolve(plugin.addListener('heading', onHeading)).then(handle => {
+            if (session === kotelSession) kotelNativeHandle = handle;
+            else if (handle && handle.remove) handle.remove();
+        }).catch(() => {});
+        Promise.resolve(plugin.start()).then(r => {
+            if (session !== kotelSession || !r || r.available !== false) return;
+            kotelStopSensor();
+            kotelSensor = 'none';
+            kotelRender();
+        }).catch(() => {});
+    } catch (e) {
+        kotelSensor = 'none';
+    }
+}
 function kotelStartSensor(auto) {
     if (kotelSensor === 'on') return;
+    const session = ++kotelSession;
+    const native = kotelNativeCompass();
+    if (native) { kotelStartNative(native, session); kotelRender(); return; }
     const DOE = window.DeviceOrientationEvent;
     if (!DOE) { kotelSensor = 'none'; kotelRender(); return; }
-    const session = ++kotelSession;
     const start = () => {
         if (session !== kotelSession) return;
         window.addEventListener('deviceorientationabsolute', kotelOnOrientation, true);
         window.addEventListener('deviceorientation', kotelOnOrientation, true);
         kotelSensor = 'on';
+        kotelWatchSlow(session);
         kotelRender();
         // Un appareil sans capteur (ordinateur) n'envoie jamais de cap : on le dit au lieu d'attendre indéfiniment.
         clearTimeout(kotelAutoTimer);
@@ -142,6 +190,14 @@ function kotelStartSensor(auto) {
 function kotelStopSensor() {
     kotelSession++;
     clearTimeout(kotelAutoTimer);
+    clearTimeout(kotelSlowTimer);
+    kotelSlow = false;
+    if (kotelNativeHandle) {
+        try { kotelNativeHandle.remove(); } catch (e) { /* déjà retiré */ }
+        kotelNativeHandle = null;
+    }
+    const native = kotelNativeCompass();
+    if (native) { try { Promise.resolve(native.stop()).catch(() => {}); } catch (e) { /* rien à arrêter */ } }
     window.removeEventListener('deviceorientationabsolute', kotelOnOrientation, true);
     window.removeEventListener('deviceorientation', kotelOnOrientation, true);
     if (kotelRaf) { cancelAnimationFrame(kotelRaf); kotelRaf = 0; }
@@ -350,7 +406,7 @@ function kotelRender() {
     const statusDetail = kotelEl('span', '', '');
     statusDetail.id = 'kotel-status-detail';
     if (c.dir.here) { statusTitle.textContent = t('tools.kotel_here'); statusDetail.textContent = t('tools.kotel_here_note'); }
-    else if (kotelSensor === 'on' && kotelHeading === null) { statusTitle.textContent = t('tools.kotel_connecting'); statusDetail.textContent = t('tools.kotel_waiting'); }
+    else if (kotelSensor === 'on' && kotelHeading === null && kotelSlow) { statusTitle.textContent = t('tools.kotel_connecting'); statusDetail.textContent = t('tools.kotel_waiting'); }
     else if (kotelSensor !== 'on') { statusTitle.textContent = t('tools.kotel_static_title'); statusDetail.textContent = t('tools.kotel_static'); }
     status.appendChild(statusTitle);
     status.appendChild(statusDetail);
