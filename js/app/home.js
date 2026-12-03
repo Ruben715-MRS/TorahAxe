@@ -658,6 +658,17 @@ function homeRenderToday(content) {
         }
     }
 
+    // Hanouka : une carte seule, qui ouvre le chandelier aux bougies du soir, à toute heure du jour.
+    if (typeof hanoukaTodayCard === 'function') {
+        const hc = hanoukaTodayCard();
+        if (hc) {
+            const hrow = hEl('div', 'home-cards');
+            hrow.appendChild(homeInfoCard(t('hanouka.card_label'), t('hanouka.night', { n: hc.night }), t(hc.friday ? 'hanouka.card_sub_friday' : hc.night === 1 ? 'hanouka.count_1' : 'hanouka.count_n', { n: hc.night }), () => openHanouka('screen-main')));
+            hrow.firstChild.classList.add('home-card-wide');
+            content.appendChild(hrow);
+        }
+    }
+
     // Les périodes à usages particuliers (Omer, Trois Semaines, Kippour) : une carte pleine largeur par période en cours ou qui commence demain, qui ouvre ses règles.
     if (typeof periodsTodayCards === 'function') {
         const per = periodsTodayCards(day);

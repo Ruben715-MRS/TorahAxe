@@ -8,13 +8,24 @@
 let hanoukaReturn = 'screen-main';
 let hanoukaState = { night: 0, friday: false };
 
-// Les bougies de ce soir quand on ouvre l'écran sans notification : 0 hors de Hanouka.
+// Les bougies de ce soir quand on ouvre l'écran sans notification (ou depuis la carte de l'accueil) : 0 hors de Hanouka.
+// Le soir de Hanouka se compte sur le jour CIVIL du lieu (comme les rappels) : après la sortie des étoiles, on est toujours au soir qu'on allume, pas au suivant.
 function hanoukaTonight() {
     try {
-        const ctx = sdComputeContext();
-        const part = DayNotesCore.notesOf(ctx.fixed, ctx.israel).parts.filter(p => p.type === 'hanouka' && !p.last)[0];
+        const place = typeof sdReadPlace === 'function' ? sdReadPlace() : null;
+        const now = Clock.now();
+        const d = place ? ZmanimCore.civilDateOf(place.tz, now) : { year: new Date(now).getFullYear(), month: new Date(now).getMonth() + 1, day: new Date(now).getDate() };
+        const fixed = CalendarYearCore.gregorianToFixed(d.year, d.month, d.day);
+        const israel = typeof profileIsrael === 'function' ? profileIsrael(place) : false;
+        const part = DayNotesCore.notesOf(fixed, israel).parts.filter(p => p.type === 'hanouka' && !p.last)[0];
         return part ? { night: part.candles, friday: part.weekday === 5 } : { night: 0, friday: false };
     } catch (e) { return { night: 0, friday: false }; }
+}
+
+// La carte de l'écran Aujourd'hui pendant Hanouka (de la veille du 1er soir au 7e jour) : { night, friday } ou null.
+function hanoukaTodayCard() {
+    const h = hanoukaTonight();
+    return h.night ? h : null;
 }
 
 function openHanouka(fromScreen, opts) {
