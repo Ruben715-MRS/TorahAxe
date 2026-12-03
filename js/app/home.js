@@ -881,7 +881,9 @@ function homeRenderToday(content) {
     // La montée du jour : dimanche = 1re, samedi = 7e (Date.getDay() : 0 = dimanche).
     const aliyahOfDay = new Date(day.civil.year, day.civil.month - 1, day.civil.day).getDay() + 1;
     cards.appendChild(homeActionCard('Paracha', par ? par.name : '…', 'Lire la paracha', 'parasha', par ? () => tanakhOpenParasha(par.index, aliyahOfDay) : null, null, par ? par.index : null));
-    const feast = homeNextFeast(day);
+    let feast = homeNextFeast(day);
+    // Pendant Hanouka, la carte « Hanouka · ce soir » et la carte de la période disent déjà tout : on n'ajoute pas une troisième carte « En ce moment : Hanouka ».
+    if (feast && feast.id === 'hanouka' && typeof hanoukaTodayCard === 'function' && hanoukaTodayCard()) feast = null;
     if (feast) {
         const name = t('tools.hcal_f_' + (feast.ongoing ? HebrewCalendarCore.feastNameId(feast.id, day.ctx.fixed, day.israel) : feast.id) + '_name');
         const count = hEl('span', 'home-feast-countdown', feast.ongoing ? 'J0' : 'J−' + feast.days);
@@ -889,6 +891,7 @@ function homeRenderToday(content) {
         const card = homeActionCard(feast.ongoing ? 'En ce moment' : 'Prochaine fête', name, 'Voir la fête', feast.id === 'hanouka' ? 'hanouka' : 'calendar', () => hcalOpenFeast(feast.id, feast.year, feast.israel), count);
         cards.appendChild(card);
     }
+    if (cards.childElementCount === 1) cards.firstChild.classList.add('home-card-wide');
     content.appendChild(cards);
 
     // L'Omer : une carte seule pendant les 49 jours, qui ouvre le compte du jour.
