@@ -140,3 +140,37 @@ test('illumination stable près du seuil, et onde de confirmation désactivable'
     assert.equal(h.run('kotelPrefs.alignmentWave'),false);
     assert.equal(h.body.querySelectorAll('.kt-particle').length,12);
 });
+
+test('app iPhone : cap natif dès l’ouverture, sans autorisation, sans bouton ni « Connexion… »', async () => {
+    let requests = 0, started = 0, stopped = 0, removed = 0, onHeading = null;
+    const h = setup(() => { requests++; return Promise.resolve('granted'); });
+    h.context.window.Capacitor = { isNativePlatform: () => true, Plugins: { Compass: {
+        addListener: (name, fn) => { onHeading = fn; return { remove: () => { removed++; } }; },
+        start: () => { started++; return Promise.resolve({ available: true }); },
+        stop: () => { stopped++; return Promise.resolve(); }
+    } } };
+    h.place(); await Promise.resolve();
+    assert.equal(requests, 0); assert.equal(started, 1); assert.equal(h.listeners.size, 0);
+    assert.equal(h.run('kotelSensor'), 'on');
+    assert.equal(h.body.find('kotel-sensor'), undefined);
+    assert.doesNotMatch(h.body.textContent, /Connexion à la boussole/);
+    const bearing = h.run('kotelCompute().dir.bearing');
+    onHeading({ magneticHeading: bearing - 4, accuracy: 5 }); h.flush();
+    assert.match(h.body.find('kotel-status-title').textContent, /face au Kotel/);
+    onHeading({ magneticHeading: 10, accuracy: -1 }); assert.ok(Math.abs(h.run('kotelHeading') - bearing) < 0.01);
+    h.context.kotelStopSensor(); await Promise.resolve();
+    assert.ok(stopped >= 1); assert.equal(removed, 1);
+    onHeading({ magneticHeading: 200, accuracy: 5 }); assert.equal(h.run('kotelHeading'), null);
+});
+
+test('app iPhone sans mesure : invitation à dessiner un 8, jamais d’arrêt ; sans boussole : message', async () => {
+    let available = true;
+    const h = setup();
+    h.context.window.Capacitor = { isNativePlatform: () => true, Plugins: { Compass: {
+        addListener: () => ({ remove() {} }), start: () => Promise.resolve({ available }), stop: () => Promise.resolve()
+    } } };
+    h.place(); h.timeout();
+    assert.equal(h.run('kotelSensor'), 'on'); assert.match(h.body.textContent, /dessinant un 8/);
+    available = false; h.place(); await Promise.resolve(); await Promise.resolve();
+    assert.equal(h.run('kotelSensor'), 'none'); assert.match(h.body.textContent, /pas de boussole/);
+});
