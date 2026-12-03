@@ -12,7 +12,7 @@ Siddour, Zmanim, étude et jeux
 
 ## Texte promotionnel (170)
 
-Le Chemin : un parcours guidé pour apprendre la halakha pas à pas, monde après monde. Siddour, Zmanim de votre lieu, Daf Yomi et widgets, toujours avec vous.
+Hanouka est là : chandelier, heure d’allumage, lectures de fête et rappels pour les huit soirs. Et le Talmud : repères de sugya sur les 37 traités.
 
 ## Description (4 000)
 
@@ -60,6 +60,41 @@ VOS DONNÉES RESTENT CHEZ VOUS
 Pas de compte, pas de publicité, aucune collecte : tout est gardé sur votre appareil, et presque tout fonctionne sans connexion.
 
 TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre rav.
+
+## Quoi de neuf dans la version 2.1 (4 000)
+
+Nouveautés de la version 2.1
+
+Hanouka
+• Écran du soir refait : le chandelier entier à neuf branches, l’heure d’allumage bien visible (le vendredi, la limite avant les bougies de Chabbat), et les lois et coutumes de la fête.
+• Rappels programmés pour les huit soirs.
+
+Office et lectures
+• Lectures de la Torah pour Hanouka, pour Souccot, Pessa’h et Hoch’ana Rabba, et pour les Chabbatot de fête.
+• Hallel : la bénédiction finale selon votre rite, et des consignes plus claires.
+• Siddour : Tikoun Haklali et Hashkaba, et environ 200 consignes traduites en français.
+
+Talmud et Michna
+• Repères de sugya (un titre devant chaque développement) pour les 37 traités du Talmud, soit plus de 10 000 titres.
+• Réglage « Paragraphes / À la ligne » pour la Michna et le Talmud.
+
+Outils
+• Export vers votre agenda (.ics) : fêtes, jeûnes, Roch ’Hodech, Chabbat et dates personnelles, pour Apple Calendrier, Google Agenda ou Outlook.
+• Simulation de moment : choisissez un jour, une heure et un lieu, et toute l’application les prend pour « maintenant ».
+• Boussole du Kotel : le cap s’affiche dès l’ouverture.
+• Généalogie : arbre plus lisible et Seïr corrigé d’après le texte (il n’est pas frère de Sem, Cham et Japhet).
+
+Widgets
+• Réglage Auto, Clair ou Sombre pour les widgets.
+• « Fin de la téfila » : le temps qui reste pour Chaharit, Minha et Arvit.
+
+Confort
+• Thème Auto par défaut.
+• Double tapotement sur le texte du Siddour pour masquer ou afficher les barres du haut.
+• Nouvel écran de lancement en portrait.
+• Corrections et améliorations diverses.
+
+TorahAxe est un outil d’étude. Pour une décision de halakha, consultez votre rav.
 
 ## Mots-clés (100)
 

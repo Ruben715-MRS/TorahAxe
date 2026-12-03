@@ -1,6 +1,6 @@
 {
   "name": "torahaxe",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "TorahAxe — L'application de référence pour la vie juive au quotidien (PWA & iOS Native App)",
   "private": true,
   "scripts": {
