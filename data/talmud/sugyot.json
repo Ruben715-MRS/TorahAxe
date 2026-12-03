@@ -26939,6 +26939,71 @@
     "from": "62b:12",
     "to": "63a:11",
     "title": "Rava : conversion d’une dette en denrées réellement possédées ; remplacement du blé par vin puis huile ; produit ou valeur équivalente, champ donné en garantie et intérêt éventuellement restitué."
+   },
+   {
+    "from": "63a:12",
+    "to": "63b:5",
+    "title": "Rava : achat anticipé au cours du marché, même sans stock chez le vendeur ; différence avec la conversion d’un prêt en denrées ; frais d’intermédiaire et possibilité d’acheter ailleurs au même prix."
+   },
+   {
+    "from": "63b:6",
+    "to": "63b:9",
+    "title": "Paiement au premier cours de la récolte ; présence de l’acheteur à l’aire ou confirmation au vendeur ; confiance dans le maintien de la commande et avertissement contre la rétractation."
+   },
+   {
+    "from": "63b:10",
+    "to": "63b:11",
+    "title": "Rav Nahman : toute rémunération de l’attente est interdite ; cire vendue moins cher contre paiement immédiat ; stock réellement possédé ou simple créance à recouvrer."
+   },
+   {
+    "from": "63b:12",
+    "to": "64a:3",
+    "title": "Somme reçue supérieure au prêt demandé : erreur de comptage à restituer ou don ; possibilité d’un remboursement discret d’un vol, même par l’intermédiaire d’un tiers."
+   },
+   {
+    "from": "64a:4",
+    "to": "64a:10",
+    "title": "Courges vendues d’avance avant leur croissance ; existence du produit et quantité promise ; comparaison avec lait, laine et miel futurs, selon que la croissance prolonge le même bien ou le remplace."
+   },
+   {
+    "from": "64a:11",
+    "to": "64b:1",
+    "title": "Vin acheté avec garantie contre l’aigrissement, mais risque de hausse ou de baisse assumé par l’acheteur ; Abayé : le risque de dépréciation exclut un gain assuré sans perte possible."
+   },
+   {
+    "from": "64b:2",
+    "to": "64b:6",
+    "title": "Michna : prêteur logé gratuitement ou à loyer réduit chez le débiteur ; cour qui n’était pas destinée à la location et avantage prévu lors du prêt ou accordé ensuite."
+   },
+   {
+    "from": "64b:7",
+    "to": "65a:2",
+    "title": "Travail imposé aux esclaves du débiteur ; nourriture, entretien de leur aptitude au travail et avantage du maître ; Rava conteste la pratique de son père comme apparence d’intérêt."
+   },
+   {
+    "from": "65a:3",
+    "to": "65a:4",
+    "title": "Intérêt payé en blé à prix réduit ou sous forme d’un vêtement ; Abayé et Rava sur l’étendue de la restitution ; rendre l’objet pour effacer la trace visible de l’intérêt."
+   },
+   {
+    "from": "65a:5",
+    "to": "65a:6",
+    "title": "Location d’une cour à un prix supérieur à sa valeur en règlement d’intérêts ; restitution de toute la somme acceptée, malgré l’avantage attendu de cette opération."
+   },
+   {
+    "from": "65a:7",
+    "to": "65a:9",
+    "title": "Michna : remise pour paiement anticipé d’un loyer, mais supplément interdit sur une vente à crédit ; loyer exigible en fin de période et rémunération de l’attente du prix de vente."
+   },
+   {
+    "from": "65a:10",
+    "to": "65a:11",
+    "title": "Vente à paiement différé selon Rav Nahman ; différence entre annoncer deux prix selon l’échéance et fixer un seul prix sans préciser une majoration pour le délai."
+   },
+   {
+    "from": "65a:12",
+    "to": "65b:1",
+    "title": "Ventes à crédit de Rav Papa et de Rav Hama ; comparaison avec le prix comptant pour l’acheteur, maintien des risques chez le vendeur et avantages commerciaux ; décisions sur intérêt et valeur des denrées."
    }
   ],
   "bekhorot": [
