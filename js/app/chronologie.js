@@ -73,13 +73,6 @@ function chrButton(target, from) {
     b.onclick = () => openChronologie(from, target);
     return b;
 }
-// Si le bouton passe seul sur une deuxième ligne (barre de la généalogie), son texte est raccourci à « Chronologie » pour que la barre reste d'une ligne de haut.
-function chrFitButton(b) {
-    requestAnimationFrame(() => {
-        const prev = b.previousElementSibling;
-        if (b.isConnected && prev && b.offsetTop > prev.offsetTop + 2) b.textContent = t('tools.chronologie_locate_short');
-    });
-}
 // Ajoute à `container`, une fois la frise chargée, le bouton qui situe un élément précis de la frise (Temple, Michkan…).
 function chrAddItemButton(container, itemId, from) {
     if (typeof chrLoadModel !== 'function') return;

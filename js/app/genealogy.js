@@ -890,7 +890,12 @@ function genUpdateFocusBar() {
     chrLoadModel().then(model => {
         if (token !== genFocusBarToken) return;
         const button = chrButton(ChronologieCore.forGen(model, id), 'screen-tool-genealogy');
-        if (button) { bar.appendChild(button); chrFitButton(button); }
+        if (button) {
+            // Dans le bandeau du bas : le libellé court, pour que le nom et les deux boutons tiennent sur une ligne.
+            button.setAttribute('aria-label', button.textContent);
+            button.textContent = t('tools.chronologie_locate_short');
+            bar.appendChild(button);
+        }
     }).catch(() => {});
 }
 
@@ -955,7 +960,7 @@ function genCatInit() {
 }
 
 function genCatToggleMenu(force) {
-    const menu = document.getElementById('gen-cat-menu'), toggle = document.getElementById('gen-cat-toggle');
+    const menu = document.getElementById('gen-sheet'), toggle = document.getElementById('gen-cat-toggle');
     const open = typeof force === 'boolean' ? force : menu.classList.contains('hidden');
     menu.classList.toggle('hidden', !open);
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -979,13 +984,12 @@ function genCatApply() {
 }
 
 function genCatRender() {
-    const panel = document.getElementById('gen-cat-panel'), toggleDot = document.getElementById('gen-cat-dot'), label = document.getElementById('gen-cat-toggle-label');
+    const panel = document.getElementById('gen-cat-panel'), toggleDot = document.getElementById('gen-cat-dot');
     if (!panel) return;
     while (panel.firstChild) panel.removeChild(panel.firstChild);
     const c = genCat ? GenealogyCore.category(genCat) : null;
     panel.classList.toggle('hidden', !c);
     toggleDot.classList.toggle('hidden', !c);
-    label.textContent = c ? t('tools.genealogy_cat_' + c.id) : t('tools.genealogy_cat_button');
     if (!c) return;
     toggleDot.style.background = c.color;
     panel.style.setProperty('--cat-color', c.color);

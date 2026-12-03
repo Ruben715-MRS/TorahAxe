@@ -19293,3 +19293,36 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .path-recap-note { margin: 4px 0 0; font-size: 12px; color: var(--muted-text); }
 .path-recap-steps { display: flex; flex-direction: column; gap: 4px; margin: 0 0 8px; padding-left: 20px; color: var(--success-text); font-weight: 600; }
 .path-recap-actions { margin-top: 22px; }
+
+
+/* --- Généalogie : barre du haut réduite (recherche sur la rangée du retour, vues + filtres), commandes de l'arbre flottantes, bandeau de la personne en bas --- */
+.list-screen.gen-screen .gen-bar { margin-top: calc(var(--sat) + 14px); }
+.gen-bar #gen-search { height: 42px; min-height: 42px; }
+@media (max-width: 600px) {
+    .gen-bar #gen-search { font-size: 13px; padding-left: 8px; padding-right: 8px; max-width: none; align-self: flex-start; margin-left: 50px; width: calc(100% - 50px - 106px); }
+    #screen-tool-genealogy[data-view="tree"] .gen-bar #gen-search { width: calc(100% - 50px - 156px); }
+}
+.gen-row2 { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; width: 100%; }
+.gen-row2 .gen-views { margin-top: 0; }
+.gen-filter-btn { position: relative; width: 42px; height: 42px; padding: 0; border-radius: 50%; border: 1px solid var(--border-soft); background: var(--surface); color: var(--text-dark); font-size: 18px; line-height: 1; cursor: pointer; flex: none; }
+.gen-filter-btn[aria-expanded="true"] { border-color: var(--text-dark); background: var(--surface-2); }
+.gen-filter-dot { position: absolute; top: 6px; right: 6px; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--surface); background: #e8573d; }
+.gen-filter-dot.hidden { display: none; }
+/* Feuille « Filtres » */
+.gen-sheet { position: fixed; inset: 0; z-index: 90; display: flex; align-items: flex-end; justify-content: center; background: rgba(0,0,0,.35); }
+.gen-sheet.hidden { display: none; }
+.gen-sheet-card { width: 100%; max-width: 560px; max-height: 75vh; overflow-y: auto; box-sizing: border-box; padding: 14px 16px calc(var(--sab) + 16px); border-radius: 18px 18px 0 0; background: var(--surface); color: var(--text-dark); }
+.gen-sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.gen-sheet-card .gen-cat-menu { border: 0; padding: 0; margin: 0; }
+/* Commandes de l'arbre : colonne de boutons ronds au pouce, à droite de l'écran */
+.gen-tree-tools { position: fixed; right: 12px; bottom: calc(var(--sab) + 84px); z-index: 50; display: flex; flex-direction: column; gap: 8px; }
+.gen-tree-tools button { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #0a1a48; color: #fff; font-size: 20px; font-weight: 700; line-height: 1; box-shadow: 0 2px 6px rgba(0,0,0,.35); cursor: pointer; }
+:root[data-theme="dark"] .gen-tree-tools button { background: var(--text-dark); color: var(--bg-color); }
+#screen-tool-genealogy:not([data-view="tree"]) .gen-tree-tools { display: none; }
+/* Bandeau de la personne choisie, en bas */
+.gen-bar .gen-focus { position: fixed; left: 10px; right: 10px; bottom: calc(var(--sab) + 12px); z-index: 55; margin: 0 auto; max-width: 560px; box-sizing: border-box; padding: 8px 12px; border-radius: 18px; background: var(--surface); box-shadow: 0 2px 12px rgba(0,0,0,.3); flex-wrap: nowrap; }
+.gen-bar .gen-focus strong { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gen-bar .gen-focus .btn { flex: none; white-space: nowrap; }
+/* De la place sous l'arbre et les lignées pour que le bandeau ne cache rien */
+#screen-tool-genealogy .gen-sizer { margin-bottom: calc(var(--sab) + 96px); }
+#screen-tool-genealogy .gen-lines-scroll { padding-bottom: calc(var(--sab) + 96px); }
