@@ -22,12 +22,6 @@ function hanoukaTonight() {
     } catch (e) { return { night: 0, friday: false }; }
 }
 
-// La carte de l'écran Aujourd'hui pendant Hanouka (de la veille du 1er soir au 7e jour) : { night, friday } ou null.
-function hanoukaTodayCard() {
-    const h = hanoukaTonight();
-    return h.night ? h : null;
-}
-
 function openHanouka(fromScreen, opts) {
     hanoukaReturn = fromScreen || 'screen-main';
     const o = opts || {};
@@ -62,7 +56,7 @@ function hanoukaVerse(parent, he, fr, cls) {
 
 // Le chandelier entier (9 branches) en SVG : de gauche à droite, les emplacements 8 à 5, le chamach (plus haut, au centre), puis 4 à 1.
 // La 1re bougie se place tout à droite, chaque soir on ajoute une bougie à gauche de la précédente. Les emplacements pas encore concernés restent vides (pointillés).
-function hanoukaMenorah(night) {
+function hanoukaMenorah(night, forCard = false) {
     const NS = 'http://www.w3.org/2000/svg';
     const el = (tag, attrs, parent) => {
         const e = document.createElementNS(NS, tag);
@@ -70,25 +64,32 @@ function hanoukaMenorah(night) {
         if (parent) parent.appendChild(e);
         return e;
     };
-    const wrap = hanoukaEl('div', 'han-menorah');
-    const svg = el('svg', { viewBox: '0 0 360 230', role: 'img', 'aria-label': t('hanouka.menorah_label', { n: night }) });
+    const wrap = hanoukaEl(forCard ? 'span' : 'div', 'han-menorah');
+    const svg = el('svg', { viewBox: forCard ? '0 30 360 193' : '0 0 360 230' }, wrap);
+    if (forCard) {
+        svg.setAttribute('aria-hidden', 'true');
+    } else {
+        svg.setAttribute('role', 'img');
+        svg.setAttribute('aria-label', t('hanouka.menorah_label', { n: night }));
+    }
     const X = i => 26 + i * 38.5;            // 9 positions, la 5e (i = 4) est le chamach
     const cupY = 138, shamashY = 112, baseY = 214;
-    const gold = el('g', { fill: 'none', stroke: '#b8860b', 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
+    const metal = 'var(--han-menorah-metal, #b8860b)';
+    const gold = el('g', { fill: 'none', stroke: metal, 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
     for (let i = 0; i < 9; i++) {                                   // les bras : de chaque coupelle vers la tige centrale
         if (i === 4) continue;
         const x = X(i);
         el('path', { d: 'M' + x + ',' + (cupY + 4) + ' V' + (cupY + 30) + ' C' + x + ',' + (cupY + 66) + ' ' + X(4) + ',' + (cupY + 44) + ' ' + X(4) + ',' + (cupY + 68) }, gold);
     }
     el('path', { d: 'M' + X(4) + ',' + (shamashY + 4) + ' V' + (baseY - 10) }, gold);          // la tige
-    el('path', { d: 'M' + (X(4) - 34) + ',' + baseY + ' Q' + X(4) + ',' + (baseY - 26) + ' ' + (X(4) + 34) + ',' + baseY + ' Z', fill: '#b8860b' }, gold);   // le pied
+    el('path', { d: 'M' + (X(4) - 34) + ',' + baseY + ' Q' + X(4) + ',' + (baseY - 26) + ' ' + (X(4) + 34) + ',' + baseY + ' Z', fill: metal }, gold);   // le pied
     for (let i = 0; i < 9; i++) {
         const x = X(i), isShamash = i === 4;
         const slot = i < 4 ? 8 - i : 9 - i;                           // 8, 7, 6, 5, (chamach), 4, 3, 2, 1
         const y = isShamash ? shamashY : cupY;
         const h = isShamash ? 54 : 46;
-        const lit = isShamash || slot <= night;
-        el('path', { d: 'M' + (x - 9) + ',' + y + ' h18 l-3,9 h-12 z', fill: '#b8860b' }, svg);                   // la coupelle
+        const lit = night > 0 && (isShamash || slot <= night);
+        el('path', { d: 'M' + (x - 9) + ',' + y + ' h18 l-3,9 h-12 z', fill: metal }, svg);                   // la coupelle
         if (lit) {
             el('rect', { x: x - 4, y: y - h, width: 8, height: h, rx: 1.5, fill: '#cfe6ff', stroke: '#7aa7d6', 'stroke-width': 1 }, svg);
             const flame = el('g', { class: 'han-flame' }, svg);
@@ -97,12 +98,11 @@ function hanoukaMenorah(night) {
         } else {
             el('rect', { x: x - 4, y: y - h, width: 8, height: h, rx: 1.5, fill: 'none', stroke: 'currentColor', 'stroke-width': 1, 'stroke-dasharray': '3 3', opacity: .3 }, svg);
         }
-        if (!isShamash) {                                              // le numéro du soir, sous la coupelle
+        if (!isShamash && !forCard) {                                  // le numéro du soir, sous la coupelle
             const n = el('text', { x: x + (i < 4 ? -11 : 11), y: cupY + 26, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': lit ? 700 : 400, fill: 'currentColor', opacity: lit ? 0.9 : 0.4 }, svg);
             n.textContent = String(slot);
         }
     }
-    wrap.appendChild(svg);
     return wrap;
 }
 
@@ -110,7 +110,7 @@ function hanoukaMenorah(night) {
 //  'friday' : la limite, les bougies de Chabbat ; 'motsei' : la sortie de Chabbat ; 'night' : la sortie des étoiles (un début, pas une limite).
 function hanoukaTimeInfo(friday) {
     try {
-        const place = ZmanimCore.normalizePlace(JSON.parse(localStorage.getItem('zmanimPlace') || 'null'));
+        const place = sdReadPlace();
         if (!place) return null;
         const now = Clock.now();
         const d = ZmanimCore.civilDateOf(place.tz, now);

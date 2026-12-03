@@ -752,6 +752,20 @@ function homeInfoCard(label, value, detail, onclick) {
     return card;
 }
 
+function homeHanoukaCard(lighting) {
+    const { night } = lighting;
+    const card = homeActionCard(
+        t('hanouka.card_label'),
+        t('hanouka.night', { n: night }),
+        t('hanouka.card_action'),
+        hanoukaMenorah(night, true),
+        () => openHanouka('screen-main', lighting)
+    );
+    card.classList.add('home-hanouka-card');
+    card.setAttribute('aria-description', t(night === 1 ? 'hanouka.count_1' : 'hanouka.count_n', { n: night }));
+    return card;
+}
+
 function homeStudyColumn(card) {
     const heading = hEl('span', 'home-study-column-heading');
     heading.append(card.querySelector('small'), homeIcon('etude'));
@@ -779,14 +793,8 @@ function homeActionCard(label, value, action, icon, onclick, count, parashaIndex
     card.prepend(head);
     const visual = hEl('span', 'home-card-visual');
     visual.setAttribute('aria-hidden', 'true');
-    if (icon === 'hanouka') {
-        const lights = hEl('span', 'home-card-hanoukia');
-        for (let i = 0; i < 9; i++) {
-            const stem = hEl('span');
-            stem.style.left = (i * 9.25) + 'px';
-            lights.appendChild(stem);
-        }
-        visual.appendChild(lights);
+    if (typeof icon !== 'string') {
+        visual.appendChild(icon);
     } else if (icon === 'parasha') {
         // Indices du catalogue des parachiot, identiques à ceux du calendrier.
         const illustrations = {
@@ -881,14 +889,18 @@ function homeRenderToday(content) {
     // La montée du jour : dimanche = 1re, samedi = 7e (Date.getDay() : 0 = dimanche).
     const aliyahOfDay = new Date(day.civil.year, day.civil.month - 1, day.civil.day).getDay() + 1;
     cards.appendChild(homeActionCard('Paracha', par ? par.name : '…', 'Lire la paracha', 'parasha', par ? () => tanakhOpenParasha(par.index, aliyahOfDay) : null, null, par ? par.index : null));
-    let feast = homeNextFeast(day);
-    // Pendant Hanouka, la carte « Hanouka · ce soir » et la carte de la période disent déjà tout : on n'ajoute pas une troisième carte « En ce moment : Hanouka ».
-    if (feast && feast.id === 'hanouka' && typeof hanoukaTodayCard === 'function' && hanoukaTodayCard()) feast = null;
-    if (feast) {
+    const lighting = hanoukaTonight();
+    const feast = homeNextFeast(day);
+    if (lighting.night) {
+        cards.appendChild(homeHanoukaCard(lighting));
+    } else if (feast) {
         const name = t('tools.hcal_f_' + (feast.ongoing ? HebrewCalendarCore.feastNameId(feast.id, day.ctx.fixed, day.israel) : feast.id) + '_name');
         const count = hEl('span', 'home-feast-countdown', feast.ongoing ? 'J0' : 'J−' + feast.days);
         count.setAttribute('aria-label', feast.ongoing ? 'Fête en cours' : feast.days === 1 ? 'Demain' : 'Dans ' + feast.days + ' jours');
-        const card = homeActionCard(feast.ongoing ? 'En ce moment' : 'Prochaine fête', name, 'Voir la fête', feast.id === 'hanouka' ? 'hanouka' : 'calendar', () => hcalOpenFeast(feast.id, feast.year, feast.israel), count);
+        const isHanouka = feast.id === 'hanouka';
+        const visual = isHanouka ? hanoukaMenorah(0, true) : 'calendar';
+        const card = homeActionCard(feast.ongoing ? 'En ce moment' : 'Prochaine fête', name, 'Voir la fête', visual, () => hcalOpenFeast(feast.id, feast.year, feast.israel), count);
+        if (isHanouka) card.classList.add('home-hanouka-card');
         cards.appendChild(card);
     }
     if (cards.childElementCount === 1) cards.firstChild.classList.add('home-card-wide');
@@ -902,17 +914,6 @@ function homeRenderToday(content) {
             orow.appendChild(homeInfoCard(t('omer.card_label'), t('omer.card_value', { n: oc.n }), t(oc.tonight ? 'omer.card_sub_tonight' : 'omer.card_sub'), () => openOmer('screen-main')));
             orow.firstChild.classList.add('home-card-wide');
             content.appendChild(orow);
-        }
-    }
-
-    // Hanouka : une carte seule, qui ouvre le chandelier aux bougies du soir, à toute heure du jour.
-    if (typeof hanoukaTodayCard === 'function') {
-        const hc = hanoukaTodayCard();
-        if (hc) {
-            const hrow = hEl('div', 'home-cards');
-            hrow.appendChild(homeInfoCard(t('hanouka.card_label'), t('hanouka.night', { n: hc.night }), t(hc.friday ? 'hanouka.card_sub_friday' : hc.night === 1 ? 'hanouka.count_1' : 'hanouka.count_n', { n: hc.night }), () => openHanouka('screen-main')));
-            hrow.firstChild.classList.add('home-card-wide');
-            content.appendChild(hrow);
         }
     }
 

@@ -476,12 +476,6 @@ div.home-card:active { background: var(--surface); }
 .home-card-visual { position: relative; display: grid; place-items: center; width: 100%; height: 88px; margin-top: auto; flex: none; color: var(--primary-blue); }
 .home-card-visual::before { content: ''; position: absolute; width: 72px; height: 72px; border-radius: 50%; background: var(--selected-tint); }
 .home-card-visual .home-icon { position: relative; width: 76px; height: 66px; stroke-width: 1.3; }
-.home-card-hanoukia { position: relative; width: 76px; height: 66px; transform: scale(.85); }
-.home-card-hanoukia > span { position: absolute; bottom: 14px; width: 2px; height: 30px; background: currentColor; border-radius: 2px; }
-.home-card-hanoukia > span:nth-child(5) { height: 43px; }
-.home-card-hanoukia > span::before { content: ''; position: absolute; left: -1px; top: -8px; width: 4px; height: 6px; border: 1px solid currentColor; border-radius: 80% 10% 80% 80%; transform: rotate(-25deg); }
-.home-card-hanoukia::before { content: ''; position: absolute; bottom: 14px; left: 0; right: 0; height: 2px; background: currentColor; }
-.home-card-hanoukia::after { content: ''; position: absolute; bottom: 1px; left: 28px; width: 20px; height: 13px; border-bottom: 2px solid currentColor; background: linear-gradient(to right, transparent 9px, currentColor 9px 11px, transparent 11px); }
 .home-card-parasha { position: relative; width: 76px; height: 66px; background: currentColor; -webkit-mask: var(--parasha-image) center / contain no-repeat; mask: var(--parasha-image) center / contain no-repeat; }
 :root[data-theme="dark"] .home-card-visual { color: var(--text-dark); }
 .home-card-action { display: inline-flex; align-items: center; justify-content: center; gap: 4px; max-width: 100%; align-self: center; min-height: 30px; padding: 0; color: var(--primary-blue); font-size: 12.5px; font-weight: 600; }
@@ -489,6 +483,20 @@ div.home-card:active { background: var(--surface); }
 .home-action-arrow { flex: none; }
 .home-feast-countdown { flex: none; padding: 2px 6px; border-radius: 6px; background: var(--selected-tint); color: var(--primary-blue); font-size: 11px; font-weight: 700; white-space: nowrap; }
 :root[data-theme="dark"] .home-feast-countdown { color: var(--text-dark); }
+.home-card.home-hanouka-card {
+    --han-menorah-metal: #edbf6c;
+    border-color: #2a4268;
+    background: radial-gradient(ellipse at 68% 47%, #283d60, transparent 70%), linear-gradient(144deg, #0b2249, #08142f);
+    color: #fff6e2;
+}
+.home-card.home-hanouka-card:active { border-color: var(--han-menorah-metal); }
+.home-hanouka-card small { color: #d4dff1; letter-spacing: .08em; }
+.home-hanouka-card .home-card-visual { color: #d4dff1; }
+.home-hanouka-card .home-card-visual::before { content: none; }
+.home-hanouka-card .han-menorah { width: min(100%, 132px); }
+.home-hanouka-card .han-flame { filter: drop-shadow(0 0 5px #ef9c2966); }
+.home-card.home-hanouka-card .home-card-action { color: inherit; }
+.home-card.home-hanouka-card .home-feast-countdown { color: #fff6e2; background: #344a6e; }
 .home-schedule-more:focus-visible { outline: 2px solid var(--home-gold); outline-offset: 2px; }
 @media (max-width: 360px) {
     .home-card.home-action-card { padding-inline: 8px; }
