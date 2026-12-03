@@ -376,8 +376,10 @@ test('sugyotIn : les sugyot d\'un amoud, celle qui vient d\'avant et celles qui 
     const p58b = T.pageOf(tr, '58b');
     const here = T.sugyotIn(data, tr, p58b);
     assert.deepStrictEqual(here.map(s => [s.starts, s.continues]), [[-1, true], [3, false]]);   // la 2e finit en 58b:3 ; la 3e commence en 58b:4
-    assert.strictEqual(T.sugyotIn(data, tr, T.pageOf(tr, '57b')).length, 0);
-    assert.strictEqual(T.sugyotIn(data, tr, 0).length, 0);
+    // 57b : la sugya qui vient de 57a:17 (finit en 57b:2), puis trois qui commencent en 57b:3, 57b:6 et 57b:10.
+    assert.deepStrictEqual(T.sugyotIn(data, tr, T.pageOf(tr, '57b')).map(s => [s.starts, s.continues]), [[-1, true], [2, false], [5, false], [9, false]]);
+    // 2a (premier amoud) : deux sugyot, qui commencent en 2a:1 et en 2a:7 (segment 0 et 6).
+    assert.deepStrictEqual(T.sugyotIn(data, tr, 0).map(s => [s.starts, s.continues]), [[0, false], [6, false]]);
     assert.strictEqual(T.sugyotIn(null, tr, p58b).length, 0);
     assert.strictEqual(T.refOf(tr, '99z:1'), null);
 });
