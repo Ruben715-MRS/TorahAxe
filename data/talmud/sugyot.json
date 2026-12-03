@@ -32586,6 +32586,66 @@
     "from": "170b:2",
     "to": "170b:2",
     "title": "Michna : remboursement partiel d’une dette, remplacement du titre ou reçu ; conservation du reçu contre les pertes et protection du droit restant du créancier."
+   },
+   {
+    "from": "170b:3",
+    "to": "171a:7",
+    "title": "Titre remplacé après remboursement partiel : tribunal ou témoins habilités à conserver la date initiale ; nouveau mandat, actes de donation et copie sans garantie."
+   },
+   {
+    "from": "171a:8",
+    "to": "171b:3",
+    "title": "Acte daté de Chabbat ou de Yom Kippour : datation volontairement retardée ; désaccord sur les actes postdatés ordinaires et risque lié à un reçu antérieur."
+   },
+   {
+    "from": "171b:4",
+    "to": "171b:10",
+    "title": "Reçu après paiement intégral d’une dette dont le titre est perdu : décision de l’admettre, protection du créancier et charge du débiteur de conserver sa preuve."
+   },
+   {
+    "from": "171b:11",
+    "to": "172a:1",
+    "title": "Actes postdatés de dette ou de vente : risque de double réclamation après remboursement ou rachat ; mention du retard et reçu sans date identifiant tous les titres concernés."
+   },
+   {
+    "from": "172a:2",
+    "to": "172a:3",
+    "title": "Date et lieu exacts dans les actes d’acquisition : jour de l’acquisition s’il est connu, sinon jour de rédaction ; lieu où les scribes écrivent plutôt que celui des instructions."
+   },
+   {
+    "from": "172a:4",
+    "to": "172a:9",
+    "title": "Division, réunion ou réduction de titres de dette : refus de modifier leurs effets sur le paiement, le serment et la portée d’un reçu déjà remis."
+   },
+   {
+    "from": "172a:10",
+    "to": "172a:13",
+    "title": "Michna : bain ou pressoir hérité par un frère riche et un pauvre ; actes entre homonymes, reçu ambigu et ajout du grand-père, d’un signe distinctif ou du statut de prêtre."
+   },
+   {
+    "from": "172a:14",
+    "to": "172b:8",
+    "title": "Reconnaissance de dette « envers toi » sans nom du créancier : détenteur du titre, comparaison avec le divorce daté « aujourd’hui » et crainte d’une perte du document."
+   },
+   {
+    "from": "173a:1",
+    "to": "173a:9",
+    "title": "Homonymes présentant un titre contre un tiers : cession par remise et preuve de son acquisition ; cas du frère détenteur d’un acte pouvant venir du patrimoine commun."
+   },
+   {
+    "from": "173a:10",
+    "to": "173a:13",
+    "title": "Actes entre deux homonymes : risque de titre fabriqué par l’emprunteur sans le prêteur ; divergence selon les personnes dont la présence est exigée lors de la rédaction."
+   },
+   {
+    "from": "173a:14",
+    "to": "173a:18",
+    "title": "Reçu visant un homonyme sans précision suffisante : deux titres neutralisés malgré leur identification plus complète ; ajout des générations pour distinguer deux prêtres."
+   },
+   {
+    "from": "173a:19",
+    "to": "173a:22",
+    "title": "Michna : déclaration d’un titre payé parmi plusieurs, sans identification ; tous neutralisés ou seulement le plus grand pour un même débiteur, selon la formule d’acte ou de dette."
    }
   ],
   "bekhorot": [
