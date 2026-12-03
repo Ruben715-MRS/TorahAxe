@@ -625,7 +625,9 @@ function homeSchedule(content, day, service, countdown) {
     const startCivil = countdown ? ZmanimCore.civilDateOf(day.place.tz, countdown.prayer.start) : day.civil;
     const offset = CalendarYearCore.gregorianToFixed(startCivil.year, startCivil.month, startCivil.day) - day.fixed;
     const z = homeZmanimOf(day, offset);
-    const entries = Object.keys(HOME_ZMAN_NAMES).map(key => ({ key, at: ZmanimCore.rounded(z, key) }));
+    // « Talit & téfilines » ne concerne pas une femme : le profil « Femme » ne le voit pas dans cette ligne.
+    const woman = typeof profileGender === 'function' && profileGender() === 'f';
+    const entries = Object.keys(HOME_ZMAN_NAMES).filter(key => !(woman && key === 'misheyakir')).map(key => ({ key, at: ZmanimCore.rounded(z, key) }));
     if (service.base === 'arvit') entries.push({ key: 'alot', at: ZmanimCore.rounded(homeZmanimOf(day, offset + 1), 'alot'), tomorrow: true });
     const available = entries.filter(entry => Number.isFinite(entry.at)).sort((a, b) => a.at - b.at);
     const next = available.findIndex(entry => entry.at > day.now);
