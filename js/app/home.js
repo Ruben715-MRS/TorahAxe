@@ -668,7 +668,7 @@ function homeNextFeast(day) {
     const habad = typeof riteFull === 'function' && riteFull() === 'habad';
     const list = C.feastsOf(h.year, day.israel, habad).map(f => Object.assign({ year: h.year }, f))
         .concat(C.feastsOf(h.year + 1, day.israel, habad).map(f => Object.assign({ year: h.year + 1 }, f)))
-        .filter(f => (f.kind === 'moed' || f.kind === 'minor' || f.kind === 'habad') && f.last >= day.ctx.fixed)
+        .filter(f => (f.kind === 'moed' || f.kind === 'minor' || f.kind === 'fast' || f.kind === 'habad') && f.last >= day.ctx.fixed)
         .sort((a, b) => a.fixed - b.fixed);
     if (!list.length) return null;
     const f = list[0];
