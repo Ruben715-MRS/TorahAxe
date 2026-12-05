@@ -8178,6 +8178,8 @@
     "count_1": "1 bougie, plus le chamach",
     "count_n": "{n} bougies, plus le chamach",
     "how": "On place les bougies de droite à gauche, la nouvelle à gauche, et on allume de gauche à droite, en commençant par la plus récente. Les bougies brûlent au moins une demi-heure.",
+    "how_ashkenaze": "On place les bougies de droite à gauche, la nouvelle à gauche, et on allume de gauche à droite. Rite ashkénaze et 'Habad : on allume d'abord le chamach, puis, avec lui, la bougie la plus récente, puis les autres. Les numéros indiquent cet ordre. Les bougies brûlent au moins une demi-heure.",
+    "how_sefarade": "On place les bougies de droite à gauche, la nouvelle à gauche, et on allume de gauche à droite. Rite séfarade : on allume d'abord la bougie du jour (la plus à gauche), puis celle de la veille, et ainsi de suite, en finissant par le chamach. Les numéros indiquent cet ordre. Les bougies brûlent au moins une demi-heure.",
     "friday": "Vendredi soir : on allume les bougies de Hanouka avant celles de Chabbat, avec une flamme qui dure jusqu'à la nuit.",
     "motsei": "Samedi soir : les bougies de Hanouka s'allument à la sortie de Chabbat, selon l'usage de votre communauté (Havdala avant ou après). À confirmer auprès de votre rabbin.",
     "blessings": "Les bénédictions",
