@@ -55,7 +55,8 @@ function hanoukaVerse(parent, he, fr, cls) {
 }
 
 // Le chandelier entier (9 branches) en SVG : de gauche à droite, les emplacements 8 à 5, le chamach (plus haut, au centre), puis 4 à 1.
-// La 1re bougie se place tout à droite, chaque soir on ajoute une bougie à gauche de la précédente. Les emplacements pas encore concernés restent vides (pointillés).
+// La 1re bougie se place tout à droite, chaque soir on ajoute une bougie à gauche de la précédente. Les emplacements pas encore concernés restent vides (pointillés, sans numéro).
+// Les numéros sous les bougies = l'ordre d'allumage : 1 = chamach (allumé d'abord), 2 = la bougie du soir (la plus à gauche), puis vers la droite.
 function hanoukaMenorah(night, forCard = false) {
     const NS = 'http://www.w3.org/2000/svg';
     const el = (tag, attrs, parent) => {
@@ -98,9 +99,12 @@ function hanoukaMenorah(night, forCard = false) {
         } else {
             el('rect', { x: x - 4, y: y - h, width: 8, height: h, rx: 1.5, fill: 'none', stroke: 'currentColor', 'stroke-width': 1, 'stroke-dasharray': '3 3', opacity: .3 }, svg);
         }
-        if (!isShamash && !forCard) {                                  // le numéro du soir, sous la coupelle
-            const n = el('text', { x: x + (i < 4 ? -11 : 11), y: cupY + 26, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': lit ? 700 : 400, fill: 'currentColor', opacity: lit ? 0.9 : 0.4 }, svg);
-            n.textContent = String(slot);
+        if (lit && !forCard) {                                          // le numéro d'ordre d'allumage : seulement sur les bougies allumées
+            const order = isShamash ? 1 : night - slot + 2;           // chamach = 1, puis la plus récente (à gauche) = 2, … la 1re bougie (tout à droite) = night + 1
+            const n = el('text', isShamash
+                ? { x: x + 12, y: shamashY + 26, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: 'currentColor', opacity: 0.9 }
+                : { x: x + (i < 4 ? -11 : 11), y: cupY + 26, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: 'currentColor', opacity: 0.9 }, svg);
+            n.textContent = String(order);
         }
     }
     return wrap;
