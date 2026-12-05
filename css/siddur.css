@@ -437,3 +437,14 @@
 .sd-skip-btn:active { transform: scale(0.99); }
 .sd-skip-btn:focus-visible { outline: 3px solid var(--favorite-yellow, #d4a017); outline-offset: 2px; }
 #screen-tool-siddur .sd-skip-target { scroll-margin-top: calc(var(--sat) + 146px); }
+
+/* Variante de Frank Ruhl Libre (OFL) : seuls le chéva et le kamats changent de contour. */
+@font-face {
+    font-family: 'TorahAxe Acher';
+    src: url('../assets/fonts/torah/torahaxe-acher-regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+.sd-content[data-font="frank"] .sd-pronunciation-mark { font-family: 'TorahAxe Acher', var(--sd-font); }
+[data-weekday-seg], [data-weekday-seg] * { -webkit-user-select: text; user-select: text; }

@@ -162,5 +162,54 @@
         return out;
     }
 
-    return { split: split, marksOf: marksOf, CHAMETS_KATAN: CHAMETS_KATAN };
+    // Les séparateurs (dont le maqaf) terminent le mot. La vocalisation fait partie de son identité.
+    function pointedWords(text) {
+        return Array.from(text.matchAll(/(?:[א-ת]\p{M}*)+/gu), match => match[0]);
+    }
+
+    function readingFingerprint(words) {
+        let hash = 2166136261;
+        for (const character of words.join(' ')) {
+            hash = Math.imul(hash ^ character.charCodeAt(0), 16777619);
+        }
+        return (hash >>> 0).toString(16).padStart(8, '0');
+    }
+
+    // Les rubriques et variantes masquées peuvent retirer des mots du texte affiché.
+    // Garder une attribution seulement si tous les alignements maximaux l'imposent.
+    function alignReading(source, shown, marks) {
+        if (source.length === shown.length && source.every((word, i) => word === shown[i])) {
+            return marks.map(([word, letter]) => [word, word, letter]);
+        }
+        const height = shown.length, width = source.length;
+        const matrix = () => Array.from({ length: height + 1 }, () => new Uint16Array(width + 1));
+        const prefix = matrix(), suffix = matrix();
+        for (let i = 0; i < height; i++) {
+            for (let j = 0; j < width; j++) {
+                prefix[i+1][j+1] = shown[i] === source[j] ? 1 + prefix[i][j] : Math.max(prefix[i][j+1], prefix[i+1][j]);
+            }
+        }
+        for (let i = height - 1; i >= 0; i--) {
+            for (let j = width - 1; j >= 0; j--) {
+                suffix[i][j] = shown[i] === source[j] ? 1 + suffix[i+1][j+1] : Math.max(suffix[i+1][j], suffix[i][j+1]);
+            }
+        }
+        const length = prefix[height][width];
+        const result = [];
+        for (const [word, letter] of marks) {
+            let target = -1;
+            for (let i = 0; i <= height; i++) {
+                if (prefix[i][word] + suffix[i][word+1] === length) { target = -1; break; }
+                if (i < height && shown[i] === source[word] && prefix[i][word] + 1 + suffix[i+1][word+1] === length) {
+                    if (target >= 0) { target = -1; break; }
+                    target = i;
+                }
+            }
+            if (target >= 0) result.push([word, target, letter]);
+        }
+        return result;
+    }
+
+    return { split, marksOf, CHAMETS_KATAN, pointedWords, readingFingerprint, alignReading };
+
 }));

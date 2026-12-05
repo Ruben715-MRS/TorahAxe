@@ -94,3 +94,42 @@ test('même lettre en gras que le Maguen Avot : שֶׁבְּרָאָנוּ, לִ
     assert.strictEqual(bold('וְחַיֵּי'), 'ו:na י:dagesh');
     assert.strictEqual(bold('וְרֹכְבוֹ'), 'ו:na כ:na');
 });
+
+test('le maqaf sépare les mots et une voyelle différente invalide leur empreinte', () => {
+    const words = S.pointedWords('כָל־בָּשָׂר');
+    assert.deepStrictEqual(words, ['כָל', 'בָּשָׂר']);
+    assert.notStrictEqual(S.readingFingerprint(words), S.readingFingerprint(['כֹל', words[1]]));
+});
+
+test('une répétition masquée ne reçoit pas les marques de son homonyme', () => {
+    const source = ['נְקָבִים', 'נְקָבִים', 'לְקַיֵּם'];
+    const marks = [[0, 0], [1, 0], [2, 0]];
+    assert.deepStrictEqual(S.alignReading(source, source, marks), [[0, 0, 0], [1, 1, 0], [2, 2, 0]]);
+    assert.deepStrictEqual(S.alignReading(source, source.slice(1), marks), [[2, 1, 0]]);
+});
+
+test('les repères séfarades restent rattachés au texte vocalisé et à une seule consonne par position', () => {
+    const readings = require('../assets/siddur/chaharit-reperes.js');
+    let office = 0, morning = 0;
+    for (const [section, segments] of Object.entries(readings)) {
+        const source = require('../data/siddur/' + section + '.json').segments;
+        for (const [segment, { fingerprint, marks }] of Object.entries(segments)) {
+            assert.strictEqual(new Set(marks.map(pair => pair.join('.'))).size, marks.length);
+            if (section.startsWith('chacharit-')) office += marks.length;
+            else {
+                assert.ok(['birkhot-hachahar', 'modeh-ani'].includes(section));
+                morning += marks.length;
+            }
+            // Ces six introductions sont vocalisées au moment du rendu par sdVowelDayIntro.
+            if (section === 'chacharit-chir-chel-yom' && [2,4,6,8,10,12].includes(Number(segment))) continue;
+            const words = S.pointedWords(source[segment]);
+            assert.strictEqual(S.readingFingerprint(words), fingerprint, section + '/' + segment);
+            for (const [word, letter] of marks) {
+                const clusters = words[word].match(/[א-ת]\p{M}*/gu);
+                assert.match(clusters[letter], /[ְָ]/u);
+            }
+        }
+    }
+    assert.strictEqual(office, 4683);
+    assert.strictEqual(morning, 63);
+});
