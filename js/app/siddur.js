@@ -57,6 +57,7 @@ function sdFontStack() {
 // Le contenu du lecteur reçoit la police, et dit si elle a un vrai gras (sinon style.css le simule).
 function sdSetFont(content) {
     content.style.setProperty('--sd-font', sdFontStack());
+    content.dataset.font = sdPrefs.font;
     content.dataset.bold = SD_REAL_BOLD.indexOf(sdPrefs.font) >= 0 ? 'real' : 'faux';
     content.classList.toggle('menora-off', !sdPrefs.menora);      // l'image du psaume en ménora : masquée (la croix) ou affichée (le bouton 🕎)
 }
@@ -1547,6 +1548,42 @@ function sdApplyNiqqud() {
 // sur les nœuds de texte hébreux vocalisés (pas la traduction, les consignes, le Nom divin) ; un changement du réglage redessine la lecture (sdRerender).
 // Pas de [lang="fr"] ici : <html lang="fr"> est un ancêtre de tout, `closest` écartait alors tout le texte. Le français n'a pas de voyelles hébraïques de toute façon.
 const SD_SOUND_SKIP = '.sd-fr-seg, .sd-fr-note, .sd-rub, .sd-small-rub, .sd-jx-f, .sd-name';
+function sdWeekdayMarks(el, segment, spec, raw) {
+    if (!spec) return;
+    el.dataset.weekdaySeg = String(segment);
+    if (!sdPrefs.sounds || !sdPrefs.niqqud) return;
+    const words = SiddurSounds.pointedWords(raw);
+    if (SiddurSounds.readingFingerprint(words) !== spec.fingerprint) return;
+    const tokens = [];
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+        const node = walker.currentNode, parent = node.parentElement;
+        if (!parent.closest('.sd-seg,.sd-jx-h') || parent.closest('summary,.sd-rub,.sd-small-rub,.sd-v-lab,.sd-jx-f')) continue;
+        for (const match of node.data.matchAll(/(?:[א-ת]\p{M}*)+/gu)) tokens.push({ node, match });
+    }
+    const ranges = new Map();
+    const aligned = SiddurSounds.alignReading(words, tokens.map(token => token.match[0]), spec.marks);
+    for (const [word, target, letter] of aligned) {
+        const { node, match } = tokens[target];
+        const cluster = Array.from(match[0].matchAll(/[א-ת]\p{M}*/gu))[letter];
+        if (!cluster || !/[ְָ]/u.test(cluster[0])) continue;
+        if (!ranges.has(node)) ranges.set(node, []);
+        ranges.get(node).push({ offset: match.index + cluster.index, text: cluster[0], word, letter });
+    }
+    for (const [node, entries] of ranges) {
+        const fragment = document.createDocumentFragment();
+        let start = 0;
+        for (const { offset, text, word, letter } of entries) {
+            const sign = sdEl('span', 'sd-pronunciation-mark', text);
+            sign.dataset.weekdayPos = word + '.' + letter;
+            fragment.append(node.data.slice(start, offset), sign);
+            start = offset + text.length;
+        }
+        fragment.append(node.data.slice(start));
+        node.replaceWith(fragment);
+    }
+}
+
 function sdMarkSounds(root) {
     if (!sdPrefs.sounds || !sdPrefs.niqqud || typeof SiddurSounds === 'undefined') return;
     const nodes = [];
@@ -1555,7 +1592,7 @@ function sdMarkSounds(root) {
     nodes.forEach(n => {
         if (!SD_HAS_NIQQUD.test(n.nodeValue)) return;
         const parent = n.parentElement;
-        if (!parent || parent.closest(SD_SOUND_SKIP)) return;
+        if (!parent || parent.closest(SD_SOUND_SKIP) || parent.closest('[data-weekday-review]')) return;
         const chunks = SiddurSounds.split(n.nodeValue);
         if (chunks.length === 1 && typeof chunks[0] === 'string') return;
         const frag = document.createDocumentFragment();
@@ -3223,6 +3260,8 @@ function sdRenderSection(section) {
     sdCurSection = String(section.id).replace(/@.*$/, '');
     const box = sdEl('section', 'sd-section-box');
     box.id = 'sd-sec-' + section.id;
+    const marks = sdRite() === 'sefarade' ? SD_WEEKDAY_MARKS[section.id] : null;
+    if (marks) box.dataset.weekdayReview = '';
     const banner = sdBannerFor(section.id);
     if (sdView.ids.length > 1 && !banner) {
         const head = sdEl('h4', 'sd-sec-head');
@@ -3289,6 +3328,7 @@ function sdRenderSection(section) {
             if (el.matches('.sd-seg')) { const holder = sdEl('div', 'sd-segbox'); holder.appendChild(el); el = holder; }
             Array.prototype.slice.call(el.querySelectorAll('.sd-seg')).forEach(sdJuxta);
         }
+        if (marks) sdWeekdayMarks(el, i, marks[i], section.segments[i]);
         if (i === omerAt) el.classList.add('sd-omer-today');
         if (!sdPrefs.fr || !fr || el.classList.contains('sd-rub')) return el;
         const wrap = document.createDocumentFragment();
@@ -3397,7 +3437,14 @@ function sdRenderSection(section) {
             const head = SiddurCore.plain(trees[h]).replace(/\s+/g, ' ').trim();
             const at = sdWordAt(head, 'היום', false);
             out.appendChild(sdVarBlock([], label, SiddurCore.plain(trees[h + 1]), host => {
-                if (at >= 0) { const p = sdEl('p', 'sd-seg'); p.lang = 'he'; p.dir = 'rtl'; p.appendChild(sdTextNode(sdVowelDayIntro(head.slice(at)))); host.appendChild(p); }
+                if (at >= 0) {
+                    const intro = sdVowelDayIntro(head.slice(at));
+                    const p = sdEl('p', 'sd-seg');
+                    p.lang = 'he'; p.dir = 'rtl';
+                    p.appendChild(sdTextNode(intro));
+                    if (marks) sdWeekdayMarks(p, h, marks[h], intro);
+                    host.appendChild(p);
+                }
                 host.appendChild(seg(h + 1));
             }, ps === 'unknown' ? 'fold-unknown' : ps));
             i += 2;
@@ -3414,6 +3461,7 @@ function sdRenderSection(section) {
             out.appendChild(sdVarBlock(selfB.m.atoms, '', bodyText, host => {
                 const p = sdEl('p', 'sd-seg'); p.lang = 'he'; p.dir = 'rtl';
                 selfB.body.forEach(b => { if (b.t === 'tag' && b.n === 'small') sdRenderNodes(b.c, p); else sdRenderNodes([b], p, true); });
+                if (marks) sdWeekdayMarks(p, from, marks[from], section.segments[from]);
                 host.appendChild(p);
                 for (let k = from + 1; k <= to; k++) host.appendChild(seg(k));
             }));
