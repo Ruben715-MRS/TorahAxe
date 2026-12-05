@@ -130,14 +130,10 @@ function hanoukaTimeInfo(friday) {
     } catch (e) { return null; }
 }
 
-// En bas de l'écran : la page « période » de Hanouka (lois et coutumes, js/app/periods.js). Le retour ramène ici.
-function hanoukaLawsButton(parent) {
-    if (typeof openPeriod !== 'function') return;
-    const b = hanoukaEl('button', 'omer-full', t('hanouka.open_laws'));
-    b.type = 'button';
-    b.onclick = () => openPeriod('hanouka', 'screen-hanouka');
-    parent.appendChild(b);
-}
+// La barre fixe en bas de l'écran : les lois et coutumes (la page « période » de Hanouka, js/app/periods.js ; le retour ramène ici)
+// et le texte complet dans le Siddour. Toujours à portée de main, sans défiler jusqu'au bout des chants.
+function hanoukaOpenLaws() { if (typeof openPeriod === 'function') openPeriod('hanouka', 'screen-hanouka'); }
+function hanoukaOpenSiddur() { openSiddurSections(['hanouka-allumage', 'hanouka-maoz-tsour'], t('hanouka.siddur_title')); }
 
 function hanoukaRender() {
     const body = document.getElementById('hanouka-body');
@@ -159,10 +155,6 @@ function hanoukaRender() {
 
     const text = hanoukaEl('div', 'han-text');
     body.appendChild(text);
-    const full = hanoukaEl('button', 'omer-full', t('hanouka.open_siddur'));
-    full.type = 'button';
-    full.onclick = () => openSiddurSections(['hanouka-allumage', 'hanouka-maoz-tsour'], t('hanouka.siddur_title'));
-    body.appendChild(full);
 
     Promise.all([sdLoadSection('hanouka-allumage'), sdLoadFr('hanouka-allumage'), sdLoadSection('hanouka-maoz-tsour'), sdLoadFr('hanouka-maoz-tsour')]).then(([all, allFr, maoz, maozFr]) => {
         if (hanoukaState.night !== night) return;
@@ -181,6 +173,5 @@ function hanoukaRender() {
         text.appendChild(hanoukaEl('h3', 'han-h', t('hanouka.songs')));
         text.appendChild(hanoukaEl('p', 'han-note', t('hanouka.maoz_title')));
         for (let i = 1; i <= 6; i++) hanoukaVerse(text, he(maoz, i), fr(maozFr, i));
-        hanoukaLawsButton(text);
-    }).catch(() => { text.textContent = ''; text.appendChild(hanoukaEl('p', 'han-note', t('hanouka.load_error'))); hanoukaLawsButton(text); });
+    }).catch(() => { text.textContent = ''; text.appendChild(hanoukaEl('p', 'han-note', t('hanouka.load_error'))); });
 }
