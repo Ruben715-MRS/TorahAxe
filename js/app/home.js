@@ -662,14 +662,15 @@ function homeSchedule(content, day, service, countdown) {
 }
 
 // La prochaine fête (fête de la Torah, fête rabbinique ou, avec le rite 'Habad, date hassidique) : { id, in } ou { id, today }.
-// after : ne garder que les fêtes qui n'ont pas encore commencé (la carte « Prochaines fêtes » pendant Hanouka).
-function homeNextFeast(day, after) {
+// after : ne garder que les fêtes qui n'ont pas encore commencé (la carte « Prochaines fêtes » pendant Hanouka et autour d'un jeûne) ;
+// skipUntil (jour fixe) : passer aussi celles qui commencent ce jour-là ou avant (le jeûne de demain, déjà sur la carte de droite).
+function homeNextFeast(day, after, skipUntil) {
     const C = HebrewCalendarCore;
     const h = day.ctx.hebrew;
     const habad = typeof riteFull === 'function' && riteFull() === 'habad';
     const list = C.feastsOf(h.year, day.israel, habad).map(f => Object.assign({ year: h.year }, f))
         .concat(C.feastsOf(h.year + 1, day.israel, habad).map(f => Object.assign({ year: h.year + 1 }, f)))
-        .filter(f => (f.kind === 'moed' || f.kind === 'minor' || f.kind === 'fast' || f.kind === 'habad') && (after ? f.fixed > day.ctx.fixed : f.last >= day.ctx.fixed))
+        .filter(f => (f.kind === 'moed' || f.kind === 'minor' || f.kind === 'fast' || f.kind === 'habad') && (after ? f.fixed > Math.max(day.ctx.fixed, skipUntil || 0) : f.last >= day.ctx.fixed))
         .sort((a, b) => a.fixed - b.fixed);
     if (!list.length) return null;
     const f = list[0];
@@ -764,6 +765,16 @@ function homeHanoukaCard(lighting) {
     );
     card.classList.add('home-hanouka-card');
     card.setAttribute('aria-description', t(night === 1 ? 'hanouka.count_1' : 'hanouka.count_n', { n: night }));
+    return card;
+}
+
+// La carte du jeûne : fond ardoise (plus sombre le 9 Av), une jauge du début à la fin du jeûne.
+function homeFastCard(fast) {
+    const card = homeActionCard(fastLabel(fast), t('fast.short_' + fast.id), t('fast.card_action'), fastRing(fast, true), () => openFast('screen-main'));
+    card.classList.add('home-fast-card');
+    if (fast.id === 'tichabav') card.classList.add('is-tichabav');
+    const [big, small] = fastCenter(fast);
+    card.setAttribute('aria-description', (big + ' ' + small).trim());
     return card;
 }
 
@@ -900,7 +911,11 @@ function homeRenderToday(content) {
     cards.appendChild(homeActionCard('Paracha', par ? par.name : '…', 'Lire la paracha', 'parasha', par ? () => tanakhOpenParasha(par.index, aliyahOfDay) : null, null, par ? par.index : null));
     const lighting = hanoukaTonight();
     const feast = homeNextFeast(day);
-    if (lighting.night) {
+    // La veille et le jour d'un jeûne : la carte du jeûne (une jauge jusqu'à la fin) ; elle passe avant les bougies (le 10 Tévet n'est jamais pendant Hanouka).
+    const fast = typeof fastToday === 'function' ? fastToday() : null;
+    if (fast) {
+        cards.appendChild(homeFastCard(fast));
+    } else if (lighting.night) {
         cards.appendChild(homeHanoukaCard(lighting));
     } else if (feast) {
         const name = t('tools.hcal_f_' + (feast.ongoing ? HebrewCalendarCore.feastNameId(feast.id, day.ctx.fixed, day.israel) : feast.id) + '_name');
@@ -929,8 +944,9 @@ function homeRenderToday(content) {
 
     // Pendant Hanouka, la carte bleue de droite est la carte de la fête (les bougies du soir ; ses lois et le Siddour s'ouvrent depuis son écran).
     // La carte « En ce moment — Hanouka » devient donc « Prochaines fêtes » : ce que la carte de droite montre hors des fêtes, la prochaine fête et le calendrier.
-    const hanoukaNow = !!lighting.night || !!(feast && feast.ongoing && feast.id === 'hanouka');
-    const after = hanoukaNow ? homeNextFeast(day, true) : null;
+    // De même la veille et le jour d'un jeûne : la carte du jeûne ouvre ses lois, et la carte large montre ce qui vient après lui.
+    const hanoukaNow = !fast && (!!lighting.night || !!(feast && feast.ongoing && feast.id === 'hanouka'));
+    const after = hanoukaNow ? homeNextFeast(day, true) : fast ? homeNextFeast(day, true, fast.fixed) : null;
     if (after) {
         const nrow = hEl('div', 'home-cards');
         const nname = t('tools.hcal_f_' + after.id + '_name');
@@ -943,7 +959,7 @@ function homeRenderToday(content) {
 
     // Les périodes à usages particuliers (Omer, Trois Semaines, Kippour) : une carte pleine largeur par période en cours ou qui commence demain, qui ouvre ses règles.
     if (typeof periodsTodayCards === 'function') {
-        const per = periodsTodayCards(day).filter(c => !(hanoukaNow && c.id === 'hanouka'));
+        const per = periodsTodayCards(day).filter(c => !(hanoukaNow && c.id === 'hanouka') && !(fast && (c.id === 'jeunes' || c.id === 'tichabav')));
         if (per.length) {
             const prow = hEl('div', 'home-cards');
             per.forEach(c => {

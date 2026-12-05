@@ -1,0 +1,149 @@
+// =========================================================================
+// === JEÛNES : LA CARTE DE L'ACCUEIL ET L'ÉCRAN DU JEÛNE ===
+// =========================================================================
+// La veille et le jour d'un jeûne (Guédalia, 10 Tévet, Esther, 17 Tamouz, 9 Av), la carte de droite de l'accueil devient la carte du jeûne :
+// une jauge du début à la fin du jeûne. Elle ouvre l'écran du jeûne : la jauge, les horaires, pourquoi l'on jeûne,
+// et une barre fixe « Lois et coutumes » | « Min'ha du jour » (le Siddour adapte déjà Min'ha au jeûne : 'Anénou…).
+// La phase et les horaires viennent de js/fastCore.js.
+
+let fastReturn = 'screen-main';
+let fastTimer = null;
+
+function fastEl(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+}
+
+// Le jeûne d'aujourd'hui ou de demain au lieu réglé : { …FastCore.state, tz } ou null.
+function fastToday() {
+    try {
+        const place = typeof sdReadPlace === 'function' ? sdReadPlace() : null;
+        const now = Clock.now();
+        const d = place ? ZmanimCore.civilDateOf(place.tz, now) : { year: new Date(now).getFullYear(), month: new Date(now).getMonth() + 1, day: new Date(now).getDate() };
+        const fixed = CalendarYearCore.gregorianToFixed(d.year, d.month, d.day);
+        const israel = typeof profileIsrael === 'function' ? profileIsrael(place) : false;
+        const opts = typeof zmStoredOpts === 'function' ? zmStoredOpts() : {};
+        const zmanimOf = f => {
+            if (!place) return null;
+            const g = CalendarYearCore.fixedToGregorian(f);
+            const z = ZmanimCore.zmanim(place, g.year, g.month, g.day, opts);
+            return { alot: ZmanimCore.rounded(z, 'alot'), shkia: ZmanimCore.rounded(z, 'shkia'), fastEnd: ZmanimCore.rounded(z, 'fastEnd') };
+        };
+        const s = FastCore.state({ fixed: fixed, israel: israel, now: now, zmanimOf: zmanimOf });
+        return s ? Object.assign(s, { tz: place ? place.tz : null, now: now, today: fixed }) : null;
+    } catch (e) { return null; }
+}
+
+function fastTime(s, ms) { return ms === null || !s.tz ? '—' : ZmanimCore.formatTime(ms, s.tz, 'fr'); }
+
+// « 2 h 14 », « 45 min ».
+function fastDuration(ms) {
+    const m = Math.max(0, Math.ceil(ms / 60000));
+    const h = Math.floor(m / 60);
+    return h ? h + ' h ' + String(m % 60).padStart(2, '0') : m + ' min';
+}
+
+// Le petit titre de la carte : « Jeûne · demain », « Jeûne · ce soir » (9 Av), « Jeûne · fin 17:12 »…
+function fastLabel(s) {
+    if (s.phase === 'eve') return t(s.eveStart ? 'fast.label_tonight' : 'fast.label_tomorrow');
+    if (s.phase === 'before') return t('fast.label_today');
+    if (s.phase === 'after') return t('fast.label_over');
+    if (s.end === null) return t('fast.label_now');
+    return t(s.fixed > s.today ? 'fast.label_end_tomorrow' : 'fast.label_end', { time: fastTime(s, s.end) });   // le 9 Av, commencé la veille au soir
+}
+
+// Ce qu'on lit au centre de la jauge : [grand, petit].
+function fastCenter(s) {
+    if (s.phase === 'after') return [t('fast.center_over'), ''];
+    if (s.start === null) return ['—', ''];
+    if (s.phase === 'during') return [fastDuration(s.end - s.now), t('fast.center_left')];
+    return [fastTime(s, s.start), t('fast.center_start')];
+}
+
+// La jauge circulaire : un anneau qui se remplit du début à la fin du jeûne.
+function fastRing(s, forCard) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag, attrs, parent) => {
+        const e = document.createElementNS(NS, tag);
+        Object.keys(attrs).forEach(k => e.setAttribute(k, attrs[k]));
+        if (parent) parent.appendChild(e);
+        return e;
+    };
+    const wrap = fastEl(forCard ? 'span' : 'div', 'fast-ring');
+    const svg = el('svg', { viewBox: '0 0 120 120' }, wrap);
+    svg.setAttribute('aria-hidden', 'true');
+    const r = 50, len = 2 * Math.PI * r;
+    el('circle', { cx: 60, cy: 60, r: r, fill: 'none', class: 'fast-ring-track', 'stroke-width': 9 }, svg);
+    const p = Math.min(1, Math.max(0, s.progress || 0));
+    if (p > 0) el('circle', { cx: 60, cy: 60, r: r, fill: 'none', class: 'fast-ring-fill', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-dasharray': (len * p) + ' ' + len, transform: 'rotate(-90 60 60)' }, svg);
+    const [big, small] = fastCenter(s);
+    const center = fastEl('span', 'fast-ring-center');
+    center.appendChild(fastEl('b', '', big));
+    if (small) center.appendChild(fastEl('small', '', small));
+    wrap.appendChild(center);
+    return wrap;
+}
+
+function openFast(fromScreen) {
+    fastReturn = fromScreen || 'screen-main';
+    showScreen('screen-fast', 'forward');
+    fastRender();
+    clearInterval(fastTimer);
+    fastTimer = setInterval(() => {
+        const screen = document.getElementById('screen-fast');
+        if (!screen || screen.classList.contains('hidden')) { clearInterval(fastTimer); fastTimer = null; return; }
+        fastRender();
+    }, 30000);
+}
+
+function fastBack() {
+    clearInterval(fastTimer);
+    fastTimer = null;
+    gamesBackTo(fastReturn);
+}
+
+let fastShown = null;   // le jeûne affiché, pour la barre du bas
+
+function fastOpenLaws() {
+    if (typeof openPeriod !== 'function') return;
+    openPeriod(fastShown && fastShown.id === 'tichabav' ? 'tichabav' : 'jeunes', 'screen-fast');
+}
+function fastOpenSiddur() { openSiddurPrayer('minha'); }
+
+function fastRender() {
+    const body = document.getElementById('fast-body');
+    const title = document.getElementById('fast-title');
+    body.textContent = '';
+    const s = fastToday();
+    fastShown = s;
+    document.getElementById('screen-fast').classList.toggle('is-tichabav', !!(s && s.id === 'tichabav'));
+    if (!s) {
+        title.textContent = t('fast.title');
+        body.appendChild(fastEl('p', 'han-note', t('fast.none')));
+        return;
+    }
+    title.textContent = t('tools.hcal_f_' + s.id + '_name');
+    body.appendChild(fastEl('p', 'fast-phase', fastLabel(s)));
+    body.appendChild(fastRing(s, false));
+
+    if (s.start !== null) {
+        const times = fastEl('div', 'fast-times');
+        const row = (label, value) => {
+            const r = fastEl('div', 'fast-time');
+            r.append(fastEl('span', '', label), fastEl('b', '', value));
+            times.appendChild(r);
+        };
+        row(t(s.eveStart ? 'fast.start_eve' : 'fast.start_dawn'), fastTime(s, s.start));
+        row(t('fast.end'), fastTime(s, s.end));
+        body.appendChild(times);
+        body.appendChild(fastEl('p', 'han-note', t('fast.times_note')));
+    } else {
+        body.appendChild(fastEl('p', 'han-note', t('fast.no_place')));
+    }
+
+    body.appendChild(fastEl('h3', 'han-h', t('fast.why')));
+    body.appendChild(fastEl('p', 'han-fr', t('tools.hcal_f_' + s.id + '_what')));
+    body.appendChild(fastEl('p', 'han-note', t('tools.hcal_source', { src: t('tools.hcal_f_' + s.id + '_src') })));
+}

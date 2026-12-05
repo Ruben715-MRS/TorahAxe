@@ -18756,8 +18756,23 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .han-fr, .han-note { margin: 0; font-size: .95rem; }
 .han-note { opacity: .75; }
 .han-warn { opacity: 1; font-weight: 600; }
-/* La barre fixe de l'écran Hanouka : « Lois et coutumes » | « Texte complet du Siddour ». */
-#screen-hanouka { padding-bottom: calc(var(--sab, env(safe-area-inset-bottom, 0px)) + 84px); }
+/* La jauge du jeûne (carte de l'accueil et écran du jeûne, js/app/fast.js). */
+.fast-ring { position: relative; display: block; width: min(70vw, 220px); aspect-ratio: 1; margin: 0 auto; }
+.fast-ring svg { display: block; width: 100%; height: 100%; }
+.fast-ring-track { stroke: currentColor; opacity: .18; }
+.fast-ring-fill { stroke: #c9a46a; }
+.fast-ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; text-align: center; }
+.fast-ring-center b { font-size: 2rem; font-weight: 700; }
+.fast-ring-center small { font-size: .9rem; opacity: .75; letter-spacing: 0; text-transform: none; }
+.home-fast-card .fast-ring-center b { font-size: 1.05rem; }
+.home-fast-card .fast-ring-center small { font-size: .7rem; }
+.fast-phase { text-align: center; margin: 0; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; opacity: .8; }
+.fast-times { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border-soft); }
+.fast-time { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.fast-time b { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+
+/* La barre fixe de l'écran Hanouka (et du jeûne) : « Lois et coutumes » | « Texte complet du Siddour ». */
+#screen-hanouka, #screen-fast { padding-bottom: calc(var(--sab, env(safe-area-inset-bottom, 0px)) + 84px); }
 .han-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; gap: 8px; box-sizing: border-box; padding: 10px 14px calc(var(--sab, env(safe-area-inset-bottom, 0px)) + 10px); background: var(--surface); border-top: 1px solid var(--border-soft); box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.12); }
 .han-bar button { flex: 1 1 0; min-width: 0; min-height: 48px; padding: 8px 10px; border-radius: 12px; border: 1.5px solid currentColor; background: transparent; color: var(--text-dark); font: inherit; font-weight: 600; line-height: 1.2; }
 .han-bar button:active { opacity: .7; }

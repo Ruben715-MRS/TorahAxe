@@ -888,6 +888,7 @@
     <script src="js/mitsvaOfDayCore.js"></script>
     <script src="js/hebrewCalendarCore.js"></script>
     <script src="js/dayNotesCore.js"></script>
+    <script src="js/fastCore.js"></script>
     <script src="js/sedraTables.js"></script>
     <script src="js/sedraCore.js"></script>
     <script src="js/torahCore.js"></script>
@@ -1061,6 +1062,7 @@
     <script src="js/app/ics-export.js"></script>
     <script src="js/app/omer.js"></script>
     <script src="js/app/hanouka.js"></script>
+    <script src="js/app/fast.js"></script>
     <script src="js/app/study.js"></script>
     <script src="js/app/tools.js"></script>
     <script src="js/app/navigation.js"></script>
@@ -1346,6 +1348,16 @@
         <nav class="han-bar" aria-label="Hanouka">
             <button type="button" onclick="hanoukaOpenLaws()" data-i18n="hanouka.bar_laws">Lois et coutumes</button>
             <button type="button" onclick="hanoukaOpenSiddur()" data-i18n="hanouka.bar_siddur">Texte complet du Siddour</button>
+        </nav>
+    </div>
+
+<div id="screen-fast" class="list-screen hidden">
+        <button class="back-btn" onclick="fastBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" id="fast-title" data-i18n="fast.title">Jeûne</h2>
+        <div id="fast-body" class="omer-body han-body fast-body"></div>
+        <nav class="han-bar" aria-label="Jeûne">
+            <button type="button" onclick="fastOpenLaws()" data-i18n="fast.bar_laws">Lois et coutumes</button>
+            <button type="button" onclick="fastOpenSiddur()" data-i18n="fast.bar_siddur">Min'ha du jeûne</button>
         </nav>
     </div>
 

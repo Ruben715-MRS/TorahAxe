@@ -503,6 +503,16 @@ div.home-card:active { background: var(--surface); }
 .home-hanouka-card .han-flame { filter: drop-shadow(0 0 5px #ef9c2966); }
 .home-card.home-hanouka-card .home-card-action { color: inherit; }
 .home-card.home-hanouka-card .home-feast-countdown { color: #fff6e2; background: #344a6e; }
+
+/* La carte du jeûne : ardoise (pas le bleu des fêtes), plus sombre le 9 Av ; une jauge jusqu'à la fin du jeûne. */
+.home-card.home-fast-card { color: #eef2f6; border-color: #3a4552; background: linear-gradient(160deg, #3b4652, #232a33); }
+.home-card.home-fast-card.is-tichabav { border-color: #2a2d33; background: linear-gradient(160deg, #2a2d33, #121418); }
+.home-card.home-fast-card:active { border-color: #c9a46a; }
+.home-fast-card small { color: #cfd6df; letter-spacing: .08em; }
+.home-fast-card .home-card-visual { color: #eef2f6; }
+.home-fast-card .home-card-visual::before { content: none; }
+.home-fast-card .fast-ring { width: min(100%, 104px); }
+.home-card.home-fast-card .home-card-action { color: inherit; }
 .home-schedule-more:focus-visible { outline: 2px solid var(--home-gold); outline-offset: 2px; }
 @media (max-width: 360px) {
     .home-card.home-action-card { padding-inline: 8px; }
