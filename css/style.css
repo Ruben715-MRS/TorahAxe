@@ -16230,6 +16230,8 @@ body[data-view-profile="religieux"] .league-btn {
 .hcal-badge.is-moed { color: var(--text-dark); border-color: var(--text-dark); }
 .hcal-badge.is-habad { color: var(--success-text); border-color: var(--success-text); }
 .hcal-badge.is-next { color: var(--success-text); border-color: var(--success-text); }
+.hcal-badge.is-now { color: #fff; background: var(--primary-blue); border-color: var(--primary-blue); }
+:root[data-theme="dark"] .hcal-badge.is-now { color: #0b1d3a; background: #8fb8e8; border-color: #8fb8e8; }
 .hcal-feast-body { padding: 8px 12px 12px; }
 .hcal-feast-hebrew { font-weight: 700; }
 /* --- Export vers l'agenda (js/app/ics-export.js) --- */

@@ -3179,6 +3179,7 @@
     "hcal_where_aria": "Dates pour la diaspora ou pour Israël",
     "hcal_where_note": "En diaspora, la plupart des fêtes de la Torah durent un jour de plus (Pessa'h 8 jours, Chavouot 2, Chemini Atséret et Sim'hat Torah 2 jours). Roch Hachana fait deux jours partout.",
     "hcal_next_badge": "À venir",
+    "hcal_now_badge": "En ce moment",
     "hcal_shifted": "Déplacé : la date de la règle ({date}) tombe un jour où ce ne peut pas se faire.",
     "hcal_from_to": "{from} → {to}",
     "hcal_source": "Source : {src}",

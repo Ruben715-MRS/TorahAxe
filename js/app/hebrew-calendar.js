@@ -418,12 +418,14 @@ function hcalFeastsTab(body) {
     // Export vers l'agenda (.ics) : le panneau est dans js/app/ics-export.js.
     if (typeof icsPanel === 'function') body.appendChild(icsPanel({ year: hcalYear, israel: hcalIsrael, habad: hcalHabad() }));
 
-    // « À venir » : la première fête qui n'est pas finie, seulement si aujourd'hui est dans l'année affichée.
+    // « En ce moment » : chaque fête en cours aujourd'hui ; « À venir » : la première qui n'a pas encore commencé.
+    // Seulement si aujourd'hui est dans l'année affichée.
     const feasts = C.feastsOf(hcalYear, hcalIsrael, hcalHabad());
     const info = C.yearInfo(hcalYear);
-    const nextIndex = todayFixed >= info.start && todayFixed <= info.end ? feasts.findIndex(f => f.last >= todayFixed) : -1;
+    const inYear = todayFixed >= info.start && todayFixed <= info.end;
+    const nextIndex = inYear ? feasts.findIndex(f => f.fixed > todayFixed) : -1;
     const list = hcalEl('div', 'hcal-feasts');
-    feasts.forEach((f, i) => list.appendChild(hcalFeastRow(f, i === nextIndex)));
+    feasts.forEach((f, i) => list.appendChild(hcalFeastRow(f, i === nextIndex, inYear && f.fixed <= todayFixed && f.last >= todayFixed)));
     body.appendChild(list);
 
     // Venue de l'accueil : on déplie l'encadré de la fête et on le fait voir.
@@ -447,7 +449,7 @@ const HCAL_FEAST_PERIOD = {
     guedalia: 'jeunes', tevet10: 'jeunes', esther: 'jeunes', tamouz17: 'jeunes'
 };
 
-function hcalFeastRow(f, isNext) {
+function hcalFeastRow(f, isNext, isNow) {
     const C = HebrewCalendarCore;
     const details = hcalEl('details', 'hcal-feast is-' + f.kind);
     details.id = 'hcal-feast-' + f.id;
@@ -462,7 +464,8 @@ function hcalFeastRow(f, isNext) {
     summary.appendChild(head);
     const badges = hcalEl('span', 'hcal-badges');
     badges.appendChild(hcalEl('span', 'hcal-badge is-' + f.kind, t('tools.hcal_kind_' + f.kind)));
-    if (isNext) badges.appendChild(hcalEl('span', 'hcal-badge is-next', t('tools.hcal_next_badge')));
+    if (isNow) badges.appendChild(hcalEl('span', 'hcal-badge is-now', t('tools.hcal_now_badge')));
+    else if (isNext) badges.appendChild(hcalEl('span', 'hcal-badge is-next', t('tools.hcal_next_badge')));
     summary.appendChild(badges);
     details.appendChild(summary);
 
