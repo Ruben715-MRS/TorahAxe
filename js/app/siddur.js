@@ -795,13 +795,15 @@ function sdLastRead() {
 const SD_SEASON_NOTES = ['machiv', 'morid', 'tal', 'noTal'];
 function sdDayNoteLabels(ctx, base) {
     const noTachanun = base === 'arvit' ? id => !/^(noT|t)achanun/.test(id) : () => true;
+    // Min'ha : « Tahanoun le matin » devient « Sans Tahanoun » (le vendredi, la veille de Roch 'Hodech, de fête…, Min'ha n'a pas de Tahanoun).
+    const dayNote = id => base === 'minha' && id === 'tachanunMorning' ? 'noTachanun' : id;
     // Roch 'Hodech et Hanouka : le Hallel et le Moussaf ne se disent qu'à Cha'harit ; à Min'ha et Arvit, seulement Yaalé véyavo, Al hanissim.
     const short = !!base && base !== 'chacharit';
     const noteKey = id => (short && (id === 'rc' || id === 'hanukkah') ? 'tools.sd_note_' + id + '_short' : 'tools.sd_note_' + id);
     // Yom Tov : Yaalé véyavo à chaque office ; le Hallel et le Moussaf à Cha'harit seulement.
     const fete = SiddurCore.yomTovFestival(ctx) ? [t(short ? 'tools.sd_note_yt_short' : 'tools.sd_note_yt')] : [];
     return fete.concat(SiddurCore.notesFor(ctx).filter(id => id !== 'shabbat' && id !== 'yomTov' && SD_SEASON_NOTES.indexOf(id) < 0 && noTachanun(id))
-        .map(id => id === 'omer' ? t('tools.sd_note_omer', { n: ctx.omer }) : t(noteKey(id))));
+        .map(dayNote).map(id => id === 'omer' ? t('tools.sd_note_omer', { n: ctx.omer }) : t(noteKey(id))));
 }
 
 function sdRender() {
@@ -2522,7 +2524,11 @@ const SD_DAY_RULES = [
     { id: 'chacharit-beit-yaakov', head: /^בימים שאין אומרים תחנון/, usual: true, label: 'Téfila lédavid (jours avec Tahanoun)', on: c => !c.flags.noTachanun },
     { id: 'chacharit-tora', head: /^ביום שיש בו תחנון/, usual: true, label: 'Jours avec Tahanoun : « El érekh apayim »', on: c => !c.flags.noTachanun, until: /^ביום שאין בו תחנון/ },
     { id: 'chacharit-tora', head: /^ביום שאין בו תחנון/, label: 'Jours sans Tahanoun : « Yehi Adonaï élohénou imanou »', on: c => !!c.flags.noTachanun },
-    { id: /^(chacharit|minha)-amida$/, head: /^בימים שאין בהם תחנון יש אומרים/, label: 'Jours sans Tahanoun : « Yehi chem » (selon l\'usage)', on: c => !!c.flags.noTachanun },
+    // Min'ha : la veille d'un jour sans Tahanoun (le vendredi, la veille de Roch 'Hodech, de fête, de Hanouka…), on ne dit pas Tahanoun : c'est un jour sans Tahanoun pour Min'ha.
+    { id: 'chacharit-amida', head: /^בימים שאין בהם תחנון יש אומרים/, label: 'Jours sans Tahanoun : « Yehi chem » (selon l\'usage)', on: c => !!c.flags.noTachanun },
+    { id: 'minha-amida', head: /^בימים שאין בהם תחנון יש אומרים/, label: 'Jours sans Tahanoun : « Yehi chem » (selon l\'usage)', on: c => sdMinhaNoTahanoun(c) },
+    // Le Tahanoun de Min'ha (« El érekh apayim » jusqu'au Kaddich), les trois rites : replié les jours où l'on ne le dit pas à Min'ha.
+    { id: 'minha-vidoui', head: /^אל ארך ?אפים אתה/, self: true, usual: true, label: 'Tahanoun (pas à Min\'ha la veille d\'un jour sans Tahanoun)', on: c => !sdMinhaNoTahanoun(c), until: /^(ואומר החזן קדיש|הש.?ץ אומר קדיש|קדיש שלם)/ },
     { id: 'tikoun-lea', head: /^בימים שאין אומרים תחנון לא יאמר מזמור/, usual: true, label: 'Lamnatséa\'h ya\'ankha (jours avec Tahanoun)', on: c => !c.flags.noTachanun },
     // Birkat hamazon ashkénaze et 'Habad (Michna Beroura 1, 11, d'après le Chelah) : « Al naharot Bavel » les jours où l'on dit Tahanoun,
     // « Chir hamaalot » les jours sans Tahanoun (Chabbat, fêtes, Roch 'Hodech, Hanouka…). Le rite séfarade dit le psaume 67 tous les jours.
@@ -2543,6 +2549,8 @@ function sdHanukkahDay(c) {
         return n >= 1 && n <= 8 ? n : 0;
     } catch (e) { return 0; }
 }
+// Min'ha sans Tahanoun : le jour est un jour sans Tahanoun, ou la veille d'un tel jour (le vendredi…) : le Tahanoun ne se dit alors que le matin.
+function sdMinhaNoTahanoun(c) { return !!(c.flags.noTachanun || c.flags.tachanunMorning); }
 function sdNoTachanun(c) { return !!(c.flags.noTachanun || c.flags.shabbat || c.flags.yomTov); }
 function sdPrevYomTov(c) { try { return !!SiddurCore.contextFor(c.fixed - 1, c.israel).flags.yomTov; } catch (e) { return false; } }
 function sdMonThuBlock(sectionId, bares, i) {
@@ -2550,7 +2558,7 @@ function sdMonThuBlock(sectionId, bares, i) {
     if (!r || i + 1 >= bares.length) return null;
     if (r.usual && r.on(sdCtx)) return null;
     const state = r.on(sdCtx) ? 'on' : 'off';
-    let from = i + 1;
+    let from = r.self ? i : i + 1;     // self : le bloc commence à la ligne même qui le repère (pas de consigne d'en-tête dans le livre)
     // Un passage facultatif annoncé au début du bloc (le jour où il s'applique) : replié à part, « selon le cas », et hors du bloc.
     const pre = [];
     if (state === 'on' && r.optional && r.optional.head.test(bares[from])) {
@@ -3357,7 +3365,7 @@ function sdRenderSection(section) {
         if (i === chemaAt) { out.appendChild(sdHalakhaCard(SiddurHalakhaData.CHEMA)); i++; continue; }
         if (prof.hidden.has(i)) { i++; continue; }       // la version de l'autre profil
         if (i === 0 && banner) { box.appendChild(sdBannerEl(banner)); i++; continue; }
-        if (tahan && !tahanCtrl) { tahanCtrl = true; box.appendChild(sdTahanounControls()); }
+        if (tahan && !tahanCtrl && !(section.id === 'minha-vidoui' && sdMinhaNoTahanoun(sdCtx))) { tahanCtrl = true; box.appendChild(sdTahanounControls()); }
         if (mcAt[i]) { out.appendChild(sdMcTable(trees.slice(i, mcAt[i].to + 1))); i = mcAt[i].to + 1; continue; }
         if (section.id === 'birkat-hamazon' && i === 4 && /^אם המסובים שלושה/.test(bares[4]) && /^ברוך אתה/.test(bares[15] || '')) { out.appendChild(sdZimounSefarade()); i = 15; continue; }
         if (bhSection && section.id !== 'birkat-hamazon' && /^שלושה שאכלו/.test(bares[i])) {
@@ -3434,7 +3442,7 @@ function sdRenderSection(section) {
             continue;
         }
         if (tahan && out === box) {
-            if (/^אל ארך אפים אתה ובעל הרחמים/.test(bares[i])) out.appendChild(sdTahanounHalakha());
+            if (/^אל ארך אפים אתה ובעל הרחמים/.test(bares[i]) && !(section.id === 'minha-vidoui' && sdMinhaNoTahanoun(sdCtx))) out.appendChild(sdTahanounHalakha());
             const tm = sdTahanounMinyan(bares, i);
             if (tm) { sdAppendSegs(out, i, tm.to, bares, byHeader, seg, true); i = tm.to + 1; continue; }
         }
