@@ -221,6 +221,13 @@ function sdApplyRite() {
     if (!sdIndex) return;
     // Passage vers ou depuis 'Habad : on recharge le siddour du nouveau rite.
     if (sdIndexBase !== sdBase()) { sdIndex = null; sdIndexBase = null; sdRiteOrig = null; sdRiteHidden = []; sdPrecacheStarted = false; sdLoadIndex().catch(() => {}); return; }
+    // Chez les Ashkénazes, ces bénédictions figurent déjà dans chacharit-debut.
+    const reveil = sdIndex.groups.find(g => g.id === 'reveil');
+    const matin = reveil?.sections.find(s => s.id === 'birkhot-hachahar');
+    const office = sdIndex.groups.find(g => g.id === 'chacharit');
+    if (matin && office && !office.sections.some(s => s.id === matin.id)) {
+        office.sections.unshift(matin);
+    }
     if (!sdRiteOrig) {
         sdRiteOrig = {};
         sdIndex.groups.forEach(g => { if (g.sections.some(x => sdRiteFamily(x.id))) sdRiteOrig[g.id] = g.sections.map(x => Object.assign({}, x)); });
