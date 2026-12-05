@@ -16,6 +16,9 @@ if (!fs.existsSync(wwwDir)) {
     fs.mkdirSync(wwwDir, { recursive: true });
 }
 
+// Une compilation incrémentale peut encore contenir l'ancienne illustration du psaume.
+fs.rmSync(path.join(wwwDir, 'assets/images/menora-psaume.jpg'), { force: true });
+
 function copyRecursiveSync(src, dest) {
     const exists = fs.existsSync(src);
     const stats = exists && fs.statSync(src);

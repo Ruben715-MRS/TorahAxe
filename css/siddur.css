@@ -172,6 +172,7 @@
 
 /* --- Paratexte d'un chant --- */
 .sd-about { margin: 4px 0 14px; padding: 4px 14px 12px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); box-shadow: var(--card-shadow); font-size: 14px; line-height: 1.5; color: var(--text-dark); }
+.sd-about:not([open]):is(.sd-halakha, :has(> .sd-about-note), .sd-zimoun > .sd-about) { background: transparent; box-shadow: none; }
 .sd-about > summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
 .sd-about-row { margin: 0 0 8px; }
 .sd-about-row strong { color: var(--primary-blue); }
@@ -219,6 +220,7 @@
 
 /* Une variante qui ne s'applique pas : repliée sur une ligne, son nom et ses premiers mots. */
 .sd-fold { margin: 8px 0; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); }
+.sd-fold:not([open]) { background: transparent; box-shadow: none; }
 .sd-fold > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 6px 12px; cursor: pointer; font-family: var(--font-main); font-size: 13px; line-height: 1.3; color: var(--muted-text); }
 .sd-fold > summary::-webkit-details-marker { display: none; }
 .sd-fold > summary::after { content: "›"; flex: none; font-size: 17px; color: var(--muted-text); }

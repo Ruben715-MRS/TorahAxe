@@ -3199,7 +3199,7 @@ function sdMenoraFigure() {
     const wrap = document.createDocumentFragment();
     const fig = sdEl('figure', 'sd-figure sd-menora');
     const img = document.createElement('img');
-    img.src = 'assets/images/menora-psaume.jpg';
+    img.src = 'assets/images/menora-psaume.svg';
     img.loading = 'lazy';
     img.width = 700; img.height = 700;
     img.alt = 'Le psaume « Lamnatséa\'h binguinot » écrit en forme de ménora';
@@ -3298,7 +3298,7 @@ function sdRenderSection(section) {
         wrap.appendChild(frEl);
         return wrap;
     };
-    // Le psaume « Lamnatséa'h binguinot », partout où il figure, est suivi de son image en forme de ménora (assets/images/menora-psaume.jpg).
+    // Le psaume « Lamnatséa'h binguinot », partout où il figure, est suivi de son image en forme de ménora (assets/images/menora-psaume.svg).
     const seg = (i) => {
         const r = seg0(i);
         if (!SD_MENORA_PSALM.test(bares[i]) || bares[i].length > 400) return r;
