@@ -48,15 +48,15 @@ const HOME_ENTRIES = {
     periods: { he: 'זמנים', fr: 'Périodes', desc: 'Chabbat, fêtes, Omer, Trois Semaines, jeûnes : ce qui est interdit, permis ou obligatoire, selon votre rite', kw: 'chabbat chabbath shabbat roch hodech rosh chodesh pessah pessah souccot chavouot hanouka pourim roch hachana kippour omer ben hametsarim trois semaines tamouz av tisha tichabav jeune interdit permis deuil coutumes musique coiffure cheveux barbe mariage viande vin hamets kitniyot rite', run: homeTool('periods') },
     measures: { he: 'מידות', fr: 'Mesures', desc: 'Poids, volumes, distances et monnaies de la Bible', kw: 'coudée poids volumes monnaies chékel', run: homeTool('measures') },
     personalDates: { he: 'תאריכים', fr: 'Dates personnelles', desc: 'Hazkara, anniversaires hébraïques, bar et bat-mitsva, avec rappels', kw: 'hazkara azkara yahrzeit yartzeit yahrtzeit anniversaire décès naissance bar mitsva bat mitsva date hébraïque rappel notification', run: () => openDates('screen-main') },
-    progress: { he: 'התקדמות', fr: 'Ma progression', desc: 'Série de jours, niveaux par domaine et badges', kw: 'progression série jours niveaux badges statistiques succès', run: () => openProgress('screen-main') },
-    frCivile: { he: 'דורות', fr: 'Peuple juif, années civiles', desc: 'Placez les événements sur la frise, en années civiles', kw: 'frise histoire chronologie', run: () => playFriseTheme('thm_histoire_juive_civile') },
-    frHebraique: { he: 'דורות', fr: 'Peuple juif, années hébraïques', desc: 'Les mêmes événements, datés selon le calendrier hébraïque', kw: 'frise histoire chronologie', run: () => playFriseTheme('thm_histoire_juive_hebraique') },
-    frHassidisme: { he: 'חסידים', fr: 'Histoire du hassidisme', desc: 'Du Baal Chem Tov à nos jours : maîtres, dynasties, grandes dates', kw: 'frise hassidisme chronologie', run: () => playFriseTheme('thm_histoire_hassidisme') },
-    frIsrael: { he: 'ישראל', fr: 'État d\'Israël', desc: 'Des origines antiques à aujourd\'hui : fondation, guerres, construction nationale', kw: 'frise israël chronologie', run: () => playFriseTheme('thm_isr') },
-    reDreyfus: { he: 'דרייפוס', fr: 'L\'affaire Dreyfus', desc: 'Douze ans pour la vérité (1894-1906)', kw: 'récit histoire france', run: () => openRecit('affaire-dreyfus', 'screen-main') },
-    re1948: { he: 'תש״ח', fr: 'Création de l\'État d\'Israël', desc: 'Deux peuples, une terre, une guerre (1881-1949)', kw: 'récit histoire 1948', run: () => openRecit('israel-1948', 'screen-main') },
-    reBarKokhba: { he: 'בר כוכבא', fr: 'Révolte de Bar Kokhba', desc: 'La dernière guerre des Juifs contre Rome (132-135)', kw: 'récit histoire rome', run: () => openRecit('bar-kokhba', 'screen-main') },
-    reEspagne: { he: 'גירוש ספרד', fr: 'Expulsion d\'Espagne', desc: 'La fin de Sefarad (1391-1492)', kw: 'récit histoire espagne sefarad séfarade inquisition marranes conversos 1492', run: () => openRecit('espagne-1492', 'screen-main') }
+    progress: { he: 'התקדמות', fr: 'Ma progression', desc: 'Série de jours, niveaux par domaine et badges', kw: 'progression série jours niveaux badges statistiques succès', ex: { kind: 'bars', q: 'Série · niveaux · badges' }, run: () => openProgress('screen-main') },
+    frCivile: { he: 'דורות', fr: 'Peuple juif, années civiles', desc: 'Placez les événements sur la frise, en années civiles', kw: 'frise histoire chronologie', ex: { kind: 'timeline', years: ['70', '1492', '1948'] }, run: () => playFriseTheme('thm_histoire_juive_civile') },
+    frHebraique: { he: 'דורות', fr: 'Peuple juif, années hébraïques', desc: 'Les mêmes événements, datés selon le calendrier hébraïque', kw: 'frise histoire chronologie', ex: { kind: 'timeline', years: ['3830', '5252', '5708'] }, run: () => playFriseTheme('thm_histoire_juive_hebraique') },
+    frHassidisme: { he: 'חסידים', fr: 'Histoire du hassidisme', desc: 'Du Baal Chem Tov à nos jours : maîtres, dynasties, grandes dates', kw: 'frise hassidisme chronologie', ex: { kind: 'timeline', years: ['1760', '1772', '1812'] }, run: () => playFriseTheme('thm_histoire_hassidisme') },
+    frIsrael: { he: 'ישראל', fr: 'État d\'Israël', desc: 'Des origines antiques à aujourd\'hui : fondation, guerres, construction nationale', kw: 'frise israël chronologie', ex: { kind: 'timeline', years: ['1897', '1948', '1967'] }, run: () => playFriseTheme('thm_isr') },
+    reDreyfus: { he: 'דרייפוס', fr: 'L\'affaire Dreyfus', desc: 'Douze ans pour la vérité (1894-1906)', kw: 'récit histoire france', ex: { kind: 'book', range: '1894–1906' }, run: () => openRecit('affaire-dreyfus', 'screen-main') },
+    re1948: { he: 'תש״ח', fr: 'Création de l\'État d\'Israël', desc: 'Deux peuples, une terre, une guerre (1881-1949)', kw: 'récit histoire 1948', ex: { kind: 'book', range: '1881–1949' }, run: () => openRecit('israel-1948', 'screen-main') },
+    reBarKokhba: { he: 'בר כוכבא', fr: 'Révolte de Bar Kokhba', desc: 'La dernière guerre des Juifs contre Rome (132-135)', kw: 'récit histoire rome', ex: { kind: 'book', range: '132–135' }, run: () => openRecit('bar-kokhba', 'screen-main') },
+    reEspagne: { he: 'גירוש ספרד', fr: 'Expulsion d\'Espagne', desc: 'La fin de Sefarad (1391-1492)', kw: 'récit histoire espagne sefarad séfarade inquisition marranes conversos 1492', ex: { kind: 'book', range: '1391–1492' }, run: () => openRecit('espagne-1492', 'screen-main') }
 };
 
 // Les jeux viennent du catalogue (js/gamesCatalog.js) : une ligne là-bas = une entrée ici (accueil, recherche, raccourcis). La fonction d'ouverture est cherchée au moment du clic.
@@ -65,7 +65,7 @@ function homeOpenGame(game) {
     if (open) open.apply(null, ['screen-main'].concat(game.args || []));
 }
 GamesCatalog.GAMES.forEach(game => {
-    if (game.home !== false) HOME_ENTRIES[game.id] = { he: game.he, fr: game.fr, desc: game.desc, kw: game.kw, run: () => homeOpenGame(game) };
+    if (game.home !== false) HOME_ENTRIES[game.id] = { he: game.he, fr: game.fr, desc: game.desc, kw: game.kw, ex: game.ex, run: () => homeOpenGame(game) };
 });
 
 // Les sections de chaque onglet (sauf Aujourd'hui, qui est calculé). `as` : « tiles » (tuiles à mot hébreu) ou « rows » (lignes avec description).
@@ -86,12 +86,12 @@ const HOME_LAYOUT = {
         // Les rayons de jeux viennent du catalogue (GamesCatalog.SECTIONS) ; « Chaque jour » y ajoute la progression, qui n'est pas un jeu.
         ...GamesCatalog.SECTIONS.map(sec => {
             const ids = GamesCatalog.inSection(sec.id).map(g => g.id);
-            if (sec.id === 'chemin') return { title: sec.title, as: 'rows', ids: ids, subs: () => ({ path: typeof pathHomeDesc === 'function' ? pathHomeDesc() : HOME_ENTRIES.path.desc }) };
-            if (sec.id !== 'daily') return { title: sec.title, as: 'rows', ids: ids };
-            return { title: sec.title, as: 'rows', ids: ids.concat('progress'), subs: () => ({ dailygame: homeDailyDesc(), review: homeReviewDesc(), progress: homeProgressDesc() }) };
+            if (sec.id === 'chemin') return { id: sec.id, title: sec.title, as: 'banner', ids: ids, subs: () => ({ path: typeof pathHomeDesc === 'function' ? pathHomeDesc() : HOME_ENTRIES.path.desc }) };
+            if (sec.id !== 'daily') return { id: sec.id, title: sec.title, as: 'games', ids: ids };
+            return { id: sec.id, title: sec.title, as: 'games', ids: ids.concat('progress'), subs: () => ({ dailygame: homeDailyDesc(), review: homeReviewDesc(), progress: homeProgressDesc() }) };
         }),
-        { title: 'Histoire : frises', as: 'rows', ids: ['frCivile', 'frHebraique', 'frHassidisme', 'frIsrael'] },
-        { title: 'Histoire : récits', as: 'rows', ids: ['reBarKokhba', 'reEspagne', 'reDreyfus', 're1948'] },
+        { id: 'histoire', title: 'Histoire : frises', as: 'games', ids: ['frCivile', 'frHebraique', 'frHassidisme', 'frIsrael'] },
+        { id: 'histoire', title: 'Histoire : récits', as: 'games', ids: ['reBarKokhba', 'reEspagne', 'reDreyfus', 're1948'] },
         { promo: 'jouer' }   // le seul encart de l'onglet, tout en bas
     ]
 };
@@ -361,6 +361,151 @@ function homeReviewDesc() {
     return s.total ? t('review.row_due', { total: s.total }) : t('review.row_none');
 }
 
+// --- Onglet « Jouer » : une carte par jeu, avec un exemple de sa question (le champ `ex` du catalogue, js/gamesCatalog.js) ---
+// La vignette est décorative (aria-hidden) : la description dit déjà ce qu'est le jeu. Tout est inséré comme texte.
+function homeGameCards(entries, subs, sectionId) {
+    const box = hEl('div', 'home-games');
+    box.dataset.sec = sectionId || '';
+    entries.forEach(entry => {
+        const b = hButton('home-game', entry.run);
+        const he = hEl('span', 'he', entry.he);
+        he.lang = 'he';
+        he.dir = 'rtl';
+        const text = hEl('span', 'home-game-text');
+        text.appendChild(hEl('span', 'fr', entry.fr));
+        text.appendChild(hEl('span', 'desc', (subs && subs[entry.id]) || entry.desc));
+        b.appendChild(he);
+        b.appendChild(text);
+        if (entry.ex) b.appendChild(homeGameExample(entry.ex));
+        box.appendChild(b);
+    });
+    return box;
+}
+
+function homeGameExample(ex) {
+    const box = hEl('span', 'home-ex is-' + ex.kind);
+    box.setAttribute('aria-hidden', 'true');
+    const he = (text, cls) => { const e = hEl('span', cls || 'home-ex-he', text); e.lang = 'he'; e.dir = 'rtl'; return e; };
+    const caption = () => { if (ex.q) box.appendChild(hEl('span', 'home-ex-q', ex.q)); };
+    const chips = (list, ok, hebrew) => {
+        const row = hEl('span', 'home-ex-chips');
+        if (hebrew) row.dir = 'rtl';
+        list.forEach((c, i) => {
+            const chip = hEl('span', 'home-ex-chip' + (i === ok ? ' is-ok' : '') + (hebrew ? ' is-he' : ''), c);
+            if (hebrew) chip.lang = 'he';
+            row.appendChild(chip);
+        });
+        return row;
+    };
+    const svg = (markup) => {
+        const e = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        e.setAttribute('viewBox', markup.box);
+        e.innerHTML = markup.paths;   // constantes de ce fichier : aucun texte extérieur
+        return e;
+    };
+    switch (ex.kind) {
+        case 'choice':
+            if (ex.he) box.appendChild(he(ex.he));
+            else caption();
+            box.appendChild(chips(ex.chips, ex.ok, ex.heChips));
+            if (ex.he) caption();
+            break;
+        case 'equation': {
+            const eq = hEl('span', 'home-ex-eq');
+            eq.appendChild(he(ex.he));
+            eq.appendChild(hEl('b', '', '= ' + ex.value));
+            box.appendChild(eq);
+            caption();
+            break;
+        }
+        case 'dots': {
+            const row = hEl('span', 'home-ex-dots');
+            for (let i = 1; i <= ex.n; i++) row.appendChild(hEl('i', i === 1 ? 'is-on' : '', String(i)));
+            box.appendChild(row);
+            caption();
+            break;
+        }
+        case 'stack': {
+            const st = hEl('span', 'home-ex-stack');
+            st.appendChild(hEl('span', 'is-back'));
+            st.appendChild(he(ex.he, ''));
+            box.appendChild(st);
+            caption();
+            break;
+        }
+        case 'bars': {
+            const row = hEl('span', 'home-ex-bars');
+            [40, 70, 55, 90, 30].forEach(h => { const i = hEl('i'); i.style.height = h + '%'; row.appendChild(i); });
+            box.appendChild(row);
+            caption();
+            break;
+        }
+        case 'slots': {
+            const row = hEl('span', 'home-ex-slots');
+            row.dir = 'rtl';
+            ex.chips.forEach(() => row.appendChild(hEl('i')));
+            box.appendChild(row);
+            box.appendChild(chips(ex.chips, -1, true));
+            break;
+        }
+        case 'order': {
+            const list = hEl('span', 'home-ex-order');
+            ex.items.forEach((x, i) => list.appendChild(hEl('span', '', (i + 1) + ' ' + x)));
+            list.appendChild(hEl('span', 'is-q', (ex.items.length + 1) + ' ?'));
+            box.appendChild(list);
+            break;
+        }
+        case 'map':
+            box.appendChild(svg({ box: '0 0 120 64', paths: '<path d="M8 50C20 40 30 44 42 36S60 20 74 22 96 10 112 14V64H8Z" fill="currentColor" opacity=".18"/><path d="M58 8C60 20 56 30 62 44S60 58 64 64" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".5"/><circle cx="70" cy="40" r="10" fill="currentColor" opacity=".2"/><circle cx="70" cy="40" r="5" fill="currentColor"/>' }));
+            caption();
+            break;
+        case 'wheel':
+            box.appendChild(svg({ box: '0 0 64 64', paths: '<circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="10" opacity=".18"/><circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="10" stroke-dasharray="13.6 150" stroke-dashoffset="-41"/>' }));
+            caption();
+            break;
+        case 'timeline': {
+            const line = hEl('span', 'home-ex-line');
+            ex.years.forEach(y => { const e = hEl('span'); e.appendChild(hEl('i')); e.appendChild(document.createTextNode(y)); line.appendChild(e); });
+            box.appendChild(line);
+            break;
+        }
+        case 'book': {
+            const book = hEl('span', 'home-ex-book');
+            book.appendChild(hEl('b', '', ex.range));
+            book.appendChild(hEl('small', '', 'Récit'));
+            box.appendChild(book);
+            break;
+        }
+    }
+    if (ex.timer) box.appendChild(hEl('span', 'home-ex-timer', '⏱ ' + ex.timer + ' s'));
+    return box;
+}
+
+// Le Chemin : un bandeau, avec la progression en étoiles et un bouton « Continuer » (toute la carte ouvre le Chemin).
+function homePathBanner(entry, subs) {
+    const b = hButton('home-path-banner', entry.run);
+    const text = hEl('span', 'home-path-text');
+    const he = hEl('span', 'he', entry.he);
+    he.lang = 'he';
+    he.dir = 'rtl';
+    text.appendChild(he);
+    text.appendChild(hEl('span', 'fr', entry.fr));
+    text.appendChild(hEl('span', 'desc', (subs && subs[entry.id]) || entry.desc));
+    b.appendChild(text);
+    let ratio = 0;
+    try {
+        if (typeof PathCore !== 'undefined' && typeof pathProgress === 'function') ratio = PathCore.totalStars(pathProgress()) / Math.max(1, PathCore.totalMaxStars());
+    } catch (e) { ratio = 0; }
+    const bar = hEl('span', 'home-path-bar');
+    bar.setAttribute('aria-hidden', 'true');
+    const fill = hEl('i');
+    fill.style.width = Math.max(2, Math.min(100, Math.round(ratio * 100))) + '%';
+    bar.appendChild(fill);
+    text.appendChild(bar);
+    b.appendChild(hEl('span', 'home-path-go', 'Continuer'));
+    return b;
+}
+
 function homeSection(content, section) {
     if (section.promo) { content.appendChild(homePromo(section.promo)); return; }
     if (!section.ids.length) return;   // un thème sans jeu pour l'instant : pas de titre vide
@@ -373,6 +518,8 @@ function homeSection(content, section) {
     }
     content.appendChild(hEl('h2', 'home-section-title', section.title));
     if (section.as === 'rows') { content.appendChild(homeRows(entries, section.subs && section.subs())); return; }
+    if (section.as === 'games') { content.appendChild(homeGameCards(entries, section.subs && section.subs(), section.id)); return; }
+    if (section.as === 'banner') { content.appendChild(homePathBanner(entries[0], section.subs && section.subs())); return; }
     const grid = hEl('div', 'home-tiles c' + (section.cols || 3));
     const subs = section.subs && section.subs();
     entries.forEach(entry => grid.appendChild(homeTile(entry, '', subs && subs[entry.id])));

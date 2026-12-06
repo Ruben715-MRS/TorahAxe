@@ -5,7 +5,7 @@
 //  - l'accueil (onglet « Jouer ») : js/app/home.js en tire les entrées (mot hébreu, nom, description, mots de recherche) et les sections ;
 //  - la progression : js/progressCore.js en tire le domaine de chaque jeu (hébreu, Tanakh, sages…), donc les points d'expérience, les niveaux et les badges ;
 //  - l'écran (facultatif) : le champ `screen` décrit l'écran du jeu, que js/app/game-screen.js construit au démarrage (plus de HTML à écrire à la main).
-// Pour ajouter un jeu : une ligne ici, ses chaînes dans ui/fr.json (clé = l'identifiant du jeu), sa fonction d'ouverture (`open`) et son écran. tests/gamesCatalog.test.js
+// Pour ajouter un jeu : une ligne ici, son exemple dans EXAMPLES (plus bas), ses chaînes dans ui/fr.json (clé = l'identifiant du jeu), sa fonction d'ouverture (`open`) et son écran. tests/gamesCatalog.test.js
 // vérifie que tout est branché (fonction d'ouverture, écran, domaine, section).
 //
 // Champs : id (celui du préfixe des écrans et des clés de traduction, et celui du registre de progression) ; open (nom de la fonction d'ouverture : open(depuis, ...args)) ;
@@ -57,6 +57,69 @@
         { id: 'frise', domain: 'histoire', home: false }
     ];
 
+    // L'exemple de chaque jeu : la petite vignette de sa carte dans l'onglet « Jouer » (dessinée par homeGameExample, js/app/home.js).
+    // Des données seulement (le texte est inséré comme texte, jamais comme HTML). Types (kind) :
+    //  choice   : une question (he : mot hébreu en grand, ou q : texte) et des choix (chips), dont la bonne réponse (ok : rang, -1 = aucune) ;
+    //             heChips : les choix sont en hébreu ; timer : le chrono, en secondes ;
+    //  equation : he = value, et q dessous (le détail du calcul) ;
+    //  dots     : n questions numérotées, q dessous ;
+    //  stack    : des cartes de révision empilées (he : le mot du dessus), q dessous ;
+    //  bars     : un petit histogramme de progression, q dessous ;
+    //  slots    : des cases vides au-dessus de mots hébreux mélangés (chips) ;
+    //  order    : une liste à compléter (items, puis « ? ») ;
+    //  map      : un repère sur une carte, q dessous ;
+    //  wheel    : une roue de mois, q dessous ;
+    //  timeline : des années sur une frise (years) ;
+    //  book     : un récit et ses dates (range).
+    // À RELIRE PAR UN RAV : les exemples ont été écrits avec l'aide de Claude (vocalisation, réponses, paracha de chaque mitsva).
+    var EXAMPLES = {
+        dailygame: { kind: 'dots', n: 5, q: '5 questions · 2 min' },
+        review: { kind: 'stack', he: 'מֶלֶךְ', q: 'Au bon moment' },
+        letgame: { kind: 'choice', he: 'בּ', chips: ['b', 'v', 'k'], ok: 0 },
+        lexgame: { kind: 'choice', he: 'מֶלֶךְ', chips: ['roi', 'pain', 'ange'], ok: 0 },
+        gemgame: { kind: 'choice', he: 'תָּא שְׁמַע', chips: ['viens écouter', 'il dit'], ok: 0 },
+        gimgame: { kind: 'equation', he: 'שָׁלוֹם', value: '376', q: '300 + 30 + 6 + 40' },
+        rootgame: { kind: 'choice', he: 'מ־ל־ך', chips: ['מֶלֶךְ', 'מַלְכָּה', 'מַלְכוּת'], ok: -1, heChips: true },
+        pquiz: { kind: 'choice', q: 'Classé, chrono ou entraînement', chips: ['100', '200', '300'], ok: -1 },
+        parashagame: { kind: 'choice', q: '« Tu feras un candélabre d’or pur »', chips: ['Terouma', 'Tetsavé'], ok: 0 },
+        nakhgame: { kind: 'choice', q: '« L’Éternel est mon berger »', chips: ['Psaumes', 'Job', 'Isaïe'], ok: 0 },
+        scrgame: { kind: 'slots', chips: ['אֱלֹהִים', 'בְּרֵאשִׁית', 'בָּרָא'] },
+        mitsvagame: { kind: 'choice', q: 'Fixer la mézouza', chips: ['Vaet’hanan', 'Ékev'], ok: 0, timer: 12 },
+        mapgame: { kind: 'map', q: 'Où est Hébron ?' },
+        ordergame: { kind: 'order', items: ['Béréchit', 'Chemot'] },
+        whogame: { kind: 'choice', q: '« J’ai construit l’arche… »', chips: ['Noa’h', 'Moché'], ok: 0 },
+        authgame: { kind: 'choice', q: 'Michné Torah', chips: ['Rambam', 'Rachi'], ok: 0 },
+        trgame: { kind: 'choice', q: 'Le maître de Hillel ?', chips: ['Chemaya et Avtalyon'], ok: 0 },
+        purgame: { kind: 'choice', q: 'Le saumon', chips: ['Pur', 'Impur'], ok: 0, timer: 8 },
+        blessgame: { kind: 'choice', q: 'Une pomme', chips: ['Haets', 'Haadama'], ok: 0 },
+        wheel: { kind: 'wheel', q: 'Hanouka → Kislev' }
+    };
+    GAMES.forEach(function (g) { if (EXAMPLES[g.id]) g.ex = EXAMPLES[g.id]; });
+
+    // Les problèmes d'un exemple (liste vide : il est valide). Sert aux tests et aux exemples de js/app/home.js (frises, récits, progression).
+    var EXAMPLE_KINDS = ['choice', 'equation', 'dots', 'stack', 'bars', 'slots', 'order', 'map', 'wheel', 'timeline', 'book'];
+    function exampleProblems(ex) {
+        var out = [];
+        if (!ex || typeof ex !== 'object') return ['pas d\'exemple'];
+        if (EXAMPLE_KINDS.indexOf(ex.kind) < 0) return ['type « ' + ex.kind + ' » inconnu'];
+        var str = function (v) { return typeof v === 'string' && v.trim().length > 0; };
+        var list = function (v, min) { return Array.isArray(v) && v.length >= min && v.every(str); };
+        if (ex.kind === 'choice') {
+            if (!str(ex.he) && !str(ex.q)) out.push('ni mot hébreu ni question');
+            if (!list(ex.chips, 1) || ex.chips.length > 3) out.push('de 1 à 3 choix');
+            if (typeof ex.ok !== 'number' || ex.ok < -1 || (ex.chips && ex.ok >= ex.chips.length)) out.push('rang de la bonne réponse hors des choix');
+        }
+        if (ex.kind === 'equation' && !(str(ex.he) && str(ex.value))) out.push('mot et valeur');
+        if (ex.kind === 'dots' && !(ex.n >= 2 && ex.n <= 6)) out.push('de 2 à 6 questions');
+        if (ex.kind === 'stack' && !str(ex.he)) out.push('mot du dessus');
+        if (ex.kind === 'slots' && !list(ex.chips, 2)) out.push('au moins deux mots');
+        if (ex.kind === 'order' && !list(ex.items, 1)) out.push('au moins un élément');
+        if (ex.kind === 'timeline' && !(list(ex.years, 2) && ex.years.length <= 4)) out.push('de 2 à 4 années');
+        if (ex.kind === 'book' && !str(ex.range)) out.push('dates du récit');
+        if (['dots', 'stack', 'bars', 'map', 'wheel'].indexOf(ex.kind) >= 0 && !str(ex.q)) out.push('légende');
+        return out;
+    }
+
     var BY_ID = {};
     GAMES.forEach(function (g) { BY_ID[g.id] = g; });
 
@@ -74,5 +137,5 @@
         return GAMES.filter(function (g) { return g.section === sectionId && g.home !== false; });
     }
 
-    return { SECTIONS: SECTIONS, GAMES: GAMES, byId: byId, domains: domains, inSection: inSection };
+    return { SECTIONS: SECTIONS, GAMES: GAMES, byId: byId, domains: domains, inSection: inSection, exampleProblems: exampleProblems };
 }));

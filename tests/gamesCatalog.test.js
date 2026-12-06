@@ -88,3 +88,20 @@ test('plans d\'écran : pièces connues, fonctions appelées par les boutons dé
 test('plans d\'écran : plus aucun de ces écrans n\'est écrit à la main dans index.html', () => {
     C.GAMES.filter(g => g.screen).forEach(g => assert.ok(!html.includes('id="screen-' + g.id + '"'), g.id + ' : écran en double dans index.html'));
 });
+
+test('catalogue : chaque jeu de l\'onglet « Jouer » a un exemple valide (sauf Le Chemin, qui a son bandeau)', () => {
+    C.GAMES.filter(g => g.home !== false && g.section !== 'chemin').forEach(g => {
+        assert.deepStrictEqual(C.exampleProblems(g.ex), [], g.id + ' : exemple');
+    });
+    assert.ok(C.exampleProblems({ kind: 'choice', q: 'Q', chips: ['a', 'b'], ok: 2 }).length, 'bonne réponse hors des choix');
+    assert.ok(C.exampleProblems({ kind: 'inconnu' }).length, 'type inconnu');
+    assert.ok(C.exampleProblems(null).length, 'pas d\'exemple');
+});
+
+test('accueil : les frises, les récits et la progression ont aussi leur exemple', () => {
+    const src = fs.readFileSync(path.join(root, 'js', 'app', 'home.js'), 'utf8');
+    ['frCivile', 'frHebraique', 'frHassidisme', 'frIsrael', 'reBarKokhba', 'reEspagne', 'reDreyfus', 're1948', 'progress'].forEach(id => {
+        const line = src.split('\n').find(l => new RegExp('^\\s*' + id + ': \\{').test(l));
+        assert.ok(line && /\bex: \{/.test(line), id + ' : pas d\'exemple dans HOME_ENTRIES');
+    });
+});
