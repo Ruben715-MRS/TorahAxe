@@ -512,13 +512,19 @@ test('chasse à la lettre : quatre cases de la lettre, les autres sont ses voisi
     assert.deepStrictEqual(L.answer(h2, 2), ['wrong']);
 });
 
-test('jeu « Les mots » : écrire, recopier le Rachi, assembler, lecture éclair', () => {
+test('jeu « Les mots » : écrire, recopier le Rachi ou le manuscrit, assembler, lecture éclair', () => {
     ['sefarade', 'ashkenaze'].forEach(rite => {
         for (let seed = 1; seed <= 12; seed++) {
             const g = L.createGame({ mode: 'mots', rite, rng: seeded(seed) });
-            assert.strictEqual(g.questions.length, 8);
+            assert.strictEqual(g.questions.length, 10);
             const types = g.questions.map(q => q.type);
             assert.ok(types.includes('type') && types.includes('build') && types.includes('flash'));
+            // Deux mots Rachi et deux mots manuscrits, tirés de leurs propres listes.
+            assert.strictEqual(g.questions.filter(q => q.type === 'type' && q.rashi && !q.cursive).length, 2);
+            const cursiveQs = g.questions.filter(q => q.type === 'type' && q.cursive);
+            assert.strictEqual(cursiveQs.length, 2);
+            cursiveQs.forEach(q => assert.ok(q.rashi && L.CURSIVE_WORDS.some(w => w.he === q.he), q.he));
+            g.questions.filter(q => q.type === 'type' && q.rashi && !q.cursive).forEach(q => assert.ok(L.RASHI_WORDS.some(w => w.he === q.he), q.he));
             g.questions.forEach(q => {
                 if (q.type === 'type') {
                     assert.ok(q.he.length >= 2 && q.he.length <= 5 && !q.he.includes(' '));
@@ -547,11 +553,11 @@ test('jeu « Les mots » : écrire, recopier le Rachi, assembler, lecture éclai
     // Les mots Rachi à recopier : un seul mot, lettres carrées identiques.
     const rt = L.createGame({ mode: 'mots', rng: seeded(3) }).questions.filter(q => q.rashi);
     assert.ok(rt.length >= 1);
-    rt.forEach(q => assert.ok(L.RASHI_WORDS.some(w => w.he === q.he)));
+    rt.forEach(q => assert.ok((q.cursive ? L.CURSIVE_WORDS : L.RASHI_WORDS).some(w => w.he === q.he)));
     // Le score : 100 points par manche, quel que soit le format.
     const g = L.createGame({ mode: 'mots', rng: seeded(9) });
     g.questions.forEach(() => { assert.deepStrictEqual(L.answer(g, 0), ['right']); L.next(g); });
-    assert.strictEqual(g.score, 800);
+    assert.strictEqual(g.score, 1000);
     const w = L.createGame({ mode: 'mots', rng: seeded(9) });
     assert.deepStrictEqual(L.answer(w, 1), ['wrong']);
 });

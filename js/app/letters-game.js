@@ -53,8 +53,8 @@ function letgameRender() {
     board.className = 'let-board';
     document.getElementById('letgame-feedback').classList.add('hidden');
     if (q.type === 'type') {
-        // Un mot à écrire : sa lecture et sa traduction (ou le mot en Rachi) au-dessus du clavier.
-        const prompt = q.rashi ? LettersUI.he('p', 'let-word is-rashi', q.he) : LettersUI.el('p', 'let-prompt', t('letgame.type_prompt', { tr: q.tr, fr: q.fr, n: q.he.length }));
+        // Un mot à écrire : sa lecture et sa traduction (ou le mot en Rachi ou en manuscrit) au-dessus du clavier.
+        const prompt = q.rashi ? LettersUI.he('p', 'let-word ' + (q.cursive ? 'is-cursive' : 'is-rashi'), q.he) : LettersUI.el('p', 'let-prompt', t('letgame.type_prompt', { tr: q.tr, fr: q.fr, n: q.he.length }));
         LettersUI.typeBoard(board, { prompt: prompt, length: q.he.length, keys: q.keys, onDone: (typed, slots) => {
             const right = LettersCore.checkTyped(q, typed);
             slots.classList.add(right ? 'is-right' : 'is-wrong');

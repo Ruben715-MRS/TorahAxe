@@ -630,7 +630,7 @@
 
     // --- Les jeux --------------------------------------------------------------------------------------------------------------------------------
     // Deux niveaux de lettres : les 18 premières (leçons 1 à 3) ou toutes (22 lettres et les 5 finales). Les modes « syllabes », « rachi », « manuscrit » et « mots » ont leur propre matière et n'ont pas de niveau.
-    // Sept formats de manche : l'intrus (odd), les paires (pairs), la chasse à la lettre (hunt), écrire un mot au clavier (type, rtype : d'après un mot Rachi), assembler un mot syllabe par
+    // Sept formats de manche : l'intrus (odd), les paires (pairs), la chasse à la lettre (hunt), écrire un mot au clavier (type, rtype : d'après un mot Rachi, ctype : d'après un mot manuscrit), assembler un mot syllabe par
     // syllabe (build) et la lecture éclair (flash).
     var LEVELS = ['debut', 'toutes'];
     var MODES = ['all', 'paires', 'intrus', 'syllabes', 'rachi', 'manuscrit', 'mots'];
@@ -646,7 +646,7 @@
         syllabes: ['odd', 'pairs', 'odd', 'odd', 'pairs', 'odd', 'pairs', 'odd'],
         rachi: ['odd', 'pairs', 'odd', 'odd', 'pairs', 'odd', 'pairs', 'odd'],
         manuscrit: ['odd', 'pairs', 'odd', 'odd', 'pairs', 'odd', 'pairs', 'odd'],
-        mots: ['type', 'build', 'flash', 'type', 'build', 'rtype', 'flash', 'rtype']
+        mots: ['type', 'build', 'flash', 'type', 'build', 'rtype', 'flash', 'rtype', 'ctype', 'ctype']
     };
 
     function poolOf(level) { return level === 'toutes' ? LETTERS.slice() : lettersUpTo(3); }
@@ -772,13 +772,17 @@
         return { type: 'type', id: 't' + w.he, he: w.he, tr: wordTr(w, rite), fr: w.fr, keys: KEYBOARD, options: [0, 1], answer: 0 };
     }
 
-    // Recopier en lettres carrées un mot écrit en Rachi (un seul mot : ceux des leçons 10 à 13, et « Israël »).
-    function qRashiType(used, rite, rng) {
-        var pool = RASHI_WORDS.filter(function (w) { return w.he.indexOf(' ') < 0 && w.he.length >= 2 && w.he.length <= 5 && !used[w.he]; });
+    // Recopier en lettres carrées un mot écrit en Rachi (un seul mot : ceux des leçons 10 à 13, et « Israël »), ou en écriture manuscrite (S = SCRIPT_CURSIVE : les mots des leçons 15 à 18).
+    function qRashiType(used, rite, rng, S) {
+        S = S || SCRIPT_RASHI;
+        var cursive = S === SCRIPT_CURSIVE;
+        var pool = S.words.filter(function (w) { return w.he.indexOf(' ') < 0 && w.he.length >= 2 && w.he.length <= 5 && !used[w.he]; });
         var w = Quiz.shuffle(pool, rng)[0];
         if (!w) return null;
         used[w.he] = true;
-        return { type: 'type', rashi: true, id: 'rt' + w.he, he: w.he, tr: wordTr(w, rite), fr: w.fr, keys: KEYBOARD, options: [0, 1], answer: 0 };
+        var q = { type: 'type', rashi: true, id: (cursive ? 'ct' : 'rt') + w.he, he: w.he, tr: wordTr(w, rite), fr: w.fr, keys: KEYBOARD, options: [0, 1], answer: 0 };
+        if (cursive) q.cursive = true;
+        return q;
     }
 
     // Remettre dans l'ordre les syllabes d'un mot, d'après sa lecture. `parts` est déjà mélangé (jamais dans l'ordre) ; `order` : la place de chaque morceau dans le mot.
@@ -817,7 +821,7 @@
         var pool = poolOf(level);
         var usedOdd = {};
         var usedPairs = {};
-        var usedWords = { type: {}, rtype: {}, build: {}, flash: {}, hunt: {} };
+        var usedWords = { type: {}, rtype: {}, ctype: {}, build: {}, flash: {}, hunt: {} };
         var out = [];
         Quiz.shuffle(PLANS[mode] || PLANS.all, rng).forEach(function (type) {
             var q;
@@ -825,7 +829,7 @@
             else if (mode === 'rachi') q = type === 'odd' ? qRashiOdd(usedOdd, rng) : qRashiPairs(usedPairs, rng);
             else if (mode === 'manuscrit') q = type === 'odd' ? qRashiOdd(usedOdd, rng, SCRIPT_CURSIVE) : qRashiPairs(usedPairs, rng, SCRIPT_CURSIVE);
             else if (type === 'hunt') q = qHunt(pool, usedWords.hunt, rite, rng);
-            else if (mode === 'mots') q = type === 'type' ? qType(usedWords.type, rite, rng) : type === 'rtype' ? qRashiType(usedWords.rtype, rite, rng) : type === 'build' ? qBuild(usedWords.build, rite, rng) : qFlash(usedWords.flash, rite, rng);
+            else if (mode === 'mots') q = type === 'type' ? qType(usedWords.type, rite, rng) : type === 'rtype' ? qRashiType(usedWords.rtype, rite, rng) : type === 'ctype' ? qRashiType(usedWords.ctype, rite, rng, SCRIPT_CURSIVE) : type === 'build' ? qBuild(usedWords.build, rite, rng) : qFlash(usedWords.flash, rite, rng);
             else q = type === 'odd' ? qOdd(pool, usedOdd, rng) : qPairs(pool, usedPairs, rite, rng);
             if (q) out.push(q);
         });
