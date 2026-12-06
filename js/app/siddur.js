@@ -3718,7 +3718,7 @@ function sdRenderSection(section) {
             i++; continue;
         }
         // Roch 'Hodech : le texte de la lecture (Pin'has, 4 montées) est remplacé par le bouton « Lecture de la Torah », comme à Chaharit du lundi et du jeudi.
-        if (section.id === 'rh-hallel' && !byHeader[i] && /^וידבר יהוה אל משה לאמר צו את בני ישראל/.test(bares[i])) {
+        if (SiddurCore.parseRangeId(section.id).base === 'rh-hallel' && !byHeader[i] && /^וידבר יהוה אל משה לאמר צו את בני ישראל/.test(bares[i])) {
             out.appendChild(sdReadingButton());
             i++; continue;
         }

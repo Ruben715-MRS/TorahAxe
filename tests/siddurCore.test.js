@@ -124,9 +124,13 @@ test("Roch 'Hodech : Chaharit suit l'ordre du livre (Hallel, Torah, Moussaf, Bar
     const rc = S2.officeFor('chacharit', group, ['rc'], OFFICE_ALL).ids;
     const cut = rc.indexOf('chacharit-amida');
     assert.deepStrictEqual(rc.slice(0, cut + 1), group.slice(0, group.indexOf('chacharit-amida') + 1));       // la semaine jusqu'à l'Amida
-    assert.deepStrictEqual(rc.slice(cut + 1, cut + 10), S2.RC_SECTIONS);                                         // puis Roch 'Hodech, dans l'ordre
-    assert.deepStrictEqual(rc.slice(cut + 10), ['chacharit-treize-principes', 'chacharit-dix-souvenirs']);       // puis la fin habituelle
+    assert.deepStrictEqual(rc.slice(cut + 1, cut + 1 + S2.RC_SECTIONS.length), S2.RC_SECTIONS);                                         // puis Roch 'Hodech, dans l'ordre
+    assert.deepStrictEqual(rc.slice(cut + 1 + S2.RC_SECTIONS.length), ['chacharit-treize-principes', 'chacharit-dix-souvenirs']);       // puis la fin habituelle
     ['chacharit-vidoui', 'chacharit-tora', 'chacharit-achre', 'chacharit-ouva-letsion', 'chacharit-chir-chel-yom', 'chacharit-qave', 'chacharit-alenou'].forEach(id => assert.ok(!rc.includes(id), id));
+    // « Lecture de la Torah » : un onglet à part, juste après « Hallel », qui commence à « Avant de sortir le rouleau »
+    assert.strictEqual(rc[rc.indexOf('rh-hallel') + 1], 'rh-hallel@34-');
+    assert.strictEqual(S2.RANGE_NAMES['rh-hallel@34-'].fr, 'Lecture de la Torah');
+    assert.deepStrictEqual(S2.officeFor('chacharit', group, ['rc'], OFFICE_ALL).trim, { 'rh-hallel': S2.HALLEL_TAIL_FROM });
     // sans une section du livre : on garde l'office de la semaine
     assert.deepStrictEqual(S2.officeFor('chacharit', group, ['rc'], ['chacharit-amida']).ids, group);
 });

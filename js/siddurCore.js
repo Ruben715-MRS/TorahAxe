@@ -443,7 +443,7 @@
     // propres offices : aucune occasion n'est rendue ces jours-là.
     var OCCASIONS = ['rc', 'hanouka', 'pourim', 'chPesach', 'chSukkot'];
     var OCC_HE = { rc: 'ראש חודש', hanouka: 'חנוכה', pourim: 'פורים', chPesach: 'חול המועד פסח', chSukkot: 'חול המועד סוכות' };
-    var RC_SECTIONS = ['rh-ordre', 'rh-hallel', 'rh-ouva-letsion', 'rh-chir-chel-yom', 'rh-moussaf', 'rh-barkhi-nafchi', 'rh-qave', 'rh-ketoret', 'rh-alenou'];
+    var RC_SECTIONS = ['rh-ordre', 'rh-hallel', 'rh-hallel@34-', 'rh-ouva-letsion', 'rh-chir-chel-yom', 'rh-moussaf', 'rh-barkhi-nafchi', 'rh-qave', 'rh-ketoret', 'rh-alenou'];
     var KEEP_AFTER = ['chacharit-treize-principes', 'chacharit-dix-souvenirs'];
     // Les sections « Hallel » du livre se terminent par la sortie du rouleau et la lecture de Roch 'Hodech (Pin'has) : à partir de ce segment, on ne les montre pas
     // quand l'occasion a sa propre lecture (Hanouka, 'Hol haMoed).
@@ -497,13 +497,14 @@
         if (cut < 0) return null;
         var head = ids.slice(0, cut + 1), tail = ids.slice(cut + 1);
         var without = function (list, drop) { return list.filter(function (x) { return drop.indexOf(x) < 0; }); };
-        var all = function (list) { return list.every(has); };
+        var all = function (list) { return list.every(function (id) { return has(parseRangeId(id).base); }); };
         var keep = tail.filter(function (id) { return KEEP_AFTER.indexOf(id) >= 0; });
         var has_ = function (o) { return occ.indexOf(o) >= 0; };
         if (has_('rc')) {
             var rc = RC_SECTIONS.slice();
             // la lecture de Hanouka (les Nessiim) n'est plus une section de l'office : elle est dans la feuille « Lecture de la Torah », avec le choix du jour
-            return all(rc) ? { ids: head.concat(rc, keep), trim: {} } : null;
+            var trimR = {}; trimR['rh-hallel'] = HALLEL_TAIL_FROM;      // l'onglet « Hallel » s'arrête avant la sortie du rouleau, qui ouvre l'onglet « Lecture de la Torah »
+            return all(rc) ? { ids: head.concat(rc, keep), trim: trimR } : null;
         }
         if (has_('hanouka')) {
             var han = ['rh-hallel', 'chacharit-tora'];     // la lecture de Hanouka est dans la feuille du bouton « Lecture de la Torah »
@@ -583,6 +584,7 @@
         chemini: { fr: 'Chémini Atséret', he: 'שמיני עצרת' }, simhat: { fr: 'Sim\'hat Torah', he: 'שמחת תורה' }
     };
     var RANGE_NAMES = {
+        'rh-hallel@34-': { fr: 'Lecture de la Torah', he: 'קריאת התורה' },
         'chabbat-ch-psaumes@8-': { fr: 'Psaumes du Chabbat (suite)', he: 'שחרית של שבת (המשך)' },
         'chabbat-arvit-chema@13-': { fr: 'Chéma et ses bénédictions (fin)', he: 'ק"ש וברכותיה (סיום)' },
         'regalim-mizmor-chemini@3-4': { fr: 'Éllé moadé (après Hachkivénou)', he: 'אלה מועדי' }
