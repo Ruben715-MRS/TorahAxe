@@ -20,7 +20,7 @@ const GROUPS = {
     'reveil': 'Au réveil', 'chacharit': 'Chaharit (jours de semaine)', 'minha': 'Minha (jours de semaine)', 'arvit': 'Arvit (jours de semaine)',
     'rituels': 'Omer, lune, coucher', 'repas': 'Après les repas et bénédictions',
     'chabbat-accueil': 'Accueil de Chabbat', 'chabbat-arvit': 'Arvit du vendredi soir', 'chabbat-soir': 'Kiddouch et repas du vendredi soir',
-    'chabbat-chacharit': 'Cha\'harit du Chabbat', 'chabbat-moussaf': 'Moussaf du Chabbat', 'chabbat-seouda-2': 'Kiddouch et repas du matin',
+    'chabbat-chacharit': 'Chaharit du Chabbat', 'chabbat-moussaf': 'Moussaf du Chabbat', 'chabbat-seouda-2': 'Kiddouch et repas du matin',
     'chabbat-minha': 'Min\'ha du Chabbat', 'chabbat-seouda-3': 'Troisième repas', 'motsei-chabbat': 'Havdala et samedi soir',
     'roch-hodech': 'Roch \'Hodesh', 'regalim': 'Les trois fêtes (Pessa\'h, Chavouot, Souccot)', 'hol-hamoed': '\'Hol haMoed (Pessah, Souccot)',
     'temps': 'Hanouka, Pourim, Nissan', 'jeunes': 'Jeûnes et deuil', 'divers': 'Bénédictions et prières diverses'

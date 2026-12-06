@@ -5,7 +5,7 @@ const path = require('path');
 const DIR = path.join(__dirname, '..', 'data', 'siddur');
 
 // Les offices de Tich'a BeAv avec les Kinot (scripts/build_tichabav_kinot.py) : trois groupes, chaque section existe, en hébreu, sans balise inconnue du Siddour.
-test("Tich'a BeAv : Arvit, Cha'harit et Min'ha, chaque passage présent et lisible", () => {
+test("Tich'a BeAv : Arvit, Chaharit et Min'ha, chaque passage présent et lisible", () => {
     const index = JSON.parse(fs.readFileSync(path.join(DIR, 'index.json'), 'utf8'));
     ['tichabav-arvit', 'tichabav-chacharit', 'tichabav-minha'].forEach(id => {
         const g = index.groups.find(x => x.id === id);

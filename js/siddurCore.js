@@ -467,7 +467,7 @@
     // Un jour de Roch 'Hodech qui n'est ni Chabbat ni jour de fête.
     function isRoshChodeshWeekday(ctx) { return occasionsOf(ctx).indexOf('rc') >= 0; }
 
-    // Les offices de Chabbat un Chabbat d'occasion. Le livre annonce le Hallel dans l'Amida de Cha'harit (« en Chabbat Roch 'Hodech, 'Hol haMoed ou Hanouka, on dit ici le Hallel, avant le Kaddich »)
+    // Les offices de Chabbat un Chabbat d'occasion. Le livre annonce le Hallel dans l'Amida de Chaharit (« en Chabbat Roch 'Hodech, 'Hol haMoed ou Hanouka, on dit ici le Hallel, avant le Kaddich »)
     // sans en donner le texte : on le met après l'Amida (sans la sortie du rouleau de Roch 'Hodech qui le suit, la Torah de Chabbat étant celle du livre). À Hanouka, les lectures du
     // second rouleau suivent celle de Chabbat. Au Moussaf de 'Hol haMoed, le mizmor de la fête suit l'Amida.
     function shabbatOfficeFor(group, ids, occ, has) {
@@ -483,7 +483,7 @@
         return { ids: out, trim: trim };
     }
 
-    // Les sections de Cha'harit de l'office du jour ; null si le livre n'a pas de quoi composer l'office (on garde alors celui de la semaine).
+    // Les sections de Chaharit de l'office du jour ; null si le livre n'a pas de quoi composer l'office (on garde alors celui de la semaine).
     function chacharitFor(ids, occ, has) {
         var cut = ids.indexOf('chacharit-amida');
         if (cut < 0) return null;

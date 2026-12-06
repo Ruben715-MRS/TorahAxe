@@ -118,7 +118,7 @@ test('officeFor : un jour ordinaire, les sections de la semaine telles quelles',
     ['chacharit', 'minha', 'arvit'].forEach(b => assert.deepStrictEqual(S2.officeFor(b, officeIds(b), [], OFFICE_ALL), { ids: officeIds(b), trim: {} }));
 });
 
-test("Roch 'Hodech : Cha'harit suit l'ordre du livre (Hallel, Torah, Moussaf, Barkhi nafchi…)", () => {
+test("Roch 'Hodech : Chaharit suit l'ordre du livre (Hallel, Torah, Moussaf, Barkhi nafchi…)", () => {
     const S2 = require('../js/siddurCore.js');
     const group = officeIds('chacharit');
     const rc = S2.officeFor('chacharit', group, ['rc'], OFFICE_ALL).ids;
@@ -199,7 +199,7 @@ test("Chabbat d'occasion : shabbatOccasionsOf (Chabbat Roch 'Hodech, Hanouka, 'H
     assert.deepStrictEqual(S2.shabbatOccasionsOf(null), []);
 });
 
-test("Chabbat d'occasion : Hallel après l'Amida de Cha'harit, lectures de Hanouka après la Torah, mizmor au Moussaf de 'Hol haMoed", () => {
+test("Chabbat d'occasion : Hallel après l'Amida de Chaharit, lectures de Hanouka après la Torah, mizmor au Moussaf de 'Hol haMoed", () => {
     const S2 = require('../js/siddurCore.js');
     const ch = officeIds('chabbat-chacharit');
     const han = S2.officeFor('chabbat-chacharit', ch, ['hanouka'], OFFICE_ALL);
@@ -423,7 +423,7 @@ test('Yom Tov : chaque office se compose de sections du livre, tranches comprise
 test('Yom Tov : la place du mizmor de la fête et d\'« Éllé moadé », comme le dit le livre', () => {
     const c = S.contextFor(F(2027, 4, 22), false);
     const ch = S.yomTovOffice('chacharit', c);
-    // Cha'harit : après « Yochev bessèter » (segment 6 des psaumes du Chabbat), donc la consigne (7) puis le mizmor, puis la suite des psaumes.
+    // Chaharit : après « Yochev bessèter » (segment 6 des psaumes du Chabbat), donc la consigne (7) puis le mizmor, puis la suite des psaumes.
     assert.deepStrictEqual(ch.ids.slice(0, 3), ['chabbat-ch-psaumes', 'regalim-mizmor-pessah@0-2', 'chabbat-ch-psaumes@8-']);
     assert.strictEqual(ch.trim['chabbat-ch-psaumes'], 8);
     const psaumes = JSON.parse(fs.readFileSync(__dirname + '/../data/siddur/chabbat-ch-psaumes.json', 'utf8')).segments;

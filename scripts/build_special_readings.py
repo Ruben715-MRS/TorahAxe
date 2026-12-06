@@ -52,7 +52,7 @@ def tup(a): return [a[1], a[2], a[3], a[4], a[5]]
 #  - shabbat : clé Hebcal du découpage en sept montées quand la fête tombe un Chabbat ;
 #  - notes : phrases du livre (notes 1 à 4 du tableau) ou précisions.
 # ----------------------------------------------------------------------------------------------------------------------------------------
-FAST_NOTE = "On lit la Torah à Cha'harit et à Min'ha, mais la haftara n'est lue qu'à Min'ha."
+FAST_NOTE = "On lit la Torah à Chaharit et à Min'ha, mais la haftara n'est lue qu'à Min'ha."
 CHM_SOUCCOT = "La quatrième montée reprend le début de la lecture, comme l'usage le veut pour un jour de 'Hol HaMoèd."
 ISAIE_55 = ['Isaïe 55:6-56:8']
 FAST = {'torah': [{'r': ['Ex 32:11-14', 'Ex 34:1-10'], 'hc': 'Fast Day (Morning)'}]}
@@ -74,7 +74,7 @@ SPECIAL = [
      'maftir': [{'r': 'Nbr 29:1-6'}], 'haftara': ['Jérémie 31:1-19']},
     {'id': 'guedalia', 'g': 'tichri', 'fr': 'Jeûne de Guédalia', 'he': 'צום גדליה',
      'torah': FAST['torah'], 'maftir': [], 'haftara': ISAIE_55, 'notes': [FAST_NOTE]},
-    {'id': 'kippour-cha', 'g': 'tichri', 'fr': "Yom Kippour, Cha'harit", 'he': 'יום כיפור',
+    {'id': 'kippour-cha', 'g': 'tichri', 'fr': "Yom Kippour, Chaharit", 'he': 'יום כיפור',
      'torah': [{'r': ['Lev 16:1-34'], 'hc': 'Yom Kippur', 'shabbat': 'Yom Kippur (on Shabbat)'}],
      'maftir': [{'r': 'Nbr 29:7-11'}], 'haftara': ['Isaïe 57:14-58:14']},
     {'id': 'kippour-min', 'g': 'tichri', 'fr': "Yom Kippour, Min'ha", 'he': 'יום כיפור',
@@ -200,7 +200,7 @@ SPECIAL = [
     # --- 17 Tamouz et Ticha BeAv ----------------------------------------------------------------------------------------------------
     {'id': 'tamouz-17', 'g': 'ete', 'fr': '17 Tamouz', 'he': 'י״ז בתמוז',
      'torah': FAST['torah'], 'maftir': [], 'haftara': ISAIE_55, 'notes': [FAST_NOTE]},
-    {'id': 'ticha-beav-cha', 'g': 'ete', 'fr': "Ticha BeAv, Cha'harit", 'he': 'תשעה באב',
+    {'id': 'ticha-beav-cha', 'g': 'ete', 'fr': "Ticha BeAv, Chaharit", 'he': 'תשעה באב',
      'torah': [{'r': ['Deut 4:25-40'], 'hc': "Tish'a B'Av"}], 'maftir': [], 'haftara': ['Jérémie 8:13-9:23']},
     {'id': 'ticha-beav-min', 'g': 'ete', 'fr': "Ticha BeAv, Min'ha", 'he': 'תשעה באב',
      'torah': FAST['torah'], 'maftir': [], 'haftara': ISAIE_55},

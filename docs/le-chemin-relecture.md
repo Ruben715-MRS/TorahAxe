@@ -272,7 +272,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
    - Source : Siddour Edot haMizra’h (Birkhot ha-Cha’har) · réponse selon l’usage séfarade
 49. **Que faut-il faire avant d’étudier la Torah le matin ?** `r-birkhot-7`
    - Réponse attendue : Dire les bénédictions de la Torah
-   - Autres réponses proposées (fausses) : Manger quelque chose de léger ; Mettre les téfilines et le talith ; Attendre la prière de Cha’harit
+   - Autres réponses proposées (fausses) : Manger quelque chose de léger ; Mettre les téfilines et le talith ; Attendre la prière de Chaharit
    - Explication affichée : Même lire un verset ou enseigner une loi demande d’avoir dit d’abord les bénédictions de la Torah.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 47
 50. **Les femmes disent-elles les bénédictions de la Torah ?** `r-birkhot-9`
@@ -411,8 +411,8 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 ### La prière · niveau 1 : Les trois prières
 
 74. **Quelles sont les trois prières de chaque jour ?** `pr-trois-1`
-   - Réponse attendue : Cha’harit, Min’ha, Arvit
-   - Autres réponses proposées (fausses) : Cha’harit, Moussaf, Né’ila ; Min’ha, Arvit, Seli’hot ; Hallel, Chéma, Amida
+   - Réponse attendue : Chaharit, Min’ha, Arvit
+   - Autres réponses proposées (fausses) : Chaharit, Moussaf, Né’ila ; Min’ha, Arvit, Seli’hot ; Hallel, Chéma, Amida
    - Explication affichée : Le matin, l’après-midi et le soir. Le Chabbat, les fêtes et Roch ’Hodech, on ajoute Moussaf ; à Kippour, Né’ila.
    - Source : Berakhot 26b ; Choulhan Aroukh, Ora’h ’Haïm 89, 232 et 235
 75. **Selon le Talmud, qui a institué chacune des trois prières ?** `pr-trois-2`
@@ -420,7 +420,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
    - Autres réponses proposées (fausses) : Moché les trois ; David le matin, Chlomo l’après-midi, Ezra le soir ; Les hommes de la Grande Assemblée, sans lien avec les Patriarches
    - Explication affichée : Le Talmud donne aussi une autre raison : les prières correspondent aux sacrifices quotidiens du Temple. Les deux explications se complètent.
    - Source : Berakhot 26b
-76. **Jusqu’à quand peut-on dire la Amida de Cha’harit ?** `pr-trois-3`
+76. **Jusqu’à quand peut-on dire la Amida de Chaharit ?** `pr-trois-3`
    - Réponse attendue : Jusqu’à la fin de la 4e heure
    - Autres réponses proposées (fausses) : Jusqu’à midi pile, en toute saison ; Jusqu’au coucher du soleil ; Jusqu’au lever du soleil seulement
    - Explication affichée : L’idéal est de prier au lever du soleil (vatikin). La limite est la fin de la quatrième heure ; l’écran Zmanim donne l’heure du jour. Après, et jusqu’à midi, on peut encore prier, sans avoir le mérite de la prière en son temps.
@@ -1477,7 +1477,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 266. **Combien de prières dit-on le jour de Kippour ?** `ti-kippour-2`
    - Réponse attendue : Cinq
    - Autres réponses proposées (fausses) : Trois ; Quatre ; Sept
-   - Explication affichée : Arvit (avec Kol Nidré), Cha’harit, Moussaf, Min’ha et Né’ila, la prière de la « fermeture des portes ».
+   - Explication affichée : Arvit (avec Kol Nidré), Chaharit, Moussaf, Min’ha et Né’ila, la prière de la « fermeture des portes ».
    - Source : Yoma 87b ; Choulhan Aroukh, Ora’h ’Haïm 623
 267. **Que fait-on au moment de Kol Nidré ?** `ti-kippour-3`
    - Réponse attendue : On annule les vœux
@@ -2624,7 +2624,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
    - Source : Choulhan Aroukh, Ora’h ’Haïm 559:3
 476. **Quand met-on les téfilines le 9 Av ?** `j-9av-6`
    - Réponse attendue : À Min’ha
-   - Autres réponses proposées (fausses) : À Cha’harit ; Le soir ; On ne les met pas
+   - Autres réponses proposées (fausses) : À Chaharit ; Le soir ; On ne les met pas
    - Explication affichée : Les téfilines sont appelées « parure » : le matin, en plein deuil, on ne les met pas ; on les met pour Min’ha.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 555:1
 477. **Le 9 Av tombe un Chabbat. Que fait-on ?** `j-9av-7`
@@ -3302,8 +3302,8 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### La prière · niveau 1 : Les trois prières `priere-1`
 
-- Cha’harit, Min’ha, Arvit : instituées par Avraham, Its’hak et Ya’akov, à la place des sacrifices quotidiens.
-- Cha’harit jusqu’à la fin de la 4e heure ; Min’ha avant le coucher du soleil (a posteriori, jusqu’à environ 13 min 30 après).
+- Chaharit, Min’ha, Arvit : instituées par Avraham, Its’hak et Ya’akov, à la place des sacrifices quotidiens.
+- Chaharit jusqu’à la fin de la 4e heure ; Min’ha avant le coucher du soleil (a posteriori, jusqu’à environ 13 min 30 après).
 - Prier avec un minyan, tourné vers Jérusalem. Une Amida manquée se compense à la suivante.
 - *Source : Berakhot 26b ; Choulhan Aroukh, Ora’h ’Haïm 89 à 108 et 233*
 
@@ -3331,13 +3331,13 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 ### La prière · niveau 5 : La prière des femmes `priere-5`
 
 - Les femmes doivent prier : la prière est une demande de miséricorde.
-- Usage séfarade : Cha’harit et Min’ha ; au minimum, bénédictions du matin, de la Torah et la Amida ; le premier verset du Chéma.
+- Usage séfarade : Chaharit et Min’ha ; au minimum, bénédictions du matin, de la Torah et la Amida ; le premier verset du Chéma.
 - ’Hanna, modèle de la prière à voix basse ; « ché’assani kirtsono » sans le Nom divin.
 - *Source : Berakhot 20b et 31a ; Choulhan Aroukh, Ora’h ’Haïm 70 et 106*
 
 ### Les Patriarches et la prière · niveau 1 : Les Patriarches en prière `ile-patriarches-1`
 
-- Avraham « se leva de bon matin » (Cha’harit), Its’hak « médita dans les champs » (Min’ha), Ya’akov « rencontra l’endroit » (Arvit).
+- Avraham « se leva de bon matin » (Chaharit), Its’hak « médita dans les champs » (Min’ha), Ya’akov « rencontra l’endroit » (Arvit).
 - Avraham plaide pour Sodome jusqu’à dix justes.
 - *Source : Béréchit 18, 19, 24 et 28 ; Berakhot 26b*
 

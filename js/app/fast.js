@@ -120,7 +120,7 @@ function fastOpenEikha() {
 }
 
 // Le 9 Av : l'office du moment, avec les Kinot séfarades (data/siddur/tichabav-*.json, scripts/build_tichabav_kinot.py).
-//  la veille au soir et la nuit : Arvit et Kinot ; de l'aube à midi (hatsot, jusqu'où l'on dit les Kinot) : Cha'harit et Kinot ; ensuite : Min'ha.
+//  la veille au soir et la nuit : Arvit et Kinot ; de l'aube à midi (hatsot, jusqu'où l'on dit les Kinot) : Chaharit et Kinot ; ensuite : Min'ha.
 function kinotOfficeNow(s) {
     if (s.fixed > s.today) return 'arvit';
     try {

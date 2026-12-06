@@ -46,7 +46,7 @@ const GROUPS = [
         ['chabbat-seouda-1', 'Premier repas', ['Shabbat Evening', 'First Meal']],
         ['chabbat-zohar-seouda-1', 'Zohar du premier repas', ['Shabbat Evening', 'Zohar']]
     ] },
-    { id: 'chabbat-chacharit', fr: 'Cha\'harit du Chabbat', sections: [
+    { id: 'chabbat-chacharit', fr: 'Chaharit du Chabbat', sections: [
         ['chabbat-ch-psaumes', 'Psaumes du Chabbat', ['Shabbat Shacharit', 'Psalms for Shabbat']],
         ['chabbat-ch-pessoukei', 'Pessoukei dézimra', ['Shabbat Shacharit', 'Pesukei D\'Zimra']],
         ['chabbat-ch-chema', 'Chéma et ses bénédictions', ['Shabbat Shacharit', 'The Shema']],

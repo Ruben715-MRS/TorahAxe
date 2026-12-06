@@ -382,7 +382,7 @@ function sdShabbatContext(ctx) {
     return SiddurCore.contextFor(fixed, ctx.israel);
 }
 
-// L'office à dire maintenant. En semaine : Cha'harit, Min'ha ou Arvit. Le Chabbat (jour hébraïque, du vendredi soir au samedi avant la nuit) : ceux de Chabbat.
+// L'office à dire maintenant. En semaine : Chaharit, Min'ha ou Arvit. Le Chabbat (jour hébraïque, du vendredi soir au samedi avant la nuit) : ceux de Chabbat.
 // { base (chacharit | minha | arvit : pour les horaires), group (le groupe du siddour), title, he, shabbat }, ou null sans lieu.
 // Le service de Chabbat. Un Chabbat d'occasion (Roch 'Hodech, Hanouka, 'Hol haMoed), le nom sur plusieurs lignes : « Chaharit de » / « Chabbat » / « Hanouka ».
 function sdShabbatService(base, group, fr, he) {
@@ -410,7 +410,7 @@ function sdYtContext(base) {
     return null;
 }
 
-// Un office de Yom Tov tel que la carte « À cette heure » le montre : « Cha'harit de Pessa'h ».
+// Un office de Yom Tov tel que la carte « À cette heure » le montre : « Chaharit de Pessa'h ».
 function sdYtService(base, ctx) {
     const name = SiddurCore.yomTovName(ctx);
     return { base: base, group: 'yt-' + base, title: t('tools.sd_p_' + base) + ' de\u00a0' + name.fr, he: SD_HE_PRAYER[base] + ' של ' + name.he, shabbat: false, yomTov: true };
@@ -435,7 +435,7 @@ function sdCurrentService(prayerBase) {
         };
     }
     if (sdCtx.flags.shabbat && !sdCtx.flags.yomTov) {
-        const map = { chacharit: ['chabbat-chacharit', 'Cha\'harit', 'שחרית'], minha: ['chabbat-minha', 'Min\'ha', 'מנחה'], arvit: ['chabbat-arvit', 'Arvit', 'ערבית'] };
+        const map = { chacharit: ['chabbat-chacharit', 'Chaharit', 'שחרית'], minha: ['chabbat-minha', 'Min\'ha', 'מנחה'], arvit: ['chabbat-arvit', 'Arvit', 'ערבית'] };
         return sdShabbatService(base, map[base][0], map[base][1], map[base][2]);
     }
     const occ = SiddurCore.occasionsOf(sdCtx);
@@ -765,7 +765,7 @@ function sdOffice(groupId) {
     let title = sdCleanTitle(g.fr);
     const all = [];
     sdIndex.groups.forEach(x => x.sections.forEach(sec => all.push(sec.id)));
-    // Chabbat (Cha'harit, Moussaf, Min'ha, Arvit du vendredi soir) : ceux du Chabbat dont il s'agit (le prochain, si on n'y est pas), avec le nom de l'occasion s'il y en a une.
+    // Chabbat (Chaharit, Moussaf, Min'ha, Arvit du vendredi soir) : ceux du Chabbat dont il s'agit (le prochain, si on n'y est pas), avec le nom de l'occasion s'il y en a une.
     if (/^chabbat-(chacharit|moussaf|minha|arvit)$/.test(groupId)) {
         const so = SiddurCore.shabbatOccasionsOf(sdShabbatContext(sdComputeContext()));
         if (!so.length) return { ids: ids, title: title, trim: {} };
@@ -816,12 +816,14 @@ function sdDayNoteLabels(ctx, base) {
     const noTachanun = base === 'arvit' ? id => !/^(noT|t)achanun/.test(id) : () => true;
     // Min'ha : « Tahanoun le matin » devient « Sans Tahanoun » (le vendredi, la veille de Roch 'Hodech, de fête…, Min'ha n'a pas de Tahanoun).
     const dayNote = id => base === 'minha' && id === 'tachanunMorning' ? 'noTachanun' : id;
-    // Roch 'Hodech et Hanouka : le Hallel et le Moussaf ne se disent qu'à Cha'harit ; à Min'ha et Arvit, seulement Yaalé véyavo, Al hanissim.
+    // Roch 'Hodech et Hanouka : le Hallel et le Moussaf ne se disent qu'à Chaharit ; à Min'ha et Arvit, seulement Yaalé véyavo, Al hanissim.
     const short = !!base && base !== 'chacharit';
     const noteKey = id => (short && (id === 'rc' || id === 'hanukkah') ? 'tools.sd_note_' + id + '_short' : 'tools.sd_note_' + id);
-    // Yom Tov : Yaalé véyavo à chaque office ; le Hallel et le Moussaf à Cha'harit seulement.
+    // Yom Tov : Yaalé véyavo à chaque office ; le Hallel et le Moussaf à Chaharit seulement.
     const fete = SiddurCore.yomTovFestival(ctx) ? [t(short ? 'tools.sd_note_yt_short' : 'tools.sd_note_yt')] : [];
-    return fete.concat(SiddurCore.notesFor(ctx).filter(id => id !== 'shabbat' && id !== 'yomTov' && SD_SEASON_NOTES.indexOf(id) < 0 && noTachanun(id))
+    // Le 9 Av, le titre de l'office le dit déjà (« Chaharit de Tich'a BeAv », sdCurrentService) : pas d'étiquette en plus.
+    const titled = id => !(id === 'tishaBav' && !ctx.flags.shabbat);
+    return fete.concat(SiddurCore.notesFor(ctx).filter(id => id !== 'shabbat' && id !== 'yomTov' && SD_SEASON_NOTES.indexOf(id) < 0 && noTachanun(id) && titled(id))
         .map(dayNote).map(id => id === 'omer' ? t('tools.sd_note_omer', { n: ctx.omer }) : t(noteKey(id))));
 }
 
@@ -926,11 +928,11 @@ function sdRenderHome(body) {
     }
     if (hero.childElementCount) body.appendChild(hero);
 
-    // Les offices de la journée (de Chabbat ou de semaine), sous le titre : Cha'harit, Min'ha, Arvit. Celui de l'heure est marqué.
+    // Les offices de la journée (de Chabbat ou de semaine), sous le titre : Chaharit, Min'ha, Arvit. Celui de l'heure est marqué.
     const offices = SiddurCore.yomTovFestival(ctx) || ytService
-        ? [['yt-chacharit', 'Cha\'harit', 'שחרית'], ['yt-moussaf', 'Moussaf', 'מוסף'], ['yt-minha', 'Min\'ha', 'מנחה'], ['yt-arvit', 'Arvit', 'ערבית']]
+        ? [['yt-chacharit', 'Chaharit', 'שחרית'], ['yt-moussaf', 'Moussaf', 'מוסף'], ['yt-minha', 'Min\'ha', 'מנחה'], ['yt-arvit', 'Arvit', 'ערבית']]
         : ctx.flags.shabbat && !special
-        ? [['chabbat-chacharit', 'Cha\'harit', 'שחרית'], ['chabbat-moussaf', 'Moussaf', 'מוסף'], ['chabbat-minha', 'Min\'ha', 'מנחה']]
+        ? [['chabbat-chacharit', 'Chaharit', 'שחרית'], ['chabbat-moussaf', 'Moussaf', 'מוסף'], ['chabbat-minha', 'Min\'ha', 'מנחה']]
         : SD_PRAYERS.map(g => [g, t('tools.sd_p_' + g), SD_HE_PRAYER[g]]);
     // L'office de l'heure qui n'est pas dans la liste (Arvit de Chabbat le vendredi soir, Arvit à la sortie de Chabbat) s'y ajoute.
     if (service && !special && !offices.some(o => o[0] === service.group)) offices.push([service.group, service.title, service.he]);
@@ -2553,13 +2555,13 @@ function sdSelfBlock(tree) {
     return { m: kids[0].m, body };
 }
 
-// Vidouï de Cha'harit : le Kaddich des autres jours, et les supplications propres au lundi et au jeudi (« אל מלך… » jusqu'au Kaddich final).
+// Vidouï de Chaharit : le Kaddich des autres jours, et les supplications propres au lundi et au jeudi (« אל מלך… » jusqu'au Kaddich final).
 // Les consignes du livre sont négatives ou couvrent plusieurs segments : on les lit ici, section par section, d'après le jour de la semaine.
 // usual : le texte de tous les jours ; le jour où il se dit, il reste dans le texte, sans bloc doré (seulement replié le jour où il ne se dit pas).
 // Les consignes du livre que les règles générales ne savent pas lire (négatives, ou sans « : ») : des règles par section, d'après le jour.
 // Chaque règle : la section, la consigne d'en-tête (sans voyelles), le nom du bloc, l'état du jour, et jusqu'où va le bloc.
 const SD_DAY_RULES = [
-    // Vidouï de Cha'harit : le Kaddich des autres jours, et les supplications du lundi et du jeudi (« אל מלך… » jusqu'au Kaddich final).
+    // Vidouï de Chaharit : le Kaddich des autres jours, et les supplications du lundi et du jeudi (« אל מלך… » jusqu'au Kaddich final).
     { id: 'chacharit-vidoui', head: /^בימים שני וחמישי אין אומרים/, usual: true, label: 'Kaddich des autres jours (ni lundi ni jeudi)', on: c => !(c.weekday === 1 || c.weekday === 4) },
     { id: 'chacharit-vidoui', head: /^בימי שני וחמישי מוסיפים/, label: 'Lundi et jeudi : supplications ajoutées', on: c => c.weekday === 1 || c.weekday === 4, toEnd: true },
     // Fin du Vidouï de Min'ha : Lamnatséa'h, sauf la veille de Chabbat ; « Adonaï malakh » la veille de Chabbat ; « Téfila léani » un jour de jeûne public.
@@ -2589,7 +2591,7 @@ const SD_DAY_RULES = [
     // « Chir hamaalot » les jours sans Tahanoun (Chabbat, fêtes, Roch 'Hodech, Hanouka…). Le rite séfarade dit le psaume 67 tous les jours.
     { id: /^birkat-hamazon-(ashkenaze|habad)$/, head: /^בחול קודם ברכת המזון/, label: 'Jours avec Tahanoun : « Al naharot Bavel »', on: c => !sdNoTachanun(c) },
     { id: /^birkat-hamazon-(ashkenaze|habad)$/, head: /^בשבת קודם ברכת המזון/, label: 'Jours sans Tahanoun (Chabbat, fêtes, Roch \'Hodech…) : « Chir hamaalot »', on: c => sdNoTachanun(c) },
-    // Hanouka : Cha'harit donne la lecture de chacun des huit jours, puis celles de Roch 'Hodech Tévet et des Chabbat de Hanouka : on ne montre que celle du jour.
+    // Hanouka : Chaharit donne la lecture de chacun des huit jours, puis celles de Roch 'Hodech Tévet et des Chabbat de Hanouka : on ne montre que celle du jour.
     ...['הראשון', 'השני', 'השלישי', 'הרביעי', 'החמישי', 'הששי', 'השביעי', 'השמיני'].map((w, k) => ({ id: 'hanouka-chacharit', head: new RegExp('^קריאה ליום ' + w), label: 'Lecture du ' + (k ? (k + 1) + 'e' : '1er') + ' jour de Hanouka', on: c => sdHanukkahDay(c) === k + 1, until: /^(קריאה ליום|\s*ראש חדש טבת|\s*שבת)/ })),
     { id: 'hanouka-chacharit', head: /^\s*ראש חדש טבת שחל בחול/, label: 'Roch \'Hodech Tévet pendant Hanouka : deux rouleaux', on: c => !!c.flags.rc, until: /^\s*שבת/ },
     { id: 'hanouka-chacharit', head: /^\s*שבת חנוכה/, label: 'Chabbat de Hanouka', on: c => !!c.flags.shabbat, until: /^\s*שבת וראש/ },
@@ -2788,7 +2790,7 @@ function sdKaddichEnd(bares, i, byHeader) {
     while (j + 1 < bares.length && !byHeader[j + 1] && SD_KADDICH_NEXT.test(bares[j + 1])) j++;
     return j;
 }
-// Tahanoun séfarade (Vidouï de Cha'harit et de Min'ha, et les supplications des jeûnes) : « El Mélekh yochev al kissé rahamim » et les treize attributs (« Vayaavor… ») sont un davar chébikdoucha :
+// Tahanoun séfarade (Vidouï de Chaharit et de Min'ha, et les supplications des jeûnes) : « El Mélekh yochev al kissé rahamim » et les treize attributs (« Vayaavor… ») sont un davar chébikdoucha :
 // avec un minyan seulement (Choul'han Aroukh, Ora'h 'Haïm 565:5). Ils vont dans un bloc gris « Avec minyan » ; « El érekh apayim » et « Rahoum véHanoun » se disent aussi seul.
 // Rite séfarade seulement : les livres ashkénaze et 'Habad ont leurs propres usages.
 const SD_TAHANOUN_SECTION = /^((chacharit|minha)-vidoui|jeune-(esther|guedalia|tamouz|tevet))$/;
@@ -3554,7 +3556,7 @@ function sdRenderSection(section) {
             hatAfter(i, i); flushEnd();
             i++; continue;
         }
-        // Roch 'Hodech : le texte de la lecture (Pin'has, 4 montées) est remplacé par le bouton « Lecture de la Torah », comme à Cha'harit du lundi et du jeudi.
+        // Roch 'Hodech : le texte de la lecture (Pin'has, 4 montées) est remplacé par le bouton « Lecture de la Torah », comme à Chaharit du lundi et du jeudi.
         if (section.id === 'rh-hallel' && !byHeader[i] && /^וידבר יהוה אל משה לאמר צו את בני ישראל/.test(bares[i])) {
             out.appendChild(sdReadingButton());
             i++; continue;

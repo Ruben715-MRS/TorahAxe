@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Les offices de Tich'a BeAv avec les Kinot, rite séfarade, d'après le Sidour de Torah-Box (sidour.torah-box.com) :
 #   - Arvit de Tich'a BeAv avec Kinot (le soir, au début du jeûne) ;
-#   - Cha'harit de Tich'a BeAv avec Kinot (le matin) ;
+#   - Chaharit de Tich'a BeAv avec Kinot (le matin) ;
 #   - Min'ha de Tich'a BeAv (la fin du jeûne).
 # Écrit une section par passage (data/siddur/tichabav-<office>-<passage>.json) et trois groupes dans data/siddur/index.json
 # (tichabav-arvit, tichabav-chacharit, tichabav-minha). Relancer ensuite scripts/merge_siddur_fallback.js (rites ashkénaze et 'Habad).
@@ -22,7 +22,7 @@ SITE = 'https://sidour.torah-box.com/sefarade/hebreu/'
 OFFICES = [
     # (office, page, groupe : titre français, hébreu court, titre de la page)
     ('arvit', 'arvit-de-tich-a-beav-avec-kinot', "Tich'a BeAv : Arvit et Kinot", 'ערבית', "Arvit de Tich'a BeAv avec Kinot"),
-    ('chacharit', 'cha-harit-de-tich-a-beav-avec-kinot', "Tich'a BeAv : Cha'harit et Kinot", 'שחרית', "Cha'harit de Tich'a BeAv avec Kinot"),
+    ('chacharit', 'cha-harit-de-tich-a-beav-avec-kinot', "Tich'a BeAv : Chaharit et Kinot", 'שחרית', "Chaharit de Tich'a BeAv avec Kinot"),
     ('minha', 'min-ha-de-tich-a-beav', "Tich'a BeAv : Min'ha", 'מנחה', "Min'ha de Tich'a BeAv"),
 ]
 # Les passages que le sommaire de la page ne nomme pas.

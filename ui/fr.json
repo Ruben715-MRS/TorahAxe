@@ -5561,7 +5561,7 @@
     "cmd_femmes_tefila_name": "La prière quotidienne (téfila)",
     "cmd_femmes_tefila_he": "תפילה",
     "cmd_femmes_tefila_ref": "Berakhot 20b ; Rambam, Téfila 1:2",
-    "cmd_femmes_tefila_text": "Prier chaque jour est une obligation des femmes, bien que la prière ait des heures : les Sages y voient une supplication, non liée à un moment précis (Berakhot 20b). Au minimum, une prière par jour, avec louange, demande et remerciement ; beaucoup de femmes prient aussi Cha'harit et Min'ha.",
+    "cmd_femmes_tefila_text": "Prier chaque jour est une obligation des femmes, bien que la prière ait des heures : les Sages y voient une supplication, non liée à un moment précis (Berakhot 20b). Au minimum, une prière par jour, avec louange, demande et remerciement ; beaucoup de femmes prient aussi Chaharit et Min'ha.",
     "cmd_femmes_mazon_name": "Le Birkat haMazon",
     "cmd_femmes_mazon_he": "ברכת המזון",
     "cmd_femmes_mazon_ref": "Deutéronome 8:10 ; Berakhot 20b",
@@ -8230,7 +8230,7 @@
     "bar_siddur": "Min'ha du jeûne",
     "bar_eikha": "Eikha",
     "bar_office_arvit": "Arvit et Kinot",
-    "bar_office_chacharit": "Cha'harit et Kinot",
+    "bar_office_chacharit": "Chaharit et Kinot",
     "bar_office_minha": "Min'ha"
   },
   "hallah": {

@@ -678,7 +678,7 @@
                         'Dire les bénédictions de la Torah',
                         'Manger quelque chose de léger',
                         'Mettre les téfilines et le talith',
-                        'Attendre la prière de Cha’harit'
+                        'Attendre la prière de Chaharit'
                     ],
                     explain: 'Même lire un verset ou enseigner une loi demande d’avoir dit d’abord les bénédictions de la Torah.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 47',
@@ -2901,7 +2901,7 @@
                 {
                     id: 'pr-trois-1',
                     q: 'Quelles sont les trois prières de chaque jour ?',
-                    choices: ['Cha’harit, Min’ha, Arvit', 'Cha’harit, Moussaf, Né’ila', 'Min’ha, Arvit, Seli’hot', 'Hallel, Chéma, Amida'],
+                    choices: ['Chaharit, Min’ha, Arvit', 'Chaharit, Moussaf, Né’ila', 'Min’ha, Arvit, Seli’hot', 'Hallel, Chéma, Amida'],
                     explain: 'Le matin, l’après-midi et le soir. Le Chabbat, les fêtes et Roch ’Hodech, on ajoute Moussaf ; à Kippour, Né’ila.',
                     src: 'Berakhot 26b ; Choulhan Aroukh, Ora’h ’Haïm 89, 232 et 235',
                     review: true
@@ -2921,7 +2921,7 @@
                 },
                 {
                     id: 'pr-trois-3',
-                    q: 'Jusqu’à quand peut-on dire la Amida de Cha’harit ?',
+                    q: 'Jusqu’à quand peut-on dire la Amida de Chaharit ?',
                     choices: [
                         'Jusqu’à la fin de la 4e heure',
                         'Jusqu’à midi pile, en toute saison',
@@ -3220,8 +3220,8 @@
                 {
                     id: 'pr-femmes-2',
                     q: 'Selon l’usage séfarade, quelles Amidot une femme dit-elle chaque jour ?',
-                    choices: ['Cha’harit et Min’ha', 'Les trois, comme les hommes', 'Seulement Arvit, le soir', 'Aucune, seulement des Psaumes'],
-                    explain: 'Cha’harit et Min’ha ; Arvit n’est pas une obligation pour elle. Selon Rav Ovadia Yossef, la femme dit Cha’harit et Min’ha ; Arvit n’est pas une obligation pour elle. Une femme très occupée dit au minimum les bénédictions du matin, les bénédictions de la Torah et la Amida, et il est recommandé d’ajouter le Chéma.',
+                    choices: ['Chaharit et Min’ha', 'Les trois, comme les hommes', 'Seulement Arvit, le soir', 'Aucune, seulement des Psaumes'],
+                    explain: 'Chaharit et Min’ha ; Arvit n’est pas une obligation pour elle. Selon Rav Ovadia Yossef, la femme dit Chaharit et Min’ha ; Arvit n’est pas une obligation pour elle. Une femme très occupée dit au minimum les bénédictions du matin, les bénédictions de la Torah et la Amida, et il est recommandé d’ajouter le Chéma.',
                     src: 'Michna Beroura 106:4 ; Yalkout Yossef',
                     review: false,
                     rite: 'sefarade'
@@ -5313,7 +5313,7 @@
                 {
                     id: 'j-9av-6',
                     q: 'Quand met-on les téfilines le 9 Av ?',
-                    choices: ['À Min’ha', 'À Cha’harit', 'Le soir', 'On ne les met pas'],
+                    choices: ['À Min’ha', 'À Chaharit', 'Le soir', 'On ne les met pas'],
                     explain: 'Les téfilines sont appelées « parure » : le matin, en plein deuil, on ne les met pas ; on les met pour Min’ha.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 555:1',
                     review: true
@@ -5648,7 +5648,7 @@
                     id: 'ti-kippour-2',
                     q: 'Combien de prières dit-on le jour de Kippour ?',
                     choices: ['Cinq', 'Trois', 'Quatre', 'Sept'],
-                    explain: 'Arvit (avec Kol Nidré), Cha’harit, Moussaf, Min’ha et Né’ila, la prière de la « fermeture des portes ».',
+                    explain: 'Arvit (avec Kol Nidré), Chaharit, Moussaf, Min’ha et Né’ila, la prière de la « fermeture des portes ».',
                     src: 'Yoma 87b ; Choulhan Aroukh, Ora’h ’Haïm 623',
                     review: true
                 },
@@ -7318,8 +7318,8 @@
         },
         'priere-1': {
             points: [
-                'Cha’harit, Min’ha, Arvit : instituées par Avraham, Its’hak et Ya’akov, à la place des sacrifices quotidiens.',
-                'Cha’harit jusqu’à la fin de la 4e heure ; Min’ha avant le coucher du soleil (a posteriori, jusqu’à environ 13 min 30 après).',
+                'Chaharit, Min’ha, Arvit : instituées par Avraham, Its’hak et Ya’akov, à la place des sacrifices quotidiens.',
+                'Chaharit jusqu’à la fin de la 4e heure ; Min’ha avant le coucher du soleil (a posteriori, jusqu’à environ 13 min 30 après).',
                 'Prier avec un minyan, tourné vers Jérusalem. Une Amida manquée se compense à la suivante.'
             ],
             src: 'Berakhot 26b ; Choulhan Aroukh, Ora’h ’Haïm 89 à 108 et 233'
@@ -7351,14 +7351,14 @@
         'priere-5': {
             points: [
                 'Les femmes doivent prier : la prière est une demande de miséricorde.',
-                'Usage séfarade : Cha’harit et Min’ha ; au minimum, bénédictions du matin, de la Torah et la Amida ; le premier verset du Chéma.',
+                'Usage séfarade : Chaharit et Min’ha ; au minimum, bénédictions du matin, de la Torah et la Amida ; le premier verset du Chéma.',
                 '’Hanna, modèle de la prière à voix basse ; « ché’assani kirtsono » sans le Nom divin.'
             ],
             src: 'Berakhot 20b et 31a ; Choulhan Aroukh, Ora’h ’Haïm 70 et 106'
         },
         'ile-patriarches-1': {
             points: [
-                'Avraham « se leva de bon matin » (Cha’harit), Its’hak « médita dans les champs » (Min’ha), Ya’akov « rencontra l’endroit » (Arvit).',
+                'Avraham « se leva de bon matin » (Chaharit), Its’hak « médita dans les champs » (Min’ha), Ya’akov « rencontra l’endroit » (Arvit).',
                 'Avraham plaide pour Sodome jusqu’à dix justes.'
             ],
             src: 'Béréchit 18, 19, 24 et 28 ; Berakhot 26b'
