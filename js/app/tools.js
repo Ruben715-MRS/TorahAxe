@@ -31,7 +31,7 @@ function toolClear(node) {
 // toujours toute la largeur. 2 à 4 onglets tiennent sur une rangée (l'icône au-dessus du nom), 5 se rangent
 // en 3 + 2 et 6 en 3 + 3, sans trou à droite. Au-delà de TOOL_TABS_MAX, la bande céderait la place à un mur
 // de boutons : on passe au menu déroulant, comme pour les listes des Commandements.
-// `items` : [{ id, label, icon?, btnId? }] ; `onPick(id)` est appelé quand on choisit un autre onglet.
+// `items` : [{ id, label, icon?, btnId?, he?, sub? }] ; `onPick(id)` est appelé quand on choisit un autre onglet.
 const TOOL_TABS_MAX = 6;
 function toolTabs(box, items, activeId, onPick) {
     toolClear(box);
@@ -74,6 +74,15 @@ function toolTabs(box, items, activeId, onPick) {
         label.className = 'tool-tab-label';
         label.textContent = item.label;
         btn.appendChild(label);
+        // Sous le nom, en petit : le nom en lettres hébraïques (`he`) ou un effectif (`sub`, ex. « 1437 cartes »).
+        if (item.he || item.sub) {
+            btn.classList.add('has-sub');
+            const sub = document.createElement('span');
+            sub.className = 'tool-tab-sub';
+            if (item.he) { sub.classList.add('he'); sub.lang = 'he'; sub.dir = 'rtl'; }
+            sub.textContent = item.he || item.sub;
+            btn.appendChild(sub);
+        }
         btn.onclick = () => { if (item.id !== activeId) onPick(item.id); };
         box.appendChild(btn);
     });

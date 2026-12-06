@@ -52,3 +52,10 @@ test('Chéma : la note de halakha remplace la consigne d\'intention (séfarade) 
         assert.ok(d.segments.some(s => /^<small>יאמר הקריאת שמע באימה/.test(s)), id);
     });
 });
+
+test('halakha : la note des femmes (profil femme) est au début du siddour séfarade, sur Modé Ani', () => {
+    assert.ok(D.WOMEN && D.WOMEN.blocks.length && D.WOMEN.source);
+    assert.strictEqual(D.forSection('modeh-ani'), null);
+    const src = fs.readFileSync(path.join(root, 'js/app/siddur.js'), 'utf8');
+    assert.ok(/section\.id === 'modeh-ani'[^\n]*profileGender\(\) === 'f'[^\n]*SiddurHalakhaData\.WOMEN/.test(src));
+});

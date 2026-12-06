@@ -77,7 +77,7 @@ function gemgameSetup() {
     const fresh = GemaraGameCore.chooseSession({ progress: gemaraLoad(), section: gemgameSection, now: Date.now() }).fresh;
     // Le choix de la section : tout, les mots, les abréviations ou les sages, avec leur effectif.
     QuizUI.chips('gemgame', GemaraGameCore.SECTIONS.map(section => ({
-        id: section, label: t('gemgame.' + GEMGAME_SECTION_KEYS[section]) + ' (' + GemaraGameCore.cards(section).length + ')'
+        id: section, label: t('gemgame.' + GEMGAME_SECTION_KEYS[section]), sub: String(GemaraGameCore.cards(section).length)
     })), gemgameSection, gemgameSetSection);
     document.getElementById('gemgame-today').textContent = s.due > 0
         ? t('gemgame.today', { due: s.due, fresh: fresh })

@@ -11527,8 +11527,8 @@ body[data-view-profile="religieux"] .league-btn {
 .wheel-stage {
     flex: 0 0 auto;
     width: min(100%, 440px);
-    /* Le glissement horizontal tourne la roue ; le vertical reste à la page. */
-    touch-action: pan-y;
+    /* Le doigt qui glisse sur la roue la fait tourner autour de son centre : le navigateur ne doit pas défiler. */
+    touch-action: none;
     user-select: none;
     -webkit-user-select: none;
 }
@@ -16627,8 +16627,6 @@ body[data-view-profile="religieux"] .league-btn {
 .lexgame-option .he { display: block; margin-top: 2px; font-size: 15px; font-weight: 400; color: var(--muted-text); }
 .tool-history-chip .he { font-size: 0.95em; font-weight: 400; color: var(--muted-text); }
 /* Un bouton avec un nom hébreu (les livres du Tanakh) : le français, puis l'hébreu dessous, centrés. */
-.tool-history-chip.has-he { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1.25; padding: 6px 16px; }
-.tool-history-chip.has-he .he { display: block; font-size: 14px; }
 #screen-mitsvagame .lexgame-word.mitsvagame-text { font-size: 22px; line-height: 1.35; margin-bottom: 14px; }   /* l'énoncé d'un commandement : une phrase, pas un mot */
 
 /* « Dans quelle paracha ? » : les versets montrés (le premier, puis un de plus par indice), les points en jeu, puis le choix du livre et de la paracha. */
@@ -16767,7 +16765,6 @@ body[data-view-profile="religieux"] .league-btn {
 .lex-mastered { flex-basis: 100%; font-size: 12px; font-weight: 700; color: var(--progress-green); }
 
 /* « Mots essentiels », étape 3 : le choix du niveau, les questions en français ou en nombres */
-.lexgame-levels { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .lexgame-word.is-french { font-size: 30px; font-weight: 700; }
 .lexgame-option-he { font-size: 28px; }
 
@@ -19630,3 +19627,17 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .mkn-legend-btn[aria-pressed="true"] { border-color: var(--border-soft); background: var(--surface-2); box-shadow: none; }
 .mkn-legend-num { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid currentColor; border-radius: 50%; font-size: 12px; font-weight: 700; }
 .tool-subtabs:empty { display: none; }
+
+/* --- Le choix d'un mode de jeu (QuizUI.chips, js/app/quiz-ui.js) : la bande et les mots soulignés des outils ---------------------
+   L'écran de réglages d'un jeu centre ses éléments : la bande et les sous-onglets reprennent toute la largeur. */
+.lexgame-setup > .tool-tabs, .lexgame-setup > .tool-subtabs, .multi-panel > .tool-tabs { align-self: stretch; width: auto; margin: 0; }
+.tool-tab.has-sub { flex-direction: column; gap: 1px; }
+.tool-tab-sub { font-size: 12px; font-weight: 500; color: var(--muted-text); font-variant-numeric: tabular-nums; }
+.tool-tab-sub.he { font-size: 14px; }
+.tool-tab[aria-pressed="true"] .tool-tab-sub { color: inherit; opacity: .8; }
+.tool-tab:disabled { opacity: .45; cursor: default; }
+/* « Tous les modes, mélangés » (Lettres et lecture) : le choix par défaut, sous la bande des six modes. */
+.game-all-btn { min-height: 44px; margin: -6px 0 -4px; padding: 6px 12px; border: 0; background: none; color: var(--muted-text); font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.game-all-btn[aria-pressed="true"] { color: var(--primary-blue); font-weight: 800; text-decoration: none; }
+.game-all-btn[aria-pressed="true"]::before { content: "✓ "; }
+:root[data-theme="dark"] .game-all-btn[aria-pressed="true"] { color: #8fb8e8; }

@@ -365,7 +365,7 @@ function lettersRiteDraw() {
         cursiveFonts.appendChild(b);
     });
     host.appendChild(cursiveFonts);
-    host.appendChild(LettersUI.he('p', 'let-rashi-sample is-cursive', 'שלום שבת'));
+    host.appendChild(LettersUI.he('p', 'let-rashi-sample is-cursive', 'שבת שלום'));
 }
 
 // Ce que montre la ligne d'une leçon : ses lettres, ou ses voyelles posées sur un Mem (les premiers mots pour la dernière).

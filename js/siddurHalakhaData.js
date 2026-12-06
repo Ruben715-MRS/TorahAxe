@@ -235,7 +235,28 @@
         source: 'Sources : Choul\'han Aroukh, Ora\'h \'Haïm 60, 63 et 67 ; Rambam, Hilkhot Kriat Chéma 1, 2. En cas de doute, demandez à votre rav : les usages varient selon les communautés.'
     };
 
+    // Le profil femme : la note placée tout au début du siddour (Modé Ani), sur les lois de la prière des femmes (js/app/siddur.js : WOMEN).
+    var WOMEN = {
+        summary: 'Halakha : les femmes et la prière',
+        blocks: [
+            { h: 'Les offices du matin', items: [
+                ['Ce dont les femmes sont dispensées', 'Les femmes ne sont pas tenues de dire le Chéma. Elles peuvent donc commencer la prière de Chaharit au Chéma et à la Amida, sans les Pessoukei dezimra ni les bénédictions du Chéma. Si elles souhaitent être plus strictes, elles peuvent les dire, mais sans prononcer le Nom de D. dans les bénédictions (Baroukh chéamar, Yichtabach, Yotsér, Ahavat \'olam, Émet veyatsiv). Les femmes d\'origine achkénaze ont cependant l\'habitude de réciter ces bénédictions en mentionnant le Nom, et elles ont certaines justifications à cela.'],
+                ['La Amida, une obligation', 'Les femmes sont tenues de réciter la Amida au moins une fois par jour. Il est souhaitable qu\'elles fassent la prière du matin avec les bénédictions du matin, les Birkot hatora, le Chéma et la Amida. Mais si, prises par leurs occupations, le milieu du jour (\'Hatsot) arrive avant qu\'elles aient pu se libérer, elles peuvent dire la Amida de Min\'ha ou celle de \'Arvit et acquièrent un mérite particulier. Les femmes achkénazes ont l\'habitude de faire ces trois prières chaque jour.']
+            ] },
+            { h: 'Après la Amida et les autres offices', items: [
+                ['Vidouï, Achré et fin de la prière', 'Les femmes ne sont pas tenues de dire le Vidouï, ni Achré, ni les autres prières que l\'on dit après la Amida. Mais lorsque c\'est possible, il est bon qu\'elles disent aussi le Vidouï par piété, ainsi que toute la fin de la prière. Elles ne disent toutefois pas Vaya\'avor si elles prient seules chez elles (ou le chantent avec ses voyelles, si elles les connaissent). Il convient qu\'elles disent Alénou léchabéa\'h à la fin de la prière.'],
+                ['Min\'ha et \'Arvit', 'Selon la halakha, une femme qui a fait la prière de Cha\'harit est dispensée de celle de Min\'ha, mais il est bon, par piété, qu\'elle la fasse ; de même pour \'Arvit. Elle n\'a pas besoin de dire Lamnatséa\'h et les textes du même ordre : il lui suffit de réciter la Amida. Les femmes sont aussi tenues de prier le Chabbat et à Yom Tov.'],
+                ['\'Arvit', 'À \'Arvit, les femmes n\'ont pas besoin de dire les bénédictions du Chéma (Émet véémouna, Hachkivénou) ; la Amida leur suffit. Si, par piété, une femme désire dire aussi ces bénédictions, elle ne mentionne pas le Nom de D. dans « Hama\'ariv \'aravim », « Ohev et amo Israël », « Gaal Israël » et « Chomer et \'amo Israël ».']
+            ] },
+            { h: 'Roch \'Hodech, fêtes et Moussaf', items: [
+                ['Hallel', 'À Roch \'Hodech et les jours de fête, les femmes sont dispensées de réciter le Hallel (sauf la première nuit de Pessa\'h, où elles le disent avec bénédiction). Si elles le désirent, elles peuvent le réciter à Roch \'Hodech et à Yom Tov, mais sans dire la bénédiction (d\'après le rite séfarade).'],
+                ['Amida de Moussaf', 'Les femmes sont dispensées de la Amida de Moussaf à Roch \'Hodech, le Chabbat et Yom Tov : cette Amida n\'est pas une prière de supplication, elle est destinée à remplacer le sacrifice (qorban) de Moussaf. Il s\'agit d\'une mitsva liée à un temps précis dont les femmes sont dispensées. Il n\'y a pas lieu d\'empêcher celles qui récitent de le faire. Certains décisionnaires pensent d\'ailleurs qu\'elles sont tenues de réciter la Amida de Moussaf à Roch hachana et à Yom Kippour, parce qu\'on y implore la miséricorde divine ; de même, à Yom Kippour, elles sont tenues de dire la Amida de Neïla, où l\'on récite de nombreux textes de supplications.']
+            ] }
+        ],
+        source: 'En cas de doute, demandez à votre rav : les usages varient selon les communautés.'
+    };
+
     function forSection(id) { return Object.prototype.hasOwnProperty.call(SECTIONS, id) ? SECTIONS[id] : null; }
 
-    return { SECTIONS: SECTIONS, CHEMA: CHEMA, forSection: forSection };
+    return { SECTIONS: SECTIONS, CHEMA: CHEMA, WOMEN: WOMEN, forSection: forSection };
 }));

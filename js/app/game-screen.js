@@ -43,7 +43,7 @@ const GameScreen = (function () {
 
     const SETUP = {
         load: p => el('p', 'tool-small', { id: p + '-load', role: 'status' }),
-        sections: (p, o) => el('div', 'lexgame-levels', { id: p + '-sections', role: 'group', 'data-i18n-attr': 'aria-label:' + p + '.' + (o.aria || 'section_aria') }),
+        sections: (p, o) => el('div', 'tool-tabs', { id: p + '-sections', role: 'group', 'data-i18n-attr': 'aria-label:' + p + '.' + (o.aria || 'section_aria') }),
         toggle: (p, o) => {
             const label = el('label', o.cls);
             label.appendChild(el('input', '', { type: 'checkbox', id: p + '-' + o.id, onchange: o.on, checked: o.checked }));

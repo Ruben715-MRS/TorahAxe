@@ -16,7 +16,9 @@ function openLetGame(fromScreen) {
     letgameReturn = fromScreen || 'screen-main';
     showScreen('screen-letgame', 'forward');
     const raw = QuizUI.loadPrefs(LETGAME_PREFS_KEY);
-    letgameMode = raw && LettersCore.MODES.indexOf(raw.mode) >= 0 ? raw.mode : 'all';
+    // Les anciens modes « Écriture Rachi » et « Écriture manuscrite » sont devenus « Les écritures ».
+    const mode = raw && (raw.mode === 'rachi' || raw.mode === 'manuscrit') ? 'ecritures' : raw && raw.mode;
+    letgameMode = LettersCore.MODES.indexOf(mode) >= 0 ? mode : 'all';
     letgameLevel = raw && LettersCore.LEVELS.indexOf(raw.level) >= 0 ? raw.level : 'debut';
     letgameSetup();
 }
@@ -28,12 +30,17 @@ function letgameSavePrefs() { QuizUI.savePrefs(LETGAME_PREFS_KEY, { mode: letgam
 function letgameSetup() {
     letgame = null;
     QuizUI.phase('letgame', 'setup');
-    QuizUI.chips('letgame', LettersCore.MODES.map(m => ({ id: m, label: t('letgame.section_' + m) })), letgameMode, m => { letgameMode = m; letgameSavePrefs(); letgameSetup(); });
+    const pickMode = m => { letgameMode = m; letgameSavePrefs(); letgameSetup(); };
+    // La bande : les six modes (3 + 3). « Tout » (les manches mêlées) n'y figure pas : c'est le choix par défaut, sous la bande ; aucun mode n'est allumé quand il est choisi.
+    QuizUI.chips('letgame', LettersCore.MODES.filter(m => m !== 'all').map(m => ({ id: m, label: t('letgame.section_' + m) })), letgameMode, pickMode);
+    const all = document.getElementById('letgame-all');
+    all.setAttribute('aria-pressed', letgameMode === 'all' ? 'true' : 'false');
+    all.onclick = () => { if (letgameMode !== 'all') pickMode('all'); };
     QuizUI.chips('letgame', LettersCore.LEVELS.map(l => ({ id: l, label: t('letgame.level_' + l) })), letgameLevel, l => { letgameLevel = l; letgameSavePrefs(); letgameSetup(); }, 'modes');
     // Les deux rangées de boutons ont des identifiants à part : « mode » et « niveau ».
-    document.querySelectorAll('#letgame-modes .tool-history-chip').forEach(b => { b.id = b.id.replace('-section-', '-level-'); });
-    // Les syllabes, les écritures Rachi et manuscrite et les mots ont leur propre matière : pas de niveau de lettres à choisir.
-    document.getElementById('letgame-modes').classList.toggle('hidden', ['syllabes', 'rachi', 'manuscrit', 'mots'].indexOf(letgameMode) >= 0);
+    document.querySelectorAll('#letgame-modes button').forEach(b => { b.id = b.id.replace('-section-', '-level-'); });
+    // Les syllabes, les écritures et les mots ont leur propre matière : pas de niveau de lettres à choisir.
+    document.getElementById('letgame-modes').classList.toggle('hidden', ['syllabes', 'ecritures', 'mots'].indexOf(letgameMode) >= 0);
 }
 
 function letgameStart() {
