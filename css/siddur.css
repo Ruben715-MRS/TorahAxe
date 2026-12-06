@@ -459,6 +459,7 @@
 
 /* Le titre de l'accueil tient toujours sur une seule ligne : il garde la place des boutons ronds (retour, à propos) de chaque côté, et rétrécit un peu sur un écran étroit. */
 #screen-tool-siddur > .header-title {
+    flex: none;               /* sans cela, « overflow: hidden » autorise la boîte à s'écraser à 0 de hauteur dans l'écran en colonne : le titre disparaissait */
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
