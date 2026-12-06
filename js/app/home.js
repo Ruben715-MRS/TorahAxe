@@ -778,6 +778,16 @@ function homeFastCard(fast) {
     return card;
 }
 
+// La carte de Pourim : violette, une jauge des mitsvot cochées.
+function homePourimCard(pourim) {
+    const done = pourimDone(pourim.year);
+    const card = homeActionCard(t(pourim.phase === 'eve' ? 'pourim.label_eve' : 'pourim.label_day'), 'Pourim', t('pourim.card_action'), pourimRing(done, true), () => openPourim('screen-main'));
+    card.classList.add('home-fast-card', 'home-pourim-card');
+    const p = PourimCore.progress(done);
+    card.setAttribute('aria-description', t('pourim.aria', { n: p.n, total: p.total }));
+    return card;
+}
+
 function homeStudyColumn(card) {
     const heading = hEl('span', 'home-study-column-heading');
     heading.append(card.querySelector('small'), homeIcon('etude'));
@@ -913,7 +923,12 @@ function homeRenderToday(content) {
     const feast = homeNextFeast(day);
     // La veille et le jour d'un jeûne : la carte du jeûne (une jauge jusqu'à la fin) ; elle passe avant les bougies (le 10 Tévet n'est jamais pendant Hanouka).
     const fast = typeof fastToday === 'function' ? fastToday() : null;
-    if (fast) {
+    // La veille et le jour de Pourim : la carte de Pourim (les mitsvot du jour). La veille est souvent le jeûne d'Esther : le jeûne d'abord, Pourim une fois le jeûne fini.
+    const pourim = typeof pourimToday === 'function' ? pourimToday() : null;
+    const showPourim = !!pourim && !(fast && fast.phase !== 'after');
+    if (showPourim) {
+        cards.appendChild(homePourimCard(pourim));
+    } else if (fast) {
         cards.appendChild(homeFastCard(fast));
     } else if (lighting.night) {
         cards.appendChild(homeHanoukaCard(lighting));
@@ -945,8 +960,9 @@ function homeRenderToday(content) {
     // Pendant Hanouka, la carte bleue de droite est la carte de la fête (les bougies du soir ; ses lois et le Siddour s'ouvrent depuis son écran).
     // La carte « En ce moment — Hanouka » devient donc « Prochaines fêtes » : ce que la carte de droite montre hors des fêtes, la prochaine fête et le calendrier.
     // De même la veille et le jour d'un jeûne : la carte du jeûne ouvre ses lois, et la carte large montre ce qui vient après lui.
-    const hanoukaNow = !fast && (!!lighting.night || !!(feast && feast.ongoing && feast.id === 'hanouka'));
-    const after = hanoukaNow ? homeNextFeast(day, true) : fast ? homeNextFeast(day, true, fast.fixed) : null;
+    const hanoukaNow = !fast && !showPourim && (!!lighting.night || !!(feast && feast.ongoing && feast.id === 'hanouka'));
+    // Pourim : après lui, sans Chouchan Pourim (le lendemain).
+    const after = showPourim ? homeNextFeast(day, true, pourim.fixed + 1) : hanoukaNow ? homeNextFeast(day, true) : fast ? homeNextFeast(day, true, fast.fixed) : null;
     if (after) {
         const nrow = hEl('div', 'home-cards');
         const nname = t('tools.hcal_f_' + after.id + '_name');
@@ -959,7 +975,7 @@ function homeRenderToday(content) {
 
     // Les périodes à usages particuliers (Omer, Trois Semaines, Kippour) : une carte pleine largeur par période en cours ou qui commence demain, qui ouvre ses règles.
     if (typeof periodsTodayCards === 'function') {
-        const per = periodsTodayCards(day).filter(c => !(hanoukaNow && c.id === 'hanouka') && !(fast && (c.id === 'jeunes' || c.id === 'tichabav' || c.id === 'kippour')));
+        const per = periodsTodayCards(day).filter(c => !(hanoukaNow && c.id === 'hanouka') && !(fast && (c.id === 'jeunes' || c.id === 'tichabav' || c.id === 'kippour')) && !(showPourim && c.id === 'pourim'));
         if (per.length) {
             const prow = hEl('div', 'home-cards');
             per.forEach(c => {

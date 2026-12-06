@@ -18771,8 +18771,17 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .fast-time { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 .fast-time b { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
 
+/* Pourim : les mitsvot à cocher (js/app/pourim.js). */
+.pourim-ring .fast-ring-fill { stroke: #b07ad8; }
+.pourim-list { display: flex; flex-direction: column; gap: 8px; }
+.pourim-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border-soft); cursor: pointer; }
+.pourim-item input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: #7b3fb0; }
+.pourim-item-text { display: flex; flex-direction: column; gap: 2px; }
+.pourim-item-text small { font-size: .9rem; opacity: .75; }
+.pourim-item.is-done b { text-decoration: line-through; text-decoration-color: #b07ad8; }
+
 /* La barre fixe de l'écran Hanouka (et du jeûne) : « Lois et coutumes » | « Texte complet du Siddour ». */
-#screen-hanouka, #screen-fast { padding-bottom: calc(var(--sab, env(safe-area-inset-bottom, 0px)) + 84px); }
+#screen-hanouka, #screen-fast, #screen-pourim { padding-bottom: calc(var(--sab, env(safe-area-inset-bottom, 0px)) + 84px); }
 .han-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; gap: 8px; box-sizing: border-box; padding: 10px 14px calc(var(--sab, env(safe-area-inset-bottom, 0px)) + 10px); background: var(--surface); border-top: 1px solid var(--border-soft); box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.12); }
 .han-bar button { flex: 1 1 0; min-width: 0; min-height: 48px; padding: 8px 10px; border-radius: 12px; border: 1.5px solid currentColor; background: transparent; color: var(--text-dark); font: inherit; font-weight: 600; line-height: 1.2; }
 .han-bar button:active { opacity: .7; }

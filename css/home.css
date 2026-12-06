@@ -508,6 +508,9 @@ div.home-card:active { background: var(--surface); }
 .home-card.home-fast-card { color: #eef2f6; border-color: #3a4552; background: linear-gradient(160deg, #3b4652, #232a33); }
 .home-card.home-fast-card.is-tichabav { border-color: #2a2d33; background: linear-gradient(160deg, #2a2d33, #121418); }
 .home-card.home-fast-card:active { border-color: #c9a46a; }
+/* Pourim : violet de fête, la jauge dorée. */
+.home-card.home-fast-card.home-pourim-card { color: #fbf4ff; border-color: #5b2a86; background: linear-gradient(160deg, #6a2f9a, #3b1659); }
+.home-pourim-card small, .home-pourim-card .home-card-visual { color: #ecdcf8; }
 /* Yom Kippour : le blanc du jour, la jauge dorée. */
 .home-card.home-fast-card.is-kippour { color: #2a2418; border-color: #e3d6b8; background: linear-gradient(160deg, #fffdf7, #f1e8d4); }
 .home-fast-card.is-kippour small, .home-fast-card.is-kippour .home-card-visual { color: #6b5a36; }
@@ -525,3 +528,4 @@ div.home-card:active { background: var(--surface); }
     .home-countdown-limit { padding-inline-start: 8px; }
     .home-countdown-value { font-size: 26px; }
 }
+.home-pourim-card .pourim-ring .fast-ring-fill { stroke: #f0c75e; }

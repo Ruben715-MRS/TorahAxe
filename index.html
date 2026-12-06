@@ -889,6 +889,7 @@
     <script src="js/hebrewCalendarCore.js"></script>
     <script src="js/dayNotesCore.js"></script>
     <script src="js/fastCore.js"></script>
+    <script src="js/pourimCore.js"></script>
     <script src="js/sedraTables.js"></script>
     <script src="js/sedraCore.js"></script>
     <script src="js/torahCore.js"></script>
@@ -1063,6 +1064,7 @@
     <script src="js/app/omer.js"></script>
     <script src="js/app/hanouka.js"></script>
     <script src="js/app/fast.js"></script>
+    <script src="js/app/pourim.js"></script>
     <script src="js/app/study.js"></script>
     <script src="js/app/tools.js"></script>
     <script src="js/app/navigation.js"></script>
@@ -1356,6 +1358,17 @@
         <h2 class="header-title" id="fast-title" data-i18n="fast.title">Jeûne</h2>
         <div id="fast-body" class="omer-body han-body fast-body"></div>
         <nav class="han-bar" id="fast-bar" aria-label="Jeûne"></nav>
+    </div>
+
+<div id="screen-pourim" class="list-screen hidden">
+        <button class="back-btn" onclick="pourimBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title">Pourim</h2>
+        <div id="pourim-body" class="omer-body han-body pourim-body"></div>
+        <nav class="han-bar" aria-label="Pourim">
+            <button type="button" onclick="pourimOpenLaws()" data-i18n="pourim.bar_laws">Lois et coutumes</button>
+            <button type="button" onclick="pourimOpenMeguila()" data-i18n="pourim.bar_meguila">Méguila</button>
+            <button type="button" onclick="pourimOpenSiddur()" data-i18n="pourim.bar_siddur">Siddour</button>
+        </nav>
     </div>
 
 <div id="screen-dates" class="list-screen hidden">
