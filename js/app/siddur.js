@@ -225,13 +225,8 @@ function sdApplyRite() {
     if (!sdIndex) return;
     // Passage vers ou depuis 'Habad : on recharge le siddour du nouveau rite.
     if (sdIndexBase !== sdBase()) { sdIndex = null; sdIndexBase = null; sdRiteOrig = null; sdRiteHidden = []; sdPrecacheStarted = false; sdLoadIndex().catch(() => {}); return; }
-    // Chez les Ashkénazes, ces bénédictions figurent déjà dans chacharit-debut.
-    const reveil = sdIndex.groups.find(g => g.id === 'reveil');
-    const matin = reveil?.sections.find(s => s.id === 'birkhot-hachahar');
-    const office = sdIndex.groups.find(g => g.id === 'chacharit');
-    if (matin && office && !office.sections.some(s => s.id === matin.id)) {
-        office.sections.unshift(matin);
-    }
+    // Tout « Au réveil » (Modé Ani, Birkhot haChahar, Birkhot haTora…) ouvre le Chaharit de semaine et celui de Chabbat (SiddurCore.addReveilToChaharit).
+    SiddurCore.addReveilToChaharit(sdIndex.groups);
     if (!sdRiteOrig) {
         sdRiteOrig = {};
         sdIndex.groups.forEach(g => { if (g.sections.some(x => sdRiteFamily(x.id))) sdRiteOrig[g.id] = g.sections.map(x => Object.assign({}, x)); });
@@ -784,6 +779,7 @@ function sdOffice(groupId) {
         sdIndex.groups.forEach(x => x.sections.forEach(sec => all.push(sec.id)));
         const o = ctx ? SiddurCore.yomTovOffice(yt[1], ctx, id => all.indexOf(id) >= 0) : null;
         if (!o) return null;
+        if (yt[1] === 'chacharit') o.ids = SiddurCore.reveilIds(sdIndex.groups).filter(id => o.ids.indexOf(id) < 0).concat(o.ids);     // le Chaharit d'une fête s'ouvre aussi sur « Au réveil »
         const label = yt[1] === 'moussaf' ? 'Moussaf' : t('tools.sd_p_' + yt[1]);
         return { ids: o.ids, title: label + ' de\u00a0' + SiddurCore.yomTovName(ctx).fr, trim: o.trim };
     }

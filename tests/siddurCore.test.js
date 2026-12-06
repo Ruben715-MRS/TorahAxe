@@ -451,3 +451,25 @@ test('Yom Tov : une tranche de section', () => {
     // Chaque tranche employée par un office a son nom.
     ['chabbat-ch-psaumes@8-', 'chabbat-arvit-chema@13-', 'regalim-mizmor-chemini@3-4'].forEach(id => assert.ok(S.RANGE_NAMES[id].fr && S.RANGE_NAMES[id].he, id));
 });
+
+test('« Au réveil » en entier en tête des Chaharit de semaine et de Chabbat, dans chaque rite', () => {
+    const load = dir => JSON.parse(fs.readFileSync(`${__dirname}/../data/siddur/${dir}index.json`, 'utf8')).groups;
+    ['', 'ashkenaz/', 'habad/'].forEach(dir => {
+        const groups = load(dir);
+        const reveil = S.reveilIds(groups);
+        assert.ok(reveil.length > 0, dir);
+        S.addReveilToChaharit(groups);
+        const ids = gid => groups.find(g => g.id === gid).sections.map(x => x.id);
+        assert.deepStrictEqual(ids('chacharit').slice(0, reveil.length), reveil, dir + ' semaine');
+        const ch = ids('chabbat-chacharit');
+        if (ch.includes('chabbat-ch-debut')) assert.ok(!reveil.some(id => ch.includes(id)), dir + ' Chabbat (début déjà complet)');
+        else assert.deepStrictEqual(ch.slice(0, reveil.length), reveil, dir + ' Chabbat');
+        // idempotent
+        const before = JSON.stringify(groups);
+        S.addReveilToChaharit(groups);
+        assert.strictEqual(JSON.stringify(groups), before, dir + ' idempotent');
+    });
+    const sef = load('');
+    S.addReveilToChaharit(sef);
+    assert.deepStrictEqual(sef.find(g => g.id === 'chacharit').sections.slice(0, 3).map(x => x.id), ['modeh-ani', 'birkhot-hachahar', 'birkhot-hatorah']);
+});

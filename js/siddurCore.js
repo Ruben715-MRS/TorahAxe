@@ -543,6 +543,28 @@
         return plain;      // Minha : les sections de la semaine (Yaalé véyavo, Al hanissim sont dans l'Amida)
     }
 
+    // --- « Au réveil » en tête de chaque Chaharit ----------------------------------------------------------------------------------------------------
+    // Le groupe « reveil » du livre (Modé Ani, Birkhot haChahar, Birkhot haTora ; chez les autres rites, ses propres sections) précède chaque Chaharit : on le recopie en tête du groupe
+    // de la semaine et de celui de Chabbat (les offices d'occasion, composés sur ces groupes, le reprennent). Sauf chez les Ashkénazes un Chabbat, dont « chabbat-ch-debut » reprend
+    // déjà ces bénédictions. Idempotent : une section déjà présente n'est pas ajoutée deux fois. Retourne les identifiants du groupe « Au réveil » (vide s'il n'y en a pas).
+    var REVEIL_OFFICES = ['chacharit', 'chabbat-chacharit'];
+    function reveilIds(groups) {
+        var g = (groups || []).filter(function (x) { return x.id === 'reveil'; })[0];
+        return g ? g.sections.map(function (s) { return s.id; }) : [];
+    }
+    function addReveilToChaharit(groups) {
+        var ids = reveilIds(groups);
+        if (!ids.length) return ids;
+        var reveil = groups.filter(function (x) { return x.id === 'reveil'; })[0];
+        REVEIL_OFFICES.forEach(function (gid) {
+            var office = groups.filter(function (x) { return x.id === gid; })[0];
+            if (!office || office.sections.some(function (s) { return s.id === 'chabbat-ch-debut'; })) return;
+            var missing = reveil.sections.filter(function (s) { return !office.sections.some(function (o) { return o.id === s.id; }); });
+            office.sections = missing.concat(office.sections);
+        });
+        return ids;
+    }
+
     // --- Yom Tov : Pessah, Chavouot, Souccot, Chémini Atséret et Sim'hat Torah (l'office entier) -----------------------------------------------------
     // Le livre (data/siddur/) n'a pas d'office de fête à lui : il dit « prier comme en Chabbat » et ne range à part que les textes propres aux trois fêtes (groupe « regalim » : l'Amida,
     // le Moussaf, les mizmorim). On compose donc l'office du jour avec les sections de Chabbat du livre, celles des trois fêtes, et les deux indications du livre sur la place des mizmorim :
@@ -665,6 +687,7 @@
     return {
         zimounRole: zimounRole, mcRowKind: mcRowKind, mcTables: mcTables,
         RC_SECTIONS: RC_SECTIONS, OCCASIONS: OCCASIONS, OCC_HE: OCC_HE, HALLEL_TAIL_FROM: HALLEL_TAIL_FROM, occasionsOf: occasionsOf, shabbatOccasionsOf: shabbatOccasionsOf, isRoshChodeshWeekday: isRoshChodeshWeekday, officeFor: officeFor,
+        addReveilToChaharit: addReveilToChaharit, reveilIds: reveilIds,
         fingerprint: fingerprint, parse: parse, splitAtaHoreta: splitAtaHoreta,
         YT_NAMES: YT_NAMES, RANGE_NAMES: RANGE_NAMES, parseRangeId: parseRangeId, yomTovFestival: yomTovFestival, yomTovName: yomTovName, yomTovOffice: yomTovOffice, plain: plain, stripNiqqud: stripNiqqud, conditionOf: conditionOf, analyseSegment: analyseSegment, groups: groups,
         contextFor: contextFor, mevarchim: mevarchim, evaluate: evaluate, frWithoutNahem: frWithoutNahem, hebrewDayFixed: hebrewDayFixed, notesFor: notesFor, omerSegment: omerSegment, decemberStart: decemberStart, dayPsalm: dayPsalm
