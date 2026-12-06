@@ -135,6 +135,22 @@ function simGroup(body, labelText, control, noteText) {
     body.appendChild(group);
 }
 
+// Le raccourci en tête de Réglages (appelé par apRender dans js/app/settings.js) : la section est tout en bas, ce bouton y mène d'un geste.
+function simShortcutRender(body) {
+    const group = simEl('div', 'settings-group');
+    const btn = simEl('button', 'sim-shortcut');
+    btn.type = 'button';
+    btn.onclick = simScrollToSettings;
+    const text = simEl('span', 'sim-shortcut-text');
+    text.appendChild(simEl('strong', '', 'Simulation de moment'));
+    text.appendChild(simEl('span', 'sim-shortcut-sub', Clock.isOn() ? 'Simulation activée : toucher pour la modifier' : 'Voir l\'application un autre jour, à une autre heure'));
+    btn.appendChild(text);
+    btn.appendChild(simEl('span', 'sim-shortcut-chevron', '›'));
+    btn.lastChild.setAttribute('aria-hidden', 'true');
+    group.appendChild(btn);
+    body.appendChild(group);
+}
+
 // La section de Réglages (appelée par apRender dans js/app/settings.js).
 function simRender(body) {
     if (!simDraft) simDraft = simDraftInit();
@@ -280,6 +296,15 @@ function simBarUpdate() {
         const text = document.getElementById('sim-bar-text');
         if (text) text.textContent = simBarText();
     }
+}
+
+// Fait défiler les Réglages jusqu'à la section de simulation (doucement, sauf si l'utilisateur a demandé moins d'animations).
+function simScrollToSettings() {
+    const target = document.getElementById('sim-settings');
+    if (!target || !target.scrollIntoView) return;
+    let smooth = true;
+    try { smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* défilement direct */ }
+    target.scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' });
 }
 
 function simBarEdit() {

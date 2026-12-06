@@ -32,6 +32,7 @@ function apRender() {
     const body = document.getElementById('settings-body');
     if (!body) return;
     body.textContent = '';
+    if (typeof simShortcutRender === 'function') simShortcutRender(body);   // raccourci vers Simulation de moment, tout en bas
     AP_GROUPS.forEach(function (g) {
         if (g.onlyWithMotif && apPrefs.motif === 'none') return;
         const group = document.createElement('div');
