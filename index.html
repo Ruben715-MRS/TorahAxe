@@ -893,6 +893,7 @@
     <script src="js/touBichvatCore.js"></script>
     <script src="js/pessahCore.js"></script>
     <script src="js/lagBaomerCore.js"></script>
+    <script src="js/chavouotCore.js"></script>
     <script src="js/sedraTables.js"></script>
     <script src="js/sedraCore.js"></script>
     <script src="js/torahCore.js"></script>
@@ -1071,6 +1072,7 @@
     <script src="js/app/tou-bichvat.js"></script>
     <script src="js/app/pessah.js"></script>
     <script src="js/app/lag-baomer.js"></script>
+    <script src="js/app/chavouot.js"></script>
     <script src="js/app/study.js"></script>
     <script src="js/app/tools.js"></script>
     <script src="js/app/navigation.js"></script>
@@ -1408,6 +1410,17 @@
             <button type="button" onclick="lagOpenLaws()" data-i18n="lagbaomer.bar_laws">Lois et coutumes</button>
             <button type="button" onclick="lagOpenBarYohai()" data-i18n="lagbaomer.bar_bar_yohai">Bar Yo'haï</button>
             <button type="button" onclick="lagOpenRashbi()" data-i18n="lagbaomer.bar_rashbi">Rabbi Chimon</button>
+        </nav>
+    </div>
+
+<div id="screen-chavouot" class="list-screen hidden">
+        <button class="back-btn" onclick="chavouotBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title">Chavouot</h2>
+        <div id="chavouot-body" class="omer-body han-body chavouot-body"></div>
+        <nav class="han-bar" aria-label="Chavouot">
+            <button type="button" onclick="chavouotOpenLaws()" data-i18n="chavouot.bar_laws">Lois et coutumes</button>
+            <button type="button" onclick="chavouotOpenRuth()" data-i18n="chavouot.bar_ruth">Ruth</button>
+            <button type="button" onclick="chavouotOpenSiddur()" data-i18n="chavouot.bar_siddur">Siddour</button>
         </nav>
     </div>
 
