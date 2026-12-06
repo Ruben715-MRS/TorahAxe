@@ -180,7 +180,13 @@
                     continue;
                 }
             }
-            if (!cond.endsWithColon) { k.m = { id: counter.n++, atoms: cond.atoms, role: 'rubric', label: text.trim() }; continue; }
+            // « בפורים אומרים » (sans « : ») suivi d'une balise de texte : même chose qu'avec « : » (le corps est la balise suivante), sinon le texte de Pourim
+            // resterait affiché en plein Hanouka. On ne le fait que si le marqueur finit par « אומרים » et qu'un vrai corps le suit.
+            var nx = i + 1;
+            while (nx < kids.length && kids[nx].t === 'text' && !kids[nx].v.trim()) nx++;
+            var impliedColon = !cond.endsWithColon && /(^|\s)אומרים$/.test(norm(text)) && nx < kids.length && kids[nx].t === 'tag' && kids[nx].n === 'small' &&
+                !isMarkerText(plain(kids[nx])) && hasHebrew(plain(kids[nx]));
+            if (!cond.endsWithColon && !impliedColon) { k.m = { id: counter.n++, atoms: cond.atoms, role: 'rubric', label: text.trim() }; continue; }
             // Un marqueur qui finit par « : » : son corps est le nœud suivant (une balise <small> qui n'est pas un marqueur), ou la suite du texte
             // jusqu'au marqueur suivant.
             var j = i + 1;

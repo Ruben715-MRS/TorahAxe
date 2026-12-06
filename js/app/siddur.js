@@ -2030,7 +2030,7 @@ const SD_INLINE_RUBRICS = {
     // Consignes courtes au milieu des textes (tous rites) : leur traduction française
     'וממשיך הושיענו ...': 'Et l\'on continue : « Hochiénou… »', 'ואחר כך יאמר את התפלה לעלוי הנשמות': 'Ensuite on dit la prière pour l\'élévation des âmes', 'על חמשת מיני דגן—': 'Pour les cinq espèces de céréales —',
     'על היין—': 'Pour le vin —', 'על פירות משבעת המינים—': 'Pour les fruits des sept espèces —', 'של ארץ ישראל': 'De la terre d\'Israël',
-    'בחנוכה אומרים': 'À Hanouka, on dit', 'בראש חדש': 'À Roch \'Hodech', 'בחוה"מ פסח': 'À \'Hol haMoèd Pessah',
+    'בחנוכה אומרים': 'À Hanouka, on dit', 'בפורים אומרים': 'À Pourim, on dit', 'בראש חדש': 'À Roch \'Hodech', 'בחוה"מ פסח': 'À \'Hol haMoèd Pessah',
     'בחוה"מ סוכות': 'À \'Hol haMoèd Souccot', 'בעשרה': 'À dix', 'האומרים קדיש – אומרים': 'Ceux qui disent le Kaddich disent',
     'פלוני בן פלוני': 'un tel fils d\'un tel', 'לפלוני בן פלוני': 'pour un tel fils d\'un tel', 'פלוני בן פלונית': 'un tel fils d\'une telle',
     'פלונית בת פלוני': 'une telle fille d\'un tel', 'פלוני ופלוני': 'un tel et un tel', 'פלוני': 'un tel',

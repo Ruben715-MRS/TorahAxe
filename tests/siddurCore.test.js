@@ -473,3 +473,11 @@ test('« Au réveil » en entier en tête des Chaharit de semaine et de Chabbat,
     S.addReveilToChaharit(sef);
     assert.deepStrictEqual(sef.find(g => g.id === 'chacharit').sections.slice(0, 3).map(x => x.id), ['modeh-ani', 'birkhot-hachahar', 'birkhot-hatorah']);
 });
+
+test('Al hanissim : « בפורים אומרים » (sans « : ») est une variante de Pourim, qui disparaît le reste de l\'année (Hanouka compris)', () => {
+    const d = require('../data/siddur/chacharit-amida.json');
+    const found = [];
+    (function walk(n) { if (n.m) found.push(n.m); (n.c || []).forEach(walk); })(S.analyseSegment(d.segments.find(s => /בפורים<\/b> אומרים/.test(s))));
+    assert.deepStrictEqual(found.map(m => m.role), ['marker', 'body']);
+    assert.deepStrictEqual(found[0].atoms, ['purim']);
+});

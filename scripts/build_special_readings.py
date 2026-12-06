@@ -45,7 +45,8 @@ def tup(a): return [a[1], a[2], a[3], a[4], a[5]]
 
 # ----------------------------------------------------------------------------------------------------------------------------------------
 # Le tableau du livre. Chaque occasion : id, groupe, nom, la Torah (liste de blocs : plages + clé Hebcal des montées), le maftir, la haftara.
-#  - torah : [{ r: plages du livre, hc: clé Hebcal des montées, upto/from: quelles montées (par position) tombent dans ce bloc, repeat: rang de la montée de reprise }] ;
+#  - torah : [{ r: plages du livre, hc: clé Hebcal des montées, upto/from: quelles montées (par position) tombent dans ce bloc, repeat: rang de la montée de reprise,
+#    merge3: la 3e montée reprend les deux premières réunies (Hanouca, jours 2 à 7) }] ;
 #  - torah_text : texte libre quand la lecture est « la paracha hebdomadaire » ;
 #  - maftir : liste d'options [{ 'r': 'Nbr 29:12-16', 'lab': 'étiquette facultative' }] ; maftir_text : « Maftir de la paracha » ;
 #  - haftara : liste de références en français, telles que le livre les donne ;
@@ -114,18 +115,18 @@ SPECIAL = [
     {'id': 'hanouca-1', 'g': 'hanouca', 'fr': 'Hanouca, 1er jour', 'he': 'חנוכה',
      'torah': [{'r': ['Nbr 7:1-17'], 'hc': 'Chanukah Day 1'}], 'maftir': [], 'haftara': []},
     {'id': 'hanouca-2', 'g': 'hanouca', 'fr': 'Hanouca, 2e jour', 'he': 'חנוכה',
-     'torah': [{'r': ['Nbr 7:18-29'], 'hc': 'Chanukah Day 2'}], 'maftir': [], 'haftara': []},
+     'torah': [{'r': ['Nbr 7:18-23'], 'hc': 'Chanukah Day 2', 'merge3': True}], 'maftir': [], 'haftara': []},
     {'id': 'hanouca-3', 'g': 'hanouca', 'fr': 'Hanouca, 3e jour', 'he': 'חנוכה',
-     'torah': [{'r': ['Nbr 7:24-35'], 'hc': 'Chanukah Day 3'}], 'maftir': [], 'haftara': []},
+     'torah': [{'r': ['Nbr 7:24-29'], 'hc': 'Chanukah Day 3', 'merge3': True}], 'maftir': [], 'haftara': []},
     {'id': 'hanouca-4', 'g': 'hanouca', 'fr': 'Hanouca, 4e jour', 'he': 'חנוכה',
-     'torah': [{'r': ['Nbr 7:30-41'], 'hc': 'Chanukah Day 4'}], 'maftir': [], 'haftara': []},
+     'torah': [{'r': ['Nbr 7:30-35'], 'hc': 'Chanukah Day 4', 'merge3': True}], 'maftir': [], 'haftara': []},
     {'id': 'hanouca-5', 'g': 'hanouca', 'fr': 'Hanouca, 5e jour', 'he': 'חנוכה',
-     'torah': [{'r': ['Nbr 7:36-47'], 'hc': 'Chanukah Day 5'}], 'maftir': [], 'haftara': []},
+     'torah': [{'r': ['Nbr 7:36-41'], 'hc': 'Chanukah Day 5', 'merge3': True}], 'maftir': [], 'haftara': []},
     {'id': 'hanouca-6', 'g': 'hanouca', 'fr': "Hanouca, 6e jour (Roch 'Hodech)", 'he': 'חנוכה',
      'torah': [{'r': ['Nbr 28:1-15'], 'hc': 'Chanukah Day 6', 'upto': 3}, {'r': ['Nbr 7:42-47'], 'hc': 'Chanukah Day 6', 'from': 3}], 'maftir': [], 'haftara': [],
      'notes': ["Roch 'Hodech et Hanouca : on sort deux Sifré Torah. Trois personnes sont appelées pour lire le passage des sacrifices quotidiens et de Moussaf de Roch 'Hodech ; le quatrième lit dans le second Séfer Torah les offrandes des Nessiim propres au jour, puis il dit le Kadich abrégé."]},
     {'id': 'hanouca-7', 'g': 'hanouca', 'fr': 'Hanouca, 7e jour', 'he': 'חנוכה',
-     'torah': [{'r': ['Nbr 7:48-59'], 'hc': 'Chanukah Day 7'}], 'maftir': [], 'haftara': []},
+     'torah': [{'r': ['Nbr 7:48-53'], 'hc': 'Chanukah Day 7', 'merge3': True}], 'maftir': [], 'haftara': []},
     {'id': 'hanouca-7-rh', 'g': 'hanouca', 'fr': "Hanouca, 7e jour (Roch 'Hodech)", 'he': 'חנוכה',
      'torah': [{'r': ['Nbr 28:1-15'], 'hc': 'Chanukah Day 7 (on Rosh Chodesh)', 'upto': 3}, {'r': ['Nbr 7:48-53'], 'hc': 'Chanukah Day 7 (on Rosh Chodesh)', 'from': 3}], 'maftir': [], 'haftara': []},
     {'id': 'hanouca-8', 'g': 'hanouca', 'fr': 'Hanouca, 8e jour', 'he': 'חנוכה',
@@ -251,7 +252,12 @@ def build_block(block):
     if 'upto' in block: al = al[:block['upto']]
     if 'from' in block: al = al[block['from']:]
     repeat = None
-    if block.get('repeat') and len(al) >= block['repeat']:
+    if block.get('merge3'):
+        # Hanouca (jours 2 à 7) : Cohen et Lévi lisent chacun la moitié du passage du jour ; Israël (3e montée) reprend les deux premières réunies.
+        # Hebcal donne pour la 3e montée le passage du jour suivant : on l'écarte et on la remplace par la reprise.
+        al = al[:2]
+        repeat = [al[0][1], al[0][2], al[0][3], al[1][4], al[1][5]]
+    elif block.get('repeat') and len(al) >= block['repeat']:
         repeat = tup(al[block['repeat'] - 1]); al = al[:block['repeat'] - 1]
     out = {'r': ranges, 'a': [tup(a) for a in al if inside(a, ranges)]}
     if repeat: out['rep'] = repeat
