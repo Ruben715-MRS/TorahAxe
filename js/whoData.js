@@ -176,7 +176,7 @@
             'Une tempête a éclaté, et les marins m’ont jeté à la mer.',
             'Un grand poisson m’a avalé : j’y suis resté trois jours et trois nuits.',
             'J’ai prié depuis les entrailles du poisson.',
-            'On lit mon livre à Yom Kippour, à l’office de Min’ha.'] },
+            'On lit mon livre à Yom Kippour, à l’office de Minha.'] },
         { id: 'esther', fr: 'Esther', he: 'אסתר', sex: 'f', grp: 'autres', aliases: ['Hadassa'], clues: [
             'J’ai deux noms : l’un hébreu, l’autre perse.',
             'J’ai été élevée par mon cousin, après la mort de mes parents.',

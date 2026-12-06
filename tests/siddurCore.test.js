@@ -170,7 +170,7 @@ test("'Hol haMoed : Hallel, Moussaf et le mizmor de la fête (Pessa'h ou Souccot
     });
 });
 
-test('Arvit de Hanouka : l\'allumage et Maoz Tsour après la prière ; Min\'ha : inchangée', () => {
+test('Arvit de Hanouka : l\'allumage et Maoz Tsour après la prière ; Minha : inchangée', () => {
     const S2 = require('../js/siddurCore.js');
     assert.deepStrictEqual(S2.officeFor('arvit', officeIds('arvit'), ['hanouka'], OFFICE_ALL).ids, officeIds('arvit').concat(['hanouka-allumage', 'hanouka-maoz-tsour']));
     ['rc', 'hanouka', 'pourim', 'chPesach'].forEach(o => assert.deepStrictEqual(S2.officeFor('minha', officeIds('minha'), [o], OFFICE_ALL).ids, officeIds('minha')));
@@ -217,7 +217,7 @@ test("Chabbat d'occasion : Hallel après l'Amida de Chaharit, lectures de Hanouk
     assert.deepStrictEqual(S2.officeFor('chabbat-chacharit', ch, [], OFFICE_ALL).ids, ch);               // Chabbat ordinaire : inchangé
 });
 
-test("Le vendredi de Hanouka : l'allumage après Min'ha, avant Chabbat ; pas les autres jours", () => {
+test("Le vendredi de Hanouka : l'allumage après Minha, avant Chabbat ; pas les autres jours", () => {
     const S2 = require('../js/siddurCore.js');
     const mi = officeIds('minha');
     assert.deepStrictEqual(S2.officeFor('minha', mi, ['hanouka'], OFFICE_ALL, { friday: true }).ids, mi.concat(['hanouka-allumage']));
@@ -437,7 +437,7 @@ test('Yom Tov : la place du mizmor de la fête et d\'« Éllé moadé », comme 
     assert.ok(/ואומר החזן חצי קדיש/.test(S.plain(S.parse(chema[13]))));
     const chemini = JSON.parse(fs.readFileSync(__dirname + '/../data/siddur/regalim-mizmor-chemini.json', 'utf8')).segments;
     assert.ok(/^אלה מועדי/.test(S.stripNiqqud(S.plain(S.parse(chemini[3]))).trim()));
-    // Min'ha : de semaine (sans Torah), ou de Chabbat (avec la Torah) quand la fête tombe un Chabbat.
+    // Minha : de semaine (sans Torah), ou de Chabbat (avec la Torah) quand la fête tombe un Chabbat.
     assert.ok(S.yomTovOffice('minha', c).ids.indexOf('chabbat-mi-ouva-letsion') < 0);
     assert.ok(S.yomTovOffice('minha', S.contextFor(F(2026, 9, 26), false)).ids.indexOf('chabbat-mi-ouva-letsion') >= 0);
     // Le Hallel du livre se termine par la sortie du rouleau de Roch 'Hodech : on ne le montre pas.

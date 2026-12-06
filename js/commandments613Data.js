@@ -80,7 +80,7 @@
         ["Offrir le sacrifice pour le péché ('hatat)", "Lévitique 6:18"],
         ["Offrir le sacrifice de réparation (acham)", "Lévitique 7:1"],
         ["Offrir le sacrifice de paix (chélamim)", "Lévitique 7:11"],
-        ["Offrir l'offrande de farine (min'ha)", "Lévitique 2:1"],
+        ["Offrir l'offrande de farine (minha)", "Lévitique 2:1"],
         ["Pour le tribunal suprême, offrir un sacrifice s'il a rendu un jugement erroné", "Lévitique 4:13"],
         ["Pour chaque personne, offrir un sacrifice pour le péché commis par inadvertance", "Lévitique 5:1"],
         ["Offrir un sacrifice en cas de doute sur une faute passible de ce sacrifice", "Lévitique 5:17-18"],

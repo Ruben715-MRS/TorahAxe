@@ -197,7 +197,7 @@
    "succession": null,
    "statut": "sûr",
    "conjoint": "non vérifié",
-   "sources": "Né c. 1745, mort le 15 août 1815 (Tisha B'av) : WP-en « Yaakov Yitzchak of Lublin » (lu). Disciple du Maggid, puis élève de Shmelke de Nikolsburg et d'Elimelech de Lizhensk (même page). Le Chozeh (Voyant) est le même personnage : vérifié.",
+   "sources": "Né c. 1745, mort le 15 août 1815 (Tisha BeAv) : WP-en « Yaakov Yitzchak of Lublin » (lu). Disciple du Maggid, puis élève de Shmelke de Nikolsburg et d'Elimelech de Lizhensk (même page). Le Chozeh (Voyant) est le même personnage : vérifié.",
    "doute": false
   },
   {

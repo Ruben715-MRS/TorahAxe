@@ -768,7 +768,7 @@
                         'C’était l’amende imposée par Haman',
                         'C’est le cadeau donné à Esther par le roi'
                     ],
-                    explain: 'Le demi-sicle était collecté en Adar pour les sacrifices du Temple. Les Sages disent que ce don a devancé et annulé les sicles d’argent que Haman offrait au roi pour détruire les Juifs. Beaucoup de séfarades donnent la valeur d’environ 9 g d’argent pur, d’autres trois demi-pièces de la monnaie locale, de préférence avant Min’ha du jeûne d’Esther.',
+                    explain: 'Le demi-sicle était collecté en Adar pour les sacrifices du Temple. Les Sages disent que ce don a devancé et annulé les sicles d’argent que Haman offrait au roi pour détruire les Juifs. Beaucoup de séfarades donnent la valeur d’environ 9 g d’argent pur, d’autres trois demi-pièces de la monnaie locale, de préférence avant Minha du jeûne d’Esther.',
                     src: 'Chemot 30:13 ; Méguila 13b ; Rama, Ora’h ’Haïm 694:1 ; Yalkout Yossef',
                     review: false
                 },
@@ -886,7 +886,7 @@
                     id: 'p-festin-2',
                     q: 'Quand prend-on le festin de Pourim (la séouda) ?',
                     choices: ['Le jour de Pourim', 'Le soir de Pourim', 'La veille au soir, après le jeûne', 'Le lendemain'],
-                    explain: 'Le festin se fait de jour. Un repas pris le soir de Pourim est une joie, mais il ne remplit pas l’obligation. Beaucoup le commencent après Min’ha, en veillant à en faire l’essentiel avant le coucher du soleil.',
+                    explain: 'Le festin se fait de jour. Un repas pris le soir de Pourim est une joie, mais il ne remplit pas l’obligation. Beaucoup le commencent après Minha, en veillant à en faire l’essentiel avant le coucher du soleil.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 695:1-2',
                     review: true
                 },
@@ -1416,7 +1416,7 @@
                         'Pour éclairer la lecture de la Torah',
                         'Parce que c’est le seul endroit où l’on dit le Hallel'
                     ],
-                    explain: 'On allume à la synagogue, avec les bénédictions, entre Min’ha et Arvit, pour publier le miracle. Celui qui y a allumé doit quand même allumer chez lui.',
+                    explain: 'On allume à la synagogue, avec les bénédictions, entre Minha et Arvit, pour publier le miracle. Celui qui y a allumé doit quand même allumer chez lui.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 671:7',
                     review: true
                 },
@@ -1490,7 +1490,7 @@
                     id: 'h-tevet-5',
                     q: 'Qu’ajoute-t-on dans la prière d’un jour de jeûne public ?',
                     choices: ['« Anénou »', 'Le Hallel complet', 'Al hanissim', 'Ya’alé véyavo'],
-                    explain: '« Réponds-nous (anénou) au jour de notre jeûne » s’ajoute à la Amida. À Min’ha, on lit à la Torah le passage où Moché implore D.ieu après la faute du veau d’or.',
+                    explain: '« Réponds-nous (anénou) au jour de notre jeûne » s’ajoute à la Amida. À Minha, on lit à la Torah le passage où Moché implore D.ieu après la faute du veau d’or.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 565 et 566',
                     review: true
                 },
@@ -2237,7 +2237,7 @@
                 {
                     id: 'o-deuil-3',
                     q: 'Peut-on célébrer un mariage pendant l’Omer ?',
-                    choices: ['Non, mais des fiançailles oui', 'Oui', 'Seulement le Chabbat après Min’ha', 'Seulement pendant les jours de Pessah'],
+                    choices: ['Non, mais des fiançailles oui', 'Oui', 'Seulement le Chabbat après Minha', 'Seulement pendant les jours de Pessah'],
                     explain: 'Non ; mais on peut célébrer des fiançailles, sans musique. On ne célèbre pas de mariage pendant la période de deuil ; des fiançailles restent permises, sans danse ni musique.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 493:1 ; Michna Beroura 493',
                     review: true
@@ -2274,8 +2274,8 @@
                 {
                     id: 'o-deuil-7',
                     q: 'Dit-on Ta’hanoun à Lag baOmer ?',
-                    choices: ['Non', 'Oui', 'Seulement à Min’ha', 'Seulement en Israël'],
-                    explain: 'Lag baOmer est un jour de joie : on ne dit pas Ta’hanoun. Selon l’usage séfarade, on l’omet déjà à Min’ha de la veille, le 17 Iyar.',
+                    choices: ['Non', 'Oui', 'Seulement à Minha', 'Seulement en Israël'],
+                    explain: 'Lag baOmer est un jour de joie : on ne dit pas Ta’hanoun. Selon l’usage séfarade, on l’omet déjà à Minha de la veille, le 17 Iyar.',
                     src: 'Kaf Ha’haïm, Ora’h ’Haïm 493:26 ; Yalkout Yossef 493:9 ; Rama 493:2',
                     review: false
                 }
@@ -2901,7 +2901,7 @@
                 {
                     id: 'pr-trois-1',
                     q: 'Quelles sont les trois prières de chaque jour ?',
-                    choices: ['Chaharit, Min’ha, Arvit', 'Chaharit, Moussaf, Né’ila', 'Min’ha, Arvit, Seli’hot', 'Hallel, Chéma, Amida'],
+                    choices: ['Chaharit, Minha, Arvit', 'Chaharit, Moussaf, Né’ila', 'Minha, Arvit, Seli’hot', 'Hallel, Chéma, Amida'],
                     explain: 'Le matin, l’après-midi et le soir. Le Chabbat, les fêtes et Roch ’Hodech, on ajoute Moussaf ; à Kippour, Né’ila.',
                     src: 'Berakhot 26b ; Choulhan Aroukh, Ora’h ’Haïm 89, 232 et 235',
                     review: true
@@ -2934,9 +2934,9 @@
                 },
                 {
                     id: 'pr-trois-4',
-                    q: 'Jusqu’à quand peut-on prier Min’ha, selon l’usage séfarade ?',
+                    q: 'Jusqu’à quand peut-on prier Minha, selon l’usage séfarade ?',
                     choices: ['Jusqu’au coucher du soleil', 'Jusqu’à minuit', 'Jusqu’à midi', 'Jusqu’à la sortie des étoiles, sans limite'],
-                    explain: 'Min’ha commence une demi-heure après midi (Min’ha guedola). L’idéal, selon Maran et l’usage séfarade, est de la prier avant le coucher du soleil ; a posteriori, selon le Yalkout Yossef, on peut encore la dire jusqu’à environ 13 minutes et demie après le coucher du soleil, mais pas au-delà. Le plus sûr est de commencer avant le coucher du soleil.',
+                    explain: 'Minha commence une demi-heure après midi (Minha guedola). L’idéal, selon Maran et l’usage séfarade, est de la prier avant le coucher du soleil ; a posteriori, selon le Yalkout Yossef, on peut encore la dire jusqu’à environ 13 minutes et demie après le coucher du soleil, mais pas au-delà. Le plus sûr est de commencer avant le coucher du soleil.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 233:1 ; Yalkout Yossef 233:3',
                     review: false,
                     rite: 'sefarade'
@@ -3220,8 +3220,8 @@
                 {
                     id: 'pr-femmes-2',
                     q: 'Selon l’usage séfarade, quelles Amidot une femme dit-elle chaque jour ?',
-                    choices: ['Chaharit et Min’ha', 'Les trois, comme les hommes', 'Seulement Arvit, le soir', 'Aucune, seulement des Psaumes'],
-                    explain: 'Chaharit et Min’ha ; Arvit n’est pas une obligation pour elle. Selon Rav Ovadia Yossef, la femme dit Chaharit et Min’ha ; Arvit n’est pas une obligation pour elle. Une femme très occupée dit au minimum les bénédictions du matin, les bénédictions de la Torah et la Amida, et il est recommandé d’ajouter le Chéma.',
+                    choices: ['Chaharit et Minha', 'Les trois, comme les hommes', 'Seulement Arvit, le soir', 'Aucune, seulement des Psaumes'],
+                    explain: 'Chaharit et Minha ; Arvit n’est pas une obligation pour elle. Selon Rav Ovadia Yossef, la femme dit Chaharit et Minha ; Arvit n’est pas une obligation pour elle. Une femme très occupée dit au minimum les bénédictions du matin, les bénédictions de la Torah et la Amida, et il est recommandé d’ajouter le Chéma.',
                     src: 'Michna Beroura 106:4 ; Yalkout Yossef',
                     review: false,
                     rite: 'sefarade'
@@ -4118,7 +4118,7 @@
                         'Seulement après la sortie de Chabbat',
                         'Seulement avant midi'
                     ],
-                    explain: 'Le troisième repas se prend l’après-midi ; l’usage est de le faire après la prière de Min’ha. Selon Maran, on le fait de préférence avec du pain.',
+                    explain: 'Le troisième repas se prend l’après-midi ; l’usage est de le faire après la prière de Minha. Selon Maran, on le fait de préférence avec du pain.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 291:2 et 291:5',
                     review: true
                 },
@@ -5119,7 +5119,7 @@
                 {
                     id: 'j-tamouz-3',
                     q: 'De quand à quand jeûne-t-on le 17 Tamouz ?',
-                    choices: ['De l’aube à la nuit', 'Du coucher du soleil la veille à la nuit', 'Du lever du soleil à midi', 'Du matin jusqu’à Min’ha'],
+                    choices: ['De l’aube à la nuit', 'Du coucher du soleil la veille à la nuit', 'Du lever du soleil à midi', 'Du matin jusqu’à Minha'],
                     explain: 'C’est un petit jeûne : il commence à l’aube (’alot ha-cha’har) et finit à la sortie des étoiles.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 550:2',
                     review: true
@@ -5313,8 +5313,8 @@
                 {
                     id: 'j-9av-6',
                     q: 'Quand met-on les téfilines le 9 Av ?',
-                    choices: ['À Min’ha', 'À Chaharit', 'Le soir', 'On ne les met pas'],
-                    explain: 'Les téfilines sont appelées « parure » : le matin, en plein deuil, on ne les met pas ; on les met pour Min’ha.',
+                    choices: ['À Minha', 'À Chaharit', 'Le soir', 'On ne les met pas'],
+                    explain: 'Les téfilines sont appelées « parure » : le matin, en plein deuil, on ne les met pas ; on les met pour Minha.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 555:1',
                     review: true
                 },
@@ -5648,7 +5648,7 @@
                     id: 'ti-kippour-2',
                     q: 'Combien de prières dit-on le jour de Kippour ?',
                     choices: ['Cinq', 'Trois', 'Quatre', 'Sept'],
-                    explain: 'Arvit (avec Kol Nidré), Chaharit, Moussaf, Min’ha et Né’ila, la prière de la « fermeture des portes ».',
+                    explain: 'Arvit (avec Kol Nidré), Chaharit, Moussaf, Minha et Né’ila, la prière de la « fermeture des portes ».',
                     src: 'Yoma 87b ; Choulhan Aroukh, Ora’h ’Haïm 623',
                     review: true
                 },
@@ -5662,7 +5662,7 @@
                 },
                 {
                     id: 'ti-kippour-4',
-                    q: 'Quel livre lit-on à Min’ha de Kippour ?',
+                    q: 'Quel livre lit-on à Minha de Kippour ?',
                     choices: ['Le livre de Yona', 'Le livre de Ruth', 'Le livre d’Esther', 'Le livre de Kohelet'],
                     explain: 'L’histoire de Ninive montre que la téchouva sincère annule même un décret sévère.',
                     src: 'Méguila 31a',
@@ -7085,7 +7085,7 @@
             points: [
                 'Le jeûne d’Esther : le 13 Adar, de l’aube à la sortie des étoiles ; avancé au jeudi si le 13 tombe un Chabbat.',
                 'Il rappelle le jeûne des Juifs le jour de la bataille. Femmes enceintes, qui allaitent ou qui viennent d’accoucher, et malades (même légers) en sont dispensés.',
-                'Avant Min’ha du jeûne, un don en souvenir du demi-sicle (environ 9 g d’argent, ou trois demi-pièces) ; le Chabbat d’avant, la lecture de Zakhor.'
+                'Avant Minha du jeûne, un don en souvenir du demi-sicle (environ 9 g d’argent, ou trois demi-pièces) ; le Chabbat d’avant, la lecture de Zakhor.'
             ],
             src: 'Choulhan Aroukh, Ora’h ’Haïm 685 et 686'
         },
@@ -7245,7 +7245,7 @@
                 'Deuil en souvenir des 24 000 élèves de Rabbi Akiva, morts faute de respect mutuel.',
                 'Séfarades : pas de coupe de cheveux jusqu’au matin du 34e jour ; pas de mariage ; fiançailles sans musique.',
                 'Pas de musique instrumentale ; les chants sans instruments sont permis.',
-                'Lag baOmer, le 33e jour : jour de joie, hilloula de Rabbi Chimon bar Yo’haï, pas de Ta’hanoun (ni à Min’ha de la veille, chez les séfarades).'
+                'Lag baOmer, le 33e jour : jour de joie, hilloula de Rabbi Chimon bar Yo’haï, pas de Ta’hanoun (ni à Minha de la veille, chez les séfarades).'
             ],
             src: 'Yevamot 62b ; Choulhan Aroukh, Ora’h ’Haïm 493'
         },
@@ -7318,8 +7318,8 @@
         },
         'priere-1': {
             points: [
-                'Chaharit, Min’ha, Arvit : instituées par Avraham, Its’hak et Ya’akov, à la place des sacrifices quotidiens.',
-                'Chaharit jusqu’à la fin de la 4e heure ; Min’ha avant le coucher du soleil (a posteriori, jusqu’à environ 13 min 30 après).',
+                'Chaharit, Minha, Arvit : instituées par Avraham, Its’hak et Ya’akov, à la place des sacrifices quotidiens.',
+                'Chaharit jusqu’à la fin de la 4e heure ; Minha avant le coucher du soleil (a posteriori, jusqu’à environ 13 min 30 après).',
                 'Prier avec un minyan, tourné vers Jérusalem. Une Amida manquée se compense à la suivante.'
             ],
             src: 'Berakhot 26b ; Choulhan Aroukh, Ora’h ’Haïm 89 à 108 et 233'
@@ -7351,14 +7351,14 @@
         'priere-5': {
             points: [
                 'Les femmes doivent prier : la prière est une demande de miséricorde.',
-                'Usage séfarade : Chaharit et Min’ha ; au minimum, bénédictions du matin, de la Torah et la Amida ; le premier verset du Chéma.',
+                'Usage séfarade : Chaharit et Minha ; au minimum, bénédictions du matin, de la Torah et la Amida ; le premier verset du Chéma.',
                 '’Hanna, modèle de la prière à voix basse ; « ché’assani kirtsono » sans le Nom divin.'
             ],
             src: 'Berakhot 20b et 31a ; Choulhan Aroukh, Ora’h ’Haïm 70 et 106'
         },
         'ile-patriarches-1': {
             points: [
-                'Avraham « se leva de bon matin » (Chaharit), Its’hak « médita dans les champs » (Min’ha), Ya’akov « rencontra l’endroit » (Arvit).',
+                'Avraham « se leva de bon matin » (Chaharit), Its’hak « médita dans les champs » (Minha), Ya’akov « rencontra l’endroit » (Arvit).',
                 'Avraham plaide pour Sodome jusqu’à dix justes.'
             ],
             src: 'Béréchit 18, 19, 24 et 28 ; Berakhot 26b'
@@ -7617,7 +7617,7 @@
             points: [
                 'Le 9 Av : les explorateurs, les deux Temples, Bétar, Jérusalem labourée.',
                 'De la veille au soir à la nuit suivante ; cinq interdits.',
-                'Étude limitée aux textes tristes ; assis par terre jusqu’à ’hatsot ; téfilines à Min’ha.',
+                'Étude limitée aux textes tristes ; assis par terre jusqu’à ’hatsot ; téfilines à Minha.',
                 'Un 9 Av qui tombe un Chabbat est repoussé au dimanche.'
             ],
             src: 'Michna Ta’anit 4:6 ; Choulhan Aroukh, Ora’h ’Haïm 552 à 559'
@@ -7665,7 +7665,7 @@
         'tichri-4': {
             points: [
                 'Cinq interdits et cinq prières, de Kol Nidré à Né’ila.',
-                'Yona à Min’ha ; Né’ila finit par le Chéma et le chofar.',
+                'Yona à Minha ; Né’ila finit par le Chéma et le chofar.',
                 'Un malade suit son médecin et son Rav (petites quantités espacées si possible) ; les enfants s’habituent vers neuf ans.'
             ],
             src: 'Vayikra 16 ; Choulhan Aroukh, Ora’h ’Haïm 611 à 623'
@@ -7682,7 +7682,7 @@
             points: [
                 'Yona fuit Ninive, est avalé par le poisson, puis prêche.',
                 'Ninive se repent par ses actes ; D.ieu renonce au malheur.',
-                'On lit Yona à Min’ha de Kippour.'
+                'On lit Yona à Minha de Kippour.'
             ],
             src: 'Yona 1 à 4 ; Ta’anit 16a'
         },

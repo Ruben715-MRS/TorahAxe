@@ -38,9 +38,9 @@
                 { id: 'yomhaatsmaout', name: "Yom Haatsmaout", icon: '🇮🇱', months: [8], when: '5 Iyar', explain: "La fête de l'indépendance d'Israël : le 14 mai 1948, David Ben Gourion proclame l'État, soit le 5 Iyar 5708." },
                 { id: 'lagbaomer', name: "Lag Baomer", icon: '🔥', months: [8], when: '18 Iyar', explain: "Le 33e jour du compte du Omer, entre Pessah et Chavouot : feux de joie, pique-niques et mariages, car la période de semi-deuil est levée." },
                 { id: 'chavouot', name: 'Chavouot', icon: '📖', months: [9], when: '6 Sivan', explain: "La fête des Semaines, cinquante jours après Pessah : le don de la Torah au Sinaï. On mange des produits laitiers et on étudie toute la nuit." },
-                { id: 'jeune17tamouz', name: 'Jeûne du 17 Tamouz', icon: '🧱', months: [10], when: '17 Tamouz', explain: "Ce jour-là, les murailles de Jérusalem sont percées : il ouvre trois semaines de deuil qui mènent à Tisha Beav." },
-                { id: 'tishabeav', name: "Tisha Beav", icon: '🏚️', months: [11], when: '9 Av', explain: "Un jeûne en mémoire de la destruction des deux Temples de Jérusalem, en 586 av. J.-C. puis en 70 apr. J.-C." },
-                { id: 'toubeav', name: 'Tou Beav', icon: '💞', months: [11], when: '15 Av', explain: "Six jours après le deuil de Tisha Beav, une fête de l'amour : dans l'Antiquité, c'est un jour où l'on se mariait." }
+                { id: 'jeune17tamouz', name: 'Jeûne du 17 Tamouz', icon: '🧱', months: [10], when: '17 Tamouz', explain: "Ce jour-là, les murailles de Jérusalem sont percées : il ouvre trois semaines de deuil qui mènent à Tisha BeAv." },
+                { id: 'tishabeav', name: "Tisha BeAv", icon: '🏚️', months: [11], when: '9 Av', explain: "Un jeûne en mémoire de la destruction des deux Temples de Jérusalem, en 586 av. J.-C. puis en 70 apr. J.-C." },
+                { id: 'toubeav', name: 'Tou Beav', icon: '💞', months: [11], when: '15 Av', explain: "Six jours après le deuil de Tisha BeAv, une fête de l'amour : dans l'Antiquité, c'est un jour où l'on se mariait." }
             ]
         }
     ];

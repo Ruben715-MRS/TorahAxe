@@ -527,7 +527,7 @@
         if (!occ || !occ.length) return plain;
         var has = function (id) { return ids.indexOf(id) >= 0 || !available || available.indexOf(id) >= 0; };
         if (/^chabbat-/.test(base)) return shabbatOfficeFor(base, ids, occ, has);
-        // Le vendredi de Hanouka, on allume avant Chabbat : l'allumage suit Min'ha (les bougies de Hanouka avant celles de Chabbat).
+        // Le vendredi de Hanouka, on allume avant Chabbat : l'allumage suit Minha (les bougies de Hanouka avant celles de Chabbat).
         if (base === 'minha' && occ.indexOf('hanouka') >= 0 && opts && opts.friday && has('hanouka-allumage')) return { ids: ids.concat(['hanouka-allumage']), trim: {} };
         if (base === 'chacharit') return chacharitFor(ids, occ, has) || plain;
         if (base === 'arvit') {
@@ -538,7 +538,7 @@
             }
             if (occ.indexOf('hanouka') >= 0 && has('hanouka-allumage') && has('hanouka-maoz-tsour')) return { ids: out.concat(['hanouka-allumage', 'hanouka-maoz-tsour']), trim: {} };
         }
-        return plain;      // Min'ha : les sections de la semaine (Yaalé véyavo, Al hanissim sont dans l'Amida)
+        return plain;      // Minha : les sections de la semaine (Yaalé véyavo, Al hanissim sont dans l'Amida)
     }
 
     // --- Yom Tov : Pessa'h, Chavouot, Souccot, Chémini Atséret et Sim'hat Torah (l'office entier) -----------------------------------------------------
@@ -597,7 +597,7 @@
         } else if (base === 'moussaf') {
             ids = ['regalim-moussaf', 'chabbat-mo-ketoret', 'chabbat-mo-alenou'];
         } else if (base === 'minha') {
-            // Un jour de semaine : comme Min'ha de semaine (Qorbanot, Achré), sans Tahanoun, avec l'Amida des trois fêtes. Un Chabbat : Min'ha de Chabbat, avec la Torah.
+            // Un jour de semaine : comme Minha de semaine (Qorbanot, Achré), sans Tahanoun, avec l'Amida des trois fêtes. Un Chabbat : Minha de Chabbat, avec la Torah.
             ids = shabbat ? ['chabbat-mi-qorbanot', 'chabbat-mi-achre', 'chabbat-mi-ouva-letsion', 'regalim-amida', 'chabbat-mi-alenou'] : ['minha-qorbanot', 'minha-achre', 'regalim-amida', 'minha-alenou'];
         } else if (base === 'arvit') {
             // Le mizmor de la fête avant Arvit ; Arvit comme en Chabbat ; après Hachkivénou (et « Véchamrou » en Chabbat), « Éllé moadé » ; l'Amida des trois fêtes.

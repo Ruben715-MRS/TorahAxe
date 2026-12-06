@@ -317,7 +317,7 @@ const SD_RAYONS = [
         { key: 'x:selihot', he: 'סליחות', title: 'Sélihot des jeûnes', ids: ['jeune-guedalia', 'jeune-tevet', 'jeune-esther', 'jeune-tamouz'] },
         { key: 's:jeune-tora', he: 'קריאה', ids: ['jeune-tora'] },
         { key: 's:selihot-generales', he: 'סליחות', ids: ['selihot-generales'] },
-        { key: 't:eikha', he: 'איכה', tanakh: 'lamentations', title: 'Méguilat Eikha (Tich\'a beAv)', desc: 'Dans le Tanakh : le texte, la traduction française, les résumés et le défilement automatique' },
+        { key: 't:eikha', he: 'איכה', tanakh: 'lamentations', title: 'Méguilat Eikha (Tisha BeAv)', desc: 'Dans le Tanakh : le texte, la traduction française, les résumés et le défilement automatique' },
         { key: 'g:tichabav-arvit', he: 'ערבית ט׳ באב', group: 'tichabav-arvit' },
         { key: 'g:tichabav-chacharit', he: 'שחרית ט׳ באב', group: 'tichabav-chacharit' },
         { key: 'g:tichabav-minha', he: 'מנחה ט׳ באב', group: 'tichabav-minha' },
@@ -382,7 +382,7 @@ function sdShabbatContext(ctx) {
     return SiddurCore.contextFor(fixed, ctx.israel);
 }
 
-// L'office à dire maintenant. En semaine : Chaharit, Min'ha ou Arvit. Le Chabbat (jour hébraïque, du vendredi soir au samedi avant la nuit) : ceux de Chabbat.
+// L'office à dire maintenant. En semaine : Chaharit, Minha ou Arvit. Le Chabbat (jour hébraïque, du vendredi soir au samedi avant la nuit) : ceux de Chabbat.
 // { base (chacharit | minha | arvit : pour les horaires), group (le groupe du siddour), title, he, shabbat }, ou null sans lieu.
 // Le service de Chabbat. Un Chabbat d'occasion (Roch 'Hodech, Hanouka, 'Hol haMoed), le nom sur plusieurs lignes : « Chaharit de » / « Chabbat » / « Hanouka ».
 function sdShabbatService(base, group, fr, he) {
@@ -426,16 +426,16 @@ function sdCurrentService(prayerBase) {
         if (HebrewCalendarCore.weekdayOf(sdCtx.fixed) === 5) return sdShabbatService(base, 'chabbat-arvit', 'Arvit', 'ערבית');
         if (sdCtx.flags.shabbat) return { base: base, group: 'arvit', title: t('tools.sd_p_arvit'), he: SD_HE_PRAYER.arvit, shabbat: false };
     }
-    // Le 9 Av (jour hébraïque : dès la veille au soir) : l'office de Tich'a BeAv avec les Kinot séfarades (data/siddur/tichabav-*.json).
+    // Le 9 Av (jour hébraïque : dès la veille au soir) : l'office de Tisha BeAv avec les Kinot séfarades (data/siddur/tichabav-*.json).
     // Arvit à la sortie du jeûne est déjà le 10 Av : Arvit ordinaire.
     if (sdCtx.flags.tishaBav && !sdCtx.flags.shabbat) {
         return {
             base: base, group: 'tichabav-' + base, title: t('tools.sd_p_' + base) + ' de\u00a0Tich\'a BeAv', he: SD_HE_PRAYER[base] + ' של תשעה באב', shabbat: false,
-            titleLines: [t('tools.sd_p_' + base) + ' de', 'Tich\'a BeAv'], heLines: [SD_HE_PRAYER[base] + ' של', 'תשעה באב']
+            titleLines: [t('tools.sd_p_' + base) + ' de', 'Tisha BeAv'], heLines: [SD_HE_PRAYER[base] + ' של', 'תשעה באב']
         };
     }
     if (sdCtx.flags.shabbat && !sdCtx.flags.yomTov) {
-        const map = { chacharit: ['chabbat-chacharit', 'Chaharit', 'שחרית'], minha: ['chabbat-minha', 'Min\'ha', 'מנחה'], arvit: ['chabbat-arvit', 'Arvit', 'ערבית'] };
+        const map = { chacharit: ['chabbat-chacharit', 'Chaharit', 'שחרית'], minha: ['chabbat-minha', 'Minha', 'מנחה'], arvit: ['chabbat-arvit', 'Arvit', 'ערבית'] };
         return sdShabbatService(base, map[base][0], map[base][1], map[base][2]);
     }
     const occ = SiddurCore.occasionsOf(sdCtx);
@@ -521,7 +521,7 @@ function sdSeasonItems(ctx) {
     else { const d = daysTo(purimMonth, 14); if (d > 0 && d <= 14) add('x:pourim', d === 1 ? 'Demain' : 'Dans ' + d + ' jours'); }
     if (h.month === 'Nisan') add('x:nissan', 'Birkat haIlanot, le mois de Nissan');
     if (h.month === 'Elul' || (h.month === 'Tishri' && h.day <= 10)) add('s:selihot-generales', 'De Roch \'Hodesh Elloul à Yom Kippour');
-    if (f.tishaBav) add('t:eikha', 'Lue le soir de Tich\'a beAv, dans le Tanakh');
+    if (f.tishaBav) add('t:eikha', 'Lue le soir de Tisha BeAv, dans le Tanakh');
     // Les trois fêtes : pendant la fête, ou dans les quinze jours qui la précèdent
     const next = (month, day, year) => CalendarYearCore.hebrewToFixed(year === undefined ? h.year : year, month, day) - ctx.fixed;
     const toTishri = h.month === 'Elul' ? next('Tishri', 15, h.year + 1) : next('Tishri', 15);
@@ -765,7 +765,7 @@ function sdOffice(groupId) {
     let title = sdCleanTitle(g.fr);
     const all = [];
     sdIndex.groups.forEach(x => x.sections.forEach(sec => all.push(sec.id)));
-    // Chabbat (Chaharit, Moussaf, Min'ha, Arvit du vendredi soir) : ceux du Chabbat dont il s'agit (le prochain, si on n'y est pas), avec le nom de l'occasion s'il y en a une.
+    // Chabbat (Chaharit, Moussaf, Minha, Arvit du vendredi soir) : ceux du Chabbat dont il s'agit (le prochain, si on n'y est pas), avec le nom de l'occasion s'il y en a une.
     if (/^chabbat-(chacharit|moussaf|minha|arvit)$/.test(groupId)) {
         const so = SiddurCore.shabbatOccasionsOf(sdShabbatContext(sdComputeContext()));
         if (!so.length) return { ids: ids, title: title, trim: {} };
@@ -814,14 +814,14 @@ function sdLastRead() {
 const SD_SEASON_NOTES = ['machiv', 'morid', 'tal', 'noTal'];
 function sdDayNoteLabels(ctx, base) {
     const noTachanun = base === 'arvit' ? id => !/^(noT|t)achanun/.test(id) : () => true;
-    // Min'ha : « Tahanoun le matin » devient « Sans Tahanoun » (le vendredi, la veille de Roch 'Hodech, de fête…, Min'ha n'a pas de Tahanoun).
+    // Minha : « Tahanoun le matin » devient « Sans Tahanoun » (le vendredi, la veille de Roch 'Hodech, de fête…, Minha n'a pas de Tahanoun).
     const dayNote = id => base === 'minha' && id === 'tachanunMorning' ? 'noTachanun' : id;
-    // Roch 'Hodech et Hanouka : le Hallel et le Moussaf ne se disent qu'à Chaharit ; à Min'ha et Arvit, seulement Yaalé véyavo, Al hanissim.
+    // Roch 'Hodech et Hanouka : le Hallel et le Moussaf ne se disent qu'à Chaharit ; à Minha et Arvit, seulement Yaalé véyavo, Al hanissim.
     const short = !!base && base !== 'chacharit';
     const noteKey = id => (short && (id === 'rc' || id === 'hanukkah') ? 'tools.sd_note_' + id + '_short' : 'tools.sd_note_' + id);
     // Yom Tov : Yaalé véyavo à chaque office ; le Hallel et le Moussaf à Chaharit seulement.
     const fete = SiddurCore.yomTovFestival(ctx) ? [t(short ? 'tools.sd_note_yt_short' : 'tools.sd_note_yt')] : [];
-    // Le 9 Av, le titre de l'office le dit déjà (« Chaharit de Tich'a BeAv », sdCurrentService) : pas d'étiquette en plus.
+    // Le 9 Av, le titre de l'office le dit déjà (« Chaharit de Tisha BeAv », sdCurrentService) : pas d'étiquette en plus.
     const titled = id => !(id === 'tishaBav' && !ctx.flags.shabbat);
     return fete.concat(SiddurCore.notesFor(ctx).filter(id => id !== 'shabbat' && id !== 'yomTov' && SD_SEASON_NOTES.indexOf(id) < 0 && noTachanun(id) && titled(id))
         .map(dayNote).map(id => id === 'omer' ? t('tools.sd_note_omer', { n: ctx.omer }) : t(noteKey(id))));
@@ -928,11 +928,11 @@ function sdRenderHome(body) {
     }
     if (hero.childElementCount) body.appendChild(hero);
 
-    // Les offices de la journée (de Chabbat ou de semaine), sous le titre : Chaharit, Min'ha, Arvit. Celui de l'heure est marqué.
+    // Les offices de la journée (de Chabbat ou de semaine), sous le titre : Chaharit, Minha, Arvit. Celui de l'heure est marqué.
     const offices = SiddurCore.yomTovFestival(ctx) || ytService
-        ? [['yt-chacharit', 'Chaharit', 'שחרית'], ['yt-moussaf', 'Moussaf', 'מוסף'], ['yt-minha', 'Min\'ha', 'מנחה'], ['yt-arvit', 'Arvit', 'ערבית']]
+        ? [['yt-chacharit', 'Chaharit', 'שחרית'], ['yt-moussaf', 'Moussaf', 'מוסף'], ['yt-minha', 'Minha', 'מנחה'], ['yt-arvit', 'Arvit', 'ערבית']]
         : ctx.flags.shabbat && !special
-        ? [['chabbat-chacharit', 'Chaharit', 'שחרית'], ['chabbat-moussaf', 'Moussaf', 'מוסף'], ['chabbat-minha', 'Min\'ha', 'מנחה']]
+        ? [['chabbat-chacharit', 'Chaharit', 'שחרית'], ['chabbat-moussaf', 'Moussaf', 'מוסף'], ['chabbat-minha', 'Minha', 'מנחה']]
         : SD_PRAYERS.map(g => [g, t('tools.sd_p_' + g), SD_HE_PRAYER[g]]);
     // L'office de l'heure qui n'est pas dans la liste (Arvit de Chabbat le vendredi soir, Arvit à la sortie de Chabbat) s'y ajoute.
     if (service && !special && !offices.some(o => o[0] === service.group)) offices.push([service.group, service.title, service.he]);
@@ -2102,13 +2102,13 @@ function sdFirstWords(text, n) {
     const words = String(text).replace(/[:.,]/g, ' ').trim().split(/\s+/).filter(Boolean);
     return words.slice(0, n || 3).join(' ') + (words.length > (n || 3) ? '…' : '');
 }
-// Ce qu'on fait si l'on s'est trompé, et depuis quand vaut une variante : texte du siddour Maguen Avot (Min'ha p. 136-147, commentaires
+// Ce qu'on fait si l'on s'est trompé, et depuis quand vaut une variante : texte du siddour Maguen Avot (Minha p. 136-147, commentaires
 // p. 163 et 544), repris tel quel. Contenu halakhique : **à relire sur le livre**.
 const SD_VAR_SINCE = {
     dewWinter: 'depuis Moussaf de Chémini Atséret',
     dewSummer: 'depuis Moussaf du 1er jour de Pessa\'h',
     barechSummer: 'depuis \'Hol hamoèd Pessa\'h jusqu\'au 7 \'Hechvan ; hors d\'Israël, jusqu\'au 60e jour après la Tekoufa de Tichri (nuit du 4 au 5, ou du 5 au 6 décembre)',
-    barechWinter: 'depuis la nuit du 7 \'Hechvan ; hors d\'Israël, depuis le 60e jour après la Tekoufa de Tichri (nuit du 4 au 5, ou du 5 au 6 décembre) ; jusqu\'à Min\'ha de la veille de Pessa\'h'
+    barechWinter: 'depuis la nuit du 7 \'Hechvan ; hors d\'Israël, depuis le 60e jour après la Tekoufa de Tichri (nuit du 4 au 5, ou du 5 au 6 décembre) ; jusqu\'à Minha de la veille de Pessa\'h'
 };
 const SD_ERR_NOTES = {
     dewSummer: 'Si, en été, on a dit « morid haguéchem », mais qu\'on s\'en rende compte avant d\'avoir dit « baroukh ata Adonaï », on reprend « Ata guibor ». Si l\'on s\'en rend compte au moment où l\'on a dit « baroukh ata Adonaï », on ajoute « lamedéni \'houkékha » puis on reprend « Ata guibor ». Si l\'on a déjà dit « mé\'hayé hamétim », on reprend au début de la Amida. Si l\'on est dans le doute, pendant les trente jours qui suivent le premier jour de Pessa\'h, on reprend au début de la Amida.',
@@ -2564,7 +2564,7 @@ const SD_DAY_RULES = [
     // Vidouï de Chaharit : le Kaddich des autres jours, et les supplications du lundi et du jeudi (« אל מלך… » jusqu'au Kaddich final).
     { id: 'chacharit-vidoui', head: /^בימים שני וחמישי אין אומרים/, usual: true, label: 'Kaddich des autres jours (ni lundi ni jeudi)', on: c => !(c.weekday === 1 || c.weekday === 4) },
     { id: 'chacharit-vidoui', head: /^בימי שני וחמישי מוסיפים/, label: 'Lundi et jeudi : supplications ajoutées', on: c => c.weekday === 1 || c.weekday === 4, toEnd: true },
-    // Fin du Vidouï de Min'ha : Lamnatséa'h, sauf la veille de Chabbat ; « Adonaï malakh » la veille de Chabbat ; « Téfila léani » un jour de jeûne public.
+    // Fin du Vidouï de Minha : Lamnatséa'h, sauf la veille de Chabbat ; « Adonaï malakh » la veille de Chabbat ; « Téfila léani » un jour de jeûne public.
     { id: 'minha-vidoui', head: /^בערב שבת לא אומרים/, usual: true, label: 'Lamnatséa\'h (sauf la veille de Chabbat)', on: c => c.weekday !== 5 },
     { id: 'minha-vidoui', head: /^בערב שבת אומרים/, label: 'Veille de Chabbat : « Adonaï malakh »', on: c => c.weekday === 5 },
     { id: 'minha-vidoui', head: /^בתענית ציבור אומרים/, label: 'Jeûne public : « Téfila léani »', on: c => !!c.flags.fastPublic },
@@ -2581,11 +2581,11 @@ const SD_DAY_RULES = [
     { id: 'chacharit-beit-yaakov', head: /^בימים שאין אומרים תחנון/, usual: true, label: 'Téfila lédavid (jours avec Tahanoun)', on: c => !c.flags.noTachanun },
     { id: 'chacharit-tora', head: /^ביום שיש בו תחנון/, usual: true, label: 'Jours avec Tahanoun : « El érekh apayim »', on: c => !c.flags.noTachanun, until: /^ביום שאין בו תחנון/ },
     { id: 'chacharit-tora', head: /^ביום שאין בו תחנון/, label: 'Jours sans Tahanoun : « Yehi Adonaï élohénou imanou »', on: c => !!c.flags.noTachanun },
-    // Min'ha : la veille d'un jour sans Tahanoun (le vendredi, la veille de Roch 'Hodech, de fête, de Hanouka…), on ne dit pas Tahanoun : c'est un jour sans Tahanoun pour Min'ha.
+    // Minha : la veille d'un jour sans Tahanoun (le vendredi, la veille de Roch 'Hodech, de fête, de Hanouka…), on ne dit pas Tahanoun : c'est un jour sans Tahanoun pour Minha.
     { id: 'chacharit-amida', head: /^בימים שאין בהם תחנון יש אומרים/, label: 'Jours sans Tahanoun : « Yehi chem » (selon l\'usage)', on: c => !!c.flags.noTachanun },
     { id: 'minha-amida', head: /^בימים שאין בהם תחנון יש אומרים/, label: 'Jours sans Tahanoun : « Yehi chem » (selon l\'usage)', on: c => sdMinhaNoTahanoun(c) },
-    // Le Tahanoun de Min'ha (« El érekh apayim » jusqu'au Kaddich), les trois rites : replié les jours où l'on ne le dit pas à Min'ha.
-    { id: 'minha-vidoui', head: /^אל ארך ?אפים אתה/, self: true, usual: true, label: 'Tahanoun (pas à Min\'ha la veille d\'un jour sans Tahanoun)', on: c => !sdMinhaNoTahanoun(c), until: /^(ואומר החזן קדיש|הש.?ץ אומר קדיש|קדיש שלם)/ },
+    // Le Tahanoun de Minha (« El érekh apayim » jusqu'au Kaddich), les trois rites : replié les jours où l'on ne le dit pas à Minha.
+    { id: 'minha-vidoui', head: /^אל ארך ?אפים אתה/, self: true, usual: true, label: 'Tahanoun (pas à Minha la veille d\'un jour sans Tahanoun)', on: c => !sdMinhaNoTahanoun(c), until: /^(ואומר החזן קדיש|הש.?ץ אומר קדיש|קדיש שלם)/ },
     { id: 'tikoun-lea', head: /^בימים שאין אומרים תחנון לא יאמר מזמור/, usual: true, label: 'Lamnatséa\'h ya\'ankha (jours avec Tahanoun)', on: c => !c.flags.noTachanun },
     // Birkat hamazon ashkénaze et 'Habad (Michna Beroura 1, 11, d'après le Chelah) : « Al naharot Bavel » les jours où l'on dit Tahanoun,
     // « Chir hamaalot » les jours sans Tahanoun (Chabbat, fêtes, Roch 'Hodech, Hanouka…). Le rite séfarade dit le psaume 67 tous les jours.
@@ -2606,7 +2606,7 @@ function sdHanukkahDay(c) {
         return n >= 1 && n <= 8 ? n : 0;
     } catch (e) { return 0; }
 }
-// Min'ha sans Tahanoun : le jour est un jour sans Tahanoun, ou la veille d'un tel jour (le vendredi…) : le Tahanoun ne se dit alors que le matin.
+// Minha sans Tahanoun : le jour est un jour sans Tahanoun, ou la veille d'un tel jour (le vendredi…) : le Tahanoun ne se dit alors que le matin.
 function sdMinhaNoTahanoun(c) { return !!(c.flags.noTachanun || c.flags.tachanunMorning); }
 function sdNoTachanun(c) { return !!(c.flags.noTachanun || c.flags.shabbat || c.flags.yomTov); }
 function sdPrevYomTov(c) { try { return !!SiddurCore.contextFor(c.fixed - 1, c.israel).flags.yomTov; } catch (e) { return false; } }
@@ -2643,7 +2643,7 @@ function sdMinyanBox(name) {
     return b;
 }
 // Les autres passages qui demandent un minyan : Barékhou (et la réponse), Modim dérabbanan et la Birkat Kohanim de la répétition.
-// { from, to, name, atoms? } ; atoms : la Birkat Kohanim de Min'ha, qui ne se dit qu'un jour de jeûne public.
+// { from, to, name, atoms? } ; atoms : la Birkat Kohanim de Minha, qui ne se dit qu'un jour de jeûne public.
 function sdMinyanRange(bares, i) {
     const b = bares[i];
     if (/ברכו את יהוה המברך$/.test(b)) {
@@ -2656,7 +2656,7 @@ function sdMinyanRange(bares, i) {
     if (bk) {
         let j = i;
         while (j + 1 < bares.length && j - i < 25 && !/^שים שלום/.test(bares[j + 1])) j++;
-        if (/^ברכת כהנים ?בתענית/.test(b)) return { from: i + 1, to: j, name: 'Birkat Kohanim', atoms: ['fastPublic'], label: 'Birkat Kohanim (jeûne public, Min\'ha proche du coucher du soleil)' };
+        if (/^ברכת כהנים ?בתענית/.test(b)) return { from: i + 1, to: j, name: 'Birkat Kohanim', atoms: ['fastPublic'], label: 'Birkat Kohanim (jeûne public, Minha proche du coucher du soleil)' };
         return { from: i, to: j, name: 'Birkat Kohanim' };
     }
     return null;
@@ -2790,7 +2790,7 @@ function sdKaddichEnd(bares, i, byHeader) {
     while (j + 1 < bares.length && !byHeader[j + 1] && SD_KADDICH_NEXT.test(bares[j + 1])) j++;
     return j;
 }
-// Tahanoun séfarade (Vidouï de Chaharit et de Min'ha, et les supplications des jeûnes) : « El Mélekh yochev al kissé rahamim » et les treize attributs (« Vayaavor… ») sont un davar chébikdoucha :
+// Tahanoun séfarade (Vidouï de Chaharit et de Minha, et les supplications des jeûnes) : « El Mélekh yochev al kissé rahamim » et les treize attributs (« Vayaavor… ») sont un davar chébikdoucha :
 // avec un minyan seulement (Choul'han Aroukh, Ora'h 'Haïm 565:5). Ils vont dans un bloc gris « Avec minyan » ; « El érekh apayim » et « Rahoum véHanoun » se disent aussi seul.
 // Rite séfarade seulement : les livres ashkénaze et 'Habad ont leurs propres usages.
 const SD_TAHANOUN_SECTION = /^((chacharit|minha)-vidoui|jeune-(esther|guedalia|tamouz|tevet))$/;
@@ -3243,7 +3243,7 @@ function sdVowelTitles(root) {
         });
     });
 }
-// Partout où le psaume (Ps 67) est un segment à lui seul : Hodou, Min'ha, Omer, Birkat haMazon, Birkat haLévana, Tikoun Léa, Arvit de Chabbat (ashkénaze).
+// Partout où le psaume (Ps 67) est un segment à lui seul : Hodou, Minha, Omer, Birkat haMazon, Birkat haLévana, Tikoun Léa, Arvit de Chabbat (ashkénaze).
 const SD_MENORA_PSALM = /^למנצח בנגינ/;
 // Masquer / afficher toutes les images de ménora d'un coup, sans redessiner la lecture : la classe « menora-off » du contenu (sdSetFont) fait le reste.
 function sdSetMenora(on) {
@@ -3587,7 +3587,7 @@ function sdRenderSection(section) {
         out.appendChild(sdVarBlock(g.atoms, name, bodyText, hallelFinal
             ? host => { const hb = sdMinyanBox('Officiant seul, à voix haute'); hb.appendChild(sdHallelFinalNote('sefarade')); sdAppendSegs(hb, g.from, g.to, bares, byHeader, seg); host.appendChild(hb); }
             : host => sdAppendSegs(host, g.from, g.to, bares, byHeader, seg), indFast ? 'fold-ind' : undefined));
-        // 9 Av (Min'ha) : ce jour-là, la conclusion ordinaire qui suit est repliée.
+        // 9 Av (Minha) : ce jour-là, la conclusion ordinaire qui suit est repliée.
         if (g.atoms.indexOf('tishaBav') !== -1 && SiddurCore.evaluate(g.atoms, sdCtx) === 'on' && g.to + 1 < trees.length && /^ברוך אתה .*בונה ירושלים/.test(bares[g.to + 1])) {
             const k = g.to + 1;
             out.appendChild(sdVarBlock([], 'Conclusion des autres jours', SiddurCore.plain(trees[k]), host => host.appendChild(seg(k)), 'off'));

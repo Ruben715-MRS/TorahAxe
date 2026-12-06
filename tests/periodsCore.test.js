@@ -213,7 +213,7 @@ test('Roch Hachana, Chavouot, Hanouka, Pourim : dates de 5786 et 5787', () => {
     assert.strictEqual(C.rangeOf('pourim', 5786, {}).start, fixed(2026, 3, 3));
 });
 
-test('jeûnes mineurs et Tich\'a BeAv : la prochaine occurrence, le jeûne reporté', () => {
+test('jeûnes mineurs et Tisha BeAv : la prochaine occurrence, le jeûne reporté', () => {
     const next = C.stateOf('jeunes', fixed(2026, 7, 10), {});
     assert.strictEqual(next.range.feast, 'guedalia');
     assert.strictEqual(next.range.start, fixed(2026, 9, 14));

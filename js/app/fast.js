@@ -3,7 +3,7 @@
 // =========================================================================
 // La veille et le jour d'un jeûne (Guédalia, 10 Tévet, Esther, 17 Tamouz, 9 Av), la carte de droite de l'accueil devient la carte du jeûne :
 // une jauge du début à la fin du jeûne. Elle ouvre l'écran du jeûne : la jauge, les horaires, pourquoi l'on jeûne,
-// et une barre fixe « Lois et coutumes » | « Min'ha du jour » (le Siddour adapte déjà Min'ha au jeûne : 'Anénou…).
+// et une barre fixe « Lois et coutumes » | « Minha du jour » (le Siddour adapte déjà Minha au jeûne : 'Anénou…).
 // La phase et les horaires viennent de js/fastCore.js.
 
 let fastReturn = 'screen-main';
@@ -120,7 +120,7 @@ function fastOpenEikha() {
 }
 
 // Le 9 Av : l'office du moment, avec les Kinot séfarades (data/siddur/tichabav-*.json, scripts/build_tichabav_kinot.py).
-//  la veille au soir et la nuit : Arvit et Kinot ; de l'aube à midi (hatsot, jusqu'où l'on dit les Kinot) : Chaharit et Kinot ; ensuite : Min'ha.
+//  la veille au soir et la nuit : Arvit et Kinot ; de l'aube à midi (hatsot, jusqu'où l'on dit les Kinot) : Chaharit et Kinot ; ensuite : Minha.
 function kinotOfficeNow(s) {
     if (s.fixed > s.today) return 'arvit';
     try {
@@ -139,7 +139,7 @@ function kinotOfficeNow(s) {
 function kinotOpen(office) { openSiddurPrayer('tichabav-' + office); }
 
 // La barre fixe du bas, selon le jeûne :
-//  jeûnes mineurs : Lois et coutumes | Min'ha du jeûne ;
+//  jeûnes mineurs : Lois et coutumes | Minha du jeûne ;
 //  9 Av : Lois et coutumes | Eikha | l'office du moment avec les Kinot ;
 //  Yom Kippour : Lois et coutumes (le Ma'hzor n'est pas encore dans l'application).
 function fastBar(s) {

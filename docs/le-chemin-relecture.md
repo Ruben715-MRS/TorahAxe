@@ -411,8 +411,8 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 ### La prière · niveau 1 : Les trois prières
 
 74. **Quelles sont les trois prières de chaque jour ?** `pr-trois-1`
-   - Réponse attendue : Chaharit, Min’ha, Arvit
-   - Autres réponses proposées (fausses) : Chaharit, Moussaf, Né’ila ; Min’ha, Arvit, Seli’hot ; Hallel, Chéma, Amida
+   - Réponse attendue : Chaharit, Minha, Arvit
+   - Autres réponses proposées (fausses) : Chaharit, Moussaf, Né’ila ; Minha, Arvit, Seli’hot ; Hallel, Chéma, Amida
    - Explication affichée : Le matin, l’après-midi et le soir. Le Chabbat, les fêtes et Roch ’Hodech, on ajoute Moussaf ; à Kippour, Né’ila.
    - Source : Berakhot 26b ; Choulhan Aroukh, Ora’h ’Haïm 89, 232 et 235
 75. **Selon le Talmud, qui a institué chacune des trois prières ?** `pr-trois-2`
@@ -964,7 +964,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 175. **À partir de quand peut-on prendre la séouda chlichit ?** `cha-repas-3`
    - Réponse attendue : L’après-midi, après midi et demi
    - Autres réponses proposées (fausses) : Dès le matin, après la prière ; Seulement après la sortie de Chabbat ; Seulement avant midi
-   - Explication affichée : Le troisième repas se prend l’après-midi ; l’usage est de le faire après la prière de Min’ha. Selon Maran, on le fait de préférence avec du pain.
+   - Explication affichée : Le troisième repas se prend l’après-midi ; l’usage est de le faire après la prière de Minha. Selon Maran, on le fait de préférence avec du pain.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 291:2 et 291:5
 176. **Comment le prophète Isaïe appelle-t-il le Chabbat ?** `cha-repas-4`
    - Réponse attendue : « Un délice » (oneg)
@@ -1477,14 +1477,14 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 266. **Combien de prières dit-on le jour de Kippour ?** `ti-kippour-2`
    - Réponse attendue : Cinq
    - Autres réponses proposées (fausses) : Trois ; Quatre ; Sept
-   - Explication affichée : Arvit (avec Kol Nidré), Chaharit, Moussaf, Min’ha et Né’ila, la prière de la « fermeture des portes ».
+   - Explication affichée : Arvit (avec Kol Nidré), Chaharit, Moussaf, Minha et Né’ila, la prière de la « fermeture des portes ».
    - Source : Yoma 87b ; Choulhan Aroukh, Ora’h ’Haïm 623
 267. **Que fait-on au moment de Kol Nidré ?** `ti-kippour-3`
    - Réponse attendue : On annule les vœux
    - Autres réponses proposées (fausses) : On sonne le chofar ; On lit le livre de Yona ; On rompt le jeûne
    - Explication affichée : Avant la nuit, en talith, on déclare nuls les vœux et serments, pour ne pas entrer dans le jour du jugement avec un engagement non tenu.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 619:1
-268. **Quel livre lit-on à Min’ha de Kippour ?** `ti-kippour-4`
+268. **Quel livre lit-on à Minha de Kippour ?** `ti-kippour-4`
    - Réponse attendue : Le livre de Yona
    - Autres réponses proposées (fausses) : Le livre de Ruth ; Le livre d’Esther ; Le livre de Kohelet
    - Explication affichée : L’histoire de Ninive montre que la téchouva sincère annule même un décret sévère.
@@ -1828,7 +1828,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 330. **Pourquoi allume-t-on aussi à la synagogue ?** `h-berakhot-6`
    - Réponse attendue : Pour faire connaître le miracle en public
    - Autres réponses proposées (fausses) : Parce que ceux qui y allument sont quittes à la maison ; Pour éclairer la lecture de la Torah ; Parce que c’est le seul endroit où l’on dit le Hallel
-   - Explication affichée : On allume à la synagogue, avec les bénédictions, entre Min’ha et Arvit, pour publier le miracle. Celui qui y a allumé doit quand même allumer chez lui.
+   - Explication affichée : On allume à la synagogue, avec les bénédictions, entre Minha et Arvit, pour publier le miracle. Celui qui y a allumé doit quand même allumer chez lui.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 671:7
 
 ### ’Hanouka · niveau 4 : Le 10 Tévet
@@ -1846,7 +1846,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 333. **Qu’ajoute-t-on dans la prière d’un jour de jeûne public ?** `h-tevet-5`
    - Réponse attendue : « Anénou »
    - Autres réponses proposées (fausses) : Le Hallel complet ; Al hanissim ; Ya’alé véyavo
-   - Explication affichée : « Réponds-nous (anénou) au jour de notre jeûne » s’ajoute à la Amida. À Min’ha, on lit à la Torah le passage où Moché implore D.ieu après la faute du veau d’or.
+   - Explication affichée : « Réponds-nous (anénou) au jour de notre jeûne » s’ajoute à la Amida. À Minha, on lit à la Torah le passage où Moché implore D.ieu après la faute du veau d’or.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 565 et 566
 334. **En Israël, quel souvenir le grand rabbinat a-t-il fixé au 10 Tévet ?** `h-tevet-6`
    - Réponse attendue : Le Kaddich général pour la Shoah
@@ -1990,7 +1990,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 359. **Quand prend-on le festin de Pourim (la séouda) ?** `p-festin-2`
    - Réponse attendue : Le jour de Pourim
    - Autres réponses proposées (fausses) : Le soir de Pourim ; La veille au soir, après le jeûne ; Le lendemain
-   - Explication affichée : Le festin se fait de jour. Un repas pris le soir de Pourim est une joie, mais il ne remplit pas l’obligation. Beaucoup le commencent après Min’ha, en veillant à en faire l’essentiel avant le coucher du soleil.
+   - Explication affichée : Le festin se fait de jour. Un repas pris le soir de Pourim est une joie, mais il ne remplit pas l’obligation. Beaucoup le commencent après Minha, en veillant à en faire l’essentiel avant le coucher du soleil.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 695:1-2
 360. **On a oublié « Al hanissim » dans la Amida de Pourim. Que fait-on ?** `p-festin-4`
    - Réponse attendue : On ne recommence pas la Amida
@@ -2361,7 +2361,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
    - Source : Choulhan Aroukh, Ora’h ’Haïm 493:2 et le Rama · réponse selon l’usage séfarade
 428. **Peut-on célébrer un mariage pendant l’Omer ?** `o-deuil-3`
    - Réponse attendue : Non, mais des fiançailles oui
-   - Autres réponses proposées (fausses) : Oui ; Seulement le Chabbat après Min’ha ; Seulement pendant les jours de Pessah
+   - Autres réponses proposées (fausses) : Oui ; Seulement le Chabbat après Minha ; Seulement pendant les jours de Pessah
    - Explication affichée : Non ; mais on peut célébrer des fiançailles, sans musique. On ne célèbre pas de mariage pendant la période de deuil ; des fiançailles restent permises, sans danse ni musique.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 493:1 ; Michna Beroura 493
 429. **Quel usage de deuil concerne la musique pendant l’Omer ?** `o-deuil-4`
@@ -2520,7 +2520,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
    - Source : Michna Ta’anit 4:6 ; Choulhan Aroukh, Ora’h ’Haïm 549:2
 457. **De quand à quand jeûne-t-on le 17 Tamouz ?** `j-tamouz-3`
    - Réponse attendue : De l’aube à la nuit
-   - Autres réponses proposées (fausses) : Du coucher du soleil la veille à la nuit ; Du lever du soleil à midi ; Du matin jusqu’à Min’ha
+   - Autres réponses proposées (fausses) : Du coucher du soleil la veille à la nuit ; Du lever du soleil à midi ; Du matin jusqu’à Minha
    - Explication affichée : C’est un petit jeûne : il commence à l’aube (’alot ha-cha’har) et finit à la sortie des étoiles.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 550:2
 458. **Le 17 Tamouz tombe un Chabbat. Quand jeûne-t-on ?** `j-tamouz-4`
@@ -2623,9 +2623,9 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
    - Explication affichée : On s’assoit à même le sol (ou sur un siège très bas) jusqu’à ’hatsot, comme un endeuillé, pour lire Eikha et les Kinot.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 559:3
 476. **Quand met-on les téfilines le 9 Av ?** `j-9av-6`
-   - Réponse attendue : À Min’ha
+   - Réponse attendue : À Minha
    - Autres réponses proposées (fausses) : À Chaharit ; Le soir ; On ne les met pas
-   - Explication affichée : Les téfilines sont appelées « parure » : le matin, en plein deuil, on ne les met pas ; on les met pour Min’ha.
+   - Explication affichée : Les téfilines sont appelées « parure » : le matin, en plein deuil, on ne les met pas ; on les met pour Minha.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 555:1
 477. **Le 9 Av tombe un Chabbat. Que fait-on ?** `j-9av-7`
    - Réponse attendue : On jeûne le dimanche
@@ -3302,8 +3302,8 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 ### La prière · niveau 1 : Les trois prières `priere-1`
 
-- Chaharit, Min’ha, Arvit : instituées par Avraham, Its’hak et Ya’akov, à la place des sacrifices quotidiens.
-- Chaharit jusqu’à la fin de la 4e heure ; Min’ha avant le coucher du soleil (a posteriori, jusqu’à environ 13 min 30 après).
+- Chaharit, Minha, Arvit : instituées par Avraham, Its’hak et Ya’akov, à la place des sacrifices quotidiens.
+- Chaharit jusqu’à la fin de la 4e heure ; Minha avant le coucher du soleil (a posteriori, jusqu’à environ 13 min 30 après).
 - Prier avec un minyan, tourné vers Jérusalem. Une Amida manquée se compense à la suivante.
 - *Source : Berakhot 26b ; Choulhan Aroukh, Ora’h ’Haïm 89 à 108 et 233*
 
@@ -3331,13 +3331,13 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 ### La prière · niveau 5 : La prière des femmes `priere-5`
 
 - Les femmes doivent prier : la prière est une demande de miséricorde.
-- Usage séfarade : Chaharit et Min’ha ; au minimum, bénédictions du matin, de la Torah et la Amida ; le premier verset du Chéma.
+- Usage séfarade : Chaharit et Minha ; au minimum, bénédictions du matin, de la Torah et la Amida ; le premier verset du Chéma.
 - ’Hanna, modèle de la prière à voix basse ; « ché’assani kirtsono » sans le Nom divin.
 - *Source : Berakhot 20b et 31a ; Choulhan Aroukh, Ora’h ’Haïm 70 et 106*
 
 ### Les Patriarches et la prière · niveau 1 : Les Patriarches en prière `ile-patriarches-1`
 
-- Avraham « se leva de bon matin » (Chaharit), Its’hak « médita dans les champs » (Min’ha), Ya’akov « rencontra l’endroit » (Arvit).
+- Avraham « se leva de bon matin » (Chaharit), Its’hak « médita dans les champs » (Minha), Ya’akov « rencontra l’endroit » (Arvit).
 - Avraham plaide pour Sodome jusqu’à dix justes.
 - *Source : Béréchit 18, 19, 24 et 28 ; Berakhot 26b*
 
@@ -3563,7 +3563,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 ### Roch Hachana et Kippour · niveau 4 : Kippour `tichri-4`
 
 - Cinq interdits et cinq prières, de Kol Nidré à Né’ila.
-- Yona à Min’ha ; Né’ila finit par le Chéma et le chofar.
+- Yona à Minha ; Né’ila finit par le Chéma et le chofar.
 - Un malade suit son médecin et son Rav (petites quantités espacées si possible) ; les enfants s’habituent vers neuf ans.
 - *Source : Vayikra 16 ; Choulhan Aroukh, Ora’h ’Haïm 611 à 623*
 
@@ -3578,7 +3578,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 - Yona fuit Ninive, est avalé par le poisson, puis prêche.
 - Ninive se repent par ses actes ; D.ieu renonce au malheur.
-- On lit Yona à Min’ha de Kippour.
+- On lit Yona à Minha de Kippour.
 - *Source : Yona 1 à 4 ; Ta’anit 16a*
 
 ### Souccot · niveau 1 : La soucca `souccot-1`
@@ -3671,7 +3671,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 - Le jeûne d’Esther : le 13 Adar, de l’aube à la sortie des étoiles ; avancé au jeudi si le 13 tombe un Chabbat.
 - Il rappelle le jeûne des Juifs le jour de la bataille. Femmes enceintes, qui allaitent ou qui viennent d’accoucher, et malades (même légers) en sont dispensés.
-- Avant Min’ha du jeûne, un don en souvenir du demi-sicle (environ 9 g d’argent, ou trois demi-pièces) ; le Chabbat d’avant, la lecture de Zakhor.
+- Avant Minha du jeûne, un don en souvenir du demi-sicle (environ 9 g d’argent, ou trois demi-pièces) ; le Chabbat d’avant, la lecture de Zakhor.
 - *Source : Choulhan Aroukh, Ora’h ’Haïm 685 et 686*
 
 ### Pourim · niveau 2 : La lecture de la Méguila `pourim-2`
@@ -3768,7 +3768,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 - Deuil en souvenir des 24 000 élèves de Rabbi Akiva, morts faute de respect mutuel.
 - Séfarades : pas de coupe de cheveux jusqu’au matin du 34e jour ; pas de mariage ; fiançailles sans musique.
 - Pas de musique instrumentale ; les chants sans instruments sont permis.
-- Lag baOmer, le 33e jour : jour de joie, hilloula de Rabbi Chimon bar Yo’haï, pas de Ta’hanoun (ni à Min’ha de la veille, chez les séfarades).
+- Lag baOmer, le 33e jour : jour de joie, hilloula de Rabbi Chimon bar Yo’haï, pas de Ta’hanoun (ni à Minha de la veille, chez les séfarades).
 - *Source : Yevamot 62b ; Choulhan Aroukh, Ora’h ’Haïm 493*
 
 ### L’Omer et Chavouot · niveau 3 : Chavouot, le don de la Torah `chavouot-3`
@@ -3824,7 +3824,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 - Le 9 Av : les explorateurs, les deux Temples, Bétar, Jérusalem labourée.
 - De la veille au soir à la nuit suivante ; cinq interdits.
-- Étude limitée aux textes tristes ; assis par terre jusqu’à ’hatsot ; téfilines à Min’ha.
+- Étude limitée aux textes tristes ; assis par terre jusqu’à ’hatsot ; téfilines à Minha.
 - Un 9 Av qui tombe un Chabbat est repoussé au dimanche.
 - *Source : Michna Ta’anit 4:6 ; Choulhan Aroukh, Ora’h ’Haïm 552 à 559*
 

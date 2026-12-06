@@ -422,7 +422,7 @@
                 'Le premier agneau est l\'acham (le délictif) : avec le log d\'huile, il est balancé (tenoufa) devant l\'Éternel, puis immolé (14:12-13).',
                 'Le cohen met du sang de l\'acham sur le lobe de l\'oreille droite, le pouce de la main droite et l\'orteil du pied droit (14:14).',
                 'Il verse de l\'huile dans sa main gauche, en fait sept aspersions, en met sur les mêmes trois endroits par-dessus le sang, et le reste sur la tête (14:15-18).',
-                'Puis la \'hatat (l\'expiatoire, la brebis), puis l\'ola (l\'holocauste, le deuxième agneau) avec la min\'ha (14:19-20).'
+                'Puis la \'hatat (l\'expiatoire, la brebis), puis l\'ola (l\'holocauste, le deuxième agneau) avec la minha (14:19-20).'
             ],
             ref: '14:10-20'
         }

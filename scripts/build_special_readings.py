@@ -52,7 +52,7 @@ def tup(a): return [a[1], a[2], a[3], a[4], a[5]]
 #  - shabbat : clé Hebcal du découpage en sept montées quand la fête tombe un Chabbat ;
 #  - notes : phrases du livre (notes 1 à 4 du tableau) ou précisions.
 # ----------------------------------------------------------------------------------------------------------------------------------------
-FAST_NOTE = "On lit la Torah à Chaharit et à Min'ha, mais la haftara n'est lue qu'à Min'ha."
+FAST_NOTE = "On lit la Torah à Chaharit et à Minha, mais la haftara n'est lue qu'à Minha."
 CHM_SOUCCOT = "La quatrième montée reprend le début de la lecture, comme l'usage le veut pour un jour de 'Hol HaMoèd."
 ISAIE_55 = ['Isaïe 55:6-56:8']
 FAST = {'torah': [{'r': ['Ex 32:11-14', 'Ex 34:1-10'], 'hc': 'Fast Day (Morning)'}]}
@@ -77,7 +77,7 @@ SPECIAL = [
     {'id': 'kippour-cha', 'g': 'tichri', 'fr': "Yom Kippour, Chaharit", 'he': 'יום כיפור',
      'torah': [{'r': ['Lev 16:1-34'], 'hc': 'Yom Kippur', 'shabbat': 'Yom Kippur (on Shabbat)'}],
      'maftir': [{'r': 'Nbr 29:7-11'}], 'haftara': ['Isaïe 57:14-58:14']},
-    {'id': 'kippour-min', 'g': 'tichri', 'fr': "Yom Kippour, Min'ha", 'he': 'יום כיפור',
+    {'id': 'kippour-min', 'g': 'tichri', 'fr': "Yom Kippour, Minha", 'he': 'יום כיפור',
      'torah': [{'r': ['Lev 18:1-30'], 'hc': 'Yom Kippur (Mincha, Traditional)'}], 'maftir': [],
      'haftara': ['Jonas 1:1-4:11', 'Michée 7:18-20'],
      'notes': ["La troisième montée est celle du maftir : c'est elle qui lit la haftara."]},
@@ -197,12 +197,12 @@ SPECIAL = [
     {'id': 'chavouot-2-chabbat', 'g': 'chavouot', 'fr': 'Chavouot, 2e jour (un Chabbat)', 'he': 'שבועות',
      'torah': [{'r': ['Deut 14:22-16:17'], 'hc': 'Shavuot II (on Shabbat)'}],
      'maftir': [{'r': 'Nbr 28:26-31'}], 'haftara': ['Habakkouk 2:20-3:19']},
-    # --- 17 Tamouz et Ticha BeAv ----------------------------------------------------------------------------------------------------
+    # --- 17 Tamouz et Tisha BeAv ----------------------------------------------------------------------------------------------------
     {'id': 'tamouz-17', 'g': 'ete', 'fr': '17 Tamouz', 'he': 'י״ז בתמוז',
      'torah': FAST['torah'], 'maftir': [], 'haftara': ISAIE_55, 'notes': [FAST_NOTE]},
-    {'id': 'ticha-beav-cha', 'g': 'ete', 'fr': "Ticha BeAv, Chaharit", 'he': 'תשעה באב',
-     'torah': [{'r': ['Deut 4:25-40'], 'hc': "Tish'a B'Av"}], 'maftir': [], 'haftara': ['Jérémie 8:13-9:23']},
-    {'id': 'ticha-beav-min', 'g': 'ete', 'fr': "Ticha BeAv, Min'ha", 'he': 'תשעה באב',
+    {'id': 'ticha-beav-cha', 'g': 'ete', 'fr': "Tisha BeAv, Chaharit", 'he': 'תשעה באב',
+     'torah': [{'r': ['Deut 4:25-40'], 'hc': "Tisha BeAv"}], 'maftir': [], 'haftara': ['Jérémie 8:13-9:23']},
+    {'id': 'ticha-beav-min', 'g': 'ete', 'fr': "Tisha BeAv, Minha", 'he': 'תשעה באב',
      'torah': FAST['torah'], 'maftir': [], 'haftara': ISAIE_55},
 ]
 RH_NOTE = "Si ce Chabbat tombe un Roch 'Hodech, on divise la paracha en six montées, puis la septième est Nombres 28:9-15 (note 4 du livre)."
@@ -234,7 +234,7 @@ GROUPS = [
     {'id': 'adar', 'fr': 'Adar : Chabbatot spéciaux et Pourim', 'short': 'Adar', 'he': 'אדר'},
     {'id': 'pessah', 'fr': "Pessa'h", 'he': 'פסח'},
     {'id': 'chavouot', 'fr': 'Chavouot', 'he': 'שבועות'},
-    {'id': 'ete', 'fr': 'Été : 17 Tamouz et Ticha BeAv', 'short': 'Été', 'he': 'תמוז ואב'},
+    {'id': 'ete', 'fr': 'Été : 17 Tamouz et Tisha BeAv', 'short': 'Été', 'he': 'תמוז ואב'},
 ]
 
 def inside(a, ranges):

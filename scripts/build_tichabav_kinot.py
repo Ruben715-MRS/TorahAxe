@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-# Les offices de Tich'a BeAv avec les Kinot, rite séfarade, d'après le Sidour de Torah-Box (sidour.torah-box.com) :
-#   - Arvit de Tich'a BeAv avec Kinot (le soir, au début du jeûne) ;
-#   - Chaharit de Tich'a BeAv avec Kinot (le matin) ;
-#   - Min'ha de Tich'a BeAv (la fin du jeûne).
+# Les offices de Tisha BeAv avec les Kinot, rite séfarade, d'après le Sidour de Torah-Box (sidour.torah-box.com) :
+#   - Arvit de Tisha BeAv avec Kinot (le soir, au début du jeûne) ;
+#   - Chaharit de Tisha BeAv avec Kinot (le matin) ;
+#   - Minha de Tisha BeAv (la fin du jeûne).
 # Écrit une section par passage (data/siddur/tichabav-<office>-<passage>.json) et trois groupes dans data/siddur/index.json
 # (tichabav-arvit, tichabav-chacharit, tichabav-minha). Relancer ensuite scripts/merge_siddur_fallback.js (rites ashkénaze et 'Habad).
 #
@@ -21,9 +21,9 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 's
 SITE = 'https://sidour.torah-box.com/sefarade/hebreu/'
 OFFICES = [
     # (office, page, groupe : titre français, hébreu court, titre de la page)
-    ('arvit', 'arvit-de-tich-a-beav-avec-kinot', "Tich'a BeAv : Arvit et Kinot", 'ערבית', "Arvit de Tich'a BeAv avec Kinot"),
-    ('chacharit', 'cha-harit-de-tich-a-beav-avec-kinot', "Tich'a BeAv : Chaharit et Kinot", 'שחרית', "Chaharit de Tich'a BeAv avec Kinot"),
-    ('minha', 'min-ha-de-tich-a-beav', "Tich'a BeAv : Min'ha", 'מנחה', "Min'ha de Tich'a BeAv"),
+    ('arvit', 'arvit-de-tich-a-beav-avec-kinot', "Tisha BeAv : Arvit et Kinot", 'ערבית', "Arvit de Tisha BeAv avec Kinot"),
+    ('chacharit', 'cha-harit-de-tich-a-beav-avec-kinot', "Tisha BeAv : Chaharit et Kinot", 'שחרית', "Chaharit de Tisha BeAv avec Kinot"),
+    ('minha', 'min-ha-de-tich-a-beav', "Tisha BeAv : Minha", 'מנחה', "Minha de Tisha BeAv"),
 ]
 # Les passages que le sommaire de la page ne nomme pas.
 MISSING_TITLES = {'benedictions-du-matin': 'Bénédictions du matin', 'divre-neviim': 'Divré Néviim', 'lechem-yi-houd': "Léchem Yi'houd"}

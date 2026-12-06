@@ -68,7 +68,7 @@ DAYS.forEach(([y, m, d]) => {
         assert.ok(Math.abs(z.rabbenuTam - (z.shkia + I / 60 * 72)) < 1);
     });
 
-    test('fiche, Rav Ovadia, ' + label + ' : Chéma = B + 3 × (G − B) / 12, Min\'ha guédola = lever + 6,5 I', () => {
+    test('fiche, Rav Ovadia, ' + label + ' : Chéma = B + 3 × (G − B) / 12, Minha guédola = lever + 6,5 I', () => {
         const z = ov();
         const I = (z.shkia - z.netz) / 12;
         const B = z.alot, G = z.rabbenuTam;
@@ -84,7 +84,7 @@ DAYS.forEach(([y, m, d]) => {
         assert.ok(Math.abs(z.rabbenuTam - H) < 60000, 'la nuit de 16,1° est le symétrique de l\'aube autour de midi (à la minute près)');
     });
 
-    test('fiche, ' + label + ' : Gra, midi = lever + 6 I, Min\'ha ketana = lever + 9,5 I, plag = coucher − 1,25 I, chéma Gra = lever + 3 I', () => {
+    test('fiche, ' + label + ' : Gra, midi = lever + 6 I, Minha ketana = lever + 9,5 I, plag = coucher − 1,25 I, chéma Gra = lever + 3 I', () => {
         const z = po();
         const I = (z.shkia - z.netz) / 12;
         assert.ok(Math.abs(z.chatzot - (z.netz + 6 * I)) < 1);

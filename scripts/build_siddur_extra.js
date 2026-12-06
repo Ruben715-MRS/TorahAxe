@@ -70,7 +70,7 @@ const GROUPS = [
         ['chabbat-seouda-2', 'Repas du Chabbat matin', ['Daytime Meal', 'Daytime Meal']],
         ['chabbat-kiddouch-jour', 'Kiddouch du jour', ['Daytime Meal', 'Kiddush']]
     ] },
-    { id: 'chabbat-minha', fr: 'Min\'ha du Chabbat', sections: [
+    { id: 'chabbat-minha', fr: 'Minha du Chabbat', sections: [
         ['chabbat-mi-qorbanot', 'Qorbanot (les offrandes)', ['Shabbat Mincha', 'Offerings']],
         ['chabbat-mi-ouva-letsion', 'Ouva lé-Tsion', ['Shabbat Mincha', 'Uva LeSion']],
         ['chabbat-mi-amida', 'Amida', ['Shabbat Mincha', 'Amida']],
