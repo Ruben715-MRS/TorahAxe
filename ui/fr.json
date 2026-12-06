@@ -6,6 +6,12 @@
     "subtitle": "La vie juive au quotidien",
     "tagline": "Siddour, Zmanim et tradition juive"
   },
+  "update": {
+    "title": "Nouvelle mise à jour",
+    "intro": "La version {version} de TorahAxe est disponible sur l'App Store. Mettez l'application à jour pour profiter des dernières améliorations.",
+    "go": "Mettre à jour",
+    "later": "Plus tard"
+  },
   "nav": {
     "back": "Retour",
     "menu": "Menu",
