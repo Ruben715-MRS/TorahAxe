@@ -475,16 +475,26 @@ function sdCleanTitle(fr) { return fr.replace(/ \(jours de semaine\)/, ''); }
 const SD_SEARCH_MAX = 30;
 function sdSearchBox() {
     const wrap = sdEl('div', 'sd-search');
+    const row = sdEl('div', 'sd-search-row');
     const bar = sdEl('div', 'search-bar');
     bar.appendChild(sdEl('span', 'search-bar-icon', '🔍'));
     const input = sdEl('input', 'search-bar-input');
     input.type = 'search';
     input.id = 'sd-search-input';
     input.autocomplete = 'off';
-    input.placeholder = 'Chercher une prière (Chéma, Hallel, Mezouza, שמע…)';
+    input.placeholder = 'Chercher une prière…';
     input.setAttribute('aria-label', 'Chercher une prière');
     bar.appendChild(input);
-    wrap.appendChild(bar);
+    row.appendChild(bar);
+    // La boussole du Kotel, à droite de la barre (en haut de l'écran, elle chevauchait le titre sur un téléphone étroit).
+    const kotel = sdEl('button', 'sd-round sd-kotel-btn');
+    kotel.type = 'button';
+    kotel.id = 'sd-kotel-link';
+    kotel.setAttribute('aria-label', 'Direction du Kotel');
+    kotel.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>';   // icône fixe
+    kotel.onclick = () => openTool('kotel', 'screen-tool-siddur');
+    row.appendChild(kotel);
+    wrap.appendChild(row);
     const results = sdEl('div', 'home-rows sd-search-results');
     results.id = 'sd-search-results';
     results.setAttribute('aria-live', 'polite');

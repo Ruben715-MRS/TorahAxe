@@ -43,7 +43,10 @@
 #screen-tool-siddur .sd-search .search-bar-wrap, #screen-tool-siddur .sd-search .search-bar { margin: 0; max-width: none; }
 #screen-tool-siddur .sd-search .search-bar-input { border: 0; box-shadow: none; background: transparent; padding: 0; border-radius: 0; }
 #screen-tool-siddur .sd-search-results { margin-top: 10px; }
-#screen-tool-siddur .sd-search-results:empty { margin-top: 0; }
+#screen-tool-siddur .sd-search-results:empty { display: none; }   /* sans résultat, la boîte vide n'est qu'un trait gris (bordure et ombre) */
+#screen-tool-siddur .sd-search-row { display: flex; align-items: center; gap: 10px; }
+#screen-tool-siddur .sd-search-row .search-bar { flex: 1 1 0; min-width: 0; box-sizing: border-box; }
+#screen-tool-siddur .sd-search-row .sd-round { flex: none; }
 #screen-tool-siddur .sd-pin-add .fr { color: var(--muted-text); }
 .sd-soon-tag { color: var(--home-gold, #96621a) !important; font-weight: 700 !important; text-transform: uppercase; letter-spacing: 0.05em; font-size: 10.5px !important; }
 .sd-foot { padding: 6px 4px 20px; }
