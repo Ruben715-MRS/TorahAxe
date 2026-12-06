@@ -1120,13 +1120,13 @@ function sdUpdateReadBar() {
     const limit = bar.getBoundingClientRect().bottom + 8;
     let cur = boxes[0];
     boxes.forEach(b => { if (b.getBoundingClientRect().top <= limit) cur = b; });
-    const id = cur.id.replace('sd-sec-', '');
+    const id = sdTabOf(cur.id.replace('sd-sec-', ''));       // une section sans onglet (Tahanoun non dit) compte pour la partie qui la précède
     if (sdView.ids.length > 1) { const nav = toolEl('sd-parts'); if (nav && nav.dataset.cur !== id) { nav.dataset.cur = id; sdShowPart(nav, id); } }
     const found = sdFindSection(id);
     const name = toolEl('sd-read-name'), sub = toolEl('sd-read-sub');
     if (!found || !name || !sub) return;
     name.textContent = found.section.fr;
-    if (sdView.ids.length > 1) sub.textContent = sdView.title + ' · ' + (sdView.ids.indexOf(id) + 1) + ' sur ' + sdView.ids.length;
+    if (sdView.ids.length > 1) sub.textContent = sdView.title + ' · ' + (sdTabIds().indexOf(id) + 1) + ' sur ' + sdTabIds().length;
     else {
         const list = found.group.sections;
         sub.textContent = sdCleanTitle(found.group.fr) + (list.length > 1 ? ' · ' + (list.findIndex(s => s.id === id) + 1) + ' sur ' + list.length : '');
@@ -1140,7 +1140,7 @@ function sdUpdateReadBar() {
 function sdShortName(fr) { return String(fr).replace(/\s*\([^)]*\)\s*$/, '').trim(); }
 function sdPartsList() {
     if (!sdIndex) return null;
-    if (sdView.ids.length > 1) return sdView.ids.map(id => { const f = sdFindSection(id); return { id, fr: f ? f.section.fr : id }; });
+    if (sdView.ids.length > 1) return sdTabIds().map(id => { const f = sdFindSection(id); return { id, fr: f ? f.section.fr : id }; });
     const found = sdFindSection(sdView.ids[0]);
     if (!found || found.group.sections.length < 2 || found.group.id === 'zemirot-chabbat') return null;
     return found.group.sections.map(s => ({ id: s.id, fr: s.fr }));
@@ -1800,7 +1800,7 @@ function sdOpenToc() {
                     () => { sdCloseSheet(); sdOpen(found.group.sections.map(s => s.id), sdCleanTitle(found.group.fr)); }));
             }
         } else {
-            items = sdView.ids.map(id => { const f = sdFindSection(id); return { id: id, fr: f ? f.section.fr : id, he: f ? sdShortHe(f.section.he) : '' }; });
+            items = sdTabIds().map(id => { const f = sdFindSection(id); return { id: id, fr: f ? f.section.fr : id, he: f ? sdShortHe(f.section.he) : '' }; });
         }
         items.forEach(it => {
             const isCurrent = it.fr === current;
@@ -2636,6 +2636,20 @@ function sdHanukkahDay(c) {
         return n >= 1 && n <= 8 ? n : 0;
     } catch (e) { return 0; }
 }
+// Les sections « Vidouï et Tahanoun » (Chaharit, Min'ha) un jour où l'on ne dit pas Tahanoun : leur onglet (et leur titre) disparaît, puisqu'il annoncerait ce qui n'est pas récité.
+// Le Kaddich qui suit reste dans le texte, à la suite de la Amida (donc sous l'onglet précédent).
+function sdTahanounOff(id) {
+    const base = String(id).replace(/@.*$/, '');
+    if (!sdCtx) return false;
+    return base === 'minha-vidoui' ? sdMinhaNoTahanoun(sdCtx) : base === 'chacharit-vidoui' ? !!sdCtx.flags.noTachanun : false;
+}
+function sdTabIds() { return sdView.ids.filter(id => !sdTahanounOff(id)); }
+function sdTabOf(id) {
+    const at = sdView.ids.indexOf(id);
+    if (at < 0 || !sdTahanounOff(id)) return id;
+    for (let k = at - 1; k >= 0; k--) if (!sdTahanounOff(sdView.ids[k])) return sdView.ids[k];
+    return id;
+}
 // Minha sans Tahanoun : le jour est un jour sans Tahanoun, ou la veille d'un tel jour (le vendredi…) : le Tahanoun ne se dit alors que le matin.
 function sdMinhaNoTahanoun(c) { return !!(c.flags.noTachanun || c.flags.tachanunMorning); }
 function sdNoTachanun(c) { return !!(c.flags.noTachanun || c.flags.shabbat || c.flags.yomTov); }
@@ -3313,7 +3327,7 @@ function sdRenderSection(section) {
     const marks = sdRite() === 'sefarade' ? SD_WEEKDAY_MARKS[section.id] : null;
     if (marks) box.dataset.weekdayReview = '';
     const banner = sdBannerFor(section.id);
-    if (sdView.ids.length > 1 && !banner) {
+    if (sdView.ids.length > 1 && !banner && !sdTahanounOff(section.id)) {
         const head = sdEl('h4', 'sd-sec-head');
         head.appendChild(sdEl('span', '', section.fr));
         const he = sdEl('span', 'sd-sec-head-he', section.he);
@@ -3452,7 +3466,7 @@ function sdRenderSection(section) {
     let tahanCtrl = false;
     // Les jours sans Tahanoun (fêtes, Hanouka, Roch 'Hodech, jours de Lag Baomer…), et à Min'ha aussi la veille de ces jours (le vendredi…) : le Vidouï et le Tahanoun,
     // jusqu'au Kaddich qui suit, ne se disent pas. On ne les affiche pas ; le Kaddich et ce qui vient après restent. Les trois rites.
-    const tahanOff = section.id === 'minha-vidoui' ? sdMinhaNoTahanoun(sdCtx) : section.id === 'chacharit-vidoui' ? !!sdCtx.flags.noTachanun : false;
+    const tahanOff = sdTahanounOff(section.id);
     const tahanEnd = tahanOff ? SiddurCore.tahanounEnd(bares) : -1;
     let i = 0;
     // Le Chéma (séfarade) : la longue consigne d'intention est remplacée par un dépliant de halakha, à la même place.
