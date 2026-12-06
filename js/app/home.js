@@ -781,7 +781,7 @@ function homeFastCard(fast) {
 // La carte de Pourim : violette, une jauge des mitsvot cochées.
 function homePourimCard(pourim) {
     const done = pourimDone(pourim.year);
-    const card = homeActionCard(t(pourim.phase === 'eve' ? 'pourim.label_eve' : 'pourim.label_day'), 'Pourim', t('pourim.card_action'), pourimRing(done, true), () => openPourim('screen-main'));
+    const card = homeActionCard(t(pourim.phase === 'eve' ? 'pourim.label_eve' : 'pourim.label_day'), pourimName(pourim), t('pourim.card_action'), pourimRing(done, true), () => openPourim('screen-main'));
     card.classList.add('home-fast-card', 'home-pourim-card');
     const p = PourimCore.progress(done);
     card.setAttribute('aria-description', t('pourim.aria', { n: p.n, total: p.total }));

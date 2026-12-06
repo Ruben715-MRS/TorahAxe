@@ -18775,7 +18775,9 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .pourim-ring .fast-ring-fill { stroke: #b07ad8; }
 .pourim-list { display: flex; flex-direction: column; gap: 8px; }
 .pourim-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border-soft); cursor: pointer; }
-.pourim-item input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: #7b3fb0; }
+/* La case : Tailwind (forms) la colore avec `color`, le navigateur avec `accent-color` ; les deux en violet. */
+.pourim-item input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; border-radius: 6px; color: #7b3fb0; accent-color: #7b3fb0; }
+.pourim-item input:focus { --tw-ring-color: #b07ad8; }
 .pourim-item-text { display: flex; flex-direction: column; gap: 2px; }
 .pourim-item-text small { font-size: .9rem; opacity: .75; }
 .pourim-item.is-done b { text-decoration: line-through; text-decoration-color: #b07ad8; }

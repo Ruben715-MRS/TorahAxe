@@ -38,6 +38,16 @@ function profileDomicileSet(d) {
 function profileDomicileAskedMark() { try { localStorage.setItem(DOMICILE_ASKED_KEY, '1'); } catch (e) { /* sans importance */ } }
 function profileDomicileAsked() { try { return localStorage.getItem(DOMICILE_ASKED_KEY) === '1'; } catch (e) { return true; } }
 
+// Jérusalem (ville fortifiée) : Pourim se fête le 15 Adar (Chouchan Pourim). Ne compte que pour un domicile en Israël.
+const JERUSALEM_KEY = 'torahaxe_jerusalem_v1';
+function profileJerusalem() {
+    try { return localStorage.getItem(JERUSALEM_KEY) === '1'; } catch (e) { return false; }
+}
+function profileJerusalemSet(on) {
+    try { if (on) localStorage.setItem(JERUSALEM_KEY, '1'); else localStorage.removeItem(JERUSALEM_KEY); } catch (e) { /* valable pour cette séance */ }
+    profileRefreshAll();
+}
+
 // Une première suggestion : d'après le lieu des Zmanim s'il y en a un, sinon le fuseau horaire de l'appareil.
 function profileDomicileGuess() {
     try {
@@ -117,6 +127,11 @@ function profileRender(body) {
     ], profileDomicile() || 'none', id => profileDomicileSet(id === 'none' ? null : id));
     dom.appendChild(profileNode('p', 'modal-desc', t('welcome.domicile_settings_note')));
     body.appendChild(dom);
+    const jer = profileChoices(t('welcome.jerusalem_label'), [
+        { id: 'no', label: t('welcome.jerusalem_no') }, { id: 'yes', label: t('welcome.jerusalem_yes') }
+    ], profileJerusalem() ? 'yes' : 'no', id => profileJerusalemSet(id === 'yes'));
+    jer.appendChild(profileNode('p', 'modal-desc', t('welcome.jerusalem_note')));
+    body.appendChild(jer);
 }
 
 // La fiche d'accueil : au premier lancement seulement (« Plus tard » compte aussi : on ne la repose pas).

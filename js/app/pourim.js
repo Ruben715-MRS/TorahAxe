@@ -16,7 +16,7 @@ function pourimEl(tag, cls, text) {
     return e;
 }
 
-// La veille ou le jour de Pourim au lieu réglé : { phase, fixed, year } ou null.
+// La veille ou le jour de Pourim au lieu réglé (à Jérusalem, Chouchan Pourim) : { phase, fixed, year, jerusalem, meshoulash } ou null.
 function pourimToday() {
     try {
         const place = typeof sdReadPlace === 'function' ? sdReadPlace() : null;
@@ -24,7 +24,8 @@ function pourimToday() {
         const d = place ? ZmanimCore.civilDateOf(place.tz, now) : { year: new Date(now).getFullYear(), month: new Date(now).getMonth() + 1, day: new Date(now).getDate() };
         const fixed = CalendarYearCore.gregorianToFixed(d.year, d.month, d.day);
         const israel = typeof profileIsrael === 'function' ? profileIsrael(place) : false;
-        return PourimCore.state({ fixed: fixed, israel: israel });
+        const jerusalem = israel && typeof profileJerusalem === 'function' && profileJerusalem();
+        return PourimCore.state({ fixed: fixed, israel: israel, jerusalem: jerusalem });
     } catch (e) { return null; }
 }
 
@@ -81,18 +82,23 @@ function pourimOpenMeguila() {
 }
 function pourimOpenSiddur() { openSiddurSections(['pourim-meguila', 'pourim-chochanat-yaakov', 'pourim-jour'], 'Pourim'); }
 
+function pourimName(s) { return s && s.jerusalem ? t('pourim.name_chouchan') : 'Pourim'; }
+
 function pourimRender() {
     const body = document.getElementById('pourim-body');
     body.textContent = '';
     const s = pourimToday();
     if (!s) {
+        document.getElementById('pourim-title').textContent = 'Pourim';
         body.appendChild(pourimEl('p', 'han-note', t('pourim.none')));
         return;
     }
     const done = pourimDone(s.year);
+    document.getElementById('pourim-title').textContent = pourimName(s);
     body.appendChild(pourimEl('p', 'fast-phase', t(s.phase === 'eve' ? 'pourim.label_eve' : 'pourim.label_day')));
     body.appendChild(pourimRing(done, false));
     body.appendChild(pourimEl('p', 'han-note', t(s.phase === 'eve' ? 'pourim.intro_eve' : 'pourim.intro_day')));
+    if (s.meshoulash) body.appendChild(pourimEl('p', 'han-note han-warn', t('pourim.meshoulash')));
 
     const list = pourimEl('div', 'pourim-list');
     PourimCore.MITSVOT.forEach(id => {
