@@ -7,7 +7,11 @@
     --home-on-navy: #ffffff;
     --home-gold: #96621a;
     --home-heb: 'HX Frank', 'HX Torah', 'Times New Roman', serif;
+    /* Largeur commune des pages (accueil, Zmanim, Tombeaux, Bibliothèque) : 560 px sur iPhone, 960 px sur iPad en portrait, 1240 px en paysage. */
+    --page-max: 560px;
 }
+@media (min-width: 700px) { :root { --page-max: 960px; } }
+@media (min-width: 1200px) { :root { --page-max: 1240px; } }
 :root[data-theme="dark"] {
     --home-navy: #17346b;
     --home-gold: #dba95a;
@@ -33,7 +37,7 @@ body > #screen-main {
 
 .home-content {
     width: 100%;
-    max-width: 560px;
+    max-width: var(--page-max);
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -558,3 +562,19 @@ div.home-card:active { background: var(--surface); }
 .home-card.home-fast-card.home-bhm-card { color: #f6f1ec; border-color: #3b2f27; background: linear-gradient(160deg, #6b5a4c, #2f2620); }
 .home-bhm-card small, .home-bhm-card .home-card-visual { color: #e2d6cb; }
 .home-bhm-card .bhm-ring .fast-ring-fill { stroke: #d9b98a; }
+
+/* --- Grands écrans (iPad) : la colonne s'élargit (--page-max), les listes passent sur deux puis trois colonnes. --- */
+@media (min-width: 700px) {
+    .home-pane { padding-inline: 36px; }
+    .home-rows:has(> :nth-child(2)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .home-rows:has(> :nth-child(2)) .home-row + .home-row { border-top: 0; }
+    .home-rows:has(> :nth-child(2)) .home-row { border-bottom: 1px solid var(--border-soft); }
+    .home-rows:has(> :nth-child(2)) .home-row:nth-child(odd) { border-inline-end: 1px solid var(--border-soft); }
+    .home-tiles.c2 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .home-schedule .home-time { flex: 1 0 88px; }
+}
+@media (min-width: 1200px) {
+    .home-rows:has(> :nth-child(2)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .home-rows:has(> :nth-child(2)) .home-row:nth-child(odd) { border-inline-end: 0; }
+    .home-rows:has(> :nth-child(2)) .home-row:not(:nth-child(3n)) { border-inline-end: 1px solid var(--border-soft); }
+}

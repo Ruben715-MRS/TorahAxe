@@ -19507,3 +19507,10 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 /* De la place sous l'arbre et les lignées pour que le bandeau ne cache rien */
 #screen-tool-genealogy .gen-sizer { margin-bottom: calc(var(--sab) + 96px); }
 #screen-tool-genealogy .gen-lines-scroll { padding-bottom: calc(var(--sab) + 96px); }
+
+/* Grands écrans : les Tombeaux et la Bibliothèque prennent la largeur commune des pages (--page-max, css/home.css) ; les autres outils gardent 520 px. */
+#screen-tool-kevarim .tool-panel, #screen-tool-library .tool-panel { max-width: var(--page-max, 520px); }
+@media (min-width: 700px) {
+    #screen-tool-kevarim .modes-header-subtitle, #screen-tool-library .modes-header-subtitle { max-width: min(900px, 100%); margin-inline: auto; }
+    .kev-map { height: min(62vh, 760px); }
+}

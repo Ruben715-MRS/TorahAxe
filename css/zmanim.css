@@ -153,7 +153,10 @@
 .zm-panel { padding-inline: 0; }
 #screen-tool-zmanim { padding-inline: 12px; }
 #screen-tool-zmanim .header-title { display: grid; place-items: center; min-height: 44px; margin: 0 0 12px; font-size: 20px; line-height: 1.45; }
-.zm-panel-day { max-width: 366px; padding-block: 0; }
+/* Toute la largeur disponible (plus de bandes vides sur l'iPhone Max), jusqu'à la largeur commune des pages (--page-max, css/home.css). */
+/* En une seule colonne, 960 px au plus : au-delà, le nom d'un horaire est trop loin de son heure (l'étape suivante passera la liste sur deux colonnes en paysage). */
+.zm-panel-day { max-width: min(var(--page-max, 560px), 960px); padding-block: 0; }
+@media (min-width: 420px) { #screen-tool-zmanim { padding-inline: 16px; } }
 .zm-day-view { gap: 12px; }
 .zm-day-view .zm-hero { padding: 16px 16px 13px; border-radius: 19px; box-shadow: none; background: radial-gradient(ellipse at 100% 0%, #2a5db0 0%, transparent 68%), linear-gradient(165deg, #001a4b, #0a2766); }
 .zm-hero-top, .zm-hero-dates { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
