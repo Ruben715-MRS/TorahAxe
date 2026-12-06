@@ -19292,6 +19292,11 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .let-lesson.is-done { border-color: #2CA85A; }
 .let-lesson-head { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .let-lesson-head small { color: var(--muted-text); font-size: 12px; }
+.let-lesson-status { display: flex; align-items: center; gap: 6px; }
+.let-lesson-status.is-clean, .let-lesson-status.is-errors { font-weight: 600; }
+.let-lesson-status.is-clean { color: #2CA85A; }
+.let-lesson-status.is-errors { color: #D98A1F; }
+.let-check { width: 16px; height: 16px; flex: 0 0 auto; }
 .let-lesson-letters { direction: rtl; font-size: 22px; letter-spacing: .12em; white-space: nowrap; }
 .let-lesson-title { margin: 6px 0 8px; font-size: 18px; }
 .let-bar { margin-bottom: 6px; }

@@ -338,6 +338,30 @@ function lettersPreview(n) {
     return LettersCore.vowelsOf(n).slice(0, 4).map(v => LettersCore.syllable('מ', v.id, 'sefarade').he).join(' ');
 }
 
+// Pastille ronde avec une coche, dessinée en SVG (rendu identique sur tous les appareils ; la couleur vient du CSS).
+function lettersCheckBadge() {
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 20 20');
+    svg.setAttribute('class', 'let-check');
+    svg.setAttribute('aria-hidden', 'true');
+    const circle = document.createElementNS(NS, 'circle');
+    circle.setAttribute('cx', '10');
+    circle.setAttribute('cy', '10');
+    circle.setAttribute('r', '10');
+    circle.setAttribute('fill', 'currentColor');
+    const tick = document.createElementNS(NS, 'path');
+    tick.setAttribute('d', 'M5.5 10.5l3 3 6-6.5');
+    tick.setAttribute('fill', 'none');
+    tick.setAttribute('stroke', '#fff');
+    tick.setAttribute('stroke-width', '2.2');
+    tick.setAttribute('stroke-linecap', 'round');
+    tick.setAttribute('stroke-linejoin', 'round');
+    svg.appendChild(circle);
+    svg.appendChild(tick);
+    return svg;
+}
+
 function lettersMenuDraw() {
     const host = toolEl('letters-menu');
     LettersUI.clear(host);
@@ -356,7 +380,10 @@ function lettersMenuDraw() {
         row.onclick = () => lettersOpen(l.n);
         const head = LettersUI.el('span', 'let-lesson-head');
         head.appendChild(LettersUI.el('strong', '', t('letters.lesson_n', { n: l.n }) + ' · ' + l.title));
-        head.appendChild(LettersUI.el('small', '', done ? t(done.mistakes === 0 ? 'letters.done_clean' : 'letters.done_errors', { n: done.mistakes }) : (l.n === firstUndone ? t('letters.next_up') : t('letters.todo'))));
+        const status = LettersUI.el('small', 'let-lesson-status' + (done ? (done.mistakes === 0 ? ' is-clean' : ' is-errors') : ''), '');
+        if (done) status.appendChild(lettersCheckBadge());
+        status.appendChild(document.createTextNode(done ? t(done.mistakes === 0 ? 'letters.done_clean' : 'letters.done_errors', { n: done.mistakes }) : (l.n === firstUndone ? t('letters.next_up') : t('letters.todo'))));
+        head.appendChild(status);
         row.appendChild(head);
         row.appendChild(LettersUI.he('span', 'let-lesson-letters' + (l.n >= 10 ? ' is-rashi' : ''), lettersPreview(l.n)));
         host.appendChild(row);
