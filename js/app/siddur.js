@@ -955,7 +955,13 @@ function sdRenderHome(body) {
     if (hero.childElementCount) body.appendChild(hero);
 
     // Les offices de la journée (de Chabbat ou de semaine), sous le titre : Chaharit, Minha, Arvit. Celui de l'heure est marqué.
-    const offices = SiddurCore.yomTovFestival(ctx) || ytService
+    // Roch Hachana : les offices de la fête (groupes rch-*, scripts/build_roch_hachana_offices.py) remplacent ceux de semaine.
+    const rhOffices = (ctx.flags.roshHashana || (service && service.rh)) && sdIndex && ['rch-chacharit', 'rch-moussaf', 'rch-minha', 'rch-arvit'].every(id => sdIndex.groups.some(g => g.id === id));
+    const offices = rhOffices
+        ? [['rch-chacharit', 'Chaharit', 'שחרית'], ['rch-moussaf', 'Moussaf', 'מוסף'], ['rch-minha', 'Minha', 'מנחה'],
+            // le soir du 2e jour, Arvit est celui de la sortie de la fête (avec la Havdala)
+            ctx.flags.roshHashana && ctx.hebrew.day === 2 && sdIndex.groups.some(g => g.id === 'rch-sortie') ? ['rch-sortie', 'Arvit (sortie)', 'ערבית'] : ['rch-arvit', 'Arvit', 'ערבית']]
+        : SiddurCore.yomTovFestival(ctx) || ytService
         ? [['yt-chacharit', 'Chaharit', 'שחרית'], ['yt-moussaf', 'Moussaf', 'מוסף'], ['yt-minha', 'Minha', 'מנחה'], ['yt-arvit', 'Arvit', 'ערבית']]
         : ctx.flags.shabbat && !special
         ? [['chabbat-chacharit', 'Chaharit', 'שחרית'], ['chabbat-moussaf', 'Moussaf', 'מוסף'], ['chabbat-minha', 'Minha', 'מנחה']]
@@ -973,7 +979,7 @@ function sdRenderHome(body) {
         b.appendChild(he);
         b.appendChild(sdEl('span', 'fr', label));
         if (b.classList.contains('is-now')) b.appendChild(sdEl('span', 'sub', 'À cette heure'));
-        else if ((gid === 'arvit' || gid === 'yt-arvit') && sdPlace) { const when = sdArvitTime(); if (when) b.appendChild(sdEl('span', 'sub', when)); }
+        else if ((gid === 'arvit' || gid === 'yt-arvit' || gid === 'rch-arvit' || gid === 'rch-sortie') && sdPlace) { const when = sdArvitTime(); if (when) b.appendChild(sdEl('span', 'sub', when)); }
         b.onclick = () => sdOpenGroup(gid);
         prayers.appendChild(b);
     });
