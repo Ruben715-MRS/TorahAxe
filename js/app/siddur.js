@@ -1438,8 +1438,10 @@ function sdAliyahName(r, list, k) {
     if (r.kind === 'yomTov' && a.book === 1 && list[0].book === 5) return 'חתן בראשית';
     return SD_ALIYA_NAMES[k];
 }
-function sdOpenReading() {
+// `dayOverride` : à Hanouka, le jour (1 à 8) choisi dans la bande de jours de la feuille, à la place du jour courant.
+function sdOpenReading(dayOverride) {
     if (typeof TorahReadingCore === 'undefined') return;
+    if (typeof dayOverride !== 'number') dayOverride = 0;
     sdSheet('Lecture de la Torah', (body) => {
         body.appendChild(sdEl('p', 'tool-small', t('tools.sd_loading')));
         const load = sdWeekday && sdSpecial && sdChm && sdShabbatHan && sdYomTov ? Promise.resolve(sdWeekday) : Promise.all([sdFetchJson('data/torah/weekday.json'), sdFetchJson('data/torah/parashot.json'), sdFetchJson('data/torah/special-readings.json'), sdFetchJson('data/torah/chol-hamoed.json'), sdFetchJson('data/torah/shabbat-hanouka.json'), sdFetchJson('data/torah/yom-tov.json')]).then(([w, p, s, c, h, y]) => { sdParashot = p; sdSpecial = s; sdChm = c; sdShabbatHan = h; sdYomTov = y; return (sdWeekday = w); });
@@ -1448,7 +1450,14 @@ function sdOpenReading() {
             const next = TorahReadingCore.nextReading(sdCtx.fixed, israel, sdCtxOpts());
             toolClear(body);
             if (!next) { body.appendChild(sdEl('p', 'sd-info', 'Pas de lecture de la Torah dans les jours qui viennent.')); return; }
-            const r = next.reading;
+            let r = next.reading;
+            // Hanouka (hors Chabbat) : un autre jour que le jour courant ; Roch 'Hodech Tévet se lit sur le calendrier de ce jour-là.
+            const hanDay = r.kind === 'hanukkah' && !r.shabbat;
+            const todayDay = r.day;
+            if (hanDay && dayOverride >= 1 && dayOverride <= 8 && dayOverride !== r.day) {
+                const dayFixed = next.fixed - r.day + dayOverride;
+                r = { kind: 'hanukkah', day: dayOverride, rc: !!SiddurCore.contextFor(dayFixed, israel, sdCtxOpts()).flags.rc };
+            }
             const parasha = (r.kind === 'parasha' || r.shabbat) && sdParashot && r.parasha !== undefined && r.parasha !== null ? sdParashot.parashot[r.parasha] : null;
             const head = sdEl('div', 'sd-reading-head');
             const title = r.kind === 'parasha' ? 'Paracha ' + (parasha ? parasha.fr : '') : r.kind === 'hanukkah' ? (r.shabbat ? 'Chabbat Hanouka, ' : 'Hanouka, ') + (r.day === 1 ? '1er' : r.day + 'e') + ' jour' + (r.day === 6 || r.rc ? ' (Roch \'Hodech)' : '') : r.kind === 'cholHamoed' ? sdChmTitle(r) : r.kind === 'yomTov' ? sdYomTovTitle(r) : SD_READING_NAMES[r.kind];
@@ -1456,7 +1465,25 @@ function sdOpenReading() {
             if (parasha) { const he = sdEl('p', 'sd-reading-he', 'פרשת ' + parasha.he); he.lang = 'he'; he.dir = 'rtl'; head.appendChild(he); }
             if (parasha && r.shabbat) head.appendChild(sdEl('p', 'sd-reading-when', 'Paracha ' + parasha.fr + '.'));
             if (next.fixed !== sdCtx.fixed) head.appendChild(sdEl('p', 'sd-reading-when', 'Pas de lecture aujourd\'hui. Prochaine lecture : ' + sdCivilLabel(next.fixed) + '.'));
+            else if (hanDay && r.day !== todayDay) head.appendChild(sdEl('p', 'sd-reading-when', 'Ce n\'est pas la lecture d\'aujourd\'hui (' + (todayDay === 1 ? '1er' : todayDay + 'e') + ' jour).'));
             body.appendChild(head);
+            if (hanDay) {
+                // Les huit jours de Hanouka : le jour courant est présélectionné.
+                const days = sdEl('div', 'sd-han-days');
+                days.setAttribute('role', 'group');
+                days.setAttribute('aria-label', 'Jour de Hanouka');
+                for (let n = 1; n <= 8; n++) {
+                    const b = sdEl('button', 'sd-han-day', String(n));
+                    b.type = 'button';
+                    b.setAttribute('aria-pressed', n === r.day ? 'true' : 'false');
+                    b.setAttribute('aria-label', (n === 1 ? '1er' : n + 'e') + ' jour' + (n === todayDay && next.fixed === sdCtx.fixed ? ' (aujourd\'hui)' : ''));
+                    if (n === todayDay && next.fixed === sdCtx.fixed) b.classList.add('is-today');
+                    b.onclick = () => sdOpenReading(n);
+                    days.appendChild(b);
+                }
+                body.appendChild(days);
+                body.appendChild(sdEl('p', 'sd-info', 'On appelle trois hommes (Cohen, Lévi, Israël) : chaque jour de Hanouka, on lit dans la section Nasso l\'offrande du chef de tribu de ce jour. Après la lecture, on dit le demi-Kaddich.'));
+            }
             const list = TorahReadingCore.aliyot(r, data, { special: sdSpecial, cholHamoed: sdChm, shabbatHanukkah: sdShabbatHan, yomTov: sdYomTov });
             if (!list) { body.appendChild(sdEl('p', 'sd-info', 'La lecture de ' + SD_READING_NAMES[r.kind] + ' n\'est pas encore dans l\'application.')); return; }
             return Promise.all([...new Set(list.map(a => a.book))].map(n => sdLoadBook(n).then(bk => [n, bk]))).then(entries => {

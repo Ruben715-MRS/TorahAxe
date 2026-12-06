@@ -502,11 +502,11 @@
         var has_ = function (o) { return occ.indexOf(o) >= 0; };
         if (has_('rc')) {
             var rc = RC_SECTIONS.slice();
-            if (has_('hanouka') && has('hanouka-chacharit')) rc.splice(rc.indexOf('rh-hallel') + 1, 0, 'hanouka-chacharit');     // la lecture de Hanouka, après celle de Roch 'Hodech
+            // la lecture de Hanouka (les Nessiim) n'est plus une section de l'office : elle est dans la feuille « Lecture de la Torah », avec le choix du jour
             return all(rc) ? { ids: head.concat(rc, keep), trim: {} } : null;
         }
         if (has_('hanouka')) {
-            var han = ['rh-hallel', 'chacharit-tora', 'hanouka-chacharit'];
+            var han = ['rh-hallel', 'chacharit-tora'];     // la lecture de Hanouka est dans la feuille du bouton « Lecture de la Torah »
             if (!all(han)) return null;
             var trimH = {}; trimH['rh-hallel'] = HALLEL_TAIL_FROM;
             return { ids: head.concat(han, without(tail, ['chacharit-vidoui', 'chacharit-tora'])), trim: trimH };

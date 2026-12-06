@@ -131,17 +131,18 @@ test("Roch 'Hodech : Chaharit suit l'ordre du livre (Hallel, Torah, Moussaf, Bar
     assert.deepStrictEqual(S2.officeFor('chacharit', group, ['rc'], ['chacharit-amida']).ids, group);
 });
 
-test("Hanouka : Hallel (sans la lecture de Roch 'Hodech), Torah, lectures de Hanouka, puis la suite ; Roch 'Hodech Tévet y ajoute les sections de Roch 'Hodech", () => {
+test("Hanouka : Hallel (sans la lecture de Roch 'Hodech), Torah, puis la suite ; Roch 'Hodech Tévet y ajoute les sections de Roch 'Hodech", () => {
     const S2 = require('../js/siddurCore.js');
     const group = officeIds('chacharit');
     const han = S2.officeFor('chacharit', group, ['hanouka'], OFFICE_ALL);
     const cut = han.ids.indexOf('chacharit-amida');
-    assert.deepStrictEqual(han.ids.slice(cut + 1, cut + 4), ['rh-hallel', 'chacharit-tora', 'hanouka-chacharit']);
+    assert.deepStrictEqual(han.ids.slice(cut + 1, cut + 3), ['rh-hallel', 'chacharit-tora']);
+    assert.ok(!han.ids.includes('hanouka-chacharit'));          // la lecture du jour est dans la feuille « Lecture de la Torah »
     assert.deepStrictEqual(han.trim, { 'rh-hallel': S2.HALLEL_TAIL_FROM });
     assert.ok(!han.ids.includes('chacharit-vidoui'));
     assert.ok(han.ids.includes('chacharit-achre') && han.ids.includes('chacharit-chir-chel-yom') && han.ids.includes('chacharit-alenou'));
     const both = S2.officeFor('chacharit', group, ['rc', 'hanouka'], OFFICE_ALL).ids;
-    assert.strictEqual(both[both.indexOf('rh-hallel') + 1], 'hanouka-chacharit');
+    assert.ok(!both.includes('hanouka-chacharit'));
     assert.ok(both.includes('rh-moussaf') && both.includes('rh-barkhi-nafchi'));
 });
 
