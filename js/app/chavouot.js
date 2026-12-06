@@ -5,7 +5,8 @@
 //  - la veille : la jauge du Omer complète (49/49) : le compte mène au don de la Torah ;
 //  - pendant la fête : le jour de la fête (1/2 en diaspora).
 // L'écran : le sens de la fête, les bougies (et l'Érouv tavchilin quand la fête précède un Chabbat), les usages du jour selon le rite,
-// et une barre fixe « Lois et coutumes » | « Ruth » (la Méguila, dans le Tanakh) | « Siddour » (les prières des fêtes).
+// et une barre fixe « Lois et coutumes » | « Tikoun » (la veille : le Tikoun leil Chavouot) ou « Ruth » (pendant : la Méguila, dans le Tanakh) | « Siddour ».
+// Les Azharot (usage séfarade) s'ouvrent depuis l'encadré du rite.
 // Sans cases à cocher : pendant la fête, on n'utilise pas d'appareil électronique. La phase vient de js/chavouotCore.js.
 
 let chavouotReturn = 'screen-main';
@@ -55,11 +56,24 @@ function chavouotOpenRuth() {
     tanakhOpenAt('ruth', 0, 'both');
 }
 function chavouotOpenSiddur() { openSiddurPrayer('regalim'); }
+function chavouotOpenTikoun() { openSiddurPrayer('tikoun-chavouot'); }
+function chavouotOpenAzharot() { openSiddurPrayer('azharot'); }
+
+function chavouotBar(s) {
+    const bar = document.getElementById('chavouot-bar');
+    bar.textContent = '';
+    const btn = (key, fn) => { const b = pourimEl('button', '', t(key)); b.type = 'button'; b.onclick = fn; bar.appendChild(b); };
+    btn('chavouot.bar_laws', chavouotOpenLaws);
+    if (s && s.phase === 'eve') btn('chavouot.bar_tikoun', chavouotOpenTikoun);
+    else btn('chavouot.bar_ruth', chavouotOpenRuth);
+    btn('chavouot.bar_siddur', chavouotOpenSiddur);
+}
 
 function chavouotRender() {
     const body = document.getElementById('chavouot-body');
     body.textContent = '';
     const s = chavouotToday();
+    chavouotBar(s);
     if (!s) {
         body.appendChild(pourimEl('p', 'han-note', t('chavouot.none')));
         return;
@@ -75,6 +89,10 @@ function chavouotRender() {
             ? t('chavouot.candles_after', { time: chavouotTime(s, s.times.havdalah) })
             : t('chavouot.candles', { time: chavouotTime(s, s.times.candles) })));
         body.appendChild(pourimEl('p', 'han-note', t('chavouot.tikoun')));
+        const tk = pourimEl('button', 'chavouot-link', t('chavouot.open_tikoun'));
+        tk.type = 'button';
+        tk.onclick = chavouotOpenTikoun;
+        body.appendChild(tk);
     } else {
         body.appendChild(pourimEl('p', 'han-note', t('chavouot.day')));
         if (s.secondNight) body.appendChild(pourimEl('p', 'han-note', s.eruv
@@ -84,6 +102,12 @@ function chavouotRender() {
     }
     const box = pourimEl('div', 'fast-times chavouot-rite');
     box.appendChild(pourimEl('p', '', t('chavouot.rite_' + rite)));
+    if (rite === 'sefarade') {
+        const link = pourimEl('button', 'chavouot-link', t('chavouot.open_azharot'));
+        link.type = 'button';
+        link.onclick = chavouotOpenAzharot;
+        box.appendChild(link);
+    }
     body.appendChild(box);
     body.appendChild(pourimEl('p', 'han-note', t('chavouot.note')));
 }

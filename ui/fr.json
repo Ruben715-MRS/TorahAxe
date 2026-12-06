@@ -8213,7 +8213,7 @@
     "eruv": "Cette année, la fête commence un vendredi et le Chabbat la suit : aujourd'hui, avant la fête, on fait l'Érouv tavchilin pour pouvoir cuisiner pendant la fête en vue du Chabbat.",
     "candles": "Allumage des bougies de la fête : {time}, avec les bénédictions Léhadlik ner chel yom tov et Chéhé'héyanou.",
     "candles_after": "La veille est un Chabbat : on allume les bougies de la fête après sa sortie ({time}), à partir d'une flamme déjà allumée ; on dit Vatodiénou dans la Amida du soir.",
-    "tikoun": "Beaucoup veillent toute la nuit à étudier la Torah (Tikoun leil Chavouot), puis prient Chaharit au lever du jour.",
+    "tikoun": "Beaucoup veillent toute la nuit à étudier la Torah (Tikoun leil Chavouot) : le début et la fin de chaque paracha, de chaque livre des Prophètes et des Écrits et de chaque traité de la Michna, puis on prie Chaharit au lever du jour.",
     "day": "Jour de fête : pas de travail, sauf ce qui sert aux repas. Hallel complet à la prière du matin ; on lit les Dix Commandements (Exode 19-20). On lit aussi la Méguila de Ruth. L'usage est de prendre un repas lacté.",
     "second_night": "Ce soir, après la sortie des étoiles ({time}), on allume les bougies du second jour à partir d'une flamme déjà allumée.",
     "second_night_shabbat": "Ce soir commence le Chabbat, second jour de la fête : on allume avant {time}, à partir d'une flamme déjà allumée (bénédiction de Chabbat et de yom tov).",
@@ -8224,6 +8224,9 @@
     "note": "Pour les cas particuliers, demandez à votre rabbin.",
     "bar_laws": "Lois et coutumes",
     "bar_ruth": "Ruth",
+    "bar_tikoun": "Tikoun",
+    "open_tikoun": "Lire le Tikoun leil Chavouot ›",
+    "open_azharot": "Lire les Azharot ›",
     "bar_siddur": "Siddour"
   },
   "hanouka": {

@@ -18801,6 +18801,8 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .lag-rite p { margin: 0; }
 .chavouot-ring .fast-ring-fill, .chavouot-body .omer-ring .fast-ring-fill { stroke: #3f9a7c; }
 .chavouot-rite p { margin: 0; }
+.chavouot-link { align-self: flex-start; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: #1f7a5e; cursor: pointer; }
+.chavouot-body > .chavouot-link { margin-top: -4px; }
 .pessah-steps { list-style: none; margin: 0; padding: 0; }
 .pessah-step { width: 100%; text-align: left; font: inherit; color: inherit; align-items: center; }
 .pessah-step .pourim-item-text { flex: 1; }
