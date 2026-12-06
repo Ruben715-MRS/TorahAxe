@@ -17283,6 +17283,7 @@ body > .list-screen.reader-screen { padding-top: 0; }
 .reader-title-main, .reader-title-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .reader-title-sub { max-width: 100%; font-size: 12px; color: var(--muted-text); }
 .reader-title-sub[hidden] { display: none; }
+.reader-quiet-focus:focus, .reader-quiet-focus:focus-visible { outline: none !important; box-shadow: none !important; }
 .reader-aa { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--primary-blue); color: #fff; font: 700 16px/1 var(--font-main); letter-spacing: -0.5px; cursor: pointer; box-shadow: var(--card-shadow); }
 :root[data-theme="dark"] .reader-title-main { color: var(--text-dark); }
 :root[data-theme="dark"] .reader-aa { background: var(--surface-2); color: var(--text-dark); border: 1px solid var(--border-soft); }

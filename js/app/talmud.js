@@ -374,7 +374,7 @@ readerSheetOnClose['tool-talmud-comments'] = () => {
     readerCommSheetUnmark();
     const block = at ? talmudSegmentNode(at.page, at.seg) : null;
     const badge = block && block.querySelector('[data-badge]');
-    if (badge) badge.focus({ preventScroll: true });
+    readerRestoreFocus(badge);
 };
 
 function talmudToggleComm(id, checked) {

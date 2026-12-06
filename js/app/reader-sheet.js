@@ -11,6 +11,22 @@
 // - Pendant qu'un panneau est ouvert, l'écran derrière ne défile plus au doigt (classe `reader-sheet-open`).
 // - Rien n'est inséré par innerHTML.
 
+// Au toucher ou à la souris, le focus rendu à la fermeture ne se dessine pas (le navigateur de l'iPhone y mettrait un contour bleu) ;
+// au clavier, il reste visible : on voit où l'on est revenu.
+let readerKeyboardUsed = false;
+document.addEventListener('keydown', ev => { if (ev.key === 'Tab' || ev.key === 'Escape' || ev.key === 'Enter' || ev.key === ' ') readerKeyboardUsed = true; }, true);
+document.addEventListener('pointerdown', () => { readerKeyboardUsed = false; }, true);
+
+// Rend le focus à un bouton du lecteur (le titre, « Aa », la pastille d'un verset) sans contour après un toucher.
+function readerRestoreFocus(el) {
+    if (!el || !document.contains(el) || !el.focus) return;
+    if (!readerKeyboardUsed) {
+        el.classList.add('reader-quiet-focus');
+        el.addEventListener('blur', () => el.classList.remove('reader-quiet-focus'), { once: true });
+    }
+    el.focus({ preventScroll: true, focusVisible: readerKeyboardUsed });
+}
+
 const readerSheetOpeners = {};    // id du panneau -> élément qui avait le focus avant l'ouverture
 const readerSheetOnClose = {};    // id du panneau -> fonction appelée à la fermeture (l'écran oublie le verset ouvert, etc.)
 
@@ -69,7 +85,7 @@ function readerSheetClose(id, quiet) {
     if (readerSheetOnClose[id]) readerSheetOnClose[id]();
     const opener = readerSheetOpeners[id];
     delete readerSheetOpeners[id];
-    if (!quiet && opener && document.contains(opener) && opener.focus) opener.focus({ preventScroll: true });
+    if (!quiet) readerRestoreFocus(opener);
 }
 
 // Ferme tous les panneaux d'un écran (à l'ouverture de l'écran : on arrive sur le texte, pas sur un panneau resté ouvert).

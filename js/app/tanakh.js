@@ -382,7 +382,7 @@ readerSheetOnClose['tool-tanakh-comments'] = () => {
     readerCommSheetUnmark();
     const node = at ? tanakhVerseNode(at.c, at.v) : null;
     const badge = node && (node.matches('[data-badge]') ? node : node.querySelector('[data-badge]'));
-    if (badge) badge.focus({ preventScroll: true });
+    readerRestoreFocus(badge);
 };
 
 function tanakhToggleComm(id, checked) {

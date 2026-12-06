@@ -292,7 +292,7 @@ readerSheetOnClose['tool-michna-comments'] = () => {
     readerCommSheetUnmark();
     const block = at ? toolEl('tool-michna-text').querySelector('[data-mishna="' + at.c + ':' + at.i + '"]') : null;
     const badge = block && block.querySelector('[data-badge]');
-    if (badge) badge.focus({ preventScroll: true });
+    readerRestoreFocus(badge);
 };
 
 function michnaToggleComm(id, checked) {
