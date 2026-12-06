@@ -3452,6 +3452,8 @@ function sdRenderSection(section) {
     if (section.about) box.appendChild(sdAboutCard(section.about));
     const halakha = typeof SiddurHalakhaData !== 'undefined' && sdRite() === 'sefarade' ? SiddurHalakhaData.forSection(section.id) : null;       // la halakha séfarade, pour le rite séfarade seulement
     if (halakha) box.appendChild(sdHalakhaCard(halakha));
+    // Profil femme : les lois de la prière des femmes, tout au début du siddour séfarade (Modé Ani).
+    if (typeof SiddurHalakhaData !== 'undefined' && sdRite() === 'sefarade' && section.id === 'modeh-ani' && typeof profileGender === 'function' && profileGender() === 'f') box.appendChild(sdHalakhaCard(SiddurHalakhaData.WOMEN));
     const counter = { n: 1 };
     // Le profil (homme / femme, js/app/first-profile.js) : la version du texte qui le concerne ; les indices restent ceux du livre.
     const gender = typeof profileGender === 'function' ? profileGender() : null;
