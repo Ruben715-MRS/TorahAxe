@@ -503,6 +503,8 @@
         if (has_('rc')) {
             var rc = RC_SECTIONS.slice();
             // la lecture de Hanouka (les Nessiim) n'est plus une section de l'office : elle est dans la feuille « Lecture de la Torah », avec le choix du jour
+            // Roch 'Hodech et Hanouka : après le psaume du jour, « Mizmor chir 'hanoukat habayit » (psaume 30), puis « Hochi'énou » (ordre du livre d'office de Roch 'Hodech et Hanouka)
+            if (has_('hanouka') && has('chacharit-chir-chel-yom')) rc.splice(rc.indexOf('rh-chir-chel-yom'), 1, 'rh-chir-chel-yom@0-13', 'chacharit-chir-chel-yom@18-20', 'rh-chir-chel-yom@13-');
             var trimR = {}; trimR['rh-hallel'] = HALLEL_TAIL_FROM;      // l'onglet « Hallel » s'arrête avant la sortie du rouleau, qui ouvre l'onglet « Lecture de la Torah »
             return all(rc) ? { ids: head.concat(rc, keep), trim: trimR } : null;
         }
@@ -585,6 +587,10 @@
     };
     var RANGE_NAMES = {
         'rh-hallel@34-': { fr: 'Lecture de la Torah', he: 'קריאת התורה' },
+        // Roch 'Hodech et Hanouka : le psaume du jour, puis « Mizmor chir 'hanoukat habayit », puis « Hochi'énou » (le Chir chel yom de Roch 'Hodech est coupé en deux pour l'y glisser)
+        'rh-chir-chel-yom@0-13': { fr: 'Chir chel yom', he: 'שיר של יום' },
+        'chacharit-chir-chel-yom@18-20': { fr: 'Psaume de Hanouka', he: 'מזמור שיר חנוכת הבית' },
+        'rh-chir-chel-yom@13-': { fr: 'Hochi\'énou et remise de la Torah', he: 'הושיענו' },
         'chabbat-ch-psaumes@8-': { fr: 'Psaumes du Chabbat (suite)', he: 'שחרית של שבת (המשך)' },
         'chabbat-arvit-chema@13-': { fr: 'Chéma et ses bénédictions (fin)', he: 'ק"ש וברכותיה (סיום)' },
         'regalim-mizmor-chemini@3-4': { fr: 'Éllé moadé (après Hachkivénou)', he: 'אלה מועדי' }
