@@ -1644,7 +1644,7 @@ function sdMarkSounds(root) {
     nodes.forEach(n => {
         if (!SD_HAS_NIQQUD.test(n.nodeValue)) return;
         const parent = n.parentElement;
-        if (!parent || parent.closest(SD_SOUND_SKIP) || parent.closest('[data-weekday-review]')) return;
+        if (!parent || parent.closest(SD_SOUND_SKIP) || parent.closest('[data-weekday-review], [data-weekday-seg]')) return;
         const chunks = SiddurSounds.split(n.nodeValue);
         if (chunks.length === 1 && typeof chunks[0] === 'string') return;
         const frag = document.createDocumentFragment();
@@ -3312,8 +3312,24 @@ function sdRenderSection(section) {
     sdCurSection = String(section.id).replace(/@.*$/, '');
     const box = sdEl('section', 'sd-section-box');
     box.id = 'sd-sec-' + section.id;
-    const marks = sdRite() === 'sefarade' ? SD_WEEKDAY_MARKS[section.id] : null;
-    if (marks) box.dataset.weekdayReview = '';
+    const sefarade = sdRite() === 'sefarade';
+    const morning = sefarade && SD_WEEKDAY_MARKS[section.id];
+    const range = SiddurCore.parseRangeId(section.id);
+    const shared = sefarade && SD_SHARED_SERVICE_MARKS[range.base];
+    // Les bénédictions de la Méguila ont été relues pour le soir de Pourim.
+    const eveningMegillah = section.id !== 'pourim-meguila' || sdView.ids.includes('arvit-chema');
+    // Le Léchem yi’houd de Minha de semaine précède aussi l’Amida des fêtes dans ce lecteur.
+    const weekdayQorbanot = section.id !== 'minha-qorbanot' || !sdView.ids.includes('regalim-amida');
+    const direct = sefarade && eveningMegillah && SD_SERVICE_DIRECT_MARKS[range.base];
+    const aligned = sefarade && sdAlignedServiceMarks(range.base, sdView.ids);
+    const marks = direct || aligned ? { ...shared, ...direct, ...aligned } : morning || shared;
+    function markSegment(el, index, raw) {
+        if (!marks) return;
+        const original = range.from + index;
+        if (original === 1 && !weekdayQorbanot) return;
+        sdWeekdayMarks(el, original, marks[original], raw);
+    }
+    if (morning) box.dataset.weekdayReview = '';
     const banner = sdBannerFor(section.id);
     if (sdView.ids.length > 1 && !banner) {
         const head = sdEl('h4', 'sd-sec-head');
@@ -3380,7 +3396,7 @@ function sdRenderSection(section) {
             if (el.matches('.sd-seg')) { const holder = sdEl('div', 'sd-segbox'); holder.appendChild(el); el = holder; }
             Array.prototype.slice.call(el.querySelectorAll('.sd-seg')).forEach(sdJuxta);
         }
-        if (marks) sdWeekdayMarks(el, i, marks[i], section.segments[i]);
+        markSegment(el, i, section.segments[i]);
         if (i === omerAt) el.classList.add('sd-omer-today');
         if (!sdPrefs.fr || !fr || el.classList.contains('sd-rub')) return el;
         const wrap = document.createDocumentFragment();
@@ -3494,7 +3510,7 @@ function sdRenderSection(section) {
                     const p = sdEl('p', 'sd-seg');
                     p.lang = 'he'; p.dir = 'rtl';
                     p.appendChild(sdTextNode(intro));
-                    if (marks) sdWeekdayMarks(p, h, marks[h], intro);
+                    markSegment(p, h, intro);
                     host.appendChild(p);
                 }
                 host.appendChild(seg(h + 1));
@@ -3513,7 +3529,7 @@ function sdRenderSection(section) {
             out.appendChild(sdVarBlock(selfB.m.atoms, '', bodyText, host => {
                 const p = sdEl('p', 'sd-seg'); p.lang = 'he'; p.dir = 'rtl';
                 selfB.body.forEach(b => { if (b.t === 'tag' && b.n === 'small') sdRenderNodes(b.c, p); else sdRenderNodes([b], p, true); });
-                if (marks) sdWeekdayMarks(p, from, marks[from], section.segments[from]);
+                markSegment(p, from, section.segments[from]);
                 host.appendChild(p);
                 for (let k = from + 1; k <= to; k++) host.appendChild(seg(k));
             }));
