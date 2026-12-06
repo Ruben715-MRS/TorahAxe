@@ -72,8 +72,8 @@ test('mots : seulement des lettres et des voyelles déjà vues ; le tav final a 
         assert.strictEqual(L.wordTr(w, 'ashkenaze'), w.trAsh || w.tr);
     });
     for (let n = 1; n <= 9; n++) assert.ok(L.wordsOf(n).length >= 4, 'leçon ' + n + ' : trop peu de mots');
-    assert.strictEqual(L.LESSONS.length, 14);
-    assert.strictEqual(L.CHAPTERS, 7);
+    assert.strictEqual(L.LESSONS.length, 18);
+    assert.strictEqual(L.CHAPTERS, 9);
 });
 
 test('leçons : chaque lettre est présentée une fois ; les cartes ont leur contenu', () => {
@@ -324,6 +324,92 @@ test('leçons Rachi : fiches de chaque lettre, exercices bien formés dans les d
         }
     }
     assert.strictEqual(Object.keys(seen).length, 27);
+});
+
+// --- L'écriture manuscrite (chapitre bonus, leçons 15 à 18) -----------------------------------------------------------------------------------
+test('manuscrite : les 22 lettres et les 5 finales, chacune dans une seule leçon (15 à 17), avec sa lettre carrée', () => {
+    assert.strictEqual(L.CURSIVE.length, 27);
+    assert.strictEqual(new Set(L.CURSIVE.map(r => r.ch)).size, 27);
+    L.CURSIVE.forEach(r => {
+        assert.ok(r.lesson >= 15 && r.lesson <= 17, r.ch);
+        const sq = L.squareOf(r.ch);
+        assert.ok(sq, r.ch + ' : pas de lettre carrée');
+        assert.strictEqual(sq.ch.charAt(0), r.ch);
+    });
+    for (let n = 15; n <= 17; n++) assert.strictEqual(L.cursiveOf(n).length, 9, 'leçon ' + n);
+    L.CURSIVE_GROUPS.forEach(g => g.letters.forEach(c => { assert.ok(L.CURSIVE.some(r => r.ch === c)); assert.ok(g.tips[c] && g.tips[c].length > 5, c); }));
+    // Les leçons 15 à 18 existent, dans les deux derniers chapitres.
+    for (let n = 15; n <= 18; n++) { const l = L.lesson(n); assert.ok(l && l.title && l.intro.length > 40, 'leçon ' + n); assert.ok(l.chapter >= 8 && l.chapter <= L.CHAPTERS); }
+});
+
+test('manuscrite : mots sans voyelles, seulement avec des lettres déjà vues ; les formules sont à la leçon 18', () => {
+    L.CURSIVE_WORDS.forEach(w => {
+        Array.from(w.he).filter(c => c !== ' ').forEach(c => {
+            const r = L.CURSIVE.filter(x => x.ch === c)[0];
+            assert.ok(r, w.he + ' : lettre ' + c + ' absente de la manuscrite');
+            if (w.lesson < 18) assert.ok(r.lesson <= w.lesson, w.he + ' : « ' + c + ' » (leçon ' + r.lesson + ') dans un mot de la leçon ' + w.lesson);
+        });
+        assert.ok(!/[\u05B0-\u05C7]/.test(w.he), w.he + ' : pas de voyelles en manuscrit');
+        assert.ok(w.tr && w.fr);
+        if (w.lesson < 18) assert.ok(w.he.indexOf(' ') < 0, w.he + ' : une formule avant la leçon 18');
+        if (/ת(\s|$)/.test(w.he)) assert.ok(w.trAsh, w.he + ' : tav final sans lecture ashkénaze');
+        assert.strictEqual(L.wordTr(w, 'ashkenaze'), w.trAsh || w.tr);
+    });
+    for (let n = 15; n <= 18; n++) assert.ok(L.cursiveWordsOf(n).length >= 6, 'leçon ' + n);
+});
+
+test('leçons manuscrites : fiches de chaque lettre, carte « chaque main écrit à sa façon » en 15, exercices bien formés', () => {
+    const seen = {};
+    for (let n = 15; n <= 18; n++) {
+        for (let seed = 1; seed <= 12; seed++) {
+            const cards = L.lessonCards(n, 'sefarade', seeded(seed * 23 + n));
+            assert.strictEqual(cards[0].kind, 'intro');
+            assert.strictEqual(cards.filter(c => c.kind === 'styles').length, n === 15 ? 1 : 0);
+            assert.deepStrictEqual(cards.filter(c => c.kind === 'rletter').map(c => c.ch), L.cursiveOf(n).map(r => r.ch));
+            if (seed === 1) cards.filter(c => c.kind === 'rletter').forEach(c => { assert.ok(c.cursive && !seen[c.ch]); seen[c.ch] = true; assert.ok(c.name); });
+            cards.filter(c => c.kind !== 'intro' && c.kind !== 'styles').forEach(c => assert.ok(c.cursive, c.kind + ' : pas marquée manuscrite'));
+            cards.forEach(c => {
+                if (c.kind === 'rpick') {
+                    assert.strictEqual(c.options.length, 4);
+                    assert.strictEqual(new Set(c.options).size, 4);
+                    assert.ok(c.options.includes(c.answer));
+                    c.options.forEach(o => assert.ok(L.CURSIVE.some(r => r.ch === o && r.lesson <= Math.min(n, 17))));
+                }
+                if (c.kind === 'odd') { assert.strictEqual(c.cells[c.index], c.odd); assert.strictEqual(c.cells.filter(x => x === c.odd).length, 1); assert.notStrictEqual(c.base, c.odd); }
+                if (c.kind === 'pairs') { assert.strictEqual(new Set(c.items.map(i => i.id)).size, L.PAIRS_SIZE); c.items.forEach(i => assert.ok(i.labelHe && i.rashi && i.cursive && i.he === i.label)); }
+                if (c.kind === 'read') assert.strictEqual(c.word.lesson, n);
+                if (c.kind === 'compare') c.items.forEach(i => assert.ok(i.tip));
+            });
+        }
+    }
+    assert.strictEqual(Object.keys(seen).length, 27);
+});
+
+test('leçons Rachi : aucune carte n\'est marquée manuscrite', () => {
+    for (let n = 10; n <= 14; n++) L.lessonCards(n, 'sefarade', seeded(n)).forEach(c => assert.ok(!c.cursive && !(c.items || []).some(i => i.cursive), 'leçon ' + n + ' : ' + c.kind));
+});
+
+test('police manuscrite : Gveret Levin par défaut, Playpen au choix, le reste est ignoré', () => {
+    assert.deepStrictEqual(L.CURSIVE_FONTS, ['gveret', 'playpen']);
+    assert.strictEqual(L.normalizeCursiveFont('playpen'), 'playpen');
+    assert.strictEqual(L.normalizeCursiveFont('gveret'), 'gveret');
+    [undefined, null, '', 'arial', 42].forEach(v => assert.strictEqual(L.normalizeCursiveFont(v), 'gveret'));
+});
+
+test('polices manuscrites : fichiers, licences et réglage présents dans le CSS et l\'écran', () => {
+    const root = path.join(__dirname, '..');
+    ['assets/fonts/torah/gveret-levin-400.woff2', 'assets/fonts/torah/playpen-sans-hebrew-400.woff2', 'assets/fonts/torah/LICENSE-gveret-levin.txt', 'assets/fonts/torah/LICENSE-playpen-sans-hebrew.txt']
+        .forEach(f => assert.ok(fs.existsSync(path.join(root, f)), f));
+    assert.match(fs.readFileSync(path.join(root, 'assets/fonts/torah/LICENSE-playpen-sans-hebrew.txt'), 'utf8'), /SIL OPEN FONT LICENSE/);
+    const fonts = fs.readFileSync(path.join(root, 'css/fonts.css'), 'utf8');
+    assert.match(fonts, /font-family: 'HX Gveret'/);
+    assert.match(fonts, /font-family: 'HX Playpen'/);
+    const css = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8');
+    assert.match(css, /:root\[data-cursive-font="playpen"\] \{ --cursive-font: 'HX Playpen'/);
+    assert.match(css, /\.let-word\.is-cursive \{/);
+    const app = fs.readFileSync(path.join(root, 'js/app/letters.js'), 'utf8');
+    assert.match(app, /data-cursive-font/);
+    assert.match(app, /lettersCursiveFontSet\(id\)/);
 });
 
 test('jeu Rachi : intrus parmi des formes voisines, paires forme Rachi / lettre carrée', () => {

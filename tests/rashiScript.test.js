@@ -117,7 +117,8 @@ test('CSS Rachi : aucune taille « à la main », une règle de police pour les 
     assert.ok(rules.length >= 8, 'règles de taille Rachi trouvées');
     rules.forEach(l => assert.match(l, /font-size: calc\(\d+px \* var\(--rashi-scale\)\)/, l.trim()));
     // Les tuiles « .let-tile.is-letter » ont leur police carrée : sans cette règle, les tuiles Rachi des paires s'affichaient en carré.
-    assert.match(css, /\.is-rashi, \.let-tile\.is-letter\.is-rashi \{ font-family: var\(--rashi-font\); \}/);
+    // La carte « formes qui se ressemblent » aussi : « .let-compare-cell .let-big » (police carrée) est plus spécifique que « .is-rashi ».
+    assert.match(css, /\.is-rashi, \.let-tile\.is-letter\.is-rashi, \.let-compare-cell \.let-big\.is-rashi \{ font-family: var\(--rashi-font\); \}/);
     // Un facteur par police : la police imprimée est plus petite que Frank Ruhl à corps égal, Noto plus grande.
     const imprime = /:root \{ --rashi-font: 'HX Rashi'[^}]*--rashi-scale: ([\d.]+);/.exec(css);
     const noto = /:root\[data-rashi-font="noto"\] \{[^}]*--rashi-scale: ([\d.]+);/.exec(css);
@@ -132,5 +133,19 @@ test('fiche Rachi : les deux lettres sont sur la même ligne de base (grille ali
     const css = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8');
     assert.match(css, /\.let-rashi-pair \{[^}]*display: grid;[^}]*align-items: baseline;/);
     const app = fs.readFileSync(path.join(root, 'js/app/letters.js'), 'utf8');
-    assert.match(app, /let-big is-rashi', card\.ch\)[\s\S]*?let-big', card\.ch\)/);
+    assert.match(app, /let-big is-' \+ script, card\.ch\)[\s\S]*?let-big', card\.ch\)/);
+});
+
+test('CSS manuscrite : mêmes règles que Rachi (tailles par facteur, tuiles et comparaison), un facteur par police', () => {
+    const css = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8');
+    const rules = css.split('\n').filter(l => /\.is-cursive(?!\))/.test(l) && /font-size:/.test(l) && !/\.let-styles-word/.test(l));
+    assert.ok(rules.length >= 8, 'règles de taille manuscrite trouvées');
+    rules.forEach(l => assert.match(l, /font-size: calc\(\d+px \* var\(--cursive-scale\)\)/, l.trim()));
+    assert.match(css, /\.is-cursive, \.let-tile\.is-letter\.is-cursive, \.let-compare-cell \.let-big\.is-cursive \{ font-family: var\(--cursive-font\); \}/);
+    // Le sélecteur « police carrée de la fiche » ne doit pas écraser la taille manuscrite.
+    assert.match(css, /\.let-rashi-pair \.let-big:not\(\.is-rashi\):not\(\.is-cursive\) \{ font-size: 96px; \}/);
+    const gveret = /:root \{ --cursive-font: 'HX Gveret'[^}]*--cursive-scale: ([\d.]+);/.exec(css);
+    const playpen = /:root\[data-cursive-font="playpen"\] \{[^}]*--cursive-scale: ([\d.]+);/.exec(css);
+    assert.ok(gveret && playpen);
+    assert.ok(Number(gveret[1]) < 1 && Number(playpen[1]) < 1);
 });

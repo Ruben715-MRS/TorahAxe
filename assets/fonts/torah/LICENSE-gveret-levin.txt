@@ -1,0 +1,9 @@
+Police « Gveret Levin » (écriture manuscrite israélienne) : gveret-levin-400.woff2
+
+Origine : « Gveret Levin AlefAlefAlef », version 1.100, (C) 2016-2025 AlefAlefAlef (https://alefalefalef.co.il), fournie par Ruben sous quatre formats (otf, ttf, woff, woff2) ; l'application emploie le
+fichier woff2 tel qu'il a été reçu, sans modification (15 Ko).
+Le fichier ne contient que la mention « Copyright © 2016-2025 by AlefAlefAlef. All rights reserved. » : aucun texte de licence, et pas de licence libre (SIL OFL ou autre) indiquée. Ruben a choisi
+cette police comme police de base de l'écriture manuscrite et l'a fournie pour l'application. Avant une publication large (site public, App Store), il faut vérifier sur le site de l'éditeur
+(https://alefalefalef.co.il) les conditions d'utilisation de cette police, en particulier pour l'intégration dans une application ou sur un site, et de préférence obtenir une confirmation écrite.
+Playpen Sans Hebrew (SIL OFL 1.1, LICENSE-playpen-sans-hebrew.txt), libre, reste disponible dans le réglage de l'écran « Lire l'hébreu » ; pour en faire le choix par défaut, il suffit de changer
+la valeur initiale de lettersCursiveFontId (js/app/letters.js) et d'inverser les deux lignes de --cursive-font et --cursive-scale dans css/style.css (section « Écriture manuscrite »).
