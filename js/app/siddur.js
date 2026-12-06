@@ -2592,8 +2592,8 @@ function sdSelfBlock(tree) {
 // Chaque règle : la section, la consigne d'en-tête (sans voyelles), le nom du bloc, l'état du jour, et jusqu'où va le bloc.
 const SD_DAY_RULES = [
     // Vidouï de Chaharit : le Kaddich des autres jours, et les supplications du lundi et du jeudi (« אל מלך… » jusqu'au Kaddich final).
-    { id: 'chacharit-vidoui', head: /^בימים שני וחמישי אין אומרים/, usual: true, label: 'Kaddich des autres jours (ni lundi ni jeudi)', on: c => !(c.weekday === 1 || c.weekday === 4) },
-    { id: 'chacharit-vidoui', head: /^בימי שני וחמישי מוסיפים/, label: 'Lundi et jeudi : supplications ajoutées', on: c => c.weekday === 1 || c.weekday === 4, toEnd: true },
+    { id: 'chacharit-vidoui', head: /^בימים שני וחמישי אין אומרים/, usual: true, label: 'Kaddich des autres jours (ni lundi ni jeudi)', on: c => !((c.weekday === 1 || c.weekday === 4) && !c.flags.noTachanun) },
+    { id: 'chacharit-vidoui', head: /^בימי שני וחמישי מוסיפים/, label: 'Lundi et jeudi : supplications ajoutées', on: c => (c.weekday === 1 || c.weekday === 4) && !c.flags.noTachanun, toEnd: true },
     // Fin du Vidouï de Minha : Lamnatséa'h, sauf la veille de Chabbat ; « Adonaï malakh » la veille de Chabbat ; « Téfila léani » un jour de jeûne public.
     { id: 'minha-vidoui', head: /^בערב שבת לא אומרים/, usual: true, label: 'Lamnatséa\'h (sauf la veille de Chabbat)', on: c => c.weekday !== 5 },
     { id: 'minha-vidoui', head: /^בערב שבת אומרים/, label: 'Veille de Chabbat : « Adonaï malakh »', on: c => c.weekday === 5 },
@@ -3450,9 +3450,10 @@ function sdRenderSection(section) {
     // Le psaume du jour : celui du jour (et ceux des jours particuliers) en bloc « Aujourd'hui », les autres repliés.
     const psalmDay = /chir-chel-yom/.test(section.id);
     let tahanCtrl = false;
-    // Minha les jours sans Tahanoun (fêtes, Hanouka, Roch 'Hodech, veille de ces jours…) : le Vidouï et le Tahanoun, jusqu'au Kaddich qui suit, ne se disent pas.
-    // On les saute (ils ne sont pas affichés) ; le Kaddich et ce qui vient après restent.
-    const tahanEnd = section.id === 'minha-vidoui' && sdMinhaNoTahanoun(sdCtx) ? bares.findIndex(b => /^ואומר החזן קדיש/.test(b)) : -1;
+    // Les jours sans Tahanoun (fêtes, Hanouka, Roch 'Hodech, jours de Lag Baomer…), et à Min'ha aussi la veille de ces jours (le vendredi…) : le Vidouï et le Tahanoun,
+    // jusqu'au Kaddich qui suit, ne se disent pas. On ne les affiche pas ; le Kaddich et ce qui vient après restent. Les trois rites.
+    const tahanOff = section.id === 'minha-vidoui' ? sdMinhaNoTahanoun(sdCtx) : section.id === 'chacharit-vidoui' ? !!sdCtx.flags.noTachanun : false;
+    const tahanEnd = tahanOff ? SiddurCore.tahanounEnd(bares) : -1;
     let i = 0;
     // Le Chéma (séfarade) : la longue consigne d'intention est remplacée par un dépliant de halakha, à la même place.
     const chemaAt = sdRite() === 'sefarade' && typeof SiddurHalakhaData !== 'undefined' && /^(arvit-chema|chabbat-arvit-chema|chabbat-ch-chema|chacharit-chema)$/.test(section.id) ? bares.findIndex(b => /^יאמר הקריאת שמע באימה/.test(b)) : -1;

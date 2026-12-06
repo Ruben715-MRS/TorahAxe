@@ -667,6 +667,15 @@
         return out;
     }
 
+    // Le Vidouï et le Tahanoun de Chaharit et de Min'ha (les trois rites) s'arrêtent au Kaddich qui les suit (« Ve'omer hazan Kaddich », « Hazan omer Hatsi Kaddich »,
+    // « Kaddich Chalem », ou, dans le texte séfarade de Chaharit, le Kaddich lui-même). Rend l'indice de ce segment dans `bares` (segments sans voyelles), ou -1.
+    // Un jour sans Tahanoun, tout ce qui précède cet indice ne se dit pas ; le Kaddich et la suite restent.
+    var TAHANOUN_END = /^(חצי קדיש$|ואומר החזן קדיש|(הש.?ץ|ש.?ץ|החזן) אומר (חצי )?קדיש|קדיש שלם|יתגדל ויתקדש)/;
+    function tahanounEnd(bares) {
+        for (var i = 0; i < bares.length; i++) if (TAHANOUN_END.test(bares[i])) return i;
+        return -1;
+    }
+
     // « Atah horeta » (sortie du rouleau, Chabbat et fêtes) : le segment coupé après « ואין כמעשיך » (les deux premiers versets, que l'on saute un jour de fête qui n'est pas Chabbat), avec
     // sa traduction coupée après « rien n'égale Tes œuvres. ». Rend { first, second, fr1, fr2 } (deux arbres du même genre que le segment), ou null si le texte n'est pas celui qu'on attend :
     // le segment s'affiche alors entier.
@@ -691,7 +700,7 @@
     }
 
     return {
-        zimounRole: zimounRole, mcRowKind: mcRowKind, mcTables: mcTables,
+        zimounRole: zimounRole, mcRowKind: mcRowKind, mcTables: mcTables, tahanounEnd: tahanounEnd,
         RC_SECTIONS: RC_SECTIONS, OCCASIONS: OCCASIONS, OCC_HE: OCC_HE, HALLEL_TAIL_FROM: HALLEL_TAIL_FROM, occasionsOf: occasionsOf, shabbatOccasionsOf: shabbatOccasionsOf, isRoshChodeshWeekday: isRoshChodeshWeekday, officeFor: officeFor,
         addReveilToChaharit: addReveilToChaharit, reveilIds: reveilIds,
         fingerprint: fingerprint, parse: parse, splitAtaHoreta: splitAtaHoreta,
