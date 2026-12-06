@@ -96,8 +96,10 @@
     };
     GAMES.forEach(function (g) { if (EXAMPLES[g.id]) g.ex = EXAMPLES[g.id]; });
 
-    // Les problèmes d'un exemple (liste vide : il est valide). Sert aux tests et aux exemples de js/app/home.js (frises, récits, progression).
-    var EXAMPLE_KINDS = ['choice', 'equation', 'dots', 'stack', 'bars', 'slots', 'order', 'map', 'wheel', 'timeline', 'book'];
+    // Les problèmes d'un exemple (liste vide : il est valide). Sert aux tests et aux exemples de js/app/home.js (frises, récits, progression, outils
+    // d'Étude et d'Explorer). « word » : un mot hébreu et sa légende ; « big » : un grand nombre et ses parts ; « chain » : des noms à la suite ;
+    // « art » : un dessin de HOME_ART (js/app/home.js) et sa légende.
+    var EXAMPLE_KINDS = ['choice', 'equation', 'dots', 'stack', 'bars', 'slots', 'order', 'map', 'wheel', 'timeline', 'book', 'word', 'big', 'chain', 'art'];
     function exampleProblems(ex) {
         var out = [];
         if (!ex || typeof ex !== 'object') return ['pas d\'exemple'];
@@ -116,7 +118,11 @@
         if (ex.kind === 'order' && !list(ex.items, 1)) out.push('au moins un élément');
         if (ex.kind === 'timeline' && !(list(ex.years, 2) && ex.years.length <= 4)) out.push('de 2 à 4 années');
         if (ex.kind === 'book' && !str(ex.range)) out.push('dates du récit');
-        if (['dots', 'stack', 'bars', 'map', 'wheel'].indexOf(ex.kind) >= 0 && !str(ex.q)) out.push('légende');
+        if (ex.kind === 'word' && !str(ex.he)) out.push('mot hébreu');
+        if (ex.kind === 'big' && !(str(ex.value) && list(ex.chips, 1) && ex.chips.length <= 3)) out.push('nombre et de 1 à 3 parts');
+        if (ex.kind === 'chain' && !(list(ex.items, 2) && ex.items.length <= 4)) out.push('de 2 à 4 noms');
+        if (ex.kind === 'art' && !str(ex.art)) out.push('dessin');
+        if (['dots', 'stack', 'bars', 'map', 'wheel', 'word', 'art'].indexOf(ex.kind) >= 0 && !str(ex.q)) out.push('légende');
         return out;
     }
 

@@ -431,11 +431,15 @@ function tanakhRenderHead(book) {
         const n = tanakhState.aliyah;
         const main = p ? p.fr + (n ? ' · ' + (n === 8 ? t('tools.tanakh_maftir') : t('tools.tanakh_aliyah_n', { n })) : '') : entry.fr;
         readerHeadSet('tool-tanakh', main, entry.fr + (p ? ' · ' + p.he : ''));
+        // Le bandeau « Reprendre » de l'onglet Étude (js/app/home.js) ramène ici (une haftara, ouverte depuis un autre écran, n'est pas notée).
+        if (p && typeof homeStudyMark === 'function') homeStudyMark({ tool: 'tanakh', title: main, he: p.he, ref: { mode: 'parasha', gi: p.gi, aliyah: n } });
         return;
     }
     const c = tanakhState.chapter;
     const part = book.parts ? tanakhPartOf(book, c) : null;
-    readerHeadSet('tool-tanakh', part ? part.fr + ' ' + (c - part.first + 1) : entry.fr + ' ' + (c + 1), entry.he);
+    const title = part ? part.fr + ' ' + (c - part.first + 1) : entry.fr + ' ' + (c + 1);
+    readerHeadSet('tool-tanakh', title, entry.he);
+    if (typeof homeStudyMark === 'function') homeStudyMark({ tool: 'tanakh', title: title, he: entry.he, ratio: (c + 1) / (book.chapters.length || 1), ref: { book: entry.id, chapter: c } });
 }
 
 // Les 24 livres dans une liste déroulante, groupés par tradition (Torah, Nevi'im, Ketouvim). Un livre non généré est désactivé.

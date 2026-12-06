@@ -524,6 +524,8 @@ function talmudRender() {
     const label = TalmudCore.amoudLabel(tr.start, page);
     const chapterNo = TalmudCore.chapterAt(tr, page, 0);
     readerHeadSet('tool-talmud', tr.fr + ' ' + label, tr.he + ' ' + TalmudCore.hebrewAmoud(label) + (tr.chapters[chapterNo] ? ' · ' + t('tools.talmud_chapter_n', { n: chapterNo + 1 }) : ''));
+    // Le bandeau « Reprendre » de l'onglet Étude (js/app/home.js) ramène ici.
+    if (typeof homeStudyMark === 'function') homeStudyMark({ tool: 'talmud', title: tr.fr + ' ' + label, he: tr.he, ratio: (page + 1) / (tr.amudim || 1), ref: { id: tr.id, label: label } });
     talmudRenderSource();
 }
 

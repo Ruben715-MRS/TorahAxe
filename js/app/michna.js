@@ -422,6 +422,8 @@ function michnaRender() {
     michnaRenderSummary();
     michnaRenderText(tr);
     readerHeadSet('tool-michna', tr.fr + ' ' + michnaState.chapter, tr.he + ' ' + MichnaCore.hebrewNumber(michnaState.chapter) + ' · ' + tr.sederFr);
+    // Le bandeau « Reprendre » de l'onglet Étude (js/app/home.js) ramène ici.
+    if (typeof homeStudyMark === 'function') homeStudyMark({ tool: 'michna', title: tr.fr + ' ' + michnaState.chapter, he: tr.he, ratio: michnaState.chapter / (tr.chapters || 1), ref: { id: tr.id, chapter: michnaState.chapter } });
     michnaRenderSource();
 }
 

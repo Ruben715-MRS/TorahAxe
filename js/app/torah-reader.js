@@ -98,6 +98,12 @@ function torahReaderSavedBlock() {
 }
 function torahReaderSavePosition(block) {
     try { localStorage.setItem(TORAH_READER_POSITION_KEY, JSON.stringify({ block: block })); } catch (e) { /* stockage indisponible */ }
+    // Le bandeau « Reprendre » de l'onglet Étude (js/app/home.js) : la paracha lue, et où l'on en est dans la paracha.
+    if (!torahReaderRanges || !torahReaderData) return;
+    const k = torahReaderParashaOf(block);
+    const p = torahReaderData.parashot[k];
+    const r = torahReaderRanges[k];
+    if (p && typeof homeStudyMark === 'function') homeStudyMark({ tool: 'torahReader', title: p.fr, he: p.he, ratio: r ? (block - r.start + 1) / Math.max(1, r.end - r.start) : undefined });
 }
 
 // À l'ouverture : on reprend là où on était ; sinon le début de la Torah.

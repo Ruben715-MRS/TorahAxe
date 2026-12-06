@@ -632,17 +632,19 @@ div.home-card:active { background: var(--surface); }
 
 /* --- Onglet « Jouer » : une carte par jeu, avec un exemple de sa question (homeGameCards, homeGameExample, js/app/home.js). ---
    Chaque rayon a sa couleur (--gx) ; le fond des vignettes en est un mélange avec la surface, donc lisible en clair comme en sombre. */
-.home-games { --gx: #2456a6; display: grid; gap: 10px; }
-.home-games[data-sec="daily"] { --gx: #a16207; }
-.home-games[data-sec="hebreu"] { --gx: #2456a6; }
-.home-games[data-sec="tanakh"] { --gx: #6d3fa0; }
-.home-games[data-sec="geographie"] { --gx: #2f7d5b; }
-.home-games[data-sec="ordre"] { --gx: #b4532a; }
-.home-games[data-sec="sages"] { --gx: #9b2c48; }
-.home-games[data-sec="halakha"] { --gx: #0f766e; }
-.home-games[data-sec="histoire"] { --gx: #3f5f7f; }
-.home-games { --gx-ink: var(--gx); --gx-tint: color-mix(in srgb, var(--gx) 11%, var(--surface)); }
-:root[data-theme="dark"] .home-games { --gx-ink: color-mix(in srgb, var(--gx) 45%, #fff); --gx-tint: color-mix(in srgb, var(--gx) 28%, var(--surface)); }
+.home-games, .home-text, .home-minis { --gx: #2456a6; }
+.home-games { display: grid; gap: 10px; }
+/* Les mêmes couleurs servent aux cartes d'Étude et d'Explorer (les quatre textes, les outils, les lois) : une couleur a le même sens dans toute l'app. */
+[data-sec="daily"] { --gx: #a16207; }
+[data-sec="hebreu"] { --gx: #2456a6; }
+[data-sec="tanakh"] { --gx: #6d3fa0; }
+[data-sec="geographie"] { --gx: #2f7d5b; }
+[data-sec="ordre"] { --gx: #b4532a; }
+[data-sec="sages"] { --gx: #9b2c48; }
+[data-sec="halakha"] { --gx: #0f766e; }
+[data-sec="histoire"] { --gx: #3f5f7f; }
+.home-games, .home-text, .home-minis { --gx-ink: var(--gx); --gx-tint: color-mix(in srgb, var(--gx) 11%, var(--surface)); }
+:root[data-theme="dark"] :is(.home-games, .home-text, .home-minis) { --gx-ink: color-mix(in srgb, var(--gx) 45%, #fff); --gx-tint: color-mix(in srgb, var(--gx) 28%, var(--surface)); }
 .home-game {
     display: grid; grid-template-columns: minmax(0, 1fr) 132px; grid-template-areas: "he ex" "text ex"; grid-template-rows: auto 1fr;
     align-items: start; gap: 2px 12px; min-height: 112px; padding: 12px 12px 12px 14px;
@@ -690,6 +692,48 @@ div.home-card:active { background: var(--surface); }
 .home-ex-book small { font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-text); }
 .home-ex-timer { position: absolute; top: 5px; right: 8px; font-size: 10px; font-weight: 700; opacity: 0.85; }
 
+/* Aperçus propres aux outils (Étude, Explorer) : un mot, un grand nombre, une chaîne de noms, un dessin. */
+.home-ex-big { font-size: 30px; font-weight: 800; line-height: 1; }
+.home-ex-chain { display: flex; flex-direction: column; align-items: center; font-size: 11px; font-weight: 700; }
+.home-ex-chain span { padding: 2px 10px; border-radius: 999px; background: var(--surface); color: var(--text-dark); white-space: nowrap; }
+.home-ex-chain span.is-on { background: var(--gx); color: #fff; }
+.home-ex-chain i { font-style: normal; font-size: 10px; line-height: 1.1; opacity: 0.7; }
+.home-ex .home-art { width: 104px; height: 60px; }
+.home-art { display: block; }
+.home-art .bg { fill: var(--surface); }
+
+/* Étude : les quatre textes, en grandes cartes illustrées (homeTextCards). */
+.home-texts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.home-text {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 8px 8px 12px;
+    border: 1px solid var(--border-soft); border-radius: 18px; background: var(--surface); box-shadow: var(--card-shadow);
+    color: var(--text-dark); font: inherit; text-align: start; cursor: pointer;
+}
+.home-text:active, .home-mini:active { background: var(--selected-tint); }
+.home-text:focus-visible, .home-mini:focus-visible { outline: 2px solid var(--home-gold); outline-offset: 2px; }
+.home-text-art { align-self: stretch; display: grid; place-items: center; height: 84px; margin-bottom: 8px; border-radius: 12px; background: var(--gx-tint); color: var(--gx-ink); }
+.home-text-art .home-art { width: 112px; height: 66px; }
+.home-text > .he, .home-text > .fr, .home-text > .sub { padding-inline: 6px; }
+.home-text > .he { font-family: var(--home-heb); font-weight: 700; font-size: 20px; color: var(--gx-ink); }
+.home-text > .fr { font-size: 16px; font-weight: 700; }
+.home-text > .sub { font-size: 12px; line-height: 1.3; color: var(--muted-text); }
+
+/* Explorer : les lois et la pratique, en cartes compactes à pictogramme (homeMiniCards). */
+.home-minis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.home-mini {
+    display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 10px;
+    border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); box-shadow: var(--card-shadow);
+    color: var(--text-dark); font: inherit; text-align: start; cursor: pointer;
+}
+.home-mini-ico { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--gx-tint); color: var(--gx-ink); }
+.home-mini-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.home-mini-text { min-width: 0; display: flex; flex-direction: column; }
+.home-mini-text .fr { font-size: 14px; font-weight: 700; line-height: 1.2; }
+.home-mini-text .desc { font-size: 11.5px; line-height: 1.25; color: var(--muted-text); }
+
+/* Le bandeau d'Explorer arrive avec la frise : son titre et sa carte prennent place dans la colonne comme les autres blocs. */
+.home-season { display: contents; }
+
 /* Le Chemin : un bandeau bleu nuit, la progression en étoiles et « Continuer ». */
 .home-path-banner {
     display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 16px 18px;
@@ -700,6 +744,7 @@ div.home-card:active { background: var(--surface); }
 .home-path-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .home-path-banner .he { align-self: flex-start; font-family: var(--home-heb); font-weight: 700; font-size: 20px; color: #dba95a; }
 .home-path-banner .fr { font-size: 19px; font-weight: 800; }
+.home-path-banner .fr.is-long { font-size: 16.5px; line-height: 1.25; }
 .home-path-banner .desc { font-size: 12.5px; line-height: 1.35; color: rgba(255, 255, 255, 0.8); }
 .home-path-bar { display: block; height: 6px; margin-top: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
 .home-path-bar i { display: block; height: 100%; border-radius: inherit; background: #dba95a; }
@@ -714,6 +759,13 @@ div.home-card:active { background: var(--surface); }
     .home-ex-he { font-size: 30px; }
     .home-path-banner { padding: 20px 24px; }
     .home-path-banner .fr { font-size: 22px; }
+}
+@media (min-width: 700px) {
+    .home-games.is-tools { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .home-texts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .home-text-art { height: 104px; }
+    .home-text-art .home-art { width: 140px; height: 82px; }
+    .home-minis { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 }
 @media (min-width: 1200px) {
     .home-games { grid-template-columns: repeat(4, minmax(0, 1fr)); }
