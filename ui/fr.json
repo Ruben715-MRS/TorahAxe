@@ -7489,7 +7489,7 @@
     "niveau_decouverte": "Découverte",
     "niveau_moyen": "Niveau moyen",
     "niveau_avance": "Niveau avancé",
-    "status_done": "✓ Lu",
+    "status_done": "Lu",
     "status_progress": "Lu à {pct} %",
     "home_nouveau": "Nouveau récit",
     "home_reprendre": "Reprendre la lecture",

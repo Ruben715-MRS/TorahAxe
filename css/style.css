@@ -17925,7 +17925,7 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
 .recit-card-resume { font-size: 14px; line-height: 1.45; margin-top: 4px; }
 .recit-card-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px; font-size: 13px; color: var(--muted-text); }
 .recit-card-status { font-weight: 700; color: var(--recit-accent); }
-.recit-card-status.is-done { color: var(--success-text); }
+.recit-card-status.is-done { color: #2CA85A; display: inline-flex; align-items: center; gap: 6px; }
 @media (max-width: 480px) {
     .recit-card-img { width: 84px; height: 112px; }
     .recit-card-resume { display: none; }
@@ -19290,6 +19290,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .let-lesson { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin: 0 0 8px; padding: 12px 14px; text-align: left; font: inherit; color: var(--text-dark); background: var(--surface); border: 1px solid var(--border-soft); border-radius: 14px; box-shadow: var(--card-shadow); cursor: pointer; }
 .let-lesson.is-next { border-color: var(--primary-blue); }
 .let-lesson.is-done { border-color: #2CA85A; }
+.let-lesson.is-done-errors { border-color: #D98A1F; }
 .let-lesson-head { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .let-lesson-head small { color: var(--muted-text); font-size: 12px; }
 .let-lesson-status { display: flex; align-items: center; gap: 6px; }

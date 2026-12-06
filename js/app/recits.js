@@ -182,7 +182,12 @@ function recitCard(entry, state) {
     if (entry.periode) meta.appendChild(recitEl('span', null, entry.periode));
     meta.appendChild(recitEl('span', null, recitMinutesLabel(entry)));
     const status = recitStatusLabel(state);
-    if (status) meta.appendChild(recitEl('span', 'recit-card-status' + (state.fini ? ' is-done' : ''), status));
+    if (status) {
+        const st = recitEl('span', 'recit-card-status' + (state.fini ? ' is-done' : ''), '');
+        if (state.fini) st.appendChild(checkBadge());
+        st.appendChild(document.createTextNode(status));
+        meta.appendChild(st);
+    }
     body.appendChild(meta);
     card.appendChild(body);
     return card;
