@@ -10,6 +10,7 @@ const TR_CARD_W = 140;
 const TR_ROW_H = 64;
 const TR_GAP = 14;
 const TR_ROW_GAP = 46;
+const TR_LABEL_H = 16;   // la place du repère « Niveau N » au-dessus de la première rangée
 const TR_ZOOMS = [0.4, 0.55, 0.7, 0.85, 1, 1.25];
 let trLang = 'fr';
 let trZoomIdx = 3;
@@ -22,6 +23,7 @@ let trDomain = 'sages';
 let trPrefix = 'tr-';
 const trBoundPrefixes = {};
 function trEl(name) { return document.getElementById(trPrefix + name); }
+let trHintSeen = false;   // l'aide courte sous la recherche disparaît dès que l'on a touché une carte (ou l'aide elle-même)
 let trLegend = null;   // noms des groupes affichés (œil ouvert) ; null : pas de choix, selon l'écran
 const TR_MAX_PER_LINE = 7;
 
@@ -29,6 +31,7 @@ try {
     if (localStorage.getItem('transmissionLang') === 'he') trLang = 'he';
     const savedScope = localStorage.getItem('transmissionScope');
     if (TR_SCOPES.includes(savedScope)) trScope = savedScope;
+    trHintSeen = localStorage.getItem('transmissionHintSeen') === '1';
     const savedLegend = localStorage.getItem('transmissionLegend');
     if (savedLegend === 'shown' || savedLegend === 'hidden') trLegend = savedLegend === 'shown';
 } catch (e) { /* stockage indisponible */ }
@@ -67,6 +70,7 @@ function toolHassidoutInit() {
     trApplyLangButtons();
     trBuildHassLegend();
     trApplyLegend();
+    trApplyHint();
     trToggleHelp(false);
     trRender();
     trRenderInfo();
@@ -106,6 +110,7 @@ function toolTransmissionInit() {
     trApplyLangButtons();
     trApplyScopeButtons();
     trApplyLegend();
+    trApplyHint();
     trRender();
     trRenderInfo();
     trScrollTo('moche');
@@ -142,6 +147,16 @@ function trApplyLegend() {
     btn.setAttribute('aria-label', label);
     btn.title = label;
     btn.innerHTML = typeof AXES_EYE_OPEN_SVG === 'string' ? (shown ? AXES_EYE_OPEN_SVG : AXES_EYE_CLOSED_SVG).replace(/width="16" height="16"/, 'width="20" height="20"') : (shown ? '👁' : '–');
+}
+
+function trApplyHint() {
+    trEl('hint').classList.toggle('hidden', trHintSeen);
+}
+
+function trDismissHint() {
+    trHintSeen = true;
+    try { localStorage.setItem('transmissionHintSeen', '1'); } catch (e) { /* stockage indisponible */ }
+    trApplyHint();
 }
 
 function trToggleLegend() {
@@ -229,15 +244,15 @@ function trRender() {
     trBoxes = {};
     Object.keys(L.nodes).forEach(id => {
         const n = L.nodes[id];
-        trBoxes[id] = { left: n.left, top: n.top, w: TR_CARD_W, h: n.h };
+        trBoxes[id] = { left: n.left, top: n.top + TR_LABEL_H, w: TR_CARD_W, h: n.h };
     });
     const scale = TR_ZOOMS[trZoomIdx];
     const sizer = trEl('sizer');
     const stage = trEl('stage');
     sizer.style.width = Math.ceil(L.width * scale + 24) + 'px';
-    sizer.style.height = Math.ceil(L.height * scale + 24) + 'px';
+    sizer.style.height = Math.ceil((L.height + TR_LABEL_H) * scale + 24) + 'px';
     stage.style.width = L.width + 'px';
-    stage.style.height = L.height + 'px';
+    stage.style.height = (L.height + TR_LABEL_H) + 'px';
     stage.style.transform = 'scale(' + scale + ')';
     while (stage.firstChild) stage.removeChild(stage.firstChild);
 
@@ -246,7 +261,7 @@ function trRender() {
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('class', 'gen-lines');
     svg.setAttribute('width', String(L.width));
-    svg.setAttribute('height', String(L.height));
+    svg.setAttribute('height', String(L.height + TR_LABEL_H));
     svg.setAttribute('aria-hidden', 'true');
     L.edges.forEach(e => {
         const a = trBoxes[e.from], b = trBoxes[e.to];
@@ -259,6 +274,21 @@ function trRender() {
         svg.appendChild(path);
     });
     stage.appendChild(svg);
+
+    // Un repère « Niveau N » à gauche de chaque rangée : la rangée est la distance au point de départ de la chaîne, pas une époque.
+    const baseRow = trDomain === 'hass' ? Math.min.apply(null, TransmissionCore.SAGES.filter(q => q.hass).map(q => q.row)) : 0;
+    const labelled = {};
+    L.lines.forEach(line => {
+        const first = trBoxes[line.ids[0]];
+        const more = !!labelled[line.row];   // une rangée trop longue passe sur plusieurs lignes : les suivantes sont marquées « suite »
+        labelled[line.row] = true;
+        const label = document.createElement('div');
+        label.className = 'tr-rowlabel';
+        label.textContent = t(more ? 'tools.transmission_row_label_more' : 'tools.transmission_row_label', { n: line.row - baseRow + 1 });
+        label.style.left = first.left + 'px';
+        label.style.top = (first.top - TR_LABEL_H + 2) + 'px';
+        stage.appendChild(label);
+    });
 
     TransmissionCore.SAGES.filter(trShown).forEach(p => {
         const b = trBoxes[p.id];
@@ -291,6 +321,7 @@ function trScrollTo(id) {
 
 function trSelect(id) {
     trSelected = trSelected === id ? '' : id;
+    if (trSelected && !trHintSeen) trDismissHint();
     trRender();
     trRenderInfo();
 }

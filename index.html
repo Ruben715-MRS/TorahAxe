@@ -159,6 +159,7 @@
                 <button type="button" class="btn tr-mini-btn" onclick="trZoom(1)" aria-label="Agrandir" data-i18n-attr="aria-label:tools.genealogy_zoom_in">+</button>
                 <button type="button" class="btn tr-mini-btn" id="tr-play-btn" onclick="openTransmissionGame('screen-tool-transmission')" aria-label="S'entraîner : Maîtres et élèves" title="S'entraîner : Maîtres et élèves" data-i18n-attr="aria-label:trgame.train;title:trgame.train">🎮</button>
             </div>
+            <p class="tr-hint hidden" id="tr-hint" role="note" onclick="trDismissHint()" data-i18n="tools.transmission_hint">Touchez un sage : ses maîtres et ses élèves s'allument. Une même rangée = le même éloignement de Moïse, sans lien entre ces cartes.</p>
             <ul class="gen-results" id="tr-results"></ul>
             <div class="gen-lang tr-scope" role="group" aria-label="Maîtres affichés" data-i18n-attr="aria-label:tools.transmission_scope_aria">
                 <button type="button" class="gen-lang-btn" id="tr-scope-avot" aria-pressed="false" onclick="trSetScope('avot')" data-i18n-ignore="rempli par js/app/transmission.js (avec le compte {n})">Pirké Avot</button>
@@ -223,6 +224,7 @@
                 <button type="button" class="btn tr-mini-btn" onclick="trZoom(-1)" aria-label="Rétrécir" data-i18n-attr="aria-label:tools.genealogy_zoom_out">−</button>
                 <button type="button" class="btn tr-mini-btn" onclick="trZoom(1)" aria-label="Agrandir" data-i18n-attr="aria-label:tools.genealogy_zoom_in">+</button>
             </div>
+            <p class="tr-hint hidden" id="hd-hint" role="note" onclick="trDismissHint()" data-i18n="tools.hassidout_hint">Touchez une personne : ses maîtres et ses élèves s'allument. Une même rangée = le même éloignement du Baal Chem Tov, sans lien entre ces cartes.</p>
             <ul class="gen-results" id="hd-results"></ul>
             <p class="gen-legend tr-legend" id="hd-legend"></p>
         </div>
