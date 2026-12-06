@@ -8582,12 +8582,16 @@
     "after_lighting": "Après l'allumage :",
     "songs": "Les chants",
     "maoz_title": "Maoz Tsour (Rocher, refuge de mon salut)",
+    "mizmor_title": "Mizmor chir 'Hanoukat haBayit (Psaume 30 : cantique pour l'inauguration de la Maison)",
+    "view_label": "Affichage du texte",
+    "view_tr": "Phonétique",
+    "view_fr": "Traduction",
     "bar_laws": "Lois et coutumes",
     "bar_siddur": "Texte complet du Siddour",
     "card_label": "Hanouka · ce soir",
     "card_action": "Voir l’allumage",
     "siddur_title": "Hanouka : l'allumage et Maoz Tsour",
-    "siddur_title_sefarade": "Hanouka : l'allumage, Maoz Tsour et Yoshev besséter",
+    "siddur_title_sefarade": "Hanouka : l'allumage, Maoz Tsour et Yochev Besséter",
     "load_error": "Le texte n'a pas pu être chargé."
   },
   "tbv": {
