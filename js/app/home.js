@@ -815,6 +815,13 @@ function homeLagCard() {
     return card;
 }
 
+// La carte de Chavouot : vert tendre ; la veille, le Omer accompli (49/49), puis le jour de la fête.
+function homeChavouotCard(s) {
+    const card = homeActionCard(chavouotCardLabel(s), 'Chavouot', t('chavouot.card_action'), chavouotRing(s, true), () => openChavouot('screen-main'));
+    card.classList.add('home-fast-card', 'home-chavouot-card');
+    return card;
+}
+
 // La carte de Pessah : rouge vin ; la jauge du 'hamets avant la fête, du Séder les soirs du Séder, puis du jour de la fête.
 function homePessahCard(pessah) {
     const ring = pessahRing(pessah, true);
@@ -969,8 +976,10 @@ function homeRenderToday(content) {
     const pessah = !showPourim && !fast && !tbv && typeof pessahToday === 'function' ? pessahToday() : null;
     // La veille et le jour de Lag BaOmer : sa carte ; les autres jours du Omer (hors Pessah) : la carte du compte, une jauge « jour N / 49 ».
     const lag = !showPourim && !fast && !tbv && !pessah && typeof lagToday === 'function' ? lagToday() : null;
+    // La veille et les jours de Chavouot : sa carte.
+    const chavouot = !showPourim && !fast && !tbv && !pessah && !lag && typeof chavouotToday === 'function' ? chavouotToday() : null;
     const omerNow = typeof omerTodayCard === 'function' ? omerTodayCard() : null;
-    const omerRight = !showPourim && !fast && !tbv && !pessah && !lag && omerNow ? omerNow : null;
+    const omerRight = !showPourim && !fast && !tbv && !pessah && !lag && !chavouot && omerNow ? omerNow : null;
     if (showPourim) {
         cards.appendChild(homePourimCard(pourim));
     } else if (fast) {
@@ -981,6 +990,8 @@ function homeRenderToday(content) {
         cards.appendChild(homePessahCard(pessah));
     } else if (lag) {
         cards.appendChild(homeLagCard());
+    } else if (chavouot) {
+        cards.appendChild(homeChavouotCard(chavouot));
     } else if (omerRight) {
         cards.appendChild(homeOmerCard(omerRight));
     } else if (lighting.night) {
@@ -1013,9 +1024,9 @@ function homeRenderToday(content) {
     // Pendant Hanouka, la carte bleue de droite est la carte de la fête (les bougies du soir ; ses lois et le Siddour s'ouvrent depuis son écran).
     // La carte « En ce moment — Hanouka » devient donc « Prochaines fêtes » : ce que la carte de droite montre hors des fêtes, la prochaine fête et le calendrier.
     // De même la veille et le jour d'un jeûne : la carte du jeûne ouvre ses lois, et la carte large montre ce qui vient après lui.
-    const hanoukaNow = !fast && !showPourim && !tbv && !pessah && !lag && !omerRight && (!!lighting.night || !!(feast && feast.ongoing && feast.id === 'hanouka'));
+    const hanoukaNow = !fast && !showPourim && !tbv && !pessah && !lag && !chavouot && !omerRight && (!!lighting.night || !!(feast && feast.ongoing && feast.id === 'hanouka'));
     // Pourim : après lui, sans Chouchan Pourim (le lendemain).
-    const after = showPourim ? homeNextFeast(day, true, pourim.fixed + 1) : lag ? homeNextFeast(day, true, lag.fixed) : omerRight ? homeNextFeast(day, true, 0, ['pessahcheni']) : pessah ? homeNextFeast(day, true, pessah.first + pessah.total - 1) : tbv ? homeNextFeast(day, true, tbv.fixed) : hanoukaNow ? homeNextFeast(day, true) : fast ? homeNextFeast(day, true, fast.fixed) : null;
+    const after = showPourim ? homeNextFeast(day, true, pourim.fixed + 1) : lag ? homeNextFeast(day, true, lag.fixed) : chavouot ? homeNextFeast(day, true, chavouot.first + chavouot.total - 1) : omerRight ? homeNextFeast(day, true, 0, ['pessahcheni']) : pessah ? homeNextFeast(day, true, pessah.first + pessah.total - 1) : tbv ? homeNextFeast(day, true, tbv.fixed) : hanoukaNow ? homeNextFeast(day, true) : fast ? homeNextFeast(day, true, fast.fixed) : null;
     if (after) {
         const nrow = hEl('div', 'home-cards');
         const nname = t('tools.hcal_f_' + after.id + '_name');
@@ -1028,7 +1039,7 @@ function homeRenderToday(content) {
 
     // Les périodes à usages particuliers (Omer, Trois Semaines, Kippour) : une carte pleine largeur par période en cours ou qui commence demain, qui ouvre ses règles.
     if (typeof periodsTodayCards === 'function') {
-        const per = periodsTodayCards(day).filter(c => !(hanoukaNow && c.id === 'hanouka') && !(fast && (c.id === 'jeunes' || c.id === 'tichabav' || c.id === 'kippour')) && !(showPourim && c.id === 'pourim') && !(tbv && c.id === 'toubichvat') && !(pessah && c.id === 'pessah') && !((lag || omerRight) && c.id === 'omer'));
+        const per = periodsTodayCards(day).filter(c => !(hanoukaNow && c.id === 'hanouka') && !(fast && (c.id === 'jeunes' || c.id === 'tichabav' || c.id === 'kippour')) && !(showPourim && c.id === 'pourim') && !(tbv && c.id === 'toubichvat') && !(pessah && c.id === 'pessah') && !((lag || omerRight) && c.id === 'omer') && !(chavouot && c.id === 'chavouot'));
         if (per.length) {
             const prow = hEl('div', 'home-cards');
             per.forEach(c => {
