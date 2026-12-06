@@ -311,6 +311,13 @@ const SD_RAYONS = [
         { key: 'g:regalim', he: 'שלוש רגלים', group: 'regalim' },
         { key: 'g:hol-hamoed', he: 'חול המועד', group: 'hol-hamoed' },
         { key: 'g:roch-hachana', he: 'ראש השנה', group: 'roch-hachana' },
+        { key: 'g:rch-veille', he: 'ערב ראש השנה', group: 'rch-veille' },
+        { key: 'g:rch-arvit', he: 'ערבית ר״ה', group: 'rch-arvit' },
+        { key: 'g:rch-chacharit', he: 'שחרית ר״ה', group: 'rch-chacharit' },
+        { key: 'g:rch-tora', he: 'קריאת התורה', group: 'rch-tora' },
+        { key: 'g:rch-moussaf', he: 'שופר ומוסף', group: 'rch-moussaf' },
+        { key: 'g:rch-minha', he: 'מנחה ותשליך', group: 'rch-minha' },
+        { key: 'g:rch-sortie', he: 'מוצאי ר״ה', group: 'rch-sortie' },
         { key: 'g:haggada', he: 'הגדה', group: 'haggada' },
         { key: 'g:tikoun-chavouot', he: 'תיקון ליל שבועות', group: 'tikoun-chavouot' },
         { key: 'g:azharot', he: 'אזהרות', group: 'azharot' },
@@ -432,6 +439,14 @@ function sdCurrentService(prayerBase) {
         // vendredi après la chkia : l'office du soir de Chabbat ; samedi après la chkia : Arvit de semaine (Chabbat finit à la sortie des étoiles)
         if (HebrewCalendarCore.weekdayOf(sdCtx.fixed) === 5) return sdShabbatService(base, 'chabbat-arvit', 'Arvit', 'ערבית');
         if (sdCtx.flags.shabbat) return { base: base, group: 'arvit', title: t('tools.sd_p_arvit'), he: SD_HE_PRAYER.arvit, shabbat: false };
+    }
+    // Roch Hachana (dès la veille au soir) : les offices du Ma'hzor (data/siddur/rcho-*.json, scripts/build_roch_hachana_offices.py).
+    const rhCtx = sdCtx.flags.roshHashana ? sdCtx : base === 'arvit' && sdBetweenShkiaAndTzeit() ? SiddurCore.contextFor(sdCtx.fixed + 1, sdCtx.israel, sdCtxOpts()) : null;
+    if (rhCtx && rhCtx.flags.roshHashana && sdIndex && sdIndex.groups.some(g => g.id === 'rch-' + base)) {
+        return {
+            base: base, group: 'rch-' + base, title: t('tools.sd_p_' + base) + ' de\u00a0Roch Hachana', he: SD_HE_PRAYER[base] + ' של ראש השנה', shabbat: false, rh: true,
+            titleLines: [t('tools.sd_p_' + base) + ' de', 'Roch Hachana'], heLines: [SD_HE_PRAYER[base] + ' של', 'ראש השנה']
+        };
     }
     // Le 9 Av (jour hébraïque : dès la veille au soir) : l'office de Ticha BéAv avec les Kinot séfarades (data/siddur/tichabav-*.json).
     // Arvit à la sortie du jeûne est déjà le 10 Av : Arvit ordinaire.
@@ -897,8 +912,8 @@ function sdRenderHome(body) {
     const ctx = sdCtx;
     const service = sdCurrentService();
     const ytService = !!(service && service.yomTov);
-    // Roch Hachana et Yom Kippour : pas d'office de fête dans le livre (le message le dit) ; les trois fêtes ont le leur.
-    const special = ctx.flags.yomTov && !SiddurCore.yomTovFestival(ctx);
+    // Yom Kippour : pas d'office de fête dans le livre (le message le dit) ; les trois fêtes et Roch Hachana (groupes rch-*) ont le leur.
+    const special = ctx.flags.yomTov && !SiddurCore.yomTovFestival(ctx) && !(service && service.rh);
 
     // La carte du moment : l'office de l'heure et les variantes du jour sont déjà sur l'accueil de l'application. Ici, elle ne reste que pour ce qui demande
     // une explication ou un geste : un lieu à choisir, ou un jour de fête (avertissement, « Prières des trois fêtes »).

@@ -1075,6 +1075,7 @@
     <script src="js/app/lag-baomer.js"></script>
     <script src="js/app/chavouot.js"></script>
     <script src="js/app/roch-hachana.js"></script>
+    <script src="js/app/techouva.js"></script>
     <script src="js/app/study.js"></script>
     <script src="js/app/tools.js"></script>
     <script src="js/app/navigation.js"></script>
@@ -1427,6 +1428,17 @@
         <h2 class="header-title">Roch Hachana</h2>
         <div id="rochhachana-body" class="omer-body han-body rh-body"></div>
         <nav id="rochhachana-bar" class="han-bar" aria-label="Roch Hachana"></nav>
+    </div>
+
+<div id="screen-techouva" class="list-screen hidden">
+        <button class="back-btn" onclick="tdBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title">Aseret yemé techouva</h2>
+        <div id="techouva-body" class="omer-body han-body rh-body"></div>
+        <nav class="han-bar" aria-label="Dix jours de pénitence">
+            <button type="button" onclick="tdOpenLaws()" data-i18n="td.bar_laws">Lois et coutumes</button>
+            <button type="button" onclick="tdOpenSelihot()" data-i18n="td.bar_selihot">Séli'hot</button>
+            <button type="button" onclick="tdOpenSiddur()" data-i18n="td.bar_siddur">Siddour</button>
+        </nav>
     </div>
 
 <div id="screen-dates" class="list-screen hidden">

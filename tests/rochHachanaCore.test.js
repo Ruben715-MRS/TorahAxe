@@ -28,3 +28,16 @@ test('Jamais un dimanche, mercredi ou vendredi ; Chabbat et Érouv tavchilin', (
     }
     assert.ok(sh > 0 && er > 0);
 });
+
+test('Les dix jours : du 3 au 9 Tichri, avec le Chabbat Chouva', () => {
+    for (let y = 5785; y < 5800; y++) {
+        const first = CY.hebrewToFixed(y, 'Tishri', 1);
+        assert.strictEqual(R.tenDays({ fixed: first + 1 }), null);
+        assert.strictEqual(R.tenDays({ fixed: first + 9 }), null);
+        const d = R.tenDays({ fixed: first + 3 });
+        assert.strictEqual(d.day, 4);
+        assert.strictEqual(d.kippour, first + 9);
+        assert.ok(d.chouva >= first + 2 && d.chouva <= first + 8);
+        assert.strictEqual(C.weekdayOf(d.chouva), 6);
+    }
+});
