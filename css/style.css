@@ -11527,8 +11527,8 @@ body[data-view-profile="religieux"] .league-btn {
 .wheel-stage {
     flex: 0 0 auto;
     width: min(100%, 440px);
-    /* Le doigt qui glisse sur la roue la fait tourner autour de son centre : le navigateur ne doit pas défiler. */
-    touch-action: none;
+    /* Le doigt qui glisse sur la roue la fait tourner autour de son centre : la page ne défile pas dessus, mais le pincement reste permis. */
+    touch-action: pinch-zoom;
     user-select: none;
     -webkit-user-select: none;
 }
