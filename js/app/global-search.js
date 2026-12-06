@@ -1,0 +1,170 @@
+// === La recherche globale : la loupe de l'en-tête ouvre une feuille plein écran ===
+// Sources : les prières du siddour (titres), les outils de l'accueil, la chronologie, le glossaire. Les calculs sont dans js/searchCore.js (testé).
+// Vide, la feuille propose la dernière prière lue et les raccourcis épinglés du siddour.
+let gsEl = null;
+let gsToken = 0;
+const GS_MAX = 6;          // résultats montrés par type
+const GS_LIST = 40;         // résultats demandés à chaque source (pour dire combien on en laisse de côté)
+const GS_TITLES = { prieres: 'Prières', outils: 'Outils', chrono: 'Chronologie', glossaire: 'Glossaire', recent: 'Reprendre', pins: 'Mes raccourcis' };
+
+function gsNode(tag, cls, text) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text !== undefined) el.textContent = text;
+    return el;
+}
+
+// Le texte avec ce qui a été tapé surligné (des nœuds <mark>, jamais de HTML).
+function gsMarked(el, text, query) {
+    SearchCore.highlight(text, query).forEach(p => el.appendChild(p.hit ? gsNode('mark', '', p.text) : document.createTextNode(p.text)));
+    return el;
+}
+
+function gsRow(item, query) {
+    const b = gsNode('button', 'home-row');
+    b.type = 'button';
+    const he = gsNode('span', 'he', item.he || '');
+    he.lang = 'he'; he.dir = 'rtl';
+    const text = gsNode('span');
+    text.appendChild(gsMarked(gsNode('span', 'fr'), item.fr, query));
+    if (item.desc) text.appendChild(gsMarked(gsNode('span', 'desc'), item.desc, query));
+    b.appendChild(he);
+    b.appendChild(text);
+    b.appendChild(gsNode('span', 'chev', '›'));
+    b.onclick = () => { closeGlobalSearch(); item.run(); };
+    return b;
+}
+
+function gsPaint(parts, query, note) {
+    const body = document.getElementById('gs-body');
+    if (!body) return;
+    toolClear(body);
+    const groups = SearchCore.groups(parts, GS_MAX);
+    if (!groups.length) { if (note) body.appendChild(gsNode('p', 'gs-note', note)); return; }
+    groups.forEach(g => {
+        body.appendChild(gsNode('h2', 'home-section-title', g.title));
+        const list = gsNode('div', 'home-rows');
+        g.items.forEach(it => list.appendChild(gsRow(it, query)));
+        body.appendChild(list);
+        if (g.more) body.appendChild(gsNode('p', 'gs-note', (g.more === 1 ? '1 autre résultat' : g.more + ' autres résultats') + ' : précisez la recherche.'));
+    });
+}
+
+// --- Les sources ---------------------------------------------------------------------------------------------------------------------------------
+function gsTools(query) {
+    return SearchCore.matchEntries(HOME_ENTRIES, query).map(e => ({ he: e.he, fr: e.fr, desc: e.desc, run: e.run }));
+}
+function gsShort(s) { s = String(s || ''); return s.length > 90 ? s.slice(0, 88).replace(/\s+\S*$/, '') + '…' : s; }
+function gsGlossary(query) {
+    if (typeof GlossaryCore === 'undefined') return [];
+    return GlossaryCore.search(query).slice(0, GS_LIST).map(e => ({
+        he: e.he, fr: e.tr, desc: gsShort(e.fr),
+        run: () => { openTool('glossary', 'screen-main'); toolGlossaryOpenWord(e.id); }
+    }));
+}
+function gsPrayers(query) {
+    if (typeof sdLoadIndex !== 'function') return Promise.resolve([]);
+    return sdLoadIndex().then(index => {
+        // un titre qui correspond passe avant tout ; sans titre, on garde les correspondances par le nom du groupe
+        const all = SiddurCore.searchSections(index.groups, query);
+        const direct = all.filter(h => h.rank < 3);
+        return (direct.length ? direct : all).slice(0, GS_LIST);
+    }).then(hits => hits.map(h => {
+        const row = sdRowOfSection(h.id);              // une prière de « Vie » ou de « Bénédictions » garde les onglets de son rayon
+        return {
+            he: row ? row.he : sdShortHe(h.he), fr: h.fr, desc: 'Siddour · ' + sdCleanTitle(h.groupFr),
+            run: () => openSiddurSections([h.id], h.fr, null, row ? row.rayonCtx : null)
+        };
+    })).catch(() => []);
+}
+function gsChrono(query) {
+    if (typeof chrLoadModel !== 'function' || typeof ChronologieCore === 'undefined') return Promise.resolve([]);
+    return chrLoadModel().then(model => {
+        const voies = {};
+        model.voies.forEach(v => { voies[v.id] = v.fr; });
+        return ChronologieCore.search(model, query).slice(0, GS_LIST).map(x => ({
+            he: x.he || '⏳', fr: x.fr,
+            desc: ChronologieCore.dating(x, 'am') + ' · ' + ChronologieCore.dating(x, 'civil') + ' · ' + voies[x.voie],
+            run: () => openChronologie('screen-main', { item: x })
+        }));
+    }).catch(() => []);
+}
+
+// Rien de tapé : la dernière prière lue, puis les raccourcis épinglés.
+function gsIdle(token) {
+    if (typeof sdLoadIndex !== 'function') { gsPaint([], '', ''); return; }
+    sdLoadIndex().then(() => {
+        if (token !== gsToken) return;
+        const parts = [];
+        const last = typeof sdLastRead === 'function' ? sdLastRead() : null;
+        if (last) parts.push({ id: 'recent', title: GS_TITLES.recent, items: [{ he: '', fr: last.title, desc: 'Dernière lecture du Siddour', run: () => openSiddurSections(last.ids, last.title, last.trim, last.rayon) }] });
+        const pins = sdLoadPins().map(sdRowByKey).filter(info => info && info.ids.length && !info.recueil && !info.tanakh).map(info => ({ he: info.he, fr: info.title, desc: '', run: () => openSiddurSections(info.ids, info.title, null, info.rayonCtx) }));
+        if (pins.length) parts.push({ id: 'pins', title: GS_TITLES.pins, items: pins });
+        gsPaint(parts, '', 'Cherchez une prière, un outil, un mot du glossaire ou un événement de la chronologie.');
+    }).catch(() => gsPaint([], '', 'Cherchez une prière, un outil, un mot du glossaire ou un événement de la chronologie.'));
+}
+
+function gsSearch(raw) {
+    const token = ++gsToken;
+    const query = raw.trim();
+    if (!SearchCore.words(query).length) { gsIdle(token); return; }
+    const sync = [
+        { id: 'outils', title: GS_TITLES.outils, items: gsTools(query) },
+        { id: 'glossaire', title: GS_TITLES.glossaire, items: gsGlossary(query) }
+    ];
+    // les résultats immédiats d'abord, puis tout dans l'ordre : Prières, Outils, Chronologie, Glossaire
+    gsPaint(sync, query, '');
+    Promise.all([gsPrayers(query), gsChrono(query)]).then(([prayers, chrono]) => {
+        if (token !== gsToken) return;
+        gsPaint([
+            { id: 'prieres', title: GS_TITLES.prieres, items: prayers },
+            sync[0],
+            { id: 'chrono', title: GS_TITLES.chrono, items: chrono },
+            sync[1]
+        ], query, 'Aucun résultat pour « ' + query + ' ».');
+    });
+}
+
+// --- La feuille ----------------------------------------------------------------------------------------------------------------------------------
+function openGlobalSearch() {
+    if (gsEl) { const i = document.getElementById('gs-input'); if (i) i.focus(); return; }
+    const sheet = gsNode('div', 'gs');
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-modal', 'true');
+    sheet.setAttribute('aria-label', 'Rechercher dans TorahAxe');
+    const top = gsNode('div', 'gs-top');
+    const wrap = gsNode('div', 'search-bar-wrap');
+    const bar = gsNode('div', 'search-bar');
+    bar.appendChild(gsNode('span', 'search-bar-icon', '🔍'));
+    const input = gsNode('input', 'search-bar-input');
+    input.type = 'search';
+    input.id = 'gs-input';
+    input.autocomplete = 'off';
+    input.placeholder = 'Prière, outil, mot…';
+    input.setAttribute('aria-label', 'Rechercher dans TorahAxe');
+    input.oninput = () => gsSearch(input.value);
+    bar.appendChild(input);
+    wrap.appendChild(bar);
+    top.appendChild(wrap);
+    const cancel = gsNode('button', 'gs-cancel', 'Annuler');
+    cancel.type = 'button';
+    cancel.onclick = closeGlobalSearch;
+    top.appendChild(cancel);
+    const body = gsNode('div', 'gs-body');
+    body.id = 'gs-body';
+    body.setAttribute('aria-live', 'polite');
+    sheet.appendChild(top);
+    sheet.appendChild(body);
+    sheet.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); closeGlobalSearch(); } });
+    document.body.appendChild(sheet);
+    gsEl = sheet;
+    gsSearch('');
+    input.focus();
+}
+
+function closeGlobalSearch() {
+    gsToken++;
+    if (gsEl) { gsEl.remove(); gsEl = null; }
+    const loupe = document.getElementById('home-search-btn');
+    if (loupe) loupe.focus();
+}

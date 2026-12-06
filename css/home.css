@@ -88,6 +88,40 @@ body > #screen-main {
     position: static;
     flex: none;
 }
+.home-header-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.home-search-btn {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--card-shadow);
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+}
+.home-search-btn .home-icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.home-search-btn:focus-visible, .gs-cancel:focus-visible { outline: 2px solid var(--home-gold, #96621a); outline-offset: 2px; }
+
+/* --- La feuille de recherche globale --- */
+.gs { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; background: var(--bg-color); }
+.gs-top { flex: none; display: flex; align-items: center; gap: 10px; padding: calc(env(safe-area-inset-top, 0px) + 14px) 14px 8px; max-width: 640px; width: 100%; margin: 0 auto; box-sizing: border-box; }
+.gs-top .search-bar-wrap { flex: 1 1 0; width: auto; min-width: 0; margin: 0; max-width: none; }
+.gs-top .search-bar { min-width: 0; box-sizing: border-box; }
+.gs-top .search-bar-input { border: 0; box-shadow: none; background: transparent; padding: 0; border-radius: 0; }
+.gs-cancel { flex: none; border: 0; background: transparent; font: inherit; font-size: 15px; font-weight: 700; color: var(--home-gold, #96621a); padding: 8px 4px; cursor: pointer; }
+.gs-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 16px calc(env(safe-area-inset-bottom, 0px) + 24px); max-width: 640px; width: 100%; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; }
+.gs-body .home-section-title { margin: 12px 4px -4px; }
+.gs-body > * { flex: none; }
+.gs-body .home-row { background: var(--surface); }
+.gs-body mark { background: rgba(214, 160, 40, 0.35); color: inherit; border-radius: 3px; padding: 0 1px; }
+.gs-note { margin: 12px 4px; font-size: 14px; color: var(--muted-text); }
 
 /* --- Titres de section --- */
 .home-section-title {

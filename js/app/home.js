@@ -297,10 +297,21 @@ function homeHeader(content, title, kicker, night) {
         text.appendChild(pill);
     }
     head.appendChild(text);
+    const actions = hEl('div', 'home-header-actions');
+    // La loupe : la recherche globale (prières, outils, chronologie, glossaire). Étude et Explorer ont déjà leur barre de recherche.
+    if (homeTab === 'today' || homeTab === 'jouer') {
+        const loupe = hButton('home-search-btn', () => openGlobalSearch());
+        loupe.id = 'home-search-btn';
+        loupe.appendChild(homeIcon('search'));
+        loupe.setAttribute('aria-label', 'Rechercher');
+        loupe.setAttribute('aria-haspopup', 'dialog');
+        actions.appendChild(loupe);
+    }
     const gear = hButton('settings-btn', () => openSettings());
     gear.appendChild(homeIcon('settings'));
     gear.setAttribute('aria-label', 'Réglages');
-    head.appendChild(gear);
+    actions.appendChild(gear);
+    head.appendChild(actions);
     content.appendChild(head);
 }
 
@@ -545,12 +556,7 @@ function homeNormalize(s) {
 }
 
 function homeSearchResults(query) {
-    const words = homeNormalize(query).split(/\s+/).filter(Boolean);
-    if (!words.length) return [];
-    return Object.keys(HOME_ENTRIES).map(id => Object.assign({ id: id }, HOME_ENTRIES[id])).filter(entry => {
-        const hay = homeNormalize(entry.fr + ' ' + entry.desc + ' ' + (entry.kw || '')) + ' ' + entry.he;
-        return words.every(w => hay.indexOf(w) !== -1);
-    });
+    return SearchCore.matchEntries(HOME_ENTRIES, query);
 }
 
 // Les résultats « Dans la chronologie » d'une recherche. `alone` : aucun outil ne correspond, donc « Aucun résultat » si la frise non plus.

@@ -533,6 +533,11 @@ function sdRayonCtx(rayon) {
     const rows = ids.map((id, i) => sdRowInfo(rayon.rows[i])).filter(Boolean);
     return rows.length > 1 ? { title: rayon.fr, ids: rows.map(r => r.ids[0]) } : null;
 }
+// La ligne de rayon (« Vie », « Bénédictions »…) d'une section seule, si elle en a une : { he, rayonCtx }. Sert à la recherche globale.
+function sdRowOfSection(id) {
+    if (!sdIndex) return null;
+    return sdAllRows().filter(r => r.ids.length === 1 && r.ids[0] === id)[0] || null;
+}
 function sdRowByKey(key) { return sdAllRows().filter(r => r.key === key)[0] || null; }
 
 function sdLoadPins() {
@@ -862,8 +867,8 @@ function openSiddurPrayer(groupId) {
     sdPending = { group: groupId };
     openTool('siddur', 'screen-main');
 }
-function openSiddurSections(ids, title, trim) {
-    sdPending = { ids: ids, title: title, trim: trim || {} };
+function openSiddurSections(ids, title, trim, rayon) {
+    sdPending = { ids: ids, title: title, trim: trim || {}, rayon: rayon || null };
     openTool('siddur', 'screen-main');
 }
 
