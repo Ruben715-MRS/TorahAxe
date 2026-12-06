@@ -426,6 +426,14 @@ function sdCurrentService(prayerBase) {
         if (HebrewCalendarCore.weekdayOf(sdCtx.fixed) === 5) return sdShabbatService(base, 'chabbat-arvit', 'Arvit', 'ערבית');
         if (sdCtx.flags.shabbat) return { base: base, group: 'arvit', title: t('tools.sd_p_arvit'), he: SD_HE_PRAYER.arvit, shabbat: false };
     }
+    // Le 9 Av (jour hébraïque : dès la veille au soir) : l'office de Tich'a BeAv avec les Kinot séfarades (data/siddur/tichabav-*.json).
+    // Arvit à la sortie du jeûne est déjà le 10 Av : Arvit ordinaire.
+    if (sdCtx.flags.tishaBav && !sdCtx.flags.shabbat) {
+        return {
+            base: base, group: 'tichabav-' + base, title: t('tools.sd_p_' + base) + ' de\u00a0Tich\'a BeAv', he: SD_HE_PRAYER[base] + ' של תשעה באב', shabbat: false,
+            titleLines: [t('tools.sd_p_' + base) + ' de', 'Tich\'a BeAv'], heLines: [SD_HE_PRAYER[base] + ' של', 'תשעה באב']
+        };
+    }
     if (sdCtx.flags.shabbat && !sdCtx.flags.yomTov) {
         const map = { chacharit: ['chabbat-chacharit', 'Cha\'harit', 'שחרית'], minha: ['chabbat-minha', 'Min\'ha', 'מנחה'], arvit: ['chabbat-arvit', 'Arvit', 'ערבית'] };
         return sdShabbatService(base, map[base][0], map[base][1], map[base][2]);
