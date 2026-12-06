@@ -29,7 +29,7 @@ const sdCache = {};
 let sdPrefs = { v: 2, size: 2, niqqud: true, sounds: false, menora: true, all: false, fr: false, font: 'frank', heRub: false, jx: true, name: 'adonai', fab: true, hideOff: false, zim: 1, zimForm: 'a', zimWed: false, zimWho: {}, zimCohen: 'one', zimHost: 'm', alone: false };
 // Polices livrées avec leurs vraies graisses (fonts.css) : le gras y est dessiné par la police, pas simulé par un contour.
 const SD_REAL_BOLD = ['frank'];
-let sdView = { mode: 'home', ids: [], title: '' };
+let sdView = { mode: 'home', ids: [], title: '', rayon: null };   // rayon : { title, ids } du rayon d'entrée (onglets de « Vie » : 4, pas les 17 de son groupe du livre)
 let sdPlace = null;
 let sdCtx = null;
 let sdDayCtx = null;   // le contexte du jour d'aujourd'hui (sdCtx peut être celui du Chabbat concerné, pour les textes de Chabbat : sdRender)
@@ -471,6 +471,41 @@ function sdCurrentService(prayerBase) {
 
 function sdCleanTitle(fr) { return fr.replace(/ \(jours de semaine\)/, ''); }
 
+// --- La recherche ----------------------------------------------------------------------------------------------------------------------------------
+const SD_SEARCH_MAX = 30;
+function sdSearchBox() {
+    const wrap = sdEl('div', 'sd-search');
+    const bar = sdEl('div', 'search-bar');
+    bar.appendChild(sdEl('span', 'search-bar-icon', '🔍'));
+    const input = sdEl('input', 'search-bar-input');
+    input.type = 'search';
+    input.id = 'sd-search-input';
+    input.autocomplete = 'off';
+    input.placeholder = 'Chercher une prière (Chéma, Hallel, Mezouza, שמע…)';
+    input.setAttribute('aria-label', 'Chercher une prière');
+    bar.appendChild(input);
+    wrap.appendChild(bar);
+    const results = sdEl('div', 'home-rows sd-search-results');
+    results.id = 'sd-search-results';
+    results.setAttribute('aria-live', 'polite');
+    wrap.appendChild(results);
+    input.oninput = () => sdSearchDraw(results, input.value);
+    return wrap;
+}
+function sdSearchDraw(box, query) {
+    toolClear(box);
+    if (!SiddurCore.searchKey(query)) return;
+    const hits = SiddurCore.searchSections(sdIndex.groups, query);
+    if (!hits.length) { box.appendChild(sdEl('p', 'sd-sheet-note', 'Aucune prière ne correspond à « ' + query.trim() + ' ».')); return; }
+    const rows = sdAllRows();
+    hits.slice(0, SD_SEARCH_MAX).forEach(h => {
+        // ouverte depuis un rayon (« Vie »…), la prière garde les onglets de ce rayon
+        const row = rows.filter(r => r.ids.length === 1 && r.ids[0] === h.id)[0];
+        box.appendChild(sdRowButton({ he: row ? row.he : sdShortHe(h.he), title: h.fr, desc: sdCleanTitle(h.groupFr) }, () => sdOpen([h.id], h.fr, null, row ? row.rayonCtx : null)));
+    });
+    if (hits.length > SD_SEARCH_MAX) box.appendChild(sdEl('p', 'sd-sheet-note', (hits.length - SD_SEARCH_MAX) + ' autres résultats : précisez la recherche.'));
+}
+
 // Une ligne de rayon, complétée d'après l'index : { key, he, title, ids, desc }.
 function sdRowInfo(row) {
     // Une ligne qui renvoie au Tanakh (les méguilot : leur texte n'est pas recopié dans le siddour, il y est complet).
@@ -488,8 +523,15 @@ function sdRowInfo(row) {
 }
 function sdAllRows() {
     const out = [];
-    SD_RAYONS.forEach(r => (r.rows || []).forEach(row => { const info = sdRowInfo(row); if (info) out.push(Object.assign(info, { rayon: r.fr })); }));
+    SD_RAYONS.forEach(r => { const sib = sdRayonCtx(r); (r.rows || []).forEach(row => { const info = sdRowInfo(row); if (info) out.push(Object.assign(info, { rayon: r.fr, rayonCtx: sib })); }); });
     return out;
+}
+// Les sections d'un rayon fait de sections seules (sinon null : on garde alors les parties du groupe du livre), limitées à celles qui existent.
+function sdRayonCtx(rayon) {
+    const ids = SiddurCore.rayonSiblings(rayon.rows);
+    if (!ids) return null;
+    const rows = ids.map((id, i) => sdRowInfo(rayon.rows[i])).filter(Boolean);
+    return rows.length > 1 ? { title: rayon.fr, ids: rows.map(r => r.ids[0]) } : null;
 }
 function sdRowByKey(key) { return sdAllRows().filter(r => r.key === key)[0] || null; }
 
@@ -608,7 +650,7 @@ function sdOpenRow(info) {
     sdCloseSheet();
     if (info.recueil) { sdOpenZemirot(); return; }
     if (info.tanakh) { toolReturns.tanakh = 'screen-tool-siddur'; tanakhOpenAt(info.tanakh, 0, 'both'); return; }
-    sdOpen(info.ids, info.title);
+    sdOpen(info.ids, info.title, null, info.rayonCtx);
 }
 
 function sdOpenRayon(rayon) {
@@ -618,7 +660,8 @@ function sdOpenRayon(rayon) {
     }
     sdSheet(rayon.fr, (body) => {
         const list = sdEl('div', 'home-rows');
-        rayon.rows.forEach(row => { const info = sdRowInfo(row); if (info) list.appendChild(sdRowButton(info, () => sdOpenRow(info))); });
+        const sib = sdRayonCtx(rayon);
+        rayon.rows.forEach(row => { const info = sdRowInfo(row); if (info) { info.rayonCtx = sib; list.appendChild(sdRowButton(info, () => sdOpenRow(info))); } });
         body.appendChild(list);
     });
 }
@@ -740,7 +783,7 @@ function toolSiddurInit() {
     sdBindScroll();
     sdLoadIndex().then(() => {
         const target = sdTakePending();
-        if (target) sdView = { mode: 'reader', ids: target.ids, title: target.title, trim: target.trim || {} };
+        if (target) sdView = { mode: 'reader', ids: target.ids, title: target.title, trim: target.trim || {}, rayon: target.rayon || null };
         sdRender();
         setTimeout(sdPrecache, 1500);
     }).catch(() => {
@@ -810,7 +853,7 @@ function sdTakePending() {
     const p = sdPending;
     sdPending = null;
     if (!p) return null;
-    if (p.ids) return { ids: p.ids, title: p.title, trim: p.trim || {} };
+    if (p.ids) return { ids: p.ids, title: p.title, trim: p.trim || {}, rayon: p.rayon || null };
     return sdOffice(p.group);
 }
 
@@ -983,6 +1026,9 @@ function sdRenderHome(body) {
     });
     body.appendChild(prayers);
 
+    // La recherche d'une prière par son nom (les résultats s'affichent sous le champ, l'accueil n'est pas redessiné à chaque lettre).
+    body.appendChild(sdSearchBox());
+
     // Les raccourcis épinglés.
     body.appendChild(sdEl('h3', 'home-section-title', 'Mes raccourcis'));
     const pins = sdEl('div', 'home-tiles c3');
@@ -1048,11 +1094,11 @@ function sdRenderHome(body) {
 
 // --- La lecture ----------------------------------------------------------------------------------------------------------------------------------
 // `trim` : { section : premier segment à ne pas montrer } (le Hallel du livre se termine par la lecture de Roch 'Hodech, qui ne convient pas à Hanouka ni à 'Hol haMoed).
-function sdOpen(ids, title, trim) {
-    sdView = { mode: 'reader', ids: ids, title: title, trim: trim || {} };
+function sdOpen(ids, title, trim, rayon) {
+    sdView = { mode: 'reader', ids: ids, title: title, trim: trim || {}, rayon: rayon || null };
     sdRestoreTop = null;
     { const sc = toolEl('screen-tool-siddur'); if (sc) sc.classList.remove('sd-chrome-off'); }
-    try { localStorage.setItem(SD_LAST_KEY, JSON.stringify({ ids: ids, title: title, trim: trim || {} })); } catch (e) { /* stockage indisponible */ }
+    try { localStorage.setItem(SD_LAST_KEY, JSON.stringify({ ids: ids, title: title, trim: trim || {}, rayon: rayon || null })); } catch (e) { /* stockage indisponible */ }
     sdRender();
     const screen = toolEl('screen-tool-siddur');
     if (screen) screen.scrollTop = 0;
@@ -1128,8 +1174,8 @@ function sdUpdateReadBar() {
     name.textContent = found.section.fr;
     if (sdView.ids.length > 1) sub.textContent = sdView.title + ' · ' + (sdTabIds().indexOf(id) + 1) + ' sur ' + sdTabIds().length;
     else {
-        const list = found.group.sections;
-        sub.textContent = sdCleanTitle(found.group.fr) + (list.length > 1 ? ' · ' + (list.findIndex(s => s.id === id) + 1) + ' sur ' + list.length : '');
+        const list = sdSingleParts(found);
+        sub.textContent = (sdInRayon(found) ? sdView.rayon.title : sdCleanTitle(found.group.fr)) + (list.length > 1 ? ' · ' + (list.findIndex(s => s.id === id) + 1) + ' sur ' + list.length : '');
     }
 }
 
@@ -1138,12 +1184,18 @@ function sdUpdateReadBar() {
 // lit est soulignée et reste visible (la barre défile avec la lecture). En lecture d'un trait, toucher une partie y saute ; en lecture d'une
 // seule partie, toucher en ouvre une autre.
 function sdShortName(fr) { return String(fr).replace(/\s*\([^)]*\)\s*$/, '').trim(); }
+// Les parties d'une section lue seule : celles du rayon d'où l'on vient (« Vie » : 4), sinon tout son groupe du livre.
+function sdSingleParts(found) {
+    return SiddurCore.partsFor(found.section.id, sdView.rayon && sdView.rayon.ids, found.group.sections, sid => { const f = sdFindSection(sid); return f ? { fr: f.section.fr, he: f.section.he } : null; });
+}
+function sdInRayon(found) { return !!(sdView.rayon && sdView.rayon.ids.indexOf(found.section.id) !== -1 && sdView.rayon.ids.length > 1); }
 function sdPartsList() {
     if (!sdIndex) return null;
     if (sdView.ids.length > 1) return sdTabIds().map(id => { const f = sdFindSection(id); return { id, fr: f ? f.section.fr : id }; });
     const found = sdFindSection(sdView.ids[0]);
-    if (!found || found.group.sections.length < 2 || found.group.id === 'zemirot-chabbat') return null;
-    return found.group.sections.map(s => ({ id: s.id, fr: s.fr }));
+    if (!found || found.group.id === 'zemirot-chabbat') return null;
+    const list = sdSingleParts(found);
+    return list.length < 2 ? null : list.map(s => ({ id: s.id, fr: s.fr }));
 }
 function sdPartsNav() {
     const list = sdPartsList();
@@ -1159,7 +1211,7 @@ function sdPartsNav() {
         if (!multi && it.id === sdView.ids[0]) b.setAttribute('aria-current', 'true');
         b.onclick = () => {
             if (multi) { const target = document.getElementById('sd-sec-' + it.id); if (target) target.scrollIntoView({ block: 'start' }); }
-            else if (it.id !== sdView.ids[0]) sdOpen([it.id], it.fr);
+            else if (it.id !== sdView.ids[0]) sdOpen([it.id], it.fr, null, sdView.rayon);
         };
         nav.appendChild(b);
     });
@@ -1790,12 +1842,12 @@ function sdOpenToc() {
     const found = sdFindSection(sdView.ids[0]);
     if (single && found && found.group.id === 'zemirot-chabbat') { sdOpenZemirot(found.section.tab || 'soir', found.section.id); return; }
     const current = toolEl('sd-read-name') ? toolEl('sd-read-name').textContent : '';
-    sdSheet(single && found ? sdCleanTitle(found.group.fr) : sdView.title, (body) => {
+    sdSheet(single && found ? (sdInRayon(found) ? sdView.rayon.title : sdCleanTitle(found.group.fr)) : sdView.title, (body) => {
         const list = sdEl('div', 'home-rows');
         let items;
         if (single && found) {
-            items = found.group.sections.map(s => ({ id: s.id, fr: s.fr, he: sdShortHe(s.he) }));
-            if (found.group.sections.length > 1) {
+            items = sdSingleParts(found).map(s => ({ id: s.id, fr: s.fr, he: sdShortHe(s.he) }));
+            if (found.group.sections.length > 1 && !sdInRayon(found)) {
                 list.appendChild(sdRowButton({ he: 'הכל', title: 'Tout lire d\'un trait', desc: found.group.sections.length + ' parties à la suite' },
                     () => { sdCloseSheet(); sdOpen(found.group.sections.map(s => s.id), sdCleanTitle(found.group.fr)); }));
             }
@@ -1806,7 +1858,7 @@ function sdOpenToc() {
             const isCurrent = it.fr === current;
             const b = sdRowButton({ he: it.he, title: it.fr, desc: isCurrent ? 'En cours de lecture' : '' }, () => {
                 sdCloseSheet();
-                if (single) sdOpen([it.id], it.fr);
+                if (single) sdOpen([it.id], it.fr, null, sdView.rayon);
                 else { const target = document.getElementById('sd-sec-' + it.id); if (target) target.scrollIntoView({ block: 'start' }); }
             });
             if (isCurrent) b.setAttribute('aria-current', 'true');
@@ -1878,13 +1930,13 @@ function sdAddNav(wrap) {
     if (sdView.ids.length !== 1) return;
     const found = sdFindSection(sdView.ids[0]);
     if (!found) return;
-    const list = found.group.sections;
+    const list = sdSingleParts(found);
     const i = list.findIndex(s => s.id === found.section.id);
     const nav = sdEl('div', 'sd-nav');
     const go = (s, label, cls) => {
         const b = sdEl('button', 'tool-history-chip ' + cls, label);
         b.type = 'button';
-        b.onclick = () => sdOpen([s.id], s.fr);
+        b.onclick = () => sdOpen([s.id], s.fr, null, sdView.rayon);
         nav.appendChild(b);
     };
     if (i > 0) go(list[i - 1], '‹ ' + list[i - 1].fr, 'sd-prev');
