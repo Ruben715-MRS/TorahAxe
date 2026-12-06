@@ -47,6 +47,7 @@
         [/HaChodesh/, 'Chabbat HaHodech'],
         [/HaGadol/, 'Chabbat HaGadol'],
         [/Shuva/, 'Chabbat Chouva (entre Roch Hachana et Kippour)'],
+        [/Chanukah Day 8/, 'Hanoucca (8ᵉ jour, 2ᵉ chabbat)'],
         [/Chanukah/, 'Hanoucca'],
         [/17 Tammuz/, 'Entre le 17 Tamouz et Ticha BéAv'],
         [/Machar Chodesh/, 'Veille de Roch ’Hodech (Machar ’Hodech)'],
@@ -141,5 +142,35 @@
         var haftara = special ? { a: special.a, s: special.s } : indices.length > 1 ? (data && data.combined && data.combined[indices.join('-')]) : regular(data, indices[0]);
         return { key: key, indices: indices, haftara: haftara || null, why: special ? whyLabel(special.why) : '' };
     }
-    return { BOOKS: BOOKS, whyLabel: whyLabel, parseRef: parseRef, refLabel: refLabel, refsLabel: refsLabel, groupByBook: groupByBook, segments: segments, sabbathKey: sabbathKey, regular: regular, sabbathInfo: sabbathInfo };
+
+    // Les haftarot spéciales qui peuvent remplacer celle de la paracha `index` : [{ label, haftara : { a, s } }], sans doublon (Hanoucca : le 1ᵉʳ et le 2ᵉ chabbat sont deux haftarot).
+    // On les lit dans les chabbats particuliers de data/torah/haftarot.json (diaspora et Israël) : `indicesOf(date)` donne les parachiot d'un chabbat (TorahCore.parashaForDate).
+    // Une haftara identique à l'ordinaire est ignorée ; une paracha jumelée (Matot-Massé…) est reconnue par l'un de ses indices.
+    function specialsFor(data, index, indicesOf) {
+        var out = [], seen = {};
+        var reg = regular(data, index);
+        var regKey = reg ? JSON.stringify([reg.a, reg.s || null]) : '';
+        Object.keys((data && data.sabbaths) || {}).sort().forEach(function (key) {
+            var sp = data.sabbaths[key];
+            var d = key.split('-').map(Number);
+            var date = new Date(d[0], d[1] - 1, d[2]);
+            var hit = false;
+            [false, true].forEach(function (israel) {
+                var idx = indicesOf(date, israel);
+                if (idx && idx.indexOf(index) >= 0) hit = true;
+            });
+            if (!hit) return;
+            var k = JSON.stringify([sp.a, sp.s || null]);
+            if (k === regKey) return;
+            var label = whyLabel(sp.why);
+            if (seen[k]) {
+                // Même haftara à plusieurs occasions : on garde le premier nom, sauf s'il est plus général (« Après un chabbat spécial »).
+                return;
+            }
+            seen[k] = true;
+            out.push({ label: label, haftara: { a: sp.a, s: sp.s } });
+        });
+        return out;
+    }
+    return { specialsFor: specialsFor, BOOKS: BOOKS, whyLabel: whyLabel, parseRef: parseRef, refLabel: refLabel, refsLabel: refsLabel, groupByBook: groupByBook, segments: segments, sabbathKey: sabbathKey, regular: regular, sabbathInfo: sabbathInfo };
 }));
