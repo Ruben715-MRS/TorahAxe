@@ -1153,17 +1153,6 @@ function homeHilloulot(content, day) {
     content.appendChild(card);
 }
 
-// « Reprendre » : le dernier passage du Siddour, la dernière ligne du Tikkoun.
-function homeResume() {
-    const out = [];
-    const last = sdLastRead();
-    if (last) out.push({ he: HOME_ENTRIES.siddur.he, fr: 'Siddour', desc: last.title, run: () => openSiddurSections(last.ids, last.title, last.trim) });
-    let block = null;
-    try { const b = JSON.parse(localStorage.getItem(TORAH_READER_POSITION_KEY) || 'null'); block = b && Number.isInteger(b.block) ? b.block : null; } catch (e) { block = null; }
-    if (block !== null) out.push({ he: HOME_ENTRIES.torahReader.he, fr: 'Tikkoun', desc: 'Reprendre la lecture du rouleau', run: HOME_ENTRIES.torahReader.run });
-    return out;
-}
-
 function homeRenderToday(content) {
     homeLoadParasha();
     homeLoadHilloulot();
@@ -1410,11 +1399,6 @@ function homeRenderToday(content) {
 
     homeHilloulot(content, day);
 
-    const resume = homeResume();
-    if (resume.length) {
-        content.appendChild(hEl('h2', 'home-section-title', 'Reprendre'));
-        content.appendChild(homeRows(resume));
-    }
     const practice = [];
     if (typeof profileGender === 'function' && profileGender() === 'f') practice.push({ id: 'hallah', he: 'הפרשת חלה', fr: 'Hafrachat halla', desc: t('hallah.row_desc'), run: () => homeOpenHallah() });
     if (typeof profileGender === 'function' && profileGender() === 'f') practice.push({ id: 'nidda', he: 'נידה', fr: 'Pureté familiale', desc: t('nidda.row_desc'), run: () => homeOpenNidda() });
@@ -1423,50 +1407,6 @@ function homeRenderToday(content) {
         practiceSection.appendChild(homeRows(practice));
         content.appendChild(practiceSection);
     }
-    homeGamesSection(content, day);
-}
-
-// « Jouer », sous « Reprendre » et « Pratique » : le défi du jour, la série, et le quiz de la paracha de la semaine.
-function homeGamesSection(content, day) {
-    // Le parcours reste immédiatement accessible ; les autres jeux sont regroupés.
-    if (typeof pathCardParts === 'function') {
-        const parts = pathCardParts();
-        content.appendChild(homeRows([{ icon: 'jouer', fr: t('path.card_label'), desc: parts.value + ' · ' + parts.sub, run: () => openPath('screen-main') }]));
-    }
-    const more = homeDisclosure('games', 'Défi et autres jeux', 'jouer');
-    const games = hEl('div', 'home-games-list');
-    more.appendChild(games);
-    // Le défi du jour et la série : deux cartes côte à côte ; le Chabbat et les jours de fête, il n'y a pas de défi et la série seule s'affiche (gelée, si elle existe).
-    if (typeof dailygameIsRestDay === 'function') {
-        const row = hEl('div', 'home-cards');
-        if (!dailygameIsRestDay()) {
-            const doneToday = dailygameResult();
-            row.appendChild(homeInfoCard('Défi du jour', doneToday ? t('dailygame.card_done', { score: doneToday.score, max: doneToday.total * DailyGameCore.POINTS }) : t('dailygame.card_value'),
-                t(doneToday ? 'dailygame.card_sub_done' : 'dailygame.card_sub'), () => openDailyGame('screen-main')));
-        }
-        if (typeof progressStreak === 'function') {
-            const st = progressStreak();
-            const sub = st.status === 'active' ? t('progress.card_sub_active', { best: st.longest }) : st.status === 'pending' ? t('progress.card_sub_pending')
-                : st.status === 'frozen' ? t('progress.card_sub_frozen') : t('progress.card_sub_none');
-            row.appendChild(homeInfoCard(t('progress.card_label'), st.current > 0 ? progressStreakText(st.current) : t('progress.card_none'), sub, () => openProgress('screen-main')));
-        }
-        if (row.childElementCount === 1) row.firstChild.classList.add('home-card-wide');
-        if (row.childElementCount) games.appendChild(row);
-    }
-
-    // Le quiz de la paracha de la semaine, s'il existe : trois niveaux, un clic.
-    const weekPar = homeQuizIndex ? homeParashaName(day) : null;
-    const weekSlug = weekPar ? Object.keys(homeQuizIndex.parashot).find(k => homeQuizIndex.parashot[k].index === weekPar.index) : null;
-    if (weekSlug) {
-        const counts = homeQuizIndex.parashot[weekSlug].counts;
-        const quiz = hEl('div', 'home-cards');
-        const card = homeInfoCard(t('pquiz.card_label'), weekPar.name, t('pquiz.card_sub', { n: counts[1] + counts[2] + counts[3] }), () => openParashaQuiz('screen-main', weekSlug));
-        card.classList.add('home-card-wide');
-        quiz.appendChild(card);
-        games.appendChild(quiz);
-    }
-
-    if (games.childElementCount) content.appendChild(more);
 }
 
 // --- Réglages --------------------------------------------------------------------------------------------------------------------------------------

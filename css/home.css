@@ -406,7 +406,6 @@ div.home-card:active { background: var(--surface); }
 .home-study-list .home-card em { font-size: 11.5px; }
 .home-study-column-arrow { flex: none; font-size: 18px; line-height: 1; }
 .home-study-list .home-card-compact strong { display: block; overflow: visible; }
-.home-games-list { display: flex; flex-direction: column; gap: 10px; padding: 0 14px 14px; }
 .home-disclosure > summary:focus-visible { outline: 2px solid var(--home-gold); outline-offset: 2px; }
 .home-tab { position: relative; }
 .home-tab[aria-selected="true"]::before {
