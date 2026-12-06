@@ -18730,7 +18730,6 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 
 /* Compte de l'Omer */
 .omer-body { display: flex; flex-direction: column; gap: 12px; padding-bottom: 28px; align-items: stretch; }
-.omer-day { font-size: 2rem; font-weight: 700; text-align: center; }
 .omer-count-fr { text-align: center; margin: 0; opacity: .85; }
 .omer-modes { display: flex; gap: 8px; }
 .omer-mode { flex: 1; padding: 10px 8px; border-radius: 12px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; opacity: .6; }
@@ -18797,6 +18796,9 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .pessah-h { margin: 8px 0 0; font-size: 1.05rem; font-weight: 700; }
 .pessah-times-title { margin: 0; font-weight: 600; opacity: .8; }
 .pessah-usage { opacity: .7; }
+.omer-ring .fast-ring-fill { stroke: #34477a; }
+.lag-body .omer-ring .fast-ring-fill { stroke: #d9782a; }
+.lag-rite p { margin: 0; }
 .pessah-steps { list-style: none; margin: 0; padding: 0; }
 .pessah-step { width: 100%; text-align: left; font: inherit; color: inherit; align-items: center; }
 .pessah-step .pourim-item-text { flex: 1; }
@@ -18805,11 +18807,10 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .pessah-steps li.pourim-item { cursor: default; }
 
 /* La barre fixe de l'écran Hanouka (et du jeûne) : « Lois et coutumes » | « Texte complet du Siddour ». */
-#screen-hanouka, #screen-fast, #screen-pourim, #screen-toubichvat, #screen-pessah { padding-bottom: calc(var(--sab, env(safe-area-inset-bottom, 0px)) + 84px); }
+#screen-hanouka, #screen-fast, #screen-pourim, #screen-toubichvat, #screen-pessah, #screen-omer, #screen-lagbaomer { padding-bottom: calc(var(--sab, env(safe-area-inset-bottom, 0px)) + 84px); }
 .han-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; gap: 8px; box-sizing: border-box; padding: 10px 14px calc(var(--sab, env(safe-area-inset-bottom, 0px)) + 10px); background: var(--surface); border-top: 1px solid var(--border-soft); box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.12); }
 .han-bar button { flex: 1 1 0; min-width: 0; min-height: 48px; padding: 8px 10px; border-radius: 12px; border: 1.5px solid currentColor; background: transparent; color: var(--text-dark); font: inherit; font-weight: 600; line-height: 1.2; }
 .han-bar button:active { opacity: .7; }
-.omer-full { padding: 12px; border-radius: 12px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; }
 
 /* --- Généalogie biblique : les trois présentations (Fiche · Lignées · Arbre), voir js/app/genealogy.js --- */
 .gen-views { display: inline-flex; margin-top: 8px; padding: 3px; gap: 2px; border: 1px solid var(--border-soft); border-radius: 999px; background: var(--surface); }

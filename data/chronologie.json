@@ -739,7 +739,7 @@
     {"id": "e3_accords", "voie": "evenements", "fr": "Accords d’Abraham", "from": 5780, "note": "Normalisation avec les Émirats arabes unis et Bahreïn, puis le Maroc et le Soudan."},
     {"id": "e3_covid", "voie": "evenements", "fr": "La pandémie de Covid-19 : synagogues fermées, Pessah en famille", "from": 5780, "to": 5781},
     {"id": "e3_siyum2020", "voie": "evenements", "fr": "Siyoum haChas du 13e cycle du Daf Yomi", "from": 5780},
-    {"id": "e3_meron", "voie": "evenements", "fr": "Catastrophe de Méron à Lag baOmer", "from": 5781, "note": "Quarante-cinq morts."},
+    {"id": "e3_meron", "voie": "evenements", "fr": "Catastrophe de Méron à Lag BaOmer", "from": 5781, "note": "Quarante-cinq morts."},
     {"id": "e3_oct7", "voie": "evenements", "fr": "Le 7 octobre : attaque du Hamas, environ 1 200 morts et 251 otages", "he": "שבעה באוקטובר", "from": 5784, "note": "Le jour de Sim’hat Torah 5784."},
     {"id": "e3_guerre", "voie": "evenements", "fr": "La guerre à Gaza", "from": 5784, "to": 5786, "approx": true},
     {"id": "e3_iran", "voie": "evenements", "fr": "Guerre de douze jours entre Israël et l’Iran", "from": 5785, "note": "Juin 2025."},

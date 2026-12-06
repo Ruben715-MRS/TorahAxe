@@ -175,7 +175,7 @@
     ];
 
     // Les dates hassidiques de 'Habad-Loubavitch (naissances, hiloulot, libérations des Rabbis) : ajoutées seulement pour le profil 'Habad
-    // (option `habad` de feastsOf et dayInfo). Elles n'entrent pas dans feastIds(). Lag baOmer, déjà dans FEASTS, n'est pas répété.
+    // (option `habad` de feastsOf et dayInfo). Elles n'entrent pas dans feastIds(). Lag BaOmer, déjà dans FEASTS, n'est pas répété.
     var HABAD_FEASTS = [
         { id: 'habad_6tichri', month: 'Tishri', day: 6, kind: 'habad' },
         { id: 'habad_13tichri', month: 'Tishri', day: 13, kind: 'habad' },

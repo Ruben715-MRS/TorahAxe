@@ -892,6 +892,7 @@
     <script src="js/pourimCore.js"></script>
     <script src="js/touBichvatCore.js"></script>
     <script src="js/pessahCore.js"></script>
+    <script src="js/lagBaomerCore.js"></script>
     <script src="js/sedraTables.js"></script>
     <script src="js/sedraCore.js"></script>
     <script src="js/torahCore.js"></script>
@@ -1069,6 +1070,7 @@
     <script src="js/app/pourim.js"></script>
     <script src="js/app/tou-bichvat.js"></script>
     <script src="js/app/pessah.js"></script>
+    <script src="js/app/lag-baomer.js"></script>
     <script src="js/app/study.js"></script>
     <script src="js/app/tools.js"></script>
     <script src="js/app/navigation.js"></script>
@@ -1345,6 +1347,11 @@
         <button class="back-btn" onclick="omerBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="omer.title">Compte de l'Omer</h2>
         <div id="omer-body" class="omer-body"></div>
+        <nav class="han-bar" aria-label="Omer">
+            <button type="button" onclick="omerOpenLaws()" data-i18n="omer.bar_laws">Lois et coutumes</button>
+            <button type="button" onclick="omerOpenSiddur()" data-i18n="omer.bar_siddur">Siddour</button>
+            <button type="button" onclick="omerOpenAvot()" data-i18n="omer.bar_avot">Pirké Avot</button>
+        </nav>
     </div>
 
 <div id="screen-hanouka" class="list-screen hidden">
@@ -1391,6 +1398,17 @@
         <h2 class="header-title">Pessah</h2>
         <div id="pessah-body" class="omer-body han-body pessah-body"></div>
         <nav id="pessah-bar" class="han-bar" aria-label="Pessah"></nav>
+    </div>
+
+<div id="screen-lagbaomer" class="list-screen hidden">
+        <button class="back-btn" onclick="lagBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title">Lag BaOmer</h2>
+        <div id="lagbaomer-body" class="omer-body han-body lag-body"></div>
+        <nav class="han-bar" aria-label="Lag BaOmer">
+            <button type="button" onclick="lagOpenLaws()" data-i18n="lagbaomer.bar_laws">Lois et coutumes</button>
+            <button type="button" onclick="lagOpenBarYohai()" data-i18n="lagbaomer.bar_bar_yohai">Bar Yo'haï</button>
+            <button type="button" onclick="lagOpenRashbi()" data-i18n="lagbaomer.bar_rashbi">Rabbi Chimon</button>
+        </nav>
     </div>
 
 <div id="screen-dates" class="list-screen hidden">

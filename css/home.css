@@ -537,3 +537,9 @@ div.home-card:active { background: var(--surface); }
 .home-card.home-fast-card.home-pessah-card { color: #fdf1f2; border-color: #6e1a2c; background: linear-gradient(160deg, #8e2a3f, #4a0f1e); }
 .home-pessah-card small, .home-pessah-card .home-card-visual { color: #f3d3d9; }
 .home-pessah-card .pessah-ring .fast-ring-fill { stroke: #f0c75e; }
+.home-card.home-fast-card.home-omer-card { color: #eef2fb; border-color: #233056; background: linear-gradient(160deg, #34477a, #18213f); }
+.home-omer-card small, .home-omer-card .home-card-visual { color: #cfd8ef; }
+.home-omer-card .omer-ring .fast-ring-fill { stroke: #f0c75e; }
+.home-card.home-fast-card.home-lag-card { color: #fff6ec; border-color: #9a4a12; background: linear-gradient(160deg, #d9782a, #8f3b0c); }
+.home-lag-card small, .home-lag-card .home-card-visual { color: #ffe2c4; }
+.home-lag-card .omer-ring .fast-ring-fill { stroke: #ffe08a; }

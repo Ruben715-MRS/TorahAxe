@@ -2199,7 +2199,7 @@
                         'Non : elles en sont dispensées',
                         'Oui, avec bénédiction, comme les hommes',
                         'Seulement le premier soir, avec bénédiction',
-                        'Seulement à partir de Lag baOmer'
+                        'Seulement à partir de Lag BaOmer'
                     ],
                     explain: 'C’est une mitsva positive liée au temps, dont les femmes sont dispensées. Celle qui le souhaite peut compter : selon l’usage séfarade, elle le fait sans bénédiction.',
                     src: 'Kaf Ha’haïm 489 ; Choulhan Aroukh, Ora’h ’Haïm 489:8 ; Yalkout Yossef',
@@ -2210,7 +2210,7 @@
         },
 
         'o-deuil': {
-            title: 'Le deuil de l’Omer et Lag baOmer',
+            title: 'Le deuil de l’Omer et Lag BaOmer',
             questions: [
                 {
                     id: 'o-deuil-1',
@@ -2228,8 +2228,8 @@
                 {
                     id: 'o-deuil-2',
                     q: 'Selon l’usage séfarade, jusqu’à quand ne se coupe-t-on pas les cheveux ?',
-                    choices: ['Jusqu’au matin du 34e jour', 'Jusqu’au soir de Lag baOmer, le 33e jour', 'Jusqu’à Roch ’Hodech Iyar', 'Jusqu’à Chavouot'],
-                    explain: 'Maran fixe la fin du deuil au matin du 34e jour ; les ashkénazes, suivant le Rama, se coupent les cheveux dès Lag baOmer. Selon l’usage séfarade, les femmes peuvent se couper les cheveux pendant cette période.',
+                    choices: ['Jusqu’au matin du 34e jour', 'Jusqu’au soir de Lag BaOmer, le 33e jour', 'Jusqu’à Roch ’Hodech Iyar', 'Jusqu’à Chavouot'],
+                    explain: 'Maran fixe la fin du deuil au matin du 34e jour ; les ashkénazes, suivant le Rama, se coupent les cheveux dès Lag BaOmer. Selon l’usage séfarade, les femmes peuvent se couper les cheveux pendant cette période.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 493:2 et le Rama',
                     review: true,
                     rite: 'sefarade'
@@ -2257,7 +2257,7 @@
                 },
                 {
                     id: 'o-deuil-5',
-                    q: 'Quel jour de l’Omer est Lag baOmer ?',
+                    q: 'Quel jour de l’Omer est Lag BaOmer ?',
                     choices: ['Le 33e', 'Le 34e', 'Le 18e', 'Le 49e'],
                     explain: 'Lag (ל״ג) vaut 33 : c’est le 18 Iyar. On y fait une fête : selon la tradition, les élèves de Rabbi Akiva cessèrent alors de mourir.',
                     src: 'Rama, Ora’h ’Haïm 493:2 ; Méïri, Yevamot 62b',
@@ -2265,7 +2265,7 @@
                 },
                 {
                     id: 'o-deuil-6',
-                    q: 'Quel Sage est-il associé à Lag baOmer, dont on célèbre la hilloula à Méron ?',
+                    q: 'Quel Sage est-il associé à Lag BaOmer, dont on célèbre la hilloula à Méron ?',
                     choices: ['Rabbi Chimon bar Yo’haï', 'Rabbi Akiva', 'Hillel', 'Rabbi Méïr Baal Haness'],
                     explain: 'Élève de Rabbi Akiva, maître du Zohar, il est enterré à Méron, en Galilée, où l’on se rend en foule ce jour-là. La liste des hilloulot de l’application le rappelle.',
                     src: 'Usage cité par le Kaf Ha’haïm 493 ; Pri ’Ets ’Haïm',
@@ -2273,9 +2273,9 @@
                 },
                 {
                     id: 'o-deuil-7',
-                    q: 'Dit-on Ta’hanoun à Lag baOmer ?',
+                    q: 'Dit-on Ta’hanoun à Lag BaOmer ?',
                     choices: ['Non', 'Oui', 'Seulement à Minha', 'Seulement en Israël'],
-                    explain: 'Lag baOmer est un jour de joie : on ne dit pas Ta’hanoun. Selon l’usage séfarade, on l’omet déjà à Minha de la veille, le 17 Iyar.',
+                    explain: 'Lag BaOmer est un jour de joie : on ne dit pas Ta’hanoun. Selon l’usage séfarade, on l’omet déjà à Minha de la veille, le 17 Iyar.',
                     src: 'Kaf Ha’haïm, Ora’h ’Haïm 493:26 ; Yalkout Yossef 493:9 ; Rama 493:2',
                     review: false
                 }
@@ -7245,7 +7245,7 @@
                 'Deuil en souvenir des 24 000 élèves de Rabbi Akiva, morts faute de respect mutuel.',
                 'Séfarades : pas de coupe de cheveux jusqu’au matin du 34e jour ; pas de mariage ; fiançailles sans musique.',
                 'Pas de musique instrumentale ; les chants sans instruments sont permis.',
-                'Lag baOmer, le 33e jour : jour de joie, hilloula de Rabbi Chimon bar Yo’haï, pas de Ta’hanoun (ni à Minha de la veille, chez les séfarades).'
+                'Lag BaOmer, le 33e jour : jour de joie, hilloula de Rabbi Chimon bar Yo’haï, pas de Ta’hanoun (ni à Minha de la veille, chez les séfarades).'
             ],
             src: 'Yevamot 62b ; Choulhan Aroukh, Ora’h ’Haïm 493'
         },

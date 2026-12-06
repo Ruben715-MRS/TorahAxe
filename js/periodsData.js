@@ -63,8 +63,8 @@
             to: { default: { m: 'Iyar', d: 18 }, rite: { sefarade: { m: 'Iyar', d: 19 } } },
             until: {
                 sefarade: 'jusqu’au matin du 34e jour du Omer (19 Iyar)',
-                ashkenaze: 'jusqu’au 33e jour du Omer, Lag baOmer (18 Iyar)',
-                habad: 'jusqu’au 33e jour du Omer, Lag baOmer (18 Iyar)'
+                ashkenaze: 'jusqu’au 33e jour du Omer, Lag BaOmer (18 Iyar)',
+                habad: 'jusqu’au 33e jour du Omer, Lag BaOmer (18 Iyar)'
             },
             phases: null,
             rules: [

@@ -396,7 +396,7 @@
         if (HC.weekdayOf(fixed) === 6) return true;                         // Chabbat
         if (dd === 1 || dd === 30) return true;                             // Roch 'Hodesh (le 30 est son premier jour)
         if (m === 'Nisan') return true;                                     // tout Nisan
-        if (m === 'Iyar' && (dd === 14 || dd === 18)) return true;         // Pessah Chéni, Lag baOmer
+        if (m === 'Iyar' && (dd === 14 || dd === 18)) return true;         // Pessah Chéni, Lag BaOmer
         if (m === 'Sivan' && dd <= 12) return true;                         // du 1er au 12 Sivan
         if (m === 'Av' && (dd === 9 || dd === 15)) return true;             // Ticha BéAv, Tou beAv
         if (m === 'Shevat' && dd === 15) return true;                       // Tou biChvat
@@ -415,7 +415,7 @@
     }
 
     // Tahanoun du jour : 'no' (jamais), 'morning' (le matin seulement : la veille d'un jour sans Tahanoun, c'est-à-dire le vendredi, la veille de
-    // fête, de Roch 'Hodesh, de Pourim, Hanouka, Tou Bichvat, Lag baOmer… on ne le dit pas à Minha) ou 'yes'.
+    // fête, de Roch 'Hodesh, de Pourim, Hanouka, Tou Bichvat, Lag BaOmer… on ne le dit pas à Minha) ou 'yes'.
     function tachanunStatus(fixed, israel) {
         if (noTachanun(fixed, israel)) return 'no';
         return noTachanun(fixed + 1, israel) ? 'morning' : 'yes';

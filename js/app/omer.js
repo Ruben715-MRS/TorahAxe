@@ -1,7 +1,9 @@
 // =========================================================================
 // === COMPTE DE L'OMER (écran) ===
 // =========================================================================
-// Ouvert depuis la carte « Omer » de l'onglet Aujourd'hui, ou en touchant la notification du rappel de l'Omer (js/notifications.js).
+// Ouvert depuis la carte du Omer de l'onglet Aujourd'hui (pendant les 49 jours, la carte de droite : une jauge « jour N / 49 »),
+// ou en touchant la notification du rappel de l'Omer (js/notifications.js). Une barre fixe : « Lois et coutumes » (la période du Omer) |
+// « Siddour » (Sefirat haOmer) | « Pirké Avot » (lus les Chabbatot entre Pessah et Chavouot).
 // Le soir : la bénédiction puis le compte du jour. Le matin (si l'on a oublié la veille) : le compte seul, sans bénédiction.
 // Les textes hébreux viennent de data/siddur/omer.json (celui du Siddour) ; le calcul du jour, de SiddurCore.contextFor (jour hébraïque, tombée de la nuit).
 
@@ -50,6 +52,17 @@ function openOmer(fromScreen, opts) {
 
 function omerBack() { gamesBackTo(omerReturn); }
 
+function omerOpenLaws() { if (typeof openPeriod === 'function') openPeriod('omer', 'screen-omer'); }
+function omerOpenSiddur() { openSiddurSections(['omer'], t('omer.siddur_title')); }
+function omerOpenAvot() { openSiddurPrayer('pirkei-avot'); }
+
+// La jauge du compte : « 17/49 », et en dessous les semaines (« 2 sem. 3 j. »).
+function omerRing(n, forCard) {
+    const w = Math.floor(n / 7), d = n % 7;
+    const word = !w ? t('omer.ring_days') : d ? t('omer.ring_weeks_days', { w: w, d: d }) : t('omer.ring_weeks', { w: w });
+    return checkRing({ n: n, total: 49, ratio: n / 49 }, word, 'omer-ring', forCard);
+}
+
 function omerEl(tag, cls, text) {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -65,7 +78,7 @@ function omerRender() {
         body.appendChild(omerEl('p', 'omer-none', t('omer.none')));
         return;
     }
-    body.appendChild(omerEl('div', 'omer-day', t('omer.day', { n: n })));
+    body.appendChild(omerRing(n, false));
     body.appendChild(omerEl('p', 'omer-count-fr', ZmanimReminderCore.omerCount(n, t)));
 
     const seg = omerEl('div', 'omer-modes');
@@ -81,10 +94,6 @@ function omerRender() {
     const text = omerEl('div', 'omer-text');
     body.appendChild(text);
     body.appendChild(omerEl('p', 'omer-note', t(mode === 'evening' ? 'omer.note_evening' : 'omer.note_morning')));
-    const full = omerEl('button', 'omer-full', t('omer.open_siddur'));
-    full.type = 'button';
-    full.onclick = () => openSiddurSections(['omer'], t('omer.siddur_title'));
-    body.appendChild(full);
 
     omerLoad().then(sec => {
         if (omerState.n !== n || omerState.mode !== mode) return;
@@ -112,5 +121,5 @@ function omerRender() {
 function omerTodayCard() {
     const o = omerToday();
     if (!o.n) return null;
-    return { n: o.n, tonight: o.mode === 'evening' && sdPlace && sdBetweenShkiaAndTzeit() };
+    return { n: o.n, tonight: o.mode === 'evening' && sdPlace && sdBetweenShkiaAndTzeit(), evening: o.mode === 'evening' };
 }
