@@ -891,6 +891,7 @@
     <script src="js/fastCore.js"></script>
     <script src="js/pourimCore.js"></script>
     <script src="js/touBichvatCore.js"></script>
+    <script src="js/pessahCore.js"></script>
     <script src="js/sedraTables.js"></script>
     <script src="js/sedraCore.js"></script>
     <script src="js/torahCore.js"></script>
@@ -1067,6 +1068,7 @@
     <script src="js/app/fast.js"></script>
     <script src="js/app/pourim.js"></script>
     <script src="js/app/tou-bichvat.js"></script>
+    <script src="js/app/pessah.js"></script>
     <script src="js/app/study.js"></script>
     <script src="js/app/tools.js"></script>
     <script src="js/app/navigation.js"></script>
@@ -1382,6 +1384,13 @@
             <button type="button" onclick="tbvOpenBenedictions()" data-i18n="tbv.bar_benedictions">Bénédictions</button>
             <button type="button" onclick="tbvOpenSiddur()" data-i18n="tbv.bar_siddur">Siddour</button>
         </nav>
+    </div>
+
+<div id="screen-pessah" class="list-screen hidden">
+        <button class="back-btn" onclick="pessahBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title">Pessa'h</h2>
+        <div id="pessah-body" class="omer-body han-body pessah-body"></div>
+        <nav id="pessah-bar" class="han-bar" aria-label="Pessa'h"></nav>
     </div>
 
 <div id="screen-dates" class="list-screen hidden">

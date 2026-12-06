@@ -18790,9 +18790,16 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .tbv-title { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .tbv-he { font-size: 1.1rem; opacity: .8; }
 .tbv-list .pourim-item-text { flex: 1; }
+.pessah-ring .fast-ring-fill { stroke: #a8324a; }
+.pessah-list .pourim-item input { color: #8a1f36; accent-color: #8a1f36; }
+.pessah-list .pourim-item input:focus { --tw-ring-color: #a8324a; }
+.pessah-list .pourim-item.is-done b { text-decoration-color: #a8324a; }
+.pessah-h { margin: 8px 0 0; font-size: 1.05rem; font-weight: 700; }
+.pessah-times-title { margin: 0; font-weight: 600; opacity: .8; }
+.pessah-usage { opacity: .7; }
 
 /* La barre fixe de l'écran Hanouka (et du jeûne) : « Lois et coutumes » | « Texte complet du Siddour ». */
-#screen-hanouka, #screen-fast, #screen-pourim, #screen-toubichvat { padding-bottom: calc(var(--sab, env(safe-area-inset-bottom, 0px)) + 84px); }
+#screen-hanouka, #screen-fast, #screen-pourim, #screen-toubichvat, #screen-pessah { padding-bottom: calc(var(--sab, env(safe-area-inset-bottom, 0px)) + 84px); }
 .han-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; gap: 8px; box-sizing: border-box; padding: 10px 14px calc(var(--sab, env(safe-area-inset-bottom, 0px)) + 10px); background: var(--surface); border-top: 1px solid var(--border-soft); box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.12); }
 .han-bar button { flex: 1 1 0; min-width: 0; min-height: 48px; padding: 8px 10px; border-radius: 12px; border: 1.5px solid currentColor; background: transparent; color: var(--text-dark); font: inherit; font-weight: 600; line-height: 1.2; }
 .han-bar button:active { opacity: .7; }
