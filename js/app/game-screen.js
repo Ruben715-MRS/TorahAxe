@@ -11,7 +11,8 @@
 //   { part: 'load' }                              la ligne d'état du chargement (`-load`)
 //   { part: 'sections', aria: 'section_aria' }    les boutons de choix (`-sections`) ; `aria` : la clé du nom du groupe
 //   { part: 'toggle', id, on, label, cls }        une case à cocher (`-<id>`), `on` : la fonction appelée au changement, `label` : la clé du texte, `checked`
-//   { part: 'how', keys: ['how', …] }             des paragraphes d'explication (clés `<id>.<clé>`)
+//   { part: 'how', keys: ['how', …] }             des paragraphes d'explication (clés `<id>.<clé>`) ; une clé peut être { head: 'clé du titre', key: 'clé du texte' } : un paragraphe
+//                                                 avec son titre en gras devant le texte
 //   { part: 'start', id: true }                   le bouton « Jouer » (avec l'identifiant `-start` si `id`)
 // Pièces de la partie :
 //   { part: 'question' } { part: 'word', french, cls } { part: 'he' } { part: 'timer', seconds } { part: 'options', cls }
@@ -50,7 +51,13 @@ const GameScreen = (function () {
             label.appendChild(el('span', '', { 'data-i18n': p + '.' + o.label }));
             return label;
         },
-        how: (p, o) => o.keys.map(k => el('p', 'tool-small', { 'data-i18n': p + '.' + k })),
+        how: (p, o) => o.keys.map(k => {
+            if (typeof k === 'string') return el('p', 'tool-small', { 'data-i18n': p + '.' + k });
+            const para = el('p', 'tool-small how-item');
+            if (k.head) { para.appendChild(el('strong', 'how-head', { 'data-i18n': p + '.' + k.head })); para.appendChild(document.createTextNode(' ')); }
+            para.appendChild(el('span', '', { 'data-i18n': p + '.' + k.key }));
+            return para;
+        }),
         start: (p, o) => el('button', 'btn', { type: 'button', id: o.id ? p + '-start' : null, onclick: p + 'Start()', 'data-i18n': 'arcade.play' })
     };
 

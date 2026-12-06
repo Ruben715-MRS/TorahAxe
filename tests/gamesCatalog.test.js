@@ -79,7 +79,7 @@ test('plans d\'écran : pièces connues, fonctions appelées par les boutons dé
         // Les clés de traduction que le gabarit pose : titre, explications, cases, boutons.
         const block = ui[g.id];
         const keys = ['title'];
-        (plan.setup || []).forEach(o => { if (o.part === 'how') keys.push(...o.keys); if (o.part === 'toggle') keys.push(o.label); if (o.part === 'sections') keys.push(o.aria || 'section_aria'); });
+        (plan.setup || []).forEach(o => { if (o.part === 'how') o.keys.forEach(k => keys.push(...(typeof k === 'string' ? [k] : [k.key, k.head].filter(Boolean)))); if (o.part === 'toggle') keys.push(o.label); if (o.part === 'sections') keys.push(o.aria || 'section_aria'); });
         (plan.play || []).forEach(o => { if (o.part === 'timer') keys.push('time_aria'); if (o.part === 'feedback') (o.actions || []).forEach(a => keys.push(a.key)); });
         keys.forEach(k => assert.ok(block && typeof block[k] === 'string', g.id + ' : clé « ' + g.id + '.' + k + ' » absente de ui/fr.json'));
     });

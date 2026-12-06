@@ -19385,6 +19385,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .let-cell.is-small.is-cursive { font-size: calc(32px * var(--cursive-scale)); }
 .let-tile.is-cursive.is-letter { font-size: calc(40px * var(--cursive-scale)); }
 .let-word.is-cursive { font-size: calc(64px * var(--cursive-scale)); }
+#letgame-board .let-cell.is-cursive { font-size: calc(44px * var(--cursive-scale)); }
 .let-lesson-letters.is-cursive { font-size: calc(22px * var(--cursive-scale)); letter-spacing: .06em; }
 .let-tile.is-cursive { background: var(--surface-2); }
 .let-rashi-pair .let-big.is-cursive { font-size: calc(96px * var(--cursive-scale)); }
@@ -19426,7 +19427,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .let-chip:disabled { cursor: default; }
 .let-flash-word { margin: 6px 0 14px; text-align: center; font-size: 72px; line-height: 1.3; direction: rtl; font-family: 'HX Frank', 'Frank Ruhl Libre', 'SBL Hebrew', serif; }
 #letgame-board .let-reveal { text-align: center; }
-#letgame-board .let-word.is-rashi { margin: 4px 0 12px; text-align: center; }
+#letgame-board .let-word.is-rashi, #letgame-board .let-word.is-cursive { margin: 4px 0 12px; text-align: center; }
 
 /* Le commentaire de Rachi en écriture Rachi (réglage partagé du panneau « Commentateurs » : js/app/rashi-script.js, pour le Tanakh, la Michna et le Talmud) : la police des éditions imprimées, plus grande (ses lettres sont petites) et plus aérée (les
    voyelles se posent sous et sur les lettres). Le mot commenté (<b>) est en lettres carrées grasses (voir plus bas). */
@@ -19583,3 +19584,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
     #tool-kev-list { grid-template-columns: minmax(0, 1fr); }
     #screen-tool-library .tool-panel { grid-template-columns: 280px minmax(0, 1fr); }
 }
+
+/* Explications d'un écran de jeu en plusieurs paragraphes, chacun avec son titre en gras (pièce « how » du gabarit, js/app/game-screen.js) : lisibles, alignées à gauche. */
+.how-item { max-width: 34em; margin: 0 auto 10px; text-align: left; }
+.how-head { color: var(--text-dark); font-weight: 700; }

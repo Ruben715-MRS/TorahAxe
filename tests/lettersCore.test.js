@@ -113,10 +113,10 @@ test('jeu : manches d\'intrus (une seule case différente, une lettre qui ressem
     L.MODES.forEach(mode => L.LEVELS.forEach(level => {
         const g = L.createGame({ mode, level, rng: seeded(7) });
         assert.ok(g.questions.length >= 5, mode + '/' + level);
-        if (['syllabes', 'rachi', 'mots'].includes(mode)) return;
+        if (['syllabes', 'rachi', 'manuscrit', 'mots'].includes(mode)) return;
         const pool = L.poolOf(level).map(l => l.ch);
         g.questions.forEach(q => {
-            if (['syllabes', 'rachi', 'mots'].includes(mode)) return;   // jouées à part, plus bas
+            if (['syllabes', 'rachi', 'manuscrit', 'mots'].includes(mode)) return;   // jouées à part, plus bas
             if (q.type === 'hunt') {
                 assert.ok(pool.includes(q.target));
                 q.cells.forEach(c => assert.ok(pool.includes(c)));
@@ -432,6 +432,31 @@ test('jeu Rachi : intrus parmi des formes voisines, paires forme Rachi / lettre 
     assert.strictEqual(g.score, g.questions.length * 100);
 });
 
+test('jeu manuscrit : intrus parmi des formes voisines, paires forme manuscrite / lettre carrée', () => {
+    for (let seed = 1; seed <= 10; seed++) {
+        const g = L.createGame({ mode: 'manuscrit', rng: seeded(seed * 5) });
+        assert.ok(g.questions.length >= 6);
+        g.questions.forEach(q => {
+            assert.ok(q.rashi && q.cursive);
+            if (q.type === 'odd') {
+                assert.strictEqual(q.cells.length, L.ODD_SIZE);
+                assert.strictEqual(q.cells.filter(c => c === q.intruder).length, 1);
+                assert.strictEqual(q.cells[q.answer], q.intruder);
+                const grp = L.CURSIVE_GROUPS.filter(x => x.id === q.group)[0];
+                assert.ok(grp.letters.includes(q.base) && grp.letters.includes(q.intruder));
+            } else {
+                assert.strictEqual(q.items.length, L.PAIRS_SIZE);
+                assert.strictEqual(new Set(q.items.map(i => i.id)).size, L.PAIRS_SIZE);
+                q.items.forEach(i => assert.ok(i.cursive && L.CURSIVE.some(r => r.ch === i.he)));
+            }
+        });
+        g.questions.forEach(q => { assert.deepStrictEqual(L.answer(g, q.type === 'odd' ? q.answer : 1), ['right']); L.next(g); });
+        assert.strictEqual(g.score, g.questions.length * 100);
+    }
+    // Le jeu Rachi, lui, n'a aucune carte manuscrite.
+    L.createGame({ mode: 'rachi', rng: seeded(3) }).questions.forEach(q => assert.ok(!q.cursive && !(q.items || []).some(i => i.cursive)));
+});
+
 test('Rachi : les deux polices sont dans le dépôt avec leur licence ; l\'imprimée est celle par défaut, Noto est un réglage', () => {
     const root = path.join(__dirname, '..');
     const dir = path.join(root, 'assets/fonts/torah');
@@ -487,13 +512,19 @@ test('chasse à la lettre : quatre cases de la lettre, les autres sont ses voisi
     assert.deepStrictEqual(L.answer(h2, 2), ['wrong']);
 });
 
-test('jeu « Les mots » : écrire, recopier le Rachi, assembler, lecture éclair', () => {
+test('jeu « Les mots » : écrire, recopier le Rachi ou le manuscrit, assembler, lecture éclair', () => {
     ['sefarade', 'ashkenaze'].forEach(rite => {
         for (let seed = 1; seed <= 12; seed++) {
             const g = L.createGame({ mode: 'mots', rite, rng: seeded(seed) });
-            assert.strictEqual(g.questions.length, 8);
+            assert.strictEqual(g.questions.length, 10);
             const types = g.questions.map(q => q.type);
             assert.ok(types.includes('type') && types.includes('build') && types.includes('flash'));
+            // Deux mots Rachi et deux mots manuscrits, tirés de leurs propres listes.
+            assert.strictEqual(g.questions.filter(q => q.type === 'type' && q.rashi && !q.cursive).length, 2);
+            const cursiveQs = g.questions.filter(q => q.type === 'type' && q.cursive);
+            assert.strictEqual(cursiveQs.length, 2);
+            cursiveQs.forEach(q => assert.ok(q.rashi && L.CURSIVE_WORDS.some(w => w.he === q.he), q.he));
+            g.questions.filter(q => q.type === 'type' && q.rashi && !q.cursive).forEach(q => assert.ok(L.RASHI_WORDS.some(w => w.he === q.he), q.he));
             g.questions.forEach(q => {
                 if (q.type === 'type') {
                     assert.ok(q.he.length >= 2 && q.he.length <= 5 && !q.he.includes(' '));
@@ -522,11 +553,11 @@ test('jeu « Les mots » : écrire, recopier le Rachi, assembler, lecture éclai
     // Les mots Rachi à recopier : un seul mot, lettres carrées identiques.
     const rt = L.createGame({ mode: 'mots', rng: seeded(3) }).questions.filter(q => q.rashi);
     assert.ok(rt.length >= 1);
-    rt.forEach(q => assert.ok(L.RASHI_WORDS.some(w => w.he === q.he)));
+    rt.forEach(q => assert.ok((q.cursive ? L.CURSIVE_WORDS : L.RASHI_WORDS).some(w => w.he === q.he)));
     // Le score : 100 points par manche, quel que soit le format.
     const g = L.createGame({ mode: 'mots', rng: seeded(9) });
     g.questions.forEach(() => { assert.deepStrictEqual(L.answer(g, 0), ['right']); L.next(g); });
-    assert.strictEqual(g.score, 800);
+    assert.strictEqual(g.score, 1000);
     const w = L.createGame({ mode: 'mots', rng: seeded(9) });
     assert.deepStrictEqual(L.answer(w, 1), ['wrong']);
 });
