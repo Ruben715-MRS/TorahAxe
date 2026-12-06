@@ -37,3 +37,17 @@ test('Jérusalem, Pourim méchoulach (15 Adar 5785 = samedi 15 mars 2025) : du v
     });
     assert.strictEqual(P.state({ fixed: fx(2025, 3, 17), israel: true, jerusalem: true }), null);
 });
+
+test('Siddour et lecture de la Torah : à Jérusalem, Pourim (Al hanissim, Vayavo Amalek) le 15 Adar', () => {
+    const S = require('../js/siddurCore.js');
+    const R = require('../js/torahReadingCore.js');
+    const d14 = fx(2027, 3, 23), d15 = fx(2027, 3, 24);
+    assert.strictEqual(S.contextFor(d14, true).flags.purim, true);
+    assert.strictEqual(S.contextFor(d15, true).flags.purim, false);
+    assert.strictEqual(S.contextFor(d14, true, { jerusalem: true }).flags.purim, false);
+    assert.strictEqual(S.contextFor(d15, true, { jerusalem: true }).flags.purim, true);
+    // Le réglage ne compte qu'en Israël.
+    assert.strictEqual(S.contextFor(d14, false, { jerusalem: true }).flags.purim, true);
+    assert.strictEqual(R.readingFor(d15, true, { jerusalem: true }).kind, 'purim');
+    assert.notStrictEqual(R.readingFor(d14, true, { jerusalem: true }).kind, 'purim');
+});

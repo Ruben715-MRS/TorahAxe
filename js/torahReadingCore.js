@@ -39,8 +39,9 @@
 
     // La lecture du jour hébraïque `fixed` : { kind, parasha?, special? }. kind : 'parasha' (lundi, jeudi), 'rc', 'fast', 'purim', 'tishaBav'
     // (lectures de la Torah du matin), 'hanukkah' (avec `day` : 1 à 8, et `rc` : Roch 'Hodech Tévet ce jour-là ; `shabbat` : vrai le Chabbat Hanouka, avec `parasha`), 'cholHamoed' (avec `festival` : 'sukkot' ou 'pesach', `israel`, `dow15` : le jour de la semaine du 15 (0 = dimanche), `day` : le jour du mois hébraïque, `shabbat` : vrai le Chabbat 'Hol HaMoèd, avec sept montées et le maftir) ou 'none'.
-    function readingFor(fixed, israel) {
-        var ctx = S.contextFor(fixed, israel), f = ctx.flags;
+    // opts : { jerusalem } (SiddurCore.contextFor) : à Jérusalem, la lecture de Pourim le 15 Adar.
+    function readingFor(fixed, israel, opts) {
+        var ctx = S.contextFor(fixed, israel, opts), f = ctx.flags;
         if (f.shabbat && f.ch) return chmReading(ctx, israel);   // Chabbat 'Hol HaMoèd : sept montées, puis le maftir
         if (f.shabbat && f.hanukkah) {                            // Chabbat Hanouka : la paracha, puis les Nessiim du jour dans un second Séfer Torah
             var sp = Sedra.parashaOfShabbat(fixed, israel);
@@ -63,8 +64,8 @@
     }
 
     // La prochaine lecture à partir du jour `fixed` (inclus) : { fixed, reading }, dans les sept jours.
-    function nextReading(fixed, israel) {
-        for (var d = 0; d < 8; d++) { var r = readingFor(fixed + d, israel); if (r.kind !== 'none') return { fixed: fixed + d, reading: r }; }
+    function nextReading(fixed, israel, opts) {
+        for (var d = 0; d < 8; d++) { var r = readingFor(fixed + d, israel, opts); if (r.kind !== 'none') return { fixed: fixed + d, reading: r }; }
         return null;
     }
 

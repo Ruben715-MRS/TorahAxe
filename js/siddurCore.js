@@ -293,7 +293,9 @@
         return false;
     }
 
-    function contextFor(fixed, israel) {
+    // opts : { jerusalem } — Jérusalem, ville fortifiée : Pourim (Al hanissim, la lecture) le 15 Adar ; ne compte qu'en Israël.
+    function contextFor(fixed, israel, opts) {
+        var jerusalem = !!(opts && opts.jerusalem) && !!israel;
         var h = HC.hebrewFromFixed(fixed);
         var year = h.year;
         var at = function (month, day, y) { return CY.hebrewToFixed(y === undefined ? year : y, month, day); };
@@ -327,7 +329,7 @@
             rc: h.day === 1 || h.day === 30,
             roshHashana: roshHashana, moadim: pesach || sukkot || shavuot || shemini, chPesach: chPesach, chSukkot: chSukkot, ch: chPesach || chSukkot,
             shemini: shemini, pesach: pesach, shavuot: shavuot, sukkot: sukkot, yomTov: yomTov,
-            hanukkah: inFeast('hanouka'), purim: h.month === purimId && h.day === 14,
+            hanukkah: inFeast('hanouka'), purim: h.month === purimId && h.day === (jerusalem ? 15 : 14),
             // Le Hallel complet : le premier jour de Pessa'h (et le deuxième en diaspora), Chavouot, Souccot (les sept jours), Chémini Atséret et Sim'hat Torah, Hanouka.
             // Les six derniers jours de Pessa'h et Roch 'Hodech (hors Hanouka) : le demi-Hallel.
             hallelFull: fixed === pesachFirst || (!israel && fixed === pesachFirst + 1) || shavuot || sukkot || shemini || inFeast('hanouka'),
@@ -348,7 +350,7 @@
         // Chabbat Zakhor : le Chabbat qui précède Pourim (Pourim tombe dans les six jours suivants).
         var purimDay = CY.hebrewToFixed(year, HC.leap(year) ? 'AdarII' : 'Adar', 14) - fixed;
         flags.shabbatZachor = shabbat && purimDay >= 1 && purimDay <= 6;
-        return { fixed: fixed, hebrew: h, israel: !!israel, flags: flags, omer: info.omer, weekday: HC.weekdayOf(fixed), fast: fastDay ? fastDay.id : null, feasts: info.feasts.map(function (f) { return f.id; }) };
+        return { fixed: fixed, hebrew: h, israel: !!israel, jerusalem: jerusalem, flags: flags, omer: info.omer, weekday: HC.weekdayOf(fixed), fast: fastDay ? fastDay.id : null, feasts: info.feasts.map(function (f) { return f.id; }) };
     }
 
     // Une variante s'applique-t-elle ? 'on' si l'une des raisons est vraie, 'unknown' si l'une est inconnue (jeûne de l'intéressé) et aucune vraie, sinon 'off'.

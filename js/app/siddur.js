@@ -107,6 +107,9 @@ function sdReadPlace() {
     try { return ZmanimCore.normalizePlace(JSON.parse(localStorage.getItem('zmanimPlace') || 'null')); } catch (e) { return null; }
 }
 
+// Les options du profil pour le contexte du jour : Jérusalem (Pourim le 15 Adar, Réglages › « Pourim à Jérusalem »).
+function sdCtxOpts() { return { jerusalem: typeof profileJerusalem === 'function' && profileJerusalem() }; }
+
 // Le contexte du jour hébraïque : celui du lieu de Zmanim ; sans lieu, le jour civil de l'appareil (diaspora), et l'écran le dit.
 function sdComputeContext() {
     sdPlace = sdReadPlace();
@@ -120,7 +123,7 @@ function sdComputeContext() {
         const d = new Date(now);
         fixed = CalendarYearCore.gregorianToFixed(d.getFullYear(), d.getMonth() + 1, d.getDate());
     }
-    sdCtx = SiddurCore.contextFor(fixed, israel);
+    sdCtx = SiddurCore.contextFor(fixed, israel, sdCtxOpts());
     sdDayCtx = sdCtx;
     return sdCtx;
 }
@@ -379,7 +382,7 @@ function sdShabbatContext(ctx) {
     if (wd === 6) return ctx;
     if (wd === 0 && sdCivilFixed() === ctx.fixed - 1) fixed = ctx.fixed - 1;      // samedi soir, après la sortie des étoiles
     else fixed = ctx.fixed + (6 - wd);
-    return SiddurCore.contextFor(fixed, ctx.israel);
+    return SiddurCore.contextFor(fixed, ctx.israel, { jerusalem: ctx.jerusalem });
 }
 
 // L'office à dire maintenant. En semaine : Chaharit, Minha ou Arvit. Le Chabbat (jour hébraïque, du vendredi soir au samedi avant la nuit) : ceux de Chabbat.
@@ -404,7 +407,7 @@ function sdYtContext(base) {
     const ctx = sdComputeContext();
     if (SiddurCore.yomTovFestival(ctx)) return ctx;
     if (base === 'arvit' && sdPlace && sdBetweenShkiaAndTzeit()) {
-        const next = SiddurCore.contextFor(ctx.fixed + 1, ctx.israel);
+        const next = SiddurCore.contextFor(ctx.fixed + 1, ctx.israel, { jerusalem: ctx.jerusalem });
         if (SiddurCore.yomTovFestival(next)) return next;
     }
     return null;
@@ -518,7 +521,7 @@ function sdSeasonItems(ctx) {
     else { const d = daysTo('Kislev', 25); if (d > 0 && d <= 14) add('x:hanouka', d === 1 ? 'Demain soir' : 'Dans ' + d + ' jours'); }
     const purimMonth = HebrewCalendarCore.leap(h.year) ? 'AdarII' : 'Adar';
     if (f.purim) { add('x:pourim', 'C\'est Pourim'); add('t:esther', 'Le texte de la Méguila, dans le Tanakh'); }
-    else { const d = daysTo(purimMonth, 14); if (d > 0 && d <= 14) add('x:pourim', d === 1 ? 'Demain' : 'Dans ' + d + ' jours'); }
+    else { const d = daysTo(purimMonth, ctx.jerusalem ? 15 : 14); if (d > 0 && d <= 14) add('x:pourim', d === 1 ? 'Demain' : 'Dans ' + d + ' jours'); }
     if (h.month === 'Nisan') add('x:nissan', 'Birkat haIlanot, le mois de Nissan');
     if (h.month === 'Elul' || (h.month === 'Tishri' && h.day <= 10)) add('s:selihot-generales', 'De Roch \'Hodesh Elloul à Yom Kippour');
     if (f.tishaBav) add('t:eikha', 'Lue le soir de Ticha BéAv, dans le Tanakh');
@@ -1348,7 +1351,7 @@ function sdOpenReading() {
         const load = sdWeekday && sdSpecial && sdChm && sdShabbatHan && sdYomTov ? Promise.resolve(sdWeekday) : Promise.all([sdFetchJson('data/torah/weekday.json'), sdFetchJson('data/torah/parashot.json'), sdFetchJson('data/torah/special-readings.json'), sdFetchJson('data/torah/chol-hamoed.json'), sdFetchJson('data/torah/shabbat-hanouka.json'), sdFetchJson('data/torah/yom-tov.json')]).then(([w, p, s, c, h, y]) => { sdParashot = p; sdSpecial = s; sdChm = c; sdShabbatHan = h; sdYomTov = y; return (sdWeekday = w); });
         load.then(data => {
             const israel = !!(sdCtx && sdCtx.israel);
-            const next = TorahReadingCore.nextReading(sdCtx.fixed, israel);
+            const next = TorahReadingCore.nextReading(sdCtx.fixed, israel, sdCtxOpts());
             toolClear(body);
             if (!next) { body.appendChild(sdEl('p', 'sd-info', 'Pas de lecture de la Torah dans les jours qui viennent.')); return; }
             const r = next.reading;
@@ -2609,7 +2612,7 @@ function sdHanukkahDay(c) {
 // Minha sans Tahanoun : le jour est un jour sans Tahanoun, ou la veille d'un tel jour (le vendredi…) : le Tahanoun ne se dit alors que le matin.
 function sdMinhaNoTahanoun(c) { return !!(c.flags.noTachanun || c.flags.tachanunMorning); }
 function sdNoTachanun(c) { return !!(c.flags.noTachanun || c.flags.shabbat || c.flags.yomTov); }
-function sdPrevYomTov(c) { try { return !!SiddurCore.contextFor(c.fixed - 1, c.israel).flags.yomTov; } catch (e) { return false; } }
+function sdPrevYomTov(c) { try { return !!SiddurCore.contextFor(c.fixed - 1, c.israel, { jerusalem: c.jerusalem }).flags.yomTov; } catch (e) { return false; } }
 function sdMonThuBlock(sectionId, bares, i) {
     const r = SD_DAY_RULES.find(x => (x.id instanceof RegExp ? x.id.test(sectionId) : x.id === sectionId) && x.head.test(bares[i]));
     if (!r || i + 1 >= bares.length) return null;
