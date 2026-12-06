@@ -57,7 +57,7 @@ function gsTools(query) {
 function gsShort(s) { s = String(s || ''); return s.length > 90 ? s.slice(0, 88).replace(/\s+\S*$/, '') + '…' : s; }
 function gsGlossary(query) {
     if (typeof GlossaryCore === 'undefined') return [];
-    return GlossaryCore.search(query).slice(0, GS_LIST).map(e => ({
+    return SearchCore.searchAll(query, q => GlossaryCore.search(q), e => e.id).slice(0, GS_LIST).map(e => ({
         he: e.he, fr: e.tr, desc: gsShort(e.fr),
         run: () => { openTool('glossary', 'screen-main'); toolGlossaryOpenWord(e.id); }
     }));
@@ -66,7 +66,7 @@ function gsPrayers(query) {
     if (typeof sdLoadIndex !== 'function') return Promise.resolve([]);
     return sdLoadIndex().then(index => {
         // un titre qui correspond passe avant tout ; sans titre, on garde les correspondances par le nom du groupe
-        const all = SiddurCore.searchSections(index.groups, query);
+        const all = SearchCore.searchAll(query, q => SiddurCore.searchSections(index.groups, q), h => h.id);
         const direct = all.filter(h => h.rank < 3);
         return (direct.length ? direct : all).slice(0, GS_LIST);
     }).then(hits => hits.map(h => {
@@ -82,7 +82,7 @@ function gsChrono(query) {
     return chrLoadModel().then(model => {
         const voies = {};
         model.voies.forEach(v => { voies[v.id] = v.fr; });
-        return ChronologieCore.search(model, query).slice(0, GS_LIST).map(x => ({
+        return SearchCore.searchAll(query, q => ChronologieCore.search(model, q), x => x.id).slice(0, GS_LIST).map(x => ({
             he: x.he || '⏳', fr: x.fr,
             desc: ChronologieCore.dating(x, 'am') + ' · ' + ChronologieCore.dating(x, 'civil') + ' · ' + voies[x.voie],
             run: () => openChronologie('screen-main', { item: x })

@@ -43,3 +43,40 @@ test('groups : écarte les types vides et coupe chaque liste', () => {
     assert.strictEqual(g[0].more, 1);
     assert.strictEqual(g[1].more, 0);
 });
+
+test('graphies voisines : un mot tapé fait chercher les autres écritures (jamais l\'inverse du sens)', () => {
+    assert.ok(S.aliasesOf('hanukkah').includes('hanouka'));
+    assert.ok(S.aliasesOf('chanukah').includes('hanouka'));
+    assert.ok(S.aliasesOf('chan').includes('hanouka'));               // on tape encore : le début d'une graphie suffit
+    assert.deepStrictEqual(S.aliasesOf('zzzz'), []);
+    assert.deepStrictEqual(S.aliasesOf('ha'), []);                    // trop court : pas de début de mot
+});
+
+test('variants : la saisie d\'abord, puis un mot remplacé à la fois', () => {
+    const v = S.variants('Yom Kipur');
+    assert.strictEqual(v[0], 'Yom Kipur');
+    assert.ok(v.includes('youm kipur') && v.includes('yom kippour'));
+    assert.ok(!v.includes('youm kippour'));                           // pas de produit des graphies
+    assert.deepStrictEqual(S.variants('  '), []);
+    assert.deepStrictEqual(S.variants('zzzz'), ['zzzz']);
+});
+
+test('matchEntries trouve un outil par une autre graphie', () => {
+    const E = { hanouka: { he: 'חנוכה', fr: 'Hanouka', desc: 'Les bougies', kw: '' }, kotel: { he: 'כותל', fr: 'Kotel', desc: '', kw: '' } };
+    assert.deepStrictEqual(S.matchEntries(E, 'chanukah').map(e => e.id), ['hanouka']);
+    assert.deepStrictEqual(S.matchEntries(E, 'hanukkah bougies').map(e => e.id), ['hanouka']);
+    assert.deepStrictEqual(S.matchEntries(E, 'purim'), []);
+});
+
+test('highlight surligne aussi la graphie du texte qui correspond', () => {
+    const p = S.highlight('Fête de Hanouka et Pourim', 'chanukah');
+    assert.deepStrictEqual(p.filter(x => x.hit).map(x => x.text), ['Hanouka']);
+});
+
+test('searchAll : réunit les graphies sans doublon, la saisie d\'abord, puis classe par rang si les résultats en ont', () => {
+    const base = { hanouka: [{ id: 'a', rank: 2 }], chanukah: [{ id: 'b', rank: 0 }, { id: 'a', rank: 2 }] };
+    const out = S.searchAll('hanouka', q => base[q] || [], r => r.id);
+    assert.deepStrictEqual(out.map(r => r.id), ['b', 'a']);
+    const plain = S.searchAll('hanouka', q => base[q] ? base[q].map(r => ({ id: r.id })) : [], r => r.id);
+    assert.deepStrictEqual(plain.map(r => r.id), ['a', 'b']);
+});

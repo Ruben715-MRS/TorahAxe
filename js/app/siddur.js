@@ -495,7 +495,7 @@ function sdSearchBox() {
 function sdSearchDraw(box, query) {
     toolClear(box);
     if (!SiddurCore.searchKey(query)) return;
-    const hits = SiddurCore.searchSections(sdIndex.groups, query);
+    const hits = SearchCore.searchAll(query, q => SiddurCore.searchSections(sdIndex.groups, q), h => h.id);   // avec les graphies voisines (Hanukkah, Chanukah…)
     if (!hits.length) { box.appendChild(sdEl('p', 'sd-sheet-note', 'Aucune prière ne correspond à « ' + query.trim() + ' ».')); return; }
     const rows = sdAllRows();
     hits.slice(0, SD_SEARCH_MAX).forEach(h => {
