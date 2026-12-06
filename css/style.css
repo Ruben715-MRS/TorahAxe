@@ -15694,7 +15694,13 @@ body[data-view-profile="religieux"] .league-btn {
 .list-screen.tr-screen { padding-top: 0; padding-bottom: 0; }
 /* Sous la rangée de boutons ronds fixes (retour à 20 px, 42 px de haut ; œil, « ? », A/א à 14 px) : aucun espace en plus. */
 .list-screen.tr-screen .tr-bar { margin-top: calc(var(--sat) + 70px); gap: 6px; }
-.tr-row { display: flex; align-items: center; gap: 6px; width: 100%; max-width: 420px; }
+/* Large (iPad…) : la recherche reste sur la rangée des boutons ronds fixes (Retour à gauche, œil, « ? », A/א à droite, 206 px en tout) et se resserre pour
+   ne jamais passer dessous (centrée : 2 × 214 px de réserve). Étroit (téléphone) : elle passe sous cette rangée. */
+.tr-row { display: flex; align-items: center; gap: 6px; width: 100%; max-width: min(420px, calc(100vw - 428px)); }
+@media (max-width: 760px) {
+    .list-screen.gen-screen.tr-screen .tr-bar { margin-top: calc(var(--sat) + 70px); }
+    .tr-row { max-width: 420px; }
+}
 .tr-row #tr-search { flex: 1 1 auto; min-width: 0; width: auto; height: 40px; margin: 0; }
 .tr-mini-btn { flex: none; width: 40px; min-width: 40px; height: 40px; min-height: 40px; padding: 0; font-size: 18px; line-height: 1; margin: 0; }
 .tr-scope { width: 100%; max-width: 520px; margin: 0; display: flex; flex-wrap: wrap; height: auto; min-height: 42px; border-radius: 18px; }
