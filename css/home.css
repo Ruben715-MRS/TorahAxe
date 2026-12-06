@@ -529,3 +529,8 @@ div.home-card:active { background: var(--surface); }
     .home-countdown-value { font-size: 26px; }
 }
 .home-pourim-card .pourim-ring .fast-ring-fill { stroke: #f0c75e; }
+
+/* Tou Bichvat : vert des arbres, la jauge dorée. */
+.home-card.home-fast-card.home-tbv-card { color: #f3fbf1; border-color: #2f6b3a; background: linear-gradient(160deg, #3d7d45, #1d4426); }
+.home-tbv-card small, .home-tbv-card .home-card-visual { color: #d9efd6; }
+.home-tbv-card .tbv-ring .fast-ring-fill { stroke: #f0c75e; }

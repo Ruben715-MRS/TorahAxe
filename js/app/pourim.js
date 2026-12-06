@@ -41,8 +41,8 @@ function pourimToggle(year, id) {
     try { localStorage.setItem(POURIM_KEY, JSON.stringify({ year: year, done: done })); } catch (e) { /* valable pour cette séance */ }
 }
 
-// La jauge : un anneau qui se remplit à chaque mitsva cochée ; au centre « 2/5 ».
-function pourimRing(done, forCard) {
+// Une jauge de coches (Pourim, Tou Bichvat) : un anneau qui se remplit à chaque case cochée ; au centre « 2/5 » et un mot.
+function checkRing(p, word, cls, forCard) {
     const NS = 'http://www.w3.org/2000/svg';
     const el = (tag, attrs, parent) => {
         const e = document.createElementNS(NS, tag);
@@ -50,8 +50,7 @@ function pourimRing(done, forCard) {
         if (parent) parent.appendChild(e);
         return e;
     };
-    const p = PourimCore.progress(done);
-    const wrap = pourimEl(forCard ? 'span' : 'div', 'fast-ring pourim-ring');
+    const wrap = pourimEl(forCard ? 'span' : 'div', 'fast-ring ' + cls);
     const svg = el('svg', { viewBox: '0 0 120 120' }, wrap);
     svg.setAttribute('aria-hidden', 'true');
     const r = 50, len = 2 * Math.PI * r;
@@ -59,10 +58,12 @@ function pourimRing(done, forCard) {
     if (p.n) el('circle', { cx: 60, cy: 60, r: r, fill: 'none', class: 'fast-ring-fill', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-dasharray': (len * p.ratio) + ' ' + len, transform: 'rotate(-90 60 60)' }, svg);
     const center = pourimEl('span', 'fast-ring-center');
     center.appendChild(pourimEl('b', '', p.n + '/' + p.total));
-    center.appendChild(pourimEl('small', '', t('pourim.center')));
+    center.appendChild(pourimEl('small', '', word));
     wrap.appendChild(center);
     return wrap;
 }
+
+function pourimRing(done, forCard) { return checkRing(PourimCore.progress(done), t('pourim.center'), 'pourim-ring', forCard); }
 
 function openPourim(fromScreen) {
     pourimReturn = fromScreen || 'screen-main';

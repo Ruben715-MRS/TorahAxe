@@ -890,6 +890,7 @@
     <script src="js/dayNotesCore.js"></script>
     <script src="js/fastCore.js"></script>
     <script src="js/pourimCore.js"></script>
+    <script src="js/touBichvatCore.js"></script>
     <script src="js/sedraTables.js"></script>
     <script src="js/sedraCore.js"></script>
     <script src="js/torahCore.js"></script>
@@ -1065,6 +1066,7 @@
     <script src="js/app/hanouka.js"></script>
     <script src="js/app/fast.js"></script>
     <script src="js/app/pourim.js"></script>
+    <script src="js/app/tou-bichvat.js"></script>
     <script src="js/app/study.js"></script>
     <script src="js/app/tools.js"></script>
     <script src="js/app/navigation.js"></script>
@@ -1368,6 +1370,17 @@
             <button type="button" onclick="pourimOpenLaws()" data-i18n="pourim.bar_laws">Lois et coutumes</button>
             <button type="button" onclick="pourimOpenMeguila()" data-i18n="pourim.bar_meguila">Méguila</button>
             <button type="button" onclick="pourimOpenSiddur()" data-i18n="pourim.bar_siddur">Siddour</button>
+        </nav>
+    </div>
+
+<div id="screen-toubichvat" class="list-screen hidden">
+        <button class="back-btn" onclick="tbvBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title">Tou Bichvat</h2>
+        <div id="toubichvat-body" class="omer-body han-body tbv-body"></div>
+        <nav class="han-bar" aria-label="Tou Bichvat">
+            <button type="button" onclick="tbvOpenLaws()" data-i18n="tbv.bar_laws">Lois et coutumes</button>
+            <button type="button" onclick="tbvOpenBenedictions()" data-i18n="tbv.bar_benedictions">Bénédictions</button>
+            <button type="button" onclick="tbvOpenSiddur()" data-i18n="tbv.bar_siddur">Siddour</button>
         </nav>
     </div>
 
