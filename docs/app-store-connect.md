@@ -12,7 +12,7 @@ Siddour, Zmanim, étude et jeux
 
 ## Texte promotionnel (170)
 
-Hanouka est là : chandelier, heure d’allumage, lectures de fête et rappels pour les huit soirs. Et le Talmud : repères de sugya sur les 37 traités.
+Tout en un : chaque fête, jeûne et moment de l'année en un coup d'œil. Cartes, offices, lectures et rappels, de Roch Hachana à Hanouka et Pourim.
 
 ## Description (4 000)
 
@@ -61,40 +61,46 @@ Pas de compte, pas de publicité, aucune collecte : tout est gardé sur votre ap
 
 TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre rav.
 
-## Quoi de neuf dans la version 2.1 (4 000)
+## Quoi de neuf dans la version 3.0 (4 000)
 
-Nouveautés de la version 2.1
+Nouveautés de la version 3.0
 
-Hanouka
-• Écran du soir refait : le chandelier entier à neuf branches, l’heure d’allumage bien visible (le vendredi, la limite avant les bougies de Chabbat), et les lois et coutumes de la fête.
-• Rappels programmés pour les huit soirs.
+Une grande refonte visuelle
+TorahAxe change de visage. Presque tous les écrans ont été repensés pour être plus clairs, plus harmonieux et plus agréables à lire.
+• Des onglets segmentés : une seule bande pour tous les outils, et les jeux, l'étude et l'exploration présentés en cartes.
+• Un nouvel accueil, avec une carte pour chaque fête et chaque jeûne.
+• Des pictogrammes vectoriels : 54 icônes de parachiot, une ménorah, des pastilles avec coche pour les leçons et les récits terminés.
+• Les lecteurs Tanakh, Michna et Talmud affichent d'abord le texte, et leurs réglages sont rangés dans des panneaux.
+• Sur iPad : une mise en page pensée pour les grands écrans, avec une grille adaptative et Chabbat ou la Semaine des Zmanim en deux colonnes.
+• Une recherche globale plus visible : une loupe dans l'en-tête et une feuille plein écran.
 
-Office et lectures
-• Lectures de la Torah pour Hanouka, pour Souccot, Pessah et Hoch’ana Rabba, et pour les Chabbatot de fête.
-• Hallel : la bénédiction finale selon votre rite, et des consignes plus claires.
-• Siddour : Tikoun Haklali et Hashkaba, et environ 200 consignes traduites en français.
+Les fêtes et jeûnes, pour chaque moment de l'année
+• Une carte pour chaque fête : Roch Hachana (offices complets et Ma'hzor), Yom Kippour, Souccot, Hanouka, Pourim, Pessah, Chavouot, Tou Bichvat, Omer, 17 Tamouz et les Trois Semaines.
+• Jeûnes, Pourim et Tou Bichvat : une jauge pour suivre la fin du jeûne, les mitsvot ou les sept espèces.
+• 9 Av : Eikha et Kinot, et la prière du moment qui ouvre directement l'office de Tich'a BeAv.
+• Le calendrier indique la fête en cours et la suivante.
+• Hanouka : ordre d'allumage selon votre rite, carte « Prochaines fêtes » et troisième onglet « Yoshev besséter ».
 
-Talmud et Michna
-• Repères de sugya (un titre devant chaque développement) pour les 37 traités du Talmud, soit plus de 10 000 titres.
-• Réglage « Paragraphes / À la ligne » pour la Michna et le Talmud.
+Siddour et prières
+• Recherche d'une prière par son nom, en français ou en hébreu, depuis l'accueil.
+• « Au réveil » complet en tête de Chaharit.
+• Vidouï et Tahanoun n'apparaissent que les jours où ils se disent.
+• Haftarot spéciales dans le choix de la haftara, et repères de prononciation pour Chaharit séfarade.
+• Boussole du Kotel à côté de la recherche.
 
-Outils
-• Export vers votre agenda (.ics) : fêtes, jeûnes, Roch ’Hodech, Chabbat et dates personnelles, pour Apple Calendrier, Google Agenda ou Outlook.
-• Simulation de moment : choisissez un jour, une heure et un lieu, et toute l’application les prend pour « maintenant ».
-• Boussole du Kotel : le cap s’affiche dès l’ouverture.
-• Généalogie : arbre plus lisible et Seïr corrigé d’après le texte (il n’est pas frère de Sem, Cham et Japhet).
+Apprendre et jouer
+• Lire l'hébreu : chapitre bonus d'écriture manuscrite, avec les polices Gveret Levin et Playpen Sans.
+• Jeux « Lettres et lecture » (écriture manuscrite, la chasse) et « Les mots » (recopier un mot manuscrit).
+• Défi du jour : cinq nouvelles questions de halakha.
+• Explications des jeux en paragraphes titrés, et roue des fêtes qui tourne sous le doigt.
 
-Widgets
-• Réglage Auto, Clair ou Sombre pour les widgets.
-• « Fin de la téfila » : le temps qui reste pour Chaharit, Minha et Arvit.
+Navigation et confort
+• Graphies voisines dans la recherche : Hanukkah, Chanukah, Kipour, Shema…
+• Réglages : raccourci vers la simulation de moment.
+• Fenêtre « Nouvelle mise à jour » sur iPhone.
+• Corrections et nombreuses améliorations.
 
-Confort
-• Thème Auto par défaut.
-• Double tapotement sur le texte du Siddour pour masquer ou afficher les barres du haut.
-• Nouvel écran de lancement en portrait.
-• Corrections et améliorations diverses.
-
-TorahAxe est un outil d’étude. Pour une décision de halakha, consultez votre rav.
+TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre rav.
 
 ## Mots-clés (100)
 
