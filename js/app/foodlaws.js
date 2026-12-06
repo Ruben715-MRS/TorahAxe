@@ -94,21 +94,9 @@ function foodRender() {
     const inToday = FOOD_TODAY_TABS.indexOf(foodTab) >= 0;
     const tabs = toolEl('tool-food-tabs');
     toolClear(tabs);
-    FOOD_TOP_TABS.forEach(id => {
-        const btn = foodNode('button', 'tool-history-chip', t('tools.food_tab_' + id));
-        btn.type = 'button';
-        btn.id = 'tool-food-tab-' + id;
-        btn.setAttribute('aria-pressed', id === foodTab ? 'true' : 'false');
-        btn.onclick = () => foodPick(id);
-        tabs.appendChild(btn);
-    });
-    // « Aujourd'hui » ouvre la sous-rangée (premier choix par défaut) ; elle reste ouverte tant qu'un de ses trois onglets est choisi.
-    const todayBtn = foodNode('button', 'tool-history-chip', t('tools.food_tab_today'));
-    todayBtn.type = 'button';
-    todayBtn.id = 'tool-food-tab-today';
-    todayBtn.setAttribute('aria-pressed', inToday ? 'true' : 'false');
-    todayBtn.onclick = () => { if (!inToday) foodPick(FOOD_TODAY_TABS[0]); };
-    tabs.appendChild(todayBtn);
+    // « Liste contemporaine » ouvre la sous-rangée (premier choix par défaut) ; elle reste ouverte tant qu'un de ses trois onglets est choisi.
+    toolTabs(tabs, FOOD_TOP_TABS.concat(['today']).map(id => ({ id: id, label: t('tools.food_tab_' + id), btnId: 'tool-food-tab-' + id })),
+        inToday ? 'today' : foodTab, id => foodPick(id === 'today' ? FOOD_TODAY_TABS[0] : id));
 
     const todayRow = toolEl('tool-food-today');
     toolClear(todayRow);
@@ -124,16 +112,7 @@ function foodRender() {
         consistoire.rel = 'noopener noreferrer';
         todayRow.parentNode.insertBefore(consistoire, todayRow);
     }
-    if (inToday) {
-        FOOD_TODAY_TABS.forEach(id => {
-            const link = foodNode('button', 'final-link', t('tools.food_tab_' + id));
-            link.type = 'button';
-            link.id = 'tool-food-tab-' + id;
-            link.setAttribute('aria-pressed', id === foodTab ? 'true' : 'false');
-            link.onclick = () => foodPick(id);
-            todayRow.appendChild(link);
-        });
-    }
+    if (inToday) toolSubTabs(todayRow, FOOD_TODAY_TABS.map(id => ({ id: id, label: t('tools.food_tab_' + id), btnId: 'tool-food-tab-' + id })), foodTab, foodPick);
     const body = toolEl('tool-food-body');
     toolClear(body);
     body.appendChild(foodNode('p', 'tool-small', t('tools.food_lead_' + foodTab)));

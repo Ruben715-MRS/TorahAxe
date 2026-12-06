@@ -90,16 +90,8 @@ function toolHebrewCalendarInit() {
     if (hcalYear === null) hcalYear = hcalCurrentYear();
     const tabs = toolEl('tool-hcal-tabs');
     toolClear(tabs);
-    HCAL_TABS.forEach(tab => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'tool-history-chip';
-        btn.id = 'tool-hcal-tab-' + tab.id;
-        btn.setAttribute('aria-pressed', tab.id === hcalTab ? 'true' : 'false');
-        btn.textContent = tab.icon + ' ' + t('tools.hcal_tab_' + tab.id);
-        btn.onclick = () => { hcalTab = tab.id; toolHebrewCalendarInit(); };
-        tabs.appendChild(btn);
-    });
+    toolTabs(tabs, HCAL_TABS.map(tab => ({ id: tab.id, icon: tab.icon, label: t('tools.hcal_tab_' + tab.id), btnId: 'tool-hcal-tab-' + tab.id })),
+        hcalTab, id => { hcalTab = id; toolHebrewCalendarInit(); });
     hcalRender();
 }
 

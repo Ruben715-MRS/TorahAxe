@@ -85,8 +85,8 @@ function bibChip(label, pressed, onclick, dataKey, dataValue) {
 function bibRenderChips() {
     const map = bibCurrent();
     const views = document.getElementById('tool-biblical-views');
-    toolClear(views);
-    map.views.forEach(view => views.appendChild(bibChip(view.label, view.id === bibCurrentView().id, () => bibPickView(view.id), 'view', view.id)));
+    // Les vues d'une carte sont des sous-onglets (la carte elle-même se choisit dans le menu du dessus) ; une seule vue : rien à choisir.
+    toolSubTabs(views, map.views.length > 1 ? map.views.map(view => ({ id: view.id, label: view.label })) : [], bibCurrentView().id, bibPickView);
     const block = document.getElementById('tool-biblical-variant-block');
     block.classList.toggle('hidden', !map.variants);
     const holder = document.getElementById('tool-biblical-variants');

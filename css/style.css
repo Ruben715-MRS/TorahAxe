@@ -19596,3 +19596,37 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 /* Explications d'un écran de jeu en plusieurs paragraphes, chacun avec son titre en gras (pièce « how » du gabarit, js/app/game-screen.js) : lisibles, alignées à gauche. */
 .how-item { max-width: 34em; margin: 0 auto 10px; text-align: left; }
 .how-head { color: var(--text-dark); font-weight: 700; }
+
+/* --- Les onglets des écrans (toolTabs / toolSubTabs, js/app/tools.js) ---------------------------------------
+   Niveau 1 : la bande segmentée de « Classer par » (Bibliothèque), toujours sur toute la largeur.
+   2 à 4 onglets : une rangée ; 5 : 3 + 2 ; 6 : 3 + 3 (grille de 6 colonnes, chaque case en prend 2 ou 3).
+   Niveau 2 : des mots soulignés. Les légendes des dessins (Michkan) : une liste. */
+.tool-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; padding: 4px; margin: 4px 0; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface-2); }
+.tool-tabs > .tool-tab { grid-column: span 2; }
+.tool-tabs[data-n="1"] > .tool-tab { grid-column: span 6; }
+.tool-tabs[data-n="2"] > .tool-tab { grid-column: span 3; }
+.tool-tabs[data-n="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tool-tabs[data-n="4"] > .tool-tab { grid-column: span 1; }
+.tool-tabs[data-n="5"] > .tool-tab:nth-child(n+4) { grid-column: span 3; }
+.tool-tabs.is-menu { display: block; padding: 0; border: 0; background: none; }
+.tool-tabs-select { width: 100%; font-weight: 600; }
+.tool-tab { display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 0; min-height: 44px; padding: 6px 4px; border: 0; border-radius: 10px; background: transparent; color: var(--text-dark); font: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; cursor: pointer; }
+.tool-tab[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); font-weight: 800; }
+.tool-tab-icon { flex: none; line-height: 1; }
+.tool-tabs.is-stack .tool-tab { flex-direction: column; gap: 2px; min-height: 54px; font-size: 13px; }
+.tool-tabs.is-stack .tool-tab-icon { font-size: 18px; }
+:root[data-theme="dark"] .tool-tab[aria-pressed="true"] { background: #2F5BC4; color: #fff; }
+
+.tool-subtabs { display: flex; margin: 2px 0 12px; border-bottom: 1px solid var(--border-soft); }
+.tool-subtab { flex: 1 1 0; min-width: 0; min-height: 44px; margin-bottom: -1px; padding: 8px 4px; border: 0; border-bottom: 2.5px solid transparent; background: none; color: var(--muted-text); font: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; cursor: pointer; }
+.tool-subtab[aria-pressed="true"] { border-bottom-color: var(--primary-blue); color: var(--primary-blue); font-weight: 800; }
+:root[data-theme="dark"] .tool-subtab[aria-pressed="true"] { border-bottom-color: #8fb8e8; color: #8fb8e8; }
+.food-today-row.tool-subtabs { justify-content: stretch; }
+
+.mkn-legend { flex-direction: column; flex-wrap: nowrap; gap: 0; overflow: hidden; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); }
+.mkn-legend-btn { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; border-bottom: 1px solid var(--border-soft); border-radius: 0; background: transparent; font-size: 14px; }
+.mkn-legend-btn:last-child { border-bottom: 0; }
+.mkn-legend-btn::after { content: "›"; margin-left: auto; padding-left: 8px; color: var(--muted-text); font-size: 18px; line-height: 1; }
+.mkn-legend-btn[aria-pressed="true"] { border-color: var(--border-soft); background: var(--surface-2); box-shadow: none; }
+.mkn-legend-num { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid currentColor; border-radius: 50%; font-size: 12px; font-weight: 700; }
+.tool-subtabs:empty { display: none; }

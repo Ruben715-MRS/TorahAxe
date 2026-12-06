@@ -45,16 +45,7 @@ function toolGematriaSwap() {
 function toolGematriaRender() {
     const tabs = toolEl('tool-gematria-modes');
     toolClear(tabs);
-    GematriaCore.MODES.forEach(mode => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'tool-history-chip';
-        btn.id = 'tool-gematria-mode-' + mode;
-        btn.setAttribute('aria-pressed', mode === gematriaMode ? 'true' : 'false');
-        btn.textContent = t('tools.gematria_mode_' + mode);
-        btn.onclick = () => toolGematriaPick(mode);
-        tabs.appendChild(btn);
-    });
+    toolTabs(tabs, GematriaCore.MODES.map(mode => ({ id: mode, label: t('tools.gematria_mode_' + mode), btnId: 'tool-gematria-mode-' + mode })), gematriaMode, toolGematriaPick);
     toolEl('tool-gematria-help').textContent = t('tools.gematria_help_' + gematriaMode);
     toolGematriaUpdate();
 }
