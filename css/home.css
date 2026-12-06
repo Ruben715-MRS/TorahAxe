@@ -546,3 +546,6 @@ div.home-card:active { background: var(--surface); }
 .home-card.home-fast-card.home-chavouot-card { color: #f3fbf6; border-color: #1f6b55; background: linear-gradient(160deg, #3f9a7c, #1c5a47); }
 .home-chavouot-card small, .home-chavouot-card .home-card-visual { color: #d4efe4; }
 .home-chavouot-card .omer-ring .fast-ring-fill, .home-chavouot-card .chavouot-ring .fast-ring-fill { stroke: #f0c75e; }
+.home-card.home-fast-card.home-rh-card { color: #fffaf0; border-color: #7a5012; background: linear-gradient(160deg, #c48a2a, #6f4510); }
+.home-rh-card small, .home-rh-card .home-card-visual { color: #fbe6bf; }
+.home-rh-card .rh-ring .fast-ring-fill { stroke: #fff1c2; }

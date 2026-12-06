@@ -7,7 +7,7 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..', 'data', 'siddur');
-const FILL = ['rituels', 'repas', 'hol-hamoed', 'temps', 'divers'];
+const FILL = ['rituels', 'repas', 'hol-hamoed', 'temps', 'divers', 'roch-hachana'];
 const main = JSON.parse(fs.readFileSync(path.join(ROOT, 'index.json'), 'utf8'));
 
 for (const rite of ['habad', 'ashkenaz']) {

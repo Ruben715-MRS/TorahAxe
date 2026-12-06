@@ -310,6 +310,7 @@ const SD_RAYONS = [
         { key: 'g:roch-hodech', he: 'ראש חודש', group: 'roch-hodech' },
         { key: 'g:regalim', he: 'שלוש רגלים', group: 'regalim' },
         { key: 'g:hol-hamoed', he: 'חול המועד', group: 'hol-hamoed' },
+        { key: 'g:roch-hachana', he: 'ראש השנה', group: 'roch-hachana' },
         { key: 'g:haggada', he: 'הגדה', group: 'haggada' },
         { key: 'g:tikoun-chavouot', he: 'תיקון ליל שבועות', group: 'tikoun-chavouot' },
         { key: 'g:azharot', he: 'אזהרות', group: 'azharot' },
@@ -526,6 +527,7 @@ function sdSeasonItems(ctx) {
     if (f.purim) { add('x:pourim', 'C\'est Pourim'); add('t:esther', 'Le texte de la Méguila, dans le Tanakh'); }
     else { const d = daysTo(purimMonth, ctx.jerusalem ? 15 : 14); if (d > 0 && d <= 14) add('x:pourim', d === 1 ? 'Demain' : 'Dans ' + d + ' jours'); }
     if (h.month === 'Nisan') add('x:nissan', 'Birkat haIlanot, le mois de Nissan');
+    if ((h.month === 'Elul' && h.day >= 15) || (h.month === 'Tishri' && h.day <= 2)) add('g:roch-hachana', h.month === 'Tishri' ? 'Chofar, Tachlikh, Avinou Malkénou' : 'Hatarat nedarim, Simanim, Chofar');
     if (h.month === 'Sivan' && h.day >= 1 && h.day <= 6) add('g:tikoun-chavouot', h.day >= 5 ? 'La nuit de Chavouot' : 'Pour la nuit de Chavouot');
     if (f.shavuot) add('g:azharot', 'Lues à Chavouot (usage séfarade)');
     if (h.month === 'Nisan' && h.day >= 1 && h.day <= (ctx.israel ? 15 : 16)) add('g:haggada', h.day >= 14 ? 'Pour le Séder' : 'Pour préparer le Séder');
