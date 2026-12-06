@@ -743,12 +743,12 @@ function tanakhPartOf(book, i) {
 function tanakhSegment(box, options, current, onPick) {
     toolClear(box);
     box.className = 'ben-rites seg-' + options.length;
-    options.forEach(([mode, label]) => {
+    options.forEach(([mode, label, content]) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'ben-rite';
         btn.setAttribute('aria-pressed', mode === current ? 'true' : 'false');
-        btn.textContent = label;
+        readerOptionLabel(btn, label, content);
         btn.onclick = () => onPick(mode);
         box.appendChild(btn);
     });
@@ -841,15 +841,12 @@ function tanakhRenderCommPanel() {
     });
     // L'écriture des commentaires (réglage partagé avec la Michna et le Talmud, js/app/rashi-script.js).
     RashiScript.mount(toolEl('tool-tanakh-rashiscript'), tanakhRender, available.map(c => c.id));
-    const active = tanakhCommActive();
-    toolEl('tool-tanakh-comm-summary').textContent = active.length
-        ? t('tools.tanakh_comm_title') + ' · ' + (active.length <= 3 ? active.map(c => c.name).join(', ') : active.length)
-        : t('tools.tanakh_comm_title');
+    readerCommSummary('tool-tanakh', tanakhCommActive());
 }
 
 function tanakhRenderVowels() {
     const box = toolEl('tool-tanakh-vowels');
-    tanakhSegment(box, [['full', t('tools.tanakh_vowels_full')], ['consonants', t('tools.tanakh_vowels_consonants')]], tanakhState.vowels, mode => { tanakhState.vowels = mode; tanakhRender(); });
+    tanakhSegment(box, [['full', t('tools.tanakh_vowels_full'), readerVowelSample('בְּרֵאשִׁ֖ית', t('tools.reader_vowels_accents'))], ['consonants', t('tools.tanakh_vowels_consonants'), readerVowelSample('בראשית', t('tools.reader_vowels_none'))]], tanakhState.vowels, mode => { tanakhState.vowels = mode; tanakhRender(); });
 }
 
 // Le texte hébreu d'un verset : le qere est lu ; « sans voyelles » garde les consonnes du ketiv.
@@ -1390,8 +1387,13 @@ function readerStoredLevel() {
 let readerLevel = readerStoredLevel();
 function readerApplySize() {
     document.documentElement.style.setProperty('--reader-scale', String(READER_SCALES[readerLevel]));
+    document.querySelectorAll('.reader-size-range').forEach(r => { r.max = String(READER_SCALES.length - 1); r.value = String(readerLevel); r.style.setProperty('--fill', (100 * readerLevel / (READER_SCALES.length - 1)) + '%'); });
     document.querySelectorAll('.reader-size-btn[data-step="-1"]').forEach(b => { b.disabled = readerLevel === 0; });
     document.querySelectorAll('.reader-size-btn[data-step="1"]').forEach(b => { b.disabled = readerLevel === READER_SCALES.length - 1; });
+}
+// Le curseur du panneau « Affichage » : un niveau choisi directement.
+function readerSizeSet(level) {
+    readerSizeStep((parseInt(level, 10) || 0) - readerLevel);
 }
 function readerSizeStep(delta) {
     readerLevel = Math.max(0, Math.min(READER_SCALES.length - 1, readerLevel + delta));

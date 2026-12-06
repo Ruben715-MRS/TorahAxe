@@ -63,8 +63,9 @@ function talmudNode(tag, cls, text) {
 
 function talmudChips(box, items, current, onPick) {
     toolClear(box);
-    items.forEach(([key, label]) => {
-        const b = talmudNode('button', 'tool-history-chip', label);
+    items.forEach(([key, label, content]) => {
+        const b = talmudNode('button', 'tool-history-chip');
+        readerOptionLabel(b, label, content);
         b.type = 'button';
         b.setAttribute('aria-pressed', key === current ? 'true' : 'false');
         b.onclick = () => onPick(key);
@@ -415,10 +416,7 @@ function talmudRenderCommPanel() {
         box.parentElement.hidden = !available.includes(comm);   // un exégète qui ne couvre pas le traité n'est pas proposé : la liste reste courte
     });
     RashiScript.mount(toolEl('tool-talmud-rashiscript'), talmudRender, available.map(c => c.id));
-    const active = talmudCommActive();
-    toolEl('tool-talmud-comm-summary').textContent = active.length
-        ? t('tools.tanakh_comm_title') + ' · ' + (active.length <= 3 ? active.map(c => c.name).join(', ') : active.length)
-        : t('tools.tanakh_comm_title');
+    readerCommSummary('tool-talmud', talmudCommActive());
 }
 
 // Un passage de commentaire : <b> le mot commenté, <i> une citation, <small> une variante. Le texte ne passe jamais par du HTML brut.
@@ -514,7 +512,7 @@ function talmudRender() {
     ['tool-talmud-prev', 'tool-talmud-prev2'].forEach(id => { toolEl(id).disabled = !prev; });
     ['tool-talmud-next', 'tool-talmud-next2'].forEach(id => { toolEl(id).disabled = !next; });
     toolEl('tool-talmud-nav-label').textContent = '↑ ' + tr.he + ' ' + TalmudCore.hebrewAmoud(TalmudCore.amoudLabel(tr.start, page));
-    talmudChips(toolEl('tool-talmud-vowels'), [['full', t('tools.tanakh_vowels_full')], ['consonants', t('tools.tanakh_vowels_consonants')]], talmudState.vowels,
+    talmudChips(toolEl('tool-talmud-vowels'), [['full', t('tools.tanakh_vowels_full'), readerVowelSample('מֵאֵימָתַי', t('tools.reader_vowels_vowels'))], ['consonants', t('tools.tanakh_vowels_consonants'), readerVowelSample('מאימתי', t('tools.reader_vowels_none'))]], talmudState.vowels,
         key => { talmudState.vowels = key; talmudSavePrefs(); talmudRender(); });
     talmudChips(toolEl('tool-talmud-layout'), [['paragraph', t('tools.michna_layout_paragraph')], ['lines', t('tools.michna_layout_lines')]], talmudState.layout,
         key => { talmudState.layout = key; talmudSavePrefs(); talmudRender(); });

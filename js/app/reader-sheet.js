@@ -167,3 +167,41 @@ function readerHeadSet(prefix, main, sub) {
     if (m) m.textContent = main;
     if (s) { s.textContent = sub || ''; s.hidden = !sub; }
 }
+
+// --- Le panneau « Affichage » ---------------------------------------------------------------------------------------------------------------
+// La ligne « Commentateurs » : sous le titre, les cochés (ceux qui s'affichent sous le texte), et une pastille de leur couleur chacun.
+function readerCommSummary(prefix, active) {
+    const small = document.getElementById(prefix + '-comm-summary');
+    const dots = document.getElementById(prefix + '-comm-dots');
+    if (small) small.textContent = active.length ? (active.length <= 3 ? active.map(c => c.name).join(', ') : t('tools.reader_comm_many', { n: active.length })) : t('tools.reader_comm_unchecked');
+    if (!dots) return;
+    while (dots.firstChild) dots.removeChild(dots.firstChild);
+    active.slice(0, 5).forEach(c => {
+        const dot = document.createElement('span');
+        dot.style.setProperty('--comm-color', c.color);
+        dots.appendChild(dot);
+    });
+}
+
+// Le choix des voyelles montre ce qu'il fait : un mot avec ses voyelles (« בְּרֵאשִׁ֖ית · accents ») ou sans (« בראשית · sans »).
+// Renvoie une fonction qui fabrique le contenu du bouton (le bouton garde le libellé complet pour les lecteurs d'écran).
+function readerVowelSample(he, text) {
+    return () => {
+        const frag = document.createDocumentFragment();
+        const word = document.createElement('span');
+        word.className = 'reader-vowel-he';
+        word.lang = 'he';
+        word.dir = 'rtl';
+        word.textContent = he;
+        frag.appendChild(word);
+        frag.appendChild(document.createTextNode(' · ' + text));
+        return frag;
+    };
+}
+
+// Pose le libellé d'un bouton de choix : un texte, ou (troisième élément de l'option) un contenu fabriqué, le texte devenant son nom accessible.
+function readerOptionLabel(btn, label, content) {
+    if (!content) { btn.textContent = label; return; }
+    btn.appendChild(content());
+    btn.setAttribute('aria-label', label);
+}

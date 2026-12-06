@@ -147,8 +147,9 @@ function michnaNode(tag, cls, text) {
 
 function michnaChips(box, items, current, onPick) {
     toolClear(box);
-    items.forEach(([key, label]) => {
-        const b = michnaNode('button', 'tool-history-chip', label);
+    items.forEach(([key, label, content]) => {
+        const b = michnaNode('button', 'tool-history-chip');
+        readerOptionLabel(b, label, content);
         b.type = 'button';
         b.setAttribute('aria-pressed', key === current ? 'true' : 'false');
         b.onclick = () => onPick(key);
@@ -332,10 +333,7 @@ function michnaRenderCommPanel() {
         box.disabled = !available.includes(comm);
     });
     RashiScript.mount(toolEl('tool-michna-rashiscript'), michnaRender, available.map(c => c.id));
-    const active = michnaCommActive();
-    toolEl('tool-michna-comm-summary').textContent = active.length
-        ? t('tools.tanakh_comm_title') + ' · ' + (active.length <= 3 ? active.map(c => c.name).join(', ') : active.length)
-        : t('tools.tanakh_comm_title');
+    readerCommSummary('tool-michna', michnaCommActive());
 }
 
 // Un passage de commentaire : <b> le mot commenté, <i> une citation, <small> une variante. Le texte ne passe jamais par du HTML brut.
@@ -416,7 +414,7 @@ function michnaRender() {
     ['tool-michna-next', 'tool-michna-next2'].forEach(id => { toolEl(id).disabled = !next; });
     toolEl('tool-michna-nav-label').textContent = '↑ ' + tr.he + ' ' + MichnaCore.hebrewNumber(michnaState.chapter);
 
-    michnaChips(toolEl('tool-michna-vowels'), [['full', t('tools.tanakh_vowels_full')], ['consonants', t('tools.tanakh_vowels_consonants')]], michnaState.vowels,
+    michnaChips(toolEl('tool-michna-vowels'), [['full', t('tools.tanakh_vowels_full'), readerVowelSample('מֵאֵימָתַי', t('tools.reader_vowels_vowels'))], ['consonants', t('tools.tanakh_vowels_consonants'), readerVowelSample('מאימתי', t('tools.reader_vowels_none'))]], michnaState.vowels,
         key => { michnaState.vowels = key; michnaSavePrefs(); michnaRender(); });
     michnaChips(toolEl('tool-michna-layout'), [['paragraph', t('tools.michna_layout_paragraph')], ['lines', t('tools.michna_layout_lines')]], michnaState.layout,
         key => { michnaState.layout = key; michnaSavePrefs(); michnaRender(); });
