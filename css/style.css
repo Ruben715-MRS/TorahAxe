@@ -19584,3 +19584,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
     #tool-kev-list { grid-template-columns: minmax(0, 1fr); }
     #screen-tool-library .tool-panel { grid-template-columns: 280px minmax(0, 1fr); }
 }
+
+/* Explications d'un écran de jeu en plusieurs paragraphes, chacun avec son titre en gras (pièce « how » du gabarit, js/app/game-screen.js) : lisibles, alignées à gauche. */
+.how-item { max-width: 34em; margin: 0 auto 10px; text-align: left; }
+.how-head { color: var(--text-dark); font-weight: 700; }
