@@ -836,6 +836,12 @@ function homeTdCard(s) {
     return card;
 }
 
+function homeBhmCard(s) {
+    const card = homeActionCard(bhmCardLabel(s), bhmCardValue(s), t('bhm.card_action'), bhmRing(s, true), () => openTroisSemaines('screen-main'));
+    card.classList.add('home-fast-card', 'home-bhm-card');
+    return card;
+}
+
 // La carte de Pessah : rouge vin ; la jauge du 'hamets avant la fête, du Séder les soirs du Séder, puis du jour de la fête.
 function homePessahCard(pessah) {
     const ring = pessahRing(pessah, true);
@@ -998,6 +1004,8 @@ function homeRenderToday(content) {
     const rh = !showPourim && !fast && !tbv && !pessah && !lag && !chavouot ? rhNow : null;
     // Les dix jours de pénitence (3 → 8 Tichri, hors jeûne de Guedalia) : leur carte.
     const td = !showPourim && !fast && !rh && typeof tdToday === 'function' ? tdToday() : null;
+    // Les Trois Semaines (lendemain du 17 Tamouz → veille du 9 Av, hors jeûnes et leurs veilles) : leur carte.
+    const bhm = !showPourim && !fast && typeof bhmToday === 'function' ? bhmToday() : null;
     const omerNow = typeof omerTodayCard === 'function' ? omerTodayCard() : null;
     const omerRight = !showPourim && !fast && !tbv && !pessah && !lag && !chavouot && omerNow ? omerNow : null;
     if (showPourim) {
@@ -1016,6 +1024,8 @@ function homeRenderToday(content) {
         cards.appendChild(homeRhCard(rh));
     } else if (td) {
         cards.appendChild(homeTdCard(td));
+    } else if (bhm) {
+        cards.appendChild(homeBhmCard(bhm));
     } else if (omerRight) {
         cards.appendChild(homeOmerCard(omerRight));
     } else if (lighting.night) {
@@ -1048,9 +1058,9 @@ function homeRenderToday(content) {
     // Pendant Hanouka, la carte bleue de droite est la carte de la fête (les bougies du soir ; ses lois et le Siddour s'ouvrent depuis son écran).
     // La carte « En ce moment — Hanouka » devient donc « Prochaines fêtes » : ce que la carte de droite montre hors des fêtes, la prochaine fête et le calendrier.
     // De même la veille et le jour d'un jeûne : la carte du jeûne ouvre ses lois, et la carte large montre ce qui vient après lui.
-    const hanoukaNow = !fast && !showPourim && !tbv && !pessah && !lag && !chavouot && !rh && !td && !omerRight && (!!lighting.night || !!(feast && feast.ongoing && feast.id === 'hanouka'));
+    const hanoukaNow = !fast && !showPourim && !tbv && !pessah && !lag && !chavouot && !rh && !td && !bhm && !omerRight && (!!lighting.night || !!(feast && feast.ongoing && feast.id === 'hanouka'));
     // Pourim : après lui, sans Chouchan Pourim (le lendemain).
-    const after = showPourim ? homeNextFeast(day, true, pourim.fixed + 1) : lag ? homeNextFeast(day, true, lag.fixed) : chavouot ? homeNextFeast(day, true, chavouot.first + chavouot.total - 1) : rh ? homeNextFeast(day, true, rh.first + 1) : td ? homeNextFeast(day, true) : omerRight ? homeNextFeast(day, true, 0, ['pessahcheni']) : pessah ? homeNextFeast(day, true, pessah.first + pessah.total - 1) : tbv ? homeNextFeast(day, true, tbv.fixed) : hanoukaNow ? homeNextFeast(day, true) : fast ? homeNextFeast(day, true, fast.fixed) : null;
+    const after = showPourim ? homeNextFeast(day, true, pourim.fixed + 1) : lag ? homeNextFeast(day, true, lag.fixed) : chavouot ? homeNextFeast(day, true, chavouot.first + chavouot.total - 1) : rh ? homeNextFeast(day, true, rh.first + 1) : td ? homeNextFeast(day, true) : bhm ? homeNextFeast(day, true) : omerRight ? homeNextFeast(day, true, 0, ['pessahcheni']) : pessah ? homeNextFeast(day, true, pessah.first + pessah.total - 1) : tbv ? homeNextFeast(day, true, tbv.fixed) : hanoukaNow ? homeNextFeast(day, true) : fast ? homeNextFeast(day, true, fast.fixed) : null;
     if (after) {
         const nrow = hEl('div', 'home-cards');
         const nname = t('tools.hcal_f_' + after.id + '_name');
@@ -1063,7 +1073,7 @@ function homeRenderToday(content) {
 
     // Les périodes à usages particuliers (Omer, Trois Semaines, Kippour) : une carte pleine largeur par période en cours ou qui commence demain, qui ouvre ses règles.
     if (typeof periodsTodayCards === 'function') {
-        const per = periodsTodayCards(day).filter(c => !(hanoukaNow && c.id === 'hanouka') && !(fast && (c.id === 'jeunes' || c.id === 'tichabav' || c.id === 'kippour')) && !(showPourim && c.id === 'pourim') && !(tbv && c.id === 'toubichvat') && !(pessah && c.id === 'pessah') && !((lag || omerRight) && c.id === 'omer') && !(chavouot && c.id === 'chavouot') && !(rh && c.id === 'roshhachana'));
+        const per = periodsTodayCards(day).filter(c => !(hanoukaNow && c.id === 'hanouka') && !(fast && (c.id === 'jeunes' || c.id === 'tichabav' || c.id === 'kippour')) && !(showPourim && c.id === 'pourim') && !(tbv && c.id === 'toubichvat') && !(pessah && c.id === 'pessah') && !((lag || omerRight) && c.id === 'omer') && !(chavouot && c.id === 'chavouot') && !(rh && c.id === 'roshhachana') && !(bhm && c.id === 'troissemaines'));
         if (per.length) {
             const prow = hEl('div', 'home-cards');
             per.forEach(c => {

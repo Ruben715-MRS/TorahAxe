@@ -1,7 +1,8 @@
 // =========================================================================
 // === JEÛNES : LA CARTE DE L'ACCUEIL ET L'ÉCRAN DU JEÛNE ===
 // =========================================================================
-// La veille et le jour d'un jeûne (Guédalia, 10 Tévet, Esther, 17 Tamouz, 9 Av), la carte de droite de l'accueil devient la carte du jeûne :
+// La veille et le jour d'un jeûne (Guédalia, 10 Tévet, Esther, 17 Tamouz, 9 Av), la carte de droite de l'accueil devient la carte du jeûne
+// (le 17 Tamouz, l'écran ajoute les cinq malheurs, la prière du jour et l'entrée dans les Trois Semaines) :
 // une jauge du début à la fin du jeûne. Elle ouvre l'écran du jeûne : la jauge, les horaires, pourquoi l'on jeûne,
 // et une barre fixe « Lois et coutumes » | « Minha du jour » (le Siddour adapte déjà Minha au jeûne : 'Anénou…).
 // La phase et les horaires viennent de js/fastCore.js.
@@ -197,4 +198,26 @@ function fastRender() {
     body.appendChild(fastEl('h3', 'han-h', t('fast.why')));
     body.appendChild(fastEl('p', 'han-fr', t('tools.hcal_f_' + s.id + '_what')));
     body.appendChild(fastEl('p', 'han-note', t('tools.hcal_source', { src: t('tools.hcal_f_' + s.id + '_src') })));
+    if (s.id === 'tamouz17') fastTamouzExtra(body);
+}
+
+// Le 17 Tamouz : les cinq malheurs (Michna Taanit 4:6), ce qui change dans la prière selon le rite, qui jeûne, et l'entrée dans les Trois Semaines.
+function fastTamouzExtra(body) {
+    const rite = typeof riteFull === 'function' ? riteFull() : 'sefarade';
+    body.appendChild(fastEl('h3', 'han-h', t('fast.tamouz_five_title')));
+    const ol = fastEl('ol', 'fast-five');
+    for (let i = 1; i <= 5; i++) ol.appendChild(fastEl('li', '', t('fast.tamouz_five_' + i)));
+    body.appendChild(ol);
+    body.appendChild(fastEl('p', 'han-note', t('tools.hcal_source', { src: t('fast.tamouz_five_src') })));
+    const box = fastEl('div', 'fast-times chavouot-rite');
+    box.appendChild(fastEl('p', 'pessah-times-title', t('fast.minor_prayer_title')));
+    box.appendChild(fastEl('p', '', t('fast.minor_prayer')));
+    box.appendChild(fastEl('p', '', t(rite === 'sefarade' ? 'fast.minor_prayer_sefarade' : 'fast.minor_prayer_ashkenaze')));
+    body.appendChild(box);
+    body.appendChild(fastEl('p', 'han-note', t('fast.minor_who')));
+    body.appendChild(fastEl('p', 'han-note', t('fast.tamouz_weeks')));
+    const b = fastEl('button', 'chavouot-link bhm-link', t('fast.open_weeks'));
+    b.type = 'button';
+    b.onclick = () => { if (typeof openPeriod === 'function') openPeriod('troissemaines', 'screen-fast'); };
+    body.appendChild(b);
 }

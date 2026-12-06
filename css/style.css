@@ -18805,6 +18805,15 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .chavouot-rite p { margin: 0; }
 .rh-ring .fast-ring-fill { stroke: #c48a2a; }
 .td-ring .fast-ring-fill { stroke: #6d3b8a; }
+.bhm-ring .fast-ring-fill { stroke: #6b5a4c; }
+.bhm-rules { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; }
+.bhm-rule { display: flex; gap: 10px; align-items: baseline; }
+.bhm-rule .bhm-mark { flex: 0 0 1.2em; font-weight: 700; text-align: center; color: #b3412e; }
+.bhm-rule.bhm-avoid .bhm-mark { color: #a2742a; }
+.bhm-rule b { font-weight: 600; }
+.bhm-rule small { display: block; opacity: .75; margin-top: 2px; }
+.fast-five { margin: 6px 0 0; padding-left: 1.4em; display: grid; gap: 6px; }
+.chavouot-link.bhm-link { color: #6b5a4c; }
 .chavouot-link.rh-link { color: #9a6514; }
 .rh-body > .rh-link { margin-top: -4px; }
 .chavouot-link { align-self: flex-start; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: #1f7a5e; cursor: pointer; }
@@ -18817,7 +18826,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .pessah-steps li.pourim-item { cursor: default; }
 
 /* La barre fixe de l'écran Hanouka (et du jeûne) : « Lois et coutumes » | « Texte complet du Siddour ». */
-#screen-hanouka, #screen-fast, #screen-pourim, #screen-toubichvat, #screen-pessah, #screen-omer, #screen-lagbaomer, #screen-chavouot, #screen-rochhachana, #screen-techouva { padding-bottom: calc(var(--sab, env(safe-area-inset-bottom, 0px)) + 84px); }
+#screen-hanouka, #screen-fast, #screen-pourim, #screen-toubichvat, #screen-pessah, #screen-omer, #screen-lagbaomer, #screen-chavouot, #screen-rochhachana, #screen-techouva, #screen-troissemaines { padding-bottom: calc(var(--sab, env(safe-area-inset-bottom, 0px)) + 84px); }
 .han-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; gap: 8px; box-sizing: border-box; padding: 10px 14px calc(var(--sab, env(safe-area-inset-bottom, 0px)) + 10px); background: var(--surface); border-top: 1px solid var(--border-soft); box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.12); }
 .han-bar button { flex: 1 1 0; min-width: 0; min-height: 48px; padding: 8px 10px; border-radius: 12px; border: 1.5px solid currentColor; background: transparent; color: var(--text-dark); font: inherit; font-weight: 600; line-height: 1.2; }
 .han-bar button:active { opacity: .7; }
