@@ -17311,23 +17311,47 @@ body > .list-screen.reader-screen { padding-top: 0; }
 .reader-sheet { position: fixed; inset: 0; z-index: 90; display: flex; align-items: flex-end; justify-content: center; }
 .reader-sheet[hidden] { display: none; }
 .reader-sheet-backdrop { position: absolute; inset: 0; background: rgba(10, 20, 40, 0.38); }
-.reader-sheet-panel { position: relative; display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 560px; max-height: calc(100% - var(--sat, 0px) - 48px); overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 8px 20px calc(var(--sab, 0px) + 20px); border-radius: 24px 24px 0 0; background: var(--surface); color: var(--text-dark); box-shadow: 0 -10px 30px rgba(0, 26, 75, 0.18); text-align: start; direction: ltr; outline: none; }
+.reader-sheet-panel { position: relative; display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 560px; max-height: calc(100% - var(--sat, 0px) - 48px); overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 8px 20px calc(var(--sab, 0px) + 20px); border-radius: 24px 24px 0 0; background: var(--surface); color: var(--text-dark); box-shadow: 0 -10px 30px rgba(0, 26, 75, 0.18); text-align: start; direction: ltr; outline: none; }
 .reader-sheet-panel::before { content: ""; flex: none; align-self: center; width: 40px; height: 5px; border-radius: 3px; background: var(--border-soft); }
 .reader-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.reader-sheet-head h3 { margin: 0; min-width: 0; font-size: 19px; color: var(--text-dark); }
+.reader-sheet-head h3 { margin: 0; min-width: 0; font-size: 22px; font-weight: 800; color: var(--primary-blue); }
+:root[data-theme="dark"] .reader-sheet-head h3 { color: var(--text-dark); }
+.reader-comm-sheet .reader-sheet-head h3 { font-size: 18px; font-weight: 700; }
 .reader-sheet-done { flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: var(--selected-tint); color: var(--text-dark); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
 .reader-sheet-close { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--selected-tint); color: var(--text-dark); font-size: 16px; cursor: pointer; }
-.reader-sheet-label { margin: 10px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-text); }
-.reader-sheet .ben-rites, .reader-sheet .torah-nav, .reader-sheet .tanakh-book-select { margin: 0; }
+.reader-sheet-label { margin: 6px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-text); }
+.reader-sheet .ben-rites, #screen-tool-tanakh .reader-sheet .ben-rites, .reader-sheet .torah-nav, .reader-sheet .tanakh-book-select { margin: 0; }
+.reader-sheet .ben-rite { min-height: 40px; font-size: 14.5px; }
+.reader-vowel-he { font-family: var(--torah-font); font-size: 1.2em; font-weight: 400; }
 .reader-sheet .tanakh-cycle { margin: 4px 0 0; }
 .reader-sheet .tool-small { margin: 0; }
 /* Michna et Talmud : leurs choix « Voyelles » et « Disposition » prennent l'habillage en bande du Tanakh (.ben-rites). */
 .reader-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 4px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface-2); }
 .reader-seg .tool-history-chip { min-height: 40px; padding: 6px 4px; border: 0; border-radius: 10px; background: transparent; font-size: 14px; font-weight: 600; }
 .reader-seg .tool-history-chip[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); font-weight: 800; }
-.reader-size-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; font-size: 15px; font-weight: 600; }
+.reader-size-row { display: flex; align-items: center; gap: 12px; min-height: 48px; }
+.reader-size-row .reader-size-btn { flex: none; width: 44px; height: 44px; min-width: 44px; padding: 0; border: 1px solid var(--border-soft); border-radius: 50%; background: var(--surface); color: var(--primary-blue); font: 700 13px var(--font-main); cursor: pointer; }
+.reader-size-row .reader-size-big { font-size: 20px; }
+:root[data-theme="dark"] .reader-size-row .reader-size-btn { color: var(--text-dark); }
+.reader-size-range { flex: 1; min-width: 0; height: 28px; margin: 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.reader-size-range::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--primary-blue) var(--fill, 25%), color-mix(in srgb, var(--text-dark) 18%, var(--surface)) var(--fill, 25%)); }
+.reader-size-range::-moz-range-track { height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--text-dark) 18%, var(--surface)); }
+.reader-size-range::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--primary-blue); }
+.reader-size-range::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -10px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); }
+.reader-size-range::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); }
+.reader-size-range:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 4px; border-radius: 4px; }
+:root[data-theme="dark"] .reader-size-range { --primary-blue: #7fa6c9; }
+/* Une ligne du panneau : un titre et, dessous, une phrase qui dit ce que ça fait. */
+.reader-row-text { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 1px; text-align: start; }
+.reader-row-text > span { font-size: 15.5px; font-weight: 700; color: var(--text-dark); }
+.reader-row-text > small { font-size: 12.5px; font-weight: 400; color: var(--muted-text); }
+.reader-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 4px 0; border: 0; background: transparent; font: inherit; color: var(--text-dark); cursor: pointer; }
+.reader-row::after, .reader-sheet .tanakh-comm-panel > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-inline-end: 6px; border-right: 2px solid var(--muted-text); border-bottom: 2px solid var(--muted-text); transform: rotate(-45deg); transition: transform 0.15s; }
+.reader-sheet .tanakh-comm-panel[open] > summary::after { transform: rotate(45deg); }
+.reader-comm-dots { display: flex; flex: none; gap: 3px; }
+.reader-comm-dots > span { width: 10px; height: 10px; border-radius: 50%; background: var(--comm-color); }
 /* Les cases « Résumé », « Chné Mikra »… : une ligne chacune, l'interrupteur à droite. */
-.reader-switch { display: flex; flex-direction: row-reverse; justify-content: space-between; gap: 12px; min-height: 52px; border-bottom: 1px solid var(--border-soft); font-size: 15px; font-weight: 600; }
+.reader-switch { display: flex; flex-direction: row-reverse; justify-content: space-between; gap: 12px; min-height: 54px; padding: 4px 0; border-bottom: 1px solid var(--border-soft); }
 .reader-switch[hidden] { display: none; }
 .reader-switch input { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 46px; height: 28px; margin: 0; border-radius: 14px; background: color-mix(in srgb, var(--text-dark) 25%, var(--surface)); cursor: pointer; transition: background 0.15s; }
 .reader-switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); transition: left 0.15s; }
@@ -17336,7 +17360,8 @@ body > .list-screen.reader-screen { padding-top: 0; }
 .reader-switch input:checked::after { left: 21px; }
 .reader-switch input:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 2px; }
 .reader-sheet .tanakh-comm-panel { margin: 0; border-bottom: 1px solid var(--border-soft); }
-.reader-sheet .tanakh-comm-panel > summary { display: flex; align-items: center; min-height: 52px; font-size: 15px; font-weight: 600; }
+.reader-sheet .tanakh-comm-panel > summary { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 4px 0; list-style: none; }
+.reader-sheet .tanakh-comm-panel > summary::-webkit-details-marker { display: none; }
 .reader-sheet .tanakh-comm-panel[open] > summary { margin-bottom: 4px; }
 .reader-sheet .tanakh-comm-panel > .tool-small { margin-bottom: 6px; }
 .reader-sheet .tanakh-comm-list { padding-bottom: 8px; }
