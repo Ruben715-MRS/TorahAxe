@@ -46,10 +46,11 @@ function hanoukaPlain(html) {
     return d.textContent.replace(/\s+/g, ' ').trim();
 }
 
-// Un bloc « hébreu puis français ».
+// Un bloc « hébreu, phonétique, français » : la phonétique (TranslitCore) et la traduction se masquent avec les deux boutons du haut (hanoukaApplyView).
 function hanoukaVerse(parent, he, fr, cls) {
     const box = hanoukaEl('div', 'han-verse' + (cls ? ' ' + cls : ''));
     if (he) { const h = hanoukaEl('p', 'han-he', he); h.lang = 'he'; h.dir = 'rtl'; box.appendChild(h); }
+    if (he && typeof TranslitCore !== 'undefined') { const tr = hanoukaEl('p', 'han-tr', TranslitCore.transliterate(he)); tr.lang = 'fr'; box.appendChild(tr); }
     if (fr) box.appendChild(hanoukaEl('p', 'han-fr', fr));
     parent.appendChild(box);
 }
@@ -132,8 +133,41 @@ function hanoukaTimeInfo(friday) {
 
 // La barre fixe en bas de l'écran : les lois et coutumes (la page « période » de Hanouka, js/app/periods.js ; le retour ramène ici)
 // et le texte complet dans le Siddour. Toujours à portée de main, sans défiler jusqu'au bout des chants.
+// Les deux boutons « Phonétique » et « Traduction » : enfoncés (couleur pleine) = affichés. Le choix est gardé d'une visite à l'autre.
+const HAN_VIEW_KEY = 'hanoukaView';
+function hanoukaView() {
+    try { const v = JSON.parse(localStorage.getItem(HAN_VIEW_KEY) || 'null'); if (v && typeof v === 'object') return { tr: v.tr !== false, fr: v.fr !== false }; } catch (e) { /* valeurs par défaut */ }
+    return { tr: true, fr: true };
+}
+function hanoukaApplyView() {
+    const v = hanoukaView(), body = document.getElementById('hanouka-body');
+    if (!body) return;
+    body.classList.toggle('han-hide-tr', !v.tr);
+    body.classList.toggle('han-hide-fr', !v.fr);
+    body.querySelectorAll('.han-toggle').forEach(b => { b.setAttribute('aria-pressed', v[b.dataset.key] ? 'true' : 'false'); });
+}
+function hanoukaToggle(key) {
+    const v = hanoukaView();
+    v[key] = !v[key];
+    try { localStorage.setItem(HAN_VIEW_KEY, JSON.stringify(v)); } catch (e) { /* tant pis : le choix vaut pour cette visite */ }
+    hanoukaApplyView();
+}
+function hanoukaToggles() {
+    const bar = hanoukaEl('div', 'han-toggles');
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', t('hanouka.view_label'));
+    [['tr', 'hanouka.view_tr'], ['fr', 'hanouka.view_fr']].forEach(([key, label]) => {
+        const b = hanoukaEl('button', 'han-toggle', t(label));
+        b.type = 'button';
+        b.dataset.key = key;
+        b.onclick = () => hanoukaToggle(key);
+        bar.appendChild(b);
+    });
+    return bar;
+}
+
 function hanoukaOpenLaws() { if (typeof openPeriod === 'function') openPeriod('hanouka', 'screen-hanouka'); }
-// Rite séfarade : un 3e onglet, « Yoshev besséter » (Vihi Noam + Psaume 91, sept fois après l'allumage : minhag rapporté par le Ben Ish 'Haï et le Kaf haHa'haïm).
+// Rite séfarade : un 3e onglet, « Yochev Besséter » (Vihi Noam + Psaume 91, sept fois après l'allumage : minhag rapporté par le Ben Ish 'Haï et le Kaf haHa'haïm).
 function hanoukaOpenSiddur() {
     const sefarade = (typeof riteFull === 'function' ? riteFull() : 'sefarade') === 'sefarade';
     openSiddurSections(sefarade ? ['hanouka-allumage', 'hanouka-maoz-tsour', 'hanouka-yoshev-besseter'] : ['hanouka-allumage', 'hanouka-maoz-tsour'], t(sefarade ? 'hanouka.siddur_title_sefarade' : 'hanouka.siddur_title'));
@@ -157,8 +191,10 @@ function hanoukaRender() {
     if (friday) body.appendChild(hanoukaEl('p', 'han-note han-warn', t('hanouka.friday')));
     else if (Clock.date().getDay() === 6) body.appendChild(hanoukaEl('p', 'han-note han-warn', t('hanouka.motsei')));
 
+    body.appendChild(hanoukaToggles());
     const text = hanoukaEl('div', 'han-text');
     body.appendChild(text);
+    hanoukaApplyView();
 
     Promise.all([sdLoadSection('hanouka-allumage'), sdLoadFr('hanouka-allumage'), sdLoadSection('hanouka-maoz-tsour'), sdLoadFr('hanouka-maoz-tsour')]).then(([all, allFr, maoz, maozFr]) => {
         if (hanoukaState.night !== night) return;
@@ -174,6 +210,8 @@ function hanoukaRender() {
         }
         text.appendChild(hanoukaEl('p', 'han-note', t('hanouka.after_lighting')));
         hanoukaVerse(text, he(all, 8), fr(allFr, 8));                 // Hanérot halalou
+        text.appendChild(hanoukaEl('p', 'han-note', t('hanouka.mizmor_title')));
+        hanoukaVerse(text, he(all, 9), fr(allFr, 9));                 // Mizmor chir 'Hanoukat haBayit (Psaume 30)
         text.appendChild(hanoukaEl('h3', 'han-h', t('hanouka.songs')));
         text.appendChild(hanoukaEl('p', 'han-note', t('hanouka.maoz_title')));
         for (let i = 1; i <= 6; i++) hanoukaVerse(text, he(maoz, i), fr(maozFr, i));

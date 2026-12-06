@@ -1,4 +1,4 @@
-// Ajoute au siddour la section « Vihi Noam et Yoshev besséter » (usage séfarade de Hanouka : sept fois, après l'allumage) :
+// Ajoute au siddour la section « Vihi Noam et Yochev Besséter » (usage séfarade de Hanouka : sept fois, après l'allumage) :
 // data/siddur/hanouka-yoshev-besseter.json, sa traduction (data/siddur/fr/hanouka-yoshev-besseter.json) et ses entrées dans
 // data/siddur/index.json (juste après Maoz Tsour), fr/index.json, et les index 'Habad et ashkénaze (section reprise du séfarade).
 // Texte hébreu et français : data/tanakh/psaumes.json (Ps 90, 17 puis Ps 91 ; sans les accents de cantillation, comme le siddour).
@@ -9,7 +9,7 @@ const SiddurCore = require('../js/siddurCore.js');
 const DIR = path.resolve(__dirname, '..', 'data', 'siddur');
 const ID = 'hanouka-yoshev-besseter';
 const HE = 'ויהי נועם ויושב בסתר › חנוכה';
-const FR = 'Vihi Noam et Yoshev besséter (Hanouka)';
+const FR = 'Yochev Besséter';
 
 const ps = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'data', 'tanakh', 'psaumes.json'), 'utf8'));
 const clean = s => s.replace(/[֑-֯׀]/g, '').replace(/\s+/g, ' ').trim();
