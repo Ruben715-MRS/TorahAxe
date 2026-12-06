@@ -633,7 +633,7 @@
     // Sept formats de manche : l'intrus (odd), les paires (pairs), la chasse à la lettre (hunt), écrire un mot au clavier (type, rtype : d'après un mot Rachi, ctype : d'après un mot manuscrit), assembler un mot syllabe par
     // syllabe (build) et la lecture éclair (flash).
     var LEVELS = ['debut', 'toutes'];
-    var MODES = ['all', 'paires', 'intrus', 'syllabes', 'rachi', 'manuscrit', 'mots'];
+    var MODES = ['all', 'paires', 'intrus', 'chasse', 'syllabes', 'rachi', 'manuscrit', 'mots'];
     var PAIRS_SIZE = 4;            // paires associées par manche
     var PAIRS_MAX_ERRORS = 2;      // au plus deux erreurs pour que la manche compte
     var ODD_SIZE = 12;             // cases d'une grille d'intrus
@@ -643,6 +643,7 @@
         all: ['odd', 'pairs', 'hunt', 'odd', 'pairs', 'hunt', 'odd', 'pairs'],
         paires: ['pairs', 'pairs', 'pairs', 'pairs', 'pairs'],
         intrus: ['odd', 'odd', 'odd', 'odd', 'odd', 'odd', 'odd', 'odd', 'odd', 'odd'],
+        chasse: ['hunt', 'hunt', 'hunt', 'hunt', 'hunt', 'hunt'],
         syllabes: ['odd', 'pairs', 'odd', 'odd', 'pairs', 'odd', 'pairs', 'odd'],
         rachi: ['odd', 'pairs', 'odd', 'odd', 'pairs', 'odd', 'pairs', 'odd'],
         manuscrit: ['odd', 'pairs', 'odd', 'odd', 'pairs', 'odd', 'pairs', 'odd'],

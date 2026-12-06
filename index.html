@@ -1336,8 +1336,9 @@
             <label class="gem-reduce"><input type="checkbox" id="lexgame-scroll" onchange="lexgameToggleScroll()"> <span data-i18n="lexgame.scroll">Tout en lettres de rouleau (sans voyelles)</span></label>
             <p class="tool-small" id="lexgame-today"></p>
             <button type="button" class="btn" onclick="lexgameStart()" data-i18n="arcade.play">Jouer</button>
-            <p class="tool-small" data-i18n="lexgame.how">Un mot raté revient le lendemain ; un mot réussi revient 3, 7, 14, puis 30 jours plus tard. Il est « maîtrisé » après trois révisions réussies, espacées. Votre progression est enregistrée avec votre compte.</p>
-            <p class="tool-small" data-i18n="lexgame.how_types">Les questions se corsent à mesure qu'un mot est su : le mot sans voyelles, « comment dit-on… ? », la racine, la valeur en guématria.</p>
+            <p class="tool-small how-item"><strong class="how-head" data-i18n="lexgame.how_head">Révision espacée.</strong> <span data-i18n="lexgame.how">Un mot raté revient le lendemain ; un mot réussi revient 3, 7, 14, puis 30 jours plus tard. Il est « maîtrisé » après trois révisions réussies, espacées.</span></p>
+            <p class="tool-small how-item"><strong class="how-head" data-i18n="lexgame.how_types_head">Questions progressives.</strong> <span data-i18n="lexgame.how_types">Les questions se corsent à mesure qu'un mot est su : le mot sans voyelles, « comment dit-on… ? », la racine, la valeur en guématria.</span></p>
+            <p class="tool-small how-item"><strong class="how-head" data-i18n="lexgame.how_save_head">Votre progression.</strong> <span data-i18n="lexgame.how_save">Elle est enregistrée sur cet appareil.</span></p>
         </div>
         <div id="lexgame-play" class="hidden">
             <p class="cause-question" id="lexgame-question"></p>
@@ -1403,8 +1404,10 @@
             <p class="lexgame-progress-text" id="dailygame-date"></p>
             <p class="tool-small" id="dailygame-today" role="status"></p>
             <button type="button" class="btn" id="dailygame-start" onclick="dailygameStart()" data-i18n="arcade.play">Jouer</button>
-            <p class="tool-small" data-i18n="dailygame.how">Cinq questions, les mêmes pour tout le monde un jour donné, qui montent en difficulté : le calendrier (paracha, mois ou prochaine fête), l'étude du jour (Daf Yomi, Téhilim ou Michna Yomit), un maître (sa hilloula, ou la date de celle d'un autre), la montée du jour (une question sur les versets lus aujourd'hui) et une question difficile sur la paracha de la semaine, d'après Rachi. 100 points par bonne réponse. Les premières se trouvent dans l'onglet « Aujourd'hui » ; les autres demandent de connaître la paracha.</p>
-            <p class="tool-small" data-i18n="dailygame.how_rest">Il n'y a pas de défi le Chabbat ni les jours de fête.</p>
+            <p class="tool-small" data-i18n="dailygame.how">Cinq questions, les mêmes pour tout le monde un jour donné, qui montent en difficulté. 100 points par bonne réponse.</p>
+            <p class="tool-small how-item"><strong class="how-head" data-i18n="dailygame.how_questions_head">Les questions.</strong> <span data-i18n="dailygame.how_questions">Le calendrier (paracha, mois ou prochaine fête), l'étude du jour (Daf Yomi, Téhilim ou Michna Yomit), un maître (sa hilloula, ou la date de celle d'un autre), la montée du jour (une question sur les versets lus aujourd'hui) et une question difficile sur la paracha de la semaine, d'après Rachi.</span></p>
+            <p class="tool-small how-item"><strong class="how-head" data-i18n="dailygame.how_where_head">Où trouver les réponses.</strong> <span data-i18n="dailygame.how_where">Les premières se trouvent dans l'onglet « Aujourd'hui » ; les autres demandent de connaître la paracha.</span></p>
+            <p class="tool-small how-item"><strong class="how-head" data-i18n="dailygame.how_rest_head">Chabbat et fêtes.</strong> <span data-i18n="dailygame.how_rest">Il n'y a pas de défi le Chabbat ni les jours de fête.</span></p>
         </div>
         <div id="dailygame-play" class="hidden">
             <p class="cause-question" id="dailygame-question"></p>
@@ -1631,8 +1634,8 @@
             <div class="lexgame-levels" id="gemgame-sections" role="group" aria-label="Ce qu'on révise" data-i18n-attr="aria-label:gemgame.section_aria"></div>
             <p class="tool-small" id="gemgame-today"></p>
             <button type="button" class="btn" onclick="gemgameStart()" data-i18n="arcade.play">Jouer</button>
-            <p class="tool-small" data-i18n="gemgame.how">Une carte (un mot, une abréviation ou un sage) ratée revient le lendemain ; une carte réussie revient 3, 7, 14, puis 30 jours plus tard. Elle est « maîtrisée » après trois révisions réussies, espacées.</p>
-            <p class="tool-small" data-i18n="gemgame.how_types">Les questions se corsent à mesure qu'une carte est sue : on passe de « que veut dire ce mot ? » à « comment dit-on… ? », et, pour un sage, de « qui est-ce ? » à son époque.</p>
+            <p class="tool-small how-item"><strong class="how-head" data-i18n="gemgame.how_head">Révision espacée.</strong> <span data-i18n="gemgame.how">Une carte (un mot, une abréviation ou un sage) ratée revient le lendemain ; une carte réussie revient 3, 7, 14, puis 30 jours plus tard. Elle est « maîtrisée » après trois révisions réussies, espacées.</span></p>
+            <p class="tool-small how-item"><strong class="how-head" data-i18n="gemgame.how_types_head">Questions progressives.</strong> <span data-i18n="gemgame.how_types">Les questions se corsent à mesure qu'une carte est sue : on passe de « que veut dire ce mot ? » à « comment dit-on… ? », et, pour un sage, de « qui est-ce ? » à son époque.</span></p>
         </div>
         <div id="gemgame-play" class="hidden">
             <p class="cause-question" id="gemgame-question"></p>
