@@ -1070,6 +1070,26 @@ function homeStudyColumn(card) {
     return card;
 }
 
+// Même ordre que data/torah/parashot.json. Pour une lecture double, la carte
+// réutilise déjà le premier indice renvoyé par le calendrier.
+const HOME_PARASHA_ART = [
+    // Béréchit
+    'berechit', 'noah', 'lekh-lekha', 'vayera', 'haye-sara', 'toledot',
+    'vayetse', 'vayichlah', 'vayechev', 'miqqets', 'vayigach', 'vayehi',
+    // Chemot
+    'chemot', 'vaera', 'bo', 'bechallah', 'yitro', 'michpatim',
+    'terouma', 'tetsave', 'ki-tissa', 'vayaqhel', 'pekoude',
+    // Vayikra
+    'vayikra', 'tsav', 'chemini', 'tazria', 'metsora', 'ahare-mot',
+    'qedoshim', 'emor', 'behar', 'behoukotai',
+    // Bamidbar
+    'bamidbar', 'nasso', 'behaalotekha', 'chelah', 'qorah', 'houqat',
+    'balaq', 'pinhas', 'matot', 'mase',
+    // Devarim
+    'devarim', 'vaethanan', 'ekev', 'ree', 'choftim', 'ki-tetse',
+    'ki-tavo', 'nitsavim', 'vayelekh', 'haazinou', 'vezot-ha-berakha',
+];
+
 function homeActionCard(label, value, action, icon, onclick, count, parashaIndex) {
     const card = homeInfoCard(label, value, '', onclick);
     card.classList.add('home-action-card');
@@ -1092,14 +1112,8 @@ function homeActionCard(label, value, action, icon, onclick, count, parashaIndex
         }
         visual.appendChild(lights);
     } else if (icon === 'parasha') {
-        // Indices du catalogue des parachiot, identiques à ceux du calendrier.
-        const illustrations = {
-            8: 'joseph-tunic.svg',
-            9: 'paracha_miqqets.svg',
-            10: 'paracha_vayigach.svg',
-            11: 'paracha_vayehi.svg'
-        };
-        const file = illustrations[parashaIndex];
+        const slug = Number.isInteger(parashaIndex) ? HOME_PARASHA_ART[parashaIndex] : null;
+        const file = slug ? 'paracha/' + slug + '.svg' : null;
         if (file) {
             const illustration = hEl('span', 'home-card-parasha');
             illustration.style.setProperty('--parasha-image', 'url("../assets/home/' + file + '")');
