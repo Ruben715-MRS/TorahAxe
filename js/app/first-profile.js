@@ -123,7 +123,7 @@ function profileRender(body) {
     g.appendChild(profileNode('p', 'modal-desc', t('welcome.settings_note')));
     body.appendChild(g);
     const dom = profileChoices(t('welcome.domicile_label'), [
-        { id: 'israel', label: t('welcome.domicile_israel') }, { id: 'diaspora', label: t('welcome.domicile_diaspora') }, { id: 'none', label: t('welcome.domicile_none') }
+        { id: 'diaspora', label: t('welcome.domicile_diaspora') }, { id: 'israel', label: t('welcome.domicile_israel') }, { id: 'none', label: t('welcome.domicile_none') }
     ], profileDomicile() || 'none', id => profileDomicileSet(id === 'none' ? null : id));
     dom.appendChild(profileNode('p', 'modal-desc', t('welcome.domicile_settings_note')));
     body.appendChild(dom);
@@ -137,9 +137,11 @@ function profileRender(body) {
 // La fiche d'accueil : au premier lancement seulement (« Plus tard » compte aussi : on ne la repose pas).
 function profileWelcomeShow() {
     if (document.getElementById('first-profile')) return;
-    let gender = profileGender();
-    let rite = typeof riteStored === 'function' ? riteStored() : null;
-    let domicile = profileDomicile() || profileDomicileGuess();       // pré-cochée, jamais imposée : la personne peut la changer
+    // Présélections : Homme, rite séfarade, et le domicile d'après le lieu ou le fuseau (profileDomicileGuess) ; la personne peut tout changer.
+    let gender = profileGender() || 'm';
+    let rite = (typeof riteStored === 'function' ? riteStored() : null) || 'sefarade';
+    let domicile = profileDomicile() || profileDomicileGuess();
+    let jerusalem = profileJerusalem();                                // ne compte que pour un domicile en Israël
 
     const overlay = profileNode('div', 'first-profile-overlay');
     overlay.id = 'first-profile';
@@ -158,8 +160,14 @@ function profileWelcomeShow() {
 
     const g = profileChoices(t('welcome.gender_label'), [{ id: 'm', label: t('welcome.gender_m') }, { id: 'f', label: t('welcome.gender_f') }], gender, id => { gender = id; refresh(); });
     g.appendChild(profileNode('p', 'modal-desc', t('welcome.gender_note')));
-    const d = profileChoices(t('welcome.domicile_label'), [{ id: 'israel', label: t('welcome.domicile_israel') }, { id: 'diaspora', label: t('welcome.domicile_diaspora') }], domicile, id => { domicile = id; });
+    const d = profileChoices(t('welcome.domicile_label'), [{ id: 'diaspora', label: t('welcome.domicile_diaspora') }, { id: 'israel', label: t('welcome.domicile_israel') }], domicile, id => { domicile = id; jer.hidden = id !== 'israel'; });
     d.appendChild(profileNode('p', 'modal-desc', t('welcome.domicile_note')));
+    // Le sous-choix Pourim n'apparaît que pour un domicile en Israël.
+    const jer = profileChoices(t('welcome.jerusalem_label'), [
+        { id: 'no', label: t('welcome.jerusalem_no') }, { id: 'yes', label: t('welcome.jerusalem_yes') }
+    ], jerusalem ? 'yes' : 'no', id => { jerusalem = id === 'yes'; });
+    jer.appendChild(profileNode('p', 'modal-desc', t('welcome.jerusalem_note')));
+    jer.hidden = domicile !== 'israel';
     const r = profileChoices(t('welcome.rite_label'), PROFILE_RITES.map(x => ({ id: x[0], label: t(x[1]) })), rite, id => { rite = id; refresh(); });
     r.appendChild(profileNode('p', 'modal-desc', t('welcome.rite_note')));
 
@@ -168,6 +176,7 @@ function profileWelcomeShow() {
         if (!(gender && rite)) return;
         profileGenderSet(gender);
         profileDomicileSet(domicile);
+        if (domicile === 'israel') profileJerusalemSet(jerusalem);
         if (typeof riteSet === 'function') riteSet(rite);
         close();
     };
@@ -177,7 +186,7 @@ function profileWelcomeShow() {
 
     const actions = profileNode('div', 'first-profile-actions');
     actions.append(start, skip);
-    card.append(g, d, r, hint, actions);
+    card.append(g, d, jer, r, hint, actions);
     overlay.appendChild(card);
     document.body.appendChild(overlay);
     refresh();
@@ -197,7 +206,7 @@ function profileDomicileAskShow() {
     const title = profileNode('h2', 'first-profile-title', t('welcome.ask_title'));
     title.id = 'first-profile-title';
     card.append(title, profileNode('p', 'first-profile-intro', t('welcome.ask_intro')));
-    const d = profileChoices(t('welcome.domicile_label'), [{ id: 'israel', label: t('welcome.domicile_israel') }, { id: 'diaspora', label: t('welcome.domicile_diaspora') }], domicile, id => { domicile = id; });
+    const d = profileChoices(t('welcome.domicile_label'), [{ id: 'diaspora', label: t('welcome.domicile_diaspora') }, { id: 'israel', label: t('welcome.domicile_israel') }], domicile, id => { domicile = id; });
     d.appendChild(profileNode('p', 'modal-desc', t('welcome.domicile_note')));
     const ok = profileNode('button', 'btn', t('welcome.ask_confirm'));
     ok.type = 'button';
