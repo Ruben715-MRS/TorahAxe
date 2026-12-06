@@ -44,7 +44,7 @@ function trgameSetup() {
     QuizUI.phase('trgame', 'setup');
     // Le choix de la section, avec le nombre de maîtres qu'elle montre.
     QuizUI.chips('trgame', TransmissionGameCore.SECTIONS.map(section => ({
-        id: section, label: t('trgame.section_' + section) + ' (' + TransmissionGameCore.sagesOf(section).length + ')'
+        id: section, label: t('trgame.section_' + section), sub: String(TransmissionGameCore.sagesOf(section).length)
     })), trgameSection, trgameSetSection);
 }
 

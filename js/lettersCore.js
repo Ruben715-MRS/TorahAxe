@@ -629,11 +629,13 @@
     }
 
     // --- Les jeux --------------------------------------------------------------------------------------------------------------------------------
-    // Deux niveaux de lettres : les 18 premières (leçons 1 à 3) ou toutes (22 lettres et les 5 finales). Les modes « syllabes », « rachi », « manuscrit » et « mots » ont leur propre matière et n'ont pas de niveau.
+    // Deux niveaux de lettres : les 18 premières (leçons 1 à 3) ou toutes (22 lettres et les 5 finales). Les modes « syllabes », « ecritures » et « mots » ont leur propre matière et n'ont pas de niveau.
+    // « ecritures » mêle les manches en Rachi et en écriture manuscrite ; les modes « rachi » et « manuscrit », qui ne jouent que l'une des deux, restent acceptés par createGame
+    // (anciens réglages, tests) mais ne sont plus proposés à l'écran (MODES).
     // Sept formats de manche : l'intrus (odd), les paires (pairs), la chasse à la lettre (hunt), écrire un mot au clavier (type, rtype : d'après un mot Rachi, ctype : d'après un mot manuscrit), assembler un mot syllabe par
     // syllabe (build) et la lecture éclair (flash).
     var LEVELS = ['debut', 'toutes'];
-    var MODES = ['all', 'paires', 'intrus', 'chasse', 'syllabes', 'rachi', 'manuscrit', 'mots'];
+    var MODES = ['all', 'paires', 'intrus', 'chasse', 'syllabes', 'ecritures', 'mots'];
     var PAIRS_SIZE = 4;            // paires associées par manche
     var PAIRS_MAX_ERRORS = 2;      // au plus deux erreurs pour que la manche compte
     var ODD_SIZE = 12;             // cases d'une grille d'intrus
@@ -647,6 +649,8 @@
         syllabes: ['odd', 'pairs', 'odd', 'odd', 'pairs', 'odd', 'pairs', 'odd'],
         rachi: ['odd', 'pairs', 'odd', 'odd', 'pairs', 'odd', 'pairs', 'odd'],
         manuscrit: ['odd', 'pairs', 'odd', 'odd', 'pairs', 'odd', 'pairs', 'odd'],
+        // r : Rachi, c : manuscrite ; quatre manches de chaque.
+        ecritures: ['rodd', 'rpairs', 'rodd', 'rpairs', 'codd', 'cpairs', 'codd', 'cpairs'],
         mots: ['type', 'build', 'flash', 'type', 'build', 'rtype', 'flash', 'rtype', 'ctype', 'ctype']
     };
 
@@ -822,6 +826,7 @@
         var pool = poolOf(level);
         var usedOdd = {};
         var usedPairs = {};
+        var usedCursive = { odd: {}, pairs: {} };   // « ecritures » : les manches manuscrites ont leurs propres tirages
         var usedWords = { type: {}, rtype: {}, ctype: {}, build: {}, flash: {}, hunt: {} };
         var out = [];
         Quiz.shuffle(PLANS[mode] || PLANS.all, rng).forEach(function (type) {
@@ -829,6 +834,7 @@
             if (mode === 'syllabes') q = type === 'odd' ? qSylOdd(VOWEL_GROUPS, usedOdd, rite, rng) : qSylPairs(rite, rng);
             else if (mode === 'rachi') q = type === 'odd' ? qRashiOdd(usedOdd, rng) : qRashiPairs(usedPairs, rng);
             else if (mode === 'manuscrit') q = type === 'odd' ? qRashiOdd(usedOdd, rng, SCRIPT_CURSIVE) : qRashiPairs(usedPairs, rng, SCRIPT_CURSIVE);
+            else if (mode === 'ecritures') q = type === 'rodd' ? qRashiOdd(usedOdd, rng) : type === 'rpairs' ? qRashiPairs(usedPairs, rng) : type === 'codd' ? qRashiOdd(usedCursive.odd, rng, SCRIPT_CURSIVE) : qRashiPairs(usedCursive.pairs, rng, SCRIPT_CURSIVE);
             else if (type === 'hunt') q = qHunt(pool, usedWords.hunt, rite, rng);
             else if (mode === 'mots') q = type === 'type' ? qType(usedWords.type, rite, rng) : type === 'rtype' ? qRashiType(usedWords.rtype, rite, rng) : type === 'ctype' ? qRashiType(usedWords.ctype, rite, rng, SCRIPT_CURSIVE) : type === 'build' ? qBuild(usedWords.build, rite, rng) : qFlash(usedWords.flash, rite, rng);
             else q = type === 'odd' ? qOdd(pool, usedOdd, rng) : qPairs(pool, usedPairs, rite, rng);
@@ -840,7 +846,7 @@
     // options : { mode, level, rite, rng, questions } ; `questions` fixe les manches (tests). Le rite règle les noms et les lectures.
     function createGame(options) {
         var o = options || {};
-        var mode = MODES.indexOf(o.mode) >= 0 ? o.mode : 'all';
+        var mode = Object.prototype.hasOwnProperty.call(PLANS, o.mode) ? o.mode : 'all';
         var level = LEVELS.indexOf(o.level) >= 0 ? o.level : 'debut';
         return Quiz.createState(o.questions || pick(mode, level, o.rng, riteOf(o.rite)), { mode: mode, level: level });
     }

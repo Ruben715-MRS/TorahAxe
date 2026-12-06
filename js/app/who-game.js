@@ -32,7 +32,7 @@ function whogameSetSection(section) {
 function whogameSetup() {
     whogame = null;
     QuizUI.phase('whogame', 'setup');
-    QuizUI.chips('whogame', WhoGameCore.SECTIONS.map(section => ({ id: section, label: t('whogame.section_' + section) + ' (' + WhoGameCore.people(section).length + ')' })), whogameSection, whogameSetSection);
+    QuizUI.chips('whogame', WhoGameCore.SECTIONS.map(section => ({ id: section, label: t('whogame.section_' + section), sub: String(WhoGameCore.people(section).length) })), whogameSection, whogameSetSection);
 }
 
 function whogameStart() {

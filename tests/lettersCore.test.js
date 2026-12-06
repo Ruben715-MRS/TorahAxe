@@ -113,10 +113,10 @@ test('jeu : manches d\'intrus (une seule case différente, une lettre qui ressem
     L.MODES.forEach(mode => L.LEVELS.forEach(level => {
         const g = L.createGame({ mode, level, rng: seeded(7) });
         assert.ok(g.questions.length >= 5, mode + '/' + level);
-        if (['syllabes', 'rachi', 'manuscrit', 'mots'].includes(mode)) return;
+        if (['syllabes', 'rachi', 'manuscrit', 'ecritures', 'mots'].includes(mode)) return;
         const pool = L.poolOf(level).map(l => l.ch);
         g.questions.forEach(q => {
-            if (['syllabes', 'rachi', 'manuscrit', 'mots'].includes(mode)) return;   // jouées à part, plus bas
+            if (['syllabes', 'rachi', 'manuscrit', 'ecritures', 'mots'].includes(mode)) return;   // jouées à part, plus bas
             if (q.type === 'hunt') {
                 assert.ok(pool.includes(q.target));
                 q.cells.forEach(c => assert.ok(pool.includes(c)));
@@ -470,6 +470,21 @@ test('jeu manuscrit : intrus parmi des formes voisines, paires forme manuscrite 
     }
     // Le jeu Rachi, lui, n'a aucune carte manuscrite.
     L.createGame({ mode: 'rachi', rng: seeded(3) }).questions.forEach(q => assert.ok(!q.cursive && !(q.items || []).some(i => i.cursive)));
+});
+
+test('jeu « Les écritures » : quatre manches Rachi et quatre manuscrites ; les anciens modes restent jouables', () => {
+    assert.ok(L.MODES.includes('ecritures'));
+    assert.ok(!L.MODES.includes('rachi') && !L.MODES.includes('manuscrit'));
+    for (let seed = 1; seed <= 10; seed++) {
+        const g = L.createGame({ mode: 'ecritures', rng: seeded(seed * 3) });
+        assert.strictEqual(g.mode, 'ecritures');
+        assert.strictEqual(g.questions.length, 8);
+        assert.ok(g.questions.every(q => q.rashi));
+        assert.strictEqual(g.questions.filter(q => q.cursive).length, 4);
+        assert.strictEqual(new Set(g.questions.map(q => q.id)).size, g.questions.length);
+    }
+    assert.strictEqual(L.createGame({ mode: 'rachi', rng: seeded(1) }).mode, 'rachi');
+    assert.strictEqual(L.createGame({ mode: 'constructor', rng: seeded(1) }).mode, 'all');
 });
 
 test('Rachi : les deux polices sont dans le dépôt avec leur licence ; l\'imprimée est celle par défaut, Noto est un réglage', () => {

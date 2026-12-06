@@ -132,30 +132,15 @@ const QuizUI = (function () {
         $(p + '-bar-fill').style.width = (total ? Math.round(100 * mastered / total) : 0) + '%';
     }
 
-    // Une rangée de boutons (sections) : `items` = [{ id, label, he? }], `current` l'identifiant choisi, `onPick(id)` ; `he` : le nom en lettres hébraïques, après le nom latin.
-    // `where` : le suffixe de l'élément qui reçoit les boutons (`-sections` par défaut ; `-modes` pour une seconde rangée).
+    // Le choix d'un mode de jeu, avec l'habillage des écrans d'outils (js/app/tools.js) : le choix principal (`-sections`) est la bande segmentée (toolTabs), le choix
+    // secondaire (`where` = 'modes' : un niveau, classé ou entraînement…) des mots soulignés (toolSubTabs). `items` = [{ id, label, he?, sub? }] : `he`, le nom en lettres
+    // hébraïques, et `sub`, un effectif, s'écrivent en petit sous le nom (bande seulement). `current` : l'identifiant choisi (aucun bouton allumé s'il n'est pas dans la liste) ;
+    // `onPick(id)`. Les boutons gardent l'identifiant `<p>-section-<id>`.
     function chips(p, items, current, onPick, where) {
         const holder = $(p + '-' + (where || 'sections'));
-        toolClear(holder);
-        items.forEach(item => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'tool-history-chip';
-            btn.id = p + '-section-' + item.id;
-            btn.setAttribute('aria-pressed', item.id === current ? 'true' : 'false');
-            btn.appendChild(document.createTextNode(item.label));
-            if (item.he) {
-                // Le nom hébreu passe sous le nom latin (même présentation que les parachiot), au lieu de s'accoler à lui.
-                btn.classList.add('has-he');
-                const he = document.createElement('span');
-                he.className = 'he';
-                he.lang = 'he'; he.dir = 'rtl';
-                he.textContent = item.he;
-                btn.appendChild(he);
-            }
-            btn.onclick = () => onPick(item.id);
-            holder.appendChild(btn);
-        });
+        const list = items.map(item => Object.assign({}, item, { btnId: p + '-section-' + item.id }));
+        if (where === 'modes') toolSubTabs(holder, list.map(item => ({ id: item.id, label: item.label, btnId: item.btnId })), current, onPick);
+        else toolTabs(holder, list, current, onPick);
     }
 
     // La barre de temps des jeux chronométrés (`-timer`, `-timer-fill`, `-time` ; clé de traduction `.time_left`) : un seul chronomètre à la fois. À zéro, `onExpire()`
@@ -274,9 +259,9 @@ const QuizUI = (function () {
         open.setAttribute('data-i18n', 'multi.button');
         const panel = multiNode('div', 'multi-panel hidden', { id: p + '-multi' });
         const help = multiNode('p', 'tool-small', { 'data-i18n': 'multi.help' }, t('multi.help'));
-        const count = multiNode('div', 'lexgame-levels', { id: p + '-multi-count', role: 'group', 'data-i18n-attr': 'aria-label:multi.count_aria' });
+        const count = multiNode('div', 'tool-tabs', { id: p + '-multi-count', role: 'group', 'data-n': String(QuizCore.MAX_PLAYERS - QuizCore.MIN_PLAYERS + 1), 'data-i18n-attr': 'aria-label:multi.count_aria' });
         for (let n = QuizCore.MIN_PLAYERS; n <= QuizCore.MAX_PLAYERS; n++) {
-            const b = multiNode('button', 'tool-history-chip', { type: 'button', 'data-count': String(n), 'aria-pressed': 'false' }, String(n));
+            const b = multiNode('button', 'tool-tab', { type: 'button', 'data-count': String(n), 'aria-pressed': 'false' }, String(n));
             b.onclick = () => multiCountPick(p, n);
             count.appendChild(b);
         }
