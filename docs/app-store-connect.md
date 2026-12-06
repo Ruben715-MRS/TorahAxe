@@ -65,58 +65,40 @@ TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre r
 
 Nouveautés de la version 3.0
 
-Fêtes et jeûnes
-• Une carte à l'accueil pour chaque fête, avec ses offices et ses lectures : Roch Hachana, Yom Kippour, Souccot, Hanouka, Pourim, Pessa'h, Chavouot, Tou Bichvat, Omer et Lag BaOmer, 17 Tamouz et les Trois Semaines.
-• Roch Hachana : offices complets, textes du Ma'hzor et carte des dix jours de pénitence.
-• Jeûnes et Pourim : une jauge sur l'accueil, la veille et le jour, avec les mitsvot à cocher.
-• Tou Bichvat : les sept espèces à cocher, avec leurs bénédictions.
-• 9 Av : Eikha et Kinot, et l'office de Tich'a BeAv ouvert par la prière du moment.
-• Le calendrier des fêtes indique la fête en cours et la suivante.
-• Réglage « Pourim à Jérusalem » (Chouchan Pourim, Pourim méchoulach).
+Une grande refonte visuelle
+TorahAxe change de visage. Presque tous les écrans ont été repensés pour être plus clairs, plus harmonieux et plus agréables à lire.
+• Des onglets segmentés : une seule bande pour tous les outils, et les jeux, l'étude et l'exploration présentés en cartes.
+• Un nouvel accueil, avec une carte pour chaque fête et chaque jeûne.
+• Des pictogrammes vectoriels : 54 icônes de parachiot, une ménorah, des pastilles avec coche pour les leçons et les récits terminés.
+• Les lecteurs Tanakh, Michna et Talmud affichent d'abord le texte, et leurs réglages sont rangés dans des panneaux.
+• Sur iPad : une mise en page pensée pour les grands écrans, avec une grille adaptative et Chabbat ou la Semaine des Zmanim en deux colonnes.
+• Une recherche globale plus visible : une loupe dans l'en-tête et une feuille plein écran.
 
-Hanouka
-• Ordre d'allumage selon votre rite (séfarade ou ashkénaze / Habad).
-• Carte « Prochaines fêtes » à l'accueil.
-• Troisième onglet « Yoshev besséter », avec « Yochev Besséter » et le Mizmor chir 'Hanoukat haBayit.
-• La lecture de la Torah se choisit par jour (1 à 8).
+Les fêtes et jeûnes, pour chaque moment de l'année
+• Une carte pour chaque fête : Roch Hachana (offices complets et Ma'hzor), Yom Kippour, Souccot, Hanouka, Pourim, Pessah, Chavouot, Tou Bichvat, Omer, 17 Tamouz et les Trois Semaines.
+• Jeûnes, Pourim et Tou Bichvat : une jauge pour suivre la fin du jeûne, les mitsvot ou les sept espèces.
+• 9 Av : Eikha et Kinot, et la prière du moment qui ouvre directement l'office de Tich'a BeAv.
+• Le calendrier indique la fête en cours et la suivante.
+• Hanouka : ordre d'allumage selon votre rite, carte « Prochaines fêtes » et troisième onglet « Yoshev besséter ».
 
-Siddour
+Siddour et prières
 • Recherche d'une prière par son nom, en français ou en hébreu, depuis l'accueil.
-• « Au réveil » en entier en tête de Chaharit, et bénédictions du matin ajoutées.
-• Vidouï et Tahanoun ne s'affichent que les jours où ils se disent.
-• Pessa'h : Séder sans cases, et Haggada dans le Siddour.
-• Chavouot : Tikoun leil Chavouot et Azharot.
-• Repères de prononciation pour Chaharit séfarade.
-• Raccourcis par défaut : Birkat haMazon, puis Chéma du coucher.
+• « Au réveil » complet en tête de Chaharit.
+• Vidouï et Tahanoun n'apparaissent que les jours où ils se disent.
+• Haftarot spéciales dans le choix de la haftara, et repères de prononciation pour Chaharit séfarade.
+• Boussole du Kotel à côté de la recherche.
 
-Lire, étudier et jouer
-• Lire l'hébreu : chapitre bonus d'écriture manuscrite (leçons 15 à 18), avec les polices Gveret Levin et Playpen Sans.
-• Jeu « Lettres et lecture » : modes « Écriture manuscrite » et « La chasse ».
-• Jeu « Les mots » : recopier un mot manuscrit en lettres carrées (10 manches).
+Apprendre et jouer
+• Lire l'hébreu : chapitre bonus d'écriture manuscrite, avec les polices Gveret Levin et Playpen Sans.
+• Jeux « Lettres et lecture » (écriture manuscrite, la chasse) et « Les mots » (recopier un mot manuscrit).
 • Défi du jour : cinq nouvelles questions de halakha.
-• Explications des jeux en paragraphes titrés.
-• Étude et Explorer refondus sur le modèle de Jouer.
-• Roue des fêtes : la rotation suit le doigt.
+• Explications des jeux en paragraphes titrés, et roue des fêtes qui tourne sous le doigt.
 
-Tanakh et textes
-• Haftarot spéciales (Hanouka, Chékalim, Zakhor, Roch 'Hodech…) dans le choix de la haftara.
-• Lecteurs Tanakh, Michna et Talmud : le texte d'abord, et les réglages dans des panneaux.
-• Commandements et principes : la liste des dix plaies d'Égypte.
-
-Recherche et navigation
-• Recherche globale : une loupe dans l'en-tête et une feuille plein écran.
-• Graphies voisines : Hanukkah, Chanukah, Kipour, Shema…
-• Onglets des outils réunis dans une seule bande.
+Navigation et confort
+• Graphies voisines dans la recherche : Hanukkah, Chanukah, Kipour, Shema…
 • Réglages : raccourci vers la simulation de moment.
 • Fenêtre « Nouvelle mise à jour » sur iPhone.
-
-iPad
-• Largeur commune des pages et grille adaptative sur grand écran.
-• Chabbat et Semaine des Zmanim en deux colonnes.
-
-Accueil
-• La prochaine fête inclut les jeûnes.
-• Section « Reprendre » retirée.
+• Corrections et nombreuses améliorations.
 
 TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre rav.
 
