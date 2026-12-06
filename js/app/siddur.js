@@ -317,7 +317,7 @@ const SD_RAYONS = [
         { key: 'g:haggada', he: 'הגדה', group: 'haggada' },
         { key: 'g:tikoun-chavouot', he: 'תיקון ליל שבועות', group: 'tikoun-chavouot' },
         { key: 'g:azharot', he: 'אזהרות', group: 'azharot' },
-        { key: 'x:hanouka', he: 'חנוכה', title: 'Hanouka', ids: ['hanouka-allumage', 'hanouka-maoz-tsour', 'hanouka-chacharit', 'hanouka-zemer-chabbat'] },
+        { key: 'x:hanouka', he: 'חנוכה', title: 'Hanouka', ids: ['hanouka-allumage', 'hanouka-maoz-tsour', 'hanouka-yoshev-besseter', 'hanouka-chacharit', 'hanouka-zemer-chabbat'] },
         { key: 'x:pourim', he: 'פורים', title: 'Pourim', ids: ['pourim-zakhor', 'pourim-meguila', 'pourim-chochanat-yaakov', 'pourim-jour', 'pourim-qerovets'] },
         { key: 't:esther', he: 'אסתר', tanakh: 'esther', title: 'Méguilat Esther', desc: 'Dans le Tanakh : le texte, la traduction française, les résumés et le défilement automatique' },
         { key: 'x:nissan', he: 'ניסן', title: 'Nissan', ids: ['nissan-ilanot', 'nissan-etude'] },
