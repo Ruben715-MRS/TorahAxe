@@ -3450,11 +3450,15 @@ function sdRenderSection(section) {
     // Le psaume du jour : celui du jour (et ceux des jours particuliers) en bloc « Aujourd'hui », les autres repliés.
     const psalmDay = /chir-chel-yom/.test(section.id);
     let tahanCtrl = false;
+    // Minha les jours sans Tahanoun (fêtes, Hanouka, Roch 'Hodech, veille de ces jours…) : le Vidouï et le Tahanoun, jusqu'au Kaddich qui suit, ne se disent pas.
+    // On les saute (ils ne sont pas affichés) ; le Kaddich et ce qui vient après restent.
+    const tahanEnd = section.id === 'minha-vidoui' && sdMinhaNoTahanoun(sdCtx) ? bares.findIndex(b => /^ואומר החזן קדיש/.test(b)) : -1;
     let i = 0;
     // Le Chéma (séfarade) : la longue consigne d'intention est remplacée par un dépliant de halakha, à la même place.
     const chemaAt = sdRite() === 'sefarade' && typeof SiddurHalakhaData !== 'undefined' && /^(arvit-chema|chabbat-arvit-chema|chabbat-ch-chema|chacharit-chema)$/.test(section.id) ? bares.findIndex(b => /^יאמר הקריאת שמע באימה/.test(b)) : -1;
     while (i < trees.length) {
         if (i === chemaAt) { out.appendChild(sdHalakhaCard(SiddurHalakhaData.CHEMA)); i++; continue; }
+        if (i < tahanEnd) { i++; continue; }             // Minha sans Tahanoun : pas de Vidouï ni de Tahanoun
         if (prof.hidden.has(i)) { i++; continue; }       // la version de l'autre profil
         if (i === 0 && banner) { box.appendChild(sdBannerEl(banner)); i++; continue; }
         if (tahan && !tahanCtrl && !(section.id === 'minha-vidoui' && sdMinhaNoTahanoun(sdCtx))) { tahanCtrl = true; box.appendChild(sdTahanounControls()); }
