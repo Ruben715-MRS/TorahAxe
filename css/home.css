@@ -552,6 +552,9 @@ div.home-card:active { background: var(--surface); }
 .home-card.home-fast-card.home-td-card { color: #f8f1fb; border-color: #4a2160; background: linear-gradient(160deg, #6d3b8a, #34163f); }
 .home-td-card small, .home-td-card .home-card-visual { color: #e3d0ee; }
 .home-td-card .rh-ring .fast-ring-fill { stroke: #f0c75e; }
+.home-card.home-fast-card.home-souccot-card { color: #f7faef; border-color: #3d4f14; background: linear-gradient(160deg, #6f8a2e, #34460f); }
+.home-souccot-card small, .home-souccot-card .home-card-visual { color: #e3ecc8; }
+.home-souccot-card .souccot-ring .fast-ring-fill { stroke: #f2d36b; }
 .home-card.home-fast-card.home-bhm-card { color: #f6f1ec; border-color: #3b2f27; background: linear-gradient(160deg, #6b5a4c, #2f2620); }
 .home-bhm-card small, .home-bhm-card .home-card-visual { color: #e2d6cb; }
 .home-bhm-card .bhm-ring .fast-ring-fill { stroke: #d9b98a; }
