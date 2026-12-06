@@ -456,3 +456,11 @@
 }
 .sd-content[data-font="frank"] .sd-pronunciation-mark { font-family: 'TorahAxe Acher', var(--sd-font); }
 [data-weekday-seg], [data-weekday-seg] * { -webkit-user-select: text; user-select: text; }
+
+/* Le titre de l'accueil tient toujours sur une seule ligne : il garde la place des boutons ronds (retour, à propos) de chaque côté, et rétrécit un peu sur un écran étroit. */
+#screen-tool-siddur > .header-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: clamp(18px, 6vw, 24px);
+}
