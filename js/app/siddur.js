@@ -3459,7 +3459,14 @@ function sdRenderSection(section) {
     const trimFrom = (sdView.trim || {})[section.id];
     if (Number.isInteger(trimFrom)) for (let k = trimFrom; k < section.segments.length; k++) prof.hidden.add(k);
     // À Hanouka, on ne dit pas « Berikh shmeh » avant la sortie du rouleau (règle du livre, Hanouka : Chaharit) : masqué (Roch 'Hodech et Hanouka). **À relire par un rav.**
-    if (sdCtx && sdCtx.flags.hanukkah && !sdPrefs.all && SiddurCore.parseRangeId(section.id).base === 'rh-hallel') section.segments.forEach((html, k) => { if (/^בריך שמה דמארי עלמא/.test(SiddurCore.stripNiqqud(SiddurCore.plain(SiddurCore.parse(html))).replace(/\s+/g, ' ').trim())) prof.hidden.add(k); });
+    // Après le Hallel, Hanouka seul (sans Roch 'Hodech) : demi-Kaddich seulement (consigne du livre : « ובחנוכה אומר רק חצי קדיש ») ; on cache Titqabal, Yéhé chlama et Ossé chalom.
+    if (sdCtx && sdCtx.flags.hanukkah && !sdPrefs.all && SiddurCore.parseRangeId(section.id).base === 'rh-hallel') {
+        const halfKaddich = !sdCtx.flags.rc;
+        section.segments.forEach((html, k) => {
+            const b = SiddurCore.stripNiqqud(SiddurCore.plain(SiddurCore.parse(html))).replace(/\s+/g, ' ').trim();
+            if (/^בריך שמה דמארי עלמא/.test(b) || (halfKaddich && /^(תתקבל צלותנא|יהא שלמא רבא|עושה שלום במרומיו)/.test(b))) prof.hidden.add(k);
+        });
+    }
     // Birkhot haChahar : la consigne « On enchaîne Elohaï nechama à Acher yatsar » n'a rien à faire dans la lecture ; on la masque (les indices du livre ne bougent pas).
     if (section.id === 'birkhot-hachahar') section.segments.forEach((html, k) => { if (/^\s*יסמוך ברכת אלהי נצור/.test(SiddurCore.stripNiqqud(SiddurCore.plain(SiddurCore.parse(html))))) prof.hidden.add(k); });
     const trees = prof.segments.map(html => SiddurCore.analyseSegment(html, counter));
@@ -3689,7 +3696,8 @@ function sdRenderSection(section) {
             const tm = sdTahanounMinyan(bares, i);
             if (tm) { sdAppendSegs(out, i, tm.to, bares, byHeader, seg, true); i = tm.to + 1; continue; }
         }
-        const kEnd = !byHeader[i] && out === box ? sdKaddichEnd(bares, i, byHeader) : -1;
+        let kEnd = !byHeader[i] && out === box ? sdKaddichEnd(bares, i, byHeader) : -1;
+        for (let k = i + 1; k <= kEnd; k++) if (prof.hidden.has(k)) { kEnd = k - 1; break; }       // la fin du Kaddich masquée (demi-Kaddich à Hanouka) n'entre pas dans le bloc
         if (kEnd >= 0) { const kb = sdMinyanBox('Kaddich'); for (let k = i; k <= kEnd; k++) kb.appendChild(seg(k)); out.appendChild(kb); i = kEnd + 1; continue; }
         const mt = sdMonThuBlock(section.id, bares, i);
         if (mt) {

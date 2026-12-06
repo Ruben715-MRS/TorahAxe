@@ -84,14 +84,7 @@ function korChips(options, current, onPick, ariaLabel) {
 function korRender() {
     const tabs = toolEl('tool-korbanot-tabs');
     toolClear(tabs);
-    KOR_TABS.forEach(id => {
-        const btn = korNode('button', 'tool-history-chip', t('tools.korbanot_tab_' + id));
-        btn.type = 'button';
-        btn.id = 'tool-korbanot-tab-' + id;
-        btn.setAttribute('aria-pressed', id === korTab ? 'true' : 'false');
-        btn.onclick = () => korPick(id);
-        tabs.appendChild(btn);
-    });
+    toolTabs(tabs, KOR_TABS.map(id => ({ id: id, label: t('tools.korbanot_tab_' + id), btnId: 'tool-korbanot-tab-' + id })), korTab, korPick);
     const body = toolEl('tool-korbanot-body');
     toolClear(body);
     body.appendChild(korNode('p', 'tool-small', t('tools.korbanot_lead_' + korTab)));

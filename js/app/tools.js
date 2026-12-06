@@ -26,6 +26,78 @@ function toolClear(node) {
     while (node.firstChild) node.removeChild(node.firstChild);
 }
 
+// --- Les onglets d'un écran ----------------------------------------------------------------------------
+// Un seul habillage pour tous les écrans : la bande segmentée de « Classer par » (Bibliothèque), qui occupe
+// toujours toute la largeur. 2 à 4 onglets tiennent sur une rangée (l'icône au-dessus du nom), 5 se rangent
+// en 3 + 2 et 6 en 3 + 3, sans trou à droite. Au-delà de TOOL_TABS_MAX, la bande céderait la place à un mur
+// de boutons : on passe au menu déroulant, comme pour les listes des Commandements.
+// `items` : [{ id, label, icon?, btnId? }] ; `onPick(id)` est appelé quand on choisit un autre onglet.
+const TOOL_TABS_MAX = 6;
+function toolTabs(box, items, activeId, onPick) {
+    toolClear(box);
+    box.classList.remove('tool-history-chips');
+    box.classList.add('tool-tabs');
+    const withIcons = items.some(item => item.icon);
+    box.classList.toggle('is-stack', withIcons && items.length <= 4);
+    box.classList.toggle('is-menu', items.length > TOOL_TABS_MAX);
+    box.dataset.n = String(items.length);
+    if (items.length > TOOL_TABS_MAX) {
+        const pick = document.createElement('select');
+        pick.className = 'tool-input tool-tabs-select';
+        if (box.id) pick.id = box.id + '-select';
+        pick.setAttribute('aria-label', box.getAttribute('aria-label') || '');
+        items.forEach(item => {
+            const option = document.createElement('option');
+            option.value = item.id;
+            option.textContent = (item.icon ? item.icon + ' ' : '') + item.label;
+            option.selected = item.id === activeId;
+            pick.appendChild(option);
+        });
+        pick.onchange = () => onPick(pick.value);
+        box.appendChild(pick);
+        return;
+    }
+    items.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tool-tab';
+        if (item.btnId) btn.id = item.btnId;
+        btn.setAttribute('aria-pressed', item.id === activeId ? 'true' : 'false');
+        if (item.icon) {
+            const icon = document.createElement('span');
+            icon.className = 'tool-tab-icon';
+            icon.setAttribute('aria-hidden', 'true');
+            icon.textContent = item.icon;
+            btn.appendChild(icon);
+        }
+        const label = document.createElement('span');
+        label.className = 'tool-tab-label';
+        label.textContent = item.label;
+        btn.appendChild(label);
+        btn.onclick = () => { if (item.id !== activeId) onPick(item.id); };
+        box.appendChild(btn);
+    });
+}
+
+// Les sous-onglets, à l'intérieur d'un onglet (ex. la cour / le Tabernacle / le camp) : des mots soulignés,
+// pour qu'on ne les confonde pas avec la bande du dessus. Mêmes arguments que toolTabs.
+function toolSubTabs(box, items, activeId, onPick) {
+    toolClear(box);
+    box.classList.remove('tool-history-chips');
+    box.classList.add('tool-subtabs');
+    if (!box.getAttribute('role')) box.setAttribute('role', 'group');
+    items.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tool-subtab';
+        if (item.btnId) btn.id = item.btnId;
+        btn.setAttribute('aria-pressed', item.id === activeId ? 'true' : 'false');
+        btn.textContent = item.label;
+        btn.onclick = () => { if (item.id !== activeId) onPick(item.id); };
+        box.appendChild(btn);
+    });
+}
+
 // Une ligne de résultat : un titre, la valeur, une remarque, et la règle repliable.
 function toolRow(container, row) {
     const el = document.createElement('div');

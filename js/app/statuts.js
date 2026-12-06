@@ -50,14 +50,7 @@ function staHebrewName(id, form) {
 function staRender() {
     const tabs = toolEl('tool-statuts-tabs');
     toolClear(tabs);
-    STA_TABS.forEach(id => {
-        const btn = staNode('button', 'tool-history-chip', t('tools.statuts_tab_' + id));
-        btn.type = 'button';
-        btn.id = 'tool-statuts-tab-' + id;
-        btn.setAttribute('aria-pressed', id === staTab ? 'true' : 'false');
-        btn.onclick = () => staPick(id);
-        tabs.appendChild(btn);
-    });
+    toolTabs(tabs, STA_TABS.map(id => ({ id: id, label: t('tools.statuts_tab_' + id), btnId: 'tool-statuts-tab-' + id })), staTab, staPick);
     const body = toolEl('tool-statuts-body');
     toolClear(body);
     body.appendChild(staNode('p', 'tool-small', t('tools.statuts_lead_' + staTab)));

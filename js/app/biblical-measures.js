@@ -40,21 +40,12 @@ function toolMeasuresInit() {
     if (fr && he) { fr.setAttribute('aria-pressed', measuresHe ? 'false' : 'true'); he.setAttribute('aria-pressed', measuresHe ? 'true' : 'false'); }
     const tabs = toolEl('tool-measures-tabs');
     toolClear(tabs);
-    MEASURES_TABS.forEach(tab => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'tool-history-chip';
-        btn.id = 'tool-measures-tab-' + tab.id;
-        btn.setAttribute('aria-pressed', tab.id === measuresTab ? 'true' : 'false');
-        btn.textContent = tab.icon + ' ' + t('tools.measures_tab_' + tab.id);
-        btn.onclick = () => {
-            measuresTab = tab.id;
-            // L'avis choisi reste le même d'une famille à l'autre, sauf s'il n'existe pas dans la nouvelle (ex. 'Hazon Ich pour les monnaies).
-            const ops = MeasuresCore.CATEGORIES[tab.id] ? MeasuresCore.CATEGORIES[tab.id].opinions : [];
-            if (ops.length && ops.indexOf(measuresOpinion) < 0) measuresOpinion = ops[0];
-            toolMeasuresInit();
-        };
-        tabs.appendChild(btn);
+    toolTabs(tabs, MEASURES_TABS.map(tab => ({ id: tab.id, icon: tab.icon, label: t('tools.measures_tab_' + tab.id), btnId: 'tool-measures-tab-' + tab.id })), measuresTab, id => {
+        measuresTab = id;
+        // L'avis choisi reste le même d'une famille à l'autre, sauf s'il n'existe pas dans la nouvelle (ex. 'Hazon Ich pour les monnaies).
+        const ops = MeasuresCore.CATEGORIES[id] ? MeasuresCore.CATEGORIES[id].opinions : [];
+        if (ops.length && ops.indexOf(measuresOpinion) < 0) measuresOpinion = ops[0];
+        toolMeasuresInit();
     });
     toolMeasuresRender();
 }
