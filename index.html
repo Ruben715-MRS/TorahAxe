@@ -254,10 +254,13 @@
         <h2 class="header-title" data-i18n="tools.library_title">Bibliothèque juive</h2>
         <p class="modes-header-subtitle" data-i18n="tools.library_intro">Les grandes œuvres de la tradition juive après la Bible, de la Michna à nos jours : codes, commentaires, midrachim, Moussar, Hassidout. L'auteur, la date, le lieu, ce que c'est. Touchez une œuvre pour sa fiche. Dates approximatives (« vers »), attributions traditionnelles et œuvres datées par la vie de leur auteur sont signalées.</p>
         <div class="tool-panel">
-            <input type="search" id="tool-lib-search" class="tool-input" autocomplete="off" placeholder="Chercher une œuvre ou un auteur" aria-label="Chercher une œuvre ou un auteur" data-i18n-attr="placeholder:tools.library_search;aria-label:tools.library_search">
-            <div class="ben-rites lib-modes" id="tool-lib-modes" role="group" aria-label="Classer par" data-i18n-attr="aria-label:tools.library_modes_aria"></div>
-            <div class="tool-history-chips is-scroll" id="tool-lib-filters" role="group" aria-label="Filtrer" data-i18n-attr="aria-label:tools.library_filters_aria"></div>
-            <div class="tool-history-chips hidden" id="tool-lib-author"></div>
+            <!-- Recherche, classement et filtres : sur iPad, un volet à gauche de la frise (css/style.css, .lib-side) ; ailleurs, le conteneur est transparent. -->
+            <div class="lib-side">
+                <input type="search" id="tool-lib-search" class="tool-input" autocomplete="off" placeholder="Chercher une œuvre ou un auteur" aria-label="Chercher une œuvre ou un auteur" data-i18n-attr="placeholder:tools.library_search;aria-label:tools.library_search">
+                <div class="ben-rites lib-modes" id="tool-lib-modes" role="group" aria-label="Classer par" data-i18n-attr="aria-label:tools.library_modes_aria"></div>
+                <div class="tool-history-chips is-scroll" id="tool-lib-filters" role="group" aria-label="Filtrer" data-i18n-attr="aria-label:tools.library_filters_aria"></div>
+                <div class="tool-history-chips hidden" id="tool-lib-author"></div>
+            </div>
             <p class="tool-small" id="tool-lib-count" aria-live="polite"></p>
             <div id="tool-lib-list" class="lib-list"></div>
         </div>
@@ -272,16 +275,19 @@
             <div id="tool-kev-filters" class="kev-filters" role="group" aria-label="Filtrer les maîtres" data-i18n-attr="aria-label:tools.kevarim_filters_aria"></div>
             <p class="tool-msg" id="tool-kev-status" role="status"></p>
             <p class="tool-small kev-count" id="tool-kev-count" aria-live="polite"></p>
-            <div class="kev-map-tools">
-                <div class="kev-map-views" id="tool-kev-views" role="group" aria-label="Choisir une vue" data-i18n-attr="aria-label:tools.kevarim_views_aria"></div>
-                <button type="button" class="kev-map-pill" id="tool-kev-borders" aria-pressed="false" onclick="kevToggleBorders(this.getAttribute('aria-pressed') !== 'true')" data-i18n="tools.kevarim_borders_short">Frontières</button>
+            <!-- La carte et ses commandes : en paysage sur iPad, une colonne à gauche (css/style.css, .kev-side) ; ailleurs, le conteneur est transparent. -->
+            <div class="kev-side">
+                <div class="kev-map-tools">
+                    <div class="kev-map-views" id="tool-kev-views" role="group" aria-label="Choisir une vue" data-i18n-attr="aria-label:tools.kevarim_views_aria"></div>
+                    <button type="button" class="kev-map-pill" id="tool-kev-borders" aria-pressed="false" onclick="kevToggleBorders(this.getAttribute('aria-pressed') !== 'true')" data-i18n="tools.kevarim_borders_short">Frontières</button>
+                </div>
+                <div class="kev-map-wrap">
+                    <div id="tool-kev-map" class="tool-countries-map kev-map" role="application" aria-label="Planisphère des tombeaux des grands maîtres" data-i18n-attr="aria-label:tools.kevarim_map_label"></div>
+                    <div id="tool-kev-labels" class="kev-labels" aria-hidden="true"></div>
+                    <div class="kev-legend" id="tool-kev-legend" role="list" aria-label="Couleur des points : statut du tombeau" data-i18n-attr="aria-label:tools.kevarim_legend_aria"></div>
+                </div>
+                <p class="tool-small tool-countries-credit" data-i18n="tools.kevarim_credit">Fond de carte : Natural Earth (domaine public).</p>
             </div>
-            <div class="kev-map-wrap">
-                <div id="tool-kev-map" class="tool-countries-map kev-map" role="application" aria-label="Planisphère des tombeaux des grands maîtres" data-i18n-attr="aria-label:tools.kevarim_map_label"></div>
-                <div id="tool-kev-labels" class="kev-labels" aria-hidden="true"></div>
-                <div class="kev-legend" id="tool-kev-legend" role="list" aria-label="Couleur des points : statut du tombeau" data-i18n-attr="aria-label:tools.kevarim_legend_aria"></div>
-            </div>
-            <p class="tool-small tool-countries-credit" data-i18n="tools.kevarim_credit">Fond de carte : Natural Earth (domaine public).</p>
             <div class="tool-result tool-countries-fiche" id="tool-kev-fiche" role="region" aria-live="polite" aria-label="Fiche du maître" data-i18n-attr="aria-label:tools.kevarim_fiche_label"></div>
             <div class="kev-list-head">
                 <h3 class="kev-list-title" id="tool-kev-list-title"></h3>

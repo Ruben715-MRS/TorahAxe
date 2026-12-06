@@ -19508,9 +19508,31 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 #screen-tool-genealogy .gen-sizer { margin-bottom: calc(var(--sab) + 96px); }
 #screen-tool-genealogy .gen-lines-scroll { padding-bottom: calc(var(--sab) + 96px); }
 
-/* Grands écrans : les Tombeaux et la Bibliothèque prennent la largeur commune des pages (--page-max, css/home.css) ; les autres outils gardent 520 px. */
+/* Grands écrans : les Tombeaux et la Bibliothèque prennent la largeur commune des pages (--page-max, css/home.css) ; les autres outils gardent 520 px.
+   .kev-side (la carte) et .lib-side (recherche, classement, filtres) sont transparents sur iPhone : l'ordre de l'écran ne change pas. */
 #screen-tool-kevarim .tool-panel, #screen-tool-library .tool-panel { max-width: var(--page-max, 520px); }
+.kev-side, .lib-side { display: contents; }
 @media (min-width: 700px) {
     #screen-tool-kevarim .modes-header-subtitle, #screen-tool-library .modes-header-subtitle { max-width: min(900px, 100%); margin-inline: auto; }
     .kev-map { height: min(62vh, 760px); }
+    /* Tombeaux, iPad portrait : la carte en grand, la liste sur deux colonnes. */
+    #tool-kev-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    /* Bibliothèque : le volet de choix à gauche, la frise à droite. */
+    #screen-tool-library .tool-panel { display: grid; grid-template-columns: 250px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 28px; row-gap: 12px; align-items: start; }
+    #screen-tool-library .lib-side { display: flex; flex-direction: column; gap: 12px; grid-column: 1; grid-row: 1 / span 2; position: sticky; top: 0; }
+    #screen-tool-library .tool-panel > :not(.lib-side) { grid-column: 2; }
+    .lib-side .lib-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lib-side .tool-history-chips, .lib-side .tool-history-chips.is-scroll { flex-direction: column; flex-wrap: nowrap; align-items: stretch; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+    .lib-side .tool-history-chip, .lib-side .tool-history-chips.is-scroll .tool-history-chip { white-space: normal; text-align: start; }
+}
+@media (min-width: 1200px) {
+    /* Tombeaux, iPad paysage : la carte à gauche, sur toute la hauteur ; la recherche, la fiche et la liste à droite.
+       Une seule rangée flexible (la liste) absorbe la hauteur de la carte : les éléments de droite restent serrés. */
+    #screen-tool-kevarim .tool-panel { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); grid-template-rows: repeat(7, auto) 1fr; column-gap: 24px; row-gap: 0; align-items: start; }
+    #screen-tool-kevarim .tool-panel > :not(.kev-side) { grid-column: 2; margin-bottom: 12px; }
+    #screen-tool-kevarim .tool-panel > #tool-kev-list { grid-row: 8; }
+    #screen-tool-kevarim .kev-side { display: flex; flex-direction: column; grid-column: 1; grid-row: 1 / span 8; position: sticky; top: 0; }
+    #screen-tool-kevarim .kev-side .kev-map { height: calc(100vh - 240px); min-height: 420px; }
+    #tool-kev-list { grid-template-columns: minmax(0, 1fr); }
+    #screen-tool-library .tool-panel { grid-template-columns: 280px minmax(0, 1fr); }
 }

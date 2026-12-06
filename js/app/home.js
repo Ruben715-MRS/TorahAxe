@@ -121,6 +121,15 @@ let homeQuery = '';
 const homeScroll = {};
 // Garder les volets ouverts lors des mises à jour de la date, des données ou de l'heure.
 const homeDisclosures = {};
+
+// --- Grands écrans : 1 colonne sur iPhone, 2 sur iPad en portrait, 3 en paysage (mêmes seuils que --page-max, css/home.css). ---
+const HOME_WIDE = typeof window !== 'undefined' && window.matchMedia
+    ? [window.matchMedia('(min-width: 700px)'), window.matchMedia('(min-width: 1200px)')]
+    : [];
+function homeColumnsCount() {
+    if (HOME_WIDE[1] && HOME_WIDE[1].matches) return 3;
+    return HOME_WIDE[0] && HOME_WIDE[0].matches ? 2 : 1;
+}
 let homeCountdownState = null;
 let homeSchedulePosition = null;
 let homeParasha = null;        // { calendar, parashot } une fois chargés
@@ -154,7 +163,8 @@ function homeIcon(name) {
 function homeDisclosure(id, title, icon, description) {
     const details = hEl('details', 'home-disclosure');
     details.id = 'home-disclosure-' + id;
-    details.open = !!homeDisclosures[id];
+    // Sur iPad, la place ne manque pas : l'étude du jour (et, en paysage, les jeux) s'ouvre d'elle-même, tant qu'on ne l'a pas refermée.
+    details.open = id in homeDisclosures ? !!homeDisclosures[id] : homeColumnsCount() >= (id === 'games' ? 3 : 2);
     const summary = hEl('summary');
     if (icon) summary.appendChild(homeIcon(icon));
     const text = hEl('span', 'home-summary-text');
@@ -192,6 +202,8 @@ function homeInit() {
     // reconstruction de l'accueil, pour garder le focus et les volets ouverts.
     setInterval(homeCountdownTick, 1000);
     window.addEventListener('resize', () => homeScheduleEdges(document.querySelector('.home-schedule .home-times')));
+    // On tourne l'iPad (ou on redimensionne la fenêtre) : l'accueil se recompose en 1, 2 ou 3 colonnes.
+    HOME_WIDE.forEach(m => m.addEventListener('change', () => { if (homeVisible()) homeRender(true); }));
     document.addEventListener('visibilitychange', () => {
         if (!document.hidden && homeVisible() && homeTab === 'today') homeRender(true);
     });
@@ -230,10 +242,47 @@ function homeRender(keepScroll) {
         if (b) b.setAttribute('aria-selected', tab.id === homeTab ? 'true' : 'false');
     });
     pane.setAttribute('aria-labelledby', 'home-tab-' + homeTab);
-    if (homeTab === 'today') homeRenderToday(content);
+    if (homeTab === 'today') { homeRenderToday(content); homeArrangeToday(content); }
     else homeRenderBrowse(content);
     pane.scrollTop = top;
     if (typing) { const input = document.getElementById('home-search-input'); if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); } }
+}
+
+// « Aujourd'hui » sur iPad : les blocs, une fois construits, sont rangés en colonnes selon leur rôle (sur iPhone, rien ne bouge).
+//  - le moment : la prière (et la mention de voyage), les horaires ;
+//  - la journée : paracha, fête, jeûne, Omer… (tout ce qui vient entre les horaires et l'étude) ;
+//  - l'étude du jour ; puis la suite (hilloulot, Le Chemin, les jeux…).
+// Paysage : moment | journée et suite | étude. Portrait : prière et journée | horaires, étude et suite.
+function homeArrangeToday(content) {
+    let n = homeColumnsCount();
+    if (n < 2) return;
+    const kids = Array.from(content.children);
+    const head = kids.find(k => k.classList.contains('home-header'));
+    const hero = kids.find(k => k.classList.contains('home-hero'));
+    const sched = kids.find(k => k.classList.contains('home-schedule'));
+    const study = kids.find(k => k.classList.contains('home-study'));
+    if (!hero) return;
+    const iMoment = Math.max(kids.indexOf(hero), sched ? kids.indexOf(sched) : -1);
+    const iStudy = study ? kids.indexOf(study) : kids.length;
+    const moment = kids.filter((k, i) => k !== head && k !== sched && i <= iMoment);
+    const day = kids.filter((k, i) => i > iMoment && i < iStudy);
+    const more = kids.filter((k, i) => i > iStudy);
+    if (!study) n = 2;
+    const cols = hEl('div', 'home-cols c' + n);
+    const col = (blocks) => {
+        const c = hEl('div', 'home-col');
+        blocks.forEach(b => { if (b) c.appendChild(b); });
+        cols.appendChild(c);
+    };
+    if (n === 3) {
+        col(moment.concat(sched));
+        col(day.concat(more));
+        col([study]);
+    } else {
+        col(moment.concat(day));
+        col([sched, study].concat(more));
+    }
+    content.appendChild(cols);
 }
 
 // --- En-tête et briques communes ---------------------------------------------------------------------------------------------------------

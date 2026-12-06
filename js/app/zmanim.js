@@ -167,6 +167,28 @@ let zmHaftarotLoading = false;
 let zmPlaceReturn = null;    // choix du lieu depuis l'accueil : retourner à cet écran après validation
 try { zmExplain = localStorage.getItem('zmanimExplain') === '1'; } catch (e) { /* stockage indisponible : explications au toucher */ }
 
+// iPad : la vue Jour se partage en deux (zmSplitDay). On tourne l'iPad : l'écran se recompose, s'il est ouvert.
+const ZM_WIDE = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(min-width: 700px)') : null;
+if (ZM_WIDE) ZM_WIDE.addEventListener('change', () => {
+    const screen = document.getElementById('screen-tool-zmanim');
+    if (screen && !screen.classList.contains('hidden')) zmRender(true);
+});
+
+// Vue Jour sur iPad : à gauche le soleil, la date, les vues et les repères du jour ; à droite la liste des horaires et les notes.
+// Sur iPhone, rien ne bouge (l'ordre de l'écran reste celui de zmRender).
+function zmSplitDay(body) {
+    if (!ZM_WIDE || !ZM_WIDE.matches || !body.classList.contains('zm-day-view')) return;
+    const list = body.querySelector(':scope > .zm-list');
+    if (!list) return;
+    const kids = Array.from(body.children);
+    const iList = kids.indexOf(list);
+    const side = zmEl('div', 'zm-side');
+    const main = zmEl('div', 'zm-main');
+    kids.forEach((k, i) => (i < iList || k.classList.contains('zm-day-extra') ? side : main).appendChild(k));
+    body.append(side, main);
+    body.classList.add('zm-split');
+}
+
 function toolZmanimInit() {
     zmPlaceReturn = null;
     zmLoad();
@@ -253,6 +275,8 @@ function zmRender(keepScroll) {
         note.appendChild(zmEl('p', 'zm-info-full', t('tools.zm_disclaimer')));
         body.appendChild(note);
     } else body.appendChild(zmEl('p', 'tool-small zm-disclaimer', t('tools.zm_disclaimer')));
+    body.classList.remove('zm-split');
+    zmSplitDay(body);
     if (keepScroll && scroller) scroller.scrollTop = top;
 }
 
