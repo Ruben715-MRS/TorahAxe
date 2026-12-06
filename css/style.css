@@ -19379,6 +19379,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .let-cell.is-small.is-cursive { font-size: calc(32px * var(--cursive-scale)); }
 .let-tile.is-cursive.is-letter { font-size: calc(40px * var(--cursive-scale)); }
 .let-word.is-cursive { font-size: calc(64px * var(--cursive-scale)); }
+#letgame-board .let-cell.is-cursive { font-size: calc(44px * var(--cursive-scale)); }
 .let-lesson-letters.is-cursive { font-size: calc(22px * var(--cursive-scale)); letter-spacing: .06em; }
 .let-tile.is-cursive { background: var(--surface-2); }
 .let-rashi-pair .let-big.is-cursive { font-size: calc(96px * var(--cursive-scale)); }

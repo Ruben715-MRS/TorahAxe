@@ -113,10 +113,10 @@ test('jeu : manches d\'intrus (une seule case différente, une lettre qui ressem
     L.MODES.forEach(mode => L.LEVELS.forEach(level => {
         const g = L.createGame({ mode, level, rng: seeded(7) });
         assert.ok(g.questions.length >= 5, mode + '/' + level);
-        if (['syllabes', 'rachi', 'mots'].includes(mode)) return;
+        if (['syllabes', 'rachi', 'manuscrit', 'mots'].includes(mode)) return;
         const pool = L.poolOf(level).map(l => l.ch);
         g.questions.forEach(q => {
-            if (['syllabes', 'rachi', 'mots'].includes(mode)) return;   // jouées à part, plus bas
+            if (['syllabes', 'rachi', 'manuscrit', 'mots'].includes(mode)) return;   // jouées à part, plus bas
             if (q.type === 'hunt') {
                 assert.ok(pool.includes(q.target));
                 q.cells.forEach(c => assert.ok(pool.includes(c)));
@@ -430,6 +430,31 @@ test('jeu Rachi : intrus parmi des formes voisines, paires forme Rachi / lettre 
     });
     g.questions.forEach(q => { assert.deepStrictEqual(L.answer(g, q.type === 'odd' ? q.answer : 1), ['right']); L.next(g); });
     assert.strictEqual(g.score, g.questions.length * 100);
+});
+
+test('jeu manuscrit : intrus parmi des formes voisines, paires forme manuscrite / lettre carrée', () => {
+    for (let seed = 1; seed <= 10; seed++) {
+        const g = L.createGame({ mode: 'manuscrit', rng: seeded(seed * 5) });
+        assert.ok(g.questions.length >= 6);
+        g.questions.forEach(q => {
+            assert.ok(q.rashi && q.cursive);
+            if (q.type === 'odd') {
+                assert.strictEqual(q.cells.length, L.ODD_SIZE);
+                assert.strictEqual(q.cells.filter(c => c === q.intruder).length, 1);
+                assert.strictEqual(q.cells[q.answer], q.intruder);
+                const grp = L.CURSIVE_GROUPS.filter(x => x.id === q.group)[0];
+                assert.ok(grp.letters.includes(q.base) && grp.letters.includes(q.intruder));
+            } else {
+                assert.strictEqual(q.items.length, L.PAIRS_SIZE);
+                assert.strictEqual(new Set(q.items.map(i => i.id)).size, L.PAIRS_SIZE);
+                q.items.forEach(i => assert.ok(i.cursive && L.CURSIVE.some(r => r.ch === i.he)));
+            }
+        });
+        g.questions.forEach(q => { assert.deepStrictEqual(L.answer(g, q.type === 'odd' ? q.answer : 1), ['right']); L.next(g); });
+        assert.strictEqual(g.score, g.questions.length * 100);
+    }
+    // Le jeu Rachi, lui, n'a aucune carte manuscrite.
+    L.createGame({ mode: 'rachi', rng: seeded(3) }).questions.forEach(q => assert.ok(!q.cursive && !(q.items || []).some(i => i.cursive)));
 });
 
 test('Rachi : les deux polices sont dans le dépôt avec leur licence ; l\'imprimée est celle par défaut, Noto est un réglage', () => {

@@ -629,11 +629,11 @@
     }
 
     // --- Les jeux --------------------------------------------------------------------------------------------------------------------------------
-    // Deux niveaux de lettres : les 18 premières (leçons 1 à 3) ou toutes (22 lettres et les 5 finales). Les modes « syllabes », « rachi » et « mots » ont leur propre matière et n'ont pas de niveau.
+    // Deux niveaux de lettres : les 18 premières (leçons 1 à 3) ou toutes (22 lettres et les 5 finales). Les modes « syllabes », « rachi », « manuscrit » et « mots » ont leur propre matière et n'ont pas de niveau.
     // Sept formats de manche : l'intrus (odd), les paires (pairs), la chasse à la lettre (hunt), écrire un mot au clavier (type, rtype : d'après un mot Rachi), assembler un mot syllabe par
     // syllabe (build) et la lecture éclair (flash).
     var LEVELS = ['debut', 'toutes'];
-    var MODES = ['all', 'paires', 'intrus', 'syllabes', 'rachi', 'mots'];
+    var MODES = ['all', 'paires', 'intrus', 'syllabes', 'rachi', 'manuscrit', 'mots'];
     var PAIRS_SIZE = 4;            // paires associées par manche
     var PAIRS_MAX_ERRORS = 2;      // au plus deux erreurs pour que la manche compte
     var ODD_SIZE = 12;             // cases d'une grille d'intrus
@@ -645,6 +645,7 @@
         intrus: ['odd', 'odd', 'odd', 'odd', 'odd', 'odd', 'odd', 'odd', 'odd', 'odd'],
         syllabes: ['odd', 'pairs', 'odd', 'odd', 'pairs', 'odd', 'pairs', 'odd'],
         rachi: ['odd', 'pairs', 'odd', 'odd', 'pairs', 'odd', 'pairs', 'odd'],
+        manuscrit: ['odd', 'pairs', 'odd', 'odd', 'pairs', 'odd', 'pairs', 'odd'],
         mots: ['type', 'build', 'flash', 'type', 'build', 'rtype', 'flash', 'rtype']
     };
 
@@ -684,24 +685,31 @@
         return { type: 'pairs', id: 'sp' + items.map(function (i) { return i.he; }).join(''), syl: true, items: items, options: [0, 1], answer: 0 };
     }
 
-    // Une grille d'intrus en écriture Rachi : une forme répétée onze fois, la forme voisine une fois.
-    function qRashiOdd(used, rng) {
+    // Une grille d'intrus en écriture Rachi (ou manuscrite, avec S = SCRIPT_CURSIVE) : une forme répétée onze fois, la forme voisine une fois.
+    function qRashiOdd(used, rng, S) {
+        S = S || SCRIPT_RASHI;
         var couples = [];
-        RASHI_GROUPS.forEach(function (g) { g.letters.forEach(function (a) { g.letters.forEach(function (b) { if (a !== b) couples.push({ base: a, odd: b, group: g }); }); }); });
+        S.groups.forEach(function (g) { g.letters.forEach(function (a) { g.letters.forEach(function (b) { if (a !== b) couples.push({ base: a, odd: b, group: g }); }); }); });
         var fresh = couples.filter(function (c) { return !used[c.base + c.odd]; });
         var c = Quiz.shuffle(fresh.length ? fresh : couples, rng)[0];
         used[c.base + c.odd] = true;
         var grid = oddCells(c.base, c.odd, ODD_SIZE, rng);
-        return { type: 'odd', rashi: true, id: 'ro' + c.base + c.odd + grid.index, base: c.base, intruder: c.odd, group: c.group.id, cells: grid.cells, options: grid.cells, answer: grid.index };
+        var q = { type: 'odd', rashi: true, id: (S === SCRIPT_CURSIVE ? 'co' : 'ro') + c.base + c.odd + grid.index, base: c.base, intruder: c.odd, group: c.group.id, cells: grid.cells, options: grid.cells, answer: grid.index };
+        if (S === SCRIPT_CURSIVE) q.cursive = true;
+        return q;
     }
 
-    // Une manche de paires en écriture Rachi : quatre formes Rachi à associer à leur lettre carrée.
-    function qRashiPairs(used, rng) {
-        var fresh = RASHI.filter(function (r) { return !used[r.ch]; });
-        var source = fresh.length >= PAIRS_SIZE ? fresh : RASHI;
+    // Une manche de paires en écriture Rachi (ou manuscrite) : quatre formes à associer à leur lettre carrée.
+    function qRashiPairs(used, rng, S) {
+        S = S || SCRIPT_RASHI;
+        var cursive = S === SCRIPT_CURSIVE;
+        var fresh = S.letters.filter(function (r) { return !used[r.ch]; });
+        var source = fresh.length >= PAIRS_SIZE ? fresh : S.letters;
         var chars = Quiz.shuffle(source, rng).slice(0, PAIRS_SIZE).map(function (r) { return r.ch; });
         chars.forEach(function (c) { used[c] = true; });
-        return { type: 'pairs', rashi: true, id: 'rp' + chars.join(''), items: rashiItems(chars), options: [0, 1], answer: 0 };
+        var q = { type: 'pairs', rashi: true, id: (cursive ? 'cp' : 'rp') + chars.join(''), items: rashiItems(chars, cursive), options: [0, 1], answer: 0 };
+        if (cursive) q.cursive = true;
+        return q;
     }
 
 
@@ -815,6 +823,7 @@
             var q;
             if (mode === 'syllabes') q = type === 'odd' ? qSylOdd(VOWEL_GROUPS, usedOdd, rite, rng) : qSylPairs(rite, rng);
             else if (mode === 'rachi') q = type === 'odd' ? qRashiOdd(usedOdd, rng) : qRashiPairs(usedPairs, rng);
+            else if (mode === 'manuscrit') q = type === 'odd' ? qRashiOdd(usedOdd, rng, SCRIPT_CURSIVE) : qRashiPairs(usedPairs, rng, SCRIPT_CURSIVE);
             else if (type === 'hunt') q = qHunt(pool, usedWords.hunt, rite, rng);
             else if (mode === 'mots') q = type === 'type' ? qType(usedWords.type, rite, rng) : type === 'rtype' ? qRashiType(usedWords.rtype, rite, rng) : type === 'build' ? qBuild(usedWords.build, rite, rng) : qFlash(usedWords.flash, rite, rng);
             else q = type === 'odd' ? qOdd(pool, usedOdd, rng) : qPairs(pool, usedPairs, rite, rng);

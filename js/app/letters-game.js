@@ -32,8 +32,8 @@ function letgameSetup() {
     QuizUI.chips('letgame', LettersCore.LEVELS.map(l => ({ id: l, label: t('letgame.level_' + l) })), letgameLevel, l => { letgameLevel = l; letgameSavePrefs(); letgameSetup(); }, 'modes');
     // Les deux rangées de boutons ont des identifiants à part : « mode » et « niveau ».
     document.querySelectorAll('#letgame-modes .tool-history-chip').forEach(b => { b.id = b.id.replace('-section-', '-level-'); });
-    // Les syllabes, l'écriture Rachi et les mots ont leur propre matière : pas de niveau de lettres à choisir.
-    document.getElementById('letgame-modes').classList.toggle('hidden', ['syllabes', 'rachi', 'mots'].indexOf(letgameMode) >= 0);
+    // Les syllabes, les écritures Rachi et manuscrite et les mots ont leur propre matière : pas de niveau de lettres à choisir.
+    document.getElementById('letgame-modes').classList.toggle('hidden', ['syllabes', 'rachi', 'manuscrit', 'mots'].indexOf(letgameMode) >= 0);
 }
 
 function letgameStart() {
@@ -48,7 +48,7 @@ function letgameRender() {
     const q = LettersCore.question(g);
     QuizUI.status('letgame', g);
     const rite = riteGet();
-    document.getElementById('letgame-question').textContent = q.type === 'hunt' ? t('letgame.ask_hunt', { name: q.name, n: q.targets.length }) : t('letgame.ask_' + q.type + (q.syl ? '_syl' : '') + (q.rashi ? '_rashi' : ''));
+    document.getElementById('letgame-question').textContent = q.type === 'hunt' ? t('letgame.ask_hunt', { name: q.name, n: q.targets.length }) : t('letgame.ask_' + q.type + (q.syl ? '_syl' : '') + (q.cursive ? '_cursive' : (q.rashi ? '_rashi' : '')));
     const board = document.getElementById('letgame-board');
     board.className = 'let-board';
     document.getElementById('letgame-feedback').classList.add('hidden');
@@ -72,7 +72,7 @@ function letgameRender() {
     } else if (q.type === 'hunt') {
         LettersUI.huntBoard(board, { cells: q.cells, targets: q.targets, onDone: errors => letgameAnswer(errors) });
     } else if (q.type === 'odd') {
-        LettersUI.oddBoard(board, { cells: q.cells, index: q.answer, rashi: !!q.rashi, onPick: i => letgameAnswer(i), quiet: true });
+        LettersUI.oddBoard(board, { cells: q.cells, index: q.answer, script: q.cursive ? 'cursive' : (q.rashi ? 'rashi' : ''), onPick: i => letgameAnswer(i), quiet: true });
     } else {
         LettersUI.pairsBoard(board, { items: q.items, onDone: errors => letgameAnswer(errors) });
     }
@@ -92,7 +92,7 @@ function letgameInfo(q, errors, extra) {
     if (q.type === 'flash') return { line: t('letgame.line_flash', { he: letgameHe(q.he), tr: q.tr, fr: q.fr }), note: q.how || '' };
     if (q.type === 'hunt') return { line: t(errors === 0 ? 'letgame.line_hunt_clean' : 'letgame.line_hunt_errors', { n: q.targets.length, e: errors }), note: '' };
     if (q.type === 'odd' && q.rashi) {
-        const group = LettersCore.RASHI_GROUPS.filter(x => x.id === q.group)[0];
+        const group = (q.cursive ? LettersCore.CURSIVE_GROUPS : LettersCore.RASHI_GROUPS).filter(x => x.id === q.group)[0];
         const base = LettersCore.nameOf(LettersCore.squareOf(q.base), rite);
         const odd = LettersCore.nameOf(LettersCore.squareOf(q.intruder), rite);
         return { line: t('letgame.line_odd', { base: base, odd: odd }), note: base + ' : ' + group.tips[q.base] + '. ' + odd + ' : ' + group.tips[q.intruder] + '.' };
