@@ -471,6 +471,41 @@ function sdCurrentService(prayerBase) {
 
 function sdCleanTitle(fr) { return fr.replace(/ \(jours de semaine\)/, ''); }
 
+// --- La recherche ----------------------------------------------------------------------------------------------------------------------------------
+const SD_SEARCH_MAX = 30;
+function sdSearchBox() {
+    const wrap = sdEl('div', 'sd-search');
+    const bar = sdEl('div', 'search-bar');
+    bar.appendChild(sdEl('span', 'search-bar-icon', '🔍'));
+    const input = sdEl('input', 'search-bar-input');
+    input.type = 'search';
+    input.id = 'sd-search-input';
+    input.autocomplete = 'off';
+    input.placeholder = 'Chercher une prière (Chéma, Hallel, Mezouza, שמע…)';
+    input.setAttribute('aria-label', 'Chercher une prière');
+    bar.appendChild(input);
+    wrap.appendChild(bar);
+    const results = sdEl('div', 'home-rows sd-search-results');
+    results.id = 'sd-search-results';
+    results.setAttribute('aria-live', 'polite');
+    wrap.appendChild(results);
+    input.oninput = () => sdSearchDraw(results, input.value);
+    return wrap;
+}
+function sdSearchDraw(box, query) {
+    toolClear(box);
+    if (!SiddurCore.searchKey(query)) return;
+    const hits = SiddurCore.searchSections(sdIndex.groups, query);
+    if (!hits.length) { box.appendChild(sdEl('p', 'sd-sheet-note', 'Aucune prière ne correspond à « ' + query.trim() + ' ».')); return; }
+    const rows = sdAllRows();
+    hits.slice(0, SD_SEARCH_MAX).forEach(h => {
+        // ouverte depuis un rayon (« Vie »…), la prière garde les onglets de ce rayon
+        const row = rows.filter(r => r.ids.length === 1 && r.ids[0] === h.id)[0];
+        box.appendChild(sdRowButton({ he: row ? row.he : sdShortHe(h.he), title: h.fr, desc: sdCleanTitle(h.groupFr) }, () => sdOpen([h.id], h.fr, null, row ? row.rayonCtx : null)));
+    });
+    if (hits.length > SD_SEARCH_MAX) box.appendChild(sdEl('p', 'sd-sheet-note', (hits.length - SD_SEARCH_MAX) + ' autres résultats : précisez la recherche.'));
+}
+
 // Une ligne de rayon, complétée d'après l'index : { key, he, title, ids, desc }.
 function sdRowInfo(row) {
     // Une ligne qui renvoie au Tanakh (les méguilot : leur texte n'est pas recopié dans le siddour, il y est complet).
@@ -990,6 +1025,9 @@ function sdRenderHome(body) {
         prayers.appendChild(b);
     });
     body.appendChild(prayers);
+
+    // La recherche d'une prière par son nom (les résultats s'affichent sous le champ, l'accueil n'est pas redessiné à chaque lettre).
+    body.appendChild(sdSearchBox());
 
     // Les raccourcis épinglés.
     body.appendChild(sdEl('h3', 'home-section-title', 'Mes raccourcis'));

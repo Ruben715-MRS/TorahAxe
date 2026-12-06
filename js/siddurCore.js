@@ -723,7 +723,37 @@
         return (groupSections || []).map(function (x) { return { id: x.id, fr: x.fr, he: x.he }; });
     }
 
+    // --- La recherche d'une prière par son nom ----------------------------------------------------------------------------------------------
+    // On cherche dans les titres (français et hébreu, sans voyelles ni accents) des sections et dans le nom de leur groupe. Chaque mot de la requête
+    // doit s'y trouver (dans n'importe quel ordre). Rang : titre qui commence par la requête, puis mot du titre qui la commence, puis le reste.
+    function searchKey(s) {
+        return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[œ]/g, 'oe').toLowerCase()
+            .replace(/[\u0591-\u05C7]/g, '').replace(/[\u05BE"״”“'’׳\-–()«»,.:;!?›]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+    function searchSections(groups, query, limit) {
+        var q = searchKey(query);
+        if (!q) return [];
+        var words = q.split(' ');
+        var out = [];
+        (groups || []).forEach(function (g) {
+            var gk = searchKey(g.fr);
+            (g.sections || []).forEach(function (sec) {
+                var title = searchKey(sec.fr), he = searchKey(sec.he);
+                var hay = ' ' + title + ' ' + he + ' ' + gk + ' ';
+                if (!words.every(function (w) { return hay.indexOf(w) !== -1; })) return;
+                var inTitle = ' ' + title + ' ' + he + ' ';
+                var rank = title.indexOf(q) === 0 ? 0
+                    : words.every(function (w) { return inTitle.indexOf(' ' + w) !== -1; }) ? 1
+                    : words.every(function (w) { return inTitle.indexOf(w) !== -1; }) ? 2 : 3;
+                out.push({ id: sec.id, fr: sec.fr, he: sec.he, group: g.id, groupFr: g.fr, rank: rank });
+            });
+        });
+        out.sort(function (x, y) { return x.rank - y.rank; });     // tri stable : l'ordre du livre à rang égal
+        return limit ? out.slice(0, limit) : out;
+    }
+
     return {
+        searchKey: searchKey, searchSections: searchSections,
         rayonSiblings: rayonSiblings, partsFor: partsFor,
         zimounRole: zimounRole, mcRowKind: mcRowKind, mcTables: mcTables, tahanounEnd: tahanounEnd,
         RC_SECTIONS: RC_SECTIONS, OCCASIONS: OCCASIONS, OCC_HE: OCC_HE, HALLEL_TAIL_FROM: HALLEL_TAIL_FROM, occasionsOf: occasionsOf, shabbatOccasionsOf: shabbatOccasionsOf, isRoshChodeshWeekday: isRoshChodeshWeekday, officeFor: officeFor,
