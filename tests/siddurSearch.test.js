@@ -3,6 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const S = require('../js/siddurCore.js');
+const SC = require('../js/searchCore.js');
 
 const INDEX = JSON.parse(fs.readFileSync(__dirname + '/../data/siddur/index.json', 'utf8'));
 const ids = (q) => S.searchSections(INDEX.groups, q).map(h => h.id);
@@ -45,4 +46,12 @@ test('le titre qui commence par la requête passe avant les correspondances par 
 test('la limite coupe la liste', () => {
     assert.ok(S.searchSections(INDEX.groups, 'a').length > 3);
     assert.strictEqual(S.searchSections(INDEX.groups, 'a', 3).length, 3);
+});
+
+test('avec les graphies voisines, « Chanukah » et « Hanukkah » trouvent les prières de Hanouka', () => {
+    const find = (q) => SC.searchAll(q, x => S.searchSections(INDEX.groups, x), h => h.id).map(h => h.id);
+    const ref = find('hanouka');
+    assert.ok(ref.length > 0);
+    assert.deepStrictEqual(find('chanukah').filter(id => ref.includes(id)).sort(), ref.slice().sort());
+    assert.ok(find('Hanukkah').includes(ref[0]));
 });

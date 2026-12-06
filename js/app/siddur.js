@@ -495,7 +495,7 @@ function sdSearchBox() {
 function sdSearchDraw(box, query) {
     toolClear(box);
     if (!SiddurCore.searchKey(query)) return;
-    const hits = SiddurCore.searchSections(sdIndex.groups, query);
+    const hits = SearchCore.searchAll(query, q => SiddurCore.searchSections(sdIndex.groups, q), h => h.id);   // avec les graphies voisines (Hanukkah, Chanukah…)
     if (!hits.length) { box.appendChild(sdEl('p', 'sd-sheet-note', 'Aucune prière ne correspond à « ' + query.trim() + ' ».')); return; }
     const rows = sdAllRows();
     hits.slice(0, SD_SEARCH_MAX).forEach(h => {
@@ -532,6 +532,11 @@ function sdRayonCtx(rayon) {
     if (!ids) return null;
     const rows = ids.map((id, i) => sdRowInfo(rayon.rows[i])).filter(Boolean);
     return rows.length > 1 ? { title: rayon.fr, ids: rows.map(r => r.ids[0]) } : null;
+}
+// La ligne de rayon (« Vie », « Bénédictions »…) d'une section seule, si elle en a une : { he, rayonCtx }. Sert à la recherche globale.
+function sdRowOfSection(id) {
+    if (!sdIndex) return null;
+    return sdAllRows().filter(r => r.ids.length === 1 && r.ids[0] === id)[0] || null;
 }
 function sdRowByKey(key) { return sdAllRows().filter(r => r.key === key)[0] || null; }
 
@@ -862,8 +867,8 @@ function openSiddurPrayer(groupId) {
     sdPending = { group: groupId };
     openTool('siddur', 'screen-main');
 }
-function openSiddurSections(ids, title, trim) {
-    sdPending = { ids: ids, title: title, trim: trim || {} };
+function openSiddurSections(ids, title, trim, rayon) {
+    sdPending = { ids: ids, title: title, trim: trim || {}, rayon: rayon || null };
     openTool('siddur', 'screen-main');
 }
 
