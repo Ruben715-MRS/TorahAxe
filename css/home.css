@@ -563,18 +563,36 @@ div.home-card:active { background: var(--surface); }
 .home-bhm-card small, .home-bhm-card .home-card-visual { color: #e2d6cb; }
 .home-bhm-card .bhm-ring .fast-ring-fill { stroke: #d9b98a; }
 
-/* --- Grands écrans (iPad) : la colonne s'élargit (--page-max), les listes passent sur deux puis trois colonnes. --- */
+/* --- Grands écrans (iPad) : la colonne s'élargit (--page-max) ; « Aujourd'hui » se range en colonnes (homeArrangeToday, js/app/home.js) ;
+   dans Étude, Explorer et Jouer, les lignes deviennent des cartes en grille. --- */
 @media (min-width: 700px) {
     .home-pane { padding-inline: 36px; }
-    .home-rows:has(> :nth-child(2)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .home-rows:has(> :nth-child(2)) .home-row + .home-row { border-top: 0; }
-    .home-rows:has(> :nth-child(2)) .home-row { border-bottom: 1px solid var(--border-soft); }
-    .home-rows:has(> :nth-child(2)) .home-row:nth-child(odd) { border-inline-end: 1px solid var(--border-soft); }
+    .home-title { font-size: 30px; }
+    .home-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+    .home-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    /* Les horaires : une carte, en grille de quatre, sans défilement. */
+    .home-col .home-schedule { margin: 0; padding: 14px 16px 12px; background: var(--surface); border: 1px solid var(--border-soft); border-radius: 18px; box-shadow: var(--card-shadow); }
+    .home-col .home-schedule-header { padding: 0 0 6px; }
+    .home-col .home-schedule .home-times { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 12px; overflow: visible; -webkit-mask-image: none; mask-image: none; padding-top: 10px; border-top: 1px solid var(--border-soft); }
+    .home-col .home-schedule .home-time { padding: 0 4px; }
+    .home-col .home-schedule .home-time:nth-child(4n+1) { border-inline-start: 0; }
+    .home-col .home-schedule .home-times b { font-size: 19px; }
+    .home-col .home-schedule .home-time.is-next { background: var(--selected-tint); border-radius: 10px; padding-block: 4px; }
+    .home-card-visual { height: 104px; }
+    /* Étude, Explorer, Jouer */
+    .home-content:not(.is-today) .home-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; background: none; border: 0; box-shadow: none; overflow: visible; }
+    .home-content:not(.is-today) .home-rows:not(:has(> :nth-child(2))) { grid-template-columns: minmax(0, 1fr); }
+    .home-content:not(.is-today) .home-row { grid-template-columns: 84px minmax(0, 1fr) 12px; min-height: 92px; background: var(--surface); border: 1px solid var(--border-soft); border-radius: 16px; box-shadow: var(--card-shadow); }
+    .home-content:not(.is-today) .home-row + .home-row { border-top: 1px solid var(--border-soft); }
+    .home-content:not(.is-today) .home-row .he { white-space: nowrap; }
+    .home-content:not(.is-today) .home-row .fr { font-size: 16px; }
     .home-tiles.c2 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .home-tiles.c2 .home-tile { padding-block: 22px 18px; }
+    .home-tiles.c2 .home-tile .he { font-size: 32px; }
+    .home-tiles.c3 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .home-schedule .home-time { flex: 1 0 88px; }
 }
 @media (min-width: 1200px) {
-    .home-rows:has(> :nth-child(2)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .home-rows:has(> :nth-child(2)) .home-row:nth-child(odd) { border-inline-end: 0; }
-    .home-rows:has(> :nth-child(2)) .home-row:not(:nth-child(3n)) { border-inline-end: 1px solid var(--border-soft); }
+    .home-cols.c3 { grid-template-columns: 1.05fr 1fr 1fr; }
+    .home-content:not(.is-today) .home-rows { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
