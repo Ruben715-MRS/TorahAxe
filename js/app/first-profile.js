@@ -217,8 +217,7 @@ function profileDomicileAskShow() {
     actions.append(ok, later);
     card.append(d, actions);
     overlay.appendChild(card);
-    document.body.appendChild(overlay);
-    try { ok.focus(); } catch (e) { /* sans importance */ }
+    document.body.appendChild(overlay);   // pas de focus automatique : sinon le bouton « Confirmer » s'entoure d'un cadre bleu
 }
 
 function profileWelcomeMaybeShow() {
