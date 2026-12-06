@@ -52,7 +52,7 @@ test('chaque section du siddour a un fichier, et chaque groupe de l\'index est l
     const jeunes = index.groups.find(g => g.id === 'jeunes').sections.map(x => x.id);
     assert.ok(jeunes.indexOf('selihot-generales') !== -1);
     assert.ok(jeunes.indexOf('tichabav-eikha') === -1, 'l\'Eikha est dans le Tanakh, pas recopiée');
-    ['hanouka-maoz-tsour', 'hanouka-zemer-chabbat', 'pourim-chochanat-yaakov', 'pourim-qerovets'].forEach(id => assert.ok(temps.indexOf(id) !== -1, id));
+    ['hanouka-maoz-tsour', 'hanouka-yoshev-besseter', 'hanouka-zemer-chabbat', 'pourim-chochanat-yaakov', 'pourim-qerovets'].forEach(id => assert.ok(temps.indexOf(id) !== -1, id));
     const zem = index.groups.find(g => g.id === 'zemirot-chabbat').sections.map(x => x.id);
     assert.ok(zem.length >= 30 && zem.every(id => /^zem-/.test(id)));
     const zemSections = index.groups.find(g => g.id === 'zemirot-chabbat').sections;

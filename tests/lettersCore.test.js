@@ -432,6 +432,21 @@ test('jeu Rachi : intrus parmi des formes voisines, paires forme Rachi / lettre 
     assert.strictEqual(g.score, g.questions.length * 100);
 });
 
+test('jeu « La chasse » : un mode à part, rien que des chasses à la lettre, à chaque niveau', () => {
+    assert.ok(L.MODES.includes('chasse'));
+    L.LEVELS.forEach(level => {
+        const g = L.createGame({ mode: 'chasse', level, rng: seeded(11) });
+        assert.ok(g.questions.length >= 5, level);
+        const pool = L.poolOf(level).map(l => l.ch);
+        g.questions.forEach(q => {
+            assert.strictEqual(q.type, 'hunt');
+            assert.strictEqual(q.targets.length, L.HUNT_TARGETS);
+            assert.ok(pool.includes(q.target));
+        });
+        assert.strictEqual(new Set(g.questions.map(q => q.id)).size, g.questions.length);
+    });
+});
+
 test('jeu manuscrit : intrus parmi des formes voisines, paires forme manuscrite / lettre carrée', () => {
     for (let seed = 1; seed <= 10; seed++) {
         const g = L.createGame({ mode: 'manuscrit', rng: seeded(seed * 5) });

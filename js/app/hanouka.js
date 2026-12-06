@@ -133,7 +133,11 @@ function hanoukaTimeInfo(friday) {
 // La barre fixe en bas de l'écran : les lois et coutumes (la page « période » de Hanouka, js/app/periods.js ; le retour ramène ici)
 // et le texte complet dans le Siddour. Toujours à portée de main, sans défiler jusqu'au bout des chants.
 function hanoukaOpenLaws() { if (typeof openPeriod === 'function') openPeriod('hanouka', 'screen-hanouka'); }
-function hanoukaOpenSiddur() { openSiddurSections(['hanouka-allumage', 'hanouka-maoz-tsour'], t('hanouka.siddur_title')); }
+// Rite séfarade : un 3e onglet, « Yoshev besséter » (Vihi Noam + Psaume 91, sept fois après l'allumage : minhag rapporté par le Ben Ish 'Haï et le Kaf haHa'haïm).
+function hanoukaOpenSiddur() {
+    const sefarade = (typeof riteFull === 'function' ? riteFull() : 'sefarade') === 'sefarade';
+    openSiddurSections(sefarade ? ['hanouka-allumage', 'hanouka-maoz-tsour', 'hanouka-yoshev-besseter'] : ['hanouka-allumage', 'hanouka-maoz-tsour'], t(sefarade ? 'hanouka.siddur_title_sefarade' : 'hanouka.siddur_title'));
+}
 
 function hanoukaRender() {
     const body = document.getElementById('hanouka-body');
