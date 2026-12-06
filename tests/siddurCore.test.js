@@ -148,6 +148,12 @@ test("Hanouka : Hallel (sans la lecture de Roch 'Hodech), Torah, puis la suite ;
     const both = S2.officeFor('chacharit', group, ['rc', 'hanouka'], OFFICE_ALL).ids;
     assert.ok(!both.includes('hanouka-chacharit'));
     assert.ok(both.includes('rh-moussaf') && both.includes('rh-barkhi-nafchi'));
+    // Roch 'Hodech et Hanouka : le psaume du jour, « Mizmor chir 'hanoukat habayit », puis « Hochi'énou », avant le Moussaf
+    const at = both.indexOf('rh-chir-chel-yom@0-13');
+    assert.deepStrictEqual(both.slice(at, at + 4), ['rh-chir-chel-yom@0-13', 'chacharit-chir-chel-yom@18-20', 'rh-chir-chel-yom@13-', 'rh-moussaf']);
+    assert.ok(!both.includes('rh-chir-chel-yom'));
+    ['rh-chir-chel-yom@0-13', 'chacharit-chir-chel-yom@18-20', 'rh-chir-chel-yom@13-'].forEach(id => assert.ok(S2.RANGE_NAMES[id], id));
+    assert.ok(S2.officeFor('chacharit', group, ['rc'], OFFICE_ALL).ids.includes('rh-chir-chel-yom'));       // Roch 'Hodech seul : le Chir chel yom entier
 });
 
 test('Pourim : la Méguila après Achré, Chochanat Ya\'akov ; Arvit : la Méguila après l\'Amida', () => {
