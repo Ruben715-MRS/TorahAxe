@@ -756,80 +756,166 @@
         </div>
     </div>
 
-<div id="screen-tool-michna" class="list-screen hidden">
+<div id="screen-tool-michna" class="list-screen reader-screen hidden">
         <button class="back-btn" onclick="toolBack('michna')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
-        <h2 class="header-title" data-i18n="tools.michna_title">Michna et commentateurs</h2>
-        <p class="modes-header-subtitle" data-i18n="tools.michna_intro">Les 63 traités de la Michna en hébreu, avec leurs commentateurs : Rambam, Bartenura, Tosafot Yom Tov…</p>
-        <div class="tool-panel" id="tool-michna-top">
-            <div class="tool-history-chips" id="tool-michna-sedarim" role="group" aria-label="Ordres de la Michna" data-i18n-attr="aria-label:tools.michna_sedarim_label"></div>
-            <select id="tool-michna-tractate" class="tool-input tanakh-book-select" aria-label="Traité" data-i18n-attr="aria-label:tools.michna_tractate_label" onchange="michnaSelectTractate(this.value)"></select>
-            <div class="torah-nav">
-                <button type="button" class="tool-history-chip" id="tool-michna-prev" onclick="michnaGo(-1)" aria-label="Chapitre précédent" data-i18n-attr="aria-label:tools.torah_prev">‹</button>
-                <select id="tool-michna-chapter" class="tool-input torah-chapter" aria-label="Chapitre" data-i18n-attr="aria-label:tools.torah_chapter_label" onchange="michnaSelectChapter(this.value)"></select>
-                <button type="button" class="tool-history-chip" id="tool-michna-next" onclick="michnaGo(1)" aria-label="Chapitre suivant" data-i18n-attr="aria-label:tools.torah_next">›</button>
-            </div>
-            <details class="tanakh-comm-panel" id="tool-michna-comm" hidden>
-                <summary id="tool-michna-comm-summary" data-i18n="tools.tanakh_comm_title">Commentateurs</summary>
-                <div class="tanakh-comm-list" id="tool-michna-comm-list" role="group" aria-label="Commentateurs" data-i18n-attr="aria-label:tools.tanakh_comm_title"></div>
-                <div class="rashiscript-box" id="tool-michna-rashiscript"></div>
-            </details>
-            <div class="tool-history-chips" id="tool-michna-vowels" role="group" aria-label="Affichage du texte" data-i18n-attr="aria-label:tools.torah_vowels_label"></div>
-            <div class="tool-history-chips" id="tool-michna-layout" role="group" aria-label="Disposition du texte" data-i18n-attr="aria-label:tools.michna_layout_label"></div>
-            <div class="tanakh-toggles">
-            <label class="dict-toggle" data-i18n-attr="title:tools.michna_summary_help" title="Une phrase pour l'ordre, une pour le traité et une pour le chapitre"><input type="checkbox" id="tool-michna-summary-on" checked onchange="michnaToggleSummary(this.checked)"> <span data-i18n="tools.tanakh_summary_toggle">Résumé</span></label>
-                <span class="reader-size" role="group" aria-label="Taille du texte"><button type="button" class="tool-history-chip reader-size-btn" data-step="-1" onclick="readerSizeStep(-1)" aria-label="Réduire le texte">A−</button><button type="button" class="tool-history-chip reader-size-btn" data-step="1" onclick="readerSizeStep(1)" aria-label="Agrandir le texte">A+</button></span>
-            </div>
-            <div class="tanakh-cycle" id="tool-michna-summary" hidden></div>
+        <h2 class="sr-only" data-i18n="tools.michna_title">Michna et commentateurs</h2>
+        <div class="reader-head">
+            <button type="button" class="reader-title" id="tool-michna-head" onclick="readerSheetOpen('tool-michna-nav', this)" aria-haspopup="dialog" data-i18n-attr="title:tools.reader_nav_title" title="Choisir le passage">
+                <span class="reader-title-main" id="tool-michna-head-main" data-i18n="tools.michna_title">Michna et commentateurs</span>
+                <span class="reader-title-sub" id="tool-michna-head-sub" hidden></span>
+            </button>
+            <button type="button" class="reader-aa" onclick="readerSheetOpen('tool-michna-display', this)" aria-haspopup="dialog" aria-label="Réglages d'affichage" data-i18n-attr="aria-label:tools.reader_display_label;title:tools.reader_display_label" title="Réglages d'affichage">Aa</button>
+        </div>
+        <div class="tool-panel reader-top" id="tool-michna-top">
+            <details class="tanakh-cycle reader-brief" id="tool-michna-summary" hidden></details>
             <p class="tool-msg" id="tool-michna-msg" role="status"></p>
         </div>
         <div class="tanakh-text" id="tool-michna-text"></div>
-        <div class="torah-nav tanakh-nav-bottom">
+        <div class="tanakh-nav-bottom reader-dock" id="tool-michna-nav-bottom">
             <button type="button" class="tool-history-chip" id="tool-michna-prev2" onclick="michnaGo(-1)" aria-label="Chapitre précédent" data-i18n-attr="aria-label:tools.torah_prev">‹</button>
             <button type="button" class="tool-history-chip tanakh-nav-label" id="tool-michna-nav-label" onclick="michnaScrollTop()" aria-label="Remonter au début du texte" data-i18n-attr="aria-label:tools.tanakh_top"></button>
+            <button type="button" class="tool-history-chip reader-play" id="tool-michna-auto" aria-pressed="false" onclick="autoScrollToggle('michna')" aria-label="Défilement automatique" data-i18n-attr="aria-label:autoscroll.title;title:autoscroll.help" title="Le texte défile tout seul ; vous réglez la vitesse"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"></path></svg></button>
             <button type="button" class="tool-history-chip" id="tool-michna-next2" onclick="michnaGo(1)" aria-label="Chapitre suivant" data-i18n-attr="aria-label:tools.torah_next">›</button>
         </div>
         <div class="gen-actions" id="tool-michna-chrono"></div>
         <p class="tool-small" id="tool-michna-source"></p>
+
+        <div class="reader-sheet" id="tool-michna-nav" role="dialog" aria-modal="true" aria-labelledby="tool-michna-nav-title" hidden>
+            <div class="reader-sheet-backdrop" onclick="readerSheetClose('tool-michna-nav')"></div>
+            <div class="reader-sheet-panel" tabindex="-1">
+                <div class="reader-sheet-head">
+                    <h3 id="tool-michna-nav-title" data-i18n="tools.reader_nav_title">Choisir le passage</h3>
+                    <button type="button" class="reader-sheet-done" onclick="readerSheetClose('tool-michna-nav')" data-i18n="tools.reader_done">Terminé</button>
+                </div>
+                <div class="tool-history-chips" id="tool-michna-sedarim" role="group" aria-label="Ordres de la Michna" data-i18n-attr="aria-label:tools.michna_sedarim_label"></div>
+                <select id="tool-michna-tractate" class="tool-input tanakh-book-select" aria-label="Traité" data-i18n-attr="aria-label:tools.michna_tractate_label" onchange="michnaSelectTractate(this.value)"></select>
+                <div class="torah-nav">
+                    <button type="button" class="tool-history-chip" id="tool-michna-prev" onclick="michnaGo(-1)" aria-label="Chapitre précédent" data-i18n-attr="aria-label:tools.torah_prev">‹</button>
+                    <select id="tool-michna-chapter" class="tool-input torah-chapter" aria-label="Chapitre" data-i18n-attr="aria-label:tools.torah_chapter_label" onchange="michnaSelectChapter(this.value)"></select>
+                    <button type="button" class="tool-history-chip" id="tool-michna-next" onclick="michnaGo(1)" aria-label="Chapitre suivant" data-i18n-attr="aria-label:tools.torah_next">›</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="reader-sheet" id="tool-michna-display" role="dialog" aria-modal="true" aria-labelledby="tool-michna-display-title" hidden>
+            <div class="reader-sheet-backdrop" onclick="readerSheetClose('tool-michna-display')"></div>
+            <div class="reader-sheet-panel" tabindex="-1">
+                <div class="reader-sheet-head">
+                    <h3 id="tool-michna-display-title" data-i18n="tools.talmud_options">Affichage</h3>
+                    <button type="button" class="reader-sheet-done" onclick="readerSheetClose('tool-michna-display')" data-i18n="tools.reader_done">Terminé</button>
+                </div>
+                <p class="reader-sheet-label" data-i18n="tools.reader_section_text">Texte</p>
+                <div class="tool-history-chips reader-seg" id="tool-michna-vowels" role="group" aria-label="Affichage du texte" data-i18n-attr="aria-label:tools.torah_vowels_label"></div>
+                <div class="tool-history-chips reader-seg" id="tool-michna-layout" role="group" aria-label="Disposition du texte" data-i18n-attr="aria-label:tools.michna_layout_label"></div>
+                <div class="reader-size-row"><span data-i18n="tools.reader_size">Taille du texte</span><span class="reader-size" role="group" aria-label="Taille du texte"><button type="button" class="tool-history-chip reader-size-btn" data-step="-1" onclick="readerSizeStep(-1)" aria-label="Réduire le texte">A−</button><button type="button" class="tool-history-chip reader-size-btn" data-step="1" onclick="readerSizeStep(1)" aria-label="Agrandir le texte">A+</button></span></div>
+                <p class="reader-sheet-label" data-i18n="tools.reader_section_help">Aides à la lecture</p>
+                <label class="dict-toggle reader-switch" data-i18n-attr="title:tools.michna_summary_help" title="Une phrase pour l'ordre, une pour le traité et une pour le chapitre"><input type="checkbox" id="tool-michna-summary-on" checked onchange="michnaToggleSummary(this.checked)"> <span data-i18n="tools.tanakh_summary_toggle">Résumé</span></label>
+                <details class="tanakh-comm-panel" id="tool-michna-comm" hidden>
+                    <summary id="tool-michna-comm-summary" data-i18n="tools.tanakh_comm_title">Commentateurs</summary>
+                    <p class="tool-small" data-i18n="tools.reader_comm_inline_michna">Les commentateurs cochés s'affichent sous chaque michna. Les autres restent à portée de main : touchez la pastille d'une michna.</p>
+                    <div class="tanakh-comm-list" id="tool-michna-comm-list" role="group" aria-label="Commentateurs" data-i18n-attr="aria-label:tools.tanakh_comm_title"></div>
+                    <div class="rashiscript-box" id="tool-michna-rashiscript"></div>
+                </details>
+            </div>
+        </div>
+
+        <div class="reader-sheet reader-comm-sheet" id="tool-michna-comments" role="dialog" aria-modal="true" aria-labelledby="tool-michna-comments-title" hidden>
+            <div class="reader-sheet-backdrop" onclick="readerSheetClose('tool-michna-comments')"></div>
+            <div class="reader-sheet-panel" tabindex="-1">
+                <div class="reader-sheet-head">
+                    <h3 id="tool-michna-comments-title"></h3>
+                    <button type="button" class="reader-sheet-close" onclick="readerSheetClose('tool-michna-comments')" aria-label="Fermer" data-i18n-attr="aria-label:tools.talmud_lookup_close">✕</button>
+                </div>
+                <div class="reader-comm-tabs" id="tool-michna-comments-tabs" role="tablist" aria-label="Commentateurs" data-i18n-attr="aria-label:tools.tanakh_comm_title"></div>
+                <div class="reader-comm-body" id="tool-michna-comments-body" role="tabpanel" tabindex="0"></div>
+                <div class="reader-comm-foot">
+                    <button type="button" class="tool-history-chip" id="tool-michna-comments-prev" data-i18n="tools.reader_mishna_prev">‹ Michna précédente</button>
+                    <button type="button" class="tool-history-chip" id="tool-michna-comments-next" data-i18n="tools.reader_mishna_next">Michna suivante ›</button>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <div id="screen-tool-talmud" class="list-screen hidden">
+    <div id="screen-tool-talmud" class="list-screen reader-screen hidden">
         <button class="back-btn" onclick="toolBack('talmud')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
-        <h2 class="header-title" data-i18n="tools.talmud_title">Talmud</h2>
-        <div class="tool-panel talmud-panel" id="tool-talmud-top">
-            <select id="tool-talmud-tractate" class="tool-input tanakh-book-select" aria-label="Traité" data-i18n-attr="aria-label:tools.michna_tractate_label" onchange="talmudSelectTractate(this.value)"></select>
-            <div class="torah-nav talmud-nav">
-                <button type="button" class="tool-history-chip" id="tool-talmud-prev" onclick="talmudGo(-1)" aria-label="Amoud précédent" data-i18n-attr="aria-label:tools.talmud_prev">‹</button>
-                <select id="tool-talmud-daf" class="tool-input torah-chapter" aria-label="Daf" data-i18n-attr="aria-label:tools.talmud_daf_label" onchange="talmudSelectDaf(this.value)"></select>
-                <button type="button" class="tool-history-chip" id="tool-talmud-next" onclick="talmudGo(1)" aria-label="Amoud suivant" data-i18n-attr="aria-label:tools.talmud_next">›</button>
-                <select id="tool-talmud-chapter" class="tool-input torah-chapter" aria-label="Chapitre" data-i18n-attr="aria-label:tools.torah_chapter_label" onchange="talmudSelectChapter(this.value)"></select>
-            </div>
-            <div class="talmud-options-head">
-            <details class="tanakh-comm-panel talmud-options" id="tool-talmud-options">
-                <summary id="tool-talmud-options-summary" data-i18n="tools.talmud_options">Affichage</summary>
-                <div id="tool-talmud-comm" hidden>
-                    <p class="tool-small talmud-options-title" data-i18n="tools.tanakh_comm_title">Commentateurs</p>
-                    <div class="tanakh-comm-list" id="tool-talmud-comm-list" role="group" aria-label="Commentateurs" data-i18n-attr="aria-label:tools.tanakh_comm_title"></div>
-                    <div class="rashiscript-box" id="tool-talmud-rashiscript"></div>
-                </div>
-                <div class="tool-history-chips" id="tool-talmud-vowels" role="group" aria-label="Affichage du texte" data-i18n-attr="aria-label:tools.torah_vowels_label"></div>
-                <div class="tool-history-chips" id="tool-talmud-layout" role="group" aria-label="Disposition du texte" data-i18n-attr="aria-label:tools.michna_layout_label"></div>
-                <label class="dict-toggle" data-i18n-attr="title:tools.talmud_lookup_help" title="Touchez un mot du texte pour voir sa fiche dans le dictionnaire de la Guémara"><input type="checkbox" id="tool-talmud-lookup-on" checked onchange="talmudToggleLookup(this.checked)"> <span data-i18n="tools.talmud_lookup_toggle">Dictionnaire au toucher</span></label>
-                <label class="dict-toggle" data-i18n-attr="title:tools.talmud_sugyot_help" title="Un titre devant chaque développement (sugya) là où il est écrit, et la michna citée avec un lien vers l'écran de la Michna"><input type="checkbox" id="tool-talmud-sugyot-on" checked onchange="talmudToggleSugyot(this.checked)"> <span data-i18n="tools.talmud_sugyot_toggle">Repères : sugya et michna</span></label>
-                <label class="dict-toggle" data-i18n-attr="title:tools.talmud_summary_help" title="Une phrase pour l'ordre, une pour le traité et une pour le chapitre"><input type="checkbox" id="tool-talmud-summary-on" checked onchange="talmudToggleSummary(this.checked)"> <span data-i18n="tools.tanakh_summary_toggle">Résumé</span></label>
-            </details>
-                <span class="reader-size" role="group" aria-label="Taille du texte"><button type="button" class="tool-history-chip reader-size-btn" data-step="-1" onclick="readerSizeStep(-1)" aria-label="Réduire le texte">A−</button><button type="button" class="tool-history-chip reader-size-btn" data-step="1" onclick="readerSizeStep(1)" aria-label="Agrandir le texte">A+</button></span>
-            </div>
-            <details class="tanakh-cycle talmud-summary" id="tool-talmud-summary" hidden></details>
+        <h2 class="sr-only" data-i18n="tools.talmud_title">Talmud</h2>
+        <div class="reader-head">
+            <button type="button" class="reader-title" id="tool-talmud-head" onclick="readerSheetOpen('tool-talmud-nav', this)" aria-haspopup="dialog" data-i18n-attr="title:tools.reader_nav_title" title="Choisir le passage">
+                <span class="reader-title-main" id="tool-talmud-head-main" data-i18n="tools.talmud_title">Talmud</span>
+                <span class="reader-title-sub" id="tool-talmud-head-sub" hidden></span>
+            </button>
+            <button type="button" class="reader-aa" onclick="readerSheetOpen('tool-talmud-display', this)" aria-haspopup="dialog" aria-label="Réglages d'affichage" data-i18n-attr="aria-label:tools.reader_display_label;title:tools.reader_display_label" title="Réglages d'affichage">Aa</button>
+        </div>
+        <div class="tool-panel reader-top" id="tool-talmud-top">
+            <details class="tanakh-cycle talmud-summary reader-brief" id="tool-talmud-summary" hidden></details>
             <p class="tool-msg" id="tool-talmud-msg" role="status"></p>
         </div>
         <div class="tanakh-text" id="tool-talmud-text"></div>
-        <div class="torah-nav tanakh-nav-bottom">
+        <div class="tanakh-nav-bottom reader-dock" id="tool-talmud-nav-bottom">
             <button type="button" class="tool-history-chip" id="tool-talmud-prev2" onclick="talmudGo(-1)" aria-label="Amoud précédent" data-i18n-attr="aria-label:tools.talmud_prev">‹</button>
             <button type="button" class="tool-history-chip tanakh-nav-label" id="tool-talmud-nav-label" onclick="talmudScrollTop()" aria-label="Remonter au début du texte" data-i18n-attr="aria-label:tools.tanakh_top"></button>
+            <button type="button" class="tool-history-chip reader-play" id="tool-talmud-auto" aria-pressed="false" onclick="autoScrollToggle('talmud')" aria-label="Défilement automatique" data-i18n-attr="aria-label:autoscroll.title;title:autoscroll.help" title="Le texte défile tout seul ; vous réglez la vitesse"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"></path></svg></button>
             <button type="button" class="tool-history-chip" id="tool-talmud-next2" onclick="talmudGo(1)" aria-label="Amoud suivant" data-i18n-attr="aria-label:tools.talmud_next">›</button>
         </div>
         <div class="gen-actions" id="tool-talmud-chrono"></div>
         <p class="tool-small" id="tool-talmud-source"></p>
+
+        <div class="reader-sheet" id="tool-talmud-nav" role="dialog" aria-modal="true" aria-labelledby="tool-talmud-nav-title" hidden>
+            <div class="reader-sheet-backdrop" onclick="readerSheetClose('tool-talmud-nav')"></div>
+            <div class="reader-sheet-panel" tabindex="-1">
+                <div class="reader-sheet-head">
+                    <h3 id="tool-talmud-nav-title" data-i18n="tools.reader_nav_title">Choisir le passage</h3>
+                    <button type="button" class="reader-sheet-done" onclick="readerSheetClose('tool-talmud-nav')" data-i18n="tools.reader_done">Terminé</button>
+                </div>
+                <select id="tool-talmud-tractate" class="tool-input tanakh-book-select" aria-label="Traité" data-i18n-attr="aria-label:tools.michna_tractate_label" onchange="talmudSelectTractate(this.value)"></select>
+                <div class="torah-nav talmud-nav">
+                    <button type="button" class="tool-history-chip" id="tool-talmud-prev" onclick="talmudGo(-1)" aria-label="Amoud précédent" data-i18n-attr="aria-label:tools.talmud_prev">‹</button>
+                    <select id="tool-talmud-daf" class="tool-input torah-chapter" aria-label="Daf" data-i18n-attr="aria-label:tools.talmud_daf_label" onchange="talmudSelectDaf(this.value)"></select>
+                    <button type="button" class="tool-history-chip" id="tool-talmud-next" onclick="talmudGo(1)" aria-label="Amoud suivant" data-i18n-attr="aria-label:tools.talmud_next">›</button>
+                </div>
+                <select id="tool-talmud-chapter" class="tool-input torah-chapter" aria-label="Chapitre" data-i18n-attr="aria-label:tools.torah_chapter_label" onchange="talmudSelectChapter(this.value)"></select>
+            </div>
+        </div>
+
+        <div class="reader-sheet" id="tool-talmud-display" role="dialog" aria-modal="true" aria-labelledby="tool-talmud-display-title" hidden>
+            <div class="reader-sheet-backdrop" onclick="readerSheetClose('tool-talmud-display')"></div>
+            <div class="reader-sheet-panel" tabindex="-1">
+                <div class="reader-sheet-head">
+                    <h3 id="tool-talmud-display-title" data-i18n="tools.talmud_options">Affichage</h3>
+                    <button type="button" class="reader-sheet-done" onclick="readerSheetClose('tool-talmud-display')" data-i18n="tools.reader_done">Terminé</button>
+                </div>
+                <p class="reader-sheet-label" data-i18n="tools.reader_section_text">Texte</p>
+                <div class="tool-history-chips reader-seg" id="tool-talmud-vowels" role="group" aria-label="Affichage du texte" data-i18n-attr="aria-label:tools.torah_vowels_label"></div>
+                <div class="tool-history-chips reader-seg" id="tool-talmud-layout" role="group" aria-label="Disposition du texte" data-i18n-attr="aria-label:tools.michna_layout_label"></div>
+                <div class="reader-size-row"><span data-i18n="tools.reader_size">Taille du texte</span><span class="reader-size" role="group" aria-label="Taille du texte"><button type="button" class="tool-history-chip reader-size-btn" data-step="-1" onclick="readerSizeStep(-1)" aria-label="Réduire le texte">A−</button><button type="button" class="tool-history-chip reader-size-btn" data-step="1" onclick="readerSizeStep(1)" aria-label="Agrandir le texte">A+</button></span></div>
+                <p class="reader-sheet-label" data-i18n="tools.reader_section_help">Aides à la lecture</p>
+                <label class="dict-toggle reader-switch" data-i18n-attr="title:tools.talmud_summary_help" title="Une phrase pour l'ordre, une pour le traité et une pour le chapitre"><input type="checkbox" id="tool-talmud-summary-on" checked onchange="talmudToggleSummary(this.checked)"> <span data-i18n="tools.tanakh_summary_toggle">Résumé</span></label>
+                <label class="dict-toggle reader-switch" data-i18n-attr="title:tools.talmud_sugyot_help" title="Un titre devant chaque développement (sugya) là où il est écrit, et la michna citée avec un lien vers l'écran de la Michna"><input type="checkbox" id="tool-talmud-sugyot-on" checked onchange="talmudToggleSugyot(this.checked)"> <span data-i18n="tools.talmud_sugyot_toggle">Repères : sugya et michna</span></label>
+                <label class="dict-toggle reader-switch" data-i18n-attr="title:tools.talmud_lookup_help" title="Touchez un mot du texte pour voir sa fiche dans le dictionnaire de la Guémara"><input type="checkbox" id="tool-talmud-lookup-on" checked onchange="talmudToggleLookup(this.checked)"> <span data-i18n="tools.talmud_lookup_toggle">Dictionnaire au toucher</span></label>
+                <details class="tanakh-comm-panel" id="tool-talmud-comm" hidden>
+                    <summary id="tool-talmud-comm-summary" data-i18n="tools.tanakh_comm_title">Commentateurs</summary>
+                    <p class="tool-small" data-i18n="tools.reader_comm_inline_talmud">Les commentateurs cochés s'affichent sous chaque passage. Les autres restent à portée de main : touchez la pastille d'un passage.</p>
+                    <div class="tanakh-comm-list" id="tool-talmud-comm-list" role="group" aria-label="Commentateurs" data-i18n-attr="aria-label:tools.tanakh_comm_title"></div>
+                    <div class="rashiscript-box" id="tool-talmud-rashiscript"></div>
+                </details>
+            </div>
+        </div>
+
+        <div class="reader-sheet reader-comm-sheet" id="tool-talmud-comments" role="dialog" aria-modal="true" aria-labelledby="tool-talmud-comments-title" hidden>
+            <div class="reader-sheet-backdrop" onclick="readerSheetClose('tool-talmud-comments')"></div>
+            <div class="reader-sheet-panel" tabindex="-1">
+                <div class="reader-sheet-head">
+                    <h3 id="tool-talmud-comments-title"></h3>
+                    <button type="button" class="reader-sheet-close" onclick="readerSheetClose('tool-talmud-comments')" aria-label="Fermer" data-i18n-attr="aria-label:tools.talmud_lookup_close">✕</button>
+                </div>
+                <div class="reader-comm-tabs" id="tool-talmud-comments-tabs" role="tablist" aria-label="Commentateurs" data-i18n-attr="aria-label:tools.tanakh_comm_title"></div>
+                <div class="reader-comm-body" id="tool-talmud-comments-body" role="tabpanel" tabindex="0"></div>
+                <div class="reader-comm-foot">
+                    <button type="button" class="tool-history-chip" id="tool-talmud-comments-prev" data-i18n="tools.reader_passage_prev">‹ Passage précédent</button>
+                    <button type="button" class="tool-history-chip" id="tool-talmud-comments-next" data-i18n="tools.reader_passage_next">Passage suivant ›</button>
+                </div>
+            </div>
+        </div>
         <div class="talmud-lookup" id="tool-talmud-lookup" role="dialog" aria-labelledby="tool-talmud-lookup-word" hidden>
             <button type="button" class="talmud-lookup-close" onclick="talmudLookupClose()" aria-label="Fermer" data-i18n-attr="aria-label:tools.talmud_lookup_close">✕</button>
             <strong class="lex-he talmud-lookup-word" id="tool-talmud-lookup-word" lang="he" dir="rtl"></strong>
@@ -838,45 +924,89 @@
         </div>
     </div>
 
-    <div id="screen-tool-tanakh" class="list-screen hidden">
+    <div id="screen-tool-tanakh" class="list-screen reader-screen hidden">
         <button class="back-btn" onclick="toolBack('tanakh')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
-        <h2 class="header-title" data-i18n="tools.tanakh_title">Tanakh : les livres</h2>
-        <p class="modes-header-subtitle" data-i18n="tools.tanakh_intro">Les livres de la Bible hébraïque. Un verset par paragraphe, numéroté.</p>
-        <div class="tool-panel">
-            <div id="tool-tanakh-books" aria-label="Livres" data-i18n-attr="aria-label:tools.torah_book_label"></div>
-            <div class="ben-rites" id="tool-tanakh-mode" role="group" aria-label="Choix par chapitre ou par paracha" data-i18n-attr="aria-label:tools.tanakh_mode_label" hidden></div>
-            <div class="torah-nav">
-                <button type="button" class="tool-history-chip" id="tool-tanakh-prev" onclick="tanakhGoChapter(-1)" aria-label="Chapitre précédent" data-i18n-attr="aria-label:tools.torah_prev">‹</button>
-                <select id="tool-tanakh-chapter" class="tool-input torah-chapter" aria-label="Chapitre" data-i18n-attr="aria-label:tools.torah_chapter_label" onchange="tanakhSelectChapter(this.value)"></select>
-                <button type="button" class="tool-history-chip" id="tool-tanakh-next" onclick="tanakhGoChapter(1)" aria-label="Chapitre suivant" data-i18n-attr="aria-label:tools.torah_next">›</button>
-            </div>
-            <div class="tool-history-chips" id="tool-tanakh-aliyah" role="group" aria-label="Aliyot" data-i18n-attr="aria-label:tools.tanakh_aliyah_label" hidden></div>
+        <h2 class="sr-only" data-i18n="tools.tanakh_title">Tanakh : les livres</h2>
+        <div class="reader-head">
+            <button type="button" class="reader-title" id="tool-tanakh-head" onclick="readerSheetOpen('tool-tanakh-nav', this)" aria-haspopup="dialog" data-i18n-attr="title:tools.reader_nav_title" title="Choisir le passage">
+                <span class="reader-title-main" id="tool-tanakh-head-main" data-i18n="tools.tanakh_title">Tanakh : les livres</span>
+                <span class="reader-title-sub" id="tool-tanakh-head-sub" hidden></span>
+            </button>
+            <button type="button" class="reader-aa" onclick="readerSheetOpen('tool-tanakh-display', this)" aria-haspopup="dialog" aria-label="Réglages d'affichage" data-i18n-attr="aria-label:tools.reader_display_label;title:tools.reader_display_label" title="Réglages d'affichage">Aa</button>
+        </div>
+        <div class="tool-panel reader-top" id="tool-tanakh-top">
             <div class="tanakh-cycle" id="tool-tanakh-cycle" hidden></div>
-            <div class="tanakh-cycle" id="tool-tanakh-summary" hidden></div>
-            <div class="ben-rites" id="tool-tanakh-show" role="group" aria-label="Langues affichées" data-i18n-attr="aria-label:tools.tanakh_show_label"></div>
-            <div class="ben-rites" id="tool-tanakh-vowels" role="group" aria-label="Affichage du texte" data-i18n-attr="aria-label:tools.torah_vowels_label"></div>
-            <div class="ben-rites" id="tool-tanakh-flow" role="group" aria-label="Mise en page du texte" data-i18n-attr="aria-label:tools.tanakh_flow_label"></div>
-            <p class="tool-small" id="tool-tanakh-flow-note" hidden></p>
-            <button type="button" class="tool-history-chip tanakh-auto-btn" id="tool-tanakh-auto" aria-pressed="false" onclick="autoScrollToggle('tanakh')" data-i18n="autoscroll.start" data-i18n-attr="title:autoscroll.help" title="Le texte défile tout seul ; vous réglez la vitesse">▶︎ Défilement automatique</button>
-            <details class="tanakh-comm-panel" id="tool-tanakh-comm" hidden>
-                <summary id="tool-tanakh-comm-summary" data-i18n="tools.tanakh_comm_title">Commentateurs</summary>
-                <div class="tanakh-comm-list" id="tool-tanakh-comm-list" role="group" aria-label="Commentateurs" data-i18n-attr="aria-label:tools.tanakh_comm_title"></div>
-                <div class="rashiscript-box" id="tool-tanakh-rashiscript"></div>
-            </details>
-            <div class="tanakh-toggles">
-                <label class="dict-toggle" id="tool-tanakh-chne-label" hidden data-i18n-attr="title:tools.tanakh_chne_help" title="Chaque verset deux fois, puis sa traduction araméenne (Targoum Onkelos)"><input type="checkbox" id="tool-tanakh-chne" onchange="tanakhToggleChne(this.checked)"> <span data-i18n="tools.tanakh_chne">Chné Mikra</span></label>
-                <label class="dict-toggle" id="tool-tanakh-summary-label" data-i18n-attr="title:tools.tanakh_summary_help" title="Une phrase pour le livre et une pour chaque chapitre"><input type="checkbox" id="tool-tanakh-summary-on" onchange="tanakhToggleSummary(this.checked)"> <span data-i18n="tools.tanakh_summary_toggle">Résumé</span></label>
-                <span class="reader-size" role="group" aria-label="Taille du texte"><button type="button" class="tool-history-chip reader-size-btn" data-step="-1" onclick="readerSizeStep(-1)" aria-label="Réduire le texte">A−</button><button type="button" class="tool-history-chip reader-size-btn" data-step="1" onclick="readerSizeStep(1)" aria-label="Agrandir le texte">A+</button></span>
-            </div>
+            <details class="tanakh-cycle reader-brief" id="tool-tanakh-summary" hidden></details>
             <p class="tool-msg" id="tool-tanakh-msg" role="status"></p>
         </div>
         <div class="tanakh-text" id="tool-tanakh-text"></div>
-        <div class="torah-nav tanakh-nav-bottom" id="tool-tanakh-nav-bottom">
+        <div class="tanakh-nav-bottom reader-dock" id="tool-tanakh-nav-bottom">
             <button type="button" class="tool-history-chip" id="tool-tanakh-prev2" onclick="tanakhGoBottom(-1)" aria-label="Chapitre précédent" data-i18n-attr="aria-label:tools.torah_prev">‹</button>
             <button type="button" class="tool-history-chip tanakh-nav-label" id="tool-tanakh-nav-label" onclick="tanakhScrollTop()" aria-label="Remonter au début du texte" data-i18n-attr="aria-label:tools.tanakh_top"></button>
+            <button type="button" class="tool-history-chip reader-play" id="tool-tanakh-auto" aria-pressed="false" onclick="autoScrollToggle('tanakh')" aria-label="Défilement automatique" data-i18n-attr="aria-label:autoscroll.title;title:autoscroll.help" title="Le texte défile tout seul ; vous réglez la vitesse"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"></path></svg></button>
             <button type="button" class="tool-history-chip" id="tool-tanakh-next2" onclick="tanakhGoBottom(1)" aria-label="Chapitre suivant" data-i18n-attr="aria-label:tools.torah_next">›</button>
         </div>
         <p class="tool-small" id="tool-tanakh-source"></p>
+
+        <div class="reader-sheet" id="tool-tanakh-nav" role="dialog" aria-modal="true" aria-labelledby="tool-tanakh-nav-title" hidden>
+            <div class="reader-sheet-backdrop" onclick="readerSheetClose('tool-tanakh-nav')"></div>
+            <div class="reader-sheet-panel" tabindex="-1">
+                <div class="reader-sheet-head">
+                    <h3 id="tool-tanakh-nav-title" data-i18n="tools.reader_nav_title">Choisir le passage</h3>
+                    <button type="button" class="reader-sheet-done" onclick="readerSheetClose('tool-tanakh-nav')" data-i18n="tools.reader_done">Terminé</button>
+                </div>
+                <div id="tool-tanakh-books" aria-label="Livres" data-i18n-attr="aria-label:tools.torah_book_label"></div>
+                <div class="ben-rites" id="tool-tanakh-mode" role="group" aria-label="Choix par chapitre ou par paracha" data-i18n-attr="aria-label:tools.tanakh_mode_label" hidden></div>
+                <div class="torah-nav">
+                    <button type="button" class="tool-history-chip" id="tool-tanakh-prev" onclick="tanakhGoChapter(-1)" aria-label="Chapitre précédent" data-i18n-attr="aria-label:tools.torah_prev">‹</button>
+                    <select id="tool-tanakh-chapter" class="tool-input torah-chapter" aria-label="Chapitre" data-i18n-attr="aria-label:tools.torah_chapter_label" onchange="tanakhSelectChapter(this.value)"></select>
+                    <button type="button" class="tool-history-chip" id="tool-tanakh-next" onclick="tanakhGoChapter(1)" aria-label="Chapitre suivant" data-i18n-attr="aria-label:tools.torah_next">›</button>
+                </div>
+                <div class="tool-history-chips" id="tool-tanakh-aliyah" role="group" aria-label="Aliyot" data-i18n-attr="aria-label:tools.tanakh_aliyah_label" hidden></div>
+                <div class="tanakh-cycle" id="tool-tanakh-cycle-nav" hidden></div>
+            </div>
+        </div>
+
+        <div class="reader-sheet" id="tool-tanakh-display" role="dialog" aria-modal="true" aria-labelledby="tool-tanakh-display-title" hidden>
+            <div class="reader-sheet-backdrop" onclick="readerSheetClose('tool-tanakh-display')"></div>
+            <div class="reader-sheet-panel" tabindex="-1">
+                <div class="reader-sheet-head">
+                    <h3 id="tool-tanakh-display-title" data-i18n="tools.talmud_options">Affichage</h3>
+                    <button type="button" class="reader-sheet-done" onclick="readerSheetClose('tool-tanakh-display')" data-i18n="tools.reader_done">Terminé</button>
+                </div>
+                <p class="reader-sheet-label" data-i18n="tools.reader_section_text">Texte</p>
+                <div class="ben-rites" id="tool-tanakh-show" role="group" aria-label="Langues affichées" data-i18n-attr="aria-label:tools.tanakh_show_label"></div>
+                <div class="ben-rites" id="tool-tanakh-vowels" role="group" aria-label="Affichage du texte" data-i18n-attr="aria-label:tools.torah_vowels_label"></div>
+                <div class="ben-rites" id="tool-tanakh-flow" role="group" aria-label="Mise en page du texte" data-i18n-attr="aria-label:tools.tanakh_flow_label"></div>
+                <p class="tool-small" id="tool-tanakh-flow-note" hidden></p>
+                <div class="reader-size-row"><span data-i18n="tools.reader_size">Taille du texte</span><span class="reader-size" role="group" aria-label="Taille du texte"><button type="button" class="tool-history-chip reader-size-btn" data-step="-1" onclick="readerSizeStep(-1)" aria-label="Réduire le texte">A−</button><button type="button" class="tool-history-chip reader-size-btn" data-step="1" onclick="readerSizeStep(1)" aria-label="Agrandir le texte">A+</button></span></div>
+                <p class="reader-sheet-label" data-i18n="tools.reader_section_help">Aides à la lecture</p>
+                <label class="dict-toggle reader-switch" id="tool-tanakh-summary-label" data-i18n-attr="title:tools.tanakh_summary_help" title="Une phrase pour le livre et une pour chaque chapitre"><input type="checkbox" id="tool-tanakh-summary-on" onchange="tanakhToggleSummary(this.checked)"> <span data-i18n="tools.tanakh_summary_toggle">Résumé</span></label>
+                <label class="dict-toggle reader-switch" id="tool-tanakh-chne-label" hidden data-i18n-attr="title:tools.tanakh_chne_help" title="Chaque verset deux fois, puis sa traduction araméenne (Targoum Onkelos)"><input type="checkbox" id="tool-tanakh-chne" onchange="tanakhToggleChne(this.checked)"> <span data-i18n="tools.tanakh_chne">Chné Mikra</span></label>
+                <details class="tanakh-comm-panel" id="tool-tanakh-comm" hidden>
+                    <summary id="tool-tanakh-comm-summary" data-i18n="tools.tanakh_comm_title">Commentateurs</summary>
+                    <p class="tool-small" data-i18n="tools.reader_comm_inline">Les commentateurs cochés s'affichent sous chaque verset. Les autres restent à portée de main : touchez la pastille d'un verset.</p>
+                    <div class="tanakh-comm-list" id="tool-tanakh-comm-list" role="group" aria-label="Commentateurs" data-i18n-attr="aria-label:tools.tanakh_comm_title"></div>
+                    <div class="rashiscript-box" id="tool-tanakh-rashiscript"></div>
+                </details>
+            </div>
+        </div>
+
+        <div class="reader-sheet reader-comm-sheet" id="tool-tanakh-comments" role="dialog" aria-modal="true" aria-labelledby="tool-tanakh-comments-title" hidden>
+            <div class="reader-sheet-backdrop" onclick="readerSheetClose('tool-tanakh-comments')"></div>
+            <div class="reader-sheet-panel" tabindex="-1">
+                <div class="reader-sheet-head">
+                    <h3 id="tool-tanakh-comments-title"></h3>
+                    <button type="button" class="reader-sheet-close" onclick="readerSheetClose('tool-tanakh-comments')" aria-label="Fermer" data-i18n-attr="aria-label:tools.talmud_lookup_close">✕</button>
+                </div>
+                <div class="reader-comm-tabs" id="tool-tanakh-comments-tabs" role="tablist" aria-label="Commentateurs" data-i18n-attr="aria-label:tools.tanakh_comm_title"></div>
+                <div class="reader-comm-body" id="tool-tanakh-comments-body" role="tabpanel" tabindex="0"></div>
+                <div class="reader-comm-foot">
+                    <button type="button" class="tool-history-chip" id="tool-tanakh-comments-prev" data-i18n="tools.reader_verse_prev">‹ Verset précédent</button>
+                    <button type="button" class="tool-history-chip" id="tool-tanakh-comments-next" data-i18n="tools.reader_verse_next">Verset suivant ›</button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- Scripts de l'app, dans l'ordre de leurs dépendances -->
@@ -976,6 +1106,7 @@
     <script src="js/app/torah-reader.js"></script>
     <script src="js/haftarotCore.js"></script>
     <script src="js/app/rashi-script.js"></script>
+    <script src="js/app/reader-sheet.js"></script>
     <script src="js/app/tanakh.js"></script>
     <script src="js/michnaCore.js"></script>
     <script src="js/mishnaYomiTable.js"></script>

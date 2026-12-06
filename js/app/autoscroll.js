@@ -1,7 +1,7 @@
 // =========================================================================
 // === DÉFILEMENT AUTOMATIQUE (« prompteur ») : barre de commande et boucle d'images ===
 // =========================================================================
-// Un texte long défile tout seul (Tanakh : les livres ; Récits). Les règles (vitesse en pixels par seconde, fraction de pixel gardée, compte à
+// Un texte long défile tout seul (Tanakh : les livres ; Michna ; Talmud ; Récits). Les règles (vitesse en pixels par seconde, fraction de pixel gardée, compte à
 // rebours au bas du texte) sont dans js/autoScrollCore.js ; ici : la barre collée au bas de l'écran (pause, vitesse, fermer), la boucle
 // requestAnimationFrame, et ce que chaque écran fait pour passer au chapitre suivant.
 //
@@ -344,7 +344,7 @@ function autoScrollCreate(host) {
     };
 }
 
-// Les deux écrans. Créés au premier appel, quand leur écran existe.
+// Les écrans qui défilent. Créés au premier appel, quand leur écran existe.
 const autoScrollHosts = {
     tanakh: {
         key: 'tanakh',
@@ -355,6 +355,25 @@ const autoScrollHosts = {
         next: () => tanakhGoChapter(1),
         // Le nouveau chapitre commence au premier verset : sans cela, l'écran garderait la place du bas du chapitre d'avant.
         toStart: () => { document.getElementById('tool-tanakh-text').scrollIntoView({ behavior: 'auto', block: 'start' }); }
+    },
+    // Michna et Talmud : même barre ; au bout du chapitre (ou de l'amoud), le suivant, au début de son texte.
+    michna: {
+        key: 'michna',
+        screenId: 'screen-tool-michna',
+        launcher: 'tool-michna-auto',
+        label: () => (document.getElementById('tool-michna-head-main').textContent || ''),
+        hasNext: () => !document.getElementById('tool-michna-next2').disabled,
+        next: () => { const to = MichnaCore.step(michnaIndex, { id: michnaState.id, chapter: michnaState.chapter }, 1); if (to) michnaOpen(to.id, to.chapter); },
+        toStart: () => { document.getElementById('screen-tool-michna').scrollTo({ top: 0, behavior: 'auto' }); }
+    },
+    talmud: {
+        key: 'talmud',
+        screenId: 'screen-tool-talmud',
+        launcher: 'tool-talmud-auto',
+        label: () => (document.getElementById('tool-talmud-head-main').textContent || ''),
+        hasNext: () => !document.getElementById('tool-talmud-next2').disabled,
+        next: () => { const to = TalmudCore.step(talmudIndex, { id: talmudState.id, page: talmudState.page }, 1); if (to) talmudOpen(to.id, to.page); },
+        toStart: () => { document.getElementById('screen-tool-talmud').scrollTo({ top: 0, behavior: 'auto' }); }
     },
     recit: {
         key: 'recit',

@@ -29,7 +29,7 @@ const talmudLoaded = {};        // traité -> data/talmud/<traité>.json
 const talmudCommLoaded = {};    // commentateur -> traité -> { pages } : commentaire chargé
 const talmudCommPending = {};   // « commentateur/traité » -> promesse en cours, pour ne charger qu'une fois
 const talmudCounts = {};        // traité -> counts-<traité>.json : { order, pages[amoud][segment] = masque }
-let talmudState = { id: 'berakhot', page: 0, vowels: 'full', layout: 'paragraph', comm: { rashi: true }, open: {}, lookup: true, summary: true, sugyot: true };
+let talmudState = { id: 'berakhot', page: 0, vowels: 'full', layout: 'paragraph', comm: { rashi: true }, seen: {}, lookup: true, summary: true, sugyot: true };
 
 let talmudPrefsLoaded = false;
 function talmudLoadPrefs() {
@@ -91,6 +91,8 @@ function talmudLoadIndex() {
 }
 
 function toolTalmudInit() {
+    autoScrollClose('talmud');
+    readerSheetCloseAll('screen-tool-talmud');
     const msg = toolEl('tool-talmud-msg');
     if (talmudIndex) { talmudRender(); return; }
     msg.textContent = t('tools.torah_loading');
@@ -222,7 +224,6 @@ function talmudOpen(id, page) {
     if (!tr) return;
     talmudState.id = id;
     talmudState.page = Math.min(Math.max(0, page || 0), tr.amudim - 1);
-    talmudState.open = {};
     talmudLookupClose();
     talmudSavePrefs();
     talmudRender();
@@ -247,10 +248,9 @@ function talmudCommActive() {
     return talmudCommAvailable().filter(c => talmudState.comm[c.id]);
 }
 
-// Les exégètes dont un commentaire est à l'écran, donc dont la source se mentionne : les cochés, et ceux qu'une pastille dépliée a fait charger.
+// Les exégètes dont un commentaire a été à l'écran, donc dont la source se mentionne : les cochés, et ceux qu'on a lus dans le panneau des commentaires.
 function talmudCommSources() {
-    const opened = Object.keys(talmudState.open).length > 0;
-    return talmudCommAvailable().filter(c => talmudState.comm[c.id] || (opened && (talmudCommLoaded[c.id] || {})[talmudState.id]));
+    return talmudCommAvailable().filter(c => talmudState.comm[c.id] || (talmudState.seen[c.id] && (talmudCommLoaded[c.id] || {})[talmudState.id]));
 }
 
 // Charge les commentaires de ces exégètes pour le traité `id` (une fois chacun) ; puis réaffiche si on est toujours sur ce traité.
@@ -299,7 +299,7 @@ function talmudSegmentComms(page, seg) {
     return TalmudCore.maskIds(counts.order, mask).map(id => available.find(x => x.id === id)).filter(Boolean);
 }
 
-// La pastille « 💬 n » d'un segment : touchée, elle ouvre ou ferme les commentaires de tous ceux qui le commentent, cochés ou non.
+// La pastille « 💬 n » d'un segment : touchée, elle ouvre le panneau des commentaires du segment (un onglet par commentateur, cochés ou non).
 function talmudBadge(page, seg, list) {
     const key = page + ':' + seg;
     const names = list.map(x => x.name).join(', ');
@@ -308,17 +308,73 @@ function talmudBadge(page, seg, list) {
     btn.dataset.badge = key;
     btn.title = names;
     btn.setAttribute('aria-label', t(list.length === 1 ? 'tools.talmud_comm_count_one' : 'tools.talmud_comm_count', { n: list.length, names }));
-    btn.setAttribute('aria-expanded', talmudState.open[key] ? 'true' : 'false');
-    btn.onclick = () => talmudToggleSegment(page, seg);
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.onclick = () => talmudOpenComments(page, seg, btn);
     return btn;
 }
 
-function talmudToggleSegment(page, seg) {
-    const key = page + ':' + seg;
-    if (talmudState.open[key]) delete talmudState.open[key]; else talmudState.open[key] = true;
-    talmudRender();
-    if (talmudState.open[key]) talmudLoadComm(talmudSegmentComms(page, seg), talmudState.id);
+// --- Le panneau des commentaires d'un segment (js/app/reader-sheet.js) -----------------------------------------------------------------------
+let talmudCommSheet = null;   // { id, page, seg, comm } : le segment dont le panneau montre les commentaires ; null : panneau fermé
+
+// Les segments commentés de l'amoud affiché, dans l'ordre.
+function talmudCommPlaces() {
+    const book = talmudLoaded[talmudState.id];
+    const out = [];
+    if (!book) return out;
+    (book.pages[talmudState.page] || []).forEach((_, i) => { if (talmudSegmentComms(talmudState.page, i).length) out.push(i); });
+    return out;
 }
+
+function talmudSegmentNode(page, seg) {
+    return toolEl('tool-talmud-text').querySelector('[data-seg="' + page + ':' + seg + '"]');
+}
+
+function talmudOpenComments(page, seg, opener) {
+    const list = talmudSegmentComms(page, seg);
+    if (!list.length) return;
+    talmudLookupClose();
+    const was = talmudCommSheet && list.find(x => x.id === talmudCommSheet.comm);
+    talmudCommSheet = { id: talmudState.id, page, seg, comm: (was || list.find(x => talmudState.comm[x.id]) || list[0]).id };
+    talmudRenderCommSheet();
+    readerSheetOpen('tool-talmud-comments', opener);
+    readerCommSheetShow(talmudSegmentNode(page, seg));
+}
+
+function talmudRenderCommSheet() {
+    const at = talmudCommSheet;
+    if (!at) return;
+    const here = at.id === talmudState.id && at.page === talmudState.page;
+    const list = here ? talmudSegmentComms(at.page, at.seg) : [];
+    const places = list.length ? talmudCommPlaces() : [];
+    const k = places.indexOf(at.seg);
+    if (k < 0) { readerSheetClose('tool-talmud-comments'); return; }
+    const comm = list.find(x => x.id === at.comm) || list[0];
+    at.comm = comm.id;
+    const data = (talmudCommLoaded[comm.id] || {})[talmudState.id];
+    if (!data) talmudLoadComm([comm], talmudState.id);   // l'écran se refait tout seul à son arrivée
+    else if (!talmudState.seen[comm.id]) { talmudState.seen[comm.id] = true; talmudRenderSource(); }
+    const tr = TalmudCore.find(talmudIndex, talmudState.id);
+    const place = t('tools.reader_passage_place', { tractate: tr.fr, amoud: TalmudCore.amoudLabel(tr.start, at.page), n: k + 1 });
+    const go = seg => (seg === undefined ? null : () => talmudOpenComments(at.page, seg));
+    readerCommSheetRender('tool-talmud-comments', {
+        title: t(list.length === 1 ? 'tools.reader_comm_heading_one' : 'tools.reader_comm_heading', { place, n: list.length }),
+        comms: list,
+        current: comm.id,
+        onPick: id => { at.comm = id; talmudRenderCommSheet(); },
+        body: data ? (((data.pages[at.page] || [])[at.seg]) || []).map(raw => talmudComment(comm, raw)) : null,
+        prev: go(places[k - 1]),
+        next: go(places[k + 1])
+    });
+}
+
+readerSheetOnClose['tool-talmud-comments'] = () => {
+    const at = talmudCommSheet;
+    talmudCommSheet = null;
+    readerCommSheetUnmark();
+    const block = at ? talmudSegmentNode(at.page, at.seg) : null;
+    const badge = block && block.querySelector('[data-badge]');
+    if (badge) badge.focus({ preventScroll: true });
+};
 
 function talmudToggleComm(id, checked) {
     talmudState.comm[id] = checked;
@@ -327,8 +383,8 @@ function talmudToggleComm(id, checked) {
     if (checked) talmudLoadComments(talmudState.id);
 }
 
-// Le panneau « Affichage » (replié) : une case par exégète du registre, construites une fois (le focus du clavier ne se perd pas à chaque affichage), puis les voyelles,
-// le dictionnaire et le résumé. Un exégète qui ne couvre pas le traité n'est pas proposé. Le titre replié dit ce qui est actif : « Affichage · Rachi ».
+// La partie « Commentateurs » du panneau « Affichage » : une case par exégète du registre, construites une fois (le focus du clavier ne se perd pas à chaque
+// affichage). Un exégète qui ne couvre pas le traité n'est pas proposé. Le titre replié dit qui est coché : « Commentateurs · Rachi ».
 function talmudRenderCommPanel() {
     const panel = toolEl('tool-talmud-comm');
     const list = toolEl('tool-talmud-comm-list');
@@ -360,10 +416,9 @@ function talmudRenderCommPanel() {
     });
     RashiScript.mount(toolEl('tool-talmud-rashiscript'), talmudRender, available.map(c => c.id));
     const active = talmudCommActive();
-    const parts = [t('tools.talmud_options')];
-    if (active.length) parts.push(active.map(c => c.name).join(', '));
-    if (talmudState.vowels === 'consonants') parts.push(t('tools.tanakh_vowels_consonants'));
-    toolEl('tool-talmud-options-summary').textContent = parts.join(' · ');
+    toolEl('tool-talmud-comm-summary').textContent = active.length
+        ? t('tools.tanakh_comm_title') + ' · ' + (active.length <= 3 ? active.map(c => c.name).join(', ') : active.length)
+        : t('tools.tanakh_comm_title');
 }
 
 // Un passage de commentaire : <b> le mot commenté, <i> une citation, <small> une variante. Le texte ne passe jamais par du HTML brut.
@@ -389,12 +444,10 @@ function talmudCommTag(comm, p) {
     p.insertBefore(tag, p.firstChild);
 }
 
-// Les commentaires du segment : ceux dont la case est cochée et, si la pastille est ouverte, tous ceux qui le commentent ; seulement ceux dont le traité est
-// chargé et qui ont quelque chose à dire ici. L'étiquette de nom n'est utile qu'à partir de deux exégètes.
-function talmudCommParagraphs(page, seg, inSegment) {
-    const open = !!talmudState.open[page + ':' + seg];
-    const blocks = talmudCommAvailable()
-        .filter(x => talmudState.comm[x.id] || (open && inSegment.includes(x)))
+// Les commentaires du segment sous son texte : ceux dont la case est cochée, seulement ceux dont le traité est chargé et qui ont quelque chose à dire ici.
+// L'étiquette de nom n'est utile qu'à partir de deux exégètes. Les autres se lisent dans le panneau des commentaires (pastille).
+function talmudCommParagraphs(page, seg) {
+    const blocks = talmudCommActive()
         .filter(x => (talmudCommLoaded[x.id] || {})[talmudState.id])
         .map(x => [x, (((talmudCommLoaded[x.id][talmudState.id].pages[page] || [])[seg]) || []).map(raw => talmudComment(x, raw))])
         .filter(([, list]) => list.length);
@@ -470,6 +523,13 @@ function talmudRender() {
     talmudRenderCommPanel();
     talmudRenderSummary(tr);
     talmudRenderText(tr);
+    const label = TalmudCore.amoudLabel(tr.start, page);
+    const chapterNo = TalmudCore.chapterAt(tr, page, 0);
+    readerHeadSet('tool-talmud', tr.fr + ' ' + label, tr.he + ' ' + TalmudCore.hebrewAmoud(label) + (tr.chapters[chapterNo] ? ' · ' + t('tools.talmud_chapter_n', { n: chapterNo + 1 }) : ''));
+    talmudRenderSource();
+}
+
+function talmudRenderSource() {
     toolEl('tool-talmud-source').textContent = [t('tools.talmud_source')].concat(talmudCommSources().map(c => t(c.source))).join(' ');
 }
 
@@ -541,26 +601,30 @@ function talmudRenderText(tr) {
             if (sugyaAt[i]) box.appendChild(talmudSugyaNode(sugyaAt[i], false));
             (michnaRefs[i] || []).forEach(ref => box.appendChild(talmudMichnaRefNode(tr, ref)));
             const block = talmudNode('div', 'tanakh-block talmud-block');
+            block.dataset.seg = wanted.page + ':' + i;
+            if (talmudCommSheet && talmudCommSheet.page === wanted.page && talmudCommSheet.seg === i) block.classList.add('reader-comm-current');
             const p = talmudSegment(raw);
             const inSegment = talmudSegmentComms(wanted.page, i);
             if (inSegment.length) (p.lastLine || p).appendChild(talmudBadge(wanted.page, i, inSegment));
             block.appendChild(p);
-            talmudCommParagraphs(wanted.page, i, inSegment).forEach(x => block.appendChild(x));
+            talmudCommParagraphs(wanted.page, i).forEach(x => block.appendChild(x));
             box.appendChild(block);
         });
         if (focused) {
             const again = box.querySelector('[data-badge="' + focused + '"]');
             if (again) again.focus();
         }
+        talmudRenderCommSheet();
     }).catch(() => { if (!stale()) msg.textContent = t('tools.torah_error'); });
 }
 
 function talmudSelectTractate(id) { talmudOpen(id, 0); talmudScrollTop(); }
-function talmudSelectDaf(value) { talmudOpen(talmudState.id, parseInt(value, 10) || 0); talmudScrollTop(); }
+// Un daf ou un chapitre choisi dans la liste : c'est le choix final, le panneau « Choisir le passage » se ferme.
+function talmudSelectDaf(value) { talmudOpen(talmudState.id, parseInt(value, 10) || 0); readerSheetClose('tool-talmud-nav'); talmudScrollTop(); }
 function talmudSelectChapter(value) {
     const tr = TalmudCore.find(talmudIndex, talmudState.id);
     const c = tr && tr.chapters[parseInt(value, 10)];
-    if (c) { talmudOpen(tr.id, c.from[0]); talmudScrollTop(); }
+    if (c) { talmudOpen(tr.id, c.from[0]); readerSheetClose('tool-talmud-nav'); talmudScrollTop(); }
 }
 
 function talmudGo(delta) {
@@ -569,8 +633,8 @@ function talmudGo(delta) {
 }
 
 function talmudScrollTop() {
-    const top = toolEl('tool-talmud-top');
-    if (top && top.scrollIntoView) top.scrollIntoView({ block: 'start', behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const screen = toolEl('screen-tool-talmud');
+    if (screen && screen.scrollTo) screen.scrollTo({ top: 0, behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 
 

@@ -17114,8 +17114,6 @@ body[data-view-profile="religieux"] .league-btn {
 .torah-nav .tool-history-chip { min-width: 44px; min-height: 44px; font-size: 20px; }
 .tanakh-chips-sep { margin: 10px 0; border: 0; border-top: 2px solid var(--border-soft, #c9ced8); }
 .tanakh-toggles { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; }
-.tanakh-auto-btn { margin: 6px 0; }
-.tanakh-auto-btn[aria-pressed="true"] { background: var(--tk-accent, #eaf1ff); border-color: var(--tk-toggle-active, currentColor); }
 .tanakh-nav-bottom { margin: 18px 0 8px; }
 .tanakh-nav-bottom .tanakh-nav-label { flex: 1; min-width: 0; font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #screen-tool-tanakh .torah-nav { scroll-margin-top: 64px; }
@@ -17129,8 +17127,6 @@ body[data-view-profile="religieux"] .league-btn {
 @supports not selector(::-webkit-scrollbar) {
     #screen-tool-tanakh { scrollbar-width: auto; scrollbar-color: var(--tk-sb-thumb-hover) var(--tk-sb-track); }
 }
-.tanakh-nav-flash { animation: tanakhNavFlash 1s ease-out; border-radius: 28px; }
-@keyframes tanakhNavFlash { 0% { box-shadow: 0 0 0 0 rgba(47, 111, 237, 0.55); } 60% { box-shadow: 0 0 0 10px rgba(47, 111, 237, 0); } 100% { box-shadow: 0 0 0 0 rgba(47, 111, 237, 0); } }
 .torah-chapter { width: auto; min-width: 150px; }
 .torah-text { margin: 16px 0 8px; font-family: 'HX Torah', 'Times New Roman', serif; direction: rtl; text-align: right; color: var(--text-dark); }
 .torah-line { margin: 0 0 4px; font-size: 22px; line-height: 2.1; }
@@ -17272,13 +17268,95 @@ body[data-view-profile="religieux"] .league-btn {
 :root { --reader-scale: 1; }
 .reader-size { display: inline-flex; gap: 6px; align-items: center; }
 .reader-size-btn { min-width: 44px; font-weight: 700; }
-/* Talmud : « Affichage » à gauche, A− / A+ toujours visibles à droite de la même ligne. */
-/* Le panneau occupe toute la largeur ; A− / A+ sont posés par-dessus, en haut à droite (à côté du titre du panneau). */
-.talmud-options-head { position: relative; width: 100%; box-sizing: border-box; }
-.talmud-options-head > details { display: block; width: 100%; min-width: 0; }
-.talmud-options-head > details > summary { padding-inline-end: 112px; min-height: 44px; box-sizing: border-box; }
-.talmud-options-head > .reader-size { position: absolute; top: 0; inset-inline-end: 0; }
 .reader-size-btn:disabled { opacity: 0.4; cursor: default; }
+
+/* --- LECTEURS (Tanakh, Michna, Talmud) : le texte d'abord (js/app/reader-sheet.js) ---------------------------------------------------------------
+   En haut, un en-tête collé : le passage lu (il ouvre « Choisir le passage ») et « Aa » (il ouvre « Affichage ») ; le bouton retour, fixe, reste à
+   sa place à gauche. Au-dessus du texte, seulement le résumé replié sur une ligne (et le bandeau d'une haftara). En bas, une barre flottante :
+   précédent, passage (remonte au début), défilement automatique, suivant. Les réglages montent du bas dans des panneaux. */
+body > .list-screen.reader-screen { padding-top: 0; }
+.reader-head { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 8px; width: calc(100% + 40px); margin: 0 -20px; box-sizing: border-box; padding: calc(var(--sat, 0px) + 17px) 16px 8px 68px; background: color-mix(in srgb, var(--bg-color) 92%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-soft); }
+.reader-title { flex: 1; min-width: 0; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 2px 6px; border: 0; border-radius: 14px; background: transparent; color: var(--text-dark); font: inherit; cursor: pointer; }
+@media (hover: hover) { .reader-title:hover { background: var(--selected-tint); } }
+.reader-title-main { display: flex; align-items: center; gap: 6px; max-width: 100%; font-size: 17px; font-weight: 700; color: var(--primary-blue); }
+.reader-title-main::after { content: ""; flex: none; width: 7px; height: 7px; margin-top: -4px; border-right: 2.4px solid currentColor; border-bottom: 2.4px solid currentColor; transform: rotate(45deg); }
+.reader-title-main, .reader-title-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reader-title-sub { max-width: 100%; font-size: 12px; color: var(--muted-text); }
+.reader-title-sub[hidden] { display: none; }
+.reader-aa { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--primary-blue); color: #fff; font: 700 16px/1 var(--font-main); letter-spacing: -0.5px; cursor: pointer; box-shadow: var(--card-shadow); }
+:root[data-theme="dark"] .reader-title-main { color: var(--text-dark); }
+:root[data-theme="dark"] .reader-aa { background: var(--surface-2); color: var(--text-dark); border: 1px solid var(--border-soft); }
+.reader-top { gap: 8px; margin-top: 10px; }
+.reader-top .tool-msg:empty { display: none; }
+.reader-top .tanakh-cycle { margin: 0; }
+.reader-screen .tanakh-text { margin-top: 12px; scroll-margin-top: calc(var(--sat, 0px) + 96px); }
+.reader-screen .tanakh-block { scroll-margin-top: calc(var(--sat, 0px) + 96px); }
+/* Le résumé : une ligne, dépliée au toucher. */
+.reader-brief > summary { display: block; min-height: 24px; padding-inline-end: 22px; position: relative; cursor: pointer; list-style: none; }
+.reader-brief > summary::-webkit-details-marker { display: none; }
+.reader-brief > summary::after { content: ""; position: absolute; inset-inline-end: 4px; top: 7px; width: 7px; height: 7px; border-right: 2px solid var(--muted-text); border-bottom: 2px solid var(--muted-text); transform: rotate(45deg); }
+.reader-brief[open] > summary::after { top: 10px; transform: rotate(225deg); }
+.reader-brief:not([open]) > summary { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reader-brief[open] > .tanakh-cycle-row { margin-top: 6px; }
+/* La barre du bas, collée au bas de l'écran pendant la lecture ; cachée pendant le défilement automatique (sa propre barre prend la place). */
+.reader-dock { position: sticky; bottom: calc(var(--sab, 0px) + 12px); z-index: 40; display: flex; align-items: center; gap: 2px; width: 100%; max-width: 520px; box-sizing: border-box; margin: 18px 0 8px; padding: 5px; border: 1px solid var(--border-soft); border-radius: 30px; background: var(--surface); box-shadow: 0 10px 30px rgba(0, 26, 75, 0.14); }
+.reader-dock .tool-history-chip { flex: none; min-width: 44px; min-height: 44px; padding: 0 10px; border: 0; background: transparent; font-size: 20px; }
+.reader-dock .tool-history-chip:disabled { opacity: 0.35; cursor: default; }
+.reader-dock .tanakh-nav-label { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; color: var(--text-dark); }
+.reader-dock .reader-play { display: flex; align-items: center; justify-content: center; width: 44px; padding: 0; border-radius: 50%; background: var(--selected-tint); color: var(--text-dark); }
+.reader-dock .reader-play[aria-pressed="true"] { background: var(--primary-blue); color: #fff; }
+.has-autoscroll .reader-dock { visibility: hidden; }
+/* Les panneaux du bas. */
+.reader-screen.reader-sheet-open { overflow: hidden; }
+.reader-sheet { position: fixed; inset: 0; z-index: 90; display: flex; align-items: flex-end; justify-content: center; }
+.reader-sheet[hidden] { display: none; }
+.reader-sheet-backdrop { position: absolute; inset: 0; background: rgba(10, 20, 40, 0.38); }
+.reader-sheet-panel { position: relative; display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 560px; max-height: calc(100% - var(--sat, 0px) - 48px); overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 8px 20px calc(var(--sab, 0px) + 20px); border-radius: 24px 24px 0 0; background: var(--surface); color: var(--text-dark); box-shadow: 0 -10px 30px rgba(0, 26, 75, 0.18); text-align: start; direction: ltr; outline: none; }
+.reader-sheet-panel::before { content: ""; flex: none; align-self: center; width: 40px; height: 5px; border-radius: 3px; background: var(--border-soft); }
+.reader-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.reader-sheet-head h3 { margin: 0; min-width: 0; font-size: 19px; color: var(--text-dark); }
+.reader-sheet-done { flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: var(--selected-tint); color: var(--text-dark); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.reader-sheet-close { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--selected-tint); color: var(--text-dark); font-size: 16px; cursor: pointer; }
+.reader-sheet-label { margin: 10px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-text); }
+.reader-sheet .ben-rites, .reader-sheet .torah-nav, .reader-sheet .tanakh-book-select { margin: 0; }
+.reader-sheet .tanakh-cycle { margin: 4px 0 0; }
+.reader-sheet .tool-small { margin: 0; }
+/* Michna et Talmud : leurs choix « Voyelles » et « Disposition » prennent l'habillage en bande du Tanakh (.ben-rites). */
+.reader-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 4px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface-2); }
+.reader-seg .tool-history-chip { min-height: 40px; padding: 6px 4px; border: 0; border-radius: 10px; background: transparent; font-size: 14px; font-weight: 600; }
+.reader-seg .tool-history-chip[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); font-weight: 800; }
+.reader-size-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; font-size: 15px; font-weight: 600; }
+/* Les cases « Résumé », « Chné Mikra »… : une ligne chacune, l'interrupteur à droite. */
+.reader-switch { display: flex; flex-direction: row-reverse; justify-content: space-between; gap: 12px; min-height: 52px; border-bottom: 1px solid var(--border-soft); font-size: 15px; font-weight: 600; }
+.reader-switch[hidden] { display: none; }
+.reader-switch input { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 46px; height: 28px; margin: 0; border-radius: 14px; background: color-mix(in srgb, var(--text-dark) 25%, var(--surface)); cursor: pointer; transition: background 0.15s; }
+.reader-switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); transition: left 0.15s; }
+.reader-switch input:checked { background: var(--primary-blue); }
+:root[data-theme="dark"] .reader-switch input:checked { background: #7fa6c9; }
+.reader-switch input:checked::after { left: 21px; }
+.reader-switch input:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 2px; }
+.reader-sheet .tanakh-comm-panel { margin: 0; border-bottom: 1px solid var(--border-soft); }
+.reader-sheet .tanakh-comm-panel > summary { display: flex; align-items: center; min-height: 52px; font-size: 15px; font-weight: 600; }
+.reader-sheet .tanakh-comm-panel[open] > summary { margin-bottom: 4px; }
+.reader-sheet .tanakh-comm-panel > .tool-small { margin-bottom: 6px; }
+.reader-sheet .tanakh-comm-list { padding-bottom: 8px; }
+/* Le panneau des commentaires : plus bas, pour que l'endroit commenté reste lisible au-dessus ; un onglet par commentateur, à sa couleur. */
+.reader-comm-sheet .reader-sheet-backdrop { background: rgba(10, 20, 40, 0.16); }
+.reader-comm-sheet .reader-sheet-panel { height: 62vh; overflow: hidden; }
+.reader-comm-tabs { display: flex; flex: none; gap: 6px; overflow-x: auto; padding: 2px 0 4px; scrollbar-width: none; }
+.reader-comm-tabs::-webkit-scrollbar { display: none; }
+.reader-comm-tab { flex: none; min-height: 40px; padding: 0 12px; border: 2px solid var(--comm-color, var(--muted-text)); border-radius: 20px; background: var(--surface); color: var(--text-dark); font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.reader-comm-tab[aria-selected="true"] { background: color-mix(in srgb, var(--comm-color, var(--muted-text)) 70%, #000); border-color: color-mix(in srgb, var(--comm-color, var(--muted-text)) 70%, #000); color: #fff; font-weight: 700; }
+.reader-comm-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 14px; border-radius: 14px; background: color-mix(in srgb, var(--bg-color) 60%, var(--surface)); font-family: var(--torah-font); }
+.reader-comm-body .tanakh-comm { color: var(--text-dark); border-inline-start: 0; padding-inline-start: 0; }
+.reader-comm-body > .tool-small { margin: 10px 0; font-family: var(--font-main); }
+.reader-comm-foot { display: flex; flex: none; gap: 8px; }
+.reader-comm-foot .tool-history-chip { flex: 1; font-weight: 600; }
+.reader-comm-foot .tool-history-chip:last-child { background: var(--primary-blue); border-color: var(--primary-blue); color: #fff; }
+:root[data-theme="dark"] .reader-comm-foot .tool-history-chip:last-child { background: var(--surface-2); border-color: var(--border-soft); color: var(--text-dark); }
+.reader-comm-foot .tool-history-chip:disabled { opacity: 0.4; cursor: default; }
+.reader-comm-current { border-radius: 10px; box-shadow: 0 0 0 2px var(--primary-blue); background: color-mix(in srgb, var(--surface) 70%, transparent); }
+:root[data-theme="dark"] .reader-comm-current { box-shadow: 0 0 0 2px #7fa6c9; }
 .tanakh-verse { margin: 0 0 14px; font-size: calc(22px * var(--reader-scale, 1)); line-height: 1.9; }
 .tanakh-num { font-family: system-ui, sans-serif; font-size: 13px; font-weight: 700; color: var(--muted-text); margin-inline-end: 4px; }
 .tanakh-group { margin: 6px 0 10px; }
@@ -17309,13 +17387,8 @@ body[data-view-profile="religieux"] .league-btn {
 /* Le numéro d'un verset commenté est un bouton (pastille discrète) ; ouvert, il se remplit comme la pastille « 💬 n » du verset par verset. */
 .tanakh-num-btn { padding: 0 6px; min-height: 22px; border: 1px solid var(--border-soft, #c9ced8); border-radius: 10px; background: transparent; cursor: pointer; position: relative; }
 .tanakh-num-btn::after { content: ""; position: absolute; inset: -8px -4px; }   /* zone de toucher plus large que la pastille */
-.tanakh-num-btn[aria-expanded="true"] { background: var(--muted-text); border-color: var(--muted-text); color: #fff; }
-.tanakh-flow-comm { margin: 0 0 14px; padding: 6px 0 2px; border-top: 1px solid var(--border-soft, #c9ced8); border-bottom: 1px solid var(--border-soft, #c9ced8); direction: ltr; }
-.tanakh-flow-comm-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 700 13px system-ui, sans-serif; color: var(--muted-text); text-align: start; }
-.tanakh-flow-comm-hide { min-height: 32px; padding: 0 10px; border: 0; background: transparent; color: var(--muted-text); font: 700 13px system-ui, sans-serif; text-decoration: underline; cursor: pointer; }
 .tanakh-targum { margin: 0 0 6px; padding-inline-start: 10px; border-inline-start: 3px solid #b8860b; font-family: var(--torah-font); font-size: calc(20px * var(--reader-scale, 1)); line-height: 1.8; color: var(--muted-text); }
 .tanakh-comm-badge { margin-inline-start: 8px; padding: 0 8px; min-height: 24px; border: 1px solid var(--border-soft, #c9ced8); border-radius: 12px; background: transparent; color: var(--muted-text); font: 700 12px system-ui, sans-serif; cursor: pointer; vertical-align: middle; }
-.tanakh-comm-badge[aria-expanded="true"] { background: var(--muted-text); color: #fff; }
 .tanakh-comm-panel { margin: 8px 0; }
 .tanakh-comm-panel[hidden] { display: none; }
 .tanakh-comm-panel summary { cursor: pointer; font-weight: 700; color: var(--text-dark); }
@@ -18495,20 +18568,12 @@ body:has(#screen-recit:not(.hidden))::after {
 ::highlight(talmud-word) { background-color: rgba(212, 160, 23, 0.35); color: inherit; }
 
 /* Écran du Talmud, réglages resserrés : le traité en un menu, le daf et le chapitre sur une même ligne, les options repliées, le résumé replié. */
-.talmud-panel .tanakh-book-select { margin: 4px 0; }
 .talmud-nav { flex-wrap: nowrap; gap: 6px; margin: 6px 0; }
 .talmud-nav .tool-history-chip { flex: 0 0 auto; }
 .talmud-nav .torah-chapter { min-width: 0; flex: 1 1 0; width: auto; margin: 0; text-overflow: ellipsis; }
-.talmud-options { margin: 4px 0; }
-.talmud-options > summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
-.talmud-options[open] > summary { margin-bottom: 4px; }
-.talmud-options-title { margin: 4px 0 2px; }
 .talmud-summary { margin: 4px 0; }
 .talmud-summary > summary { cursor: pointer; list-style-position: outside; }
 .talmud-summary > .tanakh-cycle-row { margin-top: 6px; }
-.talmud-panel { gap: 6px; }
-.talmud-panel .tool-msg:empty { display: none; }
-.talmud-panel + .tanakh-text { margin-top: 8px; }
 
 /* Titres de sugya (js/app/talmud.js) : une ligne devant chaque développement, discrète, dans le sens de lecture du français. */
 .talmud-sugya { margin: 16px 0 6px; padding: 6px 10px; border-inline-start: 3px solid var(--accent, #d4a017); background: color-mix(in srgb, var(--surface) 70%, transparent); direction: ltr; text-align: start; font: 600 calc(14px * var(--reader-scale, 1))/1.4 system-ui, sans-serif; color: var(--text-dark); border-radius: 0 8px 8px 0; }

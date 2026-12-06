@@ -76,7 +76,7 @@ function tanakhFlowOn() {
     return tanakhState.flow === 'text';
 }
 
-let tanakhState = { haftara: null, book: null, chapter: 0, parasha: 0, aliyah: 0, mode: 'chapter', vowels: 'full', show: 'both', flow: tanakhStoredFlow(), summary: tanakhStoredSummary(), comm: {}, open: {}, chne: false };  // mode : 'chapter' ou 'parasha' ; parasha : rang dans les parachiot du livre ; aliyah : 0 (toute la paracha), 1 à 7, 8 (maftir) ; chne : mode Chné Mikra ; chapter : index dans le livre (0 = premier) ; comm : { id: true } cochés ; open : { 'chapitre:verset': true } dépliés par la pastille
+let tanakhState = { haftara: null, book: null, chapter: 0, parasha: 0, aliyah: 0, mode: 'chapter', vowels: 'full', show: 'both', flow: tanakhStoredFlow(), summary: tanakhStoredSummary(), comm: {}, seen: {}, chne: false };  // mode : 'chapter' ou 'parasha' ; parasha : rang dans les parachiot du livre ; aliyah : 0 (toute la paracha), 1 à 7, 8 (maftir) ; chne : mode Chné Mikra ; chapter : index dans le livre (0 = premier) ; comm : { id: true } cochés ; seen : { id: true } lus dans le panneau des commentaires (leur source se mentionne)
 // show : 'both' (hébreu et français), 'he' (hébreu seul), 'fr' (français seul)
 // flow : 'verses' (un verset par bloc, avec commentaires et Chné Mikra) ou 'text' (texte continu : les versets se suivent dans un même paragraphe, sans
 // retour à la ligne ; les commentaires s'ouvrent au toucher du numéro d'un verset, pas de Chné Mikra). Mémorisé sur l'appareil.
@@ -101,6 +101,7 @@ function tanakhOpenParasha(gi, aliyah, from) {
 
 function toolTanakhInit() {
     autoScrollClose('tanakh');
+    readerSheetCloseAll('screen-tool-tanakh');
     if (tanakhPendingHaftara && tanakhIndex) {
         const ph = tanakhPendingHaftara;
         tanakhPendingHaftara = null;
@@ -154,7 +155,7 @@ function tanakhOpen(id, extra) {
     const msg = toolEl('tool-tanakh-msg');
     const show = (book) => {
         tanakhLoaded[id] = book;
-        tanakhState = { book: id, chapter: 0, parasha: 0, aliyah: 0, mode: tanakhState.mode, vowels: tanakhState.vowels, show: tanakhState.show, flow: tanakhState.flow, summary: tanakhState.summary, comm: tanakhState.comm, open: {}, chne: tanakhState.chne, haftara: null };
+        tanakhState = { book: id, chapter: 0, parasha: 0, aliyah: 0, mode: tanakhState.mode, vowels: tanakhState.vowels, show: tanakhState.show, flow: tanakhState.flow, summary: tanakhState.summary, comm: tanakhState.comm, seen: {}, chne: tanakhState.chne, haftara: null };
         Object.assign(tanakhState, extra || {});
         msg.textContent = '';
         tanakhRender();
@@ -231,11 +232,10 @@ function tanakhCommAvailable() {
     return TANAKH_COMMENTATORS.filter(c => tanakhCommCovers(c, entry));
 }
 
-// Les exégètes dont un commentaire est à l'écran, donc dont la source se mentionne : les cochés, et ceux qu'une pastille dépliée a fait charger.
+// Les exégètes dont un commentaire a été à l'écran, donc dont la source se mentionne : les cochés, et ceux qu'on a lus dans le panneau des commentaires.
 function tanakhCommSources() {
-    const opened = Object.keys(tanakhState.open).length > 0;
-    const flow = tanakhFlowOn();   // en texte continu, seuls les versets ouverts montrent des commentaires : les cases cochées ne comptent pas
-    return tanakhCommAvailable().filter(c => (!flow && tanakhState.comm[c.id]) || (opened && (tanakhCommLoaded[c.id] || {})[tanakhState.book]));
+    const flow = tanakhFlowOn();   // en texte continu, les commentaires ne se lisent que dans le panneau : les cases cochées ne comptent pas
+    return tanakhCommAvailable().filter(c => (!flow && tanakhState.comm[c.id]) || (tanakhState.seen[c.id] && (tanakhCommLoaded[c.id] || {})[tanakhState.book]));
 }
 
 // Les commentateurs cochés qui couvrent le livre ouvert : ceux qu'on affiche.
@@ -294,8 +294,8 @@ function tanakhVerseComms(c, v) {
     return counts.order.map((id, k) => (mask >> k) & 1 ? available.find(c => c.id === id) : null).filter(Boolean);
 }
 
-// La pastille d'un verset : « 💬 n », n exégètes le commentent ; au toucher, elle déplie (ou replie) tous leurs commentaires sur ce verset,
-// cochés ou non. Le nom des exégètes est dans l'infobulle et l'étiquette d'accessibilité.
+// La pastille d'un verset : « 💬 n », n exégètes le commentent ; au toucher, elle ouvre le panneau des commentaires du verset (un onglet par
+// exégète, cochés ou non). Le nom des exégètes est dans l'infobulle et l'étiquette d'accessibilité.
 function tanakhBadge(c, v, list) {
     const key = c + ':' + v;
     const names = list.map(c => c.name).join(', ');
@@ -306,17 +306,84 @@ function tanakhBadge(c, v, list) {
     btn.textContent = '💬 ' + list.length;
     btn.title = names;
     btn.setAttribute('aria-label', t(list.length === 1 ? 'tools.tanakh_comm_count_one' : 'tools.tanakh_comm_count', { n: list.length, names }));
-    btn.setAttribute('aria-expanded', tanakhState.open[key] ? 'true' : 'false');
-    btn.onclick = () => tanakhToggleVerse(c, v);
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.onclick = () => tanakhOpenComments(c, v, btn);
     return btn;
 }
 
-function tanakhToggleVerse(c, v) {
-    const key = c + ':' + v;
-    if (tanakhState.open[key]) delete tanakhState.open[key]; else tanakhState.open[key] = true;
-    tanakhRenderText(tanakhCurrent());
-    if (tanakhState.open[key]) tanakhLoadComm(tanakhVerseComms(c, v), tanakhState.book);
+// --- Le panneau des commentaires d'un verset (js/app/reader-sheet.js) ------------------------------------------------------------------------
+let tanakhCommSheet = null;   // { book, c, v, comm } : le verset dont le panneau montre les commentaires, et l'onglet ouvert ; null : panneau fermé
+
+// Les versets commentés du texte affiché, dans l'ordre : « verset précédent / suivant » du panneau passent de l'un à l'autre.
+function tanakhCommPlaces() {
+    const book = tanakhCurrent();
+    if (!book) return [];
+    const out = [];
+    tanakhSegments(book).forEach(({ c, from, to }) => {
+        const end = Math.min(to, (book.chapters[c] || []).length);
+        for (let i = from; i < end; i++) if (tanakhVerseComms(c, i).length) out.push({ c, v: i });
+    });
+    return out;
 }
+
+// « Genèse 1, 3 » (ou « I Samuel 4, 2 » pour un livre en parties).
+function tanakhVersePlace(book, c, v) {
+    const entry = tanakhIndex.books.find(b => b.id === tanakhState.book);
+    const part = book.parts ? tanakhPartOf(book, c) : null;
+    return (part ? part.fr + ' ' + (c - part.first + 1) : (entry ? entry.fr : '') + ' ' + (c + 1)) + ', ' + (v + 1);
+}
+
+// Le verset dans le texte affiché : son bloc (verset par verset) ou son numéro (texte continu).
+function tanakhVerseNode(c, v) {
+    const box = toolEl('tool-tanakh-text');
+    return box.querySelector('[data-verse="' + c + ':' + v + '"]') || box.querySelector('[data-badge^="' + c + ':' + v + ':"]');
+}
+
+// Ouvre le panneau sur le verset ; l'onglet ouvert reste celui du dernier exégète lu s'il commente ce verset, sinon le premier coché, sinon le premier.
+function tanakhOpenComments(c, v, opener) {
+    const list = tanakhVerseComms(c, v);
+    if (!list.length) return;
+    const was = tanakhCommSheet && list.find(x => x.id === tanakhCommSheet.comm);
+    tanakhCommSheet = { book: tanakhState.book, c, v, comm: (was || list.find(x => tanakhState.comm[x.id]) || list[0]).id };
+    tanakhRenderCommSheet();
+    readerSheetOpen('tool-tanakh-comments', opener);
+    readerCommSheetShow(tanakhVerseNode(c, v));
+}
+
+function tanakhRenderCommSheet() {
+    const at = tanakhCommSheet;
+    if (!at) return;
+    const book = tanakhCurrent();
+    const list = book && at.book === tanakhState.book ? tanakhVerseComms(at.c, at.v) : [];
+    const places = list.length ? tanakhCommPlaces() : [];
+    const k = places.findIndex(p => p.c === at.c && p.v === at.v);
+    if (k < 0) { readerSheetClose('tool-tanakh-comments'); return; }   // le verset n'est plus à l'écran (autre livre, autre chapitre)
+    const comm = list.find(x => x.id === at.comm) || list[0];
+    at.comm = comm.id;
+    const data = (tanakhCommLoaded[comm.id] || {})[tanakhState.book];
+    if (!data) tanakhLoadComm([comm], tanakhState.book);   // la page se refait toute seule à son arrivée
+    else if (!tanakhState.seen[comm.id]) { tanakhState.seen[comm.id] = true; tanakhRenderSource(); }
+    const go = p => (p ? () => tanakhOpenComments(p.c, p.v) : null);
+    readerCommSheetRender('tool-tanakh-comments', {
+        title: t(list.length === 1 ? 'tools.reader_comm_heading_one' : 'tools.reader_comm_heading', { place: tanakhVersePlace(book, at.c, at.v), n: list.length }),
+        comms: list,
+        current: comm.id,
+        onPick: id => { at.comm = id; tanakhRenderCommSheet(); },
+        body: data ? tanakhCommBlock(comm, data, at.c, at.v) : null,
+        prev: go(places[k - 1]),
+        next: go(places[k + 1])
+    });
+}
+
+// Le panneau se ferme : le verset n'est plus marqué, et le focus revient à sa pastille (le texte a pu être reconstruit entre-temps).
+readerSheetOnClose['tool-tanakh-comments'] = () => {
+    const at = tanakhCommSheet;
+    tanakhCommSheet = null;
+    readerCommSheetUnmark();
+    const node = at ? tanakhVerseNode(at.c, at.v) : null;
+    const badge = node && (node.matches('[data-badge]') ? node : node.querySelector('[data-badge]'));
+    if (badge) badge.focus({ preventScroll: true });
+};
 
 function tanakhToggleComm(id, checked) {
     tanakhState.comm[id] = checked;
@@ -341,8 +408,34 @@ function tanakhRender() {
     tanakhRenderCommPanel();
     tanakhRenderChneToggle();
     tanakhRenderText(book);
+    tanakhRenderHead(book);
+    tanakhRenderCommSheet();
+    tanakhRenderSource();
+}
+
+function tanakhRenderSource() {
+    const book = tanakhCurrent();
+    if (!book) return;
     const source = t('tools.tanakh_source', { edition: book.edition });
     toolEl('tool-tanakh-source').textContent = [source].concat(tanakhChneOn() ? [t('tools.tanakh_onkelos_source')] : [], tanakhCommSources().map(c => t(c.sourceNach && book.group !== 'torah' ? c.sourceNach : c.source))).join(' ');
+}
+
+// L'en-tête : ce qu'on lit (« Genèse 3 », « Vayéra · 2ᵉ aliyah », la haftara ouverte), et dessous le nom hébreu du livre. Le toucher ouvre « Choisir le passage ».
+function tanakhRenderHead(book) {
+    const entry = tanakhIndex.books.find(b => b.id === tanakhState.book);
+    if (!entry) return;
+    const hf = tanakhState.haftara;
+    if (hf) { readerHeadSet('tool-tanakh', t(hf.kind === 'reading' ? 'tools.tanakh_reading_title' : 'tools.tanakh_haftara_title', { name: hf.title }), entry.fr + ' · ' + entry.he); return; }
+    if (tanakhMode() === 'parasha') {
+        const p = tanakhBookParashot()[tanakhState.parasha];
+        const n = tanakhState.aliyah;
+        const main = p ? p.fr + (n ? ' · ' + (n === 8 ? t('tools.tanakh_maftir') : t('tools.tanakh_aliyah_n', { n })) : '') : entry.fr;
+        readerHeadSet('tool-tanakh', main, entry.fr + (p ? ' · ' + p.he : ''));
+        return;
+    }
+    const c = tanakhState.chapter;
+    const part = book.parts ? tanakhPartOf(book, c) : null;
+    readerHeadSet('tool-tanakh', part ? part.fr + ' ' + (c - part.first + 1) : entry.fr + ' ' + (c + 1), entry.he);
 }
 
 // Les 24 livres dans une liste déroulante, groupés par tradition (Torah, Nevi'im, Ketouvim). Un livre non généré est désactivé.
@@ -561,18 +654,27 @@ function tanakhToggleSummary(checked) {
     tanakhRender();
 }
 
+// Le résumé, replié sur une ligne au-dessus du texte : la phrase la plus proche de ce qu'on lit (le chapitre, ou la paracha) ; dépliée, elle se lit
+// en entier, avec celle du livre dessous.
+let tanakhSummaryOpen = false;
 function tanakhRenderSummary() {
     const box = toolEl('tool-tanakh-summary');
     if (!box) return;
     toolClear(box);
     const lines = tanakhSummaryLines();
     box.hidden = !lines.length;
-    lines.forEach(([label, text]) => {
-        const row = tanakhCycleNode('div', 'tanakh-cycle-row');
-        row.appendChild(tanakhCycleNode('strong', '', label + ' '));
-        row.appendChild(tanakhCycleNode('span', 'tool-small', text));
-        box.appendChild(row);
-    });
+    if (!lines.length) return;
+    const row = ([label, text], tag, cls) => {
+        const el = tanakhCycleNode(tag, cls);
+        el.appendChild(tanakhCycleNode('strong', '', label + ' '));
+        el.appendChild(tanakhCycleNode('span', 'tool-small', text));
+        return el;
+    };
+    const ordered = lines.slice().reverse();
+    box.appendChild(row(ordered[0], 'summary', ''));
+    ordered.slice(1).forEach(line => box.appendChild(row(line, 'div', 'tanakh-cycle-row')));
+    box.open = tanakhSummaryOpen;
+    box.ontoggle = () => { tanakhSummaryOpen = box.open; };
 }
 
 // La rangée « Toute la paracha · 1 à 7 · Maftir » : visible en mode paracha, une fois le fichier des aliyot chargé.
@@ -589,7 +691,7 @@ function tanakhRenderAliyah() {
         btn.setAttribute('aria-pressed', n === tanakhState.aliyah ? 'true' : 'false');
         btn.textContent = n === 0 ? t('tools.tanakh_aliyah_all') : n === 8 ? t('tools.tanakh_maftir') : String(n);
         btn.title = n === 0 ? '' : (n === 8 ? t('tools.tanakh_maftir') : t('tools.tanakh_aliyah_n', { n })) + ' · ' + TANAKH_ALIYAH_HE[n - 1];
-        btn.onclick = () => { tanakhState.aliyah = n; tanakhRender(); };
+        btn.onclick = () => { tanakhState.aliyah = n; tanakhRender(); readerSheetClose('tool-tanakh-nav'); tanakhScrollTop(); };
         box.appendChild(btn);
     });
 }
@@ -762,16 +864,14 @@ function tanakhHebrewVerse(verse) {
 // d'aliyah ; avec l'hébreu et le français ensemble, un paragraphe compte aussi au plus TANAKH_FLOW_CHUNK versets, et le français suit
 // l'hébreu de la même tranche.
 // Les commentaires : le numéro d'un verset que des exégètes commentent est un bouton (comme la pastille « 💬 n » du mode verset par verset) ; au
-// toucher, ses commentaires s'ouvrent sous le verset, le paragraphe étant coupé juste après lui (il reprend dessous), au bon endroit du texte.
-// Seuls les versets ouverts montrent des commentaires : les cases du panneau « Commentateurs » (caché ici) ne jouent pas en texte continu.
+// toucher, le panneau des commentaires du verset s'ouvre. Les cases du panneau « Commentateurs » (caché ici) ne jouent pas en texte continu.
 function tanakhRenderFlowText(box, c, from, to, verses, frChapter, marks, showHe, showFr) {
     const groups = [];
     for (let i = from; i < to; i++) {
         const last = groups[groups.length - 1];
         const mark = marks[c + ':' + i];
         const parashah = i > from && /\((?:פ|ס)\)/.test(verses[i - 1]);   // le verset d'avant finit une parasha ouverte (פ) ou fermée (ס) : nouveau paragraphe
-        const afterOpen = i > from && !!tanakhState.open[c + ':' + (i - 1)];   // le verset d'avant montre ses commentaires : le paragraphe s'arrête là
-        if (!last || mark || parashah || afterOpen || (showHe && showFr && i - last.from >= TANAKH_FLOW_CHUNK)) groups.push({ from: i, to: i + 1, marks: mark || [] });
+        if (!last || mark || parashah || (showHe && showFr && i - last.from >= TANAKH_FLOW_CHUNK)) groups.push({ from: i, to: i + 1, marks: mark || [] });
         else last.to = i + 1;
     }
     // Le numéro d'un verset : un bouton quand il a des commentaires, sinon un simple numéro.
@@ -792,8 +892,8 @@ function tanakhRenderFlowText(box, c, from, to, verses, frChapter, marks, showHe
         btn.textContent = text;
         btn.title = names;
         btn.setAttribute('aria-label', t(list.length === 1 ? 'tools.tanakh_comm_count_one' : 'tools.tanakh_comm_count', { n: list.length, names }) + ' (' + t('tools.tanakh_verse_n', { n: i + 1 }) + ')');
-        btn.setAttribute('aria-expanded', tanakhState.open[key] ? 'true' : 'false');
-        btn.onclick = () => tanakhToggleVerse(c, i);
+        btn.setAttribute('aria-haspopup', 'dialog');
+        btn.onclick = () => tanakhOpenComments(c, i, btn);
         return btn;
     };
     const paragraph = (lang, className, group, text, label) => {
@@ -808,55 +908,21 @@ function tanakhRenderFlowText(box, c, from, to, verses, frChapter, marks, showHe
         }
         return p;
     };
-    // Les commentaires du verset `i`, sous son paragraphe : un titre, un bouton pour les masquer, puis les exégètes.
-    const comments = (i) => {
-        const inVerse = tanakhVerseComms(c, i);
-        const box = document.createElement('div');
-        box.className = 'tanakh-flow-comm';
-        const head = document.createElement('div');
-        head.className = 'tanakh-flow-comm-head';
-        const title = document.createElement('span');
-        title.lang = 'fr';
-        title.dir = 'ltr';
-        title.textContent = t('tools.tanakh_flow_comm_title', { n: i + 1 });
-        const hide = document.createElement('button');
-        hide.type = 'button';
-        hide.className = 'tanakh-flow-comm-hide';
-        hide.lang = 'fr';
-        hide.textContent = t('tools.tanakh_flow_comm_hide');
-        hide.onclick = () => tanakhToggleVerse(c, i);
-        head.appendChild(title);
-        head.appendChild(hide);
-        box.appendChild(head);
-        const paragraphs = tanakhCommParagraphs(c, i, inVerse, true);
-        paragraphs.forEach(p => box.appendChild(p));
-        if (inVerse.some(x => !(tanakhCommLoaded[x.id] || {})[tanakhState.book])) {   // pas encore chargés : la page se refait toute seule à leur arrivée
-            const wait = document.createElement('p');
-            wait.className = 'tool-small';
-            wait.textContent = t('tools.torah_loading');
-            box.appendChild(wait);
-        }
-        return box;
-    };
     groups.forEach(group => {
         const block = document.createElement('div');
         block.className = 'tanakh-block';
         group.marks.forEach(n => block.appendChild(tanakhAliyahTitle(n)));
         if (showHe) block.appendChild(paragraph('he', 'tanakh-verse', group, i => tanakhHebrewVerse(verses[i]), i => TorahCore.hebrewNumeral(i + 1)));
         if (showFr) block.appendChild(paragraph('fr', 'tanakh-fr', group, i => frChapter[i], i => String(i + 1)));
-        const last = group.to - 1;
-        if (tanakhState.open[c + ':' + last] && tanakhVerseComms(c, last).length) block.appendChild(comments(last));
         box.appendChild(block);
     });
 }
 
-// Les paragraphes de commentaires à afficher sous le verset (chapitre `c`, verset `i`) : ceux des exégètes cochés (sauf `onlyOpened`, texte continu)
-// et, si la pastille ou le numéro est ouvert, tous ceux qui le commentent ; seulement ceux dont le livre est chargé et qui ont quelque chose à dire
-// ici. L'étiquette de nom n'est utile qu'à partir de deux exégètes.
-function tanakhCommParagraphs(c, i, inVerse, onlyOpened) {
-    const open = !!tanakhState.open[c + ':' + i];
-    const blocks = tanakhCommAvailable()
-        .filter(x => (!onlyOpened && tanakhState.comm[x.id]) || (open && inVerse.includes(x)))
+// Les paragraphes de commentaires à afficher sous le verset (chapitre `c`, verset `i`), en mode verset par verset : ceux des exégètes cochés,
+// seulement ceux dont le livre est chargé et qui ont quelque chose à dire ici. L'étiquette de nom n'est utile qu'à partir de deux exégètes.
+// Les autres se lisent dans le panneau des commentaires (pastille du verset).
+function tanakhCommParagraphs(c, i) {
+    const blocks = tanakhCommActive()
         .filter(x => (tanakhCommLoaded[x.id] || {})[tanakhState.book])
         .map(x => [x, tanakhCommBlock(x, tanakhCommLoaded[x.id][tanakhState.book], c, i)])
         .filter(([, list]) => list.length);
@@ -910,6 +976,8 @@ function tanakhRenderText(book) {
             const i = from + k;
             const block = document.createElement('div');
             block.className = 'tanakh-block';
+            block.dataset.verse = c + ':' + i;
+            if (tanakhCommSheet && tanakhCommSheet.c === c && tanakhCommSheet.v === i) block.classList.add('reader-comm-current');
             (marks[c + ':' + i] || []).forEach(n => block.appendChild(tanakhAliyahTitle(n)));
             const inVerse = tanakhVerseComms(c, i);
             const lead = [];
@@ -958,7 +1026,7 @@ function tanakhRenderText(book) {
                 lead.push(f);
             }
             if (inVerse.length && lead.length) lead[0].appendChild(tanakhBadge(c, i, inVerse));
-            tanakhCommParagraphs(c, i, inVerse, false).forEach(p => block.appendChild(p));
+            tanakhCommParagraphs(c, i).forEach(p => block.appendChild(p));
             box.appendChild(block);
         });
     });
@@ -1023,30 +1091,25 @@ function tanakhCommComment(comm, raw, lang) {
 // La rangée du bas : les mêmes boutons précédent / suivant que celle du haut (mêmes états), et au milieu le nom de l'endroit lu (chapitre, ou
 // paracha et aliyah), qui remonte au début du texte.
 function tanakhRenderBottomNav() {
-    // Une haftara s'affiche seule : ni choix de chapitre ni précédent / suivant.
+    // Une haftara s'affiche seule : ni choix de chapitre ni précédent / suivant (la barre du bas garde le passage et le défilement).
     const nav = toolEl('tool-tanakh-prev').parentElement;
     nav.style.display = tanakhState.haftara ? 'none' : '';
-    toolEl('tool-tanakh-nav-bottom').style.display = tanakhState.haftara ? 'none' : '';
+    ['tool-tanakh-prev2', 'tool-tanakh-next2'].forEach(id => { toolEl(id).style.visibility = tanakhState.haftara ? 'hidden' : ''; });
     toolEl('tool-tanakh-prev2').disabled = toolEl('tool-tanakh-prev').disabled;
     toolEl('tool-tanakh-next2').disabled = toolEl('tool-tanakh-next').disabled;
     const chosen = toolEl('tool-tanakh-chapter').selectedOptions[0];
     let label = chosen ? chosen.textContent : '';
     const n = tanakhMode() === 'parasha' ? tanakhState.aliyah : 0;
     if (n) label += ' · ' + (n === 8 ? t('tools.tanakh_maftir') : t('tools.tanakh_aliyah_n', { n }));
+    if (tanakhState.haftara) label = HaftarotCore.refsLabel(tanakhState.haftara.refs);
     toolEl('tool-tanakh-nav-label').textContent = '↑ ' + label;
 }
 
-// Remonte en douceur à la rangée du haut (le choix du chapitre ou de la paracha), qui s'illumine un instant. Sans animation si l'appareil la
-// réduit (prefers-reduced-motion).
+// Remonte en douceur au début de l'écran (le résumé, puis le texte). Sans animation si l'appareil la réduit (prefers-reduced-motion).
 function tanakhScrollTop() {
-    const row = toolEl('tool-tanakh-prev').parentElement;
+    const screen = toolEl('screen-tool-tanakh');
     const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    row.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
-    row.classList.remove('tanakh-nav-flash');
-    if (calm) return;   // pas de halo non plus : la coupure est faite ici, car tests/motion.test.js exige que le dernier bloc prefers-reduced-motion du CSS soit celui de la section MOUVEMENT
-    void row.offsetWidth;   // relance l'animation si on enchaîne
-    row.classList.add('tanakh-nav-flash');
-    row.addEventListener('animationend', () => row.classList.remove('tanakh-nav-flash'), { once: true });
+    if (screen && screen.scrollTo) screen.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
 }
 
 // Précédent / suivant du bas : change de chapitre (ou de paracha, ou d'aliyah), puis remonte au début du texte.
@@ -1055,10 +1118,13 @@ function tanakhGoBottom(delta) {
     tanakhScrollTop();
 }
 
+// Un chapitre (ou une paracha) choisi dans la liste : c'est le choix final, le panneau se ferme et le texte repart du début.
 function tanakhSelectChapter(value) {
     if (tanakhMode() === 'parasha') { tanakhState.parasha = Number(value); tanakhState.aliyah = 0; }
     else tanakhState.chapter = Number(value);
     tanakhRender();
+    readerSheetClose('tool-tanakh-nav');
+    tanakhScrollTop();
 }
 
 function tanakhGoChapter(delta) {
@@ -1125,6 +1191,7 @@ const TANAKH_DAY_ALIYAH = { 0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7 };
 
 // Ouvre la paracha `gi` ; `aliyah` (0 : toute la paracha, 1 à 7, 8 : maftir) choisit la montée affichée.
 function tanakhGoParasha(gi, aliyah = 0) {
+    readerSheetClose('tool-tanakh-nav');   // « Lire la paracha », « Lecture du jour » : on va au texte
     const target = tanakhParashaTarget(gi);
     if (tanakhState.book === target.id && !tanakhState.haftara) {
         Object.assign(tanakhState, { mode: 'parasha', parasha: target.rank, aliyah });
@@ -1140,6 +1207,7 @@ function tanakhGoParasha(gi, aliyah = 0) {
 function tanakhOpenHaftara(info, group) {
     const groups = HaftarotCore.groupByBook(info.refs);
     const g = groups[group || 0];
+    readerSheetClose('tool-tanakh-nav');
     tanakhOpen(g.id, { mode: 'chapter', haftara: { refs: g.refs, all: info.refs, title: info.title, rite: info.rite, back: info.back || null, group: group || 0, kind: info.kind || null } });
 }
 
@@ -1172,39 +1240,52 @@ function tanakhHaftaraChips(entry, title, back) {
     return row;
 }
 
+// Une haftara ouverte : son bandeau au-dessus du texte (tool-tanakh-cycle). En mode « Par paracha » : la haftara de la paracha et « Paracha et
+// haftara par date », dans le panneau « Choisir le passage » (tool-tanakh-cycle-nav).
 function tanakhRenderCycle() {
-    const box = toolEl('tool-tanakh-cycle');
+    const banner = toolEl('tool-tanakh-cycle');
+    const box = toolEl('tool-tanakh-cycle-nav');
+    toolClear(banner);
     toolClear(box);
+    banner.hidden = true;
+    box.hidden = true;
     // Une haftara ouverte : le bandeau, ses autres livres, et le retour.
     const hf = tanakhState.haftara;
     if (hf) {
-        box.hidden = false;
-        box.classList.add('is-haftara');
-        box.appendChild(tanakhCycleNode('strong', 'tanakh-cycle-title', t(hf.kind === 'reading' ? 'tools.tanakh_reading_title' : 'tools.tanakh_haftara_title', { name: hf.title })));
-        const rite = hf.rite ? t('tools.tanakh_haftara_rite_' + hf.rite) + ' · ' : '';
-        box.appendChild(tanakhCycleNode('p', 'tool-small', rite + HaftarotCore.refsLabel(hf.all)));
-        const row = tanakhCycleNode('div', 'tool-history-chips');
-        HaftarotCore.groupByBook(hf.all).forEach((g, i) => {
-            if (i === hf.group) return;
-            const btn = tanakhCycleNode('button', 'tool-history-chip', t('tools.tanakh_haftara_other', { ref: HaftarotCore.refsLabel(g.refs) }));
-            btn.type = 'button';
-            btn.onclick = () => tanakhOpenHaftara(hf, i);
-            row.appendChild(btn);
-        });
-        if (hf.back) {
-            const back = tanakhCycleNode('button', 'tool-history-chip', t('tools.tanakh_haftara_back'));
-            back.type = 'button';
-            back.id = 'tool-tanakh-haftara-back';
-            back.onclick = () => tanakhOpen(hf.back.id, { mode: 'parasha', parasha: hf.back.rank, aliyah: 0 });
-            row.appendChild(back);
-        }
-        box.appendChild(row);
+        tanakhRenderHaftaraBanner(banner, hf);
         return;
     }
-    box.classList.remove('is-haftara');
     const here = tanakhMode() === 'parasha' && tanakhHaftarot ? tanakhBookParashot()[tanakhState.parasha] : null;
     box.hidden = !here;
     if (!here) return;
+    tanakhRenderParashaCycle(box, here);
+}
+
+function tanakhRenderHaftaraBanner(box, hf) {
+    box.hidden = false;
+    box.classList.add('is-haftara');
+    box.appendChild(tanakhCycleNode('strong', 'tanakh-cycle-title', t(hf.kind === 'reading' ? 'tools.tanakh_reading_title' : 'tools.tanakh_haftara_title', { name: hf.title })));
+    const rite = hf.rite ? t('tools.tanakh_haftara_rite_' + hf.rite) + ' · ' : '';
+    box.appendChild(tanakhCycleNode('p', 'tool-small', rite + HaftarotCore.refsLabel(hf.all)));
+    const row = tanakhCycleNode('div', 'tool-history-chips');
+    HaftarotCore.groupByBook(hf.all).forEach((g, i) => {
+        if (i === hf.group) return;
+        const btn = tanakhCycleNode('button', 'tool-history-chip', t('tools.tanakh_haftara_other', { ref: HaftarotCore.refsLabel(g.refs) }));
+        btn.type = 'button';
+        btn.onclick = () => tanakhOpenHaftara(hf, i);
+        row.appendChild(btn);
+    });
+    if (hf.back) {
+        const back = tanakhCycleNode('button', 'tool-history-chip', t('tools.tanakh_haftara_back'));
+        back.type = 'button';
+        back.id = 'tool-tanakh-haftara-back';
+        back.onclick = () => tanakhOpen(hf.back.id, { mode: 'parasha', parasha: hf.back.rank, aliyah: 0 });
+        row.appendChild(back);
+    }
+    box.appendChild(row);
+}
+
+function tanakhRenderParashaCycle(box, here) {
     // La haftara de la paracha affichée.
     const reg = HaftarotCore.regular(tanakhHaftarot, here.gi);
     const line = tanakhCycleNode('div', 'tanakh-cycle-row');

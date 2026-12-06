@@ -32,7 +32,7 @@ const michnaLoaded = {};        // traité -> data/michna/<traité>.json
 const michnaCommLoaded = {};    // commentateur -> traité -> { chapters } : commentaire chargé
 const michnaCommPending = {};   // « commentateur/traité » -> promesse en cours, pour ne charger qu'une fois
 const michnaCounts = {};        // traité -> counts-<traité>.json : { order, chapters[c][i] = masque }
-let michnaState = { id: 'berakhot', chapter: 1, vowels: 'full', layout: 'paragraph', summary: true, comm: { bartenura: true }, open: {} };
+let michnaState = { id: 'berakhot', chapter: 1, vowels: 'full', layout: 'paragraph', summary: true, comm: { bartenura: true }, seen: {} };   // seen : { id: true } lus dans le panneau des commentaires (leur source se mentionne)
 let michnaResume = null;        // data/michna/resume.json (une phrase par ordre, par traité et par chapitre) ; null tant qu'il n'est pas chargé ou s'il manque
 
 function michnaLoadPrefs() {
@@ -55,6 +55,8 @@ function michnaSavePrefs() {
 }
 
 function toolMichnaInit() {
+    autoScrollClose('michna');
+    readerSheetCloseAll('screen-tool-michna');
     const msg = toolEl('tool-michna-msg');
     if (michnaIndex) { michnaRender(); return; }
     michnaLoadPrefs();
@@ -95,13 +97,21 @@ function michnaRenderSummary() {
         [t('tools.michna_chapter_n', { n: michnaState.chapter }) + ' :', s.chapter]
     ].filter(l => l[1]) : [];
     box.hidden = !lines.length;
-    lines.forEach(([label, text]) => {
-        const row = michnaNode('div', 'tanakh-cycle-row');
-        row.appendChild(michnaNode('strong', '', label + ' '));
-        row.appendChild(michnaNode('span', 'tool-small', text));
-        box.appendChild(row);
-    });
+    if (!lines.length) return;
+    // Replié sur une ligne au-dessus du texte : la phrase du chapitre ; dépliée, celles du traité et de l'ordre dessous.
+    const row = ([label, text], tag, cls) => {
+        const el = michnaNode(tag, cls);
+        el.appendChild(michnaNode('strong', '', label + ' '));
+        el.appendChild(michnaNode('span', 'tool-small', text));
+        return el;
+    };
+    const ordered = lines.slice().reverse();
+    box.appendChild(row(ordered[0], 'summary', ''));
+    ordered.slice(1).forEach(line => box.appendChild(row(line, 'div', 'tanakh-cycle-row')));
+    box.open = michnaSummaryOpen;
+    box.ontoggle = () => { michnaSummaryOpen = box.open; };
 }
+let michnaSummaryOpen = false;
 
 function michnaToggleSummary(checked) {
     michnaState.summary = checked;
@@ -115,7 +125,6 @@ function michnaOpen(id, chapter) {
     if (!tr) return;
     michnaState.id = id;
     michnaState.chapter = Math.min(Math.max(1, chapter || 1), tr.chapters);
-    michnaState.open = {};
     michnaSavePrefs();
     michnaRender();
     michnaLoadCounts(id);
@@ -160,10 +169,9 @@ function michnaCommActive() {
     return michnaCommAvailable().filter(c => michnaState.comm[c.id]);
 }
 
-// Les exégètes dont un commentaire est à l'écran, donc dont la source se mentionne : les cochés, et ceux qu'une pastille dépliée a fait charger.
+// Les exégètes dont un commentaire a été à l'écran, donc dont la source se mentionne : les cochés, et ceux qu'on a lus dans le panneau des commentaires.
 function michnaCommSources() {
-    const opened = Object.keys(michnaState.open).length > 0;
-    return michnaCommAvailable().filter(c => michnaState.comm[c.id] || (opened && (michnaCommLoaded[c.id] || {})[michnaState.id]));
+    return michnaCommAvailable().filter(c => michnaState.comm[c.id] || (michnaState.seen[c.id] && (michnaCommLoaded[c.id] || {})[michnaState.id]));
 }
 
 // Charge les commentaires de ces exégètes pour le traité `id` (une fois chacun) ; puis réaffiche si on est toujours sur ce traité.
@@ -213,7 +221,7 @@ function michnaMishnaComms(c, i) {
     return MichnaCore.maskIds(counts.order, mask).map(id => available.find(x => x.id === id)).filter(Boolean);
 }
 
-// La pastille « 💬 n » d'une michna : touchée, elle ouvre ou ferme les commentaires de tous ceux qui la commentent, cochés ou non.
+// La pastille « 💬 n » d'une michna : touchée, elle ouvre le panneau des commentaires de la michna (un onglet par commentateur, cochés ou non).
 function michnaBadge(c, i, list) {
     const key = c + ':' + i;
     const names = list.map(x => x.name).join(', ');
@@ -222,17 +230,69 @@ function michnaBadge(c, i, list) {
     btn.dataset.badge = key;
     btn.title = names;
     btn.setAttribute('aria-label', t(list.length === 1 ? 'tools.michna_comm_count_one' : 'tools.michna_comm_count', { n: list.length, names }));
-    btn.setAttribute('aria-expanded', michnaState.open[key] ? 'true' : 'false');
-    btn.onclick = () => michnaToggleMishna(c, i);
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.onclick = () => michnaOpenComments(c, i, btn);
     return btn;
 }
 
-function michnaToggleMishna(c, i) {
-    const key = c + ':' + i;
-    if (michnaState.open[key]) delete michnaState.open[key]; else michnaState.open[key] = true;
-    michnaRender();
-    if (michnaState.open[key]) michnaLoadComm(michnaMishnaComms(c, i), michnaState.id);
+// --- Le panneau des commentaires d'une michna (js/app/reader-sheet.js) -----------------------------------------------------------------------
+let michnaCommSheet = null;   // { id, chapter, c, i, comm } : la michna dont le panneau montre les commentaires ; null : panneau fermé
+
+// Les michnayot commentées du chapitre affiché, dans l'ordre.
+function michnaCommPlaces() {
+    const book = michnaLoaded[michnaState.id];
+    const c = michnaState.chapter - 1;
+    const out = [];
+    if (!book) return out;
+    (book.chapters[c] || []).forEach((_, i) => { if (michnaMishnaComms(c, i).length) out.push(i); });
+    return out;
 }
+
+function michnaOpenComments(c, i, opener) {
+    const list = michnaMishnaComms(c, i);
+    if (!list.length) return;
+    const was = michnaCommSheet && list.find(x => x.id === michnaCommSheet.comm);
+    michnaCommSheet = { id: michnaState.id, chapter: michnaState.chapter, c, i, comm: (was || list.find(x => michnaState.comm[x.id]) || list[0]).id };
+    michnaRenderCommSheet();
+    readerSheetOpen('tool-michna-comments', opener);
+    readerCommSheetShow(toolEl('tool-michna-text').querySelector('[data-mishna="' + c + ':' + i + '"]'));
+}
+
+function michnaRenderCommSheet() {
+    const at = michnaCommSheet;
+    if (!at) return;
+    const here = at.id === michnaState.id && at.chapter === michnaState.chapter;
+    const list = here ? michnaMishnaComms(at.c, at.i) : [];
+    const places = list.length ? michnaCommPlaces() : [];
+    const k = places.indexOf(at.i);
+    if (k < 0) { readerSheetClose('tool-michna-comments'); return; }
+    const comm = list.find(x => x.id === at.comm) || list[0];
+    at.comm = comm.id;
+    const data = (michnaCommLoaded[comm.id] || {})[michnaState.id];
+    if (!data) michnaLoadComm([comm], michnaState.id);   // l'écran se refait tout seul à son arrivée
+    else if (!michnaState.seen[comm.id]) { michnaState.seen[comm.id] = true; michnaRenderSource(); }
+    const tr = MichnaCore.find(michnaIndex, michnaState.id);
+    const place = t('tools.reader_mishna_place', { tractate: tr.fr, chapter: michnaState.chapter, n: at.i + 1 });
+    const go = i => (i === undefined ? null : () => michnaOpenComments(at.c, i));
+    readerCommSheetRender('tool-michna-comments', {
+        title: t(list.length === 1 ? 'tools.reader_comm_heading_one' : 'tools.reader_comm_heading', { place, n: list.length }),
+        comms: list,
+        current: comm.id,
+        onPick: id => { at.comm = id; michnaRenderCommSheet(); },
+        body: data ? ((data.chapters[at.c] || [])[at.i] || []).map(raw => michnaComment(comm, raw)) : null,
+        prev: go(places[k - 1]),
+        next: go(places[k + 1])
+    });
+}
+
+readerSheetOnClose['tool-michna-comments'] = () => {
+    const at = michnaCommSheet;
+    michnaCommSheet = null;
+    readerCommSheetUnmark();
+    const block = at ? toolEl('tool-michna-text').querySelector('[data-mishna="' + at.c + ':' + at.i + '"]') : null;
+    const badge = block && block.querySelector('[data-badge]');
+    if (badge) badge.focus({ preventScroll: true });
+};
 
 function michnaToggleComm(id, checked) {
     michnaState.comm[id] = checked;
@@ -301,12 +361,10 @@ function michnaCommTag(comm, p) {
     p.insertBefore(tag, p.firstChild);
 }
 
-// Les commentaires de la michna (chapitre `c`, michna `i`, depuis 0) : ceux dont la case est cochée et, si la pastille est ouverte, tous ceux qui la commentent ;
-// seulement ceux dont le traité est chargé et qui ont quelque chose à dire ici. L'étiquette de nom n'est utile qu'à partir de deux exégètes.
-function michnaCommParagraphs(c, i, inMishna) {
-    const open = !!michnaState.open[c + ':' + i];
-    const blocks = michnaCommAvailable()
-        .filter(x => michnaState.comm[x.id] || (open && inMishna.includes(x)))
+// Les commentaires de la michna (chapitre `c`, michna `i`, depuis 0) sous son texte : ceux dont la case est cochée, seulement ceux dont le traité est chargé
+// et qui ont quelque chose à dire ici. L'étiquette de nom n'est utile qu'à partir de deux exégètes. Les autres se lisent dans le panneau (pastille).
+function michnaCommParagraphs(c, i) {
+    const blocks = michnaCommActive()
         .filter(x => (michnaCommLoaded[x.id] || {})[michnaState.id])
         .map(x => [x, ((michnaCommLoaded[x.id][michnaState.id].chapters[c] || [])[i] || []).map(raw => michnaComment(x, raw))])
         .filter(([, list]) => list.length);
@@ -365,6 +423,11 @@ function michnaRender() {
     michnaRenderCommPanel();
     michnaRenderSummary();
     michnaRenderText(tr);
+    readerHeadSet('tool-michna', tr.fr + ' ' + michnaState.chapter, tr.he + ' ' + MichnaCore.hebrewNumber(michnaState.chapter) + ' · ' + tr.sederFr);
+    michnaRenderSource();
+}
+
+function michnaRenderSource() {
     toolEl('tool-michna-source').textContent = [t('tools.michna_source')].concat(michnaCommSources().map(c => t(c.source))).join(' ');
 }
 
@@ -390,6 +453,8 @@ function michnaRenderText(tr) {
         const c = michnaState.chapter - 1;
         (book.chapters[c] || []).forEach((text, i) => {
             const block = michnaNode('div', 'tanakh-block michna-block');
+            block.dataset.mishna = c + ':' + i;
+            if (michnaCommSheet && michnaCommSheet.c === c && michnaCommSheet.i === i) block.classList.add('reader-comm-current');
             const p = michnaNode('p', 'tanakh-verse michna-mishna');
             p.lang = 'he';
             const num = michnaNode('span', 'tanakh-num', MichnaCore.hebrewNumber(i + 1));
@@ -413,7 +478,7 @@ function michnaRenderText(tr) {
             const toTalmud = michnaTalmudChip(c, i);
             if (toTalmud) last.appendChild(toTalmud);
             block.appendChild(p);
-            michnaCommParagraphs(c, i, inMishna).forEach(x => block.appendChild(x));
+            michnaCommParagraphs(c, i).forEach(x => block.appendChild(x));
             box.appendChild(block);
         });
         if (focused) {
@@ -431,6 +496,7 @@ function michnaRenderText(tr) {
             }
         }
         michnaLoadTalmudRefs();
+        michnaRenderCommSheet();
     }).catch(() => { if (!stale()) msg.textContent = t('tools.torah_error'); });
 }
 
@@ -446,7 +512,6 @@ function michnaOpenAt(id, chapter, mishna, from) {
         michnaLoadPrefs();
         michnaState.id = id;
         michnaState.chapter = chapter;
-        michnaState.open = {};
         michnaSavePrefs();
         openTool('michna', from);
     }
@@ -481,7 +546,12 @@ function michnaTalmudChip(c, i) {
 }
 
 function michnaSelectTractate(id) { michnaOpen(id, 1); }
-function michnaSelectChapter(value) { michnaOpen(michnaState.id, parseInt(value, 10) || 1); }
+// Un chapitre choisi dans la liste : c'est le choix final, le panneau se ferme et le texte repart du début.
+function michnaSelectChapter(value) {
+    michnaOpen(michnaState.id, parseInt(value, 10) || 1);
+    readerSheetClose('tool-michna-nav');
+    michnaScrollTop();
+}
 
 function michnaGo(delta) {
     const to = MichnaCore.step(michnaIndex, { id: michnaState.id, chapter: michnaState.chapter }, delta);
@@ -489,6 +559,6 @@ function michnaGo(delta) {
 }
 
 function michnaScrollTop() {
-    const top = toolEl('tool-michna-top');
-    if (top && top.scrollIntoView) top.scrollIntoView({ block: 'start', behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const screen = toolEl('screen-tool-michna');
+    if (screen && screen.scrollTo) screen.scrollTo({ top: 0, behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
