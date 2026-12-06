@@ -508,6 +508,9 @@ div.home-card:active { background: var(--surface); }
 .home-card.home-fast-card { color: #eef2f6; border-color: #3a4552; background: linear-gradient(160deg, #3b4652, #232a33); }
 .home-card.home-fast-card.is-tichabav { border-color: #2a2d33; background: linear-gradient(160deg, #2a2d33, #121418); }
 .home-card.home-fast-card:active { border-color: #c9a46a; }
+/* Yom Kippour : le blanc du jour, la jauge dorée. */
+.home-card.home-fast-card.is-kippour { color: #2a2418; border-color: #e3d6b8; background: linear-gradient(160deg, #fffdf7, #f1e8d4); }
+.home-fast-card.is-kippour small, .home-fast-card.is-kippour .home-card-visual { color: #6b5a36; }
 .home-fast-card small { color: #cfd6df; letter-spacing: .08em; }
 .home-fast-card .home-card-visual { color: #eef2f6; }
 .home-fast-card .home-card-visual::before { content: none; }

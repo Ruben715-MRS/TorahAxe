@@ -8217,14 +8217,21 @@
     "short_esther": "Esther",
     "short_tamouz17": "17 Tamouz",
     "short_tichabav": "9 Av",
+    "short_kippour": "Yom Kippour",
     "start_dawn": "Début (aube)",
     "start_eve": "Début (coucher du soleil, la veille)",
+    "start_candles": "Début (allumage des bougies, la veille)",
     "end": "Fin du jeûne",
+    "end_kippour": "Fin du jeûne (sortie de la fête)",
     "times_note": "Horaires de votre ville, selon vos réglages des Zmanim. Suivez l'usage de votre communauté.",
     "no_place": "Choisissez votre ville (écran Zmanim) pour voir le début et la fin du jeûne.",
     "why": "Pourquoi ce jeûne",
     "bar_laws": "Lois et coutumes",
-    "bar_siddur": "Min'ha du jeûne"
+    "bar_siddur": "Min'ha du jeûne",
+    "bar_eikha": "Eikha",
+    "bar_office_arvit": "Arvit et Kinot",
+    "bar_office_chacharit": "Cha'harit et Kinot",
+    "bar_office_minha": "Min'ha"
   },
   "hallah": {
     "title": "Calculer : faut-il prélever la hallah ?",

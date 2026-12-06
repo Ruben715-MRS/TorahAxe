@@ -29,7 +29,7 @@ function fastToday() {
             if (!place) return null;
             const g = CalendarYearCore.fixedToGregorian(f);
             const z = ZmanimCore.zmanim(place, g.year, g.month, g.day, opts);
-            return { alot: ZmanimCore.rounded(z, 'alot'), shkia: ZmanimCore.rounded(z, 'shkia'), fastEnd: ZmanimCore.rounded(z, 'fastEnd') };
+            return { alot: ZmanimCore.rounded(z, 'alot'), shkia: ZmanimCore.rounded(z, 'shkia'), fastEnd: ZmanimCore.rounded(z, 'fastEnd'), candles: ZmanimCore.rounded(z, 'candles'), havdalah: ZmanimCore.rounded(z, 'havdalah') };
         };
         const s = FastCore.state({ fixed: fixed, israel: israel, now: now, zmanimOf: zmanimOf });
         return s ? Object.assign(s, { tz: place ? place.tz : null, now: now, today: fixed }) : null;
@@ -106,11 +106,61 @@ function fastBack() {
 
 let fastShown = null;   // le jeûne affiché, pour la barre du bas
 
+// Les lois et coutumes : la fiche de « Périodes et usages » du jeûne (le retour ramène ici).
+const FAST_PERIOD = { kippour: 'kippour', tichabav: 'tichabav' };
 function fastOpenLaws() {
     if (typeof openPeriod !== 'function') return;
-    openPeriod(fastShown && fastShown.id === 'tichabav' ? 'tichabav' : 'jeunes', 'screen-fast');
+    openPeriod((fastShown && FAST_PERIOD[fastShown.id]) || 'jeunes', 'screen-fast');
 }
 function fastOpenSiddur() { openSiddurPrayer('minha'); }
+// Eikha (les Lamentations), dans le Tanakh, en hébreu.
+function fastOpenEikha() {
+    toolReturns.tanakh = 'screen-fast';
+    tanakhOpenAt('lamentations', 0, 'he');
+}
+
+// Le 9 Av : l'office du moment, avec les Kinot séfarades (data/siddur/tichabav-*.json, scripts/build_tichabav_kinot.py).
+//  la veille au soir et la nuit : Arvit et Kinot ; de l'aube à midi (hatsot, jusqu'où l'on dit les Kinot) : Cha'harit et Kinot ; ensuite : Min'ha.
+function kinotOfficeNow(s) {
+    if (s.fixed > s.today) return 'arvit';
+    try {
+        const place = sdReadPlace();
+        if (place) {
+            const g = CalendarYearCore.fixedToGregorian(s.fixed);
+            const z = ZmanimCore.zmanim(place, g.year, g.month, g.day, typeof zmStoredOpts === 'function' ? zmStoredOpts() : {});
+            if (z.alot !== null && s.now < z.alot) return 'arvit';
+            if (z.chatzot !== null && s.now < z.chatzot) return 'chacharit';
+            if (z.chatzot !== null) return 'minha';
+        }
+    } catch (e) { /* sans lieu : l'heure de l'appareil */ }
+    const h = new Date(s.now).getHours();
+    return h < 4 ? 'arvit' : h < 13 ? 'chacharit' : 'minha';
+}
+function kinotOpen(office) { openSiddurPrayer('tichabav-' + office); }
+
+// La barre fixe du bas, selon le jeûne :
+//  jeûnes mineurs : Lois et coutumes | Min'ha du jeûne ;
+//  9 Av : Lois et coutumes | Eikha | l'office du moment avec les Kinot ;
+//  Yom Kippour : Lois et coutumes (le Ma'hzor n'est pas encore dans l'application).
+function fastBar(s) {
+    const bar = document.getElementById('fast-bar');
+    bar.textContent = '';
+    const add = (label, run) => {
+        const b = fastEl('button', '', label);
+        b.type = 'button';
+        b.onclick = run;
+        bar.appendChild(b);
+    };
+    add(t('fast.bar_laws'), fastOpenLaws);
+    if (!s) return;
+    if (s.id === 'tichabav') {
+        add(t('fast.bar_eikha'), fastOpenEikha);
+        const office = kinotOfficeNow(s);
+        add(t('fast.bar_office_' + office), () => kinotOpen(office));
+    } else if (s.id !== 'kippour') {
+        add(t('fast.bar_siddur'), fastOpenSiddur);
+    }
+}
 
 function fastRender() {
     const body = document.getElementById('fast-body');
@@ -119,6 +169,7 @@ function fastRender() {
     const s = fastToday();
     fastShown = s;
     document.getElementById('screen-fast').classList.toggle('is-tichabav', !!(s && s.id === 'tichabav'));
+    fastBar(s);
     if (!s) {
         title.textContent = t('fast.title');
         body.appendChild(fastEl('p', 'han-note', t('fast.none')));
@@ -135,8 +186,8 @@ function fastRender() {
             r.append(fastEl('span', '', label), fastEl('b', '', value));
             times.appendChild(r);
         };
-        row(t(s.eveStart ? 'fast.start_eve' : 'fast.start_dawn'), fastTime(s, s.start));
-        row(t('fast.end'), fastTime(s, s.end));
+        row(t(s.id === 'kippour' ? 'fast.start_candles' : s.eveStart ? 'fast.start_eve' : 'fast.start_dawn'), fastTime(s, s.start));
+        row(t(s.id === 'kippour' ? 'fast.end_kippour' : 'fast.end'), fastTime(s, s.end));
         body.appendChild(times);
         body.appendChild(fastEl('p', 'han-note', t('fast.times_note')));
     } else {

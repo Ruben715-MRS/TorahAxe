@@ -768,11 +768,11 @@ function homeHanoukaCard(lighting) {
     return card;
 }
 
-// La carte du jeûne : fond ardoise (plus sombre le 9 Av), une jauge du début à la fin du jeûne.
+// La carte du jeûne : fond ardoise (plus sombre le 9 Av, ivoire à Yom Kippour), une jauge du début à la fin du jeûne.
 function homeFastCard(fast) {
     const card = homeActionCard(fastLabel(fast), t('fast.short_' + fast.id), t('fast.card_action'), fastRing(fast, true), () => openFast('screen-main'));
     card.classList.add('home-fast-card');
-    if (fast.id === 'tichabav') card.classList.add('is-tichabav');
+    if (fast.id === 'tichabav' || fast.id === 'kippour') card.classList.add('is-' + fast.id);
     const [big, small] = fastCenter(fast);
     card.setAttribute('aria-description', (big + ' ' + small).trim());
     return card;
@@ -959,7 +959,7 @@ function homeRenderToday(content) {
 
     // Les périodes à usages particuliers (Omer, Trois Semaines, Kippour) : une carte pleine largeur par période en cours ou qui commence demain, qui ouvre ses règles.
     if (typeof periodsTodayCards === 'function') {
-        const per = periodsTodayCards(day).filter(c => !(hanoukaNow && c.id === 'hanouka') && !(fast && (c.id === 'jeunes' || c.id === 'tichabav')));
+        const per = periodsTodayCards(day).filter(c => !(hanoukaNow && c.id === 'hanouka') && !(fast && (c.id === 'jeunes' || c.id === 'tichabav' || c.id === 'kippour')));
         if (per.length) {
             const prow = hEl('div', 'home-cards');
             per.forEach(c => {

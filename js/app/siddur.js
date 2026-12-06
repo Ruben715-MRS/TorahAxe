@@ -318,6 +318,9 @@ const SD_RAYONS = [
         { key: 's:jeune-tora', he: 'קריאה', ids: ['jeune-tora'] },
         { key: 's:selihot-generales', he: 'סליחות', ids: ['selihot-generales'] },
         { key: 't:eikha', he: 'איכה', tanakh: 'lamentations', title: 'Méguilat Eikha (Tich\'a beAv)', desc: 'Dans le Tanakh : le texte, la traduction française, les résumés et le défilement automatique' },
+        { key: 'g:tichabav-arvit', he: 'ערבית ט׳ באב', group: 'tichabav-arvit' },
+        { key: 'g:tichabav-chacharit', he: 'שחרית ט׳ באב', group: 'tichabav-chacharit' },
+        { key: 'g:tichabav-minha', he: 'מנחה ט׳ באב', group: 'tichabav-minha' },
         { key: 's:deuil', he: 'אבל', ids: ['deuil'] },
         { key: 's:hashkaba', he: 'השכבה', ids: ['hashkaba'] }
     ] },
