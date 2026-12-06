@@ -156,17 +156,18 @@
 /* Toute la largeur disponible (plus de bandes vides sur l'iPhone Max), jusqu'à la largeur commune des pages (--page-max, css/home.css). */
 /* En une seule colonne, 960 px au plus : au-delà, le nom d'un horaire est trop loin de son heure (l'étape suivante passera la liste sur deux colonnes en paysage). */
 .zm-panel-day { max-width: min(var(--page-max, 560px), 960px); padding-block: 0; }
-/* iPad, vue Jour (zmSplitDay, js/app/zmanim.js) : le volet à gauche reste en vue, la liste à droite ; en paysage, la liste passe sur deux colonnes
-   (matin et journée, puis soirée). */
+/* iPad, vues Jour, Chabbat et Semaine (zmSplitDay, js/app/zmanim.js) : le volet à gauche reste en vue, le contenu à droite ;
+   en paysage, la liste du jour passe sur deux colonnes (matin et journée, puis soirée). */
 .zm-panel-day:has(> .zm-split) { max-width: var(--page-max, 560px); }
-.zm-day-view.zm-split { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 16px 28px; align-items: start; }
+.zm-body.zm-split { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 16px 28px; align-items: start; }
 .zm-split > .zm-side { display: flex; flex-direction: column; gap: 12px; position: sticky; top: 0; min-width: 0; }
 .zm-split > .zm-main { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.zm-split > .zm-main > .zm-extra-title:first-child { margin-top: 0; }
 .zm-split .zm-main .zm-r { padding-block: 13px; }
 .zm-split .zm-main .zm-r-name { font-size: 16px; }
 .zm-split .zm-main .zm-r-time b { font-size: 20px; }
 @media (min-width: 1200px) {
-    .zm-day-view.zm-split { grid-template-columns: 420px minmax(0, 1fr); }
+    .zm-body.zm-split { grid-template-columns: 420px minmax(0, 1fr); }
     .zm-split .zm-main .zm-list { display: block; columns: 2; column-gap: 0; column-rule: 1px solid var(--border-soft); }
     .zm-split .zm-main .zm-list > * { break-inside: avoid; }
     .zm-split .zm-main .zm-list > .zm-r { width: 100%; }

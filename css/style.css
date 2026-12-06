@@ -18273,6 +18273,11 @@ body > #screen-tool-kotel { padding: var(--sat) 0 var(--sab); align-items: stret
 @media (min-width: 560px) {
     .kt-page { margin: 24px auto; border: 1px solid var(--border-soft); border-radius: 28px; overflow: hidden; }
 }
+/* iPad : la page et la boussole grandissent (taille de téléphone sinon). */
+@media (min-width: 700px) {
+    .kt-page { max-width: 560px; }
+    .kt-stage { max-width: 460px; }
+}
 @media (prefers-reduced-motion: reduce) {
     #kotel-rose, .kt-ring-glow, .kt-wall, .kt-wall::before, .kt-stage.is-facing .kt-wall b { transition: none; }
     .kt-stage.is-facing .kt-particle, .kt-stage.is-facing.has-wave .kt-confirmation-wave { animation: none; }
@@ -19508,9 +19513,13 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 #screen-tool-genealogy .gen-sizer { margin-bottom: calc(var(--sab) + 96px); }
 #screen-tool-genealogy .gen-lines-scroll { padding-bottom: calc(var(--sab) + 96px); }
 
-/* Grands écrans : les Tombeaux et la Bibliothèque prennent la largeur commune des pages (--page-max, css/home.css) ; les autres outils gardent 520 px.
+/* Grands écrans : les Tombeaux et la Bibliothèque prennent la largeur commune des pages (--page-max, css/home.css).
    .kev-side (la carte) et .lib-side (recherche, classement, filtres) sont transparents sur iPhone : l'ordre de l'écran ne change pas. */
 #screen-tool-kevarim .tool-panel, #screen-tool-library .tool-panel { max-width: var(--page-max, 520px); }
+/* Les autres outils, sur iPad : 760 px en portrait, 960 px en paysage. Pas les 1 240 px de l'accueil : des lignes de texte et des champs
+   aussi longs se liraient mal. */
+@media (min-width: 700px) { .tool-panel { max-width: 760px; } }
+@media (min-width: 1200px) { .tool-panel { max-width: 960px; } }
 .kev-side, .lib-side { display: contents; }
 @media (min-width: 700px) {
     #screen-tool-kevarim .modes-header-subtitle, #screen-tool-library .modes-header-subtitle { max-width: min(900px, 100%); margin-inline: auto; }

@@ -167,24 +167,27 @@ let zmHaftarotLoading = false;
 let zmPlaceReturn = null;    // choix du lieu depuis l'accueil : retourner à cet écran après validation
 try { zmExplain = localStorage.getItem('zmanimExplain') === '1'; } catch (e) { /* stockage indisponible : explications au toucher */ }
 
-// iPad : la vue Jour se partage en deux (zmSplitDay). On tourne l'iPad : l'écran se recompose, s'il est ouvert.
+// iPad : les vues Jour, Chabbat et Semaine se partagent en deux (zmSplitDay). On tourne l'iPad : l'écran se recompose, s'il est ouvert.
 const ZM_WIDE = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(min-width: 700px)') : null;
 if (ZM_WIDE) ZM_WIDE.addEventListener('change', () => {
     const screen = document.getElementById('screen-tool-zmanim');
     if (screen && !screen.classList.contains('hidden')) zmRender(true);
 });
 
-// Vue Jour sur iPad : à gauche le soleil, la date, les vues et les repères du jour ; à droite la liste des horaires et les notes.
+// Sur iPad, les trois vues (Jour, Chabbat, Semaine) se partagent de la même façon, pour que rien ne saute d'un onglet à l'autre :
+//  à gauche le bandeau, la date, les onglets et les panneaux d'accompagnement (repères du jour, Birkat haLevana, détail du jour choisi) ;
+//  à droite le contenu (la liste des horaires, les horaires et lectures de Chabbat, le tableau de la semaine) et les notes.
 // Sur iPhone, rien ne bouge (l'ordre de l'écran reste celui de zmRender).
+const ZM_SIDE = '.zm-day-extra, .zm-week-detail, .zm-week-shabbat';
 function zmSplitDay(body) {
-    if (!ZM_WIDE || !ZM_WIDE.matches || !body.classList.contains('zm-day-view')) return;
-    const list = body.querySelector(':scope > .zm-list');
-    if (!list) return;
+    if (!ZM_WIDE || !ZM_WIDE.matches) return;
+    if (!['zm-day-view', 'zm-shabbat-view', 'zm-week-view'].some(c => body.classList.contains(c))) return;
     const kids = Array.from(body.children);
-    const iList = kids.indexOf(list);
+    const first = kids.findIndex(k => k.matches('.zm-list, h3.zm-extra-title'));
+    if (first < 0) return;
     const side = zmEl('div', 'zm-side');
     const main = zmEl('div', 'zm-main');
-    kids.forEach((k, i) => (i < iList || k.classList.contains('zm-day-extra') ? side : main).appendChild(k));
+    kids.forEach((k, i) => (i < first || k.matches(ZM_SIDE) ? side : main).appendChild(k));
     body.append(side, main);
     body.classList.add('zm-split');
 }
