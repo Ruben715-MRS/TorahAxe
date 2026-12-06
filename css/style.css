@@ -17300,7 +17300,9 @@ body > .list-screen.reader-screen { padding-top: 0; }
 .reader-brief:not([open]) > summary { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .reader-brief[open] > .tanakh-cycle-row { margin-top: 6px; }
 /* La barre du bas, collée au bas de l'écran pendant la lecture ; cachée pendant le défilement automatique (sa propre barre prend la place). */
-.reader-dock { position: sticky; bottom: calc(var(--sab, 0px) + 12px); z-index: 40; display: flex; align-items: center; gap: 2px; width: 100%; max-width: 520px; box-sizing: border-box; margin: 18px 0 8px; padding: 5px; border: 1px solid var(--border-soft); border-radius: 30px; background: var(--surface); box-shadow: 0 10px 30px rgba(0, 26, 75, 0.14); }
+/* Collée en bas : `bottom` se compte depuis le bas du contenu de l'écran, qui garde déjà une marge (zone de sécurité + 20px, body > .list-screen) ;
+   -14px la ramène à 6px au-dessus de l'indicateur d'accueil (et à 6px du bord sans zone de sécurité). */
+.reader-dock { position: sticky; bottom: -14px; z-index: 40; display: flex; align-items: center; gap: 2px; width: 100%; max-width: 520px; box-sizing: border-box; margin: 18px 0 8px; padding: 5px; border: 1px solid var(--border-soft); border-radius: 30px; background: var(--surface); box-shadow: 0 10px 30px rgba(0, 26, 75, 0.14); }
 .reader-dock .tool-history-chip { flex: none; min-width: 44px; min-height: 44px; padding: 0 10px; border: 0; background: transparent; font-size: 20px; }
 .reader-dock .tool-history-chip:disabled { opacity: 0.35; cursor: default; }
 .reader-dock .tanakh-nav-label { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; color: var(--text-dark); }
