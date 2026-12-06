@@ -1,25 +1,19 @@
 // =========================================================================
-// === « DÉFI DU JOUR » : CINQ QUESTIONS SUR LA DATE ET SUR LA PARACHA (onglet « Aujourd'hui » et onglet « Jouer ») ===
+// === « DÉFI DU JOUR » : CINQ QUESTIONS DE HALAKHA TIRÉES DU CHEMIN (onglet « Aujourd'hui » et onglet « Jouer ») ===
 // =========================================================================
-// Les règles, le tirage du jour et le registre sont dans js/dailyGameCore.js (pur, testé). Ici : le contexte du jour (le jour et le lieu de l'écran Zmanim, comme l'accueil), les
-// sources chargées à l'ouverture (montées, hilloulot, quiz de la paracha de la semaine), les noms (mois et fêtes, de ui/fr.json), l'écran de jeu (son déroulé vient de js/app/quiz-ui.js, préfixe `dailygame`) et l'enregistrement du premier défi terminé de chaque jour
+// Les règles, le tirage du jour et le registre sont dans js/dailyGameCore.js (pur, testé) ; les questions sont celles du Chemin (js/pathLessons.js), sans chargement. Ici : le contexte du jour
+// (le jour et le lieu de l'écran Zmanim, comme l'accueil), l'écran de jeu (son déroulé vient de js/app/quiz-ui.js, préfixe `dailygame`) et l'enregistrement du premier défi terminé de chaque jour
 // (localStorage, `torahaxe_daily_v1`). Pas de défi le Chabbat ni les jours de fête : l'écran le dit et ne propose rien.
 // La carte de l'accueil (js/app/home.js) lit `dailygameResult()` et `dailygameIsRestDay()`.
 
 let dailygame = null;
 let dailygameReturn = 'screen-main';
-let dailygameData = null;        // { calendar, parashot } : data/torah/calendar.json et parashot.json, une fois chargés
-let dailygameLoading = false;
-let dailygameCtx = null;         // le contexte du défi en cours (la date est figée au lancement)
-let dailygameExtra = null;       // { aliyot, hilloulot, quizIndex } : data/torah/aliyot.json, hilloulot.json (ou celles de l'accueil), quiz/index.json, une fois chargés
-const dailygameQuizzes = {};     // indice de paracha -> data/torah/quiz/<paracha>.json
 
 const DAILYGAME_KEY = 'torahaxe_daily_v1';
 
-// Les noms de l'interface : mois hébraïques et fêtes (ui/fr.json).
+// Les noms de l'interface : mois hébraïques (ui/fr.json), pour la date du jour affichée.
 const DAILYGAME_NAMES = {
-    month: (year, id) => t('tools.hcal_month_' + HebrewCalendarCore.monthLabelId(year, id)),
-    feast: (id, fixed, israel) => t('tools.hcal_f_' + HebrewCalendarCore.feastNameId(id, fixed, israel) + '_name')
+    month: (year, id) => t('tools.hcal_month_' + HebrewCalendarCore.monthLabelId(year, id))
 };
 
 function dailygameStore() { return DailyGameCore.normalizeStore(QuizUI.loadPrefs(DAILYGAME_KEY)); }
@@ -48,21 +42,6 @@ function openDailyGame(fromScreen) {
 
 function dailygameBack() { gamesBackTo(dailygameReturn); }
 
-// Les parachiot et le calendrier des Chabbats : ceux que l'accueil a déjà chargés, sinon on les charge.
-function dailygameLoad(then) {
-    if (dailygameData) { then(); return; }
-    if (typeof homeParasha !== 'undefined' && homeParasha) { dailygameData = homeParasha; then(); return; }
-    if (dailygameLoading) return;
-    dailygameLoading = true;
-    document.getElementById('dailygame-today').textContent = t('dailygame.loading');
-    fetch('data/torah/parashot.json').then(r => (r.ok ? r.json() : null)).then(parashot => {
-        dailygameLoading = false;
-        // Sans paracha, le défi se fait quand même : il lui reste cinq autres questions.
-        dailygameData = { calendar: null, parashot: parashot };
-        then();
-    }).catch(() => { dailygameLoading = false; dailygameData = { calendar: null, parashot: null }; then(); });
-}
-
 function dailygameSetup() {
     dailygame = null;
     QuizUI.phase('dailygame', 'setup');
@@ -79,36 +58,12 @@ function dailygameSetup() {
     today.textContent = done ? t('dailygame.done', { score: done.score, max: done.total * DailyGameCore.POINTS, found: done.found, total: done.total }) : t('dailygame.today');
 }
 
-function dailygameJson(url) { return fetch(url).then(r => (r.ok ? r.json() : null)).catch(() => null); }
-
-// Les sources des questions de culture : la montée du jour, les hilloulot et le quiz de la paracha de la semaine. Chacune est facultative : sans elle, le défi remplace la question
-// (js/dailyGameCore.js) et reste complet. `ctx` : le contexte du jour (sans ces sources) ; on lit la paracha de la semaine pour ne charger que son quiz.
-function dailygameLoadExtra(ctx, then) {
-    const first = dailygameExtra ? Promise.resolve(dailygameExtra) : Promise.all([
-        dailygameJson('data/torah/aliyot.json'),
-        typeof homeHil !== 'undefined' && homeHil ? Promise.resolve(homeHil) : dailygameJson('data/hilloulot/hilloulot.json').then(j => (j && j.entries) || null),
-        dailygameJson('data/torah/quiz/index.json')
-    ]).then(all => { dailygameExtra = { aliyot: all[0], hilloulot: all[1], quizIndex: all[2] }; return dailygameExtra; });
-    first.then(extra => {
-        const week = (DailyGameCore.facts(ctx).parashaIdx || []).filter(i => !dailygameQuizzes[i]);
-        const slugOf = i => { const list = (extra.quizIndex && extra.quizIndex.parashot) || {}; return Object.keys(list).find(k => list[k].index === i); };
-        return Promise.all(week.map(i => { const slug = slugOf(i); return slug ? dailygameJson('data/torah/quiz/' + slug + '.json').then(data => { if (data) dailygameQuizzes[i] = data; }) : null; }));
-    }).then(() => then(), () => then());
-}
-
 function dailygameStart() {
     if (dailygameIsRestDay()) return;
-    dailygameLoad(() => {
-        const d = dailygameDay();
-        const base = { civil: d.civil, israel: d.israel, calendar: dailygameData.calendar, parashot: dailygameData.parashot, names: DAILYGAME_NAMES };
-        dailygameLoadExtra(base, () => {
-            const extra = dailygameExtra || {};
-            dailygameCtx = Object.assign({}, base, { aliyot: extra.aliyot, hilloulot: (typeof homeHil !== 'undefined' && homeHil) || extra.hilloulot, quizzes: dailygameQuizzes });
-            dailygame = DailyGameCore.createGame(dailygameCtx);
-            QuizUI.phase('dailygame', 'play');
-            dailygameRender();
-        });
-    });
+    const d = dailygameDay();
+    dailygame = DailyGameCore.createGame({ civil: d.civil, israel: d.israel });
+    QuizUI.phase('dailygame', 'play');
+    dailygameRender();
 }
 
 function dailygameRender() {
@@ -119,10 +74,18 @@ function dailygameRender() {
     QuizUI.options('dailygame', q, option => ({ label: option.label, he: option.he }), dailygameAnswer);
 }
 
+// La source de la réponse, et l'usage (séfarade) quand la réponse en dépend ; comme dans le Chemin (js/app/path.js).
+function dailygameNote(q) {
+    const parts = [];
+    if (q.src) parts.push(t('path.source', { src: q.src }));
+    if (q.rite) parts.push(t((typeof riteFull === 'function' ? riteFull() : 'sefarade') === 'sefarade' ? 'path.rite_sefarade' : 'path.rite_other'));
+    return parts.join(' · ');
+}
+
 function dailygameAnswer(choice) {
     const g = dailygame;
     if (!DailyGameCore.answer(g, choice).length) return;
-    QuizUI.resolve('dailygame', g, DailyGameCore.question(g), choice, { line: DailyGameCore.question(g).explain });
+    QuizUI.resolve('dailygame', g, DailyGameCore.question(g), choice, { line: DailyGameCore.question(g).explain, note: dailygameNote(DailyGameCore.question(g)) });
 }
 
 function dailygameContinue() {
