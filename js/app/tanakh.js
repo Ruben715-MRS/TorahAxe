@@ -1215,6 +1215,14 @@ function tanakhRenderCycle() {
         line.appendChild(tanakhCycleNode('span', 'tool-small', t('tools.tanakh_haftara_none')));
     }
     box.appendChild(line);
+    // Les haftarot spéciales qui peuvent la remplacer (Hanoucca, Chékalim, Zakhor, Roch ’Hodech…) : un choix de plus, avec le nom de l'occasion.
+    const back = { id: tanakhState.book, rank: tanakhState.parasha };
+    HaftarotCore.specialsFor(tanakhHaftarot, here.gi, (d, israel) => TorahCore.parashaForDate(null, d, israel)).forEach(sp => {
+        const row = tanakhCycleNode('div', 'tanakh-cycle-row tanakh-haftara-special');
+        row.appendChild(tanakhCycleNode('strong', '', (sp.label || t('tools.tanakh_haftara_special')) + ' : '));
+        row.appendChild(tanakhHaftaraChips(sp.haftara, (sp.label ? sp.label + ' — ' : '') + here.fr, back));
+        box.appendChild(row);
+    });
     // Par date.
     box.appendChild(tanakhRenderWeek());
 }
