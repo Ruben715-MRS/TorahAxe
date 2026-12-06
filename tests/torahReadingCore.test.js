@@ -74,7 +74,7 @@ test('\'Hol HaMoèd : la lecture selon la fête, le lieu et le jour de la semain
     const hr = R.readingFor(F(2026, 10, 2), false);
     assert.strictEqual(hr.kind, 'cholHamoed');
     assert.deepStrictEqual(R.aliyot(hr, data, { cholHamoed: chm }).slice(0, 3).map(x => [x.c1, x.v1]), [[29, 26], [29, 29], [29, 32]]);
-    // Pessa'h 5787 : dimanche 18 Nissan = 1er jour de 'Hol HaMoèd (diaspora) : Exode 13:1-16, puis dans le second Séfer Torah Nombres 28:19-25 (autre livre).
+    // Pessah 5787 : dimanche 18 Nissan = 1er jour de 'Hol HaMoèd (diaspora) : Exode 13:1-16, puis dans le second Séfer Torah Nombres 28:19-25 (autre livre).
     const p = R.aliyot(R.readingFor(F(2027, 4, 25), false), data, { cholHamoed: chm });
     assert.deepStrictEqual(p.map(x => x.book), [2, 2, 2, 4]);
     assert.deepStrictEqual([p[0].c1, p[0].v1, p[2].c2, p[2].v2], [13, 1, 13, 16]);
@@ -106,7 +106,7 @@ test('\'Hol HaMoèd : chaque jour de \'Hol HaMoèd de 46 ans a sa lecture (3 ou 
 
 test('Chabbat \'Hol HaMoèd : sept montées d\'Exode 33:12-34:26, puis le maftir du jour (Israël et diaspora)', () => {
     const chm = require('../data/torah/chol-hamoed.json');
-    // Pessa'h 5787 : samedi 17 Nissan (24 avril 2027). Maftir : Nombres 28:19-25.
+    // Pessah 5787 : samedi 17 Nissan (24 avril 2027). Maftir : Nombres 28:19-25.
     const p = R.readingFor(F(2027, 4, 24), false);
     assert.deepStrictEqual([p.kind, p.festival, p.shabbat], ['cholHamoed', 'pesach', true]);
     const a = R.aliyot(p, data, { cholHamoed: chm });
@@ -170,10 +170,10 @@ test('Chabbat Hanouka : chaque Chabbat de Hanouka de 46 ans a sa lecture (Israë
     assert.ok(n >= 100, 'Chabbatot vérifiés : ' + n);
 });
 
-test('Yom Tov : la lecture de la Torah (Pessa\'h, Chavouot, Souccot, Chémini Atséret, Sim\'hat Torah), Israël et diaspora', () => {
+test('Yom Tov : la lecture de la Torah (Pessah, Chavouot, Souccot, Chémini Atséret, Sim\'hat Torah), Israël et diaspora', () => {
     const yt = require('../data/torah/yom-tov.json');
     const list = (y, m, d, il) => { const rd = R.readingFor(F(y, m, d), il); return [rd, R.aliyot(rd, data, { yomTov: yt })]; };
-    // Pessa'h, jeudi 22 avril 2027 (15 Nissan) : Exode 12:21-51 en cinq montées, maftir Nombres 28:16-25.
+    // Pessah, jeudi 22 avril 2027 (15 Nissan) : Exode 12:21-51 en cinq montées, maftir Nombres 28:16-25.
     const [rp, p] = list(2027, 4, 22, false);
     assert.deepStrictEqual([rp.kind, rp.shabbat], ['yomTov', false]);
     assert.strictEqual(p.length, 6);
@@ -182,7 +182,7 @@ test('Yom Tov : la lecture de la Torah (Pessa\'h, Chavouot, Souccot, Chémini At
     // 2e jour (diaspora) : Lévitique 22:26-23:44 ; en Israël, ce jour est 'Hol haMoed.
     assert.strictEqual(list(2027, 4, 23, false)[1][0].book, 3);
     assert.strictEqual(R.readingFor(F(2027, 4, 23), true).kind, 'cholHamoed');
-    // Chabbat : sept montées et le maftir (Pessa'h 5786 tombait un jeudi ; Souccot 5787 un samedi).
+    // Chabbat : sept montées et le maftir (Pessah 5786 tombait un jeudi ; Souccot 5787 un samedi).
     const [rs, s] = list(2026, 9, 26, false);
     assert.deepStrictEqual([rs.shabbat, s.length], [true, 8]);
     assert.strictEqual(s[7].maftir, true);

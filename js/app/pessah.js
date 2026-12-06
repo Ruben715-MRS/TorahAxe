@@ -1,12 +1,13 @@
 // =========================================================================
-// === PESSA'H : LA CARTE DE L'ACCUEIL ET L'ÉCRAN DE LA FÊTE ===
+// === PESSAH : LA CARTE DE L'ACCUEIL ET L'ÉCRAN DE LA FÊTE ===
 // =========================================================================
-// De la bédikat 'hamets au dernier jour, la carte de droite de l'accueil devient la carte de Pessa'h (rouge vin) :
+// De la bédikat 'hamets au dernier jour, la carte de droite de l'accueil devient la carte de Pessah (rouge vin) :
 //  - avant la fête (bédika, vendredi du biour, veille) : une jauge des étapes du 'hamets (vente, recherche, annulations, biour) ;
-//  - les soirs du Séder (la veille au soir, et le 1er soir en diaspora) : une jauge des quinze étapes du Séder ;
 //  - pendant la fête : le jour de la fête (3/8).
-// L'écran montre les heures limites du 'hamets (selon le rite des réglages), les bougies, les cases à cocher, et une barre fixe
-// « Lois et coutumes » | « Horaires » (avant la fête) ou « Omer » (pendant) | « Siddour ».
+// L'écran montre les heures limites du 'hamets (selon le rite des réglages), les bougies, les étapes du 'hamets à cocher, et une barre fixe
+// « Lois et coutumes » | « Horaires » (avant la fête), « Haggada » (les jours du Séder) ou « Omer » (pendant) | « Siddour ».
+// Les quinze étapes du Séder sont seulement décrites, sans cases : pendant la fête, on n'utilise pas d'appareil électronique ; on les lit avant.
+// Chaque étape ouvre son texte dans la Haggada (le groupe `haggada` du Siddour, scripts/build_haggada.py).
 // Les phases viennent de js/pessahCore.js ; la jauge, de checkRing (js/app/pourim.js).
 
 const PESSAH_KEY = 'torahaxe_pessah_v1';
@@ -14,8 +15,8 @@ let pessahReturn = 'screen-main';
 
 function pessahTime(s, ms) { return ms === null || ms === undefined || !s.tz ? '—' : ZmanimCore.formatTime(ms, s.tz, 'fr'); }
 
-// La phase de Pessa'h au lieu réglé, avec les heures utiles du jour ; null hors de Pessa'h.
-// `focus` : ce que montre la jauge de la carte : 'hamets', 'seder' (le soir du Séder, après la limite du biour la veille, après le coucher du soleil le 1er jour en diaspora) ou 'day'.
+// La phase de Pessah au lieu réglé, avec les heures utiles du jour ; null hors de Pessah.
+// `focus` : 'seder' quand le Séder approche (la veille, passé l'heure du biour ; le 1er jour en diaspora), sinon 'hamets' ou 'day'.
 function pessahToday() {
     try {
         const place = typeof sdReadPlace === 'function' ? sdReadPlace() : null;
@@ -44,7 +45,7 @@ function pessahToday() {
         }
         const limit = s.hamets && s.hamets[s.usage] ? s.hamets[s.usage].burn : null;
         if (s.phase === 'erev') s.focus = s.shabbatEve ? (s.times.shkia !== null && s.times.shkia !== undefined && now >= s.times.shkia ? 'seder' : 'hamets') : (limit !== null && now >= limit ? 'seder' : 'hamets');
-        else if (s.phase === 'day') s.focus = s.seder && s.times.shkia !== undefined && s.times.shkia !== null && now >= s.times.shkia ? 'seder' : 'day';
+        else if (s.phase === 'day') s.focus = s.seder ? 'seder' : 'day';
         else s.focus = 'hamets';
         return s;
     } catch (e) { return null; }
@@ -55,28 +56,19 @@ function pessahSaved() {
 }
 function pessahStore(year, mut) {
     let saved = pessahSaved();
-    if (!saved || saved.year !== year) saved = { year: year, hamets: {}, seder: {} };
+    if (!saved || saved.year !== year) saved = { year: year, hamets: {} };
     saved.hamets = saved.hamets || {};
-    saved.seder = saved.seder || {};
     mut(saved);
     try { localStorage.setItem(PESSAH_KEY, JSON.stringify(saved)); } catch (e) { /* valable pour cette séance */ }
 }
 function pessahHametsDone(year) { return PessahCore.hametsDone(pessahSaved(), year); }
-function pessahSederDone(year, n) { return PessahCore.sederDone(pessahSaved(), year, n); }
 function pessahToggleHamets(year, id) {
     pessahStore(year, saved => { if (saved.hamets[id]) delete saved.hamets[id]; else saved.hamets[id] = true; });
 }
-function pessahToggleSeder(year, n, id) {
-    pessahStore(year, saved => {
-        const m = saved.seder[n] = saved.seder[n] || {};
-        if (m[id]) delete m[id]; else m[id] = true;
-    });
-}
 
-// La jauge de la carte et de l'écran, selon `focus`.
+// La jauge de la carte et de l'écran : les étapes du 'hamets avant la fête, le jour de la fête pendant.
 function pessahRing(s, forCard) {
-    if (s.focus === 'seder') return checkRing(PessahCore.progress(pessahSederDone(s.year, s.seder), PessahCore.SEDER), t('pessah.center_seder'), 'pessah-ring', forCard);
-    if (s.focus === 'day') return checkRing({ n: s.day, total: s.total, ratio: s.day / s.total }, t('pessah.center_day'), 'pessah-ring', forCard);
+    if (s.phase === 'day') return checkRing({ n: s.day, total: s.total, ratio: s.day / s.total }, t('pessah.center_day'), 'pessah-ring', forCard);
     return checkRing(PessahCore.progress(pessahHametsDone(s.year), PessahCore.HAMETS), t('pessah.center_hamets'), 'pessah-ring', forCard);
 }
 
@@ -102,6 +94,19 @@ function pessahBack() {
 
 function pessahOpenLaws() { if (typeof openPeriod === 'function') openPeriod('pessah', 'screen-pessah'); }
 function pessahOpenTimes() { openTool('zmanim', 'screen-pessah'); }
+// La Haggada (le groupe `haggada` du Siddour), entière ou à une étape du Séder.
+const PESSAH_HAGGADA = {
+    maguid: ['maguid', 'ma-nichtana', 'avadim', 'bne-brak', 'quatre-fils', 'yakhol', 'mithila', 'arami', 'dix-plaies', 'dayenou', 'rabban-gamliel', 'hallel-debut', 'coupe-2'],
+    matsa: ['motsi'],
+    barekh: ['barekh', 'coupe-3', 'chefokh'],
+    hallel: ['hallel', 'hallel-chants', 'coupe-4'],
+    nirtsa: ['nirtsa', 'lechana-haba', 'vayehi', 'zevah', 'ki-lo-nae', 'adir-hou', 'omer', 'ehad-mi-yodea', 'had-gadya']
+};
+function pessahOpenHaggada(step) {
+    if (!step) { openSiddurPrayer('haggada'); return; }
+    const ids = (PESSAH_HAGGADA[step] || [step]).map(id => 'haggada-' + id);
+    openSiddurSections(ids, t('pessah.haggada_title', { step: t('pessah.s_' + step) }));
+}
 function pessahOpenOmer() { if (typeof openOmer === 'function') openOmer('screen-pessah'); }
 // Le Siddour : les prières des fêtes (yom tov), ou celles de 'Hol hamoèd (Hallel, Moussaf, Chir haChirim).
 function pessahOpenSiddur() {
@@ -109,30 +114,54 @@ function pessahOpenSiddur() {
     openSiddurPrayer(s && s.phase === 'day' && !s.yomTov ? 'hol-hamoed' : 'regalim');
 }
 
-// La barre change avec la phase : avant la fête, les horaires ; pendant, l'Omer.
+// La barre change avec la phase : avant la fête, les horaires ; les jours du Séder, la Haggada ; pendant, l'Omer.
 function pessahBar(s) {
     const bar = document.getElementById('pessah-bar');
     bar.textContent = '';
     const btn = (key, fn) => { const b = pourimEl('button', '', t(key)); b.type = 'button'; b.onclick = fn; bar.appendChild(b); };
     btn('pessah.bar_laws', pessahOpenLaws);
-    if (s && s.phase === 'day') btn('pessah.bar_omer', pessahOpenOmer);
+    if (s && s.seder) btn('pessah.bar_haggada', () => pessahOpenHaggada());
+    else if (s && s.phase === 'day') btn('pessah.bar_omer', pessahOpenOmer);
     else btn('pessah.bar_times', pessahOpenTimes);
     btn('pessah.bar_siddur', pessahOpenSiddur);
 }
 
-// Une liste de cases (les étapes du 'hamets ou du Séder).
-function pessahChecklist(ids, done, prefix, onToggle) {
-    const list = pourimEl('div', 'pourim-list pessah-list');
-    ids.forEach(id => {
-        const row = pourimEl('label', 'pourim-item' + (done[id] ? ' is-done' : ''));
-        const box = document.createElement('input');
-        box.type = 'checkbox';
-        box.checked = !!done[id];
-        box.onchange = () => { onToggle(id); pessahRender(); };
+// Les étapes du 'hamets : des cases à cocher ; sans cases quand la veille tombe un Chabbat (`readOnly`), une liste numérotée.
+function pessahHametsList(s, readOnly) {
+    const done = pessahHametsDone(s.year);
+    const list = pourimEl(readOnly ? 'ol' : 'div', 'pourim-list pessah-list' + (readOnly ? ' pessah-steps' : ''));
+    PessahCore.HAMETS.forEach(id => {
+        const row = pourimEl(readOnly ? 'li' : 'label', 'pourim-item' + (!readOnly && done[id] ? ' is-done' : ''));
+        if (!readOnly) {
+            const box = document.createElement('input');
+            box.type = 'checkbox';
+            box.checked = !!done[id];
+            box.onchange = () => { pessahToggleHamets(s.year, id); pessahRender(); };
+            row.appendChild(box);
+        }
         const text = pourimEl('span', 'pourim-item-text');
-        text.append(pourimEl('b', '', t(prefix + id)), pourimEl('small', '', t(prefix + id + '_how')));
-        row.append(box, text);
+        text.append(pourimEl('b', '', t('pessah.h_' + id)), pourimEl('small', '', t('pessah.h_' + id + '_how')));
+        row.appendChild(text);
         list.appendChild(row);
+    });
+    return list;
+}
+
+// Les quinze étapes du Séder, dans l'ordre, sans cases : chacune ouvre son texte dans la Haggada.
+function pessahSederList() {
+    const list = pourimEl('ol', 'pourim-list pessah-list pessah-steps');
+    PessahCore.SEDER.forEach((id, i) => {
+        const li = pourimEl('li', '');
+        const row = pourimEl('button', 'pourim-item pessah-step');
+        row.type = 'button';
+        row.onclick = () => pessahOpenHaggada(id);
+        const num = pourimEl('span', 'pessah-step-num', String(i + 1));
+        num.setAttribute('aria-hidden', 'true');
+        const text = pourimEl('span', 'pourim-item-text');
+        text.append(pourimEl('b', '', t('pessah.s_' + id)), pourimEl('small', '', t('pessah.s_' + id + '_how')));
+        row.append(num, text, pourimEl('span', 'pessah-step-go', '›'));
+        li.appendChild(row);
+        list.appendChild(li);
     });
     return list;
 }
@@ -193,12 +222,12 @@ function pessahRender() {
 
     const hamets = () => {
         body.appendChild(pourimEl('h3', 'pessah-h', t('pessah.hamets_title')));
-        body.appendChild(pessahChecklist(PessahCore.HAMETS, pessahHametsDone(s.year), 'pessah.h_', id => pessahToggleHamets(s.year, id)));
+        body.appendChild(pessahHametsList(s, s.phase === 'erev' && s.shabbatEve));
     };
     const seder = () => {
         body.appendChild(pourimEl('h3', 'pessah-h', t(s.seder === 2 ? 'pessah.seder_title_2' : 'pessah.seder_title')));
         body.appendChild(pourimEl('p', 'han-note', t('pessah.seder_intro')));
-        body.appendChild(pessahChecklist(PessahCore.SEDER, pessahSederDone(s.year, s.seder), 'pessah.s_', id => pessahToggleSeder(s.year, s.seder, id)));
+        body.appendChild(pessahSederList());
     };
     // Le soir du Séder, le Séder d'abord ; le 'hamets (fini) passe après.
     if (s.focus === 'seder') { seder(); if (s.phase !== 'day') hamets(); }

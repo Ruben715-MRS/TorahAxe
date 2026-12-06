@@ -155,7 +155,7 @@ test('Pourim : la Méguila après Achré, Chochanat Ya\'akov ; Arvit : la Mégui
     assert.deepStrictEqual(ar, ['arvit-barekhou', 'arvit-chema', 'arvit-amida', 'pourim-meguila', 'pourim-chochanat-yaakov', 'arvit-alenou']);
 });
 
-test("'Hol haMoed : Hallel, Moussaf et le mizmor de la fête (Pessa'h ou Souccot)", () => {
+test("'Hol haMoed : Hallel, Moussaf et le mizmor de la fête (Pessah ou Souccot)", () => {
     const S2 = require('../js/siddurCore.js');
     const group = officeIds('chacharit');
     const p = S2.officeFor('chacharit', group, ['chPesach'], OFFICE_ALL);
@@ -324,7 +324,7 @@ test('Hallel complet ou demi-Hallel : le drapeau suit les jours de la liste', ()
     for (let k = 0; k < 8; k++) assert.strictEqual(full(h1 + k), true, 'Hanouka, jour ' + (k + 1));
     // Roch 'Hodech ordinaire : le demi-Hallel
     assert.strictEqual(full(at('Kislev', 1)), false);
-    // Pessa'h : le premier jour (et le deuxième en diaspora) ; les six derniers jours, le demi-Hallel
+    // Pessah : le premier jour (et le deuxième en diaspora) ; les six derniers jours, le demi-Hallel
     const p = at('Nisan', 15);
     assert.deepStrictEqual([0, 1, 2, 3, 6, 7].map(k => full(p + k)), [true, true, false, false, false, false]);
     assert.strictEqual(full(p + 1, true), false);                      // en Israël, le deuxième jour est déjà 'Hol haMoed
@@ -386,8 +386,8 @@ ytIndex.groups.forEach(g => g.sections.forEach(x => { ytSections[x.id] = JSON.pa
 
 test('Yom Tov : la fête et son nom, d\'après le jour', () => {
     const name = (y, m, d, il) => { const c = S.contextFor(F(y, m, d), !!il); return [S.yomTovFestival(c), (S.yomTovName(c) || {}).fr]; };
-    assert.deepStrictEqual(name(2027, 4, 22), ['pessah', 'Pessa\'h']);
-    assert.deepStrictEqual(name(2027, 4, 29), ['pessah', 'Pessa\'h']);              // 8e jour, diaspora
+    assert.deepStrictEqual(name(2027, 4, 22), ['pessah', 'Pessah']);
+    assert.deepStrictEqual(name(2027, 4, 29), ['pessah', 'Pessah']);              // 8e jour, diaspora
     assert.deepStrictEqual(name(2027, 6, 11), ['chavouot', 'Chavouot']);
     assert.deepStrictEqual(name(2026, 9, 26), ['souccot', 'Souccot']);
     assert.deepStrictEqual(name(2026, 10, 3), ['chemini', 'Chémini Atséret']);
@@ -397,7 +397,7 @@ test('Yom Tov : la fête et son nom, d\'après le jour', () => {
     assert.strictEqual(S.yomTovFestival(S.contextFor(F(2027, 10, 2), false)), null);   // Roch Hachana 5788
     assert.strictEqual(S.yomTovFestival(S.contextFor(F(2027, 10, 11), false)), null);  // Yom Kippour
     assert.strictEqual(S.yomTovOffice('chacharit', S.contextFor(F(2027, 10, 2), false)), null);
-    assert.strictEqual(S.yomTovFestival(S.contextFor(F(2027, 4, 29), true)), null);    // en Israël, le 8e jour de Pessa'h n'existe pas
+    assert.strictEqual(S.yomTovFestival(S.contextFor(F(2027, 4, 29), true)), null);    // en Israël, le 8e jour de Pessah n'existe pas
 });
 
 test('Yom Tov : chaque office se compose de sections du livre, tranches comprises', () => {

@@ -467,7 +467,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
    - Réponse attendue : À voix basse, sauf à Kippour
    - Autres réponses proposées (fausses) : À voix haute, tous les jours de l’année ; On ne le dit jamais ; En chantant, avec l’assemblée
    - Explication affichée : Cette louange vient des anges ; Ya’akov la dit à ses fils. On la murmure toute l’année et on la proclame à Kippour, quand on est comme des anges.
-   - Source : Choulhan Aroukh, Ora’h ’Haïm 61:13 ; Pessa’him 56a ; Devarim Rabba 2:36
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 61:13 ; Pessahim 56a ; Devarim Rabba 2:36
 85. **On a dit le premier verset du Chéma sans y penser. Qu’en est-il ?** `pr-chema-6`
    - Réponse attendue : On le redit avec intention : le premier verset demande l’attention
    - Autres réponses proposées (fausses) : Ce n’est pas grave ; On recommence tout le Chéma depuis le début de la prière ; On le dira le soir
@@ -918,7 +918,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
    - Réponse attendue : De « Souviens-toi du jour du Chabbat »
    - Autres réponses proposées (fausses) : D’une coutume des kabbalistes de Safed ; Du livre d’Esther ; Des lois du Temple seulement
    - Explication affichée : On « se souvient » de Chabbat en le sanctifiant par la parole, à son entrée ; les Sages ont institué de le faire sur une coupe de vin.
-   - Source : Chemot 20:8 ; Pessa’him 106a
+   - Source : Chemot 20:8 ; Pessahim 106a
 167. **Remettez dans l’ordre le Kiddouch du vendredi soir, selon le siddour séfarade.** `cha-kiddouch-2`
    - Réponse attendue : 1. « Vayekhoulou » ; 2. « Savri maranan » ; 3. Boré péri haguéfen ; 4. Mekadech haChabbat ; 5. S’asseoir et boire
    - Explication affichée : On témoigne que D.ieu a créé le monde et s’est reposé le septième jour, puis on bénit le vin et le jour, et l’on boit assis.
@@ -937,7 +937,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
    - Réponse attendue : Là où l’on prend le repas
    - Autres réponses proposées (fausses) : N’importe où dans la maison ; À la synagogue seulement ; Dehors, devant la porte
    - Explication affichée : « Pas de Kiddouch sans repas » : on fait le Kiddouch là où l’on va manger, pour le relier à la séouda.
-   - Source : Choulhan Aroukh, Ora’h ’Haïm 273:1 ; Pessa’him 101a
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 273:1 ; Pessahim 101a
 171. **Peut-on manger ou boire avant le Kiddouch du vendredi soir ?** `cha-kiddouch-6`
    - Réponse attendue : Non
    - Autres réponses proposées (fausses) : Oui ; Seulement des fruits ; Seulement du café
@@ -1282,7 +1282,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
    - Réponse attendue : On y joint la Havdala, avec la flamme mais sans aromates
    - Autres réponses proposées (fausses) : On ne fait pas de Kiddouch ; On fait la Havdala complète, puis le lendemain le Kiddouch ; On fait deux Kiddouch
    - Explication affichée : On passe d’une sainteté à une autre : on fait le Kiddouch de la fête avec la Havdala, sans les aromates (la joie de la fête suffit à consoler).
-   - Source : Choulhan Aroukh, Ora’h ’Haïm 473:1 ; Pessa’him 102b ; Siddour Edot haMizra’h
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 473:1 ; Pessahim 102b ; Siddour Edot haMizra’h
 232. **Peut-on préparer le premier jour de fête ce qui servira le deuxième ?** `yt-diff-5`
    - Réponse attendue : Non
    - Autres réponses proposées (fausses) : Oui ; Seulement le dîner ; Seulement les bougies, dès midi
@@ -1328,7 +1328,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
    - Réponse attendue : Chacun selon ce qui le réjouit
    - Autres réponses proposées (fausses) : Tout le monde par le jeûne et la prière ; Seulement les enfants, avec des friandises ; Seulement par la prière
    - Explication affichée : Les hommes par la viande et le vin, les femmes par des vêtements ou des bijoux, les enfants par des friandises. Chacun selon ce qui le réjouit vraiment : on prépare des cadeaux avant la fête.
-   - Source : Pessa’him 109a ; Choulhan Aroukh, Ora’h ’Haïm 529:2
+   - Source : Pessahim 109a ; Choulhan Aroukh, Ora’h ’Haïm 529:2
 240. **Qui faut-il associer à la joie de la fête ?** `yt-joie-3`
    - Réponse attendue : Le Lévi, l’orphelin, la veuve
    - Autres réponses proposées (fausses) : Seulement sa famille proche ; Seulement les riches de la ville ; Personne
@@ -1338,7 +1338,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
    - Réponse attendue : Moitié pour D.ieu, moitié pour soi
    - Autres réponses proposées (fausses) : Tout le jour à la synagogue ; Tout le jour à table, sans prière ; Dormir la moitié du jour
    - Explication affichée : Une moitié pour D.ieu (prière, étude), une moitié pour soi (repas, joie). « La moitié pour vous, la moitié pour D.ieu » : la fête est à la fois sainte et joyeuse.
-   - Source : Pessa’him 68b ; Beitsa 15b
+   - Source : Pessahim 68b ; Beitsa 15b
 242. **Quelles sont les trois fêtes de pèlerinage (chaloch régalim) ?** `yt-joie-5`
    - Réponse attendue : Pessah, Chavouot et Souccot
    - Autres réponses proposées (fausses) : Roch Hachana, Kippour et Souccot ; ’Hanouka, Pourim et Pessah ; Chabbat, Roch ’Hodech et Pessah
@@ -2112,7 +2112,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
    - Réponse attendue : Une des cinq céréales, mêlée d’eau, qui a levé
    - Autres réponses proposées (fausses) : Toute nourriture qui contient du sucre ; Le pain seulement, pas les gâteaux ; Tout aliment acheté dans un magasin non cacher
    - Explication affichée : Blé, orge, épeautre, seigle ou avoine : une pâte de ces céréales et d’eau, laissée sans être travaillée environ 18 minutes, fermente et devient ’hamets.
-   - Source : Pessa’him 35a ; Choulhan Aroukh, Ora’h ’Haïm 453 et 459:2
+   - Source : Pessahim 35a ; Choulhan Aroukh, Ora’h ’Haïm 453 et 459:2
 382. **Quels sont les deux interdits de la Torah sur le ’hamets pendant Pessah ?** `ps-hamets-2`
    - Réponse attendue : En manger et en posséder
    - Autres réponses proposées (fausses) : En manger et en parler ; En toucher et en acheter pour d’autres ; En sentir l’odeur et en voir dans la rue
@@ -2175,7 +2175,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
    - Réponse attendue : Non, on la garde pour le Séder
    - Autres réponses proposées (fausses) : Oui ; Seulement de la matsa faite à la main ; Seulement le matin, avant 10 heures
    - Explication affichée : Les Sages comparent celui qui mange de la matsa la veille de Pessah à un fiancé qui ne peut attendre le mariage.
-   - Source : Choulhan Aroukh, Ora’h ’Haïm 471:2 ; Talmud de Jérusalem, Pessa’him 10:1
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 471:2 ; Talmud de Jérusalem, Pessahim 10:1
 
 ### Pessah · niveau 3 : Le Séder
 
@@ -2201,12 +2201,12 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
    - Réponse attendue : La laitue
    - Autres réponses proposées (fausses) : La carotte ; La pomme de terre ; Le céleri
    - Explication affichée : La laitue (’hassa) vient en premier : douce au début, amère ensuite, comme l’esclavage en Égypte. On la vérifie avec soin pour qu’il n’y reste aucun insecte.
-   - Source : Choulhan Aroukh, Ora’h ’Haïm 473:5 ; Pessa’him 39a
+   - Source : Choulhan Aroukh, Ora’h ’Haïm 473:5 ; Pessahim 39a
 399. **Selon Rabban Gamliel, quelles trois choses faut-il absolument expliquer au Séder ?** `ps-seder-6`
    - Réponse attendue : Pessah, la matsa et le maror
    - Autres réponses proposées (fausses) : Les quatre coupes, le karpas et le Hallel ; Les dix plaies, la mer et le Sinaï ; Moché, Aharon et Myriam
    - Explication affichée : « Celui qui n’a pas dit ces trois choses n’a pas rempli son obligation » : le sacrifice de Pessah, la matsa et le maror, et pourquoi on les mange.
-   - Source : Michna Pessa’him 10:5 ; Haggada de Pessah
+   - Source : Michna Pessahim 10:5 ; Haggada de Pessah
 400. **Avant quand faut-il manger l’afikoman ?** `ps-seder-7`
    - Réponse attendue : Avant ’hatsot
    - Autres réponses proposées (fausses) : Avant l’aube ; Avant le Kiddouch du soir ; À n’importe quelle heure
@@ -2216,7 +2216,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
    - Réponse attendue : Il mange la matsa et le maror ensemble
    - Autres réponses proposées (fausses) : Il boit une cinquième coupe de vin ; Il cache l’afikoman pour les enfants ; Il pose les quatre questions
    - Explication affichée : « Avec des matsot et des herbes amères ils le mangeront » : Hillel réunissait le tout. On le fait en souvenir, en disant « zékher lamikdach kéHillel ».
-   - Source : Bamidbar 9:11 ; Pessa’him 115a ; Choulhan Aroukh, Ora’h ’Haïm 475:1
+   - Source : Bamidbar 9:11 ; Pessahim 115a ; Choulhan Aroukh, Ora’h ’Haïm 475:1
 
 ### Pessah · niveau 4 : ’Hol hamo’èd et la fin de la fête
 
@@ -2279,7 +2279,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 413. **Pourquoi les Hébreux mettent-ils du sang sur les montants de leurs portes ?** `eg-plaies-6`
    - Réponse attendue : Pour que leurs maisons soient épargnées
    - Autres réponses proposées (fausses) : Pour effrayer les Égyptiens qui passaient ; Pour marquer les maisons des Lévites ; Pour fêter la fin des plaies
-   - Explication affichée : Le sang de l’agneau pascal, sur les montants et le linteau : « Je verrai le sang, et Je passerai par-dessus vous (pessa’hti) ». D’où le nom de Pessah.
+   - Explication affichée : Le sang de l’agneau pascal, sur les montants et le linteau : « Je verrai le sang, et Je passerai par-dessus vous (pessahti) ». D’où le nom de Pessah.
    - Source : Chemot 12:7 et 12:13
 
 ### La sortie d’Égypte · niveau 2 : La sortie et la mer
@@ -2747,7 +2747,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
    - Réponse attendue : Non, pas ensemble
    - Autres réponses proposées (fausses) : Oui, sans restriction ; Seulement du saumon ; Seulement le Chabbat
    - Explication affichée : Les Sages l’interdisent par prudence pour la santé : on les mange séparément, en se rinçant la bouche entre les deux.
-   - Source : Choulhan Aroukh, Yoré Dé’a 116:2 ; Pessa’him 76b
+   - Source : Choulhan Aroukh, Yoré Dé’a 116:2 ; Pessahim 76b
 499. **Deux personnes mangent à la même table, l’une de la viande, l’autre du fromage. Que faut-il ?** `ca-lait-6`
    - Réponse attendue : Un signe qui sépare
    - Autres réponses proposées (fausses) : Rien de particulier ; Deux pièces différentes ; Manger en silence
@@ -3016,7 +3016,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
    - Réponse attendue : Non, c’est interdit aussi
    - Autres réponses proposées (fausses) : Oui, seul celui qui parle faute ; Oui, si on n’y croit pas ; Seulement entre amis
    - Explication affichée : Écouter et croire la médisance est interdit ; on évite d’entendre, ou l’on change de sujet.
-   - Source : ’Hafets ’Haïm 6 ; Pessa’him 118a
+   - Source : ’Hafets ’Haïm 6 ; Pessahim 118a
 547. **Quel personnage biblique a été puni pour avoir mal parlé de Moché ?** `pa-medisance-3`
    - Réponse attendue : Myriam
    - Autres réponses proposées (fausses) : Aharon ; Kora’h ; Yitro
@@ -3418,7 +3418,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 - « Souviens-toi… pour le sanctifier » : le Kiddouch, hommes et femmes.
 - Vayekhoulou, Boré péri haguéfen, Mekadech haChabbat ; on boit assis.
 - Pains couverts ; Kiddouch là où l’on mange ; rien avant ; sans vin, sur le pain.
-- *Source : Pessa’him 106a ; Choulhan Aroukh, Ora’h ’Haïm 271 à 273*
+- *Source : Pessahim 106a ; Choulhan Aroukh, Ora’h ’Haïm 271 à 273*
 
 ### Accueillir Chabbat · niveau 4 : Les repas `chabbat-accueil-4`
 
@@ -3530,7 +3530,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 - « Tu te réjouiras en ta fête » : chacun selon ce qui le réjouit, et les pauvres avec soi.
 - La moitié du jour pour D.ieu, la moitié pour soi.
 - Pessah, Chavouot, Souccot : les fêtes de pèlerinage.
-- *Source : Devarim 16 ; Pessa’him 68b et 109a ; Rambam, lois du Yom Tov 6:18*
+- *Source : Devarim 16 ; Pessahim 68b et 109a ; Rambam, lois du Yom Tov 6:18*
 
 ### Yom Tov · niveau 4 : Le deuxième jour en diaspora `yom-tov-4`
 
@@ -3745,7 +3745,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 - Moché, sauvé des eaux par la fille de Pharaon, reçoit sa mission au buisson ardent ; Aharon parle pour lui.
 - Les dix plaies : sang, grenouilles, vermine, bêtes sauvages, peste, ulcères, grêle, sauterelles, ténèbres, premiers-nés.
-- Le sang sur les portes : D.ieu « passe par-dessus » (pessa’h) les maisons d’Israël.
+- Le sang sur les portes : D.ieu « passe par-dessus » (pessah) les maisons d’Israël.
 - *Source : Chemot 2 à 12*
 
 ### La sortie d’Égypte · niveau 2 : La sortie et la mer `ile-egypte-2`

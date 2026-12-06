@@ -2,7 +2,7 @@
 // === LES KORBANOT : LE RITUEL, OÙ ET COMMENT (données, sans DOM) ===
 // =========================================================================
 // Pour chaque sorte d'offrande : où on l'abat, où va le sang, ce qu'on fait du reste du sang, qui mange la viande et où, et jusqu'à quand.
-// Les textes suivent le Lévitique (1 à 7), l'Exode 12, les Nombres 18 et la Michna (Zevachim 5, Pessa'him 5), vérifiés sur data/tanakh ; la
+// Les textes suivent le Lévitique (1 à 7), l'Exode 12, les Nombres 18 et la Michna (Zevachim 5, Pessahim 5), vérifiés sur data/tanakh ; la
 // division en « sainteté suprême » (kodechei kodachim) et « moindre sainteté » (kodachim kalim) est celle de la tradition. Les repères du
 // diagramme de l'autel (`bloodMark`, `residualMark`) sont lus par js/app/korbanot-ritual.js. Contenu écrit à la main en français : **à relire par
 // une personne compétente**. Testé dans tests/korbanotRitual.test.js.
@@ -105,14 +105,14 @@
             residual: "Versé sur la base sud de l'autel.", residualMark: 'south',
             meat: "Comme pour les chelamim ; un pain de chaque sorte est prélevé pour le cohen (Lévitique 7:14), et pour le nazir la patte avant cuite est balancée avec la poitrine et la cuisse (Nombres 6:19-20). Tout se mange à Jérusalem.",
             eaten: 'jerusalem', deadline: 'midnight', deadlineText: "Le jour de l'offrande et la même nuit, jusqu'à 'hatsot (Lévitique 7:15).", ref: 'Lévitique 7:12-15 ; Nombres 6:13-20' },
-        { id: 'pesach', he: 'קרבן פסח', fr: 'Sacrifice pascal (Korban Pessa\'h)', level: 'kal',
+        { id: 'pesach', he: 'קרבן פסח', fr: 'Sacrifice pascal (Korban Pessah)', level: 'kal',
             cases: "Un agneau ou un chevreau mâle, abattu le 14 Nissan après le tamid de l'après-midi (Exode 12:5-6).",
-            slaughter: "Partout dans la cour, en trois groupes qui entrent à tour de rôle ; on récite le Hallel pendant l'abattage (Pessa'him 5).",
+            slaughter: "Partout dans la cour, en trois groupes qui entrent à tour de rôle ; on récite le Hallel pendant l'abattage (Pessahim 5).",
             slaughterMark: 'court',
-            blood: "Reçu dans des bassins que les cohanim se passent de main en main ; celui qui est près de l'autel le verse d'un seul coup sur le bas de la paroi (Pessa'him 5:6).", bloodMark: 'lower-once',
+            blood: "Reçu dans des bassins que les cohanim se passent de main en main ; celui qui est près de l'autel le verse d'un seul coup sur le bas de la paroi (Pessahim 5:6).", bloodMark: 'lower-once',
             residual: "Le texte n'en dit rien de plus.", residualMark: 'none',
             meat: "Rôti entier, sur une broche de bois de grenadier, jamais bouilli (Exode 12:8-9) ; mangé à Jérusalem par ceux qui s'y sont inscrits d'avance, avec la matsa et le maror.",
-            eaten: 'jerusalem', deadline: 'pesach', deadlineText: "La nuit du 15 Nissan (la première nuit de Pessa'h), jusqu'à 'hatsot.", ref: 'Exode 12 ; Pessa\'him 5' },
+            eaten: 'jerusalem', deadline: 'pesach', deadlineText: "La nuit du 15 Nissan (la première nuit de Pessah), jusqu'à 'hatsot.", ref: 'Exode 12 ; Pessahim 5' },
         { id: 'bekhor', he: 'בכור ומעשר בהמה', fr: 'Premier-né et dîme du bétail', level: 'kal',
             cases: "Le premier-né pur d'un bœuf, d'une brebis ou d'une chèvre (Nombres 18:17), et la dîme du bétail (Lévitique 27:32).",
             slaughter: "N'importe où dans la cour.",

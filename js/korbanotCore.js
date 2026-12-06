@@ -51,7 +51,7 @@
     var DAY_BY_ID = {};
     Data.MOUSSAF.forEach(function (d) { DAY_BY_ID[d.id] = d; });
 
-    // Les offrandes de jours choisis (identifiants de Data.MOUSSAF), chacune multipliée par ses jours (Pessa'h : 7) et suivie des occasions qu'elle
+    // Les offrandes de jours choisis (identifiants de Data.MOUSSAF), chacune multipliée par ses jours (Pessah : 7) et suivie des occasions qu'elle
     // inclut (Roch Hachana : le moussaf de Roch 'Hodech). Avec `options.tamid`, deux agneaux de plus par jour (le sacrifice quotidien).
     // Retour : { occasions, days, bulls, rams, lambs, goats, animals, flour (dixièmes d'épha), oil et wine (douzièmes de hin) }.
     function moussafTotals(ids, options) {

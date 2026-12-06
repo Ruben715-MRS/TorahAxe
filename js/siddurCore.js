@@ -274,9 +274,9 @@
     }
 
     // --- Le calendrier du jour hébraïque ------------------------------------------------------------------------------------------------------
-    // Les dates du changement de saison. Machiv haRouah : de Chémini Atséret (22 Tichri) à Pessa'h (15 Nisan) ; Morid hatal : le reste. Véten tal
+    // Les dates du changement de saison. Machiv haRouah : de Chémini Atséret (22 Tichri) à Pessah (15 Nisan) ; Morid hatal : le reste. Véten tal
     // oumatar (Barekh alénou) : en Israël dès le 7 'Hechvan ; dans la diaspora dès le soir du 4 décembre (5 l'année qui précède une année civile
-    // bissextile), jusqu'à Pessa'h. Un jour de fête n'est pas un jour de ce siddour : on ne se soucie que des jours ordinaires.
+    // bissextile), jusqu'à Pessah. Un jour de fête n'est pas un jour de ce siddour : on ne se soucie que des jours ordinaires.
     function decemberStart(year) {
         var leapNext = ((year + 1) % 4 === 0 && (year + 1) % 100 !== 0) || (year + 1) % 400 === 0;
         return CY.gregorianToFixed(year, 12, leapNext ? 6 : 5);     // le jour civil qui suit le soir du 4 (ou du 5) décembre
@@ -330,8 +330,8 @@
             roshHashana: roshHashana, moadim: pesach || sukkot || shavuot || shemini, chPesach: chPesach, chSukkot: chSukkot, ch: chPesach || chSukkot,
             shemini: shemini, pesach: pesach, shavuot: shavuot, sukkot: sukkot, yomTov: yomTov,
             hanukkah: inFeast('hanouka'), purim: h.month === purimId && h.day === (jerusalem ? 15 : 14),
-            // Le Hallel complet : le premier jour de Pessa'h (et le deuxième en diaspora), Chavouot, Souccot (les sept jours), Chémini Atséret et Sim'hat Torah, Hanouka.
-            // Les six derniers jours de Pessa'h et Roch 'Hodech (hors Hanouka) : le demi-Hallel.
+            // Le Hallel complet : le premier jour de Pessah (et le deuxième en diaspora), Chavouot, Souccot (les sept jours), Chémini Atséret et Sim'hat Torah, Hanouka.
+            // Les six derniers jours de Pessah et Roch 'Hodech (hors Hanouka) : le demi-Hallel.
             hallelFull: fixed === pesachFirst || (!israel && fixed === pesachFirst + 1) || shavuot || sukkot || shemini || inFeast('hanouka'),
             musafDay: shabbat || yomTov || h.day === 1 || h.day === 30 || chPesach || chSukkot,
             tishaBav: !!fastDay && fastDay.id === 'tichabav', fastPublic: !!fastDay, shabbat: shabbat,
@@ -543,7 +543,7 @@
         return plain;      // Minha : les sections de la semaine (Yaalé véyavo, Al hanissim sont dans l'Amida)
     }
 
-    // --- Yom Tov : Pessa'h, Chavouot, Souccot, Chémini Atséret et Sim'hat Torah (l'office entier) -----------------------------------------------------
+    // --- Yom Tov : Pessah, Chavouot, Souccot, Chémini Atséret et Sim'hat Torah (l'office entier) -----------------------------------------------------
     // Le livre (data/siddur/) n'a pas d'office de fête à lui : il dit « prier comme en Chabbat » et ne range à part que les textes propres aux trois fêtes (groupe « regalim » : l'Amida,
     // le Moussaf, les mizmorim). On compose donc l'office du jour avec les sections de Chabbat du livre, celles des trois fêtes, et les deux indications du livre sur la place des mizmorim :
     // « בשלוש רגלים לפני תפילת ערבית, ובשחרית לאחר יושב בסתר עליון » (regalim-priere), et « אחר השכיבנו אומרים אלה מועדי » (regalim-mizmor-chemini). Rosh Hashana et Yom Kippour n'ont pas d'office ici.
@@ -551,7 +551,7 @@
     // Une section peut être lue en tranche : « id@a-b » = ses segments a à b-1 (b absent : jusqu'au bout). RANGE_NAMES donne un nom à chaque tranche utilisée.
     var YT_FESTIVALS = { pesach: 'pessah', shavuot: 'chavouot', sukkot: 'souccot', shemini: 'chemini' };
     var YT_NAMES = {
-        pessah: { fr: 'Pessa\'h', he: 'פסח' }, chavouot: { fr: 'Chavouot', he: 'שבועות' }, souccot: { fr: 'Souccot', he: 'סוכות' },
+        pessah: { fr: 'Pessah', he: 'פסח' }, chavouot: { fr: 'Chavouot', he: 'שבועות' }, souccot: { fr: 'Souccot', he: 'סוכות' },
         chemini: { fr: 'Chémini Atséret', he: 'שמיני עצרת' }, simhat: { fr: 'Sim\'hat Torah', he: 'שמחת תורה' }
     };
     var RANGE_NAMES = {

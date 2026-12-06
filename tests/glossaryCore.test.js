@@ -51,7 +51,7 @@ test('Glossaire : les liens vers l\'app sont connus, et leur libellé existe', (
 test('Recherche : les différentes orthographes se rejoignent', () => {
     const first = q => (G.search(q)[0] || {}).id;
     ['chabbat', 'Shabbat', 'shabbos', 'SHABBAT', 'sabbat'].forEach(q => assert.strictEqual(first(q), 'chabbat', q));
-    ['pessah', 'Pesach', "Pessa'h", 'pessa h'.replace(' ', "'")].forEach(q => assert.strictEqual(first(q), 'pessah', q));
+    ['pessah', 'Pesach', "Pessah", 'pessa h'.replace(' ', "'")].forEach(q => assert.strictEqual(first(q), 'pessah', q));
     ['kippour', 'kippur', 'yom kippur'].forEach(q => assert.strictEqual(first(q), 'yom-kippour', q));
     ['hanouka', 'hanukkah', 'chanukah'].forEach(q => assert.strictEqual(first(q), 'hanouka', q));
     ['soukkot', 'sukkot', 'souccot'].forEach(q => assert.strictEqual(first(q), 'souccot', q));

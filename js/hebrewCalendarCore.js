@@ -254,7 +254,7 @@
     }
 
     // 'Hol Hamoed : 'souccot' ou 'pessah' si le jour est un jour intermédiaire de cette fête (ni jour de fête complet, ni Chemini Atséret), sinon null.
-    // Souccot : du 16 (Israël) ou du 17 (diaspora) au 21 Tichri, Hocha'ana Raba compris. Pessa'h : du 16 ou du 17 au 20 Nissan.
+    // Souccot : du 16 (Israël) ou du 17 (diaspora) au 21 Tichri, Hocha'ana Raba compris. Pessah : du 16 ou du 17 au 20 Nissan.
     function cholHamoedOf(fixed, israel) {
         var year = hebrewFromFixed(fixed).year;
         var s = CY.hebrewToFixed(year, 'Tishri', 15), p = CY.hebrewToFixed(year, 'Nisan', 15);

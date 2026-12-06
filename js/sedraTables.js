@@ -1,7 +1,7 @@
 // GÉNÉRÉ par scripts/build_sedra.js à partir de @hebcal/core (5344 à 6160, 1634 années vérifiées). Ne pas éditer à la main.
 // La suite des parachiot d'une année hébraïque, selon son type (voir js/sedraCore.js). Une suite : un nombre par Chabbat, à partir du premier Chabbat de l'année (le premier à partir de
 // Roch Hachana, inclus) ; -1 : un Chabbat de fête, sans paracha ordinaire ; 0 à 52 : l'indice de la paracha dans data/torah/parashot.json ; 100 + n : les parachiot n et n + 1 réunies.
-// « d » : la diaspora ; « i » : Israël, seulement quand elle diffère (le 8ᵉ jour de Pessa'h, ou le 2ᵉ de Chavouot, un Chabbat).
+// « d » : la diaspora ; « i » : Israël, seulement quand elle diffère (le 8ᵉ jour de Pessah, ou le 2ᵉ de Chavouot, un Chabbat).
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory();
     else root.SedraTables = factory();

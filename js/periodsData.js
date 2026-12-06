@@ -55,8 +55,8 @@
     var PERIODS = [
         {
             id: 'omer', he: 'עומר', fr: 'La période du Omer',
-            sum: 'Entre Pessa’h et Chavouot, coutumes de deuil.',
-            lead: 'Entre Pessa’h et Chavouot, le peuple d’Israël observe des coutumes de deuil, en souvenir des 24 000 élèves de Rabbi Akiva morts pendant cette période de l’année. Les jours où elles prennent fin dépendent des communautés : suivez l’usage de votre famille ou de votre rav.',
+            sum: 'Entre Pessah et Chavouot, coutumes de deuil.',
+            lead: 'Entre Pessah et Chavouot, le peuple d’Israël observe des coutumes de deuil, en souvenir des 24 000 élèves de Rabbi Akiva morts pendant cette période de l’année. Les jours où elles prennent fin dépendent des communautés : suivez l’usage de votre famille ou de votre rav.',
             src: 'Yevamot 62b ; Choulhan Aroukh, Ora’h ’Haïm 493',
             lead_days: 0,
             from: { m: 'Nisan', d: 16 },
@@ -727,7 +727,7 @@
             id: 'pessahcheni', he: 'פסח שני', fr: 'Pessah Chéni',
             sum: 'Le 14 Iyar : le « second Pessah ».',
             lead: 'Le 14 Iyar est la date où ceux qui n’avaient pu offrir l’agneau pascal à Pessah (impureté, voyage lointain) pouvaient le faire un mois plus tard. Aujourd’hui, il n’y a plus de sacrifice : le jour garde peu de règles.',
-            src: 'Nombres 9:9-13 ; Pessa’him 93a ; Rema, Ora’h ’Haïm 573:1',
+            src: 'Nombres 9:9-13 ; Pessahim 93a ; Rema, Ora’h ’Haïm 573:1',
             lead_days: 1, kind: 'feasts', feasts: ['pessahcheni'], phases: null,
             rules: [
                 { id: 'pc-tahanoun', grp: 'Interdits', fr: 'Dire Tahanoun', st: 'no',

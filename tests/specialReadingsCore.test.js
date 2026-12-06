@@ -137,7 +137,7 @@ test('le nombre de montées : 3 pour un jeûne, 4 à Roch \'Hodech, 5 un jour de
     ['pessah-chabbat-hm', 'souccot-chabbat-hm', 'pessah-8-chabbat', 'chavouot-2-chabbat'].forEach(id => assert.strictEqual(n(id), 7, id));
 });
 
-test('Hol HaMoèd : trois montées, puis la quatrième (reprise à Souccot, Nombres 28:19-25 à Pessa\'h)', () => {
+test('Hol HaMoèd : trois montées, puis la quatrième (reprise à Souccot, Nombres 28:19-25 à Pessah)', () => {
     const sou = byId['souccot-hm-1'].torah[0];
     const a = C.aliyot(sou, false, 0);
     assert.strictEqual(a.length, 4);

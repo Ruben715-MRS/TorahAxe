@@ -1659,7 +1659,7 @@
                         'Tout aliment acheté dans un magasin non cacher'
                     ],
                     explain: 'Blé, orge, épeautre, seigle ou avoine : une pâte de ces céréales et d’eau, laissée sans être travaillée environ 18 minutes, fermente et devient ’hamets.',
-                    src: 'Pessa’him 35a ; Choulhan Aroukh, Ora’h ’Haïm 453 et 459:2',
+                    src: 'Pessahim 35a ; Choulhan Aroukh, Ora’h ’Haïm 453 et 459:2',
                     review: true
                 },
                 {
@@ -1816,7 +1816,7 @@
                     q: 'Peut-on manger de la matsa le jour de la veille de Pessah ?',
                     choices: ['Non, on la garde pour le Séder', 'Oui', 'Seulement de la matsa faite à la main', 'Seulement le matin, avant 10 heures'],
                     explain: 'Les Sages comparent celui qui mange de la matsa la veille de Pessah à un fiancé qui ne peut attendre le mariage.',
-                    src: 'Choulhan Aroukh, Ora’h ’Haïm 471:2 ; Talmud de Jérusalem, Pessa’him 10:1',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 471:2 ; Talmud de Jérusalem, Pessahim 10:1',
                     review: true
                 }
             ]
@@ -1869,7 +1869,7 @@
                     q: 'Quel légume est préférable pour le maror ?',
                     choices: ['La laitue', 'La carotte', 'La pomme de terre', 'Le céleri'],
                     explain: 'La laitue (’hassa) vient en premier : douce au début, amère ensuite, comme l’esclavage en Égypte. On la vérifie avec soin pour qu’il n’y reste aucun insecte.',
-                    src: 'Choulhan Aroukh, Ora’h ’Haïm 473:5 ; Pessa’him 39a',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 473:5 ; Pessahim 39a',
                     review: true
                 },
                 {
@@ -1877,7 +1877,7 @@
                     q: 'Selon Rabban Gamliel, quelles trois choses faut-il absolument expliquer au Séder ?',
                     choices: ['Pessah, la matsa et le maror', 'Les quatre coupes, le karpas et le Hallel', 'Les dix plaies, la mer et le Sinaï', 'Moché, Aharon et Myriam'],
                     explain: '« Celui qui n’a pas dit ces trois choses n’a pas rempli son obligation » : le sacrifice de Pessah, la matsa et le maror, et pourquoi on les mange.',
-                    src: 'Michna Pessa’him 10:5 ; Haggada de Pessah',
+                    src: 'Michna Pessahim 10:5 ; Haggada de Pessah',
                     review: true
                 },
                 {
@@ -1898,7 +1898,7 @@
                         'Il pose les quatre questions'
                     ],
                     explain: '« Avec des matsot et des herbes amères ils le mangeront » : Hillel réunissait le tout. On le fait en souvenir, en disant « zékher lamikdach kéHillel ».',
-                    src: 'Bamidbar 9:11 ; Pessa’him 115a ; Choulhan Aroukh, Ora’h ’Haïm 475:1',
+                    src: 'Bamidbar 9:11 ; Pessahim 115a ; Choulhan Aroukh, Ora’h ’Haïm 475:1',
                     review: true
                 }
             ]
@@ -2045,7 +2045,7 @@
                         'Pour marquer les maisons des Lévites',
                         'Pour fêter la fin des plaies'
                     ],
-                    explain: 'Le sang de l’agneau pascal, sur les montants et le linteau : « Je verrai le sang, et Je passerai par-dessus vous (pessa’hti) ». D’où le nom de Pessah.',
+                    explain: 'Le sang de l’agneau pascal, sur les montants et le linteau : « Je verrai le sang, et Je passerai par-dessus vous (pessahti) ». D’où le nom de Pessah.',
                     src: 'Chemot 12:7 et 12:13',
                     review: true
                 }
@@ -3033,7 +3033,7 @@
                         'En chantant, avec l’assemblée'
                     ],
                     explain: 'Cette louange vient des anges ; Ya’akov la dit à ses fils. On la murmure toute l’année et on la proclame à Kippour, quand on est comme des anges.',
-                    src: 'Choulhan Aroukh, Ora’h ’Haïm 61:13 ; Pessa’him 56a ; Devarim Rabba 2:36',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 61:13 ; Pessahim 56a ; Devarim Rabba 2:36',
                     review: true
                 },
                 {
@@ -4019,7 +4019,7 @@
                         'Des lois du Temple seulement'
                     ],
                     explain: 'On « se souvient » de Chabbat en le sanctifiant par la parole, à son entrée ; les Sages ont institué de le faire sur une coupe de vin.',
-                    src: 'Chemot 20:8 ; Pessa’him 106a',
+                    src: 'Chemot 20:8 ; Pessahim 106a',
                     review: true
                 },
                 {
@@ -4063,7 +4063,7 @@
                         'Dehors, devant la porte'
                     ],
                     explain: '« Pas de Kiddouch sans repas » : on fait le Kiddouch là où l’on va manger, pour le relier à la séouda.',
-                    src: 'Choulhan Aroukh, Ora’h ’Haïm 273:1 ; Pessa’him 101a',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 273:1 ; Pessahim 101a',
                     review: true
                 },
                 {
@@ -4927,7 +4927,7 @@
                         'On fait deux Kiddouch'
                     ],
                     explain: 'On passe d’une sainteté à une autre : on fait le Kiddouch de la fête avec la Havdala, sans les aromates (la joie de la fête suffit à consoler).',
-                    src: 'Choulhan Aroukh, Ora’h ’Haïm 473:1 ; Pessa’him 102b ; Siddour Edot haMizra’h',
+                    src: 'Choulhan Aroukh, Ora’h ’Haïm 473:1 ; Pessahim 102b ; Siddour Edot haMizra’h',
                     review: true
                 },
                 {
@@ -5013,7 +5013,7 @@
                         'Seulement par la prière'
                     ],
                     explain: 'Les hommes par la viande et le vin, les femmes par des vêtements ou des bijoux, les enfants par des friandises. Chacun selon ce qui le réjouit vraiment : on prépare des cadeaux avant la fête.',
-                    src: 'Pessa’him 109a ; Choulhan Aroukh, Ora’h ’Haïm 529:2',
+                    src: 'Pessahim 109a ; Choulhan Aroukh, Ora’h ’Haïm 529:2',
                     review: true
                 },
                 {
@@ -5034,7 +5034,7 @@
                         'Dormir la moitié du jour'
                     ],
                     explain: 'Une moitié pour D.ieu (prière, étude), une moitié pour soi (repas, joie). « La moitié pour vous, la moitié pour D.ieu » : la fête est à la fois sainte et joyeuse.',
-                    src: 'Pessa’him 68b ; Beitsa 15b',
+                    src: 'Pessahim 68b ; Beitsa 15b',
                     review: true
                 },
                 {
@@ -6220,7 +6220,7 @@
                     q: 'Peut-on manger du poisson avec de la viande ?',
                     choices: ['Non, pas ensemble', 'Oui, sans restriction', 'Seulement du saumon', 'Seulement le Chabbat'],
                     explain: 'Les Sages l’interdisent par prudence pour la santé : on les mange séparément, en se rinçant la bouche entre les deux.',
-                    src: 'Choulhan Aroukh, Yoré Dé’a 116:2 ; Pessa’him 76b',
+                    src: 'Choulhan Aroukh, Yoré Dé’a 116:2 ; Pessahim 76b',
                     review: true
                 },
                 {
@@ -6692,7 +6692,7 @@
                     q: 'Écouter du lachon hara est-il permis ?',
                     choices: ['Non, c’est interdit aussi', 'Oui, seul celui qui parle faute', 'Oui, si on n’y croit pas', 'Seulement entre amis'],
                     explain: 'Écouter et croire la médisance est interdit ; on évite d’entendre, ou l’on change de sujet.',
-                    src: '’Hafets ’Haïm 6 ; Pessa’him 118a',
+                    src: '’Hafets ’Haïm 6 ; Pessahim 118a',
                     review: true
                 },
                 {
@@ -7219,7 +7219,7 @@
             points: [
                 'Moché, sauvé des eaux par la fille de Pharaon, reçoit sa mission au buisson ardent ; Aharon parle pour lui.',
                 'Les dix plaies : sang, grenouilles, vermine, bêtes sauvages, peste, ulcères, grêle, sauterelles, ténèbres, premiers-nés.',
-                'Le sang sur les portes : D.ieu « passe par-dessus » (pessa’h) les maisons d’Israël.'
+                'Le sang sur les portes : D.ieu « passe par-dessus » (pessah) les maisons d’Israël.'
             ],
             src: 'Chemot 2 à 12'
         },
@@ -7451,7 +7451,7 @@
                 'Vayekhoulou, Boré péri haguéfen, Mekadech haChabbat ; on boit assis.',
                 'Pains couverts ; Kiddouch là où l’on mange ; rien avant ; sans vin, sur le pain.'
             ],
-            src: 'Pessa’him 106a ; Choulhan Aroukh, Ora’h ’Haïm 271 à 273'
+            src: 'Pessahim 106a ; Choulhan Aroukh, Ora’h ’Haïm 271 à 273'
         },
         'chabbat-accueil-4': {
             points: [
@@ -7579,7 +7579,7 @@
                 'La moitié du jour pour D.ieu, la moitié pour soi.',
                 'Pessah, Chavouot, Souccot : les fêtes de pèlerinage.'
             ],
-            src: 'Devarim 16 ; Pessa’him 68b et 109a ; Rambam, lois du Yom Tov 6:18'
+            src: 'Devarim 16 ; Pessahim 68b et 109a ; Rambam, lois du Yom Tov 6:18'
         },
         'yom-tov-4': {
             points: [

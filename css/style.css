@@ -18052,7 +18052,7 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
 .zm-rem-master input { width: 22px; height: 22px; }
 .zm-rem-days { margin-top: 4px; }
 
-/* Le 'hamets, la veille de Pessa'h (écran Zmanim) */
+/* Le 'hamets, la veille de Pessah (écran Zmanim) */
 .zm-hamets { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 18px; background: linear-gradient(160deg, #e8f1ff 0%, #d7e6ff 100%); border: 1px solid #b8d0f5; color: #0b1f4d; }
 .zm-hamets-title { margin: 0; font-size: 15px; font-weight: 700; color: #0b1f4d; }
 .zm-hamets-grid { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 8px 10px; align-items: center; }
@@ -18797,6 +18797,12 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .pessah-h { margin: 8px 0 0; font-size: 1.05rem; font-weight: 700; }
 .pessah-times-title { margin: 0; font-weight: 600; opacity: .8; }
 .pessah-usage { opacity: .7; }
+.pessah-steps { list-style: none; margin: 0; padding: 0; }
+.pessah-step { width: 100%; text-align: left; font: inherit; color: inherit; align-items: center; }
+.pessah-step .pourim-item-text { flex: 1; }
+.pessah-step-num { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: .85rem; font-weight: 700; color: #fff; background: #8a1f36; }
+.pessah-step-go { flex: none; font-size: 1.3rem; opacity: .5; }
+.pessah-steps li.pourim-item { cursor: default; }
 
 /* La barre fixe de l'écran Hanouka (et du jeûne) : « Lois et coutumes » | « Texte complet du Siddour ». */
 #screen-hanouka, #screen-fast, #screen-pourim, #screen-toubichvat, #screen-pessah { padding-bottom: calc(var(--sab, env(safe-area-inset-bottom, 0px)) + 84px); }

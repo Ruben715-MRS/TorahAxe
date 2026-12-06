@@ -2,11 +2,11 @@
 // === TORAHAXE — LA PARACHA DE LA SEMAINE, CALCULÉE POUR TOUTE DATE (pur, sans DOM, testé) ===
 // =========================================================================
 // La lecture de la Torah suit un cycle arithmétique, fixé par le calendrier hébraïque : une année hébraïque ne peut avoir que quatorze types de suites de parachiot (embolismique ou
-// non, jour de Roch Hachana, année déficiente, régulière ou complète), et Israël diffère de la diaspora dans sept d'entre eux (le 8ᵉ jour de Pessa'h, ou le 2ᵉ de Chavouot, tombe un Chabbat :
+// non, jour de Roch Hachana, année déficiente, régulière ou complète), et Israël diffère de la diaspora dans sept d'entre eux (le 8ᵉ jour de Pessah, ou le 2ᵉ de Chavouot, tombe un Chabbat :
 // la diaspora lit la fête, Israël la paracha suivante, et la diaspora rattrape son retard en réunissant deux parachiot plus tard). js/sedraTables.js donne ces suites, générées par
 // scripts/build_sedra.js d'après @hebcal/core et vérifiées sur toutes les années que le calendrier de l'application sait calculer (1583 à 2400 : 817 années hébraïques, diaspora et Israël, sans
 // une seule contradiction entre deux années du même type). Ce fichier n'a que la recherche : l'année du Chabbat, son type, sa place dans la suite.
-// Les indices sont ceux de data/torah/parashot.json (0 : Béréchit … 52 : Ha'azinou). Un Chabbat de fête (Roch Hachana, Kippour, Souccot, Pessa'h, Chavouot, Chemini Atséret) n'a pas de paracha
+// Les indices sont ceux de data/torah/parashot.json (0 : Béréchit … 52 : Ha'azinou). Un Chabbat de fête (Roch Hachana, Kippour, Souccot, Pessah, Chavouot, Chemini Atséret) n'a pas de paracha
 // ordinaire : `null`. Hors des dates que le calendrier sait calculer : `null` aussi (voir `isSupported`).
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./calendarYearCore.js'), require('./hebrewCalendarCore.js'), require('./sedraTables.js'));

@@ -1,4 +1,4 @@
-// Construit data/torah/chol-hamoed.json : la lecture de la Torah de chaque jour de 'Hol HaMoèd de Souccot et de Pessa'h (et Hoch'ana Rabba), en Israël et en diaspora.
+// Construit data/torah/chol-hamoed.json : la lecture de la Torah de chaque jour de 'Hol HaMoèd de Souccot et de Pessah (et Hoch'ana Rabba), en Israël et en diaspora.
 // Source : les paquets npm @hebcal/core et @hebcal/leyning (licence BSD-2-Clause). Les règles (quel jour lire quoi, selon le jour de la semaine où la fête commence ; les
 // lectures qui se décalent à cause du Chabbat 'Hol HaMoèd ; Israël ou diaspora) sont celles du paquet : on le fait tourner sur 46 années hébraïques, et l'on vérifie que la même
 // configuration (fête, lieu, jour de la semaine du 15, jour) donne toujours la même lecture. Le Chabbat 'Hol HaMoèd est rangé aussi : sept montées (Exode 33:12-34:26), puis le maftir du jour (huitième élément de la liste). La haftara n'est pas rangée ici (voir data/torah/special-readings.json).

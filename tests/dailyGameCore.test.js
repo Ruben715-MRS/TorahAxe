@@ -25,7 +25,7 @@ test('isRestDay : Chabbat et Yom Tov, pas un jour ordinaire ni un jour de Hol Ha
     assert.strictEqual(D.isRestDay({ year: 2026, month: 9, day: 12 }), true);       // Roch Hachana 5787 (samedi 12 septembre 2026)
     assert.strictEqual(D.isRestDay({ year: 2026, month: 9, day: 21 }), true);       // Kippour 5787
     assert.strictEqual(D.isRestDay({ year: 2026, month: 12, day: 8 }), false);      // Hanouka (du 5 au 12 décembre 2026) n'est pas un jour de repos
-    assert.strictEqual(D.isRestDay({ year: 2027, month: 4, day: 22 }, false), true);  // 1er jour de Pessa'h (jeudi 22 avril 2027)
+    assert.strictEqual(D.isRestDay({ year: 2027, month: 4, day: 22 }, false), true);  // 1er jour de Pessah (jeudi 22 avril 2027)
     assert.strictEqual(D.isRestDay({ year: 2027, month: 4, day: 22 }, true), true);
     assert.strictEqual(D.isRestDay({ year: 2027, month: 4, day: 23 }, false), true);  // 2ᵉ jour : Yom Tov en diaspora…
     assert.strictEqual(D.isRestDay({ year: 2027, month: 4, day: 23 }, true), false);  // …'Hol HaMoed en Israël

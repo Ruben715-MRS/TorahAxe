@@ -36,7 +36,7 @@ test('des dates connues : Vayétsé le 21 novembre 2026, Béréchit le 17 octobr
     assert.strictEqual(name(S.parashaOfShabbat(fx(2026, 7, 18), false)), 'Devarim');                        // 9 Av 5786 = jeudi 23 juillet 2026 : Chabbat 'Hazon le 18
 });
 
-test('Israël et la diaspora : identiques la plupart des Chabbatot, décalées quand le dernier jour de Pessa\'h (ou le 2ᵉ de Chavouot) tombe un Chabbat : la diaspora lit la fête, Israël la paracha', () => {
+test('Israël et la diaspora : identiques la plupart des Chabbatot, décalées quand le dernier jour de Pessah (ou le 2ᵉ de Chavouot) tombe un Chabbat : la diaspora lit la fête, Israël la paracha', () => {
     let same = 0, diff = 0, festivalInDiasporaOnly = 0;
     for (let f = fx(2025, 1, 4); f <= fx(2036, 12, 27); f += 7) {
         const d = S.parashaOfShabbat(f, false), i = S.parashaOfShabbat(f, true);

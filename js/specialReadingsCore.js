@@ -88,7 +88,7 @@
     function aliyahName(n) { return n <= 3 ? NAMES[n - 1] : n + 'e'; }
 
     // Les montées d'un bloc, prêtes à afficher : [{ n, name, range, repeat? }]. `base` : le nombre de montées déjà lues avant ce bloc (la seconde lecture de
-    // Hanouca ou de 'Hol HaMoèd de Pessa'h est la quatrième montée) ; `shabbat` : le découpage en sept montées d'une fête qui tombe un Chabbat.
+    // Hanouca ou de 'Hol HaMoèd de Pessah est la quatrième montée) ; `shabbat` : le découpage en sept montées d'une fête qui tombe un Chabbat.
     function aliyot(block, shabbat, base) {
         var list = shabbat && block.s ? block.s : block.a;
         var from = base || 0;

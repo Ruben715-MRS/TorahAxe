@@ -45,7 +45,7 @@ const HOME_ENTRIES = {
     foodlaws: { he: 'כשרות', fr: 'Cacherout', desc: 'Les animaux purs et impurs, les mélanges interdits', kw: 'casher kasher aliments sauterelles oiseaux poissons', run: homeTool('foodlaws') },
     benedictions: { he: 'ברכות', fr: 'Bénédictions', desc: 'Quelle bénédiction dire sur quel aliment : 582 aliments, avec les notes (Beth Loubavitch)', kw: 'bracha berakha brakha berakhot aliment manger boire haets haadama mezonot chehakol hamotsi haguafen fruit légume pain vin birkhot hanehenin', run: homeTool('benedictions') },
     specialReadings: { he: 'קריאות', fr: 'Lectures', desc: 'Torah, maftir et haftara des fêtes, des jeûnes et des Chabbatot spéciaux, avec le découpage en montées', kw: 'lectures spéciales lecture torah maftir haftara haftarot montées aliyot aliyah roch hodech roch hachana kippour souccot hol hamoed hochaana rabba chemini atseret simhat torah hanouca dix tevet chekalim zakhor para hahodech hagadol pourim jeûne guedalia esther pessah chavouot tamouz ticha beav tikkoun', run: homeTool('specialReadings') },
-    periods: { he: 'זמנים', fr: 'Périodes', desc: 'Chabbat, fêtes, Omer, Trois Semaines, jeûnes : ce qui est interdit, permis ou obligatoire, selon votre rite', kw: 'chabbat chabbath shabbat roch hodech rosh chodesh pessah pessa\'h souccot chavouot hanouka pourim roch hachana kippour omer ben hametsarim trois semaines tamouz av tisha tichabav jeune interdit permis deuil coutumes musique coiffure cheveux barbe mariage viande vin hamets kitniyot rite', run: homeTool('periods') },
+    periods: { he: 'זמנים', fr: 'Périodes', desc: 'Chabbat, fêtes, Omer, Trois Semaines, jeûnes : ce qui est interdit, permis ou obligatoire, selon votre rite', kw: 'chabbat chabbath shabbat roch hodech rosh chodesh pessah pessah souccot chavouot hanouka pourim roch hachana kippour omer ben hametsarim trois semaines tamouz av tisha tichabav jeune interdit permis deuil coutumes musique coiffure cheveux barbe mariage viande vin hamets kitniyot rite', run: homeTool('periods') },
     measures: { he: 'מידות', fr: 'Mesures', desc: 'Poids, volumes, distances et monnaies de la Bible', kw: 'coudée poids volumes monnaies chékel', run: homeTool('measures') },
     personalDates: { he: 'תאריכים', fr: 'Dates personnelles', desc: 'Hazkara, anniversaires hébraïques, bar et bat-mitsva, avec rappels', kw: 'hazkara azkara yahrzeit yartzeit yahrtzeit anniversaire décès naissance bar mitsva bat mitsva date hébraïque rappel notification', run: () => openDates('screen-main') },
     progress: { he: 'התקדמות', fr: 'Ma progression', desc: 'Série de jours, niveaux par domaine et badges', kw: 'progression série jours niveaux badges statistiques succès', run: () => openProgress('screen-main') },
@@ -517,7 +517,7 @@ function homeHero(content, day, countdown) {
     hero.setAttribute('aria-label', 'À cette heure');
     const ctx = day.ctx;
     const service = day.place ? sdCurrentService(countdown ? HOME_PRAYER_BASE[countdown.prayer.key] : undefined) : null;
-    // Roch Hachana et Yom Kippour : pas d'office de fête dans le livre (le message le dit) ; Pessa'h, Chavouot et Souccot ont le leur (SiddurCore.yomTovOffice).
+    // Roch Hachana et Yom Kippour : pas d'office de fête dans le livre (le message le dit) ; Pessah, Chavouot et Souccot ont le leur (SiddurCore.yomTovOffice).
     const special = ctx.flags.yomTov && !SiddurCore.yomTovFestival(ctx);
     const top = hEl('div', 'home-hero-top');
     top.appendChild(hEl('small', 'home-hero-label', !service ? 'La prière du moment' : countdown && countdown.phase === 'upcoming' ? 'La prochaine prière' : 'À cette heure'));
@@ -798,10 +798,10 @@ function homeTbvCard(tbv) {
     return card;
 }
 
-// La carte de Pessa'h : rouge vin ; la jauge du 'hamets avant la fête, du Séder les soirs du Séder, puis du jour de la fête.
+// La carte de Pessah : rouge vin ; la jauge du 'hamets avant la fête, du Séder les soirs du Séder, puis du jour de la fête.
 function homePessahCard(pessah) {
     const ring = pessahRing(pessah, true);
-    const card = homeActionCard(pessahCardLabel(pessah), "Pessa'h", pessahCardAction(pessah), ring, () => openPessah('screen-main'));
+    const card = homeActionCard(pessahCardLabel(pessah), "Pessah", pessahCardAction(pessah), ring, () => openPessah('screen-main'));
     card.classList.add('home-fast-card', 'home-pessah-card');
     const center = ring.querySelector('.fast-ring-center');
     if (center) card.setAttribute('aria-description', center.textContent);
@@ -948,7 +948,7 @@ function homeRenderToday(content) {
     const showPourim = !!pourim && !(fast && fast.phase !== 'after');
     // La veille et le jour de Tou Bichvat : la carte des sept espèces.
     const tbv = !showPourim && !fast && typeof tbvToday === 'function' ? tbvToday() : null;
-    // De la bédikat 'hamets au dernier jour de Pessa'h : la carte de Pessa'h.
+    // De la bédikat 'hamets au dernier jour de Pessah : la carte de Pessah.
     const pessah = !showPourim && !fast && !tbv && typeof pessahToday === 'function' ? pessahToday() : null;
     if (showPourim) {
         cards.appendChild(homePourimCard(pourim));

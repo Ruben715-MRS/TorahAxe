@@ -24,7 +24,7 @@ test('Sanctions : les positifs n\'ont aucune peine, sauf quatre cas de karet', (
         if (s.codes[0] === 'K') karet.push(n); else assert.deepStrictEqual(s.codes, ['E'], 'positif ' + n);
     }
     assert.deepStrictEqual(karet, [55, 57, 164, 215]);
-    assert.ok(/pascal/.test(D.POSITIVE[54][0]) && /pascal/.test(D.POSITIVE[56][0]), 'sacrifice pascal et second Pessa\'h');
+    assert.ok(/pascal/.test(D.POSITIVE[54][0]) && /pascal/.test(D.POSITIVE[56][0]), 'sacrifice pascal et second Pessah');
     assert.ok(/Jeûner/.test(D.POSITIVE[163][0]), 'jeûne de Yom Kippour');
     assert.ok(/Circoncire/.test(D.POSITIVE[214][0]), 'circoncision');
 });
@@ -41,7 +41,7 @@ test('Sanctions : repères connus de la Michna', () => {
     assert.strictEqual(codes(320), 'S+K', 'Chabbat');
     assert.strictEqual(codes(327), 'K', 'travail à Yom Kippour');
     assert.strictEqual(codes(196), 'K', 'manger à Yom Kippour');
-    assert.strictEqual(codes(197), 'K', 'hamets à Pessa\'h');
+    assert.strictEqual(codes(197), 'K', 'hamets à Pessah');
     assert.strictEqual(codes(184), 'K', 'sang');
     assert.strictEqual(codes(185), 'K', 'graisse (hélev)');
     assert.strictEqual(codes(172), 'M', 'animaux impurs');

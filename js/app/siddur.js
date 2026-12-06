@@ -310,6 +310,7 @@ const SD_RAYONS = [
         { key: 'g:roch-hodech', he: 'ראש חודש', group: 'roch-hodech' },
         { key: 'g:regalim', he: 'שלוש רגלים', group: 'regalim' },
         { key: 'g:hol-hamoed', he: 'חול המועד', group: 'hol-hamoed' },
+        { key: 'g:haggada', he: 'הגדה', group: 'haggada' },
         { key: 'x:hanouka', he: 'חנוכה', title: 'Hanouka', ids: ['hanouka-allumage', 'hanouka-maoz-tsour', 'hanouka-chacharit', 'hanouka-zemer-chabbat'] },
         { key: 'x:pourim', he: 'פורים', title: 'Pourim', ids: ['pourim-zakhor', 'pourim-meguila', 'pourim-chochanat-yaakov', 'pourim-jour', 'pourim-qerovets'] },
         { key: 't:esther', he: 'אסתר', tanakh: 'esther', title: 'Méguilat Esther', desc: 'Dans le Tanakh : le texte, la traduction française, les résumés et le défilement automatique' },
@@ -401,7 +402,7 @@ function sdShabbatService(base, group, fr, he) {
     return svc;
 }
 
-// Le contexte d'un jour de Yom Tov (Pessa'h, Chavouot, Souccot, Chémini Atséret / Sim'hat Torah) pour l'office `base`, ou null : aujourd'hui, ou, à Arvit entre la chkia et la sortie des étoiles,
+// Le contexte d'un jour de Yom Tov (Pessah, Chavouot, Souccot, Chémini Atséret / Sim'hat Torah) pour l'office `base`, ou null : aujourd'hui, ou, à Arvit entre la chkia et la sortie des étoiles,
 // demain (la fête commence le soir, avant que le calendrier ne change de jour).
 function sdYtContext(base) {
     const ctx = sdComputeContext();
@@ -413,7 +414,7 @@ function sdYtContext(base) {
     return null;
 }
 
-// Un office de Yom Tov tel que la carte « À cette heure » le montre : « Chaharit de Pessa'h ».
+// Un office de Yom Tov tel que la carte « À cette heure » le montre : « Chaharit de Pessah ».
 function sdYtService(base, ctx) {
     const name = SiddurCore.yomTovName(ctx);
     return { base: base, group: 'yt-' + base, title: t('tools.sd_p_' + base) + ' de\u00a0' + name.fr, he: SD_HE_PRAYER[base] + ' של ' + name.he, shabbat: false, yomTov: true };
@@ -523,13 +524,14 @@ function sdSeasonItems(ctx) {
     if (f.purim) { add('x:pourim', 'C\'est Pourim'); add('t:esther', 'Le texte de la Méguila, dans le Tanakh'); }
     else { const d = daysTo(purimMonth, ctx.jerusalem ? 15 : 14); if (d > 0 && d <= 14) add('x:pourim', d === 1 ? 'Demain' : 'Dans ' + d + ' jours'); }
     if (h.month === 'Nisan') add('x:nissan', 'Birkat haIlanot, le mois de Nissan');
+    if (h.month === 'Nisan' && h.day >= 1 && h.day <= (ctx.israel ? 15 : 16)) add('g:haggada', h.day >= 14 ? 'Pour le Séder' : 'Pour préparer le Séder');
     if (h.month === 'Elul' || (h.month === 'Tishri' && h.day <= 10)) add('s:selihot-generales', 'De Roch \'Hodesh Elloul à Yom Kippour');
     if (f.tishaBav) add('t:eikha', 'Lue le soir de Ticha BéAv, dans le Tanakh');
     // Les trois fêtes : pendant la fête, ou dans les quinze jours qui la précèdent
     const next = (month, day, year) => CalendarYearCore.hebrewToFixed(year === undefined ? h.year : year, month, day) - ctx.fixed;
     const toTishri = h.month === 'Elul' ? next('Tishri', 15, h.year + 1) : next('Tishri', 15);
-    const festival = f.pesach ? 'Pessa\'h' : f.sukkot || f.shemini ? 'Souccot' : f.shavuot ? 'Chavouot' : '';
-    const upcoming = [['Pessa\'h', next('Nisan', 15)], ['Chavouot', next('Sivan', 6)], ['Souccot', toTishri]].filter(x => x[1] > 0 && x[1] <= 15)[0];
+    const festival = f.pesach ? 'Pessah' : f.sukkot || f.shemini ? 'Souccot' : f.shavuot ? 'Chavouot' : '';
+    const upcoming = [['Pessah', next('Nisan', 15)], ['Chavouot', next('Sivan', 6)], ['Souccot', toTishri]].filter(x => x[1] > 0 && x[1] <= 15)[0];
     if (festival) add('g:regalim', 'Amida, Moussaf et mizmorim : ' + festival);
     else if (upcoming) add('g:regalim', upcoming[0] + (upcoming[1] === 1 ? ' : demain' : ' : dans ' + upcoming[1] + ' jours'));
     const lev = sdPlace ? zmLevanaInfo(sdPlace, ZmanimCore.civilDateOf(sdPlace.tz, Clock.now()), h, zmStoredOpts()) : null;
@@ -1276,9 +1278,9 @@ const SD_READING_NAMES = { rc: 'Roch \'Hodech', fast: 'Jeûne public (Vayé\'hal
 let sdWeekday = null;
 let sdParashot = null;     // data/torah/parashot.json : le nom des parachiot
 let sdSpecial = null;      // data/torah/special-readings.json : les lectures des jours particuliers (Hanouka : les Nessiim, jour après jour)
-let sdYomTov = null;       // data/torah/yom-tov.json : la lecture de Yom Tov (Pessa'h, Chavouot, Souccot, Chémini Atséret, Sim'hat Torah)
+let sdYomTov = null;       // data/torah/yom-tov.json : la lecture de Yom Tov (Pessah, Chavouot, Souccot, Chémini Atséret, Sim'hat Torah)
 let sdShabbatHan = null;   // data/torah/shabbat-hanouka.json : la lecture du Chabbat Hanouka (paracha en sept montées, puis les Nessiim du jour)
-let sdChm = null;          // data/torah/chol-hamoed.json : les lectures de 'Hol HaMoèd (Souccot, Pessa'h), selon le jour de la semaine et le lieu
+let sdChm = null;          // data/torah/chol-hamoed.json : les lectures de 'Hol HaMoèd (Souccot, Pessah), selon le jour de la semaine et le lieu
 const sdBookCache = {};
 function sdLoadBook(n) {
     const id = SD_TORAH_BOOKS[n - 1];
@@ -1322,16 +1324,16 @@ function sdCivilLabel(fixed) {
 }
 // Le titre d'un jour de 'Hol HaMoèd : « 'Hol HaMoèd Souccot, 2e jour » ; le 21 Tichri : Hoch'ana Rabba.
 function sdChmTitle(r) {
-    if (r.shabbat) return 'Chabbat \'Hol HaMoèd ' + (r.festival === 'pesach' ? 'Pessa\'h' : 'Souccot');
+    if (r.shabbat) return 'Chabbat \'Hol HaMoèd ' + (r.festival === 'pesach' ? 'Pessah' : 'Souccot');
     if (r.festival === 'sukkot' && r.day === 21) return 'Hoch\'ana Rabba';
     const n = r.day - (r.israel ? 15 : 16);
-    return '\'Hol HaMoèd ' + (r.festival === 'pesach' ? 'Pessa\'h' : 'Souccot') + ', ' + (n === 1 ? '1er' : n + 'e') + ' jour';
+    return '\'Hol HaMoèd ' + (r.festival === 'pesach' ? 'Pessah' : 'Souccot') + ', ' + (n === 1 ? '1er' : n + 'e') + ' jour';
 }
-// Le titre d'un jour de Yom Tov : « Pessa'h, 1er jour », « Chémini Atséret », « Sim'hat Torah » ; un Chabbat, le dit.
+// Le titre d'un jour de Yom Tov : « Pessah, 1er jour », « Chémini Atséret », « Sim'hat Torah » ; un Chabbat, le dit.
 function sdYomTovTitle(r) {
     const nth = (n) => (n === 1 ? '1er' : n + 'e') + ' jour';
     let name = '';
-    if (r.month === 'Nisan') name = 'Pessa\'h, ' + nth(r.day === 15 ? 1 : r.day === 16 ? 2 : r.day === 21 ? 7 : 8);
+    if (r.month === 'Nisan') name = 'Pessah, ' + nth(r.day === 15 ? 1 : r.day === 16 ? 2 : r.day === 21 ? 7 : 8);
     else if (r.month === 'Sivan') name = 'Chavouot' + (r.israel ? '' : ', ' + nth(r.day - 5));
     else if (r.day === 15 || r.day === 16) name = 'Souccot' + (r.israel ? '' : ', ' + nth(r.day - 14));
     else name = r.day === 23 ? 'Sim\'hat Torah' : r.israel ? 'Chémini Atséret et Sim\'hat Torah' : 'Chémini Atséret';
@@ -1401,7 +1403,7 @@ function sdOpenReading() {
                 } else if (r.kind === 'cholHamoed') {
                     if (r.shabbat) body.appendChild(sdEl('p', 'sd-info', 'Chabbat : sept montées dans le premier Séfer Torah ; le maftir lit dans le second le sacrifice de Moussaf du jour de la fête. La haftara est dans « Explorer › Lectures ».'));
                     else body.appendChild(sdEl('p', 'sd-info', r.festival === 'pesach'
-                        ? 'On sort deux Sifré Torah : trois montées dans le premier, la quatrième lit dans le second les sacrifices de Moussaf de Pessa\'h (Nombres 28:19-25).'
+                        ? 'On sort deux Sifré Torah : trois montées dans le premier, la quatrième lit dans le second les sacrifices de Moussaf de Pessah (Nombres 28:19-25).'
                         : 'La quatrième montée reprend le début de la lecture, comme l\'usage le veut pour un jour de \'Hol HaMoèd.'));
                     body.appendChild(sdEl('p', 'sd-ix-note', 'La lecture dépend du lieu (Israël ou diaspora) et du jour de la semaine où commence la fête : elle se décale quand Chabbat tombe pendant \'Hol HaMoèd.'));
                 }
@@ -2003,7 +2005,7 @@ const SD_INLINE_RUBRICS = {
     // Consignes courtes au milieu des textes (tous rites) : leur traduction française
     'וממשיך הושיענו ...': 'Et l\'on continue : « Hochiénou… »', 'ואחר כך יאמר את התפלה לעלוי הנשמות': 'Ensuite on dit la prière pour l\'élévation des âmes', 'על חמשת מיני דגן—': 'Pour les cinq espèces de céréales —',
     'על היין—': 'Pour le vin —', 'על פירות משבעת המינים—': 'Pour les fruits des sept espèces —', 'של ארץ ישראל': 'De la terre d\'Israël',
-    'בחנוכה אומרים': 'À Hanouka, on dit', 'בראש חדש': 'À Roch \'Hodech', 'בחוה"מ פסח': 'À \'Hol haMoèd Pessa\'h',
+    'בחנוכה אומרים': 'À Hanouka, on dit', 'בראש חדש': 'À Roch \'Hodech', 'בחוה"מ פסח': 'À \'Hol haMoèd Pessah',
     'בחוה"מ סוכות': 'À \'Hol haMoèd Souccot', 'בעשרה': 'À dix', 'האומרים קדיש – אומרים': 'Ceux qui disent le Kaddich disent',
     'פלוני בן פלוני': 'un tel fils d\'un tel', 'לפלוני בן פלוני': 'pour un tel fils d\'un tel', 'פלוני בן פלונית': 'un tel fils d\'une telle',
     'פלונית בת פלוני': 'une telle fille d\'un tel', 'פלוני ופלוני': 'un tel et un tel', 'פלוני': 'un tel',
@@ -2109,12 +2111,12 @@ function sdFirstWords(text, n) {
 // p. 163 et 544), repris tel quel. Contenu halakhique : **à relire sur le livre**.
 const SD_VAR_SINCE = {
     dewWinter: 'depuis Moussaf de Chémini Atséret',
-    dewSummer: 'depuis Moussaf du 1er jour de Pessa\'h',
-    barechSummer: 'depuis \'Hol hamoèd Pessa\'h jusqu\'au 7 \'Hechvan ; hors d\'Israël, jusqu\'au 60e jour après la Tekoufa de Tichri (nuit du 4 au 5, ou du 5 au 6 décembre)',
-    barechWinter: 'depuis la nuit du 7 \'Hechvan ; hors d\'Israël, depuis le 60e jour après la Tekoufa de Tichri (nuit du 4 au 5, ou du 5 au 6 décembre) ; jusqu\'à Minha de la veille de Pessa\'h'
+    dewSummer: 'depuis Moussaf du 1er jour de Pessah',
+    barechSummer: 'depuis \'Hol hamoèd Pessah jusqu\'au 7 \'Hechvan ; hors d\'Israël, jusqu\'au 60e jour après la Tekoufa de Tichri (nuit du 4 au 5, ou du 5 au 6 décembre)',
+    barechWinter: 'depuis la nuit du 7 \'Hechvan ; hors d\'Israël, depuis le 60e jour après la Tekoufa de Tichri (nuit du 4 au 5, ou du 5 au 6 décembre) ; jusqu\'à Minha de la veille de Pessah'
 };
 const SD_ERR_NOTES = {
-    dewSummer: 'Si, en été, on a dit « morid haguéchem », mais qu\'on s\'en rende compte avant d\'avoir dit « baroukh ata Adonaï », on reprend « Ata guibor ». Si l\'on s\'en rend compte au moment où l\'on a dit « baroukh ata Adonaï », on ajoute « lamedéni \'houkékha » puis on reprend « Ata guibor ». Si l\'on a déjà dit « mé\'hayé hamétim », on reprend au début de la Amida. Si l\'on est dans le doute, pendant les trente jours qui suivent le premier jour de Pessa\'h, on reprend au début de la Amida.',
+    dewSummer: 'Si, en été, on a dit « morid haguéchem », mais qu\'on s\'en rende compte avant d\'avoir dit « baroukh ata Adonaï », on reprend « Ata guibor ». Si l\'on s\'en rend compte au moment où l\'on a dit « baroukh ata Adonaï », on ajoute « lamedéni \'houkékha » puis on reprend « Ata guibor ». Si l\'on a déjà dit « mé\'hayé hamétim », on reprend au début de la Amida. Si l\'on est dans le doute, pendant les trente jours qui suivent le premier jour de Pessah, on reprend au début de la Amida.',
     dewWinter: 'Si, en hiver, on a dit « morid hatal », mais qu\'on s\'en rende compte avant d\'avoir dit « baroukh ata Adonaï », il convient de reprendre à « Ata guibor ». Si l\'on s\'en rend compte au moment où l\'on a dit « baroukh ata Adonaï », on continue « mé\'hayé hamétim », et non « lamedéni \'houkékha ». On ne l\'intercalera pas non plus entre deux bénédictions.',
     barechSummer: 'Si l\'on s\'est trompé en disant « Barekh \'alénou » en été et qu\'on s\'en rende compte au milieu de la bénédiction, on reprendra « Barékhénou ». Si l\'on s\'en rend compte après avoir dit « baroukh ata Adonaï » mais avant « mévarekh hachanim », on dira « lamedéni \'houkékha » et on dira à nouveau « Barékhénou ». Si l\'on a déjà dit « mévarekh hachanim », ou si l\'on s\'en rend compte plus tard, on reprendra dans l\'ordre depuis « Barékhénou ». Si l\'on ne s\'en rend compte qu\'après avoir dit le « Yihyou leratson » qui suit « Elohaï netsor », même si l\'on n\'a pas fait les trois pas en arrière, on reprendra au début de la Amida. Si l\'on a dit « Barekh \'alénou » pendant les jours qui suivent Souccot mais avant le 7 \'Hechvan, selon la loi stricte on n\'aurait pas besoin de se reprendre ; cependant il conviendrait de réciter à nouveau la Amida à titre d\'offrande volontaire, en disant : « Si j\'ai l\'obligation de répéter la Amida, je le fais pour m\'acquitter de mon devoir, et sinon que ce soit à titre d\'offrande volontaire. »',
     barechWinter: 'Si l\'on s\'est trompé en disant « Barékhénou » en hiver, et qu\'on s\'en rende compte au milieu de la bénédiction, on reprendra « Barekh \'alénou ». Si l\'on s\'en rend compte après avoir dit « mévarekh hachanim », mais avant de commencer « Téka\' », on dira alors « véten tal oumatar liverakha » puis « Téka\' béchofar gadol ». Si l\'on ne s\'en rend compte qu\'après avoir commencé « Téka\' », on continuera la prière jusqu\'à « Chéma\' kolénou » ; là, avant de dire « ki ata choméa\' téfilat kol pé », on ajoutera « véten tal oumatar liverakha ». Si, là aussi, on a oublié de le dire et qu\'on s\'en rende compte entre « baroukh ata Adonaï » et « choméa\' téfila », on dira « lamedéni \'houkékha » et on reprendra « Chéma\' kolénou » en ajoutant « véten tal oumatar liverakha ». Si l\'on s\'en rend compte après avoir dit « choméa\' téfila » mais avant de commencer « Retsé », on ajoutera alors « véten tal oumatar liverakha ». Si l\'on a déjà commencé « Retsé », ou si l\'on s\'en rend compte par la suite, on reprendra dans l\'ordre à partir de « Barekh \'alénou ». Si l\'on ne s\'en rend compte qu\'après avoir dit le « Yihyou leratson » qui suit « Elohaï netsor », même si l\'on n\'a pas encore fait trois pas en arrière, on reprendra au début de la Amida.'
@@ -2188,7 +2190,7 @@ function sdVarBlock(atoms, label, bodyText, fill, forced) {
 const SD_HALLEL_FINAL = {
     sefarade: 'Usage séfarade : seul l\'officiant dit cette bénédiction finale, à voix haute, pour l\'assemblée, qui répond « Amen ». Elle se dit au Hallel complet ; au demi-Hallel (Roch \'Hodech…), on ne la dit pas.',
     ashkenaze: 'Usage ashkénaze : chacun dit cette bénédiction finale, même en priant seul.',
-    habad: 'Usage \'Habad : on dit cette bénédiction finale aussi les jours de demi-Hallel (Roch \'Hodech, \'Hol haMoed Pessa\'h).'
+    habad: 'Usage \'Habad : on dit cette bénédiction finale aussi les jours de demi-Hallel (Roch \'Hodech, \'Hol haMoed Pessah).'
 };
 function sdHallelFinalNote(rite) {
     const p = sdEl('p', 'sd-origin sd-hallel-final', '');
@@ -2987,7 +2989,7 @@ function sdMayimHalakha() {
         ? 'Chez \'Habad, c\'est une obligation (\'hova), comme l\'indique le siddour, même sans sel de Sodome : pour la raison kabbalistique, et parce qu\'une ordonnance rabbinique reste en vigueur quand sa cause a disparu.'
         : 'Chez les Séfarades, c\'est une obligation (\'hova), même sans sel de Sodome : pour la raison kabbalistique, et parce qu\'une ordonnance rabbinique reste en vigueur quand sa cause a disparu. Selon le Yalkout Yossef, les femmes qui ont mangé du pain y sont tenues aussi.';
     const lips = rite === 'ashkenaze' ? ''
-        : ' Selon le Zohar et certains usages (' + (rite === 'habad' ? '\'Habad' : 'séfarades') + '), on passe d\'abord les doigts encore humides sur les lèvres' + (rite === 'habad' ? ' (sauf à Pessa\'h)' : '') + '.';
+        : ' Selon le Zohar et certains usages (' + (rite === 'habad' ? '\'Habad' : 'séfarades') + '), on passe d\'abord les doigts encore humides sur les lèvres' + (rite === 'habad' ? ' (sauf à Pessah)' : '') + '.';
     [['De quoi s\'agit-il ?', 'Mayim Aharonim (« les dernières eaux ») est le lavage du bout des doigts à la fin d\'un repas avec du pain, juste avant le Birkat haMazon.'],
      ['Pourquoi ?', 'D\'après le Talmud (Houllin 105a), on utilisait à table du sel de Sodome, très corrosif : des doigts qui en gardaient pouvaient abîmer les yeux. Selon le Zohar, le lavage ôte aussi des doigts une influence négative (Roua\'h Ra\'a) qui s\'y attache pendant le repas, pour bénir les mains propres.'],
      ['Est-ce obligatoire aujourd\'hui ?', oblig],
@@ -3171,7 +3173,7 @@ function sdZimounSefarade() {
 // Mé'en chaloch séfarade : les ajouts des jours particuliers (« בשבת » + texte, dans le même segment) deviennent des blocs « selon le jour », comme chez les Ashkénazes.
 const SD_MC_DAYS = [
     { re: /^בשבת /, atoms: ['shabbat'], label: 'Chabbat' }, { re: /^בראש ?חודש /, atoms: ['rc'], label: 'Roch \'Hodech' },
-    { re: /^בראש ?השנה /, atoms: ['roshHashana'], label: 'Roch Hachana' }, { re: /^בפסח /, atoms: ['pesach'], label: 'Pessa\'h' },
+    { re: /^בראש ?השנה /, atoms: ['roshHashana'], label: 'Roch Hachana' }, { re: /^בפסח /, atoms: ['pesach'], label: 'Pessah' },
     { re: /^בשבועות /, atoms: ['shavuot'], label: 'Chavouot' }, { re: /^בסוכות /, atoms: ['sukkot'], label: 'Souccot' },
     { re: /^בשמיני עצרת /, atoms: ['shemini'], label: 'Chémini Atséret' }
 ];
@@ -3324,7 +3326,7 @@ function sdRenderSection(section) {
     // Les traductions servent toujours aux consignes ; sous chaque segment, seulement si on les a demandées.
     const frAll = section.fr_t || null;
     // Hallel (livre séfarade) : les deux premières phrases (la permission de l'officiant, la bénédiction) ne se disent qu'avec minyan ; au demi-Hallel (Roch 'Hodech,
-    // 'Hol haMoed Pessa'h), la bénédiction se termine par « lir'ot » (lire) et non « ligmor » (terminer) le Hallel.
+    // 'Hol haMoed Pessah), la bénédiction se termine par « lir'ot » (lire) et non « ligmor » (terminer) le Hallel.
     const isHallel = /^(rh|hm)-hallel$/.test(section.id);
     const hallelBless = isHallel && /^בימים שגומרים בהם את ההלל אומר החזן/.test(bares[1] || '') && /^בימים שגומרים בהם את ההלל מברכים/.test(bares[3] || '') && /^ברוך אתה/.test(bares[4] || '');
     const halfHallel = hallelBless && !sdPrefs.all && sdCtx && sdCtx.flags.hallelFull === false;

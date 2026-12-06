@@ -269,7 +269,7 @@
         return out;
     }
 
-    // --- Le 'hamets, la veille de Pessa'h (14 Nisan) ---------------------------------------------------------------------------------------------
+    // --- Le 'hamets, la veille de Pessah (14 Nisan) ---------------------------------------------------------------------------------------------
     // Les dernières heures pour MANGER le 'hamets et pour le BRÛLER, selon trois usages, calculés comme dans CalJ (formules retrouvées sur des relevés de
     // trois lieux et saisons : Marseille 2026 et 2027, New York 2027 ; 36 valeurs à une minute près) :
     //  - Habad : la fin de la 4e (manger) et de la 5e (brûler) heure zmanit du Gra, à partir du lever ;
@@ -345,7 +345,7 @@
     // Le 14e cycle a commencé le 5 janvier 2020 par Bérakhot 2. [nom, hébreu, dernière page, première page (2 par défaut)] (Shekalim : Talmud de Jérusalem).
     // Méïla, Kinnim, Tamid et Midot se suivent dans la numérotation du Chass : Méïla 2-22, Kinnim 23-25, Tamid 26-33, Midot 34-37. Total : 2 711 dapim.
     var MASECHTOT = [
-        ['Berakhot', 'ברכות', 64], ['Shabbat', 'שבת', 157], ['Erouvin', 'עירובין', 105], ['Pessa\'him', 'פסחים', 121], ['Shekalim', 'שקלים', 22],
+        ['Berakhot', 'ברכות', 64], ['Shabbat', 'שבת', 157], ['Erouvin', 'עירובין', 105], ['Pessahim', 'פסחים', 121], ['Shekalim', 'שקלים', 22],
         ['Yoma', 'יומא', 88], ['Soucca', 'סוכה', 56], ['Beitsa', 'ביצה', 40], ['Roch Hachana', 'ראש השנה', 35], ['Taanit', 'תענית', 31],
         ['Méguila', 'מגילה', 32], ['Moed Katan', 'מועד קטן', 29], ['\'Haguiga', 'חגיגה', 27], ['Yévamot', 'יבמות', 122], ['Ketoubot', 'כתובות', 112],
         ['Nédarim', 'נדרים', 91], ['Nazir', 'נזיר', 66], ['Sota', 'סוטה', 49], ['Guittin', 'גיטין', 90], ['Kidouchin', 'קידושין', 82],
@@ -396,7 +396,7 @@
         if (HC.weekdayOf(fixed) === 6) return true;                         // Chabbat
         if (dd === 1 || dd === 30) return true;                             // Roch 'Hodesh (le 30 est son premier jour)
         if (m === 'Nisan') return true;                                     // tout Nisan
-        if (m === 'Iyar' && (dd === 14 || dd === 18)) return true;         // Pessa'h Chéni, Lag baOmer
+        if (m === 'Iyar' && (dd === 14 || dd === 18)) return true;         // Pessah Chéni, Lag baOmer
         if (m === 'Sivan' && dd <= 12) return true;                         // du 1er au 12 Sivan
         if (m === 'Av' && (dd === 9 || dd === 15)) return true;             // Ticha BéAv, Tou beAv
         if (m === 'Shevat' && dd === 15) return true;                       // Tou biChvat

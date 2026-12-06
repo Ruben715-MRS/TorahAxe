@@ -262,7 +262,7 @@
         return null;
     }
 
-    // Pour chercher sans se soucier des accents, des majuscules, des apostrophes ni des tirets : « pessa'h », « Pessah » et « PESSA’H » se valent.
+    // Pour chercher sans se soucier des accents, des majuscules, des apostrophes ni des tirets : « pessah », « Pessah » et « PESSAH » se valent.
     function normalize(s) {
         return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’`\-]/g, '');
     }

@@ -70,7 +70,7 @@ Hanouka
 • Rappels programmés pour les huit soirs.
 
 Office et lectures
-• Lectures de la Torah pour Hanouka, pour Souccot, Pessa’h et Hoch’ana Rabba, et pour les Chabbatot de fête.
+• Lectures de la Torah pour Hanouka, pour Souccot, Pessah et Hoch’ana Rabba, et pour les Chabbatot de fête.
 • Hallel : la bénédiction finale selon votre rite, et des consignes plus claires.
 • Siddour : Tikoun Haklali et Hashkaba, et environ 200 consignes traduites en français.
 

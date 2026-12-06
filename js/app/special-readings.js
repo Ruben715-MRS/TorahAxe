@@ -80,7 +80,7 @@ function sprRender() {
         title.appendChild(sprHebrew('span', group.he, 'spr-group-he'));
         section.appendChild(title);
         const list = sprEl('div', 'spr-list');
-        // Les jours d'une même fête (« 'Hol HaMoèd » de Souccot, de Pessa'h, Hanouca) tiennent dans un seul cadre, une ligne par jour.
+        // Les jours d'une même fête (« 'Hol HaMoèd » de Souccot, de Pessah, Hanouca) tiennent dans un seul cadre, une ligne par jour.
         const merged = {};
         items.forEach(item => {
             const key = sprMergeKey(item);
@@ -109,7 +109,7 @@ function sprRenderTabs() {
 
 const SPR_MERGED = {
     'souccot-hm': { fr: "Souccot, 'Hol HaMoèd", he: 'חול המועד סוכות' },
-    'pessah-hm': { fr: "Pessa'h, 'Hol HaMoèd", he: 'חול המועד פסח' },
+    'pessah-hm': { fr: "Pessah, 'Hol HaMoèd", he: 'חול המועד פסח' },
     'hanouca': { fr: 'Hanouca', he: 'חנוכה' }
 };
 function sprMergeKey(item) {

@@ -39,7 +39,7 @@
           summary: 'Offerte pour un délit (détournement de biens sacrés, vol, faute dont on doute). Un bélier, ou un agneau pour le nazir et le métsora. Son sang est jeté autour de l\'autel ; les cohanim mangent la viande.' },
         { id: 'chelamim', fr: 'Chelamim, offrandes de paix', he: 'שְׁלָמִים', key: 'שלמימ', holiness: 'moindre', ref: 'Lévitique 3 ; 7:11-34',
           summary: 'Les graisses sont brûlées sur l\'autel, la poitrine et la cuisse reviennent au cohen, et le reste est mangé par celui qui offre, avec sa famille et ses invités. Cette famille comprend l\'offrande de remerciement (toda).' },
-        { id: 'pessah', fr: 'Pessa\'h, l\'agneau pascal', he: 'פֶּסַח', key: 'פסח', holiness: 'moindre', ref: 'Exode 12:3-11',
+        { id: 'pessah', fr: 'Pessah, l\'agneau pascal', he: 'פֶּסַח', key: 'פסח', holiness: 'moindre', ref: 'Exode 12:3-11',
           summary: 'Un agneau ou un chevreau d\'un an, sans défaut, offert l\'après-midi du 14 nissan et rôti ; on le mange la nuit du 15, avec des pains azymes et des herbes amères.' },
         { id: 'bekhor', fr: 'Bekhor, le premier-né du bétail', he: 'בְּכוֹר', key: 'בכור', holiness: 'moindre', ref: 'Nombres 18:15-18 ; Deutéronome 15:19-23',
           summary: 'Le premier-né mâle d\'un animal pur appartient à Dieu : il est offert, son sang est jeté autour de l\'autel, et sa viande revient au cohen.' },
@@ -86,7 +86,7 @@
         R('c-nazir', 'chelamim', '', 'Nazir tahor', 'individuel', ['ovin'], 'Bélier', 'M', 'obligatoire', 'Nombres 6:14, 17'),
         R('c-volontaire', 'chelamim', '', 'Offrande volontaire', 'individuel', ['bovin', 'ovin', 'caprin'], 'Mouton, chèvre ou bovin', 'MF', 'spontane', 'Lévitique 3:1-17'),
         R('c-toda', 'chelamim', '', 'Toda, offrande de remerciement', 'individuel', ['bovin', 'ovin', 'caprin'], 'Mouton, chèvre ou bovin', 'MF', 'les-deux', 'Lévitique 7:12-15'),
-        // Pessa'h, premier-né, dîme.
+        // Pessah, premier-né, dîme.
         R('p-pessah', 'pessah', '', 'L\'agneau pascal', 'individuel', ['ovin', 'caprin'], 'Agneau ou chevreau', 'M', 'obligatoire', 'Exode 12:3-11'),
         R('b-bekhor', 'bekhor', '', 'Premier-né du bétail', 'individuel', ['bovin', 'ovin', 'caprin'], 'Mouton, chèvre ou bovin', 'M', 'obligatoire', 'Nombres 18:15-18'),
         R('m-maasser', 'maasser', '', 'Dîme du bétail', 'individuel', ['bovin', 'ovin', 'caprin'], 'Mouton, chèvre ou bovin', 'MF', 'obligatoire', 'Lévitique 27:32-33')
@@ -94,14 +94,14 @@
 
     // --- Le moussaf : les offrandes de chaque jour --------------------------------------------------------------------
     // Pour chaque occasion, par jour : taureaux et béliers et agneaux (ola), boucs ('hatat). `times` : le nombre de jours où la même offrande se
-    // répète (Pessa'h : sept jours). `includes` : une autre occasion offerte en plus (à Roch Hachana, le moussaf de Roch 'Hodech aussi).
+    // répète (Pessah : sept jours). `includes` : une autre occasion offerte en plus (à Roch Hachana, le moussaf de Roch 'Hodech aussi).
     var D = function (id, fr, bulls, rams, lambs, goats, ref, times, includes) {
         return { id: id, fr: fr, bulls: bulls, rams: rams, lambs: lambs, goats: goats, ref: ref, times: times || 1, includes: includes || [] };
     };
     var MOUSSAF = [
         D('chabbat', 'Chabbat', 0, 0, 2, 0, 'Nombres 28:9-10'),
         D('roch-hodech', 'Roch \'Hodech (nouveau mois)', 2, 1, 7, 1, 'Nombres 28:11-15'),
-        D('pessah', 'Pessa\'h (chacun des 7 jours)', 2, 1, 7, 1, 'Nombres 28:16-24', 7),
+        D('pessah', 'Pessah (chacun des 7 jours)', 2, 1, 7, 1, 'Nombres 28:16-24', 7),
         D('chavouot', 'Chavouot', 2, 1, 7, 1, 'Nombres 28:26-30'),
         D('roch-hachana', 'Roch Hachana', 1, 1, 7, 1, 'Nombres 29:1-6', 1, ['roch-hodech']),
         D('kippour', 'Kippour', 1, 1, 7, 1, 'Nombres 29:7-11'),

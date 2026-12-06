@@ -1015,7 +1015,7 @@ function zmDay(body) {
 
     // Le vendredi et le samedi, un raccourci vers la vue Chabbat
     if (isToday && (C.weekdayOf(fixed) === 5 || C.weekdayOf(fixed) === 6)) zmShabbatBanner(body);
-    // la veille de Pessa'h : l'encadré du 'hamets, là où ses horaires comptent
+    // la veille de Pessah : l'encadré du 'hamets, là où ses horaires comptent
     zmHametsCard(body, fixed, h, israel);
     zmTimesList(body, z, { isToday: isToday, now: now, next: next, show: show });
     const status = zmEl('p', 'tool-small zm-day-status', tachanun === 'no' ? zmL('no_tachanun') : tachanun === 'morning' ? zmL('tachanun_morning') : zmL('tachanun'));
@@ -1456,7 +1456,7 @@ function zmSettings(body) {
     zmReminders(body);
 }
 
-// --- Le 'hamets, la veille de Pessa'h -----------------------------------------------------------------------------------------------------------
+// --- Le 'hamets, la veille de Pessah -----------------------------------------------------------------------------------------------------------
 // Le 14 Nisan : jusqu'à quelle heure manger puis brûler le 'hamets, selon trois usages (ZmanimCore.hametsTimes). Si le 14 tombe un Chabbat, on brûle le vendredi.
 // La veille au soir : bédikat 'hamets (jeudi soir si le 14 tombe un Chabbat).
 function zmHametsCard(body, fixed, h, israel) {

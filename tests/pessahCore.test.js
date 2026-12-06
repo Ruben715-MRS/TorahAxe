@@ -6,7 +6,7 @@ const CY = require('../js/calendarYearCore.js');
 
 const fx = (y, m, d) => CY.gregorianToFixed(y, m, d);
 
-test("Pessa'h 2027 (veille un mercredi) : bédika mardi soir, veille, 8 jours en diaspora", () => {
+test("Pessah 2027 (veille un mercredi) : bédika mardi soir, veille, 8 jours en diaspora", () => {
     assert.strictEqual(P.state({ fixed: fx(2027, 4, 19), israel: false }), null);
     assert.strictEqual(P.state({ fixed: fx(2027, 4, 20), israel: false }).phase, 'bedika');
     const erev = P.state({ fixed: fx(2027, 4, 21), israel: false });
@@ -43,12 +43,11 @@ test("Usage des heures du 'hamets selon le rite", () => {
     assert.strictEqual(P.hametsUsage('habad'), 'habad');
 });
 
-test("Coches : par année, et chaque Séder à part", () => {
-    const saved = { year: 5787, hamets: { bedika: true, x: true }, seder: { 1: { kadech: true, karpas: true }, 2: { kadech: true } } };
+test("Coches du 'hamets : par année", () => {
+    const saved = { year: 5787, hamets: { bedika: true, x: true } };
     assert.deepStrictEqual(P.hametsDone(saved, 5787), { bedika: true });
     assert.deepStrictEqual(P.hametsDone(saved, 5788), {});
-    assert.deepStrictEqual(P.sederDone(saved, 5787, 1), { kadech: true, karpas: true });
-    assert.deepStrictEqual(P.sederDone(saved, 5787, 2), { kadech: true });
-    const p = P.progress(P.sederDone(saved, 5787, 1), P.SEDER);
-    assert.deepStrictEqual([p.n, p.total], [2, 15]);
+    const p = P.progress(P.hametsDone(saved, 5787), P.HAMETS);
+    assert.deepStrictEqual([p.n, p.total], [1, 5]);
+    assert.strictEqual(P.SEDER.length, 15);
 });

@@ -11,7 +11,7 @@ struct OmerWidget: Widget {
             OmerView(entry: entry)
         }
         .configurationDisplayName("Compte de l'Omer")
-        .description("Le jour du compte de l'Omer, de Pessa'h à Chavouot.")
+        .description("Le jour du compte de l'Omer, de Pessah à Chavouot.")
         .supportedFamilies([.systemSmall, .accessoryCircular, .accessoryRectangular, .accessoryInline])
     }
 }

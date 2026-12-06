@@ -1,4 +1,4 @@
-// Construit data/torah/yom-tov.json : la lecture de la Torah de chaque jour de Yom Tov (Pessa'h 1, 2, 7, 8 ; Chavouot ; Souccot 1, 2 ; Chémini Atséret ; Sim'hat Torah), en Israël et en diaspora,
+// Construit data/torah/yom-tov.json : la lecture de la Torah de chaque jour de Yom Tov (Pessah 1, 2, 7, 8 ; Chavouot ; Souccot 1, 2 ; Chémini Atséret ; Sim'hat Torah), en Israël et en diaspora,
 // un jour de semaine ou un Chabbat (sept montées). Source : les paquets npm @hebcal/core et @hebcal/leyning (licence BSD-2-Clause). On les fait tourner sur 46 années hébraïques et l'on
 // vérifie que la même configuration (mois, jour, lieu, Chabbat ou non) donne toujours la même lecture : sinon le script s'arrête.
 // Une lecture : les montées numérotées (sur un ou deux Séfarim : le livre peut changer d'une montée à l'autre), puis le maftir (le dernier élément de la liste, marqué d'un sixième élément : 1).

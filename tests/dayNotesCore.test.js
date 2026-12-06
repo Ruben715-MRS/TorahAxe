@@ -49,7 +49,7 @@ test('Hanouka 5787 : 1 bougie le 24 Kislev, N + 1 ensuite, rien le dernier jour'
     assert.strictEqual(parts(f1 + 3).level, 'special');
 });
 
-test('Pessa\'h 5787 : 1er jour = Yom Tov, 2e jour aussi en diaspora seulement, puis \'Hol haMoed', () => {
+test('Pessah 5787 : 1er jour = Yom Tov, 2e jour aussi en diaspora seulement, puis \'Hol haMoed', () => {
     const p1 = fx(2027, 4, 22);   // 15 Nissan 5787
     const first = parts(p1).parts.find(p => p.type === 'feast');
     assert.deepStrictEqual([first.id, first.ordinal, first.yomtov, parts(p1).level], ['pessah', 1, true, 'yomtov']);

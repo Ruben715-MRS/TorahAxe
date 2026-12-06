@@ -138,9 +138,9 @@ const GROUPS = [
         { id: 'zem-eliyahou-hanavi', fr: 'Eliyahou hanavi', slice: 'MEL', from: 46, to: 65, he: 'אליהו הנביא' }
     ] },
     // --- Étape 2 : fêtes, Pourim, jeûnes ---
-    { id: 'regalim', fr: 'Les trois fêtes (Pessa\'h, Chavouot, Souccot)', sections: [
+    { id: 'regalim', fr: 'Les trois fêtes (Pessah, Chavouot, Souccot)', sections: [
         ['regalim-priere', 'Prière des trois fêtes', ['Prayers for Three Festivals', 'Prayers for Three Festivals']],
-        ['regalim-mizmor-pessah', 'Mizmor de Pessa\'h', ['Prayers for Three Festivals', 'Song for Passover']],
+        ['regalim-mizmor-pessah', 'Mizmor de Pessah', ['Prayers for Three Festivals', 'Song for Passover']],
         ['regalim-mizmor-chavouot', 'Mizmor de Chavouot', ['Prayers for Three Festivals', 'Song for Shavuot']],
         ['regalim-mizmor-souccot', 'Mizmor de Souccot', ['Prayers for Three Festivals', 'Song for Sukkot']],
         ['regalim-mizmor-chemini', 'Mizmor de Chémini Atséret', ['Prayers for Three Festivals', 'Song for Shemini Atzeret']],

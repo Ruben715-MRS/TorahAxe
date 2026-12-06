@@ -53,7 +53,7 @@ test('Roch Hachana 5787 : samedi 12 et dimanche 13 septembre 2026 ; Yom Kippour 
     assert.deepStrictEqual([yk.start, yk.end], [fx(2026, 9, 21), fx(2026, 9, 21)]);
 });
 
-test('Pessa\'h 5787 : huit jours dans la diaspora, sept en Israël', () => {
+test('Pessah 5787 : huit jours dans la diaspora, sept en Israël', () => {
     const range = [[2027, 4, 1], [2027, 5, 10]];
     const [d] = find(make(...range), 'F:pessah');
     assert.deepStrictEqual([d.start, d.end], [fx(2027, 4, 22), fx(2027, 4, 29)]);

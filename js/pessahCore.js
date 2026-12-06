@@ -1,8 +1,8 @@
 // =========================================================================
-// === PESSA'H : DE LA BÉDIKA AU DERNIER JOUR ===
+// === PESSAH : DE LA BÉDIKA AU DERNIER JOUR ===
 // =========================================================================
-// Pour la carte de l'accueil et l'écran de Pessa'h (js/app/pessah.js). Pur : testable sous `npm test`.
-// Les phases, par jour civil (P = le 15 Nissan, 1er jour de Pessa'h) :
+// Pour la carte de l'accueil et l'écran de Pessah (js/app/pessah.js). Pur : testable sous `npm test`.
+// Les phases, par jour civil (P = le 15 Nissan, 1er jour de Pessah) :
 //  - 'bedika' : le jour dont le soir on fait la bédikat 'hamets : P − 2 (le soir du 13, nuit du 14) ; si le 14 tombe un Chabbat, le jeudi P − 3 ;
 //  - 'burn'   : si le 14 tombe un Chabbat, le vendredi P − 2 : on brûle le 'hamets le matin (on peut encore en manger le Chabbat matin) ;
 //  - 'erev'   : la veille, le 14 : finir de manger le 'hamets, le brûler (sauf le Chabbat), allumer les bougies ; le Séder ce soir ;
@@ -44,19 +44,19 @@
     // L'usage des heures du 'hamets (ZmanimCore.hametsTimes) selon le rite : séfarade → Rav Ovadia Yossef, 'Habad → 'Habad, ashkénaze → Rav Posen.
     function hametsUsage(rite) { return rite === 'habad' ? 'habad' : rite === 'ashkenaze' ? 'posen' : 'ovadia'; }
 
-    // Les coches gardées sur l'appareil : { year, hamets: { id: true }, seder: { 1: { id: true }, 2: {…} } } ; celles d'une autre année ne comptent plus.
+    // Les coches du 'hamets gardées sur l'appareil : { year, hamets: { id: true } } ; celles d'une autre année ne comptent plus.
+    // (Le Séder n'a pas de cases : pendant la fête, on n'utilise pas d'appareil électronique.)
     function pick(map, ids) {
         var out = {};
         if (map) ids.forEach(function (id) { if (map[id]) out[id] = true; });
         return out;
     }
     function hametsDone(saved, year) { return saved && saved.year === year ? pick(saved.hamets, HAMETS) : {}; }
-    function sederDone(saved, year, n) { return saved && saved.year === year && saved.seder ? pick(saved.seder[n], SEDER) : {}; }
 
     function progress(done, ids) {
         var n = ids.filter(function (id) { return done[id]; }).length;
         return { n: n, total: ids.length, ratio: n / ids.length };
     }
 
-    return { HAMETS: HAMETS, SEDER: SEDER, state: state, hametsUsage: hametsUsage, hametsDone: hametsDone, sederDone: sederDone, progress: progress };
+    return { HAMETS: HAMETS, SEDER: SEDER, state: state, hametsUsage: hametsUsage, hametsDone: hametsDone, progress: progress };
 }));

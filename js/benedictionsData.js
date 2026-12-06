@@ -669,7 +669,7 @@
         18: "Ce qui est dit à la note 17 s'applique, de manière identique, dans ce cas.",
         19: "Tel est l'avis des autorités actuelles.",
         20: "Si la bénédiction du petit pain constituant le hot dog est Mezonot, sa pâte ayant été préparée avec du jus de fruits et si la quantité qui en est consommée n'est pas suffisante pour être rassasié, on dira uniquement Mezonot et non Chéhakol (Séder Birkat Ha Néhénin, chapitre 3, au paragraphe 9). Il est cependant nécessaire d'inclure, dans la première bouchée consommée, à la fois du petit pain et de la viande. En outre, il convient de formuler des réserves sur l'attitude qui consiste à dire, séparément, Mezonot sur le petit pain et Chéhakol sur la viande.",
-        21: "Certains, quand ils consomment de la Matsa en dehors de la fête de Pessa'h, disent la bénédiction Mezonot. Tel n'est cependant pas notre usage.",
+        21: "Certains, quand ils consomment de la Matsa en dehors de la fête de Pessah, disent la bénédiction Mezonot. Tel n'est cependant pas notre usage.",
         22: "Attention, si la Matsa aux œufs remplace le pain, il est préférable de manger d'abord du véritable pain, après avoir dit la bénédiction Hamotsi, puis, seulement après cela, de consommer ces Matsot.",
         23: "Tel est l'avis des autorités hala'hiques contemporaines.",
         24: "Ce qui est dit à la note 20 s'applique, de manière identique, dans ce cas.",
@@ -761,8 +761,8 @@
             ashkenaze: { note: 'Hamotsi, y compris pour les challot sucrées, comme chez \'Habad. ' + JUS_PAIN }
         },
         'Matsa': {
-            sefarade: { b: 'mezonot', note: 'Mezonot toute l\'année, sauf à Pessa\'h, où elle devient Hamotsi (c\'est alors le seul pain que l\'on a).' },
-            ashkenaze: { note: 'Hamotsi hors de Pessa\'h, comme chez \'Habad.' }
+            sefarade: { b: 'mezonot', note: 'Mezonot toute l\'année, sauf à Pessah, où elle devient Hamotsi (c\'est alors le seul pain que l\'on a).' },
+            ashkenaze: { note: 'Hamotsi hors de Pessah, comme chez \'Habad.' }
         },
         'Chocolat': { sefarade: { note: 'Chéhakol aussi, le plus souvent ; certains décisionnaires séfarades discutent davantage la possibilité de Haets (voir la note 12).' } },
         'Bretzel': { sefarade: { note: SALTY }, ashkenaze: { note: SALTY } },
@@ -809,7 +809,7 @@
         'Bière', 'Vodka', 'Gin', 'Rhum', 'Jus d\'orange', 'Smoothie', 'Milk-shake', 'Infusion', 'Lait de soja', 'Lait d\'amande', 'Soupe miso'];
     // Une précision de plus sur la bénédiction finale, pour un aliment et un rite.
     var FINAL_NOTES = {
-        'Matsa': { sefarade: 'À Pessa\'h, où la matsa devient Hamotsi : Birkat Hamazon.' }
+        'Matsa': { sefarade: 'À Pessah, où la matsa devient Hamotsi : Birkat Hamazon.' }
     };
     // --- La halakha générale (avant la liste des aliments) -----------------------------------------------------------------------------
     // Synthèse des règles de l'ordre des bénédictions, du plat mélangé (Ikar veTafel) et du dessert après un repas. Ce texte n'est PAS du guide du Beth Loubavitch :

@@ -2,7 +2,7 @@
 // === TORAHAXE — GLOSSAIRE DE LA VIE JUIVE (cœur : recherche, sans DOM) ===
 // =========================================================================
 // Les entrées sont dans js/glossaryData.js. Ici : la recherche, tolérante aux façons d'écrire un mot hébreu en lettres latines (« shabbat », « Chabbat »,
-// « Shabbos » ; « Pessah », « Pesach », « Pessa'h » ; « kippour », « kippur »), le filtre par catégorie, l'index des initiales, et les renvois.
+// « Shabbos » ; « Pessah », « Pesach », « Pessah » ; « kippour », « kippur »), le filtre par catégorie, l'index des initiales, et les renvois.
 // Testé dans tests/glossaryCore.test.js ; l'écran est dans js/app/glossary.js. Tout est sans DOM.
 
 (function (root, factory) {

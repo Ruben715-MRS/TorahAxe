@@ -110,7 +110,7 @@ test('série : un jour de fête est sauté comme un Chabbat (Kippour, lundi 21 s
     assert.strictEqual(P.streak(gap, day(2026, 9, 22)).current, 1);
 });
 
-test('série : en Israël, le deuxième jour de fête n\'est pas un jour de repos (vendredi 23 avril 2027, 2ᵉ jour de Pessa\'h)', () => {
+test('série : en Israël, le deuxième jour de fête n\'est pas un jour de repos (vendredi 23 avril 2027, 2ᵉ jour de Pessah)', () => {
     const s = played([[2027, 4, 21], [2027, 4, 23]]);
     assert.strictEqual(P.streak(s, day(2027, 4, 23), true).current, 2);              // Israël : le 23 est 'Hol HaMoed, il compte ; le 22 (1er jour) est sauté
     const diaspora = P.streak(played([[2027, 4, 21], [2027, 4, 23]]), day(2027, 4, 23), false);
