@@ -52,6 +52,13 @@
                 { id: 'arn', items: ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8', 'a9', 'a10'] }
             ]
         },
+        // Les dix plaies d'Égypte, dans l'ordre du récit (Exode 7-12). Pas de prière dans cette section.
+        {
+            id: 'plaies',
+            icon: '🐸',
+            count: 10,
+            groups: [{ id: 'all', items: ['dam', 'tsefardea', 'kinim', 'arov', 'dever', 'shehin', 'barad', 'arbeh', 'hoshekh', 'bekhorot'] }]
+        },
         {
             id: 'decalogue',
             icon: '🪨',
