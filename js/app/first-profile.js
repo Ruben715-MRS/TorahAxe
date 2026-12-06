@@ -189,8 +189,7 @@ function profileWelcomeShow() {
     card.append(g, d, jer, r, hint, actions);
     overlay.appendChild(card);
     document.body.appendChild(overlay);
-    refresh();
-    try { card.querySelector('button').focus(); } catch (e) { /* sans importance */ }
+    refresh();   // pas de focus automatique : sinon le premier bouton s'entoure d'un cadre bleu
 }
 
 // Les personnes qui ont déjà passé la fiche n'ont pas été interrogées sur leur domicile : une question, une seule fois, pré-remplie d'après leur lieu.
