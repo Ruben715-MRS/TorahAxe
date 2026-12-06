@@ -19361,7 +19361,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
    Dalet, un Mem final, un Yod : la police imprimée est 15 % plus petite à corps égal, Noto 12 % plus grande). Ne jamais fixer une taille Rachi « à la main » : écrire calc(<taille carrée> * var(--rashi-scale)). */
 :root { --rashi-font: 'HX Rashi', 'HX Rashi Noto', 'Frank Ruhl Libre', serif; --rashi-scale: 1.15; }
 :root[data-rashi-font="noto"] { --rashi-font: 'HX Rashi Noto', 'Frank Ruhl Libre', serif; --rashi-scale: 0.89; }
-.is-rashi, .let-tile.is-letter.is-rashi { font-family: var(--rashi-font); }   /* le second sélecteur l'emporte sur « .let-tile.is-letter » (police carrée) : sans lui, les tuiles Rachi des paires s'affichaient en carré */
+.is-rashi, .let-tile.is-letter.is-rashi, .let-compare-cell .let-big.is-rashi { font-family: var(--rashi-font); }   /* le second sélecteur l'emporte sur « .let-tile.is-letter » (police carrée) : sans lui, les tuiles Rachi des paires s'affichaient en carré */
 .let-big.is-rashi { font-size: calc(96px * var(--rashi-scale)); }
 .let-compare-cell .let-big.is-rashi { font-size: calc(64px * var(--rashi-scale)); }
 .let-cell.is-rashi, .let-choice.is-rashi { font-size: calc(36px * var(--rashi-scale)); }
@@ -19373,9 +19373,31 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .let-tile.is-rashi { background: var(--surface-2); }
 .let-rashi-sample { margin: 4px 0 0; font-size: calc(30px * var(--rashi-scale)); direction: rtl; text-align: center; }
 .let-word-square { margin-top: 8px; font-size: 40px; color: var(--muted-text); }
+/* Écriture manuscrite : la police par défaut est « HX Gveret » (Gveret Levin) ; le réglage de l'écran « Lire l'hébreu » peut prendre « HX Playpen » (<html data-cursive-font="playpen">).
+   Même règle de taille que pour Rachi : calc(<taille carrée> * var(--cursive-scale)), le facteur qui donne la même hauteur d'encre que Frank Ruhl (mesuré sur Dalet, Resh, Samekh : Gveret
+   Levin est environ 6 % plus grande à corps égal, Playpen 2 %). */
+:root { --cursive-font: 'HX Gveret', 'HX Playpen', 'Frank Ruhl Libre', serif; --cursive-scale: 0.94; }
+:root[data-cursive-font="playpen"] { --cursive-font: 'HX Playpen', 'HX Gveret', 'Frank Ruhl Libre', serif; --cursive-scale: 0.98; }
+.is-cursive, .let-tile.is-letter.is-cursive, .let-compare-cell .let-big.is-cursive { font-family: var(--cursive-font); }
+.let-big.is-cursive { font-size: calc(96px * var(--cursive-scale)); }
+.let-compare-cell .let-big.is-cursive { font-size: calc(64px * var(--cursive-scale)); }
+.let-cell.is-cursive, .let-choice.is-cursive { font-size: calc(36px * var(--cursive-scale)); }
+.let-cell.is-small.is-cursive { font-size: calc(32px * var(--cursive-scale)); }
+.let-tile.is-cursive.is-letter { font-size: calc(40px * var(--cursive-scale)); }
+.let-word.is-cursive { font-size: calc(64px * var(--cursive-scale)); }
+.let-lesson-letters.is-cursive { font-size: calc(22px * var(--cursive-scale)); letter-spacing: .06em; }
+.let-tile.is-cursive { background: var(--surface-2); }
+.let-rashi-pair .let-big.is-cursive { font-size: calc(96px * var(--cursive-scale)); }
+.let-rashi-sample.is-cursive { font-size: calc(30px * var(--cursive-scale)); }
+/* La carte « chaque main écrit à sa façon » : le même mot dans chaque écriture, avec sa légende. Polices fixées ici (et non celle du réglage), puisqu'on les compare. */
+.let-styles { display: grid; gap: 8px; margin: 8px 0; }
+.let-styles-row { text-align: center; }
+.let-styles-word { display: block; line-height: 1.3; direction: rtl; font-size: 56px; }
+.let-styles-word.is-style-gveret { font-family: 'HX Gveret', serif; font-size: calc(56px * 0.94); }
+.let-styles-word.is-style-playpen { font-family: 'HX Playpen', serif; font-size: calc(56px * 0.98); }
 .let-rashi-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 190px)); justify-content: center; column-gap: 12px; align-items: baseline; text-align: center; margin-bottom: 6px; }
 .let-rashi-pair .let-big { margin: 0; line-height: 1.25; }
-.let-rashi-pair .let-big:not(.is-rashi) { font-size: 96px; }
+.let-rashi-pair .let-big:not(.is-rashi):not(.is-cursive) { font-size: 96px; }
 .let-rashi-pair .let-big.is-rashi { font-size: calc(96px * var(--rashi-scale)); }
 .let-rashi-caption { color: var(--muted-text); font-size: 12px; margin-top: 4px; }
 .let-lesson-head { flex: 1 1 auto; }

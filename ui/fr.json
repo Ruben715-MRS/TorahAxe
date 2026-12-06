@@ -8954,7 +8954,7 @@
   },
   "letters": {
     "title": "Lire l'hébreu",
-    "intro": "Pour apprendre à lire pas à pas : l'alphabet, les voyelles, les premiers mots, puis l'écriture de Rachi, celle du commentaire dans un Houmach ou un Talmud, en quatorze leçons courtes.",
+    "intro": "Pour apprendre à lire pas à pas : l'alphabet, les voyelles, les premiers mots, puis l'écriture de Rachi, celle du commentaire dans un Houmach ou un Talmud, et pour finir, en bonus, l'écriture manuscrite, en dix-huit leçons courtes.",
     "caveat": "Transcription en lettres françaises, simplifiée. La prononciation de quelques lettres et voyelles change d'une communauté à l'autre : elle suit le rite choisi (chez les ashkénazes, seuls le Kamats « o » et le Tav sans point « s » sont retenus ; les autres usages varient). Outil d'étude ; à compléter avec un enseignant. L'écriture Rachi est celle d'une police (celle de la version imprimée par défaut, ou Noto Rashi Hebrew) : les imprimeries en ont des dessins un peu différents.",
     "train": "S'entraîner : Lettres et lecture",
     "rite_label": "Prononciation selon le rite",
@@ -9002,6 +9002,8 @@
     "pairs_ask_syl": "Associez chaque syllabe à sa lecture : touchez une syllabe, puis sa lecture.",
     "chapter_6": "L'écriture Rachi",
     "chapter_7": "Lire du Rachi",
+    "chapter_8": "Bonus : l'écriture manuscrite",
+    "chapter_9": "Bonus : lire du manuscrit",
     "rashi_form": "en Rachi",
     "square_form": "en lettres carrées",
     "rashi_generic": "Elle se lit comme la lettre carrée. Regardez bien sa forme, puis retrouvez-la dans les exercices.",
@@ -9013,7 +9015,19 @@
     "read_ask_rashi": "Essayez de lire ce mot en écriture Rachi, de droite à gauche.",
     "rashi_font_label": "Police de l'écriture Rachi",
     "rashi_font_imprime": "Imprimée",
-    "rashi_font_noto": "Noto (libre)"
+    "rashi_font_noto": "Noto (libre)",
+    "cursive_form": "en manuscrit",
+    "cursive_generic": "Elle se lit comme la lettre carrée. Regardez bien sa forme, puis retrouvez-la dans les exercices.",
+    "compare_ask_cursive": "Ces lettres manuscrites se ressemblent. Regardez bien ce qui les distingue :",
+    "rpick_cursive": "Quelle est cette lettre, en écriture manuscrite ?",
+    "odd_ask_cursive": "Une lettre manuscrite est différente des autres : touchez-la.",
+    "pairs_ask_cursive": "Associez chaque lettre manuscrite à la même lettre en écriture carrée : touchez l'une, puis l'autre.",
+    "read_ask_cursive": "Essayez de lire ce mot en écriture manuscrite, de droite à gauche.",
+    "cursive_font_label": "Police de l'écriture manuscrite",
+    "cursive_font_gveret": "Gveret Levin",
+    "cursive_font_playpen": "Playpen Sans",
+    "styles_text": "Chaque main écrit à sa façon. Voici le même mot dans deux écritures manuscrites différentes, puis en lettres carrées : les lettres changent un peu d'une main à l'autre, mais la forme générale reste la même.",
+    "styles_note": "Vous pouvez choisir la police manuscrite dans le menu de « Lire l'hébreu »."
   },
   "letgame": {
     "title": "Lettres et lecture",

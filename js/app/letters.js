@@ -15,6 +15,31 @@ function lettersRashiFontSet(font) {
     lettersMenuDraw();
 }
 
+// La police de l'écriture manuscrite (Gveret Levin par défaut, ou Playpen Sans Hebrew) : un réglage de cet écran, gardé sur l'appareil et posé sur le document (<html data-cursive-font>)
+// que lit le CSS. Les deux polices sont proposées dans « Lire l'hébreu », comme celles de l'écriture Rachi.
+const CURSIVE_FONT_KEY = 'torahaxe_cursive_font_v1';
+let lettersCursiveFontId = (() => {
+    try { const raw = JSON.parse(localStorage.getItem(CURSIVE_FONT_KEY)); return LettersCore.normalizeCursiveFont(raw && raw.font); } catch (e) { return 'gveret'; }
+})();
+function lettersCursiveFontApply() {
+    if (lettersCursiveFontId === 'playpen') document.documentElement.setAttribute('data-cursive-font', 'playpen');
+    else document.documentElement.removeAttribute('data-cursive-font');
+}
+lettersCursiveFontApply();
+function lettersCursiveFont() { return lettersCursiveFontId; }
+function lettersCursiveFontSet(font) {
+    lettersCursiveFontId = LettersCore.normalizeCursiveFont(font);
+    try { localStorage.setItem(CURSIVE_FONT_KEY, JSON.stringify({ font: lettersCursiveFontId })); } catch (e) { /* valable pour cette séance */ }
+    lettersCursiveFontApply();
+    if (lettersLessonState) lettersRender();
+    else { lettersRiteDraw(); lettersMenuDraw(); }
+}
+
+// L'écriture d'une carte : 'cursive' (manuscrite), 'rashi', ou '' (lettres carrées). Sert à choisir la police (classe `is-…`) et la consigne (clé `…_cursive`, `…_rashi`).
+function lettersScript(card) { return card.cursive ? 'cursive' : (card.rashi ? 'rashi' : ''); }
+function lettersScriptCls(card) { const k = lettersScript(card); return k ? ' is-' + k : ''; }
+function lettersScriptKey(base, card) { const k = lettersScript(card); return k ? base + '_' + k : base; }
+
 const LettersUI = (function () {
     'use strict';
 
@@ -35,7 +60,7 @@ const LettersUI = (function () {
 
     function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
 
-    // Une rangée de cases où il faut toucher celle qui est différente. `opts` : { cells, index, onPick(i, right), retry (refaire jusqu'à la bonne case), quiet (pas de son), rashi (formes en écriture Rachi), cls }.
+    // Une rangée de cases où il faut toucher celle qui est différente. `opts` : { cells, index, onPick(i, right), retry (refaire jusqu'à la bonne case), quiet (pas de son), script ('rashi' ou 'cursive' : formes dans cette écriture), cls }.
     // Renvoie { reveal() } : montre la bonne case (fin de manche).
     function oddBoard(host, opts) {
         clear(host);
@@ -44,7 +69,7 @@ const LettersUI = (function () {
         const buttons = [];
         let over = false;
         opts.cells.forEach((ch, i) => {
-            const b = he('button', 'let-cell ' + (opts.cls || ''), ch);
+            const b = he('button', 'let-cell ' + (opts.cls || '') + (opts.script ? ' is-' + opts.script : ''), ch);
             b.type = 'button';
             b.setAttribute('aria-label', t('letters.cell_aria', { n: i + 1 }));
             b.onclick = () => {
@@ -81,7 +106,7 @@ const LettersUI = (function () {
         let errors = 0;
         let left = opts.items.length;
         tiles.forEach(tile => {
-            const b = tile.side === 'letter' ? he('button', 'let-tile is-letter' + (/[\u05B0-\u05C7]/.test(tile.text) ? ' is-syl' : '') + (tile.rashi ? ' is-rashi' : ''), tile.text) : (tile.hebrew ? he('button', 'let-tile is-letter', tile.text) : el('button', 'let-tile is-name', tile.text));
+            const b = tile.side === 'letter' ? he('button', 'let-tile is-letter' + (/[\u05B0-\u05C7]/.test(tile.text) ? ' is-syl' : '') + (tile.cursive ? ' is-cursive' : (tile.rashi ? ' is-rashi' : '')), tile.text) : (tile.hebrew ? he('button', 'let-tile is-letter', tile.text) : el('button', 'let-tile is-name', tile.text));
             b.type = 'button';
             b.dataset.id = tile.id;
             b.dataset.side = tile.side;
@@ -327,11 +352,27 @@ function lettersRiteDraw() {
     });
     host.appendChild(fonts);
     host.appendChild(LettersUI.he('p', 'let-rashi-sample is-rashi', 'בראשית ברא'));
+    // La police de l'écriture manuscrite : Gveret Levin (par défaut) ou Playpen Sans Hebrew, avec un échantillon.
+    host.appendChild(LettersUI.el('p', 'tool-small let-font-label', t('letters.cursive_font_label')));
+    const cursiveFonts = LettersUI.el('div', 'ben-rites seg-2');
+    cursiveFonts.setAttribute('role', 'group');
+    cursiveFonts.setAttribute('aria-label', t('letters.cursive_font_label'));
+    ['gveret', 'playpen'].forEach(id => {
+        const b = LettersUI.el('button', 'ben-rite', t('letters.cursive_font_' + id));
+        b.type = 'button';
+        b.setAttribute('aria-pressed', lettersCursiveFont() === id ? 'true' : 'false');
+        b.onclick = () => lettersCursiveFontSet(id);
+        cursiveFonts.appendChild(b);
+    });
+    host.appendChild(cursiveFonts);
+    host.appendChild(LettersUI.he('p', 'let-rashi-sample is-cursive', 'שלום שבת'));
 }
 
 // Ce que montre la ligne d'une leçon : ses lettres, ou ses voyelles posées sur un Mem (les premiers mots pour la dernière).
 function lettersPreview(n) {
     if (n < 6) return LettersCore.lettersOf(n).map(x => x.ch).join(' ');
+    if (n === 18) return LettersCore.cursiveWordsOf(18).filter(w => w.he.indexOf(' ') < 0).slice(0, 1).map(w => w.he).join('');
+    if (n >= 15) return LettersCore.cursiveOf(n).slice(0, 4).map(r => r.ch).join(' ');
     if (n === 14) return LettersCore.rashiWordsOf(14).filter(w => w.he.indexOf(' ') < 0).slice(0, 1).map(w => w.he).join('');
     if (n >= 10) return LettersCore.rashiOf(n).slice(0, 4).map(r => r.ch).join(' ');
     if (n === 9) return LettersCore.wordsOf(9).slice(0, 2).map(w => w.he).join(' ');
@@ -361,7 +402,7 @@ function lettersMenuDraw() {
         status.appendChild(document.createTextNode(done ? t(done.mistakes === 0 ? 'letters.done_clean' : 'letters.done_errors', { n: done.mistakes }) : (l.n === firstUndone ? t('letters.next_up') : t('letters.todo'))));
         head.appendChild(status);
         row.appendChild(head);
-        row.appendChild(LettersUI.he('span', 'let-lesson-letters' + (l.n >= 10 ? ' is-rashi' : ''), lettersPreview(l.n)));
+        row.appendChild(LettersUI.he('span', 'let-lesson-letters' + (l.n >= 15 ? ' is-cursive' : (l.n >= 10 ? ' is-rashi' : '')), lettersPreview(l.n)));
         host.appendChild(row);
     });
 }
@@ -432,7 +473,7 @@ function lettersRender() {
     const bar = toolEl('letters-bar-fill');
     bar.style.width = Math.round(100 * (s.i + 1) / s.cards.length) + '%';
     const draw = {
-        intro: lettersDrawIntro, letter: lettersDrawLetter, vowel: lettersDrawVowel, rletter: lettersDrawRashiLetter, rpick: lettersDrawRashiPick, compare: lettersDrawCompare, find: lettersDrawFind,
+        intro: lettersDrawIntro, letter: lettersDrawLetter, vowel: lettersDrawVowel, rletter: lettersDrawRashiLetter, styles: lettersDrawStyles, rpick: lettersDrawRashiPick, compare: lettersDrawCompare, find: lettersDrawFind,
         sound: lettersDrawSound, odd: lettersDrawOdd, pairs: lettersDrawPairs, compose: lettersDrawCompose, read: lettersDrawRead
     }[card.kind];
     if (draw) draw(host, card);
@@ -483,11 +524,11 @@ function lettersDrawVowel(host, card) {
 
 // Les lettres (ou les voyelles) d'un groupe côte à côte, avec ce qui les distingue.
 function lettersDrawCompare(host, card) {
-    lettersAsk(host, card.syl ? 'letters.compare_ask_vowel' : (card.rashi ? 'letters.compare_ask_rashi' : 'letters.compare_ask'));
+    lettersAsk(host, card.syl ? 'letters.compare_ask_vowel' : 'letters.' + lettersScriptKey('compare_ask', card));
     const row = LettersUI.el('div', 'let-compare');
     card.items.forEach(item => {
         const cell = LettersUI.el('div', 'let-compare-cell');
-        cell.appendChild(LettersUI.he('span', 'let-big' + (card.rashi ? ' is-rashi' : ''), item.he));
+        cell.appendChild(LettersUI.he('span', 'let-big' + lettersScriptCls(card), item.he));
         cell.appendChild(LettersUI.el('strong', '', item.name));
         cell.appendChild(LettersUI.el('small', '', item.tip));
         row.appendChild(cell);
@@ -540,17 +581,17 @@ function lettersDrawSound(host, card) {
 }
 
 function lettersDrawOdd(host, card) {
-    lettersAsk(host, card.syl ? 'letters.odd_ask_syl' : (card.rashi ? 'letters.odd_ask_rashi' : 'letters.odd_ask'));
+    lettersAsk(host, card.syl ? 'letters.odd_ask_syl' : 'letters.' + lettersScriptKey('odd_ask', card));
     const grid = LettersUI.el('div');
     host.appendChild(grid);
     LettersUI.oddBoard(grid, {
-        cells: card.cells, index: card.index, retry: true, rashi: !!card.rashi, cls: card.syl ? '' : 'is-small',
+        cells: card.cells, index: card.index, retry: true, script: lettersScript(card), cls: card.syl ? '' : 'is-small',
         onPick: (i, right) => { if (right) lettersSolved(); else lettersMistake(); }
     });
 }
 
 function lettersDrawPairs(host, card) {
-    lettersAsk(host, card.syl ? 'letters.pairs_ask_syl' : (card.rashi ? 'letters.pairs_ask_rashi' : 'letters.pairs_ask'));
+    lettersAsk(host, card.syl ? 'letters.pairs_ask_syl' : 'letters.' + lettersScriptKey('pairs_ask', card));
     const grid = LettersUI.el('div');
     host.appendChild(grid);
     LettersUI.pairsBoard(grid, {
@@ -608,8 +649,8 @@ function lettersDrawCompose(host, card) {
 
 // Un mot : on le lit (ou on essaie), puis on voit sa lecture. Rien n'est noté : c'est l'occasion de s'exercer. En écriture Rachi, la lecture montre aussi le mot en lettres carrées.
 function lettersDrawRead(host, card) {
-    lettersAsk(host, card.rashi ? 'letters.read_ask_rashi' : 'letters.read_ask');
-    host.appendChild(LettersUI.he('p', 'let-word' + (card.rashi ? ' is-rashi' : ''), card.word.he));
+    lettersAsk(host, 'letters.' + lettersScriptKey('read_ask', card));
+    host.appendChild(LettersUI.he('p', 'let-word' + lettersScriptCls(card), card.word.he));
     const reveal = LettersUI.el('div', 'let-reveal hidden');
     if (card.rashi) reveal.appendChild(LettersUI.he('p', 'let-word let-word-square', card.word.he));
     reveal.appendChild(LettersUI.el('p', 'let-tr', LettersCore.wordTr(card.word, lettersRite())));
@@ -625,25 +666,41 @@ function lettersDrawRead(host, card) {
 // La fiche d'une lettre en écriture Rachi : la forme Rachi en grand, la lettre carrée à côté, son nom et sa lecture. Les deux lettres sont sur la MÊME LIGNE DE BASE (grille alignée sur la base) :
 // les deux polices n'ont pas les mêmes proportions, deux colonnes indépendantes les feraient flotter à des hauteurs différentes. Les légendes sont dessous, sur leur propre rangée.
 function lettersDrawRashiLetter(host, card) {
+    const script = card.cursive ? 'cursive' : 'rashi';
     const row = LettersUI.el('div', 'let-rashi-pair');
-    row.appendChild(LettersUI.he('span', 'let-big is-rashi', card.ch));
+    row.appendChild(LettersUI.he('span', 'let-big is-' + script, card.ch));
     row.appendChild(LettersUI.he('span', 'let-big', card.ch));
-    row.appendChild(LettersUI.el('small', 'let-rashi-caption', t('letters.rashi_form')));
+    row.appendChild(LettersUI.el('small', 'let-rashi-caption', t(card.cursive ? 'letters.cursive_form' : 'letters.rashi_form')));
     row.appendChild(LettersUI.el('small', 'let-rashi-caption', t('letters.square_form')));
     host.appendChild(row);
     host.appendChild(LettersUI.el('h3', 'let-name', card.name));
     host.appendChild(LettersUI.el('p', 'let-sound', card.tr ? t('letters.reads', { tr: card.tr }) : t('letters.no_sound')));
-    host.appendChild(LettersUI.el('p', 'let-note', card.note || t('letters.rashi_generic')));
+    host.appendChild(LettersUI.el('p', 'let-note', card.note || t(card.cursive ? 'letters.cursive_generic' : 'letters.rashi_generic')));
+}
+
+// « Chaque main écrit à sa façon » : le même mot dans les deux polices manuscrites proposées, côte à côte, et en lettres carrées pour comparer.
+function lettersDrawStyles(host, card) {
+    host.appendChild(LettersUI.el('p', 'let-text', t('letters.styles_text')));
+    const list = LettersUI.el('div', 'let-styles');
+    [['gveret', 'letters.cursive_font_gveret'], ['playpen', 'letters.cursive_font_playpen'], ['square', 'letters.square_form']].forEach(x => {
+        const row = LettersUI.el('div', 'let-styles-row');
+        row.appendChild(LettersUI.he('span', 'let-styles-word is-style-' + x[0], card.word));
+        row.appendChild(LettersUI.el('small', 'let-rashi-caption', t(x[1])));
+        list.appendChild(row);
+    });
+    host.appendChild(list);
+    host.appendChild(LettersUI.el('p', 'let-note', t('letters.styles_note')));
 }
 
 // D'une forme Rachi à la lettre carrée, ou l'inverse : quatre propositions.
 function lettersDrawRashiPick(host, card) {
     const toSquare = card.dir === 'toSquare';
-    lettersAsk(host, toSquare ? 'letters.rpick_square' : 'letters.rpick_rashi');
-    host.appendChild(LettersUI.he('p', 'let-big' + (toSquare ? ' is-rashi' : ''), card.shown));
+    const script = card.cursive ? 'cursive' : 'rashi';
+    lettersAsk(host, toSquare ? 'letters.rpick_square' : 'letters.rpick_' + script);
+    host.appendChild(LettersUI.he('p', 'let-big' + (toSquare ? ' is-' + script : ''), card.shown));
     const grid = LettersUI.el('div', 'let-choices');
     card.options.forEach(ch => {
-        const b = LettersUI.he('button', 'let-choice' + (toSquare ? '' : ' is-rashi'), ch);
+        const b = LettersUI.he('button', 'let-choice' + (toSquare ? '' : ' is-' + script), ch);
         b.type = 'button';
         b.onclick = () => {
             const right = ch === card.answer;

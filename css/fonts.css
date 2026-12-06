@@ -441,3 +441,23 @@
     src: url('../assets/fonts/torah/noto-rashi-hebrew-400.woff2') format('woff2');
     unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
 }
+
+/* Écriture manuscrite (cursive), cours « Lire l'hébreu », chapitre bonus (leçons 15 à 18). Police par défaut : « Gveret Levin » (AlefAlefAlef), fournie par Ruben, fichier woff2 tel qu'il l'a envoyé
+   (15 Ko ; voir assets/fonts/torah/LICENSE-gveret-levin.txt : la licence n'est pas précisée dans le fichier). Autre choix, dans l'écran « Lire l'hébreu » : Playpen Sans Hebrew, libre (SIL OFL,
+   LICENSE-playpen-sans-hebrew.txt), réduite à l'hébreu (33 Ko). */
+@font-face {
+    font-family: 'HX Gveret';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/torah/gveret-levin-400.woff2') format('woff2');
+    unicode-range: U+0020-0022, U+0027-003B, U+003D, U+003F, U+05B0-05C7, U+05D0-05EA, U+05F3-05F4;
+}
+@font-face {
+    font-family: 'HX Playpen';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/torah/playpen-sans-hebrew-400.woff2') format('woff2');
+    unicode-range: U+0020-0022, U+0027-003B, U+003D, U+003F, U+05D0-05EA, U+05F3-05F4;
+}

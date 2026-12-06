@@ -189,9 +189,13 @@
         { n: 11, chapter: 6, title: 'Traits et lettres finales', intro: 'Beaucoup de lettres, en Rachi, sont de simples traits : Vav, Zayin, Yod, et les finales qui descendent sous la ligne. Elles se ressemblent : on apprend à les distinguer.' },
         { n: 12, chapter: 6, title: 'Des lettres qui changent beaucoup', intro: 'Cinq lettres dont la forme Rachi est très éloignée de la forme carrée : on ne peut pas les deviner, il faut les reconnaître. Regardez-les bien.' },
         { n: 13, chapter: 6, title: 'Rondeurs et dernières lettres', intro: 'Les dernières lettres : les formes rondes (Samekh, Mem final), le Mem, le Kaf, le Pé, le Tsadi, et le Chin, très différent de la lettre carrée.' },
-        { n: 14, chapter: 7, title: 'Lire du Rachi', intro: 'On lit ! Des mots, puis des morceaux du tout début du commentaire de Rachi sur la Torah (Béréchit 1:1). Chaque mot est en écriture Rachi, sa lecture et sa traduction apparaissent ensuite, avec les lettres carrées pour vérifier.' }
+        { n: 14, chapter: 7, title: 'Lire du Rachi', intro: 'On lit ! Des mots, puis des morceaux du tout début du commentaire de Rachi sur la Torah (Béréchit 1:1). Chaque mot est en écriture Rachi, sa lecture et sa traduction apparaissent ensuite, avec les lettres carrées pour vérifier.' },
+        { n: 15, chapter: 8, title: 'Découvrir l\'écriture manuscrite', intro: 'Pour lire un mot écrit à la main (un message, une liste de courses, un cahier d\'école), on utilise l\'écriture cursive : les mêmes lettres, mais penchées et dessinées d\'un trait. Ce sont les mêmes sons, et il n\'y a pas de voyelles. Contrairement à l\'imprimé, chaque main écrit un peu à sa façon : l\'important est de reconnaître la forme générale de chaque lettre. Neuf lettres pour commencer, faciles à repérer : des traits et des boucles.' },
+        { n: 16, chapter: 8, title: 'Courbes et crochets', intro: 'Neuf lettres de plus, aux formes courbes. Plusieurs se ressemblent au premier regard : regardez bien chacune, puis retrouvez-la dans les exercices.' },
+        { n: 17, chapter: 8, title: 'Des lettres qui changent beaucoup', intro: 'Les neuf dernières lettres, avec les finales Pé et Tsadi. Plusieurs sont très éloignées de la forme carrée : on ne peut pas les deviner, il faut les reconnaître.' },
+        { n: 18, chapter: 9, title: 'Lire en écriture manuscrite', intro: 'On lit ! Des mots, puis des formules de la vie de tous les jours : « Chabbat chalom », « Chana tova »… Chaque mot est en écriture manuscrite ; sa lecture et sa traduction apparaissent ensuite, avec les lettres carrées pour vérifier.' }
     ];
-    var CHAPTERS = 7;
+    var CHAPTERS = 9;
 
     function lesson(n) { return LESSONS[n - 1] || null; }
     function lettersOf(n) { return LETTERS.filter(function (l) { return l.lesson === n; }); }
@@ -334,6 +338,70 @@
     ];
     function rashiWordsOf(n) { return RASHI_WORDS.filter(function (w) { return w.lesson === n; }); }
 
+    // --- L'écriture manuscrite (cursive) -----------------------------------------------------------------------------------------------------------
+    // Chapitre bonus, après Rachi (leçons 15 à 18) : les mêmes lettres, écrites à la main (l'écriture cursive israélienne). Même principe que l'écriture Rachi : chaque lettre est donnée par sa
+    // forme CARRÉE (ch), sans voyelles ; `note` : ce qu'on voit sur la forme, seulement quand c'est sûr (relevé sur le dessin des deux polices proposées, Gveret Levin et Playpen Sans Hebrew).
+    var CURSIVE = [
+        { ch: 'ו', lesson: 15, note: 'Un petit trait.' },
+        { ch: 'ז', lesson: 15, note: 'Une petite forme courbe, plus large que le Vav.' },
+        { ch: 'י', lesson: 15, note: 'Une petite virgule en haut de la ligne.' },
+        { ch: 'ן', lesson: 15, note: 'Un long trait, qui descend sous la ligne.' },
+        { ch: 'ך', lesson: 15, note: 'Un trait courbe, qui descend sous la ligne.' },
+        { ch: 'ל', lesson: 15, note: 'Une longue courbe : la plus haute des lettres.' },
+        { ch: 'ק', lesson: 15, note: 'Une jambe descend sous la ligne.' },
+        { ch: 'ס', lesson: 15, note: 'Un rond fermé.' },
+        { ch: 'ם', lesson: 15, note: 'Une boucle fermée, avec une petite queue.' },
+        { ch: 'ב', lesson: 16 }, { ch: 'ג', lesson: 16 }, { ch: 'ד', lesson: 16 }, { ch: 'ה', lesson: 16 }, { ch: 'ח', lesson: 16 },
+        { ch: 'ט', lesson: 16 }, { ch: 'נ', lesson: 16 }, { ch: 'ר', lesson: 16 }, { ch: 'ת', lesson: 16 },
+        { ch: 'א', lesson: 17 }, { ch: 'כ', lesson: 17 }, { ch: 'מ', lesson: 17 }, { ch: 'ע', lesson: 17 }, { ch: 'פ', lesson: 17 },
+        { ch: 'ף', lesson: 17, note: 'Elle descend sous la ligne.' }, { ch: 'צ', lesson: 17 },
+        { ch: 'ץ', lesson: 17, note: 'Elle descend sous la ligne.' }, { ch: 'ש', lesson: 17 }
+    ];
+    var BY_CURSIVE = {};
+    CURSIVE.forEach(function (r) { BY_CURSIVE[r.ch] = r; });
+    function cursiveOf(n) { return CURSIVE.filter(function (r) { return r.lesson === n; }); }
+    function cursiveUpTo(n) { return CURSIVE.filter(function (r) { return r.lesson <= n; }); }
+
+    var CURSIVE_GROUPS = [
+        { id: 'vzn', letters: ['ו', 'ז', 'ן'], tips: { 'ו': 'un petit trait', 'ז': 'une petite forme courbe, plus large que le Vav', 'ן': 'un long trait, qui descend sous la ligne' } },
+        { id: 'sm', letters: ['ס', 'ם'], tips: { 'ס': 'un rond fermé', 'ם': 'une boucle fermée, avec une petite queue' } },
+        { id: 'ht', letters: ['ח', 'ת'], tips: { 'ח': 'une arche', 'ת': 'une arche, avec un pied qui part vers la gauche' } }
+    ];
+
+    // Des mots en écriture manuscrite (sans voyelles) : `lesson` est la première leçon où toutes leurs lettres sont connues. À la leçon 18 : des formules de tous les jours.
+    var CURSIVE_WORDS = [
+        { he: 'קל', tr: 'kal', fr: 'léger', lesson: 15 }, { he: 'קול', tr: 'kol', fr: 'voix', lesson: 15 }, { he: 'סוס', tr: 'sous', fr: 'cheval', lesson: 15 },
+        { he: 'ים', tr: 'yam', fr: 'mer', lesson: 15 }, { he: 'יום', tr: 'yom', fr: 'jour', lesson: 15 }, { he: 'סיום', tr: 'siyoum', fr: 'fin, achèvement (d\'un livre étudié)', lesson: 15 },
+        { he: 'דג', tr: 'dag', fr: 'poisson', lesson: 16 }, { he: 'הר', tr: 'har', fr: 'montagne', lesson: 16 }, { he: 'בית', tr: 'bayit', trAsh: 'bayis', fr: 'maison', lesson: 16 },
+        { he: 'טוב', tr: 'tov', fr: 'bon', lesson: 16 }, { he: 'נר', tr: 'ner', fr: 'bougie', lesson: 16 }, { he: 'חג', tr: '\'hag', fr: 'fête', lesson: 16 },
+        { he: 'תורה', tr: 'tora', trAsh: 'toro', fr: 'Torah', lesson: 16 }, { he: 'דרך', tr: 'dérèkh', fr: 'chemin', lesson: 16 }, { he: 'גדול', tr: 'gadol', trAsh: 'godol', fr: 'grand', lesson: 16 },
+        { he: 'ילד', tr: 'yéled', fr: 'enfant', lesson: 16 },
+        { he: 'אב', tr: 'av', fr: 'père', lesson: 17 }, { he: 'אור', tr: 'or', fr: 'lumière', lesson: 17 }, { he: 'ארץ', tr: 'érèts', fr: 'terre', lesson: 17 },
+        { he: 'עץ', tr: 'ets', fr: 'arbre', lesson: 17 }, { he: 'כסף', tr: 'késef', fr: 'argent', lesson: 17 }, { he: 'ספר', tr: 'séfèr', fr: 'livre', lesson: 17 },
+        { he: 'פסח', tr: 'Péssa\'h', fr: 'Pessah', lesson: 17 }, { he: 'מלך', tr: 'mélèkh', fr: 'roi', lesson: 17 }, { he: 'שלום', tr: 'chalom', trAsh: 'cholom', fr: 'paix, bonjour', lesson: 17 },
+        { he: 'שבת', tr: 'Chabbat', trAsh: 'Chabbos', fr: 'le Chabbat', lesson: 17 }, { he: 'משה', tr: 'Moché', fr: 'Moïse', lesson: 17 }, { he: 'צום', tr: 'tsom', fr: 'jeûne', lesson: 17 },
+        { he: 'שבת שלום', tr: 'Chabbat chalom', trAsh: 'Chabbos cholom', fr: 'bon Chabbat', lesson: 18 },
+        { he: 'שנה טובה', tr: 'chana tova', trAsh: 'chono tovo', fr: 'bonne année', lesson: 18 },
+        { he: 'חג שמח', tr: '\'hag saméa\'h', trAsh: '\'hag soméa\'h', fr: 'bonne fête', lesson: 18 },
+        { he: 'תודה רבה', tr: 'toda raba', trAsh: 'todo robo', fr: 'merci beaucoup', lesson: 18 },
+        { he: 'בוקר טוב', tr: 'boker tov', fr: 'bonjour (le matin)', lesson: 18 },
+        { he: 'ערב טוב', tr: 'érev tov', fr: 'bonsoir', lesson: 18 },
+        { he: 'מזל טוב', tr: 'mazal tov', trAsh: 'mazel tov', fr: 'félicitations', lesson: 18 },
+        { he: 'בבקשה', tr: 'bévakacha', fr: 's\'il vous plaît', lesson: 18 },
+        { he: 'ירושלים', tr: 'Yérouchalaïm', fr: 'Jérusalem', lesson: 18 },
+        { he: 'ישראל', tr: 'Yisraël', trAsh: 'Yisroël', fr: 'Israël', lesson: 18 }
+    ];
+    function cursiveWordsOf(n) { return CURSIVE_WORDS.filter(function (w) { return w.lesson === n; }); }
+
+    // Les deux écritures « à lettres différentes » du cours, décrites pour générer leurs cartes : Rachi (leçons 10 à 14) et la cursive (leçons 15 à 18).
+    var SCRIPT_RASHI = { id: 'rashi', letters: RASHI, by: BY_RASHI, groups: RASHI_GROUPS, words: RASHI_WORDS, lastLetterLesson: 13, readingLesson: 14 };
+    var SCRIPT_CURSIVE = { id: 'cursive', letters: CURSIVE, by: BY_CURSIVE, groups: CURSIVE_GROUPS, words: CURSIVE_WORDS, lastLetterLesson: 17, readingLesson: 18 };
+    function scriptOf(n) { return n >= 15 ? SCRIPT_CURSIVE : SCRIPT_RASHI; }
+
+    // La police de l'écriture manuscrite (réglage de l'écran « Lire l'hébreu ») : Gveret Levin par défaut, ou Playpen Sans Hebrew.
+    var CURSIVE_FONTS = ['gveret', 'playpen'];
+    function normalizeCursiveFont(value) { return CURSIVE_FONTS.indexOf(value) >= 0 ? value : 'gveret'; }
+
     // --- Les cartes d'une leçon ------------------------------------------------------------------------------------------------------------------
     // Une carte : { kind, … }. Les cartes à réponse ont `options` (les lettres ou les sons proposés), `answer` (la bonne) ; elles se refont jusqu'à la bonne réponse.
     //   intro   { text }
@@ -466,47 +534,59 @@
         return cards;
     }
 
-    // Les leçons Rachi (10 à 14) : une fiche par lettre (la forme Rachi en grand, la forme carrée à côté), les formes qui se ressemblent, puis des exercices dans les deux sens
-    // (reconnaître la lettre carrée d'une forme Rachi, et l'inverse), l'intrus, les paires, et la lecture de mots en Rachi.
+    // Les leçons d'une autre écriture (Rachi : 10 à 14 ; manuscrite : 15 à 18) : une fiche par lettre (la forme en grand, la forme carrée à côté), les formes qui se ressemblent, puis des
+    // exercices dans les deux sens (reconnaître la lettre carrée d'une forme, et l'inverse), l'intrus, les paires, et la lecture de mots. Toutes ces cartes portent `rashi: true` (« autre
+    // écriture ») ; celles de l'écriture manuscrite portent en plus `cursive: true`.
     function rashiCards(n, rite, rng) {
+        var S = scriptOf(n);
+        var cursive = S === SCRIPT_CURSIVE;
         var cards = [{ kind: 'intro', text: lesson(n).intro }];
-        var mine = rashiOf(n);
-        var pool = rashiUpTo(Math.min(n, 13));
+        var first = S.letters[0].lesson;
+        var mine = S.letters.filter(function (r) { return r.lesson === n; });
+        var pool = S.letters.filter(function (r) { return r.lesson <= Math.min(n, S.lastLetterLesson); });
+        var reading = n === S.readingLesson;
+        function mark(card) { card.rashi = true; if (cursive) card.cursive = true; return card; }
+        // La première leçon de l'écriture manuscrite montre d'abord que chaque main écrit à sa façon : le même mot dans les deux polices proposées.
+        if (cursive && n === first) cards.push({ kind: 'styles', word: 'שלום' });
         mine.forEach(function (r) {
             var sq = squareOf(r.ch);
-            cards.push({ kind: 'rletter', ch: r.ch, name: nameOf(sq, rite), tr: soundOf(sq, rite), note: r.note || '' });
+            cards.push({ kind: 'rletter', cursive: cursive, ch: r.ch, name: nameOf(sq, rite), tr: soundOf(sq, rite), note: r.note || '' });
         });
-        RASHI_GROUPS.filter(function (g) { return rgroupLesson(g) === n; }).forEach(function (g) {
-            cards.push({ kind: 'compare', rashi: true, items: g.letters.map(function (ch) { return { he: ch, name: nameOf(squareOf(ch), rite), tip: g.tips[ch] }; }) });
+        S.groups.filter(function (g) { return rgroupOf(S, g) === n; }).forEach(function (g) {
+            cards.push(mark({ kind: 'compare', items: g.letters.map(function (ch) { return { he: ch, name: nameOf(squareOf(ch), rite), tip: g.tips[ch] }; }) }));
         });
         var targets = Quiz.shuffle(mine.length ? mine : pool, rng);
-        // Deux sens : d'une forme Rachi vers la lettre carrée, puis de la lettre carrée vers la forme Rachi. Les propositions sont de préférence des formes qui se ressemblent.
-        targets.slice(0, 3).forEach(function (r, i) { cards.push(rpickCard(pool, r.ch, i % 2 === 0 ? 'toSquare' : 'toRashi', rng)); });
-        targets.slice(3, 5).forEach(function (r, i) { cards.push(rpickCard(pool, r.ch, i % 2 === 0 ? 'toRashi' : 'toSquare', rng)); });
-        var groups = RASHI_GROUPS.filter(function (g) { return rgroupLesson(g) <= n && (n >= 13 || g.letters.some(function (c) { return BY_RASHI[c].lesson === n; })); });
+        // Deux sens : d'une forme vers la lettre carrée, puis de la lettre carrée vers la forme. Les propositions sont de préférence des formes qui se ressemblent.
+        targets.slice(0, 3).forEach(function (r, i) { cards.push(rpickCard(S, pool, r.ch, i % 2 === 0 ? 'toSquare' : 'toRashi', rng)); });
+        targets.slice(3, 5).forEach(function (r, i) { cards.push(rpickCard(S, pool, r.ch, i % 2 === 0 ? 'toRashi' : 'toSquare', rng)); });
+        var groups = S.groups.filter(function (g) { return rgroupOf(S, g) <= n && (n >= S.lastLetterLesson || g.letters.some(function (c) { return S.by[c].lesson === n; })); });
         Quiz.shuffle(groups, rng).slice(0, 2).forEach(function (g) {
             var pair = Quiz.shuffle(g.letters, rng);
             var grid = oddCells(pair[0], pair[1], 6, rng);
-            cards.push({ kind: 'odd', rashi: true, base: pair[0], odd: pair[1], cells: grid.cells, index: grid.index, group: g.id });
+            cards.push(mark({ kind: 'odd', base: pair[0], odd: pair[1], cells: grid.cells, index: grid.index, group: g.id }));
         });
-        if (n < 14) cards.push({ kind: 'pairs', rashi: true, items: rashiItems(Quiz.shuffle(mine.length >= PAIRS_SIZE ? mine : pool, rng).slice(0, PAIRS_SIZE).map(function (r) { return r.ch; })) });
-        else cards.push({ kind: 'pairs', rashi: true, items: rashiItems(Quiz.shuffle(RASHI, rng).slice(0, PAIRS_SIZE).map(function (r) { return r.ch; })) });
-        Quiz.shuffle(rashiWordsOf(n), rng).slice(0, n === 14 ? 6 : 4).forEach(function (w) { cards.push({ kind: 'read', rashi: true, word: w }); });
+        var pairSource = reading ? S.letters : (mine.length >= PAIRS_SIZE ? mine : pool);
+        cards.push(mark({ kind: 'pairs', items: rashiItems(Quiz.shuffle(pairSource, rng).slice(0, PAIRS_SIZE).map(function (r) { return r.ch; }), cursive) }));
+        Quiz.shuffle(S.words.filter(function (w) { return w.lesson === n; }), rng).slice(0, reading ? 6 : 4).forEach(function (w) { cards.push(mark({ kind: 'read', word: w })); });
         return cards;
     }
+    // La leçon où un groupe de formes est entièrement vu.
+    function rgroupOf(S, g) { return Math.max.apply(null, g.letters.map(function (c) { return S.by[c].lesson; })); }
 
     // « Quelle est cette forme en lettre carrée ? » (dir 'toSquare') ou l'inverse (dir 'toRashi') : quatre propositions, dont des formes voisines (celles du groupe, s'il y en a un).
-    function rpickCard(pool, ch, dir, rng) {
+    function rpickCard(S, pool, ch, dir, rng) {
         var mates = [];
-        RASHI_GROUPS.forEach(function (g) { if (g.letters.indexOf(ch) >= 0) g.letters.forEach(function (c) { if (c !== ch && mates.indexOf(c) < 0 && BY_RASHI[c] && pool.some(function (p) { return p.ch === c; })) mates.push(c); }); });
+        S.groups.forEach(function (g) { if (g.letters.indexOf(ch) >= 0) g.letters.forEach(function (c) { if (c !== ch && mates.indexOf(c) < 0 && S.by[c] && pool.some(function (p) { return p.ch === c; })) mates.push(c); }); });
         var others = Quiz.shuffle(pool.map(function (r) { return r.ch; }).filter(function (c) { return c !== ch && mates.indexOf(c) < 0; }), rng);
         var wrong = Quiz.shuffle(mates, rng).concat(others).slice(0, 3);
-        return { kind: 'rpick', dir: dir, shown: ch, answer: ch, options: Quiz.shuffle(wrong.concat(ch), rng) };
+        var card = { kind: 'rpick', dir: dir, shown: ch, answer: ch, options: Quiz.shuffle(wrong.concat(ch), rng) };
+        if (S === SCRIPT_CURSIVE) card.cursive = true;
+        return card;
     }
 
-    // Les paires de la forme Rachi et de la forme carrée.
-    function rashiItems(chars) {
-        return chars.map(function (ch) { return { id: ch, he: ch, label: ch, rashi: true, labelHe: true }; });
+    // Les paires de la forme (Rachi ou manuscrite) et de la forme carrée.
+    function rashiItems(chars, cursive) {
+        return chars.map(function (ch) { var it = { id: ch, he: ch, label: ch, rashi: true, labelHe: true }; if (cursive) it.cursive = true; return it; });
     }
 
     // Écrire une syllabe : choisir sa consonne parmi quatre, sa voyelle parmi quatre. Bonne réponse : la bonne consonne, et une voyelle qui se lit pareil (Patah et Kamats se lisent
@@ -766,7 +846,7 @@
     function pairTiles(items, rng) {
         var tiles = [];
         items.forEach(function (it) {
-            tiles.push({ id: it.id, side: 'letter', text: it.he, rashi: !!it.rashi });
+            tiles.push({ id: it.id, side: 'letter', text: it.he, rashi: !!it.rashi, cursive: !!it.cursive });
             tiles.push({ id: it.id, side: 'name', text: it.label, hebrew: !!it.labelHe });
         });
         return Quiz.shuffle(tiles, rng);
@@ -774,7 +854,7 @@
 
     return {
         LETTERS: LETTERS, GROUPS: GROUPS, WORDS: WORDS, LESSONS: LESSONS, CHAPTERS: CHAPTERS, LEVELS: LEVELS, MODES: MODES, ROUNDS: Quiz.ROUNDS, POINTS: Quiz.POINTS,
-        VOWELS: VOWELS, VOWEL_GROUPS: VOWEL_GROUPS, SYL_CONSONANTS: SYL_CONSONANTS, RASHI: RASHI, RASHI_GROUPS: RASHI_GROUPS, RASHI_WORDS: RASHI_WORDS,
+        VOWELS: VOWELS, VOWEL_GROUPS: VOWEL_GROUPS, SYL_CONSONANTS: SYL_CONSONANTS, RASHI: RASHI, RASHI_GROUPS: RASHI_GROUPS, RASHI_WORDS: RASHI_WORDS, CURSIVE: CURSIVE, CURSIVE_GROUPS: CURSIVE_GROUPS, CURSIVE_WORDS: CURSIVE_WORDS, cursiveOf: cursiveOf, cursiveUpTo: cursiveUpTo, cursiveWordsOf: cursiveWordsOf, CURSIVE_FONTS: CURSIVE_FONTS, normalizeCursiveFont: normalizeCursiveFont,
         PAIRS_SIZE: PAIRS_SIZE, PAIRS_MAX_ERRORS: PAIRS_MAX_ERRORS, ODD_SIZE: ODD_SIZE, HUNT_TARGETS: HUNT_TARGETS, HUNT_MAX_ERRORS: HUNT_MAX_ERRORS, KEYBOARD: KEYBOARD, SYLLABLE_WORDS: SYLLABLE_WORDS,
         byChar: byChar, nameOf: nameOf, soundOf: soundOf, wordTr: wordTr, vowel: vowel, vowelSound: vowelSound, syllable: syllable, lesson: lesson, lettersOf: lettersOf, lettersUpTo: lettersUpTo, wordsOf: wordsOf,
         groupsOf: groupsOf, groupsWithin: groupsWithin, vowelsOf: vowelsOf, vowelsUpTo: vowelsUpTo, rashiOf: rashiOf, rashiUpTo: rashiUpTo, squareOf: squareOf, rashiWordsOf: rashiWordsOf,
