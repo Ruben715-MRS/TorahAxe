@@ -98,13 +98,8 @@ function sprRender() {
 function sprRenderTabs() {
     const box = toolEl('tool-lect-tabs');
     toolClear(box);
-    [{ id: 'all', label: t('tools.lect_all') }].concat(sprData.groups.map(g => ({ id: g.id, label: g.short || g.fr }))).forEach(tab => {
-        const b = sprEl('button', 'tool-history-chip', tab.label);
-        b.type = 'button';
-        b.setAttribute('aria-pressed', String(sprGroup === tab.id));
-        b.onclick = () => { sprGroup = tab.id; sprRender(); };
-        box.appendChild(b);
-    });
+    const tabs = [{ id: 'all', label: t('tools.lect_all') }].concat(sprData.groups.map(g => ({ id: g.id, label: g.short || g.fr })));
+    toolTabs(box, tabs, sprGroup, id => { sprGroup = id; sprRender(); });
 }
 
 const SPR_MERGED = {

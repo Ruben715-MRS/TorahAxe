@@ -49,14 +49,7 @@ function mesBadge(level) {
 function mesRender() {
     const tabs = toolEl('tool-mes-tabs');
     toolClear(tabs);
-    MES_TABS.forEach(id => {
-        const btn = mesNode('button', 'tool-history-chip', t('tools.mes_tab_' + id));
-        btn.type = 'button';
-        btn.id = 'tool-mes-tab-' + id;
-        btn.setAttribute('aria-pressed', id === mesTab ? 'true' : 'false');
-        btn.onclick = () => mesPick(id);
-        tabs.appendChild(btn);
-    });
+    toolTabs(tabs, MES_TABS.map(id => ({ id: id, label: t('tools.mes_tab_' + id), btnId: 'tool-mes-tab-' + id })), mesTab, mesPick);
     const body = toolEl('tool-mes-body');
     toolClear(body);
     body.appendChild(mesNode('p', 'tool-small', t('tools.mes_lead_' + mesTab)));

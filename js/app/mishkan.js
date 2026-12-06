@@ -58,22 +58,27 @@ function mknRoot(viewBox, label) {
     return svg;
 }
 
+// Une ligne de légende : le numéro du dessin dans un rond (s'il y en a un), puis le nom.
+function mknLegendBtn(num, label) {
+    const btn = mknEl('button', 'mkn-legend-btn');
+    if (num !== null) {
+        const n = mknEl('span', 'mkn-legend-num', String(num));
+        n.setAttribute('aria-hidden', 'true');
+        btn.appendChild(n);
+    }
+    btn.appendChild(mknEl('span', '', label));
+    if (num !== null) btn.setAttribute('aria-label', num + ' · ' + label);
+    return btn;
+}
+
 function mknNum(n) { return n.toLocaleString((typeof i18n !== 'undefined' && i18n.currentLang) || 'fr', { maximumFractionDigits: 2 }); }
 
 // --- Écran --------------------------------------------------------------------------------------------------------------
 function toolMishkanInit() {
     const tabs = toolEl('tool-mkn-tabs');
     toolClear(tabs);
-    MKN_TABS.forEach(tab => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'tool-history-chip';
-        btn.id = 'tool-mkn-tab-' + tab.id;
-        btn.setAttribute('aria-pressed', tab.id === mknTab ? 'true' : 'false');
-        btn.textContent = tab.icon + ' ' + t('tools.mkn_tab_' + tab.id);
-        btn.onclick = () => { mknTab = tab.id; mknSelected = null; toolMishkanInit(); };
-        tabs.appendChild(btn);
-    });
+    toolTabs(tabs, MKN_TABS.map(tab => ({ id: tab.id, icon: tab.icon, label: t('tools.mkn_tab_' + tab.id), btnId: 'tool-mkn-tab-' + tab.id })),
+        mknTab, id => { mknTab = id; mknSelected = null; toolMishkanInit(); });
     mknRender();
 }
 
@@ -141,26 +146,20 @@ function mknOpinionControl(parent, onChange) {
 // =========================================================================
 function mknPlanTab(body) {
     const panel = mknEl('section', 'tool-panel');
-    const views = mknEl('div', 'tool-history-chips');
+    const views = mknEl('div');
     views.setAttribute('role', 'group');
     views.setAttribute('aria-label', t('tools.mkn_view_aria'));
-    ['court', 'tabernacle', 'camp'].forEach(v => {
-        const btn = mknEl('button', 'tool-history-chip', t('tools.mkn_view_' + v));
-        btn.type = 'button';
-        btn.id = 'tool-mkn-view-' + v;
-        btn.setAttribute('aria-pressed', mknView === v ? 'true' : 'false');
-        btn.onclick = () => { mknView = v; mknSelected = null; mknRender(); };
-        views.appendChild(btn);
-    });
+    toolSubTabs(views, ['court', 'tabernacle', 'camp'].map(v => ({ id: v, label: t('tools.mkn_view_' + v), btnId: 'tool-mkn-view-' + v })),
+        mknView, v => { mknView = v; mknSelected = null; mknRender(); });
     panel.appendChild(views);
     mknPara(panel, t('tools.mkn_plan_note_' + mknView));
     panel.appendChild(mknPlanSvg(mknView));
-    // La légende : des boutons (accessibles au clavier et assez grands au doigt) qui doublent les éléments du dessin.
+    // La légende : une liste de boutons (accessibles au clavier et assez grands au doigt) qui doublent les éléments du dessin.
     const legend = mknEl('div', 'mkn-legend');
     const legendIds = mknView === 'camp' ? MKN_CAMP_ORDER : MKN_NUMBERS[mknView];
     legendIds.forEach((id, i) => {
         const label = mknView === 'camp' ? mknCampName(id) : MishkanCore.ITEMS[id].fr;
-        const btn = mknEl('button', 'mkn-legend-btn', (mknView === 'camp' ? '' : (i + 1) + ' · ') + label);
+        const btn = mknLegendBtn(mknView === 'camp' ? null : i + 1, label);
         btn.type = 'button';
         btn.dataset.id = id;
         btn.setAttribute('aria-pressed', mknSelected === id ? 'true' : 'false');
@@ -659,17 +658,11 @@ function mknLayersSvg() {
 function mknCohenTab(body) {
     const M = MishkanCore;
     const panel = mknEl('section', 'tool-panel');
-    const modes = mknEl('div', 'tool-history-chips');
+    const modes = mknEl('div');
     modes.setAttribute('role', 'group');
     modes.setAttribute('aria-label', t('tools.mkn_who_aria'));
-    ['all', 'high', 'kippur'].forEach(w => {
-        const btn = mknEl('button', 'tool-history-chip', t('tools.mkn_who_' + w));
-        btn.type = 'button';
-        btn.id = 'tool-mkn-who-' + w;
-        btn.setAttribute('aria-pressed', mknWho === w ? 'true' : 'false');
-        btn.onclick = () => { mknWho = w; mknSelected = null; mknRender(); };
-        modes.appendChild(btn);
-    });
+    toolSubTabs(modes, ['all', 'high', 'kippur'].map(w => ({ id: w, label: t('tools.mkn_who_' + w), btnId: 'tool-mkn-who-' + w })),
+        mknWho, w => { mknWho = w; mknSelected = null; mknRender(); });
     panel.appendChild(modes);
     mknPara(panel, t('tools.mkn_who_note_' + mknWho));
     panel.appendChild(mknFigureSvg());
@@ -677,7 +670,7 @@ function mknCohenTab(body) {
     const list = mknGarmentsOf(mknWho);
     const legend = mknEl('div', 'mkn-legend');
     list.forEach((g, i) => {
-        const btn = mknEl('button', 'mkn-legend-btn', (i + 1) + ' · ' + mknGarmentName(g));
+        const btn = mknLegendBtn(i + 1, mknGarmentName(g));
         btn.type = 'button';
         btn.dataset.id = g.id;
         btn.setAttribute('aria-pressed', mknSelected === g.id ? 'true' : 'false');
@@ -750,17 +743,11 @@ const MKN_ZOOMS = {
         const M = MishkanCore;
         const wrap = mknEl('div', 'mkn-tsits');
         // Le choix de la disposition : deux lignes (le Nom en haut) ou une seule ligne.
-        const views = mknEl('div', 'tool-history-chips');
+        const views = mknEl('div');
         views.setAttribute('role', 'group');
         views.setAttribute('aria-label', t('tools.mkn_tsits_view_aria'));
-        M.TSITS.views.forEach(v => {
-            const btn = mknEl('button', 'tool-history-chip', t('tools.mkn_tsits_view_' + v));
-            btn.type = 'button';
-            btn.id = 'tool-mkn-tsits-' + v;
-            btn.setAttribute('aria-pressed', mknTsitsView === v ? 'true' : 'false');
-            btn.onclick = () => { mknTsitsView = v; mknSelectGarment('tsits'); };
-            views.appendChild(btn);
-        });
+        toolSubTabs(views, M.TSITS.views.map(v => ({ id: v, label: t('tools.mkn_tsits_view_' + v), btnId: 'tool-mkn-tsits-' + v })),
+            mknTsitsView, v => { mknTsitsView = v; mknSelectGarment('tsits'); });
         wrap.appendChild(views);
         const svg = mknRoot('0 0 236 104', t('tools.mkn_zoom_tsits_title'));
         svg.classList.add('is-zoom');
@@ -995,7 +982,7 @@ function mknKetoretSpices(K) {
         mknFillSheet(sheet, { fr: sp.fr, he: sp.he, ref: 'Kéritot 6a', text: sp.identification, facts: facts });
     };
     K.byWeight().forEach(sp => {
-        const btn = mknEl('button', 'mkn-legend-btn', sp.fr + ' (' + sp.he + ') · ' + sp.maneh);
+        const btn = mknLegendBtn(null, sp.fr + ' (' + sp.he + ') · ' + sp.maneh);
         btn.type = 'button';
         btn.dataset.id = sp.id;
         btn.setAttribute('aria-pressed', 'false');
@@ -1156,7 +1143,7 @@ function mknHolinessPanel() {
     panel.appendChild(mknTemplePlanSvg(pick));
     mknPara(panel, t('tools.mkn_holy_plan_note'));
     M.HOLINESS.forEach((h, i) => {
-        const btn = mknEl('button', 'mkn-legend-btn', (i + 1) + ' · ' + h.fr);
+        const btn = mknLegendBtn(i + 1, h.fr);
         btn.type = 'button';
         btn.dataset.id = h.id;
         btn.setAttribute('aria-pressed', mknHoliness === h.id ? 'true' : 'false');

@@ -70,12 +70,7 @@ function tsaList(lines, className) {
 function tsaRender() {
     const tabs = toolEl('tool-tsaraat-tabs');
     toolClear(tabs);
-    TSA_TABS.forEach(id => {
-        const btn = tsaButton('tool-history-chip', t('tools.tsaraat_tab_' + id), () => tsaPick(id));
-        btn.id = 'tool-tsaraat-tab-' + id;
-        btn.setAttribute('aria-pressed', id === tsaTab ? 'true' : 'false');
-        tabs.appendChild(btn);
-    });
+    toolTabs(tabs, TSA_TABS.map(id => ({ id: id, label: t('tools.tsaraat_tab_' + id), btnId: 'tool-tsaraat-tab-' + id })), tsaTab, tsaPick);
     const body = toolEl('tool-tsaraat-body');
     toolClear(body);
     body.appendChild(tsaNode('p', 'tool-small', t('tools.tsaraat_lead_' + tsaTab)));
