@@ -119,7 +119,8 @@ const QuizUI = (function () {
             prog.id = p + '-over-progress';
             $(p + '-over-text').insertAdjacentElement('afterend', prog);
         }
-        prog.textContent = [progressText, gain].filter(Boolean).join(' · ');
+        // « Défi du jour enregistré. · +20 points » : le point final d'une phrase suivie du résumé est retiré.
+        prog.textContent = gain && progressText ? String(progressText).replace(/\.\s*$/, '') + ' · ' + gain : [progressText, gain].filter(Boolean).join(' · ');
     }
 
     // La barre de progression des jeux à mémoire (« 47 mots sur 107 maîtrisés »).
