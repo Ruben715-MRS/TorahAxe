@@ -18,9 +18,13 @@ function showScreen(screenId, direction) {
         const compass = document.getElementById('screen-tool-kotel');
         if (compass && !compass.classList.contains('hidden')) kotelStopSensor();
     }
+    // La recherche globale (js/app/global-search.js) se ferme vraiment : simplement masquée (un widget ou une notification touchés pendant qu'elle était
+    // ouverte), elle restait « ouverte » pour son code et la loupe ne répondait plus.
+    if (typeof gsEl !== 'undefined' && gsEl && typeof closeGlobalSearch === 'function') closeGlobalSearch();
     document.querySelectorAll('body > div').forEach(div => {
-        // Les Réglages et la barre « Simulation activée » (js/app/simulation.js) ne sont pas des écrans : ils restent là.
-        if (div.id !== 'modal-settings' && div.id !== 'sim-bar') div.classList.add('hidden');
+        // Les Réglages et la barre « Simulation activée » (js/app/simulation.js) ne sont pas des écrans : ils restent là. Les fenêtres posées
+        // par-dessus l'app (fiche d'accueil, « Nouvelle mise à jour ») non plus : masquées, elles ne se seraient plus jamais montrées.
+        if (div.id !== 'modal-settings' && div.id !== 'sim-bar' && !div.classList.contains('first-profile-overlay')) div.classList.add('hidden');
     });
     // Sages et Hassidout partagent le même code (js/app/transmission.js) : en revenant sur l'un par « Retour », il reprend ses propres éléments.
     if (typeof trUseScreen === 'function') trUseScreen(screenId);
