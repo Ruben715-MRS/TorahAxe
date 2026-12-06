@@ -17720,6 +17720,8 @@ body[data-view-profile="religieux"] .league-btn {
 .tanakh-cycle-title { display: block; margin-bottom: 2px; }
 .tanakh-cycle-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
 .tanakh-haftara-chips { margin: 4px 0; }
+.tanakh-week-haftara-row { margin-top: 12px; }
+.tanakh-week-haftara-row .tanakh-haftara-chips { margin: 0; }
 .tanakh-week { margin-top: 6px; }
 .tanakh-week summary { cursor: pointer; font-weight: 600; }
 .tanakh-week-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; }

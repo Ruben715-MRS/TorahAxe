@@ -1285,9 +1285,12 @@ function tanakhRenderWeek() {
         day.onclick = () => tanakhGoParasha(info.indices[0], dayAliyah);
         result.appendChild(day);
         if (info.haftara) {
-            result.appendChild(tanakhCycleNode('strong', 'tanakh-week-haftara', t('tools.tanakh_haftara') + ' '));
+            // Sur sa propre ligne, sous les boutons « Lire la paracha » / « Lecture du jour ».
+            const hrow = tanakhCycleNode('div', 'tanakh-cycle-row tanakh-week-haftara-row');
+            hrow.appendChild(tanakhCycleNode('strong', 'tanakh-week-haftara', t('tools.tanakh_haftara') + ' '));
             const target = tanakhParashaTarget(info.indices[0]);
-            result.appendChild(tanakhHaftaraChips(info.haftara, names.map(p => p.fr).join(' – '), { id: target.id, rank: target.rank }));
+            hrow.appendChild(tanakhHaftaraChips(info.haftara, names.map(p => p.fr).join(' – '), { id: target.id, rank: target.rank }));
+            result.appendChild(hrow);
         }
     }
     details.appendChild(result);
