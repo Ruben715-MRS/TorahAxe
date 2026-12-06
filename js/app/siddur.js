@@ -3330,6 +3330,8 @@ function sdRenderSection(section) {
     const prof = ProfileCore.adaptSection(section.segments, gender);
     const trimFrom = (sdView.trim || {})[section.id];
     if (Number.isInteger(trimFrom)) for (let k = trimFrom; k < section.segments.length; k++) prof.hidden.add(k);
+    // Birkhot haChahar : la consigne « On enchaîne Elohaï nechama à Acher yatsar » n'a rien à faire dans la lecture ; on la masque (les indices du livre ne bougent pas).
+    if (section.id === 'birkhot-hachahar') section.segments.forEach((html, k) => { if (/^\s*יסמוך ברכת אלהי נצור/.test(SiddurCore.stripNiqqud(SiddurCore.plain(SiddurCore.parse(html))))) prof.hidden.add(k); });
     const trees = prof.segments.map(html => SiddurCore.analyseSegment(html, counter));
     const amida = sdIsAmida(section.id);
     const bkList = sdBerakhotFor(section.id);           // les bénédictions à titrer (Amida, Birkat haMazon), ou null
