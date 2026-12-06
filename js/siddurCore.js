@@ -699,7 +699,32 @@
         return null;
     }
 
+    // --- Les parties proposées en lecture d'une section seule ------------------------------------------------------------------------------
+    // Une section ouverte depuis un rayon dont chaque ligne est une section seule (« Vie », « Bénédictions »…) garde ce rayon pour onglets : « 1 sur 4 », pas
+    // « 1 sur 17 » (tout le groupe du livre, qui rassemble d'autres textes). `rows` : les lignes du rayon (`ids`, `group`, `tanakh`, `recueil`).
+    function rayonSiblings(rows) {
+        if (!rows || !rows.length) return null;
+        var ids = [];
+        for (var i = 0; i < rows.length; i++) {
+            var r = rows[i];
+            if (r.group || r.tanakh || r.recueil || !r.ids || r.ids.length !== 1) return null;
+            ids.push(r.ids[0]);
+        }
+        return ids.length > 1 ? ids : null;
+    }
+    // Les parties d'une section lue seule : le rayon d'entrée s'il contient la section, sinon tout son groupe du livre. Renvoie des { id, fr, he }.
+    // `groupSections` : les sections de son groupe ; `lookup(id)` : { fr, he } d'une section du rayon.
+    function partsFor(id, siblings, groupSections, lookup) {
+        if (siblings && siblings.indexOf(id) !== -1) {
+            var out = [];
+            siblings.forEach(function (sid) { var f = lookup(sid); if (f) out.push({ id: sid, fr: f.fr, he: f.he }); });
+            if (out.length > 1) return out;
+        }
+        return (groupSections || []).map(function (x) { return { id: x.id, fr: x.fr, he: x.he }; });
+    }
+
     return {
+        rayonSiblings: rayonSiblings, partsFor: partsFor,
         zimounRole: zimounRole, mcRowKind: mcRowKind, mcTables: mcTables, tahanounEnd: tahanounEnd,
         RC_SECTIONS: RC_SECTIONS, OCCASIONS: OCCASIONS, OCC_HE: OCC_HE, HALLEL_TAIL_FROM: HALLEL_TAIL_FROM, occasionsOf: occasionsOf, shabbatOccasionsOf: shabbatOccasionsOf, isRoshChodeshWeekday: isRoshChodeshWeekday, officeFor: officeFor,
         addReveilToChaharit: addReveilToChaharit, reveilIds: reveilIds,
