@@ -39,6 +39,8 @@ test('Hanouka : le jour (1 à 8) et les Nessiim de chaque jour, d\'après specia
     const a2 = R.aliyot(d2, data, { special });
     assert.strictEqual(a2.length, 3);
     assert.deepStrictEqual(a2[0], { book: 4, c1: 7, v1: 18, c2: 7, v2: 20 });
+    assert.deepStrictEqual(a2[1], { book: 4, c1: 7, v1: 21, c2: 7, v2: 23 });
+    assert.deepStrictEqual(a2[2], { book: 4, c1: 7, v1: 18, c2: 7, v2: 23 });   // la 3e montée reprend les deux premières réunies (pas le passage du 3e jour)
     assert.strictEqual(R.readingFor(F(2026, 12, 12), false).shabbat, true); // le 8e jour tombe un samedi
     assert.deepStrictEqual(R.aliyot({ kind: 'hanukkah', day: 8, rc: false }, data, { special })[2], { book: 4, c1: 7, v1: 60, c2: 8, v2: 4 });   // le 8e jour va jusqu'en Nombres 8:4
 });

@@ -93,7 +93,10 @@
             var item = special && special.items ? special.items.filter(function (it) { return it.id === hanukkahItemId(reading); })[0] : null;
             if (!item || !item.torah) return null;
             var out = [];
-            item.torah.forEach(function (b) { b.a.forEach(function (r) { out.push({ book: r[0], c1: r[1], v1: r[2], c2: r[3], v2: r[4] }); }); });
+            item.torah.forEach(function (b) {
+                // Une reprise (`rep`) est une montée de plus : à Hanouca (jours 2 à 7), la 3e montée reprend les deux premières réunies.
+                b.a.concat(b.rep ? [b.rep] : []).forEach(function (r) { out.push({ book: r[0], c1: r[1], v1: r[2], c2: r[3], v2: r[4] }); });
+            });
             return out.length ? out : null;
         }
         var src = reading.kind === 'parasha' ? data.parashot[reading.parasha] : data.special[reading.kind];

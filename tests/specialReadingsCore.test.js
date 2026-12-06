@@ -31,12 +31,12 @@ const BOOK = {
     'chemini-atseret': { t: 'Deutéronome 14:22-16:17', m: ['Nombres 29:35-30:1'], h: ['Rois I 8:54-9:1'] },
     'simhat-torah': { t: 'Deutéronome 33:1-34:12 / Genèse 1:1-2:3', m: ['Nombres 29:35-30:1'], h: ['Josué 1:1-18'] },
     'hanouca-1': { t: 'Nombres 7:1-17', m: [], h: [] },
-    'hanouca-2': { t: 'Nombres 7:18-29', m: [], h: [] },
-    'hanouca-3': { t: 'Nombres 7:24-35', m: [], h: [] },
-    'hanouca-4': { t: 'Nombres 7:30-41', m: [], h: [] },
-    'hanouca-5': { t: 'Nombres 7:36-47', m: [], h: [] },
+    'hanouca-2': { t: 'Nombres 7:18-23', m: [], h: [] },
+    'hanouca-3': { t: 'Nombres 7:24-29', m: [], h: [] },
+    'hanouca-4': { t: 'Nombres 7:30-35', m: [], h: [] },
+    'hanouca-5': { t: 'Nombres 7:36-41', m: [], h: [] },
     'hanouca-6': { t: 'Nombres 28:1-15 / Nombres 7:42-47', m: [], h: [] },
-    'hanouca-7': { t: 'Nombres 7:48-59', m: [], h: [] },
+    'hanouca-7': { t: 'Nombres 7:48-53', m: [], h: [] },
     'hanouca-7-rh': { t: 'Nombres 28:1-15 / Nombres 7:48-53', m: [], h: [] },
     'hanouca-8': { t: 'Nombres 7:54-8:4', m: [], h: [] },
     // Note 3 du livre : le maftir est celui du jour de Hanouca.
@@ -218,4 +218,15 @@ test('Chabbat Hanouca (I) : la septième montée de Roch \'Hodech est une plage 
     assert.strictEqual(e.length, 1);
     assert.strictEqual(C.refLabel(e[0].r), 'Nombres 28:9-15');
     indices(e[0].r);
+});
+
+test('Hanouca, jours 2 à 7 : la 3e montée reprend les deux premières réunies', () => {
+    ['hanouca-2', 'hanouca-3', 'hanouca-4', 'hanouca-5', 'hanouca-7'].forEach(id => {
+        const l = C.aliyot(byId[id].torah[0]);
+        assert.strictEqual(l.length, 3, id);
+        assert.deepStrictEqual(l[2].range, [4, l[0].range[1], l[0].range[2], l[1].range[3], l[1].range[4]], id + ' : 3e montée = 1re + 2e');
+        assert.strictEqual(l[2].repeat, true, id);
+        assert.strictEqual(l[1].range[2], l[0].range[4] + 1, id + ' : Lévi suit Cohen');
+    });
+    assert.strictEqual(C.refLabel(C.aliyot(byId['hanouca-2'].torah[0])[2].range), 'Nombres 7:18-23');
 });
