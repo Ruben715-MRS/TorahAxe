@@ -89,7 +89,7 @@ disponible à part.
 | ✅ | 🕎 **'Hanouka** (OH 670 à 684 ; 549-550) | Le miracle et la fête · Où et quand allumer · Les bénédictions · Le 10 Tévet · 👑 Les huit jours de lumière | ✅ 🛡️ **Les Hasmonéens** : La révolte · Le sens de 'Hanouka · 👑 De Modiïn au Temple |
 | ✅ | 🎭 **Pourim** (OH 685 à 697) | Le jeûne d'Esther et Zakhor · La lecture de la Méguila · La joie et le festin · Les colis et les dons aux pauvres · 👑 Pourim, de la veille au festin | ✅ 👑 **La Méguila d'Esther** : L'histoire d'Esther · Le sens de Pourim · 👑 Toute la Méguila |
 | ✅ | 🫓 **Pessah** (OH 429 à 494) | Le 'hamets · La recherche, la vente et la veille · Le Séder · 'Hol hamo'èd et la fin de la fête · 👑 Du 'hamets au septième jour | ✅ 🌊 **La sortie d'Égypte** : De l'esclavage aux plaies · La sortie et la mer · 👑 Des plaies à la mer Rouge |
-| ✅ | 🌾 **L'Omer et Chavouot** (OH 489 à 494) | Compter l'Omer · Le deuil de l'Omer et Lag baOmer · Chavouot, le don de la Torah · Les usages de Chavouot · 👑 Sept semaines jusqu'au Sinaï | ✅ ⛰️ **Le Sinaï et Ruth** : Au pied du Sinaï · Le livre de Ruth · 👑 La Torah reçue |
+| ✅ | 🌾 **L'Omer et Chavouot** (OH 489 à 494) | Compter l'Omer · Le deuil de l'Omer et Lag BaOmer · Chavouot, le don de la Torah · Les usages de Chavouot · 👑 Sept semaines jusqu'au Sinaï | ✅ ⛰️ **Le Sinaï et Ruth** : Au pied du Sinaï · Le livre de Ruth · 👑 La Torah reçue |
 | ✅ | 🕍 **Les jeûnes et les trois semaines** (OH 549 à 561) | Le 17 Tamouz · Les trois semaines · Les neuf jours · Le 9 Av · 👑 Du deuil à la consolation | ✅ 🏛️ **Les deux Temples** : Le premier Temple · Le second Temple · 👑 Jérusalem, de la gloire à l'exil |
 
 ### Arc IV · Ma maison et les autres (Yoré Dé'a, 'Hochen Michpat)

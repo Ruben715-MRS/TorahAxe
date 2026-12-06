@@ -2347,7 +2347,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
    - Explication affichée : En disant le chiffre de ce soir, on accomplirait déjà la mitsva, sans bénédiction. On répond donc avec le chiffre d’hier, puis on compte avec la bénédiction.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 489:4
 
-### L’Omer et Chavouot · niveau 2 : Le deuil de l’Omer et Lag baOmer
+### L’Omer et Chavouot · niveau 2 : Le deuil de l’Omer et Lag BaOmer
 
 426. **Pourquoi observe-t-on des usages de deuil pendant l’Omer ?** `o-deuil-1`
    - Réponse attendue : En souvenir des élèves de Rabbi Akiva
@@ -2356,8 +2356,8 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
    - Source : Yevamot 62b ; Choulhan Aroukh, Ora’h ’Haïm 493:1
 427. **Selon l’usage séfarade, jusqu’à quand ne se coupe-t-on pas les cheveux ?** `o-deuil-2`
    - Réponse attendue : Jusqu’au matin du 34e jour
-   - Autres réponses proposées (fausses) : Jusqu’au soir de Lag baOmer, le 33e jour ; Jusqu’à Roch ’Hodech Iyar ; Jusqu’à Chavouot
-   - Explication affichée : Maran fixe la fin du deuil au matin du 34e jour ; les ashkénazes, suivant le Rama, se coupent les cheveux dès Lag baOmer. Selon l’usage séfarade, les femmes peuvent se couper les cheveux pendant cette période.
+   - Autres réponses proposées (fausses) : Jusqu’au soir de Lag BaOmer, le 33e jour ; Jusqu’à Roch ’Hodech Iyar ; Jusqu’à Chavouot
+   - Explication affichée : Maran fixe la fin du deuil au matin du 34e jour ; les ashkénazes, suivant le Rama, se coupent les cheveux dès Lag BaOmer. Selon l’usage séfarade, les femmes peuvent se couper les cheveux pendant cette période.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 493:2 et le Rama · réponse selon l’usage séfarade
 428. **Peut-on célébrer un mariage pendant l’Omer ?** `o-deuil-3`
    - Réponse attendue : Non, mais des fiançailles oui
@@ -2369,12 +2369,12 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
    - Autres réponses proposées (fausses) : On ne chante pas du tout, même à la synagogue ; On n’écoute de la musique que le Chabbat ; Aucun : la musique est toujours permise
    - Explication affichée : L’usage est de s’abstenir de musique instrumentale ; les chants a cappella, eux, restent permis.
    - Source : Michna Beroura 493 ; Yalkout Yossef
-430. **Quel jour de l’Omer est Lag baOmer ?** `o-deuil-5`
+430. **Quel jour de l’Omer est Lag BaOmer ?** `o-deuil-5`
    - Réponse attendue : Le 33e
    - Autres réponses proposées (fausses) : Le 34e ; Le 18e ; Le 49e
    - Explication affichée : Lag (ל״ג) vaut 33 : c’est le 18 Iyar. On y fait une fête : selon la tradition, les élèves de Rabbi Akiva cessèrent alors de mourir.
    - Source : Rama, Ora’h ’Haïm 493:2 ; Méïri, Yevamot 62b
-431. **Quel Sage est-il associé à Lag baOmer, dont on célèbre la hilloula à Méron ?** `o-deuil-6`
+431. **Quel Sage est-il associé à Lag BaOmer, dont on célèbre la hilloula à Méron ?** `o-deuil-6`
    - Réponse attendue : Rabbi Chimon bar Yo’haï
    - Autres réponses proposées (fausses) : Rabbi Akiva ; Hillel ; Rabbi Méïr Baal Haness
    - Explication affichée : Élève de Rabbi Akiva, maître du Zohar, il est enterré à Méron, en Galilée, où l’on se rend en foule ce jour-là. La liste des hilloulot de l’application le rappelle.
@@ -3763,12 +3763,12 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 - Avant d’avoir compté, répondre « hier, c’était… ».
 - *Source : Vayikra 23:15-16 ; Choulhan Aroukh, Ora’h ’Haïm 489*
 
-### L’Omer et Chavouot · niveau 2 : Le deuil de l’Omer et Lag baOmer `chavouot-2`
+### L’Omer et Chavouot · niveau 2 : Le deuil de l’Omer et Lag BaOmer `chavouot-2`
 
 - Deuil en souvenir des 24 000 élèves de Rabbi Akiva, morts faute de respect mutuel.
 - Séfarades : pas de coupe de cheveux jusqu’au matin du 34e jour ; pas de mariage ; fiançailles sans musique.
 - Pas de musique instrumentale ; les chants sans instruments sont permis.
-- Lag baOmer, le 33e jour : jour de joie, hilloula de Rabbi Chimon bar Yo’haï, pas de Ta’hanoun (ni à Minha de la veille, chez les séfarades).
+- Lag BaOmer, le 33e jour : jour de joie, hilloula de Rabbi Chimon bar Yo’haï, pas de Ta’hanoun (ni à Minha de la veille, chez les séfarades).
 - *Source : Yevamot 62b ; Choulhan Aroukh, Ora’h ’Haïm 493*
 
 ### L’Omer et Chavouot · niveau 3 : Chavouot, le don de la Torah `chavouot-3`

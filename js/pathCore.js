@@ -203,7 +203,7 @@
             id: 'chavouot', arc: 'annee', icon: '🌾', title: 'L’Omer et Chavouot', feast: 'chavouot', alsoFeasts: ['omer'],
             levels: [
                 { title: 'Compter l’Omer', stages: [lesson('o-compte')] },
-                { title: 'Le deuil de l’Omer et Lag baOmer', stages: [lesson('o-deuil')] },
+                { title: 'Le deuil de l’Omer et Lag BaOmer', stages: [lesson('o-deuil')] },
                 { title: 'Chavouot, le don de la Torah', stages: [lesson('c-fete')] },
                 { title: 'Les usages de Chavouot', stages: [lesson('c-usages')] }
             ],

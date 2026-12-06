@@ -50,7 +50,7 @@ test('dates des Trois Semaines 5786 : 17 Tamouz au 9 Av (jeudi 23 juillet 2026),
 test('Omer 5786 : début le 16 Nissan ; fin au 33e jour (ashkénaze) ou au 34e (séfarade)', () => {
     const s = C.rangeOf('omer', 5786, { rite: 'sefarade' }), a = C.rangeOf('omer', 5786, { rite: 'ashkenaze' }), h = C.rangeOf('omer', 5786, { rite: 'habad' });
     assert.strictEqual(s.start, fixed(2026, 4, 3));
-    assert.strictEqual(a.end, fixed(2026, 5, 5));   // Lag baOmer
+    assert.strictEqual(a.end, fixed(2026, 5, 5));   // Lag BaOmer
     assert.strictEqual(h.end, a.end);
     assert.strictEqual(s.end, a.end + 1);
 });
