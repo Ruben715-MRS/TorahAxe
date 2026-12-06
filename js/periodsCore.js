@@ -88,7 +88,7 @@
 
     // Les Chabbatot particuliers d'une année : [{ type, day }]. Les règles de calendrier sont celles de la tradition :
     //  Chekalim : le chabbat qui précède Roch 'Hodech Adar (ou qui l'est) ; Zakhor : celui qui précède Pourim ; Hahodech : celui qui précède Roch 'Hodech Nissan (ou qui l'est) ;
-    //  Para : le chabbat avant Hahodech ; Chouva : entre Roch Hachana et Kippour ; Hagadol : celui qui précède Pessah ; Hazon : celui qui précède Tisha BeAv (ou qui l'est) ; Nahamou : celui qui le suit.
+    //  Para : le chabbat avant Hahodech ; Chouva : entre Roch Hachana et Kippour ; Hagadol : celui qui précède Pessah ; Hazon : celui qui précède Ticha BéAv (ou qui l'est) ; Nahamou : celui qui le suit.
     function specialSabbaths(year) {
         var out = [];
         function add(type, day) { if (day !== null && day !== undefined) out.push({ type: type, day: day }); }

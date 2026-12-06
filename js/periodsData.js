@@ -2,7 +2,7 @@
 // === PÉRIODES ET USAGES : LES DONNÉES (interdits, permissions et obligations propres à certains moments) ===
 // =========================================================================
 // Consommé par js/periodsCore.js (calculs et filtres, testés dans tests/periodsCore.test.js) et js/app/periods.js (l'écran).
-// Les périodes : Chabbat, Roch ’Hodech, Pessah, Roch Hachana, Souccot, Chavouot, Hanouka, Pourim, les jeûnes mineurs, Tisha BeAv, la période du Omer, les Trois Semaines (Ben haMétsarim), Yom Kippour, Tou Bichvat, Pessah Chéni, Tou BeAv et les jours de mémoire et d’indépendance.
+// Les périodes : Chabbat, Roch ’Hodech, Pessah, Roch Hachana, Souccot, Chavouot, Hanouka, Pourim, les jeûnes mineurs, Ticha BéAv, la période du Omer, les Trois Semaines (Ben haMétsarim), Yom Kippour, Tou Bichvat, Pessah Chéni, Tou BeAv et les jours de mémoire et d’indépendance.
 //
 // Une règle : { id, grp (rubrique), fr (énoncé), st, note, src, rite, sex, review }.
 // Une période : { id, he, fr, sum, lead, src, lead_days, kind, rules, days, phases, until }. `kind` dit comment se calculent ses dates (voir js/periodsCore.js) : « range » (de `from` à `to`, par défaut),
@@ -595,7 +595,7 @@
         {
             id: 'jeunes', he: 'תענית', fr: 'Les jeûnes mineurs',
             sum: 'Guédalia, 10 Tévet, Esther, 17 Tamouz.',
-            lead: 'Quatre jeûnes publics, de l’aube à la sortie des étoiles : le jeûne de Guédalia (3 Tichri), le 10 Tévet, le jeûne d’Esther (13 Adar) et le 17 Tamouz. Leurs privations sont plus légères que celles de Yom Kippour ou de Tisha BeAv. Yom Kippour et Tisha BeAv ont leur propre fiche.',
+            lead: 'Quatre jeûnes publics, de l’aube à la sortie des étoiles : le jeûne de Guédalia (3 Tichri), le 10 Tévet, le jeûne d’Esther (13 Adar) et le 17 Tamouz. Leurs privations sont plus légères que celles de Yom Kippour ou de Ticha BéAv. Yom Kippour et Ticha BéAv ont leur propre fiche.',
             src: 'Zacharie 8:19 ; Choulhan Aroukh, Ora’h ’Haïm 549-550 et 566',
             lead_days: 1, kind: 'feasts', feasts: ['guedalia', 'tevet10', 'esther', 'tamouz17'], phases: null,
             rules: [
@@ -622,7 +622,7 @@
             ]
         },
         {
-            id: 'tichabav', he: 'תשעה באב', fr: 'Tisha BeAv',
+            id: 'tichabav', he: 'תשעה באב', fr: 'Ticha BéAv',
             sum: 'Le 9 Av : jeûne et deuil pour le Temple.',
             lead: 'Le 9 Av, on jeûne et l’on pleure la destruction des deux Temples. Le jeûne dure de la tombée de la nuit à la sortie des étoiles du lendemain, soit environ 25 heures. Si le 9 Av tombe un Chabbat, le jeûne est reporté au dimanche. Les semaines qui précèdent sont dans la fiche « Les Trois Semaines ».',
             src: 'Zacharie 7:3-5 et 8:19 ; Taanit 29a-30b ; Choulhan Aroukh, Ora’h ’Haïm 552-559',
@@ -647,7 +647,7 @@
                 { id: 'tb-conjugal', grp: 'Les cinq privations', fr: 'Relations conjugales', st: 'no',
                   src: 'Choulhan Aroukh, Ora’h ’Haïm 554:1', review: true },
                 { id: 'tb-etude', grp: 'Autres règles', fr: 'Étudier la Torah', st: 'no',
-                  note: 'Sauf Job, les Lamentations, les passages tristes de Jérémie, les lois du deuil et celles de Tisha BeAv.',
+                  note: 'Sauf Job, les Lamentations, les passages tristes de Jérémie, les lois du deuil et celles de Ticha BéAv.',
                   src: 'Choulhan Aroukh, Ora’h ’Haïm 554:1', review: true },
                 { id: 'tb-saluer', grp: 'Autres règles', fr: 'Se saluer', st: 'no',
                   note: 'Si l’on vous salue, répondez d’un ton bas.',
@@ -743,8 +743,8 @@
         },
         {
             id: 'toubeav', he: 'ט״ו באב', fr: 'Tou BeAv',
-            sum: 'Le 15 Av : un jour de joie, cinq jours après Tisha BeAv.',
-            lead: 'Le 15 Av est, avec Yom Kippour, l’un des deux jours les plus joyeux de l’année selon la Michna : les filles de Jérusalem sortaient danser dans les vignes. Il suit de peu le deuil de Tisha BeAv. Ce n’est pas une fête de la Torah : le travail est permis.',
+            sum: 'Le 15 Av : un jour de joie, cinq jours après Ticha BéAv.',
+            lead: 'Le 15 Av est, avec Yom Kippour, l’un des deux jours les plus joyeux de l’année selon la Michna : les filles de Jérusalem sortaient danser dans les vignes. Il suit de peu le deuil de Ticha BéAv. Ce n’est pas une fête de la Torah : le travail est permis.',
             src: 'Taanit 4:8 et 30b-31a ; Choulhan Aroukh, Ora’h ’Haïm 131:6',
             lead_days: 1, kind: 'feasts', feasts: ['tubeav'], phases: null,
             rules: [

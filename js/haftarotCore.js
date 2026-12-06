@@ -48,7 +48,7 @@
         [/HaGadol/, 'Chabbat HaGadol'],
         [/Shuva/, 'Chabbat Chouva (entre Roch Hachana et Kippour)'],
         [/Chanukah/, 'Hanoucca'],
-        [/17 Tammuz/, 'Entre le 17 Tamouz et Tisha BeAv'],
+        [/17 Tammuz/, 'Entre le 17 Tamouz et Ticha BéAv'],
         [/Machar Chodesh/, 'Veille de Roch ’Hodech (Machar ’Hodech)'],
         [/Rosh Chodesh/, 'Roch ’Hodech'],
         [/Consolation/, 'Haftara de consolation'],

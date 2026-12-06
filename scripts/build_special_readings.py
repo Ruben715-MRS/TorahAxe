@@ -197,12 +197,12 @@ SPECIAL = [
     {'id': 'chavouot-2-chabbat', 'g': 'chavouot', 'fr': 'Chavouot, 2e jour (un Chabbat)', 'he': 'שבועות',
      'torah': [{'r': ['Deut 14:22-16:17'], 'hc': 'Shavuot II (on Shabbat)'}],
      'maftir': [{'r': 'Nbr 28:26-31'}], 'haftara': ['Habakkouk 2:20-3:19']},
-    # --- 17 Tamouz et Tisha BeAv ----------------------------------------------------------------------------------------------------
+    # --- 17 Tamouz et Ticha BéAv ----------------------------------------------------------------------------------------------------
     {'id': 'tamouz-17', 'g': 'ete', 'fr': '17 Tamouz', 'he': 'י״ז בתמוז',
      'torah': FAST['torah'], 'maftir': [], 'haftara': ISAIE_55, 'notes': [FAST_NOTE]},
-    {'id': 'ticha-beav-cha', 'g': 'ete', 'fr': "Tisha BeAv, Chaharit", 'he': 'תשעה באב',
-     'torah': [{'r': ['Deut 4:25-40'], 'hc': "Tisha BeAv"}], 'maftir': [], 'haftara': ['Jérémie 8:13-9:23']},
-    {'id': 'ticha-beav-min', 'g': 'ete', 'fr': "Tisha BeAv, Minha", 'he': 'תשעה באב',
+    {'id': 'ticha-beav-cha', 'g': 'ete', 'fr': "Ticha BéAv, Chaharit", 'he': 'תשעה באב',
+     'torah': [{'r': ['Deut 4:25-40'], 'hc': "Ticha BéAv"}], 'maftir': [], 'haftara': ['Jérémie 8:13-9:23']},
+    {'id': 'ticha-beav-min', 'g': 'ete', 'fr': "Ticha BéAv, Minha", 'he': 'תשעה באב',
      'torah': FAST['torah'], 'maftir': [], 'haftara': ISAIE_55},
 ]
 RH_NOTE = "Si ce Chabbat tombe un Roch 'Hodech, on divise la paracha en six montées, puis la septième est Nombres 28:9-15 (note 4 du livre)."
@@ -234,7 +234,7 @@ GROUPS = [
     {'id': 'adar', 'fr': 'Adar : Chabbatot spéciaux et Pourim', 'short': 'Adar', 'he': 'אדר'},
     {'id': 'pessah', 'fr': "Pessa'h", 'he': 'פסח'},
     {'id': 'chavouot', 'fr': 'Chavouot', 'he': 'שבועות'},
-    {'id': 'ete', 'fr': 'Été : 17 Tamouz et Tisha BeAv', 'short': 'Été', 'he': 'תמוז ואב'},
+    {'id': 'ete', 'fr': 'Été : 17 Tamouz et Ticha BéAv', 'short': 'Été', 'he': 'תמוז ואב'},
 ]
 
 def inside(a, ranges):

@@ -398,7 +398,7 @@
         if (m === 'Nisan') return true;                                     // tout Nisan
         if (m === 'Iyar' && (dd === 14 || dd === 18)) return true;         // Pessa'h Chéni, Lag baOmer
         if (m === 'Sivan' && dd <= 12) return true;                         // du 1er au 12 Sivan
-        if (m === 'Av' && (dd === 9 || dd === 15)) return true;             // Tisha BeAv, Tou beAv
+        if (m === 'Av' && (dd === 9 || dd === 15)) return true;             // Ticha BéAv, Tou beAv
         if (m === 'Shevat' && dd === 15) return true;                       // Tou biChvat
         if (m === 'Kislev' && dd >= 25) return true;                        // Hanouka
         if (m === 'Tevet') {

@@ -18,7 +18,7 @@
 
     var UID_DOMAIN = 'torahaxe.app';
     var SATURDAY = 6;
-    // Les fêtes qui commencent la veille au soir (les jeûnes, eux, commencent à l'aube, sauf Tisha BeAv, qui commence au coucher du soleil la veille).
+    // Les fêtes qui commencent la veille au soir (les jeûnes, eux, commencent à l'aube, sauf Ticha BéAv, qui commence au coucher du soleil la veille).
     var EVE_IDS = { hanouka: 1, pourim: 1, chouchan: 1, tichabav: 1 };
 
     function pad(n, size) { var s = String(n); while (s.length < size) s = '0' + s; return s; }

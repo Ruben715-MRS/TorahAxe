@@ -317,7 +317,7 @@ const SD_RAYONS = [
         { key: 'x:selihot', he: 'סליחות', title: 'Sélihot des jeûnes', ids: ['jeune-guedalia', 'jeune-tevet', 'jeune-esther', 'jeune-tamouz'] },
         { key: 's:jeune-tora', he: 'קריאה', ids: ['jeune-tora'] },
         { key: 's:selihot-generales', he: 'סליחות', ids: ['selihot-generales'] },
-        { key: 't:eikha', he: 'איכה', tanakh: 'lamentations', title: 'Méguilat Eikha (Tisha BeAv)', desc: 'Dans le Tanakh : le texte, la traduction française, les résumés et le défilement automatique' },
+        { key: 't:eikha', he: 'איכה', tanakh: 'lamentations', title: 'Méguilat Eikha (Ticha BéAv)', desc: 'Dans le Tanakh : le texte, la traduction française, les résumés et le défilement automatique' },
         { key: 'g:tichabav-arvit', he: 'ערבית ט׳ באב', group: 'tichabav-arvit' },
         { key: 'g:tichabav-chacharit', he: 'שחרית ט׳ באב', group: 'tichabav-chacharit' },
         { key: 'g:tichabav-minha', he: 'מנחה ט׳ באב', group: 'tichabav-minha' },
@@ -426,12 +426,12 @@ function sdCurrentService(prayerBase) {
         if (HebrewCalendarCore.weekdayOf(sdCtx.fixed) === 5) return sdShabbatService(base, 'chabbat-arvit', 'Arvit', 'ערבית');
         if (sdCtx.flags.shabbat) return { base: base, group: 'arvit', title: t('tools.sd_p_arvit'), he: SD_HE_PRAYER.arvit, shabbat: false };
     }
-    // Le 9 Av (jour hébraïque : dès la veille au soir) : l'office de Tisha BeAv avec les Kinot séfarades (data/siddur/tichabav-*.json).
+    // Le 9 Av (jour hébraïque : dès la veille au soir) : l'office de Ticha BéAv avec les Kinot séfarades (data/siddur/tichabav-*.json).
     // Arvit à la sortie du jeûne est déjà le 10 Av : Arvit ordinaire.
     if (sdCtx.flags.tishaBav && !sdCtx.flags.shabbat) {
         return {
             base: base, group: 'tichabav-' + base, title: t('tools.sd_p_' + base) + ' de\u00a0Tich\'a BeAv', he: SD_HE_PRAYER[base] + ' של תשעה באב', shabbat: false,
-            titleLines: [t('tools.sd_p_' + base) + ' de', 'Tisha BeAv'], heLines: [SD_HE_PRAYER[base] + ' של', 'תשעה באב']
+            titleLines: [t('tools.sd_p_' + base) + ' de', 'Ticha BéAv'], heLines: [SD_HE_PRAYER[base] + ' של', 'תשעה באב']
         };
     }
     if (sdCtx.flags.shabbat && !sdCtx.flags.yomTov) {
@@ -521,7 +521,7 @@ function sdSeasonItems(ctx) {
     else { const d = daysTo(purimMonth, 14); if (d > 0 && d <= 14) add('x:pourim', d === 1 ? 'Demain' : 'Dans ' + d + ' jours'); }
     if (h.month === 'Nisan') add('x:nissan', 'Birkat haIlanot, le mois de Nissan');
     if (h.month === 'Elul' || (h.month === 'Tishri' && h.day <= 10)) add('s:selihot-generales', 'De Roch \'Hodesh Elloul à Yom Kippour');
-    if (f.tishaBav) add('t:eikha', 'Lue le soir de Tisha BeAv, dans le Tanakh');
+    if (f.tishaBav) add('t:eikha', 'Lue le soir de Ticha BéAv, dans le Tanakh');
     // Les trois fêtes : pendant la fête, ou dans les quinze jours qui la précèdent
     const next = (month, day, year) => CalendarYearCore.hebrewToFixed(year === undefined ? h.year : year, month, day) - ctx.fixed;
     const toTishri = h.month === 'Elul' ? next('Tishri', 15, h.year + 1) : next('Tishri', 15);
@@ -821,7 +821,7 @@ function sdDayNoteLabels(ctx, base) {
     const noteKey = id => (short && (id === 'rc' || id === 'hanukkah') ? 'tools.sd_note_' + id + '_short' : 'tools.sd_note_' + id);
     // Yom Tov : Yaalé véyavo à chaque office ; le Hallel et le Moussaf à Chaharit seulement.
     const fete = SiddurCore.yomTovFestival(ctx) ? [t(short ? 'tools.sd_note_yt_short' : 'tools.sd_note_yt')] : [];
-    // Le 9 Av, le titre de l'office le dit déjà (« Chaharit de Tisha BeAv », sdCurrentService) : pas d'étiquette en plus.
+    // Le 9 Av, le titre de l'office le dit déjà (« Chaharit de Ticha BéAv », sdCurrentService) : pas d'étiquette en plus.
     const titled = id => !(id === 'tishaBav' && !ctx.flags.shabbat);
     return fete.concat(SiddurCore.notesFor(ctx).filter(id => id !== 'shabbat' && id !== 'yomTov' && SD_SEASON_NOTES.indexOf(id) < 0 && noTachanun(id) && titled(id))
         .map(dayNote).map(id => id === 'omer' ? t('tools.sd_note_omer', { n: ctx.omer }) : t(noteKey(id))));

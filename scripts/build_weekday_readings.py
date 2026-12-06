@@ -25,6 +25,6 @@ def special(key):
     ks = sorted(k for k in r if re.fullmatch(r'\d', k))
     return {'book': r[ks[0]]['k'], 'a': [rng(r[k]['b'], r[k]['e']) for k in ks]}
 out = {'v': 1, 'source': 'Hebcal, @hebcal/leyning (BSD-2-Clause)', 'parashot': parashot,
-       'special': {'rc': special('Rosh Chodesh'), 'fast': special('Tzom Gedaliah'), 'purim': special('Purim'), 'tishaBav': special("Tisha BeAv")}}
+       'special': {'rc': special('Rosh Chodesh'), 'fast': special('Tzom Gedaliah'), 'purim': special('Purim'), 'tishaBav': special("Ticha BéAv")}}
 json.dump(out, open('data/torah/weekday.json', 'w'), separators=(',', ':'))
 print('ok', len(parashot), json.dumps(out['special']), parashot[0])
