@@ -1,7 +1,7 @@
 // =========================================================================
 // === LES TOMBEAUX (KEVARIM) DES GRANDS MAÎTRES (DONNÉES ET RÈGLES, outil de la boîte à outils) ===
 // =========================================================================
-// Les 244 hilloulot majeures du judaïsme orthodoxe (de la Bible à nos jours, tous rites, tous pays) avec leur tombeau, placées sur un planisphère.
+// Les 250 hilloulot majeures du judaïsme orthodoxe (de la Bible à nos jours, tous rites, tous pays) avec leur tombeau, placées sur un planisphère.
 // Pur, sans DOM : testé dans tests/kevarimCore.test.js. Les données viennent de data/kevarim/kevarim.json (généré par scripts/build_kevarim.py
 // d'après le fichier de Ruben, scripts/sources/hiloulot-majeures.xlsx).
 //
@@ -223,7 +223,7 @@
         return out;
     }
 
-    // Deux lieux aux mêmes coordonnées (« Queens, New York (Ohel) » et « Queens, New York ») ne font qu'un point : sinon les ronds se superposent
+    // Deux lieux aux mêmes coordonnées (deux clés pour un même cimetière) ne font qu'un point : sinon les ronds se superposent
     // et l'un des maîtres reste caché sous l'autre. Les entrées reçoivent la clé du premier lieu rencontré à ces coordonnées (modifie `entries`).
     function mergeSamePoints(entries) {
         var seen = {};
@@ -279,7 +279,7 @@
     // babyloniens suivent le Talmud. Un nom absent de la table s'affiche en français.
     var CITY_HE = {
         'Jérusalem': 'ירושלים', 'Tibériade': 'טבריה', 'Pumbedita': 'פומבדיתא', 'Safed': 'צפת', 'Hébron': 'חברון', 'Paris': 'פריז', 'Soura': 'סורא',
-        'New York': 'ניו יורק', 'Tolède': 'טולדו', 'Bnei Brak': 'בני ברק', 'Bagdad': 'בגדד', 'Barcelone': 'ברצלונה', 'Livourne': 'ליוורנו', 'Vilnius': 'וילנה',
+        'Tolède': 'טולדו', 'Bnei Brak': 'בני ברק', 'Bagdad': 'בגדד', 'Barcelone': 'ברצלונה', 'Livourne': 'ליוורנו', 'Vilnius': 'וילנה',
         'Méron': 'מירון', 'Cracovie': 'קרקוב', 'Dvinsk': 'דווינסק', 'Kovno': 'קובנה', 'Lublin': 'לובלין', 'Lucena': 'אליסנה', 'Presbourg': 'פרשבורג',
         'Przysucha': 'פשיסחא', 'Radin': 'ראדין', 'Ramerupt': 'רמרוג', 'Ramla': 'רמלה', 'Worms': 'ורמייזא', 'Al-Kifl': 'אל-כיפל', 'Beit She’arim': 'בית שערים',
         'Berditchev': 'ברדיטשוב', 'Berejany': 'בריזשאן', 'Bethléem': 'בית לחם', 'Bobowa': 'באבוב', 'Brisk': 'בריסק', 'Damanhur': 'דמנהור', 'Gaza': 'עזה',
@@ -293,11 +293,12 @@
         'Agouim': 'אגווים', 'Asjen': 'אסג׳ן', 'Taroudant': 'טארודנט', 'Casablanca': 'קזבלנקה', 'Tétouan': 'טטואן', 'Gourrama': 'גורמה', 'Rabat': 'רבאט',
         'Salé': 'סאלה', 'El Hamma': 'אל-חמה', 'Testour': 'טסטור', 'Tunis': 'תוניס', 'Djerba': 'ג׳רבה', 'Alger': 'אלג׳יר', 'Tlemcen': 'תלמסן',
         'Constantine': 'קונסטנטין', 'Tripoli': 'טריפולי', 'Kochi': 'קוצ׳ין', 'Boukhara': 'בוכרה', 'Almaty': 'אלמאטי', 'Harbin': 'חרבין',
-        'Londres': 'לונדון', 'Kiryas Tosh': 'קרית טוש', 'Toronto': 'טורונטו', 'Manaus': 'מנאוס', 'Mexico': 'מקסיקו', 'Buenos Aires': 'בואנוס איירס', 'Moisés Ville': 'מויסס ויל'
+        'Londres': 'לונדון', 'Kiryas Tosh': 'קרית טוש', 'Toronto': 'טורונטו', 'Manaus': 'מנאוס', 'Mexico': 'מקסיקו', 'Buenos Aires': 'בואנוס איירס', 'Moisés Ville': 'מויסס ויל',
+        'Queens': 'קווינס', 'Monsey': 'מונסי', 'Kiryas Joel': 'קרית יואל', 'Breslev': 'ברסלב', 'Loubavitch': 'ליובאוויטש', 'Rostov-sur-le-Don': 'רוסטוב', 'Dynów': 'דינוב'
     };
 
     // Les grandes villes connues de tous passent avant les bourgades au même nombre de maîtres : elles aident à se situer.
-    var KNOWN_CITIES = ['Jérusalem', 'Paris', 'Bagdad', 'Le Caire', 'New York', 'Prague', 'Varsovie', 'Cracovie', 'Vilnius', 'Tolède', 'Barcelone', 'Séville',
+    var KNOWN_CITIES = ['Jérusalem', 'Paris', 'Bagdad', 'Le Caire', 'Queens', 'Prague', 'Varsovie', 'Cracovie', 'Vilnius', 'Tolède', 'Barcelone', 'Séville',
         'Marseille', 'Livourne', 'Izmir', 'Tel Aviv', 'Lviv', 'Kairouan', 'Meknès', 'Mossoul'];
 
     // Les villes à nommer : un nom par ville (les quatre points de Jérusalem n'en font qu'un), posé sur le point qui a le plus de maîtres.

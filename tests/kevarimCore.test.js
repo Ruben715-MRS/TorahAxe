@@ -11,8 +11,8 @@ const DATA = require('../data/kevarim/kevarim.json');
 const HIL = require('../data/hilloulot/hilloulot.json').entries;
 const E = DATA.entries;
 
-test('le fichier : 244 maîtres, des identifiants uniques, aucun maître vivant', () => {
-    assert.equal(E.length, 244);
+test('le fichier : 250 maîtres, des identifiants uniques, aucun maître vivant', () => {
+    assert.equal(E.length, 250);
     assert.equal(new Set(E.map(e => e.id)).size, E.length);
     assert.ok(!E.some(e => /baba baroukh|baba baruch/i.test(e.fr)), 'Baba Baroukh est vivant : exclu');
     E.forEach(e => {
@@ -231,7 +231,9 @@ test('les noms sur la carte : une étiquette par ville, les plus importantes d\'
     assert.equal(c.filter(x => x.name === 'Jérusalem').length, 1, 'les points de Jérusalem (mont des Oliviers, mont Sion, Sanhédria) ne font qu\'un nom');
     assert.equal(c[0].name, 'Jérusalem');
     assert.equal(c[0].n, E.filter(e => e.place && K.placeLabel(e.place.name) === 'Jérusalem').length);
-    assert.equal(c.find(x => x.name === 'New York').n, 8, 'New York, Queens, Brooklyn, Kiryas Joel et Monsey');
+    assert.equal(c.find(x => x.name === 'Queens').n, 5, 'trois cimetières du Queens : l\'Ohel (2), Mount Judah (2), Union Field (1)');
+    assert.ok(!c.some(x => x.name === 'New York'), 'plus de point « New York » : aucun maître ne repose à Manhattan');
+    assert.ok(c.some(x => x.name === 'Monsey') && c.some(x => x.name === 'Kiryas Joel'), 'Monsey et Kiryas Joel ont leur propre nom');
     for (let i = 1; i < c.length; i++) assert.ok(c[i].atPoint >= 1);
     // Un filtre ne laisse que les villes de ses maîtres.
     const talmud = K.cityLabels(K.filter(E, { era: 'talmud' })).map(x => x.name);
@@ -284,14 +286,62 @@ test('frontières : le monde ne redessine pas le Levant (ses tronçons dans la b
     assert.deepEqual(K.outsideBox(tiny, box).features[0].geometry.coordinates, [[[0, 0], [1, 1]]]);
 });
 
-test('deux lieux aux mêmes coordonnées ne forment qu\'un point (le Rabbi de Loubavitch n\'est plus caché sous Rav HaKolel)', () => {
+test('deux lieux aux mêmes coordonnées ne forment qu\'un point (le Rayatz et le Rebbe, au même Ohel)', () => {
     const copy = JSON.parse(JSON.stringify(E));
     K.mergeSamePoints(copy);
     const g = K.groups(copy);
     const seen = {};
     g.forEach(x => { const k = x.lat + ',' + x.lon; assert.ok(!seen[k], 'point en double : ' + x.key); seen[k] = true; });
-    const queens = g.find(x => x.entries.some(e => e.id === 'rebbe-de-loubavitch'));
-    assert.ok(queens.entries.some(e => e.id === 'rav-hakolel'));
+    const ohel = g.find(x => x.entries.some(e => e.id === 'rebbe-de-loubavitch'));
+    assert.deepEqual(ohel.entries.map(e => e.id).sort(), ['rayatz', 'rebbe-de-loubavitch']);
+    // Rav HaKolel (Union Field) n'est plus caché sous le Rebbe : c'est un autre cimetière, à une vingtaine de kilomètres.
+    assert.ok(!ohel.entries.some(e => e.id === 'rav-hakolel'));
+});
+
+test('New York : chaque tombe est au bon cimetière, et Rav Moché Feinstein repose à Jérusalem', () => {
+    const at = id => E.find(e => e.id === id);
+    // L'Ohel de Loubavitch : cimetière Old Montefiore, Cambria Heights, Queens.
+    ['rebbe-de-loubavitch', 'rayatz'].forEach(id => {
+        assert.equal(at(id).place.key, 'ohel');
+        assert.match(at(id).tombText, /Cambria Heights, Queens/);
+    });
+    // Mount Judah et Union Field : Ridgewood, Queens.
+    assert.equal(at('rabbi-yaakov-kamenetzky').place.key, 'mount_judah');
+    assert.equal(at('rabbi-avrohom-pam').place.key, 'mount_judah');
+    assert.equal(at('rav-hakolel').place.key, 'union_field');
+    // Feinstein : funérailles à New York, enterré à Har HaMenou'hot (Jérusalem), à l'ouest de la ville.
+    const f = at('rav-moche-feinstein');
+    assert.equal(f.place.key, 'har_hamenuhot');
+    assert.equal(K.placeLabel(f.place.name), 'Jérusalem');
+    assert.match(f.tombText, /transféré à Jérusalem/);
+    assert.ok(f.place.lat > 31.7 && f.place.lat < 31.9 && f.place.lon > 35.1 && f.place.lon < 35.3);
+    // Aucun maître n'est placé au centre de New York ni à Brooklyn (Manhattan : 40.71, -74.01) : les points du Queens sont au Queens.
+    E.filter(e => e.place && /Queens/.test(e.place.name)).forEach(e => {
+        assert.equal(e.place.precision, 'site', e.id);
+        assert.ok(e.place.lat > 40.65 && e.place.lat < 40.75 && e.place.lon > -73.95 && e.place.lon < -73.70, e.id);
+    });
+    assert.ok(!E.some(e => e.place && /^(New York|Brooklyn)/.test(e.place.name)), 'plus de point au centre de New York');
+});
+
+test('les hassidim ajoutés : Rabbi Nathan à Breslev (Ukraine), les Rabbis de Loubavitch, Vitebsk et Dinov', () => {
+    const at = id => E.find(e => e.id === id);
+    const n = at('rabbi-nathan-de-breslev');
+    assert.equal(n.status, 'documente');
+    assert.equal(K.placeLabel(n.place.name), 'Breslev');
+    assert.match(n.place.name, /Bratslav, oblast de Vinnytsia, Ukraine/);
+    assert.deepEqual([n.hilloula.month, n.hilloula.day, n.hilloula.year, n.hilloula.gregYear], ['Tevet', 10, 5605, 1844]);
+    assert.equal(K.civilDeathDate(n).slice(0, 25), '20 décembre 1844 (5605)');
+    assert.ok(n.place.lat > 48.7 && n.place.lat < 48.9 && n.place.lon > 28.8 && n.place.lon < 29.1, 'Bratslav, oblast de Vinnytsia');
+    // Les trois Rabbis de Loubavitch ajoutés reprennent les dates de data/hilloulot/hilloulot.json.
+    [['tsema-h-tsedek', 'tsemah-tsedek', 'loubavitch'], ['maharach', 'maharach', 'loubavitch'], ['rachab', 'rachab', 'rostov']].forEach(([id, hilId, key]) => {
+        const e = at(id), h = HIL.find(x => x.id === hilId);
+        assert.equal(e.hilId, hilId);
+        assert.equal(e.place.key, key);
+        assert.deepEqual([e.hilloula.month, e.hilloula.day], [h.month, h.day]);
+    });
+    assert.equal(at('rabbi-mena-hem-mendel-de-vitebsk').place.key, 'tiberiade');
+    assert.equal(at('bnei-yissakhar').place.key, 'dinov');
+    ['rabbi-nathan-de-breslev', 'tsema-h-tsedek', 'maharach', 'rachab', 'rabbi-mena-hem-mendel-de-vitebsk', 'bnei-yissakhar'].forEach(id => assert.equal(at(id).rite, 'hassidout', id));
 });
 
 test('les zones denses en 1:10 m : mer, terre et côte, sans arête qui fait le tour du monde', () => {

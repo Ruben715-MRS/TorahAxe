@@ -63,8 +63,6 @@ PLACES = {
     'bobowa': ('Bobowa (Pologne)', 49.7167, 21.1667, 'ville'),
     'sanz': ('Nowy Sącz (Sanz, Pologne)', 49.6247, 20.6911, 'ville'),
     'sadagora': ('Sadagora (Ukraine)', 48.3167, 25.9833, 'ville'),
-    'queens': ('Queens, New York (Ohel)', 40.7282, -73.7949, 'ville'),
-    'new_york': ('New York', 40.7128, -74.0060, 'ville'),
     'volodymyr': ('Volodymyr (Ludmir, Ukraine)', 50.8472, 24.3228, 'ville'),
     'damanhur': ('Damanhur (Égypte)', 31.0341, 30.4682, 'ville'),
     'rissani': ('Rissani (Maroc)', 31.2833, -4.2667, 'ville'),
@@ -113,10 +111,14 @@ PLACES = {
     'enfield': ('Londres (Enfield, cimetière d’Adath Yisroel)', 51.6538, -0.0799, 'ville'),
     'mile_end': ('Londres (Mile End, Alderney Road)', 51.5235, -0.0380, 'ville'),
     'brady_street': ('Londres (Brady Street)', 51.5228, -0.0650, 'ville'),
-    'kiryas_joel': ('Kiryas Joel, New York', 41.3418, -74.1748, 'ville'),
-    'monsey': ('Monsey, New York', 41.1126, -74.0684, 'ville'),
-    'brooklyn': ('Brooklyn, New York', 40.6782, -73.9442, 'ville'),
-    'queens_cimetiere': ('Queens, New York', 40.7282, -73.7949, 'ville'),
+    'kiryas_joel': ('Kiryas Joel (État de New York)', 41.3418, -74.1748, 'ville'),
+    'monsey': ('Monsey (État de New York)', 41.1126, -74.0684, 'ville'),
+    # New York : chaque tombe est placée au cimetière (precision « site »), jamais au centre de la ville (Manhattan, où aucun de ces maîtres ne repose).
+    # Le dernier mot du nom (Queens, Jérusalem) est celui qui s'écrit sur la carte (js/kevarimCore.js, placeLabel).
+    'ohel': ('Old Montefiore Cemetery (Ohel de Loubavitch), Cambria Heights, Queens', 40.6862, -73.7371, 'site'),
+    'mount_judah': ('Mount Judah Cemetery, Ridgewood, Queens', 40.6911, -73.8925, 'site'),
+    'union_field': ('Union Field Cemetery, Ridgewood, Queens', 40.6931, -73.8889, 'site'),
+    'har_hamenuhot': ('Har HaMenou’hot, Jérusalem', 31.7986, 35.1773, 'site'),
     'boisbriand': ('Kiryas Tosh (Boisbriand, Québec)', 45.6167, -73.8333, 'ville'),
     'toronto': ('Toronto (Ontario)', 43.6532, -79.3832, 'ville'),
     'manaus': ('Manaus (Brésil)', -3.1190, -60.0217, 'ville'),
@@ -145,6 +147,11 @@ PLACES = {
     'boukhara': ('Boukhara (Ouzbékistan)', 39.7681, 64.4556, 'ville'),
     'almaty': ('Almaty (Kazakhstan)', 43.2220, 76.8512, 'ville'),
     'harbin': ('Harbin (Chine)', 45.8038, 126.5349, 'ville'),
+    # Hassidim ajoutés (lignes 245 à 250 du tableur).
+    'breslev': ('Breslev (Bratslav, oblast de Vinnytsia, Ukraine)', 48.8269, 28.9380, 'ville'),
+    'loubavitch': ('Loubavitch (Lyubavichi, oblast de Smolensk, Russie)', 54.8334, 30.9564, 'ville'),
+    'rostov': ('Rostov-sur-le-Don (Russie)', 47.2223, 39.7199, 'ville'),
+    'dinov': ('Dynów (Dinov, Pologne)', 49.8138, 22.2381, 'ville'),
 }
 
 # Ligne du tableur (à partir de 0, sans l'en-tête) -> clé de PLACES. Toute ligne absente n'a pas de point : plusieurs lieux, lieu vague ou inconnu.
@@ -158,7 +165,7 @@ put('troyes', 55); put('ramerupt', 56, 57); put('lucena', 59, 60); put('barcelon
 put('perpignan', 68); put('narbonne', 69); put('nuremberg', 76); put('worms', 77); put('mayence', 78); put('safed', 79, 80, 82, 83, 84, 86, 87)
 put('gaza', 88); put('medzhybizh', 89); put('hannopil', 90); put('hadiach', 91); put('ouman', 92); put('lezajsk', 93); put('berditchev', 94)
 put('kozienice', 95); put('przysucha', 96, 97); put('kock', 98); put('gora_kalwaria', 100); put('bobowa', 102); put('sanz', 103); put('sadagora', 105)
-put('queens', 106); put('new_york', 107, 160); put('volodymyr', 108); put('damanhur', 109); put('rissani', 110); put('netivot', 111); put('ramla', 112, 130)
+put('ohel', 106, 107); put('har_hamenuhot', 160); put('volodymyr', 108); put('damanhur', 109); put('rissani', 110); put('netivot', 111); put('ramla', 112, 130)
 put('bagdad', 113, 121); put('sanhedria', 114); put('oliviers', 115, 123, 136, 151); put('izmir', 118); put('tel_aviv', 119); put('livourne', 126, 127)
 put('meknes', 128); put('mogador', 129); put('le_caire', 135); put('marseille', 139); put('paris', 141, 144, 146, 147); put('vilnius', 149, 170)
 put('radin', 150, 173); put('cracovie', 152); put('lviv', 153); put('holesov', 154); put('novardok', 155); put('koenigsberg', 156); put('varsovie', 157)
@@ -171,7 +178,7 @@ put('sanhedria', 198); put('hnativka', 199)
 put('berezhany', 200); put('jerusalem', 201); put('brest', 202)
 # Ajouts (lignes 203 à 218 du tableur) : Royaume-Uni, Amérique du Nord, Amérique latine.
 put('enfield', 203); put('mile_end', 204, 205); put('brady_street', 206); put('kiryas_joel', 207); put('monsey', 208)
-put('brooklyn', 209, 210); put('queens_cimetiere', 211); put('boisbriand', 212); put('toronto', 213); put('manaus', 214)
+put('mount_judah', 209, 210); put('union_field', 211); put('boisbriand', 212); put('toronto', 213); put('manaus', 214)
 put('mexico', 215, 216); put('buenos_aires', 217); put('moises_ville', 218)
 # Ajouts (lignes 219 à 240 du tableur) : Afrique du Nord.
 put('agouim', 219); put('asjen', 220); put('taroudant', 221); put('meknes', 222); put('casablanca', 223); put('tetouan', 224)
@@ -180,6 +187,8 @@ put('djerba', 233); put('alger', 234, 236); put('tlemcen', 235); put('constantin
 put('tripoli', 240)
 # Ajouts (lignes 241 à 244 du tableur) : Asie.
 put('kochi', 241); put('boukhara', 242); put('almaty', 243); put('harbin', 244)
+# Ajouts (lignes 245 à 250 du tableur) : hassidim.
+put('breslev', 245); put('loubavitch', 246, 247); put('rostov', 248); put('tiberiade', 249); put('dinov', 250)
 # Les lignes 131 (maître vivant, exclu) ne figurent pas ici ; les indices de PLACE_OF suivent le tableur, 131 compris (décalage géré plus bas).
 
 # Ligne -> identifiant dans la chaîne de transmission (js/transmissionCore.js) ; vérifié par tests/kevarimCore.test.js.
@@ -204,7 +213,7 @@ HIL_OF = {
     90: 'maggid', 149: 'gaon-vilna', 126: 'chida', 94: 'levi-yitshak', 92: 'rabbi-nahman', 91: 'baal-hatanya', 178: 'hatam-sofer',
     197: 'amitsi', 98: 'rabbi-menahem-mendel-kotzk', 99: 'gour', 113: 'ben-ish-haï', 150: 'haffetz-haim', 151: 'rav-kook', 107: 'rabbi-yossef-yitshak', 160: 'rav-feinstein',
     111: 'baba-sali', 114: 'rav-ovadia', 106: 'rebbe', 7: 'moche', 8: 'aharon', 9: 'myriam', 12: 'shmouel', 10: 'david', 3: 'rachel', 27: 'rabbi-meir',
-    26: 'rachbi', 156: 'yisrael-salanter', 207: 'satmar',
+    26: 'rachbi', 156: 'yisrael-salanter', 207: 'satmar', 246: 'tsemah-tsedek', 247: 'maharach', 248: 'rachab',
 }
 
 MONTHS = {'Adar II': 'AdarII', 'Nissan': 'Nisan', 'Iyar': 'Iyar', 'Sivan': 'Sivan', 'Tamouz': 'Tamuz', 'Av': 'Av', 'Eloul': 'Elul', 'Tichri': 'Tishri', "'Hechvan": 'Heshvan',
