@@ -1498,7 +1498,8 @@ function homeRenderToday(content) {
         count.setAttribute('aria-label', feast.ongoing ? 'Fête en cours' : feast.days === 1 ? 'Demain' : 'Dans ' + feast.days + ' jours');
         // Fond bleu aux bougies seulement pendant la fête ; avant, la carte grise habituelle.
         const isHanouka = feast.id === 'hanouka' && feast.ongoing;
-        const visual = isHanouka ? hanoukaMenorah(0, true) : feast.id === 'hanouka' ? 'hanouka' : 'calendar';
+        const iconId = feast.ongoing ? HebrewCalendarCore.feastNameId(feast.id, day.ctx.fixed, day.israel) : feast.id;
+        const visual = isHanouka ? hanoukaMenorah(0, true) : (hcalIcon(iconId) || 'calendar');
         const card = homeActionCard(feast.ongoing ? 'En ce moment' : 'Prochaine fête', name, 'Voir la fête', visual, () => hcalOpenFeast(feast.id, feast.year, feast.israel), count);
         if (isHanouka) card.classList.add('home-hanouka-card');
         cards.appendChild(card);
