@@ -116,8 +116,8 @@ PLACES = {
     # New York : chaque tombe est placée au cimetière (precision « site »), jamais au centre de la ville (Manhattan, où aucun de ces maîtres ne repose).
     # Le dernier mot du nom (Queens, Jérusalem) est celui qui s'écrit sur la carte (js/kevarimCore.js, placeLabel).
     'ohel': ('Old Montefiore Cemetery (Ohel de Loubavitch), Cambria Heights, Queens', 40.6862, -73.7371, 'site'),
-    'mount_judah': ('Mount Judah Cemetery, Ridgewood, Queens', 40.6911, -73.8925, 'site'),
-    'union_field': ('Union Field Cemetery, Ridgewood, Queens', 40.6931, -73.8889, 'site'),
+    # Mount Judah et Union Field se touchent (400 m) : un seul point, sinon on ne peut pas toucher l'un sans l'autre. La fiche garde le cimetière exact.
+    'ridgewood': ('Cimetières de Ridgewood (Mount Judah, Union Field), Queens', 40.6921, -73.8907, 'site'),
     'har_hamenuhot': ('Har HaMenou’hot, Jérusalem', 31.7986, 35.1773, 'site'),
     'boisbriand': ('Kiryas Tosh (Boisbriand, Québec)', 45.6167, -73.8333, 'ville'),
     'toronto': ('Toronto (Ontario)', 43.6532, -79.3832, 'ville'),
@@ -178,7 +178,7 @@ put('sanhedria', 198); put('hnativka', 199)
 put('berezhany', 200); put('jerusalem', 201); put('brest', 202)
 # Ajouts (lignes 203 à 218 du tableur) : Royaume-Uni, Amérique du Nord, Amérique latine.
 put('enfield', 203); put('mile_end', 204, 205); put('brady_street', 206); put('kiryas_joel', 207); put('monsey', 208)
-put('mount_judah', 209, 210); put('union_field', 211); put('boisbriand', 212); put('toronto', 213); put('manaus', 214)
+put('ridgewood', 209, 210, 211); put('boisbriand', 212); put('toronto', 213); put('manaus', 214)
 put('mexico', 215, 216); put('buenos_aires', 217); put('moises_ville', 218)
 # Ajouts (lignes 219 à 240 du tableur) : Afrique du Nord.
 put('agouim', 219); put('asjen', 220); put('taroudant', 221); put('meknes', 222); put('casablanca', 223); put('tetouan', 224)

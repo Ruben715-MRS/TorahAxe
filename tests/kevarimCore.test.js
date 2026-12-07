@@ -231,7 +231,7 @@ test('les noms sur la carte : une étiquette par ville, les plus importantes d\'
     assert.equal(c.filter(x => x.name === 'Jérusalem').length, 1, 'les points de Jérusalem (mont des Oliviers, mont Sion, Sanhédria) ne font qu\'un nom');
     assert.equal(c[0].name, 'Jérusalem');
     assert.equal(c[0].n, E.filter(e => e.place && K.placeLabel(e.place.name) === 'Jérusalem').length);
-    assert.equal(c.find(x => x.name === 'Queens').n, 5, 'trois cimetières du Queens : l\'Ohel (2), Mount Judah (2), Union Field (1)');
+    assert.equal(c.find(x => x.name === 'Queens').n, 5, 'deux points du Queens : l\'Ohel (2) et Ridgewood (3)');
     assert.ok(!c.some(x => x.name === 'New York'), 'plus de point « New York » : aucun maître ne repose à Manhattan');
     assert.ok(c.some(x => x.name === 'Monsey') && c.some(x => x.name === 'Kiryas Joel'), 'Monsey et Kiryas Joel ont leur propre nom');
     for (let i = 1; i < c.length; i++) assert.ok(c[i].atPoint >= 1);
@@ -306,9 +306,10 @@ test('New York : chaque tombe est au bon cimetière, et Rav Moché Feinstein rep
         assert.match(at(id).tombText, /Cambria Heights, Queens/);
     });
     // Mount Judah et Union Field : Ridgewood, Queens.
-    assert.equal(at('rabbi-yaakov-kamenetzky').place.key, 'mount_judah');
-    assert.equal(at('rabbi-avrohom-pam').place.key, 'mount_judah');
-    assert.equal(at('rav-hakolel').place.key, 'union_field');
+    // Les deux cimetières voisins ne font qu'un point (facile à toucher) ; la fiche garde le nom exact du cimetière.
+    ['rabbi-yaakov-kamenetzky', 'rabbi-avrohom-pam', 'rav-hakolel'].forEach(id => assert.equal(at(id).place.key, 'ridgewood'));
+    assert.match(at('rabbi-avrohom-pam').tombText, /Mount Judah/);
+    assert.match(at('rav-hakolel').tombText, /Union Field/);
     // Feinstein : funérailles à New York, enterré à Har HaMenou'hot (Jérusalem), à l'ouest de la ville.
     const f = at('rav-moche-feinstein');
     assert.equal(f.place.key, 'har_hamenuhot');
