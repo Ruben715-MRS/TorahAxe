@@ -78,7 +78,7 @@ const HCAL_SPECIAL_ART = {
 };
 
 function hcalIcon(id) {
-    const slug = Object.hasOwn(HCAL_ART_ALIAS, id) ? HCAL_ART_ALIAS[id] : id;
+    const slug = Object.prototype.hasOwnProperty.call(HCAL_ART_ALIAS, id) ? HCAL_ART_ALIAS[id] : id;
     if (!HCAL_ART.has(slug)) return null;
     const icon = hcalEl('span', 'hcal-event-icon');
     icon.dataset.eventIcon = slug;
@@ -289,7 +289,7 @@ function hcalDayEvents(info, fixed, israel) {
     if (info.omer) add(info.omer === 1 ? t('tools.hcal_omer_day_1') : t('tools.hcal_omer_day', { n: info.omer }), 'omer');
     if (info.roshChodesh) add(t('tools.hcal_roch_hodesh'), 'roch-hodech');
     if (h.weekday === 6) {
-        const special = PeriodsCore.specialSabbaths(h.year).filter(s => s.day === fixed && Object.hasOwn(HCAL_SPECIAL_ART, s.type));
+        const special = PeriodsCore.specialSabbaths(h.year).filter(s => s.day === fixed && Object.prototype.hasOwnProperty.call(HCAL_SPECIAL_ART, s.type));
         const phases = PeriodsCore.periodById('chabbatot').phases;
         special.forEach(s => add(phases.find(p => p.id === s.type).fr, HCAL_SPECIAL_ART[s.type]));
         // Indice de Bechallah dans la table des parachiot ; la région est déjà prise en compte.

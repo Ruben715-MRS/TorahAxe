@@ -23,6 +23,8 @@ const ctx = vm.createContext({
         }),
     },
 });
+// Safari iOS 15.0–15.3 ne fournit pas Object.hasOwn.
+vm.runInContext('delete Object.hasOwn', ctx);
 vm.runInContext(fs.readFileSync(path.join(root, 'js/app/hebrew-calendar.js'), 'utf8'), ctx);
 const eventRows = (fixed, israel = false, habad = false) => ctx.hcalDayEvents(HebrewCalendarCore.dayInfo(fixed, israel, habad), fixed, israel);
 const iconsAt = (fixed, israel = false, habad = false) => Array.from(eventRows(fixed, israel, habad).flatMap(r => r.ids), id => ctx.hcalIcon(id).dataset.eventIcon);
