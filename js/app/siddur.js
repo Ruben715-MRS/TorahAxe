@@ -285,7 +285,8 @@ const SD_RAYONS = [
         { key: 'g:arvit', he: 'ערבית', group: 'arvit' },
         { key: 's:chema-coucher', he: 'על המיטה', ids: ['chema-coucher'] },
         { key: 'g:hatsot', he: 'חצות', group: 'hatsot' },
-        { key: 's:tikoun-haklali', he: 'תיקון הכללי', ids: ['tikoun-haklali'] }
+        { key: 's:tikoun-haklali', he: 'תיקון הכללי', group: 'tikoun-haklali' },
+        { key: 's:iggeret-haramban', he: 'אגרת הרמב"ן', ids: ['iggeret-haramban'] }
     ] },
     { id: 'chabbat', he: 'שבת', fr: 'Chabbat', rows: [
         { key: 'g:chabbat-accueil', he: 'קבלת שבת', group: 'chabbat-accueil' },
