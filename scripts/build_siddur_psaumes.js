@@ -1,5 +1,6 @@
 // Ajoute au siddour (data/siddur/) deux sections faites de psaumes, prises sur le Tanakh de l'application (data/tanakh/psaumes.json) :
 //  - « Tikoun Haklali » : les dix psaumes 16, 32, 41, 42, 59, 77, 90, 105, 137 et 150 ;
+//  - « Iggeret HaRamban » : la lettre du Ramban à son fils sur l'humilité (hébreu vocalisé : Sefaria, Torat Emet 357 ; traduction française de l'application, scripts/sources/iggeret-haramban.json) ;
 //  - « Hashkaba » : le psaume 119, une strophe (8 versets) par lettre de l'alphabet, pour lire les lettres du nom du défunt puis celles de « נשמה ».
 // Le texte hébreu est celui de tanach.us (domaine public) sans les signes de cantillation, comme le reste du siddour ; la traduction française est
 // celle de la Bible du Rabbinat 1899, déjà dans data/tanakh/psaumes.json (domaine public). Pour une lecture (qeré / ketiv), on garde le mot lu (qeré).
@@ -13,6 +14,7 @@ const S = require('../js/siddurCore.js');
 const ROOT = path.resolve(__dirname, '..');
 const DIR = path.join(ROOT, 'data', 'siddur');
 const PSALMS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'tanakh', 'psaumes.json'), 'utf8'));
+const RAMBAN = JSON.parse(fs.readFileSync(path.join(__dirname, 'sources', 'iggeret-haramban.json'), 'utf8'));
 const SOURCE = 'Psaumes (Tanakh de l\'application : tanach.us, domaine public), traduction française Bible du Rabbinat 1899';
 
 // Les psaumes du Tikoun Haklali, avec leur numéro en lettres hébraïques.
@@ -72,6 +74,14 @@ function build() {
             fr: 'Psaume 119, une strophe par lettre de l’alphabet. On lit d’ordinaire les strophes des lettres du nom du défunt, puis celles du mot « נשמה » (l’âme) : suivez l’usage de votre communauté.' }],
         LETTRES.map((l, i) => ({ html: '<small><b>' + l + '</b></small><br>' + v119.slice(i * 8, i * 8 + 8).join(' '), fr: 'Strophe ' + (i + 1) + ' (' + l.normalize('NFD').replace(/[֑-ׇ]/g, '') + '). ' + f119.slice(i * 8, i * 8 + 8).join(' ') }))
     )));
+    // La lettre du Ramban : troisième onglet. Texte de Torat Emet 357 (Sefaria) ; la traduction française est celle de l'application.
+    // Contenu **à relire par une personne compétente** (note pour le développeur, jamais affichée).
+    const ramban = section('iggeret-haramban', 'אגרת הרמב"ן', 'Lettre du Ramban', 'אגרת הרמב"ן', [].concat(
+        [{ html: '<small>' + RAMBAN.note + '</small>', fr: RAMBAN.fr_note }],
+        RAMBAN.paragraphs.map((x, i) => ({ html: x, fr: RAMBAN.fr[i] }))
+    ));
+    ramban.file.ref = 'Lettre du Ramban (hébreu : Torat Emet 357, via Sefaria), traduction française de l\'application';
+    out.push(ramban);
     return out;
 }
 
@@ -86,7 +96,7 @@ sections.forEach(s => {
 const idxPath = path.join(DIR, 'index.json');
 const index = JSON.parse(fs.readFileSync(idxPath, 'utf8'));
 index.groups = index.groups.filter(g => g.id !== 'psaumes-prieres');
-index.groups.push({ id: 'psaumes-prieres', fr: 'Psaumes de prière (Tikoun Haklali, Hashkaba)', sections: sections.map(s => s.entry) });
+index.groups.push({ id: 'psaumes-prieres', fr: 'Psaumes de prière (Tikoun Haklali, Hashkaba) et lettre du Ramban', sections: sections.map(s => s.entry) });
 fs.writeFileSync(idxPath, JSON.stringify(index));
 const frIdxPath = path.join(DIR, 'fr', 'index.json');
 const frIdx = JSON.parse(fs.readFileSync(frIdxPath, 'utf8'));

@@ -39,7 +39,7 @@ test('Hashkaba : le psaume 119 en 22 strophes de 8 versets, une par lettre', () 
 });
 
 test('texte propre : ni cantillation, ni ketiv/qeré brut, ni paseq, ni signe de fin de verset de la source', () => {
-    ['tikoun-haklali', 'hashkaba'].forEach(id => {
+    ['tikoun-haklali', 'hashkaba', 'iggeret-haramban'].forEach(id => {
         read(id + '.json').segments.forEach(seg => {
             assert.ok(!/[֑-֯׀׃ׅׄ‍\[\]#]/.test(plainHe(seg)), id + ' : signe indésirable');
         });
@@ -51,7 +51,7 @@ test('texte propre : ni cantillation, ni ketiv/qeré brut, ni paseq, ni signe de
 
 test('traductions : rattachées au bon segment, comptées dans fr/index.json, et complètes', () => {
     const frIndex = read('fr/index.json');
-    ['tikoun-haklali', 'hashkaba'].forEach(id => {
+    ['tikoun-haklali', 'hashkaba', 'iggeret-haramban'].forEach(id => {
         const sec = read(id + '.json'), fr = read('fr/' + id + '.json');
         const keys = Object.keys(fr.t);
         assert.strictEqual(keys.length, sec.segments.length - 1, id + ' : tout segment sauf le titre est traduit');
@@ -67,18 +67,28 @@ test('traductions : rattachées au bon segment, comptées dans fr/index.json, et
     assert.ok(t[5][1].includes(sp(PSALMS.french[15][0])) && t[5][1].includes(sp(PSALMS.french[15][PSALMS.french[15].length - 1])));
 });
 
-test('les trois siddourim (séfarade, ashkénaze, \'Habad) proposent les deux sections', () => {
+test('les trois siddourim (séfarade, ashkénaze, \'Habad) proposent les trois sections', () => {
     ['index.json', 'ashkenaz/index.json', 'habad/index.json'].forEach(f => {
         const g = read(f).groups.find(x => x.id === 'psaumes-prieres');
         assert.ok(g, f + ' : groupe absent');
-        assert.deepStrictEqual(g.sections.map(s => s.id), ['tikoun-haklali', 'hashkaba']);
+        assert.deepStrictEqual(g.sections.map(s => s.id), ['tikoun-haklali', 'hashkaba', 'iggeret-haramban']);
         g.sections.forEach(s => assert.strictEqual(s.segments, read(s.id + '.json').segments.length));
         if (f !== 'index.json') g.sections.forEach(s => assert.strictEqual(s.from, 'sefarade', f + ' : ' + s.id));
     });
 });
 
-test('l\'écran du siddour range les deux sections dans un rayon', () => {
+test('l\'écran du siddour range les trois sections dans un rayon', () => {
     const src = fs.readFileSync(path.join(__dirname, '..', 'js', 'app', 'siddur.js'), 'utf8');
     assert.ok(/ids: \['tikoun-haklali'\]/.test(src));
     assert.ok(/ids: \['hashkaba'\]/.test(src));
+});
+
+test('Lettre du Ramban : troisième onglet, texte vocalisé complet et traduit', () => {
+    const sec = read('iggeret-haramban.json');
+    assert.strictEqual(sec.segments.length, 1 + 1 + 7);                 // titre, présentation, sept paragraphes
+    const bare = i => S.stripNiqqud(plainHe(sec.segments[i]));
+    assert.ok(bare(2).startsWith('שמע בני מוסר אביך'));
+    assert.ok(bare(8).endsWith('עד עולם אמן סלה:'));
+    assert.ok(!sec.segments.some(s => /יְהֹוָה/.test(s)), 'le Nom s\'écrit comme dans le reste du siddour');
+    assert.ok(read('fr/iggeret-haramban.json').t[8][1].includes('Amen, sélah'));
 });
