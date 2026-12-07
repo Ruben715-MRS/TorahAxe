@@ -259,7 +259,7 @@
     // « Chéma Kolénou » (Choméa Téfila) : la prière personnelle. Pour le rite séfarade, l'endroit est marqué d'un astérisque dans le texte (js/app/siddur.js : sdAddPersoStar),
     // après « Ki El choméa téfilot vétaḥanounim Ata » et avant « Oumilfanékha malkénou » (emplacement donné par plusieurs siddourim séfarades).
     // PERSO_INTRO : l'introduction des autres rites (avant la conclusion « Ki Ata choméa »). PERSO_PARNASSA : bloc séfarade de Chaharit, Min'ha et 'Arvit.
-    // À RELIRE PAR UN RAV : le texte de PERSO_PARNASSA a été recopié d'une photo de siddour, sans voyelles (marqueur pour le développeur : jamais affiché dans l'application).
+    // À RELIRE PAR UN RAV : le texte de PERSO_PARNASSA a été recopié d'une photo de siddour, voyelles comprises (marqueur pour le développeur : jamais affiché dans l'application).
     var PERSO_INTRO = 'Cette bénédiction est le moment privilégié pour ajouter votre prière personnelle : une demande pour vous ou pour vos proches (santé, subsistance, mariage, réussite, retour vers Hachem…). On la dit à voix basse, avant la phrase « Car Tu entends la prière de toute bouche » qui conclut la bénédiction, en hébreu ou dans la langue que vous maîtrisez.';
     var PERSO = {
         summary: '* Halakha : ajouter sa prière personnelle',
@@ -289,8 +289,8 @@
         h: 'Une prière pour la subsistance',
         intro: 'Dans plusieurs siddourim séfarades, on lit ici : « Il convient, ici, de confesser ses fautes et d\'intercaler une prière pour la prospérité matérielle ». Les jours sans supplications, on commence à « Vihi ratson ».',
         he: [
-            'רבונו של עולם, חטאתי עויתי ופשעתי לפניך, יהי רצון מלפניך שתמחל ותסלח ותכפר לי על כל מה שחטאתי ושעויתי ושפשעתי לפניך מיום שנבראתי עד היום הזה.',
-            'ויהי רצון מלפניך ה\' אלהינו ואלהי אבותינו, שתזמין פרנסתנו ומזונותינו, לי ולכל אנשי ביתי, היום ובכל יום ויום, ברוח ולא בצמצום, בכבוד ולא בבזוי, בנחת ולא בצער, ולא אצטרך למתנות בשר ודם ולא לידי הלואתם, אלא מידך הרחבה, הפתוחה והמלאה, בזכות שמך הגדול (דיקרנוסא גימטריא חת"ך) הממנה על הפרנסה.'
+            'רִבּוֹנוֹ שֶׁל עוֹלָם, חָטָאתִי עָוִיתִי וּפָשַׁעְתִּי לְפָנֶיךָ, יְהִי רָצוֹן מִלְּפָנֶיךָ שֶׁתִּמְחֹל וְתִסְלַח וּתְכַפֵּר לִי עַל כָּל מַה שֶּׁחָטָאתִי וְשֶׁעָוִיתִי וְשֶׁפָּשַׁעְתִּי לְפָנֶיךָ מִיּוֹם שֶׁנִּבְרֵאתִי עַד הַיּוֹם הַזֶּה.',
+            'וִיהִי רָצוֹן מִלְּפָנֶיךָ ה\' אֱלֹהֵינוּ וֵאלֹהֵי אֲבוֹתֵינוּ, שֶׁתַּזְמִין פַּרְנָסָתֵנוּ וּמְזוֹנוֹתֵינוּ, לִי וּלְכָל אַנְשֵׁי בֵיתִי, הַיּוֹם וּבְכָל יוֹם וָיוֹם, בְּרֶוַח וְלֹא בְצִמְצוּם, בְּכָבוֹד וְלֹא בְּבִזּוּי, בְּנַחַת וְלֹא בְצַעַר, וְלֹא אֶצְטָרֵךְ לְמַתְּנוֹת בָּשָׂר וָדָם וְלֹא לִידֵי הַלְוָאָתָם, אֶלָּא מִיָּדְךָ הָרְחָבָה, הַפְּתוּחָה וְהַמְּלֵאָה, בִּזְכוּת שִׁמְךָ הַגָּדוֹל (דִּיקְרְנוֹסָא גִּימַטְרִיָּא חַתְ"ךְ) הַמְמֻנֶּה עַל הַפַּרְנָסָה.'
         ],
         items: [
             ['Traduction', 'Maître du monde, j\'ai fauté, j\'ai commis des torts et des transgressions devant Toi ; qu\'il soit de Ta volonté de me pardonner, de m\'absoudre et de m\'accorder l\'expiation pour tout ce que j\'ai fauté, tout tort et toute transgression commis devant Toi depuis le jour où j\'ai été créé jusqu\'à ce jour. Que ce soit Ta volonté, Éternel notre Dieu et Dieu de nos pères, de nous préparer notre subsistance et nos moyens de vivre, à moi et à tous les membres de ma maison, aujourd\'hui et chaque jour : dans l\'aisance et non dans la gêne, dans l\'honneur et non dans le mépris, dans la quiétude et non dans la peine ; que je n\'aie pas besoin des dons de chair et de sang, ni de leurs prêts, mais que tout vienne de Ta main large, ouverte et pleine, par le mérite de Ton grand Nom, qui est préposé à la subsistance.']
