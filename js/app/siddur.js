@@ -3060,14 +3060,12 @@ function sdHalakhaCard(data) {
     return fold;
 }
 
-// « Chéma Kolénou » : l'endroit pour ajouter sa prière personnelle. Un petit texte pour tous les rites, et la halakha séfarade en dépliant dessous.
+// « Chéma Kolénou » : l'endroit pour ajouter sa prière personnelle. Rien dans le texte de la prière : un dépliant fermé, dont l'introduction est le petit texte,
+// puis (rite séfarade) la halakha. Les autres rites n'ont que l'introduction.
 function sdPersoCard() {
-    const box = sdEl('div', 'sd-perso');
-    const p = sdEl('p', 'sd-perso-text', 'Cette bénédiction est le moment privilégié pour ajouter votre prière personnelle : une demande pour vous ou pour vos proches (santé, subsistance, mariage, réussite, retour vers Hachem…). On la dit à voix basse, avant la phrase « Car Tu entends la prière de toute bouche » qui conclut la bénédiction, en hébreu ou dans la langue que vous maîtrisez.');
-    p.lang = 'fr';
-    box.appendChild(p);
-    if (typeof SiddurHalakhaData !== 'undefined' && SiddurHalakhaData.PERSO && sdRite() === 'sefarade') box.appendChild(sdHalakhaCard(SiddurHalakhaData.PERSO));
-    return box;
+    const D = typeof SiddurHalakhaData !== 'undefined' ? SiddurHalakhaData : null;
+    if (!D || !D.PERSO) return null;
+    return sdHalakhaCard(sdRite() === 'sefarade' ? D.PERSO : { summary: 'Ajouter sa prière personnelle', intro: D.PERSO_INTRO, blocks: [] });
 }
 
 // Birkat haMazon : un « Harahaman » par ligne (la source en met plusieurs dans un segment, séparés par « * » ou par un point).
@@ -3775,7 +3773,7 @@ function sdRenderSection(section) {
         if (!g) {
             headFor(i, i);
             // Amida : la prière personnelle, une seule fois, juste avant « Car Tu entends la prière de toute bouche » (ou, quand la bénédiction est d'un seul tenant, au début de la bénédiction).
-            if (amida && open && open.id === 'tefila' && !persoDone && (/^כי אתה שומע/.test(bares[i]) || (/^שמע קולנו/.test(bares[i]) && /כי אתה שומע/.test(bares[i])))) { persoDone = true; out.appendChild(sdPersoCard()); }
+            if (amida && open && open.id === 'tefila' && !persoDone && (/^כי אתה שומע/.test(bares[i]) || (/^שמע קולנו/.test(bares[i]) && /כי אתה שומע/.test(bares[i])))) { persoDone = true; const pc = sdPersoCard(); if (pc) out.appendChild(pc); }
             out.appendChild(seg(i)); hatAfter(i, i); flushEnd();
             if (section.id === 'rh-ouva-letsion' && /כל המיחלים ליהוה$/.test(bares[i])) out.appendChild(sdSkipButton());
             if (isHallel && sdRite() !== 'sefarade' && /מלך מהלל בתשבחות$/.test(bares[i])) out.appendChild(sdHallelFinalNote(sdRite()));

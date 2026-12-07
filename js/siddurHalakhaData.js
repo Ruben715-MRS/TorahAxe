@@ -257,10 +257,14 @@
     };
 
     // « Chéma Kolénou » (Choméa Téfila) : la prière personnelle ; affichée par js/app/siddur.js (sdPersoCard), au moment où l'on peut l'ajouter, pour le rite séfarade.
+    var PERSO_INTRO = 'Cette bénédiction est le moment privilégié pour ajouter votre prière personnelle : une demande pour vous ou pour vos proches (santé, subsistance, mariage, réussite, retour vers Hachem…). On la dit à voix basse, avant la phrase « Car Tu entends la prière de toute bouche » qui conclut la bénédiction, en hébreu ou dans la langue que vous maîtrisez.';
     var PERSO = {
         summary: 'Halakha : ajouter sa prière personnelle',
-        intro: 'Selon la halakha séfarade établie par Maran Rabbi Yossef Karo (Choul\'han Aroukh, Ora\'h \'Haïm 119, 1) et les décisionnaires ultérieurs (Kaf Ha\'Haïm, Rav Ovadia Yossef dans Yalkout Yossef), la bénédiction « Chéma Kolénou » (Choméa Téfila, « l\'écoute de la prière ») est l\'endroit par excellence de la Amida pour adresser à Hachem toute demande personnelle, quel qu\'en soit le domaine (santé, subsistance, mariage, réussite, téchouva, etc.). Par piété (midat \'hassidout), il est même recommandé de réserver toutes ses requêtes personnelles pour cette bénédiction plutôt que de les insérer dans les précédentes.',
+        intro: PERSO_INTRO,
         blocks: [
+            { h: 'Ce que dit la halakha séfarade', items: [
+                'Selon la halakha séfarade établie par Maran Rabbi Yossef Karo (Choul\'han Aroukh, Ora\'h \'Haïm 119, 1) et les décisionnaires ultérieurs (Kaf Ha\'Haïm, Rav Ovadia Yossef dans Yalkout Yossef), la bénédiction « Chéma Kolénou » (Choméa Téfila, « l\'écoute de la prière ») est l\'endroit par excellence de la Amida pour adresser à Hachem toute demande personnelle, quel qu\'en soit le domaine (santé, subsistance, mariage, réussite, téchouva, etc.). Par piété (midat \'hassidout), il est même recommandé de réserver toutes ses requêtes personnelles pour cette bénédiction plutôt que de les insérer dans les précédentes.'
+            ] },
             { h: 'À quel moment exact', items: [
                 'On dit le texte jusqu\'à « \'Honénou va\'anénou ouchéma téfilaténou », puis on formule sa prière personnelle, juste avant la phrase de conclusion « Ki Ata choméa téfilat kol pé » (« Car Tu entends la prière de toute bouche »). On termine alors par « Baroukh Ata… choméa téfila ».',
                 ['Jour de jeûne public', 'On dit d\'abord « \'Anénou », puis sa demande personnelle.']
@@ -280,5 +284,5 @@
 
     function forSection(id) { return Object.prototype.hasOwnProperty.call(SECTIONS, id) ? SECTIONS[id] : null; }
 
-    return { SECTIONS: SECTIONS, CHEMA: CHEMA, WOMEN: WOMEN, PERSO: PERSO, forSection: forSection };
+    return { SECTIONS: SECTIONS, CHEMA: CHEMA, WOMEN: WOMEN, PERSO: PERSO, PERSO_INTRO: PERSO_INTRO, forSection: forSection };
 }));

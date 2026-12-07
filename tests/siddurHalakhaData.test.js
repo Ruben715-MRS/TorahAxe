@@ -63,6 +63,6 @@ test('halakha : la note des femmes (profil femme) est au début du siddour séfa
 test('Amida : la prière personnelle (Chéma Kolénou) s\'affiche une fois, avant « Ki Ata choméa », avec sa note de halakha séfarade', () => {
     assert.ok(D.PERSO && D.PERSO.blocks.length && D.PERSO.source);
     const src = fs.readFileSync(path.join(root, 'js/app/siddur.js'), 'utf8');
-    assert.ok(/function sdPersoCard/.test(src) && /SiddurHalakhaData\.PERSO/.test(src));
+    assert.ok(/function sdPersoCard/.test(src) && /D\.PERSO_INTRO/.test(src));
     assert.ok(/!persoDone[^\n]*כי אתה שומע[^\n]*sdPersoCard\(\)/.test(src));
 });
