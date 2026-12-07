@@ -37,6 +37,10 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>TorahAxe ajoute les fêtes, jeûnes, Chabbat et dates que vous choisissez dans un calendrier « TorahAxe » de votre app Calendrier. Seul ce calendrier est lu ou modifié ; rien n'est envoyé hors de votre appareil.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>TorahAxe ajoute les fêtes, jeûnes, Chabbat et dates que vous choisissez dans un calendrier « TorahAxe » de votre app Calendrier. Seul ce calendrier est lu ou modifié ; rien n'est envoyé hors de votre appareil.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Votre position sert à calculer les horaires (Zmanim) de l'endroit où vous êtes et la direction de Jérusalem. Elle reste sur votre appareil.</string>
 	<key>UIApplicationSceneManifest</key>

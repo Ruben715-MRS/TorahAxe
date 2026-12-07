@@ -49,8 +49,11 @@ function icsBuild(o) {
         fromFixed: range.fromFixed, toFixed: range.toFixed, israel: o.israel, habad: o.habad, rite: typeof riteGet === 'function' ? riteGet() : 'sefarade', items: items,
         include: { feasts: o.feasts, roshChodesh: o.roshChodesh, shabbat: o.shabbat, personal: o.personal, modern: o.israel }, names: icsNames()
     });
-    return { text: IcsCore.serialize(list, { calName: t('ics.calname'), nowMs: Date.now() }), count: list.length };
+    return { text: IcsCore.serialize(list, { calName: t('ics.calname'), nowMs: Date.now() }), count: list.length, list: list };
 }
+
+// L'application iOS écrit directement dans l'app Calendrier (plugin natif CalendarExport) ; ailleurs, null.
+function icsDirect() { return IcsCore.calendarPlugin({ capacitor: window.Capacitor }); }
 
 // Remet le fichier à l'appareil (feuille de partage d'iOS dans l'application, sinon celle du navigateur, sinon un téléchargement) : voir IcsCore.deliver.
 function icsDeliver(name, text) {
@@ -103,21 +106,45 @@ function icsPanel(ctx) {
     periodRow.appendChild(sel);
     box.appendChild(periodRow);
 
-    const button = icsEl('button', 'btn ics-button', t('ics.button'));
-    button.type = 'button';
+    const direct = !!icsDirect();
     const status = icsEl('p', 'tool-small ics-status');
     status.setAttribute('role', 'status');
-    button.onclick = () => {
-        if (!(prefs.feasts || prefs.roshChodesh || prefs.shabbat || (nPersonal && prefs.personal))) { status.textContent = t('ics.nothing'); return; }
-        button.disabled = true;
+    const buttons = [];
+    const busy = on => buttons.forEach(b => { b.disabled = on; });
+    const hasChoice = () => prefs.feasts || prefs.roshChodesh || prefs.shabbat || (nPersonal && prefs.personal);
+    // Construit le contenu choisi (ou dit pourquoi il n'y en a pas), puis passe la main à `then`.
+    const run = then => {
+        if (!hasChoice()) { status.textContent = t('ics.nothing'); return; }
+        busy(true);
+        status.textContent = '';
         icsEnsureParashot().then(() => {
             const years = prefs.years === 2 ? 2 : 1;
             const r = icsBuild({ year: ctx.year, israel: ctx.israel, habad: ctx.habad, years: years, feasts: prefs.feasts, roshChodesh: prefs.roshChodesh, shabbat: prefs.shabbat, personal: !!(nPersonal && prefs.personal) });
             const name = 'torahaxe-calendrier-' + ctx.year + (years === 2 ? '-' + (ctx.year + 1) : '') + '.ics';
-            return icsDeliver(name, r.text).then(state => { status.textContent = state === 'done' ? t('ics.done', { file: name, n: r.count }) : (state === 'cancel' ? '' : t('ics.error')); });
-        }).catch(() => { status.textContent = t('ics.error'); }).then(() => { button.disabled = false; });
+            return then(r, name);
+        }).catch(() => { status.textContent = t('ics.error'); }).then(() => { busy(false); });
     };
-    box.appendChild(button);
+    const fileButton = (label, className) => {
+        const b = icsEl('button', className, label);
+        b.type = 'button';
+        b.onclick = () => run((r, name) => icsDeliver(name, r.text).then(state => { status.textContent = state === 'done' ? t('ics.done', { file: name, n: r.count }) : (state === 'cancel' ? '' : t('ics.error')); }));
+        buttons.push(b);
+        return b;
+    };
+    if (direct) {
+        // iPhone (application) : un seul geste, l'événement arrive dans l'app Calendrier. Le fichier .ics reste proposé, en second, pour un autre agenda (Google, Outlook).
+        const add = icsEl('button', 'btn ics-button', t('ics.button_calendar'));
+        add.type = 'button';
+        add.onclick = () => run(r => IcsCore.addToCalendar({ capacitor: window.Capacitor }, r.list, t('ics.calname_native')).then(res => {
+            status.textContent = res.state === 'done' ? t('ics.added', { n: res.added, calendar: res.calendar })
+                : res.state === 'denied' ? t('ics.denied') : t('ics.error_calendar');
+        }));
+        buttons.push(add);
+        box.appendChild(add);
+        box.appendChild(fileButton(t('ics.button_file'), 'btn btn-secondary ics-button ics-button-secondary'));
+    } else {
+        box.appendChild(fileButton(t('ics.button'), 'btn ics-button'));
+    }
     box.appendChild(status);
     box.appendChild(icsEl('p', 'tool-small', t('ics.note_times')));
     return box;

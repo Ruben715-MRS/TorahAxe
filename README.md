@@ -16,6 +16,8 @@ Réglages › Simulation de moment : on choisit un jour, une heure (24 h) et, en
 ## Export vers l'agenda (.ics)
 
 Calendrier hébraïque › Fêtes › « Exporter vers mon agenda » : un fichier `.ics` (fêtes et jeûnes, Roch 'Hodech, Chabbat avec sa paracha, dates personnelles marquées privées), en journées entières ; une fête commence la veille au soir, ce que dit la description. Le fichier est fabriqué sur l'appareil par `js/icsCore.js` (pur, testé dans `tests/icsCore.test.js`) ; le panneau est dans `js/app/ics-export.js`.
+
+**Sur iPhone (application)** : le bouton « Ajouter à mon calendrier » écrit directement dans l'app Calendrier, dans un calendrier « TorahAxe » (plugin natif `ios/App/App/CalendarExportPlugin.swift`, EventKit, accès complet demandé à la première utilisation ; un nouvel ajout remplace les événements du calendrier « TorahAxe » sur la période). Le fichier `.ics` reste proposé en second, pour Google Agenda ou Outlook, et sur le web.
 Remise du fichier (`IcsCore.deliver`) : dans l'application iOS, `@capacitor/filesystem` l'écrit dans le cache de l'app et `@capacitor/share` ouvre la feuille de partage d'iOS (un téléchargement par lien ne marche pas dans la WebView) ; dans un navigateur de téléphone, la feuille de partage du navigateur ; sinon, un téléchargement.
 Après avoir tiré ce changement : `npm install`, puis `npm run cap:build:ios` (régénère `www/` et la configuration d'iOS), puis dans Xcode **File › Packages › Reset Package Caches** et une compilation (`Package.swift` de `CapApp-SPM` déclare les deux nouveaux plugins).
 
