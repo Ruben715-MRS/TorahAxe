@@ -17,6 +17,17 @@ BIT = 2048
 PARASHOT = [('Vayikra', 1, 1), ('Tzav', 6, 1), ('Shmini', 9, 1), ('Tazria', 12, 1), ('Metzora', 14, 1),
             ('Achrei Mot', 16, 1), ('Kedoshim', 19, 1), ('Emor', 21, 1), ('Behar', 25, 1), ('Bechukotai', 26, 3)]
 WINDOW = 60
+# Corrections faites à la main après relecture (début du paragraphe sans balises -> chapitre, verset).
+# Le rattachement automatique reste la règle ; ceci ne corrige que les erreurs constatées.
+OVERRIDES = [
+    ('ואת כל החלב אשר על הקרב:', 3, 3), ('והנה במה שכתב "המכסה את הקרב"', 3, 3),
+    ('ונשא השעיר עליו: מלת', 16, 22), ('ביד איש עתי המדברה: כבר אמר', 16, 22),
+    ('ולאלה תטמאו וכולי לכל הבהמה', 11, 24),
+    ('איש איש: כפל השם יורה', 18, 6),
+    ('איש איש כי יקלל:', 20, 9),
+    ('ובארו שתפס לשון "קיאה"', 20, 22), ('מה שאמרו "ושמרתם ועשיתם"', 20, 22),
+    ('וממה שכתב "אחרי נמכר גאולה תהיה לו"', 25, 48),
+]
 
 def get(url):
     for i in range(5):
@@ -75,7 +86,7 @@ def main():
     assert counts['order'][11] == 'malbim'
     out = [[[] for _ in ch] for ch in verses]
     flat = [(c, v) for c, ch in enumerate(verses) for v in range(len(ch))]
-    weak = 0; total = 0; nolem = 0; moved = 0
+    weak = 0; total = 0; nolem = 0; moved = 0; fixed = 0
     for pi, (name, c0, v0) in enumerate(PARASHOT):
         ref = urllib.parse.quote(f'Malbim on Leviticus, {name}')
         he = get(f'https://www.sefaria.org/api/texts/{ref}?context=0&commentary=0&pad=0&version=hebrew')['he']
@@ -117,6 +128,11 @@ def main():
                     if score(lem, verses[flat[start + j][0]][flat[start + j][1]]) >= 0.8]
             if cand and (nw >= 3 or len(cand) == 1):
                 path[i] = min(cand)[1]; moved += 1
+        for i, (si, par) in enumerate(pars):
+            txt = re.sub(r'<[^>]+>', '', par)
+            for pref, oc, ov in OVERRIDES:
+                if txt.startswith(pref) and start <= flat.index((oc - 1, ov - 1)) < end:
+                    path[i] = flat.index((oc - 1, ov - 1)) - start; fixed += 1
         for i, ((si, par), lem) in enumerate(zip(pars, lems)):
             total += 1
             j = path[i]
@@ -139,7 +155,7 @@ def main():
     for b in idx['books']:
         if b['id'] == 'levitique': b['malbim'] = True
     json.dump(idx, open(f'{D}/index.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-    print('paragraphes', total, '| sans lemme', nolem, '| rattachés au verset précédent', weak, '| déplacés', moved,
+    print('paragraphes', total, '| sans lemme', nolem, '| rattachés au verset précédent', weak, '| déplacés', moved, '| corrigés à la main', fixed,
           '| versets couverts', sum(1 for ch in out for x in ch if x), '/', len(flat))
 
 main()
