@@ -3060,6 +3060,16 @@ function sdHalakhaCard(data) {
     return fold;
 }
 
+// « Chéma Kolénou » : l'endroit pour ajouter sa prière personnelle. Un petit texte pour tous les rites, et la halakha séfarade en dépliant dessous.
+function sdPersoCard() {
+    const box = sdEl('div', 'sd-perso');
+    const p = sdEl('p', 'sd-perso-text', 'Cette bénédiction est le moment privilégié pour ajouter votre prière personnelle : une demande pour vous ou pour vos proches (santé, subsistance, mariage, réussite, retour vers Hachem…). On la dit à voix basse, avant la phrase « Car Tu entends la prière de toute bouche » qui conclut la bénédiction, en hébreu ou dans la langue que vous maîtrisez.');
+    p.lang = 'fr';
+    box.appendChild(p);
+    if (typeof SiddurHalakhaData !== 'undefined' && SiddurHalakhaData.PERSO && sdRite() === 'sefarade') box.appendChild(sdHalakhaCard(SiddurHalakhaData.PERSO));
+    return box;
+}
+
 // Birkat haMazon : un « Harahaman » par ligne (la source en met plusieurs dans un segment, séparés par « * » ou par un point).
 const SD_HARAHAMAN = /([.:])\s+(?=ה[֑-ׇ]*ר[֑-ׇ]*ח[֑-ׇ]*מ[֑-ׇ]*ן)/g;
 function sdSplitHarahaman(node) {
@@ -3564,6 +3574,7 @@ function sdRenderSection(section) {
     // La Qédoucha de la répétition : dans un bloc gris, de son titre jusqu'à la bénédiction suivante.
     let out = box;
     let open = null;
+    let persoDone = false;     // la prière personnelle (Chéma Kolénou) : une seule fois
     let pendingEnd = null;     // « Fin de la quatrième bérakha » : après le segment qui la porte
     const flushEnd = () => { if (!pendingEnd) return; const p = sdEl('p', 'sd-hat', '(' + pendingEnd + ')'); p.lang = 'fr'; out.appendChild(p); pendingEnd = null; };
     const headFor = (from, to) => {
@@ -3762,7 +3773,10 @@ function sdRenderSection(section) {
         }
         const g = byHeader[i];
         if (!g) {
-            headFor(i, i); out.appendChild(seg(i)); hatAfter(i, i); flushEnd();
+            headFor(i, i);
+            // Amida : la prière personnelle, une seule fois, juste avant « Car Tu entends la prière de toute bouche » (ou, quand la bénédiction est d'un seul tenant, au début de la bénédiction).
+            if (amida && open && open.id === 'tefila' && !persoDone && (/^כי אתה שומע/.test(bares[i]) || (/^שמע קולנו/.test(bares[i]) && /כי אתה שומע/.test(bares[i])))) { persoDone = true; out.appendChild(sdPersoCard()); }
+            out.appendChild(seg(i)); hatAfter(i, i); flushEnd();
             if (section.id === 'rh-ouva-letsion' && /כל המיחלים ליהוה$/.test(bares[i])) out.appendChild(sdSkipButton());
             if (isHallel && sdRite() !== 'sefarade' && /מלך מהלל בתשבחות$/.test(bares[i])) out.appendChild(sdHallelFinalNote(sdRite()));
             const sh = sdPrefs.fr ? null : sdShortHat(section.id, bares[i]);

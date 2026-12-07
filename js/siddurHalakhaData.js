@@ -256,7 +256,29 @@
         source: 'En cas de doute, demandez à votre rav : les usages varient selon les communautés.'
     };
 
+    // « Chéma Kolénou » (Choméa Téfila) : la prière personnelle ; affichée par js/app/siddur.js (sdPersoCard), au moment où l'on peut l'ajouter, pour le rite séfarade.
+    var PERSO = {
+        summary: 'Halakha : ajouter sa prière personnelle',
+        intro: 'Selon la halakha séfarade établie par Maran Rabbi Yossef Karo (Choul\'han Aroukh, Ora\'h \'Haïm 119, 1) et les décisionnaires ultérieurs (Kaf Ha\'Haïm, Rav Ovadia Yossef dans Yalkout Yossef), la bénédiction « Chéma Kolénou » (Choméa Téfila, « l\'écoute de la prière ») est l\'endroit par excellence de la Amida pour adresser à Hachem toute demande personnelle, quel qu\'en soit le domaine (santé, subsistance, mariage, réussite, téchouva, etc.). Par piété (midat \'hassidout), il est même recommandé de réserver toutes ses requêtes personnelles pour cette bénédiction plutôt que de les insérer dans les précédentes.',
+        blocks: [
+            { h: 'À quel moment exact', items: [
+                'On dit le texte jusqu\'à « \'Honénou va\'anénou ouchéma téfilaténou », puis on formule sa prière personnelle, juste avant la phrase de conclusion « Ki Ata choméa téfilat kol pé » (« Car Tu entends la prière de toute bouche »). On termine alors par « Baroukh Ata… choméa téfila ».',
+                ['Jour de jeûne public', 'On dit d\'abord « \'Anénou », puis sa demande personnelle.']
+            ] },
+            { h: 'Sous quelles conditions', items: [
+                ['La langue (Choul\'han Aroukh 101, 4 ; Yalkout Yossef, siman 119)', 'A priori (lekhat\'hila), lorsqu\'on prie seul, on formule ses demandes personnelles en hébreu. Mais si l\'on ne maîtrise pas assez l\'hébreu pour dire avec précision ce que l\'on souhaite, il est permis de les formuler dans la langue que l\'on maîtrise, par exemple en français.'],
+                ['Au singulier ou au pluriel (Choul\'han Aroukh 119, 1)', 'On peut prier dans « Chéma Kolénou » au singulier (pour soi-même, ou pour un proche en précisant son prénom et celui de sa mère) comme au pluriel (pour tout le peuple d\'Israël).'],
+                ['Voix et durée', 'La demande se dit à voix basse, comme le reste de la Amida (on doit seulement s\'entendre soi-même), et reste assez brève pour ne pas prendre de retard sur l\'assemblée quand on prie avec le minyan.'],
+                ['Quels jours', 'On peut ajouter des demandes personnelles tous les jours de semaine, y compris pendant \'Hanouka, \'Hol HaMoèd ou Pourim. C\'est interdit le Chabbat et les jours de Yom Tov, où « Chéma Kolénou » n\'est d\'ailleurs pas récitée.']
+            ] },
+            { h: 'Pour prier plus longuement en français', items: [
+                'Si l\'on a dépassé « Ki Ata choméa téfilat kol pé », ou si l\'on veut s\'épancher plus longuement en français sans aucune restriction, Maran (Ora\'h \'Haïm 122, 2) et le Rav Ovadia Yossef recommandent d\'ajouter ses prières personnelles à la toute fin de la Amida, dans le passage « Élohaï nétsor », juste avant le second verset « Yihyou lératson… » (avant de reculer de trois pas). À cet endroit, la prière personnelle dans sa propre langue est permise a priori selon tous les avis.'
+            ] }
+        ],
+        source: 'Sources : Choul\'han Aroukh, Ora\'h \'Haïm 101, 119 et 122 ; Kaf Ha\'Haïm ; Yalkout Yossef (Rav Ovadia Yossef). En cas de doute, demandez à votre rav : les usages varient selon les communautés.'
+    };
+
     function forSection(id) { return Object.prototype.hasOwnProperty.call(SECTIONS, id) ? SECTIONS[id] : null; }
 
-    return { SECTIONS: SECTIONS, CHEMA: CHEMA, WOMEN: WOMEN, forSection: forSection };
+    return { SECTIONS: SECTIONS, CHEMA: CHEMA, WOMEN: WOMEN, PERSO: PERSO, forSection: forSection };
 }));

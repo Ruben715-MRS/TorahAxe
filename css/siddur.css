@@ -192,6 +192,9 @@
 .sd-halakha-table th, .sd-halakha-table td { padding: 6px 8px; border: 1px solid var(--border-soft); text-align: left; vertical-align: top; }
 .sd-halakha-table thead th { background: var(--surface); color: var(--primary-blue); }
 .sd-halakha-table tbody th { font-weight: 700; }
+.sd-perso { margin: 4px 0 14px; }
+.sd-perso-text { margin: 0 0 8px; padding: 2px 12px; border-inline-start: 3px solid #d4a017; font-family: var(--font-main); font-size: 13.5px; line-height: 1.5; color: var(--text-dark); }
+.sd-perso > .sd-about { margin-bottom: 0; }
 .sd-about-note { margin: 0; font-size: 12px; color: var(--muted-text); }
 .sd-fr-seg { white-space: pre-line; }
 
