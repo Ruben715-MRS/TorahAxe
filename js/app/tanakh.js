@@ -16,7 +16,7 @@
 // produit par scripts/build_onkelos.js, chargé à la première coche). L'hébreu s'affiche alors même en mode « Français » ; la répétition est masquée aux
 // lecteurs d'écran. « Sans voyelles » s'applique aussi à l'araméen.
 // Commentateurs : le panneau repliable « Commentateurs » liste les exégètes du registre TANAKH_COMMENTATORS, une case chacun ;
-// plusieurs peuvent être cochés ensemble, chacun sous le verset. Aujourd'hui : Rachi, Rashbam, Ibn Ezra, Radak (Genèse et Psaumes), Ramban, Daat Zekenim, Abarbanel, Sforno, Kli Yakar, Or HaChaim, Netziv et Malbim (Torah sauf Lévitique), Malbim, et Rachi, Ibn Ezra, Radak, Malbim sur les Prophètes et les Écrits quand ils les couvrent ; par ordre chronologique.
+// plusieurs peuvent être cochés ensemble, chacun sous le verset. Aujourd'hui : Rachi, Rashbam, Ibn Ezra, Radak (Genèse et Psaumes), Ramban, Daat Zekenim, Abarbanel, Sforno, Kli Yakar, Or HaChaim, Netziv et Malbim (Torah), Malbim, et Rachi, Ibn Ezra, Radak, Malbim sur les Prophètes et les Écrits quand ils les couvrent ; par ordre chronologique.
 // Pour ajouter un exégète : une entrée du registre, ses fichiers data/tanakh/<préfixe><livre>.json (même format que Rachi :
 // chapters[chapitre][verset] = [commentaires] ; scripts/build_commentary.js) et la clé qui le déclare dans index.json (`rashi` pour Rachi).
 // Rachi : data/tanakh/rashi-<livre>.json, produit par scripts/build_rashi.js, chargé à la première coche. La traduction française
