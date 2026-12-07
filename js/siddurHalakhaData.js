@@ -258,7 +258,7 @@
 
     // « Chéma Kolénou » (Choméa Téfila) : la prière personnelle. Pour le rite séfarade, l'endroit est marqué d'un astérisque dans le texte (js/app/siddur.js : sdAddPersoStar),
     // après « Ki El choméa téfilot vétaḥanounim Ata » et avant « Oumilfanékha malkénou » (emplacement donné par plusieurs siddourim séfarades).
-    // PERSO_INTRO : l'introduction des autres rites (avant la conclusion « Ki Ata choméa »). PERSO_PARNASSA : bloc de Chaharit séfarade seulement.
+    // PERSO_INTRO : l'introduction des autres rites (avant la conclusion « Ki Ata choméa »). PERSO_PARNASSA : bloc séfarade de Chaharit, Min'ha et 'Arvit.
     // À RELIRE PAR UN RAV : le texte de PERSO_PARNASSA a été recopié d'une photo de siddour, sans voyelles (marqueur pour le développeur : jamais affiché dans l'application).
     var PERSO_INTRO = 'Cette bénédiction est le moment privilégié pour ajouter votre prière personnelle : une demande pour vous ou pour vos proches (santé, subsistance, mariage, réussite, retour vers Hachem…). On la dit à voix basse, avant la phrase « Car Tu entends la prière de toute bouche » qui conclut la bénédiction, en hébreu ou dans la langue que vous maîtrisez.';
     var PERSO = {
@@ -284,9 +284,9 @@
         ],
         source: 'Sources : Choul\'han Aroukh, Ora\'h \'Haïm 101, 119 et 122 ; Kaf Ha\'Haïm ; Yalkout Yossef (Rav Ovadia Yossef). En cas de doute, demandez à votre rav : les usages varient selon les communautés.'
     };
-    // Cha'harit (séfarade) : dans plusieurs siddourim, on confesse ses fautes et on intercale ici une prière pour la subsistance.
+    // Cha'harit, Min'ha et 'Arvit (séfarade) : dans plusieurs siddourim, on confesse ses fautes et on intercale ici une prière pour la subsistance.
     var PERSO_PARNASSA = {
-        h: 'Une prière pour la subsistance (Cha\'harit)',
+        h: 'Une prière pour la subsistance',
         intro: 'Dans plusieurs siddourim séfarades, on lit ici : « Il convient, ici, de confesser ses fautes et d\'intercaler une prière pour la prospérité matérielle ». Les jours sans supplications, on commence à « Vihi ratson ».',
         he: [
             'רבונו של עולם, חטאתי עויתי ופשעתי לפניך, יהי רצון מלפניך שתמחל ותסלח ותכפר לי על כל מה שחטאתי ושעויתי ושפשעתי לפניך מיום שנבראתי עד היום הזה.',

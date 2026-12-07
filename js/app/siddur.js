@@ -3073,7 +3073,7 @@ function sdPersoCard(id) {
     if (!D || !D.PERSO) return null;
     if (sdRite() !== 'sefarade') return sdHalakhaCard({ summary: 'Ajouter sa prière personnelle', intro: D.PERSO_INTRO, blocks: [] });
     const data = Object.assign({}, D.PERSO, { blocks: D.PERSO.blocks.slice() });
-    if (id === 'chacharit-amida' && D.PERSO_PARNASSA) data.blocks.splice(2, 0, D.PERSO_PARNASSA);        // la prière pour la subsistance : Cha'harit seulement
+    if (/^(chacharit|minha|arvit)-amida$/.test(id) && D.PERSO_PARNASSA) data.blocks.splice(2, 0, D.PERSO_PARNASSA);        // la prière pour la subsistance : Cha'harit, Min'ha et 'Arvit (pas le 9 Av)
     return sdHalakhaCard(data);
 }
 // L'astérisque (séfarade) : après « Ki El choméa téfilot vétaḥanounim Ata », avant « Oumilfanékha malkénou » ; un nœud { k: 'star' } glissé dans l'arbre, le texte n'est pas modifié.
