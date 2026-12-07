@@ -110,3 +110,15 @@ test('Lettre du Ramban : troisième onglet, texte vocalisé complet et traduit',
     assert.ok(!sec.segments.some(s => /יְהֹוָה/.test(s)), 'le Nom s\'écrit comme dans le reste du siddour');
     assert.ok(read('fr/iggeret-haramban.json').t[8][1].includes('Amen, sélah'));
 });
+
+test('Tikoun Haklali : chaque texte a son paratexte (contexte et sens), et la prière finale est vocalisée', () => {
+    TIKOUN_IDS.forEach(id => {
+        const a = read(id + '.json').about;
+        assert.ok(a && a.contexte && a.sens && a.titre, id + ' : paratexte incomplet');
+    });
+    const fin = plainHe(read('tikoun-haklali-fin.json').segments[1]);
+    const mots = fin.split(/\s+/).filter(w => /[א-ת]/.test(w));
+    const vocalises = mots.filter(w => /[ְ-ׇ]/.test(w)).length;
+    assert.ok(vocalises / mots.length > 0.95, 'prière finale : ' + vocalises + ' mots vocalisés sur ' + mots.length);
+    assert.ok(S.stripNiqqud(fin).includes('עלת העלות וסבת כל הסבות'));
+});

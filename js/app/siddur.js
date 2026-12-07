@@ -3008,7 +3008,7 @@ function sdAppendSegs(host, from, to, bares, byHeader, seg, tahan) {
 function sdAboutCard(about) {
     const card = sdEl('details', 'sd-about');
     card.open = true;
-    card.appendChild(sdEl('summary', '', 'À propos de ce chant'));
+    card.appendChild(sdEl('summary', '', about.titre || 'À propos de ce chant'));
     [['Auteur', about.auteur], ['Contexte', about.contexte], ['Sens', about.sens]].forEach(([label, text]) => {
         if (!text) return;
         const row = sdEl('p', 'sd-about-row');
