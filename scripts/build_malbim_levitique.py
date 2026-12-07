@@ -75,7 +75,7 @@ def main():
     assert counts['order'][11] == 'malbim'
     out = [[[] for _ in ch] for ch in verses]
     flat = [(c, v) for c, ch in enumerate(verses) for v in range(len(ch))]
-    weak = 0; total = 0; nolem = 0
+    weak = 0; total = 0; nolem = 0; moved = 0
     for pi, (name, c0, v0) in enumerate(PARASHOT):
         ref = urllib.parse.quote(f'Malbim on Leviticus, {name}')
         he = get(f'https://www.sefaria.org/api/texts/{ref}?context=0&commentary=0&pad=0&version=hebrew')['he']
@@ -107,6 +107,16 @@ def main():
         for bk in reversed(back):
             j = bk[j]; path.append(j)
         path.reverse()
+        # Réparation locale : le Malbim ne suit pas toujours l'ordre des versets (il revient parfois sur
+        # un verset plus haut). Un paragraphe dont le lemme (3 mots ou plus ; 2 mots si un seul verset voisin convient) est absent du verset retenu
+        # mais présent presque entièrement dans un verset voisin (±30) est déplacé vers le plus proche.
+        for i, lem in enumerate(lems):
+            nw = len([w for w in lem if w not in STOP])
+            if nw < 2 or sc[i][path[i]] >= 0.5: continue
+            cand = [(abs(j - path[i]), j) for j in range(max(0, path[i] - 30), min(m, path[i] + 31))
+                    if score(lem, verses[flat[start + j][0]][flat[start + j][1]]) >= 0.8]
+            if cand and (nw >= 3 or len(cand) == 1):
+                path[i] = min(cand)[1]; moved += 1
         for i, ((si, par), lem) in enumerate(zip(pars, lems)):
             total += 1
             j = path[i]
@@ -129,7 +139,7 @@ def main():
     for b in idx['books']:
         if b['id'] == 'levitique': b['malbim'] = True
     json.dump(idx, open(f'{D}/index.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-    print('paragraphes', total, '| sans lemme', nolem, '| rattachés au verset précédent', weak,
+    print('paragraphes', total, '| sans lemme', nolem, '| rattachés au verset précédent', weak, '| déplacés', moved,
           '| versets couverts', sum(1 for ch in out for x in ch if x), '/', len(flat))
 
 main()
