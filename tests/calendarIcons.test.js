@@ -30,23 +30,24 @@ const eventRows = (fixed, israel = false, habad = false) => ctx.hcalDayEvents(He
 const iconsAt = (fixed, israel = false, habad = false) => Array.from(eventRows(fixed, israel, habad).flatMap(r => r.ids), id => ctx.hcalIcon(id).dataset.eventIcon);
 const date = (month, day, year = 5787) => HebrewCalendarCore.hebrewToGregorian(year, month, day).fixed;
 
-test('Les 40 SVG distincts apparaissent dans le calendrier, et aucune date Habad ne prend un SVG', () => {
+test('Les 41 SVG distincts apparaissent dans le calendrier, et toutes les dates Habad prennent le 770', () => {
     const seen = new Set(HebrewCalendarCore.feastIds().map(id => ctx.hcalIcon(id).dataset.eventIcon));
     for (const israel of [false, true]) {
         const year = HebrewCalendarCore.yearInfo(5787);
         for (let d = year.start; d <= year.end; d++) for (const id of iconsAt(d, israel, true)) seen.add(id);
     }
     const names = fs.readdirSync(path.join(root, 'assets/calendar')).sort();
-    assert.equal(names.length, 40);
+    assert.equal(names.length, 41);
     assert.deepEqual(names, Array.from(seen, id => id + '.svg').sort());
     names.forEach(name => {
         const xml = fs.readFileSync(path.join(root, 'assets/calendar', name), 'utf8');
         assert.match(xml, /<path fill="currentColor"/);
         assert.doesNotMatch(xml, /<image|data:/);
     });
-    HebrewCalendarCore.HABAD_FEASTS.forEach(({ id }) => assert.equal(ctx.hcalIcon(id), null));
-    const habad = eventRows(date('Kislev', 19), false, true).find(row => row.label.startsWith('🕯️'));
-    assert.equal(habad.ids.length, 0);
+    HebrewCalendarCore.HABAD_FEASTS.forEach(({ id }) => assert.equal(ctx.hcalIcon(id).dataset.eventIcon, '770'));
+    const habad = eventRows(date('Kislev', 19), false, true).find(row => row.ids.includes('habad_19kislev'));
+    assert.equal(iconsAt(date('Kislev', 19), false, true).filter(id => id === '770').length, 1);
+    assert.ok(habad);
 });
 
 test('Les fêtes proches restent associées à leur illustration selon la date et la région', () => {
@@ -66,8 +67,8 @@ test('Les fêtes proches restent associées à leur illustration selon la date e
     assert.equal(ctx.hcalIcon('rosh').attrs['aria-hidden'], 'true');
 });
 
-test('Les 40 SVG restent inclus dans le cache hors connexion', () => {
+test('Les 41 SVG restent inclus dans le cache hors connexion', () => {
     const files = require('../scripts/swManifest').buildManifest(root).files;
     const icons = files.filter(name => name.startsWith('assets/calendar/'));
-    assert.equal(icons.length, 40);
+    assert.equal(icons.length, 41);
 });

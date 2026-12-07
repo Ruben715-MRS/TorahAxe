@@ -62,9 +62,9 @@ function hcalEl(tag, className, text) {
     return el;
 }
 
-// Les SVG choisis pour le calendrier. Liste explicite : aucune icône de substitution pour les dates 'Habad.
+// Les SVG choisis pour le calendrier. Liste explicite, sans icône de substitution ; toutes les dates 'Habad (habad_*) prennent le 770 Eastern Parkway.
 const HCAL_ART = new Set([
-    'atzmaut', 'chabbat', 'chabbat-chouva', 'chavouot', 'chekalim', 'chemini', 'chira',
+    '770', 'atzmaut', 'chabbat', 'chabbat-chouva', 'chavouot', 'chekalim', 'chemini', 'chira',
     'chouchan', 'chouchan-katan', 'esther', 'guedalia', 'hagadol', 'hahodech', 'hanouka',
     'hazon', 'hochana-rabba', 'hol-pessah', 'hol-souccot', 'kippour', 'lagbaomer', 'nahamou',
     'omer', 'para', 'pessah', 'pessahcheni', 'pourim', 'pourimkatan', 'roch-hodech',
@@ -78,6 +78,7 @@ const HCAL_SPECIAL_ART = {
 };
 
 function hcalIcon(id) {
+    if (/^habad_/.test(id)) id = '770';
     const slug = Object.prototype.hasOwnProperty.call(HCAL_ART_ALIAS, id) ? HCAL_ART_ALIAS[id] : id;
     if (!HCAL_ART.has(slug)) return null;
     const icon = hcalEl('span', 'hcal-event-icon');
@@ -274,7 +275,7 @@ function hcalDayEvents(info, fixed, israel) {
     const addNamed = (id, labelId = id) => add(t('tools.hcal_f_' + labelId + '_name'), id);
     info.feasts.forEach(f => {
         if (f.kind === 'habad') {
-            add('🕯️ ' + t('tools.hcal_f_' + f.id + '_name'));
+            add(t('tools.hcal_f_' + f.id + '_name'), f.id);
         } else if (f.id === 'chemini') {
             if (israel) add(t('tools.hcal_f_chemini_name'), 'chemini', 'simhat-torah');
             else if (fixed === f.fixed) addNamed('chemini', 'chemini_only');
