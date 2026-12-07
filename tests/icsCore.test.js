@@ -226,3 +226,45 @@ test('isCancel : reconnaît l\'annulation du plugin et du navigateur', () => {
     assert.ok(!ICS.isCancel(new Error('Unable to share')));
     assert.ok(!ICS.isCancel(undefined));
 });
+
+// --- Ajout direct à l'app Calendrier (plugin natif CalendarExport) ---------------------------------------------------------------------------
+function calendarCap(handler) {
+    const calls = [];
+    return { calls, cap: { isNativePlatform: () => true, Plugins: { CalendarExport: { addEvents: a => { calls.push(a); return handler(a); } } } } };
+}
+
+test('calendarPlugin : seulement dans l\'application iOS qui a le plugin', () => {
+    assert.ok(ICS.calendarPlugin({ capacitor: calendarCap(() => Promise.resolve({})).cap }));
+    assert.strictEqual(ICS.calendarPlugin({ capacitor: { isNativePlatform: () => false, Plugins: { CalendarExport: { addEvents() {} } } } }), null, 'navigateur');
+    assert.strictEqual(ICS.calendarPlugin({ capacitor: { isNativePlatform: () => true, Plugins: {} } }), null, 'ancienne version native');
+    assert.strictEqual(ICS.calendarPlugin({}), null);
+});
+
+test('nativeEvents : journées entières AAAA-MM-JJ, dernier jour inclus', () => {
+    const fixed = CY.gregorianToFixed(2026, 9, 12);
+    const out = ICS.nativeEvents([{ summary: 'Roch Hachana', description: 'Commence la veille au soir.', start: fixed, end: fixed + 1 }, { summary: 'Chabbat', start: fixed, end: fixed }]);
+    assert.deepStrictEqual(out[0], { title: 'Roch Hachana', notes: 'Commence la veille au soir.', start: '2026-09-12', end: '2026-09-13' });
+    assert.deepStrictEqual(out[1], { title: 'Chabbat', notes: '', start: '2026-09-12', end: '2026-09-12' });
+});
+
+test('addToCalendar : envoie les événements au plugin et renvoie le nombre ajouté', async () => {
+    const { cap, calls } = calendarCap(a => Promise.resolve({ added: a.events.length, removed: 0, calendar: 'TorahAxe' }));
+    const fixed = CY.gregorianToFixed(2026, 9, 12);
+    const r = await ICS.addToCalendar({ capacitor: cap }, [{ summary: 'A', description: '', start: fixed, end: fixed }], 'TorahAxe');
+    assert.deepStrictEqual(r, { state: 'done', added: 1, calendar: 'TorahAxe' });
+    assert.strictEqual(calls[0].calendarName, 'TorahAxe');
+    assert.strictEqual(calls[0].events.length, 1);
+});
+
+test('addToCalendar : accès refusé = « denied », autre échec = « error », sans plugin = « unavailable »', async () => {
+    const fixed = CY.gregorianToFixed(2026, 9, 12);
+    const list = [{ summary: 'A', description: '', start: fixed, end: fixed }];
+    let r = calendarCap(() => Promise.reject(Object.assign(new Error('Accès au calendrier refusé.'), { code: 'denied' })));
+    assert.strictEqual((await ICS.addToCalendar({ capacitor: r.cap }, list, 'T')).state, 'denied');
+    r = calendarCap(() => Promise.reject(new Error('boom')));
+    assert.strictEqual((await ICS.addToCalendar({ capacitor: r.cap }, list, 'T')).state, 'error');
+    assert.strictEqual((await ICS.addToCalendar({ capacitor: undefined }, list, 'T')).state, 'unavailable');
+    r = calendarCap(() => Promise.resolve({}));
+    assert.strictEqual((await ICS.addToCalendar({ capacitor: r.cap }, [], 'T')).state, 'error', 'rien à ajouter');
+    assert.strictEqual(r.calls.length, 0);
+});

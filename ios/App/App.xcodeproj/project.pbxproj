@@ -25,6 +25,7 @@
 		BB61CF6DC3CFFFBF61C248E4 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA8179D18D201F2AB6534139 /* MainViewController.swift */; };
 		3A0BB1A734782BA3A6E75875 /* WidgetBridgePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = E35257AC3086D00FE0E9817F /* WidgetBridgePlugin.swift */; };
 		C0A55B11D0E1F2A3B4C5D6E7 /* CompassPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A55F11D0E1F2A3B4C5D6E7 /* CompassPlugin.swift */; };
+		C0A55B12D0E1F2A3B4C5D6E7 /* CalendarExportPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A55F12D0E1F2A3B4C5D6E7 /* CalendarExportPlugin.swift */; };
 		844F44F2478BA2F355CF293C /* TorahAxeWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A8DD99332D7C6E731DF26CE5 /* TorahAxeWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		0FD8EFF9CAAFE5C098C33CAE /* ZmanimWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 894D187EEB1C24EA48FD6DC5 /* ZmanimWidget.swift */; };
 		07B73836975A5BF2962F3C2A /* ShabbatWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06C073B0390D25DBE5070AD0 /* ShabbatWidget.swift */; };
@@ -84,6 +85,7 @@
 		CA8179D18D201F2AB6534139 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
 		E35257AC3086D00FE0E9817F /* WidgetBridgePlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetBridgePlugin.swift; sourceTree = "<group>"; };
 		C0A55F11D0E1F2A3B4C5D6E7 /* CompassPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassPlugin.swift; sourceTree = "<group>"; };
+		C0A55F12D0E1F2A3B4C5D6E7 /* CalendarExportPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarExportPlugin.swift; sourceTree = "<group>"; };
 		D7C447E2D18FDC9FFCDAA1C6 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
 		894D187EEB1C24EA48FD6DC5 /* ZmanimWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZmanimWidget.swift; sourceTree = "<group>"; };
 		06C073B0390D25DBE5070AD0 /* ShabbatWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShabbatWidget.swift; sourceTree = "<group>"; };
@@ -148,6 +150,7 @@
 				CA8179D18D201F2AB6534139 /* MainViewController.swift */,
 				E35257AC3086D00FE0E9817F /* WidgetBridgePlugin.swift */,
 				C0A55F11D0E1F2A3B4C5D6E7 /* CompassPlugin.swift */,
+				C0A55F12D0E1F2A3B4C5D6E7 /* CalendarExportPlugin.swift */,
 				D7C447E2D18FDC9FFCDAA1C6 /* App.entitlements */,
 			);
 			path = App;
@@ -293,6 +296,7 @@
 				BB61CF6DC3CFFFBF61C248E4 /* MainViewController.swift in Sources */,
 				3A0BB1A734782BA3A6E75875 /* WidgetBridgePlugin.swift in Sources */,
 				C0A55B11D0E1F2A3B4C5D6E7 /* CompassPlugin.swift in Sources */,
+				C0A55B12D0E1F2A3B4C5D6E7 /* CalendarExportPlugin.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

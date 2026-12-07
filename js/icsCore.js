@@ -208,5 +208,33 @@
         } catch (e) { return Promise.resolve('error'); }
     }
 
-    return { escapeText: escapeText, foldLine: foldLine, dateValue: dateValue, stampValue: stampValue, events: events, serialize: serialize, rangeOfYears: rangeOfYears, isCancel: isCancel, deliver: deliver };
+    // --- Ajouter directement à l'app Calendrier de l'iPhone ---------------------------------------------------------------------------------------
+    // Le plugin natif « CalendarExport » (ios/App/App/CalendarExportPlugin.swift, EventKit) écrit les événements dans un calendrier « TorahAxe » de l'iPhone : plus de fichier, plus de feuille de partage.
+    // Seule l'application iOS l'a ; ailleurs (navigateur, ancienne version native), `calendarPlugin` renvoie null et l'écran garde le fichier .ics.
+    function calendarPlugin(env) {
+        try {
+            var cap = env.capacitor;
+            var p = cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform() && cap.Plugins && cap.Plugins.CalendarExport;
+            return p && typeof p.addEvents === 'function' ? p : null;
+        } catch (e) { return null; }
+    }
+
+    // La demande faite au plugin : { title, notes, start: 'AAAA-MM-JJ', end: 'AAAA-MM-JJ' (dernier jour, inclus) } par événement.
+    function nativeEvents(list) {
+        function iso(fixed) { var v = dateValue(fixed); return v.slice(0, 4) + '-' + v.slice(4, 6) + '-' + v.slice(6, 8); }
+        return list.map(function (e) { return { title: e.summary, notes: e.description || '', start: iso(e.start), end: iso(e.end) }; });
+    }
+
+    // Renvoie 'done' ({ added }), 'denied' (accès au calendrier refusé dans Réglages d'iOS), 'unavailable' (pas de plugin) ou 'error'.
+    function addToCalendar(env, list, calName) {
+        var plugin = calendarPlugin(env);
+        if (!plugin) return Promise.resolve({ state: 'unavailable' });
+        if (!list.length) return Promise.resolve({ state: 'error' });
+        return Promise.resolve(plugin.addEvents({ calendarName: calName, events: nativeEvents(list) })).then(
+            function (r) { return { state: 'done', added: r && typeof r.added === 'number' ? r.added : list.length, calendar: (r && r.calendar) || calName }; },
+            function (e) { return { state: e && (e.code === 'denied' || /denied|refus/i.test(String(e.message || ''))) ? 'denied' : 'error' }; }
+        );
+    }
+
+    return { escapeText: escapeText, foldLine: foldLine, dateValue: dateValue, stampValue: stampValue, events: events, serialize: serialize, rangeOfYears: rangeOfYears, isCancel: isCancel, deliver: deliver, calendarPlugin: calendarPlugin, nativeEvents: nativeEvents, addToCalendar: addToCalendar };
 }));
