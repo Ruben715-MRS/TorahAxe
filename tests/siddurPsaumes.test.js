@@ -26,7 +26,7 @@ test('Tikoun Haklali : un onglet par texte, les dix psaumes dans l\'ordre avec t
     NUMS.forEach(n => {
         const sec = read('tikoun-haklali-' + n + '.json');
         assert.strictEqual(sec.segments.length, 2, 'psaume ' + n);
-        assert.strictEqual(sec.fr, 'Psaume ' + n);
+        assert.strictEqual(sec.fr, 'N°' + (NUMS.indexOf(n) + 1) + ' : Psaume ' + n);
         assert.strictEqual(countVerses(sec.segments[1]), PSALMS.chapters[n - 1].length, 'psaume ' + n);
     });
     assert.strictEqual(countVerses(read('tikoun-haklali-lecture.json').segments[1]), 3);   // Psaume 14:7 et 37:39-40
