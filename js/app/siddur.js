@@ -2595,6 +2595,11 @@ function sdMarkNames(node) {
 }
 const SD_BOW_SVG = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M11 2H7A4 4 0 0 0 3.2 5.8V10.6M1.3 8.7l1.9 2.1 1.9-2.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function sdSpecialNode(node) {
+    if (node.k === 'star') {
+        const st = sdEl('span', 'sd-star', '*');
+        st.title = 'Ici, on peut ajouter sa prière personnelle (voir la note de halakha)';
+        return st;
+    }
     if (node.k === 'bow') {
         const b = sdEl('span', 'sd-bow');
         b.setAttribute('role', 'img');
@@ -3038,6 +3043,7 @@ function sdHalakhaCard(data) {
     data.blocks.forEach(b => {
         fold.appendChild(fr(sdEl('h5', 'sd-halakha-h', b.h)));
         if (b.intro) fold.appendChild(fr(sdEl('p', 'sd-about-row', b.intro)));
+        (b.he || []).forEach(t => { const hp = sdEl('p', 'sd-halakha-he', t); hp.lang = 'he'; hp.dir = 'rtl'; fold.appendChild(hp); });
         (b.items || []).forEach(it => {
             const row = fr(sdEl('p', 'sd-about-row'));
             if (Array.isArray(it)) { row.appendChild(sdEl('strong', '', it[0] + '. ')); row.appendChild(document.createTextNode(it[1])); } else row.appendChild(document.createTextNode(it));
@@ -3060,12 +3066,34 @@ function sdHalakhaCard(data) {
     return fold;
 }
 
-// « Chéma Kolénou » : l'endroit pour ajouter sa prière personnelle. Rien dans le texte de la prière : un dépliant fermé, dont l'introduction est le petit texte,
-// puis (rite séfarade) la halakha. Les autres rites n'ont que l'introduction.
-function sdPersoCard() {
+// « Chéma Kolénou » : la prière personnelle. Rien dans le texte de la prière sauf l'astérisque (séfarade) : un dépliant fermé, dont l'introduction est le petit texte, puis la halakha.
+// Les autres rites n'ont que l'introduction, avant la conclusion « Ki Ata choméa ».
+function sdPersoCard(id) {
     const D = typeof SiddurHalakhaData !== 'undefined' ? SiddurHalakhaData : null;
     if (!D || !D.PERSO) return null;
-    return sdHalakhaCard(sdRite() === 'sefarade' ? D.PERSO : { summary: 'Ajouter sa prière personnelle', intro: D.PERSO_INTRO, blocks: [] });
+    if (sdRite() !== 'sefarade') return sdHalakhaCard({ summary: 'Ajouter sa prière personnelle', intro: D.PERSO_INTRO, blocks: [] });
+    const data = Object.assign({}, D.PERSO, { blocks: D.PERSO.blocks.slice() });
+    if (id === 'chacharit-amida' && D.PERSO_PARNASSA) data.blocks.splice(2, 0, D.PERSO_PARNASSA);        // la prière pour la subsistance : Cha'harit seulement
+    return sdHalakhaCard(data);
+}
+// L'astérisque (séfarade) : après « Ki El choméa téfilot vétaḥanounim Ata », avant « Oumilfanékha malkénou » ; un nœud { k: 'star' } glissé dans l'arbre, le texte n'est pas modifié.
+function sdAddPersoStar(tree, bare) {
+    if (!/^שמע קולנו/.test(bare) || !/תחנונים אתה/.test(bare)) return false;
+    const spots = [];
+    (function walk(node) { (node.c || []).forEach(k => { if (k.t === 'text' && !k.k) spots.push({ list: node.c, k }); else if (k.t === 'tag') walk(k); }); })(tree);
+    for (const sp of spots) {
+        if (!/תחנונים/.test(SiddurCore.stripNiqqud(sp.k.v))) continue;
+        const rest = sdWordAt(sp.k.v, 'ותחנונים', false);
+        if (rest < 0) continue;
+        const at = sdWordAt(sp.k.v.slice(rest), 'אתה', false);
+        if (at < 0) continue;
+        const m = /^(א[֑-ׇ]*ת[֑-ׇ]*ה[֑-ׇ]*)[,.:]?/.exec(sp.k.v.slice(rest + at));
+        if (!m) continue;
+        const end = rest + at + m[0].length;
+        sp.list.splice(sp.list.indexOf(sp.k), 1, { t: 'text', v: sp.k.v.slice(0, end), m: sp.k.m }, { t: 'text', v: '', k: 'star' }, { t: 'text', v: sp.k.v.slice(end), m: sp.k.m });
+        return true;
+    }
+    return false;
 }
 
 // Birkat haMazon : un « Harahaman » par ligne (la source en met plusieurs dans un segment, séparés par « * » ou par un point).
@@ -3495,6 +3523,8 @@ function sdRenderSection(section) {
     if (/^al-hamihya/.test(section.id)) SiddurCore.mcTables(bares).forEach(tb => { mcAt[tb.from] = tb; });
     let bows = 0;
     let alenouBows = 0;
+    let persoStarAt = -1;      // séfarade : le segment où l'astérisque de la prière personnelle est posé (le premier)
+    if (amida && sdRite() === 'sefarade') trees.forEach((tr, k) => { if (persoStarAt < 0 && sdAddPersoStar(tr, bares[k])) persoStarAt = k; });
     trees.forEach((tr, k) => { if (amida) bows += sdAddBows(tr, bares[k]); alenouBows += sdAddAlenouBow(tr, bares[k]); sdMarkNames(tr); });
     if (bhSection) trees.forEach(tr => { sdApplyMinyan(tr, sdPrefs.zim === 10); sdSplitHarahaman(tr); });
     if (section.id === 'birkat-hamazon' && !(sdCtx && sdCtx.israel)) trees.forEach(sdApplyDiaspora);
@@ -3772,9 +3802,11 @@ function sdRenderSection(section) {
         const g = byHeader[i];
         if (!g) {
             headFor(i, i);
-            // Amida : la prière personnelle, une seule fois, juste avant « Car Tu entends la prière de toute bouche » (ou, quand la bénédiction est d'un seul tenant, au début de la bénédiction).
-            if (amida && open && open.id === 'tefila' && !persoDone && (/^כי אתה שומע/.test(bares[i]) || (/^שמע קולנו/.test(bares[i]) && /כי אתה שומע/.test(bares[i])))) { persoDone = true; const pc = sdPersoCard(); if (pc) out.appendChild(pc); }
+            // Amida, autres rites : la prière personnelle, une seule fois, juste avant « Car Tu entends la prière de toute bouche » (ou, quand la bénédiction est d'un seul tenant, au début de la bénédiction).
+            if (amida && sdRite() !== 'sefarade' && open && open.id === 'tefila' && !persoDone && (/^כי אתה שומע/.test(bares[i]) || (/^שמע קולנו/.test(bares[i]) && /כי אתה שומע/.test(bares[i])))) { persoDone = true; const pc = sdPersoCard(section.id); if (pc) out.appendChild(pc); }
             out.appendChild(seg(i)); hatAfter(i, i); flushEnd();
+            // Amida séfarade : la note juste après le passage de l'astérisque.
+            if (i === persoStarAt && !persoDone) { persoDone = true; const pc = sdPersoCard(section.id); if (pc) out.appendChild(pc); }
             if (section.id === 'rh-ouva-letsion' && /כל המיחלים ליהוה$/.test(bares[i])) out.appendChild(sdSkipButton());
             if (isHallel && sdRite() !== 'sefarade' && /מלך מהלל בתשבחות$/.test(bares[i])) out.appendChild(sdHallelFinalNote(sdRite()));
             const sh = sdPrefs.fr ? null : sdShortHat(section.id, bares[i]);

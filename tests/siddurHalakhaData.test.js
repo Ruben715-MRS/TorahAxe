@@ -60,9 +60,13 @@ test('halakha : la note des femmes (profil femme) est au début du siddour séfa
     assert.ok(/section\.id === 'modeh-ani'[^\n]*profileGender\(\) === 'f'[^\n]*SiddurHalakhaData\.WOMEN/.test(src));
 });
 
-test('Amida : la prière personnelle (Chéma Kolénou) s\'affiche une fois, avant « Ki Ata choméa », avec sa note de halakha séfarade', () => {
-    assert.ok(D.PERSO && D.PERSO.blocks.length && D.PERSO.source);
+test('Amida : la prière personnelle (Chéma Kolénou) : astérisque séfarade après « Ata » et avant « Oumilfanékha », note juste après', () => {
+    assert.ok(D.PERSO && D.PERSO.blocks.length && D.PERSO.source && D.PERSO.summary.startsWith('*'));
+    assert.ok(D.PERSO_INTRO && D.PERSO_PARNASSA.he.length);
     const src = fs.readFileSync(path.join(root, 'js/app/siddur.js'), 'utf8');
-    assert.ok(/function sdPersoCard/.test(src) && /D\.PERSO_INTRO/.test(src));
-    assert.ok(/!persoDone[^\n]*כי אתה שומע[^\n]*sdPersoCard\(\)/.test(src));
+    assert.ok(/function sdPersoCard/.test(src) && /function sdAddPersoStar/.test(src) && /i === persoStarAt/.test(src));
+    ['arvit-amida', 'chacharit-amida', 'minha-amida', 'tichabav-arvit-amida', 'tichabav-chacharit-amida', 'tichabav-minha-amida'].forEach(id => {
+        const d = JSON.parse(fs.readFileSync(path.join(root, 'data/siddur', id + '.json'), 'utf8'));
+        assert.ok(d.segments.some(s => { const b = s.replace(/<[^>]+>|[\u0591-\u05c7]/g, ''); return /^שמע קולנו/.test(b) && /תחנונים אתה/.test(b); }), id);
+    });
 });

@@ -256,18 +256,21 @@
         source: 'En cas de doute, demandez à votre rav : les usages varient selon les communautés.'
     };
 
-    // « Chéma Kolénou » (Choméa Téfila) : la prière personnelle ; affichée par js/app/siddur.js (sdPersoCard), au moment où l'on peut l'ajouter, pour le rite séfarade.
+    // « Chéma Kolénou » (Choméa Téfila) : la prière personnelle. Pour le rite séfarade, l'endroit est marqué d'un astérisque dans le texte (js/app/siddur.js : sdAddPersoStar),
+    // après « Ki El choméa téfilot vétaḥanounim Ata » et avant « Oumilfanékha malkénou » (emplacement donné par plusieurs siddourim séfarades).
+    // PERSO_INTRO : l'introduction des autres rites (avant la conclusion « Ki Ata choméa »). PERSO_PARNASSA : bloc de Chaharit séfarade seulement.
+    // À RELIRE PAR UN RAV : le texte de PERSO_PARNASSA a été recopié d'une photo de siddour, sans voyelles (marqueur pour le développeur : jamais affiché dans l'application).
     var PERSO_INTRO = 'Cette bénédiction est le moment privilégié pour ajouter votre prière personnelle : une demande pour vous ou pour vos proches (santé, subsistance, mariage, réussite, retour vers Hachem…). On la dit à voix basse, avant la phrase « Car Tu entends la prière de toute bouche » qui conclut la bénédiction, en hébreu ou dans la langue que vous maîtrisez.';
     var PERSO = {
-        summary: 'Halakha : ajouter sa prière personnelle',
-        intro: PERSO_INTRO,
+        summary: '* Halakha : ajouter sa prière personnelle',
+        intro: 'Cette bénédiction est le moment privilégié pour ajouter votre prière personnelle : une demande pour vous ou pour vos proches (santé, subsistance, mariage, réussite, retour vers Hachem…). Dans les siddourim séfarades, l\'endroit est marqué d\'un astérisque (*) dans le texte : après « Ki El choméa téfilot vétaḥanounim Ata » et avant « Oumilfanékha malkénou, rékam al tachivénou ». On la dit à voix basse, en hébreu ou dans la langue que vous maîtrisez.',
         blocks: [
             { h: 'Ce que dit la halakha séfarade', items: [
                 'Selon la halakha séfarade établie par Maran Rabbi Yossef Karo (Choul\'han Aroukh, Ora\'h \'Haïm 119, 1) et les décisionnaires ultérieurs (Kaf Ha\'Haïm, Rav Ovadia Yossef dans Yalkout Yossef), la bénédiction « Chéma Kolénou » (Choméa Téfila, « l\'écoute de la prière ») est l\'endroit par excellence de la Amida pour adresser à Hachem toute demande personnelle, quel qu\'en soit le domaine (santé, subsistance, mariage, réussite, téchouva, etc.). Par piété (midat \'hassidout), il est même recommandé de réserver toutes ses requêtes personnelles pour cette bénédiction plutôt que de les insérer dans les précédentes.'
             ] },
             { h: 'À quel moment exact', items: [
-                'On dit le texte jusqu\'à « \'Honénou va\'anénou ouchéma téfilaténou », puis on formule sa prière personnelle, juste avant la phrase de conclusion « Ki Ata choméa téfilat kol pé » (« Car Tu entends la prière de toute bouche »). On termine alors par « Baroukh Ata… choméa téfila ».',
-                ['Jour de jeûne public', 'On dit d\'abord « \'Anénou », puis sa demande personnelle.']
+                'On dit le texte jusqu\'à « Ki El choméa téfilot vétaḥanounim Ata », là où se trouve l\'astérisque, puis on formule sa prière personnelle. On poursuit ensuite : « Oumilfanékha malkénou, rékam al tachivénou. \'Honénou va\'anénou ouchéma téfilaténou », puis « Ki Ata choméa téfilat kol pé… Baroukh Ata… choméa téfila ».',
+                ['Jour de jeûne public', 'On dit « \'Anénou » à sa place habituelle, après « ouchéma téfilaténou » et avant « Ki Ata choméa téfilat kol pé » ; la prière personnelle, elle, garde sa place à l\'astérisque.']
             ] },
             { h: 'Sous quelles conditions', items: [
                 ['La langue (Choul\'han Aroukh 101, 4 ; Yalkout Yossef, siman 119)', 'A priori (lekhat\'hila), lorsqu\'on prie seul, on formule ses demandes personnelles en hébreu. Mais si l\'on ne maîtrise pas assez l\'hébreu pour dire avec précision ce que l\'on souhaite, il est permis de les formuler dans la langue que l\'on maîtrise, par exemple en français.'],
@@ -276,13 +279,25 @@
                 ['Quels jours', 'On peut ajouter des demandes personnelles tous les jours de semaine, y compris pendant \'Hanouka, \'Hol HaMoèd ou Pourim. C\'est interdit le Chabbat et les jours de Yom Tov, où « Chéma Kolénou » n\'est d\'ailleurs pas récitée.']
             ] },
             { h: 'Pour prier plus longuement en français', items: [
-                'Si l\'on a dépassé « Ki Ata choméa téfilat kol pé », ou si l\'on veut s\'épancher plus longuement en français sans aucune restriction, Maran (Ora\'h \'Haïm 122, 2) et le Rav Ovadia Yossef recommandent d\'ajouter ses prières personnelles à la toute fin de la Amida, dans le passage « Élohaï nétsor », juste avant le second verset « Yihyou lératson… » (avant de reculer de trois pas). À cet endroit, la prière personnelle dans sa propre langue est permise a priori selon tous les avis.'
+                'Si l\'on a dépassé l\'astérisque, ou si l\'on veut s\'épancher plus longuement en français sans aucune restriction, Maran (Ora\'h \'Haïm 122, 2) et le Rav Ovadia Yossef recommandent d\'ajouter ses prières personnelles à la toute fin de la Amida, dans le passage « Élohaï nétsor », juste avant le second verset « Yihyou lératson… » (avant de reculer de trois pas). À cet endroit, la prière personnelle dans sa propre langue est permise a priori selon tous les avis.'
             ] }
         ],
         source: 'Sources : Choul\'han Aroukh, Ora\'h \'Haïm 101, 119 et 122 ; Kaf Ha\'Haïm ; Yalkout Yossef (Rav Ovadia Yossef). En cas de doute, demandez à votre rav : les usages varient selon les communautés.'
     };
+    // Cha'harit (séfarade) : dans plusieurs siddourim, on confesse ses fautes et on intercale ici une prière pour la subsistance.
+    var PERSO_PARNASSA = {
+        h: 'Une prière pour la subsistance (Cha\'harit)',
+        intro: 'Dans plusieurs siddourim séfarades, on lit ici : « Il convient, ici, de confesser ses fautes et d\'intercaler une prière pour la prospérité matérielle ». Les jours sans supplications, on commence à « Vihi ratson ».',
+        he: [
+            'רבונו של עולם, חטאתי עויתי ופשעתי לפניך, יהי רצון מלפניך שתמחל ותסלח ותכפר לי על כל מה שחטאתי ושעויתי ושפשעתי לפניך מיום שנבראתי עד היום הזה.',
+            'ויהי רצון מלפניך ה\' אלהינו ואלהי אבותינו, שתזמין פרנסתנו ומזונותינו, לי ולכל אנשי ביתי, היום ובכל יום ויום, ברוח ולא בצמצום, בכבוד ולא בבזוי, בנחת ולא בצער, ולא אצטרך למתנות בשר ודם ולא לידי הלואתם, אלא מידך הרחבה, הפתוחה והמלאה, בזכות שמך הגדול (דיקרנוסא גימטריא חת"ך) הממנה על הפרנסה.'
+        ],
+        items: [
+            ['Traduction', 'Maître du monde, j\'ai fauté, j\'ai commis des torts et des transgressions devant Toi ; qu\'il soit de Ta volonté de me pardonner, de m\'absoudre et de m\'accorder l\'expiation pour tout ce que j\'ai fauté, tout tort et toute transgression commis devant Toi depuis le jour où j\'ai été créé jusqu\'à ce jour. Que ce soit Ta volonté, Éternel notre Dieu et Dieu de nos pères, de nous préparer notre subsistance et nos moyens de vivre, à moi et à tous les membres de ma maison, aujourd\'hui et chaque jour : dans l\'aisance et non dans la gêne, dans l\'honneur et non dans le mépris, dans la quiétude et non dans la peine ; que je n\'aie pas besoin des dons de chair et de sang, ni de leurs prêts, mais que tout vienne de Ta main large, ouverte et pleine, par le mérite de Ton grand Nom, qui est préposé à la subsistance.']
+        ]
+    };
 
     function forSection(id) { return Object.prototype.hasOwnProperty.call(SECTIONS, id) ? SECTIONS[id] : null; }
 
-    return { SECTIONS: SECTIONS, CHEMA: CHEMA, WOMEN: WOMEN, PERSO: PERSO, PERSO_INTRO: PERSO_INTRO, forSection: forSection };
+    return { SECTIONS: SECTIONS, CHEMA: CHEMA, WOMEN: WOMEN, PERSO: PERSO, PERSO_INTRO: PERSO_INTRO, PERSO_PARNASSA: PERSO_PARNASSA, forSection: forSection };
 }));
