@@ -62,6 +62,42 @@ function hcalEl(tag, className, text) {
     return el;
 }
 
+// Les SVG choisis pour le calendrier. Liste explicite, sans icône de substitution ; toutes les dates 'Habad (habad_*) prennent le 770 Eastern Parkway.
+const HCAL_ART = new Set([
+    '770', 'atzmaut', 'chabbat', 'chabbat-chouva', 'chavouot', 'chekalim', 'chemini', 'chira',
+    'chouchan', 'chouchan-katan', 'esther', 'guedalia', 'hagadol', 'hahodech', 'hanouka',
+    'hazon', 'hochana-rabba', 'hol-pessah', 'hol-souccot', 'kippour', 'lagbaomer', 'nahamou',
+    'omer', 'para', 'pessah', 'pessahcheni', 'pourim', 'pourimkatan', 'roch-hodech',
+    'rosh', 'shoah', 'simhat-torah', 'souccot', 'tamouz17', 'tevet10', 'ticha-beav',
+    'tubeav', 'tubichvat', 'yerushalayim', 'zakhor', 'zikaron',
+]);
+const HCAL_ART_ALIAS = { tichabav: 'ticha-beav', souccot_ch: 'hol-souccot', pessah_ch: 'hol-pessah' };
+const HCAL_SPECIAL_ART = {
+    chouva: 'chabbat-chouva', chekalim: 'chekalim', zakhor: 'zakhor', para: 'para',
+    hahodesh: 'hahodech', hagadol: 'hagadol', chazon: 'hazon', nahamou: 'nahamou'
+};
+
+function hcalIcon(id) {
+    if (/^habad_/.test(id)) id = '770';
+    const slug = Object.prototype.hasOwnProperty.call(HCAL_ART_ALIAS, id) ? HCAL_ART_ALIAS[id] : id;
+    if (!HCAL_ART.has(slug)) return null;
+    const icon = hcalEl('span', 'hcal-event-icon');
+    icon.dataset.eventIcon = slug;
+    icon.setAttribute('aria-hidden', 'true');
+    icon.style.setProperty('--hcal-event-image', 'url("../assets/calendar/' + slug + '.svg")');
+    return icon;
+}
+
+function hcalEventLabel(label, ids) {
+    const name = hcalEl('span', 'hcal-event-label');
+    ids.forEach(id => {
+        const icon = hcalIcon(id);
+        if (icon) name.appendChild(icon);
+    });
+    name.appendChild(hcalEl('span', '', label));
+    return name;
+}
+
 function hcalPara(parent, text, className) {
     const p = hcalEl('p', className || 'tool-small', text);
     parent.appendChild(p);
@@ -211,13 +247,14 @@ function hcalDescribeDay(out, fixed) {
     out.appendChild(hcalEl('p', 'tool-big', hcalHebrewText(h)));
     hcalHebrewLine(out, hcalHebrewLetters(h));
     hcalPara(out, hcalGregorianText(fixed) + ' · ' + t('tools.hcal_wd_' + h.weekday));
-    const lines = [];
-    info.feasts.forEach(f => lines.push('🕯️ ' + t('tools.hcal_f_' + C.feastNameId(f.id, fixed, hcalIsrael) + '_name')));
-    if (info.omer) lines.push('🔢 ' + (info.omer === 1 ? t('tools.hcal_omer_day_1') : t('tools.hcal_omer_day', { n: info.omer })));
-    if (info.roshChodesh) lines.push('🌙 ' + t('tools.hcal_roch_hodesh'));
+    const lines = hcalDayEvents(info, fixed, hcalIsrael);
     if (lines.length) {
-        const ul = hcalEl('ul', 'hcal-list');
-        lines.forEach(text => ul.appendChild(hcalEl('li', '', text)));
+        const ul = hcalEl('ul', 'hcal-list hcal-day-events');
+        lines.forEach(({ label, ids }) => {
+            const item = hcalEl('li');
+            item.appendChild(hcalEventLabel(label, ids));
+            ul.appendChild(item);
+        });
         out.appendChild(ul);
     } else {
         hcalPara(out, t('tools.hcal_no_feast'));
@@ -227,6 +264,40 @@ function hcalDescribeDay(out, fixed) {
     const chr = hcalEl('div', 'gen-actions');
     out.appendChild(chr);
     if (typeof chrAddYearButton === 'function') chrAddYearButton(chr, h.year, 'screen-tool-hebrew-calendar');
+}
+
+// Décore le calendrier existant sans modifier ses règles ni les exports ICS.
+function hcalDayEvents(info, fixed, israel) {
+    const C = HebrewCalendarCore;
+    const h = info.hebrew;
+    const lines = [];
+    const add = (label, ...ids) => lines.push({ label, ids });
+    const addNamed = (id, labelId = id) => add(t('tools.hcal_f_' + labelId + '_name'), id);
+    info.feasts.forEach(f => {
+        if (f.kind === 'habad') {
+            add(t('tools.hcal_f_' + f.id + '_name'), f.id);
+        } else if (f.id === 'chemini') {
+            if (israel) add(t('tools.hcal_f_chemini_name'), 'chemini', 'simhat-torah');
+            else if (fixed === f.fixed) addNamed('chemini', 'chemini_only');
+            else addNamed('simhat-torah', 'simhat_torah');
+        } else if (f.id === 'souccot' && fixed === f.last) {
+            addNamed('hochana-rabba', 'hochana_rabba');
+        } else {
+            addNamed(C.feastNameId(f.id, fixed, israel));
+        }
+    });
+    if (h.month === 'Adar' && h.day === 15 && C.leap(h.year)) addNamed('chouchan-katan', 'chouchan_katan');
+    if (info.omer) add(info.omer === 1 ? t('tools.hcal_omer_day_1') : t('tools.hcal_omer_day', { n: info.omer }), 'omer');
+    if (info.roshChodesh) add(t('tools.hcal_roch_hodesh'), 'roch-hodech');
+    if (h.weekday === 6) {
+        const special = PeriodsCore.specialSabbaths(h.year).filter(s => s.day === fixed && Object.prototype.hasOwnProperty.call(HCAL_SPECIAL_ART, s.type));
+        const phases = PeriodsCore.periodById('chabbatot').phases;
+        special.forEach(s => add(phases.find(p => p.id === s.type).fr, HCAL_SPECIAL_ART[s.type]));
+        // Indice de Bechallah dans la table des parachiot ; la région est déjà prise en compte.
+        if (SedraCore.parashaOfShabbat(fixed, israel)?.includes(15)) add(t('tools.hcal_shabbat_chira'), 'chira');
+        else if (!special.length) add(t('tools.zm_shabbat'), 'chabbat');
+    }
+    return lines;
 }
 
 function hcalHebrewPanel() {
@@ -448,7 +519,14 @@ function hcalFeastRow(f, isNext, isNow) {
     const summary = document.createElement('summary');
     const head = hcalEl('span', 'hcal-feast-head');
     const name = hcalEl('strong', 'hcal-feast-name', t('tools.hcal_f_' + f.id + '_name'));
-    head.appendChild(name);
+    const title = hcalEl('span', 'hcal-feast-title');
+    const ids = f.id === 'chemini' ? ['chemini', 'simhat-torah'] : [f.id];
+    ids.forEach(id => {
+        const icon = hcalIcon(id);
+        if (icon) title.appendChild(icon);
+    });
+    title.appendChild(name);
+    head.appendChild(title);
     const date = f.days > 1
         ? t('tools.hcal_from_to', { from: hcalGregorianText(f.fixed, { year: undefined }), to: hcalGregorianText(f.last) })
         : hcalGregorianText(f.fixed);

@@ -2562,6 +2562,11 @@ function sdAddBows(tree, bare) {
     if (/הטוב שמך/.test(bare)) n += sdInsertBow(tree, 'ברוך', true);
     return n;
 }
+// Alénou : on s'incline (sans fléchir les genoux) à « Va'anahnou mishtahavim », après « lahével varik » ; dans toutes les prières (Cha'harit, Min'ha, Arvit, Moussaf).
+function sdAddAlenouBow(tree, bare) {
+    if (!/שהם משתחוים להבל.* ואנחנו (כורעים ומשתחוים|משתחוים)/.test(bare)) return 0;
+    return sdInsertBow(tree, 'ואנחנו', false) ? 1 : 0;
+}
 
 // Le Nom divin : יהוה (toutes vocalisations, avec ou sans préfixe ו ב ל כ מ ש) et la graphie de kavana יוהוווהו.
 const SD_NQ = '[֑-ׇ]*';
@@ -3481,7 +3486,8 @@ function sdRenderSection(section) {
     const mcAt = {};
     if (/^al-hamihya/.test(section.id)) SiddurCore.mcTables(bares).forEach(tb => { mcAt[tb.from] = tb; });
     let bows = 0;
-    trees.forEach((tr, k) => { if (amida) bows += sdAddBows(tr, bares[k]); sdMarkNames(tr); });
+    let alenouBows = 0;
+    trees.forEach((tr, k) => { if (amida) bows += sdAddBows(tr, bares[k]); alenouBows += sdAddAlenouBow(tr, bares[k]); sdMarkNames(tr); });
     if (bhSection) trees.forEach(tr => { sdApplyMinyan(tr, sdPrefs.zim === 10); sdSplitHarahaman(tr); });
     if (section.id === 'birkat-hamazon' && !(sdCtx && sdCtx.israel)) trees.forEach(sdApplyDiaspora);
     const groups = SiddurCore.groups(section.segments);
@@ -3490,6 +3496,13 @@ function sdRenderSection(section) {
     let omerAt = -1;
     if (section.id === 'omer' && sdCtx.omer > 0) omerAt = SiddurCore.omerSegment(section.segments, sdCtx.omer);
     if (section.id === 'omer' && sdCtx.omer > 0) box.appendChild(sdEl('p', 'sd-omer-note', t('tools.sd_omer_today', { n: sdCtx.omer })));
+    if (alenouBows) {
+        const lg = sdEl('p', 'sd-rub sd-bow-legend');
+        lg.lang = 'fr';
+        lg.appendChild(sdSpecialNode({ k: 'bow' }));
+        lg.appendChild(document.createTextNode('À Alénou, on s\'incline à ce signe (« Va\'anahnou mishtahavim »), sans fléchir les genoux, après une courte pause à la fin de « lahével varik ». On se redresse à « lifnei Mélekh ».'));
+        box.appendChild(lg);
+    }
     // Les traductions servent toujours aux consignes ; sous chaque segment, seulement si on les a demandées.
     const frAll = section.fr_t || null;
     // Hallel (livre séfarade) : les deux premières phrases (la permission de l'officiant, la bénédiction) ne se disent qu'avec minyan ; au demi-Hallel (Roch 'Hodech,

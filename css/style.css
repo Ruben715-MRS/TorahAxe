@@ -16233,6 +16233,9 @@ body[data-view-profile="religieux"] .league-btn {
 .hcal-feast[open] > summary { border-bottom: 1px solid var(--border-soft); }
 .hcal-feast-head { display: flex; flex-direction: column; gap: 2px; }
 .hcal-feast-name { font-size: 15px; color: var(--text-dark); }
+.hcal-event-icon { display: inline-block; flex: 0 0 30px; width: 30px; height: 26px; background: currentColor; -webkit-mask: var(--hcal-event-image) center / contain no-repeat; mask: var(--hcal-event-image) center / contain no-repeat; }
+.hcal-feast-title, .hcal-event-label { display: flex; align-items: center; gap: 7px; color: var(--text-dark); }
+.hcal-day-events li + li { margin-top: 4px; }
 .hcal-feast-date { font-size: 13px; color: var(--muted-text); }
 .hcal-badges { display: flex; flex-wrap: wrap; gap: 6px; }
 .hcal-badge { padding: 2px 8px; border: 1px solid var(--border-soft); border-radius: 999px; font-size: 11px; font-weight: 700; color: var(--muted-text); background: var(--surface-2); }

@@ -310,7 +310,7 @@
     }
 
     return {
-        riteOf: riteOf, periodById: periodById, rangeOf: rangeOf, phaseAt: phaseAt, phasesAt: phasesAt, phaseRanges: phaseRanges, stateOf: stateOf, listView: listView, todayView: todayView,
+        riteOf: riteOf, periodById: periodById, rangeOf: rangeOf, specialSabbaths: specialSabbaths, phaseAt: phaseAt, phasesAt: phasesAt, phaseRanges: phaseRanges, stateOf: stateOf, listView: listView, todayView: todayView,
         resolve: resolve, others: others, view: view, reviewList: reviewList
     };
 }));
