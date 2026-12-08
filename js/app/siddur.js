@@ -26,7 +26,7 @@ let sdIndex = null;
 const sdCache = {};
 // v : version des réglages. En v2, la police par défaut passe de Noto Serif à Frank Ruhl Libre (la seule à avoir un vrai gras) ;
 // un « noto-serif » enregistré avant la v2 n'était que l'ancien défaut, pas un choix : il est remplacé.
-let sdPrefs = { v: 2, size: 2, niqqud: true, sounds: false, menora: true, all: false, fr: false, font: 'frank', heRub: false, jx: true, name: 'adonai', fab: true, hideOff: false, zim: 1, zimForm: 'a', zimWed: false, zimWho: {}, zimCohen: 'one', zimHost: 'm', alone: false };
+let sdPrefs = { v: 2, size: 2, niqqud: true, sounds: false, menora: true, all: false, fr: false, font: 'frank', heRub: false, jx: true, name: 'adonai', fab: true, hideOff: false, zim: 1, zimForm: 'a', zimWed: false, zimWho: {}, zimCohen: 'one', zimHost: 'm', alone: false, nameVerse: '' };
 // Polices livrées avec leurs vraies graisses (fonts.css) : le gras y est dessiné par la police, pas simulé par un contour.
 const SD_REAL_BOLD = ['frank'];
 let sdView = { mode: 'home', ids: [], title: '', rayon: null };   // rayon : { title, ids } du rayon d'entrée (onglets de « Vie » : 4, pas les 17 de son groupe du livre)
@@ -84,6 +84,7 @@ function sdLoadPrefs() {
         if (p.zimCohen === 'one' || p.zimCohen === 'many') sdPrefs.zimCohen = p.zimCohen;
         if (p.zimHost === 'm' || p.zimHost === 'f') sdPrefs.zimHost = p.zimHost;
         if (typeof p.alone === 'boolean') sdPrefs.alone = p.alone;
+        if (typeof p.nameVerse === 'string' && /^[a-z]{3}\d+-\d+$/.test(p.nameVerse)) sdPrefs.nameVerse = p.nameVerse;
         if (p.zimWho && p.zimWho.cohanim === true) { sdPrefs.zimWho.cohen = true; sdPrefs.zimCohen = 'many'; }      // anciennes cases séparées
         if (p.zimWho && p.zimWho.bhf === true) { sdPrefs.zimWho.bh = true; sdPrefs.zimHost = 'f'; }
         if (p.name === 'source' || p.name === 'adonai') sdPrefs.name = p.name;
@@ -3471,6 +3472,117 @@ function sdMenoraFigure() {
     wrap.appendChild(show);
     return wrap;
 }
+// Le verset du prénom (fin de l'Amida, juste avant le dernier « Yihyou leratzon ») : un verset qui commence et finit par la première et la dernière lettre du prénom.
+// Liste : data/siddur/versets-prenoms.json (versets pour les prénoms, éd. Kehot). Un bouton à usage unique ouvre la liste ; le choix est gardé (sdPrefs.nameVerse),
+// le bouton est alors remplacé par le verset, avec un petit réglage discret pour en changer.
+let sdNameData = null;
+function sdLoadNameVerses() {
+    if (!sdNameData) sdNameData = sdFetchJson('data/siddur/versets-prenoms.json').catch(e => { sdNameData = null; throw e; });
+    return sdNameData;
+}
+const SD_FINALS = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
+// Les lettres d'un prénom écrit en hébreu : sans voyelles ni signes, formes finales ramenées aux lettres ordinaires.
+function sdHebLetters(str) {
+    return String(str || '').replace(/[֑-ׇ]/g, '').replace(/[^א-ת]/g, '').replace(/[ךםןףץ]/g, c => SD_FINALS[c]);
+}
+function sdNameVerseBlock() {
+    const wrap = sdEl('div', 'sd-nameverse');
+    const showButton = () => {
+        toolClear(wrap);
+        const b = sdEl('button', 'sd-reading-btn', 'Le verset de mon prénom');
+        b.type = 'button';
+        b.setAttribute('aria-haspopup', 'dialog');
+        b.onclick = () => sdOpenNameVerses();
+        wrap.appendChild(b);
+    };
+    if (!sdPrefs.nameVerse) { showButton(); return wrap; }
+    wrap.appendChild(sdEl('p', 'tool-small', t('tools.sd_loading')));
+    sdLoadNameVerses().then(data => {
+        const v = data.verses.find(x => x.id === sdPrefs.nameVerse);
+        if (!v) { sdPrefs.nameVerse = ''; sdSavePrefs(); showButton(); return; }
+        toolClear(wrap);
+        const head = sdEl('div', 'sd-nv-head');
+        const lab = sdEl('span', 'sd-nv-lab', 'Verset de mon prénom · ');
+        const pair = sdEl('span', 'sd-nv-pair', v.f + '…' + v.l);
+        pair.lang = 'he';
+        lab.appendChild(pair);
+        head.appendChild(lab);
+        const cfg = sdEl('button', 'sd-nv-change');
+        cfg.type = 'button';
+        cfg.setAttribute('aria-label', 'Changer le verset de mon prénom');
+        cfg.title = 'Changer le verset de mon prénom';
+        cfg.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/></svg>';   // icône fixe
+        cfg.onclick = () => sdOpenNameVerses();
+        head.appendChild(cfg);
+        wrap.appendChild(head);
+        const tree = SiddurCore.analyseSegment(v.he, { n: 1 });
+        sdMarkNames(tree);
+        const p = sdEl('p', 'sd-seg');
+        p.lang = 'he'; p.dir = 'rtl';
+        sdRenderNodes(tree.c, p);
+        wrap.appendChild(p);
+        if (sdPrefs.fr) { const fr = sdEl('p', 'sd-fr-seg', v.fr + ' (' + v.ref + ')'); fr.lang = 'fr'; wrap.appendChild(fr); }
+        if (v.note) { const n = sdEl('p', 'sd-var-note', v.note); n.lang = 'fr'; wrap.appendChild(n); }
+    }).catch(() => { showButton(); });
+    return wrap;
+}
+function sdOpenNameVerses() {
+    sdSheet('Le verset de mon prénom', (body) => {
+        body.appendChild(sdEl('p', 'tool-small', t('tools.sd_loading')));
+        sdLoadNameVerses().then(data => {
+            toolClear(body);
+            body.appendChild(sdEl('p', 'sd-sheet-note', 'On dit ici un verset qui commence et finit par la première et la dernière lettre de son prénom. Écrivez votre prénom en hébreu, ou choisissez dans la liste.'));
+            const input = sdEl('input', 'sd-nv-input');
+            input.type = 'text';
+            input.lang = 'he'; input.dir = 'rtl';
+            input.placeholder = 'Mon prénom en hébreu (ex. אברהם)';
+            input.setAttribute('aria-label', 'Mon prénom en hébreu');
+            input.autocomplete = 'off'; input.autocapitalize = 'off'; input.spellcheck = false;
+            body.appendChild(input);
+            const status = sdEl('p', 'sd-nv-status');
+            status.setAttribute('aria-live', 'polite');
+            body.appendChild(status);
+            const list = sdEl('div', 'sd-nv-list');
+            body.appendChild(list);
+            const choose = (id) => { sdPrefs.nameVerse = id; sdSavePrefs(); sdCloseSheet(true); sdRerender(); };
+            const draw = () => {
+                toolClear(list);
+                const ls = sdHebLetters(input.value);
+                const f = ls.charAt(0), l = ls.charAt(ls.length - 1);
+                const rows = data.verses.filter(v => !ls || (v.f === f && v.l === l));
+                status.textContent = !ls ? '' : rows.length ? 'Prénom en ' + f + '…' + l + ' : ' + rows.length + (rows.length > 1 ? ' versets' : ' verset') + '.' : 'Aucun verset de la liste pour ' + f + '…' + l + '. Demandez à votre rabbin.';
+                let cur = '';
+                rows.forEach(v => {
+                    if (!ls && v.f !== cur) { cur = v.f; const h = sdEl('h4', 'sd-nv-letter', v.f); h.lang = 'he'; list.appendChild(h); }
+                    const b = sdEl('button', 'sd-nv-row');
+                    b.type = 'button';
+                    b.setAttribute('aria-pressed', v.id === sdPrefs.nameVerse ? 'true' : 'false');
+                    const pair = sdEl('span', 'sd-nv-pair', v.f + '…' + v.l);
+                    pair.lang = 'he';
+                    b.appendChild(pair);
+                    const he = sdEl('span', 'sd-nv-he');
+                    he.lang = 'he'; he.dir = 'rtl';
+                    he.appendChild(sdTextNode(v.he));
+                    b.appendChild(he);
+                    const meta = sdEl('span', 'sd-nv-meta', v.ref + (v.ex.length ? ' · ex. : ' + v.ex.join(', ') : ''));
+                    meta.lang = 'fr';
+                    b.appendChild(meta);
+                    b.onclick = () => choose(v.id);
+                    list.appendChild(b);
+                });
+            };
+            input.oninput = draw;
+            draw();
+            if (sdPrefs.nameVerse) {
+                const clear = sdEl('button', 'sd-nv-clear', 'Ne plus afficher de verset');
+                clear.type = 'button';
+                clear.onclick = () => { sdPrefs.nameVerse = ''; sdSavePrefs(); sdCloseSheet(true); sdRerender(); };
+                body.appendChild(clear);
+            }
+        }).catch(() => { toolClear(body); body.appendChild(sdEl('p', 'sd-info', 'La liste des versets n\'a pas pu être chargée.')); });
+    });
+}
+
 // « Si tu as fait un mauvais rêve » : la prière de Ribono chel olam, repliée (« selon le cas » : l'application ne sait pas qui a rêvé), à la suite de Birkat Cohanim, avant Sim chalom.
 function sdDreamBlock() {
     const D = SiddurCore.DREAM;
@@ -3848,6 +3960,7 @@ function sdRenderSection(section) {
             // Amida, autres rites : la prière personnelle, une seule fois, juste avant « Car Tu entends la prière de toute bouche » (ou, quand la bénédiction est d'un seul tenant, au début de la bénédiction).
             if (amida && sdRite() !== 'sefarade' && open && open.id === 'tefila' && !persoDone && (/^כי אתה שומע/.test(bares[i]) || (/^שמע קולנו/.test(bares[i]) && /כי אתה שומע/.test(bares[i])))) { persoDone = true; const pc = sdPersoCard(section.id); if (pc) out.appendChild(pc); }
             out.appendChild(seg(i)); hatAfter(i, i); flushEnd();
+            if (/^נוהגים לומר כאן פסוק/.test(bares[i])) out.appendChild(sdNameVerseBlock());      // « On a l'usage de dire ici un verset… » : le verset du prénom, juste dessous
             // Amida séfarade : la note juste après le passage de l'astérisque.
             if (i === persoStarAt && !persoDone) { persoDone = true; const pc = sdPersoCard(section.id); if (pc) out.appendChild(pc); }
             if (section.id === 'rh-ouva-letsion' && /כל המיחלים ליהוה$/.test(bares[i])) out.appendChild(sdSkipButton());
