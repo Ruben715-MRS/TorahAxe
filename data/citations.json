@@ -5088,6 +5088,565 @@
    ],
    "contexte": "Ce verset est la conclusion de l’Ecclésiaste, que l’on lit à Souccot. Le Talmud (Berakhot 6b) demande : « Que signifie “car c’est là tout l’homme” ? » et répond, au nom de Rabbi Elazar : « Dieu dit : le monde entier n’a été créé que pour celui-là » (celui qui craint Dieu). Après toutes les réflexions sur la vanité, l’essentiel est de craindre Dieu et d’observer Ses commandements.",
    "explication": "Après un livre qui explore ce qui est éphémère, la conclusion est simple : ce qui compte, c’est une orientation de vie. La crainte de Dieu n’est pas la peur, mais la conscience qu’on rend des comptes ; les commandements en sont l’expression concrète. « Tout l’homme » dit que rien d’autre ne le définit autant."
+  },
+  {
+   "id": "ps-27-1",
+   "he": "יְהוָ֤ה אוֹרִ֣י וְ֭יִשְׁעִי מִמִּ֣י אִירָ֑א יְהוָ֥ה מָֽעוֹז־חַ֝יַּ֗י מִמִּ֥י אֶפְחָֽד׃",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Psaumes 27:1",
+     "open": {
+      "book": "psaumes",
+      "chapter": 27,
+      "verse": 1
+     }
+    }
+   ],
+   "fr": "L’Éternel est ma lumière et mon salut : de qui aurais-je peur ? L’Éternel est le rempart de ma vie : devant qui tremblerais-je ?",
+   "themes": [
+    "confiance",
+    "peur",
+    "lumière"
+   ],
+   "quand": [
+    {
+     "mois": "Elul"
+    },
+    {
+     "mois": "Tishri",
+     "du": 1,
+     "au": 21
+    }
+   ],
+   "contexte": "Le psaume 27 est dit deux fois par jour depuis Roch ‘Hodech Elloul jusqu’à Hochana Rabba (ou Chemini Atséret, selon les usages). Les Sages le rapprochent des Jours redoutables : « lumière » évoque Roch Hachana et « salut » Yom Kippour (Midrach Téhilim).",
+   "explication": "Le verset répond à la peur par une confiance qui ne nie pas le danger, mais qui s’appuie sur plus grand que lui. « Lumière » rappelle que la peur naît souvent de ce qu’on ne voit pas ; « rempart » dit que la vie est protégée. Dire ce verset chaque jour de cette période invite à aborder le jugement avec confiance plutôt qu’avec angoisse.",
+   "relire": "Vérifier l’usage du Ps 27 (Elloul à Hochana Rabba) et le Midrach Téhilim sur « lumière/salut ».",
+   "auteur": "David",
+   "epoque": "Xe siècle av. è.c. (selon la tradition)"
+  },
+  {
+   "id": "ps-51-12",
+   "he": "לֵ֣ב טָ֭הוֹר בְּרָא־לִ֣י אֱלֹהִ֑ים וְר֥וּחַ נָ֝כ֗וֹן חַדֵּ֥שׁ בְּקִרְבִּֽי׃",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Psaumes 51:12",
+     "open": {
+      "book": "psaumes",
+      "chapter": 51,
+      "verse": 12
+     }
+    }
+   ],
+   "fr": "Crée pour moi un cœur pur, ô Dieu, et renouvelle en moi un esprit ferme.",
+   "themes": [
+    "téchouva",
+    "renouveau",
+    "cœur"
+   ],
+   "contexte": "Le psaume 51 est présenté comme la prière de David après que le prophète Natan l’a repris pour sa faute envers Bat-Chéva et Ourie (II Samuel 12). Ce verset est l’un des plus connus : il est repris dans de nombreuses prières de repentir.",
+   "explication": "Le verbe « bara » (« créer ») est celui de la création du monde : David demande un commencement nouveau, pas seulement une réparation. Le verset reconnaît que le changement du cœur est au-delà de ses seules forces, et demande de l’aide pour un renouvellement intérieur.",
+   "auteur": "David",
+   "epoque": "Xe siècle av. è.c. (selon la tradition)"
+  },
+  {
+   "id": "ps-55-23",
+   "he": "הַשְׁלֵ֤ךְ עַל־יְהוָ֨ה יְהָבְךָ֮ וְה֪וּא יְכַ֫לְכְּלֶ֥ךָ",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Psaumes 55:23",
+     "open": {
+      "book": "psaumes",
+      "chapter": 55,
+      "verse": 23
+     }
+    }
+   ],
+   "fr": "Remets ton fardeau à l’Éternel, et Lui te soutiendra.",
+   "themes": [
+    "fardeau",
+    "confiance",
+    "soutien"
+   ],
+   "contexte": "Ce verset conclut une plainte de David : le psalmiste est entouré de trahisons et d’angoisses. Le mot « yehav’kha » (ton fardeau) est rare ; les commentateurs le comprennent comme ce qui t’est donné ou ce qui pèse sur toi, ton souci.",
+   "explication": "Le verset ne promet pas la disparition du fardeau, mais un soutien pour le porter. Remettre son fardeau, c’est cesser de croire qu’on peut tout porter seul. Cela rejoint l’idée de la confiance (bitahon) : faire ce que l’on peut, et accepter de ne pas tout contrôler.",
+   "auteur": "David",
+   "epoque": "Xe siècle av. è.c. (selon la tradition)"
+  },
+  {
+   "id": "ps-119-105",
+   "he": "נֵר־לְרַגְלִ֥י דְבָרֶ֑ךָ וְ֝א֗וֹר לִנְתִיבָתִֽי׃",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Psaumes 119:105",
+     "open": {
+      "book": "psaumes",
+      "chapter": 119,
+      "verse": 105
+     }
+    }
+   ],
+   "fr": "Ta parole est une lampe à mes pieds et une lumière sur mon sentier.",
+   "themes": [
+    "Torah",
+    "chemin",
+    "guidance"
+   ],
+   "contexte": "Le psaume 119 est le plus long du recueil : 176 versets, répartis en 22 strophes de huit versets selon l’ordre de l’alphabet hébreu. Il tourne tout entier autour de la Torah, appelée par huit mots différents (parole, loi, témoignages…).",
+   "explication": "Une lampe à main n’éclaire que quelques pas devant soi. L’image dit que la Torah ne montre pas toute la route à l’avance, mais ce qu’il faut pour avancer maintenant. On y trouve de quoi décider de la prochaine étape, sans devoir connaître la destination en entier.",
+   "auteur": "David",
+   "epoque": "Xe siècle av. è.c. (selon la tradition)"
+  },
+  {
+   "id": "ps-139-14",
+   "he": "אֽוֹדְךָ֗ עַ֤ל כִּ֥י נוֹרָא֗וֹת נִ֫פְלֵ֥יתִי נִפְלָאִ֥ים מַעֲשֶׂ֑יךָ וְ֝נַפְשִׁ֗י יֹדַ֥עַת מְאֹֽד׃",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Psaumes 139:14",
+     "open": {
+      "book": "psaumes",
+      "chapter": 139,
+      "verse": 14
+     }
+    }
+   ],
+   "fr": "Je Te rends grâce de m’avoir fait de façon redoutable et merveilleuse ; Tes œuvres sont merveilleuses, et mon âme le sait bien.",
+   "themes": [
+    "gratitude",
+    "corps",
+    "merveille de l’être"
+   ],
+   "contexte": "Le psaume 139 médite sur la connaissance que Dieu a de l’être humain, dans ses pensées, ses chemins et sa formation avant la naissance. Ce verset est repris dans la bénédiction du matin « Asher yatsar » (qui remercie Dieu d’avoir formé le corps de l’homme avec sagesse).",
+   "explication": "Le psalmiste s’émerveille de ce qu’il est. La gratitude commence par le regard sur soi : le corps, la vie, la conscience sont des œuvres admirables, qu’on tient pour acquises. Le verset enseigne à les voir comme un don, et à dire merci avant même de demander.",
+   "relire": "Vérifier le rapprochement avec « Asher yatsar » et le sens de « nora’ot nifleti ».",
+   "auteur": "David",
+   "epoque": "Xe siècle av. è.c. (selon la tradition)"
+  },
+  {
+   "id": "ps-34-13",
+   "he": "מִֽי־הָ֭אִישׁ הֶחָפֵ֣ץ חַיִּ֑ים אֹהֵ֥ב יָ֝מִ֗ים לִרְא֥וֹת טֽוֹב׃ נְצֹ֣ר לְשׁוֹנְךָ֣ מֵרָ֑ע וּ֝שְׂפָתֶ֗יךָ מִדַּבֵּ֥ר מִרְמָֽה׃",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Psaumes 34:13-14",
+     "open": {
+      "book": "psaumes",
+      "chapter": 34,
+      "verse": 13,
+      "to": 14
+     }
+    },
+    {
+     "type": "ouvrage",
+     "ref": "‘Hafets ‘Haïm, introduction"
+    }
+   ],
+   "fr": "Qui est l’homme qui désire la vie, qui aime les jours pour y voir le bien ? Garde ta langue du mal et tes lèvres de toute parole trompeuse.",
+   "themes": [
+    "parole",
+    "vie",
+    "médisance"
+   ],
+   "contexte": "Ce passage est celui dont le ‘Hafets ‘Haïm (Rabbi Israël Méïr Kagan, 1838-1933) a tiré le titre de son livre sur la médisance : « Qui est l’homme qui désire la vie » (en hébreu : « ‘hafets ‘haïm »). Le Psaume 34 est aussi la source du verset « Éloigne-toi du mal et fais le bien » (34:15), déjà cité dans l’application.",
+   "explication": "Le verset pose une question qui touche tout le monde (qui ne veut pas vivre bien ?) et répond par une exigence concrète : le chemin passe par la langue. Une vie bonne n’est pas seulement affaire de ce qu’on possède, mais aussi de ce qu’on dit et de ce qu’on s’interdit de dire.",
+   "auteur": "David",
+   "epoque": "Xe siècle av. è.c. (selon la tradition)"
+  },
+  {
+   "id": "isaie-1-17",
+   "he": "לִמְד֥וּ הֵיטֵ֛ב דִּרְשׁ֥וּ מִשְׁפָּ֖ט אַשְּׁר֣וּ חָמ֑וֹץ שִׁפְט֣וּ יָת֔וֹם רִ֖יבוּ אַלְמָנָֽה׃",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Isaïe 1:17",
+     "open": {
+      "book": "isaie",
+      "chapter": 1,
+      "verse": 17
+     }
+    }
+   ],
+   "fr": "Apprenez à faire le bien, recherchez la justice, redressez l’opprimé, rendez justice à l’orphelin, défendez la cause de la veuve.",
+   "themes": [
+    "justice",
+    "vulnérables",
+    "prophétie"
+   ],
+   "contexte": "Ce verset se trouve dans la haftara de Chabbat ‘Hazon, le Chabbat précédant le 9 av, qui s’ouvre par « Vision d’Isaïe ». Le prophète y reproche au peuple des sacrifices sans justice : « Cessez de faire le mal. Apprenez à faire le bien ».",
+   "explication": "Le prophète parle d’apprentissage : faire le bien n’est pas naturel, il faut l’étudier. La liste qui suit est concrète : l’opprimé, l’orphelin, la veuve sont ceux qui n’ont personne pour parler à leur place. Pour Isaïe, la valeur d’une pratique religieuse se mesure à ce qu’elle produit pour eux.",
+   "auteur": "Isaïe",
+   "epoque": "VIIIe siècle av. è.c."
+  },
+  {
+   "id": "isaie-11-9",
+   "he": "לֹֽא־יָרֵ֥עוּ וְלֹֽא־יַשְׁחִ֖יתוּ בְּכָל־הַ֣ר קָדְשִׁ֑י כִּֽי־מָלְאָ֣ה הָאָ֗רֶץ דֵּעָה֙ אֶת־יְהוָ֔ה כַּמַּ֖יִם לַיָּ֥ם מְכַסִּֽים׃",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Isaïe 11:9",
+     "open": {
+      "book": "isaie",
+      "chapter": 11,
+      "verse": 9
+     }
+    }
+   ],
+   "fr": "On ne fera ni mal ni ruine sur toute Ma montagne sainte, car la terre sera remplie de la connaissance de l’Éternel, comme les eaux couvrent la mer.",
+   "themes": [
+    "avenir messianique",
+    "connaissance",
+    "paix"
+   ],
+   "contexte": "Ce verset conclut la vision messianique d’Isaïe 11, où le loup demeure avec l’agneau. Le Rambam cite ce verset à la fin de ses lois sur les rois (Hilkhot Melakhim 12:5) : à l’époque messianique, « il n’y aura pas d’autre occupation que de connaître Dieu ».",
+   "explication": "Isaïe ne fonde pas la paix sur la force mais sur la connaissance : quand tous sauront, le mal disparaîtra. L’image de la mer, que les eaux couvrent entièrement, dit une connaissance qui n’a pas d’angle mort. L’espoir est que ce savoir soit le fruit d’un apprentissage, non d’une contrainte.",
+   "relire": "Vérifier la citation de Rambam, Hilkhot Melakhim 12:5.",
+   "auteur": "Isaïe",
+   "epoque": "VIIIe siècle av. è.c."
+  },
+  {
+   "id": "isaie-30-15",
+   "he": "בְּשׁוּבָ֤ה וָנַ֙חַת֙ תִּוָּ֣שֵׁע֔וּן בְּהַשְׁקֵט֙ וּבְבִטְחָ֔ה תִּהְיֶ֖ה גְּבֽוּרַתְכֶ֑ם",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Isaïe 30:15",
+     "open": {
+      "book": "isaie",
+      "chapter": 30,
+      "verse": 15
+     }
+    }
+   ],
+   "fr": "Dans le retour et le calme vous serez sauvés ; dans le repos et la confiance sera votre force.",
+   "themes": [
+    "calme",
+    "confiance",
+    "retour"
+   ],
+   "contexte": "Isaïe s’adresse à un peuple tenté de chercher le salut dans des alliances militaires avec l’Égypte. Il propose une autre voie : revenir à Dieu et se tenir tranquille. Le verset continue : « mais vous n’avez pas voulu ».",
+   "explication": "Quand tout presse, on croit qu’il faut agir plus. Isaïe dit l’inverse : le salut vient d’un retour (chouva) et d’un calme (na’hat), non de l’agitation. La force est dans la confiance et le repos, non dans la précipitation. C’est un enseignement à méditer quand on est tenté d’agir par peur.",
+   "auteur": "Isaïe",
+   "epoque": "VIIIe siècle av. è.c."
+  },
+  {
+   "id": "isaie-56-7",
+   "he": "כִּ֣י בֵיתִ֔י בֵּית־תְּפִלָּ֥ה יִקָּרֵ֖א לְכָל־הָעַמִּֽים׃",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Isaïe 56:7",
+     "open": {
+      "book": "isaie",
+      "chapter": 56,
+      "verse": 7
+     }
+    }
+   ],
+   "fr": "Car Ma maison sera appelée maison de prière pour tous les peuples.",
+   "themes": [
+    "universalisme",
+    "prière",
+    "Temple"
+   ],
+   "contexte": "Ce verset se trouve dans un passage qui accueille l’étranger et l’eunuque qui s’attachent à Dieu et observent le Chabbat : Dieu les amènera sur Sa montagne sainte et se réjouira avec eux. Il est lu comme haftara des jours de jeûne, à l’office de l’après-midi.",
+   "explication": "Isaïe élargit le cercle : la « maison de prière » n’est pas réservée à un seul peuple. Elle est ouverte à ceux qui s’y attachent sincèrement. La vision d’Israël comme lumière pour les nations passe par une maison où chacun peut prier.",
+   "relire": "Vérifier l’usage de la haftara (Isaïe 55:6-56:8, jeûnes, office de Minha).",
+   "auteur": "Isaïe",
+   "epoque": "VIIIe siècle av. è.c."
+  },
+  {
+   "id": "job-1-21",
+   "he": "יְהוָ֣ה נָתַ֔ן וַיהוָ֖ה לָקָ֑ח יְהִ֛י שֵׁ֥ם יְהוָ֖ה מְבֹרָֽךְ׃",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Job 1:21",
+     "open": {
+      "book": "job",
+      "chapter": 1,
+      "verse": 21
+     }
+    }
+   ],
+   "fr": "L’Éternel a donné, l’Éternel a repris : que le nom de l’Éternel soit béni.",
+   "auteur": "Iyov (Job)",
+   "epoque": "période biblique",
+   "themes": [
+    "deuil",
+    "acceptation",
+    "foi"
+   ],
+   "contexte": "Iyov prononce ces mots en apprenant la perte de ses biens et de ses enfants. Ce verset est repris dans la liturgie du deuil (Tsidouk ha-Din, bénédiction « Dayan ha-émet »). Plus loin, Iyov protestera et interrogera Dieu : le livre ne réduit pas sa foi à cette seule phrase.",
+   "explication": "Le verset accepte que la vie ne nous appartienne pas : ce qu’on a est reçu, et peut être repris. Mais il ne demande pas de sourire à la douleur : Iyov se rase la tête et se jette à terre (1:20) avant de dire ces mots. La bénédiction du nom vient en même temps que le deuil, pas à sa place.",
+   "relire": "Vérifier l’usage dans le Tsidouk ha-Din (obsèques) et la lecture du verset 1:20."
+  },
+  {
+   "id": "job-28-28",
+   "he": "הֵ֤ן יִרְאַ֣ת אֲ֭דֹנָי הִ֣יא חָכְמָ֑ה וְס֖וּר מֵרָ֣ע בִּינָֽה׃",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Job 28:28",
+     "open": {
+      "book": "job",
+      "chapter": 28,
+      "verse": 28
+     }
+    }
+   ],
+   "fr": "Voici : la crainte du Seigneur, c’est la sagesse ; s’écarter du mal, c’est l’intelligence.",
+   "auteur": "Iyov (Job)",
+   "epoque": "période biblique",
+   "themes": [
+    "sagesse",
+    "crainte de Dieu",
+    "mal"
+   ],
+   "contexte": "Ce verset conclut le chapitre 28, un poème sur la sagesse : l’homme sait extraire l’argent et l’or des profondeurs, mais « où trouver la sagesse ? ». Le poème répond que seul Dieu connaît son chemin, et qu’il a dit à l’homme ceci.",
+   "explication": "Après avoir dit que la sagesse est hors de portée, le poème donne un chemin accessible : craindre Dieu et s’écarter du mal. La sagesse n’est pas d’abord un savoir, mais une conduite. Le verset rejoint les Proverbes (« le commencement de la sagesse est la crainte de l’Éternel », 9:10).",
+   "relire": "Vérifier la référence aux Proverbes 9:10."
+  },
+  {
+   "id": "jer-17-7",
+   "he": "בָּר֣וּךְ הַגֶּ֔בֶר אֲשֶׁ֥ר יִבְטַ֖ח בַּֽיהוָ֑ה וְהָיָ֥ה יְהוָ֖ה מִבְטַחֽוֹ׃ … וְהָיָ֞ה כְּעֵ֣ץ שָׁת֣וּל עַל־מַ֗יִם וְעַל־יוּבַל֙ יְשַׁלַּ֣ח שָֽׁרָשָׁ֔יו",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Jérémie 17:7-8",
+     "open": {
+      "book": "jeremie",
+      "chapter": 17,
+      "verse": 7,
+      "to": 8
+     }
+    }
+   ],
+   "fr": "Béni l’homme qui se confie en l’Éternel et dont l’Éternel est la confiance. Il est comme un arbre planté au bord de l’eau, qui étend ses racines…",
+   "auteur": "Jérémie",
+   "epoque": "VIe siècle av. è.c.",
+   "themes": [
+    "confiance",
+    "racines",
+    "résilience"
+   ],
+   "contexte": "Ce passage fait partie de la haftara de la paracha Be’houkotaï (Jérémie 16:19-17:14). Il s’oppose au verset précédent : « Maudit l’homme qui se confie en l’homme » (17:5), qui est comme un arbuste dans le désert.",
+   "explication": "L’arbre planté au bord de l’eau ne craint pas la chaleur : ses racines atteignent la source. La confiance dont parle Jérémie n’empêche pas l’épreuve, mais elle donne de quoi la traverser. Elle n’est pas une attente passive : c’est une manière de s’enraciner.",
+   "relire": "Vérifier l’identification de la haftara (Behoukotai)."
+  },
+  {
+   "id": "jer-9-22",
+   "he": "אַל־יִתְהַלֵּ֤ל חָכָם֙ בְּחָכְמָת֔וֹ וְאַל־יִתְהַלֵּ֥ל הַגִּבּ֖וֹר בִּגְבֽוּרָת֑וֹ אַל־יִתְהַלֵּ֥ל עָשִׁ֖יר בְּעָשְׁרֽוֹ׃ … כִּ֣י אִם־בְּזֹ֞את יִתְהַלֵּ֣ל הַמִּתְהַלֵּ֗ל הַשְׂכֵּל֮ וְיָדֹ֣עַ אוֹתִי֒ כִּ֚י אֲנִ֣י יְהוָ֔ה עֹ֥שֶׂה חֶ֛סֶד מִשְׁפָּ֥ט וּצְדָקָ֖ה בָּאָ֑רֶץ",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Jérémie 9:22-23",
+     "open": {
+      "book": "jeremie",
+      "chapter": 9,
+      "verse": 22,
+      "to": 23
+     }
+    }
+   ],
+   "fr": "Que le sage ne se glorifie pas de sa sagesse, ni le fort de sa force, ni le riche de sa richesse ; mais que celui qui se glorifie se glorifie de ceci : comprendre et Me connaître, car Je suis l’Éternel qui exerce la bonté, le droit et la justice sur la terre.",
+   "auteur": "Jérémie",
+   "epoque": "VIe siècle av. è.c.",
+   "themes": [
+    "humilité",
+    "sagesse",
+    "justice"
+   ],
+   "contexte": "Ce passage conclut la haftara du matin du 9 av (Jérémie 8:13-9:23). Il suit une série de lamentations sur la destruction. Le Rambam le cite à la fin du « Guide des égarés » pour dire que la perfection de l’homme est de connaître Dieu et d’imiter Ses voies.",
+   "explication": "Trois choses font l’orgueil des hommes : le savoir, la force, la richesse. Jérémie ne les nie pas, mais leur oppose ce qui mérite vraiment de se glorifier : connaître Dieu par Ses actes de bonté, de droit et de justice. La gloire se déplace de ce qu’on a vers ce qu’on fait.",
+   "relire": "Vérifier l’usage de ce passage comme fin de haftara du 9 av et la citation du Guide des égarés."
+  },
+  {
+   "id": "osee-6-6",
+   "he": "כִּ֛י חֶ֥סֶד חָפַ֖צְתִּי וְלֹא־זָ֑בַח וְדַ֥עַת אֱלֹהִ֖ים מֵעֹלֽוֹת׃",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Osée 6:6",
+     "open": {
+      "book": "douze",
+      "chapter": 6,
+      "verse": 6
+     }
+    }
+   ],
+   "fr": "Car c’est la bonté que Je désire, non le sacrifice ; la connaissance de Dieu, plutôt que les holocaustes.",
+   "auteur": "Osée",
+   "epoque": "VIIIe siècle av. è.c.",
+   "themes": [
+    "bonté",
+    "culte",
+    "connaissance de Dieu"
+   ],
+   "contexte": "Osée est le premier des douze petits prophètes. Selon les Avot de-Rabbi Nathan (chap. 4), Rabban Yo’hanan ben Zakkaï, devant les ruines du Temple, console son disciple en citant ce verset : on peut expier par des actes de bonté.",
+   "explication": "Le prophète ne rejette pas le culte, il rappelle ce qui lui donne sens : la ‘hessed, la bonté envers l’autre, et la connaissance de Dieu. Quand le rite est séparé des relations humaines, il est vidé. Le verset invite à vérifier qu’une pratique religieuse conduit à plus de bonté.",
+   "relire": "Vérifier le récit de Rabban Yo’hanan ben Zakkaï dans les Avot de-Rabbi Nathan (chap. 4)."
+  },
+  {
+   "id": "joel-2-13",
+   "he": "וְקִרְע֤וּ לְבַבְכֶם֙ וְאַל־בִּגְדֵיכֶ֔ם וְשׁ֖וּבוּ אֶל־יְהוָ֣ה אֱלֹֽהֵיכֶ֑ם כִּֽי־חַנּ֤וּן וְרַחוּם֙ ה֔וּא אֶ֤רֶךְ אַפַּ֙יִם֙ וְרַב־חֶ֔סֶד",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Joël 2:13",
+     "open": {
+      "book": "douze",
+      "chapter": 16,
+      "verse": 13
+     }
+    }
+   ],
+   "fr": "Déchirez votre cœur et non vos vêtements, et revenez à l’Éternel votre Dieu, car Il est clément et miséricordieux, lent à la colère et riche en bonté.",
+   "auteur": "Joël",
+   "epoque": "période biblique",
+   "themes": [
+    "téchouva",
+    "sincérité",
+    "miséricorde"
+   ],
+   "contexte": "Joël appelle le peuple à un jeûne après un fléau de sauterelles. Le verset reprend les treize attributs de miséricorde d’Exode 34:6, que l’on récite dans les Séli’hot. Il est lu comme haftara du Chabbat Chouva (Joël 2:15-27) et pour les jeûnes.",
+   "explication": "Joël oppose le geste extérieur (déchirer ses vêtements) au changement intérieur (déchirer son cœur). Le deuil ou le repentir ne se mesure pas à ce qu’on montre, mais à ce qu’on change. Le verset donne aussi la raison de l’espoir : Dieu est « lent à la colère et riche en bonté ».",
+   "relire": "Vérifier l’usage de la haftara (Chabbat Chouva : Osée 14 et Joël 2)."
+  },
+  {
+   "id": "ex-34-6",
+   "he": "יְהוָ֣ה יְהוָ֔ה אֵ֥ל רַח֖וּם וְחַנּ֑וּן אֶ֥רֶךְ אַפַּ֖יִם וְרַב־חֶ֥סֶד וֶאֱמֶֽת … נֹצֵ֥ר חֶ֙סֶד֙ לָאֲלָפִ֔ים נֹשֵׂ֥א עָוֺ֛ן וָפֶ֖שַׁע וְחַטָּאָ֑ה",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Exode 34:6-7",
+     "open": {
+      "book": "exode",
+      "chapter": 34,
+      "verse": 6,
+      "to": 7
+     }
+    }
+   ],
+   "fr": "L’Éternel, l’Éternel, Dieu miséricordieux et clément, lent à la colère, riche en bonté et en vérité, qui conserve Sa bonté pour des milliers de générations, qui pardonne la faute, la transgression et le péché.",
+   "auteur": "La Torah (Chemot)",
+   "epoque": "Torah écrite",
+   "themes": [
+    "treize attributs",
+    "miséricorde",
+    "pardon"
+   ],
+   "contexte": "Après la faute du veau d’or, Moïse monte une seconde fois au Sinaï. Dieu passe devant lui et proclame ces mots, que la tradition appelle les « treize attributs de miséricorde » (Roch Hachana 17b). On les récite dans les Séli’hot et lors de la sortie du rouleau aux fêtes.",
+   "explication": "Le texte ne décrit pas Dieu par Sa puissance mais par Sa miséricorde. La tradition y voit un modèle : « de même qu’Il est miséricordieux, sois miséricordieux » (Sota 14a, déjà cité dans l’application). Ces attributs sont à la fois une promesse de pardon et un programme de conduite.",
+   "relire": "Vérifier Roch Hachana 17b sur les treize attributs."
+  },
+  {
+   "id": "nb-6-24",
+   "he": "יְבָרֶכְךָ֥ יְהוָ֖ה וְיִשְׁמְרֶֽךָ׃ … יָאֵ֨ר יְהוָ֧ה פָּנָ֛יו אֵלֶ֖יךָ וִֽיחֻנֶּֽךָּ׃ … יִשָּׂ֨א יְהוָ֤ה פָּנָיו֙ אֵלֶ֔יךָ וְיָשֵׂ֥ם לְךָ֖ שָׁלֽוֹם׃",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Nombres 6:24-26",
+     "open": {
+      "book": "nombres",
+      "chapter": 6,
+      "verse": 24,
+      "to": 26
+     }
+    }
+   ],
+   "fr": "Que l’Éternel te bénisse et te garde ! Que l’Éternel fasse rayonner Sa face sur toi et t’accorde Sa grâce ! Que l’Éternel tourne Sa face vers toi et te donne la paix !",
+   "auteur": "La Torah (Bamidbar)",
+   "epoque": "Torah écrite",
+   "themes": [
+    "bénédiction",
+    "paix",
+    "prêtres"
+   ],
+   "contexte": "C’est la bénédiction des prêtres (Birkat Kohanim), que Dieu ordonne à Aharon et à ses fils de prononcer sur le peuple. Elle comprend trois versets de trois, cinq et sept mots. On l’entend à la synagogue et, dans de nombreuses familles, les parents l’utilisent pour bénir leurs enfants le vendredi soir.",
+   "explication": "Les trois versets vont de la protection (bénir et garder) à la grâce (faire rayonner la face) puis à la paix. Le mot final est « chalom ». Les Sages disent que la paix est le vase qui contient toutes les bénédictions : sans elle, rien d’autre ne tient (Michna ‘Ouktsin 3:12).",
+   "relire": "Vérifier la citation de la Michna ‘Ouktsin 3:12 et l’usage familial de la bénédiction."
+  },
+  {
+   "id": "lev-19-32",
+   "he": "מִפְּנֵ֤י שֵׂיבָה֙ תָּק֔וּם וְהָדַרְתָּ֖ פְּנֵ֣י זָקֵ֑ן וְיָרֵ֥אתָ מֵּאֱלֹהֶ֖יךָ",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Lévitique 19:32",
+     "open": {
+      "book": "levitique",
+      "chapter": 19,
+      "verse": 32
+     }
+    }
+   ],
+   "fr": "Tu te lèveras devant les cheveux blancs, tu honoreras la personne âgée, et tu craindras ton Dieu.",
+   "auteur": "La Torah (Vayikra)",
+   "epoque": "Torah écrite",
+   "themes": [
+    "respect",
+    "personnes âgées",
+    "générations"
+   ],
+   "contexte": "Ce verset appartient à la paracha Kedochim. Le Talmud (Kiddouchin 32b) débat de la portée de « seiva » (cheveux blancs) : certains disent qu’il s’agit des personnes âgées en général, d’autres des savants à tout âge.",
+   "explication": "Le respect des anciens est ici lié à la crainte de Dieu : celui qui néglige les personnes âgées n’a pas de témoin humain, mais en a un. Se lever est un geste simple, qui reconnaît ce que les générations passées ont apporté. Il rappelle aussi qu’on sera un jour dans la même position.",
+   "relire": "Vérifier le renvoi à Kiddouchin 32b sur « seiva »."
+  },
+  {
+   "id": "ruth-1-16",
+   "he": "כִּ֠י אֶל־אֲשֶׁ֨ר תֵּלְכִ֜י אֵלֵ֗ךְ וּבַאֲשֶׁ֤ר תָּלִ֙ינִי֙ אָלִ֔ין עַמֵּ֣ךְ עַמִּ֔י וֵאלֹהַ֖יִךְ אֱלֹהָֽי׃",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Ruth 1:16",
+     "open": {
+      "book": "ruth",
+      "chapter": 1,
+      "verse": 16
+     }
+    }
+   ],
+   "fr": "Là où tu iras j’irai, là où tu demeureras je demeurerai ; ton peuple sera mon peuple et ton Dieu sera mon Dieu.",
+   "auteur": "Ruth",
+   "epoque": "période des Juges",
+   "themes": [
+    "fidélité",
+    "conversion",
+    "loyauté"
+   ],
+   "quand": [
+    {
+     "mois": "Sivan",
+     "du": 6,
+     "au": 7
+    }
+   ],
+   "contexte": "Naomi, devenue veuve et privée de ses fils en terre de Moav, décide de retourner à Bethléem et demande à ses belles-filles de rentrer chez elles. Ruth, la Moabite, refuse : c’est la phrase par laquelle elle s’attache à Naomi et au peuple d’Israël. Le livre de Ruth est lu à Chavouot ; Ruth est l’ancêtre du roi David.",
+   "explication": "Ruth ne parle pas d’abord de religion, mais de fidélité à une personne : « là où tu iras j’irai ». L’adhésion à un peuple et à un Dieu vient à travers un lien humain. Les Sages y voient le modèle de l’accueil du converti, et la preuve qu’on peut choisir son appartenance."
   }
  ]
 }
