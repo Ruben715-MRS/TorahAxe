@@ -186,6 +186,7 @@ function openEventFiche(evt) {
         p.appendChild(a);
         body.appendChild(p);
     }
+    motionEnter(box);
     box.classList.remove('hidden');
     const close = document.getElementById('recit-fiche-close');
     if (close) close.focus();

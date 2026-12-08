@@ -32,7 +32,7 @@ const readerSheetOnClose = {};    // id du panneau -> fonction appelée à la fe
 
 function readerSheetIsOpen(id) {
     const sheet = document.getElementById(id);
-    return !!sheet && !sheet.hidden;
+    return !!sheet && !sheet.hidden && !sheet.classList.contains('is-leaving');
 }
 
 // L'écran (`.list-screen`) qui contient le panneau.
@@ -63,6 +63,7 @@ function readerSheetOpen(id, opener) {
     if (!sheet) return;
     const screen = readerSheetScreen(sheet);
     if (screen) screen.querySelectorAll('.reader-sheet').forEach(other => { if (other !== sheet && !other.hidden) readerSheetClose(other.id, true); });
+    if (sheet.classList.contains('is-leaving')) { motionEnter(sheet); sheet.hidden = true; }   // rouvert pendant sa descente
     if (!sheet.hidden) return;
     readerSheetOpeners[id] = opener || document.activeElement;
     sheet.hidden = false;
@@ -79,9 +80,12 @@ function readerSheetOpen(id, opener) {
 function readerSheetClose(id, quiet) {
     const sheet = document.getElementById(id);
     if (!sheet || sheet.hidden) return;
-    sheet.hidden = true;
+    if (sheet.classList.contains('is-leaving') && !quiet) return;
     const screen = readerSheetScreen(sheet);
-    if (screen && !screen.querySelector('.reader-sheet:not([hidden])')) screen.classList.remove('reader-sheet-open');
+    motionLeave(sheet, () => {
+        sheet.hidden = true;
+        if (screen && !screen.querySelector('.reader-sheet:not([hidden])')) screen.classList.remove('reader-sheet-open');
+    }, quiet);
     if (readerSheetOnClose[id]) readerSheetOnClose[id]();
     const opener = readerSheetOpeners[id];
     delete readerSheetOpeners[id];

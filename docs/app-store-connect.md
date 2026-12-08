@@ -31,7 +31,7 @@ LE SIDDOUR
 
 LES TEXTES
 • Le Tikkoun : le rouleau de la Torah, paracha après paracha.
-• Le Tanakh, verset par verset, avec une douzaine de commentateurs et le Targoum Onkelos.
+• Le Tanakh, verset par verset, avec les commentaires et le Targoum Onkelos.
 • La Michna : les 63 traités, avec Rambam, Bartenura, Tosafot Yom Tov…
 • Le Talmud : les 37 traités de la Guémara, avec Rachi et Tossafot.
 • Les lectures des fêtes, des jeûnes et des Chabbatot spéciaux.

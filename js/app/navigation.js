@@ -1,10 +1,15 @@
 // Aides génériques d'ouverture/fermeture de modale, partagées par tous les écrans de TorahAxe.
 function openModal(id) {
-    document.getElementById(id).classList.remove('hidden');
+    const m = document.getElementById(id);
+    if (typeof motionEnter === 'function') motionEnter(m);
+    m.classList.remove('hidden');
 }
 
 function closeModal(id) {
-    document.getElementById(id).classList.add('hidden');
+    const m = document.getElementById(id);
+    if (!m || m.classList.contains('hidden')) return;
+    if (typeof motionLeave === 'function') motionLeave(m, () => m.classList.add('hidden'));
+    else m.classList.add('hidden');
 }
 
 // Bascule entre les écrans plein écran (body > div), avec un glissement

@@ -120,3 +120,26 @@ function initMotion() {
         livesObserver.observe(el, { childList: true });
     });
 }
+
+// --- PANNEAUX : la descente à la fermeture ------------------------------------------------------------------------------------------------------
+// À l'ouverture, les panneaux montent par du CSS pur (css/style.css, section « PANNEAUX ») : passer de display:none à visible suffit à lancer
+// l'animation, et un panneau déjà ouvert dont le contenu change ne la rejoue donc pas. À la fermeture, il faut garder le panneau à l'écran le
+// temps qu'il descende : `motionLeave` pose `is-leaving` (le CSS le fait descendre), puis appelle `hide` (qui le masque vraiment).
+// `instant` : masque tout de suite (un panneau en remplace un autre, changement d'écran). `motionEnter` annule une descente en cours (réouverture).
+const MOTION_LEAVE_MS = 220;
+
+function motionEnter(el) {
+    if (!el) return;
+    clearTimeout(el._motionLeaveTimer);
+    el._motionLeaveTimer = null;
+    el.classList.remove('is-leaving');
+}
+
+function motionLeave(el, hide, instant) {
+    if (!el) return;
+    if (el.classList.contains('is-leaving') && !instant) return;   // déjà en train de descendre
+    motionEnter(el);
+    if (instant || motionReduced()) { hide(); return; }
+    el.classList.add('is-leaving');
+    el._motionLeaveTimer = setTimeout(() => { el._motionLeaveTimer = null; el.classList.remove('is-leaving'); hide(); }, MOTION_LEAVE_MS);
+}
