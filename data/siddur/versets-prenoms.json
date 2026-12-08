@@ -1,6 +1,6 @@
 {
 "v": 1,
-"source": "Liste « Versets pour les prénoms » (Siddour, éd. Kehot), versets de la Bible (domaine public), traduction du Rabbinat 1899.",
+"source": "Liste « Versets pour les prénoms » (Siddour, éd. Kehot), versets de la Bible (domaine public), traduction du Rabbinat 1899. Isaïe 41:27 (« Richon letsion », pour Réouven) ajouté à la liste.",
 "verses": [
 {
 "id": "psa118-25",
@@ -1401,6 +1401,19 @@
 "ex": [
 "Rahamim (רחמים)",
 "Rotem (רותם)"
+]
+},
+{
+"id": "isa41-27",
+"f": "ר",
+"l": "נ",
+"ref": "Isaïe 41:27",
+"he": "רִאשׁוֹן לְצִיּוֹן הִנֵּה הִנָּם וְלִירוּשָׁלִַם מְבַשֵּׂר אֶתֵּן׃",
+"fr": "Moi, le premier, j’ai dit à Sion: \"Les voici, les voici!\" Et à Jérusalem j’ai envoyé un messager de bonnes nouvelles.",
+"ex": [
+"Réouven (ראובן)",
+"Ron (רון)",
+"Ran (רן)"
 ]
 },
 {
