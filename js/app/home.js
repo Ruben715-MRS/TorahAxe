@@ -1604,7 +1604,7 @@ function homeRenderToday(content) {
     // La loi du jour sur la médisance (js/chemirat.js) : carte masquée par défaut (Réglages › Cartes d'étude) ; absente hors cycle ou si la loi n'est pas encore écrite.
     const chem = cardOn('chemirat') && typeof chemTodayLesson === 'function' ? chemTodayLesson(day.fixed) : null;
     if (chem) {
-        const card = homeInfoCard(t('chemirat.card_label'), chem.lesson.titre, t('chemirat.position', { n: chem.position.day, total: chem.total, cycle: chem.position.cycle }),
+        const card = homeInfoCard(t('chemirat.card_label'), chem.day.titre, t('chemirat.position', { n: chem.position.day, total: chem.total, cycle: chem.position.cycle }),
             () => openTool('chemirat', 'screen-main'));
         card.classList.add('home-card-compact');
         secondRow.push(card);

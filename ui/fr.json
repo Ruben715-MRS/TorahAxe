@@ -8338,8 +8338,8 @@
     "off": "Désactivé",
     "on": "Cases « étudié »",
     "setting_note": "Affiche, sous les cartes d'étude du jour, une case à cocher par étude quand vous l'avez faite. Simple repère personnel, gardé sur cet appareil : il ne compte pas dans la série.",
-    "kind_chemirat": "Loi du jour (médisance)",
-    "card_chemirat": "Loi du jour sur la médisance (une par jour, d'après le Séfer 'Hafets 'Haïm)"
+    "kind_chemirat": "'Hafets 'Haïm du jour",
+    "card_chemirat": "'Hafets 'Haïm du jour (lois de la médisance, un extrait par jour)"
   },
   "omer": {
     "title": "Compte de l'Omer",
@@ -9226,10 +9226,10 @@
     "note_none": "Rachi n'a pas de commentaire ici : choisissez « Tous » pour voir les commentaires de cet écran en écriture Rachi. Ce réglage vaut pour le Tanakh, la Michna et le Talmud."
   },
   "chemirat": {
-    "title": "Une loi par jour : la médisance",
-    "intro": "Une loi sur la garde de la langue (lachon hara, rekhilouth), d'après le Séfer 'Hafets 'Haïm, avec une histoire quand il y en a une.",
-    "card_label": "Loi du jour · médisance",
-    "position": "Loi {n} sur {total} · cycle {cycle}",
+    "title": "Le 'Hafets 'Haïm, un extrait par jour",
+    "intro": "Les lois de la médisance (lachon hara) et du colportage (rekhilouth), d'après le Séfer 'Hafets 'Haïm : le texte hébreu et sa traduction, un extrait par jour.",
+    "card_label": "'Hafets 'Haïm du jour",
+    "position": "Jour {n} sur {total} · cycle {cycle}",
     "cycle_pick": "Choisir le cycle",
     "cycle_n": "Cycle {n}",
     "not_today": "pas celle d'aujourd'hui",
@@ -9239,9 +9239,13 @@
     "prev": "‹ Loi précédente",
     "next": "Loi suivante ›",
     "today": "Revenir à aujourd'hui",
-    "missing": "Cette loi n'est pas encore écrite.",
-    "rest": "Aucune loi aujourd'hui : les deux cycles sont terminés et reprennent au 1er Tishri et au 1er Nissan.",
+    "rest": "Pas de lecture aujourd'hui : le cycle est terminé et reprend au 1er Tishri et au 1er Nissan.",
     "unavailable": "Les lois n'ont pas pu être chargées. Réessayez avec une connexion.",
-    "advice": "Ce texte résume : pour une situation concrète, demandez à votre rabbin."
+    "advice": "Ce texte résume : pour une situation concrète, demandez à votre rabbin.",
+    "part_lh": "Lachon hara (médisance)",
+    "part_rk": "Rekhilouth (colportage)",
+    "klal": "Règle {n}",
+    "no_translation": "Traduction française en cours : pour l'instant, seul le texte hébreu est disponible.",
+    "credits": "Texte hébreu : Séfer 'Hafets 'Haïm (1873), domaine public ; version numérique de Wikisource, via Sefaria, licence CC-BY-SA. Traduction et découpage en jours : TorahAxe."
   }
 }

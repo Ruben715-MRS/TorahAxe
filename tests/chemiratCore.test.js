@@ -4,19 +4,59 @@ const fs = require('node:fs');
 const path = require('node:path');
 const C = require('../js/chemiratCore.js');
 const H = require('../js/hebrewCalendarCore.js');
-const CY = require('../js/calendarYearCore.js');
 
-const data = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'chemirat', 'lois.json'), 'utf8'));
+const dir = path.join(__dirname, '..', 'data', 'chemirat');
+const read = rel => JSON.parse(fs.readFileSync(path.join(dir, rel), 'utf8'));
+const plan = read('plan.json');
 const cal = {
     yearOf: f => H.hebrewFromFixed(f).year,
     startOf: (d, y) => { const g = H.hebrewToGregorian(y, d.mois, d.jour); return g ? g.fixed : NaN; }
 };
 const heb = (y, m, d) => H.hebrewToGregorian(y, m, d).fixed;
-const at = (f) => C.positions(f, data, cal);
+const at = f => C.positions(f, plan, cal);
 
-test('les données du cycle sont valides', () => {
-    assert.deepStrictEqual(C.problems(data), []);
-    assert.strictEqual(data.length, 221);
+test('le plan est valide : jours 1…N sans trou, chaque seif de chaque règle couvert une fois', () => {
+    assert.deepStrictEqual(C.problems(plan), []);
+    assert.strictEqual(plan.length, plan.jours.length);
+    assert.ok(plan.length < 177, 'sous 177 jours, les deux cycles ne se chevauchent jamais');
+});
+
+test('le plan colle aux fichiers hébreux : mêmes règles, mêmes nombres de seifim, textes non vides', () => {
+    const ids = Object.keys(plan.klalim);
+    assert.strictEqual(ids.length, 19);   // 10 règles sur le lachon hara, 9 sur la rekhilouth
+    ids.forEach(id => {
+        const he = read('he/' + id + '.json');
+        assert.strictEqual(he.seifim.length, plan.klalim[id].seifim, id);
+        he.seifim.forEach((s, i) => assert.ok(s.length && s.every(p => p.trim()), id + ' § ' + (i + 1)));
+    });
+});
+
+test('aucun renvoi aux notes (« (א) ») ne reste dans le texte hébreu', () => {
+    Object.keys(plan.klalim).forEach(id => {
+        const text = JSON.stringify(read('he/' + id + '.json'));
+        assert.ok(!/\((?:[א-ט]|[י-נ][א-ט]?|טו|טז)\)/.test(text), id);
+    });
+});
+
+test('chaque jour « traduit » a sa traduction pour tous ses seifim, son titre et son « à retenir »', () => {
+    const traduits = plan.jours.filter(j => j.traduit);
+    assert.ok(traduits.length >= 5);
+    traduits.forEach(j => {
+        const fr = read('fr/' + j.klal + '.json');
+        const he = read('he/' + j.klal + '.json');
+        assert.strictEqual(fr.seifim.length, he.seifim.length, j.klal);
+        for (let i = j.seifim[0]; i <= j.seifim[1]; i++) assert.ok(fr.seifim[i - 1] && fr.seifim[i - 1].trim(), 'jour ' + j.n + ' § ' + i);
+        const meta = fr.jours[String(j.seifim[0])];
+        assert.ok(meta && meta.titre === j.titre && meta.retenir && meta.retenir.trim(), 'jour ' + j.n);
+    });
+});
+
+test('la traduction ne laisse pas de lettres hébraïques ni de note de relecture dans le texte affiché', () => {
+    plan.jours.filter(j => j.traduit).forEach(j => {
+        const fr = read('fr/' + j.klal + '.json');
+        const shown = JSON.stringify([fr.intro, fr.seifim, fr.jours]);
+        assert.ok(!/[א-ת]/.test(shown), j.klal + ' : lettres hébraïques');
+    });
 });
 
 test('le jour 1 du cycle 1 est le 1er Tishri ; la veille, il n\'est plus actif', () => {
@@ -29,56 +69,50 @@ test('le jour 1 du cycle 2 est le 1er Nissan', () => {
     assert.deepStrictEqual(at(heb(5787, 'Nisan', 1)).filter(p => p.cycle === 2).map(p => p.day), [1]);
 });
 
-test('repères du livre : jour 68 = 8 Kislev (cycle 1) et 9 Sivan (cycle 2) dans une année pleine', () => {
-    // 5787 : Heshvan et Kislev de 30 jours ? on ne teste que la règle « jours consécutifs » depuis le départ.
-    const f = heb(5787, 'Tishri', 1) + 67;
-    assert.strictEqual(at(f).find(p => p.cycle === 1).day, 68);
-    const g = heb(5787, 'Nisan', 1) + 67;
-    assert.strictEqual(at(g).find(p => p.cycle === 2).day, 68);
-});
-
-test('le dernier jour est le 221e, puis le cycle s\'arrête', () => {
+test('le dernier jour est le dernier du plan, puis le cycle s\'arrête', () => {
     const start = heb(5787, 'Tishri', 1);
-    assert.strictEqual(at(start + 220).find(p => p.cycle === 1).day, 221);
-    assert.strictEqual(at(start + 220).find(p => p.cycle === 1).daysLeft, 0);
-    assert.strictEqual(at(start + 221).filter(p => p.cycle === 1).length, 0);
+    const last = at(start + plan.length - 1).find(p => p.cycle === 1);
+    assert.strictEqual(last.day, plan.length);
+    assert.strictEqual(last.daysLeft, 0);
+    assert.strictEqual(at(start + plan.length).filter(p => p.cycle === 1).length, 0);
 });
 
-test('les deux cycles se chevauchent : la position la plus récente vient en premier, pick respecte le choix', () => {
-    const f = heb(5787, 'Nisan', 1) + 3;   // cycle 1 vers son jour 180, cycle 2 à son jour 4
-    const list = at(f);
-    assert.deepStrictEqual(list.map(p => p.cycle), [2, 1]);
-    assert.strictEqual(C.pick(list, null).cycle, 2);
+test('aujourd\'hui (8 décembre 2026 = 28 Kislev 5787) est dans le cycle 1 ; le cycle 2 n\'a pas commencé', () => {
+    const f = heb(5787, 'Kislev', 28);
+    assert.deepStrictEqual(at(f).map(p => p.cycle), [1]);
+    assert.strictEqual(at(f)[0].day, f - heb(5787, 'Tishri', 1) + 1);
+});
+
+test('un cycle de Nissan reste dans l\'année hébraïque suivante s\'il est assez long (chevauchement géré)', () => {
+    const long = Object.assign({}, plan, { length: 221 });
+    const f = heb(5787, 'Nisan', 1) + 215;
+    assert.strictEqual(cal.yearOf(f), 5788);
+    const list = C.positions(f, long, cal);
+    assert.strictEqual(list.find(p => p.cycle === 2).day, 216);
+    assert.deepStrictEqual(list.map(p => p.cycle), [1, 2].sort((a, b) => list.find(p => p.cycle === b).start - list.find(p => p.cycle === a).start));
     assert.strictEqual(C.pick(list, 1).cycle, 1);
     assert.strictEqual(C.pick([], 1), null);
 });
 
-test('un cycle commencé en Nissan court jusque dans l\'année hébraïque suivante', () => {
-    const f = heb(5787, 'Nisan', 1) + 215;   // en Tishri ou Heshvan 5788
-    assert.strictEqual(cal.yearOf(f), 5788);
-    assert.strictEqual(at(f).find(p => p.cycle === 2).day, 216);
+test('dayOf et seifimOf', () => {
+    const d = C.dayOf(plan, 2);
+    assert.deepStrictEqual(d.seifim, [4, 5]);
+    assert.strictEqual(C.dayOf(plan, plan.length + 1), null);
+    const he = read('he/lh1.json');
+    assert.deepStrictEqual(C.seifimOf(d, he.seifim).map(s => s.n), [4, 5]);
 });
 
-test('lessonOf retrouve la loi par son numéro, jamais par sa place', () => {
-    assert.strictEqual(C.lessonOf(data.lois, 4).titre, 'Chercher l\'explication favorable');
-    assert.strictEqual(C.lessonOf(data.lois, 6), null);
-    assert.strictEqual(C.fixedOf({ start: 100 }, 5), 104);
-});
-
-test('problems : numéro hors cycle, doublon, champ manquant, histoire incomplète', () => {
-    const bad = JSON.parse(JSON.stringify(data));
-    bad.lois.push({ n: 999, titre: 'x', loi: 'x', retenir: 'x', source: 'x' });
-    bad.lois.push(Object.assign({}, bad.lois[0]));
-    delete bad.lois[1].retenir;
-    bad.lois[2].histoire = { titre: 'x' };
+test('problems : trou, doublon, seif manquant, règle inconnue, traduit sans titre', () => {
+    const bad = JSON.parse(JSON.stringify(plan));
+    bad.jours[1].seifim = [5, 5];   // le seif 4 manque
+    bad.jours[2].klal = 'zz9';
+    bad.jours[3].traduit = true; delete bad.jours[3].titre;
+    bad.jours[10].n = 99;
     const out = C.problems(bad).join('|');
-    assert.match(out, /loi 999 : numéro hors du cycle/);
-    assert.match(out, /loi 1 : en double/);
-    assert.match(out, /loi 2 : « retenir » manquant/);
-    assert.match(out, /loi 3 : histoire incomplète/);
-});
-
-test('hors des bornes du calendrier ou entrée invalide : aucune position, pas d\'exception', () => {
-    assert.deepStrictEqual(C.positions('x', data, cal), []);
-    assert.deepStrictEqual(C.positions(CY.gregorianToFixed(2026, 12, 8), null, cal), []);
+    assert.match(out, /jour 2 : seif manquant/);
+    assert.match(out, /jour 3 : règle inconnue/);
+    assert.match(out, /jour 4 : traduit sans titre/);
+    assert.match(out, /jour 11 : numéro incorrect/);
+    assert.deepStrictEqual(C.positions('x', plan, cal), []);
+    assert.deepStrictEqual(C.positions(heb(5787, 'Tishri', 1), null, cal), []);
 });

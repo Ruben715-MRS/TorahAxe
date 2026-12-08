@@ -1,0 +1,1282 @@
+{
+ "v": 1,
+ "length": 144,
+ "budget": 1500,
+ "cycles": [
+  {
+   "id": 1,
+   "depart": {
+    "mois": "Tishri",
+    "jour": 1
+   }
+  },
+  {
+   "id": 2,
+   "depart": {
+    "mois": "Nisan",
+    "jour": 1
+   }
+  }
+ ],
+ "klalim": {
+  "lh1": {
+   "partie": "lh",
+   "klal": 1,
+   "seifim": 9
+  },
+  "lh2": {
+   "partie": "lh",
+   "klal": 2,
+   "seifim": 13
+  },
+  "lh3": {
+   "partie": "lh",
+   "klal": 3,
+   "seifim": 8
+  },
+  "lh4": {
+   "partie": "lh",
+   "klal": 4,
+   "seifim": 12
+  },
+  "lh5": {
+   "partie": "lh",
+   "klal": 5,
+   "seifim": 8
+  },
+  "lh6": {
+   "partie": "lh",
+   "klal": 6,
+   "seifim": 12
+  },
+  "lh7": {
+   "partie": "lh",
+   "klal": 7,
+   "seifim": 14
+  },
+  "lh8": {
+   "partie": "lh",
+   "klal": 8,
+   "seifim": 14
+  },
+  "lh9": {
+   "partie": "lh",
+   "klal": 9,
+   "seifim": 6
+  },
+  "lh10": {
+   "partie": "lh",
+   "klal": 10,
+   "seifim": 17
+  },
+  "rk1": {
+   "partie": "rk",
+   "klal": 1,
+   "seifim": 11
+  },
+  "rk2": {
+   "partie": "rk",
+   "klal": 2,
+   "seifim": 4
+  },
+  "rk3": {
+   "partie": "rk",
+   "klal": 3,
+   "seifim": 4
+  },
+  "rk4": {
+   "partie": "rk",
+   "klal": 4,
+   "seifim": 3
+  },
+  "rk5": {
+   "partie": "rk",
+   "klal": 5,
+   "seifim": 7
+  },
+  "rk6": {
+   "partie": "rk",
+   "klal": 6,
+   "seifim": 10
+  },
+  "rk7": {
+   "partie": "rk",
+   "klal": 7,
+   "seifim": 5
+  },
+  "rk8": {
+   "partie": "rk",
+   "klal": 8,
+   "seifim": 5
+  },
+  "rk9": {
+   "partie": "rk",
+   "klal": 9,
+   "seifim": 15
+  }
+ },
+ "jours": [
+  {
+   "n": 1,
+   "klal": "lh1",
+   "seifim": [
+    1,
+    3
+   ],
+   "titre": "Même si c'est vrai",
+   "traduit": true
+  },
+  {
+   "n": 2,
+   "klal": "lh1",
+   "seifim": [
+    4,
+    5
+   ],
+   "titre": "Même si on nous le demande",
+   "traduit": true
+  },
+  {
+   "n": 3,
+   "klal": "lh1",
+   "seifim": [
+    6,
+    6
+   ],
+   "titre": "Même au prix de son gagne-pain",
+   "traduit": true
+  },
+  {
+   "n": 4,
+   "klal": "lh1",
+   "seifim": [
+    7,
+    7
+   ],
+   "titre": "Quand on est le seul à se taire",
+   "traduit": true
+  },
+  {
+   "n": 5,
+   "klal": "lh1",
+   "seifim": [
+    8,
+    9
+   ],
+   "titre": "Par écrit, par allusion",
+   "traduit": true
+  },
+  {
+   "n": 6,
+   "klal": "lh2",
+   "seifim": [
+    1,
+    1
+   ]
+  },
+  {
+   "n": 7,
+   "klal": "lh2",
+   "seifim": [
+    2,
+    2
+   ]
+  },
+  {
+   "n": 8,
+   "klal": "lh2",
+   "seifim": [
+    3,
+    3
+   ]
+  },
+  {
+   "n": 9,
+   "klal": "lh2",
+   "seifim": [
+    4,
+    4
+   ]
+  },
+  {
+   "n": 10,
+   "klal": "lh2",
+   "seifim": [
+    5,
+    7
+   ]
+  },
+  {
+   "n": 11,
+   "klal": "lh2",
+   "seifim": [
+    8,
+    8
+   ]
+  },
+  {
+   "n": 12,
+   "klal": "lh2",
+   "seifim": [
+    9,
+    9
+   ]
+  },
+  {
+   "n": 13,
+   "klal": "lh2",
+   "seifim": [
+    10,
+    10
+   ]
+  },
+  {
+   "n": 14,
+   "klal": "lh2",
+   "seifim": [
+    11,
+    11
+   ]
+  },
+  {
+   "n": 15,
+   "klal": "lh2",
+   "seifim": [
+    12,
+    12
+   ]
+  },
+  {
+   "n": 16,
+   "klal": "lh2",
+   "seifim": [
+    13,
+    13
+   ]
+  },
+  {
+   "n": 17,
+   "klal": "lh3",
+   "seifim": [
+    1,
+    1
+   ]
+  },
+  {
+   "n": 18,
+   "klal": "lh3",
+   "seifim": [
+    2,
+    2
+   ]
+  },
+  {
+   "n": 19,
+   "klal": "lh3",
+   "seifim": [
+    3,
+    5
+   ]
+  },
+  {
+   "n": 20,
+   "klal": "lh3",
+   "seifim": [
+    6,
+    6
+   ]
+  },
+  {
+   "n": 21,
+   "klal": "lh3",
+   "seifim": [
+    7,
+    7
+   ]
+  },
+  {
+   "n": 22,
+   "klal": "lh3",
+   "seifim": [
+    8,
+    8
+   ]
+  },
+  {
+   "n": 23,
+   "klal": "lh4",
+   "seifim": [
+    1,
+    1
+   ]
+  },
+  {
+   "n": 24,
+   "klal": "lh4",
+   "seifim": [
+    2,
+    2
+   ]
+  },
+  {
+   "n": 25,
+   "klal": "lh4",
+   "seifim": [
+    3,
+    3
+   ]
+  },
+  {
+   "n": 26,
+   "klal": "lh4",
+   "seifim": [
+    4,
+    4
+   ]
+  },
+  {
+   "n": 27,
+   "klal": "lh4",
+   "seifim": [
+    5,
+    5
+   ]
+  },
+  {
+   "n": 28,
+   "klal": "lh4",
+   "seifim": [
+    6,
+    6
+   ]
+  },
+  {
+   "n": 29,
+   "klal": "lh4",
+   "seifim": [
+    7,
+    7
+   ]
+  },
+  {
+   "n": 30,
+   "klal": "lh4",
+   "seifim": [
+    8,
+    8
+   ]
+  },
+  {
+   "n": 31,
+   "klal": "lh4",
+   "seifim": [
+    9,
+    9
+   ]
+  },
+  {
+   "n": 32,
+   "klal": "lh4",
+   "seifim": [
+    10,
+    10
+   ]
+  },
+  {
+   "n": 33,
+   "klal": "lh4",
+   "seifim": [
+    11,
+    11
+   ]
+  },
+  {
+   "n": 34,
+   "klal": "lh4",
+   "seifim": [
+    12,
+    12
+   ]
+  },
+  {
+   "n": 35,
+   "klal": "lh5",
+   "seifim": [
+    1,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "klal": "lh5",
+   "seifim": [
+    2,
+    2
+   ]
+  },
+  {
+   "n": 37,
+   "klal": "lh5",
+   "seifim": [
+    3,
+    3
+   ]
+  },
+  {
+   "n": 38,
+   "klal": "lh5",
+   "seifim": [
+    4,
+    4
+   ]
+  },
+  {
+   "n": 39,
+   "klal": "lh5",
+   "seifim": [
+    5,
+    5
+   ]
+  },
+  {
+   "n": 40,
+   "klal": "lh5",
+   "seifim": [
+    6,
+    6
+   ]
+  },
+  {
+   "n": 41,
+   "klal": "lh5",
+   "seifim": [
+    7,
+    8
+   ]
+  },
+  {
+   "n": 42,
+   "klal": "lh6",
+   "seifim": [
+    1,
+    1
+   ]
+  },
+  {
+   "n": 43,
+   "klal": "lh6",
+   "seifim": [
+    2,
+    2
+   ]
+  },
+  {
+   "n": 44,
+   "klal": "lh6",
+   "seifim": [
+    3,
+    3
+   ]
+  },
+  {
+   "n": 45,
+   "klal": "lh6",
+   "seifim": [
+    4,
+    4
+   ]
+  },
+  {
+   "n": 46,
+   "klal": "lh6",
+   "seifim": [
+    5,
+    5
+   ]
+  },
+  {
+   "n": 47,
+   "klal": "lh6",
+   "seifim": [
+    6,
+    6
+   ]
+  },
+  {
+   "n": 48,
+   "klal": "lh6",
+   "seifim": [
+    7,
+    7
+   ]
+  },
+  {
+   "n": 49,
+   "klal": "lh6",
+   "seifim": [
+    8,
+    8
+   ]
+  },
+  {
+   "n": 50,
+   "klal": "lh6",
+   "seifim": [
+    9,
+    9
+   ]
+  },
+  {
+   "n": 51,
+   "klal": "lh6",
+   "seifim": [
+    10,
+    10
+   ]
+  },
+  {
+   "n": 52,
+   "klal": "lh6",
+   "seifim": [
+    11,
+    11
+   ]
+  },
+  {
+   "n": 53,
+   "klal": "lh6",
+   "seifim": [
+    12,
+    12
+   ]
+  },
+  {
+   "n": 54,
+   "klal": "lh7",
+   "seifim": [
+    1,
+    1
+   ]
+  },
+  {
+   "n": 55,
+   "klal": "lh7",
+   "seifim": [
+    2,
+    2
+   ]
+  },
+  {
+   "n": 56,
+   "klal": "lh7",
+   "seifim": [
+    3,
+    3
+   ]
+  },
+  {
+   "n": 57,
+   "klal": "lh7",
+   "seifim": [
+    4,
+    6
+   ]
+  },
+  {
+   "n": 58,
+   "klal": "lh7",
+   "seifim": [
+    7,
+    7
+   ]
+  },
+  {
+   "n": 59,
+   "klal": "lh7",
+   "seifim": [
+    8,
+    8
+   ]
+  },
+  {
+   "n": 60,
+   "klal": "lh7",
+   "seifim": [
+    9,
+    9
+   ]
+  },
+  {
+   "n": 61,
+   "klal": "lh7",
+   "seifim": [
+    10,
+    11
+   ]
+  },
+  {
+   "n": 62,
+   "klal": "lh7",
+   "seifim": [
+    12,
+    13
+   ]
+  },
+  {
+   "n": 63,
+   "klal": "lh7",
+   "seifim": [
+    14,
+    14
+   ]
+  },
+  {
+   "n": 64,
+   "klal": "lh8",
+   "seifim": [
+    1,
+    2
+   ]
+  },
+  {
+   "n": 65,
+   "klal": "lh8",
+   "seifim": [
+    3,
+    3
+   ]
+  },
+  {
+   "n": 66,
+   "klal": "lh8",
+   "seifim": [
+    4,
+    4
+   ]
+  },
+  {
+   "n": 67,
+   "klal": "lh8",
+   "seifim": [
+    5,
+    5
+   ]
+  },
+  {
+   "n": 68,
+   "klal": "lh8",
+   "seifim": [
+    6,
+    6
+   ]
+  },
+  {
+   "n": 69,
+   "klal": "lh8",
+   "seifim": [
+    7,
+    7
+   ]
+  },
+  {
+   "n": 70,
+   "klal": "lh8",
+   "seifim": [
+    8,
+    8
+   ]
+  },
+  {
+   "n": 71,
+   "klal": "lh8",
+   "seifim": [
+    9,
+    9
+   ]
+  },
+  {
+   "n": 72,
+   "klal": "lh8",
+   "seifim": [
+    10,
+    10
+   ]
+  },
+  {
+   "n": 73,
+   "klal": "lh8",
+   "seifim": [
+    11,
+    11
+   ]
+  },
+  {
+   "n": 74,
+   "klal": "lh8",
+   "seifim": [
+    12,
+    12
+   ]
+  },
+  {
+   "n": 75,
+   "klal": "lh8",
+   "seifim": [
+    13,
+    13
+   ]
+  },
+  {
+   "n": 76,
+   "klal": "lh8",
+   "seifim": [
+    14,
+    14
+   ]
+  },
+  {
+   "n": 77,
+   "klal": "lh9",
+   "seifim": [
+    1,
+    1
+   ]
+  },
+  {
+   "n": 78,
+   "klal": "lh9",
+   "seifim": [
+    2,
+    2
+   ]
+  },
+  {
+   "n": 79,
+   "klal": "lh9",
+   "seifim": [
+    3,
+    3
+   ]
+  },
+  {
+   "n": 80,
+   "klal": "lh9",
+   "seifim": [
+    4,
+    4
+   ]
+  },
+  {
+   "n": 81,
+   "klal": "lh9",
+   "seifim": [
+    5,
+    6
+   ]
+  },
+  {
+   "n": 82,
+   "klal": "lh10",
+   "seifim": [
+    1,
+    1
+   ]
+  },
+  {
+   "n": 83,
+   "klal": "lh10",
+   "seifim": [
+    2,
+    2
+   ]
+  },
+  {
+   "n": 84,
+   "klal": "lh10",
+   "seifim": [
+    3,
+    3
+   ]
+  },
+  {
+   "n": 85,
+   "klal": "lh10",
+   "seifim": [
+    4,
+    4
+   ]
+  },
+  {
+   "n": 86,
+   "klal": "lh10",
+   "seifim": [
+    5,
+    5
+   ]
+  },
+  {
+   "n": 87,
+   "klal": "lh10",
+   "seifim": [
+    6,
+    6
+   ]
+  },
+  {
+   "n": 88,
+   "klal": "lh10",
+   "seifim": [
+    7,
+    7
+   ]
+  },
+  {
+   "n": 89,
+   "klal": "lh10",
+   "seifim": [
+    8,
+    9
+   ]
+  },
+  {
+   "n": 90,
+   "klal": "lh10",
+   "seifim": [
+    10,
+    10
+   ]
+  },
+  {
+   "n": 91,
+   "klal": "lh10",
+   "seifim": [
+    11,
+    11
+   ]
+  },
+  {
+   "n": 92,
+   "klal": "lh10",
+   "seifim": [
+    12,
+    12
+   ]
+  },
+  {
+   "n": 93,
+   "klal": "lh10",
+   "seifim": [
+    13,
+    13
+   ]
+  },
+  {
+   "n": 94,
+   "klal": "lh10",
+   "seifim": [
+    14,
+    14
+   ]
+  },
+  {
+   "n": 95,
+   "klal": "lh10",
+   "seifim": [
+    15,
+    15
+   ]
+  },
+  {
+   "n": 96,
+   "klal": "lh10",
+   "seifim": [
+    16,
+    16
+   ]
+  },
+  {
+   "n": 97,
+   "klal": "lh10",
+   "seifim": [
+    17,
+    17
+   ]
+  },
+  {
+   "n": 98,
+   "klal": "rk1",
+   "seifim": [
+    1,
+    2
+   ]
+  },
+  {
+   "n": 99,
+   "klal": "rk1",
+   "seifim": [
+    3,
+    4
+   ]
+  },
+  {
+   "n": 100,
+   "klal": "rk1",
+   "seifim": [
+    5,
+    6
+   ]
+  },
+  {
+   "n": 101,
+   "klal": "rk1",
+   "seifim": [
+    7,
+    8
+   ]
+  },
+  {
+   "n": 102,
+   "klal": "rk1",
+   "seifim": [
+    9,
+    10
+   ]
+  },
+  {
+   "n": 103,
+   "klal": "rk1",
+   "seifim": [
+    11,
+    11
+   ]
+  },
+  {
+   "n": 104,
+   "klal": "rk2",
+   "seifim": [
+    1,
+    2
+   ]
+  },
+  {
+   "n": 105,
+   "klal": "rk2",
+   "seifim": [
+    3,
+    3
+   ]
+  },
+  {
+   "n": 106,
+   "klal": "rk2",
+   "seifim": [
+    4,
+    4
+   ]
+  },
+  {
+   "n": 107,
+   "klal": "rk3",
+   "seifim": [
+    1,
+    2
+   ]
+  },
+  {
+   "n": 108,
+   "klal": "rk3",
+   "seifim": [
+    3,
+    4
+   ]
+  },
+  {
+   "n": 109,
+   "klal": "rk4",
+   "seifim": [
+    1,
+    1
+   ]
+  },
+  {
+   "n": 110,
+   "klal": "rk4",
+   "seifim": [
+    2,
+    3
+   ]
+  },
+  {
+   "n": 111,
+   "klal": "rk5",
+   "seifim": [
+    1,
+    1
+   ]
+  },
+  {
+   "n": 112,
+   "klal": "rk5",
+   "seifim": [
+    2,
+    2
+   ]
+  },
+  {
+   "n": 113,
+   "klal": "rk5",
+   "seifim": [
+    3,
+    3
+   ]
+  },
+  {
+   "n": 114,
+   "klal": "rk5",
+   "seifim": [
+    4,
+    4
+   ]
+  },
+  {
+   "n": 115,
+   "klal": "rk5",
+   "seifim": [
+    5,
+    5
+   ]
+  },
+  {
+   "n": 116,
+   "klal": "rk5",
+   "seifim": [
+    6,
+    6
+   ]
+  },
+  {
+   "n": 117,
+   "klal": "rk5",
+   "seifim": [
+    7,
+    7
+   ]
+  },
+  {
+   "n": 118,
+   "klal": "rk6",
+   "seifim": [
+    1,
+    1
+   ]
+  },
+  {
+   "n": 119,
+   "klal": "rk6",
+   "seifim": [
+    2,
+    2
+   ]
+  },
+  {
+   "n": 120,
+   "klal": "rk6",
+   "seifim": [
+    3,
+    3
+   ]
+  },
+  {
+   "n": 121,
+   "klal": "rk6",
+   "seifim": [
+    4,
+    5
+   ]
+  },
+  {
+   "n": 122,
+   "klal": "rk6",
+   "seifim": [
+    6,
+    6
+   ]
+  },
+  {
+   "n": 123,
+   "klal": "rk6",
+   "seifim": [
+    7,
+    8
+   ]
+  },
+  {
+   "n": 124,
+   "klal": "rk6",
+   "seifim": [
+    9,
+    9
+   ]
+  },
+  {
+   "n": 125,
+   "klal": "rk6",
+   "seifim": [
+    10,
+    10
+   ]
+  },
+  {
+   "n": 126,
+   "klal": "rk7",
+   "seifim": [
+    1,
+    1
+   ]
+  },
+  {
+   "n": 127,
+   "klal": "rk7",
+   "seifim": [
+    2,
+    2
+   ]
+  },
+  {
+   "n": 128,
+   "klal": "rk7",
+   "seifim": [
+    3,
+    4
+   ]
+  },
+  {
+   "n": 129,
+   "klal": "rk7",
+   "seifim": [
+    5,
+    5
+   ]
+  },
+  {
+   "n": 130,
+   "klal": "rk8",
+   "seifim": [
+    1,
+    2
+   ]
+  },
+  {
+   "n": 131,
+   "klal": "rk8",
+   "seifim": [
+    3,
+    5
+   ]
+  },
+  {
+   "n": 132,
+   "klal": "rk9",
+   "seifim": [
+    1,
+    1
+   ]
+  },
+  {
+   "n": 133,
+   "klal": "rk9",
+   "seifim": [
+    2,
+    2
+   ]
+  },
+  {
+   "n": 134,
+   "klal": "rk9",
+   "seifim": [
+    3,
+    3
+   ]
+  },
+  {
+   "n": 135,
+   "klal": "rk9",
+   "seifim": [
+    4,
+    4
+   ]
+  },
+  {
+   "n": 136,
+   "klal": "rk9",
+   "seifim": [
+    5,
+    5
+   ]
+  },
+  {
+   "n": 137,
+   "klal": "rk9",
+   "seifim": [
+    6,
+    6
+   ]
+  },
+  {
+   "n": 138,
+   "klal": "rk9",
+   "seifim": [
+    7,
+    9
+   ]
+  },
+  {
+   "n": 139,
+   "klal": "rk9",
+   "seifim": [
+    10,
+    10
+   ]
+  },
+  {
+   "n": 140,
+   "klal": "rk9",
+   "seifim": [
+    11,
+    11
+   ]
+  },
+  {
+   "n": 141,
+   "klal": "rk9",
+   "seifim": [
+    12,
+    12
+   ]
+  },
+  {
+   "n": 142,
+   "klal": "rk9",
+   "seifim": [
+    13,
+    13
+   ]
+  },
+  {
+   "n": 143,
+   "klal": "rk9",
+   "seifim": [
+    14,
+    14
+   ]
+  },
+  {
+   "n": 144,
+   "klal": "rk9",
+   "seifim": [
+    15,
+    15
+   ]
+  }
+ ]
+}
