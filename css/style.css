@@ -208,6 +208,84 @@ body {
     box-sizing: border-box;
 }
 
+/* En-tête des écrans (titre + introduction) : le titre se range à droite du
+   bouton Retour, sur sa ligne, aligné à gauche ; l'introduction prend toute la
+   largeur, alignée à gauche elle aussi. Le contenu commence ainsi bien plus
+   haut qu'avec l'ancien titre centré sous le bouton. Les deux suivent la
+   colonne du contenu (--head-max, celle de .tool-panel) : sur iPad, ils
+   s'alignent sur le contenu au lieu de coller au bord gauche.
+   Le décalage à gauche ne laisse la place du bouton Retour (fixe, 42 px à
+   16 px du bord, soit 74 px avec l'écart) que si la colonne n'est pas déjà
+   assez loin du bord : 54 px = 74 px moins les 20 px de marge de l'écran.
+   Zmanim et Siddour gardent leur barre à eux (css/zmanim.css, css/siddur.css),
+   les modales (Réglages, Citation, Date) leur titre centré. */
+.list-screen { --head-max: 760px; }
+@media (min-width: 1200px) { .list-screen { --head-max: 960px; } }
+#screen-tool-kevarim, #screen-tool-library { --head-max: var(--page-max, 760px); }
+
+.list-screen > .header-title:not(.sr-only):not(#zm-title):not(#sd-title) {
+    align-self: center;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: var(--head-max);
+    min-height: 42px;
+    margin: 0 0 10px;
+    padding: 0 0 0 max(0px, calc(54px - max(0px, (100vw - 40px - var(--head-max)) / 2)));
+    text-align: start;
+    font-size: 20px;
+    line-height: 1.25;
+}
+
+.list-screen > .modes-header-subtitle:not(.sr-only) {
+    align-self: center;
+    width: 100%;
+    max-width: var(--head-max);
+    margin: 0 0 16px;
+    text-align: start;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+@media (min-width: 700px) {
+    .list-screen > .header-title:not(.sr-only):not(#zm-title):not(#sd-title) { font-size: 22px; }
+    .list-screen > .modes-header-subtitle:not(.sr-only) { font-size: 15px; }
+}
+
+/* Introduction longue repliée (js/app/screen-intro.js) : trois lignes, puis
+   « Lire la suite ». Le texte entier reste dans la page pour les lecteurs
+   d'écran, seul l'affichage est coupé. */
+.list-screen > .modes-header-subtitle.is-clamped {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    margin-bottom: 0;
+}
+
+.list-screen > .modes-header-subtitle.is-foldable:not(.is-clamped) { margin-bottom: 0; }
+
+.intro-toggle {
+    align-self: center;
+    width: 100%;
+    max-width: var(--head-max);
+    min-height: 36px;
+    margin: 0 0 10px;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: start;
+    color: var(--primary-blue);
+    cursor: pointer;
+}
+
+:root[data-theme="dark"] .intro-toggle { color: #7fa6c9; }
+
+
 /* Longueur de la manche (voir js/app.js: renderRoundLengthPicker). Placé
    au-dessus des modes parce qu'il les concerne tous : c'est un cadrage de la
    partie à venir, pas un mode de plus. */
@@ -19218,8 +19296,6 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 
 /* Tombeaux des maîtres : le planisphère, la liste et la fiche (l'habillage des pastilles de la bibliothèque, .lib-pill et .lib-facts, sert aussi ici) */
 .kev-map { height: min(54vh, 440px); min-height: 280px; }
-/* L'introduction, sous le titre (le bouton retour n'est pas à sa hauteur) : toute la largeur, au lieu des 60 px de marge des autres écrans. */
-#screen-tool-kevarim .modes-header-subtitle { margin: 0 4px 16px; }
 /* Les filtres : trois boutons sur une ligne (statut, époque, rite), qui ouvrent chacun un volet. Le choix fait s'affiche dans le bouton. */
 .kev-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .kev-filter { display: flex; align-items: stretch; min-height: 44px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); color: var(--text-dark); max-width: 100%; }
@@ -19569,7 +19645,6 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 @media (min-width: 1200px) { .tool-panel { max-width: 960px; } }
 .kev-side, .lib-side { display: contents; }
 @media (min-width: 700px) {
-    #screen-tool-kevarim .modes-header-subtitle, #screen-tool-library .modes-header-subtitle { max-width: min(900px, 100%); margin-inline: auto; }
     .kev-map { height: min(62vh, 760px); }
     /* Tombeaux, iPad portrait : la carte en grand, la liste sur deux colonnes. */
     #tool-kev-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }

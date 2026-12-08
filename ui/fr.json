@@ -14,6 +14,8 @@
   },
   "nav": {
     "back": "Retour",
+    "read_more": "Lire la suite ▾",
+    "read_less": "Réduire ▴",
     "menu": "Menu",
     "cancel": "Annuler",
     "continue": "Continuer",
