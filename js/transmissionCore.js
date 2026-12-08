@@ -424,7 +424,22 @@
         return { nodes: nodes, lines: lines, width: width, height: Math.max(0, y - rowGap), edges: edges };
     }
 
+    // Titre complet affiché dans la fiche (les cartes restent compactes, sans titre). Les noms des sages portent déjà leur titre (Rabbi, Rabban, Rav, Rabbénou)
+    // ou n'en ont pas dans la tradition (Hillel, Chammaï, Ben Zoma…) : on n'y touche pas. Les personnes de la Hassidout, elles, sont données sans titre :
+    // on leur met « Rabbi » (forme neutre, comprise de toutes les communautés), sauf les exceptions ci-dessous, à la forme exacte.
+    var TITLES = {
+        moche: { fr: 'Moché Rabbénou', he: 'משה רבנו' },
+        menahem_mendel_schneerson: { fr: 'Menahem Mendel Schneerson (le Rabbi de Loubavitch)', he: 'מנחם מנדל שניאורסון' }
+    };
+    function fullName(p) {
+        if (!p) return null;
+        if (TITLES[p.id]) return TITLES[p.id];
+        if (p.hass) return { fr: 'Rabbi ' + p.fr, he: 'רבי ' + p.he };
+        return { fr: p.fr, he: p.he };
+    }
+
     return {
+        fullName: fullName,
         HASS_COURANTS: HASS_COURANTS,
         SAGES: SAGES, EDGES: EDGES, byId: byId, mastersOf: mastersOf, studentsOf: studentsOf,
         ancestorsOf: ancestorsOf, descendantsOf: descendantsOf, chainTo: chainTo, search: search, layout: layout

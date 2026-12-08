@@ -3475,6 +3475,27 @@ function sdMenoraFigure() {
     wrap.appendChild(show);
     return wrap;
 }
+// « Si tu as fait un mauvais rêve » : la prière de Ribono chel olam, repliée (« selon le cas » : l'application ne sait pas qui a rêvé), à la suite de Birkat Cohanim, avant Sim chalom.
+function sdDreamBlock() {
+    const D = SiddurCore.DREAM;
+    return sdVarBlock([], D.label, D.he, host => {
+        const note = sdEl('p', 'sd-var-note', D.intro);
+        note.lang = 'fr';
+        host.appendChild(note);
+        const tree = SiddurCore.analyseSegment(D.he, { n: 1 });
+        sdMarkNames(tree);
+        const p = sdEl('p', 'sd-seg');
+        p.lang = 'he'; p.dir = 'rtl';
+        sdRenderNodes(tree.c, p);
+        host.appendChild(p);
+        if (sdPrefs.fr) {
+            const fr = sdEl('p', 'sd-fr-seg', D.fr);
+            fr.lang = 'fr';
+            host.appendChild(fr);
+        }
+    }, 'fold-unknown');
+}
+
 function sdRenderSection(section) {
     sdCurSection = String(section.id).replace(/@.*$/, '');
     const box = sdEl('section', 'sd-section-box');
@@ -3667,6 +3688,7 @@ function sdRenderSection(section) {
     // jusqu'au Kaddich qui suit, ne se disent pas. On ne les affiche pas ; le Kaddich et ce qui vient après restent. Les trois rites.
     const tahanOff = sdTahanounOff(section.id);
     const tahanEnd = tahanOff ? SiddurCore.tahanounEnd(bares) : -1;
+    let dreamAt = amida ? SiddurCore.dreamAnchor(bares) : -1;      // Birkat Cohanim : la prière de celui qui a fait un mauvais rêve, avant Sim chalom
     let i = 0;
     // Le Chéma (séfarade) : la longue consigne d'intention est remplacée par un dépliant de halakha, à la même place.
     const chemaAt = sdRite() === 'sefarade' && typeof SiddurHalakhaData !== 'undefined' && /^(arvit-chema|chabbat-arvit-chema|chabbat-ch-chema|chacharit-chema)$/.test(section.id) ? bares.findIndex(b => /^יאמר הקריאת שמע באימה/.test(b)) : -1;
@@ -3674,6 +3696,7 @@ function sdRenderSection(section) {
         if (i === chemaAt) { out.appendChild(sdHalakhaCard(SiddurHalakhaData.CHEMA)); i++; continue; }
         if (i < tahanEnd) { i++; continue; }             // Minha sans Tahanoun : pas de Vidouï ni de Tahanoun
         if (prof.hidden.has(i)) { i++; continue; }       // la version de l'autre profil
+        if (i === dreamAt) { dreamAt = -1; out.appendChild(sdDreamBlock()); }
         if (i === 0 && banner) { box.appendChild(sdBannerEl(banner)); i++; continue; }
         if (tahan && !tahanCtrl && !(section.id === 'minha-vidoui' && sdMinhaNoTahanoun(sdCtx))) { tahanCtrl = true; box.appendChild(sdTahanounControls()); }
         if (mcAt[i]) { out.appendChild(sdMcTable(trees.slice(i, mcAt[i].to + 1))); i = mcAt[i].to + 1; continue; }
@@ -3774,6 +3797,15 @@ function sdRenderSection(section) {
             mt.pre.forEach(p => out.appendChild(sdVarBlock([], p.label, SiddurCore.plain(trees.slice(p.from, p.to + 1)), host => sdAppendSegs(host, p.from, p.to, bares, byHeader, seg, tahan), p.state)));
             out.appendChild(sdVarBlock([], mt.label, SiddurCore.plain(trees.slice(mt.from, mt.to + 1)), host => sdAppendSegs(host, mt.from, mt.to, bares, byHeader, seg, tahan), mt.state));
             i = mt.to + 1;
+            continue;
+        }
+        // Minha : « Celui qui veut jeûner à titre individuel le lendemain… » (la consigne puis la formule) : « selon le cas » (l'application ne sait pas
+        // si l'on jeûne demain), donc replié. La note sur le verset du prénom, elle, reste permanente : elle sort du bloc.
+        if (out === box && !byHeader[i] && /^הרוצה להתענות תענית יחיד/.test(bares[i])) {
+            let kF = i;
+            while (kF + 1 < trees.length && !byHeader[kF + 1] && !/^(יהיו לרצון|נוהגים לומר כאן פסוק)/.test(bares[kF + 1])) kF++;
+            out.appendChild(sdVarBlock([], 'Jeûne individuel demain', SiddurCore.plain(trees.slice(i + 1, kF + 1)), host => sdAppendSegs(host, i, kF, bares, byHeader, seg), 'fold-unknown'));
+            i = kF + 1;
             continue;
         }
         // Birkat haMazon : les trois ajouts d'oubli (« Agrée-nous », « Yaalé véyavo », les deux) ne servent qu'en cas d'oubli : repliés, « pas aujourd'hui ».

@@ -90,6 +90,17 @@
         </div>
     </div>
 
+    <!-- MODALE : LA CITATION DU JOUR (contenu construit par js/app/quote.js) -->
+    <div class="modal-overlay hidden" id="modal-quote" onclick="if (event.target === this) quoteCloseSheet()" role="dialog" aria-modal="true" aria-labelledby="quote-title">
+        <div class="modal-content quote-sheet">
+            <div class="quote-head">
+                <h2 class="header-title" id="quote-title" data-i18n="quote.sheet_title">Citation du jour</h2>
+                <button type="button" class="quote-close" id="quote-close" onclick="quoteCloseSheet()" aria-label="Fermer" data-i18n-attr="aria-label:quote.close">✕</button>
+            </div>
+            <div id="quote-body"></div>
+        </div>
+    </div>
+
     <!-- Écrans des outils (Étude et Explorer) -->
 <div id="screen-tool-genealogy" class="list-screen gen-screen hidden">
         <button class="back-btn" onclick="toolBack('genealogy')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
@@ -190,6 +201,7 @@
                 <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-chain" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_chain">Trait orange épais : la chaîne qui relie la carte touchée à Moïse.</span></li>
             </ul>
             <p class="tool-small" data-i18n="tools.transmission_help_select">Touchez une carte : sa chaîne jusqu'à Moïse s'allume en orange, ses élèves directs en vert, et le reste s'estompe. Sa fiche donne la source de chaque lien.</p>
+            <p class="tool-small" data-i18n="tools.transmission_help_titles">Les noms sont donnés comme on les cite d'habitude : avec leur titre (Rabbi, Rabban, Rav) quand il fait partie du nom, sans titre sinon (Hillel, Chammaï…). Tous les maîtres présentés sont des maîtres de la Torah.</p>
             <h4 data-i18n="tools.transmission_help_groups_title">Les groupes de maîtres</h4>
             <ul class="tr-help-list">
                 <li><span class="tr-help-sample"><span class="tr-help-card is-sinai" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_sinai">Du Sinaï à la Grande Assemblée (jaune) : Moïse, Josué, les Anciens, les Prophètes et les hommes de la Grande Assemblée, qui se transmettent la Torah (Avot 1:1).</span></li>
@@ -244,6 +256,7 @@
             <h4 data-i18n="tools.hassidout_help_fiche_title">La fiche</h4>
             <p class="tool-small" data-i18n="tools.hassidout_help_fiche">Elle indique le courant, le conjoint, le statut des sources : « sûr » lorsque les dates, les liens et l'épouse sont confirmés, sinon la liste de ce qui reste à vérifier (une date, un lien avec un maître, une épouse). Et la source de chaque lien.</p>
             <p class="tool-small" data-i18n="tools.hassidout_help_select">Touchez une carte : sa chaîne jusqu'au Baal Chem Tov s'allume en orange, ses élèves directs en vert, et le reste s'estompe.</p>
+            <p class="tool-small" data-i18n="tools.hassidout_help_titles">Les titres (Rabbi, Rav, Rebbe) sont volontairement omis sur les cartes pour garder les noms lisibles : toutes les personnes présentées sont des rabbanim. Le titre complet figure dans la fiche.</p>
         </section>
         <div class="gen-view" id="hd-view" tabindex="0" role="region" aria-label="Hassidout" data-i18n-attr="aria-label:tools.hassidout_title">
             <div class="gen-sizer" id="hd-sizer"><div class="gen-stage" id="hd-stage"></div></div>
@@ -353,6 +366,16 @@
             <div class="tool-tabs" id="tool-mes-tabs" role="group" aria-label="Choisir une partie" data-i18n-attr="aria-label:tools.mes_tabs_aria"></div>
             <div id="tool-mes-body" class="kor-body"></div>
         </div>
+    </div>
+
+<div id="screen-tool-chemirat" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('chemirat')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="chemirat.title">Le 'Hafets 'Haïm, un extrait par jour</h2>
+        <p class="modes-header-subtitle" data-i18n="chemirat.intro">Les lois de la médisance (lachon hara) et du colportage (rekhilouth), d'après le Séfer 'Hafets 'Haïm : le texte hébreu et sa traduction, un extrait par jour.</p>
+        <div class="tool-panel chem-panel">
+            <div id="chem-body" class="chem-body"></div>
+        </div>
+        <nav class="han-bar" id="chem-bar" aria-label="Lois du 'Hafets 'Haïm" data-i18n-attr="aria-label:chemirat.bar_aria"></nav>
     </div>
 
 <div id="screen-tool-benedictions" class="list-screen hidden">
@@ -1026,6 +1049,7 @@
     <script src="js/studyCore.js"></script>
     <script src="js/mitsvaCycleData.js"></script>
     <script src="js/mitsvaOfDayCore.js"></script>
+    <script src="js/quoteOfDayCore.js"></script>
     <script src="js/hebrewCalendarCore.js"></script>
     <script src="js/dayNotesCore.js"></script>
     <script src="js/fastCore.js"></script>
@@ -1097,8 +1121,11 @@
     <script src="js/foodLawsCore.js"></script>
     <script src="js/app/foodlaws.js"></script>
     <script src="js/messiahData.js"></script>
+    <script src="js/chemiratCore.js"></script>
     <script src="js/messiahCore.js"></script>
     <script src="js/app/messiah.js"></script>
+    <script src="js/app/chemirat.js"></script>
+    <script src="js/app/quote.js"></script>
     <script src="js/benedictionsData.js"></script>
     <script src="js/benedictionsCore.js"></script>
     <script src="js/app/benedictions.js"></script>

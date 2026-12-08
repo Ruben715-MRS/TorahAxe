@@ -19,12 +19,13 @@ const HOME_ENTRIES = {
     siddur: { he: 'סידור', fr: 'Siddour', desc: 'Séfarade, ashkénaze ou \'Habad : Chaharit, Minha, Arvit, Birkat haMazon, Omer…', kw: 'prière priere tefila séfarade sefarade ashkénaze ashkenaze habad loubavitch rite', run: homeTool('siddur') },
     zmanim: { he: 'זמנים', fr: 'Horaires', desc: 'Les horaires du jour pour n\'importe quel lieu : aube, Chéma, Minha, coucher, Chabbat', kw: 'horaires bougies coucher soleil daf yomi', run: homeTool('zmanim') },
     kotel: { he: 'כותל', fr: 'Kotel', desc: 'La boussole : la direction de Jérusalem depuis chez vous', kw: 'boussole jérusalem direction mizrah', ico: 'kotel', short: 'La direction de Jérusalem', run: homeTool('kotel') },
-    tanakh: { he: 'תנ״ך', fr: 'Tanakh', desc: 'Les 24 livres, verset par verset, avec Rachi', kw: 'bible torah prophètes écrits haftara psaumes', sec: 'tanakh', art: 'spines', stat: '24 livres, avec Rachi', run: homeTool('tanakh') },
+    tanakh: { he: 'תנ״ך', fr: 'Tanakh', desc: 'Les 24 livres, verset par verset, avec une douzaine de commentateurs', kw: 'bible torah prophètes écrits haftara psaumes', sec: 'tanakh', art: 'spines', stat: '24 livres, avec une douzaine de commentateurs', run: homeTool('tanakh') },
     michna: { he: 'משנה', fr: 'Michna', desc: 'Les 63 traités en hébreu, avec Rambam, Bartenura, Tosafot Yom Tov…', kw: 'mishna mishnah bartenura rambam tosafot yom tov melekhet shelomoh tiferet israel gra rash traités ordres zeraim moed nashim nezikin kodashim tohorot avot', sec: 'sages', art: 'orders', stat: '63 traités, 6 ordres', run: homeTool('michna') },
     talmud: { he: 'תלמוד', fr: 'Talmud', desc: 'Les 37 traités de la Guémara en araméen vocalisé, avec Rachi et Tossafot', kw: 'guemara gemara talmud bavli babylone berakhot daf amoud araméen', sec: 'sages', art: 'daf', stat: '37 traités, Rachi et Tossafot', run: homeTool('talmud') },
     torahReader: { he: 'תיקון', fr: 'Tikkoun', desc: 'Le rouleau de la Torah, paracha après paracha', kw: 'torah rouleau paracha tikkun sefer', sec: 'tanakh', art: 'scroll', stat: 'Le rouleau, paracha après paracha', run: homeTool('torahReader') },
     commandments: { he: 'מצוות', fr: 'Commandements et principes', desc: 'Lois de Noé, dix plaies, Décalogue, 613 mitsvot, principes de foi, avec leurs sources', kw: 'commandements 613 décalogue noah avot plaies égypte', ex: { kind: 'big', value: '613', chips: ['248 positifs', '365 négatifs'] }, run: homeTool('commandments') },
     messiah: { he: 'משיח', fr: 'Machiah', desc: 'Qui est-il, comment le reconnaître, les étapes de sa venue, la résurrection des morts', kw: 'messie machiah mashiach moshiach messianique rambam melakhim gog magog elie eliyahou résurrection techiyat hametim monde à venir olam haba treize principes foi david temple rédemption guéoula', ex: { kind: 'dots', n: 5, q: 'Les étapes de sa venue' }, run: homeTool('messiah') },
+    chemirat: { he: 'שמירת הלשון', fr: '\'Hafets \'Haïm', desc: 'Un extrait par jour : les lois de la médisance (lachon hara) et du colportage (rekhilouth), en hébreu et en français', kw: 'hafets haim chafetz haïm sefer séfer lachon hara lashon harah médisance rekhilouth rechilout colportage calomnie parole langue loi du jour extrait quotidien', ex: { kind: 'word', he: 'נְצֹר לְשׁוֹנְךָ מֵרָע', q: 'Un extrait par jour' }, exLive: () => (typeof chemTodayLabel === 'function' ? chemTodayLabel() : ''), run: homeTool('chemirat') },
     library: { he: 'ספרים', fr: 'Bibliothèque', desc: 'Qui a écrit quoi, quand et où : Michna, Talmud, Midrach, Kabbale', kw: 'livres auteurs talmud midrach', ex: { kind: 'art', art: 'spines', q: 'Auteurs et livres' }, run: homeTool('library') },
     kevarim: { he: 'קברים', fr: 'Tombeaux', desc: 'Les kevarim et hilloulot de 250 grands maîtres, sur un planisphère', kw: 'tombeau tombe kever kevarim hilloula tsadik tsadikim carte pèlerinage cimetière', ex: { kind: 'art', art: 'world', q: '250 maîtres' }, run: homeTool('kevarim') },
     letters: { he: 'אלף־בית', fr: 'Lire l\'hébreu', desc: 'Apprendre à lire pas à pas : l\'alphabet, les lettres qui se ressemblent, les voyelles, les premiers mots, l\'écriture Rachi', kw: 'rachi rashi écriture alphabet voyelles nekoudot nikoud kamats patah syllabes mots lettres alef bet lire lecture hébreu apprendre débutant néophyte débuter transcription prononciation lettres finales rachi écriture', ex: { kind: 'word', he: 'א ב ג', q: 'Alef, bet, guimel…' }, run: homeTool('letters') },
@@ -43,7 +44,7 @@ const HOME_ENTRIES = {
     tsaraat: { he: 'צרעת', fr: 'Plaies', desc: 'La Tsaraat pas à pas : peau, vêtements, maisons, purification', kw: 'lèpre tsaraat cohen pureté', ico: 'tsaraat', short: 'La Tsaraat pas à pas', run: homeTool('tsaraat') },
     statuts: { he: 'עריות', fr: 'Unions', desc: 'Statuts et unions permises : cohen, lévi, mamzer, guer…', kw: 'statuts mariage mamzer cohen halal guer', ico: 'statuts', short: 'Statuts et unions permises', run: homeTool('statuts') },
     foodlaws: { he: 'כשרות', fr: 'Cacherout', desc: 'Les animaux purs et impurs, les mélanges interdits', kw: 'casher kasher aliments sauterelles oiseaux poissons', ico: 'foodlaws', short: 'Animaux purs, mélanges', run: homeTool('foodlaws') },
-    benedictions: { he: 'ברכות', fr: 'Bénédictions', desc: 'Quelle bénédiction dire sur quel aliment : 582 aliments, avec les notes (Beth Loubavitch)', kw: 'bracha berakha brakha berakhot aliment manger boire haets haadama mezonot chehakol hamotsi haguafen fruit légume pain vin birkhot hanehenin', ico: 'benedictions', short: '582 aliments', run: homeTool('benedictions') },
+    benedictions: { he: 'ברכות', fr: 'Bénédictions', desc: 'Quelle bénédiction dire sur quel aliment : 605 aliments, avec les notes (Beth Loubavitch)', kw: 'bracha berakha brakha berakhot aliment manger boire haets haadama mezonot chehakol hamotsi haguafen fruit légume pain vin birkhot hanehenin', ico: 'benedictions', short: '605 aliments', run: homeTool('benedictions') },
     specialReadings: { he: 'קריאות', fr: 'Lectures', desc: 'Torah, maftir et haftara des fêtes, des jeûnes et des Chabbatot spéciaux, avec le découpage en montées', kw: 'lectures spéciales lecture torah maftir haftara haftarot montées aliyot aliyah roch hodech roch hachana kippour souccot hol hamoed hochaana rabba chemini atseret simhat torah hanouca dix tevet chekalim zakhor para hahodech hagadol pourim jeûne guedalia esther pessah chavouot tamouz ticha beav tikkoun', ico: 'lectures', short: 'Torah et haftara des fêtes', run: homeTool('specialReadings') },
     periods: { he: 'זמנים', fr: 'Périodes', desc: 'Chabbat, fêtes, Omer, Trois Semaines, jeûnes : ce qui est interdit, permis ou obligatoire, selon votre rite', kw: 'chabbat chabbath shabbat roch hodech rosh chodesh pessah pessah souccot chavouot hanouka pourim roch hachana kippour omer ben hametsarim trois semaines tamouz av tisha tichabav jeune interdit permis deuil coutumes musique coiffure cheveux barbe mariage viande vin hamets kitniyot rite', ico: 'periods', short: 'Interdit, permis, obligatoire', run: homeTool('periods') },
     measures: { he: 'מידות', fr: 'Mesures', desc: 'Poids, volumes, distances et monnaies de la Bible', kw: 'coudée poids volumes monnaies chékel', ico: 'measures', short: 'Poids, volumes, monnaies', run: homeTool('measures') },
@@ -76,6 +77,7 @@ const HOME_LAYOUT = {
     etude: [
         { banner: 'resume', title: 'Reprendre' },
         { id: 'textes', title: 'Les quatre textes', as: 'texts', ids: ['torahReader', 'tanakh', 'michna', 'talmud'] },
+        { id: 'halakha', title: 'Chaque jour', as: 'games', ids: ['chemirat'] },
         { id: 'hebreu', title: 'Langue des textes', as: 'games', ids: ['letters', 'lexicon', 'gemara', 'gematria'] },
         { id: 'halakha', title: 'Repères', as: 'games', ids: ['commandments', 'messiah', 'library', 'glossary'] }
     ],
@@ -239,7 +241,8 @@ function homeInit() {
     // On tourne l'iPad (ou on redimensionne la fenêtre) : l'accueil se recompose en 1, 2 ou 3 colonnes.
     HOME_WIDE.forEach(m => m.addEventListener('change', () => { if (homeVisible()) homeRender(true); }));
     document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && homeVisible() && homeTab === 'today') homeRender(true);
+        // Au retour dans l'application (après minuit, par exemple), « Aujourd'hui » et la légende « Jour N sur 144 » d'Étude passent au jour suivant.
+        if (!document.hidden && homeVisible() && (homeTab === 'today' || homeTab === 'etude')) homeRender(true);
     });
 }
 
@@ -421,7 +424,8 @@ function homeGameCards(entries, subs, sectionId) {
         text.appendChild(hEl('span', 'desc', (subs && subs[entry.id]) || entry.desc));
         b.appendChild(he);
         b.appendChild(text);
-        if (entry.ex) b.appendChild(homeGameExample(entry.ex));
+        // `exLive` : la légende de la vignette change avec le jour (par exemple « Jour 88 sur 144 »), sinon celle du catalogue.
+        if (entry.ex) b.appendChild(homeGameExample(entry.exLive ? Object.assign({}, entry.ex, { q: entry.exLive() || entry.ex.q }) : entry.ex));
         box.appendChild(b);
     });
     return box;
@@ -794,7 +798,7 @@ function homeResumeBanner(content, title) {
             () => homeStudyResume(r), typeof r.ratio === 'number' ? r.ratio : undefined));
         return;
     }
-    content.appendChild(homeBlueBanner(HOME_ENTRIES.tanakh.he, 'Le Tanakh', 'Les 24 livres, verset par verset, avec Rachi : commencez par Béréchit', 'Ouvrir', HOME_ENTRIES.tanakh.run));
+    content.appendChild(homeBlueBanner(HOME_ENTRIES.tanakh.he, 'Le Tanakh', 'Les 24 livres, verset par verset, avec une douzaine de commentateurs : commencez par Béréchit', 'Ouvrir', HOME_ENTRIES.tanakh.run));
 }
 
 // Le bandeau d'Explorer : pendant une fête (ou dans la semaine qui la précède), l'événement qu'elle rappelle, sur la frise ; sinon un sage à découvrir,
@@ -1601,6 +1605,14 @@ function homeRenderToday(content) {
         card.classList.add('home-card-compact', 'home-mitsva-open');
         mitsvaCard = card;
     }
+    // La loi du jour sur la médisance (js/app/chemirat.js) : une carte visible sous la mitsva (Réglages › Cartes d'étude pour la masquer) ; absente hors cycle ou si la loi n'est pas encore écrite.
+    const chem = cardOn('chemirat') && typeof chemTodayLesson === 'function' ? chemTodayLesson(day.fixed) : null;
+    let chemCard = null;
+    if (chem) {
+        chemCard = homeInfoCard(t('chemirat.card_label'), chem.day.titre, t('chemirat.position', { n: chem.position.day, total: chem.total, cycle: chem.position.cycle }),
+            () => openTool('chemirat', 'screen-main'));
+        chemCard.classList.add('home-card-compact', 'home-chemirat-open');
+    }
     const study = hEl('section', 'home-study');
     const studyTitle = hEl('h2', 'home-section-title', 'Mon étude du jour');
     studyTitle.id = 'home-study-title';
@@ -1627,6 +1639,9 @@ function homeRenderToday(content) {
     if (mitsvaCard) {
         study.appendChild(mitsvaCard);
     }
+    if (chemCard) {
+        study.appendChild(chemCard);
+    }
     const otherStudies = [...secondRow, ...firstRow];
     if (otherStudies.length) {
         const more = homeDisclosure('study', 'Les autres études du jour');
@@ -1635,7 +1650,7 @@ function homeRenderToday(content) {
         more.appendChild(list);
         study.appendChild(more);
     }
-    if (featured || mitsvaCard || otherStudies.length) content.appendChild(study);
+    if (featured || mitsvaCard || chemCard || otherStudies.length) content.appendChild(study);
     // Profil « Femme » (js/app/first-profile.js) : un accès direct aux mitsvot des femmes.
     if (typeof profileGender === 'function' && profileGender() === 'f') {
         const wrow = hEl('div', 'home-cards');
@@ -1651,6 +1666,7 @@ function homeRenderToday(content) {
         if (tehilim) kinds.push('tehilim');
         if (my) kinds.push('mishna');
         if (mitsva) kinds.push('mitsva');
+        if (chem) kinds.push('chemirat');
         const chips = studyChips(kinds, day.fixed);
         if (chips) study.appendChild(chips);
     }
@@ -1675,6 +1691,10 @@ function homeRenderToday(content) {
         practiceSection.appendChild(homeRows(practice));
         content.appendChild(practiceSection);
     }
+
+    // La citation du jour (js/app/quote.js) : en conclusion de l'onglet, comme la perle qui clôt un magazine. Réglages › Cartes d'étude du jour pour la masquer.
+    const quote = cardOn('quote') && typeof quoteToday === 'function' ? quoteToday(day.fixed, HebrewCalendarCore.hebrewFromFixed(day.fixed)) : null;
+    if (quote) content.appendChild(quoteCard(quote));
 }
 
 // --- Réglages --------------------------------------------------------------------------------------------------------------------------------------

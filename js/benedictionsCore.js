@@ -87,10 +87,20 @@
             return words.every(function (w) { return hay.indexOf(w) !== -1; });
         });
         if (!words.length) return found;
-        // Avec une recherche : le nom exact d'abord, puis les noms les plus courts (le nom exact, « Pâtes », est le plus court), puis les plus longs ; à longueur égale, l'ordre du guide.
+        // Avec une recherche, par rang : 0 le nom exact ; 1 un autre nom exact (« eau » pour « Eau minérale… ») ; 2 le nom commence par la recherche (« Eau gazeuse ») ;
+        // 3 la recherche est un mot entier du nom ; 4 le reste (le mot n'apparaît que dans un alias, une description ou au milieu d'un mot : « Pita » pour « eau »).
+        // À rang égal : les noms les plus courts (le nom exact, « Pâtes », est le plus court), puis l'ordre du guide.
         var q = stemmed(f.query);
-        return found.map(function (food, i) { return { food: food, exact: stemmed(food.n) === q ? 0 : 1, len: food.n.length, i: i }; })
-            .sort(function (a, b) { return a.exact - b.exact || a.len - b.len || a.i - b.i; })
+        function rank(food) {
+            var n = stemmed(food.n);
+            if (n === q) return 0;
+            if ((food.alt || []).some(function (a) { return stemmed(a) === q; })) return 1;
+            if (n.indexOf(q) === 0) return 2;
+            if ((' ' + n + ' ').indexOf(' ' + q + ' ') !== -1) return 3;
+            return 4;
+        }
+        return found.map(function (food, i) { return { food: food, rank: rank(food), len: food.n.length, i: i }; })
+            .sort(function (a, b) { return a.rank - b.rank || a.len - b.len || a.i - b.i; })
             .map(function (x) { return x.food; });
     }
 

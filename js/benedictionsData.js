@@ -6,7 +6,7 @@
 // Newman, directeur du Beth Rivka de New York, sous l'autorité du Rav Yehouda Kalman Marlowe, président du tribunal rabbinique de Crown Heights ; il se
 // fonde sur les décisions hala'hiques de l'Admour Hazaken, essentiellement énoncées dans son Séder Birkat Ha Néhénin (usage 'Habad).
 // Les textes hébreux des six bénédictions sont ceux du Siddour (data/siddur/birkhot-hanehenin.json) ; hamotsi est le texte usuel du pain.
-// Les aliments ajoutés hors du guide (fruits et légumes courants, id 292 et suivants, notes 34 à 39) sont à faire relire par un rav : ils ne sont pas du guide.
+// Les aliments ajoutés hors du guide (fruits et légumes courants, id 292 et suivants, notes 34 à 39) sont à faire relire par un rav : ils ne sont pas du guide. Les boissons ajoutées (id 588 à 610, toutes Chéhakol, finale Boré Nefachot) sont aussi à faire relire par un rav.
 // À RELIRE PAR UN RAV : notes 36, 38, 42, 43, 44, 45, 46, 47, et la synthèse HALAKHA.note (marqueurs pour le développeur : ils ne sont jamais affichés dans l'application).
 // Les bénédictions finales (FINALS) et les écarts séfarades et ashkénazes (RITE_OVERRIDES) ne sont pas du Beth Loubavitch : ils sont signalés comme tels dans l'écran.
 // Outil d'étude, pas une décision de halakha. Consommé par js/benedictionsCore.js (testé dans tests/benedictionsCore.test.js) et js/app/benedictions.js.
@@ -74,6 +74,7 @@
         {"id": 7, "n": "Aspirine n'ayant pas de goût", "b": "aucune", "notes": [1]},
         {"id": 8, "n": "Aubergine", "b": "haadama"},
         {"id": 9, "n": "Avocat", "b": "haets", "alt": ["avocats"]},
+        {"id": 588, "n": "Ayran", "b": "chehakol", "alt": ["boisson au yaourt salée","doogh"]},
         {"id": 527, "n": "Baba ganoush", "b": "haadama", "alt": ["baba ghanouj","caviar d'aubergine","moutabal"], "notes": [36]},
         {"id": 513, "n": "Babka", "b": "mezonot", "alt": ["babka au chocolat"], "notes": [36]},
         {"id": 422, "n": "Bagel", "b": "hamotsi", "alt": ["bagels","bretzel bagel"]},
@@ -96,6 +97,7 @@
         {"id": 18, "n": "Beurre de cacahuètes avec des morceaux de cacahuètes", "b": "haadama"},
         {"id": 19, "n": "Beurre de cacahuètes sans morceaux de cacahuètes", "b": "chehakol"},
         {"id": 461, "n": "Bière", "b": "chehakol", "alt": ["bières","bière blonde"]},
+        {"id": 589, "n": "Bière sans alcool", "b": "chehakol", "alt": ["bière 0%","bière sans alcool"]},
         {"id": 560, "n": "Bimuelos", "b": "mezonot", "alt": ["bimuelos sépharades","beignets sépharades au miel"], "notes": [36]},
         {"id": 20, "n": "Biscuit", "b": "mezonot", "alt": ["biscuits"], "notes": [4]},
         {"id": 21, "n": "Biscuit au gingembre", "b": "mezonot"},
@@ -103,6 +105,7 @@
         {"id": 540, "n": "Bissara", "b": "haadama", "alt": ["bissara marocaine","soupe de fèves"], "notes": [36]},
         {"id": 23, "n": "Blé cru, grillé, cuit à la vapeur ou soufflé", "b": "haadama", "notes": [6]},
         {"id": 509, "n": "Blintzes", "b": "mezonot", "alt": ["blintz","blinis fourrés","crêpes fourrées au fromage"], "notes": [36]},
+        {"id": 590, "n": "Boisson énergisante", "b": "chehakol", "alt": ["red bull","energy drink"]},
         {"id": 24, "n": "Bœuf", "b": "chehakol"},
         {"id": 25, "n": "Boisson au chocolat", "b": "chehakol", "notes": [7]},
         {"id": 441, "n": "Bonbons gélifiés", "b": "chehakol", "alt": ["bonbons","gummies","bonbons en gélatine"]},
@@ -137,6 +140,7 @@
         {"id": 43, "n": "Canard", "b": "chehakol"},
         {"id": 319, "n": "Canneberge", "b": "haets", "alt": ["cranberry", "airelle rouge"], "notes": [34]},
         {"id": 325, "n": "Cantaloup", "b": "haadama", "alt": ["melon cantaloup"]},
+        {"id": 591, "n": "Cappuccino", "b": "chehakol", "alt": ["café crème","café au lait","latte"]},
         {"id": 293, "n": "Carambole", "b": "haets", "alt": ["fruit étoile","star fruit"]},
         {"id": 440, "n": "Caramel", "b": "chehakol", "alt": ["caramel mou","bonbons caramel"]},
         {"id": 573, "n": "Carciofi alla giudia", "b": "haadama", "alt": ["artichauts à la juive", "artichauts frits romains"]},
@@ -147,6 +151,7 @@
         {"id": 294, "n": "Cassis", "b": "haets", "alt": ["groseille noire"]},
         {"id": 498, "n": "Chakhchoukha", "b": "hamotsi", "alt": ["chakhchoukha","rechta"], "notes": [36]},
         {"id": 490, "n": "Chébakia", "b": "mezonot", "alt": ["chebakia","chebakkia","pâtisserie au miel et sésame"], "notes": [36]},
+        {"id": 592, "n": "Chocolat chaud", "b": "chehakol", "alt": ["cacao chaud","chocolat au lait chaud"]},
         {"id": 497, "n": "Chorba frik", "b": "mezonot", "alt": ["frik","soupe au frik","chorba au blé vert"], "notes": [36]},
         {"id": 472, "n": "Citron vert", "b": "haets", "alt": ["lime"], "notes": [39]},
         {"id": 47, "n": "Céleri", "b": "haadama", "alt": ["céleri branche"]},
@@ -176,7 +181,10 @@
         {"id": 61, "n": "Citron cru, s'il est mangeable", "b": "chehakol"},
         {"id": 62, "n": "Citronnade", "b": "chehakol"},
         {"id": 63, "n": "Clémentine", "b": "haets"},
+        {"id": 593, "n": "Cocktail alcoolisé", "b": "chehakol", "alt": ["cocktail","mojito","long drink"]},
+        {"id": 594, "n": "Cognac", "b": "chehakol", "alt": ["armagnac","eau-de-vie de vin"]},
         {"id": 296, "n": "Coing", "b": "haets", "alt": ["cognassier"]},
+        {"id": 595, "n": "Cola", "b": "chehakol", "alt": ["coca","coca-cola","pepsi","soda au cola"]},
         {"id": 64, "n": "Compote de pommes", "b": "haets"},
         {"id": 65, "n": "Compote contenant des morceaux de fruits de la terre", "b": "haadama"},
         {"id": 66, "n": "Compote contenant des morceaux de fruits de l'arbre", "b": "haets"},
@@ -219,6 +227,8 @@
         {"id": 431, "n": "Donut", "b": "mezonot", "alt": ["doughnut","donuts"]},
         {"id": 446, "n": "Dorade", "b": "chehakol", "alt": ["daurade","dorade royale"]},
         {"id": 571, "n": "Doro wat", "b": "chehakol", "alt": ["doro wat éthiopien","ragoût de poulet épicé"], "notes": [36]},
+        {"id": 596, "n": "Eau de coco", "b": "chehakol", "alt": ["noix de coco eau"]},
+        {"id": 597, "n": "Eau minérale ou du robinet", "b": "chehakol", "alt": ["eau","eau plate","eau du robinet","eau minérale","eau en bouteille"]},
         {"id": 88, "n": "Eau, quand on a soif", "b": "chehakol"},
         {"id": 89, "n": "Eau gazeuse", "b": "chehakol"},
         {"id": 90, "n": "Echalote", "b": "haadama", "alt": ["échalotes"]},
@@ -229,6 +239,7 @@
         {"id": 405, "n": "Escalope", "b": "chehakol", "alt": ["escalope de poulet","escalope de dinde"]},
         {"id": 383, "n": "Estragon", "b": "chehakol", "notes": [35]},
         {"id": 93, "n": "Ethrog confit", "b": "haets"},
+        {"id": 598, "n": "Expresso", "b": "chehakol", "alt": ["espresso","café noir","café turc"]},
         {"id": 94, "n": "Falafel, quand l'eau constitue la majeure partie de la pâte", "b": "hamotsi"},
         {"id": 95, "n": "Farce cuite, à base de pain", "b": "mezonot"},
         {"id": 580, "n": "Farfel", "b": "mezonot", "alt": ["farfelach","petites pâtes de matsa"], "notes": [36]},
@@ -319,8 +330,12 @@
         {"id": 359, "n": "Jicama", "b": "haadama", "alt": ["pois de terre"]},
         {"id": 301, "n": "Jujube", "b": "haets", "alt": ["jujubier","datte chinoise"]},
         {"id": 465, "n": "Jus d'orange", "b": "chehakol", "alt": ["orange pressée","jus d'agrumes"]},
+        {"id": 599, "n": "Jus de betterave", "b": "chehakol", "alt": ["jus de légumes","jus de carotte","jus de céleri"]},
+        {"id": 600, "n": "Jus de citron", "b": "chehakol", "alt": ["citron pressé","jus de citron vert"]},
         {"id": 139, "n": "Jus de fruits à l'exception du jus de raisin ou de tomate", "b": "chehakol"},
         {"id": 140, "n": "Jus d'ananas", "b": "chehakol"},
+        {"id": 601, "n": "Jus de grenade", "b": "chehakol", "alt": ["jus de grenade pur"]},
+        {"id": 602, "n": "Jus de mangue", "b": "chehakol", "alt": ["nectar de mangue","jus tropical","jus multifruits","nectar de fruits"]},
         {"id": 141, "n": "Jus de pamplemousse", "b": "chehakol"},
         {"id": 142, "n": "Jus de pomme", "b": "chehakol"},
         {"id": 143, "n": "Jus de pruneau", "b": "chehakol"},
@@ -332,6 +347,7 @@
         {"id": 516, "n": "Kasha (sarrasin cuit)", "b": "haadama", "alt": ["kacha","kasha","bouillie de sarrasin"], "notes": [36]},
         {"id": 577, "n": "Kasha varnishkes", "b": "mezonot", "alt": ["kasha et nouilles","kacha varnichkes"], "notes": [36]},
         {"id": 391, "n": "Kebab en pain pita", "b": "hamotsi", "alt": ["shawarma","kebab","falafel en pita"]},
+        {"id": 603, "n": "Kéfir", "b": "chehakol", "alt": ["lait fermenté","lben","lassi","babeurre"]},
         {"id": 403, "n": "Kefta", "b": "chehakol", "alt": ["kefta de bœuf"]},
         {"id": 499, "n": "Kesra", "b": "hamotsi", "alt": ["galette algérienne","pain kesra"], "notes": [36]},
         {"id": 473, "n": "Ketchup", "b": "chehakol", "alt": ["sauce tomate"], "notes": [38]},
@@ -344,6 +360,7 @@
         {"id": 528, "n": "Knafeh", "b": "mezonot", "alt": ["kenafeh","knafeh","kunafa"], "notes": [36]},
         {"id": 510, "n": "Kneidlach (boulettes de matsa)", "b": "mezonot", "alt": ["kneidlekh","boulettes de matsa","matzo balls"], "notes": [41]},
         {"id": 508, "n": "Knish", "b": "mezonot", "alt": ["knishes","chausson farci"], "notes": [36]},
+        {"id": 604, "n": "Kombucha", "b": "chehakol", "alt": ["thé fermenté"]},
         {"id": 552, "n": "Koshari", "b": "mezonot", "alt": ["koshary","koshari égyptien"], "notes": [36]},
         {"id": 507, "n": "Kreplach", "b": "mezonot", "alt": ["kreplakh","raviolis juifs","raviolis farcis"], "notes": [36]},
         {"id": 520, "n": "Kubaneh", "b": "mezonot", "alt": ["kubaneh yéménite"], "notes": [36]},
@@ -357,7 +374,10 @@
         {"id": 559, "n": "Lahmacun", "b": "hamotsi", "alt": ["pain plat turc","lahmajoun"], "notes": [36]},
         {"id": 566, "n": "Lahoh", "b": "mezonot", "alt": ["lahoh yéménite","crêpe au levain yéménite"], "notes": [36]},
         {"id": 146, "n": "Lait", "b": "chehakol"},
+        {"id": 605, "n": "Lait chocolaté", "b": "chehakol", "alt": ["lait au chocolat","lait aromatisé"]},
         {"id": 460, "n": "Lait d'amande", "b": "chehakol", "alt": ["lait végétal","boisson à l'amande"]},
+        {"id": 606, "n": "Lait d'avoine", "b": "chehakol", "alt": ["boisson à l'avoine","lait de riz","lait de noisette"]},
+        {"id": 607, "n": "Lait de coco", "b": "chehakol", "alt": ["boisson à la noix de coco"]},
         {"id": 459, "n": "Lait de soja", "b": "chehakol", "alt": ["boisson au soja"]},
         {"id": 147, "n": "Lait frappé", "b": "chehakol"},
         {"id": 148, "n": "Lait glacé", "b": "chehakol"},
@@ -370,6 +390,7 @@
         {"id": 583, "n": "Lekach (gâteau au miel)", "b": "mezonot", "alt": ["lekakh","gâteau au miel","lekach"], "notes": [36]},
         {"id": 153, "n": "Lentille", "b": "haadama"},
         {"id": 154, "n": "Limonade", "b": "chehakol"},
+        {"id": 608, "n": "Liqueur", "b": "chehakol", "alt": ["amaretto","limoncello","crème de cassis"]},
         {"id": 304, "n": "Litchi", "b": "haets", "alt": ["letchi","lychee"]},
         {"id": 305, "n": "Longane", "b": "haets", "alt": ["longan"]},
         {"id": 531, "n": "Ma'amoul", "b": "mezonot", "alt": ["maamoul","ma'mul","gâteau aux dattes et aux noix"], "notes": [36]},
@@ -433,6 +454,8 @@
         {"id": 414, "n": "Nouilles de riz", "b": "chehakol", "alt": ["vermicelles de riz","nouilles de riz sautées"]},
         {"id": 416, "n": "Nouilles soba", "b": "mezonot", "alt": ["soba","nouilles de sarrasin"]},
         {"id": 585, "n": "Sandwich", "b": "hamotsi", "alt": ["sandwichs", "panini", "croque-monsieur", "wrap", "tortilla", "pain viennois", "pain brioché", "pain au lait", "biscottes", "matsa en sandwich"], "notes": [47]},
+        {"id": 609, "n": "Tequila", "b": "chehakol", "alt": ["mezcal","sake","saké"]},
+        {"id": 610, "n": "Thé vert", "b": "chehakol", "alt": ["thé noir","thé au jasmin","matcha","maté"]},
         {"id": 178, "n": "Œuf cru, bouilli ou frit", "b": "chehakol"},
         {"id": 179, "n": "Oignon cru", "b": "haadama", "alt": ["oignon rouge","oignon jaune"]},
         {"id": 363, "n": "Oignon perlé", "b": "haadama", "alt": ["petit oignon"]},
@@ -806,7 +829,8 @@
         'Jus de fruits à l\'exception du jus de raisin ou de tomate', 'Jus d\'ananas', 'Jus de pamplemousse', 'Jus de pomme', 'Jus de pruneau', 'Jus de tomate', 'Lait', 'Limonade',
         'Petit lait', 'Soda aux extraits de gingembre', 'Soda gazeux', 'Thé', 'Thé glacé', 'Whisky', 'Soupe au riz', 'Soupe au maïs', 'Soupe aux choux', 'Soupe de betterave', 'Soupe de champignon',
         'Soupe de légumes', 'Soupe de légumes secs', 'Soupe de lentilles', 'Soupe de petits pois', 'Soupe de pois cassés', 'Soupe à la tomate',
-        'Bière', 'Vodka', 'Gin', 'Rhum', 'Jus d\'orange', 'Smoothie', 'Milk-shake', 'Infusion', 'Lait de soja', 'Lait d\'amande', 'Soupe miso'];
+        'Bière', 'Vodka', 'Gin', 'Rhum', 'Jus d\'orange', 'Smoothie', 'Milk-shake', 'Infusion', 'Lait de soja', 'Lait d\'amande', 'Soupe miso',
+        'Ayran', 'Bière sans alcool', 'Boisson énergisante', 'Cappuccino', 'Chocolat chaud', 'Cocktail alcoolisé', 'Cognac', 'Cola', 'Eau de coco', 'Eau minérale ou du robinet', 'Expresso', 'Jus de betterave', 'Jus de citron', 'Jus de grenade', 'Jus de mangue', 'Kéfir', 'Kombucha', 'Lait chocolaté', 'Lait d\'avoine', 'Lait de coco', 'Liqueur', 'Tequila', 'Thé vert'];
     // Une précision de plus sur la bénédiction finale, pour un aliment et un rite.
     var FINAL_NOTES = {
         'Matsa': { sefarade: 'À Pessah, où la matsa devient Hamotsi : Birkat Hamazon.' }

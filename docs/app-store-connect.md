@@ -31,13 +31,13 @@ LE SIDDOUR
 
 LES TEXTES
 • Le Tikkoun : le rouleau de la Torah, paracha après paracha.
-• Le Tanakh, verset par verset, avec Rachi et le Targoum Onkelos.
+• Le Tanakh, verset par verset, avec une douzaine de commentateurs et le Targoum Onkelos.
 • La Michna : les 63 traités, avec Rambam, Bartenura, Tosafot Yom Tov…
 • Le Talmud : les 37 traités de la Guémara, avec Rachi et Tossafot.
 • Les lectures des fêtes, des jeûnes et des Chabbatot spéciaux.
 
 COMPRENDRE ET EXPLORER
-• Les 613 commandements avec leurs sources, les bénédictions de 582 aliments, la cacherout, les périodes de l'année (ce qui est permis ou interdit, selon votre rite).
+• Les 613 commandements avec leurs sources, les bénédictions de 605 aliments, la cacherout, les périodes de l'année (ce qui est permis ou interdit, selon votre rite).
 • Le calendrier hébraïque : convertir une date, les fêtes de l'année, la règle du calendrier.
 • Les Sages de Moïse à nos jours, la Hassidout, la généalogie biblique, la chronologie, sept cartes du Levant biblique, le Michkan et le Temple.
 • Les tombeaux et hilloulot de 250 grands maîtres, sur un planisphère.

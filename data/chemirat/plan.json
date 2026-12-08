@@ -1,0 +1,1560 @@
+{
+ "v": 1,
+ "length": 144,
+ "budget": 1500,
+ "cycles": [
+  {
+   "id": 1,
+   "depart": {
+    "mois": "Tishri",
+    "jour": 1
+   }
+  },
+  {
+   "id": 2,
+   "depart": {
+    "mois": "Nisan",
+    "jour": 1
+   }
+  }
+ ],
+ "klalim": {
+  "lh1": {
+   "partie": "lh",
+   "klal": 1,
+   "seifim": 9
+  },
+  "lh2": {
+   "partie": "lh",
+   "klal": 2,
+   "seifim": 13
+  },
+  "lh3": {
+   "partie": "lh",
+   "klal": 3,
+   "seifim": 8
+  },
+  "lh4": {
+   "partie": "lh",
+   "klal": 4,
+   "seifim": 12
+  },
+  "lh5": {
+   "partie": "lh",
+   "klal": 5,
+   "seifim": 8
+  },
+  "lh6": {
+   "partie": "lh",
+   "klal": 6,
+   "seifim": 12
+  },
+  "lh7": {
+   "partie": "lh",
+   "klal": 7,
+   "seifim": 14
+  },
+  "lh8": {
+   "partie": "lh",
+   "klal": 8,
+   "seifim": 14
+  },
+  "lh9": {
+   "partie": "lh",
+   "klal": 9,
+   "seifim": 6
+  },
+  "lh10": {
+   "partie": "lh",
+   "klal": 10,
+   "seifim": 17
+  },
+  "rk1": {
+   "partie": "rk",
+   "klal": 1,
+   "seifim": 11
+  },
+  "rk2": {
+   "partie": "rk",
+   "klal": 2,
+   "seifim": 4
+  },
+  "rk3": {
+   "partie": "rk",
+   "klal": 3,
+   "seifim": 4
+  },
+  "rk4": {
+   "partie": "rk",
+   "klal": 4,
+   "seifim": 3
+  },
+  "rk5": {
+   "partie": "rk",
+   "klal": 5,
+   "seifim": 7
+  },
+  "rk6": {
+   "partie": "rk",
+   "klal": 6,
+   "seifim": 10
+  },
+  "rk7": {
+   "partie": "rk",
+   "klal": 7,
+   "seifim": 5
+  },
+  "rk8": {
+   "partie": "rk",
+   "klal": 8,
+   "seifim": 5
+  },
+  "rk9": {
+   "partie": "rk",
+   "klal": 9,
+   "seifim": 15
+  }
+ },
+ "jours": [
+  {
+   "n": 1,
+   "klal": "lh1",
+   "seifim": [
+    1,
+    3
+   ],
+   "titre": "Même si c'est vrai",
+   "traduit": true
+  },
+  {
+   "n": 2,
+   "klal": "lh1",
+   "seifim": [
+    4,
+    5
+   ],
+   "titre": "Même si on nous le demande",
+   "traduit": true
+  },
+  {
+   "n": 3,
+   "klal": "lh1",
+   "seifim": [
+    6,
+    6
+   ],
+   "titre": "Même au prix de son gagne-pain",
+   "traduit": true
+  },
+  {
+   "n": 4,
+   "klal": "lh1",
+   "seifim": [
+    7,
+    7
+   ],
+   "titre": "Quand on est le seul à se taire",
+   "traduit": true
+  },
+  {
+   "n": 5,
+   "klal": "lh1",
+   "seifim": [
+    8,
+    9
+   ],
+   "titre": "Par écrit, par allusion",
+   "traduit": true
+  },
+  {
+   "n": 6,
+   "klal": "lh2",
+   "seifim": [
+    1,
+    1
+   ],
+   "titre": "Plus on est nombreux à écouter",
+   "traduit": true
+  },
+  {
+   "n": 7,
+   "klal": "lh2",
+   "seifim": [
+    2,
+    2
+   ],
+   "titre": "En présence de trois",
+   "traduit": true
+  },
+  {
+   "n": 8,
+   "klal": "lh2",
+   "seifim": [
+    3,
+    3
+   ],
+   "titre": "Répéter ce qu'on a entendu",
+   "traduit": true
+  },
+  {
+   "n": 9,
+   "klal": "lh2",
+   "seifim": [
+    4,
+    4
+   ],
+   "titre": "Celui qui le tient d'un autre",
+   "traduit": true
+  },
+  {
+   "n": 10,
+   "klal": "lh2",
+   "seifim": [
+    5,
+    7
+   ],
+   "titre": "Quand les trois ne sont plus trois",
+   "traduit": true
+  },
+  {
+   "n": 11,
+   "klal": "lh2",
+   "seifim": [
+    8,
+    8
+   ],
+   "titre": "Une mise en garde, sous toute forme",
+   "traduit": true
+  },
+  {
+   "n": 12,
+   "klal": "lh2",
+   "seifim": [
+    9,
+    9
+   ],
+   "titre": "N'ajoute pas un mot",
+   "traduit": true
+  },
+  {
+   "n": 13,
+   "klal": "lh2",
+   "seifim": [
+    10,
+    10
+   ],
+   "titre": "Selon celui qui écoute",
+   "traduit": true
+  },
+  {
+   "n": 14,
+   "klal": "lh2",
+   "seifim": [
+    11,
+    11
+   ],
+   "titre": "Après la réunion de la communauté",
+   "traduit": true
+  },
+  {
+   "n": 15,
+   "klal": "lh2",
+   "seifim": [
+    12,
+    12
+   ],
+   "titre": "Se moquer du sermon",
+   "traduit": true
+  },
+  {
+   "n": 16,
+   "klal": "lh2",
+   "seifim": [
+    13,
+    13
+   ],
+   "titre": "Ce qu'on a dit soi-même devant trois",
+   "traduit": true
+  },
+  {
+   "n": 17,
+   "klal": "lh3",
+   "seifim": [
+    1,
+    1
+   ],
+   "titre": "En sa présence aussi",
+   "traduit": true
+  },
+  {
+   "n": 18,
+   "klal": "lh3",
+   "seifim": [
+    2,
+    2
+   ],
+   "titre": "Le ton et les gestes",
+   "traduit": true
+  },
+  {
+   "n": 19,
+   "klal": "lh3",
+   "seifim": [
+    3,
+    5
+   ],
+   "titre": "Pour rire, sans nommer, avec ruse",
+   "traduit": true
+  },
+  {
+   "n": 20,
+   "klal": "lh3",
+   "seifim": [
+    6,
+    6
+   ],
+   "titre": "Même sans conséquence",
+   "traduit": true
+  },
+  {
+   "n": 21,
+   "klal": "lh3",
+   "seifim": [
+    7,
+    7
+   ],
+   "titre": "Juger favorablement",
+   "traduit": true
+  },
+  {
+   "n": 22,
+   "klal": "lh3",
+   "seifim": [
+    8,
+    8
+   ],
+   "titre": "Même quand il a tort",
+   "traduit": true
+  },
+  {
+   "n": 23,
+   "klal": "lh4",
+   "seifim": [
+    1,
+    1
+   ],
+   "titre": "Même en son absence",
+   "traduit": true
+  },
+  {
+   "n": 24,
+   "klal": "lh4",
+   "seifim": [
+    2,
+    2
+   ],
+   "titre": "Même pour une chose courante",
+   "traduit": true
+  },
+  {
+   "n": 25,
+   "klal": "lh4",
+   "seifim": [
+    3,
+    3
+   ],
+   "titre": "Lui trouver une excuse",
+   "traduit": true
+  },
+  {
+   "n": 26,
+   "klal": "lh4",
+   "seifim": [
+    4,
+    4
+   ],
+   "titre": "Une faute isolée",
+   "traduit": true
+  },
+  {
+   "n": 27,
+   "klal": "lh4",
+   "seifim": [
+    5,
+    5
+   ],
+   "titre": "Quand la remontrance ne servira à rien",
+   "traduit": true
+  },
+  {
+   "n": 28,
+   "klal": "lh4",
+   "seifim": [
+    6,
+    6
+   ],
+   "titre": "À qui le dire",
+   "traduit": true
+  },
+  {
+   "n": 29,
+   "klal": "lh4",
+   "seifim": [
+    7,
+    7
+   ],
+   "titre": "Celui qui n'a plus de crainte de D.",
+   "traduit": true
+  },
+  {
+   "n": 30,
+   "klal": "lh4",
+   "seifim": [
+    8,
+    8
+   ],
+   "titre": "Celui qui refuse le jugement",
+   "traduit": true
+  },
+  {
+   "n": 31,
+   "klal": "lh4",
+   "seifim": [
+    9,
+    9
+   ],
+   "titre": "Les défauts de caractère",
+   "traduit": true
+  },
+  {
+   "n": 32,
+   "klal": "lh4",
+   "seifim": [
+    10,
+    10
+   ],
+   "titre": "Protéger ses enfants",
+   "traduit": true
+  },
+  {
+   "n": 33,
+   "klal": "lh4",
+   "seifim": [
+    11,
+    11
+   ],
+   "titre": "S'informer avant de s'associer",
+   "traduit": true
+  },
+  {
+   "n": 34,
+   "klal": "lh4",
+   "seifim": [
+    12,
+    12
+   ],
+   "titre": "Réparer",
+   "traduit": true
+  },
+  {
+   "n": 35,
+   "klal": "lh5",
+   "seifim": [
+    1,
+    1
+   ],
+   "titre": "Entre l'homme et son prochain",
+   "traduit": true
+  },
+  {
+   "n": 36,
+   "klal": "lh5",
+   "seifim": [
+    2,
+    2
+   ],
+   "titre": "Nier ses qualités",
+   "traduit": true
+  },
+  {
+   "n": 37,
+   "klal": "lh5",
+   "seifim": [
+    3,
+    3
+   ],
+   "titre": "Et si on le disait de toi ?",
+   "traduit": true
+  },
+  {
+   "n": 38,
+   "klal": "lh5",
+   "seifim": [
+    4,
+    4
+   ],
+   "titre": "Le rabbin, le jeune marié, l'artisan",
+   "traduit": true
+  },
+  {
+   "n": 39,
+   "klal": "lh5",
+   "seifim": [
+    5,
+    5
+   ],
+   "titre": "Faible, pauvre",
+   "traduit": true
+  },
+  {
+   "n": 40,
+   "klal": "lh5",
+   "seifim": [
+    6,
+    6
+   ],
+   "titre": "Selon la personne",
+   "traduit": true
+  },
+  {
+   "n": 41,
+   "klal": "lh5",
+   "seifim": [
+    7,
+    8
+   ],
+   "titre": "Ses biens ; devant deux personnes",
+   "traduit": true
+  },
+  {
+   "n": 42,
+   "klal": "lh6",
+   "seifim": [
+    1,
+    1
+   ],
+   "titre": "Accepter le lachon hara",
+   "traduit": true
+  },
+  {
+   "n": 43,
+   "klal": "lh6",
+   "seifim": [
+    2,
+    2
+   ],
+   "titre": "Écouter et accepter",
+   "traduit": true
+  },
+  {
+   "n": 44,
+   "klal": "lh6",
+   "seifim": [
+    3,
+    3
+   ],
+   "titre": "Quand quelqu'un veut raconter",
+   "traduit": true
+  },
+  {
+   "n": 45,
+   "klal": "lh6",
+   "seifim": [
+    4,
+    4
+   ],
+   "titre": "Quand écouter est un commandement",
+   "traduit": true
+  },
+  {
+   "n": 46,
+   "klal": "lh6",
+   "seifim": [
+    5,
+    5
+   ],
+   "titre": "Pris dans une assemblée qui médit",
+   "traduit": true
+  },
+  {
+   "n": 47,
+   "klal": "lh6",
+   "seifim": [
+    6,
+    6
+   ],
+   "titre": "S'asseoir parmi ceux qui médisent",
+   "traduit": true
+  },
+  {
+   "n": 48,
+   "klal": "lh6",
+   "seifim": [
+    7,
+    7
+   ],
+   "titre": "Le juger du côté favorable",
+   "traduit": true
+  },
+  {
+   "n": 49,
+   "klal": "lh6",
+   "seifim": [
+    8,
+    8
+   ],
+   "titre": "Un jugement du tribunal",
+   "traduit": true
+  },
+  {
+   "n": 50,
+   "klal": "lh6",
+   "seifim": [
+    9,
+    9
+   ],
+   "titre": "Tout ce qui est interdit de raconter",
+   "traduit": true
+  },
+  {
+   "n": 51,
+   "klal": "lh6",
+   "seifim": [
+    10,
+    10
+   ],
+   "titre": "Se méfier, sans croire",
+   "traduit": true
+  },
+  {
+   "n": 52,
+   "klal": "lh6",
+   "seifim": [
+    11,
+    11
+   ],
+   "titre": "Se méfier sans lui nuire",
+   "traduit": true
+  },
+  {
+   "n": 53,
+   "klal": "lh6",
+   "seifim": [
+    12,
+    12
+   ],
+   "titre": "Si l'on a cru",
+   "traduit": true
+  },
+  {
+   "n": 54,
+   "klal": "lh7",
+   "seifim": [
+    1,
+    1
+   ],
+   "titre": "Même en public",
+   "traduit": true
+  },
+  {
+   "n": 55,
+   "klal": "lh7",
+   "seifim": [
+    2,
+    2
+   ],
+   "titre": "Même en sa présence, même s'il se tait",
+   "traduit": true
+  },
+  {
+   "n": 56,
+   "klal": "lh7",
+   "seifim": [
+    3,
+    3
+   ],
+   "titre": "Même deux personnes",
+   "traduit": true
+  },
+  {
+   "n": 57,
+   "klal": "lh7",
+   "seifim": [
+    4,
+    6
+   ],
+   "titre": "Rumeur, réputation, aveu",
+   "traduit": true
+  },
+  {
+   "n": 58,
+   "klal": "lh7",
+   "seifim": [
+    7,
+    7
+   ],
+   "titre": "Un homme digne de foi",
+   "traduit": true
+  },
+  {
+   "n": 59,
+   "klal": "lh7",
+   "seifim": [
+    8,
+    8
+   ],
+   "titre": "Deux conditions",
+   "traduit": true
+  },
+  {
+   "n": 60,
+   "klal": "lh7",
+   "seifim": [
+    9,
+    9
+   ],
+   "titre": "Celui qui parle sans arrière-pensée",
+   "traduit": true
+  },
+  {
+   "n": 61,
+   "klal": "lh7",
+   "seifim": [
+    10,
+    11
+   ],
+   "titre": "Des indices manifestes",
+   "traduit": true
+  },
+  {
+   "n": 62,
+   "klal": "lh7",
+   "seifim": [
+    12,
+    13
+   ],
+   "titre": "Les indices ne permettent pas de nuire",
+   "traduit": true
+  },
+  {
+   "n": 63,
+   "klal": "lh7",
+   "seifim": [
+    14,
+    14
+   ],
+   "titre": "Frapper sur un soupçon",
+   "traduit": true
+  },
+  {
+   "n": 64,
+   "klal": "lh8",
+   "seifim": [
+    1,
+    2
+   ],
+   "titre": "Qui raconte, sur qui",
+   "traduit": true
+  },
+  {
+   "n": 65,
+   "klal": "lh8",
+   "seifim": [
+    3,
+    3
+   ],
+   "titre": "Sur un enfant",
+   "traduit": true
+  },
+  {
+   "n": 66,
+   "klal": "lh8",
+   "seifim": [
+    4,
+    4
+   ],
+   "titre": "Un ignorant, un disciple de sage",
+   "traduit": true
+  },
+  {
+   "n": 67,
+   "klal": "lh8",
+   "seifim": [
+    5,
+    5
+   ],
+   "titre": "Celui qui a quitté le « prochain »",
+   "traduit": true
+  },
+  {
+   "n": 68,
+   "klal": "lh8",
+   "seifim": [
+    6,
+    6
+   ],
+   "titre": "Seulement si l'on a entendu soi-même",
+   "traduit": true
+  },
+  {
+   "n": 69,
+   "klal": "lh8",
+   "seifim": [
+    7,
+    7
+   ],
+   "titre": "Un méchant notoire",
+   "traduit": true
+  },
+  {
+   "n": 70,
+   "klal": "lh8",
+   "seifim": [
+    8,
+    8
+   ],
+   "titre": "Les gens de querelle",
+   "traduit": true
+  },
+  {
+   "n": 71,
+   "klal": "lh8",
+   "seifim": [
+    9,
+    9
+   ],
+   "titre": "Les morts",
+   "traduit": true
+  },
+  {
+   "n": 72,
+   "klal": "lh8",
+   "seifim": [
+    10,
+    10
+   ],
+   "titre": "Devant sa femme, devant d'autres",
+   "traduit": true
+  },
+  {
+   "n": 73,
+   "klal": "lh8",
+   "seifim": [
+    11,
+    11
+   ],
+   "titre": "Devant ses proches",
+   "traduit": true
+  },
+  {
+   "n": 74,
+   "klal": "lh8",
+   "seifim": [
+    12,
+    12
+   ],
+   "titre": "Devant des non-Juifs",
+   "traduit": true
+  },
+  {
+   "n": 75,
+   "klal": "lh8",
+   "seifim": [
+    13,
+    13
+   ],
+   "titre": "Accepter, et railler avec ruse",
+   "traduit": true
+  },
+  {
+   "n": 76,
+   "klal": "lh8",
+   "seifim": [
+    14,
+    14
+   ],
+   "titre": "Chez soi",
+   "traduit": true
+  },
+  {
+   "n": 77,
+   "klal": "lh9",
+   "seifim": [
+    1,
+    1
+   ],
+   "titre": "L'avak lachon hara : sous-entendus et éloges",
+   "traduit": true
+  },
+  {
+   "n": 78,
+   "klal": "lh9",
+   "seifim": [
+    2,
+    2
+   ],
+   "titre": "Louer en public",
+   "traduit": true
+  },
+  {
+   "n": 79,
+   "klal": "lh9",
+   "seifim": [
+    3,
+    3
+   ],
+   "titre": "Une louange qui nuit",
+   "traduit": true
+  },
+  {
+   "n": 80,
+   "klal": "lh9",
+   "seifim": [
+    4,
+    4
+   ],
+   "titre": "Les maîtres du lachon hara",
+   "traduit": true
+  },
+  {
+   "n": 81,
+   "klal": "lh9",
+   "seifim": [
+    5,
+    6
+   ],
+   "titre": "Les enfants, et ce qu'on nous a confié",
+   "traduit": true
+  },
+  {
+   "n": 82,
+   "klal": "lh10",
+   "seifim": [
+    1,
+    1
+   ],
+   "titre": "Une injustice entre l'homme et son prochain",
+   "traduit": true
+  },
+  {
+   "n": 83,
+   "klal": "lh10",
+   "seifim": [
+    2,
+    2
+   ],
+   "titre": "Les sept conditions",
+   "traduit": true
+  },
+  {
+   "n": 84,
+   "klal": "lh10",
+   "seifim": [
+    3,
+    3
+   ],
+   "titre": "Seulement si l'on est meilleur",
+   "traduit": true
+  },
+  {
+   "n": 85,
+   "klal": "lh10",
+   "seifim": [
+    4,
+    4
+   ],
+   "titre": "Viser une vraie utilité",
+   "traduit": true
+  },
+  {
+   "n": 86,
+   "klal": "lh10",
+   "seifim": [
+    5,
+    5
+   ],
+   "titre": "Tant que la victime ne sait pas",
+   "traduit": true
+  },
+  {
+   "n": 87,
+   "klal": "lh10",
+   "seifim": [
+    6,
+    6
+   ],
+   "titre": "Prendre les devants",
+   "traduit": true
+  },
+  {
+   "n": 88,
+   "klal": "lh10",
+   "seifim": [
+    7,
+    7
+   ],
+   "titre": "Devant trois personnes",
+   "traduit": true
+  },
+  {
+   "n": 89,
+   "klal": "lh10",
+   "seifim": [
+    8,
+    9
+   ],
+   "titre": "Quand on craint la personne, ou quand on est connu pour dire vrai",
+   "traduit": true
+  },
+  {
+   "n": 90,
+   "klal": "lh10",
+   "seifim": [
+    10,
+    10
+   ],
+   "titre": "Entre l'homme et D.",
+   "traduit": true
+  },
+  {
+   "n": 91,
+   "klal": "lh10",
+   "seifim": [
+    11,
+    11
+   ],
+   "titre": "Raconter ce qu'on nous a fait",
+   "traduit": true
+  },
+  {
+   "n": 92,
+   "klal": "lh10",
+   "seifim": [
+    12,
+    12
+   ],
+   "titre": "Quelqu'un ne nous a pas aidé",
+   "traduit": true
+  },
+  {
+   "n": 93,
+   "klal": "lh10",
+   "seifim": [
+    13,
+    13
+   ],
+   "titre": "Se protéger sans rabaisser",
+   "traduit": true
+  },
+  {
+   "n": 94,
+   "klal": "lh10",
+   "seifim": [
+    14,
+    14
+   ],
+   "titre": "Les sept détails, en résumé",
+   "traduit": true
+  },
+  {
+   "n": 95,
+   "klal": "lh10",
+   "seifim": [
+    15,
+    15
+   ],
+   "titre": "Réfléchir avant de parler",
+   "traduit": true
+  },
+  {
+   "n": 96,
+   "klal": "lh10",
+   "seifim": [
+    16,
+    16
+   ],
+   "titre": "« Lui aussi a parlé de moi »",
+   "traduit": true
+  },
+  {
+   "n": 97,
+   "klal": "lh10",
+   "seifim": [
+    17,
+    17
+   ],
+   "titre": "« Qui a fait cela ? »",
+   "traduit": true
+  },
+  {
+   "n": 98,
+   "klal": "rk1",
+   "seifim": [
+    1,
+    2
+   ],
+   "titre": "Le colporteur",
+   "traduit": true
+  },
+  {
+   "n": 99,
+   "klal": "rk1",
+   "seifim": [
+    3,
+    4
+   ],
+   "titre": "Même sans vouloir nuire",
+   "traduit": true
+  },
+  {
+   "n": 100,
+   "klal": "rk1",
+   "seifim": [
+    5,
+    6
+   ],
+   "titre": "Même si l'on insiste, même au prix d'une perte",
+   "traduit": true
+  },
+  {
+   "n": 101,
+   "klal": "rk1",
+   "seifim": [
+    7,
+    8
+   ],
+   "titre": "Les insultes, et que répondre ?",
+   "traduit": true
+  },
+  {
+   "n": 102,
+   "klal": "rk1",
+   "seifim": [
+    9,
+    10
+   ],
+   "titre": "Allusions et ruses",
+   "traduit": true
+  },
+  {
+   "n": 103,
+   "klal": "rk1",
+   "seifim": [
+    11,
+    11
+   ],
+   "titre": "Par écrit, et sur ses biens",
+   "traduit": true
+  },
+  {
+   "n": 104,
+   "klal": "rk2",
+   "seifim": [
+    1,
+    2
+   ],
+   "titre": "Même devant une seule personne",
+   "traduit": true
+  },
+  {
+   "n": 105,
+   "klal": "rk2",
+   "seifim": [
+    3,
+    3
+   ],
+   "titre": "Un avis indulgent, que l'on ne suit pas",
+   "traduit": true
+  },
+  {
+   "n": 106,
+   "klal": "rk2",
+   "seifim": [
+    4,
+    4
+   ],
+   "titre": "L'associé qui voulait partir",
+   "traduit": true
+  },
+  {
+   "n": 107,
+   "klal": "rk3",
+   "seifim": [
+    1,
+    2
+   ],
+   "titre": "En sa présence ou en son absence",
+   "traduit": true
+  },
+  {
+   "n": 108,
+   "klal": "rk3",
+   "seifim": [
+    3,
+    4
+   ],
+   "titre": "Même un simple « j'ai entendu »",
+   "traduit": true
+  },
+  {
+   "n": 109,
+   "klal": "rk4",
+   "seifim": [
+    1,
+    1
+   ],
+   "titre": "Même si elle le savait déjà",
+   "traduit": true
+  },
+  {
+   "n": 110,
+   "klal": "rk4",
+   "seifim": [
+    2,
+    3
+   ],
+   "titre": "Confirmer et réparer",
+   "traduit": true
+  },
+  {
+   "n": 111,
+   "klal": "rk5",
+   "seifim": [
+    1,
+    1
+   ],
+   "titre": "Accepter la rekhilouth",
+   "traduit": true
+  },
+  {
+   "n": 112,
+   "klal": "rk5",
+   "seifim": [
+    2,
+    2
+   ],
+   "titre": "Écouter, accepter, se méfier",
+   "traduit": true
+  },
+  {
+   "n": 113,
+   "klal": "rk5",
+   "seifim": [
+    3,
+    3
+   ],
+   "titre": "S'informer d'un danger",
+   "traduit": true
+  },
+  {
+   "n": 114,
+   "klal": "rk5",
+   "seifim": [
+    4,
+    4
+   ],
+   "titre": "Se méfier sans croire",
+   "traduit": true
+  },
+  {
+   "n": 115,
+   "klal": "rk5",
+   "seifim": [
+    5,
+    5
+   ],
+   "titre": "Ne pas presser son ami de raconter",
+   "traduit": true
+  },
+  {
+   "n": 116,
+   "klal": "rk5",
+   "seifim": [
+    6,
+    6
+   ],
+   "titre": "Juger du côté favorable",
+   "traduit": true
+  },
+  {
+   "n": 117,
+   "klal": "rk5",
+   "seifim": [
+    7,
+    7
+   ],
+   "titre": "Réparer l'acceptation",
+   "traduit": true
+  },
+  {
+   "n": 118,
+   "klal": "rk6",
+   "seifim": [
+    1,
+    1
+   ],
+   "titre": "Même une rumeur publique",
+   "traduit": true
+  },
+  {
+   "n": 119,
+   "klal": "rk6",
+   "seifim": [
+    2,
+    2
+   ],
+   "titre": "Le silence ne prouve rien",
+   "traduit": true
+  },
+  {
+   "n": 120,
+   "klal": "rk6",
+   "seifim": [
+    3,
+    3
+   ],
+   "titre": "Un dommage dont on ignore la cause",
+   "traduit": true
+  },
+  {
+   "n": 121,
+   "klal": "rk6",
+   "seifim": [
+    4,
+    5
+   ],
+   "titre": "Plusieurs conteurs, un homme cru",
+   "traduit": true
+  },
+  {
+   "n": 122,
+   "klal": "rk6",
+   "seifim": [
+    6,
+    6
+   ],
+   "titre": "Quand peut-on croire un homme ?",
+   "traduit": true
+  },
+  {
+   "n": 123,
+   "klal": "rk6",
+   "seifim": [
+    7,
+    8
+   ],
+   "titre": "Aujourd'hui, même un proche",
+   "traduit": true
+  },
+  {
+   "n": 124,
+   "klal": "rk6",
+   "seifim": [
+    9,
+    9
+   ],
+   "titre": "Les indices manifestes",
+   "traduit": true
+  },
+  {
+   "n": 125,
+   "klal": "rk6",
+   "seifim": [
+    10,
+    10
+   ],
+   "titre": "Ne pas dénoncer en retour",
+   "traduit": true
+  },
+  {
+   "n": 126,
+   "klal": "rk7",
+   "seifim": [
+    1,
+    1
+   ],
+   "titre": "Aucune exception de personne",
+   "traduit": true
+  },
+  {
+   "n": 127,
+   "klal": "rk7",
+   "seifim": [
+    2,
+    2
+   ],
+   "titre": "Même sur un ignorant, et plus encore sur un érudit",
+   "traduit": true
+  },
+  {
+   "n": 128,
+   "klal": "rk7",
+   "seifim": [
+    3,
+    4
+   ],
+   "titre": "Aux proches, devant les non-Juifs",
+   "traduit": true
+  },
+  {
+   "n": 129,
+   "klal": "rk7",
+   "seifim": [
+    5,
+    5
+   ],
+   "titre": "Ne pas accepter, même de sa femme",
+   "traduit": true
+  },
+  {
+   "n": 130,
+   "klal": "rk8",
+   "seifim": [
+    1,
+    2
+   ],
+   "titre": "La poussière de rekhilouth",
+   "traduit": true
+  },
+  {
+   "n": 131,
+   "klal": "rk8",
+   "seifim": [
+    3,
+    5
+   ],
+   "titre": "Autres cas, et le secret",
+   "traduit": true
+  },
+  {
+   "n": 132,
+   "klal": "rk9",
+   "seifim": [
+    1,
+    1
+   ],
+   "titre": "Avertir son prochain d'un tort certain",
+   "traduit": true
+  },
+  {
+   "n": 133,
+   "klal": "rk9",
+   "seifim": [
+    2,
+    2
+   ],
+   "titre": "Les cinq conditions",
+   "traduit": true
+  },
+  {
+   "n": 134,
+   "klal": "rk9",
+   "seifim": [
+    3,
+    3
+   ],
+   "titre": "Prévenir d'une menace",
+   "traduit": true
+  },
+  {
+   "n": 135,
+   "klal": "rk9",
+   "seifim": [
+    4,
+    4
+   ],
+   "titre": "Ne pas se hâter",
+   "traduit": true
+  },
+  {
+   "n": 136,
+   "klal": "rk9",
+   "seifim": [
+    5,
+    5
+   ],
+   "titre": "Une affaire déjà conclue",
+   "traduit": true
+  },
+  {
+   "n": 137,
+   "klal": "rk9",
+   "seifim": [
+    6,
+    6
+   ],
+   "titre": "Ne pas aider à une faute",
+   "traduit": true
+  },
+  {
+   "n": 138,
+   "klal": "rk9",
+   "seifim": [
+    7,
+    9
+   ],
+   "titre": "Que l'on demande ou non, et aux autres",
+   "traduit": true
+  },
+  {
+   "n": 139,
+   "klal": "rk9",
+   "seifim": [
+    10,
+    10
+   ],
+   "titre": "Un exemple : le commerce",
+   "traduit": true
+  },
+  {
+   "n": 140,
+   "klal": "rk9",
+   "seifim": [
+    11,
+    11
+   ],
+   "titre": "Après coup",
+   "traduit": true
+  },
+  {
+   "n": 141,
+   "klal": "rk9",
+   "seifim": [
+    12,
+    12
+   ],
+   "titre": "Les conditions en cas de tromperie",
+   "traduit": true
+  },
+  {
+   "n": 142,
+   "klal": "rk9",
+   "seifim": [
+    13,
+    13
+   ],
+   "titre": "Si la victime se fait justice elle-même",
+   "traduit": true
+  },
+  {
+   "n": 143,
+   "klal": "rk9",
+   "seifim": [
+    14,
+    14
+   ],
+   "titre": "Ne pas révéler qui l'a fait",
+   "traduit": true
+  },
+  {
+   "n": 144,
+   "klal": "rk9",
+   "seifim": [
+    15,
+    15
+   ],
+   "titre": "Un exemple de vente, et une limite",
+   "traduit": true
+  }
+ ]
+}

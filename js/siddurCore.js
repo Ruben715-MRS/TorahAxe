@@ -760,7 +760,28 @@
         return limit ? out.slice(0, limit) : out;
     }
 
+    // « Ribono chel olam » : la prière de celui qui a fait un mauvais rêve et en est préoccupé, dite à Birkat Cohanim (Berakhot 55b). Le siddour la place entre
+    // la bénédiction des Cohanim (ou la formule de l'officiant, s'il n'y a pas de Cohanim) et « Sim chalom ». Texte hébreu repris du livre (photos de Ruben).
+    // Traduction française écrite pour l'application. **À relire par un rav** (note pour le développeur : jamais affichée).
+    var DREAM = {
+        label: 'Si tu as fait un mauvais rêve',
+        intro: 'Celui qui a fait un mauvais rêve et en est préoccupé récite ce texte après Birkat Cohanim.',
+        he: 'רִבּוֹנוֹ שֶׁל עוֹלָם, אֲנִי שֶׁלָּךְ וַחֲלוֹמוֹתַי שֶׁלָּךְ, חֲלוֹם חָלַמְתִּי וְאֵינִי יוֹדֵעַ מַה הוּא. בֵּין שֶׁחָלַמְתִּי אֲנִי לְעַצְמִי, וּבֵין שֶׁחָלְמוּ לִי אֲחֵרִים, (וּבֵין שֶׁאֲנִי חָלַמְתִּי עַל אֲחֵרִים). אִם טוֹבִים הֵם, חַזְּקֵם וְאַמְּצֵם כַּחֲלוֹמוֹתָיו שֶׁל יוֹסֵף הַצַּדִּיק. וְאִם צְרִיכִים רְפוּאָה, רַפְּאֵם כְּמֵי מָרָה עַל־יְדֵי מֹשֶׁה רַבֵּנוּ עָלָיו הַשָּׁלוֹם, וּכְמֵי יְרִיחוֹ עַל־יְדֵי אֱלִישָׁע, וּכְנַעֲמָן מִצָּרַעְתּוֹ, וּכְחִזְקִיָּהוּ מֵחָלְיוֹ. וּכְשֵׁם שֶׁהָפַכְתָּ קִלְלַת בִּלְעָם בֶּן בְּעוֹר מְרָעָה לְטוֹבָה, כֵּן תַּהֲפוֹךְ לִי כָּל־חֲלוֹמוֹתַי לְטוֹבָה וּלְבְרָכָה, וְתִרְצֵנִי בְּרַחֲמֶיךָ הָרַבִּים. יִהְיוּ לְרָצוֹן אִמְרֵי־פִי וְהֶגְיוֹן לִבִּי לְפָנֶיךָ, יְהֹוָה צוּרִי וְגֹאֲלִי:',
+        fr: 'Maître du monde, je suis à Toi et mes rêves sont à Toi. J\'ai fait un rêve et je ne sais pas ce qu\'il est : que je l\'aie rêvé pour moi-même, que d\'autres l\'aient rêvé pour moi (ou que j\'aie rêvé pour d\'autres). S\'ils sont bons, fortifie-les et renforce-les comme les rêves de Joseph le juste. Et s\'ils ont besoin de guérison, guéris-les, comme les eaux de Mara par Moïse notre maître, paix sur lui, comme les eaux de Jéricho par Élisée, comme Naaman de sa lèpre et comme Ézéchias de sa maladie. Et de même que Tu as changé la malédiction de Bilam, fils de Beor, en bénédiction, de même change pour moi tous mes rêves en bien et en bénédiction, et agrée-moi par Tes grandes compassions. « Que les paroles de ma bouche et la méditation de mon cœur soient agréables devant Toi, Éternel, mon Rocher et mon Rédempteur ! »'
+    };
+    // Où l'insérer : l'indice du segment (sans voyelles, ponctuation retirée : `bares`) avant lequel il se place, ou -1. C'est le premier « Sim chalom » (ou « Chalom rav », ou son titre)
+    // qui suit de près le dernier verset de la bénédiction des Cohanim (« Yissa … »). Le repérage par le contenu vaut pour les trois rites et pour une section coupée en plages.
+    function dreamAnchor(bares) {
+        var yissa = /ישא \S+ פניו אליך/, shalom = /^(שים שלום|שלום רב|ברכה לשלום|ברכת השלום)/;
+        for (var k = 0; k < bares.length; k++) {
+            if (!shalom.test(bares[k])) continue;
+            for (var j = Math.max(0, k - 7); j < k; j++) if (yissa.test(bares[j])) return k;
+        }
+        return -1;
+    }
+
     return {
+        DREAM: DREAM, dreamAnchor: dreamAnchor,
         searchKey: searchKey, searchSections: searchSections,
         rayonSiblings: rayonSiblings, partsFor: partsFor,
         zimounRole: zimounRole, mcRowKind: mcRowKind, mcTables: mcTables, tahanounEnd: tahanounEnd,

@@ -51,3 +51,9 @@ test('les cartes d\'étude : toutes affichées par défaut (sans la montée du j
     assert.strictEqual(S.cardOn(S.normalize({ cards: { daf: 'non', inconnue: true } }), 'daf'), true);
     assert.strictEqual(S.setCard(s, 'rambam', true), s);
 });
+
+test('le \'Hafets \'Haïm du jour : affiché par défaut, et on peut le masquer', () => {
+    const base = S.normalize(null);
+    assert.strictEqual(S.cardOn(base, 'chemirat'), true);
+    assert.strictEqual(S.cardOn(S.setCard(base, 'chemirat', false), 'chemirat'), false);
+});

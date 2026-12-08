@@ -341,16 +341,26 @@ function chrClear() {
     chrRender(true);
 }
 
-function chrScrollTo(id) {
+// Place l'élément au centre de la zone visible de la frise (horizontalement et verticalement), sans animation : on attend que l'écran soit mis en page
+// (clientWidth > 0), et on fige les hauteurs des voies (qui se replient quand elles sont vides) avant de mesurer.
+function chrScrollTo(id, tries) {
     const view = chrView();
-    const el = view.querySelector('[data-id="' + id + '"]');
+    const el = view && view.querySelector('[data-id="' + id + '"]');
     if (!el) return;
+    if (!view.clientWidth || !view.clientHeight) {
+        if ((tries || 0) < 40) requestAnimationFrame(() => chrScrollTo(id, (tries || 0) + 1));
+        return;
+    }
     const ruler = view.querySelector('.chr-ruler');
-    view.scrollTo({
-        left: Math.max(0, el.offsetLeft - view.clientWidth / 3),
-        top: Math.max(0, el.getBoundingClientRect().top - view.getBoundingClientRect().top + view.scrollTop - (ruler ? ruler.offsetHeight : 0) - 40),
-        behavior: 'smooth'
-    });
+    const rulerH = ruler ? ruler.offsetHeight : 0;
+    view.scrollLeft = Math.max(0, el.offsetLeft + el.offsetWidth / 2 - view.clientWidth / 2);
+    const bodies = Array.from(view.querySelectorAll('.chr-lane-body'));
+    bodies.forEach(b => { b.style.transition = 'none'; });
+    chrUpdateIdle();
+    void view.offsetHeight;
+    const elTop = el.getBoundingClientRect().top - view.getBoundingClientRect().top + view.scrollTop;
+    view.scrollTop = Math.max(0, elTop - rulerH - (view.clientHeight - rulerH - el.offsetHeight) / 2);
+    requestAnimationFrame(() => bodies.forEach(b => { b.style.transition = ''; }));
 }
 
 function chrRenderInfo() {

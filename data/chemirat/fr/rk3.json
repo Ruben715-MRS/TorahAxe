@@ -1,0 +1,25 @@
+{
+ "id": "rk3",
+ "relire": "Traduction de TorahAxe (de l'hébreu), sans emprunt à une traduction publiée. À FAIRE RELIRE PAR UN RAV. Les doutes sont classés par gravité dans scripts/chemirat/doutes.json. Points délicats : (1) seif 1 : qui parle à qui dans « s'il a l'audace de lui dire en face » est ambigu, rendu au plus près ; renvoi au Mekor ha-'Haïm ; (2) seif 3 : la parenthèse sur l'avertissement de ne rien révéler ; (3) seif 4 : renvoi à la partie 1, règle 10, seif 6 (reprendre celui qui a médit). Les titres et les « à retenir » sont volontairement prudents.",
+ "intro": "Il y sera expliqué que l'interdit de la rekhilouth vaut aussi bien en la présence de la personne concernée qu'en son absence. Cette règle comprend 4 sections (seifim).",
+ "seifim": [
+  "Il est interdit de raconter de la rekhilouth, même si c'est une vérité complète, sans aucun mélange de mensonge, même en son absence ; et même s'il sait lui-même [de celui dont il rapporte les paroles] que celui-ci dirait cette chose aussi en sa présence, c'est aussi interdit, et c'est appelé rekhilouth. Et à plus forte raison s'il a l'audace de lui dire en face, réellement : « Toi, tu as parlé de lui », ou « tu lui as fait ceci et cela » : c'est interdit, et sa faute est beaucoup plus grande. Premièrement, parce que par là il introduit une forte haine dans le cœur de la personne concernée à ce sujet, car désormais la chose sera acceptée chez elle comme une vérité complète : elle dira certainement : « Si la chose n'était pas une vérité complète, celui-ci n'aurait pas eu l'audace de me le dire réellement en face. » Et de plus, il se fait entrer, lui et ces deux-là, à transgresser, par une telle rekhilouth, plusieurs interdits et commandements positifs explicités dans la Torah, comme je l'ai bien expliqué dans l'introduction, à l'interdit n° 14, là-bas dans le Mekor ha-'Haïm, dans la glose : voir là-bas.",
+  "Si Réouven a parlé de Chimon devant Lévi, et que Lévi est allé raconter les paroles à Chimon, il est interdit ensuite à Chimon de dire à Réouven : « Comment as-tu parlé de moi devant Lévi ? » Car par là, lui aussi transgresse l'interdit de la rekhilouth à cause de Lévi ; et même s'il ne lui mentionne pas expressément le nom de Lévi et lui dit en général : « J'ai entendu que tu as parlé de moi ainsi et ainsi », si par là Réouven comprend automatiquement qui est celui qui le lui a révélé, c'est interdit. Et à cause de nos nombreuses fautes, beaucoup de gens y trébuchent.",
+  [
+   "Et sache encore que l'on appelle aussi rekhilouth le fait de ne pas dire devant la personne concernée : par exemple celui qui dit devant son prochain : « J'ai entendu sur Réouven telle et telle chose, qu'il disait sur Chimon » ; car de telles paroles, si elles sont entendues d'homme à homme, provoquent des querelles entre Réouven qui a parlé et Untel dont on a parlé.",
+   "(Et il faut se garder de raconter une telle affaire, même s'il veut avertir son prochain de ne révéler ce récit à personne, et même s'il sait clairement qu'il tiendra sa parole, car le plus souvent, au moment du récit, on entend automatiquement du déshonneur sur Réouven ou sur Chimon, et il n'échappe pas à la catégorie du lachon hara.)",
+   "Et à plus forte raison il est interdit de lui raconter ce qu'Untel a dit de ses fils et de ses proches, car la nature de l'homme est d'en être peiné, et c'est appelé rekhilouth."
+  ],
+  "Et si son intention en racontant la chose à son prochain est de faire reprendre Réouven pour avoir dit du lachon hara sur Chimon, voir plus haut dans la partie 1, règle 10, seif 6."
+ ],
+ "jours": {
+  "1": {
+   "titre": "En sa présence ou en son absence",
+   "retenir": "La rekhilouth est interdite même en l'absence, même sur une vérité, et plus encore en face (« toi, tu as dit »). Celui qui l'a reçue ne doit pas ensuite le reprocher en dévoilant qui le lui a dit."
+  },
+  "3": {
+   "titre": "Même un simple « j'ai entendu »",
+   "retenir": "Rapporter à un tiers ce que Réouven a dit sur Chimon est aussi de la rekhilouth, de même ce qu'on a dit de ses enfants ou de ses proches. Pour faire reprendre celui qui a médit, voir la partie 1, règle 10, seif 6."
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "rk2",
+ "relire": "Traduction de TorahAxe (de l'hébreu), sans emprunt à une traduction publiée. À FAIRE RELIRE PAR UN RAV. Les doutes sont classés par gravité dans scripts/chemirat/doutes.json. Points délicats : (1) seif 2 : le cas de la parole « à deux aspects » (sens ambigu) et celui qui est querelleur (nirgan) ; (2) seif 3 : l'avis indulgent (« יש אומרים ») et le refus d'en tenir compte (Maharchal sur le Semag) ; (3) seif 4 : l'exemple de l'associé et du fiancé qui ont voulu se retirer, « ינקוט לה בלבו » (qui garde rancune, le premier associé) ; (4) références (Yiftah', Rambam Dé'ot 7:5). Les titres et les « à retenir » sont volontairement prudents.",
+ "intro": "Cette règle expose la loi de « devant trois personnes » (apei telata) à propos de la rekhilouth, et d'autres détails. Elle comprend 4 sections (seifim).",
+ "seifim": [
+  "Il est interdit de raconter de la rekhilouth, même devant une seule personne, et à plus forte raison devant plusieurs.",
+  "Même l'avak rekhilouth (ce qu'on appelle avak rekhilouth sera expliqué plus bas dans la règle 8) est aussi interdit de raconter dans tous les cas. Et même si la parole qu'il lui raconte, ce qu'Untel a dit de lui, a deux aspects (« shnei panim ») : s'il la dit de manière évidente que l'intention du premier était de le dénigrer, c'est certainement interdit dans tous les cas ; et même s'il l'interprète ainsi d'après ses paroles, de manière à ce que l'autre explication de ses paroles — que l'intention du premier n'était pas de le dénigrer — soit plus plausible, malgré cela, s'il connaît la nature de ce second, qu'il est un homme querelleur (nirgan) (c'est-à-dire qu'il juge toujours son prochain du côté défavorable, et que tout ce que son prochain fait ou dit, il dit qu'il visait seulement à s'opposer à lui par là, comme l'a écrit Rabbénou Yona dans les Chaaré Téchouva), ou qu'il y a déjà, sans cela, un peu de haine entre eux, et qu'un tel homme n'a besoin que de trouver un prétexte contre son prochain, c'est interdit dans tous les cas.",
+  "Certains disent que si quelqu'un a raconté du déshonneur sur son prochain devant trois personnes, il n'y a plus de rekhilouth si l'on vient lui répéter : « Untel a dit sur toi ceci et cela ». Et la raison est que c'est une chose destinée à être révélée finalement, car « ton ami a un ami », et celui-ci le révèle à celui-là et celui-là à un autre, jusqu'à ce qu'il le sache, et la Torah n'a pas interdit cela au titre de la rekhilouth ; seulement il faut pour cela les détails expliqués plus haut dans les lois du lachon hara, règle 2, à partir du seif 4. Mais on ne peut pas s'appuyer sur cet avis en pratique, car le Maharchal, dans son commentaire sur le Semag, a écrit que beaucoup des premiers décisionnaires (à savoir le Rambam, le Semag et les Tossafot) sont en désaccord avec cet avis et interdisent dans tous les cas, même de raconter à un autre si l'on vise à le révéler, et à plus forte raison à lui-même.",
+  "Et selon cela, si un associé a voulu se retirer de son affaire d'avec son associé, parce qu'il pensait que d'autres s'associeraient avec lui, et qu'à la fin cela n'a pas abouti (et de même, dans un cas semblable, le fiancé [qui a voulu se retirer] de son projet de mariage), il est interdit de révéler cette chose (qu'il a voulu se retirer) à son premier associé, bien que cette chose ait déjà été entendue devant trois personnes ou plus, comme nous l'avons écrit au seif 3. Car l'autre gardera certainement rancune à son associé pour cela, parce qu'il a voulu se retirer de chez lui, comme il est écrit à propos de Yiftah' (Juges 11:7) : « Pourquoi venez-vous maintenant chez moi, quand vous êtes dans la détresse ? » ; et de peur que cela soit une cause que leur association soit annulée par là, ou qu'il en ait de la peine, comme l'a écrit le Rambam (lois Dé'ot, chapitre 7, halakha 5) : « Celui qui raconte à son prochain des choses qui causent, etc., de nuire à son prochain dans son corps ou dans son argent, ou de l'affliger ou de l'effrayer, c'est du lachon hara. »"
+ ],
+ "jours": {
+  "1": {
+   "titre": "Même devant une seule personne",
+   "retenir": "La rekhilouth est interdite même devant une seule personne, et l'avak rekhilouth aussi. Même une parole à double sens ne se rapporte pas si l'autre est querelleur ou déjà hostile."
+  },
+  "3": {
+   "titre": "Un avis indulgent, que l'on ne suit pas",
+   "retenir": "Certains permettent de rapporter ce qui a été dit devant trois personnes ; mais on ne s'appuie pas sur cet avis en pratique, car beaucoup de décisionnaires l'interdisent."
+  },
+  "4": {
+   "titre": "L'associé qui voulait partir",
+   "retenir": "Même si cela a été dit devant plusieurs, on ne rapporte pas qu'un associé ou un fiancé a voulu se retirer : cela peut provoquer rancune et rupture."
+  }
+ }
+}
