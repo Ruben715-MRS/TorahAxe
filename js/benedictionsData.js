@@ -855,10 +855,10 @@
                   { label: 'Les six bénédictions (Birkhot haNéhénin)', panel: 'ben-texts' },
                   { label: 'Les bénédictions de circonstance (Chéhé\'héyanou, Birkat haRéa\'h…)', panel: 'ben-other' }
               ],
-              sources: [{ ref: 'Devarim 8:8', for: 'Ordre des Shiv\'at haMinim' }],
+              sources: [{ ref: 'Devarim 8:8', for: 'Les sept espèces' }, { ref: 'Choul\'han Arou\'h, Orah Haïm 211', for: 'Priorité entre les fruits' }],
               bullets: [
                   'Même bénédiction : on bénit sur le plus important, d\'abord les Shiv\'at haMinim, puis l\'aliment entier (shalem), puis celui qu\'on préfère (\'chaviv).',
-                  'Parmi les Shiv\'at haMinim (blé, orge, raisin, figue, grenade, olive, datte), l\'ordre suit le verset de la Torah (Devarim 8:8).',
+                  'Parmi les fruits des Shiv\'at haMinim, la priorité dépend de la proximité avec le mot « erets » dans le verset (Devarim 8:8), et non de l\'ordre de la liste : olive, datte, raisin, figue, grenade.',
                   'Entre Haets et Haadama : si l\'un est clairement préféré, on le choisit. Sinon, beaucoup d\'avis permettent de commencer par Haets.',
                   'On mange un peu de l\'aliment sur lequel on a béni avant de passer à la bénédiction suivante.'
               ] },
