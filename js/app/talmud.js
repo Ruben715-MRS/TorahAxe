@@ -753,6 +753,7 @@ function talmudLookupOpen(word, range) {
         }
         if (!found.direct.length && !found.abbr.length && !found.near.length) body.appendChild(talmudNode('p', 'tool-small', t('tools.talmud_lookup_none')));
     }
+    motionEnter(sheet);
     sheet.hidden = false;
     sheet.scrollTop = 0;
     const screen = toolEl('screen-tool-talmud');
@@ -771,7 +772,7 @@ function talmudKeepVisible(range, screen, sheet) {
 
 function talmudLookupClose() {
     const sheet = toolEl('tool-talmud-lookup');
-    if (sheet) sheet.hidden = true;
+    if (sheet && !sheet.hidden) motionLeave(sheet, () => { sheet.hidden = true; });
     const screen = toolEl('screen-tool-talmud');
     if (screen) screen.classList.remove('talmud-lookup-open');
     talmudLookupWord = null;

@@ -963,7 +963,8 @@ function genCatInit() {
 function genCatToggleMenu(force) {
     const menu = document.getElementById('gen-sheet'), toggle = document.getElementById('gen-cat-toggle');
     const open = typeof force === 'boolean' ? force : menu.classList.contains('hidden');
-    menu.classList.toggle('hidden', !open);
+    if (open) { motionEnter(menu); menu.classList.remove('hidden'); }
+    else if (!menu.classList.contains('hidden')) motionLeave(menu, () => menu.classList.add('hidden'));
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 
