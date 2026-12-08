@@ -266,6 +266,7 @@ function kevOpenSheet(kind, from) {
     // Les maîtres sans rite indiqué (patriarches, tannaïm…) ne relèvent d'aucun des trois : le total « Tous les rites » les compte.
     if (kind === 'rite') sheet.appendChild(kevNode('p', 'tool-small kev-sheet-note', t('tools.kevarim_rite_note')));
     back.appendChild(sheet);
+    motionEnter(back);
     back.hidden = false;
     document.body.classList.add('kev-sheet-open');
     const on = sheet.querySelector('.kev-opt.is-on') || sheet.querySelector('.kev-opt');
@@ -274,7 +275,7 @@ function kevOpenSheet(kind, from) {
 
 function kevCloseSheet(restoreFocus) {
     const back = toolEl('tool-kev-sheet');
-    if (back) back.hidden = true;
+    if (back && !back.hidden) motionLeave(back, () => { back.hidden = true; });
     document.body.classList.remove('kev-sheet-open');
     kevSheetKind = '';
     if (restoreFocus && kevSheetReturn && kevSheetReturn.isConnected) kevSheetReturn.focus();

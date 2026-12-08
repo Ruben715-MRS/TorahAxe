@@ -239,11 +239,15 @@ function sprCloseSheet(animate) {
 }
 
 function sprSheet(title, build) {
+    // Une feuille déjà ouverte (un autre jour de Hanouka, un autre onglet…) change de contenu sur place : pas de nouvelle montée.
+    const renew = !!sprSheetEl && sprSheetEl.isConnected && !sprSheetEl.classList.contains('is-closing');
     sprCloseSheet();
     const scrim = sprEl('div', 'sd-scrim');
     scrim.onclick = (e) => { if (e.target === scrim) sprCloseSheet(true); };
-    scrim.classList.add('is-entering');
-    scrim.addEventListener('animationend', (e) => { if (e.target === scrim) scrim.classList.remove('is-entering'); });
+    if (!renew) {
+        scrim.classList.add('is-entering');
+        scrim.addEventListener('animationend', (e) => { if (e.target === scrim) scrim.classList.remove('is-entering'); });
+    }
     const sheet = sprEl('div', 'sd-sheet');
     sheet.setAttribute('role', 'dialog');
     sheet.setAttribute('aria-modal', 'true');

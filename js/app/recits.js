@@ -474,6 +474,7 @@ function recitOpenFiche(id, opener) {
     title.id = 'recit-fiche-title';
     body.appendChild(title);
     recitAppendParagraphs(body, f.texte, 'recit-fiche-text');
+    motionEnter(box);
     box.classList.remove('hidden');
     document.getElementById('recit-fiche-close').focus();
 }
@@ -488,13 +489,14 @@ function recitZoomFigure(src, legende, opener) {
     img.alt = legende;
     body.appendChild(img);
     box.classList.add('is-zoom');
+    motionEnter(box);
     box.classList.remove('hidden');
     document.getElementById('recit-fiche-close').focus();
 }
 
 function recitCloseFiche() {
-    document.getElementById('recit-fiche').classList.remove('is-zoom');
-    document.getElementById('recit-fiche').classList.add('hidden');
+    const box = document.getElementById('recit-fiche');
+    if (!box.classList.contains('hidden')) motionLeave(box, () => { box.classList.remove('is-zoom'); box.classList.add('hidden'); });
     if (recitFicheOpener && recitFicheOpener.isConnected) recitFicheOpener.focus();
     recitFicheOpener = null;
 }

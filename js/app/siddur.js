@@ -630,11 +630,15 @@ function sdCloseSheet(animate) {
 }
 
 function sdSheet(title, build) {
+    // Une feuille déjà ouverte (un autre jour de Hanouka, un autre onglet…) change de contenu sur place : pas de nouvelle montée.
+    const renew = !!sdSheetEl && sdSheetEl.isConnected && !sdSheetEl.classList.contains('is-closing');
     sdCloseSheet();
     const scrim = sdEl('div', 'sd-scrim');
     scrim.onclick = (e) => { if (e.target === scrim) sdCloseSheet(true); };
-    scrim.classList.add('is-entering');
-    scrim.addEventListener('animationend', (e) => { if (e.target === scrim) scrim.classList.remove('is-entering'); });
+    if (!renew) {
+        scrim.classList.add('is-entering');
+        scrim.addEventListener('animationend', (e) => { if (e.target === scrim) scrim.classList.remove('is-entering'); });
+    }
     const sheet = sdEl('div', 'sd-sheet');
     sheet.setAttribute('role', 'dialog');
     sheet.setAttribute('aria-modal', 'true');

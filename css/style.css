@@ -19644,3 +19644,43 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .game-all-btn[aria-pressed="true"] { color: var(--primary-blue); font-weight: 800; text-decoration: none; }
 .game-all-btn[aria-pressed="true"]::before { content: "✓ "; }
 :root[data-theme="dark"] .game-all-btn[aria-pressed="true"] { color: #8fb8e8; }
+
+/* ==========================================================================
+   PANNEAUX — les feuilles du bas montent à l'ouverture et redescendent à la fermeture (js/app/motion.js : motionLeave / motionEnter)
+   L'ouverture est du CSS pur : passer de masqué à visible lance l'animation, et un panneau déjà ouvert dont le contenu change ne la rejoue pas.
+   La fermeture pose `is-leaving` le temps de la descente. Les feuilles du Siddour sont dans css/siddur.css.
+   ========================================================================== */
+@keyframes motionSheetUp { from { transform: translateY(100%); } }
+@keyframes motionSheetDown { to { transform: translateY(100%); } }
+@keyframes motionSheetUpC { from { transform: translate(-50%, 100%); } }
+@keyframes motionSheetDownC { to { transform: translate(-50%, 100%); } }
+@keyframes motionVeilIn { from { background-color: transparent; } }
+@keyframes motionVeilOut { to { background-color: transparent; } }
+@keyframes motionFadeOut { to { opacity: 0; } }
+@keyframes motionModalOut { to { opacity: 0; transform: translateY(18px) scale(0.97); } }
+
+.is-leaving { pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+    /* Ouverture */
+    .reader-sheet:not([hidden]) .reader-sheet-backdrop { animation: motionVeilIn 0.22s ease-out backwards; }
+    .reader-sheet:not([hidden]) .reader-sheet-panel { animation: motionSheetUp 0.28s cubic-bezier(0.22, 0.8, 0.3, 1) backwards; }
+    .kev-sheet-back:not([hidden]) { animation: motionVeilIn 0.22s ease-out backwards; }
+    .kev-sheet { animation: motionSheetUp 0.28s cubic-bezier(0.22, 0.8, 0.3, 1) backwards; }
+    .gen-sheet:not(.hidden) { animation: motionVeilIn 0.22s ease-out backwards; }
+    .gen-sheet:not(.hidden) .gen-sheet-card { animation: motionSheetUp 0.28s cubic-bezier(0.22, 0.8, 0.3, 1) backwards; }
+    .path-sheet:not(.hidden), .talmud-lookup:not([hidden]) { animation: motionSheetUpC 0.28s cubic-bezier(0.22, 0.8, 0.3, 1) backwards; }
+    .recit-fiche:not(.hidden) .recit-fiche-backdrop { animation: motionVeilIn 0.22s ease-out backwards; }
+    .recit-fiche:not(.hidden) .recit-fiche-sheet { animation: motionModalIn 0.24s var(--ease-out, ease-out) backwards; }
+    /* Fermeture */
+    .reader-sheet.is-leaving .reader-sheet-backdrop { animation: motionVeilOut 0.2s ease-in forwards; }
+    .reader-sheet.is-leaving .reader-sheet-panel { animation: motionSheetDown 0.2s ease-in forwards; }
+    .kev-sheet-back.is-leaving { animation: motionVeilOut 0.2s ease-in forwards; }
+    .kev-sheet-back.is-leaving .kev-sheet { animation: motionSheetDown 0.2s ease-in forwards; }
+    .gen-sheet.is-leaving { animation: motionVeilOut 0.2s ease-in forwards; }
+    .gen-sheet.is-leaving .gen-sheet-card { animation: motionSheetDown 0.2s ease-in forwards; }
+    .path-sheet.is-leaving, .talmud-lookup.is-leaving { animation: motionSheetDownC 0.2s ease-in forwards; }
+    .recit-fiche.is-leaving .recit-fiche-backdrop { animation: motionVeilOut 0.2s ease-in forwards; }
+    .recit-fiche.is-leaving .recit-fiche-sheet { animation: motionModalOut 0.2s ease-in forwards; }
+    .modal-overlay.is-leaving { animation: motionFadeOut 0.2s ease-in forwards; }
+    .modal-overlay.is-leaving .modal-content { animation: motionModalOut 0.2s ease-in forwards; }
+}
