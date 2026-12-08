@@ -3795,6 +3795,15 @@ function sdRenderSection(section) {
             i = mt.to + 1;
             continue;
         }
+        // Minha : « Celui qui veut jeûner à titre individuel le lendemain… » (la formule, puis l'usage du verset du prénom) : « selon le cas » (l'application ne sait pas
+        // si l'on jeûne demain), donc replié, jusqu'au « Yihyou leratzon » de clôture.
+        if (out === box && !byHeader[i] && /^הרוצה להתענות תענית יחיד/.test(bares[i])) {
+            let kF = i;
+            while (kF + 1 < trees.length && !byHeader[kF + 1] && !/^יהיו לרצון/.test(bares[kF + 1])) kF++;
+            out.appendChild(sdVarBlock([], 'Jeûne individuel demain', SiddurCore.plain(trees.slice(i + 1, kF + 1)), host => sdAppendSegs(host, i, kF, bares, byHeader, seg), 'fold-unknown'));
+            i = kF + 1;
+            continue;
+        }
         // Birkat haMazon : les trois ajouts d'oubli (« Agrée-nous », « Yaalé véyavo », les deux) ne servent qu'en cas d'oubli : repliés, « pas aujourd'hui ».
         const forgot = section.id === 'birkat-hamazon' && i + 1 < trees.length && !byHeader[i] && /^אם (בשבת )?שכח/.test(bares[i]) && !/^אם/.test(bares[i + 1]) ? SD_BH_FORGOT.find(f => f.re.test(bares[i])) : null;
         if (forgot) {
