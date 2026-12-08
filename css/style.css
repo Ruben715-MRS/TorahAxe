@@ -19815,3 +19815,10 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
     .modal-overlay.is-leaving { animation: motionFadeOut 0.2s ease-in forwards; }
     .modal-overlay.is-leaving .modal-content { animation: motionModalOut 0.2s ease-in forwards; }
 }
+
+/* « Haut de l'écran » (js/app/scroll-top.js) : pastille flottante au bas de l'écran, même style que le bouton flottant du Siddour. */
+.scroll-top-btn { position: fixed; z-index: 55; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 10px 18px; border: 0; border-radius: 99px; background: var(--primary-blue, #1d3566); color: #fff; font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28); cursor: pointer; }
+.scroll-top-btn.hidden { display: none; }
+:root[data-theme="dark"] .scroll-top-btn { background: #2a5db0; }
+.scroll-top-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.scroll-top-btn:focus-visible { outline: 3px solid var(--favorite-yellow, #d4a017); outline-offset: 2px; }

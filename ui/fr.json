@@ -2297,6 +2297,7 @@
     "result_lost": "{title} : {year} · pas trouvé"
   },
   "tools": {
+    "scroll_top": "Haut de l'écran",
     "title": "Atelier",
     "subtitle": "Convertisseurs, calendriers, repères et cartes pour les cours d'histoire.",
     "measures_title": "Poids et mesures bibliques",
