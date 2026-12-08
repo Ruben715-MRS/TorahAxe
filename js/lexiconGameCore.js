@@ -25,7 +25,7 @@
 //  - fr-he   : « comment dit-on … en hébreu ? » (une traduction, quatre mots hébreux) ;
 //  - root    : « quelle est la racine de ce mot ? » (quatre racines de trois lettres), pour les mots dérivés dont la racine a une famille ;
 //  - value   : « quelle est la valeur de ce mot en guématria ? » (quatre nombres), pour les mots de quatre lettres au plus.
-// Un réglage « rouleau » met toutes les questions en lettres sans voyelles. Le niveau « courants » (378 mots) se débloque quand 80 % des
+// Un réglage « rouleau » met toutes les questions en lettres sans voyelles. Le niveau « courants » (335 mots) se débloque quand 80 % des
 // mots très fréquents sont maîtrisés.
 //
 // Pas d'ambiguïté : deux mots qui partagent une traduction (« homme » pour אִישׁ et אָדָם, « avec », « moi ») ne sont jamais

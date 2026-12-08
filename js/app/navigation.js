@@ -40,6 +40,7 @@ function showScreen(screenId, direction) {
         void target.offsetWidth; // force le reflow pour rejouer l'animation
         target.classList.add(direction === 'forward' ? 'screen-slide-forward' : 'screen-slide-back');
     }
+    if (typeof scrollTopRefresh === 'function') scrollTopRefresh();     // « Haut de l'écran » : masqué sur l'écran qu'on vient d'ouvrir (js/app/scroll-top.js)
 }
 
 // Retour d'un jeu vers l'écran d'où on l'a ouvert (l'accueil, ou l'outil dictionnaire dont il est issu).

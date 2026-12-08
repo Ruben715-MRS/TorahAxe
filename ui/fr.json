@@ -2297,6 +2297,7 @@
     "result_lost": "{title} : {year} · pas trouvé"
   },
   "tools": {
+    "scroll_top": "Haut de l'écran",
     "title": "Atelier",
     "subtitle": "Convertisseurs, calendriers, repères et cartes pour les cours d'histoire.",
     "measures_title": "Poids et mesures bibliques",
@@ -2768,6 +2769,9 @@
     "sd_note_purim": "Pourim : Al hanissim",
     "sd_note_tishaBav": "Ticha BéAv",
     "sd_note_fast": "Jeûne public : Anénou, Sélihot",
+    "sd_note_noTefillin": "Sans téfilin",
+    "sd_note_tefillinMinha": "Téfilin à Minha",
+    "sd_note_withTefillin": "Avec téfilin",
     "sd_note_noTachanun": "Sans Tahanoun",
     "sd_note_tachanun": "Avec Tahanoun",
     "sd_note_tachanunMorning": "Tahanoun le matin",

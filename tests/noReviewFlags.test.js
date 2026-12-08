@@ -42,3 +42,12 @@ test('les données affichées par un écran : pas de relecture en attente (les n
     assert.ok(!FLAG.test(clean(chrono.sources)));
     assert.ok(typeof chrono.relire === 'string' && chrono.relire.length > 0, 'la note du développeur reste dans les données');
 });
+
+test('les écrans n\'affichent jamais « non vérifié(e) » : l\'état de vérification reste dans le code et les données cachées', () => {
+    const NON_VERIFIE = /non v[ée]rifi[ée]e?s?/i;
+    const files = fs.readdirSync(path.join(root, 'js/app')).filter(f => /\.js$/.test(f)).map(f => path.join('js/app', f));
+    const bad = files.filter(f => NON_VERIFIE.test(withoutComments(fs.readFileSync(path.join(root, f), 'utf8'))));
+    assert.deepStrictEqual(bad, []);
+    const ui = strings(JSON.parse(fs.readFileSync(path.join(root, 'ui/fr.json'), 'utf8')), []).filter(s => NON_VERIFIE.test(s));
+    assert.deepStrictEqual(ui.map(s => s.slice(0, 120)), []);
+});

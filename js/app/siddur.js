@@ -922,7 +922,17 @@ function sdDayNoteLabels(ctx, base) {
     const fete = SiddurCore.yomTovFestival(ctx) ? [t(short ? 'tools.sd_note_yt_short' : 'tools.sd_note_yt')] : [];
     // Le 9 Av, le titre de l'office le dit déjà (« Chaharit de Ticha BéAv », sdCurrentService) : pas d'étiquette en plus.
     const titled = id => !(id === 'tishaBav' && !ctx.flags.shabbat);
-    return fete.concat(SiddurCore.notesFor(ctx).filter(id => id !== 'shabbat' && id !== 'yomTov' && SD_SEASON_NOTES.indexOf(id) < 0 && noTachanun(id) && titled(id))
+    // Pas de téfilin le Chabbat, à Yom Tov ni à 'Hol haMoed : pastille à Chaharit et à Minha (jamais à Arvit : on n'en met pas la nuit, elle y serait du bruit).
+    // Choix de Ruben : « Sans téfilin » est affiché à tout le monde, y compris à 'Hol haMoed, bien que l'usage des séfarades diffère (ils en mettent souvent). **À relire par un rav.**
+    // Le 9 Av : pas de téfilin le matin, on les met à Minha (« Téfilin à Minha » à Chaharit, « Avec téfilin » à Minha).
+    // Le profil « Femme » ne voit pas ces pastilles : elle ne met pas de téfilin (même test que home.js ; sans profil choisi, elles restent affichées).
+    const woman = typeof profileGender === 'function' && profileGender() === 'f';
+    const f = ctx.flags;
+    const morningOrAfternoon = base === 'chacharit' || base === 'minha';
+    const tefillinKey = f.tishaBav && !f.shabbat ? (base === 'chacharit' ? 'tefillinMinha' : base === 'minha' ? 'withTefillin' : null)
+        : morningOrAfternoon && (f.shabbat || f.yomTov || f.ch) ? 'noTefillin' : null;
+    const tefillin = tefillinKey && !woman ? [t('tools.sd_note_' + tefillinKey)] : [];
+    return fete.concat(tefillin, SiddurCore.notesFor(ctx).filter(id => id !== 'shabbat' && id !== 'yomTov' && SD_SEASON_NOTES.indexOf(id) < 0 && noTachanun(id) && titled(id))
         .map(dayNote).map(id => id === 'omer' ? t('tools.sd_note_omer', { n: ctx.omer }) : t(noteKey(id))));
 }
 

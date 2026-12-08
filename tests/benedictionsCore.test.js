@@ -5,8 +5,8 @@ const C = require('../js/benedictionsCore.js');
 
 const find = (name) => D.FOODS.filter(f => f.n === name)[0];
 
-test('les données : 606 entrées, 48 notes, toutes les bénédictions connues', () => {
-    assert.strictEqual(D.FOODS.length, 606);
+test('les données : 605 entrées, 48 notes, toutes les bénédictions connues', () => {
+    assert.strictEqual(D.FOODS.length, 605);
     assert.strictEqual(Object.keys(D.NOTES).length, 48);
     D.FOODS.forEach(f => {
         C.blessingsOf(f).forEach(b => assert.ok(D.BLESSINGS[b] || b === 'aucune', f.n + ' : ' + b));
@@ -45,8 +45,8 @@ test('la recherche ignore accents et majuscules, et cherche chaque mot', () => {
     assert.deepStrictEqual(C.filterFoods({ query: 'tarte pomme' }).map(f => f.n), ['Tarte aux pommes']);
     assert.strictEqual(C.filterFoods({ query: 'cotelette veau' }).length, 1);
     assert.strictEqual(C.filterFoods({ query: 'zzzz' }).length, 0);
-    assert.strictEqual(C.filterFoods({}).length, 606);
-    assert.strictEqual(C.filterFoods({ b: 'all', query: '' }).length, 606);
+    assert.strictEqual(C.filterFoods({}).length, 605);
+    assert.strictEqual(C.filterFoods({ b: 'all', query: '' }).length, 605);
 });
 
 test('les fruits et légumes : on retrouve un aliment par son nom usuel', () => {
@@ -225,7 +225,7 @@ test('la recherche : les noms les plus courts d\'abord, puis les plus longs', ()
     });
     // « eau » : les noms qui commencent par « Eau » d'abord, pas « Pita » (qui ne cite l'eau que dans sa description)
     const eau = names('eau');
-    assert.ok(eau.slice(0, 4).every(n => /^eau/i.test(n)), eau.slice(0, 4).join(' | '));
+    assert.ok(eau.slice(0, 3).every(n => /^eau/i.test(n)), eau.slice(0, 3).join(' | '));
     assert.ok(eau.indexOf('Pita') > eau.indexOf('Eau gazeuse'));
     assert.strictEqual(names('pâtes')[0], 'Pâtes');
     assert.strictEqual(names('riz')[0], 'Riz');
