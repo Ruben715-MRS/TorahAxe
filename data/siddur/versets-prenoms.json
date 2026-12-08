@@ -1,6 +1,6 @@
 {
 "v": 1,
-"source": "Liste « Versets pour les prénoms » (Siddour, éd. Kehot), versets de la Bible (domaine public), traduction du Rabbinat 1899. Isaïe 41:27 (« Richon letsion », pour Réouven) ajouté à la liste.",
+"source": "Liste « Versets pour les prénoms » (Siddour, éd. Kehot), versets de la Bible (domaine public), traduction du Rabbinat 1899. Isaïe 41:27 (« Richon letsion », pour Réouven) ajouté à la liste. Les versets marqués « autre choix » sont des alternatives tirées d'une liste de prénoms et de versets fournie par Ruben.",
 "verses": [
 {
 "id": "psa118-25",
@@ -12,6 +12,16 @@
 "ex": [
 "Assa (אסא)"
 ]
+},
+{
+"id": "psa42-5",
+"f": "א",
+"l": "ג",
+"ref": "Psaumes 42:5",
+"he": "אֵלֶּה אֶזְכְּרָה וְאֶשְׁפְּכָה עָלַי נַפְשִׁי כִּי אֶעֱבֹר בַּסָּךְ אֶדַּדֵּם עַד־בֵּית אֱלֹהִים בְּקוֹל־רִנָּה וְתוֹדָה הָמוֹן חוֹגֵג׃",
+"fr": "Mon âme se fond au dedans de moi, quand je me rappelle le temps où je m’avançais au milieu de rangs pressés, marchant en procession avec eux vers la maison de Dieu, au bruit des chants et des actions de grâce d’une foule en fête.",
+"alt": true,
+"ex": []
 },
 {
 "id": "psa45-18",
@@ -33,6 +43,20 @@
 "ref": "Psaumes 41:2",
 "he": "אַשְׁרֵי מַשְׂכִּיל אֶל־דָּל בְּיוֹם רָעָה יְמַלְּטֵהוּ יְהוָה׃",
 "fr": "Heureux celui qui s’intéresse au pauvre! Au jour de la calamité, l’Éternel le sauvera.",
+"ex": [
+"Arié (אריה)",
+"Elkana (אלקנה)",
+"Ayala (איילה)"
+]
+},
+{
+"id": "psa119-1",
+"f": "א",
+"l": "ה",
+"ref": "Psaumes 119:1",
+"he": "אַשְׁרֵי תְמִימֵי־דָרֶךְ הַהֹלְכִים בְּתוֹרַת יְהוָה׃",
+"fr": "Heureux ceux dont la voie est intègre, qui suivent la Loi de l’Éternel!",
+"alt": true,
 "ex": [
 "Arié (אריה)",
 "Elkana (אלקנה)",
@@ -88,12 +112,40 @@
 ]
 },
 {
+"id": "psa69-7",
+"f": "א",
+"l": "ל",
+"ref": "Psaumes 69:7",
+"he": "אַל־יֵבֹשׁוּ בִי קֹוֶיךָ אֲדֹנָי יְהוִה צְבָאוֹת אַל־יִכָּלְמוּ בִי מְבַקְשֶׁיךָ אֱלֹהֵי יִשְׂרָאֵל׃",
+"fr": "Qu’ils n’aient pas à rougir à cause de moi, ceux qui espèrent en toi, Seigneur, Éternel-Cebaot! Qu’ils ne soient pas couverts de confusion à mon sujet, ceux qui te recherchent, Dieu d’Israël!",
+"alt": true,
+"ex": [
+"Avigaïl (אביגיל)",
+"Avital (אביטל)",
+"Ariel (אריאל)"
+]
+},
+{
 "id": "esd9-7",
 "f": "א",
 "l": "מ",
 "ref": "Néhémie 9:7",
 "he": "אַתָּה־הוּא יְהוָה הָאֱלֹהִים אֲשֶׁר בָּחַרְתָּ בְּאַבְרָם וְהוֹצֵאתוֹ מֵאוּר כַּשְׂדִּים וְשַׂמְתָּ שְּׁמוֹ אַבְרָהָם׃",
 "fr": "C’est toi, Éternel, Dieu, qui élus Abram, qui le fis sortir d’Our-Kasdîm et le dénommas Abraham.",
+"ex": [
+"Avraham (אברהם)",
+"Avram (אברם)",
+"Adam (אדם)"
+]
+},
+{
+"id": "pro25-21",
+"f": "א",
+"l": "מ",
+"ref": "Proverbes 25:21",
+"he": "אִם־רָעֵב שֹׂנַאֲךָ הַאֲכִלֵהוּ לָחֶם וְאִם־צָמֵא הַשְׁקֵהוּ מָיִם׃",
+"fr": "Si ton ennemi a faim, donne lui à manger; s’il a soif, donne-lui à boire;",
+"alt": true,
 "ex": [
 "Avraham (אברהם)",
 "Avram (אברם)",
@@ -126,6 +178,42 @@
 ]
 },
 {
+"id": "pro3-7",
+"f": "א",
+"l": "ע",
+"ref": "Proverbes 3:7",
+"he": "אַל־תְּהִי חָכָם בְּעֵינֶיךָ יְרָא אֶת־יְהוָה וְסוּר מֵרָע׃",
+"fr": "Ne te prends pas pour un sage: crains l’Éternel et fuis le mal;",
+"alt": true,
+"ex": [
+"Elicheva (אלישבע)",
+"Elicha (אלישע)"
+]
+},
+{
+"id": "psa85-12",
+"f": "א",
+"l": "פ",
+"ref": "Psaumes 85:12",
+"he": "אֱמֶת מֵאֶרֶץ תִּצְמָח וְצֶדֶק מִשָּׁמַיִם נִשְׁקָף׃",
+"fr": "La fidélité va germer du sein de la terre, et la justice briller du haut des cieux.",
+"alt": true,
+"ex": [
+"Elissaf (אליסף)",
+"Assaf (אסף)"
+]
+},
+{
+"id": "gen9-13",
+"f": "א",
+"l": "צ",
+"ref": "Genèse 9:13",
+"he": "אֶת־קַשְׁתִּי נָתַתִּי בֶּעָנָן וְהָיְתָה לְאוֹת בְּרִית בֵּינִי וּבֵין הָאָרֶץ׃",
+"fr": "J’ai placé mon arc dans la nue et il deviendra un signe d’alliance entre moi et la terre.",
+"alt": true,
+"ex": []
+},
+{
 "id": "psa105-9",
 "f": "א",
 "l": "ק",
@@ -148,6 +236,34 @@
 ]
 },
 {
+"id": "psa137-4",
+"f": "א",
+"l": "ר",
+"ref": "Psaumes 137:4",
+"he": "אֵיךְ נָשִׁיר אֶת־שִׁיר־יְהוָה עַל אַדְמַת נֵכָר׃",
+"fr": "Comment chanterions-nous l’hymne de l’Éternel en terre étrangère?",
+"alt": true,
+"ex": [
+"Avigdor (אביגדור)",
+"Eléazar (אלעזר)",
+"Eliézer (אליעזר)"
+]
+},
+{
+"id": "psa106-3",
+"f": "א",
+"l": "ת",
+"ref": "Psaumes 106:3",
+"he": "אַשְׁרֵי שֹׁמְרֵי מִשְׁפָּט עֹשֵׂה צְדָקָה בְכָל־עֵת׃",
+"fr": "Heureux ceux qui respectent le droit, pratiquent la justice en tout temps!",
+"alt": true,
+"ex": [
+"Orit (אורית)",
+"Efrat (אפרת)",
+"Eilat (אילת)"
+]
+},
+{
 "id": "psa115-10",
 "f": "ב",
 "l": "א",
@@ -165,6 +281,34 @@
 "ref": "Psaumes 105:45",
 "he": "בַּעֲבוּר יִשְׁמְרוּ חֻקָּיו וְתוֹרֹתָיו יִנְצֹרוּ הַלְלוּ־יָהּ׃",
 "fr": "afin qu’ils observassent ses statuts et respectassent ses lois. Alléluia!",
+"ex": [
+"Bérakha (ברכה)",
+"Batya (בתיה)",
+"Bella (בלה)"
+]
+},
+{
+"id": "psa37-3",
+"f": "ב",
+"l": "ה",
+"ref": "Psaumes 37:3",
+"he": "בְּטַח בַּיהוָה וַעֲשֵׂה־טוֹב שְׁכָן־אֶרֶץ וּרְעֵה אֱמוּנָה׃",
+"fr": "Aie confiance en l’Éternel et agis bien; ainsi tu habiteras le pays en cultivant la loyauté.",
+"alt": true,
+"ex": [
+"Bérakha (ברכה)",
+"Batya (בתיה)",
+"Bella (בלה)"
+]
+},
+{
+"id": "pro13-1",
+"f": "ב",
+"l": "ה",
+"ref": "Proverbes 13:1",
+"he": "בֵּן חָכָם מוּסַר אָב וְלֵץ לֹא־שָׁמַע גְּעָרָה׃",
+"fr": "L’enfant sage suit la morale de son père; mais le libertin n’écoute aucun reproche.",
+"alt": true,
 "ex": [
 "Bérakha (ברכה)",
 "Batya (בתיה)",
@@ -230,6 +374,18 @@
 ]
 },
 {
+"id": "pro8-15",
+"f": "ב",
+"l": "ק",
+"ref": "Proverbes 8:15",
+"he": "בִּי מְלָכִים יִמְלֹכוּ וְרוֹזְנִים יְחֹקְקוּ צֶדֶק׃",
+"fr": "Par moi règnent les rois, et les princes fondent des lois de justice.",
+"alt": true,
+"ex": [
+"Barak (ברק)"
+]
+},
+{
 "id": "psa45-10",
 "f": "ב",
 "l": "ר",
@@ -266,6 +422,30 @@
 ]
 },
 {
+"id": "pro23-24",
+"f": "ג",
+"l": "ו",
+"ref": "Proverbes 23:24",
+"he": "גִּיל יָגִיל אֲבִי צַדִּיק וְיוֹלֵד חָכָם יִשְׂמַח־בּוֹ׃",
+"fr": "Le père d’un juste est au comble de la joie; qui a donné naissance à un sage est heureux.",
+"alt": true,
+"ex": []
+},
+{
+"id": "psa119-24",
+"f": "ג",
+"l": "י",
+"ref": "Psaumes 119:24",
+"he": "גַּם־עֵדֹתֶיךָ שַׁעֲשֻׁעָי אַנְשֵׁי עֲצָתִי׃",
+"fr": "Oui, tes témoignages sont mes délices, mes meilleurs conseillers.",
+"alt": true,
+"ex": [
+"Gabi (גבי)",
+"Gari (גרי)",
+"Gadi (גדי)"
+]
+},
+{
 "id": "psa71-22",
 "f": "ג",
 "l": "ל",
@@ -285,6 +465,18 @@
 "ref": "Psaumes 111:2",
 "he": "גְּדֹלִים מַעֲשֵׂי יְהוָה דְּרוּשִׁים לְכָל־חֶפְצֵיהֶם׃",
 "fr": "Grandes sont les œuvres de l’Éternel, digne objet d’études pour tous ceux qui s’y complaisent.",
+"ex": [
+"Guerchom (גרשום)"
+]
+},
+{
+"id": "can4-12",
+"f": "ג",
+"l": "מ",
+"ref": "Cantique des Cantiques 4:12",
+"he": "גַּן נָעוּל אֲחֹתִי כַלָּה גַּל נָעוּל מַעְיָן חָתוּם׃",
+"fr": "C’est un jardin clos que ma sœur, ma fiancée, une source fermée, une fontaine scellée;",
+"alt": true,
 "ex": [
 "Guerchom (גרשום)"
 ]
@@ -331,6 +523,20 @@
 "ref": "Proverbes 12:25",
 "he": "דְּאָגָה בְלֶב־אִישׁ יַשְׁחֶנָּה וְדָבָר טוֹב יְשַׂמְּחֶנָּה׃",
 "fr": "Le souci abat le cœur de l’homme; mais une bonne parole y ramène la joie.",
+"ex": [
+"Dvora (דבורה)",
+"Dina (דינה)",
+"Dana (דנה)"
+]
+},
+{
+"id": "can5-10",
+"f": "ד",
+"l": "ה",
+"ref": "Cantique des Cantiques 5:10",
+"he": "דּוֹדִי צַח וְאָדוֹם דָּגוּל מֵרְבָבָה׃",
+"fr": "Mon amant est blanc et vermeil, distingué entre dix mille.",
+"alt": true,
 "ex": [
 "Dvora (דבורה)",
 "Dina (דינה)",
@@ -410,6 +616,19 @@
 ]
 },
 {
+"id": "psa150-5",
+"f": "ה",
+"l": "ה",
+"ref": "Psaumes 150:5",
+"he": "הַלְלוּהוּ בְצִלְצְלֵי־שָׁמַע הַלְלוּהוּ בְּצִלְצְלֵי תְרוּעָה׃",
+"fr": "Louez-le avec les cymbales sonores, louez-le avec les cymbales retentissantes.",
+"alt": true,
+"ex": [
+"Hila (הילה)",
+"Hala (הלה)"
+]
+},
+{
 "id": "psa119-38",
 "f": "ה",
 "l": "כ",
@@ -429,6 +648,18 @@
 "Hillel (הלל)",
 "Herzl (הרצל)",
 "Hilel (הילל)"
+]
+},
+{
+"id": "psa19-2",
+"f": "ה",
+"l": "ע",
+"ref": "Psaumes 19:2",
+"he": "הַשָּׁמַיִם מְסַפְּרִים כְּבוֹד־אֵל וּמַעֲשֵׂה יָדָיו מַגִּיד הָרָקִיעַ׃",
+"fr": "Les cieux racontent la gloire de Dieu, et le firmament proclame l’œuvre de ses mains.",
+"alt": true,
+"ex": [
+"Hocha'ya (הושע)"
 ]
 },
 {
@@ -494,6 +725,18 @@
 ]
 },
 {
+"id": "psa118-20",
+"f": "ז",
+"l": "ו",
+"ref": "Psaumes 118:20",
+"he": "זֶה־הַשַּׁעַר לַיהוָה צַדִּיקִים יָבֹאוּ בוֹ׃",
+"fr": "Voici la porte de l’Éternel, les justes la franchiront!",
+"alt": true,
+"ex": [
+"Ziv (זיו)"
+]
+},
+{
 "id": "psa143-5",
 "f": "ז",
 "l": "ח",
@@ -537,6 +780,16 @@
 ]
 },
 {
+"id": "gen49-12",
+"f": "ח",
+"l": "ב",
+"ref": "Genèse 49:12",
+"he": "חַכְלִילִי עֵינַיִם מִיָּיִן וּלְבֶן־שִׁנַּיִם מֵחָלָב׃",
+"fr": "les yeux seront pétillants de vin et les dents toutes blanches de lait.",
+"alt": true,
+"ex": []
+},
+{
 "id": "psa37-15",
 "f": "ח",
 "l": "ה",
@@ -547,6 +800,60 @@
 "Hava (חוה)",
 "Haya (חיה)",
 "Hanna (חנה)"
+]
+},
+{
+"id": "pro22-6",
+"f": "ח",
+"l": "ה",
+"ref": "Proverbes 22:6",
+"he": "חֲנֹךְ לַנַּעַר עַל־פִּי דַרְכּוֹ גַּם כִּי־יַזְקִין לֹא־יָסוּר מִמֶּנָּה׃",
+"fr": "Donne au jeune homme de bonnes habitudes dès le début de sa carrière; même avancé en âge, il ne s’en écartera point.",
+"alt": true,
+"ex": [
+"Hava (חוה)",
+"Haya (חיה)",
+"Hanna (חנה)"
+]
+},
+{
+"id": "pro31-17",
+"f": "ח",
+"l": "ה",
+"ref": "Proverbes 31:17",
+"he": "חָגְרָה בְעוֹז מָתְנֶיהָ וַתְּאַמֵּץ זְרֹעוֹתֶיהָ׃",
+"fr": "Elle ceint de force ses reins et arme ses bras de vigueur.",
+"alt": true,
+"ex": [
+"Hava (חוה)",
+"Haya (חיה)",
+"Hanna (חנה)"
+]
+},
+{
+"id": "lam3-24",
+"f": "ח",
+"l": "ו",
+"ref": "Lamentations 3:24",
+"he": "חֶלְקִי יְהוָה אָמְרָה נַפְשִׁי עַל־כֵּן אוֹחִיל לוֹ׃",
+"fr": "\"L’Éternel est mon lot, dit mon âme, aussi espéré-je en lui.\"",
+"alt": true,
+"ex": [
+"Hizkiyahou (חזקיהו)"
+]
+},
+{
+"id": "psa16-6",
+"f": "ח",
+"l": "י",
+"ref": "Psaumes 16:6",
+"he": "חֲבָלִים נָפְלוּ־לִי בַּנְּעִמִים אַף־נַחֲלָת שָׁפְרָה עָלָי׃",
+"fr": "un héritage m’est échu en des lieux de délices; oui, mon patrimoine me plaît tout à fait.",
+"alt": true,
+"ex": [
+"Haggaï (חגי)",
+"Honi (חוני)",
+"Hali (חלי)"
 ]
 },
 {
@@ -580,6 +887,43 @@
 "fr": "Un ange du Seigneur est posté près de ceux qui le craignent, et les fait échapper au danger.",
 "ex": [
 "Haïm (חיים)"
+]
+},
+{
+"id": "sam25-16",
+"f": "ח",
+"l": "נ",
+"ref": "Samuel I 25:16",
+"he": "חוֹמָה הָיוּ עָלֵינוּ גַּם־לַיְלָה גַּם־יוֹמָם כָּל־יְמֵי הֱיוֹתֵנוּ עִמָּם רֹעִים הַצֹּאן׃",
+"fr": "Ils nous ont servi de rempart la nuit comme le jour, tant que nous avons été avec eux, paissant le bétail.",
+"alt": true,
+"ex": [
+"Hanan (חנן)",
+"Hen (חן)",
+"Hazan (חזן)"
+]
+},
+{
+"id": "pro13-24",
+"f": "ח",
+"l": "ר",
+"ref": "Proverbes 13:24",
+"he": "חוֹשֵׂךְ שִׁבְטוֹ שׂוֹנֵא בְנוֹ וְאֹהֲבוֹ שִׁחֲרוֹ מוּסָר׃",
+"fr": "Ménager les coups de verge, c’est haïr son enfant; mais avoir soin de le corriger, c’est l’aimer.",
+"alt": true,
+"ex": []
+},
+{
+"id": "deu18-8",
+"f": "ח",
+"l": "ת",
+"ref": "Deutéronome 18:8",
+"he": "חֵלֶק כְּחֵלֶק יֹאכֵלוּ לְבַד מִמְכָּרָיו עַל־הָאָבוֹת׃",
+"fr": "Il jouira d’une portion égale à la leur, indépendamment de ses ventes sur les biens paternels.",
+"alt": true,
+"ex": [
+"Hagit (חגית)",
+"Hanit (חנית)"
 ]
 },
 {
@@ -638,6 +982,18 @@
 ]
 },
 {
+"id": "psa104-5",
+"f": "י",
+"l": "ד",
+"ref": "Psaumes 104:5",
+"he": "יָסַד־אֶרֶץ עַל־מְכוֹנֶיהָ בַּל־תִּמּוֹט עוֹלָם וָעֶד׃",
+"fr": "Tu as fondé la terre sur ses colonnes d’appui, pour qu’elle ne chancelle jamais.",
+"alt": true,
+"ex": [
+"Yokheved (יוכבד)"
+]
+},
+{
 "id": "psa120-2",
 "f": "י",
 "l": "ה",
@@ -651,12 +1007,39 @@
 ]
 },
 {
+"id": "pro3-15",
+"f": "י",
+"l": "ה",
+"ref": "Proverbes 3:15",
+"he": "יְקָרָה הִיא מִפְּנִינִים וְכָל־חֲפָצֶיךָ לֹא יִשְׁווּ־בָהּ׃",
+"fr": "Elle est plus précieuse que les perles, tes plus chers trésors ne la valent point.",
+"alt": true,
+"ex": [
+"Yehouda (יהודה)",
+"Yona (יונה)",
+"Yafa (יפה)"
+]
+},
+{
 "id": "psa19-10",
 "f": "י",
 "l": "ו",
 "ref": "Psaumes 19:10",
 "he": "יִרְאַת יְהוָה טְהוֹרָה עוֹמֶדֶת לָעַד מִשְׁפְּטֵי־יְהוָה אֱמֶת צָדְקוּ יַחְדָּו׃",
 "fr": "La crainte de l’Éternel est pure: elle subsiste à jamais. Les jugements de l’Éternel sont vérité: ils sont parfaits tous ensemble;",
+"ex": [
+"Yéchayahou (ישעיהו)",
+"Yirmiyahou (ירמיהו)"
+]
+},
+{
+"id": "psa24-5",
+"f": "י",
+"l": "ו",
+"ref": "Psaumes 24:5",
+"he": "יִשָּׂא בְרָכָה מֵאֵת יְהוָה וּצְדָקָה מֵאֱלֹהֵי יִשְׁעוֹ׃",
+"fr": "celui-là obtiendra la bénédiction de l'Éternel, la bienveillance du Dieu de son salut.",
+"alt": true,
 "ex": [
 "Yéchayahou (ישעיהו)",
 "Yirmiyahou (ירמיהו)"
@@ -722,6 +1105,20 @@
 ]
 },
 {
+"id": "can1-2",
+"f": "י",
+"l": "נ",
+"ref": "Cantique des Cantiques 1:2",
+"he": "יִשָּׁקֵנִי מִנְּשִׁיקוֹת פִּיהוּ כִּי־טוֹבִים דֹּדֶיךָ מִיָּיִן׃",
+"fr": "Qu’il me prodigue les baisers de sa bouche! Car tes caresses sont plus délicieuses que le vin.",
+"alt": true,
+"ex": [
+"Yonatan (יהונתן)",
+"Yossifon (יוסיפון)",
+"Yaron (ירון)"
+]
+},
+{
 "id": "psa72-13",
 "f": "י",
 "l": "ע",
@@ -774,6 +1171,34 @@
 "Yaïr (יאיר)",
 "Yizhar (יזהר)",
 "Yair (יעיר)"
+]
+},
+{
+"id": "psa135-13",
+"f": "י",
+"l": "ר",
+"ref": "Psaumes 135:13",
+"he": "יְהוָה שִׁמְךָ לְעוֹלָם יְהוָה זִכְרְךָ לְדֹר־וָדֹר׃",
+"fr": "Éternel, ton nom dure à jamais, Éternel, ta gloire d’âge en âge.",
+"alt": true,
+"ex": [
+"Yaïr (יאיר)",
+"Yizhar (יזהר)",
+"Yair (יעיר)"
+]
+},
+{
+"id": "psa130-7",
+"f": "י",
+"l": "ת",
+"ref": "Psaumes 130:7",
+"he": "יַחֵל יִשְׂרָאֵל אֶל־יְהוָה כִּי־עִם־יְהוָה הַחֶסֶד וְהַרְבֵּה עִמּוֹ פְדוּת׃",
+"fr": "Qu’Israël mette son attente en l’Éternel, car chez l’Éternel domine la grâce et abonde le salut.",
+"alt": true,
+"ex": [
+"Yéfet (יפת)",
+"Yehoudit (יהודית)",
+"Yifat (יפעת)"
 ]
 },
 {
@@ -871,6 +1296,18 @@
 ]
 },
 {
+"id": "psa92-3",
+"f": "ל",
+"l": "ת",
+"ref": "Psaumes 92:3",
+"he": "לְהַגִּיד בַּבֹּקֶר חַסְדֶּךָ וֶאֱמוּנָתְךָ בַּלֵּילוֹת׃",
+"fr": "d’annoncer, dès le matin, ta bonté, et ta bienveillance pendant les nuits,",
+"alt": true,
+"ex": [
+"Liat (ליאת)"
+]
+},
+{
 "id": "psa147-4",
 "f": "מ",
 "l": "א",
@@ -880,6 +1317,16 @@
 "ex": [
 "Marta (מרתא)"
 ]
+},
+{
+"id": "psa34-13",
+"f": "מ",
+"l": "ב",
+"ref": "Psaumes 34:13",
+"he": "מִי־הָאִישׁ הֶחָפֵץ חַיִּים אֹהֵב יָמִים לִרְאוֹת טוֹב׃",
+"fr": "Quel est l’homme qui souhaite la vie, qui aime de longs jours pour goûter le bonheur?",
+"alt": true,
+"ex": []
 },
 {
 "id": "psa30-1",
@@ -904,6 +1351,20 @@
 ]
 },
 {
+"id": "pro31-22",
+"f": "מ",
+"l": "ה",
+"ref": "Proverbes 31:22",
+"he": "מַרְבַדִּים עָשְׂתָה־לָּהּ שֵׁשׁ וְאַרְגָּמָן לְבוּשָׁהּ׃",
+"fr": "Elle se brode des tapis. Lin fin et pourpre forment ses vêtements.",
+"alt": true,
+"ex": [
+"Moché (משה)",
+"Ménaché (מנשה)",
+"Mikha (מיכה)"
+]
+},
+{
 "id": "can5-9",
 "f": "מ",
 "l": "ו",
@@ -915,12 +1376,37 @@
 ]
 },
 {
+"id": "psa24-3",
+"f": "מ",
+"l": "ו",
+"ref": "Psaumes 24:3",
+"he": "מִי־יַעֲלֶה בְהַר־יְהוָה וּמִי־יָקוּם בִּמְקוֹם קָדְשׁוֹ׃",
+"fr": "Qui s'élèvera sur la montagne du Seigneur? Qui se tiendra dans sa sainte résidence?",
+"alt": true,
+"ex": [
+"Matityahou (מתתיהו)"
+]
+},
+{
 "id": "gen10-11",
 "f": "מ",
 "l": "ח",
 "ref": "Genèse 10:11",
 "he": "מִן־הָאָרֶץ הַהִוא יָצָא אַשּׁוּר וַיִּבֶן אֶת־נִינְוֵה וְאֶת־רְחֹבֹת עִיר וְאֶת־כָּלַח׃",
 "fr": "De cette contrée il s’en alla en Assur, où il bâtit Ninive, Rehoboth Ir et Kélah;",
+"ex": [
+"Manoah (מנוח)",
+"Machia (משיח)"
+]
+},
+{
+"id": "pro15-4",
+"f": "מ",
+"l": "ח",
+"ref": "Proverbes 15:4",
+"he": "מַרְפֵּא לָשׁוֹן עֵץ חַיִּים וְסֶלֶף בָּהּ שֶׁבֶר בְּרוּחַ׃",
+"fr": "Une langue bienveillante est comme un arbre de vie; mais perfide, elle brise le cœur.",
+"alt": true,
 "ex": [
 "Manoah (מנוח)",
 "Machia (משיח)"
@@ -1012,6 +1498,34 @@
 ]
 },
 {
+"id": "psa34-14",
+"f": "נ",
+"l": "ה",
+"ref": "Psaumes 34:14",
+"he": "נְצֹר לְשׁוֹנְךָ מֵרָע וּשְׂפָתֶיךָ מִדַּבֵּר מִרְמָה׃",
+"fr": "Préserve ta langue du mal, et tes lèvres des discours perfides;",
+"alt": true,
+"ex": [
+"Noa (נועה)",
+"Néhémie (נחמיה)",
+"Nériya (נריה)"
+]
+},
+{
+"id": "psa119-111",
+"f": "נ",
+"l": "ה",
+"ref": "Psaumes 119:111",
+"he": "נָחַלְתִּי עֵדְוֺתֶיךָ לְעוֹלָם כִּי־שְׂשׂוֹן לִבִּי הֵמָּה׃",
+"fr": "Je reste pour toujours en possession de tes vérités, car elles sont la joie de mon cœur.",
+"alt": true,
+"ex": [
+"Noa (נועה)",
+"Néhémie (נחמיה)",
+"Nériya (נריה)"
+]
+},
+{
 "id": "jos17-10",
 "f": "נ",
 "l": "ח",
@@ -1029,6 +1543,20 @@
 "ref": "Psaumes 108:2",
 "he": "נָכוֹן לִבִּי אֱלֹהִים אָשִׁירָה וַאֲזַמְּרָה אַף־כְּבוֹדִי׃",
 "fr": "Mon cœur reste ferme, ô Dieu! Je puis chanter, célébrer tes louanges; c’est là mon honneur.",
+"ex": [
+"Naftali (נפתלי)",
+"Noémi (נעמי)",
+"Nehoraï (נהוראי)"
+]
+},
+{
+"id": "psa119-105",
+"f": "נ",
+"l": "י",
+"ref": "Psaumes 119:105",
+"he": "נֵר־לְרַגְלִי דְבָרֶךָ וְאוֹר לִנְתִיבָתִי׃",
+"fr": "Ta parole est un flambeau qui éclaire mes pas, une lumière qui rayonne sur ma route.",
+"alt": true,
 "ex": [
 "Naftali (נפתלי)",
 "Noémi (נעמי)",
@@ -1060,12 +1588,40 @@
 ]
 },
 {
+"id": "isa40-1",
+"f": "נ",
+"l": "מ",
+"ref": "Isaïe 40:1",
+"he": "נַחֲמוּ נַחֲמוּ עַמִּי יֹאמַר אֱלֹהֵיכֶם׃",
+"fr": "Consolez, consolez mon peuple, dit votre Dieu.",
+"alt": true,
+"ex": [
+"Nahoum (נחום)",
+"Noam (נעם)",
+"Nissim (נסים)"
+]
+},
+{
 "id": "psa46-5",
 "f": "נ",
 "l": "נ",
 "ref": "Psaumes 46:5",
 "he": "נָהָר פְּלָגָיו יְשַׂמְּחוּ עִיר־אֱלֹהִים קְדֹשׁ מִשְׁכְּנֵי עֶלְיוֹן׃",
 "fr": "Le fleuve…! Ses ondes réjouissent la ville de Dieu, demeure sainte du Très-Haut.",
+"ex": [
+"Nahman (נחמן)",
+"Natan (נתן)",
+"Nahchon (נחשון)"
+]
+},
+{
+"id": "pro20-27",
+"f": "נ",
+"l": "נ",
+"ref": "Proverbes 20:27",
+"he": "נֵר יְהוָה נִשְׁמַת אָדָם חֹפֵשׂ כָּל־חַדְרֵי־בָטֶן׃",
+"fr": "L’âme de l’homme est un flambeau divin, qui promène ses lueurs dans les replis du cœur.",
+"alt": true,
 "ex": [
 "Nahman (נחמן)",
 "Natan (נתן)",
@@ -1148,6 +1704,32 @@
 ]
 },
 {
+"id": "exo15-2",
+"f": "ע",
+"l": "ו",
+"ref": "Exode 15:2",
+"he": "עָזִּי וְזִמְרָת יָהּ וַיְהִי־לִי לִישׁוּעָה זֶה אֵלִי וְאַנְוֵהוּ אֱלֹהֵי אָבִי וַאֲרֹמְמֶנְהוּ׃",
+"fr": "Il est ma force et ma gloire, l’Éternel! Je lui dois mon salut. Voilà mon Dieu, je lui rends hommage; le Dieu de mon père et je le glorifie.",
+"alt": true,
+"ex": [
+"Ido (עידו)"
+]
+},
+{
+"id": "psa119-124",
+"f": "ע",
+"l": "י",
+"ref": "Psaumes 119:124",
+"he": "עֲשֵׂה עִם־עַבְדְּךָ כְחַסְדֶּךָ וְחֻקֶּיךָ לַמְּדֵנִי׃",
+"fr": "Traite ton serviteur selon ta grâce, et enseigne-moi tes préceptes.",
+"alt": true,
+"ex": [
+"Adi (עדי)",
+"Amihaï (עמיחי)",
+"Illaï (עילי)"
+]
+},
+{
 "id": "job10-7",
 "f": "ע",
 "l": "ל",
@@ -1161,12 +1743,38 @@
 ]
 },
 {
+"id": "isa8-10",
+"f": "ע",
+"l": "ל",
+"ref": "Isaïe 8:10",
+"he": "עֻצוּ עֵצָה וְתֻפָר דַּבְּרוּ דָבָר וְלֹא יָקוּם כִּי עִמָּנוּ אֵל׃",
+"fr": "Concertez des plans: ils échoueront; annoncez des résolutions: elles ne tiendront pas. Car l’Éternel est avec nous.",
+"alt": true,
+"ex": [
+"Ouziel (עוזיאל)",
+"Emmanuel (עמנואל)",
+"Adiel (עדיאל)"
+]
+},
+{
 "id": "psa18-26",
 "f": "ע",
 "l": "מ",
 "ref": "Psaumes 18:26",
 "he": "עִם־חָסִיד תִּתְחַסָּד עִם־גְּבַר תָּמִים תִּתַּמָּם׃",
 "fr": "Tu te montres aimant pour qui t’aime, loyal envers l’homme loyal,",
+"ex": [
+"Amram (עמרם)"
+]
+},
+{
+"id": "psa119-122",
+"f": "ע",
+"l": "מ",
+"ref": "Psaumes 119:122",
+"he": "עֲרֹב עַבְדְּךָ לְטוֹב אַל־יַעַשְׁקֻנִי זֵדִים׃",
+"fr": "Interviens pour le bonheur de ton serviteur, que des arrogants ne m’accablent point.",
+"alt": true,
 "ex": [
 "Amram (עמרם)"
 ]
@@ -1190,6 +1798,20 @@
 "ref": "Job 5:9",
 "he": "עֹשֶׂה גְדֹלוֹת וְאֵין חֵקֶר נִפְלָאוֹת עַד־אֵין מִסְפָּר׃",
 "fr": "Il accomplit de grandes choses en nombre infini, des merveilles qui ne peuvent se compter.",
+"ex": [
+"Omer (עומר)",
+"Ofer (עופר)",
+"Ezer (עוזר)"
+]
+},
+{
+"id": "pro3-18",
+"f": "ע",
+"l": "ר",
+"ref": "Proverbes 3:18",
+"he": "עֵץ־חַיִּים הִיא לַמַּחֲזִיקִים בָּהּ וְתֹמְכֶיהָ מְאֻשָּׁר׃",
+"fr": "Elle est un arbre de vie pour ceux qui s’en rendent maîtres: s’y attacher, c’est s’assurer la félicité.",
+"alt": true,
 "ex": [
 "Omer (עומר)",
 "Ofer (עופר)",
@@ -1265,6 +1887,18 @@
 "Tsipora (צפורה)",
 "Tsefania (צפניה)",
 "Tsviya (צבייה)"
+]
+},
+{
+"id": "psa85-14",
+"f": "צ",
+"l": "ו",
+"ref": "Psaumes 85:14",
+"he": "צֶדֶק לְפָנָיו יְהַלֵּךְ וְיָשֵׂם לְדֶרֶךְ פְּעָמָיו׃",
+"fr": "La justice marche au-devant de lui, et trace la route devant ses pas.",
+"alt": true,
+"ex": [
+"Tsidkiyahou (צדקיהו)"
 ]
 },
 {
@@ -1379,6 +2013,20 @@
 ]
 },
 {
+"id": "pro4-7",
+"f": "ר",
+"l": "ה",
+"ref": "Proverbes 4:7",
+"he": "רֵאשִׁית חָכְמָה קְנֵה חָכְמָה וּבְכָל־קִנְיָנְךָ קְנֵה בִינָה׃",
+"fr": "Le principe de la sagesse, c’est d’acquérir la sagesse; au prix de tous tes biens, rends-toi possesseur de la raison.",
+"alt": true,
+"ex": [
+"Rivka (רבקה)",
+"Révivah (רביבה)",
+"Rafaela (רפאלה)"
+]
+},
+{
 "id": "deu32-39",
 "f": "ר",
 "l": "ל",
@@ -1442,6 +2090,19 @@
 ]
 },
 {
+"id": "pro11-18",
+"f": "ר",
+"l": "ת",
+"ref": "Proverbes 11:18",
+"he": "רָשָׁע עֹשֶׂה פְעֻלַּת־שָׁקֶר וְזֹרֵעַ צְדָקָה שֶׂכֶר אֱמֶת׃",
+"fr": "Le méchant fait une œuvre vaine; mais qui sème la justice récolte une vraie récompense.",
+"alt": true,
+"ex": [
+"Routh (רות)",
+"Ronit (רונית)"
+]
+},
+{
 "id": "psa86-4",
 "f": "ש",
 "l": "א",
@@ -1466,12 +2127,38 @@
 ]
 },
 {
+"id": "psa134-2",
+"f": "ש",
+"l": "ה",
+"ref": "Psaumes 134:2",
+"he": "שְׂאוּ־יְדֵכֶם קֹדֶשׁ וּבָרֲכוּ אֶת־יְהוָה׃",
+"fr": "Elevez vos mains vers le sanctuaire et bénissez le Seigneur.",
+"alt": true,
+"ex": [
+"Chlomo (שלמה)",
+"Sarah (שרה)",
+"Chochana (שושנה)"
+]
+},
+{
 "id": "psa65-3",
 "f": "ש",
 "l": "ו",
 "ref": "Psaumes 65:3",
 "he": "שֹׁמֵעַ תְּפִלָּה עָדֶיךָ כָּל־בָּשָׂר יָבֹאוּ׃",
 "fr": "Tu entends les prières: toute créature se présente devant toi.",
+"ex": [
+"Chilo (שילו)"
+]
+},
+{
+"id": "qoh11-1",
+"f": "ש",
+"l": "ו",
+"ref": "Ecclésiaste 11:1",
+"he": "שַׁלַּח לַחְמְךָ עַל־פְּנֵי הַמָּיִם כִּי־בְרֹב הַיָּמִים תִּמְצָאֶנּוּ׃",
+"fr": "Répands ton pain sur la surface des eaux, car à la longue tu le retrouveras.",
+"alt": true,
 "ex": [
 "Chilo (שילו)"
 ]
@@ -1494,6 +2181,20 @@
 "ref": "Psaumes 31:7",
 "he": "שָׂנֵאתִי הַשֹּׁמְרִים הַבְלֵי־שָׁוְא וַאֲנִי אֶל־יְהוָה בָּטָחְתִּי׃",
 "fr": "Je hais ceux qui s’attachent à de vaines idoles; pour moi, je mets ma confiance en l’Éternel.",
+"ex": [
+"Chaï (שי)",
+"Chelli (שלי)",
+"Chimeï (שמעי)"
+]
+},
+{
+"id": "psa19-13",
+"f": "ש",
+"l": "י",
+"ref": "Psaumes 19:13",
+"he": "שְׁגִיאוֹת מִי־יָבִין מִנִּסְתָּרוֹת נַקֵּנִי׃",
+"fr": "Qui peut se rendre compte des faux pas? Laisse-moi indemne des [fautes] cachées!...",
+"alt": true,
 "ex": [
 "Chaï (שי)",
 "Chelli (שלי)",
@@ -1530,6 +2231,20 @@
 "ref": "Psaumes 48:14",
 "he": "שִׁיתוּ לִבְּכֶם לְחֵילָה פַּסְּגוּ אַרְמְנוֹתֶיהָ לְמַעַן תְּסַפְּרוּ לְדוֹר אַחֲרוֹן׃",
 "fr": "Fixez votre attention sur ses remparts, admirez ses palais, pour que vous puissiez raconter aux générations futures",
+"ex": [
+"Chimon (שמעון)",
+"Charon (שרון)",
+"Chimchon (שמשון)"
+]
+},
+{
+"id": "psa147-12",
+"f": "ש",
+"l": "נ",
+"ref": "Psaumes 147:12",
+"he": "שַׁבְּחִי יְרוּשָׁלִַם אֶת־יְהוָה הַלְלִי אֱלֹהַיִךְ צִיּוֹן׃",
+"fr": "Célèbre, ô Jérusalem, l’Éternel, glorifie ton Dieu, ô Sion!",
+"alt": true,
 "ex": [
 "Chimon (שמעון)",
 "Charon (שרון)",
@@ -1576,6 +2291,20 @@
 ]
 },
 {
+"id": "pro31-31",
+"f": "ת",
+"l": "ה",
+"ref": "Proverbes 31:31",
+"he": "תְּנוּ־לָהּ מִפְּרִי יָדֶיהָ וִיהַלְלוּהָ בַשְּׁעָרִים מַעֲשֶׂיהָ׃",
+"fr": "Rendez-lui hommage pour le fruit de ses mains, et qu’aux Portes ses œuvres disent son éloge!",
+"alt": true,
+"ex": [
+"Téhila (תהילה)",
+"Tikva (תקוה)",
+"Tirtsa (תרצה)"
+]
+},
+{
 "id": "psa31-5",
 "f": "ת",
 "l": "י",
@@ -1609,6 +2338,33 @@
 "Tamar (תמר)",
 "Tomer (תומר)",
 "Tamir (תמיר)"
+]
+},
+{
+"id": "psa104-20",
+"f": "ת",
+"l": "ר",
+"ref": "Psaumes 104:20",
+"he": "תָּשֶׁת־חֹשֶׁךְ וִיהִי לָיְלָה בּוֹ־תִרְמֹשׂ כָּל־חַיְתוֹ־יָעַר׃",
+"fr": "Tu amènes les ténèbres, et c’est la nuit, la nuit, où circulent tous les hôtes de la forêt.",
+"alt": true,
+"ex": [
+"Tamar (תמר)",
+"Tomer (תומר)",
+"Tamir (תמיר)"
+]
+},
+{
+"id": "dou3-1",
+"f": "ת",
+"l": "ת",
+"ref": "Habacuc 3:1",
+"he": "תְּפִלָּה לַחֲבַקּוּק הַנָּבִיא עַל שִׁגְיֹנוֹת׃",
+"fr": "Prière du prophète Habacuc, sur le mode des Chighionot;",
+"alt": true,
+"ex": [
+"Tékhélet (תכלת)",
+"Tiferet (תפארת)"
 ]
 }
 ]
