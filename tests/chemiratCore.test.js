@@ -120,3 +120,51 @@ test('problems : trou, doublon, seif manquant, règle inconnue, traduit sans tit
     assert.deepStrictEqual(C.positions('x', plan, cal), []);
     assert.deepStrictEqual(C.positions(heb(5787, 'Tishri', 1), null, cal), []);
 });
+
+test('chunk : un paragraphe court reste d\'un seul tenant, un long est coupé en phrases sans perdre un mot', () => {
+    assert.deepStrictEqual(C.chunk('Une phrase courte.'), ['Une phrase courte.']);
+    assert.deepStrictEqual(C.chunk(''), []);
+    const long = 'Il est interdit de raconter sur son prochain une chose qui l\'humilierait, même si c\'est vrai. '.repeat(12).trim();
+    const parts = C.chunk(long);
+    assert.ok(parts.length > 1 && parts.every(p => p.length < 700), 'plusieurs paragraphes de longueur raisonnable');
+    assert.strictEqual(parts.join(' '), long);
+});
+
+test('chunk : jamais au milieu d\'une parenthèse ou d\'une citation courte, ni après « D. »', () => {
+    const t = 'Il a dit : « Je le sais. Tu le sais aussi. » Et il a continué à parler pendant longtemps de cette affaire sans fin, ' +
+        'qui touche à la loi (voir plus haut : seif 2. Et là-bas aussi). Que D. nous garde de tout cela. ' +
+        'Une autre phrase assez longue pour atteindre la cible de découpage et la dépasser largement, avec des mots, encore des mots, toujours des mots. ' +
+        'Et enfin une dernière phrase qui termine ce long paragraphe de test avec assez de texte pour qu\'on le coupe en deux.';
+    const parts = C.chunk(t, 150, 40);
+    assert.ok(parts.length >= 2);
+    assert.strictEqual(parts.join(' '), t);
+    parts.forEach(p => {
+        assert.strictEqual((p.match(/\(/g) || []).length, (p.match(/\)/g) || []).length, 'parenthèses équilibrées : ' + p);
+        assert.strictEqual((p.match(/«/g) || []).length, (p.match(/»/g) || []).length, 'guillemets équilibrés : ' + p);
+        assert.ok(!/ D\.$/.test(p) && !/^ne plaise/.test(p), 'pas de coupure après « D. »');
+    });
+});
+
+test('chunk : sur tout le texte traduit, rien ne se perd et rien ne reste en mur de texte', () => {
+    let longest = 0;
+    fs.readdirSync(path.join(dir, 'fr')).forEach(f => {
+        read('fr/' + f).seifim.forEach(s => [].concat(s).forEach(par => {
+            const parts = C.chunk(par);
+            assert.strictEqual(parts.join(' '), par.replace(/\s+/g, ' ').trim(), f);
+            parts.forEach(p => { longest = Math.max(longest, p.length); });
+        }));
+    });
+    assert.ok(longest < 1500, 'le plus long paragraphe de lecture fait ' + longest + ' caractères');
+});
+
+test('upcoming : hors cycle, le prochain départ (1er Nissan, puis 1er Tishri)', () => {
+    const f = heb(5787, 'Adar', 10);
+    assert.deepStrictEqual(at(f), [], 'hors cycle');
+    const n = C.upcoming(f, plan, cal);
+    assert.strictEqual(n.cycle, 2);
+    assert.strictEqual(n.start, heb(5787, 'Nisan', 1));
+    const m = C.upcoming(heb(5787, 'Elul', 5), plan, cal);
+    assert.strictEqual(m.cycle, 1);
+    assert.strictEqual(m.start, heb(5788, 'Tishri', 1));
+    assert.strictEqual(C.upcoming(NaN, plan, cal), null);
+});

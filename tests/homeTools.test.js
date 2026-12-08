@@ -20,7 +20,7 @@ const sections = [...layout.matchAll(/as: '(\w+)', ids: (\[[^\]]*\])/g)].map(m =
 const entryLine = (id) => home.split('\n').find(l => new RegExp('^\\s*' + id + ': \\{').test(l));
 
 test('Étude et Explorer : les sections attendues', () => {
-    assert.deepStrictEqual(sections.map(s => s.as), ['texts', 'games', 'games', 'games', 'games', 'mini']);
+    assert.deepStrictEqual(sections.map(s => s.as), ['texts', 'games', 'games', 'games', 'games', 'games', 'mini']);   // les quatre textes, « Chaque jour » ('Hafets 'Haïm), puis les trois rayons d'Étude et d'Explorer
     const all = sections.flatMap(s => s.ids);
     assert.strictEqual(new Set(all).size, all.length, 'un outil en double');
     all.forEach(id => assert.ok(entryLine(id), id + ' : absent de HOME_ENTRIES'));
@@ -72,4 +72,17 @@ test('« Reprendre » : les quatre lecteurs notent ce qu\'on lit', () => {
         const src = fs.readFileSync(path.join(root, 'js', 'app', f + '.js'), 'utf8');
         assert.match(src, /homeStudyMark\(\{ tool: '\w+'/, f + ' : pas de homeStudyMark');
     });
+});
+
+test('« Chaque jour » : le \'Hafets \'Haïm est dans Étude, entre les quatre textes et la langue des textes', () => {
+    const etude = layout.slice(0, layout.indexOf('    explorer: ['));
+    const order = [...etude.matchAll(/title: '([^']+)'/g)].map(m => m[1]);
+    assert.deepStrictEqual(order, ['Reprendre', 'Les quatre textes', 'Chaque jour', 'Langue des textes', 'Repères']);
+    assert.match(etude, /title: 'Chaque jour', as: 'games', ids: \['chemirat'\]/);
+});
+
+test('la carte du \'Hafets \'Haïm : légende du jour, et placée sous la mitsva dans Aujourd\'hui, pas dans le volet', () => {
+    assert.match(entryLine('chemirat'), /exLive: \(\) =>/);
+    assert.match(home, /if \(chemCard\) \{\s*study\.appendChild\(chemCard\);/);
+    assert.ok(!/secondRow\.push\(chemCard\)/.test(home), 'la carte ne doit plus être rangée dans « Les autres études du jour »');
 });

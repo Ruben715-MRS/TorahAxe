@@ -630,11 +630,15 @@ function sdCloseSheet(animate) {
 }
 
 function sdSheet(title, build) {
+    // Une feuille déjà ouverte (un autre jour de Hanouka, un autre onglet…) change de contenu sur place : pas de nouvelle montée.
+    const renew = !!sdSheetEl && sdSheetEl.isConnected && !sdSheetEl.classList.contains('is-closing');
     sdCloseSheet();
     const scrim = sdEl('div', 'sd-scrim');
     scrim.onclick = (e) => { if (e.target === scrim) sdCloseSheet(true); };
-    scrim.classList.add('is-entering');
-    scrim.addEventListener('animationend', (e) => { if (e.target === scrim) scrim.classList.remove('is-entering'); });
+    if (!renew) {
+        scrim.classList.add('is-entering');
+        scrim.addEventListener('animationend', (e) => { if (e.target === scrim) scrim.classList.remove('is-entering'); });
+    }
     const sheet = sdEl('div', 'sd-sheet');
     sheet.setAttribute('role', 'dialog');
     sheet.setAttribute('aria-modal', 'true');
@@ -3793,6 +3797,15 @@ function sdRenderSection(section) {
             mt.pre.forEach(p => out.appendChild(sdVarBlock([], p.label, SiddurCore.plain(trees.slice(p.from, p.to + 1)), host => sdAppendSegs(host, p.from, p.to, bares, byHeader, seg, tahan), p.state)));
             out.appendChild(sdVarBlock([], mt.label, SiddurCore.plain(trees.slice(mt.from, mt.to + 1)), host => sdAppendSegs(host, mt.from, mt.to, bares, byHeader, seg, tahan), mt.state));
             i = mt.to + 1;
+            continue;
+        }
+        // Minha : « Celui qui veut jeûner à titre individuel le lendemain… » (la consigne puis la formule) : « selon le cas » (l'application ne sait pas
+        // si l'on jeûne demain), donc replié. La note sur le verset du prénom, elle, reste permanente : elle sort du bloc.
+        if (out === box && !byHeader[i] && /^הרוצה להתענות תענית יחיד/.test(bares[i])) {
+            let kF = i;
+            while (kF + 1 < trees.length && !byHeader[kF + 1] && !/^(יהיו לרצון|נוהגים לומר כאן פסוק)/.test(bares[kF + 1])) kF++;
+            out.appendChild(sdVarBlock([], 'Jeûne individuel demain', SiddurCore.plain(trees.slice(i + 1, kF + 1)), host => sdAppendSegs(host, i, kF, bares, byHeader, seg), 'fold-unknown'));
+            i = kF + 1;
             continue;
         }
         // Birkat haMazon : les trois ajouts d'oubli (« Agrée-nous », « Yaalé véyavo », les deux) ne servent qu'en cas d'oubli : repliés, « pas aujourd'hui ».
