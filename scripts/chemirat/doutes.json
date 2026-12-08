@@ -873,6 +873,41 @@
    "gravite": 3,
    "sujet": "Renvois",
    "doute": "Renvois à la partie 1 (règle 1, seif 8 ; règle 5, seif 7) repris tels quels."
+  },
+  {
+   "klal": "rk2",
+   "seif": "3",
+   "gravite": 1,
+   "sujet": "Avis indulgent écarté",
+   "doute": "« יש אומרים » : permission de rapporter ce qui a été dit devant trois personnes, écartée en pratique (Maharchal sur le Semag) : à vérifier que le rendu ne laisse pas croire que c'est permis."
+  },
+  {
+   "klal": "rk2",
+   "seif": "2",
+   "gravite": 1,
+   "sujet": "Parole à double sens",
+   "doute": "Cas d'une parole qui a deux explications et d'un auditeur querelleur (nirgan) ou déjà hostile : « מוציא זה מלשונו » rendu « en déduit [le sens] de son langage »."
+  },
+  {
+   "klal": "rk2",
+   "seif": "4",
+   "gravite": 2,
+   "sujet": "Associé ou fiancé qui voulait se retirer",
+   "doute": "« ינקוט לה בלבו על שותפו » : le sujet (le premier associé) est explicité pour la clarté."
+  },
+  {
+   "klal": "rk2",
+   "seif": "4",
+   "gravite": 3,
+   "sujet": "Références",
+   "doute": "Yiftah' (Juges 11:7) et Rambam Dé'ot 7:5 repris tels quels."
+  },
+  {
+   "klal": "rk2",
+   "seif": "2",
+   "gravite": 3,
+   "sujet": "« נרגן »",
+   "doute": "Rendu « querelleur (nirgan) »."
   }
  ]
 }
