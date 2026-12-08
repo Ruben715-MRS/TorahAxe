@@ -985,6 +985,90 @@
    "gravite": 3,
    "sujet": "Entendre de deux bouches",
    "doute": "Le raisonnement (la chose est mieux acceptée venant de deux) est rendu littéralement."
+  },
+  {
+   "klal": "rk5",
+   "seif": "2",
+   "gravite": 1,
+   "sujet": "Permission d'écouter pour se garder",
+   "doute": "Permission d'écouter d'emblée quand la chose peut concerner l'auditeur à l'avenir (dommage corporel ou financier), et distinction écouter / accepter / se méfier (lachouch) ; renvoi à la partie 1, règle 6 pour « s'acquitter envers le Ciel » : traduit tel quel, sans résumer les conditions."
+  },
+  {
+   "klal": "rk5",
+   "seif": "3",
+   "gravite": 1,
+   "sujet": "S'informer auprès des gens",
+   "doute": "Permission d'enquêter auprès des gens sur des « indices manifestes » (דברים הנכרים) de volonté de nuire : rendu littéralement ; le texte ne précise pas les limites de l'enquête."
+  },
+  {
+   "klal": "rk5",
+   "seif": "4",
+   "gravite": 1,
+   "sujet": "Se méfier sans croire ni agir",
+   "doute": "« Interdit de lui faire quelque acte, dommage ou honte » et « tenu de lui faire tout le bien » : rendu littéralement, sans nuancer ; la limite de la méfiance (se garder à l'avenir seulement) est reprise telle quelle."
+  },
+  {
+   "klal": "rk5",
+   "seif": "7",
+   "gravite": 1,
+   "sujet": "Réparation de l'acceptation",
+   "doute": "Réparer en chassant la chose du cœur, en pensant que le conteur a pu ajouter ou retrancher, en acceptant pour l'avenir et en se confessant : rendu au plus près ; la condition finale « s'il n'a pas encore raconté la chose à d'autres » est reprise telle quelle."
+  },
+  {
+   "klal": "rk5",
+   "seif": "1",
+   "gravite": 2,
+   "sujet": "« והמקבלו יותר מן האומרו »",
+   "doute": "Phrase elliptique : rendue « et celui qui l'accepte, plus que celui qui le dit », sans compléter le verbe (atteint ? puni ?)."
+  },
+  {
+   "klal": "rk5",
+   "seif": "4",
+   "gravite": 2,
+   "sujet": "« ולא לפטור את עצמו ... מהנדון »",
+   "doute": "Syntaxe difficile : rendu « ne pas se dispenser, à cause de la rekhilouth, de ce qu'il doit à la personne concernée »."
+  },
+  {
+   "klal": "rk5",
+   "seif": "6",
+   "gravite": 2,
+   "sujet": "Renvoi « כלל ו' סג בהערה »",
+   "doute": "L'abréviation hébraïque « סג » n'est pas claire (peut-être « section 3 ») : rendu « règle 6, seif 3, dans la note », hypothèse à vérifier."
+  },
+  {
+   "klal": "rk5",
+   "seif": "6",
+   "gravite": 2,
+   "sujet": "« נשתרבב ... לעוולה » et « נקט לה בלבו »",
+   "doute": "Rendus « a été naturellement comptée contre lui comme une injustice » et « il l'a gardé dans son cœur contre lui » ; nuance de rancune à vérifier."
+  },
+  {
+   "klal": "rk5",
+   "seif": "2",
+   "gravite": 2,
+   "sujet": "« לצאת ידי שמים »",
+   "doute": "Rendu « s'acquitter envers le Ciel » ; la sanction ou le niveau d'obligation n'est pas précisé."
+  },
+  {
+   "klal": "rk5",
+   "seif": "1",
+   "gravite": 3,
+   "sujet": "Doèg, Nov, Chaoul et les chiens",
+   "doute": "Parenthèse sur Doèg, Nov et Chaoul, et citation sur les chiens (Pesa'him) : rendues littéralement."
+  },
+  {
+   "klal": "rk5",
+   "seif": "5",
+   "gravite": 3,
+   "sujet": "« קצרה היריעה מהכילם »",
+   "doute": "Expression idiomatique (« la feuille est trop courte ») : rendue « la page serait trop courte pour les contenir »."
+  },
+  {
+   "klal": "rk5",
+   "seif": "7",
+   "gravite": 3,
+   "sujet": "« בנגון אחר »",
+   "doute": "Rendu « sur un autre ton »."
   }
  ]
 }

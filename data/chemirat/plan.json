@@ -1222,7 +1222,9 @@
    "seifim": [
     1,
     1
-   ]
+   ],
+   "titre": "Accepter la rekhilouth",
+   "traduit": true
   },
   {
    "n": 112,
@@ -1230,7 +1232,9 @@
    "seifim": [
     2,
     2
-   ]
+   ],
+   "titre": "Écouter, accepter, se méfier",
+   "traduit": true
   },
   {
    "n": 113,
@@ -1238,7 +1242,9 @@
    "seifim": [
     3,
     3
-   ]
+   ],
+   "titre": "S'informer d'un danger",
+   "traduit": true
   },
   {
    "n": 114,
@@ -1246,7 +1252,9 @@
    "seifim": [
     4,
     4
-   ]
+   ],
+   "titre": "Se méfier sans croire",
+   "traduit": true
   },
   {
    "n": 115,
@@ -1254,7 +1262,9 @@
    "seifim": [
     5,
     5
-   ]
+   ],
+   "titre": "Ne pas presser son ami de raconter",
+   "traduit": true
   },
   {
    "n": 116,
@@ -1262,7 +1272,9 @@
    "seifim": [
     6,
     6
-   ]
+   ],
+   "titre": "Juger du côté favorable",
+   "traduit": true
   },
   {
    "n": 117,
@@ -1270,7 +1282,9 @@
    "seifim": [
     7,
     7
-   ]
+   ],
+   "titre": "Réparer l'acceptation",
+   "traduit": true
   },
   {
    "n": 118,
