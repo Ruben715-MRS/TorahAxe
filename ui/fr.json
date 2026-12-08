@@ -8337,7 +8337,9 @@
     "setting_label": "Suivi d'étude",
     "off": "Désactivé",
     "on": "Cases « étudié »",
-    "setting_note": "Affiche, sous les cartes d'étude du jour, une case à cocher par étude quand vous l'avez faite. Simple repère personnel, gardé sur cet appareil : il ne compte pas dans la série."
+    "setting_note": "Affiche, sous les cartes d'étude du jour, une case à cocher par étude quand vous l'avez faite. Simple repère personnel, gardé sur cet appareil : il ne compte pas dans la série.",
+    "kind_chemirat": "Loi du jour (médisance)",
+    "card_chemirat": "Loi du jour sur la médisance (une par jour, d'après le Séfer 'Hafets 'Haïm)"
   },
   "omer": {
     "title": "Compte de l'Omer",
@@ -9222,5 +9224,24 @@
     "font_noto": "Noto (libre)",
     "note": "Comme dans les éditions imprimées : les commentaires en écriture Rachi, le texte en lettres carrées. Les voyelles suivent le réglage « Voyelles et accents / Sans voyelles » ; les accents ne sont pas dans cette police, ils sont retirés. Ce réglage vaut pour le Tanakh, la Michna et le Talmud.",
     "note_none": "Rachi n'a pas de commentaire ici : choisissez « Tous » pour voir les commentaires de cet écran en écriture Rachi. Ce réglage vaut pour le Tanakh, la Michna et le Talmud."
+  },
+  "chemirat": {
+    "title": "Une loi par jour : la médisance",
+    "intro": "Une loi sur la garde de la langue (lachon hara, rekhilouth), d'après le Séfer 'Hafets 'Haïm, avec une histoire quand il y en a une.",
+    "card_label": "Loi du jour · médisance",
+    "position": "Loi {n} sur {total} · cycle {cycle}",
+    "cycle_pick": "Choisir le cycle",
+    "cycle_n": "Cycle {n}",
+    "not_today": "pas celle d'aujourd'hui",
+    "remember": "À retenir :",
+    "source": "Source :",
+    "story": "Histoire",
+    "prev": "‹ Loi précédente",
+    "next": "Loi suivante ›",
+    "today": "Revenir à aujourd'hui",
+    "missing": "Cette loi n'est pas encore écrite.",
+    "rest": "Aucune loi aujourd'hui : les deux cycles sont terminés et reprennent au 1er Tishri et au 1er Nissan.",
+    "unavailable": "Les lois n'ont pas pu être chargées. Réessayez avec une connexion.",
+    "advice": "Ce texte résume : pour une situation concrète, demandez à votre rabbin."
   }
 }

@@ -771,3 +771,12 @@ div.home-card:active { background: var(--surface); }
 @media (min-width: 1200px) {
     .home-games { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* === Une loi par jour : la médisance (js/app/chemirat.js) === */
+.chem-body { display: flex; flex-direction: column; gap: 12px; }
+.chem-card { background: var(--card-bg, #fff); border: 1px solid var(--border-color, rgba(0, 0, 0, 0.12)); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.chem-card h3 { margin: 0; font-size: 18px; color: var(--text-dark); }
+.chem-card p { margin: 0; line-height: 1.5; }
+.chem-key { border-inline-start: 3px solid var(--home-gold); padding-inline-start: 10px; }
+.chem-story summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
+.chem-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
