@@ -17,6 +17,7 @@
 // lecteurs d'écran. « Sans voyelles » s'applique aussi à l'araméen.
 // Commentateurs : le panneau repliable « Commentateurs » liste les exégètes du registre TANAKH_COMMENTATORS, une case chacun ;
 // plusieurs peuvent être cochés ensemble, chacun sous le verset. Aujourd'hui : Rachi, Rashbam, Ibn Ezra, Radak (Genèse et Psaumes), Ramban, Daat Zekenim, Abarbanel, Sforno, Kli Yakar, Or HaChaim, Netziv et Malbim (Torah), Malbim, et Rachi, Ibn Ezra, Radak, Malbim sur les Prophètes et les Écrits quand ils les couvrent ; par ordre chronologique.
+// Le toucher d'un mot du texte hébreu : sa fiche du dictionnaire hébreu s'ouvre en bas de l'écran (js/app/reader-lookup.js, case « Dictionnaire au toucher » du panneau « Affichage »).
 // Pour ajouter un exégète : une entrée du registre, ses fichiers data/tanakh/<préfixe><livre>.json (même format que Rachi :
 // chapters[chapitre][verset] = [commentaires] ; scripts/build_commentary.js) et la clé qui le déclare dans index.json (`rashi` pour Rachi).
 // Rachi : data/tanakh/rashi-<livre>.json, produit par scripts/build_rashi.js, chargé à la première coche. La traduction française
@@ -102,6 +103,7 @@ function tanakhOpenParasha(gi, aliyah, from) {
 function toolTanakhInit() {
     autoScrollClose('tanakh');
     readerSheetCloseAll('screen-tool-tanakh');
+    readerLookupClose('tanakh');
     if (tanakhPendingHaftara && tanakhIndex) {
         const ph = tanakhPendingHaftara;
         tanakhPendingHaftara = null;

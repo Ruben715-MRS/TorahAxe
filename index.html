@@ -840,6 +840,7 @@
                 <div class="reader-size-row reader-size" role="group" aria-label="Taille du texte" data-i18n-attr="aria-label:tools.reader_size"><button type="button" class="reader-size-btn reader-size-small" data-step="-1" onclick="readerSizeStep(-1)" aria-label="Réduire le texte">A</button><input type="range" class="reader-size-range" min="0" max="4" step="1" value="1" aria-label="Taille du texte" data-i18n-attr="aria-label:tools.reader_size" oninput="readerSizeSet(this.value)"><button type="button" class="reader-size-btn reader-size-big" data-step="1" onclick="readerSizeStep(1)" aria-label="Agrandir le texte">A</button></div>
                 <p class="reader-sheet-label" data-i18n="tools.reader_section_help">Aides à la lecture</p>
                 <label class="dict-toggle reader-switch" data-i18n-attr="title:tools.michna_summary_help" title="Une phrase pour l'ordre, une pour le traité et une pour le chapitre"><input type="checkbox" id="tool-michna-summary-on" checked onchange="michnaToggleSummary(this.checked)"> <span class="reader-row-text"><span data-i18n="tools.tanakh_summary_toggle">Résumé</span><small data-i18n="tools.reader_summary_sub">Une ligne repliable au-dessus du texte</small></span></label>
+                <label class="dict-toggle reader-switch" data-i18n-attr="title:tools.michna_lookup_help" title="Touchez un mot du texte pour voir sa fiche dans le dictionnaire hébreu"><input type="checkbox" id="tool-michna-lookup-on" checked onchange="readerLookupToggle('michna', this.checked)"> <span class="reader-row-text"><span data-i18n="tools.talmud_lookup_toggle">Dictionnaire au toucher</span><small data-i18n="tools.reader_lookup_sub">Touchez un mot pour voir sa fiche</small></span></label>
                 <details class="tanakh-comm-panel" id="tool-michna-comm" hidden>
                     <summary><span class="reader-row-text"><span data-i18n="tools.tanakh_comm_title">Commentateurs</span><small id="tool-michna-comm-summary"></small></span><span class="reader-comm-dots" id="tool-michna-comm-dots" aria-hidden="true"></span></summary>
                     <p class="tool-small" data-i18n="tools.reader_comm_inline_michna">Les commentateurs cochés s'affichent sous chaque michna. Les autres restent à portée de main : touchez la pastille d'une michna.</p>
@@ -864,6 +865,12 @@
                     <button type="button" class="tool-history-chip" id="tool-michna-comments-next" data-i18n="tools.reader_mishna_next">Michna suivante ›</button>
                 </div>
             </div>
+        </div>
+        <div class="talmud-lookup" id="tool-michna-lookup" role="dialog" aria-labelledby="tool-michna-lookup-word" hidden>
+            <button type="button" class="talmud-lookup-close" onclick="readerLookupClose('michna')" aria-label="Fermer" data-i18n-attr="aria-label:tools.talmud_lookup_close">✕</button>
+            <strong class="lex-he talmud-lookup-word" id="tool-michna-lookup-word" lang="he" dir="rtl"></strong>
+            <div id="tool-michna-lookup-body" aria-live="polite"></div>
+            <button type="button" class="tool-history-chip" onclick="readerLookupOpenDictionary('michna')" data-i18n="tools.talmud_lookup_open">Ouvrir dans le dictionnaire</button>
         </div>
     </div>
 
@@ -1015,6 +1022,7 @@
                 <p class="reader-sheet-label" data-i18n="tools.reader_section_help">Aides à la lecture</p>
                 <label class="dict-toggle reader-switch" id="tool-tanakh-summary-label" data-i18n-attr="title:tools.tanakh_summary_help" title="Une phrase pour le livre et une pour chaque chapitre"><input type="checkbox" id="tool-tanakh-summary-on" onchange="tanakhToggleSummary(this.checked)"> <span class="reader-row-text"><span data-i18n="tools.tanakh_summary_toggle">Résumé</span><small data-i18n="tools.reader_summary_sub">Une ligne repliable au-dessus du texte</small></span></label>
                 <label class="dict-toggle reader-switch" id="tool-tanakh-chne-label" hidden data-i18n-attr="title:tools.tanakh_chne_help" title="Chaque verset deux fois, puis sa traduction araméenne (Targoum Onkelos)"><input type="checkbox" id="tool-tanakh-chne" onchange="tanakhToggleChne(this.checked)"> <span class="reader-row-text"><span data-i18n="tools.tanakh_chne">Chné Mikra</span><small data-i18n="tools.reader_chne_sub">Deux fois le texte, une fois le Targoum</small></span></label>
+                <label class="dict-toggle reader-switch" data-i18n-attr="title:tools.tanakh_lookup_help" title="Touchez un mot du texte pour voir sa fiche dans le dictionnaire hébreu"><input type="checkbox" id="tool-tanakh-lookup-on" checked onchange="readerLookupToggle('tanakh', this.checked)"> <span class="reader-row-text"><span data-i18n="tools.talmud_lookup_toggle">Dictionnaire au toucher</span><small data-i18n="tools.reader_lookup_sub">Touchez un mot pour voir sa fiche</small></span></label>
                 <details class="tanakh-comm-panel" id="tool-tanakh-comm" hidden>
                     <summary><span class="reader-row-text"><span data-i18n="tools.tanakh_comm_title">Commentateurs</span><small id="tool-tanakh-comm-summary"></small></span><span class="reader-comm-dots" id="tool-tanakh-comm-dots" aria-hidden="true"></span></summary>
                     <p class="tool-small" data-i18n="tools.reader_comm_inline">Les commentateurs cochés s'affichent sous chaque verset. Les autres restent à portée de main : touchez la pastille d'un verset.</p>
@@ -1039,6 +1047,12 @@
                     <button type="button" class="tool-history-chip" id="tool-tanakh-comments-next" data-i18n="tools.reader_verse_next">Verset suivant ›</button>
                 </div>
             </div>
+        </div>
+        <div class="talmud-lookup" id="tool-tanakh-lookup" role="dialog" aria-labelledby="tool-tanakh-lookup-word" hidden>
+            <button type="button" class="talmud-lookup-close" onclick="readerLookupClose('tanakh')" aria-label="Fermer" data-i18n-attr="aria-label:tools.talmud_lookup_close">✕</button>
+            <strong class="lex-he talmud-lookup-word" id="tool-tanakh-lookup-word" lang="he" dir="rtl"></strong>
+            <div id="tool-tanakh-lookup-body" aria-live="polite"></div>
+            <button type="button" class="tool-history-chip" onclick="readerLookupOpenDictionary('tanakh')" data-i18n="tools.talmud_lookup_open">Ouvrir dans le dictionnaire</button>
         </div>
     </div>
 
@@ -1154,6 +1168,7 @@
     <script src="js/app/michna.js"></script>
     <script src="js/talmudCore.js"></script>
     <script src="js/app/talmud.js"></script>
+    <script src="js/app/reader-lookup.js"></script>
     <script src="js/lexiconData.js"></script>
     <script src="js/lexiconForms.js"></script>
     <script src="js/lexiconCore.js"></script>

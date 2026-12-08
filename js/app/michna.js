@@ -9,6 +9,7 @@
 // quels exégètes commentent la michna). Aujourd'hui : Rambam, Rash de Sens (Zeraïm et Tohorot), Bartenura, Melekhet Shelomoh, Tosafot Yom Tov, Gra (Tohorot
 // et Avot) et Tiferet Israël (Yachin). Pour en ajouter un : une entrée du registre, ses fichiers data/michna/<préfixe><traité>.json et son id dans `comm`
 // de index.json (scripts/build_michna.js).
+// Le toucher d'un mot de la michna : sa fiche du dictionnaire hébreu s'ouvre en bas de l'écran (js/app/reader-lookup.js, case « Dictionnaire au toucher » du panneau « Affichage »).
 // « À la ligne » (réglage Paragraphes / À la ligne) : le texte de la michna passe à la ligne après chaque ponctuation, pour l'apprendre par cœur.
 // « Sans voyelles » s'applique à la Michna et aux commentaires. Tout le texte passe par des nœuds texte ; la police est celle des Réglages (--torah-font).
 // Le choix (traité, chapitre, commentateurs cochés, résumé, voyelles) est gardé dans localStorage, sans jamais bloquer si le stockage est refusé.
@@ -57,6 +58,7 @@ function michnaSavePrefs() {
 function toolMichnaInit() {
     autoScrollClose('michna');
     readerSheetCloseAll('screen-tool-michna');
+    readerLookupClose('michna');
     const msg = toolEl('tool-michna-msg');
     if (michnaIndex) { michnaRender(); return; }
     michnaLoadPrefs();
