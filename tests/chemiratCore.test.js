@@ -40,12 +40,16 @@ test('aucun renvoi aux notes (« (א) ») ne reste dans le texte hébreu', () =>
 
 test('chaque jour « traduit » a sa traduction pour tous ses seifim, son titre et son « à retenir »', () => {
     const traduits = plan.jours.filter(j => j.traduit);
-    assert.ok(traduits.length >= 5);
+    assert.ok(traduits.length >= 16);   // règles 1 et 2
     traduits.forEach(j => {
         const fr = read('fr/' + j.klal + '.json');
         const he = read('he/' + j.klal + '.json');
         assert.strictEqual(fr.seifim.length, he.seifim.length, j.klal);
-        for (let i = j.seifim[0]; i <= j.seifim[1]; i++) assert.ok(fr.seifim[i - 1] && fr.seifim[i - 1].trim(), 'jour ' + j.n + ' § ' + i);
+        for (let i = j.seifim[0]; i <= j.seifim[1]; i++) {
+            const paras = [].concat(fr.seifim[i - 1]);
+            assert.ok(paras.length && paras.every(p => typeof p === 'string' && p.trim()), 'jour ' + j.n + ' § ' + i);
+            assert.strictEqual(paras.length, he.seifim[i - 1].length, 'jour ' + j.n + ' § ' + i + ' : un paragraphe français par paragraphe hébreu');
+        }
         const meta = fr.jours[String(j.seifim[0])];
         assert.ok(meta && meta.titre === j.titre && meta.retenir && meta.retenir.trim(), 'jour ' + j.n);
     });

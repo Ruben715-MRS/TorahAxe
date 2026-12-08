@@ -144,7 +144,8 @@ function chemDraw(active, pos, today, n, day, he, fr) {
     ChemiratCore.seifimOf(day, he.seifim).forEach(s => {
         const block = chemEl('section', 'chem-seif');
         block.appendChild(chemEl('span', 'chem-seif-n', '§ ' + s.n));
-        if (fr && fr.seifim && fr.seifim[s.n - 1]) block.appendChild(chemEl('p', 'chem-fr', fr.seifim[s.n - 1]));
+        // La traduction d'un seif : un texte, ou une liste de paragraphes (un par paragraphe de l'hébreu).
+        if (fr && fr.seifim && fr.seifim[s.n - 1]) [].concat(fr.seifim[s.n - 1]).forEach(par => block.appendChild(chemEl('p', 'chem-fr', par)));
         s.paragraphs.forEach(par => block.appendChild(chemHebrew(par)));
         card.appendChild(block);
     });
