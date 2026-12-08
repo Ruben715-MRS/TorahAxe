@@ -13138,6 +13138,24 @@ body[data-view-profile="religieux"] .league-btn {
     font-size: 16px;
 }
 
+/* Menus déroulants : flèche explicite à droite (sinon le champ ressemble à un simple titre). */
+select.tool-input {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-inline-end: 38px;
+    cursor: pointer;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--muted-text) 50%),
+        linear-gradient(135deg, var(--muted-text) 50%, transparent 50%);
+    background-position: calc(100% - 21px) 50%, calc(100% - 15px) 50%;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+}
+[dir="rtl"] select.tool-input {
+    background-position: 21px 50%, 15px 50%;
+}
+select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); outline-offset: 2px; }
+
 .tool-today {
     flex: none;
     min-height: 44px;
