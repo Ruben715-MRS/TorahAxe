@@ -1354,7 +1354,6 @@
         ["מְטַמֵּא אֶת הַיָּדַיִם", "mtammé et hayadayim", "taharot", ["rend impures les mains"], null, "hébreu", "Les livres saints rendent impures les mains qui les touchent (Yadayim 3:5).", "", null, 3],
         ["טֻמְאַת כֹּהֲנִים", "toumat kohanim", "taharot", ["impureté des prêtres (le prêtre et les morts)"], null, "hébreu", "Le prêtre ne se rend pas impur pour un mort, sauf pour ses proches (Lévitique 21:1-3).", "", null, 3],
         ["מֵת מִצְוָה", "mét mitsva", "taharot", ["mort sans personne pour l’enterrer"], null, "hébreu", "Même un prêtre ou un nazir s’en occupe (Nazir 7:1).", "", null, 2],
-,
         ["בְּרַח", "bra", "verbe", ["il a fui", "il s’est enfui"], "ברח", "araméen", null, "ברח ברחו", "ברח", 3],
         ["שְׁכַב", "chkhav", "verbe", ["il s’est couché", "il a eu des relations"], "שכב", "araméen", "Dans « שְׁכִיב מֵרַע » : un malade alité, dont les dernières volontés ont une force particulière en droit.", "שכב שכיב שכבו", "שכב", 2],
         ["רְהַט", "rhat", "verbe", ["il a couru"], "רהט", "araméen", null, "רהט רהטו רהיט", "רץ", 3],

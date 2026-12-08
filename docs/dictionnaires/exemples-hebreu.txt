@@ -1,0 +1,80 @@
+# Exemples de travail (hébreu) : pour chaque mot, la ligne reçue (ENTRÉE) puis la ligne attendue (SORTIE).
+# Les lignes ENTRÉE sont celles des lots (docs/dictionnaires/hebreu/lot-NNN.txt) ; les lignes SORTIE sont celles que ChatGPT doit produire.
+
+ENTRÉE : H842|אֲשֵׁרָה|nom propre (personne)|40|4|Exode 34:13|Asherah (or Astarte) a Phoenician goddess; also an image of the same|grove. Compare H6253 (עַשְׁתֹּרֶת).|or אֲשֵׁירָה; from H833 (אָשַׁר); happy;
+SORTIE : H842|poteau sacré / Achéra|f||Un poteau de bois dressé près des autels cananéens, lié à la déesse Achéra ; la Torah ordonne de l'abattre (Ex 34:13 ; Dt 7:5).|
+
+ENTRÉE : H8150|שָׁנַן|verbe|9|2|Deutéronome 6:7|to point (transitive or intransitive); intensively, to pierce; figuratively, to inculcate|prick, sharp(-en), teach diligently, whet.|a primitive root;
+SORTIE : H8150|aiguiser / répéter avec soin|||Dt 6:7 : וְשִׁנַּנְתָּם לְבָנֶיךָ, « tu les inculqueras à tes fils » (dans le Chema).|
+
+ENTRÉE : H7602|שָׁאַף|verbe|14|0|Job 5:5|to inhale eagerly; figuratively, to cover; by implication, to be angry; also to hasten|desire (earnestly), devour, haste, pant, snuff up, swallow up.|a primitive root;
+SORTIE : H7602|haleter / aspirer à / écraser||||?
+
+ENTRÉE : H6002|עֲמָלֵק|nom propre (personne)|39|14|Genèse 36:12|Amalek, a descendant of Esau; also his posterity and their country|Amalek.|probably of foreign origin;
+SORTIE : H6002|Amalek|PL||Petit-fils d'Ésaü (Gn 36:12), puis le peuple qui attaque Israël à Rephidim (Ex 17:8).|
+
+ENTRÉE : H4471|מַמְרֵא|nom propre (personne)|10|10|Genèse 13:18|Mamre, an Amorite|Mamre.|from H4754 (מָרָא)(in the sense of vigor); lusty;
+SORTIE : H4471|Mamré|L||Gn 13:18 : Abraham s'établit aux chênes de Mamré, à Hébron. Mamré est aussi un ami d'Abraham (Gn 14:13, 24).|
+
+ENTRÉE : H2098|זוּ|particule|15|2|Exode 15:13|this or that|that, this, [idiom] wherein, which, whom.|for H2088 (זֶה);
+SORTIE : H2098|celui-ci / qui|pron||Un pronom surtout poétique : « le peuple que (עַם־זוּ) tu as racheté » (Ex 15:13).|
+
+ENTRÉE : H1119|בְּמוֹ|préposition|11|0|Job 9:30|in, with, by, etc.|for, in into, through.|prolongation for prepositional prefix;
+SORTIE : H1119|dans / avec / par|prep||Une forme poétique de la préposition בְּ.|
+
+ENTRÉE : H8550|תֻּמִּים|nom m.|5|3|Exode 28:30|perfections, i.e. (techn.) one of the epithets of the objects in the high-priest's breastplate as an emblem of complete Truth|Thummim.|plural of H8537 (תֹּם);
+SORTIE : H8550|Toummim|pl|תמם|Avec les Ourim, les objets du pectoral du grand prêtre par lesquels on consultait Dieu (Ex 28:30).|
+
+ENTRÉE : H1687|דְּבִיר|nom m.|16|0|1 Rois 6:5|the shrine or innermost part of the sanctuary|oracle.|or (shortened) דְּבִר; from H1696 (דָבַר) (apparently in the sense of oracle);
+SORTIE : H1687|sanctuaire intérieur|m|=|C'est le Saint des Saints du Temple de Salomon (1 R 6:5).|
+
+ENTRÉE : H162|אֲהָהּ|particule|15|0|Josué 7:7|Oh!|ah, alas.|apparently a primitive word expressing pain exclamatorily;
+SORTIE : H162|hélas !|interj||Un cri de douleur ou d'angoisse (Jr 1:6 ; Éz 4:14).|
+
+ENTRÉE : H7239|רִבּוֹ|adjectif|11|0|1 Chroniques 29:7|a myriad, i.e. indefinitely, large number|great things, ten ((eight) -een, (for) -ty, [phrase] sixscore, [phrase] threescore, [idiom] twenty, (twen) -ty) thousand.|from H7231 (רָבַב); or רִבּוֹא from H7231 (רָבַב);
+SORTIE : H7239|dix mille / myriade|num|רבב||
+
+ENTRÉE : H4432|מֹלֶךְ|nom propre (personne)|9|5|Lévitique 18:21|Molek (i.e. king), the chief deity of the Ammonites|Molech. Compare H4445 (מַלְכָּם).|from H4427 (מָלַךְ);
+SORTIE : H4432|Molekh|D||Une divinité à laquelle on livrait des enfants ; la Torah l'interdit (Lv 18:21 ; 20:2-5).|
+
+ENTRÉE : H8570|תְּנוּבָה|nom f.|5|1|Deutéronome 32:13|produce|fruit, increase.|from H5107 (נוּב);
+SORTIE : H8570|produit / récolte|f|נוב|Dt 32:13 : Dieu fait manger à Jacob « le produit des champs ».|
+
+ENTRÉE : H5799|עֲזָאזֵל|nom propre (personne)|4|4|Lévitique 16:8|goat of departure; the scapegoat|scapegoat.|from H5795 (עֵז) and H235 (אָזַל);
+SORTIE : H5799|Azazel / bouc émissaire|NP||Lv 16:8 : à Kippour, on tire au sort deux boucs : l'un pour l'Éternel, l'autre « pour Azazel », envoyé au désert.|
+
+ENTRÉE : H3568|כּוּשׁ|nom propre (personne)|30|4|Genèse 2:13|Cush (or Ethiopia), the name of a son of Ham, and of his territory; also of an Israelite|Chush, Cush, Ethiopia.|probably of foreign origin;
+SORTIE : H3568|Koush|PL||Fils de Cham, puis son pays : l'Éthiopie (la Nubie).|
+
+ENTRÉE : H8423|תּוּבַל קַיִן|nom propre (personne)|4|4|Genèse 4:22|Tubal-Kajin, an antidiluvian patriarch|Tubal-cain.|apparently from H2986 (יָבַל) (compare H2981 (יְבוּל)) and H7014 (קַיִן); offspring of Cain;
+SORTIE : H8423|Toubal-Caïn|P||Le forgeron, fils de Lémech et de Tsila (Gn 4:22).|
+
+ENTRÉE : H4532|מַסָּה|nom propre (personne)|4|4|Exode 17:7|Massah, a place in the Desert|Massah.|the same as H4531 (מַסָּה);
+SORTIE : H4532|Massa|L||Dt 6:16 : « Vous ne mettrez pas l'Éternel à l'épreuve, comme vous l'avez fait à Massa ».|
+
+ENTRÉE : H1304|בָּרֶקֶת|nom f.|3|2|Exode 28:17|a gem (as flashing), perhaps the emerald|carbuncle.|or בָּרְקַתxlit bârᵉkath corrected to bârᵉqath; from H1300 (בָּרָק);
+SORTIE : H1304|bareqet (émeraude ?)|||Ex 28:17 : la troisième pierre du premier rang du pectoral.|?
+
+ENTRÉE : H6357|פִּטְדָה|nom f.|4|2|Exode 28:17|a gem, probably the topaz|topaz.|of foreign derivation;
+SORTIE : H6357|topaze|f||Ex 28:17 : la première pierre du pectoral du grand prêtre.|?
+
+ENTRÉE : H7353|רָחֵל|nom f.|4|2|Genèse 31:38|a ewe (the females being the predominant element of a flock) (as a good traveller)|ewe, sheep.|from an unused root meaning to journey;
+SORTIE : H7353|brebis|f||Gn 32:15 : le présent de Jacob à Ésaü comprend deux cents brebis. Rachel porte ce nom : « brebis ».|
+
+ENTRÉE : H1682|דְּבוֹרָה|nom f.|4|1|Deutéronome 1:44|the bee (from its systematic instincts)|bee.|or (shortened) דְּבֹרָה; from H1696 (דָבַר) (in the sense of orderly motion);
+SORTIE : H1682|abeille|f||Dt 1:44 : les Amorites vous ont poursuivis « comme font les abeilles ». Déborah est aussi un prénom.|
+
+ENTRÉE : H2386|חֲזִיר|nom m.|7|2|Lévitique 11:7|a hog (perhaps as penned)|boar, swine.|from an unused root probably meaning to enclose;
+SORTIE : H2386|porc|m||Lv 11:7 : le porc est impur : il a le sabot fendu mais ne rumine pas.|
+
+ENTRÉE : H7363|רָחַף|verbe|3|2|Genèse 1:2|to brood; by implication, to be relaxed|flutter, move, shake.|a primitive root;
+SORTIE : H7363|planer / voleter|||Gn 1:2 : « l'esprit de Dieu planait à la surface des eaux ». Dt 32:11 : l'aigle plane au-dessus de ses petits.|
+
+ENTRÉE : H922|בֹּהוּ|nom m.|3|1|Genèse 1:2|a vacuity, i.e. (superficially) an undistinguishable ruin|emptiness, void.|from an unused root (meaning to be empty);
+SORTIE : H922|vide / chaos|m||Gn 1:2 : « la terre était tohu et bohu ». Seul exemple, avec תֹּהוּ, dans la Torah.|
+
+ENTRÉE : H1069|בָּכַר|verbe|4|2|Lévitique 27:26|to give the birthright|make firstborn, be firstling, bring forth first child (new fruit).|a primitive root; properly, to burst the womb, i.e. (causatively) bear or make early fruit (of woman or tree); also (as denominative from H1061 (בִּכּוּר))
+SORTIE : H1069|traiter en aîné / porter des fruits précoces|||Dt 21:16 : un père ne peut pas donner le droit d'aînesse au fils de la femme aimée au détriment de l'aîné. De ce verbe viennent בְּכוֹר (« premier-né ») et בִּכּוּרִים (« premiers fruits »).|
+
+ENTRÉE : H2775|חֶרֶס|nom m.|4|1|Deutéronome 28:27|the itch; the sun|itch, sun.|or (with a directive enclitic) חַרְסָה; from an unused root meaning to scrape; also perhaps from the mediating idea of H2777 (חַרְסוּת)
+SORTIE : H2775|démangeaison / soleil|m||Dt 28:27 : « la gale et la démangeaison » parmi les malédictions.|
