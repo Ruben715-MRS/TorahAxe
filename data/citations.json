@@ -1,0 +1,813 @@
+{
+ "v": 1,
+ "citations": [
+  {
+   "id": "avot-1-14",
+   "he": "אִם אֵין אֲנִי לִי, מִי לִי. וּכְשֶׁאֲנִי לְעַצְמִי, מָה אֲנִי. וְאִם לֹא עַכְשָׁיו, אֵימָתָי",
+   "fr": "Si je ne suis pas pour moi, qui sera pour moi ? Et quand je suis pour moi seul, que suis-je ? Et si ce n’est pas maintenant, quand ?",
+   "auteur": "Hillel l’Ancien",
+   "epoque": "Ier siècle av. è.c.",
+   "fidelite": "texte",
+   "themes": [
+    "responsabilité",
+    "altruisme"
+   ],
+   "sources": [
+    {
+     "type": "michna",
+     "ref": "Pirkei Avot 1:14",
+     "open": {
+      "id": "avot",
+      "chapter": 1,
+      "mishna": 14
+     }
+    }
+   ],
+   "contexte": "Hillel, venu de Babylone pour étudier à Jérusalem, est l’un des deux grands maîtres de la dernière « paire » de sages (les Zougot), avec Shammaï. Il fonde l’école de Hillel, dont les avis l’emportent le plus souvent en halakha. Cette parole est consignée dans les Pirkei Avot, le traité de la Michna consacré à l’éthique.",
+   "explication": "Trois questions, trois leçons. D’abord, personne ne peut accomplir à ma place le travail de me construire : la responsabilité est personnelle. Ensuite, une vie tournée vers soi seul se vide (« que suis-je ? ») : la valeur de l’homme se mesure aussi à ce qu’il donne aux autres. Enfin, l’urgence : ce qu’on remet à plus tard risque de ne jamais se faire. Les deux premières phrases se tiennent en équilibre ; la troisième les rend concrètes."
+  },
+  {
+   "id": "avot-1-6",
+   "he": "עֲשֵׂה לְךָ רַב, וּקְנֵה לְךָ חָבֵר, וֶהֱוֵי דָן אֶת כָּל הָאָדָם לְכַף זְכוּת",
+   "fr": "Fais-toi un maître, acquiers-toi un ami, et juge chaque personne du bon côté.",
+   "auteur": "Yehoshoua ben Perah’ya",
+   "epoque": "IIe siècle av. è.c.",
+   "fidelite": "texte",
+   "themes": [
+    "amitié",
+    "jugement favorable"
+   ],
+   "sources": [
+    {
+     "type": "michna",
+     "ref": "Pirkei Avot 1:6",
+     "open": {
+      "id": "avot",
+      "chapter": 1,
+      "mishna": 6
+     }
+    }
+   ],
+   "contexte": "Yehoshoua ben Perah’ya est l’un des Zougot, ces paires de maîtres qui se transmettent la Torah à l’époque hasmonéenne ; son compagnon est Nittaï d’Arbel. Sa maxime tient en trois conseils pour bien vivre en société.",
+   "explication": "Le verbe est « acquérir » (qené) pour l’ami, alors qu’il est « faire » (assé) pour le maître : un ami ne se trouve pas par hasard, il s’acquiert, par du temps et des efforts. Quant au « jugement du bon côté » (lekhaf zekhout), il consiste à interpréter les actes d’autrui de la manière la plus favorable quand on ne peut pas savoir. C’est à la fois une règle de justice et une hygiène du cœur."
+  },
+  {
+   "id": "avot-1-15",
+   "he": "אֱמֹר מְעַט וַעֲשֵׂה הַרְבֵּה, וֶהֱוֵי מְקַבֵּל אֶת כָּל הָאָדָם בְּסֵבֶר פָּנִים יָפוֹת",
+   "fr": "Dis peu et fais beaucoup, et accueille chacun avec un visage avenant.",
+   "auteur": "Shammaï l’Ancien",
+   "epoque": "Ier siècle av. è.c.",
+   "fidelite": "texte",
+   "themes": [
+    "bonté",
+    "actes"
+   ],
+   "sources": [
+    {
+     "type": "michna",
+     "ref": "Pirkei Avot 1:15",
+     "open": {
+      "id": "avot",
+      "chapter": 1,
+      "mishna": 15
+     }
+    },
+    {
+     "type": "talmud",
+     "ref": "Bava Metzia 87a",
+     "open": {
+      "id": "bava-metzia",
+      "label": "87a"
+     }
+    }
+   ],
+   "contexte": "Shammaï est le grand rival de Hillel et le fondateur de l’école de Shammaï, connue pour sa rigueur. Cette maxime, qui suit immédiatement l’appel à « fixer » son étude de la Torah, montre que la rigueur n’exclut pas l’affabilité.",
+   "explication": "Le Talmud donne l’exemple d’Avraham : il promet « un morceau de pain » à ses hôtes, puis leur prépare un véritable festin (Bava Metzia 87a, d’après Genèse 18). « Dire peu et faire beaucoup » : ne pas promettre en grand pour faire petit. Le visage avenant, lui, ne coûte rien et change la journée de l’autre."
+  },
+  {
+   "id": "avot-2-4",
+   "he": "וְאַל תָּדִין אֶת חֲבֵרְךָ עַד שֶׁתַּגִּיעַ לִמְקוֹמוֹ",
+   "fr": "Ne juge pas ton prochain avant d’être arrivé à sa place.",
+   "auteur": "Hillel l’Ancien",
+   "epoque": "Ier siècle av. è.c.",
+   "fidelite": "texte",
+   "themes": [
+    "jugement favorable",
+    "humilité"
+   ],
+   "sources": [
+    {
+     "type": "michna",
+     "ref": "Pirkei Avot 2:4",
+     "open": {
+      "id": "avot",
+      "chapter": 2,
+      "mishna": 4
+     }
+    }
+   ],
+   "contexte": "Cette phrase est placée au milieu d’une série d’avertissements de Hillel : ne pas se séparer de la communauté, ne pas se fier à soi-même jusqu’au jour de sa mort, ne pas reporter l’étude à « quand j’aurai le temps ».",
+   "explication": "Personne ne peut vraiment se mettre à la place d’un autre : on ne connaît ni son histoire, ni ses épreuves, ni ses forces. Le message n’est pas de ne jamais discerner, mais de se garder du verdict rapide. Il est placé à côté de « ne te fie pas à toi-même jusqu’au jour de ta mort » : celui qui juge s’expose aussi à être jugé par les mêmes critères."
+  },
+  {
+   "id": "avot-2-10",
+   "he": "יְהִי כְבוֹד חֲבֵרְךָ חָבִיב עָלֶיךָ כְּשֶׁלָּךְ, וְאַל תְּהִי נוֹחַ לִכְעֹס.",
+   "fr": "Que l’honneur de ton prochain te soit aussi cher que le tien, et ne te laisse pas facilement aller à la colère.",
+   "auteur": "Rabbi Eliézer (ben Hyrcanos)",
+   "epoque": "fin du Ier siècle",
+   "fidelite": "texte",
+   "themes": [
+    "honneur d’autrui",
+    "colère"
+   ],
+   "sources": [
+    {
+     "type": "michna",
+     "ref": "Pirkei Avot 2:10",
+     "open": {
+      "id": "avot",
+      "chapter": 2,
+      "mishna": 10
+     }
+    }
+   ],
+   "contexte": "Rabbi Eliézer est l’un des cinq disciples de Rabban Yohanan ben Zakkaï, fondateur de l’étude de la Torah à Yavné après la destruction du Temple. Dans le passage, chacun des disciples donne un conseil de vie.",
+   "explication": "Beaucoup défendent leur propre honneur avec ardeur. Eliézer propose la même ardeur pour celui de l’autre. Et il relie aussitôt cela à la colère : c’est souvent l’honneur blessé qui l’allume. Celui qui protège l’honneur d’autrui désamorce déjà la moitié de ses propres colères."
+  },
+  {
+   "id": "avot-2-16",
+   "he": "לֹא עָלֶיךָ הַמְּלָאכָה לִגְמֹר, וְלֹא אַתָּה בֶן חוֹרִין לִבָּטֵל מִמֶּנָּה.",
+   "fr": "Il ne t’appartient pas d’achever le travail, mais tu n’es pas libre de t’en dispenser.",
+   "auteur": "Rabbi Tarfon",
+   "epoque": "fin du Ier – début du IIe siècle",
+   "fidelite": "texte",
+   "themes": [
+    "persévérance",
+    "effort"
+   ],
+   "sources": [
+    {
+     "type": "michna",
+     "ref": "Pirkei Avot 2:16",
+     "open": {
+      "id": "avot",
+      "chapter": 2,
+      "mishna": 16
+     }
+    }
+   ],
+   "contexte": "Rabbi Tarfon, prêtre de la génération de Yavné, vient de dire : « Le jour est court, le travail est abondant, les ouvriers sont paresseux, le salaire est grand et le Maître de la maison presse. » Sa phrase suivante répond à l’impression d’être écrasé.",
+   "explication": "Elle corrige deux erreurs opposées. Le découragement : « puisque je n’achèverai jamais, à quoi bon ? ». Et l’orgueil : « tout repose sur moi ». On n’est pas jugé sur l’achèvement du chantier (le perfectionnement du monde, de soi, de l’étude), mais sur la part qu’on y prend, chaque jour."
+  },
+  {
+   "id": "avot-4-1",
+   "he": "אֵיזֶהוּ חָכָם, הַלּוֹמֵד מִכָּל אָדָם … אֵיזֶהוּ גִבּוֹר, הַכּוֹבֵשׁ אֶת יִצְרוֹ … אֵיזֶהוּ עָשִׁיר, הַשָּׂמֵחַ בְּחֶלְקוֹ",
+   "fr": "Qui est sage ? Celui qui apprend de tout homme. Qui est fort ? Celui qui maîtrise son penchant. Qui est riche ? Celui qui se réjouit de son sort.",
+   "auteur": "Ben Zoma",
+   "epoque": "début du IIe siècle",
+   "fidelite": "texte",
+   "themes": [
+    "sagesse",
+    "maîtrise de soi",
+    "contentement"
+   ],
+   "sources": [
+    {
+     "type": "michna",
+     "ref": "Pirkei Avot 4:1",
+     "open": {
+      "id": "avot",
+      "chapter": 4,
+      "mishna": 1
+     }
+    },
+    {
+     "type": "tanakh",
+     "ref": "Proverbes 16:32",
+     "open": {
+      "book": "proverbes",
+      "chapter": 16,
+      "verse": 32
+     }
+    }
+   ],
+   "contexte": "Ben Zoma, sage de la génération de Yavné, pose quatre questions (le texte ajoute : « Qui est honoré ? Celui qui honore les créatures »). Chaque réponse s’appuie sur un verset : Psaumes 119:99 pour le sage, Proverbes 16:32 pour le fort, Psaumes 128:2 pour le riche.",
+   "explication": "Ben Zoma déplace chaque qualité de l’extérieur vers l’intérieur. La sagesse n’est pas ce qu’on possède mais la capacité d’apprendre, même de quelqu’un d’inférieur. La force n’est pas de dominer les autres mais de se dominer. La richesse n’est pas de posséder beaucoup mais de se contenter de ce que l’on a. Ces trois qualités ne peuvent pas nous être retirées par les circonstances."
+  },
+  {
+   "id": "avot-4-2",
+   "he": "הֱוֵי רָץ לְמִצְוָה קַלָּה כְבַחֲמוּרָה, וּבוֹרֵחַ מִן הָעֲבֵרָה. שֶׁמִּצְוָה גּוֹרֶרֶת מִצְוָה, וַעֲבֵרָה גוֹרֶרֶת עֲבֵרָה.",
+   "fr": "Cours vers une mitsva légère comme vers une grave, et fuis la faute ; car une mitsva en entraîne une autre, et une faute en entraîne une autre.",
+   "auteur": "Ben Azaï",
+   "epoque": "début du IIe siècle",
+   "fidelite": "texte",
+   "themes": [
+    "mitsvot",
+    "habitude"
+   ],
+   "sources": [
+    {
+     "type": "michna",
+     "ref": "Pirkei Avot 4:2",
+     "open": {
+      "id": "avot",
+      "chapter": 4,
+      "mishna": 2
+     }
+    }
+   ],
+   "contexte": "Ben Azaï, compagnon de Ben Zoma, est connu pour son ardeur dans l’étude de la Torah. Cette maxime fait écho à celle de Rabbi Yéhouda ha-Nassi : « Sois attentif à une mitsva légère comme à une grave » (Pirkei Avot 2:1).",
+   "explication": "On ne sait pas toujours quelle mitsva pèse le plus ; mieux vaut donc ne pas faire de tri. Surtout, Ben Azaï décrit une mécanique : un geste juste prépare le suivant, un geste fautif facilite le suivant. La vie morale se joue souvent dans les petits premiers pas, d’où l’invitation à « courir » vers la mitsva facile."
+  },
+  {
+   "id": "avot-4-19",
+   "he": "בִּנְפֹל אוֹיִבְךָ אַל תִּשְׂמָח וּבִכָּשְׁלוֹ אַל יָגֵל לִבֶּךָ",
+   "fr": "Quand ton ennemi tombe, ne te réjouis pas ; et quand il trébuche, que ton cœur n’exulte pas.",
+   "auteur": "Shmouel ha-Katan, citant Proverbes 24:17",
+   "epoque": "Ier siècle",
+   "fidelite": "texte",
+   "themes": [
+    "ennemi",
+    "bonté"
+   ],
+   "sources": [
+    {
+     "type": "michna",
+     "ref": "Pirkei Avot 4:19",
+     "open": {
+      "id": "avot",
+      "chapter": 4,
+      "mishna": 19
+     }
+    },
+    {
+     "type": "tanakh",
+     "ref": "Proverbes 24:17",
+     "open": {
+      "book": "proverbes",
+      "chapter": 24,
+      "verse": 17
+     }
+    }
+   ],
+   "contexte": "Shmouel ha-Katan (« le Petit ») vécut à la fin de l’époque du Second Temple. Plutôt que d’énoncer une maxime de lui, la Michna lui attribue ce verset des Proverbes, qui poursuit : « de peur que l’Éternel ne le voie, que cela lui déplaise et qu’Il ne détourne de lui Sa colère ».",
+   "explication": "Même la chute d’un adversaire n’autorise pas la joie mauvaise. Le verset donne la raison : ce qui déplaît à Dieu, ce n’est pas seulement la faute de l’autre, c’est que je m’en réjouisse. On peut souhaiter que l’injustice cesse sans jubiler quand quelqu’un tombe."
+  },
+  {
+   "id": "avot-4-21",
+   "he": "הַקִּנְאָה וְהַתַּאֲוָה וְהַכָּבוֹד, מוֹצִיאִין אֶת הָאָדָם מִן הָעוֹלָם",
+   "fr": "L’envie, la convoitise et la recherche des honneurs font sortir l’homme du monde.",
+   "auteur": "Rabbi Elazar ha-Kappar",
+   "epoque": "IIe siècle",
+   "fidelite": "texte",
+   "themes": [
+    "envie",
+    "honneurs"
+   ],
+   "sources": [
+    {
+     "type": "michna",
+     "ref": "Pirkei Avot 4:21",
+     "open": {
+      "id": "avot",
+      "chapter": 4,
+      "mishna": 21
+     }
+    }
+   ],
+   "contexte": "Rabbi Elazar ha-Kappar, sage de la fin de l’époque des Tanaïm, est l’un des maîtres de la génération qui précède la rédaction de la Michna.",
+   "explication": "« Faire sortir du monde » peut se comprendre de plusieurs façons : celui qui est dévoré par l’envie, la convoitise ou la soif d’honneurs ne profite plus de ce qu’il a, de sa tranquillité, ni de ses relations. Ces trois penchants ont en commun de regarder toujours ailleurs que vers sa propre vie."
+  },
+  {
+   "id": "avot-1-2",
+   "he": "עַל שְׁלשָׁה דְבָרִים הָעוֹלָם עוֹמֵד, עַל הַתּוֹרָה וְעַל הָעֲבוֹדָה וְעַל גְּמִילוּת חֲסָדִים",
+   "fr": "Le monde repose sur trois choses : sur la Torah, sur le service (de Dieu) et sur les actes de bonté.",
+   "auteur": "Shimon ha-Tsadik",
+   "epoque": "début de l’époque du Second Temple",
+   "fidelite": "texte",
+   "themes": [
+    "fondements",
+    "hessed"
+   ],
+   "sources": [
+    {
+     "type": "michna",
+     "ref": "Pirkei Avot 1:2",
+     "open": {
+      "id": "avot",
+      "chapter": 1,
+      "mishna": 2
+     }
+    }
+   ],
+   "contexte": "Shimon ha-Tsadik (« le Juste ») est l’un des derniers membres de la Grande Assemblée (Knesset ha-Guedola), selon la Michna. Sa phrase est la première maxime attribuée à un sage nommé dans Pirkei Avot.",
+   "explication": "Trois piliers : l’étude (ce qu’on pense), le service de Dieu (ce qu’on adresse au Ciel), les actes de bonté (ce qu’on adresse aux hommes). Le monde ne tient pas sur une seule de ces trois colonnes ; privé de l’une d’elles, il vacille."
+  },
+  {
+   "id": "prov-15-1",
+   "he": "מַֽעֲנֶה־רַּ֭ךְ יָשִׁ֣יב חֵמָ֑ה וּדְבַר־עֶ֝֗צֶב יַעֲלֶה־אָֽף׃",
+   "fr": "Une réponse douce détourne la fureur, mais une parole blessante fait monter la colère.",
+   "auteur": "Livre des Proverbes (Michlé), attribué à Salomon",
+   "epoque": "tradition : Xe siècle av. è.c.",
+   "fidelite": "texte",
+   "themes": [
+    "parole",
+    "colère",
+    "paix"
+   ],
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Proverbes 15:1",
+     "open": {
+      "book": "proverbes",
+      "chapter": 15,
+      "verse": 1
+     }
+    },
+    {
+     "type": "tanakh",
+     "ref": "Juges 8:1-3",
+     "open": {
+      "book": "juges",
+      "chapter": 8,
+      "verse": 1
+     }
+    }
+   ],
+   "contexte": "Le livre des Proverbes (Michlé) est un recueil de sentences de sagesse que la tradition attribue en grande partie au roi Salomon. Ce verset ouvre un enchaînement de proverbes sur la parole.",
+   "explication": "L’Écriture elle-même en donne une illustration : quand les hommes d’Ephraïm reprochent à Guid’on (Gédéon) de ne pas les avoir appelés au combat, il leur répond avec douceur, et « leur colère s’apaisa » (Juges 8:1-3). Le ton compte autant que le contenu : on peut avoir raison et échouer par la manière."
+  },
+  {
+   "id": "prov-16-32",
+   "he": "ט֤וֹב אֶ֣רֶךְ אַ֭פַּיִם מִגִּבּ֑וֹר וּמֹשֵׁ֥ל בְּ֝רוּח֗וֹ מִלֹּכֵ֥ד עִֽיר׃",
+   "fr": "Mieux vaut un homme lent à la colère qu’un héros, et celui qui maîtrise son esprit que le conquérant d’une ville.",
+   "auteur": "Livre des Proverbes (Michlé), attribué à Salomon",
+   "epoque": "tradition : Xe siècle av. è.c.",
+   "fidelite": "texte",
+   "themes": [
+    "patience",
+    "maîtrise de soi"
+   ],
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Proverbes 16:32",
+     "open": {
+      "book": "proverbes",
+      "chapter": 16,
+      "verse": 32
+     }
+    },
+    {
+     "type": "michna",
+     "ref": "Pirkei Avot 4:1",
+     "open": {
+      "id": "avot",
+      "chapter": 4,
+      "mishna": 1
+     }
+    }
+   ],
+   "contexte": "Ce verset est cité par Ben Zoma dans les Pirkei Avot (4:1) pour définir « qui est fort » : celui qui maîtrise son penchant.",
+   "explication": "Le verset compare deux exploits : vaincre l’extérieur (la ville) et se vaincre soi-même. Il donne la préférence au second. La patience (« lenteur à la colère ») est présentée non comme une faiblesse mais comme une force supérieure à celle du guerrier."
+  },
+  {
+   "id": "michee-6-8",
+   "he": "הִגִּ֥יד לְךָ֛ אָדָ֖ם מַה־טּ֑וֹב וּמָֽה־יְהוָ֞ה דּוֹרֵ֣שׁ מִמְּךָ֗ כִּ֣י אִם־עֲשׂ֤וֹת מִשְׁפָּט֙ וְאַ֣הֲבַת חֶ֔סֶד וְהַצְנֵ֥עַ לֶ֖כֶת עִם־אֱלֹהֶֽיךָ׃",
+   "fr": "On t’a fait savoir, ô homme, ce qui est bien et ce que l’Éternel exige de toi : accomplir la justice, aimer la bonté et marcher humblement avec ton Dieu.",
+   "auteur": "Michée le Morashtite",
+   "epoque": "VIIIe siècle av. è.c.",
+   "fidelite": "texte",
+   "themes": [
+    "justice",
+    "humilité",
+    "bonté"
+   ],
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Michée 6:8",
+     "open": {
+      "book": "douze",
+      "chapter": 38,
+      "verse": 8
+     }
+    },
+    {
+     "type": "talmud",
+     "ref": "Makkot 24a",
+     "open": {
+      "id": "makkot",
+      "label": "24a"
+     }
+    }
+   ],
+   "contexte": "Michée, prophète de Judée contemporain d’Isaïe, reproche au peuple de croire que Dieu se contente d’offrandes. Le verset répond à la question : « Avec quoi me présenterai-je devant l’Éternel ? »",
+   "explication": "Le Talmud (Makkot 24a) rapporte que Michée a ramené les 613 commandements à trois : la justice, l’amour de la bonté, et la marche discrète (« hatsné’a lèkhèt ») avec Dieu. Au lieu de grandes offrandes, trois exigences très concrètes : être juste, être bon, être humble."
+  },
+  {
+   "id": "lev-19-18",
+   "he": "וְאָֽהַבְתָּ֥ לְרֵעֲךָ֖ כָּמ֑וֹךָ",
+   "fr": "Tu aimeras ton prochain comme toi-même.",
+   "auteur": "Torah, Lévitique 19:18",
+   "epoque": "Torah",
+   "fidelite": "texte",
+   "themes": [
+    "amour du prochain",
+    "paix"
+   ],
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Lévitique 19:18",
+     "open": {
+      "book": "levitique",
+      "chapter": 19,
+      "verse": 18
+     }
+    },
+    {
+     "type": "talmud",
+     "ref": "Shabbat 31a",
+     "open": {
+      "id": "shabbat",
+      "label": "31a"
+     }
+    },
+    {
+     "type": "ouvrage",
+     "ref": "Sifra, Kedoshim 4:12"
+    }
+   ],
+   "contexte": "Ce verset se trouve dans la paracha Kedoshim, qui expose les lois de sainteté. Il termine une série d’interdictions sur la rancune et la vengeance : « Tu ne te vengeras pas et tu ne garderas pas rancune aux enfants de ton peuple ; tu aimeras ton prochain comme toi-même ».",
+   "explication": "Rabbi Akiva y voit « un grand principe de la Torah » (Sifra). Le contexte montre qu’il ne s’agit pas d’un sentiment abstrait mais d’actes : ne pas se venger, ne pas ruminer. Hillel en donne la version négative (Shabbat 31a) : « Ce que tu détestes, ne le fais pas à ton prochain »."
+  },
+  {
+   "id": "ps-34-15",
+   "he": "ס֣וּר מֵ֭רָע וַעֲשֵׂה־ט֑וֹב בַּקֵּ֖שׁ שָׁל֣וֹם וְרָדְפֵֽהוּ׃",
+   "fr": "Écarte-toi du mal et fais le bien, recherche la paix et poursuis-la.",
+   "auteur": "David (Tehilim)",
+   "epoque": "tradition : Xe siècle av. è.c.",
+   "fidelite": "texte",
+   "themes": [
+    "paix",
+    "bien"
+   ],
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Psaumes 34:15",
+     "open": {
+      "book": "psaumes",
+      "chapter": 34,
+      "verse": 15
+     }
+    },
+    {
+     "type": "ouvrage",
+     "ref": "Vayikra Rabba 9:9"
+    }
+   ],
+   "contexte": "Psaume attribué à David, composé selon son titre après qu’il eut feint la folie devant Avimélekh. Le psalmiste y enseigne : « Qui est l’homme qui désire la vie ? […] Garde ta langue du mal […], écarte-toi du mal et fais le bien ».",
+   "explication": "Le Midrash remarque que le verset ne dit pas seulement « recherche la paix » mais aussi « poursuis-la » : pour les autres mitsvot, on agit quand l’occasion se présente ; pour la paix, il faut aller la chercher, y compris là où elle ne vient pas à nous (Vayikra Rabba 9:9)."
+  },
+  {
+   "id": "ps-90-12",
+   "he": "לִמְנ֣וֹת יָ֭מֵינוּ כֵּ֣ן הוֹדַ֑ע וְ֝נָבִ֗א לְבַ֣ב חָכְמָֽה׃",
+   "fr": "Apprends-nous à compter nos jours, afin que nous acquérions un cœur sage.",
+   "auteur": "Moïse (Psaume 90, « prière de Moïse »)",
+   "epoque": "tradition : Moïse",
+   "fidelite": "texte",
+   "themes": [
+    "temps",
+    "sagesse"
+   ],
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Psaumes 90:12",
+     "open": {
+      "book": "psaumes",
+      "chapter": 90,
+      "verse": 12
+     }
+    }
+   ],
+   "contexte": "Le Psaume 90 s’ouvre par « Prière de Moïse, homme de Dieu ». Il oppose l’éternité de Dieu à la brièveté de la vie humaine (« mille ans à Tes yeux sont comme le jour d’hier »).",
+   "explication": "Compter ses jours, ce n’est pas se lamenter sur leur nombre limité, c’est apprendre à en faire un compte qui pèse : chaque jour est une unité de valeur. La sagesse du cœur naît de cette conscience que le temps est donné."
+  },
+  {
+   "id": "shab-31a",
+   "he": "דַּעֲלָךְ סְנֵי לְחַבְרָךְ לָא תַּעֲבֵיד — זוֹ הִיא כׇּל הַתּוֹרָה כּוּלָּהּ, וְאִידַּךְ פֵּירוּשָׁהּ הוּא, זִיל גְּמוֹר.",
+   "fr": "Ce que tu détestes, ne le fais pas à ton prochain : c’est toute la Torah, le reste n’en est que le commentaire. Va, et étudie.",
+   "auteur": "Hillel l’Ancien",
+   "epoque": "Ier siècle av. è.c.",
+   "fidelite": "texte",
+   "themes": [
+    "règle d’or",
+    "étude"
+   ],
+   "sources": [
+    {
+     "type": "talmud",
+     "ref": "Shabbat 31a",
+     "open": {
+      "id": "shabbat",
+      "label": "31a"
+     }
+    },
+    {
+     "type": "tanakh",
+     "ref": "Lévitique 19:18",
+     "open": {
+      "book": "levitique",
+      "chapter": 19,
+      "verse": 18
+     }
+    }
+   ],
+   "contexte": "Un homme non juif se présente devant Shammaï : il veut se convertir, à condition qu’on lui enseigne toute la Torah « sur un pied ». Shammaï le chasse avec la règle qu’il tenait à la main. Il se rend alors chez Hillel, qui l’accueille et lui répond par cette phrase (en araméen dans le texte).",
+   "explication": "Hillel ne réduit pas la Torah à un slogan : il donne le principe, puis ajoute aussitôt « va, et étudie ». Le principe moral est la clé ; l’étude en montre les applications. Il reformule négativement le verset « Tu aimeras ton prochain comme toi-même » (Lévitique 19:18) en une règle que chacun peut appliquer immédiatement."
+  },
+  {
+   "id": "taan-7a",
+   "he": "הַרְבֵּה לָמַדְתִּי מֵרַבּוֹתַי, וּמֵחֲבֵירַי יוֹתֵר מֵרַבּוֹתַי, וּמִתַּלְמִידַי יוֹתֵר מִכּוּלָּן.",
+   "fr": "J’ai beaucoup appris de mes maîtres, davantage encore de mes compagnons, et plus que de tous, de mes élèves.",
+   "auteur": "Rabbi Hanina",
+   "epoque": "IIIe siècle",
+   "fidelite": "texte",
+   "themes": [
+    "étude",
+    "transmission",
+    "humilité"
+   ],
+   "sources": [
+    {
+     "type": "talmud",
+     "ref": "Ta’anit 7a",
+     "open": {
+      "id": "taanit",
+      "label": "7a"
+     }
+    },
+    {
+     "type": "michna",
+     "ref": "Pirkei Avot 4:1",
+     "open": {
+      "id": "avot",
+      "chapter": 4,
+      "mishna": 1
+     }
+    }
+   ],
+   "contexte": "Rabbi Hanina, sage de la Terre d’Israël, est cité dans un passage où la Torah est comparée à un arbre : de même qu’un petit bois allume un grand, de petits étudiants aiguisent les grands. C’est de là qu’il tire cette confidence sur sa propre expérience.",
+   "explication": "On pense que l’on apprend d’abord de ses maîtres. Rabbi Hanina dit : on apprend aussi de ses pairs, et surtout de ceux qu’on enseigne, parce que leurs questions obligent à clarifier ce qu’on croyait savoir. Cela rejoint Ben Zoma : « Qui est sage ? Celui qui apprend de tout homme » (Avot 4:1)."
+  },
+  {
+   "id": "bm-58b",
+   "he": "כׇּל הַמַּלְבִּין פְּנֵי חֲבֵירוֹ בָּרַבִּים, כְּאִילּוּ שׁוֹפֵךְ דָּמִים.",
+   "fr": "Quiconque fait blêmir le visage de son prochain en public, c’est comme s’il versait son sang.",
+   "auteur": "Enseignement des Tanaïm (baraïta), cité devant Rav Nahman bar Yitzhak",
+   "epoque": "enseignement tanaïtique ; Guémara : IIIe–IVe siècle",
+   "fidelite": "texte",
+   "themes": [
+    "honneur",
+    "parole",
+    "humiliation"
+   ],
+   "sources": [
+    {
+     "type": "talmud",
+     "ref": "Bava Metzia 58b",
+     "open": {
+      "id": "bava-metzia",
+      "label": "58b"
+     }
+    }
+   ],
+   "contexte": "Ce passage de la Guémara traite de l’oppression par la parole (« ona’at dévarim »). Quand le maître enseigne cette baraïta devant Rav Nahman bar Yitzhak, celui-ci répond : « Tu as bien dit, car j’ai vu le rouge s’en aller et le blanc venir » : la honte fait d’abord rougir, puis pâlir.",
+   "explication": "L’image est physique : la honte retire le sang du visage. Humilier quelqu’un en public n’est pas une simple impolitesse mais une atteinte comparable, symboliquement, à un meurtre. Quelques lignes plus loin, la Guémara compte parmi ceux qui « descendent à la Guéhinnom sans en remonter » celui qui humilie son prochain en public."
+  },
+  {
+   "id": "yoma-9b",
+   "he": "מִקְדָּשׁ שֵׁנִי שֶׁהָיוּ עוֹסְקִין בְּתוֹרָה וּבְמִצְוֹת וּגְמִילוּת חֲסָדִים, מִפְּנֵי מָה חָרַב? מִפְּנֵי שֶׁהָיְתָה בּוֹ שִׂנְאַת חִנָּם.",
+   "fr": "Mais le Second Temple, où l’on s’occupait de Torah, de mitsvot et d’actes de bonté, pourquoi fut-il détruit ? À cause de la haine gratuite.",
+   "auteur": "Guémara (enseignement des Tanaïm)",
+   "epoque": "enseignement tanaïtique",
+   "fidelite": "texte",
+   "themes": [
+    "unité",
+    "haine gratuite",
+    "Temple"
+   ],
+   "sources": [
+    {
+     "type": "talmud",
+     "ref": "Yoma 9b",
+     "open": {
+      "id": "yoma",
+      "label": "9b"
+     }
+    }
+   ],
+   "contexte": "La Guémara se demande pourquoi le Premier Temple fut détruit et répond : à cause de trois fautes (idolâtrie, débauche et effusion de sang). Puis elle interroge : et le Second, où l’on étudiait et pratiquait la bonté ? Réponse : la haine gratuite (sin’at hinam), qui vaut à elle seule les trois autres fautes.",
+   "explication": "Une communauté peut être irréprochable dans l’étude, les mitsvot et la bonté, et pourtant s’effondrer par la haine entre ses membres. D’où l’importance de l’unité, rappelée tout particulièrement à l’approche de Ticha be-Av.",
+   "quand": [
+    {
+     "mois": "Av",
+     "du": 1,
+     "au": 9
+    }
+   ]
+  },
+  {
+   "id": "sanh-4-5",
+   "he": "כָּל הַמְאַבֵּד נֶפֶשׁ אַחַת מִיִּשְׂרָאֵל, מַעֲלֶה עָלָיו הַכָּתוּב כְּאִלּוּ אִבֵּד עוֹלָם מָלֵא. … וְכָל הַמְקַיֵּם נֶפֶשׁ אַחַת מִיִּשְׂרָאֵל, מַעֲלֶה עָלָיו הַכָּתוּב כְּאִלּוּ קִיֵּם עוֹלָם מָלֵא.",
+   "fr": "Quiconque détruit une seule âme d’Israël, l’Écriture le lui compte comme s’il avait détruit un monde entier ; et quiconque préserve une seule âme d’Israël, l’Écriture le lui compte comme s’il avait préservé un monde entier.",
+   "auteur": "Michna",
+   "epoque": "enseignement tanaïtique",
+   "fidelite": "texte",
+   "themes": [
+    "valeur de la vie",
+    "responsabilité"
+   ],
+   "sources": [
+    {
+     "type": "michna",
+     "ref": "Sanhedrin 4:5",
+     "open": {
+      "id": "sanhedrin",
+      "chapter": 4,
+      "mishna": 5
+     }
+    }
+   ],
+   "contexte": "Cette phrase conclut l’exhortation faite aux témoins dans un procès capital : avant de les entendre, les juges leur rappellent le poids de leur témoignage. Elle explique « pourquoi l’homme a été créé seul » : Dieu a créé un seul être humain, d’où le principe que chaque vie est un monde.",
+   "explication": "Le texte imprimé dit « une âme d’Israël » ; les manuscrits de la Michna et du Talmud lisent « une âme » tout court, et c’est ainsi que la maxime est le plus souvent citée. Dans les deux cas, l’idée est la même : une vie n’est pas une unité parmi d’autres, c’est un monde, parce que chacun descend d’un homme unique, et chacun peut dire : « Le monde a été créé pour moi »."
+  },
+  {
+   "id": "rambam-teshouva-5-2",
+   "he": "רשות לכל אדם נתונה, אם רצה להטות עצמו לדרך טובה ולהיות צדיק, הרשות בידו, ואם רצה להטות עצמו לדרך רעה ולהיות רשע, הרשות בידו",
+   "fr": "Le libre arbitre est donné à chacun : s’il veut s’incliner vers la voie du bien et devenir juste, il le peut ; s’il veut s’incliner vers la voie du mal et devenir mauvais, il le peut.",
+   "auteur": "Rambam (Maïmonide)",
+   "epoque": "XIIe siècle",
+   "fidelite": "texte",
+   "themes": [
+    "libre arbitre",
+    "responsabilité"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Rambam, Mishné Torah, Hilkhot Teshouva 5:1-2"
+    }
+   ],
+   "contexte": "Au chapitre 5 des Lois du repentir, Maïmonide (1138-1204, Égypte) établit le principe du libre arbitre, sans lequel ni les commandements, ni la récompense, ni le repentir n’auraient de sens.",
+   "explication": "Le Rambam écarte l’idée que le destin ou les astres déterminent le caractère d’une personne. Chacun peut devenir juste « comme Moïse » ou mauvais « comme Jéroboam ». C’est exigeant et libérateur : personne ne peut se retrancher derrière sa nature, et nul n’est condamné d’avance.",
+   "relire": "Vérifier le texte hébreu exact (Hilkhot Teshouva 5:1-2), l’édition et la référence."
+  },
+  {
+   "id": "rambam-teshouva-3-4",
+   "he": "עורו ישנים משנתכם ונרדמים הקיצו מתרדמתכם",
+   "fr": "Réveillez-vous, endormis, de votre sommeil ; et vous qui sommeillez, sortez de votre torpeur.",
+   "auteur": "Rambam (Maïmonide)",
+   "epoque": "XIIe siècle",
+   "fidelite": "texte",
+   "themes": [
+    "téchouva",
+    "éveil",
+    "Elloul"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Rambam, Mishné Torah, Hilkhot Teshouva 3:4"
+    }
+   ],
+   "contexte": "Maïmonide explique ici le sens du son du shofar à Roch Hachana : bien que ce soit un décret de la Torah, il contient une allusion : « Réveillez-vous, endormis, de votre sommeil ». Il poursuit : « Examinez vos actes, revenez et souvenez-vous de votre Créateur ».",
+   "explication": "Le shofar n’apprend rien : il réveille. Le Rambam décrit le sommeil de l’homme qui passe sa vie dans la routine et les futilités, en oubliant l’essentiel. Le mois d’Elloul et les dix jours de téchouva sont le moment de cet éveil.",
+   "quand": [
+    {
+     "mois": "Elul"
+    },
+    {
+     "mois": "Tishri",
+     "du": 1,
+     "au": 10
+    }
+   ],
+   "relire": "Vérifier le texte hébreu exact et la référence (Hilkhot Teshouva 3:4)."
+  },
+  {
+   "id": "rambam-tsedaka-10-7",
+   "fr": "Le plus haut degré de la tsedaka est de soutenir celui qui est dans le besoin en lui donnant un don, un prêt, une association ou un travail, afin qu’il se renforce et n’ait plus à demander à personne.",
+   "auteur": "Rambam (Maïmonide)",
+   "epoque": "XIIe siècle",
+   "fidelite": "resume",
+   "themes": [
+    "tsedaka",
+    "dignité"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Rambam, Mishné Torah, Hilkhot Matnot Aniyim 10:7"
+    }
+   ],
+   "contexte": "À la fin des Lois sur les dons aux pauvres, Maïmonide classe huit degrés de tsedaka. Le plus élevé n’est pas le don le plus important mais celui qui rend l’autre autonome.",
+   "explication": "Donner une aumône soulage ; donner les moyens de ne plus avoir besoin d’aumône libère. Le critère du Rambam est la dignité du receveur. Les autres degrés suivent la même logique : plus la personne est préservée de la honte (don anonyme, don dont on ignore le destinataire), plus le don est élevé.",
+   "relire": "Texte français résumé de Matnot Aniyim 10:7 : vérifier la formulation avant de la citer entre guillemets."
+  },
+  {
+   "id": "nahman-lm-2-48",
+   "he": "כָּל הָעוֹלָם כֻּלּוֹ גֶּשֶׁר צַר מְאֹד, וְהָעִקָּר לֹא לְפַחֵד כְּלָל",
+   "fr": "Le monde entier est un pont très étroit ; et l’essentiel est de ne pas avoir peur du tout.",
+   "auteur": "Rabbi Nahman de Breslev",
+   "epoque": "1772-1810",
+   "fidelite": "texte",
+   "themes": [
+    "peur",
+    "confiance"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Likoutei Moharan, Tinyana 48"
+    }
+   ],
+   "contexte": "Rabbi Nahman (Ukraine, arrière-petit-fils du Baal Shem Tov) a prononcé cette parole dans l’une de ses leçons, recueillie dans le Likoutei Moharan. Elle est devenue l’un de ses enseignements les plus chantés.",
+   "explication": "Le pont est étroit : la vie comporte de vrais risques et des vrais choix. Rabbi Nahman n’interdit pas de ressentir la peur, il demande qu’elle ne gouverne pas. Sur un pont étroit, regarder dans le vide fait trébucher, alors que marcher d’un pas confiant permet de traverser.",
+   "relire": "Vérifier l’orthographe et la ponctuation du texte hébreu dans une édition du Likoutei Moharan."
+  },
+  {
+   "id": "dessler-ahava",
+   "fr": "L’amour ne naît pas de ce qu’on reçoit mais de ce qu’on donne : le mot hébreu ahava (« amour ») contient la racine hav, « donner ».",
+   "auteur": "Rav Eliyahou Eliézer Dessler",
+   "epoque": "1892-1953",
+   "fidelite": "resume",
+   "themes": [
+    "amour",
+    "don"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Mikhtav mé-Eliyahou, vol. I, Kountrès ha-Hessed"
+    }
+   ],
+   "contexte": "Rav Dessler, qui fut le surveillant spirituel (mashgia’h) de la yéchiva de Ponevezh, est l’auteur du Mikhtav mé-Eliyahou, publié après sa mort d’après ses lettres et ses leçons. Dans le « Kountrès ha-Hessed » (« Essai sur la bonté »), il distingue l’esprit de celui qui prend et celui qui donne.",
+   "explication": "Le sens commun dit : « Je donne à ceux que j’aime ». Rav Dessler inverse : on en vient à aimer ceux à qui l’on donne, parce que l’on investit en eux de soi-même. La bonté n’est donc pas seulement un effet de l’amour, elle en est une cause. Pour développer un lien, la voie est de donner d’abord.",
+   "relire": "Idée résumée, pas une citation littérale : vérifier la page, la formulation et l’étymologie (hav) dans le texte."
+  },
+  {
+   "id": "dessler-bechira",
+   "fr": "Le libre arbitre ne s’exerce pas sur tout : il se joue au point précis de l’épreuve, là où l’on est réellement tiraillé, et c’est là que l’homme est véritablement mesuré.",
+   "auteur": "Rav Eliyahou Eliézer Dessler",
+   "epoque": "1892-1953",
+   "fidelite": "resume",
+   "themes": [
+    "épreuve",
+    "libre arbitre"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Mikhtav mé-Eliyahou, vol. I, Kountrès ha-Behira"
+    }
+   ],
+   "contexte": "Dans l’essai sur le libre arbitre (« Kountrès ha-Behira »), Rav Dessler enseigne que chaque personne a son « point de choix » (nekoudat ha-behira) : ce qu’elle a déjà intégré ne lui demande plus d’effort, ce qui est encore hors de portée n’est pas l’enjeu. Le vrai combat est à la frontière.",
+   "explication": "Cela change le regard sur l’épreuve : ce n’est pas un échec de ne pas être déjà parfait, c’est précisément à cet endroit que se situe mon travail du moment. Deux personnes dans la même situation ne sont donc pas mesurées de la même façon : chacune l’est au point où se joue son propre choix.",
+   "relire": "Idée résumée, pas une citation littérale : vérifier la formulation et le passage exact du Kountrès ha-Behira."
+  },
+  {
+   "id": "shkop-shaarei-yosher",
+   "fr": "Élargir son « moi » : ne pas faire passer l’intérêt des autres après le sien, mais considérer les autres comme une part de soi-même, en commençant par la famille, puis la communauté, puis tout Israël.",
+   "auteur": "Rav Chimon Shkop",
+   "epoque": "1860-1939",
+   "fidelite": "resume",
+   "themes": [
+    "altruisme",
+    "amour du prochain"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Cha’arei Yosher, Introduction"
+    },
+    {
+     "type": "tanakh",
+     "ref": "Lévitique 19:18",
+     "open": {
+      "book": "levitique",
+      "chapter": 19,
+      "verse": 18
+     }
+    }
+   ],
+   "contexte": "Rav Shkop, doyen de la yéchiva de Grodno, explique dans l’introduction de son Cha’arei Yosher le verset « Tu aimeras ton prochain comme toi-même » : comment peut-on aimer l’autre comme soi ?",
+   "explication": "Sa réponse : au lieu de demander à l’égoïste de renoncer à lui-même, il l’invite à élargir ce qu’il appelle « moi ». Celui qui a ses enfants ou sa communauté dans son « moi » ne se sacrifie pas en travaillant pour eux : il travaille pour lui. La bonté devient alors une extension de soi plutôt qu’un renoncement.",
+   "relire": "Idée résumée, pas une citation littérale : vérifier la formulation et l’exposé de l’introduction du Cha’arei Yosher."
+  }
+ ]
+}

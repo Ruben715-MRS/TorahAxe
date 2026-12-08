@@ -1691,6 +1691,10 @@ function homeRenderToday(content) {
         practiceSection.appendChild(homeRows(practice));
         content.appendChild(practiceSection);
     }
+
+    // La citation du jour (js/app/quote.js) : en conclusion de l'onglet, comme la perle qui clôt un magazine. Réglages › Cartes d'étude du jour pour la masquer.
+    const quote = cardOn('quote') && typeof quoteToday === 'function' ? quoteToday(day.fixed, HebrewCalendarCore.hebrewFromFixed(day.fixed)) : null;
+    if (quote) content.appendChild(quoteCard(quote));
 }
 
 // --- Réglages --------------------------------------------------------------------------------------------------------------------------------------

@@ -8342,7 +8342,22 @@
     "on": "Cases « étudié »",
     "setting_note": "Affiche, sous les cartes d'étude du jour, une case à cocher par étude quand vous l'avez faite. Simple repère personnel, gardé sur cet appareil : il ne compte pas dans la série.",
     "kind_chemirat": "'Hafets 'Haïm du jour",
-    "card_chemirat": "'Hafets 'Haïm du jour (lois de la médisance, un extrait par jour)"
+    "card_chemirat": "'Hafets 'Haïm du jour (lois de la médisance, un extrait par jour)",
+    "card_quote": "Citation du jour (une parole de sage, avec son contexte et ses sources)"
+  },
+  "quote": {
+    "card_label": "Citation du jour",
+    "sheet_title": "Citation du jour",
+    "close": "Fermer",
+    "context": "Contexte",
+    "explanation": "Explication",
+    "sources": "Sources",
+    "open_source": "Ouvrir {ref} dans l'application",
+    "resume_note": "Idée résumée : ce ne sont pas les mots mêmes du sage.",
+    "resume_short": "(idée résumée)",
+    "share": "Partager",
+    "copied": "Citation copiée",
+    "copy_failed": "Copie impossible"
   },
   "omer": {
     "title": "Compte de l'Omer",
