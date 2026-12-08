@@ -3908,6 +3908,358 @@
    "contexte": "La mitsva 241 est l’interdiction de se venger (« Tu ne te vengeras pas », Lévitique 19:18). Le Séfer ha-‘Hinoukh illustre avec l’exemple du Sifra : quelqu’un demande une faucille à son voisin, qui refuse ; le lendemain, le voisin lui demande une hache et reçoit la réponse : « Je ne te la prête pas, comme tu ne m’as pas prêté ma faucille ». C’est cela, la vengeance. Il en donne ensuite les raisons profondes.",
    "explication": "La mitsva n’interdit pas seulement la violence : elle interdit la réponse en miroir, le refus de rendre un service parce qu’on en a été privé. Le ‘Hinoukh y voit une fonction sociale : mettre fin à la chaîne des rancunes. Si chacun répond à la mesure de ce qu’il a subi, les conflits ne finissent jamais.",
    "relire": "Vérifier l’attribution du Séfer ha-‘Hinoukh (Aharon ha-Lévi de Barcelone)."
+  },
+  {
+   "fidelite": "texte",
+   "id": "sacks-bereshit-nom",
+   "originale": {
+    "langue": "en",
+    "texte": "Only when we respect and recognise the uniqueness of another person are we capable of respecting and recognising the uniqueness of God Himself."
+   },
+   "fr": "Ce n’est que lorsque nous respectons et reconnaissons le caractère unique d’une autre personne que nous sommes capables de respecter et de reconnaître le caractère unique de Dieu Lui-même.",
+   "themes": [
+    "respect",
+    "unicité de la personne",
+    "relation à Dieu"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Rabbi Jonathan Sacks, Covenant and Conversation Family Edition (Maggid Books, 2023), Béréchit"
+    },
+    {
+     "type": "tanakh",
+     "ref": "Genèse 3:20",
+     "open": {
+      "book": "genesis",
+      "chapter": 3,
+      "verse": 20
+     }
+    }
+   ],
+   "verifie": "Sefaria, Covenant and Conversation Family Edition, Bereshit, I; The Genesis of Love (texte anglais vérifié mot à mot)",
+   "contexte": "Rabbi Sacks, grand rabbin du Royaume-Uni de 1991 à 2013, compare deux récits de la création. Dans le premier, Adam appelle la femme « icha » (« femme »), un nom commun ; dans le second, il l’appelle « ‘Hava » (Ève), un nom propre. Il relève que la Torah ne désigne Dieu par son nom propre (le Tétragramme) qu’après ce moment, alors qu’avant elle utilisait « Elohim », l’aspect impersonnel (la loi, le pouvoir, la justice).",
+   "explication": "Traiter quelqu’un comme une catégorie (« un client », « un étranger », « une femme ») n’est pas la même chose que l’appeler par son nom. Sacks en tire que notre capacité à voir Dieu comme une présence personnelle dépend de notre capacité à voir chaque être humain dans sa singularité. La relation aux autres est l’école de la relation à Dieu.",
+   "auteur": "Rabbi Jonathan Sacks",
+   "epoque": "1948-2020 (Royaume-Uni)"
+  },
+  {
+   "fidelite": "texte",
+   "id": "sacks-chayei-sara-pourquoi",
+   "originale": {
+    "langue": "en",
+    "texte": "It was Sara and Avraham’s sense of destiny and calling that gave their lives purpose and allowed them to survive the difficult times and even the unfulfilled goals at the end of their lives – because they had faith that the journey was not yet over."
+   },
+   "fr": "C’est le sentiment de destinée et de vocation de Sara et d’Avraham qui donnait un but à leur vie et leur permettait de traverser les moments difficiles, et même les buts inachevés à la fin de leur vie, parce qu’ils avaient la foi que le voyage n’était pas encore terminé.",
+   "themes": [
+    "sens de la vie",
+    "vocation",
+    "persévérance"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Rabbi Jonathan Sacks, Covenant and Conversation Family Edition (Maggid Books, 2023), ‘Hayé Sara"
+    },
+    {
+     "type": "tanakh",
+     "ref": "Genèse 23:1",
+     "open": {
+      "book": "genesis",
+      "chapter": 23,
+      "verse": 1
+     }
+    }
+   ],
+   "verifie": "Sefaria, Covenant and Conversation Family Edition, Chayei Sarah, I; To Have a Why (texte anglais vérifié mot à mot)",
+   "contexte": "Rabbi Sacks s’interroge sur l’étrangeté du début de la paracha ‘Hayé Sara. Rachi explique que les années de Sara étaient « toutes également bonnes », alors que sa vie fut pleine d’épreuves ; et le texte dit qu’Avraham mourut « rassasié », alors qu’il n’a pas vu les promesses se réaliser. Sacks cite le philosophe Nietzsche : « Celui qui a un pourquoi dans la vie peut supporter presque n’importe quel comment ».",
+   "explication": "La clé qu’il propose pour comprendre une mort est de comprendre une vie. Sara et Avraham pouvaient mourir satisfaits parce que leur vie avait un sens qui dépassait ce qu’ils avaient pu accomplir : ils avaient fait les premiers pas d’une histoire plus longue. Le sens donne la force de supporter l’inachevé.",
+   "auteur": "Rabbi Jonathan Sacks",
+   "epoque": "1948-2020 (Royaume-Uni)"
+  },
+  {
+   "fidelite": "texte",
+   "id": "sacks-metzora-paroles",
+   "originale": {
+    "langue": "en",
+    "texte": "In our day and age, social media has become a place overflowing with hateful speech, and we need the laws of lashon hara more than ever."
+   },
+   "fr": "À notre époque, les réseaux sociaux sont devenus un lieu débordant de paroles haineuses, et nous avons plus que jamais besoin des lois du lachon hara.",
+   "themes": [
+    "médisance",
+    "réseaux sociaux",
+    "parole"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Rabbi Jonathan Sacks, Covenant and Conversation Family Edition (Maggid Books, 2023), Métsora"
+    },
+    {
+     "type": "talmud",
+     "ref": "Arakhin 15b",
+     "open": {
+      "id": "arakhin",
+      "label": "15b"
+     }
+    }
+   ],
+   "verifie": "Sefaria, Covenant and Conversation Family Edition, Metzora, I; Words That Heal (texte anglais vérifié mot à mot)",
+   "contexte": "Les paracha Tazria-Métsora traitent de la tsaraat, une affection de la peau que les Sages liaient à la médisance (lachon hara) : le mot « métsora » serait une contraction de « motsi chem ra », « celui qui répand une mauvaise réputation ». Dans l’édition « Family » de ses commentaires, Rabbi Sacks rappelle ce que disent les Sages : le lachon hara blesse trois personnes (celui qui parle, celui dont on parle et celui qui écoute), thème qu’on retrouve dans Arakhin 15b.",
+   "explication": "Sacks actualise un enseignement très ancien. La parole qui blesse circule aujourd’hui à une échelle inédite, sans visage et sans délai de réflexion. Les règles du lachon hara demandent de s’arrêter avant de parler, d’écrire ou de partager, et de se demander si cette parole sert à construire ou à détruire.",
+   "auteur": "Rabbi Jonathan Sacks",
+   "epoque": "1948-2020 (Royaume-Uni)"
+  },
+  {
+   "fidelite": "texte",
+   "id": "sacks-mishpatim-etranger",
+   "originale": {
+    "langue": "en",
+    "texte": "Whichever way we look at it, there is something powerful about the Torah’s concern for the stranger – together with the historical reminder that “you yourselves were slaves in Egypt.”"
+   },
+   "fr": "De quelque manière qu’on le regarde, il y a quelque chose de puissant dans le souci de la Torah pour l’étranger, avec le rappel historique : « vous-mêmes avez été esclaves en Égypte ».",
+   "themes": [
+    "étranger",
+    "mémoire",
+    "identité juive"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Rabbi Jonathan Sacks, Covenant and Conversation Family Edition (Maggid Books, 2023), Michpatim"
+    },
+    {
+     "type": "tanakh",
+     "ref": "Exode 23:9",
+     "open": {
+      "book": "exode",
+      "chapter": 23,
+      "verse": 9
+     }
+    }
+   ],
+   "verifie": "Sefaria, Covenant and Conversation Family Edition, Mishpatim, II; Loving the Stranger (texte anglais vérifié mot à mot)",
+   "contexte": "Rabbi Sacks souligne que le premier et le dernier des commandements de justice sociale dans Michpatim concernent le « guer », l’étranger (Exode 22:20 et 23:9). Il présente deux explications du Ramban (la vulnérabilité politique et la fragilité émotionnelle de l’étranger) et une de l’Or ha-‘Haïm (l’humilité : ne pas se croire supérieur parce qu’on est fils de l’alliance).",
+   "explication": "La Torah ne fonde pas la protection de l’étranger sur un principe abstrait mais sur la mémoire : « vous savez ce que ressent l’étranger ». Pour Sacks, cela fait partie de ce qui définit l’identité juive : se souvenir d’avoir été faible, et en faire une source d’attention pour ceux qui le sont aujourd’hui.",
+   "auteur": "Rabbi Jonathan Sacks",
+   "epoque": "1948-2020 (Royaume-Uni)"
+  },
+  {
+   "fidelite": "texte",
+   "id": "kook-orot-hakodesh",
+   "he": "חכמת הקודש היא נעלה מכל חכמה, בזה, שהיא מהפכת את הרצון והתכונה הנפשית של לומדיה",
+   "fr": "La sagesse de la sainteté est supérieure à toute autre sagesse en ceci qu’elle transforme la volonté et la nature de l’âme de ceux qui l’étudient.",
+   "auteur": "Rav Avraham Its’hak Kook",
+   "epoque": "1865-1935",
+   "themes": [
+    "étude",
+    "transformation",
+    "sagesse"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Rav Kook, Orot ha-Kodech, vol. 1, section 1"
+    }
+   ],
+   "verifie": "Sefaria, Orot HaKodesh, Part 1, 1 (Wikitext)",
+   "contexte": "Orot ha-Kodech (« Les lumières de la sainteté ») est un recueil de réflexions philosophiques et mystiques de Rav Kook, publié par son disciple Rav David Cohen (le Nazir). Cette phrase ouvre le recueil. Il y compare la sagesse sacrée aux autres sagesses du monde, qui décrivent des réalités belles et élevées mais ne changent pas celui qui les étudie.",
+   "explication": "Le critère de Rav Kook est la transformation : une connaissance sacrée se reconnaît à ce qu’elle change en celui qui l’étudie. On peut connaître beaucoup sans devenir meilleur ; l’étude de la Torah, elle, est censée transformer la volonté elle-même. C’est une exigence pour qui étudie : se demander ce que l’étude a changé en soi.",
+   "relire": "Vérifier la présentation de l’ouvrage (éditeur, date, rôle de Rav Cohen) et la traduction de « hafékhet »."
+  },
+  {
+   "fidelite": "texte",
+   "id": "taanit-21a-gam-zou",
+   "he": "וְאַמַּאי קָרוּ לֵיהּ נַחוּם אִישׁ גַּם זוֹ דְּכׇל מִילְּתָא דַּהֲוָה סָלְקָא לֵיהּ, אֲמַר: גַּם זוֹ לְטוֹבָה.",
+   "sources": [
+    {
+     "type": "talmud",
+     "ref": "Ta’anit 21a",
+     "open": {
+      "id": "taanit",
+      "label": "21a"
+     }
+    }
+   ],
+   "fr": "Pourquoi l’appelait-on Nahoum Ich Gam Zou ? Parce que, quoi qu’il lui arrivât, il disait : « Gam zou le-tova » (« Cela aussi est pour le bien »).",
+   "auteur": "Talmud (Ta’anit 21a)",
+   "epoque": "récit talmudique",
+   "themes": [
+    "confiance",
+    "épreuve",
+    "optimisme"
+   ],
+   "contexte": "Le Talmud raconte que Nahoum fut envoyé porter un présent à l’empereur, un coffre rempli de pierres précieuses et de perles. En chemin, des aubergistes remplacèrent le contenu par de la terre ; arrivé devant l’empereur, qui voulait le faire exécuter, il dit : « Cela aussi est pour le bien ». Élie le Prophète apparut sous les traits d’un conseiller et dit que cette terre était peut-être de la poussière d’Avraham, qui devenait des épées dans ses combats. La terre fut essayée en guerre et l’empereur combla Nahoum de présents.",
+   "explication": "Le récit n’enseigne pas que tout est bien : Nahoum ne dit pas « tout est parfait », mais « cela aussi » peut mener à un bien. C’est une manière de ne pas laisser la déception clore l’histoire. La confiance consiste à attendre la suite avant de juger. Il faut distinguer cela d’un déni : le texte ne demande pas de feindre la joie, mais de garder l’espoir.",
+   "relire": "Vérifier le récit complet (Ta’anit 21a) et le sens de « mélouman bé-nissin » (« habitué aux miracles »)."
+  },
+  {
+   "fidelite": "texte",
+   "id": "ber-60b-akiva",
+   "he": "לְעוֹלָם יְהֵא אָדָם רָגִיל לוֹמַר: ״כׇּל דְּעָבֵיד רַחֲמָנָא לְטָב עָבֵיד״.",
+   "sources": [
+    {
+     "type": "talmud",
+     "ref": "Berakhot 60b",
+     "open": {
+      "id": "berakhot",
+      "label": "60b"
+     }
+    }
+   ],
+   "fr": "Que l’homme ait toujours l’habitude de dire : « Tout ce que fait le Miséricordieux, Il le fait pour le bien. »",
+   "auteur": "Rabbi Akiva (selon Rav Houna, au nom de Rav)",
+   "epoque": "v. 50-135",
+   "themes": [
+    "confiance",
+    "épreuve",
+    "habitude"
+   ],
+   "contexte": "Le Talmud illustre cette parole par un récit : Rabbi Akiva, arrivant dans une ville, ne trouve personne pour l’héberger et dit : « Tout ce que fait le Miséricordieux est pour le bien ». Il dort dehors ; le vent éteint sa lampe, un chat mange son coq, un lion dévore son âne. À chaque fois, il répète la phrase. La nuit, une troupe de brigands prend la ville ; lui, sans lumière ni bruit, est épargné, et il dit : « Ne vous avais-je pas dit que tout ce que fait Dieu est pour le bien ? ».",
+   "explication": "La phrase est un entraînement : le Talmud dit qu’il faut en prendre l’habitude (« ragil lomar »). On ne ressent pas toujours que l’événement est bon ; mais on peut choisir de ne pas conclure trop vite. Le récit d’Akiva ne dit pas que chaque malheur cache un bienfait immédiat, il montre que l’on ne voit qu’une partie de l’histoire.",
+   "relire": "Vérifier la chaîne de transmission (Rav Houna – Rav – Rabbi Meïr / Rabbi Akiva) et la fin du récit."
+  },
+  {
+   "fidelite": "texte",
+   "id": "ber-5a-yetser",
+   "he": "לְעוֹלָם יַרְגִּיז אָדָם יֵצֶר טוֹב עַל יֵצֶר הָרַע, שֶׁנֶּאֱמַר: ״רִגְזוּ וְאַל תֶּחֱטָאוּ״ אִם נִצְּחוֹ מוּטָב, וְאִם לָאו יַעֲסוֹק בַּתּוֹרָה",
+   "sources": [
+    {
+     "type": "talmud",
+     "ref": "Berakhot 5a",
+     "open": {
+      "id": "berakhot",
+      "label": "5a"
+     }
+    },
+    {
+     "type": "tanakh",
+     "ref": "Psaumes 4:5",
+     "open": {
+      "book": "psaumes",
+      "chapter": 4,
+      "verse": 5
+     }
+    }
+   ],
+   "fr": "Que l’homme excite toujours son bon penchant contre son mauvais penchant, comme il est dit : « Tremblez et ne péchez pas ». S’il le vainc, tant mieux ; sinon, qu’il s’occupe de Torah.",
+   "auteur": "Rabbi Shimon ben Lakich (Rech Lakich)",
+   "epoque": "IIIe siècle (Terre d’Israël)",
+   "themes": [
+    "penchants",
+    "lutte intérieure",
+    "étude"
+   ],
+   "contexte": "Le texte se poursuit en étapes : s’il ne l’emporte pas par la Torah, qu’il lise le Chéma ; sinon qu’il se rappelle le jour de sa mort. Chaque étape s’appuie sur un mot du verset (Psaumes 4:5) : « Tremblez et ne péchez pas ; parlez en votre cœur, sur votre couche, et taisez-vous ».",
+   "explication": "Le Talmud décrit la lutte contre le mauvais penchant comme un entraînement graduel, avec des moyens de plus en plus forts. Il commence par « exciter » (hargiz) le bon penchant : il ne s’agit pas de supprimer l’autre, mais de mobiliser l’énergie contraire. Chaque échec a sa réponse suivante : on ne reste jamais sans recours.",
+   "relire": "Vérifier le sens de « hargiz » (exciter / provoquer) et la chaîne Rabbi Lévi bar Hama – Rech Lakich."
+  },
+  {
+   "fidelite": "texte",
+   "id": "avot-5-23-peine",
+   "he": "לְפוּם צַעֲרָא אַגְרָא",
+   "sources": [
+    {
+     "type": "michna",
+     "ref": "Pirkei Avot 5:23",
+     "open": {
+      "id": "avot",
+      "chapter": 5,
+      "mishna": 23
+     }
+    }
+   ],
+   "fr": "Selon la peine, la récompense.",
+   "auteur": "Ben Hé Hé",
+   "epoque": "Ier siècle",
+   "themes": [
+    "effort",
+    "persévérance",
+    "mérite"
+   ],
+   "contexte": "Cette maxime araméenne, « Lefum tsa‘ara agra », est l’avant-dernière de la Michna du chapitre 5 d’Avot ; elle suit celle de Ben Bag Bag sur la Torah (5:22). Ben Hé Hé est cité ailleurs dans la Michna comme un sage du temps de Hillel (le Talmud, Haguiga 9b, le rapproche de Ben Bag Bag).",
+   "explication": "La maxime peut s’entendre de plusieurs manières : plus l’effort est grand, plus la récompense est grande ; ou plus la tâche est difficile, plus elle a de valeur. Elle invite à ne pas se décourager devant la difficulté : ce qui coûte est ce qui compte. Mais elle ne dit pas qu’il faut chercher la souffrance pour elle-même.",
+   "relire": "Vérifier l’identité de Ben Hé Hé et la mention de Haguiga 9b."
+  },
+  {
+   "fidelite": "texte",
+   "id": "ps-121-1",
+   "he": "שִׁ֗יר לַֽמַּ֫עֲל֥וֹת אֶשָּׂ֣א עֵ֭ינַי אֶל־הֶהָרִ֑ים מֵ֝אַ֗יִן יָבֹ֥א עֶזְרִֽי׃ עֶ֭זְרִי מֵעִ֣ם יְהוָ֑ה עֹ֝שֵׂ֗ה שָׁמַ֥יִם וָאָֽרֶץ׃",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Psaumes 121:1-2",
+     "open": {
+      "book": "psaumes",
+      "chapter": 121,
+      "verse": 1,
+      "to": 2
+     }
+    }
+   ],
+   "fr": "Cantique des degrés. Je lève mes yeux vers les montagnes : d’où me viendra le secours ? Mon secours vient de l’Éternel, qui a fait le ciel et la terre.",
+   "auteur": "Psaumes",
+   "epoque": "période biblique",
+   "themes": [
+    "aide",
+    "confiance",
+    "voyage"
+   ],
+   "contexte": "Ce psaume (« Chir la-ma‘alot ») fait partie des quinze Cantiques des degrés (Psaumes 120-134). Les commentateurs hésitent sur le sens du premier verset : question (« d’où viendra mon secours ? ») ou affirmation. Le psaume entier est un psaume de protection : le mot « garder » (chamar) revient six fois.",
+   "explication": "Le premier verset pose une question, le deuxième y répond. Le regard se porte d’abord sur ce qui est imposant et lointain (les montagnes, parfois source de danger ou de refuge), avant de se tourner vers Celui qui les a faites. Le psaume dit que l’aide ne vient pas des lieux hauts du monde, mais de leur Créateur.",
+   "relire": "Vérifier le nombre de fois où « chamar » revient dans le psaume 121 (6 fois ?)."
+  },
+  {
+   "fidelite": "texte",
+   "id": "gen-28-15",
+   "he": "וְהִנֵּ֨ה אָנֹכִ֜י עִמָּ֗ךְ וּשְׁמַרְתִּ֙יךָ֙ בְּכֹ֣ל אֲשֶׁר־תֵּלֵ֔ךְ וַהֲשִׁ֣בֹתִ֔יךָ אֶל־הָאֲדָמָ֖ה הַזֹּ֑את כִּ֚י לֹ֣א אֶֽעֱזָבְךָ֔ עַ֚ד אֲשֶׁ֣ר אִם־עָשִׂ֔יתִי אֵ֥ת אֲשֶׁר־דִּבַּ֖רְתִּי לָֽךְ׃",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Genèse 28:15",
+     "open": {
+      "book": "genesis",
+      "chapter": 28,
+      "verse": 15
+     }
+    }
+   ],
+   "fr": "Voici que Je suis avec toi : Je te garderai partout où tu iras, Je te ramènerai sur cette terre, car Je ne t’abandonnerai pas avant d’avoir accompli ce que Je t’ai dit.",
+   "auteur": "La Torah (Béréchit)",
+   "epoque": "Torah écrite",
+   "themes": [
+    "présence",
+    "promesse",
+    "exil"
+   ],
+   "contexte": "Yaakov fuit son frère Essav et dort à Beth-El, en chemin vers Harân. Dans son rêve de l’échelle, Dieu lui parle et lui renouvelle les promesses faites à Avraham et Its’hak, puis lui donne cette assurance personnelle.",
+   "explication": "Yaakov part seul, sans biens, loin de sa famille. La promesse ne dit pas que le voyage sera facile, mais qu’il ne sera pas fait seul. C’est une des bases de la tradition d’une présence divine qui accompagne l’exil : « Je suis avec toi » précède « Je te garderai »."
+  },
+  {
+   "fidelite": "texte",
+   "id": "prov-3-27",
+   "he": "אַל־תִּמְנַע־ט֥וֹב מִבְּעָלָ֑יו בִּהְי֨וֹת לְאֵ֖ל ידיך#[יָדְךָ֣] לַעֲשֽׂוֹת׃",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Proverbes 3:27",
+     "open": {
+      "book": "proverbes",
+      "chapter": 3,
+      "verse": 27
+     }
+    }
+   ],
+   "fr": "Ne refuse pas un bien à celui à qui il est dû, quand il est en ton pouvoir de le faire.",
+   "auteur": "Salomon (Michlé)",
+   "epoque": "Xe siècle av. è.c. (selon la tradition)",
+   "themes": [
+    "bonté",
+    "dette",
+    "immédiateté"
+   ],
+   "contexte": "Ce verset appartient au chapitre 3 des Proverbes, une série d’exhortations adressées à un fils. Il est suivi du verset 28 : « Ne dis pas à ton prochain : va, reviens, et demain je te donnerai, alors que tu as de quoi ».",
+   "explication": "Le verset parle d’un bien « dû » : ce que l’on doit à l’autre n’est pas un don facultatif. L’expression « quand il est en ton pouvoir » rappelle que l’occasion existe, et qu’elle n’est pas éternelle. Le verset suivant condamne le report : reporter un bien à demain, c’est déjà le refuser."
   }
  ]
 }
