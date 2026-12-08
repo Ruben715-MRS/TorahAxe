@@ -774,14 +774,24 @@ div.home-card:active { background: var(--surface); }
 
 /* === Une loi par jour : la médisance (js/app/chemirat.js) === */
 .chem-body { display: flex; flex-direction: column; gap: 12px; }
-.chem-card { background: var(--card-bg, #fff); border: 1px solid var(--border-color, rgba(0, 0, 0, 0.12)); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.chem-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.chem-lang { flex: 1 1 220px; }
+.chem-size { display: flex; gap: 6px; }
+.chem-size .reader-size-btn { height: 44px; padding: 0 12px; }
+.chem-card { background: var(--card-bg, #fff); border: 1px solid var(--border-color, rgba(0, 0, 0, 0.12)); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
 .chem-card h3 { margin: 0; font-size: 18px; color: var(--text-dark); }
 .chem-card p { margin: 0; line-height: 1.5; }
 .chem-intro { font-style: italic; }
-.chem-seif { display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 1px solid var(--border-color, rgba(0, 0, 0, 0.1)); }
+.chem-seif { display: flex; flex-direction: column; gap: 12px; padding-top: 10px; border-top: 1px solid var(--border-color, rgba(0, 0, 0, 0.1)); }
 .chem-seif-n { font-size: 12px; font-weight: 700; color: var(--home-gold); }
-.chem-he { font-family: var(--home-heb); font-size: 20px; line-height: 1.9; text-align: right; }
+.chem-card .chem-fr { font-size: calc(16px * var(--reader-scale, 1)); line-height: 1.65; }
+.chem-card .chem-he { font-family: var(--home-heb); font-size: calc(20px * var(--reader-scale, 1)); line-height: 1.9; text-align: right; }
 .chem-credits { opacity: 0.8; }
-.chem-key { border-inline-start: 3px solid var(--home-gold); padding-inline-start: 10px; }
+/* « À retenir » : l'idée du jour, en tête de la carte, avant le texte. */
+.chem-card .chem-key { border-inline-start: 3px solid var(--home-gold); padding: 8px 12px; border-radius: 0 8px 8px 0; background: rgba(184, 134, 11, 0.09); }
+.chem-read { align-self: flex-start; }
+.chem-read.is-done { font-weight: 700; }
 .chem-story summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
-.chem-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+/* La barre du bas reste à l'écran pendant la lecture. */
+.chem-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; position: sticky; bottom: 0; z-index: 2; margin: 0 -4px; padding: 10px 4px calc(env(safe-area-inset-bottom, 0px) + 10px); background: var(--bg-color, #F2F4F7); box-shadow: 0 -6px 10px -6px rgba(0, 0, 0, 0.12); }
+.chem-nav .btn-secondary { flex: 1 1 auto; background: var(--surface, #fff); border: 1px solid var(--border-soft, #d5d9e2); color: var(--primary-blue, #0a1f5c); font-weight: 600; }

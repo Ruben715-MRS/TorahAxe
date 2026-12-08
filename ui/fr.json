@@ -4359,6 +4359,7 @@
     "glossary_go_talmud": "Talmud",
     "glossary_go_torahReader": "Tikkoun",
     "glossary_go_specialReadings": "Lectures",
+    "glossary_go_chemirat": "Le 'Hafets 'Haïm du jour",
     "glossary_go_statuts": "Statuts et unions",
     "glossary_go_tsaraat": "Plaies",
     "glossary_go_kotel": "Kotel",
@@ -9247,6 +9248,13 @@
     "part_lh": "Lachon hara (médisance)",
     "part_rk": "Rekhilouth (colportage)",
     "klal": "Règle {n}",
+    "position_short": "Jour {n} sur {total}",
+    "lang_label": "Langue du texte",
+    "lang_fr": "Français",
+    "lang_he": "עברית",
+    "lang_both": "Les deux",
+    "read_todo": "○ Marquer comme lu",
+    "read_done": "✓ Lu",
     "no_translation": "Traduction française en cours : pour l'instant, seul le texte hébreu est disponible.",
     "credits": "Texte hébreu : Séfer 'Hafets 'Haïm (1873), domaine public ; version numérique de Wikisource, via Sefaria, licence CC-BY-SA. Traduction et découpage en jours : TorahAxe."
   }

@@ -43,12 +43,16 @@ function chemCalendar() {
     };
 }
 
-function chemPrefCycle() {
-    try { return JSON.parse(localStorage.getItem(CHEM_KEY) || 'null').cycle || null; } catch (e) { return null; }
+function chemPrefs() {
+    try { const p = JSON.parse(localStorage.getItem(CHEM_KEY) || 'null'); return p && typeof p === 'object' ? p : {}; } catch (e) { return {}; }
 }
-function chemSavePrefCycle(cycle) {
-    try { localStorage.setItem(CHEM_KEY, JSON.stringify({ cycle: cycle })); } catch (e) { /* valable pour cette séance */ }
+function chemSavePrefs(patch) {
+    try { localStorage.setItem(CHEM_KEY, JSON.stringify(Object.assign(chemPrefs(), patch))); } catch (e) { /* valable pour cette séance */ }
 }
+function chemPrefCycle() { return chemPrefs().cycle || null; }
+function chemSavePrefCycle(cycle) { chemSavePrefs({ cycle: cycle }); }
+// Ce qu'on lit : « fr » (la traduction), « he » (le texte hébreu) ou « both » (les deux, la traduction d'abord).
+function chemPrefLang() { const l = chemPrefs().lang; return l === 'he' || l === 'both' ? l : 'fr'; }
 
 // Le jour d'aujourd'hui pour la carte de l'accueil : { position, day, total } ou null (plan pas encore chargé, hors cycle, ou jour pas encore traduit).
 function chemTodayLesson(fixed) {
@@ -59,6 +63,13 @@ function chemTodayLesson(fixed) {
     const pos = ChemiratCore.pick(ChemiratCore.positions(fixed, chemPlan, chemCalendar()), chemPrefCycle());
     const day = pos ? ChemiratCore.dayOf(chemPlan, pos.day) : null;
     return day && day.traduit ? { position: pos, day: day, total: chemPlan.length } : null;
+}
+
+// « Jour 88 sur 144 » : la légende de la carte d'Étude. Vide tant que le plan n'est pas chargé, ou hors cycle.
+function chemTodayLabel() {
+    const home = typeof homeDay === 'function' ? homeDay() : null;
+    const lesson = home ? chemTodayLesson(home.fixed) : null;
+    return lesson ? t('chemirat.position_short', { n: lesson.position.day, total: lesson.total }) : '';
 }
 
 function toolChemiratInit() {
@@ -112,6 +123,8 @@ function chemRender() {
 function chemDraw(active, pos, today, n, day, he, fr) {
     const body = toolEl('chem-body');
     toolClear(body);
+    const hasFr = !!(day.traduit && fr && fr.seifim);
+    const lang = hasFr ? chemPrefLang() : 'he';   // sans traduction, il n'y a que l'hébreu à montrer
 
     // Deux cycles en même temps : on choisit celui qu'on suit.
     if (active.length > 1) {
@@ -133,41 +146,90 @@ function chemDraw(active, pos, today, n, day, he, fr) {
     body.appendChild(chemEl('p', 'tool-small', t('chemirat.position', { n: n, total: chemPlan.length, cycle: pos.cycle }) + (n === today ? '' : ' · ' + t('chemirat.not_today'))));
     body.appendChild(chemEl('p', 'tool-small', t('chemirat.part_' + k.partie) + ' · ' + t('chemirat.klal', { n: k.klal }) + ' · ' + range));
 
-    const jourFr = fr && fr.jours ? fr.jours[String(day.seifim[0])] : null;
+    // Les réglages d'affichage : la langue du texte (français, hébreu, ou les deux) et sa taille (A− / A+, le même réglage que le Tanakh et le Talmud).
+    const bar = chemEl('div', 'chem-bar');
+    if (hasFr) {
+        const seg = chemEl('div', 'segmented chem-lang');
+        seg.setAttribute('role', 'group');
+        seg.setAttribute('aria-label', t('chemirat.lang_label'));
+        [['fr', t('chemirat.lang_fr')], ['he', t('chemirat.lang_he')], ['both', t('chemirat.lang_both')]].forEach(([value, text]) => {
+            const b = chemEl('button', lang === value ? 'active' : '', text);
+            b.type = 'button';
+            if (value === 'he') b.lang = 'he';
+            b.setAttribute('aria-pressed', lang === value ? 'true' : 'false');
+            b.onclick = () => { chemSavePrefs({ lang: value }); chemDraw(active, pos, today, n, day, he, fr); };
+            seg.appendChild(b);
+        });
+        bar.appendChild(seg);
+    }
+    const size = chemEl('div', 'chem-size');
+    size.setAttribute('role', 'group');
+    size.setAttribute('aria-label', t('tools.reader_size'));
+    [[-1, 'A−', 'chem-size-small'], [1, 'A+', 'chem-size-big']].forEach(([step, text, cls]) => {
+        const b = chemEl('button', 'reader-size-btn ' + cls, text);
+        b.type = 'button';
+        b.dataset.step = String(step);
+        b.onclick = () => { if (typeof readerSizeStep === 'function') readerSizeStep(step); };
+        size.appendChild(b);
+    });
+    bar.appendChild(size);
+    body.appendChild(bar);
+
+    const jourFr = hasFr && fr.jours ? fr.jours[String(day.seifim[0])] : null;
     const card = chemEl('article', 'chem-card');
     if (jourFr) card.appendChild(chemEl('h3', '', jourFr.titre));
+    // L'idée du jour, avant le texte.
+    if (jourFr && jourFr.retenir && lang !== 'he') {
+        const key = chemEl('p', 'chem-key');
+        key.append(chemEl('strong', '', t('chemirat.remember') + ' '), document.createTextNode(jourFr.retenir));
+        card.appendChild(key);
+    }
     // La première fois qu'on entre dans une règle, son chapeau.
     if (day.seifim[0] === 1) {
-        if (fr && fr.intro) card.appendChild(chemEl('p', 'chem-intro', fr.intro));
-        else if (he.intro && he.intro.length) card.appendChild(chemHebrew(he.intro.join(' ')));
+        if (lang !== 'he' && fr && fr.intro) card.appendChild(chemEl('p', 'chem-intro chem-fr', fr.intro));
+        else if (lang !== 'fr' && he.intro && he.intro.length) card.appendChild(chemHebrew(he.intro.join(' ')));
     }
     ChemiratCore.seifimOf(day, he.seifim).forEach(s => {
         const block = chemEl('section', 'chem-seif');
         block.appendChild(chemEl('span', 'chem-seif-n', '§ ' + s.n));
-        // La traduction d'un seif : un texte, ou une liste de paragraphes (un par paragraphe de l'hébreu).
-        if (fr && fr.seifim && fr.seifim[s.n - 1]) [].concat(fr.seifim[s.n - 1]).forEach(par => block.appendChild(chemEl('p', 'chem-fr', par)));
-        s.paragraphs.forEach(par => block.appendChild(chemHebrew(par)));
+        // La traduction d'un seif : un texte, ou une liste de paragraphes (un par paragraphe de l'hébreu) ; chacun est coupé en paragraphes de lecture.
+        if (lang !== 'he' && fr && fr.seifim && fr.seifim[s.n - 1]) {
+            [].concat(fr.seifim[s.n - 1]).forEach(par => ChemiratCore.chunk(par).forEach(piece => block.appendChild(chemEl('p', 'chem-fr', piece))));
+        }
+        if (lang !== 'fr') s.paragraphs.forEach(par => block.appendChild(chemHebrew(par)));
         card.appendChild(block);
     });
     if (!day.traduit) card.appendChild(chemEl('p', 'tool-small', t('chemirat.no_translation')));
-    if (jourFr && jourFr.retenir) {
+    if (jourFr && jourFr.retenir && lang === 'he') {
         const key = chemEl('p', 'chem-key');
         key.append(chemEl('strong', '', t('chemirat.remember') + ' '), document.createTextNode(jourFr.retenir));
         card.appendChild(key);
     }
     body.appendChild(card);
 
+    // « Lu » : le suivi d'étude (Réglages), seulement s'il est activé et pour la loi d'aujourd'hui.
+    if (n === today && typeof studyOn === 'function' && studyOn() && typeof studyStore === 'function') {
+        const done = StudyCore.isDone(studyStore(), 'chemirat', chemState.fixed);
+        const mark = chemEl('button', 'btn-secondary chem-read' + (done ? ' is-done' : ''), done ? t('chemirat.read_done') : t('chemirat.read_todo'));
+        mark.type = 'button';
+        mark.setAttribute('aria-pressed', done ? 'true' : 'false');
+        mark.onclick = () => { studyToggle('chemirat', chemState.fixed); chemDraw(active, pos, today, n, day, he, fr); };
+        body.appendChild(mark);
+    }
+    body.appendChild(chemEl('p', 'tool-small', t('chemirat.advice')));
+    body.appendChild(chemEl('p', 'tool-small chem-credits', t('chemirat.credits')));
+
+    // La barre du bas reste à l'écran : on passe d'une loi à l'autre sans remonter.
     const nav = chemEl('div', 'chem-nav');
     [[-1, 'chemirat.prev', n > 1], [0, 'chemirat.today', n !== today], [1, 'chemirat.next', n < chemPlan.length]].forEach(([step, key, on]) => {
         if (!on) return;
         const b = chemEl('button', 'btn-secondary', t(key));
         b.type = 'button';
-        b.onclick = () => chemGo(step === 0 ? today : n + step);
+        b.onclick = () => { chemGo(step === 0 ? today : n + step); const screen = document.getElementById('screen-tool-chemirat'); if (screen) screen.scrollTop = 0; };
         nav.appendChild(b);
     });
-    body.appendChild(nav);
-    body.appendChild(chemEl('p', 'tool-small', t('chemirat.advice')));
-    body.appendChild(chemEl('p', 'tool-small chem-credits', t('chemirat.credits')));
+    if (nav.children.length) body.appendChild(nav);
+    if (typeof readerApplySize === 'function') readerApplySize();
 }
 
 function chemHebrew(text) {

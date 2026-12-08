@@ -19,7 +19,7 @@
     // « Commandements et principes »). Le libellé du bouton est dans ui/fr.json : tools.glossary_go_<outil>[_<onglet>].
     var GO_TARGETS = [
         'siddur', 'zmanim', 'hebrewCalendar', 'periods', 'foodlaws', 'benedictions', 'tanakh', 'michna', 'talmud', 'torahReader', 'specialReadings',
-        'statuts', 'tsaraat', 'kotel', 'mishkan', 'hassidout', 'transmission', 'gematria', 'lexicon', 'biblical', 'korbanot', 'messiah',
+        'statuts', 'tsaraat', 'kotel', 'mishkan', 'hassidout', 'transmission', 'gematria', 'lexicon', 'biblical', 'korbanot', 'messiah', 'chemirat',
         'commandments:peines', 'commandments:mitzvot', 'commandments:shabbat', 'commandments:femmes', 'commandments:pratiques', 'commandments:principes'
     ];
 

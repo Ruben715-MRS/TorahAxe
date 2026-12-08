@@ -87,5 +87,56 @@
         return out;
     }
 
-    return { positions: positions, pick: pick, fixedOf: fixedOf, dayOf: dayOf, seifimOf: seifimOf, problems: problems };
+    // Découpe un long paragraphe français en paragraphes plus courts, à la fin d'une phrase (jamais au milieu d'une courte parenthèse, de crochets ou de guillemets),
+    // pour que l'écran de lecture ne soit pas un mur de texte. Le texte n'est pas modifié : on ne fait que choisir où aller à la ligne. Les morceaux, mis bout à bout
+    // avec une espace, redonnent le paragraphe d'origine.
+    //   `cible` : on referme un morceau dès qu'il atteint cette longueur ; `reste` : un dernier morceau plus court que cela est rattaché au précédent.
+    function chunk(text, cible, reste) {
+        text = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+        cible = cible > 0 ? cible : 380;
+        reste = reste >= 0 ? reste : 150;
+        if (text.length <= cible * 1.4) return text ? [text] : [];
+        var pieces = [];          // phrases (et morceaux coupés à un point-virgule)
+        var depth = 0, start = 0, i, c;
+        var OPEN = '([«“', CLOSE = ')]»”';
+        for (i = 0; i < text.length; i++) {
+            c = text.charAt(i);
+            if (OPEN.indexOf(c) !== -1) depth++;
+            else if (CLOSE.indexOf(c) !== -1 && depth > 0) depth--;
+            // dans une parenthèse, on ne coupe qu'à la fin d'une phrase et seulement si elle est déjà très longue (sinon un seul bloc de plusieurs écrans)
+            if ((depth > 0 && (i - start < 600 || c === ';')) || (c !== '.' && c !== '?' && c !== '!' && c !== '…' && c !== ';')) continue;
+            // la fin éventuelle d'une parenthèse ou d'une citation qui suit le signe
+            var j = i + 1;
+            while (j < text.length && CLOSE.indexOf(text.charAt(j)) !== -1) { if (depth > 0) depth--; j++; }
+            if (j >= text.length) break;
+            if (text.charAt(j) !== ' ') continue;
+            var next = text.charAt(j + 1);
+            var before = text.slice(start, i);
+            if (c === ';') { pieces.push({ t: text.slice(start, j), semi: true }); start = j + 1; i = j; continue; }
+            if (/(^|\s)[A-ZÀ-Ý]$/.test(before) || /(^|\s)n°$/.test(before)) continue;   // « D. », « R. », « n° »
+            if (!(next === '«' || next === '(' || next === '“' || next === '*' || /[A-ZÀ-Ý0-9]/.test(next))) continue;
+            pieces.push({ t: text.slice(start, j), semi: false });
+            start = j + 1;
+            i = j;
+        }
+        if (start < text.length) pieces.push({ t: text.slice(start), semi: false });
+        // un point-virgule ne sépare que si le morceau qu'il termine est déjà long : sinon on le recolle à ce qui suit
+        var sentences = [], acc = '';
+        pieces.forEach(function (p) {
+            acc = acc ? acc + ' ' + p.t : p.t;
+            if (!p.semi || acc.length >= cible) { sentences.push(acc); acc = ''; }
+        });
+        if (acc) sentences.push(acc);
+        var out = [], cur = '';
+        sentences.forEach(function (s) {
+            cur = cur ? cur + ' ' + s : s;
+            if (cur.length >= cible) { out.push(cur); cur = ''; }
+        });
+        if (cur) {
+            if (out.length && cur.length < reste) out[out.length - 1] += ' ' + cur; else out.push(cur);
+        }
+        return out;
+    }
+
+    return { positions: positions, chunk: chunk, pick: pick, fixedOf: fixedOf, dayOf: dayOf, seifimOf: seifimOf, problems: problems };
 }));
