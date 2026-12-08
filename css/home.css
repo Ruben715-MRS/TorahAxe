@@ -378,9 +378,7 @@ div.home-card:active { background: var(--surface); }
 .home-row:has(> .home-icon) { grid-template-columns: 20px minmax(0, 1fr) 12px; }
 .home-study { display: flex; flex-direction: column; gap: 16px; }
 .home-study .home-card { width: 100%; }
-.home-card.home-mitsva-open { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 4px 2px; gap: 6px; }
 .home-mitsva-open strong { display: block; overflow: visible; }
-.home-card.home-mitsva-open:active { background: transparent; }
 .home-study-featured {
     display: grid;
     grid-template-columns: 20px minmax(0, 1fr);
