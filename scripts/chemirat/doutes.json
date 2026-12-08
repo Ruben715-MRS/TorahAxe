@@ -936,6 +936,55 @@
    "gravite": 3,
    "sujet": "Mekor ha-'Haïm",
    "doute": "Renvoi à l'introduction, interdit n° 14, glose du Mekor ha-'Haïm : repris tel quel."
+  },
+  {
+   "klal": "rk4",
+   "seif": "3",
+   "gravite": 1,
+   "sujet": "Réparation de la rekhilouth",
+   "doute": "Il faut demander pardon et apaiser, plus téchouva devant le Lieu ; renvoi aux modalités de la partie 1, règle 4, seif 14 : traduit tel quel, sans résumer les conditions."
+  },
+  {
+   "klal": "rk4",
+   "seif": "3",
+   "gravite": 2,
+   "sujet": "« הרגיל על חבירו »",
+   "doute": "Expression peu claire (hiphil de רגל ? « a fait l'habitude » ?) : rendu « a colporté contre son prochain », d'après le contexte."
+  },
+  {
+   "klal": "rk4",
+   "seif": "2",
+   "gravite": 2,
+   "sujet": "« מטעים את הדבר יותר »",
+   "doute": "Littéralement « donne plus de goût à la chose » : rendu « donne plus de poids à la chose » (confirmer ou embellir ?)."
+  },
+  {
+   "klal": "rk4",
+   "seif": "2",
+   "gravite": 2,
+   "sujet": "« בסתמא »",
+   "doute": "Opposé au cas où Chimon exprime un doute : rendu « même sans cela », sans préciser davantage."
+  },
+  {
+   "klal": "rk4",
+   "seif": "1",
+   "gravite": 2,
+   "sujet": "Exemple du jugement",
+   "doute": "L'exemple (« Ils ne t'ont pas bien jugé ») est rendu littéralement ; la nuance d'« éveiller » une injustice que la personne n'avait pas encore considérée est rendue au plus près."
+  },
+  {
+   "klal": "rk4",
+   "seif": "1",
+   "gravite": 3,
+   "sujet": "Mots entre parenthèses",
+   "doute": "« אף על פי כן » (glose) rendu « même ainsi »."
+  },
+  {
+   "klal": "rk4",
+   "seif": "2",
+   "gravite": 3,
+   "sujet": "Entendre de deux bouches",
+   "doute": "Le raisonnement (la chose est mieux acceptée venant de deux) est rendu littéralement."
   }
  ]
 }
