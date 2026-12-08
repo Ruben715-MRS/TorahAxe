@@ -3554,7 +3554,9 @@ function sdOpenNameVerses() {
                 const ls = sdHebLetters(input.value);
                 const f = ls.charAt(0), l = ls.charAt(ls.length - 1);
                 const iso = (x) => '\u2068' + x + '\u2069';      // les lettres hébraïques restent dans l'ordre au milieu d'une phrase française
-                const same = (v) => v.f === f && v.l === l;
+                // Les prénoms en « …יהו » (Yirmiyahou, Bénayahou…) se disent aussi avec un verset qui finit par ה ; un verset qui finit par « …הו » (« arommémenhou ») convient aussi aux prénoms en ה.
+                const huEnd = ls.slice(-2) === 'הו';
+                const same = (v) => v.f === f && (v.l === l || (huEnd && v.l === 'ה') || (l === 'ה' && v.l === 'ו' && sdHebLetters(v.he).slice(-2) === 'הו'));
                 const plural = (n) => n + (n > 1 ? ' versets' : ' verset');
                 let rows = data.verses, msg = '';
                 if (ls.length === 1) {
@@ -3583,7 +3585,7 @@ function sdOpenNameVerses() {
                     he.lang = 'he'; he.dir = 'rtl';
                     he.appendChild(sdTextNode(v.he));
                     b.appendChild(he);
-                    const meta = sdEl('span', 'sd-nv-meta', v.ref + (v.ex.length ? ' · ex. : ' + v.ex.join(', ') : ''));
+                    const meta = sdEl('span', 'sd-nv-meta', v.ref + (v.alt ? ' · autre choix' : '') + (v.ex.length ? ' · ex. : ' + v.ex.join(', ') : ''));
                     meta.lang = 'fr';
                     b.appendChild(meta);
                     b.onclick = () => choose(v.id);

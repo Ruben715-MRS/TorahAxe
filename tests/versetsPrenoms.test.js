@@ -8,7 +8,9 @@ const FINALS = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
 const letters = (s) => s.replace(/[֑-ׇ]/g, '').replace(/[^א-ת]/g, '').replace(/[ךםןףץ]/g, (c) => FINALS[c]);
 
 test('versets des prénoms : la liste est complète et les identifiants sont uniques', () => {
-    assert.strictEqual(data.verses.length, 137);      // les 136 du livre (Kehot) + « Richon letsion » (Isaïe 41:27, Réouven)
+    // les 136 du livre (Kehot) + « Richon letsion » (Isaïe 41:27, Réouven), puis les versets en « autre choix »
+    assert.strictEqual(data.verses.filter((v) => !v.alt).length, 137);
+    assert.ok(data.verses.filter((v) => v.alt).length > 30);
     assert.strictEqual(new Set(data.verses.map((v) => v.id)).size, data.verses.length);
     data.verses.forEach((v) => {
         assert.match(v.id, /^[a-z]{3}\d+-\d+$/);
