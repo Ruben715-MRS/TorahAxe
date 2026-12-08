@@ -884,9 +884,9 @@
               paras: ['Après un repas avec Hamotsi, tout ce qui fait partie du repas (viande, poisson, légumes, riz, pâtes…, ce qui nourrit et rassasie) est couvert par Hamotsi : on ne bénit pas dessus.',
                   'Le dessert, qu\'on mange pour le plaisir alors qu\'on est déjà rassasié, ne fait pas partie du repas. Il demande donc une bénédiction avant (beracha rishona), mais pas de bénédiction après : Birkat Hamazon le couvre.'],
               table: [
-                  { type: 'Fruits (pomme, raisin, etc.)', before: 'Oui (Haets ou Haadama)', note: 'Très clair.' },
-                  { type: 'Noix, amandes, graines', before: 'Oui', note: '' },
-                  { type: 'Bonbons, chocolat, gâteaux secs', before: 'Oui (Chéhakol)', note: '' },
+                  { type: 'Fruits (pomme, raisin, etc.)', before: 'Oui (Haets ou Haadama)', note: 'Haets pour un fruit d\'arbre (pomme, raisin), Haadama pour un fruit de la terre (fraise, melon).' },
+                  { type: 'Noix, amandes, graines', before: 'Oui', note: 'Haets pour les noix et les amandes ; Haadama pour les cacahuètes et les graines (tournesol, courge).' },
+                  { type: 'Bonbons, chocolat, gâteaux secs', before: 'Oui (Chéhakol)', note: 'Un biscuit à base de farine suit plutôt la règle des gâteaux, plus bas.' },
                   { type: 'Glace', before: 'Oui (Chéhakol)', note: 'Mieux de la manger après Birkat Hamazon si possible.' },
                   { type: 'Gâteaux et pâtisseries ordinaires (gâteau moelleux, cookies simples)', before: 'Généralement non', note: 'On s\'appuie sur Hamotsi : ils sont considérés comme pat haba\'ah bekisnin.' },
                   { type: 'Gâteaux clairement Mezonot (croustillants, sucrés et fourrés : baklava, wafers, sandwich cookies…)', before: 'Oui (Mezonot)', note: 'Seulement s\'ils remplissent les trois critères.' }
