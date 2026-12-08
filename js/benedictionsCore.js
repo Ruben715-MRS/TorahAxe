@@ -69,7 +69,7 @@
     }
 
     function searchText(food, rite) {
-        var parts = [food.n].concat(food.alt || []);
+        var parts = [food.n, food.hint || ''].concat(food.alt || []);
         (view(food, rite).steps || []).forEach(function (s) { parts.push(s.t); });
         blessingsOf(food, rite).forEach(function (b) { parts.push(label(b)); });
         return stemmed(parts.join(' '));

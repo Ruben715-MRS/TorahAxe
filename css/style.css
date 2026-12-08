@@ -18739,6 +18739,7 @@ body:has(#screen-recit:not(.hidden))::after {
 .ben-steps { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .ben-step { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .ben-tag-he { font-size: 14px; }
+.ben-hint { font-style: italic; color: var(--muted-text); }
 .ben-tag-aucune { background: transparent; border-style: dashed; }
 .ben-text-he { font-size: 20px; line-height: 1.6; color: var(--text-dark); margin: 4px 0; }
 .ben-tr { font-style: italic; }
