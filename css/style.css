@@ -16879,7 +16879,13 @@ body[data-view-profile="religieux"] .league-btn {
 .kor-tag-scope { font-weight: 700; }
 .kor-ref { font-size: 12px; }
 .kor-details { border: 1px solid var(--border-soft); border-radius: 14px; padding: 8px 12px; background: var(--surface); }
-.kor-details > summary { min-height: 36px; display: flex; align-items: center; font-weight: 700; cursor: pointer; color: var(--text-dark); }
+.kor-details > summary { min-height: 36px; display: flex; align-items: center; gap: 10px; font-weight: 700; cursor: pointer; color: var(--text-dark); list-style: none; }
+.kor-details > summary::-webkit-details-marker { display: none; }
+/* Chevron à droite : signale que le bandeau s'ouvre (vers le bas = fermé, vers le haut = ouvert). */
+.kor-details > summary::after { content: ''; flex: none; width: 8px; height: 8px; margin-inline-start: auto; margin-inline-end: 4px; border-inline-end: 2px solid var(--muted-text); border-bottom: 2px solid var(--muted-text); transform: rotate(45deg) translate(-2px, -2px); transition: transform .15s ease; }
+.kor-details[open] > summary::after { transform: rotate(225deg) translate(-2px, -2px); }
+.kor-details > summary:focus-visible { outline: 2px solid var(--home-gold, #96621a); outline-offset: 2px; border-radius: 10px; }
+@media (prefers-reduced-motion: reduce) { .kor-details > summary::after { transition: none; } }
 .kor-details[open] { display: flex; flex-direction: column; gap: 10px; }
 .kor-type, .kor-animal, .kor-gift, .kor-step, .kor-species-card, .kor-offering { gap: 6px; }
 .kor-type-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
