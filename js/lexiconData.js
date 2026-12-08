@@ -2227,7 +2227,7 @@
         ["לֶקַח", "leqaḥ", "nom m.", ["enseignement", "doctrine"], "לקח", "Deutéronome 32:2", "Dt 32:2 : « Que mon enseignement ruisselle comme la pluie ». Pr 4:2 : « Je vous ai donné un bon enseignement ».", "H3948", 9, 1],
         ["מִדְיָן", "midyan", "nom m.", ["querelle", "discorde"], "דון", "Proverbes 18:18", "Même écriture que Madian (מִדְיָן).", "H4079", 9, 0],
         ["אֵל", "él", "pronom démonstratif", ["ceux-ci", "ces"], null, "Genèse 19:8", "Une ancienne forme de אֵלֶּה, surtout dans la Torah.", "H411", 9, 8],
-        ["מֹלֶךְ", "molekh", "nom propre (divinité)", ["Molekh"], null, "Lévitique 18:21", "Une divinité à laquelle on livrait des enfants ; la Torah l'interdit (Lv 18:21 ; 20:2-5).", "H4432", 9, 5],
+        ["מֹלֶךְ", "molekh", "nom propre (divinité)", ["Molekh"], "מלך", "Lévitique 18:21", "Une divinité à laquelle on livrait des enfants ; la Torah l'interdit (Lv 18:21 ; 20:2-5). Son nom s'écrit comme מֶלֶךְ (« roi »), avec d'autres voyelles.", "H4432", 9, 5],
         ["מַמְלָכוּת", "mamlakhout", "nom f.", ["royaume", "royauté"], "מלך", "Josué 13:12", null, "H4468", 9, 0],
         ["מַעֲרָב", "maʿarav", "nom m.", ["marchandise", "commerce"], "ערב", "Ézéchiel 27:9", "Même écriture que מַעֲרָב (« ouest »).", "H4627", 9, 0],
         ["אָלַם", "alam", "verbe", ["lier", "être muet", "faire taire"], "אלם", "Genèse 37:7", "Gn 37:7 : Joseph et ses frères « lient des gerbes » dans les champs.", "H481", 9, 1],
