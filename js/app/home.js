@@ -241,7 +241,8 @@ function homeInit() {
     // On tourne l'iPad (ou on redimensionne la fenêtre) : l'accueil se recompose en 1, 2 ou 3 colonnes.
     HOME_WIDE.forEach(m => m.addEventListener('change', () => { if (homeVisible()) homeRender(true); }));
     document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && homeVisible() && homeTab === 'today') homeRender(true);
+        // Au retour dans l'application (après minuit, par exemple), « Aujourd'hui » et la légende « Jour N sur 144 » d'Étude passent au jour suivant.
+        if (!document.hidden && homeVisible() && (homeTab === 'today' || homeTab === 'etude')) homeRender(true);
     });
 }
 
