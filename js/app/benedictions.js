@@ -224,14 +224,23 @@ function benHalakhaPanel() {
     const panel = benNode('details', 'ben-halakha');
     panel.id = 'ben-halakha';
     panel.appendChild(benNode('summary', 'ben-halakha-title', 'Halakha : ordre des bénédictions, plats mélangés, desserts'));
-    panel.appendChild(benNode('p', 'tool-small ben-halakha-note', H.note));
+    panel.appendChild(benNode('p', 'ben-halakha-note', H.note));
     H.sections.forEach(sec => {
         const part = benNode('section', 'ben-halakha-sec');
         part.appendChild(benNode('h3', 'ben-halakha-h', sec.title));
-        (sec.paras || []).forEach(text => part.appendChild(benNode('p', 'tool-small', text)));
+        (sec.paras || []).forEach(text => part.appendChild(benNode('p', 'ben-halakha-p', text)));
         if (sec.list) {
-            const ol = benNode('ol', 'ben-halakha-list');
-            sec.list.forEach(item => ol.appendChild(benNode('li', 'tool-small', item.t)));
+            const ol = benNode('ol', 'ben-halakha-order');
+            sec.list.forEach((item, i) => {
+                const li = benNode('li', 'ben-halakha-step ben-halakha-step-' + item.b);
+                li.appendChild(benNode('span', 'ben-halakha-num', String(i + 1)));
+                const m = /^(\S+)\s*([\s\S]*)$/.exec(item.t);
+                const text = benNode('span', 'ben-halakha-step-text');
+                text.appendChild(benNode('strong', '', m ? m[1] : item.t));
+                if (m && m[2]) text.appendChild(document.createTextNode(' ' + m[2]));
+                li.appendChild(text);
+                ol.appendChild(li);
+            });
             part.appendChild(ol);
         }
         if (sec.table) {
@@ -253,7 +262,7 @@ function benHalakhaPanel() {
         if (sec.examples) {
             const ul = benNode('ul', 'ben-halakha-ex');
             sec.examples.forEach(ex => {
-                const li = benNode('li', 'tool-small', ex.t);
+                const li = benNode('li', '', ex.t);
                 if (ex.q && BenedictionsCore.filterFoods({ query: ex.q }).length) {
                     const link = benNode('button', 'ben-halakha-link', 'Voir « ' + ex.q + ' » dans la liste');
                     link.type = 'button';
@@ -267,27 +276,26 @@ function benHalakhaPanel() {
         if (sec.links) {
             const row = benNode('div', 'ben-halakha-links');
             sec.links.forEach(l => {
-                const btn = benNode('button', 'tool-history-chip', l.label);
+                const btn = benNode('button', 'ben-halakha-linkbtn', l.label);
                 btn.type = 'button';
                 btn.onclick = () => benGoTo(l.panel);
                 row.appendChild(btn);
             });
             part.appendChild(row);
         }
+        if (sec.bullets) {
+            const ul = benNode('ul', 'ben-halakha-points');
+            sec.bullets.forEach(text => ul.appendChild(benNode('li', '', text)));
+            part.appendChild(ul);
+        }
         if (sec.sources) {
             const ul = benNode('ul', 'ben-halakha-sources');
             sec.sources.forEach(src => {
-                const li = benNode('li', 'tool-small');
+                const li = benNode('li', 'ben-halakha-source');
                 li.appendChild(benNode('strong', '', src.ref));
-                li.appendChild(document.createTextNode(' : ' + src.for + ' '));
-                li.appendChild(benNode('span', 'ben-halakha-unverified', 'non vérifiée'));
+                li.appendChild(benNode('span', '', src.for));
                 ul.appendChild(li);
             });
-            part.appendChild(ul);
-        }
-        if (sec.bullets) {
-            const ul = benNode('ul', 'ben-halakha-list');
-            sec.bullets.forEach(text => ul.appendChild(benNode('li', 'tool-small', text)));
             part.appendChild(ul);
         }
         panel.appendChild(part);
