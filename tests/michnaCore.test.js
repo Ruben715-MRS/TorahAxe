@@ -178,7 +178,7 @@ test('frenchOf et hasFrench : la michna traduite, \'\' sinon', () => {
 
 test('traduction française (Schwab) : chaque fichier fr-<traité>.json colle à la Michna hébraïque, sans balise ni note', () => {
     const files = fs.readdirSync(DIR).filter(f => /^fr-.+\.json$/.test(f));
-    assert.strictEqual(files.length, 39);
+    assert.strictEqual(files.length, 40);
     files.forEach(f => {
         const id = f.slice(3, -5);
         const tr = M.find(index, id);
@@ -186,6 +186,7 @@ test('traduction française (Schwab) : chaque fichier fr-<traité>.json colle à
         const fr = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'));
         const he = JSON.parse(fs.readFileSync(path.join(DIR, id + '.json'), 'utf8'));
         assert.strictEqual(fr.id, id);
+        assert.strictEqual(fr.by, id === 'avot' ? 'rivon' : 'schwab');
         assert.strictEqual(fr.chapters.length, he.chapters.length, id + ' : nombre de chapitres');
         fr.chapters.forEach((ch, c) => {
             assert.ok(ch.length <= he.chapters[c].length, id + ' ' + (c + 1) + ' : plus de michnayot que l\'hébreu');
@@ -198,5 +199,5 @@ test('traduction française (Schwab) : chaque fichier fr-<traité>.json colle à
         assert.ok(fr.chapters.some(ch => ch.some(Boolean)), id + ' : fichier sans traduction');
     });
     // Les traités que Schwab ne couvre pas n'ont pas de fichier ; l'écran le dit.
-    ['avot', 'eduyot', 'zevachim', 'kelim'].forEach(id => assert.ok(!fs.existsSync(path.join(DIR, 'fr-' + id + '.json')), id));
+    ['eduyot', 'zevachim', 'kelim'].forEach(id => assert.ok(!fs.existsSync(path.join(DIR, 'fr-' + id + '.json')), id));
 });

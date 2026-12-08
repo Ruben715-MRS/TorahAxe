@@ -14,7 +14,7 @@
 // « Sans voyelles » s'applique à la Michna et aux commentaires. Tout le texte passe par des nœuds texte ; la police est celle des Réglages (--torah-font).
 // Le choix (traité, chapitre, commentateurs cochés, résumé, voyelles) est gardé dans localStorage, sans jamais bloquer si le stockage est refusé.
 // La traduction française (case « Traduction française », data/michna/fr-<traité>.json, scripts/build_michna_fr.js) : Moïse Schwab, Le Talmud de Jérusalem, domaine public.
-// Une ligne de français sous l'hébreu de chaque michna ; 39 traités sur 63 sont couverts, pour les autres l'écran le dit. Chargée une fois par traité, comme les commentaires.
+// Une ligne de français sous l'hébreu de chaque michna ; 40 traités sur 63 sont couverts (Schwab ; Avot : Rivon Krygier, CC-BY-NC), pour les autres l'écran le dit. Chargée une fois par traité, comme les commentaires.
 // Les résumés (case « Résumé », data/michna/resume.json) : texte écrit pour l'application, en français, à relire par une personne compétente.
 
 const MICHNA_KEY = 'michnaPrefs';
@@ -460,7 +460,8 @@ function michnaRender() {
 }
 
 function michnaRenderSource() {
-    const frSource = michnaState.fr && michnaFr[michnaState.id] ? [t('tools.michna_src_fr')] : [];
+    const frData = michnaState.fr ? michnaFr[michnaState.id] : null;
+    const frSource = frData ? [t(frData.by === 'rivon' ? 'tools.michna_src_fr_rivon' : 'tools.michna_src_fr')] : [];
     toolEl('tool-michna-source').textContent = [t('tools.michna_source')].concat(frSource, michnaCommSources().map(c => t(c.source))).join(' ');
 }
 
