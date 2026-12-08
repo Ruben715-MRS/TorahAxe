@@ -3429,6 +3429,485 @@
    "contexte": "Rabbi Lévi Its’hak de Berditchev (Ukraine) est l’un des grands maîtres du hassidisme, disciple du Maguid de Mézéritch. Dans son commentaire sur la Torah, le Kédouchat Lévi, il part de la bénédiction du matin du Chéma, qui dit « Yotser or u-vorè ‘hoshekh » (« Celui qui forme la lumière et crée les ténèbres ») au présent, et non au passé.",
    "explication": "La création n’est pas un événement du passé : à chaque instant Dieu donne la vie à tout ce qui existe. Le temps verbal de la prière enseigne ce que cela implique : le monde est à chaque instant un cadeau, pas un acquis. C’est un thème central du hassidisme : voir Dieu dans le présent.",
    "relire": "Vérifier que la formule rapportée correspond bien à « yotser or » (et non à « yatsar or ») dans la prière du matin."
+  },
+  {
+   "fidelite": "texte",
+   "id": "deut-8-3",
+   "he": "כִּ֠י לֹ֣א עַל־הַלֶּ֤חֶם לְבַדּוֹ֙ יִחְיֶ֣ה הָֽאָדָ֔ם",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Deutéronome 8:3",
+     "open": {
+      "book": "deuteronome",
+      "chapter": 8,
+      "verse": 3
+     }
+    }
+   ],
+   "fr": "L’homme ne vit pas de pain seulement, mais l’homme vit de tout ce qui sort de la bouche de l’Éternel.",
+   "auteur": "La Torah (Dévarim)",
+   "epoque": "Torah écrite",
+   "themes": [
+    "nourriture",
+    "sens",
+    "Torah"
+   ],
+   "contexte": "Moïse rappelle au peuple, aux portes de la Terre promise, les quarante années dans le désert, où Dieu l’a nourri de la manne, une nourriture « que ni toi ni tes pères ne connaissiez ». Le verset est cité dans de nombreuses traditions.",
+   "explication": "La manne apprenait un jour à la fois que la subsistance ne dépend pas seulement de ce que l’on possède : elle vient aussi d’une relation. Le verset ne méprise pas le pain, il rappelle qu’une vie réduite aux besoins matériels est incomplète. L’homme a besoin d’une parole qui lui donne un sens."
+  },
+  {
+   "fidelite": "texte",
+   "id": "deut-15-11",
+   "he": "כִּ֛י לֹא־יֶחְדַּ֥ל אֶבְי֖וֹן מִקֶּ֣רֶב הָאָ֑רֶץ עַל־כֵּ֞ן אָנֹכִ֤י מְצַוְּךָ֙ לֵאמֹ֔ר פָּ֠תֹחַ תִּפְתַּ֨ח אֶת־יָדְךָ֜ לְאָחִ֧יךָ לַעֲנִיֶּ֛ךָ וּלְאֶבְיֹנְךָ֖ בְּאַרְצֶֽךָ׃",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Deutéronome 15:11",
+     "open": {
+      "book": "deuteronome",
+      "chapter": 15,
+      "verse": 11
+     }
+    }
+   ],
+   "fr": "Car le pauvre ne disparaîtra jamais du milieu du pays ; c’est pourquoi je te commande : tu ouvriras, oui tu ouvriras ta main à ton frère, au pauvre et au nécessiteux dans ton pays.",
+   "auteur": "La Torah (Dévarim)",
+   "epoque": "Torah écrite",
+   "themes": [
+    "tsédaka",
+    "pauvreté",
+    "générosité"
+   ],
+   "contexte": "Ce verset conclut les lois de la septième année (chemita) dans la paracha Réé. Quelques versets plus haut, la Torah annonce « il n’y aura pas de pauvre chez toi » (15:4) si le peuple suit les commandements ; ici elle reconnaît que, dans les faits, il y aura toujours des nécessiteux.",
+   "explication": "La Torah ne promet pas de supprimer toute pauvreté, mais elle ne s’en contente pas : puisque le besoin existera, l’obligation d’ouvrir la main aussi. La répétition (« ouvrir, tu ouvriras ») est comprise par les Sages comme un appel à donner encore et encore, y compris à celui qu’on a déjà aidé.",
+   "relire": "Vérifier la lecture de la répétition « patoah tiftah » (Sifrei, Bava Metzia 31a)."
+  },
+  {
+   "fidelite": "texte",
+   "id": "ps-23-4",
+   "he": "גַּ֤ם כִּֽי־אֵלֵ֨ךְ בְּגֵ֪יא צַלְמָ֡וֶת לֹא־אִ֘ירָ֤א רָ֗ע כִּי־אַתָּ֥ה עִמָּדִ֑י שִׁבְטְךָ֥ וּ֝מִשְׁעַנְתֶּ֗ךָ הֵ֣מָּה יְנַֽחֲמֻֽנִי׃",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Psaumes 23:4",
+     "open": {
+      "book": "psaumes",
+      "chapter": 23,
+      "verse": 4
+     }
+    }
+   ],
+   "fr": "Même si je marche dans la vallée de l’ombre de la mort, je ne crains aucun mal, car Tu es avec moi ; Ton bâton et Ta houlette me consolent.",
+   "auteur": "David",
+   "epoque": "Xe siècle av. è.c. (selon la tradition)",
+   "themes": [
+    "confiance",
+    "épreuve",
+    "réconfort"
+   ],
+   "contexte": "Le psaume 23 (« L’Éternel est mon berger ») est l’un des plus connus. Dans de nombreuses communautés, on le chante au troisième repas du Chabbat. Dans ce verset, le ton change : le psalmiste ne parle plus de Dieu à la troisième personne, mais Lui parle directement (« Tu es avec moi »).",
+   "explication": "La promesse n’est pas l’absence de vallées sombres, mais une présence dans la vallée. Le passage au « Tu » est l’expression d’une proximité : dans la crise, on ne parle plus de Dieu, on s’adresse à Lui. La houlette et le bâton sont deux outils de berger : l’un guide, l’autre protège.",
+   "relire": "Vérifier l’usage du Ps 23 à la troisième repas du Chabbat (Séouda chlichit)."
+  },
+  {
+   "fidelite": "texte",
+   "id": "ps-30-6",
+   "he": "כִּ֤י רֶ֨גַע ׀ בְּאַפּוֹ֮ חַיִּ֪ים בִּרְצ֫וֹנ֥וֹ בָּ֭עֶרֶב יָלִ֥ין בֶּ֗כִי וְלַבֹּ֥קֶר רִנָּֽה׃",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Psaumes 30:6",
+     "open": {
+      "book": "psaumes",
+      "chapter": 30,
+      "verse": 6
+     }
+    }
+   ],
+   "fr": "Car Sa colère dure un instant, Sa faveur toute une vie ; le soir on se couche en pleurs, et le matin vient la joie.",
+   "auteur": "David",
+   "epoque": "Xe siècle av. è.c. (selon la tradition)",
+   "themes": [
+    "épreuve",
+    "espoir",
+    "matin"
+   ],
+   "contexte": "Le psaume 30 est un « chant pour l’inauguration de la maison », que l’on récite dans l’office du matin et à ‘Hanouka. David y remercie Dieu de l’avoir sauvé après un moment de détresse.",
+   "explication": "L’image oppose le soir et le matin : la nuit des larmes a une fin. Le verset n’annule pas le chagrin, il lui donne une limite : la détresse est un moment, la faveur est une durée. Ce rythme, on le retrouve dans la tradition qui fait commencer le jour par le soir."
+  },
+  {
+   "fidelite": "texte",
+   "id": "prov-24-16",
+   "he": "כִּ֤י שֶׁ֨בַע יִפּ֣וֹל צַדִּ֣יק וָקָ֑ם",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Proverbes 24:16",
+     "open": {
+      "book": "proverbes",
+      "chapter": 24,
+      "verse": 16
+     }
+    }
+   ],
+   "fr": "Car le juste tombe sept fois, et se relève.",
+   "auteur": "Salomon (Michlé)",
+   "epoque": "Xe siècle av. è.c. (selon la tradition)",
+   "themes": [
+    "chute",
+    "persévérance",
+    "téchouva"
+   ],
+   "contexte": "Ce verset des Proverbes est cité dans de nombreux textes sur la téchouva. Il se poursuit par « mais les méchants trébuchent dans le malheur ». Le chiffre sept désigne ici un grand nombre.",
+   "explication": "Le verset définit le juste non par l’absence de chute, mais par le relèvement. Ce qui distingue le juste du méchant n’est pas le fait de tomber, mais ce qui suit : il se relève, tandis que l’autre reste à terre. C’est un enseignement important pour celui que ses échecs découragent."
+  },
+  {
+   "fidelite": "texte",
+   "id": "deut-30-14",
+   "he": "כִּֽי־קָר֥וֹב אֵלֶ֛יךָ הַדָּבָ֖ר מְאֹ֑ד בְּפִ֥יךָ וּבִֽלְבָבְךָ֖ לַעֲשֹׂתֽוֹ׃",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Deutéronome 30:14",
+     "open": {
+      "book": "deuteronome",
+      "chapter": 30,
+      "verse": 14
+     }
+    }
+   ],
+   "fr": "Car la chose est tout près de toi, dans ta bouche et dans ton cœur, pour que tu l’accomplisses.",
+   "auteur": "La Torah (Dévarim)",
+   "epoque": "Torah écrite",
+   "themes": [
+    "Torah",
+    "accessibilité",
+    "téchouva"
+   ],
+   "contexte": "Ce verset conclut le passage sur la téchouva dans la paracha Nitsavim, lue avant Roch Hachana. Les versets précédents précisent que la Torah n’est ni « dans le ciel » ni « au-delà de la mer » : elle est accessible. Le Ramban voit dans ce passage la promesse de la téchouva.",
+   "explication": "Le verset dit que ce qui est demandé n’est pas hors de portée. Il suffit de ce que l’on a déjà : la bouche (la parole, la prière, l’étude) et le cœur (la volonté), pour passer à l’acte. La téchouva n’exige donc pas de qualités exceptionnelles, mais de commencer avec ce qu’on est.",
+   "quand": [
+    {
+     "mois": "Elul"
+    },
+    {
+     "mois": "Tishri",
+     "du": 1,
+     "au": 10
+    }
+   ]
+  },
+  {
+   "fidelite": "texte",
+   "id": "isaie-41-10",
+   "he": "אַל־תִּירָא֙ כִּ֣י עִמְּךָ־אָ֔נִי אַל־תִּשְׁתָּ֖ע כִּֽי־אֲנִ֣י אֱלֹהֶ֑יךָ אִמַּצְתִּ֙יךָ֙ אַף־עֲזַרְתִּ֔יךָ אַף־תְּמַכְתִּ֖יךָ בִּימִ֥ין צִדְקִֽי׃",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Isaïe 41:10",
+     "open": {
+      "book": "isaie",
+      "chapter": 41,
+      "verse": 10
+     }
+    }
+   ],
+   "fr": "Ne crains pas, car Je suis avec toi ; ne t’effraie pas, car Je suis ton Dieu : Je te fortifie, Je t’aide aussi, Je te soutiens de Ma droite victorieuse.",
+   "auteur": "Isaïe",
+   "epoque": "VIe siècle av. è.c.",
+   "themes": [
+    "peur",
+    "confiance",
+    "consolation"
+   ],
+   "contexte": "Ce verset appartient au chapitre 41, dans la série des consolations aux exilés de Babylone. Il s’adresse à Israël, que le prophète appelle « mon serviteur » quelques versets plus haut (41:8).",
+   "explication": "Les trois verbes (fortifier, aider, soutenir) descendent du plus intérieur au plus concret. La promesse n’est pas qu’il n’y aura pas de danger, mais que la personne ne l’affrontera pas seule. L’ordre « ne crains pas » est ici adossé à une raison : la présence."
+  },
+  {
+   "fidelite": "texte",
+   "id": "mal-2-10",
+   "he": "הֲל֨וֹא אָ֤ב אֶחָד֙ לְכֻלָּ֔נוּ הֲל֛וֹא אֵ֥ל אֶֽחָ֖ד בְּרָאָ֑נוּ",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Malachie 2:10",
+     "open": {
+      "book": "douze",
+      "chapter": 66,
+      "verse": 10
+     }
+    }
+   ],
+   "fr": "N’avons-nous pas tous un seul père ? Un seul Dieu ne nous a-t-il pas créés ?",
+   "auteur": "Malachie",
+   "epoque": "Ve siècle av. è.c.",
+   "themes": [
+    "fraternité",
+    "unité",
+    "création"
+   ],
+   "contexte": "Malachie est le dernier des prophètes de la Bible. Dans ce chapitre, il reproche aux Judéens de se comporter en traîtres envers leurs frères (« pourquoi sommes-nous traîtres l’un envers l’autre ? »), en profanant l’alliance de leurs pères.",
+   "explication": "Le prophète appuie le devoir de loyauté sur une origine commune. Si un seul Dieu nous a créés, nous n’avons pas de raison de nous traiter en étrangers. Les commentateurs hésitent sur l’identité du « père » (Abraham, Jacob ou Dieu) ; dans tous les cas, l’argument est celui de la fraternité.",
+   "relire": "Vérifier l’identité du « père » chez Rachi et Radak."
+  },
+  {
+   "fidelite": "texte",
+   "id": "bahya-bitahon",
+   "he": "ולכך הקדים ציווי הבטחון לציווי המעשה הטוב",
+   "fr": "C’est pourquoi David a placé le commandement de la confiance avant celui de faire le bien.",
+   "themes": [
+    "confiance",
+    "action",
+    "bitahon"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Kad ha-Kémah, chapitre « Bitahon »"
+    },
+    {
+     "type": "tanakh",
+     "ref": "Psaumes 37:3",
+     "open": {
+      "book": "psaumes",
+      "chapter": 37,
+      "verse": 3
+     }
+    }
+   ],
+   "verifie": "Sefaria, Kad HaKemach, Trust (Warsaw 1872)",
+   "contexte": "Rabbénou Bah’ya s’appuie sur le verset « Aie confiance en l’Éternel et fais le bien » (Psaumes 37:3). Il remarque l’ordre : la confiance vient d’abord, puis l’action. Si c’était l’inverse, dit-il, on pourrait croire que la confiance porte seulement sur la récompense de la bonne action ; or il s’agit de la confiance que Dieu fournira les moyens de la faire.",
+   "explication": "La confiance (bitahon) n’est pas une attente passive du résultat : elle donne la force de commencer. On ne peut faire le bien sans croire que les moyens viendront. Rabbénou Bah’ya relie cela à Avot 1:3, déjà cité dans l’application : servir sans compter sur une récompense.",
+   "auteur": "Rabbénou Bah’ya ben Acher",
+   "epoque": "v. 1255-1340 (Saragosse)"
+  },
+  {
+   "fidelite": "texte",
+   "id": "bahya-akhnassat-orhim",
+   "he": "ארבעה פתחים היו בביתו של אברהם לארבע רוחות העולם וכל מי שנכנס בפתח זה יוצא בפתח אחר כדי שלא יתבייש מפני עוברי דרכים",
+   "fr": "Il y avait quatre portes à la maison d’Avraham, vers les quatre vents du monde, afin que celui qui entre par l’une sorte par une autre, pour que les voyageurs n’aient pas honte.",
+   "themes": [
+    "hospitalité",
+    "Avraham",
+    "délicatesse"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Kad ha-Kémah, chapitre « Akhnassat Orhim »"
+    },
+    {
+     "type": "tanakh",
+     "ref": "Genèse 18:1",
+     "open": {
+      "book": "genesis",
+      "chapter": 18,
+      "verse": 1
+     }
+    }
+   ],
+   "verifie": "Sefaria, Kad HaKemach, Guests (Warsaw 1872) (Rabbénou Bah’ya cite un midrach sur les quatre portes de la maison d’Avraham).",
+   "contexte": "Dans son chapitre sur l’hospitalité, Rabbénou Bah’ya décrit Avraham comme le modèle du ‘hessed. Il cite un midrach selon lequel sa maison avait quatre portes, ouvertes vers les quatre points cardinaux. Il ajoute qu’Avraham allait à la rencontre des voyageurs au lieu de les attendre.",
+   "explication": "Le détail des portes est une leçon de délicatesse : le but n’est pas seulement d’accueillir, mais de le faire sans mettre l’invité mal à l’aise. Celui qui entre et sort sans croiser personne ne se sent pas observé. Le texte relie l’accueil à l’attention aux sentiments de celui qui reçoit.",
+   "relire": "Vérifier la source du midrach (Avot de-Rabbi Nathan, chap. 7 ?).",
+   "auteur": "Rabbénou Bah’ya ben Acher",
+   "epoque": "v. 1255-1340 (Saragosse)"
+  },
+  {
+   "fidelite": "texte",
+   "id": "bahya-ahava",
+   "he": "כשם שקרא אברהם לבני אדם להאמין מרוב אהבתו כך אתה תאהבהו עד שתקרא בני אדם אליו ותמשיכם לעבודתו",
+   "fr": "Comme Avraham appelait les hommes à croire par amour, ainsi toi, aime-Le au point d’appeler les hommes vers Lui et de les attirer à Son service.",
+   "themes": [
+    "amour de Dieu",
+    "Avraham",
+    "rayonnement"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Kad ha-Kémah, chapitre « Ahava »"
+    },
+    {
+     "type": "tanakh",
+     "ref": "Deutéronome 6:5",
+     "open": {
+      "book": "deuteronome",
+      "chapter": 6,
+      "verse": 5
+     }
+    }
+   ],
+   "verifie": "Sefaria, Kad HaKemach, Love (Warsaw 1872) ; Rabbénou Bah’ya rapporte ici un enseignement du Sifrei (« Aime-Le envers les créatures, comme Avraham »).",
+   "contexte": "Rabbénou Bah’ya cite le Sifrei sur le verset « Tu aimeras l’Éternel ton Dieu » : comment aime-t-on Dieu ? D’abord par l’étude, puis en l’aimant « auprès des créatures », comme Avraham, qui avait « fait des âmes à Harân » (Genèse 12:5). La Michna lie de même les deux plans : « Celui dont les créatures sont satisfaites, l’Esprit de Dieu est satisfait de lui » (Avot 3:10).",
+   "explication": "L’amour de Dieu n’est pas seulement un élan privé : il se manifeste par la manière dont on attire les autres vers le bien. Ce n’est pas du prosélytisme au sens étroit : le modèle d’Avraham est celui de l’exemple, de l’accueil et du dialogue. Aimer Dieu, c’est le rendre aimable par sa conduite.",
+   "relire": "Vérifier le renvoi au Sifrei (Dévarim, Vaéthanan 33) et la citation d’Avot 3:10.",
+   "auteur": "Rabbénou Bah’ya ben Acher",
+   "epoque": "v. 1255-1340 (Saragosse)"
+  },
+  {
+   "fidelite": "texte",
+   "id": "derekh-hashem-1-2-1",
+   "he": "התכלית בבריאה היה להטיב מטובו ית׳‎ לזולתו",
+   "fr": "Le but de la création était de faire du bien, de Sa bonté, à autrui.",
+   "auteur": "Ramhal (Rabbi Moshé ‘Haïm Luzzatto)",
+   "epoque": "1707-1746",
+   "themes": [
+    "but de la création",
+    "bonté",
+    "Ramhal"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Ramhal, Derekh Hachem, I:2:1"
+    }
+   ],
+   "verifie": "Sefaria, Derekh Hashem, Part One, On the Purpose of Creation 1 (manuscrit EH 47 C 32, 1896)",
+   "contexte": "Derekh Hachem (« La voie de Dieu ») est le traité de synthèse du Ramhal sur les fondements de la foi, écrit en Italie puis publié après sa mort. Le chapitre 2 de la première partie traite du but de la création, et commence par cette phrase. Le Ramhal enchaîne : puisque Dieu est la seule perfection véritable, le bien qu’Il donne ne peut venir que de Lui-même.",
+   "explication": "La phrase est dense : le monde existe pour qu’un autre que Dieu puisse recevoir du bien. Cela donne un sens à l’existence : non un hasard, mais une invitation à recevoir, et, selon le Ramhal, à devenir soi-même digne de ce bien par ses actes. Elle fonde aussi la dimension de l’imitation : celui qui donne à autrui agit à l’image de la création."
+  },
+  {
+   "fidelite": "texte",
+   "id": "chofetz-chaim-intro",
+   "he": "לְפִיכָךְ הִרְחִיקָּם מִּכָּל הַמִּדּוֹת רָעוֹת וּבִפְרָט מִלָשׁוֹן הָרָע וּרְכִילוּת, כִּי הוּא מֵּבִיא אֶת בְּנִי אָדָם לִידֵי רִיב וּמַצָּה",
+   "fr": "C’est pourquoi Il les a éloignés de tous les mauvais traits, et en particulier de la médisance et de la délation, car elle amène les hommes à la querelle et à la dispute.",
+   "auteur": "Le ‘Hafets ‘Haïm (Rabbi Israël Méïr Kagan)",
+   "epoque": "1838-1933",
+   "themes": [
+    "médisance",
+    "paix",
+    "parole"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "‘Hafets ‘Haïm, introduction aux lois du lachon hara"
+    }
+   ],
+   "verifie": "Sefaria, Chafetz Chaim, Introduction, Opening Comments 1 (Chofetz Chaim)",
+   "contexte": "Le ‘Hafets ‘Haïm (Radin, Biélorussie) est l’auteur du recueil de référence sur les lois de la médisance (lachon hara) et de la délation (rekhilout), publié en 1873. Dans l’introduction, il commence par rappeler l’amour de Dieu pour Israël, puis en déduit que Dieu veut l’éloigner de ce qui divise. Il cite le Rambam (Hilkhot Dé’ot 7:1), qui dit que ce péché peut conduire à verser le sang.",
+   "explication": "Le ‘Hafets ‘Haïm ne présente pas l’interdit comme une règle sèche : il le rattache à un amour, celui d’un père qui protège ses enfants de ce qui les divisera. La médisance semble anodine, mais elle prépare les querelles. Garder sa langue, c’est préserver la paix.",
+   "relire": "Vérifier la date de première publication du ‘Hafets ‘Haïm (1873) et le renvoi au Rambam, Dé’ot 7:1."
+  },
+  {
+   "fidelite": "texte",
+   "id": "sefat-emet-bereshit",
+   "he": "הבריאה באופן שיוכל האדם ללמוד עבודת הש\"י מכל דבר",
+   "fr": "La création a été faite de telle sorte que l’homme puisse apprendre le service de Dieu de chaque chose.",
+   "auteur": "Séfat Émet (Rabbi Yéhouda Arié Leib Alter de Gour)",
+   "epoque": "1847-1905",
+   "themes": [
+    "hassidisme",
+    "apprendre de tout",
+    "création"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Séfat Émet, Béréchit, 5634 (1873-74)"
+    }
+   ],
+   "verifie": "Sefaria, Sefat Emet, Genesis, Bereshit 3 (Piotrków 1905-1908)",
+   "contexte": "Le Séfat Émet est le recueil des enseignements du rabbin de Gour (Pologne), l’un des plus grands maîtres du hassidisme du XIXe siècle, prononcés à l’occasion de chaque paracha. Dans cet enseignement sur Béréchit, il s’appuie sur le midrach : « Dieu a regardé dans la Torah et a créé le monde » : pour lui, cela signifie que chaque élément de la création contient un enseignement.",
+   "explication": "L’idée est que le monde est une école. Tout ce qui existe peut enseigner un comportement, une manière de servir Dieu. Le regard change : au lieu d’opposer « le monde » et « la Torah », on cherche la Torah dans le monde. C’est une manière de transformer chaque situation en occasion d’apprendre.",
+   "relire": "Vérifier la lecture du midrach « Il a regardé dans la Torah » (Béréchit Rabba 1:1)."
+  },
+  {
+   "fidelite": "texte",
+   "id": "sefat-emet-kedoshim",
+   "he": "ומצות הם באמת עצות איך להמשיך קדושתו ית' לכל המעשים",
+   "fr": "Les mitsvot sont en vérité des conseils pour faire descendre Sa sainteté dans tous les actes.",
+   "auteur": "Séfat Émet (Rabbi Yéhouda Arié Leib Alter de Gour)",
+   "epoque": "1847-1905",
+   "themes": [
+    "hassidisme",
+    "mitsvot",
+    "sainteté"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Séfat Émet, Kédochim, 5632 (1871-72)"
+    },
+    {
+     "type": "tanakh",
+     "ref": "Lévitique 19:2",
+     "open": {
+      "book": "levitique",
+      "chapter": 19,
+      "verse": 2
+     }
+    }
+   ],
+   "verifie": "Sefaria, Sefat Emet, Leviticus, Kedoshim 2 (Piotrków 1905-1908)",
+   "contexte": "Le Séfat Émet médite sur le commandement « Soyez saints » (Lévitique 19:2). Il se demande comment un homme peut devenir saint, et répond que chaque mitsva, même accomplie par un geste matériel, est un « signe » qui relie à la sainteté, laquelle est dans la Torah.",
+   "explication": "Les mitsvot ne sont pas, dans ce regard, des barrières mais des moyens : des « conseils » (étsot), c’est-à-dire des chemins concrets pour faire entrer la sainteté dans la vie ordinaire, les repas, le travail, le repos. On n’a pas à fabriquer la sainteté, on a à ouvrir par les actes un espace pour elle."
+  },
+  {
+   "fidelite": "texte",
+   "id": "ibn-ezra-ex-20-14",
+   "he": "ישמח בחלקו ולא ישים אל לבו לחמוד ולהתאוות דבר שאינו שלו",
+   "fr": "Il se réjouit de son lot et ne met pas dans son cœur de convoiter ou de désirer ce qui n’est pas à lui.",
+   "auteur": "Abraham Ibn Ezra",
+   "epoque": "v. 1089-1164 (Espagne)",
+   "themes": [
+    "contentement",
+    "convoitise",
+    "confiance"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Ibn Ezra sur Exode 20:14"
+    },
+    {
+     "type": "tanakh",
+     "ref": "Exode 20:14",
+     "open": {
+      "book": "exode",
+      "chapter": 20,
+      "verse": 14
+     }
+    }
+   ],
+   "verifie": "Sefaria, Ibn Ezra on Exodus 20:14 (Piotrków 1907-1911)",
+   "contexte": "Au dixième commandement (« Tu ne convoiteras pas »), Ibn Ezra se demande comment on peut interdire un sentiment. Il répond par une parabole : un paysan sensé ne convoite pas la fille du roi, car il sait qu’elle est inaccessible. De même, celui qui sait que Dieu a interdit ce qui appartient à autrui le considère comme hors de portée. Il cite aussi la maxime talmudique : « La vie, les enfants et la subsistance ne dépendent pas du mérite mais de la chance (mazal) » (Moed Katan 28a).",
+   "explication": "Ibn Ezra répond à la question : on peut éduquer son désir. Si l’on comprend que ce que l’on reçoit vient d’ailleurs, on cesse de comparer. Le contentement n’est pas la résignation : c’est une manière de regarder son lot. Il conclut que celui qui est ainsi fait « se confie en son Créateur ».",
+   "relire": "Vérifier la citation de Moed Katan 28a rapportée par Ibn Ezra (« Bené, ‘haï, ou-mezonei »)."
+  },
+  {
+   "fidelite": "texte",
+   "id": "hinoukh-241",
+   "he": "וְעוֹד נִמְצָא בְּמִצְוָה זוֹ תּוֹעֶלֶת רַבָּה לְהַשְׁבִּית רִיב וּלְהַעֲבִיר הַמַּשְׂטֵמוֹת מִלֵּב בְּנֵי אָדָם",
+   "fr": "On trouve encore dans cette mitsva un grand avantage : mettre fin à la querelle et ôter les rancunes du cœur des hommes.",
+   "auteur": "Séfer ha-‘Hinoukh (attribué à Rabbi Aharon ha-Lévi de Barcelone)",
+   "epoque": "XIIIe siècle",
+   "themes": [
+    "vengeance",
+    "paix",
+    "rancune"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Séfer ha-‘Hinoukh, mitsva 241"
+    },
+    {
+     "type": "tanakh",
+     "ref": "Lévitique 19:18",
+     "open": {
+      "book": "levitique",
+      "chapter": 19,
+      "verse": 18
+     }
+    }
+   ],
+   "verifie": "Sefaria, Sefer HaChinukh 241 (Sefaria Vocalized Edition)",
+   "contexte": "La mitsva 241 est l’interdiction de se venger (« Tu ne te vengeras pas », Lévitique 19:18). Le Séfer ha-‘Hinoukh illustre avec l’exemple du Sifra : quelqu’un demande une faucille à son voisin, qui refuse ; le lendemain, le voisin lui demande une hache et reçoit la réponse : « Je ne te la prête pas, comme tu ne m’as pas prêté ma faucille ». C’est cela, la vengeance. Il en donne ensuite les raisons profondes.",
+   "explication": "La mitsva n’interdit pas seulement la violence : elle interdit la réponse en miroir, le refus de rendre un service parce qu’on en a été privé. Le ‘Hinoukh y voit une fonction sociale : mettre fin à la chaîne des rancunes. Si chacun répond à la mesure de ce qu’il a subi, les conflits ne finissent jamais.",
+   "relire": "Vérifier l’attribution du Séfer ha-‘Hinoukh (Aharon ha-Lévi de Barcelone)."
   }
  ]
 }
