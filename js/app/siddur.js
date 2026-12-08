@@ -3795,11 +3795,11 @@ function sdRenderSection(section) {
             i = mt.to + 1;
             continue;
         }
-        // Minha : « Celui qui veut jeûner à titre individuel le lendemain… » (la formule, puis l'usage du verset du prénom) : « selon le cas » (l'application ne sait pas
-        // si l'on jeûne demain), donc replié, jusqu'au « Yihyou leratzon » de clôture.
+        // Minha : « Celui qui veut jeûner à titre individuel le lendemain… » (la consigne puis la formule) : « selon le cas » (l'application ne sait pas
+        // si l'on jeûne demain), donc replié. La note sur le verset du prénom, elle, reste permanente : elle sort du bloc.
         if (out === box && !byHeader[i] && /^הרוצה להתענות תענית יחיד/.test(bares[i])) {
             let kF = i;
-            while (kF + 1 < trees.length && !byHeader[kF + 1] && !/^יהיו לרצון/.test(bares[kF + 1])) kF++;
+            while (kF + 1 < trees.length && !byHeader[kF + 1] && !/^(יהיו לרצון|נוהגים לומר כאן פסוק)/.test(bares[kF + 1])) kF++;
             out.appendChild(sdVarBlock([], 'Jeûne individuel demain', SiddurCore.plain(trees.slice(i + 1, kF + 1)), host => sdAppendSegs(host, i, kF, bares, byHeader, seg), 'fold-unknown'));
             i = kF + 1;
             continue;
