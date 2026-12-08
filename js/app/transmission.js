@@ -414,11 +414,12 @@ function trRenderInfo() {
     he.className = 'lex-he';
     he.setAttribute('lang', 'he');
     he.setAttribute('dir', 'rtl');
-    he.textContent = p.he;
+    const full = TransmissionCore.fullName(p);
+    he.textContent = full.he;
     head.appendChild(he);
     const fr = document.createElement('span');
     fr.className = 'tool-small lex-pos';
-    fr.textContent = p.fr;
+    fr.textContent = full.fr;
     head.appendChild(fr);
     card.appendChild(head);
 
