@@ -1188,6 +1188,69 @@
    "gravite": 3,
    "sujet": "Renvois",
    "doute": "Renvois à la partie 1, règle 8, seif 14 et à la règle 7, seif 8 : repris tels quels."
+  },
+  {
+   "klal": "rk7",
+   "seif": "4",
+   "gravite": 1,
+   "sujet": "Défaut attribué à une marchandise devant un non-Juif",
+   "doute": "La note permet, « comme pour un Israélite », de dire la vérité (« צדק צדק תרדף »), et la glose est signalée comme due à la censure : rendue littéralement ; le champ exact de la permission (vérité seulement) est à vérifier."
+  },
+  {
+   "klal": "rk7",
+   "seif": "1",
+   "gravite": 1,
+   "sujet": "Dire au père que l'autre a frappé son fils",
+   "doute": "Interdit même si le droit est clairement d'un côté, sauf conditions de la règle 9 : renvoi repris tel quel, sans résumer les conditions."
+  },
+  {
+   "klal": "rk7",
+   "seif": "1",
+   "gravite": 2,
+   "sujet": "« Son père et sa mère »",
+   "doute": "Le possessif de « אביו ואמו » et le destinataire (« leur ») ne sont pas explicites : rendu comme le père et la mère de celui qui a entendu, à qui il a révélé la chose."
+  },
+  {
+   "klal": "rk7",
+   "seif": "1",
+   "gravite": 2,
+   "sujet": "Note sur Kiddouchin 70a",
+   "doute": "Raisonnement dense (l'envoyé de Rav Yéhouda, Rachi « Netar », 'Hochen Michpat § 8, Béer ha-Gola, « צער שלוחא דרבנן ») : rendu littéralement, sans reconstruire l'argument."
+  },
+  {
+   "klal": "rk7",
+   "seif": "2",
+   "gravite": 2,
+   "sujet": "Raisons de la gravité sur un érudit",
+   "doute": "Trois raisons rendues littéralement, notamment la première (punition plus lourde si mélange de mensonge) et « s'attaquer à sa vie » (יורד עמו לחייו)."
+  },
+  {
+   "klal": "rk7",
+   "seif": "3",
+   "gravite": 2,
+   "sujet": "« שאל יוודע מהם דבר »",
+   "doute": "Avertir de ne rien révéler ne change pas la qualification : rendu « qu'on ne sache rien de leur part »."
+  },
+  {
+   "klal": "rk7",
+   "seif": "4",
+   "gravite": 2,
+   "sujet": "Renvoi à la règle 8, seif 12",
+   "doute": "Le texte de la parenthèse est abîmé (vocalisation fautive) : rendu comme un renvoi à la partie 1, règle 8, seif 12."
+  },
+  {
+   "klal": "rk7",
+   "seif": "5",
+   "gravite": 3,
+   "sujet": "« בסבר פנים יפות » et « בעל נפש »",
+   "doute": "Rendus « d'un visage aimable » et « homme d'âme (ba'al nefesh) », comme précédemment."
+  },
+  {
+   "klal": "rk7",
+   "seif": "2",
+   "gravite": 3,
+   "sujet": "« עם הארץ » et « תלמיד חכם »",
+   "doute": "Rendus « ignorant (am ha-arets) » et « érudit en Torah (talmid 'hakham) », cohérents avec les règles précédentes."
   }
  ]
 }
