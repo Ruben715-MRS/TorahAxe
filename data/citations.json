@@ -2063,6 +2063,781 @@
    "contexte": "Rav Kook, premier grand rabbin ashkénaze de la Terre d’Israël, distingue dans le premier chapitre d’Orot ha-Teshouva trois formes de repentir : « naturel » (l’âme qui ressent le mal fait), « de foi » (la Torah promet le pardon), et « intellectuel » (une compréhension d’ensemble du monde et de la vie). La phrase décrit cette dernière forme, la plus élevée.",
    "explication": "Au niveau le plus haut, la téchouva ne se contente pas d’effacer la faute : elle en tire une force. Les fautes ne disparaissent pas, elles deviennent le matériau d’une élévation. Rav Kook insiste que cette téchouva « sera nécessairement » : c’est l’horizon vers lequel l’histoire avance.",
    "relire": "Vérifier le contexte de la phrase dans le chap. 1 (édition imprimée) et la traduction."
+  },
+  {
+   "id": "gen-1-27",
+   "he": "וַיִּבְרָ֨א אֱלֹהִ֤ים ׀ אֶת־הָֽאָדָם֙ בְּצַלְמ֔וֹ בְּצֶ֥לֶם אֱלֹהִ֖ים בָּרָ֣א אֹת֑וֹ זָכָ֥ר וּנְקֵבָ֖ה בָּרָ֥א אֹתָֽם׃",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Genèse 1:27",
+     "open": {
+      "book": "genesis",
+      "chapter": 1,
+      "verse": 27
+     }
+    },
+    {
+     "type": "michna",
+     "ref": "Pirkei Avot 3:14",
+     "open": {
+      "id": "avot",
+      "chapter": 3,
+      "mishna": 14
+     }
+    }
+   ],
+   "fr": "Dieu créa l’homme à Son image ; à l’image de Dieu Il le créa ; homme et femme Il les créa.",
+   "auteur": "La Torah (Béréchit)",
+   "epoque": "Torah écrite",
+   "themes": [
+    "dignité humaine",
+    "création"
+   ],
+   "contexte": "Ce verset conclut le récit de la création de l’être humain, le sixième jour. Il est répété à Genèse 5:1 et rappelé à Genèse 9:6 pour fonder l’interdiction de verser le sang. Rabbi Akiva en tire, dans Pirkei Avot 3:14, que l’homme est « chéri » parce qu’il a été créé à l’image de Dieu.",
+   "explication": "Chaque personne porte une valeur qui ne dépend ni de ses réussites, ni de son origine, ni de ses opinions. Si l’on se rappelle que l’autre a été créé « à l’image », on ne peut plus le traiter comme un moyen ou comme une gêne. C’est le fondement de toute éthique du respect, y compris envers celui avec qui l’on est en désaccord."
+  },
+  {
+   "id": "ex-23-9",
+   "he": "וְגֵ֖ר לֹ֣א תִלְחָ֑ץ וְאַתֶּ֗ם יְדַעְתֶּם֙ אֶת־נֶ֣פֶשׁ הַגֵּ֔ר כִּֽי־גֵרִ֥ים הֱיִיתֶ֖ם בְּאֶ֥רֶץ מִצְרָֽיִם׃",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Exode 23:9",
+     "open": {
+      "book": "exode",
+      "chapter": 23,
+      "verse": 9
+     }
+    }
+   ],
+   "fr": "Tu n’opprimeras pas l’étranger : vous savez ce que ressent l’étranger, car vous avez été étrangers en terre d’Égypte.",
+   "auteur": "La Torah (Chemot)",
+   "epoque": "Torah écrite",
+   "themes": [
+    "étranger",
+    "empathie",
+    "mémoire"
+   ],
+   "contexte": "Ce verset figure dans les lois civiles de la paracha Michpatim. Les Sages comptent la Torah qui met en garde contre l’oppression de l’étranger jusqu’à plusieurs dizaines de fois (Bava Metzia 59b, 31 ou 36 fois selon les avis).",
+   "explication": "La Torah ne donne pas ici un ordre abstrait : elle s’appuie sur la mémoire de ce que le peuple a lui-même vécu. Le verset dit littéralement « vous connaissez l’âme (nefesh) de l’étranger ». L’expérience de la souffrance devient une source de compassion plutôt que de rancœur.",
+   "relire": "Vérifier le chiffre (31 ou 36 fois) et la référence Bava Metzia 59b."
+  },
+  {
+   "id": "deut-6-5",
+   "he": "וְאָ֣הַבְתָּ֔ אֵ֖ת יְהוָ֣ה אֱלֹהֶ֑יךָ בְּכָל־לְבָבְךָ֥ וּבְכָל־נַפְשְׁךָ֖ וּבְכָל־מְאֹדֶֽךָ׃",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Deutéronome 6:5",
+     "open": {
+      "book": "deuteronome",
+      "chapter": 6,
+      "verse": 5
+     }
+    },
+    {
+     "type": "michna",
+     "ref": "Berakhot 9:5",
+     "open": {
+      "id": "berakhot",
+      "chapter": 9,
+      "mishna": 5
+     }
+    }
+   ],
+   "fr": "Tu aimeras l’Éternel ton Dieu de tout ton cœur, de toute ton âme et de toute ta force.",
+   "auteur": "La Torah (Dévarim)",
+   "epoque": "Torah écrite",
+   "themes": [
+    "amour de Dieu",
+    "Chéma"
+   ],
+   "contexte": "Ce verset suit immédiatement le Chéma Israël (6:4) et fait partie de la première section du Chéma, récitée matin et soir. La Michna (Berakhot 9:5) explique « de tout ton cœur » comme « avec tes deux penchants », « de toute ton âme » comme « même s’Il te prend ton âme » et « de toute ta force » comme « avec tout ton bien ».",
+   "explication": "L’amour de Dieu est ici un commandement, et il engage toute la personne : les sentiments, la vie et les ressources matérielles. Aimer ne se limite pas à un élan intérieur ; la Michna le traduit en disponibilité concrète, y compris dans l’épreuve."
+  },
+  {
+   "id": "lev-19-14",
+   "he": "לֹא־תְקַלֵּ֣ל חֵרֵ֔שׁ וְלִפְנֵ֣י עִוֵּ֔ר לֹ֥א תִתֵּ֖ן מִכְשֹׁ֑ל וְיָרֵ֥אתָ מֵּאֱלֹהֶ֖יךָ",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Lévitique 19:14",
+     "open": {
+      "book": "levitique",
+      "chapter": 19,
+      "verse": 14
+     }
+    }
+   ],
+   "fr": "Tu ne maudiras pas le sourd et tu ne mettras pas d’obstacle devant l’aveugle ; tu craindras ton Dieu.",
+   "auteur": "La Torah (Vayikra)",
+   "epoque": "Torah écrite",
+   "themes": [
+    "vulnérables",
+    "respect",
+    "conseils trompeurs"
+   ],
+   "contexte": "Ce verset appartient à la paracha Kedochim, qui énumère des lois éthiques. Le sourd n’entend pas l’insulte et l’aveugle ne voit pas l’obstacle : la Torah protège précisément celui qui ne peut pas se défendre.",
+   "explication": "Le verset se clôt par « tu craindras ton Dieu » : celui qui nuit à une personne sans défense n’a pas de témoin humain, mais il en a un. Rachi, citant le Sifra, voit aussi dans « l’aveugle » celui qui est aveugle sur une question, et dans l’obstacle un conseil malveillant : ne pas donner de mauvais conseil à celui qui ne sait pas.",
+   "relire": "Vérifier le renvoi de Rachi (Sifra) sur l’aveugle sur une question."
+  },
+  {
+   "id": "isaie-2-4",
+   "he": "וְשָׁפַט֙ בֵּ֣ין הַגּוֹיִ֔ם וְהוֹכִ֖יחַ לְעַמִּ֣ים רַבִּ֑ים וְכִתְּת֨וּ חַרְבוֹתָ֜ם לְאִתִּ֗ים וַחֲנִיתֽוֹתֵיהֶם֙ לְמַזְמֵר֔וֹת לֹא־יִשָּׂ֨א ג֤וֹי אֶל־גּוֹי֙ חֶ֔רֶב וְלֹא־יִלְמְד֥וּ ע֖וֹד מִלְחָמָֽה׃",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Isaïe 2:4",
+     "open": {
+      "book": "isaie",
+      "chapter": 2,
+      "verse": 4
+     }
+    }
+   ],
+   "fr": "Il jugera entre les nations et arbitrera pour des peuples nombreux ; ils forgeront de leurs épées des socs de charrue, et de leurs lances des serpes ; une nation ne lèvera plus l’épée contre une autre, et l’on n’apprendra plus la guerre.",
+   "auteur": "Isaïe",
+   "epoque": "VIIIe siècle av. è.c.",
+   "themes": [
+    "paix",
+    "avenir messianique"
+   ],
+   "contexte": "Isaïe voit un temps où toutes les nations monteront à Jérusalem pour apprendre les voies de Dieu. Le verset suivant est celui qui précède cette phrase : « De Sion sortira la Torah, et la parole de l’Éternel de Jérusalem » (2:3). Une formule voisine existe chez Michée (4:3).",
+   "explication": "La vision d’Isaïe n’est pas celle d’un monde sans outils, mais d’un monde qui retourne ses instruments de destruction vers la production. L’enseignement vient en premier : la paix naît quand les peuples « apprennent » une autre chose que la guerre."
+  },
+  {
+   "id": "isaie-40-31",
+   "he": "וְקוֹיֵ֤ יְהוָה֙ יַחֲלִ֣יפוּ כֹ֔חַ יַעֲל֥וּ אֵ֖בֶר כַּנְּשָׁרִ֑ים יָר֙וּצוּ֙ וְלֹ֣א יִיגָ֔עוּ יֵלְכ֖וּ וְלֹ֥א יִיעָֽפוּ׃",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Isaïe 40:31",
+     "open": {
+      "book": "isaie",
+      "chapter": 40,
+      "verse": 31
+     }
+    }
+   ],
+   "fr": "Ceux qui espèrent en l’Éternel renouvellent leur force : ils prennent des ailes comme des aigles, ils courent sans se lasser, ils marchent sans s’épuiser.",
+   "auteur": "Isaïe",
+   "epoque": "VIe siècle av. è.c.",
+   "themes": [
+    "espoir",
+    "force",
+    "consolation"
+   ],
+   "contexte": "Ce verset conclut le chapitre 40, qui ouvre la série des consolations (« Consolez, consolez Mon peuple », 40:1) lue après le 9 av. Le prophète s’adresse à un peuple épuisé par l’exil et se demande : « Pourquoi dis-tu, Jacob, que ma route est cachée à l’Éternel ? » (40:27).",
+   "explication": "Le mot traduit par « espèrent » (qové) vient d’une racine qui évoque aussi l’attente tendue, comme une corde. L’espoir n’est pas ici un optimisme passif : il donne de l’énergie. Les trois verbes (voler, courir, marcher) vont du plus spectaculaire au plus ordinaire : marcher sans se fatiguer est peut-être le plus difficile.",
+   "relire": "Vérifier le sens « corde tendue » de la racine qav."
+  },
+  {
+   "id": "ps-133-1",
+   "he": "שִׁ֥יר הַֽמַּעֲל֗וֹת לְדָ֫וִ֥ד הִנֵּ֣ה מַה־טּ֭וֹב וּמַה־נָּעִ֑ים שֶׁ֖בֶת אַחִ֣ים גַּם־יָֽחַד׃",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Psaumes 133:1",
+     "open": {
+      "book": "psaumes",
+      "chapter": 133,
+      "verse": 1
+     }
+    }
+   ],
+   "fr": "Cantique des degrés, de David. Voici : qu’il est bon et qu’il est agréable que des frères demeurent ensemble !",
+   "auteur": "David",
+   "epoque": "Xe siècle av. è.c. (selon la tradition)",
+   "themes": [
+    "unité",
+    "fraternité"
+   ],
+   "contexte": "Ce psaume fait partie des quinze « Cantiques des degrés » (Chir ha-Ma’alot, Psaumes 120-134). Il est chanté dans de nombreuses communautés au début ou à la fin de certains offices, et le verset est souvent repris comme chant d’unité.",
+   "explication": "Les frères qui « demeurent ensemble » (gam ya’had) ne sont pas nécessairement d’accord sur tout. Le psaume compare cette entente à l’huile qui descend sur la barbe d’Aharon et à la rosée de l’Hermon : une bénédiction qui coule, discrète, et qui touche tout le monde."
+  },
+  {
+   "id": "ps-126-5",
+   "he": "הַזֹּרְעִ֥ים בְּדִמְעָ֗ה בְּרִנָּ֥ה יִקְצֹֽרוּ׃",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Psaumes 126:5",
+     "open": {
+      "book": "psaumes",
+      "chapter": 126,
+      "verse": 5
+     }
+    }
+   ],
+   "fr": "Ceux qui sèment dans les larmes moissonneront dans la joie.",
+   "auteur": "Psaumes",
+   "epoque": "période biblique",
+   "themes": [
+    "persévérance",
+    "espoir",
+    "effort"
+   ],
+   "contexte": "Le psaume 126 est un Cantique des degrés. Il commence par « Quand l’Éternel ramena les captifs de Sion, nous étions comme des rêveurs », puis demande un nouveau retour. Il est chanté avant le Birkat ha-Mazon le Chabbat et les jours de fête.",
+   "explication": "Semer dans les larmes, c’est travailler quand les résultats ne sont pas encore visibles, voire quand tout paraît perdu. Le verset affirme que la moisson viendra, mais ne la promet pas pour demain : il demande de semer d’abord."
+  },
+  {
+   "id": "prov-10-12",
+   "he": "שִׂ֭נְאָה תְּעוֹרֵ֣ר מְדָנִ֑ים וְעַ֥ל כָּל־פְּ֝שָׁעִ֗ים תְּכַסֶּ֥ה אַהֲבָֽה׃",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Proverbes 10:12",
+     "open": {
+      "book": "proverbes",
+      "chapter": 10,
+      "verse": 12
+     }
+    }
+   ],
+   "fr": "La haine provoque des disputes, mais l’amour couvre toutes les fautes.",
+   "auteur": "Salomon (Michlé)",
+   "epoque": "Xe siècle av. è.c. (selon la tradition)",
+   "themes": [
+    "amour",
+    "pardon",
+    "dispute"
+   ],
+   "contexte": "Ce verset des Proverbes oppose deux attitudes devant la faute d’autrui. Il est cité dans le Nouveau Testament et dans plusieurs textes rabbiniques. La Michna du Pirkei Avot (5:17) distingue de même une dispute « pour le Ciel » de celle qui ne l’est pas.",
+   "explication": "Le verset ne dit pas que l’amour ignore la faute, mais qu’il la « couvre » : il refuse de la mettre au centre. La haine, au contraire, cherche toutes les raisons de se disputer, y compris les plus minces. Dans un couple, une famille ou une communauté, la différence tient souvent à ce choix.",
+   "relire": "Vérifier le rapprochement avec Avot 5:17 et les citations évoquées dans d’autres traditions."
+  },
+  {
+   "id": "prov-22-6",
+   "he": "חֲנֹ֣ךְ לַ֭נַּעַר עַל־פִּ֣י דַרְכּ֑וֹ גַּ֥ם כִּֽי־יַ֝זְקִ֗ין לֹֽא־יָס֥וּר מִמֶּֽנָּה׃",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Proverbes 22:6",
+     "open": {
+      "book": "proverbes",
+      "chapter": 22,
+      "verse": 6
+     }
+    }
+   ],
+   "fr": "Éduque l’enfant selon sa voie : même devenu vieux, il ne s’en écartera pas.",
+   "auteur": "Salomon (Michlé)",
+   "epoque": "Xe siècle av. è.c. (selon la tradition)",
+   "themes": [
+    "éducation",
+    "enfants"
+   ],
+   "contexte": "Ce verset est l’un des plus cités sur l’éducation. Les commentateurs divergent sur « selon sa voie » (al pi darko) : selon le chemin que l’enfant doit suivre, ou selon sa nature propre.",
+   "explication": "Les deux lectures sont utiles. Éduquer « selon sa voie », c’est tenir compte du tempérament et des talents de chaque enfant, au lieu d’appliquer une méthode unique. Le verset affirme aussi que ce qui est transmis tôt reste en profondeur, même quand le chemin dévie.",
+   "relire": "Vérifier les deux lectures de « al pi darko » chez les commentateurs (Rachi, Metsoudat David)."
+  },
+  {
+   "id": "zach-4-6",
+   "he": "לֹ֤א בְחַ֙יִל֙ וְלֹ֣א בְכֹ֔חַ כִּ֣י אִם־בְּרוּחִ֔י אָמַ֖ר יְהוָ֥ה צְבָאֽוֹת׃",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Zacharie 4:6",
+     "open": {
+      "book": "douze",
+      "chapter": 54,
+      "verse": 6
+     }
+    }
+   ],
+   "fr": "Ni par la puissance, ni par la force, mais par Mon esprit, dit l’Éternel des armées.",
+   "auteur": "Zacharie",
+   "epoque": "VIe siècle av. è.c.",
+   "themes": [
+    "humilité",
+    "force spirituelle"
+   ],
+   "contexte": "Zacharie s’adresse à Zorobabel, gouverneur de Juda, au retour de l’exil de Babylone, au moment de reconstruire le Temple. Ce verset est lu comme haftara du Chabbat de ‘Hanouka (premier Chabbat) : la victoire des Hasmonéens et le miracle de l’huile sont lus à travers lui.",
+   "explication": "Au moment où tout paraît dépendre de la force des armées et des moyens, Zacharie rappelle que ce qui fait durer une œuvre est ailleurs. Le verset ne nie pas l’effort, il place la source de la réussite au-dessus de lui, et appelle à construire avec humilité.",
+   "relire": "Vérifier l’identification de la haftara de ‘Hanouka (Chabbat de ‘Hanouka, Zacharie 2:14-4:7)."
+  },
+  {
+   "id": "lam-3-22",
+   "he": "חַֽסְדֵ֤י יְהוָה֙ כִּ֣י לֹא־תָ֔מְנוּ כִּ֥י לֹא־כָל֖וּ רַחֲמָֽיו׃ חֲדָשִׁים֙ לַבְּקָרִ֔ים רַבָּ֖ה אֱמוּנָתֶֽךָ׃",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Lamentations 3:22",
+     "open": {
+      "book": "lamentations",
+      "chapter": 3,
+      "verse": 22,
+      "to": 23
+     }
+    }
+   ],
+   "fr": "Les bontés de l’Éternel ne sont pas épuisées, Ses miséricordes ne sont pas à bout ; elles se renouvellent chaque matin : grande est Ta fidélité.",
+   "auteur": "Lamentations (attribué à Jérémie)",
+   "epoque": "VIe siècle av. è.c.",
+   "themes": [
+    "espoir",
+    "confiance",
+    "matin"
+   ],
+   "contexte": "Ce passage se trouve au cœur du livre des Lamentations, au chapitre 3, quand l’auteur, qui vient de décrire la destruction de Jérusalem, retrouve soudain une espérance. Le livre est lu le soir du 9 av.",
+   "explication": "Au milieu du deuil le plus profond, le texte ne nie pas la souffrance mais refuse d’en faire le dernier mot. L’image du matin dit que la bonté n’est pas un capital qui s’épuise : elle est « nouvelle » chaque jour, comme le jour lui-même."
+  },
+  {
+   "id": "amos-5-24",
+   "he": "וְיִגַּ֥ל כַּמַּ֖יִם מִשְׁפָּ֑ט וּצְדָקָ֖ה כְּנַ֥חַל אֵיתָֽן׃",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Amos 5:24",
+     "open": {
+      "book": "douze",
+      "chapter": 23,
+      "verse": 24
+     }
+    }
+   ],
+   "fr": "Que le droit coule comme l’eau, et la justice comme un torrent qui ne tarit pas.",
+   "auteur": "Amos",
+   "epoque": "VIIIe siècle av. è.c.",
+   "themes": [
+    "justice",
+    "prophétie sociale"
+   ],
+   "contexte": "Amos, berger de Téqoa, prophétise dans le royaume d’Israël au VIIIe siècle av. è.c. Dans ce chapitre, il dénonce des fêtes et des sacrifices accompagnés d’injustices sociales : « J’ai en haine vos fêtes » (5:21), puis il réclame la justice. Ce verset est resté célèbre dans de nombreuses traditions.",
+   "explication": "Le droit et la justice ne sont pas ici un événement, mais un cours d’eau : ils doivent couler en permanence, sans tarir. Le prophète n’abolit pas le culte, il rappelle que sans justice il perd son sens."
+  },
+  {
+   "id": "hab-2-4",
+   "he": "וְצַדִּ֖יק בֶּאֱמוּנָת֥וֹ יִחְיֶֽה׃",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Habaquq 2:4",
+     "open": {
+      "book": "douze",
+      "chapter": 44,
+      "verse": 4
+     }
+    },
+    {
+     "type": "talmud",
+     "ref": "Makkot 24a",
+     "open": {
+      "id": "makkot",
+      "label": "24a"
+     }
+    }
+   ],
+   "fr": "Le juste vivra par sa fidélité.",
+   "auteur": "Habaquq",
+   "epoque": "VIIe siècle av. è.c.",
+   "themes": [
+    "foi",
+    "fidélité",
+    "essentiel"
+   ],
+   "contexte": "Le Talmud (Makkot 23b-24a) raconte que Moïse a reçu 613 commandements, que David les a ramenés à onze (Psaume 15), Isaïe à six, Michée à trois (Michée 6:8, déjà cité dans l’application), puis Isaïe à deux, Amos à un seul (« Cherchez-Moi et vivez ») et enfin Habaquq à un seul : « Le juste vivra par sa fidélité ».",
+   "explication": "Le mot « emouna » désigne à la fois la foi et la fidélité, la constance de celui qui tient bon. La phrase ne résume pas la Torah entière ; elle indique l’attitude dont tout le reste dépend : rester fidèle, y compris quand les événements semblent contredire la promesse.",
+   "relire": "Vérifier le décompte de Makkot 23b-24a (613, 11, 6, 3, 2, 1) et le sens de « emouna » chez Habaquq."
+  },
+  {
+   "id": "avot-1-3",
+   "he": "אַל תִּהְיוּ כַעֲבָדִים הַמְשַׁמְּשִׁין אֶת הָרַב עַל מְנָת לְקַבֵּל פְּרָס, אֶלָּא הֱווּ כַעֲבָדִים הַמְשַׁמְּשִׁין אֶת הָרַב שֶׁלֹּא עַל מְנָת לְקַבֵּל פְּרָס, וִיהִי מוֹרָא שָׁמַיִם עֲלֵיכֶם",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "michna",
+     "ref": "Pirkei Avot 1:3",
+     "open": {
+      "id": "avot",
+      "chapter": 1,
+      "mishna": 3
+     }
+    }
+   ],
+   "fr": "Ne soyez pas comme des serviteurs qui servent leur maître pour recevoir une récompense ; soyez comme des serviteurs qui servent leur maître sans attendre de récompense, et que la crainte du Ciel soit sur vous.",
+   "auteur": "Antigonos de Sokho",
+   "epoque": "IIIe-IIe siècle av. è.c.",
+   "themes": [
+    "désintéressement",
+    "service de Dieu"
+   ],
+   "contexte": "Antigonos de Sokho a reçu la tradition de Chimon ha-Tsadik. C’est le premier sage de la chaîne des Pirkei Avot dont le nom est grec, signe de l’influence hellénistique de l’époque. Il enseigne le service « lichma » : pour lui-même.",
+   "explication": "La phrase ne nie pas qu’il y ait une récompense ; elle demande de ne pas en faire le motif. Servir uniquement pour être payé rend la relation dépendante du salaire. Celui qui agit sans calcul garde le sens de ce qu’il fait, et c’est pourquoi la phrase se termine par la crainte du Ciel, qui est une attention, non un marché."
+  },
+  {
+   "id": "avot-1-7",
+   "he": "הַרְחֵק מִשָּׁכֵן רָע, וְאַל תִּתְחַבֵּר לָרָשָׁע",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "michna",
+     "ref": "Pirkei Avot 1:7",
+     "open": {
+      "id": "avot",
+      "chapter": 1,
+      "mishna": 7
+     }
+    }
+   ],
+   "fr": "Éloigne-toi d’un mauvais voisin et ne t’associe pas au méchant.",
+   "auteur": "Nittaï d’Arbel",
+   "epoque": "IIe siècle av. è.c.",
+   "themes": [
+    "entourage",
+    "influence"
+   ],
+   "contexte": "Nittaï d’Arbel, en Galilée, est le second des Zougot avec Yehoshoua ben Perah’ya. Les Pirkei Avot rapprochent sa maxime de celle de l’ami (1:6) : l’entourage façonne celui qui le fréquente.",
+   "explication": "Nul n’est entièrement indépendant de son environnement. Le choix du voisin, du collègue, des amis est donc un acte moral : il ne s’agit pas de mépriser, mais de reconnaître qu’on est influencé. La phrase est un encouragement à choisir un environnement qui aide à bien agir.",
+   "relire": "Vérifier le sens de la fin de la maxime (« ne désespère pas de la rétribution »), non citée ici."
+  },
+  {
+   "id": "avot-3-14",
+   "he": "חָבִיב אָדָם שֶׁנִּבְרָא בְצֶלֶם. חִבָּה יְתֵרָה נוֹדַעַת לוֹ שֶׁנִּבְרָא בְצֶלֶם, שֶׁנֶּאֱמַר (בראשית ט) כִּי בְּצֶלֶם אֱלֹהִים עָשָׂה אֶת הָאָדָם.",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "michna",
+     "ref": "Pirkei Avot 3:14",
+     "open": {
+      "id": "avot",
+      "chapter": 3,
+      "mishna": 14
+     }
+    },
+    {
+     "type": "tanakh",
+     "ref": "Genèse 9:6",
+     "open": {
+      "book": "genesis",
+      "chapter": 9,
+      "verse": 6
+     }
+    }
+   ],
+   "fr": "Chéri est l’homme, car il a été créé à l’image ; un amour plus grand encore lui a été révélé : on lui a fait savoir qu’il a été créé à l’image, comme il est dit : « car à l’image de Dieu Il a fait l’homme ».",
+   "auteur": "Rabbi Akiva",
+   "epoque": "v. 50-135",
+   "themes": [
+    "dignité humaine",
+    "image de Dieu"
+   ],
+   "contexte": "Rabbi Akiva, l’un des plus grands sages de la Michna, enseigne ici que l’être humain est aimé de deux façons : parce qu’il a été créé à l’image de Dieu, puis parce qu’il en est informé. Le verset cité est Genèse 9:6, après le déluge, qui interdit de verser le sang humain.",
+   "explication": "Savoir qu’on est aimé change la manière d’agir. La Michna dit que Dieu a non seulement donné la dignité à l’homme, mais l’a aussi fait savoir. Cela invite chacun à se traiter, et à traiter les autres, à la hauteur de cette révélation."
+  },
+  {
+   "id": "avot-4-15",
+   "he": "הֱוֵי מַקְדִּים בִּשְׁלוֹם כָּל אָדָם. וֶהֱוֵי זָנָב לָאֲרָיוֹת, וְאַל תְּהִי רֹאשׁ לַשּׁוּעָלִים",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "michna",
+     "ref": "Pirkei Avot 4:15",
+     "open": {
+      "id": "avot",
+      "chapter": 4,
+      "mishna": 15
+     }
+    }
+   ],
+   "fr": "Sois le premier à saluer chacun ; sois la queue des lions plutôt que la tête des renards.",
+   "auteur": "Rabbi Matya ben ‘Harash",
+   "epoque": "IIe siècle",
+   "themes": [
+    "salutation",
+    "humilité",
+    "compagnie"
+   ],
+   "contexte": "Rabbi Matya ben ‘Harash, qui vécut à Rome, enseigne deux conseils de vie : l’un sur l’abord (saluer le premier), l’autre sur le choix du milieu. Dans la Michna, Rabban Yo’hanan ben Zakkaï est dit avoir salué le premier chaque personne qu’il rencontrait (Berakhot 17a).",
+   "explication": "Saluer en premier est un geste simple, mais il renverse le rapport de force : on ne reste pas à attendre d’être salué. La seconde moitié dit qu’il vaut mieux apprendre auprès de plus grand que soi, même en position modeste, que de régner sur ceux qui sont moins capables.",
+   "relire": "Vérifier le renvoi à Berakhot 17a (Rabban Yo’hanan ben Zakkaï saluait en premier)."
+  },
+  {
+   "id": "avot-5-20",
+   "he": "הֱוֵי עַז כַּנָּמֵר, וְקַל כַּנֶּשֶׁר, וְרָץ כַּצְּבִי, וְגִבּוֹר כָּאֲרִי, לַעֲשׂוֹת רְצוֹן אָבִיךָ שֶׁבַּשָּׁמָיִם.",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "michna",
+     "ref": "Pirkei Avot 5:20",
+     "open": {
+      "id": "avot",
+      "chapter": 5,
+      "mishna": 20
+     }
+    }
+   ],
+   "fr": "Sois hardi comme le léopard, léger comme l’aigle, rapide comme le cerf et fort comme le lion, pour accomplir la volonté de ton Père qui est aux cieux.",
+   "auteur": "Yehouda ben Téma",
+   "epoque": "IIe siècle",
+   "themes": [
+    "volonté",
+    "ténacité",
+    "service de Dieu"
+   ],
+   "contexte": "Yehouda ben Téma enseigne ici quatre qualités d’animaux. Ce passage est cité tout au début du Choul’han Aroukh, qui conseille de se lever le matin « comme un lion » pour le service de Dieu.",
+   "explication": "Les quatre images concernent le courage face au regard des autres, la légèreté pour passer à l’action, la vitesse pour saisir l’occasion, la force pour tenir. Le but n’est pas de ressembler à des animaux mais de mettre ces qualités au service de la volonté divine.",
+   "relire": "Vérifier le rapprochement avec le Choul’han Aroukh (Orah ‘Haïm 1:1, « Yitgabbèr ka-ari »)."
+  },
+  {
+   "id": "shab-133b",
+   "he": "״זֶה אֵלִי וְאַנְוֵהוּ״, הִתְנָאֵה לְפָנָיו בְּמִצְוֹת: עֲשֵׂה לְפָנָיו סוּכָּה נָאָה, וְלוּלָב נָאֶה, וְשׁוֹפָר נָאֶה, צִיצִית נָאָה, סֵפֶר תּוֹרָה נָאֶה",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "talmud",
+     "ref": "Shabbat 133b",
+     "open": {
+      "id": "shabbat",
+      "label": "133b"
+     }
+    }
+   ],
+   "fr": "« Voici mon Dieu et je Le glorifierai » (Exode 15:2) : embellis-toi devant Lui par les mitsvot. Fais-Lui une belle souca, un beau loulav, un beau chofar, de beaux tsitsit, un beau rouleau de Torah.",
+   "auteur": "Baraïta (enseignement tanaïtique)",
+   "epoque": "période de la Michna",
+   "themes": [
+    "hiddour mitsva",
+    "beauté",
+    "mitsvot"
+   ],
+   "contexte": "Le Talmud (Shabbat 133b) lit le mot « ve-anvehou » du Cantique de la mer comme venant de « naé » (beau) : accomplir les mitsvot de la plus belle manière. Le Talmud poursuit en détaillant l’écriture du rouleau (belle encre, belle plume, scribe habile) et la reliure.",
+   "explication": "C’est l’origine du principe de hiddour mitsva (embellir la mitsva). Le soin esthétique n’est pas une coquetterie : il exprime que l’on prend la mitsva au sérieux, comme on préparerait quelque chose pour un invité de marque. La tradition n’a pourtant pas fixé de plafond financier précis à cette règle : elle appelle à l’équilibre.",
+   "relire": "Vérifier la limite financière (jusqu’à un tiers de plus, Bava Kamma 9b) avant de l’énoncer ; elle n’est volontairement pas citée ici."
+  },
+  {
+   "id": "sukka-49b",
+   "he": "בִּשְׁלֹשָׁה דְּבָרִים גְּדוֹלָה גְּמִילוּת חֲסָדִים יוֹתֵר מִן הַצְּדָקָה. צְדָקָה בְּמָמוֹנוֹ; גְּמִילוּת חֲסָדִים בֵּין בְּגוּפוֹ, בֵּין בְּמָמוֹנוֹ.",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "talmud",
+     "ref": "Soucca 49b",
+     "open": {
+      "id": "sukkah",
+      "label": "49b"
+     }
+    }
+   ],
+   "fr": "En trois choses la guémilout ‘hassadim est plus grande que la tsédaka : la tsédaka se fait avec son argent, la guémilout ‘hassadim avec sa personne comme avec son argent…",
+   "auteur": "Baraïta (enseignement tanaïtique)",
+   "epoque": "période de la Michna",
+   "themes": [
+    "bonté",
+    "tsédaka",
+    "actes de bonté"
+   ],
+   "contexte": "La baraïta continue : la tsédaka ne concerne que les pauvres, la guémilout ‘hassadim aussi les riches ; la tsédaka se fait pour les vivants, la guémilout ‘hassadim aussi pour les morts. Le même passage cite un enseignement de Rabbi Elazar : « La guémilout ‘hassadim est plus grande que la tsédaka, car il est dit : “Semez pour la tsédaka, moissonnez selon la ‘hessed” » (Osée 10:12).",
+   "explication": "Donner de l’argent est précieux ; mais la présence, le temps, l’attention, l’accompagnement d’un malade ou d’un endeuillé vont plus loin. La tsédaka s’adresse à un besoin matériel, la ‘hessed à la personne entière. On peut cependant faire les deux : ce texte ne les oppose pas, il hiérarchise.",
+   "relire": "Vérifier que le texte vocalisé de Soucca 49b est bien à citer tel quel, et le renvoi à Osée 10:12."
+  },
+  {
+   "id": "rh-17a",
+   "he": "כׇּל הַמַּעֲבִיר עַל מִדּוֹתָיו מַעֲבִירִין לוֹ עַל כׇּל פְּשָׁעָיו",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "talmud",
+     "ref": "Roch Hachana 17a",
+     "open": {
+      "id": "rosh-hashanah",
+      "label": "17a"
+     }
+    }
+   ],
+   "fr": "Quiconque passe sur ses mesures (ma’avir al midotav), on passe sur toutes ses fautes.",
+   "auteur": "Rava",
+   "epoque": "IVe siècle (Babylonie)",
+   "themes": [
+    "pardon",
+    "patience",
+    "téchouva"
+   ],
+   "quand": [
+    {
+     "mois": "Elul"
+    },
+    {
+     "mois": "Tishri",
+     "du": 1,
+     "au": 10
+    }
+   ],
+   "contexte": "Rava, grand sage babylonien du IVe siècle, enseigne ici une règle de réciprocité. Il s’appuie sur le verset de Michée 7:18 : « Qui est un Dieu comme Toi, qui supporte la faute et passe sur la transgression ». Les Sages comprennent : à qui Dieu supporte-t-Il la faute ? À celui qui passe sur la transgression d’autrui.",
+   "explication": "« Passer sur ses mesures » signifie renoncer à exiger son dû, ne pas insister sur son droit. Plus on est capable de céder face aux blessures reçues, plus on peut attendre de la clémence. C’est un enseignement que l’on associe au temps des Jours redoutables : on demande à Dieu de passer sur nos fautes en commençant par pardonner aux autres.",
+   "relire": "Vérifier le sens exact de « ma’avir al midotav » (renoncer à ses droits, selon Rachi)."
+  },
+  {
+   "id": "yev-79a",
+   "he": "שְׁלֹשָׁה סִימָנִים יֵשׁ בְּאוּמָּה זוֹ: הָרַחְמָנִים, וְהַבַּיְישָׁנִין, וְגוֹמְלֵי חֲסָדִים.",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "talmud",
+     "ref": "Yevamot 79a",
+     "open": {
+      "id": "yevamot",
+      "label": "79a"
+     }
+    }
+   ],
+   "fr": "Il y a trois signes distinctifs dans ce peuple : les miséricordieux, les pudiques et ceux qui font des actes de bonté.",
+   "auteur": "David (selon le Talmud)",
+   "epoque": "Xe siècle av. è.c.",
+   "themes": [
+    "identité",
+    "miséricorde",
+    "pudeur",
+    "bonté"
+   ],
+   "contexte": "Le Talmud raconte, au sujet des Gabaonites, que David tenta de les apaiser après la faute de Saül ; devant leur refus implacable, il dit : « Il y a trois signes dans ce peuple : les miséricordieux, les pudiques et ceux qui font des actes de bonté. » Il en conclut que les Gabaonites, qui ne se laissent pas apaiser, ne sont pas de ce peuple. Chaque trait est appuyé sur un verset de la Torah.",
+   "explication": "Le Talmud ne définit pas le peuple d’Israël par une doctrine ou une origine, mais par des traits de caractère : compassion, pudeur, bonté. Le texte ajoute : celui qui possède ces trois signes est « apte à s’attacher à ce peuple ». C’est aussi une exigence : ces qualités sont la mesure de l’appartenance.",
+   "relire": "Vérifier le récit des Gabaonites (II Samuel 21) et la conclusion tirée par le Talmud."
+  },
+  {
+   "id": "shab-151b",
+   "he": "כׇּל הַמְרַחֵם עַל הַבְּרִיּוֹת מְרַחֲמִין עָלָיו מִן הַשָּׁמַיִם",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "talmud",
+     "ref": "Shabbat 151b",
+     "open": {
+      "id": "shabbat",
+      "label": "151b"
+     }
+    }
+   ],
+   "fr": "Quiconque a pitié des créatures, on a pitié de lui du Ciel ; et quiconque n’a pas pitié des créatures, on n’a pas pitié de lui du Ciel.",
+   "auteur": "Rabban Gamliel, fils de Rabbi",
+   "epoque": "début du IIIe siècle",
+   "themes": [
+    "compassion",
+    "rétribution"
+   ],
+   "contexte": "Rabban Gamliel, fils de Rabbi Yéhouda ha-Nassi, tire cet enseignement du verset de Deutéronome 13:18 : « Il te donnera de la compassion, Il aura compassion de toi et te multipliera ». Le passage s’inscrit dans une discussion sur la roue qui tourne : le riche d’aujourd’hui peut être pauvre demain.",
+   "explication": "La phrase relie notre attitude envers les autres à celle que nous espérons recevoir. Elle ne promet pas un échange mécanique, mais un principe : la compassion qu’on exerce façonne le monde dans lequel on vit. Le Talmud illustre cela par l’histoire de Rabbi Hiyya, qui demande à son épouse d’offrir du pain au pauvre en premier, « afin qu’on en offre à tes enfants ».",
+   "relire": "Vérifier l’identification de Rabban Gamliel (fils de Rabbi) et l’histoire de Rabbi Hiyya."
+  },
+  {
+   "id": "ned-49b",
+   "he": "גְּדוֹלָה מְלָאכָה שֶׁמְּכַבֶּדֶת אֶת בְּעָלֶיהָ.",
+   "fidelite": "texte",
+   "sources": [
+    {
+     "type": "talmud",
+     "ref": "Nédarim 49b",
+     "open": {
+      "id": "nedarim",
+      "label": "49b"
+     }
+    }
+   ],
+   "fr": "Grand est le travail, car il honore celui qui l’exerce.",
+   "auteur": "Rabbi Yéhouda et Rabbi Shimon",
+   "epoque": "IIe siècle",
+   "themes": [
+    "travail",
+    "dignité"
+   ],
+   "contexte": "Le Talmud raconte que Rabbi Yéhouda, en allant à la maison d’étude, portait un récipient sur l’épaule, et Rabbi Shimon un panier ; chacun disait : « Grand est le travail, qui honore celui qui l’exerce. » Ils portaient eux-mêmes leurs affaires au lieu de les faire porter par un serviteur.",
+   "explication": "Ce n’est pas le statut qui honore, c’est l’effort. Des maîtres de la Torah n’avaient pas honte de porter leur charge, et en faisaient une règle. Cela rejoint Pirkei Avot 2:2 : l’étude jointe à l’occupation du monde.",
+   "relire": "Identifier précisément Rabbi Yéhouda (bar Ilaï ?) et Rabbi Shimon (bar Yohaï ?) selon les éditions."
+  },
+  {
+   "id": "rambam-deot-1-7",
+   "he": "יַעֲשֶׂה וְיִשְׁנֶה וִישַׁלֵּשׁ בַּמַּעֲשִׂים שֶׁעוֹשֶׂה עַל פִּי הַדֵּעוֹת הָאֶמְצָעִיּוֹת וְיַחֲזֹר בָּהֶם תָּמִיד עַד שֶׁיִּהְיוּ מַעֲשֵׂיהֶם קַלִּים עָלָיו וְלֹא יִהְיֶה בָּהֶם טֹרַח עָלָיו וְיִקָּבְעוּ הַדֵּעוֹת בְּנַפְשׁוֹ.",
+   "fr": "Il agira, il répétera, il le fera une troisième fois, jusqu’à ce que ces actes lui deviennent faciles et ne lui pèsent plus, et que ces traits s’ancrent en son âme.",
+   "auteur": "Rambam (Maïmonide)",
+   "epoque": "1138-1204",
+   "fidelite": "texte",
+   "themes": [
+    "habitude",
+    "caractère",
+    "travail sur soi"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Rambam, Mishné Torah, Hilkhot Dé’ot 1:7"
+    }
+   ],
+   "verifie": "Sefaria, Mishneh Torah, Human Dispositions 1:7 (Torat Emet 363)",
+   "contexte": "Au premier chapitre des Hilkhot Dé’ot, le Rambam enseigne que la voie à suivre est le « juste milieu » entre les extrêmes (générosité entre avarice et prodigalité, par exemple). Dans cette loi, il explique comment s’y exercer : en répétant des actes conformes à cette voie jusqu’à ce qu’ils deviennent une seconde nature.",
+   "explication": "Le caractère ne se change pas par une décision unique, mais par la répétition. Le Rambam ne demande pas d’être parfait d’emblée : il demande d’agir, de recommencer, puis de recommencer encore. C’est une pédagogie de la patience, qui fait de chaque acte quotidien un entraînement."
+  },
+  {
+   "id": "ramban-deut-6-18",
+   "he": "גַּם בַּאֲשֶׁר לֹא צִוְּךָ תֵּן דַּעְתְּךָ לַעֲשׂוֹת הַטּוֹב וְהַיָּשָׁר בְּעֵינָיו, כִּי הוּא אוֹהֵב הַטּוֹב וְהַיָּשָׁר.",
+   "fr": "Même pour ce qu’Il ne t’a pas ordonné, applique-toi à faire ce qui est bon et droit à Ses yeux, car Il aime le bien et le droit.",
+   "auteur": "Ramban (Nahmanide)",
+   "epoque": "1194-1270",
+   "fidelite": "texte",
+   "themes": [
+    "éthique",
+    "au-delà de la loi",
+    "lifnim mishurat hadin"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Ramban sur Deutéronome 6:18"
+    },
+    {
+     "type": "tanakh",
+     "ref": "Deutéronome 6:18",
+     "open": {
+      "book": "deuteronome",
+      "chapter": 6,
+      "verse": 18
+     }
+    }
+   ],
+   "verifie": "Sefaria, Ramban on Deuteronomy 6:18 (Sefaria Vocalized Edition)",
+   "contexte": "Le verset de Deutéronome 6:18 dit : « Tu feras ce qui est droit et bon aux yeux de l’Éternel ». Le Ramban y voit, selon le Midrach, l’idée de la « transaction qui va au-delà de la ligne de la loi » (pechara ve-lifnim mishurat ha-din). Il explique qu’il est impossible de tout inscrire dans la Torah : il faut donc une exigence générale de faire le bien.",
+   "explication": "Aucune liste de lois ne peut couvrir toute la vie en société. Le Ramban en conclut que la Torah demande aussi un jugement moral : quand la règle est silencieuse, on doit encore chercher ce qui est juste. Être « conforme à la loi » ne suffit pas : le verset invite à une droiture qui dépasse la lettre."
+  },
+  {
+   "id": "rambam-yesodei-4-12",
+   "he": "בִּזְמַן שֶׁאָדָם מִתְבּוֹנֵן בַּדְּבָרִים הָאֵלּוּ … מוֹסִיף אַהֲבָה לַמָּקוֹם וְתִצְמָא נַפְשׁוֹ וְיִכְמַהּ בְּשָׂרוֹ לֶאֱהֹב הַמָּקוֹם בָּרוּךְ הוּא.",
+   "fr": "Lorsque l’homme contemple ces choses… il ajoute à son amour du Créateur, son âme a soif et sa chair languit d’aimer l’Éternel, béni soit-Il.",
+   "auteur": "Rambam (Maïmonide)",
+   "epoque": "1138-1204",
+   "fidelite": "texte",
+   "themes": [
+    "contemplation",
+    "émerveillement",
+    "amour de Dieu"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Rambam, Mishné Torah, Hilkhot Yessodé ha-Torah 4:12"
+    },
+    {
+     "type": "ouvrage",
+     "ref": "Rambam, Hilkhot Teshouva 10:6"
+    }
+   ],
+   "verifie": "Sefaria, Mishneh Torah, Foundations of the Torah 4:12 (Torat Emet 363)",
+   "contexte": "Ce passage conclut l’exposé du Rambam sur les structures du monde (les sphères célestes, les êtres, l’être humain) dans les Hilkhot Yessodé ha-Torah. Le Rambam y écrit que la contemplation de l’œuvre de Dieu mène à l’amour et à la crainte (Hilkhot Yessodé ha-Torah 2:2). Ici, la conclusion est l’humilité : en se mesurant à l’immensité de la création, l’homme se voit « comme un vase plein de honte ».",
+   "explication": "L’émerveillement devant le monde n’est pas, pour le Rambam, un luxe poétique mais un chemin vers Dieu : la connaissance nourrit l’amour. Il souligne aussi le contrepoids de l’humilité : celui qui contemple vraiment ne se gonfle pas, il se sent petit.",
+   "relire": "Vérifier le renvoi à Hilkhot Teshouva 10:6 et le sens de « vase plein de honte »."
   }
  ]
 }
