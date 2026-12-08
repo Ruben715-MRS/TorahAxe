@@ -10,9 +10,10 @@
 //   fidelite    « texte » (les paroles mêmes du sage) ou « resume » (l'idée, résumée : la fiche le dit) ;
 //   auteur, epoque ;  contexte, explication : quelques phrases chacun ;  themes : mots-clés ;
 //   sources     [{ type: 'michna'|'tanakh'|'talmud'|'ouvrage', ref: « Pirkei Avot 1:14 », open? }]. La PREMIÈRE est celle où se trouve la citation ; les autres l'appuient.
-//               `open` ouvre le texte dans l'application : michna { id, chapter, mishna }, tanakh { book, chapter, verse }, talmud { id, label } ;
+//               `open` ouvre le texte dans l'application : michna { id, chapter, mishna }, tanakh { book, chapter, verse, to? } (`to` : dernier verset d'une suite, même chapitre), talmud { id, label } ;
 //   quand       facultatif : [{ mois: 'Elul', du?, au? }] : la citation est de saison, elle ne sort que ces jours-là (mois hébraïque, jours du mois inclus). Sans `quand`, elle fait partie de la rotation ordinaire ;
-//   relire      NOTE POUR LE DÉVELOPPEUR (à faire vérifier par un rav) : jamais affichée.
+//   relire      NOTE POUR LE DÉVELOPPEUR (à faire vérifier par un rav) : jamais affichée ;
+//   verifie     NOTE POUR LE DÉVELOPPEUR : où le texte a été vérifié (une édition en ligne, par exemple), quand l'application ne contient pas la source : jamais affichée.
 // Le choix du jour est déterministe (aucun état à garder) : la même citation, le même jour, pour tout le monde. Testé dans tests/quoteOfDayCore.test.js.
 
 (function (root, factory) {
@@ -63,7 +64,7 @@
             var o = s.open;
             if (o === undefined) return;
             var ok = o && (s.type === 'michna' ? isText(o.id) && o.chapter >= 1 && o.mishna >= 1
-                : s.type === 'tanakh' ? isText(o.book) && o.chapter >= 1 && o.verse >= 1
+                : s.type === 'tanakh' ? isText(o.book) && o.chapter >= 1 && o.verse >= 1 && (o.to === undefined || o.to >= o.verse)
                 : s.type === 'talmud' ? isText(o.id) && /^\d+[ab]$/.test(o.label || '') : false);
             if (!ok) tag('source ' + (i + 1) + ' : open invalide pour le type ' + s.type);
         });

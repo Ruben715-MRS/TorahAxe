@@ -101,3 +101,9 @@ test('pick : fixed négatif ne casse pas la rotation', () => {
     const list = [mk('a'), mk('b'), mk('c')];
     assert.ok(Q.pick(-1, list, null));
 });
+
+test('entryProblems : une suite de versets (open.to) doit aller au moins jusqu’au verset de départ', () => {
+    const src = (to) => [{ type: 'tanakh', ref: 'x', open: { book: 'proverbes', chapter: 3, verse: 5, to: to } }];
+    assert.deepStrictEqual(Q.entryProblems(mk('a-1', { sources: src(6) })), []);
+    assert.ok(Q.entryProblems(mk('a-1', { sources: src(4) })).some(m => /open invalide/.test(m)));
+});

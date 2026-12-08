@@ -19,7 +19,10 @@ function targetText(s) {
     if (!o) return null;
     try {
         if (s.type === 'michna') return book('data/michna/' + o.id + '.json').chapters[o.chapter - 1][o.mishna - 1] || null;
-        if (s.type === 'tanakh') return book('data/tanakh/' + o.book + '.json').chapters[o.chapter - 1][o.verse - 1] || null;
+        if (s.type === 'tanakh') {
+            const verses = book('data/tanakh/' + o.book + '.json').chapters[o.chapter - 1];
+            return verses.slice(o.verse - 1, o.to || o.verse).join(' ') || null;
+        }
         if (s.type === 'talmud') {
             const t = book('data/talmud/' + o.id + '.json');
             const m = /^(\d+)([ab])$/.exec(o.label);
@@ -57,8 +60,8 @@ test('une idée résumée ne porte pas de texte hébreu entre guillemets : pas d
     assert.deepStrictEqual(bad, []);
 });
 
-test('toute citation ne venant pas d’un texte que l’application contient est marquée pour relecture', () => {
-    const bad = data.citations.filter(c => !c.sources[0].open && !c.relire).map(c => c.id);
+test('toute citation dont la source n’est pas dans l’application porte une note cachée : `relire` (à faire vérifier) ou `verifie` (où le texte a été contrôlé)', () => {
+    const bad = data.citations.filter(c => !c.sources[0].open && !c.relire && !c.verifie).map(c => c.id);
     assert.deepStrictEqual(bad, []);
 });
 
