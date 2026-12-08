@@ -616,14 +616,25 @@ function sdSeasonItems(ctx) {
 }
 
 // --- Les feuilles (sommaire, affichage, rayons, raccourcis) ----------------------------------------------------------------------------------
-function sdCloseSheet() {
-    if (sdSheetEl) { sdSheetEl.remove(); sdSheetEl = null; }
+// Ferme une fiche en la faisant descendre (`animate`), ou tout de suite (changement d'écran, fiche remplacée).
+function sdCloseSheet(animate) {
+    const scrim = sdSheetEl;
+    if (!scrim) return;
+    sdSheetEl = null;
+    if (!animate || !scrim.isConnected) { scrim.remove(); return; }
+    scrim.classList.remove('is-entering');
+    scrim.classList.add('is-closing');
+    const done = () => scrim.remove();
+    scrim.addEventListener('animationend', (e) => { if (e.target === scrim) done(); });
+    setTimeout(done, 400);
 }
 
 function sdSheet(title, build) {
     sdCloseSheet();
     const scrim = sdEl('div', 'sd-scrim');
-    scrim.onclick = (e) => { if (e.target === scrim) sdCloseSheet(); };
+    scrim.onclick = (e) => { if (e.target === scrim) sdCloseSheet(true); };
+    scrim.classList.add('is-entering');
+    scrim.addEventListener('animationend', (e) => { if (e.target === scrim) scrim.classList.remove('is-entering'); });
     const sheet = sdEl('div', 'sd-sheet');
     sheet.setAttribute('role', 'dialog');
     sheet.setAttribute('aria-modal', 'true');
@@ -633,7 +644,7 @@ function sdSheet(title, build) {
     const close = sdEl('button', 'sd-sheet-close', '✕');
     close.type = 'button';
     close.setAttribute('aria-label', 'Fermer');
-    close.onclick = sdCloseSheet;
+    close.onclick = () => sdCloseSheet(true);
     head.appendChild(close);
     sheet.appendChild(head);
     const content = sdEl('div', 'sd-sheet-body');
@@ -644,7 +655,7 @@ function sdSheet(title, build) {
     sdSheetEl = scrim;
     close.focus();
 }
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sdSheetEl) sdCloseSheet(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sdSheetEl) sdCloseSheet(true); });
 
 // Une ligne de liste (mot hébreu, titre, explication) ; `onclick` ouvre.
 function sdRowButton(info, onclick, extra) {

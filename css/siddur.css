@@ -139,6 +139,18 @@
     box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
     overflow: hidden;
 }
+/* Entrée : le fond s'éclaircit et la fiche monte du bas ; sortie : l'inverse (classe `is-closing`, voir sdCloseSheet). */
+.sd-scrim.is-entering { animation: sd-scrim-in 0.22s ease-out both; }
+.sd-scrim.is-entering .sd-sheet { animation: sd-sheet-up 0.28s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
+.sd-scrim.is-closing { pointer-events: none; animation: sd-scrim-out 0.2s ease-in both; }
+.sd-scrim.is-closing .sd-sheet { animation: sd-sheet-down 0.2s ease-in both; }
+@keyframes sd-scrim-in { from { background-color: transparent; } }
+@keyframes sd-scrim-out { to { background-color: transparent; } }
+@keyframes sd-sheet-up { from { transform: translateY(100%); } }
+@keyframes sd-sheet-down { to { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) {
+    .sd-scrim.is-entering, .sd-scrim.is-entering .sd-sheet, .sd-scrim.is-closing, .sd-scrim.is-closing .sd-sheet { animation-duration: 0.01s; }
+}
 .sd-sheet-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 16px 8px 20px; }
 .sd-sheet-title { margin: 0; font-size: 19px; font-weight: 800; color: var(--text-dark); }
 .sd-sheet-close { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--surface); color: var(--text-dark); font-size: 15px; cursor: pointer; box-shadow: var(--card-shadow); }

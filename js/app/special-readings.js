@@ -225,15 +225,25 @@ function sprRef(label, onclick, direct) {
 }
 
 // --- Les feuilles ------------------------------------------------------------------------------------------------------------------------------
-function sprCloseSheet() {
-    if (sprSheetEl && sprSheetEl.parentNode) sprSheetEl.parentNode.removeChild(sprSheetEl);
+// Ferme une fiche en la faisant descendre (`animate`), ou tout de suite (changement d'écran, fiche remplacée).
+function sprCloseSheet(animate) {
+    const scrim = sprSheetEl;
+    if (!scrim) return;
     sprSheetEl = null;
+    if (!animate || !scrim.isConnected) { scrim.remove(); return; }
+    scrim.classList.remove('is-entering');
+    scrim.classList.add('is-closing');
+    const done = () => scrim.remove();
+    scrim.addEventListener('animationend', (e) => { if (e.target === scrim) done(); });
+    setTimeout(done, 400);
 }
 
 function sprSheet(title, build) {
     sprCloseSheet();
     const scrim = sprEl('div', 'sd-scrim');
-    scrim.onclick = (e) => { if (e.target === scrim) sprCloseSheet(); };
+    scrim.onclick = (e) => { if (e.target === scrim) sprCloseSheet(true); };
+    scrim.classList.add('is-entering');
+    scrim.addEventListener('animationend', (e) => { if (e.target === scrim) scrim.classList.remove('is-entering'); });
     const sheet = sprEl('div', 'sd-sheet');
     sheet.setAttribute('role', 'dialog');
     sheet.setAttribute('aria-modal', 'true');
@@ -243,7 +253,7 @@ function sprSheet(title, build) {
     const close = sprEl('button', 'sd-sheet-close', '✕');
     close.type = 'button';
     close.setAttribute('aria-label', 'Fermer');
-    close.onclick = sprCloseSheet;
+    close.onclick = () => sprCloseSheet(true);
     head.appendChild(close);
     sheet.appendChild(head);
     const content = sprEl('div', 'sd-sheet-body');
@@ -254,7 +264,7 @@ function sprSheet(title, build) {
     sprSheetEl = scrim;
     close.focus();
 }
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sprSheetEl) sprCloseSheet(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sprSheetEl) sprCloseSheet(true); });
 
 // Une ligne du menu : le mot hébreu, le nom, l'explication.
 function sprChoice(he, title, desc, onclick) {
