@@ -1,7 +1,7 @@
 // Produit data/michna/ : la Michna (63 traités) en hébreu vocalisé et ses commentateurs, depuis Sefaria.
 // Michna : version « Torat Emet 357 » (domaine public ; Bikkurim 1 à 3 : édition Romm, Vilna 1913, domaine public).
 // Commentateurs (COMMENTATORS ci-dessous, dans l'ordre chronologique) : Rambam, Rash de Sens, Bartenura (CC-BY-NC), Melekhet Shelomoh,
-// Tosafot Yom Tov, Gra (Eliyahu Rabba sur Tohorot, commentaire sur Avot) et Tiferet Yisraël (Yachin).
+// Tosafot Yom Tov, Gra (Eliyahu Rabba sur Taharot, commentaire sur Avot) et Tiferet Yisraël (Yachin).
 // Usage : NODE_USE_ENV_PROXY=1 node scripts/build_michna.js   (derrière un proxy ; sinon sans la variable)
 // Fichiers : data/michna/<traité>.json = { v, id, chapters: [ chapitre → [ texte de chaque michna ] ] } ;
 //   data/michna/<préfixe><traité>.json = { v, id, commentator, chapters: [ chapitre → [ michna → [commentaires] ] ] } ;
@@ -42,9 +42,9 @@ const SEDARIM = [
         ['bekhorot', 'Bekhorot', 'בכורות', 'Bekhorot'], ['arakhin', 'Arakhin', 'ערכין', 'Arakhin'], ['temurah', 'Temurah', 'תמורה', 'Temoura'],
         ['keritot', 'Keritot', 'כריתות', 'Keritot'], ['meilah', 'Meilah', 'מעילה', 'Méila'], ['tamid', 'Tamid', 'תמיד', 'Tamid'],
         ['middot', 'Middot', 'מידות', 'Midot'], ['kinnim', 'Kinnim', 'קינים', 'Kinim']] },
-    { id: 'tohorot', he: 'סדר טהרות', fr: 'Tohorot', tractates: [
+    { id: 'tohorot', he: 'סדר טהרות', fr: 'Taharot', tractates: [
         ['kelim', 'Kelim', 'כלים', 'Kelim'], ['oholot', 'Oholot', 'אהלות', 'Ohalot'], ['negaim', 'Negaim', 'נגעים', 'Nega’im'],
-        ['parah', 'Parah', 'פרה', 'Para'], ['tahorot', 'Tahorot', 'טהרות', 'Tohorot'], ['mikvaot', 'Mikvaot', 'מקוואות', 'Mikvaot'],
+        ['parah', 'Parah', 'פרה', 'Para'], ['tahorot', 'Tahorot', 'טהרות', 'Taharot'], ['mikvaot', 'Mikvaot', 'מקוואות', 'Mikvaot'],
         ['niddah', 'Niddah', 'נידה', 'Nidda'], ['makhshirin', 'Makhshirin', 'מכשירין', 'Makhchirin'], ['zavim', 'Zavim', 'זבים', 'Zavim'],
         ['tevul-yom', 'Tevul Yom', 'טבול יום', 'Tevoul Yom'], ['yadayim', 'Yadayim', 'ידיים', 'Yadayim'], ['oktzin', 'Oktzin', 'עוקצין', 'Oktsin']] }
 ];

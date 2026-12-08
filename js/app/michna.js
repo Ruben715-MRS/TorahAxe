@@ -6,7 +6,7 @@
 // Même organisation que le Tanakh (js/app/tanakh.js) : le panneau repliable « Commentateurs » liste les exégètes du registre MICHNA_COMMENTATORS,
 // une case chacun, plusieurs à la fois, chacun sous la michna avec sa couleur ; un exégète qui ne couvre pas le traité est grisé. Une pastille « 💬 n »
 // à côté du numéro de chaque michna commentée ouvre ses commentaires, même quand leur case n'est pas cochée (data/michna/counts-<traité>.json :
-// quels exégètes commentent la michna). Aujourd'hui : Rambam, Rash de Sens (Zeraïm et Tohorot), Bartenura, Melekhet Shelomoh, Tosafot Yom Tov, Gra (Tohorot
+// quels exégètes commentent la michna). Aujourd'hui : Rambam, Rash de Sens (Zeraïm et Taharot), Bartenura, Melekhet Shelomoh, Tosafot Yom Tov, Gra (Taharot
 // et Avot) et Tiferet Israël (Yachin). Pour en ajouter un : une entrée du registre, ses fichiers data/michna/<préfixe><traité>.json et son id dans `comm`
 // de index.json (scripts/build_michna.js).
 // Le toucher d'un mot de la michna : sa fiche du dictionnaire hébreu s'ouvre en bas de l'écran (js/app/reader-lookup.js, case « Dictionnaire au toucher » du panneau « Affichage »).

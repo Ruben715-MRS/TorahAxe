@@ -1349,7 +1349,7 @@
         ["אֵזוֹב", "ézov", "taharot", ["hysope"], null, "hébreu", "La plante avec laquelle on asperge l’eau de purification (Nombres 19:18).", "", null, 3],
         ["טָמֵא עַד הָעֶרֶב", "tamé ad haérév", "taharot", ["impur jusqu’au soir"], null, "hébreu", "La durée de l’impureté de beaucoup de contacts : on s’immerge, et il faut attendre la nuit (Lévitique 11:24).", "", null, 3],
         ["מְחוּסַּר כִּפּוּרִים", "mḥoussar kippourim", "taharot", ["celui à qui manque le sacrifice d’expiation"], null, "hébreu", "Il s’est immergé, mais ne peut manger les choses saintes avant d’avoir offert son sacrifice (Lévitique 12:6-8).", "", null, 3],
-        ["סְפֵק טֻמְאָה", "spéq toumaa", "taharot", ["doute d’impureté"], null, "hébreu", "La Michna : dans un espace privé, le doute est impur ; dans un espace public, il est pur (Tohorot 6:1).", "", null, 3],
+        ["סְפֵק טֻמְאָה", "spéq toumaa", "taharot", ["doute d’impureté"], null, "hébreu", "La Michna : dans un espace privé, le doute est impur ; dans un espace public, il est pur (Taharot 6:1).", "", null, 3],
         ["נְטִילַת יָדַיִם", "netilat yadayim", "taharot", ["lavage des mains"], null, "hébreu", "Verser de l’eau sur les mains avant de manger du pain (Yadayim, chapitre 1).", "", null, 2],
         ["מְטַמֵּא אֶת הַיָּדַיִם", "mtammé et hayadayim", "taharot", ["rend impures les mains"], null, "hébreu", "Les livres saints rendent impures les mains qui les touchent (Yadayim 3:5).", "", null, 3],
         ["טֻמְאַת כֹּהֲנִים", "toumat kohanim", "taharot", ["impureté des prêtres (le prêtre et les morts)"], null, "hébreu", "Le prêtre ne se rend pas impur pour un mort, sauf pour ses proches (Lévitique 21:1-3).", "", null, 3],

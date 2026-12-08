@@ -4,7 +4,7 @@
 // Seconde source, pour les seuls traités que Schwab ne couvre pas : Avot, « Maximes des Pères », traduit par le rabbin Rivon Krygier (2023), licence CC-BY-NC
 // (usage non commercial, comme le Bartenura de l'application ; l'auteur est cité à l'écran). Une source n'est prise que si sa licence est celle attendue ci-dessous.
 // Couverture au dernier relevé : 40 traités sur 63, soit 2 474 michnayot sur 4 192 (voir le résumé que ce script affiche). Les traités qu'aucune des deux sources ne couvre
-// (Édouyot, presque tout Kodachim et Tohorot) n'ont pas de fichier ; l'écran de la Michna l'indique. Ne jamais ajouter une traduction sans en vérifier la licence.
+// (Édouyot, presque tout Kodachim et Taharot) n'ont pas de fichier ; l'écran de la Michna l'indique. Ne jamais ajouter une traduction sans en vérifier la licence.
 // Seul le texte de la michna est gardé : les notes de bas de page de Schwab (renvois à ses pages) sont retirées (MichnaCore.cleanFrench).
 // Usage : NODE_USE_ENV_PROXY=1 node scripts/build_michna_fr.js   (derrière un proxy ; sinon sans la variable)
 // Fichiers : data/michna/fr-<traité>.json = { v, id, by: 'schwab' | 'rivon' (la source), chapters: [ chapitre → [ traduction de chaque michna, '' si Schwab ne la donne pas ] ] }.

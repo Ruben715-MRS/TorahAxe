@@ -42,7 +42,7 @@ const SEDARIM = [
         ['zevachim', 'Zevachim', 'זבחים', 'Zevahim'], ['menachot', 'Menachot', 'מנחות', 'Menahot'], ['chullin', 'Chullin', 'חולין', 'Houlin'],
         ['bekhorot', 'Bekhorot', 'בכורות', 'Bekhorot'], ['arakhin', 'Arakhin', 'ערכין', 'Arakhin'], ['temurah', 'Temurah', 'תמורה', 'Temoura'],
         ['keritot', 'Keritot', 'כריתות', 'Keritot'], ['meilah', 'Meilah', 'מעילה', 'Méila'], ['tamid', 'Tamid', 'תמיד', 'Tamid']] },
-    { id: 'tohorot', he: 'סדר טהרות', fr: 'Tohorot', tractates: [['niddah', 'Niddah', 'נידה', 'Nidda']] }
+    { id: 'tohorot', he: 'סדר טהרות', fr: 'Taharot', tractates: [['niddah', 'Niddah', 'נידה', 'Nidda']] }
 ];
 
 async function getJson(url) {
