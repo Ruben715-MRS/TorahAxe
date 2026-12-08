@@ -516,6 +516,76 @@
    "gravite": 3,
    "sujet": "« טעה בדמיונו »",
    "doute": "Rendu « s'est trompé dans son appréciation »."
+  },
+  {
+   "klal": "lh9",
+   "seif": "3 (note)",
+   "gravite": 1,
+   "sujet": "Note sur « נורא בי פלניא »",
+   "doute": "Note elliptique, peut-être altérée dans le texte numérique (« מה שלא זכרתי... ») : rendue littéralement. Le sens exact (ce que l'auteur n'a pas classé, et pourquoi il y revient) est incertain."
+  },
+  {
+   "klal": "lh9",
+   "seif": "4 (3e §)",
+   "gravite": 1,
+   "sujet": "Reprendre les maîtres du lachon hara",
+   "doute": "L'obligation de reprendre même quand le reproche ne servirait à rien ; le cas où il causerait un mal n'est pas traité par le texte."
+  },
+  {
+   "klal": "lh9",
+   "seif": "2",
+   "gravite": 2,
+   "sujet": "Louer en public et exceptions",
+   "doute": "Louer en public est interdit dans tous les cas, avec des exceptions (homme déjà reconnu pour juste ; auditeurs qui ne le dénigreront pas, sans excès) : la hiérarchie entre règle et exceptions est à vérifier."
+  },
+  {
+   "klal": "lh9",
+   "seif": "2",
+   "gravite": 2,
+   "sujet": "« מימינים ומשמאילים »",
+   "doute": "Rendu « gens d'avis différents (litt. : qui penchent à droite et à gauche) »."
+  },
+  {
+   "klal": "lh9",
+   "seif": "1",
+   "gravite": 2,
+   "sujet": "Exemples d'avak lachon hara",
+   "doute": "« מי היה אומר על פלוני... » et « שתקו מפלוני... » (Rambam, Dé'ot 7:4) rendus au plus près."
+  },
+  {
+   "klal": "lh9",
+   "seif": "6",
+   "gravite": 2,
+   "sujet": "« דלית בה לישנא בישא »",
+   "doute": "Condition sur l'interdiction de répéter ce qu'on nous a dit : rendue « seulement si c'est une chose qui ne comporte pas de lachon hara »."
+  },
+  {
+   "klal": "lh9",
+   "seif": "1 (note)",
+   "gravite": 3,
+   "sujet": "« אין לבו שלם עם אותו פלוני »",
+   "doute": "Rendu « n'est pas bien disposé envers »."
+  },
+  {
+   "klal": "lh9",
+   "seif": "4 (note)",
+   "gravite": 3,
+   "sujet": "« פסקי פסקי »",
+   "doute": "Rendu « haché (morceaux, morceaux) »."
+  },
+  {
+   "klal": "lh9",
+   "seif": "5",
+   "gravite": 3,
+   "sujet": "Orakh 'Haïm § 343 et le Gaon de Vilna",
+   "doute": "Références reprises telles quelles ; « שלטון » rendu « pouvoir »."
+  },
+  {
+   "klal": "lh9",
+   "seif": "général",
+   "gravite": 3,
+   "sujet": "« אבק לשון הרע »",
+   "doute": "Laissé transcrit (« avak lachon hara »), avec une glose « la poussière du lachon hara » dans l'introduction."
   }
  ]
 }
