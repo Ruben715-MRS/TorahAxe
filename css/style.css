@@ -18690,7 +18690,7 @@ body:has(#screen-recit:not(.hidden))::after {
 /* Même principe que la chaîne de transmission : l'écran est une colonne, la frise prend toute la place restante, une fiche ouverte réserve sa hauteur en bas. */
 .list-screen.chr-screen { padding-top: 0; padding-bottom: 0; }
 /* La barre tient sur une ligne, à la hauteur du bouton retour (fixe, 42 px à 14 px du haut) : la frise gagne le reste de l'écran. */
-.list-screen.chr-screen .chr-bar { position: relative; z-index: 20; margin-top: calc(var(--sat) + 14px); gap: 6px; max-width: 720px; align-items: stretch; }
+.list-screen.chr-screen .chr-bar { position: relative; z-index: 20; margin-top: calc(var(--sat-fixed) + 20px); gap: 6px; max-width: 720px; align-items: stretch; }
 .chr-toolbar { display: flex; align-items: center; gap: 6px; min-height: 42px; }
 @media (max-width: 560px) { .chr-toolbar, .chr-searchrow { margin-left: 50px; } }
 .chr-toolbar.hidden, .chr-searchrow.hidden { display: none; }
