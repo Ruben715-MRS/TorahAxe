@@ -18732,6 +18732,8 @@ body:has(#screen-recit:not(.hidden))::after {
 .michna-lines .michna-line, .talmud-lines .michna-line { display: block; }
 .michna-fr { margin: 2px 0 10px; }
 .michna-fr-none { margin: 0 0 12px; }
+/* Le français se lit de gauche à droite, aligné à gauche, même dans l'écran hébreu (.tanakh-text est en rtl) : sinon le point final passe en début de ligne. */
+.michna-fr, .michna-fr-none { direction: ltr; text-align: left; }
 .michna-block.is-flash { animation: michnaFlash 1.5s ease-out; border-radius: 12px; }
 @keyframes michnaFlash { 0% { background-color: rgba(212, 160, 23, 0.35); } 100% { background-color: transparent; } }
 @media (prefers-reduced-motion: reduce) { .michna-block.is-flash { animation: none; background-color: rgba(212, 160, 23, 0.2); } }
