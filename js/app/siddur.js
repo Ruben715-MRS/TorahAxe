@@ -3471,6 +3471,27 @@ function sdMenoraFigure() {
     wrap.appendChild(show);
     return wrap;
 }
+// « Si tu as fait un mauvais rêve » : la prière de Ribono chel olam, repliée (« selon le cas » : l'application ne sait pas qui a rêvé), à la suite de Birkat Cohanim, avant Sim chalom.
+function sdDreamBlock() {
+    const D = SiddurCore.DREAM;
+    return sdVarBlock([], D.label, D.he, host => {
+        const note = sdEl('p', 'sd-var-note', D.intro);
+        note.lang = 'fr';
+        host.appendChild(note);
+        const tree = SiddurCore.analyseSegment(D.he, { n: 1 });
+        sdMarkNames(tree);
+        const p = sdEl('p', 'sd-seg');
+        p.lang = 'he'; p.dir = 'rtl';
+        sdRenderNodes(tree.c, p);
+        host.appendChild(p);
+        if (sdPrefs.fr) {
+            const fr = sdEl('p', 'sd-fr-seg', D.fr);
+            fr.lang = 'fr';
+            host.appendChild(fr);
+        }
+    }, 'fold-unknown');
+}
+
 function sdRenderSection(section) {
     sdCurSection = String(section.id).replace(/@.*$/, '');
     const box = sdEl('section', 'sd-section-box');
@@ -3663,6 +3684,7 @@ function sdRenderSection(section) {
     // jusqu'au Kaddich qui suit, ne se disent pas. On ne les affiche pas ; le Kaddich et ce qui vient après restent. Les trois rites.
     const tahanOff = sdTahanounOff(section.id);
     const tahanEnd = tahanOff ? SiddurCore.tahanounEnd(bares) : -1;
+    let dreamAt = amida ? SiddurCore.dreamAnchor(bares) : -1;      // Birkat Cohanim : la prière de celui qui a fait un mauvais rêve, avant Sim chalom
     let i = 0;
     // Le Chéma (séfarade) : la longue consigne d'intention est remplacée par un dépliant de halakha, à la même place.
     const chemaAt = sdRite() === 'sefarade' && typeof SiddurHalakhaData !== 'undefined' && /^(arvit-chema|chabbat-arvit-chema|chabbat-ch-chema|chacharit-chema)$/.test(section.id) ? bares.findIndex(b => /^יאמר הקריאת שמע באימה/.test(b)) : -1;
@@ -3670,6 +3692,7 @@ function sdRenderSection(section) {
         if (i === chemaAt) { out.appendChild(sdHalakhaCard(SiddurHalakhaData.CHEMA)); i++; continue; }
         if (i < tahanEnd) { i++; continue; }             // Minha sans Tahanoun : pas de Vidouï ni de Tahanoun
         if (prof.hidden.has(i)) { i++; continue; }       // la version de l'autre profil
+        if (i === dreamAt) { dreamAt = -1; out.appendChild(sdDreamBlock()); }
         if (i === 0 && banner) { box.appendChild(sdBannerEl(banner)); i++; continue; }
         if (tahan && !tahanCtrl && !(section.id === 'minha-vidoui' && sdMinhaNoTahanoun(sdCtx))) { tahanCtrl = true; box.appendChild(sdTahanounControls()); }
         if (mcAt[i]) { out.appendChild(sdMcTable(trees.slice(i, mcAt[i].to + 1))); i = mcAt[i].to + 1; continue; }
