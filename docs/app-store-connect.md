@@ -37,7 +37,7 @@ LES TEXTES
 • Les lectures des fêtes, des jeûnes et des Chabbatot spéciaux.
 
 COMPRENDRE ET EXPLORER
-• Les 613 commandements avec leurs sources, les bénédictions de 606 aliments, la cacherout, les périodes de l'année (ce qui est permis ou interdit, selon votre rite).
+• Les 613 commandements avec leurs sources, les bénédictions de 605 aliments, la cacherout, les périodes de l'année (ce qui est permis ou interdit, selon votre rite).
 • Le calendrier hébraïque : convertir une date, les fêtes de l'année, la règle du calendrier.
 • Les Sages de Moïse à nos jours, la Hassidout, la généalogie biblique, la chronologie, sept cartes du Levant biblique, le Michkan et le Temple.
 • Les tombeaux et hilloulot de 250 grands maîtres, sur un planisphère.
@@ -87,7 +87,7 @@ Siddour et prières
 • Flèche d'inclinaison à Alénou, consignes du siddour traduites en français, texte complet de « Hanérot halalou » à Hanouka.
 
 Bénédictions
-• 606 aliments : 23 boissons ajoutées, une recherche qui classe d'abord les noms commençant par le mot cherché, et des précisions sur les gâteaux et les desserts.
+• 605 aliments : 23 boissons ajoutées, une recherche qui classe d'abord les noms commençant par le mot cherché, et des précisions sur les gâteaux et les desserts.
 • Une halakha plus lisible, avec des boutons centrés.
 
 Calendrier, tombeaux et export
