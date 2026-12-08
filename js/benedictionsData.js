@@ -894,6 +894,10 @@
               bullets: [
                   'Shabbat et Yom Tov : certains disent Birkat Hamazon avant le dessert, pour pouvoir bénir le dessert après (beracha rishona et acharona). C\'est permis Shabbat et Yom Tov, pas en semaine, où l\'on atteint facilement les cent bénédictions.',
                   'Shabbat, après le Kiddouch sur le vin : certains avis, surtout séfarades, préfèrent manger la glace après Birkat Hamazon.',
+                  'Gaufrettes et sandwich cookies : la pâte du biscuit doit être elle-même nettement sucrée. Si elle est presque neutre et ne sert que de support à la crème ou au chocolat, le doute reste entier et on ne bénit pas.',
+                  'Baklava : elle ne compte parmi les gâteaux Mezonot que si sa pâte est fine, croustillante et sucrée. Une pâtisserie fourrée à pâte molle (brioche fourrée, chausson) ne réunit pas les trois critères : on ne bénit pas pendant le repas.',
+                  'Par prudence, plusieurs décisionnaires séfarades préfèrent manger ces gâteaux croustillants et fourrés après Birkat Hamazon, pour éviter toute divergence.',
+                  'Conseil : au moment de dire Hamotsi, avoir l\'intention d\'acquitter les gâteaux ou biscuits qu\'on prévoit de manger pendant le repas, ou mieux, les garder pour après Birkat Hamazon.',
                   'Résumé : fruits, noix, chocolat et glace se bénissent toujours avant. Un gâteau ordinaire ne se bénit en général pas. Birkat Hamazon couvre tout le dessert.'
               ] },
             { id: 'rites', title: 'Ashkénazes et séfarades : les différences',
