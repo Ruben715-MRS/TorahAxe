@@ -13,6 +13,8 @@
 // « À la ligne » (réglage Paragraphes / À la ligne) : le texte de la michna passe à la ligne après chaque ponctuation, pour l'apprendre par cœur.
 // « Sans voyelles » s'applique à la Michna et aux commentaires. Tout le texte passe par des nœuds texte ; la police est celle des Réglages (--torah-font).
 // Le choix (traité, chapitre, commentateurs cochés, résumé, voyelles) est gardé dans localStorage, sans jamais bloquer si le stockage est refusé.
+// La traduction française (case « Traduction française », data/michna/fr-<traité>.json, scripts/build_michna_fr.js) : Moïse Schwab, Le Talmud de Jérusalem, domaine public.
+// Une ligne de français sous l'hébreu de chaque michna ; 40 traités sur 63 sont couverts (Schwab ; Avot : Rivon Krygier, CC-BY-NC), pour les autres l'écran le dit. Chargée une fois par traité, comme les commentaires.
 // Les résumés (case « Résumé », data/michna/resume.json) : texte écrit pour l'application, en français, à relire par une personne compétente.
 
 const MICHNA_KEY = 'michnaPrefs';
@@ -32,8 +34,10 @@ let michnaIndex = null;
 const michnaLoaded = {};        // traité -> data/michna/<traité>.json
 const michnaCommLoaded = {};    // commentateur -> traité -> { chapters } : commentaire chargé
 const michnaCommPending = {};   // « commentateur/traité » -> promesse en cours, pour ne charger qu'une fois
+const michnaFr = {};            // traité -> data/michna/fr-<traité>.json : { chapters } ; false : ce traité n'a pas de traduction (fichier absent)
+const michnaFrPending = {};     // traité -> promesse en cours, pour ne charger qu'une fois
 const michnaCounts = {};        // traité -> counts-<traité>.json : { order, chapters[c][i] = masque }
-let michnaState = { id: 'berakhot', chapter: 1, vowels: 'full', layout: 'paragraph', summary: true, comm: { bartenura: true }, seen: {} };   // seen : { id: true } lus dans le panneau des commentaires (leur source se mentionne)
+let michnaState = { id: 'berakhot', chapter: 1, vowels: 'full', layout: 'paragraph', summary: true, fr: true, comm: { bartenura: true }, seen: {} };   // seen : { id: true } lus dans le panneau des commentaires (leur source se mentionne)
 let michnaResume = null;        // data/michna/resume.json (une phrase par ordre, par traité et par chapitre) ; null tant qu'il n'est pas chargé ou s'il manque
 
 function michnaLoadPrefs() {
@@ -45,6 +49,7 @@ function michnaLoadPrefs() {
             if (p.vowels === 'consonants') michnaState.vowels = 'consonants';
             if (p.layout === 'lines') michnaState.layout = 'lines';
             if (typeof p.summary === 'boolean') michnaState.summary = p.summary;
+            if (typeof p.fr === 'boolean') michnaState.fr = p.fr;
             if (p.comm && typeof p.comm === 'object') michnaState.comm = p.comm;
             else if (typeof p.bart === 'boolean') michnaState.comm = { bartenura: p.bart };   // l'ancien choix « Avec Bartenura / Michna seule »
         }
@@ -52,7 +57,7 @@ function michnaLoadPrefs() {
 }
 
 function michnaSavePrefs() {
-    try { localStorage.setItem(MICHNA_KEY, JSON.stringify({ id: michnaState.id, chapter: michnaState.chapter, vowels: michnaState.vowels, layout: michnaState.layout, summary: michnaState.summary, comm: michnaState.comm })); } catch (e) {}
+    try { localStorage.setItem(MICHNA_KEY, JSON.stringify({ id: michnaState.id, chapter: michnaState.chapter, vowels: michnaState.vowels, layout: michnaState.layout, summary: michnaState.summary, fr: michnaState.fr, comm: michnaState.comm })); } catch (e) {}
 }
 
 function toolMichnaInit() {
@@ -73,6 +78,7 @@ function toolMichnaInit() {
             michnaLoadResume();
             michnaLoadCounts(michnaState.id);
             michnaLoadComments(michnaState.id);
+            michnaLoadFr(michnaState.id);
         })
         .catch(() => { msg.textContent = t('tools.torah_error'); });
 }
@@ -131,6 +137,7 @@ function michnaOpen(id, chapter) {
     michnaRender();
     michnaLoadCounts(id);
     michnaLoadComments(id);
+    michnaLoadFr(id);
 }
 
 function michnaBook(id) {
@@ -138,6 +145,28 @@ function michnaBook(id) {
     return fetch('data/michna/' + id + '.json')
         .then(res => { if (!res.ok) throw new Error('http ' + res.status); return res.json(); })
         .then(book => { michnaLoaded[id] = book; return book; });
+}
+
+// Charge (une fois) la traduction française du traité `id` si la case est cochée ; puis réaffiche si on est toujours sur ce traité.
+// Un fichier absent (404) veut dire que Schwab ne traduit pas ce traité : on le retient pour le dire à l'écran. Toute autre erreur laisse l'écran sans traduction, sans bloquer.
+function michnaLoadFr(id) {
+    if (!michnaState.fr || id in michnaFr || michnaFrPending[id]) return;
+    michnaFrPending[id] = fetch('data/michna/fr-' + id + '.json')
+        .then(res => {
+            if (res.status === 404) return false;
+            if (!res.ok) throw new Error('fr HTTP ' + res.status);
+            return res.json();
+        })
+        .then(data => { michnaFr[id] = data; if (michnaState.id === id) michnaRender(); })
+        .catch(() => { /* pas de traduction pour l'instant ; un prochain affichage réessaie */ })
+        .finally(() => { delete michnaFrPending[id]; });
+}
+
+function michnaToggleFr(checked) {
+    michnaState.fr = checked;
+    michnaSavePrefs();
+    michnaRender();
+    if (checked) michnaLoadFr(michnaState.id);
 }
 
 function michnaNode(tag, cls, text) {
@@ -420,6 +449,7 @@ function michnaRender() {
         key => { michnaState.vowels = key; michnaSavePrefs(); michnaRender(); });
     michnaChips(toolEl('tool-michna-layout'), [['paragraph', t('tools.michna_layout_paragraph')], ['lines', t('tools.michna_layout_lines')]], michnaState.layout,
         key => { michnaState.layout = key; michnaSavePrefs(); michnaRender(); });
+    toolEl('tool-michna-fr-on').checked = !!michnaState.fr;
     michnaRenderCommPanel();
     michnaRenderSummary();
     michnaRenderText(tr);
@@ -430,7 +460,9 @@ function michnaRender() {
 }
 
 function michnaRenderSource() {
-    toolEl('tool-michna-source').textContent = [t('tools.michna_source')].concat(michnaCommSources().map(c => t(c.source))).join(' ');
+    const frData = michnaState.fr ? michnaFr[michnaState.id] : null;
+    const frSource = frData ? [t(frData.by === 'rivon' ? 'tools.michna_src_fr_rivon' : 'tools.michna_src_fr')] : [];
+    toolEl('tool-michna-source').textContent = [t('tools.michna_source')].concat(frSource, michnaCommSources().map(c => t(c.source))).join(' ');
 }
 
 function michnaVow(text) {
@@ -453,6 +485,11 @@ function michnaRenderText(tr) {
         title.lang = 'he';
         box.appendChild(title);
         const c = michnaState.chapter - 1;
+        // La traduction française de Schwab : sous l'hébreu de chaque michna ; si le traité ou le chapitre n'en a pas, une ligne le dit (rien tant que le fichier n'est pas arrivé).
+        const fr = michnaState.fr ? michnaFr[tr.id] : null;
+        if (fr === false) box.appendChild(michnaNode('p', 'tool-small michna-fr-none', t('tools.michna_fr_none')));
+        else if (fr && !MichnaCore.hasFrench(fr, c)) box.appendChild(michnaNode('p', 'tool-small michna-fr-none', t('tools.michna_fr_none_chapter')));
+        const firstBlock = box.children.length;   // le titre, et la ligne « pas de traduction » s'il y en a une, précèdent les michnayot
         (book.chapters[c] || []).forEach((text, i) => {
             const block = michnaNode('div', 'tanakh-block michna-block');
             block.dataset.mishna = c + ':' + i;
@@ -480,6 +517,12 @@ function michnaRenderText(tr) {
             const toTalmud = michnaTalmudChip(c, i);
             if (toTalmud) last.appendChild(toTalmud);
             block.appendChild(p);
+            const french = fr ? MichnaCore.frenchOf(fr, c, i) : '';
+            if (french) {
+                const f = michnaNode('p', 'tanakh-fr michna-fr', french);
+                f.lang = 'fr';
+                block.appendChild(f);
+            }
             michnaCommParagraphs(c, i).forEach(x => block.appendChild(x));
             box.appendChild(block);
         });
@@ -489,7 +532,7 @@ function michnaRenderText(tr) {
         }
         // Venu d'un repère du Talmud : la michna citée défile à l'écran et clignote un instant.
         if (michnaScrollTarget) {
-            const target = box.children[michnaScrollTarget];   // le titre est le premier enfant, puis une michna par bloc
+            const target = box.children[firstBlock + michnaScrollTarget - 1];   // le titre (et la ligne « pas de traduction ») d'abord, puis une michna par bloc
             michnaScrollTarget = 0;
             if (target) {
                 target.classList.add('is-flash');
