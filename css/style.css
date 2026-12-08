@@ -208,6 +208,84 @@ body {
     box-sizing: border-box;
 }
 
+/* En-tête des écrans (titre + introduction) : le titre se range à droite du
+   bouton Retour, sur sa ligne, aligné à gauche ; l'introduction prend toute la
+   largeur, alignée à gauche elle aussi. Le contenu commence ainsi bien plus
+   haut qu'avec l'ancien titre centré sous le bouton. Les deux suivent la
+   colonne du contenu (--head-max, celle de .tool-panel) : sur iPad, ils
+   s'alignent sur le contenu au lieu de coller au bord gauche.
+   Le décalage à gauche ne laisse la place du bouton Retour (fixe, 42 px à
+   16 px du bord, soit 74 px avec l'écart) que si la colonne n'est pas déjà
+   assez loin du bord : 54 px = 74 px moins les 20 px de marge de l'écran.
+   Zmanim et Siddour gardent leur barre à eux (css/zmanim.css, css/siddur.css),
+   les modales (Réglages, Citation, Date) leur titre centré. */
+.list-screen { --head-max: 760px; }
+@media (min-width: 1200px) { .list-screen { --head-max: 960px; } }
+#screen-tool-kevarim, #screen-tool-library { --head-max: var(--page-max, 760px); }
+
+.list-screen > .header-title:not(.sr-only):not(#zm-title):not(#sd-title) {
+    align-self: center;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: var(--head-max);
+    min-height: 42px;
+    margin: 0 0 10px;
+    padding: 0 0 0 max(0px, calc(54px - max(0px, (100vw - 40px - var(--head-max)) / 2)));
+    text-align: start;
+    font-size: 20px;
+    line-height: 1.25;
+}
+
+.list-screen > .modes-header-subtitle:not(.sr-only) {
+    align-self: center;
+    width: 100%;
+    max-width: var(--head-max);
+    margin: 0 0 16px;
+    text-align: start;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+@media (min-width: 700px) {
+    .list-screen > .header-title:not(.sr-only):not(#zm-title):not(#sd-title) { font-size: 22px; }
+    .list-screen > .modes-header-subtitle:not(.sr-only) { font-size: 15px; }
+}
+
+/* Introduction longue repliée (js/app/screen-intro.js) : trois lignes, puis
+   « Lire la suite ». Le texte entier reste dans la page pour les lecteurs
+   d'écran, seul l'affichage est coupé. */
+.list-screen > .modes-header-subtitle.is-clamped {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    margin-bottom: 0;
+}
+
+.list-screen > .modes-header-subtitle.is-foldable:not(.is-clamped) { margin-bottom: 0; }
+
+.intro-toggle {
+    align-self: center;
+    width: 100%;
+    max-width: var(--head-max);
+    min-height: 36px;
+    margin: 0 0 10px;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: start;
+    color: var(--primary-blue);
+    cursor: pointer;
+}
+
+:root[data-theme="dark"] .intro-toggle { color: #7fa6c9; }
+
+
 /* Longueur de la manche (voir js/app.js: renderRoundLengthPicker). Placé
    au-dessus des modes parce qu'il les concerne tous : c'est un cadrage de la
    partie à venir, pas un mode de plus. */
@@ -18597,7 +18675,7 @@ body:has(#screen-recit:not(.hidden))::after {
 .talmud-chapter-heading { margin: 22px 0 8px; font: 700 15px system-ui, sans-serif; text-align: start; direction: ltr; color: var(--muted-text); border-bottom: 1px solid var(--border-soft, #c9ced8); padding-bottom: 4px; }
 .talmud-chapter-reminder { margin: 0 0 10px; direction: ltr; text-align: start; }
 
-/* Dictionnaire au toucher (js/app/talmud.js) : la fiche du mot touché, en bas de l'écran ; le mot touché reste surligné. */
+/* Dictionnaire au toucher (js/app/talmud.js, et js/app/reader-lookup.js pour le Tanakh et la Michna) : la fiche du mot touché, en bas de l'écran ; le mot touché reste surligné. */
 .talmud-lookup { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 70; width: 100%; max-width: 520px; max-height: 46vh; overflow: auto; box-sizing: border-box; padding: 12px 14px calc(env(safe-area-inset-bottom, 0px) + 12px); border-radius: 20px 20px 0 0; background: var(--surface); color: var(--text-dark); border: 1px solid var(--border-soft); box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.25); }
 .talmud-lookup[hidden] { display: none; }
 .talmud-lookup-close { position: absolute; top: 4px; right: 4px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: var(--muted-text); font-size: 18px; cursor: pointer; }
@@ -18607,7 +18685,7 @@ body:has(#screen-recit:not(.hidden))::after {
 .talmud-lookup .lex-fr { margin: 2px 0; font-size: 15px; }
 .talmud-lookup .tool-small { margin: 2px 0; font-size: 12px; }
 .talmud-lookup .tool-history-chip { margin-top: 4px; }
-#screen-tool-talmud.talmud-lookup-open #tool-talmud-source { margin-bottom: 48vh; }   /* de la place pour faire défiler le texte au-dessus de la fiche */
+#screen-tool-talmud.talmud-lookup-open #tool-talmud-source, #screen-tool-tanakh.talmud-lookup-open #tool-tanakh-source, #screen-tool-michna.talmud-lookup-open #tool-michna-source { margin-bottom: 48vh; }   /* de la place pour faire défiler le texte au-dessus de la fiche */
 ::highlight(talmud-word) { background-color: rgba(212, 160, 23, 0.35); color: inherit; }
 
 /* Écran du Talmud, réglages resserrés : le traité en un menu, le daf et le chapitre sur une même ligne, les options repliées, le résumé replié. */
@@ -19218,8 +19296,6 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 
 /* Tombeaux des maîtres : le planisphère, la liste et la fiche (l'habillage des pastilles de la bibliothèque, .lib-pill et .lib-facts, sert aussi ici) */
 .kev-map { height: min(54vh, 440px); min-height: 280px; }
-/* L'introduction, sous le titre (le bouton retour n'est pas à sa hauteur) : toute la largeur, au lieu des 60 px de marge des autres écrans. */
-#screen-tool-kevarim .modes-header-subtitle { margin: 0 4px 16px; }
 /* Les filtres : trois boutons sur une ligne (statut, époque, rite), qui ouvrent chacun un volet. Le choix fait s'affiche dans le bouton. */
 .kev-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .kev-filter { display: flex; align-items: stretch; min-height: 44px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); color: var(--text-dark); max-width: 100%; }
@@ -19569,7 +19645,6 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 @media (min-width: 1200px) { .tool-panel { max-width: 960px; } }
 .kev-side, .lib-side { display: contents; }
 @media (min-width: 700px) {
-    #screen-tool-kevarim .modes-header-subtitle, #screen-tool-library .modes-header-subtitle { max-width: min(900px, 100%); margin-inline: auto; }
     .kev-map { height: min(62vh, 760px); }
     /* Tombeaux, iPad portrait : la carte en grand, la liste sur deux colonnes. */
     #tool-kev-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -19644,3 +19719,43 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .game-all-btn[aria-pressed="true"] { color: var(--primary-blue); font-weight: 800; text-decoration: none; }
 .game-all-btn[aria-pressed="true"]::before { content: "✓ "; }
 :root[data-theme="dark"] .game-all-btn[aria-pressed="true"] { color: #8fb8e8; }
+
+/* ==========================================================================
+   PANNEAUX — les feuilles du bas montent à l'ouverture et redescendent à la fermeture (js/app/motion.js : motionLeave / motionEnter)
+   L'ouverture est du CSS pur : passer de masqué à visible lance l'animation, et un panneau déjà ouvert dont le contenu change ne la rejoue pas.
+   La fermeture pose `is-leaving` le temps de la descente. Les feuilles du Siddour sont dans css/siddur.css.
+   ========================================================================== */
+@keyframes motionSheetUp { from { transform: translateY(100%); } }
+@keyframes motionSheetDown { to { transform: translateY(100%); } }
+@keyframes motionSheetUpC { from { transform: translate(-50%, 100%); } }
+@keyframes motionSheetDownC { to { transform: translate(-50%, 100%); } }
+@keyframes motionVeilIn { from { background-color: transparent; } }
+@keyframes motionVeilOut { to { background-color: transparent; } }
+@keyframes motionFadeOut { to { opacity: 0; } }
+@keyframes motionModalOut { to { opacity: 0; transform: translateY(18px) scale(0.97); } }
+
+.is-leaving { pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+    /* Ouverture */
+    .reader-sheet:not([hidden]) .reader-sheet-backdrop { animation: motionVeilIn 0.22s ease-out backwards; }
+    .reader-sheet:not([hidden]) .reader-sheet-panel { animation: motionSheetUp 0.28s cubic-bezier(0.22, 0.8, 0.3, 1) backwards; }
+    .kev-sheet-back:not([hidden]) { animation: motionVeilIn 0.22s ease-out backwards; }
+    .kev-sheet { animation: motionSheetUp 0.28s cubic-bezier(0.22, 0.8, 0.3, 1) backwards; }
+    .gen-sheet:not(.hidden) { animation: motionVeilIn 0.22s ease-out backwards; }
+    .gen-sheet:not(.hidden) .gen-sheet-card { animation: motionSheetUp 0.28s cubic-bezier(0.22, 0.8, 0.3, 1) backwards; }
+    .path-sheet:not(.hidden), .talmud-lookup:not([hidden]) { animation: motionSheetUpC 0.28s cubic-bezier(0.22, 0.8, 0.3, 1) backwards; }
+    .recit-fiche:not(.hidden) .recit-fiche-backdrop { animation: motionVeilIn 0.22s ease-out backwards; }
+    .recit-fiche:not(.hidden) .recit-fiche-sheet { animation: motionModalIn 0.24s var(--ease-out, ease-out) backwards; }
+    /* Fermeture */
+    .reader-sheet.is-leaving .reader-sheet-backdrop { animation: motionVeilOut 0.2s ease-in forwards; }
+    .reader-sheet.is-leaving .reader-sheet-panel { animation: motionSheetDown 0.2s ease-in forwards; }
+    .kev-sheet-back.is-leaving { animation: motionVeilOut 0.2s ease-in forwards; }
+    .kev-sheet-back.is-leaving .kev-sheet { animation: motionSheetDown 0.2s ease-in forwards; }
+    .gen-sheet.is-leaving { animation: motionVeilOut 0.2s ease-in forwards; }
+    .gen-sheet.is-leaving .gen-sheet-card { animation: motionSheetDown 0.2s ease-in forwards; }
+    .path-sheet.is-leaving, .talmud-lookup.is-leaving { animation: motionSheetDownC 0.2s ease-in forwards; }
+    .recit-fiche.is-leaving .recit-fiche-backdrop { animation: motionVeilOut 0.2s ease-in forwards; }
+    .recit-fiche.is-leaving .recit-fiche-sheet { animation: motionModalOut 0.2s ease-in forwards; }
+    .modal-overlay.is-leaving { animation: motionFadeOut 0.2s ease-in forwards; }
+    .modal-overlay.is-leaving .modal-content { animation: motionModalOut 0.2s ease-in forwards; }
+}

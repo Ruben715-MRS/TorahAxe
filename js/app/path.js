@@ -370,13 +370,14 @@ function pathOpenSheet(levelId) {
     recapBtn.classList.toggle('hidden', stars === 0);
     recapBtn.onclick = () => pathOpenRecap(level.id, null);
     const sheet = document.getElementById('path-sheet');
+    motionEnter(sheet);
     sheet.classList.remove('hidden');
     (unlocked ? play : document.getElementById('path-sheet-close')).focus();
 }
 
 function pathCloseSheet() {
     const sheet = document.getElementById('path-sheet');
-    if (sheet) sheet.classList.add('hidden');
+    if (sheet && !sheet.classList.contains('hidden')) motionLeave(sheet, () => sheet.classList.add('hidden'));
     document.querySelectorAll('.path-node.is-selected').forEach(n => n.classList.remove('is-selected'));
 }
 

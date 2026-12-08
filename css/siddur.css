@@ -486,3 +486,22 @@
     text-overflow: ellipsis;
     font-size: clamp(18px, 6vw, 24px);
 }
+
+/* Le verset du prénom (fin de l'Amida) : le bouton (même style que « Lecture de la Torah »), puis le verset choisi et son réglage discret. */
+.sd-nameverse { margin: 6px 0 10px; }
+.sd-nv-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: var(--font-main); font-size: 12.5px; color: var(--muted-text); }
+.sd-nv-pair { font-family: 'HX Frank', 'HX Torah', serif; font-weight: 700; direction: rtl; unicode-bidi: isolate; }
+.sd-nv-change { flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--muted-text); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; opacity: .7; }
+.sd-nv-change:hover, .sd-nv-change:focus-visible { opacity: 1; background: var(--surface); }
+.sd-nv-change svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.sd-nv-input { width: 100%; box-sizing: border-box; min-height: 46px; padding: 8px 12px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); color: var(--text-dark); font: 18px var(--font-main); }
+.sd-nv-status { margin: 0; min-height: 1.2em; font-size: 13px; color: var(--muted-text); }
+.sd-nv-list { display: flex; flex-direction: column; gap: 8px; }
+.sd-nv-letter { margin: 10px 0 0; font: 700 20px 'HX Frank', 'HX Torah', serif; color: var(--text-dark); text-align: right; direction: rtl; }
+.sd-nv-row { display: flex; flex-direction: column; gap: 4px; text-align: start; padding: 10px 12px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); color: var(--text-dark); font: inherit; cursor: pointer; }
+.sd-nv-row[aria-pressed="true"] { border-color: var(--home-gold, #96621a); box-shadow: inset 0 0 0 1px var(--home-gold, #96621a); }
+.sd-nv-row:focus-visible { outline: 3px solid var(--favorite-yellow, #d4a017); outline-offset: 2px; }
+.sd-nv-row .sd-nv-pair { align-self: flex-start; padding: 1px 8px; border-radius: 99px; background: var(--bg-color); font-size: 15px; }
+.sd-nv-he { font-family: 'HX Frank', 'HX Torah', serif; font-size: 20px; line-height: 1.7; }
+.sd-nv-meta { font-size: 12.5px; color: var(--muted-text); }
+.sd-nv-clear { align-self: center; border: 0; background: transparent; color: var(--muted-text); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; padding: 10px; }
