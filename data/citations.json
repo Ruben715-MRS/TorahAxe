@@ -2838,6 +2838,597 @@
    "contexte": "Ce passage conclut l’exposé du Rambam sur les structures du monde (les sphères célestes, les êtres, l’être humain) dans les Hilkhot Yessodé ha-Torah. Le Rambam y écrit que la contemplation de l’œuvre de Dieu mène à l’amour et à la crainte (Hilkhot Yessodé ha-Torah 2:2). Ici, la conclusion est l’humilité : en se mesurant à l’immensité de la création, l’homme se voit « comme un vase plein de honte ».",
    "explication": "L’émerveillement devant le monde n’est pas, pour le Rambam, un luxe poétique mais un chemin vers Dieu : la connaissance nourrit l’amour. Il souligne aussi le contrepoids de l’humilité : celui qui contemple vraiment ne se gonfle pas, il se sent petit.",
    "relire": "Vérifier le renvoi à Hilkhot Teshouva 10:6 et le sens de « vase plein de honte »."
+  },
+  {
+   "fidelite": "texte",
+   "id": "prov-4-23",
+   "he": "מִֽכָּל־מִ֭שְׁמָר נְצֹ֣ר לִבֶּ֑ךָ כִּֽי־מִ֝מֶּ֗נּוּ תּוֹצְא֥וֹת חַיִּֽים׃",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Proverbes 4:23",
+     "open": {
+      "book": "proverbes",
+      "chapter": 4,
+      "verse": 23
+     }
+    }
+   ],
+   "fr": "Plus que tout ce qui se garde, garde ton cœur, car de lui viennent les sources de la vie.",
+   "auteur": "Salomon (Michlé)",
+   "epoque": "Xe siècle av. è.c. (selon la tradition)",
+   "themes": [
+    "cœur",
+    "vigilance",
+    "vie intérieure"
+   ],
+   "contexte": "Ce verset conclut un passage où le père, dans les Proverbes, enseigne à son fils à garder la parole, les yeux et les pas. Le « cœur » désigne dans la Bible le siège de la pensée, de la volonté et des sentiments.",
+   "explication": "Avant les actes il y a ce qui les produit : les désirs, les pensées, les attachements. Garder son cœur, c’est choisir ce qu’on y laisse entrer. Le verset ne demande pas de le fermer, mais de veiller sur lui comme sur une source, parce que tout le reste en découle."
+  },
+  {
+   "fidelite": "texte",
+   "id": "qohelet-3-1",
+   "he": "לַכֹּ֖ל זְמָ֑ן וְעֵ֥ת לְכָל־חֵ֖פֶץ תַּ֥חַת הַשָּׁמָֽיִם׃",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Ecclésiaste 3:1",
+     "open": {
+      "book": "qohelet",
+      "chapter": 3,
+      "verse": 1
+     }
+    }
+   ],
+   "fr": "Il y a un temps pour tout, et un moment pour chaque chose sous le ciel.",
+   "auteur": "Qohélet (attribué à Salomon)",
+   "epoque": "Xe siècle av. è.c. (selon la tradition)",
+   "themes": [
+    "temps",
+    "discernement"
+   ],
+   "contexte": "Ce verset ouvre le célèbre poème des quatorze couples de temps (naître et mourir, planter et arracher, pleurer et rire…), au chapitre 3 de l’Ecclésiaste, lu à Souccot.",
+   "explication": "Le texte n’affirme pas que tout se vaut, mais que chaque chose a son moment. La sagesse consiste à reconnaître le temps où l’on est : celui de parler ou de se taire, d’agir ou d’attendre, de pleurer ou de se réjouir. Se tromper de moment, c’est souvent manquer ce qui était pourtant juste."
+  },
+  {
+   "fidelite": "texte",
+   "id": "ps-19-15",
+   "he": "יִֽהְי֥וּ לְרָצ֨וֹן ׀ אִמְרֵי־פִ֡י וְהֶגְי֣וֹן לִבִּ֣י לְפָנֶ֑יךָ יְ֝הוָ֗ה צוּרִ֥י וְגֹאֲלִֽי׃",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Psaumes 19:15",
+     "open": {
+      "book": "psaumes",
+      "chapter": 19,
+      "verse": 15
+     }
+    }
+   ],
+   "fr": "Que les paroles de ma bouche et la méditation de mon cœur te soient agréables, Éternel, mon rocher et mon libérateur.",
+   "auteur": "David",
+   "epoque": "Xe siècle av. è.c. (selon la tradition)",
+   "themes": [
+    "prière",
+    "parole",
+    "pensée"
+   ],
+   "contexte": "Ce verset conclut le psaume 19. Dans la liturgie, on le dit à la fin de la ‘Amida (« Yihyou le-ratson imré fi »), juste avant de reculer de trois pas.",
+   "explication": "Le psalmiste demande que sa parole et sa pensée soient acceptées : ce qu’on dit et ce qu’on médite sans le dire. Terminer la prière par cette demande revient à remettre à Dieu non seulement ce qu’on a prononcé, mais aussi ce qui reste intérieur."
+  },
+  {
+   "fidelite": "texte",
+   "id": "ps-145-18",
+   "he": "קָר֣וֹב יְ֭הוָה לְכָל־קֹרְאָ֑יו לְכֹ֤ל אֲשֶׁ֖ר יִקְרָאֻ֣הוּ בֶאֱמֶֽת׃",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Psaumes 145:18",
+     "open": {
+      "book": "psaumes",
+      "chapter": 145,
+      "verse": 18
+     }
+    }
+   ],
+   "fr": "L’Éternel est proche de tous ceux qui L’invoquent, de tous ceux qui L’invoquent en vérité.",
+   "auteur": "David",
+   "epoque": "Xe siècle av. è.c. (selon la tradition)",
+   "themes": [
+    "prière",
+    "vérité",
+    "proximité"
+   ],
+   "contexte": "Ce verset fait partie du psaume 145 (« Achré »), que l’on dit trois fois par jour dans la liturgie. Le psaume est un acrostiche, c’est-à-dire que chaque verset commence par la lettre suivante de l’alphabet hébreu.",
+   "explication": "La proximité de Dieu est promise à « tous » : personne n’est exclu. Mais le verset précise « en vérité » : la prière qui touche est celle qui ne triche pas, y compris avec soi-même. Il ne demande ni formule parfaite ni état d’âme élevé, mais de la sincérité."
+  },
+  {
+   "fidelite": "texte",
+   "id": "avot-4-4",
+   "he": "מְאֹד מְאֹד הֱוֵי שְׁפַל רוּחַ, שֶׁתִּקְוַת אֱנוֹשׁ רִמָּה.",
+   "sources": [
+    {
+     "type": "michna",
+     "ref": "Pirkei Avot 4:4",
+     "open": {
+      "id": "avot",
+      "chapter": 4,
+      "mishna": 4
+     }
+    },
+    {
+     "type": "ouvrage",
+     "ref": "Rambam, Hilkhot Dé’ot 2:3"
+    }
+   ],
+   "fr": "Sois très, très humble d’esprit, car l’espoir de l’homme est le ver.",
+   "auteur": "Rabbi Levitas de Yavné",
+   "epoque": "IIe siècle",
+   "themes": [
+    "humilité",
+    "orgueil"
+   ],
+   "verifie": "Sefaria, Mishneh Torah, Human Dispositions 2:3 (Torat Emet 363) : le Rambam cite cette maxime et précise que Moïse est dit « très humble » (Nombres 12:3).",
+   "contexte": "Rabbi Levitas de Yavné double ici le mot « très » (« méod méod »). Le Rambam (Hilkhot Dé’ot 2:3) en fait une exception à sa règle du juste milieu : pour la plupart des traits de caractère, il recommande de rester au milieu, mais pour l’orgueil, il faut aller à l’extrême opposé. Il remarque que la Torah dit de Moïse qu’il était « très humble », et non simplement « humble ».",
+   "explication": "Le « ver » rappelle que le corps finit dans la poussière. L’humilité n’est pas ici un manque d’estime de soi, mais une juste mesure : on n’a rien à prouver. Le Rambam insiste qu’il ne s’agit pas de demi-mesures, parce que l’orgueil se glisse partout, même dans les bonnes actions.",
+   "relire": "Vérifier le sens du « ver » (rima) et le rapprochement Rambam sur le juste milieu."
+  },
+  {
+   "fidelite": "texte",
+   "id": "ber-17a",
+   "he": "לְעוֹלָם יְהֵא אָדָם עָרוּם בְּיִרְאָה. ״מַעֲנֶה רַךְ מֵשִׁיב חֵמָה״. וּמַרְבֶּה שָׁלוֹם עִם אֶחָיו וְעִם קְרוֹבָיו וְעִם כָּל אָדָם וַאֲפִילּוּ עִם גּוֹי בַּשּׁוּק, כְּדֵי שֶׁיְּהֵא אָהוּב לְמַעְלָה וְנֶחְמָד לְמַטָּה, וִיהֵא מְקוּבָּל עַל הַבְּרִיּוֹת.",
+   "sources": [
+    {
+     "type": "talmud",
+     "ref": "Berakhot 17a",
+     "open": {
+      "id": "berakhot",
+      "label": "17a"
+     }
+    },
+    {
+     "type": "tanakh",
+     "ref": "Proverbes 15:1",
+     "open": {
+      "book": "proverbes",
+      "chapter": 15,
+      "verse": 1
+     }
+    }
+   ],
+   "fr": "Que l’homme soit toujours avisé dans la crainte du Ciel. « Une réponse douce détourne la colère » ; qu’il cultive la paix avec ses frères, ses proches et tout le monde, même avec un non-Juif dans la rue, afin d’être aimé en haut, apprécié en bas et accepté par les gens.",
+   "auteur": "Abayé",
+   "epoque": "IVe siècle (Babylonie)",
+   "themes": [
+    "paix",
+    "douceur",
+    "relations"
+   ],
+   "contexte": "Le Talmud rapporte que cette phrase était « toujours dans la bouche d’Abayé », grand maître babylonien du IVe siècle. Elle s’appuie sur le verset de Proverbes 15:1. Le terme « arum » (avisé) évoque la prudence : savoir s’y prendre.",
+   "explication": "Abayé fait de la douceur une forme de sagesse : répondre avec calme n’est pas de la faiblesse mais de l’habileté. Il élargit le cercle de la paix : famille, proches, et « tout homme », y compris celui qui n’est pas de sa communauté. Le but est que l’on soit « agréable » à Dieu et aux gens."
+  },
+  {
+   "fidelite": "texte",
+   "id": "ber-64a",
+   "he": "תַּלְמִידֵי חֲכָמִים מַרְבִּים שָׁלוֹם בָּעוֹלָם, שֶׁנֶּאֱמַר: ״וְכׇל בָּנַיִךְ לִמּוּדֵי ה׳ וְרַב שְׁלוֹם בָּנָיִךְ״.",
+   "sources": [
+    {
+     "type": "talmud",
+     "ref": "Berakhot 64a",
+     "open": {
+      "id": "berakhot",
+      "label": "64a"
+     }
+    },
+    {
+     "type": "tanakh",
+     "ref": "Isaïe 54:13",
+     "open": {
+      "book": "isaie",
+      "chapter": 54,
+      "verse": 13
+     }
+    }
+   ],
+   "fr": "Les disciples des sages augmentent la paix dans le monde, comme il est dit : « Tous tes fils seront disciples de l’Éternel, et grande sera la paix de tes fils ».",
+   "auteur": "Rabbi Elazar, au nom de Rabbi Hanina",
+   "epoque": "IIIe siècle",
+   "themes": [
+    "paix",
+    "étude",
+    "bâtisseurs"
+   ],
+   "contexte": "C’est la dernière page du traité Berakhot : le Talmud la conclut sur cet enseignement, après une série de versets sur la paix, dont « Que l’Éternel donne force à Son peuple, que l’Éternel bénisse Son peuple par la paix ». Le Talmud ajoute : « ne lis pas “tes fils” (banayikh) mais “tes bâtisseurs” (bonayikh) ».",
+   "explication": "Le Talmud relie l’étude à la paix : plus on étudie, plus on comprend la complexité des situations et la place de chacun. Le jeu de mots final fait des étudiants des « bâtisseurs » : la Torah ne sert pas qu’à savoir, elle sert à construire des relations et une société.",
+   "relire": "Vérifier l’identité de Rabbi Elazar et de Rabbi Hanina, et la fin de la page 64a."
+  },
+  {
+   "fidelite": "texte",
+   "id": "pes-112a",
+   "he": "עֲשֵׂה שַׁבַּתְּךָ חוֹל וְאַל תִּצְטָרֵךְ לַבְּרִיּוֹת",
+   "sources": [
+    {
+     "type": "talmud",
+     "ref": "Pessa’him 112a",
+     "open": {
+      "id": "pesachim",
+      "label": "112a"
+     }
+    },
+    {
+     "type": "ouvrage",
+     "ref": "Rambam, Hilkhot Shabbat 30:7"
+    }
+   ],
+   "fr": "Fais de ton Chabbat un jour ordinaire plutôt que d’avoir besoin des gens.",
+   "auteur": "Rabbi Akiva",
+   "epoque": "v. 50-135",
+   "themes": [
+    "dignité",
+    "indépendance",
+    "Chabbat"
+   ],
+   "verifie": "Sefaria, Mishneh Torah, Sabbath 30:7 (Torat Emet 363) : le Rambam cite cette sentence (« les premiers sages ») et précise qu’on n’est pas tenu de s’appauvrir ni d’emprunter pour multiplier les mets du Chabbat.",
+   "contexte": "La formule de Rabbi Akiva apparaît dans un passage de Pessa’him 112a qui énumère des conseils pratiques. Le Talmud précise que, même ainsi, il faut préparer au moins quelque chose de modeste pour le Chabbat. Le Rambam (Hilkhot Shabbat 30:7) en tire une règle : celui qui n’en a pas les moyens se contente d’un plat simple, tant que c’est en l’honneur du Chabbat.",
+   "explication": "Le sens littéral est : mieux vaut manger frugalement le Chabbat que de dépendre de la charité. Cela protège la dignité de la personne : l’« oneg Chabbat » (plaisir du Chabbat) ne doit pas être une source d’humiliation ou d’endettement. Mais le plaisir du Chabbat reste une mitsva : le Rambam demande de faire de son mieux selon ses moyens."
+  },
+  {
+   "fidelite": "texte",
+   "id": "rambam-deot-6-3",
+   "he": "מִצְוָה עַל כָּל אָדָם לֶאֱהֹב אֶת כָּל אֶחָד וְאֶחָד מִיִּשְׂרָאֵל כְּגוּפוֹ שֶׁנֶּאֱמַר (ויקרא יט יח) \"וְאָהַבְתָּ לְרֵעֲךָ כָּמוֹךָ\". לְפִיכָךְ צָרִיךְ לְסַפֵּר בְּשִׁבְחוֹ וְלָחוּס עַל מָמוֹנוֹ כַּאֲשֶׁר הוּא חָס עַל מָמוֹן עַצְמוֹ וְרוֹצֶה בִּכְבוֹד עַצְמוֹ.",
+   "fr": "C’est une mitsva pour chacun d’aimer chaque membre d’Israël comme son propre corps. C’est pourquoi il doit dire du bien de lui, épargner son argent comme il épargne le sien, et désirer son honneur comme il désire le sien.",
+   "themes": [
+    "amour du prochain",
+    "honneur",
+    "argent"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Rambam, Hilkhot Dé’ot 6:3"
+    },
+    {
+     "type": "tanakh",
+     "ref": "Lévitique 19:18",
+     "open": {
+      "book": "levitique",
+      "chapter": 19,
+      "verse": 18
+     }
+    }
+   ],
+   "verifie": "Sefaria, Mishneh Torah, Human Dispositions 6:3 (Torat Emet 363)",
+   "contexte": "Le Rambam développe ici le commandement de Lévitique 19:18 (« Tu aimeras ton prochain comme toi-même ») en actes concrets. Il précise dans la même loi : « Celui qui s’honore en humiliant son prochain n’a pas de part au monde à venir ». La Torah étend aussi l’amour à l’étranger et au converti (Lévitique 19:34, Deutéronome 10:19).",
+   "explication": "L’amour du prochain n’est pas un sentiment à éprouver, mais une conduite. Le Rambam la traduit en trois gestes : parler de lui en bien, protéger ses biens, désirer son honneur. Il y a là un test simple : traiter l’argent et la réputation d’autrui avec le même soin que les siens.",
+   "auteur": "Rambam (Maïmonide)",
+   "epoque": "1138-1204"
+  },
+  {
+   "fidelite": "texte",
+   "id": "rambam-matnot-10-1",
+   "he": "חַיָּבִין אָנוּ לְהִזָּהֵר בְּמִצְוַת צְדָקָה יוֹתֵר מִכָּל מִצְוֹת עֲשֵׂה.",
+   "fr": "Nous devons être plus attentifs à la mitsva de la tsédaka qu’à toute autre mitsva positive.",
+   "themes": [
+    "tsédaka",
+    "générosité"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Rambam, Hilkhot Matnot ‘Aniyim 10:1"
+    },
+    {
+     "type": "tanakh",
+     "ref": "Genèse 18:19",
+     "open": {
+      "book": "genesis",
+      "chapter": 18,
+      "verse": 19
+     }
+    }
+   ],
+   "verifie": "Sefaria, Mishneh Torah, Gifts to the Poor 10:1 (Torat Emet 363)",
+   "contexte": "Le Rambam ouvre le chapitre 10 des lois sur les dons aux pauvres par cette phrase, puis il en donne la raison : la tsédaka est le signe du descendant d’Avraham, comme il est dit (Genèse 18:19) : « Car Je l’ai choisi afin qu’il ordonne à ses fils… de pratiquer la tsédaka et la justice ». Il ajoute que le trône d’Israël ne s’établit et que la religion de vérité ne tient que par la tsédaka.",
+   "explication": "Placer la tsédaka au premier rang des mitsvot actives n’est pas banal : le Rambam y voit la marque d’une identité. Ce n’est pas un geste facultatif, mais un trait qui définit ce que signifie descendre d’Avraham. Le chapitre se termine d’ailleurs par les huit degrés de la tsédaka, dont l’un est déjà cité dans l’application.",
+   "auteur": "Rambam (Maïmonide)",
+   "epoque": "1138-1204"
+  },
+  {
+   "fidelite": "texte",
+   "id": "rambam-teshouva-7-3",
+   "he": "אֶלָּא כְּשֵׁם שֶׁצָּרִיךְ אָדָם לָשׁוּב מֵאֵלּוּ כָּךְ הוּא צָרִיךְ לְחַפֵּשׂ בְּדֵעוֹת רָעוֹת שֶׁיֵּשׁ לוֹ וְלָשׁוּב מִן הַכַּעַס וּמִן הָאֵיבָה וּמִן הַקִּנְאָה",
+   "fr": "Comme l’on doit revenir de ses fautes d’action, on doit aussi examiner les mauvais traits qu’on a en soi et revenir de la colère, de la haine, de la jalousie.",
+   "themes": [
+    "téchouva",
+    "caractère",
+    "colère"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Rambam, Hilkhot Teshouva 7:3"
+    }
+   ],
+   "verifie": "Sefaria, Mishneh Torah, Repentance 7:3 (Torat Emet 363)",
+   "quand": [
+    {
+     "mois": "Elul"
+    },
+    {
+     "mois": "Tishri",
+     "du": 1,
+     "au": 10
+    }
+   ],
+   "contexte": "Le Rambam écrit : « Ne dis pas que la téchouva ne concerne que les fautes d’action, comme l’immoralité, le vol ou le larcin. » Il ajoute que les mauvais traits de caractère sont même plus difficiles à quitter que les fautes d’action, parce que l’on s’y enfonce et qu’il est dur de s’en détacher.",
+   "explication": "On pense volontiers à la téchouva comme à une liste d’actes à corriger. Le Rambam va plus profond : il demande de regarder ce qui produit les actes. Se corriger, c’est travailler sur la colère, la rancune et la jalousie, et pas seulement sur leurs conséquences visibles.",
+   "auteur": "Rambam (Maïmonide)",
+   "epoque": "1138-1204"
+  },
+  {
+   "fidelite": "texte",
+   "id": "rambam-talmud-torah-3-1",
+   "he": "בִּשְׁלשָׁה כְּתָרִים נִכְתְּרוּ יִשְׂרָאֵל. כֶּתֶר תּוֹרָה וְכֶתֶר כְּהֻנָּה וְכֶתֶר מַלְכוּת. כֶּתֶר כְּהֻנָּה זָכָה בּוֹ אַהֲרֹן שֶׁנֶּאֱמַר (במדבר כה יג) \"וְהָיְתָה לּוֹ וּלְזַרְעוֹ אַחֲרָיו בְּרִית כְּהֻנַּת עוֹלָם\". כֶּתֶר מַלְכוּת … כֶּתֶר תּוֹרָה הֲרֵי מֻנָּח וְעוֹמֵד וּמוּכָן לְכָל יִשְׂרָאֵל. שֶׁנֶּאֱמַר (דברים לג ד) \"תּוֹרָה צִוָּה לָנוּ משֶׁה מוֹרָשָׁה קְהִלַּת יַעֲקֹב\". כָּל מִי שֶׁיִּרְצֶה יָבוֹא וְיִטּל.",
+   "fr": "Israël a été couronné de trois couronnes : la couronne de la Torah, celle de la prêtrise et celle de la royauté… La couronne de la Torah est posée et prête pour tout Israël : quiconque le veut peut venir la prendre.",
+   "themes": [
+    "Torah",
+    "accessibilité",
+    "couronnes"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Rambam, Hilkhot Talmoud Torah 3:1"
+    },
+    {
+     "type": "michna",
+     "ref": "Pirkei Avot 4:13",
+     "open": {
+      "id": "avot",
+      "chapter": 4,
+      "mishna": 13
+     }
+    }
+   ],
+   "verifie": "Sefaria, Mishneh Torah, Torah Study 3:1 (Torat Emet 363)",
+   "contexte": "Le Rambam reprend ici l’enseignement de Pirkei Avot (4:13) sur les trois couronnes. La prêtrise revient à Aharon et à ses descendants, la royauté à David et à sa lignée ; la Torah, elle, n’est réservée à personne. Il donne pour preuve le verset « La Torah que Moïse nous a prescrite est l’héritage de la communauté de Jacob » (Deutéronome 33:4).",
+   "explication": "Le Rambam souligne ce qui distingue la couronne de la Torah : les deux autres dépendent de la naissance, celle-ci dépend du choix. Chacun, quelle que soit sa famille ou sa situation, peut la prendre en s’y engageant. C’est une affirmation de l’égalité devant l’étude.",
+   "auteur": "Rambam (Maïmonide)",
+   "epoque": "1138-1204"
+  },
+  {
+   "fidelite": "texte",
+   "id": "rambam-yesodei-5-11",
+   "he": "אוֹ שֶׁדִּבּוּרוֹ עִם הַבְּרִיּוֹת אֵינוֹ בְּנַחַת וְאֵינוֹ מְקַבְּלָן בְּסֵבֶר פָּנִים יָפוֹת אֶלָּא בַּעַל קְטָטָה וְכַעַס.",
+   "fr": "Autre cas de profanation du Nom (pour un homme connu pour sa piété) : si sa parole avec les gens n’est pas douce, s’il ne les accueille pas avec un visage aimable, mais se montre querelleur et colérique.",
+   "themes": [
+    "kiddouch Hachem",
+    "comportement",
+    "amabilité"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Rambam, Hilkhot Yessodé ha-Torah 5:11"
+    }
+   ],
+   "verifie": "Sefaria, Mishneh Torah, Foundations of the Torah 5:11 (Torat Emet 363). Fr : reformulation du contexte (« un homme grand dans la Torah et connu pour sa piété »).",
+   "contexte": "Le Rambam explique ici qu’au-delà des fautes graves, il existe des comportements qui « profanent le Nom » (‘hilloul Hachem) lorsqu’ils sont le fait d’un homme réputé pour sa piété, même s’ils ne sont pas des fautes : par exemple, acheter sans payer immédiatement, ou plaisanter et manger trop avec les ignorants. Il ajoute que cela s’apprécie « selon la grandeur du sage ».",
+   "explication": "Plus on est un exemple, plus on est regardé. Le Rambam ne demande pas à chacun d’être un saint, mais constate que l’image que l’on donne de la Torah dépend de la manière dont on parle aux autres. Un accueil agréable honore le Nom ; l’inverse, même sans faute de droit, le ternit. Les Sages disent de même que l’amour du Nom se montre quand on se fait aimer des créatures (Yoma 86a).",
+   "relire": "Vérifier la citation de Yoma 86a (kiddouch Hachem : « que les gens disent : heureux son père qui lui a enseigné la Torah »).",
+   "auteur": "Rambam (Maïmonide)",
+   "epoque": "1138-1204"
+  },
+  {
+   "fidelite": "texte",
+   "id": "rambam-deot-5-13",
+   "he": "מַשָּׂאוֹ וּמַתָּנוֹ שֶׁל תַּלְמִיד חָכָם בֶּאֱמֶת וּבֶאֱמוּנָה. אוֹמֵר עַל לָאו לָאו וְעַל הֵן הֵן. מְדַקְדֵּק עַל עַצְמוֹ בְּחֶשְׁבּוֹן וְנוֹתֵן וּמְוַתֵּר לַאֲחֵרִים כְּשֶׁיִּקַּח מֵהֶן וְלֹא יְדַקְדֵּק עֲלֵיהֶן.",
+   "fr": "Le commerce du sage se fait avec vérité et loyauté : il dit non pour non et oui pour oui ; il est exigeant avec lui-même dans les comptes, et large envers les autres, qu’il ne chicane pas quand il reçoit d’eux.",
+   "themes": [
+    "honnêteté",
+    "commerce",
+    "parole donnée"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Rambam, Hilkhot Dé’ot 5:13"
+    }
+   ],
+   "verifie": "Sefaria, Mishneh Torah, Human Dispositions 5:13 (Torat Emet 363)",
+   "contexte": "Au chapitre 5 des Hilkhot Dé’ot, le Rambam décrit comment le sage doit se comporter dans tous les actes de la vie quotidienne : manger, parler, se vêtir, travailler. Pour le commerce, il énumère plusieurs règles : payer immédiatement, ne pas se porter caution à la légère, et pardonner à ceux qui lui doivent.",
+   "explication": "La phrase est un portrait : exigeant envers soi, généreux envers les autres, et cohérent entre la parole et l’acte. Elle rappelle le verset « Qu’il y ait chez vous un hin juste » (Lévitique 19:36), que les Sages lisaient comme « que ton “oui” soit juste et que ton “non” soit juste » (Bava Metzia 49a).",
+   "relire": "Vérifier le renvoi à Bava Metzia 49a (« hin tsedek » : que ton oui soit juste).",
+   "auteur": "Rambam (Maïmonide)",
+   "epoque": "1138-1204"
+  },
+  {
+   "fidelite": "texte",
+   "id": "rashi-gen-18-1",
+   "he": "לְבַקֵּר אֶת הַחוֹלֶה. אָמַר רַבִּי חָמָא בַּר חֲנִינָא, יוֹם שְׁלִישִׁי לְמִילָתוֹ הָיָה, וּבָא הַקָּבָּ\"ה וְשָׁאַל בִּשְׁלוֹמוֹ",
+   "fr": "Pour rendre visite au malade. Rabbi Hama bar Hanina dit : c’était le troisième jour après sa circoncision, et le Saint, béni soit-Il, vint prendre de ses nouvelles.",
+   "auteur": "Rachi (Rabbi Shlomo Yitzhaki)",
+   "epoque": "1040-1105",
+   "themes": [
+    "visite aux malades",
+    "imitation de Dieu",
+    "Avraham"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Rachi sur Genèse 18:1"
+    },
+    {
+     "type": "talmud",
+     "ref": "Bava Metzia 86b",
+     "open": {
+      "id": "bava-metzia",
+      "label": "86b"
+     }
+    },
+    {
+     "type": "tanakh",
+     "ref": "Genèse 18:1",
+     "open": {
+      "book": "genesis",
+      "chapter": 18,
+      "verse": 1
+     }
+    }
+   ],
+   "verifie": "Sefaria, Rashi on Genesis 18:1 (Rosenbaum & Silbermann, 1929-1934)",
+   "contexte": "Genèse 18:1 dit : « L’Éternel lui apparut aux chênes de Mamré ». Rachi, citant le Talmud (Bava Metzia 86b), explique que cette apparition survient trois jours après la circoncision d’Avraham, au moment où la douleur est la plus forte. Rachi poursuit : Dieu fit sortir le soleil de son fourreau pour ne pas gêner Avraham avec des invités ; et voyant qu’il s’en affligeait, Il lui envoya les anges sous forme d’hommes.",
+   "explication": "La visite aux malades (bikour ‘holim) ne vient pas d’une règle abstraite : elle est tirée d’un récit où Dieu Lui-même la pratique, et c’est de là que vient l’idée de « marcher dans Ses voies » (Sota 14a, déjà citée dans l’application). Aller voir un malade, c’est faire ce que Dieu fait."
+  },
+  {
+   "fidelite": "texte",
+   "id": "rashi-deut-6-6",
+   "he": "שֶׁמִּתּוֹךְ כָּךְ אַתָּה מַכִּיר בְּהַקָּבָּ\"ה וּמְדַּבֵּק בִּדְרָכָיו",
+   "fr": "« Et ces paroles seront… » : comment aime-t-on Dieu ? Par ces paroles : car, par elles, tu reconnais le Saint, béni soit-Il, et tu t’attaches à Ses voies.",
+   "auteur": "Rachi (Rabbi Shlomo Yitzhaki)",
+   "epoque": "1040-1105",
+   "themes": [
+    "amour de Dieu",
+    "étude",
+    "attachement"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Rachi sur Deutéronome 6:6"
+    },
+    {
+     "type": "tanakh",
+     "ref": "Deutéronome 6:6",
+     "open": {
+      "book": "deuteronome",
+      "chapter": 6,
+      "verse": 6
+     }
+    }
+   ],
+   "verifie": "Sefaria, Rashi on Deuteronomy 6:6 (Rosenbaum & Silbermann, 1929-1934) (Rachi cite le Sifrei).",
+   "contexte": "Le verset précédent ordonne d’aimer Dieu de tout son cœur (6:5, cité dans l’application). Rachi, à partir du Sifrei, se demande comment cet amour peut se réaliser, puisque l’amour ne se commande pas, et répond que la méthode est l’étude des paroles de la Torah.",
+   "explication": "Rachi ne demande pas de produire un sentiment : il indique un chemin. Connaître la Torah, c’est connaître Celui qui l’a donnée, et la connaissance conduit à l’attachement. L’amour naît de la fréquentation, comme dans une relation humaine."
+  },
+  {
+   "fidelite": "texte",
+   "id": "sforno-lev-19-18",
+   "he": "אֱהוֹב בְּעַד רֵעֲךָ מַה שֶׁהָיִיתָ אוֹהֵב בְּעַדְךָ אִם הָיִיתָ מַגִּיעַ לִמְקוֹמוֹ.",
+   "fr": "Aime pour ton prochain ce que tu aimerais pour toi-même si tu étais à sa place.",
+   "auteur": "Ovadia Sforno",
+   "epoque": "v. 1475-1550 (Italie)",
+   "themes": [
+    "amour du prochain",
+    "empathie"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Sforno sur Lévitique 19:18"
+    },
+    {
+     "type": "tanakh",
+     "ref": "Lévitique 19:18",
+     "open": {
+      "book": "levitique",
+      "chapter": 19,
+      "verse": 18
+     }
+    }
+   ],
+   "verifie": "Sefaria, Sforno on Leviticus 19:18 (Sefaria Vocalized Edition)",
+   "contexte": "Le Sforno, médecin et commentateur de la Renaissance italienne, explique le verset « Tu aimeras ton prochain comme toi-même » par une formule d’empathie. Le « comme toi-même » ne s’entend pas d’un amour identique à celui que l’on a pour soi, mais d’un effort pour se mettre à la place de l’autre.",
+   "explication": "La formule du Sforno rend le commandement praticable : on ne peut pas éprouver pour chacun l’amour qu’on a pour soi, mais on peut se demander « que voudrais-je si j’étais à sa place ? ». C’est un test simple avant d’agir, de parler ou de juger."
+  },
+  {
+   "fidelite": "texte",
+   "id": "shaarei-teshuva-1-1",
+   "he": "מִן הַטּוֹבוֹת אֲשֶׁר הֵיטִיב הַשֵּׁם יִתְבָּרַךְ עִם בְּרוּאָיו, כִּי הֵכִין לָהֶם הַדֶּרֶךְ לַעֲלוֹת מִתּוֹךְ פַּחַת מַעֲשֵׂיהֶם וְלָנוּס מִפַּח פִּשְׁעֵיהֶם",
+   "fr": "Parmi les bienfaits que Dieu a accordés à Ses créatures : Il leur a préparé le chemin pour remonter de la fosse de leurs actes et fuir le piège de leurs fautes.",
+   "auteur": "Rabbénou Yona de Gérone",
+   "epoque": "v. 1200-1263 (Catalogne, Tolède)",
+   "themes": [
+    "téchouva",
+    "bonté de Dieu",
+    "espoir"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Rabbénou Yona, Cha’aré Téchouva 1:1"
+    }
+   ],
+   "verifie": "Sefaria, Shaarei Teshuvah 1:1 (Sefaria Vocalized Edition)",
+   "quand": [
+    {
+     "mois": "Elul"
+    },
+    {
+     "mois": "Tishri",
+     "du": 1,
+     "au": 10
+    }
+   ],
+   "contexte": "Rabbénou Yona est l’auteur des Cha’aré Téchouva (« Les portes du repentir »), ouvrage de référence sur la téchouva, qu’on étudie traditionnellement pendant le mois d’Elloul. Il ouvre le livre en présentant la téchouva comme un bienfait : si l’homme a fauté, Dieu lui a malgré tout préparé une voie de retour.",
+   "explication": "Rabbénou Yona commence par la bonté, non par la faute. La téchouva n’est pas une punition, mais un cadeau : la possibilité de remonter. Cette ouverture change l’état d’esprit avec lequel on aborde le repentir : on ne s’écrase pas sous la culpabilité, on saisit une porte qui a été ouverte.",
+   "relire": "Vérifier l’usage d’étudier les Cha’aré Téchouva en Elloul et les dates de Rabbénou Yona."
+  },
+  {
+   "fidelite": "texte",
+   "id": "orchot-gaava",
+   "he": "הַגַּאֲוָה הִיא הַמַּטְבֵּעַ אֲשֶׁר פָּסַל הַקָּדוֹשׁ בָּרוּךְ הוּא, וְהִזְהִירָנוּ עָלֶיהָ בְּתוֹרָתוֹ.",
+   "fr": "L’orgueil est la monnaie que le Saint, béni soit-Il, a rejetée, et dont Il nous a mis en garde dans Sa Torah.",
+   "auteur": "Orhot Tsadikim (auteur anonyme)",
+   "epoque": "XVe siècle (Allemagne)",
+   "themes": [
+    "orgueil",
+    "humilité",
+    "caractère"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Orhot Tsadikim, Chaar ha-Gaava (porte de l’orgueil)"
+    },
+    {
+     "type": "tanakh",
+     "ref": "Deutéronome 6:12",
+     "open": {
+      "book": "deuteronome",
+      "chapter": 6,
+      "verse": 12
+     }
+    }
+   ],
+   "verifie": "Sefaria, Orchot Tzadikim, Gate 1 (Orchot Tzadikim, vocalized edition)",
+   "contexte": "L’Orhot Tsadikim (« Les voies des justes ») est un traité de morale en plusieurs portes (cha’arim), dont chacune traite d’un trait de caractère. L’auteur est inconnu. La première porte est consacrée à l’orgueil, qu’il considère comme « l’entrée de beaucoup de maux ».",
+   "explication": "L’image de la monnaie est parlante : une monnaie « rejetée » est une monnaie qui n’a pas cours. L’orgueil ne vaut rien auprès de Dieu, même s’il peut en valoir auprès des hommes. L’auteur le relie au verset « Garde-toi d’oublier l’Éternel » : l’orgueilleux finit par oublier ce qu’il a reçu.",
+   "relire": "Vérifier la datation et l’origine de l’Orhot Tsadikim (probablement Allemagne, XVe siècle)."
+  },
+  {
+   "fidelite": "texte",
+   "id": "kedushat-levi-bereshit",
+   "he": "ולא יצר אור וברא חושך רק יוצר בלשון הוה, כי בכל רגע הוא יוצר",
+   "fr": "On ne dit pas « Il a formé la lumière et créé les ténèbres », mais « Celui qui forme la lumière » au présent, car à chaque instant Il crée.",
+   "auteur": "Rabbi Lévi Its’hak de Berditchev",
+   "epoque": "1740-1809",
+   "themes": [
+    "création continue",
+    "hassidisme",
+    "prière"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Kédouchat Lévi, Béréchit"
+    }
+   ],
+   "verifie": "Sefaria, Kedushat Levi, Genesis, Bereshit 1 (Munkatch 1939). Fr : traduction fidèle d’une phrase, le sens complet se trouve dans le texte.",
+   "contexte": "Rabbi Lévi Its’hak de Berditchev (Ukraine) est l’un des grands maîtres du hassidisme, disciple du Maguid de Mézéritch. Dans son commentaire sur la Torah, le Kédouchat Lévi, il part de la bénédiction du matin du Chéma, qui dit « Yotser or u-vorè ‘hoshekh » (« Celui qui forme la lumière et crée les ténèbres ») au présent, et non au passé.",
+   "explication": "La création n’est pas un événement du passé : à chaque instant Dieu donne la vie à tout ce qui existe. Le temps verbal de la prière enseigne ce que cela implique : le monde est à chaque instant un cadeau, pas un acquis. C’est un thème central du hassidisme : voir Dieu dans le présent.",
+   "relire": "Vérifier que la formule rapportée correspond bien à « yotser or » (et non à « yatsar or ») dans la prière du matin."
   }
  ]
 }
