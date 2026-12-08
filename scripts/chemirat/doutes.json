@@ -789,6 +789,90 @@
    "gravite": 3,
    "sujet": "« קבלת רכילות »",
    "doute": "Rendu « acceptation de la rekhilouth » (le texte emploie rekhilouth pour lachon hara)."
+  },
+  {
+   "klal": "rk1",
+   "seif": "8",
+   "gravite": 1,
+   "sujet": "Mensonge permis pour la paix",
+   "doute": "À la question « qu'a dit Untel sur moi ? », permission de dire un mensonge complet pour la paix, sans jamais jurer : à relire de près ; le « à retenir » du jour 101 le signale sans le généraliser."
+  },
+  {
+   "klal": "rk1",
+   "seif": "6",
+   "gravite": 1,
+   "sujet": "Exception « profit réel »",
+   "doute": "Permission de révéler pour écarter les dommages et faire cesser la querelle, renvoyée à la règle 9 pour les conditions ; Yoré Dé'a § 157 (donner tout ce qu'on a plutôt que transgresser) repris tel quel."
+  },
+  {
+   "klal": "rk1",
+   "seif": "2",
+   "gravite": 2,
+   "sujet": "« אין גנות על מי שמספר »",
+   "doute": "Rendu « pas un déshonneur pour celui dont on parle » ; « מי שמספר » est ambigu."
+  },
+  {
+   "klal": "rk1",
+   "seif": "3",
+   "gravite": 2,
+   "sujet": "Exemple Chimon / Réouven / Yéhouda",
+   "doute": "Le « sur lui » de « Yéhouda a dit lui aussi la même chose sur lui » est ambigu."
+  },
+  {
+   "klal": "rk1",
+   "seif": "5",
+   "gravite": 2,
+   "sujet": "« אבק רכילות »",
+   "doute": "Rendu « avak rekhilouth (poussière de rekhilouth) »."
+  },
+  {
+   "klal": "rk1",
+   "seif": "9",
+   "gravite": 2,
+   "sujet": "Allusions et noms non cités",
+   "doute": "Récit général qui fait deviner le nom ; allusion : rendu au plus près."
+  },
+  {
+   "klal": "rk1",
+   "seif": "10",
+   "gravite": 2,
+   "sujet": "« רמאות » et ancienne querelle",
+   "doute": "Qui est « son prochain » (celui à qui l'on parle) ; « הנדון » rendu « la personne concernée »."
+  },
+  {
+   "klal": "rk1",
+   "seif": "10",
+   "gravite": 3,
+   "sujet": "« שפתיו החלקלקות »",
+   "doute": "Rendu « ses lèvres lisses (paroles flatteuses) »."
+  },
+  {
+   "klal": "rk1",
+   "seif": "1",
+   "gravite": 3,
+   "sujet": "Doëg et Nov",
+   "doute": "Récit repris tel quel ; verset « לא תעמד על דם רעך » rendu littéralement."
+  },
+  {
+   "klal": "rk1",
+   "seif": "4",
+   "gravite": 3,
+   "sujet": "Vayikra Rabba",
+   "doute": "Référence « Metsora, parasha 16, § 1 » reprise telle quelle."
+  },
+  {
+   "klal": "rk1",
+   "seif": "7",
+   "gravite": 3,
+   "sujet": "Yoma 23",
+   "doute": "Citation reprise telle quelle."
+  },
+  {
+   "klal": "rk1",
+   "seif": "11",
+   "gravite": 3,
+   "sujet": "Renvois",
+   "doute": "Renvois à la partie 1 (règle 1, seif 8 ; règle 5, seif 7) repris tels quels."
   }
  ]
 }
