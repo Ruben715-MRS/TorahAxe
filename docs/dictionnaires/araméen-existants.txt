@@ -1,0 +1,1663 @@
+# Mots araméens / talmudiques DÉJÀ dans le dictionnaire (1661) : ne pas les redonner. Format : mot | catégorie | première traduction.
+# Un mot est le même si ses consonnes (sans voyelles, lettres finales comptées comme ordinaires) sont les mêmes.
+מַאי | question | quoi ?
+מַאי טַעְמָא | question | quelle en est la raison ?
+אֲמַאי | question | pourquoi ?
+מִנָּלַן | question | d’où le savons-nous ?
+מַאן | question | qui ?
+מַאי שְׁנָא | question | en quoi est-ce différent ?
+לֵימָא | question | disons ?
+אִיבַּעְיָא לְהוּ | question | ils se sont demandé
+קַשְׁיָא | reponse | c’est difficile
+פְּשִׁיטָא | reponse | c’est évident
+תְּיוּבְתָּא | reponse | réfutation
+תֵּיקוּ | reponse | que cela reste (sans réponse)
+בְּרָם | reponse | mais
+אַדְּרַבָּה | reponse | au contraire
+הָא | connecteur | ceci
+הָכָא | connecteur | ici
+הָתָם | connecteur | là-bas
+הַשְׁתָּא | connecteur | maintenant
+אִיכָּא | connecteur | il y a
+לֵיכָּא | connecteur | il n’y a pas
+לָא | connecteur | non
+אִי | connecteur | si
+אֶלָּא | connecteur | mais
+דְּ־ | connecteur | qui
+אָמַר | source | dire
+תָּנוּ רַבָּנַן | source | nos maîtres ont enseigné
+תַּנְיָא | source | il a été enseigné
+מַתְנִיתִין | source | notre Michna
+גְּמָרָא | source | étude
+רַבָּנַן | source | les Sages
+כּוּלֵּי עָלְמָא | source | tout le monde
+קָסָבַר | raisonnement | il est d’avis que
+סְבָרָא | raisonnement | raisonnement
+שְׁמַע מִינַּהּ | raisonnement | apprends-en que
+כְּגוֹן | raisonnement | par exemple
+חַיָּיב | droit | tenu
+פָּטוּר | droit | exempt
+מִנַּיִן | question | d’où ?
+הֵיכִי | question | comment ?
+הֵיכִי דָּמֵי | question | de quel cas s’agit-il ?
+מַאי נָפְקָא מִינָּהּ | question | quelle différence cela fait-il ?
+לָמָּה לִי | question | à quoi bon ?
+מִנָּא הָנֵי מִילֵּי | question | d’où ces paroles ?
+אֶלָּא מַאי | question | alors quoi ?
+מַאי אִירְיָא | question | pourquoi donc… en particulier ?
+הֵיכִי מַשְׁכַּחַתְּ לַהּ | question | dans quel cas peut-on le trouver ?
+בְּמַאי פְּלִיגִי | question | sur quoi divergent-ils ?
+מַהוּ דְּתֵימָא | question | qu’aurait-on pu dire ?
+מַאי קָא מַשְׁמַע לַן | question | qu’est-ce que cela nous apprend ?
+קָא מַשְׁמַע לַן | reponse | il nous apprend (que…)
+צְרִיכָא | reponse | c’était nécessaire
+דַּיְקָא | reponse | précisément
+שַׁפִּיר | reponse | bien
+הָכִי | connecteur | ainsi
+אִי הָכִי | connecteur | s’il en est ainsi
+נַמִּי | connecteur | aussi
+אֲבָל | connecteur | mais
+אַף | connecteur | même
+אֲפִילּוּ | connecteur | même (si)
+כִּי | connecteur | quand
+דִּילְמָא | connecteur | peut-être
+הַאי | connecteur | ce
+הָנֵי | connecteur | ces
+הָהוּא | connecteur | ce (certain)
+הָהִיא | connecteur | cette (certaine)
+אִידַּךְ | connecteur | l’autre
+קַמָּא | connecteur | premier
+בַּתְרָא | connecteur | dernier
+אֶפְשָׁר | connecteur | possible
+תָּנָא | source | le Tanna
+תְּנַן | source | nous avons appris (dans la Michna)
+מַתְנִיתָא | source | enseignement
+בָּרַיְיתָא | source | braïta (enseignement extérieur à la Michna)
+מִשְׁנָה | source | Michna
+תַּלְמוּד | source | Talmud
+סוּגְיָא | source | passage
+קְרָא | source | le verset
+הֲלָכָה | source | règle pratique
+מַחֲלוֹקֶת | source | désaccord
+פְּלִיגִי | source | ils divergent
+מוֹדֶה | source | il admet
+טַעְמָא | raisonnement | la raison
+מִסְתַּבְּרָא | raisonnement | c’est logique
+סָלְקָא דַּעְתָּךְ | raisonnement | on pourrait penser
+הֲוָה אֲמִינָא | raisonnement | j’aurais pensé
+אַסְמַכְתָּא | raisonnement | appui (d’une règle sur un verset)
+אָסוּר | droit | interdit
+מֻתָּר | droit | permis
+כָּשֵׁר | droit | apte
+פָּסוּל | droit | invalide
+טָמֵא | droit | impur
+טָהוֹר | droit | pur
+מִצְוָה | droit | commandement
+עֲבֵרָה | droit | transgression
+שַׁבָּת | droit | chabbat
+דִּין | droit | loi
+דַּיָּין | droit | juge
+עֵד | droit | témoin
+שְׁבוּעָה | droit | serment
+קָרְבָּן | droit | offrande
+מָמוֹנָא | droit | argent
+זוּזָא | droit | zouz (pièce de monnaie)
+פְּרוּטָה | droit | peruta (la plus petite monnaie)
+נֶזֶק | droit | dommage
+קְנָס | droit | amende
+גְּנֵבָה | droit | vol
+שׁוֹר | droit | bœuf
+בּוֹר | droit | fosse
+שׁוֹמֵר | droit | gardien
+אֲתָא | verbe | il est venu
+אֲזַל | verbe | il est allé
+עֲבַד | verbe | il a fait
+חֲזָא | verbe | il a vu
+שְׁמַע | verbe | il a entendu
+נְפַק | verbe | il est sorti
+יְהַב | verbe | il a donné
+שְׁקַל | verbe | il a pris
+יְתֵיב | verbe | il est assis
+קָאֵי | verbe | il se tient
+בָּעֵי | verbe | il demande
+אִינִישׁ | monde | homme
+גַּבְרָא | monde | homme
+אִתְּתָא | monde | femme
+בַּר | monde | fils de
+חַבְרֵיהּ | monde | son compagnon
+מָרֵיהּ | monde | son maître
+מָר | monde | maître
+רַבִּי | monde | mon maître
+רַב | monde | maître
+יוֹמָא | monde | jour
+לֵילְיָא | monde | nuit
+שַׁתָּא | monde | année
+עָלְמָא | monde | monde
+מַיָּא | monde | eau
+בֵּיתָא | monde | maison
+מִילְּתָא | monde | chose
+חַד | monde | un
+תְּרֵי | monde | deux
+תְּלָתָא | monde | trois
+הֲוָה | verbe | il était
+כְּתִיב | verbe | il est écrit (dans le verset)
+אִית לֵיהּ | verbe | il est d’avis que
+לֵית לֵיהּ | verbe | il n’est pas d’avis que
+אִי בָּעֵית אֵימָא | reponse | si tu veux, je dirai (autrement)
+אֲכַל | verbe | il a mangé
+יְדַע | verbe | il a su
+שְׁכַח | verbe | il a trouvé
+קָרֵי | verbe | il lit
+דָּרַשׁ | verbe | il a interprété (le verset)
+יָלֵיף | verbe | il déduit (par analogie)
+חָשֵׁשׁ | verbe | il craint
+פָּסַק | verbe | il a tranché
+קִבֵּל | verbe | il a reçu
+זְבַן | verbe | il a acheté
+מָכַר | verbe | il a vendu
+לָקַח | verbe | il a pris
+שִׁלֵּם | verbe | il a payé
+הֲדַר | verbe | il est revenu
+חָזַר | verbe | il est revenu
+נְפַל | verbe | il est tombé
+מֵת | verbe | il est mort
+קְטַל | verbe | il a tué
+נְסַב | verbe | il a pris
+סָלֵיק | verbe | il monte
+נָחֵית | verbe | il descend
+לַחְמָא | quotidien | pain
+בִּישְׂרָא | quotidien | viande
+חַלְבָּא | quotidien | lait
+בֵּיעֲתָא | quotidien | œuf
+מִילְחָא | quotidien | sel
+מִשְׁחָא | quotidien | huile
+גוּבְנָא | quotidien | fromage
+תַּמְרֵי | quotidien | dattes
+חִטֵּי | quotidien | blé
+פֵּירֵי | quotidien | fruits
+בָּבָא | quotidien | porte
+אַרְעָא | quotidien | terre
+גַּגָּא | quotidien | toit
+כּוּתְלָא | quotidien | mur
+אִילָנָא | quotidien | arbre
+דִּיקְלָא | quotidien | palmier
+חַקְלָא | quotidien | champ
+כַּרְמָא | quotidien | vigne
+נַהֲרָא | quotidien | fleuve
+בִּירָא | quotidien | puits
+שׁוּקָא | quotidien | marché
+מָתָא | quotidien | ville
+אַתְרָא | quotidien | lieu
+אוֹרְחָא | quotidien | chemin
+כְּלִי | quotidien | récipient
+כְּסוּתָא | quotidien | vêtement
+סַכִּינָא | quotidien | couteau
+מַקְלָא | quotidien | bâton
+חַבְלָא | quotidien | corde
+מַפְתְּחָא | quotidien | clé
+שְׁטָרָא | quotidien | acte écrit
+רֵישָׁא | quotidien | début
+סֵיפָא | quotidien | fin
+גּוּפָא | quotidien | corps
+יְדָא | quotidien | main
+עֵינָא | quotidien | œil
+לִבָּא | quotidien | cœur
+פּוּמָא | quotidien | bouche
+אוּדְנָא | quotidien | oreille
+רַגְלָא | quotidien | pied
+חֲמָרָא | quotidien | âne
+גַּמְלָא | quotidien | chameau
+כַּלְבָּא | quotidien | chien
+אַרְיָא | quotidien | lion
+בְּעִירָא | quotidien | bétail
+נוּנָא | quotidien | poisson
+טָב | quotidien | bon
+בִּישׁ | quotidien | mauvais
+סַגִּי | quotidien | beaucoup
+זוּטָא | quotidien | petit
+פַּלְגָּא | quotidien | moitié
+אַרְבְּעָה | monde | quatre
+חַמְשָׁה | monde | cinq
+שִׁיתָּא | monde | six
+שִׁבְעָה | monde | sept
+עַשְׂרָה | monde | dix
+אַבָּא | monde | père
+אָחָא | monde | frère
+בְּרָא | monde | fils
+בְּרַתָּא | monde | fille
+סָבָא | monde | vieillard
+יַנּוּקָא | monde | petit enfant
+עַבְדָּא | monde | esclave
+בַּעְלָהּ | monde | son mari
+בְּרָכָה | priere | bénédiction
+מְבָרֵךְ | priere | il bénit
+תְּפִלָּה | priere | prière
+מִתְפַּלֵּל | priere | il prie
+קְרִיאַת שְׁמַע | priere | la lecture du Chema
+שַׁחֲרִית | priere | prière du matin
+מִנְחָה | priere | prière de l’après-midi
+עַרְבִית | priere | prière du soir
+שְׁמוֹנֶה עֶשְׂרֵה | priere | les dix-huit (bénédictions)
+עֲמִידָה | priere | la prière debout
+תְּפִלִּין | priere | tefilin
+צִיצִית | priere | franges
+מְזוּזָה | priere | mezouza
+אָמֵן | priere | amen
+שֶׁבַח | priere | louange
+בַּקָּשָׁה | priere | demande
+הוֹדָאָה | priere | remerciement
+כַּוָּנָה | priere | intention
+תַּחֲנוּנִים | priere | supplications
+צִבּוּר | priere | communauté
+שְׁלִיחַ צִבּוּר | priere | l’officiant
+בֵּית הַכְּנֶסֶת | priere | la synagogue
+בֵּית הַמִּדְרָשׁ | priere | la maison d’étude
+תְּפִלַּת הַדֶּרֶךְ | priere | la prière du voyageur
+יְהֵא שְׁמֵיהּ רַבָּא | priere | que son grand Nom soit (béni)
+שֶׁהֶחֱיָנוּ | priere | « qui nous a fait vivre »
+הֲנָאָה | priere | jouissance
+עָנָה | priere | il a répondu
+הֶפְסֵק | priere | interruption
+זִמּוּן | priere | l’invitation (à dire ensemble les grâces)
+כּוֹס | priere | coupe
+מָזוֹן | priere | nourriture
+בִּרְכַּת הַמָּזוֹן | priere | les grâces après le repas
+הַמּוֹצִיא | priere | « qui fait sortir (le pain de la terre) »
+פַּת | priere | pain
+יַיִן | priere | vin
+עֵץ | priere | arbre
+אֲדָמָה | priere | terre
+בּוֹרֵא פְּרִי הָעֵץ | priere | « qui crée le fruit de l’arbre »
+בּוֹרֵא פְּרִי הָאֲדָמָה | priere | « qui crée le fruit de la terre »
+בּוֹרֵא מִינֵי מְזוֹנוֹת | priere | « qui crée des sortes d’aliments »
+אַשְׁמוּרָה | priere | veille (de la nuit)
+עֲמוּד הַשַּׁחַר | priere | le lever de l’aurore
+נֵץ הַחַמָּה | priere | le lever du soleil
+תְּכֵלֶת | priere | bleu d’azur
+חָתָן | priere | marié
+מֵתוֹ מוּטָּל לְפָנָיו | priere | dont le mort est devant lui
+מִדְּאוֹרַיְיתָא | droit | de source toranique
+מִדְּרַבָּנַן | droit | de source rabbinique
+גְּזֵרָה | droit | décret rabbinique
+סָפֵק | droit | doute
+טָעָה | droit | il s’est trompé
+כֹּהֵן | monde | prêtre
+מְלָאכָה | chabbat | travail (interdit le chabbat)
+אָב | chabbat | père
+תּוֹלָדָה | chabbat | dérivé (d’un travail principal)
+רְשׁוּת הָרַבִּים | chabbat | le domaine public
+רְשׁוּת הַיָּחִיד | chabbat | le domaine privé
+כַּרְמְלִית | chabbat | carmelit (domaine intermédiaire)
+מָקוֹם פָּטוּר | chabbat | lieu exempt
+הוֹצָאָה | chabbat | transport (d’un domaine à l’autre)
+עֲקִירָה | chabbat | levée
+הַנָּחָה | chabbat | dépôt
+תְּחוּם | chabbat | limite (de déplacement le chabbat)
+עֵרוּב | chabbat | érouv
+אַמָּה | chabbat | coudée (mesure)
+אַרְבַּע אַמּוֹת | chabbat | quatre coudées (l’espace d’une personne)
+טֶפַח | chabbat | palme (largeur de la main)
+אֲוִיר | chabbat | espace
+כִּיס | chabbat | poche
+חָצֵר | chabbat | cour
+מִרְפֶּסֶת | chabbat | balcon
+מָבוֹי | chabbat | ruelle
+מְחִיצָה | chabbat | cloison
+זוֹרֵעַ | chabbat | il sème
+חוֹרֵשׁ | chabbat | il laboure
+קוֹצֵר | chabbat | il moissonne
+בּוֹרֵר | chabbat | il trie
+טוֹחֵן | chabbat | il moud
+לָשׁ | chabbat | il pétrit
+אוֹפֶה | chabbat | il cuit au four
+גּוֹזֵז | chabbat | il tond (la laine)
+צוֹבֵעַ | chabbat | il teint
+טוֹוֶה | chabbat | il file (la laine)
+אוֹרֵג | chabbat | il tisse
+קוֹשֵׁר | chabbat | il noue
+מַתִּיר | chabbat | il dénoue
+תּוֹפֵר | chabbat | il coud
+קוֹרֵעַ | chabbat | il déchire
+שׁוֹחֵט | chabbat | il abat (un animal)
+כּוֹתֵב | chabbat | il écrit
+מוֹחֵק | chabbat | il efface
+בּוֹנֶה | chabbat | il construit
+סוֹתֵר | chabbat | il démolit
+מְכַבֶּה | chabbat | il éteint
+מַבְעִיר | chabbat | il allume (un feu)
+מַכֶּה בַּפַּטִּישׁ | chabbat | il frappe avec le marteau (travail de finition)
+הַדְלָקָה | chabbat | allumage (d’une lampe)
+נֵר | chabbat | lampe
+שֶׁמֶן | chabbat | huile (de lampe)
+פְּתִילָה | chabbat | mèche
+כִּבּוּי | chabbat | extinction
+חֲנֻכָּה | chabbat | Hanoucca
+נֵר חֲנֻכָּה | chabbat | la lumière de Hanoucca
+בִּשּׁוּל | chabbat | cuisson
+אֲפִיָּה | chabbat | cuisson au four
+תַּבְשִׁיל | chabbat | plat cuit
+מֻקְצֶה | chabbat | ce qui est mis de côté (qu’on ne manipule pas)
+טִלְטוּל | chabbat | déplacement (d’un objet)
+שְׁבוּת | chabbat | interdit rabbinique
+שׁוֹגֵג | chabbat | involontaire
+מֵזִיד | chabbat | volontaire
+מִתְכַּוֵּן | chabbat | il a l’intention
+דָּבָר שֶׁאֵינוֹ מִתְכַּוֵּן | chabbat | un acte dont on n’a pas l’intention du résultat
+פְּסִיק רֵישֵׁיהּ | chabbat | la conséquence inévitable (« coupe-lui la tête »)
+חַטָּאת | chabbat | sacrifice d’expiation (pour une faute involontaire)
+סְקִילָה | chabbat | lapidation
+כָּרֵת | chabbat | retranchement (peine céleste)
+הַתְרָאָה | chabbat | avertissement (avant la faute)
+קִדּוּשׁ | chabbat | sanctification (récitée sur le vin)
+הַבְדָּלָה | chabbat | séparation (à la fin du chabbat)
+עֶרֶב שַׁבָּת | chabbat | la veille du chabbat
+מוֹצָאֵי שַׁבָּת | chabbat | la sortie du chabbat
+בֵּין הַשְּׁמָשׁוֹת | chabbat | le crépuscule
+לֶחֶם מִשְׁנֶה | chabbat | les deux pains (du chabbat)
+עֹנֶג | chabbat | plaisir
+סְעוּדָה | chabbat | repas
+פִּקּוּחַ נֶפֶשׁ | chabbat | sauvegarde de la vie
+סַכָּנָה | chabbat | danger
+חוֹלֶה | chabbat | malade
+יוֹלֶדֶת | chabbat | femme qui accouche
+מִילָה | chabbat | circoncision
+פֶּסַח | pessah | Pâque
+חָמֵץ | pessah | levain
+מַצָּה | pessah | pain azyme
+שְׂאוֹר | pessah | levain (pâte qui fait lever)
+בַּל יֵרָאֶה וּבַל יִמָּצֵא | pessah | qu’il ne soit ni vu ni trouvé
+בְּדִיקַת חָמֵץ | pessah | la recherche du levain
+אוֹר לְאַרְבָּעָה עָשָׂר | pessah | la nuit qui commence le 14
+לְאוֹר הַנֵּר | pessah | à la lumière de la bougie
+חוֹרִין וּסְדָקִים | pessah | trous et fissures
+בִּעוּר חָמֵץ | pessah | l’élimination du levain
+בִּיטּוּל | pessah | annulation
+בֶּצֶק | pessah | pâte
+קֶמַח | pessah | farine
+שְׂעוֹרִים | pessah | orge
+כֻּסְמִין | pessah | épeautre
+שִׁבֹּלֶת שׁוּעָל | pessah | avoine
+שִׁיפּוֹן | pessah | seigle
+קָרְבַּן פֶּסַח | pessah | l’agneau pascal
+שֶׂה | pessah | agneau
+בֵּין הָעַרְבַּיִם | pessah | entre les deux soirs (l’après-midi)
+תָּמִיד | pessah | sacrifice perpétuel
+עֲזָרָה | pessah | le parvis du Temple
+בֵּית הַמִּקְדָּשׁ | pessah | le Temple
+מִזְבֵּחַ | pessah | autel
+דָּם | pessah | sang
+זְרִיקָה | pessah | aspersion (du sang)
+אֵשׁ | pessah | feu
+צָלִי | pessah | rôti
+נָא | pessah | cru
+מְבֻשָּׁל | pessah | bouilli
+חֲבוּרָה | pessah | groupe (qui mange l’agneau ensemble)
+עֶצֶם | pessah | os
+אֲפִיקוֹמָן | pessah | ce qu’on mange après le repas
+פֶּסַח שֵׁנִי | pessah | la seconde Pâque
+דֶּרֶךְ רְחוֹקָה | pessah | un voyage lointain
+סֵדֶר | pessah | ordre
+הַגָּדָה | pessah | récit
+יְצִיאַת מִצְרַיִם | pessah | la sortie d’Égypte
+מַה נִּשְׁתַּנָּה | pessah | en quoi est-ce différent ?
+אַרְבַּע כּוֹסוֹת | pessah | les quatre coupes (de vin)
+מָרוֹר | pessah | herbes amères
+חֲזֶרֶת | pessah | laitue (herbe amère)
+חֲרוֹסֶת | pessah | ḥaroset (purée de fruits)
+הֲסָבָּה | pessah | s’accouder (en signe de liberté)
+חֵרוּת | pessah | liberté
+הַלֵּל | pessah | Hallel (psaumes de louange)
+זֵכֶר | pessah | souvenir
+יוֹם טוֹב | pessah | jour de fête
+חַג | pessah | fête
+מוֹתִיב | reponse | il oppose (une source)
+פָּרֵיךְ | reponse | il objecte
+מְתָרֵץ | reponse | il résout
+מַתְקֵיף | reponse | il objecte (avec force)
+וְהָתְנַן | reponse | mais n’avons-nous pas appris ?
+מְצִיאָה | metsia | objet trouvé
+אֲבֵדָה | metsia | objet perdu
+הֲשָׁבַת אֲבֵדָה | metsia | la restitution d’un objet perdu
+סִימָן | metsia | signe (qui identifie l’objet)
+יֵאוּשׁ | metsia | renonciation (à retrouver l’objet)
+פִּקָּדוֹן | metsia | dépôt
+שׁוֹמֵר חִנָּם | metsia | gardien gratuit (non payé)
+שׁוֹמֵר שָׂכָר | metsia | gardien payé
+שׁוֹאֵל | metsia | emprunteur (d’un objet)
+שׂוֹכֵר | metsia | locataire
+פְּשִׁיעָה | metsia | négligence
+אֹנֶס | metsia | force majeure
+גְּנֵבָה וַאֲבֵדָה | metsia | vol et perte
+הַלְוָאָה | metsia | prêt (d’argent)
+מַלְוֶה | metsia | prêteur
+לֹוֶה | metsia | emprunteur (d’argent)
+רִבִּית | metsia | intérêt
+נֶשֶׁךְ | metsia | intérêt (sur un prêt d’argent)
+תַּרְבִּית | metsia | intérêt (sur une denrée)
+אֲבַק רִבִּית | metsia | « poussière d’intérêt » (intérêt d’origine rabbinique)
+קֶרֶן | metsia | capital
+מַשְׁכּוֹן | metsia | gage (laissé en garantie)
+עֲבוֹט | metsia | gage (pris à un débiteur)
+שָׂכָר | metsia | salaire
+שְׂכִירוּת | metsia | location
+שָׂכִיר | metsia | salarié
+פּוֹעֵל | metsia | ouvrier
+בַּעַל הַבַּיִת | metsia | patron
+אֲרִיסוּת | metsia | métayage
+חוֹכֵר | metsia | locataire (d’un champ, à somme fixe)
+אוֹנָאָה | metsia | tromperie sur le prix
+מִקָּח | metsia | achat
+קִנְיָן | metsia | acquisition (acte qui transfère la propriété)
+מְשִׁיכָה | metsia | traction (acquérir en tirant à soi)
+הַגְבָּהָה | metsia | soulèvement (acquérir en soulevant)
+חֲזָקָה | metsia | possession
+כֶּסֶף | metsia | argent (monnaie)
+זָהָב | metsia | or
+מַטְבֵּעַ | metsia | pièce de monnaie
+טוֹעֵן | metsia | plaideur
+נִטְעָן | metsia | défendeur
+כּוֹפֵר | metsia | celui qui nie
+מוֹדֶה בְּמִקְצָת | metsia | qui admet une partie (de la dette)
+רְאָיָה | metsia | preuve
+עָלָיו הָרְאָיָה | metsia | c’est à lui d’apporter la preuve
+נֶאֱמָן | metsia | digne de foi
+מִגּוֹ | metsia | puisqu’il aurait pu (dire autrement)
+שְׁנַיִם אוֹחֲזִין בְּטַלִּית | metsia | deux tiennent un manteau
+אוֹחֵז | metsia | il tient
+יַחֲלוֹקוּ | metsia | ils partageront
+מִנְהַג הַמְּדִינָה | metsia | la coutume du lieu
+סַנְהֶדְרִין | sanhedrin | Sanhédrin
+בֵּית דִּין | sanhedrin | tribunal
+סַנְהֶדְרִין גְּדוֹלָה | sanhedrin | le grand Sanhédrin (soixante et onze juges)
+בֵּית דִּין שֶׁל עֶשְׂרִים וּשְׁלֹשָׁה | sanhedrin | tribunal de vingt-trois juges
+דִּינֵי מָמוֹנוֹת | sanhedrin | affaires d’argent
+דִּינֵי נְפָשׁוֹת | sanhedrin | affaires capitales
+נָשִׂיא | sanhedrin | président
+שׁוֹפֵט | sanhedrin | juge
+שׁוֹטֵר | sanhedrin | agent de justice
+מִשְׁפָּט | sanhedrin | jugement
+צֶדֶק | sanhedrin | justice
+צַדִּיק | sanhedrin | juste
+רָשָׁע | sanhedrin | méchant
+פְּסַק דִּין | sanhedrin | jugement
+גְּמַר דִּין | sanhedrin | verdict
+דְּרִישָׁה וַחֲקִירָה | sanhedrin | enquête et interrogatoire
+חֲקִירָה | sanhedrin | interrogatoire
+זָכוּת | sanhedrin | mérite
+חוֹבָה | sanhedrin | dette
+וִדּוּי | sanhedrin | confession
+עֵדִים זוֹמְמִין | sanhedrin | témoins convaincus de faux
+אֲנַן סָהֲדֵי | sanhedrin | nous sommes témoins (c’est évident pour nous)
+מִיתָה | sanhedrin | mort
+חַיָּיב מִיתָה | sanhedrin | passible de mort
+אַרְבַּע מִיתוֹת בֵּית דִּין | sanhedrin | les quatre peines capitales du tribunal
+שְׂרֵפָה | sanhedrin | crémation
+הֶרֶג | sanhedrin | décapitation
+חֶנֶק | sanhedrin | étranglement
+רוֹצֵחַ | sanhedrin | meurtrier
+מְגַדֵּף | sanhedrin | blasphémateur
+מֵסִית | sanhedrin | séducteur (qui incite à l’idolâtrie)
+נָבִיא שֶׁקֶר | sanhedrin | faux prophète
+בֵּן סוֹרֵר וּמוֹרֶה | sanhedrin | le fils rebelle et révolté
+עִיר הַנִּדַּחַת | sanhedrin | la ville séduite (idolâtre)
+נֶפֶשׁ | sanhedrin | âme
+אָדָם | sanhedrin | homme
+עוֹלָם הַזֶּה | sanhedrin | ce monde
+עוֹלָם הַבָּא | sanhedrin | le monde à venir
+תְּחִיַּית הַמֵּתִים | sanhedrin | la résurrection des morts
+מָשִׁיחַ | sanhedrin | Messie
+חֶבְלֵי מָשִׁיחַ | sanhedrin | les douleurs (de l’enfantement) du Messie
+גְּאֻלָּה | sanhedrin | rédemption
+שֻׁתָּפוּת | batra | association
+שׁוּתָּף | batra | associé
+חֲלוּקָה | batra | partage (d’un bien commun)
+הֶיזֵּק רְאִיָּה | batra | dommage de vue (être vu chez soi)
+נְכָסִים | batra | biens
+קַרְקַע | batra | terre
+מִטַּלְטְלִין | batra | biens meubles
+בַּיִת | batra | maison
+עֲלִיָּה | batra | étage
+סְפִינָה | batra | navire
+שָׁלֹשׁ שָׁנִים | batra | trois ans (de possession)
+מְחָאָה | batra | protestation
+מְכִירָה | batra | vente
+מוֹכֵר | batra | vendeur
+לוֹקֵחַ | batra | acheteur
+מִדָּה | batra | mesure
+מִשְׁקָל | batra | poids
+מֹאזְנַיִם | batra | balance
+אֵיפָה | batra | épha (mesure de volume)
+חוֹב | batra | dette
+בַּעַל חוֹב | batra | créancier
+שְׁטַר חוֹב | batra | reconnaissance de dette
+שׁוֹבֵר | batra | quittance
+שִׁעְבּוּד | batra | hypothèque
+אַחֲרָיוּת | batra | garantie
+תַּשְׁלוּמִין | batra | paiement
+יְרוּשָׁה | batra | héritage
+נַחֲלָה | batra | héritage
+יוֹרֵשׁ | batra | héritier
+מוֹרִישׁ | batra | celui qui laisse en héritage (le défunt)
+בְּכוֹר | batra | premier-né
+פִּי שְׁנַיִם | batra | part double
+צַוָּאָה | batra | testament
+מַתָּנָה | batra | don
+שְׁכִיב מְרַע | batra | moribond
+מַתְּנַת שְׁכִיב מְרַע | batra | don d’un moribond
+גֵּט | guittin | acte de divorce
+סֵפֶר כְּרִיתוּת | guittin | acte de séparation (acte de divorce)
+גֵּרוּשִׁין | guittin | divorce
+גְּרוּשָׁה | guittin | divorcée
+אִשָּׁה | guittin | femme
+בַּעַל | guittin | mari
+הַמֵּבִיא גֵּט | guittin | celui qui apporte un acte de divorce
+מְדִינַת הַיָּם | guittin | le pays d’outre-mer
+בְּפָנַי נִכְתַּב וּבְפָנַי נֶחְתַּם | guittin | devant moi il a été écrit et devant moi il a été signé
+שָׁלִיחַ | guittin | messager
+שְׁלִיחַ הוֹלָכָה | guittin | messager qui porte (l’acte)
+שְׁלִיחַ קַבָּלָה | guittin | messager qui reçoit (l’acte)
+סוֹפֵר | guittin | scribe
+לִשְׁמָהּ | guittin | pour elle (en vue d’elle)
+כְּתִיבָה | guittin | écriture
+חֲתִימָה | guittin | signature
+עֵדֵי חֲתִימָה | guittin | les témoins de la signature
+עֵדֵי מְסִירָה | guittin | les témoins de la remise (de l’acte)
+מְסִירָה | guittin | remise
+זְמַן | guittin | date
+שְׁטָר | guittin | acte écrit
+תִּקּוּן הָעוֹלָם | guittin | la bonne marche du monde (de la société)
+מִפְּנֵי דַּרְכֵי שָׁלוֹם | guittin | pour les voies de la paix
+שָׁלוֹם | guittin | paix
+עֲגוּנָה | guittin | femme « enchaînée » (dont le mari a disparu)
+שִׁחְרוּר | guittin | affranchissement
+תְּנַאי | guittin | condition
+עַל מְנָת | guittin | à condition que
+הֲרֵי זֶה גִּטֵּךְ | guittin | voici ton acte de divorce
+הֲרֵי אַתְּ מֻתֶּרֶת לְכָל אָדָם | guittin | tu es permise à tout homme
+עֶרְוַת דָּבָר | guittin | chose honteuse (motif du divorce)
+גֵּט מְעֻשֶּׂה | guittin | acte de divorce donné sous contrainte
+קִדּוּשִׁין | guittin | fiançailles
+כְּתוּבָּה | ketoubot | contrat de mariage
+תּוֹסֶפֶת כְּתוּבָּה | ketoubot | supplément à la ketouba
+מָאתַיִם | ketoubot | deux cents (zouz)
+מָנֶה | ketoubot | maneh (cent zouz)
+מֹהַר | ketoubot | prix de la fiancée
+נְדוּנְיָה | ketoubot | dot (apportée par la femme)
+נִכְסֵי מְלוֹג | ketoubot | biens « de plume » (dont le mari a l’usufruit)
+נִכְסֵי צֹאן בַּרְזֶל | ketoubot | biens « de fer » (dont le mari garantit la valeur)
+אוֹכֵל פֵּרוֹת | ketoubot | usufruitier (qui mange les fruits)
+מְזוֹנוֹת | ketoubot | nourriture
+כְּסוּת | ketoubot | vêtement
+עוֹנָה | ketoubot | devoir conjugal
+מַעֲשֵׂה יָדֶיהָ | ketoubot | le travail de ses mains
+מוֹרֶדֶת | ketoubot | épouse rebelle (qui refuse son mari)
+בְּתוּלָה | ketoubot | vierge
+אַלְמָנָה | ketoubot | veuve
+בְּתוּלִים | ketoubot | virginité
+טַעֲנַת בְּתוּלִים | ketoubot | accusation de non-virginité
+מוֹצִיא שֵׁם רָע | ketoubot | celui qui lance une mauvaise réputation
+אֵשֶׁת אִישׁ | ketoubot | femme mariée
+אֲרוּסָה | ketoubot | fiancée (mariage conclu, non encore consommé)
+נְשׂוּאָה | ketoubot | mariée (mariage accompli)
+נִשּׂוּאִין | ketoubot | mariage
+חֻפָּה | ketoubot | dais nuptial
+כַּלָּה | ketoubot | mariée
+שֶׁבַע בְּרָכוֹת | ketoubot | les sept bénédictions (du mariage)
+קְטַנָּה | ketoubot | mineure
+נַעֲרָה | ketoubot | jeune fille (de douze ans à douze ans et demi)
+בּוֹגֶרֶת | ketoubot | majeure (après douze ans et demi)
+אֲנוּסָה | ketoubot | jeune fille violentée
+מְפֻתָּה | ketoubot | jeune fille séduite
+בֹּשֶׁת | ketoubot | honte
+פְּגָם | ketoubot | dépréciation
+יוֹם הַכִּפּוּרִים | yoma | Yom Kippour
+כַּפָּרָה | yoma | expiation
+כֹּהֵן גָּדוֹל | yoma | grand prêtre
+תְּשׁוּבָה | yoma | repentir
+סְלִיחָה | yoma | pardon (accordé par Dieu)
+מְחִילָה | yoma | pardon
+חֵטְא | yoma | faute
+עָוֹן | yoma | faute délibérée
+פֶּשַׁע | yoma | révolte
+עִנּוּי | yoma | mortification
+שָׂעִיר לַעֲזָאזֵל | yoma | le bouc émissaire
+גּוֹרָל | yoma | sort
+קֹדֶשׁ הַקָּדָשִׁים | yoma | le Saint des Saints
+פָּרֹכֶת | yoma | rideau (du Saint des Saints)
+קְטֹרֶת | yoma | encens
+מַחְתָּה | yoma | brasero
+אֶבֶן שְׁתִיָּה | yoma | la pierre de fondation
+אָרוֹן | yoma | arche
+הֵיכָל | yoma | sanctuaire
+עֲבוֹדָה | yoma | service (du Temple)
+טְבִילָה | yoma | immersion (dans le bain rituel)
+בִּגְדֵי לָבָן | yoma | les habits blancs (du service du jour)
+הַשֵּׁם הַמְפֹרָשׁ | yoma | le Nom explicite
+לְשׁוֹן שֶׁל זְהוֹרִית | yoma | fil de laine écarlate
+תַּעֲנִית | taanit | jeûne
+צוֹם | taanit | jeûne
+תַּעֲנִית צִבּוּר | taanit | jeûne public
+גֶּשֶׁם | taanit | pluie
+מָטָר | taanit | pluie (bienfaisante)
+יוֹרֶה | taanit | la première pluie (d’automne)
+מַלְקוֹשׁ | taanit | la dernière pluie (de printemps)
+עֲצִירַת גְּשָׁמִים | taanit | l’arrêt des pluies (sécheresse)
+טַל | taanit | rosée
+גְּבוּרוֹת גְּשָׁמִים | taanit | la puissance (de Dieu) sur la pluie
+שְׁאֵלָה | taanit | demande (de la pluie, dans la prière)
+שׁוֹפָר | taanit | chofar
+תְּקִיעָה | taanit | sonnerie longue (du chofar)
+תְּרוּעָה | taanit | sonnerie courte (du chofar)
+אֵפֶר | taanit | cendre
+תֵּבָה | taanit | coffre
+שִׁבְעָה עָשָׂר בְּתַמּוּז | taanit | le dix-sept de Tamouz
+תִּשְׁעָה בְּאָב | taanit | le neuf d’Av
+חֻרְבָּן | taanit | destruction (du Temple)
+מִשֶּׁנִּכְנַס אָב מְמַעֲטִין בְּשִׂמְחָה | taanit | dès que commence Av, on diminue la joie
+חֲמִשָּׁה עָשָׂר בְּאָב | taanit | le quinze d’Av
+מַעֲמָד | taanit | délégation (des représentants du peuple au Temple)
+מִשְׁמָר | taanit | tour de service (des prêtres)
+חַג הַסֻּכּוֹת | soukka | la fête des Cabanes (Souccot)
+סֻכָּה | soukka | cabane
+סְכָךְ | soukka | toit de feuillage (de la soucca)
+דֹּפֶן | soukka | paroi (de la soucca)
+שְׁלֹשָׁה דְּפָנוֹת | soukka | trois parois
+עֲשָׂרָה טְפָחִים | soukka | dix largeurs de main (hauteur minimale)
+עֶשְׂרִים אַמָּה | soukka | vingt coudées (hauteur maximale)
+חַמָּה | soukka | soleil
+צֵל | soukka | ombre
+דִּירַת קֶבַע | soukka | habitation stable
+דִּירַת עֲרַאי | soukka | habitation passagère
+תֵּשְׁבוּ כְּעֵין תָּדוּרוּ | soukka | vous habiterez comme vous demeurez
+הַמִּצְטַעֵר פָּטוּר מִן הַסֻּכָּה | soukka | celui qui souffre est dispensé de la soucca
+עוֹסֵק בְּמִצְוָה פָּטוּר מִן הַמִּצְוָה | soukka | celui qui s’occupe d’un commandement est dispensé d’un autre
+אֲכִילַת עֲרַאי | soukka | repas occasionnel (en-cas)
+שֻׁלְחָן | soukka | table
+עֲנָנֵי כָּבוֹד | soukka | nuées de gloire
+אַרְבָּעָה מִינִים | soukka | les quatre espèces
+לוּלָב | soukka | loulav (palme)
+אֶתְרוֹג | soukka | étrog (cédrat)
+הֲדַס | soukka | myrte
+עֲרָבָה | soukka | saule (branche de)
+כַּפּוֹת תְּמָרִים | soukka | branches de palmiers
+פְּרִי עֵץ הָדָר | soukka | fruit de l’arbre magnifique
+יָבֵשׁ | soukka | sec
+גָּזוּל | soukka | volé
+נִקְטַם | soukka | coupé (au bout)
+נַעֲנוּעַ | soukka | agitation (du loulav)
+הַקָּפָה | soukka | tour (de l’autel)
+נִסּוּךְ הַמַּיִם | soukka | libation de l’eau
+שִׂמְחַת בֵּית הַשּׁוֹאֵבָה | soukka | joie de la maison de puisage (de l’eau)
+חָלִיל | soukka | flûte
+שְׁמִינִי עֲצֶרֶת | soukka | huitième jour de clôture
+אַרְבָּעָה אָבוֹת נְזִיקִין | kama | les quatre pères de dommages
+נְזִיקִין | kama | dommages (au sens du droit)
+מַזִּיק | kama | celui qui abîme le bien d’autrui
+הַנִּזָּק | kama | la victime (qui subit le dommage)
+מַבְעֶה | kama | dévorant (le dégât causé en mangeant)
+הֶבְעֵר | kama | feu (le dommage du feu)
+שֵׁן וָרֶגֶל | kama | la dent et le pied (dégâts de l’animal)
+תָּם | kama | bœuf inoffensif (qui n’a pas l’habitude de donner des coups)
+מוּעָד | kama | bœuf averti (qui a l’habitude de donner des coups)
+נֶזֶק שָׁלֵם | kama | dommage entier
+חֲצִי נֶזֶק | kama | demi-dommage
+שׁוֹר הַנִּסְקָל | kama | bœuf qu’on lapide
+כֹּפֶר | kama | rançon (que le maître paie)
+שְׁלֹשִׁים שֶׁקֶל | kama | trente sicles (prix d’un esclave tué)
+אָדָם מוּעָד לְעוֹלָם | kama | l’homme est toujours averti
+תַּשְׁלוּמֵי כֶפֶל | kama | paiement du double
+אַרְבָּעָה וַחֲמִשָּׁה | kama | quatre et cinq (le voleur qui égorge ou vend)
+טָבַח | kama | il a égorgé
+גַּזְלָן | kama | brigand (qui prend de force)
+גְּזֵלָה | kama | bien volé par la force
+חֹמֶשׁ | kama | cinquième (ajouté à la restitution)
+חוֹבֵל | kama | celui qui blesse
+חֲמִשָּׁה דְּבָרִים | kama | cinq chefs d’indemnité
+צַעַר | kama | douleur (indemnité de douleur)
+רִפּוּי | kama | soins (frais de guérison)
+שִׁבְתּוֹ | kama | son interruption de travail (perte de revenus)
+עַיִן תַּחַת עַיִן | kama | œil pour œil
+פֶּצַע | kama | plaie (blessure)
+כְּוִיָּה | kama | brûlure
+חַבּוּרָה תַּחַת חַבּוּרָה | kama | meurtrissure pour meurtrissure
+רֹאשׁ הַשָּׁנָה | rosh | Roch Hachana (le nouvel an)
+אַרְבָּעָה רָאשֵׁי שָׁנִים | rosh | les quatre débuts d’année
+רֹאשׁ חֹדֶשׁ | rosh | début du mois
+עֵדֵי הַחֹדֶשׁ | rosh | témoins de la nouvelle lune
+קִדּוּשׁ הַחֹדֶשׁ | rosh | sanctification du mois
+צוּרוֹת הַלְּבָנָה | rosh | figures de la lune
+מַשּׂוּאוֹת | rosh | feux de signalisation
+הַר הַמִּשְׁחָה | rosh | le mont des Oliviers
+בֵּית יַעְזֵק | rosh | Beit Yaʿzeq (lieu de réunion du tribunal)
+שׁוֹפָר שֶׁל יָעֵל | rosh | chofar de bouquetin
+שׁוֹפָר כָּפוּף | rosh | chofar recourbé
+חֲצוֹצְרוֹת | rosh | trompettes
+שְׁבָרִים | rosh | chevarim (sons brisés)
+יְבָבָה | rosh | sanglot (sonnerie du chofar)
+תְּקִיעָה תְּרוּעָה תְּקִיעָה | rosh | tekia, teroua, tekia (la série de sonneries)
+מַלְכֻיּוֹת זִכְרוֹנוֹת וְשׁוֹפָרוֹת | rosh | royautés, souvenirs et sonneries
+יוֹם תְּרוּעָה | rosh | jour de sonnerie
+זִכְרוֹן תְּרוּעָה | rosh | commémoration de sonneries
+כִּבְנֵי מָרוֹן | rosh | comme les fils de Maron
+שְׁלֹשָׁה סְפָרִים | rosh | trois livres
+בֵּינוֹנִים | rosh | les moyens (ni tout à fait justes ni tout à fait méchants)
+עֲקֵדַת יִצְחָק | rosh | ligature d’Isaac
+שְׁמִטָּה | rosh | année sabbatique
+יוֹבֵל | rosh | jubilé
+תִּשְׁרֵי | rosh | Tichri (mois)
+אֱלוּל | rosh | Elloul (mois)
+נִיסָן | rosh | Nissan (mois)
+מַעְשַׂר בְּהֵמָה | rosh | dîme du bétail
+יוֹצֵא יְדֵי חוֹבָתוֹ | rosh | il s’est acquitté de son obligation
+כִּוֵּן לִבּוֹ | rosh | il a dirigé son cœur (avec l’intention voulue)
+תְּפִלַּת מוּסָף | rosh | prière additionnelle
+תִּקֵּן רַבָּן יוֹחָנָן בֶּן זַכַּאי | rosh | Rabban Yoḥanan ben Zakkaï a institué
+מוֹעֵד קָטָן | moed | Moed Katan (« petite fête »)
+חֹל הַמּוֹעֵד | moed | jours intermédiaires de la fête
+צָרְכֵי הַמּוֹעֵד | moed | besoins de la fête
+דָּבָר הָאָבֵד | moed | chose qui se perdrait (perte à éviter)
+מְלֶאכֶת אֻמָּן | moed | travail d’artisan
+בֵּית הַשְּׁלָחִין | moed | champ irrigué artificiellement
+אֵין נוֹשְׂאִין נָשִׁים בַּמּוֹעֵד | moed | on ne se marie pas pendant les jours intermédiaires
+אֵין מְעָרְבִין שִׂמְחָה בְּשִׂמְחָה | moed | on ne mêle pas une joie à une autre joie
+אֲבֵלוּת | moed | deuil
+נִחוּם אֲבֵלִים | moed | consolation des endeuillés
+סְעוּדַת הַבְרָאָה | moed | repas de consolation
+שְׁלֹשִׁים | moed | les trente jours (de deuil)
+גִּלּוּחַ | moed | rasage
+הַבָּא מִמְּדִינַת הַיָּם | moed | celui qui vient d’outre-mer
+קְרִיעָה | moed | déchirure (du vêtement, en signe de deuil)
+נְעִילַת הַסַּנְדָּל | moed | le fait de se chausser
+שְׁמוּעָה קְרוֹבָה | moed | nouvelle récente (d’un décès)
+הֶסְפֵּד | moed | éloge funèbre
+קִינָה | moed | complainte (chant de deuil)
+נִדּוּי | moed | mise au ban
+חֵרֶם | moed | anathème
+חַיֵּי בְּנֵי וּמְזוֹנֵי | moed | vie, enfants et subsistance
+מַזָּלָא | moed | sort
+יְבָמוֹת | yevamot | Yevamot (« belles-sœurs »)
+יִבּוּם | yevamot | mariage avec la veuve du frère (lévirat)
+יָבָם | yevamot | beau-frère (frère du mari mort)
+יְבָמָה | yevamot | veuve du frère (belle-sœur)
+חֲלִיצָה | yevamot | cérémonie de déchaussage (qui délie la veuve)
+בֵּית חֲלוּץ הַנָּעַל | yevamot | maison de celui qui a été déchaussé
+יָקוּם עַל שֵׁם אָחִיו | yevamot | il se lèvera au nom de son frère
+צָרָה | yevamot | coépouse (rivale)
+חֲמֵשׁ עֶשְׂרֵה נָשִׁים | yevamot | quinze femmes
+עֶרְוָה | yevamot | union interdite
+לֹא נִמְנְעוּ בֵּית שַׁמַּאי מִלִּשָּׂא נָשִׁים מִבֵּית הִלֵּל | yevamot | Beit Chammaï ne se sont pas abstenus d’épouser des femmes de Beit Hillel
+לֹא תִּתְגּוֹדְדוּ | yevamot | ne vous faites pas d’incisions
+פְּרִיָּה וּרְבִיָּה | yevamot | croissez et multipliez-vous
+מַמְזֵר | yevamot | enfant d’une union interdite (mamzer)
+מֵיאוּן | yevamot | refus (d’une jeune fille mariée avant sa majorité)
+עֵד אֶחָד נֶאֱמָן | yevamot | un seul témoin est cru
+סָרִיס | yevamot | eunuque
+גֵּר | yevamot | converti (prosélyte)
+גִּיּוּר | yevamot | conversion
+מִילָה וּטְבִילָה | yevamot | circoncision et immersion
+קַבָּלַת עֹל מִצְוֹת | yevamot | acceptation du joug des commandements
+קָא | verbe | marque l’action en cours ou l’insistance (« il est en train de dire »)
+מָצֵי | verbe | il peut
+נִיחָא | verbe | ça va
+אַקְשִׁי | verbe | il a objecté
+רָמֵי | verbe | il oppose (un texte à un autre)
+שָׁרֵי | verbe | il permet
+אָסַר | verbe | il a interdit
+עָיֵיל | verbe | il entre
+מְטָא | verbe | il est arrivé
+שְׁבַק | verbe | il a laissé
+שְׁדָא | verbe | il a jeté
+נְקַט | verbe | il a tenu
+פְּלִיג | verbe | il diverge
+אִיתְמַר | verbe | il a été dit
+סָבַר | verbe | il pense
+אַיְיתֵי | verbe | il a apporté
+אַפֵּיק | verbe | il a sorti
+קָם | verbe | il s’est levé
+תְּפַס | verbe | il a saisi
+אַחְזֵי | verbe | il a montré
+שְׁאֵיל | verbe | il a demandé (une question)
+קְבַע | verbe | il a fixé
+חֲשִׁיב | verbe | il compte
+צָרִיךְ | verbe | il faut
+פָּטַר | verbe | il a exempté
+אוֹדִי | verbe | il a reconnu
+תְּבַע | verbe | il a réclamé (une dette)
+מְחַל | verbe | il a pardonné
+נָתַן | verbe | il a donné
+גָּנַב | verbe | il a volé
+גָּזַל | verbe | il a pris de force
+קָרַב | verbe | il s’est approché
+חָלַק | verbe | il a partagé
+דָּחֵי | verbe | il repousse
+סַיֵּיעַ | verbe | il a soutenu
+לָמַד | verbe | il a appris
+הוֹרָה | verbe | il a enseigné la règle
+הִתִּיר | verbe | il a rendu permis
+טִהֵר | verbe | il a rendu pur
+זָכָה | verbe | il a gagné
+קָנָה | verbe | il a acquis
+הִקְנָה | verbe | il a transféré la propriété
+שָׁמַר | verbe | il a gardé
+כָּתַב | verbe | il a écrit
+הָלַךְ | verbe | il est allé
+בָּא | verbe | il est venu
+יָצָא | verbe | il est sorti
+נִכְנַס | verbe | il est entré
+עָמַד | verbe | il s’est tenu debout
+יָשַׁב | verbe | il s’est assis
+שָׁאַל | verbe | il a demandé
+הֵשִׁיב | verbe | il a répondu
+הוֹסִיף | verbe | il a ajouté
+הִתְחִיל | verbe | il a commencé
+גָּמַר | verbe | il a terminé
+שָׁתָה | verbe | il a bu
+לָבַשׁ | verbe | il a porté (un vêtement)
+נָשָׂא | verbe | il a porté
+עָשָׂה | verbe | il a fait
+הָיָה | verbe | il a été
+רָאָה | verbe | il a vu
+הֵבִיא | verbe | il a apporté
+קִיֵּים | verbe | il a accompli
+בִּטֵּל | verbe | il a annulé
+מִיבָּעֵי לֵיהּ | verbe | il aurait dû dire
+תַּלְמִידָא | monde | disciple
+עַנְיָא | monde | pauvre
+עַתִּירָא | monde | riche
+מַלְכָּא | monde | roi
+סָהֲדָא | monde | témoin
+נָשֵׁי | monde | les femmes
+אַרְמַלְתָּא | monde | veuve
+יְתוֹמָא | monde | orphelin
+עַמָּא | monde | peuple
+נָכְרִי | monde | non-juif
+גּוֹי | monde | non-juif
+שְׁלִיחָא | monde | envoyé
+צַפְרָא | monde | le matin
+רַמְשָׁא | monde | le soir
+יַרְחָא | monde | mois
+שִׁבְתָּא | monde | semaine
+זִמְנָא | monde | fois
+עִדָּנָא | monde | période
+שַׁעְתָּא | monde | heure
+שְׁמַיָּא | monde | le ciel
+קוּדְשָׁא בְּרִיךְ הוּא | monde | le Saint, béni soit-Il
+שְׁכִינְתָּא | monde | la Présence divine
+אוֹרַיְיתָא | monde | la Torah
+בֵּי כְנִישְׁתָּא | monde | synagogue
+בֵּי מִדְרָשָׁא | monde | maison d’étude
+דִּינָא | droit | jugement
+בֵּי דִינָא | droit | tribunal
+שִׁעְבּוּדָא | droit | hypothèque
+אַגְרָא | droit | salaire
+פִּסְקָא | droit | décision tranchée
+תֵּירוּצָא | droit | solution
+פִּירְכָא | droit | réfutation
+שְׁמַעְתָּא | droit | enseignement
+הִלְכְתָא | droit | la règle pratique
+עוֹבָדָא | droit | fait
+לִישָּׁנָא | droit | formule
+אֶצְבְּעָא | quotidien | doigt
+כַּרְסָא | quotidien | ventre
+שִׁנָּא | quotidien | dent
+שַׂעֲרָא | quotidien | cheveu
+נַפְשָׁא | quotidien | âme
+רוּחָא | quotidien | esprit
+עַרְסָא | quotidien | lit
+כּוּרְסְיָא | quotidien | chaise
+פָּתוֹרָא | quotidien | table
+סִפְלָא | quotidien | bassine
+תַּנּוּרָא | quotidien | four
+נוּרָא | quotidien | feu
+קִיטְמָא | quotidien | cendre
+שְׁרָגָא | quotidien | lampe
+סְפִינְתָּא | quotidien | bateau
+טוּרָא | quotidien | montagne
+יַמָּא | quotidien | mer
+שִׁמְשָׁא | quotidien | astre du jour
+סִיהֲרָא | quotidien | lune
+כּוֹכְבָא | quotidien | étoile
+עַפְרָא | quotidien | poussière
+אַבְנָא | quotidien | pierre
+אִימְּרָא | quotidien | agneau
+עִיזָּא | quotidien | chèvre
+חַיְיתָא | quotidien | bête
+צִיפֹּרָא | quotidien | oiseau
+תַּרְנְגוֹלָא | quotidien | coq
+דֻּבָּא | quotidien | ours
+נַחְתּוֹמָא | quotidien | boulanger
+אֻמָּנָא | quotidien | artisan
+נַגָּרָא | quotidien | menuisier
+טַבָּחָא | quotidien | boucher
+גַּרְדִּיָּא | quotidien | tisserand
+אָסְיָא | quotidien | médecin
+אֲנָא | connecteur | moi
+אֲנַן | connecteur | nous
+אַתְּ | connecteur | toi
+הוּא | connecteur | lui
+הִיא | connecteur | elle
+אִינְהוּ | connecteur | eux
+הָנְהוּ | connecteur | ces (personnes ou choses-là)
+הַיְינוּ | connecteur | c’est-à-dire
+מַנּוּ | connecteur | qui est-ce ?
+לֵיהּ | connecteur | à lui
+לַהּ | connecteur | à elle
+לַן | connecteur | à nous
+לְהוּ | connecteur | à eux
+מִינֵּיהּ | connecteur | de lui
+בֵּיהּ | connecteur | en lui
+בְּהוּ | connecteur | en eux
+קַמֵּיהּ | connecteur | devant lui
+כְּוָותֵיהּ | connecteur | comme lui
+דִּידֵיהּ | connecteur | le sien
+דִּידִי | connecteur | le mien
+גַּבֵּי | connecteur | à propos de
+בָּתַר | connecteur | après
+בַּהֲדֵי | connecteur | avec
+אִיפְּכָא | connecteur | inversement
+אַלְמָא | connecteur | il en résulte donc que
+מִיהוּ | connecteur | toutefois
+מִיהָא | connecteur | en tout cas
+תּוּב | connecteur | encore
+אֲחֵרִינָא | connecteur | un autre
+כְּדֵי | connecteur | afin de
+הוֹאִיל | connecteur | attendu que
+כֵּיוָן | connecteur | du moment que
+מִשּׁוּם | connecteur | à cause de
+אִם כֵּן | connecteur | s’il en est ainsi
+אַף עַל פִּי | connecteur | bien que
+לְפִיכָךְ | connecteur | c’est pourquoi
+אֶלָּא אִם כֵּן | connecteur | sauf si
+בִּלְבַד | connecteur | seulement
+חוּץ מִן | connecteur | sauf
+לְעוֹלָם | connecteur | toujours
+לָאו | connecteur | non
+כֵּן | connecteur | ainsi
+אֵין | connecteur | oui
+מָה | connecteur | quoi
+לָמָּה | connecteur | pourquoi
+הֵיכָא | connecteur | où
+אֵימַת | connecteur | quand
+כַּמָּה | connecteur | combien
+בֵּין | connecteur | entre
+כָּל | connecteur | tout
+כּוּלָּהּ | connecteur | en entier
+מִקְצָת | connecteur | une partie
+יוֹתֵר | connecteur | plus
+פָּחוֹת | connecteur | moins
+טוּבָא | connecteur | en abondance
+כִּדְאִיתָא | connecteur | comme il se doit
+עַל כָּרְחָךְ | connecteur | de force
+כִּי הֵיכִי דְּ־ | connecteur | pour que
+תָּא שְׁמַע | raisonnement | viens entendre (voici une preuve)
+הָכִי נַמִּי | raisonnement | c’est bien ainsi
+כּוּזָא | quotidien | cruche
+דַּנָּא | quotidien | jarre
+חַצְבָּא | quotidien | cruche d’argile
+קַנְקַנָּא | quotidien | jarre à vin
+סַלָּא | quotidien | panier
+כִּיסָא | quotidien | bourse
+מַנְעוּלָא | quotidien | serrure
+פִּיתְחָא | quotidien | entrée
+דַּרְגָּא | quotidien | marche
+מִגְדָּלָא | quotidien | tour
+גִּישְׁרָא | quotidien | pont
+אִדְרָא | quotidien | aire de battage
+סוּדָרָא | quotidien | foulard
+גְּלִימָא | quotidien | manteau
+חָלוּקָא | quotidien | tunique
+מְסָאנָא | quotidien | chaussure
+חוּטָא | quotidien | fil
+מַחַטָא | quotidien | aiguille
+דּוּבְשָׁא | quotidien | miel
+בִּצְלָא | quotidien | oignon
+שׁוּמָא | quotidien | ail
+אֲגוֹזָא | quotidien | noix
+תְּאֵנְתָּא | quotidien | figue
+עִנְבָּא | quotidien | raisin
+רִימּוֹנָא | quotidien | grenade
+חוֹמְצָא | quotidien | vinaigre
+תּוֹרָא | quotidien | bœuf
+עֶגְלָא | quotidien | veau
+גַּדְיָא | quotidien | chevreau
+סוּסְיָא | quotidien | cheval
+אַרְנְבָא | quotidien | lièvre
+חִוְיָא | quotidien | serpent
+עַקְרַבָּא | quotidien | scorpion
+נִשְׁרָא | quotidien | aigle
+פִּילָא | quotidien | éléphant
+צַבָּעָא | quotidien | teinturier
+סַנְדְּלָרָא | quotidien | cordonnier
+חַיָּיטָא | quotidien | tailleur
+נַפָּחָא | quotidien | forgeron
+דַּיָּיגָא | quotidien | pêcheur
+רְעִיָּא | quotidien | berger
+בַּלָּנָא | quotidien | baigneur
+מָחָר | monde | demain
+אֶתְמוֹל | monde | hier
+אִמָּא | monde | mère
+אַחְתָּא | monde | sœur
+חֲתַנָּא | monde | gendre
+כַּלְתָּא | monde | belle-fille
+בַּר נָשׁ | monde | un homme
+בְּנֵי נָשָׁא | monde | les gens
+דַּרְדְּקֵי | monde | enfants
+רַחֲמָנָא | monde | le Miséricordieux (Dieu
+אֱלָהָא | monde | Dieu
+מַלְאָכָא | monde | ange
+שָׂטָנָא | monde | l’accusateur
+עָלְמָא דְאָתֵי | monde | le monde à venir
+שְׁלָמָא | monde | paix
+דַּעְתָּא | monde | esprit
+חִידּוּשָׁא | monde | nouveauté
+פִּלְפּוּלָא | monde | discussion serrée
+מַעֲלִיוּתָא | monde | supériorité
+חֲסִירוּתָא | monde | manque
+שִׁיעוּרָא | droit | mesure
+כַּזַּיִת | droit | gros comme une olive
+כַּבֵּיצָה | droit | gros comme un œuf
+קַב | droit | kav (mesure de volume)
+סְאָה | droit | séa (mesure de volume)
+לוֹג | droit | log (mesure de liquide)
+זְרָעִים | zeraim | Zeraïm (« semences »)
+אֶרֶץ יִשְׂרָאֵל | zeraim | la Terre d’Israël
+חוּצָה לָאָרֶץ | zeraim | hors de la Terre (la diaspora)
+גָּלִיל | zeraim | la Galilée
+יְהוּדָה | zeraim | la Judée
+יַרְדֵּן | zeraim | le Jourdain
+שִׁבְעַת הַמִּינִים | zeraim | les sept espèces
+בִּכּוּרִים | zeraim | premières récoltes (offertes au Temple)
+תְּרוּמָה | zeraim | prélèvement (pour le prêtre)
+מַעֲשֵׂר רִאשׁוֹן | zeraim | première dîme
+מַעֲשֵׂר שֵׁנִי | zeraim | seconde dîme
+מַעֲשֵׂר עָנִי | zeraim | dîme du pauvre
+תְּרוּמַת מַעֲשֵׂר | zeraim | prélèvement sur la dîme
+טֶבֶל | zeraim | récolte non encore prélevée
+הַפְרָשָׁה | zeraim | le fait de mettre à part (les prélèvements)
+דְּמַאי | zeraim | produit douteux
+חַלָּה | zeraim | part de pâte (pour le prêtre)
+מַתְּנוֹת כְּהֻנָּה | zeraim | dons du prêtre
+פֵּאָה | zeraim | coin du champ (laissé aux pauvres)
+לֶקֶט | zeraim | épis tombés
+שִׁכְחָה | zeraim | gerbe oubliée
+עוֹלֵלוֹת | zeraim | grappillons
+פֶּרֶט | zeraim | grains tombés de la vigne
+מַתְּנוֹת עֲנִיִּים | zeraim | dons aux pauvres
+הַגֵּר לַיָּתוֹם וְלָאַלְמָנָה | zeraim | à l’étranger, à l’orphelin et à la veuve
+עָרְלָה | zeraim | fruits des trois premières années (interdits)
+רְבָעִי | zeraim | fruits de la quatrième année
+כִּלְאַיִם | zeraim | mélanges interdits
+שַׁעַטְנֵז | zeraim | mélange de laine et de lin
+שְׁבִיעִית | zeraim | septième année
+שְׁמִטַּת כְּסָפִים | zeraim | annulation des dettes
+פְּרוֹזְבּוּל | zeraim | prozboul (acte qui sauve les dettes de l’annulation)
+שְׂדֵה בַּעַל | zeraim | champ qui boit l’eau de pluie (sans arrosage)
+עֹמֶר | zeraim | omer (gerbe offerte)
+סְפִירַת הָעֹמֶר | zeraim | le compte de l’omer
+חָדָשׁ | zeraim | nouvelle récolte (de céréales)
+חַג הַשָּׁבוּעוֹת | zeraim | fête des semaines (Chavouot)
+שְׁתֵּי הַלֶּחֶם | zeraim | les deux pains
+זֶרַע | zeraim | semence
+שָׂדֶה | zeraim | champ
+כֶּרֶם | zeraim | vigne
+גִּנָּה | zeraim | jardin
+עֲרוּגָה | zeraim | planche de jardin
+גֶּפֶן | zeraim | vigne (la plante)
+זַיִת | zeraim | olivier
+תְּאֵנָה | zeraim | figuier
+רִמּוֹן | zeraim | grenadier
+שִׁקְמָה | zeraim | sycomore
+דָּגָן | zeraim | céréale
+תִּירוֹשׁ | zeraim | vin nouveau
+יִצְהָר | zeraim | huile fraîche
+תְּבוּאָה | zeraim | récolte
+קָמָה | zeraim | blé sur pied
+יָרָק | zeraim | légume
+קִטְנִית | zeraim | légumineuse
+גָּדִישׁ | zeraim | meule de gerbes
+אֲלֻמָּה | zeraim | gerbe
+חָרִישׁ | zeraim | labour
+קָצִיר | zeraim | moisson
+בָּצִיר | zeraim | vendange
+בּוֹצֵר | zeraim | vendangeur
+קוֹטֵף | zeraim | cueilleur
+זוֹמֵר | zeraim | celui qui taille la vigne
+מְנַכֵּשׁ | zeraim | celui qui sarcle
+הַשְׁקָאָה | zeraim | arrosage
+גֹּרֶן | zeraim | aire de battage
+יֶקֶב | zeraim | cuve du pressoir
+גַּת | zeraim | pressoir à vin
+בֵּית הַבַּד | zeraim | pressoir à huile
+מַחֲרֵשָׁה | zeraim | charrue
+עֹל | zeraim | joug
+צֶמֶד | zeraim | paire (de bœufs)
+מַגָּל | zeraim | faucille
+מַעְדֵּר | zeraim | houe
+לֵוִי | zeraim | Lévite
+עָנִי | zeraim | pauvre
+זָר | zeraim | non-prêtre
+הֶקְדֵּשׁ | zeraim | bien consacré (au Temple)
+וִדּוּי מַעֲשֵׂר | zeraim | déclaration de la dîme
+עֲבוֹדָה זָרָה | avodazara | Avoda Zara (l’idolâtrie)
+עֲבוֹדַת כּוֹכָבִים | avodazara | culte des astres (l’idolâtrie)
+עוֹבֵד כּוֹכָבִים | avodazara | adorateur des astres (l’idolâtre)
+אֱלִיל | avodazara | idole
+פֶּסֶל | avodazara | image taillée
+תְּמוּנָה | avodazara | image
+מַסֵּכָה | avodazara | statue fondue
+גִּלּוּלִים | avodazara | idoles (mot méprisant)
+אֲשֵׁרָה | avodazara | arbre sacré (de l’idolâtrie)
+מַצֵּבָה | avodazara | stèle (de culte)
+הַזּוֹבֵחַ | avodazara | celui qui sacrifie (à une idole)
+הַמְקַטֵּר | avodazara | celui qui brûle de l’encens (à une idole)
+הַמְנַסֵּךְ | avodazara | celui qui verse une libation (à une idole)
+הַמִּשְׁתַּחֲוֶה | avodazara | celui qui se prosterne (devant une idole)
+יֵין נֶסֶךְ | avodazara | vin de libation (pour une idole)
+סְתַם יֵינָם | avodazara | le vin ordinaire des non-juifs
+אִסּוּר הֲנָאָה | avodazara | interdit de tirer profit
+בִּטּוּל עֲבוֹדָה זָרָה | avodazara | annulation d’une idole
+אֵיד | avodazara | fête idolâtre
+לִפְנֵי אֵידֵיהֶן | avodazara | avant leurs fêtes
+לָשֵׂאת וְלָתֵת | avodazara | faire du commerce
+קַלָּנְדָּא | avodazara | Calendes (fête romaine)
+יוֹם גְּנוּסְיָא | avodazara | anniversaire (des rois)
+לִפְנֵי עִוֵּר | avodazara | devant l’aveugle
+מַרְאִית הָעַיִן | avodazara | apparence (faire croire à une faute)
+חֻקּוֹת הַגּוֹי | avodazara | les coutumes des nations
+דַּרְכֵי הָאֱמוֹרִי | avodazara | les usages de l’Amorite (superstitions)
+שֶׁבַע מִצְווֹת בְּנֵי נֹחַ | avodazara | les sept commandements des fils de Noé
+גֵּר תּוֹשָׁב | avodazara | résident étranger (qui a renoncé à l’idolâtrie)
+יֵהָרֵג וְאַל יַעֲבֹר | avodazara | qu’il se laisse tuer plutôt que de transgresser
+גִּלּוּי עֲרָיוֹת | avodazara | relations interdites (mot à mot : « découvrir la nudité »)
+שְׁפִיכוּת דָּמִים | avodazara | effusion de sang (meurtre)
+מוֹלֶךְ | avodazara | Molekh (idole)
+פְּעוֹר | avodazara | Pe’or (idole)
+אוֹב וְיִדְּעוֹנִי | avodazara | nécromancien et devin
+מְכַשֵּׁף | avodazara | sorcier
+קָדָשִׁים | kodachim | Kodachim (« choses saintes »)
+זְבָחִים | kodachim | Zevaḥim (« sacrifices »)
+מְנָחוֹת | kodachim | Menaḥot (« offrandes végétales »)
+חוּלִּין | kodachim | Houlin (« choses profanes »)
+בְּכוֹרוֹת | kodachim | Bekhorot (« premiers-nés »)
+עֲרָכִין | kodachim | Arakhin (« évaluations »)
+תְּמוּרָה | kodachim | substitution (d’un animal consacré)
+הוּא וּתְמוּרָתוֹ | kodachim | lui et sa substitution
+כְּרִיתוֹת | kodachim | Kritout (« retranchements »)
+שְׁלֹשִׁים וְשֵׁשׁ כְּרֵיתוֹת | kodachim | trente-six retranchements
+עוֹלֶה וְיוֹרֵד | kodachim | sacrifice « qui monte et qui descend »
+אָשָׁם תָּלוּי | kodachim | sacrifice de culpabilité en suspens
+מְעִילָה | kodachim | détournement (d’un bien consacré)
+אָשָׁם מְעִילוֹת | kodachim | sacrifice pour détournement de biens consacrés
+קָרְבַּן תָּמִיד | kodachim | sacrifice perpétuel (du matin et du soir)
+מִדּוֹת | kodachim | Middot (« mesures »)
+קִנִּים | kodachim | Kinnim (« nids »)
+תּוֹרִים וּבְנֵי יוֹנָה | kodachim | tourterelles et jeunes pigeons
+קָדְשֵׁי קָדָשִׁים | kodachim | le plus saint (sacrifices de rang supérieur)
+קָדָשִׁים קַלִּים | kodachim | sacrifices de rang moindre
+עוֹלָה | kodachim | holocauste
+אָשָׁם | kodachim | sacrifice de culpabilité
+שְׁלָמִים | kodachim | sacrifice de paix
+זֶבַח | kodachim | sacrifice (d’un animal)
+קָרְבַּן מִנְחָה | kodachim | offrande de farine
+שְׁחִיטָה | kodachim | abattage (rituel)
+קַבָּלָה | kodachim | recueil du sang
+הוֹלָכָה | kodachim | transport du sang
+פִּגּוּל | kodachim | sacrifice invalidé (par l’intention de le manger hors du temps)
+נוֹתָר | kodachim | reste (de sacrifice, après le délai)
+חוּץ לִזְמַנּוֹ | kodachim | hors de son temps
+חוּץ לִמְקוֹמוֹ | kodachim | hors de son lieu
+שֶׁלֹּא לִשְׁמָהּ | kodachim | non pour son propre nom (pour un autre sacrifice)
+סְמִיכָה | kodachim | appui des mains (sur l’animal)
+תְּנוּפָה | kodachim | geste de balancement (de l’offrande)
+הַגָּשָׁה | kodachim | approche (de l’offrande à l’autel)
+מְלִיקָה | kodachim | nipper (le cou d’un oiseau)
+הַקְטָרָה | kodachim | fait de brûler (sur l’autel)
+אֵימוּרִין | kodachim | parties brûlées sur l’autel (graisses)
+תְּרוּמַת הַדֶּשֶׁן | kodachim | prélèvement des cendres
+מַעֲרָכָה | kodachim | bûcher (de l’autel)
+צָפוֹן | kodachim | le nord
+מוּם | kodachim | défaut (qui écarte un animal ou un prêtre)
+תָּמִים | kodachim | sans défaut
+קֹמֶץ | kodachim | poignée (de farine)
+קְמִיצָה | kodachim | le fait de prendre la poignée
+לְבוֹנָה | kodachim | encens (oliban)
+סֹלֶת | kodachim | fleur de farine
+מַחֲבַת | kodachim | poêle plate
+מַרְחֶשֶׁת | kodachim | casserole profonde
+נְסָכִים | kodachim | libations (de vin, d’huile et de farine)
+לֶחֶם הַפָּנִים | kodachim | pain de proposition
+שֻׁלְחַן הַפָּנִים | kodachim | table du pain de proposition
+מְנוֹרָה | kodachim | chandelier (de sept branches)
+הֲטָבַת הַנֵּרוֹת | kodachim | entretien des lampes
+מִזְבַּח הַזָּהָב | kodachim | autel d’or (de l’encens)
+כִּיּוֹר | kodachim | bassin (pour se laver les mains et les pieds)
+פַּיִס | kodachim | tirage au sort (des services du Temple)
+הַר הַבַּיִת | kodachim | le mont du Temple
+אוּלָם | kodachim | vestibule (du Temple)
+לִשְׁכָּה | kodachim | chambre (du Temple)
+לִשְׁכַּת הַגָּזִית | kodachim | chambre de pierre taillée
+עֶזְרַת נָשִׁים | kodachim | parvis des femmes
+שַׁעַר נִיקָנוֹר | kodachim | porte de Nicanor
+בֶּדֶק הַבַּיִת | kodachim | réparation du Temple
+עֲרָכִים | kodachim | évaluations (valeurs fixées pour le Temple)
+חֲרָמִים | kodachim | biens voués (au Temple)
+שְׂדֵה אֲחֻזָּה | kodachim | champ de propriété (héritage)
+בַּיִת בְּעִיר חוֹמָה | kodachim | maison d’une ville fortifiée
+בְּכוֹר בְּהֵמָה | kodachim | premier-né d’un animal
+פֶּטֶר רֶחֶם | kodachim | premier fruit du ventre
+פֶּטֶר חֲמוֹר | kodachim | premier-né de l’ânesse
+עֲרִיפָה | kodachim | nuque brisée (du premier-né de l’âne)
+פִּדְיוֹן הַבֵּן | kodachim | rachat du fils aîné
+שְׁהִיָּיה | kodachim | pause (pendant l’abattage)
+דְּרָסָה | kodachim | pression (du couteau)
+חֲלָדָה | kodachim | dissimulation (du couteau)
+הַגְרָמָה | kodachim | coupure au mauvais endroit
+עִקּוּר | kodachim | arrachement (du gosier)
+קָנֶה וָוֶשֶׁט | kodachim | trachée et œsophage
+טְרֵפָה | kodachim | animal fatalement atteint
+נְבֵלָה | kodachim | bête morte non abattue
+בָּשָׂר בְּחָלָב | kodachim | viande avec du lait
+גִּיד הַנָּשֶׁה | kodachim | nerf sciatique
+חֵלֶב | kodachim | graisse (interdite)
+כִּסּוּי הַדָּם | kodachim | couverture du sang
+שִׁלּוּחַ הַקֵּן | kodachim | renvoi de la mère (de l’oiseau)
+אוֹתוֹ וְאֶת בְּנוֹ | kodachim | elle et son petit
+זְרוֹעַ לְחָיַיִם וְקֵיבָה | kodachim | épaule, mâchoires et estomac
+רֵאשִׁית הַגֵּז | kodachim | première tonte
+טָהֳרוֹת | taharot | Taharot (« puretés »)
+כֵּלִים | taharot | Kélim (« ustensiles »)
+אֳהָלוֹת | taharot | Ohalot (« tentes »)
+נְגָעִים | taharot | Négaïm (« plaies »)
+פָּרָה | taharot | Para (la vache rousse)
+מִקְוָאוֹת | taharot | Miqvaot (« bains rituels »)
+מַכְשִׁירִין | taharot | Makhchirin (« ce qui rend apte »)
+זָבִים | taharot | Zavim (« ceux qui ont un écoulement »)
+טְבוּל יוֹם | taharot | celui qui s’est immergé dans la journée
+יָדַיִם | taharot | Yadayim (« les mains »)
+עֻקְצִין | taharot | Oqtsin (« tiges des fruits »)
+טֻמְאָה | taharot | impureté (rituelle)
+טָהֳרָה | taharot | pureté (rituelle)
+אֲבִי אֲבוֹת הַטֻּמְאָה | taharot | père des pères d’impureté (le cadavre)
+אָב הַטֻּמְאָה | taharot | père d’impureté (source principale)
+וְלַד הַטֻּמְאָה | taharot | descendant d’impureté
+רִאשׁוֹן לְטֻמְאָה | taharot | premier degré d’impureté
+שֵׁנִי לְטֻמְאָה | taharot | second degré d’impureté
+טֻמְאַת מֵת | taharot | impureté du mort
+טֻמְאַת אֹהֶל | taharot | impureté de la tente (le toit commun)
+צָמִיד פָּתִיל | taharot | couvercle scellé (qui préserve de l’impureté)
+שֶׁרֶץ | taharot | reptile
+מַגָּע | taharot | contact (qui transmet l’impureté)
+מַשָּׂא | taharot | fait de porter (une source d’impureté)
+זָב | taharot | homme ayant un écoulement
+זָבָה | taharot | femme ayant un écoulement (hors règles)
+מִשְׁכָּב | taharot | lit (qui devient impur)
+מוֹשָׁב | taharot | siège (qui devient impur)
+מִדְרָס | taharot | ce qui est foulé (par le zav)
+בַּעַל קֶרִי | taharot | homme qui a eu une émission séminale
+נִדָּה | taharot | femme en période de règles
+וֶסֶת | taharot | cycle (de la femme)
+כֶּתֶם | taharot | tache (de sang suspecte)
+שִׁבְעָה נְקִיִּים | taharot | sept jours propres
+טֻמְאַת יוֹלֶדֶת | taharot | impureté de l’accouchée
+דְּמֵי טֹהַר | taharot | sang de pureté
+צָרַעַת | taharot | tsaraat (mal de peau de la Torah)
+מְצֹרָע | taharot | celui qui souffre de tsaraat
+בַּהֶרֶת | taharot | tache claire
+אַרְבָּעָה מַרְאוֹת נְגָעִים | taharot | les quatre aspects de la plaie
+הֶסְגֵּר | taharot | mise en quarantaine
+נִגְעֵי בָתִּים | taharot | plaies des maisons
+כְּלִי חֶרֶס | taharot | ustensile de terre cuite
+אֲוִיר כְּלִי חֶרֶס | taharot | l’intérieur d’un récipient de terre
+כְּלִי עֵץ | taharot | ustensile de bois
+כְּלֵי מַתָּכוֹת | taharot | ustensiles de métal
+הֶכְשֵׁר | taharot | ce qui rend apte (à devenir impur)
+שִׁבְעָה מַשְׁקִין | taharot | les sept liquides
+מִקְוֶה | taharot | bain rituel
+אַרְבָּעִים סְאָה | taharot | quarante séa (volume minimal du bain)
+מַעְיָן | taharot | source
+הַזָּאָה | taharot | aspersion
+פָּרָה אֲדֻמָּה | taharot | vache rousse
+מֵי חַטָּאת | taharot | eau de purification
+אֵזוֹב | taharot | hysope
+טָמֵא עַד הָעֶרֶב | taharot | impur jusqu’au soir
+מְחוּסַּר כִּפּוּרִים | taharot | celui à qui manque le sacrifice d’expiation
+סְפֵק טֻמְאָה | taharot | doute d’impureté
+נְטִילַת יָדַיִם | taharot | lavage des mains
+מְטַמֵּא אֶת הַיָּדַיִם | taharot | rend impures les mains
+טֻמְאַת כֹּהֲנִים | taharot | impureté des prêtres (le prêtre et les morts)
+מֵת מִצְוָה | taharot | mort sans personne pour l’enterrer
+בְּרַח | verbe | il a fui
+שְׁכַב | verbe | il s’est couché
+רְהַט | verbe | il a couru
+עֲבַר | verbe | il a passé
+דָּמֵי | verbe | il ressemble
+פְּשַׁט | verbe | il a étendu
+חֲלַף | verbe | il a changé
+עֲרַב | verbe | il s’est porté garant
+הִלְוָה | verbe | il a prêté
+פָּרַע | verbe | il a remboursé
+הִכְחִישׁ | verbe | il a contredit
+הֵעִיד | verbe | il a témoigné
+הִזִּים | verbe | il a convaincu de faux (des témoins)
+נִשְׁבַּע | verbe | il a juré
+נָדַר | verbe | il a fait un vœu
+הִקְדִּישׁ | verbe | il a consacré (au Temple)
+חִלֵּל | verbe | il a profané
+קִדֵּשׁ | verbe | il a sanctifié
+גֵּרֵשׁ | verbe | il a divorcé
+חָלַץ | verbe | il a ôté (le soulier de la veuve)
+שָׁחַט | verbe | il a égorgé (rituellement)
+הִקְטִיר | verbe | il a fait fumer (sur l’autel)
+זָרַק | verbe | il a aspergé
+הִפְרִישׁ | verbe | il a prélevé
+עִשֵּׂר | verbe | il a prélevé la dîme
+הִפְקִיר | verbe | il a déclaré sans propriétaire
+הִגְבִּיהַּ | verbe | il a soulevé
+מָשַׁךְ | verbe | il a tiré (pour acquérir)
+סָמַךְ | verbe | il a appuyé
+צָרַף | verbe | il a joint
+תִּקֵּן | verbe | il a institué
+גָּזַר | verbe | il a décrété
+הִתְנָה | verbe | il a stipulé
+הִתְרָה | verbe | il a averti (le coupable avant l’acte)
+הִצִּיל | verbe | il a sauvé
+הִדְלִיק | verbe | il a allumé
+כִּבָּה | verbe | il a éteint
+הִבְעִיר | verbe | il a fait flamber
+פָּתַח | verbe | il a ouvert
+נָעַל | verbe | il a verrouillé
+מָלַךְ | verbe | il a régné
+דָּן | verbe | il a jugé
+הוֹצִיא | verbe | il a fait sortir
+הִכְנִיס | verbe | il a fait entrer
+הִטְמִין | verbe | il a caché
+הִרְבָּה | verbe | il a augmenté
+רִיבָּה | verbe | il a étendu (la règle)
+הִקִּישׁ | verbe | il a comparé (par analogie)
+חִיֵּב | verbe | il a déclaré coupable
+הִרְחִיק | verbe | il a éloigné
+הִקְרִיב | verbe | il a offert (un sacrifice)
+נִתְחַיֵּב | verbe | il est devenu redevable
+נִפְטַר | verbe | il est décédé
+נִתְבַּטֵּל | verbe | il a été annulé
+נָטַל | verbe | il a pris
+סָתַר | verbe | il a démoli
+הִסְתִּיר | verbe | il a caché
+כָּלַל | verbe | il a inclus
+הִשְׁוָה | verbe | il a assimilé
+מִיעֵט | verbe | il a restreint (par exclusion)
+כְּפַת | verbe | il a lié
+פְּרַק | verbe | il a déchargé
+נְטַר | verbe | il a gardé
+אֲמַד | verbe | il a estimé
+חֲפַר | verbe | il a creusé
+בְּנָא | verbe | il a construit
+כְּסָא | verbe | il a couvert
+גְּלָא | verbe | il a découvert
+קְבַר | verbe | il a enterré
+סְפַד | verbe | il a prononcé l’éloge funèbre
+בְּכָא | verbe | il a pleuré
+חֲיָא | verbe | il a vécu
+אֲרִיךְ | verbe | il s’est allongé
+שְׁתַק | verbe | il s’est tu
+דְּחַק | verbe | il a pressé
+בְּרִיךְ | verbe | il est béni
+שְׁלַח | verbe | il a envoyé
+עֲנָא | verbe | il a répondu
+תָּנֵי | verbe | il enseigne
+אִדְכַּר | verbe | il s’est souvenu
+נְשַׁק | verbe | il a embrassé
+סְנֵי | verbe | il a haï
+רְחֵם | verbe | il a aimé
+בְּדַק | verbe | il a vérifié
+תְּבַר | verbe | il a brisé
+קְדַם | verbe | il a précédé
+אֲחַר | verbe | il a tardé
+אֲבַד | verbe | il s’est perdu
+פְּתַר | verbe | il a interprété
+פְּרַשׁ | verbe | il a expliqué
+מְנַע | verbe | il a empêché
+חֲשַׁד | verbe | il a soupçonné
+חֲסַר | verbe | il lui manque
+אִית | connecteur | il y a
+סוֹפְרָא | monde | scribe
+חַבְרָא | monde | compagnon
+מְשִׁיחָא | monde | le Messie
+יִצְרָא | monde | penchant (au bien ou au mal)
+חֶלְמָא | monde | rêve
+בַּעַל דִּינָא | monde | plaideur
+שֻׁתָּפָא | monde | associé
+אָרִיסָא | monde | métayer
+חֲמוּתָא | monde | belle-mère
+זַרְעָא | monde | descendance
+אִיסוּרָא | droit | interdit
+הֶיתֵּרָא | droit | permission
+חִיּוּב | droit | obligation
+אִי נָמֵי | connecteur | ou bien
+אִיתָא | connecteur | oui
+בְּגִין דְּ | connecteur | parce que
+מִדְּ | connecteur | du fait que
+לְמֵימְרָא | connecteur | c’est-à-dire
+וְאֶלָּא | connecteur | mais alors
+אִי אֶפְשָׁר | connecteur | il est impossible
+וַדַּאי | connecteur | certainement
+שֶׁמָּא | connecteur | peut-être
+אוֹ | connecteur | ou
+אִם | connecteur | si
+גַּם | connecteur | aussi
+עוֹד | connecteur | encore
+כְּבָר | connecteur | déjà
+עַתָּה | connecteur | maintenant
+מִן | connecteur | de
+עִם | connecteur | avec
+תַּחַת | connecteur | sous
+לִפְנֵי | connecteur | devant
+אַחֲרֵי | connecteur | après
+בְּתוֹךְ | connecteur | à l’intérieur de
+בִּשְׁבִיל | connecteur | à cause de
+כְּלוּם | connecteur | quelque chose
+מְאוּמָה | connecteur | rien
+לְאַחַר | connecteur | après
+בֵּינְתַיִם | connecteur | entre-temps
+מִיָּד | connecteur | aussitôt
+לְפִי | connecteur | selon
+כְּשֵׁם שֶׁ | connecteur | de même que
+כָּךְ | connecteur | ainsi
+אֶלָּא מֵעַתָּה | reponse | s’il en est ainsi, alors
+אֵימָא | reponse | dis !
+אֵימָא סֵיפָא | reponse | dis la fin (de la Michna)
+מִי | question | est-ce que ?
+לְמַאי | question | à quoi
+בְּמַאי | question | en quoi
+מַאי חֲזֵית | question | qu’as-tu vu (pour préférer) ?
+וּמִי | question | est-ce vraiment ?
+מְנָא לֵיהּ | question | d’où le tient-il ?
+לָאו הַיְינוּ | question | n’est-ce pas la même chose ?
+וְהָא | connecteur | or voici que
+אָמַר לֵיהּ | source | il lui dit
+דִּכְתִיב | source | comme il est écrit
+דִּתְנַן | source | comme nous avons appris (dans la Michna)
+שֶׁנֶּאֱמַר | source | car il est dit
+וְכֵן הוּא אוֹמֵר | source | et de même il dit
+מִכָּאן | source | d’ici (on apprend)
+קַל וָחֹמֶר | raisonnement | a fortiori
+גְּזֵרָה שָׁוָה | raisonnement | analogie verbale
+בִּנְיַן אָב | raisonnement | modèle fondamental
+כְּלָל וּפְרָט | raisonnement | général puis particulier
+דָּבָר הַלָּמֵד מֵעִנְיָנוֹ | raisonnement | ce qui se déduit du contexte
+מַה מָּצִינוּ | raisonnement | qu’avons-nous trouvé (dans ce cas) ?
+לוֹוֶה | droit | emprunteur
+אוֹנֶס | droit | force majeure
+תַּשְׁלוּמֵי אַרְבָּעָה וַחֲמִשָּׁה | droit | paiement du quadruple et du quintuple
+שׁוֹר תָּם | droit | bœuf inoffensif
+שׁוֹר מוּעָד | droit | bœuf dangereux (déjà averti)
+בּוֹשֶׁת | droit | honte
+עֵד זוֹמֵם | droit | témoin convaincu de faux
+עֵדוּת | droit | témoignage
+רוֹב | droit | majorité
+קָבוּעַ | droit | chose fixée
+יְרֻשָּׁה | droit | héritage
+קִנְיַן סוּדָר | droit | acquisition par mouchoir
+חֲלִיפִין | droit | échange (comme mode d’acquisition)
+מַלְקוֹת | droit | flagellation
+גָּלוּת | droit | exil
+עִיר מִקְלָט | droit | ville de refuge
+שִׁכְרָא | quotidien | bière
+פַּתָּא | quotidien | morceau de pain
+קֶמְחָא | quotidien | farine
+רֵיחָא | quotidien | odeur
+קָלָא | quotidien | voix
+כּוֹסָא | quotidien | coupe
+קְעָרָה | quotidien | bol
+טַבְלָא | quotidien | plateau
+קַרְנָא | quotidien | corne
+עַנְפָּא | quotidien | branche
+שׁוֹרְשָׁא | quotidien | racine (d’un arbre)
+טִינָּא | quotidien | boue
+יַרְכָּא | quotidien | cuisse
+כַּפָּא | quotidien | paume
+צִפָּרְנָא | quotidien | ongle
+דְּרָעָא | quotidien | bras
+כַּתְפָּא | quotidien | épaule
+צַוְּרָא | quotidien | cou
+אַפָּא | quotidien | visage
+רִיפְתָּא | quotidien | pain
+חַכִּימָא | monde | sage
+סָכְלָא | monde | insensé
+צַדִּיקָא | monde | juste
+רַשִּׁיעָא | monde | méchant
+חֲסִידָא | monde | pieux
+גַּבָּאָה | monde | collecteur d’impôts
+נַפְשֵׁיהּ | monde | lui-même
+זִינָא | monde | espèce
+מִינָא | monde | espèce
+יוֹמָא טָבָא | monde | jour de fête
+תִּילְתָּא | monde | tiers
+רוּבְעָא | monde | quart
+אֲלַף | monde | mille
+מְאָה | monde | cent
+בִּישָׁא | quotidien | mal
+יַקִּירָא | monde | précieux
+זְעֵירָא | monde | petit
+רַבָּא | monde | grand
+תְּמָנְיָא | monde | huit
+תִּשְׁעָה | monde | neuf
+קַדִּישׁ | priere | Qaddich (sanctification du Nom)
+קְדֻשָּׁה | priere | Qedoucha (sanctification, dans l’Amida)
+בָּרְכוּ | priere | Barekhou (« bénissez ! »)
+קְרִיאַת הַתּוֹרָה | priere | lecture de la Torah
+הַפְטָרָה | priere | Haftara (lecture des Prophètes)
+בִּרְכַּת כֹּהֲנִים | priere | bénédiction des prêtres
+נְשִׂיאַת כַּפַּיִם | priere | élévation des mains (des prêtres)
+אָבוֹת | priere | Avot (première bénédiction de l’Amida)
+גְּבוּרוֹת | priere | Gvourot (« puissances », deuxième bénédiction)
+מוֹדִים | priere | Modim (« nous te remercions »)
+חֲזָרַת הַשַּׁ״ץ | priere | répétition de l’Amida par l’officiant
+בִּרְכַּת הַגּוֹמֵל | priere | bénédiction de reconnaissance (« Gomel »)
+בִּרְכַּת הַנֶּהֱנִין | priere | bénédictions de jouissance
+בִּרְכַּת הַמִּצְוֹת | priere | bénédictions sur les commandements
+עוֹל מַלְכוּת שָׁמַיִם | priere | joug du Royaume des cieux
+קְרִיאַת שְׁמַע שֶׁעַל הַמִּטָּה | priere | Chema du coucher
+שְׁבִיתָה | chabbat | cessation (du travail)
+גְּרָמָא | chabbat | causation indirecte
+מְלֶאכֶת מַחֲשֶׁבֶת | chabbat | travail de conception (créatif)
+אַלְפַּיִם אַמָּה | chabbat | deux mille coudées
+עֵרוּב תַּבְשִׁילִין | chabbat | erouv des plats
+עֵרוּב חֲצֵרוֹת | chabbat | erouv des cours
+שִׁתּוּפֵי מְבוֹאוֹת | chabbat | association des ruelles
+נוֹלָד | chabbat | nouveauté (chose apparue le Chabbat)
+רְחִיצָה | chabbat | lavage
+קְדֻשַּׁת הַיּוֹם | chabbat | sainteté du jour
+זָכוֹר | chabbat | souviens-toi
+שָׁמוֹר | chabbat | garde
+שָׁלוֹשׁ סְעוּדוֹת | chabbat | les trois repas du Chabbat
+וַיְכֻלּוּ | chabbat | Vayékhoulou (Gn 2:1-3)
+מַצָּה שְׁמוּרָה | pessah | matsa surveillée
+מַכַּת בְּכוֹרוֹת | pessah | plaie des premiers-nés
+עֶשֶׂר מַכּוֹת | pessah | dix plaies
+יָד חֲזָקָה | pessah | main forte
+זְרוֹעַ | pessah | bras
+כַּרְפַּס | pessah | karpas (légume trempé dans l’eau salée)
+אֲרַמִּי אֹבֵד אָבִי | pessah | « un Araméen errant était mon père »
+פֶּסַח מִצְרַיִם | pessah | Pessah d’Égypte
+חֲגִיגָה | pessah | offrande de fête
+שְׁנֵי שְׂעִירִים | yoma | les deux boucs
+כַּפֹּרֶת | yoma | propitiatoire (couvercle de l’arche)
+כְּרוּבִים | yoma | chérubins
+חֲמִשָּׁה עִנּוּיִים | yoma | les cinq privations de Kippour
+תַּשְׁמִישׁ הַמִּטָּה | yoma | relations conjugales
+נְעִילָה | yoma | Neïla (prière de clôture de Kippour)
+כָּל נִדְרֵי | yoma | Kol Nidré
+עַל חֵטְא | yoma | Al ḥet (liste de fautes)
+אֲשַׁמְנוּ | yoma | Achamnou (confession alphabétique)
+אוֹנֵן | moed | onen (endeuillé avant l’enterrement)
+קְבוּרָה | moed | enterrement
+פּוּרִים | moed | Pourim
+מְגִלָּה | moed | rouleau (Meguila d’Esther)
+מִשְׁלוֹחַ מָנוֹת | moed | envoi de portions
+מַתָּנוֹת לָאֶבְיוֹנִים | moed | dons aux pauvres (Pourim)
+סְעוּדַת פּוּרִים | moed | repas de Pourim
+אֵשֶׁת אָח | yevamot | femme du frère
+זִיקָה | yevamot | lien (de lévirat)
+אֵירוּסִין | yevamot | fiançailles
+יִחוּד | yevamot | isolement (d’un homme et d’une femme)
+כֶּסֶף קִדּוּשִׁין | yevamot | argent des fiançailles
+בִּיאָה | yevamot | union (relation conjugale)
+אַיְלוֹנִית | yevamot | femme stérile
+מַשְׁכֵּן | metsia | gage
+שְׁמִירָה | metsia | garde
+שׁוֹר הַנִּגָּח | kama | bœuf qui encorne
+דִּינָא דְּמַלְכוּתָא דִּינָא | sanhedrin | la loi du royaume est la loi
+מֻמְחֶה | sanhedrin | expert
+אַב בֵּית דִּין | sanhedrin | président du tribunal
+תַּלְמִיד חָכָם | sanhedrin | disciple des sages
+נָבִיא | sanhedrin | prophète
+נְבוּאָה | sanhedrin | prophétie
+רוּחַ הַקֹּדֶשׁ | sanhedrin | esprit saint (inspiration divine)
+בַּת קוֹל | sanhedrin | voix céleste
+גֵּיהִנֹּם | sanhedrin | Guéhinnom (lieu de purification des âmes)
+גַּן עֵדֶן | sanhedrin | jardin d’Éden
+חֵלֶק לָעוֹלָם הַבָּא | sanhedrin | part au monde à venir
+תְּרוּמָה גְדוֹלָה | zeraim | grande teroumah (prélèvement du prêtre)
+נֶטַע רְבָעִי | zeraim | fruits de la quatrième année
+הַקְהֵל | zeraim | Haqhel (rassemblement à la fin de la septième année)
+שְׁקָלִים | zeraim | sicles
+מַחֲצִית הַשֶּׁקֶל | zeraim | demi-sicle
+אֵיל | kodachim | bélier
+שָׂעִיר | kodachim | bouc
+פַּר | kodachim | taureau
+כֶּבֶשׂ | kodachim | agneau
+יוֹנָה | kodachim | colombe
+תֹּר | kodachim | tourterelle
+קַרְנוֹת הַמִּזְבֵּחַ | kodachim | cornes de l’autel
+רֵיחַ נִיחוֹחַ | kodachim | parfum apaisant
+נָזִיר | kodachim | nazir (celui qui s’est voué)
+נְדָבָה | kodachim | offrande volontaire
+עֶגְלָה עֲרוּפָה | taharot | génisse à la nuque brisée
+שִׁכְבַת זֶרַע | taharot | émission séminale
+נֶתֶק | taharot | teigne
+אֹהֶל הַמֵּת | taharot | tente du mort (impureté qui se propage)
+הָכִי קָאָמַר | reponse | voici ce qu’il dit (reformulation)
+וְהָאָמַר | question | mais n’a-t-il pas dit ?
+וְהָתַנְיָא | question | mais n’a-t-on pas enseigné ?
+שָׁאנֵי | reponse | c’est différent
+לָא צְרִיכָא | reponse | il n’y a pas de nécessité (mais…)
+הָנִיחָא | reponse | cela se comprend
+אֶלָּא לָאו | question | n’est-ce pas plutôt ?
+סוֹף סוֹף | reponse | en fin de compte
+אָמַר מָר | source | le maître a dit
+אֵין מִקְרָא יוֹצֵא מִידֵי פְשׁוּטוֹ | raisonnement | un verset ne sort pas de son sens littéral
+קָא סָבַר | raisonnement | il est donc d’avis que
+מַשְׁמַע | raisonnement | le sens
+הֵיכָן | question | où ?
+אֵימָתַי | question | quand ?
+מִפְּנֵי מָה | question | pourquoi ?
+בַּמֶּה | question | de quelle manière ?
+יֵשׁ | connecteur | il y a
+וְאִי | connecteur | et si
+וְאִי תֵּימָא | raisonnement | et si tu dis
+דְּחוּיָה | reponse | repoussée
+בָּעֵינַן | raisonnement | nous exigeons
+מִיבַּעְיָא | question | est-il besoin de… ?
+אֵימוֹר | raisonnement | dis (peut-être)
+וּלְמָה לִי | question | et pourquoi en ai-je besoin ?
