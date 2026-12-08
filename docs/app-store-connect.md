@@ -42,7 +42,7 @@ COMPRENDRE ET EXPLORER
 • Les Sages de Moïse à nos jours, la Hassidout, la généalogie biblique, la chronologie, sept cartes du Levant biblique, le Michkan et le Temple.
 • Les tombeaux et hilloulot de 250 grands maîtres, sur un planisphère.
 • La direction de Jérusalem, avec la boussole.
-• Apprendre à lire l'hébreu pas à pas, un dictionnaire de 2 000 mots de la Bible, l'araméen de la Guémara, la guématria, un glossaire de plus de 400 mots de la vie juive.
+• Apprendre à lire l'hébreu pas à pas, un dictionnaire de 3 000 mots de la Bible, l'araméen de la Guémara, la guématria, un glossaire de plus de 400 mots de la vie juive.
 
 LE CHEMIN ET LES JEUX
 • Le Chemin : un parcours guidé dans l'ordre de la vie juive. Les fondations, puis la journée, Chabbat, l'année et la maison. Chaque réponse est expliquée, avec sa source.
