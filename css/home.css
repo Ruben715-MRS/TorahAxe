@@ -786,6 +786,7 @@ div.home-card:active { background: var(--surface); }
 .chem-card .chem-he { font-family: var(--home-heb); font-size: calc(20px * var(--reader-scale, 1)); line-height: 1.9; text-align: right; }
 .chem-credits { opacity: 0.8; }
 /* « À retenir » : l'idée du jour, en tête de la carte, avant le texte. */
+.chem-rest { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--selected-tint); color: var(--text); font-size: 14px; line-height: 1.45; }
 .chem-card .chem-key { border-inline-start: 3px solid var(--home-gold); padding: 8px 12px; border-radius: 0 8px 8px 0; background: rgba(184, 134, 11, 0.09); }
 .chem-read { align-self: flex-start; }
 .chem-read.is-done { font-weight: 700; }

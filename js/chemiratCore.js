@@ -32,6 +32,19 @@
         return out.sort(function (a, b) { return b.start - a.start; }).filter(function (p) { if (seen[p.cycle]) return false; seen[p.cycle] = true; return true; });
     }
 
+    // Hors cycle : le prochain départ après `fixed` : { cycle, start, depart } (start : jour fixe), ou null.
+    function upcoming(fixed, config, calendar) {
+        if (!Number.isInteger(fixed) || !config || !calendar || !Array.isArray(config.cycles)) return null;
+        var year = calendar.yearOf(fixed), best = null;
+        config.cycles.forEach(function (c) {
+            [year, year + 1].forEach(function (y) {
+                var start = calendar.startOf(c.depart, y);
+                if (Number.isInteger(start) && start > fixed && (!best || start < best.start)) best = { cycle: c.id, start: start, depart: c.depart };
+            });
+        });
+        return best;
+    }
+
     // La position à afficher : celle du cycle préféré s'il est actif, sinon la plus récemment commencée.
     function pick(list, preferredCycle) {
         if (!list || !list.length) return null;
@@ -138,5 +151,5 @@
         return out;
     }
 
-    return { positions: positions, chunk: chunk, pick: pick, fixedOf: fixedOf, dayOf: dayOf, seifimOf: seifimOf, problems: problems };
+    return { positions: positions, upcoming: upcoming, chunk: chunk, pick: pick, fixedOf: fixedOf, dayOf: dayOf, seifimOf: seifimOf, problems: problems };
 }));

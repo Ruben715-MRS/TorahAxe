@@ -156,3 +156,15 @@ test('chunk : sur tout le texte traduit, rien ne se perd et rien ne reste en mur
     });
     assert.ok(longest < 1500, 'le plus long paragraphe de lecture fait ' + longest + ' caractères');
 });
+
+test('upcoming : hors cycle, le prochain départ (1er Nissan, puis 1er Tishri)', () => {
+    const f = heb(5787, 'Adar', 10);
+    assert.deepStrictEqual(at(f), [], 'hors cycle');
+    const n = C.upcoming(f, plan, cal);
+    assert.strictEqual(n.cycle, 2);
+    assert.strictEqual(n.start, heb(5787, 'Nisan', 1));
+    const m = C.upcoming(heb(5787, 'Elul', 5), plan, cal);
+    assert.strictEqual(m.cycle, 1);
+    assert.strictEqual(m.start, heb(5788, 'Tishri', 1));
+    assert.strictEqual(C.upcoming(NaN, plan, cal), null);
+});

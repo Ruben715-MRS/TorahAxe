@@ -8,6 +8,7 @@
 //   data/chemirat/fr/<règle>.json : la traduction française de TorahAxe, quand elle existe (sinon l'hébreu seul).
 // Le tout est régénéré par scripts/chemirat/build.js. Tout passe par textContent, jamais par du HTML. Outil d'étude, pas une décision de halakha.
 
+const CHEM_MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const CHEM_KEY = 'torahaxe_chemirat_v1';
 let chemPlan = null;
 let chemPlanPromise = null;
@@ -107,11 +108,13 @@ function chemEl(tag, cls, text) {
 
 function chemRender() {
     const active = ChemiratCore.positions(chemState.fixed, chemPlan, chemCalendar());
-    if (!active.length) { chemMessage(t('chemirat.rest')); return; }
-    const pos = ChemiratCore.pick(active, chemState.cycle || chemPrefCycle());
+    // Hors cycle : pas de loi « du jour », mais la lecture reste libre (on ouvre sur la dernière loi) et on annonce le prochain départ.
+    const next = active.length ? null : ChemiratCore.upcoming(chemState.fixed, chemPlan, chemCalendar());
+    if (!active.length && !next) { chemMessage(t('chemirat.rest')); return; }
+    const pos = active.length ? ChemiratCore.pick(active, chemState.cycle || chemPrefCycle()) : { cycle: null, day: 0, next: next };
     chemState.cycle = pos.cycle;
     const today = pos.day;
-    const n = chemState.day && chemState.day >= 1 && chemState.day <= chemPlan.length ? chemState.day : today;
+    const n = chemState.day && chemState.day >= 1 && chemState.day <= chemPlan.length ? chemState.day : (today || chemPlan.length);
     const day = ChemiratCore.dayOf(chemPlan, n);
     const token = ++chemState.token;
     // Le texte de la règle du jour : l'hébreu (obligatoire) et la traduction (si elle existe).
@@ -145,7 +148,12 @@ function chemDraw(active, pos, today, n, day, he, fr) {
 
     const k = chemPlan.klalim[day.klal];
     const range = day.seifim[0] === day.seifim[1] ? '§ ' + day.seifim[0] : '§ ' + day.seifim[0] + '–' + day.seifim[1];
-    body.appendChild(chemEl('p', 'tool-small', t('chemirat.position', { n: n, total: chemPlan.length, cycle: pos.cycle }) + (n === today ? '' : ' · ' + t('chemirat.not_today'))));
+    if (pos.next) {
+        const g = CalendarYearCore.fixedToGregorian(pos.next.start);
+        const date = g.day + (g.day === 1 ? 'er' : '') + ' ' + CHEM_MONTHS[g.month - 1] + ' ' + g.year;
+        body.appendChild(chemEl('p', 'chem-rest', t('chemirat.rest_next', { cycle: pos.next.cycle, date: date, depart: t('chemirat.month_' + pos.next.depart.mois, { jour: pos.next.depart.jour === 1 ? '1er' : pos.next.depart.jour }) })));
+        body.appendChild(chemEl('p', 'tool-small', t('chemirat.position_free', { n: n, total: chemPlan.length })));
+    } else body.appendChild(chemEl('p', 'tool-small', t('chemirat.position', { n: n, total: chemPlan.length, cycle: pos.cycle }) + (n === today ? '' : ' · ' + t('chemirat.not_today'))));
     body.appendChild(chemEl('p', 'tool-small', t('chemirat.part_' + k.partie) + ' · ' + t('chemirat.klal', { n: k.klal }) + ' · ' + range));
 
     // Les réglages d'affichage : la langue du texte (français, hébreu, ou les deux) et sa taille (A− / A+, le même réglage que le Tanakh et le Talmud).
@@ -224,7 +232,7 @@ function chemDraw(active, pos, today, n, day, he, fr) {
     // La barre fixe du bas (comme celle de Hanouka) : on passe d'une loi à l'autre sans remonter.
     const nav = toolEl('chem-bar');
     toolClear(nav);
-    [[-1, 'chemirat.prev', n > 1], [0, 'chemirat.today', n !== today], [1, 'chemirat.next', n < chemPlan.length]].forEach(([step, key, on]) => {
+    [[-1, 'chemirat.prev', n > 1], [0, 'chemirat.today', !!today && n !== today], [1, 'chemirat.next', n < chemPlan.length]].forEach(([step, key, on]) => {
         if (!on) return;
         const b = chemEl('button', 'btn-secondary', t(key));
         b.type = 'button';
