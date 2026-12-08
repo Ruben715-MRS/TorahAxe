@@ -427,7 +427,8 @@ function michnaRender() {
     if (!michnaIndex) return;
     const tr = MichnaCore.find(michnaIndex, michnaState.id);
     // Les six ordres : un bouton chacun, qui ouvre son premier traité.
-    michnaChips(toolEl('tool-michna-sedarim'), michnaIndex.sedarim.map(s => [s.id, s.fr]), tr.seder,
+    // Les six ordres : la même bande segmentée que les autres écrans (deux rangées de trois).
+    toolTabs(toolEl('tool-michna-sedarim'), michnaIndex.sedarim.map(s => ({ id: s.id, label: s.fr })), tr.seder,
         id => { const s = michnaIndex.sedarim.find(x => x.id === id); michnaOpen(s.tractates[0].id, 1); });
     // Les traités de l'ordre choisi, et les chapitres du traité choisi.
     const sel = toolEl('tool-michna-tractate');
