@@ -79,12 +79,14 @@ function toolChemiratInit() {
     chemState.cycle = null;
     chemState.day = null;
     toolClear(toolEl('chem-body'));
+    toolClear(toolEl('chem-bar'));
     chemLoadPlan().then(plan => { if (plan) chemRender(); else chemMessage(t('chemirat.unavailable')); });
 }
 
 function chemMessage(text) {
     const body = toolEl('chem-body');
     toolClear(body);
+    toolClear(toolEl('chem-bar'));
     const p = document.createElement('p');
     p.className = 'tool-small';
     p.textContent = text;
@@ -147,7 +149,7 @@ function chemDraw(active, pos, today, n, day, he, fr) {
     body.appendChild(chemEl('p', 'tool-small', t('chemirat.part_' + k.partie) + ' · ' + t('chemirat.klal', { n: k.klal }) + ' · ' + range));
 
     // Les réglages d'affichage : la langue du texte (français, hébreu, ou les deux) et sa taille (A− / A+, le même réglage que le Tanakh et le Talmud).
-    const bar = chemEl('div', 'chem-bar');
+    const bar = chemEl('div', 'chem-options');
     if (hasFr) {
         const seg = chemEl('div', 'segmented chem-lang');
         seg.setAttribute('role', 'group');
@@ -219,8 +221,9 @@ function chemDraw(active, pos, today, n, day, he, fr) {
     body.appendChild(chemEl('p', 'tool-small', t('chemirat.advice')));
     body.appendChild(chemEl('p', 'tool-small chem-credits', t('chemirat.credits')));
 
-    // La barre du bas reste à l'écran : on passe d'une loi à l'autre sans remonter.
-    const nav = chemEl('div', 'chem-nav');
+    // La barre fixe du bas (comme celle de Hanouka) : on passe d'une loi à l'autre sans remonter.
+    const nav = toolEl('chem-bar');
+    toolClear(nav);
     [[-1, 'chemirat.prev', n > 1], [0, 'chemirat.today', n !== today], [1, 'chemirat.next', n < chemPlan.length]].forEach(([step, key, on]) => {
         if (!on) return;
         const b = chemEl('button', 'btn-secondary', t(key));
@@ -228,7 +231,6 @@ function chemDraw(active, pos, today, n, day, he, fr) {
         b.onclick = () => { chemGo(step === 0 ? today : n + step); const screen = document.getElementById('screen-tool-chemirat'); if (screen) screen.scrollTop = 0; };
         nav.appendChild(b);
     });
-    if (nav.children.length) body.appendChild(nav);
     if (typeof readerApplySize === 'function') readerApplySize();
 }
 
