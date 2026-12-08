@@ -157,11 +157,21 @@ test('splitLineParts : coupe à travers les morceaux en gras et garde leur mise 
 });
 
 test('cleanFrench : retire les notes de bas de page (même avec un titre en italique dedans) et garde le texte', () => {
-    assert.strictEqual(M.cleanFrench('A partir de quel moment<sup class="footnote-marker">1</sup><i class="footnote"> Le schema.</i> du soir ?'), 'A partir de quel moment du soir ?');
+    assert.strictEqual(M.cleanFrench('A partir de quel moment<sup class="footnote-marker">1</sup><i class="footnote"> Le schema.</i> du soir ?'), 'A partir de quel moment du soir\u202F?');
     assert.strictEqual(M.cleanFrench('A<sup class="footnote-marker">5</sup><i class="footnote"> 2. Cf. tr. <i>Qiddouschin,</i> I, 1.</i> Ce que la fille trouve &amp; gagne'), 'A Ce que la fille trouve & gagne');
     assert.strictEqual(M.cleanFrench('  un <i>mot</i>  en   italique '), 'un mot en italique');
     assert.strictEqual(M.cleanFrench('par magiesup>232</sup><i class="footnote">C’est agir.</i>, et'), 'par magie, et');
     assert.strictEqual(M.cleanFrench(null), '');
+});
+
+test('frenchTypography : espaces insécables avant ? ! ; : et dans les guillemets, sans toucher « ?! », « 6:3 » ni un signe collé à la suite', () => {
+    assert.strictEqual(M.frenchTypography('du soir? Il dit: oui; non!'), 'du soir\u202F? Il dit\u00A0: oui\u202F; non\u202F!');
+    assert.strictEqual(M.frenchTypography('Vraiment?! Non'), 'Vraiment\u202F?! Non');
+    assert.strictEqual(M.frenchTypography('Dt 6:3 et 4'), 'Dt 6:3 et 4');
+    assert.strictEqual(M.frenchTypography('Il dit : «Soyez pondérés» et « agissez ».'), 'Il dit\u00A0: «\u00A0Soyez pondérés\u00A0» et «\u00A0agissez\u00A0».');
+    assert.strictEqual(M.frenchTypography('(voir Dt 6, 7): fin'), '(voir Dt 6, 7)\u00A0: fin');
+    assert.strictEqual(M.frenchTypography('déjà\u202F?'), 'déjà\u202F?');
+    assert.strictEqual(M.frenchTypography(''), '');
 });
 
 test('frenchOf et hasFrench : la michna traduite, \'\' sinon', () => {

@@ -162,6 +162,14 @@ function michnaLoadFr(id) {
         .finally(() => { delete michnaFrPending[id]; });
 }
 
+// La ligne « pas de traduction » : du français, donc de gauche à droite dans l'écran hébreu.
+function michnaFrNote(key) {
+    const p = michnaNode('p', 'tool-small michna-fr-none', t(key));
+    p.lang = 'fr';
+    p.dir = 'ltr';
+    return p;
+}
+
 function michnaToggleFr(checked) {
     michnaState.fr = checked;
     michnaSavePrefs();
@@ -487,8 +495,8 @@ function michnaRenderText(tr) {
         const c = michnaState.chapter - 1;
         // La traduction française de Schwab : sous l'hébreu de chaque michna ; si le traité ou le chapitre n'en a pas, une ligne le dit (rien tant que le fichier n'est pas arrivé).
         const fr = michnaState.fr ? michnaFr[tr.id] : null;
-        if (fr === false) box.appendChild(michnaNode('p', 'tool-small michna-fr-none', t('tools.michna_fr_none')));
-        else if (fr && !MichnaCore.hasFrench(fr, c)) box.appendChild(michnaNode('p', 'tool-small michna-fr-none', t('tools.michna_fr_none_chapter')));
+        if (fr === false) box.appendChild(michnaFrNote('tools.michna_fr_none'));
+        else if (fr && !MichnaCore.hasFrench(fr, c)) box.appendChild(michnaFrNote('tools.michna_fr_none_chapter'));
         const firstBlock = box.children.length;   // le titre, et la ligne « pas de traduction » s'il y en a une, précèdent les michnayot
         (book.chapters[c] || []).forEach((text, i) => {
             const block = michnaNode('div', 'tanakh-block michna-block');
@@ -521,6 +529,7 @@ function michnaRenderText(tr) {
             if (french) {
                 const f = michnaNode('p', 'tanakh-fr michna-fr', french);
                 f.lang = 'fr';
+                f.dir = 'ltr';
                 block.appendChild(f);
             }
             michnaCommParagraphs(c, i).forEach(x => block.appendChild(x));

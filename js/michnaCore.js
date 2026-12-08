@@ -152,6 +152,24 @@
         return out;
     }
 
+    // La typographie française : une espace insécable avant « : », une espace fine insécable avant « ; », « ? » et « ! », et à l'intérieur des guillemets « … ».
+    // Les sources écrivent « soir? », « dit: » ou « «Soyez » » ; sans cela, le signe se coupe de son mot en fin de ligne. « ?! » et « 6:3 » (sans espace derrière) restent tels quels.
+    function frenchTypography(text) {
+        var s = String(text || '').replace(/«\s*/g, '«\u00A0').replace(/\s*»/g, '\u00A0»');
+        var out = '';
+        for (var i = 0; i < s.length; i++) {
+            var ch = s.charAt(i);
+            var next = s.charAt(i + 1);
+            if ('?!;:'.indexOf(ch) >= 0 && (next === '' || /[\s)»"”’'?!]/.test(next))) {
+                out = out.replace(/[ \t\r\n]+$/, '');
+                var last = out.charAt(out.length - 1);
+                if (out !== '' && '?!;:\u00A0\u202F'.indexOf(last) < 0) out += ch === ':' ? '\u00A0' : '\u202F';
+            }
+            out += ch;
+        }
+        return out;
+    }
+
     // La traduction française de la Michna (Moïse Schwab, Le Talmud de Jérusalem, via Sefaria ; scripts/build_michna_fr.js) arrive avec ses notes de bas de page
     // (<sup class="footnote-marker"> et <i class="footnote">, qui peut contenir un <i> de titre) : on garde le seul texte de la michna, sans balises ni espaces en trop.
     function cleanFrench(raw) {
@@ -169,7 +187,7 @@
             if (part.charAt(0) === '<') { if (/^<br/i.test(part) && !depth) out += ' '; continue; }
             if (!depth) out += part;
         }
-        return out.replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+        return frenchTypography(out.replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim());
     }
 
     // La traduction de la michna `i` (depuis 0) du chapitre `c` (depuis 0) dans un traité chargé (data/michna/fr-<traité>.json) ; '' s'il n'y en a pas.
@@ -185,5 +203,5 @@
         return !!chapter && chapter.some(function (x) { return typeof x === 'string' && x !== ''; });
     }
 
-    return { cleanFrench: cleanFrench, frenchOf: frenchOf, hasFrench: hasFrench, maskIds: maskIds, summaryOf: summaryOf, hebrewNumber: hebrewNumber, tractates: tractates, find: find, step: step, parseComment: parseComment, stripMarks: stripMarks, splitLines: splitLines, splitLineParts: splitLineParts };
+    return { frenchTypography: frenchTypography, cleanFrench: cleanFrench, frenchOf: frenchOf, hasFrench: hasFrench, maskIds: maskIds, summaryOf: summaryOf, hebrewNumber: hebrewNumber, tractates: tractates, find: find, step: step, parseComment: parseComment, stripMarks: stripMarks, splitLines: splitLines, splitLineParts: splitLineParts };
 }));
