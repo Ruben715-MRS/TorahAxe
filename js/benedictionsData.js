@@ -886,9 +886,9 @@
               table: [
                   { type: 'Fruits (pomme, raisin, etc.)', before: 'Oui (Haets ou Haadama)', note: 'Haets pour un fruit d\'arbre (pomme, raisin), Haadama pour un fruit de la terre (fraise, melon).' },
                   { type: 'Noix, amandes, graines', before: 'Oui', note: 'Haets pour les noix et les amandes ; Haadama pour les cacahuètes et les graines (tournesol, courge).' },
-                  { type: 'Bonbons, chocolat, gâteaux secs', before: 'Oui (Chéhakol)', note: 'Un biscuit à base de farine suit plutôt la règle des gâteaux, plus bas.' },
+                  { type: 'Bonbons, chocolat', before: 'Oui (Chéhakol)', note: 'Ce ne sont pas des produits de farine : ils ne sont pas couverts par Hamotsi.' },
                   { type: 'Glace', before: 'Oui (Chéhakol)', note: 'Mieux de la manger après Birkat Hamazon si possible.' },
-                  { type: 'Gâteaux et pâtisseries ordinaires (gâteau moelleux, cookies simples)', before: 'Généralement non', note: 'On s\'appuie sur Hamotsi : ils sont considérés comme pat haba\'ah bekisnin.' },
+                  { type: 'Gâteaux et pâtisseries ordinaires (gâteau moelleux, cookies simples, biscuits secs)', before: 'Généralement non', note: 'On s\'appuie sur Hamotsi : ils sont considérés comme pat haba\'ah bekisnin.' },
                   { type: 'Gâteaux clairement Mezonot (croustillants, sucrés et fourrés : baklava, wafers, sandwich cookies…)', before: 'Oui (Mezonot)', note: 'Seulement s\'ils remplissent les trois critères.' }
               ],
               bullets: [
