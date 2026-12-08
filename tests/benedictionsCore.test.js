@@ -218,10 +218,15 @@ test('la recherche : singulier et pluriel se confondent, et « pâtes » trouve 
 
 test('la recherche : les noms les plus courts d\'abord, puis les plus longs', () => {
     const names = (q) => C.filterFoods({ query: q }).map(f => f.n);
+    // les noms qui commencent par la recherche passent avant ceux qui ne la contiennent qu'au milieu ou dans une description
     ['pâtes', 'riz', 'pizza', 'soupe', 'gâteau', 'pain'].forEach(q => {
-        const lens = names(q).map(n => n.length);
-        assert.deepStrictEqual(lens, lens.slice().sort((a, b) => a - b), q);
+        const starts = names(q).filter(n => C.normalize(n).indexOf(C.normalize(q).replace(/s$/, '')) === 0).map(n => n.length);
+        assert.deepStrictEqual(starts, starts.slice().sort((a, b) => a - b), q);
     });
+    // « eau » : les noms qui commencent par « Eau » d'abord, pas « Pita » (qui ne cite l'eau que dans sa description)
+    const eau = names('eau');
+    assert.ok(eau.slice(0, 4).every(n => /^eau/i.test(n)), eau.slice(0, 4).join(' | '));
+    assert.ok(eau.indexOf('Pita') > eau.indexOf('Eau gazeuse'));
     assert.strictEqual(names('pâtes')[0], 'Pâtes');
     assert.strictEqual(names('riz')[0], 'Riz');
     assert.strictEqual(names('pizza')[0], 'Pizza');
