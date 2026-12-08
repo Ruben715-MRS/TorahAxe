@@ -205,10 +205,35 @@
         return hasHebrew(s) ? searchHebrew(s) : searchFrench(s);
     }
 
+    // Ce que le dictionnaire sait d'un mot touché dans un verset ou une michna : { word, key, direct, moreDirect, near } ou null (rien d'hébreu).
+    //  - direct : les mots dont c'est l'écriture ou une forme, avec ou sans préfixe collé (הַמֶּלֶךְ → מֶלֶךְ, וַיֹּאמֶר → אָמַר) ; l'écriture exacte d'abord, puis les formes,
+    //    puis le reste de la famille quand le mot est une racine ; au plus 4, `moreDirect` compte le reste ;
+    //  - near : quand rien ne correspond, des mots qui commencent de la même façon (au plus 2) : à lire avec prudence.
+    function lookup(word) {
+        var key = normalizeHebrew(word);
+        if (!key) return null;
+        var found = searchHebrew(word);
+        var variants = prefixVariants(key);
+        var index = formIndex();
+        var family = found.kind === 'root' ? found.family : [];
+        var isDirect = function (e) {
+            return variants.some(function (v) { return e.key === v || (index[v] || []).indexOf(e) >= 0; }) || family.indexOf(e) >= 0;
+        };
+        var rank = function (e) { return e.key === key ? 0 : (variants.indexOf(e.key) >= 0 || (index[key] || []).indexOf(e) >= 0 ? 1 : 2); };
+        var direct = found.results.filter(isDirect)
+            .map(function (e, i) { return { e: e, r: rank(e), i: i }; })
+            .sort(function (a, b) { return a.r - b.r || a.i - b.i; })
+            .map(function (x) { return x.e; });
+        return {
+            word: word, key: key, direct: direct.slice(0, 4), moreDirect: Math.max(0, direct.length - 4),
+            near: direct.length ? [] : found.results.slice(0, 2)
+        };
+    }
+
     return {
         ENTRIES: ENTRIES, normalizeHebrew: normalizeHebrew, normalizeFrench: normalizeFrench, hasHebrew: hasHebrew,
         LEVEL_HIGH: LEVEL_HIGH, LEVEL_MID: LEVEL_MID, levelOf: levelOf, filterByLevel: filterByLevel,
         ALPHABET: ALPHABET, initialStats: initialStats, byInitial: byInitial, rootsOf: rootsOf,
-        entryById: entryById, family: family, search: search
+        entryById: entryById, family: family, search: search, lookup: lookup
     };
 });
