@@ -155,3 +155,48 @@ test('splitLineParts : coupe à travers les morceaux en gras et garde leur mise 
     assert.deepStrictEqual(M.splitLineParts([{ s: 'א, ', k: 'b' }, { s: 'ב', k: '' }]), [[{ s: 'א,', k: 'b' }], [{ s: 'ב', k: '' }]]);
     assert.deepStrictEqual(M.splitLineParts([{ s: 'אבג', k: '' }]), [[{ s: 'אבג', k: '' }]]);
 });
+
+test('cleanFrench : retire les notes de bas de page (même avec un titre en italique dedans) et garde le texte', () => {
+    assert.strictEqual(M.cleanFrench('A partir de quel moment<sup class="footnote-marker">1</sup><i class="footnote"> Le schema.</i> du soir ?'), 'A partir de quel moment du soir ?');
+    assert.strictEqual(M.cleanFrench('A<sup class="footnote-marker">5</sup><i class="footnote"> 2. Cf. tr. <i>Qiddouschin,</i> I, 1.</i> Ce que la fille trouve &amp; gagne'), 'A Ce que la fille trouve & gagne');
+    assert.strictEqual(M.cleanFrench('  un <i>mot</i>  en   italique '), 'un mot en italique');
+    assert.strictEqual(M.cleanFrench('par magiesup>232</sup><i class="footnote">C’est agir.</i>, et'), 'par magie, et');
+    assert.strictEqual(M.cleanFrench(null), '');
+});
+
+test('frenchOf et hasFrench : la michna traduite, \'\' sinon', () => {
+    const book = { chapters: [['un', ''], [], ['', '']] };
+    assert.strictEqual(M.frenchOf(book, 0, 0), 'un');
+    assert.strictEqual(M.frenchOf(book, 0, 1), '');
+    assert.strictEqual(M.frenchOf(book, 5, 0), '');
+    assert.strictEqual(M.frenchOf(null, 0, 0), '');
+    assert.strictEqual(M.hasFrench(book, 0), true);
+    assert.strictEqual(M.hasFrench(book, 1), false);
+    assert.strictEqual(M.hasFrench(book, 2), false);
+    assert.strictEqual(M.hasFrench(null, 0), false);
+});
+
+test('traduction française (Schwab) : chaque fichier fr-<traité>.json colle à la Michna hébraïque, sans balise ni note', () => {
+    const files = fs.readdirSync(DIR).filter(f => /^fr-.+\.json$/.test(f));
+    assert.strictEqual(files.length, 39);
+    files.forEach(f => {
+        const id = f.slice(3, -5);
+        const tr = M.find(index, id);
+        assert.ok(tr, id + ' : traité inconnu');
+        const fr = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'));
+        const he = JSON.parse(fs.readFileSync(path.join(DIR, id + '.json'), 'utf8'));
+        assert.strictEqual(fr.id, id);
+        assert.strictEqual(fr.chapters.length, he.chapters.length, id + ' : nombre de chapitres');
+        fr.chapters.forEach((ch, c) => {
+            assert.ok(ch.length <= he.chapters[c].length, id + ' ' + (c + 1) + ' : plus de michnayot que l\'hébreu');
+            ch.forEach(x => {
+                assert.strictEqual(typeof x, 'string');
+                assert.ok(!/[<>]|&[a-z]+;|footnote/.test(x), id + ' ' + (c + 1) + ' : reste de HTML ou de note');
+                assert.strictEqual(x, x.trim());
+            });
+        });
+        assert.ok(fr.chapters.some(ch => ch.some(Boolean)), id + ' : fichier sans traduction');
+    });
+    // Les traités que Schwab ne couvre pas n'ont pas de fichier ; l'écran le dit.
+    ['avot', 'eduyot', 'zevachim', 'kelim'].forEach(id => assert.ok(!fs.existsSync(path.join(DIR, 'fr-' + id + '.json')), id));
+});

@@ -18712,6 +18712,8 @@ body:has(#screen-recit:not(.hidden))::after {
 .talmud-michna-ref .tool-history-chip { min-height: 32px; padding: 2px 12px; font-size: 13px; }
 .michna-talmud-chip { margin-inline-start: 6px; }
 .michna-lines .michna-line, .talmud-lines .michna-line { display: block; }
+.michna-fr { margin: 2px 0 10px; }
+.michna-fr-none { margin: 0 0 12px; }
 .michna-block.is-flash { animation: michnaFlash 1.5s ease-out; border-radius: 12px; }
 @keyframes michnaFlash { 0% { background-color: rgba(212, 160, 23, 0.35); } 100% { background-color: transparent; } }
 @media (prefers-reduced-motion: reduce) { .michna-block.is-flash { animation: none; background-color: rgba(212, 160, 23, 0.2); } }

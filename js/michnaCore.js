@@ -6,6 +6,7 @@
 //   index.json : { sedarim: [ { id, he, fr, tractates: [ { id, he, fr, chapters, mishnayot } ] } ] }
 //   <traité>.json : { chapters: [ chapitre → [ michna → [texte, [commentaires du Bartenura]] ] ] }
 // Un commentaire est du texte avec <b> (le mot commenté, le dibour hamatkhil), <i> (une citation) et <small> (une variante) ; tout le reste est du texte.
+//   fr-<traité>.json : { v, id, chapters: [ chapitre → [ michna → traduction française ] ] } (Schwab, domaine public ; absent des traités que Schwab ne couvre pas).
 //   <commentateur>-<traité>.json : { chapters: [ chapitre → [ michna → [commentaires] ] ] } ; counts-<traité>.json : { order, chapters: [ chapitre → [ masque ] ] }.
 
 (function (root, factory) {
@@ -151,5 +152,38 @@
         return out;
     }
 
-    return { maskIds: maskIds, summaryOf: summaryOf, hebrewNumber: hebrewNumber, tractates: tractates, find: find, step: step, parseComment: parseComment, stripMarks: stripMarks, splitLines: splitLines, splitLineParts: splitLineParts };
+    // La traduction française de la Michna (Moïse Schwab, Le Talmud de Jérusalem, via Sefaria ; scripts/build_michna_fr.js) arrive avec ses notes de bas de page
+    // (<sup class="footnote-marker"> et <i class="footnote">, qui peut contenir un <i> de titre) : on garde le seul texte de la michna, sans balises ni espaces en trop.
+    function cleanFrench(raw) {
+        // Une balise <sup> mal formée chez Sefaria (« magiesup>232</sup> », sans le « < ») est retirée de la même façon.
+        var s = String(raw || '').replace(/<sup[^>]*>[\s\S]*?<\/sup>/g, '').replace(/sup>[^<]*<\/sup>/g, '');
+        var out = '';
+        var re = /<(\/?)i(\s[^>]*)?>|<[^>]*>|[^<]+/g;
+        var m;
+        var depth = 0;   // > 0 : on est dans une note
+        var tags = [];   // pour chaque <i> ouvert : true si c'est une note
+        while ((m = re.exec(s))) {
+            var part = m[0];
+            if (/^<\/i>$/.test(part)) { if (tags.pop()) depth--; continue; }
+            if (/^<i[\s>]/.test(part)) { var note = depth > 0 || /class="footnote"/.test(part); tags.push(note); if (note) depth++; continue; }
+            if (part.charAt(0) === '<') { if (/^<br/i.test(part) && !depth) out += ' '; continue; }
+            if (!depth) out += part;
+        }
+        return out.replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+    }
+
+    // La traduction de la michna `i` (depuis 0) du chapitre `c` (depuis 0) dans un traité chargé (data/michna/fr-<traité>.json) ; '' s'il n'y en a pas.
+    function frenchOf(book, c, i) {
+        var chapter = book && book.chapters ? book.chapters[c] : null;
+        var text = chapter ? chapter[i] : '';
+        return typeof text === 'string' ? text : '';
+    }
+
+    // Le chapitre `c` a-t-il au moins une michna traduite ?
+    function hasFrench(book, c) {
+        var chapter = book && book.chapters ? book.chapters[c] : null;
+        return !!chapter && chapter.some(function (x) { return typeof x === 'string' && x !== ''; });
+    }
+
+    return { cleanFrench: cleanFrench, frenchOf: frenchOf, hasFrench: hasFrench, maskIds: maskIds, summaryOf: summaryOf, hebrewNumber: hebrewNumber, tractates: tractates, find: find, step: step, parseComment: parseComment, stripMarks: stripMarks, splitLines: splitLines, splitLineParts: splitLineParts };
 }));
