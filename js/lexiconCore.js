@@ -11,7 +11,7 @@
 //    les formes quand on tape une racine de trois lettres connue (c'est alors la famille qui s'affiche).
 //  - Les niveaux de fréquence dans la Torah (Genèse à Deutéronome), de 1 à 3, comme les niveaux de renommée des figures : 3 · très fréquent
 //    (100 occurrences ou plus), 2 · courant (20 à 99), 1 · rare (1 à 19) ; 0 pour un mot absent de la Torah (aucune marque). Les seuils sont ici,
-//    et un seul endroit : ils donnent 143 mots au niveau 3 (64 % du texte de la Torah), 378 au niveau 2 et 810 au niveau 1 ; 171 mots sont absents.
+//    et un seul endroit : ils donnent 143 mots au niveau 3 (64 % du texte de la Torah), 389 au niveau 2 et 1 988 au niveau 1 ; 480 mots sont absents de la Torah.
 //  - L'index des 22 lettres : les mots (ou les racines) qui commencent par une lettre, dans l'ordre alphabétique.
 // Les entrées sont rangées de la plus fréquente à la moins fréquente (js/lexiconData.js) : à score égal, le mot le plus courant passe en premier.
 
