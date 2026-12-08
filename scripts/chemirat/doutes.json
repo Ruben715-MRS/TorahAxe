@@ -1,0 +1,381 @@
+{
+ "v": 1,
+ "echelle": {
+  "1": "sérieux",
+  "2": "moyen",
+  "3": "léger"
+ },
+ "doutes": [
+  {
+   "klal": "lh1",
+   "seif": "9",
+   "gravite": 2,
+   "sujet": "« délatoria »",
+   "doute": "Nuance du seif 9 (« délatoria ») à faire vérifier par un rav."
+  },
+  {
+   "klal": "lh1",
+   "seif": "général",
+   "gravite": 3,
+   "sujet": "Termes",
+   "doute": "Lachon hara, rekhilouth, avak lachon hara laissés transcrits, sans traduction."
+  },
+  {
+   "klal": "lh1",
+   "seif": "général",
+   "gravite": 3,
+   "sujet": "Références",
+   "doute": "Renvois « plus haut / plus bas » repris tels quels."
+  },
+  {
+   "klal": "lh2",
+   "seif": "12 (note)",
+   "gravite": 1,
+   "sujet": "Correction du texte source",
+   "doute": "« ועל פי הרב » a été lu « ועל פי רוב » (« le plus souvent »), probable faute du texte source : la phrase change de sens selon la lecture."
+  },
+  {
+   "klal": "lh2",
+   "seif": "4",
+   "gravite": 2,
+   "sujet": "« בזה שראובן עבר »",
+   "doute": "Le sens est rendu avec une précision entre parenthèses (« il ne doit pas le croire »)."
+  },
+  {
+   "klal": "lh2",
+   "seif": "général",
+   "gravite": 3,
+   "sujet": "Références",
+   "doute": "« Bava Metsia 82 » et « Chaaré Téchouva article 214 » repris tels quels."
+  },
+  {
+   "klal": "lh2",
+   "seif": "général",
+   "gravite": 3,
+   "sujet": "« Yad Haketana »",
+   "doute": "Nom d'ouvrage laissé tel quel."
+  },
+  {
+   "klal": "lh2",
+   "seif": "général",
+   "gravite": 3,
+   "sujet": "« (הגהה) »",
+   "doute": "Rendu par « Fin de la glose »."
+  },
+  {
+   "klal": "lh2",
+   "seif": "12",
+   "gravite": 3,
+   "sujet": "Paroles de l'auteur et note",
+   "doute": "Le seif 12 mêle les paroles de l'auteur et une très longue note : les deux sont traduites."
+  },
+  {
+   "klal": "lh3",
+   "seif": "2",
+   "gravite": 1,
+   "sujet": "Portée de la permission",
+   "doute": "Bien rendre que la permission ne vise que l'avak lachon hara et que le critère est la honte qu'on aurait à le dire en face."
+  },
+  {
+   "klal": "lh3",
+   "seif": "7",
+   "gravite": 1,
+   "sujet": "Gradation",
+   "doute": "La gradation (craignant D. / de ceux du milieu / chose qui penche vers la culpabilité) doit rester exacte."
+  },
+  {
+   "klal": "lh3",
+   "seif": "1",
+   "gravite": 2,
+   "sujet": "« הלבנת פנים »",
+   "doute": "Rendu par « faire pâlir le visage de l'autre (l'humiliation en public) »."
+  },
+  {
+   "klal": "lh3",
+   "seif": "4",
+   "gravite": 2,
+   "sujet": "« לשון הרע בצנעא »",
+   "doute": "Rendu par « lachon hara dissimulé »."
+  },
+  {
+   "klal": "lh3",
+   "seif": "général",
+   "gravite": 3,
+   "sujet": "Renvois",
+   "doute": "Renvois aux règles 4, 5 et 10 repris tels quels."
+  },
+  {
+   "klal": "lh4",
+   "seif": "4",
+   "gravite": 1,
+   "sujet": "Faute isolée, témoins, juges, maître",
+   "doute": "Tout le mouvement « faute isolée / deux témoins / juges / maître » et la note sur la femme mariée (cas où l'on doit informer le mari) : une approximation peut rendre permis ou interdit ce qui ne l'est pas."
+  },
+  {
+   "klal": "lh4",
+   "seif": "1 (note)",
+   "gravite": 1,
+   "sujet": "Statut de l'apikorsouth",
+   "doute": "Le statut de l'apikorsouth (renvoi à la règle 8)."
+  },
+  {
+   "klal": "lh4",
+   "seif": "10",
+   "gravite": 1,
+   "sujet": "Shoulhan Aroukh Yoré Dé'a",
+   "doute": "Dernière parenthèse (la veille de Chabbat) traduite littéralement, sens à confirmer."
+  },
+  {
+   "klal": "lh4",
+   "seif": "7",
+   "gravite": 2,
+   "sujet": "« בשער בת רבים »",
+   "doute": "Rendu par « à la porte de Bat-Rabim (c'est-à-dire en public) », avec le renvoi aux conditions du Béer Maïm 'Haïm."
+  },
+  {
+   "klal": "lh4",
+   "seif": "9",
+   "gravite": 2,
+   "sujet": "Citation de Chabbat 69",
+   "doute": "« שגג בכרת והזיד בלאו » traduit littéralement."
+  },
+  {
+   "klal": "lh4",
+   "seif": "11",
+   "gravite": 2,
+   "sujet": "Sujet ajouté",
+   "doute": "Fin du premier paragraphe : le sujet de « [celui qui répond] a néanmoins visé à le rabaisser » est ajouté entre crochets, le texte est elliptique."
+  },
+  {
+   "klal": "lh4",
+   "seif": "11 (glose)",
+   "gravite": 2,
+   "sujet": "Arakhin 16b",
+   "doute": "Citation abrégée comme dans la source."
+  },
+  {
+   "klal": "lh4",
+   "seif": "intro",
+   "gravite": 3,
+   "sujet": "« מבין אדם למקום »",
+   "doute": "Rendu par « ce qui concerne l'homme et le Lieu (D.) »."
+  },
+  {
+   "klal": "lh4",
+   "seif": "12",
+   "gravite": 3,
+   "sujet": "« כמעות לא יוכל לתקן »",
+   "doute": "Rattaché à Ecclésiaste 1:15."
+  },
+  {
+   "klal": "lh5",
+   "seif": "3 (note)",
+   "gravite": 1,
+   "sujet": "Apaiser une dispute",
+   "doute": "Permission de dire que la faute vient de la sottise et non de la provocation, afin d'alléger la haine."
+  },
+  {
+   "klal": "lh5",
+   "seif": "6",
+   "gravite": 1,
+   "sujet": "Selon la personne",
+   "doute": "L'exemple des 3 ou 4 heures d'étude par jour selon le niveau de la personne, et le contresens du « ce qui t'est odieux » (Hillel)."
+  },
+  {
+   "klal": "lh5",
+   "seif": "1",
+   "gravite": 2,
+   "sujet": "Phrase elliptique",
+   "doute": "« ou des interdits entre l'homme et son prochain, comme la vengeance et la rancune » : sujet sous-entendu, complété entre crochets."
+  },
+  {
+   "klal": "lh5",
+   "seif": "2",
+   "gravite": 2,
+   "sujet": "« דמו ודם זרעיותיו תלויין בהמספר »",
+   "doute": "Rendu littéralement : « son sang et le sang de sa descendance seront suspendus à ce narrateur »."
+  },
+  {
+   "klal": "lh5",
+   "seif": "2",
+   "gravite": 3,
+   "sujet": "« אין חסרון גדול מזה »",
+   "doute": "Compris comme « il n'y a pas de plus grand dommage que cela »."
+  },
+  {
+   "klal": "lh5",
+   "seif": "2",
+   "gravite": 3,
+   "sujet": "Citation du Rambam",
+   "doute": "Citation (Avoth 1:17) abrégée comme dans la source."
+  },
+  {
+   "klal": "lh5",
+   "seif": "7",
+   "gravite": 3,
+   "sujet": "« דבה »",
+   "doute": "Rendu par « mauvaise rumeur »."
+  },
+  {
+   "klal": "lh6",
+   "seif": "1",
+   "gravite": 1,
+   "sujet": "« דאי לאו הכי, הרי הוא שונה את העון בכפלים »",
+   "doute": "Obscur dans l'édition numérique : rendu littéralement (« car autrement, il double la faute »). Le sens exact est incertain."
+  },
+  {
+   "klal": "lh6",
+   "seif": "2",
+   "gravite": 1,
+   "sujet": "Écouter pour se protéger ou corriger",
+   "doute": "Les trois cas où l'écoute est permise (protection personnelle, correction, apaisement) et l'interdiction absolue de croire ; « אם אמת הוא » rendu « et qu'elle est vraie »."
+  },
+  {
+   "klal": "lh6",
+   "seif": "3",
+   "gravite": 1,
+   "sujet": "Procédure avant d'écouter",
+   "doute": "Demander d'abord si la chose concerne l'auditeur ou s'il peut corriger."
+  },
+  {
+   "klal": "lh6",
+   "seif": "8 (note)",
+   "gravite": 1,
+   "sujet": "Jugement d'un tribunal",
+   "doute": "Note très longue (la plus délicate) : « ולא עוד אלא שמטריחין אותי להשיב הגזלה לבעליו » est une allusion obscure, rendue littéralement ; « מזלא דהאי גברא קגרים » ; « בדידה המצוה » rendu « pour lui, le commandement »."
+  },
+  {
+   "klal": "lh6",
+   "seif": "10",
+   "gravite": 1,
+   "sujet": "« לחוש » (se méfier) / « croire »",
+   "doute": "Distinction entre se méfier et croire, présomption de bonne conduite, cas de celui qui est tenu pour méchant (« שביק התרא ואכיל אסורא »), renvoi à la règle 9 de la 2e partie pour les autres."
+  },
+  {
+   "klal": "lh6",
+   "seif": "12",
+   "gravite": 1,
+   "sujet": "Fin du texte",
+   "doute": "Le texte hébreu se termine sur la condition « s'il n'a pas encore raconté à d'autres » sans traiter le cas contraire : vérifier dans l'édition imprimée s'il manque un passage."
+  },
+  {
+   "klal": "lh6",
+   "seif": "4 (note)",
+   "gravite": 2,
+   "sujet": "« להוציא מה שיש בלבו עליו »",
+   "doute": "Ambigu (le cœur de qui ?), laissé neutre."
+  },
+  {
+   "klal": "lh6",
+   "seif": "5",
+   "gravite": 2,
+   "sujet": "Ketoubot 5 et trois points",
+   "doute": "Référence « Ketoubot (page 5) » reprise telle quelle ; les trois points (a, b, c)."
+  },
+  {
+   "klal": "lh6",
+   "seif": "11",
+   "gravite": 2,
+   "sujet": "« עד אחד כשר... לא מהני, רק לשבועה »",
+   "doute": "Rendu « ne sert à rien, si ce n'est pour [obliger au] serment »."
+  },
+  {
+   "klal": "lh6",
+   "seif": "8 (note)",
+   "gravite": 2,
+   "sujet": "Références",
+   "doute": "Roch, Pilpoula Harifata, Nida 68a, Berakhot 7 et 19 repris tels quels."
+  },
+  {
+   "klal": "lh6",
+   "seif": "général",
+   "gravite": 3,
+   "sujet": "« בשאט נפש »",
+   "doute": "Rendu « avec mépris » (harmonisé dans les règles 6 et 7)."
+  },
+  {
+   "klal": "lh7",
+   "seif": "5",
+   "gravite": 1,
+   "sujet": "Accepter le lachon hara sur un transgresseur notoire",
+   "doute": "Permission d'accepter le lachon hara sur un homme déjà tenu pour méchant, pour des interdits connus de tout Israël : à faire vérifier pour les conditions exactes."
+  },
+  {
+   "klal": "lh7",
+   "seif": "7",
+   "gravite": 1,
+   "sujet": "Maître et confident",
+   "doute": "Phrase très longue sur le maître et le confident (règle 4, seif 5), rendue au plus près ; l'histoire de Touvia (Pessa'him 113)."
+  },
+  {
+   "klal": "lh7",
+   "seif": "8",
+   "gravite": 1,
+   "sujet": "Deux conditions",
+   "doute": "Avoir vu soi-même ; seulement s'éloigner de lui, sans raconter, sans lui faire perdre d'argent ni le frapper."
+  },
+  {
+   "klal": "lh7",
+   "seif": "10",
+   "gravite": 1,
+   "sujet": "« דברים הנכרים »",
+   "doute": "Rendu « indices manifestes » : terme-clé de toute la fin de la règle, rendu en français de façon descriptive, pas technique."
+  },
+  {
+   "klal": "lh7",
+   "seif": "13",
+   "gravite": 1,
+   "sujet": "Coups infligés par un tribunal",
+   "doute": "Autorisation donnée à un tribunal de frapper pour obtenir un aveu, rendue littéralement ; ne pas l'étendre aux particuliers."
+  },
+  {
+   "klal": "lh7",
+   "seif": "7 (3e §)",
+   "gravite": 2,
+   "sujet": "« ויהיה אהנו מעשיו »",
+   "doute": "Obscur, rendu « que ses actes portent du fruit »."
+  },
+  {
+   "klal": "lh7",
+   "seif": "9",
+   "gravite": 2,
+   "sujet": "« לפי תומו »",
+   "doute": "Défini dans le Béer Maïm 'Haïm, rendu « sans arrière-pensée »."
+  },
+  {
+   "klal": "lh7",
+   "seif": "10",
+   "gravite": 2,
+   "sujet": "« העושקו »",
+   "doute": "Probablement une faute pour « העושהו » (« celui qui l'a fait »)."
+  },
+  {
+   "klal": "lh7",
+   "seif": "10 (note)",
+   "gravite": 2,
+   "sujet": "« שבע חקירות »",
+   "doute": "Rendu « sept enquêtes »."
+  },
+  {
+   "klal": "lh7",
+   "seif": "3",
+   "gravite": 2,
+   "sujet": "« מוציא שם רע » et Séfer Mitsvot Katan",
+   "doute": "Renvoi à l'interdit n° 235 repris tel quel."
+  },
+  {
+   "klal": "lh7",
+   "seif": "3",
+   "gravite": 3,
+   "sujet": "« קשר רשעים אין מן המנין »",
+   "doute": "Rendu « une alliance de méchants n'est pas comptée »."
+  },
+  {
+   "klal": "lh7",
+   "seif": "14",
+   "gravite": 3,
+   "sujet": "Mar Zoutra et « לא יוסיף »",
+   "doute": "Histoire de Mar Zoutra reprise telle quelle ; renvoi à Deutéronome 25:3 ajouté."
+  }
+ ]
+}

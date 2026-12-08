@@ -40,7 +40,7 @@ test('aucun renvoi aux notes (« (א) ») ne reste dans le texte hébreu', () =>
 
 test('chaque jour « traduit » a sa traduction pour tous ses seifim, son titre et son « à retenir »', () => {
     const traduits = plan.jours.filter(j => j.traduit);
-    assert.ok(traduits.length >= 53);   // règles 1 à 6
+    assert.ok(traduits.length >= 63);   // règles 1 à 7
     traduits.forEach(j => {
         const fr = read('fr/' + j.klal + '.json');
         const he = read('he/' + j.klal + '.json');
