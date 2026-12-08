@@ -2,7 +2,8 @@
 const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..', '..');
-const D = JSON.parse(fs.readFileSync(path.join(__dirname, 'doutes.json'), 'utf8')).doutes;
+const DJ = JSON.parse(fs.readFileSync(path.join(__dirname, 'doutes.json'), 'utf8'));
+const D = DJ.doutes;
 const plan = JSON.parse(fs.readFileSync(path.join(root, 'data/chemirat/plan.json'), 'utf8'));
 const dayOf = (klal, seif) => {
   const n = parseInt(seif, 10);
@@ -18,7 +19,7 @@ const intro = {
   3: 'Choix de vocabulaire, idiomes, citations et renvois repris tels quels : sans conséquence sur la loi.'
 };
 let out = '# Séfer \'Hafets \'Haïm — doutes de traduction\n\n';
-out += 'Document généré à partir de `scripts/chemirat/doutes.json`. Les traductions sont de TorahAxe (de l\'hébreu), sans emprunt à une traduction publiée, et **n\'ont pas été relues par un rav**.\n\n';
+out += 'Document généré à partir de `scripts/chemirat/doutes.json`. Les traductions sont de TorahAxe (de l\'hébreu), sans emprunt à une traduction publiée, et **n\'ont pas été relues par un rav**. Une revue externe a été appliquée : chaque doute porte son verdict (« Corrigé », « Gardé », « À vérifier dans l\'imprimé », « Source ajoutée (à contrôler) », « Pour le rav »). Les références ajoutées d\'après la revue sont à contrôler dans les textes avant publication.\n\n';
 const cnt = g => D.filter(x => x.gravite === g).length;
 out += `Total : **${D.length}** doutes — gravité 1 : ${cnt(1)} ; gravité 2 : ${cnt(2)} ; gravité 3 : ${cnt(3)}.\n\n`;
 for (const g of [1, 2, 3]) {
@@ -28,8 +29,13 @@ for (const g of [1, 2, 3]) {
   for (const x of items) {
     if (x.klal !== cur) { cur = x.klal; out += (cur && out.endsWith('\n\n') ? '' : '\n') + `### ${label(x.klal)}\n\n`; }
     const j = dayOf(x.klal, x.seif);
-    out += `- **${x.sujet}** (seif ${x.seif}${j ? ', jour ' + j : ''}) : ${x.doute}\n`;
+    out += `- **${x.sujet}** (seif ${x.seif}${j ? ', jour ' + j : ''}) : ${x.doute}${x.revue ? ' — **Revue :** ' + x.revue : ''}\n`;
   }
+  out += '\n';
+}
+if (DJ.rav && DJ.rav.length) {
+  out += '## Ce qui reste pour le rav\n\nUne fois les corrections de la revue appliquées, ces points demandent encore un jugement halakhique que la traduction ne peut pas trancher.\n\n';
+  for (const q of DJ.rav) out += `- [ ] ${q}\n`;
   out += '\n';
 }
 fs.writeFileSync(path.join(root, 'docs/chemirat-doutes.md'), out);
