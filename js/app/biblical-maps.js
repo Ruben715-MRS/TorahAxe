@@ -1,7 +1,7 @@
 // =========================================================================
 // === LES CARTES BIBLIQUES (écran de l'Atelier) ===
 // =========================================================================
-// Quatre cartes du Levant (js/biblicalMapsCore.js), dessinées à la main sur le fond des cartes historiques : un menu choisit la carte, des puces
+// Sept cartes du Levant (js/biblicalMapsCore.js), dessinées à la main sur le fond des cartes historiques : un menu choisit la carte, des puces
 // choisissent la vue (d'ensemble ou de détail) et, pour la poursuite d'Abraham, l'une des deux versions. Les lieux sont des repères HTML posés sur
 // la carte (et non des couches de texte) : ils portent le nom hébreu, ne demandent aucune police du réseau et se touchent comme des boutons.
 // Les plus fins n'apparaissent qu'au zoom (niveau `lv`), pour que les noms ne s'empilent pas. Comme partout dans l'Atelier, la fiche (la liste des

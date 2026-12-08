@@ -1,8 +1,8 @@
 // =========================================================================
 // === LES CARTES BIBLIQUES — DONNÉES ET RÈGLES (outil de l'Atelier) ===
 // =========================================================================
-// Quatre cartes du Levant, refaites à la main d'après un ouvrage de référence en culture biblique : les lieux où Abraham a séjourné, la
-// guerre des rois (Genèse 14), les lieux de Jacob et de ses enfants, et les quarante-deux étapes du désert (Nombres 33). Comme les cartes
+// Sept cartes du Levant, refaites à la main d'après un ouvrage de référence en culture biblique : les lieux où Abraham a séjourné, la
+// guerre des rois (Genèse 14), les lieux de Jacob et de ses enfants, et les quarante-deux étapes du désert (Nombres 33), puis Guerizim et Ebal, le partage par tribu et les royaumes autour d'Israël. Comme les cartes
 // historiques (js/historyMapsCore.js), tout est dessiné à la main, donc approximatif : une position est un repère, pas un relevé. Là où
 // l'ouvrage met un point d'interrogation (`doubt: true`), l'emplacement est discuté. Les noms hébreux sont sans voyelles, comme dans
 // js/genealogyCore.js.
@@ -53,7 +53,7 @@
         ]
     };
 
-    // --- Les quatre cartes -----------------------------------------------------------------------------
+    // --- Les sept cartes -----------------------------------------------------------------------------
     var MAPS = [
         {
             id: 'abraham', icon: '⛺', name: "Lieux où Abraham a séjourné", ref: 'Genèse 11 – 25',
