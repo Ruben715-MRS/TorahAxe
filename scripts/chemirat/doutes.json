@@ -586,6 +586,209 @@
    "gravite": 3,
    "sujet": "« אבק לשון הרע »",
    "doute": "Laissé transcrit (« avak lachon hara »), avec une glose « la poussière du lachon hara » dans l'introduction."
+  },
+  {
+   "klal": "lh10",
+   "seif": "2",
+   "gravite": 1,
+   "sujet": "Les sept détails (conditions)",
+   "doute": "Liste des sept conditions permettant de raconter une injustice : en particulier la 3e (reprendre d'abord, avec renvoi au seif 7) et la 7e (ne pas nuire plus que ne le ferait un tribunal, avec renvoi à la règle 9 de la 2e partie). Toute la règle repose sur cette liste : à relire mot à mot."
+  },
+  {
+   "klal": "lh10",
+   "seif": "4",
+   "gravite": 1,
+   "sujet": "Phrase sur la dénonciation (malshinout)",
+   "doute": "« בפרט אם... יוכל לבוא לענין מלשינות, אפילו אם ישלמו כל הפרטים, גם כן אסור » : phrase réordonnée en français pour la clarté (« dans ce cas, même si tous les détails sont réunis, il est aussi interdit... »)."
+  },
+  {
+   "klal": "lh10",
+   "seif": "4",
+   "gravite": 1,
+   "sujet": "Profit « même sans aider la victime »",
+   "doute": "Le texte permet de raconter pour détourner du mal ou pour que le fautif se corrige, même si l'on ne peut pas aider la victime : permission large, à faire valider."
+  },
+  {
+   "klal": "lh10",
+   "seif": "5",
+   "gravite": 1,
+   "sujet": "Publier la faute de celui qui médit",
+   "doute": "Si tous les détails sont réunis, il est permis de publier devant les gens le déshonneur de celui qui a fait du lachon hara ; mais interdit de le rapporter à celui dont on a parlé (rekhilouth)."
+  },
+  {
+   "klal": "lh10",
+   "seif": "6",
+   "gravite": 1,
+   "sujet": "Prendre les devants contre un colporteur",
+   "doute": "Permission de parler, même si la personne concernée ne sait pas encore, pour que les paroles du colporteur ne soient pas acceptées : conditions à vérifier."
+  },
+  {
+   "klal": "lh10",
+   "seif": "7",
+   "gravite": 1,
+   "sujet": "« Devant trois personnes » (be-apei telata)",
+   "doute": "La raison (éviter qu'on pense qu'il flatte l'autre en face et le dénigre en secret) et la précision que les auditeurs ne doivent toujours pas croire fermement."
+  },
+  {
+   "klal": "lh10",
+   "seif": "8",
+   "gravite": 1,
+   "sujet": "« אפשר שיש להקל »",
+   "doute": "Indulgence quand on craint la personne : formule hésitante (« il est possible de se montrer plus indulgent »), rendue comme telle."
+  },
+  {
+   "klal": "lh10",
+   "seif": "9",
+   "gravite": 1,
+   "sujet": "Celui qui est connu pour dire la vérité",
+   "doute": "Exception à « devant trois personnes » pour celui qui est tenu pour ne dire que la vérité, en face comme en son absence ; tous les autres détails restent exigés."
+  },
+  {
+   "klal": "lh10",
+   "seif": "13",
+   "gravite": 1,
+   "sujet": "Opinion de l'auteur (« נראה לי »)",
+   "doute": "La permission de raconter pour obtenir restitution ou empêcher une offense à venir est présentée comme l'avis de l'auteur lui-même (« il me semble »), rendue comme telle."
+  },
+  {
+   "klal": "lh10",
+   "seif": "14 (note)",
+   "gravite": 1,
+   "sujet": "Raconter pour dissiper son inquiétude",
+   "doute": "Note : « ואפשר דהוא הדין » (il est possible que la règle soit la même) : permission hypothétique, avec renvoi à Proverbes 12:25 (Yoma 75a) ajouté par moi entre crochets."
+  },
+  {
+   "klal": "lh10",
+   "seif": "17",
+   "gravite": 1,
+   "sujet": "« Moi, je n'ai pas fait cette chose »",
+   "doute": "Réponse conseillée à la question « qui a fait cela ? » quand on soupçonne le répondant ; la formule ne vaut que si le répondant n'est pas l'auteur ; parenthèse sur les cas où il faudrait raconter de toute façon."
+  },
+  {
+   "klal": "lh10",
+   "seif": "3",
+   "gravite": 2,
+   "sujet": "« הרואה טוב ממנו »",
+   "doute": "Cette permission ne vaut que pour celui qui n'est pas lui-même fautif des mêmes fautes ; histoire de Yéhou (Osée 1:4, II Rois 10:30)."
+  },
+  {
+   "klal": "lh10",
+   "seif": "4",
+   "gravite": 2,
+   "sujet": "« ומבשרך לא תתעלם »",
+   "doute": "Verset d'Isaïe 58:7 invoqué à tort pour punir un proche ; rendu au plus près."
+  },
+  {
+   "klal": "lh10",
+   "seif": "4 (note)",
+   "gravite": 2,
+   "sujet": "« חברך חברא אית ליה »",
+   "doute": "Rendu « ton prochain a un prochain (la chose circulera) »."
+  },
+  {
+   "klal": "lh10",
+   "seif": "5",
+   "gravite": 2,
+   "sujet": "« והוא אביו או רבו »",
+   "doute": "Fin ambiguë (de qui s'agit-il, père ou maître ?) : rendue « [celui dont on parle] »."
+  },
+  {
+   "klal": "lh10",
+   "seif": "6",
+   "gravite": 2,
+   "sujet": "« רוכל » et « מרגל »",
+   "doute": "Tous deux rendus « colporteur »."
+  },
+  {
+   "klal": "lh10",
+   "seif": "7",
+   "gravite": 2,
+   "sujet": "« ישתנה מסופו לתחילתו »",
+   "doute": "Rendu « renversé de bout en bout »."
+  },
+  {
+   "klal": "lh10",
+   "seif": "10",
+   "gravite": 2,
+   "sujet": "Faute entre l'homme et le Lieu",
+   "doute": "Même règle, mais interdit de raconter sauf faute répétée, délibérée et connue de tous (règle 4, seif 7)."
+  },
+  {
+   "klal": "lh10",
+   "seif": "11",
+   "gravite": 2,
+   "sujet": "Raconter ce qu'on nous a fait",
+   "doute": "L'intention n'est presque jamais un profit : à relire pour le sens des « sauf de la manière du seif 13 »."
+  },
+  {
+   "klal": "lh10",
+   "seif": "12",
+   "gravite": 2,
+   "sujet": "« עון פלילי »",
+   "doute": "Rendu « faute pour laquelle on est jugé » (comme en règle 8)."
+  },
+  {
+   "klal": "lh10",
+   "seif": "14",
+   "gravite": 2,
+   "sujet": "« קשה לצייר מן הכל »",
+   "doute": "Rendu « difficile à réaliser pour tous »."
+  },
+  {
+   "klal": "lh10",
+   "seif": "17",
+   "gravite": 2,
+   "sujet": "Sanhédrin 11 et Séfer 'Hassidim § 22",
+   "doute": "Références reprises telles quelles ; « לפנים משורת הדין » rendu « en deçà de la ligne de la loi »."
+  },
+  {
+   "klal": "lh10",
+   "seif": "14",
+   "gravite": 3,
+   "sujet": "« נופך »",
+   "doute": "Rendu « léger complément »."
+  },
+  {
+   "klal": "lh10",
+   "seif": "14",
+   "gravite": 3,
+   "sujet": "« מוציא שם רע »",
+   "doute": "Rendu « celui qui répand une mauvaise réputation »."
+  },
+  {
+   "klal": "lh10",
+   "seif": "14",
+   "gravite": 3,
+   "sujet": "Place de l'astérisque",
+   "doute": "L'astérisque du 5e détail renvoie à la note placée à la fin du 7e détail dans le texte hébreu ; conservée telle quelle."
+  },
+  {
+   "klal": "lh10",
+   "seif": "7",
+   "gravite": 3,
+   "sujet": "« לגנוב דעתו »",
+   "doute": "Rendu « le tromper »."
+  },
+  {
+   "klal": "lh10",
+   "seif": "6",
+   "gravite": 3,
+   "sujet": "« צדיק הראשון בריבו »",
+   "doute": "Rendu « le premier est juste dans sa cause » (Proverbes 18:17)."
+  },
+  {
+   "klal": "lh10",
+   "seif": "15",
+   "gravite": 3,
+   "sujet": "Proverbes 18:21",
+   "doute": "« La mort et la vie sont au pouvoir de la langue »."
+  },
+  {
+   "klal": "lh10",
+   "seif": "16",
+   "gravite": 3,
+   "sujet": "« קבלת רכילות »",
+   "doute": "Rendu « acceptation de la rekhilouth » (le texte emploie rekhilouth pour lachon hara)."
   }
  ]
 }
