@@ -1307,6 +1307,160 @@
    "gravite": 3,
    "sujet": "« בוותרנותו »",
    "doute": "Rendu « par sa générosité »."
+  },
+  {
+   "klal": "rk9",
+   "seif": "15",
+   "gravite": 1,
+   "sujet": "Ceux qui renient la Torah",
+   "doute": "Dernier paragraphe : « c'est un commandement de rendre publique leur opinion mensongère et de les dénigrer » pour ceux qui renient la Torah ne serait-ce qu'en une lettre ou se moquent des Sages : traduit fidèlement ; passage très délicat (qui est visé, dans quelles limites, en quel cadre) : à faire relire par un rav ; le « à retenir » dit seulement de ne pas l'appliquer sans demander à un rav."
+  },
+  {
+   "klal": "rk9",
+   "seif": "1",
+   "gravite": 1,
+   "sujet": "Cinq conditions pour avertir son prochain",
+   "doute": "Permission (et devoir) d'avertir un ami d'un tort certain, avec les cinq conditions du seif 2 : rendu littéralement."
+  },
+  {
+   "klal": "rk9",
+   "seif": "2",
+   "gravite": 1,
+   "sujet": "Condition 5 et mal réel",
+   "doute": "Seul est permis le récit qui n'entraîne pas de mal réel (seulement la perte du bien que faisait l'autre) ; sinon, conditions des seifim 5 et 6 : rendu littéralement."
+  },
+  {
+   "klal": "rk9",
+   "seif": "3",
+   "gravite": 1,
+   "sujet": "Menace de frapper ou d'insulter",
+   "doute": "Permission/obligation de révéler à la personne menacée ; la glose recommande de reprendre d'abord l'auteur : rendue littéralement ; « לגדף » rendu « blasphémer » : à vérifier."
+  },
+  {
+   "klal": "rk9",
+   "seif": "5",
+   "gravite": 1,
+   "sujet": "Affaire conclue, un ou deux conteurs",
+   "doute": "Permission d'avertir seulement si l'auditeur ne fera pas plus que ce que ferait un tribunal ; cas de deux conteurs ayant vu : « il semblerait permettre » : rendu au plus près, sans trancher."
+  },
+  {
+   "klal": "rk9",
+   "seif": "6",
+   "gravite": 1,
+   "sujet": "Aider ceux qui commettent une faute",
+   "doute": "Même à deux, il est interdit de raconter à qui agit sans tribunal (« מסייע ידי עוברי עבירה ») : rendu littéralement."
+  },
+  {
+   "klal": "rk9",
+   "seif": "10",
+   "gravite": 1,
+   "sujet": "Tromperie sur le prix et seuil d'un sixième",
+   "doute": "Note : cinq zehouvim contre six, moins d'un sixième « peut-être » à ne pas dire ; mesures et poids toujours : rendu littéralement ; le seuil exact (« פחות משתות ») est à vérifier."
+  },
+  {
+   "klal": "rk9",
+   "seif": "11",
+   "gravite": 1,
+   "sujet": "Raconter après coup, selon le droit de la victime",
+   "doute": "Raconter est de la rekhilouth si la loi ne donne plus rien à la victime ; il faut le dire si elle peut récupérer : rendu littéralement."
+  },
+  {
+   "klal": "rk9",
+   "seif": "12",
+   "gravite": 1,
+   "sujet": "Reprendre en privé, et à qui le dit-on",
+   "doute": "« ולא יגלה לנדון » : on ne sait pas si « la personne concernée » désigne ici la victime ou le trompeur ; condition 5 (l'homme est un colporteur) : rendue « il fera ainsi » : le sujet de « יעשה כן » est ambigu."
+  },
+  {
+   "klal": "rk9",
+   "seif": "13",
+   "gravite": 1,
+   "sujet": "Trois conditions en plus et aide aux transgresseurs",
+   "doute": "Si la victime se fait justice elle-même : trois conditions de plus (huit en tout) ; même alors, aide aux transgresseurs : rendu littéralement."
+  },
+  {
+   "klal": "rk9",
+   "seif": "14",
+   "gravite": 1,
+   "sujet": "Glose : « לא להורות קלא » (indulgence)",
+   "doute": "Le mot « קלא » est abîmé ; lu comme « קולא » (indulgence) : « ne pas en tirer une indulgence pour celui qui faisait partie des membres désignés » ; interdit même de dire « ce n'est pas moi »."
+  },
+  {
+   "klal": "rk9",
+   "seif": "7",
+   "gravite": 2,
+   "sujet": "Vol ou dommage subi",
+   "doute": "Mêmes conditions et remontrance préalable ; renvoi à la règle 1, seif 3 : repris tel quel."
+  },
+  {
+   "klal": "rk9",
+   "seif": "5",
+   "gravite": 2,
+   "sujet": "« השכנגדו »",
+   "doute": "Terme relatif (« celui d'en face ») rendu « l'autre partie » ; le référent change selon les phrases."
+  },
+  {
+   "klal": "rk9",
+   "seif": "9",
+   "gravite": 2,
+   "sujet": "« אפילו אם לא ירצה רק לספר לאחרים »",
+   "doute": "La phrase est elliptique : rendue « même s'il ne veut que raconter l'affaire à d'autres »."
+  },
+  {
+   "klal": "rk9",
+   "seif": "11",
+   "gravite": 2,
+   "sujet": "« יתפסנו » et petit-seif 34",
+   "doute": "« qu'on le saisira » rendu littéralement ; la note renvoie à un « petit-seif 34 » (numérotation du commentaire) qui n'existe pas dans le découpage de l'application."
+  },
+  {
+   "klal": "rk9",
+   "seif": "15",
+   "gravite": 2,
+   "sujet": "Sujet de « ולא הודיעו »",
+   "doute": "« que [le vendeur] ne lui a pas fait savoir qu'il avait conclu avec un autre » : le sujet n'est pas explicite ; « יָרַד לְחַיָּיו » rendu « s'est attaqué à sa vie » (peut-être : gagne-pain)."
+  },
+  {
+   "klal": "rk9",
+   "seif": "13",
+   "gravite": 2,
+   "sujet": "« שיתפסנו » et se rendre justice",
+   "doute": "« se rendra justice à lui-même et le saisira » rendu littéralement."
+  },
+  {
+   "klal": "rk9",
+   "seif": "12",
+   "gravite": 2,
+   "sujet": "Citation de Ketouvot 17a",
+   "doute": "La citation est abrégée (« Voici quelqu'un qui a pris du marché une mauvaise marchandise, etc. ») : rendue telle quelle."
+  },
+  {
+   "klal": "rk9",
+   "seif": "10",
+   "gravite": 3,
+   "sujet": "« À la fin du livre »",
+   "doute": "Renvoi à d'autres exemples « à la fin du livre » : repris tel quel, ils ne sont pas dans l'application."
+  },
+  {
+   "klal": "rk9",
+   "seif": "13",
+   "gravite": 3,
+   "sujet": "Citations",
+   "doute": "« Que nul ne lèse son prochain » (Lévitique 25, 17) et « devant l'aveugle » : rendus littéralement."
+  },
+  {
+   "klal": "rk9",
+   "seif": "2",
+   "gravite": 3,
+   "sujet": "« לא יצויר שום היתר »",
+   "doute": "Rendu « on ne peut concevoir aucune permission »."
+  },
+  {
+   "klal": "rk9",
+   "seif": "6",
+   "gravite": 3,
+   "sujet": "« בעלי הלשון »",
+   "doute": "Rendu « maîtres de la langue », comme « maîtres du lachon hara » plus haut."
   }
  ]
 }

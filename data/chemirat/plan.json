@@ -1432,7 +1432,9 @@
    "seifim": [
     1,
     1
-   ]
+   ],
+   "titre": "Avertir son prochain d'un tort certain",
+   "traduit": true
   },
   {
    "n": 133,
@@ -1440,7 +1442,9 @@
    "seifim": [
     2,
     2
-   ]
+   ],
+   "titre": "Les cinq conditions",
+   "traduit": true
   },
   {
    "n": 134,
@@ -1448,7 +1452,9 @@
    "seifim": [
     3,
     3
-   ]
+   ],
+   "titre": "Prévenir d'une menace",
+   "traduit": true
   },
   {
    "n": 135,
@@ -1456,7 +1462,9 @@
    "seifim": [
     4,
     4
-   ]
+   ],
+   "titre": "Ne pas se hâter",
+   "traduit": true
   },
   {
    "n": 136,
@@ -1464,7 +1472,9 @@
    "seifim": [
     5,
     5
-   ]
+   ],
+   "titre": "Une affaire déjà conclue",
+   "traduit": true
   },
   {
    "n": 137,
@@ -1472,7 +1482,9 @@
    "seifim": [
     6,
     6
-   ]
+   ],
+   "titre": "Ne pas aider à une faute",
+   "traduit": true
   },
   {
    "n": 138,
@@ -1480,7 +1492,9 @@
    "seifim": [
     7,
     9
-   ]
+   ],
+   "titre": "Que l'on demande ou non, et aux autres",
+   "traduit": true
   },
   {
    "n": 139,
@@ -1488,7 +1502,9 @@
    "seifim": [
     10,
     10
-   ]
+   ],
+   "titre": "Un exemple : le commerce",
+   "traduit": true
   },
   {
    "n": 140,
@@ -1496,7 +1512,9 @@
    "seifim": [
     11,
     11
-   ]
+   ],
+   "titre": "Après coup",
+   "traduit": true
   },
   {
    "n": 141,
@@ -1504,7 +1522,9 @@
    "seifim": [
     12,
     12
-   ]
+   ],
+   "titre": "Les conditions en cas de tromperie",
+   "traduit": true
   },
   {
    "n": 142,
@@ -1512,7 +1532,9 @@
    "seifim": [
     13,
     13
-   ]
+   ],
+   "titre": "Si la victime se fait justice elle-même",
+   "traduit": true
   },
   {
    "n": 143,
@@ -1520,7 +1542,9 @@
    "seifim": [
     14,
     14
-   ]
+   ],
+   "titre": "Ne pas révéler qui l'a fait",
+   "traduit": true
   },
   {
    "n": 144,
@@ -1528,7 +1552,9 @@
    "seifim": [
     15,
     15
-   ]
+   ],
+   "titre": "Un exemple de vente, et une limite",
+   "traduit": true
   }
  ]
 }
