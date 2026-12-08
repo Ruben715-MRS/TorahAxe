@@ -908,6 +908,34 @@
    "gravite": 3,
    "sujet": "« נרגן »",
    "doute": "Rendu « querelleur (nirgan) »."
+  },
+  {
+   "klal": "rk3",
+   "seif": "4",
+   "gravite": 1,
+   "sujet": "Reprendre celui qui a médit",
+   "doute": "Renvoi à la partie 1, règle 10, seif 6 (permission de raconter pour faire reprendre) : traduit tel quel, sans résumer les conditions."
+  },
+  {
+   "klal": "rk3",
+   "seif": "1",
+   "gravite": 2,
+   "sujet": "Qui parle à qui",
+   "doute": "« s'il a l'audace de lui dire en face » : les pronoms sont ambigus dans le texte ; « הנדון » rendu « la personne concernée »."
+  },
+  {
+   "klal": "rk3",
+   "seif": "3",
+   "gravite": 2,
+   "sujet": "Parenthèse sur l'avertissement",
+   "doute": "Même si l'on demande de ne rien révéler, il est interdit de raconter : rendu au plus près."
+  },
+  {
+   "klal": "rk3",
+   "seif": "1",
+   "gravite": 3,
+   "sujet": "Mekor ha-'Haïm",
+   "doute": "Renvoi à l'introduction, interdit n° 14, glose du Mekor ha-'Haïm : repris tel quel."
   }
  ]
 }
