@@ -4260,6 +4260,268 @@
    ],
    "contexte": "Ce verset appartient au chapitre 3 des Proverbes, une série d’exhortations adressées à un fils. Il est suivi du verset 28 : « Ne dis pas à ton prochain : va, reviens, et demain je te donnerai, alors que tu as de quoi ».",
    "explication": "Le verset parle d’un bien « dû » : ce que l’on doit à l’autre n’est pas un don facultatif. L’expression « quand il est en ton pouvoir » rappelle que l’occasion existe, et qu’elle n’est pas éternelle. Le verset suivant condamne le report : reporter un bien à demain, c’est déjà le refuser."
+  },
+  {
+   "fidelite": "texte",
+   "id": "caro-oc-156-travail",
+   "he": "ומכל מקום לא יעשה מלאכתו עיקר אלא עראי ותורתו קבע וזה וזה יתקיים בידו וישא ויתן באמונה",
+   "fr": "Néanmoins, qu’il ne fasse pas de son travail l’essentiel, mais l’accessoire, et de sa Torah l’essentiel ; et que l’un et l’autre se maintiennent en sa main. Et qu’il traite ses affaires avec loyauté.",
+   "themes": [
+    "travail",
+    "Torah",
+    "honnêteté en affaires"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Choul’han Aroukh, Orah ‘Haïm 156:1"
+    },
+    {
+     "type": "michna",
+     "ref": "Pirkei Avot 2:2",
+     "open": {
+      "id": "avot",
+      "chapter": 2,
+      "mishna": 2
+     }
+    }
+   ],
+   "verifie": "Sefaria, Shulchan Arukh, Orach Chayim 156:1 (Maginei Eretz, Lemberg 1893)",
+   "contexte": "Le chapitre 156 d’Orah ‘Haïm traite de l’ordre de la vie commerciale. Rabbi Yossef Karo écrit d’abord que, après l’étude du matin, on va à son travail « car toute Torah sans travail finit par être annulée » (cf. Pirkei Avot 2:2, déjà cité dans l’application). Puis il pose le principe de proportion : le travail est l’accessoire, la Torah est l’essentiel.",
+   "explication": "Le Choul’han Aroukh ne méprise pas le travail : il l’exige, et demande de l’accomplir avec loyauté (emouna). Mais il fixe une hiérarchie : l’occupation est un moyen, pas un but. Garder la Torah au centre signifie que le travail ne dévore pas la vie ; c’est un équilibre que chacun est invité à retrouver dans sa propre situation.",
+   "auteur": "Rabbi Yossef Karo (Beit Yossef, Choul’han Aroukh)",
+   "epoque": "1488-1575 (Safed)"
+  },
+  {
+   "fidelite": "texte",
+   "id": "rema-oc-231-plaisir",
+   "he": "וכן בכל מה שיהנה בעוה\"ז לא יכוון להנאתו אלא לעבודת הבורא יתברך",
+   "fr": "Et de même, de tout ce dont il jouit en ce monde, qu’il n’ait pas pour intention son propre plaisir, mais le service du Créateur, béni soit-Il.",
+   "themes": [
+    "intention",
+    "plaisir",
+    "service de Dieu"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Rema, glose sur Choul’han Aroukh, Orah ‘Haïm 231:1"
+    },
+    {
+     "type": "tanakh",
+     "ref": "Proverbes 3:6",
+     "open": {
+      "book": "proverbes",
+      "chapter": 3,
+      "verse": 6
+     }
+    }
+   ],
+   "verifie": "Sefaria, Shulchan Arukh, Orach Chayim 231:1 (Maginei Eretz, Lemberg 1893 (glose du Rema))",
+   "contexte": "Dans cette glose, le Rema étend à tout plaisir de la vie le principe que Rabbi Karo applique à la sieste (« pour avoir la force d’étudier »). Il s’appuie sur le verset « Connais-Le en toutes tes voies » (Proverbes 3:6). Le Rambam (Hilkhot Dé’ot 3:3) donne la même idée : que toutes les actions soient pour connaître Dieu.",
+   "explication": "Manger, dormir, se reposer ne sont pas des fautes ; la question est ce qu’on vise. Le Rema ne demande pas de renoncer au plaisir, mais de lui donner un sens : prendre soin de son corps pour pouvoir servir. Cette orientation transforme les gestes les plus ordinaires en occasions de service.",
+   "relire": "Vérifier le renvoi au Rambam (Hilkhot Dé’ot 3:3) et la lecture du Rema.",
+   "auteur": "Rabbi Moshé Isserles (le Rema)",
+   "epoque": "1530-1572 (Cracovie)"
+  },
+  {
+   "fidelite": "texte",
+   "id": "caro-yd-249-tsedaka",
+   "he": "אם ידו משגת יתן כפי צורך העניים ואם אין ידו משגת כל כך יתן עד חומש נכסיו מצוה מן המובחר ואחד מעשרה מדה בינונית",
+   "fr": "Si sa main le permet, qu’il donne selon le besoin des pauvres ; sinon, jusqu’au cinquième de ses biens, c’est la mitsva de premier choix ; un dixième, c’est la mesure moyenne.",
+   "themes": [
+    "tsédaka",
+    "ma’asser",
+    "mesure"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Choul’han Aroukh, Yoré Dé’a 249:1"
+    },
+    {
+     "type": "talmud",
+     "ref": "Ketoubot 50a",
+     "open": {
+      "id": "ketubot",
+      "label": "50a"
+     }
+    }
+   ],
+   "verifie": "Sefaria, Shulchan Arukh, Yoreh De'ah 249:1 (Lemberg 1888)",
+   "contexte": "Rabbi Karo ouvre ainsi le chapitre sur la mesure de la tsédaka. Le Rema ajoute en glose qu’il ne faut pas dépenser plus d’un cinquième, afin de ne pas dépendre des autres, sauf au moment de la mort. L’usage du « ma’asser kessafim » (dîme de ses revenus) s’appuie sur ces lois.",
+   "explication": "Le texte donne des mesures concrètes, ce qui est rare pour un sujet de générosité : selon le besoin des pauvres si on le peut, le cinquième pour l’idéal, le dixième pour la norme, moins étant « œil mauvais ». Il évite à la fois l’absence de limite et l’indifférence : chacun peut se situer, selon ses moyens, sans que la générosité ne mette en danger sa propre dignité.",
+   "relire": "Vérifier le renvoi à Ketoubot 50a (« ha-mebazzéa al yebazzéa yotér mé-‘homèch ») et la formulation de l’œil mauvais (« ‘ayin ra‘a »).",
+   "auteur": "Rabbi Yossef Karo (Beit Yossef, Choul’han Aroukh)",
+   "epoque": "1488-1575 (Safed)"
+  },
+  {
+   "fidelite": "texte",
+   "id": "caro-oc-529-yomtov",
+   "he": "לחלקו חציו לבית המדרש וחציו לאכילה ושתייה",
+   "fr": "La mitsva de la fête est de la partager : moitié pour la maison d’étude, moitié pour le manger et le boire.",
+   "themes": [
+    "fêtes",
+    "joie",
+    "équilibre"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Choul’han Aroukh, Orah ‘Haïm 529:1"
+    }
+   ],
+   "verifie": "Sefaria, Shulchan Arukh, Orach Chayim 529:1 (Maginei Eretz, Lemberg 1893)",
+   "contexte": "Rabbi Karo reprend ici le principe de joie des fêtes (simhat yom tov) à partir d’un enseignement des Sages (Beitsa 15b : « Rabbi Eliézer dit : il n’y a pour l’homme que manger et boire, ou étudier ») et de l’opinion de Rabbi Yehoshoua, qui demande de diviser. Il ajoute : « ne pas économiser sur les dépenses de la fête ».",
+   "explication": "La fête ne se résume ni à un repas, ni à de l’étude : la mitsva demande un équilibre. La joie du corps et la nourriture de l’esprit se complètent. Le texte ajoute qu’il ne faut pas économiser sur les dépenses de la fête et qu’il faut l’honorer et la goûter comme le Chabbat.",
+   "relire": "Vérifier le renvoi à Beitsa 15b et la répartition « moitié-moitié » dans le Talmud.",
+   "auteur": "Rabbi Yossef Karo (Beit Yossef, Choul’han Aroukh)",
+   "epoque": "1488-1575 (Safed)"
+  },
+  {
+   "fidelite": "texte",
+   "id": "bahya-hovot-kniya",
+   "he": "הַלָּשׁוֹן הָרַכָּה וְהַקּוֹל הַנָּמוּךְ וְהָעֲנָוָה בְּעֵת הַכַּעַס וּמִעוּט הַנְּקָמָה אַחַר הַיְּכֹלֶת עָלֶיהָ",
+   "fr": "Parmi les signes de l’humilité : la langue douce, la voix basse, la douceur au moment de la colère, et le peu de vengeance quand on en a le pouvoir.",
+   "themes": [
+    "humilité",
+    "douceur",
+    "maîtrise de soi"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Rabbénou Bah’ya ibn Paquda, ‘Hovot ha-Levavot, Cha’ar ha-Kenia (porte de la soumission), chap. 1"
+    }
+   ],
+   "verifie": "Sefaria, Duties of the Heart, Sixth Treatise on Submission, Chapter 1 (Sefaria Vocalized Edition (traduction hébraïque de l’arabe))",
+   "contexte": "Bah’ya ibn Paquda, juge rabbinique à Saragosse (Espagne musulmane), a écrit en arabe un traité d’éthique, « Les devoirs des cœurs » (Hovot ha-Levavot), traduit en hébreu par Yehouda ibn Tibbon au XIIe siècle. Dans la porte de la soumission (kenia), il définit l’humilité comme « bassesse de l’âme » et énumère ses signes extérieurs.",
+   "explication": "Les signes de l’humilité sont d’abord des comportements : la façon de parler, le ton, la réaction à la colère. Bah’ya les note parce qu’ils sont vérifiables : on peut se tromper sur son état intérieur, mais pas sur son ton de voix. Le critère le plus exigeant est le dernier : ne pas se venger quand on le peut.",
+   "relire": "Vérifier la présentation de Bah’ya ibn Paquda (époque, lieu, traduction d’Ibn Tibbon) et la traduction de « kenia ».",
+   "auteur": "Rabbénou Bah’ya ibn Paquda",
+   "epoque": "XIe siècle (Saragosse)"
+  },
+  {
+   "fidelite": "texte",
+   "id": "bahya-hovot-heshbon",
+   "he": "הַחֶשְׁבּוֹן עִם הַנֶּפֶשׁ הוּא הִשְׁתַּדְּלוּת הָאָדָם בְּעִנְיְנֵי תּוֹרָתוֹ וְעוֹלָמוֹ בֵּינוֹ וּבֵין שִׂכְלוֹ כְּדֵי שֶׁיֵּדַע בָּזֶה מָה שֶׁיֵּשׁ לוֹ וּמָה שֶׁיֵּשׁ עָלָיו מִן הַחוֹבוֹת.",
+   "fr": "Le bilan avec l’âme est l’effort de l’homme, entre lui et son intelligence, au sujet de sa Torah et de son monde, pour savoir ce qui lui revient et ce qui lui incombe comme devoirs.",
+   "themes": [
+    "examen de conscience",
+    "cheshbon hanefesh",
+    "lucidité"
+   ],
+   "sources": [
+    {
+     "type": "ouvrage",
+     "ref": "Rabbénou Bah’ya ibn Paquda, ‘Hovot ha-Levavot, Cha’ar ‘Hechbon ha-Nefech, chap. 1"
+    }
+   ],
+   "quand": [
+    {
+     "mois": "Elul"
+    }
+   ],
+   "verifie": "Sefaria, Duties of the Heart, Eighth Treatise on Examining the Soul, Chapter 1 (Sefaria Vocalized Edition (traduction hébraïque de l’arabe))",
+   "contexte": "La huitième porte des « Devoirs des cœurs » traite du ‘heshbon ha-nefech, le bilan de soi. Bah’ya cite le verset « Tu le sauras aujourd’hui et tu le feras rentrer en ton cœur » (Deutéronome 4:39) pour fonder cette obligation. Le mois d’Elloul est traditionnellement le temps de ce bilan.",
+   "explication": "Le bilan avec soi est une conversation entre l’homme et sa propre raison : comme un comptable, il faut savoir ce qu’on a et ce qu’on doit. Bah’ya en fait un devoir, parce qu’on n’agit pas pour corriger ce qu’on ne regarde pas. Un bilan honnête n’est pas une accusation : c’est un constat, qui rend possible une décision.",
+   "relire": "Vérifier le sens de « ma she-yesh lo oumah she-yesh alav » (droits et devoirs) et la datation.",
+   "auteur": "Rabbénou Bah’ya ibn Paquda",
+   "epoque": "XIe siècle (Saragosse)"
+  },
+  {
+   "fidelite": "texte",
+   "id": "deut-6-7",
+   "he": "וְשִׁנַּנְתָּ֣ם לְבָנֶ֔יךָ וְדִבַּרְתָּ֖ בָּ֑ם בְּשִׁבְתְּךָ֤ בְּבֵיתֶ֙ךָ֙ וּבְלֶכְתְּךָ֣ בַדֶּ֔רֶךְ וּֽבְשָׁכְבְּךָ֖ וּבְקוּמֶֽךָ׃",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Deutéronome 6:7",
+     "open": {
+      "book": "deuteronome",
+      "chapter": 6,
+      "verse": 7
+     }
+    },
+    {
+     "type": "ouvrage",
+     "ref": "Rachi sur Deutéronome 6:7"
+    }
+   ],
+   "fr": "Tu les répéteras à tes fils, et tu en parleras quand tu seras assis dans ta maison, quand tu marcheras en chemin, quand tu te coucheras et quand tu te lèveras.",
+   "auteur": "La Torah (Dévarim)",
+   "epoque": "Torah écrite",
+   "themes": [
+    "transmission",
+    "éducation",
+    "quotidien"
+   ],
+   "contexte": "Ce verset fait partie de la première section du Chéma. Le verbe « véchinanta » (« tu les répéteras ») vient de la racine « chanan », aiguiser : les paroles de la Torah doivent être connues avec précision, à tel point que, selon Rachi, si on t’interroge, tu ne dois pas hésiter mais répondre aussitôt.",
+   "explication": "La transmission n’est pas une leçon à heure fixe : elle se fait à la maison, en route, le soir et le matin, dans toutes les situations. Ce qui est transmis, ce sont autant les mots que la manière de vivre. L’image de l’aiguisage dit aussi que ce que l’on enseigne doit être net, et que l’enseignant doit lui-même le maîtriser.",
+   "relire": "Vérifier le renvoi à Rachi (Sifrei : « que les paroles de la Torah soient aiguisées dans ta bouche »)."
+  },
+  {
+   "fidelite": "texte",
+   "id": "ex-20-8",
+   "he": "זָכ֛וֹר֩ אֶת־י֥֨וֹם הַשַּׁבָּ֖֜ת לְקַדְּשֽׁ֗וֹ",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Exode 20:8",
+     "open": {
+      "book": "exode",
+      "chapter": 20,
+      "verse": 8
+     }
+    },
+    {
+     "type": "tanakh",
+     "ref": "Deutéronome 5:12",
+     "open": {
+      "book": "deuteronome",
+      "chapter": 5,
+      "verse": 12
+     }
+    }
+   ],
+   "fr": "Souviens-toi du jour du Chabbat pour le sanctifier.",
+   "auteur": "La Torah (Chemot)",
+   "epoque": "Torah écrite",
+   "themes": [
+    "Chabbat",
+    "mémoire",
+    "sainteté"
+   ],
+   "contexte": "Le verset introduit le quatrième commandement du Décalogue. Dans la version du Deutéronome, c’est le verbe « garder » (chamor) qui est employé à la place de « se souvenir » (zakhor) ; le Talmud dit que les deux mots ont été prononcés « en une seule parole » (Chevouot 20b), ce qui est repris dans la liturgie du vendredi soir (« Lekha dodi »).",
+   "explication": "« Souviens-toi » est un verbe de mémoire tourné vers l’avenir : selon Rachi (d’après la Mékhilta), on doit se souvenir du Chabbat tout au long de la semaine, par exemple en gardant pour lui un bel objet rencontré. Le « sanctifier » se fait par le kiddouch, mais aussi par une manière d’aborder le repos.",
+   "relire": "Vérifier le renvoi à Chevouot 20b et la formulation de Rachi sur Exode 20:8."
+  },
+  {
+   "fidelite": "texte",
+   "id": "ps-90-17",
+   "he": "וִיהִ֤י ׀ נֹ֤עַם אֲדֹנָ֥י אֱלֹהֵ֗ינוּ עָ֫לֵ֥ינוּ וּמַעֲשֵׂ֣ה יָ֭דֵינוּ כּוֹנְנָ֥ה עָלֵ֑ינוּ וּֽמַעֲשֵׂ֥ה יָ֝דֵ֗ינוּ כּוֹנְנֵֽהוּ׃",
+   "sources": [
+    {
+     "type": "tanakh",
+     "ref": "Psaumes 90:17",
+     "open": {
+      "book": "psaumes",
+      "chapter": 90,
+      "verse": 17
+     }
+    }
+   ],
+   "fr": "Que la faveur de l’Éternel notre Dieu soit sur nous ; et l’œuvre de nos mains, affermis-la pour nous ; oui, l’œuvre de nos mains, affermis-la.",
+   "auteur": "Moïse (selon la tradition)",
+   "epoque": "tradition mosaïque",
+   "themes": [
+    "œuvre",
+    "effort",
+    "durée"
+   ],
+   "contexte": "Le psaume 90 est le seul psaume attribué à Moïse (« Prière de Moïse, homme de Dieu »). Il commence par « Seigneur, Tu as été pour nous un refuge de génération en génération » et médite sur la brièveté de la vie. Ce verset est le dernier du psaume ; on le trouve aussi dans la liturgie de la sortie du Chabbat (« Vihi noam »).",
+   "explication": "Après avoir dit que la vie est brève (« enseigne-nous à compter nos jours », 90:12, déjà cité dans l’application), le psalmiste demande que l’œuvre de nos mains dure. Le texte répète la demande : l’effort humain a besoin d’une bénédiction pour ne pas s’effacer. On fait ce qu’on peut, et on demande que cela porte du fruit.",
+   "relire": "Vérifier l’usage liturgique de « Vihi noam » (motsaé Chabbat, Ma‘ariv)."
   }
  ]
 }
