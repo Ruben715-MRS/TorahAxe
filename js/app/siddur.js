@@ -3553,8 +3553,23 @@ function sdOpenNameVerses() {
                 toolClear(list);
                 const ls = sdHebLetters(input.value);
                 const f = ls.charAt(0), l = ls.charAt(ls.length - 1);
-                const rows = data.verses.filter(v => !ls || (v.f === f && v.l === l));
-                status.textContent = !ls ? '' : rows.length ? 'Prénom en ' + f + '…' + l + ' : ' + rows.length + (rows.length > 1 ? ' versets' : ' verset') + '.' : 'Aucun verset de la liste pour ' + f + '…' + l + '. Demandez à votre rabbin.';
+                const iso = (x) => '\u2068' + x + '\u2069';      // les lettres hébraïques restent dans l'ordre au milieu d'une phrase française
+                const same = (v) => v.f === f && v.l === l;
+                const plural = (n) => n + (n > 1 ? ' versets' : ' verset');
+                let rows = data.verses, msg = '';
+                if (ls.length === 1) {
+                    rows = data.verses.filter(v => v.f === f);
+                    msg = 'Versets qui commencent par ' + iso(f) + ' : ' + rows.length + '. Continuez à écrire pour les réduire à la dernière lettre.';
+                } else if (ls) {
+                    rows = data.verses.filter(same);
+                    msg = 'Prénom en ' + iso(f + '…' + l) + ' : ' + plural(rows.length) + '.';
+                    if (!rows.length) {
+                        rows = data.verses.filter(v => v.f === f);
+                        msg = 'Aucun verset de la liste ne va de ' + iso(f) + ' à ' + iso(l) + (rows.length ? ' ; voici ceux qui commencent par ' + iso(f) + '.' : '. Demandez à votre rabbin.');
+                    }
+                }
+                status.textContent = msg;
+                toolClear(list);
                 let cur = '';
                 rows.forEach(v => {
                     if (!ls && v.f !== cur) { cur = v.f; const h = sdEl('h4', 'sd-nv-letter', v.f); h.lang = 'he'; list.appendChild(h); }
