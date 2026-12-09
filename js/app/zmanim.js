@@ -1862,7 +1862,7 @@ function zmReminders(body) {
     }
     // Roch 'Hodesh
     zmRemSelect(details, 'zm-r-rc', t('tools.zm_rem_rc'),
-        [['eve14', t('tools.zm_rem_rc_eve14')], ['off', t('tools.zm_rem_off')], ['eve', t('tools.zm_rem_rc_eve')], ['morning', t('tools.zm_rem_rc_morning')]],
+        [['off', t('tools.zm_rem_off')], ['eve14', t('tools.zm_rem_rc_eve14')], ['eve', t('tools.zm_rem_rc_eve')], ['morning', t('tools.zm_rem_rc_morning')]],
         zmRem.roshChodesh.on ? zmRem.roshChodesh.when : 'off',
         v => { if (v === 'off') zmRem.roshChodesh.on = false; else { zmRem.roshChodesh.on = true; zmRem.roshChodesh.when = v; } });
     // Birkat haLévana
