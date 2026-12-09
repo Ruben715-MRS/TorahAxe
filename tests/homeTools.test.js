@@ -74,11 +74,11 @@ test('« Reprendre » : les quatre lecteurs notent ce qu\'on lit', () => {
     });
 });
 
-test('« Chaque jour » : le \'Hafets \'Haïm est dans Étude, entre les quatre textes et la langue des textes', () => {
+test('« Chaque jour » : les livres d\'étude et le \'Hafets \'Haïm sont dans Étude, entre les quatre textes et la langue des textes', () => {
     const etude = layout.slice(0, layout.indexOf('    explorer: ['));
     const order = [...etude.matchAll(/title: '([^']+)'/g)].map(m => m[1]);
     assert.deepStrictEqual(order, ['Reprendre', 'Les quatre textes', 'Chaque jour', 'Langue des textes', 'Repères']);
-    assert.match(etude, /title: 'Chaque jour', as: 'games', ids: \['chemirat'\]/);
+    assert.match(etude, /title: 'Chaque jour', as: 'games', ids: \['sefarim', 'chemirat'\]/);
 });
 
 test('la carte du \'Hafets \'Haïm : légende du jour, et placée sous la mitsva dans Aujourd\'hui, pas dans le volet', () => {

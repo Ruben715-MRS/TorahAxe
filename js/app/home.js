@@ -32,6 +32,7 @@ const HOME_ENTRIES = {
     commandments: { he: 'מצוות', fr: 'Commandements et principes', desc: 'Lois de Noé, dix plaies, Décalogue, 613 mitsvot, principes de foi, avec leurs sources', kw: 'commandements 613 décalogue noah avot plaies égypte', ex: { kind: 'big', value: '613', chips: ['248 positifs', '365 négatifs'] }, run: homeTool('commandments') },
     messiah: { he: 'משיח', fr: 'Machiah', desc: 'Qui est-il, comment le reconnaître, les étapes de sa venue, la résurrection des morts', kw: 'messie machiah mashiach moshiach messianique rambam melakhim gog magog elie eliyahou résurrection techiyat hametim monde à venir olam haba treize principes foi david temple rédemption guéoula', ex: { kind: 'dots', n: 5, q: 'Les étapes de sa venue' }, run: homeTool('messiah') },
     chemirat: { he: 'שמירת הלשון', fr: '\'Hafets \'Haïm', desc: 'Un extrait par jour : les lois de la médisance (lachon hara) et du colportage (rekhilouth), en hébreu et en français', kw: 'hafets haim chafetz haïm sefer séfer lachon hara lashon harah médisance rekhilouth rechilout colportage calomnie parole langue loi du jour extrait quotidien', ex: { kind: 'word', he: 'נְצֹר לְשׁוֹנְךָ מֵרָע', q: 'Un extrait par jour' }, exLive: () => (typeof chemTodayLabel === 'function' ? chemTodayLabel() : ''), run: homeTool('chemirat') },
+    sefarim: { he: 'לימוד', fr: 'Livres d\'étude', desc: 'Tanya, Michné Torah, \'Hovot Halevavot, Messilat Yecharim… en hébreu, avec un plan d\'étude quotidien sur mesure', kw: 'livres étude tanya rambam michné torah mishneh hovot halevavot devoirs des coeurs messilat yecharim mesillat yesharim kitsour choulhan aroukh hinoukh kouzari orhot tsadikim chaaré techouva nefesh hahaim tomer devora plan quotidien siyoum étudier chaque jour', ex: { kind: 'word', he: 'תַּנְיָא', q: 'Un plan d\'étude chaque jour' }, run: homeTool('sefarim') },
     library: { he: 'ספרים', fr: 'Bibliothèque', desc: 'Qui a écrit quoi, quand et où : Michna, Talmud, Midrach, Kabbale', kw: 'livres auteurs talmud midrach', ex: { kind: 'art', art: 'spines', q: 'Auteurs et livres' }, run: homeTool('library') },
     kevarim: { he: 'קברים', fr: 'Tombeaux', desc: 'Les kevarim et hilloulot de 250 grands maîtres, sur un planisphère', kw: 'tombeau tombe kever kevarim hilloula tsadik tsadikim carte pèlerinage cimetière', ex: { kind: 'art', art: 'world', q: '250 maîtres' }, run: homeTool('kevarim') },
     letters: { he: 'אלף־בית', fr: 'Lire l\'hébreu', desc: 'Apprendre à lire pas à pas : l\'alphabet, les lettres qui se ressemblent, les voyelles, les premiers mots, l\'écriture Rachi', kw: 'rachi rashi écriture alphabet voyelles nekoudot nikoud kamats patah syllabes mots lettres alef bet lire lecture hébreu apprendre débutant néophyte débuter transcription prononciation lettres finales rachi écriture', ex: { kind: 'word', he: 'א ב ג', q: 'Alef, bet, guimel…' }, run: homeTool('letters') },
@@ -83,7 +84,7 @@ const HOME_LAYOUT = {
     etude: [
         { banner: 'resume', title: 'Reprendre' },
         { id: 'textes', title: 'Les quatre textes', as: 'texts', ids: ['torahReader', 'tanakh', 'michna', 'talmud'] },
-        { id: 'halakha', title: 'Chaque jour', as: 'games', ids: ['chemirat'] },
+        { id: 'halakha', title: 'Chaque jour', as: 'games', ids: ['sefarim', 'chemirat'] },
         { id: 'hebreu', title: 'Langue des textes', as: 'games', ids: ['letters', 'lexicon', 'gemara', 'gematria'] },
         { id: 'halakha', title: 'Repères', as: 'games', ids: ['commandments', 'messiah', 'library', 'glossary'] }
     ],
@@ -1648,6 +1649,13 @@ function homeRenderToday(content) {
     if (chemCard) {
         study.appendChild(chemCard);
     }
+    // Mes plans d'étude (js/app/plans.js) : une carte par plan qui a une part aujourd'hui ; ajoutées dès que les textes sont chargés.
+    const hasPlans = typeof plansAll === 'function' && plansAll().length > 0;
+    if (hasPlans) {
+        const plansBox = hEl('div', 'home-plans');
+        study.appendChild(plansBox);
+        plansHomeCards(plansBox, day.fixed);
+    }
     const otherStudies = [...secondRow, ...firstRow];
     if (otherStudies.length) {
         const more = homeDisclosure('study', 'Les autres études du jour');
@@ -1656,7 +1664,7 @@ function homeRenderToday(content) {
         more.appendChild(list);
         study.appendChild(more);
     }
-    if (featured || mitsvaCard || chemCard || otherStudies.length) content.appendChild(study);
+    if (featured || mitsvaCard || chemCard || hasPlans || otherStudies.length) content.appendChild(study);
     // Profil « Femme » (js/app/first-profile.js) : un accès direct aux mitsvot des femmes.
     if (typeof profileGender === 'function' && profileGender() === 'f') {
         const wrow = hEl('div', 'home-cards');
