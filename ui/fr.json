@@ -1642,7 +1642,7 @@
     "empty_title": "Rien de sauvegardé pour l'instant.",
     "empty_text": "Ouvrez le Tanakh, la Michna ou le Talmud, puis appuyez longuement sur un verset, une michna ou un passage : un petit menu propose de le sauvegarder, ou de poser un marque-page pour reprendre votre lecture au même endroit. Sur ordinateur, faites un clic droit.",
     "tools_title": "Garder une copie",
-    "tools_text": "Un fichier à part avec vos textes sauvegardés et vos marque-pages. Importé sur un autre appareil, il s'ajoute à ce qui s'y trouve sans rien effacer. La sauvegarde complète des données (dans Mon compte) les contient aussi.",
+    "tools_text": "Un fichier à part avec vos textes sauvegardés et vos marque-pages. Importé sur un autre appareil, il s'ajoute à ce qui s'y trouve sans rien effacer. La sauvegarde complète des données (dans les Réglages) les contient aussi.",
     "export": "Exporter",
     "import": "Importer",
     "passage_n": "passage {n}",
