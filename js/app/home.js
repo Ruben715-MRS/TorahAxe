@@ -6,7 +6,13 @@
 // les onglets, la recherche et les raccourcis lisent la même liste. Les mots hébreux des tuiles sont ceux du catalogue.
 // Rien n'est construit avec du HTML : seulement des nœuds DOM (createElement, textContent).
 
-const HOME_PROMO_URL = 'https://apps.apple.com/fr/app/historiaxe/id6827736918';
+// Où mène le lien HistoriAxe : dans l'application iPhone de TorahAxe, la fiche App Store ; sur le site de TorahAxe, le site d'HistoriAxe.
+const HOME_PROMO_APP_STORE_URL = 'https://apps.apple.com/fr/app/historiaxe/id6827736918';
+const HOME_PROMO_WEB_URL = 'https://histori-axe.vercel.app';
+const homePromoUrl = () => {
+    try { return window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform() ? HOME_PROMO_APP_STORE_URL : HOME_PROMO_WEB_URL; }
+    catch (e) { return HOME_PROMO_WEB_URL; }
+};
 const HOME_PROMOS = {
     tools: 'Vous aimez ces outils ? Retrouvez le même esprit pour toute l\'Histoire (convertisseurs, calendriers, cartes…) en téléchargeant HistoriAxe !',
     jouer: 'Vous aimez ces jeux, ces frises et ces récits ? Découvrez-en bien d\'autres, dans tous les domaines et de toutes les époques, en téléchargeant HistoriAxe !'
@@ -664,7 +670,7 @@ function homeSection(content, section) {
 
 function homePromo(kind) {
     const a = hEl('a', 'promo-card');
-    a.href = HOME_PROMO_URL;
+    a.href = homePromoUrl();
     a.target = '_blank';
     a.rel = 'noopener';
     const img = document.createElement('img');
