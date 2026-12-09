@@ -540,6 +540,7 @@ function michnaRenderText(tr) {
             const again = box.querySelector('[data-badge="' + focused + '"]');
             if (again) again.focus();
         }
+        if (typeof savedTextsDecorate === 'function') savedTextsDecorate('michna');   // marque-page doré, étoiles (js/app/saved-texts.js)
         // Venu d'un repère du Talmud : la michna citée défile à l'écran et clignote un instant.
         if (michnaScrollTarget) {
             const target = box.children[firstBlock + michnaScrollTarget - 1];   // le titre (et la ligne « pas de traduction ») d'abord, puis une michna par bloc
@@ -600,7 +601,12 @@ function michnaTalmudChip(c, i) {
     return btn;
 }
 
-function michnaSelectTractate(id) { michnaOpen(id, 1); }
+// Un traité choisi dans la liste : au marque-page de ce traité s'il y en a un (js/app/saved-texts.js), sinon au chapitre 1.
+function michnaSelectTractate(id) {
+    const mark = typeof savedResume === 'function' ? savedResume('michna', id) : null;
+    if (mark) michnaScrollTarget = mark.b;
+    michnaOpen(id, mark ? mark.a : 1);
+}
 // Un chapitre choisi dans la liste : c'est le choix final, le panneau se ferme et le texte repart du début.
 function michnaSelectChapter(value) {
     michnaOpen(michnaState.id, parseInt(value, 10) || 1);

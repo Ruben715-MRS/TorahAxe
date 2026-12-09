@@ -20,7 +20,7 @@ const sections = [...layout.matchAll(/as: '(\w+)', ids: (\[[^\]]*\])/g)].map(m =
 const entryLine = (id) => home.split('\n').find(l => new RegExp('^\\s*' + id + ': \\{').test(l));
 
 test('Étude et Explorer : les sections attendues', () => {
-    assert.deepStrictEqual(sections.map(s => s.as), ['texts', 'games', 'games', 'games', 'games', 'games', 'mini']);   // les quatre textes, « Chaque jour » ('Hafets 'Haïm), puis les trois rayons d'Étude et d'Explorer
+    assert.deepStrictEqual(sections.map(s => s.as), ['games', 'texts', 'games', 'games', 'games', 'games', 'games', 'mini']);   // « Mes passages » (textes sauvegardés), les quatre textes, « Chaque jour » ('Hafets 'Haïm), puis les trois rayons d'Étude et d'Explorer
     const all = sections.flatMap(s => s.ids);
     assert.strictEqual(new Set(all).size, all.length, 'un outil en double');
     all.forEach(id => assert.ok(entryLine(id), id + ' : absent de HOME_ENTRIES'));
@@ -77,7 +77,8 @@ test('« Reprendre » : les quatre lecteurs notent ce qu\'on lit', () => {
 test('« Chaque jour » : les livres d\'étude et le \'Hafets \'Haïm sont dans Étude, entre les quatre textes et la langue des textes', () => {
     const etude = layout.slice(0, layout.indexOf('    explorer: ['));
     const order = [...etude.matchAll(/title: '([^']+)'/g)].map(m => m[1]);
-    assert.deepStrictEqual(order, ['Reprendre', 'Les quatre textes', 'Chaque jour', 'Langue des textes', 'Repères']);
+    assert.deepStrictEqual(order, ['Reprendre', 'Mes passages', 'Les quatre textes', 'Chaque jour', 'Langue des textes', 'Repères']);
+    assert.match(etude, /title: 'Mes passages', as: 'games', ids: \['saved'\]/);   // les textes sauvegardés (js/app/saved-texts.js), juste sous « Reprendre »
     assert.match(etude, /title: 'Chaque jour', as: 'games', ids: \['sefarim', 'chemirat'\]/);
 });
 
