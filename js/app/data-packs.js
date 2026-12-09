@@ -1,0 +1,96 @@
+// Application native seulement : lit les gros textes (data/talmud, data/michna, commentaires du Tanakh) sur l'appareil, et va les chercher sur le site au premier besoin.
+// Les écrans continuent d'appeler fetch('data/…') comme avant : ce fichier n'intercepte que les chemins que `data/packs.json` (voir scripts/dataPacks.js) range dans un pack.
+// Règles pures : js/dataPacksCore.js. Sur le web, ce fichier ne fait rien (le service worker s'occupe du hors-ligne : js/app/offline.js).
+const TorahPacks = (() => {
+    const DIRECTORY = 'LIBRARY';   // sauvegardé par iOS mais jamais vidé par lui, contrairement à CACHE : on lit sans réseau le Chabbat. À exclure des sauvegardes côté natif si la taille gêne.
+    const realFetch = typeof window !== 'undefined' && window.fetch ? window.fetch.bind(window) : null;
+    let manifest = null;
+    let manifestPromise = null;
+    const have = new Set();   // chemins déjà rangés sur l'appareil (appris au fil des lectures et des téléchargements)
+    const pending = {};       // chemin → téléchargement en cours (un seul par fichier)
+
+    function fs() {
+        const c = window.Capacitor;
+        try { return c && c.isNativePlatform && c.isNativePlatform() && c.Plugins && c.Plugins.Filesystem ? c.Plugins.Filesystem : null; } catch (e) { return null; }
+    }
+    function active() { return !!(realFetch && fs()); }
+
+    function loadManifest() {
+        if (!manifestPromise) {
+            manifestPromise = realFetch('data/packs.json')
+                .then(r => (r.ok ? r.json() : null))
+                .then(m => { manifest = DataPacksCore.valid(m) ? m : null; return manifest; })
+                .catch(() => null);
+        }
+        return manifestPromise;
+    }
+
+    function jsonResponse(text) { return new Response(text, { status: 200, headers: { 'Content-Type': 'application/json' } }); }
+
+    function readLocal(rel) {
+        return fs().readFile({ path: DataPacksCore.localPath(rel), directory: DIRECTORY, encoding: 'utf8' })
+            .then(r => { have.add(rel); return typeof r.data === 'string' ? r.data : null; })
+            .catch(() => null);
+    }
+
+    // Télécharge un fichier et le range ; résout son texte. Un seul téléchargement à la fois par fichier.
+    function download(rel) {
+        if (!pending[rel]) {
+            pending[rel] = realFetch(DataPacksCore.remoteUrl(manifest, rel))
+                .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+                .then(text => {
+                    JSON.parse(text);   // jamais de fichier tronqué sur l'appareil
+                    return fs().writeFile({ path: DataPacksCore.localPath(rel), directory: DIRECTORY, encoding: 'utf8', data: text, recursive: true }).then(() => { have.add(rel); return text; });
+                })
+                .finally(() => { delete pending[rel]; });
+        }
+        return pending[rel];
+    }
+
+    function packFetch(input, init) {
+        const url = typeof input === 'string' ? input : (input && input.url);
+        const method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+        if (!url || method !== 'GET') return realFetch(input, init);
+        const rel = DataPacksCore.dataPath(url, document.baseURI);
+        if (!rel || rel === 'packs.json') return realFetch(input, init);
+        return loadManifest().then(m => {
+            if (!m || !DataPacksCore.packOf(m, rel)) return realFetch(input, init);
+            return readLocal(rel).then(text => (text !== null ? jsonResponse(text) : download(rel).then(jsonResponse)));
+        });
+    }
+
+    // --- Gestion des packs (écran Réglages) ---------------------------------------------------------------------------------------------------------
+    function exists(rel) { return fs().stat({ path: DataPacksCore.localPath(rel), directory: DIRECTORY }).then(() => true, () => false); }
+
+    function status(id) {
+        return loadManifest().then(m => {
+            if (!m || !m.packs[id]) return null;
+            const files = Object.keys(m.packs[id].files);
+            return Promise.all(files.map(rel => (have.has(rel) ? true : exists(rel).then(ok => { if (ok) have.add(rel); return ok; }))))
+                .then(() => DataPacksCore.progress(m, id, have));
+        });
+    }
+
+    // Télécharge tout ce qui manque d'un pack, 4 fichiers à la fois. `onProgress({ done, total })`. Résout { failed }.
+    function downloadPack(id, onProgress) {
+        return status(id).then(st => {
+            if (!st) return { failed: 0 };
+            const todo = st.missing.slice();
+            let done = st.have, failed = 0;
+            const worker = () => (todo.length ? download(todo.shift()).catch(() => { failed++; }).then(() => { done++; if (onProgress) onProgress({ done, total: st.total }); return worker(); }) : Promise.resolve());
+            return Promise.all([worker(), worker(), worker(), worker()]).then(() => ({ failed }));
+        });
+    }
+
+    function removePack(id) {
+        return loadManifest().then(m => {
+            if (!m || !m.packs[id]) return;
+            return Promise.all(Object.keys(m.packs[id].files).map(rel => fs().deleteFile({ path: DataPacksCore.localPath(rel), directory: DIRECTORY }).catch(() => { /* absent : rien à retirer */ }).then(() => have.delete(rel))));
+        });
+    }
+
+    function manifestNow() { return loadManifest(); }
+
+    if (active()) window.fetch = packFetch;
+    return { active, manifest: manifestNow, status, downloadPack, removePack };
+})();

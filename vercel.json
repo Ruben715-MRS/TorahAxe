@@ -3,6 +3,10 @@
   "outputDirectory": ".",
   "headers": [
     {
+      "source": "/data/(.*)",
+      "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }]
+    },
+    {
       "source": "/(sw.js|sw-version.js)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
     }
