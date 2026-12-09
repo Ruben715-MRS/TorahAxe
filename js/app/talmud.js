@@ -614,11 +614,17 @@ function talmudRenderText(tr) {
             const again = box.querySelector('[data-badge="' + focused + '"]');
             if (again) again.focus();
         }
+        if (typeof savedTextsDecorate === 'function') savedTextsDecorate('talmud');   // marque-page doré, étoiles, arrivée à un passage (js/app/saved-texts.js)
         talmudRenderCommSheet();
     }).catch(() => { if (!stale()) msg.textContent = t('tools.torah_error'); });
 }
 
-function talmudSelectTractate(id) { talmudOpen(id, 0); talmudScrollTop(); }
+// Un traité choisi dans la liste : au marque-page de ce traité s'il y en a un (js/app/saved-texts.js), sinon au premier amoud.
+function talmudSelectTractate(id) {
+    const mark = typeof savedResume === 'function' ? savedResume('talmud', id) : null;
+    talmudOpen(id, mark ? mark.a - 1 : 0);
+    if (!mark) talmudScrollTop();
+}
 // Un daf ou un chapitre choisi dans la liste : c'est le choix final, le panneau « Choisir le passage » se ferme.
 function talmudSelectDaf(value) { talmudOpen(talmudState.id, parseInt(value, 10) || 0); readerSheetClose('tool-talmud-nav'); talmudScrollTop(); }
 function talmudSelectChapter(value) {

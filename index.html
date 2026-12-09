@@ -578,6 +578,31 @@
         </div>
     </div>
 
+<div id="screen-tool-saved" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('saved')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="saved.title">Textes sauvegardés</h2>
+        <p class="modes-header-subtitle" data-i18n="saved.intro">Les versets, michnayot et passages du Talmud que vous avez gardés. Pour en ajouter un, appuyez longuement dessus dans le texte.</p>
+        <div class="tool-panel">
+            <div class="saved-filters" id="saved-filters" role="group" aria-label="Filtrer par texte" data-i18n-attr="aria-label:saved.filter_aria"></div>
+            <p class="tool-msg" id="saved-msg" role="status"></p>
+            <div class="saved-empty" id="saved-empty" hidden>
+                <p class="saved-empty-title" data-i18n="saved.empty_title">Rien de sauvegardé pour l'instant.</p>
+                <p class="tool-small" data-i18n="saved.empty_text">Ouvrez le Tanakh, la Michna ou le Talmud, puis appuyez longuement sur un verset, une michna ou un passage : un petit menu propose de le sauvegarder, ou de poser un marque-page pour reprendre votre lecture au même endroit. Sur ordinateur, faites un clic droit.</p>
+            </div>
+            <div id="saved-list"></div>
+            <button type="button" class="btn" id="saved-more" onclick="savedMore()" hidden></button>
+            <div class="saved-tools">
+                <h3 class="saved-tools-title" data-i18n="saved.tools_title">Garder une copie</h3>
+                <p class="tool-small" data-i18n="saved.tools_text">Un fichier à part avec vos textes sauvegardés et vos marque-pages. Importé sur un autre appareil, il s'ajoute à ce qui s'y trouve sans rien effacer. La sauvegarde complète des réglages (Mon compte) les contient aussi.</p>
+                <div class="saved-card-actions">
+                    <button type="button" class="tool-history-chip" onclick="savedExport()" data-i18n="saved.export">Exporter</button>
+                    <button type="button" class="tool-history-chip" onclick="document.getElementById('saved-file').click()" data-i18n="saved.import">Importer</button>
+                    <input type="file" id="saved-file" accept="application/json,.json" hidden onchange="savedImportFile(this.files && this.files[0]); this.value = ''">
+                </div>
+            </div>
+        </div>
+    </div>
+
 <div id="screen-tool-glossary" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('glossary')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="tools.glossary_title">Glossaire de la vie juive</h2>
@@ -1184,6 +1209,8 @@
     <script src="js/talmudCore.js"></script>
     <script src="js/app/talmud.js"></script>
     <script src="js/app/reader-lookup.js"></script>
+    <script src="js/savedTextsCore.js"></script>
+    <script src="js/app/saved-texts.js"></script>
     <script src="js/lexiconData.js"></script>
     <script src="js/lexiconForms.js"></script>
     <script src="js/lexiconCore.js"></script>

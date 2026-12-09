@@ -146,7 +146,7 @@ function toolTanakhInit() {
             tanakhPending = null;
             const wanted = p && index.books.find(b => b.id === p.book && b.available);
             const first = wanted || index.books.find(b => b.available);
-            if (first) tanakhOpen(first.id, wanted ? (p.show ? { chapter: p.chapter, show: p.show } : { chapter: p.chapter }) : undefined);
+            if (first) tanakhOpen(first.id, wanted ? (p.show ? { chapter: p.chapter, show: p.show } : { chapter: p.chapter }) : tanakhResumeExtra(first.id));
             else tanakhRender();
         })
         .catch(() => { msg.textContent = t('tools.torah_error'); });
@@ -159,6 +159,7 @@ function tanakhOpen(id, extra) {
         tanakhLoaded[id] = book;
         tanakhState = { book: id, chapter: 0, parasha: 0, aliyah: 0, mode: tanakhState.mode, vowels: tanakhState.vowels, show: tanakhState.show, flow: tanakhState.flow, summary: tanakhState.summary, comm: tanakhState.comm, seen: {}, chne: tanakhState.chne, haftara: null };
         Object.assign(tanakhState, extra || {});
+        if (extra && Number.isInteger(extra.chapter) && !extra.mode) tanakhState.mode = 'chapter';   // un chapitre précis (Zmanim, « Reprendre », marque-page) : jamais en mode « Par paracha »
         msg.textContent = '';
         tanakhRender();
         tanakhLoadComments(id);
@@ -177,7 +178,13 @@ function tanakhOpen(id, extra) {
 
 // Tous les livres, la Torah comprise, s'affichent ici verset par verset. Le rouleau (Tikkoun) a sa propre section.
 function tanakhPickBook(entry) {
-    tanakhOpen(entry.id);
+    tanakhOpen(entry.id, tanakhResumeExtra(entry.id));
+}
+
+// Un livre rouvert depuis la liste : au marque-page de ce livre s'il y en a un (js/app/saved-texts.js), sinon au début.
+function tanakhResumeExtra(id) {
+    const mark = typeof savedResume === 'function' ? savedResume('tanakh', id) : null;
+    return mark ? { chapter: mark.a - 1 } : undefined;
 }
 
 function tanakhCurrent() {
@@ -884,6 +891,7 @@ function tanakhRenderFlowText(box, c, from, to, verses, frChapter, marks, showHe
             const num = document.createElement('span');
             num.className = 'tanakh-num';
             num.textContent = text;
+            num.dataset.verse = c + ':' + i;   // le verset, pour l'appui long (js/app/saved-texts.js)
             return num;
         }
         const key = c + ':' + i;
@@ -892,6 +900,7 @@ function tanakhRenderFlowText(box, c, from, to, verses, frChapter, marks, showHe
         btn.type = 'button';
         btn.className = 'tanakh-num tanakh-num-btn';
         btn.dataset.badge = key + ':' + lang;   // le focus du clavier revient ici quand le texte est reconstruit
+        btn.dataset.verse = key;                // le verset, pour l'appui long (js/app/saved-texts.js)
         btn.textContent = text;
         btn.title = names;
         btn.setAttribute('aria-label', t(list.length === 1 ? 'tools.tanakh_comm_count_one' : 'tools.tanakh_comm_count', { n: list.length, names }) + ' (' + t('tools.tanakh_verse_n', { n: i + 1 }) + ')');
@@ -1033,6 +1042,7 @@ function tanakhRenderText(book) {
             box.appendChild(block);
         });
     });
+    if (typeof savedTextsDecorate === 'function') savedTextsDecorate('tanakh');   // marque-page doré, étoiles, arrivée à un passage
     if (focused) {
         const again = box.querySelector('[data-badge="' + focused + '"]');
         if (again) again.focus();
