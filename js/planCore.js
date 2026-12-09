@@ -1,0 +1,153 @@
+// =========================================================================
+// === LES PLANS D'ÉTUDE PERSONNELS (« étudier ce livre en un an ») : règles ===
+// =========================================================================
+// Pur, sans DOM : testé dans tests/planCore.test.js. Un plan découpe un texte de `total` unités (paragraphes d'un livre, michnayot d'un traité, chapitres
+// d'un livre du Tanakh, amoudim d'un traité du Talmud) en parts égales sur les jours d'étude choisis, entre `start` et `end` (jours fixes, inclus).
+// Tout reste sur l'appareil (localStorage, js/app/plans.js) ; rien n'est envoyé.
+//
+// Un plan : { id, src: { kind, id }, title, total, start, end, days: [7 booléens, dimanche d'abord], yomTov (vrai : on étudie aussi les jours de
+//   Yom Tov), mode ('catchup' : la part prévue reste la même et le retard s'ajoute ; 'spread' : le reste est réparti sur les jours qui restent),
+//   read (unités étudiées), log: [{ d, from, to }] (ce qui a été marqué « étudié », jour par jour) }.
+// `isOff(fixed)` : vrai si ce jour est un Yom Tov (donné par l'écran, qui a le calendrier) ; ignoré quand plan.yomTov est vrai.
+
+(function (root, factory) {
+    if (typeof module === 'object' && module.exports) module.exports = factory();
+    else root.PlanCore = factory();
+}(typeof self !== 'undefined' ? self : this, function () {
+    'use strict';
+
+    // Le jour de la semaine d'un jour fixe (R.D. 1 = lundi 1er janvier de l'an 1) : 0 = dimanche … 6 = samedi.
+    function weekday(fixed) { return ((fixed % 7) + 7) % 7; }
+
+    var DEFAULT_DAYS = [true, true, true, true, true, true, false];   // tous les jours sauf Chabbat
+
+    function normalize(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        var p = {
+            id: String(raw.id || ''),
+            src: raw.src && typeof raw.src === 'object' ? { kind: String(raw.src.kind || ''), id: String(raw.src.id || '') } : null,
+            title: String(raw.title || ''),
+            total: Math.max(0, Math.floor(Number(raw.total) || 0)),
+            start: Math.floor(Number(raw.start) || 0),
+            end: Math.floor(Number(raw.end) || 0),
+            days: Array.isArray(raw.days) && raw.days.length === 7 ? raw.days.map(Boolean) : DEFAULT_DAYS.slice(),
+            yomTov: raw.yomTov === true,
+            mode: raw.mode === 'spread' ? 'spread' : 'catchup',
+            read: 0,
+            log: []
+        };
+        if (!p.id || !p.src || !p.src.kind || !p.src.id || !p.total || !p.start || p.end < p.start) return null;
+        if (!p.days.some(Boolean)) p.days = DEFAULT_DAYS.slice();
+        p.log = (Array.isArray(raw.log) ? raw.log : []).filter(function (e) {
+            return e && Number.isInteger(e.d) && Number.isInteger(e.from) && Number.isInteger(e.to) && e.from >= 0 && e.to > e.from && e.to <= p.total;
+        }).map(function (e) { return { d: e.d, from: e.from, to: e.to }; });
+        p.read = Math.min(p.total, Math.max(0, Math.floor(Number(raw.read) || 0)));
+        return p;
+    }
+
+    function isStudyDay(plan, fixed, isOff) {
+        if (!plan.days[weekday(fixed)]) return false;
+        return plan.yomTov || !isOff || !isOff(fixed);
+    }
+
+    // Le nombre de jours d'étude entre `from` et `to` (inclus).
+    function countDays(plan, from, to, isOff) {
+        var n = 0;
+        for (var d = Math.max(from, plan.start); d <= Math.min(to, plan.end); d++) if (isStudyDay(plan, d, isOff)) n++;
+        return n;
+    }
+
+    // Les unités qui devraient être étudiées à la fin du jour `fixed` (part égale par jour d'étude ; tout, après la fin du plan).
+    function target(plan, fixed, isOff) {
+        var all = countDays(plan, plan.start, plan.end, isOff);
+        if (!all) return plan.total;
+        if (fixed < plan.start) return 0;
+        if (fixed >= plan.end) return plan.total;
+        return Math.round(plan.total * countDays(plan, plan.start, fixed, isOff) / all);
+    }
+
+    // La part moyenne d'un jour d'étude, et ses bornes (la part d'un jour varie d'une unité selon les arrondis) : { avg, min, max, days }.
+    function perDay(plan, isOff) {
+        var all = countDays(plan, plan.start, plan.end, isOff);
+        if (!all) return { avg: plan.total, min: plan.total, max: plan.total, days: 0 };
+        var avg = plan.total / all;
+        return { avg: avg, min: Math.max(Math.floor(avg), plan.total ? 1 : 0), max: Math.ceil(avg), days: all };
+    }
+
+    // Le dernier jour d'étude du plan (le jour du siyoum prévu), ou `end` s'il n'y en a pas.
+    function siyoum(plan, isOff) {
+        for (var d = plan.end; d >= plan.start; d--) if (isStudyDay(plan, d, isOff)) return d;
+        return plan.end;
+    }
+
+    // Ce qui est à étudier le jour `fixed` : { from, to, study (jour d'étude), done (déjà marqué aujourd'hui), behind (unités de retard),
+    // behindDays (jours d'étude de retard), finished (tout est étudié), late (la date de fin est passée) }. [from, to[ peut être vide (jour de repos,
+    // ou en avance en mode « rattraper »).
+    function today(plan, fixed, isOff) {
+        var mark = null;
+        plan.log.forEach(function (e) { if (e.d === fixed) mark = mark ? { d: fixed, from: Math.min(mark.from, e.from), to: Math.max(mark.to, e.to) } : e; });
+        var before = mark ? mark.from : plan.read;
+        var study = fixed >= plan.start && fixed <= plan.end && isStudyDay(plan, fixed, isOff);
+        var expectedBefore = target(plan, fixed - 1, isOff);
+        var behind = Math.max(0, expectedBefore - before);
+        // Les jours de retard : les jours d'étude passés dont la part n'est pas encore faite.
+        var behindDays = 0;
+        if (behind > 0) for (var d = plan.start; d < Math.min(fixed, plan.end + 1); d++) if (isStudyDay(plan, d, isOff) && target(plan, d, isOff) > before) behindDays++;
+        var out = { from: before, to: before, study: study, done: !!mark, behind: behind, behindDays: behindDays,
+            finished: plan.read >= plan.total, late: fixed > plan.end && plan.read < plan.total };
+        if (mark) { out.to = mark.to; out.behind = 0; out.behindDays = 0; return out; }
+        if (out.finished) return out;
+        if (out.late) { out.to = plan.total; return out; }
+        if (!study) return out;
+        if (plan.mode === 'spread') {
+            var left = countDays(plan, fixed, plan.end, isOff);
+            // Arrondi au plus proche : quand il y a moins d'une unité par jour, certains jours n'ont rien (le dernier jour prend tout ce qui reste).
+            out.to = Math.min(plan.total, before + Math.round((plan.total - before) / Math.max(1, left)));
+            out.behind = 0;
+            out.behindDays = 0;
+        } else {
+            // La part du jour, plus le retard ; en avance, la part prévue d'un jour (on ne s'arrête pas pour autant).
+            var share = target(plan, fixed, isOff) - expectedBefore;
+            out.to = Math.min(plan.total, Math.max(target(plan, fixed, isOff), before + share));
+        }
+        return out;
+    }
+
+    // Marque « étudié » la part [from, to[ le jour `fixed` : renvoie un nouveau plan (read avance jusqu'à `to`).
+    function markDone(plan, fixed, from, to) {
+        var p = normalize(plan);
+        var a = Math.max(0, Math.min(from, p.total));
+        var b = Math.max(a, Math.min(to, p.total));
+        if (b <= a) return p;
+        p.log = p.log.filter(function (e) { return e.d !== fixed; });
+        p.log.push({ d: fixed, from: a, to: b });
+        p.read = Math.max(p.read, b);
+        return p;
+    }
+
+    // Annule la marque du jour `fixed` : read revient au début de cette part (si c'était la dernière).
+    function unmark(plan, fixed) {
+        var p = normalize(plan);
+        var mark = null;
+        p.log = p.log.filter(function (e) { if (e.d === fixed) { mark = e; return false; } return true; });
+        if (mark && p.read === mark.to) p.read = mark.from;
+        return p;
+    }
+
+    // La progression, de 0 à 1.
+    function progress(plan) { return plan.total ? plan.read / plan.total : 0; }
+
+    // La date de fin d'une durée en mois (1, 3, 6, 12, 24, 60) depuis `start` : le même jour du mois, `months` mois plus tard, moins un jour.
+    // `cal` : { toGregorian(fixed) → { year, month, day }, toFixed(year, month, day) } (le jour est ramené au dernier jour du mois s'il n'existe pas).
+    function endAfter(start, months, cal) {
+        var g = cal.toGregorian(start);
+        var m = g.month - 1 + months;
+        var y = g.year + Math.floor(m / 12);
+        m = (m % 12) + 1;
+        var last = cal.toFixed(m === 12 ? y + 1 : y, m === 12 ? 1 : m + 1, 1) - cal.toFixed(y, m, 1);
+        return cal.toFixed(y, m, Math.min(g.day, last)) - 1;
+    }
+
+    return { weekday: weekday, normalize: normalize, isStudyDay: isStudyDay, countDays: countDays, target: target, perDay: perDay, siyoum: siyoum,
+        today: today, markDone: markDone, unmark: unmark, progress: progress, endAfter: endAfter, DEFAULT_DAYS: DEFAULT_DAYS };
+}));

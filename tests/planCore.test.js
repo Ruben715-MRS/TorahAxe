@@ -1,0 +1,117 @@
+// Les plans d'étude personnels (js/planCore.js) : parts égales, jours d'étude, Yom Tov, retard (rattraper ou répartir), marques « étudié ».
+const test = require('node:test');
+const assert = require('node:assert');
+const P = require('../js/planCore.js');
+const CY = require('../js/calendarYearCore.js');
+
+const day = (y, m, d) => CY.gregorianToFixed(y, m, d);
+const cal = { toGregorian: f => CY.fixedToGregorian(f), toFixed: (y, m, d) => CY.gregorianToFixed(y, m, d) };
+const base = (over) => P.normalize(Object.assign({ id: 'x', src: { kind: 'sefer', id: 'tanya' }, title: 'T', total: 100,
+    start: day(2026, 12, 6), end: day(2027, 1, 4), days: [true, true, true, true, true, true, false] }, over || {}));
+
+test('le jour de la semaine', () => {
+    assert.strictEqual(P.weekday(day(2026, 12, 9)), 3);   // mercredi
+    assert.strictEqual(P.weekday(day(2026, 12, 12)), 6);  // samedi
+});
+
+test('un plan mal formé est refusé ; sans jour coché, tous les jours sauf Chabbat', () => {
+    assert.strictEqual(P.normalize(null), null);
+    assert.strictEqual(P.normalize({ id: 'a', src: { kind: 'sefer', id: 'b' }, total: 0, start: 5, end: 9 }), null);
+    assert.strictEqual(P.normalize({ id: 'a', src: { kind: 'sefer', id: 'b' }, total: 3, start: 9, end: 5 }), null);
+    assert.deepStrictEqual(base({ days: [false, false, false, false, false, false, false] }).days, P.DEFAULT_DAYS);
+});
+
+test('les parts couvrent tout le texte, une fois, et sont égales à une unité près', () => {
+    const plan = base();
+    const per = P.perDay(plan);
+    assert.strictEqual(per.days, 26);   // 30 jours, moins 4 samedis
+    let prev = 0;
+    const sizes = [];
+    for (let f = plan.start; f <= plan.end; f++) {
+        const t = P.target(plan, f);
+        if (!P.isStudyDay(plan, f)) { assert.strictEqual(t, prev, 'rien le Chabbat'); continue; }
+        sizes.push(t - prev);
+        prev = t;
+    }
+    assert.strictEqual(prev, 100);
+    assert.ok(Math.max(...sizes) - Math.min(...sizes) <= 1);
+    assert.strictEqual(P.siyoum(plan), day(2027, 1, 4));
+});
+
+test('les jours de Yom Tov sont sautés, sauf si on étudie aussi ces jours-là', () => {
+    const off = f => f === day(2026, 12, 8);
+    assert.strictEqual(P.perDay(base(), off).days, 25);
+    assert.strictEqual(P.perDay(base({ yomTov: true }), off).days, 26);
+    assert.strictEqual(P.today(base(), day(2026, 12, 8), off).study, false);
+});
+
+test('la part du jour, puis « étudié » : on avance', () => {
+    let plan = base();
+    const d1 = plan.start;
+    const td = P.today(plan, d1);
+    assert.deepStrictEqual([td.from, td.to, td.study, td.done], [0, 4, true, false]);
+    plan = P.markDone(plan, d1, td.from, td.to);
+    assert.strictEqual(plan.read, 4);
+    const again = P.today(plan, d1);
+    assert.deepStrictEqual([again.from, again.to, again.done], [0, 4, true]);
+    plan = P.unmark(plan, d1);
+    assert.strictEqual(plan.read, 0);
+    assert.strictEqual(plan.log.length, 0);
+});
+
+test('en retard : « rattraper » ajoute le retard, « répartir » grossit un peu la part', () => {
+    const d = day(2026, 12, 10);   // jeudi, 5e jour d'étude (depuis dimanche) : rien n'a été fait
+    const late = P.today(base(), d);
+    assert.strictEqual(late.from, 0);
+    assert.strictEqual(late.to, P.target(base(), d));
+    assert.strictEqual(late.behind, P.target(base(), d - 1));
+    assert.strictEqual(late.behindDays, 4);
+    const spread = P.today(base({ mode: 'spread' }), d);
+    assert.strictEqual(spread.behind, 0);
+    assert.strictEqual(spread.to, Math.round(100 / P.countDays(base(), d, base().end)));
+});
+
+test('en avance, on a quand même une part ; Chabbat, rien ; à la fin, siyoum', () => {
+    let plan = P.markDone(base(), base().start, 0, 30);
+    const td = P.today(plan, day(2026, 12, 7));
+    assert.strictEqual(td.from, 30);
+    assert.ok(td.to > 30);
+    const sat = P.today(plan, day(2026, 12, 12));
+    assert.strictEqual(sat.study, false);
+    assert.strictEqual(sat.to, sat.from);
+    plan = P.markDone(plan, day(2026, 12, 7), 30, 100);
+    assert.strictEqual(P.today(plan, day(2026, 12, 8)).finished, true);
+    assert.strictEqual(P.progress(plan), 1);
+});
+
+test('la date de fin passée : tout ce qui reste est à étudier', () => {
+    const td = P.today(P.markDone(base(), base().start, 0, 60), day(2027, 1, 10));
+    assert.strictEqual(td.late, true);
+    assert.deepStrictEqual([td.from, td.to], [60, 100]);
+});
+
+test('la fin d\'une durée en mois', () => {
+    assert.strictEqual(P.endAfter(day(2026, 12, 9), 12, cal), day(2027, 12, 8));
+    assert.strictEqual(P.endAfter(day(2026, 12, 9), 1, cal), day(2027, 1, 8));
+    assert.strictEqual(P.endAfter(day(2027, 1, 31), 1, cal), day(2027, 2, 27));   // pas de 31 février : le 28, moins un jour
+    assert.strictEqual(P.endAfter(day(2026, 12, 9), 60, cal), day(2031, 12, 8));
+});
+
+test('moins d\'une unité par jour : des jours sans rien, et le texte se termine à la date prévue', () => {
+    ['catchup', 'spread'].forEach(mode => {
+        let plan = base({ total: 10, mode: mode });
+        let studied = 0;
+        let empty = 0;
+        for (let f = plan.start; f <= plan.end; f++) {
+            const td = P.today(plan, f);
+            if (!td.study) continue;
+            if (td.to <= td.from) { empty++; continue; }
+            plan = P.markDone(plan, f, td.from, td.to);
+            studied = plan.read;
+            assert.ok(td.to - td.from <= 1, mode + ' : une unité à la fois');
+        }
+        assert.strictEqual(studied, 10, mode);
+        assert.ok(empty > 0, mode + ' : des jours sans part');
+        assert.strictEqual(plan.log[plan.log.length - 1].d > plan.end - 7, true, mode + ' : le texte n\'est pas fini en avance');
+    });
+});
