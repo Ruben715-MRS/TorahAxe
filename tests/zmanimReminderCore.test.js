@@ -57,3 +57,25 @@ test('bougies : « à l\'heure » (0 min) est accepté', () => {
     assert.ok(R.CANDLE_BEFORE.includes(0));
     assert.strictEqual(R.normalize({ on: true, candles: { on: true, before: 0 } }).candles.before, 0);
 });
+
+// --- Roch 'Hodesh : la veille à 14h (9 décembre 2026 = veille de Roch 'Hodesh Tevet, à 14h00 à Paris) --------------------------------------------
+test('Roch \'Hodesh : « la veille à 14h » rappelle à 14h00 le jour qui précède, et « la veille au soir » reste à la tombée de la nuit', () => {
+    const R = require('../js/zmanimReminderCore.js');
+    const Z = require('../js/zmanimCore.js');
+    const place = Z.normalizePlace({ name: 'Paris', lat: 48.8566, lon: 2.3522, elevation: 0, tz: 'Europe/Paris' });
+    const from = Date.parse('2026-12-01T10:00:00+01:00');
+    const base = { on: true, candles: { on: false }, omer: { on: false }, hanouka: { on: false }, levana: { on: false }, days: [], custom: {} };
+    const at14 = R.plan({ ...base, roshChodesh: { on: true, when: 'eve14' } }, place, {}, from, 40, false);
+    assert.ok(at14.length > 0);
+    at14.forEach(x => {
+        assert.strictEqual(x.kind, 'roshChodesh');
+        assert.strictEqual(x.when, 'eve14');
+        assert.strictEqual(Z.formatTime(x.at, place.tz, 'fr'), '14:00');
+    });
+    assert.strictEqual(Z.civilDateOf(place.tz, at14[0].at).day, 9);   // le 9 décembre 2026 : veille de Roch 'Hodesh
+    const eve = R.plan({ ...base, roshChodesh: { on: true, when: 'eve' } }, place, {}, from, 40, false);
+    assert.strictEqual(eve[0].when, 'eve');
+    assert.notStrictEqual(Z.formatTime(eve[0].at, place.tz, 'fr'), '14:00');
+    assert.strictEqual(R.normalize({ roshChodesh: { on: true, when: 'eve14' } }).roshChodesh.when, 'eve14');
+    assert.strictEqual(R.normalize({ roshChodesh: { on: true, when: 'n\'importe' } }).roshChodesh.when, 'eve');
+});

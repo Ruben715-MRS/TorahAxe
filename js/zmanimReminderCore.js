@@ -9,7 +9,7 @@
 //  - bougies de Chabbat et de fête : un délai avant l'allumage ;
 //  - Hanouka : chaque soir, à la sortie des étoiles (le vendredi : avant les bougies de Chabbat), avec le nombre de bougies ;
 //  - compte de l'Omer : à la sortie des étoiles ou au coucher, avec le texte du compte ou un simple rappel ;
-//  - Roch 'Hodesh : la veille au soir, ou le matin ;
+//  - Roch 'Hodesh : la veille à 14h, la veille au soir, ou le matin ;
 //  - Birkat haLévana : le premier soir possible, et le dernier ;
 //  - rappels personnalisés : n'importe quel horaire du jour, décalé de quelques minutes avant, aux jours de la semaine choisis.
 // Ce fichier produit une liste triée { at, kind, key, ... } ; les textes viennent de describe() (traduction injectée, pour rester testable).
@@ -35,7 +35,7 @@
             candles: { on: false, before: 60 },
             hanouka: { on: true },                                // chaque soir de Hanouka, avec le nombre de bougies
             omer: { on: true, at: 'tzeit', text: 'count', morning: false },   // at : 'tzeit' | 'shkia' (la veille au soir, avec bénédiction) ; text : 'count' (le compte) | 'simple' ; morning : rappel du matin (sans bénédiction)
-            roshChodesh: { on: false, when: 'eve' },              // when : 'eve' (la veille au soir) | 'morning'
+            roshChodesh: { on: false, when: 'eve' },              // when : 'eve14' (la veille à 14h) | 'eve' (la veille au soir) | 'morning'
             levana: { on: false, every: true },     // every : un rappel chaque soir de la fenêtre (sinon, seulement le premier et le dernier soir)
             days: [0, 1, 2, 3, 4, 5, 6],                          // jours de la semaine des rappels personnalisés (0 = dimanche)
             custom: {}                                            // { clé d'horaire: décalage en minutes avant (0 à l'heure) }
@@ -61,7 +61,7 @@
         }
         if (raw.roshChodesh && typeof raw.roshChodesh === 'object') {
             out.roshChodesh.on = raw.roshChodesh.on === true;
-            out.roshChodesh.when = raw.roshChodesh.when === 'morning' ? 'morning' : 'eve';
+            out.roshChodesh.when = ['eve14', 'eve', 'morning'].indexOf(raw.roshChodesh.when) !== -1 ? raw.roshChodesh.when : 'eve';
         }
         if (raw.levana && typeof raw.levana === 'object') { out.levana.on = raw.levana.on === true; out.levana.every = raw.levana.every !== false; }
         if (Array.isArray(raw.days)) {
@@ -144,7 +144,10 @@
             }
             // Roch 'Hodesh
             if (s.roshChodesh.on) {
-                if (s.roshChodesh.when === 'eve' && ctxNext.flags.rc) {
+                if (s.roshChodesh.when === 'eve14' && ctxNext.flags.rc) {
+                    var at14 = Z.localToUtc(place.tz, date.year, date.month, date.day, 14);     // 14h, le jour qui précède Roch 'Hodesh
+                    push({ at: at14, kind: 'roshChodesh', when: 'eve14', time: at14, twoDays: ctxNext.hebrew.day === 30 });
+                } else if (s.roshChodesh.when === 'eve' && ctxNext.flags.rc) {
                     var shkia = Z.rounded(z, 'shkia');
                     if (shkia !== null) push({ at: shkia - 30 * MIN, kind: 'roshChodesh', when: 'eve', time: shkia, twoDays: ctxNext.hebrew.day === 30 });
                 } else if (s.roshChodesh.when === 'morning' && ctxToday.flags.rc) {
@@ -224,7 +227,7 @@
             };
         }
         if (item.kind === 'roshChodesh') {
-            return item.when === 'eve'
+            return item.when !== 'morning'
                 ? { title: tr(item.twoDays ? 'tools.zmr_rc_eve_title_2' : 'tools.zmr_rc_eve_title'), body: tr('tools.zmr_rc_eve_body') }
                 : { title: tr('tools.zmr_rc_morning_title'), body: tr('tools.zmr_rc_morning_body') };
         }
