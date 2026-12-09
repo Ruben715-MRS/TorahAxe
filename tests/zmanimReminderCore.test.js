@@ -76,6 +76,19 @@ test('Roch \'Hodesh : « la veille à 14h » rappelle à 14h00 le jour qui préc
     const eve = R.plan({ ...base, roshChodesh: { on: true, when: 'eve' } }, place, {}, from, 40, false);
     assert.strictEqual(eve[0].when, 'eve');
     assert.notStrictEqual(Z.formatTime(eve[0].at, place.tz, 'fr'), '14:00');
-    assert.strictEqual(R.normalize({ roshChodesh: { on: true, when: 'eve14' } }).roshChodesh.when, 'eve14');
-    assert.strictEqual(R.normalize({ roshChodesh: { on: true, when: 'n\'importe' } }).roshChodesh.when, 'eve');
+    assert.deepStrictEqual(R.normalize({ roshChodesh: { on: true, when: 'eve14' } }).roshChodesh.when, ['eve14']);      // ancien réglage (une valeur) lu
+    assert.deepStrictEqual(R.normalize({ roshChodesh: { on: true, when: 'n\'importe' } }).roshChodesh.when, []);
+    assert.strictEqual(R.normalize({ roshChodesh: { on: true, when: [] } }).roshChodesh.on, false, 'aucun moment : rappel coupé');
+});
+
+test('Roch \'Hodesh : plusieurs moments cochés donnent chacun leur rappel, dans l\'ordre, sans doublon', () => {
+    const R = require('../js/zmanimReminderCore.js');
+    const Z = require('../js/zmanimCore.js');
+    const place = Z.normalizePlace({ name: 'Paris', lat: 48.8566, lon: 2.3522, elevation: 0, tz: 'Europe/Paris' });
+    const from = Date.parse('2026-12-01T10:00:00+01:00');
+    const base = { on: true, candles: { on: false }, omer: { on: false }, hanouka: { on: false }, levana: { on: false }, days: [], custom: {} };
+    const items = R.plan({ ...base, roshChodesh: { on: true, when: ['morning', 'eve14', 'eve', 'eve14'] } }, place, {}, from, 40, false);
+    const first = items.filter(x => x.at < Date.parse('2026-12-10T00:00:00+01:00'));
+    assert.deepStrictEqual(first.map(x => x.when), ['eve14', 'eve'], 'la veille à 14h puis la veille au soir ; pas de doublon');
+    assert.deepStrictEqual(R.normalize({ roshChodesh: { on: true, when: ['morning', 'eve14', 'x'] } }).roshChodesh.when, ['eve14', 'morning'], 'ordre fixe, valeurs inconnues ignorées');
 });

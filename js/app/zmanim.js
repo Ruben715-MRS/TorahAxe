@@ -1861,10 +1861,35 @@ function zmReminders(body) {
             zmRem.omer.text, v => { zmRem.omer.text = v; });
     }
     // Roch 'Hodesh
-    zmRemSelect(details, 'zm-r-rc', t('tools.zm_rem_rc'),
-        [['off', t('tools.zm_rem_off')], ['eve14', t('tools.zm_rem_rc_eve14')], ['eve', t('tools.zm_rem_rc_eve')], ['morning', t('tools.zm_rem_rc_morning')]],
-        zmRem.roshChodesh.on ? zmRem.roshChodesh.when : 'off',
-        v => { if (v === 'off') zmRem.roshChodesh.on = false; else { zmRem.roshChodesh.on = true; zmRem.roshChodesh.when = v; } });
+    // Plusieurs moments à la fois (boutons à bascule, comme les jours) ; « Non » vide la sélection
+    const rcField = zmEl('div', 'tool-field');
+    rcField.appendChild(zmEl('label', '', t('tools.zm_rem_rc')));
+    const rcChips = zmEl('div', 'tool-history-chips zm-rem-rc');
+    rcChips.setAttribute('role', 'group');
+    rcChips.setAttribute('aria-label', t('tools.zm_rem_rc'));
+    const rcSet = (when) => {
+        zmRem.roshChodesh.when = R.RC_MOMENTS.filter(m => when.indexOf(m) !== -1);
+        zmRem.roshChodesh.on = zmRem.roshChodesh.when.length > 0;
+        zmRemSave();
+        zmRemRerender();
+    };
+    const rcOff = zmEl('button', 'tool-history-chip', t('tools.zm_rem_off'));
+    rcOff.type = 'button';
+    rcOff.id = 'zm-r-rc-off';
+    rcOff.setAttribute('aria-pressed', zmRem.roshChodesh.when.length === 0 ? 'true' : 'false');
+    rcOff.onclick = () => rcSet([]);
+    rcChips.appendChild(rcOff);
+    [['eve14', t('tools.zm_rem_rc_eve14')], ['eve', t('tools.zm_rem_rc_eve')], ['morning', t('tools.zm_rem_rc_morning')]].forEach(([v, text]) => {
+        const b = zmEl('button', 'tool-history-chip', text);
+        b.type = 'button';
+        b.id = 'zm-r-rc-' + v;
+        const on = zmRem.roshChodesh.when.indexOf(v) !== -1;
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.onclick = () => rcSet(on ? zmRem.roshChodesh.when.filter(x => x !== v) : zmRem.roshChodesh.when.concat([v]));
+        rcChips.appendChild(b);
+    });
+    rcField.appendChild(rcChips);
+    details.appendChild(rcField);
     // Birkat haLévana
     zmRemSelect(details, 'zm-r-levana', t('tools.zm_rem_levana'),
         [['off', t('tools.zm_rem_no')], ['every', t('tools.zm_rem_levana_every')], ['ends', t('tools.zm_rem_levana_ends')]],

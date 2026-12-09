@@ -27,7 +27,8 @@
     var CUSTOM_KEYS = ['alot', 'misheyakir', 'netz', 'shemaMa', 'shemaGra', 'tefilaMa', 'tefilaGra', 'chatzot', 'minchaGedola', 'minchaKetana', 'plagMa', 'plag', 'shkia', 'fastEnd', 'tzeit', 'rabbenuTam', 'chatzotLayla'];
     var CANDLE_BEFORE = [0, 15, 20, 30, 45, 60, 90];              // minutes avant l'allumage (0 : à l'heure)
     var OFFSETS = [-30, -20, -15, -10, -5, 0, 5, 10, 15, 20, 30, 45, 60];   // minutes AVANT l'horaire (0 : à l'heure ; négatif : APRÈS, comme le « +20 min » de CalJ)
-    var MAX_PENDING = 40;                                         // iOS : 64 notifications en attente au plus, partagées avec le reste de l'app
+    var RC_MOMENTS = ['eve14', 'eve', 'morning'];                  // les moments de l'alerte Roch 'Hodesh, dans l'ordre d'affichage (le rappel peut en avoir plusieurs)
+    var MAX_PENDING = 40;                                        // iOS : 64 notifications en attente au plus, partagées avec le reste de l'app
 
     function defaults() {
         return {
@@ -35,7 +36,7 @@
             candles: { on: false, before: 60 },
             hanouka: { on: true },                                // chaque soir de Hanouka, avec le nombre de bougies
             omer: { on: true, at: 'tzeit', text: 'count', morning: false },   // at : 'tzeit' | 'shkia' (la veille au soir, avec bénédiction) ; text : 'count' (le compte) | 'simple' ; morning : rappel du matin (sans bénédiction)
-            roshChodesh: { on: false, when: 'eve' },              // when : 'eve14' (la veille à 14h) | 'eve' (la veille au soir) | 'morning'
+            roshChodesh: { on: false, when: ['eve'] },            // when : les moments cochés, parmi RC_MOMENTS : 'eve14' (la veille à 14h) | 'eve' (la veille au soir) | 'morning' ; aucun = rappel coupé
             levana: { on: false, every: true },     // every : un rappel chaque soir de la fenêtre (sinon, seulement le premier et le dernier soir)
             days: [0, 1, 2, 3, 4, 5, 6],                          // jours de la semaine des rappels personnalisés (0 = dimanche)
             custom: {}                                            // { clé d'horaire: décalage en minutes avant (0 à l'heure) }
@@ -60,8 +61,11 @@
             out.omer.text = raw.omer.text === 'simple' ? 'simple' : 'count';
         }
         if (raw.roshChodesh && typeof raw.roshChodesh === 'object') {
-            out.roshChodesh.on = raw.roshChodesh.on === true;
-            out.roshChodesh.when = ['eve14', 'eve', 'morning'].indexOf(raw.roshChodesh.when) !== -1 ? raw.roshChodesh.when : 'eve';
+            // Une liste de moments ; l'ancien réglage (une seule valeur, texte) reste lu. Ordre fixe, sans doublon ni valeur inconnue.
+            var rcRaw = raw.roshChodesh.when;
+            var rcList = Array.isArray(rcRaw) ? rcRaw : typeof rcRaw === 'string' ? [rcRaw] : d.roshChodesh.when;
+            out.roshChodesh.when = RC_MOMENTS.filter(function (m) { return rcList.indexOf(m) !== -1; });
+            out.roshChodesh.on = raw.roshChodesh.on === true && out.roshChodesh.when.length > 0;
         }
         if (raw.levana && typeof raw.levana === 'object') { out.levana.on = raw.levana.on === true; out.levana.every = raw.levana.every !== false; }
         if (Array.isArray(raw.days)) {
@@ -144,13 +148,16 @@
             }
             // Roch 'Hodesh
             if (s.roshChodesh.on) {
-                if (s.roshChodesh.when === 'eve14' && ctxNext.flags.rc) {
+                var rc = s.roshChodesh.when;
+                if (rc.indexOf('eve14') !== -1 && ctxNext.flags.rc) {
                     var at14 = Z.localToUtc(place.tz, date.year, date.month, date.day, 14);     // 14h, le jour qui précède Roch 'Hodesh
                     push({ at: at14, kind: 'roshChodesh', when: 'eve14', time: at14, twoDays: ctxNext.hebrew.day === 30 });
-                } else if (s.roshChodesh.when === 'eve' && ctxNext.flags.rc) {
+                }
+                if (rc.indexOf('eve') !== -1 && ctxNext.flags.rc) {
                     var shkia = Z.rounded(z, 'shkia');
                     if (shkia !== null) push({ at: shkia - 30 * MIN, kind: 'roshChodesh', when: 'eve', time: shkia, twoDays: ctxNext.hebrew.day === 30 });
-                } else if (s.roshChodesh.when === 'morning' && ctxToday.flags.rc) {
+                }
+                if (rc.indexOf('morning') !== -1 && ctxToday.flags.rc) {
                     var netz = Z.rounded(z, 'netz');
                     if (netz !== null) push({ at: netz, kind: 'roshChodesh', when: 'morning', time: netz, twoDays: ctxToday.hebrew.day === 30 });
                 }
@@ -244,7 +251,7 @@
     }
 
     return {
-        CUSTOM_KEYS: CUSTOM_KEYS, CANDLE_BEFORE: CANDLE_BEFORE, OFFSETS: OFFSETS, MAX_PENDING: MAX_PENDING,
+        CUSTOM_KEYS: CUSTOM_KEYS, CANDLE_BEFORE: CANDLE_BEFORE, OFFSETS: OFFSETS, MAX_PENDING: MAX_PENDING, RC_MOMENTS: RC_MOMENTS,
         defaults: defaults, normalize: normalize, anyEnabled: anyEnabled, plan: plan, describe: describe, omerCount: omerCount
     };
 }));
