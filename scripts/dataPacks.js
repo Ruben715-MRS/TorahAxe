@@ -6,8 +6,9 @@ const fs = require('fs');
 const path = require('path');
 
 const PACK_FORMAT = 1;
-// Où l'application native va chercher un pack (le site Vercel sert tout data/ ; voir capacitor.config.ts et vercel.json pour l'en-tête CORS).
-const PACK_BASE_URL = 'https://torahaxe.vercel.app/';
+// Où l'application native va chercher un pack. Le dossier data/ y est publié tel quel (npm run packs:stage ; docs/packs-r2.md).
+// TORAHAXE_PACKS_URL, au moment du build natif, remplace l'adresse par défaut (le site Vercel, qui sert aussi data/ : voir vercel.json pour l'en-tête CORS).
+const PACK_BASE_URL = (process.env.TORAHAXE_PACKS_URL || 'https://torahaxe.vercel.app/').replace(/\/?$/, '/');
 
 // Commentaires du Tanakh hors Rachi et Onkelos (qui restent dans le noyau avec le texte de base).
 const TANAKH_COMMENTATORS = ['abarbanel', 'baalhaturim', 'daatzekenim', 'ibnezra', 'kliyakar', 'malbim', 'netziv', 'orhachaim', 'radak', 'ramban', 'rashbam', 'sforno'];
@@ -59,4 +60,16 @@ function buildManifest(dataDir) {
     return { format: PACK_FORMAT, base: PACK_BASE_URL, packs };
 }
 
-module.exports = { PACK_FORMAT, PACK_BASE_URL, PACKS, packOf, buildManifest };
+// Copie les seuls fichiers des packs dans `outDir`/data/… (même arborescence que sur le site), prêts à envoyer sur le stockage. Renvoie le manifeste.
+function stagePacks(dataDir, outDir) {
+    const manifest = buildManifest(dataDir);
+    fs.rmSync(outDir, { recursive: true, force: true });
+    Object.keys(manifest.packs).forEach(id => Object.keys(manifest.packs[id].files).forEach(rel => {
+        const dest = path.join(outDir, 'data', rel);
+        fs.mkdirSync(path.dirname(dest), { recursive: true });
+        fs.copyFileSync(path.join(dataDir, rel), dest);
+    }));
+    return manifest;
+}
+
+module.exports = { PACK_FORMAT, PACKS_STAGE_DIR: 'packs-dist', stagePacks, PACK_BASE_URL, PACKS, packOf, buildManifest };
