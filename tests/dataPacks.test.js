@@ -64,3 +64,22 @@ test('formatBytes', () => {
     assert.strictEqual(C.formatBytes(74 * 1048576), '74 Mo');
     assert.strictEqual(C.formatBytes(2048), '2 Ko');
 });
+
+test('stagePacks : ne copie que les fichiers des packs, avec la même arborescence', () => {
+    const os = require('os');
+    const out = fs.mkdtempSync(path.join(os.tmpdir(), 'packs-'));
+    try {
+        const m = P.stagePacks(DATA, out);
+        assert.ok(fs.existsSync(path.join(out, 'data', 'talmud', 'shabbat.json')));
+        assert.ok(!fs.existsSync(path.join(out, 'data', 'talmud', 'index.json')));
+        assert.ok(!fs.existsSync(path.join(out, 'data', 'siddur')));
+        assert.strictEqual(fs.statSync(path.join(out, 'data', 'talmud', 'shabbat.json')).size, m.packs.talmud.files['talmud/shabbat.json']);
+    } finally { fs.rmSync(out, { recursive: true, force: true }); }
+});
+
+test('l\'adresse de base se termine par « / » et se règle par TORAHAXE_PACKS_URL', () => {
+    assert.ok(/\/$/.test(P.PACK_BASE_URL));
+    const { execFileSync } = require('child_process');
+    const base = execFileSync(process.execPath, ['-e', "console.log(require('./scripts/dataPacks').PACK_BASE_URL)"], { cwd: path.join(__dirname, '..'), env: Object.assign({}, process.env, { TORAHAXE_PACKS_URL: 'https://packs.example.org' }) }).toString().trim();
+    assert.strictEqual(base, 'https://packs.example.org/');
+});

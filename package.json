@@ -6,6 +6,7 @@
   "scripts": {
     "build:css": "tailwindcss -i ./css/tailwind-input.css -o ./css/tailwind.generated.css --minify",
     "build:native": "npm run build:css && node scripts/build.js --native",
+    "packs:stage": "node scripts/stagePacks.js",
     "cap:sync": "npm run build:native && npx cap sync",
     "cap:open:ios": "cap open ios",
     "cap:build:ios": "npm run build:native && npx cap sync ios",
