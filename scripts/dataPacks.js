@@ -1,0 +1,62 @@
+// Découpage de data/ pour l'application native : un NOYAU embarqué dans le binaire, et des PACKS téléchargés à la demande (puis gardés sur l'appareil).
+// Le site web (Vercel) n'est pas concerné : il sert tout data/ et le service worker range les textes à la première lecture.
+// Les règles ci-dessous disent quels fichiers de data/ sortent du binaire ; `node scripts/build.js --native` les retire de www/ et écrit www/data/packs.json
+// (la liste des fichiers de chaque pack et leur taille) que lit js/app/data-packs.js.
+const fs = require('fs');
+const path = require('path');
+
+const PACK_FORMAT = 1;
+// Où l'application native va chercher un pack (le site Vercel sert tout data/ ; voir capacitor.config.ts et vercel.json pour l'en-tête CORS).
+const PACK_BASE_URL = 'https://torahaxe.vercel.app/';
+
+// Commentaires du Tanakh hors Rachi et Onkelos (qui restent dans le noyau avec le texte de base).
+const TANAKH_COMMENTATORS = ['abarbanel', 'baalhaturim', 'daatzekenim', 'ibnezra', 'kliyakar', 'malbim', 'netziv', 'orhachaim', 'radak', 'ramban', 'rashbam', 'sforno'];
+
+// Fichiers qui restent TOUJOURS dans le binaire, même dans un dossier de pack : index, résumés et compteurs (petits, lus dès l'ouverture d'un écran).
+const CORE_NAME = /^(index|resume|michna-ref)\.json$|^counts-/;
+
+const PACKS = [
+    { id: 'talmud', label: 'Talmud', test: rel => /^talmud\/[^/]+\.json$/.test(rel) },
+    { id: 'michna', label: 'Michna et commentaires', test: rel => /^michna\/[^/]+\.json$/.test(rel) },
+    {
+        id: 'commentaires', label: 'Commentaires du Tanakh',
+        test: rel => {
+            const m = /^tanakh\/([a-z]+)-[^/]+\.json$/.exec(rel);
+            return !!m && TANAKH_COMMENTATORS.indexOf(m[1]) !== -1;
+        }
+    }
+];
+
+// Identifiant du pack d'un fichier de data/ (chemin relatif à data/, avec « / »), ou null s'il reste dans le noyau.
+function packOf(rel) {
+    if (CORE_NAME.test(rel.slice(rel.lastIndexOf('/') + 1))) return null;
+    for (let i = 0; i < PACKS.length; i++) if (PACKS[i].test(rel)) return PACKS[i].id;
+    return null;
+}
+
+function walk(dir, base, out) {
+    fs.readdirSync(dir, { withFileTypes: true }).forEach(e => {
+        const abs = path.join(dir, e.name);
+        const rel = base ? base + '/' + e.name : e.name;
+        if (e.isDirectory()) walk(abs, rel, out);
+        else out.push({ rel, abs });
+    });
+}
+
+// Les packs de `dataDir` : { format, packs: { id: { label, bytes, files: { rel: octets } } } }.
+function buildManifest(dataDir) {
+    const files = [];
+    walk(dataDir, '', files);
+    const packs = {};
+    PACKS.forEach(p => { packs[p.id] = { label: p.label, bytes: 0, files: {} }; });
+    files.sort((a, b) => (a.rel < b.rel ? -1 : 1)).forEach(f => {
+        const id = packOf(f.rel);
+        if (!id) return;
+        const size = fs.statSync(f.abs).size;
+        packs[id].files[f.rel] = size;
+        packs[id].bytes += size;
+    });
+    return { format: PACK_FORMAT, base: PACK_BASE_URL, packs };
+}
+
+module.exports = { PACK_FORMAT, PACK_BASE_URL, PACKS, packOf, buildManifest };

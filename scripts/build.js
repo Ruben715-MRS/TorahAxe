@@ -6,6 +6,9 @@ const path = require('path');
 const projectDir = path.resolve(__dirname, '..');
 const wwwDir = path.join(projectDir, 'www');
 const { writeVersionFile } = require('./swManifest');
+const DataPacks = require('./dataPacks');
+// --native : build du binaire iOS/Android. Les gros textes (Talmud, Michna, commentaires) n'y sont pas embarqués : voir scripts/dataPacks.js.
+const NATIVE = process.argv.includes('--native');
 
 // Version et liste de la coquille pour le service worker (sw.js) : écrites à la racine, car Vercel sert la racine (outputDirectory « . »), et copiées dans www/ ci-dessous.
 const shell = writeVersionFile(projectDir);
@@ -19,16 +22,18 @@ if (!fs.existsSync(wwwDir)) {
 // Une compilation incrémentale peut encore contenir l'ancienne illustration du psaume.
 fs.rmSync(path.join(wwwDir, 'assets/images/menora-psaume.jpg'), { force: true });
 
-function copyRecursiveSync(src, dest) {
+// `keep(relatif)` : faux pour un fichier à ne pas copier (chemin relatif au dossier de départ, avec « / »).
+function copyRecursiveSync(src, dest, keep, rel) {
+    rel = rel || '';
     const exists = fs.existsSync(src);
     const stats = exists && fs.statSync(src);
     const isDirectory = exists && stats.isDirectory();
     if (isDirectory) {
         if (!fs.existsSync(dest)) fs.mkdirSync(dest, { recursive: true });
         fs.readdirSync(src).forEach((childItemName) => {
-            copyRecursiveSync(path.join(src, childItemName), path.join(dest, childItemName));
+            copyRecursiveSync(path.join(src, childItemName), path.join(dest, childItemName), keep, rel ? rel + '/' + childItemName : childItemName);
         });
-    } else if (exists) {
+    } else if (exists && (!keep || keep(rel))) {
         fs.copyFileSync(src, dest);
     }
 }
@@ -53,9 +58,20 @@ itemsToCopy.forEach(item => {
     const srcPath = path.join(projectDir, item);
     const destPath = path.join(wwwDir, item);
     if (fs.existsSync(srcPath)) {
-        copyRecursiveSync(srcPath, destPath);
+        // Une compilation incrémentale ne doit pas garder d'anciens textes (ni, en natif, des packs d'un build précédent complet).
+        if (item === 'data') fs.rmSync(destPath, { recursive: true, force: true });
+        copyRecursiveSync(srcPath, destPath, item === 'data' && NATIVE ? rel => !DataPacks.packOf(rel) : null);
         console.log(`✓ Copied ${item} to www/`);
     }
 });
+
+if (NATIVE) {
+    const manifest = DataPacks.buildManifest(path.join(projectDir, 'data'));
+    fs.writeFileSync(path.join(wwwDir, 'data', 'packs.json'), JSON.stringify(manifest));
+    Object.keys(manifest.packs).forEach(id => {
+        const p = manifest.packs[id];
+        console.log(`✓ Pack « ${id} » : ${Object.keys(p.files).length} fichiers, ${(p.bytes / 1048576).toFixed(1)} Mo, hors du binaire`);
+    });
+}
 
 console.log('Web bundle built successfully in www/!');
