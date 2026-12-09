@@ -505,3 +505,7 @@
 .sd-nv-he { font-family: 'HX Frank', 'HX Torah', serif; font-size: 20px; line-height: 1.7; }
 .sd-nv-meta { font-size: 12.5px; color: var(--muted-text); }
 .sd-nv-clear { align-self: center; border: 0; background: transparent; color: var(--muted-text); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; padding: 10px; }
+
+/* Phonétique française sous le texte hébreu (réglage « Phonétique française ») */
+.sd-ph { margin: -2px 0 10px; padding: 0 10px; font-size: 0.82em; line-height: 1.5; font-style: italic; color: var(--text-secondary, inherit); direction: ltr; text-align: start; }
+.sd-fold > .sd-ph, .sd-guest-text > .sd-ph { margin: 0 12px 10px; }

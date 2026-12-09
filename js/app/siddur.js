@@ -26,7 +26,7 @@ let sdIndex = null;
 const sdCache = {};
 // v : version des réglages. En v2, la police par défaut passe de Noto Serif à Frank Ruhl Libre (la seule à avoir un vrai gras) ;
 // un « noto-serif » enregistré avant la v2 n'était que l'ancien défaut, pas un choix : il est remplacé.
-let sdPrefs = { v: 2, size: 2, niqqud: true, sounds: false, menora: true, all: false, fr: false, font: 'frank', heRub: false, jx: true, name: 'adonai', fab: true, hideOff: false, zim: 1, zimForm: 'a', zimWed: false, zimWho: {}, zimCohen: 'one', zimHost: 'm', alone: false, nameVerse: '' };
+let sdPrefs = { v: 2, size: 2, niqqud: true, sounds: false, menora: true, all: false, fr: false, phon: false, font: 'frank', heRub: false, jx: true, name: 'adonai', fab: true, hideOff: false, zim: 1, zimForm: 'a', zimWed: false, zimWho: {}, zimCohen: 'one', zimHost: 'm', alone: false, nameVerse: '' };
 // Polices livrées avec leurs vraies graisses (fonts.css) : le gras y est dessiné par la police, pas simulé par un contour.
 const SD_REAL_BOLD = ['frank'];
 let sdView = { mode: 'home', ids: [], title: '', rayon: null };   // rayon : { title, ids } du rayon d'entrée (onglets de « Vie » : 4, pas les 17 de son groupe du livre)
@@ -71,6 +71,7 @@ function sdLoadPrefs() {
         if (typeof p.menora === 'boolean') sdPrefs.menora = p.menora;
         if (typeof p.all === 'boolean') sdPrefs.all = p.all;
         if (typeof p.fr === 'boolean') sdPrefs.fr = p.fr;
+        if (typeof p.phon === 'boolean') sdPrefs.phon = p.phon;
         if (typeof p.heRub === 'boolean') sdPrefs.heRub = p.heRub;
         if (typeof p.jx === 'boolean') sdPrefs.jx = p.jx;
         if (typeof p.fab === 'boolean') sdPrefs.fab = p.fab;
@@ -1759,6 +1760,30 @@ function sdWeekdayMarks(el, segment, spec, raw) {
     }
 }
 
+// La phonétique française (js/translitCore.js) : sous chaque paragraphe hébreu vocalisé, calculée à l'affichage à partir du texte d'origine (avec voyelles, même si
+// l'affichage les masque). Rien n'est stocké dans les données. Faite avant sdMarkSounds (qui découpe les nœuds de texte). Le français suit le paragraphe phonétique.
+const SD_PHON_SKIP = '.sd-jx-f, .sd-v-lab, .sd-fr-seg, .sd-rub, .sd-small-rub, summary';
+function sdAddPhonetics(root) {
+    if (!sdPrefs.phon || typeof TranslitCore === 'undefined') return;
+    Array.prototype.slice.call(root.querySelectorAll('p.sd-seg')).forEach(p => {
+        if (p.closest('.sd-rub, .sd-small-rub, .sd-jx') || p.querySelector('.sd-jx-f')) return;
+        let text = '';
+        const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+            const n = walker.currentNode;
+            if (n.parentNode.closest && n.parentNode.closest(SD_PHON_SKIP)) continue;
+            text += sdOrigText.has(n) ? sdOrigText.get(n) : n.nodeValue;
+        }
+        if ((text.match(/[ְ-ׇ]/g) || []).length < 3) return;      // non vocalisé (consigne, titre) : pas de phonétique fiable
+        // Un mot sans voyelle au milieu d'un texte vocalisé est une indication (« שבת שובה מוסיפים ») : on ne le lit pas.
+        const ph = TranslitCore.transliterate(text.split(/\s+/).filter(w => !/[א-ת]/.test(w) || /[ְ-ׇ]/.test(w)).join(' '));
+        if (!ph || /[א-ת]/.test(ph)) return;
+        const el = sdEl('p', 'sd-ph', ph);
+        el.lang = 'fr';
+        p.parentNode.insertBefore(el, p.nextSibling);
+    });
+}
+
 function sdMarkSounds(root) {
     if (!sdPrefs.sounds || !sdPrefs.niqqud || typeof SiddurSounds === 'undefined') return;
     const nodes = [];
@@ -1820,6 +1845,9 @@ function sdOpenDisplay() {
         const fr = sdSwitch('Traduction française', sdPrefs.fr, (on) => { sdPrefs.fr = on; sdSavePrefs(); sdRerender(); });
         fr.querySelector('button').id = 'sd-fr';
         body.appendChild(fr);
+        const ph = sdSwitch('Phonétique française (lecture des mots hébreux)', sdPrefs.phon, (on) => { sdPrefs.phon = on; sdSavePrefs(); sdRerender(); });
+        ph.querySelector('button').id = 'sd-phon';
+        body.appendChild(ph);
         const jx = sdSwitch('Mot à mot (début de la Amida)', sdPrefs.jx, (on) => { sdPrefs.jx = on; sdSavePrefs(); sdRerender(); });
         jx.querySelector('button').id = 'sd-jx';
         body.appendChild(jx);
@@ -1984,6 +2012,7 @@ function sdRenderReader(body) {
         if (sdShabbatNote) content.appendChild(sdEl('p', 'sd-fr-note', sdShabbatNote));
         if (sdPrefs.fr) content.appendChild(sdEl('p', 'sd-fr-note', t('tools.sd_fr_note')));
         sections.forEach(section => { const sec = sdRenderSection(section); sdVowelTitles(sec); content.appendChild(sec); });
+        sdAddPhonetics(content);
         sdMarkSounds(content);
         sdAddNav(wrap);
         sdAddInterFab(wrap);
