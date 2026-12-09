@@ -48,6 +48,10 @@
         e.heKey = normalize(e.he);
         e.hay = fold([e.tr, e.alias.join(' '), e.id].join(' '));
         e.frKey = fold(e.fr);
+        // Les mêmes textes sans la réduction phonétique : une saisie incomplète (« siyo » pour « siyoum », où fold() change « ou » en « u ») s'y retrouve.
+        e.rawKeys = [e.tr].concat(e.alias).map(normalize);
+        e.rawHay = normalize([e.tr, e.alias.join(' '), e.id].join(' '));
+        e.rawFr = normalize(e.fr);
     });
 
     function get(id) { return byId[id] || null; }
@@ -70,8 +74,12 @@
             if (e.heKey.indexOf(raw) === 0) return 1;
             if (e.heKey.indexOf(raw) > 0) return 2;
         }
-        if (e.hay.indexOf(w) >= 0) return 2;                        // dans le nom, une écriture ou l'identifiant
-        if (w.length >= 3 && e.frKey.indexOf(w) >= 0) return 3;    // dans la définition (pas pour une ou deux lettres : trop de bruit)
+        if (raw) {                                                    // la même chose sans réduction phonétique : une saisie en cours (« siyo ») s'y retrouve
+            if (e.rawKeys.indexOf(raw) >= 0) return 0;
+            for (i = 0; i < e.rawKeys.length; i++) if (e.rawKeys[i].indexOf(raw) === 0) return 1;
+        }
+        if (e.hay.indexOf(w) >= 0 || (raw && e.rawHay.indexOf(raw) >= 0)) return 2;                        // dans le nom, une écriture ou l'identifiant
+        if ((w.length >= 3 && e.frKey.indexOf(w) >= 0) || (raw.length >= 3 && e.rawFr.indexOf(raw) >= 0)) return 3;    // dans la définition (pas pour une ou deux lettres : trop de bruit)
         return null;
     }
 

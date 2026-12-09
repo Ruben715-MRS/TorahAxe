@@ -58,6 +58,11 @@ test('Recherche : les différentes orthographes se rejoignent', () => {
     ['kaddish', 'kadich'].forEach(q => assert.strictEqual(first(q), 'kaddich', q));
 });
 
+test('Recherche : une saisie en cours trouve le mot (« siy », « siyo », « siyou » pour siyoum)', () => {
+    ['siy', 'siyo', 'siyou', 'siyoum', 'siyum'].forEach(q => assert.strictEqual(G.search(q)[0].id, 'siyoum', q));
+    assert.ok(G.search('siyo').some(e => e.id === 'siyoum'), 'siyo doit trouver siyoum, pas seulement en premier');
+});
+
 test('Recherche : en hébreu, avec ou sans voyelles ; dans la définition ; sans résultat', () => {
     assert.strictEqual(G.search('שבת')[0].id, 'chabbat');
     assert.strictEqual(G.search('הַלֵּל')[0].id, 'hallel');
