@@ -19,3 +19,4 @@ www/
 
 # Version de la coquille hors-ligne, générée par scripts/build.js (voir sw.js)
 sw-version.js
+scripts/rashi_fr_work/
