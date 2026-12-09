@@ -982,7 +982,7 @@ function zmZmanName(key, short) {
 
 // Libellés courts de la maquette : les explications conservent les noms traditionnels.
 function zmDayName(key) {
-    const names = { alot: 'Aube', misheyakir: 'Talit & téfilines', netz: 'Lever du soleil', shema: 'Fin du Chéma', tefila: 'Fin de la téfila', chatzot: 'Hatsot', guedola: 'Minha guédola', ketana: 'Minha kétana', plag: 'Plag hamin’ha', shkia: 'Coucher du soleil', tzeit: 'Sortie des étoiles', tam: 'Rabbénou Tam' };
+    const names = { alot: 'Aube', misheyakir: 'Talit & Téfilines', netz: 'Lever du soleil', shema: 'Fin du Chéma', tefila: 'Fin de la téfila', chatzot: 'Hatsot', guedola: 'Minha guédola', ketana: 'Minha kétana', plag: 'Plag hamin’ha', shkia: 'Coucher du soleil', tzeit: 'Sortie des étoiles', tam: 'Rabbénou Tam' };
     return !zmHe && zmLocale().startsWith('fr') && names[ZM_LABEL[key]] ? names[ZM_LABEL[key]] : zmZmanName(key);
 }
 
