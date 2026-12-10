@@ -26,7 +26,7 @@ let sdIndex = null;
 const sdCache = {};
 // v : version des réglages. En v2, la police par défaut passe de Noto Serif à Frank Ruhl Libre (la seule à avoir un vrai gras) ;
 // un « noto-serif » enregistré avant la v2 n'était que l'ancien défaut, pas un choix : il est remplacé.
-let sdPrefs = { v: 2, size: 2, niqqud: true, sounds: false, menora: true, all: false, fr: false, phon: false, font: 'frank', heRub: false, jx: true, name: 'adonai', fab: true, hideOff: false, zim: 1, zimForm: 'a', zimWed: false, zimWho: {}, zimCohen: 'one', zimHost: 'm', alone: false, nameVerse: '' };
+let sdPrefs = { v: 2, size: 2, niqqud: true, sounds: false, menora: true, all: false, fr: false, phon: false, font: 'frank', heRub: false, jx: true, name: 'adonai', fab: true, hideOff: false, zim: 1, zimForm: 'a', zimWed: false, zimWho: {}, zimCohen: 'one', zimHost: 'm', alone: false, kmn: true, nameVerse: '' };
 // Polices livrées avec leurs vraies graisses (fonts.css) : le gras y est dessiné par la police, pas simulé par un contour.
 const SD_REAL_BOLD = ['frank'];
 let sdView = { mode: 'home', ids: [], title: '', rayon: null };   // rayon : { title, ids } du rayon d'entrée (onglets de « Vie » : 4, pas les 17 de son groupe du livre)
@@ -85,6 +85,7 @@ function sdLoadPrefs() {
         if (p.zimCohen === 'one' || p.zimCohen === 'many') sdPrefs.zimCohen = p.zimCohen;
         if (p.zimHost === 'm' || p.zimHost === 'f') sdPrefs.zimHost = p.zimHost;
         if (typeof p.alone === 'boolean') sdPrefs.alone = p.alone;
+        if (typeof p.kmn === 'boolean') sdPrefs.kmn = p.kmn;
         if (typeof p.nameVerse === 'string' && /^[a-z]{3}\d+-\d+$/.test(p.nameVerse)) sdPrefs.nameVerse = p.nameVerse;
         if (p.zimWho && p.zimWho.cohanim === true) { sdPrefs.zimWho.cohen = true; sdPrefs.zimCohen = 'many'; }      // anciennes cases séparées
         if (p.zimWho && p.zimWho.bhf === true) { sdPrefs.zimWho.bh = true; sdPrefs.zimHost = 'f'; }
@@ -1895,6 +1896,15 @@ function sdOpenDisplay() {
         const heRub = sdSwitch('Consignes en hébreu (comme le livre)', sdPrefs.heRub, (on) => { sdPrefs.heRub = on; sdSavePrefs(); sdRerender(); });
         heRub.querySelector('button').id = 'sd-herub';
         body.appendChild(heRub);
+        // Je prie seul : les passages réservés au minyan sont estompés (« Seul : on saute ») ; le rite séfarade ajoute « El Mélekh néeman » avant le Chéma (facultatif).
+        const alone = sdSwitch('Je prie seul (sans minyan)', !!sdPrefs.alone, (on) => { sdPrefs.alone = on; sdSavePrefs(); sdRerender(); });
+        alone.querySelector('button').id = 'sd-alone';
+        body.appendChild(alone);
+        if (sdRite() === 'sefarade') {
+            const kmn = sdSwitch('Seul : ajouter « El Mélekh néeman » avant le Chéma', sdPrefs.kmn !== false, (on) => { sdPrefs.kmn = on; sdSavePrefs(); sdRerender(); });
+            kmn.querySelector('button').id = 'sd-kmn';
+            body.appendChild(kmn);
+        }
         // Les passages « pas aujourd'hui » (variantes d'un autre jour) : une seule bande de trois choix, au lieu de deux interrupteurs qui se contredisaient.
         // Les réglages gardent leurs deux champs : « masqués » = hideOff, « affichés » = all, « estompés » (par défaut) = ni l'un ni l'autre.
         const OFF_MODES = [
@@ -3232,11 +3242,25 @@ function sdMonThuBlock(sectionId, bares, i) {
 // Ce qui se dit avec un minyan (Kaddich, Qédoucha) : dans un bloc gris, marqué « Avec minyan ».
 const SD_KADDICH_START = /^(.{0,45}[ )])?יתגדל ויתקדש/;
 const SD_KADDICH_NEXT = /^(תתקבל|יהא שלמא|על ישראל ועל רבנן|עושה שלום)/;
+// Une consigne pour celui qui prie seul : lecture avec les téamim, ou l'encart « El Mélekh néeman » (texte hébreu en tête).
+function sdAloneNote(n) {
+    const p = sdEl('p', 'sd-alone-note' + (n.kind === 'kmn' ? ' is-kmn' : ''));
+    p.lang = 'fr';
+    if (n.he) { const he = sdEl('span', 'sd-alone-he', n.he); he.lang = 'he'; he.dir = 'rtl'; p.appendChild(he); }
+    p.appendChild(sdEl('span', 'sd-alone-txt', n.text));
+    return p;
+}
 function sdMinyanBox(name) {
     const b = sdEl('div', 'sd-qed sd-minyan');
     const tag = sdEl('p', 'sd-minyan-tag');
     tag.appendChild(sdEl('span', 'sd-chip is-minyan', 'Avec minyan'));
     if (name) tag.appendChild(sdEl('span', 'sd-minyan-name', name));
+    // Seul : le bloc reste dans le livre, estompé et marqué (on ne retire jamais de texte).
+    if (sdPrefs.alone && SiddurMinyanCore.skipsAlone(name)) {
+        b.classList.add('is-skipped');
+        b.title = SiddurMinyanCore.aloneHint(name);
+        tag.appendChild(sdEl('span', 'sd-minyan-skip', SiddurMinyanCore.SKIP_LABEL));
+    }
     b.appendChild(tag);
     return b;
 }
@@ -3442,7 +3466,6 @@ function sdAppendSegs(host, from, to, bares, byHeader, seg, tahan) {
         const tm = tahan ? sdTahanounMinyan(bares, k) : null;
         if (tm) {
             const mb = sdMinyanBox(tm.name);
-            if (sdPrefs.alone) { mb.classList.add('is-skipped'); mb.querySelector('.sd-minyan-tag').appendChild(sdEl('span', 'sd-minyan-skip', 'Seul : on saute')); }
             const last = Math.min(tm.to, to);
             for (let m = k; m <= last; m++) mb.appendChild(seg(m));
             host.appendChild(mb);
@@ -4086,6 +4109,7 @@ function sdRenderSection(section) {
         box.appendChild(head);
     }
     if (section.about) box.appendChild(sdAboutCard(section.about));
+    if (sdPrefs.alone && SiddurMinyanCore.isTorahReadingSection(section.id)) { const tn = sdEl('p', 'sd-alone-note', SiddurMinyanCore.TORAH_NOTE); tn.lang = 'fr'; box.appendChild(tn); }
     const halakha = typeof SiddurHalakhaData !== 'undefined' && sdRite() === 'sefarade' ? SiddurHalakhaData.forSection(section.id) : null;       // la halakha séfarade, pour le rite séfarade seulement
     if (halakha) box.appendChild(sdHalakhaCard(halakha));
     // Profil femme : les lois de la prière des femmes, tout au début du siddour séfarade (Modé Ani).
@@ -4277,6 +4301,10 @@ function sdRenderSection(section) {
             }));
             i++;
             continue;
+        }
+        if (sdPrefs.alone) {
+            const an = SiddurMinyanCore.aloneNote(section.id, bares[i], { rite: sdRite(), kmn: sdPrefs.kmn !== false });
+            if (an) out.appendChild(sdAloneNote(an));
         }
         if (amida && out === box && /^קדושה/.test(bares[i])) { out = sdMinyanBox('Qédoucha'); box.appendChild(out); }
         const ps = psalmDay && i + 1 < trees.length ? SiddurCore.dayPsalm(SiddurCore.plain(trees[i]), sdCtx) : null;
