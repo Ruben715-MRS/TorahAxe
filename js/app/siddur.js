@@ -992,6 +992,28 @@ function sdArvitTime() {
     return ms === null ? '' : 'dès ' + ZmanimCore.formatTime(ms, sdPlace.tz, 'fr');
 }
 
+// Minha : « dès » Minha Guédola, tant qu'elle n'a pas commencé (ensuite l'office est celui de l'heure, ou le temps est passé : rien).
+function sdMinhaTime() {
+    if (!sdPlace) return '';
+    const now = Clock.now();
+    const d = ZmanimCore.civilDateOf(sdPlace.tz, now);
+    const ms = ZmanimCore.rounded(ZmanimCore.zmanim(sdPlace, d.year, d.month, d.day, zmStoredOpts()), 'minchaGedola');
+    return ms === null || now >= ms ? '' : 'dès ' + ZmanimCore.formatTime(ms, sdPlace.tz, 'fr');
+}
+
+// Chaharit, quand l'heure est à Minha ou Arvit : « Demain dès » l'aube (le début de l'heure de Chaharit pour l'application, cf. sdCurrentPrayer).
+// Après minuit et avant l'aube, c'est encore la même matinée : « dès » seul.
+function sdChacharitTime() {
+    if (!sdPlace) return '';
+    const now = Clock.now();
+    const d = ZmanimCore.civilDateOf(sdPlace.tz, now);
+    const today = ZmanimCore.rounded(ZmanimCore.zmanim(sdPlace, d.year, d.month, d.day, zmStoredOpts()), 'alot');
+    if (today !== null && now < today) return 'dès ' + ZmanimCore.formatTime(today, sdPlace.tz, 'fr');
+    const n = new Date(Date.UTC(d.year, d.month - 1, d.day + 1));
+    const ms = ZmanimCore.rounded(ZmanimCore.zmanim(sdPlace, n.getUTCFullYear(), n.getUTCMonth() + 1, n.getUTCDate(), zmStoredOpts()), 'alot');
+    return ms === null ? '' : 'Demain dès ' + ZmanimCore.formatTime(ms, sdPlace.tz, 'fr');
+}
+
 function sdRenderHome(body) {
     const ctx = sdCtx;
     const service = sdCurrentService();
@@ -1063,7 +1085,12 @@ function sdRenderHome(body) {
         b.appendChild(he);
         b.appendChild(sdEl('span', 'fr', label));
         if (b.classList.contains('is-now')) b.appendChild(sdEl('span', 'sub', 'À cette heure'));
-        else if ((gid === 'arvit' || gid === 'yt-arvit' || gid === 'rch-arvit' || gid === 'rch-sortie') && sdPlace) { const when = sdArvitTime(); if (when) b.appendChild(sdEl('span', 'sub', when)); }
+        else if (sdPlace) {
+            const when = /(^|-)arvit$|^rch-sortie$/.test(gid) ? sdArvitTime()
+                : /(^|-)minha$/.test(gid) ? sdMinhaTime()
+                : /(^|-)chacharit$/.test(gid) ? sdChacharitTime() : '';
+            if (when) b.appendChild(sdEl('span', 'sub', when));
+        }
         b.onclick = () => sdOpenGroup(gid);
         prayers.appendChild(b);
     });
