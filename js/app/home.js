@@ -25,10 +25,11 @@ const HOME_ENTRIES = {
     siddur: { he: 'סידור', fr: 'Siddour', desc: 'Séfarade, ashkénaze ou \'Habad : Chaharit, Minha, Arvit, Birkat haMazon, Omer…', kw: 'prière priere tefila séfarade sefarade ashkénaze ashkenaze habad loubavitch rite', run: homeTool('siddur') },
     zmanim: { he: 'זמנים', fr: 'Horaires', desc: 'Les horaires du jour pour n\'importe quel lieu : aube, Chéma, Minha, coucher, Chabbat', kw: 'horaires bougies coucher soleil daf yomi', run: homeTool('zmanim') },
     kotel: { he: 'כותל', fr: 'Kotel', desc: 'La boussole : la direction de Jérusalem depuis chez vous', kw: 'boussole jérusalem direction mizrah', ico: 'kotel', short: 'La direction de Jérusalem', run: homeTool('kotel') },
-    tanakh: { he: 'תנ״ך', fr: 'Tanakh', desc: 'Les 24 livres, verset par verset, avec les commentaires', kw: 'bible torah prophètes écrits haftara psaumes', sec: 'tanakh', art: 'spines', stat: '24 livres, avec les commentaires', run: homeTool('tanakh') },
+    tanakh: { he: 'תנ״ך', fr: 'Tanakh', desc: 'Les 24 livres, verset par verset, avec les commentaires', kw: 'bible torah prophètes écrits haftara psaumes', sec: 'tanakh', art: 'spines', stat: '24 livres, verset par verset, avec les commentaires', run: homeTool('tanakh') },
     michna: { he: 'משנה', fr: 'Michna', desc: 'Les 63 traités en hébreu, avec Rambam, Bartenura, Tosafot Yom Tov…', kw: 'mishna mishnah bartenura rambam tosafot yom tov melekhet shelomoh tiferet israel gra rash traités ordres zeraim moed nashim nezikin kodashim tohorot avot', sec: 'sages', art: 'orders', stat: '63 traités, 6 ordres, avec les commentaires', run: homeTool('michna') },
     talmud: { he: 'תלמוד', fr: 'Talmud', desc: 'Les 37 traités de la Guémara en araméen vocalisé, avec Rachi et Tossafot', kw: 'guemara gemara talmud bavli babylone berakhot daf amoud araméen', sec: 'sages', art: 'daf', stat: '37 traités, Rachi et Tossafot', run: homeTool('talmud') },
-    torahReader: { he: 'תיקון', fr: 'Tikkoun', desc: 'Le rouleau de la Torah, paracha après paracha', kw: 'torah rouleau paracha tikkun sefer', sec: 'tanakh', art: 'scroll', stat: 'Le rouleau, paracha après paracha', run: homeTool('torahReader') },
+    // Le Tikkoun n'est pas un texte de plus (son texte est celui du Houmach, dans le Tanakh) : une façon de s'entraîner à la lecture, rangée dans « Lire les textes ».
+    torahReader: { he: 'תיקון', fr: 'Tikkoun', desc: 'Lire la paracha comme dans le rouleau, sans voyelles ni cantillation, pour s\'entraîner à la lecture', kw: 'torah rouleau paracha tikkun tikoun korim sefer torah lecture baal kore koré bar mitsva entraînement cantillation teamim', ex: { kind: 'art', art: 'scroll', q: 'Comme dans le Séfer Torah' }, run: homeTool('torahReader') },
     commandments: { he: 'מצוות', fr: 'Commandements et principes', desc: 'Lois de Noé, dix plaies, Décalogue, 613 mitsvot, principes de foi, avec leurs sources', kw: 'commandements 613 décalogue noah avot plaies égypte', ex: { kind: 'big', value: '613', chips: ['248 positifs', '365 négatifs'] }, run: homeTool('commandments') },
     messiah: { he: 'משיח', fr: 'Machiah', desc: 'Qui est-il, comment le reconnaître, les étapes de sa venue, la résurrection des morts', kw: 'messie machiah mashiach moshiach messianique rambam melakhim gog magog elie eliyahou résurrection techiyat hametim monde à venir olam haba treize principes foi david temple rédemption guéoula', ex: { kind: 'dots', n: 5, q: 'Les étapes de sa venue' }, run: homeTool('messiah') },
     chemirat: { he: 'שמירת הלשון', fr: '\'Hafets \'Haïm', desc: 'Un extrait par jour : les lois de la médisance (lachon hara) et du colportage (rekhilouth), en hébreu et en français', kw: 'hafets haim chafetz haïm sefer séfer lachon hara lashon harah médisance rekhilouth rechilout colportage calomnie parole langue loi du jour extrait quotidien', ex: { kind: 'word', he: 'נְצֹר לְשׁוֹנְךָ מֵרָע', q: 'Un extrait par jour' }, exLive: () => (typeof chemTodayLabel === 'function' ? chemTodayLabel() : ''), run: homeTool('chemirat') },
@@ -90,11 +91,13 @@ const HOME_LAYOUT = {
     // illustrées ; « mini » : les cartes compactes à pictogramme.
     etude: [
         { banner: 'resume', title: 'Reprendre' },
-        { id: 'textes', title: 'Les quatre textes', as: 'texts', ids: ['torahReader', 'tanakh', 'michna', 'talmud'] },
+        // La Torah écrite, puis la Torah orale (sur iPhone, le Tanakh en pleine largeur au-dessus de la Michna et du Talmud).
+        { id: 'textes', title: 'Les textes', as: 'texts', ids: ['tanakh', 'michna', 'talmud'] },
         // La Bibliothèque : les rayons des livres (js/sefarimCore.js), et « Tous les livres ». Un livre de plus va dans un rayon, pas dans l'onglet.
         { id: 'textes', title: 'Bibliothèque', as: 'texts', ids: ['shelfHalakha', 'shelfMoussar', 'shelfPensee', 'sefarim'] },
         { id: 'daily', title: 'Mon étude', as: 'games', ids: ['plans', 'chemirat', 'tanyaToday', 'saved'], subs: () => ({ plans: homePlansDesc(), saved: typeof savedHomeDesc === 'function' ? savedHomeDesc() : HOME_ENTRIES.saved.desc }) },
-        { id: 'hebreu', title: 'Langue des textes', as: 'games', ids: ['letters', 'lexicon', 'gemara', 'gematria'] },
+        // Lire les textes : le Tikkoun (s'entraîner à lire dans le rouleau) en tête, puis l'alphabet, le vocabulaire et la guématria.
+        { id: 'hebreu', title: 'Lire les textes', as: 'games', ids: ['torahReader', 'letters', 'lexicon', 'gemara', 'gematria'] },
         { id: 'halakha', title: 'Repères', as: 'games', ids: ['commandments', 'messiah', 'library', 'glossary'] }
     ],
     explorer: [
@@ -580,9 +583,9 @@ function homeArt(name) {
     return e;
 }
 
-// --- Onglet « Étude » : les quatre textes, en grandes cartes illustrées (le dessin, le mot hébreu, le nom, ce qu'on y trouve). ---
+// --- Onglet « Étude » : les textes, en grandes cartes illustrées (le dessin, le mot hébreu, le nom, ce qu'on y trouve). ---
 function homeTextCards(entries) {
-    const box = hEl('div', 'home-texts');
+    const box = hEl('div', 'home-texts' + (entries.length === 3 ? ' is-three' : ''));
     entries.forEach(entry => {
         const b = hButton('home-text', entry.run);
         b.dataset.sec = entry.sec || '';
@@ -692,6 +695,7 @@ function homeSection(content, section) {
     if (section.as === 'games') {
         const cards = homeGameCards(entries, section.subs && section.subs(), section.id);
         if (homeTab !== 'jouer') cards.classList.add('is-tools');   // Étude, Explorer : quatre cartes par section, quatre colonnes sur iPad
+        if (homeTab !== 'jouer' && entries.length === 5) cards.classList.add('is-five');   // cinq cartes (Lire les textes) : cinq colonnes
         content.appendChild(cards);
         return;
     }

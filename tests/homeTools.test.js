@@ -20,7 +20,7 @@ const sections = [...layout.matchAll(/as: '(\w+)', ids: (\[[^\]]*\])/g)].map(m =
 const entryLine = (id) => home.split('\n').find(l => new RegExp('^\\s*' + id + ': \\{').test(l));
 
 test('Étude et Explorer : les sections attendues', () => {
-    assert.deepStrictEqual(sections.map(s => s.as), ['texts', 'texts', 'games', 'games', 'games', 'games', 'games', 'mini']);   // les quatre textes, la Bibliothèque (ses rayons), « Mon étude », puis les rayons d'Étude et d'Explorer
+    assert.deepStrictEqual(sections.map(s => s.as), ['texts', 'texts', 'games', 'games', 'games', 'games', 'games', 'mini']);   // les textes, la Bibliothèque (ses rayons), « Mon étude », puis les rayons d'Étude et d'Explorer
     const all = sections.flatMap(s => s.ids);
     assert.strictEqual(new Set(all).size, all.length, 'un outil en double');
     all.forEach(id => assert.ok(entryLine(id), id + ' : absent de HOME_ENTRIES'));
@@ -36,7 +36,7 @@ test('chaque outil en carte a un aperçu valide', () => {
     });
 });
 
-test('les quatre textes ont leur dessin et leur couleur ; les lois, leur pictogramme', () => {
+test('les textes ont leur dessin et leur couleur ; les lois, leur pictogramme', () => {
     sections.filter(s => s.as === 'texts').flatMap(s => s.ids).filter(id => !/\bshelf: '/.test(entryLine(id))).forEach(id => {
         const line = entryLine(id);
         const art = (line.match(/\bart: '(\w+)'/) || [])[1];
@@ -74,10 +74,13 @@ test('« Reprendre » : les quatre lecteurs et la Bibliothèque notent ce qu\'on
     });
 });
 
-test('Étude : la Bibliothèque (ses rayons) et « Mon étude », entre les quatre textes et la langue des textes', () => {
+test('Étude : les textes, la Bibliothèque (ses rayons), « Mon étude », puis « Lire les textes »', () => {
     const etude = layout.slice(0, layout.indexOf('    explorer: ['));
     const order = [...etude.matchAll(/title: '([^']+)'/g)].map(m => m[1]);
-    assert.deepStrictEqual(order, ['Reprendre', 'Les quatre textes', 'Bibliothèque', 'Mon étude', 'Langue des textes', 'Repères']);
+    assert.deepStrictEqual(order, ['Reprendre', 'Les textes', 'Bibliothèque', 'Mon étude', 'Lire les textes', 'Repères']);
+    // Les textes : la Torah écrite, puis la Torah orale. Le Tikkoun (une façon de lire le Houmach) ouvre « Lire les textes ».
+    assert.match(etude, /title: 'Les textes', as: 'texts', ids: \['tanakh', 'michna', 'talmud'\]/);
+    assert.match(etude, /title: 'Lire les textes', as: 'games', ids: \['torahReader', 'letters', 'lexicon', 'gemara', 'gematria'\]/);
     assert.match(etude, /title: 'Bibliothèque', as: 'texts', ids: \['shelfHalakha', 'shelfMoussar', 'shelfPensee', 'sefarim'\]/);
     assert.match(etude, /title: 'Mon étude', as: 'games', ids: \['plans', 'chemirat', 'tanyaToday', 'saved'\]/);
 });
@@ -101,4 +104,14 @@ test('la carte du \'Hafets \'Haïm : légende du jour, et placée sous la mitsva
     assert.match(entryLine('chemirat'), /exLive: \(\) =>/);
     assert.match(home, /if \(chemCard\) \{\s*study\.appendChild\(chemCard\);/);
     assert.ok(!/secondRow\.push\(chemCard\)/.test(home), 'la carte ne doit plus être rangée dans « Les autres études du jour »');
+});
+
+test('le Tanakh et le Tikkoun se renvoient l\'un à l\'autre, sur la même paracha', () => {
+    const tanakh = fs.readFileSync(path.join(root, 'js', 'app', 'tanakh.js'), 'utf8');
+    const reader = fs.readFileSync(path.join(root, 'js', 'app', 'torah-reader.js'), 'utf8');
+    const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    assert.match(tanakh, /openTikkounAtParasha\(here\.gi, 'screen-tool-tanakh'\)/);
+    assert.match(reader, /function torahReaderOpenTanakh\(\)/);
+    assert.match(reader, /tanakhOpenParasha\(gi, 0, 'screen-torah-reader'\)/);
+    assert.match(html, /id="torah-reader-tanakh-btn"[^>]*onclick="torahReaderOpenTanakh\(\)"/);
 });

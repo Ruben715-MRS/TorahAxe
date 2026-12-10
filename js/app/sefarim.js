@@ -1,7 +1,7 @@
 // =========================================================================
 // === LA BIBLIOTHÈQUE (écran : les rayons, un livre et son sommaire, la lecture, la leçon du Tanya) ===
 // =========================================================================
-// Tous les textes intégraux de l'application, rangés par rayon (js/sefarimCore.js : SHELVES) : les quatre textes (ils ont leur propre écran),
+// Tous les textes intégraux de l'application, rangés par rayon (js/sefarimCore.js : SHELVES) : le Tanakh, la Michna et le Talmud (ils ont leur propre écran),
 // puis les livres d'étude en hébreu (Tanya, Michné Torah, 'Hovot Halevavot…), importés de Sefaria par scripts/build_sefarim.js (licences vérifiées,
 // crédit affiché sous chaque livre). Règles : js/sefarimCore.js (testé). Les plans d'étude (« étudier ce livre en un an ») : js/app/plans.js.
 // Vues : l'étagère (recherche, rayons, mes plans), un livre (son sommaire), la lecture (un chapitre, ou une part : leçon du jour, part d'un plan).
@@ -17,7 +17,7 @@ const sefState = { view: 'shelf', book: null, read: null, open: {}, token: 0, sh
 // Les couleurs des couvertures (le dos du livre sur l'étagère) ; « @… » : les textes qui ont leur propre écran.
 const SEF_COLORS = { tanya: '#2f6b4f', rambam: '#7a4a1e', hovot: '#3f3f8f', messilat: '#6b3a6b', 'chaare-techouva': '#2d5a7b', orhot: '#5a6b2f',
     hinoukh: '#8a3b2e', kitsour: '#35505f', kouzari: '#6b5a2f', nefesh: '#4b3a6b', tomer: '#2f6b6b', 'chemona-perakim': '#5f4b35', 'iggeret-haramban': '#4f5f2f', moharan: '#7a3550',
-    '@torahReader': '#6d3fa0', '@tanakh': '#5a3590', '@michna': '#9b2c48', '@talmud': '#7d2038', '@avot': '#5f6b2f' };
+    '@tanakh': '#5a3590', '@michna': '#9b2c48', '@talmud': '#7d2038', '@avot': '#5f6b2f' };
 // Sous la couverture : l'auteur, en nom d'usage (la fiche du livre donne le nom complet).
 const SEF_BY = { tanya: 'Admour Hazaken', rambam: 'Rambam', hovot: 'Rabbénou Ba’hya', messilat: 'Ram’hal', 'chaare-techouva': 'Rabbénou Yona',
     orhot: 'Anonyme, XVe siècle', hinoukh: 'Attribué à R. Aharon HaLévi', kitsour: 'R. Chlomo Ganzfried', kouzari: 'R. Yehouda HaLévi',
@@ -182,7 +182,6 @@ function sefLink(id) {
     const entry = (key) => (typeof HOME_ENTRIES !== 'undefined' && HOME_ENTRIES[key]) || {};
     const tool = (key, name) => ({ he: entry(key).he || '', fr: t('sefarim.link_' + name), by: t('sefarim.link_' + name + '_by'), kw: entry(key).kw || '', open: () => openTool(key, back) });
     switch (id) {
-        case '@torahReader': return tool('torahReader', 'torah');
         case '@tanakh': return tool('tanakh', 'tanakh');
         case '@michna': return tool('michna', 'michna');
         case '@talmud': return tool('talmud', 'talmud');

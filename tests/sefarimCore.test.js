@@ -101,7 +101,7 @@ test('Bibliothèque : un livre ajouté sans rayon va dans « Autres livres » ; 
     const shelves = S.shelves(extra);
     assert.deepStrictEqual(shelves[shelves.length - 1], { id: 'autres', he: 'ספרים', items: ['nouveau'] });
     assert.ok(!shelves.find(sh => sh.id === 'moussar').items.includes('tomer'));
-    assert.deepStrictEqual(shelves[0].items, ['@torahReader', '@tanakh', '@michna', '@talmud']);
+    assert.deepStrictEqual(shelves[0].items, ['@tanakh', '@michna', '@talmud']);   // le Tikkoun n'est pas un livre de l'étagère
 });
 
 test('Bibliothèque : la recherche ignore accents, apostrophes, majuscules et voyelles hébraïques', () => {

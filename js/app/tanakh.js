@@ -1299,6 +1299,17 @@ function tanakhRenderHaftaraBanner(box, hf) {
 }
 
 function tanakhRenderParashaCycle(box, here) {
+    // La même paracha dans le rouleau (le Tikkoun), pour s'entraîner à la lecture ; le retour ramène ici.
+    if (typeof openTikkounAtParasha === 'function') {
+        const scroll = tanakhCycleNode('div', 'tanakh-cycle-row');
+        scroll.appendChild(tanakhCycleNode('strong', '', t('tools.tanakh_tikkoun') + ' '));
+        const btn = tanakhCycleNode('button', 'tool-history-chip', t('tools.tanakh_tikkoun_open'));
+        btn.type = 'button';
+        btn.id = 'tool-tanakh-tikkoun';
+        btn.onclick = () => openTikkounAtParasha(here.gi, 'screen-tool-tanakh');
+        scroll.appendChild(btn);
+        box.appendChild(scroll);
+    }
     // La haftara de la paracha affichée.
     const reg = HaftarotCore.regular(tanakhHaftarot, here.gi);
     const line = tanakhCycleNode('div', 'tanakh-cycle-row');

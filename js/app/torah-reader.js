@@ -316,7 +316,7 @@ function torahReaderFitPage(node) {
 
 // Après un changement de police ou de largeur, on rend de nouveau les pages affichées.
 function torahReaderRefitRendered() {
-    const anchor = torahReaderBlockAtCentre();
+    const anchor = torahReaderPinned !== null ? torahReaderPinned : torahReaderBlockAtCentre();
     for (let i = 0; i < torahReaderSlots.length; i++) {
         if (torahReaderSlots[i] && torahReaderSlots[i].classList.contains('tk-page')) {
             torahReaderUnrender(i);
@@ -326,6 +326,7 @@ function torahReaderRefitRendered() {
     // Le texte a changé de taille : on revient sur la même ligne, sinon la position sauvegardée dériverait.
     const row = anchor !== null ? torahReaderBody().querySelector('tr[data-block="' + anchor + '"]') : null;
     if (row) row.scrollIntoView({ block: 'center' });
+    torahReaderUpdateTitle();
 }
 
 function torahReaderScheduleFit() {
@@ -397,12 +398,17 @@ function torahReaderGo(k) {
 }
 
 // Toute action de l'utilisateur sur le texte active la mémoire de lecture.
-function torahReaderUserAction() { torahReaderSaveEnabled = true; }
+function torahReaderUserAction() { torahReaderSaveEnabled = true; torahReaderPinned = null; }
+
+// La ligne demandée (paracha, verset, position reprise), tant que l'utilisateur n'a pas touché le texte. Si la police arrive
+// après coup, la mise en page change sous la ligne : on revient sur elle, et non sur la ligne que le décalage a amenée au centre.
+let torahReaderPinned = null;
 
 // Commence au bloc `startBlock` (une ligne du rouleau) et centre cette ligne à l'écran.
 function torahReaderGoBlock(startBlock) {
     const body = torahReaderBody();
     toolClear(body);
+    torahReaderPinned = startBlock;
     const page = torahReaderPageOf(startBlock);
     torahReaderHeights = torahReaderPages.map(() => 1400);
     torahReaderSlots = torahReaderPages.map((_, i) => torahReaderPlaceholder(i));
@@ -616,6 +622,20 @@ function torahReaderUpdateTitle() {
     const p = torahReaderData.parashot[torahReaderParashaOf(found)];
     toolEl('torah-reader-he').textContent = p.he;
     if (torahReaderSaveEnabled) torahReaderSavePosition(found);
+}
+
+// Le bouton « livre » de la barre : la paracha affichée, dans le Tanakh (verset par verset, avec les commentaires).
+// Ouvert depuis le Tanakh, on y retourne simplement ; sinon le Tanakh s'ouvre par-dessus, et son retour ramène au rouleau.
+function torahReaderOpenTanakh() {
+    if (!torahReaderData || typeof tanakhOpenParasha !== 'function') return;
+    const block = torahReaderBlockAtCentre();
+    const gi = block === null ? 0 : torahReaderParashaOf(block);
+    if (toolReturns.torahReader === 'screen-tool-tanakh' && typeof tanakhGoParasha === 'function') {
+        toolBack('torahReader');
+        tanakhGoParasha(gi, 0);
+        return;
+    }
+    tanakhOpenParasha(gi, 0, 'screen-torah-reader');
 }
 
 // --- Menu des paraschiyot ----------------------------------------------------------------------

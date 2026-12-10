@@ -634,7 +634,7 @@ div.home-card:active { background: var(--surface); }
    Chaque rayon a sa couleur (--gx) ; le fond des vignettes en est un mélange avec la surface, donc lisible en clair comme en sombre. */
 .home-games, .home-text, .home-minis { --gx: #2456a6; }
 .home-games { display: grid; gap: 10px; }
-/* Les mêmes couleurs servent aux cartes d'Étude et d'Explorer (les quatre textes, les outils, les lois) : une couleur a le même sens dans toute l'app. */
+/* Les mêmes couleurs servent aux cartes d'Étude et d'Explorer (les textes, les outils, les lois) : une couleur a le même sens dans toute l'app. */
 [data-sec="daily"] { --gx: #a16207; }
 [data-sec="hebreu"] { --gx: #2456a6; }
 [data-sec="tanakh"] { --gx: #6d3fa0; }
@@ -702,8 +702,10 @@ div.home-card:active { background: var(--surface); }
 .home-art { display: block; }
 .home-art .bg { fill: var(--surface); }
 
-/* Étude : les quatre textes, en grandes cartes illustrées (homeTextCards). */
+/* Étude : les textes, en grandes cartes illustrées (homeTextCards). Trois cartes (Tanakh, Michna, Talmud) : sur iPhone, la première en pleine largeur. */
 .home-texts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.home-texts.is-three > :first-child { grid-column: 1 / -1; }
+.home-texts.is-three > :first-child .home-text-art { height: 96px; }
 .home-text {
     display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 8px 8px 12px;
     border: 1px solid var(--border-soft); border-radius: 18px; background: var(--surface); box-shadow: var(--card-shadow);
@@ -770,6 +772,12 @@ div.home-card:active { background: var(--surface); }
 @media (min-width: 700px) {
     .home-games.is-tools { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .home-texts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .home-texts.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .home-texts.is-three > :first-child { grid-column: auto; }
+    .home-texts.is-three > :first-child .home-text-art { height: 104px; }
+    .home-games.is-tools.is-five { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    .home-games.is-five .home-ex-eq { flex-wrap: wrap; justify-content: center; gap: 2px 6px; }
+    .home-games.is-five .home-ex-he { font-size: 26px; }
     .home-text-art { height: 104px; }
     .home-text-art .home-art { width: 140px; height: 82px; }
     .home-spines { height: 76px; gap: 5px; }

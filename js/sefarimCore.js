@@ -117,15 +117,16 @@
 
     // --- La Bibliothèque : les rayons -------------------------------------------------------------------------------------
     // Chaque livre de data/sefarim/index.json est rangé dans un rayon (son identifiant). Les entrées « @… » sont les textes qui ont
-    // leur propre écran : les quatre textes (Tikkoun, Tanakh, Michna, Talmud) et Pirké Avot (dans la Michna). Un livre ajouté à
+    // leur propre écran : le Tanakh, la Michna, le Talmud et Pirké Avot (dans la Michna). Le Tikkoun n'est pas sur l'étagère :
+    // son texte est celui du Houmach (dans le Tanakh), c'est une façon de le lire. Un livre ajouté à
     // l'index sans rayon n'est pas perdu : il va dans « Autres livres » (shelves). Les noms français sont dans ui/fr.json (sefarim.shelf_*).
     var SHELVES = [
-        { id: 'textes', he: 'תורה שבכתב ושבעל פה', items: ['@torahReader', '@tanakh', '@michna', '@talmud'] },
+        { id: 'textes', he: 'תורה שבכתב ושבעל פה', items: ['@tanakh', '@michna', '@talmud'] },
         { id: 'halakha', he: 'הלכה', items: ['rambam', 'kitsour', 'hinoukh'] },
         { id: 'moussar', he: 'מוסר', items: ['messilat', 'hovot', 'orhot', 'chaare-techouva', 'tomer', 'iggeret-haramban', '@avot'] },
         { id: 'pensee', he: 'מחשבה וחסידות', items: ['tanya', 'moharan', 'nefesh', 'kouzari', 'chemona-perakim'] }
     ];
-    var LINKS = ['@torahReader', '@tanakh', '@michna', '@talmud', '@avot'];
+    var LINKS = ['@tanakh', '@michna', '@talmud', '@avot'];
 
     // Les rayons à afficher : [{ id, he, items }], sans les livres absents de l'index, avec « autres » pour les livres sans rayon.
     function shelves(index) {

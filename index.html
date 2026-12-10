@@ -767,6 +767,7 @@
         <header class="torah-reader-bar">
             <button class="back-btn" onclick="toolBack('torahReader')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
             <button type="button" class="torah-reader-title" id="torah-reader-title" aria-haspopup="dialog" aria-expanded="false" aria-controls="torah-reader-picker" onclick="torahReaderTogglePicker()"><span lang="he" id="torah-reader-he">בראשית</span></button>
+            <button type="button" class="torah-reader-tanakh-btn" id="torah-reader-tanakh-btn" aria-label="Lire cette paracha dans le Tanakh, avec les commentaires" data-i18n-attr="aria-label:tools.torah_reader_tanakh_btn" onclick="torahReaderOpenTanakh()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13"/></svg></button>
             <button type="button" class="torah-reader-help-btn" id="torah-reader-help-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="torah-reader-help" aria-label="Aide sur le Tikkoun Korim" data-i18n-attr="aria-label:tools.torah_reader_help_btn" onclick="torahReaderToggleHelp(true)">?</button>
         </header>
         <p class="tool-msg torah-reader-msg" id="torah-reader-msg" role="status"></p>
