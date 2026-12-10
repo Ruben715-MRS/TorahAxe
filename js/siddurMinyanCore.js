@@ -29,11 +29,29 @@
         'Birkat Kohanim': 'La répétition de la Amida n\'a lieu qu\'avec un minyan.',
         'Qédoucha': 'La répétition de la Amida et sa Qédoucha n\'ont lieu qu\'avec un minyan.',
         'El Mélekh yochev et les treize attributs': 'Réservé au minyan (treize attributs de miséricorde).',
-        'Les treize attributs (Vayaavor)': 'Réservé au minyan (treize attributs de miséricorde).'
+        'Les treize attributs (Vayaavor)': 'Réservé au minyan (treize attributs de miséricorde).',
+        'Maguen Avot (bénédiction des sept)': 'La bénédiction des sept (Maguen Avot) ne se dit qu\'avec un minyan : on ne répète pas la Amida.'
     };
+    // Les blocs gardés seul, avec le rappel qui les accompagne (affiché sous leur titre).
+    var KEPT_HINTS = {
+        'Hallel': 'Seul : on dit le Hallel complet avec ses bénédictions les jours où il se dit en entier (fêtes, Hanouka).'
+    };
+    function keptHint(name) { return Object.prototype.hasOwnProperty.call(KEPT_HINTS, name) ? KEPT_HINTS[name] : ''; }
     function skipsAlone(name) { return Object.prototype.hasOwnProperty.call(MINYAN_ONLY, name); }
     function aloneHint(name) { return skipsAlone(name) ? MINYAN_ONLY[name] : ''; }
     var SKIP_LABEL = 'Seul : on saute';
+
+    // La bénédiction des sept (« Maguen Avot », Arvit de Chabbat) : l'officiant seul, jamais celui qui prie seul. Du titre qui l'annonce jusqu'au Kaddich qui suit.
+    // Les livres ashkénaze et 'Habad ont leur propre consigne : leurs textes n'ont pas ces titres.
+    var MAGUEN_NAME = 'Maguen Avot (bénédiction des sept)';
+    var MAGUEN_START = /^(ואומר החזן ברכת מעין שבע|ואחרכך הש.?ץ אומר ברכה מעין שבע)/;
+    var MAGUEN_END = /^(ואומר החזן קדיש|הש.?ץ אומר קדיש|אם חל בחול|יתגדל)/;
+    function maguenAvotRange(bares, i) {
+        if (!MAGUEN_START.test(bares[i])) return null;
+        var j = i;
+        while (j + 1 < bares.length && !MAGUEN_END.test(bares[j + 1])) j++;
+        return { from: i, to: j, name: MAGUEN_NAME };
+    }
 
     // La lecture publique de la Torah (rite séfarade, ashkénaze, 'Habad) : une section entière.
     // (Pas les bénédictions de la Torah du matin, ni les Tikounim d'étude, ni les bénédictions de la Haftara : ils se disent seul.)
@@ -64,5 +82,5 @@
         return null;
     }
 
-    return { MINYAN_ONLY: MINYAN_ONLY, skipsAlone: skipsAlone, aloneHint: aloneHint, SKIP_LABEL: SKIP_LABEL, isTorahReadingSection: isTorahReadingSection, TORAH_NOTE: TORAH_NOTE, aloneNote: aloneNote, KMN_HE: KMN_HE };
+    return { MINYAN_ONLY: MINYAN_ONLY, skipsAlone: skipsAlone, aloneHint: aloneHint, keptHint: keptHint, maguenAvotRange: maguenAvotRange, SKIP_LABEL: SKIP_LABEL, isTorahReadingSection: isTorahReadingSection, TORAH_NOTE: TORAH_NOTE, aloneNote: aloneNote, KMN_HE: KMN_HE };
 }));

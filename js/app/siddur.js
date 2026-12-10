@@ -3262,12 +3262,16 @@ function sdMinyanBox(name) {
         tag.appendChild(sdEl('span', 'sd-minyan-skip', SiddurMinyanCore.SKIP_LABEL));
     }
     b.appendChild(tag);
+    // Seul, un bloc gardé (le Hallel) : un court rappel sous son titre.
+    if (sdPrefs.alone && SiddurMinyanCore.keptHint(name)) { const h = sdEl('p', 'sd-alone-note', SiddurMinyanCore.keptHint(name)); h.lang = 'fr'; b.appendChild(h); }
     return b;
 }
 // Les autres passages qui demandent un minyan : Barékhou (et la réponse), Modim dérabbanan et la Birkat Kohanim de la répétition.
 // { from, to, name, atoms? } ; atoms : la Birkat Kohanim de Minha, qui ne se dit qu'un jour de jeûne public.
 function sdMinyanRange(bares, i) {
     const b = bares[i];
+    const mg = SiddurMinyanCore.maguenAvotRange(bares, i);      // Maguen Avot (Arvit de Chabbat) : l'officiant seul
+    if (mg) return mg;
     if (/ברכו את יהוה המברך$/.test(b)) {
         let j = i;
         while (j + 1 < bares.length && /^\S+( \S+)? ברוך יהוה המברך לעולם ועד/.test(bares[j + 1])) j++;
@@ -3447,7 +3451,7 @@ function sdTahanounHalakha() {
     [['Pourquoi un minyan ?', 'Les treize attributs de miséricorde (« Vayaavor Adonaï al panav vayikra… ») sont une prière sacrée (davar chébikdoucha), comme le Kaddich et la Qédoucha : on ne les dit comme prière qu\'avec un minyan (dix hommes adultes). « El Mélekh yochev al kissé rahamim », qui les introduit, suit la même règle. Ces passages sont dans un bloc gris « Avec minyan ».'],
      ['Avec un minyan', 'On dit « El Mélekh yochev » (le lundi et le jeudi) et « Vayaavor », jusqu\'à « vé-Naké » : on s\'arrête là, sans poursuivre par « lo yénaké », pour ne garder que la miséricorde.'],
      ['Seul', 'On saute « El Mélekh yochev » et « Vayaavor » : un individu ne les dit pas en prière (Choul\'han Aroukh, Ora\'h \'Haïm 565:5). S\'il tient à les dire, il les lit avec les téamim (la cantilation de la Torah), comme un passage de Houmach qu\'on étudie ; mais le Ben Ish Haï, le Kaf haHaïm et le Yalkout Yossef préfèrent qu\'on les omette tout à fait. « El érekh apayim » et « Rahoum véHanoun » se disent normalement.'],
-     ['Posture', 'On dit le Vidouï (« Ana Adonaï… Achamnou ») debout, puis on s\'assoit pour « El Mélekh yochev », « Vayaavor » et la suite de Nefilat Apayim (Ben Ish Haï, Yalkout Yossef).'],
+     ['Posture', 'On dit le Vidouï (« Ana Adonaï… Achamnou ») debout, puis on s\'assoit pour « El Mélekh yochev », « Vayaavor » et la suite de Nefilat Apayim (Ben Ish Haï, Yalkout Yossef). Seul, on saute « El Mélekh yochev » et « Vayaavor » : on dit le Vidouï debout, puis on s\'assoit pour « Lédavid élékha » ; celui qui est fatigué peut dire le Vidouï assis.'],
      ['Cas fréquents', 'Si un dixième homme quitte la synagogue avant le Tahanoun, on ne dit ni « El Mélekh yochev » ni « Vayaavor » : le Tahanoun est distinct de la répétition de la Amida, et la règle qui permet d\'achever à neuf ce qu\'on a commencé à dix ne s\'applique pas ici. Celui qui prie chez lui à l\'heure où la communauté prie à la synagogue reste un orant seul : il saute ces passages.']].forEach(r => {
         const row = sdEl('p', 'sd-about-row');
         row.lang = 'fr';

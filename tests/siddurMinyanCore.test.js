@@ -15,7 +15,7 @@ const notes = (id, opts) => bares(id).map((b, i) => [i, M.aloneNote(id, b, opts)
 const SEF = { rite: 'sefarade' };
 
 test('seul : on saute Kaddich, Barékhou, Qédoucha, Modim dérabbanan, Birkat Kohanim et les treize attributs, avec leur infobulle', () => {
-    ['Kaddich', 'Barékhou', 'Qédoucha', 'Modim dérabbanan', 'Birkat Kohanim', 'El Mélekh yochev et les treize attributs', 'Les treize attributs (Vayaavor)'].forEach(n => {
+    ['Kaddich', 'Barékhou', 'Qédoucha', 'Modim dérabbanan', 'Birkat Kohanim', 'El Mélekh yochev et les treize attributs', 'Les treize attributs (Vayaavor)', 'Maguen Avot (bénédiction des sept)'].forEach(n => {
         assert.ok(M.skipsAlone(n), n);
         assert.ok(M.aloneHint(n).length > 10, n);
     });
@@ -84,6 +84,29 @@ test('lecture de la Torah : toutes les sections de lecture publique (séfarade, 
     ['birkhot-hatorah', 'rcho-blessing-on-the-torah', 'rcho-the-morning-prayers-blessings-of-the-torah', 'tikoun-torah-genesis', 'chacharit-chema', 'chacharit-tora-fin']
         .forEach(id => assert.strictEqual(M.isTorahReadingSection(id), false, id));
     assert.ok(M.isTorahReadingSection('chacharit-tora@v1'));      // suffixe de variante
+});
+
+test('Maguen Avot (Arvit de Chabbat) : la bénédiction des sept est sautée seul, pas le Vayékhoulou ni les Kaddich', () => {
+    const find = id => { const b = bares(id); const at = b.findIndex((x, i) => M.maguenAvotRange(b, i)); return { b, at, r: M.maguenAvotRange(b, at) }; };
+    ['chabbat-arvit-magen-avot', 'rcho-arvit-vayechulu'].forEach(id => {
+        const { b, at, r } = find(id);
+        assert.ok(at >= 0, id);
+        assert.strictEqual(r.name, 'Maguen Avot (bénédiction des sept)');
+        const body = b.slice(r.from, r.to + 1).join(' ');
+        assert.match(body, /ברוך אתה יהוה אלהינו ואלהי אבותינו אלהי אברהם/);      // la bénédiction y est
+        assert.doesNotMatch(body, /ויכלו השמים/);                                 // pas le Vayékhoulou (on le dit seul)
+        assert.doesNotMatch(body, /יתגדל ויתקדש/);                                // pas le Kaddich qui suit (il a son bloc)
+        assert.strictEqual((b[r.to + 1] || '').slice(0, 4) === 'ואומ' || /^(אם חל בחול|יתגדל)/.test(b[r.to + 1] || ''), true, id);
+    });
+    // un segment qui n'annonce pas la bénédiction : rien
+    assert.strictEqual(M.maguenAvotRange(['ויכלו השמים והארץ'], 0), null);
+});
+
+test('Hallel : gardé seul, avec un rappel ; l\'officiant seul du Hallel (bénédiction finale) reste à trancher', () => {
+    assert.strictEqual(M.skipsAlone('Hallel'), false);
+    assert.match(M.keptHint('Hallel'), /Hallel complet/);
+    assert.strictEqual(M.keptHint('Kaddich'), '');
+    assert.doesNotMatch(M.keptHint('Hallel'), /demi-Hallel|Roch/);     // la règle du demi-Hallel contredit le texte du livre : en attente du rav
 });
 
 test('l\'écran charge le module et le branche (script, réglage, bloc minyan)', () => {
