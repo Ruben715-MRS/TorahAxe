@@ -378,6 +378,26 @@
         <nav class="han-bar" id="chem-bar" aria-label="Lois du 'Hafets 'Haïm" data-i18n-attr="aria-label:chemirat.bar_aria"></nav>
     </div>
 
+<!-- Mes raccourcis : la page de l'étoile, en haut des quatre onglets (js/app/shortcuts.js). -->
+<div id="screen-tool-shortcuts" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('shortcuts')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="shortcuts.title">Mes raccourcis</h2>
+        <p class="modes-header-subtitle" data-i18n="shortcuts.intro">Vos rubriques préférées d’Étude, d’Explorer et de Jouer, et vos prières épinglées, à un geste.</p>
+        <div class="tool-panel chem-panel">
+            <div id="sc-body" class="chem-body sc-body"></div>
+        </div>
+        <div class="reader-sheet" id="sc-edit" role="dialog" aria-modal="true" aria-labelledby="sc-edit-title" hidden>
+            <div class="reader-sheet-backdrop" onclick="readerSheetClose('sc-edit')"></div>
+            <div class="reader-sheet-panel" tabindex="-1">
+                <div class="reader-sheet-head">
+                    <h3 id="sc-edit-title" data-i18n="shortcuts.edit_title">Modifier</h3>
+                    <button type="button" class="reader-sheet-done" onclick="readerSheetClose('sc-edit')" data-i18n="shortcuts.done">Terminé</button>
+                </div>
+                <div id="sc-edit-body" class="sc-edit-body"></div>
+            </div>
+        </div>
+    </div>
+
 <div id="screen-tool-sefarim" class="list-screen hidden">
         <button class="back-btn" onclick="sefBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" id="sef-title" data-i18n="sefarim.title">Bibliothèque</h2>
@@ -1178,6 +1198,7 @@
     <script src="js/app/messiah.js"></script>
     <script src="js/app/chemirat.js"></script>
     <script src="js/sefarimCore.js"></script>
+    <script src="js/shortcutsCore.js"></script>
     <script src="js/planCore.js"></script>
     <script src="js/app/sefarim.js"></script>
     <script src="js/app/plans.js"></script>
@@ -1326,6 +1347,7 @@
     <script src="js/app/game-screen.js"></script>
     <script src="js/noPinchZoom.js"></script>
     <script src="js/app/global-search.js"></script>
+    <script src="js/app/shortcuts.js"></script>
     <script src="js/app/home.js"></script>
     <script src="js/app/widgets.js"></script>
     <script src="js/app/update.js"></script>
