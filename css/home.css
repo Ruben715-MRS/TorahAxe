@@ -185,7 +185,8 @@ body > #screen-main {
 /* La ligne des boutons de la carte principale : « Commencer » à gauche, « Tout le Siddour » à droite, de même largeur. */
 .home-hero-btns { display: flex; gap: 8px; }
 .home-hero-candles { margin: 0; font-size: 14px; font-weight: 600; color: #f3d9a0; }
-.home-hero-btns .home-hero-btn { flex: 1; min-width: 0; white-space: nowrap; }
+/* Texte centré, marges latérales réduites ; si le libellé ne tient pas, il passe à la ligne au lieu de déborder à droite. */
+.home-hero-btns .home-hero-btn { flex: 1; min-width: 0; padding-inline: 8px; text-align: center; line-height: 1.2; text-wrap: balance; }
 @media (max-width: 380px) { .home-hero-btns .home-hero-btn { font-size: 14px; padding-inline: 8px; } }
 .home-hero-btn.secondary { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.7); }
 
