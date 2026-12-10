@@ -16,12 +16,12 @@ const sefState = { view: 'shelf', book: null, read: null, open: {}, token: 0, sh
 
 // Les couleurs des couvertures (le dos du livre sur l'étagère) ; « @… » : les textes qui ont leur propre écran.
 const SEF_COLORS = { tanya: '#2f6b4f', rambam: '#7a4a1e', hovot: '#3f3f8f', messilat: '#6b3a6b', 'chaare-techouva': '#2d5a7b', orhot: '#5a6b2f',
-    hinoukh: '#8a3b2e', kitsour: '#35505f', kouzari: '#6b5a2f', nefesh: '#4b3a6b', tomer: '#2f6b6b', 'chemona-perakim': '#5f4b35', 'iggeret-haramban': '#4f5f2f',
+    hinoukh: '#8a3b2e', kitsour: '#35505f', kouzari: '#6b5a2f', nefesh: '#4b3a6b', tomer: '#2f6b6b', 'chemona-perakim': '#5f4b35', 'iggeret-haramban': '#4f5f2f', moharan: '#7a3550',
     '@torahReader': '#6d3fa0', '@tanakh': '#5a3590', '@michna': '#9b2c48', '@talmud': '#7d2038', '@avot': '#5f6b2f' };
 // Sous la couverture : l'auteur, en nom d'usage (la fiche du livre donne le nom complet).
 const SEF_BY = { tanya: 'Admour Hazaken', rambam: 'Rambam', hovot: 'Rabbénou Ba’hya', messilat: 'Ram’hal', 'chaare-techouva': 'Rabbénou Yona',
     orhot: 'Anonyme, XVe siècle', hinoukh: 'Attribué à R. Aharon HaLévi', kitsour: 'R. Chlomo Ganzfried', kouzari: 'R. Yehouda HaLévi',
-    nefesh: 'R. ’Haïm de Volozhin', tomer: 'Ramak', 'chemona-perakim': 'Rambam', 'iggeret-haramban': 'Ramban' };
+    nefesh: 'R. ’Haïm de Volozhin', tomer: 'Ramak', 'chemona-perakim': 'Rambam', 'iggeret-haramban': 'Ramban', moharan: 'Rabbi Na’hman de Breslev' };
 // Un titre plus court sous la couverture.
 const SEF_SHORT = { rambam: 'Michné Torah' };
 
@@ -309,7 +309,7 @@ function sefDrawShelfList(list) {
 // Les couleurs des dos de livres d'un rayon (les cartes de l'onglet Étude) : `n` couleurs, répétées s'il y a moins de livres.
 function sefShelfColors(shelf, n) {
     const ids = shelf === 'all'
-        ? ['tanya', 'rambam', 'hovot', 'messilat', 'chaare-techouva', 'hinoukh', 'kitsour', 'kouzari', 'nefesh']
+        ? ['tanya', 'rambam', 'hovot', 'messilat', 'moharan', 'chaare-techouva', 'hinoukh', 'kitsour', 'kouzari', 'nefesh']
         : ((SefarimCore.SHELVES.find(sh => sh.id === shelf) || {}).items || []);
     const colors = ids.map(id => SEF_COLORS[id]).filter(Boolean);
     if (!colors.length) return [];

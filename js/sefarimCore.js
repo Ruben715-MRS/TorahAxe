@@ -123,7 +123,7 @@
         { id: 'textes', he: 'תורה שבכתב ושבעל פה', items: ['@torahReader', '@tanakh', '@michna', '@talmud'] },
         { id: 'halakha', he: 'הלכה', items: ['rambam', 'kitsour', 'hinoukh'] },
         { id: 'moussar', he: 'מוסר', items: ['messilat', 'hovot', 'orhot', 'chaare-techouva', 'tomer', 'iggeret-haramban', '@avot'] },
-        { id: 'pensee', he: 'מחשבה וחסידות', items: ['tanya', 'nefesh', 'kouzari', 'chemona-perakim'] }
+        { id: 'pensee', he: 'מחשבה וחסידות', items: ['tanya', 'moharan', 'nefesh', 'kouzari', 'chemona-perakim'] }
     ];
     var LINKS = ['@torahReader', '@tanakh', '@michna', '@talmud', '@avot'];
 

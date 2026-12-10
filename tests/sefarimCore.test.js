@@ -113,3 +113,17 @@ test('Bibliothèque : la recherche ignore accents, apostrophes, majuscules et vo
     assert.ok(S.matches(['Tanya'], '  '));
     assert.ok(!S.matches(['Tanya', 'Admour Hazaken'], 'kouzari'));
 });
+
+test('chaque niveau « chapitre » des livres a son nom français (sefarim.unit_*)', () => {
+    const fr = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'ui', 'fr.json'), 'utf8')).sefarim;
+    index.books.forEach(b => b.parts.forEach(p => { if (p.unit) assert.ok(fr['unit_' + p.unit], b.id + ' : sefarim.unit_' + p.unit); }));
+});
+
+test('Likouté Moharan : les deux parties entières (286 et 125 enseignements), dans « Pensée et Hassidout »', () => {
+    const book = S.find(index, 'moharan');
+    assert.ok(book);
+    const unit = book.parts.filter(p => p.unit === 'torah').map(p => p.chapters.length);
+    assert.deepStrictEqual(unit, [286, 125]);
+    assert.strictEqual(S.shelfOf('moharan'), 'pensee');
+    (book.sources || [book.source]).forEach(s => assert.strictEqual(s.license, 'Public Domain'));
+});
