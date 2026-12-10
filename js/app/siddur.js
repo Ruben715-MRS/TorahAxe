@@ -4318,6 +4318,18 @@ function sdRenderSection(section) {
         markSegment(el, i, section.segments[i]);
         if (i === omerAt) el.classList.add('sd-omer-today');
         if (!sdPrefs.fr || !fr || el.classList.contains('sd-rub')) return el;
+        // Un segment qui n'est qu'une variante repliée « pas aujourd'hui » (Pourim à Hanouka…) : sa traduction va dans le pli,
+        // elle ne s'affiche qu'à l'ouverture ; un segment masqué (« masquer les passages pas aujourd'hui ») n'a pas de traduction.
+        if (el.classList.contains('sd-segbox')) {
+            const parts = Array.prototype.filter.call(el.children, c => !c.classList.contains('sd-var-note'));
+            if (!parts.length) return el;
+            if (parts.every(c => c.matches('details.sd-fold'))) {
+                const frIn = sdEl('p', 'sd-fr-seg', fr);
+                frIn.lang = 'fr';
+                parts[parts.length - 1].appendChild(frIn);
+                return el;
+            }
+        }
         const wrap = document.createDocumentFragment();
         wrap.appendChild(el);
         const frEl = sdEl('p', 'sd-fr-seg', fr);
