@@ -114,3 +114,64 @@ test('l\'écran charge le module et le branche (script, réglage, bloc minyan)',
     const src = fs.readFileSync(path.join(root, 'js/app/siddur.js'), 'utf8');
     ['SiddurMinyanCore.skipsAlone', 'SiddurMinyanCore.aloneNote', 'SiddurMinyanCore.isTorahReadingSection', "'sd-alone'", "'sd-kmn'"].forEach(k => assert.ok(src.includes(k), k));
 });
+
+// --- Étape 2 : maison en deuil, brit mila / 'hatan ---------------------------------------------------------------------------------------------
+test('maison en deuil : active seulement avec minyan ; seul, l\'endeuillé récite le Tahanoun', () => {
+    assert.strictEqual(M.houseActive({ house: true }), true);
+    assert.strictEqual(M.houseActive({ house: true, alone: true }), false);
+    assert.strictEqual(M.houseActive({ house: false }), false);
+    assert.match(M.HOUSE_ALONE_NOTE, /endeuillé priant seul récite le Tahanoun/);
+    assert.strictEqual(M.noTachanunEffective({ cal: false, house: true, alone: true }), false);     // seul : Tahanoun dit
+    assert.strictEqual(M.noTachanunEffective({ cal: false, house: true }), true);
+});
+
+test('Tahanoun supprimé : calendrier, maison en deuil (avec minyan) ou brit mila / \'hatan ; sinon dit', () => {
+    assert.strictEqual(M.noTachanunEffective({}), false);
+    assert.strictEqual(M.noTachanunEffective({ cal: true }), true);
+    assert.strictEqual(M.noTachanunEffective({ local: true }), true);
+    assert.strictEqual(M.noTachanunEffective({ local: true, alone: true }), true);
+    assert.strictEqual(M.noTachanunEffective({ house: true }), true);
+});
+
+test('« Sans Tahanoun (brit mila, \'hatan) » : proposé seulement si le calendrier ne supprime pas déjà le Tahanoun ; jamais de Bar-Mitsva', () => {
+    assert.strictEqual(M.localOptionAvailable({ cal: false }), true);
+    assert.strictEqual(M.localOptionAvailable({ cal: true }), false);
+    assert.doesNotMatch(M.LOCAL_NOTE, /bar[- ]?mitsva|bar[- ]?mitzva/i);
+    assert.match(M.LOCAL_NOTE, /brit mila/i);
+});
+
+test('psaume en maison en deuil : 49 un jour avec Tahanoun, 16 un jour sans (calendrier) ; rien seul ou hors deuil', () => {
+    assert.strictEqual(M.mourningPsalm({ house: true, cal: false }), 49);
+    assert.strictEqual(M.mourningPsalm({ house: true, cal: true }), 16);
+    assert.strictEqual(M.mourningPsalm({ house: true, cal: false, alone: true }), null);
+    assert.strictEqual(M.mourningPsalm({ house: false, cal: true }), null);
+});
+
+test('psaume du jour de Chaharit en maison en deuil : l\'en-tête « בבית האבל » (49) s\'affiche avec 49 ; le psaume du jour est remplacé', () => {
+    const H = 'בבית האבל אומרים';
+    assert.strictEqual(M.houseDayPsalmState('unknown', H, null), 'fold-unknown');      // hors deuil : « selon le cas », comme avant
+    assert.strictEqual(M.houseDayPsalmState('on', 'מזמור ליום ראשון', null), 'on');
+    assert.strictEqual(M.houseDayPsalmState('unknown', H, 49), 'on');
+    assert.strictEqual(M.houseDayPsalmState('unknown', H, 16), 'fold-house');          // jour sans Tahanoun : pas le 49
+    assert.strictEqual(M.houseDayPsalmState('on', 'מזמור ליום ראשון', 49), 'fold-house');
+    assert.strictEqual(M.houseDayPsalmState('on', 'בחנוכה אומרים', 16), 'fold-house');
+    assert.strictEqual(M.houseDayPsalmState('off', 'מזמור ליום שני', 49), 'off');
+});
+
+test('les psaumes 49 et 16 sont lus dans les données du livre (jamais retapés) : retrouvés par leur début', () => {
+    const chir = bares('chacharit-chir-chel-yom');
+    const at49 = M.psalmIndex(chir, 49);
+    assert.ok(at49 > 0);
+    assert.match(chir[at49 - 1], /^בבית האבל/);               // juste après l'en-tête « dans la maison d'un deuil »
+    assert.match(chir[at49], /אטה למשל אזני/);               // c'est bien le psaume 49 complet
+    const t16 = bares('tikoun-haklali-16');
+    const at16 = M.psalmIndex(t16, 16);
+    assert.strictEqual(at16, 1);
+    assert.match(t16[at16], /שויתי יהוה לנגדי תמיד/);
+    assert.strictEqual(M.psalmIndex(chir, 16), -1);
+});
+
+test('l\'écran branche la maison en deuil et le « Sans Tahanoun » local', () => {
+    const src = fs.readFileSync(path.join(root, 'js/app/siddur.js'), 'utf8');
+    ['SiddurMinyanCore.noTachanunEffective', 'SiddurMinyanCore.houseDayPsalmState', 'SiddurMinyanCore.mourningPsalm', "'sd-house'", "'sd-notah'", 'noTachanunCal', 'sdBetweenShkiaAndTzeit'].forEach(k => assert.ok(src.includes(k), k));
+});

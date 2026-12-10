@@ -514,3 +514,7 @@
 .sd-alone-note { margin: 8px 0; padding: 8px 12px; border-inline-start: 3px solid var(--muted-text); background: color-mix(in srgb, var(--muted-text) 12%, var(--bg-color)); border-radius: 6px; font-family: var(--font-main); font-size: 13px; font-weight: 600; color: var(--text-dark); }
 .sd-alone-note.is-kmn { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .sd-alone-he { font-size: 1.25em; font-weight: 700; }
+
+.sd-opt.is-disabled { opacity: 0.5; }
+.sd-sw:disabled { cursor: not-allowed; }
+.sd-opt-note { margin: -4px 0 10px; font-size: 12px; color: var(--muted-text); }

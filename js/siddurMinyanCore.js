@@ -82,5 +82,32 @@
         return null;
     }
 
-    return { MINYAN_ONLY: MINYAN_ONLY, skipsAlone: skipsAlone, aloneHint: aloneHint, keptHint: keptHint, maguenAvotRange: maguenAvotRange, SKIP_LABEL: SKIP_LABEL, isTorahReadingSection: isTorahReadingSection, TORAH_NOTE: TORAH_NOTE, aloneNote: aloneNote, KMN_HE: KMN_HE };
+    // --- Circonstances : maison en deuil, Brit Mila / 'Hatan (Tahanoun) ---------------------------------------------------------------------------------
+    // Choul'han Aroukh, Ora'h 'Haïm 131:4 (arbitrage d'un rav séfarade) : on omet Tahanoun dans la maison d'un deuil (pendant les sept jours) quand l'office s'y tient AVEC minyan ;
+    // un endeuillé qui prie seul récite le Tahanoun. On l'omet aussi quand un 'Hatan (sept bénédictions) ou, à une Brit Mila, le père, le mohel ou le sandak est présent.
+    // Pas de Bar-Mitsva : elle ne supprime pas le Tahanoun. Les dispenses du calendrier (Roch 'Hodech, fêtes…) restent calculées par le calendrier.
+    // Maison en deuil, avec minyan : le psaume du jour est remplacé par le psaume 49 les jours où l'on dit Tahanoun, par le psaume 16 les jours où le calendrier le supprime.
+    // o : { cal: le calendrier supprime Tahanoun, house: « maison en deuil », alone: « je prie seul », local: « Sans Tahanoun (brit mila, 'hatan) » }.
+    var HOUSE_ALONE_NOTE = 'Désactivé : un endeuillé priant seul récite le Tahanoun.';
+    var LOCAL_NOTE = 'Brit mila (père, mohel ou sandak présent) ou \'hatan pendant les sept bénédictions.';
+    function houseActive(o) { return !!(o && o.house && !o.alone); }
+    function noTachanunEffective(o) { return !!(o && (o.cal || houseActive(o) || o.local)); }
+    function localOptionAvailable(o) { return !(o && o.cal); }
+    // 49, 16 ou null (pas de maison en deuil, ou seul).
+    function mourningPsalm(o) { return houseActive(o) ? (o.cal ? 16 : 49) : null; }
+    var MOURNING_HEADER = /^בבית האבל/;
+    var PSALM_START = { 49: /^למנצח לבני קרח מזמור שמעו זאת כל העמים/, 16: /^מכתם לדוד שמרני אל כי ?חסיתי בך/ };
+    // Le texte du psaume n dans une liste de segments (sdBare) : l'indice, ou -1.
+    function psalmIndex(bares, n) { for (var i = 0; i < bares.length; i++) if (PSALM_START[n].test(bares[i])) return i; return -1; }
+    function mourningPsalmLabel(n) { return n === 49 ? 'Maison en deuil : psaume 49' : 'Maison en deuil, jour sans Tahanoun : psaume 16'; }
+    // L'état d'un bloc du psaume du jour de Chaharit en maison en deuil : le psaume du jour est remplacé ; l'en-tête « בבית האבל » (psaume 49) vaut seulement si mp = 49.
+    function houseDayPsalmState(state, text, mp) {
+        if (!mp) return state === 'unknown' ? 'fold-unknown' : state;
+        if (state === 'unknown') return MOURNING_HEADER.test(text) ? (mp === 49 ? 'on' : 'fold-house') : 'fold-unknown';
+        return state === 'on' ? 'fold-house' : state;
+    }
+
+    return { HOUSE_ALONE_NOTE: HOUSE_ALONE_NOTE, LOCAL_NOTE: LOCAL_NOTE, houseActive: houseActive, noTachanunEffective: noTachanunEffective, localOptionAvailable: localOptionAvailable,
+        mourningPsalm: mourningPsalm, psalmIndex: psalmIndex, mourningPsalmLabel: mourningPsalmLabel, houseDayPsalmState: houseDayPsalmState, MOURNING_HEADER: MOURNING_HEADER,
+        MINYAN_ONLY: MINYAN_ONLY, skipsAlone: skipsAlone, aloneHint: aloneHint, keptHint: keptHint, maguenAvotRange: maguenAvotRange, SKIP_LABEL: SKIP_LABEL, isTorahReadingSection: isTorahReadingSection, TORAH_NOTE: TORAH_NOTE, aloneNote: aloneNote, KMN_HE: KMN_HE };
 }));

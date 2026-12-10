@@ -26,7 +26,7 @@ let sdIndex = null;
 const sdCache = {};
 // v : version des réglages. En v2, la police par défaut passe de Noto Serif à Frank Ruhl Libre (la seule à avoir un vrai gras) ;
 // un « noto-serif » enregistré avant la v2 n'était que l'ancien défaut, pas un choix : il est remplacé.
-let sdPrefs = { v: 2, size: 2, niqqud: true, sounds: false, menora: true, all: false, fr: false, phon: false, font: 'frank', heRub: false, jx: true, name: 'adonai', fab: true, hideOff: false, zim: 1, zimForm: 'a', zimWed: false, zimWho: {}, zimCohen: 'one', zimHost: 'm', alone: false, kmn: true, nameVerse: '' };
+let sdPrefs = { v: 2, size: 2, niqqud: true, sounds: false, menora: true, all: false, fr: false, phon: false, font: 'frank', heRub: false, jx: true, name: 'adonai', fab: true, hideOff: false, zim: 1, zimForm: 'a', zimWed: false, zimWho: {}, zimCohen: 'one', zimHost: 'm', alone: false, kmn: true, house: false, noTah: false, nameVerse: '' };
 // Polices livrées avec leurs vraies graisses (fonts.css) : le gras y est dessiné par la police, pas simulé par un contour.
 const SD_REAL_BOLD = ['frank'];
 let sdView = { mode: 'home', ids: [], title: '', rayon: null };   // rayon : { title, ids } du rayon d'entrée (onglets de « Vie » : 4, pas les 17 de son groupe du livre)
@@ -86,6 +86,9 @@ function sdLoadPrefs() {
         if (p.zimHost === 'm' || p.zimHost === 'f') sdPrefs.zimHost = p.zimHost;
         if (typeof p.alone === 'boolean') sdPrefs.alone = p.alone;
         if (typeof p.kmn === 'boolean') sdPrefs.kmn = p.kmn;
+        if (typeof p.house === 'boolean') sdPrefs.house = p.house;
+        if (typeof p.noTah === 'boolean') sdPrefs.noTah = p.noTah;
+        if (sdPrefs.alone) sdPrefs.house = false;      // seul : un endeuillé récite le Tahanoun (la maison en deuil ne vaut qu'avec minyan)
         if (typeof p.nameVerse === 'string' && /^[a-z]{3}\d+-\d+$/.test(p.nameVerse)) sdPrefs.nameVerse = p.nameVerse;
         if (p.zimWho && p.zimWho.cohanim === true) { sdPrefs.zimWho.cohen = true; sdPrefs.zimCohen = 'many'; }      // anciennes cases séparées
         if (p.zimWho && p.zimWho.bhf === true) { sdPrefs.zimWho.bh = true; sdPrefs.zimHost = 'f'; }
@@ -111,6 +114,12 @@ function sdReadPlace() {
 }
 
 // Les options du profil pour le contexte du jour : Jérusalem (Pourim le 15 Adar, Réglages › « Pourim à Jérusalem »).
+// Les circonstances de l'office (maison en deuil, brit mila / 'hatan) : le Tahanoun se supprime comme un jour sans Tahanoun. `noTachanunCal` garde ce que dit le calendrier.
+function sdApplyCircumstances(ctx) {
+    const cal = !!ctx.flags.noTachanun;
+    const eff = SiddurMinyanCore.noTachanunEffective({ cal, house: sdPrefs.house, alone: sdPrefs.alone, local: sdPrefs.noTah });
+    return Object.assign({}, ctx, { flags: Object.assign({}, ctx.flags, { noTachanun: eff, noTachanunCal: cal }) });
+}
 function sdCtxOpts() { return { jerusalem: typeof profileJerusalem === 'function' && profileJerusalem() }; }
 
 // Le contexte du jour hébraïque : celui du lieu de Zmanim ; sans lieu, le jour civil de l'appareil (diaspora), et l'écran le dit.
@@ -126,7 +135,7 @@ function sdComputeContext() {
         const d = new Date(now);
         fixed = CalendarYearCore.gregorianToFixed(d.getFullYear(), d.getMonth() + 1, d.getDate());
     }
-    sdCtx = SiddurCore.contextFor(fixed, israel, sdCtxOpts());
+    sdCtx = sdApplyCircumstances(SiddurCore.contextFor(fixed, israel, sdCtxOpts()));
     sdDayCtx = sdCtx;
     return sdCtx;
 }
@@ -1897,13 +1906,40 @@ function sdOpenDisplay() {
         heRub.querySelector('button').id = 'sd-herub';
         body.appendChild(heRub);
         // Je prie seul : les passages réservés au minyan sont estompés (« Seul : on saute ») ; le rite séfarade ajoute « El Mélekh néeman » avant le Chéma (facultatif).
-        const alone = sdSwitch('Je prie seul (sans minyan)', !!sdPrefs.alone, (on) => { sdPrefs.alone = on; sdSavePrefs(); sdRerender(); });
+        let houseRow = null;
+        const setHouseRow = () => {
+            if (!houseRow) return;
+            const btn = houseRow.querySelector('button');
+            btn.classList.toggle('is-on', !!sdPrefs.house);
+            btn.setAttribute('aria-checked', sdPrefs.house ? 'true' : 'false');
+            btn.disabled = !!sdPrefs.alone;
+            houseRow.classList.toggle('is-disabled', !!sdPrefs.alone);
+            const note = houseRow.nextElementSibling;
+            if (note && note.classList.contains('sd-opt-note')) note.hidden = !sdPrefs.alone;
+        };
+        const alone = sdSwitch('Je prie seul (sans minyan)', !!sdPrefs.alone, (on) => { sdPrefs.alone = on; if (on) sdPrefs.house = false; sdSavePrefs(); setHouseRow(); sdRerender(); });
         alone.querySelector('button').id = 'sd-alone';
         body.appendChild(alone);
         if (sdRite() === 'sefarade') {
             const kmn = sdSwitch('Seul : ajouter « El Mélekh néeman » avant le Chéma', sdPrefs.kmn !== false, (on) => { sdPrefs.kmn = on; sdSavePrefs(); sdRerender(); });
             kmn.querySelector('button').id = 'sd-kmn';
             body.appendChild(kmn);
+        }
+        // Circonstances : le Tahanoun ne se dit pas dans la maison d'un deuil (avec minyan), ni en présence d'un 'hatan ou d'une brit mila.
+        houseRow = sdSwitch('Maison en deuil (office avec minyan)', !!sdPrefs.house, (on) => { sdPrefs.house = on; sdSavePrefs(); sdRerender(); });
+        houseRow.querySelector('button').id = 'sd-house';
+        body.appendChild(houseRow);
+        const houseNote = sdEl('p', 'sd-opt-note', SiddurMinyanCore.HOUSE_ALONE_NOTE);
+        houseNote.lang = 'fr';
+        body.appendChild(houseNote);
+        setHouseRow();
+        if (SiddurMinyanCore.localOptionAvailable({ cal: !!(sdCtx && sdCtx.flags.noTachanunCal) })) {
+            const loc = sdSwitch('Sans Tahanoun (brit mila, \'hatan)', !!sdPrefs.noTah, (on) => { sdPrefs.noTah = on; sdSavePrefs(); sdRerender(); });
+            loc.querySelector('button').id = 'sd-notah';
+            body.appendChild(loc);
+            const locNote = sdEl('p', 'sd-opt-note', SiddurMinyanCore.LOCAL_NOTE);
+            locNote.lang = 'fr';
+            body.appendChild(locNote);
         }
         // Les passages « pas aujourd'hui » (variantes d'un autre jour) : une seule bande de trois choix, au lieu de deux interrupteurs qui se contredisaient.
         // Les réglages gardent leurs deux champs : « masqués » = hideOff, « affichés » = all, « estompés » (par défaut) = ni l'un ni l'autre.
@@ -2043,7 +2079,7 @@ function sdRenderReader(body) {
     wrap.appendChild(content);
     body.appendChild(wrap);
     content.appendChild(sdEl('p', 'tool-small', t('tools.sd_loading')));
-    Promise.all(sdView.ids.map(id => Promise.all([sdLoadSection(id), sdLoadFr(id)]).then(r => { r[0].fr_t = r[1]; return r[0]; }))).then(sections => {
+    Promise.all(sdView.ids.map(id => Promise.all([sdLoadSection(id), sdLoadFr(id)]).then(r => { r[0].fr_t = r[1]; return r[0]; }))).then(sections => sdLoadMourning().then(() => sections)).then(sections => {
         if (sdView.mode !== 'reader') return;
         toolClear(content);
         if (sdShabbatNote) content.appendChild(sdEl('p', 'sd-fr-note', sdShabbatNote));
@@ -2735,11 +2771,11 @@ function sdVarBlock(atoms, label, bodyText, fill, forced) {
     const note = sdErrNote(atoms, bodyText);
     // forced 'fold-unknown' : un passage « selon le cas » replié par défaut (le psaume de la maison d'un deuil).
     // 'fold-ind' : un jeûne individuel reste possible (l'application ne le sait pas) : replié « pas aujourd'hui », jamais masqué.
-    if ((state === 'off' && !sdPrefs.all) || state === 'fold-unknown' || (state === 'fold-ind' && !sdPrefs.all)) {
+    if ((state === 'off' && !sdPrefs.all) || state === 'fold-unknown' || state === 'fold-house' || (state === 'fold-ind' && !sdPrefs.all)) {
         if (state === 'off' && sdPrefs.hideOff) return document.createDocumentFragment();
         const fold = sdEl('details', 'sd-fold');
         const sum = sdEl('summary');
-        sum.appendChild(sdEl('span', 'sd-fold-lab', name + (state === 'off' ? ' · pas aujourd\'hui' : state === 'fold-ind' ? ' · pas aujourd\'hui (sauf jeûne individuel)' : ' · selon le cas')));
+        sum.appendChild(sdEl('span', 'sd-fold-lab', name + (state === 'off' ? ' · pas aujourd\'hui' : state === 'fold-ind' ? ' · pas aujourd\'hui (sauf jeûne individuel)' : state === 'fold-house' ? ' · remplacé (maison en deuil)' : ' · selon le cas')));
         const he = sdEl('span', 'sd-fold-he');
         he.lang = 'he'; he.dir = 'rtl';
         he.appendChild(sdTextNode(sdFirstWords(bodyText)));
@@ -3243,6 +3279,35 @@ function sdMonThuBlock(sectionId, bares, i) {
 const SD_KADDICH_START = /^(.{0,45}[ )])?יתגדל ויתקדש/;
 const SD_KADDICH_NEXT = /^(תתקבל|יהא שלמא|על ישראל ועל רבנן|עושה שלום)/;
 // Une consigne pour celui qui prie seul : lecture avec les téamim, ou l'encart « El Mélekh néeman » (texte hébreu en tête).
+// Maison en deuil : quel psaume (49 ou 16) ? Arvit relève du jour hébraïque qui commence : entre la chkia et la sortie des étoiles, c'est déjà celui de demain.
+function sdMourningPsalmFor(sectionId) {
+    if (!sdCtx) return null;
+    let c = sdCtx;
+    if (/^arvit-/.test(sectionId) && sdBetweenShkiaAndTzeit()) { try { c = SiddurCore.contextFor(sdCtx.fixed + 1, sdCtx.israel, sdCtxOpts()); } catch (e) { c = sdCtx; } }
+    const cal = c.flags.noTachanunCal !== undefined ? !!c.flags.noTachanunCal : !!c.flags.noTachanun;
+    return SiddurMinyanCore.mourningPsalm({ house: sdPrefs.house, alone: sdPrefs.alone, cal });
+}
+let sdMourning = {};      // le texte (vocalisé) des psaumes 49 et 16, lus dans les données du livre (jamais retapés)
+function sdLoadMourning() {
+    sdMourning = {};
+    if (!sdPrefs.house || sdPrefs.alone || sdRite() !== 'sefarade') return Promise.resolve();
+    const find = (segments, n) => { const b = segments.map(h => sdBare(SiddurCore.parse(h))); const k = SiddurMinyanCore.psalmIndex(b, n); return k >= 0 ? segments[k] : null; };
+    return Promise.all([sdFetchJson('data/siddur/chacharit-chir-chel-yom.json'), sdFetchJson('data/siddur/tikoun-haklali-16.json')])
+        .then(r => { sdMourning = { 49: find(r[0].segments, 49), 16: find(r[1].segments, 16) }; })
+        .catch(() => { sdMourning = {}; });
+}
+function sdMourningBlock(n) {
+    const html = sdMourning[n];
+    if (!html) return document.createDocumentFragment();
+    return sdVarBlock([], SiddurMinyanCore.mourningPsalmLabel(n), SiddurCore.plain(SiddurCore.parse(html)), host => {
+        const tree = SiddurCore.analyseSegment(html, { n: 1 });
+        sdMarkNames(tree);
+        const p = sdEl('p', 'sd-seg');
+        p.lang = 'he'; p.dir = 'rtl';
+        sdRenderNodes(tree.c, p);
+        host.appendChild(p);
+    }, 'on');
+}
 function sdAloneNote(n) {
     const p = sdEl('p', 'sd-alone-note' + (n.kind === 'kmn' ? ' is-kmn' : ''));
     p.lang = 'fr';
@@ -4306,12 +4371,18 @@ function sdRenderSection(section) {
             i++;
             continue;
         }
+        if (out === box && section.id === 'arvit-amida' && sdRite() === 'sefarade' && /^הציבור אומרים כאן קדיש/.test(bares[i])) {
+            const amp = sdMourningPsalmFor(section.id);       // maison en deuil : le psaume avant le Kaddich « Yéhé chlama »
+            if (amp) out.appendChild(sdMourningBlock(amp));
+        }
         if (sdPrefs.alone) {
             const an = SiddurMinyanCore.aloneNote(section.id, bares[i], { rite: sdRite(), kmn: sdPrefs.kmn !== false });
             if (an) out.appendChild(sdAloneNote(an));
         }
         if (amida && out === box && /^קדושה/.test(bares[i])) { out = sdMinyanBox('Qédoucha'); box.appendChild(out); }
-        const ps = psalmDay && i + 1 < trees.length ? SiddurCore.dayPsalm(SiddurCore.plain(trees[i]), sdCtx) : null;
+        let ps = psalmDay && i + 1 < trees.length ? SiddurCore.dayPsalm(SiddurCore.plain(trees[i]), sdCtx) : null;
+        const mp = ps && sdRite() === 'sefarade' ? sdMourningPsalmFor(section.id) : null;      // maison en deuil (avec minyan) : le psaume 49 ou le 16 remplace le psaume du jour
+        if (ps) ps = SiddurMinyanCore.houseDayPsalmState(ps, bares[i], mp);
         if (ps) {
             const fr = frOf(i);
             const label = fr ? fr.split(/\s*:/)[0].replace(/,?\s*on dit$/, '').trim() : SiddurCore.plain(trees[i]).trim();
@@ -4332,6 +4403,7 @@ function sdRenderSection(section) {
                 }
                 host.appendChild(seg(h + 1));
             }, ps === 'unknown' ? 'fold-unknown' : ps));
+            if (mp === 16 && SiddurMinyanCore.MOURNING_HEADER.test(bares[h])) out.appendChild(sdMourningBlock(16));
             i += 2;
             continue;
         }
