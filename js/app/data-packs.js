@@ -1,4 +1,4 @@
-// Application native seulement : lit les gros textes (data/talmud, data/michna, commentaires du Tanakh) sur l'appareil, et va les chercher sur le site au premier besoin.
+// Application native allégée seulement (build --slim ; sans data/packs.json, ce fichier laisse tout passer) : lit les gros textes (data/talmud, data/michna, commentaires du Tanakh) sur l'appareil, et va les chercher sur le site au premier besoin.
 // Les écrans continuent d'appeler fetch('data/…') comme avant : ce fichier n'intercepte que les chemins que `data/packs.json` (voir scripts/dataPacks.js) range dans un pack.
 // Règles pures : js/dataPacksCore.js. Sur le web, ce fichier ne fait rien (le service worker s'occupe du hors-ligne : js/app/offline.js).
 const TorahPacks = (() => {

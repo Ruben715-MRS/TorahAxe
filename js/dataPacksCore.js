@@ -2,7 +2,7 @@
 // === TORAHAXE — PACKS DE TEXTES (natif) : règles pures, sans DOM ni réseau, testées ===
 // =========================================================================
 // Dans l'application iOS, les gros textes (Talmud, Michna, commentaires du Tanakh) ne sont pas dans le binaire : ils sont téléchargés à la demande depuis le site,
-// puis gardés sur l'appareil (js/app/data-packs.js). `data/packs.json`, écrit par scripts/build.js --native, dit quel fichier appartient à quel pack.
+// puis gardés sur l'appareil (js/app/data-packs.js). `data/packs.json`, écrit par scripts/build.js --slim (absent du build par défaut, qui embarque tout), dit quel fichier appartient à quel pack.
 // Ce fichier ne contient que les décisions : quel chemin est distant, où le ranger, où le chercher.
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory();

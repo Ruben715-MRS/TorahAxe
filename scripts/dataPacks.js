@@ -1,6 +1,6 @@
 // Découpage de data/ pour l'application native : un NOYAU embarqué dans le binaire, et des PACKS téléchargés à la demande (puis gardés sur l'appareil).
 // Le site web (Vercel) n'est pas concerné : il sert tout data/ et le service worker range les textes à la première lecture.
-// Les règles ci-dessous disent quels fichiers de data/ sortent du binaire ; `node scripts/build.js --native` les retire de www/ et écrit www/data/packs.json
+// Les règles ci-dessous disent quels fichiers de data/ sortent du binaire ; `node scripts/build.js --native --slim` (npm run build:native:slim, jamais le build par défaut) les retire de www/ et écrit www/data/packs.json
 // (la liste des fichiers de chaque pack et leur taille) que lit js/app/data-packs.js.
 const fs = require('fs');
 const path = require('path');

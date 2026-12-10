@@ -83,3 +83,23 @@ test('l\'adresse de base se termine par « / » et se règle par TORAHAXE_PACKS_
     const base = execFileSync(process.execPath, ['-e', "console.log(require('./scripts/dataPacks').PACK_BASE_URL)"], { cwd: path.join(__dirname, '..'), env: Object.assign({}, process.env, { TORAHAXE_PACKS_URL: 'https://packs.example.org' }) }).toString().trim();
     assert.strictEqual(base, 'https://packs.example.org/');
 });
+
+test('le build natif par défaut embarque tout data/ ; seul --slim retire les packs', () => {
+    const os = require('os');
+    const { execFileSync } = require('child_process');
+    const root = path.join(__dirname, '..');
+    const had = fs.existsSync(path.join(root, 'www'));
+    const www = path.join(root, 'www');
+    const run = args => execFileSync(process.execPath, ['scripts/build.js'].concat(args), { cwd: root, stdio: 'ignore' });
+    try {
+        run(['--native']);
+        assert.ok(fs.existsSync(path.join(www, 'data', 'talmud', 'shabbat.json')));
+        assert.ok(!fs.existsSync(path.join(www, 'data', 'packs.json')));
+        run(['--native', '--slim']);
+        assert.ok(!fs.existsSync(path.join(www, 'data', 'talmud', 'shabbat.json')));
+        assert.ok(fs.existsSync(path.join(www, 'data', 'packs.json')));
+        run(['--native']);
+        assert.ok(fs.existsSync(path.join(www, 'data', 'talmud', 'shabbat.json')));
+        assert.ok(!fs.existsSync(path.join(www, 'data', 'packs.json')));
+    } finally { if (!had) fs.rmSync(www, { recursive: true, force: true }); fs.rmSync(path.join(root, 'sw-version.js'), { force: true }); }
+});

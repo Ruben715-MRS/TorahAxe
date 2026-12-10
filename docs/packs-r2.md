@@ -1,5 +1,7 @@
 # Héberger les packs de textes sur Cloudflare R2
 
+> **Optionnel : désactivé par défaut.** Le binaire iOS embarque tout `data/` (tout est hors ligne). Ce guide ne sert que si l'on choisit un binaire allégé : `npm run build:native:slim`.
+
 L'application iOS télécharge le Talmud, la Michna et les commentaires du Tanakh à la demande (voir `scripts/dataPacks.js`, `js/app/data-packs.js`).
 Par défaut, elle va les chercher sur le site Vercel (100 Go de transfert par mois sur le plan gratuit, puis mise en pause). Cloudflare R2 n'a **aucun frais de sortie**.
 Le palier gratuit (10 Go de stockage, 10 millions de lectures par mois) couvre largement les ~182 Mo de packs.
@@ -27,10 +29,10 @@ Le palier gratuit (10 Go de stockage, 10 millions de lectures par mois) couvre l
    npm run packs:stage                       # écrit packs-dist/data/… (seulement les fichiers des packs)
    rclone copy packs-dist/data r2:torahaxe-packs/data --header-upload "Content-Type: application/json" --progress
    ```
-5. **Compiler l'app avec cette adresse** :
+5. **Compiler l'app allégée avec cette adresse** :
 
    ```sh
-   TORAHAXE_PACKS_URL=https://packs.torahaxe.app npm run cap:sync
+   TORAHAXE_PACKS_URL=https://packs.torahaxe.app npm run build:native:slim && npx cap sync
    ```
    L'adresse est inscrite dans `www/data/packs.json`. Sans la variable, c'est le site Vercel qui sert les packs.
 
