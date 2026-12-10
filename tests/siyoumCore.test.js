@@ -55,3 +55,13 @@ test('le Hadran : Michna et Talmud seulement, le nom du traité inséré trois f
     assert.strictEqual(h.fr.split('traité Avot').length - 1, 3);
     assert.ok(!/\{name\}/.test(h.he + h.fr + h.translit));
 });
+
+test('le Kaddich du siyoum : Guémara seulement ; quatre parties, réponses de l\'assemblée à part', () => {
+    assert.strictEqual(S.hasKaddich({ src: { kind: 'talmud', id: 'x' } }), true);
+    assert.strictEqual(S.hasKaddich({ src: { kind: 'michna', id: 'x' } }), false);
+    assert.deepStrictEqual(D.KADDICH.map(p => p.id), ['ouverture', 'suite', 'al-israel', 'conclusion']);
+    D.KADDICH.forEach(p => { assert.ok(p.he && p.translit); assert.ok(!/[\[\]]/.test(D.pieces(p.he).map(x => x.text).join(''))); });
+    const first = D.pieces(D.KADDICH[0].he);
+    assert.deepStrictEqual(first[1], { text: 'אָמֵן', response: true });
+    assert.ok(/לְאִתְחַדָּתָא/.test(first[2].text));
+});

@@ -3,8 +3,8 @@
 // =========================================================================
 // Les règles sont dans js/siyoumCore.js (pur, testé). Ici : le registre (localStorage `torahaxe_siyoumim_v1`, compris dans la sauvegarde complète des
 // Réglages), l'inscription d'un siyoum quand la dernière part d'un plan est marquée « étudié » (js/app/plans.js), et l'écran du diplôme : le diplôme
-// lui-même, le prénom (facultatif, sur l'appareil seulement), le Hadran pour un traité de Michna ou de Talmud (js/siyoumData.js) et l'image à partager,
-// dessinée sur l'appareil. Tout ce qui vient des données passe par textContent.
+// lui-même, le prénom (facultatif, sur l'appareil seulement), le Hadran pour un traité de Michna ou de Talmud, le Kaddich du siyoum pour un traité
+// de Guémara et le déroulement d'un siyoum (js/siyoumData.js), et l'image à partager, dessinée sur l'appareil. Tout ce qui vient des données passe par textContent.
 
 const SIYOUM_KEY = 'torahaxe_siyoumim_v1';
 const SIYOUM_NAME_KEY = 'torahaxe_siyoum_name_v1';
@@ -251,8 +251,47 @@ function siyoumRender() {
         box.appendChild(syEl('p', 'tool-small siyoum-muted', t('siyoum.hadran_note')));
         body.appendChild(box);
     }
-    const custom = syEl('p', 'tool-small siyoum-muted', t('siyoum.custom'));
-    body.appendChild(custom);
+    // Le Kaddich du siyoum (traité de Guémara).
+    if (SiyoumCore.hasKaddich(entry)) body.appendChild(siyoumKaddichBox());
+    // Le déroulement d'un siyoum de traité ; pour un autre texte, l'usage du repas de fête.
+    if (SiyoumCore.hasHadran(entry)) body.appendChild(siyoumStepsBox(SiyoumCore.hasKaddich(entry)));
+    else body.appendChild(syEl('p', 'tool-small siyoum-muted', t('siyoum.custom')));
+}
+
+// « Le Kaddich du siyoum » : ce qu'il est, quand il se dit, puis ses quatre parties (araméen, réponses de l'assemblée en petit, phonétique).
+function siyoumKaddichBox() {
+    const box = syEl('details', 'siyoum-hadran siyoum-kaddich');
+    box.appendChild(syEl('summary', '', t('siyoum.kaddich_title')));
+    box.appendChild(syEl('p', 'tool-small', t('siyoum.kaddich_intro')));
+    box.appendChild(syEl('p', 'tool-small', t('siyoum.kaddich_minyan')));
+    box.appendChild(syEl('p', 'tool-small siyoum-muted', t('siyoum.kaddich_how')));
+    SiyoumData.KADDICH.forEach((part, i) => {
+        box.appendChild(syEl('h4', 'siyoum-kaddich-part', (i + 1) + '. ' + t('siyoum.kaddich_part_' + part.id)));
+        const he = syHebrew('p', 'siyoum-hadran-he', undefined);
+        SiyoumData.pieces(part.he).forEach(p => {
+            if (p.response) he.appendChild(syEl('small', 'siyoum-resp', '(' + p.text + ')'));
+            else he.appendChild(document.createTextNode(p.text));
+        });
+        box.appendChild(he);
+        box.appendChild(syEl('p', 'siyoum-hadran-tr', part.translit));
+        if (part.id === 'ouverture') box.appendChild(syEl('p', 'tool-small siyoum-muted', t('siyoum.kaddich_custom')));
+    });
+    return box;
+}
+
+// « Le déroulement du siyoum » : les quatre temps. Le Kaddich n'y figure que pour un traité de Guémara.
+function siyoumStepsBox(withKaddich) {
+    const box = syEl('details', 'siyoum-hadran siyoum-steps');
+    box.appendChild(syEl('summary', '', t('siyoum.steps_title')));
+    const list = syEl('ol', 'siyoum-steps-list');
+    ['end', 'hadran'].concat(withKaddich ? ['kaddich'] : [], ['seouda']).forEach(id => {
+        const li = syEl('li', '');
+        li.appendChild(syEl('strong', '', t('siyoum.step_' + id + '_title')));
+        li.appendChild(document.createTextNode(' ' + t('siyoum.step_' + id)));
+        list.appendChild(li);
+    });
+    box.appendChild(list);
+    return box;
 }
 
 // --- L'image à partager (dessinée sur l'appareil, rien n'est envoyé) ------------------------------------------------------------------------------
