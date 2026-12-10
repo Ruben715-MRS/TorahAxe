@@ -1,5 +1,5 @@
 // =========================================================================
-// === TORAHAXE — PROGRESSION : SÉRIE DE JOURS, NIVEAUX PAR DOMAINE, BADGES (pur, sans DOM, testé) ===
+// === TORAHAXE — PROGRESSION : SÉRIE DE JOURS, NIVEAUX PAR DOMAINE, BADGES, MÉDAILLES DE MAÎTRISE (pur, sans DOM, testé) ===
 // =========================================================================
 // Tout vient d'un seul registre, alimenté à la fin de chaque partie de n'importe quel jeu : { v: 1, days: { 'AAAA-MM-JJ': { n, xp } }, games: { <jeu>: { n, perfect, best, xp } } }.
 //
@@ -177,6 +177,46 @@
         return BADGES.map(function (b) { var v = b.value(stats); return { id: b.id, group: b.group, target: b.target, value: Math.min(v, b.target), earned: v >= b.target }; });
     }
 
+    // --- Les médailles de maîtrise (une par jeu : bronze, argent, or) ----------------------------------------------------------------------------
+    // Elles se calculent sur le registre (parties, sans-faute, meilleur score), sans rien stocker de plus. Une médaille ne se perd jamais : les trois
+    // chiffres ne font que monter. Ni le Chemin (il a ses médailles de monde, js/pathCore.js), ni la révision (elle ne se « maîtrise » pas), ni les
+    // frises (sans entrée propre dans « Jouer ») n'en ont.
+    var MEDAL_TIERS = ['bronze', 'argent', 'or'];
+    var MEDAL_RULES = {
+        bronze: { n: 3, best: 0, perfect: 0 },      // trois parties terminées
+        argent: { n: 10, best: 80, perfect: 0 },    // dix parties, et une à 80 % au moins
+        or: { n: 25, best: 100, perfect: 3 }        // vingt-cinq parties, dont trois sans faute
+    };
+    var NO_MEDAL = ['path', 'review'];
+    var MEDAL_GAMES = Catalog.GAMES.filter(function (g) { return g.home !== false && NO_MEDAL.indexOf(g.id) < 0; }).map(function (g) { return g.id; });
+
+    function meets(g, rule) { return g.n >= rule.n && g.best >= rule.best && g.perfect >= rule.perfect; }
+
+    // La médaille d'un jeu : { id, tier (null, 'bronze', 'argent', 'or'), rank (0 à 3), n, best, perfect, next (la médaille suivante, null à l'or),
+    //  missing: { n, best, perfect } (ce qui manque pour elle : parties, pourcentage du meilleur score, sans-faute) }.
+    function medalOf(store, id) {
+        var s = normalize(store);
+        var g = s.games[id] || { n: 0, perfect: 0, best: 0, xp: 0 };
+        var rank = 0;
+        MEDAL_TIERS.forEach(function (t, i) { if (meets(g, MEDAL_RULES[t]) && rank === i) rank = i + 1; });
+        var next = rank < MEDAL_TIERS.length ? MEDAL_TIERS[rank] : null;
+        var rule = next ? MEDAL_RULES[next] : null;
+        return {
+            id: id, tier: rank ? MEDAL_TIERS[rank - 1] : null, rank: rank, n: g.n, best: g.best, perfect: g.perfect, next: next,
+            missing: rule ? { n: Math.max(0, rule.n - g.n), best: Math.max(0, rule.best - g.best), perfect: Math.max(0, rule.perfect - g.perfect) } : null
+        };
+    }
+
+    // Les médailles de tous les jeux, dans l'ordre du catalogue.
+    function medals(store) { return MEDAL_GAMES.map(function (id) { return medalOf(store, id); }); }
+
+    // Combien de médailles de chaque métal : { or, argent, bronze, total }.
+    function medalCounts(list) {
+        var out = { or: 0, argent: 0, bronze: 0, total: 0 };
+        list.forEach(function (m) { if (m.tier) { out[m.tier] += 1; out.total += 1; } });
+        return out;
+    }
+
     // Ce qu'une partie vient de changer : les badges gagnés, les niveaux franchis. `before` et `after` : les registres avant et après (`record`).
     function changes(before, after, todayBefore, todayAfter, israel) {
         var sb = streak(before, todayBefore, israel), sa = streak(after, todayAfter, israel);
@@ -184,11 +224,18 @@
         var newBadges = badges(after, sa).filter(function (b) { return b.earned && bb.indexOf(b.id) < 0; }).map(function (b) { return b.id; });
         var lb = domainLevels(before), la = domainLevels(after), levelUps = [];
         DOMAINS.forEach(function (d) { if (la[d.id].level > lb[d.id].level) levelUps.push({ domain: d.id, level: la[d.id].level }); });
-        return { newBadges: newBadges, levelUps: levelUps, streak: sa, streakBefore: sb };
+        // Les médailles : le jeu joué seul peut en changer.
+        var newMedals = [];
+        MEDAL_GAMES.forEach(function (id) {
+            var mb = medalOf(before, id), ma = medalOf(after, id);
+            if (ma.rank > mb.rank) newMedals.push({ game: id, tier: ma.tier });
+        });
+        return { newBadges: newBadges, levelUps: levelUps, newMedals: newMedals, streak: sa, streakBefore: sb };
     }
 
     return {
         GAMES: GAMES, DOMAINS: DOMAINS, LEVELS: LEVELS, BADGES: BADGES, emptyStore: emptyStore, normalize: normalize, xpOf: xpOf, dateKey: dateKey, record: record,
-        levelOf: levelOf, domainXp: domainXp, domainLevels: domainLevels, streak: streak, statsOf: statsOf, badges: badges, changes: changes
+        levelOf: levelOf, domainXp: domainXp, domainLevels: domainLevels, streak: streak, statsOf: statsOf, badges: badges, changes: changes,
+        MEDAL_TIERS: MEDAL_TIERS, MEDAL_RULES: MEDAL_RULES, MEDAL_GAMES: MEDAL_GAMES, medalOf: medalOf, medals: medals, medalCounts: medalCounts
     };
 }));
