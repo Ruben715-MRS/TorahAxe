@@ -102,11 +102,14 @@ function scSub(id) {
 }
 
 // --- La page ----------------------------------------------------------------------------------------------------------------------------------
-function toolShortcutsInit() {
+// `back` : vrai au retour d'un autre écran (toolBack), pour rouvrir la feuille de la bar mitsva laissée ouverte.
+function toolShortcutsInit(back) {
     readerSheetClose('sc-edit', true);
+    readerSheetClose('bm-sheet', true);
     scDraw();
     const page = document.getElementById('screen-tool-shortcuts');
     if (page) page.scrollTop = 0;
+    bmAfterShortcutsInit(back === true);
 }
 
 function scTile(id, onclick, opts) {
@@ -133,6 +136,11 @@ function scDraw() {
     const body = document.getElementById('sc-body');
     if (!body) return;
     toolClear(body);
+    // « Ma bar mitsva » (js/app/bar-mitsva.js) : un bandeau en tête, s'il y en a une.
+    const slot = scEl('div', 'bm-slot');
+    slot.id = 'bm-slot';
+    body.appendChild(slot);
+    bmDrawBanner(slot);
     const list = scLoad();
     if (!list.length) {
         const empty = scEl('div', 'sc-empty');

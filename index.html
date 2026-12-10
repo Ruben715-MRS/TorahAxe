@@ -396,6 +396,17 @@
                 <div id="sc-edit-body" class="sc-edit-body"></div>
             </div>
         </div>
+        <!-- Ma bar mitsva : les étapes de la préparation (js/app/bar-mitsva.js). -->
+        <div class="reader-sheet" id="bm-sheet" role="dialog" aria-modal="true" aria-labelledby="bm-sheet-title" hidden>
+            <div class="reader-sheet-backdrop" onclick="readerSheetClose('bm-sheet')"></div>
+            <div class="reader-sheet-panel" tabindex="-1">
+                <div class="reader-sheet-head">
+                    <h3 id="bm-sheet-title" data-i18n="barmitsva.mine">Ma bar mitsva</h3>
+                    <button type="button" class="reader-sheet-done" onclick="readerSheetClose('bm-sheet')" data-i18n="shortcuts.done">Terminé</button>
+                </div>
+                <div id="bm-body" class="bm-body"></div>
+            </div>
+        </div>
     </div>
 
 <div id="screen-tool-sefarim" class="list-screen hidden">
@@ -1199,6 +1210,7 @@
     <script src="js/app/chemirat.js"></script>
     <script src="js/sefarimCore.js"></script>
     <script src="js/shortcutsCore.js"></script>
+    <script src="js/barMitsvaCore.js"></script>
     <script src="js/planCore.js"></script>
     <script src="js/app/sefarim.js"></script>
     <script src="js/app/plans.js"></script>
@@ -1345,6 +1357,7 @@
     <script src="js/noPinchZoom.js"></script>
     <script src="js/app/global-search.js"></script>
     <script src="js/app/shortcuts.js"></script>
+    <script src="js/app/bar-mitsva.js"></script>
     <script src="js/app/home.js"></script>
     <script src="js/app/widgets.js"></script>
     <script src="js/app/update.js"></script>

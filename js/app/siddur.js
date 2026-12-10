@@ -913,9 +913,11 @@ function openSiddurPrayer(groupId) {
     sdPending = { group: groupId };
     openTool('siddur', 'screen-main');
 }
-function openSiddurSections(ids, title, trim, rayon) {
+// `from` : l'écran à retrouver au retour (l'accueil par défaut). Donné, le retour de la lecture y ramène directement, sans passer par l'accueil du siddour.
+function openSiddurSections(ids, title, trim, rayon, from) {
     sdPending = { ids: ids, title: title, trim: trim || {}, rayon: rayon || null };
-    openTool('siddur', 'screen-main');
+    openTool('siddur', from || 'screen-main');
+    if (from) sdDirectBack = true;    // après l'ouverture : toolSiddurInit remet ce drapeau à zéro
 }
 
 // La dernière lecture, gardée sur l'appareil : { ids, title } ou null.

@@ -172,5 +172,5 @@ function toolBack(id) {
     showScreen(destination, 'back');
     if (destination === 'screen-tool-kotel') toolKotelInit();
     if (destination === 'screen-tool-saved') toolSavedInit();
-    if (destination === 'screen-tool-shortcuts') toolShortcutsInit();   // revenu du Siddour : ses prières épinglées ont pu changer
+    if (destination === 'screen-tool-shortcuts') toolShortcutsInit(true);   // revenu du Siddour (ses prières épinglées ont pu changer) ou d'une étape de la bar mitsva
 }

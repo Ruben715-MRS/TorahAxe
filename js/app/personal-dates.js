@@ -66,7 +66,11 @@ function openDates(fromScreen) {
     datesRender();
 }
 
-function datesBack() { datesCloseForm(); gamesBackTo(datesReturn); }
+function datesBack() {
+    datesCloseForm();
+    gamesBackTo(datesReturn);
+    if (datesReturn === 'screen-tool-shortcuts') toolShortcutsInit(true);   // « Changer la date » de la bar mitsva : la feuille se rouvre, à jour
+}
 
 // Les parachiot et le calendrier des Chabbats : ceux de l'accueil s'ils sont chargés, sinon on les charge (3 Ko et 11 Ko).
 function datesLoadParasha(then) {
@@ -187,6 +191,14 @@ function datesCalcResultNode(r) {
     else box.appendChild(dEl('p', '', t('dates.calc_shabbat', { kindShort: t('dates.kindshort_' + r.sex), civil: datesCivilText(r.b.shabbatCivil) })));
     if (r.parasha) box.appendChild(dEl('p', '', t('dates.calc_parasha', { name: r.parasha })));
     else if (r.parasha === null) box.appendChild(dEl('p', 'tool-small', t('dates.calc_parasha_none')));
+    // Un garçon : préparer la lecture (« Ma bar mitsva », sous l'étoile des raccourcis : js/app/bar-mitsva.js).
+    if (r.sex === 'm') {
+        const prep = dEl('button', 'btn', t('barmitsva.calc_btn'));
+        prep.type = 'button';
+        prep.id = 'dates-bm-prepare';
+        prep.onclick = () => bmStart({ name: '', hebrew: r.birth }, 'screen-dates');
+        box.appendChild(prep);
+    }
     const add = dEl('button', 'btn btn-secondary', t('dates.calc_add'));
     add.type = 'button';
     add.onclick = () => datesOpenForm(null, { type: 'birthday', civil: r.civil, after: r.after, sex: r.sex });
@@ -345,6 +357,20 @@ function datesRenderFormNow() {
     note.className = 'dates-input'; note.rows = 2; note.maxLength = 300; note.value = f.note; note.placeholder = t('dates.f_note_ph');
     note.oninput = () => { f.note = note.value; };
     body.appendChild(dField(t('dates.f_note'), note));
+
+    // L'anniversaire enregistré d'un garçon, dont la bar mitsva est à venir (ou toute récente) : en préparer la lecture.
+    const saved = f.id ? datesStore().items.find(x => x.id === f.id) : null;
+    if (saved && saved.type === 'birthday' && saved.sex === 'm') {
+        const bm = PersonalDatesCore.barBatMitsva(saved.hebrew, 'm', riteGet());
+        if (bm.shabbat >= datesTodayFixed() - 30) {
+            const rec = { name: saved.name, hebrew: saved.hebrew };
+            const prep = dEl('button', 'btn btn-secondary dates-bm-btn', t('barmitsva.form_btn', { title: bmTitle(rec) }));
+            prep.type = 'button';
+            prep.id = 'dates-bm-form';
+            prep.onclick = () => { datesCloseForm(); bmStart(rec, 'screen-dates'); };
+            body.appendChild(prep);
+        }
+    }
 
     if (f.error) body.appendChild(dEl('p', 'dates-error', f.error));
     const actions = dEl('div', 'lexgame-actions');

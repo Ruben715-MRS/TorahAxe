@@ -1019,3 +1019,36 @@ div.home-card:active { background: var(--surface); }
 .sc-move svg, .sc-toggle svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 /* L'appui long : les cartes ne déclenchent ni la sélection du texte ni le menu du système. */
 #home-content [data-entry] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+
+/* --- Ma bar mitsva : le bandeau de « Mes raccourcis » et sa feuille (js/app/bar-mitsva.js) --- */
+.bm-slot:empty { display: none; }
+.bm-slot { margin: 0 0 14px; }
+.bm-banner .home-path-go { white-space: nowrap; }
+.bm-count { display: inline-block; margin: 4px 0 2px; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.16); font-size: 12.5px; font-weight: 700; color: #fff; width: fit-content; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bm-count b { font-weight: 800; }
+@media (max-width: 374px) { .bm-count { font-size: 11.5px; padding: 3px 8px; } }
+@media (max-width: 340px) { .bm-count-more { display: none; } }
+.bm-count.is-mazal { background: color-mix(in srgb, var(--home-gold) 55%, transparent); }
+.bm-body { padding-bottom: 6px; }
+.bm-head { display: flex; flex-direction: column; gap: 4px; padding: 2px 2px 12px; border-bottom: 1px solid var(--border-soft); }
+.bm-head .he { font-family: var(--home-heb); font-size: 21px; font-weight: 700; color: var(--home-gold); }
+.bm-head b { font-size: 17px; color: var(--text-dark); }
+.bm-head small { font-size: 13px; color: var(--muted-text); line-height: 1.4; }
+.bm-special { display: inline-block; margin-top: 4px; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--home-gold) 22%, var(--surface)); color: var(--text-dark); font-size: 12px; font-weight: 700; width: fit-content; }
+.bm-place { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 2px; border-bottom: 1px solid var(--border-soft); }
+.bm-place-label { font-size: 13px; font-weight: 700; color: var(--muted-text); }
+.bm-place .segmented { margin: 0; }
+.bm-step { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border-soft); }
+.bm-num { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--border-soft); background: transparent; font: inherit; font-size: 13px; font-weight: 800; color: var(--muted-text); cursor: pointer; padding: 0; }
+.bm-num.is-done { background: #2f7d5b; border-color: #2f7d5b; color: #fff; }
+.bm-step-main { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 8px 2px; background: none; border: 0; width: 100%; color: var(--text-dark); font: inherit; text-align: start; cursor: pointer; }
+.bm-step-main:disabled { cursor: default; opacity: .75; }
+.bm-step-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.bm-step-text b { font-size: 15px; font-weight: 700; }
+.bm-step-text small { font-size: 12.5px; line-height: 1.35; color: var(--muted-text); white-space: pre-line; }
+.bm-where { font-size: 12px; font-weight: 700; color: var(--muted-text); white-space: nowrap; }
+.bm-note { margin: 12px 2px 0; font-size: 12px; line-height: 1.45; color: var(--muted-text); }
+.bm-feast { margin: 10px 2px; font-size: 13px; color: var(--text-dark); }
+.bm-foot { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 14px 0 4px; }
+.bm-foot button { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-soft); background: transparent; color: var(--text-dark); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.dates-bm-btn { width: 100%; margin: 6px 0 10px; }
