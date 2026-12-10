@@ -3,8 +3,8 @@
 // =========================================================================
 // Un plan découpe un texte en parts égales sur les jours choisis (règles : js/planCore.js, testé). Textes possibles : les livres d'étude
 // (paragraphes, js/app/sefarim.js), un livre du Tanakh (chapitres), un traité de Michna (michnayot) ou de Talmud (amoudim).
-// Sur l'appareil seulement (localStorage), rien n'est envoyé. Le réglage s'affiche dans l'écran des livres (vue « plan ») ; les parts du jour
-// s'affichent sur l'étagère et dans « Mon étude du jour » (onglet Aujourd'hui). Tout passe par textContent, jamais par du HTML.
+// Sur l'appareil seulement (localStorage), rien n'est envoyé. Le réglage s'affiche dans l'écran de la Bibliothèque (vue « plan ») ; les parts du jour
+// s'affichent en tête de la Bibliothèque et dans « Mon étude du jour » (onglet Aujourd'hui). Tout passe par textContent, jamais par du HTML.
 
 const PLANS_KEY = 'torahaxe_plans_v1';
 const PLAN_MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -209,7 +209,7 @@ function plansCard(row, fixed, redraw) {
     return card;
 }
 
-// « Mes plans d'étude », en tête de l'étagère.
+// « Mes plans d'étude », en tête de la Bibliothèque.
 function plansDrawList(body) {
     const box = sefEl('div', 'plan-list');
     body.appendChild(box);
@@ -217,7 +217,12 @@ function plansDrawList(body) {
     plansTodayAll(fixed).then(rows => {
         toolClear(box);
         if (!rows.length) return;
-        box.appendChild(sefEl('h3', 'sef-section', t('plans.mine')));
+        // Le même titre que les rayons de la Bibliothèque.
+        const head = sefEl('div', 'sef-shelf-head');
+        head.dataset.shelf = 'plans';
+        head.appendChild(sefEl('h3', '', t('plans.mine')));
+        head.appendChild(sefHebrew('span', 'sef-shelf-he', 'סדר לימוד'));
+        box.appendChild(head);
         rows.forEach(row => box.appendChild(plansCard(row, fixed, () => sefRender())));
     });
 }

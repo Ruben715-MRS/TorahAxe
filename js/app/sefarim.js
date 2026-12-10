@@ -1,20 +1,29 @@
 // =========================================================================
-// === LES LIVRES D'ÉTUDE (écran : étagère, sommaire, lecture, leçon du Tanya) ===
+// === LA BIBLIOTHÈQUE (écran : les rayons, un livre et son sommaire, la lecture, la leçon du Tanya) ===
 // =========================================================================
-// Le texte hébreu de livres d'étude (Tanya, Michné Torah, 'Hovot Halevavot…), importé de Sefaria par scripts/build_sefarim.js (licences vérifiées,
+// Tous les textes intégraux de l'application, rangés par rayon (js/sefarimCore.js : SHELVES) : les quatre textes (ils ont leur propre écran),
+// puis les livres d'étude en hébreu (Tanya, Michné Torah, 'Hovot Halevavot…), importés de Sefaria par scripts/build_sefarim.js (licences vérifiées,
 // crédit affiché sous chaque livre). Règles : js/sefarimCore.js (testé). Les plans d'étude (« étudier ce livre en un an ») : js/app/plans.js.
-// Vues : l'étagère (les livres et mes plans), un livre (son sommaire), la lecture (un chapitre, ou une part : leçon du jour, part d'un plan).
+// Vues : l'étagère (recherche, rayons, mes plans), un livre (son sommaire), la lecture (un chapitre, ou une part : leçon du jour, part d'un plan).
 // Tout passe par textContent, jamais par du HTML.
 
 let sefIndex = null;
 let sefIndexPromise = null;
 const sefFiles = {};   // « tanya/p4 » → promesse du fichier
 // view : 'shelf' | 'book' | 'read' ; read : { part, chapter } (un chapitre) ou { from, to, title, planId } (une part, en rangs depuis le début du livre).
-const sefState = { view: 'shelf', book: null, read: null, open: {}, token: 0 };
+// shelf : le rayon affiché ('all', un rayon de SefarimCore.SHELVES, ou 'plans') ; query : la recherche ; shelfTop : où l'on était sur l'étagère.
+const sefState = { view: 'shelf', book: null, read: null, open: {}, token: 0, shelf: 'all', query: '', shelfTop: 0 };
 
-// Les couleurs des couvertures (le dos du livre sur l'étagère).
+// Les couleurs des couvertures (le dos du livre sur l'étagère) ; « @… » : les textes qui ont leur propre écran.
 const SEF_COLORS = { tanya: '#2f6b4f', rambam: '#7a4a1e', hovot: '#3f3f8f', messilat: '#6b3a6b', 'chaare-techouva': '#2d5a7b', orhot: '#5a6b2f',
-    hinoukh: '#8a3b2e', kitsour: '#35505f', kouzari: '#6b5a2f', nefesh: '#4b3a6b', tomer: '#2f6b6b', 'chemona-perakim': '#5f4b35', 'iggeret-haramban': '#4f5f2f' };
+    hinoukh: '#8a3b2e', kitsour: '#35505f', kouzari: '#6b5a2f', nefesh: '#4b3a6b', tomer: '#2f6b6b', 'chemona-perakim': '#5f4b35', 'iggeret-haramban': '#4f5f2f',
+    '@torahReader': '#6d3fa0', '@tanakh': '#5a3590', '@michna': '#9b2c48', '@talmud': '#7d2038', '@avot': '#5f6b2f' };
+// Sous la couverture : l'auteur, en nom d'usage (la fiche du livre donne le nom complet).
+const SEF_BY = { tanya: 'Admour Hazaken', rambam: 'Rambam', hovot: 'Rabbénou Ba’hya', messilat: 'Ram’hal', 'chaare-techouva': 'Rabbénou Yona',
+    orhot: 'Anonyme, XVe siècle', hinoukh: 'Attribué à R. Aharon HaLévi', kitsour: 'R. Chlomo Ganzfried', kouzari: 'R. Yehouda HaLévi',
+    nefesh: 'R. ’Haïm de Volozhin', tomer: 'Ramak', 'chemona-perakim': 'Rambam', 'iggeret-haramban': 'Ramban' };
+// Un titre plus court sous la couverture.
+const SEF_SHORT = { rambam: 'Michné Torah' };
 
 function sefEl(tag, cls, text) {
     const el = document.createElement(tag);
@@ -58,9 +67,44 @@ function sefBook(id) { return sefIndex ? SefarimCore.find(sefIndex, id) : null; 
 
 function toolSefarimInit() {
     // Une ouverture demandée par un autre écran (la carte d'un plan sur l'accueil) a déjà rempli sefState.
-    if (!sefState.pending) { sefState.view = 'shelf'; sefState.book = null; sefState.read = null; }
+    if (!sefState.pending) { sefState.view = 'shelf'; sefState.book = null; sefState.read = null; sefState.shelf = 'all'; sefState.query = ''; sefState.shelfTop = 0; }
     sefState.pending = false;
-    sefLoadIndex().then(index => { if (index) sefRender(); else sefMessage(t('sefarim.unavailable')); });
+    const tanya = sefState.pendingTanya;
+    sefState.pendingTanya = false;
+    sefLoadIndex().then(index => {
+        if (!index) { sefMessage(t('sefarim.unavailable')); return; }
+        sefRender();
+        if (tanya) sefOpenTanyaToday();
+    });
+}
+
+// Ouvre la Bibliothèque sur un rayon (les cartes de l'onglet Étude) : 'all', un rayon de SefarimCore.SHELVES, ou 'plans'.
+function sefOpenShelf(shelf, back) {
+    sefState.view = 'shelf';
+    sefState.book = null;
+    sefState.read = null;
+    sefState.shelf = shelf || 'all';
+    sefState.query = '';
+    sefState.shelfTop = 0;
+    sefState.pending = true;
+    openTool('sefarim', back || 'screen-main');
+}
+// Ouvre un chapitre d'un livre (« Reprendre »).
+function sefOpenChapter(bookId, part, chapter, back) {
+    sefState.view = 'read';
+    sefState.book = bookId;
+    sefState.read = { part: part, chapter: chapter };
+    sefState.pending = true;
+    openTool('sefarim', back || 'screen-main');
+}
+// Ouvre la leçon de Tanya du jour (carte « Tanya du jour » de l'onglet Étude). Le retour mène au sommaire du Tanya.
+function sefOpenTanya(back) {
+    sefState.view = 'book';
+    sefState.book = 'tanya';
+    sefState.read = null;
+    sefState.pending = true;
+    sefState.pendingTanya = true;
+    openTool('sefarim', back || 'screen-main');
 }
 
 // Ouvre un livre à une part (rangs [from, to[), depuis l'accueil ou depuis un plan.
@@ -89,10 +133,14 @@ function sefMessage(text) {
 function sefTop() { const s = document.getElementById('screen-tool-sefarim'); if (s) s.scrollTop = 0; }
 
 function sefGo(view, patch) {
+    const screen = document.getElementById('screen-tool-sefarim');
+    if (sefState.view === 'shelf' && screen) sefState.shelfTop = screen.scrollTop;
     sefState.view = view;
     Object.assign(sefState, patch || {});
     sefRender();
-    sefTop();
+    // De retour sur l'étagère, on la retrouve là où on l'avait laissée.
+    if (view === 'shelf' && screen) screen.scrollTop = sefState.shelfTop || 0;
+    else sefTop();
 }
 
 // Le bouton « Retour » de l'écran : remonte d'une vue (lecture → livre → étagère), puis quitte.
@@ -119,7 +167,7 @@ function sefRender() {
     if (typeof readerApplySize === 'function') readerApplySize();
 }
 
-// --- L'étagère -----------------------------------------------------------------------------------------------------------
+// --- L'étagère : la recherche, les rayons et mes plans -------------------------------------------------------------------
 function sefCover(book) {
     const cover = sefEl('span', 'sef-cover');
     cover.style.setProperty('--sef-color', SEF_COLORS[book.id] || '#3a4a6b');
@@ -128,42 +176,146 @@ function sefCover(book) {
     return cover;
 }
 
-function sefShelfRow(cover, name, he, sub, onclick) {
-    const row = sefEl('button', 'sef-row');
-    row.type = 'button';
-    row.onclick = onclick;
-    row.appendChild(cover);
-    const text = sefEl('span', 'sef-row-text');
-    const head = sefEl('span', 'sef-row-name', name);
-    if (he) head.appendChild(sefHebrew('span', 'sef-row-he', he));
-    text.appendChild(head);
-    if (sub) text.appendChild(sefEl('span', 'sef-row-sub', sub));
-    row.appendChild(text);
-    row.appendChild(sefEl('span', 'sef-row-arrow', '›'));
-    return row;
+// Les textes qui ont leur propre écran : { he, fr, by, kw, open }.
+function sefLink(id) {
+    const back = 'screen-tool-sefarim';
+    const entry = (key) => (typeof HOME_ENTRIES !== 'undefined' && HOME_ENTRIES[key]) || {};
+    const tool = (key, name) => ({ he: entry(key).he || '', fr: t('sefarim.link_' + name), by: t('sefarim.link_' + name + '_by'), kw: entry(key).kw || '', open: () => openTool(key, back) });
+    switch (id) {
+        case '@torahReader': return tool('torahReader', 'torah');
+        case '@tanakh': return tool('tanakh', 'tanakh');
+        case '@michna': return tool('michna', 'michna');
+        case '@talmud': return tool('talmud', 'talmud');
+        case '@avot': return { he: 'אבות', fr: t('sefarim.avot'), by: t('sefarim.link_avot_by'), kw: 'avot pirke pirké maximes peres pères ethique ethique des peres', open: () => michnaOpenAt('avot', 1, 0, back) };
+        default: return null;
+    }
 }
+
+// Un élément d'un rayon : { id, he, fr, by, fields (pour la recherche), open }, ou null (texte inconnu).
+function sefItem(id) {
+    if (id.charAt(0) === '@') {
+        const l = sefLink(id);
+        if (!l || (id === '@avot' && typeof michnaOpenAt !== 'function')) return null;
+        return { id: id, he: l.he, fr: l.fr, by: l.by, fields: [l.fr, l.he, l.by, l.kw], open: l.open };
+    }
+    const book = sefBook(id);
+    if (!book) return null;
+    const by = SEF_BY[id] || String(book.author).split(',')[0];
+    return { id: id, he: book.he, fr: SEF_SHORT[id] || book.fr, by: by, fields: [book.fr, book.he, book.author, book.desc, by],
+        open: () => sefGo('book', { book: id, read: null }) };
+}
+
+function sefTile(item) {
+    const b = sefButton('sef-tile', '', item.open);
+    b.appendChild(sefCover(item));
+    b.appendChild(sefEl('span', 'sef-tile-name', item.fr));
+    b.appendChild(sefEl('span', 'sef-tile-by', item.by));
+    b.setAttribute('aria-label', item.fr + ', ' + item.by);
+    return b;
+}
+
+function sefShelfName(id) { return t('sefarim.shelf_' + id); }
 
 function sefDrawShelf() {
     const body = toolEl('sef-body');
     toolClear(body);
-    // Mes plans d'étude, en tête.
-    if (typeof plansDrawList === 'function') plansDrawList(body);
-    body.appendChild(sefEl('h3', 'sef-section', t('sefarim.books')));
-    const list = sefEl('div', 'sef-shelf');
-    sefIndex.books.forEach(book => list.appendChild(sefShelfRow(sefCover(book), book.fr, '', book.desc, () => sefGo('book', { book: book.id, read: null }))));
-    // Pirké Avot est dans la Michna, avec ses commentaires (Bartenura, Rambam…) : un lien vers elle.
-    if (typeof michnaOpenAt === 'function') {
-        const avot = { id: 'avot', he: 'אבות' };
-        const cover = sefCover(avot);
-        cover.style.setProperty('--sef-color', '#5f6b2f');
-        list.appendChild(sefShelfRow(cover, t('sefarim.avot'), '', t('sefarim.avot_sub'), () => michnaOpenAt('avot', 1, 0, 'screen-tool-sefarim')));
-    }
+    // La recherche : on ne redessine que la liste en dessous, pour garder le clavier ouvert.
+    const wrap = sefEl('div', 'search-bar-wrap sef-search');
+    const bar = sefEl('div', 'search-bar');
+    bar.appendChild(sefEl('span', 'search-bar-icon', '🔍'));
+    const input = sefEl('input', 'search-bar-input');
+    input.type = 'search';
+    input.autocomplete = 'off';
+    input.placeholder = t('sefarim.search');
+    input.setAttribute('aria-label', t('sefarim.search'));
+    input.value = sefState.query;
+    bar.appendChild(input);
+    wrap.appendChild(bar);
+    body.appendChild(wrap);
+    const list = sefEl('div', 'sef-shelves');
     body.appendChild(list);
-    // Un plan pour un autre texte de l'application : un livre du Tanakh, un traité de Michna ou de Talmud.
-    if (typeof plansOpenSetup === 'function') {
-        body.appendChild(sefButton('btn btn-secondary sef-other-plan', t('plans.other'), () => plansOpenSetup(null)));
+    input.oninput = () => { sefState.query = input.value; sefDrawShelfList(list); };
+    sefDrawShelfList(list);
+}
+
+function sefDrawShelfList(list) {
+    toolClear(list);
+    const query = sefState.query.trim();
+    const hasPlans = typeof plansAll === 'function' && plansAll().length > 0;
+    if (sefState.shelf === 'plans' && typeof plansAll !== 'function') sefState.shelf = 'all';
+    const shelves = SefarimCore.shelves(sefIndex);
+    if (sefState.shelf !== 'all' && sefState.shelf !== 'plans' && !shelves.some(sh => sh.id === sefState.shelf)) sefState.shelf = 'all';
+    // Pendant une recherche, on cherche dans toute la bibliothèque.
+    const current = query ? 'all' : sefState.shelf;
+
+    // Les rayons, en pastilles : « Tout », chaque rayon, « Mes plans ».
+    const chips = sefEl('div', 'sef-chips');
+    chips.setAttribute('role', 'group');
+    chips.setAttribute('aria-label', t('sefarim.shelves_aria'));
+    const ids = ['all'].concat(shelves.map(sh => sh.id));
+    if (typeof plansAll === 'function') ids.push('plans');
+    ids.forEach(id => {
+        const on = id === current;
+        const c = sefButton('sef-chip' + (on ? ' is-on' : ''), id === 'plans' ? t('plans.mine') : sefShelfName(id), () => {
+            sefState.shelf = id;
+            sefState.query = '';
+            const input = document.querySelector('#sef-body .sef-search input');
+            if (input) input.value = '';
+            sefDrawShelfList(list);
+        });
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        chips.appendChild(c);
+    });
+    list.appendChild(chips);
+    // Sur iPhone, les pastilles défilent de côté : on amène la pastille choisie en vue.
+    const active = chips.querySelector('.is-on');
+    if (active && active !== chips.firstChild) requestAnimationFrame(() => { chips.scrollLeft = Math.max(0, active.offsetLeft - chips.offsetLeft - 16); });
+
+    // Mes plans d'étude, en tête (ou seuls, avec le rayon « Mes plans »).
+    if (!query && (current === 'all' || current === 'plans') && typeof plansDrawList === 'function') plansDrawList(list);
+    if (current === 'plans') {
+        if (!hasPlans) list.appendChild(sefEl('p', 'tool-small', t('sefarim.plans_none')));
+        if (typeof plansOpenSetup === 'function') list.appendChild(sefButton('btn btn-secondary sef-other-plan', t('plans.other'), () => plansOpenSetup(null)));
+        return;
     }
-    body.appendChild(sefEl('p', 'tool-small', t('sefarim.shelf_note')));
+
+    let found = 0;
+    shelves.filter(sh => current === 'all' || sh.id === current).forEach(sh => {
+        const items = sh.items.map(sefItem).filter(it => it && SefarimCore.matches(it.fields, query));
+        if (!items.length) return;
+        found += items.length;
+        const head = sefEl('div', 'sef-shelf-head');
+        head.dataset.shelf = sh.id;
+        head.appendChild(sefEl('h3', '', sefShelfName(sh.id)));
+        head.appendChild(sefHebrew('span', 'sef-shelf-he', sh.he));
+        const unit = sh.id === 'textes' ? 'texts' : 'many';
+        head.appendChild(sefEl('small', '', t(items.length > 1 ? 'sefarim.count_' + unit : 'sefarim.count_one', { n: items.length })));
+        list.appendChild(head);
+        const grid = sefEl('div', 'sef-grid');
+        items.forEach(it => grid.appendChild(sefTile(it)));
+        list.appendChild(grid);
+    });
+    if (!found) {
+        list.appendChild(sefEl('p', 'tool-small', t('sefarim.search_none', { q: query })));
+        return;
+    }
+    if (current === 'all' && !query) {
+        // Un plan pour un autre texte de l'application : un livre du Tanakh, un traité de Michna ou de Talmud.
+        if (typeof plansOpenSetup === 'function') list.appendChild(sefButton('btn btn-secondary sef-other-plan', t('plans.other'), () => plansOpenSetup(null)));
+        list.appendChild(sefEl('p', 'tool-small', t('sefarim.shelf_note')));
+    }
+}
+
+// Les couleurs des dos de livres d'un rayon (les cartes de l'onglet Étude) : `n` couleurs, répétées s'il y a moins de livres.
+function sefShelfColors(shelf, n) {
+    const ids = shelf === 'all'
+        ? ['tanya', 'rambam', 'hovot', 'messilat', 'chaare-techouva', 'hinoukh', 'kitsour', 'kouzari', 'nefesh']
+        : ((SefarimCore.SHELVES.find(sh => sh.id === shelf) || {}).items || []);
+    const colors = ids.map(id => SEF_COLORS[id]).filter(Boolean);
+    if (!colors.length) return [];
+    const out = [];
+    for (let i = 0; i < (n || colors.length); i++) out.push(colors[i % colors.length]);
+    return out;
 }
 
 // --- Un livre : son sommaire --------------------------------------------------------------------------------------------
@@ -276,6 +428,8 @@ function sefDrawRead(book) {
     const body = toolEl('sef-body');
     const r = sefState.read;
     if (!r) { sefGo('book'); return; }
+    // Un chapitre gardé (« Reprendre ») qui n'existe plus dans le livre : son sommaire.
+    if (r.from === undefined && !(book.parts[r.part] && r.chapter >= 0 && r.chapter < book.parts[r.part].chapters.length)) { sefGo('book', { read: null }); return; }
     // Les morceaux à lire : un chapitre, ou les chapitres d'une part.
     const slices = r.from !== undefined
         ? SefarimCore.slices(book, r.from, r.to)
@@ -311,11 +465,27 @@ function sefDrawRead(book) {
             });
         });
         body.appendChild(card);
+        sefMarkStudy(book, slices[0]);
         if (r.planId && typeof plansDoneButton === 'function') plansDoneButton(body, r.planId);
         sefCredits(body, book);
         sefReadBar(book, r);
         if (typeof readerApplySize === 'function') readerApplySize();
     });
+}
+
+// « Reprendre » (onglet Étude) : le chapitre qu'on vient d'ouvrir, et où il se trouve dans le livre.
+function sefMarkStudy(book, first) {
+    if (!first || typeof homeStudyMark !== 'function') return;
+    const part = book.parts[first.part];
+    const label = sefChapterLabel(part, first.chapter);
+    // Le nom de la partie, s'il aide : plusieurs parties à chapitres (Tanya, Michné Torah…), ou une partie sans chapitres (une introduction).
+    // « Messilat Yecharim · chapitre 4 », pas « … · Chapitres, chapitre 4 ».
+    const withName = book.parts.length > 1 && (!part.unit || book.parts.filter(p => p.unit).length > 1);
+    const place = [withName ? part.fr : '', label].filter(Boolean).join(', ');
+    const total = SefarimCore.total(book);
+    const rank = SefarimCore.rankOf(book, { part: first.part, chapter: first.chapter, para: first.from });
+    homeStudyMark({ tool: 'sefarim', title: (SEF_SHORT[book.id] || book.fr) + (place ? ' · ' + place : ''), he: book.he,
+        ratio: total ? rank / total : null, ref: { book: book.id, part: first.part, chapter: first.chapter } });
 }
 
 function sefReadHeader(body, book, r, slices) {

@@ -79,3 +79,37 @@ test('Tanya : une leçon chaque jour de l\'année, dans l\'ordre du texte, sans 
         assert.strictEqual(expected, S.total(book), year + ' : le livre n\'est pas fini le 18 Kislev');
     });
 });
+
+test('Bibliothèque : chaque livre de l\'index est rangé dans un rayon, une seule fois', () => {
+    const seen = {};
+    S.SHELVES.forEach(sh => sh.items.forEach(id => {
+        assert.ok(!seen[id], id + ' : dans deux rayons');
+        seen[id] = sh.id;
+        assert.ok(S.LINKS.indexOf(id) >= 0 || S.find(index, id), id + ' : ni un livre de l\'index ni un texte de l\'application');
+        assert.strictEqual(S.shelfOf(id), sh.id);
+    }));
+    index.books.forEach(b => assert.ok(seen[b.id], b.id + ' : sans rayon (il irait dans « Autres livres »)'));
+    assert.ok(!S.shelves(index).some(sh => sh.id === 'autres'));
+    // Les noms des rayons sont dans ui/fr.json.
+    const fr = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'ui', 'fr.json'), 'utf8')).sefarim;
+    S.SHELVES.map(sh => sh.id).concat('all', 'autres').forEach(id => assert.ok(fr['shelf_' + id], 'sefarim.shelf_' + id));
+    S.SHELVES.forEach(sh => assert.ok(/[\u05d0-\u05ea]/.test(sh.he), sh.id + ' : nom hébreu'));
+});
+
+test('Bibliothèque : un livre ajouté sans rayon va dans « Autres livres » ; un livre absent de l\'index n\'est pas affiché', () => {
+    const extra = { books: index.books.filter(b => b.id !== 'tomer').concat({ id: 'nouveau', parts: [] }) };
+    const shelves = S.shelves(extra);
+    assert.deepStrictEqual(shelves[shelves.length - 1], { id: 'autres', he: 'ספרים', items: ['nouveau'] });
+    assert.ok(!shelves.find(sh => sh.id === 'moussar').items.includes('tomer'));
+    assert.deepStrictEqual(shelves[0].items, ['@torahReader', '@tanakh', '@michna', '@talmud']);
+});
+
+test('Bibliothèque : la recherche ignore accents, apostrophes, majuscules et voyelles hébraïques', () => {
+    assert.ok(S.matches(['’Hovot Halevavot', 'חובות הלבבות'], 'hovot'));
+    assert.ok(S.matches(['Néfech Ha’Haïm'], 'nefech hahaim'));
+    assert.ok(S.matches(['Messilat Yecharim', 'Ram’hal'], 'ramhal'));
+    assert.ok(S.matches(['תַּנְיָא'], 'תניא'));
+    assert.ok(S.matches(['Kitsour Choul’han Aroukh'], 'choulhan'));
+    assert.ok(S.matches(['Tanya'], '  '));
+    assert.ok(!S.matches(['Tanya', 'Admour Hazaken'], 'kouzari'));
+});

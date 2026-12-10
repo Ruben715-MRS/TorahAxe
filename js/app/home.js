@@ -33,8 +33,14 @@ const HOME_ENTRIES = {
     messiah: { he: 'משיח', fr: 'Machiah', desc: 'Qui est-il, comment le reconnaître, les étapes de sa venue, la résurrection des morts', kw: 'messie machiah mashiach moshiach messianique rambam melakhim gog magog elie eliyahou résurrection techiyat hametim monde à venir olam haba treize principes foi david temple rédemption guéoula', ex: { kind: 'dots', n: 5, q: 'Les étapes de sa venue' }, run: homeTool('messiah') },
     chemirat: { he: 'שמירת הלשון', fr: '\'Hafets \'Haïm', desc: 'Un extrait par jour : les lois de la médisance (lachon hara) et du colportage (rekhilouth), en hébreu et en français', kw: 'hafets haim chafetz haïm sefer séfer lachon hara lashon harah médisance rekhilouth rechilout colportage calomnie parole langue loi du jour extrait quotidien', ex: { kind: 'word', he: 'נְצֹר לְשׁוֹנְךָ מֵרָע', q: 'Un extrait par jour' }, exLive: () => (typeof chemTodayLabel === 'function' ? chemTodayLabel() : ''), run: homeTool('chemirat') },
     saved: { he: 'שָׁמוּר', fr: 'Textes sauvegardés', desc: 'Les versets, michnayot et passages du Talmud que vous avez gardés, avec vos notes', kw: 'sauvegardés sauvegarde favoris marque-page marque page signet passages versets enregistrés gardés notes mes textes', ex: { kind: 'word', he: 'שָׁמוּר', q: 'Vos passages préférés, avec vos notes' }, run: homeTool('saved') },
-    sefarim: { he: 'לימוד', fr: 'Livres d\'étude', desc: 'Tanya, Michné Torah, \'Hovot Halevavot, Messilat Yecharim… en hébreu, avec un plan d\'étude quotidien sur mesure', kw: 'livres étude tanya rambam michné torah mishneh hovot halevavot devoirs des coeurs messilat yecharim mesillat yesharim kitsour choulhan aroukh hinoukh kouzari orhot tsadikim chaaré techouva nefesh hahaim tomer devora plan quotidien siyoum étudier chaque jour', ex: { kind: 'word', he: 'תַּנְיָא', q: 'Un plan d\'étude chaque jour' }, run: homeTool('sefarim') },
-    library: { he: 'ספרים', fr: 'Bibliothèque', desc: 'Qui a écrit quoi, quand et où : Michna, Talmud, Midrach, Kabbale', kw: 'livres auteurs talmud midrach', ex: { kind: 'art', art: 'spines', q: 'Auteurs et livres' }, run: homeTool('library') },
+    // La Bibliothèque (js/app/sefarim.js) : trois rayons et « Tous les livres », en grandes cartes ; `shelf` : le rayon (js/sefarimCore.js), dont les dos de livres font le dessin.
+    sefarim: { he: 'ספרייה', fr: 'Bibliothèque', card: 'Tous les livres', desc: 'Tous les textes de TorahAxe, rangés par rayon : Tanakh, Michna, Talmud, Michné Torah, Tanya, Messilat Yecharim…', stat: 'Tous les textes, du Tanakh au Tanya, avec une recherche', kw: 'bibliothèque livres étude textes intégraux tanya rambam michné torah mishneh hovot halevavot devoirs des coeurs messilat yecharim mesillat yesharim kitsour choulhan aroukh hinoukh kouzari orhot tsadikim chaaré techouva nefesh hahaim tomer devora chemona perakim iggeret ramban', sec: 'hebreu', shelf: 'all', run: () => sefOpenShelf('all', 'screen-main') },
+    shelfHalakha: { he: 'הלכה', fr: 'Halakha', desc: 'Les livres de loi : le Michné Torah, le Kitsour Choul\'han Aroukh, le Séfer Ha\'Hinoukh', stat: 'Michné Torah, Kitsour Choul\'han Aroukh, \'Hinoukh', kw: 'halakha halakhah loi lois code michné torah mishneh torah rambam maïmonide kitsour choulhan aroukh shulchan aruch hinoukh chinuch mitsvot', sec: 'halakha', shelf: 'halakha', run: () => sefOpenShelf('halakha', 'screen-main') },
+    shelfMoussar: { he: 'מוסר', fr: 'Moussar', desc: 'Messilat Yecharim, \'Hovot Halevavot, Or\'hot Tsadikim, Chaaré Techouva, Tomer Dévora, Iguéret HaRamban, Pirké Avot', stat: 'Messilat Yecharim, \'Hovot Halevavot, Pirké Avot…', kw: 'moussar musar mussar éthique morale caractère middot messilat yecharim mesillat yesharim hovot halevavot orhot tsadikim chaaré techouva tomer dévora iguéret ramban pirké avot', sec: 'ordre', shelf: 'moussar', run: () => sefOpenShelf('moussar', 'screen-main') },
+    shelfPensee: { he: 'מחשבה וחסידות', fr: 'Pensée et Hassidout', desc: 'Le Tanya, le Néfech Ha\'Haïm, le Kouzari, les Chemona Perakim du Rambam', stat: 'Tanya, Néfech Ha\'Haïm, Kouzari, Chemona Perakim', kw: 'pensée juive philosophie hassidout hassidisme habad tanya nefesh hahaim kouzari kuzari chemona perakim emouna foi', sec: 'histoire', shelf: 'pensee', run: () => sefOpenShelf('pensee', 'screen-main') },
+    plans: { he: 'סדר לימוד', fr: 'Mes plans d\'étude', desc: 'Un livre en un an, un traité en un mois : choisissez un texte, votre rythme et vos jours d\'étude', kw: 'plan plans étude quotidien chaque jour siyoum rythme programme calendrier d étude', ex: { kind: 'bars', q: 'À votre rythme' }, exLive: () => homePlansCaption(), run: () => sefOpenShelf('plans', 'screen-main') },
+    tanyaToday: { he: 'תניא יומי', fr: 'Tanya du jour', desc: 'La leçon quotidienne du Tanya, selon le cycle annuel \'Habad', kw: 'tanya yomi leçon du jour habad chabad loubavitch hitvaadout quotidien', ex: { kind: 'word', he: 'תַּנְיָא', q: 'La leçon d\'aujourd\'hui' }, run: () => sefOpenTanya('screen-main') },
+    library: { he: 'מחברים', fr: 'Auteurs et œuvres', desc: 'Qui a écrit quoi, quand et où : Michna, Talmud, Midrach, Kabbale', kw: 'livres auteurs œuvres oeuvres qui a écrit dates talmud midrach bibliothèque juive', ex: { kind: 'art', art: 'spines', q: 'Auteurs et livres' }, run: homeTool('library') },
     kevarim: { he: 'קברים', fr: 'Tombeaux', desc: 'Les kevarim et hilloulot de 250 grands maîtres, sur un planisphère', kw: 'tombeau tombe kever kevarim hilloula tsadik tsadikim carte pèlerinage cimetière', ex: { kind: 'art', art: 'world', q: '250 maîtres' }, run: homeTool('kevarim') },
     letters: { he: 'אלף־בית', fr: 'Lire l\'hébreu', desc: 'Apprendre à lire pas à pas : l\'alphabet, les lettres qui se ressemblent, les voyelles, les premiers mots, l\'écriture Rachi', kw: 'rachi rashi écriture alphabet voyelles nekoudot nikoud kamats patah syllabes mots lettres alef bet lire lecture hébreu apprendre débutant néophyte débuter transcription prononciation lettres finales rachi écriture', ex: { kind: 'word', he: 'א ב ג', q: 'Alef, bet, guimel…' }, run: homeTool('letters') },
     lexicon: { he: 'עברית', fr: 'Hébreu', desc: '3 000 mots de la Bible, dans les deux sens, avec leur racine', kw: 'dictionnaire français hébreu vocabulaire racine', ex: { kind: 'word', he: 'מֶלֶךְ', q: 'roi · racine מ־ל־ך' }, run: homeTool('lexicon') },
@@ -84,9 +90,10 @@ const HOME_LAYOUT = {
     // illustrées ; « mini » : les cartes compactes à pictogramme.
     etude: [
         { banner: 'resume', title: 'Reprendre' },
-        { id: 'daily', title: 'Mes passages', as: 'games', ids: ['saved'], subs: () => ({ saved: typeof savedHomeDesc === 'function' ? savedHomeDesc() : HOME_ENTRIES.saved.desc }) },
         { id: 'textes', title: 'Les quatre textes', as: 'texts', ids: ['torahReader', 'tanakh', 'michna', 'talmud'] },
-        { id: 'halakha', title: 'Chaque jour', as: 'games', ids: ['sefarim', 'chemirat'] },
+        // La Bibliothèque : les rayons des livres (js/sefarimCore.js), et « Tous les livres ». Un livre de plus va dans un rayon, pas dans l'onglet.
+        { id: 'textes', title: 'Bibliothèque', as: 'texts', ids: ['shelfHalakha', 'shelfMoussar', 'shelfPensee', 'sefarim'] },
+        { id: 'daily', title: 'Mon étude', as: 'games', ids: ['plans', 'chemirat', 'tanyaToday', 'saved'], subs: () => ({ plans: homePlansDesc(), saved: typeof savedHomeDesc === 'function' ? savedHomeDesc() : HOME_ENTRIES.saved.desc }) },
         { id: 'hebreu', title: 'Langue des textes', as: 'games', ids: ['letters', 'lexicon', 'gemara', 'gematria'] },
         { id: 'halakha', title: 'Repères', as: 'games', ids: ['commandments', 'messiah', 'library', 'glossary'] }
     ],
@@ -580,18 +587,44 @@ function homeTextCards(entries) {
         const b = hButton('home-text', entry.run);
         b.dataset.sec = entry.sec || '';
         const art = hEl('span', 'home-text-art');
-        art.appendChild(homeArt(entry.art));
+        art.appendChild(entry.shelf ? homeSpines(entry.shelf) : homeArt(entry.art));
         b.appendChild(art);
         const he = hEl('span', 'he', entry.he);
         he.lang = 'he';
         he.dir = 'rtl';
         b.appendChild(he);
-        b.appendChild(hEl('span', 'fr', entry.fr));
+        b.appendChild(hEl('span', 'fr', entry.card || entry.fr));
         b.appendChild(hEl('span', 'sub', entry.stat || entry.desc));
         b.setAttribute('aria-label', entry.fr + ' : ' + entry.desc);
         box.appendChild(b);
     });
     return box;
+}
+
+// Le dessin d'un rayon de la Bibliothèque : les dos de ses livres, de leurs couleurs (js/app/sefarim.js), sur une planche.
+function homeSpines(shelf) {
+    const box = hEl('span', 'home-spines');
+    box.setAttribute('aria-hidden', 'true');
+    const colors = typeof sefShelfColors === 'function' ? sefShelfColors(shelf, 7) : [];
+    const heights = [92, 100, 84, 96, 88, 100, 90];
+    colors.forEach((c, i) => {
+        const spine = hEl('i');
+        spine.style.setProperty('--spine', c);
+        spine.style.height = heights[i % heights.length] + '%';
+        box.appendChild(spine);
+    });
+    return box;
+}
+
+// La carte « Mes plans d'étude » : ses plans en cours, ou ce qu'est un plan.
+function homePlansDesc() {
+    const list = typeof plansAll === 'function' ? plansAll() : [];
+    if (!list.length) return HOME_ENTRIES.plans.desc;
+    return (list.length > 1 ? list.length + ' plans en cours : ' : 'En cours : ') + list.map(p => p.title).filter(Boolean).join(', ');
+}
+function homePlansCaption() {
+    const n = typeof plansAll === 'function' ? plansAll().length : 0;
+    return n ? (n > 1 ? n + ' plans en cours' : '1 plan en cours') : '';
 }
 
 // --- Onglet « Explorer » : les lois et la pratique, en cartes compactes (un pictogramme, le nom, une ligne). ---
@@ -768,10 +801,10 @@ function homeBlueBanner(heText, fr, desc, go, onclick, ratio) {
     return b;
 }
 
-// « Reprendre » (Étude) : les lecteurs du Tikkoun, du Tanakh, de la Michna et du Talmud notent ce qu'on lit (homeStudyMark, à chaque passage affiché) ;
+// « Reprendre » (Étude) : les lecteurs du Tikkoun, du Tanakh, de la Michna, du Talmud et des livres de la Bibliothèque notent ce qu'on lit (homeStudyMark, à chaque passage affiché) ;
 // le bandeau y ramène. Rien de noté : il propose d'ouvrir le Tanakh.
 const HOME_STUDY_KEY = 'torahaxe_last_study';
-const HOME_STUDY_TOOLS = { torahReader: 'Tikkoun', tanakh: 'Tanakh', michna: 'Michna', talmud: 'Talmud' };
+const HOME_STUDY_TOOLS = { torahReader: 'Tikkoun', tanakh: 'Tanakh', michna: 'Michna', talmud: 'Talmud', sefarim: 'Bibliothèque' };
 function homeStudyMark(rec) {
     if (!rec || !HOME_STUDY_TOOLS[rec.tool] || !rec.title) return;
     const ratio = typeof rec.ratio === 'number' && isFinite(rec.ratio) ? Math.max(0, Math.min(1, rec.ratio)) : null;
@@ -796,6 +829,11 @@ function homeStudyResume(r) {
     }
     if (r.tool === 'michna' && typeof ref.id === 'string' && Number.isInteger(ref.chapter)) { michnaOpenAt(ref.id, ref.chapter, 0, 'screen-main'); return; }
     if (r.tool === 'talmud' && typeof ref.id === 'string' && typeof ref.label === 'string') { openTool('talmud', 'screen-main'); talmudOpenAt(ref.id, ref.label); return; }
+    if (r.tool === 'sefarim') {
+        if (typeof ref.book === 'string' && Number.isInteger(ref.part) && Number.isInteger(ref.chapter)) sefOpenChapter(ref.book, ref.part, ref.chapter, 'screen-main');
+        else sefOpenShelf('all', 'screen-main');
+        return;
+    }
     openTool(r.tool, 'screen-main');   // le Tikkoun reprend de lui-même à la position gardée
 }
 

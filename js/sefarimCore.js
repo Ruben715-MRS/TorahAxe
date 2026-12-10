@@ -115,5 +115,51 @@
     function indexOfPos(list, p) { for (var i = 0; i < list.length; i++) if (cmp(list[i], p) === 0) return i; return -1; }
     function pos3(a) { return { part: a[0], chapter: a[1], para: a[2] }; }
 
-    return { find: find, total: total, rankOf: rankOf, posOf: posOf, slices: slices, step: step, hebrewNumber: hebrewNumber, tanyaLesson: tanyaLesson };
+    // --- La Bibliothèque : les rayons -------------------------------------------------------------------------------------
+    // Chaque livre de data/sefarim/index.json est rangé dans un rayon (son identifiant). Les entrées « @… » sont les textes qui ont
+    // leur propre écran : les quatre textes (Tikkoun, Tanakh, Michna, Talmud) et Pirké Avot (dans la Michna). Un livre ajouté à
+    // l'index sans rayon n'est pas perdu : il va dans « Autres livres » (shelves). Les noms français sont dans ui/fr.json (sefarim.shelf_*).
+    var SHELVES = [
+        { id: 'textes', he: 'תורה שבכתב ושבעל פה', items: ['@torahReader', '@tanakh', '@michna', '@talmud'] },
+        { id: 'halakha', he: 'הלכה', items: ['rambam', 'kitsour', 'hinoukh'] },
+        { id: 'moussar', he: 'מוסר', items: ['messilat', 'hovot', 'orhot', 'chaare-techouva', 'tomer', 'iggeret-haramban', '@avot'] },
+        { id: 'pensee', he: 'מחשבה וחסידות', items: ['tanya', 'nefesh', 'kouzari', 'chemona-perakim'] }
+    ];
+    var LINKS = ['@torahReader', '@tanakh', '@michna', '@talmud', '@avot'];
+
+    // Les rayons à afficher : [{ id, he, items }], sans les livres absents de l'index, avec « autres » pour les livres sans rayon.
+    function shelves(index) {
+        var books = (index && index.books) || [];
+        var known = {};
+        books.forEach(function (b) { known[b.id] = true; });
+        var placed = {};
+        var out = SHELVES.map(function (s) {
+            var items = s.items.filter(function (id) { return LINKS.indexOf(id) >= 0 || known[id]; });
+            items.forEach(function (id) { placed[id] = true; });
+            return { id: s.id, he: s.he, items: items };
+        });
+        var rest = books.filter(function (b) { return !placed[b.id]; }).map(function (b) { return b.id; });
+        if (rest.length) out.push({ id: 'autres', he: 'ספרים', items: rest });
+        return out.filter(function (s) { return s.items.length; });
+    }
+
+    function shelfOf(id) {
+        for (var i = 0; i < SHELVES.length; i++) if (SHELVES[i].items.indexOf(id) >= 0) return SHELVES[i].id;
+        return null;
+    }
+
+    // La recherche de l'étagère : sans accents, sans apostrophes, sans majuscules, sur le nom, l'hébreu (sans voyelles), l'auteur et la description.
+    function fold(s) {
+        return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-֑ͯ-ׇ]/g, '').replace(/[’'ʼ‘`״׳"\-‑.,;:()]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+    function matches(fields, query) {
+        var q = fold(query);
+        if (!q) return true;
+        var hay = fold(fields.join(' '));
+        var hayTight = hay.replace(/ /g, '');
+        return q.split(' ').every(function (w) { return hay.indexOf(w) >= 0 || hayTight.indexOf(w) >= 0; });
+    }
+
+    return { find: find, total: total, rankOf: rankOf, posOf: posOf, slices: slices, step: step, hebrewNumber: hebrewNumber, tanyaLesson: tanyaLesson,
+        SHELVES: SHELVES, LINKS: LINKS, shelves: shelves, shelfOf: shelfOf, fold: fold, matches: matches };
 }));

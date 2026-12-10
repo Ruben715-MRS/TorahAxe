@@ -27,7 +27,7 @@ function toolClear(node) {
 }
 
 // --- Les onglets d'un écran ----------------------------------------------------------------------------
-// Un seul habillage pour tous les écrans : la bande segmentée de « Classer par » (Bibliothèque), qui occupe
+// Un seul habillage pour tous les écrans : la bande segmentée de « Classer par » (Auteurs et œuvres), qui occupe
 // toujours toute la largeur. 2 à 4 onglets tiennent sur une rangée (l'icône au-dessus du nom), 5 se rangent
 // en 3 + 2 et 6 en 3 + 3, sans trou à droite. Au-delà de TOOL_TABS_MAX, la bande céderait la place à un mur
 // de boutons : on passe au menu déroulant, comme pour les listes des Commandements.

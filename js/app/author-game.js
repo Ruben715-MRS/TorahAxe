@@ -1,7 +1,7 @@
 // =========================================================================
 // === « AUTEUR ET ŒUVRE » : LE JEU DE LA BIBLIOTHÈQUE (onglet « Jouer ») ===
 // =========================================================================
-// Les règles et le choix des œuvres sont dans js/authorGameCore.js (pur, testé) ; les œuvres, leurs auteurs, leurs dates et leur description viennent de la Bibliothèque
+// Les règles et le choix des œuvres sont dans js/authorGameCore.js (pur, testé) ; les œuvres, leurs auteurs, leurs dates et leur description viennent d'« Auteurs et œuvres » (js/app/library.js)
 // (js/libraryCore.js, déjà chargé). L'écran et son déroulé viennent de js/app/quiz-ui.js (préfixe `authgame`) : ici, la série jouée, la question selon son type (auteur demandé, livre
 // demandé, époque, le plus ancien) et la fiche qui rappelle l'œuvre. Pas de chrono, pas de répétition espacée. Tout ce qui vient des données passe par textContent.
 
@@ -56,7 +56,7 @@ function authgameRender() {
 
 // Le nom d'usage d'un auteur du jeu.
 const LibraryNames = { author: id => AuthorGameCore.AUTHORS[id].name };
-// L'auteur d'une œuvre : son nom d'usage s'il est dans le jeu, sinon le texte de la Bibliothèque (école, auteur discuté…).
+// L'auteur d'une œuvre : son nom d'usage s'il est dans le jeu, sinon le texte d'« Auteurs et œuvres » (école, auteur discuté…).
 const authgameWho = w => (AuthorGameCore.AUTHORS[w.authorId] ? LibraryNames.author(w.authorId) : w.author);
 
 // La fiche : la bonne réponse, puis l'œuvre (ce que c'est, quand, où).
