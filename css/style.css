@@ -19900,3 +19900,114 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .saved-tools-title { margin: 0 0 6px; font-size: 15px; }
 #saved-more { margin: 4px 0 8px; }
 #saved-more[hidden], #saved-empty[hidden], #saved-filters[hidden] { display: none; }
+
+/* « Ma progression » : les deux onglets (Siyoumim, Médailles et jeux). */
+.progress-summary { margin: 0; color: var(--muted-text); }
+.progress-tabs { margin: 0 0 4px; }
+.progress-next { display: flex; flex-direction: column; gap: 8px; width: 100%; text-align: start; font: inherit; color: var(--text-dark); cursor: pointer; margin-bottom: 8px; }
+.progress-next.is-first { background: #001a4b; border-color: #001a4b; color: #fff; }
+.progress-next.is-first .tool-small, .progress-next.is-first .he { color: #c9d4e8; }
+.progress-next.is-first .lexgame-bar { background: rgba(255, 255, 255, 0.2); }
+.progress-next.is-first .lexgame-bar i { background: #e8b931; }
+.progress-next-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.progress-next-head strong { font-size: 16px; }
+.progress-next-head .he { font-family: var(--home-heb, serif); font-size: 17px; color: var(--muted-text); }
+.progress-empty { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.progress-empty p { margin: 0; line-height: 1.45; }
+.progress-siyoum { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; margin-bottom: 8px; padding: 10px 14px; border: 1px solid #E6E3DC; border-radius: 14px; background: #FBFAF7; color: #1F2933; font: inherit; text-align: start; cursor: pointer; }
+.progress-siyoum-icon { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 48px; border: 1px solid #d9cfb4; border-radius: 6px; background: #fff; }
+.progress-siyoum-icon svg { width: 22px; height: 22px; fill: none; stroke: #8a6508; stroke-width: 1.6; stroke-linecap: round; }
+.progress-siyoum-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.progress-siyoum-text strong { font-family: Georgia, "Times New Roman", serif; font-size: 16px; }
+.progress-siyoum-text .tool-small { color: #5b6470; }
+.progress-siyoum-go { flex: none; font-size: 13px; font-weight: 700; color: #001a4b; }
+:root[data-theme="dark"] .progress-siyoum { background: #241f17; border-color: #4a4130; color: #f2ede2; }
+:root[data-theme="dark"] .progress-siyoum-text .tool-small { color: #b9b1a0; }
+:root[data-theme="dark"] .progress-siyoum-go { color: #e8c35a; }
+.progress-tally { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.progress-tally-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); }
+.progress-tally-cell strong { font-size: 22px; line-height: 1.1; }
+.progress-medals { padding: 4px 14px; }
+.progress-medal-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border-soft); }
+.progress-medal-row:last-child { border-bottom: 0; }
+.progress-medal-icon { flex: none; display: flex; }
+.progress-medal-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.progress-medal-text strong { font-size: 14px; }
+.progress-medal-text .tool-small { color: var(--muted-text); }
+.progress-medal-tier { flex: none; font-size: 12px; font-weight: 700; }
+.progress-medal-tier.is-or { color: #8a6508; }
+.progress-medal-tier.is-argent { color: #5d6670; }
+.progress-medal-tier.is-bronze { color: #8a4b1f; }
+:root[data-theme="dark"] .progress-medal-tier.is-or { color: #e8c35a; }
+:root[data-theme="dark"] .progress-medal-tier.is-argent { color: #c4cad3; }
+:root[data-theme="dark"] .progress-medal-tier.is-bronze { color: #e0a77a; }
+/* Les médailles dessinées (js/app/siyoum.js, siyoumMedalSvg). */
+.medal .medal-disc { stroke-width: 3; }
+.medal .medal-inner { fill: none; stroke-width: 1.5; }
+.medal .medal-tick { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.medal.is-or .medal-disc { fill: #d4a017; stroke: #8a6508; }
+.medal.is-or .medal-inner { stroke: #f3d77a; }
+.medal.is-argent .medal-disc { fill: #b9c0c8; stroke: #5d6670; }
+.medal.is-argent .medal-inner { stroke: #e4e8ec; }
+.medal.is-bronze .medal-disc { fill: #c07a45; stroke: #8a4b1f; }
+.medal.is-bronze .medal-inner { stroke: #e0a77a; }
+.medal.is-none .medal-disc { fill: none; stroke: var(--border-soft); stroke-dasharray: 4 3; }
+.medal.is-none .medal-inner { stroke: transparent; }
+/* La médaille d'un jeu, dans le coin de sa carte (onglet « Jouer »). */
+.home-game { position: relative; }
+.home-game-medal { position: absolute; top: -6px; right: -6px; display: flex; border-radius: 50%; background: var(--surface); padding: 2px; box-shadow: 0 1px 4px rgba(0, 26, 75, 0.18); pointer-events: none; }
+/* L'écran du diplôme de siyoum. */
+.siyoum-body { display: flex; flex-direction: column; gap: 14px; padding-bottom: 32px; }
+.siyoum-mazal { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 14px; background: #001a4b; color: #fff; text-align: center; }
+.siyoum-mazal strong { font-size: 20px; }
+.siyoum-mazal span { color: #c9d4e8; font-size: 14px; }
+.siyoum-diploma { padding: 10px; border-radius: 8px; background: #FBFAF7; box-shadow: 0 12px 34px rgba(0, 26, 75, 0.18); color: #1F2933; }
+.siyoum-frame { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 26px 18px; border: 1.5px solid #b08a2e; outline: 0.75px solid #d9c48e; outline-offset: -7px; border-radius: 3px; text-align: center; }
+.siyoum-frame p, .siyoum-frame h3 { margin: 0; }
+.siyoum-word { font-family: var(--home-heb, serif); font-size: 44px; font-weight: 700; line-height: 1; color: #001a4b; }
+.siyoum-rule { display: block; width: 140px; height: 1px; background: #b08a2e; }
+.siyoum-name { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 22px; }
+.siyoum-lead { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #66717D; }
+.siyoum-title { font-family: Georgia, "Times New Roman", serif; font-size: 28px; line-height: 1.2; color: #001a4b; }
+.siyoum-he { font-family: var(--home-heb, serif); font-size: 22px; color: #001a4b; }
+.siyoum-detail { font-size: 14px; line-height: 1.45; color: #3d4a5c; }
+.siyoum-foot { font-size: 12px; color: #66717D; }
+.siyoum-field { display: flex; flex-direction: column; gap: 4px; }
+.siyoum-muted { color: var(--muted-text); }
+.siyoum-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.siyoum-actions .btn { min-height: 48px; margin: 0; }
+.siyoum-msg { margin: -6px 0 0; min-height: 1em; }
+.siyoum-hadran { border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); padding: 12px 14px; }
+.siyoum-hadran summary { min-height: 32px; font-weight: 700; cursor: pointer; }
+.siyoum-hadran p { margin: 8px 0 0; line-height: 1.55; }
+.progress-next .lexgame-bar { display: block; }
+.progress-medal-more { margin: 0; padding: 10px 0; color: var(--muted-text); }
+.progress-siyoum-current .home-section-title, .progress-siyoum-list .home-section-title { margin-bottom: 8px; }
+/* Le Kaddich et le déroulement du siyoum ; le Hadran et le Kaddich sont présentés comme dans le Siddour (.sd-qed, .sd-chip). */
+.siyoum-steps-list { margin: 8px 0 0; padding-inline-start: 22px; line-height: 1.5; }
+.siyoum-steps-list li { margin-bottom: 6px; }
+.sk-toggle { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 6px; font-size: 14px; cursor: pointer; }
+.sk-toggle input { width: 18px; height: 18px; margin: 0; accent-color: #001a4b; }
+.sk-block { margin: 4px -6px 0; padding: 2px 12px 12px; border-radius: 12px; background: color-mix(in srgb, var(--muted-text) 12%, var(--bg-color)); }
+.sk-tag { display: flex; align-items: center; gap: 8px; margin: 10px 0 2px; }
+.sk-tag-name { font-size: 13px; font-weight: 700; }
+.sk-part { display: flex; align-items: center; gap: 8px; margin: 18px 0 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-text); }
+.sk-part::after { content: ""; flex: 1; height: 1px; background: color-mix(in srgb, var(--muted-text) 30%, transparent); }
+.sk-part-n { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); color: var(--text-dark); font-size: 11px; letter-spacing: 0; }
+.sk-line { padding: 7px 0; }
+.sk-line + .sk-line { border-top: 1px solid color-mix(in srgb, var(--muted-text) 14%, transparent); }
+.sk-he { margin: 0; font-family: 'HX Frank', 'HX Torah', 'Times New Roman', serif; font-size: 22px; line-height: 1.6; text-align: right; color: var(--text-dark); }
+.sk-he strong { font-weight: 700; font-synthesis: none; }
+.sk-resp { display: inline-block; margin-inline-start: 2px; padding: 0 7px; border-radius: 99px; background: var(--surface); font-size: 0.62em; line-height: 1.7; color: var(--muted-text); vertical-align: middle; white-space: nowrap; }
+.sk-tr { margin: 2px 0 0; font-size: 14px; line-height: 1.45; font-style: italic; color: var(--muted-text); }
+.sk-resp-tr { font-style: normal; font-weight: 600; }
+.sk-block.no-tr .sk-tr { display: none; }
+.sk-line.is-all { margin: 6px 0; padding: 8px 10px; border: 0; border-radius: 10px; background: var(--surface); }
+.sk-line.is-all + .sk-line { border-top: 0; }
+.sk-line.is-optional .sk-he { color: var(--muted-text); }
+.sk-who { display: block; margin-bottom: 2px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-text); }
+.sk-fr { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--muted-text) 30%, transparent); font-size: 15px; line-height: 1.55; }
+/* Sans la phonétique : le texte suivi du Siddour, sans filets entre les lignes. */
+.sk-block.no-tr .sk-line { padding: 2px 0; }
+.sk-block.no-tr .sk-line + .sk-line { border-top: 0; }
+.sk-block.no-tr .sk-line.is-all, .sk-block.no-tr .sk-line.is-optional { margin: 6px 0; }

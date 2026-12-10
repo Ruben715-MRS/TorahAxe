@@ -369,3 +369,18 @@ test('chemin : « revoir ce qu’on a vu » (la leçon de fin de niveau)', () =>
     assert.deepStrictEqual(boss.seen, []);
     assert.strictEqual(P.recapOf('nimporte-1', null, true), null);
 });
+
+test('worldMedal : rien avant le boss, bronze, argent à 80 % des étoiles, or avec toutes', () => {
+    const w = P.findWorld('fondations');
+    const levels = P.levelsOf(w);
+    let prog = P.normalizeProgress(null);
+    assert.strictEqual(P.worldMedal(w, prog), null);
+    levels.forEach(l => { prog = P.recordResult(prog, l.id, 1, 10); });
+    assert.strictEqual(P.worldMedal(w, prog), 'bronze');
+    levels.forEach(l => { prog = P.recordResult(prog, l.id, 3, 10); });
+    assert.strictEqual(P.worldMedal(w, prog), 'or');
+    let some = P.normalizeProgress(null);
+    levels.forEach((l, i) => { some = P.recordResult(some, l.id, i === 0 ? 1 : 3, 10); });
+    const ratio = P.worldStars(w, some) / P.worldMaxStars(w);
+    assert.strictEqual(P.worldMedal(w, some), ratio >= 0.8 ? 'argent' : 'bronze');
+});

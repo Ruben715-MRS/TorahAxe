@@ -67,7 +67,8 @@ function plansOtherSources() {
     });
 }
 
-// Ce qu'il faut savoir d'un texte pour le découper et l'ouvrir : { title, total, unit (clé de traduction), where(rang), open(from, to, plan) }.
+// Ce qu'il faut savoir d'un texte pour le découper et l'ouvrir : { title, name et he (le nom seul, en français et en hébreu, pour le diplôme du siyoum),
+// total, unit (clé de traduction), where(rang), open(from, to, plan) }.
 const plansSources = {};
 function plansSource(src) {
     const key = src.kind + ':' + src.id;
@@ -77,7 +78,7 @@ function plansSource(src) {
         p = sefLoadIndex().then(index => {
             const book = index && SefarimCore.find(index, src.id);
             if (!book) return null;
-            return { title: book.fr, total: SefarimCore.total(book), unit: 'para',
+            return { title: book.fr, name: book.fr, he: book.he || '', total: SefarimCore.total(book), unit: 'para',
                 where: rank => { const pos = SefarimCore.posOf(book, rank); return sefWhere(book, pos.part, pos.chapter, pos.para); },
                 range: (from, to) => sefRange(book, from, to),
                 open: (from, to, plan) => sefOpenRange(book.id, from, to, plan.title, plan.id) };
@@ -86,7 +87,7 @@ function plansSource(src) {
         p = Promise.all([plansFetch('data/tanakh/index.json'), plansFetch('data/tanakh/' + src.id + '.json')]).then(([index, data]) => {
             const b = index && index.books.find(x => x.id === src.id);
             if (!b || !data || !Array.isArray(data.chapters)) return null;
-            return { title: b.fr, total: data.chapters.length, unit: 'chapter',
+            return { title: b.fr, name: b.fr, he: b.he || '', total: data.chapters.length, unit: 'chapter',
                 where: rank => t('plans.where_chapter', { n: rank + 1 }),
                 open: from => tanakhOpenAt(src.id, from) };
         });
@@ -96,7 +97,7 @@ function plansSource(src) {
             if (!tr || !data || !Array.isArray(data.chapters)) return null;
             const counts = data.chapters.map(c => c.length);
             const at = rank => { let n = rank; for (let c = 0; c < counts.length; c++) { if (n < counts[c]) return { c: c, m: n }; n -= counts[c]; } return { c: counts.length - 1, m: counts[counts.length - 1] - 1 }; };
-            return { title: t('plans.michna_title', { name: tr.fr }), total: counts.reduce((a, b) => a + b, 0), unit: 'mishna',
+            return { title: t('plans.michna_title', { name: tr.fr }), name: tr.fr, he: tr.he || '', total: counts.reduce((a, b) => a + b, 0), unit: 'mishna',
                 where: rank => { const x = at(rank); return t('plans.where_mishna', { c: x.c + 1, m: x.m + 1 }); },
                 open: from => { const x = at(from); michnaOpenAt(src.id, x.c + 1, x.m + 1, 'screen-main'); } };
         });
@@ -104,7 +105,7 @@ function plansSource(src) {
         p = plansFetch('data/talmud/index.json').then(index => {
             const tr = index && [].concat(...index.sedarim.map(s => s.tractates)).find(x => x.id === src.id);
             if (!tr) return null;
-            return { title: t('plans.talmud_title', { name: tr.fr }), total: tr.amudim, unit: 'amud',
+            return { title: t('plans.talmud_title', { name: tr.fr }), name: tr.fr, he: tr.he || '', total: tr.amudim, unit: 'amud',
                 where: rank => TalmudCore.amoudLabel(tr.start, rank),
                 open: from => { openTool('talmud', 'screen-main'); talmudOpenAt(src.id, TalmudCore.amoudLabel(tr.start, from)); } };
         });
@@ -150,16 +151,28 @@ function plansStatusText(row) {
     const bits = [t('plans.progress', { pct: pct })];
     if (td.late) bits.push(t('plans.late'));
     else if (td.behindDays > 0) bits.push(td.behindDays === 1 ? t('plans.behind_one') : t('plans.behind_many', { n: td.behindDays }));
-    if (!td.finished) bits.push(t('plans.siyoum_short', { date: plansDate(PlanCore.siyoum(row.plan, plansIsYomTov)) }));
+    if (!td.finished) bits.push(plansSiyoumText(row.plan));
     return bits.join(' · ');
 }
+// « siyoum dans 36 jours (mardi 3 février 2027) » : le compte à rebours quand le siyoum approche (trois mois), la date seule sinon.
+function plansSiyoumText(plan) {
+    const day = PlanCore.siyoum(plan, plansIsYomTov);
+    const left = day - plansFixedToday();
+    const date = plansDate(day);
+    if (left === 0) return t('plans.siyoum_today');
+    if (left === 1) return t('plans.siyoum_tomorrow', { date: date });
+    if (left > 1 && left <= 90) return t('plans.siyoum_in', { n: left, date: date });
+    return t('plans.siyoum_short', { date: date });
+}
 
+// Marque (ou démarque) la part du jour. La dernière part marquée fait le siyoum : il est inscrit (js/app/siyoum.js) et son diplôme s'ouvre.
 function plansToggleDone(planId, fixed) {
     const plan = plansGet(planId);
     if (!plan) return;
     const td = PlanCore.today(plan, fixed, plansIsYomTov);
     const next = td.done ? PlanCore.unmark(plan, fixed) : PlanCore.markDone(plan, fixed, td.from, td.to);
     plansPut(next);
+    if (typeof siyoumAfterMark === 'function') siyoumAfterMark(plan, next, fixed);
     if (typeof homeRefresh === 'function') homeRefresh();
 }
 
@@ -202,6 +215,8 @@ function plansCard(row, fixed, redraw) {
     if (has || td.done) {
         actions.appendChild(sefButton('btn btn-secondary' + (td.done ? ' is-done' : ''), td.done ? t('plans.done') : t('plans.mark'), () => { plansToggleDone(row.plan.id, fixed); redraw(); }));
     }
+    // Le plan achevé : son diplôme (le siyoum reste inscrit même si le plan est supprimé ensuite).
+    if (td.finished && typeof openSiyoumOfPlan === 'function') actions.appendChild(sefButton('btn', t('siyoum.see_diploma'), () => openSiyoumOfPlan(row.plan.id)));
     actions.appendChild(sefButton('btn btn-secondary plan-delete', t('plans.delete'), () => {
         if (window.confirm(t('plans.delete_confirm', { title: row.plan.title }))) { plansRemove(row.plan.id); redraw(); if (typeof homeRefresh === 'function') homeRefresh(); }
     }));

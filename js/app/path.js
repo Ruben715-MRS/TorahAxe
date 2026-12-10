@@ -561,7 +561,10 @@ function pathFinish() {
     const firstClear = sum.won && PathCore.starsOf(before, run.levelId) === 0;
     const after = PathCore.recordResult(before, run.levelId, sum.stars, sum.score);
     pathSave(after);
-    const gain = typeof progressRecord === 'function' ? progressRecord('path', sum.score, sum.max) : '';
+    const gainParts = [typeof progressRecord === 'function' ? progressRecord('path', sum.score, sum.max) : ''];
+    // La médaille du monde (ou de l'île) : gagnée au boss, puis argent et or avec les étoiles.
+    if (typeof progressWorldMedalText === 'function' && !Clock.isOn()) gainParts.push(progressWorldMedalText(located.world, before, after));
+    const gain = gainParts.filter(Boolean).join(' · ');
     pathSetView('over');
     document.getElementById('path-over-stars').textContent = pathStarsText(sum.stars);
     document.getElementById('path-over-stars').setAttribute('aria-label', t('path.over_stars_aria', { stars: sum.stars }));

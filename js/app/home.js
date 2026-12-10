@@ -64,7 +64,7 @@ const HOME_ENTRIES = {
     periods: { he: 'זמנים', fr: 'Périodes', desc: 'Chabbat, fêtes, Omer, Trois Semaines, jeûnes : ce qui est interdit, permis ou obligatoire, selon votre rite', kw: 'chabbat chabbath shabbat roch hodech rosh chodesh pessah pessah souccot chavouot hanouka pourim roch hachana kippour omer ben hametsarim trois semaines tamouz av tisha tichabav jeune interdit permis deuil coutumes musique coiffure cheveux barbe mariage viande vin hamets kitniyot rite', ico: 'periods', short: 'Interdit, permis, obligatoire', run: homeTool('periods') },
     measures: { he: 'מידות', fr: 'Mesures', desc: 'Poids, volumes, distances et monnaies de la Bible', kw: 'coudée poids volumes monnaies chékel', ico: 'measures', short: 'Poids, volumes, monnaies', run: homeTool('measures') },
     personalDates: { he: 'תאריכים', fr: 'Dates personnelles', desc: 'Hazkara, anniversaires hébraïques, bar et bat-mitsva, avec rappels', kw: 'hazkara azkara yahrzeit yartzeit yahrtzeit anniversaire décès naissance bar mitsva bat mitsva date hébraïque rappel notification', ico: 'dates', short: 'Hazkara, anniversaires', run: () => openDates('screen-main') },
-    progress: { he: 'התקדמות', fr: 'Ma progression', desc: 'Série de jours, niveaux par domaine et badges', kw: 'progression série jours niveaux badges statistiques succès', ex: { kind: 'bars', q: 'Série · niveaux · badges' }, run: () => openProgress('screen-main') },
+    progress: { he: 'התקדמות', fr: 'Ma progression', desc: 'Siyoumim, médailles, série, niveaux et badges', kw: 'progression série jours niveaux badges statistiques succès siyoum siyoumim diplôme médailles récompenses maîtrise hadran', ex: { kind: 'bars', q: 'Siyoumim · médailles' }, run: () => openProgress('screen-main') },
     frCivile: { he: 'דורות', fr: 'Peuple juif, années civiles', desc: 'Placez les événements sur la frise, en années civiles', kw: 'frise histoire chronologie', ex: { kind: 'timeline', years: ['70', '1492', '1948'] }, run: () => playFriseTheme('thm_histoire_juive_civile') },
     frHebraique: { he: 'דורות', fr: 'Peuple juif, années hébraïques', desc: 'Les mêmes événements, datés selon le calendrier hébraïque', kw: 'frise histoire chronologie', ex: { kind: 'timeline', years: ['3830', '5252', '5708'] }, run: () => playFriseTheme('thm_histoire_juive_hebraique') },
     frHassidisme: { he: 'חסידים', fr: 'Histoire du hassidisme', desc: 'Du Baal Chem Tov à nos jours : maîtres, dynasties, grandes dates', kw: 'frise hassidisme chronologie', ex: { kind: 'timeline', years: ['1760', '1772', '1812'] }, run: () => playFriseTheme('thm_histoire_hassidisme') },
@@ -467,6 +467,9 @@ function homeGameCards(entries, subs, sectionId) {
         b.appendChild(text);
         // `exLive` : la légende de la vignette change avec le jour (par exemple « Jour 88 sur 144 »), sinon celle du catalogue.
         if (entry.ex) b.appendChild(homeGameExample(entry.exLive ? Object.assign({}, entry.ex, { q: entry.exLive() || entry.ex.q }) : entry.ex));
+        // La médaille de maîtrise du jeu (bronze, argent, or : js/app/progress.js), dans le coin de sa carte.
+        const medal = typeof progressGameMedal === 'function' ? progressGameMedal(entry.id) : null;
+        if (medal) b.appendChild(medal);
         box.appendChild(b);
     });
     return box;

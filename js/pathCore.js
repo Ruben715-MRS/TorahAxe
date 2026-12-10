@@ -439,6 +439,14 @@
         var levels = levelsOf(world);
         return levels.length > 0 && starsOf(progress, levels[levels.length - 1].id) > 0;
     }
+    // La médaille d'un monde (ou d'une île) : null tant que son dernier niveau (le boss) n'est pas réussi ; 'bronze' une fois réussi,
+    // 'argent' avec 80 % de ses étoiles, 'or' avec toutes. Elle ne se perd pas : on garde toujours les meilleures étoiles.
+    function worldMedal(world, progress) {
+        if (!isPlayable(world) || !worldDone(world, progress)) return null;
+        var stars = worldStars(world, progress), max = worldMaxStars(world);
+        if (stars >= max) return 'or';
+        return stars >= 0.8 * max ? 'argent' : 'bronze';
+    }
     function levelsCleared(world, progress) {
         return levelsOf(world).filter(function (l) { return !l.boss && starsOf(progress, l.id) > 0; }).length;
     }
@@ -690,7 +698,7 @@
         ARCS: ARCS, WORLDS: WORLDS, ISLANDS: ISLANDS,
         findWorld: findWorld, mainWorlds: mainWorlds, islandsOf: islandsOf, isPlayable: isPlayable, levelsOf: levelsOf, levelTitles: levelTitles, findLevel: findLevel, worldsWithIslands: worldsWithIslands, nextInWorld: nextInWorld,
         normalizeProgress: normalizeProgress, starsOf: starsOf, starsFor: starsFor, recordResult: recordResult, skipWorld: skipWorld,
-        worldStars: worldStars, worldMaxStars: worldMaxStars, worldDone: worldDone, levelsCleared: levelsCleared,
+        worldStars: worldStars, worldMaxStars: worldMaxStars, worldDone: worldDone, worldMedal: worldMedal, levelsCleared: levelsCleared,
         isWorldUnlocked: isWorldUnlocked, isUnlocked: isUnlocked, nextTarget: nextTarget, focusTarget: focusTarget, totalStars: totalStars, totalMaxStars: totalMaxStars,
         seasonOf: seasonOf, shuffle: shuffle, fromLesson: fromLesson, buildQuestions: buildQuestions,
         createRun: createRun, current: current, answerChoice: answerChoice, answerOrder: answerOrder, next: next, summary: summary, earnedFiches: earnedFiches
