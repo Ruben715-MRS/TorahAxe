@@ -126,6 +126,7 @@ const HOME_LAYOUT = {
 const HOME_ICONS = {
     hanouka: '<path d="M12 3v18M8 22h8M2 7v4c0 5 20 5 20 0V7M4.5 7v4c0 3.5 15 3.5 15 0V7M7 7v4c0 2 10 2 10 0V7M9.5 7v4c0 .7 5 .7 5 0V7"/>',
     search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/>',
+    star: '<path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z"/>',
     language: '<path d="M3 5h12M9 3v2M5 5c0 5 4 9 9 11M13 5c0 5-4 9-9 11M14 21l4-10 4 10M15.5 18h5"/>',
     settings: '<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -172,7 +173,6 @@ const HOME_TABS = [
 ];
 
 let homeTab = 'today';
-let homeQuery = '';
 const homeScroll = {};
 // Garder les volets ouverts lors des mises à jour de la date, des données ou de l'heure.
 const homeDisclosures = {};
@@ -279,7 +279,6 @@ function homeSelectTab(id) {
     const pane = document.getElementById('home-pane');
     if (pane) homeScroll[homeTab] = pane.scrollTop;
     homeTab = id;
-    homeQuery = '';
     homeRender(true);
 }
 
@@ -288,8 +287,6 @@ function homeRender(keepScroll) {
     const content = document.getElementById('home-content');
     if (!pane || !content) return;
     const top = keepScroll ? (pane.scrollTop || homeScroll[homeTab] || 0) : 0;
-    // la recherche garde le focus pendant la frappe : on ne reconstruit pas le champ
-    const typing = document.activeElement && document.activeElement.id === 'home-search-input';
     toolClear(content);
     content.classList.toggle('is-today', homeTab === 'today');
     pane.classList.toggle('is-today', homeTab === 'today');
@@ -298,10 +295,9 @@ function homeRender(keepScroll) {
         if (b) b.setAttribute('aria-selected', tab.id === homeTab ? 'true' : 'false');
     });
     pane.setAttribute('aria-labelledby', 'home-tab-' + homeTab);
-    if (homeTab === 'today') { homeRenderToday(content); homeArrangeToday(content); }
+    if (homeTab === 'today') { homeRenderToday(content); homeArrangeToday(content); homeFitTitle(content); }
     else homeRenderBrowse(content);
     pane.scrollTop = top;
-    if (typing) { const input = document.getElementById('home-search-input'); if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); } }
 }
 
 // « Aujourd'hui » sur iPad : les blocs, une fois construits, sont rangés en colonnes selon leur rôle (sur iPhone, rien ne bouge).
@@ -341,6 +337,20 @@ function homeArrangeToday(content) {
     content.appendChild(cols);
 }
 
+// La date hébraïque d'Aujourd'hui sur une seule ligne, à côté des trois boutons ronds : un mois long (« 29 'Hechvan 5787 ») sur un iPhone étroit
+// la ferait passer à la ligne ; on la resserre alors un peu, jusqu'à 20 px au plus petit (en dessous, deux lignes valent mieux qu'un texte minuscule).
+function homeFitTitle(content) {
+    const title = content.querySelector('.home-title');
+    if (!title) return;
+    title.style.fontSize = '';
+    let size = parseFloat(getComputedStyle(title).fontSize);
+    const line = () => parseFloat(getComputedStyle(title).lineHeight) || size * 1.15;
+    while (size > 20 && title.getBoundingClientRect().height > line() * 1.5) {
+        size -= 0.5;
+        title.style.fontSize = size + 'px';
+    }
+}
+
 // --- En-tête et briques communes ---------------------------------------------------------------------------------------------------------
 function homeHeader(content, title, kicker, night) {
     const head = hEl('header', 'home-header');
@@ -354,15 +364,19 @@ function homeHeader(content, title, kicker, night) {
     }
     head.appendChild(text);
     const actions = hEl('div', 'home-header-actions');
-    // La loupe : la recherche globale (prières, outils, chronologie, glossaire). Étude et Explorer ont déjà leur barre de recherche.
-    if (homeTab === 'today' || homeTab === 'jouer') {
-        const loupe = hButton('home-search-btn', () => openGlobalSearch());
-        loupe.id = 'home-search-btn';
-        loupe.appendChild(homeIcon('search'));
-        loupe.setAttribute('aria-label', 'Rechercher');
-        loupe.setAttribute('aria-haspopup', 'dialog');
-        actions.appendChild(loupe);
-    }
+    // Les trois boutons ronds, les mêmes en haut des quatre onglets : l'étoile (Mes raccourcis, js/app/shortcuts.js), la loupe (la recherche globale :
+    // prières, outils, chronologie, glossaire), les réglages.
+    const star = hButton('home-search-btn home-star-btn', () => openTool('shortcuts', 'screen-main'));
+    star.id = 'home-star-btn';
+    star.appendChild(homeIcon('star'));
+    star.setAttribute('aria-label', t('shortcuts.star_aria'));
+    actions.appendChild(star);
+    const loupe = hButton('home-search-btn', () => openGlobalSearch());
+    loupe.id = 'home-search-btn';
+    loupe.appendChild(homeIcon('search'));
+    loupe.setAttribute('aria-label', 'Rechercher');
+    loupe.setAttribute('aria-haspopup', 'dialog');
+    actions.appendChild(loupe);
     const gear = hButton('settings-btn', () => openSettings());
     gear.appendChild(homeIcon('settings'));
     gear.setAttribute('aria-label', 'Réglages');
@@ -371,8 +385,14 @@ function homeHeader(content, title, kicker, night) {
     content.appendChild(head);
 }
 
+// Une carte d'une rubrique du catalogue : l'appui long propose de l'ajouter à « Mes raccourcis » (js/app/shortcuts.js).
+function homeMarkEntry(card, entry) {
+    if (entry && entry.id && HOME_ENTRIES[entry.id]) card.dataset.entry = entry.id;
+}
+
 function homeTile(entry, cls, sub) {
     const b = hButton('home-tile' + (cls ? ' ' + cls : ''), entry.run);
+    homeMarkEntry(b, entry);
     const he = hEl('span', 'he', entry.he);
     he.lang = 'he'; he.dir = 'rtl';
     b.appendChild(he);
@@ -386,6 +406,7 @@ function homeRows(entries, subs) {
     const box = hEl('div', 'home-rows');
     entries.forEach(entry => {
         const b = hButton('home-row', entry.run);
+        homeMarkEntry(b, entry);
         const he = entry.icon ? homeIcon(entry.icon) : hEl('span', 'he', entry.he);
         if (!entry.icon) { he.lang = 'he'; he.dir = 'rtl'; }
         const text = hEl('span');
@@ -435,6 +456,7 @@ function homeGameCards(entries, subs, sectionId) {
     box.dataset.sec = sectionId || '';
     entries.forEach(entry => {
         const b = hButton('home-game', entry.run);
+        homeMarkEntry(b, entry);
         const he = hEl('span', 'he', entry.he);
         he.lang = 'he';
         he.dir = 'rtl';
@@ -588,6 +610,7 @@ function homeTextCards(entries) {
     const box = hEl('div', 'home-texts' + (entries.length === 3 ? ' is-three' : ''));
     entries.forEach(entry => {
         const b = hButton('home-text', entry.run);
+        homeMarkEntry(b, entry);
         b.dataset.sec = entry.sec || '';
         const art = hEl('span', 'home-text-art');
         art.appendChild(entry.shelf ? homeSpines(entry.shelf) : homeArt(entry.art));
@@ -636,6 +659,7 @@ function homeMiniCards(entries, sectionId) {
     box.dataset.sec = sectionId || '';
     entries.forEach(entry => {
         const b = hButton('home-mini', entry.run);
+        homeMarkEntry(b, entry);
         const ico = hEl('span', 'home-mini-ico');
         const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         svg.setAttribute('viewBox', '0 0 24 24');
@@ -656,6 +680,7 @@ function homeMiniCards(entries, sectionId) {
 // Le Chemin : un bandeau, avec la progression en étoiles et un bouton « Continuer » (toute la carte ouvre le Chemin).
 function homePathBanner(entry, subs) {
     const b = hButton('home-path-banner', entry.run);
+    homeMarkEntry(b, entry);
     const text = hEl('span', 'home-path-text');
     const he = hEl('span', 'he', entry.he);
     he.lang = 'he';
@@ -722,61 +747,10 @@ function homePromo(kind) {
 }
 
 // --- Étude, Explorer, Jouer ----------------------------------------------------------------------------------------------------------------
-function homeNormalize(s) {
-    return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/['’‑-]/g, ' ');
-}
-
-function homeSearchResults(query) {
-    return SearchCore.matchEntries(HOME_ENTRIES, query);
-}
-
-// Les résultats « Dans la chronologie » d'une recherche. `alone` : aucun outil ne correspond, donc « Aucun résultat » si la frise non plus.
-function homeChronoResults(query, holder, alone) {
-    const none = () => { if (alone) holder.appendChild(hEl('p', 'home-empty', 'Aucun résultat pour « ' + query.trim() + ' ».')); };
-    if (typeof chrLoadModel !== 'function' || typeof ChronologieCore === 'undefined') { none(); return; }
-    chrLoadModel().then(model => {
-        if (homeQuery !== query || !holder.isConnected) return;
-        const hits = ChronologieCore.search(model, query).slice(0, 8);
-        if (!hits.length) { none(); return; }
-        holder.appendChild(hEl('h2', 'home-section-title', t('tools.chronologie_in_search')));
-        const voies = {};
-        model.voies.forEach(v => { voies[v.id] = v.fr; });
-        holder.appendChild(homeRows(hits.map(x => ({
-            id: x.id, he: x.he || '⏳', fr: x.fr,
-            desc: ChronologieCore.dating(x, 'am') + ' · ' + ChronologieCore.dating(x, 'civil') + ' · ' + voies[x.voie],
-            run: () => openChronologie('screen-main', { item: x })
-        }))));
-    }).catch(() => none());
-}
-
+// Étude, Explorer, Jouer : l'en-tête (ses trois boutons ronds), puis les sections. La recherche est celle de la loupe, la même partout.
 function homeRenderBrowse(content) {
     const titles = { etude: 'Étude', explorer: 'Explorer', jouer: 'Jouer' };
     homeHeader(content, titles[homeTab]);
-    if (homeTab !== 'jouer') {
-        const wrap = hEl('div', 'search-bar-wrap home-search');
-        const bar = hEl('div', 'search-bar');
-        bar.appendChild(hEl('span', 'search-bar-icon', '🔍'));
-        const input = hEl('input', 'search-bar-input');
-        input.type = 'search';
-        input.id = 'home-search-input';
-        input.placeholder = 'Rechercher dans TorahAxe…';
-        input.autocomplete = 'off';
-        input.setAttribute('aria-label', 'Rechercher dans TorahAxe');
-        input.value = homeQuery;
-        input.oninput = () => { homeQuery = input.value; homeRender(); };
-        bar.appendChild(input);
-        wrap.appendChild(bar);
-        content.appendChild(wrap);
-    }
-    if (homeTab !== 'jouer' && homeQuery.trim()) {
-        const found = homeSearchResults(homeQuery);
-        if (found.length) content.appendChild(homeRows(found));
-        // Les éléments de la chronologie (rois, sages, événements…) : une fois la frise chargée, on les ajoute sous les outils.
-        const holder = hEl('div');
-        content.appendChild(holder);
-        homeChronoResults(homeQuery, holder, !found.length);
-        return;
-    }
     HOME_LAYOUT[homeTab].forEach(section => homeSection(content, section));
 }
 
@@ -814,7 +788,24 @@ function homeStudyMark(rec) {
     const ratio = typeof rec.ratio === 'number' && isFinite(rec.ratio) ? Math.max(0, Math.min(1, rec.ratio)) : null;
     try {
         localStorage.setItem(HOME_STUDY_KEY, JSON.stringify({ tool: rec.tool, title: String(rec.title), he: rec.he ? String(rec.he) : '', ratio: ratio, ref: rec.ref || null, at: Date.now() }));
+        // Et, outil par outil, où l'on en est : la tuile de ce texte dans « Mes raccourcis » le rappelle (« Lekh Lekha » sous le Tikkoun).
+        const byTool = homeStudyByTool();
+        byTool[rec.tool] = { title: String(rec.title), at: Date.now() };
+        localStorage.setItem(HOME_STUDY_BY_TOOL_KEY, JSON.stringify(byTool));
     } catch (e) { /* stockage indisponible : pas de « Reprendre » */ }
+}
+
+const HOME_STUDY_BY_TOOL_KEY = 'torahaxe_study_by_tool';
+function homeStudyByTool() {
+    try {
+        const v = JSON.parse(localStorage.getItem(HOME_STUDY_BY_TOOL_KEY) || 'null');
+        return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+    } catch (e) { return {}; }
+}
+// La dernière lecture d'un outil (« torahReader », « tanakh »…), ou null.
+function homeStudyOf(tool) {
+    const r = HOME_STUDY_TOOLS[tool] ? homeStudyByTool()[tool] : null;
+    return r && typeof r.title === 'string' && r.title ? r : null;
 }
 
 function homeStudyLast() {

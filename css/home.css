@@ -89,6 +89,9 @@ body > #screen-main {
     flex: none;
 }
 .home-header-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+/* Trois boutons ronds en haut de chaque onglet : sur un iPhone étroit, un peu moins d'écart entre eux (la date d'Aujourd'hui, elle, se resserre
+   d'elle-même si un mois long la ferait passer sur deux lignes : homeFitTitle, js/app/home.js). */
+@media (max-width: 380px) { .home-header-actions { gap: 6px; } }
 .home-search-btn {
     flex: none;
     width: 42px;
@@ -308,11 +311,6 @@ div.home-card:active { background: var(--surface); }
 .home-row .fr { display: block; font-size: 15px; font-weight: 600; }
 .home-row .desc { display: block; font-size: 12.5px; color: var(--muted-text); line-height: 1.35; }
 .home-row .chev { color: var(--muted-text); font-size: 18px; }
-
-/* --- Recherche --- */
-.home-search { margin: 0; max-width: none; }
-#screen-main .search-bar-wrap { margin: 0; }
-.home-empty { text-align: center; color: var(--muted-text); font-size: 14px; padding: 18px 8px; }
 
 /* --- Hilloulot (repris des Zmanim) --- */
 .home-content .zm-hil { margin: 0; }
@@ -969,3 +967,55 @@ div.home-card:active { background: var(--surface); }
 .home-plans { display: contents; }
 .sef-he-small { margin-left: 0.5em; display: inline-block; }
 .plan-siyoum-he { display: block; margin: 2px 0 0 1.4em; text-align: left; }
+
+/* === Mes raccourcis : la page de l'étoile (js/app/shortcuts.js) === */
+/* L'étoile est un bouton rond comme la loupe et les réglages : même couleur, même contour (le doré, dans l'app, veut dire « choisi »). */
+.sc-body { gap: 14px; }
+.sc-body .home-section-title { margin: 0; }
+.sc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 4px 0; }
+.sc-edit-btn { flex: none; min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border-soft); background: var(--surface); color: var(--text-dark); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+.sc-edit-btn:focus-visible, .sc-tile:focus-visible, .sc-move:focus-visible, .sc-toggle:focus-visible { outline: 2px solid var(--home-gold); outline-offset: 2px; }
+/* Les tuiles : le mot hébreu de la rubrique dans un carré de la couleur de sa section (la même que sa carte dans l'onglet), le nom dessous. */
+.sc-tiles, .sc-row { --gx: #2456a6; }
+.sc-tile[data-sec="siddour"] { --gx: #1d4e89; }
+.sc-tiles .sc-tile, .sc-row { --gx-ink: var(--gx); --gx-tint: color-mix(in srgb, var(--gx) 11%, var(--surface)); }
+:root[data-theme="dark"] :is(.sc-tiles .sc-tile, .sc-row) { --gx-ink: color-mix(in srgb, var(--gx) 45%, #fff); --gx-tint: color-mix(in srgb, var(--gx) 28%, var(--surface)); }
+.sc-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 12px; }
+@media (min-width: 700px) { .sc-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px 16px; } }
+@media (min-width: 1100px) { .sc-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.sc-tile { display: flex; flex-direction: column; align-items: center; gap: 7px; min-width: 0; padding: 0; border: 0; background: none; color: var(--text-dark); font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sc-ico { position: relative; box-sizing: border-box; width: 100%; max-width: 96px; aspect-ratio: 1; display: grid; place-items: center; padding: 6px; border-radius: 26px; border: 1px solid color-mix(in srgb, var(--gx) 35%, transparent); background: var(--gx-tint); color: var(--gx-ink); box-shadow: var(--card-shadow); font-family: var(--home-heb); font-size: 25px; font-weight: 700; line-height: 1.05; text-align: center; }
+.sc-ico.is-long { font-size: 18px; }
+.sc-tile:active .sc-ico { transform: scale(0.96); }
+.sc-tile > .fr { max-width: 100%; font-size: 13.5px; font-weight: 700; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
+.sc-tile > .sub { max-width: 100%; margin-top: -4px; font-size: 11.5px; line-height: 1.2; color: var(--muted-text); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-tile.is-add .sc-ico { border: 1.5px dashed var(--border-soft); background: transparent; box-shadow: none; color: var(--muted-text); }
+.sc-ico svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sc-plus { position: absolute; top: -6px; right: -6px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--home-gold); color: #1a1300; font: 800 16px/1 system-ui, sans-serif; }
+.sc-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 24px 18px 20px; border: 1.5px dashed var(--border-soft); border-radius: 20px; text-align: center; }
+.sc-empty b { font-size: 16px; color: var(--text-dark); }
+.sc-empty p { margin: 0; max-width: 340px; font-size: 13.5px; line-height: 1.45; color: var(--muted-text); }
+.sc-empty-star { width: 60px; height: 60px; display: grid; place-items: center; border-radius: 18px; background: var(--selected-tint); color: var(--text-dark); }
+.sc-empty-star svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.sc-prayers { display: flex; flex-direction: column; gap: 14px; margin-top: 10px; }
+.sc-note { margin: 0 4px; font-size: 13.5px; line-height: 1.45; color: var(--muted-text); }
+.sc-tip { margin: 18px 8px 0; font-size: 12.5px; line-height: 1.45; color: var(--muted-text); text-align: center; }
+/* La feuille « Modifier » : les raccourcis (monter, descendre, retirer), puis toutes les rubriques des onglets. */
+.sc-edit-body { display: flex; flex-direction: column; }
+.sc-group { display: flex; align-items: baseline; justify-content: space-between; margin: 14px 2px 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-text); }
+.sc-group:first-child { margin-top: 2px; }
+.sc-group small { font-size: 12px; letter-spacing: 0; text-transform: none; font-weight: 600; }
+.sc-search { margin: 4px 0 2px; max-width: none; }
+.sc-tab { margin: 14px 2px 2px; font-size: 14px; font-weight: 800; color: var(--text-dark); }
+.sc-row { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 6px 2px; border-bottom: 1px solid var(--border-soft); }
+.sc-row .sc-ico { flex: none; width: 42px; max-width: 42px; padding: 2px; border-radius: 12px; box-shadow: none; font-size: 14px; }
+.sc-row .sc-ico.is-long { font-size: 11px; }
+.sc-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.sc-row-text b { font-size: 15px; font-weight: 600; color: var(--text-dark); }
+.sc-row-text small { font-size: 12px; color: var(--muted-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-move, .sc-toggle { flex: none; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--border-soft); background: transparent; color: var(--text-dark); cursor: pointer; }
+.sc-move:disabled { opacity: 0.3; cursor: default; }
+.sc-toggle.is-on { border-color: var(--home-gold); background: var(--home-gold); color: #1a1300; }
+.sc-move svg, .sc-toggle svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+/* L'appui long : les cartes ne déclenchent ni la sélection du texte ni le menu du système. */
+#home-content [data-entry] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }

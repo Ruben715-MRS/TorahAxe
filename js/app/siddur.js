@@ -758,10 +758,15 @@ function sdOpenZemirot(tab, current) {
     });
 }
 
+// Depuis « Mes raccourcis » (l'étoile, js/app/shortcuts.js) : le Siddour s'ouvre directement sur le choix des prières épinglées (« Prières épinglées »,
+// le même nom des deux côtés).
+let sdPinsOnOpen = false;
+function sdOpenPinsOnOpen() { sdPinsOnOpen = true; }
+
 function sdOpenPins() {
     const draw = (body) => {
         toolClear(body);
-        body.appendChild(sdEl('p', 'sd-sheet-note', 'Choisissez jusqu\'à ' + SD_MAX_PINS + ' textes à retrouver en un toucher sur l\'accueil.'));
+        body.appendChild(sdEl('p', 'sd-sheet-note', 'Choisissez jusqu\'à ' + SD_MAX_PINS + ' textes à retrouver en un toucher sur l\'accueil du Siddour, et sous l\'étoile (Mes raccourcis).'));
         const pins = sdLoadPins();
         SD_RAYONS.filter(r => r.rows).forEach(r => {
             body.appendChild(sdEl('h4', 'sd-sheet-sub', r.fr));
@@ -786,7 +791,7 @@ function sdOpenPins() {
             body.appendChild(list);
         });
     };
-    sdSheet('Mes raccourcis', draw);
+    sdSheet('Prières épinglées', draw);
 }
 
 // L'accueil derrière la feuille se met à jour (sans toucher à la position).
@@ -829,6 +834,8 @@ function toolSiddurInit() {
         const target = sdTakePending();
         if (target) sdView = { mode: 'reader', ids: target.ids, title: target.title, trim: target.trim || {}, rayon: target.rayon || null };
         sdRender();
+        if (sdPinsOnOpen && !target) sdOpenPins();
+        sdPinsOnOpen = false;
         setTimeout(sdPrecache, 1500);
     }).catch(() => {
         toolClear(body);
@@ -1111,7 +1118,7 @@ function sdRenderHome(body) {
     body.appendChild(sdSearchBox());
 
     // Les raccourcis épinglés.
-    body.appendChild(sdEl('h3', 'home-section-title', 'Mes raccourcis'));
+    body.appendChild(sdEl('h3', 'home-section-title', 'Prières épinglées'));
     const pins = sdEl('div', 'home-tiles c3');
     sdLoadPins().map(sdRowByKey).filter(Boolean).forEach(info => {
         const b = sdEl('button', 'home-tile');

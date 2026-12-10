@@ -13,7 +13,7 @@ const TOOL_SCREENS = {
     tanakh: 'screen-tool-tanakh', michna: 'screen-tool-michna', talmud: 'screen-tool-talmud', lexicon: 'screen-tool-lexicon', letters: 'screen-tool-letters', glossary: 'screen-tool-glossary', gemara: 'screen-tool-gemara',
     genealogy: 'screen-tool-genealogy', transmission: 'screen-tool-transmission', hassidout: 'screen-tool-hassidout',
     library: 'screen-tool-library', kevarim: 'screen-tool-kevarim', chronologie: 'screen-tool-chronologie', foodlaws: 'screen-tool-foodlaws', benedictions: 'screen-tool-benedictions', periods: 'screen-tool-periods', torahReader: 'screen-torah-reader',
-    specialReadings: 'screen-tool-readings', messiah: 'screen-tool-messiah', chemirat: 'screen-tool-chemirat', sefarim: 'screen-tool-sefarim', saved: 'screen-tool-saved'
+    specialReadings: 'screen-tool-readings', messiah: 'screen-tool-messiah', chemirat: 'screen-tool-chemirat', sefarim: 'screen-tool-sefarim', saved: 'screen-tool-saved', shortcuts: 'screen-tool-shortcuts'
 };
 const toolReturns = {};
 
@@ -162,7 +162,7 @@ function openTool(id, from) {
         tsaraat: toolTsaraatInit, gematria: toolGematriaInit, tanakh: toolTanakhInit, michna: toolMichnaInit, talmud: toolTalmudInit, lexicon: toolLexiconInit, letters: toolLettersInit, glossary: toolGlossaryInit,
         gemara: toolGemaraInit, genealogy: toolGenealogyInit, transmission: toolTransmissionInit,
         hassidout: toolHassidoutInit, library: toolLibraryInit, kevarim: toolKevarimInit, chronologie: toolChronologieInit, foodlaws: toolFoodLawsInit, benedictions: toolBenedictionsInit, periods: toolPeriodsInit,
-        torahReader: toolTorahReaderInit, specialReadings: toolSpecialReadingsInit, messiah: toolMessiahInit, chemirat: toolChemiratInit, sefarim: toolSefarimInit, saved: toolSavedInit
+        torahReader: toolTorahReaderInit, specialReadings: toolSpecialReadingsInit, messiah: toolMessiahInit, chemirat: toolChemiratInit, sefarim: toolSefarimInit, saved: toolSavedInit, shortcuts: toolShortcutsInit
     }[id];
     if (init) init();
 }
@@ -172,4 +172,5 @@ function toolBack(id) {
     showScreen(destination, 'back');
     if (destination === 'screen-tool-kotel') toolKotelInit();
     if (destination === 'screen-tool-saved') toolSavedInit();
+    if (destination === 'screen-tool-shortcuts') toolShortcutsInit();   // revenu du Siddour : ses prières épinglées ont pu changer
 }

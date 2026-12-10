@@ -1,11 +1,11 @@
 // === La recherche globale : la loupe de l'en-tête ouvre une feuille plein écran ===
 // Sources : les prières du siddour (titres), les outils de l'accueil, la chronologie, le glossaire. Les calculs sont dans js/searchCore.js (testé).
-// Vide, la feuille propose la dernière prière lue et les raccourcis épinglés du siddour.
+// Vide, la feuille propose la dernière prière lue et les prières épinglées du siddour (les rubriques préférées sont sous l'étoile, js/app/shortcuts.js).
 let gsEl = null;
 let gsToken = 0;
 const GS_MAX = 6;          // résultats montrés par type
 const GS_LIST = 40;         // résultats demandés à chaque source (pour dire combien on en laisse de côté)
-const GS_TITLES = { prieres: 'Prières', outils: 'Outils', chrono: 'Chronologie', glossaire: 'Glossaire', recent: 'Reprendre', pins: 'Mes raccourcis' };
+const GS_TITLES = { prieres: 'Prières', outils: 'Outils', chrono: 'Chronologie', glossaire: 'Glossaire', recent: 'Reprendre', pins: 'Prières épinglées' };
 
 function gsNode(tag, cls, text) {
     const el = document.createElement(tag);
@@ -90,7 +90,7 @@ function gsChrono(query) {
     }).catch(() => []);
 }
 
-// Rien de tapé : la dernière prière lue, puis les raccourcis épinglés.
+// Rien de tapé : la dernière prière lue, puis les prières épinglées.
 function gsIdle(token) {
     if (typeof sdLoadIndex !== 'function') { gsPaint([], '', ''); return; }
     sdLoadIndex().then(() => {
