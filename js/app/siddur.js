@@ -2221,6 +2221,13 @@ function sdRenderNodes(nodes, parent, skipMark) {
             // Une consigne courte restée dans la ligne, sans voyelles et sans variante : sa traduction française (sauf si l'on a demandé les consignes en hébreu).
             // « מלעיל » / « מלרע » (place de l'accent de « נא ») : inutiles pour presque tous les fidèles et encombrants, on ne les montre pas (sauf consignes en hébreu).
             if (node.n === 'small' && !m && !sdPrefs.heRub && /^(מלעיל|מלרע)$/.test(SiddurCore.plain(node).trim())) return;
+            // « בקטע זה המילים בארמית נאמרות בלחש » : sur sa propre ligne (en ligne, elle se coupait en fin de ligne et les mots araméens s'intercalaient) ; seul, elle dit qu'on saute le Targoum.
+            if (node.n === 'small' && !m && SiddurMinyanCore.isAramaicRubric(SiddurCore.stripNiqqud(SiddurCore.plain(node)))) {
+                const r = sdEl('span', 'sd-small sd-small-rub sd-aram-note', sdPrefs.alone ? SiddurMinyanCore.ARAMAIC_RUBRIC_ALONE : sdInlineRubricFr(SiddurCore.plain(node)) || SiddurCore.plain(node));
+                r.lang = 'fr'; r.dir = 'ltr';
+                parent.appendChild(r);
+                return;
+            }
             const inlineFr = node.n === 'small' && !m && !sdPrefs.heRub && !SD_HAS_NIQQUD.test(SiddurCore.plain(node)) ? sdInlineRubricFr(SiddurCore.plain(node)) : null;
             if (inlineFr) { const r = sdEl('span', 'sd-small sd-small-rub', inlineFr); r.lang = 'fr'; r.dir = 'ltr'; parent.appendChild(r); return; }
             const split = node.n === 'small' && !m && !sdPrefs.heRub ? sdSplitRubricFr(SiddurCore.plain(node)) : null;
@@ -3308,7 +3315,8 @@ function sdMourningPsalmFor(sectionId) {
     if (!sdCtx) return null;
     let c = sdCtx;
     if (/^arvit-/.test(sectionId) && sdBetweenShkiaAndTzeit()) { try { c = SiddurCore.contextFor(sdCtx.fixed + 1, sdCtx.israel, sdCtxOpts()); } catch (e) { c = sdCtx; } }
-    const cal = c.flags.noTachanunCal !== undefined ? !!c.flags.noTachanunCal : !!c.flags.noTachanun;
+    // Minha : la règle du Tahanoun de Minha (la veille d'un jour sans Tahanoun compte) ; ailleurs : le calendrier.
+    const cal = /^minha-/.test(sectionId) ? SiddurMinyanCore.minhaNoTachanunCal(c.flags) : (c.flags.noTachanunCal !== undefined ? !!c.flags.noTachanunCal : !!c.flags.noTachanun);
     return SiddurMinyanCore.mourningPsalm({ house: sdPrefs.house, alone: sdPrefs.alone, cal });
 }
 let sdMourning = {};      // le texte (vocalisé) des psaumes 49 et 16, lus dans les données du livre (jamais retapés)

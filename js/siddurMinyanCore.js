@@ -95,17 +95,17 @@
     }
 
     // --- Officiant (chalia'h tsibbour) : mise en valeur des passages qui sont les siens (rien n'est sauté : il y a un minyan) ---------------------------------------
+    // Les rappels d'une phrase, validés par un rav séfarade (Ora'h 'Haïm 55:1, 57:1, 123:5, 124:1, 125:1-2, 127:1-2, 128:10, 133:1, 268:8-10, 422:2).
+    // « Ya'alé véyavo » reste dans le texte de la Amida silencieuse : on ne le met pas en valeur (l'officiant le dit à voix basse dans la sienne) ; son rappel est dans celui de la répétition.
     var ROLE_HAZAN = {
-        'Kaddich': 'L\'officiant dit le Kaddich ; l\'assemblée répond « Amen ».',
-        'Barékhou': 'L\'officiant appelle « Barékhou » ; l\'assemblée répond.',
-        'Qédoucha': 'L\'officiant dit la Qédoucha dans la répétition de la Amida ; l\'assemblée la dit avec lui.',
-        'Birkat Kohanim': 'L\'officiant lit la Birkat Kohanim ; l\'assemblée répond « Ken yéhi ratsone ».',
-        'Maguen Avot (bénédiction des sept)': 'L\'officiant dit cette bénédiction seul, à voix haute.',
-        'Bénédiction finale du Hallel': 'L\'officiant la dit à voix haute pour l\'assemblée, qui répond « Amen ».',
-        'El Mélekh yochev et les treize attributs': 'L\'officiant dirige ce passage ; l\'assemblée le dit avec lui.',
-        'Les treize attributs (Vayaavor)': 'L\'officiant dirige ce passage ; l\'assemblée le dit avec lui.'
+        'Kaddich': 'Officiant : réciter à voix haute avec le minyan (ajouter Titkabal après la Amida et Ouva lé-Tsion).',
+        'Barékhou': 'Officiant : appeler l\'assemblée à voix haute avant le Chéma (et en fin d\'office selon l\'usage).',
+        'Qédoucha': 'Officiant : répéter la Amida à voix haute avec au moins neuf répondants (inclure Ya\'alé véyavo les jours concernés). Entonner la Qédoucha à voix haute avec l\'assemblée, les pieds joints.',
+        'Birkat Kohanim': 'Officiant : réciter « Elohénou vélohé avoténou » à voix haute (ou appeler les Cohanim s\'ils montent).',
+        'Maguen Avot (bénédiction des sept)': 'Officiant : réciter debout à voix haute la bénédiction qui résume les sept bénédictions (uniquement à la synagogue).',
+        'Bénédiction finale du Hallel': 'Officiant : réciter à voix haute (pour le demi-Hallel, uniquement dans les communautés ayant cet usage).'
     };
-    var ROLE_KAHAL = { 'Modim dérabbanan': 'L\'assemblée dit « Modim dérabbanan » pendant que l\'officiant dit le premier « Modim ».' };
+    var ROLE_KAHAL = { 'Modim dérabbanan': 'Officiant : réciter le Modim principal à voix haute pendant que l\'assemblée dit Modim dérabbanan à voix basse.' };
     // { who: 'hazan' | 'kahal', hint } ou null.
     function hazanRole(name) {
         if (Object.prototype.hasOwnProperty.call(ROLE_HAZAN, name)) return { who: 'hazan', hint: ROLE_HAZAN[name] };
@@ -159,6 +159,18 @@
         return found;
     }
 
+    // La consigne du livre juste avant les mots araméens (« בקטע זה המילים בארמית נאמרות בלחש »). Seul, elle contredirait le rappel (« sans le Targoum ») : on la remplace.
+    var ARAMAIC_RUBRIC = /^בקטע זה המילים בארמית נאמרות בלחש$/;
+    var ARAMAIC_RUBRIC_ALONE = 'Seul : on ne dit pas les mots en araméen (le Targoum), estompés ci-dessous.';
+    function isAramaicRubric(bare) { return ARAMAIC_RUBRIC.test(String(bare || '').trim()); }
+
+    // Le Tahanoun de Minha manque aussi la veille d'un jour sans Tahanoun (vendredi, veille de Roch 'Hodech, de fête…) : pour le psaume de la maison en deuil, c'est un jour sans Tahanoun.
+    // flags : ceux du calendrier ; `noTachanunCal` (le calendrier seul) l'emporte sur `noTachanun` (qui inclut déjà la maison en deuil).
+    function minhaNoTachanunCal(flags) {
+        if (!flags) return false;
+        return !!((flags.noTachanunCal !== undefined ? flags.noTachanunCal : flags.noTachanun) || flags.tachanunMorning);
+    }
+
     // --- Circonstances : maison en deuil, Brit Mila / 'Hatan (Tahanoun) ---------------------------------------------------------------------------------
     // Choul'han Aroukh, Ora'h 'Haïm 131:4 (arbitrage d'un rav séfarade) : on omet Tahanoun dans la maison d'un deuil (pendant les sept jours) quand l'office s'y tient AVEC minyan ;
     // un endeuillé qui prie seul récite le Tahanoun. On l'omet aussi quand un 'Hatan (sept bénédictions) ou, à une Brit Mila, le père, le mohel ou le sandak est présent.
@@ -186,5 +198,5 @@
 
     return { HOUSE_ALONE_NOTE: HOUSE_ALONE_NOTE, LOCAL_NOTE: LOCAL_NOTE, houseActive: houseActive, noTachanunEffective: noTachanunEffective, localOptionAvailable: localOptionAvailable,
         mourningPsalm: mourningPsalm, psalmIndex: psalmIndex, mourningPsalmLabel: mourningPsalmLabel, houseDayPsalmState: houseDayPsalmState, MOURNING_HEADER: MOURNING_HEADER,
-        MINYAN_ONLY: MINYAN_ONLY, skipsAlone: skipsAlone, aloneHint: aloneHint, hallelState: hallelState, HALLEL_OPEN: HALLEL_OPEN, HALLEL_FINAL: HALLEL_FINAL, maguenAvotRange: maguenAvotRange, markAramaic: markAramaic, hazanRole: hazanRole, SKIP_LABEL: SKIP_LABEL, isTorahReadingSection: isTorahReadingSection, TORAH_NOTE: TORAH_NOTE, aloneNote: aloneNote, KMN_HE: KMN_HE };
+        MINYAN_ONLY: MINYAN_ONLY, skipsAlone: skipsAlone, aloneHint: aloneHint, hallelState: hallelState, HALLEL_OPEN: HALLEL_OPEN, HALLEL_FINAL: HALLEL_FINAL, maguenAvotRange: maguenAvotRange, markAramaic: markAramaic, hazanRole: hazanRole, isAramaicRubric: isAramaicRubric, ARAMAIC_RUBRIC_ALONE: ARAMAIC_RUBRIC_ALONE, minhaNoTachanunCal: minhaNoTachanunCal, SKIP_LABEL: SKIP_LABEL, isTorahReadingSection: isTorahReadingSection, TORAH_NOTE: TORAH_NOTE, aloneNote: aloneNote, KMN_HE: KMN_HE };
 }));

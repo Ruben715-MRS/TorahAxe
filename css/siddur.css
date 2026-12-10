@@ -525,3 +525,6 @@
 .sd-chip.is-minyan.is-hazan { background: var(--home-gold, #96621a); color: #fff; }
 .sd-minyan.is-kahal { border-inline-start: 3px solid var(--muted-text); }
 .sd-opt-role { flex-wrap: wrap; gap: 8px; }
+
+/* La consigne « les mots en araméen se disent à voix basse » : sa propre ligne (sinon elle se coupe en fin de ligne dans le texte hébreu). */
+.sd-aram-note { display: block; text-align: left; margin: 6px 0; }

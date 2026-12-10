@@ -165,7 +165,7 @@ test('officiant : Kaddich, Barékhou, Qédoucha, Birkat Kohanim, Maguen Avot, b�
         assert.ok(r.hint.length > 15, n);
     });
     assert.strictEqual(M.hazanRole('Modim dérabbanan').who, 'kahal');
-    assert.match(M.hazanRole('Modim dérabbanan').hint, /premier « Modim »/);
+    assert.match(M.hazanRole('Modim dérabbanan').hint, /Modim principal à voix haute pendant que l'assemblée dit Modim dérabbanan à voix basse/);
     assert.strictEqual(M.hazanRole('Hallel'), null);
     assert.strictEqual(M.hazanRole('toString'), null);
 });
@@ -247,4 +247,39 @@ test('les psaumes 49 et 16 sont lus dans les données du livre (jamais retapés)
 test('l\'écran branche la maison en deuil et le « Sans Tahanoun » local', () => {
     const src = fs.readFileSync(path.join(root, 'js/app/siddur.js'), 'utf8');
     ['SiddurMinyanCore.noTachanunEffective', 'SiddurMinyanCore.houseDayPsalmState', 'SiddurMinyanCore.mourningPsalm', "'sd-house'", "'sd-notah'", 'noTachanunCal', 'sdBetweenShkiaAndTzeit'].forEach(k => assert.ok(src.includes(k), k));
+});
+
+test('officiant : les rappels sont ceux validés par le rav (début « Officiant : »), sans surligner « Ya\'alé véyavo » ; pas de rappel non validé (treize attributs)', () => {
+    Object.keys(M.MINYAN_ONLY).forEach(n => {
+        const r = M.hazanRole(n);
+        if (r) assert.match(r.hint, /^Officiant : /, n);
+    });
+    assert.match(M.hazanRole('Qédoucha').hint, /Ya'alé véyavo/);           // le rappel est dans celui de la répétition
+    assert.match(M.hazanRole('Kaddich').hint, /ajouter Titkabal après la Amida et Ouva lé-Tsion/);
+    assert.match(M.hazanRole('Birkat Kohanim').hint, /appeler les Cohanim/);
+    assert.match(M.hazanRole('Maguen Avot (bénédiction des sept)').hint, /uniquement à la synagogue/);
+    assert.match(M.hazanRole('Bénédiction finale du Hallel').hint, /demi-Hallel, uniquement dans les communautés ayant cet usage/);
+    assert.strictEqual(M.hazanRole('Les treize attributs (Vayaavor)'), null);
+    assert.strictEqual(M.hazanRole('El Mélekh yochev et les treize attributs'), null);
+});
+
+test('Minha : le psaume en maison en deuil suit la règle du Tahanoun de Minha (veille d\'un jour sans Tahanoun : psaume 16)', () => {
+    assert.strictEqual(M.minhaNoTachanunCal({ noTachanun: false }), false);
+    assert.strictEqual(M.minhaNoTachanunCal({ noTachanun: true }), true);
+    assert.strictEqual(M.minhaNoTachanunCal({ noTachanun: false, tachanunMorning: true }), true);        // vendredi, veille de Roch 'Hodech, de fête…
+    // `noTachanun` inclut déjà la maison en deuil : seul le calendrier compte
+    assert.strictEqual(M.minhaNoTachanunCal({ noTachanun: true, noTachanunCal: false }), false);
+    assert.strictEqual(M.minhaNoTachanunCal({ noTachanun: true, noTachanunCal: false, tachanunMorning: true }), true);
+    assert.strictEqual(M.minhaNoTachanunCal(null), false);
+    assert.strictEqual(M.mourningPsalm({ house: true, cal: M.minhaNoTachanunCal({ noTachanunCal: false, tachanunMorning: true }) }), 16);
+    assert.strictEqual(M.mourningPsalm({ house: true, cal: M.minhaNoTachanunCal({ noTachanunCal: false }) }), 49);
+});
+
+test('Ouva lé-Tsion : la consigne « les mots en araméen se disent à voix basse » est repérée dans le livre ; seul, elle est remplacée', () => {
+    const segs = JSON.parse(fs.readFileSync(path.join(root, 'data/siddur/chacharit-ouva-letsion.json'), 'utf8')).segments;
+    const small = [];
+    segs.forEach(h => (function w(x) { (x.c || []).forEach(k => { if (k.t === 'tag' && k.n === 'small') small.push(S.stripNiqqud(S.plain(k)).trim()); if (k.t === 'tag') w(k); }); })(S.parse(h)));
+    assert.ok(small.some(x => M.isAramaicRubric(x)), 'la consigne existe dans le livre');
+    assert.strictEqual(M.isAramaicRubric('שמע ישראל'), false);
+    assert.match(M.ARAMAIC_RUBRIC_ALONE, /^Seul : on ne dit pas/);
 });
