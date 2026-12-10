@@ -31,45 +31,61 @@
         };
     }
 
-    // Le Kaddich du siyoum (Kaddich Déit'hadata), rite séfarade : texte araméen et phonétique, en quatre parties. Il se dit après un traité complet
-    // de Guémara (SiyoumCore.hasKaddich), avec un minyan. Entre crochets, ce que répond l'assemblée (affiché en petit) ; entre parenthèses, les mots
-    // qui se disent selon les coutumes.
+    // Le Kaddich du siyoum (Kaddich Déit'hadata), rite séfarade, en quatre parties. Il se dit après un traité complet de Guémara
+    // (SiyoumCore.hasKaddich), avec un minyan. Chaque partie est une suite de phrases, une par ligne à l'écran, la phonétique sous l'hébreu :
+    //  { he, tr } : ce que dit celui qui récite ; resp: { he, tr } : la réponse de l'assemblée après la phrase (affichée en petit) ;
+    //  all: true : une phrase dite par l'assemblée et l'officiant ensemble ; optional: true : des mots qui se disent selon les coutumes.
+    // Le texte est celui fourni par Ruben, seulement découpé en phrases : ne pas le modifier sans le faire vérifier.
     //
     // À RELIRE PAR UN RAV : texte et phonétique fournis par Ruben, pas encore vérifiés sur un siddour séfarade (vocalisation, réponses de
     // l'assemblée, coutumes). Note pour le développeur seulement : ne jamais l'afficher.
+    var AMEN = { he: 'אָמֵן', tr: 'Amène' };
     var KADDICH = [
         {
             id: 'ouverture',
-            he: 'יִתְגַּדַּל וְיִתְקַדַּשׁ שְׁמֵהּ רַבָּא. [אָמֵן] בְּעָלְמָא דְהוּא עָתִיד לְאִתְחַדָּתָא, וּלְאַחֲיָאָה מֵתַיָּא, וּלְאַסָּקָא יָתְהוֹן לְחַיֵּי עָלְמָא, וּלְמִבְנֵי קַרְתָּא דִירוּשְׁלֵם, וּלְשַׁכְלָלָא הֵיכְלֵהּ בְּגַוַּהּ, וּלְמֶעֱקַר פֻּלְחָנָא נֻכְרָאָה מִן אַרְעָא, וּלְאָתָבָא פֻּלְחָנָא דִשְׁמַיָּא לְאַתְרֵהּ, וְיַמְלִיךְ קֻדְשָׁא בְּרִיךְ הוּא בְּמַלְכוּתֵהּ וִיקָרֵהּ, (וְיַצְמַח פֻּרְקָנֵהּ וִיקָרֵב מְשִׁיחֵהּ) בְּחַיֵּיכוֹן וּבְיוֹמֵיכוֹן וּבְחַיֵּי דְכָל בֵּית יִשְׂרָאֵל, בַּעֲגָלָא וּבִזְמַן קָרִיב, וְאִמְרוּ אָמֵן.',
-            translit: 'Yitgadal véyitkadach chémé raba. (Amène) Bé\'alma déhou \'atid léit\'hadata, ouléa\'hayaa métaya, ouléassaka yat\'hone lé\'hayé \'alma, oulémivné karta dirouchelèm, ouléchakhlala hékhélé bégavah, oulémé\'ékar poul\'hana noukhraa mine ar\'a, ouléatava poul\'hana dichemaya léatré, véyamlikh koudcha bérikh hou bémalkhouté vikaré, (véyatsma\'h pourkané vikarèv méchi\'hé) bé\'hayékhone ouvéyomékhone ouvé\'hayé dékhol beït Yisraël, ba\'agala ouvizmane kariv, véïmrou amène.'
+            lines: [
+                { he: 'יִתְגַּדַּל וְיִתְקַדַּשׁ שְׁמֵהּ רַבָּא.', tr: 'Yitgadal véyitkadach chémé raba.', resp: AMEN },
+                { he: 'בְּעָלְמָא דְהוּא עָתִיד לְאִתְחַדָּתָא, וּלְאַחֲיָאָה מֵתַיָּא, וּלְאַסָּקָא יָתְהוֹן לְחַיֵּי עָלְמָא,', tr: 'Bé\'alma déhou \'atid léit\'hadata, ouléa\'hayaa métaya, ouléassaka yat\'hone lé\'hayé \'alma,' },
+                { he: 'וּלְמִבְנֵי קַרְתָּא דִירוּשְׁלֵם, וּלְשַׁכְלָלָא הֵיכְלֵהּ בְּגַוַּהּ,', tr: 'oulémivné karta dirouchelèm, ouléchakhlala hékhélé bégavah,' },
+                { he: 'וּלְמֶעֱקַר פֻּלְחָנָא נֻכְרָאָה מִן אַרְעָא, וּלְאָתָבָא פֻּלְחָנָא דִשְׁמַיָּא לְאַתְרֵהּ,', tr: 'oulémé\'ékar poul\'hana noukhraa mine ar\'a, ouléatava poul\'hana dichemaya léatré,' },
+                { he: 'וְיַמְלִיךְ קֻדְשָׁא בְּרִיךְ הוּא בְּמַלְכוּתֵהּ וִיקָרֵהּ,', tr: 'véyamlikh koudcha bérikh hou bémalkhouté vikaré,' },
+                { he: 'וְיַצְמַח פֻּרְקָנֵהּ וִיקָרֵב מְשִׁיחֵהּ', tr: 'véyatsma\'h pourkané vikarèv méchi\'hé', optional: true },
+                { he: 'בְּחַיֵּיכוֹן וּבְיוֹמֵיכוֹן וּבְחַיֵּי דְכָל בֵּית יִשְׂרָאֵל, בַּעֲגָלָא וּבִזְמַן קָרִיב, וְאִמְרוּ אָמֵן.', tr: 'bé\'hayékhone ouvéyomékhone ouvé\'hayé dékhol beït Yisraël, ba\'agala ouvizmane kariv, véïmrou amène.' }
+            ]
         },
         {
             id: 'suite',
-            he: '[אָמֵן, יְהֵא שְׁמֵהּ רַבָּא מְבָרַךְ לְעָלַם וּלְעָלְמֵי עָלְמַיָּא.] יְהֵא שְׁמֵהּ רַבָּא מְבָרַךְ לְעָלַם וּלְעָלְמֵי עָלְמַיָּא. יִתְבָּרַךְ וְיִשְׁתַּבַּח וְיִתְפָּאַר וְיִתְרוֹמַם וְיִתְנַשֵּׂא וְיִתְהַדָּר וְיִתְעַלֶּה וְיִתְהַלָּל שְׁמֵהּ דְּקֻדְשָׁא בְּרִיךְ הוּא. [בְּרִיךְ הוּא / אָמֵן] לְעֵלָּא מִן כָּל בִּרְכָתָא וְשִׁירָתָא תֻּשְׁבְּחָתָא וְנֶחֱמָתָא דַּאֲמִירָן בְּעָלְמָא, וְאִמְרוּ אָמֵן. [אָמֵן]',
-            translit: '(Amène, yéhé chémé raba mévarakh lé\'alam oulé\'almé \'almaya.) Yéhé chémé raba mévarakh lé\'alam oulé\'almé \'almaya. Yitbarakh véyichtaba\'h véyitpaar véyitromam véyitnassé véyit\'hadar véyit\'alé véyit\'halal chémé dékoudcha bérikh hou. (Bérikh hou / Amène) Lé\'éla mine kol birkhata véchirata touchbé\'hata véné\'hémata daamirane bé\'alma, véïmrou amène. (Amène)'
+            lines: [
+                { he: 'אָמֵן, יְהֵא שְׁמֵהּ רַבָּא מְבָרַךְ לְעָלַם וּלְעָלְמֵי עָלְמַיָּא.', tr: 'Amène, yéhé chémé raba mévarakh lé\'alam oulé\'almé \'almaya.', all: true },
+                { he: 'יְהֵא שְׁמֵהּ רַבָּא מְבָרַךְ לְעָלַם וּלְעָלְמֵי עָלְמַיָּא.', tr: 'Yéhé chémé raba mévarakh lé\'alam oulé\'almé \'almaya.' },
+                { he: 'יִתְבָּרַךְ וְיִשְׁתַּבַּח וְיִתְפָּאַר וְיִתְרוֹמַם וְיִתְנַשֵּׂא וְיִתְהַדָּר וְיִתְעַלֶּה וְיִתְהַלָּל שְׁמֵהּ דְּקֻדְשָׁא בְּרִיךְ הוּא.', tr: 'Yitbarakh véyichtaba\'h véyitpaar véyitromam véyitnassé véyit\'hadar véyit\'alé véyit\'halal chémé dékoudcha bérikh hou.', resp: { he: 'בְּרִיךְ הוּא / אָמֵן', tr: 'Bérikh hou / Amène' } },
+                { he: 'לְעֵלָּא מִן כָּל בִּרְכָתָא וְשִׁירָתָא תֻּשְׁבְּחָתָא וְנֶחֱמָתָא דַּאֲמִירָן בְּעָלְמָא, וְאִמְרוּ אָמֵן.', tr: 'Lé\'éla mine kol birkhata véchirata touchbé\'hata véné\'hémata daamirane bé\'alma, véïmrou amène.', resp: AMEN }
+            ]
         },
         {
             id: 'al-israel',
-            he: 'עַל יִשְׂרָאֵל וְעַל רַבָּנָן וְעַל תַּלְמִידֵיהוֹן וְעַל כָּל תַּלְמִידֵי תַלְמִידֵיהוֹן, וְעַל כָּל מָאן דְּעָסְקִין בְּאוֹרַיְתָא, דִּי בְאַתְרָא הָדֵין וְדִי בְכָל אֲתַר וַאֲתַר. יְהֵא לְהוֹן וּלְכוֹן שְׁלָמָא רַבָּא, חִנָּא וְחִסְדָּא וְרַחֲמִין, וְחַיִּין אֲרִיכִין, וּמְזוֹנֵי רְוִיחֵי, וּפֻרְקָנָא מִן קֳדָם אֲבוּהוֹן דִּבְשְׁמַיָּא וְאַרְעָא, וְאִמְרוּ אָמֵן. [אָמֵן]',
-            translit: '\'Al Yisraël vé\'al rabanane vé\'al talmidéhone vé\'al kol talmidé talmidéhone, vé\'al kol mane dé\'askine béoraïta, di véatra hadène védi vékhol atar vaatar. Yéhé léhone oulékhone chélama raba, \'hina vé\'hisda véra\'hamine, vé\'hayine arikhine, oumézoné révi\'hé, oupourkana mine kodam avouhone divchemaya véar\'a, véïmrou amène. (Amène)'
+            lines: [
+                { he: 'עַל יִשְׂרָאֵל וְעַל רַבָּנָן וְעַל תַּלְמִידֵיהוֹן וְעַל כָּל תַּלְמִידֵי תַלְמִידֵיהוֹן,', tr: '\'Al Yisraël vé\'al rabanane vé\'al talmidéhone vé\'al kol talmidé talmidéhone,' },
+                { he: 'וְעַל כָּל מָאן דְּעָסְקִין בְּאוֹרַיְתָא, דִּי בְאַתְרָא הָדֵין וְדִי בְכָל אֲתַר וַאֲתַר.', tr: 'vé\'al kol mane dé\'askine béoraïta, di véatra hadène védi vékhol atar vaatar.' },
+                { he: 'יְהֵא לְהוֹן וּלְכוֹן שְׁלָמָא רַבָּא, חִנָּא וְחִסְדָּא וְרַחֲמִין, וְחַיִּין אֲרִיכִין, וּמְזוֹנֵי רְוִיחֵי,', tr: 'Yéhé léhone oulékhone chélama raba, \'hina vé\'hisda véra\'hamine, vé\'hayine arikhine, oumézoné révi\'hé,' },
+                { he: 'וּפֻרְקָנָא מִן קֳדָם אֲבוּהוֹן דִּבְשְׁמַיָּא וְאַרְעָא, וְאִמְרוּ אָמֵן.', tr: 'oupourkana mine kodam avouhone divchemaya véar\'a, véïmrou amène.', resp: AMEN }
+            ]
         },
         {
             id: 'conclusion',
-            he: 'יְהֵא שְׁלָמָא רַבָּא מִן שְׁמַיָּא, חַיִּים וְשָׂבָע וִישׁוּעָה וְנֶחָמָה וְשֵׁיזָבָא וּרְפוּאָה וּגְאֻלָּה וּסְלִיחָה וְכַפָּרָה וְרֶוַח וְהַצָּלָה, לָנוּ וּלְכָל עַמּוֹ יִשְׂרָאֵל, וְאִמְרוּ אָמֵן. [אָמֵן] עוֹשֶׂה שָׁלוֹם בִּמְרוֹמָיו, הוּא בְּרַחֲמָיו יַעֲשֶׂה שָׁלוֹם עָלֵינוּ, וְעַל כָּל עַמּוֹ יִשְׂרָאֵל, וְאִמְרוּ אָמֵן. [אָמֵן]',
-            translit: 'Yéhé chélama raba mine chémaya, \'hayim véssava vichoua véné\'hama véchézava ourefoua ougéoula ousséli\'ha vékhapara vérèva\'h véhatsala, lanou oulékhol \'amo Yisraël, véïmrou amène. (Amène) Ossé chalom bimromav, hou béra\'hamav ya\'assé chalom \'alénou, vé\'al kol \'amo Yisraël, véïmrou amène. (Amène)'
+            lines: [
+                { he: 'יְהֵא שְׁלָמָא רַבָּא מִן שְׁמַיָּא, חַיִּים וְשָׂבָע וִישׁוּעָה וְנֶחָמָה וְשֵׁיזָבָא', tr: 'Yéhé chélama raba mine chémaya, \'hayim véssava vichoua véné\'hama véchézava' },
+                { he: 'וּרְפוּאָה וּגְאֻלָּה וּסְלִיחָה וְכַפָּרָה וְרֶוַח וְהַצָּלָה, לָנוּ וּלְכָל עַמּוֹ יִשְׂרָאֵל, וְאִמְרוּ אָמֵן.', tr: 'ourefoua ougéoula ousséli\'ha vékhapara vérèva\'h véhatsala, lanou oulékhol \'amo Yisraël, véïmrou amène.', resp: AMEN },
+                { he: 'עוֹשֶׂה שָׁלוֹם בִּמְרוֹמָיו, הוּא בְּרַחֲמָיו יַעֲשֶׂה שָׁלוֹם עָלֵינוּ, וְעַל כָּל עַמּוֹ יִשְׂרָאֵל, וְאִמְרוּ אָמֵן.', tr: 'Ossé chalom bimromav, hou béra\'hamav ya\'assé chalom \'alénou, vé\'al kol \'amo Yisraël, véïmrou amène.', resp: AMEN }
+            ]
         }
     ];
 
-    // Un texte hébreu découpé en morceaux : { text, response } (response vrai : une réponse de l'assemblée, entre crochets).
-    function pieces(he) {
-        var out = [];
-        String(he).split(/(\[[^\]]+\])/).forEach(function (p) {
-            if (!p) return;
-            var m = /^\[([^\]]+)\]$/.exec(p);
-            out.push(m ? { text: m[1], response: true } : { text: p, response: false });
-        });
-        return out;
+    // Le Hadran en lignes : ses quatre membres de phrase, l'hébreu et la phonétique alignés ([{ he, tr }]). `h` : le résultat de hadran().
+    function hadranLines(h) {
+        var he = h.he.split(/,\s*/), tr = h.translit.split(/,\s*/);
+        return he.map(function (x, i) { return { he: x + (i < he.length - 1 ? ',' : ''), tr: (tr[i] || '') + (i < tr.length - 1 ? ',' : '') }; });
     }
 
-    return { HADRAN: HADRAN, hadran: hadran, KADDICH: KADDICH, pieces: pieces };
+    return { HADRAN: HADRAN, hadran: hadran, hadranLines: hadranLines, KADDICH: KADDICH };
 }));

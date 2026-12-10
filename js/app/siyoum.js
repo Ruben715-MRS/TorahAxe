@@ -238,16 +238,20 @@ function siyoumRender() {
     msg.setAttribute('aria-live', 'polite');
     body.appendChild(msg);
 
-    // Le Hadran (Michna, Talmud).
+    // Le Hadran (Michna, Talmud) : présenté comme dans le Siddour, une ligne par membre de phrase, la phonétique dessous.
     if (SiyoumCore.hasHadran(entry)) {
         const h = SiyoumData.hadran({ he: entry.he, fr: entry.name });
         const box = syEl('details', 'siyoum-hadran');
         if (siyoumCurrent.fresh) box.open = true;
         box.appendChild(syEl('summary', '', t('siyoum.hadran_title')));
         box.appendChild(syEl('p', 'tool-small', t('siyoum.hadran_intro')));
-        box.appendChild(syHebrew('p', 'siyoum-hadran-he', h.he));
-        box.appendChild(syEl('p', 'siyoum-hadran-tr', h.translit));
-        box.appendChild(syEl('p', 'siyoum-hadran-fr', h.fr));
+        box.appendChild(siyoumTrToggle());
+        const block = siyoumBlock(t('siyoum.hadran_chip'), t('siyoum.hadran_name'));
+        block.appendChild(siyoumLines(SiyoumData.hadranLines(h)));
+        const fr = syEl('p', 'sk-fr', h.fr);
+        fr.lang = 'fr';
+        block.appendChild(fr);
+        box.appendChild(block);
         box.appendChild(syEl('p', 'tool-small siyoum-muted', t('siyoum.hadran_note')));
         body.appendChild(box);
     }
@@ -258,24 +262,83 @@ function siyoumRender() {
     else body.appendChild(syEl('p', 'tool-small siyoum-muted', t('siyoum.custom')));
 }
 
-// « Le Kaddich du siyoum » : ce qu'il est, quand il se dit, puis ses quatre parties (araméen, réponses de l'assemblée en petit, phonétique).
+// --- Les textes récités, présentés comme dans le Siddour ------------------------------------------------------------------------------------------
+// Un bloc gris avec son étiquette (« Avec minyan · Kaddich Déit'hadata ») ; dedans, une phrase par ligne, l'hébreu dans la police du Siddour, le
+// premier mot de chaque partie en gras, la réponse de l'assemblée en petit à la fin de la phrase, et la phonétique sous chaque phrase (masquable).
+const SIYOUM_TR_KEY = 'torahaxe_siyoum_phonetics_v1';
+function siyoumShowTr() { try { return localStorage.getItem(SIYOUM_TR_KEY) !== 'off'; } catch (e) { return true; } }
+
+// La case « Phonétique » : elle s'applique à tous les blocs de l'écran.
+function siyoumTrToggle() {
+    const label = syEl('label', 'sk-toggle');
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.checked = siyoumShowTr();
+    box.onchange = () => {
+        try { localStorage.setItem(SIYOUM_TR_KEY, box.checked ? 'on' : 'off'); } catch (e) { /* valable pour cette séance */ }
+        document.querySelectorAll('#siyoum-body .sk-block').forEach(b => b.classList.toggle('no-tr', !box.checked));
+        document.querySelectorAll('#siyoum-body .sk-toggle input').forEach(i => { i.checked = box.checked; });
+    };
+    label.appendChild(box);
+    label.appendChild(syEl('span', '', t('siyoum.show_phonetics')));
+    return label;
+}
+
+function siyoumBlock(chip, name) {
+    const block = syEl('div', 'sk-block' + (siyoumShowTr() ? '' : ' no-tr'));
+    const tag = syEl('p', 'sk-tag');
+    tag.appendChild(syEl('span', 'sd-chip is-minyan', chip));
+    tag.appendChild(syEl('span', 'sk-tag-name', name));
+    block.appendChild(tag);
+    return block;
+}
+
+// Les lignes d'une partie : [{ he, tr, resp?, all?, optional? }] (js/siyoumData.js).
+function siyoumLines(lines) {
+    const box = syEl('div', 'sk-lines');
+    lines.forEach((line, i) => {
+        const row = syEl('div', 'sk-line' + (line.all ? ' is-all' : '') + (line.optional ? ' is-optional' : ''));
+        if (line.all || line.optional) row.appendChild(syEl('span', 'sk-who', t(line.all ? 'siyoum.kaddich_all' : 'siyoum.kaddich_optional')));
+        const he = syHebrew('p', 'sk-he', undefined);
+        const text = line.optional ? '(' + line.he + ')' : line.he;
+        if (i === 0 && !line.all) {
+            const cut = text.indexOf(' ');
+            he.appendChild(syEl('strong', '', cut > 0 ? text.slice(0, cut) : text));
+            if (cut > 0) he.appendChild(document.createTextNode(text.slice(cut)));
+        } else he.appendChild(document.createTextNode(text));
+        if (line.resp) {
+            const r = syEl('small', 'sk-resp', line.resp.he);
+            r.setAttribute('aria-label', t('siyoum.kaddich_resp_aria', { text: line.resp.tr }));
+            he.appendChild(document.createTextNode(' '));
+            he.appendChild(r);
+        }
+        row.appendChild(he);
+        const tr = syEl('p', 'sk-tr', line.optional ? '(' + line.tr + ')' : line.tr);
+        tr.lang = 'fr';
+        if (line.resp) tr.appendChild(syEl('span', 'sk-resp-tr', ' (' + line.resp.tr + ')'));
+        row.appendChild(tr);
+        box.appendChild(row);
+    });
+    return box;
+}
+
+// « Le Kaddich du siyoum » : ce qu'il est, quand il se dit, puis ses quatre parties.
 function siyoumKaddichBox() {
     const box = syEl('details', 'siyoum-hadran siyoum-kaddich');
     box.appendChild(syEl('summary', '', t('siyoum.kaddich_title')));
     box.appendChild(syEl('p', 'tool-small', t('siyoum.kaddich_intro')));
     box.appendChild(syEl('p', 'tool-small', t('siyoum.kaddich_minyan')));
-    box.appendChild(syEl('p', 'tool-small siyoum-muted', t('siyoum.kaddich_how')));
+    box.appendChild(siyoumTrToggle());
+    const block = siyoumBlock(t('siyoum.kaddich_chip'), t('siyoum.kaddich_name'));
     SiyoumData.KADDICH.forEach((part, i) => {
-        box.appendChild(syEl('h4', 'siyoum-kaddich-part', (i + 1) + '. ' + t('siyoum.kaddich_part_' + part.id)));
-        const he = syHebrew('p', 'siyoum-hadran-he', undefined);
-        SiyoumData.pieces(part.he).forEach(p => {
-            if (p.response) he.appendChild(syEl('small', 'siyoum-resp', '(' + p.text + ')'));
-            else he.appendChild(document.createTextNode(p.text));
-        });
-        box.appendChild(he);
-        box.appendChild(syEl('p', 'siyoum-hadran-tr', part.translit));
-        if (part.id === 'ouverture') box.appendChild(syEl('p', 'tool-small siyoum-muted', t('siyoum.kaddich_custom')));
+        const head = syEl('p', 'sk-part');
+        head.appendChild(syEl('span', 'sk-part-n', String(i + 1)));
+        head.appendChild(syEl('span', '', t('siyoum.kaddich_part_' + part.id)));
+        block.appendChild(head);
+        block.appendChild(siyoumLines(part.lines));
     });
+    box.appendChild(block);
+    box.appendChild(syEl('p', 'tool-small siyoum-muted', t('siyoum.kaddich_how')));
     return box;
 }
 

@@ -9569,13 +9569,12 @@
     "new_plan": "Commencer un nouveau plan",
     "hadran_title": "Le Hadran",
     "hadran_intro": "À la fin d'un traité, on dit le Hadran : on prend congé du traité en promettant d'y revenir.",
-    "hadran_note": "On le dit trois fois. Suivent la prière « Yéhi ratsone » et la mention des dix fils de Rav Papa, qu'on trouve dans les siddourim : suivez l'usage de votre communauté.",
+    "hadran_note": "Suivent la prière « Yéhi ratsone » et la mention des dix fils de Rav Papa, qu'on trouve dans les siddourim : suivez l'usage de votre communauté.",
     "custom": "Il est d'usage de marquer un siyoum par un repas de fête (séoudat mitsva), avec ceux qui ont étudié ou qui veulent s'associer à la joie de l'étude.",
     "kaddich_title": "Le Kaddich du siyoum",
     "kaddich_intro": "Le Kaddich de siyoum (ou Kaddich Déit'hadata) est la version spéciale du Kaddich récitée lors de la clôture de l'étude d'un traité complet de la Guémara ou d'un ordre de la Michna, juste après le Hadran. Il se distingue du Kaddich DéRabbanane habituel par son introduction, qui évoque le renouvellement du monde et la résurrection des morts.",
     "kaddich_minyan": "Sa récitation demande un minyan (dix hommes). Un endeuillé peut le dire à la place de celui qui termine l'étude, ou avec lui.",
-    "kaddich_how": "Texte araméen et phonétique, rite séfarade. En petit, entre parenthèses : ce que répond l'assemblée.",
-    "kaddich_custom": "Les mots entre parenthèses (véyatsma'h pourkané vikarèv méchi'hé) se disent selon les coutumes.",
+    "kaddich_how": "Rite séfarade. En petit, à la fin d'une phrase : la réponse de l'assemblée.",
     "kaddich_part_ouverture": "Ouverture propre au siyoum",
     "kaddich_part_suite": "Suite (comme le Kaddich DéRabbanane)",
     "kaddich_part_al-israel": "Bénédiction sur les sages et les élèves (Al Yisraël)",
@@ -9588,6 +9587,14 @@
     "step_kaddich_title": "Le Kaddich.",
     "step_kaddich": "Le Kaddich du siyoum, ci-dessus, avec un minyan (un endeuillé peut le dire à la place de celui qui termine l'étude, ou avec lui).",
     "step_seouda_title": "La séouda.",
-    "step_seouda": "Un repas de fête (séoudat mitsva), accompagné de paroles de Torah."
+    "step_seouda": "Un repas de fête (séoudat mitsva), accompagné de paroles de Torah.",
+    "show_phonetics": "Phonétique sous l'hébreu",
+    "hadran_chip": "Trois fois",
+    "hadran_name": "Hadran",
+    "kaddich_chip": "Avec minyan",
+    "kaddich_name": "Kaddich Déit'hadata",
+    "kaddich_all": "L'assemblée et l'officiant",
+    "kaddich_optional": "Selon les coutumes",
+    "kaddich_resp_aria": "L'assemblée répond : {text}"
   }
 }

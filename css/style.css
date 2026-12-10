@@ -19980,13 +19980,34 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .siyoum-hadran { border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); padding: 12px 14px; }
 .siyoum-hadran summary { min-height: 32px; font-weight: 700; cursor: pointer; }
 .siyoum-hadran p { margin: 8px 0 0; line-height: 1.55; }
-.siyoum-hadran-he { font-family: var(--home-heb, serif); font-size: 21px; line-height: 1.7; }
-.siyoum-hadran-tr { font-style: italic; color: var(--muted-text); }
 .progress-next .lexgame-bar { display: block; }
 .progress-medal-more { margin: 0; padding: 10px 0; color: var(--muted-text); }
 .progress-siyoum-current .home-section-title, .progress-siyoum-list .home-section-title { margin-bottom: 8px; }
-/* Le Kaddich et le déroulement du siyoum. */
-.siyoum-kaddich-part { margin: 16px 0 0; font-size: 15px; font-weight: 700; }
-.siyoum-resp { font-size: 0.72em; color: var(--muted-text); margin: 0 4px; }
+/* Le Kaddich et le déroulement du siyoum ; le Hadran et le Kaddich sont présentés comme dans le Siddour (.sd-qed, .sd-chip). */
 .siyoum-steps-list { margin: 8px 0 0; padding-inline-start: 22px; line-height: 1.5; }
 .siyoum-steps-list li { margin-bottom: 6px; }
+.sk-toggle { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 6px; font-size: 14px; cursor: pointer; }
+.sk-toggle input { width: 18px; height: 18px; margin: 0; accent-color: #001a4b; }
+.sk-block { margin: 4px -6px 0; padding: 2px 12px 12px; border-radius: 12px; background: color-mix(in srgb, var(--muted-text) 12%, var(--bg-color)); }
+.sk-tag { display: flex; align-items: center; gap: 8px; margin: 10px 0 2px; }
+.sk-tag-name { font-size: 13px; font-weight: 700; }
+.sk-part { display: flex; align-items: center; gap: 8px; margin: 18px 0 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-text); }
+.sk-part::after { content: ""; flex: 1; height: 1px; background: color-mix(in srgb, var(--muted-text) 30%, transparent); }
+.sk-part-n { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); color: var(--text-dark); font-size: 11px; letter-spacing: 0; }
+.sk-line { padding: 7px 0; }
+.sk-line + .sk-line { border-top: 1px solid color-mix(in srgb, var(--muted-text) 14%, transparent); }
+.sk-he { margin: 0; font-family: 'HX Frank', 'HX Torah', 'Times New Roman', serif; font-size: 22px; line-height: 1.6; text-align: right; color: var(--text-dark); }
+.sk-he strong { font-weight: 700; font-synthesis: none; }
+.sk-resp { display: inline-block; margin-inline-start: 2px; padding: 0 7px; border-radius: 99px; background: var(--surface); font-size: 0.62em; line-height: 1.7; color: var(--muted-text); vertical-align: middle; white-space: nowrap; }
+.sk-tr { margin: 2px 0 0; font-size: 14px; line-height: 1.45; font-style: italic; color: var(--muted-text); }
+.sk-resp-tr { font-style: normal; font-weight: 600; }
+.sk-block.no-tr .sk-tr { display: none; }
+.sk-line.is-all { margin: 6px 0; padding: 8px 10px; border: 0; border-radius: 10px; background: var(--surface); }
+.sk-line.is-all + .sk-line { border-top: 0; }
+.sk-line.is-optional .sk-he { color: var(--muted-text); }
+.sk-who { display: block; margin-bottom: 2px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-text); }
+.sk-fr { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--muted-text) 30%, transparent); font-size: 15px; line-height: 1.55; }
+/* Sans la phonétique : le texte suivi du Siddour, sans filets entre les lignes. */
+.sk-block.no-tr .sk-line { padding: 2px 0; }
+.sk-block.no-tr .sk-line + .sk-line { border-top: 0; }
+.sk-block.no-tr .sk-line.is-all, .sk-block.no-tr .sk-line.is-optional { margin: 6px 0; }

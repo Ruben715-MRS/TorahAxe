@@ -56,12 +56,22 @@ test('le Hadran : Michna et Talmud seulement, le nom du traité inséré trois f
     assert.ok(!/\{name\}/.test(h.he + h.fr + h.translit));
 });
 
-test('le Kaddich du siyoum : Guémara seulement ; quatre parties, réponses de l\'assemblée à part', () => {
+test('le Kaddich du siyoum : Guémara seulement ; quatre parties en phrases, réponses et lignes particulières', () => {
     assert.strictEqual(S.hasKaddich({ src: { kind: 'talmud', id: 'x' } }), true);
     assert.strictEqual(S.hasKaddich({ src: { kind: 'michna', id: 'x' } }), false);
     assert.deepStrictEqual(D.KADDICH.map(p => p.id), ['ouverture', 'suite', 'al-israel', 'conclusion']);
-    D.KADDICH.forEach(p => { assert.ok(p.he && p.translit); assert.ok(!/[\[\]]/.test(D.pieces(p.he).map(x => x.text).join(''))); });
-    const first = D.pieces(D.KADDICH[0].he);
-    assert.deepStrictEqual(first[1], { text: 'אָמֵן', response: true });
-    assert.ok(/לְאִתְחַדָּתָא/.test(first[2].text));
+    D.KADDICH.forEach(p => p.lines.forEach(l => { assert.ok(l.he && l.tr, p.id); assert.ok(!/[\[\]]/.test(l.he + l.tr)); }));
+    assert.ok(/לְאִתְחַדָּתָא/.test(D.KADDICH[0].lines[1].he));
+    assert.deepStrictEqual(D.KADDICH[0].lines[0].resp, { he: 'אָמֵן', tr: 'Amène' });
+    assert.strictEqual(D.KADDICH[0].lines.filter(l => l.optional).length, 1);
+    assert.strictEqual(D.KADDICH[1].lines[0].all, true);
+    // Chaque partie se termine par « véïmrou amène » (sauf la deuxième ligne de la conclusion, qui en a une aussi).
+    D.KADDICH.forEach(p => assert.ok(/וְאִמְרוּ אָמֵן\.$/.test(p.lines[p.lines.length - 1].he), p.id));
+});
+
+test('le Hadran en lignes : quatre membres, l\'hébreu et la phonétique alignés', () => {
+    const lines = D.hadranLines(D.hadran({ he: 'אבות', fr: 'Avot' }));
+    assert.strictEqual(lines.length, 4);
+    lines.forEach(l => assert.ok(l.he && l.tr));
+    assert.ok(/^Hadran/.test(lines[0].tr));
 });
