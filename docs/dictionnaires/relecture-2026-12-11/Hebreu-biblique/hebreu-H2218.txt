@@ -1,0 +1,100 @@
+H2218|Zéred|L|-|Torrent que traverse Israël dans son parcours à l’est de la mer Morte.|
+H2735|Hor-Haguidgad|L|-|Étape dans la liste des campements du désert.|
+H5963|Almon-Divlataïma|L|-|Étape du parcours d’Israël avant le passage aux monts Avarim.|
+H6251|croît du petit bétail|f||Dans les bénédictions, le mot désigne l’accroissement des troupeaux, pas un nom propre.|
+H7428|Rimmon-Pérets|L|-|Étape de l’itinéraire du désert.|
+H2295|Hogla|P|-|L’une des cinq filles de Tselofhad.|
+H2753|Hori|P|-|Nom d’un fils de Lotân ; un autre Hori est le père de l’explorateur de Siméon (Nb 13:5).|
+H3281|Yaalam|P|-|Fils d’Ésaü et d’Oholivama.|
+H3484|Yechouroun|NP|-|Nom poétique d’Israël dans le Cantique et la bénédiction de Moïse.|
+H5270|Noa (fille de Tselofhad)|P|-|L’une des cinq filles de Tselofhad. À distinguer de Noé.|
+H7344|Rehovot|L|-|Nom porté par des lieux distincts, dont un puits nommé par Isaac (Gn 26:22).|
+H1039|Beit-Nimra|L|-|Ville rebâtie par les fils de Gad.|
+H1476|Gouni|P|-|Nom notamment porté par un fils de Nephtali.|
+H1630|Garizim|L|-|Montagne sur laquelle doit être prononcée la bénédiction.|
+H2367|Houcham|P|-|Roi d’Édom après Yovav.|
+H2688|Hatsatson-Tamar|L|-|Localité des Amoréens ; elle est identifiée à Ein Guédi dans 2 Ch 20:2.|
+H3370|Yoqchan|P|-|Fils d’Abraham et de Qetoura, père de Cheva et Dedân.|
+H3440|Yichvi|P|-|Nom notamment porté par un fils d’Acher.|
+H4314|Mé-Zahav|P|-|Personnage cité comme ascendant de Méhétavel.|
+H4442|Melchisédech|P|-|Roi de Salem et prêtre du Dieu Très-Haut dans le récit d’Abraham.|
+H5248|Nimrod|P|-|Fils de Kouch, décrit comme un puissant chasseur (Gn 10:8–9).|
+H5852|Atarot|L|-|Nom de plusieurs localités, dont une à l’est du Jourdain.|
+H6312|Pouva|P|-|Nom donné à un fils d’Issakhar ; une forme voisine apparaît en Nb 26:23.|
+H6989|Qetoura|P|-|Femme qu’Abraham épouse dans le récit de Gn 25:1.|
+H7803|Choutélah|P|-|Nom d’un fils d’Éphraïm à l’origine d’une famille.|
+H8072|Samla|P|-|Roi d’Édom, originaire de Masréqa.|
+H1092|Bilhan|P|-|Nom d’un fils d’Étser et d’un descendant de Benjamin (1 Ch 7:10).|
+H1746|Douma|PL|-|Fils d’Ismaël ; nom également associé à une région.|
+H1913|Hadoram|P|-|Nom d’un fils de Yoqtan et d’autres personnages bibliques.|
+H208|Onam|P|-|Nom porté notamment par un fils de Choval.|
+H2366|Houchim|P|-|Nom notamment donné à la descendance de Dan dans la liste de Gn 46:23.|
+H289|Ahiman|P|-|L’un des descendants d’Anaq aperçus par les explorateurs.|
+H3437|Yachouv|P|-|Fils d’Issakhar à l’origine d’une famille.|
+H3866|Loudim|G|-|Peuple rattaché à Mitsraïm dans la généalogie de Gn 10:13.|
+H4031|Magog|PL|-|Fils de Japhet et nom du pays de Gog dans la prophétie d’Ézéchiel (Éz 38:2).|
+H4927|Michma|P|-|Nom porté notamment par un fils d’Ismaël.|
+H5298|Néfeg|P|-|Nom porté notamment par un fils de Yitshar.|
+H5434|Séva|PL|-|Fils de Kouch ; à distinguer de Saba (H7614), dont le nom hébreu est différent.|
+H5548|Salkha|L|-|Localité de l’ancien royaume du Bachan.|
+H6081|Éfer|P|-|Nom porté notamment par un fils de Madian.|
+H6932|Qedémot|L|-|Désert d’où Moïse envoie des messagers à Sihôn.|
+H7216|Ramot|L|-|Nom de localités, dont une ville de refuge en Galaad.|
+H780|Ararat|L|-|Région montagneuse où s’arrête l’arche de Noé. Le verset parle de montagnes, sans nommer un sommet unique.|
+H8149|Senir|L|-|Nom donné à l’Hermon par les Amoréens dans Dt 3:9.|
+H8425|Togarma|PL|-|Fils de Gomer et ancêtre de la population appelée « maison de Togarma » (Éz 38:6).|
+H204|On (ville d’Égypte)|L|-|Ville où officie le prêtre Poti-Féra, père d’Asnat ; identifiée à Héliopolis.|
+H2291|Haggaï (fils de Gad)|P|-|Fils de Gad et ancêtre d’une famille gadite.|
+H294|Ahisamakh|P|-|Père d’Oholiav, artisan appelé à travailler pour le Sanctuaire.|
+H3193|Yotvata|L|-|Étape de l’itinéraire du désert.|
+H368|Émim|G|-|Ancien peuple cité avec les Refaïm et les Zouzim.|
+H4149|Mosséra / Mossérot|L|-|Nom d’une étape de l’itinéraire du désert, sous des formes apparentées.|
+H621|Asnat|P|-|Fille de Poti-Féra et épouse de Joseph en Égypte.|
+H6369|Pikhol|P|-|Chef de l’armée d’Avimélekh, présent lors de son accord avec Abraham.|
+H6741|Tsilla|P|-|L’une des deux femmes de Lémekh dans la généalogie de Caïn.|
+H6855|Tsippora|P|-|Fille de Réouël et épouse de Moïse.|
+H692|Aréli|P|-|Fils de Gad et ancêtre d’une famille gadite.|
+H7708|vallée de Siddim|L|-|Vallée où les rois se rassemblent, associée à la mer Salée.|
+H885|Beérot-Bené-Yaaqan|L|-|Étape dans le rappel de l’itinéraire du désert en Dt 10:6.|
+H1609|Gaatam|P|-|Fils d’Éliphaz, petit-fils d’Ésaü.|
+H1886|Dotân|L|-|Lieu où Joseph retrouve ses frères.|
+H201|Omar|P|-|Fils d’Éliphaz, petit-fils d’Ésaü.|
+H2538|Hamoul|P|-|Fils de Pérets, descendant de Juda.|
+H3337|Yétser|P|-|Fils de Nephtali et ancêtre d’une famille.|
+H4176|Moré|L|-|Nom lié au lieu où Abram s’arrête à Sichem ; un relief portant ce nom est cité en Jg 7:1.|
+H4199|Mizza|P|-|Fils de Réouël, petit-fils d’Ésaü.|
+H4439|Malkiel|P|-|Fils de Beria dans la descendance d’Acher.|
+H5025|Novah|PL|-|Israélite qui donne son nom à Qenat après l’avoir prise.|
+H5241|Nemouël|P|-|Nom notamment porté par un frère de Datân et Aviram.|
+H5879|Énaïm|L|-|Localité près de laquelle Tamar s’assied sur le chemin de Timna.|
+H6063|Aner|P|-|Allié amoréen d’Abram. Le nom désigne aussi une ville en 1 Ch 6:55.|
+H6111|Atsmon|L|-|Localité qui sert de repère à la frontière sud.|
+H6825|Tsefo|P|-|Fils d’Éliphaz, descendant d’Ésaü.|
+H7055|Qemouël|P|-|Nom notamment porté par un fils de Nahor, frère d’Abraham.|
+H788|Achbel|P|-|Fils de Benjamin.|
+H8294|Sérah|P|-|Fille d’Acher, nommée dans la liste des descendants de Jacob.|
+H187|Ouzal|P|-|Fils de Yoqtan dans la généalogie des peuples.|
+H2650|Houppim|P|-|Personnage nommé dans la descendance de Benjamin.|
+H3008|Yigal|P|-|Nom notamment porté par l’explorateur de la tribu d’Issakhar.|
+H3195|Yetour|PL|-|Fils d’Ismaël ; le nom désigne également un groupe (1 Ch 5:19).|
+H3506|Yitrân|P|-|Nom notamment porté par un fils de Dichon dans la généalogie de Séïr.|
+H3641|Kalné|L|-|Nom transmis dans la liste des villes du royaume de Nimrod ; l’identification du lieu est discutée.|?
+H3731|Kaftor|L|-|Région d’origine des Kaftorim mentionnée en Dt 2:23. Son identification géographique est discutée.|?
+H4017|Mivsam|P|-|Nom notamment porté par un fils d’Ismaël.|
+H4105|Méhétavel|P|-|Nom de l’épouse de Hadar, un roi d’Édom ; aussi nom d’un personnage en Ne 6:10.|
+H4506|Manahat|P|-|Fils de Choval ; le nom apparaît aussi comme toponyme en 1 Ch 8:6.|
+H473|Élicha|P|-|Fils de Yavân dans la généalogie de Japhet. À distinguer du prophète Élisée.|
+H5305|Nafich|PL|-|Fils d’Ismaël ; son nom désigne aussi un groupe (1 Ch 5:19).|
+H5762|Avit|L|-|Ville de Hadad, roi d’Édom.|
+H5933|Alva|P|-|Nom d’un chef d’Édom.|
+H7928|Chékhem (descendant de Manassé)|P|-|Ancêtre d’une famille de Manassé en Nb 26:31. À distinguer de la ville de Sichem.|
+H8061|Chemida|P|-|Ancêtre d’une famille de Manassé.|
+H813|Achkenaz|PL|-|Fils de Gomer dans la généalogie de Japhet ; nom d’un royaume dans Jr 51:27.|
+H8344|Chéchaï|P|-|L’un des descendants d’Anaq cités par les explorateurs.|
+H844|Asriel|P|-|Ancêtre d’une famille dans la descendance de Manassé.|
+H938|Bouz|P|-|Fils de Nahor et frère d’Outs dans la généalogie de Gn 22:21.|
+H1028|Beit-Haran|L|-|Ville à l’est du Jourdain, rebâtie par les fils de Gad.|
+H1126|Ben-Oni|P|-|Nom donné par Rachel à son dernier fils ; Jacob l’appelle Benjamin.|
+H1151|Ben-Ammi|PL|-|Fils de Loth présenté comme l’ancêtre des Ammonites.|
+H1412|Goudgoda|L|-|Étape de l’itinéraire du désert dans le rappel de Dt 10:7.|
+H1567|Gal-Ed|L|-|Nom hébreu du monceau de pierres témoin de l’accord entre Jacob et Laban.|

@@ -1,0 +1,100 @@
+H5734|Adna, chef militaire / Adnah|P|-|Nom d’un chef de Manassé rallié à David et d’un chef militaire de Juda (1 Ch 12:21 ; 2 Ch 17:14).|
+H5741|Adriël / Adriel|P|-|Homme de Mehola à qui Saül donne sa fille Mérav (1 S 18:19).|
+H5757|Avvites / Avvim|G|-|Nom donné à un groupe dans la région philistine et aux habitants d’Avva dans le récit des déportations (Jos 13:3 ; 2 R 17:31).|
+H5778|Ofaï / Éphaï|P|-|Homme de Netofa dont les fils se rendent auprès de Guedalia (Jr 40:8).|
+H5793|Outaï / Uthai|P|-|Nom porté par un Judéen établi à Jérusalem et par un homme revenu avec Ezra (1 Ch 9:4 ; Esd 8:14).|
+H5841|Gazaïte / habitant de Gaza|G|-|Gentilé de Gaza dans la liste des villes des Philistins et dans le récit de Samson (Jos 13:3 ; Jg 16:2).|
+H5875|Ein-ha-Qoré / En-Hakkoré|L|-|Source appelée ainsi après la prière de Samson à Léhi (Jg 15:18–19).|
+H5876|Ein-Hadda / En-Hadda|L|-|Localité d’Issachar (Jos 19:21).|
+H5877|Ein-Hatsor / En-Haçor|L|-|Localité fortifiée de Neftali (Jos 19:37).|
+H5878|Ein-Harod / source de Harod|L|-|Source près de laquelle Guidéon campe avant d’affronter Madian (Jg 7:1).|
+H5882|Ein-Eglaïm / En-Eglaim|L|-|Localité qui marque, avec Ein Guedi, l’étendue de la zone de pêche dans la vision d’Ézéchiel (Éz 47:10).|
+H5884|Ein-Rimmon / En-Rimmon|L|-|Localité du repeuplement de Juda au retour de l’exil (Ne 11:29).|
+H5887|Ein-Tappouah / En-Tappuah|L|-|Repère de frontière entre Éphraïm et Manassé (Jos 17:7–8).|
+H5904|Ir-Nahach / Ir-Nachash|L|-|Lieu rattaché à Tehinna dans une généalogie de Juda (1 Ch 4:12).|
+H5905|Ir-Chémech / Ir-Shemesh|L|-|Localité citée dans le territoire de Dan (Jos 19:41).|
+H5987|Amoq / Amok|P|-|Nom cité parmi les prêtres revenus avec Zeroubavel (Ne 12:7, 20).|
+H6024|Anav / Anab|L|-|Ville des montagnes de Juda citée lors de la campagne contre les Anaqim (Jos 11:21 ; 15:50).|
+H6043|Anaya / Anaïa|P|-|Nom d’un homme debout auprès d’Ezra pendant la lecture publique de la Torah (Ne 8:4).|
+H6055|Ananya / Anania|PL|-|Nom d’un lieu occupé par des Benjaminites et d’un homme dans la filiation d’Azarya (Ne 3:23 ; 11:32).|
+H6067|Anat, père de Chamgar / Anath|P|-|Nom dans la désignation de Chamgar fils d’Anat (Jg 3:31 ; 5:6).|
+H6112|Etsni, épithète d’Adino / homme à la lance|NP|-|La lecture traditionnelle donne une épithète en 2 S 23:8. Le récit parallèle décrit la lance du guerrier (1 Ch 11:11).|?
+H6139|Ékronite / habitant d’Ékron|G|-|Épithète du groupe philistin établi à Ékron (Jos 13:3 ; 1 S 5:10).|
+H6164|Arvatite / de la Arava|G|-|Épithète d’Avi-Alvon parmi les guerriers de David (2 S 23:31 ; 1 Ch 11:32).|
+H6204|Orpa / Orpah|P|-|Belle-fille de Noémi qui retourne dans son pays, contrairement à Ruth (Rt 1:4, 14–15).|
+H6278|Et-Qatsin / Eth-Katsin|L|-|Lieu servant à tracer la limite de Zabulon (Jos 19:13).|
+H6281|Éter / Ether|L|-|Localité de la plaine de Juda également attribuée à Siméon (Jos 15:42 ; 19:7).|
+H6303|Padon|P|-|Nom d’une famille inscrite parmi les serviteurs du Temple (Esd 2:44).|
+H6364|Pi-Vesset / Bubastis|L|-|Ville égyptienne citée avec Ôn dans l’oracle d’Ézéchiel (Éz 30:17).|
+H6377|Piton, descendant de Saül / Pithon|P|-|Nom d’un fils de Mikha dans la lignée de Saül (1 Ch 8:35 ; 9:41).|
+H64|Avel-Keramim / Abel des vignes|L|-|Lieu cité comme limite de la campagne de Yifta’h contre les Ammonites (Jg 11:33).|
+H6404|Pélet, nom personnel|P|-|Nom transmis dans une généalogie de Juda et parmi les hommes ralliés à David (1 Ch 2:47 ; 12:3).|
+H6450|Pas-Dammim / Pas-Damim|L|-|Lieu de combat contre les Philistins cité dans les Chroniques (1 Ch 11:13).|
+H6489|Peqod / Pekod|L|-|Région ou population associée à Babylone dans deux oracles (Jr 50:21 ; Éz 23:23).|
+H649|Appaïm / Appayim|P|-|Fils de Nadav dans la généalogie de Juda (1 Ch 2:30–31).|
+H6513|Poura / Purah|P|-|Serviteur que Guidéon emmène pour écouter ce qui se dit dans le camp de Madian (Jg 7:10–11).|
+H6514|Perouda / Perida|P|-|Nom d’une famille classée parmi les descendants des serviteurs de Salomon (Esd 2:55 ; Ne 7:57).|
+H654|Eflal / Ephlal|P|-|Fils de Zavad dans une généalogie de Juda (1 Ch 2:37).|
+H6548|Pharaon Hofra / Apriès|P|-|Roi d’Égypte dont Jérémie annonce qu’il sera livré à ses ennemis (Jr 44:30).|
+H658|Éfès-Dammim / Ephes-Damim|L|-|Lieu où les Philistins campent au début du récit de David et Goliath (1 S 17:1).|
+H66|Avel-Mayim / Abel-Maïm|L|-|Ville du nord frappée par les troupes de Ben-Hadad sous le règne d’Assa (2 Ch 16:4).|
+H6645|Tsivya / Tsibia|P|-|Mère du roi Joas de Juda, originaire de Beér-Cheva (2 R 12:2).|
+H6650|Tsevoïm, vallée / Zeboim|L|-|Nom de la vallée citée dans les incursions philistines et d’un lieu dans la liste de Néhémie (1 S 13:18 ; Ne 11:34).|
+H6690|Tsofah / Tsophach|P|-|Homme de la lignée d’Acher (1 Ch 7:35–36).|
+H6762|Tséla / Sela de Benjamin|L|-|Localité de Benjamin où les ossements de Saül et Jonathan sont inhumés (Jos 18:28 ; 2 S 21:14).|
+H6768|Tséleq / Tselek|P|-|Guerrier de David, qualifié d’Ammonite (2 S 23:37).|
+H6769|Tsiltaï / Tsillethaï|P|-|Nom d’un homme de Benjamin et d’un chef parmi ceux de Manassé ralliés à David (1 Ch 8:20 ; 12:21).|
+H6787|Tsemaraïm / Tsemarajim|L|-|Ville de Benjamin et nom de la hauteur d’où Aviya parle à Israël (Jos 18:22 ; 2 Ch 13:4).|
+H683|Atsalyahou / Atsalia|P|-|Père du scribe Chafan sous le roi Yochiyahou (2 R 22:3).|
+H684|Otsem|P|-|Nom notamment porté par un frère de David (1 Ch 2:15, 25).|
+H6868|Tseréda / Tseredah|L|-|Localité d’origine de Jéroboam fils de Nevat (1 R 11:26).|
+H6890|Tséret-ha-Chahar / Zereth-Shahar|L|-|Localité située sur la montagne de la vallée dans le territoire de Ruben (Jos 13:19).|
+H6964|Qolaya / Kolaja|P|-|Nom d’un ancêtre dans une généalogie de Benjamin et du père d’Achab mentionné par Jérémie (Ne 11:7 ; Jr 29:21).|
+H7026|Qéros / Keros|P|-|Nom d’une famille recensée parmi les serviteurs du Temple (Esd 2:44).|
+H7163|Qeren-ha-Poukh / Keren-Happuc|P|-|Une des trois filles de Job nommées à la fin du récit (Jb 42:14).|
+H719|Arvad / Arwad|L|-|Ville insulaire dont Ézéchiel évoque les marins et les défenseurs (Éz 27:8, 11).|
+H7191|Qichyon / Kishion|L|-|Ville d’Issachar assignée à des lévites (Jos 19:20 ; 21:28).|
+H7274|Roguelim / Rogelim|L|-|Ville de Galaad d’où vient Barzilaï, qui ravitaille David (2 S 17:27 ; 19:32).|
+H7278|Régem-Mélekh / Regem-Melech|P|-|Nom dans la délégation venue interroger les prêtres au sujet du jeûne (Za 7:2–3).|
+H7303|Rohaga / Rohagah|P|-|Fils de Chémer dans la généalogie d’Acher (1 Ch 7:34).|
+H7380|Rivaï / Ribai|P|-|Père d’Ittaï, guerrier originaire de Guiv’a (2 S 23:29).|
+H739|héros puissants de Moab / ariels de Moab|m||Épithète des deux adversaires de Benaya ; le même terme désigne aussi le foyer de l’autel dans Ézéchiel (2 S 23:20 ; Éz 43:15–16).|?
+H7418|Ramot du Néguev / Ramat-Néguev|L|-|Localité méridionale citée parmi les villes de Siméon et les destinataires du butin de David (Jos 19:8 ; 1 S 30:27).|
+H7434|Ramat-ha-Mitspé / Ramath-Mizpah|L|-|Lieu cité sur la frontière de Gad (Jos 13:26).|
+H7436|Ramataïm-Tsofim / Ramathajim-Tsophim|L|-|Lieu d’origine donné à Elqana au début du récit de Samuel (1 S 1:1).|
+H7437|Ramat-Léhi / Ramath-Lehi|L|-|Nom donné au lieu où Samson jette la mâchoire (Jg 15:17).|
+H7498|Rafa / Rapha, nom personnel|P|-|Nom notamment porté par un fils de Béla dans la lignée de Benjamin (1 Ch 8:2).|
+H7530|Rétsef / Réçeph|L|-|Ville citée parmi celles déjà soumises par les rois d’Assyrie (2 R 19:12).|
+H760|Aram-Tsova / Aram de Tsova|L|-|Nom de la région araméenne mentionnée dans le titre du Ps 60:2.|
+H7610|Chear-Yachouv / un reste reviendra|P|-|Nom-signe du fils d’Isaïe qui accompagne son père auprès d’Achaz (Is 7:3).|
+H7630|Chovaï / Shobai|P|-|Nom d’une famille comptée parmi les portiers (Esd 2:42).|
+H7692|chant dit chiggayon / shiggaion|m||Terme musical ou littéraire au titre du Psaume 7 ; une forme apparentée ouvre la prière de Ha 3:1.|?
+H7724|Cheva, scribe de David / Sheva|P|-|Scribe dans la liste des officiers de David (2 S 20:25).|
+H7731|Chovakh / Shobak|P|-|Chef des troupes de Hadadézer, appelé Chofakh dans le récit des Chroniques (2 S 10:16, 18 ; 1 Ch 19:16).|
+H7759|la Choulamite / Sulamite|NP|-|Appellation de la femme interpellée dans le Cantique. Le texte ne la désigne pas comme épouse de Salomon (Ct 7:1).|?
+H7763|Chomer / Shomer|P|-|Nom porté notamment par le parent de Yehozavad dans le récit de la mort de Joas (2 R 12:22).|
+H7774|Choua, famille de l’épouse de Juda / Shoua|P|-|Nom dans l’expression « fille de Choua » donnée à propos de l’épouse de Juda (1 Ch 2:3 ; Gn 38:2).|
+H7777|Choual, lieu ou personne / Shual|PL|-|Nom d’un territoire cité lors des incursions philistines et d’un fils de Tsofah dans Acher (1 S 13:17 ; 1 Ch 7:36).|
+H7780|Chofakh / Sophach|P|-|Dans les Chroniques, nom du chef des troupes de Hadadézer que Samuel nomme Chovakh (1 Ch 19:16, 18 ; 2 S 10:16).|
+H78|Ivtsan / Ibtsan|P|-|Juge originaire de Bethléem qui succède à Yifta’h (Jg 12:8–10).|
+H7831|Chahatsoma / Shahatsom|L|-|Ville attribuée à Issachar (Jos 19:22).|
+H7861|Chitraï / Shitrai|P|-|Responsable des bovins paissant dans le Charon sous David (1 Ch 27:29).|
+H7884|Chihor-Livnat / Shihor-Libnath|L|-|Cours d’eau ou lieu servant à délimiter le territoire d’Acher (Jos 19:26).|
+H792|Echbaal / Eshbaal|P|-|Fils de Saül nommé Ich-Bochet dans le récit de Samuel (1 Ch 8:33 ; 2 S 2:8–10).|
+H7940|Sakhar / Sakar, nom personnel|P|-|Nom notamment porté par le père d’un guerrier de David (1 Ch 11:35).|
+H7977|Chilhi / Shilhi|P|-|Père d’Azouva, la mère de Yéhochafat (1 R 22:42).|
+H8014|Salmaï / Shalmaï|P|-|Nom d’une famille de serviteurs du Temple (Esd 2:46 ; Ne 7:48).|
+H8022|Salmanasar / Chalmaneser|P|-|Roi d’Assyrie qui intervient contre Hochéa d’Israël (2 R 17:3–5).|
+H8037|Chamma, fils d’Agué / Shamma|P|-|Guerrier de David qui tient un champ de lentilles contre les Philistins (2 S 23:11–12).|
+H8044|Chamgar / Shamgar|P|-|Fils d’Anat, il délivre Israël en frappant des Philistins avec un aiguillon à bœufs (Jg 3:31).|
+H806|Achhour / Ashhur|P|-|Personnage de la généalogie de Juda, associé à Teqoa (1 Ch 2:24 ; 4:5).|
+H8093|Chiméa, père de Yonadav / Shimeah|P|-|Nom du frère de David présenté comme père du conseiller d’Amnon (2 S 13:3).|
+H8100|Chimeat / Shiméath|P|-|Mère de l’un des hommes qui tuent Joas ; les Chroniques la disent ammonite (2 R 12:22 ; 2 Ch 24:26).|
+H8112|Chimron-Méron / Shimron-Meron|L|-|Ville citée dans la liste des rois vaincus par Josué (Jos 12:20).|
+H8170|Chaalbonite / de Chaalbon|G|-|Épithète d’Elyahba, guerrier de David (2 S 23:32).|
+H8174|Chaaf / Shaaph|P|-|Nom de plusieurs hommes dans des généalogies de Juda (1 Ch 2:47, 49).|
+H8187|Chearya / Shearia|P|-|Nom porté dans la descendance d’Atsel, lignée de Saul (1 Ch 8:38 ; 9:44).|
+H823|Achna / Ashnah|L|-|Nom apparaissant pour deux lieux dans la liste des villes de la plaine de Juda (Jos 15:33, 43).|
+H8301|Sarid|L|-|Point de départ du tracé de la frontière de Zabulon (Jos 19:10–12).|
+H8310|Sarsékhim / Sarsekim|P|-|Nom transmis dans la liste des officiers babyloniens après la prise de Jérusalem (Jr 39:3).|?
+H8339|Chechbatsar / Sheshbatsar|P|-|Personnage à qui Cyrus remet les objets du Temple ; le texte le nomme gouverneur sans l’identifier à Zeroubavel (Esd 1:8 ; 5:14–16).|

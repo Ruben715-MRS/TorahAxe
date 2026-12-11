@@ -1,0 +1,100 @@
+H5554|Séla / Sela d’Édom|L|-|Place d’Édom que le roi Amatsia prend et renomme Yoqtéel (2 R 14:7).|
+H5570|Senaa / Hassenaa|L|-|Nom cité parmi les rapatriés et dans le récit de la reconstruction de la porte des Poissons (Esd 2:35 ; Ne 3:3).|
+H5660|Avdi / Abdi|P|-|Nom porté notamment dans une généalogie de lévites de la famille de Merari (1 Ch 6:29).|
+H5717|Adiël / Adiel|P|-|Nom de plusieurs hommes, dont l’un est cité parmi les chefs de Siméon (1 Ch 4:36).|
+H5729|Éden, région mésopotamienne / Éden de Telassar|L|-|Les Assyriens citent les gens d’Éden établis à Telassar parmi leurs conquêtes (2 R 19:12). À distinguer du jardin d’Éden.|
+H5740|Éder, nom de lieu ou de personne / Eder|PL|-|Nom d’un lieu du sud de Juda et d’un lévite de la lignée de Merari (Jos 15:21 ; 1 Ch 23:23).|
+H5752|Oded|P|-|Nom du père d’Azarya et d’un prophète qui intervient en faveur de captifs judéens (2 Ch 15:1 ; 28:9).|
+H5809|Azzour / Azzur|P|-|Nom notamment porté par le père du prophète Hanania de Guivon (Jr 28:1).|
+H5812|Azazyahou / Azazia|P|-|Nom notamment porté par un lévite qui joue lors du transport de l’Arche (1 Ch 15:21).|
+H5837|Azriël / Azriel|P|-|Nom porté notamment par un chef de la demi-tribu de Manassé (1 Ch 5:24).|
+H5854|Atrot-Beit-Yoav / Atroth-Beth-Joab|L|-|Lieu rattaché à la descendance de Salma dans la généalogie de Juda (1 Ch 2:54).|
+H5859|Iyon / Ijon|L|-|Ville du nord prise par Ben-Hadad, puis par le roi d’Assyrie (1 R 15:20 ; 2 R 15:29).|
+H6107|Etsem, localité / Etsèm|L|-|Lieu méridional cité parmi les villes de Juda et celles de Siméon (Jos 15:29 ; 19:3).|
+H6142|Iqqech / Ikkesh|P|-|Père d’Ira de Teqoa, l’un des guerriers de David (2 S 23:26).|
+H6253|Achtoret / Astarté|D|-|Divinité des Sidoniens que le récit associe aux cultes adoptés par Salomon (1 R 11:5, 33).|
+H6397|Pelonite / du groupe de Palon|G|-|Épithète d’hommes cités parmi les guerriers de David (1 Ch 11:27, 36). L’origine du gentilé n’est pas donnée.|?
+H6411|Pelaya / Pelaïa|P|-|Nom porté notamment par un descendant de David et par un lévite cité au temps de Néhémie (1 Ch 3:24 ; Ne 8:7).|
+H6444|Peninna / Peninnah|P|-|Épouse d’Elqana et mère de ses enfants, elle est opposée à Hanna au début du livre de Samuel (1 S 1:2–7).|
+H6494|Peqahya / Peqahia|P|-|Fils de Menahem, roi d’Israël renversé par Péqah (2 R 15:22–26).|
+H6727|Tsiha / Tsicha|P|-|Nom d’un groupe de serviteurs du Temple et d’un responsable de ces serviteurs (Esd 2:43 ; Ne 11:21).|
+H6756|Tsalmon / Salmon|PL|-|Nom de la montagne où Abimélekh coupe des branches et d’un guerrier de David (Jg 9:48 ; 2 S 23:28).|
+H6815|Tsaanannim / Tsaanaïm|L|-|Lieu associé à un grand arbre servant de repère près de Qédech (Jos 19:33 ; Jg 4:11).|
+H6882|Tsorite / originaire de Tsora|G|-|Gentilé de familles citées dans les généalogies de Juda (1 Ch 2:53–54).|
+H6886|Tsarfat / Sarepta|L|-|Ville liée à Sidon où une veuve reçoit le prophète Élie pendant la famine (1 R 17:9–16).|
+H6891|Tsartan / Tsarethan|L|-|Lieu mentionné près d’Adam dans le récit de la traversée du Jourdain (Jos 3:16).|
+H6909|Qavtseël / Kabtséel|L|-|Ville du sud de Juda dont est originaire Benaya fils de Yehoyada (Jos 15:21 ; 2 S 23:20).|
+H6981|Qoré / Koré, portier|P|-|Nom d’un portier descendant de Qora’h et d’un responsable de distributions sous Ézéchias (1 Ch 9:19 ; 2 Ch 31:14).|
+H7042|Qelita / Kelita|P|-|Nom porté par un lévite mentionné dans les listes d’Ezra et de Néhémie (Esd 10:23 ; Ne 8:7).|
+H7071|Qana / Kana|L|-|Nom d’un torrent marquant une limite d’Éphraïm et d’une localité sur la frontière d’Acher (Jos 16:8 ; 19:28).|
+H7293|Rahav, monstre primordial / puissance déchaînée|NP|-|La figure de Rahav et de ses alliés exprime une puissance que Dieu abat (Jb 9:13 ; 26:12).|
+H7294|Rahav, nom poétique de l’Égypte / Rahab d’Égypte|L|-|Dans le Ps 87:4, Rahav figure avec Babylone parmi les peuples cités.|
+H7678|Chabbetaï / Shabbethai|P|-|Nom d’un lévite qui participe à l’explication de la Torah au peuple (Ne 8:7).|
+H7766|Chounem / Shunem|L|-|Localité d’Issachar où une femme accueille le prophète Élisée (Jos 19:18 ; 2 R 4:8–10).|
+H8169|Chaalvim / Shaalbim|L|-|Localité de Dan citée aussi sous une forme voisine dans les listes (Jos 19:42 ; Jg 1:35).|
+H8189|Chaaraïm / Shaarayim|L|-|Nom cité en Juda et dans une liste de villes de Siméon ; il figure aussi dans le récit de la fuite des Philistins (Jos 15:36 ; 1 Ch 4:31 ; 1 S 17:52).|
+H8206|Chouppim / Shuppim|P|-|Nom cité dans une généalogie de Benjamin et parmi les portiers (1 Ch 7:12 ; 26:16).|
+H8402|Tivni / Tibni|P|-|Fils de Guinat, rival d’Omri pour la royauté sur Israël (1 R 16:21–22).|
+H8405|Tévets / Thébets|L|-|Lieu où Abimélekh est mortellement blessé en assiégeant une tour (Jg 9:50–54).|
+H8472|Tahpenès, reine d’Égypte / Tahpenes|P|-|Épouse du pharaon dont la sœur est donnée en mariage à Hadad l’Édomite (1 R 11:19–20).|
+H966|Bézeq / Bezek|L|-|Nom du lieu où Adoni-Vézeq est vaincu et d’un lieu où Saül rassemble ses hommes (Jg 1:4–5 ; 1 S 11:8).|
+H1009|Beit-Arbel / Beth-Arbel|L|-|Lieu dont la ruine sert d’exemple dans l’oracle d’Osée (Os 10:14).|
+H1011|Beit-Biri / Beth-Biri|L|-|Localité citée dans le territoire de Siméon (1 Ch 4:31).|
+H1013|Beit-Gader / Beth-Gader|L|-|Lieu associé à Haref dans la généalogie de Juda (1 Ch 2:51).|
+H1014|Beit-Gamoul / Beth-Gamul|L|-|Localité citée dans l’oracle contre les villes de Moab (Jr 48:23).|
+H1015|Beit-Divlataïm / Beth-Diblathaïm|L|-|Localité du plateau moabite citée par Jérémie (Jr 48:22).|
+H1017|originaire de Béthel / Béthélite|G|-|Épithète de Hiel, qui reconstruit Jéricho sous Achab (1 R 16:34).|
+H1025|Beit-ha-Émeq / Beth-Haémeq|L|-|Localité servant à délimiter le territoire d’Acher (Jos 19:27).|
+H1027|Beit-ha-Ram / Beth-Haram|L|-|Ville de la vallée, à l’est du Jourdain, attribuée à Gad (Jos 13:27).|
+H1029|Beit-ha-Chitta / Beth-Shitta|L|-|Lieu nommé sur le trajet des Madianites qui fuient devant Guidéon (Jg 7:22).|
+H1033|Beit-Kar / Beth-Car|L|-|Lieu près duquel les Israélites poursuivent les Philistins après le rassemblement à Mitspa (1 S 7:11).|
+H1034|Beit-Levaot / Beth-Lebaoth|L|-|Ville comprise dans le territoire de Siméon (Jos 19:6).|
+H1041|Beit-Azmavet / Beth-Azmaveth|L|-|Localité citée dans la liste des familles revenues de l’exil (Ne 7:28).|
+H1042|Beit-Anot / Beth-Anoth|L|-|Ville des montagnes de Juda (Jos 15:59).|
+H1048|Beit-Patsets / Beth-Patsets|L|-|Localité attribuée à Issachar (Jos 19:21).|
+H1051|Beit-Rafa / Beth-Rapha|P|-|Nom dans une généalogie de Juda (1 Ch 4:12).|
+H1054|Beit-Tappouah / Beth-Tappuah|L|-|Localité des montagnes de Juda (Jos 15:53).|
+H1066|Bokhim / Bokim|L|-|Lieu appelé ainsi lorsque le peuple pleure et offre un sacrifice (Jg 2:1–5).|
+H1074|Bokherou / Bokeru|P|-|L’un des fils d’Atsel dans la généalogie de Benjamin (1 Ch 8:38).|
+H1081|Baladan|P|-|Père du roi babylonien qui envoie à Ézéchias des lettres et un présent (2 R 20:12).|
+H1095|Beltéchatsar / Belteshatsar|P|-|Nom donné à Daniel à la cour de Babylone ; à distinguer du nom du roi Belchatsar (Dn 1:7 ; 5:1).|
+H1114|Bilchan / Bilshan|P|-|Nom d’un homme cité avec Zeroubavel au retour de l’exil (Esd 2:2).|
+H112|Iddo d’Ahava / Iddo de Casiphia|P|-|Nom de l’homme auquel Ezra fait demander des serviteurs pour le Temple (Esd 8:15–17).|
+H1132|Ben-Zohet / Ben-Zocheth|P|-|Nom d’un personnage de la généalogie de Juda (1 Ch 4:20).|
+H1134|Ben-Hayil / Ben-Chaïl|P|-|Officier envoyé par Yéhochafat pour faire enseigner en Juda (2 Ch 17:7).|
+H1135|Ben-Hanan / Ben-Chanan|P|-|Personnage cité parmi les descendants de Chimon (1 Ch 4:20).|
+H1139|Bné-Brak / Bene-Berak|L|-|Localité citée parmi les villes attribuées à Dan (Jos 19:45).|
+H1150|Bina, nom de personne / Bine’a|P|-|Personnage de la descendance de Saül dans les généalogies des Chroniques (1 Ch 8:37).|
+H1153|Bessaï / Besai|P|-|Nom d’une famille inscrite parmi les serviteurs du Temple (Esd 2:49).|
+H1174|Baal-Hamon|L|-|Lieu de la vigne attribuée à Salomon dans le Cantique (Ct 8:11).|
+H1175|Bealot / Bealoth|L|-|Localité du sud de Juda dans la liste de Josué (Jos 15:24).|
+H1178|Baal-Hatsor / Baal-Haçor|L|-|Lieu proche d’Éphraïm où Absalom fait tondre ses troupeaux (2 S 13:23).|
+H1184|Baalé-Yehouda / Baalé-Juda|L|-|Lieu d’où David part pour faire monter l’Arche ; comparer Qiryat-Yearim dans le récit parallèle (2 S 6:2 ; 1 Ch 13:5–6).|
+H1190|Baal-Chalicha / Baal-Shalisha|L|-|Lieu d’où un homme apporte à Élisée des pains de prémices (2 R 4:42).|
+H1192|Baalat-Beer / Baalath-Béer|L|-|Localité en bordure des villes attribuées à Siméon (Jos 19:8).|
+H1193|Baal-Tamar|L|-|Lieu où Israël déploie ses forces dans la bataille contre Benjamin (Jg 20:33).|
+H1213|Batslout / Batslit|P|-|Nom d’une famille de serviteurs du Temple, écrit sous deux formes selon la liste (Esd 2:52 ; Ne 7:54).|
+H1218|Botsqat / Botscath|L|-|Localité de Juda d’où vient Yedida, la mère de Yochiyahou (Jos 15:39 ; 2 R 22:1).|
+H1227|Baqbouq / Bakbuk|P|-|Nom d’une famille inscrite parmi les serviteurs du Temple (Esd 2:51).|
+H1232|Bouqqiya / Bukkia|P|-|Fils de Héman, cité parmi les chantres du Temple (1 Ch 25:4, 13).|
+H1255|Berodakh-Baladan / Merodakh-Baladan|P|-|Roi de Babylone qui envoie une délégation à Ézéchias ; le nom est écrit avec une initiale différente en Isaïe (2 R 20:12 ; Is 39:1).|
+H1268|Berotaï / Berota|L|-|Ville liée au royaume de Hadadézer, où David prend du bronze (2 S 8:8 ; Éz 47:16).|
+H1269|Birzot / Birzoth|P|-|Nom transmis dans une généalogie de la tribu d’Acher (1 Ch 7:31).|
+H1292|Barakhël / Barakel|P|-|Père d’Élihou, l’interlocuteur de Job (Jb 32:2).|
+H1302|Barqos / Barkos|P|-|Nom d’une famille citée dans les listes des serviteurs du Temple (Esd 2:53).|
+H131|Adoumim / montée d’Adoummim|L|-|Passage servant de repère à la frontière entre Juda et Benjamin (Jos 15:7 ; 18:17).|
+H1337|Bat-Rabbim / porte de Bat-Rabbim|L|-|Porte nommée auprès des bassins de Hechbon dans une image du Cantique (Ct 7:5).|
+H1340|Bat-Choua, nom de Batchéva / Bath-Shoua|P|-|Nom employé dans les Chroniques pour la mère de Salomon (1 Ch 3:5 ; 2 S 12:24).|
+H1359|Gov / Gob|L|-|Lieu de combats entre les guerriers de David et les Philistins (2 S 21:18–19).|
+H1382|Guevalite / habitant de Gueval|G|-|Nom d’un peuple côtier ; ses artisans participent à la préparation des pierres du Temple (Jos 13:5 ; 1 R 5:32).|
+H1403|Gavriel / Gabriel|NP|-|Messager céleste qui vient expliquer à Daniel la vision qu’il a reçue (Dn 8:16–17 ; 9:21–22).|
+H141|Adoniram|P|-|Responsable de la corvée sous Salomon (1 R 4:6 ; 5:28).|
+H1424|Gadi, père de Menahem / Gadi|P|-|Père de Menahem, qui renverse Challoum en Israël (2 R 15:14).|
+H1437|Guiddalti / Giddalti|P|-|Fils de Héman compté parmi les chanteurs (1 Ch 25:4, 29).|
+H1450|Guederot / Gederoth|L|-|Une des villes de la plaine de Juda prises par les Philistins sous Achaz (Jos 15:41 ; 2 Ch 28:18).|
+H146|Addar, lieu ou personne / Addar|PL|-|Nom d’un lieu servant de repère au sud de Juda et d’un Benjaminite (Jos 15:3 ; 1 Ch 8:3).|
+H1485|Gour-Baal / Gur-Baal|L|-|Localité associée aux Arabes lors des campagnes d’Ouzia (2 Ch 26:7).|
+H1495|Gazez|P|-|Nom répété dans une branche de la généalogie de Caleb (1 Ch 2:46).|
+H1502|Gazzam|P|-|Nom d’une famille des serviteurs du Temple répertoriée au retour (Esd 2:48).|
+H151|Adoram, forme courte d’Adoniram / Adoram|P|-|Nom donné au responsable de la corvée au temps de David et dans le récit de la révolte sous Roboam (2 S 20:24 ; 1 R 12:18).|
+H1511|Guizrite / Girzite|G|-|Groupe nommé parmi ceux que David attaque alors qu’il séjourne chez Akhich (1 S 27:8) ; la forme du nom varie selon la lecture.|?

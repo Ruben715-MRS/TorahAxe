@@ -1,0 +1,100 @@
+H2179|il a attaqué à l’arrière|||Amalek attaque les traînards à l’arrière du camp d’Israël (Dt 25:18).|
+H2221|semence à semer|m|זרע|La loi distingue la semence sèche de la semence mouillée (Lv 11:37–38).|
+H2390|de plus en plus fort / puissant|adj|חזק|Au Sinaï, le son du chofar se fait de plus en plus fort (Ex 19:19).|
+H2551|compassion / pitié|f|חמל|C’est par compassion que l’Éternel fait sortir Loth et sa famille de Sodome (Gn 19:16).|
+H2629|il a muselé / il a fermé la bouche|||La Torah interdit de museler le bœuf lorsqu’il foule le grain (Dt 25:4).|
+H2747|burin / outil à graver|m||Le mot décrit l’outil employé par Aaron pour façonner le veau d’or (Ex 32:4) et un instrument d’écriture en Is 8:1.|?
+H2794|artisan du métal|m|חרש|En Gn 4:22, le mot est associé au travail du bronze et du fer.|
+H2892|limpidité / pureté|m|טהר|Ex 24:10 évoque la limpidité du ciel ; en Lv 12:4, le mot apparaît dans les lois de purification après une naissance.|
+H2960|lourde charge / fardeau|m|טרח|Moïse dit ne pas pouvoir porter seul la charge et les différends du peuple (Dt 1:12).|
+H3006|terre ferme / sol sec|f|יבש|La terre ferme est opposée à l’eau dans le signe annoncé à Moïse (Ex 4:9).|
+H3180|daim / cervidé|m||Animal permis à la consommation, cité en Dt 14:5. L’identification précise est discutée.|?
+H3349|obéissance / soumission|f||Dans la bénédiction de Juda, le mot est associé aux peuples (Gn 49:10). La construction est interprétée de plusieurs façons.|?
+H3399|il s’est précipité / il s’est engagé à tort|||L’ange reproche à Balaam la voie qu’il a prise (Nb 22:32). Le verbe rare est compris diversement.|?
+H3631|épuisement / dépérissement|m|כלה|En Dt 28:65, les yeux dépérissent dans l’attente ; en Is 10:22, le mot évoque la destruction.|
+H3839|peuplier blanc / arbre à bois clair|m|לבן|Jacob écorce notamment des branches de cet arbre (Gn 30:37). Son identification botanique est discutée.|?
+H3856|il a dépéri / il s’est épuisé|||L’Égypte et Canaan s’épuisent à cause de la famine (Gn 47:13).|
+H3955|suc / substance onctueuse|m||Le goût de la manne est comparé à une préparation à l’huile (Nb 11:8). En Ps 32:4, le mot évoque la vigueur qui se dessèche.|?
+H4202|vivres / provisions de bouche|m|זון|Joseph envoie des vivres à son père pour le voyage (Gn 45:23).|
+H4290|effraction / intrusion par un passage creusé|f|חתר|La loi traite le cas d’un voleur surpris en pleine effraction (Ex 22:1–2).|
+H4464|mamzer (statut de filiation en halakha)|m|-|Terme de Dt 23:3. La halakha l’applique à la naissance issue de certaines unions interdites, pas à tout enfant né hors mariage (Yevamot 4:13).|
+H4499|fuite / déroute|f|נוס|En Lv 26:36, le bruit d’une feuille suffit à provoquer une fuite.|
+H4859|prêt / somme prêtée|f|נשא|Le prêteur ne doit pas entrer chez l’emprunteur pour saisir son gage (Dt 24:10–11).|
+H4893|défaut / altération|m|שחת|Le défaut rend un animal impropre à l’offrande (Lv 22:25).|
+H4942|enclos du bétail / bercail|m||Issakhar est décrit comme un âne robuste couché entre les enclos (Gn 49:14). Le sens exact du terme est débattu.|?
+H5115|il a glorifié / il a embelli|||Le Cantique de la mer dit « c’est mon Dieu et je le glorifierai » ; une autre lecture rattache la formule à la demeure divine (Ex 15:2).|?
+H5198|résine odorante / stacté|m|נטף|L’un des ingrédients de l’encens du Sanctuaire (Ex 30:34). Le mot évoque une résine qui goutte.|?
+H5226|en face de / vis-à-vis de|prep||Israël doit camper en face de Baal-Tsefon (Ex 14:2).|
+H5366|fente du rocher / crevasse|f|נקר|L’Éternel place Moïse dans une fente du rocher au passage de Sa gloire (Ex 33:22).|
+H5398|il a soufflé (du vent)|||Dans le Cantique de la mer, l’Éternel souffle et la mer recouvre les poursuivants (Ex 15:10).|
+H546|en vérité / effectivement|adv||Abraham reconnaît devant Avimélekh le lien qui l’unit à Sarah (Gn 20:12).|
+H5657|personnel de maison / service|f|עבד|La prospérité d’Isaac est décrite par ses troupeaux et son nombreux personnel (Gn 26:14).|
+H5694|boucle d’oreille / anneau|m||Parmi les bijoux apportés en offrande après la campagne contre Madian (Nb 31:50).|
+H596|il s’est plaint / il a murmuré|||Le récit de Tavéra commence par les plaintes du peuple (Nb 11:1).|
+H6075|il a osé s’avancer / il s’est obstiné|||Malgré l’avertissement de Moïse, des Israélites s’obstinent à monter vers la montagne (Nb 14:44).|
+H618|grenier à grain / réserve de récoltes|m||Les greniers figurent parmi les bénédictions liées à la récolte (Dt 28:8).|
+H6188|il a traité comme interdit au titre de la orla|||Le verbe introduit l’interdiction de consommer les fruits d’un arbre pendant ses trois premières années (Lv 19:23).|
+H6196|platane|m||Un des arbres dont Jacob prend des branches (Gn 30:37). L’identification varie selon les traditions.|?
+H6226|fumant / couvert de fumée|adj|עשן|Le mont Sinaï est tout fumant lorsque l’Éternel y descend dans le feu (Ex 20:18).|
+H6339|il est resté ferme / il s’est fortifié|||Dans la bénédiction de Joseph, ce sont ses bras dont la vigueur est décrite (Gn 49:24).|?
+H6545|chevelure laissée libre / cheveux non coupés|m|פרע|Le nazir doit laisser croître ses cheveux pendant son vœu (Nb 6:5).|
+H6546|chef / meneur|m||Dans le Cantique de Moïse, le mot est employé pour les chefs ennemis ; la formule a plusieurs lectures (Dt 32:42).|?
+H6627|excrément / déjection|f|יצא|La Torah prescrit d’enfouir les déjections hors du camp (Dt 23:13–15).|
+H6712|rire / éclat de rire|m|צחק|Sarah parle du rire que suscite la naissance d’Isaac (Gn 21:6).|
+H678|notable / personnage de haut rang|m||Les notables d’Israël sont mentionnés au moment de l’alliance du Sinaï (Ex 24:11).|
+H6792|troupeau de petit bétail|m||Les tribus de Ruben et de Gad doivent bâtir des enclos pour leurs troupeaux (Nb 32:24).|
+H6796|épine / aiguillon|m||Les habitants restants sont comparés à des épines dans les yeux (Nb 33:55).|
+H685|bracelet / anneau porté au bras|f||Bijou apporté avec d’autres objets d’or en Nb 31:50.|
+H6856|ongle / pointe d’un stylet|||Les ongles sont mentionnés en Dt 21:12 ; le terme désigne aussi la pointe qui grave (Jr 17:1).|
+H6864|silex tranchant|m||Tsippora se sert d’une pierre tranchante pour la circoncision (Ex 4:25).|
+H6916|casse (écorce aromatique)|f||Un des aromates de l’huile d’onction du Sanctuaire (Ex 30:24).|?
+H6952|assemblée / communauté|f|קהל|La Torah est appelée héritage de l’assemblée de Jacob (Dt 33:4).|
+H70|siège d’accouchement / dispositif à deux pierres|m||Dans le récit des sages-femmes, le mot est au duel (Ex 1:16). En Jr 18:3, il désigne le tour du potier.|?
+H7106|il a raclé / il a gratté|||Dans les lois de la tsaraat des maisons, on racle l’enduit intérieur (Lv 14:41).|
+H7232|il a décoché des flèches|||Les archers attaquent Joseph dans la bénédiction de Jacob (Gn 49:23).|
+H7242|collier / chaîne de cou|m||Pharaon met un collier d’or au cou de Joseph (Gn 41:42).|
+H7255|quart / quatrième part|m|רבע|Balaam demande qui pourrait compter même une quatrième part d’Israël (Nb 23:10).|
+H7305|intervalle / espace entre deux éléments|m|רוח|Jacob ordonne de laisser un intervalle entre les troupeaux (Gn 32:17). En Est 4:14, le mot désigne un soulagement.|
+H7309|répit / soulagement|f|רוח|Pharaon voit qu’il a du répit après la plaie des grenouilles (Ex 8:11).|
+H7330|maigre / peu fertile|adj|רזה|Les explorateurs doivent observer si le pays est fertile ou pauvre (Nb 13:20).|
+H736|caravane / groupe de voyageurs|f|ארח|La caravane d’Ismaélites qui descend en Égypte est aperçue par les frères de Joseph (Gn 37:25).|
+H7492|il a fracassé / il a brisé en morceaux|||Le Cantique de la mer décrit l’ennemi fracassé par la droite de l’Éternel (Ex 15:6).|
+H7700|démon|m||Le Cantique de Moïse évoque des sacrifices offerts à des démons (Dt 32:17).|
+H8280|il a lutté / il a tenu tête|||Le nom Israël est expliqué par la lutte de Jacob avec des êtres divins et humains (Gn 32:29).|
+H8288|lanière de sandale|m||Abraham refuse de prendre au roi de Sodome jusqu’à une lanière de sandale (Gn 14:23).|
+H8335|service rituel / ministère|m|שרת|Désigne le service auquel sont destinés les ustensiles du Sanctuaire (Nb 4:12).|
+H8377|antilope sauvage / grand bovidé sauvage|m||Animal autorisé dans la liste de Dt 14:5. L’espèce exacte n’est pas certaine.|?
+H8506|quota / quantité fixée|m|תכן|Les Israélites doivent fournir la même quantité de briques malgré la suppression de la paille (Ex 5:18).|
+H8511|il a suspendu / il est resté en suspens|||L’image de la vie suspendue exprime l’insécurité (Dt 28:66).|
+H8541|stupeur / égarement|m|תמה|La stupeur du cœur figure parmi les malheurs décrits en Dt 28:28.|
+H8569|opposition / hostilité|f|נוא|Après la faute des explorateurs, Israël doit connaître l’opposition divine (Nb 14:34). La nuance exacte est discutée.|?
+H8591|il a trompé / il s’est joué de quelqu’un|||Jacob craint de passer pour un trompeur aux yeux d’Isaac (Gn 27:12).|
+H1068|pleurs de deuil|f|בכה|Le mot désigne les pleurs à la mort de Jacob (Gn 50:4).|
+H1200|incendie / feu propagé|f|בער|La loi traite le cas d’un feu qui s’étend et consume un champ (Ex 22:5).|
+H1211|oignon|m||Les Israélites se souviennent, entre autres aliments, des oignons consommés en Égypte (Nb 11:5).|
+H1244|sanction / examen judiciaire|f|בקר|Terme rare employé pour le cas de la servante fiancée (Lv 19:20). La nature de la mesure a reçu plusieurs interprétations.|?
+H1278|création inédite / fait nouveau|f|ברא|Moïse annonce un fait nouveau si la terre doit engloutir les rebelles (Nb 16:30).|
+H1371|chauve du front|adj||La calvitie du front n’est pas à elle seule une impureté (Lv 13:41).|
+H1384|bossu / présentant une déformation|adj||Terme de la liste des défauts qui empêchent le service sacerdotal (Lv 21:20). Son identification est discutée.|?
+H1392|bouton floral / tige montée|m||Le lin est déjà en tige ou en bouton quand la grêle le frappe (Ex 9:31).|?
+H1509|terre isolée / terre inaccessible|f|גזר|Le bouc de Yom Kippour emporte les fautes vers une terre isolée (Lv 16:22).|
+H1512|ventre / dessous du corps|m||Le serpent est condamné à avancer sur son ventre (Gn 3:14).|
+H1613|bois de gopher|m||Bois prescrit pour construire l’arche de Noé (Gn 6:14). L’identification au cyprès reste une hypothèse.|?
+H1645|produit de la terre / pousse|m||En Dt 33:14, le mot désigne ce que les mois font produire à la terre.|
+H1671|langueur / chagrin accablant|m|דאב|Le terme est associé à l’âme qui dépérit dans les avertissements de l’alliance (Dt 28:65).|
+H1676|rapace diurne|f||Oiseau interdit cité en Lv 11:14. Il est souvent identifié à un milan, sans certitude.|?
+H1679|vigueur qui dure / repos|m||Mot rare de la bénédiction d’Acher (Dt 33:25) ; le sens est très discuté.|?
+H1703|paroles enseignées / propos|f|דבר|Le terme apparaît dans la bénédiction finale de Moïse à propos des paroles reçues (Dt 33:3).|
+H1711|il s’est multiplié comme les poissons|||Jacob souhaite aux fils de Joseph de se multiplier au milieu du pays (Gn 48:16).|
+H1727|il a dépéri de chagrin / il a langui|||Dans les avertissements, les maladies font languir l’âme (Lv 26:16).|
+H1738|il a souffert d’une indisposition|||En Lv 12:2, le verbe appartient à l’expression qui évoque l’indisposition menstruelle.|
+H1743|il a pilé au mortier|||La manne peut être pilée dans un mortier avant cuisson (Nb 11:8).|
+H1786|battage du grain|m|דוש|La bénédiction fait se prolonger le battage jusqu’aux vendanges (Lv 26:5).|
+H1788|antilope / cervidé sauvage|m||Animal autorisé en Dt 14:5. L’espèce exacte est discutée.|?
+H1795|écrasement / lésion par écrasement|m|דכה|Le mot entre dans une expression de Dt 23:2 qui désigne une mutilation.|
+H1816|inflammation brûlante|f|דלק|Maladie citée dans les avertissements de l’alliance (Dt 28:22), sans équivalent médical certain.|
+H1831|jus de la récolte / produit liquide de la récolte|m|דמע|Avec la production des champs, le liquide de la récolte fait l’objet d’un prélèvement à ne pas retarder (Ex 22:28).|?
+H184|il a tracé / il a délimité|||Le verbe s’emploie pour fixer la frontière orientale du pays (Nb 34:10).|
+H1951|il s’est empressé / il a agi avec présomption|||Malgré l’avertissement divin, les Israélites s’empressent de monter vers la montagne (Dt 1:41–43).|?
+H20|pastèque / melon d’eau|||Fruit dont les Israélites se souviennent en évoquant l’Égypte (Nb 11:5).|
+H2018|renversement / destruction des villes|f|הפך|Le mot décrit la destruction des villes de la plaine, à laquelle Loth échappe (Gn 19:29).|

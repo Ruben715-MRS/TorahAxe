@@ -1,0 +1,100 @@
+H8347|Chéchakh / nom codé de Babylone|L|-|Nom employé dans les oracles contre Babylone (Jr 25:26 ; 51:41).|
+H8349|Chachaq / Shashak|P|-|Personnage cité dans la généalogie de Benjamin (1 Ch 8:14, 25).|
+H8387|Taanat-Chilo / Taanath-Shiloh|L|-|Localité servant à tracer la frontière d’Éphraïm (Jos 16:6).|
+H8412|Tadmor / Tamar|L|-|Nom transmis dans les récits des constructions de Salomon ; les formes divergent entre la lecture de Rois et les Chroniques (1 R 9:18 ; 2 Ch 8:4).|?
+H8436|Tilon / Toulon|P|-|Nom figurant dans une généalogie de Juda (1 Ch 4:20).|
+H8445|Toqahat / Tokhath|P|-|Ancêtre du mari de Houlda dans la généalogie donnée par les Chroniques (2 Ch 34:22).|
+H8483|Tahtim-Hodchi|L|-|Étape du recensement de David, dont la localisation est incertaine (2 S 24:6).|?
+H850|Echton / Eshton|P|-||
+H8512|Tel-Aviv de Babylonie / Tel-Abib|L|-|Lieu où Ézéchiel rejoint les exilés près du Kevar (Éz 3:15).|
+H8515|Telassar|L|-||
+H8547|Témah / Temach|P|-||
+H8576|Tanhoumet / Tanhumeth|P|-||
+H8607|Tifsah / Tiphsach|L|-|Nom d’un lieu à la limite du royaume de Salomon et d’une ville attaquée par Menahem (1 R 5:4 ; 2 R 15:16).|
+H8616|Tiqva, nom personnel / Tikva|P|-||
+H8640|Tirhaqa / Taharqa|P|-|Roi de Kouch dont la marche contre les Assyriens est annoncée à Sennachérib (2 R 19:9).|
+H8657|Térech / Teresh|P|-||
+H879|Beér-Élim / puits d’Élim|L|-||
+H904|Bigtan / Bigthana|P|-|Officier dont Mardochée découvre le complot avec Térech (Est 2:21–23 ; 6:2).|
+H917|Bedan|P|-||
+H932|Bohan / pierre de Bohan|P|-||
+H940|Bouzite / du groupe de Bouz|G|-||
+H1064|Bekhorat / Bekorath|P|-||
+H1084|Bilgaï / Bilgai|P|-||
+H1088|Bala / Balah|L|-||
+H111|Adad, forme du nom de Hadad l’Édomite / Adad|P|-||
+H1112|Belchatsar / Balthazar|P|-|Roi babylonien du récit du banquet et de l’inscription sur le mur (Dn 5:1–6).|
+H1117|Bama, nom de haut lieu / Bamah|NP|-|Le verset rapproche ce nom de la fréquentation des hauts lieux (Éz 20:29).|
+H1118|Bimhal|P|-||
+H1122|Ben, nom personnel / Ben le lévite|P|-|Nom transmis dans une liste de lévites affectés au transport de l’Arche (1 Ch 15:18).|?
+H114|Addon / Addôn|L|-|Nom cité parmi les lieux de départ de rapatriés dont la filiation n’est pas établie (Ne 7:61).|?
+H1148|Beninou / Beninu|P|-||
+H115|Adoraïm / Adorajim|L|-||
+H1152|Bessodeya / Besodeja|P|-||
+H118|Adalya / Adalia|P|-||
+H1180|mon maître, appellation baali / mon baal|T|-|Os 2:18 oppose cette manière d’appeler Dieu à « mon époux ».|
+H1182|Beelyada / Beeliada|P|-||
+H1183|Bealya / Bealia|P|-||
+H1185|Baalis|P|-|Roi ammonite que Yohanan accuse d’avoir envoyé Ichmaël tuer Guedalia (Jr 40:14).|
+H1199|Baara|P|-||
+H1202|Baasseya / Baaseja|P|-||
+H1203|Beechtera / Beeshterah|L|-||
+H1230|Baqbaqqar / Bakbakkar|P|-||
+H1256|Beraya / Beraïa|P|-||
+H1273|Bahourimite / originaire de Bahourim|G|-||
+H1275|Béri, descendant d’Acher / Beri|P|-||
+H1276|Bérites / gens de Béri|G|-|Groupe nommé à la fin de l’itinéraire de Chéva fils de Bikhri (2 S 20:14).|?
+H128|Adama / Adamah|L|-||
+H1282|Bariah / Bariach|P|-||
+H1286|Berit, divinité de Sichem / El-Berit|D|-||
+H129|Adami / Adami-ha-Néqev|L|-||
+H1307|Beérotite, forme בֵּרֹתִי / de Beérot|G|-|Épithète de Naharai dans les Chroniques, différente dans sa graphie de celle de Samuel (1 Ch 11:39 ; 2 S 23:37).|
+H1312|Bichlam / Bishlam|P|-||
+H1329|Betoul / Bethul|L|-||
+H133|Admata / Admatha|P|-||
+H1332|Bitya / Bithia|P|-|Fille du pharaon mentionnée comme épouse de Méred (1 Ch 4:18).|
+H1338|Bitron / Bithron|L|-||
+H135|Addan / Addân|L|-|Forme du nom Addon dans les listes du retour (Esd 2:59 ; Ne 7:61).|?
+H1373|Gabbaï / Gabbai|P|-||
+H1374|Guevim / Gebim|L|-||
+H1380|Gueval, Byblos / Gebal de Phénicie|L|-|Les artisans de Gueval réparent les navires dans l’image de Tyr (Éz 27:9).|
+H1381|Gueval, région du psaume / Gebal|L|-|Territoire cité au milieu de plusieurs peuples voisins d’Israël (Ps 83:8).|?
+H1388|Guiv’a de Juda / Giba|L|-||
+H1394|Guivat / Gibéath|L|-||
+H1395|Guivatite / originaire de Guiv’a|G|-||
+H1398|Guéver / Geber|P|-||
+H1402|Guibbar / Gibbar|P|-|Nom inscrit dans la liste des rapatriés ; la liste parallèle présente une autre forme (Esd 2:20 ; Ne 7:25).|?
+H1408|Gad, divinité de la Fortune / Fortune|D|-|En Is 65:11, on dresse une table pour Gad ; il ne s’agit pas du fils de Jacob.|
+H1440|Guideom / Gidom|L|-||
+H1445|Guéder / Geder|L|-||
+H1449|Guédera / Gederah|L|-||
+H1451|Guédérite / originaire de Guéder|G|-||
+H1452|Guéderatite / originaire de Guédera|G|-||
+H1453|Guéderotaïm / Gederothaïm|L|-||
+H1483|Gour / montée de Gour|L|-||
+H1493|Guizonite / de Guizon|G|-||
+H1520|Guiah / Giach|L|-||
+H1529|Guéchân / Geshan|P|-||
+H1553|Guelilot / Geliloth|L|-||
+H1562|Guilalaï / Gilalai|P|-||
+H1575|Gammadim / gardes des tours de Tyr|G|-|Groupe cité parmi les défenseurs de Tyr. Le nom est aussi compris comme désignant des hommes de guerre (Éz 27:11).|?
+H1577|Gamoul / Gamul|P|-||
+H1579|Guimzo / Gimzo|L|-||
+H1601|Goa / Goah|L|-||
+H1636|Garmite|G|-|Épithète donnée à Qeïla dans la généalogie de Juda (1 Ch 4:19).|?
+H1658|Guichpa / Gishpa|P|-||
+H1689|Divla / Dibla|L|-|Nom transmis dans la formule qui marque l’étendue de la dévastation (Éz 6:14).|?
+H169|Ohel, nom personnel / Ohel|P|-||
+H1691|Divlaïm / Diblaïm|P|-||
+H1708|Dabbéchet / Dabbesheth|L|-||
+H1720|Dedanites / gens de Dedan|G|-||
+H1735|Dodavahou / Dodavah|P|-||
+H1737|Dodaï, chef militaire / Dodai|P|-||
+H177|Ouel / Uel|P|-||
+H1776|Dimona / Dimonah|L|-||
+H179|Ovil / Obil|P|-|Ismaélite responsable des chameaux sous David (1 Ch 27:30).|
+H1810|Dilean / Dilan|L|-||
+H1813|Dalfon / Dalphon|P|-||
+H1829|Dimna / Dimnah|L|-||
+H1833|étoffe de Damas / Damas|NP|-|En Am 3:12, le terme entre dans une expression de lecture difficile qui évoque une couche ou Damas.|?
+H1837|Danna / Dannah|L|-||

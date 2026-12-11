@@ -1,0 +1,100 @@
+H284|Ahihoud, Benjaminite nommé dans le récit de la déportation à Manahath|P|-||
+H2867|Hatath, fils d’Otniel dans les Chroniques|P|-||
+H287|Ahimoth, descendant de Kehath par Elkana|P|-||
+H2880|Tibhath, ville du royaume de Hadadézer|L|-||
+H2882|Tebaliahou, fils de Hosa et portier du sanctuaire|P|-||
+H2886|Tabrimmon, père de Ben-Hadad et fils de Hezyon|P|-||
+H2887|Tévèt, dixième mois du calendrier biblique|NP|-|Mois où Esther est conduite auprès du roi (Esther 2,16).|
+H2888|Tabbath, lieu cité dans la fuite des Madianites|L|-|Sa localisation précise reste incertaine.|?
+H291|Ahian, fils de Chemida dans les Chroniques|P|-||
+H292|Ahinadab, fils d’Iddo et intendant de Salomon à Mahanaïm|P|-||
+H2923|Telaïm, lieu où Saül rassemble ses troupes|L|-|Son identification avec Télem n’est pas certaine.|?
+H2955|Tafat, fille de Salomon et épouse de Ben-Abinadab|P|-||
+H2972|Yaïrite, qualificatif d’Ira, prêtre de David|G|-||
+H2979|Yeatraï, fils de Zérah dans la généalogie de Guerchom|P|-||
+H2996|Yavné, ville dont Ozias abat les murailles|L|-||
+H2997|Yibneya, fils de Yerohaam|P|-||
+H2998|Yibniya, ancêtre de Mechoullam dans les Chroniques|P|-||
+H300|Ahichahar, fils de Bilhan dans la généalogie de Benjamin|P|-||
+H3000|Yevérékhiahou, père de Zacharie, témoin chez Isaïe|P|-||
+H3005|Yivsam, fils de Tola dans la généalogie d’Issacar|P|-||
+H301|Ahichar, intendant du palais de Salomon|P|-||
+H3012|Yigdaliahou, père de Hanan dans Jérémie|P|-||
+H3017|Yagour, ville du sud du territoire de Juda|L|-||
+H303|Ahlab, localité que la tribu d’Aser ne conquit pas|L|-||
+H3030|Yidala, localité du territoire de Zabulon|L|-||
+H3031|Yidbach, nommé dans la généalogie d’Étam|P|-||
+H3036|Yadon, le Méronotite qui travaille aux remparts|P|-||
+H3040|Yedida, mère du roi Josias|P|-||
+H3041|Yedidia, nom donné à Salomon dans le récit de Nathan|P|-||
+H3055|Yehoud, localité du territoire de Dan|L|-||
+H3056|Yehdaï, personnage de la généalogie de Caleb|P|-||
+H3057|Yehoudiya, la femme judéenne nommée dans les Chroniques|P|-|Peut se comprendre comme un qualificatif plutôt qu’un nom.|?
+H308|Ahasbaï, père du guerrier Élifélèt|P|-||
+H3081|Yehoukal, envoyé de Sédécias auprès de Jérémie|P|-||
+H3084|Yehossef, forme du nom de Joseph au Psaume 81|P|-||
+H3089|Yehochêva, fille de Joram qui sauve Joas|P|-||
+H31|Abihoud, fils de Béla dans la généalogie de Benjamin|P|-||
+H3108|Yozakar, fils de Chimeath et meurtrier de Joas|P|-||
+H3112|Yoyakhin, forme courte du nom du roi Yoyakîn dans Ézéchiel|P|-||
+H3116|Youkal, fils de Chélémya qui s’en prend à Jérémie|P|-|Forme abrégée de Yehoukal (H3081), même personnage.|
+H3125|Grec, membre du peuple de Yavân|G|-||
+H313|Aher, père de Houchim dans les Chroniques|P|-||
+H3131|Yossifya, père de Chelomit dans le groupe revenu avec Esdras|P|-||
+H3132|Yoéla, fils de Yerohaam et guerrier de David|P|-||
+H3133|Yoëd, ancêtre de Sallou dans la liste de Néhémie|P|-||
+H3134|Yoézer, guerrier benjaminite rallié à David|P|-||
+H3137|Yokim, descendant de Chéla dans la généalogie de Juda|P|-||
+H3139|Yora, ancêtre du groupe de cent douze rapatriés dans Esdras|P|-||
+H3140|Yoraï, membre d’un clan de Gad|P|-||
+H3143|Yochivya, ancêtre de Yéhou dans la généalogie de Siméon|P|-||
+H3144|Yocha, fils d’Amatsia dans la généalogie de Siméon|P|-||
+H3145|Yochavya, fils d’Elnaam et guerrier de David|P|-||
+H315|Ahrah, fils de Benjamin dans les Chroniques|P|-||
+H3150|Yizziya, membre de la famille de Paroch dans Esdras|P|-||
+H3151|Yaziz, Hagarite chargé des troupeaux de David|P|-||
+H3152|Yizlia, fils d’Elpaal dans la généalogie de Benjamin|P|-||
+H3155|Yizrahite, qualificatif de Chamouth dans la liste de David|G|-|Le rattachement à la famille de Zérah est discuté.|?
+H316|Aharhel, fils d’Haroum|P|-||
+H3163|Yahdo, ancêtre d’Abihaïl dans la généalogie de Gad|P|-||
+H3164|Yahdiel, chef d’une famille de la demi-tribu de Manassé|P|-||
+H3167|Yahzeya, fils de Tikva dans Esdras|P|-||
+H3169|Yehizkiya, forme du nom Ézéchias / Yehizkiya, fils de Challoum|P|-||
+H3170|Yahzera, ancêtre de Massaï dans la liste des prêtres|P|-||
+H3174|Yehiyya, portier de l’arche dans les Chroniques|P|-||
+H3181|Yahmaï, fils de Tola dans les Chroniques|P|-||
+H3185|Yahtsiel, fils de Nephtali dans les Chroniques|P|-||
+H3192|Yotba, localité d’origine de Harouts|L|-||
+H3210|Yalon, fils d’Ezra dans les Chroniques|P|-||
+H3224|Yemima, première des trois filles de Job nommées à la fin du récit|P|-||
+H3230|Yamlekh, chef siméonite nommé dans les Chroniques|P|-||
+H3234|Yimna, fils de Hélem dans la généalogie d’Aser|P|-||
+H3236|Yimra, fils de Tsofah dans la généalogie d’Aser|P|-||
+H3253|Yismakhiahou, préposé aux contributions sous Ézéchias|P|-||
+H326|Ahachtari, fils de Naara dans le texte des Chroniques|P|-|On a également interprété le terme comme un titre ou un qualificatif.|?
+H3262|Yeouël, nommé parmi les fils de Zérah / Yeouël, Lévite cité sous Ézéchias|P|-||
+H3263|Yeouts, fils de Chaharaïm et de Hodèch|P|-||
+H3268|Yaaziel, Lévite musicien lors du transfert de l’arche|P|-||
+H3275|Yakan, membre d’un clan gadite à Galaad|P|-||
+H3285|Yaanaï, chef de Gad en Basan|P|-||
+H3291|Yaakova, chef d’une famille de Siméon|P|-||
+H3292|Yaakan, nommé dans la généalogie de Séïr|P|-||
+H3297|Ye’arim, montagne aussi appelée Kesalon|L|-||
+H3298|Yaareshya, fils de Yeroham dans la généalogie de Benjamin|P|-||
+H3301|Yifdeya, fils de Chachak dans les Chroniques|P|-||
+H3311|Yaflétite, membre du groupe dont la frontière est citée dans Josué|G|-||
+H3328|Yitshar, fils d’Achhour et de Hélea|P|-||
+H3339|Yitsri, musicien de la famille de Yedoutoun|P|-||
+H3343|Yekavtseël, ville habitée par des Judéens dans Néhémie|L|-||
+H3347|Yokdeam, localité montagneuse de Juda|L|-||
+H3348|Yaké, père d’Agour dans les Proverbes|P|-|Le texte ne permet pas de l’identifier à Salomon.|
+H3354|Yekoutiel, nommé comme père de Zanoah|P|-||
+H3375|Yiron, ville fortifiée du territoire de Nephtali|L|-||
+H3380|Yeroubbéchet, autre nom de Gédéon dans le récit de la mort d’Abimélek|P|-||
+H3385|Yerouël, désert mentionné dans le récit de Josaphat|L|-||
+H3386|Yaroah, ancêtre d’Abihaïl dans la lignée de Gad|P|-||
+H3400|Yeriel, fils de Tola dans la lignée d’Issacar|P|-||
+H3403|Yerivaï, fils d’Elnaam dans la liste des guerriers de David|P|-||
+H3408|Yeriot, femme nommée dans la généalogie de Caleb|P|-|La relation exacte entre Yeriot, Azouva et Caleb est incertaine dans le verset.|?
+H3413|Yeremaï, membre de la famille de Hachoum dans Esdras|P|-||
+H3416|Yirpeël, ville du territoire de Benjamin|L|-||

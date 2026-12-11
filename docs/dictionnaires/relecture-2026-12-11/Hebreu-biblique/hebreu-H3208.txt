@@ -1,0 +1,100 @@
+H3208|enfance / jeune âge|f|ילד|Ps 110:3 rapproche la rosée et la jeunesse.|
+H3277|bouquetin des rochers|m||Les rochers des bouquetins sont un repère dans le récit de David poursuivi par Saül (1 S 24:3).|
+H3287|épuisé de fatigue / las|adj|יעף|Les provisions sont pour ceux qui sont épuisés dans le désert (2 S 16:2).|
+H3353|oiseleur / poseur de pièges|||Le psaume parle de l’homme délivré du filet de l’oiseleur (Ps 91:3).|
+H338|bêtes hurlantes du désert|||En Is 13:22, des animaux hurlent dans les ruines. L’espèce exacte n’est pas identifiée.|?
+H3401|adversaire en litige||||
+H3447|il a tendu / il a étendu|||Le roi peut tendre le sceptre à qui s’approche de lui (Est 4:11).|
+H3520|bagages / biens emportés||||
+H3619|cage à oiseaux / panier d’osier||||
+H3646|cumin||||
+H3649|prêtre d’un culte idolâtre||||
+H365|biche|||Dans le titre de Ps 22:1 : « la biche de l’aurore », expression dont la fonction précise est discutée.|
+H366|redoutable / imposant||||
+H3712|palme / fronde de palmier||||
+H3718|double part / double||||
+H3758|étoffe carmin / rouge cramoisi||||
+H3773|poutre taillée||||
+H3788|avantage tiré de son habileté / réussite||||
+H3804|couronne royale / diadème||||
+H3832|il est tombé / il a trébuché||||
+H3834|galette préparée à la poêle||||
+H3842|lune blanche / lune||||
+H3860|pour cela / pour eux|||Dans Rt 1:13, les emplois sont parfois rapprochés d’une forme pronominale plutôt que d’une conjonction.|?
+H3874|il a enveloppé / il s’est couvert||||
+H3907|il a chuchoté / il a murmuré un charme||||
+H3914|guirlande ornementale / couronne décorative||||
+H3918|lion vigoureux / lion||||
+H3943|il a empoigné / il s’est tourné de côté||||
+H3944|moquerie / dérision||||
+H3960|il a calomnié / il a dénoncé||||
+H3982|ordre prononcé / édit royal||||
+H4001|piétinement / écrasement||||
+H4002|source jaillissante / fontaine||||
+H4007|espoir placé en quelqu’un / point de mire||||
+H4090|querelle / conflit provoqué||||
+H4126|entrée / accès||||
+H4164|resserrement / étroitesse||||
+H4165|coulée de métal / pièce de fonte||||
+H417|grêle (grêlons)||||
+H4173|traîneau de battage||||
+H4175|première pluie / enseignant|||Dans Ps 84:7, on lit souvent « première pluie » ; le mot évoque aussi l’enseignement ou le tir selon le contexte.|?
+H4177|rasoir|||Dans le récit de Samson, le rasoir ne doit pas passer sur sa tête (Jg 13:5).|
+H418|bois d’algoummim|||Bois précieux demandé pour les travaux de Salomon (2 Ch 2:7). L’essence exacte est incertaine.|?
+H4180|possession du cœur / attachement|||Expression rare des paroles de Job (Jb 17:11).|?
+H4192|Mout Labben (indication de psaume)|NP|-|Expression du titre de Ps 9:1, souvent comprise comme une indication musicale. Le sens précis est discuté.|?
+H4195|gain / profit qui reste||||
+H4205|pansement / remède pour une plaie||||
+H4206|ceinture qui soutient||||
+H4222|il a battu des mains||||
+H4274|taille de pierre / pierre de carrière||||
+H4330|pression exercée / pressage||||
+H4351|origine / lieu d’origine||||
+H4355|il s’est abaissé / il a été abattu||||
+H4356|parc à troupeaux / enclos du bétail||||
+H4365|filet de pêche||||
+H4420|terre salée / steppe saline||||
+H444|il s’est corrompu / il s’est souillé||||
+H4463|mort / corps sans vie|||En 2 R 11:2, le mot apparaît dans la description des fils du roi mis à mort.|?
+H4618|sillon de labour||||
+H4654|amas de décombres / ruine effondrée||||
+H4659|œuvre accomplie / action||||
+H4683|dispute / altercation||||
+H4703|pas / démarche||||
+H4712|angoisse / mauvais pas||||
+H4717|marteau de chantier / masse||||
+H4766|accroissement / extension||||
+H4788|personne sans abri / pauvre errant||||
+H4839|bouillon de viande||||
+H484|bois d’almoug|||Bois précieux apporté d’Ophir (1 R 10:11–12). Sa relation au nom « algoummim » et l’essence précise sont discutées.|?
+H4855|prêt à intérêt / créance exigée||||
+H4866|passage de l’accouchement|||Terme de l’image de l’enfant arrivé au moment de naître (2 R 19:3).|
+H4875|désolation / lieu dévasté||||
+H4894|endroit où étendre les filets||||
+H4915|égal / comparable|adj||Dans Jb 41:25, le terme exprime l’absence d’égal du Léviathan selon une lecture courante.|?
+H492|untel / tel endroit|pron||Dans Rt 4:1, Booz appelle un homme sans que son nom soit indiqué.|
+H4973|mâchoire / dent qui mord||||
+H4998|il a convenu / il a été de mise||||
+H5016|prophétie / révélation écrite||||
+H5077|il a écarté / il a chassé||||
+H5091|il a soupiré après / il s’est tourné vers|||Le peuple se tourne vers l’Éternel dans 1 S 7:2 ; la nuance du verbe rare est discutée.|?
+H5108|fruit des lèvres / parole produite||||
+H5132|il a fleuri / il a bourgeonné||||
+H5150|parole de consolation / réconfort donné||||
+H5189|sarment / jeune branche coupée||||
+H5223|estropié / atteint d’une infirmité||||
+H5238|aromates précieux / objets de valeur||||
+H5309|enfant mort-né / fœtus qui n’a pas vécu||||
+H5350|miette / pain émietté||||
+H5357|faille rocheuse / fissure||||
+H5361|il a pris en dégoût / il s’est détaché||||
+H5372|médisant / colporteur de ragots|m|||
+H5373|nard (parfum)||||
+H5393|chambre attenante / local||||
+H5400|il a pris feu / il s’est embrasé||||
+H5405|il s’est tari / il s’est desséché||||
+H5447|charge de portage / corvée imposée||||
+H5448|fardeau pesant / charge d’oppression||||
+H5499|lambeau de tissu / haillon||||
+H5505|marché / revenu du négoce||||
+H5547|pardon accordé||||
