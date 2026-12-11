@@ -4219,7 +4219,10 @@ function sdRenderSection(section) {
     const weekdayQorbanot = section.id !== 'minha-qorbanot' || !sdView.ids.includes('regalim-amida');
     const direct = sefarade && eveningMegillah && SD_SERVICE_DIRECT_MARKS[range.base];
     const aligned = sefarade && sdAlignedServiceMarks(range.base, sdView.ids);
-    const marks = direct || aligned ? { ...shared, ...direct, ...aligned } : morning || shared;
+    const repeats = sefarade && SD_EXACT_SIDDUR_REPEAT_MARKS[range.base];
+    const newDirect = sefarade && SD_MAGUEN_NEW_DIRECT_MARKS[range.base];
+    const marks = repeats || newDirect || direct || aligned
+        ? { ...repeats, ...morning, ...shared, ...newDirect, ...direct, ...aligned } : morning || shared;
     function markSegment(el, index, raw) {
         if (!marks) return;
         const original = range.from + index;
