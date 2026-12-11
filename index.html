@@ -1339,6 +1339,7 @@
     <script src="js/app/omer.js"></script>
     <script src="js/translitCore.js"></script>
     <script src="js/app/hanouka.js"></script>
+    <script src="js/app/tehilim.js"></script>
     <script src="js/app/fast.js"></script>
     <script src="js/app/pourim.js"></script>
     <script src="js/app/tou-bichvat.js"></script>
@@ -1656,6 +1657,13 @@
             <button type="button" onclick="hanoukaOpenLaws()" data-i18n="hanouka.bar_laws">Lois et coutumes</button>
             <button type="button" onclick="hanoukaOpenSiddur()" data-i18n="hanouka.bar_siddur">Texte complet du Siddour</button>
         </nav>
+    </div>
+
+    <!-- ÉCRAN : TÉHILIM DU JOUR (contenu construit par js/app/tehilim.js) -->
+    <div id="screen-tehilim" class="list-screen hidden">
+        <button class="back-btn" onclick="tehilimBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tehilim.title">Téhilim du jour</h2>
+        <div id="tehilim-body" class="omer-body han-body"></div>
     </div>
 
 <div id="screen-fast" class="list-screen hidden">
