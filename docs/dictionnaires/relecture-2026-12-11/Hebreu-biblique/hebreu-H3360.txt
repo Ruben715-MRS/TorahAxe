@@ -1,0 +1,100 @@
+H3360|Yeqameam / Jekameam|P|-|Nom d’un lévite de la lignée de Hévron (1 Ch 23:19 ; 24:23).|
+H3361|Yoqmeam / Jokmeam|L|-|Localité mentionnée dans un district de Salomon et dans la liste des villes lévitiques (1 R 4:12 ; 1 Ch 6:53).|
+H3371|Yoqteël / Jokthéel|L|-|Nom d’une ville de Juda et nouveau nom donné par Amatsia à Séla (Jos 15:38 ; 2 R 14:7).|
+H3376|Yiriya / Irija|P|-|Officier à la porte de Benjamin qui soupçonne Jérémie de vouloir rejoindre les Chaldéens (Jr 37:13–14).|
+H3377|Yarev / roi querelleur|T|-|Désignation du roi d’Assyrie dans Osée, lue comme nom ou comme épithète (Os 5:13 ; 10:6).|?
+H3388|Yeroucha / Jerusha|P|-|Fille de Tsadoq et mère de Yotam, roi de Juda (2 R 15:33).|
+H3397|Yerahméélite / descendant de Yerahméel|G|-|Groupe que David nomme dans sa réponse à Akhich (1 S 27:10).|
+H3398|Yarha / Jarha|P|-|Serviteur égyptien qui épouse la fille de Chéchan (1 Ch 2:34–35).|
+H3433|Yachouvi-Léhem / Jashubi-Lechem|P|-|Nom transmis dans la généalogie de Juda, dans une phrase dont la lecture est discutée (1 Ch 4:22).|?
+H3436|Yochbeqacha / Joshbekasha|P|-|Fils de Héman, recensé parmi les chantres (1 Ch 25:4, 24).|
+H3460|Yichmaya / Jishmaiah|P|-|Nom d’un guerrier rallié à David et d’un chef de Zabulon (1 Ch 12:4 ; 27:19).|
+H3466|Yechana / Jeshanah|L|-|Ville prise par Aviya au royaume d’Israël lors de sa campagne contre Jéroboam (2 Ch 13:19).|
+H3507|Yitream / Jithream|P|-|Fils de David et d’Égla né à Hébron (2 S 3:5).|
+H3521|Kavoul / Caboul|L|-|Nom d’une localité d’Acher et du pays que Hiram nomme ainsi après avoir vu les villes offertes par Salomon (Jos 19:27 ; 1 R 9:13).|
+H3565|Kor-Achan / Cor-Ashan|L|-|Lieu dont les habitants reçoivent une part du butin pris par David (1 S 30:30).|
+H3570|Kouchi, nom personnel / Cushi|P|-|Nom notamment porté par le père du prophète Tsefania (So 1:1).|
+H3575|Kouta / Cutha|L|-|Région d’où provient une partie de la population établie par le roi d’Assyrie en Samarie (2 R 17:24, 30).|
+H3613|Caleb-Éfrata / Kalev-Efrata|L|-|Expression lue comme nom de lieu dans une généalogie de Juda ; le passage admet d’autres lectures (1 Ch 2:24).|?
+H3620|Kelouv / Kelub|P|-|Nom d’un homme de Juda et du père d’un responsable agricole sous David (1 Ch 4:11 ; 27:26).|
+H3622|Kelouhaï / Keluhai|P|-|Nom dans la liste des mariages examinés par Ezra (Esd 10:35).|
+H3633|Kalkol / Calcol|P|-|Sage auquel est comparée la sagesse de Salomon (1 R 5:11).|
+H3696|Kislot-Tavor / Kisloth-Thabor|L|-|Localité servant à tracer la frontière de Zabulon (Jos 19:12).|
+H37|Avital / Abital|P|-|Épouse de David et mère de Chefatya (2 S 3:4).|
+H3703|Kassifia / Casiphia|L|-|Lieu où Ezra envoie des hommes chercher des serviteurs pour le Temple (Esd 8:17).|
+H3743|Kerouv, lieu du retour / Kerub|L|-|Nom figurant parmi les lieux d’où viennent des familles sans preuve de filiation (Esd 2:59).|
+H3747|Kerit / torrent du Kerith|L|-|Torrent où Élie se cache et reçoit de la nourriture pendant la sécheresse (1 R 17:3–7).|
+H3762|femme de Carmel / Carmélite|G|-|Épithète d’Avigaïl, d’après la ville de Juda (1 S 27:3).|
+H3838|Levana / Lebana|P|-|Nom d’une famille de serviteurs du Temple (Esd 2:45).|
+H3873|Lohéch / Lochesh|P|-|Nom du père de Challoum, bâtisseur de la muraille, et d’un signataire de l’engagement (Ne 3:12 ; 10:25).|
+H3927|Lemouël / Lemuel|P|-|Roi auquel sa mère adresse des conseils dans les Proverbes ; le texte ne l’identifie pas à Salomon (Pr 31:1–9).|
+H3959|Léchem / Leshem|L|-|Ville prise par les Danites et appelée Dan dans le récit de Josué (Jos 19:47).|
+H4027|Migdal-El|L|-|Localité forte du territoire de Neftali (Jos 19:38).|
+H4028|Migdal-Gad|L|-|Ville de la plaine de Juda (Jos 15:37).|
+H4051|Migron|L|-|Localité citée dans le récit de Saül et dans l’itinéraire d’Isaïe (1 S 14:2 ; Is 10:28).|
+H4068|Madon|L|-|Ville dont le roi reçoit l’appel de Yavin à rejoindre la coalition (Jos 11:1).|
+H4089|Madmanna / Madmannah|L|-|Localité du sud de Juda (Jos 15:31).|
+H4182|Moréchet-Gat / Moresheth-Gath|L|-|Localité nommée dans l’oracle sur les villes de Juda et associée au prophète Michée (Mi 1:1, 14).|
+H4183|Moréchtite / originaire de Moréchet|G|-|Épithète du prophète Michée dans son livre et dans le discours des anciens de Juda (Mi 1:1 ; Jr 26:18).|
+H4238|Mahaziot / Machazioth|P|-|Fils de Héman, recensé parmi les chantres (1 Ch 25:4, 30).|
+H4240|Mehida / Mechida|P|-|Nom d’une famille de serviteurs du Temple (Esd 2:52).|
+H4259|Meholatite / d’Avel-Mehola|G|-|Épithète d’Adriel, qui épouse Mérav, la fille de Saül (1 S 18:19).|
+H4265|Mahané-Dan / camp de Dan|L|-|Nom du camp des Danites près de Qiryat-Yearim (Jg 18:12).|
+H4271|Mahseya / Machseja|P|-|Père de Neriya et grand-père de Baroukh dans le récit de l’achat du champ (Jr 32:12).|
+H4313|Mei-ha-Yarqon / eaux du Yarqon|L|-|Lieu cité avec Yafo sur le territoire de Dan (Jos 19:46).|
+H4319|Mikhahou, forme מיכהו / Mikha de la montagne d’Éphraïm|P|-|Forme du nom de l’homme qui se constitue un sanctuaire en Jg 17:1–5, non du prophète Michée.|
+H4322|Mikhayahou de Guiv’a / Micaïa|P|-|Nom donné à la mère du roi Aviya dans ce verset ; les autres passages donnent une autre forme (2 Ch 13:2 ; 11:20).|?
+H4366|Mikhmetat / Mikmethath|L|-|Repère de frontière entre Éphraïm et Manassé dans les environs de Sichem (Jos 16:6 ; 17:7).|
+H4413|Malloti / Mallothi|P|-|Fils de Héman et chef d’un groupe de chantres (1 Ch 25:4, 26).|
+H443|Elzavad / Elzabad|P|-|Nom porté par un guerrier gadite et un portier de la famille de Chemaïa (1 Ch 12:13 ; 26:7).|
+H448|Éliata / Eliatha|P|-|Fils de Héman et chef d’un groupe de musiciens (1 Ch 25:4, 27).|
+H45|Avi-Alvon / Abialbon|P|-|Un des guerriers de David, nommé sous une forme différente dans les Chroniques (2 S 23:31 ; 1 Ch 11:32).|
+H4511|Minnit / Minnith|L|-|Localité au-delà du Jourdain citée dans la victoire de Yifta’h et en lien avec du blé (Jg 11:33 ; Éz 27:17).|
+H455|Elyahba / Eljachba|P|-|Guerrier de David, originaire de Chaalvim (2 S 23:32).|
+H4590|Maazya / Maazia|P|-|Nom du chef de la vingt-quatrième classe sacerdotale (1 Ch 24:18).|
+H463|Eliam / Éliam|P|-|Nom du père de Batchéva et d’un guerrier de David de la famille d’Ahitofel (2 S 11:3 ; 23:34).|
+H466|Elifléhou / Eliphelehu|P|-|Lévite musicien qui accompagne le transport de l’Arche (1 Ch 15:18, 21).|
+H4737|Miqnéyahou / Miknéja|P|-|Lévite qui joue de la lyre lors du transport de l’Arche (1 Ch 15:18, 21).|
+H474|Elichoua / Élischua|P|-|Un des fils de David nés à Jérusalem (2 S 5:15).|
+H4757|Merodakh-Baladan (forme d’Isaïe) / Mérodach-Baladan|P|-|Roi de Babylone qui envoie des lettres et un présent à Ézéchias (Is 39:1).|
+H4778|Méred / Mered|P|-|Personnage de la généalogie de Juda, associé à Bitya, fille du pharaon (1 Ch 4:17–18).|
+H4792|eaux de Mérôm / Mérom|L|-|Lieu où les rois du nord se rassemblent contre Josué (Jos 11:5, 7).|
+H4810|Meri-Baal (forme courte) / Meri-Baal|P|-|Variante écrite de Meriv-Baal, fils de Jonathan et père de Mikha, dans le même verset (1 Ch 9:40).|
+H4824|Meronotite / originaire de Meronot|G|-|Épithète de Yehdeyahou et de Yadon. La localité n’est pas autrement située par ces passages (1 Ch 27:30 ; Ne 3:7).|
+H4861|Michal, ville d’Acher / Mishal|L|-|Localité du territoire d’Acher donnée aux lévites (Jos 19:26 ; 21:30).|
+H4919|Mechillemot / Meshillemoth|P|-|Nom notamment porté par le père d’un chef d’Éphraïm et cité dans une lignée sacerdotale (2 Ch 28:12 ; Ne 11:13).|
+H4990|Mitredat / Mithredath|P|-|Nom du trésorier de Cyrus et d’un homme cité dans la correspondance contre Jérusalem (Esd 1:8 ; 4:7).|
+H5020|Nabuchodonosor / Nevoukhadnetsar|P|-|Roi de Babylone à qui les récits attribuent l’exil des habitants de Juda (Esd 2:1 ; Dn 1:1–2).|
+H5052|Noga, fils de David / Nogah|P|-|Un des fils de David nés à Jérusalem (1 Ch 3:7 ; 14:6).|
+H51|Avichour / Abishur|P|-|Fils de Chammaï et mari d’Avihayil dans la généalogie de Juda (1 Ch 2:28–29).|
+H5109|Novaï / Nobai|P|-|Nom figurant parmi les chefs qui s’engagent dans le récit de Néhémie (Ne 10:20).|
+H5129|Noadya / Noadia|P|-|Nom d’un lévite qui reçoit des objets du Temple et d’une prophétesse qui cherche à effrayer Néhémie (Esd 8:33 ; Ne 6:14).|
+H513|Eltolad|L|-|Localité méridionale citée en Juda et en Siméon (Jos 15:30 ; 19:4).|
+H514|Elteqé / Eltekeh|L|-|Ville de Dan donnée aux lévites (Jos 19:44 ; 21:23).|
+H5171|Naharaï / Naharaï de Beérot|P|-|Porteur d’armes de Yoav dans la liste des guerriers de David (2 S 23:37).|
+H5199|Netofa / Netophah|L|-|Localité citée dans les listes du retour et comme origine de guerriers de David (Esd 2:22 ; 2 S 23:28–29).|
+H5212|Nissan / mois de Nissan|NP|-|Mois désigné comme le premier dans Esther ; Néhémie le nomme au début de son entretien avec le roi (Est 3:7 ; Ne 2:1).|
+H5249|Nimrim / eaux de Nimrim|L|-|Eaux du pays de Moab décrites comme dévastées dans les oracles (Is 15:6 ; Jr 48:34).|
+H5268|Nisrokh / Nisroch|D|-|Divinité dans le temple de laquelle Sennachérib est tué (2 R 19:37 ; Is 37:38).|
+H528|Amon, dieu égyptien / Amôn|D|-|Dieu de No, c’est-à-dire Thèbes, nommé dans l’oracle sur l’Égypte (Jr 46:25).|
+H5318|Neftoa’h / source de Nephtoah|L|-|Source servant de repère à la frontière entre Juda et Benjamin (Jos 15:9 ; 18:15).|
+H5335|Netsiah / Netsia’h|P|-|Nom d’une famille recensée parmi les serviteurs du Temple (Esd 2:54).|
+H5419|Netan-Mélekh / Nethan-Melech|P|-|Officier dont la chambre est située près de l’entrée de la maison de l’Éternel (2 R 23:11).|
+H5479|Sotaï / Sotai|P|-|Nom de famille inscrit parmi les descendants des serviteurs de Salomon (Esd 2:55).|
+H5482|Syène / Assouan|L|-|Ville de Haute-Égypte citée à l’extrémité du pays dans Ézéchiel (Éz 29:10 ; 30:6).|
+H549|Amana / Amana, repère de Syrie|NP|-|Nom d’une montagne dans le Cantique et forme donnée par la tradition de lecture à un cours d’eau de Damas (Ct 4:8 ; 2 R 5:12).|
+H5517|Sia / Siaha|P|-|Nom d’une famille de serviteurs du Temple dans les listes du retour (Esd 2:44 ; Ne 7:47).|
+H5524|Soukkot-Benot / Succoth-Benoth|D|-|Nom du culte établi en Samarie par des gens de Babylone ; le texte ne décrit pas sa nature exacte (2 R 17:30).|?
+H5540|Séled / Seled|P|-|Fils de Nadav dans la généalogie de Juda, mort sans enfants (1 Ch 2:30).|
+H5555|Séla-ha-Mahleqot / rocher de la séparation|L|-|Lieu nommé après que Saül interrompt sa poursuite de David (1 S 23:28).|
+H5562|Samgar-Nevo / Samgar-Nébo|NP|-|Élément de la liste des officiers babyloniens à Jérusalem. Le découpage des noms et titres varie selon la lecture (Jr 39:3).|?
+H557|Amtsi / Amci|P|-|Nom notamment porté par un lévite dans la lignée de Merari (1 Ch 6:31).|
+H5574|Senoua / Hassenua|P|-|Nom cité dans des filiations de Benjaminites établis à Jérusalem (1 Ch 9:7 ; Ne 11:9).|
+H5581|Sismaï / Sismai|P|-|Fils d’Éleassa dans la généalogie de Juda (1 Ch 2:40).|
+H5618|Soféret / Sophereth|P|-|Nom de famille inscrit parmi les descendants des serviteurs de Salomon (Esd 2:55).|
+H5653|Avda / Abda|P|-|Nom du père d’Adoniram, responsable de la corvée, et d’un lévite cité au temps de Néhémie (1 R 4:6 ; Ne 11:17).|
+H566|Imri|P|-|Nom porté dans une généalogie de Juda et par le père du bâtisseur Zakkour (1 Ch 9:4 ; Ne 3:2).|
+H5664|Aved-Nego / Abed-Nego|P|-|Nom donné à Azarya à la cour de Babylone, l’un des compagnons de Daniel (Dn 1:6–7).|
+H5698|Égla / Eglah|P|-|Épouse de David et mère de Yitream (2 S 3:5).|
+H573|Amittaï / Amittai|P|-|Père du prophète Yona (2 R 14:25 ; Jon 1:1).|
+H5733|Adna, nom porté après l’exil / Adna|P|-|Nom d’un homme cité par Ezra et d’un chef de famille sacerdotale (Esd 10:30 ; Ne 12:15).|

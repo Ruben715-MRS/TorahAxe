@@ -1,0 +1,100 @@
+H5836|Ezri, fils de Kelouv et responsable des travaux agricoles de David|P|-||
+H5851|Atara, épouse de Yérahmeel et mère d’Onam|P|-||
+H5866|Ilaï, guerrier de David, l’Ahohite dans les Chroniques|P|-||
+H588|Anaharat, localité du territoire d’Issacar|L|-||
+H5893|Ir, père de Choupim et Houppim dans les Chroniques|P|-||
+H5900|Irou, premier nommé parmi les fils de Caleb fils de Yefounné|P|-||
+H5901|Iri, fils de Béla dans la généalogie de Benjamin|P|-||
+H5910|Akko, ville côtière que la tribu d’Aser ne conquit pas|L|-||
+H5917|Akar, nom d’Akân dans les Chroniques|P|-|Rapprocher de Josué 7.|
+H5925|Oulla, ancêtre d’un clan d’Aser|P|-||
+H593|Aniam, fils de Chemida dans les Chroniques|P|-||
+H5960|Almon, ville lévitique de Benjamin|L|-||
+H5981|Oumma, localité du territoire d’Aser|L|-||
+H5990|Ammizavad, fils de Benaya et responsable de sa division|P|-||
+H5991|Ammihour, père de Talmaï roi de Guechour|P|-||
+H6000|Amal, fils de Hélem dans la généalogie d’Aser|P|-||
+H6007|Amassia, fils de Zikri et chef militaire sous Josaphat|P|-||
+H6008|Amad, localité du territoire d’Aser nommée avec Michal|L|-||
+H6023|Amachsaï, fils d’Azareel dans la liste des prêtres|P|-||
+H6036|Anouv, fils de Kots dans la généalogie de Juda|P|-||
+H6044|Anim, localité de la montagne de Juda|L|-||
+H6046|Anem, ville lévitique du territoire d’Issacar|L|-||
+H6048|Anammélek, divinité des gens de Séfarvaïm|D|-||
+H6052|Anan, chef du peuple dans la liste de Néhémie|P|-||
+H6054|Anani, dernier fils d’Élyoénaï nommé dans les Chroniques|P|-||
+H6070|Antotiya, fils de Chachak dans les Chroniques|P|-||
+H6078|Ofni, localité attribuée à Benjamin|L|-||
+H6134|Éker, fils de Ram dans la lignée de Yérahmeel|P|-||
+H619|Asna, ancêtre de serviteurs du Temple revenus d’exil|P|-||
+H6200|Aroérite, originaire d’Aroër|G|-||
+H6220|Achvat, fils de Yaflet dans la généalogie d’Aser|P|-||
+H6221|Assiel, ancêtre de Ziza dans la famille de Siméon|P|-||
+H6232|Échek, frère d’Atsel dans la généalogie de Saül|P|-||
+H6254|Achteratite, originaire d’Achtarot|G|-||
+H6265|Ataya, descendant de Pérets vivant à Jérusalem|P|-||
+H6269|Atak, lieu auquel David fait envoyer une part du butin|L|-||
+H6270|Atlaï, membre de la famille de Bébaï dans Esdras|P|-||
+H6273|Otni, fils de Chemaya dans la famille de portiers|P|-||
+H630|Aspata, fils de Haman nommé auprès de Dalphon|P|-||
+H6334|Porata, fils de Haman nommé auprès d’Adalya|P|-||
+H6336|Poutite, membre d’un clan de Kiriath-Yearim|G|-||
+H6401|Pilha, chef du peuple dans la liste de Néhémie|P|-||
+H6407|Paltite, qualificatif du guerrier Hélets dans Samuel|G|-||
+H6408|Piltaï, prêtre représentant la famille de Moadya|P|-||
+H6420|Palal, fils d’Ouzaï et réparateur du rempart de Jérusalem|P|-||
+H6421|Pelalya, ancêtre du prêtre Adaya dans Néhémie|P|-||
+H6457|Passak, fils de Yaflet nommé avec Bimhal|P|-||
+H6462|Pispa, fils de Yéter dans les Chroniques|P|-||
+H6469|Peoultaï, fils d’Obed-Édom dans la liste des portiers|P|-||
+H647|Afiah, ancêtre de Qich père de Saül|P|-||
+H6474|Paaraï, guerrier de David qualifié d’Arbite|P|-||
+H6483|Pitsets, chef de la dix-huitième classe sacerdotale|P|-||
+H6502|Piram, roi de Yarmout dans le récit de Josué|P|-||
+H6511|Para, ville de Benjamin nommée avec Haavvim|L|-||
+H6515|Parouah, père de Josaphat, intendant de Salomon en Issacar|P|-||
+H6516|Parvaïm, région d’où vient l’or du Temple de Salomon|L|-|Localisation non établie.|?
+H6534|Parmachta, fils de Haman nommé auprès d’Arissaï|P|-||
+H6542|Perse, gentilé de Darius dans Néhémie|G|-||
+H6552|Piratôn, lieu de sépulture du juge Abdon|L|-||
+H6554|Parpar, rivière de Damas citée par Naamân|L|-||
+H6559|Peratsim, montagne que cite Isaïe en évoquant la victoire divine|L|-||
+H6570|Pérech, fils de Makhir et de Maaka|P|-||
+H6577|Parchandata, premier fils de Haman nommé dans la liste|P|-||
+H6602|Petouël, père du prophète Joël|P|-||
+H6630|Tsaanân, localité nommée dans le deuil annoncé par Michée|L|-||
+H6637|Tsovéva, nommée avec Anouv dans la généalogie de Juda|P|-||
+H664|Aféka, ville montagneuse de Juda nommée avec Yanoum|L|-||
+H6644|Tsivya, fils de Chaharaïm et de Hodèch|P|-||
+H6661|Tsiddim, ville fortifiée de Nephtali nommée avec Tser|L|-||
+H6730|Tsior, ville de la montagne de Juda citée avec Hébron|L|-||
+H6732|Tsits, montée que doivent emprunter les ennemis de Josaphat|L|-||
+H6753|Hatslelponi, sœur des descendants d’Étam nommée dans les Chroniques|P|-||
+H6764|Tsalaf, père de Hananoun qui répare le rempart|P|-||
+H6766|Tseltsah, lieu voisin de la tombe de Rachel dans le récit de Saül|L|-||
+H6799|Tsenân, ville du Bas-Pays de Juda dans Josué|L|-||
+H6811|Tsaïr, localité du récit de la guerre de Joram contre Édom|L|-|Site non identifié avec certitude.|?
+H6829|Tsafon, localité de Gad dans la vallée du Jourdain|L|-||
+H6857|Tsefat, ville cananéenne renommée Horma|L|-||
+H6859|Tsefata, vallée près de Marécha dans le récit d’Asa|L|-||
+H6863|Tser, ville fortifiée de Nephtali nommée entre Tsiddim et Hammat|L|-||
+H6871|Tseroua, mère de Jéroboam fils de Nevat|P|-||
+H6874|Tseri, musicien de la famille de Yedoutoun|P|-||
+H6888|Tseréra, lieu cité dans la fuite des Madianites|L|-|Le rapprochement avec Tseréda reste à confirmer.|?
+H6889|Tséret, fils d’Achhour et de Hélea|P|-||
+H690|Ara, fils de Yéter dans la généalogie d’Aser|P|-||
+H6911|Kivtsaïm, ville lévitique de la tribu d’Éphraïm|L|-||
+H694|Arav, ville montagneuse de Juda nommée avec Douma|L|-||
+H6970|Koa, nom cité avec Péqod et Choa dans Ézéchiel|G|-|L’identification du groupe demeure incertaine.|?
+H6984|Kouchayahou, père du Lévite Étân|P|-||
+H6997|Katan, père de Yohanan dans le groupe revenu avec Esdras|P|-||
+H700|Aroubbot, localité du district de Ben-Héssed sous Salomon|L|-||
+H7003|Kitron, ville que la tribu de Zabulon ne dépossède pas|L|-||
+H7005|Kattat, localité de Zabulon nommée avec Nahalal|L|-||
+H701|Arbite, originaire d’Arav|G|-||
+H7016|Kina, localité du sud de Juda nommée avec Adada|L|-||
+H7029|Kichi, père d’Étân dans la généalogie de Merari|P|-||
+H7040|Kallaï, chef de la famille sacerdotale de Sallaï|P|-||
+H7041|Kelaya, Lévite également appelé Kelita dans Esdras|P|-||
+H7056|Kamon, lieu de sépulture du juge Yaïr|L|-||
+H71|Avana, rivière de Damas citée par Naamân|L|-|La lecture marginale traditionnelle donne Amana.|

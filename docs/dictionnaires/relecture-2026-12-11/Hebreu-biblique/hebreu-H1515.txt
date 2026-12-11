@@ -1,0 +1,100 @@
+H1515|Gahar|P|-|Nom d’une famille inscrite parmi les serviteurs du Temple (Esd 2:47 ; Ne 7:49).|
+H1526|Guilonite / originaire de Guilo|G|-|Épithète d’Ahitofel, conseiller de David (2 S 15:12 ; 23:34).|
+H1527|Guinat / Ginath|P|-|Père de Tivni, qui dispute la royauté sur Israël à Omri (1 R 16:21–22).|
+H1542|Guilo / Giloh|L|-|Ville des montagnes de Juda d’où vient Ahitofel (Jos 15:51 ; 2 S 15:12).|
+H1554|Gallim|L|-|Lieu d’origine de Palti, à qui Saül donne Mikhal (1 S 25:44).|
+H1592|Guenouvat / Genubath|P|-|Fils de Hadad l’Édomite, élevé dans la maison du pharaon (1 R 11:20).|
+H1664|Guittaïm / Gittajim|L|-|Refuge des habitants de Beérot et localité citée dans le repeuplement de Benjamin (2 S 4:3 ; Ne 11:33).|
+H1775|Dimon|L|-|Lieu moabite dont les eaux figurent dans l’oracle d’Isaïe (Is 15:9).|
+H1842|Dan-Yaan / Dan-Jaan|L|-|Lieu situé sur le parcours du recensement ordonné par David (2 S 24:6).|
+H1874|Darqon / Darkon|P|-|Nom d’une famille inscrite parmi les descendants des serviteurs de Salomon (Esd 2:56).|
+H1910|Hadad-Rimmon / Hadadrimmon|L|-|Lieu associé à un grand deuil dans la plaine de Meguiddo (Za 12:11). La référence historique exacte est discutée.|?
+H1912|Inde, limite de l’empire perse / Hodou|L|-|Dans Esther, le pays forme avec Kouch les deux extrémités de l’empire d’Assuérus (Est 1:1 ; 8:9).|
+H1941|Hodiya, lévite / Hodijah|P|-|Nom de plusieurs personnes citées par Néhémie, notamment d’un lévite qui aide à expliquer la Torah (Ne 8:7).|
+H195|Oulaï / fleuve de l’Oulaï|L|-|Cours d’eau près de Suse dans la vision de Daniel (Dn 8:2, 16).|
+H1956|Hotir / Hothir|P|-|Fils de Héman, chef d’un groupe de musiciens du Temple (1 Ch 25:4, 28).|
+H1985|Hillel, père d’Avdon / Hillel biblique|P|-|Père du juge Avdon, le Piratonite (Jg 12:13–15).|
+H206|Aven, nom polémique de lieu / Ôn dans Ézéchiel|L|-|Aven désigne notamment la ville égyptienne d’Ôn sous une forme polémique. Le nom apparaît aussi dans une expression au sujet d’Aram (Éz 30:17 ; Am 1:5).|?
+H2068|Zavdiël / Zabdiel|P|-|Nom notamment porté par le père du chef d’une division de l’armée de David (1 Ch 27:2).|
+H2079|Zabbaï / Zabbai|P|-|Nom attesté dans une liste du temps d’Ezra et dans une indication de filiation de Néhémie (Esd 10:28 ; Ne 3:20).|
+H2080|Zevida / Zebida|P|-|Mère du roi Yehoyakim, originaire de Rouma (2 R 23:36).|
+H2099|Ziv, deuxième mois / mois de Ziv|NP|-|Mois où Salomon commence la construction du Temple (1 R 6:1).|
+H210|Oufaz / Uphaz|L|-|Nom associé à de l’or dans Jérémie et Daniel ; son emplacement ou l’origine du terme reste discuté (Jr 10:9 ; Dn 10:5).|?
+H2124|Ziza|P|-|Nom notamment porté par un descendant de Siméon et par un fils de Roboam (1 Ch 4:37 ; 2 Ch 11:20).|
+H2241|Zétam / Zetham|P|-|Lévite de la famille de Guerchon, lié aux trésors du sanctuaire (1 Ch 23:8 ; 26:22).|
+H2252|Havaya / Chabaja|P|-|Nom d’une famille sacerdotale qui ne retrouve pas son inscription généalogique (Esd 2:61–62).|
+H2265|Havaqouq / Habacuc|P|-|Prophète nommé au début du livre qui porte son nom (Ha 1:1).|
+H2286|Hagava / Hagaba|P|-|Nom de famille inscrit parmi les serviteurs du Temple au retour (Esd 2:45).|
+H2362|Havran / Hauran|L|-|Région citée dans le tracé des frontières de la vision d’Ézéchiel (Éz 47:16, 18).|
+H2369|Hotam / Hotham|P|-|Nom d’un homme de la généalogie d’Acher et du père de guerriers de David (1 Ch 7:32 ; 11:44).|
+H2387|Hezir / Hézir|P|-|Nom d’un chef de classe sacerdotale et d’une personne citée dans l’engagement du peuple (1 Ch 24:15 ; Ne 10:21).|
+H2410|Hatita / Hatitha|P|-|Nom de famille cité dans les listes de portiers du Temple (Esd 2:42 ; Ne 7:45).|
+H2411|Hattil|P|-|Nom d’une famille des descendants des serviteurs de Salomon (Esd 2:57).|
+H2412|Hatifa / Hatipha|P|-|Nom d’une famille de serviteurs du Temple répertoriée au retour (Esd 2:54).|
+H242|Ouzzen-Chééra / Uzzen-Sheera|L|-|Localité que la généalogie d’Éphraïm attribue à l’œuvre de Chééra (1 Ch 7:24).|
+H243|Aznot-Tavor / Aznoth-Thabor|L|-|Lieu servant à tracer la frontière de Neftali (Jos 19:34).|
+H2431|Hélam / Helam|L|-|Lieu où David rejoint les troupes araméennes (2 S 10:16–17).|
+H2446|Hakhalya / Hacalia|P|-|Père de Néhémie (Ne 1:1).|
+H2453|Hakhmoni / Hacmoni|P|-|Nom transmis dans les filiations de Yachovam et de Yehiël auprès de David (1 Ch 11:11 ; 27:32).|
+H2458|Hélea / Héléa|P|-|Femme d’Achhour dans la généalogie de Juda (1 Ch 4:5–7).|
+H2468|Houlda / Hulda|P|-|Prophétesse que consultent les envoyés de Yochiyahou après la découverte du livre de la Torah (2 R 22:14–20).|
+H2469|Heldaï / Heldai|P|-|Nom porté par un chef militaire de David et par l’un des hommes venus de l’exil au temps de Zacharie (1 Ch 27:15 ; Za 6:10).|
+H2510|mont Halaq / mont dénudé|L|-|Montagne qui sert de repère vers Séïr dans le récit des conquêtes de Josué (Jos 11:17 ; 12:7).|
+H2520|Helqat / Helkath|L|-|Ville attribuée à Acher et donnée aux lévites (Jos 19:25 ; 21:31).|
+H2521|Helqat-ha-Tsourim / Helkath-Hatsourim|L|-|Nom donné au lieu du combat près de Guivon (2 S 2:16). L’expression est parfois comprise comme « champ des lames ».|
+H2540|Hammon|L|-|Nom de lieux en Acher et dans les listes de villes lévitiques du nord (Jos 19:28 ; 1 Ch 6:61).|
+H2575|Hammat / Hammath|L|-|Ville forte du territoire de Neftali (Jos 19:35).|
+H2576|Hammot-Dor / Hammoth-Dor|L|-|Ville de Neftali attribuée aux lévites (Jos 21:32).|
+H2578|Hamat-Tsova / Hamath-Tsoba|L|-|Lieu vers lequel Salomon se rend et dont il s’empare (2 Ch 8:3).|
+H2579|Hamat-Rabba / la grande Hamat|L|-|Ville citée par Amos comme terme de comparaison pour les royaumes voisins (Am 6:2).|
+H2675|Hatsor-Hadata / Nouvelle Hatsor|L|-|Localité du sud de Juda à distinguer de Hatsor du nord (Jos 15:25).|
+H2693|Hatsar-Gadda / Hatsar-Gaddah|L|-|Lieu cité parmi les villes méridionales de Juda (Jos 15:27).|
+H2694|Hatsar-ha-Tikhon / Hatzar-Hattikon|L|-|Repère de frontière entre des territoires de la région de Hamat et du Hauran (Éz 47:16).|
+H2701|Hatsar-Soussa / Hatsar-Susa|L|-|Localité du territoire de Siméon, sous la graphie employée dans Josué (Jos 19:5).|
+H2702|Hatsar-Soussim / Hatsar-Susim|L|-|Forme du nom d’une localité de Siméon dans les Chroniques, à comparer avec Hatsar-Soussa (1 Ch 4:31 ; Jos 19:5).|
+H2703|Hatsar-Einon / Hatzar-Enon|L|-|Lieu servant de repère sur la limite nord-est du pays dans la vision d’Ézéchiel (Éz 47:17 ; 48:1).|
+H2709|Haqoufa / Hakupha|P|-|Nom d’une famille des serviteurs du Temple (Esd 2:51).|
+H2712|Houqqoq / Hukkok|L|-|Localité citée dans les délimitations de Neftali et dans une liste de villes lévitiques (Jos 19:34 ; 1 Ch 6:60).|
+H2726|Harvona / Harbona|P|-|Officier d’Assuérus qui signale au roi le bois préparé par Haman (Est 1:10 ; 7:9).|
+H2733|Harodite / de Harod|G|-|Épithète portée par deux guerriers de David dans le récit de Samuel (2 S 23:25).|
+H2741|Haroufite / de Harouf|G|-|Épithète de Chefatya parmi les hommes qui rejoignent David à Tsiqlag (1 Ch 12:6).|
+H2744|Harhour / Harhur|P|-|Nom d’une famille de serviteurs du Temple (Esd 2:51).|
+H2756|Harif / Chariph|P|-|Nom cité parmi les familles revenues de l’exil et dans la liste de l’engagement (Ne 7:24 ; 10:20).|
+H277|Ahi / Achi|P|-|Nom d’un chef de famille de Gad et d’un homme dans la descendance d’Acher (1 Ch 5:15 ; 7:34).|
+H279|Ahiam / Achiam|P|-|Fils de Charar, l’un des guerriers de David (2 S 23:33).|
+H2797|Harcha, nom de famille / Harsha|P|-|Nom d’une famille de serviteurs du Temple, distinct du lieu nommé Tel-Harcha (Esd 2:52, 59).|
+H2813|Hachavnéya / Hashabneiah|P|-|Nom du père d’un bâtisseur et d’un homme nommé parmi les lévites lors de la prière publique (Ne 3:10 ; 9:5).|
+H2817|Hasoufa / Hasupha|P|-|Nom d’une famille recensée parmi les serviteurs du Temple (Esd 2:43).|
+H2855|Hetlon / Hethlon|L|-|Lieu sur le trajet de la frontière nord décrite par Ézéchiel (Éz 47:15 ; 48:1).|
+H2870|Tavël / Tabeel|P|-|Nom d’un homme cité dans une lettre contre Jérusalem et du père du candidat au trône de Juda dans Is 7:6 (Esd 4:7).|
+H2884|Tabbaot / Tabbaoth|P|-|Nom d’une famille recensée parmi les serviteurs du Temple (Esd 2:43).|
+H2899|Tov-Adoniyahou / Tob-Adonijah|P|-|Lévite envoyé participer à l’enseignement en Juda sous Yéhochafat (2 Ch 17:8).|
+H2928|Télem, lieu ou personne / Telem|PL|-|Nom d’une localité du sud de Juda et d’un portier au temps d’Ezra (Jos 15:24 ; Esd 10:24).|
+H2995|Yavneël / Jabneël|L|-|Nom de lieux qui servent de repères aux limites de Juda et de Neftali (Jos 15:11 ; 19:33).|
+H304|Ahlaï / Achlai|P|-|Nom porté dans une généalogie de Juda et dans la filiation d’un guerrier de David (1 Ch 2:31 ; 11:41).|
+H3042|Yedaya (forme ידיה) / Jedaja|P|-|Nom notamment porté par un homme de la généalogie de Siméon (1 Ch 4:37).|
+H3047|Yada / Jada|P|-|Fils d’Onam et frère de Chammaï dans la généalogie de Juda (1 Ch 2:28, 32).|
+H3080|Yehoyariv / Jehojarib|P|-|Nom de la première classe sacerdotale dans le partage par tirage au sort (1 Ch 24:7).|
+H3085|Yehoadda / Jehoaddah|P|-|Personnage de la lignée de Saül dans les généalogies de Benjamin (1 Ch 8:36).|
+H3090|Yehochavat / Josabeth|P|-|Fille du roi Yehoram qui cache le jeune Joas aux jours d’Athalie (2 Ch 22:11).|
+H3094|Yehallel-El / Jehallélel|P|-|Nom présent dans les généalogies de Juda et porté par le père d’un lévite qui purifie le Temple (1 Ch 4:16 ; 2 Ch 29:12).|
+H3109|Yoha / Jocha|P|-|Nom porté par un Benjaminite et par un homme cité parmi les guerriers (1 Ch 8:16 ; 11:45).|
+H3135|Yoach, graphie יועש / Joash|P|-|Nom porté par un descendant de Benjamin et par un homme qui rejoint David à Tsiqlag (1 Ch 7:8 ; 12:3).|
+H3142|Youchav-Hessed / Jushab-Hesed|P|-|Nom dans la descendance de Zeroubavel (1 Ch 3:20).|
+H3146|Yochafat, guerrier / Joshaphat|P|-|Le guerrier Yochafat de Mitni figure dans la liste des héros de David (1 Ch 11:43).|
+H3149|Yezaviël / Jezavel|P|-|Benjaminite fils d’Azmavet venu rejoindre David à Tsiqlag (1 Ch 12:3).|
+H3153|Yezanya / Jezania|P|-|Nom d’un chef venu rejoindre Guedalia après la chute de Jérusalem (Jr 40:8).|
+H3160|Yehouba / Jehubbah|P|-|Personnage cité parmi les fils de Chémer dans la généalogie d’Acher (1 Ch 7:34).|
+H3165|Yehdeyahou / Jehdeja|P|-|Nom d’un lévite et d’un responsable des ânesses de David (1 Ch 24:20 ; 27:30).|
+H3172|Yehiéli / du groupe de Yehiël|G|-|Nom de famille des responsables des trésors cités dans le service du Temple (1 Ch 26:21–22).|
+H3194|Youtta / Jutta|L|-|Localité des montagnes de Juda attribuée aux prêtres (Jos 15:55 ; 21:16).|
+H3241|Yanim / Janim|L|-|Localité des montagnes de Juda (Jos 15:53).|
+H3260|Ye’di / Yédo|P|-|Nom du voyant mentionné parmi les sources du règne de Salomon (2 Ch 9:29).|
+H3265|Yaïr, père d’Elhanan / Yaour|P|-|Dans les Chroniques, Elhanan fils de Yaïr frappe Lahmi, frère de Goliath ; comparer l’autre forme du nom dans Samuel (1 Ch 20:5 ; 2 S 21:19).|
+H3269|Yaaziya / Yaaziah|P|-|Nom lié aux divisions lévitiques de la famille de Merari (1 Ch 24:26–27).|
+H3279|Yaala / Jaala|P|-|Nom d’une famille recensée parmi les descendants des serviteurs de Salomon (Esd 2:56).|
+H3294|Yaara / Jarah|P|-|Nom d’un homme de la descendance de Saül (1 Ch 9:42).|
+H3296|Yaaré-Oreguim / Jaaré-Oregim|P|-|Nom du père d’Elhanan dans le récit de Samuel ; les Chroniques transmettent une autre forme (2 S 21:19 ; 1 Ch 20:5).|?
+H3299|Yaassou / Jaasu|P|-|Homme nommé à la fin de la liste des mariages examinés par Ezra (Esd 10:37).|
+H3300|Yaassiël / Jaasiel|P|-|Guerrier de David identifié comme le Metsovaïte (1 Ch 11:47).|
+H3356|Yaqim / Jakim|P|-|Nom porté par un membre de la lignée de Benjamin et par un chef de classe sacerdotale (1 Ch 8:19 ; 24:12).|

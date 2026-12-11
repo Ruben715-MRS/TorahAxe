@@ -1,0 +1,100 @@
+H5728|jusqu’à présent / jusqu’ici / encore|adv|-||
+H5759|tout jeune enfant / bambin||||
+H5765|agir avec injustice / commettre une iniquité||||
+H5779|se concerter / prendre conseil|||En Jg 19:30, l’appel invite à délibérer avant de parler.|
+H578|gémir de deuil / se lamenter||||
+H5781|faire ployer sous le poids / comprimer|||En Am 2:13, l’image est celle d’un chariot chargé de gerbes.|?
+H5808|vaillant au combat / puissant|||En Ps 24:8, l’adjectif qualifie l’Éternel dans un contexte guerrier.|
+H5868|force du vent / vigueur|||En Is 11:15, le mot rare fait partie d’une expression sur la puissance du souffle.|?
+H5890|obscurité épaisse / ténèbres profondes||||
+H5898|Ir-Hammélah (Ville-du-Sel)|L|-|Localité du désert de Juda (Jos 15:62).|
+H5906|Grande Ourse / constellation de l’Ourse|NP|-|En Jb 9:9 et 38:32, le nom désigne un ensemble d’étoiles ; l’identification précise reste discutée.|?
+H5908|araignée qui tisse / araignée||||
+H5914|anneau de cheville / entrave|||En Pr 7:22, le mot figure dans une comparaison difficile ; en Is 3:18, c’est un ornement.|?
+H592|gémissements de deuil / lamentation||||
+H5942|situé plus haut / supérieur|||En Jos 15:19, le mot distingue les sources du haut de celles du bas.|
+H5958|jeune garçon / jeune homme||||
+H5961|sur les alamot / indication de registre aigu|expr||En 1 Ch 15:20 et Ps 46:1, le terme indique une exécution musicale dont le détail n’est pas certain.|?
+H6027|plaisir raffiné / délice / luxe||ענג||
+H6029|attacher fermement / nouer sur soi||||
+H6032|répondre en araméen biblique / prendre la parole|||Les occurrences araméennes comprennent Dn 2:5. Ps 60:7 présente une forme hébraïque voisine.|?
+H6037|douceur bienveillante / humilité||ענה||
+H6066|amende imposée / sanction pécuniaire||ענש||
+H6103|indolence / paresse qui engourdit||עצל||
+H6128|sinueux / tortueux||||
+H6143|fausseté des paroles / perversité||עקש||
+H6145|adversaire déclaré / ennemi|||En 1 S 28:16, le terme rare décrit une relation devenue hostile.|?
+H6156|agréable au goût / plaisant|||En Pr 20:17, le pain obtenu par mensonge paraît d’abord agréable.|
+H6161|gage donné en garantie / signe de sûreté||ערב||
+H6176|arbuste du désert / genévrier|||En Jr 17:6, l’arbuste sert d’image pour la vie en terrain aride.|?
+H6207|ronger des racines / grignoter|||En Jb 30:3, le sens concerne des personnes chassées dans les lieux déserts.|?
+H6245|devenir luisant / s’engraisser / concevoir une pensée|||En Jr 5:28, le terme suit l’image de gens devenus gras et luisants.|?
+H6257|préparer à l’avance / rendre prêt||||
+H6267|ancien de longue date / écarté / sevré|||Le sens est discuté en 1 Ch 4:22 ; en Is 28:9, le terme se rapporte à des enfants éloignés du sein.|?
+H6280|se multiplier à l’excès / devenir abondant|||En Pr 27:6, on oppose les blessures d’un ami aux baisers excessifs d’un ennemi.|?
+H6282|nuage d’encens / fumée abondante|||En Éz 8:11, le terme décrit l’encens qui s’élève en nuage.|
+H6289|visage dont la couleur change / pâleur d’effroi|||En Jl 2:6, les visages changent sous l’effet de la terreur ; la nuance de couleur est discutée.|?
+H6294|contretemps imprévu / événement fortuit||פגע||
+H6296|être trop épuisé pour suivre / s’épuiser||||
+H6321|fève comestible / fève||||
+H6328|tituber sous l’effet du vin / vaciller||||
+H6333|cuve du pressoir / pressoir à vin||||
+H6344|testicules / parties génitales|||En Jb 40:17, le contexte décrit les tendons de Béhémoth ; la partie du corps exacte est discutée.|?
+H6348|agir avec témérité / être irréfléchi||||
+H6374|double tranchant / lame à deux tranchants|||En Ps 149:6, le nom qualifie les deux tranchants de l’épée.|
+H6405|délivrance d’un danger / salut||פלט||
+H6425|balance à fléau / balance de pesée||||
+H6495|ouverture de la prison / mise en liberté|expr|פקח|L’expression rare d’Is 61:1 annonce une délivrance aux prisonniers.|?
+H6518|guerriers du village / troupes|||En Ha 3:14, l’identité du groupe désigné est discutée.|?
+H6520|vie des villages / population rurale|||En Jg 5:7, la vie des villages cesse avant que Déborah se lève ; le sens précis varie selon les lectures.|?
+H6550|puce / puce sauteuse|||En 1 S 24:15, David se compare à une simple puce devant Saül.|
+H6563|carrefour de fuite / bifurcation|||En Ab 14, c’est le lieu où l’on guette les fugitifs.|
+H6575|exposé circonstancié / récit détaillé||פרש|En Est 4:7, Mardochée explique ce qui lui est arrivé.|
+H6589|ouvrir grand les lèvres / écarter|||En Pr 13:3, le geste illustre le fait de parler sans retenue.|
+H6596|pivot de porte / gond|||En 1 R 7:50, le mot concerne les articulations des portes du Temple.|
+H6599|décret promulgué / décision officielle||-||
+H6610|ouverture de la bouche / possibilité de parler||פתח||
+H6628|lotus des marais / arbre ombrageux|||En Jb 40:21, Béhémoth s’abrite sous ces arbres ; l’espèce n’est pas certaine.|?
+H6646|gazelle femelle / chevrette||||
+H666|bandeau de déguisement / bandeau sur les yeux|||En 1 R 20:38, le prophète se couvre les yeux pour ne pas être reconnu.|?
+H6674|souillé d’immondices / très sale|||En Za 3:3, l’adjectif décrit les vêtements du grand prêtre Josué.|
+H6688|rayon de miel / miel qui coule||||
+H6724|terre desséchée / contrée aride||||
+H6736|forme visible / figure figurée|||En Ps 49:15, le terme rare désigne la forme vouée à disparaître.|?
+H6742|galette ronde d’orge / pain plat|||En Jg 7:13, un pain d’orge renverse une tente dans le rêve du soldat.|?
+H6751|s’assombrir au crépuscule / devenir ombragé|||En Ne 13:19, les portes de Jérusalem s’assombrissent à l’approche du Chabbat.|
+H6782|êtres assoiffés / piège destructeur|||En Jb 5:5, le terme est rapproché des assoiffés qui convoitent les biens ; certaines lectures y voient un piège.|?
+H6791|épine de haie / ronce piquante||||
+H6794|conduit d’eau / canal|||En 2 S 5:8, la nature du conduit mentionné lors de la prise de Jérusalem reste discutée.|?
+H6800|se conduire avec modestie / rester humble|||En Pr 11:2, la sagesse est associée aux personnes modestes.|
+H6832|bouse de bovin / excrément|||En Éz 4:15, la bouse de bovin est utilisée comme combustible.|
+H6873|pousser un cri guerrier / clamer fortement||||
+H6907|coupe profonde / gobelet|||En Is 51:17, le gobelet fait partie de l’image de la colère qui fait chanceler.|
+H695|tanière des bêtes / repaire / embuscade||ארב||
+H6959|casque de combat / casque||||
+H6971|singe importé / singe||-||
+H6977|boucle de chevelure / mèche de cheveux||||
+H6980|fils de toile d’araignée / toile||||
+H6995|petit doigt / auriculaire||קטן||
+H7037|chaudron de cuisson / marmite||||
+H7044|bruni et brillant / poli|||En Éz 1:7, le terme qualifie l’airain brillant de la vision.|
+H7057|ortie / herbe piquante||||
+H7059|saisir en faisant dépérir / se flétrir|||En Jb 16:8, la forme est difficile ; en Jb 22:16, elle évoque des gens emportés avant le temps.|?
+H7060|se faner en séchant / se flétrir||||
+H7072|jaloux de son alliance / jaloux||קנא|En Jos 24:19, le terme qualifie Dieu dans l’appel à une fidélité sans partage.|
+H708|ouvrage tissé / tissu au métier / navette||ארג||
+H7094|tailler d’un coup / couper|||En 2 R 6:6, Élisée taille un morceau de bois.|
+H7124|perdrix / oiseau à l’appel sonore||קרא|En 1 S 26:20, David compare sa poursuite à une chasse à la perdrix.|
+H7132|proximité recherchée / fait de s’approcher||קרב|En Ps 73:28, le priant trouve son bien dans la proximité de Dieu.|
+H7159|recouvrir de peau / recouvrir|||En Éz 37:6, la peau recouvre les corps dans la vision des ossements.|
+H7164|s’affaisser / se courber sous la charge||||
+H7166|articulation de la cheville / cheville||||
+H717|cueillir les fruits / récolter à la main||||
+H7188|traiter durement / se montrer insensible||||
+H7189|vérité qui fait foi / véracité||||
+H7196|ceinture d’ornement / ruban de parure||קשר||
+H7215|corail précieux / matière précieuse du commerce|||En Jb 28:18, le mot figure dans une comparaison avec la sagesse.|?
+H7228|archer qui encercle / tireur à l’arc|||En Jb 16:13, l’image est celle de nombreux archers autour de Job.|
+H7263|motte de terre argileuse / motte||||
+H7285|foule bruyante / rassemblement animé||רגש||
+H7289|voile de dessus / large voile||||
