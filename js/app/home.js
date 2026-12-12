@@ -1417,6 +1417,7 @@ function homeActionCard(label, value, action, icon, onclick, count, parashaIndex
         const slug = Number.isInteger(parashaIndex) ? HOME_PARASHA_ART[parashaIndex] : null;
         const file = slug ? 'paracha/' + slug + '.svg' : null;
         if (file) {
+            visual.classList.add('home-card-visual-parasha');
             const illustration = hEl('span', 'home-card-parasha');
             illustration.style.setProperty('--parasha-image', 'url("../assets/home/' + file + '")');
             visual.appendChild(illustration);
