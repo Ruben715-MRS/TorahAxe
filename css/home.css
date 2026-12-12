@@ -517,7 +517,8 @@ div.home-card:active { background: var(--surface); }
 .home-card-hanoukia::before { content: ''; position: absolute; bottom: 14px; left: 0; right: 0; height: 2px; background: currentColor; }
 .home-card-hanoukia::after { content: ''; position: absolute; bottom: 1px; left: 28px; width: 20px; height: 13px; border-bottom: 2px solid currentColor; background: linear-gradient(to right, transparent 9px, currentColor 9px 11px, transparent 11px); }
 .home-card-visual .hcal-event-icon { width: 76px; height: 66px; flex-basis: 76px; }
-.home-card-visual-parasha::before { width: 82px; height: 82px; }
+.home-card-visual-parasha::before,
+.home-feast-card .home-card-visual::before { content: none; }
 .home-card-parasha {
     position: relative;
     width: min(100%, 124px);

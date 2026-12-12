@@ -1551,6 +1551,7 @@ function homeRenderToday(content) {
         const iconId = feast.ongoing ? HebrewCalendarCore.feastNameId(feast.id, day.ctx.fixed, day.israel) : feast.id;
         const visual = isHanouka ? hanoukaMenorah(0, true) : (hcalIcon(iconId) || 'calendar');
         const card = homeActionCard(feast.ongoing ? 'En ce moment' : 'Prochaine fête', name, 'Voir la fête', visual, () => hcalOpenFeast(feast.id, feast.year, feast.israel), count);
+        card.classList.add('home-feast-card');
         if (isHanouka) card.classList.add('home-hanouka-card');
         cards.appendChild(card);
     }
