@@ -114,6 +114,11 @@ struct TodayFile: Decodable {
         let tehilim: StudyItem?
         let mishna: StudyItem?
         let mitsva: StudyItem?
+        // Les autres études quotidiennes : absentes d'un fichier écrit par une version plus ancienne de l'app.
+        let rambam: StudyItem?
+        let tanya: StudyItem?
+        let houmach: StudyItem?
+        let chemirat: StudyItem?
     }
 
     // Un jour civil (de minuit à minuit, dans le fuseau du lieu) : son nom et l'étude du jour.
@@ -185,6 +190,7 @@ struct TodayFile: Decodable {
         let tehilim: Bool
         let mishna: Bool
         let mitsva: Bool
+        let chemirat: Bool?
     }
 
     let v: Int
@@ -336,7 +342,11 @@ struct TodayEntry: TimelineEntry {
             daf: TodayFile.StudyItem(text: "Arakhin 2", sub: "Jours restants dans le traité : 32", he: "ערכין ב׳"),
             tehilim: TodayFile.StudyItem(text: "49–54", sub: "Jour 9 du mois hébraïque", he: nil),
             mishna: TodayFile.StudyItem(text: "Nega’im 1:4-5", sub: "305 jours avant la fin du cycle", he: nil),
-            mitsva: TodayFile.StudyItem(text: "Permettre à l'ouvrier de manger de ce qu'il travaille", sub: "Mitsva positive n° 201 · Deutéronome 23:25-26", he: nil)
+            mitsva: TodayFile.StudyItem(text: "Permettre à l'ouvrier de manger de ce qu'il travaille", sub: "Mitsva positive n° 201 · Deutéronome 23:25-26", he: nil),
+            rambam: TodayFile.StudyItem(text: "Jour 292 sur 339", sub: "3 chapitres par jour · siyoum dans 47 j", he: nil),
+            tanya: TodayFile.StudyItem(text: "Likoutei Amarim · chapitre 4", sub: "Leçon du jour · jour 1 sur 354", he: nil),
+            houmach: TodayFile.StudyItem(text: "Vayétsé", sub: "il reste 24 parachiot", he: nil),
+            chemirat: TodayFile.StudyItem(text: "Les lois de la médisance", sub: "Jour 88 sur 144 · cycle 2", he: nil)
         )
         let day = TodayFile.CivilDay(day: "2026-11-19", start: (base - 3600 * 17) * 1000, end: (base + 3600 * 7) * 1000, label: "jeudi 19 novembre", study: study,
                                      quote: TodayFile.Quote(fr: "Si je ne suis pas pour moi, qui sera pour moi ? Et quand je suis pour moi seul, que suis-je ? Et si ce n'est pas maintenant, quand ?", auteur: "Hillel l'Ancien", ref: "Pirkei Avot 1:14", resume: false))
@@ -346,7 +356,7 @@ struct TodayEntry: TimelineEntry {
         return TodayEntry(
             date: now, state: .ready, period: period, placeName: "Marseille",
             next: Array(all[7...9]), previous: all[6], civilDay: day, dayZmanim: all, holy: holy,
-            studyCards: TodayFile.StudyCards(daf: true, tehilim: true, mishna: true, mitsva: true)
+            studyCards: TodayFile.StudyCards(daf: true, tehilim: true, mishna: true, mitsva: true, chemirat: true)
         )
     }()
 }

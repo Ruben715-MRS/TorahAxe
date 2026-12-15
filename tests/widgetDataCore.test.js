@@ -255,3 +255,14 @@ test('citation du jour : sans choix de l\'appelant, ou sans citation, le jour n\
     const empty = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 19, 4, 0), parashot: parashot, days: 1, quoteOf: () => null });
     assert.strictEqual(empty.days[0].quote, null);
 });
+
+test('studyOf : les études quotidiennes de cyclesOf (Rambam, Tanya, Houmach, \'Hafets \'Haïm) s\'ajoutent, le reste est ignoré', () => {
+    const W = require('../js/widgetDataCore.js');
+    const text = { dafSiyum: () => '', tehilimDay: () => '' };
+    const out = W.studyOf(740000, { cyclesOf: () => ({ rambam: { text: 'a', sub: 'b' }, tanya: { text: 'c', sub: 'd' }, houmach: null, inconnu: { text: 'x', sub: 'y' } }) }, text);
+    assert.deepStrictEqual(out.rambam, { text: 'a', sub: 'b' });
+    assert.deepStrictEqual(out.tanya, { text: 'c', sub: 'd' });
+    assert.strictEqual(out.houmach, undefined);
+    assert.strictEqual(out.inconnu, undefined);
+    assert.strictEqual(W.studyOf(740000, {}, text).rambam, undefined);
+});
