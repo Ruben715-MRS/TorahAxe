@@ -113,3 +113,18 @@ test('613 liens : chaque source talmudique se lit, et son amoud ou son chapitre 
     assert.strictEqual(C.parseSource('Talmud de Jérusalem, Péa 8:1').type, 'y');
     assert.strictEqual(C.parseSource('Inconnu 3a'), null);
 });
+
+test('613 liens : le Talmud de Jérusalem renvoie vers Sefaria', () => {
+    const S = require('../js/commandmentsSourcesData.js');
+    assert.strictEqual(C.parseSource('Talmud de Jérusalem, Péa 8:1').url, 'https://www.sefaria.org/Jerusalem_Talmud_Peah.8.1');
+    assert.strictEqual(C.parseSource('Talmud de Jérusalem, Ma\'asser Chéni 2:3').url, 'https://www.sefaria.org/Jerusalem_Talmud_Maaser_Sheni.2.3');
+    let n = 0;
+    S.POSITIVE.concat(S.NEGATIVE).forEach(list => list.forEach(src => {
+        const p = C.parseSource(src);
+        if (p.type !== 'y') return;
+        n++;
+        assert.ok(/^https:\/\/www\.sefaria\.org\/Jerusalem_Talmud_[A-Za-z_]+\.\d+\.\d+$/.test(p.url), p.url);
+    }));
+    assert.strictEqual(n, 13);
+    assert.ok(tools.cmd_sefaria_open);
+});
