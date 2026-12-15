@@ -148,13 +148,13 @@ function plansPortionText(row) {
     if (td.to <= td.from) return td.study ? t('plans.ahead') : t('plans.rest');
     return plansRangeText(row.src, td.from, td.to);
 }
-function plansStatusText(row) {
+function plansStatusText(row, noAhead) {
     const td = row.today;
     const pct = Math.floor(100 * PlanCore.progress(row.plan));
     const bits = [t('plans.progress', { pct: pct })];
     if (td.late) bits.push(t('plans.late'));
     else if (td.behindDays > 0) bits.push(td.behindDays === 1 ? t('plans.behind_one') : t('plans.behind_many', { n: td.behindDays }));
-    else if (td.aheadDays > 0) bits.push(td.aheadDays === 1 ? t('plans.ahead_one') : t('plans.ahead_many', { n: td.aheadDays }));
+    else if (td.aheadDays > 0 && !noAhead) bits.push(td.aheadDays === 1 ? t('plans.ahead_one') : t('plans.ahead_many', { n: td.aheadDays }));
     if (!td.finished) bits.push(plansSiyoumText(row.plan));
     return bits.join(' · ');
 }
@@ -221,18 +221,18 @@ function plansDoneButton(body, planId, r) {
     const portion = td.to > td.from;
     const extra = !!r && (td.done ? r.from > td.from : !(portion && r.from === td.from));
     if (!portion && !td.done && !extra) return;
-    const box = sefEl('div', 'plan-reader-actions');
+    const box = sefEl('div', 'plan-reader-actions plan-row');
     const redo = () => plansDoneButton(body, planId, r);
     if (extra) {
         const isDone = plan.read >= r.to;
-        const b = sefButton('btn btn-secondary chem-read' + (isDone ? ' is-done' : ''), isDone ? t('plans.more_done') : t('plans.more_mark'), () => {
+        const b = sefButton('plan-b' + (isDone ? ' done' : ''), isDone ? t('plans.more_done') : t('plans.more_mark_long'), () => {
             if (isDone) plansMoreUnmark(planId, fixed, r.from); else plansMoreMark(planId, fixed, r.from, r.to);
             redo();
         });
         b.setAttribute('aria-pressed', isDone ? 'true' : 'false');
         box.appendChild(b);
     } else {
-        const b = sefButton('btn btn-secondary chem-read' + (td.done ? ' is-done' : ''), td.done ? t('plans.done') : t('plans.mark'), () => {
+        const b = sefButton('plan-b' + (td.done ? ' done' : ''), td.done ? t('plans.done') : t('plans.mark'), () => {
             plansToggleDone(planId, fixed);
             redo();
         });
@@ -240,7 +240,7 @@ function plansDoneButton(body, planId, r) {
         box.appendChild(b);
     }
     if (plan.read < plan.total && (td.done || !portion || extra) && (td.study || extra)) {
-        box.appendChild(sefButton('btn', t('plans.more'), () => plansMoreInReader(planId)));
+        box.appendChild(sefButton('plan-b main', t('plans.more'), () => plansMoreInReader(planId)));
     }
     const credits = body.querySelector('.sef-credits');
     body.insertBefore(box, credits || null);
@@ -248,8 +248,16 @@ function plansDoneButton(body, planId, r) {
 
 // Une carte de plan (étagère) : le titre, la part du jour, la progression, et les boutons.
 function plansCard(row, fixed, redraw) {
+    const td = row.today;
+    const has = td.to > td.from;
     const card = sefEl('div', 'plan-card');
-    card.appendChild(sefEl('p', 'plan-card-title', row.plan.title));
+    // En-tête : le titre, et l'avance en pastille dorée.
+    const head = sefEl('div', 'plan-head');
+    head.appendChild(sefEl('span', 'plan-card-title', row.plan.title));
+    if (!td.late && td.behindDays === 0 && td.aheadDays > 0) {
+        head.appendChild(sefEl('span', 'plan-chip', td.aheadDays === 1 ? t('plans.ahead_chip_one') : t('plans.ahead_chip_many', { n: td.aheadDays })));
+    }
+    card.appendChild(head);
     card.appendChild(sefEl('p', 'plan-card-portion', plansPortionText(row)));
     const bar = sefEl('div', 'plan-bar');
     const fill = sefEl('span', 'plan-bar-fill');
@@ -260,40 +268,56 @@ function plansCard(row, fixed, redraw) {
     bar.setAttribute('aria-valuemax', '100');
     bar.setAttribute('aria-valuenow', String(Math.floor(100 * PlanCore.progress(row.plan))));
     card.appendChild(bar);
-    card.appendChild(sefEl('p', 'tool-small', plansStatusText(row)));
-    const actions = sefEl('div', 'plan-actions');
-    const td = row.today;
-    const has = td.to > td.from;
-    if (has) actions.appendChild(sefButton('btn', t('plans.open'), () => row.src.open(td.from, td.to, row.plan)));
+    card.appendChild(sefEl('p', 'plan-meta', plansStatusText(row, true)));
+    // La ligne principale, en deux colonnes égales : étudier (bleu plein) et l'état de la part (contour ; doré une fois étudiée).
     if (has || td.done) {
-        actions.appendChild(sefButton('btn btn-secondary' + (td.done ? ' is-done' : ''), td.done ? t('plans.done') : t('plans.mark'), () => { plansToggleDone(row.plan.id, fixed); redraw(); }));
+        const row1 = sefEl('div', 'plan-row');
+        if (has) row1.appendChild(sefButton('plan-b main', t('plans.open'), () => row.src.open(td.from, td.to, row.plan)));
+        const state = sefButton('plan-b' + (td.done ? ' done' : ''), td.done ? t('plans.done') : t('plans.mark'), () => { plansToggleDone(row.plan.id, fixed); redraw(); });
+        state.setAttribute('aria-pressed', td.done ? 'true' : 'false');
+        row1.appendChild(state);
+        card.appendChild(row1);
     }
-    // Continuer sans attendre demain : la suite (une part de plus), à ouvrir puis à marquer.
+    // Continuer sans attendre demain : « La suite » (une part de plus), à lire puis à marquer.
     const more = !td.finished && td.study && (td.done || !has) ? PlanCore.morePortion(row.plan, plansIsYomTov) : null;
     if (more && more.to > more.from) {
-        card.appendChild(sefEl('p', 'tool-small plan-more-text', t('plans.more') + ' : ' + plansRangeText(row.src, more.from, more.to)));
-        actions.appendChild(sefButton('btn', t('plans.more'), () => row.src.open(more.from, more.to, row.plan)));
-        actions.appendChild(sefButton('btn btn-secondary', t('plans.more_mark'), () => { plansMoreMark(row.plan.id, fixed, more.from, more.to); redraw(); }));
+        const box = sefEl('div', 'plan-more');
+        box.appendChild(sefEl('span', 'plan-more-k', t('plans.more_label')));
+        box.appendChild(sefEl('span', 'plan-more-t', plansRangeText(row.src, more.from, more.to)));
+        const r2 = sefEl('div', 'plan-row');
+        r2.appendChild(sefButton('plan-b sm', t('plans.more_read'), () => row.src.open(more.from, more.to, row.plan)));
+        r2.appendChild(sefButton('plan-b sm', t('plans.more_mark'), () => { plansMoreMark(row.plan.id, fixed, more.from, more.to); redraw(); }));
+        box.appendChild(r2);
+        card.appendChild(box);
     }
-    // Très en avance : proposer de rapprocher le siyoum (la part par jour reste la même ; la date de fin est avancée, jamais sans confirmation).
+    // Très en avance : proposer de rapprocher le siyoum (la date de fin est avancée, jamais sans confirmation).
     const sug = td.finished ? null : PlanCore.suggestEnd(row.plan, fixed, plansIsYomTov, 7);
     if (sug) {
         const oldDate = plansDate(PlanCore.siyoum(row.plan, plansIsYomTov));
-        card.appendChild(sefEl('p', 'tool-small plan-shorten-text', t('plans.shorten', { date: plansDate(sug), old: oldDate })));
-        actions.appendChild(sefButton('btn btn-secondary', t('plans.shorten_btn'), () => {
+        const tip = sefEl('div', 'plan-tip');
+        tip.appendChild(sefEl('span', '', t('plans.shorten', { date: plansDate(sug), old: oldDate })));
+        const links = sefEl('div', 'plan-links');
+        links.appendChild(sefButton('plan-link', t('plans.shorten_btn'), () => {
             if (!window.confirm(t('plans.shorten_confirm', { title: row.plan.title, date: plansDate(sug), old: oldDate }))) return;
             plansPut(PlanCore.shortenEnd(row.plan, sug, fixed));
             redraw();
             if (typeof homeRefresh === 'function') homeRefresh();
         }));
-        actions.appendChild(sefButton('btn btn-secondary', t('plans.shorten_no'), () => { plansPut(PlanCore.declineShorten(row.plan)); redraw(); }));
+        links.appendChild(sefButton('plan-link muted', t('plans.shorten_no'), () => { plansPut(PlanCore.declineShorten(row.plan)); redraw(); }));
+        tip.appendChild(links);
+        card.appendChild(tip);
     }
     // Le plan achevé : son diplôme (le siyoum reste inscrit même si le plan est supprimé ensuite).
-    if (td.finished && typeof openSiyoumOfPlan === 'function') actions.appendChild(sefButton('btn', t('siyoum.see_diploma'), () => openSiyoumOfPlan(row.plan.id)));
-    actions.appendChild(sefButton('btn btn-secondary plan-delete', t('plans.delete'), () => {
+    if (td.finished && typeof openSiyoumOfPlan === 'function') {
+        const r3 = sefEl('div', 'plan-row single');
+        r3.appendChild(sefButton('plan-b main', t('siyoum.see_diploma'), () => openSiyoumOfPlan(row.plan.id)));
+        card.appendChild(r3);
+    }
+    const foot = sefEl('div', 'plan-foot');
+    foot.appendChild(sefButton('plan-del', t('plans.delete'), () => {
         if (window.confirm(t('plans.delete_confirm', { title: row.plan.title }))) { plansRemove(row.plan.id); redraw(); if (typeof homeRefresh === 'function') homeRefresh(); }
     }));
-    card.appendChild(actions);
+    card.appendChild(foot);
     return card;
 }
 

@@ -75,7 +75,6 @@ PLACES = {
     'meknes': ('Meknès', 33.8935, -5.5473, 'ville'),
     'mogador': ('Mogador (Essaouira)', 31.5085, -9.7595, 'ville'),
     'le_caire': ('Le Caire', 30.0444, 31.2357, 'ville'),
-    'marseille': ('Marseille', 43.2965, 5.3698, 'ville'),
     'paris': ('Paris', 48.8566, 2.3522, 'ville'),
     'vilnius': ('Vilnius', 54.6872, 25.2797, 'ville'),
     'radin': ('Radin (Biélorussie)', 54.0472, 25.0, 'ville'),
@@ -152,6 +151,8 @@ PLACES = {
     'loubavitch': ('Loubavitch (Lyubavichi, oblast de Smolensk, Russie)', 54.8334, 30.9564, 'ville'),
     'rostov': ('Rostov-sur-le-Don (Russie)', 47.2223, 39.7199, 'ville'),
     'dinov': ('Dynów (Dinov, Pologne)', 49.8138, 22.2381, 'ville'),
+    # Marseille : la section juive du cimetière Saint-Pierre (dite cimetière israélite de la Timone), coordonnées du cimetière (precision « site »).
+    'timone': ('Cimetière israélite de la Timone, Marseille', 43.2844, 5.4065, 'site'),
 }
 
 # Ligne du tableur (à partir de 0, sans l'en-tête) -> clé de PLACES. Toute ligne absente n'a pas de point : plusieurs lieux, lieu vague ou inconnu.
@@ -167,7 +168,7 @@ put('gaza', 88); put('medzhybizh', 89); put('hannopil', 90); put('hadiach', 91);
 put('kozienice', 95); put('przysucha', 96, 97); put('kock', 98); put('gora_kalwaria', 100); put('bobowa', 102); put('sanz', 103); put('sadagora', 105)
 put('ohel', 106, 107); put('har_hamenuhot', 160); put('volodymyr', 108); put('damanhur', 109); put('rissani', 110); put('netivot', 111); put('ramla', 112, 130)
 put('bagdad', 113, 121); put('sanhedria', 114); put('oliviers', 115, 123, 136, 151); put('izmir', 118); put('tel_aviv', 119); put('livourne', 126, 127)
-put('meknes', 128); put('mogador', 129); put('le_caire', 135); put('marseille', 139); put('paris', 141, 144, 146, 147); put('vilnius', 149, 170)
+put('meknes', 128); put('mogador', 129); put('le_caire', 135); put('paris', 141, 144, 146, 147); put('vilnius', 149, 170)
 put('radin', 150, 173); put('cracovie', 152); put('lviv', 153); put('holesov', 154); put('novardok', 155); put('koenigsberg', 156); put('varsovie', 157)
 put('bnei_brak', 161, 165, 166, 168); put('kovno', 169, 176); put('kamenitz', 172); put('grodno', 174); put('dvinsk', 175); put('presbourg', 178, 179)
 # Ajouts (198 lignes) : maîtres et prophètes d'époques diverses. Les points sont ceux de la ville ; « non localisée » = centre de la ville.
@@ -189,6 +190,8 @@ put('tripoli', 240)
 put('kochi', 241); put('boukhara', 242); put('almaty', 243); put('harbin', 244)
 # Ajouts (lignes 245 à 250 du tableur) : hassidim.
 put('breslev', 245); put('loubavitch', 246, 247); put('rostov', 248); put('tiberiade', 249); put('dinov', 250)
+# Ajouts (lignes 251 et 252 du tableur) : Marseille, cimetière israélite de la Timone.
+put('timone', 251, 252)
 # Les lignes 131 (maître vivant, exclu) ne figurent pas ici ; les indices de PLACE_OF suivent le tableur, 131 compris (décalage géré plus bas).
 
 # Ligne -> identifiant dans la chaîne de transmission (js/transmissionCore.js) ; vérifié par tests/kevarimCore.test.js.

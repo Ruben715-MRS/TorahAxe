@@ -192,39 +192,47 @@ test('mode « répartir » : l\'avance allège les parts suivantes ; mode « rat
     assert.ok(spread.to - spread.from < 4 && spread.to > spread.from);
 });
 
-test('proposer une date de fin plus proche quand on est très en avance, et la resserrer sans créer de retard', () => {
-    let plan = base();
+test('proposer une date de fin plus proche quand on est très en avance, la resserrer sans retard, et ne pas la reproposer', () => {
+    let plan = base({ end: day(2027, 3, 31), total: 200 });
     const d1 = plan.start;
-    assert.strictEqual(P.suggestEnd(plan, d1, undefined, 7), null);
-    plan = P.markDone(plan, d1, 0, 4);
-    assert.strictEqual(P.suggestEnd(plan, d1, undefined, 7), null);
-    plan = P.addMore(plan, d1, 4, 44);                       // 44 unités le premier jour : 11 parts
-    const sug = P.suggestEnd(plan, d1, undefined, 7);
-    assert.ok(sug && sug < plan.end - 6 && sug > d1);
-    const short = P.shortenEnd(plan, sug, d1);
+    // Une semaine de parts exactes : pas assez d'avance pour proposer quoi que ce soit.
+    for (let d = d1; d < d1 + 7; d++) { const td = P.today(plan, d); plan = P.markDone(plan, d, td.from, td.to); }
+    const today = d1 + 7;
+    assert.strictEqual(P.suggestEnd(plan, today, undefined, 7), null);
+    // Un jour à 40 unités de plus : très en avance.
+    const td = P.today(plan, today);
+    plan = P.markDone(plan, today, td.from, td.to);
+    plan = P.addMore(plan, today, plan.read, plan.read + 40);
+    const sug = P.suggestEnd(plan, today, undefined, 7);
+    assert.ok(sug && sug > today && sug < plan.end - 6);
+    const short = P.shortenEnd(plan, sug, today);
     assert.strictEqual(short.end, sug);
     assert.strictEqual(P.siyoum(short), sug);
-    assert.strictEqual(short.read, 44);
-    // Aucun retard ne naît du resserrement, ni le jour suivant ni plus tard.
+    // Stable : une fois la date acceptée, on ne la repropose pas.
+    assert.strictEqual(P.suggestEnd(short, today, undefined, 7), null);
+    // Aucun retard ne naît du resserrement, et on finit au plus tard le jour proposé.
     let sim = short;
-    for (let d = d1 + 1; d <= sug; d++) {
-        const td = P.today(sim, d);
-        assert.strictEqual(td.behind, 0);
-        if (td.study && td.to > td.from) sim = P.markDone(sim, d, td.from, td.to);
+    for (let d = today + 1; d <= sug; d++) {
+        const t = P.today(sim, d);
+        assert.strictEqual(t.behind, 0);
+        if (t.study && t.to > t.from) sim = P.markDone(sim, d, t.from, t.to);
     }
-    assert.strictEqual(sim.read, 100);                        // fini le jour proposé
+    assert.strictEqual(sim.read, 200);
     // On ne recule jamais la date de fin, ni avant aujourd'hui.
-    assert.strictEqual(P.shortenEnd(plan, plan.end + 5, d1).end, plan.end);
-    assert.strictEqual(P.shortenEnd(plan, d1 - 1, d1).end, plan.end);
+    assert.strictEqual(P.shortenEnd(plan, plan.end + 5, today).end, plan.end);
+    assert.strictEqual(P.shortenEnd(plan, today - 1, today).end, plan.end);
     assert.strictEqual(P.projectedEnd(P.markDone(base(), d1, 0, 100), d1), null);
 });
 
 test('« non merci » : la suggestion de date de fin ne revient plus, et le choix est conservé', () => {
-    const d1 = base().start;
-    let plan = P.addMore(P.markDone(base(), d1, 0, 4), d1, 4, 44);
-    assert.ok(P.suggestEnd(plan, d1, undefined, 7));
+    let plan = base({ end: day(2027, 3, 31), total: 200 });
+    const d1 = plan.start;
+    for (let d = d1; d < d1 + 8; d++) { const td = P.today(plan, d); plan = P.markDone(plan, d, td.from, td.to); }
+    const today = d1 + 7;
+    plan = P.addMore(plan, today, plan.read, plan.read + 40);
+    assert.ok(P.suggestEnd(plan, today, undefined, 7));
     plan = P.declineShorten(plan);
-    assert.strictEqual(P.suggestEnd(plan, d1, undefined, 7), null);
+    assert.strictEqual(P.suggestEnd(plan, today, undefined, 7), null);
     assert.strictEqual(P.normalize(JSON.parse(JSON.stringify(plan))).noShorten, true);
-    assert.strictEqual(P.markDone(plan, d1 + 1, 44, 48).noShorten, true);
+    assert.strictEqual(P.markDone(plan, today + 1, plan.read, plan.read + 4).noShorten, true);
 });
