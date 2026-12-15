@@ -98,10 +98,10 @@
     ];
     var LOCUST_SIGNS = [
         { id: 'legs', short: 'quatre pattes', fr: 'Quatre pattes', ref: 'Lévitique 11:21 ; Michna Houlin 3:7' },
-        { id: 'jump', short: 'deux pattes pour sauter', fr: 'Deux pattes arrière articulées pour sauter (« kera’ayim »)', ref: 'Lévitique 11:21' },
+        { id: 'jump', short: 'deux pattes pour sauter', fr: 'Deux pattes arrière articulées pour sauter (« kera’ayim »)', ref: 'Lévitique 11:21' },
         { id: 'wings', short: 'quatre ailes', fr: 'Quatre ailes', ref: 'Michna Houlin 3:7' },
         { id: 'cover', short: 'des ailes qui couvrent la plus grande partie du corps', fr: 'Les ailes couvrent la plus grande partie du corps', ref: 'Michna Houlin 3:7' },
-        { id: 'name', fr: 'Il porte le nom de « hagav » (selon Rabbi Yossi)', ref: 'Michna Houlin 3:7' }
+        { id: 'name', fr: 'Il porte le nom de « hagav » (selon Rabbi Yossi)', ref: 'Michna Houlin 3:7' }
     ];
 
     // Les mélanges interdits. `cat` : plantes, tissus, animaux, viande.
