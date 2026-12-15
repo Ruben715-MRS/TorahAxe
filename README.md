@@ -43,6 +43,11 @@ Couleurs de l'app (bleu nuit `#001a4b`, or `#d4a017`) ; en mode teinté ou trans
 - **« Étude du jour » (T4)** : moyen et grand ; Daf Yomi, Téhilim, Michna Yomit, Mitsva du jour (les cartes masquées dans les réglages
   le sont aussi) ; chaque ligne ouvre son texte.
 
+- **« Citation du jour »** : petit, moyen, grand, écran verrouillé (rectangle) ; la citation de la carte de l'onglet Aujourd'hui (même choix,
+  `js/quoteOfDayCore.js`), la même toute la journée civile, avec son auteur et sa source. L'app dépose la citation de chacun des 30 prochains
+  jours dans le champ `quote` du jour civil ; toucher le widget ouvre la fiche de la citation (lien `torahaxe://widget/quote`). Fichier :
+  `ios/App/TorahAxeWidgets/QuoteWidget.swift`. Un bundle ne compte que dix widgets : Omer, Dates personnelles et Hilloulot sont dans un second
+  bundle (`PersonalWidgetsBundle`) imbriqué dans le principal.
 - **« Compte de l'Omer » (T5)** : petit, écran verrouillé (jauge 23/49) ; le compte du jour hébraïque en cours, le reste de l'année le
   premier soir du compte.
 - **« Dates personnelles » (T6)** : petit, moyen, écran verrouillé ; les prochaines Hazkarot et anniversaires hébraïques du registre. Les

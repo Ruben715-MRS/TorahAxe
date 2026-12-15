@@ -229,3 +229,29 @@ test('l\'apparence des widgets : auto par défaut, light et dark sinon', () => {
     assert.strictEqual(W.appearanceOf('dark'), 'dark');
     for (const v of ['auto', '', null, undefined, 'sombre', 3]) assert.strictEqual(W.appearanceOf(v), 'auto');
 });
+
+test('citation du jour : chaque jour civil porte celle que l\'appelant choisit, sans l\'auteur répété dans la source', () => {
+    const cits = [
+        { id: 'a-1', fr: 'Une parole', auteur: 'Rabbi X', fidelite: 'texte', sources: [{ type: 'ouvrage', ref: 'Rabbi X, Un livre' }] },
+        { id: 'b-2', fr: 'Une autre', auteur: 'Hillel', fidelite: 'resume', sources: [{ type: 'michna', ref: 'Pirkei Avot 1:14' }] }
+    ];
+    const seen = [];
+    const r = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 19, 4, 0), parashot: parashot, days: 2,
+        quoteOf: (fixed, h) => { seen.push([fixed, h.day]); return cits[fixed % 2]; } });
+    assert.strictEqual(r.days.length, 2);
+    r.days.forEach(d => assert.ok(d.quote && d.quote.fr));
+    assert.notStrictEqual(r.days[0].quote.fr, r.days[1].quote.fr);
+    const a = r.days.map(d => d.quote).find(q => q.fr === 'Une parole');
+    assert.deepStrictEqual(a, { fr: 'Une parole', auteur: 'Rabbi X', ref: 'Un livre', resume: false });
+    assert.strictEqual(r.days.map(d => d.quote).find(q => q.fr === 'Une autre').resume, true);
+    assert.ok(seen.every(([fixed, day]) => Number.isInteger(fixed) && day >= 1 && day <= 30));
+});
+
+test('citation du jour : sans choix de l\'appelant, ou sans citation, le jour n\'a pas de citation', () => {
+    const none = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 19, 4, 0), parashot: parashot, days: 1 });
+    assert.strictEqual(none.days[0].quote, null);
+    assert.strictEqual(W.quoteItem(null), null);
+    assert.strictEqual(W.quoteItem({ fr: '' }), null);
+    const empty = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 19, 4, 0), parashot: parashot, days: 1, quoteOf: () => null });
+    assert.strictEqual(empty.days[0].quote, null);
+});

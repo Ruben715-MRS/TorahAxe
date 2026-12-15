@@ -19,6 +19,7 @@
 //  - les DATES PERSONNELLES (`dates`, T6) : les prochaines Hazkarot et anniversaires hébraïques du registre de l'app (js/personalDatesCore.js).
 //  - les HILLOULOT (T7) : celles de chaque période (`hilloulot`) et les prochaines (`hilloulotNext`), d'après data/hilloulot/hilloulot.json.
 //  - À VENIR (T9) : les prochaines fêtes et les jeûnes (`feasts`), et la fenêtre de Birkat haLévana (`levana`, il faut un lieu).
+//  - la CITATION DU JOUR (`quote`, dans chaque jour civil) : la parole, l'auteur et la source, choisies par l'appelant (`input.quoteOf`, js/quoteOfDayCore.js).
 //  - la FIN DE LA TÉFILA (`tefilot`, T10) : les fenêtres de Chaharit, Minha et Arvit (début, fin, et délai d'après-coup). Il faut un lieu.
 // Les textes (noms des mois, des fêtes…) sont fournis par l'appelant (i18n) ; à défaut, les libellés français ci-dessous.
 // Testé dans tests/widgetDataCore.test.js.
@@ -173,6 +174,15 @@
         var mitsva = input.mitsvaOf ? input.mitsvaOf(fixed) : null;
         if (mitsva) out.mitsva = mitsva;
         return out;
+    }
+
+    // Ce que le widget « Citation du jour » montre d'une citation de data/citations.json : { fr, auteur, ref, resume }.
+    // `ref` : la première source, sans le nom de l'auteur quand elle commence par lui (« Rabbi X, Titre » : l'auteur est déjà écrit).
+    function quoteItem(c) {
+        if (!c || typeof c.fr !== 'string' || !c.fr) return null;
+        var ref = c.sources && c.sources[0] && typeof c.sources[0].ref === 'string' ? c.sources[0].ref : '';
+        if (c.auteur && ref.indexOf(c.auteur + ', ') === 0) ref = ref.slice(c.auteur.length + 2);
+        return { fr: c.fr, auteur: c.auteur || '', ref: ref, resume: c.fidelite === 'resume' };
     }
 
     // Le nom d'un jour saint : la fête en cours, ou « Chabbat » et sa paracha.
@@ -376,7 +386,8 @@
             if (i >= 1 && i <= days) {
                 var nextCivil = civilOfFixed(firstFixed + i + 1);
                 civilDays.push({ day: dayKeyOf(civil), start: midnight, end: Z.localToUtc(tz, nextCivil.year, nextCivil.month, nextCivil.day, 0),
-                    label: civilLabel(civil), study: studyOf(firstFixed + i, input, text) });
+                    label: civilLabel(civil), study: studyOf(firstFixed + i, input, text),
+                    quote: input.quoteOf ? quoteItem(input.quoteOf(firstFixed + i, HC.hebrewFromFixed(firstFixed + i))) : null });
             }
             if (!place) { bounds.push({ fixed: firstFixed + i, start: midnight }); continue; }
             var z = zOf(i);
@@ -421,7 +432,7 @@
     }
 
     return {
-        VERSION: VERSION, ZMANIM: ZMANIM, build: build, nextFeast: nextFeast, parashaOf: parashaOf, studyOf: studyOf, appearanceOf: appearanceOf, tefilotOf: tefilotOf,
+        VERSION: VERSION, ZMANIM: ZMANIM, build: build, nextFeast: nextFeast, parashaOf: parashaOf, studyOf: studyOf, quoteItem: quoteItem, appearanceOf: appearanceOf, tefilotOf: tefilotOf,
         omerStart: omerStart, upcomingFeasts: upcomingFeasts, levanaOf: levanaOf, upcomingHilloulot: upcomingHilloulot, upcomingDates: upcomingDates
     };
 }));

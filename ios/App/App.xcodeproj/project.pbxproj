@@ -32,6 +32,7 @@
 		A2F81B99DC9D56A45F820B95 /* StudyWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5AA65B6E6D7F36EDBB52AD5 /* StudyWidget.swift */; };
 		E57FC0921D521FFD7A279A64 /* Lot3Sample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14C382CBF55626F82E5B0571 /* Lot3Sample.swift */; };
 		3C561F10F1D6E52E14EC5167 /* OmerWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 979AFC5E9941F503BF596125 /* OmerWidget.swift */; };
+		5A1C2E0D7B3F4A6980D1E2F3 /* QuoteWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B2D3F1E8C4A5B7091E2F304 /* QuoteWidget.swift */; };
 		1621BFC4551E3A6657B4F81A /* DatesWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = C80281B96C3C33FEF14254D6 /* DatesWidget.swift */; };
 		66176212AB2A30C02FC8E76A /* HilloulotWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB96B9DED1B4CA6D3F88236D /* HilloulotWidget.swift */; };
 		3F81A218664B1747A5840953 /* UpcomingWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E718C66030C5B1C91FB207A /* UpcomingWidget.swift */; };
@@ -92,6 +93,7 @@
 		F5AA65B6E6D7F36EDBB52AD5 /* StudyWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyWidget.swift; sourceTree = "<group>"; };
 		14C382CBF55626F82E5B0571 /* Lot3Sample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lot3Sample.swift; sourceTree = "<group>"; };
 		979AFC5E9941F503BF596125 /* OmerWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OmerWidget.swift; sourceTree = "<group>"; };
+		6B2D3F1E8C4A5B7091E2F304 /* QuoteWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoteWidget.swift; sourceTree = "<group>"; };
 		C80281B96C3C33FEF14254D6 /* DatesWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatesWidget.swift; sourceTree = "<group>"; };
 		DB96B9DED1B4CA6D3F88236D /* HilloulotWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HilloulotWidget.swift; sourceTree = "<group>"; };
 		5E718C66030C5B1C91FB207A /* UpcomingWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpcomingWidget.swift; sourceTree = "<group>"; };
@@ -171,6 +173,7 @@
 				F5AA65B6E6D7F36EDBB52AD5 /* StudyWidget.swift */,
 				14C382CBF55626F82E5B0571 /* Lot3Sample.swift */,
 				979AFC5E9941F503BF596125 /* OmerWidget.swift */,
+				6B2D3F1E8C4A5B7091E2F304 /* QuoteWidget.swift */,
 				C80281B96C3C33FEF14254D6 /* DatesWidget.swift */,
 				DB96B9DED1B4CA6D3F88236D /* HilloulotWidget.swift */,
 				5E718C66030C5B1C91FB207A /* UpcomingWidget.swift */,
@@ -314,6 +317,7 @@
 				A2F81B99DC9D56A45F820B95 /* StudyWidget.swift in Sources */,
 				E57FC0921D521FFD7A279A64 /* Lot3Sample.swift in Sources */,
 				3C561F10F1D6E52E14EC5167 /* OmerWidget.swift in Sources */,
+				5A1C2E0D7B3F4A6980D1E2F3 /* QuoteWidget.swift in Sources */,
 				1621BFC4551E3A6657B4F81A /* DatesWidget.swift in Sources */,
 				66176212AB2A30C02FC8E76A /* HilloulotWidget.swift in Sources */,
 				3F81A218664B1747A5840953 /* UpcomingWidget.swift in Sources */,

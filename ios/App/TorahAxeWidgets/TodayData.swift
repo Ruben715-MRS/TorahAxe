@@ -123,6 +123,15 @@ struct TodayFile: Decodable {
         let end: Double
         let label: String             // « jeudi 19 novembre »
         let study: Study
+        var quote: Quote? = nil       // la citation du jour (widget « Citation du jour ») ; absente tant que l'app n'a pas chargé les citations
+    }
+
+    // La citation du jour : la parole, l'auteur, la première source (sans le nom de l'auteur) ; `resume` : l'idée du sage, pas ses mots.
+    struct Quote: Decodable {
+        let fr: String
+        let auteur: String
+        let ref: String
+        let resume: Bool?
     }
 
     // Un Chabbat ou une fête, de l'allumage des bougies à la havdala.
@@ -329,7 +338,8 @@ struct TodayEntry: TimelineEntry {
             mishna: TodayFile.StudyItem(text: "Nega’im 1:4-5", sub: "305 jours avant la fin du cycle", he: nil),
             mitsva: TodayFile.StudyItem(text: "Permettre à l'ouvrier de manger de ce qu'il travaille", sub: "Mitsva positive n° 201 · Deutéronome 23:25-26", he: nil)
         )
-        let day = TodayFile.CivilDay(day: "2026-11-19", start: (base - 3600 * 17) * 1000, end: (base + 3600 * 7) * 1000, label: "jeudi 19 novembre", study: study)
+        let day = TodayFile.CivilDay(day: "2026-11-19", start: (base - 3600 * 17) * 1000, end: (base + 3600 * 7) * 1000, label: "jeudi 19 novembre", study: study,
+                                     quote: TodayFile.Quote(fr: "Si je ne suis pas pour moi, qui sera pour moi ? Et quand je suis pour moi seul, que suis-je ? Et si ce n'est pas maintenant, quand ?", auteur: "Hillel l'Ancien", ref: "Pirkei Avot 1:14", resume: false))
         let holy = TodayFile.Holy(name: "Chabbat Vayétsé", kind: "shabbat", start: (base + 3600 * 23) * 1000, startTime: "16:52",
                                   startDay: "vendredi 20 novembre", end: (base + 3600 * 48) * 1000, endTime: "17:56", endDay: "samedi 21 novembre",
                                   parasha: "Vayétsé", haftara: "Osée 11:7–12:12")
