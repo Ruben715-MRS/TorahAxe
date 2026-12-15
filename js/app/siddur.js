@@ -1013,13 +1013,19 @@ function sdArvitTime() {
     return ms === null ? '' : 'dès ' + ZmanimCore.formatTime(ms, sdPlace.tz, 'fr');
 }
 
-// Minha : « dès » Minha Guédola, tant qu'elle n'a pas commencé (ensuite l'office est celui de l'heure, ou le temps est passé : rien).
+// Minha : « dès » Minha Guédola tant qu'elle n'a pas commencé ; le soir (Arvit, après la chkia), « Demain dès » celle du lendemain.
+// Entre Minha Guédola et la chkia, Minha est l'office de l'heure : pas de sous-titre ici.
 function sdMinhaTime() {
     if (!sdPlace) return '';
     const now = Clock.now();
     const d = ZmanimCore.civilDateOf(sdPlace.tz, now);
-    const ms = ZmanimCore.rounded(ZmanimCore.zmanim(sdPlace, d.year, d.month, d.day, zmStoredOpts()), 'minchaGedola');
-    return ms === null || now >= ms ? '' : 'dès ' + ZmanimCore.formatTime(ms, sdPlace.tz, 'fr');
+    const z = ZmanimCore.zmanim(sdPlace, d.year, d.month, d.day, zmStoredOpts());
+    const ms = ZmanimCore.rounded(z, 'minchaGedola'), shkia = ZmanimCore.rounded(z, 'shkia');
+    if (ms !== null && now < ms) return 'dès ' + ZmanimCore.formatTime(ms, sdPlace.tz, 'fr');
+    if (shkia === null || now < shkia) return '';
+    const n = new Date(Date.UTC(d.year, d.month - 1, d.day + 1));
+    const tm = ZmanimCore.rounded(ZmanimCore.zmanim(sdPlace, n.getUTCFullYear(), n.getUTCMonth() + 1, n.getUTCDate(), zmStoredOpts()), 'minchaGedola');
+    return tm === null ? '' : 'Demain dès ' + ZmanimCore.formatTime(tm, sdPlace.tz, 'fr');
 }
 
 // Chaharit, quand l'heure est à Minha ou Arvit : « Demain dès » l'aube (le début de l'heure de Chaharit pour l'application, cf. sdCurrentPrayer).

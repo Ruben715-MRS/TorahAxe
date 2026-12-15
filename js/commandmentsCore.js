@@ -17,6 +17,7 @@
     'use strict';
 
     var DATA = typeof module === 'object' && typeof module.exports === 'object' ? require('./commandments613Data.js') : Commandments613Data;
+    var DETAILS = typeof module === 'object' && typeof module.exports === 'object' ? require('./commandmentsDetailsData.js') : CommandmentsDetailsData;
     var SANCTIONS = typeof module === 'object' && typeof module.exports === 'object' ? require('./commandmentsSanctionsData.js') : CommandmentsSanctionsData;
 
     // Treize éléments, identifiants préfixés : f1…f13, i1…i13, m1…m13.
@@ -247,13 +248,13 @@
     // Les listes que recouvre un choix : 'pos', 'neg', ou 'all' (les positifs, puis les négatifs).
     function kindsOf(kind) { return kind === 'all' ? ['pos', 'neg'] : LISTS613[kind] ? [kind] : []; }
 
-    // Les commandements d'un choix ('pos', 'neg' ou 'all'), dans l'ordre : { kind, n, text, ref, group }. Le numéro est celui de la liste d'origine :
+    // Les commandements d'un choix ('pos', 'neg' ou 'all'), dans l'ordre : { kind, n, text, ref, group, sanction, detail }. Le numéro est celui de la liste d'origine :
     // dans « tous », il y a donc deux commandements n° 1 (le premier positif, le premier négatif).
     function list613(kind) {
         var out = [];
         kindsOf(kind).forEach(function (k) {
             LISTS613[k].data.forEach(function (entry, i) {
-                out.push({ kind: k, n: i + 1, text: entry[0], ref: entry[1], group: groupOf(k, i + 1), sanction: sanctionOf(k, i + 1) });
+                out.push({ kind: k, n: i + 1, text: entry[0], ref: entry[1], group: groupOf(k, i + 1), sanction: sanctionOf(k, i + 1), detail: DETAILS.detailOf(k, i + 1) });
             });
         });
         return out;
@@ -320,7 +321,7 @@
         return true;
     }
 
-    // Les commandements d'une liste qui répondent à une recherche : par mots (tous doivent s'y trouver), dans l'énoncé, le verset, le numéro ou les mots de la
+    // Les commandements d'une liste qui répondent à une recherche : par mots (tous doivent s'y trouver), dans l'énoncé, le verset, le numéro, l'explication « en bref » ou les mots de la
     // sanction (« karet », « malkout »…) ; et, si on en donne un, le filtre de sanction.
     function search613(kind, query, sanctionFilter) {
         var all = list613(kind).filter(function (c) { return matchesSanction(c, sanctionFilter); });
@@ -328,7 +329,7 @@
         if (!words.length) return all;
         return all.filter(function (c) {
             var sanctionWords = c.sanction ? c.sanction.codes.map(function (code) { return SANCTION_WORDS[code] || ''; }).join(' ') : '';
-            var hay = normalize(c.text + ' ' + c.ref + ' ' + c.n + ' ' + sanctionWords);
+            var hay = normalize(c.text + ' ' + c.ref + ' ' + c.n + ' ' + sanctionWords + ' ' + (c.detail ? c.detail.brief : ''));
             return words.every(function (w) { return hay.indexOf(w) >= 0; });
         });
     }

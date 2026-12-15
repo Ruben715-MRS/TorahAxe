@@ -20084,3 +20084,17 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .mt-lesson { padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--mt-c) 10%, transparent); }
 .mt-lesson .lex-bio, .mt-block .lex-bio { margin: 0; }
 .mt-links { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+
+/* --- Les 613 : le détail d'un commandement, replié sous son titre (comme les horaires de l'écran Zmanim) --- */
+.cmd-toggle { display: flex; align-items: flex-start; gap: 8px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.cmd-toggle .cmd-name { flex: 1; min-width: 0; }
+.cmd-toggle:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 3px; border-radius: 6px; }
+.cmd-chevron { flex: none; width: 8px; height: 8px; margin: 7px 2px 0 0; border-right: 2px solid var(--muted-text); border-bottom: 2px solid var(--muted-text); transform: rotate(45deg); transition: transform 0.15s ease; }
+.cmd-item.is-open .cmd-chevron { transform: rotate(225deg); margin-top: 11px; }
+.cmd-item.is-open { border-color: var(--primary-blue); }
+.cmd-detail { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border-soft); display: flex; flex-direction: column; gap: 6px; }
+.cmd-detail[hidden] { display: none; }
+.cmd-detail-text { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--text-dark); }
+.cmd-detail-text strong { color: var(--muted-text); }
+.cmd-detail-today.is-t strong, .cmd-detail-today.is-j strong, .cmd-detail-today.is-k strong, .cmd-detail-today.is-x strong { color: var(--muted-text); }
+@media (prefers-reduced-motion: reduce) { .cmd-chevron { transition: none; } }

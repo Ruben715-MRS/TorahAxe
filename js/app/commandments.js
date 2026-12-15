@@ -340,7 +340,13 @@ function update613() {
                 const label = document.createElement('span');
                 label.textContent = cmdText('commandments_source') + ' : ';
                 r.append(label, document.createTextNode(c.ref));
-                li.append(name, r, sanctionLine(c.sanction));
+                // Avec un détail : seul le titre est visible, et un appui déplie le détail, puis la source et la sanction. Sinon, tout reste affiché.
+                if (c.detail) {
+                    const detail = detailBlock(c.detail);
+                    detail.append(r, sanctionLine(c.sanction));
+                    li.appendChild(name);
+                    makeExpandable(li, name, detail);
+                } else li.append(name, r, sanctionLine(c.sanction));
                 list.appendChild(li);
             });
             section.appendChild(list);
@@ -348,6 +354,56 @@ function update613() {
         });
         if (kinds.length > 1 && outer.children.length) theme.appendChild(outer);
     });
+}
+
+// Le détail d'un commandement des 613, replié sous son titre : « En bref » (ce que demande la mitsva) et « Aujourd'hui » (ce qu'il en est de nos jours).
+function detailBlock(detail) {
+    const box = document.createElement('div');
+    box.className = 'cmd-detail';
+    const section = (titleKey, text, className) => {
+        const p = document.createElement('p');
+        p.className = 'cmd-detail-text' + (className ? ' ' + className : '');
+        const label = document.createElement('strong');
+        label.textContent = cmdText(titleKey) + ' : ';
+        p.append(label, document.createTextNode(text));
+        return p;
+    };
+    box.appendChild(section('cmd_detail_brief', detail.brief));
+    const today = section('cmd_detail_today', cmdText('cmd_today_' + detail.today), 'cmd-detail-today is-' + detail.today);
+    if (detail.note) today.appendChild(document.createTextNode(' ' + detail.note));
+    box.appendChild(today);
+    return box;
+}
+
+// Un titre qui déplie ou replie son détail (comme les horaires de l'écran Zmanim). La source et la sanction sont dans le détail. Un seul commandement est ouvert à la fois dans une liste.
+function makeExpandable(li, title, detailEl) {
+    const id = li.id + '-detail';
+    detailEl.id = id;
+    detailEl.hidden = true;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'cmd-toggle';
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-controls', id);
+    const chevron = document.createElement('span');
+    chevron.className = 'cmd-chevron';
+    chevron.setAttribute('aria-hidden', 'true');
+    button.append(title, chevron);
+    button.onclick = () => {
+        const open = button.getAttribute('aria-expanded') !== 'true';
+        if (open) {
+            li.parentNode.querySelectorAll('.cmd-item.is-open').forEach(other => {
+                other.classList.remove('is-open');
+                other.querySelector('.cmd-toggle').setAttribute('aria-expanded', 'false');
+                other.querySelector('.cmd-detail').hidden = true;
+            });
+        }
+        li.classList.toggle('is-open', open);
+        button.setAttribute('aria-expanded', open ? 'true' : 'false');
+        detailEl.hidden = !open;
+    };
+    li.prepend(button);
+    li.appendChild(detailEl);
 }
 
 // La ligne « Sanction : lapidation · karet » d'un commandement des 613.
