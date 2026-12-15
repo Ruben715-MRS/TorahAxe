@@ -20186,6 +20186,26 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .cmd-link:hover, .cmd-link:focus-visible { text-decoration-style: solid; }
 .cmd-link:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 2px; border-radius: 3px; }
 :root[data-theme="dark"] .cmd-link { color: #7fa6c9; }
+/* Textes et liens posés en bleu marine (#001a4b) sur une surface sombre : illisibles. Même bleu clair que les autres éléments du thème sombre.
+   Les états « actif » (fond bleu marine, texte blanc), le diplôme du siyoum et la pastille « Jouer » (fonds clairs) ne sont pas touchés. */
+:root[data-theme="dark"] .daily-results-stat-val,
+:root[data-theme="dark"] .ecart-pair-year,
+:root[data-theme="dark"] .geo-scope-chip,
+:root[data-theme="dark"] .league-week-hint strong,
+:root[data-theme="dark"] .modal-back-btn,
+:root[data-theme="dark"] .modal-linked-more,
+:root[data-theme="dark"] .sd-link,
+:root[data-theme="dark"] .sd-quick-btn small,
+:root[data-theme="dark"] .sd-section-all .sd-section-fr,
+:root[data-theme="dark"] .team-versus-side.is-mine .team-versus-score,
+:root[data-theme="dark"] .teh-chip:not(.active),
+:root[data-theme="dark"] .teh-link,
+:root[data-theme="dark"] .teh-nav button,
+:root[data-theme="dark"] .teh-seg-btn:not(.active),
+:root[data-theme="dark"] .teh-tab:not(.active),
+:root[data-theme="dark"] .zm-cal-back,
+:root[data-theme="dark"] .zm-time.is-next .zm-time-value,
+:root[data-theme="dark"] .zm-today { color: #7fa6c9; }
 :root[data-theme="dark"] .cmd-link:focus-visible { outline-color: #7fa6c9; }
 /* Le verset ouvert depuis un lien des commandements : marqué un instant, comme la michna du Talmud. */
 .tanakh-block.is-flash, .tanakh-num.is-flash { animation: michnaFlash 2.5s ease-out; border-radius: 12px; }
