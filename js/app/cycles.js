@@ -56,12 +56,63 @@ function cyclesRow(s, first) {
     return row;
 }
 
+// L'étagère « Mes livres » : une reliure par cycle, qui se remplit du bas vers le haut selon l'avancement du cycle. L'ordre est fixe (celui de CyclesCore.ids),
+// pour que chaque livre garde sa place d'un jour à l'autre ; les hauteurs varient un peu, comme des livres rangés.
+const CYCLES_SPINE_HEIGHTS = [186, 160, 176, 150, 182, 168, 156];
+
+function cyclesDaysText(s) {
+    return s.daysLeft === 0 ? t('cycles.days_today') : t(s.daysLeft === 1 ? 'cycles.shelf_days_one' : 'cycles.shelf_days_many', { n: s.daysLeft });
+}
+
+function cyclesShelf(list) {
+    const box = pEl('div', 'progress-cycles cycle-shelf-box');
+    box.appendChild(pEl('h2', 'home-section-title', t('cycles.shelf_title')));
+    box.appendChild(pEl('p', 'tool-small progress-cycles-intro', t('cycles.shelf_sub')));
+    const shelf = pEl('div', 'cycle-shelf');
+    const labels = pEl('div', 'cycle-labels');
+    const byId = {};
+    list.forEach(s => { byId[s.id] = s; });
+    CyclesCore.ids.filter(id => byId[id]).forEach((id, i) => {
+        const s = byId[id];
+        const name = t('cycles.' + id);
+        const book = pEl('div', 'cycle-book');
+        book.dataset.cycle = id;
+        book.setAttribute('role', 'img');
+        book.setAttribute('aria-label', t('cycles.shelf_aria', { name: name, pct: s.pct, days: cyclesDaysText(s) }));
+        // Le haut de la reliure (le titre) ne se remplit jamais : seul le corps monte avec le cycle.
+        const spine = pEl('span', 'cycle-spine');
+        spine.style.height = CYCLES_SPINE_HEIGHTS[i % CYCLES_SPINE_HEIGHTS.length] + 'px';
+        const head = pEl('span', 'cycle-spine-head');
+        head.appendChild(pEl('b', '', s.pct + '%'));
+        const he = pEl('span', 'cycle-spine-he', t('cycles.' + id + '_he'));
+        he.lang = 'he';
+        head.appendChild(he);
+        spine.appendChild(head);
+        const body = pEl('span', 'cycle-spine-body');
+        const fill = document.createElement('i');
+        fill.style.height = s.pct + '%';
+        body.appendChild(fill);
+        spine.appendChild(body);
+        book.appendChild(spine);
+        shelf.appendChild(book);
+        const label = pEl('div', 'cycle-book-label');
+        label.appendChild(pEl('span', 'cycle-book-name', t('cycles.' + id + '_short')));
+        label.appendChild(pEl('span', 'cycle-book-days', s.daysLeft === 0 ? t('cycles.days_today') : s.daysLeft + ' ' + t(s.daysLeft === 1 ? 'cycles.days_one' : 'cycles.days_many')));
+        labels.appendChild(label);
+    });
+    box.appendChild(shelf);
+    box.appendChild(pEl('div', 'cycle-board'));
+    box.appendChild(labels);
+    return box;
+}
+
 // Ajoute la section au `body` de l'écran de progression.
 function cyclesRender(body) {
     const fixed = typeof plansFixedToday === 'function' ? plansFixedToday() : null;
     if (!Number.isInteger(fixed) || typeof CyclesCore === 'undefined') return;
     const list = CyclesCore.upcoming(fixed, { israel: typeof plansIsrael === 'function' ? plansIsrael() : false });
     if (!list.length) return;
+    body.appendChild(cyclesShelf(list));
     const box = pEl('div', 'progress-cycles');
     box.appendChild(pEl('h2', 'home-section-title', t('cycles.title')));
     box.appendChild(pEl('p', 'tool-small progress-cycles-intro', t('cycles.intro')));
