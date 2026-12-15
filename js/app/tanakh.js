@@ -92,9 +92,30 @@ function tanakhOpenBook(book, from) {
     tanakhPendingHaftara = null;
     openTool('tanakh', from || 'screen-main');
 }
-function tanakhOpenAt(book, chapter, show) {
-    tanakhPending = { book: book, chapter: chapter, show: show };
+// `verses` (facultatif) : [premier, dernier] verset à montrer (indices depuis 0) : le texte défile jusqu'à lui et le marque un instant (un lien de l'écran des commandements).
+function tanakhOpenAt(book, chapter, show, verses) {
+    tanakhPending = { book: book, chapter: chapter, show: show, verses: verses };
     openTool('tanakh', toolReturns.tanakh || 'screen-main');
+}
+
+// Les versets à montrer à l'ouverture : { c (chapitre, index), from, to, until } ; ils sont montrés à chaque rendu du texte pendant `until` (voir tanakhRenderText).
+let tanakhFocus = null;
+function tanakhSetFocus(p) {
+    tanakhFocus = { c: p.chapter, from: p.verses[0], to: p.verses[1], until: Date.now() + 3000 };
+    // Dès que la personne touche l'écran ou fait défiler, le repère ne la ramène plus en arrière.
+    ['touchstart', 'wheel', 'keydown'].forEach(type => document.addEventListener(type, () => { tanakhFocus = null; }, { once: true, passive: true }));
+}
+function tanakhFocusApply() {
+    const f = tanakhFocus;
+    if (!f) return;
+    if (Date.now() > f.until) { tanakhFocus = null; return; }
+    if (tanakhState.chapter !== f.c) return;
+    const nodes = [];
+    for (let v = f.from; v <= f.to; v++) { const node = tanakhVerseNode(f.c, v); if (node) nodes.push(node); }
+    if (!nodes.length) return;
+    nodes[0].scrollIntoView({ block: 'center' });
+    nodes.forEach(node => node.classList.add('is-flash'));
+    setTimeout(() => nodes.forEach(node => node.classList.remove('is-flash')), 2500);
 }
 
 // Les cartes « Torah » et « Nakh » d'Étude : le Tanakh ouvert sur un groupe de livres ('torah' ou 'nevi' pour Prophètes et Écrits). Le livre lu en dernier dans ce groupe
@@ -117,6 +138,7 @@ function tanakhOpenParasha(gi, aliyah, from) {
 }
 
 function toolTanakhInit() {
+    tanakhFocus = null;
     autoScrollClose('tanakh');
     readerSheetCloseAll('screen-tool-tanakh');
     readerLookupClose('tanakh');
@@ -136,6 +158,7 @@ function toolTanakhInit() {
         const p = tanakhPending;
         tanakhPending = null;
         const entry = tanakhIndex.books.find(b => b.id === p.book && b.available);
+        if (entry && p.verses) tanakhSetFocus(p);
         if (entry) { tanakhOpen(entry.id, p.resume ? (Number.isInteger(p.chapter) ? { chapter: p.chapter } : tanakhResumeExtra(entry.id)) : p.show ? { chapter: p.chapter, show: p.show } : { chapter: p.chapter }); return; }
     }
     if (tanakhIndex) { tanakhRender(); return; }
@@ -161,6 +184,7 @@ function toolTanakhInit() {
             const p = tanakhPending;
             tanakhPending = null;
             const wanted = p && index.books.find(b => b.id === p.book && b.available);
+            if (wanted && p.verses) tanakhSetFocus(p);
             const first = wanted || index.books.find(b => b.available);
             if (first) tanakhOpen(first.id, wanted && !p.resume ? (p.show ? { chapter: p.chapter, show: p.show } : { chapter: p.chapter }) : wanted && Number.isInteger(p.chapter) ? { chapter: p.chapter } : tanakhResumeExtra(first.id));
             else tanakhRender();
@@ -1063,6 +1087,7 @@ function tanakhRenderText(book) {
         const again = box.querySelector('[data-badge="' + focused + '"]');
         if (again) again.focus();
     }
+    tanakhFocusApply();   // un lien qui demande un verset : le texte est reconstruit plusieurs fois à l'ouverture, on remet donc le repère à chaque fois, pendant quelques secondes
 }
 
 // Les commentaires d'un exégète sur un verset, selon la langue choisie : l'hébreu, la traduction (l'hébreu quand elle manque), ou

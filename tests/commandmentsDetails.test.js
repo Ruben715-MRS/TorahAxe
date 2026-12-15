@@ -64,3 +64,52 @@ test('613 sources talmudiques : repères connus et recherche par traité', () =>
     assert.ok(C.search613('neg', 'chevouot 21a').some(x => x.n === 61));
     assert.ok(tools.cmd_detail_talmud);
 });
+
+test('613 liens : chaque référence de verset se lit et mène à un livre de la Torah', () => {
+    const refs = N.POSITIVE.concat(N.NEGATIVE).map(e => e[1]);
+    refs.forEach(ref => {
+        const segs = C.parseVerseRef(ref);
+        assert.ok(segs.length >= 1, ref);
+        assert.strictEqual(segs.map(s => s.text).join(' ; '), ref);
+        segs.forEach(s => {
+            assert.ok(['genesis', 'exode', 'levitique', 'nombres', 'deuteronome'].includes(s.book), ref);
+            assert.ok(s.chapter >= 1 && s.from >= 1 && s.to >= s.from, ref);
+        });
+    });
+    assert.deepStrictEqual(C.parseVerseRef('Exode 22:17'), [{ text: 'Exode 22:17', book: 'exode', chapter: 22, from: 17, to: 17 }]);
+    assert.deepStrictEqual(C.parseVerseRef('Exode 30:30-31')[0].to, 31);
+    const multi = C.parseVerseRef('Lévitique 5:15 ; 5:21-25 ; 19:20-21');
+    assert.deepStrictEqual(multi.map(s => [s.book, s.chapter, s.from, s.to]), [['levitique', 5, 15, 15], ['levitique', 5, 21, 25], ['levitique', 19, 20, 21]]);
+    assert.deepStrictEqual(C.parseVerseRef('Foo 1:1'), [{ text: 'Foo 1:1' }]);
+});
+
+test('613 liens : chaque verset existe dans le livre du lecteur de Tanakh', () => {
+    const books = {};
+    ['genesis', 'exode', 'levitique', 'nombres', 'deuteronome'].forEach(id => { books[id] = JSON.parse(fs.readFileSync(__dirname + '/../data/tanakh/' + id + '.json', 'utf8')); });
+    N.POSITIVE.concat(N.NEGATIVE).forEach(e => C.parseVerseRef(e[1]).forEach(s => {
+        const chapter = books[s.book].chapters[s.chapter - 1];
+        assert.ok(chapter, e[1]);
+        const verses = chapter.hebrew || chapter.he || chapter.verses || chapter;
+        assert.ok(Array.isArray(verses) && s.to <= verses.length, e[1] + ' (' + (verses && verses.length) + ' versets)');
+    }));
+});
+
+test('613 liens : chaque source talmudique se lit, et son amoud ou son chapitre existe dans le lecteur', () => {
+    const S = require('../js/commandmentsSourcesData.js');
+    const T = require('../js/talmudCore.js');
+    const ti = JSON.parse(fs.readFileSync(__dirname + '/../data/talmud/index.json', 'utf8'));
+    const mi = JSON.parse(fs.readFileSync(__dirname + '/../data/michna/index.json', 'utf8'));
+    const michna = mi.sedarim.flatMap(s => s.tractates);
+    let linked = 0;
+    S.POSITIVE.concat(S.NEGATIVE).forEach(list => list.forEach(src => {
+        const p = C.parseSource(src);
+        assert.ok(p, src);
+        if (p.type === 'b') { const tr = T.find(ti, p.id); assert.ok(tr && T.pageOf(tr, p.label) >= 0, src); linked++; }
+        if (p.type === 'm') { const tr = michna.find(x => x.id === p.id); assert.ok(tr && p.chapter <= tr.chapters, src); linked++; }
+    }));
+    assert.ok(linked > 1300);
+    assert.deepStrictEqual(C.parseSource('Sanhédrin 67a'), { type: 'b', id: 'sanhedrin', label: '67a', text: 'Sanhédrin 67a' });
+    assert.strictEqual(C.parseSource('Michna Péa 7:2').type, 'm');
+    assert.strictEqual(C.parseSource('Talmud de Jérusalem, Péa 8:1').type, 'y');
+    assert.strictEqual(C.parseSource('Inconnu 3a'), null);
+});

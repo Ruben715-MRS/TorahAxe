@@ -342,10 +342,110 @@
         });
     }
 
+    // --- Les liens vers les lecteurs de l'app : versets (Tanakh), Talmud et Michna ---------------------------------------------------------------
+
+    // Les cinq livres de la Torah, par leur nom français → identifiant du lecteur de Tanakh (data/tanakh/<id>.json).
+    var BOOK_IDS = { 'Genèse': 'genesis', 'Exode': 'exode', 'Lévitique': 'levitique', 'Nombres': 'nombres', 'Deutéronome': 'deuteronome' };
+
+    // La référence d'un commandement (« Exode 22:17 », « Exode 30:30-31 », « Nombres 18:2,4 », « Lévitique 5:15 ; 5:21-25 ; 19:20-21 »), en morceaux qui ont chacun
+    // leur lien : [ { text, book (identifiant), chapter, from, to } ], chapitre et versets depuis 1. Un morceau sans nom de livre garde celui du précédent.
+    // `from` et `to` sont le premier et le dernier verset (« 2,4 » : le premier seulement). Un morceau qu'on ne sait pas lire n'a que son `text` (pas de lien).
+    function parseVerseRef(ref) {
+        var book = null;
+        return String(ref).split(/\s*;\s*/).filter(Boolean).map(function (part) {
+            var m = /^(?:(\S+)\s+)?(\d+):(\d+)(?:-(\d+))?(?:,\d+)*$/.exec(part);
+            if (m && m[1]) book = BOOK_IDS[m[1]] || null;
+            if (!m || !book || (m[1] && !BOOK_IDS[m[1]])) return { text: part };
+            var from = parseInt(m[3], 10);
+            return { text: part, book: book, chapter: parseInt(m[2], 10), from: from, to: m[4] ? parseInt(m[4], 10) : from };
+        });
+    }
+
+    // Le nom français d'un traité (tel qu'il est dans js/commandmentsSourcesData.js) → identifiant des lecteurs du Talmud et de la Michna.
+    var TRACTATE_IDS = {
+        "'Haguiga": 'chagigah',
+        "'Hala": 'challah',
+        "'Houlin": 'chullin',
+        'Arakhin': 'arakhin',
+        'Avoda Zara': 'avodah-zarah',
+        'Avot': 'avot',
+        'Bava Batra': 'bava-batra',
+        'Bava Kama': 'bava-kamma',
+        'Bava Métsia': 'bava-metzia',
+        'Beitsa': 'beitzah',
+        'Bikourim': 'bikkurim',
+        'Békhorot': 'bekhorot',
+        'Bérakhot': 'berakhot',
+        'Chabbat': 'shabbat',
+        "Chevi'it": 'sheviit',
+        "Chevou'ot": 'shevuot',
+        'Chékalim': 'shekalim',
+        'Demaï': 'demai',
+        'Guitin': 'gittin',
+        'Horayot': 'horayot',
+        'Kiddouchin': 'kiddushin',
+        'Kilayim': 'kilayim',
+        'Kinim': 'kinnim',
+        'Kélim': 'kelim',
+        'Kéritot': 'keritot',
+        'Kétoubot': 'ketubot',
+        "Ma'asrot": 'maasrot',
+        "Ma'asser Chéni": 'maaser-sheni',
+        'Makhchirin': 'makhshirin',
+        'Makkot': 'makkot',
+        'Meïla': 'meilah',
+        'Midot': 'middot',
+        "Mikva'ot": 'mikvaot',
+        'Moéd Katan': 'moed-katan',
+        'Méguila': 'megillah',
+        'Ménahot': 'menachot',
+        'Nazir': 'nazir',
+        'Nidda': 'niddah',
+        'Nédarim': 'nedarim',
+        "Nég'aïm": 'negaim',
+        'Ohalot': 'oholot',
+        'Okétsin': 'oktzin',
+        'Orla': 'orlah',
+        'Para': 'parah',
+        "Pessa'him": 'pesachim',
+        'Péa': 'peah',
+        'Roch Hachana': 'rosh-hashanah',
+        'Sanhédrin': 'sanhedrin',
+        'Sota': 'sotah',
+        'Soukka': 'sukkah',
+        "Ta'anit": 'taanit',
+        'Tamid': 'tamid',
+        'Téharot': 'tahorot',
+        'Témoura': 'temurah',
+        'Térumot': 'terumot',
+        'Tévoul Yom': 'tevul-yom',
+        'Yadaïm': 'yadayim',
+        'Yoma': 'yoma',
+        'Yévamot': 'yevamot',
+        'Zavim': 'zavim',
+        'Zévahim': 'zevachim',
+        'Édouyot': 'eduyot',
+        'Érouvin': 'eruvin'
+    };
+
+    // Une source talmudique (« Chevou'ot 21a », « Michna Péa 7:2 », « Talmud de Jérusalem, Péa 8:1 ») :
+    // { type: 'b', id, label } (Talmud de Babylone, label « 21a »), { type: 'm', id, chapter, mishna } (Michna) ou { type: 'y', text } (Talmud de Jérusalem : pas de lecteur, pas de lien).
+    // null si le traité est inconnu.
+    function parseSource(str) {
+        var m = /^Talmud de Jérusalem, (.+) \d+:\d+$/.exec(str);
+        if (m) return TRACTATE_IDS[m[1]] ? { type: 'y', id: TRACTATE_IDS[m[1]], text: str } : null;
+        m = /^Michna (.+) (\d+):(\d+)$/.exec(str);
+        if (m) return TRACTATE_IDS[m[1]] ? { type: 'm', id: TRACTATE_IDS[m[1]], chapter: parseInt(m[2], 10), mishna: parseInt(m[3], 10), text: str } : null;
+        m = /^(.+) (\d+[ab])$/.exec(str);
+        if (m) return TRACTATE_IDS[m[1]] ? { type: 'b', id: TRACTATE_IDS[m[1]], label: m[2], text: str } : null;
+        return null;
+    }
+
     return {
         SETS: SETS, LISTS613: LISTS613, KARET_CASES: KARET_CASES,
         getSet: getSet, itemsOf: itemsOf, itemKey: itemKey, fieldsOf: fieldsOf, neighbor: neighbor,
         kindsOf: kindsOf, list613: list613, groupOf: groupOf, search613: search613, normalize: normalize,
-        SANCTION_CODES: SANCTION_CODES, SANCTION_FILTERS: SANCTION_FILTERS, sanctionOf: sanctionOf, matchesSanction: matchesSanction
+        SANCTION_CODES: SANCTION_CODES, SANCTION_FILTERS: SANCTION_FILTERS, sanctionOf: sanctionOf, matchesSanction: matchesSanction,
+        parseVerseRef: parseVerseRef, parseSource: parseSource, TRACTATE_IDS: TRACTATE_IDS
     };
 });

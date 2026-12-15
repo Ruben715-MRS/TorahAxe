@@ -339,7 +339,8 @@ function update613() {
                 r.className = 'cmd-ref';
                 const label = document.createElement('span');
                 label.textContent = cmdText('commandments_source') + ' : ';
-                r.append(label, document.createTextNode(c.ref));
+                r.append(label);
+                appendVerseLinks(r, c.ref);
                 // Avec un détail : seul le titre est visible, et un appui déplie le détail, puis la source et la sanction. Sinon, tout reste affiché.
                 if (c.detail) {
                     const detail = detailBlock(c.detail);
@@ -373,8 +374,50 @@ function detailBlock(detail) {
     const today = section('cmd_detail_today', cmdText('cmd_today_' + detail.today), 'cmd-detail-today is-' + detail.today);
     if (detail.note) today.appendChild(document.createTextNode(' ' + detail.note));
     box.appendChild(today);
-    if (detail.sources && detail.sources.length) box.appendChild(section('cmd_detail_talmud', detail.sources.join(' · ')));
+    if (detail.sources && detail.sources.length) {
+        const talmud = section('cmd_detail_talmud', '');
+        detail.sources.forEach((src, i) => {
+            if (i) talmud.appendChild(document.createTextNode(' · '));
+            const parsed = CommandmentsCore.parseSource(src);
+            if (parsed && parsed.type !== 'y') talmud.appendChild(cmdLink(src, () => openSource(parsed)));
+            else talmud.appendChild(document.createTextNode(src));   // Talmud de Jérusalem : pas de lecteur, donc pas de lien
+        });
+        box.appendChild(talmud);
+    }
     return box;
+}
+
+// Un lien vers un autre écran : un bouton qui a l'apparence d'un mot souligné. Le retour de l'écran ouvert ramène ici, à la même place (cet écran n'est pas reconstruit).
+const CMD_SCREEN = 'screen-tool-commandments';
+function cmdLink(text, onclick) {
+    const link = document.createElement('button');
+    link.type = 'button';
+    link.className = 'cmd-link';
+    link.textContent = text;
+    link.onclick = onclick;
+    return link;
+}
+
+// La référence d'un commandement (« Exode 22:17 ») : chaque morceau est un lien vers le verset dans le Tanakh, qui s'ouvre au chapitre, au verset marqué.
+function appendVerseLinks(parent, ref) {
+    CommandmentsCore.parseVerseRef(ref).forEach((seg, i) => {
+        if (i) parent.appendChild(document.createTextNode(' ; '));
+        if (!seg.book || typeof tanakhOpenAt !== 'function') { parent.appendChild(document.createTextNode(seg.text)); return; }
+        parent.appendChild(cmdLink(seg.text, () => {
+            toolReturns.tanakh = CMD_SCREEN;
+            tanakhOpenAt(seg.book, seg.chapter - 1, undefined, [seg.from - 1, seg.to - 1]);
+        }));
+    });
+}
+
+// Une source talmudique : l'amoud dans le Talmud (« Chabbat 21a ») ou le chapitre et la michna dans la Michna (« Michna Péa 7:2 »).
+function openSource(source) {
+    if (source.type === 'b' && typeof talmudOpenAt === 'function') {
+        openTool('talmud', CMD_SCREEN);
+        talmudOpenAt(source.id, source.label);
+    } else if (source.type === 'm' && typeof michnaOpenAt === 'function') {
+        michnaOpenAt(source.id, source.chapter, source.mishna, CMD_SCREEN);
+    }
 }
 
 // Un titre qui déplie ou replie son détail (comme les horaires de l'écran Zmanim). La source et la sanction sont dans le détail. Un seul commandement est ouvert à la fois dans une liste.

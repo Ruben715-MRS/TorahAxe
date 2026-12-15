@@ -20098,3 +20098,11 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .cmd-detail-text strong { color: var(--muted-text); }
 .cmd-detail-today.is-t strong, .cmd-detail-today.is-j strong, .cmd-detail-today.is-k strong, .cmd-detail-today.is-x strong { color: var(--muted-text); }
 @media (prefers-reduced-motion: reduce) { .cmd-chevron { transition: none; } }
+
+/* --- Les 613 : liens vers le Tanakh, le Talmud et la Michna (mot souligné) --- */
+.cmd-link { display: inline; padding: 2px 0; border: 0; background: none; font: inherit; color: var(--primary-blue); text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; text-align: inherit; }
+.cmd-link:hover, .cmd-link:focus-visible { text-decoration-style: solid; }
+.cmd-link:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 2px; border-radius: 3px; }
+/* Le verset ouvert depuis un lien des commandements : marqué un instant, comme la michna du Talmud. */
+.tanakh-block.is-flash, .tanakh-num.is-flash { animation: michnaFlash 2.5s ease-out; border-radius: 12px; }
+@media (prefers-reduced-motion: reduce) { .tanakh-block.is-flash, .tanakh-num.is-flash { animation: none; background-color: rgba(212, 160, 23, 0.2); } }
