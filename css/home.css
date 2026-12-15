@@ -1168,3 +1168,7 @@ div.home-card:active { background: var(--surface); }
 .qf-end-btn { display: block; width: 100%; max-width: 320px; margin: 12px auto 0; min-height: 46px; border: 1px solid rgba(255,255,255,0.35); border-radius: 12px; background: transparent; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
 .qf-end-main { background: #d4a017; border-color: #d4a017; color: #001a4b; }
 .qf-message { margin: 140px 28px 0; text-align: center; color: rgba(255,255,255,0.8); }
+
+.quote-rem-time { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.quote-rem-time input[type=time] { min-height: 40px; padding: 4px 10px; border: 1px solid var(--border-soft); border-radius: 10px; background: var(--surface); color: var(--text-dark); font: inherit; }
+.quote-rem-time .settings-link-btn { width: auto; min-height: 40px; padding: 0 14px; }

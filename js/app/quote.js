@@ -302,6 +302,14 @@ function quoteFavToggle(c) {
     return true;
 }
 
+// Ouvre la fiche d'une citation d'après son identifiant (toucher une notification de citation, js/app/home.js).
+function quoteOpenById(id) {
+    quoteLoad().then(list => {
+        const c = list && list.find(x => x.id === id);
+        if (c) quoteOpenSheet(c, null);
+    });
+}
+
 // Ouvre directement la liste des favoris (depuis le fil de citations).
 function quoteOpenFavorites() {
     quoteOpener = document.activeElement;

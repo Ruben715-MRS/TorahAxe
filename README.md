@@ -25,6 +25,10 @@ Après avoir tiré ce changement : `npm install`, puis `npm run cap:build:ios` (
 
 Pessah, Chavouot, Souccot, Chémini Atséret et Sim'hat Torah ont leur office entier (Chaharit, Moussaf, Minha, Arvit), sur la carte « À cette heure » comme dans le Siddour. Le livre n'a pas d'office de fête à lui : `js/siddurCore.js` (`yomTovOffice`, testé) compose l'office du jour avec les sections de Chabbat et celles des trois fêtes, et place le mizmor de la fête et « Éllé moadé » où le livre le dit (sections lues en tranches, `section@a-b`). Roch Hachana et Yom Kippour n'ont pas d'office ici. La lecture de la Torah du jour de fête (`data/torah/yom-tov.json`) comme celles de 'Hol HaMoèd (`chol-hamoed.json`) et du Chabbat Hanouka (`shabbat-hanouka.json`) sont construites d'après Hebcal par `scripts/build_yom_tov.mjs`, `scripts/build_chol_hamoed.mjs` et `scripts/build_shabbat_hanouka.mjs` (voir l'en-tête de chaque script).
 
+## Rappel de citation (notifications)
+
+Réglages › « Rappel de citation » (app iPhone seulement) : une à trois heures par jour, à chacune une notification locale avec une citation (la première heure : la citation du jour, celle de la carte et du widget ; les suivantes : d'autres citations du fil du jour). Éteint au départ ; la fenêtre d'autorisation d'iOS n'apparaît qu'à l'activation, et un refus recoupe le rappel. Toucher la notification ouvre la fiche de la citation. Calcul : `js/quoteReminderCore.js` (testé) ; programmation, avec les autres rappels et dans leur propre plage d'identifiants (7341000…) : `js/notifications.js` ; écran : `js/app/quote-reminder.js`. 7 jours au plus sont programmés (21 notifications), renouvelés à chaque ouverture de l'app ; avec les 40 des Zmanim, on reste sous les 64 d'iOS.
+
 ## Widgets de l'iPhone et de l'iPad (WidgetKit)
 
 Une extension WidgetKit, `ios/App/TorahAxeWidgets` (Swift, SwiftUI), pour iOS 17 et suivants (l'app reste compatible avec iOS 15).

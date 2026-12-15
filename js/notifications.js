@@ -7,7 +7,7 @@
 // et l'écran des réglages le dit.
 // iOS garde au plus 64 notifications en attente : on n'en programme que les plus proches (7 jours, 40 au plus) et l'on recalcule à chaque
 // ouverture de l'app, à chaque retour au premier plan et après chaque changement de réglage, de lieu ou d'opinion.
-// Les identifiants de nos notifications sont dans une plage réservée (ID_BASE…), pour n'annuler que les nôtres.
+// Les identifiants de nos notifications sont dans une plage réservée (ID_BASE…), pour n'annuler que les nôtres. Les rappels de citation (js/quoteReminderCore.js) ont la leur, juste après.
 // Testé dans tests/notifications.test.js (plugin simulé).
 
 (function (root, factory) {
@@ -27,6 +27,17 @@
         datesCore: function () { return root.PersonalDatesCore; },
         dates: function () { try { return JSON.parse(root.localStorage.getItem('torahaxe_dates_v1') || 'null'); } catch (e) { return null; } },
         rite: function () { try { return root.localStorage.getItem('torahaxe_rite_v1') === 'ashkenaze' ? 'ashkenaze' : 'sefarade'; } catch (e) { return 'sefarade'; } },
+        // Les rappels de citation (js/quoteReminderCore.js) : la liste [{ at, id, title, body }] à programmer, sans dépendre des Zmanim ni du lieu.
+        quoteItems: function (now) {
+            var core = root.QuoteReminderCore;
+            if (!core || typeof root.quoteLoad !== 'function') return Promise.resolve([]);
+            var s;
+            try { s = core.normalize(JSON.parse(root.localStorage.getItem('torahaxe_quote_reminder_v1') || 'null')); } catch (e) { return Promise.resolve([]); }
+            if (!s.on) return Promise.resolve([]);
+            return root.quoteLoad().then(function (list) {
+                return list ? core.plan(s, list, now).map(function (x) { var d = core.describe(x, function (k, p) { return t(k, p); }); return { at: x.at, id: x.id, title: d.title, body: d.body }; }) : [];
+            }, function () { return []; });
+        },
         tr: function (key, params) { return t(key, params); },   // t : constante globale de js/i18n.js (pas une propriété de window)
         now: function () { return Date.now(); },
         locale: 'fr'
@@ -36,6 +47,8 @@
 
     var ID_BASE = 7340000;       // la plage réservée : ID_BASE … ID_BASE + 999
     var ID_SPAN = 1000;
+    var QUOTE_ID_BASE = ID_BASE + ID_SPAN;   // les rappels de citation : QUOTE_ID_BASE … + QUOTE_ID_SPAN - 1
+    var QUOTE_ID_SPAN = 100;
     var HORIZON_DAYS = 7;
     var HANOUKA_HORIZON_DAYS = 10;
     var chain = Promise.resolve();   // les programmations se suivent : jamais deux à la fois
@@ -61,7 +74,7 @@
 
     function pendingOurs(p) {
         return p.getPending().then(function (r) {
-            return (r.notifications || []).filter(function (n) { return n.id >= ID_BASE && n.id < ID_BASE + ID_SPAN; }).map(function (n) { return { id: n.id }; });
+            return (r.notifications || []).filter(function (n) { return n.id >= ID_BASE && n.id < QUOTE_ID_BASE + QUOTE_ID_SPAN; }).map(function (n) { return { id: n.id }; });
         });
     }
 
@@ -87,22 +100,27 @@
         var personalItems = dates && place && deps.dates ? dates.plan(deps.dates(), place, deps.opts(), deps.now(), HORIZON_DAYS, rite) : [];
         var items = zmanimItems.concat(personalItems).sort(function (a, b) { return a.at - b.at; }).slice(0, core.MAX_PENDING);
         var term = deps.tr(rite === 'ashkenaze' ? 'dates.term_yahrzeit' : 'dates.term_hazkara');
-        return pendingOurs(p).then(function (old) {
-            return old.length ? p.cancel({ notifications: old }) : null;
-        }).then(function () {
-            if (!items.length) return 0;
-            return permission().then(function (state) {
-                if (state !== 'granted') return 0;
-                var list = items.map(function (item, i) {
-                    var text = item.kind === 'personal' ? dates.describe(item, deps.tr, term) : core.describe(item, deps.tr, place, deps.locale);
-                    var n = { id: ID_BASE + i, title: text.title, body: text.body, schedule: { at: new Date(item.at), allowWhileIdle: true } };
-                    // Ce qu'on ouvre en touchant la notification (voir onOpen)
-                    if (item.kind === 'omer') n.extra = { route: 'omer', mode: item.when === 'morning' ? 'morning' : 'evening', day: item.day };
-                    else if (item.kind === 'hanouka') n.extra = { route: 'hanouka', night: item.night, friday: !!item.friday };
-                    else if (item.kind === 'personal') n.extra = { route: 'dates' };
-                    return n;
+        var quoteP = deps.quoteItems ? deps.quoteItems(deps.now()) : Promise.resolve([]);
+        return Promise.all([pendingOurs(p), quoteP]).then(function (r) {
+            var old = r[0], quotes = r[1] || [];
+            return Promise.resolve(old.length ? p.cancel({ notifications: old }) : null).then(function () {
+                if (!items.length && !quotes.length) return 0;
+                return permission().then(function (state) {
+                    if (state !== 'granted') return 0;
+                    var list = items.map(function (item, i) {
+                        var text = item.kind === 'personal' ? dates.describe(item, deps.tr, term) : core.describe(item, deps.tr, place, deps.locale);
+                        var n = { id: ID_BASE + i, title: text.title, body: text.body, schedule: { at: new Date(item.at), allowWhileIdle: true } };
+                        // Ce qu'on ouvre en touchant la notification (voir onOpen)
+                        if (item.kind === 'omer') n.extra = { route: 'omer', mode: item.when === 'morning' ? 'morning' : 'evening', day: item.day };
+                        else if (item.kind === 'hanouka') n.extra = { route: 'hanouka', night: item.night, friday: !!item.friday };
+                        else if (item.kind === 'personal') n.extra = { route: 'dates' };
+                        return n;
+                    });
+                    quotes.slice(0, QUOTE_ID_SPAN).forEach(function (q, i) {
+                        list.push({ id: QUOTE_ID_BASE + i, title: q.title, body: q.body, schedule: { at: new Date(q.at), allowWhileIdle: true }, extra: { route: 'quote', id: q.id } });
+                    });
+                    return p.schedule({ notifications: list }).then(function () { return list.length; });
                 });
-                return p.schedule({ notifications: list }).then(function () { return list.length; });
             });
         });
     }
@@ -113,7 +131,7 @@
         return chain;
     }
 
-    // Quand on touche une de nos notifications : handler(extra) avec { route: 'omer', mode, day }, { route: 'hanouka', night, friday } ou { route: 'dates' }. Sans plugin : rien.
+    // Quand on touche une de nos notifications : handler(extra) avec { route: 'omer', mode, day }, { route: 'hanouka', night, friday }, { route: 'dates' } ou { route: 'quote', id } (la citation à ouvrir). Sans plugin : rien.
     function onOpen(handler) {
         var p = deps.plugin();
         if (!p || typeof p.addListener !== 'function') return false;

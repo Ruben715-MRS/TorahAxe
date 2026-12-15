@@ -288,6 +288,7 @@ function rdRender(body) {
     zm.textContent = 'Lieu, opinions et rappels (Zmanim) ›';
     zm.onclick = rdOpenZmanim;
     rdGroup(body, 'Lieu et rappels', zm, 'Votre lieu, les opinions de calcul et les notifications (bougies, Omer, Roch \'Hodesh…).');
+    if (typeof quoteReminderRender === 'function') quoteReminderRender(body);   // « Rappel de citation » (js/app/quote-reminder.js) : seulement dans l'app iPhone
 }
 
 function apSet(key, value) {

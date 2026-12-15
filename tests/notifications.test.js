@@ -166,3 +166,24 @@ test('Hanouka : app ouverte le 1er décembre, les 8 soirs de la fête sont progr
     const list = plugin.calls.schedule[0].notifications;
     assert.deepStrictEqual(list.map(n => n.extra.night), [1, 2, 3, 4, 5, 6, 7, 8]);
 });
+
+test('rappels de citation : programmés dans leur plage, avec la route de la fiche, même sans réglage des Zmanim', async () => {
+    const state = { permission: 'granted', pending: [{ id: 7340001 }, { id: 7341002 }, { id: 42 }] };
+    const items = [{ at: NOW + 3600000, id: 'avot-1-14', title: 'T', body: 'B1' }, { at: NOW + 7200000, id: 'x-2', title: 'T', body: 'B2' }];
+    const { api, plugin } = build(state, { on: false }, { quoteItems: async now => { assert.strictEqual(now, NOW); return items; } });
+    assert.strictEqual(await api.scheduleZmanim(), 2);
+    assert.deepStrictEqual(plugin.calls.cancel[0].notifications, [{ id: 7340001 }, { id: 7341002 }]);   // les deux plages sont à nous, pas l'id 42
+    const list = plugin.calls.schedule[0].notifications;
+    assert.deepStrictEqual(list.map(n => n.id), [7341000, 7341001]);
+    assert.deepStrictEqual(list[0].extra, { route: 'quote', id: 'avot-1-14' });
+    assert.strictEqual(list[1].body, 'B2');
+});
+
+test('rappels de citation : sans autorisation, rien n\'est programmé ; sans rappel, rien non plus', async () => {
+    const q = { quoteItems: async () => [{ at: NOW + 1000, id: 'a-1', title: 'T', body: 'B' }] };
+    const denied = build({ permission: 'denied', pending: [] }, { on: false }, q);
+    assert.strictEqual(await denied.api.scheduleZmanim(), 0);
+    assert.strictEqual(denied.plugin.calls.schedule.length, 0);
+    const none = build({ permission: 'granted', pending: [] }, { on: false }, { quoteItems: async () => [] });
+    assert.strictEqual(await none.api.scheduleZmanim(), 0);
+});
