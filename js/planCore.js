@@ -163,17 +163,20 @@
         return p;
     }
 
-    // Le jour où l'on finirait si l'on gardait le rythme prévu (la part moyenne d'un jour d'étude) à partir de ce qui est étudié : demain si la part du jour est
-    // faite, aujourd'hui sinon. Null quand il n'y a pas de jour d'étude avant la fin du plan ou que tout est étudié.
+    // Le jour où l'on finirait au rythme réel depuis le début du plan (les unités étudiées sur les jours d'étude écoulés). Ce rythme est celui que le plan
+    // aura une fois resserré : la projection est donc stable (la proposer à nouveau après l'avoir acceptée donne la même date). Il faut au moins
+    // MIN_HISTORY jours d'étude écoulés pour que ce rythme veuille dire quelque chose. Null sinon, ou quand tout est étudié.
+    var MIN_HISTORY = 7;
     function projectedEnd(plan, fixed, isOff) {
         var p = normalize(plan);
-        if (p.read >= p.total) return null;
-        var pd = perDay(p, isOff);
-        if (!pd.days) return null;
-        var need = Math.max(1, Math.ceil((p.total - p.read) / pd.avg - 1e-9));
+        if (p.read <= 0 || p.read >= p.total) return null;
         var done = false;
         p.log.forEach(function (e) { if (e.d === fixed) done = true; });
-        for (var d = Math.max(done ? fixed + 1 : fixed, p.start); d <= p.end; d++) {
+        var ref = done ? fixed : fixed - 1;
+        var elapsed = countDays(p, p.start, ref, isOff);
+        if (elapsed < MIN_HISTORY) return null;
+        var need = Math.max(1, Math.ceil((p.total - p.read) * elapsed / p.read - 1e-9));
+        for (var d = Math.max(ref + 1, p.start); d <= p.end; d++) {
             if (isStudyDay(p, d, isOff) && --need === 0) return d;
         }
         return null;

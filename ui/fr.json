@@ -9708,7 +9708,7 @@
     "ahead": "En avance : rien de prévu aujourd'hui.",
     "ahead_one": "1 jour d'avance",
     "ahead_many": "{n} jours d'avance",
-    "shorten": "Siyoum possible dès le {date} (au lieu du {old}), à ce rythme.",
+    "shorten": "Siyoum possible dès le {date} (au lieu du {old}), à votre rythme depuis le début.",
     "shorten_no": "Non merci",
     "shorten_btn": "Avancer la date de fin",
     "shorten_confirm": "Avancer la date de fin du plan « {title} » au {date} (au lieu du {old}) ?",
