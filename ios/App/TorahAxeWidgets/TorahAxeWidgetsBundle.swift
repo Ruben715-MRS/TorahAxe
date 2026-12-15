@@ -7,8 +7,9 @@ import WidgetKit
 // Lot 3 : « Compte de l'Omer » (T5), « Dates personnelles » (T6), « Hilloulot » (T7), « À venir » (T9 : fêtes, jeûnes, Birkat haLévana).
 // Lot 4 : « Fin de la téfila » (T10).
 // Lot 5 : « Citation du jour » (QuoteWidget).
-// Un WidgetBundle compte au plus dix widgets : le dixième emplacement du bundle principal est donc un second bundle (PersonalWidgetsBundle),
-// qui garde les widgets du lot 3 et laisse de la place pour la suite.
+// Un WidgetBundle compte au plus dix widgets, et un bundle ne peut pas en contenir un autre (Xcode : « No exact matches in call to static method
+// 'buildExpression' ») : en voici dix. HilloulotWidget (HilloulotWidget.swift) n'est plus enregistré pour faire de la place à QuoteWidget ; pour le
+// remettre, l'ajouter ici et en retirer un autre.
 @main
 struct TorahAxeWidgetsBundle: WidgetBundle {
     var body: some Widget {
@@ -17,18 +18,10 @@ struct TorahAxeWidgetsBundle: WidgetBundle {
         ZmanimWidget()
         ShabbatWidget()
         StudyWidget()
-        TefilaWidget()
-        UpcomingWidget()
-        QuoteWidget()
-        PersonalWidgetsBundle().body   // un WidgetBundle ne se glisse pas tel quel dans un autre : on en prend le corps (un seul emplacement)
-    }
-}
-
-// Compte de l'Omer, dates personnelles, hilloulot.
-struct PersonalWidgetsBundle: WidgetBundle {
-    var body: some Widget {
         OmerWidget()
         DatesWidget()
-        HilloulotWidget()
+        UpcomingWidget()
+        TefilaWidget()
+        QuoteWidget()
     }
 }
