@@ -355,7 +355,7 @@ struct TodayEntry: TimelineEntry {
                                   parasha: "Vayétsé", haftara: "Osée 11:7–12:12")
         return TodayEntry(
             date: now, state: .ready, period: period, placeName: "Marseille",
-            next: Array(all[7...9]), previous: all[6], civilDay: day, dayZmanim: all, holy: holy,
+            next: Array(all[8...10]), previous: all[7], civilDay: day, dayZmanim: all, holy: holy,
             studyCards: TodayFile.StudyCards(daf: true, tehilim: true, mishna: true, mitsva: true, chemirat: true)
         )
     }()
