@@ -24,9 +24,12 @@ function cyclesEndText(s) {
     return t('cycles.end_cycle', { n: s.cycle, date: date });
 }
 
-function cyclesRow(s, first) {
+function cyclesRow(s, first, fixed, israel) {
     const name = t('cycles.' + s.id);
-    const row = pEl('div', 'progress-card progress-next cycle-row' + (first ? ' is-first' : ''));
+    // Comme la reliure et la carte « par livre » : un bouton qui ouvre le livre, quand il y a quelque chose à ouvrir.
+    const open = cyclesOpener(s, fixed, israel);
+    const row = pEl(open ? 'button' : 'div', 'progress-card progress-next cycle-row' + (first ? ' is-first' : ''));
+    if (open) { row.type = 'button'; row.onclick = open; }
     row.dataset.cycle = s.id;
     row.appendChild(pEl('span', 'cycle-chip'));
     const text = pEl('span', 'cycle-text');
@@ -215,11 +218,11 @@ function cyclesBooks(list, fixed, israel) {
     return grid;
 }
 
-function cyclesUpcoming(list) {
+function cyclesUpcoming(list, fixed, israel) {
     const box = pEl('div', 'progress-cycles');
     box.appendChild(pEl('h2', 'home-section-title', t('cycles.title')));
     box.appendChild(pEl('p', 'tool-small progress-cycles-intro', t('cycles.intro')));
-    list.forEach((s, i) => box.appendChild(cyclesRow(s, i === 0)));
+    list.forEach((s, i) => box.appendChild(cyclesRow(s, i === 0, fixed, israel)));
     return box;
 }
 
@@ -238,7 +241,7 @@ function cyclesRender(body) {
         if (cyclesView === 'books') { root.appendChild(cyclesBooks(list, fixed, israel)); return; }
         root.appendChild(cyclesYearLine(fixed));
         root.appendChild(cyclesShelf(list, fixed, israel));
-        root.appendChild(cyclesUpcoming(list));
+        root.appendChild(cyclesUpcoming(list, fixed, israel));
     };
     draw();
 }

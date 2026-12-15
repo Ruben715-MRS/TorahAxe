@@ -19957,6 +19957,8 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .progress-cycles > .home-section-title { margin: 8px 4px 8px; }
 .progress-cycles-intro { margin: 0 4px 12px; }
 .cycle-row { flex-direction: row; align-items: center; gap: 12px; cursor: default; }
+button.cycle-row { cursor: pointer; }
+button.cycle-row:focus-visible { outline: 2px solid var(--cycle, #8a6508); outline-offset: 2px; }
 .cycle-chip { flex: none; align-self: stretch; width: 8px; min-height: 44px; border-radius: 4px; background: var(--cycle, #8a6508); }
 .cycle-row .lexgame-bar i { background: var(--cycle, var(--progress-green)); }
 .cycle-row[data-cycle="rambam3"] { --cycle: #6b4a22; }

@@ -159,6 +159,13 @@ test('upcoming : tous les cycles, du siyoum le plus proche au plus lointain', ()
     assert.deepStrictEqual(list.map(s => s.id).sort(), C.ids.slice().sort());
 });
 
+test('L\'ordre d\'affichage est fixe : celui de la Bibliothèque, les deux Rambam côte à côte', () => {
+    assert.deepStrictEqual(C.ids, ['houmach', 'tehilim', 'mishna', 'daf', 'rambam3', 'rambam1', 'tanya']);
+    assert.deepStrictEqual(C.all(TODAY).map(s => s.id), C.ids);
+    // Il ne change pas d'un jour à l'autre (seul `upcoming` est classé par date).
+    assert.deepStrictEqual(C.all(TODAY + 200).map(s => s.id), C.ids);
+});
+
 test('Entrées invalides : null, jamais d\'exception', () => {
     assert.strictEqual(C.state('inconnu', TODAY), null);
     assert.strictEqual(C.state('rambam3', 'demain'), null);
