@@ -69,3 +69,15 @@ test('les prières épinglées du Siddour portent le même nom des deux côtés'
     assert.strictEqual(fr.shortcuts.prayers, 'Prières épinglées');
     assert.match(read('js', 'app', 'global-search.js'), /pins: 'Prières épinglées'/);
 });
+
+test('les endroits précis : chaque lecteur propose « ★ Ajouter … » dans sa fenêtre de choix, la Bibliothèque par appui long', () => {
+    ['torah-reader-pin', 'tool-tanakh-pin', 'tool-michna-pin', 'tool-talmud-pin'].forEach(id => assert.match(html, new RegExp('id="' + id + '"'), id));
+    const files = { 'torah-reader.js': "'torahReader:p:'", 'tanakh.js': "'tanakh:p:'", 'michna.js': "'michna:t:'", 'talmud.js': "'talmud:t:'", 'sefarim.js': "'sefarim:b:'" };
+    Object.keys(files).forEach(f => assert.ok(read('js', 'app', f).includes(files[f]), f));
+    assert.match(read('js', 'app', 'tanakh.js'), /'tanakh:b:'/);
+    ['torahReader:p', 'tanakh:p', 'tanakh:b', 'michna:t', 'talmud:t', 'sefarim:b'].forEach(k => assert.ok(sc.includes("'" + k + "'"), k));
+    ['function tanakhOpenBook(', 'function michnaOpenTractate(', 'function talmudOpenTractate(', 'function sefOpenBook('].forEach(f =>
+        assert.ok(['tanakh.js', 'michna.js', 'talmud.js', 'sefarim.js'].some(n => read('js', 'app', n).includes(f)), f));
+    assert.match(sc, /installOn\('screen-tool-sefarim'\)/);
+    assert.ok(fr.shortcuts.pin_add.includes('{name}') && fr.shortcuts.pin_on.includes('{name}'));
+});

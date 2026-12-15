@@ -9473,7 +9473,9 @@
     "full": "Vous pouvez garder {n} raccourcis au plus.",
     "menu_add": "Ajouter aux raccourcis",
     "menu_remove": "Retirer des raccourcis",
-    "menu_open": "Ouvrir"
+    "menu_open": "Ouvrir",
+    "pin_add": "Ajouter « {name} » à mes raccourcis",
+    "pin_on": "« {name} » est dans vos raccourcis · retirer"
   },
   "barmitsva": {
     "mine": "Ma bar mitsva",

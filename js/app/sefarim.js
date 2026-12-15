@@ -206,6 +206,8 @@ function sefItem(id) {
 
 function sefTile(item) {
     const b = sefButton('sef-tile', '', item.open);
+    // Un livre de la Bibliothèque (pas un lecteur à part : Tanakh, Michna…) : l'appui long l'ajoute aux raccourcis (js/app/shortcuts.js).
+    if (item.id.charAt(0) !== '@') b.dataset.sc = JSON.stringify({ k: 'sefarim:b:' + item.id, fr: item.fr, he: item.he });
     b.appendChild(sefCover(item));
     b.appendChild(sefEl('span', 'sef-tile-name', item.fr));
     b.appendChild(sefEl('span', 'sef-tile-by', item.by));

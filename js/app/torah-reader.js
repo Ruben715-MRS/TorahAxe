@@ -753,6 +753,11 @@ function torahReaderTogglePicker(force) {
     if (open) {
         toolEl('torah-reader-search').value = '';
         torahReaderSearch('');
+        // « ★ Ajouter … à mes raccourcis » : la paracha affichée (js/app/shortcuts.js).
+        const block = torahReaderBlockAtCentre();
+        const k = block === null ? null : torahReaderParashaOf(block);
+        const p = k === null ? null : torahReaderData.parashot[k];
+        if (typeof scPinSlot === 'function') scPinSlot(toolEl('torah-reader-pin'), p ? { k: 'torahReader:p:' + k, fr: p.fr, he: p.he } : null);
         toolEl('torah-reader-search').focus();
     }
 }

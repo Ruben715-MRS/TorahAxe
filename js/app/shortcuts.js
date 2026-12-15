@@ -55,7 +55,51 @@ function scWhere(id) {
     }
     return null;
 }
-function scKnown(id) { return typeof HOME_ENTRIES !== 'undefined' && !!HOME_ENTRIES[id] && !!scWhere(id); }
+function scKnown(key) {
+    const tg = ShortcutsCore.parseTarget(key);
+    if (tg) return !!SC_TARGETS[tg.tool + ':' + tg.kind] && scKnown(tg.tool);
+    return typeof HOME_ENTRIES !== 'undefined' && !!HOME_ENTRIES[key] && !!scWhere(key);
+}
+
+// --- Les endroits précis : une paracha du Tikkoun ou du Tanakh, un livre du Tanakh ou de la Bibliothèque, un traité de Michna ou de Talmud --------------
+// Chacun s'ajoute depuis la fenêtre de choix de son lecteur (« ★ Ajouter … à mes raccourcis »), un livre de la Bibliothèque par appui long sur sa couverture.
+// Ouverts depuis la page, ils ramènent à l'onglet d'où l'on venait, comme les rubriques.
+const SC_TARGETS = {
+    'torahReader:p': { open: v => openTikkounAtParasha(Number(v), 'screen-main') },
+    'tanakh:p': { open: v => tanakhOpenParasha(Number(v), 0, 'screen-main') },
+    'tanakh:b': { open: v => tanakhOpenBook(v, 'screen-main') },
+    'michna:t': { open: v => michnaOpenTractate(v, 'screen-main') },
+    'talmud:t': { open: v => talmudOpenTractate(v, 'screen-main') },
+    'sefarim:b': { open: v => sefOpenBook(v, 'screen-main') }
+};
+// L'outil d'un endroit : « Tikkoun », « Talmud »…
+function scToolName(tool) {
+    return (typeof HOME_STUDY_TOOLS !== 'undefined' && HOME_STUDY_TOOLS[tool]) || (HOME_ENTRIES[tool] && HOME_ENTRIES[tool].fr) || '';
+}
+// Le nom d'un raccourci : « Tikkoun », ou « Talmud · Berakhot ».
+function scItemName(item) {
+    if (typeof item === 'string') return HOME_ENTRIES[item].fr;
+    return scToolName(ShortcutsCore.parseTarget(item.k).tool) + ' · ' + item.fr;
+}
+function scOpen(item) {
+    if (typeof item === 'string') { HOME_ENTRIES[item].run(); return; }
+    const tg = ShortcutsCore.parseTarget(item.k);
+    SC_TARGETS[tg.tool + ':' + tg.kind].open(tg.value);
+}
+// Le bouton « ★ Ajouter … à mes raccourcis » d'une fenêtre de choix, dessiné dans `slot` pour l'endroit `item` ({ k, fr, he }, ou null : rien).
+function scPinSlot(slot, item) {
+    if (!slot) return;
+    toolClear(slot);
+    if (!item || !scKnown(item.k)) return;
+    const on = scIsPinned(item.k);
+    const b = scBtn('sc-pin' + (on ? ' is-on' : ''), () => { scToggle(item); scPinSlot(slot, item); });
+    const ico = scEl('span', 'sc-pin-star');
+    ico.appendChild(scIcon(SC_PATHS.star));
+    b.appendChild(ico);
+    b.appendChild(scEl('span', '', on ? t('shortcuts.pin_on', { name: item.fr }) : t('shortcuts.pin_add', { name: item.fr })));
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    slot.appendChild(b);
+}
 function scLoad() {
     let text = null;
     try { text = localStorage.getItem(SC_KEY); } catch (e) { /* stockage indisponible */ }
@@ -64,14 +108,14 @@ function scLoad() {
 function scSave(list) {
     try { localStorage.setItem(SC_KEY, JSON.stringify(list)); } catch (e) { /* valable pour cette séance */ }
 }
-function scIsPinned(id) { return ShortcutsCore.has(scLoad(), id); }
+function scIsPinned(key) { return ShortcutsCore.has(scLoad(), key); }
 
 // Ajoute ou retire, prévient d'un mot, et redessine ce qui est à l'écran.
-function scToggle(id) {
-    const r = ShortcutsCore.toggle(scLoad(), id);
+function scToggle(item) {
+    const r = ShortcutsCore.toggle(scLoad(), item);
     if (r.full) { showToast(t('shortcuts.full', { n: ShortcutsCore.MAX })); return; }
     scSave(r.list);
-    const entry = HOME_ENTRIES[id];
+    const entry = { fr: scItemName(item) };
     if (r.added) {
         let first = false;
         try { first = !localStorage.getItem(SC_HINT_KEY); localStorage.setItem(SC_HINT_KEY, '1'); } catch (e) { /* tant pis */ }
@@ -81,8 +125,8 @@ function scToggle(id) {
     }
     scRefresh();
 }
-function scMove(id, delta) {
-    scSave(ShortcutsCore.move(scLoad(), id, delta));
+function scMove(key, delta) {
+    scSave(ShortcutsCore.move(scLoad(), key, delta));
     scRefresh();
 }
 function scRefresh() {
@@ -132,6 +176,24 @@ function scTile(id, onclick, opts) {
     return b;
 }
 
+// La tuile d'un endroit : son nom hébreu en icône, son nom, et l'outil qui l'ouvre.
+function scTargetTile(item) {
+    const tg = ShortcutsCore.parseTarget(item.k);
+    const tool = HOME_ENTRIES[tg.tool];
+    const b = scBtn('sc-tile is-target', () => scOpen(item));
+    b.dataset.sec = tool.sec || scWhere(tg.tool).sec;
+    const he = item.he || tool.he;
+    const ico = scEl('span', 'sc-ico' + (he.length > 6 ? ' is-long' : ''), he);
+    ico.lang = 'he';
+    ico.dir = 'rtl';
+    ico.setAttribute('aria-hidden', 'true');
+    b.appendChild(ico);
+    b.appendChild(scEl('span', 'fr', scName(item.fr)));
+    b.appendChild(scEl('span', 'sub', scToolName(tg.tool)));
+    b.setAttribute('aria-label', scItemName(item));
+    return b;
+}
+
 function scDraw() {
     const body = document.getElementById('sc-body');
     if (!body) return;
@@ -163,7 +225,7 @@ function scDraw() {
         head.appendChild(edit);
         body.appendChild(head);
         const grid = scEl('div', 'sc-tiles');
-        list.forEach(id => grid.appendChild(scTile(id, () => HOME_ENTRIES[id].run())));
+        list.forEach(item => grid.appendChild(typeof item === 'string' ? scTile(item, () => scOpen(item)) : scTargetTile(item)));
         if (list.length < ShortcutsCore.MAX) {
             const add = scBtn('sc-tile is-add', () => scEditOpen(true));
             add.id = 'sc-add';
@@ -230,12 +292,17 @@ function scEditOpen(toAdd) {
     }
 }
 
-function scRow(id, pinned, index, count) {
-    const entry = HOME_ENTRIES[id];
-    const where = scWhere(id);
+function scRow(item, pinned, index, count) {
+    const id = ShortcutsCore.keyOf(item);
+    const tg = typeof item === 'string' ? null : ShortcutsCore.parseTarget(id);
+    const base = tg ? tg.tool : id;
+    const entry = { fr: scItemName(item) };
+    const tool = HOME_ENTRIES[base];
+    const where = scWhere(base);
     const row = scEl('div', 'sc-row');
-    row.dataset.sec = entry.sec || where.sec;
-    const ico = scEl('span', 'sc-ico' + (entry.he.length > 6 ? ' is-long' : ''), entry.he);
+    row.dataset.sec = tool.sec || where.sec;
+    const he = tg ? item.he || tool.he : tool.he;
+    const ico = scEl('span', 'sc-ico' + (he.length > 6 ? ' is-long' : ''), he);
     ico.lang = 'he';
     ico.dir = 'rtl';
     ico.setAttribute('aria-hidden', 'true');
@@ -257,7 +324,7 @@ function scRow(id, pinned, index, count) {
         row.appendChild(down);
     }
     const on = pinned || scIsPinned(id);
-    const tog = scBtn('sc-toggle' + (on ? ' is-on' : ''), () => scToggle(id));
+    const tog = scBtn('sc-toggle' + (on ? ' is-on' : ''), () => scToggle(item));
     tog.appendChild(scIcon(on ? SC_PATHS.check : SC_PATHS.plus));
     tog.setAttribute('aria-pressed', on ? 'true' : 'false');
     tog.setAttribute('aria-label', t(on ? 'shortcuts.remove_named' : 'shortcuts.add_named', { name: entry.fr }));
@@ -277,7 +344,7 @@ function scEditDraw() {
         head.appendChild(scEl('span', '', t('shortcuts.mine')));
         head.appendChild(scEl('small', '', t('shortcuts.count', { n: list.length, max: ShortcutsCore.MAX })));
         body.appendChild(head);
-        list.forEach((id, i) => body.appendChild(scRow(id, true, i, list.length)));
+        list.forEach((item, i) => body.appendChild(scRow(item, true, i, list.length)));
     }
     body.appendChild(scEl('div', 'sc-group', t('shortcuts.add_title')));
     const wrap = scEl('div', 'search-bar-wrap sc-search');
@@ -310,7 +377,7 @@ function scDrawCatalogue(box) {
     Object.keys(SC_TABS).forEach(tab => {
         const ids = [];
         (HOME_LAYOUT[tab] || []).forEach(section => (section.ids || []).forEach(id => {
-            if (ids.indexOf(id) < 0 && pinned.indexOf(id) < 0 && HOME_ENTRIES[id] && (!found || found.has(id))) ids.push(id);
+            if (ids.indexOf(id) < 0 && !ShortcutsCore.has(pinned, id) && HOME_ENTRIES[id] && (!found || found.has(id))) ids.push(id);
         }));
         if (!ids.length) return;
         any = true;
@@ -331,21 +398,22 @@ function scMenuClose() {
 }
 
 // Le même menu que celui des versets (css : .saved-menu) : le nom de la rubrique, « Ajouter aux raccourcis » (ou « Retirer »), « Ouvrir ».
-function scMenuOpen(id, x, y) {
+function scMenuOpen(item, x, y) {
     scMenuClose();
-    const entry = HOME_ENTRIES[id];
+    const id = ShortcutsCore.keyOf(item);
+    const entry = { fr: scItemName(item) };
     const menu = scEl('div', 'saved-menu sc-menu');
     menu.setAttribute('role', 'menu');
     menu.setAttribute('aria-label', entry.fr);
     menu.appendChild(scEl('div', 'saved-menu-head', entry.fr));
-    const item = (text, cls, run) => {
+    const add = (text, cls, run) => {
         const b = scBtn('saved-menu-btn' + (cls ? ' ' + cls : ''), () => { scMenuClose(); run(); }, text);
         b.setAttribute('role', 'menuitem');
         menu.appendChild(b);
     };
     const pinned = scIsPinned(id);
-    item(t(pinned ? 'shortcuts.menu_remove' : 'shortcuts.menu_add'), pinned ? '' : 'is-save', () => scToggle(id));
-    item(t('shortcuts.menu_open'), '', () => entry.run());
+    add(t(pinned ? 'shortcuts.menu_remove' : 'shortcuts.menu_add'), pinned ? '' : 'is-save', () => scToggle(item));
+    add(t('shortcuts.menu_open'), '', () => scOpen(item));
     document.body.appendChild(menu);
     const w = menu.offsetWidth, h = menu.offsetHeight;
     menu.style.left = Math.max(8, Math.min(x - w / 2, window.innerWidth - w - 8)) + 'px';
@@ -370,19 +438,24 @@ function scMenuOpen(id, x, y) {
     if (first) first.focus({ preventScroll: true });
 }
 
+// La carte d'un onglet (data-entry : une rubrique) ou la couverture d'un livre de la Bibliothèque (data-sc : un endroit, en JSON).
+function scCardItem(card) {
+    if (card.dataset.entry) return card.dataset.entry;
+    try { return JSON.parse(card.dataset.sc); } catch (e) { return null; }
+}
 function scLongPress(card, x, y) {
-    const id = card.dataset.entry;
-    if (!scKnown(id)) return;
+    const item = scCardItem(card);
+    if (!item || !scKnown(ShortcutsCore.keyOf(item))) return;
     scLongAt = Date.now();
     if (typeof triggerHaptic === 'function') triggerHaptic('light');
-    scMenuOpen(id, x, y);
+    scMenuOpen(item, x, y);
 }
 
 // Installé une fois sur le contenu des onglets (les cartes y sont redessinées à chaque rendu) : l'appui long (doigt, stylet), le clic droit (souris),
 // et le « clic » qui suit un appui long, avalé pour ne pas ouvrir la rubrique.
 (function scInstall() {
-    const install = () => {
-        const box = document.getElementById('home-content');
+    const installOn = (boxId) => {
+        const box = document.getElementById(boxId);
         if (!box || box.dataset.scReady) return;
         box.dataset.scReady = '1';
         let timer = null;
@@ -391,7 +464,7 @@ function scLongPress(card, x, y) {
         box.addEventListener('pointerdown', ev => {
             cancel();
             if (ev.pointerType === 'mouse' || !ev.isPrimary) return;
-            const card = ev.target.closest && ev.target.closest('[data-entry]');
+            const card = ev.target.closest && ev.target.closest('[data-entry], [data-sc]');
             if (!card) return;
             start = { x: ev.clientX, y: ev.clientY };
             timer = setTimeout(() => { timer = null; scLongPress(card, start.x, start.y); }, SC_PRESS_MS);
@@ -401,7 +474,7 @@ function scLongPress(card, x, y) {
         });
         ['pointerup', 'pointercancel', 'pointerleave'].forEach(type => box.addEventListener(type, cancel));
         box.addEventListener('contextmenu', ev => {
-            const card = ev.target.closest && ev.target.closest('[data-entry]');
+            const card = ev.target.closest && ev.target.closest('[data-entry], [data-sc]');
             if (!card) return;
             ev.preventDefault();
             if (Date.now() - scLongAt < 900) return;   // le menu du système, après notre appui long : on le tait
@@ -411,6 +484,8 @@ function scLongPress(card, x, y) {
             if (Date.now() - scLongAt < 700) { ev.stopPropagation(); ev.preventDefault(); }
         }, true);
     };
+    // Les cartes des onglets, et les couvertures de la Bibliothèque.
+    const install = () => { installOn('home-content'); installOn('screen-tool-sefarim'); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install);
     else install();
 })();

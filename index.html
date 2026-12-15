@@ -848,6 +848,7 @@
                     <input type="search" id="torah-reader-search" class="tool-input torah-picker-search" placeholder="Rechercher une paracha" aria-label="Rechercher une paracha" data-i18n-attr="placeholder:tools.torah_reader_search;aria-label:tools.torah_reader_search" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="torahReaderSearch(this.value)">
                     <button type="button" class="torah-week-btn hidden" id="torah-reader-week"></button>
                 </div>
+                <div class="sc-pin-slot" id="torah-reader-pin"></div>
                 <div id="torah-reader-list"></div>
             </div>
         </div>
@@ -884,6 +885,7 @@
                     <h3 id="tool-michna-nav-title" data-i18n="tools.reader_nav_title">Choisir le passage</h3>
                     <button type="button" class="reader-sheet-done" onclick="readerSheetClose('tool-michna-nav')" data-i18n="tools.reader_done">Terminé</button>
                 </div>
+                <div class="sc-pin-slot" id="tool-michna-pin"></div>
                 <div class="tool-history-chips" id="tool-michna-sedarim" role="group" aria-label="Ordres de la Michna" data-i18n-attr="aria-label:tools.michna_sedarim_label"></div>
                 <select id="tool-michna-tractate" class="tool-input tanakh-book-select" aria-label="Traité" data-i18n-attr="aria-label:tools.michna_tractate_label" onchange="michnaSelectTractate(this.value)"></select>
                 <div class="torah-nav">
@@ -973,6 +975,7 @@
                     <h3 id="tool-talmud-nav-title" data-i18n="tools.reader_nav_title">Choisir le passage</h3>
                     <button type="button" class="reader-sheet-done" onclick="readerSheetClose('tool-talmud-nav')" data-i18n="tools.reader_done">Terminé</button>
                 </div>
+                <div class="sc-pin-slot" id="tool-talmud-pin"></div>
                 <select id="tool-talmud-tractate" class="tool-input tanakh-book-select" aria-label="Traité" data-i18n-attr="aria-label:tools.michna_tractate_label" onchange="talmudSelectTractate(this.value)"></select>
                 <div class="torah-nav talmud-nav">
                     <button type="button" class="tool-history-chip" id="tool-talmud-prev" onclick="talmudGo(-1)" aria-label="Amoud précédent" data-i18n-attr="aria-label:tools.talmud_prev">‹</button>
@@ -1062,6 +1065,7 @@
                     <h3 id="tool-tanakh-nav-title" data-i18n="tools.reader_nav_title">Choisir le passage</h3>
                     <button type="button" class="reader-sheet-done" onclick="readerSheetClose('tool-tanakh-nav')" data-i18n="tools.reader_done">Terminé</button>
                 </div>
+                <div class="sc-pin-slot" id="tool-tanakh-pin"></div>
                 <div id="tool-tanakh-books" aria-label="Livres" data-i18n-attr="aria-label:tools.torah_book_label"></div>
                 <div class="ben-rites" id="tool-tanakh-mode" role="group" aria-label="Choix par chapitre ou par paracha" data-i18n-attr="aria-label:tools.tanakh_mode_label" hidden></div>
                 <div class="torah-nav">

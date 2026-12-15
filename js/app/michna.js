@@ -426,6 +426,7 @@ function michnaRender() {
     michnaChrono();
     if (!michnaIndex) return;
     const tr = MichnaCore.find(michnaIndex, michnaState.id);
+    if (typeof scPinSlot === 'function') scPinSlot(toolEl('tool-michna-pin'), tr ? { k: 'michna:t:' + tr.id, fr: tr.fr, he: tr.he } : null);
     // Les six ordres : un bouton chacun, qui ouvre son premier traité.
     // Les six ordres : la même bande segmentée que les autres écrans (deux rangées de trois).
     toolTabs(toolEl('tool-michna-sedarim'), michnaIndex.sedarim.map(s => ({ id: s.id, label: s.fr })), tr.seder,
@@ -571,6 +572,11 @@ function michnaOpenAt(id, chapter, mishna, from) {
         michnaSavePrefs();
         openTool('michna', from);
     }
+}
+
+// Un traité (un raccourci de l'étoile) : au chapitre où on l'a laissé s'il est le traité ouvert, sinon au premier.
+function michnaOpenTractate(id, from) {
+    michnaOpenAt(id, michnaState.id === id ? michnaState.chapter : 1, 0, from);
 }
 
 // Les repères vers le Talmud : où chaque michna est citée dans la Guémara (data/talmud/michna-ref.json et l'index du Talmud), chargés une fois.

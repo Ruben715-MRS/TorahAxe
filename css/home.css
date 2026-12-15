@@ -1052,3 +1052,15 @@ div.home-card:active { background: var(--surface); }
 .bm-foot { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 14px 0 4px; }
 .bm-foot button { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-soft); background: transparent; color: var(--text-dark); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 .dates-bm-btn { width: 100%; margin: 6px 0 10px; }
+
+/* --- Les endroits précis : « ★ Ajouter … à mes raccourcis » dans les fenêtres de choix des lecteurs (js/app/shortcuts.js) --- */
+.sc-pin-slot:empty { display: none; }
+.sc-pin-slot { margin: 0 0 12px; }
+.sc-pin { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 14px; border-radius: 14px; border: 1px dashed var(--border-soft); background: transparent; color: var(--text-dark); font: inherit; font-size: 14px; font-weight: 600; text-align: start; cursor: pointer; }
+.sc-pin.is-on { border-style: solid; background: color-mix(in srgb, var(--home-gold) 14%, transparent); }
+.sc-pin-star { flex: none; width: 22px; height: 22px; display: grid; place-items: center; color: var(--muted-text); }
+.sc-pin.is-on .sc-pin-star { color: var(--home-gold); }
+.sc-pin-star svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.sc-pin.is-on .sc-pin-star svg { fill: currentColor; }
+.torah-picker .sc-pin-slot { margin: 4px 0 12px; }
+#screen-tool-sefarim [data-sc] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
