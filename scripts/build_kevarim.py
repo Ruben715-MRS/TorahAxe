@@ -152,6 +152,8 @@ PLACES = {
     'loubavitch': ('Loubavitch (Lyubavichi, oblast de Smolensk, Russie)', 54.8334, 30.9564, 'ville'),
     'rostov': ('Rostov-sur-le-Don (Russie)', 47.2223, 39.7199, 'ville'),
     'dinov': ('Dynów (Dinov, Pologne)', 49.8138, 22.2381, 'ville'),
+    # Marseille : la section juive du cimetière Saint-Pierre (dite cimetière israélite de la Timone), coordonnées du cimetière (precision « site »).
+    'timone': ('Cimetière israélite de la Timone, Marseille', 43.2844, 5.4065, 'site'),
 }
 
 # Ligne du tableur (à partir de 0, sans l'en-tête) -> clé de PLACES. Toute ligne absente n'a pas de point : plusieurs lieux, lieu vague ou inconnu.
@@ -189,6 +191,8 @@ put('tripoli', 240)
 put('kochi', 241); put('boukhara', 242); put('almaty', 243); put('harbin', 244)
 # Ajouts (lignes 245 à 250 du tableur) : hassidim.
 put('breslev', 245); put('loubavitch', 246, 247); put('rostov', 248); put('tiberiade', 249); put('dinov', 250)
+# Ajouts (lignes 251 et 252 du tableur) : Marseille, cimetière israélite de la Timone.
+put('timone', 251, 252)
 # Les lignes 131 (maître vivant, exclu) ne figurent pas ici ; les indices de PLACE_OF suivent le tableur, 131 compris (décalage géré plus bas).
 
 # Ligne -> identifiant dans la chaîne de transmission (js/transmissionCore.js) ; vérifié par tests/kevarimCore.test.js.
