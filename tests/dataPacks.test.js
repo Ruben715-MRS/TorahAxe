@@ -117,3 +117,24 @@ test('le message « texte à télécharger » existe et nomme le pack', () => {
     assert.match(fr.tools.pack_missing, /\{label\}/);
     assert.match(fr.tools.pack_missing, /Réglages/);
 });
+
+test('empreintes : le manifeste en donne une par fichier de pack', () => {
+    const m = P.buildManifest(DATA);
+    Object.keys(m.packs).forEach(id => assert.deepStrictEqual(Object.keys(m.packs[id].hashes).sort(), Object.keys(m.packs[id].files).sort(), id));
+    assert.match(m.packs.talmud.hashes['talmud/shabbat.json'], /^[0-9a-f]{10}$/);
+});
+
+test('isCurrent / progress / state : un texte corrigé est « à mettre à jour »', () => {
+    const m = { format: 1, base: 'https://x/', packs: { t: { label: 'T', bytes: 30, files: { 'a.json': 10, 'b.json': 20 }, hashes: { 'a.json': 'h1', 'b.json': 'h2' } } } };
+    assert.strictEqual(C.isCurrent(m, 'a.json', 'h1'), true);
+    assert.strictEqual(C.isCurrent(m, 'a.json', 'ancien'), false);
+    assert.strictEqual(C.isCurrent(m, 'a.json', undefined), false, 'empreinte inconnue = périmé');
+    assert.strictEqual(C.isCurrent(m, 'hors-pack.json', undefined), true);
+    const have = new Set(['b.json']), stale = new Set(['a.json']);
+    const prog = C.progress(m, 't', have, stale);
+    assert.strictEqual(prog.stale, 1);
+    assert.deepStrictEqual(prog.missing, ['a.json']);
+    assert.strictEqual(C.state(prog), 'outdated');
+    const old = { format: 1, base: 'https://x/', packs: { t: { label: 'T', bytes: 10, files: { 'a.json': 10 } } } };
+    assert.strictEqual(C.isCurrent(old, 'a.json', undefined), true, 'manifeste sans empreintes : tout fichier présent est bon');
+});

@@ -4,6 +4,7 @@
 // (la liste des fichiers de chaque pack et leur taille) que lit js/app/data-packs.js.
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const PACK_FORMAT = 1;
 // Où l'application native va chercher un pack. Le dossier data/ y est publié tel quel (npm run packs:stage ; docs/packs-r2.md).
@@ -49,12 +50,13 @@ function buildManifest(dataDir) {
     const files = [];
     walk(dataDir, '', files);
     const packs = {};
-    PACKS.forEach(p => { packs[p.id] = { label: p.label, bytes: 0, files: {} }; });
+    PACKS.forEach(p => { packs[p.id] = { label: p.label, bytes: 0, files: {}, hashes: {} }; });
     files.sort((a, b) => (a.rel < b.rel ? -1 : 1)).forEach(f => {
         const id = packOf(f.rel);
         if (!id) return;
         const size = fs.statSync(f.abs).size;
         packs[id].files[f.rel] = size;
+        packs[id].hashes[f.rel] = crypto.createHash('sha1').update(fs.readFileSync(f.abs)).digest('hex').slice(0, 10);   // change dès que le texte change : l'app sait alors qu'elle doit le retélécharger
         packs[id].bytes += size;
     });
     return { format: PACK_FORMAT, base: PACK_BASE_URL, packs };

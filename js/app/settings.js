@@ -393,7 +393,7 @@ function plRender(body) {
                 row.className = 'settings-actions';
                 const info = document.createElement('div');
                 info.className = 'modal-desc';
-                let status = st === 'full' ? 'Sur l\'appareil' : (st === 'partial' ? 'Partiel : ' + prog.have + ' sur ' + prog.total + ' fichiers' : 'Non téléchargé');
+                let status = st === 'full' ? 'Sur l\'appareil' : (st === 'outdated' ? 'Mise à jour disponible (' + prog.stale + ' fichier(s) corrigé(s))' : (st === 'partial' ? 'Partiel : ' + prog.have + ' sur ' + prog.total + ' fichiers' : 'Non téléchargé'));
                 if (busy) status = 'Téléchargement… ' + busy.done + ' sur ' + (busy.total || prog.total);
                 info.textContent = pack.label + ' · ' + DataPacksCore.formatBytes(pack.bytes) + ' · ' + status;
                 row.appendChild(info);
@@ -401,7 +401,7 @@ function plRender(body) {
                     const dl = document.createElement('button');
                     dl.type = 'button';
                     dl.className = 'settings-link-btn';
-                    dl.textContent = st === 'partial' ? 'Compléter (' + DataPacksCore.formatBytes(prog.missingBytes) + ')' : 'Télécharger';
+                    dl.textContent = st === 'outdated' ? 'Mettre à jour (' + DataPacksCore.formatBytes(prog.missingBytes) + ')' : (st === 'partial' ? 'Compléter (' + DataPacksCore.formatBytes(prog.missingBytes) + ')' : 'Télécharger');
                     dl.onclick = function () { plDownload(id); };
                     row.appendChild(dl);
                 }

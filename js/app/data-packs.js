@@ -14,7 +14,14 @@ const TorahPacks = (() => {
     const realFetch = typeof window !== 'undefined' && window.fetch ? window.fetch.bind(window) : null;
     let manifest = null;
     let manifestPromise = null;
-    const have = new Set();   // chemins déjà rangés sur l'appareil (appris au fil des lectures et des téléchargements)
+    const have = new Set();   // chemins rangés sur l'appareil ET à jour (appris au fil des lectures et des téléchargements)
+    const stale = new Set();  // chemins rangés sur l'appareil mais périmés : le texte a changé depuis (empreinte du manifeste ≠ empreinte notée au téléchargement)
+    const HASH_KEY = 'torahaxe_pack_hashes_v1';   // chemin → empreinte du fichier téléchargé
+    function recorded() { try { return JSON.parse(localStorage.getItem(HASH_KEY)) || {}; } catch (e) { return {}; } }
+    function saveRecorded(r) { try { localStorage.setItem(HASH_KEY, JSON.stringify(r)); } catch (e) { /* stockage indisponible : le fichier sera jugé périmé */ } }
+    function noteFresh(rel, rec) {   // range `rel` dans have ou stale selon son empreinte notée
+        if (DataPacksCore.isCurrent(manifest, rel, rec[rel])) { have.add(rel); stale.delete(rel); } else { have.delete(rel); stale.add(rel); }
+    }
     const pending = {};       // chemin → téléchargement en cours (un seul par fichier)
 
     function fs() {
@@ -37,7 +44,7 @@ const TorahPacks = (() => {
 
     function readLocal(rel) {
         return fs().readFile({ path: DataPacksCore.localPath(rel), directory: DIRECTORY, encoding: 'utf8' })
-            .then(r => { have.add(rel); return typeof r.data === 'string' ? r.data : null; })
+            .then(r => { if (typeof r.data !== 'string') return null; noteFresh(rel, recorded()); return r.data; })
             .catch(() => null);
     }
 
@@ -48,7 +55,13 @@ const TorahPacks = (() => {
                 .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
                 .then(text => {
                     JSON.parse(text);   // jamais de fichier tronqué sur l'appareil
-                    return fs().writeFile({ path: DataPacksCore.localPath(rel), directory: DIRECTORY, encoding: 'utf8', data: text, recursive: true }).then(() => { have.add(rel); return text; });
+                    return fs().writeFile({ path: DataPacksCore.localPath(rel), directory: DIRECTORY, encoding: 'utf8', data: text, recursive: true }).then(() => {
+                        const rec = recorded();
+                        const h = DataPacksCore.hashOf(manifest, rel);
+                        if (h) { rec[rel] = h; saveRecorded(rec); }
+                        have.add(rel); stale.delete(rel);
+                        return text;
+                    });
                 })
                 .catch(e => { if (e && typeof e === 'object') e.packId = DataPacksCore.packOf(manifest, rel); throw e; })
                 .finally(() => { delete pending[rel]; });
@@ -64,7 +77,11 @@ const TorahPacks = (() => {
         if (!rel || rel === 'packs.json') return realFetch(input, init);
         return loadManifest().then(m => {
             if (!m || !DataPacksCore.packOf(m, rel)) return realFetch(input, init);
-            return readLocal(rel).then(text => (text !== null ? jsonResponse(text) : download(rel).then(jsonResponse)));
+            return readLocal(rel).then(text => {
+                if (text !== null && !stale.has(rel)) return jsonResponse(text);
+                // Absent, ou périmé : on télécharge ; hors connexion, un texte périmé vaut mieux que pas de texte.
+                return download(rel).then(jsonResponse, err => { if (text !== null) return jsonResponse(text); throw err; });
+            });
         });
     }
 
@@ -75,8 +92,9 @@ const TorahPacks = (() => {
         return loadManifest().then(m => {
             if (!m || !m.packs[id]) return null;
             const files = Object.keys(m.packs[id].files);
-            return Promise.all(files.map(rel => (have.has(rel) ? true : exists(rel).then(ok => { if (ok) have.add(rel); return ok; }))))
-                .then(() => DataPacksCore.progress(m, id, have));
+            const rec = recorded();
+            return Promise.all(files.map(rel => (have.has(rel) ? true : exists(rel).then(ok => { if (ok) noteFresh(rel, rec); return ok; }))))
+                .then(() => DataPacksCore.progress(m, id, have, stale));
         });
     }
 
@@ -94,7 +112,8 @@ const TorahPacks = (() => {
     function removePack(id) {
         return loadManifest().then(m => {
             if (!m || !m.packs[id]) return;
-            return Promise.all(Object.keys(m.packs[id].files).map(rel => fs().deleteFile({ path: DataPacksCore.localPath(rel), directory: DIRECTORY }).catch(() => { /* absent : rien à retirer */ }).then(() => have.delete(rel))));
+            return Promise.all(Object.keys(m.packs[id].files).map(rel => fs().deleteFile({ path: DataPacksCore.localPath(rel), directory: DIRECTORY }).catch(() => { /* absent : rien à retirer */ }).then(() => { have.delete(rel); stale.delete(rel); })))
+                .then(() => { const rec = recorded(); Object.keys(m.packs[id].files).forEach(rel => { delete rec[rel]; }); saveRecorded(rec); });
         });
     }
 

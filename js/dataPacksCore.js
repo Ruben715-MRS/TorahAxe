@@ -45,12 +45,29 @@
     function remoteUrl(manifest, rel) { return manifest.base.replace(/\/?$/, '/') + 'data/' + rel.split('/').map(encodeURIComponent).join('/'); }
 
     // Avancement d'un pack : `have` = ensemble des chemins déjà sur l'appareil. { total, have, missing: [chemins], bytes, missingBytes, complete }.
-    function progress(manifest, id, have) {
+    // `stale` (facultatif) : chemins présents sur l'appareil mais périmés (le texte a changé depuis) ; ils comptent comme manquants et sont comptés à part.
+    function progress(manifest, id, have, stale) {
         var p = valid(manifest) && manifest.packs[id];
         if (!p) return null;
-        var missing = [], missingBytes = 0, paths = Object.keys(p.files);
-        paths.forEach(function (rel) { if (!have.has(rel)) { missing.push(rel); missingBytes += p.files[rel]; } });
-        return { total: paths.length, have: paths.length - missing.length, missing: missing, bytes: p.bytes, missingBytes: missingBytes, complete: missing.length === 0 };
+        var missing = [], missingBytes = 0, nStale = 0, paths = Object.keys(p.files);
+        paths.forEach(function (rel) {
+            if (have.has(rel)) return;
+            missing.push(rel); missingBytes += p.files[rel];
+            if (stale && stale.has(rel)) nStale++;
+        });
+        return { total: paths.length, have: paths.length - missing.length, missing: missing, bytes: p.bytes, missingBytes: missingBytes, stale: nStale, complete: missing.length === 0 };
+    }
+
+    // Empreinte du fichier d'après le manifeste (écrite par scripts/dataPacks.js), ou null (manifeste sans empreintes : tout fichier présent est bon).
+    function hashOf(manifest, rel) {
+        var id = packOf(manifest, rel);
+        var h = id && manifest.packs[id].hashes;
+        return h && h[rel] ? h[rel] : null;
+    }
+    // Le fichier rangé sur l'appareil (empreinte `recorded`, ou undefined si inconnue) est-il à jour ? Une empreinte inconnue compte comme périmée.
+    function isCurrent(manifest, rel, recorded) {
+        var h = hashOf(manifest, rel);
+        return !h || recorded === h;
     }
 
     // « 74 Mo », « 850 Ko ».
@@ -59,12 +76,13 @@
         return Math.max(1, Math.round(n / 1024)) + ' Ko';
     }
 
-    // État d'un pack pour l'écran Réglages, d'après progress() : 'full' (tout est sur l'appareil), 'partial' (une partie : lecture déjà faite), 'none'.
+    // État d'un pack pour l'écran Réglages, d'après progress() : 'full' (tout est sur l'appareil), 'partial' (une partie : lecture déjà faite), 'outdated' (un texte a changé depuis le téléchargement), 'none'.
     function state(prog) {
         if (!prog || prog.total === 0) return 'none';
+        if (prog.stale > 0) return 'outdated';
         if (prog.complete) return 'full';
         return prog.have > 0 ? 'partial' : 'none';
     }
 
-    return { FORMAT: FORMAT, state: state, LOCAL_DIR: LOCAL_DIR, dataPath: dataPath, valid: valid, packOf: packOf, localPath: localPath, remoteUrl: remoteUrl, progress: progress, formatBytes: formatBytes };
+    return { FORMAT: FORMAT, state: state, LOCAL_DIR: LOCAL_DIR, dataPath: dataPath, valid: valid, packOf: packOf, localPath: localPath, remoteUrl: remoteUrl, progress: progress, hashOf: hashOf, isCurrent: isCurrent, formatBytes: formatBytes };
 }));
