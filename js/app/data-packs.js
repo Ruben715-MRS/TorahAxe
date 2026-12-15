@@ -9,24 +9,19 @@ function packErrorText(e, fallback) {
     return m && m.packs[id] ? t('tools.pack_missing', { label: m.packs[id].label }) : fallback;
 }
 
-// Remplace le message d'erreur `msg` (un <p>) : si un texte de pack n'a pas pu être chargé, une carte propose de télécharger le pack (taille entre parenthèses, barre de progression) ;
-// sinon `fallback`. `retry` est rappelé quand le pack est complet (l'écran se redessine). L'explication technique (HTTP 403, « Failed to fetch »…) est affichée en petit.
-function packShowError(msg, e, fallback, retry) {
-    const id = e && e.packId;
-    const m = id && typeof TorahPacks !== 'undefined' && TorahPacks.native() ? TorahPacks.manifestSync() : null;
-    msg.textContent = '';
-    if (!m || !m.packs[id]) { msg.textContent = fallback; return; }
-    const pack = m.packs[id];
+// Carte « télécharger un pack » : texte, gros bouton bleu avec la taille entre parenthèses, barre de progression, détail technique en petit.
+// `onDone` est rappelé quand le pack est complet. Utilisée par packShowError (un texte n'a pas pu être chargé) et packOffer (proposition permanente en haut de l'écran).
+function packCard(id, pack, textStr, noteStr, onDone, label) {
     const size = DataPacksCore.formatBytes(pack.bytes);
     const card = document.createElement('div');
     card.className = 'pk-card';
     const text = document.createElement('p');
     text.className = 'pk-text';
-    text.textContent = 'Ce texte fait partie de « ' + pack.label + ' », qui n\'est pas encore sur l\'appareil.';
+    text.textContent = textStr;
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'pk-btn';
-    const idleLabel = 'Télécharger (' + size + ')';
+    const idleLabel = (label || 'Télécharger') + ' (' + size + ')';
     btn.textContent = idleLabel;
     const bar = document.createElement('div');
     bar.className = 'pk-bar';
@@ -39,10 +34,8 @@ function packShowError(msg, e, fallback, retry) {
     bar.appendChild(fill);
     const note = document.createElement('p');
     note.className = 'pk-note';
-    const reason = e && e.message ? String(e.message) : '';
-    note.textContent = reason ? 'Détail : ' + reason : '';
+    note.textContent = noteStr || '';
     card.append(text, btn, bar, note);
-    msg.appendChild(card);
     btn.onclick = () => {
         if (btn.disabled) return;
         if (typeof navigator !== 'undefined' && navigator.onLine === false) { note.textContent = 'Pas de connexion : le téléchargement est impossible pour le moment.'; return; }
@@ -63,14 +56,47 @@ function packShowError(msg, e, fallback, retry) {
                 note.textContent = r.failed + ' fichier(s) n\'ont pas pu être téléchargés (connexion ?). Ce qui est déjà arrivé est conservé.';
                 return;
             }
-            msg.textContent = '';
-            if (retry) retry();
+            if (onDone) onDone();
         }, err => {
             btn.disabled = false;
             btn.textContent = idleLabel;
             note.textContent = 'Le téléchargement a échoué' + (err && err.message ? ' (' + err.message + ')' : '') + '.';
         });
     };
+    return card;
+}
+
+// Remplace le message d'erreur `msg` (un <p>) : si un texte de pack n'a pas pu être chargé, une carte propose de télécharger le pack ; sinon `fallback`.
+// `retry` est rappelé quand le pack est complet (l'écran se redessine). L'explication technique (HTTP 403, « Failed to fetch »…) est affichée en petit.
+function packShowError(msg, e, fallback, retry) {
+    const id = e && e.packId;
+    const m = id && typeof TorahPacks !== 'undefined' && TorahPacks.native() ? TorahPacks.manifestSync() : null;
+    msg.textContent = '';
+    if (!m || !m.packs[id]) { msg.textContent = fallback; return; }
+    const reason = e && e.message ? 'Détail : ' + String(e.message) : '';
+    msg.appendChild(packCard(id, m.packs[id], 'Ce texte fait partie de « ' + m.packs[id].label + ' », qui n\'est pas encore sur l\'appareil.', reason, () => { msg.textContent = ''; if (retry) retry(); }));
+}
+
+// Proposition permanente en haut d'un écran (Michna, Talmud) : tant que le pack `id` n'est pas complet sur l'appareil, une carte propose de le télécharger.
+// `anchorId` : l'élément (le message de l'écran) devant lequel la carte s'insère. Sans effet sur le web et dans l'app qui embarque tout.
+function packOffer(anchorId, id) {
+    if (typeof TorahPacks === 'undefined' || !TorahPacks.native()) return;
+    const anchor = document.getElementById(anchorId);
+    if (!anchor || !anchor.parentNode) return;
+    const hostId = anchorId + '-pack';
+    let host = document.getElementById(hostId);
+    if (!host) { host = document.createElement('div'); host.id = hostId; anchor.parentNode.insertBefore(host, anchor); }
+    TorahPacks.manifest().then(m => {
+        if (!m || !m.packs[id]) return;
+        return TorahPacks.status(id).then(prog => {
+            host.textContent = '';
+            if (!prog || prog.complete) return;
+            const st = DataPacksCore.state(prog);
+            const text = st === 'outdated' ? 'Des textes de « ' + m.packs[id].label + ' » ont été corrigés. Mettez-les à jour pour avoir la dernière version.'
+                : 'Pour lire sans connexion, téléchargez « ' + m.packs[id].label + ' ». Sans cela, chaque texte se télécharge à sa première ouverture (connexion nécessaire).';
+            host.appendChild(packCard(id, { bytes: prog.missingBytes }, text, '', () => packOffer(anchorId, id), st === 'outdated' ? 'Mettre à jour' : (st === 'partial' ? 'Compléter' : 'Télécharger')));
+        });
+    }).catch(() => { /* pas de proposition : le reste de l'écran fonctionne */ });
 }
 
 const TorahPacks = (() => {

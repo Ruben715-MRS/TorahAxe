@@ -92,6 +92,7 @@ function talmudLoadIndex() {
 }
 
 function toolTalmudInit() {
+    if (typeof packOffer === 'function') packOffer('tool-talmud-msg', 'talmud');
     autoScrollClose('talmud');
     readerSheetCloseAll('screen-tool-talmud');
     const msg = toolEl('tool-talmud-msg');
