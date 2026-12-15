@@ -18540,6 +18540,8 @@ body > #screen-tool-kotel { padding: var(--sat) 0 var(--sab); align-items: stret
    consignes en <small>) : dans un texte de prière, tout hérite de la police choisie. */
 .sd-seg *, .sd-title * { font-family: inherit; }
 .sd-seg strong, .sd-title strong, .sd-big strong { font-synthesis: none; }
+/* Chaque mot en gras (js/app/siddur.js, sdBoldWords) : en bloc, pour que l'espace qui le suit s'étire comme les autres dans le texte justifié (Safari). */
+.sd-seg strong.sd-b1 { display: inline-block; }
 .sd-content[data-bold="real"] :is(.sd-seg strong, .sd-title, .sd-title strong, .sd-big strong) { font-weight: 700; }
 .sd-content:not([data-bold="real"]) :is(.sd-seg strong, .sd-title, .sd-title strong, .sd-big strong) { font-weight: 400; text-shadow: 0.35px 0 0 currentColor, -0.35px 0 0 currentColor, 0 0.2px 0 currentColor; }
 /* Le psaume en forme de ménora : tracé transparent, adapté au thème de lecture. */

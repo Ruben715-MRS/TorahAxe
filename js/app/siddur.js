@@ -2201,6 +2201,23 @@ function sdAramEl(child) {
     el.appendChild(child);
     return el;
 }
+// Le gras du texte (« <b>הָשִׁיבָה</b> שׁוֹפְטֵינוּ », « <b>אַתָּה חוֹנֵן</b> לְאָדָם ») : un bloc par mot (comme le Nom divin), les espaces entre eux.
+// Dans un texte justifié, Safari n'étire pas l'espace qui suit la fin d'un passage en gras : les mots autour restaient collés alors que les
+// autres s'écartaient. Entre deux blocs, l'espace s'étire comme les autres, et le gras se coupe toujours entre deux mots en fin de ligne.
+function sdBoldWords(strong) {
+    const frag = document.createDocumentFragment();
+    let word = null;
+    const piece = () => { if (!word) { word = sdEl('strong', (strong.className + ' sd-b1').trim()); frag.appendChild(word); } return word; };
+    Array.prototype.slice.call(strong.childNodes).forEach(n => {
+        if (n.nodeType !== 3) { piece().appendChild(n); return; }
+        const orig = sdOrigText.has(n) ? sdOrigText.get(n) : n.nodeValue;
+        orig.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(sdTextNode(part)); word = null; } else piece().appendChild(sdTextNode(part));
+        });
+    });
+    return frag;
+}
 function sdRenderNodes(nodes, parent, skipMark) {
     if (!skipMark) nodes = sdApplySubstitutions(nodes);
     nodes.forEach(node => {
@@ -2259,6 +2276,7 @@ function sdRenderNodes(nodes, parent, skipMark) {
             el = sdEl(node.n === 'b' ? 'strong' : 'span', node.n === 'small' ? smallCls : node.n === 'big' ? 'sd-big' : '');
             if (m) el.className = (el.className + ' ' + sdVariantClass(m)).trim();
             sdRenderNodes(node.c, el);
+            if (node.n === 'b' && !m) { parent.appendChild(sdBoldWords(el)); return; }
         }
         if (m) {
             const state = SiddurCore.evaluate(m.atoms, sdCtx);
@@ -4371,7 +4389,8 @@ function sdRenderSection(section) {
         let el = sdRenderSegment(kad ? sdKaddichTree(trees[i]) : modim ? sdModimTree(trees[i]) : trees[i], i, fr);
         if (amida && sdPrefs.jx && /^(אדני שפתי|ברוך אתה .*אלהינו ואלהי אבותינו)/.test(bares[i])) {
             if (el.matches('.sd-seg')) { const holder = sdEl('div', 'sd-segbox'); holder.appendChild(el); el = holder; }
-            Array.prototype.slice.call(el.querySelectorAll('.sd-seg')).forEach(sdJuxta);
+            // sdJuxta passé tel quel à forEach recevrait l'index (1, 2…) comme « big » : la conclusion (« מלך עוזר… ») passerait sur une seule ligne trop large pour l'écran
+            Array.prototype.slice.call(el.querySelectorAll('.sd-seg')).forEach(q => sdJuxta(q, false));
         }
         // Le Chéma : le verset « Chéma Israël » en grand et en gras, et le premier paragraphe (Vé'ahavta), chaque mot sur sa traduction.
         if (chemaSection && sdPrefs.jx && /^(שמע ישראל יהוה אלהינו יהוה אחד|ואהבת את יהוה אלהיך)/.test(bares[i])) {
