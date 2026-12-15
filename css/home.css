@@ -759,6 +759,7 @@ div.home-card:active { background: var(--surface); }
 .home-path-banner .he { align-self: flex-start; font-family: var(--home-heb); font-weight: 700; font-size: 20px; color: #dba95a; }
 .home-path-banner .fr { font-size: 19px; font-weight: 800; }
 .home-path-banner .fr.is-long { font-size: 16.5px; line-height: 1.25; }
+.home-siyoum-banner .desc { white-space: pre-line; }
 .home-path-banner .desc { font-size: 12.5px; line-height: 1.35; color: rgba(255, 255, 255, 0.8); }
 .home-path-bar { display: block; height: 6px; margin-top: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
 .home-path-bar i { display: block; height: 100%; border-radius: inherit; background: #dba95a; }
