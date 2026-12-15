@@ -74,6 +74,34 @@ function cyclesSetOrder(mode) {
     try { localStorage.setItem(CYCLES_ORDER_KEY, mode === 'siyoum' ? 'siyoum' : 'library'); } catch (e) { /* stockage refusé : l'ordre ne sera pas gardé */ }
 }
 
+// Le même réglage dans l'écran Réglages (appelé par js/app/settings.js) : les deux ordres, comme sur l'étagère.
+function cyclesSettingsRender(body) {
+    const group = document.createElement('div');
+    group.className = 'settings-group';
+    const label = document.createElement('div');
+    label.className = 'settings-label';
+    label.textContent = t('cycles.setting_label');
+    const seg = document.createElement('div');
+    seg.className = 'segmented';
+    seg.setAttribute('role', 'group');
+    seg.setAttribute('aria-label', t('cycles.setting_label'));
+    const current = cyclesOrder();
+    [['library', 'cycles.order_library'], ['siyoum', 'cycles.order_siyoum']].forEach(([id, key]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = t(key);
+        b.className = current === id ? 'active' : '';
+        b.setAttribute('aria-pressed', current === id ? 'true' : 'false');
+        b.onclick = () => { cyclesSetOrder(id); if (typeof apRender === 'function') apRender(); };
+        seg.appendChild(b);
+    });
+    const note = document.createElement('p');
+    note.className = 'modal-desc';
+    note.textContent = t('cycles.setting_note');
+    group.append(label, seg, note);
+    body.appendChild(group);
+}
+
 function cyclesOrderControl(redraw) {
     const tabs = pEl('div', 'tool-tabs progress-tabs cycles-order');
     tabs.dataset.n = '2';
