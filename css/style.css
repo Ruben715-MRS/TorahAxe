@@ -19970,6 +19970,31 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .cycle-count strong { font-size: 26px; font-variant-numeric: tabular-nums; }
 .cycle-count .cycle-today { font-size: 15px; }
 .progress-next.is-first.cycle-row { --cycle: #e8b931; }
+/* L'étagère « Mes livres » : des reliures qui se remplissent du bas vers le haut ; les étiquettes sont sur la même grille de colonnes. */
+.cycle-shelf-box { padding: 14px 14px 12px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); }
+.cycle-shelf, .cycle-labels { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.cycle-shelf { align-items: end; height: 190px; padding: 0 4px; }
+.cycle-book { --cycle: #8a6508; display: flex; justify-content: center; }
+.cycle-book[data-cycle="rambam3"] { --cycle: #6b4a22; }
+.cycle-book[data-cycle="rambam1"] { --cycle: #9a7340; }
+.cycle-book[data-cycle="tehilim"] { --cycle: #8a2f3b; }
+.cycle-book[data-cycle="houmach"] { --cycle: #1f3a78; }
+.cycle-book[data-cycle="tanya"] { --cycle: #2f6b4f; }
+.cycle-book[data-cycle="daf"] { --cycle: #5a3f86; }
+.cycle-book[data-cycle="mishna"] { --cycle: #7b5aa6; }
+.cycle-spine { display: flex; flex-direction: column; width: 100%; max-width: 46px; overflow: hidden; border-radius: 5px 5px 2px 2px; border-top: 3px solid #d9b25a; background: color-mix(in srgb, var(--cycle) 12%, var(--surface)); }
+.cycle-spine-head { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0 8px; border-bottom: 2px solid #d9b25a; box-shadow: inset 3px 0 0 rgba(0, 0, 0, 0.08); }
+.cycle-spine-head b { font-size: 11px; font-weight: 800; color: var(--cycle); font-variant-numeric: tabular-nums; }
+:root[data-theme="dark"] .cycle-spine-head b { color: color-mix(in srgb, var(--cycle) 40%, #fff); }
+.cycle-spine-he { writing-mode: vertical-rl; font-family: var(--home-heb, serif); font-size: 15px; font-weight: 700; line-height: 1.1; color: var(--text-dark); }
+.cycle-spine-body { position: relative; flex: 1; min-height: 0; }
+.cycle-spine-body i { position: absolute; inset: auto 0 0 0; display: block; background: var(--cycle); box-shadow: inset 3px 0 0 rgba(0, 0, 0, 0.18); }
+.cycle-board { height: 8px; margin-top: -1px; border-radius: 3px; background: linear-gradient(#c9a35a, #a9803a); }
+.cycle-labels { margin-top: 8px; padding: 0 4px; }
+.cycle-book-label { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; min-width: 0; }
+.cycle-book-name { font-size: 11px; font-weight: 700; line-height: 1.2; overflow-wrap: normal; }
+@media (max-width: 480px) { .cycle-shelf-box { padding: 12px 8px 10px; } .cycle-book-name, .cycle-book-days { font-size: 9.5px; } .cycle-book-name { letter-spacing: -0.2px; } .cycle-shelf, .cycle-labels { gap: 3px; padding: 0; } }
+.cycle-book-days { font-size: 11px; color: var(--muted-text); font-variant-numeric: tabular-nums; }
 .progress-empty { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .progress-empty p { margin: 0; line-height: 1.45; }
 .progress-siyoum { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; margin-bottom: 8px; padding: 10px 14px; border: 1px solid #E6E3DC; border-radius: 14px; background: #FBFAF7; color: #1F2933; font: inherit; text-align: start; cursor: pointer; }
