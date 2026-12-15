@@ -160,10 +160,38 @@ test('upcoming : tous les cycles, du siyoum le plus proche au plus lointain', ()
 });
 
 test('L\'ordre d\'affichage est fixe : celui de la Bibliothèque, les deux Rambam côte à côte', () => {
-    assert.deepStrictEqual(C.ids, ['houmach', 'tehilim', 'mishna', 'daf', 'rambam3', 'rambam1', 'tanya']);
+    assert.deepStrictEqual(C.ids, ['houmach', 'tehilim', 'mishna', 'daf', 'rambam1', 'rambam3', 'tanya']);
     assert.deepStrictEqual(C.all(TODAY).map(s => s.id), C.ids);
     // Il ne change pas d'un jour à l'autre (seul `upcoming` est classé par date).
     assert.deepStrictEqual(C.all(TODAY + 200).map(s => s.id), C.ids);
+});
+
+test('arrange : l\'ordre de la Bibliothèque, ou le prochain siyoum d\'abord (à égalité : l\'ordre de la Bibliothèque)', () => {
+    const states = C.all(TODAY);
+    assert.deepStrictEqual(C.arrange(states, 'library').map(s => s.id), C.ids);
+    assert.deepStrictEqual(C.arrange(states, undefined).map(s => s.id), C.ids);
+    const bySiyoum = C.arrange(states, 'siyoum');
+    assert.deepStrictEqual(bySiyoum.map(s => s.id), ['rambam3', 'tehilim', 'daf', 'mishna', 'houmach', 'tanya', 'rambam1']);
+    assert.deepStrictEqual(bySiyoum.map(s => s.id), C.upcoming(TODAY).map(s => s.id));
+    // Deux siyoumim le même jour : l'ordre de la Bibliothèque départage (ici deux états de même échéance).
+    const tie = [Object.assign({}, states[4], { daysLeft: 5 }), Object.assign({}, states[0], { daysLeft: 5 })];
+    assert.deepStrictEqual(C.arrange(tie, 'siyoum').map(s => s.id), ['houmach', 'rambam1']);
+    // La liste d'origine n'est pas modifiée.
+    assert.deepStrictEqual(states.map(s => s.id), C.ids);
+});
+
+test('La hauteur des reliures suit le volume du texte : le Talmud au-dessus de la Michna, les deux Rambam à la même hauteur', () => {
+    const h = id => C.heightFraction(id);
+    assert.ok(h('daf') > h('mishna'));
+    assert.ok(h('daf') > h('rambam1'));
+    assert.ok(h('rambam1') > h('mishna'));
+    assert.ok(h('mishna') > h('houmach'));
+    assert.ok(h('houmach') > h('tehilim'));
+    assert.strictEqual(h('rambam1'), h('rambam3'));
+    assert.strictEqual(h('daf'), 1);
+    assert.strictEqual(h('tehilim'), 0);
+    C.ids.forEach(id => assert.ok(h(id) >= 0 && h(id) <= 1, id));
+    assert.strictEqual(h('inconnu'), 0);
 });
 
 test('Entrées invalides : null, jamais d\'exception', () => {

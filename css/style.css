@@ -19975,6 +19975,8 @@ button.cycle-row:focus-visible { outline: 2px solid var(--cycle, #8a6508); outli
 .progress-next.is-first.cycle-row { --cycle: #e8b931; }
 /* L'interrupteur « Cette année / Par livre » et les cartes « Par livre ». */
 .cycles-toggle { margin: 0 0 10px; }
+.cycles-order { margin: 0 0 10px; }
+.cycles-order .tool-tab { font-size: 13px; min-height: 36px; }
 .cycles-year { margin: 0 4px 10px; }
 .cycles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin-bottom: 10px; }
 .cycle-card { --cycle: #8a6508; display: flex; flex-direction: column; gap: 12px; width: 100%; font: inherit; color: var(--text-dark); text-align: start; }
@@ -19999,7 +20001,7 @@ button.cycle-card:focus-visible { outline: 2px solid var(--cycle); outline-offse
 /* L'étagère « Mes livres » : des reliures qui se remplissent du bas vers le haut ; les étiquettes sont sur la même grille de colonnes. */
 .cycle-shelf-box { padding: 14px 14px 12px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); }
 .cycle-shelf, .cycle-labels { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
-.cycle-shelf { align-items: end; height: 190px; padding: 0 4px; }
+.cycle-shelf { align-items: end; height: 220px; padding: 0 4px; }
 .cycle-book { --cycle: #8a6508; display: flex; justify-content: center; padding: 0; border: 0; background: none; font: inherit; color: inherit; }
 button.cycle-book { cursor: pointer; border-radius: 6px; -webkit-tap-highlight-color: transparent; transition: transform 0.15s ease; }
 button.cycle-book:hover .cycle-spine { transform: translateY(-3px); }
@@ -20026,6 +20028,11 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .cycle-book-label { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; min-width: 0; }
 .cycle-book-name { font-size: 11px; font-weight: 700; line-height: 1.2; overflow-wrap: normal; }
 @media (max-width: 480px) { .cycle-shelf-box { padding: 12px 8px 10px; } .cycle-book-name, .cycle-book-days { font-size: 9.5px; } .cycle-book-name { letter-spacing: -0.2px; } .cycle-shelf, .cycle-labels { gap: 3px; padding: 0; } }
+.cycle-today-line { font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--text-dark); }
+.cycle-today-line[hidden], .cycle-book-today[hidden] { display: none; }
+.progress-next.is-first .cycle-today-line { color: #fff; }
+.cycle-book-today { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 4px; font-size: 11px; line-height: 1.25; color: var(--text-dark); font-weight: 700; }
+@media (max-width: 640px) { .cycle-book-today { display: none; } }
 .cycle-book-days { font-size: 11px; color: var(--muted-text); font-variant-numeric: tabular-nums; }
 .progress-empty { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .progress-empty p { margin: 0; line-height: 1.45; }

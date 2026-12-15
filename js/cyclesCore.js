@@ -68,8 +68,8 @@
     ];
 
     // L'ordre d'affichage (l'étagère, les cartes « par livre ») : toujours le même, pour que chaque livre garde sa place ; c'est celui de la Bibliothèque, du Tanakh au Tanya
-    // (Torah, Téhilim, Michna, Talmud, Michné Torah, Tanya), les deux parcours du Rambam côte à côte. Seuls les prochains siyoumim (`upcoming`) sont classés par date.
-    var ORDER = ['houmach', 'tehilim', 'mishna', 'daf', 'rambam3', 'rambam1', 'tanya'];
+    // (Torah, Téhilim, Michna, Talmud, Michné Torah, Tanya), les deux parcours du Rambam côte à côte (le plus lent, 1 chapitre, d'abord). Seuls les prochains siyoumim (`upcoming`) sont classés par date.
+    var ORDER = ['houmach', 'tehilim', 'mishna', 'daf', 'rambam1', 'rambam3', 'tanya'];
     DEFS.sort(function (a, b) { return ORDER.indexOf(a.id) - ORDER.indexOf(b.id); });
 
     // La paracha de la semaine (Chabbat à partir du jour) et ce qu'il reste à lire : { parasha : [indices dans parashot.json] | null, left : nombre de parachiot après celle-ci }.
@@ -82,6 +82,29 @@
             if (p) return { parasha: p, left: Math.max(0, PARASHOT - (p[p.length - 1] + 1)) };
         }
         return { parasha: null, left: null };
+    }
+
+    // Le volume du texte de chaque cycle, en mots hébreux ou araméens de nos données, sans commentaire ni traduction (mesuré le 15 décembre 2026 par scripts/count_cycles_words.js).
+    // Les deux parcours du Rambam lisent le même texte : un seul chiffre.
+    var VOLUME = { houmach: 80673, tehilim: 19591, mishna: 192537, daf: 1855434, rambam: 784236, tanya: 76214 };
+    function volume(id) { return VOLUME[id === 'rambam1' || id === 'rambam3' ? 'rambam' : id] || 0; }
+
+    // La hauteur d'une reliure, de 0 (le plus petit texte) à 1 (le plus volumineux) : à l'échelle des logarithmes, car le Talmud est 95 fois plus long que les Téhilim
+    // et paraîtrait sinon énorme à côté d'eux. Les deux parcours du Rambam ont la même hauteur.
+    function heightFraction(id) {
+        var all = Object.keys(VOLUME).map(function (k) { return VOLUME[k]; });
+        var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all), v = volume(id);
+        if (!(v > 0) || hi <= lo) return 0;
+        return Math.log(v / lo) / Math.log(hi / lo);
+    }
+
+    // Les cycles dans l'ordre demandé : 'library' (l'ordre d'affichage fixe, ORDER) ou 'siyoum' (le prochain à finir d'abord ; à égalité : l'ordre fixe).
+    function arrange(states, mode) {
+        var rank = function (s) { return ORDER.indexOf(s.id); };
+        return states.slice().sort(function (a, b) {
+            if (mode === 'siyoum' && a.daysLeft !== b.daysLeft) return a.daysLeft - b.daysLeft;
+            return rank(a) - rank(b);
+        });
     }
 
     function find(id) { return DEFS.filter(function (d) { return d.id === id; })[0] || null; }
@@ -120,5 +143,5 @@
             .map(function (x) { return x.s; });
     }
 
-    return { state: state, all: all, upcoming: upcoming, ids: DEFS.map(function (d) { return d.id; }), PARASHOT: PARASHOT, RAMBAM_ANCHOR: RAMBAM_ANCHOR };
+    return { state: state, all: all, upcoming: upcoming, arrange: arrange, volume: volume, heightFraction: heightFraction, VOLUME: VOLUME, ids: DEFS.map(function (d) { return d.id; }), PARASHOT: PARASHOT, RAMBAM_ANCHOR: RAMBAM_ANCHOR };
 }));
