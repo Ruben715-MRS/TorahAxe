@@ -131,17 +131,114 @@ function cyclesShelf(list, fixed, israel) {
     return box;
 }
 
-// Ajoute la section au `body` de l'écran de progression.
+// --- « Cette année » / « Par livre » --------------------------------------------------------------------------------------------------------------
+let cyclesView = 'year';   // 'year' (l'étagère et les prochains siyoumim) ou 'books' (une carte par livre) ; gardé le temps de la session
+
+function cyclesToggle(redraw) {
+    const tabs = pEl('div', 'tool-tabs progress-tabs cycles-toggle');
+    tabs.dataset.n = '2';
+    tabs.setAttribute('role', 'group');
+    tabs.setAttribute('aria-label', t('cycles.view_aria'));
+    [['year', 'cycles.view_year'], ['books', 'cycles.view_books']].forEach(([id, key]) => {
+        const b = pEl('button', 'tool-tab', t(key));
+        b.type = 'button';
+        b.setAttribute('aria-pressed', cyclesView === id ? 'true' : 'false');
+        b.onclick = () => { if (cyclesView !== id) { cyclesView = id; redraw(); } };
+        tabs.appendChild(b);
+    });
+    return tabs;
+}
+
+// « Année 5787 · il reste 291 jours jusqu'à Roch Hachana 5788 » : le calendrier seul, rien de personnel.
+function cyclesYearLine(fixed) {
+    const year = HebrewCalendarCore.hebrewFromFixed(fixed).year;
+    const n = CalendarYearCore.hebrewNewYear(year + 1) - fixed;
+    return pEl('p', 'tool-small cycles-year', t('cycles.year_line', { year: year, n: n, unit: t(n === 1 ? 'cycles.days_one' : 'cycles.days_many'), next: year + 1 }));
+}
+
+// Où l'on en est dans le cycle : le daf, les michnayot, ce qui reste de parachiot ; sinon le jour du cycle.
+function cyclesPosition(s, fixed) {
+    if (s.id === 'daf') { const d = ZmanimCore.dafYomi(fixed); if (d) return d.masechet + ' ' + d.daf; }
+    if (s.id === 'mishna') { const m = MishnaYomiCore.forFixed(fixed); if (m) return MishnaYomiCore.label(m); }
+    if (s.id === 'houmach' && s.extra && s.extra.parasha) return t('cycles.position_parasha', { n: s.extra.parasha[s.extra.parasha.length - 1] + 1, total: CyclesCore.PARASHOT });
+    return t('cycles.position_day', { day: s.day, length: s.length });
+}
+
+function cyclesStat(value, label) {
+    const cell = pEl('span', 'cycles-stat');
+    cell.appendChild(pEl('strong', '', value));
+    cell.appendChild(pEl('span', 'tool-small', label));
+    return cell;
+}
+
+// Une carte par livre : la position, la barre, et trois chiffres. Elle ouvre le livre, comme la reliure.
+function cyclesBookCard(s, fixed, israel) {
+    const open = cyclesOpener(s, fixed, israel);
+    const card = pEl(open ? 'button' : 'div', 'progress-card cycle-card');
+    card.dataset.cycle = s.id;
+    if (open) { card.type = 'button'; card.onclick = open; }
+    const name = t('cycles.' + s.id);
+    const head = pEl('span', 'cycle-card-head');
+    head.appendChild(pEl('span', 'cycle-chip'));
+    const title = pEl('span', 'cycle-card-title');
+    const row = pEl('span', 'progress-next-head');
+    row.appendChild(pEl('strong', '', name));
+    const he = pEl('span', 'he', t('cycles.' + s.id + '_he'));
+    he.lang = 'he'; he.dir = 'rtl';
+    row.appendChild(he);
+    title.appendChild(row);
+    title.appendChild(pEl('span', 'tool-small', cyclesPosition(s, fixed)));
+    title.appendChild(pEl('span', 'tool-small', cyclesEndText(s)));
+    head.appendChild(title);
+    card.appendChild(head);
+    const bar = pEl('span', 'lexgame-bar');
+    bar.setAttribute('role', 'progressbar');
+    bar.setAttribute('aria-valuemin', '0'); bar.setAttribute('aria-valuemax', '100'); bar.setAttribute('aria-valuenow', String(s.pct));
+    bar.setAttribute('aria-label', t('cycles.aria', { name: name, pct: s.pct }));
+    const fill = document.createElement('i');
+    fill.style.width = s.pct + '%';
+    bar.appendChild(fill);
+    card.appendChild(bar);
+    const stats = pEl('span', 'cycles-stats');
+    stats.appendChild(cyclesStat(String(s.day), t('cycles.stat_day')));
+    stats.appendChild(cyclesStat(s.pct + ' %', t('cycles.stat_pct')));
+    stats.appendChild(cyclesStat(s.daysLeft === 0 ? '0' : String(s.daysLeft), t(s.daysLeft === 0 ? 'cycles.stat_left_today' : (s.daysLeft === 1 ? 'cycles.stat_left_one' : 'cycles.stat_left'))));
+    card.appendChild(stats);
+    return card;
+}
+
+function cyclesBooks(list, fixed, israel) {
+    const byId = {};
+    list.forEach(s => { byId[s.id] = s; });
+    const grid = pEl('div', 'cycles-grid');
+    CyclesCore.ids.filter(id => byId[id]).forEach(id => grid.appendChild(cyclesBookCard(byId[id], fixed, israel)));
+    return grid;
+}
+
+function cyclesUpcoming(list) {
+    const box = pEl('div', 'progress-cycles');
+    box.appendChild(pEl('h2', 'home-section-title', t('cycles.title')));
+    box.appendChild(pEl('p', 'tool-small progress-cycles-intro', t('cycles.intro')));
+    list.forEach((s, i) => box.appendChild(cyclesRow(s, i === 0)));
+    return box;
+}
+
+// Ajoute la section au `body` de l'écran de progression : l'interrupteur, puis la vue choisie.
 function cyclesRender(body) {
     const fixed = typeof plansFixedToday === 'function' ? plansFixedToday() : null;
     if (!Number.isInteger(fixed) || typeof CyclesCore === 'undefined') return;
     const israel = typeof plansIsrael === 'function' ? plansIsrael() : false;
     const list = CyclesCore.upcoming(fixed, { israel: israel });
     if (!list.length) return;
-    body.appendChild(cyclesShelf(list, fixed, israel));
-    const box = pEl('div', 'progress-cycles');
-    box.appendChild(pEl('h2', 'home-section-title', t('cycles.title')));
-    box.appendChild(pEl('p', 'tool-small progress-cycles-intro', t('cycles.intro')));
-    list.forEach((s, i) => box.appendChild(cyclesRow(s, i === 0)));
-    body.appendChild(box);
+    const root = pEl('div', 'cycles-root');
+    body.appendChild(root);
+    const draw = () => {
+        toolClear(root);
+        root.appendChild(cyclesToggle(draw));
+        if (cyclesView === 'books') { root.appendChild(cyclesBooks(list, fixed, israel)); return; }
+        root.appendChild(cyclesYearLine(fixed));
+        root.appendChild(cyclesShelf(list, fixed, israel));
+        root.appendChild(cyclesUpcoming(list));
+    };
+    draw();
 }

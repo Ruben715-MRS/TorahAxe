@@ -19971,6 +19971,29 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .cycle-count strong { font-size: 26px; font-variant-numeric: tabular-nums; }
 .cycle-count .cycle-today { font-size: 15px; }
 .progress-next.is-first.cycle-row { --cycle: #e8b931; }
+/* L'interrupteur « Cette année / Par livre » et les cartes « Par livre ». */
+.cycles-toggle { margin: 0 0 10px; }
+.cycles-year { margin: 0 4px 10px; }
+.cycles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin-bottom: 10px; }
+.cycle-card { --cycle: #8a6508; display: flex; flex-direction: column; gap: 12px; width: 100%; font: inherit; color: var(--text-dark); text-align: start; }
+button.cycle-card { cursor: pointer; }
+button.cycle-card:focus-visible { outline: 2px solid var(--cycle); outline-offset: 2px; }
+.cycle-card[data-cycle="rambam3"] { --cycle: #6b4a22; }
+.cycle-card[data-cycle="rambam1"] { --cycle: #9a7340; }
+.cycle-card[data-cycle="tehilim"] { --cycle: #8a2f3b; }
+.cycle-card[data-cycle="houmach"] { --cycle: #1f3a78; }
+.cycle-card[data-cycle="tanya"] { --cycle: #2f6b4f; }
+.cycle-card[data-cycle="daf"] { --cycle: #5a3f86; }
+.cycle-card[data-cycle="mishna"] { --cycle: #7b5aa6; }
+.cycle-card .lexgame-bar { display: block; }
+.cycle-card .lexgame-bar i { background: var(--cycle); }
+.cycle-card-head { display: flex; gap: 12px; align-items: stretch; }
+.cycle-card-title { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.cycle-card-title .progress-next-head strong { font-size: 16px; }
+.cycles-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.cycles-stat { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.cycles-stat strong { font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.cycles-stat .tool-small { font-size: 12px; line-height: 1.25; }
 /* L'étagère « Mes livres » : des reliures qui se remplissent du bas vers le haut ; les étiquettes sont sur la même grille de colonnes. */
 .cycle-shelf-box { padding: 14px 14px 12px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); }
 .cycle-shelf, .cycle-labels { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
