@@ -45,6 +45,7 @@ const HOME_ENTRIES = {
     plans: { he: 'סדר לימוד', fr: 'Mes plans d\'étude', desc: 'Un livre en un an, un traité en un mois : choisissez un texte, votre rythme et vos jours d\'étude', kw: 'plan plans étude quotidien chaque jour siyoum rythme programme calendrier d étude', ex: { kind: 'bars', q: 'À votre rythme' }, exLive: () => homePlansCaption(), run: () => sefOpenShelf('plans', 'screen-main') },
     tanyaToday: { he: 'תניא יומי', fr: 'Tanya du jour', desc: 'La leçon quotidienne du Tanya, selon le cycle annuel \'Habad', kw: 'tanya yomi leçon du jour habad chabad loubavitch hitvaadout quotidien', ex: { kind: 'word', he: 'תַּנְיָא', q: 'La leçon d\'aujourd\'hui' }, run: () => sefOpenTanya('screen-main') },
     library: { he: 'מחברים', fr: 'Auteurs et œuvres', desc: 'Qui a écrit quoi, quand et où : Michna, Talmud, Midrach, Kabbale', kw: 'livres auteurs œuvres oeuvres qui a écrit dates talmud midrach bibliothèque juive', ex: { kind: 'art', art: 'spines', q: 'Auteurs et livres' }, run: homeTool('library') },
+    metiers: { he: 'אומנות', fr: 'Torah et métier', desc: 'Bergers, médecins, scribes, marchands, hommes et femmes : de quoi vivaient nos maîtres, de la Bible à nos jours', kw: 'métier métiers travail profession gagne-pain parnassa berger médecin scribe marchand artisan banquier couturière rachi hillel rambam moïse jacob rachel ruth rabbi akiva femmes derekh eretz', ex: { kind: 'chain', items: ['Hillel', 'Journalier', 'Yoma 35b'] }, run: homeTool('metiers') },
     kevarim: { he: 'קברים', fr: 'Tombeaux', desc: 'Les kevarim et hilloulot de 250 grands maîtres, sur un planisphère', kw: 'tombeau tombe kever kevarim hilloula tsadik tsadikim carte pèlerinage cimetière', ex: { kind: 'art', art: 'world', q: '250 maîtres' }, run: homeTool('kevarim') },
     letters: { he: 'אלף־בית', fr: 'Lire l\'hébreu', desc: 'Apprendre à lire pas à pas : l\'alphabet, les lettres qui se ressemblent, les voyelles, les premiers mots, l\'écriture Rachi', kw: 'rachi rashi écriture alphabet voyelles nekoudot nikoud kamats patah syllabes mots lettres alef bet lire lecture hébreu apprendre débutant néophyte débuter transcription prononciation lettres finales rachi écriture', ex: { kind: 'word', he: 'א ב ג', q: 'Alef, bet, guimel…' }, run: homeTool('letters') },
     lexicon: { he: 'עברית', fr: 'Hébreu', desc: '3 000 mots de la Bible, dans les deux sens, avec leur racine', kw: 'dictionnaire français hébreu vocabulaire racine', ex: { kind: 'word', he: 'מֶלֶךְ', q: 'roi · racine מ־ל־ך' }, run: homeTool('lexicon') },
@@ -105,7 +106,7 @@ const HOME_LAYOUT = {
     ],
     explorer: [
         { banner: 'season' },
-        { id: 'sages', title: 'Maîtres et lignées', as: 'games', ids: ['genealogy', 'transmission', 'hassidout', 'kevarim'] },
+        { id: 'sages', title: 'Maîtres et lignées', as: 'games', ids: ['genealogy', 'transmission', 'hassidout', 'kevarim', 'metiers'] },
         { id: 'geographie', title: 'Lieux et temps', as: 'games', ids: ['chronologie', 'biblical', 'mishkan', 'hebrewCalendar'] },
         { id: 'halakha', title: 'Lois et pratique', as: 'mini', ids: ['korbanot', 'tsaraat', 'statuts', 'foodlaws', 'benedictions', 'periods', 'specialReadings', 'measures', 'kotel', 'personalDates'] },
         { promo: 'tools' }

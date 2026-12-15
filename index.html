@@ -653,6 +653,23 @@
         </div>
     </div>
 
+<div id="screen-tool-metiers" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('metiers')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tools.metiers_title">Torah et métier</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.metiers_intro">De quoi vivaient nos maîtres ? Bergers, médecins, scribes, marchands, hommes et femmes, de la Bible à nos jours : leur métier, leur source, et ce qu'il éclaire de leur enseignement.</p>
+        <div class="tool-panel">
+            <div class="tool-field">
+                <label for="tool-metiers-input" data-i18n="tools.metiers_label">Un nom, un métier, un lieu</label>
+                <input type="search" id="tool-metiers-input" class="tool-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Berger, médecin, Rachi, Troyes, הלל…" data-i18n-attr="placeholder:tools.metiers_placeholder" oninput="toolMetiersUpdate()">
+            </div>
+            <div id="tool-metiers-tabs" role="group" aria-label="Classer les fiches" data-i18n-attr="aria-label:tools.metiers_tabs_aria"></div>
+            <select id="tool-metiers-cats" class="tool-input gemara-cats" aria-label="Filtrer par famille de métiers" data-i18n-attr="aria-label:tools.metiers_cats_aria" onchange="toolMetiersCat(this.value)"></select>
+            <p class="tool-msg" id="tool-metiers-msg" role="status"></p>
+            <div class="mt-list" id="tool-metiers-list"></div>
+            <p class="tool-small" data-i18n="tools.metiers_caveat">Des histoires courtes, d'après les versets, le Talmud et l'histoire. Ce que la tradition seule rapporte est signalé comme tel.</p>
+        </div>
+    </div>
+
 <div id="screen-tool-letters" class="list-screen hidden">
         <button class="back-btn" onclick="lettersBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="letters.title">Lire l'hébreu</h2>
@@ -1260,6 +1277,9 @@
     <script src="js/glossaryData.js"></script>
     <script src="js/glossaryCore.js"></script>
     <script src="js/app/glossary.js"></script>
+    <script src="js/metiersData.js"></script>
+    <script src="js/metiersCore.js"></script>
+    <script src="js/app/metiers.js"></script>
     <script src="js/gemaraData.js"></script>
     <script src="js/gemaraCore.js"></script>
     <script src="js/app/gemara.js"></script>
