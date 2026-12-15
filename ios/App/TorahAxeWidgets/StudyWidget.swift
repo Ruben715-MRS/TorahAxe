@@ -99,7 +99,7 @@ private struct StudyRow: View {
                     .frame(width: large ? 104 : 92, alignment: .leading)
                 Text(line.item.text)
                     .font(large ? .callout.weight(.semibold) : .caption.weight(.semibold))
-                    .lineLimit(large && !dense ? 2 : 1)
+                    .lineLimit(large && (!dense || line.id == "rambam") ? 2 : 1)   // le Rambam d'un jour à deux livres est long
                     .minimumScaleFactor(0.85)
                 Spacer(minLength: 0)
                 if let he = line.item.he {

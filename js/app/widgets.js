@@ -30,16 +30,19 @@ function widgetFetchJson(url) {
 }
 
 let widgetTanya = null;   // { daily, book } : la leçon quotidienne du Tanya (data/sefarim/tanya)
+let widgetRambam = null;  // { days, book } : les 3 chapitres du jour du Rambam (data/sefarim/rambam/daily3.json, scripts/build_rambam_daily.js)
 
 function widgetLoadData() {
     const jobs = [];
     if (typeof quoteLoad === 'function') jobs.push(quoteLoad());   // les citations (js/app/quote.js) pour le widget « Citation du jour »
     if (!widgetParashot) jobs.push(widgetFetchJson('data/torah/parashot.json').then(d => { widgetParashot = d && d.parashot ? d.parashot : null; }));
-    // La leçon du Tanya : son tableau des jours et la structure du livre (pour nommer la partie et le chapitre).
-    if (!widgetTanya) jobs.push(Promise.all([widgetFetchJson('data/sefarim/tanya/daily.json'), widgetFetchJson('data/sefarim/index.json')]).then(([daily, index]) => {
-        const books = index && Array.isArray(index.books) ? index.books : (Array.isArray(index) ? index : []);
-        const book = books.find(b => b && b.id === 'tanya');
-        widgetTanya = daily && book ? { daily: daily, book: book } : null;
+    // Le Tanya (la leçon du jour) et le Rambam (les 3 chapitres du jour) : leurs tableaux de jours et la structure des livres (pour nommer les parties).
+    if (!widgetTanya || !widgetRambam) jobs.push(Promise.all([widgetFetchJson('data/sefarim/tanya/daily.json'), widgetFetchJson('data/sefarim/rambam/daily3.json'), widgetFetchJson('data/sefarim/index.json')]).then(([tanyaDaily, rambamDaily, index]) => {
+        const books = index && Array.isArray(index.books) ? index.books : [];
+        const tanya = books.find(b => b && b.id === 'tanya');
+        const rambam = books.find(b => b && b.id === 'rambam');
+        widgetTanya = tanyaDaily && tanya ? { daily: tanyaDaily, book: tanya } : null;
+        widgetRambam = rambamDaily && Array.isArray(rambamDaily.days) && rambam ? { days: rambamDaily.days, book: rambam } : null;
     }));
     if (!widgetHaftarot) jobs.push(widgetFetchJson('data/torah/haftarot.json').then(d => { widgetHaftarot = d; }));
     // hilloulot.json (dates vérifiées), complété des maîtres du fichier des tombeaux qui ont un jour et un mois précis (js/kevarimCore.js).
@@ -139,6 +142,38 @@ function widgetHaftaraOf(civil, israel) {
     return refs && refs.length ? HaftarotCore.refsLabel(refs) : null;
 }
 
+// Le nom d'un livre du Rambam : son nom français, ou le mot entre parenthèses quand il y en a un (« Déot », « Techouva »), plus court. L'article est gardé : « Le vol », « Les rois et les guerres ».
+function widgetRambamName(part) {
+    const m = part.fr.match(/\(([^)]+)\)/);
+    return m ? m[1] : part.fr;
+}
+
+// Les 3 chapitres du jour : [{ part, name, from, to }] (les quatre premiers jours du cycle valent une partie entière : from et to nuls), ou null.
+function widgetRambamSegments(day) {
+    const segs = widgetRambam && widgetRambam.days[day - 1];
+    if (!segs || !segs.length) return null;
+    return segs.map(s => ({ part: s[0], name: widgetRambamName(widgetRambam.book.parts[s[0]]), from: s.length > 1 ? s[1] : null, to: s.length > 1 ? s[2] : null }));
+}
+
+// « Déot 1-2 » ; « Fondements de la Torah 10 · Déot 1-2 » quand le jour passe d'un livre au suivant.
+function widgetRambamLabel(segs) {
+    return segs.map(g => (g.from === null ? g.name : g.name + ' ' + (g.from === g.to ? g.from : g.from + '-' + g.to))).join(' · ');
+}
+
+// Les rangs (début, fin exclue) de ces chapitres dans le texte du Rambam de la Bibliothèque. Un chapitre que notre édition n'a pas (le 9ᵉ de « Hamets et matsa » : la Haggada) est ignoré.
+function widgetRambamRange(segs) {
+    const book = widgetRambam.book;
+    const first = segs[0], last = segs[segs.length - 1];
+    const sizes = k => book.parts[k].chapters;
+    const startOf = g => SefarimCore.rankOf(book, { part: g.part, chapter: g.from === null ? 0 : g.from - 1, para: 0 });
+    const endOf = g => {
+        const chs = sizes(g.part);
+        const to = g.to === null ? chs.length : Math.min(g.to, chs.length);
+        return SefarimCore.rankOf(book, { part: g.part, chapter: to - 1, para: 0 }) + chs[to - 1];
+    };
+    return { from: startOf(first), to: endOf(last) };
+}
+
 // Les études quotidiennes que le widget « Étude du jour » ajoute au Daf, aux Téhilim, à la Michna et à la mitsva : Rambam, Tanya, Houmach, 'Hafets 'Haïm.
 // Le Rambam : seule la place dans le cycle est connue (pas le détail des chapitres du jour). Le Tanya : la leçon du jour, nommée par sa partie et son chapitre.
 function widgetCyclesOf(fixed, israel) {
@@ -146,7 +181,10 @@ function widgetCyclesOf(fixed, israel) {
     const out = {};
     const opts = { israel: !!israel };
     const r = CyclesCore.state('rambam3', fixed, opts);
-    if (r) out.rambam = { text: t('widgets.rambam_text', { day: r.day, length: r.length }), sub: t('widgets.rambam_sub', { left: r.daysLeft }) };
+    if (r) {
+        const segs = widgetRambamSegments(r.day);
+        out.rambam = { text: segs ? widgetRambamLabel(segs) : t('widgets.rambam_text', { day: r.day, length: r.length }), sub: t('widgets.rambam_sub', { day: r.day, length: r.length, left: r.daysLeft }) };
+    }
     const ty = CyclesCore.state('tanya', fixed, opts);
     if (ty) {
         let text = t('widgets.tanya_day', { day: ty.day, length: ty.length });
@@ -264,7 +302,18 @@ const WIDGET_ROUTES = {
         if (!my) return false;
         michnaOpenAt(my.first.id, my.first.chapter, my.first.mishna, 'screen-main');
     },
-    rambam: () => { if (typeof sefOpenBook !== 'function') return false; sefOpenBook('rambam', 'screen-main'); },
+    rambam: () => {
+        if (typeof sefOpenBook !== 'function' || typeof sefOpenRange !== 'function') return false;
+        const day = widgetToday();
+        const r = day && typeof CyclesCore !== 'undefined' ? CyclesCore.state('rambam3', day.fixed, { israel: false }) : null;
+        // Les 3 chapitres du jour ; sans le tableau (fichier absent), le livre.
+        widgetLoadData().then(() => {
+            const segs = r ? widgetRambamSegments(r.day) : null;
+            if (!segs) { sefOpenBook('rambam', 'screen-main'); return; }
+            const range = widgetRambamRange(segs);
+            sefOpenRange('rambam', range.from, range.to, widgetRambamLabel(segs), null, 'screen-main');
+        });
+    },
     tanya: () => { if (typeof sefOpenTanyaToday !== 'function') return false; sefOpenTanyaToday(); },
     chemirat: () => openTool('chemirat', 'screen-main'),
     houmach: () => {
