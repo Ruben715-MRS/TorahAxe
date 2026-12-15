@@ -548,9 +548,9 @@
 .sd-aram-note { display: block; text-align: left; margin: 6px 0; }
 
 /* Le Chéma Israël : le verset en grand et en gras, chaque mot sur sa traduction (taille intermédiaire entre le texte et le titre de la Amida). */
-.sd-jx-big { justify-content: center; gap: 10px 14px; padding: 12px 0 10px; font-size: calc(var(--sd-size) * 1.45); }
+.sd-jx-big { flex-wrap: nowrap; justify-content: space-between; gap: 4px; padding: 12px 0 10px; font-size: min(calc(var(--sd-size) * 1.45), 5.9vw); }   /* le verset tient sur une seule ligne */
 .sd-jx-big::after { content: none; }
-.sd-jx-big .sd-jx-f { font-size: 12.5px; font-weight: 600; color: var(--text-dark); max-width: 8em; }
+.sd-jx-big .sd-jx-f { font-size: min(12.5px, 2.9vw); font-weight: 600; color: var(--text-dark); max-width: 7em; }
 .sd-jx-big .sd-jx-h { line-height: 1.5; }
 /* La boussole sous le titre de la Amida. */
 .sd-kotel-pill { display: flex; align-items: center; gap: 8px; margin: 0 auto 14px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--home-gold, #96621a); background: transparent; color: var(--text-dark); font-family: var(--font-main); font-size: 14px; font-weight: 700; cursor: pointer; }

@@ -26,7 +26,7 @@ let sdIndex = null;
 const sdCache = {};
 // v : version des réglages. En v2, la police par défaut passe de Noto Serif à Frank Ruhl Libre (la seule à avoir un vrai gras) ;
 // un « noto-serif » enregistré avant la v2 n'était que l'ancien défaut, pas un choix : il est remplacé.
-let sdPrefs = { v: 2, size: 2, niqqud: true, sounds: false, menora: true, all: false, fr: false, phon: false, font: 'frank', heRub: false, jx: true, jxChema: true, name: 'adonai', fab: true, hideOff: false, zim: 1, zimForm: 'a', zimWed: false, zimWho: {}, zimCohen: 'one', zimHost: 'm', alone: false, officiant: false, kmn: true, house: false, noTah: false, nameVerse: '' };
+let sdPrefs = { v: 2, size: 2, niqqud: true, sounds: false, menora: true, all: false, fr: false, phon: false, font: 'frank', heRub: false, jx: true, name: 'adonai', fab: true, hideOff: false, zim: 1, zimForm: 'a', zimWed: false, zimWho: {}, zimCohen: 'one', zimHost: 'm', alone: false, officiant: false, kmn: true, house: false, noTah: false, nameVerse: '' };
 // Polices livrées avec leurs vraies graisses (fonts.css) : le gras y est dessiné par la police, pas simulé par un contour.
 const SD_REAL_BOLD = ['frank'];
 let sdView = { mode: 'home', ids: [], title: '', rayon: null };   // rayon : { title, ids } du rayon d'entrée (onglets de « Vie » : 4, pas les 17 de son groupe du livre)
@@ -74,7 +74,6 @@ function sdLoadPrefs() {
         if (typeof p.phon === 'boolean') sdPrefs.phon = p.phon;
         if (typeof p.heRub === 'boolean') sdPrefs.heRub = p.heRub;
         if (typeof p.jx === 'boolean') sdPrefs.jx = p.jx;
-        if (typeof p.jxChema === 'boolean') sdPrefs.jxChema = p.jxChema;
         if (typeof p.fab === 'boolean') sdPrefs.fab = p.fab;
         if (typeof p.hideOff === 'boolean') sdPrefs.hideOff = p.hideOff;
         if (sdPrefs.all && sdPrefs.hideOff) sdPrefs.hideOff = false;      // les deux étaient enregistrés : « Tout afficher » l'emportait déjà
@@ -1903,12 +1902,9 @@ function sdOpenDisplay() {
         const ph = sdSwitch('Phonétique française (lecture des mots hébreux)', sdPrefs.phon, (on) => { sdPrefs.phon = on; sdSavePrefs(); sdRerender(); });
         ph.querySelector('button').id = 'sd-phon';
         body.appendChild(ph);
-        const jx = sdSwitch('Mot à mot (début de la Amida)', sdPrefs.jx, (on) => { sdPrefs.jx = on; sdSavePrefs(); sdRerender(); });
+        const jx = sdSwitch('Mot à mot (Chéma Israël, Vé\'ahavta et début de la Amida)', sdPrefs.jx, (on) => { sdPrefs.jx = on; sdSavePrefs(); sdRerender(); });
         jx.querySelector('button').id = 'sd-jx';
         body.appendChild(jx);
-        const jxc = sdSwitch('Mot à mot (Chéma Israël et Vé\'ahavta)', sdPrefs.jxChema, (on) => { sdPrefs.jxChema = on; sdSavePrefs(); sdRerender(); });
-        jxc.querySelector('button').id = 'sd-jx-chema';
-        body.appendChild(jxc);
         const nm = sdSwitch('Nom divin écrit יְהֹוָה avec « אדני »', sdPrefs.name !== 'source', (on) => { sdPrefs.name = on ? 'adonai' : 'source'; sdSavePrefs(); sdRerender(); });
         nm.querySelector('button').id = 'sd-name';
         body.appendChild(nm);
@@ -4378,7 +4374,7 @@ function sdRenderSection(section) {
             Array.prototype.slice.call(el.querySelectorAll('.sd-seg')).forEach(sdJuxta);
         }
         // Le Chéma : le verset « Chéma Israël » en grand et en gras, et le premier paragraphe (Vé'ahavta), chaque mot sur sa traduction.
-        if (chemaSection && sdPrefs.jxChema && /^(שמע ישראל יהוה אלהינו יהוה אחד|ואהבת את יהוה אלהיך)/.test(bares[i])) {
+        if (chemaSection && sdPrefs.jx && /^(שמע ישראל יהוה אלהינו יהוה אחד|ואהבת את יהוה אלהיך)/.test(bares[i])) {
             const verse = /^שמע ישראל/.test(bares[i]);
             if (el.matches('.sd-seg')) { const holder = sdEl('div', 'sd-segbox'); holder.appendChild(el); el = holder; }
             Array.prototype.slice.call(el.querySelectorAll('.sd-seg')).forEach(q => sdJuxta(q, verse));
