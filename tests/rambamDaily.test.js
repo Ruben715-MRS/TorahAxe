@@ -6,9 +6,8 @@ const daily = require('../data/sefarim/rambam/daily3.json');
 const index = require('../data/sefarim/index.json');
 const book = index.books.find(b => b.id === 'rambam');
 const parts = book.parts;
-// Le calendrier compte 9 chapitres à « Hamets et matsa » (le 9ᵉ : la Haggada, absente de notre édition qui s'arrête au 8ᵉ).
-const CAL = { 20: 9 };
-const chapters = k => CAL[k] || parts[k].chapters.length;
+// « Hamets et matsa » a 9 chapitres : le 9ᵉ (la Haggada, de Wikisource) est dans notre texte, comme dans le calendrier.
+const chapters = k => parts[k].chapters.length;
 
 test('le Rambam du jour : 339 jours, chaque jour dans un livre existant', () => {
     assert.strictEqual(daily.v, 1);
@@ -30,6 +29,17 @@ test('le Rambam du jour : les chapitres se suivent sans trou ni reprise, du jour
     // Le dernier chapitre est le dernier du dernier livre.
     const last = daily.days[338][0];
     assert.deepStrictEqual(last, [parts.length - 1, 10, 12]);
+});
+
+test('Hamets et matsa : le 9ᵉ chapitre (la Haggada) est dans le texte', () => {
+    assert.strictEqual(parts[20].he, 'הלכות חמץ ומצה');
+    assert.strictEqual(parts[20].chapters.length, 9);
+    const text = require('../data/sefarim/rambam/p21.json');
+    assert.strictEqual(text.chapters.length, 9);
+    assert.strictEqual(text.chapters[8].length, parts[20].chapters[8]);
+    assert.ok(text.chapters[8][0].startsWith('נוסח ההגדה'));
+    const day = daily.days.find(segs => segs.some(s => s[0] === 20 && s[2] === 9));   // le jour « 8-9 » du calendrier
+    assert.ok(day);
 });
 
 test('le Rambam du jour : jours repères (Sefaria et Hebcal, cycle de Chabad)', () => {

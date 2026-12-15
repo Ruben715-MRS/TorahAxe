@@ -22,11 +22,7 @@ const root = path.join(__dirname, '..');
 const index = JSON.parse(fs.readFileSync(path.join(root, 'data/sefarim/index.json'), 'utf8'));
 const book = index.books.find(b => b.id === 'rambam');
 const parts = book.parts;
-// Les chapitres du calendrier qui dépassent notre texte : « Hamets et matsa » en compte 9 dans le calendrier (Sefaria et Hebcal), dont le 9ᵉ est le texte de la Haggada
-// selon l'usage d'Israël (une annexe de Wikisource) ; notre édition (Torat Emet) s'arrête au chapitre 8. Le calendrier est gardé tel quel : l'ouverture du texte (js/app/widgets.js)
-// s'arrête au dernier chapitre que nous avons.
-const CALENDAR_CHAPTERS = { 20: 9 };
-const chaptersOf = k => CALENDAR_CHAPTERS[k] || parts[k].chapters.length;
+const chaptersOf = k => parts[k].chapters.length;   // « Hamets et matsa » a 9 chapitres : le 9ᵉ (la Haggada) est celui de Wikisource, voir MT_EXTRA_CHAPTERS dans scripts/build_sefarim.js
 const byName = {};
 parts.forEach((p, k) => { byName[p.he] = k; });
 
