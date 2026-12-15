@@ -325,7 +325,7 @@ struct TodayEntry: TimelineEntry {
             TodayFile.Zman(key: key, label: label, short: short, at: (base + minutes * 60) * 1000, time: time, day: "2026-11-19")
         }
         let all = [
-            zman("alot", "Aube", "Aube", -560, "06:08"), zman("netz", "Lever", "Lever", -471, "07:37"),
+            zman("alot", "Aube", "Aube", -560, "06:08"), zman("misheyakir", "Talit & Téfilines", "Talit", -520, "06:48"), zman("netz", "Lever", "Lever", -471, "07:37"),
             zman("shemaGra", "Fin du Chéma", "Chéma", -328, "10:00"), zman("tefilaGra", "Fin de la Téfila", "Téfila", -281, "10:47"),
             zman("chatzot", "Midi solaire", "Midi", -184, "12:24"), zman("minchaGedola", "Minha Guédola", "Minha", -154, "12:54"),
             zman("plag", "Plag haMinha", "Plag", -47, "16:11"), zman("shkia", "Coucher", "Couch.", 12, "17:10"),

@@ -42,6 +42,7 @@
     // petit rond de l'écran verrouillé.
     var ZMANIM = [
         { key: 'alot', label: 'Aube', short: 'Aube' },
+        { key: 'misheyakir', label: 'Talit & Téfilines', short: 'Talit' },   // début de l'heure où l'on met le talit et les téfilines
         { key: 'netz', label: 'Lever', short: 'Lever' },
         { key: 'shemaGra', label: 'Fin du Chéma', short: 'Chéma' },
         { key: 'tefilaGra', label: 'Fin de la Téfila', short: 'Téfila' },

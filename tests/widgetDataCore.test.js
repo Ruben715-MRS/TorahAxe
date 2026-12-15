@@ -12,6 +12,9 @@ test('les horaires de Marseille, le 19 novembre 2026, arrondis comme dans l\'app
     const times = r.zmanim.filter(z => Z.civilDateOf('Europe/Paris', z.at).day === 19).map(z => z.key + ' ' + z.time);
     assert.ok(times.includes('alot 06:08'));
     assert.ok(times.includes('netz 07:37'));
+    const mis = r.zmanim.find(z => z.key === 'misheyakir' && Z.civilDateOf('Europe/Paris', z.at).day === 19);
+    assert.ok(mis && mis.label === 'Talit & Téfilines', 'Talit & Téfilines figure dans la liste');
+    assert.ok(mis.at > r.zmanim.find(z => z.key === 'alot').at && mis.at < r.zmanim.find(z => z.key === 'netz').at);
     assert.ok(times.includes('tzeit 17:49'));
     // le minuit halakhique tombe après minuit civil : il appartient à la liste, trié à sa place
     assert.ok(r.zmanim.some(z => z.key === 'chatzotLayla' && z.time === '00:24'));
