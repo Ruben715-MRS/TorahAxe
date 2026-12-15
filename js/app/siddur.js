@@ -26,7 +26,7 @@ let sdIndex = null;
 const sdCache = {};
 // v : version des réglages. En v2, la police par défaut passe de Noto Serif à Frank Ruhl Libre (la seule à avoir un vrai gras) ;
 // un « noto-serif » enregistré avant la v2 n'était que l'ancien défaut, pas un choix : il est remplacé.
-let sdPrefs = { v: 2, size: 2, niqqud: true, sounds: false, menora: true, all: false, fr: false, phon: false, font: 'frank', heRub: false, jx: true, name: 'adonai', fab: true, hideOff: false, zim: 1, zimForm: 'a', zimWed: false, zimWho: {}, zimCohen: 'one', zimHost: 'm', alone: false, officiant: false, kmn: true, house: false, noTah: false, nameVerse: '' };
+let sdPrefs = { v: 2, size: 2, niqqud: true, sounds: false, menora: true, all: false, fr: false, phon: false, font: 'frank', heRub: false, jx: true, jxChema: true, name: 'adonai', fab: true, hideOff: false, zim: 1, zimForm: 'a', zimWed: false, zimWho: {}, zimCohen: 'one', zimHost: 'm', alone: false, officiant: false, kmn: true, house: false, noTah: false, nameVerse: '' };
 // Polices livrées avec leurs vraies graisses (fonts.css) : le gras y est dessiné par la police, pas simulé par un contour.
 const SD_REAL_BOLD = ['frank'];
 let sdView = { mode: 'home', ids: [], title: '', rayon: null };   // rayon : { title, ids } du rayon d'entrée (onglets de « Vie » : 4, pas les 17 de son groupe du livre)
@@ -74,6 +74,7 @@ function sdLoadPrefs() {
         if (typeof p.phon === 'boolean') sdPrefs.phon = p.phon;
         if (typeof p.heRub === 'boolean') sdPrefs.heRub = p.heRub;
         if (typeof p.jx === 'boolean') sdPrefs.jx = p.jx;
+        if (typeof p.jxChema === 'boolean') sdPrefs.jxChema = p.jxChema;
         if (typeof p.fab === 'boolean') sdPrefs.fab = p.fab;
         if (typeof p.hideOff === 'boolean') sdPrefs.hideOff = p.hideOff;
         if (sdPrefs.all && sdPrefs.hideOff) sdPrefs.hideOff = false;      // les deux étaient enregistrés : « Tout afficher » l'emportait déjà
@@ -1905,6 +1906,9 @@ function sdOpenDisplay() {
         const jx = sdSwitch('Mot à mot (début de la Amida)', sdPrefs.jx, (on) => { sdPrefs.jx = on; sdSavePrefs(); sdRerender(); });
         jx.querySelector('button').id = 'sd-jx';
         body.appendChild(jx);
+        const jxc = sdSwitch('Mot à mot (Chéma Israël et Vé\'ahavta)', sdPrefs.jxChema, (on) => { sdPrefs.jxChema = on; sdSavePrefs(); sdRerender(); });
+        jxc.querySelector('button').id = 'sd-jx-chema';
+        body.appendChild(jxc);
         const nm = sdSwitch('Nom divin écrit יְהֹוָה avec « אדני »', sdPrefs.name !== 'source', (on) => { sdPrefs.name = on ? 'adonai' : 'source'; sdSavePrefs(); sdRerender(); });
         nm.querySelector('button').id = 'sd-name';
         body.appendChild(nm);
@@ -3164,10 +3168,18 @@ const SD_GLOSS = {
     'לבני': 'aux enfants', 'בניהם': 'de leurs enfants', 'למען': 'en faveur', 'שמו': 'de Son Nom', 'באהבה': 'avec amour',
     'מלך': 'Roi', 'עוזר': 'qui aide', 'ומושיע': 'et sauve', 'ומגן': 'et protège', 'מגן': 'bouclier',
     'זכרנו': 'souviens-Toi de nous', 'לחיים': 'pour la vie', 'חפץ': 'qui désire', 'בחיים': 'la vie', 'כתבנו': 'inscris-nous', 'בספר': 'dans le livre',
-    'חיים': 'de vie', 'למענך': 'pour Toi', 'אלהים': 'D.'
+    'חיים': 'de vie', 'למענך': 'pour Toi', 'אלהים': 'D.',
+    // Le Chéma et le premier paragraphe (Vé'ahavta). Les formes soudées par le maqaf (בכל־לבבך) sont lues d'un bloc.
+    'שמע': 'Écoute', 'ישראל': 'Israël', 'אחד': 'Un',
+    'ואהבת': 'et tu aimeras', 'את': '', 'אלהיך': 'ton D.', 'בכל': 'de tout', 'לבבך': 'ton cœur', 'ובכל': 'et de tout', 'נפשך': 'ton âme', 'מאדך': 'ta force',
+    'בכללבבך': 'de tout ton cœur', 'ובכלנפשך': 'et de toute ton âme', 'ובכלמאדך': 'et de toute ta force', 'עללבבך': 'sur ton cœur',
+    'והיו': 'et seront', 'הדברים': 'les paroles', 'האלה': 'ces', 'אשר': 'que', 'אנכי': 'moi', 'מצוך': 'je te commande', 'היום': 'aujourd\'hui', 'על': 'sur',
+    'ושננתם': 'et tu les répéteras', 'לבניך': 'à tes enfants', 'ודברת': 'et tu en parleras', 'בם': 'd\'elles', 'בשבתך': 'quand tu es assis', 'בביתך': 'dans ta maison',
+    'ובלכתך': 'et en marchant', 'בדרך': 'en chemin', 'ובשכבך': 'et en te couchant', 'ובקומך': 'et en te levant', 'וקשרתם': 'et tu les attacheras', 'לאות': 'en signe',
+    'ידך': 'ta main', 'לטטפת': 'en fronteau', 'בין': 'entre', 'עיניך': 'tes yeux', 'וכתבתם': 'et tu les écriras', 'מזוזת': 'sur les poteaux', 'ובשעריך': 'et sur tes portes'
 };
 function sdGloss(word) { return SD_GLOSS[SiddurCore.stripNiqqud(word).replace(/[^א-ת]/g, '')] || ''; }
-function sdJuxta(p) {
+function sdJuxta(p, big) {
     const tokens = [];
     let bow = null;
     (function walk(parent, bold) {
@@ -3178,15 +3190,15 @@ function sdJuxta(p) {
                     // une ponctuation seule (« , » après un mot en gras ou le Nom divin) se colle au mot d'avant
                     const prev = tokens[tokens.length - 1];
                     if (!/[\u05D0-\u05EA]/.test(w) && prev && !/^\s/.test(orig)) { (prev.tail = (prev.tail || '') + w); return; }
-                    tokens.push({ w, bold, bow }); bow = null;
+                    tokens.push({ w, bold: bold || !!big, bow }); bow = null;
                 });
             } else if (n.classList && n.classList.contains('sd-bow')) bow = n;
-            else if (n.classList && n.classList.contains('sd-name')) { tokens.push({ el: n, bold, bow, gloss: 'Éternel' }); bow = null; }
+            else if (n.classList && n.classList.contains('sd-name')) { tokens.push({ el: n, bold: bold || !!big, bow, gloss: 'Éternel' }); bow = null; }
             else if (n.tagName === 'STRONG') walk(n, true);
             else { tokens.push({ el: n, bold, bow, gloss: '' }); bow = null; }
         });
     })(p, false);
-    const box = sdEl('div', 'sd-jx');
+    const box = sdEl('div', big ? 'sd-jx sd-jx-big' : 'sd-jx');
     box.lang = 'he'; box.dir = 'rtl';
     tokens.forEach(tk => {
         const w = sdEl('span', 'sd-jx-w');
@@ -3980,6 +3992,17 @@ const SD_MC_DAYS = [
 ];
 
 // Le bandeau d'une section (voir SD_BANNERS).
+// Le bouton de la boussole du Kotel, sous le titre de la Amida. La boussole s'ouvre en plein écran ; « retour » ramène à la prière, à la même place.
+function sdKotelPill() {
+    const b = sdEl('button', 'sd-kotel-pill');
+    b.type = 'button';
+    b.id = 'sd-kotel-pill';
+    b.setAttribute('aria-label', 'Direction du Kotel : la boussole');
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>';
+    b.appendChild(sdEl('span', '', 'Direction de Jérusalem'));
+    b.onclick = () => openTool('kotel', 'screen-tool-siddur');
+    return b;
+}
 function sdBannerEl(b) {
     const box = sdEl('header', 'sd-banner');
     box.appendChild(sdEl('p', 'sd-banner-fr', b.fr));
@@ -4290,6 +4313,7 @@ function sdRenderSection(section) {
     if (section.id === 'birkhot-hachahar') section.segments.forEach((html, k) => { if (/^\s*יסמוך ברכת אלהי נצור/.test(SiddurCore.stripNiqqud(SiddurCore.plain(SiddurCore.parse(html))))) prof.hidden.add(k); });
     const trees = prof.segments.map(html => SiddurCore.analyseSegment(html, counter));
     const amida = sdIsAmida(section.id);
+    const chemaSection = /chema/.test(section.id);
     const bkList = sdBerakhotFor(section.id);           // les bénédictions à titrer (Amida, Birkat haMazon), ou null
     const bares = trees.map(sdBare);
     const tahan = SD_TAHANOUN_SECTION.test(section.id) && sdRite() === 'sefarade';
@@ -4353,7 +4377,19 @@ function sdRenderSection(section) {
             if (el.matches('.sd-seg')) { const holder = sdEl('div', 'sd-segbox'); holder.appendChild(el); el = holder; }
             Array.prototype.slice.call(el.querySelectorAll('.sd-seg')).forEach(sdJuxta);
         }
+        // Le Chéma : le verset « Chéma Israël » en grand et en gras, et le premier paragraphe (Vé'ahavta), chaque mot sur sa traduction.
+        if (chemaSection && sdPrefs.jxChema && /^(שמע ישראל יהוה אלהינו יהוה אחד|ואהבת את יהוה אלהיך)/.test(bares[i])) {
+            const verse = /^שמע ישראל/.test(bares[i]);
+            if (el.matches('.sd-seg')) { const holder = sdEl('div', 'sd-segbox'); holder.appendChild(el); el = holder; }
+            Array.prototype.slice.call(el.querySelectorAll('.sd-seg')).forEach(q => sdJuxta(q, verse));
+        }
         markSegment(el, i, section.segments[i]);
+        if (amida && i === 0 && el.matches && el.matches('h4.sd-title')) {      // le titre de la Amida : le bouton de la boussole juste dessous (c'est là qu'on a besoin de savoir où se tourner)
+            const wrap = document.createDocumentFragment();
+            wrap.appendChild(el);
+            wrap.appendChild(sdKotelPill());
+            return wrap;
+        }
         if (i === omerAt) el.classList.add('sd-omer-today');
         if (!sdPrefs.fr || !fr || el.classList.contains('sd-rub')) return el;
         // Un segment qui n'est qu'une variante repliée « pas aujourd'hui » (Pourim à Hanouka…) : sa traduction va dans le pli,
