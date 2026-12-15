@@ -60,14 +60,14 @@
             gen: 'jacob'
         },
         {
-            id: 'yossef', fr: 'Yossef (Joseph)', he: 'יוסף', cat: 'cour', job: 'Administrateur, vice-roi d’Égypte', era: 'bible', when: 'Égypte', type: 'verset',
+            id: 'yossef', fr: 'Yossef (Joseph)', he: 'יוסף', cat: 'cour', also: ['commerce'], job: 'Administrateur, vice-roi d’Égypte', era: 'bible', when: 'Égypte', type: 'verset',
             src: 'Genèse 41:37-57', open: { k: 'tanakh', file: 'genesis', fc: 40 },
             story: "Pharaon le place à la tête de sa maison et de toute l’Égypte. Pendant sept années d’abondance, Yossef fait stocker le blé dans les villes ; quand vient la famine, il ouvre les greniers et vend du grain à l’Égypte et aux pays voisins.",
             lesson: "La sagesse de Yossef n’est pas seulement d’interpréter les rêves : c’est de les transformer en plan. Prévoir, stocker, distribuer : le métier d’administrateur est un service du peuple.",
             gen: 'joseph'
         },
         {
-            id: 'moche', fr: 'Moché (Moïse)', he: 'משה', cat: 'terre', job: 'Berger', era: 'bible', when: 'Midian, chez Yitro', type: 'verset',
+            id: 'moche', fr: 'Moché (Moïse)', he: 'משה', cat: 'terre', also: ['cour', 'ecrit'], job: 'Berger', era: 'bible', when: 'Midian, chez Yitro', type: 'verset',
             src: 'Exode 3:1', open: { k: 'tanakh', file: 'exode', fc: 2 },
             story: "« Moïse faisait paître le troupeau de Yitro, son beau-père » : c’est en le menant au-delà du désert qu’il arrive à la montagne de Dieu et voit le buisson ardent. Selon le Midrach (Chemot Rabba 2:2), Dieu le choisit après l’avoir vu porter sur ses épaules un agneau épuisé qui s’était enfui.",
             lesson: "Le berger qui court après une bête égarée et la porte quand elle n’en peut plus apprend la patience et la compassion, ce dont aura besoin celui qui conduira un peuple dans le désert.",
@@ -81,35 +81,35 @@
             gen: 'betsalel'
         },
         {
-            id: 'david', fr: 'David', he: 'דוד', cat: 'terre', job: 'Berger et musicien', era: 'bible', when: 'Bethléem, puis Jérusalem', type: 'verset',
+            id: 'david', fr: 'David', he: 'דוד', cat: 'terre', also: ['cour', 'ecrit'], job: 'Berger et musicien', era: 'bible', when: 'Bethléem, puis Jérusalem', type: 'verset',
             src: '1 Samuel 16:11-13, 16:23', open: { k: 'tanakh', file: 'samuel', fc: 15 },
             story: "Le plus jeune fils de Yichaï est resté auprès du troupeau quand Samuel vient oindre un roi : on va le chercher, et c’est lui. Plus tard, quand Saül est tourmenté, David joue de la lyre et l’apaise.",
             lesson: "Le berger-musicien devient le roi des Psaumes : le pâturage et la lyre ont préparé le palais, et les Téhilim portent la trace des deux métiers.",
             gen: 'david'
         },
         {
-            id: 'elicha', fr: 'Élicha (Élisée)', he: 'אלישע', cat: 'terre', job: 'Laboureur', era: 'bible', when: 'Abel-Mehola', type: 'verset',
+            id: 'elicha', fr: 'Élicha (Élisée)', he: 'אלישע', cat: 'terre', also: ['cour'], job: 'Laboureur', era: 'bible', when: 'Abel-Mehola', type: 'verset',
             src: '1 Rois 19:19-21', open: { k: 'tanakh', file: 'rois', fc: 18 },
             story: "Élie le trouve en train de labourer, avec douze paires de bœufs devant lui. Élisée embrasse ses parents, immole une paire de bœufs, en fait cuire la chair avec le bois de la charrue pour la donner au peuple, puis suit Élie.",
             lesson: "Le prophète commence au sillon : son premier geste de disciple est un repas partagé, préparé avec son propre outil de travail.",
             gen: 'elisha'
         },
         {
-            id: 'amos', fr: 'Amos', he: 'עמוס', cat: 'terre', job: 'Berger et cultivateur de sycomores', era: 'bible', when: 'Tekoa, puis Béthel', type: 'verset',
+            id: 'amos', fr: 'Amos', he: 'עמוס', cat: 'terre', also: ['cour', 'ecrit'], job: 'Berger et cultivateur de sycomores', era: 'bible', when: 'Tekoa, puis Béthel', type: 'verset',
             src: 'Amos 7:14-15', open: { k: 'tanakh', file: 'douze', fc: 24 },
             story: "Amatsia, prêtre de Béthel, lui ordonne de retourner en Juda gagner son pain. Amos répond : « Je ne suis ni prophète ni fils de prophète : je suis pâtre et je cultive des sycomores. Dieu m’a pris derrière le troupeau. »",
             lesson: "Le prophète de la justice sociale parle en homme de la terre : il connaît l’épha trop petit, les balances faussées et les pauvres écrasés (Amos 8:4-6).",
             gen: 'amos'
         },
         {
-            id: 'nehemie', fr: 'Néhémie', he: 'נחמיה', cat: 'cour', job: 'Échanson du roi', era: 'bible', when: 'Suse, puis Jérusalem', type: 'verset',
+            id: 'nehemie', fr: 'Néhémie', he: 'נחמיה', cat: 'cour', also: ['metier'], job: 'Échanson du roi', era: 'bible', when: 'Suse, puis Jérusalem', type: 'verset',
             src: 'Néhémie 1:11 ; 2:1-8 ; 6:15', open: { k: 'tanakh', file: 'esdras', fc: 10 },
             story: "Échanson du roi Artaxerxès, il lui sert le vin. Voyant son visage triste, le roi lui accorde d’aller rebâtir Jérusalem. Les murailles sont achevées en cinquante-deux jours, pendant que la moitié des hommes travaille et l’autre veille.",
             lesson: "Un homme de cour devient bâtisseur : son métier lui a appris l’organisation, les autorisations et le service qui se relaie sans relâche.",
             gen: 'nehemiah'
         },
         {
-            id: 'ezra', fr: 'Ezra (Esdras)', he: 'עזרא', cat: 'ecrit', job: 'Scribe', era: 'bible', when: 'Babylone, puis Jérusalem', type: 'verset',
+            id: 'ezra', fr: 'Ezra (Esdras)', he: 'עזרא', cat: 'ecrit', also: ['cour'], job: 'Scribe', era: 'bible', when: 'Babylone, puis Jérusalem', type: 'verset',
             src: 'Esdras 7:6, 7:10 ; Néhémie 8:1-8', open: { k: 'tanakh', file: 'esdras', fc: 6 },
             story: "« Scribe expert dans la Torah de Moïse », il monte de Babylone avec la loi de Dieu. Il la lit publiquement devant le peuple rassemblé, tandis que les Lévites l’expliquent, « et l’on comprenait ce qu’on lisait ».",
             lesson: "Le scribe ne se contente pas de copier : il rend le texte accessible, avec explication. C’est l’ancêtre de l’étude publique.",
@@ -145,7 +145,7 @@
             gen: 'ruth'
         },
         {
-            id: 'echet-hayil', fr: 'La femme vaillante (Échet Hayil)', he: 'אשת חיל', f: true, cat: 'metier', job: 'Tisserande et marchande', era: 'bible', when: 'Un portrait des Proverbes', type: 'verset',
+            id: 'echet-hayil', fr: 'La femme vaillante (Échet Hayil)', he: 'אשת חיל', f: true, cat: 'metier', also: ['commerce'], job: 'Tisserande et marchande', era: 'bible', when: 'Un portrait des Proverbes', type: 'verset',
             src: 'Proverbes 31:13-24', open: { k: 'tanakh', file: 'proverbes', fc: 30 },
             story: "Elle cherche la laine et le lin et travaille de ses mains. Elle fait des tuniques qu’elle vend et livre des ceintures au marchand ; elle considère un champ, l’achète, et du fruit de ses mains plante une vigne.",
             lesson: "Le poème que l’on chante le vendredi soir ne loue pas une inactive : il loue une femme qui travaille, achète, vend et plante. Chez elle, le travail est une vertu."
@@ -201,7 +201,7 @@
             tr: 'chmouel'
         },
         {
-            id: 'rav-papa', fr: 'Rav Papa', he: 'רב פפא', cat: 'commerce', job: 'Brasseur de bière de dattes', era: 'talmud', when: 'Babylonie', type: 'talmud',
+            id: 'rav-papa', fr: 'Rav Papa', he: 'רב פפא', cat: 'commerce', also: ['metier'], job: 'Brasseur de bière de dattes', era: 'talmud', when: 'Babylonie', type: 'talmud',
             src: 'Pessahim 113a ; Bava Metsia 65a', open: { k: 'talmud', id: 'pesachim', label: '113a' },
             story: "« Si je n’avais pas brassé de la bière, je ne serais pas devenu riche », dit-il (selon une autre version, c’est Rav Hisda qui le dit). Ailleurs, le Talmud le montre s’interrogeant sur le prix de sa bière vendue à crédit.",
             lesson: "Le brasseur devient l’expert des lois du commerce : son métier lui donne les questions, la Torah lui donne les réponses.",
@@ -210,48 +210,48 @@
 
         // ---- Moyen Âge -----------------------------------------------------------------------------------------------------------------
         {
-            id: 'rachi', fr: 'Rachi', he: 'רש״י', cat: 'terre', job: 'Viticulteur (selon la tradition)', era: 'moyenage', when: 'Troyes, 1040-1105', type: 'tradition',
+            id: 'rachi', fr: 'Rachi', he: 'רש״י', cat: 'terre', also: ['ecrit'], job: 'Viticulteur (selon la tradition)', era: 'moyenage', when: 'Troyes, 1040-1105', type: 'tradition',
             src: 'Tradition juive de Troyes ; ses commentaires et ses réponses', open: null,
             story: "La tradition juive en fait un viticulteur de Troyes, en Champagne. Ses commentaires et ses réponses décrivent avec précision la vigne, la vendange, le pressoir et le vin.",
             lesson: "Ses commentaires sont pleins de la vie des champs, de la vigne, de la moisson, des outils : ceux d’un homme qui connaissait ce travail de près, qu’il l’ait exercé ou qu’il ait vécu parmi les vignerons de Champagne.",
             tr: 'rachi'
         },
         {
-            id: 'rambam', fr: 'Rambam (Maïmonide)', he: 'רמב״ם', cat: 'soin', job: 'Médecin', era: 'moyenage', when: 'Cordoue, Fès, puis Fostat (Le Caire), 1138-1204', type: 'histoire',
+            id: 'rambam', fr: 'Rambam (Maïmonide)', he: 'רמב״ם', cat: 'soin', also: ['ecrit', 'cour'], job: 'Médecin', era: 'moyenage', when: 'Cordoue, Fès, puis Fostat (Le Caire), 1138-1204', type: 'histoire',
             src: 'Lettre à Samuel ibn Tibbon ; Hilkhot Déot 4:1', open: null,
             story: "Médecin à la cour du vizir al-Fadil et de la famille du sultan, il raconte ses journées épuisantes : de retour à Fostat à la tombée du jour, harassé, il trouve les malades qui l’attendent, et il ne lui reste que la nuit pour écrire et répondre aux lettres du monde juif.",
             lesson: "Le codificateur de la halakha soignait les corps le jour : pour lui, veiller à la santé du corps fait partie des voies de Dieu (Hilkhot Déot 4:1).",
             tr: 'rambam'
         },
         {
-            id: 'yehouda-halevi', fr: 'Rabbi Yehouda haLévi', he: 'רבי יהודה הלוי', cat: 'soin', job: 'Médecin et poète', era: 'moyenage', when: 'Espagne, vers 1075-1141', type: 'histoire',
+            id: 'yehouda-halevi', fr: 'Rabbi Yehouda haLévi', he: 'רבי יהודה הלוי', cat: 'soin', also: ['ecrit'], job: 'Médecin et poète', era: 'moyenage', when: 'Espagne, vers 1075-1141', type: 'histoire',
             src: 'Notices historiques ; le Kouzari et ses poèmes', open: null,
             story: "Il exerce la médecine en Espagne et compose des poèmes profanes et liturgiques, puis le Kouzari. Vers la fin de sa vie, il part vers la terre d’Israël ; selon la tradition, il serait mort près de Jérusalem en chantant son ode à Sion.",
             lesson: "Le médecin-poète soigne les corps et compose les chants : son Kouzari défend le judaïsme avec la rigueur d’un diagnostic.",
             tr: 'yehouda_halevi'
         },
         {
-            id: 'ibn-ezra', fr: 'Rabbi Avraham ibn Ezra', he: 'רבי אברהם אבן עזרא', cat: 'ecrit', job: 'Poète, grammairien et astronome itinérant', era: 'moyenage', when: 'Espagne, Italie, France, Angleterre, vers 1089-1167', type: 'histoire',
+            id: 'ibn-ezra', fr: 'Rabbi Avraham ibn Ezra', he: 'רבי אברהם אבן עזרא', cat: 'ecrit', also: ['soin'], job: 'Poète, grammairien et astronome itinérant', era: 'moyenage', when: 'Espagne, Italie, France, Angleterre, vers 1089-1167', type: 'histoire',
             src: 'Notices historiques ; ses commentaires et ses poèmes', open: null,
             story: "Pauvre, il voyage de communauté en communauté et écrit ses commentaires au gré de ses protecteurs. On lui prête cette plaisanterie sur sa malchance : « Si je vendais des linceuls, plus personne ne mourrait. »",
             lesson: "Sans poste fixe, il dit ce qu’il pense du texte avec une liberté que peu de commentateurs ont prise.",
             tr: 'ibn_ezra'
         },
         {
-            id: 'hasdai', fr: 'Hasdaï ibn Chaprout', he: 'חסדאי אבן שפרוט', cat: 'soin', job: 'Médecin et diplomate', era: 'moyenage', when: 'Cordoue, Xe siècle', type: 'histoire',
+            id: 'hasdai', fr: 'Hasdaï ibn Chaprout', he: 'חסדאי אבן שפרוט', cat: 'soin', also: ['cour', 'ecrit'], job: 'Médecin et diplomate', era: 'moyenage', when: 'Cordoue, Xe siècle', type: 'histoire',
             src: 'Notices historiques ; sa lettre au roi des Khazars', open: null,
             story: "Médecin et conseiller du calife Abd al-Rahman III, il prépare pour lui la thériaque et dirige sa diplomatie. Vers 960, il écrit au roi des Khazars pour vérifier qu’un royaume juif indépendant existe.",
             lesson: "Son métier ouvre les portes du palais : le médecin de cour devient le protecteur des Juifs d’Espagne et le mécène de leurs poètes et grammairiens."
         },
         {
-            id: 'ramban', fr: 'Ramban (Nahmanide)', he: 'רמב״ן', cat: 'soin', job: 'Médecin', era: 'moyenage', when: 'Gérone, 1194-1270', type: 'histoire',
+            id: 'ramban', fr: 'Ramban (Nahmanide)', he: 'רמב״ן', cat: 'soin', also: ['ecrit'], job: 'Médecin', era: 'moyenage', when: 'Gérone, 1194-1270', type: 'histoire',
             src: 'Notices historiques ; la dispute de Barcelone (1263)', open: null,
             story: "Médecin à Gérone, il débat publiquement à Barcelone, en 1263, devant le roi d’Aragon. Sur la fin de sa vie, il part pour la terre d’Israël ; selon la tradition, il y relance la vie juive de Jérusalem.",
             lesson: "Le médecin soigne le corps, et le commentateur cherche dans la Torah ce qui s’y cache : deux lectures d’un même monde.",
             tr: 'ramban'
         },
         {
-            id: 'abravanel', fr: 'Don Yitzhak Abravanel', he: 'דון יצחק אברבנאל', cat: 'cour', job: 'Trésorier et ministre des finances', era: 'moyenage', when: 'Lisbonne, Tolède, Naples, 1437-1508', type: 'histoire',
+            id: 'abravanel', fr: 'Don Yitzhak Abravanel', he: 'דון יצחק אברבנאל', cat: 'cour', also: ['commerce', 'ecrit'], job: 'Trésorier et ministre des finances', era: 'moyenage', when: 'Lisbonne, Tolède, Naples, 1437-1508', type: 'histoire',
             src: 'Notices historiques ; ses commentaires sur les Rois', open: null,
             story: "Trésorier du roi Alphonse V de Portugal, il sert ensuite Ferdinand et Isabelle comme financier. En 1492, il plaide en vain contre l’expulsion des Juifs d’Espagne, et part avec son peuple.",
             lesson: "Il commente les livres des Rois en homme qui a servi des rois : son métier lui a appris ce que coûte le pouvoir.",
@@ -260,26 +260,26 @@
 
         // ---- Époque moderne ------------------------------------------------------------------------------------------------------------
         {
-            id: 'gracia', fr: 'Doña Gracia Nasi', he: 'דונה גרציה נשיא', f: true, cat: 'commerce', job: 'Banquière et mécène', era: 'moderne', when: 'Lisbonne, Anvers, Venise, Constantinople, 1510-1569', type: 'histoire',
+            id: 'gracia', fr: 'Doña Gracia Nasi', he: 'דונה גרציה נשיא', f: true, cat: 'commerce', also: ['cour'], job: 'Banquière et mécène', era: 'moderne', when: 'Lisbonne, Anvers, Venise, Constantinople, 1510-1569', type: 'histoire',
             src: 'Notices historiques', open: null,
             story: "Veuve du banquier Francisco Mendes, elle dirige la grande maison de banque de la famille. Elle aide des nouveaux-chrétiens à fuir l’Inquisition, soutient des écoles et des éditions (la Bible de Ferrare, 1553, lui est dédiée) et un projet de refuge à Tibériade.",
             lesson: "Une femme d’affaires met sa fortune au service du sauvetage des siens : l’argent devient un moyen de sauver des familles et de faire vivre la Torah."
         },
         {
-            id: 'gluckel', fr: 'Glückel de Hameln', he: 'גליקל מהמלין', f: true, cat: 'commerce', job: 'Marchande', era: 'moderne', when: 'Hambourg, 1646-1724', type: 'histoire',
+            id: 'gluckel', fr: 'Glückel de Hameln', he: 'גליקל מהמלין', f: true, cat: 'commerce', also: ['ecrit'], job: 'Marchande', era: 'moderne', when: 'Hambourg, 1646-1724', type: 'histoire',
             src: 'Ses Mémoires, écrits en yiddish', open: null,
             story: "Veuve en 1689, elle poursuit le commerce de son mari : bijoux, perles et marchandises, qu’elle négocie dans les foires. Elle élève et marie ses enfants et écrit ses Mémoires, en yiddish, pour eux.",
             lesson: "Le commerce lui a appris à compter, à négocier et à tenir une famille : ses Mémoires sont un témoignage de première main sur la vie juive de son temps."
         },
         {
-            id: 'hafets-haim', fr: 'Hafets Haïm (Rabbi Israël Méïr Kagan)', he: 'החפץ חיים', cat: 'commerce', job: 'Épicier', era: 'moderne', when: 'Radin, 1838-1933', type: 'histoire',
+            id: 'hafets-haim', fr: 'Hafets Haïm (Rabbi Israël Méïr Kagan)', he: 'החפץ חיים', cat: 'commerce', also: ['ecrit'], job: 'Épicier', era: 'moderne', when: 'Radin, 1838-1933', type: 'histoire',
             src: 'Notices biographiques ; récits de ses élèves', open: null,
             story: "La famille vivait d’une petite épicerie, surtout tenue par sa femme ; il tenait les comptes, pesait toujours en faveur du client et limitait les heures d’ouverture pour ne pas prendre la clientèle des autres commerçants. On raconte qu’un client non juif avait reçu moins de hareng qu’il n’en avait payé, sans qu’on sache qui c’était : il offrit alors un hareng gratuit à chaque client non juif, jusqu’à être sûr d’avoir rendu ce qu’il devait.",
             lesson: "L’homme qui écrivit les lois de la médisance et la Michna Beroura a d’abord appliqué la Torah au comptoir : des poids justes, des prix honnêtes, et la boutique fermée dès que le gain du jour suffit.",
             tr: 'chafetz_haim'
         },
         {
-            id: 'sarah-schenirer', fr: 'Sarah Schenirer', he: 'שרה שנירר', f: true, cat: 'ecrit', job: 'Couturière, puis éducatrice', era: 'moderne', when: 'Cracovie, 1883-1935', type: 'histoire',
+            id: 'sarah-schenirer', fr: 'Sarah Schenirer', he: 'שרה שנירר', f: true, cat: 'ecrit', also: ['metier'], job: 'Couturière, puis éducatrice', era: 'moderne', when: 'Cracovie, 1883-1935', type: 'histoire',
             src: 'Notices historiques', open: null,
             story: "Couturière de métier, elle fonde à Cracovie, en 1917, la première école Beit Yaakov, pour donner aux jeunes filles une instruction juive qui leur manquait. Le réseau compte bientôt des centaines d’écoles.",
             lesson: "Celle qui cousait des vêtements a tissé la transmission : par elle, des générations de filles ont appris la Torah."
