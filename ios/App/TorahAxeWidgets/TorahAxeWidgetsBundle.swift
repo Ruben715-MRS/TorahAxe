@@ -20,7 +20,7 @@ struct TorahAxeWidgetsBundle: WidgetBundle {
         TefilaWidget()
         UpcomingWidget()
         QuoteWidget()
-        PersonalWidgetsBundle()
+        PersonalWidgetsBundle().body   // un WidgetBundle ne se glisse pas tel quel dans un autre : on en prend le corps (un seul emplacement)
     }
 }
 
