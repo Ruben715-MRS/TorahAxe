@@ -27,6 +27,9 @@ function openGemaraGame(fromScreen) {
 }
 
 function gemgameBack() {
+    // Le dictionnaire a pu être rouvert depuis la partie (« Voir dans le dictionnaire ») : son « Retour » mène alors à la partie. Quand on quitte la
+    // partie, il retrouve son écran d'origine, sinon les deux écrans se renvoient la balle sans jamais revenir au menu.
+    if (toolReturns.gemara === 'screen-gemgame') toolReturns.gemara = gemgameDictOrigin;
     gamesBackTo(gemgameReturn);
 }
 
@@ -134,11 +137,15 @@ function gemgameAnswer(choice) {
 }
 
 // Du retour à l'écran du dictionnaire, on retrouve la partie en cours : le bouton « Voir dans le dictionnaire » y mène, sur le bon onglet.
+// L'écran d'où le dictionnaire a été ouvert avant la partie (ce que son « Retour » doit retrouver au final).
+let gemgameDictOrigin = 'screen-main';
+
 function gemgameOpenDictionary() {
     const g = gemgame;
     const q = g && GemaraGameCore.question(g);
     if (!q) return;
     const card = q.card;
+    if (toolReturns.gemara !== 'screen-gemgame') gemgameDictOrigin = toolReturns.gemara || 'screen-main';
     openTool('gemara', 'screen-gemgame');
     if (card.kind === 'a') toolGemaraShow('abbr', card.ref.sigle);
     else if (card.kind === 's') toolGemaraShow('sages', card.ref.name);
