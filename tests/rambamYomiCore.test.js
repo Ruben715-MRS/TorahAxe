@@ -93,11 +93,11 @@ test('Le dernier jour du cycle : « Les rois et les guerres 12 » (1 chapitre), 
     assert.strictEqual(R.forFixed(R.START + 339, 3)[0].id, 'p1');
 });
 
-test('Écarts connus avec nos données, signalés et plafonnés : un chapitre en plus (’hamets), un en moins (prières)', () => {
+test('Écart connu avec nos données, plafonné : un chapitre en moins (prières) ; le ’hamets a ses 9 chapitres, la Haggada comprise', () => {
     const hamets = parts.findIndex(p => p.id === 'p21'), prayer = parts.findIndex(p => p.id === 'p16');
-    assert.strictEqual(parts[hamets].chapters.length, 8);
+    assert.strictEqual(parts[hamets].chapters.length, 9);
     assert.strictEqual(parts[prayer].chapters.length, 5);
-    assert.strictEqual(Math.max(...T.DAYS.filter(d => d[0] === hamets).map(d => d[2])), 8);
+    assert.strictEqual(Math.max(...T.DAYS.filter(d => d[0] === hamets).map(d => d[2])), 9);
     const prayerDays = T.DAYS.filter(d => d[0] === prayer);
     assert.deepStrictEqual(prayerDays[prayerDays.length - 1].slice(1), [4, 5]);
 });

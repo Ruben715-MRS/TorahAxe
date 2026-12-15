@@ -160,7 +160,7 @@ function widgetRambamLabel(segs) {
     return segs.map(g => (g.from === null ? g.name : g.name + ' ' + (g.from === g.to ? g.from : g.from + '-' + g.to))).join(' · ');
 }
 
-// Les rangs (début, fin exclue) de ces chapitres dans le texte du Rambam de la Bibliothèque. Un chapitre que notre édition n'a pas (le 9ᵉ de « Hamets et matsa » : la Haggada) est ignoré.
+// Les rangs (début, fin exclue) de ces chapitres dans le texte du Rambam de la Bibliothèque.
 function widgetRambamRange(segs) {
     const book = widgetRambam.book;
     const first = segs[0], last = segs[segs.length - 1];

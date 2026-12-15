@@ -27,6 +27,9 @@ const MT_GROUPS = [
     ['Sefer Kinyan', 'Livre de l’Acquisition'], ['Sefer Mishpatim', 'Livre des Jugements'], ['Sefer Shoftim', 'Livre des Juges']
 ];
 // Les versions hébraïques admises pour le Michné Torah, par ordre de préférence (toutes les parties ne sont pas chez Torat Emet).
+// Des chapitres que l'édition préférée n'a pas et que le calendrier du Rambam du jour lit : le 9ᵉ de « Hamets et matsa » (le texte de la Haggada selon l'usage d'Israël, une annexe de
+// Wikisource) manque à Torat Emet. Il est repris de Wikisource (CC-BY-SA, déjà citée dans les sources du livre) ; les chapitres 1 à 8 restent ceux de Torat Emet (même découpage).
+const MT_EXTRA_CHAPTERS = { 'Leavened and Unleavened Bread': { from: 'Wikisource Mishneh Torah', license: 'CC-BY-SA' } };
 const MT_VERSIONS = [{ prefix: 'Torat Emet', license: 'CC-BY-NC' }, { prefix: 'Wikisource Mishneh Torah', license: 'CC-BY-SA' }];
 const MT_PARTS = [
     [0, 'Transmission of the Oral Law', 'La transmission de la Loi orale'], [0, 'Positive Mitzvot', 'Les commandements positifs'],
@@ -284,6 +287,17 @@ async function buildMishnehTorah(book) {
         const name = 'Sefaria : Mishneh Torah, ' + data.versionTitle;
         let src = sources.findIndex(x => x.name === name);
         if (src < 0) { sources.push({ name: name, license: data.license, url: data.versionSource || '' }); src = sources.length - 1; }
+        const extra = MT_EXTRA_CHAPTERS[en];
+        if (extra && data.versionTitle.indexOf(extra.from) !== 0) {
+            const alt = await getJson(API + '/download/version/' + encodeURIComponent(title + ' - he - ' + extra.from) + '.json');
+            if (alt.license !== extra.license) throw new Error(title + ' : la licence est « ' + alt.license + ' », plus « ' + extra.license + ' ».');
+            const more = toChapters(alt.text, index.schema.depth || 2).map(ch => ch.map(clean));
+            // Même découpage pour les chapitres communs (sinon l'ajout serait de travers), puis les chapitres en plus.
+            chapters.forEach((ch, c) => { if (!more[c] || more[c].length !== ch.length) throw new Error(title + ' : le chapitre ' + (c + 1) + ' n’a pas le même découpage chez ' + extra.from + '.'); });
+            more.slice(chapters.length).forEach(ch => chapters.push(ch));
+            const altName = 'Sefaria : Mishneh Torah, ' + alt.versionTitle;
+            if (sources.findIndex(x => x.name === altName) < 0) sources.push({ name: altName, license: alt.license, url: alt.versionSource || '' });
+        }
         const id = 'p' + (k + 1);
         parts.push({ id: id, fr: fr, he: (index.heTitle || heTitle(index.schema)).replace(/^משנה תורה, /, ''), group: g, unit: 'chapitre', chapters: chapters.map(ch => ch.length), src: src });
         fs.writeFileSync(path.join(dir, id + '.json'), JSON.stringify({ v: 1, book: book.id, part: id, chapters: chapters }));

@@ -1,8 +1,8 @@
 // Génère js/rambamYomiTable.js : le Rambam du jour (Michné Torah, un chapitre par jour, 1 017 jours), jour après jour.
 // Programme à 1 chapitre : le « Daily Rambam » de @hebcal/learning (installer avant : npm install --no-save @hebcal/learning@5), croisé avec data/sefarim/ (le livre « rambam ») :
-// les 88 parties doivent se suivre dans le même ordre, et chaque chapitre cité doit exister dans nos données. Le script REFUSE d'écrire sinon, sauf deux écarts connus,
-// signalés à l'écran et plafonnés (le programme compte un chapitre de plus pour « Le 'hamets et la matsa » : 9 contre 8 chez nous ; et un de moins pour « L'ordre des
-// prières » : 4 contre 5). Programme à 3 chapitres : data/sefarim/rambam/daily3.json (scripts/build_rambam_daily.js : le programme de 3 chapitres de Hebcal, vérifié sur Sefaria),
+// les 88 parties doivent se suivre dans le même ordre, et chaque chapitre cité doit exister dans nos données. Le script REFUSE d'écrire sinon, sauf un écart connu,
+// signalé à l'écran et plafonné (le programme compte un chapitre de moins pour « L'ordre des prières » : 4 contre 5). « Le 'hamets et la matsa » a 9 chapitres chez nous aussi depuis
+// l'ajout de la Haggada (MT_EXTRA_CHAPTERS, scripts/build_sefarim.js). Programme à 3 chapitres : data/sefarim/rambam/daily3.json (scripts/build_rambam_daily.js : le programme de 3 chapitres de Hebcal, vérifié sur Sefaria),
 // qui n'est PAS fait de trois jours du programme à 1 chapitre (ils divergent dès le 36ᵉ jour : « L'ordre des prières » y a 5 chapitres, comme chez nous). Les deux programmes
 // commencent le même jour (3 février 2026) : le script vérifie que le cycle de 1 017 jours recommence bien.
 // Une entrée : [partie (rang dans PARTS), de, à] : des numéros de chapitre (plafonnés à ceux de nos données), ou de paragraphe pour les listes d'une partie sans chapitres
@@ -16,7 +16,7 @@ const parts = index.books.find(b => b.id === 'rambam').parts;
 
 const START = new Date(2026, 1, 3, 12);   // le 3 février 2026 : le 46e cycle de 3 chapitres, le 16e cycle de 1 chapitre
 const at = k => learning.dailyRambam1(new HDate(new Date(START.getTime() + k * 86400000)));
-const KNOWN = { 'Leavened and Unleavened Bread': 9, 'The Order of Prayer': 4 };   // nombre de chapitres du programme, quand il diffère de nos données
+const KNOWN = { 'The Order of Prayer': 4 };   // nombre de chapitres du programme, quand il diffère de nos données
 const names = [], notes = [];
 const days = [];
 for (let k = 0; k < 1017; k++) {
