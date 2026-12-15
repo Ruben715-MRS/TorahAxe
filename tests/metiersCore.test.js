@@ -16,8 +16,8 @@ test('les fiches sont complètes, sans identifiant en double, avec des liens qui
     assert.deepStrictEqual(M.problems({ gen: id => !!G.byId(id), tr: id => !!TR.byId(id) }), []);
 });
 
-test('le contenu : au moins 36 fiches, des femmes, chaque époque et chaque famille de métiers, les quatre types de source', () => {
-    assert.ok(M.FICHES.length >= 36);
+test('le contenu : au moins 47 fiches, des femmes, chaque époque et chaque famille de métiers, les quatre types de source', () => {
+    assert.ok(M.FICHES.length >= 47);
     assert.ok(M.FICHES.filter(f => f.f).length >= 9, 'des femmes');
     M.ERAS.forEach(e => assert.ok(M.FICHES.some(f => f.era === e.id), e.id));
     M.CATEGORIES.forEach(c => assert.ok(M.FICHES.some(f => f.cat === c.id), c.id));
@@ -34,15 +34,15 @@ test('ce qui est tradition le dit : Rachi viticulteur est une tradition, pas un 
 // Un mot du passage (en hébreu, sans voyelles) qui doit se trouver dans le chapitre ou l'amoud vers lequel la source mène.
 const MOTS_TANAKH = {
     yaakov: 'חרב', yossef: 'פרעה', moche: 'מדין', betsalel: 'בצלאל', david: 'צאן', elicha: 'צמדי', amos: 'שקמים', nehemie: 'משקה', ezra: 'מהיר',
-    rahel: 'רעה', 'chifra-pouah': 'המילדת', devora: 'תמר', rout: 'ללקט', 'echet-hayil': 'צמר'
+    rahel: 'רעה', 'chifra-pouah': 'המילדת', devora: 'תמר', rout: 'ללקט', 'echet-hayil': 'צמר', daniel: 'מדינת', baroukh: 'ברוך'
 };
 const MOTS_TALMUD = {
-    hillel: 'טרפעיק', akiva: 'כלבא שבוע', yehoshoua: 'פחמי', meir: 'לבלר', 'abba-oumna': 'אבא אומנא', chmouel: 'נהרדעא', 'rav-papa': 'שכרא'
+    hillel: 'טרפעיק', akiva: 'כלבא שבוע', yehoshoua: 'פחמי', meir: 'לבלר', 'abba-oumna': 'אבא אומנא', chmouel: 'נהרדעא', 'rav-papa': 'שכרא', chammai: 'הבנין', 'chimon-pakouli': 'הפקולי', onkelos: 'אונקלוס', 'elazar-azarya': 'תריסר', 'rav-houna': 'דרי מרא'
 };
 
 test('les sources du Tanakh mènent au bon chapitre', () => {
     const withLink = M.FICHES.filter(f => f.open && f.open.k === 'tanakh');
-    assert.ok(withLink.length >= 14);
+    assert.ok(withLink.length >= 16);
     withLink.forEach(f => {
         const book = readJson('data', 'tanakh', f.open.file + '.json');
         const chapter = book.chapters[f.open.fc];

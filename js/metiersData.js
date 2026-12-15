@@ -116,6 +116,19 @@
             gen: 'ezra'
         },
 
+        {
+            id: 'daniel', fr: 'Daniel', he: 'דניאל', cat: 'cour', job: 'Gouverneur et chef des sages de Babylone', era: 'bible', when: 'Babylone, sous Nabuchodonosor puis Darius', type: 'verset',
+            src: 'Daniel 2:48 ; 6:2-5', open: { k: 'tanakh', file: 'daniel', fc: 1 },
+            story: "Après avoir interprété le rêve du roi, il est établi gouverneur de toute la province de Babylone et chef de tous ses sages (2:48). Sous Darius, il est l’un des trois ministres chargés de surveiller les satrapes, et il les surpasse tous (6:2-4).",
+            lesson: "Haut fonctionnaire en terre étrangère, il sert le roi avec une telle loyauté que ses accusateurs ne trouvent rien contre lui, « à moins que ce ne soit dans la loi de son Dieu » (6:5-6)."
+        },
+        {
+            id: 'baroukh', fr: 'Baroukh ben Nériya', he: 'ברוך בן נריה', cat: 'ecrit', job: 'Scribe de Jérémie', era: 'bible', when: 'Jérusalem', type: 'verset',
+            src: 'Jérémie 36:4, 36:27-32', open: { k: 'tanakh', file: 'jeremie', fc: 35 },
+            story: "Jérémie lui dicte toutes les paroles de Dieu, qu’il écrit dans un rouleau et lit au peuple dans le Temple. Quand le roi Yehoyaqim brûle le rouleau, Baroukh en écrit un autre, « avec bien d’autres paroles semblables » (36:32).",
+            lesson: "Le scribe sauve la parole : brûlée, elle est écrite de nouveau, et c’est le métier de copiste qui la conserve."
+        },
+
         // ---- Dans la Bible : les femmes ------------------------------------------------------------------------------------------------
         {
             id: 'rahel', fr: 'Rahel (Rachel)', he: 'רחל', f: true, cat: 'terre', job: 'Bergère', era: 'bible', when: 'Haran, chez Lavan', type: 'verset',
@@ -208,7 +221,61 @@
             tr: 'rav_papa'
         },
 
+        {
+            id: 'chammai', fr: 'Chammaï', he: 'שמאי', cat: 'metier', job: 'Bâtisseur', era: 'talmud', when: 'Jérusalem, Ier siècle avant l’ère courante', type: 'tradition',
+            src: 'Chabbat 31a (la coudée du bâtisseur à la main)', open: { k: 'talmud', id: 'shabbat', label: '31a' },
+            story: "Un homme lui demande de le convertir à condition qu’il lui enseigne toute la Torah pendant qu’il se tient sur un pied. Chammaï le repousse avec la coudée du bâtisseur qu’il tient à la main ; Hillel, lui, l’accueille. Que Chammaï ait été bâtisseur est la tradition ; le texte montre l’outil.",
+            lesson: "L’outil du bâtisseur mesure et ne plie pas : on y a vu la rigueur de Chammaï, face à la patience de Hillel.",
+            tr: 'chammai'
+        },
+        {
+            id: 'chimon-pakouli', fr: 'Chimon haPakouli', he: 'שמעון הפקולי', cat: 'metier', job: 'Cotonnier (selon la tradition)', era: 'talmud', when: 'Yavné, fin du Ier siècle', type: 'tradition',
+            src: 'Berakhot 28b', open: { k: 'talmud', id: 'berakhot', label: '28b' },
+            story: "À la demande de Rabban Gamliel, à Yavné, il met en ordre les dix-huit bénédictions de la prière. Son surnom, « le cotonnier », est traditionnellement compris comme son métier.",
+            lesson: "Celui qui travaillait le coton ordonne les bénédictions de la prière que tout Israël récite encore chaque jour."
+        },
+        {
+            id: 'yossi-halafta', fr: 'Rabbi Yossé ben Halafta', he: 'רבי יוסי בן חלפתא', cat: 'metier', job: 'Tanneur (selon la tradition)', era: 'talmud', when: 'Sepphoris, IIe siècle', type: 'tradition',
+            src: 'Tradition ; Pessahim 65a (sur le métier de tanneur)', open: null,
+            story: "La tradition fait de ce maître de Sepphoris un tanneur, travailleur du cuir et des peaux. Le Talmud ne cache pas la dureté de ce métier : « Heureux celui dont le métier est la parfumerie, malheur à celui dont le métier est le tannage » (Pessahim 65a).",
+            lesson: "Un métier pénible n’a pas empêché ce maître de devenir l’un des grands tannaïm, auteur, selon la tradition, du Séder Olam.",
+            tr: 'yossi_halafta'
+        },
+        {
+            id: 'onkelos', fr: 'Onkelos', he: 'אונקלוס', cat: 'ecrit', job: 'Traducteur de la Torah en araméen', era: 'talmud', when: 'Terre d’Israël, IIe siècle', type: 'talmud',
+            src: 'Meguila 3a', open: { k: 'talmud', id: 'megillah', label: '3a' },
+            story: "« Le Targoum de la Torah, c’est Onkelos le converti qui l’a dit, de la bouche de Rabbi Éliézer et de Rabbi Yehoshoua. » Sa traduction araméenne accompagne encore la lecture de la paracha.",
+            lesson: "Comme Ezra qui expliquait le texte au peuple, le traducteur rend la Torah compréhensible à ceux qui ne lisent pas l’hébreu."
+        },
+        {
+            id: 'elazar-azarya', fr: 'Rabbi Éléazar ben Azaria', he: 'רבי אלעזר בן עזריה', cat: 'terre', job: 'Grand éleveur de bétail', era: 'talmud', when: 'Terre d’Israël, époque de Yavné', type: 'talmud',
+            src: 'Chabbat 54b', open: { k: 'talmud', id: 'shabbat', label: '54b' },
+            story: "Il prélevait chaque année la dîme de son troupeau : « douze mille veaux », dit le Talmud. Sa vache sortait le jour du Chabbat avec une lanière entre les cornes, contre l’avis des sages.",
+            lesson: "Un maître riche de ses troupeaux ne fut pas écarté de l’étude : ses pairs l’ont mis à la tête de l’académie de Yavné (Berakhot 27b).",
+            tr: 'elazar_azarya'
+        },
+        {
+            id: 'rav-houna', fr: 'Rav Houna', he: 'רב הונא', cat: 'terre', job: 'Cultivateur (il portait lui-même sa bêche)', era: 'talmud', when: 'Babylonie, IIIe siècle', type: 'talmud',
+            src: 'Meguila 28a', open: { k: 'talmud', id: 'megillah', label: '28a' },
+            story: "Il portait sa bêche sur l’épaule. Rav Hana bar Hanilaï voulut la lui prendre ; Rav Houna répondit : si tu as l’habitude de porter, prends-la, sinon je ne veux pas m’honorer de l’humiliation de mon prochain.",
+            lesson: "Le travail ne déshonore pas : et l’honneur ne se prend jamais aux dépens d’autrui.",
+            tr: 'rav_houna'
+        },
+
         // ---- Moyen Âge -----------------------------------------------------------------------------------------------------------------
+        {
+            id: 'saadia', fr: 'Rav Saadia Gaon', he: 'רב סעדיה גאון', cat: 'ecrit', also: ['cour'], job: 'Gaon de Soura, traducteur et grammairien', era: 'moyenage', when: 'Égypte et Babylonie, 882-942', type: 'histoire',
+            src: 'Notices historiques ; sa traduction arabe de la Torah, son dictionnaire et ses ouvrages', open: null,
+            story: "Né en Égypte, il devient en 928 gaon de Soura, en Babylonie. Il traduit la Torah en arabe, compose le premier dictionnaire hébreu connu (l’Agron) et un livre de pensée, Émounot véDéot, pour répondre aux doutes de son temps.",
+            lesson: "Le maître écrit dans la langue de son public pour que la Torah reste accessible, comme Onkelos en araméen.",
+            tr: 'saadia_gaon'
+        },
+        {
+            id: 'chmouel-hanaguid', fr: 'Chmouel haNaguid (Samuel ibn Nagrela)', he: 'שמואל הנגיד', cat: 'cour', also: ['ecrit'], job: 'Vizir de Grenade, poète et talmudiste', era: 'moyenage', when: 'Cordoue, puis Grenade, 993-1056', type: 'histoire',
+            src: 'Notices historiques ; ses poèmes et son introduction au Talmud', open: null,
+            story: "Réfugié à Malaga, il tient d’abord une boutique d’épices, puis sa belle écriture et sa culture le mènent au service du vizir de Grenade, dont il devient lui-même le vizir. Il conduit les armées du royaume et est reconnu comme chef (naguid) des Juifs.",
+            lesson: "Le vizir qui commande des armées écrit aussi des poèmes et une introduction au Talmud : un métier de pouvoir n’a pas fait taire l’étude."
+        },
         {
             id: 'rachi', fr: 'Rachi', he: 'רש״י', cat: 'terre', also: ['ecrit'], job: 'Viticulteur (selon la tradition)', era: 'moyenage', when: 'Troyes, 1040-1105', type: 'tradition',
             src: 'Tradition juive de Troyes ; ses commentaires et ses réponses', open: null,
@@ -270,6 +337,13 @@
             src: 'Ses Mémoires, écrits en yiddish', open: null,
             story: "Veuve en 1689, elle poursuit le commerce de son mari : bijoux, perles et marchandises, qu’elle négocie dans les foires. Elle élève et marie ses enfants et écrit ses Mémoires, en yiddish, pour eux.",
             lesson: "Le commerce lui a appris à compter, à négocier et à tenir une famille : ses Mémoires sont un témoignage de première main sur la vie juive de son temps."
+        },
+        {
+            id: 'baal-chem-tov', fr: 'Baal Chem Tov (Israël ben Éliézer)', he: 'הבעל שם טוב', cat: 'ecrit', also: ['commerce'], job: 'Aide-instituteur, puis aubergiste (selon la tradition)', era: 'moderne', when: 'Podolie et Carpates, vers 1698-1760', type: 'tradition',
+            src: 'Récits hassidiques (Chivhé haBaal Chem Tov)', open: null,
+            story: "Les récits hassidiques en font un aide-instituteur, qui conduit les petits enfants à l’école, puis un aubergiste qui accueille les voyageurs, avant qu’il ne soit connu comme maître.",
+            lesson: "Le fondateur du hassidisme a exercé des métiers très humbles : celui qui mène les enfants à l’étude, puis celui qui reçoit l’étranger.",
+            tr: 'bst'
         },
         {
             id: 'hafets-haim', fr: 'Hafets Haïm (Rabbi Israël Méïr Kagan)', he: 'החפץ חיים', cat: 'commerce', also: ['ecrit'], job: 'Épicier', era: 'moderne', when: 'Radin, 1838-1933', type: 'histoire',
