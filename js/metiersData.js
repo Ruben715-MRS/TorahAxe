@@ -129,6 +129,47 @@
             lesson: "Le scribe sauve la parole : brûlée, elle est écrite de nouveau, et c’est le métier de copiste qui la conserve."
         },
 
+        {
+            id: 'avraham', fr: 'Avraham', he: 'אברהם', cat: 'terre', job: 'Éleveur', era: 'bible', when: 'Canaan, Beer-Chéva', type: 'verset',
+            src: 'Genèse 13:2 ; 21:25-31', open: { k: 'tanakh', file: 'genesis', fc: 12 },
+            story: "Avraham est « très riche en troupeau, en argent et en or » (13:2). À Beer-Chéva, il règle avec Avimélekh une dispute au sujet d’un puits, et scelle l’accord par le don de brebis et de bœufs (21:25-31).",
+            lesson: "Le père des croyants est un éleveur : sa richesse se compte en bétail, et il défend l’eau de ses puits comme un travailleur défend son outil.",
+            gen: 'abraham'
+        },
+        {
+            id: 'yitzhak', fr: 'Yitzhak (Isaac)', he: 'יצחק', cat: 'terre', job: 'Cultivateur', era: 'bible', when: 'Guerar', type: 'verset',
+            src: 'Genèse 26:12, 26:18', open: { k: 'tanakh', file: 'genesis', fc: 25 },
+            story: "Yitzhak sème dans le pays de Guerar et récolte cette année-là « cent pour un » (26:12). Il rouvre ensuite les puits creusés du temps de son père, que les Philistins avaient comblés, et leur redonne leurs noms (26:18).",
+            lesson: "Seul des trois patriarches à semer la terre : il prolonge le travail de son père en faisant renaître ses puits.",
+            gen: 'isaac'
+        },
+        {
+            id: 'noe', fr: 'Noé', he: 'נח', cat: 'metier', also: ['terre'], job: 'Constructeur de l’arche, puis vigneron', era: 'bible', when: 'Avant et après le Déluge', type: 'verset',
+            src: 'Genèse 6:14-22 ; 9:20', open: { k: 'tanakh', file: 'genesis', fc: 5 },
+            story: "Dieu lui donne les plans de l’arche : matériaux, dimensions, étages, ouverture. Noé fait « tout ce que Dieu lui avait ordonné » (6:22). Après le Déluge, il « commença à cultiver la terre » et planta une vigne (9:20).",
+            lesson: "Sauver le monde commence par un chantier : charpentier selon un plan précis, puis cultivateur pour tout recommencer."
+        },
+        {
+            id: 'guidon', fr: 'Guidon (Gédéon)', he: 'גדעון', cat: 'terre', also: ['cour'], job: 'Batteur de blé', era: 'bible', when: 'Ofra', type: 'verset',
+            src: 'Juges 6:11', open: { k: 'tanakh', file: 'juges', fc: 5 },
+            story: "L’ange de Dieu vient s’asseoir sous le térébinthe d’Ofra, où Guidon, fils de Yoach, « battait le blé au pressoir, pour le mettre à l’abri de Madian ». C’est là qu’il l’appelle : « Dieu est avec toi, vaillant guerrier. »",
+            lesson: "Le futur libérateur est découvert au travail, en train de cacher sa récolte : l’appel vient au milieu du labeur ordinaire.",
+            gen: 'gideon'
+        },
+        {
+            id: 'chlomo', fr: 'Chlomo (Salomon)', he: 'שלמה', cat: 'cour', also: ['metier', 'ecrit'], job: 'Roi et bâtisseur du Temple', era: 'bible', when: 'Jérusalem', type: 'verset',
+            src: '1 Rois 5:15-26 ; 6:1-2', open: { k: 'tanakh', file: 'rois', fc: 5 },
+            story: "Chlomo conclut avec Hiram, roi de Tyr, un accord pour obtenir les cèdres du Liban, et lève des ouvriers pour le chantier. Il bâtit le Temple, qui lui prend sept ans (6:38), et Hiram de Tyr fournit aussi un artisan du bronze (7:13-14).",
+            lesson: "Le roi le plus sage est aussi un maître d’œuvre : commandes, contrats et équipes de métier au service d’un seul édifice."
+        },
+        {
+            id: 'mordekhai', fr: 'Mordekhaï', he: 'מרדכי', cat: 'cour', job: 'Siégeant à la porte du roi', era: 'bible', when: 'Suse', type: 'verset',
+            src: 'Esther 2:19-23 ; 10:3', open: { k: 'tanakh', file: 'esther', fc: 1 },
+            story: "Mordekhaï siège « à la porte du roi » : c’est là qu’il apprend le complot des deux eunuques, le fait savoir à Esther, et que son nom est consigné dans les chroniques. À la fin du livre, il est le second après le roi Assuérus (10:3).",
+            lesson: "Un poste à la porte, c’est être au courant : l’attention d’un homme à son poste sauve le roi, puis tout un peuple.",
+            gen: 'mordechai'
+        },
+
         // ---- Dans la Bible : les femmes ------------------------------------------------------------------------------------------------
         {
             id: 'rahel', fr: 'Rahel (Rachel)', he: 'רחל', f: true, cat: 'terre', job: 'Bergère', era: 'bible', when: 'Haran, chez Lavan', type: 'verset',
@@ -162,6 +203,33 @@
             src: 'Proverbes 31:13-24', open: { k: 'tanakh', file: 'proverbes', fc: 30 },
             story: "Elle cherche la laine et le lin et travaille de ses mains. Elle fait des tuniques qu’elle vend et livre des ceintures au marchand ; elle considère un champ, l’achète, et du fruit de ses mains plante une vigne.",
             lesson: "Le poème que l’on chante le vendredi soir ne loue pas une inactive : il loue une femme qui travaille, achète, vend et plante. Chez elle, le travail est une vertu."
+        },
+
+        {
+            id: 'rivka', fr: 'Rivka (Rebecca)', he: 'רבקה', f: true, cat: 'terre', job: 'Porteuse d’eau', era: 'bible', when: 'Aram-Naharayim, au puits', type: 'verset',
+            src: 'Genèse 24:15-20', open: { k: 'tanakh', file: 'genesis', fc: 23 },
+            story: "Rivka sort avec sa cruche sur l’épaule, descend à la source, la remplit et remonte. Au serviteur d’Avraham qui lui demande à boire, elle répond : « Je puiserai aussi pour tes chameaux. » Elle court de nouveau au puits, jusqu’à ce que tous aient bu.",
+            lesson: "Son travail quotidien est sa carte de visite : la bonté de Rivka se reconnaît à sa manière de puiser, sans qu’on le lui demande.",
+            gen: 'rebecca'
+        },
+        {
+            id: 'yokheved', fr: 'Yokhéved', he: 'יוכבד', f: true, cat: 'soin', job: 'Nourrice de son propre fils', era: 'bible', when: 'Égypte', type: 'verset',
+            src: 'Exode 2:7-9', open: { k: 'tanakh', file: 'exode', fc: 1 },
+            story: "Quand la fille de Pharaon trouve l’enfant dans le Nil, Myriam propose d’appeler une nourrice hébreue. La princesse dit à la mère : « Emmène cet enfant et allaite-le pour moi, je te donnerai ton salaire. » La mère prit l’enfant et le nourrit.",
+            lesson: "Une femme est payée pour élever son propre fils sous la protection du palais : Moché est nourri par un salaire, avant d’être un maître.",
+        },
+        {
+            id: 'femmes-michkan', fr: 'Les femmes artisanes du Michkan', he: 'נשים חכמות לב', f: true, cat: 'metier', job: 'Fileuses et tisseuses', era: 'bible', when: 'Désert du Sinaï', type: 'verset',
+            src: 'Exode 35:25-26 ; 38:8', open: { k: 'tanakh', file: 'exode', fc: 34 },
+            story: "« Toutes les femmes au cœur sage filèrent de leurs mains » le fil bleu, pourpre, écarlate et le lin, et celles dont le cœur les portait « avec sagesse » filèrent aussi le poil de chèvre (35:25-26). Le bassin de bronze fut fait avec les miroirs des femmes qui servaient à l’entrée de la Tente (38:8).",
+            lesson: "Le sanctuaire se construit avec des mains de femmes : leur savoir-faire et leurs propres objets entrent dans l’ouvrage sacré."
+        },
+        {
+            id: 'esther', fr: 'Esther', he: 'אסתר', f: true, cat: 'cour', job: 'Reine de Perse', era: 'bible', when: 'Suse', type: 'verset',
+            src: 'Esther 2:17 ; 4:11-16 ; 7:3-4', open: { k: 'tanakh', file: 'esther', fc: 1 },
+            story: "Le roi aime Esther plus que toutes les femmes et la fait reine. Quand Haman décrète la destruction des Juifs, elle accepte d’aller chez le roi sans y être appelée — « si je dois périr, je périrai » — puis plaide pour son peuple au banquet.",
+            lesson: "Une fonction à la cour est une responsabilité : la reine met sa place au service de son peuple, au péril de sa vie.",
+            gen: 'esther'
         },
 
         // ---- Sages du Talmud -----------------------------------------------------------------------------------------------------------
@@ -277,6 +345,19 @@
             lesson: "Le vizir qui commande des armées écrit aussi des poèmes et une introduction au Talmud : un métier de pouvoir n’a pas fait taire l’étude."
         },
         {
+            id: 'dulcie', fr: 'Dulcie de Worms', he: 'דולצא', f: true, cat: 'commerce', also: ['ecrit'], job: 'Femme d’affaires et enseignante des femmes', era: 'moyenage', when: 'Worms, mort en 1196', type: 'histoire',
+            src: 'Élégie de son mari, Éléazar de Worms', open: null,
+            story: "Épouse d’Éléazar de Worms, elle gagne la vie du foyer par le commerce et les prêts, tandis que son mari étudie. L’élégie qu’il lui consacre dit aussi qu’elle enseignait aux femmes et dirigeait leurs chants à la synagogue. Elle est tuée en 1196 lors d’une attaque contre leur maison, avec leurs deux filles.",
+            lesson: "Au Moyen Âge, des femmes font vivre la maison par le commerce, et enseignent : la Torah d’un mari peut reposer sur le travail de son épouse."
+        },
+        {
+            id: 'david-maimon', fr: 'David ben Maïmon', he: 'דוד בן מימון', cat: 'commerce', job: 'Marchand de pierres précieuses', era: 'moyenage', when: 'Égypte, mort vers 1170', type: 'histoire',
+            src: 'Lettres du Rambam (Guéniza du Caire)', open: null,
+            story: "Frère cadet du Rambam, il commerce les pierres précieuses vers l’Inde et subvient aux besoins de la famille pendant que son frère étudie. Il meurt en mer, avec sa fortune, vers 1170. Le Rambam, accablé, tombe malade, puis devient médecin pour gagner sa vie.",
+            lesson: "Derrière le Guide des égarés, il y a un frère négociant : la Torah du Rambam a d’abord reposé sur le travail d’un autre."
+        },
+
+        {
             id: 'rachi', fr: 'Rachi', he: 'רש״י', cat: 'terre', also: ['ecrit'], job: 'Viticulteur (selon la tradition)', era: 'moyenage', when: 'Troyes, 1040-1105', type: 'tradition',
             src: 'Tradition juive de Troyes ; ses commentaires et ses réponses', open: null,
             story: "La tradition juive en fait un viticulteur de Troyes, en Champagne. Ses commentaires et ses réponses décrivent avec précision la vigne, la vendange, le pressoir et le vin.",
@@ -345,6 +426,25 @@
             lesson: "Le fondateur du hassidisme a exercé des métiers très humbles : celui qui mène les enfants à l’étude, puis celui qui reçoit l’étranger.",
             tr: 'bst'
         },
+        {
+            id: 'montefiore', fr: 'Moïse Montefiore', he: 'משה מונטיפיורי', cat: 'commerce', also: ['cour'], job: 'Agent de change, puis philanthrope', era: 'moderne', when: 'Londres, 1784-1885', type: 'histoire',
+            src: 'Biographies de Sir Moses Montefiore', open: null,
+            story: "Il fait fortune comme agent de change à Londres, puis se retire des affaires pour se consacrer à l’aide aux communautés juives. Il intervient auprès de souverains pour défendre des Juifs persécutés et fait construire à Jérusalem le quartier de Mishkenot Sha’ananim (1860). Il vit plus de cent ans.",
+            lesson: "La réussite financière est un moyen : Montefiore l’emploie à défendre ses frères et à bâtir hors des murs de Jérusalem."
+        },
+        {
+            id: 'henrietta-szold', fr: 'Henrietta Szold', he: 'הנריאטה סולד', f: true, cat: 'ecrit', also: ['cour'], job: 'Éditrice et fondatrice de Hadassah', era: 'moderne', when: 'Baltimore puis Jérusalem, 1860-1945', type: 'histoire',
+            src: 'Biographies de Henrietta Szold', open: null,
+            story: "Fille d’un rabbin de Baltimore, elle travaille comme éditrice et traductrice pour la Jewish Publication Society. Elle fonde Hadassah en 1912, s’installe en Eretz Israël, et dirige à partir de 1933 l’Alyat HaNoar, qui sauve des milliers d’enfants d’Europe.",
+            lesson: "Son métier d’éditrice a nourri la Torah ; son métier de bâtisseuse a sauvé des enfants : elle n’a pas séparé l’étude de l’action."
+        },
+        {
+            id: 'golda-meir', fr: 'Golda Meir', he: 'גולדה מאיר', f: true, cat: 'cour', also: ['metier'], job: 'Institutrice, puis Première ministre', era: 'moderne', when: 'Milwaukee puis Israël, 1898-1978', type: 'histoire',
+            src: 'Biographies de Golda Meir', open: null,
+            story: "Élevée à Milwaukee, elle enseigne à l’école yiddish de la ville avant de s’installer en Eretz Israël en 1921. Elle devient ministre du Travail, puis des Affaires étrangères, et exerce de 1969 à 1974 la fonction de Première ministre d’Israël.",
+            lesson: "Une institutrice devenue chef de gouvernement : le chemin de Golda Meir montre ce qu’une femme peut faire de son métier d’éducatrice."
+        },
+
         {
             id: 'hafets-haim', fr: 'Hafets Haïm (Rabbi Israël Méïr Kagan)', he: 'החפץ חיים', cat: 'commerce', also: ['ecrit'], job: 'Épicier', era: 'moderne', when: 'Radin, 1838-1933', type: 'histoire',
             src: 'Notices biographiques ; récits de ses élèves', open: null,

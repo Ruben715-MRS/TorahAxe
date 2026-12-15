@@ -81,7 +81,7 @@
             if (seen[f.id]) out.push(tag + ' : identifiant en double');
             seen[f.id] = true;
             ['fr', 'he', 'job', 'when', 'src', 'story', 'lesson'].forEach(function (k) {
-                if (typeof f[k] !== 'string' || f[k].trim().length < 3) out.push(tag + ' : « ' + k + ' » manquant');
+                if (typeof f[k] !== 'string' || f[k].trim().length < (k === 'he' ? 2 : 3)) out.push(tag + ' : « ' + k + ' » manquant');
             });
             if (cats.indexOf(f.cat) < 0) out.push(tag + ' : famille de métiers inconnue');
             (f.also || []).forEach(function (c) { if (cats.indexOf(c) < 0 || c === f.cat) out.push(tag + ' : « also » : ' + c); });
