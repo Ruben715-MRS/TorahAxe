@@ -85,9 +85,9 @@ parts.forEach((p, i) => {
 });
 const out = '// GÉNÉRÉ par scripts/build_rambam_yomi.js à partir de @hebcal/learning, croisé avec data/sefarim/ (rambam). Ne pas éditer à la main.\n' +
     '// Le Rambam du jour. DAYS[k], pour le jour k (de 0 à 1 016) du cycle de 1 chapitre = [partie (rang dans PARTS), de, à] ; DAYS3[k], pour le jour k (de 0 à 338) du cycle de 3 chapitres = une liste de [partie, de, à] ; « de » et « à » : des numéros de chapitre, ou de paragraphe pour la transmission\n' +
-    '// de la Loi orale et les listes des commandements (parties d\'un seul chapitre). PARTS : [identifiant, nom français, nom hébreu].\n' +
+    '// de la Loi orale et les listes des commandements (parties d\'un seul chapitre). PARTS : [identifiant, nom français, nom hébreu, taille : le nombre de paragraphes d\'une liste, ou de chapitres].\n' +
     '(function (root, factory) {\n    if (typeof module === \'object\' && module.exports) module.exports = factory();\n    else root.RambamYomiTable = factory();\n}(typeof self !== \'undefined\' ? self : this, function () {\n    \'use strict\';\n' +
-    '    return {\n        PARTS: ' + JSON.stringify(parts.map(p => [p.id, p.fr, p.he])) + ',\n        DAYS: ' + JSON.stringify(days) + ',\n        DAYS3: ' + JSON.stringify(days3) + '\n    };\n}));\n';
+    '    return {\n        PARTS: ' + JSON.stringify(parts.map(p => [p.id, p.fr, p.he, p.chapters.length === 1 ? p.chapters[0] : p.chapters.length])) + ',\n        DAYS: ' + JSON.stringify(days) + ',\n        DAYS3: ' + JSON.stringify(days3) + '\n    };\n}));\n';
 fs.writeFileSync(path.join(root, 'js/rambamYomiTable.js'), out);
 notes.forEach(a => console.log('  ! ' + a));
 console.log('js/rambamYomiTable.js : ' + days.length + ' jours, ' + parts.length + ' parties');
