@@ -5,7 +5,7 @@
 // sinon `fallback` (le message habituel de l'écran). Le texte est toujours disponible sans réseau une fois le pack téléchargé (Réglages › Textes hors-ligne).
 function packErrorText(e, fallback) {
     const id = e && e.packId;
-    const m = id && typeof TorahPacks !== 'undefined' && TorahPacks.active() ? TorahPacks.manifestSync() : null;
+    const m = id && typeof TorahPacks !== 'undefined' && TorahPacks.native() ? TorahPacks.manifestSync() : null;
     return m && m.packs[id] ? t('tools.pack_missing', { label: m.packs[id].label }) : fallback;
 }
 
@@ -13,7 +13,7 @@ function packErrorText(e, fallback) {
 // sinon `fallback`. `retry` est rappelé quand le pack est complet (l'écran se redessine). L'explication technique (HTTP 403, « Failed to fetch »…) est affichée en petit.
 function packShowError(msg, e, fallback, retry) {
     const id = e && e.packId;
-    const m = id && typeof TorahPacks !== 'undefined' && TorahPacks.active() ? TorahPacks.manifestSync() : null;
+    const m = id && typeof TorahPacks !== 'undefined' && TorahPacks.native() ? TorahPacks.manifestSync() : null;
     msg.textContent = '';
     if (!m || !m.packs[id]) { msg.textContent = fallback; return; }
     const pack = m.packs[id];
@@ -93,6 +93,15 @@ const TorahPacks = (() => {
         try { return c && c.isNativePlatform && c.isNativePlatform() && c.Plugins && c.Plugins.Filesystem ? c.Plugins.Filesystem : null; } catch (e) { return null; }
     }
     function active() { return !!(realFetch && fs()); }
+    // Application native (même si le plugin de stockage n'est pas encore prêt au chargement de la page : on l'attend à chaque lecture plutôt qu'une seule fois, au démarrage).
+    function native() {
+        const c = window.Capacitor;
+        try { return !!(realFetch && c && c.isNativePlatform && c.isNativePlatform()); } catch (e) { return false; }
+    }
+    function tag(e, rel) {   // marque l'erreur d'un fichier de pack : les écrans proposent alors le téléchargement
+        if (e && typeof e === 'object') e.packId = DataPacksCore.packOf(manifest, rel);
+        return e;
+    }
 
     function loadManifest() {
         if (!manifestPromise) {
@@ -141,6 +150,8 @@ const TorahPacks = (() => {
         if (!rel || rel === 'packs.json') return realFetch(input, init);
         return loadManifest().then(m => {
             if (!m || !DataPacksCore.packOf(m, rel)) return realFetch(input, init);
+            // Sans stockage disponible, on lit le texte en ligne sans le garder (mieux qu'une erreur).
+            if (!fs()) return realFetch(DataPacksCore.remoteUrl(m, rel)).then(r => { if (!r.ok) throw tag(new Error('HTTP ' + r.status), rel); return r; }, e => { throw tag(e, rel); });
             return readLocal(rel).then(text => {
                 if (text !== null && !stale.has(rel)) return jsonResponse(text);
                 // Absent, ou périmé : on télécharge ; hors connexion, un texte périmé vaut mieux que pas de texte.
@@ -164,6 +175,7 @@ const TorahPacks = (() => {
 
     // Télécharge tout ce qui manque d'un pack, 4 fichiers à la fois. `onProgress({ done, total })`. Résout { failed }.
     function downloadPack(id, onProgress) {
+        if (!fs()) return Promise.reject(new Error('stockage de l\'appareil indisponible'));
         return status(id).then(st => {
             if (!st) return { failed: 0 };
             const todo = st.missing.slice();
@@ -183,6 +195,6 @@ const TorahPacks = (() => {
 
     function manifestNow() { return loadManifest(); }
 
-    if (active()) window.fetch = packFetch;
-    return { active, manifest: manifestNow, manifestSync: () => manifest, status, downloadPack, removePack };
+    if (native()) window.fetch = packFetch;
+    return { active, native, manifest: manifestNow, manifestSync: () => manifest, status, downloadPack, removePack };
 })();
