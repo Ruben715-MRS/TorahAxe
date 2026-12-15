@@ -14,13 +14,35 @@
     var LOCAL_DIR = 'packs/';
 
     // Chemin d'une adresse relativement à data/ (« talmud/shabbat.json »), ou null si elle n'est pas dans data/. `base` : l'adresse de la page.
+    // Chemin relatif à data/ d'une adresse, calculé sur le texte (sans new URL : WebKit gère mal
+    // les adresses capacitor:// — origine « null », chemins vides — et renvoyait null).
     function dataPath(url, base) {
-        var u, b;
-        try { b = new URL(base); u = new URL(url, b); } catch (e) { return null; }
-        if (u.origin !== b.origin) return null;
-        var dir = b.pathname.slice(0, b.pathname.lastIndexOf('/') + 1);
-        if (u.pathname.indexOf(dir + 'data/') !== 0) return null;
-        var rel = u.pathname.slice(dir.length + 'data/'.length);
+        var re = /^[a-z][a-z0-9+.\-]*:\/\/[^\/?#]*/i;
+        var s = String(url), bs = String(base);
+        var root = re.exec(bs);
+        if (!root) return null;
+        root = root[0];
+        var baseRest = bs.slice(root.length).split(/[?#]/)[0];
+        var dir = baseRest.slice(0, baseRest.lastIndexOf('/') + 1) || '/';
+        var path;
+        if (re.test(s)) {
+            if (s.slice(0, root.length).toLowerCase() !== root.toLowerCase()) return null;
+            path = s.slice(root.length).split(/[?#]/)[0];
+        } else if (/^[a-z][a-z0-9+.\-]*:/i.test(s) || s.slice(0, 2) === '//') {
+            return null;
+        } else {
+            path = s.split(/[?#]/)[0];
+            if (path.charAt(0) !== '/') path = dir + path;
+        }
+        var out = [], parts = path.split('/');
+        for (var i = 0; i < parts.length; i++) {
+            if (parts[i] === '..') { if (out.length > 1) out.pop(); }
+            else if (parts[i] !== '.') out.push(parts[i]);
+        }
+        path = out.join('/');
+        if (path.charAt(0) !== '/') path = '/' + path;
+        if (path.indexOf(dir + 'data/') !== 0) return null;
+        var rel = path.slice(dir.length + 'data/'.length);
         try { rel = decodeURIComponent(rel); } catch (e) { return null; }
         return rel && rel.indexOf('..') === -1 ? rel : null;
     }
