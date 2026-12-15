@@ -60,9 +60,35 @@ function cyclesRow(s, first, fixed, israel) {
     return row;
 }
 
-// L'étagère « Mes livres » : une reliure par cycle, qui se remplit du bas vers le haut selon l'avancement du cycle. L'ordre est fixe (celui de CyclesCore.ids),
-// pour que chaque livre garde sa place d'un jour à l'autre ; les hauteurs varient un peu, comme des livres rangés.
-const CYCLES_SPINE_HEIGHTS = [186, 160, 176, 150, 182, 168, 156];
+// L'étagère « Mes livres » : une reliure par cycle, qui se remplit du bas vers le haut selon l'avancement du cycle. Par défaut l'ordre est fixe (celui de la Bibliothèque),
+// pour que chaque livre garde sa place d'un jour à l'autre ; un réglage met le prochain siyoum en premier.
+// La hauteur d'une reliure suit le volume du texte (CyclesCore.heightFraction : mots de nos données, échelle logarithmique) : de CYCLES_SPINE_MIN à CYCLES_SPINE_MAX pixels.
+const CYCLES_SPINE_MIN = 120, CYCLES_SPINE_MAX = 210;
+const CYCLES_ORDER_KEY = 'torahaxe_cycles_order_v1';
+
+// L'ordre des livres (étagère et cartes « par livre ») : 'library' (fixe, celui de la Bibliothèque) ou 'siyoum' (le prochain siyoum d'abord). Un réglage d'affichage, gardé sur l'appareil.
+function cyclesOrder() {
+    try { return localStorage.getItem(CYCLES_ORDER_KEY) === 'siyoum' ? 'siyoum' : 'library'; } catch (e) { return 'library'; }
+}
+function cyclesSetOrder(mode) {
+    try { localStorage.setItem(CYCLES_ORDER_KEY, mode === 'siyoum' ? 'siyoum' : 'library'); } catch (e) { /* stockage refusé : l'ordre ne sera pas gardé */ }
+}
+
+function cyclesOrderControl(redraw) {
+    const tabs = pEl('div', 'tool-tabs progress-tabs cycles-order');
+    tabs.dataset.n = '2';
+    tabs.setAttribute('role', 'group');
+    tabs.setAttribute('aria-label', t('cycles.order_aria'));
+    const current = cyclesOrder();
+    [['library', 'cycles.order_library'], ['siyoum', 'cycles.order_siyoum']].forEach(([id, key]) => {
+        const b = pEl('button', 'tool-tab', t(key));
+        b.type = 'button';
+        b.setAttribute('aria-pressed', current === id ? 'true' : 'false');
+        b.onclick = () => { if (cyclesOrder() !== id) { cyclesSetOrder(id); redraw(); } };
+        tabs.appendChild(b);
+    });
+    return tabs;
+}
 
 // --- L'étude du jour de chaque livre ---------------------------------------------------------------------------------------------------------------
 // La montée du jour, comme sur l'accueil : dimanche = Richon … vendredi = Chichi ; le Chabbat, toute la paracha (0).
@@ -148,16 +174,15 @@ function cyclesDaysText(s) {
     return s.daysLeft === 0 ? t('cycles.days_today') : t(s.daysLeft === 1 ? 'cycles.shelf_days_one' : 'cycles.shelf_days_many', { n: s.daysLeft });
 }
 
-function cyclesShelf(list, fixed, israel) {
+function cyclesShelf(list, fixed, israel, redraw) {
     const box = pEl('div', 'progress-cycles cycle-shelf-box');
     box.appendChild(pEl('h2', 'home-section-title', t('cycles.shelf_title')));
     box.appendChild(pEl('p', 'tool-small progress-cycles-intro', t('cycles.shelf_sub')));
+    box.appendChild(cyclesOrderControl(redraw));
     const shelf = pEl('div', 'cycle-shelf');
     const labels = pEl('div', 'cycle-labels');
-    const byId = {};
-    list.forEach(s => { byId[s.id] = s; });
-    CyclesCore.ids.filter(id => byId[id]).forEach((id, i) => {
-        const s = byId[id];
+    CyclesCore.arrange(list, cyclesOrder()).forEach(s => {
+        const id = s.id;
         const name = t('cycles.' + id);
         // Une reliure est un bouton quand elle ouvre quelque chose.
         const open = cyclesOpener(s, fixed, israel);
@@ -168,7 +193,7 @@ function cyclesShelf(list, fixed, israel) {
         book.setAttribute('aria-label', t('cycles.shelf_aria', { name: name, pct: s.pct, days: cyclesDaysText(s) }));
         // Le haut de la reliure (le titre) ne se remplit jamais : seul le corps monte avec le cycle.
         const spine = pEl('span', 'cycle-spine');
-        spine.style.height = CYCLES_SPINE_HEIGHTS[i % CYCLES_SPINE_HEIGHTS.length] + 'px';
+        spine.style.height = Math.round(CYCLES_SPINE_MIN + (CYCLES_SPINE_MAX - CYCLES_SPINE_MIN) * CyclesCore.heightFraction(id)) + 'px';
         const head = pEl('span', 'cycle-spine-head');
         head.appendChild(pEl('b', '', s.pct + '%'));
         const he = pEl('span', 'cycle-spine-he', t('cycles.' + id + '_he'));
@@ -273,10 +298,8 @@ function cyclesBookCard(s, fixed, israel) {
 }
 
 function cyclesBooks(list, fixed, israel) {
-    const byId = {};
-    list.forEach(s => { byId[s.id] = s; });
     const grid = pEl('div', 'cycles-grid');
-    CyclesCore.ids.filter(id => byId[id]).forEach(id => grid.appendChild(cyclesBookCard(byId[id], fixed, israel)));
+    CyclesCore.arrange(list, cyclesOrder()).forEach(s => grid.appendChild(cyclesBookCard(s, fixed, israel)));
     return grid;
 }
 
@@ -300,9 +323,9 @@ function cyclesRender(body) {
     const draw = () => {
         toolClear(root);
         root.appendChild(cyclesToggle(draw));
-        if (cyclesView === 'books') { root.appendChild(cyclesBooks(list, fixed, israel)); return; }
+        if (cyclesView === 'books') { root.appendChild(cyclesOrderControl(draw)); root.appendChild(cyclesBooks(list, fixed, israel)); return; }
         root.appendChild(cyclesYearLine(fixed));
-        root.appendChild(cyclesShelf(list, fixed, israel));
+        root.appendChild(cyclesShelf(list, fixed, israel, draw));
         root.appendChild(cyclesUpcoming(list, fixed, israel));
     };
     draw();
