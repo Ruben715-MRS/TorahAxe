@@ -19,7 +19,7 @@ function apApply() {
 
 const AP_GROUPS = [
     { key: 'theme', label: 'Apparence', options: [['auto', 'Auto'], ['light', 'Clair'], ['dark', 'Sombre']],
-      note: '« Auto » suit le réglage clair/sombre programmé sur votre système.' },
+      note: '« Auto » suit le réglage clair/sombre programmé sur votre système. L\'icône de l\'app (claire ou sombre) se règle depuis l\'écran d\'accueil de l\'iPhone : appui long sur le fond, puis Modifier > Personnaliser (iOS 18 ou plus).' },
     { key: 'wallpaper', label: 'Fond d\'écran', options: [['none', 'Aucun'], ['sand', 'Sable'], ['sky', 'Ciel'], ['sage', 'Sauge'], ['slate', 'Ardoise']],
       note: 'Un fond de couleur douce, visible derrière les écrans. Il s\'adapte au mode clair ou sombre.' },
     { key: 'motif', label: 'Motif', options: [['none', 'Aucun'], ['dots', 'Points'], ['grid', 'Quadrillage'], ['meander', 'Frise']],
