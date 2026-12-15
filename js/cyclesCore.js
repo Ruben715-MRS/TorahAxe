@@ -67,6 +67,11 @@
         { id: 'mishna', period: chained(MY.START, MY.DAYS, 1) }
     ];
 
+    // L'ordre d'affichage (l'étagère, les cartes « par livre ») : toujours le même, pour que chaque livre garde sa place ; c'est celui de la Bibliothèque, du Tanakh au Tanya
+    // (Torah, Téhilim, Michna, Talmud, Michné Torah, Tanya), les deux parcours du Rambam côte à côte. Seuls les prochains siyoumim (`upcoming`) sont classés par date.
+    var ORDER = ['houmach', 'tehilim', 'mishna', 'daf', 'rambam3', 'rambam1', 'tanya'];
+    DEFS.sort(function (a, b) { return ORDER.indexOf(a.id) - ORDER.indexOf(b.id); });
+
     // La paracha de la semaine (Chabbat à partir du jour) et ce qu'il reste à lire : { parasha : [indices dans parashot.json] | null, left : nombre de parachiot après celle-ci }.
     function houmachExtra(fixed, period, israel) {
         if (fixed >= period.last) return { parasha: null, left: 0 };
@@ -103,12 +108,12 @@
         return out;
     }
 
-    // Tous les cycles, dans l'ordre de DEFS.
+    // Tous les cycles, dans l'ordre d'affichage (ORDER).
     function all(fixed, opts) {
         return DEFS.map(function (d) { return state(d.id, fixed, opts); }).filter(Boolean);
     }
 
-    // Les prochains siyoumim : tous les cycles, du plus proche au plus lointain (à égalité : l'ordre de DEFS).
+    // Les prochains siyoumim : tous les cycles, du plus proche au plus lointain (à égalité : l'ordre d'affichage).
     function upcoming(fixed, opts) {
         return all(fixed, opts).map(function (s, i) { return { s: s, i: i }; })
             .sort(function (a, b) { return a.s.daysLeft - b.s.daysLeft || a.i - b.i; })
