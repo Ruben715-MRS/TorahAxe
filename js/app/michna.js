@@ -61,6 +61,7 @@ function michnaSavePrefs() {
 }
 
 function toolMichnaInit() {
+    if (typeof packOffer === 'function') packOffer('tool-michna-msg', 'michna');
     autoScrollClose('michna');
     readerSheetCloseAll('screen-tool-michna');
     readerLookupClose('michna');
