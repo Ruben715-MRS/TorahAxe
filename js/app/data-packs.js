@@ -72,7 +72,7 @@ function packShowError(msg, e, fallback, retry) {
     const id = e && e.packId;
     const m = id && typeof TorahPacks !== 'undefined' && TorahPacks.native() ? TorahPacks.manifestSync() : null;
     msg.textContent = '';
-    if (!m || !m.packs[id]) { msg.textContent = fallback; return; }
+    if (!m || !m.packs[id]) { msg.textContent = fallback + (typeof TorahPacks !== 'undefined' && TorahPacks.native() && e && e.message ? ' (' + String(e.message) + ')' : ''); return; }
     const reason = e && e.message ? 'Détail : ' + String(e.message) : '';
     msg.appendChild(packCard(id, m.packs[id], 'Ce texte fait partie de « ' + m.packs[id].label + ' », qui n\'est pas encore sur l\'appareil.', reason, () => { msg.textContent = ''; if (retry) retry(); }));
 }
@@ -221,6 +221,11 @@ const TorahPacks = (() => {
 
     function manifestNow() { return loadManifest(); }
 
-    if (native()) window.fetch = packFetch;
-    return { active, native, manifest: manifestNow, manifestSync: () => manifest, status, downloadPack, removePack };
+    // On remplace fetch et on verrouille : si autre chose (le pont Capacitor, un autre script) le réaffecte plus tard, les lectures de textes de pack ne repartent pas vers le binaire, où elles n'existent pas.
+    if (native()) {
+        try { Object.defineProperty(window, 'fetch', { configurable: true, get: () => packFetch, set: () => { /* ignoré */ } }); } catch (e) { window.fetch = packFetch; }
+    }
+    // Pour l'écran Réglages : l'interception est-elle bien en place ?
+    function diagnose() { return { native: native(), stockage: !!fs(), interception: window.fetch === packFetch, manifeste: !!manifest }; }
+    return { active, native, diagnose, manifest: manifestNow, manifestSync: () => manifest, status, downloadPack, removePack };
 })();
