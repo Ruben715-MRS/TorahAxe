@@ -538,6 +538,11 @@
 .sd-chip.is-minyan.is-hazan { background: var(--home-gold, #96621a); color: #fff; }
 .sd-minyan.is-kahal { border-inline-start: 3px solid var(--muted-text); }
 .sd-opt-role { flex-wrap: wrap; gap: 8px; }
+.sd-opt-role .sd-seg-btns { flex-wrap: wrap; flex: 1 1 auto; justify-content: flex-end; }
+.sd-opt-role .sd-seg-btns button { min-width: 0; padding: 0 16px; white-space: nowrap; }
+.sd-seg-btns button:disabled { cursor: default; }
+.sd-opt-role .sd-seg-btns button:disabled:not([aria-pressed="true"]) { opacity: 0.45; }
+.sd-opt-role .sd-seg-btns button[aria-pressed="true"] { background: var(--selected-tint); border-color: var(--primary-blue); }
 
 /* La consigne « les mots en araméen se disent à voix basse » : sa propre ligne (sinon elle se coupe en fin de ligne dans le texte hébreu). */
 .sd-aram-note { display: block; text-align: left; margin: 6px 0; }

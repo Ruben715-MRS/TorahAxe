@@ -958,6 +958,7 @@ function sdDayNoteLabels(ctx, base) {
 }
 
 function sdRender() {
+    sdEnforceGender();
     const body = toolEl('tool-siddur-body');
     const screen = toolEl('screen-tool-siddur');
     toolClear(body);
@@ -1938,6 +1939,7 @@ function sdOpenDisplay() {
             const btn = sdEl('button', '', txt);
             btn.type = 'button';
             btn.dataset.role = id;
+            if (sdIsWoman()) btn.disabled = true;
             btn.onclick = () => { sdSetRole(id); roleBtns.forEach(x => x.setAttribute('aria-pressed', x.dataset.role === sdRole() ? 'true' : 'false')); setHouseRow(); sdRerender(); };
             roleSeg.appendChild(btn);
             return btn;
@@ -1945,6 +1947,7 @@ function sdOpenDisplay() {
         roleBtns.forEach(x => x.setAttribute('aria-pressed', x.dataset.role === sdRole() ? 'true' : 'false'));
         roleRow.appendChild(roleSeg);
         body.appendChild(roleRow);
+        if (sdIsWoman()) body.appendChild(sdEl('p', 'sd-sheet-note sd-opt-hint', 'Profil « Femme » : une femme n\'a pas besoin de minyan pour prier, le mode reste « Seul » ; les passages réservés au minyan sont marqués « Femme : on saute ».'));
         if (sdRite() === 'sefarade') {
             const kmn = sdSwitch('Seul : ajouter « El Mélekh néeman » avant le Chéma', sdPrefs.kmn !== false, (on) => { sdPrefs.kmn = on; sdSavePrefs(); sdRerender(); });
             kmn.querySelector('button').id = 'sd-kmn';
@@ -3374,7 +3377,7 @@ function sdMinyanBox(name, kind) {
     if (skip) {
         b.classList.add('is-skipped');
         b.title = hs ? hs.hint : SiddurMinyanCore.aloneHint(name);
-        tag.appendChild(sdEl('span', 'sd-minyan-skip', SiddurMinyanCore.SKIP_LABEL));
+        tag.appendChild(sdEl('span', 'sd-minyan-skip', sdSkipLabel()));
     }
     if (role) b.classList.add('is-' + role.who);
     b.appendChild(tag);
@@ -3543,8 +3546,24 @@ function sdTahanounMinyan(bares, i) {
     return null;
 }
 // Le réglage « Je prie : avec un minyan / seul », en tête du Tahanoun : seul, les blocs « Avec minyan » sont estompés et marqués « on saute ».
+// Profil « Femme » : une femme n'a jamais besoin de minyan pour prier, le mode est donc « Seul » en permanence. Le choix fait avant (minyan / officiant / maison en deuil)
+// est mis de côté, sans être perdu : il revient si le profil repasse à « Homme ».
+function sdIsWoman() { return typeof profileGender === 'function' && profileGender() === 'f'; }
+function sdEnforceGender() {
+    if (sdIsWoman()) {
+        if (!sdPrefs.manRole) sdPrefs.manRole = { alone: !!sdPrefs.alone, officiant: !!sdPrefs.officiant, house: !!sdPrefs.house };
+        sdPrefs.alone = true; sdPrefs.officiant = false; sdPrefs.house = false;
+    } else if (sdPrefs.manRole) {
+        const m = sdPrefs.manRole;
+        delete sdPrefs.manRole;
+        sdPrefs.alone = !!m.alone; sdPrefs.officiant = !!m.officiant; sdPrefs.house = !!m.house && !m.alone;
+        sdSavePrefs();
+    }
+}
+function sdSkipLabel() { return sdIsWoman() ? 'Femme : on saute' : SiddurMinyanCore.SKIP_LABEL; }
 function sdRole() { return sdPrefs.alone ? 'seul' : sdPrefs.officiant ? 'officiant' : 'minyan'; }
 function sdSetRole(r) {
+    if (sdIsWoman()) return;      // profil « Femme » : toujours « Seul »
     sdPrefs.alone = r === 'seul';
     sdPrefs.officiant = r === 'officiant';
     if (sdPrefs.alone) sdPrefs.house = false;      // seul : un endeuillé récite le Tahanoun
@@ -3561,6 +3580,7 @@ function sdTahanounControls() {
         const b = sdEl('button', '', txt);
         b.type = 'button';
         b.setAttribute('aria-pressed', sdPrefs.alone === v ? 'true' : 'false');
+        if (sdIsWoman()) b.disabled = true;
         b.onclick = () => { sdSetRole(v ? 'seul' : sdPrefs.officiant ? 'officiant' : 'minyan'); sdRerender(); };
         seg.appendChild(b);
     });
