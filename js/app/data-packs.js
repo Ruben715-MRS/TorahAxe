@@ -79,7 +79,44 @@ function packShowError(msg, e, fallback, retry) {
 
 // Proposition permanente en haut d'un écran (Michna, Talmud) : tant que le pack `id` n'est pas complet sur l'appareil, une carte propose de le télécharger.
 // `anchorId` : l'élément (le message de l'écran) devant lequel la carte s'insère. Sans effet sur le web et dans l'app qui embarque tout.
-function packOffer(anchorId, id) {
+const PACK_DISMISS_KEY = 'torahaxe_pack_dismissed_v1';
+function packDismissed(key) { try { return !!(JSON.parse(localStorage.getItem(PACK_DISMISS_KEY)) || {})[key]; } catch (e) { return false; } }
+function packDismiss(key) { try { const d = JSON.parse(localStorage.getItem(PACK_DISMISS_KEY)) || {}; d[key] = true; localStorage.setItem(PACK_DISMISS_KEY, JSON.stringify(d)); } catch (e) { /* tant pis : l'encadré reviendra */ } }
+
+// Petite croix en haut à droite d'une carte ; `onClick` la masque.
+function packCloseButton(onClick) {
+    const x = document.createElement('button');
+    x.type = 'button';
+    x.className = 'pk-close';
+    x.setAttribute('aria-label', 'Masquer cet encadré');
+    x.title = 'Masquer (toujours disponible dans Aa › Textes hors-ligne et dans Réglages)';
+    x.textContent = '×';
+    x.onclick = onClick;
+    return x;
+}
+
+// Encadré en tête d'une zone de texte (le commentaire ouvert dans son panneau). Masquable ; ne se montre que si le pack `id` est incomplet.
+// `dismissKey` : sous quel nom se retient le masquage ; `onDone` : rappelé quand le téléchargement est fini (la zone se refait).
+function packInline(container, id, dismissKey, onDone) {
+    if (typeof TorahPacks === 'undefined' || !TorahPacks.native() || !container) return;
+    const token = container._pkToken = (container._pkToken || 0) + 1;   // la zone est reconstruite à chaque affichage : on ignore une réponse tardive
+    TorahPacks.manifest().then(m => {
+        if (!m || !m.packs[id]) return;
+        return TorahPacks.status(id).then(prog => {
+            if (container._pkToken !== token || !prog || prog.complete) return;
+            const st = DataPacksCore.state(prog);
+            if (packDismissed(dismissKey) && st !== 'outdated') return;
+            const text = st === 'outdated' ? 'Des textes de « ' + m.packs[id].label + ' » ont été corrigés. Mettez-les à jour pour avoir la dernière version.'
+                : 'Pour lire ces commentaires sans connexion, téléchargez « ' + m.packs[id].label + ' ». Sans cela, chaque texte se télécharge à sa première ouverture (connexion nécessaire).';
+            const label = st === 'outdated' ? 'Mettre à jour' : (st === 'partial' ? 'Compléter' : 'Télécharger');
+            const card = packCard(id, { bytes: prog.missingBytes }, text, '', onDone, label);
+            card.appendChild(packCloseButton(() => { packDismiss(dismissKey); card.remove(); }));
+            container.insertBefore(card, container.firstChild);
+        });
+    }).catch(() => { /* pas d'encadré : le commentaire s'affiche quand même */ });
+}
+
+function packOffer(anchorId, id, pageCard) {
     if (typeof TorahPacks === 'undefined' || !TorahPacks.native()) return;
     const anchor = document.getElementById(anchorId);
     if (!anchor || !anchor.parentNode) return;
@@ -89,9 +126,7 @@ function packOffer(anchorId, id) {
     // Le même encadré est aussi rangé dans le panneau « Aa » de l'écran (anchorId « tool-michna-msg » → « tool-michna-sheet-pack »), où il reste accessible une fois masqué ici.
     const sheetBox = document.getElementById(anchorId.replace(/-msg$/, '') + '-sheet-pack');
     const sheetHost = sheetBox && sheetBox.querySelector('div');
-    const DISMISS_KEY = 'torahaxe_pack_dismissed_v1';
-    const dismissed = () => { try { return JSON.parse(localStorage.getItem(DISMISS_KEY)) || {}; } catch (e) { return {}; } };
-    const refresh = () => packOffer(anchorId, id);
+    const refresh = () => packOffer(anchorId, id, pageCard);
     TorahPacks.manifest().then(m => {
         if (!m || !m.packs[id]) return;
         return TorahPacks.status(id).then(prog => {
@@ -105,16 +140,9 @@ function packOffer(anchorId, id) {
             const label = st === 'outdated' ? 'Mettre à jour' : (st === 'partial' ? 'Compléter' : 'Télécharger');
             if (sheetHost) { sheetHost.appendChild(packCard(id, { bytes: prog.missingBytes }, text, '', refresh, label)); sheetBox.hidden = false; }
             // Masqué par l'utilisateur : l'encadré ne revient en haut de l'écran que pour une mise à jour (textes corrigés).
-            if (dismissed()[id] && st !== 'outdated') return;
+            if (pageCard === false || (packDismissed(id) && st !== 'outdated')) return;
             const card = packCard(id, { bytes: prog.missingBytes }, text, '', refresh, label);
-            const x = document.createElement('button');
-            x.type = 'button';
-            x.className = 'pk-close';
-            x.setAttribute('aria-label', 'Masquer cet encadré');
-            x.title = 'Masquer (toujours disponible dans Aa › Textes hors-ligne et dans Réglages)';
-            x.textContent = '×';
-            x.onclick = () => { const d = dismissed(); d[id] = true; try { localStorage.setItem(DISMISS_KEY, JSON.stringify(d)); } catch (e) { /* tant pis : l'encadré reviendra */ } host.textContent = ''; };
-            card.appendChild(x);
+            card.appendChild(packCloseButton(() => { packDismiss(id); host.textContent = ''; }));
             host.appendChild(card);
         });
     }).catch(() => { /* pas de proposition : le reste de l'écran fonctionne */ });

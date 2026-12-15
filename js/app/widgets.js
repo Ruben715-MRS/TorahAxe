@@ -29,10 +29,18 @@ function widgetFetchJson(url) {
     return fetch(url).then(r => (r.ok ? r.json() : null)).catch(() => null);
 }
 
+let widgetTanya = null;   // { daily, book } : la leçon quotidienne du Tanya (data/sefarim/tanya)
+
 function widgetLoadData() {
     const jobs = [];
     if (typeof quoteLoad === 'function') jobs.push(quoteLoad());   // les citations (js/app/quote.js) pour le widget « Citation du jour »
     if (!widgetParashot) jobs.push(widgetFetchJson('data/torah/parashot.json').then(d => { widgetParashot = d && d.parashot ? d.parashot : null; }));
+    // La leçon du Tanya : son tableau des jours et la structure du livre (pour nommer la partie et le chapitre).
+    if (!widgetTanya) jobs.push(Promise.all([widgetFetchJson('data/sefarim/tanya/daily.json'), widgetFetchJson('data/sefarim/index.json')]).then(([daily, index]) => {
+        const books = index && Array.isArray(index.books) ? index.books : (Array.isArray(index) ? index : []);
+        const book = books.find(b => b && b.id === 'tanya');
+        widgetTanya = daily && book ? { daily: daily, book: book } : null;
+    }));
     if (!widgetHaftarot) jobs.push(widgetFetchJson('data/torah/haftarot.json').then(d => { widgetHaftarot = d; }));
     // hilloulot.json (dates vérifiées), complété des maîtres du fichier des tombeaux qui ont un jour et un mois précis (js/kevarimCore.js).
     if (!widgetHilloulot) jobs.push(Promise.all([widgetFetchJson('data/hilloulot/hilloulot.json'), widgetFetchJson('data/kevarim/kevarim.json')]).then(([d, k]) => {
@@ -131,12 +139,41 @@ function widgetHaftaraOf(civil, israel) {
     return refs && refs.length ? HaftarotCore.refsLabel(refs) : null;
 }
 
+// Les études quotidiennes que le widget « Étude du jour » ajoute au Daf, aux Téhilim, à la Michna et à la mitsva : Rambam, Tanya, Houmach, 'Hafets 'Haïm.
+// Le Rambam : seule la place dans le cycle est connue (pas le détail des chapitres du jour). Le Tanya : la leçon du jour, nommée par sa partie et son chapitre.
+function widgetCyclesOf(fixed, israel) {
+    if (typeof CyclesCore === 'undefined') return null;
+    const out = {};
+    const opts = { israel: !!israel };
+    const r = CyclesCore.state('rambam3', fixed, opts);
+    if (r) out.rambam = { text: t('widgets.rambam_text', { day: r.day, length: r.length }), sub: t('widgets.rambam_sub', { left: r.daysLeft }) };
+    const ty = CyclesCore.state('tanya', fixed, opts);
+    if (ty) {
+        let text = t('widgets.tanya_day', { day: ty.day, length: ty.length });
+        if (widgetTanya && typeof SefarimCore !== 'undefined' && typeof sefHebrewDate === 'function') {
+            const lesson = SefarimCore.tanyaLesson(widgetTanya.daily, sefHebrewDate(fixed));
+            const part = lesson ? widgetTanya.book.parts[lesson.from.part] : null;
+            if (part) text = part.fr + (part.unit ? ' · ' + part.unit + ' ' + (lesson.from.chapter + 1) : '');
+        }
+        out.tanya = { text: text, sub: t('widgets.tanya_sub', { day: ty.day, length: ty.length }) };
+    }
+    const h = CyclesCore.state('houmach', fixed, opts);
+    if (h && h.extra && h.extra.parasha && widgetParashot) {
+        const names = h.extra.parasha.map(k => widgetParashot[k]).filter(Boolean).map(x => x.fr);
+        if (names.length) out.houmach = { text: names.join(' – '), sub: h.extra.left > 0 ? t(h.extra.left === 1 ? 'cycles.left_one' : 'cycles.left_many', { n: h.extra.left }) : t('widgets.houmach_last') };
+    }
+    const chem = typeof chemTodayLesson === 'function' ? chemTodayLesson(fixed) : null;
+    if (chem) out.chemirat = { text: chem.day.titre, sub: t('chemirat.position', { n: chem.position.day, total: chem.total, cycle: chem.position.cycle }) };
+    return out;
+}
+
 // Les données des widgets, avec les textes de l'interface (ui/fr.json).
 function widgetBuild() {
     const HC = HebrewCalendarCore;
+    const israelOpt = typeof profileDomicile === 'function' && profileDomicile() ? profileDomicile() === 'israel' : undefined;
     const data = WidgetDataCore.build({
         place: widgetReadPlace(),
-        israel: typeof profileDomicile === 'function' && profileDomicile() ? profileDomicile() === 'israel' : undefined,
+        israel: israelOpt,
         opts: typeof zmStoredOpts === 'function' ? zmStoredOpts() : {},
         nowMs: Date.now(),
         days: WIDGET_DAYS,
@@ -144,6 +181,7 @@ function widgetBuild() {
         parashot: widgetParashot,
         mishnaOf: widgetMishnaOf,
         mitsvaOf: widgetMitsvaOf,
+        cyclesOf: fixed => widgetCyclesOf(fixed, israelOpt),
         haftaraOf: widgetHaftaraOf,
         hilloulot: widgetHilloulot,
         quoteOf: (fixed, h) => (typeof quoteData !== 'undefined' && quoteData ? QuoteOfDayCore.pick(fixed, quoteData, h) : null),
@@ -161,7 +199,7 @@ function widgetBuild() {
         }
     });
     // Les cartes d'étude masquées dans Réglages › Cartes d'étude du jour le sont aussi dans le widget.
-    data.studyCards = { daf: widgetStudyOn('daf'), tehilim: widgetStudyOn('tehilim'), mishna: widgetStudyOn('mishna'), mitsva: widgetStudyOn('mitsva') };
+    data.studyCards = { daf: widgetStudyOn('daf'), tehilim: widgetStudyOn('tehilim'), mishna: widgetStudyOn('mishna'), mitsva: widgetStudyOn('mitsva'), chemirat: widgetStudyOn('chemirat') };
     data.appearance = widgetThemeGet();
     return data;
 }
@@ -225,6 +263,15 @@ const WIDGET_ROUTES = {
         const my = day && typeof MishnaYomiCore !== 'undefined' ? MishnaYomiCore.forFixed(day.fixed) : null;
         if (!my) return false;
         michnaOpenAt(my.first.id, my.first.chapter, my.first.mishna, 'screen-main');
+    },
+    rambam: () => { if (typeof sefOpenBook !== 'function') return false; sefOpenBook('rambam', 'screen-main'); },
+    tanya: () => { if (typeof sefOpenTanyaToday !== 'function') return false; sefOpenTanyaToday(); },
+    chemirat: () => openTool('chemirat', 'screen-main'),
+    houmach: () => {
+        const day = widgetToday();
+        const par = day && typeof homeParashaName === 'function' ? homeParashaName(day) : null;
+        if (!par || typeof tanakhOpenParasha !== 'function') return false;
+        tanakhOpenParasha(par.index, 1);
     },
     omer: () => { if (typeof openOmer !== 'function') return false; openOmer('screen-main'); },
     dates: () => { if (typeof openDates !== 'function') return false; openDates('screen-main'); },

@@ -173,6 +173,9 @@
         if (mishna) out.mishna = mishna;
         var mitsva = input.mitsvaOf ? input.mitsvaOf(fixed) : null;
         if (mitsva) out.mitsva = mitsva;
+        // Les autres études quotidiennes (Rambam, Tanya, Houmach, 'Hafets 'Haïm) : { text, sub } chacune, fournies par l'appelant qui a leurs textes.
+        var more = input.cyclesOf ? input.cyclesOf(fixed) : null;
+        if (more) ['rambam', 'tanya', 'houmach', 'chemirat'].forEach(function (k) { if (more[k] && more[k].text) out[k] = more[k]; });
         return out;
     }
 

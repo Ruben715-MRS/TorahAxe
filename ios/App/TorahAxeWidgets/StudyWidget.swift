@@ -2,7 +2,8 @@ import SwiftUI
 import WidgetKit
 
 // T4 « Étude du jour » (moyen et grand) : le Daf Yomi, les Téhilim du mois, la Michna Yomit et la Mitsva du jour, comme les cartes de
-// l'accueil (celles masquées dans les réglages de l'app le sont aussi ici). Chaque ligne ouvre son texte dans l'app.
+// l'accueil (celles masquées dans les réglages de l'app le sont aussi ici) ; le grand format ajoute le Rambam, le Tanya, le Houmach et le
+// 'Hafets 'Haïm. Chaque ligne ouvre son texte dans l'app.
 struct StudyWidget: Widget {
     let kind = "TorahAxeStudy"
 
@@ -11,7 +12,7 @@ struct StudyWidget: Widget {
             StudyWidgetView(entry: entry)
         }
         .configurationDisplayName("Étude du jour")
-        .description("Daf Yomi, Téhilim, Michna Yomit et Mitsva du jour ; chaque ligne ouvre son texte.")
+        .description("Daf Yomi, Téhilim, Michna Yomit, Mitsva du jour ; en grand, aussi Rambam, Tanya, Houmach et 'Hafets 'Haïm. Chaque ligne ouvre son texte.")
         .supportedFamilies([.systemMedium, .systemLarge])
     }
 }
@@ -34,7 +35,12 @@ struct StudyWidgetView: View {
         if let t = study.tehilim, cards?.tehilim ?? true { out.append(StudyLine(id: "tehilim", title: "Téhilim", item: t)) }
         if let m = study.mishna, cards?.mishna ?? true { out.append(StudyLine(id: "mishna", title: "Michna Yomit", item: m)) }
         if let m = study.mitsva, cards?.mitsva ?? false { out.append(StudyLine(id: "mitsva", title: "Mitsva du jour", item: m)) }
-        return out
+        // Les cycles d'étude communs et la loi du jour : en bas, donc visibles surtout dans le grand format (le moyen garde les quatre premières lignes).
+        if let r = study.rambam { out.append(StudyLine(id: "rambam", title: "Rambam", item: r)) }
+        if let y = study.tanya { out.append(StudyLine(id: "tanya", title: "Tanya", item: y)) }
+        if let h = study.houmach { out.append(StudyLine(id: "houmach", title: "Houmach", item: h)) }
+        if let c = study.chemirat, cards?.chemirat ?? true { out.append(StudyLine(id: "chemirat", title: "'Hafets 'Haïm", item: c)) }
+        return family == .systemLarge ? out : Array(out.prefix(4))
     }
 
     var body: some View {
@@ -49,7 +55,8 @@ struct StudyWidgetView: View {
             TodayMessageView(state: entry.state == .ready ? .stale : entry.state, family: family)
         } else {
             let large = family == .systemLarge
-            VStack(alignment: .leading, spacing: large ? 10 : 4) {
+            let dense = large && lines.count > 5   // huit lignes : on resserre pour que la dernière ne soit pas coupée
+            VStack(alignment: .leading, spacing: dense ? 5 : (large ? 10 : 4)) {
                 HStack(alignment: .firstTextBaseline) {
                     Text("Étude du jour")
                         .font(.caption2.weight(.semibold))
@@ -67,7 +74,7 @@ struct StudyWidgetView: View {
                 }
                 ForEach(lines) { line in
                     Link(destination: WidgetShared.url(line.id)) {
-                        StudyRow(line: line, large: large)
+                        StudyRow(line: line, large: large, dense: dense)
                     }
                 }
                 Spacer(minLength: 0)
@@ -81,6 +88,7 @@ struct StudyWidgetView: View {
 private struct StudyRow: View {
     let line: StudyLine
     let large: Bool
+    let dense: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 1) {
@@ -91,7 +99,7 @@ private struct StudyRow: View {
                     .frame(width: large ? 104 : 92, alignment: .leading)
                 Text(line.item.text)
                     .font(large ? .callout.weight(.semibold) : .caption.weight(.semibold))
-                    .lineLimit(large ? 2 : 1)
+                    .lineLimit(large && !dense ? 2 : 1)
                     .minimumScaleFactor(0.85)
                 Spacer(minLength: 0)
                 if let he = line.item.he {
