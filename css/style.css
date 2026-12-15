@@ -20185,6 +20185,8 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .cmd-link { display: inline; padding: 2px 0; border: 0; background: none; font: inherit; color: var(--primary-blue); text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; text-align: inherit; }
 .cmd-link:hover, .cmd-link:focus-visible { text-decoration-style: solid; }
 .cmd-link:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 2px; border-radius: 3px; }
+:root[data-theme="dark"] .cmd-link { color: #7fa6c9; }
+:root[data-theme="dark"] .cmd-link:focus-visible { outline-color: #7fa6c9; }
 /* Le verset ouvert depuis un lien des commandements : marqué un instant, comme la michna du Talmud. */
 .tanakh-block.is-flash, .tanakh-num.is-flash { animation: michnaFlash 2.5s ease-out; border-radius: 12px; }
 @media (prefers-reduced-motion: reduce) { .tanakh-block.is-flash, .tanakh-num.is-flash { animation: none; background-color: rgba(212, 160, 23, 0.2); } }
