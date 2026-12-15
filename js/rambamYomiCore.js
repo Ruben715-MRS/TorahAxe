@@ -2,8 +2,9 @@
 // === LE RAMBAM DU JOUR (calcul pur) : le Michné Torah, 1 chapitre ou 3 chapitres par jour ===
 // =========================================================================
 // Le cycle de 1 chapitre dure 1 017 jours (js/rambamYomiTable.js, généré par scripts/build_rambam_yomi.js d'après @hebcal/learning et vérifié contre nos données :
-// data/sefarim/, le livre « rambam »). Celui de 3 chapitres dure 339 jours : le jour d lit les chapitres 3d, 3d + 1 et 3d + 2 du programme à 1 chapitre (1 017 = 3 × 339) ;
-// les deux programmes commencent le même jour, le 3 février 2026, et recommencent ensemble tous les trois ans (js/cyclesCore.js : mêmes ancre et durées).
+// data/sefarim/, le livre « rambam »). Celui de 3 chapitres dure 339 jours : c'est le tableau de data/sefarim/rambam/daily3.json (Hebcal, vérifié sur Sefaria), repris dans le même fichier.
+// Ce n'est pas trois jours du programme à 1 chapitre : ils divergent (« L'ordre des prières » n'y a que 4 chapitres au lieu de 5). Les deux programmes commencent le même
+// jour, le 3 février 2026, et recommencent ensemble tous les trois ans (js/cyclesCore.js : mêmes ancre et durées).
 // Un « chapitre » du programme est, pour la transmission de la Loi orale et les listes des commandements, un tiers de la liste (des paragraphes : « 1 à 83 »).
 // Testé dans tests/rambamYomiCore.test.js.
 
@@ -13,25 +14,23 @@
 }(typeof self !== 'undefined' ? self : this, function (CY, TABLE) {
     'use strict';
 
-    var DAYS = TABLE.DAYS, PARTS = TABLE.PARTS;
+    var DAYS = TABLE.DAYS, DAYS3 = TABLE.DAYS3, PARTS = TABLE.PARTS;
     var LENGTH = DAYS.length;                      // 1 017
     var START = CY.gregorianToFixed(2026, 2, 3);   // le jour 1 des deux programmes
 
     function mod(a, n) { return ((a % n) + n) % n; }
 
-    // La lecture n° k (0…1 016) du programme à 1 chapitre : { part (rang dans le livre), id, fr, he, from, to }.
-    function reading(k) {
-        var d = DAYS[mod(k, LENGTH)];
-        return { part: d[0], id: PARTS[d[0]][0], fr: PARTS[d[0]][1], he: PARTS[d[0]][2], from: d[1], to: d[2] };
-    }
+    function make(d) { return { part: d[0], id: PARTS[d[0]][0], fr: PARTS[d[0]][1], he: PARTS[d[0]][2], from: d[1], to: d[2] }; }
 
-    // Les lectures du jour fixe `fixed` : 1 (programme à 1 chapitre) ou 3 (programme à 3 chapitres) lectures consécutives.
+    // La lecture n° k (0…1 016) du programme à 1 chapitre : { part (rang dans le livre), id, fr, he, from, to }.
+    function reading(k) { return make(DAYS[mod(k, LENGTH)]); }
+
+    // Les lectures du jour fixe `fixed` : une (programme à 1 chapitre) ou une par partie touchée (programme à 3 chapitres : une à trois parties).
     function forFixed(fixed, track) {
         if (!Number.isInteger(fixed)) return [];
-        var n = fixed - START, out = [], i;
-        if (track === 3) { var d = mod(n, LENGTH / 3); for (i = 0; i < 3; i++) out.push(reading(3 * d + i)); }
-        else out.push(reading(mod(n, LENGTH)));
-        return out;
+        var n = fixed - START;
+        if (track === 3) return DAYS3[mod(n, DAYS3.length)].map(make);
+        return [reading(mod(n, LENGTH))];
     }
 
     // Les lectures d'une même partie qui se suivent sont réunies : trois chapitres de « Le Chabbat » donnent un seul groupe, de 1 à 3.
@@ -64,5 +63,5 @@
         return r ? { part: r.part, chapter: LISTS.indexOf(r.id) >= 0 ? 0 : r.from - 1 } : null;
     }
 
-    return { reading: reading, forFixed: forFixed, groups: groups, label: function (readings) { return label(readings, LISTS); }, openAt: openAt, START: START, LENGTH: LENGTH, LISTS: LISTS };
+    return { reading: reading, forFixed: forFixed, groups: groups, label: function (readings) { return label(readings, LISTS); }, openAt: openAt, START: START, LENGTH: LENGTH, LENGTH3: DAYS3.length, LISTS: LISTS };
 }));
