@@ -1243,6 +1243,8 @@ function homeOpenMitsva(c) {
         const li = document.getElementById('cmd-613-' + c.kind + '-' + c.n);
         if (!li) return;
         for (let el = li.parentElement; el; el = el.parentElement) if (el.tagName === 'DETAILS') el.open = true;
+        const toggle = li.querySelector('.cmd-toggle');
+        if (toggle && toggle.getAttribute('aria-expanded') !== 'true') toggle.click(); // la mitsva s'ouvre sur son détail
         li.scrollIntoView({ block: 'center' });
         li.classList.add('cmd-flash');
         setTimeout(() => li.classList.remove('cmd-flash'), 2500);
