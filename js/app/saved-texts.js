@@ -407,7 +407,7 @@ function savedOpenItem(item) {
             savedScrollPending = { source: 'talmud', book: p.book, a: p.a, b: p.b, at: Date.now() };
             openTool('talmud', 'screen-tool-saved');
             talmudOpenAt(p.book, TalmudCore.amoudLabel(tr.start, p.a - 1));
-        }).catch(() => savedToast(t('saved.err_open')));
+        }).catch(e => savedToast(packErrorText(e, t('saved.err_open'))));
     }
 }
 

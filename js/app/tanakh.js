@@ -310,7 +310,7 @@ function tanakhLoadComm(list, id) {
                 msg.textContent = '';
                 if (tanakhState.book === id) tanakhRender();
             })
-            .catch(() => { msg.textContent = t('tools.tanakh_comm_error', { name: comm.name }); })
+            .catch(e => { msg.textContent = packErrorText(e, t('tools.tanakh_comm_error', { name: comm.name })); })
             .finally(() => { delete tanakhCommPending[key]; });
     });
 }

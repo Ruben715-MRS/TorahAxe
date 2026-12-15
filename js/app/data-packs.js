@@ -1,6 +1,14 @@
 // Application native allégée seulement (build --slim ; sans data/packs.json, ce fichier laisse tout passer) : lit les gros textes (data/talmud, data/michna, commentaires du Tanakh) sur l'appareil, et va les chercher sur le site au premier besoin.
 // Les écrans continuent d'appeler fetch('data/…') comme avant : ce fichier n'intercepte que les chemins que `data/packs.json` (voir scripts/dataPacks.js) range dans un pack.
 // Règles pures : js/dataPacksCore.js. Sur le web, ce fichier ne fait rien (le service worker s'occupe du hors-ligne : js/app/offline.js).
+// Texte à afficher quand un chargement échoue : si c'est un texte d'un pack qui n'a pas pu être téléchargé, on le dit (et où le télécharger) ;
+// sinon `fallback` (le message habituel de l'écran). Le texte est toujours disponible sans réseau une fois le pack téléchargé (Réglages › Textes hors-ligne).
+function packErrorText(e, fallback) {
+    const id = e && e.packId;
+    const m = id && typeof TorahPacks !== 'undefined' && TorahPacks.active() ? TorahPacks.manifestSync() : null;
+    return m && m.packs[id] ? t('tools.pack_missing', { label: m.packs[id].label }) : fallback;
+}
+
 const TorahPacks = (() => {
     const DIRECTORY = 'LIBRARY';   // sauvegardé par iOS mais jamais vidé par lui, contrairement à CACHE : on lit sans réseau le Chabbat. À exclure des sauvegardes côté natif si la taille gêne.
     const realFetch = typeof window !== 'undefined' && window.fetch ? window.fetch.bind(window) : null;
@@ -42,6 +50,7 @@ const TorahPacks = (() => {
                     JSON.parse(text);   // jamais de fichier tronqué sur l'appareil
                     return fs().writeFile({ path: DataPacksCore.localPath(rel), directory: DIRECTORY, encoding: 'utf8', data: text, recursive: true }).then(() => { have.add(rel); return text; });
                 })
+                .catch(e => { if (e && typeof e === 'object') e.packId = DataPacksCore.packOf(manifest, rel); throw e; })
                 .finally(() => { delete pending[rel]; });
         }
         return pending[rel];
@@ -92,5 +101,5 @@ const TorahPacks = (() => {
     function manifestNow() { return loadManifest(); }
 
     if (active()) window.fetch = packFetch;
-    return { active, manifest: manifestNow, status, downloadPack, removePack };
+    return { active, manifest: manifestNow, manifestSync: () => manifest, status, downloadPack, removePack };
 })();

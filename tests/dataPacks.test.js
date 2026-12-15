@@ -111,3 +111,9 @@ test('state : full / partial / none selon ce qui est déjà sur l\'appareil', ()
     assert.strictEqual(C.state(C.progress(m, 't', new Set(['a.json', 'b.json']))), 'full');
     assert.strictEqual(C.state(null), 'none');
 });
+
+test('le message « texte à télécharger » existe et nomme le pack', () => {
+    const fr = require('../ui/fr.json');
+    assert.match(fr.tools.pack_missing, /\{label\}/);
+    assert.match(fr.tools.pack_missing, /Réglages/);
+});

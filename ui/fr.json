@@ -4203,6 +4203,7 @@
     "torah_reading_help": "Le qere est la lecture à voix haute ; le ketiv est la forme écrite dans le rouleau. Les deux ne diffèrent que pour quelques mots.",
     "torah_loading": "Chargement du texte…",
     "torah_error": "Le texte n'a pas pu être chargé. Vérifiez la connexion, puis réessayez.",
+    "pack_missing": "Ce texte (« {label} ») n'est pas encore sur l'appareil et n'a pas pu être téléchargé. Connectez-vous, puis réessayez ; vous pouvez aussi le télécharger d'avance dans Réglages › Textes hors-ligne.",
     "torah_retry": "Réessayer",
     "torah_aliyah": "Aliyah {n}",
     "torah_aliyah_double": "Aliyah double {n}",
