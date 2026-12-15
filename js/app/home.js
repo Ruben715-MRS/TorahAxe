@@ -1417,6 +1417,7 @@ function homeActionCard(label, value, action, icon, onclick, count, parashaIndex
         const slug = Number.isInteger(parashaIndex) ? HOME_PARASHA_ART[parashaIndex] : null;
         const file = slug ? 'paracha/' + slug + '.svg' : null;
         if (file) {
+            visual.classList.add('home-card-visual-parasha');
             const illustration = hEl('span', 'home-card-parasha');
             illustration.style.setProperty('--parasha-image', 'url("../assets/home/' + file + '")');
             visual.appendChild(illustration);
@@ -1550,6 +1551,7 @@ function homeRenderToday(content) {
         const iconId = feast.ongoing ? HebrewCalendarCore.feastNameId(feast.id, day.ctx.fixed, day.israel) : feast.id;
         const visual = isHanouka ? hanoukaMenorah(0, true) : (hcalIcon(iconId) || 'calendar');
         const card = homeActionCard(feast.ongoing ? 'En ce moment' : 'Prochaine fête', name, 'Voir la fête', visual, () => hcalOpenFeast(feast.id, feast.year, feast.israel), count);
+        card.classList.add('home-feast-card');
         if (isHanouka) card.classList.add('home-hanouka-card');
         cards.appendChild(card);
     }
@@ -1624,7 +1626,7 @@ function homeRenderToday(content) {
     }
     const h = day.ctx.hebrew;
     const tehilim = cardOn('tehilim') ? zmTehilimText(h) : null;
-    if (tehilim) firstRow.push(homeInfoCard('Téhilim du jour', tehilim, t('tools.zm_tehilim_day', { n: h.day }), () => { toolReturns.tanakh = 'screen-main'; tanakhOpenAt('psaumes', zmTehilimStart(h) - 1, 'he'); }));
+    if (tehilim) firstRow.push(homeInfoCard('Téhilim du jour', tehilim, t('tools.zm_tehilim_day', { n: h.day }), () => openTehilim('screen-main')));
 
     const secondRow = [];
     // La Michna Yomit : deux michnayot par jour ; la carte ouvre la première dans la Michna.

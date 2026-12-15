@@ -476,6 +476,19 @@
     font-display: swap;
 }
 .sd-content[data-font="frank"] .sd-pronunciation-mark { font-family: 'TorahAxe Acher', var(--sd-font); }
+
+/* Le fond est dessiné dans la police, pas autour de la lettre.
+   En mode sombre, reprendre le jaune du titre avec 50 % d’opacité. */
+@font-face {
+    font-family: 'TorahAxe Acher Dark';
+    src: url('../assets/fonts/torah/torahaxe-acher-dark-regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+:root[data-theme="dark"] .sd-content[data-font="frank"] .sd-pronunciation-mark {
+    font-family: 'TorahAxe Acher Dark', 'TorahAxe Acher', var(--sd-font);
+}
 [data-weekday-seg], [data-weekday-seg] * { -webkit-user-select: text; user-select: text; }
 
 /* Le titre de l'accueil tient toujours sur une seule ligne : il garde la place des boutons ronds (retour, à propos) de chaque côté, et rétrécit un peu sur un écran étroit. */
