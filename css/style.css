@@ -20106,3 +20106,5 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 /* Le verset ouvert depuis un lien des commandements : marqué un instant, comme la michna du Talmud. */
 .tanakh-block.is-flash, .tanakh-num.is-flash { animation: michnaFlash 2.5s ease-out; border-radius: 12px; }
 @media (prefers-reduced-motion: reduce) { .tanakh-block.is-flash, .tanakh-num.is-flash { animation: none; background-color: rgba(212, 160, 23, 0.2); } }
+/* Un lien vers un site extérieur (Talmud de Jérusalem sur Sefaria) : une petite flèche après le mot. */
+.cmd-link-ext::after { content: ' \2197'; font-size: 0.85em; text-decoration: none; display: inline-block; }

@@ -379,8 +379,9 @@ function detailBlock(detail) {
         detail.sources.forEach((src, i) => {
             if (i) talmud.appendChild(document.createTextNode(' · '));
             const parsed = CommandmentsCore.parseSource(src);
-            if (parsed && parsed.type !== 'y') talmud.appendChild(cmdLink(src, () => openSource(parsed)));
-            else talmud.appendChild(document.createTextNode(src));   // Talmud de Jérusalem : pas de lecteur, donc pas de lien
+            if (parsed && parsed.type === 'y') talmud.appendChild(sefariaLink(parsed));   // Talmud de Jérusalem : pas de lecteur dans l'app, un lien vers Sefaria
+            else if (parsed) talmud.appendChild(cmdLink(src, () => openSource(parsed)));
+            else talmud.appendChild(document.createTextNode(src));
         });
         box.appendChild(talmud);
     }
@@ -395,6 +396,19 @@ function cmdLink(text, onclick) {
     link.className = 'cmd-link';
     link.textContent = text;
     link.onclick = onclick;
+    return link;
+}
+
+// Un passage du Talmud de Jérusalem : un lien vers Sefaria, qui s'ouvre hors de l'app (d'où la flèche et l'indication aux lecteurs d'écran).
+function sefariaLink(source) {
+    const link = document.createElement('a');
+    link.className = 'cmd-link cmd-link-ext';
+    link.href = source.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = source.text.replace(/^Talmud de Jérusalem, /, 'Jérusalem : ');
+    link.setAttribute('aria-label', source.text + ' — ' + cmdText('cmd_sefaria_open'));
+    link.title = cmdText('cmd_sefaria_open');
     return link;
 }
 

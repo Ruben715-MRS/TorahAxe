@@ -428,12 +428,18 @@
         'Érouvin': 'eruvin'
     };
 
+    // L'adresse d'un passage du Talmud de Jérusalem sur Sefaria (l'app n'a pas de lecteur pour lui) : « Jerusalem_Talmud_Peah.8.1 » pour le chapitre 8, halakha 1 de Péa.
+    function sefariaYerushalmiUrl(id, chapter, halakha) {
+        var name = id.split('-').map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join('_');
+        return 'https://www.sefaria.org/Jerusalem_Talmud_' + name + '.' + chapter + '.' + halakha;
+    }
+
     // Une source talmudique (« Chevou'ot 21a », « Michna Péa 7:2 », « Talmud de Jérusalem, Péa 8:1 ») :
-    // { type: 'b', id, label } (Talmud de Babylone, label « 21a »), { type: 'm', id, chapter, mishna } (Michna) ou { type: 'y', text } (Talmud de Jérusalem : pas de lecteur, pas de lien).
+    // { type: 'b', id, label } (Talmud de Babylone, label « 21a »), { type: 'm', id, chapter, mishna } (Michna) ou { type: 'y', id, text, url } (Talmud de Jérusalem : pas de lecteur dans l'app, un lien vers Sefaria).
     // null si le traité est inconnu.
     function parseSource(str) {
-        var m = /^Talmud de Jérusalem, (.+) \d+:\d+$/.exec(str);
-        if (m) return TRACTATE_IDS[m[1]] ? { type: 'y', id: TRACTATE_IDS[m[1]], text: str } : null;
+        var m = /^Talmud de Jérusalem, (.+) (\d+):(\d+)$/.exec(str);
+        if (m) return TRACTATE_IDS[m[1]] ? { type: 'y', id: TRACTATE_IDS[m[1]], text: str, url: sefariaYerushalmiUrl(TRACTATE_IDS[m[1]], m[2], m[3]) } : null;
         m = /^Michna (.+) (\d+):(\d+)$/.exec(str);
         if (m) return TRACTATE_IDS[m[1]] ? { type: 'm', id: TRACTATE_IDS[m[1]], chapter: parseInt(m[2], 10), mishna: parseInt(m[3], 10), text: str } : null;
         m = /^(.+) (\d+[ab])$/.exec(str);
