@@ -20052,6 +20052,39 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .sk-block.no-tr .sk-line + .sk-line { border-top: 0; }
 .sk-block.no-tr .sk-line.is-all, .sk-block.no-tr .sk-line.is-optional { margin: 6px 0; }
 
+/* Torah et métier (js/app/metiers.js) : une fiche se replie sous son en-tête ; la couleur de la pastille est celle de la famille de métiers (data-cat), le badge dit le type de source. */
+.mt-list { display: flex; flex-direction: column; gap: 14px; }
+.mt-group { display: flex; flex-direction: column; gap: 10px; }
+.mt-group-title { margin: 6px 0 0; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted-text); }
+.mt-card { --mt-c: #5b7aa6; padding: 0; gap: 0; border-left: 4px solid var(--mt-c); overflow: hidden; }
+.mt-card[data-cat="terre"] { --mt-c: #5f8a3c; }
+.mt-card[data-cat="metier"] { --mt-c: #b0702b; }
+.mt-card[data-cat="commerce"] { --mt-c: #2f8a8a; }
+.mt-card[data-cat="soin"] { --mt-c: #b04a5a; }
+.mt-card[data-cat="ecrit"] { --mt-c: #5b6fb0; }
+.mt-card[data-cat="cour"] { --mt-c: #8a5ba6; }
+.mt-head { display: flex; flex-direction: column; align-items: stretch; gap: 4px; width: 100%; min-height: 44px; padding: 10px 12px; border: 0; background: transparent; color: var(--text-dark); font: inherit; text-align: left; cursor: pointer; }
+.mt-head:focus-visible { outline: 2px solid var(--mt-c); outline-offset: -2px; }
+.mt-line { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+.mt-name { font-size: 16px; line-height: 1.3; }
+.mt-he { font-size: 20px; line-height: 1.3; }
+.mt-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.mt-job { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--text-dark); background: color-mix(in srgb, var(--mt-c) 18%, transparent); border: 1px solid color-mix(in srgb, var(--mt-c) 45%, transparent); }
+.mt-when { font-size: 13px; line-height: 1.35; color: var(--muted-text); }
+.mt-badge { display: inline-block; padding: 1px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--text-dark); background: color-mix(in srgb, var(--muted-text) 14%, transparent); border: 1px solid color-mix(in srgb, var(--muted-text) 40%, transparent); }
+.mt-type-verset { background: color-mix(in srgb, #2f6fb0 16%, transparent); border-color: color-mix(in srgb, #2f6fb0 50%, transparent); }
+.mt-type-talmud { background: color-mix(in srgb, #8a5ba6 16%, transparent); border-color: color-mix(in srgb, #8a5ba6 50%, transparent); }
+.mt-type-histoire { background: color-mix(in srgb, #2f8a6a 16%, transparent); border-color: color-mix(in srgb, #2f8a6a 50%, transparent); }
+.mt-type-tradition { background: color-mix(in srgb, #b0702b 18%, transparent); border-color: color-mix(in srgb, #b0702b 55%, transparent); }
+.mt-body { display: flex; flex-direction: column; gap: 10px; padding: 2px 12px 12px; border-top: 1px solid var(--border-soft); }
+.mt-block { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; padding-top: 8px; }
+.mt-label { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted-text); }
+.mt-src { margin: 0; font-size: 15px; line-height: 1.45; color: var(--text-dark); }
+.mt-note { margin: 0; }
+.mt-lesson { padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--mt-c) 10%, transparent); }
+.mt-lesson .lex-bio, .mt-block .lex-bio { margin: 0; }
+.mt-links { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+
 /* --- Les 613 : le détail d'un commandement, replié sous son titre (comme les horaires de l'écran Zmanim) --- */
 .cmd-toggle { display: flex; align-items: flex-start; gap: 8px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .cmd-toggle .cmd-name { flex: 1; min-width: 0; }
