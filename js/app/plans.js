@@ -286,6 +286,7 @@ function plansCard(row, fixed, redraw) {
             redraw();
             if (typeof homeRefresh === 'function') homeRefresh();
         }));
+        actions.appendChild(sefButton('btn btn-secondary', t('plans.shorten_no'), () => { plansPut(PlanCore.declineShorten(row.plan)); redraw(); }));
     }
     // Le plan achevé : son diplôme (le siyoum reste inscrit même si le plan est supprimé ensuite).
     if (td.finished && typeof openSiyoumOfPlan === 'function') actions.appendChild(sefButton('btn', t('siyoum.see_diploma'), () => openSiyoumOfPlan(row.plan.id)));

@@ -6,7 +6,7 @@
 // Tout reste sur l'appareil (localStorage, js/app/plans.js) ; rien n'est envoyé.
 //
 // Un plan : { id, src: { kind, id }, title, total, start, end, days: [7 booléens, dimanche d'abord], yomTov (vrai : on étudie aussi les jours de
-//   Yom Tov), mode ('catchup' : la part prévue reste la même et le retard s'ajoute ; 'spread' : le reste est réparti sur les jours qui restent),
+//   Yom Tov), noShorten (vrai : « non merci » à la suggestion d'avancer la date de fin), mode ('catchup' : la part prévue reste la même et le retard s'ajoute ; 'spread' : le reste est réparti sur les jours qui restent),
 //   read (unités étudiées), log: [{ d, from, to }] (ce qui a été marqué « étudié », jour par jour) }.
 // `isOff(fixed)` : vrai si ce jour est un Yom Tov (donné par l'écran, qui a le calendrier) ; ignoré quand plan.yomTov est vrai.
 
@@ -33,6 +33,7 @@
             days: Array.isArray(raw.days) && raw.days.length === 7 ? raw.days.map(Boolean) : DEFAULT_DAYS.slice(),
             yomTov: raw.yomTov === true,
             mode: raw.mode === 'spread' ? 'spread' : 'catchup',
+            noShorten: raw.noShorten === true,
             read: 0,
             log: []
         };
@@ -182,9 +183,17 @@
     // du plan ; sinon null. (Le plan est alors resserré : voir shortenEnd.)
     function suggestEnd(plan, fixed, isOff, minDays) {
         var p = normalize(plan);
+        if (p.noShorten) return null;
         var day = projectedEnd(p, fixed, isOff);
         if (day === null || day < fixed) return null;
         return p.end - day >= (minDays || 7) ? day : null;
+    }
+
+    // « Non merci » : on ne propose plus d'avancer la date de fin de ce plan.
+    function declineShorten(plan) {
+        var p = normalize(plan);
+        p.noShorten = true;
+        return p;
     }
 
     // Avance la date de fin à `end` (jamais avant aujourd'hui ni avant le début, jamais après l'ancienne date) : le plan est resserré, l'avance acquise est gardée.
@@ -220,5 +229,5 @@
     }
 
     return { weekday: weekday, normalize: normalize, isStudyDay: isStudyDay, countDays: countDays, target: target, perDay: perDay, siyoum: siyoum,
-        today: today, markDone: markDone, unmark: unmark, morePortion: morePortion, projectedEnd: projectedEnd, suggestEnd: suggestEnd, shortenEnd: shortenEnd, addMore: addMore, undoMore: undoMore, progress: progress, endAfter: endAfter, DEFAULT_DAYS: DEFAULT_DAYS };
+        today: today, markDone: markDone, unmark: unmark, morePortion: morePortion, projectedEnd: projectedEnd, suggestEnd: suggestEnd, shortenEnd: shortenEnd, declineShorten: declineShorten, addMore: addMore, undoMore: undoMore, progress: progress, endAfter: endAfter, DEFAULT_DAYS: DEFAULT_DAYS };
 }));

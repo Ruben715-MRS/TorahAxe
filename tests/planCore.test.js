@@ -218,3 +218,13 @@ test('proposer une date de fin plus proche quand on est très en avance, et la r
     assert.strictEqual(P.shortenEnd(plan, d1 - 1, d1).end, plan.end);
     assert.strictEqual(P.projectedEnd(P.markDone(base(), d1, 0, 100), d1), null);
 });
+
+test('« non merci » : la suggestion de date de fin ne revient plus, et le choix est conservé', () => {
+    const d1 = base().start;
+    let plan = P.addMore(P.markDone(base(), d1, 0, 4), d1, 4, 44);
+    assert.ok(P.suggestEnd(plan, d1, undefined, 7));
+    plan = P.declineShorten(plan);
+    assert.strictEqual(P.suggestEnd(plan, d1, undefined, 7), null);
+    assert.strictEqual(P.normalize(JSON.parse(JSON.stringify(plan))).noShorten, true);
+    assert.strictEqual(P.markDone(plan, d1 + 1, 44, 48).noShorten, true);
+});
