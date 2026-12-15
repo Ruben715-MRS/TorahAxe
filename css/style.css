@@ -19954,7 +19954,8 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .progress-next-head .he { font-family: var(--home-heb, serif); font-size: 17px; color: var(--muted-text); }
 /* Les cycles d'étude communs (js/app/cycles.js) : une ligne par cycle, la couleur de sa reliure, le compte à rebours à droite. */
 .progress-cycles { margin-bottom: 10px; }
-.progress-cycles-intro { margin: 0 0 10px; }
+.progress-cycles > .home-section-title { margin: 8px 4px 8px; }
+.progress-cycles-intro { margin: 0 4px 12px; }
 .cycle-row { flex-direction: row; align-items: center; gap: 12px; cursor: default; }
 .cycle-chip { flex: none; align-self: stretch; width: 8px; min-height: 44px; border-radius: 4px; background: var(--cycle, #8a6508); }
 .cycle-row .lexgame-bar i { background: var(--cycle, var(--progress-green)); }
@@ -19974,7 +19975,13 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .cycle-shelf-box { padding: 14px 14px 12px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); }
 .cycle-shelf, .cycle-labels { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
 .cycle-shelf { align-items: end; height: 190px; padding: 0 4px; }
-.cycle-book { --cycle: #8a6508; display: flex; justify-content: center; }
+.cycle-book { --cycle: #8a6508; display: flex; justify-content: center; padding: 0; border: 0; background: none; font: inherit; color: inherit; }
+button.cycle-book { cursor: pointer; border-radius: 6px; -webkit-tap-highlight-color: transparent; transition: transform 0.15s ease; }
+button.cycle-book:hover .cycle-spine { transform: translateY(-3px); }
+button.cycle-book:active .cycle-spine { transform: translateY(-1px); }
+button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offset: 3px; }
+.cycle-spine { transition: transform 0.15s ease; }
+@media (prefers-reduced-motion: reduce) { .cycle-spine, button.cycle-book { transition: none; } button.cycle-book:hover .cycle-spine, button.cycle-book:active .cycle-spine { transform: none; } }
 .cycle-book[data-cycle="rambam3"] { --cycle: #6b4a22; }
 .cycle-book[data-cycle="rambam1"] { --cycle: #9a7340; }
 .cycle-book[data-cycle="tehilim"] { --cycle: #8a2f3b; }

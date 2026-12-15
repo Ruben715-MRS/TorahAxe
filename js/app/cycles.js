@@ -60,11 +60,33 @@ function cyclesRow(s, first) {
 // pour que chaque livre garde sa place d'un jour à l'autre ; les hauteurs varient un peu, comme des livres rangés.
 const CYCLES_SPINE_HEIGHTS = [186, 160, 176, 150, 182, 168, 156];
 
+// Ce qu'ouvre une reliure : le livre du cycle, à l'endroit où l'on en est aujourd'hui quand c'est possible ; le retour ramène à cet écran. Null : rien à ouvrir.
+function cyclesOpener(s, fixed, israel) {
+    const back = 'screen-progress';
+    if (s.id === 'tehilim' && typeof openTehilim === 'function') return () => openTehilim(back);
+    if (s.id === 'tanya' && typeof sefOpenTanya === 'function') return () => sefOpenTanya(back);
+    if ((s.id === 'rambam3' || s.id === 'rambam1') && typeof sefOpenBook === 'function') return () => sefOpenBook('rambam', back);
+    if (s.id === 'houmach') {
+        const p = s.extra && s.extra.parasha;
+        if (p && typeof tanakhOpenParasha === 'function') return () => tanakhOpenParasha(p[0], 0, back);
+        return typeof tanakhOpenGroup === 'function' ? () => tanakhOpenGroup('torah', back) : null;
+    }
+    if (s.id === 'daf' && typeof TalmudCore !== 'undefined') {
+        const target = TalmudCore.dafYomiTarget(null, ZmanimCore.dafYomi(fixed));
+        return target ? () => { openTool('talmud', back); talmudOpenAt(target.id, target.label); } : null;
+    }
+    if (s.id === 'mishna' && typeof michnaOpenAt === 'function') {
+        const m = MishnaYomiCore.forFixed(fixed);
+        return m ? () => michnaOpenAt(m.first.id, m.first.chapter, m.first.mishna, back) : null;
+    }
+    return null;
+}
+
 function cyclesDaysText(s) {
     return s.daysLeft === 0 ? t('cycles.days_today') : t(s.daysLeft === 1 ? 'cycles.shelf_days_one' : 'cycles.shelf_days_many', { n: s.daysLeft });
 }
 
-function cyclesShelf(list) {
+function cyclesShelf(list, fixed, israel) {
     const box = pEl('div', 'progress-cycles cycle-shelf-box');
     box.appendChild(pEl('h2', 'home-section-title', t('cycles.shelf_title')));
     box.appendChild(pEl('p', 'tool-small progress-cycles-intro', t('cycles.shelf_sub')));
@@ -75,9 +97,12 @@ function cyclesShelf(list) {
     CyclesCore.ids.filter(id => byId[id]).forEach((id, i) => {
         const s = byId[id];
         const name = t('cycles.' + id);
-        const book = pEl('div', 'cycle-book');
+        // Une reliure est un bouton quand elle ouvre quelque chose.
+        const open = cyclesOpener(s, fixed, israel);
+        const book = pEl(open ? 'button' : 'div', 'cycle-book');
         book.dataset.cycle = id;
-        book.setAttribute('role', 'img');
+        if (open) { book.type = 'button'; book.onclick = open; }
+        else book.setAttribute('role', 'img');
         book.setAttribute('aria-label', t('cycles.shelf_aria', { name: name, pct: s.pct, days: cyclesDaysText(s) }));
         // Le haut de la reliure (le titre) ne se remplit jamais : seul le corps monte avec le cycle.
         const spine = pEl('span', 'cycle-spine');
@@ -110,9 +135,10 @@ function cyclesShelf(list) {
 function cyclesRender(body) {
     const fixed = typeof plansFixedToday === 'function' ? plansFixedToday() : null;
     if (!Number.isInteger(fixed) || typeof CyclesCore === 'undefined') return;
-    const list = CyclesCore.upcoming(fixed, { israel: typeof plansIsrael === 'function' ? plansIsrael() : false });
+    const israel = typeof plansIsrael === 'function' ? plansIsrael() : false;
+    const list = CyclesCore.upcoming(fixed, { israel: israel });
     if (!list.length) return;
-    body.appendChild(cyclesShelf(list));
+    body.appendChild(cyclesShelf(list, fixed, israel));
     const box = pEl('div', 'progress-cycles');
     box.appendChild(pEl('h2', 'home-section-title', t('cycles.title')));
     box.appendChild(pEl('p', 'tool-small progress-cycles-intro', t('cycles.intro')));
