@@ -10,7 +10,7 @@
 // prévient la page (événement « axewidgetroute ») ; la page le reprend avec WidgetBridge.takeRoute(). Le même lien arrive aussi par le plugin
 // App (appUrlOpen) : on prend le premier des deux, et l'écran ne s'ouvre qu'une fois.
 // Écrans : today (l'accueil), zmanim, shabbat (les Zmanim, vue Chabbat), daf, tehilim, mishna, mitsva (l'étude du jour), omer (le compte),
-// dates (les dates personnelles), calendar (le calendrier hébraïque).
+// dates (les dates personnelles), calendar (le calendrier hébraïque), quote (la fiche de la citation du jour).
 // Sur le web (PWA), il n'y a pas de widget : tout ce fichier est sans effet.
 
 const WIDGET_DAYS = 30;
@@ -31,6 +31,7 @@ function widgetFetchJson(url) {
 
 function widgetLoadData() {
     const jobs = [];
+    if (typeof quoteLoad === 'function') jobs.push(quoteLoad());   // les citations (js/app/quote.js) pour le widget « Citation du jour »
     if (!widgetParashot) jobs.push(widgetFetchJson('data/torah/parashot.json').then(d => { widgetParashot = d && d.parashot ? d.parashot : null; }));
     if (!widgetHaftarot) jobs.push(widgetFetchJson('data/torah/haftarot.json').then(d => { widgetHaftarot = d; }));
     // hilloulot.json (dates vérifiées), complété des maîtres du fichier des tombeaux qui ont un jour et un mois précis (js/kevarimCore.js).
@@ -145,6 +146,7 @@ function widgetBuild() {
         mitsvaOf: widgetMitsvaOf,
         haftaraOf: widgetHaftaraOf,
         hilloulot: widgetHilloulot,
+        quoteOf: (fixed, h) => (typeof quoteData !== 'undefined' && quoteData ? QuoteOfDayCore.pick(fixed, quoteData, h) : null),
         dates: typeof datesStore === 'function' ? datesStore().items : [],
         rite: typeof riteGet === 'function' ? riteGet() : 'sefarade',
         text: {
@@ -191,6 +193,14 @@ function widgetToday() {
 }
 
 const WIDGET_ROUTES = {
+    quote: () => {
+        const day = widgetToday();
+        if (!day || typeof quoteLoad !== 'function' || typeof quoteToday !== 'function') return false;
+        quoteLoad().then(() => {
+            const c = quoteToday(day.fixed, HebrewCalendarCore.hebrewFromFixed(day.fixed));
+            if (c) quoteOpenSheet(c, null);
+        });
+    },
     zmanim: () => openTool('zmanim', 'screen-main'),
     shabbat: () => {
         openTool('zmanim', 'screen-main');
