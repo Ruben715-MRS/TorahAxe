@@ -115,3 +115,70 @@ test('moins d\'une unité par jour : des jours sans rien, et le texte se termine
         assert.strictEqual(plan.log[plan.log.length - 1].d > plan.end - 7, true, mode + ' : le texte n\'est pas fini en avance');
     });
 });
+
+test('étudier la suite : la part du jour faite, on continue à partir de là où on s\'est arrêté', () => {
+    let plan = base();
+    const d1 = plan.start;
+    const td = P.today(plan, d1);
+    plan = P.markDone(plan, d1, td.from, td.to);
+    const more = P.morePortion(plan);
+    assert.deepStrictEqual([more.from, more.to], [4, 8]);
+    plan = P.addMore(plan, d1, more.from, more.to);
+    assert.strictEqual(plan.read, 8);
+    assert.strictEqual(plan.log.length, 1);
+    const again = P.today(plan, d1);
+    assert.deepStrictEqual([again.from, again.to, again.done], [0, 8, true]);
+    // On peut enchaîner, et retirer seulement la dernière suite.
+    const m2 = P.morePortion(plan);
+    plan = P.addMore(plan, d1, m2.from, m2.to);
+    assert.strictEqual(plan.read, 12);
+    plan = P.undoMore(plan, d1, 8);
+    assert.strictEqual(plan.read, 8);
+    assert.deepStrictEqual([P.today(plan, d1).from, P.today(plan, d1).to], [0, 8]);
+    // Retirer toute la suite d'un jour sans part marquée avant : le jour redevient vierge.
+    plan = P.undoMore(plan, d1, 0);
+    assert.strictEqual(plan.read, 0);
+    assert.strictEqual(plan.log.length, 0);
+});
+
+test('étudier la suite le jour même, puis le lendemain : on reprend à la position réelle, pas à la part prévue', () => {
+    let plan = base();
+    const d1 = plan.start, d2 = d1 + 1;
+    const td = P.today(plan, d1);
+    plan = P.markDone(plan, d1, td.from, td.to);
+    plan = P.addMore(plan, d1, 4, 8);
+    const next = P.today(plan, d2);
+    assert.strictEqual(next.from, 8);
+    assert.strictEqual(next.behind, 0);
+    assert.ok(next.to > next.from);
+    // Une suite sans part marquée avant (en avance) commence à ce qui est étudié.
+    const fresh = P.addMore(base(), d1, 0, 4);
+    assert.strictEqual(fresh.read, 4);
+    assert.deepStrictEqual([fresh.log[0].from, fresh.log[0].to], [0, 4]);
+});
+
+test('rien à suivre quand tout est étudié', () => {
+    const plan = P.markDone(base(), base().start, 0, 100);
+    const m = P.morePortion(plan);
+    assert.strictEqual(m.to, m.from);
+});
+
+test('l\'avance : unités et jours d\'étude à venir déjà couverts', () => {
+    let plan = base();
+    const d1 = plan.start;
+    assert.strictEqual(P.today(plan, d1).aheadDays, 0);
+    plan = P.markDone(plan, d1, 0, 4);
+    assert.deepStrictEqual([P.today(plan, d1).ahead, P.today(plan, d1).aheadDays], [0, 0]);
+    // Trois parts d'avance de plus : 12 unités étudiées le jour 1, soit 3 jours d'étude d'avance.
+    plan = P.addMore(plan, d1, 4, 16);
+    const td = P.today(plan, d1);
+    assert.strictEqual(td.ahead, 12);
+    assert.strictEqual(td.aheadDays, 3);
+    // Le lendemain, sans rien marquer : l'avance se compte depuis la veille.
+    const tomorrow = P.today(plan, d1 + 1);
+    assert.strictEqual(tomorrow.ahead, 12);
+    assert.strictEqual(tomorrow.aheadDays, 3);
+    // Pas d'avance en retard, ni quand tout est fini.
+    assert.strictEqual(P.today(base(), d1 + 5).aheadDays, 0);
+    assert.strictEqual(P.today(P.markDone(base(), d1, 0, 100), d1).aheadDays, 0);
+});

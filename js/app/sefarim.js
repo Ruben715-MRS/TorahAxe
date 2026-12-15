@@ -467,7 +467,7 @@ function sefDrawRead(book) {
         });
         body.appendChild(card);
         sefMarkStudy(book, slices[0]);
-        if (r.planId && typeof plansDoneButton === 'function') plansDoneButton(body, r.planId);
+        if (r.planId && typeof plansDoneButton === 'function') plansDoneButton(body, r.planId, r);
         sefCredits(body, book);
         sefReadBar(book, r);
         if (typeof readerApplySize === 'function') readerApplySize();

@@ -954,6 +954,8 @@ div.home-card:active { background: var(--surface); }
 .plan-bar-fill { display: block; height: 100%; background: var(--home-gold); }
 .plan-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .plan-actions .is-done { font-weight: 700; }
+.plan-reader-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.plan-reader-actions .is-done { font-weight: 700; }
 .plan-setup-label { margin: 6px 0 0; font-size: 14px; opacity: 0.85; }
 .plan-setup-book { margin: 0; font-size: 22px; font-weight: 700; color: var(--text-dark); }
 .plan-per-day { margin: 4px 0 0; font-size: 15px; }

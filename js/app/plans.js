@@ -137,13 +137,16 @@ function plansTodayAll(fixed) {
 }
 
 // La légende d'une part : « Porte 4 · chapitre 3, § 5 → … · 8 paragraphes », ou l'état du plan (repos, siyoum…).
+function plansRangeText(src, from, to) {
+    const n = to - from;
+    const range = src.range ? src.range(from, to) : n === 1 ? src.where(from) : src.where(from) + ' → ' + src.where(to - 1);
+    return range + ' · ' + plansUnits(src.unit, n);
+}
 function plansPortionText(row) {
     const td = row.today;
     if (td.finished && !td.done) return t('plans.finished');
     if (td.to <= td.from) return td.study ? t('plans.ahead') : t('plans.rest');
-    const n = td.to - td.from;
-    const range = row.src.range ? row.src.range(td.from, td.to) : n === 1 ? row.src.where(td.from) : row.src.where(td.from) + ' → ' + row.src.where(td.to - 1);
-    return range + ' · ' + plansUnits(row.src.unit, n);
+    return plansRangeText(row.src, td.from, td.to);
 }
 function plansStatusText(row) {
     const td = row.today;
@@ -151,6 +154,7 @@ function plansStatusText(row) {
     const bits = [t('plans.progress', { pct: pct })];
     if (td.late) bits.push(t('plans.late'));
     else if (td.behindDays > 0) bits.push(td.behindDays === 1 ? t('plans.behind_one') : t('plans.behind_many', { n: td.behindDays }));
+    else if (td.aheadDays > 0) bits.push(td.aheadDays === 1 ? t('plans.ahead_one') : t('plans.ahead_many', { n: td.aheadDays }));
     if (!td.finished) bits.push(plansSiyoumText(row.plan));
     return bits.join(' · ');
 }
@@ -176,21 +180,70 @@ function plansToggleDone(planId, fixed) {
     if (typeof homeRefresh === 'function') homeRefresh();
 }
 
-// Le bouton « Étudié » sous la part d'un plan, dans le lecteur des livres.
-function plansDoneButton(body, planId) {
+// Étudier la suite : on peut continuer au-delà de la part du jour, sans attendre le lendemain. La suite est la part suivante à partir de ce qui est
+// réellement étudié (la position du plan ne revient jamais en arrière) ; marquée, elle s'ajoute à la marque du jour et fait avancer le plan d'autant.
+function plansMoreMark(planId, fixed, from, to) {
+    const plan = plansGet(planId);
+    if (!plan) return;
+    const next = PlanCore.addMore(plan, fixed, from, to);
+    plansPut(next);
+    if (typeof siyoumAfterMark === 'function') siyoumAfterMark(plan, next, fixed);
+    if (typeof homeRefresh === 'function') homeRefresh();
+}
+function plansMoreUnmark(planId, fixed, from) {
+    const plan = plansGet(planId);
+    if (!plan) return;
+    const next = PlanCore.undoMore(plan, fixed, from);
+    plansPut(next);
+    if (typeof siyoumAfterMark === 'function') siyoumAfterMark(plan, next, fixed);
+    if (typeof homeRefresh === 'function') homeRefresh();
+}
+// Ouvre la suite dans le lecteur des livres, déjà ouvert (sans repasser par l'ouverture de l'outil).
+function plansMoreInReader(planId) {
+    const plan = plansGet(planId);
+    if (!plan) return;
+    const m = PlanCore.morePortion(plan, plansIsYomTov);
+    if (m.to <= m.from) return;
+    sefState.read = { from: m.from, to: m.to, title: plan.title, planId: plan.id };
+    sefRender();
+    sefTop();
+}
+
+// Les boutons sous la part d'un plan, dans le lecteur des livres : « Étudié » pour la part du jour ou, quand on lit la suite, « Marquer la suite
+// comme étudiée » ; puis « Étudier la suite » dès que la part du jour est faite (ou qu'il n'y en a pas : en avance).
+function plansDoneButton(body, planId, r) {
+    const old = body.querySelector('.plan-reader-actions');
+    if (old) old.remove();
     const fixed = plansFixedToday();
     const plan = plansGet(planId);
     if (!plan) return;
     const td = PlanCore.today(plan, fixed, plansIsYomTov);
-    if (td.to <= td.from && !td.done) return;
-    const b = sefButton('btn btn-secondary chem-read' + (td.done ? ' is-done' : ''), td.done ? t('plans.done') : t('plans.mark'), () => {
-        plansToggleDone(planId, fixed);
-        b.remove();
-        plansDoneButton(body, planId);
-    });
-    b.setAttribute('aria-pressed', td.done ? 'true' : 'false');
+    const portion = td.to > td.from;
+    const extra = !!r && (td.done ? r.from > td.from : !(portion && r.from === td.from));
+    if (!portion && !td.done && !extra) return;
+    const box = sefEl('div', 'plan-reader-actions');
+    const redo = () => plansDoneButton(body, planId, r);
+    if (extra) {
+        const isDone = plan.read >= r.to;
+        const b = sefButton('btn btn-secondary chem-read' + (isDone ? ' is-done' : ''), isDone ? t('plans.more_done') : t('plans.more_mark'), () => {
+            if (isDone) plansMoreUnmark(planId, fixed, r.from); else plansMoreMark(planId, fixed, r.from, r.to);
+            redo();
+        });
+        b.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+        box.appendChild(b);
+    } else {
+        const b = sefButton('btn btn-secondary chem-read' + (td.done ? ' is-done' : ''), td.done ? t('plans.done') : t('plans.mark'), () => {
+            plansToggleDone(planId, fixed);
+            redo();
+        });
+        b.setAttribute('aria-pressed', td.done ? 'true' : 'false');
+        box.appendChild(b);
+    }
+    if (plan.read < plan.total && (td.done || !portion || extra) && (td.study || extra)) {
+        box.appendChild(sefButton('btn', t('plans.more'), () => plansMoreInReader(planId)));
+    }
     const credits = body.querySelector('.sef-credits');
-    body.insertBefore(b, credits || null);
+    body.insertBefore(box, credits || null);
 }
 
 // Une carte de plan (étagère) : le titre, la part du jour, la progression, et les boutons.
@@ -214,6 +267,13 @@ function plansCard(row, fixed, redraw) {
     if (has) actions.appendChild(sefButton('btn', t('plans.open'), () => row.src.open(td.from, td.to, row.plan)));
     if (has || td.done) {
         actions.appendChild(sefButton('btn btn-secondary' + (td.done ? ' is-done' : ''), td.done ? t('plans.done') : t('plans.mark'), () => { plansToggleDone(row.plan.id, fixed); redraw(); }));
+    }
+    // Continuer sans attendre demain : la suite (une part de plus), à ouvrir puis à marquer.
+    const more = !td.finished && td.study && (td.done || !has) ? PlanCore.morePortion(row.plan, plansIsYomTov) : null;
+    if (more && more.to > more.from) {
+        card.appendChild(sefEl('p', 'tool-small plan-more-text', t('plans.more') + ' : ' + plansRangeText(row.src, more.from, more.to)));
+        actions.appendChild(sefButton('btn', t('plans.more'), () => row.src.open(more.from, more.to, row.plan)));
+        actions.appendChild(sefButton('btn btn-secondary', t('plans.more_mark'), () => { plansMoreMark(row.plan.id, fixed, more.from, more.to); redraw(); }));
     }
     // Le plan achevé : son diplôme (le siyoum reste inscrit même si le plan est supprimé ensuite).
     if (td.finished && typeof openSiyoumOfPlan === 'function') actions.appendChild(sefButton('btn', t('siyoum.see_diploma'), () => openSiyoumOfPlan(row.plan.id)));
