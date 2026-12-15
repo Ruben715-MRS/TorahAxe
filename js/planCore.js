@@ -82,7 +82,7 @@
 
     // Ce qui est à étudier le jour `fixed` : { from, to, study (jour d'étude), done (déjà marqué aujourd'hui), behind (unités de retard),
     // behindDays (jours d'étude de retard), finished (tout est étudié), late (la date de fin est passée) }. [from, to[ peut être vide (jour de repos,
-    // ou en avance en mode « rattraper »).
+    // ou en avance en mode « rattraper »). Plus : ahead (unités d'avance sur le calendrier du plan) et aheadDays (jours d'étude à venir déjà couverts).
     function today(plan, fixed, isOff) {
         var mark = null;
         plan.log.forEach(function (e) { if (e.d === fixed) mark = mark ? { d: fixed, from: Math.min(mark.from, e.from), to: Math.max(mark.to, e.to) } : e; });
@@ -94,7 +94,14 @@
         var behindDays = 0;
         if (behind > 0) for (var d = plan.start; d < Math.min(fixed, plan.end + 1); d++) if (isStudyDay(plan, d, isOff) && target(plan, d, isOff) > before) behindDays++;
         var out = { from: before, to: before, study: study, done: !!mark, behind: behind, behindDays: behindDays,
-            finished: plan.read >= plan.total, late: fixed > plan.end && plan.read < plan.total };
+            finished: plan.read >= plan.total, late: fixed > plan.end && plan.read < plan.total, ahead: 0, aheadDays: 0 };
+        // L'avance : ce qui est étudié au-delà de ce que le calendrier prévoit à la fin du jour (aujourd'hui si la part est marquée, hier sinon),
+        // et le nombre de jours d'étude à venir (avant le siyoum prévu) que cela couvre déjà.
+        if (plan.read < plan.total) {
+            var ref = mark ? fixed : fixed - 1;
+            out.ahead = Math.max(0, plan.read - target(plan, ref, isOff));
+            if (out.ahead > 0) for (var a = Math.max(ref + 1, plan.start); a < plan.end; a++) if (isStudyDay(plan, a, isOff) && target(plan, a, isOff) <= plan.read) out.aheadDays++;
+        }
         if (mark) { out.to = mark.to; out.behind = 0; out.behindDays = 0; return out; }
         if (out.finished) return out;
         if (out.late) { out.to = plan.total; return out; }
@@ -125,6 +132,36 @@
         return p;
     }
 
+    // La part « de plus » à étudier quand on veut continuer au-delà de la part du jour : la suite de ce qui est étudié, de la taille d'une part
+    // d'un jour d'étude (au moins une unité). Vide quand tout est étudié.
+    function morePortion(plan, isOff) {
+        var p = normalize(plan);
+        if (p.read >= p.total) return { from: p.total, to: p.total };
+        var n = Math.max(1, perDay(p, isOff).max);
+        return { from: p.read, to: Math.min(p.total, p.read + n) };
+    }
+
+    // Ajoute à la marque du jour `fixed` la part [from, to[ (la suite de ce qui est étudié) : la marque du jour couvre alors l'ensemble.
+    function addMore(plan, fixed, from, to) {
+        var p = normalize(plan);
+        var mark = null;
+        p.log.forEach(function (e) { if (e.d === fixed) mark = mark ? { d: fixed, from: Math.min(mark.from, e.from), to: Math.max(mark.to, e.to) } : e; });
+        return markDone(p, fixed, mark ? mark.from : Math.min(from, p.read), to);
+    }
+
+    // Retire du jour `fixed` ce qui a été ajouté à partir de `from` (la part du jour, avant, reste marquée).
+    function undoMore(plan, fixed, from) {
+        var p = normalize(plan);
+        var mark = null;
+        p.log.forEach(function (e) { if (e.d === fixed) mark = mark ? { d: fixed, from: Math.min(mark.from, e.from), to: Math.max(mark.to, e.to) } : e; });
+        if (!mark || from >= mark.to) return p;
+        if (from <= mark.from) return unmark(p, fixed);
+        p.log = p.log.filter(function (e) { return e.d !== fixed; });
+        p.log.push({ d: fixed, from: mark.from, to: from });
+        if (p.read === mark.to) p.read = from;
+        return p;
+    }
+
     // Annule la marque du jour `fixed` : read revient au début de cette part (si c'était la dernière).
     function unmark(plan, fixed) {
         var p = normalize(plan);
@@ -149,5 +186,5 @@
     }
 
     return { weekday: weekday, normalize: normalize, isStudyDay: isStudyDay, countDays: countDays, target: target, perDay: perDay, siyoum: siyoum,
-        today: today, markDone: markDone, unmark: unmark, progress: progress, endAfter: endAfter, DEFAULT_DAYS: DEFAULT_DAYS };
+        today: today, markDone: markDone, unmark: unmark, morePortion: morePortion, addMore: addMore, undoMore: undoMore, progress: progress, endAfter: endAfter, DEFAULT_DAYS: DEFAULT_DAYS };
 }));
