@@ -19952,6 +19952,24 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .progress-next-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .progress-next-head strong { font-size: 16px; }
 .progress-next-head .he { font-family: var(--home-heb, serif); font-size: 17px; color: var(--muted-text); }
+/* Les cycles d'étude communs (js/app/cycles.js) : une ligne par cycle, la couleur de sa reliure, le compte à rebours à droite. */
+.progress-cycles { margin-bottom: 10px; }
+.progress-cycles-intro { margin: 0 0 10px; }
+.cycle-row { flex-direction: row; align-items: center; gap: 12px; cursor: default; }
+.cycle-chip { flex: none; align-self: stretch; width: 8px; min-height: 44px; border-radius: 4px; background: var(--cycle, #8a6508); }
+.cycle-row .lexgame-bar i { background: var(--cycle, var(--progress-green)); }
+.cycle-row[data-cycle="rambam3"] { --cycle: #6b4a22; }
+.cycle-row[data-cycle="rambam1"] { --cycle: #9a7340; }
+.cycle-row[data-cycle="tehilim"] { --cycle: #8a2f3b; }
+.cycle-row[data-cycle="houmach"] { --cycle: #1f3a78; }
+.cycle-row[data-cycle="tanya"] { --cycle: #2f6b4f; }
+.cycle-row[data-cycle="daf"] { --cycle: #5a3f86; }
+.cycle-row[data-cycle="mishna"] { --cycle: #7b5aa6; }
+.cycle-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.cycle-count { flex: none; min-width: 56px; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; }
+.cycle-count strong { font-size: 26px; font-variant-numeric: tabular-nums; }
+.cycle-count .cycle-today { font-size: 15px; }
+.progress-next.is-first.cycle-row { --cycle: #e8b931; }
 .progress-empty { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .progress-empty p { margin: 0; line-height: 1.45; }
 .progress-siyoum { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; margin-bottom: 8px; padding: 10px 14px; border: 1px solid #E6E3DC; border-radius: 14px; background: #FBFAF7; color: #1F2933; font: inherit; text-align: start; cursor: pointer; }
