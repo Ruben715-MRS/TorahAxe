@@ -8,8 +8,8 @@ import WidgetKit
 // Lot 4 : « Fin de la téfila » (T10).
 // Lot 5 : « Citation du jour » (QuoteWidget).
 // Un WidgetBundle compte au plus dix widgets, et un bundle ne peut pas en contenir un autre (Xcode : « No exact matches in call to static method
-// 'buildExpression' ») : en voici dix. HilloulotWidget (HilloulotWidget.swift) n'est plus enregistré pour faire de la place à QuoteWidget ; pour le
-// remettre, l'ajouter ici et en retirer un autre.
+// 'buildExpression') : en voici dix. OmerWidget (OmerWidget.swift) n'est plus enregistré pour faire de la place à QuoteWidget et à HilloulotWidget :
+// le compte de l'Omer s'affiche dans « Aujourd'hui » (petit, moyen) pendant les 49 jours. Pour remettre OmerWidget, l'ajouter ici et en retirer un autre.
 @main
 struct TorahAxeWidgetsBundle: WidgetBundle {
     var body: some Widget {
@@ -18,7 +18,7 @@ struct TorahAxeWidgetsBundle: WidgetBundle {
         ZmanimWidget()
         ShabbatWidget()
         StudyWidget()
-        OmerWidget()
+        HilloulotWidget()
         DatesWidget()
         UpcomingWidget()
         TefilaWidget()

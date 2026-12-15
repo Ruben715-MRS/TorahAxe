@@ -11,7 +11,7 @@ struct TodayWidget: Widget {
             TodayWidgetView(entry: entry)
         }
         .configurationDisplayName("Aujourd'hui")
-        .description("La date hébraïque, la paracha, Tahanoun et le prochain horaire.")
+        .description("La date hébraïque, la paracha, Tahanoun, le prochain horaire et le compte de l'Omer.")
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryInline, .accessoryRectangular])
     }
 }
@@ -66,6 +66,12 @@ struct TodaySmallView: View {
                 .font(.caption2)
                 .foregroundStyle(Color.axeInk.opacity(0.75))
                 .lineLimit(1)
+            if let n = period.omer, n > 0 {
+                Text("Omer : jour \(n)")
+                    .font(.caption2.weight(.semibold))
+                    .axeGold()
+                    .lineLimit(1)
+            }
             Spacer(minLength: 4)
             if let z = entry.next.first {
                 Text(z.label)
@@ -111,6 +117,13 @@ struct TodayMediumView: View {
                     .font(.caption)
                     .foregroundStyle(Color.axeInk.opacity(0.75))
                     .lineLimit(1)
+                if let n = period.omer, n > 0 {
+                    Text(period.omerText ?? "Omer : jour \(n)")
+                        .font(.caption.weight(.semibold))
+                        .axeGold()
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                }
                 Spacer(minLength: 2)
                 if let feast = period.feast {
                     Text(feast.ongoing ? feast.name : "\(feast.name) · \(feast.when.lowercased())")
