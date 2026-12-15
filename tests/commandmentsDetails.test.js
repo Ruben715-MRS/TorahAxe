@@ -41,3 +41,26 @@ test('613 détails : la recherche porte aussi sur l\'explication « en bref »',
     assert.ok(found.length > 0);
     assert.ok(found.every(c => C.normalize(c.text + ' ' + c.ref + ' ' + c.detail.brief).includes('astrologie')));
 });
+
+test('613 sources talmudiques : une liste non vide pour chaque commandement, au bon format', () => {
+    const S = require('../js/commandmentsSourcesData.js');
+    assert.strictEqual(S.POSITIVE.length, N.POSITIVE.length);
+    assert.strictEqual(S.NEGATIVE.length, N.NEGATIVE.length);
+    const FORMAT = /^(Michna |Talmud de Jérusalem, )?[A-ZÉ'a-zéèëïö' ]+ (\d+[ab]|\d+:\d+)$/;
+    S.POSITIVE.concat(S.NEGATIVE).forEach((list, i) => {
+        assert.ok(list.length >= 1 && list.length <= 5, '#' + i);
+        list.forEach(ref => assert.ok(FORMAT.test(ref), ref));
+        assert.strictEqual(new Set(list).size, list.length, 'doublon #' + i);
+    });
+});
+
+test('613 sources talmudiques : repères connus et recherche par traité', () => {
+    const S = require('../js/commandmentsSourcesData.js');
+    assert.ok(S.sourcesOf('neg', 61).includes('Chevou\'ot 21a'));
+    assert.ok(S.sourcesOf('neg', 310).some(r => r.startsWith('Sanhédrin 67')));
+    assert.deepStrictEqual(S.sourcesOf('neg', 999), []);
+    const c = C.list613('neg')[60];
+    assert.ok(c.detail.sources.includes('Chevou\'ot 21a'));
+    assert.ok(C.search613('neg', 'chevouot 21a').some(x => x.n === 61));
+    assert.ok(tools.cmd_detail_talmud);
+});

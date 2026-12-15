@@ -356,7 +356,8 @@ function update613() {
     });
 }
 
-// Le détail d'un commandement des 613, replié sous son titre : « En bref » (ce que demande la mitsva) et « Aujourd'hui » (ce qu'il en est de nos jours).
+// Le détail d'un commandement des 613, replié sous son titre : « En bref » (ce que demande la mitsva), « Aujourd'hui » (ce qu'il en est de nos jours)
+// et ses sources talmudiques.
 function detailBlock(detail) {
     const box = document.createElement('div');
     box.className = 'cmd-detail';
@@ -372,6 +373,7 @@ function detailBlock(detail) {
     const today = section('cmd_detail_today', cmdText('cmd_today_' + detail.today), 'cmd-detail-today is-' + detail.today);
     if (detail.note) today.appendChild(document.createTextNode(' ' + detail.note));
     box.appendChild(today);
+    if (detail.sources && detail.sources.length) box.appendChild(section('cmd_detail_talmud', detail.sources.join(' · ')));
     return box;
 }
 

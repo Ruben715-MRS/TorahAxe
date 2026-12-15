@@ -18,6 +18,7 @@
 
     var DATA = typeof module === 'object' && typeof module.exports === 'object' ? require('./commandments613Data.js') : Commandments613Data;
     var DETAILS = typeof module === 'object' && typeof module.exports === 'object' ? require('./commandmentsDetailsData.js') : CommandmentsDetailsData;
+    var SOURCES = typeof module === 'object' && typeof module.exports === 'object' ? require('./commandmentsSourcesData.js') : CommandmentsSourcesData;
     var SANCTIONS = typeof module === 'object' && typeof module.exports === 'object' ? require('./commandmentsSanctionsData.js') : CommandmentsSanctionsData;
 
     // Treize éléments, identifiants préfixés : f1…f13, i1…i13, m1…m13.
@@ -254,10 +255,17 @@
         var out = [];
         kindsOf(kind).forEach(function (k) {
             LISTS613[k].data.forEach(function (entry, i) {
-                out.push({ kind: k, n: i + 1, text: entry[0], ref: entry[1], group: groupOf(k, i + 1), sanction: sanctionOf(k, i + 1), detail: DETAILS.detailOf(k, i + 1) });
+                out.push({ kind: k, n: i + 1, text: entry[0], ref: entry[1], group: groupOf(k, i + 1), sanction: sanctionOf(k, i + 1), detail: detailWithSources(k, i + 1) });
             });
         });
         return out;
+    }
+
+    // Le détail (js/commandmentsDetailsData.js) auquel s'ajoutent les sources talmudiques (js/commandmentsSourcesData.js) : { brief, today, note, sources }.
+    function detailWithSources(kind, n) {
+        var d = DETAILS.detailOf(kind, n);
+        if (d) d.sources = SOURCES.sourcesOf(kind, n);
+        return d;
     }
 
     // Le regroupement (identifiant) du commandement numéro n ; null hors de la liste.
@@ -321,7 +329,7 @@
         return true;
     }
 
-    // Les commandements d'une liste qui répondent à une recherche : par mots (tous doivent s'y trouver), dans l'énoncé, le verset, le numéro, l'explication « en bref » ou les mots de la
+    // Les commandements d'une liste qui répondent à une recherche : par mots (tous doivent s'y trouver), dans l'énoncé, le verset, le numéro, l'explication « en bref », les sources talmudiques ou les mots de la
     // sanction (« karet », « malkout »…) ; et, si on en donne un, le filtre de sanction.
     function search613(kind, query, sanctionFilter) {
         var all = list613(kind).filter(function (c) { return matchesSanction(c, sanctionFilter); });
@@ -329,7 +337,7 @@
         if (!words.length) return all;
         return all.filter(function (c) {
             var sanctionWords = c.sanction ? c.sanction.codes.map(function (code) { return SANCTION_WORDS[code] || ''; }).join(' ') : '';
-            var hay = normalize(c.text + ' ' + c.ref + ' ' + c.n + ' ' + sanctionWords + ' ' + (c.detail ? c.detail.brief : ''));
+            var hay = normalize(c.text + ' ' + c.ref + ' ' + c.n + ' ' + sanctionWords + ' ' + (c.detail ? c.detail.brief + ' ' + c.detail.sources.join(' ') : ''));
             return words.every(function (w) { return hay.indexOf(w) >= 0; });
         });
     }
