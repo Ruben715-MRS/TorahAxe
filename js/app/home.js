@@ -26,6 +26,9 @@ const HOME_ENTRIES = {
     zmanim: { he: 'זמנים', fr: 'Horaires', desc: 'Les horaires du jour pour n\'importe quel lieu : aube, Chéma, Minha, coucher, Chabbat', kw: 'horaires bougies coucher soleil daf yomi', run: homeTool('zmanim') },
     kotel: { he: 'כותל', fr: 'Kotel', desc: 'La boussole : la direction de Jérusalem depuis chez vous', kw: 'boussole jérusalem direction mizrah', ico: 'kotel', short: 'La direction de Jérusalem', run: homeTool('kotel') },
     tanakh: { he: 'תנ״ך', fr: 'Tanakh', desc: 'Les 24 livres, verset par verset, avec les commentaires', kw: 'bible torah prophètes écrits haftara psaumes', sec: 'tanakh', art: 'spines', stat: '24 livres, verset par verset, avec les commentaires', run: homeTool('tanakh') },
+    // « Tanakh » reste l'entrée de la recherche, des raccourcis et du bandeau « Pour commencer » ; les deux cartes d'Étude (Torah écrite) l'ouvrent chacune sur leur groupe de livres.
+    torah: { he: 'תורה', fr: 'Torah', desc: 'Les cinq livres du Houmach, verset par verset, avec les commentaires', kw: 'houmach houmash humash pentateuque chumash genèse exode lévitique nombres deutéronome paracha parasha bible', sec: 'tanakh', art: 'scroll', stat: 'Houmach · 5 livres, avec les commentaires', run: () => tanakhOpenGroup('torah', 'screen-main') },
+    nakh: { he: 'נ״ך', fr: 'Nakh', desc: 'Les Prophètes et les Écrits : 19 livres, verset par verset, avec les commentaires', kw: 'nevi\'im neviim prophètes ketouvim ketuvim hagiographes écrits psaumes tehilim proverbes job esther daniel isaïe jérémie samuel rois josué juges haftara bible', sec: 'tanakh', art: 'spines', stat: 'Prophètes et Écrits · 19 livres', run: () => tanakhOpenGroup('nevi', 'screen-main') },
     michna: { he: 'משנה', fr: 'Michna', desc: 'Les 63 traités en hébreu, avec Rambam, Bartenura, Tosafot Yom Tov…', kw: 'mishna mishnah bartenura rambam tosafot yom tov melekhet shelomoh tiferet israel gra rash traités ordres zeraim moed nashim nezikin kodashim tohorot avot', sec: 'sages', art: 'orders', stat: '63 traités, 6 ordres, avec les commentaires', run: homeTool('michna') },
     talmud: { he: 'תלמוד', fr: 'Talmud', desc: 'Les 37 traités de la Guémara en araméen vocalisé, avec Rachi et Tossafot', kw: 'guemara gemara talmud bavli babylone berakhot daf amoud araméen', sec: 'sages', art: 'daf', stat: '37 traités, Rachi et Tossafot', run: homeTool('talmud') },
     // Le Tikkoun n'est pas un texte de plus (son texte est celui du Houmach, dans le Tanakh) : une façon de s'entraîner à la lecture, rangée dans « Lire les textes ».
@@ -91,8 +94,8 @@ const HOME_LAYOUT = {
     // illustrées ; « mini » : les cartes compactes à pictogramme.
     etude: [
         { banner: 'resume', title: 'Reprendre' },
-        // La Torah écrite, puis la Torah orale (sur iPhone, le Tanakh en pleine largeur au-dessus de la Michna et du Talmud).
-        { id: 'textes', title: 'Les textes', as: 'texts', ids: ['tanakh', 'michna', 'talmud'] },
+        // La Torah écrite, puis la Torah orale (deux rangées de deux cartes : Torah et Nakh, puis Michna et Talmud).
+        { id: 'textes', title: 'Les textes', as: 'texts', ids: ['torah', 'nakh', 'michna', 'talmud'] },
         // La Bibliothèque : les rayons des livres (js/sefarimCore.js), et « Tous les livres ». Un livre de plus va dans un rayon, pas dans l'onglet.
         { id: 'textes', title: 'Bibliothèque', as: 'texts', ids: ['shelfHalakha', 'shelfMoussar', 'shelfPensee', 'sefarim'] },
         { id: 'daily', title: 'Mon étude', as: 'games', ids: ['plans', 'chemirat', 'tanyaToday', 'saved'], subs: () => ({ plans: homePlansDesc(), saved: typeof savedHomeDesc === 'function' ? savedHomeDesc() : HOME_ENTRIES.saved.desc }) },
@@ -610,7 +613,7 @@ function homeArt(name) {
 
 // --- Onglet « Étude » : les textes, en grandes cartes illustrées (le dessin, le mot hébreu, le nom, ce qu'on y trouve). ---
 function homeTextCards(entries) {
-    const box = hEl('div', 'home-texts' + (entries.length === 3 ? ' is-three' : ''));
+    const box = hEl('div', 'home-texts');
     entries.forEach(entry => {
         const b = hButton('home-text', entry.run);
         homeMarkEntry(b, entry);

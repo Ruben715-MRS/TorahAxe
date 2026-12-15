@@ -97,6 +97,14 @@ function tanakhOpenAt(book, chapter, show) {
     openTool('tanakh', toolReturns.tanakh || 'screen-main');
 }
 
+// Les cartes « Torah » et « Nakh » d'Étude : le Tanakh ouvert sur un groupe de livres ('torah' ou 'nevi' pour Prophètes et Écrits). Le livre lu en dernier dans ce groupe
+// est repris là où on l'a laissé ; sinon le premier du groupe (Béréchit, ou Josué).
+function tanakhOpenGroup(group, from) {
+    const inGroup = (id) => group === 'torah' ? TANAKH_TORAH_IDS.indexOf(id) >= 0 : TANAKH_TORAH_IDS.indexOf(id) < 0;
+    const last = tanakhState.book && !tanakhState.haftara && inGroup(tanakhState.book) ? tanakhState.book : null;
+    tanakhOpenBook(last || (group === 'torah' ? TANAKH_TORAH_IDS[0] : 'josue'), from);
+}
+
 // Une paracha et une montée demandées par l'accueil (« Paracha » du jour) : gi = indice dans data/torah/parashot.json, aliyah comme tanakhGoParasha.
 let tanakhPendingParasha = null;
 function tanakhOpenParasha(gi, aliyah, from) {

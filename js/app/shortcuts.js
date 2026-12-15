@@ -10,7 +10,7 @@ const SC_KEY = 'torahaxe_shortcuts_v1';
 const SC_HINT_KEY = 'torahaxe_shortcuts_hint_v1';
 const SC_TABS = { etude: 'Étude', explorer: 'Explorer', jouer: 'Jouer' };
 // Proposées quand la page est vide : le Tikkoun (la bar mitsva), l'étude quotidienne, un jeu, le calendrier.
-const SC_SUGGESTIONS = ['torahReader', 'tanyaToday', 'dailygame', 'hebrewCalendar', 'tanakh', 'chemirat'];
+const SC_SUGGESTIONS = ['torahReader', 'tanyaToday', 'dailygame', 'hebrewCalendar', 'torah', 'chemirat'];
 const SC_PRESS_MS = 480;
 const SC_PRESS_SLOP = 10;
 
@@ -48,6 +48,7 @@ function scName(text) { return String(text).replace(/ ([?!:;])/g, '\u00a0$1'); }
 
 function scWhere(id) {
     if (typeof HOME_LAYOUT === 'undefined') return null;
+    if (id === 'tanakh') id = 'torah';   // le Tanakh n'a plus sa carte : les deux cartes Torah et Nakh l'ouvrent ; ses raccourcis restent à la place de la Torah
     for (const tab of Object.keys(SC_TABS)) {
         for (const section of HOME_LAYOUT[tab] || []) {
             if (section.ids && section.ids.indexOf(id) >= 0) return { tab: tab, sec: section.id, title: section.title };

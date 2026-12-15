@@ -709,10 +709,8 @@ div.home-card:active { background: var(--surface); }
 .home-art { display: block; }
 .home-art .bg { fill: var(--surface); }
 
-/* Étude : les textes, en grandes cartes illustrées (homeTextCards). Trois cartes (Tanakh, Michna, Talmud) : sur iPhone, la première en pleine largeur. */
+/* Étude : les textes, en grandes cartes illustrées (homeTextCards). Quatre cartes (Torah, Nakh, Michna, Talmud) : deux par rangée. */
 .home-texts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.home-texts.is-three > :first-child { grid-column: 1 / -1; }
-.home-texts.is-three > :first-child .home-text-art { height: 96px; }
 .home-text {
     display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 8px 8px 12px;
     border: 1px solid var(--border-soft); border-radius: 18px; background: var(--surface); box-shadow: var(--card-shadow);
