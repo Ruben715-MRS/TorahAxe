@@ -4378,6 +4378,7 @@ function sdRenderSection(section) {
             const verse = /^שמע ישראל/.test(bares[i]);
             if (el.matches('.sd-seg')) { const holder = sdEl('div', 'sd-segbox'); holder.appendChild(el); el = holder; }
             Array.prototype.slice.call(el.querySelectorAll('.sd-seg')).forEach(q => sdJuxta(q, verse));
+            if (!verse) Array.prototype.forEach.call(el.querySelectorAll('.sd-jx'), q => q.classList.add('sd-jx-para'));      // le paragraphe est séparé des deux lignes essentielles qui le précèdent
         }
         markSegment(el, i, section.segments[i]);
         if (amida && i === 0 && el.matches && el.matches('h4.sd-title')) {      // le titre de la Amida : le bouton de la boussole juste dessous (c'est là qu'on a besoin de savoir où se tourner)

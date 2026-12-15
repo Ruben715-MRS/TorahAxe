@@ -556,3 +556,5 @@
 .sd-kotel-pill { display: flex; align-items: center; gap: 8px; margin: 0 auto 14px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--home-gold, #96621a); background: transparent; color: var(--text-dark); font-family: var(--font-main); font-size: 14px; font-weight: 700; cursor: pointer; }
 .sd-kotel-pill svg { width: 20px; height: 20px; fill: none; stroke: var(--home-gold, #96621a); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .sd-kotel-pill:focus-visible { outline: 2px solid var(--home-gold, #96621a); outline-offset: 2px; }
+/* Vé'ahavta : un vrai blanc après « Baroukh Chem », pour séparer les deux lignes essentielles du début des paragraphes. */
+.sd-jx-para { margin-top: 26px; }
