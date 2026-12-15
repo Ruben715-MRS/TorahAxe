@@ -415,6 +415,11 @@ function plRender(body) {
                 }
                 wrap.appendChild(row);
             });
+            const dg = TorahPacks.diagnose();
+            const diag = document.createElement('p');
+            diag.className = 'pk-note';
+            diag.textContent = 'Diagnostic : natif ' + (dg.native ? 'oui' : 'non') + ', stockage ' + (dg.stockage ? 'oui' : 'non') + ', interception ' + (dg.interception ? 'oui' : 'non') + ', manifeste ' + (dg.manifeste ? 'oui' : 'non') + '.';
+            wrap.appendChild(diag);
             if (plMsg) {
                 const msg = document.createElement('p');
                 msg.className = 'modal-desc';
