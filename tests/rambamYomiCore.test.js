@@ -49,13 +49,13 @@ test('Le premier jour : la transmission de la Loi orale (1 chapitre : 1 à 21 ; 
     const one = R.forFixed(R.START, 1);
     assert.strictEqual(one[0].id, 'p1');
     assert.deepStrictEqual([one[0].from, one[0].to], [1, 21]);
-    assert.strictEqual(R.label(one), 'La transmission de la Loi orale (1 à 21)');
+    assert.strictEqual(R.label(one), 'La transmission de la Loi orale 1-21');
     const three = R.forFixed(R.START, 3);
-    assert.strictEqual(R.label(three), 'La transmission de la Loi orale (1 à 45)');
+    assert.strictEqual(R.label(three), 'La transmission de la Loi orale');
     assert.deepStrictEqual(R.openAt(three), { part: 0, chapter: 0 });
     // Jour 2 (3 chapitres) : les commandements positifs en entier ; jour 3 : les négatifs.
-    assert.strictEqual(R.label(R.forFixed(R.START + 1, 3)), 'Les commandements positifs (1 à 248)');
-    assert.strictEqual(R.label(R.forFixed(R.START + 2, 3)), 'Les commandements négatifs (1 à ' + parts[2].chapters[0] + ')');
+    assert.strictEqual(R.label(R.forFixed(R.START + 1, 3)), 'Les commandements positifs');
+    assert.strictEqual(R.label(R.forFixed(R.START + 2, 3)), 'Les commandements négatifs');
 });
 
 test('Le 15 décembre 2026 : 1 chapitre = Les serments 4 (comme le programme de Hebcal) ; 3 chapitres = le tableau de daily3.json', () => {

@@ -20,7 +20,7 @@
 
     function mod(a, n) { return ((a % n) + n) % n; }
 
-    function make(d) { return { part: d[0], id: PARTS[d[0]][0], fr: PARTS[d[0]][1], he: PARTS[d[0]][2], from: d[1], to: d[2] }; }
+    function make(d) { return { part: d[0], id: PARTS[d[0]][0], fr: PARTS[d[0]][1], he: PARTS[d[0]][2], size: PARTS[d[0]][3], from: d[1], to: d[2] }; }
 
     // La lecture n° k (0…1 016) du programme à 1 chapitre : { part (rang dans le livre), id, fr, he, from, to }.
     function reading(k) { return make(DAYS[mod(k, LENGTH)]); }
@@ -39,18 +39,17 @@
         readings.forEach(function (r) {
             var last = out[out.length - 1];
             if (last && last.part === r.part) last.to = r.to;
-            else out.push({ part: r.part, id: r.id, fr: r.fr, he: r.he, from: r.from, to: r.to });
+            else out.push({ part: r.part, id: r.id, fr: r.fr, he: r.he, size: r.size, from: r.from, to: r.to });
         });
         return out;
     }
 
-    // Le texte du jour, en français : « Le Chabbat 1 à 3 », « Les serments 4 » ; deux parties : « Les vœux 13 · Le naziréat 1 à 2 ».
-    // Les listes (transmission de la Loi orale, commandements) comptent des paragraphes : « Les commandements positifs (1 à 83) ».
-    function label(readings, lists) {
+    // Le texte du jour, en français, écrit comme sur le widget « Étude du jour » : « Le Chabbat 1-3 », « Les serments 4 » ; deux parties : « Les vœux 13 · Le naziréat 1-2 » ;
+    // une partie lue en entier (les listes de commandements, la transmission de la Loi orale) : son nom seul. Pour les listes, les nombres sont des paragraphes.
+    function label(readings) {
         return groups(readings).map(function (g) {
-            var isList = lists && lists.indexOf(g.id) >= 0;
-            var range = g.from === g.to ? String(g.from) : g.from + ' à ' + g.to;
-            return g.fr + (isList ? ' (' + range + ')' : ' ' + range);
+            if (g.from === 1 && g.to === g.size) return g.fr;
+            return g.fr + ' ' + (g.from === g.to ? g.from : g.from + '-' + g.to);
         }).join(' · ');
     }
 
@@ -63,5 +62,5 @@
         return r ? { part: r.part, chapter: LISTS.indexOf(r.id) >= 0 ? 0 : r.from - 1 } : null;
     }
 
-    return { reading: reading, forFixed: forFixed, groups: groups, label: function (readings) { return label(readings, LISTS); }, openAt: openAt, START: START, LENGTH: LENGTH, LENGTH3: DAYS3.length, LISTS: LISTS };
+    return { reading: reading, forFixed: forFixed, groups: groups, label: label, openAt: openAt, START: START, LENGTH: LENGTH, LENGTH3: DAYS3.length, LISTS: LISTS };
 }));

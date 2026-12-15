@@ -66,6 +66,7 @@ function apRender() {
     homeCountdownSettingsRender(body);
     if (typeof stCardsRender === 'function') stCardsRender(body);
     if (typeof stRender === 'function') stRender(body);
+    if (typeof cyclesSettingsRender === 'function') cyclesSettingsRender(body);
     rdRender(body);
     fbRender(body);
     plRender(body);

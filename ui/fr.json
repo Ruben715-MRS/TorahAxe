@@ -8438,6 +8438,8 @@
     "stat_left_today": "siyoum aujourd'hui",
     "shelf_title": "Mes livres",
     "shelf_sub": "Où en est le cycle de chaque livre : plus le texte est volumineux, plus la reliure est haute. Touchez une reliure pour ouvrir l'étude du jour.",
+    "setting_label": "Ordre des livres de l'étagère",
+    "setting_note": "Classe l'étagère « Mes livres » et les cartes « Par livre » (Progression, onglet Siyoumim) : dans l'ordre de la Bibliothèque, qui ne change jamais, ou avec le prochain siyoum en premier. Le même choix est proposé sur l'étagère.",
     "order_aria": "Ordre des livres",
     "order_library": "Ordre de la Bibliothèque",
     "order_siyoum": "Prochain siyoum d'abord",
