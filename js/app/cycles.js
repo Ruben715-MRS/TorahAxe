@@ -40,6 +40,7 @@ function cyclesRow(s, first, fixed, israel) {
     head.appendChild(he);
     text.appendChild(head);
     text.appendChild(cyclesTodayNode(s, fixed, 'cycle-today-line'));
+    text.appendChild(pEl('span', 'tool-small', cyclesPosition(s, fixed) + ' · ' + s.pct + ' %'));
     text.appendChild(pEl('span', 'tool-small', cyclesEndText(s)));
     const bar = pEl('span', 'lexgame-bar');
     bar.setAttribute('role', 'progressbar');
@@ -248,23 +249,7 @@ function cyclesShelf(list, fixed, israel, redraw) {
     return box;
 }
 
-// --- « Cette année » / « Par livre » --------------------------------------------------------------------------------------------------------------
-let cyclesView = 'year';   // 'year' (l'étagère et les prochains siyoumim) ou 'books' (une carte par livre) ; gardé le temps de la session
-
-function cyclesToggle(redraw) {
-    const tabs = pEl('div', 'tool-tabs progress-tabs cycles-toggle');
-    tabs.dataset.n = '2';
-    tabs.setAttribute('role', 'group');
-    tabs.setAttribute('aria-label', t('cycles.view_aria'));
-    [['year', 'cycles.view_year'], ['books', 'cycles.view_books']].forEach(([id, key]) => {
-        const b = pEl('button', 'tool-tab', t(key));
-        b.type = 'button';
-        b.setAttribute('aria-pressed', cyclesView === id ? 'true' : 'false');
-        b.onclick = () => { if (cyclesView !== id) { cyclesView = id; redraw(); } };
-        tabs.appendChild(b);
-    });
-    return tabs;
-}
+// --- L'étagère, puis la liste des siyoumim -------------------------------------------------------------------------------------------------------
 
 // « Année 5787 · il reste 291 jours jusqu'à Roch Hachana 5788 » : le calendrier seul, rien de personnel.
 function cyclesYearLine(fixed) {
@@ -281,56 +266,6 @@ function cyclesPosition(s, fixed) {
     return t('cycles.position_day', { day: s.day, length: s.length });
 }
 
-function cyclesStat(value, label) {
-    const cell = pEl('span', 'cycles-stat');
-    cell.appendChild(pEl('strong', '', value));
-    cell.appendChild(pEl('span', 'tool-small', label));
-    return cell;
-}
-
-// Une carte par livre : la position, la barre, et trois chiffres. Elle ouvre le livre, comme la reliure.
-function cyclesBookCard(s, fixed, israel) {
-    const open = cyclesOpener(s, fixed, israel);
-    const card = pEl(open ? 'button' : 'div', 'progress-card cycle-card');
-    card.dataset.cycle = s.id;
-    if (open) { card.type = 'button'; card.onclick = open; }
-    const name = t('cycles.' + s.id);
-    const head = pEl('span', 'cycle-card-head');
-    head.appendChild(pEl('span', 'cycle-chip'));
-    const title = pEl('span', 'cycle-card-title');
-    const row = pEl('span', 'progress-next-head');
-    row.appendChild(pEl('strong', '', name));
-    const he = pEl('span', 'he', t('cycles.' + s.id + '_he'));
-    he.lang = 'he'; he.dir = 'rtl';
-    row.appendChild(he);
-    title.appendChild(row);
-    title.appendChild(cyclesTodayNode(s, fixed, 'cycle-today-line'));
-    title.appendChild(pEl('span', 'tool-small', cyclesPosition(s, fixed)));
-    title.appendChild(pEl('span', 'tool-small', cyclesEndText(s)));
-    head.appendChild(title);
-    card.appendChild(head);
-    const bar = pEl('span', 'lexgame-bar');
-    bar.setAttribute('role', 'progressbar');
-    bar.setAttribute('aria-valuemin', '0'); bar.setAttribute('aria-valuemax', '100'); bar.setAttribute('aria-valuenow', String(s.pct));
-    bar.setAttribute('aria-label', t('cycles.aria', { name: name, pct: s.pct }));
-    const fill = document.createElement('i');
-    fill.style.width = s.pct + '%';
-    bar.appendChild(fill);
-    card.appendChild(bar);
-    const stats = pEl('span', 'cycles-stats');
-    stats.appendChild(cyclesStat(String(s.day), t('cycles.stat_day')));
-    stats.appendChild(cyclesStat(s.pct + ' %', t('cycles.stat_pct')));
-    stats.appendChild(cyclesStat(s.daysLeft === 0 ? '0' : String(s.daysLeft), t(s.daysLeft === 0 ? 'cycles.stat_left_today' : (s.daysLeft === 1 ? 'cycles.stat_left_one' : 'cycles.stat_left'))));
-    card.appendChild(stats);
-    return card;
-}
-
-function cyclesBooks(list, fixed, israel) {
-    const grid = pEl('div', 'cycles-grid');
-    CyclesCore.arrange(list, cyclesOrder()).forEach(s => grid.appendChild(cyclesBookCard(s, fixed, israel)));
-    return grid;
-}
-
 function cyclesUpcoming(list, fixed, israel) {
     const box = pEl('div', 'progress-cycles');
     box.appendChild(pEl('h2', 'home-section-title', t('cycles.title')));
@@ -339,7 +274,7 @@ function cyclesUpcoming(list, fixed, israel) {
     return box;
 }
 
-// Ajoute la section au `body` de l'écran de progression : l'interrupteur, puis la vue choisie.
+// Ajoute la section au `body` de l'écran de progression : la ligne de l'année, l'étagère, puis les siyoumim à venir.
 function cyclesRender(body) {
     const fixed = typeof plansFixedToday === 'function' ? plansFixedToday() : null;
     if (!Number.isInteger(fixed) || typeof CyclesCore === 'undefined') return;
@@ -350,8 +285,6 @@ function cyclesRender(body) {
     body.appendChild(root);
     const draw = () => {
         toolClear(root);
-        root.appendChild(cyclesToggle(draw));
-        if (cyclesView === 'books') { root.appendChild(cyclesOrderControl(draw)); root.appendChild(cyclesBooks(list, fixed, israel)); return; }
         root.appendChild(cyclesYearLine(fixed));
         root.appendChild(cyclesShelf(list, fixed, israel, draw));
         root.appendChild(cyclesUpcoming(list, fixed, israel));

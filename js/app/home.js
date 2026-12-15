@@ -95,7 +95,6 @@ const HOME_LAYOUT = {
     // illustrées ; « mini » : les cartes compactes à pictogramme.
     etude: [
         { banner: 'resume', title: 'Reprendre' },
-        { banner: 'siyoum' },
         // La Torah écrite, puis la Torah orale (deux rangées de deux cartes : Torah et Nakh, puis Michna et Talmud).
         { id: 'textes', title: 'Les textes', as: 'texts', ids: ['torah', 'nakh', 'michna', 'talmud'] },
         // La Bibliothèque : les rayons des livres (js/sefarimCore.js), et « Tous les livres ». Un livre de plus va dans un rayon, pas dans l'onglet.
@@ -715,7 +714,6 @@ function homeSection(content, section) {
     if (section.promo) { content.appendChild(homePromo(section.promo)); return; }
     if (section.banner === 'resume') { homeResumeBanner(content, section.title); return; }
     if (section.banner === 'season') { homeSeasonBanner(content); return; }
-    if (section.banner === 'siyoum') { homeSiyoumBanner(content); return; }
     if (!section.ids.length) return;   // un thème sans jeu pour l'instant : pas de titre vide
     const entries = section.ids.map(id => Object.assign({ id: id }, HOME_ENTRIES[id]));
     if (section.disclosure) {
@@ -852,9 +850,9 @@ function homeResumeBanner(content, title) {
     content.appendChild(homeBlueBanner(HOME_ENTRIES.tanakh.he, 'Le Tanakh', 'Les 24 livres, verset par verset, avec les commentaires : commencez par Béréchit', 'Ouvrir', HOME_ENTRIES.tanakh.run));
 }
 
-// Le bandeau « Prochains siyoumim » de l'onglet Étude : le cycle commun (Rambam, Téhilim, Daf Yomi…) qui se termine le plus tôt, et le suivant.
+// Le bandeau « Prochains siyoumim » du haut de « Tous les livres » (js/app/sefarim.js) : le cycle commun (Rambam, Téhilim, Daf Yomi…) qui se termine le plus tôt, et le suivant.
 // Il ouvre « Ma progression » (l'étagère des livres et la liste des siyoumim à venir). Rien si les cycles ne sont pas chargés.
-function homeSiyoumBanner(content) {
+function homeSiyoumBanner(content, from) {
     if (typeof CyclesCore === 'undefined' || typeof plansFixedToday !== 'function' || typeof openProgress !== 'function') return;
     let list = [];
     try { list = CyclesCore.upcoming(plansFixedToday(), { israel: typeof plansIsrael === 'function' ? plansIsrael() : false }); } catch (e) { list = []; }
@@ -864,8 +862,7 @@ function homeSiyoumBanner(content) {
     let desc = when(first.daysLeft);
     if (typeof cyclesEndText === 'function') desc += ' · ' + cyclesEndText(first);
     if (next) desc += '\n' + t(next.daysLeft === 1 ? 'cycles.banner_then_one' : 'cycles.banner_then', { name: t('cycles.' + next.id), n: next.daysLeft });
-    content.appendChild(hEl('h2', 'home-section-title', t('cycles.banner_title')));
-    const banner = homeBlueBanner(t('cycles.' + first.id + '_he'), t('cycles.' + first.id), desc, t('cycles.banner_go'), () => openProgress('screen-main'), first.pct / 100);
+    const banner = homeBlueBanner(t('cycles.' + first.id + '_he'), t('cycles.' + first.id), desc, t('cycles.banner_go'), () => openProgress(from || 'screen-main'), first.pct / 100);
     banner.classList.add('home-siyoum-banner');
     content.appendChild(banner);
 }

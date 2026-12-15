@@ -272,6 +272,9 @@ function sefDrawShelfList(list) {
     const active = chips.querySelector('.is-on');
     if (active && active !== chips.firstChild) requestAnimationFrame(() => { chips.scrollLeft = Math.max(0, active.offsetLeft - chips.offsetLeft - 16); });
 
+    // Le prochain siyoum du monde (Rambam, Téhilim, Daf Yomi…) : un bandeau qui ouvre « Ma progression ».
+    if (!query && current === 'all' && typeof homeSiyoumBanner === 'function') homeSiyoumBanner(list, 'screen-tool-sefarim');
+
     // Mes plans d'étude, en tête (ou seuls, avec le rayon « Mes plans »).
     if (!query && (current === 'all' || current === 'plans') && typeof plansDrawList === 'function') plansDrawList(list);
     if (current === 'plans') {
