@@ -1,5 +1,5 @@
 // =========================================================================
-// === LA BIBLIOTHÈQUE JUIVE (écran de la boîte à outils) ===
+// === AUTEURS ET ŒUVRES (écran de la boîte à outils ; l'ancienne « Bibliothèque juive ») ===
 // =========================================================================
 // Qui a écrit quoi, quand et où : les œuvres rangées par période (frise), par genre (étagères), par ordre alphabétique ou par auteur, une recherche, et pour chaque œuvre sa fiche (auteur, date, lieu, ce que c'est,
 // attribution traditionnelle). Le lien vers l'auteur ouvre la chaîne de transmission (ou la carte Hassidout) sur sa fiche, et la fiche d'un maître de la

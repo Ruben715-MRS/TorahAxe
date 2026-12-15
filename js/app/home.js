@@ -25,16 +25,26 @@ const HOME_ENTRIES = {
     siddur: { he: 'סידור', fr: 'Siddour', desc: 'Séfarade, ashkénaze ou \'Habad : Chaharit, Minha, Arvit, Birkat haMazon, Omer…', kw: 'prière priere tefila séfarade sefarade ashkénaze ashkenaze habad loubavitch rite', run: homeTool('siddur') },
     zmanim: { he: 'זמנים', fr: 'Horaires', desc: 'Les horaires du jour pour n\'importe quel lieu : aube, Chéma, Minha, coucher, Chabbat', kw: 'horaires bougies coucher soleil daf yomi', run: homeTool('zmanim') },
     kotel: { he: 'כותל', fr: 'Kotel', desc: 'La boussole : la direction de Jérusalem depuis chez vous', kw: 'boussole jérusalem direction mizrah', ico: 'kotel', short: 'La direction de Jérusalem', run: homeTool('kotel') },
-    tanakh: { he: 'תנ״ך', fr: 'Tanakh', desc: 'Les 24 livres, verset par verset, avec les commentaires', kw: 'bible torah prophètes écrits haftara psaumes', sec: 'tanakh', art: 'spines', stat: '24 livres, avec les commentaires', run: homeTool('tanakh') },
+    tanakh: { he: 'תנ״ך', fr: 'Tanakh', desc: 'Les 24 livres, verset par verset, avec les commentaires', kw: 'bible torah prophètes écrits haftara psaumes', sec: 'tanakh', art: 'spines', stat: '24 livres, verset par verset, avec les commentaires', run: homeTool('tanakh') },
+    // « Tanakh » reste l'entrée de la recherche, des raccourcis et du bandeau « Pour commencer » ; les deux cartes d'Étude (Torah écrite) l'ouvrent chacune sur leur groupe de livres.
+    torah: { he: 'תורה', fr: 'Torah', desc: 'Les cinq livres du Houmach, verset par verset, avec les commentaires', kw: 'houmach houmash humash pentateuque chumash genèse exode lévitique nombres deutéronome paracha parasha bible', sec: 'tanakh', art: 'scroll', stat: 'Houmach · 5 livres, avec les commentaires', run: () => tanakhOpenGroup('torah', 'screen-main') },
+    nakh: { he: 'נ״ך', fr: 'Nakh', desc: 'Les Prophètes et les Écrits : 19 livres, verset par verset, avec les commentaires', kw: 'nevi\'im neviim prophètes ketouvim ketuvim hagiographes écrits psaumes tehilim proverbes job esther daniel isaïe jérémie samuel rois josué juges haftara bible', sec: 'tanakh', art: 'spines', stat: 'Prophètes et Écrits · 19 livres', run: () => tanakhOpenGroup('nevi', 'screen-main') },
     michna: { he: 'משנה', fr: 'Michna', desc: 'Les 63 traités en hébreu, avec Rambam, Bartenura, Tosafot Yom Tov…', kw: 'mishna mishnah bartenura rambam tosafot yom tov melekhet shelomoh tiferet israel gra rash traités ordres zeraim moed nashim nezikin kodashim tohorot avot', sec: 'sages', art: 'orders', stat: '63 traités, 6 ordres, avec les commentaires', run: homeTool('michna') },
     talmud: { he: 'תלמוד', fr: 'Talmud', desc: 'Les 37 traités de la Guémara en araméen vocalisé, avec Rachi et Tossafot', kw: 'guemara gemara talmud bavli babylone berakhot daf amoud araméen', sec: 'sages', art: 'daf', stat: '37 traités, Rachi et Tossafot', run: homeTool('talmud') },
-    torahReader: { he: 'תיקון', fr: 'Tikkoun', desc: 'Le rouleau de la Torah, paracha après paracha', kw: 'torah rouleau paracha tikkun sefer', sec: 'tanakh', art: 'scroll', stat: 'Le rouleau, paracha après paracha', run: homeTool('torahReader') },
+    // Le Tikkoun n'est pas un texte de plus (son texte est celui du Houmach, dans le Tanakh) : une façon de s'entraîner à la lecture, rangée dans « Lire les textes ».
+    torahReader: { he: 'תיקון', fr: 'Tikkoun', desc: 'Lire la paracha comme dans le rouleau, sans voyelles ni cantillation, pour s\'entraîner à la lecture', kw: 'torah rouleau paracha tikkun tikoun korim sefer torah lecture baal kore koré bar mitsva entraînement cantillation teamim', ex: { kind: 'art', art: 'scroll', q: 'Comme dans le Séfer Torah' }, run: homeTool('torahReader') },
     commandments: { he: 'מצוות', fr: 'Commandements et principes', desc: 'Lois de Noé, dix plaies, Décalogue, 613 mitsvot, principes de foi, avec leurs sources', kw: 'commandements 613 décalogue noah avot plaies égypte', ex: { kind: 'big', value: '613', chips: ['248 positifs', '365 négatifs'] }, run: homeTool('commandments') },
     messiah: { he: 'משיח', fr: 'Machiah', desc: 'Qui est-il, comment le reconnaître, les étapes de sa venue, la résurrection des morts', kw: 'messie machiah mashiach moshiach messianique rambam melakhim gog magog elie eliyahou résurrection techiyat hametim monde à venir olam haba treize principes foi david temple rédemption guéoula', ex: { kind: 'dots', n: 5, q: 'Les étapes de sa venue' }, run: homeTool('messiah') },
     chemirat: { he: 'שמירת הלשון', fr: '\'Hafets \'Haïm', desc: 'Un extrait par jour : les lois de la médisance (lachon hara) et du colportage (rekhilouth), en hébreu et en français', kw: 'hafets haim chafetz haïm sefer séfer lachon hara lashon harah médisance rekhilouth rechilout colportage calomnie parole langue loi du jour extrait quotidien', ex: { kind: 'word', he: 'נְצֹר לְשׁוֹנְךָ מֵרָע', q: 'Un extrait par jour' }, exLive: () => (typeof chemTodayLabel === 'function' ? chemTodayLabel() : ''), run: homeTool('chemirat') },
     saved: { he: 'שָׁמוּר', fr: 'Textes sauvegardés', desc: 'Les versets, michnayot et passages du Talmud que vous avez gardés, avec vos notes', kw: 'sauvegardés sauvegarde favoris marque-page marque page signet passages versets enregistrés gardés notes mes textes', ex: { kind: 'word', he: 'שָׁמוּר', q: 'Vos passages préférés, avec vos notes' }, run: homeTool('saved') },
-    sefarim: { he: 'לימוד', fr: 'Livres d\'étude', desc: 'Tanya, Michné Torah, \'Hovot Halevavot, Messilat Yecharim… en hébreu, avec un plan d\'étude quotidien sur mesure', kw: 'livres étude tanya rambam michné torah mishneh hovot halevavot devoirs des coeurs messilat yecharim mesillat yesharim kitsour choulhan aroukh hinoukh kouzari orhot tsadikim chaaré techouva nefesh hahaim tomer devora plan quotidien siyoum étudier chaque jour', ex: { kind: 'word', he: 'תַּנְיָא', q: 'Un plan d\'étude chaque jour' }, run: homeTool('sefarim') },
-    library: { he: 'ספרים', fr: 'Bibliothèque', desc: 'Qui a écrit quoi, quand et où : Michna, Talmud, Midrach, Kabbale', kw: 'livres auteurs talmud midrach', ex: { kind: 'art', art: 'spines', q: 'Auteurs et livres' }, run: homeTool('library') },
+    // La Bibliothèque (js/app/sefarim.js) : trois rayons et « Tous les livres », en grandes cartes ; `shelf` : le rayon (js/sefarimCore.js), dont les dos de livres font le dessin.
+    sefarim: { he: 'ספרייה', fr: 'Bibliothèque', card: 'Tous les livres', desc: 'Tous les textes de TorahAxe, rangés par rayon : Tanakh, Michna, Talmud, Michné Torah, Tanya, Messilat Yecharim…', stat: 'Tous les textes, du Tanakh au Tanya, avec une recherche', kw: 'bibliothèque livres étude textes intégraux tanya rambam michné torah mishneh hovot halevavot devoirs des coeurs messilat yecharim mesillat yesharim kitsour choulhan aroukh hinoukh kouzari orhot tsadikim chaaré techouva nefesh hahaim tomer devora chemona perakim iggeret ramban likoute likouté likoutei moharan breslev breslov rabbi nahman', sec: 'hebreu', shelf: 'all', run: () => sefOpenShelf('all', 'screen-main') },
+    shelfHalakha: { he: 'הלכה', fr: 'Halakha', desc: 'Les livres de loi : le Michné Torah, le Kitsour Choul\'han Aroukh, le Séfer Ha\'Hinoukh', stat: 'Michné Torah, Kitsour Choul\'han Aroukh, \'Hinoukh', kw: 'halakha halakhah loi lois code michné torah mishneh torah rambam maïmonide kitsour choulhan aroukh shulchan aruch hinoukh chinuch mitsvot', sec: 'halakha', shelf: 'halakha', run: () => sefOpenShelf('halakha', 'screen-main') },
+    shelfMoussar: { he: 'מוסר', fr: 'Moussar', desc: 'Messilat Yecharim, \'Hovot Halevavot, Or\'hot Tsadikim, Chaaré Techouva, Tomer Dévora, Iguéret HaRamban, Pirké Avot', stat: 'Messilat Yecharim, \'Hovot Halevavot, Pirké Avot…', kw: 'moussar musar mussar éthique morale caractère middot messilat yecharim mesillat yesharim hovot halevavot orhot tsadikim chaaré techouva tomer dévora iguéret ramban pirké avot', sec: 'ordre', shelf: 'moussar', run: () => sefOpenShelf('moussar', 'screen-main') },
+    shelfPensee: { he: 'מחשבה וחסידות', fr: 'Pensée et Hassidout', desc: 'Le Tanya, le Likouté Moharan, le Néfech Ha\'Haïm, le Kouzari, les Chemona Perakim du Rambam', stat: 'Tanya, Likouté Moharan, Néfech Ha\'Haïm, Kouzari…', kw: 'pensée juive philosophie hassidout hassidisme habad tanya likoute likouté likoutei moharan breslev breslov rabbi nahman nefesh hahaim kouzari kuzari chemona perakim emouna foi', sec: 'histoire', shelf: 'pensee', run: () => sefOpenShelf('pensee', 'screen-main') },
+    plans: { he: 'סדר לימוד', fr: 'Mes plans d\'étude', desc: 'Un livre en un an, un traité en un mois : choisissez un texte, votre rythme et vos jours d\'étude', kw: 'plan plans étude quotidien chaque jour siyoum rythme programme calendrier d étude', ex: { kind: 'bars', q: 'À votre rythme' }, exLive: () => homePlansCaption(), run: () => sefOpenShelf('plans', 'screen-main') },
+    tanyaToday: { he: 'תניא יומי', fr: 'Tanya du jour', desc: 'La leçon quotidienne du Tanya, selon le cycle annuel \'Habad', kw: 'tanya yomi leçon du jour habad chabad loubavitch hitvaadout quotidien', ex: { kind: 'word', he: 'תַּנְיָא', q: 'La leçon d\'aujourd\'hui' }, run: () => sefOpenTanya('screen-main') },
+    library: { he: 'מחברים', fr: 'Auteurs et œuvres', desc: 'Qui a écrit quoi, quand et où : Michna, Talmud, Midrach, Kabbale', kw: 'livres auteurs œuvres oeuvres qui a écrit dates talmud midrach bibliothèque juive', ex: { kind: 'art', art: 'spines', q: 'Auteurs et livres' }, run: homeTool('library') },
     kevarim: { he: 'קברים', fr: 'Tombeaux', desc: 'Les kevarim et hilloulot de 250 grands maîtres, sur un planisphère', kw: 'tombeau tombe kever kevarim hilloula tsadik tsadikim carte pèlerinage cimetière', ex: { kind: 'art', art: 'world', q: '250 maîtres' }, run: homeTool('kevarim') },
     letters: { he: 'אלף־בית', fr: 'Lire l\'hébreu', desc: 'Apprendre à lire pas à pas : l\'alphabet, les lettres qui se ressemblent, les voyelles, les premiers mots, l\'écriture Rachi', kw: 'rachi rashi écriture alphabet voyelles nekoudot nikoud kamats patah syllabes mots lettres alef bet lire lecture hébreu apprendre débutant néophyte débuter transcription prononciation lettres finales rachi écriture', ex: { kind: 'word', he: 'א ב ג', q: 'Alef, bet, guimel…' }, run: homeTool('letters') },
     lexicon: { he: 'עברית', fr: 'Hébreu', desc: '3 000 mots de la Bible, dans les deux sens, avec leur racine', kw: 'dictionnaire français hébreu vocabulaire racine', ex: { kind: 'word', he: 'מֶלֶךְ', q: 'roi · racine מ־ל־ך' }, run: homeTool('lexicon') },
@@ -57,7 +67,7 @@ const HOME_ENTRIES = {
     periods: { he: 'זמנים', fr: 'Périodes', desc: 'Chabbat, fêtes, Omer, Trois Semaines, jeûnes : ce qui est interdit, permis ou obligatoire, selon votre rite', kw: 'chabbat chabbath shabbat roch hodech rosh chodesh pessah pessah souccot chavouot hanouka pourim roch hachana kippour omer ben hametsarim trois semaines tamouz av tisha tichabav jeune interdit permis deuil coutumes musique coiffure cheveux barbe mariage viande vin hamets kitniyot rite', ico: 'periods', short: 'Interdit, permis, obligatoire', run: homeTool('periods') },
     measures: { he: 'מידות', fr: 'Mesures', desc: 'Poids, volumes, distances et monnaies de la Bible', kw: 'coudée poids volumes monnaies chékel', ico: 'measures', short: 'Poids, volumes, monnaies', run: homeTool('measures') },
     personalDates: { he: 'תאריכים', fr: 'Dates personnelles', desc: 'Hazkara, anniversaires hébraïques, bar et bat-mitsva, avec rappels', kw: 'hazkara azkara yahrzeit yartzeit yahrtzeit anniversaire décès naissance bar mitsva bat mitsva date hébraïque rappel notification', ico: 'dates', short: 'Hazkara, anniversaires', run: () => openDates('screen-main') },
-    progress: { he: 'התקדמות', fr: 'Ma progression', desc: 'Série de jours, niveaux par domaine et badges', kw: 'progression série jours niveaux badges statistiques succès', ex: { kind: 'bars', q: 'Série · niveaux · badges' }, run: () => openProgress('screen-main') },
+    progress: { he: 'התקדמות', fr: 'Ma progression', desc: 'Siyoumim, médailles, série, niveaux et badges', kw: 'progression série jours niveaux badges statistiques succès siyoum siyoumim diplôme médailles récompenses maîtrise hadran', ex: { kind: 'bars', q: 'Siyoumim · médailles' }, run: () => openProgress('screen-main') },
     frCivile: { he: 'דורות', fr: 'Peuple juif, années civiles', desc: 'Placez les événements sur la frise, en années civiles', kw: 'frise histoire chronologie', ex: { kind: 'timeline', years: ['70', '1492', '1948'] }, run: () => playFriseTheme('thm_histoire_juive_civile') },
     frHebraique: { he: 'דורות', fr: 'Peuple juif, années hébraïques', desc: 'Les mêmes événements, datés selon le calendrier hébraïque', kw: 'frise histoire chronologie', ex: { kind: 'timeline', years: ['3830', '5252', '5708'] }, run: () => playFriseTheme('thm_histoire_juive_hebraique') },
     frHassidisme: { he: 'חסידים', fr: 'Histoire du hassidisme', desc: 'Du Baal Chem Tov à nos jours : maîtres, dynasties, grandes dates', kw: 'frise hassidisme chronologie', ex: { kind: 'timeline', years: ['1760', '1772', '1812'] }, run: () => playFriseTheme('thm_histoire_hassidisme') },
@@ -84,10 +94,13 @@ const HOME_LAYOUT = {
     // illustrées ; « mini » : les cartes compactes à pictogramme.
     etude: [
         { banner: 'resume', title: 'Reprendre' },
-        { id: 'daily', title: 'Mes passages', as: 'games', ids: ['saved'], subs: () => ({ saved: typeof savedHomeDesc === 'function' ? savedHomeDesc() : HOME_ENTRIES.saved.desc }) },
-        { id: 'textes', title: 'Les quatre textes', as: 'texts', ids: ['torahReader', 'tanakh', 'michna', 'talmud'] },
-        { id: 'halakha', title: 'Chaque jour', as: 'games', ids: ['sefarim', 'chemirat'] },
-        { id: 'hebreu', title: 'Langue des textes', as: 'games', ids: ['letters', 'lexicon', 'gemara', 'gematria'] },
+        // La Torah écrite, puis la Torah orale (deux rangées de deux cartes : Torah et Nakh, puis Michna et Talmud).
+        { id: 'textes', title: 'Les textes', as: 'texts', ids: ['torah', 'nakh', 'michna', 'talmud'] },
+        // La Bibliothèque : les rayons des livres (js/sefarimCore.js), et « Tous les livres ». Un livre de plus va dans un rayon, pas dans l'onglet.
+        { id: 'textes', title: 'Bibliothèque', as: 'texts', ids: ['shelfHalakha', 'shelfMoussar', 'shelfPensee', 'sefarim'] },
+        { id: 'daily', title: 'Mon étude', as: 'games', ids: ['plans', 'chemirat', 'tanyaToday', 'saved'], subs: () => ({ plans: homePlansDesc(), saved: typeof savedHomeDesc === 'function' ? savedHomeDesc() : HOME_ENTRIES.saved.desc }) },
+        // Lire les textes : le Tikkoun (s'entraîner à lire dans le rouleau) en tête, puis l'alphabet, le vocabulaire et la guématria.
+        { id: 'hebreu', title: 'Lire les textes', as: 'games', ids: ['torahReader', 'letters', 'lexicon', 'gemara', 'gematria'] },
         { id: 'halakha', title: 'Repères', as: 'games', ids: ['commandments', 'messiah', 'library', 'glossary'] }
     ],
     explorer: [
@@ -116,6 +129,7 @@ const HOME_LAYOUT = {
 const HOME_ICONS = {
     hanouka: '<path d="M12 3v18M8 22h8M2 7v4c0 5 20 5 20 0V7M4.5 7v4c0 3.5 15 3.5 15 0V7M7 7v4c0 2 10 2 10 0V7M9.5 7v4c0 .7 5 .7 5 0V7"/>',
     search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/>',
+    star: '<path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z"/>',
     language: '<path d="M3 5h12M9 3v2M5 5c0 5 4 9 9 11M13 5c0 5-4 9-9 11M14 21l4-10 4 10M15.5 18h5"/>',
     settings: '<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -162,7 +176,6 @@ const HOME_TABS = [
 ];
 
 let homeTab = 'today';
-let homeQuery = '';
 const homeScroll = {};
 // Garder les volets ouverts lors des mises à jour de la date, des données ou de l'heure.
 const homeDisclosures = {};
@@ -269,7 +282,6 @@ function homeSelectTab(id) {
     const pane = document.getElementById('home-pane');
     if (pane) homeScroll[homeTab] = pane.scrollTop;
     homeTab = id;
-    homeQuery = '';
     homeRender(true);
 }
 
@@ -278,8 +290,6 @@ function homeRender(keepScroll) {
     const content = document.getElementById('home-content');
     if (!pane || !content) return;
     const top = keepScroll ? (pane.scrollTop || homeScroll[homeTab] || 0) : 0;
-    // la recherche garde le focus pendant la frappe : on ne reconstruit pas le champ
-    const typing = document.activeElement && document.activeElement.id === 'home-search-input';
     toolClear(content);
     content.classList.toggle('is-today', homeTab === 'today');
     pane.classList.toggle('is-today', homeTab === 'today');
@@ -288,10 +298,9 @@ function homeRender(keepScroll) {
         if (b) b.setAttribute('aria-selected', tab.id === homeTab ? 'true' : 'false');
     });
     pane.setAttribute('aria-labelledby', 'home-tab-' + homeTab);
-    if (homeTab === 'today') { homeRenderToday(content); homeArrangeToday(content); }
+    if (homeTab === 'today') { homeRenderToday(content); homeArrangeToday(content); homeFitTitle(content); }
     else homeRenderBrowse(content);
     pane.scrollTop = top;
-    if (typing) { const input = document.getElementById('home-search-input'); if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); } }
 }
 
 // « Aujourd'hui » sur iPad : les blocs, une fois construits, sont rangés en colonnes selon leur rôle (sur iPhone, rien ne bouge).
@@ -331,6 +340,20 @@ function homeArrangeToday(content) {
     content.appendChild(cols);
 }
 
+// La date hébraïque d'Aujourd'hui sur une seule ligne, à côté des trois boutons ronds : un mois long (« 29 'Hechvan 5787 ») sur un iPhone étroit
+// la ferait passer à la ligne ; on la resserre alors un peu, jusqu'à 20 px au plus petit (en dessous, deux lignes valent mieux qu'un texte minuscule).
+function homeFitTitle(content) {
+    const title = content.querySelector('.home-title');
+    if (!title) return;
+    title.style.fontSize = '';
+    let size = parseFloat(getComputedStyle(title).fontSize);
+    const line = () => parseFloat(getComputedStyle(title).lineHeight) || size * 1.15;
+    while (size > 20 && title.getBoundingClientRect().height > line() * 1.5) {
+        size -= 0.5;
+        title.style.fontSize = size + 'px';
+    }
+}
+
 // --- En-tête et briques communes ---------------------------------------------------------------------------------------------------------
 function homeHeader(content, title, kicker, night) {
     const head = hEl('header', 'home-header');
@@ -344,15 +367,19 @@ function homeHeader(content, title, kicker, night) {
     }
     head.appendChild(text);
     const actions = hEl('div', 'home-header-actions');
-    // La loupe : la recherche globale (prières, outils, chronologie, glossaire). Étude et Explorer ont déjà leur barre de recherche.
-    if (homeTab === 'today' || homeTab === 'jouer') {
-        const loupe = hButton('home-search-btn', () => openGlobalSearch());
-        loupe.id = 'home-search-btn';
-        loupe.appendChild(homeIcon('search'));
-        loupe.setAttribute('aria-label', 'Rechercher');
-        loupe.setAttribute('aria-haspopup', 'dialog');
-        actions.appendChild(loupe);
-    }
+    // Les trois boutons ronds, les mêmes en haut des quatre onglets : l'étoile (Mes raccourcis, js/app/shortcuts.js), la loupe (la recherche globale :
+    // prières, outils, chronologie, glossaire), les réglages.
+    const star = hButton('home-search-btn home-star-btn', () => openTool('shortcuts', 'screen-main'));
+    star.id = 'home-star-btn';
+    star.appendChild(homeIcon('star'));
+    star.setAttribute('aria-label', t('shortcuts.star_aria'));
+    actions.appendChild(star);
+    const loupe = hButton('home-search-btn', () => openGlobalSearch());
+    loupe.id = 'home-search-btn';
+    loupe.appendChild(homeIcon('search'));
+    loupe.setAttribute('aria-label', 'Rechercher');
+    loupe.setAttribute('aria-haspopup', 'dialog');
+    actions.appendChild(loupe);
     const gear = hButton('settings-btn', () => openSettings());
     gear.appendChild(homeIcon('settings'));
     gear.setAttribute('aria-label', 'Réglages');
@@ -361,8 +388,14 @@ function homeHeader(content, title, kicker, night) {
     content.appendChild(head);
 }
 
+// Une carte d'une rubrique du catalogue : l'appui long propose de l'ajouter à « Mes raccourcis » (js/app/shortcuts.js).
+function homeMarkEntry(card, entry) {
+    if (entry && entry.id && HOME_ENTRIES[entry.id]) card.dataset.entry = entry.id;
+}
+
 function homeTile(entry, cls, sub) {
     const b = hButton('home-tile' + (cls ? ' ' + cls : ''), entry.run);
+    homeMarkEntry(b, entry);
     const he = hEl('span', 'he', entry.he);
     he.lang = 'he'; he.dir = 'rtl';
     b.appendChild(he);
@@ -376,6 +409,7 @@ function homeRows(entries, subs) {
     const box = hEl('div', 'home-rows');
     entries.forEach(entry => {
         const b = hButton('home-row', entry.run);
+        homeMarkEntry(b, entry);
         const he = entry.icon ? homeIcon(entry.icon) : hEl('span', 'he', entry.he);
         if (!entry.icon) { he.lang = 'he'; he.dir = 'rtl'; }
         const text = hEl('span');
@@ -425,6 +459,7 @@ function homeGameCards(entries, subs, sectionId) {
     box.dataset.sec = sectionId || '';
     entries.forEach(entry => {
         const b = hButton('home-game', entry.run);
+        homeMarkEntry(b, entry);
         const he = hEl('span', 'he', entry.he);
         he.lang = 'he';
         he.dir = 'rtl';
@@ -435,6 +470,9 @@ function homeGameCards(entries, subs, sectionId) {
         b.appendChild(text);
         // `exLive` : la légende de la vignette change avec le jour (par exemple « Jour 88 sur 144 »), sinon celle du catalogue.
         if (entry.ex) b.appendChild(homeGameExample(entry.exLive ? Object.assign({}, entry.ex, { q: entry.exLive() || entry.ex.q }) : entry.ex));
+        // La médaille de maîtrise du jeu (bronze, argent, or : js/app/progress.js), dans le coin de sa carte.
+        const medal = typeof progressGameMedal === 'function' ? progressGameMedal(entry.id) : null;
+        if (medal) b.appendChild(medal);
         box.appendChild(b);
     });
     return box;
@@ -573,25 +611,52 @@ function homeArt(name) {
     return e;
 }
 
-// --- Onglet « Étude » : les quatre textes, en grandes cartes illustrées (le dessin, le mot hébreu, le nom, ce qu'on y trouve). ---
+// --- Onglet « Étude » : les textes, en grandes cartes illustrées (le dessin, le mot hébreu, le nom, ce qu'on y trouve). ---
 function homeTextCards(entries) {
     const box = hEl('div', 'home-texts');
     entries.forEach(entry => {
         const b = hButton('home-text', entry.run);
+        homeMarkEntry(b, entry);
         b.dataset.sec = entry.sec || '';
         const art = hEl('span', 'home-text-art');
-        art.appendChild(homeArt(entry.art));
+        art.appendChild(entry.shelf ? homeSpines(entry.shelf) : homeArt(entry.art));
         b.appendChild(art);
         const he = hEl('span', 'he', entry.he);
         he.lang = 'he';
         he.dir = 'rtl';
         b.appendChild(he);
-        b.appendChild(hEl('span', 'fr', entry.fr));
+        b.appendChild(hEl('span', 'fr', entry.card || entry.fr));
         b.appendChild(hEl('span', 'sub', entry.stat || entry.desc));
         b.setAttribute('aria-label', entry.fr + ' : ' + entry.desc);
         box.appendChild(b);
     });
     return box;
+}
+
+// Le dessin d'un rayon de la Bibliothèque : les dos de ses livres, de leurs couleurs (js/app/sefarim.js), sur une planche.
+function homeSpines(shelf) {
+    const box = hEl('span', 'home-spines');
+    box.setAttribute('aria-hidden', 'true');
+    const colors = typeof sefShelfColors === 'function' ? sefShelfColors(shelf, 7) : [];
+    const heights = [92, 100, 84, 96, 88, 100, 90];
+    colors.forEach((c, i) => {
+        const spine = hEl('i');
+        spine.style.setProperty('--spine', c);
+        spine.style.height = heights[i % heights.length] + '%';
+        box.appendChild(spine);
+    });
+    return box;
+}
+
+// La carte « Mes plans d'étude » : ses plans en cours, ou ce qu'est un plan.
+function homePlansDesc() {
+    const list = typeof plansAll === 'function' ? plansAll() : [];
+    if (!list.length) return HOME_ENTRIES.plans.desc;
+    return (list.length > 1 ? list.length + ' plans en cours : ' : 'En cours : ') + list.map(p => p.title).filter(Boolean).join(', ');
+}
+function homePlansCaption() {
+    const n = typeof plansAll === 'function' ? plansAll().length : 0;
+    return n ? (n > 1 ? n + ' plans en cours' : '1 plan en cours') : '';
 }
 
 // --- Onglet « Explorer » : les lois et la pratique, en cartes compactes (un pictogramme, le nom, une ligne). ---
@@ -600,6 +665,7 @@ function homeMiniCards(entries, sectionId) {
     box.dataset.sec = sectionId || '';
     entries.forEach(entry => {
         const b = hButton('home-mini', entry.run);
+        homeMarkEntry(b, entry);
         const ico = hEl('span', 'home-mini-ico');
         const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         svg.setAttribute('viewBox', '0 0 24 24');
@@ -620,6 +686,7 @@ function homeMiniCards(entries, sectionId) {
 // Le Chemin : un bandeau, avec la progression en étoiles et un bouton « Continuer » (toute la carte ouvre le Chemin).
 function homePathBanner(entry, subs) {
     const b = hButton('home-path-banner', entry.run);
+    homeMarkEntry(b, entry);
     const text = hEl('span', 'home-path-text');
     const he = hEl('span', 'he', entry.he);
     he.lang = 'he';
@@ -659,6 +726,7 @@ function homeSection(content, section) {
     if (section.as === 'games') {
         const cards = homeGameCards(entries, section.subs && section.subs(), section.id);
         if (homeTab !== 'jouer') cards.classList.add('is-tools');   // Étude, Explorer : quatre cartes par section, quatre colonnes sur iPad
+        if (homeTab !== 'jouer' && entries.length === 5) cards.classList.add('is-five');   // cinq cartes (Lire les textes) : cinq colonnes
         content.appendChild(cards);
         return;
     }
@@ -685,61 +753,10 @@ function homePromo(kind) {
 }
 
 // --- Étude, Explorer, Jouer ----------------------------------------------------------------------------------------------------------------
-function homeNormalize(s) {
-    return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/['’‑-]/g, ' ');
-}
-
-function homeSearchResults(query) {
-    return SearchCore.matchEntries(HOME_ENTRIES, query);
-}
-
-// Les résultats « Dans la chronologie » d'une recherche. `alone` : aucun outil ne correspond, donc « Aucun résultat » si la frise non plus.
-function homeChronoResults(query, holder, alone) {
-    const none = () => { if (alone) holder.appendChild(hEl('p', 'home-empty', 'Aucun résultat pour « ' + query.trim() + ' ».')); };
-    if (typeof chrLoadModel !== 'function' || typeof ChronologieCore === 'undefined') { none(); return; }
-    chrLoadModel().then(model => {
-        if (homeQuery !== query || !holder.isConnected) return;
-        const hits = ChronologieCore.search(model, query).slice(0, 8);
-        if (!hits.length) { none(); return; }
-        holder.appendChild(hEl('h2', 'home-section-title', t('tools.chronologie_in_search')));
-        const voies = {};
-        model.voies.forEach(v => { voies[v.id] = v.fr; });
-        holder.appendChild(homeRows(hits.map(x => ({
-            id: x.id, he: x.he || '⏳', fr: x.fr,
-            desc: ChronologieCore.dating(x, 'am') + ' · ' + ChronologieCore.dating(x, 'civil') + ' · ' + voies[x.voie],
-            run: () => openChronologie('screen-main', { item: x })
-        }))));
-    }).catch(() => none());
-}
-
+// Étude, Explorer, Jouer : l'en-tête (ses trois boutons ronds), puis les sections. La recherche est celle de la loupe, la même partout.
 function homeRenderBrowse(content) {
     const titles = { etude: 'Étude', explorer: 'Explorer', jouer: 'Jouer' };
     homeHeader(content, titles[homeTab]);
-    if (homeTab !== 'jouer') {
-        const wrap = hEl('div', 'search-bar-wrap home-search');
-        const bar = hEl('div', 'search-bar');
-        bar.appendChild(hEl('span', 'search-bar-icon', '🔍'));
-        const input = hEl('input', 'search-bar-input');
-        input.type = 'search';
-        input.id = 'home-search-input';
-        input.placeholder = 'Rechercher dans TorahAxe…';
-        input.autocomplete = 'off';
-        input.setAttribute('aria-label', 'Rechercher dans TorahAxe');
-        input.value = homeQuery;
-        input.oninput = () => { homeQuery = input.value; homeRender(); };
-        bar.appendChild(input);
-        wrap.appendChild(bar);
-        content.appendChild(wrap);
-    }
-    if (homeTab !== 'jouer' && homeQuery.trim()) {
-        const found = homeSearchResults(homeQuery);
-        if (found.length) content.appendChild(homeRows(found));
-        // Les éléments de la chronologie (rois, sages, événements…) : une fois la frise chargée, on les ajoute sous les outils.
-        const holder = hEl('div');
-        content.appendChild(holder);
-        homeChronoResults(homeQuery, holder, !found.length);
-        return;
-    }
     HOME_LAYOUT[homeTab].forEach(section => homeSection(content, section));
 }
 
@@ -768,16 +785,33 @@ function homeBlueBanner(heText, fr, desc, go, onclick, ratio) {
     return b;
 }
 
-// « Reprendre » (Étude) : les lecteurs du Tikkoun, du Tanakh, de la Michna et du Talmud notent ce qu'on lit (homeStudyMark, à chaque passage affiché) ;
+// « Reprendre » (Étude) : les lecteurs du Tikkoun, du Tanakh, de la Michna, du Talmud et des livres de la Bibliothèque notent ce qu'on lit (homeStudyMark, à chaque passage affiché) ;
 // le bandeau y ramène. Rien de noté : il propose d'ouvrir le Tanakh.
 const HOME_STUDY_KEY = 'torahaxe_last_study';
-const HOME_STUDY_TOOLS = { torahReader: 'Tikkoun', tanakh: 'Tanakh', michna: 'Michna', talmud: 'Talmud' };
+const HOME_STUDY_TOOLS = { torahReader: 'Tikkoun', tanakh: 'Tanakh', michna: 'Michna', talmud: 'Talmud', sefarim: 'Bibliothèque' };
 function homeStudyMark(rec) {
     if (!rec || !HOME_STUDY_TOOLS[rec.tool] || !rec.title) return;
     const ratio = typeof rec.ratio === 'number' && isFinite(rec.ratio) ? Math.max(0, Math.min(1, rec.ratio)) : null;
     try {
         localStorage.setItem(HOME_STUDY_KEY, JSON.stringify({ tool: rec.tool, title: String(rec.title), he: rec.he ? String(rec.he) : '', ratio: ratio, ref: rec.ref || null, at: Date.now() }));
+        // Et, outil par outil, où l'on en est : la tuile de ce texte dans « Mes raccourcis » le rappelle (« Lekh Lekha » sous le Tikkoun).
+        const byTool = homeStudyByTool();
+        byTool[rec.tool] = { title: String(rec.title), at: Date.now() };
+        localStorage.setItem(HOME_STUDY_BY_TOOL_KEY, JSON.stringify(byTool));
     } catch (e) { /* stockage indisponible : pas de « Reprendre » */ }
+}
+
+const HOME_STUDY_BY_TOOL_KEY = 'torahaxe_study_by_tool';
+function homeStudyByTool() {
+    try {
+        const v = JSON.parse(localStorage.getItem(HOME_STUDY_BY_TOOL_KEY) || 'null');
+        return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+    } catch (e) { return {}; }
+}
+// La dernière lecture d'un outil (« torahReader », « tanakh »…), ou null.
+function homeStudyOf(tool) {
+    const r = HOME_STUDY_TOOLS[tool] ? homeStudyByTool()[tool] : null;
+    return r && typeof r.title === 'string' && r.title ? r : null;
 }
 
 function homeStudyLast() {
@@ -796,6 +830,11 @@ function homeStudyResume(r) {
     }
     if (r.tool === 'michna' && typeof ref.id === 'string' && Number.isInteger(ref.chapter)) { michnaOpenAt(ref.id, ref.chapter, 0, 'screen-main'); return; }
     if (r.tool === 'talmud' && typeof ref.id === 'string' && typeof ref.label === 'string') { openTool('talmud', 'screen-main'); talmudOpenAt(ref.id, ref.label); return; }
+    if (r.tool === 'sefarim') {
+        if (typeof ref.book === 'string' && Number.isInteger(ref.part) && Number.isInteger(ref.chapter)) sefOpenChapter(ref.book, ref.part, ref.chapter, 'screen-main');
+        else sefOpenShelf('all', 'screen-main');
+        return;
+    }
     openTool(r.tool, 'screen-main');   // le Tikkoun reprend de lui-même à la position gardée
 }
 
@@ -1381,6 +1420,7 @@ function homeActionCard(label, value, action, icon, onclick, count, parashaIndex
         const slug = Number.isInteger(parashaIndex) ? HOME_PARASHA_ART[parashaIndex] : null;
         const file = slug ? 'paracha/' + slug + '.svg' : null;
         if (file) {
+            visual.classList.add('home-card-visual-parasha');
             const illustration = hEl('span', 'home-card-parasha');
             illustration.style.setProperty('--parasha-image', 'url("../assets/home/' + file + '")');
             visual.appendChild(illustration);
@@ -1514,6 +1554,7 @@ function homeRenderToday(content) {
         const iconId = feast.ongoing ? HebrewCalendarCore.feastNameId(feast.id, day.ctx.fixed, day.israel) : feast.id;
         const visual = isHanouka ? hanoukaMenorah(0, true) : (hcalIcon(iconId) || 'calendar');
         const card = homeActionCard(feast.ongoing ? 'En ce moment' : 'Prochaine fête', name, 'Voir la fête', visual, () => hcalOpenFeast(feast.id, feast.year, feast.israel), count);
+        card.classList.add('home-feast-card');
         if (isHanouka) card.classList.add('home-hanouka-card');
         cards.appendChild(card);
     }
@@ -1588,7 +1629,7 @@ function homeRenderToday(content) {
     }
     const h = day.ctx.hebrew;
     const tehilim = cardOn('tehilim') ? zmTehilimText(h) : null;
-    if (tehilim) firstRow.push(homeInfoCard('Téhilim du jour', tehilim, t('tools.zm_tehilim_day', { n: h.day }), () => { toolReturns.tanakh = 'screen-main'; tanakhOpenAt('psaumes', zmTehilimStart(h) - 1, 'he'); }));
+    if (tehilim) firstRow.push(homeInfoCard('Téhilim du jour', tehilim, t('tools.zm_tehilim_day', { n: h.day }), () => openTehilim('screen-main')));
 
     const secondRow = [];
     // La Michna Yomit : deux michnayot par jour ; la carte ouvre la première dans la Michna.

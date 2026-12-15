@@ -171,3 +171,33 @@ test('changes : les badges et niveaux gagnés par une partie, et la série', () 
     const up = P.record(mid, { date: day(2026, 11, 16), game: 'lexgame', score: 1000, max: 1000 });
     assert.deepStrictEqual(P.changes(mid, up, day(2026, 11, 16), day(2026, 11, 16)).levelUps, [{ domain: 'hebreu', level: 2 }]);
 });
+
+test('médailles de maîtrise : bronze à 3 parties, argent à 10 et 80 %, or à 25 dont 3 sans faute ; ce qui manque', () => {
+    const play = (s, score) => P.record(s, { date: day(2026, 11, 16), game: 'whogame', score: score, max: 100 });
+    let s = P.emptyStore();
+    assert.strictEqual(P.medalOf(s, 'whogame').tier, null);
+    for (let i = 0; i < 3; i++) s = play(s, 50);
+    assert.strictEqual(P.medalOf(s, 'whogame').tier, 'bronze');
+    for (let i = 0; i < 7; i++) s = play(s, 50);
+    let m = P.medalOf(s, 'whogame');
+    assert.strictEqual(m.tier, 'bronze');
+    assert.deepStrictEqual(m.missing, { n: 0, best: 30, perfect: 0 });
+    s = play(s, 85);
+    assert.strictEqual(P.medalOf(s, 'whogame').tier, 'argent');
+    for (let i = 0; i < 14; i++) s = play(s, 100);
+    m = P.medalOf(s, 'whogame');
+    assert.strictEqual(m.tier, 'or');
+    assert.strictEqual(m.next, null);
+    assert.strictEqual(m.missing, null);
+    assert.deepStrictEqual(P.medalCounts(P.medals(s)), { or: 1, argent: 0, bronze: 0, total: 1 });
+});
+
+test('médailles : ni le Chemin, ni la révision, ni les frises ; changes signale la médaille gagnée', () => {
+    assert.ok(!P.MEDAL_GAMES.includes('path') && !P.MEDAL_GAMES.includes('review') && !P.MEDAL_GAMES.includes('frise'));
+    assert.ok(P.MEDAL_GAMES.includes('lexgame'));
+    let s = P.emptyStore();
+    for (let i = 0; i < 2; i++) s = P.record(s, { date: day(2026, 11, 16), game: 'lexgame', score: 10, max: 100 });
+    const after = P.record(s, { date: day(2026, 11, 16), game: 'lexgame', score: 10, max: 100 });
+    const c = P.changes(s, after, day(2026, 11, 16), day(2026, 11, 16), false);
+    assert.deepStrictEqual(c.newMedals, [{ game: 'lexgame', tier: 'bronze' }]);
+});

@@ -266,7 +266,7 @@
 
 <div id="screen-tool-library" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('library')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
-        <h2 class="header-title" data-i18n="tools.library_title">Bibliothèque juive</h2>
+        <h2 class="header-title" data-i18n="tools.library_title">Auteurs et œuvres</h2>
         <p class="modes-header-subtitle" data-i18n="tools.library_intro">Les grandes œuvres de la tradition juive après la Bible, de la Michna à nos jours : codes, commentaires, midrachim, Moussar, Hassidout. L'auteur, la date, le lieu, ce que c'est. Touchez une œuvre pour sa fiche. Dates approximatives (« vers »), attributions traditionnelles et œuvres datées par la vie de leur auteur sont signalées.</p>
         <div class="tool-panel">
             <!-- Recherche, classement et filtres : sur iPad, un volet à gauche de la frise (css/style.css, .lib-side) ; ailleurs, le conteneur est transparent. -->
@@ -378,10 +378,41 @@
         <nav class="han-bar" id="chem-bar" aria-label="Lois du 'Hafets 'Haïm" data-i18n-attr="aria-label:chemirat.bar_aria"></nav>
     </div>
 
+<!-- Mes raccourcis : la page de l'étoile, en haut des quatre onglets (js/app/shortcuts.js). -->
+<div id="screen-tool-shortcuts" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('shortcuts')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="shortcuts.title">Mes raccourcis</h2>
+        <p class="modes-header-subtitle" data-i18n="shortcuts.intro">Vos rubriques préférées d’Étude, d’Explorer et de Jouer, et vos prières épinglées, à un geste.</p>
+        <div class="tool-panel chem-panel">
+            <div id="sc-body" class="chem-body sc-body"></div>
+        </div>
+        <div class="reader-sheet" id="sc-edit" role="dialog" aria-modal="true" aria-labelledby="sc-edit-title" hidden>
+            <div class="reader-sheet-backdrop" onclick="readerSheetClose('sc-edit')"></div>
+            <div class="reader-sheet-panel" tabindex="-1">
+                <div class="reader-sheet-head">
+                    <h3 id="sc-edit-title" data-i18n="shortcuts.edit_title">Modifier</h3>
+                    <button type="button" class="reader-sheet-done" onclick="readerSheetClose('sc-edit')" data-i18n="shortcuts.done">Terminé</button>
+                </div>
+                <div id="sc-edit-body" class="sc-edit-body"></div>
+            </div>
+        </div>
+        <!-- Ma bar mitsva : les étapes de la préparation (js/app/bar-mitsva.js). -->
+        <div class="reader-sheet" id="bm-sheet" role="dialog" aria-modal="true" aria-labelledby="bm-sheet-title" hidden>
+            <div class="reader-sheet-backdrop" onclick="readerSheetClose('bm-sheet')"></div>
+            <div class="reader-sheet-panel" tabindex="-1">
+                <div class="reader-sheet-head">
+                    <h3 id="bm-sheet-title" data-i18n="barmitsva.mine">Ma bar mitsva</h3>
+                    <button type="button" class="reader-sheet-done" onclick="readerSheetClose('bm-sheet')" data-i18n="shortcuts.done">Terminé</button>
+                </div>
+                <div id="bm-body" class="bm-body"></div>
+            </div>
+        </div>
+    </div>
+
 <div id="screen-tool-sefarim" class="list-screen hidden">
         <button class="back-btn" onclick="sefBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
-        <h2 class="header-title" id="sef-title" data-i18n="sefarim.title">Livres d'étude</h2>
-        <p class="modes-header-subtitle" data-i18n="sefarim.intro">Le Tanya, le Michné Torah, le 'Hovot Halevavot et d'autres livres de la tradition, en hébreu : à lire chapitre par chapitre, ou à étudier chaque jour avec un plan.</p>
+        <h2 class="header-title" id="sef-title" data-i18n="sefarim.title">Bibliothèque</h2>
+        <p class="modes-header-subtitle" data-i18n="sefarim.intro">Tous les textes de TorahAxe, rangés par rayon : le Tanakh, la Michna et le Talmud, puis les livres de Halakha, de Moussar, de pensée et de Hassidout. À lire chapitre par chapitre, ou à étudier chaque jour avec un plan.</p>
         <div class="tool-panel chem-panel">
             <div id="sef-body" class="chem-body sef-body"></div>
         </div>
@@ -767,6 +798,7 @@
         <header class="torah-reader-bar">
             <button class="back-btn" onclick="toolBack('torahReader')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
             <button type="button" class="torah-reader-title" id="torah-reader-title" aria-haspopup="dialog" aria-expanded="false" aria-controls="torah-reader-picker" onclick="torahReaderTogglePicker()"><span lang="he" id="torah-reader-he">בראשית</span></button>
+            <button type="button" class="torah-reader-tanakh-btn" id="torah-reader-tanakh-btn" aria-label="Lire cette paracha dans le Tanakh, avec les commentaires" data-i18n-attr="aria-label:tools.torah_reader_tanakh_btn" onclick="torahReaderOpenTanakh()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13"/></svg></button>
             <button type="button" class="torah-reader-help-btn" id="torah-reader-help-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="torah-reader-help" aria-label="Aide sur le Tikkoun Korim" data-i18n-attr="aria-label:tools.torah_reader_help_btn" onclick="torahReaderToggleHelp(true)">?</button>
         </header>
         <p class="tool-msg torah-reader-msg" id="torah-reader-msg" role="status"></p>
@@ -816,6 +848,7 @@
                     <input type="search" id="torah-reader-search" class="tool-input torah-picker-search" placeholder="Rechercher une paracha" aria-label="Rechercher une paracha" data-i18n-attr="placeholder:tools.torah_reader_search;aria-label:tools.torah_reader_search" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="torahReaderSearch(this.value)">
                     <button type="button" class="torah-week-btn hidden" id="torah-reader-week"></button>
                 </div>
+                <div class="sc-pin-slot" id="torah-reader-pin"></div>
                 <div id="torah-reader-list"></div>
             </div>
         </div>
@@ -852,6 +885,7 @@
                     <h3 id="tool-michna-nav-title" data-i18n="tools.reader_nav_title">Choisir le passage</h3>
                     <button type="button" class="reader-sheet-done" onclick="readerSheetClose('tool-michna-nav')" data-i18n="tools.reader_done">Terminé</button>
                 </div>
+                <div class="sc-pin-slot" id="tool-michna-pin"></div>
                 <div class="tool-history-chips" id="tool-michna-sedarim" role="group" aria-label="Ordres de la Michna" data-i18n-attr="aria-label:tools.michna_sedarim_label"></div>
                 <select id="tool-michna-tractate" class="tool-input tanakh-book-select" aria-label="Traité" data-i18n-attr="aria-label:tools.michna_tractate_label" onchange="michnaSelectTractate(this.value)"></select>
                 <div class="torah-nav">
@@ -941,6 +975,7 @@
                     <h3 id="tool-talmud-nav-title" data-i18n="tools.reader_nav_title">Choisir le passage</h3>
                     <button type="button" class="reader-sheet-done" onclick="readerSheetClose('tool-talmud-nav')" data-i18n="tools.reader_done">Terminé</button>
                 </div>
+                <div class="sc-pin-slot" id="tool-talmud-pin"></div>
                 <select id="tool-talmud-tractate" class="tool-input tanakh-book-select" aria-label="Traité" data-i18n-attr="aria-label:tools.michna_tractate_label" onchange="talmudSelectTractate(this.value)"></select>
                 <div class="torah-nav talmud-nav">
                     <button type="button" class="tool-history-chip" id="tool-talmud-prev" onclick="talmudGo(-1)" aria-label="Amoud précédent" data-i18n-attr="aria-label:tools.talmud_prev">‹</button>
@@ -1030,6 +1065,7 @@
                     <h3 id="tool-tanakh-nav-title" data-i18n="tools.reader_nav_title">Choisir le passage</h3>
                     <button type="button" class="reader-sheet-done" onclick="readerSheetClose('tool-tanakh-nav')" data-i18n="tools.reader_done">Terminé</button>
                 </div>
+                <div class="sc-pin-slot" id="tool-tanakh-pin"></div>
                 <div id="tool-tanakh-books" aria-label="Livres" data-i18n-attr="aria-label:tools.torah_book_label"></div>
                 <div class="ben-rites" id="tool-tanakh-mode" role="group" aria-label="Choix par chapitre ou par paracha" data-i18n-attr="aria-label:tools.tanakh_mode_label" hidden></div>
                 <div class="torah-nav">
@@ -1120,6 +1156,7 @@
     <script src="js/siddurCore.js"></script>
     <script src="js/searchCore.js"></script>
     <script src="js/siddurHalakhaData.js"></script>
+    <script src="js/siddurMinyanCore.js"></script>
     <script src="js/siddurSoundsCore.js"></script>
     <script src="js/profileCore.js"></script>
     <script src="js/hallahCore.js"></script>
@@ -1176,9 +1213,14 @@
     <script src="js/app/messiah.js"></script>
     <script src="js/app/chemirat.js"></script>
     <script src="js/sefarimCore.js"></script>
+    <script src="js/shortcutsCore.js"></script>
+    <script src="js/barMitsvaCore.js"></script>
     <script src="js/planCore.js"></script>
     <script src="js/app/sefarim.js"></script>
     <script src="js/app/plans.js"></script>
+    <script src="js/siyoumCore.js"></script>
+    <script src="js/siyoumData.js"></script>
+    <script src="js/app/siyoum.js"></script>
     <script src="js/app/quote.js"></script>
     <script src="js/benedictionsData.js"></script>
     <script src="js/benedictionsCore.js"></script>
@@ -1301,6 +1343,7 @@
     <script src="js/app/omer.js"></script>
     <script src="js/translitCore.js"></script>
     <script src="js/app/hanouka.js"></script>
+    <script src="js/app/tehilim.js"></script>
     <script src="js/app/fast.js"></script>
     <script src="js/app/pourim.js"></script>
     <script src="js/app/tou-bichvat.js"></script>
@@ -1321,6 +1364,8 @@
     <script src="js/app/game-screen.js"></script>
     <script src="js/noPinchZoom.js"></script>
     <script src="js/app/global-search.js"></script>
+    <script src="js/app/shortcuts.js"></script>
+    <script src="js/app/bar-mitsva.js"></script>
     <script src="js/app/home.js"></script>
     <script src="js/app/widgets.js"></script>
     <script src="js/app/update.js"></script>
@@ -1591,6 +1636,12 @@
         <div id="progress-body" class="progress-body"></div>
     </div>
 
+<div id="screen-siyoum" class="list-screen hidden">
+        <button class="back-btn" onclick="siyoumBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="siyoum.title">Siyoum</h2>
+        <div id="siyoum-body" class="siyoum-body"></div>
+    </div>
+
 <div id="screen-omer" class="list-screen hidden">
         <button class="back-btn" onclick="omerBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="omer.title">Compte de l'Omer</h2>
@@ -1610,6 +1661,13 @@
             <button type="button" onclick="hanoukaOpenLaws()" data-i18n="hanouka.bar_laws">Lois et coutumes</button>
             <button type="button" onclick="hanoukaOpenSiddur()" data-i18n="hanouka.bar_siddur">Texte complet du Siddour</button>
         </nav>
+    </div>
+
+    <!-- ÉCRAN : TÉHILIM DU JOUR (contenu construit par js/app/tehilim.js) -->
+    <div id="screen-tehilim" class="list-screen hidden">
+        <button class="back-btn" onclick="tehilimBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tehilim.title">Téhilim du jour</h2>
+        <div id="tehilim-body" class="omer-body han-body"></div>
     </div>
 
 <div id="screen-fast" class="list-screen hidden">

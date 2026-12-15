@@ -212,6 +212,17 @@ function talmudOpenAt(id, label) {
     }).catch(() => {});
 }
 
+// Un traité (un raccourci de l'étoile) : à l'amoud où on l'a laissé s'il est le traité ouvert, sinon au début.
+function talmudOpenTractate(id, from) {
+    const page = talmudState.id === id ? talmudState.page : 0;
+    openTool('talmud', from || 'screen-main');
+    talmudLoadIndex().then(() => {
+        if (!TalmudCore.find(talmudIndex, id)) return;
+        talmudOpen(id, page);
+        toolEl('tool-talmud-msg').textContent = '';
+    }).catch(() => {});
+}
+
 function talmudBook(id) {
     if (talmudLoaded[id]) return Promise.resolve(talmudLoaded[id]);
     return fetch('data/talmud/' + id + '.json')
@@ -470,6 +481,7 @@ function talmudRender() {
     talmudChrono();
     if (!talmudIndex) return;
     const tr = TalmudCore.find(talmudIndex, talmudState.id);
+    if (typeof scPinSlot === 'function') scPinSlot(toolEl('tool-talmud-pin'), tr ? { k: 'talmud:t:' + tr.id, fr: tr.fr, he: tr.he } : null);
     const page = talmudState.page;
     // Tous les traités dans un seul menu, rangés par ordre (un <optgroup> chacun) : moins de place qu'une rangée de boutons.
     const sel = toolEl('tool-talmud-tractate');

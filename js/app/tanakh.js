@@ -84,9 +84,25 @@ let tanakhState = { haftara: null, book: null, chapter: 0, parasha: 0, aliyah: 0
 
 // Une ouverture demandée par un autre écran (les Téhilim du jour de l'écran Zmanim) : { book, chapter, show } (chapter : index, 0 = premier ; show : 'he', 'fr' ou 'both', facultatif). Prise au prochain toolTanakhInit.
 let tanakhPending = null;
+// Un livre, repris où on l'a laissé (un raccourci de l'étoile) : { book, resume }.
+function tanakhOpenBook(book, from) {
+    // Le livre ouvert en dernier reprend à son chapitre ; un autre, à son marque-page (ou au début).
+    tanakhPending = { book: book, resume: true, chapter: tanakhState.book === book && !tanakhState.haftara ? tanakhState.chapter : undefined };
+    tanakhPendingParasha = null;
+    tanakhPendingHaftara = null;
+    openTool('tanakh', from || 'screen-main');
+}
 function tanakhOpenAt(book, chapter, show) {
     tanakhPending = { book: book, chapter: chapter, show: show };
     openTool('tanakh', toolReturns.tanakh || 'screen-main');
+}
+
+// Les cartes « Torah » et « Nakh » d'Étude : le Tanakh ouvert sur un groupe de livres ('torah' ou 'nevi' pour Prophètes et Écrits). Le livre lu en dernier dans ce groupe
+// est repris là où on l'a laissé ; sinon le premier du groupe (Béréchit, ou Josué).
+function tanakhOpenGroup(group, from) {
+    const inGroup = (id) => group === 'torah' ? TANAKH_TORAH_IDS.indexOf(id) >= 0 : TANAKH_TORAH_IDS.indexOf(id) < 0;
+    const last = tanakhState.book && !tanakhState.haftara && inGroup(tanakhState.book) ? tanakhState.book : null;
+    tanakhOpenBook(last || (group === 'torah' ? TANAKH_TORAH_IDS[0] : 'josue'), from);
 }
 
 // Une paracha et une montée demandées par l'accueil (« Paracha » du jour) : gi = indice dans data/torah/parashot.json, aliyah comme tanakhGoParasha.
@@ -120,7 +136,7 @@ function toolTanakhInit() {
         const p = tanakhPending;
         tanakhPending = null;
         const entry = tanakhIndex.books.find(b => b.id === p.book && b.available);
-        if (entry) { tanakhOpen(entry.id, p.show ? { chapter: p.chapter, show: p.show } : { chapter: p.chapter }); return; }
+        if (entry) { tanakhOpen(entry.id, p.resume ? (Number.isInteger(p.chapter) ? { chapter: p.chapter } : tanakhResumeExtra(entry.id)) : p.show ? { chapter: p.chapter, show: p.show } : { chapter: p.chapter }); return; }
     }
     if (tanakhIndex) { tanakhRender(); return; }
     const msg = toolEl('tool-tanakh-msg');
@@ -146,7 +162,7 @@ function toolTanakhInit() {
             tanakhPending = null;
             const wanted = p && index.books.find(b => b.id === p.book && b.available);
             const first = wanted || index.books.find(b => b.available);
-            if (first) tanakhOpen(first.id, wanted ? (p.show ? { chapter: p.chapter, show: p.show } : { chapter: p.chapter }) : tanakhResumeExtra(first.id));
+            if (first) tanakhOpen(first.id, wanted && !p.resume ? (p.show ? { chapter: p.chapter, show: p.show } : { chapter: p.chapter }) : wanted && Number.isInteger(p.chapter) ? { chapter: p.chapter } : tanakhResumeExtra(first.id));
             else tanakhRender();
         })
         .catch(() => { msg.textContent = t('tools.torah_error'); });
@@ -1116,6 +1132,18 @@ function tanakhRenderBottomNav() {
     if (n) label += ' · ' + (n === 8 ? t('tools.tanakh_maftir') : t('tools.tanakh_aliyah_n', { n }));
     if (tanakhState.haftara) label = HaftarotCore.refsLabel(tanakhState.haftara.refs);
     toolEl('tool-tanakh-nav-label').textContent = '↑ ' + label;
+    if (typeof scPinSlot === 'function') scPinSlot(toolEl('tool-tanakh-pin'), tanakhPinItem());
+}
+
+// L'endroit à ajouter aux raccourcis (js/app/shortcuts.js) : la paracha lue (mode « Par paracha »), sinon le livre ; rien pour une haftara.
+function tanakhPinItem() {
+    if (tanakhState.haftara || !tanakhIndex) return null;
+    if (tanakhMode() === 'parasha') {
+        const here = tanakhBookParashot()[tanakhState.parasha];
+        return here ? { k: 'tanakh:p:' + here.gi, fr: here.fr, he: here.he } : null;
+    }
+    const entry = tanakhIndex.books.find(b => b.id === tanakhState.book);
+    return entry ? { k: 'tanakh:b:' + entry.id, fr: entry.fr, he: entry.he } : null;
 }
 
 // Remonte en douceur au début de l'écran (le résumé, puis le texte). Sans animation si l'appareil la réduit (prefers-reduced-motion).
@@ -1299,6 +1327,17 @@ function tanakhRenderHaftaraBanner(box, hf) {
 }
 
 function tanakhRenderParashaCycle(box, here) {
+    // La même paracha dans le rouleau (le Tikkoun), pour s'entraîner à la lecture ; le retour ramène ici.
+    if (typeof openTikkounAtParasha === 'function') {
+        const scroll = tanakhCycleNode('div', 'tanakh-cycle-row');
+        scroll.appendChild(tanakhCycleNode('strong', '', t('tools.tanakh_tikkoun') + ' '));
+        const btn = tanakhCycleNode('button', 'tool-history-chip', t('tools.tanakh_tikkoun_open'));
+        btn.type = 'button';
+        btn.id = 'tool-tanakh-tikkoun';
+        btn.onclick = () => openTikkounAtParasha(here.gi, 'screen-tool-tanakh');
+        scroll.appendChild(btn);
+        box.appendChild(scroll);
+    }
     // La haftara de la paracha affichée.
     const reg = HaftarotCore.regular(tanakhHaftarot, here.gi);
     const line = tanakhCycleNode('div', 'tanakh-cycle-row');

@@ -5,7 +5,7 @@
 // Fichiers :
 //   data/sefarim/index.json = { v, books: [{ id, fr, he, author, desc, source: { name, license, url }, groups: [{ fr, he }],
 //     parts: [{ id, fr, he, group (rang dans groups, ou -1), unit (nom du niveau « chapitre » : chapitre, siman, mitsva…), chapters: [nombre de paragraphes],
-//     src (Michné Torah seulement : le rang de sa version dans `sources`) }] }] } ;
+//     src (les livres faits de plusieurs versions : le rang de la sienne dans `sources`) }] }] } ;
 //   data/sefarim/<livre>/<partie>.json = { v, book, part, chapters: [ chapitre → [ paragraphe ] ] } (texte seul, sans balise ; « \n » pour un saut de ligne) ;
 //   data/sefarim/tanya/daily.json : la leçon de Tanya du jour (cycle annuel du 19 Kislev, d'après les repères de l'édition Kehot) :
 //     { v, regular: { « Kislev-19 » : [partie, chapitre, paragraphe] … }, leap: { … } } (rangs comptés depuis 0 ; année ordinaire, année embolismique).
@@ -17,7 +17,7 @@ const DIR = path.resolve(__dirname, '..', 'data', 'sefarim');
 const API = 'https://www.sefaria.org';
 
 // Les noms français du niveau « chapitre », d'après les sectionNames de Sefaria.
-const UNITS = { Chapter: 'chapitre', Siman: 'siman', Mitzvah: 'mitsva', Gate: 'porte', Essay: 'maamar', Paragraph: 'texte', Halakhah: 'chapitre' };
+const UNITS = { Chapter: 'chapitre', Siman: 'siman', Mitzvah: 'mitsva', Gate: 'porte', Essay: 'maamar', Paragraph: 'texte', Halakhah: 'chapitre', Torah: 'torah' };
 
 // Les 87 parties du Michné Torah : [titre Sefaria (après « Mishneh Torah, »), français].
 const MT_GROUPS = [
@@ -68,12 +68,24 @@ const MT_PARTS = [
 
 // Les livres. `title` : le titre Sefaria ; `version` et `license` : la version hébraïque attendue ; `names` : le français de chaque nœud du schéma
 // (clé : son titre anglais, ou sa clé quand il n'en a pas ; « default » : le corps du livre, sans titre).
+// `versions` (facultatif) : une autre version pour certaines parties de premier niveau (même clé que `names`), quand aucune version de Sefaria
+// n'a tout le livre ; `skip` : les parties de premier niveau laissées de côté.
 const BOOKS = [
     { id: 'tanya', title: 'Tanya', version: 'Kehot Publication Society', license: 'CC-BY-NC', fr: 'Tanya', he: 'תניא',
       author: 'Rabbi Chnéour Zalman de Liadi (l’Admour Hazaken), 1796', desc: 'Le livre fondateur de la ’Hassidout ’Habad : l’âme, le service de Dieu par l’intelligence et le cœur.',
       names: { 'Part I; Likkutei Amarim': 'Likoutei Amarim', 'Part II; Shaar HaYichud VehaEmunah': 'Chaar HaY’houd vehaEmouna', 'Part III; Iggeret HaTeshuvah': 'Iguéret HaTechouva',
           'Part IV; Iggeret HaKodesh': 'Iguéret HaKodech', 'Part V; Kuntres Acharon': 'Kountress A’haron', 'Title Page': 'Page de titre', 'Approbation': 'Approbations',
           'Compiler\'s Foreword': 'Préface de l’auteur', 'Education of the Child': 'Introduction (’Hinoukh Katan)', default: 'Chapitres' } },
+    // Aucune version de Sefaria n'a tout le livre : chaque partie vient de la sienne (toutes du domaine public). Les ajouts tirés des manuscrits
+    // (« Additions from Manuscript », CC-BY, transcriptions de manuscrits) ne sont pas repris.
+    { id: 'moharan', title: 'Likutei Moharan', version: 'Likutei Moharan - rabenubook.com', license: 'Public Domain', fr: 'Likouté Moharan', he: 'ליקוטי מוהר״ן',
+      author: 'Rabbi Na’hman de Breslev, publié par Rabbi Nathan (1808, et 1811 pour la seconde partie)',
+      desc: 'Les enseignements de Rabbi Na’hman, fondement de la ’Hassidout de Breslev : la joie, la foi, la prière personnelle (hitbodedout), la techouva.',
+      versions: { Introduction: { version: 'Likutei Moharan -- Wikisource', license: 'Public Domain' },
+          'A Pleasant Song': { version: 'Likutei Moharan - Or HaGanuz', license: 'Public Domain' }, 'Go See': { version: 'Likutei Moharan - Or HaGanuz', license: 'Public Domain' },
+          'Part II': { version: 'Likutei Moharan Tinyana - rabenubook.com', license: 'Public Domain' } },
+      skip: ['Additions from Manuscript'],
+      names: { Introduction: 'Introduction (non vocalisée)', 'A Pleasant Song': 'Chir Naïm (poème)', 'Go See': 'Lekhou ’Hazou', default: 'Première partie', 'Part II': 'Seconde partie (Tinyana)' } },
     { id: 'rambam', title: 'Mishneh Torah', mt: true, version: 'Torat Emet 363', license: 'CC-BY-NC', fr: 'Michné Torah (Rambam)', he: 'משנה תורה',
       author: 'Rabbi Moché ben Maïmon (Maïmonide), vers 1180', desc: 'Le code de toute la loi juive, en quatorze livres.' },
     { id: 'hovot', title: 'Duties of the Heart', version: 'Sefaria Vocalized Edition', license: 'CC0', fr: '’Hovot Halevavot', he: 'חובות הלבבות',
@@ -187,12 +199,30 @@ function hebNum(s) {
 const HE_MONTHS = { 'תשרי': 'Tishri', 'חשון': 'Heshvan', 'כסלו': 'Kislev', 'טבת': 'Tevet', 'שבט': 'Shevat', 'אדר': 'Adar', 'אדר-א\'': 'Adar', 'אדר-ב\'': 'AdarII',
     'ניסן': 'Nisan', 'אייר': 'Iyar', 'סיון': 'Sivan', 'תמוז': 'Tamuz', 'אב': 'Av', 'מנחם אב': 'Av', 'אלול': 'Elul' };
 
+// Une version hébraïque d'un livre, avec la licence attendue (sinon le script s'arrête).
+async function loadVersion(book, want) {
+    const data = await getJson(API + '/download/version/' + encodeURIComponent(book.title + ' - he - ' + want.version) + '.json');
+    if (data.license !== want.license) throw new Error(book.id + ' : la licence de « ' + want.version + ' » est « ' + data.license + ' », plus « ' + want.license + ' » : à vérifier avant de publier.');
+    return data;
+}
+
 async function buildBook(book) {
-    const versionUrl = API + '/download/version/' + encodeURIComponent(book.title + ' - he - ' + book.version) + '.json';
-    const data = await getJson(versionUrl);
-    if (data.license !== book.license) throw new Error(book.id + ' : la licence est « ' + data.license + ' », plus « ' + book.license + ' » : à vérifier avant de publier.');
     const index = await getJson(API + '/api/v2/raw/index/' + encodeURIComponent(book.title));
-    const list = leaves(index.schema, [], null, []);
+    const list = leaves(index.schema, [], null, []).filter(leaf => (book.skip || []).indexOf(leaf.trail[0]) < 0);
+    // La version de chaque partie (`versions`, sinon celle du livre), téléchargée une seule fois ; les sources, dans l'ordre où elles servent.
+    const loaded = {};
+    const sources = [];
+    const versionOf = async (leaf) => {
+        const want = (book.versions && book.versions[leaf.trail[0]]) || { version: book.version, license: book.license };
+        if (!loaded[want.version]) loaded[want.version] = await loadVersion(book, want);
+        const data = loaded[want.version];
+        const name = 'Sefaria : ' + data.versionTitle;
+        let src = sources.findIndex(x => x.name === name);
+        if (src < 0) { sources.push({ name: name, license: data.license, url: data.versionSource || '' }); src = sources.length - 1; }
+        return { data: data, src: src };
+    };
+    const texts = [];
+    for (const leaf of list) texts.push(await versionOf(leaf));
     const groups = [];
     const parts = [];
     const daily = { regular: {}, leap: {} };
@@ -205,7 +235,7 @@ async function buildBook(book) {
             g = groups.findIndex(x => x.node === leaf.group);
             if (g < 0) { groups.push({ node: leaf.group, fr: nameOf(book, leaf.group), he: heTitle(leaf.group) }); g = groups.length - 1; }
         }
-        const raw = pick(data.text, leaf.trail, leaf.ranks);
+        const raw = pick(texts[k].data.text, leaf.trail, leaf.ranks);
         if (raw === undefined) throw new Error(book.id + ' : pas de texte pour « ' + leaf.trail.join(' › ') + ' ».');
         const chapters = toChapters(raw, leaf.node.depth).map((ch, c) => ch.map((p, i) => {
             String(p || '').replace(/data-value="\[([מפ]): ([^\]]+)\]"/g, (m, kind, date) => {
@@ -224,12 +254,13 @@ async function buildBook(book) {
         const ownName = leaf.node.default && leaf.group ? nameOf(book, leaf.group) : nameOf(book, leaf.node);
         parts.push({ id: id, fr: list.length === 1 ? book.fr : ownName, he: list.length === 1 ? book.he : (heTitle(leaf.node) || (leaf.group ? heTitle(leaf.group) : book.he)), group: g,
             unit: leaf.node.depth === 1 ? '' : (UNITS[section] || 'chapitre'), chapters: chapters.map(ch => ch.length) });
+        if (book.versions) parts[parts.length - 1].src = texts[k].src;
         fs.writeFileSync(path.join(dir, id + '.json'), JSON.stringify({ v: 1, book: book.id, part: id, chapters: chapters }));
     });
     if (Object.keys(daily.regular).length) fs.writeFileSync(path.join(dir, 'daily.json'), JSON.stringify(Object.assign({ v: 1 }, daily)));
-    return { id: book.id, fr: book.fr, he: book.he, author: book.author, desc: book.desc,
-        source: { name: 'Sefaria : ' + data.versionTitle, license: data.license, url: data.versionSource || '' },
-        groups: groups.map(x => ({ fr: x.fr, he: x.he })), parts: parts };
+    const out = { id: book.id, fr: book.fr, he: book.he, author: book.author, desc: book.desc, source: sources[0] };
+    if (sources.length > 1) out.sources = sources;
+    return Object.assign(out, { groups: groups.map(x => ({ fr: x.fr, he: x.he })), parts: parts });
 }
 
 // Le Michné Torah : un livre par partie sur Sefaria, réunies ici en un seul, rangé en quinze groupes.
