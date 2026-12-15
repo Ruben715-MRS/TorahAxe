@@ -103,3 +103,11 @@ test('le build natif par défaut embarque tout data/ ; seul --slim retire les pa
         assert.ok(!fs.existsSync(path.join(www, 'data', 'packs.json')));
     } finally { if (!had) fs.rmSync(www, { recursive: true, force: true }); fs.rmSync(path.join(root, 'sw-version.js'), { force: true }); }
 });
+
+test('state : full / partial / none selon ce qui est déjà sur l\'appareil', () => {
+    const m = { format: 1, base: 'https://x/', packs: { t: { label: 'T', bytes: 30, files: { 'a.json': 10, 'b.json': 20 } } } };
+    assert.strictEqual(C.state(C.progress(m, 't', new Set())), 'none');
+    assert.strictEqual(C.state(C.progress(m, 't', new Set(['a.json']))), 'partial');
+    assert.strictEqual(C.state(C.progress(m, 't', new Set(['a.json', 'b.json']))), 'full');
+    assert.strictEqual(C.state(null), 'none');
+});

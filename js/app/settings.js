@@ -68,6 +68,7 @@ function apRender() {
     if (typeof stRender === 'function') stRender(body);
     rdRender(body);
     fbRender(body);
+    plRender(body);
     dtRender(body);
     if (typeof simRender === 'function') simRender(body);
     abRender(body);
@@ -349,6 +350,80 @@ function fbRender(body) {
         seg.append(rdChip('Activés', on, function () { fbSet(d[0], true); }), rdChip('Coupés', !on, function () { fbSet(d[0], false); }));
         rdGroup(body, d[1], seg, d[2]);
     });
+}
+
+// --- Textes hors-ligne (application iOS allégée seulement : build --slim, voir js/app/data-packs.js) -----------------------------------------------
+// Sur le web et dans l'app qui embarque tout, TorahPacks est inactif : cette section n'apparaît pas.
+const plBusy = {};        // id du pack → { done, total } pendant son téléchargement
+let plConfirmId = '';     // pack dont la suppression attend une seconde pression
+let plMsg = '';
+function plMessage(text) { plMsg = text; apRender(); }
+function plDownload(id) {
+    if (plBusy[id]) return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) { plMessage('Pas de connexion : le téléchargement est impossible pour le moment.'); return; }
+    plMsg = '';
+    plBusy[id] = { done: 0, total: 0 };
+    apRender();
+    TorahPacks.downloadPack(id, function (p) { plBusy[id] = p; apRender(); }).then(function (r) {
+        delete plBusy[id];
+        plMessage(r && r.failed ? r.failed + ' fichier(s) n\'ont pas pu être téléchargés. Vérifiez la connexion, puis réessayez : ce qui est déjà arrivé est conservé.' : 'Téléchargement terminé : ce texte est disponible sans connexion.');
+    }, function () { delete plBusy[id]; plMessage('Le téléchargement a échoué. Vérifiez la connexion, puis réessayez.'); });
+}
+function plRemove(id) {
+    if (plConfirmId !== id) { plConfirmId = id; plMsg = ''; apRender(); return; }
+    plConfirmId = '';
+    TorahPacks.removePack(id).then(function () { plMessage('Texte retiré de l\'appareil. Il sera retéléchargé si vous l\'ouvrez avec une connexion.'); }, function () { plMessage('Suppression impossible.'); });
+}
+function plRender(body) {
+    if (typeof TorahPacks === 'undefined' || typeof DataPacksCore === 'undefined' || !TorahPacks.active()) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'pl-list';
+    rdGroup(body, 'Textes hors-ligne', wrap, 'Ces textes ne sont pas dans l\'application : ils se téléchargent une fois, puis restent lisibles sans connexion. Les tailles sont celles occupées sur l\'appareil. Sans téléchargement préalable, un texte se télécharge à la première ouverture (connexion nécessaire).');
+    TorahPacks.manifest().then(function (m) {
+        if (!m || !wrap.isConnected) return;
+        return Promise.all(Object.keys(m.packs).map(function (id) { return TorahPacks.status(id); })).then(function (list) {
+            if (!wrap.isConnected) return;
+            Object.keys(m.packs).forEach(function (id, i) {
+                const prog = list[i];
+                if (!prog) return;
+                const pack = m.packs[id];
+                const busy = plBusy[id];
+                const st = DataPacksCore.state(prog);
+                const row = document.createElement('div');
+                row.className = 'settings-actions';
+                const info = document.createElement('div');
+                info.className = 'modal-desc';
+                let status = st === 'full' ? 'Sur l\'appareil' : (st === 'partial' ? 'Partiel : ' + prog.have + ' sur ' + prog.total + ' fichiers' : 'Non téléchargé');
+                if (busy) status = 'Téléchargement… ' + busy.done + ' sur ' + (busy.total || prog.total);
+                info.textContent = pack.label + ' · ' + DataPacksCore.formatBytes(pack.bytes) + ' · ' + status;
+                row.appendChild(info);
+                if (!busy && st !== 'full') {
+                    const dl = document.createElement('button');
+                    dl.type = 'button';
+                    dl.className = 'settings-link-btn';
+                    dl.textContent = st === 'partial' ? 'Compléter (' + DataPacksCore.formatBytes(prog.missingBytes) + ')' : 'Télécharger';
+                    dl.onclick = function () { plDownload(id); };
+                    row.appendChild(dl);
+                }
+                if (!busy && st !== 'none') {
+                    const rm = document.createElement('button');
+                    rm.type = 'button';
+                    rm.className = 'settings-link-btn settings-danger';
+                    rm.textContent = plConfirmId === id ? 'Confirmer : supprimer' : 'Supprimer';
+                    rm.onclick = function () { plRemove(id); };
+                    row.appendChild(rm);
+                }
+                wrap.appendChild(row);
+            });
+            if (plMsg) {
+                const msg = document.createElement('p');
+                msg.className = 'modal-desc';
+                msg.setAttribute('role', 'status');
+                msg.textContent = plMsg;
+                wrap.appendChild(msg);
+            }
+        });
+    }).catch(function () { /* manifeste illisible : la section reste vide */ });
 }
 
 // --- Données : sauvegarde, restauration, remise à zéro ---------------------------------------------------------------------------------------------

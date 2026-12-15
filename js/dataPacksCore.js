@@ -59,5 +59,12 @@
         return Math.max(1, Math.round(n / 1024)) + ' Ko';
     }
 
-    return { FORMAT: FORMAT, LOCAL_DIR: LOCAL_DIR, dataPath: dataPath, valid: valid, packOf: packOf, localPath: localPath, remoteUrl: remoteUrl, progress: progress, formatBytes: formatBytes };
+    // État d'un pack pour l'écran Réglages, d'après progress() : 'full' (tout est sur l'appareil), 'partial' (une partie : lecture déjà faite), 'none'.
+    function state(prog) {
+        if (!prog || prog.total === 0) return 'none';
+        if (prog.complete) return 'full';
+        return prog.have > 0 ? 'partial' : 'none';
+    }
+
+    return { FORMAT: FORMAT, state: state, LOCAL_DIR: LOCAL_DIR, dataPath: dataPath, valid: valid, packOf: packOf, localPath: localPath, remoteUrl: remoteUrl, progress: progress, formatBytes: formatBytes };
 }));
