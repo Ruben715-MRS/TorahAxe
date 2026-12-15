@@ -877,6 +877,8 @@ div.home-card:active { background: var(--surface); }
     font-weight: 600;
     cursor: pointer;
 }
+.quote-share-image { margin-top: 10px; background: var(--text-dark); color: var(--surface); border-color: var(--text-dark); }
+.quote-share-image:disabled { opacity: 0.6; }
 .quote-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
 .quote-top .quote-kicker { margin: 6px 0 0; }
 .quote-heart {

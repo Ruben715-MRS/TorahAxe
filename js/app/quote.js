@@ -105,6 +105,115 @@ function quoteShare(c, btn) {
     else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => done(t('quote.copied')), () => done(t('quote.copy_failed')));
 }
 
+// --- Partager en image ------------------------------------------------------------------------------------------------------------------------------
+// Une carte 1080 × 1350 (le format 4:5 des publications et des statuts) : bleu nuit et or comme l'application, la parole (et l'hébreu s'il est court), l'auteur,
+// la source, et « TorahAxe » en pied. La mise en page (coupe des lignes, taille de police) est dans js/quoteImageCore.js ; ici, le dessin.
+const QUOTE_IMG = { w: 1080, h: 1350, margin: 100, gold: '#d4a017', top: '#001a4b', bottom: '#00307a', cream: '#f6f1e3' };
+const QUOTE_SERIF = "Georgia, 'Times New Roman', serif";
+const QUOTE_HEB_FONT = "'Frank Ruhl Libre', 'SBL Hebrew', 'Times New Roman', serif";
+const QUOTE_SANS = "Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif";
+
+function quoteDrawImage(c) {
+    const W = QUOTE_IMG.w, H = QUOTE_IMG.h, M = QUOTE_IMG.margin, maxW = W - 2 * M;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    const measureWith = (font) => (str, size) => { ctx.font = font(size); return ctx.measureText(str).width; };
+    const quoteFont = size => 'italic ' + size + 'px ' + QUOTE_SERIF;
+    const hebFont = size => size + 'px ' + QUOTE_HEB_FONT;
+    const textFont = (weight) => size => weight + ' ' + size + 'px ' + QUOTE_SANS;
+
+    // Le fond : dégradé bleu nuit, léger halo d'or en haut.
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, QUOTE_IMG.top);
+    bg.addColorStop(1, QUOTE_IMG.bottom);
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+    const glow = ctx.createRadialGradient(W / 2, 0, 0, W / 2, 0, 700);
+    glow.addColorStop(0, 'rgba(212,160,23,0.22)');
+    glow.addColorStop(1, 'rgba(212,160,23,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    // Ce qu'il y a à écrire.
+    let ref = c.sources && c.sources[0] ? c.sources[0].ref : '';
+    if (ref.indexOf(c.auteur + ', ') === 0) ref = ref.slice(c.auteur.length + 2);   // « Rabbi X, Titre » : l'auteur est déjà écrit au-dessus
+    const frText = '« ' + c.fr + ' »';
+    const hebText = c.he ? quoteHebrew(c) : '';
+    const heb = hebText ? QuoteImageCore.layout(hebText, { maxSize: 52, minSize: 34, maxWidth: maxW, maxHeight: 130, ratio: 1.5 }, measureWith(hebFont)) : null;
+    const hebShown = heb && heb.lines.length <= 2 ? heb : null;   // un hébreu long alourdirait la carte : il reste dans la fiche
+    const author = QuoteImageCore.ellipsize(c.auteur, 40, maxW, measureWith(textFont('700')));
+    const refText = QuoteImageCore.ellipsize(ref, 30, maxW, measureWith(textFont('400')));
+    const attribH = 48 + 42 + (c.fidelite === 'resume' ? 42 : 0);
+    const gap = 56;
+    const areaTop = 190, areaBottom = H - 190;
+    const hebH = hebShown ? hebShown.height + gap : 0;
+    const quoteMaxH = (areaBottom - areaTop) - hebH - gap - attribH;
+    const fr = QuoteImageCore.layout(frText, { maxSize: 74, minSize: 34, maxWidth: maxW, maxHeight: quoteMaxH, ratio: 1.38 }, measureWith(quoteFont));
+    const total = hebH + fr.height + gap + attribH;
+    let y = areaTop + Math.max(0, (areaBottom - areaTop - total) / 2);
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    const cx = W / 2;
+
+    // Filet d'or en tête.
+    ctx.fillStyle = QUOTE_IMG.gold;
+    ctx.fillRect(cx - 60, 120, 120, 4);
+
+    if (hebShown) {
+        ctx.fillStyle = QUOTE_IMG.gold;
+        ctx.font = hebFont(hebShown.size);
+        ctx.direction = 'rtl';
+        hebShown.lines.forEach((line, i) => ctx.fillText(line, cx, y + (i + 0.8) * hebShown.lineHeight));
+        ctx.direction = 'ltr';
+        y += hebShown.height + gap;
+    }
+    ctx.fillStyle = '#ffffff';
+    ctx.font = quoteFont(fr.size);
+    fr.lines.forEach((line, i) => ctx.fillText(line, cx, y + (i + 0.8) * fr.lineHeight));
+    y += fr.height + gap;
+
+    ctx.fillStyle = QUOTE_IMG.gold;
+    ctx.font = textFont('700')(40);
+    ctx.fillText(author, cx, y + 38);
+    ctx.fillStyle = 'rgba(246,241,227,0.8)';
+    ctx.font = textFont('400')(30);
+    ctx.fillText(refText, cx, y + 38 + 44);
+    if (c.fidelite === 'resume') {
+        ctx.fillStyle = 'rgba(246,241,227,0.6)';
+        ctx.font = 'italic 400 26px ' + QUOTE_SANS;
+        ctx.fillText(t('quote.resume_short'), cx, y + 38 + 44 + 40);
+    }
+
+    // Le pied : « TorahAxe », espacé.
+    ctx.fillStyle = QUOTE_IMG.gold;
+    ctx.font = textFont('700')(34);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '6px';
+    ctx.fillText('TORAHAXE', cx, H - 100);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    return canvas;
+}
+
+let quoteImageBusy = false;
+function quoteShareImage(c, btn) {
+    if (quoteImageBusy) return;
+    quoteImageBusy = true;
+    const label = btn.textContent;
+    btn.textContent = t('quote.image_busy');
+    btn.disabled = true;
+    const done = () => { quoteImageBusy = false; btn.disabled = false; btn.textContent = label; };
+    const fonts = document.fonts && document.fonts.ready ? document.fonts.ready.catch(() => null) : Promise.resolve();
+    fonts.then(() => {
+        const url = quoteDrawImage(c).toDataURL('image/png');
+        const env = { capacitor: window.Capacitor, navigator: navigator, document: document, URL: URL, Blob: Blob, File: File, atob: window.atob.bind(window) };
+        return QuoteImageCore.deliver(env, QuoteImageCore.fileName(c), url);
+    }).then(state => {
+        if (state === 'error' && typeof showToast === 'function') showToast(t('quote.image_error'));
+    }, () => { if (typeof showToast === 'function') showToast(t('quote.image_error')); }).then(done, done);
+}
+
 function quoteBuildSheet(c) {
     const body = document.getElementById('quote-body');
     body.textContent = '';
@@ -156,6 +265,9 @@ function quoteBuildSheet(c) {
     const share = hButton('quote-share', () => quoteShare(c, share));
     share.textContent = t('quote.share');
     body.appendChild(share);
+    const shareImg = hButton('quote-share quote-share-image', () => quoteShareImage(c, shareImg));
+    shareImg.textContent = t('quote.share_image');
+    body.appendChild(shareImg);
     body.appendChild(quoteFavLink());
 }
 
