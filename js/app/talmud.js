@@ -281,7 +281,7 @@ function talmudLoadComm(list, id) {
                 msg.textContent = '';
                 if (talmudState.id === id) talmudRender();
             })
-            .catch(e => { msg.textContent = packErrorText(e, t('tools.tanakh_comm_error', { name: comm.name })); })
+            .catch(e => packShowError(msg, e, t('tools.tanakh_comm_error', { name: comm.name }), talmudRender))
             .finally(() => { delete talmudCommPending[key]; });
     });
 }
@@ -628,7 +628,7 @@ function talmudRenderText(tr) {
         }
         if (typeof savedTextsDecorate === 'function') savedTextsDecorate('talmud');   // marque-page doré, étoiles, arrivée à un passage (js/app/saved-texts.js)
         talmudRenderCommSheet();
-    }).catch(e => { if (!stale()) msg.textContent = packErrorText(e, t('tools.torah_error')); });
+    }).catch(e => { if (!stale()) packShowError(msg, e, t('tools.torah_error'), () => talmudRenderText(tr)); });
 }
 
 // Un traité choisi dans la liste : au marque-page de ce traité s'il y en a un (js/app/saved-texts.js), sinon au premier amoud.

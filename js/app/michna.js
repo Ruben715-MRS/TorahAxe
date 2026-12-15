@@ -230,7 +230,7 @@ function michnaLoadComm(list, id) {
                 msg.textContent = '';
                 if (michnaState.id === id) michnaRender();
             })
-            .catch(e => { msg.textContent = packErrorText(e, t('tools.tanakh_comm_error', { name: comm.name })); })
+            .catch(e => packShowError(msg, e, t('tools.tanakh_comm_error', { name: comm.name }), michnaRender))
             .finally(() => { delete michnaCommPending[key]; });
     });
 }
@@ -554,7 +554,7 @@ function michnaRenderText(tr) {
         }
         michnaLoadTalmudRefs();
         michnaRenderCommSheet();
-    }).catch(e => { if (!stale()) msg.textContent = packErrorText(e, t('tools.torah_error')); });
+    }).catch(e => { if (!stale()) packShowError(msg, e, t('tools.torah_error'), () => michnaRenderText(tr)); });
 }
 
 // Ouvre la Michna à une michna précise (depuis un repère du Talmud) : le traité et le chapitre, puis la michna défile à l'écran et clignote un instant.

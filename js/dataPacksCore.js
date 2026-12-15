@@ -84,5 +84,11 @@
         return prog.have > 0 ? 'partial' : 'none';
     }
 
-    return { FORMAT: FORMAT, state: state, LOCAL_DIR: LOCAL_DIR, dataPath: dataPath, valid: valid, packOf: packOf, localPath: localPath, remoteUrl: remoteUrl, progress: progress, hashOf: hashOf, isCurrent: isCurrent, formatBytes: formatBytes };
+    // Avancement en pourcentage entier (0 à 100) pour une barre de progression.
+    function percent(done, total) {
+        if (!total || total <= 0) return 0;
+        return Math.max(0, Math.min(100, Math.round(done * 100 / total)));
+    }
+
+    return { FORMAT: FORMAT, state: state, percent: percent, LOCAL_DIR: LOCAL_DIR, dataPath: dataPath, valid: valid, packOf: packOf, localPath: localPath, remoteUrl: remoteUrl, progress: progress, hashOf: hashOf, isCurrent: isCurrent, formatBytes: formatBytes };
 }));

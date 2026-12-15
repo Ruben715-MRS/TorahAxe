@@ -20108,3 +20108,17 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 @media (prefers-reduced-motion: reduce) { .tanakh-block.is-flash, .tanakh-num.is-flash { animation: none; background-color: rgba(212, 160, 23, 0.2); } }
 /* Un lien vers un site extérieur (Talmud de Jérusalem sur Sefaria) : une petite flèche après le mot. */
 .cmd-link-ext::after { content: ' \2197'; font-size: 0.85em; text-decoration: none; display: inline-block; }
+
+/* Carte « texte à télécharger » (packs de l'app native allégée : js/app/data-packs.js, packShowError) : même bouton bleu que « Lecture de la Torah ». */
+.pk-card { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; padding: 14px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface-2, var(--bg-color)); }
+.pk-text { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--text-dark); }
+.pk-btn { display: block; width: 100%; min-height: 48px; padding: 10px 22px; border: 0; border-radius: 12px; background: var(--primary-blue, #2e54b3); color: #fff; font: inherit; font-size: 15.5px; font-weight: 600; cursor: pointer; box-shadow: var(--card-shadow); }
+:root[data-theme="dark"] .pk-btn { background: #2a5db0; }
+.pk-btn:disabled { opacity: .75; cursor: default; }
+.pk-btn:focus-visible { outline: 3px solid var(--favorite-yellow, #d4a017); outline-offset: 2px; }
+.pk-bar { height: 8px; border-radius: 4px; background: var(--border-soft); overflow: hidden; }
+.pk-bar[hidden] { display: none; }
+.pk-bar-fill { height: 100%; width: 0; border-radius: 4px; background: var(--primary-blue, #2e54b3); transition: width .2s ease; }
+:root[data-theme="dark"] .pk-bar-fill { background: #2a5db0; }
+.pk-note { margin: 0; font-size: 12px; color: var(--muted-text); }
+.pk-note:empty { display: none; }

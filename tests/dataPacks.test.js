@@ -138,3 +138,10 @@ test('isCurrent / progress / state : un texte corrigé est « à mettre à jour 
     const old = { format: 1, base: 'https://x/', packs: { t: { label: 'T', bytes: 10, files: { 'a.json': 10 } } } };
     assert.strictEqual(C.isCurrent(old, 'a.json', undefined), true, 'manifeste sans empreintes : tout fichier présent est bon');
 });
+
+test('percent : borné entre 0 et 100, sûr si le total est nul', () => {
+    assert.strictEqual(C.percent(0, 0), 0);
+    assert.strictEqual(C.percent(1, 4), 25);
+    assert.strictEqual(C.percent(5, 4), 100);
+    assert.strictEqual(C.percent(-1, 4), 0);
+});

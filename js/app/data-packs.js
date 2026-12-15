@@ -9,6 +9,70 @@ function packErrorText(e, fallback) {
     return m && m.packs[id] ? t('tools.pack_missing', { label: m.packs[id].label }) : fallback;
 }
 
+// Remplace le message d'erreur `msg` (un <p>) : si un texte de pack n'a pas pu être chargé, une carte propose de télécharger le pack (taille entre parenthèses, barre de progression) ;
+// sinon `fallback`. `retry` est rappelé quand le pack est complet (l'écran se redessine). L'explication technique (HTTP 403, « Failed to fetch »…) est affichée en petit.
+function packShowError(msg, e, fallback, retry) {
+    const id = e && e.packId;
+    const m = id && typeof TorahPacks !== 'undefined' && TorahPacks.active() ? TorahPacks.manifestSync() : null;
+    msg.textContent = '';
+    if (!m || !m.packs[id]) { msg.textContent = fallback; return; }
+    const pack = m.packs[id];
+    const size = DataPacksCore.formatBytes(pack.bytes);
+    const card = document.createElement('div');
+    card.className = 'pk-card';
+    const text = document.createElement('p');
+    text.className = 'pk-text';
+    text.textContent = 'Ce texte fait partie de « ' + pack.label + ' », qui n\'est pas encore sur l\'appareil.';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pk-btn';
+    const idleLabel = 'Télécharger (' + size + ')';
+    btn.textContent = idleLabel;
+    const bar = document.createElement('div');
+    bar.className = 'pk-bar';
+    bar.hidden = true;
+    bar.setAttribute('role', 'progressbar');
+    bar.setAttribute('aria-valuemin', '0');
+    bar.setAttribute('aria-valuemax', '100');
+    const fill = document.createElement('div');
+    fill.className = 'pk-bar-fill';
+    bar.appendChild(fill);
+    const note = document.createElement('p');
+    note.className = 'pk-note';
+    const reason = e && e.message ? String(e.message) : '';
+    note.textContent = reason ? 'Détail : ' + reason : '';
+    card.append(text, btn, bar, note);
+    msg.appendChild(card);
+    btn.onclick = () => {
+        if (btn.disabled) return;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) { note.textContent = 'Pas de connexion : le téléchargement est impossible pour le moment.'; return; }
+        btn.disabled = true;
+        bar.hidden = false;
+        note.textContent = '';
+        const show = (done, total) => {
+            const pct = DataPacksCore.percent(done, total);
+            fill.style.width = pct + '%';
+            bar.setAttribute('aria-valuenow', String(pct));
+            btn.textContent = 'Téléchargement… ' + pct + ' %';
+        };
+        show(0, 1);
+        TorahPacks.downloadPack(id, p => show(p.done, p.total)).then(r => {
+            if (r && r.failed) {
+                btn.disabled = false;
+                btn.textContent = 'Réessayer (' + size + ')';
+                note.textContent = r.failed + ' fichier(s) n\'ont pas pu être téléchargés (connexion ?). Ce qui est déjà arrivé est conservé.';
+                return;
+            }
+            msg.textContent = '';
+            if (retry) retry();
+        }, err => {
+            btn.disabled = false;
+            btn.textContent = idleLabel;
+            note.textContent = 'Le téléchargement a échoué' + (err && err.message ? ' (' + err.message + ')' : '') + '.';
+        });
+    };
+}
+
 const TorahPacks = (() => {
     const DIRECTORY = 'LIBRARY';   // sauvegardé par iOS mais jamais vidé par lui, contrairement à CACHE : on lit sans réseau le Chabbat. À exclure des sauvegardes côté natif si la taille gêne.
     const realFetch = typeof window !== 'undefined' && window.fetch ? window.fetch.bind(window) : null;
