@@ -197,11 +197,11 @@ function quoteDrawImage(c) {
 }
 
 let quoteImageBusy = false;
-function quoteShareImage(c, btn) {
+function quoteShareImage(c, btn, quiet) {   // quiet : un bouton-icône, dont on ne change pas le texte
     if (quoteImageBusy) return;
     quoteImageBusy = true;
     const label = btn.textContent;
-    btn.textContent = t('quote.image_busy');
+    if (!quiet) btn.textContent = t('quote.image_busy');
     btn.disabled = true;
     const done = () => { quoteImageBusy = false; btn.disabled = false; btn.textContent = label; };
     const fonts = document.fonts && document.fonts.ready ? document.fonts.ready.catch(() => null) : Promise.resolve();
@@ -279,11 +279,7 @@ function quoteSetTitle(text) {
 // Le cœur : met la citation en favori ou la retire (en demandant avant si une note est écrite : elle serait perdue).
 function quoteHeart(c) {
     const b = hButton('quote-heart', () => {
-        if (quoteNoteFlush) quoteNoteFlush();   // une note en cours de frappe compte avant de décider
-        const st = quoteFavGet();
-        const on = QuoteFavoritesCore.has(st, c.id);
-        if (on && QuoteFavoritesCore.noteOf(st, c.id) && !window.confirm(t('quote.fav_remove_confirm'))) return;
-        quoteFavSet(QuoteFavoritesCore.toggle(quoteFavGet(), c.id, new Date().toISOString()));
+        if (!quoteFavToggle(c)) return;
         quoteBuildSheet(c);
         const again = document.querySelector('#quote-body .quote-heart');
         if (again) again.focus({ preventScroll: true });
@@ -294,6 +290,24 @@ function quoteHeart(c) {
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
     b.setAttribute('aria-label', t(on ? 'quote.fav_remove' : 'quote.fav_add'));
     return b;
+}
+
+// Met la citation en favori ou la retire (en demandant avant si une note est écrite : elle serait perdue). Rend false si l'on a renoncé.
+function quoteFavToggle(c) {
+    if (quoteNoteFlush) quoteNoteFlush();   // une note en cours de frappe compte avant de décider
+    const st = quoteFavGet();
+    const on = QuoteFavoritesCore.has(st, c.id);
+    if (on && QuoteFavoritesCore.noteOf(st, c.id) && !window.confirm(t('quote.fav_remove_confirm'))) return false;
+    quoteFavSet(QuoteFavoritesCore.toggle(quoteFavGet(), c.id, new Date().toISOString()));
+    return true;
+}
+
+// Ouvre directement la liste des favoris (depuis le fil de citations).
+function quoteOpenFavorites() {
+    quoteOpener = document.activeElement;
+    quoteFromList = false;
+    openModal('modal-quote');
+    quoteShowList();
 }
 
 // « Vos notes » : un champ libre, enregistré tout seul (une note sur une citation la met en favori).
@@ -423,6 +437,7 @@ function quoteCloseSheet(skipFocus) {
     if (quoteNoteFlush) quoteNoteFlush();   // la note en cours de frappe est enregistrée avant de fermer
     quoteNoteFlush = null;
     closeModal('modal-quote');
+    if (typeof quoteFeedSync === 'function') quoteFeedSync();   // le fil derrière la fiche reprend les favoris à jour
     if (!skipFocus && quoteOpener && document.contains(quoteOpener) && quoteOpener.focus) quoteOpener.focus({ preventScroll: true });
     quoteOpener = null;
 }
