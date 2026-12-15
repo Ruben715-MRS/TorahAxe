@@ -17,8 +17,8 @@ test('les fiches sont complètes, sans identifiant en double, avec des liens qui
 });
 
 test('le contenu : au moins 47 fiches, des femmes, chaque époque et chaque famille de métiers, les quatre types de source', () => {
-    assert.ok(M.FICHES.length >= 47);
-    assert.ok(M.FICHES.filter(f => f.f).length >= 9, 'des femmes');
+    assert.ok(M.FICHES.length >= 62);
+    assert.ok(M.FICHES.filter(f => f.f).length >= 15, 'des femmes');
     M.ERAS.forEach(e => assert.ok(M.FICHES.some(f => f.era === e.id), e.id));
     M.CATEGORIES.forEach(c => assert.ok(M.FICHES.some(f => f.cat === c.id), c.id));
     M.TYPES.forEach(t => assert.ok(M.FICHES.some(f => f.type === t.id), t.id));
@@ -34,7 +34,8 @@ test('ce qui est tradition le dit : Rachi viticulteur est une tradition, pas un 
 // Un mot du passage (en hébreu, sans voyelles) qui doit se trouver dans le chapitre ou l'amoud vers lequel la source mène.
 const MOTS_TANAKH = {
     yaakov: 'חרב', yossef: 'פרעה', moche: 'מדין', betsalel: 'בצלאל', david: 'צאן', elicha: 'צמדי', amos: 'שקמים', nehemie: 'משקה', ezra: 'מהיר',
-    rahel: 'רעה', 'chifra-pouah': 'המילדת', devora: 'תמר', rout: 'ללקט', 'echet-hayil': 'צמר', daniel: 'מדינת', baroukh: 'ברוך'
+    rahel: 'רעה', 'chifra-pouah': 'המילדת', devora: 'תמר', rout: 'ללקט', 'echet-hayil': 'צמר', daniel: 'מדינת', baroukh: 'ברוך',
+    avraham: 'מקנה', yitzhak: 'ויזרע', noe: 'תבת', guidon: 'חטים', chlomo: 'ויבן', mordekhai: 'בשער', rivka: 'כדה', yokheved: 'שכרך', 'femmes-michkan': 'טוו', esther: 'מלכה'
 };
 const MOTS_TALMUD = {
     hillel: 'טרפעיק', akiva: 'כלבא שבוע', yehoshoua: 'פחמי', meir: 'לבלר', 'abba-oumna': 'אבא אומנא', chmouel: 'נהרדעא', 'rav-papa': 'שכרא', chammai: 'הבנין', 'chimon-pakouli': 'הפקולי', onkelos: 'אונקלוס', 'elazar-azarya': 'תריסר', 'rav-houna': 'דרי מרא'
@@ -42,7 +43,7 @@ const MOTS_TALMUD = {
 
 test('les sources du Tanakh mènent au bon chapitre', () => {
     const withLink = M.FICHES.filter(f => f.open && f.open.k === 'tanakh');
-    assert.ok(withLink.length >= 16);
+    assert.ok(withLink.length >= 26);
     withLink.forEach(f => {
         const book = readJson('data', 'tanakh', f.open.file + '.json');
         const chapter = book.chapters[f.open.fc];
@@ -98,6 +99,6 @@ test('regroupements : par époque (dans l\'ordre) et par famille, sans perdre un
     assert.strictEqual(eras.reduce((n, g) => n + g.items.length, 0), all.length);
     const cats = M.byCategory(all);
     assert.strictEqual(cats.reduce((n, g) => n + g.items.length, 0), all.length);
-    assert.deepStrictEqual(M.byEra(M.search('', 'cour')).map(g => g.era.id).sort(), ['bible', 'moyenage']);
+    assert.deepStrictEqual(M.byEra(M.search('', 'cour')).map(g => g.era.id).sort(), ['bible', 'moderne', 'moyenage']);
     assert.deepStrictEqual(M.byCategory([]), []);
 });
