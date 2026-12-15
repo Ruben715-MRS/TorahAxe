@@ -203,6 +203,14 @@ function perRenderDetail(body) {
     head.appendChild(perHebrew('span', view.he, 'per-card-he'));
     body.appendChild(head);
     body.appendChild(perNode('p', 'tool-small', view.lead));
+    // Chabbat : la liste complète des 39 travaux est dans l'écran des commandements ; on y mène, et son Retour ramène ici.
+    if (view.id === 'chabbat') {
+        const link = perNode('button', 'per-melakhot-link', t('tools.per_melakhot_link'));
+        link.type = 'button';
+        link.id = 'per-melakhot-link';
+        link.onclick = () => { openTool('commandments', 'screen-tool-periods'); if (typeof toolCommandmentsPick === 'function') toolCommandmentsPick('shabbat'); };
+        body.appendChild(link);
+    }
     if (state) {
         const occ = perOccName(state.range);
         if (occ) body.appendChild(perNode('p', 'per-occ', occ));

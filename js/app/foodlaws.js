@@ -262,7 +262,6 @@ function foodRenderLocusts(body) {
     verdict.id = 'food-locust-verdict';
     verdict.setAttribute('role', 'status');
     body.appendChild(verdict);
-    body.appendChild(foodNode('p', 'tool-small', t('tools.food_locust_mesora')));
     foodRenderLocustVerdict();
 }
 
@@ -270,8 +269,13 @@ function foodRenderLocustVerdict() {
     const r = FoodLawsCore.checkLocust(foodState.locust);
     const el = toolEl('food-locust-verdict');
     el.classList.toggle('is-ok', r.ok);
-    if (r.ok) el.textContent = t('tools.food_locust_ok') + (r.nameKnown ? '' : ' ' + t('tools.food_locust_noname'));
-    else el.textContent = t('tools.food_locust_missing', { n: r.missing.length });
+    if (r.ok) el.textContent = t('tools.food_locust_ok') + (r.nameKnown ? '' : ' ' + t('tools.food_locust_noname')) + ' ' + t('tools.food_locust_mesora');
+    else if (!foodState.locust.length) el.textContent = t('tools.food_locust_start');
+    else {
+        // On nomme les signes absents : on voit ainsi à quoi sert chaque case.
+        const list = r.missing.map(id => FoodLawsData.LOCUST_SIGNS.filter(s => s.id === id)[0].short).join(', ');
+        el.textContent = t(r.missing.length === 1 ? 'tools.food_locust_missing_one' : 'tools.food_locust_missing', { n: r.missing.length, list: list });
+    }
 }
 
 // --- 5. Les mélanges ---------------------------------------------------------------------------------------------------------------

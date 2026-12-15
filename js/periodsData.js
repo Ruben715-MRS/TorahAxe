@@ -218,7 +218,7 @@
         }        ,
         {
             id: 'chabbat', he: 'שבת', fr: 'Chabbat',
-            sum: 'Chaque semaine : repos, mitsvot du jour et travaux interdits.',
+            sum: 'Chaque semaine : repos, mitsvot du jour et les 39 travaux interdits.',
             lead: 'Chabbat commence le vendredi avant le coucher du soleil et se termine le samedi soir à la sortie des étoiles. La Torah ordonne de se souvenir du jour et de le garder : on s’abstient des trente-neuf travaux (mélakhot) et l’on accomplit les mitsvot du jour. Les horaires exacts de votre lieu sont dans l’écran Horaires.',
             src: 'Exode 20:8-11 et 35:2-3 ; Michna Chabbat 7:2 ; Choulhan Aroukh, Ora’h ’Haïm 242-344',
             lead_days: 1, kind: 'weekly', phases: null,
