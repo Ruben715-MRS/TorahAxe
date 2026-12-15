@@ -15,7 +15,8 @@
     "cap:build:ios": "npm run build:native:slim && npx cap sync ios",
     "cap:build:ios:full": "npm run build:native && npx cap sync ios",
     "build": "npm run build:css && node scripts/build.js",
-    "test": "node --test"
+    "test": "node --test",
+    "ios": "node scripts/ios.js"
   },
   "dependencies": {
     "@capacitor/app": "^8.1.2",
