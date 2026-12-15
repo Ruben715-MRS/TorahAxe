@@ -142,6 +142,7 @@ function toolTanakhInit() {
     autoScrollClose('tanakh');
     readerSheetCloseAll('screen-tool-tanakh');
     readerLookupClose('tanakh');
+    if (typeof packOffer === 'function') packOffer('tool-tanakh-msg', 'commentaires');
     if (tanakhPendingHaftara && tanakhIndex) {
         const ph = tanakhPendingHaftara;
         tanakhPendingHaftara = null;
