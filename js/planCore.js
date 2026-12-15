@@ -162,6 +162,40 @@
         return p;
     }
 
+    // Le jour où l'on finirait si l'on gardait le rythme prévu (la part moyenne d'un jour d'étude) à partir de ce qui est étudié : demain si la part du jour est
+    // faite, aujourd'hui sinon. Null quand il n'y a pas de jour d'étude avant la fin du plan ou que tout est étudié.
+    function projectedEnd(plan, fixed, isOff) {
+        var p = normalize(plan);
+        if (p.read >= p.total) return null;
+        var pd = perDay(p, isOff);
+        if (!pd.days) return null;
+        var need = Math.max(1, Math.ceil((p.total - p.read) / pd.avg - 1e-9));
+        var done = false;
+        p.log.forEach(function (e) { if (e.d === fixed) done = true; });
+        for (var d = Math.max(done ? fixed + 1 : fixed, p.start); d <= p.end; d++) {
+            if (isStudyDay(p, d, isOff) && --need === 0) return d;
+        }
+        return null;
+    }
+
+    // Une date de fin plus proche à proposer quand on est assez en avance : le jour projeté, s'il tombe au moins `minDays` jours avant la date de fin
+    // du plan ; sinon null. (Le plan est alors resserré : voir shortenEnd.)
+    function suggestEnd(plan, fixed, isOff, minDays) {
+        var p = normalize(plan);
+        var day = projectedEnd(p, fixed, isOff);
+        if (day === null || day < fixed) return null;
+        return p.end - day >= (minDays || 7) ? day : null;
+    }
+
+    // Avance la date de fin à `end` (jamais avant aujourd'hui ni avant le début, jamais après l'ancienne date) : le plan est resserré, l'avance acquise est gardée.
+    function shortenEnd(plan, end, fixed) {
+        var p = normalize(plan);
+        var e = Math.floor(Number(end) || 0);
+        if (e >= p.end || e < Math.max(p.start, fixed)) return p;
+        p.end = e;
+        return p;
+    }
+
     // Annule la marque du jour `fixed` : read revient au début de cette part (si c'était la dernière).
     function unmark(plan, fixed) {
         var p = normalize(plan);
@@ -186,5 +220,5 @@
     }
 
     return { weekday: weekday, normalize: normalize, isStudyDay: isStudyDay, countDays: countDays, target: target, perDay: perDay, siyoum: siyoum,
-        today: today, markDone: markDone, unmark: unmark, morePortion: morePortion, addMore: addMore, undoMore: undoMore, progress: progress, endAfter: endAfter, DEFAULT_DAYS: DEFAULT_DAYS };
+        today: today, markDone: markDone, unmark: unmark, morePortion: morePortion, projectedEnd: projectedEnd, suggestEnd: suggestEnd, shortenEnd: shortenEnd, addMore: addMore, undoMore: undoMore, progress: progress, endAfter: endAfter, DEFAULT_DAYS: DEFAULT_DAYS };
 }));

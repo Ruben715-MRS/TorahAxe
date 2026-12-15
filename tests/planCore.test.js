@@ -182,3 +182,39 @@ test('l\'avance : unités et jours d\'étude à venir déjà couverts', () => {
     assert.strictEqual(P.today(base(), d1 + 5).aheadDays, 0);
     assert.strictEqual(P.today(P.markDone(base(), d1, 0, 100), d1).aheadDays, 0);
 });
+
+test('mode « répartir » : l\'avance allège les parts suivantes ; mode « rattraper » : la part reste la même', () => {
+    const d1 = base().start;
+    const ahead = p => P.addMore(P.markDone(p, d1, 0, 4), d1, 4, 24);   // 24 unités étudiées le jour 1 (6 parts)
+    const catchup = P.today(ahead(base()), d1 + 1);
+    assert.strictEqual(catchup.to - catchup.from, 4);
+    const spread = P.today(ahead(base({ mode: 'spread' })), d1 + 1);
+    assert.ok(spread.to - spread.from < 4 && spread.to > spread.from);
+});
+
+test('proposer une date de fin plus proche quand on est très en avance, et la resserrer sans créer de retard', () => {
+    let plan = base();
+    const d1 = plan.start;
+    assert.strictEqual(P.suggestEnd(plan, d1, undefined, 7), null);
+    plan = P.markDone(plan, d1, 0, 4);
+    assert.strictEqual(P.suggestEnd(plan, d1, undefined, 7), null);
+    plan = P.addMore(plan, d1, 4, 44);                       // 44 unités le premier jour : 11 parts
+    const sug = P.suggestEnd(plan, d1, undefined, 7);
+    assert.ok(sug && sug < plan.end - 6 && sug > d1);
+    const short = P.shortenEnd(plan, sug, d1);
+    assert.strictEqual(short.end, sug);
+    assert.strictEqual(P.siyoum(short), sug);
+    assert.strictEqual(short.read, 44);
+    // Aucun retard ne naît du resserrement, ni le jour suivant ni plus tard.
+    let sim = short;
+    for (let d = d1 + 1; d <= sug; d++) {
+        const td = P.today(sim, d);
+        assert.strictEqual(td.behind, 0);
+        if (td.study && td.to > td.from) sim = P.markDone(sim, d, td.from, td.to);
+    }
+    assert.strictEqual(sim.read, 100);                        // fini le jour proposé
+    // On ne recule jamais la date de fin, ni avant aujourd'hui.
+    assert.strictEqual(P.shortenEnd(plan, plan.end + 5, d1).end, plan.end);
+    assert.strictEqual(P.shortenEnd(plan, d1 - 1, d1).end, plan.end);
+    assert.strictEqual(P.projectedEnd(P.markDone(base(), d1, 0, 100), d1), null);
+});

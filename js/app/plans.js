@@ -275,6 +275,18 @@ function plansCard(row, fixed, redraw) {
         actions.appendChild(sefButton('btn', t('plans.more'), () => row.src.open(more.from, more.to, row.plan)));
         actions.appendChild(sefButton('btn btn-secondary', t('plans.more_mark'), () => { plansMoreMark(row.plan.id, fixed, more.from, more.to); redraw(); }));
     }
+    // Très en avance : proposer de rapprocher le siyoum (la part par jour reste la même ; la date de fin est avancée, jamais sans confirmation).
+    const sug = td.finished ? null : PlanCore.suggestEnd(row.plan, fixed, plansIsYomTov, 7);
+    if (sug) {
+        const oldDate = plansDate(PlanCore.siyoum(row.plan, plansIsYomTov));
+        card.appendChild(sefEl('p', 'tool-small plan-shorten-text', t('plans.shorten', { date: plansDate(sug), old: oldDate })));
+        actions.appendChild(sefButton('btn btn-secondary', t('plans.shorten_btn'), () => {
+            if (!window.confirm(t('plans.shorten_confirm', { title: row.plan.title, date: plansDate(sug), old: oldDate }))) return;
+            plansPut(PlanCore.shortenEnd(row.plan, sug, fixed));
+            redraw();
+            if (typeof homeRefresh === 'function') homeRefresh();
+        }));
+    }
     // Le plan achevé : son diplôme (le siyoum reste inscrit même si le plan est supprimé ensuite).
     if (td.finished && typeof openSiyoumOfPlan === 'function') actions.appendChild(sefButton('btn', t('siyoum.see_diploma'), () => openSiyoumOfPlan(row.plan.id)));
     actions.appendChild(sefButton('btn btn-secondary plan-delete', t('plans.delete'), () => {
