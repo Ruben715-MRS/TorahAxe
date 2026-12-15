@@ -9,6 +9,7 @@
     "build:native:slim": "npm run build:css && node scripts/build.js --native --slim",
     "packs:stage": "node scripts/stagePacks.js",
     "cap:sync": "npm run build:native && npx cap sync",
+    "cap:sync:slim": "npm run build:native:slim && npx cap sync",
     "cap:open:ios": "cap open ios",
     "cap:build:ios": "npm run build:native && npx cap sync ios",
     "build": "npm run build:css && node scripts/build.js",
