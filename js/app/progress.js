@@ -73,7 +73,7 @@ function progressWorldMedalText(world, before, after) {
 
 // --- L'écran -----------------------------------------------------------------------------------------------------------------------------------
 let progressReturn = 'screen-main';
-let progressTab = null;   // 'siyoum' ou 'medals' ; au premier passage : les siyoumim si l'on étudie avec un plan, les médailles sinon
+let progressTab = null;   // 'siyoum' ou 'medals' ; au premier passage : les siyoumim (les cycles communs y sont toujours)
 
 function openProgress(fromScreen) {
     progressReturn = fromScreen || 'screen-main';
@@ -93,7 +93,7 @@ function pEl(tag, className, text) {
 function progressRender() {
     const body = document.getElementById('progress-body');
     toolClear(body);
-    if (!progressTab) progressTab = (siyoumStore().list.length || (typeof plansAll === 'function' && plansAll().length)) ? 'siyoum' : 'medals';
+    if (!progressTab) progressTab = 'siyoum';   // les cycles communs s'y affichent toujours : c'est l'onglet qui a toujours quelque chose à montrer
     const store = progressStore();
     const d = progressToday();
     const streak = ProgressCore.streak(store, d.civil, d.israel);
@@ -123,6 +123,9 @@ function progressRender() {
 
 // --- Onglet « Siyoumim » ------------------------------------------------------------------------------------------------------------------------------
 function progressRenderSiyoum(body) {
+    // Les cycles d'étude communs à tout le monde (js/app/cycles.js) : toujours là, sans plan ni réglage.
+    if (typeof cyclesRender === 'function') cyclesRender(body);
+
     // Les plans en cours, du siyoum le plus proche au plus lointain.
     const current = pEl('div', 'progress-siyoum-current');
     body.appendChild(current);
