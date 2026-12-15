@@ -142,7 +142,7 @@ function toolTanakhInit() {
     autoScrollClose('tanakh');
     readerSheetCloseAll('screen-tool-tanakh');
     readerLookupClose('tanakh');
-    if (typeof packOffer === 'function') packOffer('tool-tanakh-msg', 'commentaires');
+    if (typeof packOffer === 'function') packOffer('tool-tanakh-msg', 'commentaires', false);   // pas d'encadré sur la page : il apparaît dans le panneau d'un commentaire du pack, et dans Aa
     if (tanakhPendingHaftara && tanakhIndex) {
         const ph = tanakhPendingHaftara;
         tanakhPendingHaftara = null;
@@ -423,6 +423,11 @@ function tanakhRenderCommSheet() {
         prev: go(places[k - 1]),
         next: go(places[k + 1])
     });
+    // Un commentateur hors du noyau (tout sauf Rachi et Onkelos) : l'encadré de téléchargement en tête de son texte.
+    const m = typeof TorahPacks !== 'undefined' && TorahPacks.manifestSync();
+    if (m && typeof packInline === 'function' && DataPacksCore.packOf(m, 'tanakh/' + comm.file + tanakhState.book + '.json') === 'commentaires') {
+        packInline(document.getElementById('tool-tanakh-comments-body'), 'commentaires', 'commentaires-comment', tanakhRenderCommSheet);
+    }
 }
 
 // Le panneau se ferme : le verset n'est plus marqué, et le focus revient à sa pastille (le texte a pu être reconstruit entre-temps).
