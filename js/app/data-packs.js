@@ -168,20 +168,30 @@ const TorahPacks = (() => {
         return pending[rel];
     }
 
+    // Ajoute au message d'une erreur la branche suivie et le chemin : l'écran l'affiche en petit, ce qui dit d'où vient un échec (diagnostic).
+    function note(e, branch, url) {
+        if (e && typeof e === 'object') { try { e.message = String(e.message || e) + ' [' + branch + ' ' + url + ']'; } catch (x) { /* message figé */ } }
+        return e;
+    }
+
     function packFetch(input, init) {
         const url = typeof input === 'string' ? input : (input && input.url);
         const method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
         if (!url || method !== 'GET') return realFetch(input, init);
         const rel = DataPacksCore.dataPath(url, document.baseURI);
-        if (!rel || rel === 'packs.json') return realFetch(input, init);
+        if (!rel || rel === 'packs.json') {
+            if (rel === 'packs.json') return realFetch(input, init);
+            return realFetch(input, init).catch(e => { throw note(e, 'pas-un-chemin-data', url); });
+        }
         return loadManifest().then(m => {
-            if (!m || !DataPacksCore.packOf(m, rel)) return realFetch(input, init);
+            if (!m) return realFetch(input, init).catch(e => { throw note(e, 'sans-manifeste', url); });
+            if (!DataPacksCore.packOf(m, rel)) return realFetch(input, init).catch(e => { throw note(e, 'hors-pack', rel); });
             // Sans stockage disponible, on lit le texte en ligne sans le garder (mieux qu'une erreur).
             if (!fs()) return realFetch(DataPacksCore.remoteUrl(m, rel)).then(r => { if (!r.ok) throw tag(new Error('HTTP ' + r.status), rel); return r; }, e => { throw tag(e, rel); });
             return readLocal(rel).then(text => {
                 if (text !== null && !stale.has(rel)) return jsonResponse(text);
                 // Absent, ou périmé : on télécharge ; hors connexion, un texte périmé vaut mieux que pas de texte.
-                return download(rel).then(jsonResponse, err => { if (text !== null) return jsonResponse(text); throw err; });
+                return download(rel).then(jsonResponse, err => { if (text !== null) return jsonResponse(text); throw note(err, 'telechargement', rel); });
             });
         });
     }
@@ -226,6 +236,6 @@ const TorahPacks = (() => {
         try { Object.defineProperty(window, 'fetch', { configurable: true, get: () => packFetch, set: () => { /* ignoré */ } }); } catch (e) { window.fetch = packFetch; }
     }
     // Pour l'écran Réglages : l'interception est-elle bien en place ?
-    function diagnose() { return { native: native(), stockage: !!fs(), interception: window.fetch === packFetch, manifeste: !!manifest }; }
+    function diagnose() { return { native: native(), stockage: !!fs(), interception: window.fetch === packFetch, manifeste: !!manifest, base: document.baseURI, chemin: DataPacksCore.dataPath('data/michna/berakhot.json', document.baseURI) }; }
     return { active, native, diagnose, manifest: manifestNow, manifestSync: () => manifest, status, downloadPack, removePack };
 })();
