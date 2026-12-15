@@ -343,7 +343,7 @@ struct TodayEntry: TimelineEntry {
             tehilim: TodayFile.StudyItem(text: "49–54", sub: "Jour 9 du mois hébraïque", he: nil),
             mishna: TodayFile.StudyItem(text: "Nega’im 1:4-5", sub: "305 jours avant la fin du cycle", he: nil),
             mitsva: TodayFile.StudyItem(text: "Permettre à l'ouvrier de manger de ce qu'il travaille", sub: "Mitsva positive n° 201 · Deutéronome 23:25-26", he: nil),
-            rambam: TodayFile.StudyItem(text: "Jour 292 sur 339", sub: "3 chapitres par jour · siyoum dans 47 j", he: nil),
+            rambam: TodayFile.StudyItem(text: "Les héritages 1-3", sub: "Jour 313 sur 339 · siyoum dans 26 j", he: nil),
             tanya: TodayFile.StudyItem(text: "Likoutei Amarim · chapitre 4", sub: "Leçon du jour · jour 1 sur 354", he: nil),
             houmach: TodayFile.StudyItem(text: "Vayétsé", sub: "il reste 24 parachiot", he: nil),
             chemirat: TodayFile.StudyItem(text: "Les lois de la médisance", sub: "Jour 88 sur 144 · cycle 2", he: nil)

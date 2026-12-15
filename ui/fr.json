@@ -8604,7 +8604,7 @@
     "theme_dark": "Sombre",
     "theme_note": "« Auto » suit le mode clair ou sombre de l'iPhone : fond beige en clair, bleu nuit en sombre. Les widgets de l'écran verrouillé gardent toujours leur style.",
     "rambam_text": "Jour {day} sur {length}",
-    "rambam_sub": "3 chapitres par jour · siyoum dans {left} j",
+    "rambam_sub": "Jour {day} sur {length} · siyoum dans {left} j",
     "tanya_day": "Jour {day} sur {length}",
     "tanya_sub": "Leçon du jour · jour {day} sur {length}",
     "houmach_last": "dernière paracha du cycle"

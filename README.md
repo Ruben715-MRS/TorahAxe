@@ -45,7 +45,7 @@ Couleurs de l'app (bleu nuit `#001a4b`, or `#d4a017`) ; en mode teinté ou trans
 - **« Chabbat et fêtes » (T3)** : petit, moyen, écran verrouillé ; allumage, sortie, paracha et haftara du prochain Chabbat ou de la
   prochaine fête (une fête qui touche Chabbat forme une seule période).
 - **« Étude du jour » (T4)** : moyen et grand ; Daf Yomi, Téhilim, Michna Yomit, Mitsva du jour (les cartes masquées dans les réglages
-  le sont aussi) ; le grand format ajoute le Rambam (place dans le cycle de 3 chapitres par jour), la leçon du Tanya, la paracha du Houmach
+  le sont aussi) ; le grand format ajoute le Rambam (les 3 chapitres du jour, `data/sefarim/rambam/daily3.json`, produit par `scripts/build_rambam_daily.js`), la leçon du Tanya, la paracha du Houmach
   et le 'Hafets 'Haïm ; chaque ligne ouvre son texte.
 
 - **« Citation du jour »** : petit, moyen, grand, écran verrouillé (rectangle) ; la citation de la carte de l'onglet Aujourd'hui (même choix,
