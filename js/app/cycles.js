@@ -39,6 +39,7 @@ function cyclesRow(s, first, fixed, israel) {
     he.lang = 'he'; he.dir = 'rtl';
     head.appendChild(he);
     text.appendChild(head);
+    text.appendChild(cyclesTodayNode(s, fixed, 'cycle-today-line'));
     text.appendChild(pEl('span', 'tool-small', cyclesEndText(s)));
     const bar = pEl('span', 'lexgame-bar');
     bar.setAttribute('role', 'progressbar');
@@ -63,15 +64,73 @@ function cyclesRow(s, first, fixed, israel) {
 // pour que chaque livre garde sa place d'un jour à l'autre ; les hauteurs varient un peu, comme des livres rangés.
 const CYCLES_SPINE_HEIGHTS = [186, 160, 176, 150, 182, 168, 156];
 
+// --- L'étude du jour de chaque livre ---------------------------------------------------------------------------------------------------------------
+// La montée du jour, comme sur l'accueil : dimanche = Richon … vendredi = Chichi ; le Chabbat, toute la paracha (0).
+function cyclesAliyah(fixed) {
+    const wd = HebrewCalendarCore.weekdayOf(fixed);
+    return wd < 6 ? wd + 1 : 0;
+}
+
+// Le texte du jour d'un cycle : une chaîne, une promesse de chaîne (ce qui demande un fichier : la paracha, le Tanya), ou null.
+function cyclesToday(s, fixed) {
+    if (s.id === 'tehilim' && typeof zmTehilimText === 'function') {
+        const range = zmTehilimText(HebrewCalendarCore.hebrewFromFixed(fixed));
+        return range ? t('cycles.today_tehilim', { range: range }) : null;
+    }
+    if (s.id === 'mishna') { const m = MishnaYomiCore.forFixed(fixed); return m ? MishnaYomiCore.label(m) : null; }
+    if (s.id === 'daf') { const d = ZmanimCore.dafYomi(fixed); return d ? d.masechet + ' ' + d.daf : null; }
+    if (s.id === 'rambam1' || s.id === 'rambam3') return RambamYomiCore.label(RambamYomiCore.forFixed(fixed, s.id === 'rambam3' ? 3 : 1)) || null;
+    if (s.id === 'houmach') {
+        const p = s.extra && s.extra.parasha;
+        if (!p || typeof torahReaderLoadParashot !== 'function') return null;
+        return torahReaderLoadParashot().then(data => {
+            const name = p.map(k => data.parashot[k].fr).join(' – ');
+            const a = cyclesAliyah(fixed);
+            return a ? name + ' · ' + t('cycles.aliyah_' + a) : name;
+        });
+    }
+    if (s.id === 'tanya' && typeof sefLoadIndex === 'function' && typeof sefFetch === 'function') {
+        return sefLoadIndex().then(() => sefFetch('tanya/daily')).then(daily => {
+            const book = sefBook('tanya');
+            const lesson = daily && book ? SefarimCore.tanyaLesson(daily, sefHebrewDate(fixed)) : null;
+            if (!lesson) return null;
+            const from = SefarimCore.rankOf(book, lesson.from);
+            return sefRange(book, from, lesson.to ? SefarimCore.rankOf(book, lesson.to) : SefarimCore.total(book));
+        });
+    }
+    return null;
+}
+
+// Un élément « Aujourd'hui : … » rempli tout de suite ou, quand il faut un fichier, à son arrivée ; il reste vide (et caché) sans texte. `done(text)` : ce qu'on fait du texte.
+function cyclesTodayNode(s, fixed, className, done, plain) {
+    const el = pEl('span', className);
+    el.hidden = true;
+    const show = text => {
+        if (!text) return;
+        el.textContent = plain ? text : t('cycles.today', { text: text });
+        el.hidden = false;
+        if (done) done(text);
+    };
+    let r = null;
+    try { r = cyclesToday(s, fixed); } catch (e) { r = null; }
+    if (r && typeof r.then === 'function') r.then(show).catch(() => {});
+    else show(r);
+    return el;
+}
+
 // Ce qu'ouvre une reliure : le livre du cycle, à l'endroit où l'on en est aujourd'hui quand c'est possible ; le retour ramène à cet écran. Null : rien à ouvrir.
 function cyclesOpener(s, fixed, israel) {
     const back = 'screen-progress';
     if (s.id === 'tehilim' && typeof openTehilim === 'function') return () => openTehilim(back);
     if (s.id === 'tanya' && typeof sefOpenTanya === 'function') return () => sefOpenTanya(back);
-    if ((s.id === 'rambam3' || s.id === 'rambam1') && typeof sefOpenBook === 'function') return () => sefOpenBook('rambam', back);
+    if ((s.id === 'rambam3' || s.id === 'rambam1') && typeof sefOpenChapter === 'function' && typeof RambamYomiCore !== 'undefined') {
+        // Le premier chapitre du jour ; « suivant » (en bas de la lecture) mène aux autres.
+        const at = RambamYomiCore.openAt(RambamYomiCore.forFixed(fixed, s.id === 'rambam3' ? 3 : 1));
+        return at ? () => sefOpenChapter('rambam', at.part, at.chapter, back) : null;
+    }
     if (s.id === 'houmach') {
         const p = s.extra && s.extra.parasha;
-        if (p && typeof tanakhOpenParasha === 'function') return () => tanakhOpenParasha(p[0], 0, back);
+        if (p && typeof tanakhOpenParasha === 'function') return () => tanakhOpenParasha(p[0], cyclesAliyah(fixed), back);
         return typeof tanakhOpenGroup === 'function' ? () => tanakhOpenGroup('torah', back) : null;
     }
     if (s.id === 'daf' && typeof TalmudCore !== 'undefined') {
@@ -126,6 +185,8 @@ function cyclesShelf(list, fixed, israel) {
         const label = pEl('div', 'cycle-book-label');
         label.appendChild(pEl('span', 'cycle-book-name', t('cycles.' + id + '_short')));
         label.appendChild(pEl('span', 'cycle-book-days', s.daysLeft === 0 ? t('cycles.days_today') : s.daysLeft + ' ' + t(s.daysLeft === 1 ? 'cycles.days_one' : 'cycles.days_many')));
+        // Sur une étagère large seulement (CSS) : l'étude du jour sous le nom ; le nom accessible de la reliure la reprend dans tous les cas.
+        label.appendChild(cyclesTodayNode(s, fixed, 'cycle-book-today', text => book.setAttribute('aria-label', book.getAttribute('aria-label') + ' · ' + t('cycles.today', { text: text })), true));
         labels.appendChild(label);
     });
     box.appendChild(shelf);
@@ -190,6 +251,7 @@ function cyclesBookCard(s, fixed, israel) {
     he.lang = 'he'; he.dir = 'rtl';
     row.appendChild(he);
     title.appendChild(row);
+    title.appendChild(cyclesTodayNode(s, fixed, 'cycle-today-line'));
     title.appendChild(pEl('span', 'tool-small', cyclesPosition(s, fixed)));
     title.appendChild(pEl('span', 'tool-small', cyclesEndText(s)));
     head.appendChild(title);

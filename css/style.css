@@ -20026,6 +20026,11 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .cycle-book-label { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; min-width: 0; }
 .cycle-book-name { font-size: 11px; font-weight: 700; line-height: 1.2; overflow-wrap: normal; }
 @media (max-width: 480px) { .cycle-shelf-box { padding: 12px 8px 10px; } .cycle-book-name, .cycle-book-days { font-size: 9.5px; } .cycle-book-name { letter-spacing: -0.2px; } .cycle-shelf, .cycle-labels { gap: 3px; padding: 0; } }
+.cycle-today-line { font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--text-dark); }
+.cycle-today-line[hidden], .cycle-book-today[hidden] { display: none; }
+.progress-next.is-first .cycle-today-line { color: #fff; }
+.cycle-book-today { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 4px; font-size: 11px; line-height: 1.25; color: var(--text-dark); font-weight: 700; }
+@media (max-width: 640px) { .cycle-book-today { display: none; } }
 .cycle-book-days { font-size: 11px; color: var(--muted-text); font-variant-numeric: tabular-nums; }
 .progress-empty { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .progress-empty p { margin: 0; line-height: 1.45; }
