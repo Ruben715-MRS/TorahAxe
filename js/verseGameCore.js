@@ -1,17 +1,17 @@
 // =========================================================================
-// === TORAHAXE — « DANS QUELLE PARACHA ? » : LES RÈGLES DU JEU DU VERSET (pur, sans DOM, testé) ===
+// === TORAHAXE — « DANS QUELLE PARACHA ? » : LES RÈGLES DU JEU DU VERSET (pur, sans DOM, testé) ===
 // =========================================================================
 // Un verset tiré au hasard dans toute la Torah (5 846 versets) ; de quelle paracha vient-il ? On part avec 100 points. Un indice montre le verset qui suit
 // directement (il passe au besoin au chapitre ou au livre suivant) et coûte 20 points : cinq indices au plus, donc six versets, et le nom de la paracha est
 // dévoilé quand les points tombent à zéro. Une mauvaise réponse coûte aussi 20 points (sans quoi on gagnerait en essayant toutes les parachiot) et écarte la
 // paracha choisie. Cinq versets par partie, 500 points au plus ; la partie compte le total des points restants à chaque bonne réponse.
 //
-// Sont exclus du tirage : les versets qui ne sont que « Vayédaber Hachem El Moché Lémor » (« L'Éternel parla à Moïse en disant »), trop nombreux pour être
+// Sont exclus du tirage : les versets qui ne sont que « Vayédaber Hachem El Moché Lémor » (« L'Éternel parla à Moïse en disant »), trop nombreux pour être
 // distingués, et les cinq derniers versets de la Torah (il faut pouvoir donner cinq indices). Les versets cités en indice, eux, sont tous permis.
 // Le texte est celui de data/tanakh/<livre>.json (hébreu vocalisé et traduction de la Bible du Rabbinat) ; `books` : les cinq fichiers chargés, dans l'ordre.
 // La mécanique de partie vient de js/quizCore.js, les références de js/torahRefs.js.
 //
-// Mode « Contenu » (createContentGame) : au lieu d'un verset, le résumé de la paracha est affiché (tools.cmd_parachiot_*_text) ; il faut dire quelle paracha
+// Mode « Contenu » (createContentGame) : au lieu d'un verset, le résumé de la paracha est affiché (tools.cmd_parachiot_*_text) ; il faut dire quelle paracha
 // il résume. Pas d'indice ; cinq essais, donc 100, 80, 60, 40 puis 20 points : le cinquième essai raté dévoile la paracha (0 point). Cinq paracha tirées au hasard, distinctes.
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./quizCore.js'), require('./torahRefs.js'));
@@ -29,8 +29,8 @@
     var CONTENT_CFG = { start: START_POINTS, hintCost: 0, wrongCost: WRONG_COST, maxHints: 0 };   // pas d'indice dans ce mode
 
     // --- Le texte --------------------------------------------------------------------------------------------------------------------------
-    // Le verset tel qu'on le lit : sans les marques de paragraphe « (פ) » et « (ס) » (y compris au milieu d'un verset : Exode 20:13), avec le qere à la place du
-    // ketiv (« ketiv#[qere] » dans la source, ou un simple « [mot] »), et le nun hafukha « (׆) » ramené à son caractère.
+    // Le verset tel qu'on le lit : sans les marques de paragraphe « (פ) » et « (ס) » (y compris au milieu d'un verset : Exode 20:13), avec le qere à la place du
+    // ketiv (« ketiv#[qere] » dans la source, ou un simple « [mot] »), et le nun hafukha « (׆) » ramené à son caractère.
     function cleanVerse(text) {
         return String(text || '')
             .replace(/\s*\((?:פ|ס)\)\s*/g, ' ')
@@ -46,10 +46,10 @@
         return cleanVerse(text).replace(/־/g, ' ').replace(/[֑-ׇ]/g, '').replace(/[^א-ת\s]/g, '').replace(/\s+/g, ' ').trim();
     }
 
-    // Vrai pour un verset qui n'est que « Vayédaber Hachem El Moché Lémor ».
+    // Vrai pour un verset qui n'est que « Vayédaber Hachem El Moché Lémor ».
     function isFormula(text) { return consonants(text) === FORMULA; }
 
-    // Le verset { book, chapter, verse } : { he, fr, ref (« Genèse 6:9 »), index }. `books` : les cinq fichiers, dans l'ordre de la Torah.
+    // Le verset { book, chapter, verse } : { he, fr, ref (« Genèse 6:9 »), index }. `books` : les cinq fichiers, dans l'ordre de la Torah.
     function verse(books, index) {
         var ref = Refs.refAt(index);
         if (!ref) return null;
@@ -93,7 +93,7 @@
         return state;
     }
 
-    // --- Mode « Contenu » -------------------------------------------------------------------------------------------------------------------
+    // --- Mode « Contenu » -------------------------------------------------------------------------------------------------------------------
     // Une question : { type: 'content', id, parasha (indice dans parashot.json), parashaFr, parashaHe, book, label : '' }.
     function makeContentQuestion(parashot, p) {
         return { type: 'content', id: 'p' + p, parasha: p, parashaFr: parashot.parashot[p].fr, parashaHe: parashot.parashot[p].he, book: parashot.parashot[p].book, label: '' };

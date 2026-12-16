@@ -3,7 +3,7 @@
 // =========================================================================
 // Les données sont dans js/kabbaleData.js ; l'écran dans js/app/kabbale.js. Ici, ce qui se calcule, testé dans tests/kabbaleCore.test.js :
 //  - les séfirot (les dix, sans Daat qui ne s'ajoute pas ; celles d'une colonne ; la recherche par identifiant) ;
-//  - la séfira d'un jour du compte de l'Omer (« ’Hessed chébé’Hessed » le premier soir) ;
+//  - la séfira d'un jour du compte de l'Omer (« ’Hessed chébé’Hessed » le premier soir) ;
 //  - les étapes de l'histoire et les coutumes, filtrées par niveau (consensus, opinion, tradition).
 
 (function (root, factory) {

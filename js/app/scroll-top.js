@@ -1,5 +1,5 @@
 // =========================================================================
-// === « HAUT DE L'ÉCRAN » : un bouton flottant pour remonter une longue liste ===
+// === « HAUT DE L'ÉCRAN » : un bouton flottant pour remonter une longue liste ===
 // =========================================================================
 // Repris du Chemin d'HistoriAxe (path-top) et généralisé : un seul bouton, posé au bas de l'app, qui apparaît dès qu'on a fait défiler
 // l'écran visible assez loin (plus d'un écran et demi) et qui y ramène d'un geste. Il concerne les écrans à liste longue (`.list-screen`) :

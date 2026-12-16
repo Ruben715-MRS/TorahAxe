@@ -2,10 +2,10 @@
 // === LE RAMBAM DU JOUR (calcul pur) : le Michné Torah, 1 chapitre ou 3 chapitres par jour ===
 // =========================================================================
 // Le cycle de 1 chapitre dure 1 017 jours (js/rambamYomiTable.js, généré par scripts/build_rambam_yomi.js d'après @hebcal/learning et vérifié contre nos données :
-// data/sefarim/, le livre « rambam »). Celui de 3 chapitres dure 339 jours : c'est le tableau de data/sefarim/rambam/daily3.json (Hebcal, vérifié sur Sefaria), repris dans le même fichier.
-// Ce n'est pas trois jours du programme à 1 chapitre : ils divergent (« L'ordre des prières » n'y a que 4 chapitres au lieu de 5). Les deux programmes commencent le même
+// data/sefarim/, le livre « rambam »). Celui de 3 chapitres dure 339 jours : c'est le tableau de data/sefarim/rambam/daily3.json (Hebcal, vérifié sur Sefaria), repris dans le même fichier.
+// Ce n'est pas trois jours du programme à 1 chapitre : ils divergent (« L'ordre des prières » n'y a que 4 chapitres au lieu de 5). Les deux programmes commencent le même
 // jour, le 3 février 2026, et recommencent ensemble tous les trois ans (js/cyclesCore.js : mêmes ancre et durées).
-// Un « chapitre » du programme est, pour la transmission de la Loi orale et les listes des commandements, un tiers de la liste (des paragraphes : « 1 à 83 »).
+// Un « chapitre » du programme est, pour la transmission de la Loi orale et les listes des commandements, un tiers de la liste (des paragraphes : « 1 à 83 »).
 // Testé dans tests/rambamYomiCore.test.js.
 
 (function (root, factory) {
@@ -33,7 +33,7 @@
         return [reading(mod(n, LENGTH))];
     }
 
-    // Les lectures d'une même partie qui se suivent sont réunies : trois chapitres de « Le Chabbat » donnent un seul groupe, de 1 à 3.
+    // Les lectures d'une même partie qui se suivent sont réunies : trois chapitres de « Le Chabbat » donnent un seul groupe, de 1 à 3.
     function groups(readings) {
         var out = [];
         readings.forEach(function (r) {
@@ -44,7 +44,7 @@
         return out;
     }
 
-    // Le texte du jour, en français, écrit comme sur le widget « Étude du jour » : « Le Chabbat 1-3 », « Les serments 4 » ; deux parties : « Les vœux 13 · Le naziréat 1-2 » ;
+    // Le texte du jour, en français, écrit comme sur le widget « Étude du jour » : « Le Chabbat 1-3 », « Les serments 4 » ; deux parties : « Les vœux 13 · Le naziréat 1-2 » ;
     // une partie lue en entier (les listes de commandements, la transmission de la Loi orale) : son nom seul. Pour les listes, les nombres sont des paragraphes.
     function label(readings) {
         return groups(readings).map(function (g) {

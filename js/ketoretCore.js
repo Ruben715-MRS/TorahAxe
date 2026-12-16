@@ -14,29 +14,29 @@
     'use strict';
 
     // --- Les aromates (Kéritot 6a ; Rambam, Kélé haMikdach 2:2-3) ----------------------------------------------------------------
-    // `torah` : nommé dans Exode 30:34 (les quatre premiers, « à poids égal »). `maneh` : le poids selon la baraïta. `id` : clé stable.
+    // `torah` : nommé dans Exode 30:34 (les quatre premiers, « à poids égal »). `maneh` : le poids selon la baraïta. `id` : clé stable.
     // `identification` : ce que les commentateurs y reconnaissent ; `debated` : l'identification est discutée.
     var SPICES = [
         { id: 'tsori', he: 'הצרי', fr: 'Tsori', torah: 'נָטָף', maneh: 70, debated: true,
-            identification: "Une résine aromatique. La Torah l'appelle nataf (Exode 30:34), que l'on rend par « storax » ou « baume » ; l'identification de la plante est discutée." },
+            identification: "Une résine aromatique. La Torah l'appelle nataf (Exode 30:34), que l'on rend par « storax » ou « baume » ; l'identification de la plante est discutée." },
         { id: 'tsiporen', he: 'הצפורן', fr: 'Tsiporèn', torah: 'שְׁחֵלֶת', maneh: 70, debated: true,
-            identification: "La Torah l'appelle chéhélet (Exode 30:34), « l'ongle aromatique » : un opercule de coquillage selon l'avis courant ; d'autres y voient une plante. C'est l'aromate préparé avec la lessive et le vin (voir plus bas)." },
+            identification: "La Torah l'appelle chéhélet (Exode 30:34), « l'ongle aromatique » : un opercule de coquillage selon l'avis courant ; d'autres y voient une plante. C'est l'aromate préparé avec la lessive et le vin (voir plus bas)." },
         { id: 'helbena', he: 'החלבנה', fr: "'Helbèna", torah: 'חֶלְבְּנָה', maneh: 70, debated: false,
-            identification: "Le galbanum, une résine d'odeur forte et désagréable quand on la sent seule. C'est le seul des quatre aromates de la Torah qui soit un « mauvais » parfum." },
+            identification: "Le galbanum, une résine d'odeur forte et désagréable quand on la sent seule. C'est le seul des quatre aromates de la Torah qui soit un « mauvais » parfum." },
         { id: 'levona', he: 'הלבונה', fr: 'Lévona', torah: 'לְבֹנָה זַכָּה', maneh: 70, debated: false,
-            identification: "L'encens proprement dit (oliban, en latin tus), une résine blanche. La Torah dit « pur » (zakka) : l'encens que l'on met aussi sur le pain de proposition (Lévitique 24:7)." },
+            identification: "L'encens proprement dit (oliban, en latin tus), une résine blanche. La Torah dit « pur » (zakka) : l'encens que l'on met aussi sur le pain de proposition (Lévitique 24:7)." },
         { id: 'mor', he: 'מור', fr: 'Mor', maneh: 16, debated: true,
             identification: "Myrrhe selon l'identification courante, musc selon le Rambam. Identification discutée." },
         { id: 'ketsia', he: 'קציעה', fr: 'Ketsi\'a', maneh: 16, debated: true,
-            identification: "Une écorce aromatique que l'on rend par « casse » (cassia), citée dans le Psaume 45:9. L'identification est discutée." },
+            identification: "Une écorce aromatique que l'on rend par « casse » (cassia), citée dans le Psaume 45:9. L'identification est discutée." },
         { id: 'shibolet', he: 'שבלת נרד', fr: 'Chiboulèt nèrd', maneh: 16, debated: true,
-            identification: "Le nard : on le nomme « épi de nard » (nèrd est cité dans le Cantique 1:12 ; 4:13-14). L'identification est discutée." },
+            identification: "Le nard : on le nomme « épi de nard » (nèrd est cité dans le Cantique 1:12 ; 4:13-14). L'identification est discutée." },
         { id: 'karkom', he: 'כרכום', fr: 'Karkom', maneh: 16, debated: false,
             identification: "Le safran (Cantique 4:14)." },
         { id: 'kosht', he: 'קושט', fr: 'Kocht', maneh: 12, debated: true,
             identification: "Le costus, une racine aromatique ; l'identification est discutée." },
         { id: 'kilufa', he: 'קלופה', fr: 'Kiloufa', maneh: 3, debated: true,
-            identification: "Une écorce aromatique : son nom veut dire « ce qu'on pèle ». L'identification est discutée." },
+            identification: "Une écorce aromatique : son nom veut dire « ce qu'on pèle ». L'identification est discutée." },
         { id: 'kinamon', he: 'קנמון', fr: 'Kinamon', maneh: 9, debated: true,
             identification: "La cannelle, selon l'avis courant ; d'autres y voient un autre bois aromatique. L'identification est discutée." }
     ];
@@ -69,7 +69,7 @@
         { id: 'wine', he: 'יין קפריסין', fr: 'Vin de Chypre', amount: '3 séa et 3 kav',
             text: "On y fait tremper le tsiporèn pour l'adoucir. À défaut de vin de Chypre, un vieux vin blanc fort." },
         { id: 'salt', he: 'מלח סדומית', fr: 'Sel de Sodome', amount: 'un quart de kav',
-            text: "Le sel : la Torah demande un encens « salé » (mémoula'h, Exode 30:35)." },
+            text: "Le sel : la Torah demande un encens « salé » (mémoula'h, Exode 30:35)." },
         { id: 'maale', he: 'מעלה עשן', fr: "Ma'alé 'achan", amount: 'une petite quantité',
             text: "Une herbe dont on ne connaît plus le nom : elle fait monter la fumée droite. Elle était, selon la tradition, connue de la seule famille Avtinas, qui refusa de la transmettre (Yoma 38a)." },
         { id: 'jordan', he: 'כיפת הירדן', fr: 'Kipat haYarden', amount: 'une petite quantité', opinion: 'Rabbi Natan',
@@ -79,17 +79,17 @@
     // Les règles qui protègent la composition (Kéritot 6a-6b).
     var RULES = [
         { id: 'honey', text: "Si l'on y met du miel, on la rend impropre ; si l'on omet l'un de ses aromates, on est passible de mort (Kéritot 6a).", ref: 'Kéritot 6a' },
-        { id: 'fine', text: "Elle est pilée finement (Exode 30:36). Les Sages disent que la voix est bonne pour les aromates : on pilait en répétant « pile bien, bien, pile » (Kéritot 6b).", ref: 'Exode 30:36 ; Kéritot 6b' },
-        { id: 'noCopy', text: "Interdit d'en faire une semblable pour soi, pour la respirer : « quiconque en fera de semblable pour en sentir l'odeur sera retranché de son peuple » (Exode 30:37-38).", ref: 'Exode 30:37-38' },
-        { id: 'holy', text: "La Torah l'appelle « chose très sainte » (kodech kodachim, Exode 30:36), comme l'autel qui la porte.", ref: 'Exode 30:36' }
+        { id: 'fine', text: "Elle est pilée finement (Exode 30:36). Les Sages disent que la voix est bonne pour les aromates : on pilait en répétant « pile bien, bien, pile » (Kéritot 6b).", ref: 'Exode 30:36 ; Kéritot 6b' },
+        { id: 'noCopy', text: "Interdit d'en faire une semblable pour soi, pour la respirer : « quiconque en fera de semblable pour en sentir l'odeur sera retranché de son peuple » (Exode 30:37-38).", ref: 'Exode 30:37-38' },
+        { id: 'holy', text: "La Torah l'appelle « chose très sainte » (kodech kodachim, Exode 30:36), comme l'autel qui la porte.", ref: 'Exode 30:36' }
     ];
 
     // --- Le service au Temple ---------------------------------------------------------------------------------------------------
     // L'ordre des étapes de la michna Yoma 2:1-4 et Tamid 5-6, résumé. Les moments sont donnés par le texte (Exode 30:7-8).
     var SERVICE = [
         { id: 'where', he: 'מזבח הזהב', fr: "Où : l'autel d'or", text: "Dans le Saint (Héikhal), sur l'autel d'or, devant la parokhet (Exode 30:6). C'est le seul service d'encens régulier ; l'autel d'airain, lui, est dehors, dans la cour.", ref: 'Exode 30:1-6' },
-        { id: 'when', he: 'שחר וערב', fr: 'Quand : matin et soir', text: "Chaque matin quand il prépare les lampes, et le soir quand il les allume « entre les deux soirs » (Exode 30:7-8) : un encens perpétuel (ketoret tamid). Un maneh par jour, la moitié à chaque fois.", ref: 'Exode 30:7-8 ; Kéritot 6a' },
-        { id: 'who', he: 'פייס', fr: 'Qui : un cohen, tiré au sort', text: "Un seul cohen entre l'offrir, seul. Il était désigné par un tirage au sort (le « païs »), et c'était un grand honneur : les Sages y voient une source de richesse pour celui à qui il échoit (Yoma 26a).", ref: 'Yoma 2:4 ; Yoma 26a' },
+        { id: 'when', he: 'שחר וערב', fr: 'Quand : matin et soir', text: "Chaque matin quand il prépare les lampes, et le soir quand il les allume « entre les deux soirs » (Exode 30:7-8) : un encens perpétuel (ketoret tamid). Un maneh par jour, la moitié à chaque fois.", ref: 'Exode 30:7-8 ; Kéritot 6a' },
+        { id: 'who', he: 'פייס', fr: 'Qui : un cohen, tiré au sort', text: "Un seul cohen entre l'offrir, seul. Il était désigné par un tirage au sort (le « païs »), et c'était un grand honneur : les Sages y voient une source de richesse pour celui à qui il échoit (Yoma 26a).", ref: 'Yoma 2:4 ; Yoma 26a' },
         { id: 'how', he: 'הקטרה', fr: 'Comment : sur la braise', text: "Le cohen met la composition sur les braises de l'autel d'or ; la fumée monte alors dans le Saint (Tamid 6:2-3).", ref: 'Tamid 6' },
         { id: 'smell', he: 'ריח', fr: 'La fumée et l\'odeur', text: "La michna rapporte que l'odeur se sentait loin dans Jérusalem, et jusqu'à Jéricho (Tamid 3:8).", ref: 'Tamid 3:8' }
     ];
@@ -100,7 +100,7 @@
         fr: 'À Yom Kippour',
         steps: [
             "Le grand prêtre prend une pelle de braises de l'autel extérieur et ses deux poignées d'encens très fin, mises dans une louche (Lévitique 16:12).",
-            "Il entre dans le Saint des saints et met l'encens sur les braises, « afin que la nuée de l'encens couvre le propitiatoire » (16:13).",
+            "Il entre dans le Saint des saints et met l'encens sur les braises, « afin que la nuée de l'encens couvre le propitiatoire » (16:13).",
             "Les Sages exigent qu'il mette l'encens sur la braise à l'intérieur, et non dehors comme le soutenaient les sadducéens (Yoma 1:5 ; 19b).",
             "C'est pourquoi les trois maneh en plus sont repilés la veille, très fins, pour les poignées de Yom Kippour (Kéritot 6a)."
         ],
@@ -112,7 +112,7 @@
         { id: 'unity', he: 'חלבנה', fr: "L'unité d'Israël : le 'helbèna", who: 'Kéritot 6b ; Rachi',
             text: "Le galbanum sent mauvais, et pourtant la Torah le met avec les aromates agréables, à poids égal. Les Sages y voient les pécheurs d'Israël : un jeûne où les pécheurs ne sont pas avec nous n'est pas un jeûne (Kéritot 6b). La composition n'est complète qu'avec lui." },
         { id: 'plague', he: 'מגפה', fr: "L'encens qui arrête la plaie", who: 'Nombres 17:11-13 ; Chabbat 89a',
-            text: "Après la révolte de Kora'h, une plaie frappe le peuple : sur l'ordre de Moïse, Aaron prend un encensoir, met l'encens et se tient « entre les morts et les vivants » : la plaie s'arrête. Selon le Talmud (Chabbat 89a), c'est l'ange de la mort lui-même qui a révélé à Moïse que l'encens arrête la plaie. De là la coutume de dire le Pitoum haQétoret comme protection, rapportée aussi par le Zohar." },
+            text: "Après la révolte de Kora'h, une plaie frappe le peuple : sur l'ordre de Moïse, Aaron prend un encensoir, met l'encens et se tient « entre les morts et les vivants » : la plaie s'arrête. Selon le Talmud (Chabbat 89a), c'est l'ange de la mort lui-même qui a révélé à Moïse que l'encens arrête la plaie. De là la coutume de dire le Pitoum haQétoret comme protection, rapportée aussi par le Zohar." },
         { id: 'tie', he: 'קשר', fr: 'Kétoret et kécher (le lien)', who: 'Allusion des maîtres de la Kabbale ; avis',
             text: "Le mot ketoret est proche de kécher, le nœud ou le lien : l'encens unit ce qui monte et ce qui descend. C'est une allusion de la tradition, non une explication du texte." },
         { id: 'smell', he: 'ריח ניחוח', fr: 'Un parfum agréable', who: 'Rambam, Guide des égarés 3:45',

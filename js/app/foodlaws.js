@@ -1,13 +1,13 @@
 // =========================================================================
-// === PUR ET IMPUR : ANIMAUX ET ALIMENTS (écran de l'Atelier, groupe « Bible et tradition ») ===
+// === PUR ET IMPUR : ANIMAUX ET ALIMENTS (écran de l'Atelier, groupe « Bible et tradition ») ===
 // =========================================================================
 // Cinq onglets : (1) les signes de pureté par sorte d'animal ; (2) le tableau des animaux, à filtrer (catégorie, statut, signes, recherche) ; (3) les oiseaux
 // interdits, avec leur verset dans le Lévitique et dans le Deutéronome ; (4) les quatre sauterelles permises, avec une vérification des signes ; (5) les
-// mélanges interdits (kilayim, viande et lait). Mêmes filtres que « Offrandes et sacrifices ». Les données sont dans js/foodLawsData.js, les filtres dans
+// mélanges interdits (kilayim, viande et lait). Mêmes filtres que « Offrandes et sacrifices ». Les données sont dans js/foodLawsData.js, les filtres dans
 // js/foodLawsCore.js (testés), les textes de l'écran sous `tools.food_*` de ui/fr.json. Outil d'étude, pas une décision de halakha. Tout passe par
 // textContent, jamais par du HTML.
 
-// Onglets de la rangée principale, puis les trois de « Aujourd'hui » (une sous-rangée, séparée par des barres, comme la fin d'un niveau).
+// Onglets de la rangée principale, puis les trois de « Aujourd'hui » (une sous-rangée, séparée par des barres, comme la fin d'un niveau).
 const FOOD_TOP_TABS = ['signes', 'animaux', 'oiseaux', 'sauterelles', 'melanges'];
 const FOOD_TODAY_TABS = ['terrestres', 'poissons', 'oiseaux_casher'];
 const FOOD_TABS = FOOD_TOP_TABS.concat(FOOD_TODAY_TABS);
@@ -94,14 +94,14 @@ function foodRender() {
     const inToday = FOOD_TODAY_TABS.indexOf(foodTab) >= 0;
     const tabs = toolEl('tool-food-tabs');
     toolClear(tabs);
-    // « Liste contemporaine » ouvre la sous-rangée (premier choix par défaut) ; elle reste ouverte tant qu'un de ses trois onglets est choisi.
+    // « Liste contemporaine » ouvre la sous-rangée (premier choix par défaut) ; elle reste ouverte tant qu'un de ses trois onglets est choisi.
     toolTabs(tabs, FOOD_TOP_TABS.concat(['today']).map(id => ({ id: id, label: t('tools.food_tab_' + id), btnId: 'tool-food-tab-' + id })),
         inToday ? 'today' : foodTab, id => foodPick(id === 'today' ? FOOD_TODAY_TABS[0] : id));
 
     const todayRow = toolEl('tool-food-today');
     toolClear(todayRow);
     todayRow.classList.toggle('hidden', !inToday);
-    // Lien vers la liste officielle du Consistoire, entre « Liste contemporaine » et ses sous-onglets (ouvert dans un nouvel onglet).
+    // Lien vers la liste officielle du Consistoire, entre « Liste contemporaine » et ses sous-onglets (ouvert dans un nouvel onglet).
     const oldLink = document.getElementById('tool-food-consistoire');
     if (oldLink) oldLink.remove();
     if (inToday) {

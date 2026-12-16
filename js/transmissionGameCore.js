@@ -1,21 +1,21 @@
 // =========================================================================
-// === TORAHAXE — « MAÎTRES ET ÉLÈVES » : LES RÈGLES DU JEU (sans DOM) ===
+// === TORAHAXE — « MAÎTRES ET ÉLÈVES » : LES RÈGLES DU JEU (sans DOM) ===
 // =========================================================================
 // Un jeu de réflexion, sans minuteur, sur la chaîne de transmission (js/transmissionCore.js) : qui a reçu la Torah de qui. Ici, seulement les règles (états
 // purs, sans DOM ni stockage) ; l'écran est dans js/app/transmission-game.js. Testé dans tests/transmissionGameCore.test.js.
 // Dix questions à quatre choix, 100 points par bonne réponse, deux sortes de questions :
-//  - « Qui est le maître de… ? » : un élève, quatre noms, un seul est un de ses maîtres ;
-//  - « L'intrus » : un maître, quatre noms, trois sont ses élèves et un n'en est pas un.
+//  - « Qui est le maître de… ? » : un élève, quatre noms, un seul est un de ses maîtres ;
+//  - « L'intrus » : un maître, quatre noms, trois sont ses élèves et un n'en est pas un.
 //
 // Une seule réponse juste, ou la question n'est pas posée. La carte est incomplète (un maître ou un élève réel peut y manquer), donc une fausse piste n'est
-// jamais prise « parmi ceux qui ne sont pas liés » : elle est prise parmi ceux qui ne PEUVENT PAS l'être, à cause de l'ordre de la transmission
+// jamais prise « parmi ceux qui ne sont pas liés » : elle est prise parmi ceux qui ne PEUVENT PAS l'être, à cause de l'ordre de la transmission
 // (le rang d'un élève est toujours plus bas que celui de ses maîtres) :
-//  - pour « qui est le maître de X ? », les fausses pistes sont des maîtres de rang plus bas que X (donc venus après lui : deux rangs de plus si possible) ;
+//  - pour « qui est le maître de X ? », les fausses pistes sont des maîtres de rang plus bas que X (donc venus après lui : deux rangs de plus si possible) ;
 //  - pour l'intrus, il est de rang égal ou plus haut que le maître (un contemporain ou un ancien ne peut pas être son élève).
-// Les bonnes réponses sont des liens sûrs : jamais un lien discuté (« ? »), ni un lien de famille seul. Une question est posée seulement s'il y a de quoi
+// Les bonnes réponses sont des liens sûrs : jamais un lien discuté (« ? »), ni un lien de famille seul. Une question est posée seulement s'il y a de quoi
 // la poser (trois élèves sûrs pour l'intrus, trois fausses pistes possibles pour le maître).
-// Trois sections, comme les boutons de l'écran de la chaîne : « Pirké Avot » (seulement les maîtres du traité), « Tannaïm » (avec les autres tannaïm de la Michna)
-// ou « Tout » (avec les amoraïm).
+// Trois sections, comme les boutons de l'écran de la chaîne : « Pirké Avot » (seulement les maîtres du traité), « Tannaïm » (avec les autres tannaïm de la Michna)
+// ou « Tout » (avec les amoraïm).
 
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./transmissionCore.js'), require('./quizCore.js'));
@@ -25,7 +25,7 @@
 
     var ROUNDS = Quiz.ROUNDS;
     var CHOICES = Quiz.CHOICES;
-    var MAX_INTRUS = 4;       // questions « intrus » au plus par partie (le reste : « qui est le maître de… ? »)
+    var MAX_INTRUS = 4;       // questions « intrus » au plus par partie (le reste : « qui est le maître de… ? »)
     var SECTIONS = ['avot', 'tannaim', 'all'];
     var SURE_KINDS = { maitre: 1, second: 1, pere: 1, beaupere: 1 };
 
@@ -67,7 +67,7 @@
     // --- Les questions ----------------------------------------------------------------------------------------------------
     function names(list) { return list.map(function (p) { return p.fr; }); }
 
-    // « Qui est le maître de X ? » : une bonne réponse (un maître sûr), trois fausses pistes venues après X.
+    // « Qui est le maître de X ? » : une bonne réponse (un maître sûr), trois fausses pistes venues après X.
     function makeWho(section, student, rng) {
         var masters = T.mastersOf(student.id);
         var sureMasters = masters.filter(function (e) { return sure(e) && inSection(section, T.byId(e.from)); });
@@ -84,7 +84,7 @@
         };
     }
 
-    // « L'intrus » : trois élèves sûrs de X et un maître qui ne peut pas l'être. L'intrus est de préférence de la génération de X ou de la précédente
+    // « L'intrus » : trois élèves sûrs de X et un maître qui ne peut pas l'être. L'intrus est de préférence de la génération de X ou de la précédente
     // (il ne se devine pas à son époque), sinon n'importe quel ancien.
     function makeIntrus(section, master, rng) {
         var students = T.studentsOf(master.id);
@@ -104,7 +104,7 @@
         };
     }
 
-    // Les questions d'une partie : quelques « intrus » (dans la limite de ceux qu'on peut poser), les autres « qui est le maître de… ? », chacun sur un
+    // Les questions d'une partie : quelques « intrus » (dans la limite de ceux qu'on peut poser), les autres « qui est le maître de… ? », chacun sur un
     // sujet différent, dans un ordre mêlé.
     function makeQuestions(section, rng, rounds) {
         var random = rng || Math.random;

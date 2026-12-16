@@ -1,5 +1,5 @@
 // =========================================================================
-// === TORAHAXE — « SUR LA CARTE » : LES RÈGLES DU JEU DE LOCALISATION (pur, sans DOM, testé) ===
+// === TORAHAXE — « SUR LA CARTE » : LES RÈGLES DU JEU DE LOCALISATION (pur, sans DOM, testé) ===
 // =========================================================================
 // On voit un nom (une ville, une montagne, une mer, une tribu) : il faut toucher la carte à l'endroit voulu. Points selon la distance : 100 dans la tolérance de la
 // carte, de moins en moins jusqu'à zéro, comme dans un jeu de géographie ; une tribu ou une mer se touche à l'intérieur de son contour. Cinq lieux par partie,
@@ -7,9 +7,9 @@
 //
 // D'où viennent les lieux :
 //  - Les villes, montagnes et pays (GAZETTEER ci-dessous) sont écrits pour ce jeu avec leurs coordonnées réelles, à quelques kilomètres près. Les positions de l'outil
-//    « Cartes » (js/biblicalMapsCore.js) sont des repères dessinés à la main, parfois à des dizaines de kilomètres de la réalité (Sidon, Beyrouth, Gaza sur la carte des
+//    « Cartes » (js/biblicalMapsCore.js) sont des repères dessinés à la main, parfois à des dizaines de kilomètres de la réalité (Sidon, Beyrouth, Gaza sur la carte des
 //    royaumes) : un jeu qui note à la distance ne peut pas s'en servir. Les noms hébreux et français sont ceux de l'outil quand le lieu y figure.
-//  - Les tribus et les deux mers (Morte et de Galilée) sont les contours de l'outil « Cartes » (tribus : le partage de la terre ; hydrographie), seuls contours que l'application
+//  - Les tribus et les deux mers (Morte et de Galilée) sont les contours de l'outil « Cartes » (tribus : le partage de la terre ; hydrographie), seuls contours que l'application
 //    ait. Ils sont approximatifs, donc la note de la tribu le dit.
 // Seuls des lieux dont l'emplacement est connu sont posés : pas de station du désert à l'emplacement discuté, sauf celles que la tradition situe de façon constante
 // (Ramsès, le Sinaï, Kadèch-Barnéa, Etsion-Guéver). Contenu écrit à la main : à relire par une personne compétente.
@@ -22,7 +22,7 @@
     var ROUNDS = 5;
     var SECTIONS = ['all', 'terre', 'tribus', 'monde'];
 
-    // Les deux cadres : [[ouest, sud], [est, nord]] en degrés. « terre » va de Gaza à Damas et de Béer-Chéva à Sidon ; « monde » de Thèbes à Suse et de Our Kasdim à l'Ararat.
+    // Les deux cadres : [[ouest, sud], [est, nord]] en degrés. « terre » va de Gaza à Damas et de Béer-Chéva à Sidon ; « monde » de Thèbes à Suse et de Our Kasdim à l'Ararat.
     var VIEWS = {
         terre: { id: 'terre', bounds: [[34.1, 30.8], [36.5, 33.8]] },
         monde: { id: 'monde', bounds: [[27.5, 24.5], [50.5, 40.5]] }
@@ -43,15 +43,15 @@
         p('jerusalem', 'Jérusalem', 'ירושלים', [35.2137, 31.7683], 'terre', 'city', '2 Samuel 5:7', 'La ville de David, puis la capitale du royaume de Juda : le Temple y fut bâti.'),
         p('hebron', 'Hébron (Kiriat Arba)', 'חברון', [35.0998, 31.5326], 'terre', 'city', 'Genèse 23:2', 'Abraham y acheta la grotte de Makhpéla pour y enterrer Sara.'),
         p('chekhem', 'Chékhem', 'שכם', [35.2840, 32.2130], 'terre', 'city', 'Genèse 12:6', 'La première halte d’Abraham en Canaan, entre le mont Guerizim et le mont Ebal.'),
-        p('beitel', 'Beit-El', 'בית אל', [35.2217, 31.9400], 'terre', 'city', 'Genèse 28:19', 'Jacob y rêva de l’échelle et nomma le lieu « maison de Dieu ».'),
-        p('beersheva', 'Béer-Chéva', 'באר שבע', [34.7913, 31.2518], 'terre', 'city', 'Genèse 21:31', 'Abraham y creusa un puits et conclut une alliance avec Avimélekh : la limite sud du pays (« de Dan à Béer-Chéva »).'),
+        p('beitel', 'Beit-El', 'בית אל', [35.2217, 31.9400], 'terre', 'city', 'Genèse 28:19', 'Jacob y rêva de l’échelle et nomma le lieu « maison de Dieu ».'),
+        p('beersheva', 'Béer-Chéva', 'באר שבע', [34.7913, 31.2518], 'terre', 'city', 'Genèse 21:31', 'Abraham y creusa un puits et conclut une alliance avec Avimélekh : la limite sud du pays (« de Dan à Béer-Chéva »).'),
         p('bethleem', 'Bethléem', 'בית לחם', [35.2010, 31.7054], 'terre', 'city', 'Genèse 35:19', 'Rachel y fut enterrée ; David y naquit.'),
         p('jericho', 'Jéricho', 'יריחו', [35.4440, 31.8700], 'terre', 'city', 'Josué 6:20', 'La première ville prise par Josué : ses murailles tombèrent.'),
         p('chilo', 'Chilo', 'שילה', [35.2896, 32.0558], 'terre', 'city', 'Josué 18:1', 'Le Tabernacle y resta pendant des siècles, avant le Temple de Jérusalem.'),
         p('gabaon', 'Gabaon', 'גבעון', [35.1850, 31.8490], 'terre', 'city', 'Josué 10:12', 'C’est là que Josué dit au soleil de s’arrêter.'),
         p('hatsor', 'Hatsor', 'חצור', [35.5681, 33.0172], 'terre', 'city', 'Josué 11:10', 'La grande ville du nord de Canaan, brûlée par Josué.'),
         p('meguiddo', 'Meguiddo', 'מגידו', [35.1850, 32.5850], 'terre', 'city', 'Juges 5:19', 'La plaine de Meguiddo : la bataille de Déborah et Barak, et celle où mourut Josias.'),
-        p('dan', 'Dan', 'דן', [35.6520, 33.2480], 'terre', 'city', 'Juges 18:29', 'La ville la plus au nord du pays : « de Dan à Béer-Chéva ».'),
+        p('dan', 'Dan', 'דן', [35.6520, 33.2480], 'terre', 'city', 'Juges 18:29', 'La ville la plus au nord du pays : « de Dan à Béer-Chéva ».'),
         p('achkelon', 'Ashkelon', 'אשקלון', [34.5667, 31.6667], 'terre', 'city', 'Juges 14:19', 'Une des cinq villes des Philistins, sur la côte.'),
         p('gaza', 'Gaza', 'עזה', [34.4667, 31.5167], 'terre', 'city', 'Juges 16:21', 'Là, les Philistins aveuglèrent Sanson et l’enchaînèrent.'),
         p('ashdod', 'Ashdod', 'אשדוד', [34.6500, 31.8044], 'terre', 'city', '1 Samuel 5:1', 'Les Philistins y déposèrent l’Arche, dans le temple de Dagon.'),
@@ -87,27 +87,27 @@
         p('ararat', 'Mont Ararat', 'הרי אררט', [44.2980, 39.7020], 'monde', 'mountain', 'Genèse 8:4', 'Les monts d’Ararat, où l’arche de Noé se posa.')
     ];
 
-    // Les grands fleuves du cadre « monde », en repères pour s'orienter (tracés d'après le cours réel, à quelques dizaines de kilomètres près ; la carte de la terre d'Israël a les siens,
+    // Les grands fleuves du cadre « monde », en repères pour s'orienter (tracés d'après le cours réel, à quelques dizaines de kilomètres près ; la carte de la terre d'Israël a les siens,
     // ceux de js/biblicalMapsCore.js). Chaque fleuve : { id, fr, pts: [[lon, lat], …] de l'amont à l'aval }.
     var RIVERS = {
         monde: [
             { id: 'nil', fr: 'Nil', pts: [[32.90, 24.55], [32.65, 25.70], [32.30, 26.40], [31.15, 27.85], [30.85, 29.00], [31.25, 30.05], [31.20, 30.60], [31.00, 31.45]] },
-            // Le nom de l'Euphrate se pose à gauche du fleuve, celui du Tigre à droite : ils ne se chevauchent pas. « label » est le point d'ancrage du nom, « anchor » son alignement.
+            // Le nom de l'Euphrate se pose à gauche du fleuve, celui du Tigre à droite : ils ne se chevauchent pas. « label » est le point d'ancrage du nom, « anchor » son alignement.
             { id: 'euphrate', fr: 'Euphrate', pts: [[38.00, 36.83], [39.00, 35.95], [40.15, 35.33], [41.90, 34.40], [42.80, 33.64], [43.80, 33.35], [44.40, 32.55], [46.25, 31.05], [47.80, 30.50]], label: [43.7, 32.2], anchor: 'end' },
             { id: 'tigre', fr: 'Tigre', pts: [[40.20, 37.90], [42.20, 37.30], [43.13, 36.34], [43.87, 34.20], [44.40, 33.30], [45.80, 32.50], [47.15, 31.85], [47.40, 31.00]], label: [46.0, 34.0], anchor: 'start' }
         ]
     };
 
-    // Les tribus et les mers : les contours de l'outil « Cartes ».
+    // Les tribus et les mers : les contours de l'outil « Cartes ».
     var TRIBES = [
         ['juda', 'Tribu de Juda', 'יהודה'], ['benjamin', 'Tribu de Benjamin', 'בנימין'], ['ephraim', 'Tribu d’Éphraïm', 'אפרים'], ['manasse-o', 'Tribu de Manassé (à l’ouest du Jourdain)', 'מנשה'],
         ['issakhar', 'Tribu d’Issakhar', 'יששכר'], ['zabulon', 'Tribu de Zabulon', 'זבולון'], ['asher', 'Tribu d’Acher', 'אשר'], ['naphtali', 'Tribu de Naphtali', 'נפתלי'],
         ['dan', 'Tribu de Dan (sur la côte)', 'דן'], ['ruben', 'Tribu de Ruben', 'ראובן'], ['gad', 'Tribu de Gad', 'גד'], ['manasse-e', 'Tribu de Manassé (à l’est du Jourdain)', 'מנשה']
     ];
-    var TRIBES_NOTE = 'Les contours de la carte « Le partage de la terre d’Israël » sont approximatifs : ils indiquent la région, pas une frontière exacte.';
+    var TRIBES_NOTE = 'Les contours de la carte « Le partage de la terre d’Israël » sont approximatifs : ils indiquent la région, pas une frontière exacte.';
     var LAKES = [['mer-morte', 'Mer Morte (mer du Sel)', 'ים המלח', 'Genèse 14:3', 'Le point le plus bas de la terre, au bout du Jourdain.'], ['tiberiade', 'Mer de Galilée (Kinnéret)', 'ים כנרת', 'Nombres 34:11', 'Le lac d’où descend le Jourdain, au nord-est du pays.']];
 
-    // Les questions « contour » : les tribus et les mers, avec leur anneau [[lon, lat], …].
+    // Les questions « contour » : les tribus et les mers, avec leur anneau [[lon, lat], …].
     function zones() {
         var out = [];
         var tribus = Maps.mapById('tribus');
@@ -160,7 +160,7 @@
     }
 
     // Les lieux d'une vue, pour les repères : { id, fr, kind, c } pour un point (ville, montagne), { id, fr, kind, ring } pour un contour (tribu, mer).
-    // Dans la vue « terre », les villes, montagnes, tribus et mers ; dans la vue « monde », les villes et montagnes du reste du monde biblique.
+    // Dans la vue « terre », les villes, montagnes, tribus et mers ; dans la vue « monde », les villes et montagnes du reste du monde biblique.
     function places(view) {
         var out = GAZETTEER.filter(function (g) { return g.view === view; }).map(function (g) { return { id: g.id, fr: g.fr, kind: g.kind, c: g.c }; });
         if (view === 'terre') out = out.concat(zones().filter(function (z) { return z.view === 'terre'; }).map(function (z) { return { id: z.id, fr: z.fr, kind: z.kind, ring: z.ring }; }));
@@ -197,7 +197,7 @@
         return GAZETTEER.concat(zs);
     }
 
-    // `rounds` lieux. Dans « tous » : deux de la terre d'Israël, deux tribus ou mers, un du reste du monde biblique, dans un ordre mêlé.
+    // `rounds` lieux. Dans « tous » : deux de la terre d'Israël, deux tribus ou mers, un du reste du monde biblique, dans un ordre mêlé.
     function pick(section, rng, rounds) {
         var random = rng || Math.random;
         if (section !== 'all') return Quiz.shuffle(items(section), random).slice(0, rounds).map(makeQuestion);

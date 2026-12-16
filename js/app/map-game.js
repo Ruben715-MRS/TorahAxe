@@ -1,9 +1,9 @@
 // =========================================================================
-// === « SUR LA CARTE » : LE JEU DE LOCALISATION (onglet « Jouer ») ===
+// === « SUR LA CARTE » : LE JEU DE LOCALISATION (onglet « Jouer ») ===
 // =========================================================================
 // Les règles, les lieux et le calcul des points sont dans js/mapGameCore.js (pur, testé). Ici : le dessin de la carte en SVG (les terres de data/levant-land.json, les mers
 // et le Jourdain de js/biblicalMapsCore.js, sans MapLibre : un dessin fixe, léger, qu'on peut toucher), le point touché, la correction (le bon endroit, la ligne, la distance)
-// et la fiche. On touche pour poser un repère, on le déplace en touchant ailleurs, puis « Valider ». Tout ce qui vient des données passe par textContent.
+// et la fiche. On touche pour poser un repère, on le déplace en touchant ailleurs, puis « Valider ». Tout ce qui vient des données passe par textContent.
 
 let mapgame = null;
 let mapgameReturn = 'screen-main';
@@ -12,7 +12,7 @@ let mapgameLand = null;          // les terres (GeoJSON), une fois chargées
 let mapgameLoading = false;
 let mapgameProj = null;          // la projection de la carte affichée
 let mapgameTouched = null;       // le point touché [lon, lat], avant validation
-let mapgameHints = false;        // le réglage « Repères » : les points et contours de la carte sont dessinés, et un toucher les illumine
+let mapgameHints = false;        // le réglage « Repères » : les points et contours de la carte sont dessinés, et un toucher les illumine
 let mapgameDrawn = [];           // les lieux dessinés comme repères sur la carte affichée (MapGameCore.places)
 
 const MAPGAME_PREFS_KEY = 'torahaxe_mapgame_prefs_v1';
@@ -47,7 +47,7 @@ function mapgameSetSection(section) {
     mapgameSetup();
 }
 
-// La case « Repères » : à l'écran de préparation, elle se mémorise et s'applique à la partie suivante.
+// La case « Repères » : à l'écran de préparation, elle se mémorise et s'applique à la partie suivante.
 function mapgameToggleHints() {
     mapgameHints = document.getElementById('mapgame-hints').checked;
     mapgameSavePrefs();
@@ -90,12 +90,12 @@ function svgEl(tag, attrs) {
     return el;
 }
 
-// Le chemin d'un anneau [[lon, lat], …] : « M x y L x y … Z ».
+// Le chemin d'un anneau [[lon, lat], …] : « M x y L x y … Z ».
 function mapgameRingPath(ring, proj) {
     return 'M' + ring.map(c => proj.toXY(c[0], c[1]).map(v => v.toFixed(1)).join(' ')).join('L') + 'Z';
 }
 
-// Les terres qui touchent le cadre (un anneau tout entier hors du cadre n'est pas dessiné). Le remplissage « evenodd » laisse les mers intérieures vides.
+// Les terres qui touchent le cadre (un anneau tout entier hors du cadre n'est pas dessiné). Le remplissage « evenodd » laisse les mers intérieures vides.
 function mapgameLandPath(geo, proj, bounds) {
     const [w, s] = bounds[0], [e, n] = bounds[1];
     let d = '';
@@ -119,12 +119,12 @@ function mapgameDraw(q) {
     const svg = svgEl('svg', { viewBox: '0 0 ' + MAPGAME_WIDTH + ' ' + proj.height.toFixed(1), role: 'img', 'aria-label': t('mapgame.map_aria') });
     svg.appendChild(svgEl('rect', { x: 0, y: 0, width: MAPGAME_WIDTH, height: proj.height.toFixed(1), class: 'mapgame-sea' }));
     svg.appendChild(svgEl('path', { d: mapgameLandPath(mapgameLand, proj, q.bounds), class: 'mapgame-land' }));
-    // La mer Morte, la mer de Galilée et le Jourdain, dessinés de l'outil « Cartes », sur la vue de la terre d'Israël.
+    // La mer Morte, la mer de Galilée et le Jourdain, dessinés de l'outil « Cartes », sur la vue de la terre d'Israël.
     if (q.view === 'terre') {
         BiblicalMapsCore.HYDRO.lakes.forEach(l => svg.appendChild(svgEl('path', { d: mapgameRingPath(l.ring, proj), class: 'mapgame-water' })));
         BiblicalMapsCore.HYDRO.rivers.forEach(r => svg.appendChild(svgEl('path', { d: 'M' + r.pts.map(c => proj.toXY(c[0], c[1]).map(v => v.toFixed(1)).join(' ')).join('L'), class: 'mapgame-river' })));
     }
-    // Les grands fleuves du cadre « monde » (Nil, Euphrate, Tigre) et leur nom, pour s'orienter.
+    // Les grands fleuves du cadre « monde » (Nil, Euphrate, Tigre) et leur nom, pour s'orienter.
     ((MapGameCore.RIVERS || {})[q.view] || []).forEach(r => {
         svg.appendChild(svgEl('path', { d: 'M' + r.pts.map(c => proj.toXY(c[0], c[1]).map(v => v.toFixed(1)).join(' ')).join('L'), class: 'mapgame-river' }));
         // Le nom est posé sur son point d'ancrage (quand le fleuve en a un), sinon à côté du milieu du tracé.
@@ -191,7 +191,7 @@ function mapgameTouch(ev, svg) {
     const x = (ev.clientX - rect.left) * (MAPGAME_WIDTH / rect.width);
     const y = (ev.clientY - rect.top) * (MAPGAME_WIDTH / rect.width);
     const lonlat = mapgameProj.toLonLat(x, y);
-    // Avec les repères, le toucher s'accroche au point ou au contour touché : il s'illumine, et « Valider » le compte.
+    // Avec les repères, le toucher s'accroche au point ou au contour touché : il s'illumine, et « Valider » le compte.
     const hit = mapgameHints ? mapgameHitPlace(x, y, lonlat) : null;
     mapgameTouched = hit ? hit.at : lonlat;
     mapgameHighlight(svg, hit ? hit.place.id : null);

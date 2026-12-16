@@ -12,7 +12,7 @@
 //  - 'consonants'  : lettres seules ; le maqaf, le paseq, le sof pasuk et le nun hafukha sont gardés.
 //
 // Contrat : `decode` rend exactement les blocs de la source tikkun.io (texte, versets, aliyot,
-// petuchot). Une petucha reçoit de nouveau son marqueur « #(פ) » en fin de bloc, comme dans la source.
+// petuchot). Une petucha reçoit de nouveau son marqueur « #(פ) » en fin de bloc, comme dans la source.
 
 (function (root, factory) {
     if (typeof module === 'object' && typeof module.exports === 'object') module.exports = factory(require('./sedraCore.js'));
@@ -22,7 +22,7 @@
 
     var DEFAULT_URL = 'data/torah/torah.json';
     var FORMAT_VERSIONS = [1, 2];
-    // Séparateurs du champ « t » (voir scripts/build_torah.js) : absents du texte hébreu.
+    // Séparateurs du champ « t » (voir scripts/build_torah.js) : absents du texte hébreu.
     var BLOCK_SEP = '\n';
     var LINE_SEP = '\u000b';
     var SEG_SEP = '\t';
@@ -42,10 +42,10 @@
         if (mode === 'consonants') {
             return text.replace(MARKS, function (c) { return KEEP_IN_CONSONANTS[c] ? c : ''; });
         }
-        throw new Error('Torah : mode inconnu « ' + mode + ' »');
+        throw new Error('Torah : mode inconnu « ' + mode + ' »');
     }
 
-    // Un texte hébreu pour l'écriture Rachi (police « Rashi », js/app/tanakh.js) : la police pose les voyelles, le daguesh et les points du chin et du sin, pas les accents (te'amim) ni
+    // Un texte hébreu pour l'écriture Rachi (police « Rashi », js/app/tanakh.js) : la police pose les voyelles, le daguesh et les points du chin et du sin, pas les accents (te'amim) ni
     // le meteg, le rafé et les points de lecture : ils sont retirés, sinon ils s'afficheraient dans une autre police, mal placés. Les voyelles restent (`vowels`) ou sont retirées aussi
     // (`consonants` : on garde le maqaf, le sof pasouk, le paseq).
     var RASHI_UNSUPPORTED = /[\u0591-\u05AF\u05BD\u05BF\u05C4\u05C5\u05C6]/g;
@@ -91,17 +91,17 @@
         return blocks;
     }
 
-    // Ketiv / qere : dans la source, « mot écrit#[lecture] » (33 cas). Le qere est ce qu'on lit,
+    // Ketiv / qere : dans la source, « mot écrit#[lecture] » (33 cas). Le qere est ce qu'on lit,
     // le ketiv ce qui est écrit. Le crochet remplace le mot qui le précède dans le même segment.
     var KETIV_QERE = /\S*#\[([^\]]*)\]/g;
     function applyReading(text, reading) {
         if (reading === 'ketiv') return text.replace(/(\S*)#\[[^\]]*\]/g, '$1');
         if (reading === undefined || reading === 'qere') return text.replace(KETIV_QERE, '$1');
-        throw new Error('Torah : lecture inconnue « ' + reading + ' »');
+        throw new Error('Torah : lecture inconnue « ' + reading + ' »');
     }
 
-    // Marques de la source qui ne sont pas du texte : le nun hafukha s'écrit « (׆) » ou « #(׆) »
-    // (on garde le caractère), et un « # » isolé précède certains mots (on le retire).
+    // Marques de la source qui ne sont pas du texte : le nun hafukha s'écrit « (׆) » ou « #(׆) »
+    // (on garde le caractère), et un « # » isolé précède certains mots (on le retire).
     function cleanMarks(text) {
         return text.replace(/#?\(׆\)/g, '׆').replace(/#/g, '');
     }
@@ -143,7 +143,7 @@
         return chapters;
     }
 
-    // Index verset → bloc : « livre:chapitre:verset » → index du bloc où le verset commence.
+    // Index verset → bloc : « livre:chapitre:verset » → index du bloc où le verset commence.
     function verseBlockIndex(blocks) {
         var map = {};
         blocks.forEach(function (block, i) {
@@ -175,9 +175,9 @@
     // --- Rendu façon tikkun.io (akivajgordon/tikkun.io, MIT : src/text-filter.ts, src/hebrew-numeral.ts,
     //     src/display-range.ts, src/view-model/aliyah-labeller.ts) ---------------------------------------------------
 
-    var NUN = '׆'; // nun hafukha, « ׆ »
+    var NUN = '׆'; // nun hafukha, « ׆ »
 
-    // Vue « ketiv » (annotations activées) : le qere est entre accolades (surligné), le ketiv est retiré.
+    // Vue « ketiv » (annotations activées) : le qere est entre accolades (surligné), le ketiv est retiré.
     function ketivText(text) {
         var t = text.replace('#(פ)', '')
             .replace('(' + NUN + ')#', NUN + ' ')
@@ -191,7 +191,7 @@
         return t.replace(/\[/g, '{').replace(/\]/g, '}');
     }
 
-    // Vue « sans voyelles » (annotations désactivées) : les consonnes du ketiv seul.
+    // Vue « sans voyelles » (annotations désactivées) : les consonnes du ketiv seul.
     function kriText(text) {
         return text.replace('#(פ)', '')
             .replace('(' + NUN + ')#', NUN + ' ')
@@ -216,7 +216,7 @@
         return '';
     }
 
-    // Étiquette de versets d'une ligne : « א:א » pour un premier verset (chapitre et verset), « כא-כב » pour une plage.
+    // Étiquette de versets d'une ligne : « א:א » pour un premier verset (chapitre et verset), « כא-כב » pour une plage.
     function versesRangeLabel(verses) {
         if (!verses.length) return '';
         var labels = verses.map(function (v) {
@@ -242,7 +242,7 @@
 
     // Étiquettes d'aliyot par bloc, pour la paracha des blocs [start, end). Renvoie { indexDeBloc: [étiquettes] }.
     // Une aliyah commence au premier verset de son bloc ; elle finit au verset qui précède la suivante.
-    // Une étiquette « סוף … » suit la fin d'une aliyah, comme dans tikkun.io (aliyah-labeller.ts).
+    // Une étiquette « סוף … » suit la fin d'une aliyah, comme dans tikkun.io (aliyah-labeller.ts).
     function aliyahLabels(blocks, start, end, parashaHe) {
         var verses = [];
         var position = {};

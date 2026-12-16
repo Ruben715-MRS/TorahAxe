@@ -1,10 +1,10 @@
 // =========================================================================
-// === PÉRIODES ET USAGES (écran de l'onglet Explorer, « Lois et pratique ») ===
+// === PÉRIODES ET USAGES (écran de l'onglet Explorer, « Lois et pratique ») ===
 // =========================================================================
 // Ce qui est interdit, permis ou obligatoire à certains moments de l'année (le Omer, les Trois Semaines, Yom Kippour), selon le rite du profil (Réglages) et,
 // pour quelques règles, selon qu'on est un homme ou une femme. Deux vues : la liste des périodes (celle qui est en cours d'abord), puis le détail d'une période
 // (sous-périodes, filtre par statut, règles groupées par rubrique, usage des autres rites). Les données sont dans js/periodsData.js, les calculs dans
-// js/periodsCore.js (testés), les textes de l'écran sous `tools.per_*` de ui/fr.json. Le champ « à faire relire » des données n'est jamais affiché.
+// js/periodsCore.js (testés), les textes de l'écran sous `tools.per_*` de ui/fr.json. Le champ « à faire relire » des données n'est jamais affiché.
 // Outil d'étude, pas une décision de halakha. Tout passe par textContent, jamais par du HTML.
 
 const perState = { id: null, phase: null, filter: 'all', direct: false };
@@ -55,7 +55,7 @@ function perRangeText(range) {
     return t('tools.per_dates', { start: perDateText(range.start), end: perDateText(range.end) });
 }
 
-// Le nom de l'occurrence quand une période en regroupe plusieurs : « Jeûne du 10 Tévet », « Roch 'Hodech Kislev ». Sinon vide.
+// Le nom de l'occurrence quand une période en regroupe plusieurs : « Jeûne du 10 Tévet », « Roch 'Hodech Kislev ». Sinon vide.
 function perOccName(range) {
     const p = PeriodsCore.periodById(range.id);
     if (range.feast && p && p.feasts && p.feasts.length > 1) return t('tools.hcal_f_' + range.feast + '_name');
@@ -76,7 +76,7 @@ function toolPeriodsInit() {
     perRender();
 }
 
-// Ouvre une période (depuis la carte de l'écran Aujourd'hui) ; « retour » revient alors à l'écran d'où l'on vient.
+// Ouvre une période (depuis la carte de l'écran Aujourd'hui) ; « retour » revient alors à l'écran d'où l'on vient.
 function openPeriod(id, from) {
     openTool('periods', from);
     perState.direct = true;

@@ -1,9 +1,9 @@
 // =========================================================================
-// === TSARAAT (écran de l'Atelier, groupe « Bible et tradition ») ===
+// === TSARAAT (écran de l'Atelier, groupe « Bible et tradition ») ===
 // =========================================================================
 // Cinq onglets : (1) le parcours, étape par étape : on choisit un support (peau, calvitie, inflammation, nétek, vêtements, maisons), le cohen examine,
 // on dit ce qu'il voit, et l'écran mène à la circonstance suivante jusqu'au verdict, avec une frise des jours (0, 7, 14, 21) et le chemin déjà fait ;
-// (2) les couleurs des plaies ; (3) « Et ensuite ? », la purification du métsora et celle de la maison ; (4) « Cohen », un cas tiré au sort dont on
+// (2) les couleurs des plaies ; (3) « Et ensuite ? », la purification du métsora et celle de la maison ; (4) « Cohen », un cas tiré au sort dont on
 // trouve la suite ; (5) un petit lexique.
 // Les données sont dans js/tsaraatData.js, les calculs dans js/tsaraatCore.js (testés), les textes de l'écran sous `tools.tsaraat_*` de ui/fr.json.
 // Outil d'étude du Lévitique 13-14, pas une décision halakhique. Tout passe par textContent, jamais par du HTML.
@@ -135,7 +135,7 @@ function tsaTrail(support, steps) {
     return ol;
 }
 
-// Où mène la fin du parcours ? Vers « Et ensuite ? » pour une personne déclarée métsora, ou pour la maison déclarée pure (le rite des oiseaux).
+// Où mène la fin du parcours ? Vers « Et ensuite ? » pour une personne déclarée métsora, ou pour la maison déclarée pure (le rite des oiseaux).
 function tsaAfterLink(support, leafId, leaf) {
     const person = ['peau', 'calvitie', 'inflammation', 'netek'].indexOf(support.id) >= 0;
     if (person && leaf.verdict === 'metsora') return 'tools.tsaraat_next_person';

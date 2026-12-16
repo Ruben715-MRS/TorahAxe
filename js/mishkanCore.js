@@ -58,7 +58,7 @@
         ark: [2.5, 1.5, 1.5], table: [2, 1, 1.5], goldAltar: [1, 1, 2], altar: [5, 5, 3], menorah: [3]
     };
     // Les douze pierres du pectoral, rangée par rangée (Exode 28:17-20) : le nom hébreu et sa transcription. L'identification des pierres est discutée.
-    // La tribu de chaque pierre : le texte dit seulement « chacune selon son nom » (28:21) ; l'attribution est celle de la tradition (Midrash,
+    // La tribu de chaque pierre : le texte dit seulement « chacune selon son nom » (28:21) ; l'attribution est celle de la tradition (Midrash,
     // Bamidbar Rabba 2:7), dans l'ordre de naissance des fils de Jacob (Lévi compris, Joseph pour une seule tribu). Noms français comme dans la généalogie.
     var HOSHEN_STONES = [
         [{ he: 'אדם', fr: 'Odem', color: '#E0115F', hint: 'rouge rubis', tribe: { fr: 'Ruben', he: 'ראובן' } },
@@ -113,7 +113,7 @@
         ark: { he: 'ארון', fr: "L'arche de l'alliance", ref: 'Exode 25:10-22 ; 37:1-9',
             dims: '2,5 × 1,5 × 1,5 coudées',
             text: "Un coffre de bois d'acacia (chittim) plaqué d'or dedans et dehors, avec une couronne d'or. Quatre anneaux d'or et deux barres de bois plaquées d'or, qui n'en sortent jamais (25:15). Elle contient les Tables de l'alliance (25:16). Son couvercle (kapporet) est d'or pur, surmonté de deux kerouvim d'or battu, ailes déployées, face à face. C'est la première pièce que Betsalel fabrique (37:1).",
-            facts: ['Couvercle (kapporet) : 2,5 × 1,5 coudées, or pur', 'Deux kerouvim, d\'une seule pièce avec le couvercle (25:18-19)', 'Quatre anneaux et deux barres : « elles ne s\'en écarteront pas »'] },
+            facts: ['Couvercle (kapporet) : 2,5 × 1,5 coudées, or pur', 'Deux kerouvim, d\'une seule pièce avec le couvercle (25:18-19)', 'Quatre anneaux et deux barres : « elles ne s\'en écarteront pas »'] },
         table: { he: 'שלחן', fr: 'La table', ref: 'Exode 25:23-30 ; Lévitique 24:5-9',
             dims: '2 × 1 × 1,5 coudées',
             text: "Table de bois d'acacia plaquée d'or, avec une couronne d'or et un encadrement d'une palme tout autour. Elle porte le pain de proposition (lehem hapanim) : douze gâteaux en deux rangées de six, renouvelés chaque chabbat. Elle se tient au nord du Saint (26:35).",
@@ -125,14 +125,14 @@
         goldAltar: { he: 'מזבח הקטרת', fr: "L'autel d'or (de l'encens)", ref: 'Exode 30:1-10 ; 37:25-28',
             dims: '1 × 1 × 2 coudées',
             text: "Petit autel carré de bois d'acacia plaqué d'or, avec des cornes d'une pièce, une bordure d'or, des anneaux et des barres. On y brûle l'encens (ketoret) chaque matin et chaque soir, en préparant les lampes. Il se tient devant la parokhet (30:6). Une fois par an, à Yom Kippour, on y met du sang (30:10).",
-            facts: ['Aucun sacrifice d\'animal ni d\'offrande de farine dessus (30:9)', 'Encens : matin et soir (30:7-8)', 'Voir l\'onglet « Kétoret » pour la composition de l\'encens'] },
+            facts: ['Aucun sacrifice d\'animal ni d\'offrande de farine dessus (30:9)', 'Encens : matin et soir (30:7-8)', 'Voir l\'onglet « Kétoret » pour la composition de l\'encens'] },
         altar: { he: 'מזבח העולה', fr: "L'autel de cuivre (des holocaustes)", ref: 'Exode 27:1-8 ; 38:1-7',
             dims: '5 × 5 × 3 coudées',
-            text: "L'autel du plein air, devant l'entrée du Tabernacle : un coffre creux de planches d'acacia (27:8) plaqué de cuivre, carré, avec des cornes aux quatre angles faites d'une pièce avec lui (27:2). À mi-hauteur : un contour (karkov) et une grille de cuivre en réseau (mikhbar) ; quatre anneaux et deux barres. On y offre les sacrifices (korbanot). Pas de marches : « tu ne monteras pas par des degrés à mon autel » (Exode 20:23), donc une rampe.",
-            facts: ['Ses ustensiles : pots (cendres), pelles, vases (sang), fourches, encensoirs (27:3)', 'Le feu y brûle sans cesse (Lévitique 6:5-6)', 'Voir « Offrandes et sacrifices »'] },
+            text: "L'autel du plein air, devant l'entrée du Tabernacle : un coffre creux de planches d'acacia (27:8) plaqué de cuivre, carré, avec des cornes aux quatre angles faites d'une pièce avec lui (27:2). À mi-hauteur : un contour (karkov) et une grille de cuivre en réseau (mikhbar) ; quatre anneaux et deux barres. On y offre les sacrifices (korbanot). Pas de marches : « tu ne monteras pas par des degrés à mon autel » (Exode 20:23), donc une rampe.",
+            facts: ['Ses ustensiles : pots (cendres), pelles, vases (sang), fourches, encensoirs (27:3)', 'Le feu y brûle sans cesse (Lévitique 6:5-6)', 'Voir « Offrandes et sacrifices »'] },
         laver: { he: 'כיור', fr: 'La cuve', ref: 'Exode 30:17-21 ; 38:8',
             dims: 'Mesures non données par le texte',
-            text: "Une cuve de cuivre sur un support de cuivre, faite des miroirs des femmes qui servaient à l'entrée de la Tente d'assignation (38:8). Elle se trouve entre la Tente et l'autel, remplie d'eau : Aaron et ses fils s'y lavent les mains et les pieds avant d'entrer ou d'approcher de l'autel, « afin de ne pas mourir » (30:20). Les Sages la placent un peu au sud de l'axe." },
+            text: "Une cuve de cuivre sur un support de cuivre, faite des miroirs des femmes qui servaient à l'entrée de la Tente d'assignation (38:8). Elle se trouve entre la Tente et l'autel, remplie d'eau : Aaron et ses fils s'y lavent les mains et les pieds avant d'entrer ou d'approcher de l'autel, « afin de ne pas mourir » (30:20). Les Sages la placent un peu au sud de l'axe." },
         ramp: { he: 'כבש', fr: "La rampe", ref: 'Exode 20:23 ; Zevachim 62a',
             dims: 'Mesures non données par le texte',
             text: "Le texte interdit les marches vers l'autel (Exode 20:23), pour ne pas découvrir la nudité des prêtres. Les Sages en déduisent une rampe de terre ou de pierre, placée du côté sud de l'autel (Zevachim 62a)." },
@@ -144,7 +144,7 @@
             text: "À l'entrée de la Tente : un rideau de bleu, pourpre, écarlate et lin retors, brodé, suspendu à cinq piliers d'acacia plaqués d'or, à crochets d'or, sur cinq socles de cuivre." }
     };
 
-    // L'ordre des fiches de l'onglet « Ustensiles » : de l'intérieur vers l'extérieur.
+    // L'ordre des fiches de l'onglet « Ustensiles » : de l'intérieur vers l'extérieur.
     var UTENSIL_ORDER = ['ark', 'table', 'menorah', 'goldAltar', 'altar', 'laver'];
 
     // --- La structure -------------------------------------------------------------------------------------------------------
@@ -182,17 +182,17 @@
         { id: 'avnet', who: 'all', he: 'אבנט', fr: 'La ceinture', ref: 'Exode 28:39-40 ; 39:29', material: 'bleu, pourpre, écarlate et lin retors',
             text: "Une longue ceinture brodée, de bleu, de pourpre, d'écarlate et de lin retors, nouée à la taille sur la tunique.", hidden: false },
         { id: 'migbaat', who: 'all', he: 'מגבעת', highHe: 'מצנפת', highFr: 'Le turban du grand prêtre (mitsnefet)', fr: 'Le turban', ref: 'Exode 28:40 ; 39:28', material: 'lin',
-            text: "Le prêtre ordinaire porte un turban de lin (migba'at), « signe d'honneur et de dignité ». Celui du grand prêtre s'appelle mitsnefet (28:4, 39) : même rôle, autre nom. C'est sur lui que se fixe la plaque d'or.", hidden: false },
+            text: "Le prêtre ordinaire porte un turban de lin (migba'at), « signe d'honneur et de dignité ». Celui du grand prêtre s'appelle mitsnefet (28:4, 39) : même rôle, autre nom. C'est sur lui que se fixe la plaque d'or.", hidden: false },
         { id: 'michnasayim', who: 'all', he: 'מכנסים', fr: 'Le caleçon', ref: 'Exode 28:42 ; 39:28', material: 'lin',
-            text: "Un caleçon de lin « pour couvrir la nudité de la chair, depuis les reins jusqu'aux cuisses ». Il est porté sous la tunique et jamais vu.", hidden: true },
+            text: "Un caleçon de lin « pour couvrir la nudité de la chair, depuis les reins jusqu'aux cuisses ». Il est porté sous la tunique et jamais vu.", hidden: true },
         { id: 'hoshen', who: 'high', he: 'חשן', fr: "Le pectoral ('hochen)", ref: 'Exode 28:15-30 ; 39:8-21', material: 'or, bleu, pourpre, écarlate et lin retors',
-            text: "Le « pectoral de jugement » : une pièce carrée, pliée en deux, d'un empan de côté (une demi-coudée), portant douze pierres en quatre rangées de trois, chacune gravée du nom d'une tribu (28:16-21). On y joint les ourim et les toummim (28:30). Il se suspend aux épaulettes par des chaînettes d'or et des anneaux.", hidden: false },
+            text: "Le « pectoral de jugement » : une pièce carrée, pliée en deux, d'un empan de côté (une demi-coudée), portant douze pierres en quatre rangées de trois, chacune gravée du nom d'une tribu (28:16-21). On y joint les ourim et les toummim (28:30). Il se suspend aux épaulettes par des chaînettes d'or et des anneaux.", hidden: false },
         { id: 'efod', who: 'high', he: 'אפוד', fr: "L'éphod", ref: 'Exode 28:6-14 ; 39:2-7', material: 'or, bleu, pourpre, écarlate et lin retors',
             text: "Un vêtement brodé, retenu par deux épaulettes. Sur chacune, une pierre de choham porte six noms de tribus, selon l'ordre de leur naissance (28:9-12). Il est serré par une ceinture tissée dans la même étoffe, le 'hechev (28:8).", hidden: false },
         { id: 'meil', who: 'high', he: 'מעיל', fr: 'La robe', ref: 'Exode 28:31-35 ; 39:22-26', material: 'bleu (techelet) uniquement',
-            text: "Une robe entièrement bleue, portée sous l'éphod. À son bord inférieur : une clochette d'or, puis une grenade de bleu, de pourpre et d'écarlate, en alternance, tout autour (28:33-34). Le son des clochettes s'entend quand il entre dans le sanctuaire et quand il en sort, « et qu'il ne meure point » (28:35).", hidden: false },
+            text: "Une robe entièrement bleue, portée sous l'éphod. À son bord inférieur : une clochette d'or, puis une grenade de bleu, de pourpre et d'écarlate, en alternance, tout autour (28:33-34). Le son des clochettes s'entend quand il entre dans le sanctuaire et quand il en sort, « et qu'il ne meure point » (28:35).", hidden: false },
         { id: 'tsits', who: 'high', he: 'ציץ', fr: 'La plaque frontale (tsits)', ref: 'Exode 28:36-38 ; 39:30-31', material: 'or pur',
-            text: "Une plaque d'or pur gravée « Consacré à l'Éternel » (Kodesh LaHashem), fixée par un ruban de bleu à l'avant du turban, sur le front d'Aaron (28:36-38).", hidden: false }
+            text: "Une plaque d'or pur gravée « Consacré à l'Éternel » (Kodesh LaHashem), fixée par un ruban de bleu à l'avant du turban, sur le front d'Aaron (28:36-38).", hidden: false }
     ];
     // Les quatre vêtements de lin blanc de Yom Kippour (Lévitique 16:4) : la tunique, le caleçon, la ceinture, le turban, tous en lin blanc.
     var YOM_KIPPUR_GARMENTS = ['ketonet', 'michnasayim', 'avnet', 'migbaat'];
@@ -219,7 +219,7 @@
         { id: 'inside',
             mishkan: "L'arche, la table, la ménorah, l'autel d'or ; dans la cour, l'autel de cuivre et la cuve",
             first: "L'arche ; dix ménorot et dix cuves ; la Mer de bronze (10 coudées de diamètre) ; les colonnes de cuivre Yakhin et Boaz (1 Rois 7:15-39, 49)",
-            second: "Pas d'arche : « cinq choses manquaient » (Yoma 21b). Dans le Saint des saints, la pierre dite even chetiya (Yoma 53b)",
+            second: "Pas d'arche : « cinq choses manquaient » (Yoma 21b). Dans le Saint des saints, la pierre dite even chetiya (Yoma 53b)",
             herod: "Le même service que le second Temple, dans un édifice agrandi et orné" },
         { id: 'duration',
             mishkan: "Dans le désert, puis à Guilgal, Silo, Nov et Gabaon, jusqu'au Temple de Salomon (1 Rois 8:4)",
@@ -239,16 +239,16 @@
     // --- Les vêtements vus de près -------------------------------------------------------------------------------------------
     // Les vêtements dont on peut afficher un détail agrandi quand on les choisit (le pectoral, la plaque d'or, la robe, l'éphod, la tunique).
     var ZOOM_GARMENTS = ['hoshen', 'tsits', 'meil', 'efod', 'ketonet'];
-    // La plaque d'or (Exode 28:36) : le texte écrit « קדש ליהוה » (sans vav : « Consacré à l'Éternel ») ; le Rambam la décrit en deux lignes, le Nom en haut et
-    // « קדש ל » en dessous (Klei HaMikdash 9:1) ; les Sages la veulent large de deux doigts et posée sur le front, d'une oreille à l'autre (Chabbat 63b).
+    // La plaque d'or (Exode 28:36) : le texte écrit « קדש ליהוה » (sans vav : « Consacré à l'Éternel ») ; le Rambam la décrit en deux lignes, le Nom en haut et
+    // « קדש ל » en dessous (Klei HaMikdash 9:1) ; les Sages la veulent large de deux doigts et posée sur le front, d'une oreille à l'autre (Chabbat 63b).
     var TSITS = { torah: 'קדש ליהוה', lines: ['יהוה', 'קדש ל'], fingers: 2,
         // Les deux dispositions du Talmud (Soucca 5a ; Chabbat 63b) : sur deux lignes, le Nom en haut (les Sages, le Rambam), ou sur une seule ligne
         // (le témoignage de Rabbi Éliézer fils de Rabbi Yossi, qui l'a vu à Rome).
         views: ['two', 'one'], oneLine: ['קדש ליהוה'],
         texts: {
-            intro: "L'ordre et la disposition des mots « קדש ליהוה » (Kodesh La-Hashem, « Consacré à l'Éternel ») font l'objet d'une discussion célèbre du Talmud (Soucca 5a ; voir aussi Chabbat 63b). Les mots se lisent toujours dans le même sens, « Kodesh » puis « La-Hashem » : c'est leur disposition graphique sur la lame d'or qui varie, selon deux traditions.",
-            two: { title: "Sur deux lignes (l'avis des Sages, retenu par le Rambam)", text: "L'inscription était gravée en relief sur deux lignes : en haut le Nom divin (יהוה), en bas les mots « קדש ל ». Le Talmud explique qu'il ne convenait pas que le mot Kodesh (« saint ») soit placé au-dessus du Nom : le Nom devait être tout en haut, comme un roi sur son trône. Selon certains commentateurs (le Raavad, Rabbi Yossef Bekhor Shor), pour que la lecture reste naturelle, « קדש ל » était à droite sur la ligne du bas et le Nom décalé vers la gauche sur la ligne du haut." },
-            one: { title: 'Sur une seule ligne (le témoignage de Rome)', text: "Dans le même passage, Rabbi Éliézer fils de Rabbi Yossi rapporte un témoignage direct : à Rome, où étaient conservés des objets saints emportés après la destruction du Second Temple, il a vu le véritable tsits, sur lequel « קדש ליהוה » était gravé sur une seule ligne, de droite à gauche." },
+            intro: "L'ordre et la disposition des mots « קדש ליהוה » (Kodesh La-Hashem, « Consacré à l'Éternel ») font l'objet d'une discussion célèbre du Talmud (Soucca 5a ; voir aussi Chabbat 63b). Les mots se lisent toujours dans le même sens, « Kodesh » puis « La-Hashem » : c'est leur disposition graphique sur la lame d'or qui varie, selon deux traditions.",
+            two: { title: "Sur deux lignes (l'avis des Sages, retenu par le Rambam)", text: "L'inscription était gravée en relief sur deux lignes : en haut le Nom divin (יהוה), en bas les mots « קדש ל ». Le Talmud explique qu'il ne convenait pas que le mot Kodesh (« saint ») soit placé au-dessus du Nom : le Nom devait être tout en haut, comme un roi sur son trône. Selon certains commentateurs (le Raavad, Rabbi Yossef Bekhor Shor), pour que la lecture reste naturelle, « קדש ל » était à droite sur la ligne du bas et le Nom décalé vers la gauche sur la ligne du haut." },
+            one: { title: 'Sur une seule ligne (le témoignage de Rome)', text: "Dans le même passage, Rabbi Éliézer fils de Rabbi Yossi rapporte un témoignage direct : à Rome, où étaient conservés des objets saints emportés après la destruction du Second Temple, il a vu le véritable tsits, sur lequel « קדש ליהוה » était gravé sur une seule ligne, de droite à gauche." },
             halakha: "Synthèse : l'idéal, selon le Rambam, est de le faire sur deux lignes, avec le Nom en haut ; en pratique, les deux dispositions sont valables, et il arrivait qu'on le grave sur une seule ligne à l'époque du Temple."
         } };
     // Les deux pierres de choham des épaulettes de l'éphod : six noms sur chacune, dans l'ordre de naissance (Exode 28:9-12 ; Rachi ; Sotah 36a).
@@ -312,7 +312,7 @@
         { id: 'holies', he: 'קדש הקדשים', fr: 'Le Saint des saints', text: "Seul le grand prêtre y pénètre, le jour de Yom Kippour, au cours du service." }
     ];
 
-    // Le plan du Temple vu du dessus (est à droite), redessiné d'après le tableau « Degrés de sainteté » de l'Appendice A (Mesorah, 2018). Pas à l'échelle :
+    // Le plan du Temple vu du dessus (est à droite), redessiné d'après le tableau « Degrés de sainteté » de l'Appendice A (Mesorah, 2018). Pas à l'échelle :
     // il suit les proportions de ce tableau. Repère : 240 × 104, origine en (0, -6). `holiness` : le degré (voir HOLINESS) que la zone illustre.
     var TEMPLE_PLAN = {
         viewBox: [0, -6, 240, 104],

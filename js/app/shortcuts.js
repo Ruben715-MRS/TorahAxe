@@ -2,9 +2,9 @@
 // === MES RACCOURCIS : l'étoile de l'en-tête, sa page, l'appui long sur les cartes ===
 // =========================================================================
 // L'étoile (en haut des quatre onglets, js/app/home.js) ouvre cette page : les rubriques préférées de l'utilisateur, prises dans Étude, Explorer et Jouer,
-// puis les prières épinglées du Siddour (js/app/siddur.js, qui les appelle aussi « Mes raccourcis »). On ajoute une rubrique par un appui long sur sa carte,
-// ou depuis la feuille « Modifier ». La liste est gardée sur l'appareil ; les règles sont dans js/shortcutsCore.js (testé).
-// Une page de lancement : la rubrique ouverte, « Retour » ramène à l'onglet d'où l'on venait (comme depuis ses cartes).
+// puis les prières épinglées du Siddour (js/app/siddur.js, qui les appelle aussi « Mes raccourcis »). On ajoute une rubrique par un appui long sur sa carte,
+// ou depuis la feuille « Modifier ». La liste est gardée sur l'appareil ; les règles sont dans js/shortcutsCore.js (testé).
+// Une page de lancement : la rubrique ouverte, « Retour » ramène à l'onglet d'où l'on venait (comme depuis ses cartes).
 
 const SC_KEY = 'torahaxe_shortcuts_v1';
 const SC_HINT_KEY = 'torahaxe_shortcuts_hint_v1';
@@ -43,7 +43,7 @@ const SC_PATHS = {
 
 // --- La liste ----------------------------------------------------------------------------------------------------------------------------------
 // L'onglet et la section d'une rubrique (HOME_LAYOUT) : seules les rubriques qui ont une carte dans un onglet peuvent devenir des raccourcis.
-// Un nom à l'écran : pas de « ? » ni de « : » seul en début de ligne.
+// Un nom à l'écran : pas de « ? » ni de « : » seul en début de ligne.
 function scName(text) { return String(text).replace(/ ([?!:;])/g, '\u00a0$1'); }
 
 function scWhere(id) {
@@ -63,7 +63,7 @@ function scKnown(key) {
 }
 
 // --- Les endroits précis : une paracha du Tikkoun ou du Tanakh, un livre du Tanakh ou de la Bibliothèque, un traité de Michna ou de Talmud --------------
-// Chacun s'ajoute depuis la fenêtre de choix de son lecteur (« ★ Ajouter … à mes raccourcis »), un livre de la Bibliothèque par appui long sur sa couverture.
+// Chacun s'ajoute depuis la fenêtre de choix de son lecteur (« ★ Ajouter … à mes raccourcis »), un livre de la Bibliothèque par appui long sur sa couverture.
 // Ouverts depuis la page, ils ramènent à l'onglet d'où l'on venait, comme les rubriques.
 const SC_TARGETS = {
     'torahReader:p': { open: v => openTikkounAtParasha(Number(v), 'screen-main') },
@@ -73,11 +73,11 @@ const SC_TARGETS = {
     'talmud:t': { open: v => talmudOpenTractate(v, 'screen-main') },
     'sefarim:b': { open: v => sefOpenBook(v, 'screen-main') }
 };
-// L'outil d'un endroit : « Tikkoun », « Talmud »…
+// L'outil d'un endroit : « Tikkoun », « Talmud »…
 function scToolName(tool) {
     return (typeof HOME_STUDY_TOOLS !== 'undefined' && HOME_STUDY_TOOLS[tool]) || (HOME_ENTRIES[tool] && HOME_ENTRIES[tool].fr) || '';
 }
-// Le nom d'un raccourci : « Tikkoun », ou « Talmud · Berakhot ».
+// Le nom d'un raccourci : « Tikkoun », ou « Talmud · Berakhot ».
 function scItemName(item) {
     if (typeof item === 'string') return HOME_ENTRIES[item].fr;
     return scToolName(ShortcutsCore.parseTarget(item.k).tool) + ' · ' + item.fr;
@@ -87,7 +87,7 @@ function scOpen(item) {
     const tg = ShortcutsCore.parseTarget(item.k);
     SC_TARGETS[tg.tool + ':' + tg.kind].open(tg.value);
 }
-// Le bouton « ★ Ajouter … à mes raccourcis » d'une fenêtre de choix, dessiné dans `slot` pour l'endroit `item` ({ k, fr, he }, ou null : rien).
+// Le bouton « ★ Ajouter … à mes raccourcis » d'une fenêtre de choix, dessiné dans `slot` pour l'endroit `item` ({ k, fr, he }, ou null : rien).
 function scPinSlot(slot, item) {
     if (!slot) return;
     toolClear(slot);
@@ -199,7 +199,7 @@ function scDraw() {
     const body = document.getElementById('sc-body');
     if (!body) return;
     toolClear(body);
-    // « Ma bar mitsva » (js/app/bar-mitsva.js) : un bandeau en tête, s'il y en a une.
+    // « Ma bar mitsva » (js/app/bar-mitsva.js) : un bandeau en tête, s'il y en a une.
     const slot = scEl('div', 'bm-slot');
     slot.id = 'bm-slot';
     body.appendChild(slot);
@@ -274,13 +274,13 @@ function scDrawPrayers(body) {
     }).catch(() => { holder.remove(); });
 }
 
-// Les prières se choisissent dans le Siddour : on l'ouvre sur sa feuille « Mes raccourcis ».
+// Les prières se choisissent dans le Siddour : on l'ouvre sur sa feuille « Mes raccourcis ».
 function scEditPrayers() {
     if (typeof sdOpenPinsOnOpen === 'function') sdOpenPinsOnOpen();
     openTool('siddur', 'screen-tool-shortcuts');
 }
 
-// --- La feuille « Modifier » ---------------------------------------------------------------------------------------------------------------------
+// --- La feuille « Modifier » ---------------------------------------------------------------------------------------------------------------------
 let scQuery = '';
 
 function scEditOpen(toAdd) {
@@ -398,7 +398,7 @@ function scMenuClose() {
     if (scMenuEl) { scMenuEl.remove(); scMenuEl = null; }
 }
 
-// Le même menu que celui des versets (css : .saved-menu) : le nom de la rubrique, « Ajouter aux raccourcis » (ou « Retirer »), « Ouvrir ».
+// Le même menu que celui des versets (css : .saved-menu) : le nom de la rubrique, « Ajouter aux raccourcis » (ou « Retirer »), « Ouvrir ».
 function scMenuOpen(item, x, y) {
     scMenuClose();
     const id = ShortcutsCore.keyOf(item);
@@ -453,7 +453,7 @@ function scLongPress(card, x, y) {
 }
 
 // Installé une fois sur le contenu des onglets (les cartes y sont redessinées à chaque rendu) : l'appui long (doigt, stylet), le clic droit (souris),
-// et le « clic » qui suit un appui long, avalé pour ne pas ouvrir la rubrique.
+// et le « clic » qui suit un appui long, avalé pour ne pas ouvrir la rubrique.
 (function scInstall() {
     const installOn = (boxId) => {
         const box = document.getElementById(boxId);

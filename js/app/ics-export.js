@@ -1,8 +1,8 @@
 // =========================================================================
-// === EXPORT VERS L'AGENDA (.ics) : panneau de l'onglet « Fêtes » du calendrier hébraïque ===
+// === EXPORT VERS L'AGENDA (.ics) : panneau de l'onglet « Fêtes » du calendrier hébraïque ===
 // =========================================================================
 // Le fichier est fabriqué par js/icsCore.js (pur, testé) : fêtes et jeûnes, Roch 'Hodech, Chabbat avec sa paracha, dates personnelles. Ici : le panneau (cases, période),
-// les textes (ui/fr.json, « ics ») et la remise du fichier à l'appareil. Tout reste sur l'appareil. Ce qui vient du registre (les noms) passe par le fichier, jamais par du HTML.
+// les textes (ui/fr.json, « ics ») et la remise du fichier à l'appareil. Tout reste sur l'appareil. Ce qui vient du registre (les noms) passe par le fichier, jamais par du HTML.
 
 const ICS_PREFS_KEY = 'torahaxe_ics_v1';
 let icsParashot = null;          // data/torah/parashot.json, chargé une fois
@@ -67,7 +67,7 @@ function icsEl(tag, className, text) {
     return el;
 }
 
-// Le panneau « Exporter vers mon agenda » ; ctx : { year (l'année hébraïque affichée), israel, habad }.
+// Le panneau « Exporter vers mon agenda » ; ctx : { year (l'année hébraïque affichée), israel, habad }.
 function icsPanel(ctx) {
     const prefs = icsLoadPrefs();
     const nPersonal = typeof datesStore === 'function' ? datesStore().items.length : 0;

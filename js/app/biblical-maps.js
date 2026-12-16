@@ -376,7 +376,7 @@ function bibBuildMarkers(map, view) {
         if (!BiblicalMapsCore.visibleIn(place, view.id, bibVariant)) return;
         const el = bibPinElement(place);
         const marker = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(place.c).addTo(bibMap);
-        // MapLibre pose « Map marker » comme nom accessible sur chaque repère : le vrai nom le remplace.
+        // MapLibre pose « Map marker » comme nom accessible sur chaque repère : le vrai nom le remplace.
         if (place.note) el.setAttribute('aria-label', place.n);
         bibMarkers.push({ place, el, marker });
     });

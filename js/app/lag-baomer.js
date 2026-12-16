@@ -3,8 +3,8 @@
 // =========================================================================
 // La veille et le jour de Lag BaOmer, la carte de droite de l'accueil devient la carte de Lag BaOmer (orange, la jauge du Omer).
 // Elle ouvre l'écran : le sens du jour, ce qui change (Tahanoun, fin des usages de deuil selon le rite des réglages), et une barre fixe
-// « Lois et coutumes » (la période du Omer) | « Bar Yo'haï » (le chant, dans le Siddour) | « Rabbi Chimon » (son tombeau à Méron, outil Tombeaux).
-// Sans cases à cocher : le jour est une fête, rien à « faire » de façon comptable. La phase vient de js/lagBaomerCore.js.
+// « Lois et coutumes » (la période du Omer) | « Bar Yo'haï » (le chant, dans le Siddour) | « Rabbi Chimon » (son tombeau à Méron, outil Tombeaux).
+// Sans cases à cocher : le jour est une fête, rien à « faire » de façon comptable. La phase vient de js/lagBaomerCore.js.
 
 let lagReturn = 'screen-main';
 

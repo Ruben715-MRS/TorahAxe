@@ -60,7 +60,7 @@
         return '';
     }
 
-    // « 54:1 » → [54, 1].
+    // « 54:1 » → [54, 1].
     function cv(s) { return String(s).split(':').map(Number); }
 
     // Une référence [livre, 'c:v', 'c:v'] → { book, id, part, fr, c1, v1, c2, v2 }, ou null si le livre est inconnu.
@@ -71,14 +71,14 @@
         return { book: ref[0], id: b.id, part: b.part, fr: b.fr, c1: from[0], v1: from[1], c2: to[0], v2: to[1] };
     }
 
-    // « Isaïe 54:1–55:5 » ; dans un seul chapitre : « Isaïe 54:1–10 ».
+    // « Isaïe 54:1–55:5 » ; dans un seul chapitre : « Isaïe 54:1–10 ».
     function refLabel(ref) {
         var p = parseRef(ref);
         if (!p) return '';
         if (p.c1 === p.c2) return p.fr + ' ' + p.c1 + ':' + p.v1 + (p.v2 === p.v1 ? '' : '–' + p.v2);
         return p.fr + ' ' + p.c1 + ':' + p.v1 + '–' + p.c2 + ':' + p.v2;
     }
-    // Plusieurs références d'une même haftara : « Isaïe 6:1–7:6 ; 9:5–6 ».
+    // Plusieurs références d'une même haftara : « Isaïe 6:1–7:6 ; 9:5–6 ».
     function refsLabel(refs) {
         return refs.map(function (r, i) {
             var l = refLabel(r);
@@ -164,7 +164,7 @@
             if (k === regKey) return;
             var label = whyLabel(sp.why);
             if (seen[k]) {
-                // Même haftara à plusieurs occasions : on garde le premier nom, sauf s'il est plus général (« Après un chabbat spécial »).
+                // Même haftara à plusieurs occasions : on garde le premier nom, sauf s'il est plus général (« Après un chabbat spécial »).
                 return;
             }
             seen[k] = true;

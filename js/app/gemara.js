@@ -1,10 +1,10 @@
 // =========================================================================
-// === DICTIONNAIRE FRANÇAIS – ARAMÉEN, GUÉMARA (écran de l'Atelier, groupe « Bible et tradition ») ===
+// === DICTIONNAIRE FRANÇAIS – ARAMÉEN, GUÉMARA (écran de l'Atelier, groupe « Bible et tradition ») ===
 // =========================================================================
 // On tape un mot français ou araméen : les entrées correspondantes s'affichent (mot vocalisé, transcription, catégorie, traductions, remarque,
 // langue d'origine, racine). Sans saisie, tout le dictionnaire s'affiche (il est petit : pas de pagination). Deux filtres, qui se combinent : le
 // palier (essentiel, courant, spécialisé : un classement éditorial) et la catégorie (poser une question, répondre, mots de liaison…). Un clic sur la
-// racine donne toute sa famille ; quand un mot a un équivalent dans le dictionnaire hébreu, un bouton y mène (« Retour » ramène ici).
+// racine donne toute sa famille ; quand un mot a un équivalent dans le dictionnaire hébreu, un bouton y mène (« Retour » ramène ici).
 // La recherche est dans js/gemaraCore.js, les mots dans js/gemaraData.js (généré), les textes sous `tools.gemara_*` de ui/fr.json.
 // L'écran emprunte les classes du dictionnaire hébreu (`lex-*`, css/style.css). Tout ce qui vient de la saisie passe par textContent.
 
@@ -14,7 +14,7 @@ let gemaraTab = 'words';
 let gemaraTier = 'all';
 let gemaraCat = 'all';
 let gemaraLast = null;
-// Les cartes maîtrisées au jeu « Mots de la Guémara » (identifiants « w:… », « a:… », « s:… »), relevées une fois par affichage : leur fiche porte une marque.
+// Les cartes maîtrisées au jeu « Mots de la Guémara » (identifiants « w:… », « a:… », « s:… »), relevées une fois par affichage : leur fiche porte une marque.
 let gemaraMastered = null;
 // Les suggestions pendant la frappe (comme le dictionnaire hébreu, js/app/lexicon.js) : tant que la saisie a le focus et n'est pas vide, quelques lignes s'affichent
 // sous elle et ce qui suit (filtres, fiches) est masqué. `gemaraPicked` : la carte choisie dans les suggestions (sa seule fiche est montrée).
@@ -35,7 +35,7 @@ function toolGemaraInit() {
     toolGemaraUpdate();
 }
 
-// Les filtres cachés (panneau « Affichage », js/app/dict-display.js) sont remis à zéro : un filtre qu'on ne voit plus ne doit pas continuer d'agir.
+// Les filtres cachés (panneau « Affichage », js/app/dict-display.js) sont remis à zéro : un filtre qu'on ne voit plus ne doit pas continuer d'agir.
 function gemaraDisplayFiltersOff() {
     gemaraTier = 'all';
     gemaraCat = 'all';
@@ -81,12 +81,12 @@ function gemaraCompute() {
     return found;
 }
 
-// Les boutons d'un filtre : « Tous » puis une valeur par bouton ; un second clic sur le bouton actif revient à « Tous ».
+// Les boutons d'un filtre : « Tous » puis une valeur par bouton ; un second clic sur le bouton actif revient à « Tous ».
 function gemaraChips(holderId, values, current, labelOf, onPick, idPrefix) {
     const holder = toolEl(holderId);
     toolClear(holder);
     // Un sélecteur segmenté (comme le filtre du dictionnaire hébreu) : une case par palier, avec ses points (essentiel = 3 pleins) ; le nombre de cases
-    // (« Tous » + les paliers qui ont des mots) règle la grille. Un second appui sur la case choisie ne la défait pas : on touche « Tous ».
+    // (« Tous » + les paliers qui ont des mots) règle la grille. Un second appui sur la case choisie ne la défait pas : on touche « Tous ».
     holder.dataset.n = String(values.length + 1);
     ['all'].concat(values).forEach(value => {
         const btn = document.createElement('button');
@@ -113,8 +113,8 @@ function toolGemaraCatPick(cat) {
     toolGemaraUpdate();
 }
 
-// Le filtre de catégorie : une liste déroulante (une quinzaine de choix, qui grandiront avec les traités). « Toutes », puis les valeurs par groupes (un
-// <optgroup> par groupe, ou aucun). `labelOf('all')` donne « Toutes ».
+// Le filtre de catégorie : une liste déroulante (une quinzaine de choix, qui grandiront avec les traités). « Toutes », puis les valeurs par groupes (un
+// <optgroup> par groupe, ou aucun). `labelOf('all')` donne « Toutes ».
 function gemaraCatsRender(groups, labelOf) {
     const select = toolEl('tool-gemara-cats');
     toolClear(select);
@@ -137,7 +137,7 @@ function gemaraCatsRender(groups, labelOf) {
     select.value = gemaraCat;
 }
 
-// Le bouton « ? » : déplie ou replie l'explication des paliers.
+// Le bouton « ? » : déplie ou replie l'explication des paliers.
 function toolGemaraTierHelp(open) {
     const help = toolEl('tool-gemara-tier-help');
     const show = typeof open === 'boolean' ? open : help.classList.contains('hidden');
@@ -242,7 +242,7 @@ function gemaraCard(entry) {
     return card;
 }
 
-// La grille de conjugaison d'un verbe (sous un « Conjugaison » qui se déplie), ou null s'il n'en a pas : passé, participe (le présent), futur, impératif,
+// La grille de conjugaison d'un verbe (sous un « Conjugaison » qui se déplie), ou null s'il n'en a pas : passé, participe (le présent), futur, impératif,
 // infinitif ; une case vide est un tiret. Les écritures sont sans voyelles : la vocalisation varie selon les éditions.
 function gemaraConjugation(entry) {
     if (!entry.conj) return null;
@@ -357,7 +357,7 @@ function gemaraAbbrCard(abbr) {
     return card;
 }
 
-// Une ligne « Maîtres : … » ou « Disciples : … » : un bouton pour chaque sage qui a sa fiche, du texte simple pour les autres.
+// Une ligne « Maîtres : … » ou « Disciples : … » : un bouton pour chaque sage qui a sa fiche, du texte simple pour les autres.
 function gemaraRelations(label, names) {
     const row = document.createElement('div');
     row.className = 'lex-rel';
@@ -440,7 +440,7 @@ function gemaraSageCard(sage) {
     return card;
 }
 
-// Ouvre un onglet avec une recherche (le jeu « Mots de la Guémara » mène ainsi à la fiche de la carte jouée) ; les filtres repartent à zéro.
+// Ouvre un onglet avec une recherche (le jeu « Mots de la Guémara » mène ainsi à la fiche de la carte jouée) ; les filtres repartent à zéro.
 function toolGemaraShow(tab, text) {
     gemaraTab = tab === 'abbr' || tab === 'sages' ? tab : 'words';
     gemaraTier = 'all';
@@ -448,7 +448,7 @@ function toolGemaraShow(tab, text) {
     toolGemaraSearch(text);
 }
 
-// La marque « Maîtrisé » d'une fiche, si la carte l'est au jeu.
+// La marque « Maîtrisé » d'une fiche, si la carte l'est au jeu.
 function gemaraMasteredMark(head, id) {
     if (!gemaraMastered || !gemaraMastered.has(id)) return;
     const done = document.createElement('span');
@@ -481,7 +481,7 @@ function gemaraTyping() {
     return document.activeElement === input && input.value.trim() !== '';
 }
 
-// Les événements de la saisie, posés une fois : le focus rouvre les suggestions, sa perte rend les fiches ; « Rechercher » (Entrée) et Échap ferment le clavier.
+// Les événements de la saisie, posés une fois : le focus rouvre les suggestions, sa perte rend les fiches ; « Rechercher » (Entrée) et Échap ferment le clavier.
 function gemaraBindInput() {
     if (gemaraInputBound) return;
     gemaraInputBound = true;
@@ -491,7 +491,7 @@ function gemaraBindInput() {
         if (toolEl('tool-gemara-suggest').classList.contains('hidden')) return;
         toolGemaraSuggestHide();
         toolGemaraRender();
-        // La carte choisie : l'écran défile jusqu'au message qui précède sa fiche (laissé sous le bouton « Retour », qui flotte en haut).
+        // La carte choisie : l'écran défile jusqu'au message qui précède sa fiche (laissé sous le bouton « Retour », qui flotte en haut).
         if (gemaraPicked) {
             const screen = toolEl('screen-tool-gemara');
             screen.scrollTop += toolEl('tool-gemara-msg').getBoundingClientRect().top - screen.getBoundingClientRect().top - 80;
@@ -550,7 +550,7 @@ function toolGemaraRender() {
     const msg = toolEl('tool-gemara-msg');
     const list = toolEl('tool-gemara-list');
     toolClear(list);
-    // Le bouton « S'entraîner » dit où l'on en est ; les fiches des cartes maîtrisées au jeu portent une marque.
+    // Le bouton « S'entraîner » dit où l'on en est ; les fiches des cartes maîtrisées au jeu portent une marque.
     gemaraMastered = typeof gemgameMasteredSet === 'function' ? gemgameMasteredSet() : null;
     if (typeof gemgameProgressText === 'function') toolEl('tool-gemara-train-progress').textContent = gemgameProgressText();
     // L'onglet actif, le libellé et l'exemple de la saisie ; le palier ne concerne que les mots.
@@ -579,7 +579,7 @@ function toolGemaraRender() {
         found.results.forEach(a => list.appendChild(gemaraAbbrCard(a)));
         return;
     }
-    // Un palier sans mot (« spécialisé », pour l'instant) n'a pas de bouton : il ne mènerait qu'à une liste vide.
+    // Un palier sans mot (« spécialisé », pour l'instant) n'a pas de bouton : il ne mènerait qu'à une liste vide.
     const tiers = GemaraCore.TIERS.filter(tier => GemaraCore.filter(GemaraCore.ENTRIES, { tier: tier }).length > 0);
     gemaraChips('tool-gemara-tiers', tiers, gemaraTier, v => t(v === 'all' ? 'tools.gemara_tier_all' : 'tools.gemara_tier_' + v), toolGemaraTierPick, 'tool-gemara-tier-');
     gemaraCatsRender([

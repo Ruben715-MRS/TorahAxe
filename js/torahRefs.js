@@ -53,7 +53,7 @@
         return null;
     }
 
-    // « Genèse 6:9 ».
+    // « Genèse 6:9 ».
     function label(ref) { return BOOK_NAMES[ref.book - 1] + ' ' + ref.chapter + ':' + ref.verse; }
 
     // L'indice (dans parashot.json) de la paracha qui contient ce verset : la dernière dont le début ne dépasse pas le verset. `parashot` : { parashot: [{ book, c, v }] }.

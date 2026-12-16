@@ -18,7 +18,7 @@
     "x": "Il ne peut plus servir de guide, et l'Éternel lui a dit qu'il ne traversera pas le Jourdain."
    },
    {
-    "q": "Qui Moïse appelle-t-il en présence de tout Israël, pour lui dire « sois fort et vaillant » ?",
+    "q": "Qui Moïse appelle-t-il en présence de tout Israël, pour lui dire « sois fort et vaillant » ?",
     "a": {
      "t": "Josué",
      "he": "יְהוֹשֻׁעַ"
@@ -202,11 +202,11 @@
    },
    {
     "q": "Que dit l'Éternel à Moïse, au sujet du Jourdain ?",
-    "a": "« Tu ne traverseras pas ce Jourdain »",
+    "a": "« Tu ne traverseras pas ce Jourdain »",
     "w": [
-     "« Tu traverseras le Jourdain en dernier »",
-     "« Tu traverseras le Jourdain avec Aaron »",
-     "« Tu passeras le Jourdain sur ses eaux »"
+     "« Tu traverseras le Jourdain en dernier »",
+     "« Tu traverseras le Jourdain avec Aaron »",
+     "« Tu passeras le Jourdain sur ses eaux »"
     ],
     "ref": "31:2",
     "proof": [
@@ -230,11 +230,11 @@
    },
    {
     "q": "Quel est le dernier conseil de l'Éternel à Josué, en lui parlant de marche et de présence ?",
-    "a": "« Sois sans peur et sans faiblesse »",
+    "a": "« Sois sans peur et sans faiblesse »",
     "w": [
-     "« Sois sans honte et sans orgueil »",
-     "« Sois sans colère et sans jugement »",
-     "« Sois sans repos et sans fatigue »"
+     "« Sois sans honte et sans orgueil »",
+     "« Sois sans colère et sans jugement »",
+     "« Sois sans repos et sans fatigue »"
     ],
     "ref": "31:8",
     "proof": [
@@ -301,7 +301,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, que signifie « j'ai cent vingt ans aujourd'hui » ?",
+    "q": "Selon Rachi, que signifie « j'ai cent vingt ans aujourd'hui » ?",
     "a": "Que ses jours sont accomplis : il est né et mourra le même jour",
     "w": [
      "Que ses jours sont comptés depuis la sortie d'Égypte",
@@ -315,7 +315,7 @@
     "x": "Rachi sur Deutéronome 31:2 : aujourd'hui mes jours et mes années sont accomplis : en ce jour je suis né et en ce jour je mourrai."
    },
    {
-    "q": "Selon Rachi, que signifie « je ne peux plus aller et venir » ?",
+    "q": "Selon Rachi, que signifie « je ne peux plus aller et venir » ?",
     "a": "Que l'autorisation lui a été retirée et donnée à Josué",
     "w": [
      "Que ses forces l'ont abandonné",
@@ -329,7 +329,7 @@
     "x": "Rachi sur Deutéronome 31:2 : non pas que sa force ait faibli, mais l'autorisation lui a été retirée et donnée à Josué."
    },
    {
-    "q": "Selon Rachi, quelle année est « l'année de relâche » ?",
+    "q": "Selon Rachi, quelle année est « l'année de relâche » ?",
     "a": "La huitième année, qui suit la septième",
     "w": [
      "La septième année, en cours",
@@ -340,7 +340,7 @@
     "proof": [
      "בשמינית"
     ],
-    "x": "Rachi sur Deutéronome 31:10 : la première année après la shemita, la huitième ; on l'appelle « année de relâche » car la shemita s'y applique encore pour la moisson."
+    "x": "Rachi sur Deutéronome 31:10 : la première année après la shemita, la huitième ; on l'appelle « année de relâche » car la shemita s'y applique encore pour la moisson."
    },
    {
     "q": "Selon Rachi, pourquoi amène-t-on aussi les enfants à la lecture ?",
@@ -357,7 +357,7 @@
     "x": "Rachi sur Deutéronome 31:12 : les enfants viennent pour donner une récompense à ceux qui les amènent."
    },
    {
-    "q": "Selon Rachi, que signifie « je cacherai ma face » ?",
+    "q": "Selon Rachi, que signifie « je cacherai ma face » ?",
     "a": "Que Dieu ne regardera pas leur détresse",
     "w": [
      "Que Dieu se retirera du Tabernacle",
@@ -371,7 +371,7 @@
     "x": "Rachi sur Deutéronome 31:17 : comme si je ne voyais pas leur détresse."
    },
    {
-    "q": "Selon Rachi, que signifie « il ne te laissera pas succomber » (lo yarpkha) ?",
+    "q": "Selon Rachi, que signifie « il ne te laissera pas succomber » (lo yarpkha) ?",
     "a": "Qu'il ne te laissera pas faiblir, au point d'être abandonné par lui",
     "w": [
      "Qu'il ne te laissera pas parler, au point d'être découvert par lui",
@@ -386,20 +386,20 @@
    },
    {
     "q": "Selon Rachi, par où le roi commence-t-il la lecture de la Torah devant tout Israël ?",
-    "a": "Depuis « voici les paroles » (le début du Deutéronome)",
+    "a": "Depuis « voici les paroles » (le début du Deutéronome)",
     "w": [
-     "Depuis « au commencement » (le début de la Genèse)",
-     "Depuis « écoute Israël » (le début du Chema)",
-     "Depuis « ces lois » (le début des Nombres)"
+     "Depuis « au commencement » (le début de la Genèse)",
+     "Depuis « écoute Israël » (le début du Chema)",
+     "Depuis « ces lois » (le début des Nombres)"
     ],
     "ref": "31:11",
     "proof": [
      "מתחלת \"אלה הדברים\""
     ],
-    "x": "Rachi sur Deutéronome 31:11 : le roi lisait depuis « elleh haderarim », sur une estrade de bois, dans la cour du Temple."
+    "x": "Rachi sur Deutéronome 31:11 : le roi lisait depuis « elleh haderarim », sur une estrade de bois, dans la cour du Temple."
    },
    {
-    "q": "Selon Rachi, que veut dire « je l'exciterai » (veatsavvennou) ?",
+    "q": "Selon Rachi, que veut dire « je l'exciterai » (veatsavvennou) ?",
     "a": "Je l'encouragerai",
     "w": [
      "Je l'avertirai",
@@ -410,10 +410,10 @@
     "proof": [
      "ואזרזנו"
     ],
-    "x": "Rachi sur Deutéronome 31:14 : « je l'enhardirai »."
+    "x": "Rachi sur Deutéronome 31:14 : « je l'enhardirai »."
    },
    {
-    "q": "Selon Rachi, que signifient « les divinités du pays étranger » ?",
+    "q": "Selon Rachi, que signifient « les divinités du pays étranger » ?",
     "a": "Les nations du pays",
     "w": [
      "Les rois du pays",
@@ -424,10 +424,10 @@
     "proof": [
      "גויי הארץ"
     ],
-    "x": "Rachi sur Deutéronome 31:16 : « nekhar haarets » : les nations de la terre."
+    "x": "Rachi sur Deutéronome 31:16 : « nekhar haarets » : les nations de la terre."
    },
    {
-    "q": "Selon Rachi, que promet « sa postérité n'oubliera pas le cantique » ?",
+    "q": "Selon Rachi, que promet « sa postérité n'oubliera pas le cantique » ?",
     "a": "Que la Torah ne sera jamais oubliée de leur descendance, complètement",
     "w": [
      "Que le Temple ne sera jamais détruit pour leur descendance, entièrement",

@@ -2,11 +2,11 @@
 // === GÉNÉALOGIE : LES 48 PROPHÈTES ET LA CHRONOLOGIE DES RÈGNES (données, sans DOM) ===
 // =========================================================================
 // Deux jeux de données pour les catégories de js/app/genealogy.js :
-//  - les 48 prophètes : le Talmud en donne le nombre (Meguila 14a) sans les nommer ; la liste est celle de Rachi (Meguila 14a, « Nevoua chehoutserkha
-//    ledorot »), tirée du Seder Olam : 46 noms, puis « pour deux, je ne sais pas ». Texte de Rachi lu sur Sefaria. Les versets sont ceux où l'on trouve
+//  - les 48 prophètes : le Talmud en donne le nombre (Meguila 14a) sans les nommer ; la liste est celle de Rachi (Meguila 14a, « Nevoua chehoutserkha
+//    ledorot »), tirée du Seder Olam : 46 noms, puis « pour deux, je ne sais pas ». Texte de Rachi lu sur Sefaria. Les versets sont ceux où l'on trouve
 //    le prophète, vérifiés quand c'est dans data/tanakh ; `id` renvoie à la personne de l'arbre (null : elle n'y est pas) ;
 //  - les règnes : les durées sont celles du texte (Rois, Chroniques) ; les dates absolues sont celles de quatre chronologues (Albright, Thiele, Galil,
-//    Kitchen), recopiées du tableau de Wikipédia « Kings of Judah » et « Kings of Israel and Judah » ; la tradition rabbinique (Seder Olam) ne donne ici
+//    Kitchen), recopiées du tableau de Wikipédia « Kings of Judah » et « Kings of Israel and Judah » ; la tradition rabbinique (Seder Olam) ne donne ici
 //    que des repères, car elle tranche les règnes qui se chevauchent cas par cas.
 // Contenu écrit à la main en français : **à relire par une personne compétente**. Testé dans tests/genealogyChronology.test.js.
 
@@ -66,9 +66,9 @@
         { n: 45, fr: 'Malachie', he: 'מלאכי', id: null, ref: 'Malachie 1:1' },
         { n: 46, fr: 'Mardochée Bilchan', he: 'מרדכי בלשן', id: 'mordechai', ref: 'Esther 2:5 ; Esdras 2:2' },
         { n: 47, fr: 'Deux prophètes que Rachi ne connaît pas', he: 'שנים לא ידעתי', id: null, ref: '', unknown: 2,
-            note: 'Rachi ne nomme que 46 prophètes et écrit : « pour deux, je ne sais pas ». Les 48 comptent donc ces deux-là.' }
+            note: 'Rachi ne nomme que 46 prophètes et écrit : « pour deux, je ne sais pas ». Les 48 comptent donc ces deux-là.' }
     ];
-    var PROPHETS48_SOURCE = 'Rachi, Meguila 14a (« Nevoua chehoutserkha ledorot »), d\'après le Seder Olam';
+    var PROPHETS48_SOURCE = 'Rachi, Meguila 14a (« Nevoua chehoutserkha ledorot »), d\'après le Seder Olam';
 
     // --- Les règnes -----------------------------------------------------------------------------------------------------------
     // Pour chaque roi : l'identifiant dans l'arbre (null : il n'y est pas), le nom, la durée selon le texte, et les dates (av. J.-C.) de quatre chronologues.
@@ -123,7 +123,7 @@
     var CHRONOLOGY_SOURCE = 'Durées : 1 et 2 Rois, 2 Chroniques. Dates : tableaux de Wikipédia (Kings of Judah ; Kings of Israel and Judah), d\'après Albright, Thiele, Galil et Kitchen.';
 
     // --- La datation de la tradition, roi par roi ------------------------------------------------------------------------------------------
-    // Le Seder Olam ne donne pas de date par roi : il donne les durées, des synchronismes (« la n-ième année de tel roi ») et quatre totaux que j'ai lus dans
+    // Le Seder Olam ne donne pas de date par roi : il donne les durées, des synchronismes (« la n-ième année de tel roi ») et quatre totaux que j'ai lus dans
     // le texte (Sefaria, Seder Olam Rabba 15 à 28) :
     //  - Roboam règne 17 ans et Abija 3 : Asa commence la 20e année de Jéroboam (SO 16) ; Asa règne 41 ans ;
     //  - 155 ans de la fondation du Temple (4e année de Salomon, 2928) à la réfection de Joas, en sa 23e année (SO 18) ;

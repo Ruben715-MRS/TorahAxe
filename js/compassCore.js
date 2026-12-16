@@ -2,10 +2,10 @@
 // === LA DIRECTION DU KOTEL : CAP, DISTANCE ET CAP LU SUR UNE BOUSSOLE (calculs purs, sans DOM) ===
 // =========================================================================
 // On prie face à Jérusalem (en Israël, face au Mont du Temple ; à Jérusalem, face au Mont du Temple). La boussole vise le Kotel (le Mur occidental).
-// Deux façons de dire « la direction de Jérusalem » quand on en est loin :
+// Deux façons de dire « la direction de Jérusalem » quand on en est loin :
 //  - le GRAND CERCLE : le plus court chemin sur la sphère (celui d'un avion) ; le cap initial. C'est le calcul de la plupart des applications ;
 //  - la LIGNE DROITE SUR LA CARTE (loxodromie) : un cap constant, tel qu'on le lit sur une carte de Mercator. Pour certains décisionnaires
-//    (par exemple, pour l'Amérique du Nord, « vers l'est »), c'est cette direction qui compte.
+//    (par exemple, pour l'Amérique du Nord, « vers l'est »), c'est cette direction qui compte.
 // De loin, les deux diffèrent de plusieurs dizaines de degrés (New York) : l'écran offre les deux, le grand cercle par défaut, et renvoie à son rabbin.
 // Une boussole indique le nord MAGNÉTIQUE : js/geomagCore.js donne l'écart avec le vrai nord (la déclinaison), à corriger.
 // Testé dans tests/compassCore.test.js.

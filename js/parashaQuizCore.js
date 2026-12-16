@@ -1,8 +1,8 @@
 // =========================================================================
-// === TORAHAXE — « QUIZ DE LA PARACHA » : LES RÈGLES DU QUIZ PAR NIVEAUX (pur, sans DOM, testé) ===
+// === TORAHAXE — « QUIZ DE LA PARACHA » : LES RÈGLES DU QUIZ PAR NIVEAUX (pur, sans DOM, testé) ===
 // =========================================================================
 // Un quiz sur une paracha, à trois niveaux : niveau 1 (facile, 100 points : les faits du texte), niveau 2 (moyen, 200 points : les détails, les nombres), niveau 3 (difficile, 300 points :
-// les « pourquoi » d'après Rachi). On CHOISIT SON NIVEAU AVANT DE COMMENCER et on y reste jusqu'au bout : la partie tire ses questions dans ce niveau seulement.
+// les « pourquoi » d'après Rachi). On CHOISIT SON NIVEAU AVANT DE COMMENCER et on y reste jusqu'au bout : la partie tire ses questions dans ce niveau seulement.
 // Deux modes, choisis avant de commencer :
 //   - CLASSÉ (`classe`) : six questions, chacune chronométrée (30 s au niveau 1, 45 s au niveau 2, 60 s au niveau 3). Une bonne réponse rapporte les points du niveau, et jusqu'à la moitié
 //     de plus si elle vient vite (`bonusOf`) : le temps restant compte, le niveau de base reste acquis. Un temps écoulé compte comme une mauvaise réponse. Une mauvaise réponse ne rapporte rien.
@@ -13,7 +13,7 @@
 // La question volée prend la place du tour suivant : le nombre de tours de chacun ne change pas.
 //
 // Les questions sont dans data/torah/quiz/<paracha>.json (une paracha par fichier ; index.json en donne la liste), écrites pour TorahAxe d'après le texte de la Torah (Bible du Rabbinat) et le
-// commentaire de Rachi. Chacune porte sa référence et des « mots-preuves » qui doivent figurer dans le verset (niveaux 1 et 2) ou dans Rachi (niveau 3) : tests/parashaQuizData.test.js le vérifie.
+// commentaire de Rachi. Chacune porte sa référence et des « mots-preuves » qui doivent figurer dans le verset (niveaux 1 et 2) ou dans Rachi (niveau 3) : tests/parashaQuizData.test.js le vérifie.
 // Format d'un fichier : { v: 1, parasha: 'Vayétsé', levels: { '1': [question], '2': [question], '3': [question] } } ; une question :
 //   { q: la question, a: la bonne réponse, w: [trois mauvaises réponses], ref: 'chapitre:verset' | 'c:v-v' | 'c:v-c:v', proof: [mots-preuves], x: l'explication affichée après la réponse }.
 // Une réponse est un texte, ou { t: le nom, he: son écriture hébraïque (avec voyelles) } quand les quatre réponses sont des noms de personnes ou de lieux : l'hébreu s'affiche alors sous chaque nom.
@@ -33,12 +33,12 @@
     var LIMIT_S = { 1: 30, 2: 45, 3: 60 };   // secondes par question, en mode classé
     var BONUS = 0.5;                          // une réponse immédiate rapporte jusqu'à 50 % de plus que le niveau
 
-    // L'identifiant d'une paracha : son nom sans accent, en minuscules, les espaces et apostrophes remplacés par des traits d'union (« Vayichla'h » → « vayichla-h »).
+    // L'identifiant d'une paracha : son nom sans accent, en minuscules, les espaces et apostrophes remplacés par des traits d'union (« Vayichla'h » → « vayichla-h »).
     function slug(name) {
         return String(name).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
     }
 
-    // « 29:24 », « 31:19-20 », « 29:35-30:1 » → { from: { c, v }, to: { c, v } } ; null si le texte n'est pas une référence.
+    // « 29:24 », « 31:19-20 », « 29:35-30:1 » → { from: { c, v }, to: { c, v } } ; null si le texte n'est pas une référence.
     function parseRef(text) {
         var m = /^(\d+):(\d+)(?:-(?:(\d+):)?(\d+))?$/.exec(String(text).trim());
         if (!m) return null;

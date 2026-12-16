@@ -1,9 +1,9 @@
 // =========================================================================
-// === « PUR OU IMPUR ? » : LE JEU DE TRI CHRONOMÉTRÉ (onglet « Jouer ») ===
+// === « PUR OU IMPUR ? » : LE JEU DE TRI CHRONOMÉTRÉ (onglet « Jouer ») ===
 // =========================================================================
 // Les règles et les animaux sont dans js/purityGameCore.js (pur, testé) ; l'écran et son déroulé viennent de js/app/quiz-ui.js (préfixe `purgame`). Ici : la
 // section jouée, la barre de temps (huit secondes par animal ; à zéro, la question est comptée fausse) et la fiche qui explique le statut. Le jeu se lance
-// depuis l'onglet « Jouer » et rend la main à l'écran d'où il vient. Pas de répétition espacée : les animaux sont tirés au hasard, à parts égales de purs et
+// depuis l'onglet « Jouer » et rend la main à l'écran d'où il vient. Pas de répétition espacée : les animaux sont tirés au hasard, à parts égales de purs et
 // d'impurs. Tout ce qui vient des données passe par textContent.
 
 let purgame = null;

@@ -2,10 +2,10 @@
 // === TEXTES SAUVEGARDÉS ET MARQUE-PAGES (Tanakh, Michna, Talmud) ===
 // =========================================================================
 // Un appui long sur un verset (Tanakh), une michna ou un passage du Talmud ouvre un petit menu :
-//  - « Marquer ici » : le marque-page doré, un seul par livre (par traité) ; en rouvrant le livre depuis la liste, la lecture reprend à cet endroit ;
-//  - « Sauvegarder » : le passage rejoint l'écran « Textes sauvegardés » (onglet Étude), où l'on peut y ajouter une note, le copier, le rouvrir ou le retirer ;
-//  - « Copier le texte ».
-// Sur ordinateur, le clic droit ouvre le même menu. Le toucher simple garde son rôle (la fiche du dictionnaire, js/app/reader-lookup.js) : après un appui long, le « clic » qui suit est avalé.
+//  - « Marquer ici » : le marque-page doré, un seul par livre (par traité) ; en rouvrant le livre depuis la liste, la lecture reprend à cet endroit ;
+//  - « Sauvegarder » : le passage rejoint l'écran « Textes sauvegardés » (onglet Étude), où l'on peut y ajouter une note, le copier, le rouvrir ou le retirer ;
+//  - « Copier le texte ».
+// Sur ordinateur, le clic droit ouvre le même menu. Le toucher simple garde son rôle (la fiche du dictionnaire, js/app/reader-lookup.js) : après un appui long, le « clic » qui suit est avalé.
 // La logique pure (références, registre, export) est dans js/savedTextsCore.js ; on ne garde que la RÉFÉRENCE d'un passage, le texte est relu à l'affichage.
 // Tout ce qui s'affiche passe par textContent.
 
@@ -57,7 +57,7 @@ function savedIsMarked(p) {
     return !!m && m.a === p.a && m.b === p.b;
 }
 
-// --- Les noms : « Genèse 41:54 », « Berakhot 2:3 », « Berakhot 12a · passage 4 » ---------------------------------------------------------------
+// --- Les noms : « Genèse 41:54 », « Berakhot 2:3 », « Berakhot 12a · passage 4 » ---------------------------------------------------------------
 // `refs` : { entry (la ligne du livre dans l'index du Tanakh), data (le livre chargé), tr (le traité de l'index de la Michna ou du Talmud) } : ce qu'on en sait.
 function savedLabel(source, book, a, b, refs) {
     refs = refs || {};
@@ -296,7 +296,7 @@ function savedLongPress(reader, start) {
     savedMenuOpen(reader, point, start.x, start.y);
 }
 
-// Installé une fois : l'appui long (doigt, stylet), le clic droit (souris), et le « clic » qui suit un appui long, avalé pour ne pas ouvrir la fiche du dictionnaire.
+// Installé une fois : l'appui long (doigt, stylet), le clic droit (souris), et le « clic » qui suit un appui long, avalé pour ne pas ouvrir la fiche du dictionnaire.
 (function savedInstall() {
     Object.keys(SAVED_READERS).forEach(reader => {
         const box = document.getElementById(SAVED_READERS[reader].box);
@@ -389,7 +389,7 @@ function savedResolve(item) {
     });
 }
 
-// Rouvre un passage dans son lecteur, au bon endroit ; « Retour » ramène ici.
+// Rouvre un passage dans son lecteur, au bon endroit ; « Retour » ramène ici.
 function savedOpenItem(item) {
     const p = SavedTextsCore.parseRef(item.ref);
     if (!p) return;
@@ -411,7 +411,7 @@ function savedOpenItem(item) {
     }
 }
 
-// --- L'écran « Textes sauvegardés » ---------------------------------------------------------------------------------------------------------------------
+// --- L'écran « Textes sauvegardés » ---------------------------------------------------------------------------------------------------------------------
 let savedFilter = '';       // '' : tout ; sinon une source
 let savedShown = SAVED_PAGE_SIZE;
 let savedEditing = '';      // la clé du passage dont la note est en cours d'écriture

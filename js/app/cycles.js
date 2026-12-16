@@ -1,11 +1,11 @@
 // =========================================================================
-// === LES CYCLES D'ÉTUDE COMMUNS : « Siyoumim à venir dans le monde » (écran « Ma progression », onglet Siyoumim) ===
+// === LES CYCLES D'ÉTUDE COMMUNS : « Siyoumim à venir dans le monde » (écran « Ma progression », onglet Siyoumim) ===
 // =========================================================================
 // Les cycles (Rambam, Téhilim, Houmach, Tanya, Daf Yomi, Michna Yomit) sont les mêmes pour tout le monde : le calcul est dans js/cyclesCore.js (pur, testé),
 // sans rien de l'utilisateur. Ici : l'affichage, du siyoum le plus proche au plus lointain. Ce n'est pas le suivi personnel (js/app/plans.js, js/app/siyoum.js).
 // Le jour et le calendrier (Israël ou diaspora) sont ceux de l'accueil. Tout passe par textContent.
 
-// « 7 janvier 2027 · 28 Tévet ».
+// « 7 janvier 2027 · 28 Tévet ».
 function cyclesDate(fixed) {
     const g = CalendarYearCore.fixedToGregorian(fixed);
     return g.day + (g.day === 1 ? 'er' : '') + ' ' + PLAN_MONTHS[g.month - 1] + ' ' + g.year + ' · ' + siyoumHebrewDate(fixed, false);
@@ -26,7 +26,7 @@ function cyclesEndText(s) {
 
 function cyclesRow(s, first, fixed, israel) {
     const name = t('cycles.' + s.id);
-    // Comme la reliure et la carte « par livre » : un bouton qui ouvre le livre, quand il y a quelque chose à ouvrir.
+    // Comme la reliure et la carte « par livre » : un bouton qui ouvre le livre, quand il y a quelque chose à ouvrir.
     const open = cyclesOpener(s, fixed, israel);
     const row = pEl(open ? 'button' : 'div', 'progress-card progress-next cycle-row' + (first ? ' is-first' : ''));
     if (open) { row.type = 'button'; row.onclick = open; }
@@ -61,13 +61,13 @@ function cyclesRow(s, first, fixed, israel) {
     return row;
 }
 
-// L'étagère « Mes livres » : une reliure par cycle, qui se remplit du bas vers le haut selon l'avancement du cycle. Par défaut l'ordre est fixe (celui de la Bibliothèque),
+// L'étagère « Mes livres » : une reliure par cycle, qui se remplit du bas vers le haut selon l'avancement du cycle. Par défaut l'ordre est fixe (celui de la Bibliothèque),
 // pour que chaque livre garde sa place d'un jour à l'autre ; un réglage met le prochain siyoum en premier.
 // La hauteur d'une reliure suit le volume du texte (CyclesCore.heightFraction : mots de nos données, échelle logarithmique) : de CYCLES_SPINE_MIN à CYCLES_SPINE_MAX pixels.
 const CYCLES_SPINE_MIN = 120, CYCLES_SPINE_MAX = 210;
 const CYCLES_ORDER_KEY = 'torahaxe_cycles_order_v1';
 
-// L'ordre des livres (étagère et cartes « par livre ») : 'library' (fixe, celui de la Bibliothèque) ou 'siyoum' (le prochain siyoum d'abord). Un réglage d'affichage, gardé sur l'appareil.
+// L'ordre des livres (étagère et cartes « par livre ») : 'library' (fixe, celui de la Bibliothèque) ou 'siyoum' (le prochain siyoum d'abord). Un réglage d'affichage, gardé sur l'appareil.
 function cyclesOrder() {
     try { return localStorage.getItem(CYCLES_ORDER_KEY) === 'siyoum' ? 'siyoum' : 'library'; } catch (e) { return 'library'; }
 }
@@ -156,7 +156,7 @@ function cyclesToday(s, fixed) {
     return null;
 }
 
-// Un élément « Aujourd'hui : … » rempli tout de suite ou, quand il faut un fichier, à son arrivée ; il reste vide (et caché) sans texte. `done(text)` : ce qu'on fait du texte.
+// Un élément « Aujourd'hui : … » rempli tout de suite ou, quand il faut un fichier, à son arrivée ; il reste vide (et caché) sans texte. `done(text)` : ce qu'on fait du texte.
 function cyclesTodayNode(s, fixed, className, done, plain) {
     const el = pEl('span', className);
     el.hidden = true;
@@ -179,7 +179,7 @@ function cyclesOpener(s, fixed, israel) {
     if (s.id === 'tehilim' && typeof openTehilim === 'function') return () => openTehilim(back);
     if (s.id === 'tanya' && typeof sefOpenTanya === 'function') return () => sefOpenTanya(back);
     if ((s.id === 'rambam3' || s.id === 'rambam1') && typeof sefOpenChapter === 'function' && typeof RambamYomiCore !== 'undefined') {
-        // Le premier chapitre du jour ; « suivant » (en bas de la lecture) mène aux autres.
+        // Le premier chapitre du jour ; « suivant » (en bas de la lecture) mène aux autres.
         const at = RambamYomiCore.openAt(RambamYomiCore.forFixed(fixed, s.id === 'rambam3' ? 3 : 1));
         return at ? () => sefOpenChapter('rambam', at.part, at.chapter, back) : null;
     }
@@ -251,7 +251,7 @@ function cyclesShelf(list, fixed, israel, redraw) {
 
 // --- L'étagère, puis la liste des siyoumim -------------------------------------------------------------------------------------------------------
 
-// « Année 5787 · il reste 291 jours jusqu'à Roch Hachana 5788 » : le calendrier seul, rien de personnel.
+// « Année 5787 · il reste 291 jours jusqu'à Roch Hachana 5788 » : le calendrier seul, rien de personnel.
 function cyclesYearLine(fixed) {
     const year = HebrewCalendarCore.hebrewFromFixed(fixed).year;
     const n = CalendarYearCore.hebrewNewYear(year + 1) - fixed;

@@ -1,7 +1,7 @@
 // MOUVEMENT — ce qui ne se règle pas en CSS seul : glissement des repères de la frise quand une carte
 // vient d'être posée, cascade d'une nouvelle question, rebond du score, vie perdue.
-// Tout le reste (écrans, modales, panneaux dévoilés, listes) est dans css/style.css, section « MOUVEMENT ».
-// Chaque fonction respecte « réduire les animations » : elle ne fait alors rien, et l'état final est déjà là.
+// Tout le reste (écrans, modales, panneaux dévoilés, listes) est dans css/style.css, section « MOUVEMENT ».
+// Chaque fonction respecte « réduire les animations » : elle ne fait alors rien, et l'état final est déjà là.
 
 const MOTION_EASE = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
 
@@ -12,7 +12,7 @@ function motionReduced() {
 // --- FRISE : les repères glissent vers leur nouvelle place ---------------------------------------------
 // renderTimeline() reconstruit toute la colonne, si bien que poser une carte décalait tout ce qui suit
 // d'un seul coup. On note donc où se trouvait chaque repère et chaque intervalle avant la reconstruction
-// (clé = data-flip), puis on les fait glisser de leur ancienne place à la nouvelle (technique « FLIP »).
+// (clé = data-flip), puis on les fait glisser de leur ancienne place à la nouvelle (technique « FLIP »).
 // Ce qui n'existait pas avant (la carte posée a sa propre animation CSS ; les deux intervalles qu'elle crée
 // se déploient en fondu) n'a pas d'ancienne place et ne glisse pas.
 function timelineFlipSnapshot(timeline) {
@@ -122,7 +122,7 @@ function initMotion() {
 }
 
 // --- PANNEAUX : la descente à la fermeture ------------------------------------------------------------------------------------------------------
-// À l'ouverture, les panneaux montent par du CSS pur (css/style.css, section « PANNEAUX ») : passer de display:none à visible suffit à lancer
+// À l'ouverture, les panneaux montent par du CSS pur (css/style.css, section « PANNEAUX ») : passer de display:none à visible suffit à lancer
 // l'animation, et un panneau déjà ouvert dont le contenu change ne la rejoue donc pas. À la fermeture, il faut garder le panneau à l'écran le
 // temps qu'il descende : `motionLeave` pose `is-leaving` (le CSS le fait descendre), puis appelle `hide` (qui le masque vraiment).
 // `instant` : masque tout de suite (un panneau en remplace un autre, changement d'écran). `motionEnter` annule une descente en cours (réouverture).

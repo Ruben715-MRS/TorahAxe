@@ -3,10 +3,10 @@
 // =========================================================================
 // Les données sont dans js/periodsData.js ; l'écran dans js/app/periods.js. Ici, ce qui se calcule, testé dans tests/periodsCore.test.js :
 //  - les dates d'une période pour une année hébraïque (selon le rite quand la fin en dépend ; Israël ou diaspora pour le 9 Av déplacé) et ses sous-périodes ;
-//  - ce qui est en cours un jour donné, et ce qui vient ensuite (la liste de l'écran, la carte « En ce moment » de l'écran Aujourd'hui) ;
+//  - ce qui est en cours un jour donné, et ce qui vient ensuite (la liste de l'écran, la carte « En ce moment » de l'écran Aujourd'hui) ;
 //  - le statut d'une règle pour un rite, un profil (homme / femme) et une sous-période, avec l'usage des autres rites ;
 //  - la vue d'une période : règles groupées par rubrique, filtrées par statut.
-// Les jours sont des « jours fixes » (voir js/hebrewCalendarCore.js). Le champ `review` des données n'est jamais rendu ici : seule reviewList() le lit.
+// Les jours sont des « jours fixes » (voir js/hebrewCalendarCore.js). Le champ `review` des données n'est jamais rendu ici : seule reviewList() le lit.
 
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./periodsData.js'), require('./hebrewCalendarCore.js'));

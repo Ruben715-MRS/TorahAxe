@@ -1,5 +1,5 @@
 // =========================================================================
-// === « DANS QUELLE PARACHA ? » : LE JEU DU VERSET (onglet « Jouer ») ===
+// === « DANS QUELLE PARACHA ? » : LE JEU DU VERSET (onglet « Jouer ») ===
 // =========================================================================
 // Les règles sont dans js/verseGameCore.js (pur, testé) : un verset tiré au hasard dans la Torah, 100 points, un indice (le verset suivant) pour 20 points, une
 // mauvaise réponse pour 20 points, la paracha dévoilée à zéro. Ici : le chargement du texte (les cinq livres de data/tanakh/, 2 Mo une seule fois, plus
@@ -26,7 +26,7 @@ function openVerseGame(fromScreen) {
     versegameSetup();
 }
 
-// Le mode du jeu (« Verset » ou « Contenu ») : mémorisé sur l'appareil.
+// Le mode du jeu (« Verset » ou « Contenu ») : mémorisé sur l'appareil.
 function parashagameMode(mode) {
     versegameMode = mode === 'content' ? 'content' : 'verse';
     QuizUI.savePrefs(VERSEGAME_PREFS_KEY, { fr: versegameFr, mode: versegameMode });
@@ -90,7 +90,7 @@ function versegameSummaryOf(i) {
     return t('tools.cmd_parachiot_' + ['g', 'e', 'l', 'n', 'd'][p.book - 1] + rank + '_text');
 }
 
-// Le statut : « Verset n sur 5 » ou « Résumé n sur 5 » selon le mode.
+// Le statut : « Verset n sur 5 » ou « Résumé n sur 5 » selon le mode.
 function versegameStatus(g) {
     QuizUI.status('parashagame', g);
     if (g.cfg === VerseGameCore.CONTENT_CFG) document.getElementById('parashagame-status').textContent = t('parashagame.status_content', { n: g.index + 1, total: g.questions.length, score: g.score });
@@ -246,7 +246,7 @@ function parashagameContinue() {
     versegameRender();
 }
 
-// « Lire la paracha » : ouvre le Tanakh sur la paracha du verset, « Retour » ramène à la partie en cours.
+// « Lire la paracha » : ouvre le Tanakh sur la paracha du verset, « Retour » ramène à la partie en cours.
 function parashagameOpenParasha() {
     const q = versegame && VerseGameCore.question(versegame);
     if (!q) return;

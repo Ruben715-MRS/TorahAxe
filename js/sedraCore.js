@@ -14,7 +14,7 @@
 }(typeof self !== 'undefined' ? self : this, function (CY, HC, TABLES) {
     'use strict';
 
-    // Le type d'une année : « L » (embolismique) ou « p » (simple), le jour de Roch Hachana (1 lundi, 2 mardi, 4 jeudi, 6 Chabbat), et la longueur : D, R ou C. Même clé que scripts/build_sedra.js.
+    // Le type d'une année : « L » (embolismique) ou « p » (simple), le jour de Roch Hachana (1 lundi, 2 mardi, 4 jeudi, 6 Chabbat), et la longueur : D, R ou C. Même clé que scripts/build_sedra.js.
     function keyOf(year) {
         var months = HC.monthsOf(year);
         var heshvan = months.filter(function (m) { return m.id === 'Heshvan'; })[0].days, kislev = months.filter(function (m) { return m.id === 'Kislev'; })[0].days;

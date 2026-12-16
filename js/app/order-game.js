@@ -1,5 +1,5 @@
 // =========================================================================
-// === « LE BON ORDRE » : LE JEU DE CLASSEMENT (onglet « Jouer ») ===
+// === « LE BON ORDRE » : LE JEU DE CLASSEMENT (onglet « Jouer ») ===
 // =========================================================================
 // Les règles et les listes sont dans js/orderGameCore.js (pur, testé) : cinq éléments en désordre, à remettre dans l'ordre de la Torah, du Tanakh, de la Michna, du Talmud, des
 // générations, des fils de Jacob ou des rois ; 20 points par élément à la bonne place. Ici : le chargement des index (parachiot, Tanakh, Michna, Talmud : environ 40 Ko, une

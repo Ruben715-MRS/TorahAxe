@@ -1,10 +1,10 @@
 // =========================================================================
-// === TORAHAXE — « QUI SUIS-JE ? » : LES PERSONNAGES DE LA BIBLE ET LEURS INDICES (données écrites à la main) ===
+// === TORAHAXE — « QUI SUIS-JE ? » : LES PERSONNAGES DE LA BIBLE ET LEURS INDICES (données écrites à la main) ===
 // =========================================================================
 // Vingt-neuf personnages de la Bible, chacun avec cinq indices qui vont du plus vague au plus précis (le dernier suffit à le reconnaître parmi tous les autres).
-// Chaque indice est un fait du texte biblique (Genèse à Chroniques) ou, quand c'est une tradition, il le dit (« selon la tradition »). Aucun indice ne contient le nom
+// Chaque indice est un fait du texte biblique (Genèse à Chroniques) ou, quand c'est une tradition, il le dit (« selon la tradition »). Aucun indice ne contient le nom
 // du personnage ni l'un de ses autres noms (tests/whoGameCore.test.js le vérifie), et ils sont écrits à la première personne, au féminin pour les femmes.
-// Les noms français sont ceux de l'arbre généalogique de l'outil (js/genealogyCore.js : « Anne » pour Hanna, « Bath-Schéba », « Sanson »…).
+// Les noms français sont ceux de l'arbre généalogique de l'outil (js/genealogyCore.js : « Anne » pour Hanna, « Bath-Schéba », « Sanson »…).
 // Les sages du Talmud, eux, ne sont pas écrits ici : leurs indices sont tirés du dictionnaire araméen (js/gemaraCore.js), par js/whoGameCore.js.
 // Champs : id, fr, he, sex ('m' | 'f'), grp (le groupe, pour choisir des fausses réponses voisines), aliases (autres noms, à ne jamais montrer), clues (5 indices).
 // Contenu écrit à la main d'après le texte biblique : à relire par une personne compétente.
@@ -30,7 +30,7 @@
         { id: 'abraham', fr: 'Abraham', he: 'אברהם', sex: 'm', grp: 'patriarches', aliases: ['Abram'], clues: [
             'J’ai vécu 175 ans.',
             'Mon père s’appelait Téra’h ; mes frères, Na’hor et Haran.',
-            'Dieu m’a dit : « Va-t’en de ton pays, de ta famille et de la maison de ton père. »',
+            'Dieu m’a dit : « Va-t’en de ton pays, de ta famille et de la maison de ton père. »',
             'J’ai acheté la grotte de Makhpéla pour y enterrer mon épouse.',
             'J’ai failli sacrifier mon fils Isaac sur l’ordre de Dieu, puis un bélier a pris sa place.'] },
         { id: 'sara', fr: 'Sara', he: 'שרה', sex: 'f', grp: 'matriarches', aliases: ['Sarah', 'Saraï', 'Yisca'], clues: [
@@ -148,16 +148,16 @@
             'J’ai fait célébrer une Pâque que l’on n’avait pas vue depuis les juges.',
             'Je suis mort à Méguiddo, en affrontant le pharaon Néko.'] },
         { id: 'elie', fr: 'Élie', he: 'אליהו', sex: 'm', grp: 'prophetes', aliases: ['Eliyahou'], clues: [
-            'Je suis originaire de Guilad, et on m’appelle « le Tichbite ».',
+            'Je suis originaire de Guilad, et on m’appelle « le Tichbite ».',
             'Des corbeaux m’ont apporté du pain et de la viande près d’un torrent.',
             'J’ai défié quatre cent cinquante prophètes de Baal sur le mont Carmel.',
             'J’ai entendu Dieu non dans le vent, le tremblement de terre ou le feu, mais dans une voix de fin silence.',
             'Je suis monté au ciel dans un tourbillon, sur un char de feu ; mon disciple Élisée m’a succédé.'] },
         { id: 'isaie', fr: 'Isaïe', he: 'ישעיהו', sex: 'm', grp: 'prophetes', aliases: ['Yechayahou'], clues: [
             'J’ai prophétisé à Jérusalem, sous plusieurs rois de Juda, dont Ouzias et Ahaz.',
-            'J’ai vu le Seigneur sur un trône élevé, entouré de séraphins qui disaient : « Saint, saint, saint ».',
+            'J’ai vu le Seigneur sur un trône élevé, entouré de séraphins qui disaient : « Saint, saint, saint ».',
             'J’ai annoncé que de la tige de Jessé sortirait un rejeton.',
-            'J’ai annoncé que « les loups habiteront avec les agneaux ».',
+            'J’ai annoncé que « les loups habiteront avec les agneaux ».',
             'J’ai conseillé le roi Ézéchias pendant le siège de Jérusalem par Sennachérib.'] },
         { id: 'jeremie', fr: 'Jérémie', he: 'ירמיהו', sex: 'm', grp: 'prophetes', aliases: ['Yirmiyahou'], clues: [
             'Je viens d’une famille de prêtres d’Anatot.',
@@ -185,7 +185,7 @@
             'J’ai démasqué Haman devant le roi Assuérus : on fête chaque année ce sauvetage à Pourim.'] },
         { id: 'ruth', fr: 'Ruth', he: 'רות', sex: 'f', grp: 'autres', aliases: [], clues: [
             'Je ne suis pas née dans le peuple d’Israël : je viens de Moab.',
-            'J’ai dit à ma belle-mère : « Où tu iras, j’irai ; ton peuple sera mon peuple. »',
+            'J’ai dit à ma belle-mère : « Où tu iras, j’irai ; ton peuple sera mon peuple. »',
             'J’ai glané dans le champ d’un homme de Bethléem pendant la moisson des orges.',
             'J’ai épousé Boaz, qui m’a rachetée.',
             'Je suis l’arrière-grand-mère du roi David.'] }

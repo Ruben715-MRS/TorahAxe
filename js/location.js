@@ -7,7 +7,7 @@
 // navigateur, qui demande elle-même l'autorisation.
 //
 // Demandé une seule fois, à la première ouverture d'une carte (voir askOnce) : un refus
-// n'est jamais redemandé. Le bouton « Me localiser » reste disponible ensuite.
+// n'est jamais redemandé. Le bouton « Me localiser » reste disponible ensuite.
 // Best-effort, comme js/notifications.js : une erreur de GPS ne bloque jamais la carte.
 
 var TorahAxeLocation = (function () {
@@ -65,7 +65,7 @@ var TorahAxeLocation = (function () {
             .catch(function () { return false; });
     }
 
-    // Position pour un clic sur « Me localiser » : demande l'autorisation si besoin.
+    // Position pour un clic sur « Me localiser » : demande l'autorisation si besoin.
     function locate() {
         if (!plugin()) return currentPosition();
         return status().then(function (s) {
@@ -102,7 +102,7 @@ var TorahAxeLocation = (function () {
         }).catch(function () {});
     }
 
-    // Contrôle MapLibre « Me localiser » (un bouton dans le coin de la carte).
+    // Contrôle MapLibre « Me localiser » (un bouton dans le coin de la carte).
     // onLocated(pos) reçoit la position ; onFailed() si elle n'est pas disponible.
     function locateControl(onLocated, onFailed) {
         var container = null;

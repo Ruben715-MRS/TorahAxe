@@ -2,10 +2,10 @@
 // === LES TROIS SEMAINES : LA CARTE DE L'ACCUEIL ET L'ÉCRAN ===
 // =========================================================================
 // Du lendemain du 17 Tamouz à la veille du 9 Av (les jours de jeûne et leurs veilles ont la carte du jeûne), la carte de droite de l'accueil
-// devient la carte des Trois Semaines (brun cendre) : une jauge « jour N / 21 » jusqu'au 9 Av.
-// L'écran : le sens de ces semaines, ce qui est interdit en ce moment selon le rite et ce qui s'ajoute bientôt (les règles viennent de « Périodes et
-// usages », js/periodsData.js, période `troissemaines` : une seule source), le Chabbat qui vient et sa haftara, Chehé'héyanou, l'usage du rite,
-// et une barre fixe « Lois et coutumes » | « Tikoun 'Hatsot » | « Siddour ». Les jours viennent de js/threeWeeksCore.js.
+// devient la carte des Trois Semaines (brun cendre) : une jauge « jour N / 21 » jusqu'au 9 Av.
+// L'écran : le sens de ces semaines, ce qui est interdit en ce moment selon le rite et ce qui s'ajoute bientôt (les règles viennent de « Périodes et
+// usages », js/periodsData.js, période `troissemaines` : une seule source), le Chabbat qui vient et sa haftara, Chehé'héyanou, l'usage du rite,
+// et une barre fixe « Lois et coutumes » | « Tikoun 'Hatsot » | « Siddour ». Les jours viennent de js/threeWeeksCore.js.
 
 let bhmReturn = 'screen-main';
 
@@ -36,7 +36,7 @@ function bhmOpenLaws() { if (typeof openPeriod === 'function') openPeriod('trois
 function bhmOpenHatsot() { openSiddurPrayer('hatsot'); }
 function bhmOpenSiddur() { openTool('siddur', 'screen-troissemaines'); }
 
-// « 2 Av (16 juil.) »
+// « 2 Av (16 juil.) »
 function bhmDate(fixed) {
     const h = HebrewCalendarCore.hebrewFromFixed(fixed);
     return h.day + ' ' + hcalMonthName(h.year, h.month) + ' (' + hcalGregorianText(fixed, { weekday: undefined, day: 'numeric', month: 'short' }) + ')';
@@ -57,7 +57,7 @@ function bhmRuleList(items) {
         li.appendChild(pourimEl('span', 'bhm-mark', PeriodsData.STATUS[it.st].symbol));
         const txt = pourimEl('span', '');
         txt.appendChild(pourimEl('b', '', it.fr));
-        const extra = it.note || (it.st === 'avoid' ? PeriodsData.STATUS.avoid.fr : '');   // la précision dit souvent déjà « mieux vaut s'en abstenir »
+        const extra = it.note || (it.st === 'avoid' ? PeriodsData.STATUS.avoid.fr : '');   // la précision dit souvent déjà « mieux vaut s'en abstenir »
         if (extra) txt.appendChild(pourimEl('small', '', extra));
         li.appendChild(txt);
         ul.appendChild(li);

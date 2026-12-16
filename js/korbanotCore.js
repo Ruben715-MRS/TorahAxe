@@ -29,7 +29,7 @@
     }
 
     // --- Le tableau des offrandes ----------------------------------------------------------------------------------------
-    // `f` : { type, scope, species, sex, duty, holiness, query } ; une valeur absente, vide ou « all » ne filtre pas.
+    // `f` : { type, scope, species, sex, duty, holiness, query } ; une valeur absente, vide ou « all » ne filtre pas.
     function active(v) { return v !== undefined && v !== null && v !== '' && v !== 'all'; }
 
     function filterRows(f) {
@@ -99,14 +99,14 @@
 
     // --- Les fractions de mesure -------------------------------------------------------------------------------------------
     function gcd(a, b) { return b ? gcd(b, a % b) : a; }
-    // Des douzièmes de hin, écrits en fractions simples : 3 → « 1/4 hin », 6 → « 1/2 hin », 25 → « 2 hin et 1/12 ».
+    // Des douzièmes de hin, écrits en fractions simples : 3 → « 1/4 hin », 6 → « 1/2 hin », 25 → « 2 hin et 1/12 ».
     function hinText(twelfths) {
         var whole = Math.floor(twelfths / 12), rem = twelfths % 12;
         var frac = rem ? (rem / gcd(rem, 12)) + '/' + (12 / gcd(rem, 12)) : '';
         if (!whole) return frac ? frac + ' hin' : '0 hin';
         return whole + ' hin' + (frac ? ' et ' + frac : '');
     }
-    // Des dixièmes d'épha, en décimal à la française : 10 → « 1 épha », 25 → « 2,5 épha », 3 → « 3/10 d'épha ».
+    // Des dixièmes d'épha, en décimal à la française : 10 → « 1 épha », 25 → « 2,5 épha », 3 → « 3/10 d'épha ».
     function ephaText(tenths) {
         if (tenths < 10) return tenths + '/10 d\'épha';
         return String(tenths / 10).replace('.', ',') + ' épha';
@@ -128,7 +128,7 @@
     }
 
     // --- Les mena'hot -----------------------------------------------------------------------------------------------------------------
-    // `f` : { flour: 'blé' | 'orge', incense: 'oui' | 'non', burned, scope, query } ; « individuel » et « collectif » gardent aussi les lignes « les deux ».
+    // `f` : { flour: 'blé' | 'orge', incense: 'oui' | 'non', burned, scope, query } ; « individuel » et « collectif » gardent aussi les lignes « les deux ».
     function filterMenahot(f) {
         f = f || {};
         var q = active(f.query) ? normalize(f.query) : '';

@@ -1,4 +1,4 @@
-// Ce qu'un jour a de spécial, pour la vue « Semaine » des Zmanim : fêtes, 'Hol haMoed, Roch 'Hodech, bougies de Hanouka, veille de fête. Pur : testable sous `npm test`.
+// Ce qu'un jour a de spécial, pour la vue « Semaine » des Zmanim : fêtes, 'Hol haMoed, Roch 'Hodech, bougies de Hanouka, veille de fête. Pur : testable sous `npm test`.
 // Rend des éléments structurés (pas de texte) : { level, parts }. `level` : 'yomtov' (jour de fête où l'on ne travaille pas), 'special' (autre fête, jeûne, Hanouka,
 // 'Hol haMoed), 'minor' (Roch 'Hodech, veille de fête) ou null. L'écran écrit les phrases (js/app/zmanim.js, zmWeekNoteLines).
 (function (root, factory) {

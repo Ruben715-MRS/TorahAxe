@@ -40,8 +40,8 @@ function getAxisColor(axeName) {
 
 // --- LONGUEUR DE LA MANCHE ---
 // Tous les modes qui piochent dans un thème passaient par le même bloc,
-// recopié à l'identique sept fois : « les événements du thème (ou de la
-// révision), moins ceux qu'une Sélection a écartés ». Il vit désormais ici,
+// recopié à l'identique sept fois : « les événements du thème (ou de la
+// révision), moins ceux qu'une Sélection a écartés ». Il vit désormais ici,
 // et c'est du même coup le seul endroit où appliquer la longueur de manche.
 //
 // Deux portes plutôt qu'une : `getModePoolRaw` rend le vivier entier, que la
@@ -50,7 +50,7 @@ function getAxisColor(axeName) {
 // rend une manche.
 // Sélecteur affiché sous l'en-tête de l'écran des modes. Il se redessine à
 // chaque ouverture parce que la taille du vivier change avec le thème, mais
-// aussi avec le filtre d'axes ou les ⭐ Incontournables : « 20 » n'a plus de
+// aussi avec le filtre d'axes ou les ⭐ Incontournables : « 20 » n'a plus de
 // sens une fois l'axe réduit à 14 événements.
 function renderRoundLengthPicker() {
     const box = document.getElementById('round-length');
@@ -65,8 +65,8 @@ function renderRoundLengthPicker() {
     if (!choices.length) return;
 
     const current = resolveRoundLength(appSettings.roundLength, poolSize);
-    // Un seul bouton actif, même quand deux jouent la même partie (« 50 » et
-    // « Tout » sur un thème de 50 pile) : voir activeRoundLengthChoice.
+    // Un seul bouton actif, même quand deux jouent la même partie (« 50 » et
+    // « Tout » sur un thème de 50 pile) : voir activeRoundLengthChoice.
     const activeChoice = activeRoundLengthChoice(choices, appSettings.roundLength, poolSize);
     choices.forEach(choice => {
         const btn = document.createElement('button');
@@ -144,11 +144,11 @@ function initAxes() {
     // Comparaison sur l'identité du thème, et non sur sa liste d'axes :
     // openThemeAt() renseigne déjà currentThemeAxes avec les axes du thème
     // qu'on vient d'ouvrir avant d'afficher cet écran, si bien qu'une
-    // comparaison de listes se concluait toujours par « même thème ». La
+    // comparaison de listes se concluait toujours par « même thème ». La
     // sélection du thème précédent restait alors active : les axes du
     // nouveau thème s'affichaient tous décochés, le sous-titre annonçait
-    // « 0 événement sélectionné », et lancer un mode se soldait par
-    // « Ce thème ne contient aucun événement » sur un thème qui en a 50.
+    // « 0 événement sélectionné », et lancer un mode se soldait par
+    // « Ce thème ne contient aucun événement » sur un thème qui en a 50.
     const sameTheme = selectedAxesThemeId === theme.id;
     currentThemeAxes = axes;
     if (!sameTheme || selectedAxes.size === 0) {
@@ -158,8 +158,8 @@ function initAxes() {
     renderAxesScreen();
 }
 
-// Les axes proposés à l'écran : ceux du thème, plus « Sans axe » pour un thème personnalisé dont certains
-// événements n'en ont pas — sans quoi « Continuer avec ces axes » les écarterait en silence.
+// Les axes proposés à l'écran : ceux du thème, plus « Sans axe » pour un thème personnalisé dont certains
+// événements n'en ont pas — sans quoi « Continuer avec ces axes » les écarterait en silence.
 function axesScreenList(theme) {
     const list = currentThemeAxes.slice();
     if (theme.isCustom && list.length && theme.events.some(e => !e.axe)) list.push(NO_AXIS);
@@ -228,7 +228,7 @@ function renderAxesScreen() {
     document.getElementById('axes-continue-btn').disabled = selectedAxes.size === 0;
     document.getElementById('axes-minigames-btn').disabled = selectedAxes.size === 0;
 
-    // « Tout sélectionner » / « Tout désélectionner » : l'état courant est
+    // « Tout sélectionner » / « Tout désélectionner » : l'état courant est
     // celui du bouton enfoncé, comme pour le sélecteur de longueur de manche.
     const allSelected = selectedAxes.size === axesList.length;
     const noneSelected = selectedAxes.size === 0;

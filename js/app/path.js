@@ -4,8 +4,8 @@
 // Les règles (mondes, niveaux, étoiles, déblocage, monde du moment, composition des niveaux) sont dans js/pathCore.js ; les questions et les fiches
 // dans js/pathLessons.js. Ici : l'écran `#screen-path` et ses quatre vues (la carte `-setup`, la partie `-play`, le bilan `-over`, l'aide-mémoire
 // `-fiches`), la progression enregistrée (localStorage, `torahaxe_path_v1`) et le passage à la progression générale (js/app/progress.js, jeu `path`).
-// Les questions à choix passent par l'écran commun js/app/quiz-ui.js (préfixe `path`) ; les questions « dans l'ordre » reprennent les pastilles du
-// jeu « Le bon ordre ». Tout ce qui vient des données passe par textContent.
+// Les questions à choix passent par l'écran commun js/app/quiz-ui.js (préfixe `path`) ; les questions « dans l'ordre » reprennent les pastilles du
+// jeu « Le bon ordre ». Tout ce qui vient des données passe par textContent.
 
 const PATH_KEY = 'torahaxe_path_v1';
 // Mise en page de la carte (unités du viewBox SVG : 300 de large), comme dans HistoriAxe.
@@ -21,9 +21,9 @@ const PATH_GROUNDS = {
 
 let pathReturn = 'screen-main';
 let pathRun = null;          // la partie en cours (PathCore.createRun)
-let pathPlaced = [];         // « dans l'ordre » : les indices d'étapes posés
+let pathPlaced = [];         // « dans l'ordre » : les indices d'étapes posés
 let pathView = 'map';        // 'map' | 'play' | 'over' | 'fiches' | 'recap'
-let pathLastRun = null;      // la dernière partie finie, pour « Revoir ce qu'on a vu » depuis le bilan
+let pathLastRun = null;      // la dernière partie finie, pour « Revoir ce qu'on a vu » depuis le bilan
 let pathIsland = null;       // l'identifiant de l'île affichée seule sur la carte, ou null (la carte des mondes)
 
 function pathProgress() { return PathCore.normalizeProgress(QuizUI.loadPrefs(PATH_KEY)); }
@@ -81,7 +81,7 @@ function pathSetView(view) {
     if (screen) screen.scrollTop = 0;
 }
 
-// La ligne du Chemin dans l'onglet « Jouer » et la carte de l'accueil : le prochain niveau et les étoiles.
+// La ligne du Chemin dans l'onglet « Jouer » et la carte de l'accueil : le prochain niveau et les étoiles.
 function pathHomeDesc() {
     const progress = pathProgress();
     const target = PathCore.focusTarget(progress, pathSeason());
@@ -91,7 +91,7 @@ function pathHomeDesc() {
     return t('path.home_next', { world: located.world.title, title: located.level.title }) + ' · ' + stars;
 }
 
-// La carte de l'onglet « Aujourd'hui » : le titre du prochain niveau en grand, son monde et les étoiles dessous.
+// La carte de l'onglet « Aujourd'hui » : le titre du prochain niveau en grand, son monde et les étoiles dessous.
 function pathCardParts() {
     const progress = pathProgress();
     const target = PathCore.focusTarget(progress, pathSeason());
@@ -121,7 +121,7 @@ function pathEl(tag, className, text) {
     return el;
 }
 
-// Le bandeau du monde du moment : ouvert (jouable), ou annoncé (« bientôt »).
+// Le bandeau du monde du moment : ouvert (jouable), ou annoncé (« bientôt »).
 function pathRenderSeason() {
     const box = document.getElementById('path-season');
     const s = pathSeasonInfo();
@@ -149,7 +149,7 @@ function renderPath() {
     let currentNode = null;
     document.getElementById('path-season').classList.toggle('hidden', !!pathIsland || document.getElementById('path-season').classList.contains('hidden'));
     if (pathIsland) {
-        // Une île : sa seule piste ; son niveau « à jouer » est le premier ouvert qu'on n'a pas réussi.
+        // Une île : sa seule piste ; son niveau « à jouer » est le premier ouvert qu'on n'a pas réussi.
         const island = PathCore.findWorld(pathIsland);
         const first = PathCore.levelsOf(island).find(l => PathCore.isUnlocked(island, l.id, progress, season) && PathCore.starsOf(progress, l.id) === 0);
         const block = pathEl('section', 'path-arc');
@@ -160,7 +160,7 @@ function renderPath() {
         if (currentNode && typeof currentNode.scrollIntoView === 'function') requestAnimationFrame(() => currentNode.scrollIntoView({ block: 'center' }));
         return;
     }
-    // On gravit la carte : le premier arc en bas, les suivants au-dessus. Dans un arc, les mondes à venir sont réunis en une carte « bientôt ».
+    // On gravit la carte : le premier arc en bas, les suivants au-dessus. Dans un arc, les mondes à venir sont réunis en une carte « bientôt ».
     PathCore.ARCS.slice().reverse().forEach(arc => {
         const worlds = PathCore.WORLDS.filter(w => w.arc === arc.id);
         const block = pathEl('section', 'path-arc');
@@ -196,7 +196,7 @@ function pathSoonCard(worlds) {
     return card;
 }
 
-// Un monde jouable : son en-tête, sa note (fermé, « je connais déjà »), sa piste. Renvoie la pastille du niveau à jouer si elle est dans ce monde.
+// Un monde jouable : son en-tête, sa note (fermé, « je connais déjà »), sa piste. Renvoie la pastille du niveau à jouer si elle est dans ce monde.
 function pathRenderWorld(container, world, progress, currentId, season) {
     const levels = PathCore.levelsOf(world);
     const open = PathCore.isWorldUnlocked(world, progress, season);
@@ -298,7 +298,7 @@ function pathLockedText(world) {
     return world.feast ? base + ' ' + t('path.locked_feast', { n: PathCore.SEASON_LEAD_DAYS }) : base;
 }
 
-// Sous l'en-tête : pourquoi le monde est fermé, que c'est le monde du moment, ou « je connais déjà » (Monde 0).
+// Sous l'en-tête : pourquoi le monde est fermé, que c'est le monde du moment, ou « je connais déjà » (Monde 0).
 function pathRenderWorldNote(section, world, progress, open, season) {
     if (!open) {
         section.appendChild(pathEl('p', 'path-world-note', pathLockedText(world)));
@@ -321,7 +321,7 @@ function pathRenderWorldNote(section, world, progress, open, season) {
 }
 
 // --- La fiche d'un niveau ----------------------------------------------------------------------------------------------------------------------------
-// « 8 questions, dont 2 de Maîtres et élèves » : ce que contient le niveau.
+// « 8 questions, dont 2 de Maîtres et élèves » : ce que contient le niveau.
 function pathStagesText(level) {
     let lessons = 0, games = 0;
     const names = [];
@@ -365,7 +365,7 @@ function pathOpenSheet(levelId) {
     play.classList.toggle('hidden', !unlocked);
     play.textContent = t(stars > 0 ? 'path.replay' : 'path.play');
     play.onclick = () => pathStartLevel(level.id);
-    // « Revoir la leçon » : pour un niveau réussi, sa fiche et toutes ses questions avec leur réponse.
+    // « Revoir la leçon » : pour un niveau réussi, sa fiche et toutes ses questions avec leur réponse.
     const recapBtn = document.getElementById('path-sheet-fiche');
     recapBtn.classList.toggle('hidden', stars === 0);
     recapBtn.onclick = () => pathOpenRecap(level.id, null);
@@ -474,7 +474,7 @@ function pathAnswer(choice) {
     QuizUI.resolve('path', run, q, choice, info);
 }
 
-// « Dans l'ordre » : les places numérotées (on touche une étape posée pour la retirer), puis les étapes qui restent.
+// « Dans l'ordre » : les places numérotées (on touche une étape posée pour la retirer), puis les étapes qui restent.
 function pathOrderChip(label, onclick) {
     const btn = pathEl('button', 'ordergame-chip', label);
     btn.type = 'button';
@@ -591,7 +591,7 @@ function pathFinish() {
         nextBtn.textContent = t('path.next_level', { title: n.level.title });
         nextBtn.onclick = () => pathStartLevel(nextTarget.levelId);
     }
-    // « Revoir ce qu'on a vu » : proposé après chaque partie, gagnée ou non, jamais imposé.
+    // « Revoir ce qu'on a vu » : proposé après chaque partie, gagnée ou non, jamais imposé.
     pathLastRun = run;
     const recapBtn = document.getElementById('path-over-recap');
     recapBtn.textContent = sum.missed.length ? t('path.recap_button_missed', { n: sum.missed.length }) : t('path.recap_button');

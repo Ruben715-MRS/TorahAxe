@@ -13,7 +13,7 @@
 //   { part: 'toggle', id, on, label, cls }        une case à cocher (`-<id>`), `on` : la fonction appelée au changement, `label` : la clé du texte, `checked`
 //   { part: 'how', keys: ['how', …] }             des paragraphes d'explication (clés `<id>.<clé>`) ; une clé peut être { head: 'clé du titre', key: 'clé du texte' } : un paragraphe
 //                                                 avec son titre en gras devant le texte
-//   { part: 'start', id: true }                   le bouton « Jouer » (avec l'identifiant `-start` si `id`)
+//   { part: 'start', id: true }                   le bouton « Jouer » (avec l'identifiant `-start` si `id`)
 // Pièces de la partie :
 //   { part: 'question' } { part: 'word', french, cls } { part: 'he' } { part: 'timer', seconds } { part: 'options', cls }
 //   { part: 'feedback', body: ['text', 'extra', 'note', { el }], actions: [{ key, fn, cls }] }   la fiche après la réponse ; `body` : ce qu'elle contient (défaut : text, note)
@@ -128,7 +128,7 @@ const GameScreen = (function () {
     return { build: build, mountAll: mountAll };
 })();
 GameScreen.mountAll(GamesCatalog.GAMES);
-// Les jeux jouables à plusieurs (catalogue : `multi: true`) reçoivent le bouton « Jouer à plusieurs » dans leurs réglages (écran généré ou écrit à la main).
+// Les jeux jouables à plusieurs (catalogue : `multi: true`) reçoivent le bouton « Jouer à plusieurs » dans leurs réglages (écran généré ou écrit à la main).
 // Les écrans écrits à la main (Mots du Tanakh, Mots de la Guémara) sont dans le HTML qui suit les scripts : on attend que la page soit lue.
 const gameScreenMountMulti = () => GamesCatalog.GAMES.forEach(game => { if (game.multi) QuizUI.multiMount(game.id); });
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', gameScreenMountMulti);

@@ -1,10 +1,10 @@
 // =========================================================================
-// === PROGRESSION : SÉRIE DE JOURS, NIVEAUX PAR DOMAINE, BADGES, MÉDAILLES, SIYOUMIM (écran « Ma progression ») ===
+// === PROGRESSION : SÉRIE DE JOURS, NIVEAUX PAR DOMAINE, BADGES, MÉDAILLES, SIYOUMIM (écran « Ma progression ») ===
 // =========================================================================
-// L'écran a deux onglets, deux registres qu'on ne mélange pas : « Siyoumim » (l'étude achevée : les plans en cours et les diplômes, js/app/siyoum.js)
-// et « Médailles et jeux » (la série, les médailles des mondes du Chemin et de chaque jeu, les niveaux, les badges). Un siyoum ne rapporte pas de points.
+// L'écran a deux onglets, deux registres qu'on ne mélange pas : « Siyoumim » (l'étude achevée : les plans en cours et les diplômes, js/app/siyoum.js)
+// et « Médailles et jeux » (la série, les médailles des mondes du Chemin et de chaque jeu, les niveaux, les badges). Un siyoum ne rapporte pas de points.
 // Le calcul est dans js/progressCore.js (pur, testé). Ici : le registre (localStorage, `torahaxe_progress_v1`), l'enregistrement d'une partie terminée (`progressRecord`, appelé à la
-// fin de chaque jeu : par QuizUI.finish pour les jeux à questions, par la roue des fêtes et par les frises), le résumé qu'on affiche en fin de partie, la carte « Série » de l'accueil
+// fin de chaque jeu : par QuizUI.finish pour les jeux à questions, par la roue des fêtes et par les frises), le résumé qu'on affiche en fin de partie, la carte « Série » de l'accueil
 // et l'écran de progression. Le jour est celui de l'accueil (le lieu de l'écran Zmanim, ou l'appareil). Tout ce qui vient des données passe par textContent.
 
 const PROGRESS_KEY = 'torahaxe_progress_v1';
@@ -26,7 +26,7 @@ function progressDomainName(id) { return t('progress.domain_' + id); }
 
 function progressStreakText(n) { return t(n === 1 ? 'progress.streak_one' : 'progress.streak_many', { n: n }); }
 
-// Une partie terminée : on l'enregistre et on renvoie le résumé à afficher en fin de partie (« +82 points d'expérience · Série : 4 jours · Nouveau badge : … »). Ne lève jamais :
+// Une partie terminée : on l'enregistre et on renvoie le résumé à afficher en fin de partie (« +82 points d'expérience · Série : 4 jours · Nouveau badge : … »). Ne lève jamais :
 // un registre qui ne s'écrit pas ne doit jamais gêner la fin d'une partie. `xp` (facultatif) remplace le calcul d'après le score.
 function progressRecord(game, score, max, xp) {
     try {
@@ -52,7 +52,7 @@ function progressRecord(game, score, max, xp) {
 
 function progressGameName(id) { const g = GamesCatalog.byId(id); return g ? g.fr : id; }
 
-// La médaille d'un jeu, pour sa carte dans l'onglet « Jouer » (null s'il n'en a pas encore) : une pastille dessinée, avec son nom pour les lecteurs d'écran.
+// La médaille d'un jeu, pour sa carte dans l'onglet « Jouer » (null s'il n'en a pas encore) : une pastille dessinée, avec son nom pour les lecteurs d'écran.
 function progressGameMedal(id) {
     if (ProgressCore.MEDAL_GAMES.indexOf(id) < 0) return null;
     const m = ProgressCore.medalOf(progressStore(), id);
@@ -64,7 +64,7 @@ function progressGameMedal(id) {
     return chip;
 }
 
-// La médaille gagnée ou améliorée par une partie du Chemin, sur le monde (ou l'île) du niveau joué : « Médaille d'argent : Le réveil », ou ''.
+// La médaille gagnée ou améliorée par une partie du Chemin, sur le monde (ou l'île) du niveau joué : « Médaille d'argent : Le réveil », ou ''.
 function progressWorldMedalText(world, before, after) {
     const order = [null].concat(ProgressCore.MEDAL_TIERS);
     const a = PathCore.worldMedal(world, after), b = PathCore.worldMedal(world, before);
@@ -121,7 +121,7 @@ function progressRender() {
     else progressRenderMedals(body, store, streak);
 }
 
-// --- Onglet « Siyoumim » ------------------------------------------------------------------------------------------------------------------------------
+// --- Onglet « Siyoumim » ------------------------------------------------------------------------------------------------------------------------------
 function progressRenderSiyoum(body) {
     // Les cycles d'étude communs à tout le monde (js/app/cycles.js) : toujours là, sans plan ni réglage.
     if (typeof cyclesRender === 'function') cyclesRender(body);
@@ -217,7 +217,7 @@ function progressScrollIcon() {
     return box;
 }
 
-// --- Onglet « Médailles et jeux » ---------------------------------------------------------------------------------------------------------------------
+// --- Onglet « Médailles et jeux » ---------------------------------------------------------------------------------------------------------------------
 // Les médailles des mondes du Chemin (et de leurs îles) : [{ world, tier, stars, max }], seulement les mondes jouables.
 function progressWorldMedals() {
     if (typeof pathProgress !== 'function') return [];
@@ -227,7 +227,7 @@ function progressWorldMedals() {
     }));
 }
 
-// « Argent : encore 4 parties et une partie à 80 % » : ce qui manque pour la médaille suivante d'un jeu.
+// « Argent : encore 4 parties et une partie à 80 % » : ce qui manque pour la médaille suivante d'un jeu.
 function progressMedalNext(m) {
     if (!m.next) return t('progress.medal_max');
     const need = [];

@@ -1,10 +1,10 @@
 // =========================================================================
 // === SIDDOUR : LES SONS PARTICULIERS À METTRE EN GRAS (calculs purs, sans DOM) ===
 // =========================================================================
-// Trois sons que le lecteur francophone prononce mal s'il lit « à la française » (voir la page « Les dix bonnes raisons de prier dans ce Siddour ») :
-//   - le gros kamats, ou kamats katan, qui se lit [o] (קָדְשְׁךָ : « kodéchékha ») ;
-//   - le chéva na, le chéva que l'on prononce [é] (יוֹשְׁבֵי : « yochévé ») ;
-//   - le daguèch dur (daguèch 'hazak), qui double la lettre (תִּפֹּל : « tippol »).
+// Trois sons que le lecteur francophone prononce mal s'il lit « à la française » (voir la page « Les dix bonnes raisons de prier dans ce Siddour ») :
+//   - le gros kamats, ou kamats katan, qui se lit [o] (קָדְשְׁךָ : « kodéchékha ») ;
+//   - le chéva na, le chéva que l'on prononce [é] (יוֹשְׁבֵי : « yochévé ») ;
+//   - le daguèch dur (daguèch 'hazak), qui double la lettre (תִּפֹּל : « tippol »).
 // Les voyelles sont des signes combinés posés sur la lettre : on ne peut pas les mettre en gras seules sans les décrocher de leur lettre. On met donc en gras
 // LA LETTRE ENTIÈRE (la lettre et tous ses signes) qui porte le son particulier. `split` renvoie le texte découpé : des chaînes simples, et des objets
 // { s, k } pour les lettres à mettre en gras (k : 'katan' | 'na' | 'dagesh').
@@ -12,16 +12,16 @@
 // PRUDENCE : le texte du siddour ne note pas le kamats katan (pas de ׇ). Reconnaître chaque son demande de la grammaire (syllabes, accent tonique) que le texte
 // ne donne pas : ici on ne marque que ce qui est SÛR, et on laisse le doute sans marque plutôt que d'en mettre une fausse.
 //   daguèch dur : daguèch dans une lettre autre que בגדכפת, ou dans une de בגדכפת après une voyelle ; SAUF après l'article (הַתּוֹעִים) ou l'article contracté (בַּיָּם), et pour le
-//                 mappiq du « ה » final (אֱלוֹהַּ, לָהּ) : le Maguen Avot ne les met pas en gras (relevé sur ses pages : les signes en gras y sont des losanges).
+//                 mappiq du « ה » final (אֱלוֹהַּ, לָהּ) : le Maguen Avot ne les met pas en gras (relevé sur ses pages : les signes en gras y sont des losanges).
 //   chéva na    : sûr au début du mot, sous une lettre à daguèch dur, sous la première de deux lettres identiques, en second de deux chévas de suite (au milieu du mot),
 //                 et après une voyelle longue sûre (tséré, 'holam, chourouk, 'hirik male, kamats avec méteg) SAUF dans ces cas, où le chéva est muet :
-//                 · après le « וּ » (et) du début du mot : וּשְׁבוּעָתוֹ « ouchvou'ato », וּבְרָכָה « ouvrakha » (le Maguen Avot ne le met pas en gras) ;
-//                 · devant un suffixe d'une lettre : טוּבְךָ « touvkha », יְמִינְךָ, מַלְכוּתְךָ, עִירְךָ (l'accent reste sur la voyelle longue) ;
+//                 · après le « וּ » (et) du début du mot : וּשְׁבוּעָתוֹ « ouchvou'ato », וּבְרָכָה « ouvrakha » (le Maguen Avot ne le met pas en gras) ;
+//                 · devant un suffixe d'une lettre : טוּבְךָ « touvkha », יְמִינְךָ, מַלְכוּתְךָ, עִירְךָ (l'accent reste sur la voyelle longue) ;
 //                 · en araméen (קוּדְשָׁא, שְׁכִינְתָּא, רָחִיצְנָא, וּפוּרְקַן, צְלוֹתְהוֹן… : terminaisons ָא, הוֹן, ֵהּ, ַן) ;
-//                 · dans une forme en « ָה » à l'accent sur l'avant-dernière syllabe (נֵלְכָה).
+//                 · dans une forme en « ָה » à l'accent sur l'avant-dernière syllabe (נֵלְכָה).
 //   gros kamats : sûr devant un 'hataf kamats (צָהֳרַיִם), devant ׇ (kamats katan noté), et pour les mots de CHAMETS_KATAN (liste écrite à la main) quand le chéva ferme la syllabe
-//                 au milieu du mot (pas קָדְשָׁךְ, dont le chéva est final), ainsi que « כָּל » joint par un maqaf.
-//   Un kamats suivi d'un chéva, hors de cette liste, reste SANS marque : « חָכְמָה » (gros kamats) et « הָלְכוּ » (kamats ordinaire, chéva na) s'écrivent pareil.
+//                 au milieu du mot (pas קָדְשָׁךְ, dont le chéva est final), ainsi que « כָּל » joint par un maqaf.
+//   Un kamats suivi d'un chéva, hors de cette liste, reste SANS marque : « חָכְמָה » (gros kamats) et « הָלְכוּ » (kamats ordinaire, chéva na) s'écrivent pareil.
 // Contenu de grammaire écrit à la main : **à relire par une personne compétente** (et la liste ci-dessous à compléter).
 // Testé dans tests/siddurSoundsCore.test.js. Écran : js/app/siddur.js.
 
@@ -39,7 +39,7 @@
     // Les mots dont on ne marque rien : le Nom divin (on lit Adonaï, pas ce qui est écrit).
     var SKIP = /^[ובהלכמש]{0,3}יהוה$/;
 
-    // kamats/patah (\u05B7\u05B8) + alef/yod ; « הוֹן » ; « ֵהּ » (tséré, hé avec mappiq) ; patah/kamats + noun final
+    // kamats/patah (\u05B7\u05B8) + alef/yod ; « הוֹן » ; « ֵהּ » (tséré, hé avec mappiq) ; patah/kamats + noun final
     var ARAMAIC_END = /(?:[\u05B7\u05B8][\u0591-\u05C7]*[\u05D0\u05D9]|\u05D4\u05D5\u05B9\u05DF|\u05B5\u05BC?\u05D4\u05BC|[\u05B7\u05B8][\u0591-\u05C7]*\u05DF)$/;
     function strip(s) { return s.replace(/[֑-ׇ]/g, ''); }
 
@@ -73,7 +73,7 @@
     function longBefore(cls, i) {
         var p = cls[i - 1];
         if (!p) return false;
-        // « וּ » (et) en tête de mot : le chéva qui suit ne se prononce pas (וּשְׁמוֹר : « ouchmor », וּבְרָכָה : « ouvrakha »), malgré la voyelle longue.
+        // « וּ » (et) en tête de mot : le chéva qui suit ne se prononce pas (וּשְׁמוֹר : « ouchmor », וּבְרָכָה : « ouvrakha »), malgré la voyelle longue.
         if (i === 1 && isMaterVav(p) && !has(p, HOLAM)) return false;
         if (isMaterVav(p)) return true;
         if (isMaterYod(p, cls[i - 2])) return true;
@@ -84,7 +84,7 @@
         if (v === KAMATS && has(p, METEG)) return true;
         return false;
     }
-    // Le « ה » final avec daguèch est un mappiq (on l'entend : אֱלוֹהַּ, לָהּ, שְׁמֵהּ), pas un daguèch dur.
+    // Le « ה » final avec daguèch est un mappiq (on l'entend : אֱלוֹהַּ, לָהּ, שְׁמֵהּ), pas un daguèch dur.
     function isMappiq(cl, last) { return last && cl.c === 'ה' && has(cl, DAGESH); }
     // Le daguèch qui suit l'article (הַתּוֹעִים, הַשִּׁירָה, הַזֹּאת) ou l'article contracté (בַּיָּם, לַמִּשְׁפָּט) : le Maguen Avot ne le met pas en gras (on ne double pas la lettre).
     function afterArticle(cls, i) {
@@ -94,14 +94,14 @@
         return i === 1 && 'בכל'.indexOf(p.c) >= 0;                                            // בַּ, כַּ, לַ : l'article contracté avec la particule
     }
 
-    // Les lettres à mettre en gras dans un mot : [{ i, n, k }]. `maqafAfter` : le mot est suivi d'un maqaf (« כָּל־ »).
+    // Les lettres à mettre en gras dans un mot : [{ i, n, k }]. `maqafAfter` : le mot est suivi d'un maqaf (« כָּל־ »).
     function marksOf(word, maqafAfter) {
         var cls = clusters(word), out = [];
         if (!cls.length || SKIP.test(strip(word))) return out;
         var skeleton = strip(word);
         var katanWord = KATAN_RE.test(skeleton);
         var last = cls.length - 1;
-        // L'araméen (Kaddich, Zohar) : après une voyelle longue le chéva y est muet (קוּדְשָׁא « koudcha », שְׁכִינְתָּא « chékhinta », רָחִיצְנָא), contrairement à l'hébreu.
+        // L'araméen (Kaddich, Zohar) : après une voyelle longue le chéva y est muet (קוּדְשָׁא « koudcha », שְׁכִינְתָּא « chékhinta », רָחִיצְנָא), contrairement à l'hébreu.
         // On le reconnaît à ses terminaisons (ָא, הוֹן, ֵהּ, ַן) ; en cas de doute on ne marque rien.
         var aramaic = ARAMAIC_END.test(word);
         for (var i = 0; i <= last; i++) {
@@ -132,9 +132,9 @@
                 else if (cls[i + 1] && cls[i + 1].c === cl.c) { na = true; why = 'double'; }  // première de deux lettres identiques : הַלְלוּ
                 else if (vowelOf(cls[i - 1]) === SHVA) { na = true; why = 'deux'; }          // second de deux chévas de suite
                 else if (!aramaic && longBefore(cls, i)) {
-                    // après une voyelle longue sûre, à condition qu'au moins deux lettres suivent (sinon c'est un mot à suffixe : טוּבְךָ « touvkha »,
-                    // יְמִינְךָ « yéminkha », מַלְכוּתְךָ : l'accent reste sur la voyelle longue et le chéva est muet) et qu'une voyelle y soit
-                    // (une forme en « ָה » à l'accent sur l'avant-dernière syllabe — נֵלְכָה, אֵלְכָה — reste sans marque : on ne sait pas si le chéva est muet.)
+                    // après une voyelle longue sûre, à condition qu'au moins deux lettres suivent (sinon c'est un mot à suffixe : טוּבְךָ « touvkha »,
+                    // יְמִינְךָ « yéminkha », מַלְכוּתְךָ : l'accent reste sur la voyelle longue et le chéva est muet) et qu'une voyelle y soit
+                    // (une forme en « ָה » à l'accent sur l'avant-dernière syllabe — נֵלְכָה, אֵלְכָה — reste sans marque : on ne sait pas si le chéva est muet.)
                     var cohort = last - i === 2 && cls[last].c === 'ה' && !vowelOf(cls[last]) && vowelOf(cls[last - 1]) === KAMATS;
                     for (var j = i + 1; !cohort && last - i >= 2 && j <= last; j++) { var vj = vowelOf(cls[j]); if ((vj && vj !== SHVA) || isMaterVav(cls[j])) { na = true; why = 'long'; break; } }
                 }

@@ -1,17 +1,17 @@
 // =========================================================================
-// === TORAHAXE — « QUI SUIS-JE ? » : LES RÈGLES DU JEU DES INDICES (pur, sans DOM, testé) ===
+// === TORAHAXE — « QUI SUIS-JE ? » : LES RÈGLES DU JEU DES INDICES (pur, sans DOM, testé) ===
 // =========================================================================
-// Un personnage parle à la première personne : « Je suis mort à l'âge de 930 ans. » Qui est-ce ? Quatre noms sont proposés d'emblée. On part avec 100 points ; chaque
+// Un personnage parle à la première personne : « Je suis mort à l'âge de 930 ans. » Qui est-ce ? Quatre noms sont proposés d'emblée. On part avec 100 points ; chaque
 // indice de plus (du plus vague au plus précis) coûte 20 points. UNE SEULE réponse : une erreur vaut 0 point et dévoile la réponse. (Avec quatre noms et des erreurs à
-// 20 points, on gagnerait au moins 40 points en les essayant tous, sans lire un indice ; c'est l'inverse de « Dans quelle paracha ? », où les 54 parachiot rendent
+// 20 points, on gagnerait au moins 40 points en les essayant tous, sans lire un indice ; c'est l'inverse de « Dans quelle paracha ? », où les 54 parachiot rendent
 // l'essai de toutes impraticable.) Cinq personnages par partie, 500 points au plus. La mécanique des indices est celle de js/quizCore.js.
 //
 // Deux sections :
-//  - « bible » : vingt-neuf personnages de la Bible, indices écrits à la main (js/whoData.js) ;
-//  - « sages » : les sages du Talmud (js/gemaraCore.js, les plus connus), indices tirés de leur fiche : l'époque, la période, leurs maîtres, leurs disciples,
+//  - « bible » : vingt-neuf personnages de la Bible, indices écrits à la main (js/whoData.js) ;
+//  - « sages » : les sages du Talmud (js/gemaraCore.js, les plus connus), indices tirés de leur fiche : l'époque, la période, leurs maîtres, leurs disciples,
 //    puis ce que le dictionnaire dit d'eux. Une phrase de leur fiche n'est jamais un indice si elle contient leur nom ou l'un de leurs autres noms. Un sage
 //    qui n'a pas au moins quatre indices n'est pas posé.
-// Les fausses réponses sont des personnages de la même section, du même sexe quand c'est possible (« mon épouse » ne laisserait aucun doute), et pour moitié du même
+// Les fausses réponses sont des personnages de la même section, du même sexe quand c'est possible (« mon épouse » ne laisserait aucun doute), et pour moitié du même
 // groupe (la même époque, ou le même rôle : patriarches, rois…) pour qu'elles soient plausibles.
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./quizCore.js'), require('./whoData.js'), require('./gemaraCore.js'));
@@ -38,7 +38,7 @@
     function normalize(text) {
         return String(text || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’'`´]/g, ' ').replace(/[^a-z0-9א-ת\s]/g, ' ').replace(/\s+/g, ' ').trim();
     }
-    // Les noms à ne jamais montrer, normalisés (le nom entier, ses variantes, et chaque mot qui l'identifie : « Hillel » dans « Hillel l'Ancien »).
+    // Les noms à ne jamais montrer, normalisés (le nom entier, ses variantes, et chaque mot qui l'identifie : « Hillel » dans « Hillel l'Ancien »).
     function namesOf(person) {
         var out = [person.fr].concat(person.aliases || []);
         var keys = [];
@@ -54,7 +54,7 @@
         return keys.some(function (k) { return hay.indexOf(' ' + k + ' ') >= 0; });
     }
 
-    // Tous les noms complets connus (Bible et sages), du plus long au plus court : « Rav Houna » contient « Rav » sans désigner Rav.
+    // Tous les noms complets connus (Bible et sages), du plus long au plus court : « Rav Houna » contient « Rav » sans désigner Rav.
     var ALL_NAMES = null;
     function allNames() {
         if (!ALL_NAMES) {
@@ -64,8 +64,8 @@
         return ALL_NAMES;
     }
 
-    // Le texte désigne-t-il ce personnage ? Les noms complets des AUTRES personnages sont d'abord effacés du texte, pour qu'un nom court (« Rav », « Rabbi Yehouda »)
-    // ne soit pas reconnu au milieu du nom d'un autre (« Rav Houna », « Rabbi Yehouda bar Ilaï »).
+    // Le texte désigne-t-il ce personnage ? Les noms complets des AUTRES personnages sont d'abord effacés du texte, pour qu'un nom court (« Rav », « Rabbi Yehouda »)
+    // ne soit pas reconnu au milieu du nom d'un autre (« Rav Houna », « Rabbi Yehouda bar Ilaï »).
     function mentionsPerson(text, person) {
         var own = namesOf(person);
         var hay = ' ' + normalize(text) + ' ';
@@ -74,10 +74,10 @@
     }
 
     // --- Les sages : des indices tirés de leur fiche -----------------------------------------------------------------------------------------
-    // Les phrases d'une fiche : coupées après un point suivi d'une espace et d'une majuscule (une abréviation comme « v. 50 » ne coupe pas), puis recollées tant qu'une
-    // citation « … » est restée ouverte.
+    // Les phrases d'une fiche : coupées après un point suivi d'une espace et d'une majuscule (une abréviation comme « v. 50 » ne coupe pas), puis recollées tant qu'une
+    // citation « … » est restée ouverte.
     function sentences(text) {
-        var source = String(text || ''), parts = [], re = /\.\s+(?=[A-ZÀ-ÖØ-Ý«])/g, from = 0, m;   // pas de « lookbehind » : les anciens WebKit ne le comprennent pas
+        var source = String(text || ''), parts = [], re = /\.\s+(?=[A-ZÀ-ÖØ-Ý«])/g, from = 0, m;   // pas de « lookbehind » : les anciens WebKit ne le comprennent pas
         while ((m = re.exec(source))) { parts.push(source.slice(from, m.index + 1)); from = m.index + m[0].length; }
         parts.push(source.slice(from));
         parts = parts.map(function (x) { return x.trim(); }).filter(Boolean);
@@ -90,7 +90,7 @@
         return out;
     }
 
-    // Une phrase de fiche qui ne dit que « Élève de X » ou « Maître de Y » répète l'indice des maîtres ou des disciples : l'indice coûterait 20 points pour rien.
+    // Une phrase de fiche qui ne dit que « Élève de X » ou « Maître de Y » répète l'indice des maîtres ou des disciples : l'indice coûterait 20 points pour rien.
     var KINSHIP = /^(élève|disciple|maître|fils|fille|père|petit-fils|beau-père|gendre|frère|sœur|contemporain)\b/i;
     function repeatsKinship(sentence, used) {
         return KINSHIP.test(sentence) && used.some(function (name) { return mentions(sentence, [normalize(name)]); });
@@ -103,13 +103,13 @@
         if (sage.period) clues.push('Mon époque : ' + sage.period.replace(/\.$/, '') + '.');
         if (sage.masters.length) { used = used.concat(sage.masters); clues.push((sage.masters.length > 1 ? 'Mes maîtres : ' : 'Mon maître : ') + sage.masters.slice(0, 2).join(', ') + '.'); }
         if (sage.disciples.length) { used = used.concat(sage.disciples); clues.push((sage.disciples.length > 1 ? 'Parmi mes disciples : ' : 'Mon disciple : ') + sage.disciples.slice(0, 2).join(', ') + '.'); }
-        // Ni phrase qui nomme le sage, ni phrase qui répète les maîtres ou les disciples, ni phrase qui renvoie à une phrase écartée (« Leurs débats… »).
+        // Ni phrase qui nomme le sage, ni phrase qui répète les maîtres ou les disciples, ni phrase qui renvoie à une phrase écartée (« Leurs débats… »).
         var bio = sentences(sage.bio).filter(function (x) { return !mentionsPerson(x, person) && !repeatsKinship(x, used) && !/^(leurs?|ils|elles|ces|cet|cette)\b/i.test(x); });
         bio.slice(0, 2).forEach(function (x) { clues.push('Ce que l’on dit de moi : ' + x); });
         return { clues: clues, bioClues: Math.min(2, bio.length) };
     }
 
-    // Les siècles d'une période (« fin du Iᵉʳ – début du IIᵉ siècle », « Iᵉʳ siècle av. J.-C. », « v. 50 – v. 135 ») : négatifs avant l'ère commune.
+    // Les siècles d'une période (« fin du Iᵉʳ – début du IIᵉ siècle », « Iᵉʳ siècle av. J.-C. », « v. 50 – v. 135 ») : négatifs avant l'ère commune.
     var ROMAN = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6 };
     function centuriesOf(period) {
         var out = [], text = String(period || ''), m, re = /\b(I|II|III|IV|V|VI)(?:ᵉʳ|ᵉ)(?:\s+siècle)?(\s+av\.)?/g;
@@ -175,7 +175,7 @@
         };
     }
 
-    // `rounds` personnages de la section, à parts égales de la Bible et des sages dans « tous ».
+    // `rounds` personnages de la section, à parts égales de la Bible et des sages dans « tous ».
     function pick(section, rng, rounds) {
         var random = rng || Math.random;
         var chosen;

@@ -13,7 +13,7 @@
 // silencieusement (ReferenceError) le lancement de toute partie ou frise.
 // =========================================================================
 // Séparateur décimal localisé pour les temps chronométrés affichés au joueur
-// (« 12,3 s » en français/allemand, « 12.3 s » ailleurs) — évite d'imposer la
+// (« 12,3 s » en français/allemand, « 12.3 s » ailleurs) — évite d'imposer la
 // virgule française à toutes les langues.
 function formatDecimal(n) {
     const str = n.toFixed(1);
@@ -23,10 +23,10 @@ function formatDecimal(n) {
 }
 
 // Seuil (en valeur absolue) à partir duquel une année reçoit un séparateur
-// de milliers, ex. « 3 300 000 av. J.-C. » (Préhistoire). En dessous, les
+// de milliers, ex. « 3 300 000 av. J.-C. » (Préhistoire). En dessous, les
 // dates courantes (jusqu'à 4 chiffres, ex. 2026 ou 776 av. J.-C.) restent
 // affichées telles quelles : un espace entre centaines et milliers y serait
-// incongru (« 2 026 »).
+// incongru (« 2 026 »).
 const LONG_YEAR_THRESHOLD = 10000;
 
 // Locale utilisée pour le regroupement par milliers (espace insécable fin
@@ -79,9 +79,9 @@ function toRoman(num) {
     return roman;
 }
 
-// Le numéral utilisé dans « game.century_label » est en chiffres romains pour
-// le français (« IIe siècle »), en chiffres arabes pour les autres langues
-// (« 2nd century », « 2. Jahrhundert »…) — voir ui/<lang>.json.
+// Le numéral utilisé dans « game.century_label » est en chiffres romains pour
+// le français (« IIe siècle »), en chiffres arabes pour les autres langues
+// (« 2nd century », « 2. Jahrhundert »…) — voir ui/<lang>.json.
 function getCenturyLabel(year) {
     if (year == null) return '';
     const isBC = year < 0;
@@ -89,7 +89,7 @@ function getCenturyLabel(year) {
     const useRoman = (typeof i18n !== 'undefined' && i18n.currentLang === 'fr');
     const label = (c === 1) ? t('game.century_label_1') : t('game.century_label', { n: useRoman ? toRoman(c) : c });
     if (!isBC) return label;
-    // L'ordre « ère puis siècle » (japonais) diffère de « siècle puis ère »
+    // L'ordre « ère puis siècle » (japonais) diffère de « siècle puis ère »
     // (français, anglais, espagnol, allemand, italien).
     const era = t('game.era_bc');
     return (typeof i18n !== 'undefined' && i18n.currentLang === 'ja') ? `${era}${label}` : `${label} ${era}`;

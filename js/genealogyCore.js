@@ -8,7 +8,7 @@
 // Contenu en français et en hébreu (sans voyelles). Pur, sans DOM : testé dans tests/genealogyCore.test.js.
 //
 // Une personne : { id, fr, he, sex ('m' | 'f'), father (id de l'arbre : le parent sous lequel on la range), mother (id, quand le père a plusieurs
-// unions), unions: [[id de la partenaire, 'mariage' | 'concubinage' | 'interdite']], far (lien « descendant lointain », ligne en pointillés), unplaced (la Bible ne donne aucun parent : la personne n'est rattachée à l'arbre que pour l'affichage ; ni fratrie, ni génération, ni lignée),
+// unions), unions: [[id de la partenaire, 'mariage' | 'concubinage' | 'interdite']], far (lien « descendant lointain », ligne en pointillés), unplaced (la Bible ne donne aucun parent : la personne n'est rattachée à l'arbre que pour l'affichage ; ni fratrie, ni génération, ni lignée),
 // nation (numéro de 1 à 70 dans le tableau de Genèse 10), ex (hors des soixante-dix de la maison de Jacob : Er et Onan, morts en Canaan) }.
 // L'ordre du tableau PEOPLE est l'ordre d'affichage des enfants d'un même père. Une femme sans père connu (Ève, Tamar, Bilha…) n'a pas de
 // place propre dans l'arbre : elle apparaît à côté de son conjoint.
@@ -521,7 +521,7 @@
     m('jephte', 'Jephté', 'יפתח', 'gilead');
     // Yaïr le Galaadite, juge vingt-deux ans (Juges 10:3-5). Ce n'est pas Yaïr l'ancêtre de Mardochée ('jair'). Sa généalogie n'est pas donnée : lien en pointillés sous Galaad.
     m('jair_juge', 'Yaïr le Galaadite', 'יאיר הגלעדי', 'gilead', { far: true });
-    // Tola le juge, « fils de Pouah, fils de Dodo, d'Issakhar » (Juges 10:1-2) : une autre personne que Tola fils d'Issakhar ('tola', Genèse 46:13). Dodo n'a pas de carte : lien en pointillés sous Pouva.
+    // Tola le juge, « fils de Pouah, fils de Dodo, d'Issakhar » (Juges 10:1-2) : une autre personne que Tola fils d'Issakhar ('tola', Genèse 46:13). Dodo n'a pas de carte : lien en pointillés sous Pouva.
     m('tola_juge', 'Tola (le juge)', 'תולע בן פואה', 'pouva', { far: true });
 
     // Othniel, neveu de Caleb (Juges 3:9 ; 1 Chroniques 4:13-15).
@@ -741,7 +741,7 @@
         return out;
     }
 
-    // Vrai pour une personne « unplaced » ou pour l'un de ses descendants : sa génération n'est pas connue.
+    // Vrai pour une personne « unplaced » ou pour l'un de ses descendants : sa génération n'est pas connue.
     function isUnplaced(id) {
         var p = BY[id];
         while (p) {
@@ -751,7 +751,7 @@
         return false;
     }
 
-    // Les ancêtres que le texte donne vraiment : la remontée s'arrête à une personne « unplaced » (son rattachement n'est pas une filiation).
+    // Les ancêtres que le texte donne vraiment : la remontée s'arrête à une personne « unplaced » (son rattachement n'est pas une filiation).
     function knownAncestors(id) {
         var out = [];
         var p = BY[id];
@@ -769,12 +769,12 @@
         return n;
     }
 
-    // Toutes les personnes qui ont des enfants (pour « tout replier »).
+    // Toutes les personnes qui ont des enfants (pour « tout replier »).
     function parentsIds() {
         return PEOPLE.filter(function (p) { return childrenOf(p.id).length > 0; }).map(function (p) { return p.id; });
     }
 
-    // --- La famille proche d'une personne (vue « Fiche ») -----------------------------------------------
+    // --- La famille proche d'une personne (vue « Fiche ») -----------------------------------------------
     // Les conjoints sont vus des deux côtés : Isaac a pour épouse Rébecca, et Rébecca a pour époux Isaac. La mère d'un enfant n'est
     // connue que si les données la donnent (`mother`) : elle n'est jamais devinée, car l'unique épouse nommée d'un homme n'est pas
     // toujours la mère de ses enfants (Er et Onan sont fils de Bat-Choua, non de Tamar).
@@ -821,7 +821,7 @@
         return p && p.father && !p.unplaced ? childrenOf(p.father).filter(function (k) { return !BY[k].unplaced; }) : [];
     }
 
-    // Comme anchorOf, mais une épouse dont le père est dans une branche « unplaced » (Oholivama, fille d'Ana le Horéen) prend la place de son
+    // Comme anchorOf, mais une épouse dont le père est dans une branche « unplaced » (Oholivama, fille d'Ana le Horéen) prend la place de son
     // conjoint (Ésaü) : sa propre branche ne donne ni lignée ni génération.
     function placedAnchorOf(id) {
         var a = anchorOf(id);
@@ -848,8 +848,8 @@
         return ancestorsOf(a).length + 1;
     }
 
-    // --- Les lignées : l'arbre en sommaire (vue « Lignées ») ------------------------------------------
-    // Une ligne par suite « père → fils unique » : on y ajoute l'enfant tant que la personne a un seul enfant et aucune union nommée
+    // --- Les lignées : l'arbre en sommaire (vue « Lignées ») ------------------------------------------
+    // Une ligne par suite « père → fils unique » : on y ajoute l'enfant tant que la personne a un seul enfant et aucune union nommée
     // (sinon ses épouses seraient cachées), dans la limite de `maxRun` noms. Le décalage (`level`) n'augmente qu'aux embranchements
     // (un père qui a plusieurs enfants). `collapsed` : { id: true } des personnes dont on cache les enfants.
     // Renvoie [{ ids: [...], level }] dans l'ordre de lecture.
@@ -875,7 +875,7 @@
     // --- La mise en page compacte : un arbre vertical, Adam en haut ---------------------------------------
     // Chaque génération est une rangée. Les sous-arbres s'emboîtent : chacun est poussé contre le précédent rangée par rangée
     // (contours gauche et droit), au lieu de réserver toute sa largeur sur toute la hauteur. Les enfants sans descendance visible
-    // d'un même père (aucun enfant dans les données), dès qu'ils sont `pileMin` ou plus, se rangent en une colonne (une « pile ») après leurs frères qui ont des enfants :
+    // d'un même père (aucun enfant dans les données), dès qu'ils sont `pileMin` ou plus, se rangent en une colonne (une « pile ») après leurs frères qui ont des enfants :
     // le premier sur la rangée des enfants, les suivants sur les rangées d'en dessous.
     // `opts` : { cardWidth, gap, pileIndent (décalage de la pile vers la droite, pour le trait qui la longe), pileMin }.
     // Renvoie { nodes: { id: { x (centre), row } }, edges: [{ from, to, far } | { from, pile: [ids] }], width, rows }.
@@ -1035,9 +1035,9 @@
     };
     var ROLE_ORDER = ['judges', 'united', 'judah', 'israel', 'prophets', 'prophetesses'];
 
-    // --- Les catégories (le menu « Catégories » de l'écran) -----------------------------------------------------------------------
-    // Chaque catégorie a une couleur (la même dans le menu, dans la liste et autour des cartes de l'arbre) et un groupe : « origins » (les origines, d'Adam
-    // aux tribus) ou « time » (les époques : juges, rois, prophètes). Deux catégories sont spéciales : `prophets48` (la liste de Rachi, avec ses versets)
+    // --- Les catégories (le menu « Catégories » de l'écran) -----------------------------------------------------------------------
+    // Chaque catégorie a une couleur (la même dans le menu, dans la liste et autour des cartes de l'arbre) et un groupe : « origins » (les origines, d'Adam
+    // aux tribus) ou « time » (les époques : juges, rois, prophètes). Deux catégories sont spéciales : `prophets48` (la liste de Rachi, avec ses versets)
     // et `chrono` (la chronologie des règnes), dont les données sont dans js/genealogyChronology.js.
     var NATION_IDS = PEOPLE.filter(function (p) { return p.nation; }).sort(function (a, b) { return a.nation - b.nation; }).map(function (p) { return p.id; });
     var CATEGORY_DEFS = [

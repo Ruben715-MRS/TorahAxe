@@ -1,7 +1,7 @@
 // =========================================================================
 // === TÉHILIM DU JOUR (écran dédié) ===
 // =========================================================================
-// Ouvert depuis la carte « Téhilim du jour » de l'onglet Aujourd'hui (js/app/home.js).
+// Ouvert depuis la carte « Téhilim du jour » de l'onglet Aujourd'hui (js/app/home.js).
 // Avant, la carte ouvrait le lecteur du Tanakh au premier psaume seulement, sans introduction,
 // sans conclusion et sans borne de fin. Ici : l'introduction (Psaume 95, 1-3), les psaumes du jour
 // en entier, puis la conclusion (Psaume 14, 7 + Psaume 37, 39-40).
@@ -273,7 +273,7 @@ function tehilimRender() {
     });
 }
 
-// Un bloc « hébreu, phonétique, français » (même ordre que Hanouka ; la présentation, elle, est celle de la maquette).
+// Un bloc « hébreu, phonétique, français » (même ordre que Hanouka ; la présentation, elle, est celle de la maquette).
 function tehilimVerseBlock(parent, he, fr) {
     const box = tehilimEl('div', 'teh-verse');
     if (he) {

@@ -10,7 +10,7 @@
 //  2. Entre un Juif et une non-Juive ou une esclave : pas de kidouchin, l'enfant suit sa mère (15:4).
 //  3. Entre un non-Juif et une Juive : pas de kidouchin non plus, l'enfant suit sa mère, donc il est kasher (15:3) — mamzer si elle est mamzeret.
 //  4. Entre deux Juifs, kidouchin valides : sans faute, l'enfant suit son père (19:15) ; avec une faute, il suit le côté diminué (15:7, 19:3).
-//     Seuls les interdits du cohen (divorcée, zona, 'halala, convertie, 'halouça) et du mamzer font une « faute » dans ce calculateur.
+//     Seuls les interdits du cohen (divorcée, zona, 'halala, convertie, 'halouça) et du mamzer font une « faute » dans ce calculateur.
 
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./statutsData.js'));
@@ -24,7 +24,7 @@
     var FATHERS = Data.STATUSES.filter(function (s) { return s.father; });
     var MOTHERS = Data.STATUSES.filter(function (s) { return s.mother; });
 
-    // Les Juifs (hommes ou femmes) dont le statut est un statut « de tribu » ou de naissance ; et les états propres aux femmes juives.
+    // Les Juifs (hommes ou femmes) dont le statut est un statut « de tribu » ou de naissance ; et les états propres aux femmes juives.
     var JEWISH_MEN = ['cohen', 'levi', 'israel', 'halal', 'ger', 'mamzer'];
     var JEWISH_WOMEN = JEWISH_MEN.concat(['gerushah', 'almanah', 'halutzah', 'zonah', 'eshet_ish']);
 
@@ -40,7 +40,7 @@
         return (female && s.frF) ? s.frF : s.fr;
     }
 
-    // Le libellé d'un statut d'enfant, en tenant compte du sexe inconnu : « Cohen / Bat cohen » quand les deux formes diffèrent.
+    // Le libellé d'un statut d'enfant, en tenant compte du sexe inconnu : « Cohen / Bat cohen » quand les deux formes diffèrent.
     function childLabel(id) {
         var s = BY_ID[id];
         if (!s) return '';

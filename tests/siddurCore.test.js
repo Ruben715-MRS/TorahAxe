@@ -27,7 +27,7 @@ test('Chabbat Zakhor : le Chabbat qui précède Pourim', () => {
     assert.deepStrictEqual(S.conditionOf('בשבת זכור, קודם הוצאת ספר תורה').atoms, ['shabbatZachor']);
 });
 
-test('une consigne propre à Chabbat remplace les atomes simples (pas « Chabbat OU Roch \'Hodesh »)', () => {
+test('une consigne propre à Chabbat remplace les atomes simples (pas « Chabbat OU Roch \'Hodesh »)', () => {
     assert.deepStrictEqual(S.conditionOf('בשבת שובה מוסיפים:').atoms, ['shabbatShuva']);
     assert.deepStrictEqual(S.conditionOf('בשבת ר"ח או חול המועד או חנוכה אומרים כאן הלל').atoms, ['shabbatSpecial']);
     assert.deepStrictEqual(S.conditionOf('ואם חל ראש חודש בשבת יאמר').atoms, ['shabbatRc']);
@@ -127,7 +127,7 @@ test("Roch 'Hodech : Chaharit suit l'ordre du livre (Hallel, Torah, Moussaf, Bar
     assert.deepStrictEqual(rc.slice(cut + 1, cut + 1 + S2.RC_SECTIONS.length), S2.RC_SECTIONS);                                         // puis Roch 'Hodech, dans l'ordre
     assert.deepStrictEqual(rc.slice(cut + 1 + S2.RC_SECTIONS.length), ['chacharit-apres-alenou', 'chacharit-treize-principes', 'chacharit-dix-souvenirs']);       // puis la fin habituelle
     ['chacharit-vidoui', 'chacharit-tora', 'chacharit-achre', 'chacharit-ouva-letsion', 'chacharit-chir-chel-yom', 'chacharit-qave', 'chacharit-alenou'].forEach(id => assert.ok(!rc.includes(id), id));
-    // « Lecture de la Torah » : un onglet à part, juste après « Hallel », qui commence à « Avant de sortir le rouleau »
+    // « Lecture de la Torah » : un onglet à part, juste après « Hallel », qui commence à « Avant de sortir le rouleau »
     assert.strictEqual(rc[rc.indexOf('rh-hallel') + 1], 'rh-hallel@34-');
     assert.strictEqual(S2.RANGE_NAMES['rh-hallel@34-'].fr, 'Lecture de la Torah');
     assert.deepStrictEqual(S2.officeFor('chacharit', group, ['rc'], OFFICE_ALL).trim, { 'rh-hallel': S2.HALLEL_TAIL_FROM });
@@ -141,14 +141,14 @@ test("Hanouka : Hallel (sans la lecture de Roch 'Hodech), Torah, puis la suite ;
     const han = S2.officeFor('chacharit', group, ['hanouka'], OFFICE_ALL);
     const cut = han.ids.indexOf('chacharit-amida');
     assert.deepStrictEqual(han.ids.slice(cut + 1, cut + 3), ['rh-hallel', 'chacharit-tora']);
-    assert.ok(!han.ids.includes('hanouka-chacharit'));          // la lecture du jour est dans la feuille « Lecture de la Torah »
+    assert.ok(!han.ids.includes('hanouka-chacharit'));          // la lecture du jour est dans la feuille « Lecture de la Torah »
     assert.deepStrictEqual(han.trim, { 'rh-hallel': S2.HALLEL_TAIL_FROM });
     assert.ok(!han.ids.includes('chacharit-vidoui'));
     assert.ok(han.ids.includes('chacharit-achre') && han.ids.includes('chacharit-chir-chel-yom') && han.ids.includes('chacharit-alenou'));
     const both = S2.officeFor('chacharit', group, ['rc', 'hanouka'], OFFICE_ALL).ids;
     assert.ok(!both.includes('hanouka-chacharit'));
     assert.ok(both.includes('rh-moussaf') && both.includes('rh-barkhi-nafchi'));
-    // Roch 'Hodech et Hanouka : le psaume du jour, « Mizmor chir 'hanoukat habayit », puis « Hochi'énou », avant le Moussaf
+    // Roch 'Hodech et Hanouka : le psaume du jour, « Mizmor chir 'hanoukat habayit », puis « Hochi'énou », avant le Moussaf
     const at = both.indexOf('rh-chir-chel-yom@0-13');
     assert.deepStrictEqual(both.slice(at, at + 4), ['rh-chir-chel-yom@0-13', 'chacharit-chir-chel-yom@18-20', 'rh-chir-chel-yom@13-', 'rh-moussaf']);
     assert.ok(!both.includes('rh-chir-chel-yom'));
@@ -260,14 +260,14 @@ test("Mé'en chaloch : chaque rite donne ses tableaux (céréales, vin, sept esp
     assert.deepStrictEqual(S.mcTables(['ברוך אתה', 'אם שתה יין', 'אם אכל מזונות']), []);
 });
 
-test('Arvit de semaine : le psaume « Barkhi nafchi » de la nuit de Roch \'Hodech est replié, ouvert seulement ces jours-là', () => {
+test('Arvit de semaine : le psaume « Barkhi nafchi » de la nuit de Roch \'Hodech est replié, ouvert seulement ces jours-là', () => {
     const wk = require('../data/siddur/arvit-barekhou.json').segments;
     assert.deepStrictEqual(S.conditionOf('בליל ראש חודש יש הנוהגים לומר מזמור זה קודם ערבית').atoms, ['rc']);
     const groups = S.groups(wk);
     assert.strictEqual(groups.length, 1);
     assert.deepStrictEqual({ header: groups[0].header, from: groups[0].from, to: groups[0].to, atoms: groups[0].atoms }, { header: 1, from: 2, to: 2, atoms: ['rc'] });
     assert.ok(wk[2].replace(/[\u0591-\u05C7]/g, '').includes('ברכי נפשי'));          // le segment 2 est bien le psaume
-    // hors Roch 'Hodech : « off » ; la nuit de Roch 'Hodech (30 Hechvan 5787 = 10 nov. 2026, au soir) : « on »
+    // hors Roch 'Hodech : « off » ; la nuit de Roch 'Hodech (30 Hechvan 5787 = 10 nov. 2026, au soir) : « on »
     assert.strictEqual(S.evaluate(groups[0].atoms, S.contextFor(CY.gregorianToFixed(2026, 11, 21), false)), 'off');
     assert.strictEqual(S.evaluate(groups[0].atoms, S.contextFor(CY.gregorianToFixed(2026, 11, 10), false)), 'on');
 });
@@ -286,11 +286,11 @@ test('Jours de Moussaf : Chabbat, fête, Roch \'Hodesh, \'Hol haMoed (Migdol / M
     assert.strictEqual(S.evaluate(['yomTov', 'musafDay', 'shabbat'], S.contextFor(CY.gregorianToFixed(2026, 11, 18), false)), 'off');
 });
 
-test('Hodou : « יְהֹוָה הוּא הָאֱלֹהִים » (dix jours de pénitence et Hochana Rabba) est un bloc, « pas aujourd\'hui » les autres jours', () => {
+test('Hodou : « יְהֹוָה הוּא הָאֱלֹהִים » (dix jours de pénitence et Hochana Rabba) est un bloc, « pas aujourd\'hui » les autres jours', () => {
     const d = JSON.parse(fs.readFileSync(__dirname + '/../data/siddur/chacharit-hodou.json', 'utf8'));
     const g = S.groups(d.segments).filter(x => x.header === 6);
     assert.strictEqual(g.length, 1);
-    assert.deepStrictEqual([g[0].from, g[0].to], [7, 7]);              // seule cette phrase : « עומדים ואומרים » (segment 8) suit sans en faire partie
+    assert.deepStrictEqual([g[0].from, g[0].to], [7, 7]);              // seule cette phrase : « עומדים ואומרים » (segment 8) suit sans en faire partie
     assert.deepStrictEqual(g[0].atoms, ['aseret', 'hoshanaRabba']);
     const on = (y, m, day) => S.evaluate(g[0].atoms, S.contextFor(CY.gregorianToFixed(y, m, day), false));
     assert.strictEqual(on(2026, 9, 14), 'on');        // 3 Tichri
@@ -301,7 +301,7 @@ test('Hodou : « יְהֹוָה הוּא הָאֱלֹהִים » (dix jours de p
     assert.strictEqual(on(2026, 11, 23), 'off');      // un jour ordinaire
 });
 
-test('Na\'hem (9 Av, Arvit) : un passage replié « pas aujourd\'hui », jusqu\'à « וממשיך : את צמח » ; le « Boné Yérouchalayim » ordinaire reste', () => {
+test('Na\'hem (9 Av, Arvit) : un passage replié « pas aujourd\'hui », jusqu\'à « וממשיך : את צמח » ; le « Boné Yérouchalayim » ordinaire reste', () => {
     const d = JSON.parse(fs.readFileSync(__dirname + '/../data/siddur/arvit-amida.json', 'utf8'));
     const tree = S.analyseSegment(d.segments[23], { n: 1 });
     const marker = tree.c.find(k => k.m && k.m.role === 'marker');
@@ -310,9 +310,9 @@ test('Na\'hem (9 Av, Arvit) : un passage replié « pas aujourd\'hui », jusqu\'
     const bodyText = S.stripNiqqud(S.plain(body));
     assert.ok(/נחם יהוה אלהינו/.test(bodyText));                  // le passage entier
     assert.ok(/מנחם ציון בבנין ירושלים/.test(bodyText));           // jusqu'à sa conclusion
-    assert.ok(/וממשיך/.test(bodyText));                            // et la consigne « וממשיך : את צמח »
-    assert.ok(!/בונה/.test(bodyText));                             // le « Boné Yérouchalayim » ordinaire est hors du bloc
-    // les « <br> » qui entourent le passage ne sont ni dans le corps (vide dans le bloc déplié) ni dans le texte voisin (vide autour du bloc replié)
+    assert.ok(/וממשיך/.test(bodyText));                            // et la consigne « וממשיך : את צמח »
+    assert.ok(!/בונה/.test(bodyText));                             // le « Boné Yérouchalayim » ordinaire est hors du bloc
+    // les « <br> » qui entourent le passage ne sont ni dans le corps (vide dans le bloc déplié) ni dans le texte voisin (vide autour du bloc replié)
     assert.ok(!body.some(k => k.t === 'tag' && k.n === 'br'));
     assert.ok(!tree.c.some(k => !k.m && k.t === 'tag' && k.n === 'br'));
     const after = tree.c.filter(k => !k.m || k.m.id !== marker.m.id);
@@ -346,14 +346,14 @@ test('Hallel complet ou demi-Hallel : le drapeau suit les jours de la liste', ()
     assert.strictEqual(full(at('Heshvan', 10)), false);
 });
 
-test('Hallel : les passages omis au demi-Hallel sont des blocs « Hallel complet », même quand la consigne est vocalisée', () => {
+test('Hallel : les passages omis au demi-Hallel sont des blocs « Hallel complet », même quand la consigne est vocalisée', () => {
     for (const f of ['rh-hallel', 'hm-hallel']) {
         const segs = JSON.parse(fs.readFileSync(__dirname + '/../data/siddur/' + f + '.json', 'utf8')).segments;
         const g = S.groups(segs);
         assert.deepStrictEqual(g.map(x => [x.header, x.from, x.to]), [[7, 8, 8], [10, 11, 11], [23, 24, 24]], f);
         g.forEach(x => assert.deepStrictEqual(x.atoms, ['hallelFull']));
-        assert.ok(/^לא לנו/.test(S.stripNiqqud(S.plain(S.parse(segs[8]))).trim()), 'le premier passage omis est « Lo lanou »');
-        assert.ok(/^אהבתי/.test(S.stripNiqqud(S.plain(S.parse(segs[11]))).trim()), 'le second est « Ahavti »');
+        assert.ok(/^לא לנו/.test(S.stripNiqqud(S.plain(S.parse(segs[8]))).trim()), 'le premier passage omis est « Lo lanou »');
+        assert.ok(/^אהבתי/.test(S.stripNiqqud(S.plain(S.parse(segs[11]))).trim()), 'le second est « Ahavti »');
     }
     const ctx = (y, m, d) => S.contextFor(CY.gregorianToFixed(y, m, d), false);
     assert.strictEqual(S.evaluate(['hallelFull'], ctx(2026, 12, 6)), 'on');       // Hanouka
@@ -361,7 +361,7 @@ test('Hallel : les passages omis au demi-Hallel sont des blocs « Hallel complet
     assert.deepStrictEqual(S.conditionOf('בימים שאֵין גומרים בהם את ההלל אֵין אומרים קטע זה:').atoms, ['hallelFull']);
 });
 
-test('Chema de Chabbat : « un jour de fête qui n\'est pas Chabbat, on saute ce passage » est un bloc, malgré le maqaf de « יום־טוב »', () => {
+test('Chema de Chabbat : « un jour de fête qui n\'est pas Chabbat, on saute ce passage » est un bloc, malgré le maqaf de « יום־טוב »', () => {
     const segs = JSON.parse(fs.readFileSync(__dirname + '/../data/siddur/chabbat-ch-chema.json', 'utf8')).segments;
     const g = S.groups(segs);
     assert.deepStrictEqual(g.map(x => [x.header, x.from, x.to, x.atoms]), [[4, 5, 5, ['notYomTovWeekday']]]);
@@ -370,7 +370,7 @@ test('Chema de Chabbat : « un jour de fête qui n\'est pas Chabbat, on saute ce
     assert.strictEqual(S.evaluate(['notYomTovWeekday'], ctx(2026, 9, 21)), 'off');   // Yom Kippour (lundi) : le passage est omis
 });
 
-test('« Atah horeta » : les deux premiers versets sont séparés du reste, en hébreu et en français', () => {
+test('« Atah horeta » : les deux premiers versets sont séparés du reste, en hébreu et en français', () => {
     const d = require('../data/siddur/chabbat-ch-tora.json');
     const fr = require('../data/siddur/fr/chabbat-ch-tora.json').t['2'][1];
     const tree = S.parse(d.segments[2]);
@@ -382,7 +382,7 @@ test('« Atah horeta » : les deux premiers versets sont séparés du reste, en 
     // Rien ne se perd : les deux moitiés rendent exactement le texte d'origine (aux espaces près).
     const squash = x => x.replace(/\s+/g, '');
     assert.strictEqual(squash(S.plain(r.first) + S.plain(r.second)), squash(S.plain(tree)));
-    assert.ok(/œuvres\. »$/.test(r.fr1) && /^« Que l’Éternel notre Dieu/.test(r.fr2), r.fr1 + ' | ' + r.fr2);
+    assert.ok(/œuvres\. »$/.test(r.fr1) && /^« Que l’Éternel notre Dieu/.test(r.fr2), r.fr1 + ' | ' + r.fr2);
     // Sans traduction : la coupure se fait quand même ; un autre segment n'est pas touché.
     assert.strictEqual(S.splitAtaHoreta(tree, null).fr1, null);
     assert.strictEqual(S.splitAtaHoreta(S.parse(d.segments[5]), null), null);
@@ -431,15 +431,15 @@ test('Yom Tov : chaque office se compose de sections du livre, tranches comprise
     });
 });
 
-test('Yom Tov : la place du mizmor de la fête et d\'« Éllé moadé », comme le dit le livre', () => {
+test('Yom Tov : la place du mizmor de la fête et d\'« Éllé moadé », comme le dit le livre', () => {
     const c = S.contextFor(F(2027, 4, 22), false);
     const ch = S.yomTovOffice('chacharit', c);
-    // Chaharit : après « Yochev bessèter » (segment 6 des psaumes du Chabbat), donc la consigne (7) puis le mizmor, puis la suite des psaumes.
+    // Chaharit : après « Yochev bessèter » (segment 6 des psaumes du Chabbat), donc la consigne (7) puis le mizmor, puis la suite des psaumes.
     assert.deepStrictEqual(ch.ids.slice(0, 3), ['chabbat-ch-psaumes', 'regalim-mizmor-pessah@0-2', 'chabbat-ch-psaumes@8-']);
     assert.strictEqual(ch.trim['chabbat-ch-psaumes'], 8);
     const psaumes = JSON.parse(fs.readFileSync(__dirname + '/../data/siddur/chabbat-ch-psaumes.json', 'utf8')).segments;
     assert.ok(/ביו"ט מוסיפים כאן את המזמור/.test(S.plain(S.parse(psaumes[7]))));
-    // Arvit : le mizmor avant Arvit ; « Éllé moadé » après Hachkivénou (et Véchamrou), avant le demi-Kaddich.
+    // Arvit : le mizmor avant Arvit ; « Éllé moadé » après Hachkivénou (et Véchamrou), avant le demi-Kaddich.
     const ar = S.yomTovOffice('arvit', c);
     assert.strictEqual(ar.ids[0], 'regalim-mizmor-pessah@0-2');
     assert.deepStrictEqual(ar.ids.slice(2, 5), ['chabbat-arvit-chema', 'regalim-mizmor-chemini@3-4', 'chabbat-arvit-chema@13-']);
@@ -463,7 +463,7 @@ test('Yom Tov : une tranche de section', () => {
     ['chabbat-ch-psaumes@8-', 'chabbat-arvit-chema@13-', 'regalim-mizmor-chemini@3-4'].forEach(id => assert.ok(S.RANGE_NAMES[id].fr && S.RANGE_NAMES[id].he, id));
 });
 
-test('« Au réveil » en entier en tête des Chaharit de semaine et de Chabbat, dans chaque rite', () => {
+test('« Au réveil » en entier en tête des Chaharit de semaine et de Chabbat, dans chaque rite', () => {
     const load = dir => JSON.parse(fs.readFileSync(`${__dirname}/../data/siddur/${dir}index.json`, 'utf8')).groups;
     ['', 'ashkenaz/', 'habad/'].forEach(dir => {
         const groups = load(dir);
@@ -485,7 +485,7 @@ test('« Au réveil » en entier en tête des Chaharit de semaine et de Chabbat,
     assert.deepStrictEqual(sef.find(g => g.id === 'chacharit').sections.slice(0, 3).map(x => x.id), ['modeh-ani', 'birkhot-hachahar', 'birkhot-hatorah']);
 });
 
-test('Al hanissim : « בפורים אומרים » (sans « : ») est une variante de Pourim, qui disparaît le reste de l\'année (Hanouka compris)', () => {
+test('Al hanissim : « בפורים אומרים » (sans « : ») est une variante de Pourim, qui disparaît le reste de l\'année (Hanouka compris)', () => {
     const d = require('../data/siddur/chacharit-amida.json');
     const found = [];
     (function walk(n) { if (n.m) found.push(n.m); (n.c || []).forEach(walk); })(S.analyseSegment(d.segments.find(s => /בפורים<\/b> אומרים/.test(s))));

@@ -5,7 +5,7 @@
 //  - la veille : la jauge du Omer complète (49/49) : le compte mène au don de la Torah ;
 //  - pendant la fête : le jour de la fête (1/2 en diaspora).
 // L'écran : le sens de la fête, les bougies (et l'Érouv tavchilin quand la fête précède un Chabbat), les usages du jour selon le rite,
-// et une barre fixe « Lois et coutumes » | « Tikoun » (la veille : le Tikoun leil Chavouot) ou « Ruth » (pendant : la Méguila, dans le Tanakh) | « Siddour ».
+// et une barre fixe « Lois et coutumes » | « Tikoun » (la veille : le Tikoun leil Chavouot) ou « Ruth » (pendant : la Méguila, dans le Tanakh) | « Siddour ».
 // Les Azharot (usage séfarade) s'ouvrent depuis l'encadré du rite.
 // Sans cases à cocher : pendant la fête, on n'utilise pas d'appareil électronique. La phase vient de js/chavouotCore.js.
 

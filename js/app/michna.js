@@ -3,19 +3,19 @@
 // =========================================================================
 // La Michna en hébreu vocalisé, traité par traité et chapitre par chapitre, une michna par bloc numérotée en lettres. Hébreu seul. Les données :
 // data/michna/ (scripts/build_michna.js, règles pures dans js/michnaCore.js). Chaque traité est chargé à son ouverture, une seule fois.
-// Même organisation que le Tanakh (js/app/tanakh.js) : le panneau repliable « Commentateurs » liste les exégètes du registre MICHNA_COMMENTATORS,
-// une case chacun, plusieurs à la fois, chacun sous la michna avec sa couleur ; un exégète qui ne couvre pas le traité est grisé. Une pastille « 💬 n »
+// Même organisation que le Tanakh (js/app/tanakh.js) : le panneau repliable « Commentateurs » liste les exégètes du registre MICHNA_COMMENTATORS,
+// une case chacun, plusieurs à la fois, chacun sous la michna avec sa couleur ; un exégète qui ne couvre pas le traité est grisé. Une pastille « 💬 n »
 // à côté du numéro de chaque michna commentée ouvre ses commentaires, même quand leur case n'est pas cochée (data/michna/counts-<traité>.json :
 // quels exégètes commentent la michna). Aujourd'hui : Rambam, Rash de Sens (Zeraïm et Taharot), Bartenura, Melekhet Shelomoh, Tosafot Yom Tov, Gra (Taharot
 // et Avot) et Tiferet Israël (Yachin). Pour en ajouter un : une entrée du registre, ses fichiers data/michna/<préfixe><traité>.json et son id dans `comm`
 // de index.json (scripts/build_michna.js).
-// Le toucher d'un mot de la michna : sa fiche du dictionnaire hébreu s'ouvre en bas de l'écran (js/app/reader-lookup.js, case « Dictionnaire au toucher » du panneau « Affichage »).
-// « À la ligne » (réglage Paragraphes / À la ligne) : le texte de la michna passe à la ligne après chaque ponctuation, pour l'apprendre par cœur.
-// « Sans voyelles » s'applique à la Michna et aux commentaires. Tout le texte passe par des nœuds texte ; la police est celle des Réglages (--torah-font).
+// Le toucher d'un mot de la michna : sa fiche du dictionnaire hébreu s'ouvre en bas de l'écran (js/app/reader-lookup.js, case « Dictionnaire au toucher » du panneau « Affichage »).
+// « À la ligne » (réglage Paragraphes / À la ligne) : le texte de la michna passe à la ligne après chaque ponctuation, pour l'apprendre par cœur.
+// « Sans voyelles » s'applique à la Michna et aux commentaires. Tout le texte passe par des nœuds texte ; la police est celle des Réglages (--torah-font).
 // Le choix (traité, chapitre, commentateurs cochés, résumé, voyelles) est gardé dans localStorage, sans jamais bloquer si le stockage est refusé.
-// La traduction française (case « Traduction française », data/michna/fr-<traité>.json, scripts/build_michna_fr.js) : Moïse Schwab, Le Talmud de Jérusalem, domaine public.
+// La traduction française (case « Traduction française », data/michna/fr-<traité>.json, scripts/build_michna_fr.js) : Moïse Schwab, Le Talmud de Jérusalem, domaine public.
 // Une ligne de français sous l'hébreu de chaque michna ; 40 traités sur 63 sont couverts (Schwab ; Avot : Rivon Krygier, CC-BY-NC), pour les autres l'écran le dit. Chargée une fois par traité, comme les commentaires.
-// Les résumés (case « Résumé », data/michna/resume.json) : texte écrit pour l'application, en français, à relire par une personne compétente.
+// Les résumés (case « Résumé », data/michna/resume.json) : texte écrit pour l'application, en français, à relire par une personne compétente.
 
 const MICHNA_KEY = 'michnaPrefs';
 // Le registre des commentateurs, dans l'ordre chronologique d'affichage. `name` : nom français ; `he` : nom hébreu (étiquette) ; `file` : préfixe des
@@ -33,7 +33,7 @@ const MICHNA_COMMENTATORS = [
 let michnaIndex = null;
 const michnaLoaded = {};        // traité -> data/michna/<traité>.json
 const michnaCommLoaded = {};    // commentateur -> traité -> { chapters } : commentaire chargé
-const michnaCommPending = {};   // « commentateur/traité » -> promesse en cours, pour ne charger qu'une fois
+const michnaCommPending = {};   // « commentateur/traité » -> promesse en cours, pour ne charger qu'une fois
 const michnaFr = {};            // traité -> data/michna/fr-<traité>.json : { chapters } ; false : ce traité n'a pas de traduction (fichier absent)
 const michnaFrPending = {};     // traité -> promesse en cours, pour ne charger qu'une fois
 const michnaCounts = {};        // traité -> counts-<traité>.json : { order, chapters[c][i] = masque }
@@ -51,7 +51,7 @@ function michnaLoadPrefs() {
             if (typeof p.summary === 'boolean') michnaState.summary = p.summary;
             if (typeof p.fr === 'boolean') michnaState.fr = p.fr;
             if (p.comm && typeof p.comm === 'object') michnaState.comm = p.comm;
-            else if (typeof p.bart === 'boolean') michnaState.comm = { bartenura: p.bart };   // l'ancien choix « Avec Bartenura / Michna seule »
+            else if (typeof p.bart === 'boolean') michnaState.comm = { bartenura: p.bart };   // l'ancien choix « Avec Bartenura / Michna seule »
         }
     } catch (e) {}
 }
@@ -84,7 +84,7 @@ function toolMichnaInit() {
         .catch(() => { msg.textContent = t('tools.torah_error'); });
 }
 
-// Les résumés (case « Résumé ») : une phrase par ordre, par traité et par chapitre, dans data/michna/resume.json. Chargés une fois ;
+// Les résumés (case « Résumé ») : une phrase par ordre, par traité et par chapitre, dans data/michna/resume.json. Chargés une fois ;
 // sans le fichier, rien ne s'affiche et le reste de l'écran fonctionne.
 function michnaLoadResume() {
     if (michnaResume) return;
@@ -163,7 +163,7 @@ function michnaLoadFr(id) {
         .finally(() => { delete michnaFrPending[id]; });
 }
 
-// La ligne « pas de traduction » : du français, donc de gauche à droite dans l'écran hébreu.
+// La ligne « pas de traduction » : du français, donc de gauche à droite dans l'écran hébreu.
 function michnaFrNote(key) {
     const p = michnaNode('p', 'tool-small michna-fr-none', t(key));
     p.lang = 'fr';
@@ -262,7 +262,7 @@ function michnaMishnaComms(c, i) {
     return MichnaCore.maskIds(counts.order, mask).map(id => available.find(x => x.id === id)).filter(Boolean);
 }
 
-// La pastille « 💬 n » d'une michna : touchée, elle ouvre le panneau des commentaires de la michna (un onglet par commentateur, cochés ou non).
+// La pastille « 💬 n » d'une michna : touchée, elle ouvre le panneau des commentaires de la michna (un onglet par commentateur, cochés ou non).
 function michnaBadge(c, i, list) {
     const key = c + ':' + i;
     const names = list.map(x => x.name).join(', ');
@@ -342,7 +342,7 @@ function michnaToggleComm(id, checked) {
     if (checked) michnaLoadComments(michnaState.id);
 }
 
-// Le panneau « Commentateurs » : une case par exégète du registre, construites une fois (le focus du clavier ne se perd pas à chaque affichage).
+// Le panneau « Commentateurs » : une case par exégète du registre, construites une fois (le focus du clavier ne se perd pas à chaque affichage).
 // Un exégète qui ne couvre pas le traité est grisé, sa case gardée.
 function michnaRenderCommPanel() {
     const panel = toolEl('tool-michna-comm');
@@ -416,7 +416,7 @@ function michnaCommParagraphs(c, i) {
 
 // --- L'écran ------------------------------------------------------------------------------------------
 
-// « Situer dans la chronologie » : l'époque des maîtres de ce texte (une seule fois par ouverture de l'écran).
+// « Situer dans la chronologie » : l'époque des maîtres de ce texte (une seule fois par ouverture de l'écran).
 function michnaChrono() {
     const box = toolEl('tool-michna-chrono');
     if (!box || box.firstChild || typeof chrAddTargetButton !== 'function' || typeof ChronologieCore === 'undefined') return;
@@ -465,7 +465,7 @@ function michnaRender() {
     michnaRenderSummary();
     michnaRenderText(tr);
     readerHeadSet('tool-michna', tr.fr + ' ' + michnaState.chapter, tr.he + ' ' + MichnaCore.hebrewNumber(michnaState.chapter) + ' · ' + tr.sederFr);
-    // Le bandeau « Reprendre » de l'onglet Étude (js/app/home.js) ramène ici.
+    // Le bandeau « Reprendre » de l'onglet Étude (js/app/home.js) ramène ici.
     if (typeof homeStudyMark === 'function') homeStudyMark({ tool: 'michna', title: tr.fr + ' ' + michnaState.chapter, he: tr.he, ratio: michnaState.chapter / (tr.chapters || 1), ref: { id: tr.id, chapter: michnaState.chapter } });
     michnaRenderSource();
 }
@@ -500,7 +500,7 @@ function michnaRenderText(tr) {
         const fr = michnaState.fr ? michnaFr[tr.id] : null;
         if (fr === false) box.appendChild(michnaFrNote('tools.michna_fr_none'));
         else if (fr && !MichnaCore.hasFrench(fr, c)) box.appendChild(michnaFrNote('tools.michna_fr_none_chapter'));
-        const firstBlock = box.children.length;   // le titre, et la ligne « pas de traduction » s'il y en a une, précèdent les michnayot
+        const firstBlock = box.children.length;   // le titre, et la ligne « pas de traduction » s'il y en a une, précèdent les michnayot
         (book.chapters[c] || []).forEach((text, i) => {
             const block = michnaNode('div', 'tanakh-block michna-block');
             block.dataset.mishna = c + ':' + i;
@@ -508,7 +508,7 @@ function michnaRenderText(tr) {
             const p = michnaNode('p', 'tanakh-verse michna-mishna');
             p.lang = 'he';
             const num = michnaNode('span', 'tanakh-num', MichnaCore.hebrewNumber(i + 1));
-            // « À la ligne » : une ligne par segment (après chaque point, virgule ou deux-points) ; le numéro, la pastille et le repère Talmud restent sur la première et la dernière ligne.
+            // « À la ligne » : une ligne par segment (après chaque point, virgule ou deux-points) ; le numéro, la pastille et le repère Talmud restent sur la première et la dernière ligne.
             let last = p;
             if (michnaState.layout === 'lines') {
                 p.classList.add('michna-lines');
@@ -545,7 +545,7 @@ function michnaRenderText(tr) {
         if (typeof savedTextsDecorate === 'function') savedTextsDecorate('michna');   // marque-page doré, étoiles (js/app/saved-texts.js)
         // Venu d'un repère du Talmud : la michna citée défile à l'écran et clignote un instant.
         if (michnaScrollTarget) {
-            const target = box.children[firstBlock + michnaScrollTarget - 1];   // le titre (et la ligne « pas de traduction ») d'abord, puis une michna par bloc
+            const target = box.children[firstBlock + michnaScrollTarget - 1];   // le titre (et la ligne « pas de traduction ») d'abord, puis une michna par bloc
             michnaScrollTarget = 0;
             if (target) {
                 target.classList.add('is-flash');
@@ -591,7 +591,7 @@ function michnaLoadTalmudRefs() {
     ]).then(([refs, index]) => { michnaTalmudRefs = refs; michnaTalmudIndex = index; michnaRender(); }).catch(() => { /* pas de repères vers le Talmud */ });
 }
 
-// Le bouton « Talmud 2a » d'une michna citée dans la Guémara, ou null.
+// Le bouton « Talmud 2a » d'une michna citée dans la Guémara, ou null.
 function michnaTalmudChip(c, i) {
     if (!michnaTalmudRefs || !michnaTalmudIndex) return null;
     const tr = TalmudCore.find(michnaTalmudIndex, michnaState.id);

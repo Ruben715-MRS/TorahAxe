@@ -1,5 +1,5 @@
 // =========================================================================
-// === STATUTS ET UNIONS (écran de l'Atelier, groupe « Bible et tradition ») ===
+// === STATUTS ET UNIONS (écran de l'Atelier, groupe « Bible et tradition ») ===
 // =========================================================================
 // Deux onglets : (1) le catalogue des statuts personnels (cohen, lévi, israël, 'halal, mamzer, guer, divorcée, veuve…), par famille, chaque fiche
 // avec sa source dans le Rambam ; (2) le triangle : on choisit le statut du père (en haut à gauche) et de la mère (en haut à droite), et l'écran dit si
@@ -38,7 +38,7 @@ function staHebrew(tag, text, className) {
     return el;
 }
 
-// Le nom hébreu d'un statut d'enfant ou de parent : « כהן / בת כהן » quand les deux formes existent, selon le rôle demandé.
+// Le nom hébreu d'un statut d'enfant ou de parent : « כהן / בת כהן » quand les deux formes existent, selon le rôle demandé.
 function staHebrewName(id, form) {
     const s = StatutsCore.BY_ID[id];
     if (!s) return '';

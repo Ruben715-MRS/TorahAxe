@@ -1,7 +1,7 @@
-// Horloge de l'application : « maintenant », réel ou simulé (Réglages › Simulation de moment).
+// Horloge de l'application : « maintenant », réel ou simulé (Réglages › Simulation de moment).
 // Pur : testable sous `npm test`. Le stockage et l'horloge réelle sont fournis par l'appelant (voir le bas du fichier pour le navigateur).
 //
-// Une simulation, c'est un instant choisi (n'importe quel jour, n'importe quelle heure) que toute l'app prend pour « maintenant » :
+// Une simulation, c'est un instant choisi (n'importe quel jour, n'importe quelle heure) que toute l'app prend pour « maintenant » :
 // Aujourd'hui, Zmanim, Siddour, calendrier, paracha, Téhilim, Daf Yomi… L'heure est FIGÉE par défaut (on regarde un moment précis) ;
 // en option elle s'écoule à partir de l'instant choisi. Un lieu peut aussi être simulé (sinon : le lieu et le profil de l'utilisateur).
 // La simulation vit dans sessionStorage : fermer l'app ramène au présent, on ne reste jamais en simulation par oubli.
@@ -18,7 +18,7 @@
         return Z.normalizePlace(p);
     }
 
-    // --- Date et heure « du mur » (celles qu'on lit sur une horloge dans un fuseau) <-> instant ------------------------------------------------
+    // --- Date et heure « du mur » (celles qu'on lit sur une horloge dans un fuseau) <-> instant ------------------------------------------------
     // tz : un fuseau IANA, ou null pour celui de l'appareil. w : { year, month, day, hour, minute }.
     function wallToInstant(tz, w) {
         var hour = w.hour || 0, minute = w.minute || 0;

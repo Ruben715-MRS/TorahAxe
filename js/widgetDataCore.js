@@ -4,14 +4,14 @@
 // Un widget iOS (écran d'accueil, écran verrouillé) est un petit programme Swift qui ne sait pas exécuter le JavaScript de l'app. L'app
 // calcule donc ici, à chaque ouverture et à chaque changement de lieu ou d'opinion, les jours qui viennent (30 par défaut), et les dépose
 // dans un fichier partagé avec le widget (js/app/widgets.js, plugin natif WidgetBridge). Le widget n'invente rien : il choisit seulement,
-// selon l'heure, la période et les horaires à afficher. Si l'app n'est pas ouverte pendant un mois, le widget le dit (« Ouvrez TorahAxe »).
+// selon l'heure, la période et les horaires à afficher. Si l'app n'est pas ouverte pendant un mois, le widget le dit (« Ouvrez TorahAxe »).
 //
 // Le contenu est celui de l'écran d'accueil (js/app/home.js) et de l'écran Zmanim (js/app/zmanim.js). Un seul fichier sert tous les widgets :
 //  - les PÉRIODES : une par jour hébraïque. Comme pour le Siddour (SiddurCore.hebrewDayFixed), le jour hébraïque change à la sortie des
 //    étoiles. Chaque période a sa date hébraïque, la paracha de la semaine (celle du Chabbat qui vient), Tahanoun, et la prochaine fête.
 //    Sans lieu choisi, le jour hébraïque suit le jour civil de l'appareil (diaspora), comme l'écran d'accueil.
 //  - les HORAIRES : la liste à plat des zmanim, triés, arrondis à la minute comme dans l'app, avec l'heure déjà écrite dans le fuseau du lieu,
-//    et le jour civil (`day`, « 2026-11-19 ») dont ils font partie : le widget des Zmanim (T2) montre ceux du jour.
+//    et le jour civil (`day`, « 2026-11-19 ») dont ils font partie : le widget des Zmanim (T2) montre ceux du jour.
 //  - les JOURS CIVILS (`days`) : leur nom et l'étude du jour (T4) — Daf Yomi, Téhilim du mois, Michna Yomit, Mitsva du jour —, comme les
 //    cartes de l'accueil (le jour civil, de minuit à minuit, pas le jour hébraïque).
 //  - les CHABBATS ET FÊTES (`holy`, T3) : de l'allumage des bougies à la havdala, avec la paracha et la haftara. Il faut un lieu.
@@ -149,13 +149,13 @@
         return civil.year + '-' + String(civil.month).padStart(2, '0') + '-' + String(civil.day).padStart(2, '0');
     }
 
-    // « vendredi 20 novembre »
+    // « vendredi 20 novembre »
     function civilLabel(civil) {
         return new Intl.DateTimeFormat('fr-FR', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' })
             .format(new Date(Date.UTC(civil.year, civil.month - 1, civil.day, 12)));
     }
 
-    // L'apparence demandée pour les widgets (Réglages › Apparence des widgets) : « auto » (le mode du système), « light » ou « dark ».
+    // L'apparence demandée pour les widgets (Réglages › Apparence des widgets) : « auto » (le mode du système), « light » ou « dark ».
     function appearanceOf(v) {
         return v === 'light' || v === 'dark' ? v : 'auto';
     }
@@ -180,8 +180,8 @@
         return out;
     }
 
-    // Ce que le widget « Citation du jour » montre d'une citation de data/citations.json : { fr, auteur, ref, resume }.
-    // `ref` : la première source, sans le nom de l'auteur quand elle commence par lui (« Rabbi X, Titre » : l'auteur est déjà écrit).
+    // Ce que le widget « Citation du jour » montre d'une citation de data/citations.json : { fr, auteur, ref, resume }.
+    // `ref` : la première source, sans le nom de l'auteur quand elle commence par lui (« Rabbi X, Titre » : l'auteur est déjà écrit).
     function quoteItem(c) {
         if (!c || typeof c.fr !== 'string' || !c.fr) return null;
         var ref = c.sources && c.sources[0] && typeof c.sources[0].ref === 'string' ? c.sources[0].ref : '';
@@ -189,7 +189,7 @@
         return { fr: c.fr, auteur: c.auteur || '', ref: ref, resume: c.fidelite === 'resume' };
     }
 
-    // Le nom d'un jour saint : la fête en cours, ou « Chabbat » et sa paracha.
+    // Le nom d'un jour saint : la fête en cours, ou « Chabbat » et sa paracha.
     function holyNames(fixed, ctx, israel, input, text) {
         var names = [];
         if (ctx.flags.yomTov) {
@@ -243,7 +243,7 @@
     }
 
     // --- La fin de la téfila ----------------------------------------------------------------------------------------------------------------
-    // Les fenêtres de prière du widget « Fin de la téfila » : [{ key, name, start, startTime, end, endLabel, endTime, late }], triées par début.
+    // Les fenêtres de prière du widget « Fin de la téfila » : [{ key, name, start, startTime, end, endLabel, endTime, late }], triées par début.
     //  - Chaharit : de l'aube à la fin de la Téfila (4 heures zmaniot, Gra) ; après-coup (`late`) jusqu'à midi solaire ;
     //  - Minha : de Minha Guédola au coucher du soleil ;
     //  - Arvit : de la sortie des étoiles à 'Hatsot laïla ; après-coup jusqu'à l'aube suivante.

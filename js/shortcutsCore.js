@@ -2,7 +2,7 @@
 // === MES RACCOURCIS (les rubriques préférées, derrière l'étoile) : règles ===
 // =========================================================================
 // Pur, sans DOM : testé dans tests/shortcutsCore.test.js. Un raccourci est l'identifiant d'une rubrique de l'accueil (HOME_ENTRIES, js/app/home.js), ou un
-// endroit précis d'un lecteur : { k: 'outil:sorte:valeur', fr, he } (« talmud:t:berakhot », « torahReader:p:3 »), avec son nom gardé pour l'afficher sans rien charger.
+// endroit précis d'un lecteur : { k: 'outil:sorte:valeur', fr, he } (« talmud:t:berakhot », « torahReader:p:3 »), avec son nom gardé pour l'afficher sans rien charger.
 // La liste garde l'ordre choisi par l'utilisateur. Une rubrique qui n'existe plus (renommée, retirée) est simplement ignorée.
 
 (function (root, factory) {

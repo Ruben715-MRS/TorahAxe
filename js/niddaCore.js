@@ -12,7 +12,7 @@
 //     compté à partir du début du flux, et jamais le jour même où l'on a vu du sang ;
 //   - les sept jours blancs commencent le lendemain du hefsek réussi ; le hefsek ne compte pas parmi eux ;
 //   - l'immersion (tevila) a lieu le soir qui suit le septième jour blanc, c'est-à-dire la nuit du jour suivant.
-// Ce qui n'est PAS calculé : la vestot établie (« veset kavua », cycle fixe reconnu après trois fois) ; les jours de pureté au-delà des sept jours blancs ;
+// Ce qui n'est PAS calculé : la vestot établie (« veset kavua », cycle fixe reconnu après trois fois) ; les jours de pureté au-delà des sept jours blancs ;
 // les taches (ketem) et la hargasha ; les cas de saignement hors cycle. L'application rappelle de consulter un rabbin ou une yoetzet dans ces cas.
 //
 // Les vestot (veset che'eino kavua) : trois onot, calculées depuis le dernier début de flux (jour du flux inclus), chacune de même moment (jour ou nuit) que ce début :
@@ -27,7 +27,7 @@
 // hébraïque. À partir d'une heure et d'un lieu, `classifyMoment` trouve l'ona et la date : avant le lever du soleil, c'est la nuit de la veille ;
 // du lever au coucher, le jour ; après la sortie des étoiles, la nuit ; entre le coucher et la sortie des étoiles, le cas est douteux (donné
 // comme une nuit, avec un avertissement).
-// « Jour + nuit » (`both`) : par rigueur, on garde les deux onot de chaque vesset.
+// « Jour + nuit » (`both`) : par rigueur, on garde les deux onot de chaque vesset.
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./calendarYearCore.js'), require('./hebrewCalendarCore.js'), require('./zmanimCore.js'));
     else root.NiddaCore = factory(root.CalendarYearCore, root.HebrewCalendarCore, root.ZmanimCore);
@@ -38,14 +38,14 @@
     var CLEAN_DAYS = 7;          // jours blancs
     var MAX_SPAN = 35;           // au-delà, les dates ne sont pas un même cycle : on demande de vérifier
     var MAX_STARTS = 3;          // débuts de flux gardés dans l'historique
-    var EPOCH_FIXED = CY.gregorianToFixed(1970, 1, 1);     // le jour 0 (1er janvier 1970) en « jours fixes » du calendrier
+    var EPOCH_FIXED = CY.gregorianToFixed(1970, 1, 1);     // le jour 0 (1er janvier 1970) en « jours fixes » du calendrier
     // Le premier jour de nidda qui permet le hefsek, selon l'usage (1 = le début du flux).
     var USAGES = {
         ashk: { id: 'ashk', firstHefsekDay: 5, note: 'Usage ashkénaze : hefsek à partir du 5e jour (Rama, YD 196).' },
         sef: { id: 'sef', firstHefsekDay: 4, note: 'Usage séfarade selon le Choulhan Aroukh : hefsek à partir du 4e jour. Certaines communautés attendent le 5e jour.' }
     };
 
-    // « 2026-11-21 » → nombre de jours depuis 1970 (sans fuseau horaire) ; null si la date n'est pas valide.
+    // « 2026-11-21 » → nombre de jours depuis 1970 (sans fuseau horaire) ; null si la date n'est pas valide.
     function dayNumber(iso) {
         var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
         if (!m) return null;
@@ -164,7 +164,7 @@
     }
 
     // --- Le moment du début : l'ona et la date, d'après l'heure et le lieu -----------------------------------------------------------------------
-    // `place` { lat, lon, elevation, tz } ; `iso` : la date civile ; `hhmm` : « 21:40 » ; `zopts` : les opinions des Zmanim (pour la sortie des étoiles).
+    // `place` { lat, lon, elevation, tz } ; `iso` : la date civile ; `hhmm` : « 21:40 » ; `zopts` : les opinions des Zmanim (pour la sortie des étoiles).
     // Renvoie { ok: true, ona, date (celle à enregistrer, voir plus haut), kind : 'day' | 'night' | 'predawn' | 'twilight', netz, shkia, tzeit }
     // ou { ok: false, reason : 'time' | 'date' | 'place' | 'nosun' }.
     function classifyMoment(place, iso, hhmm, zopts) {

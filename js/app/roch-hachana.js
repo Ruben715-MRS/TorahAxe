@@ -5,7 +5,7 @@
 //  - la veille : la jauge d'Elloul accompli (29/29), le mois de la techouva ;
 //  - pendant la fête : les dix jours de pénitence jusqu'à Kippour (1/10, 2/10).
 // L'écran : le sens de la fête, Hatarat nedarim, l'Érouv tavchilin quand il le faut, les bougies, le Chofar (pas le Chabbat), le Tachlikh
-// selon le rite, et une barre fixe « Lois et coutumes » | « Simanim » (la veille) ou « Chofar » (pendant) | « Siddour » (le groupe
+// selon le rite, et une barre fixe « Lois et coutumes » | « Simanim » (la veille) ou « Chofar » (pendant) | « Siddour » (le groupe
 // `roch-hachana`, scripts/build_roch_hachana.py). Sans cases à cocher : pendant la fête, on n'utilise pas d'appareil électronique.
 // La phase vient de js/rochHachanaCore.js.
 

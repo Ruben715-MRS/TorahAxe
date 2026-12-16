@@ -1,5 +1,5 @@
 // =========================================================================
-// === LECTURES SPÉCIALES (écran de l'onglet Explorer, « Lois et pratique ») ===
+// === LECTURES SPÉCIALES (écran de l'onglet Explorer, « Lois et pratique ») ===
 // =========================================================================
 // Toutes les lectures spéciales de l'année : la Torah, le maftir et la haftara des fêtes, des jeûnes, de Roch 'Hodech, de Hanouca et des Chabbatot spéciaux, selon
 // l'usage de la Diaspora. Les références sont celles du Houmach Artscroll, édition Edmond J. Safra ; les montées viennent de Hebcal (data/torah/special-readings.json, construit par
@@ -11,7 +11,7 @@ const SPR_SCREEN = 'screen-tool-readings';
 let sprData = null;          // data/torah/special-readings.json, une fois chargé
 let sprGroup = 'all';        // la période choisie dans les boutons du haut
 let sprSheetEl = null;       // la feuille ouverte
-let sprLang = (() => { try { return localStorage.getItem('torahaxe_readings_lang') === 'he' ? 'he' : 'fr'; } catch (e) { return 'fr'; } })();   // « A » (français) ou « א » (mots et références en hébreu)
+let sprLang = (() => { try { return localStorage.getItem('torahaxe_readings_lang') === 'he' ? 'he' : 'fr'; } catch (e) { return 'fr'; } })();   // « A » (français) ou « א » (mots et références en hébreu)
 const SPR_HE_LABELS = { torah: 'תורה', maftir: 'מפטיר', haftara: 'הפטרה', weekTorah: 'פרשת השבוע', weekMaftir: 'מפטיר הפרשה' };
 
 function sprSetLang(lang) {
@@ -80,7 +80,7 @@ function sprRender() {
         title.appendChild(sprHebrew('span', group.he, 'spr-group-he'));
         section.appendChild(title);
         const list = sprEl('div', 'spr-list');
-        // Les jours d'une même fête (« 'Hol HaMoèd » de Souccot, de Pessah, Hanouca) tiennent dans un seul cadre, une ligne par jour.
+        // Les jours d'une même fête (« 'Hol HaMoèd » de Souccot, de Pessah, Hanouca) tiennent dans un seul cadre, une ligne par jour.
         const merged = {};
         items.forEach(item => {
             const key = sprMergeKey(item);
@@ -118,7 +118,7 @@ function sprMergedCard(key) {
     card.dataset.merge = key;
     return card;
 }
-// Le cadre commun : le nom de la fête, puis une ligne par jour (« 3e jour » + sa référence de Torah).
+// Le cadre commun : le nom de la fête, puis une ligne par jour (« 3e jour » + sa référence de Torah).
 function sprFillMerged(card, key, items) {
     const C = SpecialReadingsCore, he = sprHeMode();
     const head = sprEl('div', 'spr-card-head');
@@ -193,7 +193,7 @@ function sprCard(item) {
     return card;
 }
 
-// « 3e jour » → « יום ג׳ ».
+// « 3e jour » → « יום ג׳ ».
 function sprDayHe(label) {
     const m = /^(\d+)(?:er|e) jour$/.exec(label);
     return m ? 'יום ' + SpecialReadingsCore.numeral(+m[1]) + '׳' : label;

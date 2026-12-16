@@ -1,5 +1,5 @@
 // =========================================================================
-// === SUIVI D'ÉTUDE (case « étudié » sous l'étude du jour ; réglage dans les Réglages) ===
+// === SUIVI D'ÉTUDE (case « étudié » sous l'étude du jour ; réglage dans les Réglages) ===
 // =========================================================================
 // Désactivé par défaut. Voir js/studyCore.js pour le principe (repère personnel, sur l'appareil ; hors série et niveaux).
 const STUDY_KEY = 'torahaxe_study_v1';

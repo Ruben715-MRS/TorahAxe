@@ -14,7 +14,7 @@
 }(typeof self !== 'undefined' ? self : this, function (C, CY) {
     'use strict';
 
-    // Les quinze étapes du Séder (le « Kadech Ourha'ts »).
+    // Les quinze étapes du Séder (le « Kadech Ourha'ts »).
     // Les étapes du 'hamets, dans l'ordre : la vente, la recherche le soir, la première annulation, le biour (brûler), la seconde annulation.
     var HAMETS = ['mekhira', 'bedika', 'bitoul_soir', 'biour', 'bitoul_matin'];
     var SEDER = ['kadech', 'ourhats', 'karpas', 'yahats', 'maguid', 'rohtsa', 'motsi', 'matsa', 'maror', 'korekh', 'choulhan', 'tsafoun', 'barekh', 'hallel', 'nirtsa'];

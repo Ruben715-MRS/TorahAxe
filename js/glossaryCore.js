@@ -1,8 +1,8 @@
 // =========================================================================
 // === TORAHAXE — GLOSSAIRE DE LA VIE JUIVE (cœur : recherche, sans DOM) ===
 // =========================================================================
-// Les entrées sont dans js/glossaryData.js. Ici : la recherche, tolérante aux façons d'écrire un mot hébreu en lettres latines (« shabbat », « Chabbat »,
-// « Shabbos » ; « Pessah », « Pesach », « Pessah » ; « kippour », « kippur »), le filtre par catégorie, l'index des initiales, et les renvois.
+// Les entrées sont dans js/glossaryData.js. Ici : la recherche, tolérante aux façons d'écrire un mot hébreu en lettres latines (« shabbat », « Chabbat »,
+// « Shabbos » ; « Pessah », « Pesach », « Pessah » ; « kippour », « kippur »), le filtre par catégorie, l'index des initiales, et les renvois.
 // Testé dans tests/glossaryCore.test.js ; l'écran est dans js/app/glossary.js. Tout est sans DOM.
 
 (function (root, factory) {
@@ -16,7 +16,7 @@
     var CATEGORIES = DATA.CATEGORIES;
 
     // Les écrans de l'app vers lesquels une entrée peut renvoyer : `outil` (un identifiant d'openTool) ou `outil:onglet` (l'onglet de l'écran
-    // « Commandements et principes »). Le libellé du bouton est dans ui/fr.json : tools.glossary_go_<outil>[_<onglet>].
+    // « Commandements et principes »). Le libellé du bouton est dans ui/fr.json : tools.glossary_go_<outil>[_<onglet>].
     var GO_TARGETS = [
         'siddur', 'zmanim', 'hebrewCalendar', 'periods', 'foodlaws', 'benedictions', 'tanakh', 'michna', 'talmud', 'torahReader', 'specialReadings',
         'statuts', 'tsaraat', 'kotel', 'mishkan', 'hassidout', 'transmission', 'gematria', 'lexicon', 'biblical', 'korbanot', 'messiah', 'kabbale', 'chemirat',
@@ -31,7 +31,7 @@
             .replace(/['’`\-]/g, '');
     }
 
-    // Une clé phonétique grossière, pour que « shabbat », « chabbat » et « shabbos » se rejoignent : sh/kh/ch → h, ou → u, tz → ts, lettres doublées simplifiées, h final tombé.
+    // Une clé phonétique grossière, pour que « shabbat », « chabbat » et « shabbos » se rejoignent : sh/kh/ch → h, ou → u, tz → ts, lettres doublées simplifiées, h final tombé.
     function fold(s) {
         var x = normalize(s);
         x = x.replace(/sh/g, 'ch').replace(/kh/g, 'ch').replace(/tz/g, 'ts').replace(/ph/g, 'f')
@@ -48,7 +48,7 @@
         e.heKey = normalize(e.he);
         e.hay = fold([e.tr, e.alias.join(' '), e.id].join(' '));
         e.frKey = fold(e.fr);
-        // Les mêmes textes sans la réduction phonétique : une saisie incomplète (« siyo » pour « siyoum », où fold() change « ou » en « u ») s'y retrouve.
+        // Les mêmes textes sans la réduction phonétique : une saisie incomplète (« siyo » pour « siyoum », où fold() change « ou » en « u ») s'y retrouve.
         e.rawKeys = [e.tr].concat(e.alias).map(normalize);
         e.rawHay = normalize([e.tr, e.alias.join(' '), e.id].join(' '));
         e.rawFr = normalize(e.fr);
@@ -74,7 +74,7 @@
             if (e.heKey.indexOf(raw) === 0) return 1;
             if (e.heKey.indexOf(raw) > 0) return 2;
         }
-        if (raw) {                                                    // la même chose sans réduction phonétique : une saisie en cours (« siyo ») s'y retrouve
+        if (raw) {                                                    // la même chose sans réduction phonétique : une saisie en cours (« siyo ») s'y retrouve
             if (e.rawKeys.indexOf(raw) >= 0) return 0;
             for (i = 0; i < e.rawKeys.length; i++) if (e.rawKeys[i].indexOf(raw) === 0) return 1;
         }
@@ -130,12 +130,12 @@
         return e ? e.see.map(get).filter(Boolean) : [];
     }
 
-    // Les entrées qui renvoient à celle-ci (utile pour vérifier qu'aucune n'est orpheline, et pour « voir aussi » dans l'autre sens).
+    // Les entrées qui renvoient à celle-ci (utile pour vérifier qu'aucune n'est orpheline, et pour « voir aussi » dans l'autre sens).
     function backlinks(id) {
         return ENTRIES.filter(function (e) { return e.see.indexOf(id) >= 0; });
     }
 
-    // Un lien « outil » ou « outil:onglet » : { tool, tab } ; null s'il n'y en a pas.
+    // Un lien « outil » ou « outil:onglet » : { tool, tab } ; null s'il n'y en a pas.
     function parseGo(go) {
         if (!go) return null;
         var i = go.indexOf(':');

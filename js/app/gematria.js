@@ -1,13 +1,13 @@
 // =========================================================================
-// === GUÉMATRIA (écran de l'Atelier, groupe « Bible et tradition ») ===
+// === GUÉMATRIA (écran de l'Atelier, groupe « Bible et tradition ») ===
 // =========================================================================
 // On tape un mot hébreu : chaque lettre s'affiche avec sa valeur dessous (comme les chiffres romains), puis l'addition. Quatre modes de calcul
 // (standard, katan, milui, atbash) et, en options, le mispar gadol (lettres finales à 500–900) et la réduction à un chiffre. Les calculs sont dans js/gematriaCore.js (pur, testé) ; les textes
 // sous `tools.gematria_*` de ui/fr.json. Tout ce qui vient de la saisie passe par textContent, jamais par du HTML.
 //
-// Comparer : le bouton « Comparer » ouvre un second champ (B). Les deux textes partagent le mode et les options ; sous les deux résultats, un bandeau
-// donne l'égalité ou l'écart, le rapport s'il est entier, la réduction commune et les lettres en commun (surlignées dans les deux mots). « Échanger » permute A et B.
-// Les identifiants du second texte portent le suffixe « -b » (tool-gematria-input-b, …).
+// Comparer : le bouton « Comparer » ouvre un second champ (B). Les deux textes partagent le mode et les options ; sous les deux résultats, un bandeau
+// donne l'égalité ou l'écart, le rapport s'il est entier, la réduction commune et les lettres en commun (surlignées dans les deux mots). « Échanger » permute A et B.
+// Les identifiants du second texte portent le suffixe « -b » (tool-gematria-input-b, …).
 
 let gematriaMode = 'standard';
 let gematriaCompare = false;
@@ -110,7 +110,7 @@ function gematriaShow(slot, text, calc, common) {
         word.appendChild(gematriaChip(letter, calc.mode, common));
     });
 
-    // L'addition, dans l'ordre de lecture (de droite à gauche) : « 300 + 30 + 6 + 40 = 376 ».
+    // L'addition, dans l'ordre de lecture (de droite à gauche) : « 300 + 30 + 6 + 40 = 376 ».
     toolEl('tool-gematria-sum' + slot).textContent = calc.letters.map(l => l.value).join(' + ') + ' = ' + calc.total;
     toolEl('tool-gematria-reduced' + slot).textContent = calc.reduced && calc.reduced.length > 1
         ? t('tools.gematria_sum_reduced', { steps: calc.reduced.join(' → ') })
@@ -149,7 +149,7 @@ function toolGematriaUpdate() {
     gadolBox.disabled = gematriaMode === 'atbash';
     toolEl('tool-gematria-gadol-note').textContent = gadolBox.disabled ? t('tools.gematria_gadol_atbash') : (gadolBox.checked ? t('tools.gematria_gadol_help') : '');
 
-    // Le bouton « Comparer », le champ B et le bandeau n'existent que si la comparaison est ouverte.
+    // Le bouton « Comparer », le champ B et le bandeau n'existent que si la comparaison est ouverte.
     const btn = toolEl('tool-gematria-compare-btn');
     btn.setAttribute('aria-pressed', gematriaCompare ? 'true' : 'false');
     btn.textContent = t(gematriaCompare ? 'tools.gematria_compare_close' : 'tools.gematria_compare_open');
@@ -172,7 +172,7 @@ function toolGematriaUpdate() {
 
 // === Guématriot célèbres (js/gematriaExamples.js) ===
 // Une fiche par exemple : l'égalité, les mots, l'explication traditionnelle, et un bouton qui charge les mots dans le calculateur (mode standard, sans option ;
-// les deux mots en comparaison quand l'exemple en a deux, les premiers additionnés contre le dernier pour « père + mère = enfant »).
+// les deux mots en comparaison quand l'exemple en a deux, les premiers additionnés contre le dernier pour « père + mère = enfant »).
 
 function toolGematriaExamplesPick(theme) {
     gematriaExamplesTheme = theme;

@@ -4,20 +4,20 @@
 // Une date personnelle est une date du calendrier hébraïque qui revient chaque année : le jour d'un décès (la Hazkara, que les ashkénazes appellent Yahrzeit), un anniversaire de
 // naissance, un autre anniversaire (mariage…). Ce fichier dit quel jour civil elle tombe chaque année, calcule la bar ou la bat-mitsva, et prépare les rappels. Tout est local.
 //
-// LES RÈGLES. Elles suivent Hebcal (qui applique l'algorithme de Reingold et Dershowitz, « Calendrical Calculations », conforme à l'usage ashkénaze) et la page de Chabad sur le yahrtzeit ;
-// les deux disent elles-mêmes que certaines communautés ont d'autres coutumes (« consult your rabbi »). Ce qui suit est donc une règle par défaut, jamais un avis de halakha, et ce
+// LES RÈGLES. Elles suivent Hebcal (qui applique l'algorithme de Reingold et Dershowitz, « Calendrical Calculations », conforme à l'usage ashkénaze) et la page de Chabad sur le yahrtzeit ;
+// les deux disent elles-mêmes que certaines communautés ont d'autres coutumes (« consult your rabbi »). Ce qui suit est donc une règle par défaut, jamais un avis de halakha, et ce
 // fichier est à faire relire par une personne compétente. Cas par cas :
 //  - Le jour hébraïque commence à la tombée de la nuit : un décès ou une naissance après la nuit tombante compte pour le jour hébraïque suivant (`hebrewOfCivil`).
 //  - Règle générale : le même quantième du même mois. La Hazkara commence le soir précédent ; la première est celle de l'année hébraïque qui suit celle du décès.
 //  - HAZKARA d'un décès un 30 'Hechvan ou un 30 Kislev, une année où ce mois n'a que 29 jours : si la première Hazkara (un an après) n'avait pas ce 30, c'est le 29 du mois ; si elle l'avait, c'est le
-//    1er du mois suivant (1er Kislev, 1er Tevet) — Chabad le dit pour 'Hechvan et ajoute que « la même règle s'applique au 30 Kislev » ; Hebcal ne précise que le premier cas. Certains font les deux jours
+//    1er du mois suivant (1er Kislev, 1er Tevet) — Chabad le dit pour 'Hechvan et ajoute que « la même règle s'applique au 30 Kislev » ; Hebcal ne précise que le premier cas. Certains font les deux jours
 //    (option `bothDays`).
-//  - HAZKARA d'un décès en Adar d'une année simple, une année embolismique : Adar I pour la coutume ashkénaze et 'Habad (Rema, Yoreh Déa 402:12 ; Chabad : « the common custom ») ; Adar II pour les
-//    Espagnols et Portugais, qui « n'observent jamais en Adar I la date d'une année simple » (Hebcal), selon le Choulhan Aroukh (Orah 'Haïm 568:7). C'est la seule règle qui dépend du rite, et elle
+//  - HAZKARA d'un décès en Adar d'une année simple, une année embolismique : Adar I pour la coutume ashkénaze et 'Habad (Rema, Yoreh Déa 402:12 ; Chabad : « the common custom ») ; Adar II pour les
+//    Espagnols et Portugais, qui « n'observent jamais en Adar I la date d'une année simple » (Hebcal), selon le Choulhan Aroukh (Orah 'Haïm 568:7). C'est la seule règle qui dépend du rite, et elle
 //    se règle pour chaque date (`adar`: 'rite' | 'adar1' | 'adar2' | 'both').
 //  - HAZKARA d'un décès en Adar I d'une année embolismique : Adar I dans une année embolismique, l'Adar unique dans une année simple ; le 30 Adar I, le 30 Chevat dans une année simple.
 //  - HAZKARA d'un décès en Adar II : Adar II dans une année embolismique, l'Adar unique dans une année simple.
-//  - ANNIVERSAIRE de naissance ou de mariage (et bar ou bat-mitsva, qui suit la même règle) : né en Adar d'une année simple, c'est Adar II dans une année embolismique (« toujours le dernier mois ») ; né en
+//  - ANNIVERSAIRE de naissance ou de mariage (et bar ou bat-mitsva, qui suit la même règle) : né en Adar d'une année simple, c'est Adar II dans une année embolismique (« toujours le dernier mois ») ; né en
 //    Adar I, Adar I dans une année embolismique et l'Adar unique dans une année simple ; né un 30 'Hechvan, 30 Kislev ou 30 Adar I, le 1er du mois suivant les années où ce jour n'existe pas.
 // Le nombre de jours de 'Hechvan et de Kislev (29 ou 30) vient de js/hebrewCalendarCore.js ; la paracha d'un Chabbat, de js/sedraCore.js (toute date de 1583 à 2400, diaspora et Israël).
 (function (root, factory) {
@@ -57,7 +57,7 @@
     }
 
     // --- Les règles : quel jour une date hébraïque tombe-t-elle une année donnée ? -------------------------------------------------------------------
-    // kind : 'hazkara' ou 'event' (anniversaire de naissance, de mariage, bar et bat-mitsva). o : { rite, adar, bothDays }. Renvoie la liste des jours fixes (un, ou deux avec « les deux »).
+    // kind : 'hazkara' ou 'event' (anniversaire de naissance, de mariage, bar et bat-mitsva). o : { rite, adar, bothDays }. Renvoie la liste des jours fixes (un, ou deux avec « les deux »).
     function resolve(kind, ev, year, o) {
         var opts = o || {};
         var leapOrig = HC.leap(ev.year), leapNow = HC.leap(year);
@@ -73,7 +73,7 @@
                 else if (kind === 'event') months = ['AdarII'];
                 else {
                     var choice = opts.adar && opts.adar !== 'rite' ? opts.adar : (opts.rite === 'sefarade' ? 'adar2' : 'adar1');
-                    months = choice === 'both' ? ['Adar', 'AdarII'] : choice === 'adar2' ? ['AdarII'] : ['Adar'];     // dans une année embolismique, « Adar » est Adar I
+                    months = choice === 'both' ? ['Adar', 'AdarII'] : choice === 'adar2' ? ['AdarII'] : ['Adar'];     // dans une année embolismique, « Adar » est Adar I
                 }
             } else if (m === 'Adar') {
                 // Adar I d'une année embolismique.
@@ -221,8 +221,8 @@
         return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() };
     }
 
-    // Les rappels des `days` prochains jours civils du lieu : [{ at, kind: 'personal', id, type, name, when: 'eve' | 'morning', years, time }] triés. « La veille au soir » : au coucher du soleil
-    // ou à la sortie des étoiles (`eveAt`), le soir qui commence le jour de la date (la Hazkara commence à la tombée de la nuit) ; « le matin » : au lever du soleil, le jour même.
+    // Les rappels des `days` prochains jours civils du lieu : [{ at, kind: 'personal', id, type, name, when: 'eve' | 'morning', years, time }] triés. « La veille au soir » : au coucher du soleil
+    // ou à la sortie des étoiles (`eveAt`), le soir qui commence le jour de la date (la Hazkara commence à la tombée de la nuit) ; « le matin » : au lever du soleil, le jour même.
     function plan(store, place, zmanimOpts, fromMs, days, rite) {
         var s = normalizeStore(store);
         if (!place || !s.items.length) return [];
@@ -248,7 +248,7 @@
         return out.sort(function (a, b) { return a.at - b.at; });
     }
 
-    // { title, body } d'un rappel. `tr(clé, params)` : la traduction (ui/fr.json, dates.rem_*) ; `term` : « Hazkara » ou « Yahrzeit » (le rite choisi).
+    // { title, body } d'un rappel. `tr(clé, params)` : la traduction (ui/fr.json, dates.rem_*) ; `term` : « Hazkara » ou « Yahrzeit » (le rite choisi).
     function describe(item, tr, term) {
         var key = 'dates.rem_' + item.type + '_' + item.when;
         return { title: tr(key + '_title', { name: item.name, term: term }), body: tr(key + '_body', { name: item.name, years: item.years, term: term }) };

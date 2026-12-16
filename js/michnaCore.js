@@ -15,7 +15,7 @@
 }(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
 
-    // Les lettres hébraïques sous la forme de numéros (pour numéroter les michnayot : א, ב, … ; les « 15 » et « 16 » s'écrivent ט״ו et ט״ז).
+    // Les lettres hébraïques sous la forme de numéros (pour numéroter les michnayot : א, ב, … ; les « 15 » et « 16 » s'écrivent ט״ו et ט״ז).
     var UNITS = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'];
     var TENS = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'];
     var HUNDREDS = ['', 'ק', 'ר', 'ש', 'ת'];
@@ -73,13 +73,13 @@
         return out;
     }
 
-    // Retire les voyelles et les accents (mode « sans voyelles ») ; le maqaf et le point-geresh restent.
+    // Retire les voyelles et les accents (mode « sans voyelles ») ; le maqaf et le point-geresh restent.
     var MARKS = /[֑-ׇ]/g;
     function stripMarks(text) { return String(text || '').replace(MARKS, ''); }
 
-    // Où couper « à la ligne » : les positions (dans le texte) où une nouvelle ligne commence, après chaque point, virgule, deux-points, point-virgule, point d'interrogation
+    // Où couper « à la ligne » : les positions (dans le texte) où une nouvelle ligne commence, après chaque point, virgule, deux-points, point-virgule, point d'interrogation
     // ou d'exclamation suivi d'un espace (un guillemet fermant collé à la ponctuation reste sur la ligne). La ponctuation reste en fin de ligne ;
-    // une ponctuation à l'intérieur d'une parenthèse (une référence comme « (ויקרא כב) ») ne coupe pas.
+    // une ponctuation à l'intérieur d'une parenthèse (une référence comme « (ויקרא כב) ») ne coupe pas.
     function lineBreaks(text) {
         var s = String(text || '');
         var out = [];
@@ -97,7 +97,7 @@
         return out;
     }
 
-    // Découpe un texte « à la ligne » en lignes (jamais vides ; sans ponctuation, une seule ligne).
+    // Découpe un texte « à la ligne » en lignes (jamais vides ; sans ponctuation, une seule ligne).
     function splitLines(text) {
         var s = String(text || '');
         var start = 0;
@@ -152,8 +152,8 @@
         return out;
     }
 
-    // La typographie française : une espace insécable avant « : », une espace fine insécable avant « ; », « ? » et « ! », et à l'intérieur des guillemets « … ».
-    // Les sources écrivent « soir? », « dit: » ou « «Soyez » » ; sans cela, le signe se coupe de son mot en fin de ligne. « ?! » et « 6:3 » (sans espace derrière) restent tels quels.
+    // La typographie française : une espace insécable avant « : », une espace fine insécable avant « ; », « ? » et « ! », et à l'intérieur des guillemets « … ».
+    // Les sources écrivent « soir? », « dit: » ou « «Soyez » » ; sans cela, le signe se coupe de son mot en fin de ligne. « ?! » et « 6:3 » (sans espace derrière) restent tels quels.
     function frenchTypography(text) {
         var s = String(text || '').replace(/«\s*/g, '«\u00A0').replace(/\s*»/g, '\u00A0»');
         var out = '';
@@ -173,7 +173,7 @@
     // La traduction française de la Michna (Moïse Schwab, Le Talmud de Jérusalem, via Sefaria ; scripts/build_michna_fr.js) arrive avec ses notes de bas de page
     // (<sup class="footnote-marker"> et <i class="footnote">, qui peut contenir un <i> de titre) : on garde le seul texte de la michna, sans balises ni espaces en trop.
     function cleanFrench(raw) {
-        // Une balise <sup> mal formée chez Sefaria (« magiesup>232</sup> », sans le « < ») est retirée de la même façon.
+        // Une balise <sup> mal formée chez Sefaria (« magiesup>232</sup> », sans le « < ») est retirée de la même façon.
         var s = String(raw || '').replace(/<sup[^>]*>[\s\S]*?<\/sup>/g, '').replace(/sup>[^<]*<\/sup>/g, '');
         var out = '';
         var re = /<(\/?)i(\s[^>]*)?>|<[^>]*>|[^<]+/g;

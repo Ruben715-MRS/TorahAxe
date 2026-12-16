@@ -6,7 +6,7 @@
 //  - la première est la citation du jour (celle de la carte de l'accueil et du widget), si elle convient au thème choisi ;
 //  - les suivantes sont tirées parmi les autres, dans un ordre mélangé qui ne dépend QUE du jour (rouvrir le fil dans la journée redonne le même fil) ;
 //  - les citations de saison (data/citations.json, champ `quand`) n'y sont que dans leur saison, comme pour la citation du jour ;
-//  - `theme` (facultatif) : seules les citations qui portent ce thème (« confiance », « paix »…).
+//  - `theme` (facultatif) : seules les citations qui portent ce thème (« confiance », « paix »…).
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./quoteOfDayCore.js'));
     else root.QuoteFeedCore = factory(root.QuoteOfDayCore);

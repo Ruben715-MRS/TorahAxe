@@ -5,15 +5,15 @@
 // Chéma et de la Tefila, midi, Minha, plag, coucher, sortie des étoiles, allumage des bougies, fin de Chabbat. S'y ajoutent, calculés
 // sans réseau : le Daf Yomi (Bavli), les Téhilim du mois, Tahanoun ou non, et la fenêtre de Birkat haLevana (le molad).
 //
-// Méthode : l'algorithme solaire de la NOAA (Meeus, « Astronomical Algorithms »), qui est public. Le soleil atteint une altitude donnée
+// Méthode : l'algorithme solaire de la NOAA (Meeus, « Astronomical Algorithms »), qui est public. Le soleil atteint une altitude donnée
 // (−0,833° au lever et au coucher : demi-disque + réfraction ; −16,1° pour l'aube de Magen Avraham ; etc.) à un instant que l'on affine
 // par itérations. Un horaire est un instant (millisecondes UTC) : le fuseau et l'heure d'été ne servent qu'à l'AFFICHAGE (Intl), donc
 // aucune table de fuseaux n'est embarquée. Aux latitudes où le soleil ne descend pas assez (été à Tromsø), l'horaire n'existe pas : null,
 // jamais une heure inventée.
 //
 // Le jour est le jour CIVIL du lieu (minuit à minuit, dans son fuseau) ; le jour hébraïque commence au coucher la veille.
-// Arrondi à la minute : un moment « avant lequel il faut avoir fini » (fin de la Chéma, de la Tefila, bougies, coucher) est arrondi vers
-// le bas ; un moment « à partir duquel c'est permis » (aube, lever, sortie des étoiles) est arrondi vers le haut : on ne se trompe ainsi
+// Arrondi à la minute : un moment « avant lequel il faut avoir fini » (fin de la Chéma, de la Tefila, bougies, coucher) est arrondi vers
+// le bas ; un moment « à partir duquel c'est permis » (aube, lever, sortie des étoiles) est arrondi vers le haut : on ne se trompe ainsi
 // que dans le sens de la prudence (voir roundMinute).
 // Contenu halakhique écrit à la main : **à relire par une personne compétente**. Testé dans tests/zmanimCore.test.js. Écran : js/app/zmanim.js.
 
@@ -122,7 +122,7 @@
     // L'aube : en degrés sous l'horizon, en minutes fixes, ou en minutes zmaniyot avant le lever. Sert aussi, symétrique, à la base de Magen Avraham.
     var DAWN_OPINIONS = {
         deg161: { deg: 16.1 },   // Rav Posen (défaut)
-        prop72: { zm: 72 },      // 72 minutes zmaniyot (« proportionnelles »), Rav Ovadia Yossef
+        prop72: { zm: 72 },      // 72 minutes zmaniyot (« proportionnelles »), Rav Ovadia Yossef
         deg19: { deg: 19.75 },   // 'Hazon Ich
         deg18: { deg: 18 },      // crépuscule astronomique
         min72: { min: 72 },      // minutes fixes
@@ -139,10 +139,10 @@
         min42: { min: 42 },
         min50: { min: 50 },
         min72: { min: 72 },      // Rabénou Tam, en minutes fixes
-        prop72: { zm: 72 },      // 72 minutes zmaniyot (« proportionnelles »), Rav Ovadia Yossef
+        prop72: { zm: 72 },      // 72 minutes zmaniyot (« proportionnelles »), Rav Ovadia Yossef
         zm135: { zm: 13.5 }      // 13,5 minutes zmaniyot après le coucher, Rav Ovadia Yossef
     };
-    // Minha Guedola : « lahumra » (le plus tardif de 30 minutes fixes et d'une demi-heure zmanit, défaut), une demi-heure zmanit, ou 30 minutes fixes.
+    // Minha Guedola : « lahumra » (le plus tardif de 30 minutes fixes et d'une demi-heure zmanit, défaut), une demi-heure zmanit, ou 30 minutes fixes.
     var GUEDOLA_OPINIONS = { lahumra: 'lahumra', halfHour: 'halfHour', fixed30: 'fixed30' };
     // Misheyakir (début des téfilin et de la Chéma) : 11° (défaut), 10,2° (Otsrot Yérouchalayim), ou 6 minutes zmaniyot après l'aube (Rav Ovadia Yossef).
     var MISHEYAKIR_OPINIONS = { deg11: 11, deg102: 10.2, alot6: 0 };   // alot6 : 6 minutes zmaniyot après l'aube (voir zmanim)
@@ -150,8 +150,8 @@
     // tzeit : la sortie des étoiles ; havdalah : la fin de Chabbat et des fêtes ; rabbenuTam : la nuit de Rabénou Tam.
     var DEFAULTS = { elevation: 'yes', dawn: 'deg161', maBasis: 'deg161', tzeit: 'deg7083', havdalah: 'deg85', rabbenuTam: 'deg161', misheyakir: 'deg11', guedola: 'lahumra', chatzotLayla: 'chatzot12', candles: 'auto' };
 
-    // Les profils : un jeu d'opinions qui va ensemble, selon l'autorité suivie (fiche « Zmanim Diffusion », Siddour Maguen Avot).
-    //  posen : les défauts (degrés sous l'horizon) ; ovadia : minutes zmaniyot (« proportionnelles ») et Minha Guedola une demi-heure zmanit après midi.
+    // Les profils : un jeu d'opinions qui va ensemble, selon l'autorité suivie (fiche « Zmanim Diffusion », Siddour Maguen Avot).
+    //  posen : les défauts (degrés sous l'horizon) ; ovadia : minutes zmaniyot (« proportionnelles ») et Minha Guedola une demi-heure zmanit après midi.
     // Ne touchent que ces six clés : l'altitude, les bougies, la fin de Chabbat et 'Hatsot laïla restent ceux de l'utilisateur.
     var PROFILE_KEYS = ['dawn', 'maBasis', 'misheyakir', 'tzeit', 'rabbenuTam', 'guedola'];
     var PROFILES = {
@@ -196,7 +196,7 @@
     }
 
     // --- Les horaires d'un jour ----------------------------------------------------------------------------------------------------------
-    // Un moment défini par une règle : { deg } degrés sous l'horizon ; { min } minutes fixes ; { zm } minutes ZMANIYOT (« proportionnelles » : 1/60
+    // Un moment défini par une règle : { deg } degrés sous l'horizon ; { min } minutes fixes ; { zm } minutes ZMANIYOT (« proportionnelles » : 1/60
     // d'une heure zmanit du Gra, donc 72 minutes zmaniyot = 1,2 heure zmanit, ce que prend le calendrier de Rav Ovadia Yossef).
     function at(place, y, m, d, rule, rising, sunrise, sunset) {
         if (rule.deg !== undefined) return solarEvent(place, y, m, d, -rule.deg, rising);
@@ -217,7 +217,7 @@
         var tam = NIGHT_OPINIONS[o.rabbenuTam] || NIGHT_OPINIONS[DEFAULTS.rabbenuTam];
         var misheyakirDeg = MISHEYAKIR_OPINIONS[o.misheyakir] || MISHEYAKIR_OPINIONS[DEFAULTS.misheyakir];
         var maRule = DAWN_OPINIONS[o.maBasis] || DAWN_OPINIONS[DEFAULTS.maBasis];
-        // « Utiliser l'altitude » : non → le lever et le coucher sont ceux du niveau de la mer.
+        // « Utiliser l'altitude » : non → le lever et le coucher sont ceux du niveau de la mer.
         var elevation = o.elevation !== 'no' && place.elevation > 0 ? place.elevation : 0;
 
         var seaRise = solarEvent(place, y, m, d, SUNRISE_ALTITUDE, true);
@@ -227,7 +227,7 @@
         var out = { netz: netz, shkia: shkia, shaaGra: null, shaaMa: null };
 
         var alot = at(place, y, m, d, dawn, true, seaRise, seaSet);
-        // Magen Avraham : l'aube et le soir d'une MÊME opinion (réglage « maBasis », indépendant de l'aube affichée).
+        // Magen Avraham : l'aube et le soir d'une MÊME opinion (réglage « maBasis », indépendant de l'aube affichée).
         var maDawn = at(place, y, m, d, maRule, true, seaRise, seaSet);
         var maDusk = at(place, y, m, d, maRule, false, seaRise, seaSet);
         out.alot = alot;
@@ -246,7 +246,7 @@
             out.chatzot = seaRise + 6 * gra;
             out.shemaGra = seaRise + 3 * gra;
             out.tefilaGra = seaRise + 4 * gra;
-            // « lahumra » (par rigueur) : le plus tardif de 30 minutes fixes et d'une demi-heure zmanit.
+            // « lahumra » (par rigueur) : le plus tardif de 30 minutes fixes et d'une demi-heure zmanit.
             out.minchaGedola = o.guedola === 'halfHour' ? out.chatzot + gra / 2 : o.guedola === 'fixed30' ? out.chatzot + 30 * MIN : out.chatzot + Math.max(30 * MIN, gra / 2);
             out.minchaKetana = seaRise + 9.5 * gra;
             out.plag = seaRise + 10.75 * gra;
@@ -275,7 +275,7 @@
     //  - Habad : la fin de la 4e (manger) et de la 5e (brûler) heure zmanit du Gra, à partir du lever ;
     //  - Rav Posen : les heures dont la durée est celle d'un douzième du temps qui va de l'aube (16,1°) à la sortie des étoiles (7,083°), comptées depuis l'aube ;
     //  - Rav Ovadia Yossef : depuis l'aube de 72 minutes proportionnelles, avec l'heure de Magen Avraham à 16,1° (un douzième du temps de l'aube à la nuit de 16,1°).
-    // Des limites (« avant lesquelles »), donc arrondies vers le bas. Fixes : elles ne suivent pas les opinions réglées pour les autres horaires.
+    // Des limites (« avant lesquelles »), donc arrondies vers le bas. Fixes : elles ne suivent pas les opinions réglées pour les autres horaires.
     // Retourne { habad, posen, ovadia } : chacun { eat, burn } (instants UTC, ou null).
     function hametsTimes(place, y, m, d) {
         var rise = solarEvent(place, y, m, d, SUNRISE_ALTITUDE, true), set = solarEvent(place, y, m, d, SUNRISE_ALTITUDE, false);
@@ -310,12 +310,12 @@
     };
     function rounded(z, key) { return roundMinute(z[key], ROUNDING[key] || 'round'); }
 
-    // « 07:26 », dans le fuseau du lieu. null → « — ».
+    // « 07:26 », dans le fuseau du lieu. null → « — ».
     function formatTime(ms, tz, locale) {
         if (ms === null || ms === undefined) return '—';
         return new Intl.DateTimeFormat(locale || 'fr-FR', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ms));
     }
-    // Une durée en minutes : « 0:49 ».
+    // Une durée en minutes : « 0:49 ».
     function formatDuration(minutes) {
         if (minutes === null || minutes === undefined) return '—';
         var total = Math.floor(minutes + 1e-9);
@@ -422,7 +422,7 @@
     }
 
     // --- Le molad et Birkat haLevana -----------------------------------------------------------------------------------------------------
-    // Le molad (la « nouvelle lune » moyenne) d'un mois hébraïque, en temps moyen de Jérusalem, converti en instant UTC.
+    // Le molad (la « nouvelle lune » moyenne) d'un mois hébraïque, en temps moyen de Jérusalem, converti en instant UTC.
     // Constantes de la tradition : mois moyen de 29 j 12 h 793 'helakim ; première molad de l'ère à −876/25920 jour de minuit (Reingold et Dershowitz).
     var MONTH_DAYS = 29 + 13753 / 25920;
     var HEBREW_EPOCH = -1373427;
@@ -467,7 +467,7 @@
 
     // --- Les hilloulot ---------------------------------------------------------------------------------------------------------------------
     // La hilloula d'un maître est l'anniversaire de son décès selon le calendrier HÉBRAÏQUE (data/hilloulot/hilloulot.json, voir scripts/hilloulot/build.js :
-    // les dates « documentées » y sont vérifiées contre Wikidata). Les entrées d'Adar : celui qui est mort en Adar d'une année ordinaire est commémoré en
+    // les dates « documentées » y sont vérifiées contre Wikidata). Les entrées d'Adar : celui qui est mort en Adar d'une année ordinaire est commémoré en
     // Adar II d'une année embolismique ; celui qui est mort en Adar II l'est en Adar d'une année ordinaire. Un mois de 29 jours n'a pas de 30 : on
     // ne déplace pas ces jours-là (aucune entrée ne tombe un 30).
     function hilloulotFor(entries, hebrew) {
@@ -510,7 +510,7 @@
         return out;
     }
 
-    // La réponse d'un service de géocodage inverse (BigDataCloud « reverse-geocode-client ») → le nom de la localité, ou '' si rien d'utilisable.
+    // La réponse d'un service de géocodage inverse (BigDataCloud « reverse-geocode-client ») → le nom de la localité, ou '' si rien d'utilisable.
     function parseReverseGeocoding(json) {
         if (!json || typeof json !== 'object') return '';
         var name = [json.city, json.locality, json.principalSubdivision].map(function (x) { return typeof x === 'string' ? x.trim() : ''; }).filter(Boolean)[0];

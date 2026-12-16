@@ -1,8 +1,8 @@
 // =========================================================================
 // === GUIDE DES BÉNÉDICTIONS : QUE DIRE SUR QUEL ALIMENT (DONNÉES) ===
 // =========================================================================
-// La liste « Aliment → bénédiction » (sauf les ajouts signalés) et ses 33 notes d'origine sont celles du Guide des bénédictions du Beth Loubavitch (www.loubavitch.fr), reprises avec
-// son accord et sans changement de fond (seules des fautes de frappe évidentes ont été corrigées, dont « Pâte » (les pâtes) écrit au singulier dans le guide, dont deux renvois de notes : 18 → 17 et 24 → 20). Ce guide a été compilé par le Rav Yehouda Leib
+// La liste « Aliment → bénédiction » (sauf les ajouts signalés) et ses 33 notes d'origine sont celles du Guide des bénédictions du Beth Loubavitch (www.loubavitch.fr), reprises avec
+// son accord et sans changement de fond (seules des fautes de frappe évidentes ont été corrigées, dont « Pâte » (les pâtes) écrit au singulier dans le guide, dont deux renvois de notes : 18 → 17 et 24 → 20). Ce guide a été compilé par le Rav Yehouda Leib
 // Newman, directeur du Beth Rivka de New York, sous l'autorité du Rav Yehouda Kalman Marlowe, président du tribunal rabbinique de Crown Heights ; il se
 // fonde sur les décisions hala'hiques de l'Admour Hazaken, essentiellement énoncées dans son Séder Birkat Ha Néhénin (usage 'Habad).
 // Les textes hébreux des six bénédictions sont ceux du Siddour (data/siddur/birkhot-hanehenin.json) ; hamotsi est le texte usuel du pain.
@@ -53,7 +53,7 @@
             tr: 'Baroukh Ata Ado-naï Eloh-énou Mélèkh Ha-\'Olam Chéhakol Niya Bidvaro',
             trad: 'Béni sois-Tu, Éternel notre D.ieu, Roi de l\'univers, par la parole de qui tout a été créé.' }
     };
-    // L'ordre des filtres ; « aucune » n'est pas une bénédiction : c'est le cas d'un aliment sur lequel on n'en dit pas.
+    // L'ordre des filtres ; « aucune » n'est pas une bénédiction : c'est le cas d'un aliment sur lequel on n'en dit pas.
     var ORDER = ['hamotsi', 'mezonot', 'haguafen', 'haets', 'haadama', 'chehakol', 'aucune'];
     var NONE = { he: '—', fr: 'Pas de bénédiction' };
 
@@ -718,7 +718,7 @@
         41: "Kneidlach (boulettes de matsa) : Mezonot, selon l'usage courant. Certains avis plus anciens pourraient pencher vers Hamotsi si les boulettes sont grosses. La bénédiction de la matsa elle-même dépend du rite : à vérifier selon la communauté.",
         48: "Foie gras : on dit Boré Nefachot après si l'on en a mangé au moins un kazayit (environ 27 à 30 grammes) en moins de quatre minutes. Avec du pain ou au cours d'un repas, il est couvert par le Hamotsi du pain : pas de bénédiction propre, ni avant ni après.",
         49: "Médicament : une bénédiction ne se dit que sur ce qui nourrit ou procure un plaisir gustatif. Pour un comprimé, une gélule ou un sirop amer : aucune bénédiction, ni avant ni après. Si l'on boit un peu d'eau uniquement pour faire passer un cachet, sans avoir soif, on ne dit pas non plus de bénédiction sur l'eau. Si le goût est plaisant et que le palais en tire un réel agrément (sirop sucré, pastille ou comprimé à sucer), on dit Chéhakol avant la prise.",
-        36: "Plat composé : la bénédiction dépend de ce qui domine entre l'enveloppe (pâte, galette, riz) et la garniture. Voir la section Halakha (« Plat mélangé : Ikar veTafel ») ou l'outil « Mon plat ». Le classement indiqué est indicatif."
+        36: "Plat composé : la bénédiction dépend de ce qui domine entre l'enveloppe (pâte, galette, riz) et la garniture. Voir la section Halakha (« Plat mélangé : Ikar veTafel ») ou l'outil « Mon plat ». Le classement indiqué est indicatif."
     };
 
     // Les rites. La liste du Beth Loubavitch est celle de 'Habad : c'est le rite par défaut, et celui des colonnes que l'on ne modifie pas.
@@ -736,7 +736,7 @@
     var RICE_SEF = { b: 'mezonot', note: 'Mezonot, surtout si le riz est cuit et mou ou collant, car il nourrit. Certains décisionnaires disent aussi Mezonot quand les grains restent distincts. La bénédiction finale reste Boré Nefachot.' };
     var RICE_ASH = { b: 'mezonot', note: 'Généralement Mezonot, surtout si le riz est cuit et un peu collant ou mou : c\'est l\'avis le plus répandu chez les Ashkénazes non-\'Habad. La bénédiction finale reste Boré Nefachot.' };
     // Le petit pain au jus de fruits est une autre ligne de la liste : c'est le liquide de la pâte, non le sucre, qui change la bénédiction chez 'Habad et chez les Ashkénazes.
-    var JUS_PAIN = 'Ne pas le confondre avec le « petit pain confectionné avec du jus de fruits » (ligne à part, Mezonot) : chez \'Habad et chez les Ashkénazes, ce n\'est pas le sucre qui change la bénédiction, mais le liquide de la pâte (jus de fruits plutôt qu\'eau).';
+    var JUS_PAIN = 'Ne pas le confondre avec le « petit pain confectionné avec du jus de fruits » (ligne à part, Mezonot) : chez \'Habad et chez les Ashkénazes, ce n\'est pas le sucre qui change la bénédiction, mais le liquide de la pâte (jus de fruits plutôt qu\'eau).';
     var SALTY = 'Mezonot. De nombreuses autorités (dont des Séfarades) ne reprennent pas la précaution \'Habad de les manger dans un repas, après Hamotsi.';
 
     // La pizza : le guide ne donne que Mezonot (notes 25 et 33). Selon la pâte et la quantité, la bénédiction change : un écart peut donc aussi porter des cas (`steps`),
@@ -755,7 +755,7 @@
     var PIZZA_SAFE = 'En cas de doute sérieux, le plus sûr est de se laver les mains, de dire Hamotsi sur du pain ordinaire et de manger la pizza dans ce repas.';
     var RITE_OVERRIDES = {
         'Pizza': {
-            sefarade: { steps: PIZZA_SEF, note: 'Une étiquette « Mezonot » sur une pizza ne suffit pas : il faut vérifier la recette et le goût de la pâte. ' + PIZZA_SAFE },
+            sefarade: { steps: PIZZA_SEF, note: 'Une étiquette « Mezonot » sur une pizza ne suffit pas : il faut vérifier la recette et le goût de la pâte. ' + PIZZA_SAFE },
             ashkenaze: { steps: PIZZA_ASH, note: 'Beaucoup considèrent la pizza comme un en-cas. ' + PIZZA_SAFE },
             habad: { steps: PIZZA_ASH, note: 'Le guide indique Mezonot (notes 25 et 33) : on ne mange pas la quantité d\'un repas hors d\'un repas introduit par Hamotsi. ' + PIZZA_SAFE }
         },
@@ -857,7 +857,7 @@
               sources: [{ ref: 'Devarim 8:8', for: 'Les sept espèces' }, { ref: 'Choul\'han Arou\'h, Orah Haïm 211', for: 'Priorité entre les fruits' }],
               bullets: [
                   'Même bénédiction : on bénit sur le plus important, d\'abord les Shiv\'at haMinim, puis l\'aliment entier (shalem), puis celui qu\'on préfère (\'chaviv).',
-                  'Parmi les fruits des Shiv\'at haMinim, la priorité dépend de la proximité avec le mot « erets » dans le verset (Devarim 8:8), et non de l\'ordre de la liste : olive, datte, raisin, figue, grenade.',
+                  'Parmi les fruits des Shiv\'at haMinim, la priorité dépend de la proximité avec le mot « erets » dans le verset (Devarim 8:8), et non de l\'ordre de la liste : olive, datte, raisin, figue, grenade.',
                   'Entre Haets et Haadama : si l\'un est clairement préféré, on le choisit. Sinon, beaucoup d\'avis permettent de commencer par Haets.',
                   'On mange un peu de l\'aliment sur lequel on a béni avant de passer à la bénédiction suivante.'
               ] },

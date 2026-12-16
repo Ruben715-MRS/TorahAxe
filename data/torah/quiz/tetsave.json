@@ -59,11 +59,11 @@
    },
    {
     "q": "Quelle inscription est gravée sur la plaque d'or pur placée sur la tiare ?",
-    "a": "« Consacré au Seigneur »",
+    "a": "« Consacré au Seigneur »",
     "w": [
-     "« L'Éternel est un »",
-     "« Écoute, Israël »",
-     "« Gloire à la maison d'Aaron »"
+     "« L'Éternel est un »",
+     "« Écoute, Israël »",
+     "« Gloire à la maison d'Aaron »"
     ],
     "ref": "28:36",
     "proof": [
@@ -302,7 +302,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, que signifie que l'huile doit être « pure » ?",
+    "q": "Selon Rachi, que signifie que l'huile doit être « pure » ?",
     "a": "Sans lie ni dépôt",
     "w": [
      "Sans mélange d'une autre huile",
@@ -316,7 +316,7 @@
     "x": "Rachi sur Exode 27:20 : pure, c'est-à-dire sans lie."
    },
    {
-    "q": "Selon Rachi, que sont les « ourîm et toummîm » placés dans le pectoral ?",
+    "q": "Selon Rachi, que sont les « ourîm et toummîm » placés dans le pectoral ?",
     "a": "Un écrit portant le Nom explicite de Dieu, glissé dans les replis du pectoral",
     "w": [
      "Deux pierres supplémentaires, gravées du nom d'Aaron",
@@ -331,7 +331,7 @@
     "x": "Rachi sur Exode 28:30 : c'est un écrit du Nom explicite, placé dans les replis du pectoral, par lequel le pectoral éclairait ses paroles."
    },
    {
-    "q": "Selon Rachi, que signifie « Aaron se chargera des péchés des consécrations » ?",
+    "q": "Selon Rachi, que signifie « Aaron se chargera des péchés des consécrations » ?",
     "a": "Qu'il obtient le pardon pour les offrandes devenues impures",
     "w": [
      "Qu'il doit jeûner pour les fautes du peuple",
@@ -343,7 +343,7 @@
      "סליחה",
      "הקדשים"
     ],
-    "x": "Rachi sur Exode 28:38 : « porter » a ici le sens de pardonner : la plaque obtient l'agrément pour le sang et la graisse offerts en état d'impureté."
+    "x": "Rachi sur Exode 28:38 : « porter » a ici le sens de pardonner : la plaque obtient l'agrément pour le sang et la graisse offerts en état d'impureté."
    },
    {
     "q": "Selon Rachi, de combien de vêtements le grand prêtre est-il habillé ?",
@@ -403,7 +403,7 @@
     "x": "Rachi sur Exode 28:6 : ces cinq espèces sont tressées dans chaque fil ; on étirait l'or en feuilles et on le coupait en fils."
    },
    {
-    "q": "Selon Rachi, pourquoi appelle-t-on « mil'ouïm » (remplissages) les pierres du pectoral ?",
+    "q": "Selon Rachi, pourquoi appelle-t-on « mil'ouïm » (remplissages) les pierres du pectoral ?",
     "a": "Parce que les pierres remplissent les creux des sertissures",
     "w": [
      "Parce que les pierres remplissent les yeux des prêtres",
@@ -414,10 +414,10 @@
     "proof": [
      "ממלאות גמות המשבצות"
     ],
-    "x": "Rachi sur Exode 28:17 : « mil'ouïm » : parce que les pierres remplissent les creux des sertissures qui leur sont préparées."
+    "x": "Rachi sur Exode 28:17 : « mil'ouïm » : parce que les pierres remplissent les creux des sertissures qui leur sont préparées."
    },
    {
-    "q": "Selon Rachi, que signifie « remplir leur main » (milouï yadam) ?",
+    "q": "Selon Rachi, que signifie « remplir leur main » (milouï yadam) ?",
     "a": "Un langage d'inauguration : celui qui entre dans une charge pour s'y consacrer",
     "w": [
      "Un langage de partage : celui qui reçoit une part pour la manger",
@@ -428,10 +428,10 @@
     "proof": [
      "לשון חנוך"
     ],
-    "x": "Rachi sur Exode 28:41 : tout « remplissage des mains » est un langage d'initiation : quand on entre dans une fonction pour s'y fortifier."
+    "x": "Rachi sur Exode 28:41 : tout « remplissage des mains » est un langage d'initiation : quand on entre dans une fonction pour s'y fortifier."
    },
    {
-    "q": "Selon Rachi, quel est le jour où Aaron purifie l'autel des parfums « une fois par an » ?",
+    "q": "Selon Rachi, quel est le jour où Aaron purifie l'autel des parfums « une fois par an » ?",
     "a": "Le jour des expiations, Yom Kippour",
     "w": [
      "Le jour de Pessah, la Pâque",

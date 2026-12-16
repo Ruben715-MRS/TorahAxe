@@ -173,7 +173,7 @@ function playVictorySound() {
 }
 
 // --- BRUITAGES DE LA SALLE DE JEUX (tirs, pas de Pac-Man, battements d'ailes) ET MUSIQUE DE LA COURSE DE CHARS ---
-// Tout est synthétisé (aucun fichier son) et suit le réglage « Sons » comme le reste : `getAudioCtx()` rend null quand il est coupé.
+// Tout est synthétisé (aucun fichier son) et suit le réglage « Sons » comme le reste : `getAudioCtx()` rend null quand il est coupé.
 function playNoiseBurst(ctx, start, duration, opts = {}) {
     try {
         const noise = ctx.createBufferSource();
@@ -196,7 +196,7 @@ function playNoiseBurst(ctx, start, duration, opts = {}) {
 
 let chompToggle = false;
 
-// `kind` : 'shoot' (tir du vaisseau), 'explosion' (une carte touchée), 'chomp' (un pas de Pac-Man, en « ouaka-ouaka »), 'flap' (un battement
+// `kind` : 'shoot' (tir du vaisseau), 'explosion' (une carte touchée), 'chomp' (un pas de Pac-Man, en « ouaka-ouaka »), 'flap' (un battement
 // d'ailes), 'move' (un décalage de pièce), 'drop' (une chute), 'count' / 'go' (le compte à rebours). Sans effet quand le son est coupé.
 function playArcadeSfx(kind) {
     const ctx = getAudioCtx();

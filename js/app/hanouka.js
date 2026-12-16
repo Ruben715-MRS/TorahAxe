@@ -1,7 +1,7 @@
 // =========================================================================
 // === HANOUKA : LE SOIR (écran) ===
 // =========================================================================
-// Ouvert en touchant la notification du rappel de Hanouka (js/notifications.js, route « hanouka »).
+// Ouvert en touchant la notification du rappel de Hanouka (js/notifications.js, route « hanouka »).
 // Montre le nombre de bougies du soir, l'ordre de l'allumage, les bénédictions (data/siddur/hanouka-allumage.json) et les chants (Maoz Tsour,
 // data/siddur/hanouka-maoz-tsour.json), avec leur traduction (data/siddur/fr/). Le texte complet reste dans le Siddour.
 
@@ -46,7 +46,7 @@ function hanoukaPlain(html) {
     return d.textContent.replace(/\s+/g, ' ').trim();
 }
 
-// Un bloc « hébreu, phonétique, français » : la phonétique (TranslitCore) et la traduction se masquent avec les deux boutons du haut (hanoukaApplyView).
+// Un bloc « hébreu, phonétique, français » : la phonétique (TranslitCore) et la traduction se masquent avec les deux boutons du haut (hanoukaApplyView).
 function hanoukaVerse(parent, he, fr, cls) {
     const box = hanoukaEl('div', 'han-verse' + (cls ? ' ' + cls : ''));
     if (he) { const h = hanoukaEl('p', 'han-he', he); h.lang = 'he'; h.dir = 'rtl'; box.appendChild(h); }
@@ -131,9 +131,9 @@ function hanoukaTimeInfo(friday) {
     } catch (e) { return null; }
 }
 
-// La barre fixe en bas de l'écran : les lois et coutumes (la page « période » de Hanouka, js/app/periods.js ; le retour ramène ici)
+// La barre fixe en bas de l'écran : les lois et coutumes (la page « période » de Hanouka, js/app/periods.js ; le retour ramène ici)
 // et le texte complet dans le Siddour. Toujours à portée de main, sans défiler jusqu'au bout des chants.
-// Les deux boutons « Phonétique » et « Traduction » : enfoncés (couleur pleine) = affichés. Le choix est gardé d'une visite à l'autre.
+// Les deux boutons « Phonétique » et « Traduction » : enfoncés (couleur pleine) = affichés. Le choix est gardé d'une visite à l'autre.
 const HAN_VIEW_KEY = 'hanoukaView';
 function hanoukaView() {
     try { const v = JSON.parse(localStorage.getItem(HAN_VIEW_KEY) || 'null'); if (v && typeof v === 'object') return { tr: v.tr !== false, fr: v.fr !== false }; } catch (e) { /* valeurs par défaut */ }
@@ -167,7 +167,7 @@ function hanoukaToggles() {
 }
 
 function hanoukaOpenLaws() { if (typeof openPeriod === 'function') openPeriod('hanouka', 'screen-hanouka'); }
-// Rite séfarade : un 3e onglet, « Yochev Besséter » (Vihi Noam + Psaume 91, sept fois après l'allumage : minhag rapporté par le Ben Ish 'Haï et le Kaf haHa'haïm).
+// Rite séfarade : un 3e onglet, « Yochev Besséter » (Vihi Noam + Psaume 91, sept fois après l'allumage : minhag rapporté par le Ben Ish 'Haï et le Kaf haHa'haïm).
 function hanoukaOpenSiddur() {
     const sefarade = (typeof riteFull === 'function' ? riteFull() : 'sefarade') === 'sefarade';
     openSiddurSections(sefarade ? ['hanouka-allumage', 'hanouka-maoz-tsour', 'hanouka-yoshev-besseter'] : ['hanouka-allumage', 'hanouka-maoz-tsour'], t(sefarade ? 'hanouka.siddur_title_sefarade' : 'hanouka.siddur_title'));
@@ -202,8 +202,8 @@ function hanoukaRender() {
         const fr = (tr, i) => (tr && tr[i] ? tr[i][1] : '');
         const he = (sec, i) => hanoukaPlain(sec.segments[i] || '');
         text.appendChild(hanoukaEl('h3', 'han-h', t('hanouka.blessings')));
-        hanoukaVerse(text, he(all, 3), fr(allFr, 3));                 // « … lehadlik ner Hanouka »
-        hanoukaVerse(text, he(all, 4), fr(allFr, 4));                 // « … chéassa nissim »
+        hanoukaVerse(text, he(all, 3), fr(allFr, 3));                 // « … lehadlik ner Hanouka »
+        hanoukaVerse(text, he(all, 4), fr(allFr, 4));                 // « … chéassa nissim »
         if (night === 1) {
             text.appendChild(hanoukaEl('p', 'han-note', t('hanouka.first_night')));
             hanoukaVerse(text, he(all, 6), fr(allFr, 6));             // Chéhé'héyanou

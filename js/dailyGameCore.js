@@ -1,14 +1,14 @@
 // =========================================================================
-// === TORAHAXE — « DÉFI DU JOUR » : CINQ QUESTIONS DE HALAKHA TIRÉES DU CHEMIN (pur, sans DOM, testé) ===
+// === TORAHAXE — « DÉFI DU JOUR » : CINQ QUESTIONS DE HALAKHA TIRÉES DU CHEMIN (pur, sans DOM, testé) ===
 // =========================================================================
 // Chaque jour, le même défi pour tout le monde : cinq questions à quatre réponses, tirées de l'ensemble des questions rédigées du Chemin (js/pathLessons.js :
 // les fondations, la journée, Chabbat, l'année, la maison, et les îles du Tanakh et de l'histoire). Pour que le défi balaie la vie juive plutôt que de s'attarder
 // sur un seul sujet, les cinq questions viennent de cinq mondes différents du Chemin (js/pathCore.js, dont une île au plus), tirés au sort, puis rangées dans l'ordre du Chemin
-// (de la journée à la maison) ; dans chaque monde, une question à choix est tirée au sort. Les questions « remets dans l'ordre » du Chemin ne sont pas reprises :
+// (de la journée à la maison) ; dans chaque monde, une question à choix est tirée au sort. Les questions « remets dans l'ordre » du Chemin ne sont pas reprises :
 // l'écran du défi ne propose que des réponses à choisir. 100 points par bonne réponse, 500 au plus ; la mécanique de partie est celle de js/quizCore.js.
 //
 // Le défi est le même pour tous parce que tout vient de la date : le choix des mondes, des questions et l'ordre des propositions sont mêlés par un générateur
-// pseudo-aléatoire dont la graine est la date (« 2026-11-16 »). Les questions sont celles du Chemin, sans rien recopier : une réponse, son explication et sa
+// pseudo-aléatoire dont la graine est la date (« 2026-11-16 »). Les questions sont celles du Chemin, sans rien recopier : une réponse, son explication et sa
 // source sont les mêmes ici et dans le niveau d'où elle vient. Outil d'étude, pas une décision de halakha ; l'usage par défaut est séfarade (`rite`).
 //
 // Pas de défi le Chabbat ni les jours de fête (Yom Tov) : l'application ne propose rien ces jours-là (`isRestDay`). Le jour civil sert de repère ; la veille, après l'entrée de Chabbat,
@@ -20,11 +20,11 @@
     'use strict';
 
     var QUESTIONS = 5;
-    var MAX_ISLANDS = 1;   // questions « île » (Tanakh, histoire) au plus dans un défi
+    var MAX_ISLANDS = 1;   // questions « île » (Tanakh, histoire) au plus dans un défi
 
     // --- La date ---------------------------------------------------------------------------------------------------------------------------
     function pad(n) { return (n < 10 ? '0' : '') + n; }
-    // « 2026-11-16 » : la clé du jour (enregistrement du défi, graine du tirage).
+    // « 2026-11-16 » : la clé du jour (enregistrement du défi, graine du tirage).
     function dateKey(civil) { return civil.year + '-' + pad(civil.month) + '-' + pad(civil.day); }
     function fixedOf(civil) { return CY.gregorianToFixed(civil.year, civil.month, civil.day); }
 

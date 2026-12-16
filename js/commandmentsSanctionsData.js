@@ -7,15 +7,15 @@
 // Les codes :
 //   S   lapidation (séquila)             B   bûcher (séréfa)                H   décapitation (héreg)           N   strangulation (hénèk)
 //   K   karet (retranchement, peine du Ciel)                                C   mort par le Ciel (mita bidé chamayim)
-//   M   malkout (les 39 coups)           P   réparation en argent, sans coups (« lav » qui a un paiement)      A   'acham et réparation
+//   M   malkout (les 39 coups)           P   réparation en argent, sans coups (« lav » qui a un paiement)      A   'acham et réparation
 //   Z   peine du faux témoin (subir ce qu'il voulait faire subir)
 //   0a  pas de coups : l'interdit se transgresse sans acte (parole, pensée, abstention)
-//   0b  pas de coups : réparable par un commandement positif (« lav hanitak laassé »)
+//   0b  pas de coups : réparable par un commandement positif (« lav hanitak laassé »)
 //   0g  pas de peine individuelle : interdit adressé au tribunal, au roi ou au peuple, ou sans portée aujourd'hui
 //   E   (positifs) aucune peine fixée par la Torah
-// Deux codes se joignent par « + » : « S+K » = lapidation par un tribunal (deux témoins, avertissement) ; sans cela, karet. Un « ? » à la fin marque
+// Deux codes se joignent par « + » : « S+K » = lapidation par un tribunal (deux témoins, avertissement) ; sans cela, karet. Un « ? » à la fin marque
 // un classement moins sûr, qui doit être revu en premier. La logique générale est celle de la Michna (Makkot 3, Sanhédrin 7-11, Kritout 1) et du
-// Rambam (Hilkhot Sanhédrin 18-19) : la malkout est la peine par défaut d'un « lav » commis volontairement, avec acte, sans karet ni peine de mort,
+// Rambam (Hilkhot Sanhédrin 18-19) : la malkout est la peine par défaut d'un « lav » commis volontairement, avec acte, sans karet ni peine de mort,
 // sans paiement, et sans commandement positif qui répare. Contenu écrit de mémoire : à relire par une personne compétente, commandement par commandement.
 // Consommé par js/commandmentsCore.js (testé dans tests/commandmentsSanctions.test.js).
 

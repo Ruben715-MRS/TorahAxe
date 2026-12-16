@@ -1,11 +1,11 @@
 // =========================================================================
 // === LES LECTURES SPÉCIALES DE L'ANNÉE : TORAH, MAFTIR, HAFTARA (calculs purs, sans DOM) ===
 // =========================================================================
-// Données : data/torah/special-readings.json (scripts/build_special_readings.py). Les références sont celles du tableau « Lecture de la Torah, du Maftir et des
-// Haftarot spéciales » du Houmach Artscroll, édition Edmond J. Safra (calendrier de la Diaspora) ; le découpage en montées vient de Hebcal (@hebcal/leyning). Ici : nommer une
+// Données : data/torah/special-readings.json (scripts/build_special_readings.py). Les références sont celles du tableau « Lecture de la Torah, du Maftir et des
+// Haftarot spéciales » du Houmach Artscroll, édition Edmond J. Safra (calendrier de la Diaspora) ; le découpage en montées vient de Hebcal (@hebcal/leyning). Ici : nommer une
 // référence en français, numéroter les montées, et couper une plage en morceaux de versets pour l'afficher. Testé dans tests/specialReadingsCore.test.js.
 //
-// Une plage est [livre, c1, v1, c2, v2] (livre 1 = Genèse à 5 = Deutéronome). Un « bloc » de Torah : { r: [plages], a: [montées], rep?: reprise, s?: [montées d'un
+// Une plage est [livre, c1, v1, c2, v2] (livre 1 = Genèse à 5 = Deutéronome). Un « bloc » de Torah : { r: [plages], a: [montées], rep?: reprise, s?: [montées d'un
 // Chabbat], lab? } ; une montée est elle aussi une plage.
 
 (function (root, factory) {
@@ -37,17 +37,17 @@
         return '';
     }
 
-    // « 29:12-16 », « 33:1-34:12 », « 21:1-34 » (le verset seul : « 3:12 »).
+    // « 29:12-16 », « 33:1-34:12 », « 21:1-34 » (le verset seul : « 3:12 »).
     function span(r) {
         var a = r[1] + ':' + r[2];
         if (r[1] === r[3]) return r[2] === r[4] ? a : a + '-' + r[4];
         return a + '-' + r[3] + ':' + r[4];
     }
 
-    // « Nombres 29:12-16 ».
+    // « Nombres 29:12-16 ».
     function refLabel(r) { return BOOK_NAMES[r[0] - 1] + ' ' + span(r); }
 
-    // Les mêmes en hébreu : « במדבר כט:יב-טז ».
+    // Les mêmes en hébreu : « במדבר כט:יב-טז ».
     function spanHe(r) {
         var a = numeral(r[1]) + ':' + numeral(r[2]);
         if (r[1] === r[3]) return r[2] === r[4] ? a : a + '-' + numeral(r[4]);
@@ -58,7 +58,7 @@
         return ranges.map(function (r, i) { return i && ranges[i - 1][0] === r[0] ? spanHe(r) : refLabelHe(r); }).join(' ; ');
     }
 
-    // Une haftara écrite comme dans le livre (« Samuel I 1:1-2:10 », « Michée 7:18-20 ») → { book (Hebcal), from, to, he (étiquette hébraïque), fr } ; null si inconnue.
+    // Une haftara écrite comme dans le livre (« Samuel I 1:1-2:10 », « Michée 7:18-20 ») → { book (Hebcal), from, to, he (étiquette hébraïque), fr } ; null si inconnue.
     function parseHaftara(text) {
         var m = /^(.+) (\d+):(\d+)(?:-(?:(\d+):)?(\d+))?$/.exec(text);
         if (!m || !HAFTARA_BOOKS[m[1]]) return null;
@@ -72,7 +72,7 @@
         return hebrew ? list.map(function (t) { return parseHaftara(t).he; }).join(' ; ') : list.join(' ; ');
     }
 
-    // Plusieurs plages d'une même lecture : « Exode 32:11-14 ; 34:1-10 » (le livre n'est répété que s'il change).
+    // Plusieurs plages d'une même lecture : « Exode 32:11-14 ; 34:1-10 » (le livre n'est répété que s'il change).
     function rangesLabel(ranges) {
         return ranges.map(function (r, i) {
             return i && ranges[i - 1][0] === r[0] ? span(r) : refLabel(r);
@@ -84,7 +84,7 @@
         return ranges.map(function (r) { return [HEBCAL_BOOKS[r[0] - 1], r[1] + ':' + r[2], r[3] + ':' + r[4]]; });
     }
 
-    // Le nom d'une montée : 1 Cohen, 2 Lévi, 3 Israël, puis « 4e »… « 7e ». `n` : son numéro (depuis 1).
+    // Le nom d'une montée : 1 Cohen, 2 Lévi, 3 Israël, puis « 4e »… « 7e ». `n` : son numéro (depuis 1).
     function aliyahName(n) { return n <= 3 ? NAMES[n - 1] : n + 'e'; }
 
     // Les montées d'un bloc, prêtes à afficher : [{ n, name, range, repeat? }]. `base` : le nombre de montées déjà lues avant ce bloc (la seconde lecture de

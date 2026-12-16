@@ -1,7 +1,7 @@
 // =========================================================================
 // === TORAHAXE — ÉCRAN COMMUN DES JEUX À CHOIX MULTIPLES (pendant DOM de js/quizCore.js) ===
 // =========================================================================
-// Les trois jeux (« Mots du Tanakh » `lexgame`, « Mots de la Guémara » `gemgame`, « Maîtres et élèves » `trgame`) ont le même écran : réglages
+// Les trois jeux (« Mots du Tanakh » `lexgame`, « Mots de la Guémara » `gemgame`, « Maîtres et élèves » `trgame`) ont le même écran : réglages
 // (`-setup`), question (`-play`), fin de partie (`-over`). Ce fichier fait ce qui est identique pour tous ; chaque jeu garde ce qui lui est propre
 // (le texte de la question, la fiche après la réponse, ses réglages, sa mémoire). `p` est le préfixe des identifiants du jeu (`lexgame`…) ET des
 // clés de traduction (`lexgame.status`, `lexgame.right`…). Tout ce qui vient des données passe par textContent, jamais par du HTML.
@@ -17,7 +17,7 @@ const QuizUI = (function () {
         if (multi && name === 'setup') multi.classList.add('hidden');
     }
 
-    // « Question 3 sur 10 — 200 points ».
+    // « Question 3 sur 10 — 200 points ».
     function status(p, g) {
         if (g.practice) {
             // L'entraînement n'a pas de score : on compte les bonnes réponses du premier coup.
@@ -100,7 +100,7 @@ const QuizUI = (function () {
         el.classList.toggle('is-french', !!french);
     }
 
-    // Fin de partie : « 7 sur 10, 700 points. Meilleur score : … » ; `progressText` (facultatif) : le bilan de la mémoire.
+    // Fin de partie : « 7 sur 10, 700 points. Meilleur score : … » ; `progressText` (facultatif) : le bilan de la mémoire.
     function finish(p, g, bestKey, progressText) {
         if (g.multi) { multiFinish(p, g); return; }
         const replay = $(p + '-over-multi');
@@ -119,11 +119,11 @@ const QuizUI = (function () {
             prog.id = p + '-over-progress';
             $(p + '-over-text').insertAdjacentElement('afterend', prog);
         }
-        // « Défi du jour enregistré. · +20 points » : le point final d'une phrase suivie du résumé est retiré.
+        // « Défi du jour enregistré. · +20 points » : le point final d'une phrase suivie du résumé est retiré.
         prog.textContent = gain && progressText ? String(progressText).replace(/\.\s*$/, '') + ' · ' + gain : [progressText, gain].filter(Boolean).join(' · ');
     }
 
-    // La barre de progression des jeux à mémoire (« 47 mots sur 107 maîtrisés »).
+    // La barre de progression des jeux à mémoire (« 47 mots sur 107 maîtrisés »).
     function progress(p, label, mastered, total) {
         $(p + '-progress-text').textContent = label;
         const bar = $(p + '-bar');
@@ -144,11 +144,11 @@ const QuizUI = (function () {
     }
 
     // La barre de temps des jeux chronométrés (`-timer`, `-timer-fill`, `-time` ; clé de traduction `.time_left`) : un seul chronomètre à la fois. À zéro, `onExpire()`
-    // est appelé une fois. Si l'écran `screenId` est quitté sans passer par « Retour » (un lien de l'accueil), le chronomètre s'arrête de lui-même.
+    // est appelé une fois. Si l'écran `screenId` est quitté sans passer par « Retour » (un lien de l'accueil), le chronomètre s'arrête de lui-même.
     let timerId = null;
     let timerDeadline = null;  // l'heure (ms) où le chrono en cours arrive à zéro ; null hors chrono
     let heldTimer = null;      // un chrono en attente du joueur (à plusieurs)
-    let gate = null;           // l'écran « passez le téléphone »
+    let gate = null;           // l'écran « passez le téléphone »
     function timerStop() {
         heldTimer = null;
         timerDeadline = null;
@@ -197,8 +197,8 @@ const QuizUI = (function () {
 
 
     // --- À plusieurs : on se passe le téléphone ---------------------------------------------------------------------------------------------------
-    // Les règles sont dans js/quizCore.js (`setPendingPlayers`, `standings`…). Ici : le bouton « Jouer à plusieurs » des réglages du jeu (`multiMount`), le choix des joueurs, l'écran
-    // « passez le téléphone » entre deux questions (la question suivante reste cachée, et le chrono n'a pas commencé) et le classement de fin. Une partie à plusieurs ne compte
+    // Les règles sont dans js/quizCore.js (`setPendingPlayers`, `standings`…). Ici : le bouton « Jouer à plusieurs » des réglages du jeu (`multiMount`), le choix des joueurs, l'écran
+    // « passez le téléphone » entre deux questions (la question suivante reste cachée, et le chrono n'a pas commencé) et le classement de fin. Une partie à plusieurs ne compte
     // pas dans la progression personnelle (série, niveaux, record) ni dans la mémoire des mots : elle n'est pas le fait d'une seule personne.
     const MULTI_KEY = 'torahaxe_multi_v1';
     const multiLast = {};      // les joueurs de la dernière partie de chaque jeu, pour rejouer
@@ -251,7 +251,7 @@ const QuizUI = (function () {
         multiStartWith(p, names);
     }
 
-    // Ajoute aux réglages du jeu `p` le bouton « Jouer à plusieurs » et son panneau (nombre de joueurs, noms). Sans effet si le jeu n'a pas d'écran de réglages ou l'a déjà.
+    // Ajoute aux réglages du jeu `p` le bouton « Jouer à plusieurs » et son panneau (nombre de joueurs, noms). Sans effet si le jeu n'a pas d'écran de réglages ou l'a déjà.
     function multiMount(p) {
         const setup = $(p + '-setup');
         if (!setup || $(p + '-multi')) return;
@@ -278,7 +278,7 @@ const QuizUI = (function () {
         else { setup.appendChild(open); setup.appendChild(panel); }
     }
 
-    // L'écran « passez le téléphone » : plein écran, le nom du joueur, les points de chacun, un bouton. Le chrono retenu repart à ce moment-là.
+    // L'écran « passez le téléphone » : plein écran, le nom du joueur, les points de chacun, un bouton. Le chrono retenu repart à ce moment-là.
     function gateHide() {
         if (gate) gate.classList.add('hidden');
         if (heldTimer) { const h = heldTimer; heldTimer = null; timerStart(h[0], h[1], h[2], h[3]); }
@@ -314,7 +314,7 @@ const QuizUI = (function () {
         ready.focus();
     }
 
-    // La fin d'une partie à plusieurs : le gagnant (ou l'égalité), le classement, « Rejouer à plusieurs ». Rien n'est enregistré dans la progression.
+    // La fin d'une partie à plusieurs : le gagnant (ou l'égalité), le classement, « Rejouer à plusieurs ». Rien n'est enregistré dans la progression.
     function multiFinish(p, g) {
         timerStop();
         if (gate) gate.classList.add('hidden');

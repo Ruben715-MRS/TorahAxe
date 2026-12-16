@@ -1,15 +1,15 @@
 // =========================================================================
-// === TORAHAXE — « PUR OU IMPUR ? » : LES RÈGLES DU JEU DE TRI CHRONOMÉTRÉ (sans DOM) ===
+// === TORAHAXE — « PUR OU IMPUR ? » : LES RÈGLES DU JEU DE TRI CHRONOMÉTRÉ (sans DOM) ===
 // =========================================================================
-// On voit un animal ; en huit secondes, « pur » (permis) ou « impur » (interdit) ? Dix animaux par partie, 100 points chacun, un temps écoulé compte faux.
+// On voit un animal ; en huit secondes, « pur » (permis) ou « impur » (interdit) ? Dix animaux par partie, 100 points chacun, un temps écoulé compte faux.
 // La mécanique (questions, score, suite) est celle de js/quizCore.js, avec deux propositions fixes (Pur à gauche, Impur à droite : la main apprend vite).
 //
-// Les animaux viennent des données de l'outil Cacherout (js/foodLawsData.js), à l'exception de la liste « animaux de mer impurs » ci-dessous, écrite pour
+// Les animaux viennent des données de l'outil Cacherout (js/foodLawsData.js), à l'exception de la liste « animaux de mer impurs » ci-dessous, écrite pour
 // ce jeu : l'outil ne nomme aucun poisson ni fruit de mer interdit, ni les quadrupèdes impurs courants (cheval, chien…). Principe : seuls des cas SANS
 // discussion sont posés. On écarte donc ce que les données signalent comme discuté (girafe, paon, dinde, oiseaux de tradition locale…), les animaux de la
 // Torah dont l'identification est perdue (le zémer, l'antilope, le tétras, la vallérie…), les poissons à exception ou à identification incertaine, les espèces
-// exotiques, et tout poisson dont le statut diffère selon les communautés (esturgeon, espadon…). La question n'est jamais « peut-on le manger ici et
-// maintenant ? » mais « cet animal est-il pur ou impur selon la Torah ? ». Outil d'étude, pas une décision de halakha.
+// exotiques, et tout poisson dont le statut diffère selon les communautés (esturgeon, espadon…). La question n'est jamais « peut-on le manger ici et
+// maintenant ? » mais « cet animal est-il pur ou impur selon la Torah ? ». Outil d'étude, pas une décision de halakha.
 // À relire par une personne compétente, en particulier les deux listes écrites pour ce jeu (SEA_IMPURE, LAND_IMPURE) et les listes blanches (TORAH_PURE, TORAH_BIRDS, LAND_PURE).
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./foodLawsData.js'), require('./quizCore.js'));

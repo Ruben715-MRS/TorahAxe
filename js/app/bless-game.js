@@ -1,5 +1,5 @@
 // =========================================================================
-// === « QUELLE BÉNÉDICTION ? » : LE JEU DES BÉNÉDICTIONS (onglet « Jouer ») ===
+// === « QUELLE BÉNÉDICTION ? » : LE JEU DES BÉNÉDICTIONS (onglet « Jouer ») ===
 // =========================================================================
 // Les règles et la liste des aliments posés sont dans js/blessGameCore.js (pur, testé) ; les noms, le texte hébreu et la règle de chaque bénédiction viennent du guide
 // (js/benedictionsData.js, déjà chargé). L'écran et son déroulé viennent de js/app/quiz-ui.js (préfixe `blessgame`) : ici, la série jouée, la question selon son type (aliment
@@ -47,7 +47,7 @@ function blessgameRender() {
     const q = BlessGameCore.question(g);
     QuizUI.status('blessgame', g);
     document.getElementById('blessgame-question').textContent = t('blessgame.ask_' + q.type);
-    // L'aliment (ou, pour « Quel aliment ? », la bénédiction demandée) en grand ; l'intrus n'a rien à montrer.
+    // L'aliment (ou, pour « Quel aliment ? », la bénédiction demandée) en grand ; l'intrus n'a rien à montrer.
     QuizUI.word('blessgame', q.type === 'blessing' ? q.food.shown : q.type === 'food' ? q.fr : '', true);
     document.getElementById('blessgame-he').textContent = q.type === 'food' ? q.he : '';
     QuizUI.options('blessgame', q, option => (option.kind === 'blessing' ? { label: option.label, he: option.he } : { label: option.label }), blessgameAnswer);

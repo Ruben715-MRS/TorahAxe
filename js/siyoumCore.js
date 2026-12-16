@@ -1,14 +1,14 @@
 // =========================================================================
 // === TORAHAXE — LES SIYOUMIM : LE REGISTRE DES ÉTUDES ACHEVÉES (pur, sans DOM, testé) ===
 // =========================================================================
-// Un siyoum est inscrit quand un plan d'étude (js/planCore.js) est terminé : tout le texte est marqué « étudié ». Le registre est à part des plans
+// Un siyoum est inscrit quand un plan d'étude (js/planCore.js) est terminé : tout le texte est marqué « étudié ». Le registre est à part des plans
 // (localStorage `torahaxe_siyoumim_v1`, js/app/siyoum.js) : un siyoum reste même si le plan est supprimé. Il est compris dans la sauvegarde complète
 // des Réglages (qui reprend tout le stockage de l'appareil).
 //
 // Ce n'est pas un jeu : un siyoum ne rapporte ni points d'expérience ni série (js/progressCore.js). Il donne un diplôme, et pour un traité de Michna
 // ou de Talmud, le Hadran (js/siyoumData.js).
 //
-// Registre : { v: 1, list: [entrée] } ; une entrée : { id, planId, src: { kind, id }, title, name et he (le nom seul du texte, en français et en hébreu : « Berakhot », « ברכות »), unit, total, start (jour fixe du début du plan),
+// Registre : { v: 1, list: [entrée] } ; une entrée : { id, planId, src: { kind, id }, title, name et he (le nom seul du texte, en français et en hébreu : « Berakhot », « ברכות »), unit, total, start (jour fixe du début du plan),
 //   done (jour fixe du siyoum), planned (jour fixe du siyoum prévu par le plan) }. Une entrée par plan : un plan ne s'achève qu'une fois.
 
 (function (root, factory) {

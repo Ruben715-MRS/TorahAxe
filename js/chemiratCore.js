@@ -52,7 +52,7 @@
         return list[0];
     }
 
-    // Le jour fixe où le jour `day` du cycle commencé à `start` tombe : sert à la navigation « jour précédent / suivant ».
+    // Le jour fixe où le jour `day` du cycle commencé à `start` tombe : sert à la navigation « jour précédent / suivant ».
     function fixedOf(position, day) { return position.start + day - 1; }
 
     // Le jour n° `day` (1-based) du plan : { n, klal, seifim: [de, à], titre?, traduit? } ou null.
@@ -90,7 +90,7 @@
         plan.jours.forEach(function (j, i) {
             var tag = 'jour ' + (i + 1);
             if (!j || j.n !== i + 1) { out.push(tag + ' : numéro incorrect'); return; }
-            if (!klal[j.klal]) { out.push(tag + ' : règle inconnue « ' + j.klal + ' »'); return; }
+            if (!klal[j.klal]) { out.push(tag + ' : règle inconnue « ' + j.klal + ' »'); return; }
             if (!Array.isArray(j.seifim) || j.seifim.length !== 2 || !(j.seifim[0] >= 1) || j.seifim[1] < j.seifim[0] || j.seifim[1] > klal[j.klal].seifim) { out.push(tag + ' : seifim invalides'); return; }
             if (j.seifim[0] !== next[j.klal]) out.push(tag + ' : seif manquant ou en double dans ' + j.klal);
             next[j.klal] = j.seifim[1] + 1;
@@ -126,7 +126,7 @@
             var next = text.charAt(j + 1);
             var before = text.slice(start, i);
             if (c === ';') { pieces.push({ t: text.slice(start, j), semi: true }); start = j + 1; i = j; continue; }
-            if (/(^|\s)[A-ZÀ-Ý]$/.test(before) || /(^|\s)n°$/.test(before)) continue;   // « D. », « R. », « n° »
+            if (/(^|\s)[A-ZÀ-Ý]$/.test(before) || /(^|\s)n°$/.test(before)) continue;   // « D. », « R. », « n° »
             if (!(next === '«' || next === '(' || next === '“' || next === '*' || /[A-ZÀ-Ý0-9]/.test(next))) continue;
             pieces.push({ t: text.slice(start, j), semi: false });
             start = j + 1;

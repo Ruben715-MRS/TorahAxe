@@ -6,7 +6,7 @@
 // quand un jeûne tombe un chabbat. Les règles de base (1er Tishri, durée des mois) sont celles de js/calendarYearCore.js, qui les
 // utilise déjà pour le calendrier annuel : ce fichier ne les recopie pas, il s'en sert.
 //
-// Une année hébraïque va de Tishri à Elloul : « 5787 » commence en automne 2026 et finit en été 2027. Nisan, Iyar… Elloul portent donc le
+// Une année hébraïque va de Tishri à Elloul : « 5787 » commence en automne 2026 et finit en été 2027. Nisan, Iyar… Elloul portent donc le
 // même numéro d'année que Tishri qui les précède, et tombent l'année grégorienne suivante.
 // Les dates sont données du jour civil (de minuit à minuit) : le jour hébraïque, lui, commence la veille au coucher du soleil.
 // Les années grégoriennes admises vont de 1583 (la réforme de 1582 est entrée dans les usages) à 2400, comme le calendrier annuel.
@@ -23,9 +23,9 @@
     var HEBREW_MIN = 5344;   // la première année hébraïque qui commence après la réforme grégorienne
     var HEBREW_MAX = 6160;   // la dernière qui commence avant 2400
 
-    // Les mois dans l'ordre de la Torah : Nisan est « le premier des mois » (Exode 12:2). Les identifiants sont ceux de calendarYearCore.js.
+    // Les mois dans l'ordre de la Torah : Nisan est « le premier des mois » (Exode 12:2). Les identifiants sont ceux de calendarYearCore.js.
     // `from` : le rang à partir de Nisan ; `tishri` : le rang à partir de Tishri, dans une année ordinaire (Adar II, rang 7 en année
-    // embolismique, n'a pas de place dans cette liste : voir monthsOf). `days` : 30, 29, ou 0 pour « 29 ou 30 selon l'année ».
+    // embolismique, n'a pas de place dans cette liste : voir monthsOf). `days` : 30, 29, ou 0 pour « 29 ou 30 selon l'année ».
     var MONTHS = [
         { id: 'Nisan', he: 'ניסן', days: 30 },
         { id: 'Iyar', he: 'אייר', days: 29 },
@@ -55,17 +55,17 @@
     // Le rang de l'année dans son cycle de 19 ans (1 à 19).
     function cycleYear(year) { return ((year - 1) % 19) + 1; }
 
-    // Les mois d'une année, de Tishri à Elloul : [{ id, days, index }]. Une année embolismique a Adar I (id « Adar », 30 jours) et Adar II.
+    // Les mois d'une année, de Tishri à Elloul : [{ id, days, index }]. Une année embolismique a Adar I (id « Adar », 30 jours) et Adar II.
     function monthsOf(year) {
         return CY.hebrewMonths(year).map(function (m, i) { return { id: m[0], days: m[1], index: i + 1 }; });
     }
 
-    // La clé d'un nom de mois pour l'affichage : « Adar » devient « AdarI » dans une année embolismique, où il y en a deux.
+    // La clé d'un nom de mois pour l'affichage : « Adar » devient « AdarI » dans une année embolismique, où il y en a deux.
     function monthLabelId(year, id) {
         return id === 'Adar' && leap(year) ? 'AdarI' : id;
     }
 
-    // Le nom hébreu d'un mois dans une année : « אדר א׳ » pour Adar I d'une année embolismique, « אדר » sinon.
+    // Le nom hébreu d'un mois dans une année : « אדר א׳ » pour Adar I d'une année embolismique, « אדר » sinon.
     function monthHebrew(year, id) {
         return id === 'Adar' && leap(year) ? 'אדר א׳' : monthData(id).he;
     }
@@ -77,7 +77,7 @@
     }
 
     // La durée de l'année : 353, 354 ou 355 jours (ordinaire), 383, 384 ou 385 (embolismique). Le 1er Tishri est un lundi, un mardi, un jeudi
-    // ou un samedi, jamais un dimanche, un mercredi ou un vendredi (« Lo ADU Rosh »).
+    // ou un samedi, jamais un dimanche, un mercredi ou un vendredi (« Lo ADU Rosh »).
     function yearInfo(year) {
         var start = CY.hebrewNewYear(year);
         var length = CY.hebrewNewYear(year + 1) - start;
@@ -131,7 +131,7 @@
     var TENS = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'];
     var HUNDREDS = ['', 'ק', 'ר', 'ש', 'ת'];
     function hebrewNumeral(n) {
-        n = Math.floor(n) % 1000;   // les milliers ne s'écrivent pas : 5787 se lit « 787 »
+        n = Math.floor(n) % 1000;   // les milliers ne s'écrivent pas : 5787 se lit « 787 »
         if (n <= 0) return '';
         var letters = '';
         while (n >= 400) { letters += 'ת'; n -= 400; }
@@ -211,7 +211,7 @@
 
     // Les fêtes d'une année hébraïque, dans l'ordre du calendrier civil : [{ id, kind, fixed, last, days, weekday, shifted, month, day }].
     // `fixed` est le premier jour, `last` le dernier ; `shifted` vaut vrai quand le jour a été déplacé (jeûne, jour d'Israël) ; `month` et
-    // `day` sont la date hébraïque de la règle (avant tout déplacement). `habad` : vrai pour ajouter les dates hassidiques de 'Habad (kind « habad »). `israel` : vrai pour Israël, faux pour la diaspora (jours de fête en plus).
+    // `day` sont la date hébraïque de la règle (avant tout déplacement). `habad` : vrai pour ajouter les dates hassidiques de 'Habad (kind « habad »). `israel` : vrai pour Israël, faux pour la diaspora (jours de fête en plus).
     function feastsOf(year, israel, habad) {
         var isLeap = leap(year);
         var out = [];
@@ -264,7 +264,7 @@
         return null;
     }
 
-    // L'identifiant du nom d'une fête pour un jour donné : 'souccot_ch' / 'pessah_ch' pendant 'Hol Hamoed (« 'Hol Hamoed Souccot »), sinon l'identifiant de la fête.
+    // L'identifiant du nom d'une fête pour un jour donné : 'souccot_ch' / 'pessah_ch' pendant 'Hol Hamoed (« 'Hol Hamoed Souccot »), sinon l'identifiant de la fête.
     function feastNameId(feastId, fixed, israel) {
         var ch = (feastId === 'souccot' || feastId === 'pessah') ? cholHamoedOf(fixed, israel) : null;
         return ch === feastId ? feastId + '_ch' : feastId;

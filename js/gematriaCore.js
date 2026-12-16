@@ -2,13 +2,13 @@
 // === TORAHAXE — GUÉMATRIA (calcul, sans DOM) ===
 // =========================================================================
 // La valeur numérique des lettres hébraïques, selon quatre modes de calcul (voir js/app/gematria.js pour l'écran) :
-//  - « standard » (mispar hechrechi) : alef = 1 … yod = 10, kaf = 20 … qof = 100 … tav = 400. Les cinq lettres finales (ך ם ן ף ץ) valent
-//    la même chose que leur forme ordinaire (20, 40, 50, 80, 90), et non 500 à 900 comme dans le décompte « grand » (mispar gadol).
-//  - « katan » (mispar katan) : chaque lettre est ramenée à un seul chiffre, en supprimant les zéros (30 → 3, 400 → 4).
-//  - « milui » (mispar milui) : la valeur de la lettre écrite en toutes lettres (alef = אלף = 1 + 30 + 80 = 111). Les lettres du nom
+//  - « standard » (mispar hechrechi) : alef = 1 … yod = 10, kaf = 20 … qof = 100 … tav = 400. Les cinq lettres finales (ך ם ן ף ץ) valent
+//    la même chose que leur forme ordinaire (20, 40, 50, 80, 90), et non 500 à 900 comme dans le décompte « grand » (mispar gadol).
+//  - « katan » (mispar katan) : chaque lettre est ramenée à un seul chiffre, en supprimant les zéros (30 → 3, 400 → 4).
+//  - « milui » (mispar milui) : la valeur de la lettre écrite en toutes lettres (alef = אלף = 1 + 30 + 80 = 111). Les lettres du nom
 //    comptent à leur valeur standard. Plusieurs écritures existent pour quelques lettres (hé : הא ou הי) ; on retient הא.
-//  - « atbash » (א–ת ב–ש) : la première lettre de l'alphabet prend la valeur de la dernière, la deuxième celle de l'avant-dernière, etc.
-// Option « mispar gadol » (le « grand » décompte) : les cinq lettres finales prennent leur propre valeur, ך = 500, ם = 600, ן = 700, ף = 800, ץ = 900.
+//  - « atbash » (א–ת ב–ש) : la première lettre de l'alphabet prend la valeur de la dernière, la deuxième celle de l'avant-dernière, etc.
+// Option « mispar gadol » (le « grand » décompte) : les cinq lettres finales prennent leur propre valeur, ך = 500, ם = 600, ן = 700, ף = 800, ץ = 900.
 // Elle s'applique au standard, au katan (ך = 5…) et au milui (où les lettres finales du nom comptent aussi : אלף = 1 + 30 + 800 = 831) ; elle est sans effet
 // sur l'atbash, dont les valeurs sont celles des lettres miroirs, toutes ordinaires.
 // À cela s'ajoute, au choix, la réduction à un chiffre : on additionne les chiffres du total, jusqu'à n'en avoir plus qu'un (1994 → 23 → 5). Les voyelles et les signes de cantillation (U+0591–U+05C7) sont ignorés, de même que tout ce qui n'est pas une
@@ -57,7 +57,7 @@
     var BY_LETTER = {};
     LETTERS.forEach(function (l, i) { BY_LETTER[l.letter] = { entry: l, index: i }; });
 
-    // La lettre ordinaire d'un caractère (« ם » → « מ »), ou null si ce n'est pas une lettre hébraïque.
+    // La lettre ordinaire d'un caractère (« ם » → « מ »), ou null si ce n'est pas une lettre hébraïque.
     function baseLetter(ch) {
         var c = FINALS[ch] || ch;
         return BY_LETTER[c] ? c : null;
@@ -98,7 +98,7 @@
             } else {
                 // Le maqaf (U+05BE) lie deux mots en un seul groupe de lecture, mais les sépare pour le calcul : comme l'espace.
                 if (/\s|\u05BE|[-–—]/.test(ch)) newWord = true;
-                // Voyelles et cantillation (U+0591–U+05C7) : collées à la lettre, ni mot coupé ni caractère « ignoré » à signaler.
+                // Voyelles et cantillation (U+0591–U+05C7) : collées à la lettre, ni mot coupé ni caractère « ignoré » à signaler.
                 else if (!/[\u0591-\u05C7]/.test(ch)) ignored++;
             }
         });

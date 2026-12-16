@@ -1,7 +1,7 @@
 // =========================================================================
 // === TORAHAXE — MOTEUR COMMUN DES JEUX À CHOIX MULTIPLES (pur, sans DOM, testé sous `npm test`) ===
 // =========================================================================
-// Les jeux « Mots du Tanakh », « Mots de la Guémara » et « Maîtres et élèves » partagent la même mécanique : une liste de questions à quatre
+// Les jeux « Mots du Tanakh », « Mots de la Guémara » et « Maîtres et élèves » partagent la même mécanique : une liste de questions à quatre
 // propositions, une réponse par question, 100 points la bonne réponse, une fiche, puis la question suivante. Cette mécanique vit ici, une seule fois ;
 // chaque jeu garde ses règles propres (js/lexiconGameCore.js, js/gemaraGameCore.js, js/transmissionGameCore.js : choix des questions, des
 // distracteurs, répétition espacée). Le pendant à l'écran est js/app/quiz-ui.js. Un futur jeu à quatre propositions n'écrit que ses questions.
@@ -40,7 +40,7 @@
     var NAME_MAX = 20;
     var pendingPlayers = null;
 
-    // Les noms retenus : de 2 à 6, rognés ; un nom vide devient « Joueur n ». `null` si la liste ne fait pas une partie à plusieurs.
+    // Les noms retenus : de 2 à 6, rognés ; un nom vide devient « Joueur n ». `null` si la liste ne fait pas une partie à plusieurs.
     function cleanNames(names) {
         if (!Array.isArray(names) || names.length < MIN_PLAYERS || names.length > MAX_PLAYERS) return null;
         return names.map(function (name, i) {
@@ -134,7 +134,7 @@
         return ['timeout'];
     }
 
-    // --- Les manches à indices (« Dans quelle paracha ? », « Qui suis-je ? ») ---------------------------------------------------------------------
+    // --- Les manches à indices (« Dans quelle paracha ? », « Qui suis-je ? ») ---------------------------------------------------------------------
     // Une question qu'on résout en piochant des indices : `cfg` = { start (points au départ), hintCost, wrongCost, maxHints }. Chaque indice et chaque mauvaise
     // réponse coûtent des points ; à zéro, la réponse est dévoilée (`resolved` = 'revealed', rien n'est gagné). Les champs de la manche (`shown`, `points`, `wrong`)
     // sont dans la partie ; `results` garde pour chaque question { id, right, revealed, hints, wrong, points }.

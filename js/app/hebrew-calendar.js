@@ -26,7 +26,7 @@ function hcalToday() {
     return { year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() };
 }
 
-// Un jour fixe → un texte de date grégorienne : « jeudi 2 avril 2026 ».
+// Un jour fixe → un texte de date grégorienne : « jeudi 2 avril 2026 ».
 function hcalGregorianText(fixed, opts) {
     const d = new Date((fixed - 719163) * 86400000);
     const options = Object.assign({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }, opts || {});
@@ -35,10 +35,10 @@ function hcalGregorianText(fixed, opts) {
 
 function hcalMonthName(year, id) { return t('tools.hcal_month_' + HebrewCalendarCore.monthLabelId(year, id)); }
 
-// « 14 Adar II 5784 »
+// « 14 Adar II 5784 »
 function hcalHebrewText(h) { return h.day + ' ' + hcalMonthName(h.year, h.month) + ' ' + h.year; }
 
-// « י״ד אדר ב׳ תשפ״ד »
+// « י״ד אדר ב׳ תשפ״ד »
 function hcalHebrewLetters(h) {
     const C = HebrewCalendarCore;
     return C.hebrewNumeral(h.day) + ' ' + C.monthHebrew(h.year, h.month) + ' ' + C.hebrewNumeral(h.year);
@@ -112,7 +112,7 @@ function hcalHebrewLine(parent, text, className) {
     return p;
 }
 
-// Une fête ouverte depuis l'accueil (« Prochaine fête ») : l'onglet Fêtes, son année et sa zone, puis l'encadré de cette fête déplié.
+// Une fête ouverte depuis l'accueil (« Prochaine fête ») : l'onglet Fêtes, son année et sa zone, puis l'encadré de cette fête déplié.
 let hcalPendingFeast = null;
 function hcalOpenFeast(id, year, israel) {
     hcalTab = 'feasts';
@@ -171,7 +171,7 @@ function hcalTable(parent, headers, rows, caption) {
 }
 
 // =========================================================================
-// Onglet « Convertir »
+// Onglet « Convertir »
 // =========================================================================
 function hcalConvertTab(body) {
     const C = HebrewCalendarCore;
@@ -400,7 +400,7 @@ function hcalUpdateHebrew() {
 }
 
 // =========================================================================
-// Choix de l'année et de la zone (onglets « Fêtes » et « Mois »)
+// Choix de l'année et de la zone (onglets « Fêtes » et « Mois »)
 // =========================================================================
 function hcalYearControls(parent, withZone) {
     const C = HebrewCalendarCore;
@@ -423,7 +423,7 @@ function hcalYearControls(parent, withZone) {
     input.onchange = () => {
         const n = Number(input.value);
         if (Number.isInteger(n)) hcalYear = hcalClampYear(n);
-        // Redessiné après l'événement : le champ qui vient de perdre le focus ne doit pas être retiré de la page pendant son « blur ».
+        // Redessiné après l'événement : le champ qui vient de perdre le focus ne doit pas être retiré de la page pendant son « blur ».
         setTimeout(hcalRender, 0);
     };
     const next = hcalEl('button', 'tool-history-chip hcal-step', '›');
@@ -465,7 +465,7 @@ function hcalYearControls(parent, withZone) {
 }
 
 // =========================================================================
-// Onglet « Fêtes »
+// Onglet « Fêtes »
 // =========================================================================
 // Vrai si le rite choisi dans les Réglages est 'Habad : le calendrier ajoute alors les dates hassidiques.
 function hcalHabad() { return typeof riteFull === 'function' && riteFull() === 'habad'; }
@@ -481,7 +481,7 @@ function hcalFeastsTab(body) {
     // Export vers l'agenda (.ics) : le panneau est dans js/app/ics-export.js.
     if (typeof icsPanel === 'function') body.appendChild(icsPanel({ year: hcalYear, israel: hcalIsrael, habad: hcalHabad() }));
 
-    // « En ce moment » : chaque fête en cours aujourd'hui ; « À venir » : la première qui n'a pas encore commencé.
+    // « En ce moment » : chaque fête en cours aujourd'hui ; « À venir » : la première qui n'a pas encore commencé.
     // Seulement si aujourd'hui est dans l'année affichée.
     const feasts = C.feastsOf(hcalYear, hcalIsrael, hcalHabad());
     const info = C.yearInfo(hcalYear);
@@ -503,7 +503,7 @@ function hcalFeastsTab(body) {
     }
 }
 
-// La période de « Périodes et usages » qui correspond à chaque fête du calendrier (les fêtes absentes n'ont pas de bouton).
+// La période de « Périodes et usages » qui correspond à chaque fête du calendrier (les fêtes absentes n'ont pas de bouton).
 const HCAL_FEAST_PERIOD = {
     rosh: 'roshhachana', kippour: 'kippour', souccot: 'souccot', chemini: 'cheminiatseret', hanouka: 'hanouka', pourim: 'pourim',
     pessah: 'pessah', omer: 'omer', lagbaomer: 'omer', chavouot: 'chavouot', tichabav: 'tichabav',
@@ -551,7 +551,7 @@ function hcalFeastRow(f, isNext, isNow) {
     // L'événement que la fête rappelle (la sortie d'Égypte, le don de la Torah, la destruction du Temple…), sur la grande frise.
     const chr = hcalEl('div', 'gen-actions');
     content.appendChild(chr);
-    // Les lois et coutumes de la fête : la période correspondante de « Périodes et usages » (avant « Situer dans la chronologie »).
+    // Les lois et coutumes de la fête : la période correspondante de « Périodes et usages » (avant « Situer dans la chronologie »).
     const perId = HCAL_FEAST_PERIOD[f.id];
     if (perId && typeof openPeriod === 'function') {
         const lois = hcalEl('button', 'btn', t('tools.hcal_laws'));
@@ -565,7 +565,7 @@ function hcalFeastRow(f, isNext, isNow) {
 }
 
 // =========================================================================
-// Onglet « Mois »
+// Onglet « Mois »
 // =========================================================================
 function hcalMonthsTab(body) {
     const C = HebrewCalendarCore;
@@ -610,7 +610,7 @@ function hcalMonthsTab(body) {
 }
 
 // =========================================================================
-// Onglet « La règle »
+// Onglet « La règle »
 // =========================================================================
 function hcalRulesTab(body) {
     const C = HebrewCalendarCore;

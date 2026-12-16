@@ -2,14 +2,14 @@
 // === CITATION DU JOUR (calcul pur) : une parole de sage, avec son contexte et ses sources ===
 // =========================================================================
 // Données : data/citations.json ({ v: 1, citations: [...] }). Chaque citation :
-//   id          identifiant unique (« avot-1-14 ») ;
+//   id          identifiant unique (« avot-1-14 ») ;
 //   he          le texte hébreu ou araméen, vocalisé. Facultatif (absent quand la parole est une idée résumée, ou n'existe qu'en traduction). Plusieurs fragments :
-//               séparés par « … ». Sur une source de la Michna, du Talmud ou du Tanakh que l'application contient, il est vérifié mot à mot par les tests ;
+//               séparés par « … ». Sur une source de la Michna, du Talmud ou du Tanakh que l'application contient, il est vérifié mot à mot par les tests ;
 //   fr          la traduction française (ou le texte français, si le sage s'exprimait en français) ;
 //   originale   { langue, texte } : la phrase dans la langue d'origine quand ce n'est ni l'hébreu, ni l'araméen, ni le français (anglais, espagnol, russe…) ;
-//   fidelite    « texte » (les paroles mêmes du sage) ou « resume » (l'idée, résumée : la fiche le dit) ;
+//   fidelite    « texte » (les paroles mêmes du sage) ou « resume » (l'idée, résumée : la fiche le dit) ;
 //   auteur, epoque ;  contexte, explication : quelques phrases chacun ;  themes : mots-clés ;
-//   sources     [{ type: 'michna'|'tanakh'|'talmud'|'ouvrage', ref: « Pirkei Avot 1:14 », open? }]. La PREMIÈRE est celle où se trouve la citation ; les autres l'appuient.
+//   sources     [{ type: 'michna'|'tanakh'|'talmud'|'ouvrage', ref: « Pirkei Avot 1:14 », open? }]. La PREMIÈRE est celle où se trouve la citation ; les autres l'appuient.
 //               `open` ouvre le texte dans l'application : michna { id, chapter, mishna }, tanakh { book, chapter, verse, to? } (`to` : dernier verset d'une suite, même chapitre), talmud { id, label } ;
 //   quand       facultatif : [{ mois: 'Elul', du?, au? }] : la citation est de saison, elle ne sort que ces jours-là (mois hébraïque, jours du mois inclus). Sans `quand`, elle fait partie de la rotation ordinaire ;
 //   relire      NOTE POUR LE DÉVELOPPEUR (à faire vérifier par un rav) : jamais affichée ;
@@ -36,7 +36,7 @@
         return String(s).replace(/<[^>]*>/g, '').replace(/[֑-ֽ֯]/g, '').replace(/\s+/g, ' ').trim();
     }
 
-    // Les fragments d'un texte hébreu (« … » les sépare).
+    // Les fragments d'un texte hébreu (« … » les sépare).
     function fragments(he) { return String(he).split('…').map(function (f) { return f.trim(); }).filter(Boolean); }
 
     function isText(x) { return typeof x === 'string' && x.trim().length > 0; }
@@ -51,7 +51,7 @@
         if (!isText(c.fr)) tag('fr absent');
         if (c.he !== undefined && !isText(c.he)) tag('he vide');
         if (c.originale !== undefined && !(c.originale && isText(c.originale.langue) && isText(c.originale.texte))) tag('originale : { langue, texte } attendu');
-        if (FIDELITES.indexOf(c.fidelite) === -1) tag('fidelite : « texte » ou « resume »');
+        if (FIDELITES.indexOf(c.fidelite) === -1) tag('fidelite : « texte » ou « resume »');
         if (!isText(c.auteur)) tag('auteur absent');
         if (!isText(c.epoque)) tag('epoque absente');
         if (!isText(c.contexte)) tag('contexte absent');

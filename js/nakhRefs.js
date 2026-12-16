@@ -8,7 +8,7 @@
 // (Psaumes, Proverbes, Job, Cantique, Ruth, Lamentations, Qohélet, Esther, Daniel, Esdras, Néhémie, I et II Chroniques). Plusieurs livres se partagent un fichier de data/tanakh/
 // (Samuel, Rois, les douze, Esdras et Néhémie, Chroniques) : `file` est ce fichier, `first` l'indice (de 0) du premier chapitre du livre dans le fichier ; les chapitres d'un livre sont
 // numérotés de 1 dans ce livre, comme dans les éditions (II Samuel 1 est le chapitre 32 du fichier).
-// `hide` : les façons d'écrire le nom du livre dans les résumés de chapitre (data/tanakh/resume-<fichier>.json) : le mode « Contenu » les masque, sans quoi le résumé donnerait la réponse.
+// `hide` : les façons d'écrire le nom du livre dans les résumés de chapitre (data/tanakh/resume-<fichier>.json) : le mode « Contenu » les masque, sans quoi le résumé donnerait la réponse.
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory();
     else root.NakhRefs = factory();
@@ -138,7 +138,7 @@
         return n < 0 ? null : at(i, n + 1);
     }
 
-    // « Isaïe 40:1 ».
+    // « Isaïe 40:1 ».
     function label(i, chapter, verse) { return BOOKS[i].fr + ' ' + chapter + ':' + verse; }
 
     // L'indice (de 0) du chapitre dans le fichier du livre : de quoi lire ou charger ce chapitre.

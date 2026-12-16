@@ -37,37 +37,37 @@
   {
    "id": "baroukhHou",
    "group": "repondre",
-   "fr": "« Baroukh hou ouvaroukh chemo »"
+   "fr": "« Baroukh hou ouvaroukh chemo »"
   },
   {
    "id": "amenQaddich",
    "group": "qaddich",
-   "fr": "Les cinq « Amen » du Qaddich"
+   "fr": "Les cinq « Amen » du Qaddich"
   },
   {
    "id": "amenTitqabal",
    "group": "qaddich",
-   "fr": "« Amen » de « Titqabal » et « Al Israël »"
+   "fr": "« Amen » de « Titqabal » et « Al Israël »"
   },
   {
    "id": "amenViqarev",
    "group": "qaddich",
-   "fr": "« Amen » de « Viqarev méchi'hé »"
+   "fr": "« Amen » de « Viqarev méchi'hé »"
   },
   {
    "id": "amenBerakha",
    "group": "repondre",
-   "fr": "« Amen » après une bénédiction"
+   "fr": "« Amen » après une bénédiction"
   },
   {
    "id": "amenChomea",
    "group": "repondre",
-   "fr": "« Amen » de « Choméa téfila » et « HaEl haqadoch »"
+   "fr": "« Amen » de « Choméa téfila » et « HaEl haqadoch »"
   },
   {
    "id": "yehe",
    "group": "qaddich",
-   "fr": "« Yéhé chémé rabba »"
+   "fr": "« Yéhé chémé rabba »"
   },
   {
    "id": "qedoucha",
@@ -77,7 +77,7 @@
   {
    "id": "naqdichakh",
    "group": "qedoucha",
-   "fr": "« Naqdichakh » (dans la Qédoucha)"
+   "fr": "« Naqdichakh » (dans la Qédoucha)"
   },
   {
    "id": "qedouchaYotser",
@@ -184,11 +184,11 @@
      "c": "o"
     },
     {
-     "t": "Jusqu'à « daamiran béalma »",
+     "t": "Jusqu'à « daamiran béalma »",
      "c": "c"
     },
     {
-     "t": "« Qadoch » et « baroukh » uniquement",
+     "t": "« Qadoch » et « baroukh » uniquement",
      "c": "c"
     },
     {
@@ -280,11 +280,11 @@
      "c": "n"
     },
     {
-     "t": "Jusqu'à « Yitbarakh » seulement",
+     "t": "Jusqu'à « Yitbarakh » seulement",
      "c": "c"
     },
     {
-     "t": "« Qadoch » et « baroukh » uniquement",
+     "t": "« Qadoch » et « baroukh » uniquement",
      "c": "c"
     },
     {
@@ -348,7 +348,7 @@
   },
   {
    "id": "elokenou",
-   "fr": "Depuis « Élokénou » jusqu'à « Baroukh chéamar »",
+   "fr": "Depuis « Élokénou » jusqu'à « Baroukh chéamar »",
    "cells": [
     {
      "t": "Autorisé",
@@ -448,10 +448,10 @@
   },
   {
    "id": "baroukhCheamar",
-   "fr": "Au milieu de « Baroukh chéamar »",
+   "fr": "Au milieu de « Baroukh chéamar »",
    "cells": [
     {
-     "t": "On les met entre « Yichtaba'h » et le « Yotser »",
+     "t": "On les met entre « Yichtaba'h » et le « Yotser »",
      "c": "c"
     },
     {
@@ -479,11 +479,11 @@
      "c": "n"
     },
     {
-     "t": "Jusqu'à « Yitbarakh »",
+     "t": "Jusqu'à « Yitbarakh »",
      "c": "c"
     },
     {
-     "t": "« Qadoch » et « baroukh » uniquement",
+     "t": "« Qadoch » et « baroukh » uniquement",
      "c": "c"
     },
     {
@@ -543,17 +543,17 @@
      "c": "n"
     },
     {
-     "t": "Pendant les « psouké dézimra »",
+     "t": "Pendant les « psouké dézimra »",
      "c": "c"
     }
    ]
   },
   {
    "id": "pdz",
-   "fr": "Au milieu des Psouké dézimra (de « Mizmor létoda » à « Yichtaba'h »)",
+   "fr": "Au milieu des Psouké dézimra (de « Mizmor létoda » à « Yichtaba'h »)",
    "cells": [
     {
-     "t": "Permis entre les mizmorim ; mieux vaut les mettre entre « Yichtaba'h » et le « Yotser »",
+     "t": "Permis entre les mizmorim ; mieux vaut les mettre entre « Yichtaba'h » et le « Yotser »",
      "c": "c"
     },
     {
@@ -581,11 +581,11 @@
      "c": "o"
     },
     {
-     "t": "Jusqu'à « daamiran béalma »",
+     "t": "Jusqu'à « daamiran béalma »",
      "c": "c"
     },
     {
-     "t": "« Qadoch », « baroukh » et « Yimlokh »",
+     "t": "« Qadoch », « baroukh » et « Yimlokh »",
      "c": "c"
     },
     {
@@ -597,7 +597,7 @@
      "c": "n"
     },
     {
-     "t": "Interdit, mais chanter les « psouké dézimra » comme si l'on disait le Chéma",
+     "t": "Interdit, mais chanter les « psouké dézimra » comme si l'on disait le Chéma",
      "c": "n"
     },
     {
@@ -617,7 +617,7 @@
      "c": "c"
     },
     {
-     "t": "On le dira entre « Yichtaba'h » et le « Yotser »",
+     "t": "On le dira entre « Yichtaba'h » et le « Yotser »",
      "c": "n"
     },
     {
@@ -645,14 +645,14 @@
      "c": "n"
     },
     {
-     "t": "On dit « Ba'har banou », et les autres entre « Yichtaba'h » et le « Yotser »",
+     "t": "On dit « Ba'har banou », et les autres entre « Yichtaba'h » et le « Yotser »",
      "c": "c"
     }
    ]
   },
   {
    "id": "yichtabah",
-   "fr": "Au milieu de « Yichtaba'h », après avoir commencé la berakha et dit le Nom divin",
+   "fr": "Au milieu de « Yichtaba'h », après avoir commencé la berakha et dit le Nom divin",
    "cells": [
     {
      "t": "Interdit",
@@ -683,11 +683,11 @@
      "c": "n"
     },
     {
-     "t": "Obligatoire jusqu'à « daamiran béalma »",
+     "t": "Obligatoire jusqu'à « daamiran béalma »",
      "c": "c"
     },
     {
-     "t": "« Qadoch » et « baroukh » uniquement",
+     "t": "« Qadoch » et « baroukh » uniquement",
      "c": "c"
     },
     {
@@ -751,7 +751,7 @@
   },
   {
    "id": "yichtabahYotser",
-   "fr": "Entre « Yichtaba'h » et le « Yotser »",
+   "fr": "Entre « Yichtaba'h » et le « Yotser »",
    "cells": [
     {
      "t": "On en a le droit",
@@ -782,12 +782,12 @@
      "c": "o"
     },
     {
-     "t": "Obligatoire jusqu'à « daamiran béalma »",
+     "t": "Obligatoire jusqu'à « daamiran béalma »",
      "c": "c",
      "idem": true
     },
     {
-     "t": "« Qadoch », « baroukh » et « Yimlokh »",
+     "t": "« Qadoch », « baroukh » et « Yimlokh »",
      "c": "c"
     },
     {
@@ -851,7 +851,7 @@
   },
   {
    "id": "barekhouYotser",
-   "fr": "Entre « Barékhou » et le « Yotser »",
+   "fr": "Entre « Barékhou » et le « Yotser »",
    "cells": [
     {
      "t": "Interdit",
@@ -879,11 +879,11 @@
     },
     null,
     {
-     "t": "Jusqu'à « Yitbarakh »",
+     "t": "Jusqu'à « Yitbarakh »",
      "c": "c"
     },
     {
-     "t": "« Qadoch » et « baroukh » uniquement",
+     "t": "« Qadoch » et « baroukh » uniquement",
      "c": "c"
     },
     {
@@ -975,11 +975,11 @@
      "c": "n"
     },
     {
-     "t": "Jusqu'à « Yitbarakh » seulement",
+     "t": "Jusqu'à « Yitbarakh » seulement",
      "c": "c"
     },
     {
-     "t": "« Qadoch » et « baroukh » uniquement",
+     "t": "« Qadoch » et « baroukh » uniquement",
      "c": "c"
     },
     {
@@ -1077,11 +1077,11 @@
      "c": "n"
     },
     {
-     "t": "Jusqu'à « daamiran béalma »",
+     "t": "Jusqu'à « daamiran béalma »",
      "c": "c"
     },
     {
-     "t": "« Qadoch » et « baroukh » uniquement",
+     "t": "« Qadoch » et « baroukh » uniquement",
      "c": "c",
      "idem": true
     },
@@ -1145,7 +1145,7 @@
      "c": "o"
     },
     {
-     "t": "Avant « Ahavat ôlam », avec le paragraphe des Kohanim",
+     "t": "Avant « Ahavat ôlam », avec le paragraphe des Kohanim",
      "c": "c"
     }
    ]
@@ -1183,11 +1183,11 @@
      "c": "n"
     },
     {
-     "t": "Jusqu'à « Yitbarakh »",
+     "t": "Jusqu'à « Yitbarakh »",
      "c": "c"
     },
     {
-     "t": "« Qadoch » et « baroukh » uniquement",
+     "t": "« Qadoch » et « baroukh » uniquement",
      "c": "c",
      "idem": true
     },
@@ -1249,7 +1249,7 @@
      "c": "n"
     },
     {
-     "t": "Ne les dit plus après avoir dit « Ahavat ôlam »",
+     "t": "Ne les dit plus après avoir dit « Ahavat ôlam »",
      "c": "n"
     }
    ]
@@ -1358,7 +1358,7 @@
   },
   {
    "id": "netsor",
-   "fr": "Au milieu d'« Élokaï nétsor »",
+   "fr": "Au milieu d'« Élokaï nétsor »",
    "cells": [
     {
      "t": "Interdit",
@@ -1389,11 +1389,11 @@
      "c": "n"
     },
     {
-     "t": "Jusqu'à « Yitbarakh »",
+     "t": "Jusqu'à « Yitbarakh »",
      "c": "c"
     },
     {
-     "t": "« Qadoch » et « baroukh » uniquement",
+     "t": "« Qadoch » et « baroukh » uniquement",
      "c": "c"
     },
     {

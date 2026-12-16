@@ -3,7 +3,7 @@
 // =========================================================================
 // Cinq onglets : (1) qui est le Machiah et les versets fondateurs ; (2) comment le reconnaître, avec les critères du Rambam à cocher ; (3) les huit étapes de la
 // venue, à filtrer par niveau ; (4) la résurrection (sources, moment, comparaison Rambam / autres opinions) ; (5) ce que l'on ne sait pas. Chaque élément porte
-// un badge « Consensus », « Opinion » ou « Tradition » : on ne confond pas ce que toute la tradition admet avec la position d'un maître ou un récit d'aggada.
+// un badge « Consensus », « Opinion » ou « Tradition » : on ne confond pas ce que toute la tradition admet avec la position d'un maître ou un récit d'aggada.
 // Les données sont dans js/messiahData.js, les règles dans js/messiahCore.js (testées), les textes de l'écran sous `tools.mes_*` de ui/fr.json.
 // Outil d'étude, pas une décision de halakha. Tout passe par textContent, jamais par du HTML.
 

@@ -1,17 +1,17 @@
 // =========================================================================
 // === TORAHAXE — LES KORBANOT (OFFRANDES ET SACRIFICES) : DONNÉES ===
 // =========================================================================
-// Le contenu de l'écran « Offrandes et sacrifices » (js/app/korbanot.js), en sept parties : le tableau des offrandes (qui offre quoi, dans quelle
+// Le contenu de l'écran « Offrandes et sacrifices » (js/app/korbanot.js), en sept parties : le tableau des offrandes (qui offre quoi, dans quelle
 // circonstance), le moussaf (les offrandes des jours de fête), les mena'hot et libations (farine, huile, vin), les animaux (espèces et âges), les offrandes des princes à l'inauguration de l'autel,
 // les dons faits au cohen, les prémices. Les calculs (totaux, filtres) sont dans js/korbanotCore.js.
 //
 // Rédigé d'après la Torah (chaque ligne cite son verset) et la tradition rabbinique (Michna, Talmud), en s'appuyant sur les tableaux d'un
 // ouvrage de référence pour le choix des lignes et le recoupement. Les textes sont écrits ici en propres termes. Un point d'attention : dans le
-// tableau de référence, la case « sexe » de la ligne « office public de Kippour » porte le mot « femelle » (en bleu, couleur des mâles) ; la
-// Torah parle de boucs (Lévitique 16:5), c'est donc « mâle » qui est retenu ici.
+// tableau de référence, la case « sexe » de la ligne « office public de Kippour » porte le mot « femelle » (en bleu, couleur des mâles) ; la
+// Torah parle de boucs (Lévitique 16:5), c'est donc « mâle » qui est retenu ici.
 //
-// Un second point d'attention, dans le tableau des mena'hot : la ligne du bélier porte, en français, « jointe au Omer » alors que son titre hébreu (נְסָכִים – אַיִל)
-// et ses chiffres (2 issaron, 4 log) sont ceux du bélier ; c'est le titre hébreu qui est retenu. La vraie minha « jointe au Omer » est la dernière ligne (2 issaron, 3 log).
+// Un second point d'attention, dans le tableau des mena'hot : la ligne du bélier porte, en français, « jointe au Omer » alors que son titre hébreu (נְסָכִים – אַיִל)
+// et ses chiffres (2 issaron, 4 log) sont ceux du bélier ; c'est le titre hébreu qui est retenu. La vraie minha « jointe au Omer » est la dernière ligne (2 issaron, 3 log).
 //
 // Chiffres : Nombres 7 (princes), 15:4-10 et 28-29 (moussaf et accompagnements), Deutéronome 8:8 (sept espèces).
 
@@ -32,9 +32,9 @@
     // key : les lettres du mot (pour ouvrir le dictionnaire) ; holiness : la sainteté du sacrifice (kodachim kalim = de moindre sainteté).
     var TYPES = [
         { id: 'ola', fr: 'Ola, offrande d\'élévation', he: 'עֹלָה', key: 'עלה', holiness: 'suprême', ref: 'Lévitique 1 ; 6:1-6',
-          summary: 'Tout l\'animal est brûlé sur l\'autel : c\'est une offrande « qui monte ». Seule la peau revient au cohen (Lévitique 7:8).' },
+          summary: 'Tout l\'animal est brûlé sur l\'autel : c\'est une offrande « qui monte ». Seule la peau revient au cohen (Lévitique 7:8).' },
         { id: 'hatat', fr: '\'Hatat, offrande de faute', he: 'חַטָּאת', key: 'חטאת', holiness: 'suprême', ref: 'Lévitique 4-5 ; 6:17-23',
-          summary: 'Offerte pour une faute commise par erreur, ou en purification (accouchée, nazir, métsora). Son sang est appliqué sur les cornes de l\'autel. Dans la \'hatat « extérieure », les cohanim mangent la viande dans la cour ; dans la \'hatat « intérieure » (dont le sang entre dans le Sanctuaire), l\'animal est brûlé hors du camp.' },
+          summary: 'Offerte pour une faute commise par erreur, ou en purification (accouchée, nazir, métsora). Son sang est appliqué sur les cornes de l\'autel. Dans la \'hatat « extérieure », les cohanim mangent la viande dans la cour ; dans la \'hatat « intérieure » (dont le sang entre dans le Sanctuaire), l\'animal est brûlé hors du camp.' },
         { id: 'acham', fr: 'Acham, offrande de délit', he: 'אָשָׁם', key: 'אשם', holiness: 'suprême', ref: 'Lévitique 5:14-26 ; 7:1-7',
           summary: 'Offerte pour un délit (détournement de biens sacrés, vol, faute dont on doute). Un bélier, ou un agneau pour le nazir et le métsora. Son sang est jeté autour de l\'autel ; les cohanim mangent la viande.' },
         { id: 'chelamim', fr: 'Chelamim, offrandes de paix', he: 'שְׁלָמִים', key: 'שלמימ', holiness: 'moindre', ref: 'Lévitique 3 ; 7:11-34',
@@ -53,13 +53,13 @@
         return { id: id, type: type, part: part, situation: situation, scope: scope, species: species, animal: animal, sex: sex, duty: duty, ref: ref };
     };
     var ROWS = [
-        // 'Hatat « intérieure » : le sang entre dans le Sanctuaire.
+        // 'Hatat « intérieure » : le sang entre dans le Sanctuaire.
         R('h-kippour-public', 'hatat', 'intérieure', 'Office public de Kippour', 'collectif', ['caprin'], 'Bouc', 'M', 'obligatoire', 'Lévitique 16:5, 9, 15'),
         R('h-cohen-gadol', 'hatat', 'intérieure', 'Le cohen gadol à Kippour', 'individuel', ['bovin'], 'Taureau', 'M', 'obligatoire', 'Lévitique 16:3, 11'),
         R('h-question', 'hatat', 'intérieure', 'Question dissimulée à l\'assemblée (erreur du grand tribunal)', 'collectif', ['bovin'], 'Taureau', 'M', 'obligatoire', 'Lévitique 4:13-21'),
         R('h-idolatrie-collective', 'hatat', 'intérieure', 'Culte idolâtre collectif (par erreur)', 'collectif', ['caprin'], 'Bouc', 'M', 'obligatoire', 'Nombres 15:24'),
         R('h-cohen-oint', 'hatat', 'intérieure', 'Taureau du cohen oint (grand prêtre fautif)', 'individuel', ['bovin'], 'Taureau', 'M', 'obligatoire', 'Lévitique 4:3-12'),
-        // 'Hatat « extérieure » : le sang reste dans la cour.
+        // 'Hatat « extérieure » : le sang reste dans la cour.
         R('h-moussaf', 'hatat', 'extérieure', 'Moussaf de Roch \'Hodech, des trois fêtes, de Roch Hachana et de Kippour', 'collectif', ['caprin'], 'Bouc', 'M', 'obligatoire', 'Nombres 28:15 ; 28:22 ; 28:30 ; 29:5 ; 29:11'),
         R('h-deux-pains', 'hatat', 'extérieure', 'Joint aux deux pains de Chavouot', 'collectif', ['caprin'], 'Bouc', 'M', 'obligatoire', 'Lévitique 23:19'),
         R('h-individuelle', 'hatat', 'extérieure', 'Faute individuelle (\'hatat variable)', 'individuel', ['caprin', 'ovin'], 'Chevrette ou agnelle', 'F', 'obligatoire', 'Lévitique 4:27-35'),
@@ -114,7 +114,7 @@
         D('souccot-7', 'Souccot, 7e jour', 7, 2, 14, 1, 'Nombres 29:32-34'),
         D('chemini-atseret', 'Chemini Atséret', 1, 1, 7, 1, 'Nombres 29:35-38')
     ];
-    // Ce qui accompagne chaque ola ou chelamim, les « nessakhim » (Nombres 15:4-12 ; 28:12-14) : la farine en issaron (un dixième d'épha), l'huile et le vin
+    // Ce qui accompagne chaque ola ou chelamim, les « nessakhim » (Nombres 15:4-12 ; 28:12-14) : la farine en issaron (un dixième d'épha), l'huile et le vin
     // en log (un douzième de hin : 12 log font 1 hin). Le bouc de 'hatat n'a pas d'accompagnement. Les deux dernières lignes sont celles du métsora
     // (son agnelle de 'hatat et son agneau d'acham reçoivent aussi leur minha, Lévitique 14:10, 21).
     var ACCOMPANIMENTS = [
@@ -267,16 +267,16 @@
     ];
     var SPECIES_REF = 'Deutéronome 8:8';
     var BIKKURIM_STEPS = [
-        { fr: 'Dans le champ', text: 'Quand un agriculteur voit mûrir un premier fruit de l\'une des sept espèces, il lui noue un ruban et déclare : « Voici les prémices ! »', ref: 'Michna Bikkourim 3:1' },
+        { fr: 'Dans le champ', text: 'Quand un agriculteur voit mûrir un premier fruit de l\'une des sept espèces, il lui noue un ruban et déclare : « Voici les prémices ! »', ref: 'Michna Bikkourim 3:1' },
         { fr: 'La cueillette', text: 'Une fois mûrs, les fruits sont cueillis et déposés dans des corbeilles : d\'or ou d\'argent pour les riches, en osier pour les pauvres.', ref: 'Michna Bikkourim 3:8' },
-        { fr: 'Le rassemblement', text: 'Les habitants de plusieurs villes se retrouvent dans la ville principale de leur « maamad » et y passent la nuit sur la place. Le matin, on annonce : « Levons-nous et montons à Sion, vers l\'Éternel, notre Dieu ! »', ref: 'Michna Bikkourim 3:2 ; Jérémie 31:5' },
+        { fr: 'Le rassemblement', text: 'Les habitants de plusieurs villes se retrouvent dans la ville principale de leur « maamad » et y passent la nuit sur la place. Le matin, on annonce : « Levons-nous et montons à Sion, vers l\'Éternel, notre Dieu ! »', ref: 'Michna Bikkourim 3:2 ; Jérémie 31:5' },
         { fr: 'La procession', text: 'Les pèlerins avancent en cortège, avec leurs prémices. Un bœuf aux cornes recouvertes d\'or et à la tête couronnée de feuilles d\'olivier ouvre la marche, devant les joueurs de flûte.', ref: 'Michna Bikkourim 3:3' },
         { fr: 'Le chemin', text: 'En route vers Jérusalem, les pèlerins déclament des versets sacrés et chantent des psaumes.', ref: 'Michna Bikkourim 3:3' },
         { fr: 'Aux abords de la ville', text: 'Les anciens sortent à leur rencontre et, sur le chemin du parvis du Temple, les artisans de Jérusalem se lèvent et les saluent.', ref: 'Michna Bikkourim 3:3' },
-        { fr: 'Sur le mont du Temple', text: 'Chacun porte sa corbeille sur l\'épaule et se dirige vers le parvis. À leur arrivée, les lévites chantent : « Je T\'exalterai, Seigneur, car Tu m\'as relevé… »', ref: 'Michna Bikkourim 3:4 ; Psaumes 30:2' },
-        { fr: 'Devant le cohen', text: 'Le propriétaire se présente au cohen et déclare : « Je déclare aujourd\'hui à l\'Éternel ton Dieu que je suis venu dans le pays que l\'Éternel avait juré à nos ancêtres de nous donner. »', ref: 'Deutéronome 26:3' },
+        { fr: 'Sur le mont du Temple', text: 'Chacun porte sa corbeille sur l\'épaule et se dirige vers le parvis. À leur arrivée, les lévites chantent : « Je T\'exalterai, Seigneur, car Tu m\'as relevé… »', ref: 'Michna Bikkourim 3:4 ; Psaumes 30:2' },
+        { fr: 'Devant le cohen', text: 'Le propriétaire se présente au cohen et déclare : « Je déclare aujourd\'hui à l\'Éternel ton Dieu que je suis venu dans le pays que l\'Éternel avait juré à nos ancêtres de nous donner. »', ref: 'Deutéronome 26:3' },
         { fr: 'Le balancement', text: 'Le pèlerin retire la corbeille de son épaule et la tient par ses bords ; le cohen glisse ses mains dessous, et ensemble ils la soulèvent et la balancent, vers le haut, vers le bas et aux quatre points cardinaux, puis la posent devant l\'autel, à l\'angle sud-est.', ref: 'Michna Bikkourim 3:6' },
-        { fr: 'La déclaration', text: 'Le pèlerin reprend la corbeille et récite le passage « Un Araméen a voulu anéantir mon ancêtre… », jusqu\'à « …et maintenant, voici que j\'apporte les prémices des fruits de la terre que Tu m\'as donnée ». Il la dépose à l\'angle de l\'autel, se prosterne, puis s\'en va.', ref: 'Deutéronome 26:5-10 ; Michna Bikkourim 3:6' }
+        { fr: 'La déclaration', text: 'Le pèlerin reprend la corbeille et récite le passage « Un Araméen a voulu anéantir mon ancêtre… », jusqu\'à « …et maintenant, voici que j\'apporte les prémices des fruits de la terre que Tu m\'as donnée ». Il la dépose à l\'angle de l\'autel, se prosterne, puis s\'en va.', ref: 'Deutéronome 26:5-10 ; Michna Bikkourim 3:6' }
     ];
 
     return {

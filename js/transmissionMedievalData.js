@@ -1,8 +1,8 @@
 // =========================================================================
 // === LA CHAÎNE DE TRANSMISSION — DES SAVORAÏM À NOS JOURS (données) ===
 // =========================================================================
-// Les maîtres venus après la Guémara : savoraïm et guéonim (grp « gueonim »), richonim (« richonim »), 'aharonim (« aharonim »), chacun avec ses dates, son lieu
-// et ses œuvres. Consommé par js/transmissionCore.js (la chaîne) et par js/libraryCore.js (la « Bibliothèque juive »). Pur, sans DOM.
+// Les maîtres venus après la Guémara : savoraïm et guéonim (grp « gueonim »), richonim (« richonim »), 'aharonim (« aharonim »), chacun avec ses dates, son lieu
+// et ses œuvres. Consommé par js/transmissionCore.js (la chaîne) et par js/libraryCore.js (la « Bibliothèque juive »). Pur, sans DOM.
 //
 // Une personne : { id, fr, he, grp, row (rang de transmission), born, died (année de l'ère commune ; `approx` vrai si une date au moins est approximative ;
 //   null si inconnue), place, works : [[titre français, titre hébreu ou ''], …], note (texte libre, ou '') , group (vrai pour un ensemble) }.
@@ -32,7 +32,7 @@
     p('gueonim', 'Les Guéonim', 'הגאונים', 'gueonim', 25, 589, 1038, false, 'Soura et Pumbedita (Babylonie)', [['Réponses (Techouvot HaGuéonim)', 'תשובות הגאונים']], 'Les chefs des deux grandes académies de Babylonie, qui font autorité pour tout le monde juif jusqu’en 1038.', true);
     p('ahai_gaon', 'Rav Ahaï Gaon de Chabha', 'רב אחאי גאון', 'gueonim', 26, 680, 752, true, 'Chabha (Babylonie)', [['Chéiltot', 'שאלתות']], 'Auteur de la plus ancienne œuvre halakhique connue des Guéonim, organisée selon les sections de la Torah.');
     p('amram_gaon', 'Rav Amram Gaon', 'רב עמרם גאון', 'gueonim', 26, null, 875, true, 'Soura', [['Séder Rav Amram (premier livre de prières complet)', 'סדר רב עמרם גאון']], 'Son livre de prières est l’ancêtre de tous les sidourim.');
-    p('saadia_gaon', 'Rav Saadia Gaon', 'רב סעדיה גאון', 'gueonim', 26, 882, 942, false, 'Fayoum (Égypte), puis Soura', [['Emounot VéDéot (philosophie)', 'אמונות ודעות'], ['Tafsir (traduction arabe de la Torah)', 'תפסיר'], ['Sidour de Rav Saadia', 'סדור רס״ג']], 'Il a nommé Rav Saadia « Gaon » de Soura en 928.');
+    p('saadia_gaon', 'Rav Saadia Gaon', 'רב סעדיה גאון', 'gueonim', 26, 882, 942, false, 'Fayoum (Égypte), puis Soura', [['Emounot VéDéot (philosophie)', 'אמונות ודעות'], ['Tafsir (traduction arabe de la Torah)', 'תפסיר'], ['Sidour de Rav Saadia', 'סדור רס״ג']], 'Il a nommé Rav Saadia « Gaon » de Soura en 928.');
     p('chmouel_hofni', 'Rav Chmouel ben Hofni Gaon', 'רב שמואל בן חפני גאון', 'gueonim', 26, null, 1013, true, 'Soura', [['Commentaires en arabe sur la Torah', ''], ['Introduction au Talmud', '']]);
     p('sherira_gaon', 'Rav Chérira Gaon', 'רב שרירא גאון', 'gueonim', 26, 906, 1006, true, 'Poumbedita', [['Iguéret Rav Chérira Gaon (histoire de la transmission)', 'אגרת רב שרירא גאון']], 'Sa célèbre lettre raconte comment la Michna et le Talmud ont été transmis.');
     p('hai_gaon', 'Rav Haï Gaon', 'רב האי גאון', 'gueonim', 27, 939, 1038, false, 'Poumbedita', [['Réponses', 'תשובות'], ['Michpetei Chevouot', 'משפטי שבועות'], ['Hamékhaker', 'המקח והממכר']], 'Le dernier des grands Guéonim ; avec lui se ferme l’époque des Guéonim (1038).');
@@ -67,7 +67,7 @@
 
     // --- Richonim : France et Allemagne (Rachi, les Tossafistes) ---------------------------------------
     p('yehouda_leontin', 'Rabbi Yéhouda ben Méïr HaCohen (Léontin)', 'רבי יהודה בן מאיר הכהן (לאונטין)', 'richonim', 26, null, 1000, true, 'Mayence', [], 'Maître principal de Rabbénou Guershom à Mayence.');
-    p('guershom', 'Rabbénou Guershom Méor HaGola', 'רבנו גרשום מאור הגולה', 'richonim', 27, 960, 1040, true, 'Mayence', [['Commentaires sur le Talmud', ''], ['Takanot : interdiction de la polygamie et de lire le courrier d’autrui', 'תקנות רבנו גרשום']], 'La « lumière de l’exil » : il est à l’origine de l’école ashkénaze.');
+    p('guershom', 'Rabbénou Guershom Méor HaGola', 'רבנו גרשום מאור הגולה', 'richonim', 27, 960, 1040, true, 'Mayence', [['Commentaires sur le Talmud', ''], ['Takanot : interdiction de la polygamie et de lire le courrier d’autrui', 'תקנות רבנו גרשום']], 'La « lumière de l’exil » : il est à l’origine de l’école ashkénaze.');
     p('yaakov_yakar', 'Rabbi Yaakov ben Yakar', 'רבי יעקב בן יקר', 'richonim', 28, 990, 1064, true, 'Mayence', [], 'Maître de Rachi à Mayence.');
     p('yitzhak_yehouda', 'Rabbi Yitzhak ben Yéhouda', 'רבי יצחק בן יהודה', 'richonim', 28, 990, 1070, true, 'Mayence', [], 'Maître de Rachi à Mayence.');
     p('yitzhak_halevi', 'Rabbi Yitzhak HaLévi', 'רבי יצחק הלוי', 'richonim', 28, 990, 1070, true, 'Worms', [], 'Maître de Rachi à Worms.');
@@ -83,7 +83,7 @@
     p('maharam_rothenburg', 'Rabbi Meïr de Rothenbourg (le Maharam)', 'רבי מאיר מרוטנבורג (המהר״ם)', 'richonim', 35, 1215, 1293, false, 'Rothenbourg', [['Responsa (des milliers)', 'שו״ת מהר״ם מרוטנבורג'], ['Tossafot de Rothenbourg', '']], 'Mort en prison (Ensisheim) ; son corps ne fut racheté que 14 ans plus tard.');
     p('mordekhai', 'Rabbi Mordekhaï ben Hillel', 'רבי מרדכי בן הלל', 'richonim', 36, 1240, 1298, true, 'Nuremberg', [['Le Mordekhaï (commentaire halakhique sur le Talmud)', 'ספר מרדכי']]);
     p('rosh', 'Rabbénou Acher ben Yehiel (le Rosh)', 'רבנו אשר בן יחיאל (הרא״ש)', 'richonim', 36, 1250, 1327, true, 'Rothenbourg, puis Tolède', [['Piskei HaRosh (le Talmud mis en lois)', 'פסקי הרא״ש'], ['Réponses', 'שו״ת הרא״ש']], 'Il fuit l’Allemagne vers l’Espagne et devient rabbin de Tolède.');
-    p('yaakov_acher', 'Rabbi Yaakov ben Acher (Baal HaTourim)', 'רבי יעקב בן אשר (בעל הטורים)', 'richonim', 37, 1269, 1343, true, 'Tolède', [['Arbaa Tourim (« les quatre rangées »)', 'ארבעה טורים'], ['Commentaire sur la Torah (Baal HaTourim)', 'פירוש הטורים']], 'Les quatre parties de son Tour ont donné leur plan au Choulhan Aroukh.');
+    p('yaakov_acher', 'Rabbi Yaakov ben Acher (Baal HaTourim)', 'רבי יעקב בן אשר (בעל הטורים)', 'richonim', 37, 1269, 1343, true, 'Tolède', [['Arbaa Tourim (« les quatre rangées »)', 'ארבעה טורים'], ['Commentaire sur la Torah (Baal HaTourim)', 'פירוש הטורים']], 'Les quatre parties de son Tour ont donné leur plan au Choulhan Aroukh.');
     e('gueonim', 'guershom', 'maitre', 'Pas de continuité personnelle : la transmission de Babylonie vers l’Ashkenaz est diffuse (réponses, voyageurs) ; son maître principal est Rabbi Yéhouda ben Méïr Léontin', true);
     e('yehouda_leontin', 'guershom', 'maitre', 'Notices usuelles : son maître principal à Mayence');
     e('guershom', 'yaakov_yakar', 'maitre', 'Notices usuelles');
@@ -143,7 +143,7 @@
     p('chakhna', 'Rabbi Chalom Chakhna de Lublin', 'רבי שלום שכנא מלובלין', 'aharonim', 39, 1510, 1558, true, 'Lublin', [['Enseignement', '']], 'Maître de la yéchiva de Lublin.');
     p('rema', 'Rabbi Moché Isserlès (le Rema)', 'רבי משה איסרלס (הרמ״א)', 'aharonim', 40, 1530, 1572, false, 'Cracovie', [['HaMapa (gloses ashkénazes sur le Choulhan Aroukh)', 'המפה'], ['Darkhei Moché', 'דרכי משה'], ['Torat HaOla', 'תורת העולה']], 'Avec la Mapa, le Choulhan Aroukh devient le code des Ashkénazes comme des Séfarades.');
     p('maharshal', 'Rabbi Chlomo Louria (le Maharchal)', 'רבי שלמה לוריא (מהרש״ל)', 'aharonim', 40, 1510, 1573, true, 'Lublin', [['Yam chel Chlomo', 'ים של שלמה'], ['Hokhmat Chlomo', 'חכמת שלמה']]);
-    p('maharal', 'Rabbi Yéhouda Loew (le Maharal de Prague)', 'רבי יהודה לווא (המהר״ל מפראג)', 'aharonim', 41, 1520, 1609, true, 'Prague', [['Guévourot HaChem', 'גבורות ה׳'], ['Netivot Olam', 'נתיבות עולם'], ['Tiféret Israël', 'תפארת ישראל'], ['Gour Aryé', 'גור אריה']], 'Pas de maître principal connu : on le dit « autodidacte ».');
+    p('maharal', 'Rabbi Yéhouda Loew (le Maharal de Prague)', 'רבי יהודה לווא (המהר״ל מפראג)', 'aharonim', 41, 1520, 1609, true, 'Prague', [['Guévourot HaChem', 'גבורות ה׳'], ['Netivot Olam', 'נתיבות עולם'], ['Tiféret Israël', 'תפארת ישראל'], ['Gour Aryé', 'גור אריה']], 'Pas de maître principal connu : on le dit « autodidacte ».');
     p('tosafot_yomtov', 'Rabbi Yom Tov Lipman Heller', 'רבי יום טוב ליפמן העלער', 'aharonim', 42, 1578, 1654, false, 'Prague, Cracovie', [['Tossafot Yom Tov (commentaire sur la Michna)', 'תוספות יום טוב']]);
     p('shelah', 'Rabbi Yéchaya Horowitz (le Chelah HaKadoch)', 'רבי ישעיה הורוויץ (השל״ה הקדוש)', 'aharonim', 42, 1565, 1630, true, 'Prague, Francfort, Jérusalem', [['Chné Loukhot HaBrit', 'שני לוחות הברית']]);
     p('bach', 'Rabbi Yoël Sirkès (le Bah)', 'רבי יואל סירקיס (הב״ח)', 'aharonim', 42, 1561, 1640, true, 'Cracovie', [['Bayit Hadach (sur le Tour)', 'בית חדש']]);
@@ -180,7 +180,7 @@
     p('ketav_sofer', 'Rabbi Avraham Chmouel Binyamin Sofer (le Ketav Sofer)', 'רבי אברהם שמואל בנימין סופר (כתב סופר)', 'aharonim', 46, 1815, 1871, false, 'Presbourg, Cracovie', [['Responsa Ketav Sofer', 'שו״ת כתב סופר']]);
     p('akiva_eger', 'Rabbi Akiva Eger', 'רבי עקיבא איגר', 'aharonim', 44, 1761, 1837, false, 'Posen', [['Guilyon HaChas', 'גליון הש״ס'], ['Responsa', 'שו״ת רבי עקיבא איגר']]);
     p('ettlinger', 'Rabbi Yaakov Ettlinger (Aroukh LaNer)', 'רבי יעקב עטלינגר (ערוך לנר)', 'aharonim', 45, 1798, 1871, false, 'Altona', [['Aroukh LaNer', 'ערוך לנר'], ['Binyan Tsion', 'בנין ציון']]);
-    p('hirsch', 'Rabbi Chimchon Raphaël Hirsch', 'רבי שמשון רפאל הירש', 'aharonim', 46, 1808, 1888, false, 'Hambourg, Francfort', [['Dix-neuf lettres (Igrot Tsafon)', 'אגרות צפון'], ['Horev', 'חורב'], ['Commentaire sur la Torah', 'פירוש הירש על התורה']], 'Fondateur de la néo-orthodoxie allemande : « Torah im Derekh Erets ».');
+    p('hirsch', 'Rabbi Chimchon Raphaël Hirsch', 'רבי שמשון רפאל הירש', 'aharonim', 46, 1808, 1888, false, 'Hambourg, Francfort', [['Dix-neuf lettres (Igrot Tsafon)', 'אגרות צפון'], ['Horev', 'חורב'], ['Commentaire sur la Torah', 'פירוש הירש על התורה']], 'Fondateur de la néo-orthodoxie allemande : « Torah im Derekh Erets ».');
     p('epstein', 'Rabbi Yehiel Mikhel Epstein', 'רבי יחיאל מיכל אפשטיין', 'aharonim', 46, 1829, 1908, false, 'Novogrudok', [['Aroukh HaChoulhan', 'ערוך השולחן']], 'Un code qui reprend le plan du Choulhan Aroukh, avec les raisons.');
     p('chafetz_haim', 'Rabbi Israël Méïr Kagan (le Hafets Haïm)', 'רבי ישראל מאיר הכהן (החפץ חיים)', 'aharonim', 49, 1838, 1933, false, 'Radin', [['Hafets Haïm (lois de la médisance)', 'חפץ חיים'], ['Michna Beroura', 'משנה ברורה']], 'La Michna Beroura, commentaire de l’Orah Haïm, est la référence de la pratique quotidienne.');
     p('ben_ish_hai', 'Rabbi Yossef Haïm de Bagdad (Ben Ich Haï)', 'רבי יוסף חיים (בן איש חי)', 'aharonim', 49, 1835, 1909, false, 'Bagdad', [['Ben Ich Haï', 'בן איש חי'], ['Rav Péalim', 'רב פעלים']], 'La grande figure des Juifs d’Irak.');

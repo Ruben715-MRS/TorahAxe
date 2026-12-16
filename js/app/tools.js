@@ -1,7 +1,7 @@
 // =========================================================================
 // === LA BOÎTE À OUTILS DE TORAHAXE (écrans) ===
 // =========================================================================
-// Équivalent, réduit aux 21 outils migrés depuis HistoriAxe (groupe Atelier « Bible et tradition »),
+// Équivalent, réduit aux 21 outils migrés depuis HistoriAxe (groupe Atelier « Bible et tradition »),
 // du js/app/tools.js d'HistoriAxe. Même convention : openTool(id, from) ouvre l'écran et appelle son
 // init ; toolBack(id) revient à l'écran indiqué par `from` (toujours 'screen-main' dans TorahAxe,
 // qui n'a pas d'Atelier séparé de l'accueil).
@@ -28,7 +28,7 @@ function toolClear(node) {
 
 // --- Les suggestions pendant la frappe (dictionnaires hébreu et araméen) -------------------------------------------------------------------
 // Remplit `box` : une ligne par élément de `items` ([{ main, sub, he, onPick }] : le sens en gras, la transcription et la catégorie dessous, le mot en hébreu
-// ou en araméen à droite), puis `allLabel` (« Voir les N mots en fiches ») qui appelle `onAll`. Sans élément : le texte `none`. Un appui garde le focus dans
+// ou en araméen à droite), puis `allLabel` (« Voir les N mots en fiches ») qui appelle `onAll`. Sans élément : le texte `none`. Un appui garde le focus dans
 // la saisie (sinon le clavier se fermerait et la liste bougerait avant le clic) ; c'est le clic, géré par l'appelant, qui ferme le clavier.
 function toolSuggestFill(box, opts) {
     toolClear(box);
@@ -72,7 +72,7 @@ function toolSuggestFill(box, opts) {
 }
 
 // --- Les onglets d'un écran ----------------------------------------------------------------------------
-// Un seul habillage pour tous les écrans : la bande segmentée de « Classer par » (Auteurs et œuvres), qui occupe
+// Un seul habillage pour tous les écrans : la bande segmentée de « Classer par » (Auteurs et œuvres), qui occupe
 // toujours toute la largeur. 2 à 4 onglets tiennent sur une rangée (l'icône au-dessus du nom), 5 se rangent
 // en 3 + 2 et 6 en 3 + 3, sans trou à droite. Au-delà de TOOL_TABS_MAX, la bande céderait la place à un mur
 // de boutons : on passe au menu déroulant, comme pour les listes des Commandements.
@@ -119,7 +119,7 @@ function toolTabs(box, items, activeId, onPick) {
         label.className = 'tool-tab-label';
         label.textContent = item.label;
         btn.appendChild(label);
-        // Sous le nom, en petit : le nom en lettres hébraïques (`he`) ou un effectif (`sub`, ex. « 1437 cartes »).
+        // Sous le nom, en petit : le nom en lettres hébraïques (`he`) ou un effectif (`sub`, ex. « 1437 cartes »).
         if (item.he || item.sub) {
             btn.classList.add('has-sub');
             const sub = document.createElement('span');

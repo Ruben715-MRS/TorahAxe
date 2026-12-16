@@ -12,7 +12,7 @@ const CHEM_MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'jui
 const CHEM_KEY = 'torahaxe_chemirat_v1';
 let chemPlan = null;
 let chemPlanPromise = null;
-const chemFiles = {};   // « he/lh1 » → promesse du fichier
+const chemFiles = {};   // « he/lh1 » → promesse du fichier
 const chemState = { fixed: null, cycle: null, day: null, token: 0 };
 
 function chemFetch(rel) {
@@ -52,7 +52,7 @@ function chemSavePrefs(patch) {
 }
 function chemPrefCycle() { return chemPrefs().cycle || null; }
 function chemSavePrefCycle(cycle) { chemSavePrefs({ cycle: cycle }); }
-// Ce qu'on lit : « fr » (la traduction), « he » (le texte hébreu) ou « both » (les deux, la traduction d'abord).
+// Ce qu'on lit : « fr » (la traduction), « he » (le texte hébreu) ou « both » (les deux, la traduction d'abord).
 function chemPrefLang() { const l = chemPrefs().lang; return l === 'he' || l === 'both' ? l : 'fr'; }
 
 // Le jour d'aujourd'hui pour la carte de l'accueil : { position, day, total } ou null (plan pas encore chargé, hors cycle, ou jour pas encore traduit).
@@ -66,7 +66,7 @@ function chemTodayLesson(fixed) {
     return day && day.traduit ? { position: pos, day: day, total: chemPlan.length } : null;
 }
 
-// « Jour 88 sur 144 » : la légende de la carte d'Étude. Vide tant que le plan n'est pas chargé, ou hors cycle.
+// « Jour 88 sur 144 » : la légende de la carte d'Étude. Vide tant que le plan n'est pas chargé, ou hors cycle.
 function chemTodayLabel() {
     const home = typeof homeDay === 'function' ? homeDay() : null;
     const lesson = home ? chemTodayLesson(home.fixed) : null;
@@ -108,7 +108,7 @@ function chemEl(tag, cls, text) {
 
 function chemRender() {
     const active = ChemiratCore.positions(chemState.fixed, chemPlan, chemCalendar());
-    // Hors cycle : pas de loi « du jour », mais la lecture reste libre (on ouvre sur la dernière loi) et on annonce le prochain départ.
+    // Hors cycle : pas de loi « du jour », mais la lecture reste libre (on ouvre sur la dernière loi) et on annonce le prochain départ.
     const next = active.length ? null : ChemiratCore.upcoming(chemState.fixed, chemPlan, chemCalendar());
     if (!active.length && !next) { chemMessage(t('chemirat.rest')); return; }
     const pos = active.length ? ChemiratCore.pick(active, chemState.cycle || chemPrefCycle()) : { cycle: null, day: 0, next: next };
@@ -217,7 +217,7 @@ function chemDraw(active, pos, today, n, day, he, fr) {
     }
     body.appendChild(card);
 
-    // « Lu » : le suivi d'étude (Réglages), seulement s'il est activé et pour la loi d'aujourd'hui.
+    // « Lu » : le suivi d'étude (Réglages), seulement s'il est activé et pour la loi d'aujourd'hui.
     if (n === today && typeof studyOn === 'function' && studyOn() && typeof studyStore === 'function') {
         const done = StudyCore.isDone(studyStore(), 'chemirat', chemState.fixed);
         const mark = chemEl('button', 'btn-secondary chem-read' + (done ? ' is-done' : ''), done ? t('chemirat.read_done') : t('chemirat.read_todo'));

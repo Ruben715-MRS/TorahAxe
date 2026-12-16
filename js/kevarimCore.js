@@ -68,7 +68,7 @@
         return mine.filter(function (e) { return e.place; })[0] || mine[0] || null;
     }
 
-    // « 20 Tévet » ; '' quand l'entrée n'a pas de hilloula.
+    // « 20 Tévet » ; '' quand l'entrée n'a pas de hilloula.
     function hilloulaLabel(entry) {
         var h = entry && entry.hilloula;
         if (!h) return '';
@@ -94,7 +94,7 @@
     var CAL = typeof CalendarYearCore !== 'undefined' ? CalendarYearCore : (typeof require === 'function' ? require('./calendarYearCore.js') : null);
     var MONTHS_FR = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 
-    // La date du décès en calendrier civil, suivie de l'année juive entre parenthèses : « 24 octobre 1953 (5714) ».
+    // La date du décès en calendrier civil, suivie de l'année juive entre parenthèses : « 24 octobre 1953 (5714) ».
     // Le jour de la hilloula est le jour du décès ; l'année juive est celle dont la date tombe dans l'année civile donnée.
     // Null quand il manque le jour, le mois ou l'année civile.
     function civilDeathDate(e) {
@@ -154,7 +154,7 @@
     }
 
     // L'année du décès, en année grégorienne (négative : avant notre ère), ou null quand le tableur ne permet pas de la dater.
-    // Approximative quand la date est un siècle ou « ~ » : on prend le milieu du siècle, ou la date donnée.
+    // Approximative quand la date est un siècle ou « ~ » : on prend le milieu du siècle, ou la date donnée.
     function deathYear(e) {
         if (e.hilloula && e.hilloula.gregYear) return e.hilloula.gregYear;
         var txt = String(e.dateText || ''), m;
@@ -264,8 +264,8 @@
     function precisionLabel(place) { return place && PRECISIONS[place.precision] ? PRECISIONS[place.precision] : ''; }
 
     // --- Les noms sur la carte ---------------------------------------------------------------------------------------
-    // Le nom court d'un lieu, pour l'étiquette posée à côté de son point : « Ma'arat HaMakhpéla, Hébron » → « Hébron »,
-    // « Kovno (Kaunas, Lituanie) » → « Kovno », « Hnativka (Ignatovka), près de Kiev (Ukraine) » → « Hnativka ».
+    // Le nom court d'un lieu, pour l'étiquette posée à côté de son point : « Ma'arat HaMakhpéla, Hébron » → « Hébron »,
+    // « Kovno (Kaunas, Lituanie) » → « Kovno », « Hnativka (Ignatovka), près de Kiev (Ukraine) » → « Hnativka ».
     function placeLabel(name) {
         var s = String(name || '').replace(/\s*\([^)]*\)/g, '').trim();
         var parts = s.split(/\s*,\s*/).filter(Boolean);

@@ -2,7 +2,7 @@
 // === LES SIYOUMIM : LE REGISTRE ET L'ÉCRAN DU DIPLÔME ===
 // =========================================================================
 // Les règles sont dans js/siyoumCore.js (pur, testé). Ici : le registre (localStorage `torahaxe_siyoumim_v1`, compris dans la sauvegarde complète des
-// Réglages), l'inscription d'un siyoum quand la dernière part d'un plan est marquée « étudié » (js/app/plans.js), et l'écran du diplôme : le diplôme
+// Réglages), l'inscription d'un siyoum quand la dernière part d'un plan est marquée « étudié » (js/app/plans.js), et l'écran du diplôme : le diplôme
 // lui-même, le prénom (facultatif, sur l'appareil seulement), le Hadran pour un traité de Michna ou de Talmud, le Kaddich du siyoum pour un traité
 // de Guémara et le déroulement d'un siyoum (js/siyoumData.js), et l'image à partager, dessinée sur l'appareil. Tout ce qui vient des données passe par textContent.
 
@@ -58,26 +58,26 @@ function siyoumBackfill() {
     return todo.reduce((chain, plan) => chain.then(added => siyoumRecord(plan, fixed).then(e => added || !!e)), Promise.resolve(false));
 }
 
-// L'écran visible (pour y revenir) : le premier « body > div » affiché dont l'identifiant commence par screen-.
+// L'écran visible (pour y revenir) : le premier « body > div » affiché dont l'identifiant commence par screen-.
 function siyoumVisibleScreen() {
     const el = Array.from(document.querySelectorAll('body > div[id^="screen-"]')).find(d => !d.classList.contains('hidden'));
     return el ? el.id : 'screen-main';
 }
 
 // --- Les dates et les mots ----------------------------------------------------------------------------------------------------------------------------
-// « 18 Elloul 5786 » ; `withYear` faux : « 18 Elloul ».
+// « 18 Elloul 5786 » ; `withYear` faux : « 18 Elloul ».
 function siyoumHebrewDate(fixed, withYear) {
     const h = HebrewCalendarCore.hebrewFromFixed(fixed);
     const month = t('tools.hcal_month_' + HebrewCalendarCore.monthLabelId(h.year, h.month));
     return h.day + (h.day === 1 ? 'er' : '') + ' ' + month + (withYear === false ? '' : ' ' + h.year);
 }
-// « du 9 Nissan au 18 Elloul 5786 » (l'année du début seulement si elle diffère).
+// « du 9 Nissan au 18 Elloul 5786 » (l'année du début seulement si elle diffère).
 function siyoumSpan(entry) {
     const a = HebrewCalendarCore.hebrewFromFixed(entry.start), b = HebrewCalendarCore.hebrewFromFixed(entry.done);
     if (entry.start === entry.done) return t('siyoum.span_one', { date: siyoumHebrewDate(entry.done) });
     return t('siyoum.span', { from: siyoumHebrewDate(entry.start, a.year !== b.year), to: siyoumHebrewDate(entry.done) });
 }
-// « 48 jours », « 6 mois », « 2 ans ».
+// « 48 jours », « 6 mois », « 2 ans ».
 function siyoumDuration(entry) {
     const d = SiyoumCore.days(entry);
     if (d <= 45) return t(d === 1 ? 'siyoum.days_one' : 'siyoum.days_many', { n: d });
@@ -86,7 +86,7 @@ function siyoumDuration(entry) {
     return t('siyoum.years_many', { n: Math.round(d / 365.25) });
 }
 function siyoumKind(entry) { return t('siyoum.kind_' + entry.src.kind); }
-// Le nom hébreu du diplôme : « מסכת ברכות » pour un traité, le nom du livre sinon.
+// Le nom hébreu du diplôme : « מסכת ברכות » pour un traité, le nom du livre sinon.
 function siyoumHebrewTitle(entry) {
     if (!entry.he) return '';
     return entry.src.kind === 'michna' || entry.src.kind === 'talmud' ? 'מסכת ' + entry.he : entry.he;
@@ -95,7 +95,7 @@ function siyoumUnits(entry) {
     return entry.unit && typeof plansUnits === 'function' ? plansUnits(entry.unit, entry.total) : '';
 }
 
-// La ligne d'une liste (Ma progression) : « Michna · 18 Elloul 5786 · 6 mois ».
+// La ligne d'une liste (Ma progression) : « Michna · 18 Elloul 5786 · 6 mois ».
 function siyoumListSub(entry) {
     return [siyoumKind(entry), siyoumHebrewDate(entry.done), siyoumDuration(entry)].join(' · ');
 }
@@ -141,7 +141,7 @@ function syHebrew(tag, className, text) {
     return el;
 }
 
-// La médaille dessinée (SVG), commune au diplôme et à « Ma progression » : `tier` = 'or', 'argent', 'bronze' ou null (à gagner).
+// La médaille dessinée (SVG), commune au diplôme et à « Ma progression » : `tier` = 'or', 'argent', 'bronze' ou null (à gagner).
 function siyoumMedalSvg(tier, size, check) {
     const NS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(NS, 'svg');
@@ -263,12 +263,12 @@ function siyoumRender() {
 }
 
 // --- Les textes récités, présentés comme dans le Siddour ------------------------------------------------------------------------------------------
-// Un bloc gris avec son étiquette (« Avec minyan · Kaddich Déit'hadata ») ; dedans, une phrase par ligne, l'hébreu dans la police du Siddour, le
+// Un bloc gris avec son étiquette (« Avec minyan · Kaddich Déit'hadata ») ; dedans, une phrase par ligne, l'hébreu dans la police du Siddour, le
 // premier mot de chaque partie en gras, la réponse de l'assemblée en petit à la fin de la phrase, et la phonétique sous chaque phrase (masquable).
 const SIYOUM_TR_KEY = 'torahaxe_siyoum_phonetics_v1';
 function siyoumShowTr() { try { return localStorage.getItem(SIYOUM_TR_KEY) !== 'off'; } catch (e) { return true; } }
 
-// La case « Phonétique » : elle s'applique à tous les blocs de l'écran.
+// La case « Phonétique » : elle s'applique à tous les blocs de l'écran.
 function siyoumTrToggle() {
     const label = syEl('label', 'sk-toggle');
     const box = document.createElement('input');
@@ -322,7 +322,7 @@ function siyoumLines(lines) {
     return box;
 }
 
-// « Le Kaddich du siyoum » : ce qu'il est, quand il se dit, puis ses quatre parties.
+// « Le Kaddich du siyoum » : ce qu'il est, quand il se dit, puis ses quatre parties.
 function siyoumKaddichBox() {
     const box = syEl('details', 'siyoum-hadran siyoum-kaddich');
     box.appendChild(syEl('summary', '', t('siyoum.kaddich_title')));
@@ -342,7 +342,7 @@ function siyoumKaddichBox() {
     return box;
 }
 
-// « Le déroulement du siyoum » : les quatre temps. Le Kaddich n'y figure que pour un traité de Guémara.
+// « Le déroulement du siyoum » : les quatre temps. Le Kaddich n'y figure que pour un traité de Guémara.
 function siyoumStepsBox(withKaddich) {
     const box = syEl('details', 'siyoum-hadran siyoum-steps');
     box.appendChild(syEl('summary', '', t('siyoum.steps_title')));

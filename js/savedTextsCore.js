@@ -6,10 +6,10 @@
 //  - les MARQUE-PAGES : l'endroit où l'on s'est arrêté, un seul par livre (par traité pour la Michna et le Talmud), pour reprendre la lecture au même verset.
 //
 // Seule la RÉFÉRENCE est gardée, jamais le texte : on relit le texte à l'affichage, une correction se répercute donc partout.
-// Une référence est une chaîne « livre:a:b », numérotée comme on la lit (à partir de 1) :
-//  - Tanakh : « genesis:41:54 » = livre, chapitre, verset ;
-//  - Michna : « berakhot:2:3 » = traité, chapitre, michna ;
-//  - Talmud : « berakhot:12:4 » = traité, amoud (le 1ᵉʳ de la liste = 1), passage dans l'amoud (le 1ᵉʳ = 1).
+// Une référence est une chaîne « livre:a:b », numérotée comme on la lit (à partir de 1) :
+//  - Tanakh : « genesis:41:54 » = livre, chapitre, verset ;
+//  - Michna : « berakhot:2:3 » = traité, chapitre, michna ;
+//  - Talmud : « berakhot:12:4 » = traité, amoud (le 1ᵉʳ de la liste = 1), passage dans l'amoud (le 1ᵉʳ = 1).
 // Un nouveau livre (Siddour…) s'ajoute en ajoutant son nom à SOURCES : rien d'autre à changer ici.
 //
 // Le fichier d'export est du JSON : { app: 'TorahAxe', kind: 'saved-texts', v: 1, items: [...], bookmarks: {...} }. L'import fusionne : il n'efface jamais ce qu'on a déjà.
@@ -30,7 +30,7 @@
 
     // --- Les références ----------------------------------------------------------------------------------------------------------------
 
-    // « livre:a:b » à partir de ses trois parties (a et b ≥ 1), ou null si l'une est invalide.
+    // « livre:a:b » à partir de ses trois parties (a et b ≥ 1), ou null si l'une est invalide.
     function makeRef(book, a, b) {
         if (typeof book !== 'string' || !/^[a-z0-9_-]+$/i.test(book) || !whole(a) || !whole(b)) return null;
         return book + ':' + a + ':' + b;
@@ -178,7 +178,7 @@
     }
 
     // Lit un fichier d'export et le FUSIONNE avec ce qu'on a déjà (jamais d'effacement) : un passage déjà présent garde sa note ; un marque-page n'est pris que s'il est plus récent.
-    // Rend { store, marks, added, skipped } ou { error } (« empty », « too-big », « not-json », « not-ours »).
+    // Rend { store, marks, added, skipped } ou { error } (« empty », « too-big », « not-json », « not-ours »).
     function importJson(text, store, marks) {
         if (typeof text !== 'string' || !text.trim()) return { error: 'empty' };
         if (text.length > MAX_FILE) return { error: 'too-big' };

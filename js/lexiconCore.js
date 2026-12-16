@@ -4,9 +4,9 @@
 // La recherche dans les deux sens, sur les entrées de js/lexiconData.js (voir js/app/lexicon.js pour l'écran).
 //  - En français : sans tenir compte des accents ni des majuscules ; un mot exact passe avant un début de mot, qui passe avant un mot dans une phrase.
 //  - En hébreu : sans voyelles ni signes de cantillation, les lettres finales comptant comme les lettres ordinaires. Les préfixes courants
-//    (ו « et », ה « le », ב « dans », ל « pour », כ « comme », מ « de », ש « que ») sont retirés si le mot tel quel ne donne rien : הַמֶּלֶךְ trouve מֶלֶךְ.
+//    (ו « et », ה « le », ב « dans », ל « pour », כ « comme », מ « de », ש « que ») sont retirés si le mot tel quel ne donne rien : הַמֶּלֶךְ trouve מֶלֶךְ.
 //  - Une racine de trois lettres que le dictionnaire connaît donne toute sa famille de mots.
-//  - Un mot tel qu'on le lit dans un verset (conjugué, au pluriel, avec un suffixe) est retrouvé par l'index des formes (js/lexiconForms.js) : « יאמר » mène à
+//  - Un mot tel qu'on le lit dans un verset (conjugué, au pluriel, avec un suffixe) est retrouvé par l'index des formes (js/lexiconForms.js) : « יאמר » mène à
 //    אָמַר. Les mots trouvés ainsi se reconnaissent (`formHits`) ; ils passent après les mots dont l'écriture est exactement celle qu'on a tapée. On ne cherche pas
 //    les formes quand on tape une racine de trois lettres connue (c'est alors la famille qui s'affiche).
 //  - Les niveaux de fréquence dans la Torah (Genèse à Deutéronome), de 1 à 3, comme les niveaux de renommée des figures : 3 · très fréquent
@@ -35,13 +35,13 @@
     // Un niveau demandé : 'all' (ou rien) = tous ; sinon 0, 1, 2 ou 3.
     function wantsLevel(e, level) { return level === undefined || level === null || level === 'all' || e.level === level; }
 
-    // « הַמֶּלֶךְ » → « המלכ » : les lettres hébraïques seules, sans voyelles, finales ramenées à la forme ordinaire.
+    // « הַמֶּלֶךְ » → « המלכ » : les lettres hébraïques seules, sans voyelles, finales ramenées à la forme ordinaire.
     function normalizeHebrew(text) {
         return String(text == null ? '' : text).split('').map(function (ch) { return FINALS[ch] || ch; })
             .filter(function (ch) { return ch >= 'א' && ch <= 'ת'; }).join('');
     }
 
-    // « Père » → « pere » : minuscules, sans accents, sans ponctuation (les apostrophes et traits d'union deviennent des espaces).
+    // « Père » → « pere » : minuscules, sans accents, sans ponctuation (les apostrophes et traits d'union deviennent des espaces).
     function normalizeFrench(text) {
         return String(text == null ? '' : text).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
             .replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -110,11 +110,11 @@
             else if (key.length >= 2 && e.key.indexOf(key) === 0) offer(e, 50, false);
         });
         if (!rootHit) {
-            // Les mots dont c'est une forme du texte (90) : « יאמר » → אָמַר.
+            // Les mots dont c'est une forme du texte (90) : « יאמר » → אָמַר.
             var index = formIndex();
             (index[key] || []).forEach(function (e) { offer(e, 90, true); });
-            // Sans les préfixes (« le roi », « et la parole », « dans la maison ») : le mot entier (95), ou une de ses formes (85). Seule l'écriture exacte d'un mot
-            // empêche de couper un préfixe (« שבת » n'est pas « ש » + « בת ») : une forme rare ne doit pas cacher le mot (« המלך » est « le roi », pas « faire régner »).
+            // Sans les préfixes (« le roi », « et la parole », « dans la maison ») : le mot entier (95), ou une de ses formes (85). Seule l'écriture exacte d'un mot
+            // empêche de couper un préfixe (« שבת » n'est pas « ש » + « בת ») : une forme rare ne doit pas cacher le mot (« המלך » est « le roi », pas « faire régner »).
             var exact = Object.keys(best).some(function (id) { return best[id].score >= 100; });
             if (!exact) {
                 var variants = prefixVariants(key).slice(1);
@@ -148,8 +148,8 @@
                 var s = 0;
                 var words = g.split(' ');
                 if (g === q) s = i === 0 ? 100 : 90;
-                else if (words.indexOf(q) >= 0) s = 70;                  // le mot dans une expression : « être roi »
-                else if (g.indexOf(q) === 0) s = 60;                     // un début de traduction : « rég » → « régner »
+                else if (words.indexOf(q) >= 0) s = 70;                  // le mot dans une expression : « être roi »
+                else if (g.indexOf(q) === 0) s = 60;                     // un début de traduction : « rég » → « régner »
                 else if (q.length >= 3 && words.some(function (w) { return w.indexOf(q) === 0; })) s = 40;
                 score = Math.max(score, s);
             });
@@ -230,11 +230,11 @@
         };
     }
 
-    // --- Le lien de la « première occurrence » vers le verset dans le Tanakh ---------------------------------------------------------------------
+    // --- Le lien de la « première occurrence » vers le verset dans le Tanakh ---------------------------------------------------------------------
 
     // Le nom français d'un livre, tel qu'il est dans les références du dictionnaire → [identifiant du lecteur de Tanakh (data/tanakh/<id>.json), rang du premier
     // chapitre de la partie dans le livre]. Les livres en parties (Samuel, Rois, Chroniques, Esdras-Néhémie, les Douze) numérotent leurs chapitres d'un seul tenant :
-    // « Néhémie 1 » est le chapitre d'index 10 d'Esdras (même décalage que `parts[].first` de data/tanakh/<id>.json).
+    // « Néhémie 1 » est le chapitre d'index 10 d'Esdras (même décalage que `parts[].first` de data/tanakh/<id>.json).
     var BOOK_PLACES = {
         'Genèse': ['genesis', 0], 'Exode': ['exode', 0], 'Lévitique': ['levitique', 0], 'Nombres': ['nombres', 0], 'Deutéronome': ['deuteronome', 0],
         'Josué': ['josue', 0], 'Juges': ['juges', 0], '1 Samuel': ['samuel', 0], '2 Samuel': ['samuel', 31], '1 Rois': ['rois', 0], '2 Rois': ['rois', 22],
@@ -246,7 +246,7 @@
         'Esdras': ['esdras', 0], 'Néhémie': ['esdras', 10], '1 Chroniques': ['chroniques', 0], '2 Chroniques': ['chroniques', 29]
     };
 
-    // La référence d'une entrée (« Genèse 48:16 », « 2 Samuel 5:7 ») → { book (identifiant), chapter (index depuis 0 dans le livre), verse (index depuis 0) }, ou null si on
+    // La référence d'une entrée (« Genèse 48:16 », « 2 Samuel 5:7 ») → { book (identifiant), chapter (index depuis 0 dans le livre), verse (index depuis 0) }, ou null si on
     // ne sait pas la lire (aucun lien alors).
     function verseTarget(ref) {
         var m = /^(.+?)\s+(\d+):(\d+)$/.exec(String(ref || '').trim());

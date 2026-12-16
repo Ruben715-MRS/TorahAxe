@@ -1,5 +1,5 @@
 // =========================================================================
-// === DICTIONNAIRE FRANÇAIS – HÉBREU BIBLIQUE (écran de l'Atelier, groupe « Bible et tradition ») ===
+// === DICTIONNAIRE FRANÇAIS – HÉBREU BIBLIQUE (écran de l'Atelier, groupe « Bible et tradition ») ===
 // =========================================================================
 // On tape un mot français ou hébreu : les entrées correspondantes s'affichent (mot vocalisé, transcription, catégorie, traductions, verset,
 // fréquence, racine, valeur en guématria). Un clic sur la racine donne toute sa famille de mots ; un clic sur la valeur ouvre l'outil Guématria
@@ -23,7 +23,7 @@ let lexiconLevel = 'all';
 let lexiconIndexOpen = false;
 
 // Les suggestions pendant la frappe : tant que la saisie a le focus et n'est pas vide, quelques lignes s'affichent juste sous elle (au-dessus du clavier)
-// et le reste de l'écran (filtres, fiches) est masqué. Un appui sur une ligne, la touche « Rechercher » ou un appui ailleurs ferment le clavier et
+// et le reste de l'écran (filtres, fiches) est masqué. Un appui sur une ligne, la touche « Rechercher » ou un appui ailleurs ferment le clavier et
 // rendent les fiches. `lexiconPicked` : le mot choisi dans les suggestions (sa seule fiche est montrée, avec un bouton pour voir tous les résultats).
 const LEXICON_SUGGEST = 6;
 let lexiconPicked = null;
@@ -43,7 +43,7 @@ function toolLexiconInit() {
     toolLexiconUpdate();
 }
 
-// Les filtres cachés (panneau « Affichage », js/app/dict-display.js) sont remis à zéro : un filtre qu'on ne voit plus ne doit pas continuer d'agir.
+// Les filtres cachés (panneau « Affichage », js/app/dict-display.js) sont remis à zéro : un filtre qu'on ne voit plus ne doit pas continuer d'agir.
 function lexiconDisplayFiltersOff() {
     lexiconLevel = 'all';
     lexiconIndexOpen = false;
@@ -141,7 +141,7 @@ function toolLexiconLevelsRender() {
     });
 }
 
-// Le bouton « ? » : déplie ou replie la légende des seuils (repliée par défaut, pour laisser la place aux cartes).
+// Le bouton « ? » : déplie ou replie la légende des seuils (repliée par défaut, pour laisser la place aux cartes).
 function toolLexiconLevelHelp(open) {
     const help = toolEl('tool-lexicon-level-help');
     const show = typeof open === 'boolean' ? open : help.classList.contains('hidden');
@@ -163,7 +163,7 @@ function toolLexiconView(view) {
     toolLexiconRender();
 }
 
-// (U+2068 / U+2069 isolent le texte hébreu dans une phrase française : sans eux, le « : 4 » qui suit se glisse dans la lecture de droite à gauche.)
+// (U+2068 / U+2069 isolent le texte hébreu dans une phrase française : sans eux, le « : 4 » qui suit se glisse dans la lecture de droite à gauche.)
 // Le nombre de mots, au singulier ou au pluriel.
 function lexiconCount(n) { return t(n === 1 ? 'tools.lexicon_count_one' : 'tools.lexicon_count', { n: n }); }
 
@@ -201,7 +201,7 @@ function lexiconPips(level) {
     return holder;
 }
 
-// Les mots maîtrisés au jeu « Mots essentiels » (un ensemble de numéros de Strong), relevé une fois par affichage.
+// Les mots maîtrisés au jeu « Mots essentiels » (un ensemble de numéros de Strong), relevé une fois par affichage.
 let lexiconMastered = null;
 
 function lexiconCard(entry) {
@@ -297,7 +297,7 @@ function toolLexiconSearch(text) {
     if (screen) screen.scrollTop = 0;
 }
 
-// L'outil Guématria, avec le mot ; « Retour » ramène au dictionnaire.
+// L'outil Guématria, avec le mot ; « Retour » ramène au dictionnaire.
 function toolLexiconToGematria(entry) {
     openTool('gematria', 'screen-tool-lexicon');
     toolEl('tool-gematria-input').value = entry.he;
@@ -321,7 +321,7 @@ function lexiconTyping() {
     return document.activeElement === input && input.value.trim() !== '';
 }
 
-// Les événements de la saisie, posés une fois : le focus rouvre les suggestions, sa perte rend les fiches ; « Rechercher » (Entrée) et Échap ferment le clavier.
+// Les événements de la saisie, posés une fois : le focus rouvre les suggestions, sa perte rend les fiches ; « Rechercher » (Entrée) et Échap ferment le clavier.
 function lexiconBindInput() {
     if (lexiconInputBound) return;
     lexiconInputBound = true;
@@ -331,7 +331,7 @@ function lexiconBindInput() {
         if (toolEl('tool-lexicon-suggest').classList.contains('hidden')) return;
         toolLexiconSuggestHide();
         toolLexiconRender();
-        // Le mot choisi : l'écran défile jusqu'au message qui précède sa fiche (laissé sous le bouton « Retour », qui flotte en haut).
+        // Le mot choisi : l'écran défile jusqu'au message qui précède sa fiche (laissé sous le bouton « Retour », qui flotte en haut).
         if (lexiconPicked) {
             const screen = toolEl('screen-tool-lexicon');
             screen.scrollTop += toolEl('tool-lexicon-msg').getBoundingClientRect().top - screen.getBoundingClientRect().top - 80;
@@ -345,7 +345,7 @@ function toolLexiconSuggestHide() {
     toolEl('screen-tool-lexicon').classList.remove('is-lex-typing');
 }
 
-// Une ligne par mot (le sens, la transcription et la catégorie, le mot hébreu à droite), puis « Voir les N mots en fiches ».
+// Une ligne par mot (le sens, la transcription et la catégorie, le mot hébreu à droite), puis « Voir les N mots en fiches ».
 function toolLexiconSuggestRender() {
     const box = toolEl('tool-lexicon-suggest');
     box.classList.remove('hidden');
@@ -362,14 +362,14 @@ function toolLexiconSuggestRender() {
     });
 }
 
-// Les cartes déjà affichées, le message, et le bouton « Afficher la suite » s'il en reste.
+// Les cartes déjà affichées, le message, et le bouton « Afficher la suite » s'il en reste.
 function toolLexiconRender() {
     const found = lexiconLast;
     const msg = toolEl('tool-lexicon-msg');
     const list = toolEl('tool-lexicon-list');
     const more = toolEl('tool-lexicon-more');
     toolClear(list);
-    // Le bouton « S'entraîner » dit où l'on en est ; les cartes des mots maîtrisés au jeu portent une marque.
+    // Le bouton « S'entraîner » dit où l'on en est ; les cartes des mots maîtrisés au jeu portent une marque.
     lexiconMastered = typeof lexgameMasteredSet === 'function' ? lexgameMasteredSet() : null;
     if (typeof lexgameProgressText === 'function') toolEl('tool-lexicon-train-progress').textContent = lexgameProgressText();
     toolLexiconLevelsRender();

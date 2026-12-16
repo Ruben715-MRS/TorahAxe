@@ -1,5 +1,5 @@
 // =========================================================================
-// === DÉFILEMENT AUTOMATIQUE (« prompteur » ; règles, sans DOM) ===
+// === DÉFILEMENT AUTOMATIQUE (« prompteur » ; règles, sans DOM) ===
 // =========================================================================
 // La lecture d'un long texte (Tanakh, récits) défile toute seule, à une vitesse choisie ; au bas du texte, un compte à rebours mène au chapitre
 // suivant. Ici : la machine à états et le calcul du mouvement, sans rien toucher à la page (js/app/autoscroll.js s'en sert). Testé dans
@@ -13,7 +13,7 @@
 //               ne bougerait pas) ;
 //   remaining : millisecondes restantes du compte à rebours (countdown) ou de l'attente au début du chapitre (lead) ; pendant 'lead' on ne regarde
 //               pas si l'on est au bas du texte : le nouveau chapitre a le temps de s'installer (il se remet en haut de l'écran un instant après) ;
-//   budget    : « finir en X minutes » : millisecondes qu'il reste pour atteindre la fin (null : réglage par vitesse). Il ne baisse que pendant que ça
+//   budget    : « finir en X minutes » : millisecondes qu'il reste pour atteindre la fin (null : réglage par vitesse). Il ne baisse que pendant que ça
 //               défile, attend ou compte à rebours : une pause ne le consomme pas. La vitesse est alors calculée par paceSpeed() à chaque instant, d'après
 //               ce qu'il reste à parcourir, et corrigée toute seule d'une pause ou d'une mauvaise estimation ;
 //   minutes   : la durée choisie (celle que l'écran affiche), null tant qu'aucune n'est choisie.
@@ -36,7 +36,7 @@
     var MAX_MINUTES = 120;
     var MINUTES_STEP = 5;
     var MAX_FRAME_MS = 100;   // une image très en retard (onglet en arrière-plan) ne fait pas sauter le texte
-    var END_TOLERANCE = 2;    // pixels : « au bas » tolère l'arrondi du défilement
+    var END_TOLERANCE = 2;    // pixels : « au bas » tolère l'arrondi du défilement
 
     function clampSpeed(i) {
         var n = Math.round(Number(i));
@@ -101,7 +101,7 @@
         return Math.max(MIN_MINUTES, Math.min(MAX_MINUTES, n));
     }
 
-    // « Finir en X minutes » à partir de maintenant : le temps restant repart de X minutes.
+    // « Finir en X minutes » à partir de maintenant : le temps restant repart de X minutes.
     function setBudget(state, minutes) {
         var m = clampMinutes(minutes);
         return with_(state, { minutes: m, budget: m * 60000 });

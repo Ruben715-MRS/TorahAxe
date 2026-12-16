@@ -9,7 +9,7 @@ function packErrorText(e, fallback) {
     return m && m.packs[id] ? t('tools.pack_missing', { label: m.packs[id].label }) : fallback;
 }
 
-// Carte « télécharger un pack » : texte, gros bouton bleu avec la taille entre parenthèses, barre de progression, détail technique en petit.
+// Carte « télécharger un pack » : texte, gros bouton bleu avec la taille entre parenthèses, barre de progression, détail technique en petit.
 // `onDone` est rappelé quand le pack est complet. Utilisée par packShowError (un texte n'a pas pu être chargé) et packOffer (proposition permanente en haut de l'écran).
 function packCard(id, pack, textStr, noteStr, onDone, label) {
     const size = DataPacksCore.formatBytes(pack.bytes);
@@ -67,14 +67,14 @@ function packCard(id, pack, textStr, noteStr, onDone, label) {
 }
 
 // Remplace le message d'erreur `msg` (un <p>) : si un texte de pack n'a pas pu être chargé, une carte propose de télécharger le pack ; sinon `fallback`.
-// `retry` est rappelé quand le pack est complet (l'écran se redessine). L'explication technique (HTTP 403, « Failed to fetch »…) est affichée en petit.
+// `retry` est rappelé quand le pack est complet (l'écran se redessine). L'explication technique (HTTP 403, « Failed to fetch »…) est affichée en petit.
 function packShowError(msg, e, fallback, retry) {
     const id = e && e.packId;
     const m = id && typeof TorahPacks !== 'undefined' && TorahPacks.native() ? TorahPacks.manifestSync() : null;
     msg.textContent = '';
     if (!m || !m.packs[id]) { msg.textContent = fallback + (typeof TorahPacks !== 'undefined' && TorahPacks.native() && e && e.message ? ' (' + String(e.message) + ')' : ''); return; }
     const reason = e && e.message ? 'Détail : ' + String(e.message) : '';
-    msg.appendChild(packCard(id, m.packs[id], 'Ce texte fait partie de « ' + m.packs[id].label + ' », qui n\'est pas encore sur l\'appareil.', reason, () => { msg.textContent = ''; if (retry) retry(); }));
+    msg.appendChild(packCard(id, m.packs[id], 'Ce texte fait partie de « ' + m.packs[id].label + ' », qui n\'est pas encore sur l\'appareil.', reason, () => { msg.textContent = ''; if (retry) retry(); }));
 }
 
 // Proposition permanente en haut d'un écran (Michna, Talmud) : tant que le pack `id` n'est pas complet sur l'appareil, une carte propose de le télécharger.
@@ -106,8 +106,8 @@ function packInline(container, id, dismissKey, onDone) {
             if (container._pkToken !== token || !prog || prog.complete) return;
             const st = DataPacksCore.state(prog);
             if (packDismissed(dismissKey) && st !== 'outdated') return;
-            const text = st === 'outdated' ? 'Des textes de « ' + m.packs[id].label + ' » ont été corrigés. Mettez-les à jour pour avoir la dernière version.'
-                : 'Pour lire ces commentaires sans connexion, téléchargez « ' + m.packs[id].label + ' ». Sans cela, chaque texte se télécharge à sa première ouverture (connexion nécessaire).';
+            const text = st === 'outdated' ? 'Des textes de « ' + m.packs[id].label + ' » ont été corrigés. Mettez-les à jour pour avoir la dernière version.'
+                : 'Pour lire ces commentaires sans connexion, téléchargez « ' + m.packs[id].label + ' ». Sans cela, chaque texte se télécharge à sa première ouverture (connexion nécessaire).';
             const label = st === 'outdated' ? 'Mettre à jour' : (st === 'partial' ? 'Compléter' : 'Télécharger');
             const card = packCard(id, { bytes: prog.missingBytes }, text, '', onDone, label);
             card.appendChild(packCloseButton(() => { packDismiss(dismissKey); card.remove(); }));
@@ -123,7 +123,7 @@ function packOffer(anchorId, id, pageCard) {
     const hostId = anchorId + '-pack';
     let host = document.getElementById(hostId);
     if (!host) { host = document.createElement('div'); host.id = hostId; anchor.parentNode.insertBefore(host, anchor); }
-    // Le même encadré est aussi rangé dans le panneau « Aa » de l'écran (anchorId « tool-michna-msg » → « tool-michna-sheet-pack »), où il reste accessible une fois masqué ici.
+    // Le même encadré est aussi rangé dans le panneau « Aa » de l'écran (anchorId « tool-michna-msg » → « tool-michna-sheet-pack »), où il reste accessible une fois masqué ici.
     const sheetBox = document.getElementById(anchorId.replace(/-msg$/, '') + '-sheet-pack');
     const sheetHost = sheetBox && sheetBox.querySelector('div');
     const refresh = () => packOffer(anchorId, id, pageCard);
@@ -135,8 +135,8 @@ function packOffer(anchorId, id, pageCard) {
             if (sheetBox) sheetBox.hidden = true;
             if (!prog || prog.complete) return;
             const st = DataPacksCore.state(prog);
-            const text = st === 'outdated' ? 'Des textes de « ' + m.packs[id].label + ' » ont été corrigés. Mettez-les à jour pour avoir la dernière version.'
-                : 'Pour lire sans connexion, téléchargez « ' + m.packs[id].label + ' ». Sans cela, chaque texte se télécharge à sa première ouverture (connexion nécessaire).';
+            const text = st === 'outdated' ? 'Des textes de « ' + m.packs[id].label + ' » ont été corrigés. Mettez-les à jour pour avoir la dernière version.'
+                : 'Pour lire sans connexion, téléchargez « ' + m.packs[id].label + ' ». Sans cela, chaque texte se télécharge à sa première ouverture (connexion nécessaire).';
             const label = st === 'outdated' ? 'Mettre à jour' : (st === 'partial' ? 'Compléter' : 'Télécharger');
             if (sheetHost) { sheetHost.appendChild(packCard(id, { bytes: prog.missingBytes }, text, '', refresh, label)); sheetBox.hidden = false; }
             // Masqué par l'utilisateur : l'encadré ne revient en haut de l'écran que pour une mise à jour (textes corrigés).

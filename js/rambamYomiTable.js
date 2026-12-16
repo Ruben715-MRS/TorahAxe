@@ -1,5 +1,5 @@
 // GÉNÉRÉ par scripts/build_rambam_yomi.js à partir de @hebcal/learning, croisé avec data/sefarim/ (rambam). Ne pas éditer à la main.
-// Le Rambam du jour. DAYS[k], pour le jour k (de 0 à 1 016) du cycle de 1 chapitre = [partie (rang dans PARTS), de, à] ; DAYS3[k], pour le jour k (de 0 à 338) du cycle de 3 chapitres = une liste de [partie, de, à] ; « de » et « à » : des numéros de chapitre, ou de paragraphe pour la transmission
+// Le Rambam du jour. DAYS[k], pour le jour k (de 0 à 1 016) du cycle de 1 chapitre = [partie (rang dans PARTS), de, à] ; DAYS3[k], pour le jour k (de 0 à 338) du cycle de 3 chapitres = une liste de [partie, de, à] ; « de » et « à » : des numéros de chapitre, ou de paragraphe pour la transmission
 // de la Loi orale et les listes des commandements (parties d'un seul chapitre). PARTS : [identifiant, nom français, nom hébreu, taille : le nombre de paragraphes d'une liste, ou de chapitres].
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory();

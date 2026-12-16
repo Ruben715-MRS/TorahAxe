@@ -19,7 +19,7 @@ function apApply() {
 
 const AP_GROUPS = [
     { key: 'theme', label: 'Apparence', options: [['auto', 'Auto'], ['light', 'Clair'], ['dark', 'Sombre']],
-      note: '« Auto » suit le réglage clair/sombre programmé sur votre système. L\'icône de l\'app (claire ou sombre) se règle depuis l\'écran d\'accueil de l\'iPhone : appui long sur le fond, puis Modifier > Personnaliser (iOS 18 ou plus).' },
+      note: '« Auto » suit le réglage clair/sombre programmé sur votre système. L\'icône de l\'app (claire ou sombre) se règle depuis l\'écran d\'accueil de l\'iPhone : appui long sur le fond, puis Modifier > Personnaliser (iOS 18 ou plus).' },
     { key: 'wallpaper', label: 'Fond d\'écran', options: [['none', 'Aucun'], ['sand', 'Sable'], ['sky', 'Ciel'], ['sage', 'Sauge'], ['slate', 'Ardoise']],
       note: 'Un fond de couleur douce, visible derrière les écrans. Il s\'adapte au mode clair ou sombre.' },
     { key: 'motif', label: 'Motif', options: [['none', 'Aucun'], ['dots', 'Points'], ['grid', 'Quadrillage'], ['meander', 'Frise']],
@@ -104,7 +104,7 @@ function homeCountdownSettingsRender(body) {
 }
 
 // --- Rite : séfarade ou ashkénaze -------------------------------------------------------------------------------------------------------------------------
-// Un réglage global, gardé sur l'appareil. Il choisit le vocabulaire (« Hazkara » chez les séfarades, « Yahrzeit » chez les ashkénazes) et, pour les dates personnelles, la règle de l'Adar
+// Un réglage global, gardé sur l'appareil. Il choisit le vocabulaire (« Hazkara » chez les séfarades, « Yahrzeit » chez les ashkénazes) et, pour les dates personnelles, la règle de l'Adar
 // (js/personalDatesCore.js). Les écrans Bénédictions et Siddour gardent leur propre choix de rite ; s'il n'a jamais été fait, Bénédictions prend celui-ci. Sans choix enregistré : séfarade.
 const RITE_KEY = 'torahaxe_rite_v1';
 const RITE_NAMES = { sefarade: 'dates.rite_sefarade', ashkenaze: 'dates.rite_ashkenaze', habad: 'dates.rite_habad' };
@@ -118,7 +118,7 @@ function riteFull() { return riteStored() || 'sefarade'; }
 // Pour les dates (mot du jour anniversaire, règle de l'Adar), 'Habad suit l'usage ashkénaze.
 function riteGet() { const r = riteFull(); return r === 'habad' ? 'ashkenaze' : r; }
 
-// Le mot du jour anniversaire d'un décès : « Hazkara » (séfarade) ou « Yahrzeit » (ashkénaze).
+// Le mot du jour anniversaire d'un décès : « Hazkara » (séfarade) ou « Yahrzeit » (ashkénaze).
 function datesTerm() { return t(riteGet() === 'ashkenaze' ? 'dates.term_yahrzeit' : 'dates.term_hazkara'); }
 
 function riteSet(rite) {
@@ -289,7 +289,7 @@ function rdRender(body) {
     zm.textContent = 'Lieu, opinions et rappels (Zmanim) ›';
     zm.onclick = rdOpenZmanim;
     rdGroup(body, 'Lieu et rappels', zm, 'Votre lieu, les opinions de calcul et les notifications (bougies, Omer, Roch \'Hodesh…).');
-    if (typeof quoteReminderRender === 'function') quoteReminderRender(body);   // « Rappel de citation » (js/app/quote-reminder.js) : seulement dans l'app iPhone
+    if (typeof quoteReminderRender === 'function') quoteReminderRender(body);   // « Rappel de citation » (js/app/quote-reminder.js) : seulement dans l'app iPhone
 }
 
 function apSet(key, value) {
@@ -429,7 +429,7 @@ function plRender(body) {
 }
 
 // --- Données : sauvegarde, restauration, remise à zéro ---------------------------------------------------------------------------------------------
-let dtConfirm = false;   // « Tout effacer » attend une seconde pression
+let dtConfirm = false;   // « Tout effacer » attend une seconde pression
 let dtMsg = '';
 
 function dtEntries() {
@@ -526,7 +526,7 @@ function dtRender(body) {
         m.textContent = dtMsg;
         wrap.appendChild(m);
     }
-    rdGroup(body, 'Mes données', wrap, 'Réglages, lieu, favoris, positions de lecture et progression des jeux, gardés sur cet appareil. La sauvegarde est un fichier à conserver ; « Effacer » remet l\'application à zéro et ne se défait pas.');
+    rdGroup(body, 'Mes données', wrap, 'Réglages, lieu, favoris, positions de lecture et progression des jeux, gardés sur cet appareil. La sauvegarde est un fichier à conserver ; « Effacer » remet l\'application à zéro et ne se défait pas.');
 }
 
 // --- À propos ----------------------------------------------------------------------------------------------------------------------------------

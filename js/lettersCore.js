@@ -2,13 +2,13 @@
 // === TORAHAXE — LIRE L'HÉBREU : LES LETTRES, LES LEÇONS ET LES JEUX DE RECONNAISSANCE (pur, sans DOM, testé) ===
 // =========================================================================
 // Pour qui ne lit pas encore l'alphabet hébraïque. Deux usages, une seule source de données :
-//  - l'écran d'apprentissage « Lire l'hébreu » (Étude, « Autour des textes ») : cinq leçons, qui font passer des six premières lettres aux 22 lettres, puis aux lettres à deux sons et aux
+//  - l'écran d'apprentissage « Lire l'hébreu » (Étude, « Autour des textes ») : cinq leçons, qui font passer des six premières lettres aux 22 lettres, puis aux lettres à deux sons et aux
 //    cinq lettres finales. Chaque leçon est une suite de cartes variées (fiche de lettre, lettres qui se ressemblent, trouver la lettre, associer le son, trouver l'intrus,
 //    associer les paires, lire un mot) : `lessonCards` les construit ;
-//  - le jeu « Lettres et lecture » (Jouer, « Hébreu et araméen ») : deux formats qui ne sont pas des questions à choix multiples, les paires (lettre ↔ nom) et l'intrus (la lettre
+//  - le jeu « Lettres et lecture » (Jouer, « Hébreu et araméen ») : deux formats qui ne sont pas des questions à choix multiples, les paires (lettre ↔ nom) et l'intrus (la lettre
 //    qui ressemble à toutes les autres sans en être une, parmi douze).
-// La TRANSCRIPTION est celle du français (« ch » pour ש, « kh » pour כ sans point, « ts » pour צ). Elle suit le rite des réglages là où il change la lecture d'une LETTRE ISOLÉE : le tav
-// sans point se lit « t » chez les séfarades et « s » chez les ashkénazes (Tav, Sav), le vav s'appelle Vav ou Vov, le 'het et le ayin se disent de la gorge ou plus doucement. Les noms des
+// La TRANSCRIPTION est celle du français (« ch » pour ש, « kh » pour כ sans point, « ts » pour צ). Elle suit le rite des réglages là où il change la lecture d'une LETTRE ISOLÉE : le tav
+// sans point se lit « t » chez les séfarades et « s » chez les ashkénazes (Tav, Sav), le vav s'appelle Vav ou Vov, le 'het et le ayin se disent de la gorge ou plus doucement. Les noms des
 // autres lettres varient un peu d'une communauté à l'autre (Bet, Beis…) : un seul nom est donné, le plus répandu en français.
 // Pas de DOM, pas de localStorage. Contenu de grammaire et de prononciation écrit à la main : **à relire par une personne compétente**.
 (function (root, factory) {
@@ -24,35 +24,35 @@
         // Leçon 1 : six lettres de forme bien distincte, au son qui ne change pas.
         { ch: 'ל', name: 'Lamed', tr: 'l', lesson: 1, note: 'La plus haute de toutes : elle dépasse au-dessus de la ligne.' },
         { ch: 'מ', name: 'Mem', tr: 'm', lesson: 1, note: 'Une forme fermée en bas : à l\'intérieur d\'un mot. En fin de mot, elle change de forme (leçon 5).' },
-        { ch: 'ש\u05C1', name: 'Chin', tr: 'ch', lesson: 1, note: 'Trois branches. Le point sur la branche de droite (שׁ) : « ch ». Dans un texte sans points, on devine le son d\'après le mot.' },
-        { ch: 'י', name: 'Yod', tr: 'y', lesson: 1, note: 'La plus petite de toutes, comme une virgule en haut. Au début d\'une syllabe elle se lit « y » ; ailleurs, c\'est souvent un « i » (חי : « haï »).' },
-        { ch: 'ס', name: 'Samekh', tr: 's', lesson: 1, note: 'Un cercle fermé, comme un « o » carré.' },
-        { ch: 'ק', name: 'Kof', tr: 'k', lesson: 1, note: 'Une jambe qui descend sous la ligne. Même son que le Kaf à point : « k ».' },
+        { ch: 'ש\u05C1', name: 'Chin', tr: 'ch', lesson: 1, note: 'Trois branches. Le point sur la branche de droite (שׁ) : « ch ». Dans un texte sans points, on devine le son d\'après le mot.' },
+        { ch: 'י', name: 'Yod', tr: 'y', lesson: 1, note: 'La plus petite de toutes, comme une virgule en haut. Au début d\'une syllabe elle se lit « y » ; ailleurs, c\'est souvent un « i » (חי : « haï »).' },
+        { ch: 'ס', name: 'Samekh', tr: 's', lesson: 1, note: 'Un cercle fermé, comme un « o » carré.' },
+        { ch: 'ק', name: 'Kof', tr: 'k', lesson: 1, note: 'Une jambe qui descend sous la ligne. Même son que le Kaf à point : « k ».' },
         // Leçon 2
         { ch: 'ר', name: 'Rech', tr: 'r', lesson: 2, note: 'Arrondie en haut à droite. À ne pas confondre avec le Dalet, qui a un angle droit.' },
         { ch: 'ד', name: 'Dalet', tr: 'd', lesson: 2, note: 'Un angle droit en haut à droite, avec une petite pointe qui dépasse.' },
-        { ch: 'ו', name: 'Vav', nameAsh: 'Vov', tr: 'v', lesson: 2, note: 'Un simple trait vertical, avec un crochet en haut. Au milieu d\'un mot, elle est souvent une voyelle (« o » ou « ou ») : אוֹר se lit « or ».' },
+        { ch: 'ו', name: 'Vav', nameAsh: 'Vov', tr: 'v', lesson: 2, note: 'Un simple trait vertical, avec un crochet en haut. Au milieu d\'un mot, elle est souvent une voyelle (« o » ou « ou ») : אוֹר se lit « or ».' },
         { ch: 'ז', name: 'Zayin', tr: 'z', lesson: 2, note: 'Un trait vertical surmonté d\'un petit trait horizontal : comme un T un peu penché.' },
         { ch: 'א', name: 'Alef', tr: '', lesson: 2, note: 'Alef ne fait pas de son par elle-même : elle porte la voyelle qu\'on lui met (a, é, o…).' },
-        { ch: 'ה', name: 'Hé', tr: 'h', lesson: 2, note: 'Un « h » soufflé. À la fin d\'un mot, elle est souvent muette et sert de voyelle (« a » ou « é » : שָׁרָה : « Sara »).' },
+        { ch: 'ה', name: 'Hé', tr: 'h', lesson: 2, note: 'Un « h » soufflé. À la fin d\'un mot, elle est souvent muette et sert de voyelle (« a » ou « é » : שָׁרָה : « Sara »).' },
         // Leçon 3
-        { ch: 'ג', name: 'Guimel', tr: 'g', lesson: 3, note: 'Toujours dur, comme dans « gare ». Un pied à gauche, qui se courbe.' },
+        { ch: 'ג', name: 'Guimel', tr: 'g', lesson: 3, note: 'Toujours dur, comme dans « gare ». Un pied à gauche, qui se courbe.' },
         { ch: 'נ', name: 'Noun', tr: 'n', lesson: 3, note: 'Un pied qui part vers la gauche, plus bas que celui du Guimel. En fin de mot, elle change de forme (leçon 5).' },
-        { ch: 'ח', name: '\'Het', tr: '\'h', lesson: 3, note: 'Un « h » rauque, de la gorge (comme le « j » espagnol de jota). Une arche fermée, avec deux jambes.' },
-        { ch: 'ת', name: 'Tav', nameAsh: 'Sav', tr: 't', trAsh: 's', lesson: 3, note: 'Comme le \'Het, mais avec un petit pied à gauche. Au début d\'un mot, elle se lit « t » partout. Ailleurs, sans point, les séfarades disent « t » et les ashkénazes « s ».' },
-        { ch: 'ט', name: 'Tet', tr: 't', lesson: 3, note: 'Une forme ronde, ouverte en haut, avec un creux qui rentre à l\'intérieur. Même son que le Tav séfarade : « t ».' },
+        { ch: 'ח', name: '\'Het', tr: '\'h', lesson: 3, note: 'Un « h » rauque, de la gorge (comme le « j » espagnol de jota). Une arche fermée, avec deux jambes.' },
+        { ch: 'ת', name: 'Tav', nameAsh: 'Sav', tr: 't', trAsh: 's', lesson: 3, note: 'Comme le \'Het, mais avec un petit pied à gauche. Au début d\'un mot, elle se lit « t » partout. Ailleurs, sans point, les séfarades disent « t » et les ashkénazes « s ».' },
+        { ch: 'ט', name: 'Tet', tr: 't', lesson: 3, note: 'Une forme ronde, ouverte en haut, avec un creux qui rentre à l\'intérieur. Même son que le Tav séfarade : « t ».' },
         { ch: 'ע', name: 'Ayin', tr: '', lesson: 3, note: 'Une lettre de gorge. Les séfarades la prononcent du fond de la gorge ; les ashkénazes n\'entendent que la voyelle qu\'elle porte.' },
         // Leçon 4 : les lettres à deux sons (avec ou sans point) et le tsadi.
-        { ch: 'ב', name: 'Bet', tr: 'v', lesson: 4, dagesh: { tr: 'b' }, note: 'Avec un point au milieu (בּ) : « b ». Sans point : « v ».' },
-        { ch: 'כ', name: 'Kaf', tr: 'kh', lesson: 4, dagesh: { tr: 'k' }, note: 'Avec un point au milieu (כּ) : « k ». Sans point : « kh », comme le « j » espagnol de jota.' },
-        { ch: 'פ', name: 'Pé', tr: 'f', lesson: 4, dagesh: { tr: 'p' }, note: 'Avec un point au milieu (פּ) : « p ». Sans point : « f ».' },
-        { ch: 'ש\u05C2', name: 'Sin', tr: 's', lesson: 4, note: 'Le même dessin que le Chin, mais avec le point sur la branche de gauche (שׂ) : « s ».' },
-        { ch: 'צ', name: 'Tsadi', tr: 'ts', lesson: 4, note: 'Un « ts », comme dans « tsar ». Une forme à deux têtes, qui ressemble au Ayin.' },
+        { ch: 'ב', name: 'Bet', tr: 'v', lesson: 4, dagesh: { tr: 'b' }, note: 'Avec un point au milieu (בּ) : « b ». Sans point : « v ».' },
+        { ch: 'כ', name: 'Kaf', tr: 'kh', lesson: 4, dagesh: { tr: 'k' }, note: 'Avec un point au milieu (כּ) : « k ». Sans point : « kh », comme le « j » espagnol de jota.' },
+        { ch: 'פ', name: 'Pé', tr: 'f', lesson: 4, dagesh: { tr: 'p' }, note: 'Avec un point au milieu (פּ) : « p ». Sans point : « f ».' },
+        { ch: 'ש\u05C2', name: 'Sin', tr: 's', lesson: 4, note: 'Le même dessin que le Chin, mais avec le point sur la branche de gauche (שׂ) : « s ».' },
+        { ch: 'צ', name: 'Tsadi', tr: 'ts', lesson: 4, note: 'Un « ts », comme dans « tsar ». Une forme à deux têtes, qui ressemble au Ayin.' },
         // Leçon 5 : les cinq lettres finales.
         { ch: 'ך', name: 'Kaf final', tr: 'kh', lesson: 5, final: 'כ', note: 'La forme du Kaf en fin de mot : un long trait qui descend sous la ligne.' },
         { ch: 'ם', name: 'Mem final', tr: 'm', lesson: 5, final: 'מ', note: 'La forme du Mem en fin de mot : une forme entièrement fermée.' },
         { ch: 'ן', name: 'Noun final', tr: 'n', lesson: 5, final: 'נ', note: 'La forme du Noun en fin de mot : un long trait qui descend sous la ligne.' },
-        { ch: 'ף', name: 'Pé final', tr: 'f', lesson: 5, final: 'פ', note: 'La forme du Pé en fin de mot : elle descend sous la ligne. Elle se lit « f », sans point.' },
+        { ch: 'ף', name: 'Pé final', tr: 'f', lesson: 5, final: 'פ', note: 'La forme du Pé en fin de mot : elle descend sous la ligne. Elle se lit « f », sans point.' },
         { ch: 'ץ', name: 'Tsadi final', tr: 'ts', lesson: 5, final: 'צ', note: 'La forme du Tsadi en fin de mot : elle descend sous la ligne.' }
     ];
 
@@ -68,7 +68,7 @@
     // --- Les lettres qui se ressemblent --------------------------------------------------------------------------------------------------------
     // Chaque groupe : les lettres (la leçon où le groupe est complet est celle de sa dernière lettre), puis ce qui les distingue, lettre par lettre.
     var GROUPS = [
-        { id: 'chs', letters: ['ש\u05C1', 'ש\u05C2'], tips: { 'ש\u05C1': 'le point est sur la branche de droite : « ch »', 'ש\u05C2': 'le point est sur la branche de gauche : « s »' } },
+        { id: 'chs', letters: ['ש\u05C1', 'ש\u05C2'], tips: { 'ש\u05C1': 'le point est sur la branche de droite : « ch »', 'ש\u05C2': 'le point est sur la branche de gauche : « s »' } },
         { id: 'dr', letters: ['ד', 'ר'], tips: { 'ד': 'un angle droit en haut à droite, avec une petite pointe qui dépasse', 'ר': 'arrondie en haut à droite, sans pointe' } },
         { id: 'vz', letters: ['ו', 'ז'], tips: { 'ו': 'un trait vertical seul', 'ז': 'un trait horizontal en haut, qui forme un T' } },
         { id: 'gn', letters: ['ג', 'נ'], tips: { 'ג': 'un pied court, tourné vers la gauche', 'נ': 'une base plus large : le pied part loin vers la gauche' } },
@@ -86,39 +86,39 @@
     // Aux leçons 1 à 5 : des mots écrits sans voyelles, avec les seules lettres déjà vues ; aux leçons 6 à 9 : des mots avec leurs voyelles, et seulement celles déjà vues. La transcription dit comment le mot se lit. `how` : pourquoi une lettre ne se lit pas
     // comme on l'attend (les voyelles s'apprennent à l'étape suivante). Aucun mot ne finit par un tav : sa lecture dépend du rite.
     var WORDS = [
-        { he: 'מי', tr: 'mi', fr: 'qui', lesson: 1, how: 'Le Yod porte le son « i ».' },
-        { he: 'לי', tr: 'li', fr: 'à moi', lesson: 1, how: 'Le Yod porte le son « i ».' },
+        { he: 'מי', tr: 'mi', fr: 'qui', lesson: 1, how: 'Le Yod porte le son « i ».' },
+        { he: 'לי', tr: 'li', fr: 'à moi', lesson: 1, how: 'Le Yod porte le son « i ».' },
         { he: 'יש', tr: 'yèch', fr: 'il y a', lesson: 1 },
-        { he: 'שי', tr: 'chaï', fr: 'cadeau', lesson: 1, how: 'Le Yod porte le son « i ».' },
+        { he: 'שי', tr: 'chaï', fr: 'cadeau', lesson: 1, how: 'Le Yod porte le son « i ».' },
         { he: 'סל', tr: 'sal', fr: 'panier', lesson: 1 },
         { he: 'קל', tr: 'kal', fr: 'léger', lesson: 1 },
         { he: 'מה', tr: 'ma', fr: 'quoi', lesson: 2, how: 'Le Hé final est muet : il porte la voyelle.' },
         { he: 'זה', tr: 'zé', fr: 'ceci', lesson: 2, how: 'Le Hé final est muet : il porte la voyelle.' },
-        { he: 'לא', tr: 'lo', fr: 'non', lesson: 2, how: 'Alef est muette ; la voyelle « o » se lit sur le Lamed.' },
-        { he: 'אור', tr: 'or', fr: 'lumière', lesson: 2, how: 'Le Vav est ici une voyelle (« o »), l\'Alef est muette.' },
-        { he: 'הוד', tr: 'hod', fr: 'splendeur', lesson: 2, how: 'Le Vav est ici une voyelle (« o »).' },
-        { he: 'שרה', tr: 'Sara', fr: 'Sarah', lesson: 2, how: 'Le Hé final est muet : il porte le « a » final.' },
+        { he: 'לא', tr: 'lo', fr: 'non', lesson: 2, how: 'Alef est muette ; la voyelle « o » se lit sur le Lamed.' },
+        { he: 'אור', tr: 'or', fr: 'lumière', lesson: 2, how: 'Le Vav est ici une voyelle (« o »), l\'Alef est muette.' },
+        { he: 'הוד', tr: 'hod', fr: 'splendeur', lesson: 2, how: 'Le Vav est ici une voyelle (« o »).' },
+        { he: 'שרה', tr: 'Sara', fr: 'Sarah', lesson: 2, how: 'Le Hé final est muet : il porte le « a » final.' },
         { he: 'ארז', tr: 'érèz', fr: 'cèdre', lesson: 2 },
         { he: 'חג', tr: '\'hag', fr: 'fête', lesson: 3 },
         { he: 'טל', tr: 'tal', fr: 'rosée', lesson: 3 },
         { he: 'נר', tr: 'nèr', fr: 'bougie', lesson: 3 },
-        { he: 'נח', tr: 'No\'ha', fr: 'Noé', lesson: 3, how: 'Le \'Het final se lit « \'ha » : on entend un petit « a » après lui.' },
+        { he: 'נח', tr: 'No\'ha', fr: 'Noé', lesson: 3, how: 'Le \'Het final se lit « \'ha » : on entend un petit « a » après lui.' },
         { he: 'גר', tr: 'guèr', fr: 'converti', lesson: 3 },
-        { he: 'חי', tr: '\'haï', fr: 'vivant', lesson: 3, how: 'Le Yod porte le son « i ».' },
-        { he: 'שנה', tr: 'chana', fr: 'année', lesson: 3, how: 'Le Hé final est muet : il porte le « a » final.' },
-        { he: 'תורה', tr: 'tora', fr: 'Torah', lesson: 3, how: 'Le Vav est ici une voyelle (« o »), le Hé final est muet.' },
+        { he: 'חי', tr: '\'haï', fr: 'vivant', lesson: 3, how: 'Le Yod porte le son « i ».' },
+        { he: 'שנה', tr: 'chana', fr: 'année', lesson: 3, how: 'Le Hé final est muet : il porte le « a » final.' },
+        { he: 'תורה', tr: 'tora', fr: 'Torah', lesson: 3, how: 'Le Vav est ici une voyelle (« o »), le Hé final est muet.' },
         { he: 'אחד', tr: 'é\'had', fr: 'un', lesson: 3 },
         { he: 'הלל', tr: 'hallèl', fr: 'louange', lesson: 3 },
-        { he: 'אב', tr: 'av', fr: 'père', lesson: 4, how: 'Le Bet sans point se lit « v ».' },
-        { he: 'כל', tr: 'kol', fr: 'tout', lesson: 4, how: 'Le Kaf prend ici un point : « k ».' },
-        { he: 'לב', tr: 'lèv', fr: 'cœur', lesson: 4, how: 'Le Bet sans point se lit « v ».' },
-        { he: 'פה', tr: 'pé', fr: 'bouche', lesson: 4, how: 'Le Pé prend ici un point : « p ».' },
-        { he: 'דבר', tr: 'davar', fr: 'parole', lesson: 4, how: 'Le Bet sans point se lit « v ».' },
-        { he: 'ברכה', tr: 'bérakha', fr: 'bénédiction', lesson: 4, how: 'Le Bet prend un point (« b »), le Kaf n\'en prend pas (« kh »).' },
-        { he: 'סוכה', tr: 'soukka', fr: 'cabane de Souccot', lesson: 4, how: 'Le Vav est ici une voyelle (« ou »), le Kaf prend un point (« k »).' },
+        { he: 'אב', tr: 'av', fr: 'père', lesson: 4, how: 'Le Bet sans point se lit « v ».' },
+        { he: 'כל', tr: 'kol', fr: 'tout', lesson: 4, how: 'Le Kaf prend ici un point : « k ».' },
+        { he: 'לב', tr: 'lèv', fr: 'cœur', lesson: 4, how: 'Le Bet sans point se lit « v ».' },
+        { he: 'פה', tr: 'pé', fr: 'bouche', lesson: 4, how: 'Le Pé prend ici un point : « p ».' },
+        { he: 'דבר', tr: 'davar', fr: 'parole', lesson: 4, how: 'Le Bet sans point se lit « v ».' },
+        { he: 'ברכה', tr: 'bérakha', fr: 'bénédiction', lesson: 4, how: 'Le Bet prend un point (« b »), le Kaf n\'en prend pas (« kh »).' },
+        { he: 'סוכה', tr: 'soukka', fr: 'cabane de Souccot', lesson: 4, how: 'Le Vav est ici une voyelle (« ou »), le Kaf prend un point (« k »).' },
         { he: 'צדק', tr: 'tsèdèk', fr: 'justice', lesson: 4 },
-        { he: 'שלום', tr: 'chalom', fr: 'paix, bonjour', lesson: 5, how: 'Le Vav est ici une voyelle (« o »). Le Mem est final.' },
-        { he: 'מלך', tr: 'mélèkh', fr: 'roi', lesson: 5, how: 'Le Kaf final, sans point, se lit « kh ».' },
+        { he: 'שלום', tr: 'chalom', fr: 'paix, bonjour', lesson: 5, how: 'Le Vav est ici une voyelle (« o »). Le Mem est final.' },
+        { he: 'מלך', tr: 'mélèkh', fr: 'roi', lesson: 5, how: 'Le Kaf final, sans point, se lit « kh ».' },
         { he: 'בן', tr: 'bèn', fr: 'fils', lesson: 5 },
         { he: 'ים', tr: 'yam', fr: 'mer', lesson: 5 },
         { he: 'שם', tr: 'chèm', fr: 'nom', lesson: 5 },
@@ -128,7 +128,7 @@
         { he: 'ארץ', tr: 'érèts', fr: 'terre', lesson: 5 },
         { he: 'אדם', tr: 'adam', fr: 'homme', lesson: 5 },
         { he: 'לחם', tr: 'lé\'hèm', fr: 'pain', lesson: 5 },
-        { he: 'דרך', tr: 'dérèkh', fr: 'chemin', lesson: 5, how: 'Le Kaf final, sans point, se lit « kh ».' },
+        { he: 'דרך', tr: 'dérèkh', fr: 'chemin', lesson: 5, how: 'Le Kaf final, sans point, se lit « kh ».' },
         { he: 'אָב', tr: 'av', trAsh: 'ov', fr: 'père', lesson: 6 },
         { he: 'יָד', tr: 'yad', trAsh: 'yod', fr: 'main', lesson: 6 },
         { he: 'דָּג', tr: 'dag', trAsh: 'dog', fr: 'poisson', lesson: 6 },
@@ -139,38 +139,38 @@
         { he: 'גַּן', tr: 'gan', fr: 'jardin', lesson: 6 },
         { he: 'הַר', tr: 'har', fr: 'montagne', lesson: 6 },
         { he: 'נֵר', tr: 'nér', fr: 'bougie', lesson: 6 },
-        { he: 'אוֹר', tr: 'or', fr: 'lumière', lesson: 7, how: 'Le Vav porte le point : le Holam « o » est écrit avec lui. L\'Alef est muette.' },
+        { he: 'אוֹר', tr: 'or', fr: 'lumière', lesson: 7, how: 'Le Vav porte le point : le Holam « o » est écrit avec lui. L\'Alef est muette.' },
         { he: 'טוֹב', tr: 'tov', fr: 'bon', lesson: 7 },
         { he: 'יוֹם', tr: 'yom', fr: 'jour', lesson: 7 },
         { he: 'קוֹל', tr: 'kol', fr: 'voix', lesson: 7 },
-        { he: 'סוּס', tr: 'sous', fr: 'cheval', lesson: 7, how: 'Un Vav avec un point au milieu se lit « ou » : c\'est le Chourouk.' },
+        { he: 'סוּס', tr: 'sous', fr: 'cheval', lesson: 7, how: 'Un Vav avec un point au milieu se lit « ou » : c\'est le Chourouk.' },
         { he: 'גּוּף', tr: 'gouf', fr: 'corps', lesson: 7 },
         { he: 'קוּם', tr: 'koum', fr: 'lève-toi', lesson: 7 },
         { he: 'סוֹף', tr: 'sof', fr: 'fin', lesson: 7 },
         { he: 'דּוֹד', tr: 'dod', fr: 'oncle', lesson: 7 },
         { he: 'עוֹלָם', tr: 'olam', trAsh: 'olom', fr: 'monde', lesson: 7 },
         { he: 'שׁוֹר', tr: 'chor', fr: 'taureau', lesson: 7 },
-        { he: 'מִי', tr: 'mi', fr: 'qui', lesson: 8, how: 'Le Yod après le Hirik ne se lit pas : il allonge le « i ».' },
+        { he: 'מִי', tr: 'mi', fr: 'qui', lesson: 8, how: 'Le Yod après le Hirik ne se lit pas : il allonge le « i ».' },
         { he: 'שִׁיר', tr: 'chir', fr: 'chant', lesson: 8 },
         { he: 'אִישׁ', tr: 'ich', fr: 'homme', lesson: 8 },
         { he: 'עִיר', tr: 'ir', fr: 'ville', lesson: 8 },
         { he: 'מָה', tr: 'ma', trAsh: 'mo', fr: 'quoi', lesson: 8, how: 'Le Hé final est muet : il porte la voyelle.' },
         { he: 'שָׁנָה', tr: 'chana', trAsh: 'chono', fr: 'année', lesson: 8 },
         { he: 'שָׂרָה', tr: 'Sara', trAsh: 'Soro', fr: 'Sarah', lesson: 8 },
-        { he: 'שְׁמַע', tr: 'chéma', fr: 'écoute', lesson: 8, how: 'Le Chéva, au début du mot, se lit « é » très bref.' },
-        { he: 'זְמַן', tr: 'zéman', fr: 'temps', lesson: 8, how: 'Le Chéva, au début du mot, se lit « é » très bref.' },
-        { he: 'בְּרָכָה', tr: 'bérakha', trAsh: 'bérokho', fr: 'bénédiction', lesson: 8, how: 'Le Chéva, au début du mot, se lit « é » très bref. Le point dans le Bet : « b ».' },
+        { he: 'שְׁמַע', tr: 'chéma', fr: 'écoute', lesson: 8, how: 'Le Chéva, au début du mot, se lit « é » très bref.' },
+        { he: 'זְמַן', tr: 'zéman', fr: 'temps', lesson: 8, how: 'Le Chéva, au début du mot, se lit « é » très bref.' },
+        { he: 'בְּרָכָה', tr: 'bérakha', trAsh: 'bérokho', fr: 'bénédiction', lesson: 8, how: 'Le Chéva, au début du mot, se lit « é » très bref. Le point dans le Bet : « b ».' },
         { he: 'שָׁלוֹם', tr: 'chalom', trAsh: 'cholom', fr: 'paix, bonjour', lesson: 9 },
-        { he: 'שַׁבָּת', tr: 'Chabbat', trAsh: 'Chabbos', fr: 'le Chabbat', lesson: 9, how: 'Le point dans le Bet le double : « bb ». Le Tav final, sans point, se lit « t » (séfarade) ou « s » (ashkénaze).' },
+        { he: 'שַׁבָּת', tr: 'Chabbat', trAsh: 'Chabbos', fr: 'le Chabbat', lesson: 9, how: 'Le point dans le Bet le double : « bb ». Le Tav final, sans point, se lit « t » (séfarade) ou « s » (ashkénaze).' },
         { he: 'בְּרֵאשִׁית', tr: 'béréchit', trAsh: 'béréchis', fr: 'au commencement', lesson: 9 },
-        { he: 'יִשְׂרָאֵל', tr: 'Yisraël', trAsh: 'Yisroël', fr: 'Israël', lesson: 9, how: 'Le Chéva, à la fin de la syllabe « yis », ne se lit pas.' },
+        { he: 'יִשְׂרָאֵל', tr: 'Yisraël', trAsh: 'Yisroël', fr: 'Israël', lesson: 9, how: 'Le Chéva, à la fin de la syllabe « yis », ne se lit pas.' },
         { he: 'אַבְרָהָם', tr: 'Avraham', trAsh: 'Avrohom', fr: 'Abraham', lesson: 9 },
         { he: 'מֹשֶׁה', tr: 'Moché', fr: 'Moïse', lesson: 9 },
         { he: 'תּוֹרָה', tr: 'tora', trAsh: 'toro', fr: 'Torah', lesson: 9 },
         { he: 'דָּוִד', tr: 'David', trAsh: 'Dovid', fr: 'David', lesson: 9 }
     ];
 
-    // La lecture d'un mot selon le rite (les ashkénazes lisent le kamats « o » et le tav sans point « s » : ces mots ont `trAsh`).
+    // La lecture d'un mot selon le rite (les ashkénazes lisent le kamats « o » et le tav sans point « s » : ces mots ont `trAsh`).
     function wordTr(word, rite) { return riteOf(rite) === 'ashkenaze' && word.trAsh ? word.trAsh : word.tr; }
 
     // --- Les leçons ------------------------------------------------------------------------------------------------------------------------------
@@ -181,9 +181,9 @@
         { n: 3, chapter: 2, title: 'Les lettres qui se ressemblent', intro: 'Six lettres de plus. Le Hé, le \'Het et le Tav ne se distinguent que par un détail de forme : c\'est ce détail qu\'il faut regarder.' },
         { n: 4, chapter: 3, title: 'Un point, deux sons', intro: 'Quatre lettres encore. Trois d\'entre elles (Bet, Kaf, Pé) se lisent de deux façons : un point au milieu de la lettre change le son. Le Chin lui aussi change de son selon le point qu\'il porte.' },
         { n: 5, chapter: 3, title: 'Les lettres finales', intro: 'Cinq lettres changent de forme à la fin d\'un mot : Kaf, Mem, Noun, Pé et Tsadi. Elles gardent le même son ; seule la forme change, souvent avec un trait qui descend sous la ligne.' },
-        { n: 6, chapter: 4, title: 'Les voyelles : a, é, i', intro: 'Les voyelles sont de petits signes posés sous (ou sur) la consonne : on lit d\'abord la consonne, puis la voyelle qui lui est attachée. Cinq voyelles pour commencer, toutes sous la lettre : deux se lisent « a » (on les distingue à leur forme), les autres « è », « é » et « i ».' },
-        { n: 7, chapter: 4, title: 'Les voyelles : o et ou', intro: 'Pour « o » et « ou », la voyelle peut être un simple point, ou le Vav lui-même : un Vav avec un point au-dessus se lit « o », un Vav avec un point au milieu se lit « ou ».' },
-        { n: 8, chapter: 4, title: 'Chéva, Yod et Hé muets', intro: 'Deux petits points l\'un au-dessus de l\'autre sous une lettre : le Chéva, un « é » très bref (ou rien du tout). Et quelques lettres, le Yod et le Hé, qui ne se lisent pas : elles allongent seulement la voyelle qui les précède.' },
+        { n: 6, chapter: 4, title: 'Les voyelles : a, é, i', intro: 'Les voyelles sont de petits signes posés sous (ou sur) la consonne : on lit d\'abord la consonne, puis la voyelle qui lui est attachée. Cinq voyelles pour commencer, toutes sous la lettre : deux se lisent « a » (on les distingue à leur forme), les autres « è », « é » et « i ».' },
+        { n: 7, chapter: 4, title: 'Les voyelles : o et ou', intro: 'Pour « o » et « ou », la voyelle peut être un simple point, ou le Vav lui-même : un Vav avec un point au-dessus se lit « o », un Vav avec un point au milieu se lit « ou ».' },
+        { n: 8, chapter: 4, title: 'Chéva, Yod et Hé muets', intro: 'Deux petits points l\'un au-dessus de l\'autre sous une lettre : le Chéva, un « é » très bref (ou rien du tout). Et quelques lettres, le Yod et le Hé, qui ne se lisent pas : elles allongent seulement la voyelle qui les précède.' },
         { n: 9, chapter: 5, title: 'Syllabes et premiers mots', intro: 'Vous connaissez les lettres et les voyelles : on assemble. Une consonne plus une voyelle font une syllabe ; plusieurs syllabes font un mot. Lisez de droite à gauche, syllabe après syllabe.' },
         { n: 10, chapter: 6, title: 'Découvrir l\'écriture Rachi', intro: 'Dans un Houmach ou un Talmud imprimé, le texte est en lettres carrées, et le commentaire de Rachi dans une autre écriture : l\'écriture Rachi. Rachi ne l\'a pas écrite lui-même : elle porte son nom parce que son commentaire est imprimé ainsi depuis les premières éditions, à la fin du XVe siècle. Ce sont les mêmes lettres, avec les mêmes sons, mais dessinées autrement, et sans voyelles. Huit lettres pour commencer, parmi les plus proches des lettres carrées.' },
         { n: 11, chapter: 6, title: 'Traits et lettres finales', intro: 'Beaucoup de lettres, en Rachi, sont de simples traits : Vav, Zayin, Yod, et les finales qui descendent sous la ligne. Elles se ressemblent : on apprend à les distinguer.' },
@@ -193,7 +193,7 @@
         { n: 15, chapter: 8, title: 'Découvrir l\'écriture manuscrite', intro: 'Pour lire un mot écrit à la main (un message, une liste de courses, un cahier d\'école), on utilise l\'écriture cursive : les mêmes lettres, mais penchées et dessinées d\'un trait. Ce sont les mêmes sons, et il n\'y a pas de voyelles. Contrairement à l\'imprimé, chaque main écrit un peu à sa façon : l\'important est de reconnaître la forme générale de chaque lettre. Neuf lettres pour commencer, faciles à repérer : des traits et des boucles.' },
         { n: 16, chapter: 8, title: 'Courbes et crochets', intro: 'Neuf lettres de plus, aux formes courbes. Plusieurs se ressemblent au premier regard : regardez bien chacune, puis retrouvez-la dans les exercices.' },
         { n: 17, chapter: 8, title: 'Des lettres qui changent beaucoup', intro: 'Les neuf dernières lettres, avec les finales Pé et Tsadi. Plusieurs sont très éloignées de la forme carrée : on ne peut pas les deviner, il faut les reconnaître.' },
-        { n: 18, chapter: 9, title: 'Lire en écriture manuscrite', intro: 'On lit ! Des mots, puis des formules de la vie de tous les jours : « Chabbat chalom », « Chana tova »… Chaque mot est en écriture manuscrite ; sa lecture et sa traduction apparaissent ensuite, avec les lettres carrées pour vérifier.' }
+        { n: 18, chapter: 9, title: 'Lire en écriture manuscrite', intro: 'On lit ! Des mots, puis des formules de la vie de tous les jours : « Chabbat chalom », « Chana tova »… Chaque mot est en écriture manuscrite ; sa lecture et sa traduction apparaissent ensuite, avec les lettres carrées pour vérifier.' }
     ];
     var CHAPTERS = 9;
 
@@ -207,29 +207,29 @@
 
     // --- Les voyelles ------------------------------------------------------------------------------------------------------------------------------
     // fmt : la voyelle posée sur une consonne `{c}` (certaines s'écrivent avec une lettre : le Vav du Holam, du Chourouk ; le Yod du Hirik plein ; le Hé final du Kamats). tr : la lecture
-    // (trAsh : chez les ashkénazes, le Kamats se lit « o »). Les autres voyelles ne changent pas dans cette transcription simplifiée : les ashkénazes en ont d'autres (Tséré « éï »,
-    // Holam « oï »…) selon les communautés, que ce cours ne détaille pas.
+    // (trAsh : chez les ashkénazes, le Kamats se lit « o »). Les autres voyelles ne changent pas dans cette transcription simplifiée : les ashkénazes en ont d'autres (Tséré « éï »,
+    // Holam « oï »…) selon les communautés, que ce cours ne détaille pas.
     var VOWELS = [
-        { id: 'patah', name: 'Patah', fmt: '{c}ַ', tr: 'a', lesson: 6, note: 'Un petit trait sous la lettre. Se lit « a ».' },
-        { id: 'kamats', name: 'Kamats', fmt: '{c}ָ', tr: 'a', trAsh: 'o', lesson: 6, note: 'Un trait avec une petite jambe en dessous, comme un T, sous la lettre. Les séfarades le lisent « a », les ashkénazes « o ».' },
-        { id: 'segol', name: 'Ségol', fmt: '{c}ֶ', tr: 'è', lesson: 6, note: 'Trois points en triangle sous la lettre. Se lit « è », comme dans « père ».' },
-        { id: 'tsere', name: 'Tséré', fmt: '{c}ֵ', tr: 'é', lesson: 6, note: 'Deux points côte à côte sous la lettre. Se lit « é ».' },
-        { id: 'hirik', name: 'Hirik', fmt: '{c}ִ', tr: 'i', lesson: 6, note: 'Un seul point sous la lettre. Se lit « i ».' },
-        { id: 'holam', name: 'Holam', fmt: '{c}ֹ', tr: 'o', lesson: 7, note: 'Un point au-dessus de la lettre, à gauche. Se lit « o ».' },
-        { id: 'holamv', name: 'Holam plein', fmt: '{c}וֹ', tr: 'o', lesson: 7, note: 'Le même « o », écrit avec un Vav : le point est au-dessus du Vav, qui ne se lit pas comme « v ».' },
-        { id: 'qubuts', name: 'Koubouts', fmt: '{c}ֻ', tr: 'ou', lesson: 7, note: 'Trois points en diagonale sous la lettre. Se lit « ou ».' },
-        { id: 'shuruk', name: 'Chourouk', fmt: '{c}וּ', tr: 'ou', lesson: 7, note: 'Un Vav avec un point au milieu : « ou ».' },
-        { id: 'sheva', name: 'Chéva', fmt: '{c}ְ', tr: 'é', lesson: 8, silent: true, note: 'Deux points l\'un au-dessus de l\'autre sous la lettre. Au début d\'un mot : un « é » très bref (בְּרָכָה : « bé-ra-kha »). À la fin d\'une syllabe : on ne l\'entend pas (יִשְׂרָאֵל : « Yis-ra-èl »).' },
-        { id: 'hirikm', name: 'Hirik plein', fmt: '{c}ִי', tr: 'i', lesson: 8, note: 'Le Yod après le Hirik ne se lit pas : il allonge le « i » (מִי : « mi »).' },
-        { id: 'tseremi', name: 'Tséré plein', fmt: '{c}ֵי', tr: 'é', lesson: 8, note: 'Le Yod après le Tséré ne se lit pas : il allonge le « é ».' },
-        { id: 'kamatsh', name: 'Kamats et Hé', fmt: '{c}ָה', tr: 'a', trAsh: 'o', lesson: 8, note: 'Un Hé en fin de mot, après un Kamats, ne se lit pas : il porte la voyelle (מָה : « ma »).' }
+        { id: 'patah', name: 'Patah', fmt: '{c}ַ', tr: 'a', lesson: 6, note: 'Un petit trait sous la lettre. Se lit « a ».' },
+        { id: 'kamats', name: 'Kamats', fmt: '{c}ָ', tr: 'a', trAsh: 'o', lesson: 6, note: 'Un trait avec une petite jambe en dessous, comme un T, sous la lettre. Les séfarades le lisent « a », les ashkénazes « o ».' },
+        { id: 'segol', name: 'Ségol', fmt: '{c}ֶ', tr: 'è', lesson: 6, note: 'Trois points en triangle sous la lettre. Se lit « è », comme dans « père ».' },
+        { id: 'tsere', name: 'Tséré', fmt: '{c}ֵ', tr: 'é', lesson: 6, note: 'Deux points côte à côte sous la lettre. Se lit « é ».' },
+        { id: 'hirik', name: 'Hirik', fmt: '{c}ִ', tr: 'i', lesson: 6, note: 'Un seul point sous la lettre. Se lit « i ».' },
+        { id: 'holam', name: 'Holam', fmt: '{c}ֹ', tr: 'o', lesson: 7, note: 'Un point au-dessus de la lettre, à gauche. Se lit « o ».' },
+        { id: 'holamv', name: 'Holam plein', fmt: '{c}וֹ', tr: 'o', lesson: 7, note: 'Le même « o », écrit avec un Vav : le point est au-dessus du Vav, qui ne se lit pas comme « v ».' },
+        { id: 'qubuts', name: 'Koubouts', fmt: '{c}ֻ', tr: 'ou', lesson: 7, note: 'Trois points en diagonale sous la lettre. Se lit « ou ».' },
+        { id: 'shuruk', name: 'Chourouk', fmt: '{c}וּ', tr: 'ou', lesson: 7, note: 'Un Vav avec un point au milieu : « ou ».' },
+        { id: 'sheva', name: 'Chéva', fmt: '{c}ְ', tr: 'é', lesson: 8, silent: true, note: 'Deux points l\'un au-dessus de l\'autre sous la lettre. Au début d\'un mot : un « é » très bref (בְּרָכָה : « bé-ra-kha »). À la fin d\'une syllabe : on ne l\'entend pas (יִשְׂרָאֵל : « Yis-ra-èl »).' },
+        { id: 'hirikm', name: 'Hirik plein', fmt: '{c}ִי', tr: 'i', lesson: 8, note: 'Le Yod après le Hirik ne se lit pas : il allonge le « i » (מִי : « mi »).' },
+        { id: 'tseremi', name: 'Tséré plein', fmt: '{c}ֵי', tr: 'é', lesson: 8, note: 'Le Yod après le Tséré ne se lit pas : il allonge le « é ».' },
+        { id: 'kamatsh', name: 'Kamats et Hé', fmt: '{c}ָה', tr: 'a', trAsh: 'o', lesson: 8, note: 'Un Hé en fin de mot, après un Kamats, ne se lit pas : il porte la voyelle (מָה : « ma »).' }
     ];
     var BY_VOWEL = {};
     VOWELS.forEach(function (v) { BY_VOWEL[v.id] = v; });
     function vowel(id) { return BY_VOWEL[id] || null; }
     function vowelSound(v, rite) { return riteOf(rite) === 'ashkenaze' && v.trAsh ? v.trAsh : v.tr; }
     function vowelsOf(n) { return VOWELS.filter(function (v) { return v.lesson === n; }); }
-    // Les voyelles qui se lisent (le Chéva, qui se lit parfois « é » et parfois pas du tout, n'entre pas dans les syllabes à lire).
+    // Les voyelles qui se lisent (le Chéva, qui se lit parfois « é » et parfois pas du tout, n'entre pas dans les syllabes à lire).
     function vowelsUpTo(n) { return VOWELS.filter(function (v) { return v.lesson <= n && !v.silent; }); }
 
     // Les voyelles qui se ressemblent : à reconnaître au premier coup d'œil. Les consonnes d'entraînement sont celles dont le son ne change pas.
@@ -282,7 +282,7 @@
     }
 
     // --- L'écriture Rachi --------------------------------------------------------------------------------------------------------------------------
-    // Ce sont les mêmes lettres, dans une autre écriture (la police « HX Rashi », Noto Rashi Hebrew) : aucune lettre nouvelle, donc aucun son nouveau. Chaque lettre est donnée par sa forme
+    // Ce sont les mêmes lettres, dans une autre écriture (la police « HX Rashi », Noto Rashi Hebrew) : aucune lettre nouvelle, donc aucun son nouveau. Chaque lettre est donnée par sa forme
     // CARRÉE (ch) ; le Chin est ici sans point, comme dans un texte non vocalisé (la lettre carrée du cours est, elle, avec son point). `note` : ce qu'on voit sur la forme Rachi,
     // seulement quand c'est sûr (relevé sur le dessin de la police) ; les autres lettres sont à reconnaître sans description.
     var RASHI = [
@@ -300,7 +300,7 @@
         { ch: 'א', lesson: 12 }, { ch: 'ב', lesson: 12 }, { ch: 'ד', lesson: 12 }, { ch: 'ה', lesson: 12 }, { ch: 'ר', lesson: 12 },
         { ch: 'ס', lesson: 13, note: 'Un ovale avec une petite pointe en bas à gauche.' },
         { ch: 'ם', lesson: 13, note: 'Un ovale fermé, sans pointe.' },
-        { ch: 'ש', lesson: 13, note: 'Très éloignée du Chin carré : une forme anguleuse. Sans point, on devine « ch » ou « s » d\'après le mot.' },
+        { ch: 'ש', lesson: 13, note: 'Très éloignée du Chin carré : une forme anguleuse. Sans point, on devine « ch » ou « s » d\'après le mot.' },
         { ch: 'כ', lesson: 13 }, { ch: 'מ', lesson: 13 }, { ch: 'פ', lesson: 13 }, { ch: 'צ', lesson: 13 }
     ];
     var BY_RASHI = {};
@@ -319,7 +319,7 @@
     function rgroupLesson(g) { return Math.max.apply(null, g.letters.map(function (c) { return BY_RASHI[c].lesson; })); }
 
     // Des mots en écriture Rachi (sans voyelles) : `lesson` est la leçon Rachi où ils apparaissent (leurs lettres sont déjà vues). Aux leçons 10 à 13 : des mots courts ; à la leçon 14 : des
-    // morceaux du commentaire de Rachi sur Béréchit 1:1 (« Bereshit bara. Amar Rabbi Yits'hak… »). trAsh : kamats lu « o », tav sans point lu « s ».
+    // morceaux du commentaire de Rachi sur Béréchit 1:1 (« Bereshit bara. Amar Rabbi Yits'hak… »). trAsh : kamats lu « o », tav sans point lu « s ».
     var RASHI_WORDS = [
         { he: 'חג', tr: '\'hag', fr: 'fête', lesson: 10 }, { he: 'טל', tr: 'tal', fr: 'rosée', lesson: 10 }, { he: 'גל', tr: 'gal', fr: 'vague', lesson: 10 },
         { he: 'קל', tr: 'kal', fr: 'léger', lesson: 10 }, { he: 'נח', tr: 'No\'ha', fr: 'Noé', lesson: 10 }, { he: 'לח', tr: 'la\'h', fr: 'humide', lesson: 10 },
@@ -393,12 +393,12 @@
     ];
     function cursiveWordsOf(n) { return CURSIVE_WORDS.filter(function (w) { return w.lesson === n; }); }
 
-    // Les deux écritures « à lettres différentes » du cours, décrites pour générer leurs cartes : Rachi (leçons 10 à 14) et la cursive (leçons 15 à 18).
+    // Les deux écritures « à lettres différentes » du cours, décrites pour générer leurs cartes : Rachi (leçons 10 à 14) et la cursive (leçons 15 à 18).
     var SCRIPT_RASHI = { id: 'rashi', letters: RASHI, by: BY_RASHI, groups: RASHI_GROUPS, words: RASHI_WORDS, lastLetterLesson: 13, readingLesson: 14 };
     var SCRIPT_CURSIVE = { id: 'cursive', letters: CURSIVE, by: BY_CURSIVE, groups: CURSIVE_GROUPS, words: CURSIVE_WORDS, lastLetterLesson: 17, readingLesson: 18 };
     function scriptOf(n) { return n >= 15 ? SCRIPT_CURSIVE : SCRIPT_RASHI; }
 
-    // La police de l'écriture manuscrite (réglage de l'écran « Lire l'hébreu ») : Gveret Levin par défaut, ou Playpen Sans Hebrew.
+    // La police de l'écriture manuscrite (réglage de l'écran « Lire l'hébreu ») : Gveret Levin par défaut, ou Playpen Sans Hebrew.
     var CURSIVE_FONTS = ['gveret', 'playpen'];
     function normalizeCursiveFont(value) { return CURSIVE_FONTS.indexOf(value) >= 0 ? value : 'gveret'; }
 
@@ -409,8 +409,8 @@
     //   vowel   { id, shown, tr }             la fiche d'une voyelle, posée sur un Mem (shown : la syllabe, tr : sa lecture)
     //   (`syl: true` sur les cartes des leçons de voyelles : la consigne parle de syllabes ou de voyelles, pas de lettres)
 //   compare { items: [{ he, name, tip }] } les lettres (ou les voyelles) d'un groupe côte à côte
-    //   find    { by: 'name' | 'sound', target, name | tr, options }   « Touche le Lamed » / « Touche la lettre (la syllabe) qui se lit « m » »
-    //   sound   { shown, options, answer }    « Comment se lit cela ? » (options : des transcriptions ; `shown` : la lettre avec son point, ou la syllabe)
+    //   find    { by: 'name' | 'sound', target, name | tr, options }   « Touche le Lamed » / « Touche la lettre (la syllabe) qui se lit « m » »
+    //   sound   { shown, options, answer }    « Comment se lit cela ? » (options : des transcriptions ; `shown` : la lettre avec son point, ou la syllabe)
     //   odd     { cells, index, base, odd }   la lettre (la syllabe) différente, dans une rangée de six (index : sa place)
     //   pairs   { items: [{ id, he, label }] } associer quatre lettres à leur nom, ou quatre syllabes à leur lecture
     //   compose { tr, ch, vtr, consonants, vowels: [{ id, label, tr }] }   écrire une syllabe en choisissant sa consonne et sa voyelle
@@ -504,7 +504,7 @@
         VOWEL_GROUPS.filter(function (g) { return vgroupLesson(g) === n; }).forEach(function (g) {
             cards.push({ kind: 'compare', syl: true, items: g.forms.map(function (id) { return { he: syllable('מ', id, rite).he, name: BY_VOWEL[id].name, tip: g.tips[id] }; }) });
         });
-        // « Touchez la syllabe qui se lit « mé » » : même consonne, voyelles différentes.
+        // « Touchez la syllabe qui se lit « mé » » : même consonne, voyelles différentes.
         Quiz.shuffle(heard.length ? heard : pool, rng).slice(0, 3).forEach(function (v) {
             var ch = Quiz.shuffle(SYL_CONSONANTS, rng)[0];
             var target = syllable(ch, v.id, rite);
@@ -512,7 +512,7 @@
             if (options.length < 3) return;
             cards.push({ kind: 'find', syl: true, by: 'sound', target: target.he, tr: target.tr, options: Quiz.shuffle(options, rng).map(function (x) { return x.he; }) });
         });
-        // « Comment se lit cette syllabe ? »
+        // « Comment se lit cette syllabe ? »
         Quiz.shuffle(heard.length ? heard : pool, rng).slice(0, 2).forEach(function (v) {
             var target = syllable(Quiz.shuffle(SYL_CONSONANTS, rng)[0], v.id, rite);
             var options = distinctSyllables(pool, rite, 4, rng, target);
@@ -535,8 +535,8 @@
     }
 
     // Les leçons d'une autre écriture (Rachi : 10 à 14 ; manuscrite : 15 à 18) : une fiche par lettre (la forme en grand, la forme carrée à côté), les formes qui se ressemblent, puis des
-    // exercices dans les deux sens (reconnaître la lettre carrée d'une forme, et l'inverse), l'intrus, les paires, et la lecture de mots. Toutes ces cartes portent `rashi: true` (« autre
-    // écriture ») ; celles de l'écriture manuscrite portent en plus `cursive: true`.
+    // exercices dans les deux sens (reconnaître la lettre carrée d'une forme, et l'inverse), l'intrus, les paires, et la lecture de mots. Toutes ces cartes portent `rashi: true` (« autre
+    // écriture ») ; celles de l'écriture manuscrite portent en plus `cursive: true`.
     function rashiCards(n, rite, rng) {
         var S = scriptOf(n);
         var cursive = S === SCRIPT_CURSIVE;
@@ -573,7 +573,7 @@
     // La leçon où un groupe de formes est entièrement vu.
     function rgroupOf(S, g) { return Math.max.apply(null, g.letters.map(function (c) { return S.by[c].lesson; })); }
 
-    // « Quelle est cette forme en lettre carrée ? » (dir 'toSquare') ou l'inverse (dir 'toRashi') : quatre propositions, dont des formes voisines (celles du groupe, s'il y en a un).
+    // « Quelle est cette forme en lettre carrée ? » (dir 'toSquare') ou l'inverse (dir 'toRashi') : quatre propositions, dont des formes voisines (celles du groupe, s'il y en a un).
     function rpickCard(S, pool, ch, dir, rng) {
         var mates = [];
         S.groups.forEach(function (g) { if (g.letters.indexOf(ch) >= 0) g.letters.forEach(function (c) { if (c !== ch && mates.indexOf(c) < 0 && S.by[c] && pool.some(function (p) { return p.ch === c; })) mates.push(c); }); });
@@ -590,7 +590,7 @@
     }
 
     // Écrire une syllabe : choisir sa consonne parmi quatre, sa voyelle parmi quatre. Bonne réponse : la bonne consonne, et une voyelle qui se lit pareil (Patah et Kamats se lisent
-    // tous deux « a » chez les séfarades).
+    // tous deux « a » chez les séfarades).
     function composeCard(ch, v, pool, rite, rng) {
         var target = syllable(ch, v.id, rite);
         var consonants = Quiz.shuffle(SYL_CONSONANTS.filter(function (c) { return c !== ch; }), rng).slice(0, 3).concat(ch);
@@ -629,8 +629,8 @@
     }
 
     // --- Les jeux --------------------------------------------------------------------------------------------------------------------------------
-    // Deux niveaux de lettres : les 18 premières (leçons 1 à 3) ou toutes (22 lettres et les 5 finales). Les modes « syllabes », « ecritures » et « mots » ont leur propre matière et n'ont pas de niveau.
-    // « ecritures » mêle les manches en Rachi et en écriture manuscrite ; les modes « rachi » et « manuscrit », qui ne jouent que l'une des deux, restent acceptés par createGame
+    // Deux niveaux de lettres : les 18 premières (leçons 1 à 3) ou toutes (22 lettres et les 5 finales). Les modes « syllabes », « ecritures » et « mots » ont leur propre matière et n'ont pas de niveau.
+    // « ecritures » mêle les manches en Rachi et en écriture manuscrite ; les modes « rachi » et « manuscrit », qui ne jouent que l'une des deux, restent acceptés par createGame
     // (anciens réglages, tests) mais ne sont plus proposés à l'écran (MODES).
     // Sept formats de manche : l'intrus (odd), les paires (pairs), la chasse à la lettre (hunt), écrire un mot au clavier (type, rtype : d'après un mot Rachi, ctype : d'après un mot manuscrit), assembler un mot syllabe par
     // syllabe (build) et la lecture éclair (flash).
@@ -777,7 +777,7 @@
         return { type: 'type', id: 't' + w.he, he: w.he, tr: wordTr(w, rite), fr: w.fr, keys: KEYBOARD, options: [0, 1], answer: 0 };
     }
 
-    // Recopier en lettres carrées un mot écrit en Rachi (un seul mot : ceux des leçons 10 à 13, et « Israël »), ou en écriture manuscrite (S = SCRIPT_CURSIVE : les mots des leçons 15 à 18).
+    // Recopier en lettres carrées un mot écrit en Rachi (un seul mot : ceux des leçons 10 à 13, et « Israël »), ou en écriture manuscrite (S = SCRIPT_CURSIVE : les mots des leçons 15 à 18).
     function qRashiType(used, rite, rng, S) {
         S = S || SCRIPT_RASHI;
         var cursive = S === SCRIPT_CURSIVE;
@@ -826,7 +826,7 @@
         var pool = poolOf(level);
         var usedOdd = {};
         var usedPairs = {};
-        var usedCursive = { odd: {}, pairs: {} };   // « ecritures » : les manches manuscrites ont leurs propres tirages
+        var usedCursive = { odd: {}, pairs: {} };   // « ecritures » : les manches manuscrites ont leurs propres tirages
         var usedWords = { type: {}, rtype: {}, ctype: {}, build: {}, flash: {}, hunt: {} };
         var out = [];
         Quiz.shuffle(PLANS[mode] || PLANS.all, rng).forEach(function (type) {

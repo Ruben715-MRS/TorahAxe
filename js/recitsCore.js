@@ -89,7 +89,7 @@
     }
 
     // La hauteur estimée d'un chapitre affiché (en pixels, sur un téléphone de 390 px de large, texte à la taille normale) : sert au défilement automatique
-    // « finir en X minutes » à prévoir ce qu'il reste à parcourir dans les chapitres pas encore affichés. Les coefficients viennent d'un ajustement aux
+    // « finir en X minutes » à prévoir ce qu'il reste à parcourir dans les chapitres pas encore affichés. Les coefficients viennent d'un ajustement aux
     // hauteurs réellement mesurées de 71 chapitres (10 récits) : une base par chapitre, 3,9 px par mot, 263 px par figure, et deux corrections : le chapitre
     // d'ouverture n'a pas de base (son en-tête la compense) et le dernier ajoute le bloc de fin (la suite du récit, le quiz). Erreur moyenne : 4 à 6 %
     // sur ce qu'il reste à parcourir ; test e2e/prompteur.spec.js, qui la remesure. À refaire si la mise en page des récits change.
@@ -102,7 +102,7 @@
         return PX_BASE + (index === 0 ? PX_OPENING : 0) + (index === chapters.length - 1 ? PX_ENDING : 0) + PX_PER_WORD * chapterWords(ch) + PX_PER_FIGURE * figures;
     }
 
-    // La durée annoncée : un intervalle de dix minutes autour du temps de lecture, arrondi à 5 minutes (« 25-35 min »).
+    // La durée annoncée : un intervalle de dix minutes autour du temps de lecture, arrondi à 5 minutes (« 25-35 min »).
     function readingMinutes(recit) {
         return Math.max(1, Math.round(wordCount(recit) / WORDS_PER_MINUTE));
     }

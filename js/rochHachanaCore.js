@@ -6,7 +6,7 @@
 //  - 'day' : le 1er ou le 2e Tichri (deux jours, en Israël comme en diaspora), avec `day`.
 // `shabbatFirst` : le 1er jour est un Chabbat (on ne sonne pas du Chofar ce jour-là). `eruv` : le 2e jour est un vendredi (Érouv tavchilin la veille).
 // tenDays : les jours suivants, jusqu'à la veille de Kippour.
-// Roch Hachana ne tombe jamais un dimanche, un mercredi ni un vendredi (« lo ADOU Roch »).
+// Roch Hachana ne tombe jamais un dimanche, un mercredi ni un vendredi (« lo ADOU Roch »).
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./hebrewCalendarCore.js'), require('./calendarYearCore.js'));
     else root.RochHachanaCore = factory(root.HebrewCalendarCore, root.CalendarYearCore);

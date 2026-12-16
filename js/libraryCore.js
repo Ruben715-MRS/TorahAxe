@@ -7,7 +7,7 @@
 // Une œuvre : { id, fr, he, genre, author (texte libre : l'auteur, ou l'école qui l'a mise en forme), authorId (l'identifiant d'un maître de la chaîne de
 //   transmission, ou null), from, to (années de l'ère commune ; l'œuvre a été écrite ou mise en forme entre les deux), approx (vrai si la datation varie
 //   selon les sources), place, desc (ce que c'est), trad (l'attribution traditionnelle quand elle diffère de ce que disent les historiens, ou '') }.
-// `life` ('life', 'died', 'contemp' ou '') et `bib` : voir « Complément » plus bas (œuvres datées par la vie de l'auteur).
+// `life` ('life', 'died', 'contemp' ou '') et `bib` : voir « Complément » plus bas (œuvres datées par la vie de l'auteur).
 // Les dates sont celles couramment admises (Encyclopaedia Judaica, Jewish Encyclopedia, Sefaria, notices des éditions). À relire par une personne compétente.
 
 (function (root, factory) {
@@ -143,7 +143,7 @@
     w('hidushei_haim', 'Hidouchei Rabbénou Haïm HaLévi', 'חידושי רבנו חיים הלוי', 'commentaire', 'Rabbi Haïm Soloveitchik de Brisk', 'haim_brisk', 1890, 1918, true, 'Brest-Litovsk', 'L’analyse conceptuelle du Michné Torah du Rambam.');
     w('chazon_ich', 'Hazon Ich', 'חזון איש', 'halakha', 'Rabbi Avraham Yéchayahou Karelitz', 'chazon_ich', 1911, 1953, true, 'Vilnius, Bné Brak', 'Les hidouchim et les réponses du Hazon Ich.');
 
-    // --- Hassidout (les auteurs sont des fiches de la carte « Hassidout ») ---------------------------------------
+    // --- Hassidout (les auteurs sont des fiches de la carte « Hassidout ») ---------------------------------------
     w('toldot_yaakov_yossef', 'Toldot Yaakov Yossef', 'תולדות יעקב יוסף', 'hassidout', 'Rabbi Yaakov Yossef de Polonne', 'yaakov_yosef', 1780, 1780, false, 'Koretz', 'Le premier livre de la Hassidout imprimé : les enseignements du Baal Chem Tov.');
     w('noam_elimelekh', 'Noam Élimélekh', 'נועם אלימלך', 'hassidout', 'Rabbi Élimélekh de Lizhensk', 'elimelech', 1788, 1788, false, 'Lizhensk', 'Sermons sur la Torah et le rôle du tsadik.');
     w('kedushat_levi', 'Kédouchat Lévi', 'קדושת לוי', 'hassidout', 'Rabbi Lévi Yitzhak de Berditchev', 'levi_yitzhak', 1798, 1798, false, 'Berditchev', 'Enseignements sur la Torah et les fêtes.');
@@ -152,10 +152,10 @@
     w('sefat_emet', 'Séfat Émet', 'שפת אמת', 'hassidout', 'Rabbi Yéhouda Aryé Leib Alter de Ger', 'sefat_emet', 1870, 1905, true, 'Ger', 'Sermons sur la Torah et les fêtes, la référence de Ger.');
 
 
-    // --- Complément : la « Bibliographie du Commentaire » (commentaires, études sur Rachi, codes, midrachim, ouvrages de Moussar et de Hassidout) ---------
-    // Ces œuvres sont datées par la vie de l'auteur (« auteur : 1526–1609 »), faute de date de rédaction sûre : `life` vaut alors 'life', 'died' (seule la date de décès est
+    // --- Complément : la « Bibliographie du Commentaire » (commentaires, études sur Rachi, codes, midrachim, ouvrages de Moussar et de Hassidout) ---------
+    // Ces œuvres sont datées par la vie de l'auteur (« auteur : 1526–1609 »), faute de date de rédaction sûre : `life` vaut alors 'life', 'died' (seule la date de décès est
     // connue), 'contemp' (auteur contemporain, sans dates) ou '' (date de l'œuvre). La période (eraOf) se calcule alors au milieu de la vie de l'auteur.
-    // Dans le jeu « Auteur et œuvre », elles sont posées pour « qui a écrit ? » et, quand toute la vie de l'auteur tient dans une même époque, pour « quelle époque ? » ; jamais pour « le plus ancien ». Un authorId qui n'est pas dans la chaîne de transmission est propre à la Bibliothèque. À relire par une personne compétente.
+    // Dans le jeu « Auteur et œuvre », elles sont posées pour « qui a écrit ? » et, quand toute la vie de l'auteur tient dans une même époque, pour « quelle époque ? » ; jamais pour « le plus ancien ». Un authorId qui n'est pas dans la chaîne de transmission est propre à la Bibliothèque. À relire par une personne compétente.
     function b(id, fr, he, genre, author, authorId, from, to, life, approx, place, desc, trad) {
         var o = { id: id, fr: fr, he: he, genre: genre, author: author, authorId: authorId, from: from, to: to, approx: !!approx, place: place, desc: desc, trad: trad || '', life: life || '', bib: true };
         WORKS.push(o);
@@ -189,7 +189,7 @@
     b('maharil_diskin', 'Maharil Diskin', 'מהרי״ל דיסקין', 'commentaire', 'Rabbi Yéhochoua Leib Diskin', null, 1818, 1898, 'life', false, 'Brisk, Jérusalem', 'Un commentaire sur le Pentateuque, par un Rav de plusieurs communautés de Lituanie puis de Jérusalem.');
     b('hirsch_torah', 'Commentaire de Rabbi Hirsch sur le Pentateuque', 'פירוש הרש״ר הירש על התורה', 'commentaire', 'Rabbi Chimchon Raphaël Hirsch', 'hirsch', 1808, 1888, 'life', false, 'Francfort-sur-le-Main', 'Un commentaire en six volumes sur le Pentateuque, par la figure de proue de l’orthodoxie juive moderne allemande.');
     b('hoffmann_torah', 'Commentaires de Rabbi David Tsvi Hoffmann (en allemand)', 'פירוש ר׳ דוד צבי הופמן', 'commentaire', 'Rabbi David Tsvi Hoffmann', null, 1843, 1921, 'life', false, 'Berlin', 'Des commentaires sur la quasi-totalité du Pentateuque, parus en allemand. L’auteur a dirigé le Séminaire rabbinique orthodoxe de Berlin et réfuté les thèses du Révisionnisme biblique.');
-    b('oznaim_latorah', 'Oznaïm LaTorah', 'אזנים לתורה', 'commentaire', 'Rabbi Zalman Sorotzkin (le « Lutzker Rav »)', 'sorotzkin', 1881, 1966, 'life', false, 'Lituanie, Israël', 'Un commentaire du Pentateuque, par un Rabbin influent de Lituanie puis d’Israël.');
+    b('oznaim_latorah', 'Oznaïm LaTorah', 'אזנים לתורה', 'commentaire', 'Rabbi Zalman Sorotzkin (le « Lutzker Rav »)', 'sorotzkin', 1881, 1966, 'life', false, 'Lituanie, Israël', 'Un commentaire du Pentateuque, par un Rabbin influent de Lituanie puis d’Israël.');
     b('emet_leyaakov', 'Emet LéYaakov', 'אמת ליעקב', 'commentaire', 'Rabbi Yaakov Kamenetsky', 'kamenetsky', 1891, 1986, 'life', false, 'Tzitevian, Toronto, New York', 'Des commentaires et propos sur le Pentateuque (Iyounim BeMikra).');
     b('daat_sofrim', 'Daat Sofrim', 'דעת סופרים', 'commentaire', 'Rabbi Haïm D. Rabinowitz', 'rabinowitz', 1950, 2000, 'contemp', true, 'Israël', 'Un commentaire contemporain sur tout le Tanakh (sauf les Cinq Méguilot), par un grand expert biblique, savant et conférencier israélien.');
     b('muenk_voix', 'La Voix de la Torah (et Le Monde des Prières)', '', 'commentaire', 'Rabbi Elie Munk', 'munk', 1900, 1980, 'life', false, 'Paris', 'Un commentaire du Pentateuque paru en français, puis traduit en anglais. Du même auteur, le célèbre Monde des Prières.');
@@ -210,7 +210,7 @@
     b('sefer_zikaron', 'Séfer HaZikaron', 'ספר הזכרון', 'commentaire', 'Rabbi Avraham Bakrat', null, 1480, 1500, '', true, 'Espagne', 'Une étude du commentaire de Rachi sur le Pentateuque, par un contemporain de l’expulsion des Juifs d’Espagne (1492).');
     b('havanat_hamikra', 'Havanat Hamikra', 'הבנת המקרא', 'commentaire', 'Rabbi Wolf Heidenheim', 'heidenheim', 1757, 1832, 'life', false, '', 'Une étude du commentaire de Rachi. Son auteur est un philologue, expert en littérature biblique et en liturgie, dont les éditions du ’Houmach, du Sidour et des Ma’hzorim ont été très populaires.');
     b('rachach', 'Rachach', 'רש״ש', 'commentaire', 'Rabbi Chmouel Strashun', null, 1794, 1872, 'life', false, 'Vilnius', 'Des annotations et gloses sur presque chaque traité de la Michna, du Talmud et sur le Midrach Rabba, imprimées dans les éditions Romm de Vilna.');
-    b('harekhassim', 'HaRékhassim LéBika', 'הרכסים לבקעה', 'commentaire', 'Rabbi Yéhouda Leib Chapira (« Lœb Frankfurter »)', null, 1700, 1799, '', true, 'Allemagne', 'Un commentaire sur le Pentateuque du XVIIIe siècle, par le grand-oncle de Rabbi Chimchon Raphaël Hirsch.');
+    b('harekhassim', 'HaRékhassim LéBika', 'הרכסים לבקעה', 'commentaire', 'Rabbi Yéhouda Leib Chapira (« Lœb Frankfurter »)', null, 1700, 1799, '', true, 'Allemagne', 'Un commentaire sur le Pentateuque du XVIIIe siècle, par le grand-oncle de Rabbi Chimchon Raphaël Hirsch.');
 
     // Midrach
     b('agadat_berechit', 'Agadat Béréchit', 'אגדת בראשית', 'midrash', 'Anonyme', null, 900, 1000, '', true, '', 'Un midrach sur la Genèse, compilé vers le Xe siècle à partir de sources antérieures.');
@@ -237,7 +237,7 @@
     b('imrei_shefer', 'Imrei Chéfer', 'אמרי שפר', 'commentaire', 'Rabbi Chlomo Kluger', 'kluger', 1785, 1869, 'life', false, 'Brody (Galicie)', 'Des commentaires sur le Pentateuque, par un éminent savant du XIXe siècle.');
     b('avnei_nezer', 'Avnei Nézer', 'אבני נזר', 'halakha', 'Rabbi Avraham Borenstein de Sochachov', 'borenstein', 1839, 1910, 'life', false, 'Sochachov', 'Le corpus de responsa d’un éminent Rabbi ’hassidique et érudit du XIXe siècle.');
     b('ktav_sofer', 'Ktav Sofer', 'כתב סופר', 'halakha', 'Rabbi Avraham Chmouel Binyamin Sofer (le Ketav Sofer)', 'ketav_sofer', 1815, 1879, 'life', false, 'Presbourg', 'Un recueil de responsa et un commentaire du Pentateuque, par le fils et successeur du ’Hatam Sofer.');
-    b('chiourim_torah', 'Chiourim chel Torah', 'שיעורי תורה', 'halakha', 'Rabbi Yaakov Yisraël Kanievsky (le « Steipler »)', 'steipler', 1985, 1985, 'died', false, 'Bné Brak', 'Une étude sur les mesures halakhiques réglementaires, par un grand érudit et maître de Torah contemporain.');
+    b('chiourim_torah', 'Chiourim chel Torah', 'שיעורי תורה', 'halakha', 'Rabbi Yaakov Yisraël Kanievsky (le « Steipler »)', 'steipler', 1985, 1985, 'died', false, 'Bné Brak', 'Une étude sur les mesures halakhiques réglementaires, par un grand érudit et maître de Torah contemporain.');
     b('kaftor_vaferah', 'Kaftor VaFéra’h', 'כפתור ופרח', 'reference', 'Rabbi Echtori HaFar’hi', 'farhi', 1282, 1357, 'life', true, 'Terre d’Israël', 'Un ouvrage fameux sur l’histoire, la géographie et les halakhot relatives à Erets Israël.');
     b('tevouot_haarets', 'Tévouot Haarets', 'תבואות הארץ', 'reference', 'Rabbi Yéhossef Schwartz', 'schwartz', 1804, 1865, 'life', false, 'Jérusalem', 'Un manuel de géographie sur l’histoire et les frontières d’Erets Israël, sa topographie, ses sites bibliques et talmudiques, sa flore et sa faune.');
     b('aroukh', 'Aroukh et Aroukh HaChalem', 'ערוך, ערוך השלם', 'reference', 'Rabbi Nathan Yé’hiel de Rome ; version élargie par A. Kohut', null, 1045, 1103, 'life', true, 'Rome', 'Un fameux dictionnaire-compendium médiéval de littérature talmudique ; la version élargie (Aroukh HaChalem) est l’œuvre de A. Kohut, sage du XIXe siècle.');
@@ -304,7 +304,7 @@
         if (!q) return WORKS.slice();
         return WORKS.filter(function (x) { return normalize(x.fr + ' ' + x.author).indexOf(q) !== -1 || x.he.indexOf(String(text).trim()) !== -1; });
     }
-    // Le tri alphabétique : le titre sans accent ni article (« Le Zohar » à Z ; « Commentaire de Rachi sur la Torah » à R), l'apostrophe et le trait d'union comptés comme des espaces.
+    // Le tri alphabétique : le titre sans accent ni article (« Le Zohar » à Z ; « Commentaire de Rachi sur la Torah » à R), l'apostrophe et le trait d'union comptés comme des espaces.
     function sortKey(work) {
         return normalize(work.fr).replace(/^(commentaires?|reponses?) (de la |de l |de |du |des |d )?/, '').replace(/^(le|la|les|l|un|une) /, '');
     }
@@ -325,7 +325,7 @@
         return Object.keys(seen).sort();
     }
     // L'année qui place l'œuvre sur la frise : l'année de rédaction ; pour une œuvre datée par la vie de son auteur, le milieu de cette vie (ou l'année de la mort si on ne
-    // connaît que celle-ci). L'étiquette de la frise ajoute « ~ » quand ce n'est pas une année de rédaction.
+    // connaît que celle-ci). L'étiquette de la frise ajoute « ~ » quand ce n'est pas une année de rédaction.
     function year(work) {
         if (work.life === 'died') return work.to;
         return work.life ? Math.round((work.from + work.to) / 2) : work.from;
@@ -335,7 +335,7 @@
     function chronological(list) {
         return (list || WORKS).slice().sort(function (a, b) { return year(a) - year(b) || a.to - b.to; });
     }
-    // « vers 1565 », « 200–220 », « 1796–1797 ».
+    // « vers 1565 », « 200–220 », « 1796–1797 ».
     function dating(work) {
         if (work.life === 'contemp') return 'auteur contemporain';
         if (work.life === 'died') return 'auteur mort en ' + work.to;

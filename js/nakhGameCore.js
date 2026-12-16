@@ -1,13 +1,13 @@
 // =========================================================================
-// === TORAHAXE — « DANS QUEL LIVRE DU NAKH ? » : LES RÈGLES DU JEU (pur, sans DOM, testé) ===
+// === TORAHAXE — « DANS QUEL LIVRE DU NAKH ? » : LES RÈGLES DU JEU (pur, sans DOM, testé) ===
 // =========================================================================
-// Le pendant de « Dans quelle paracha ? » (js/verseGameCore.js) pour les Prophètes et les Hagiographes, qui n'ont pas de parachiot : on cherche le LIVRE (34 livres : voir js/nakhRefs.js),
+// Le pendant de « Dans quelle paracha ? » (js/verseGameCore.js) pour les Prophètes et les Hagiographes, qui n'ont pas de parachiot : on cherche le LIVRE (34 livres : voir js/nakhRefs.js),
 // et, pour les plus forts, le CHAPITRE. Trois modes, cinq questions chacun, 100 points la question :
-//   - « Livre » (mode 'book') : un verset tiré au hasard ; de quel livre vient-il ? Un indice montre le verset qui suit (dans le même livre) et coûte 20 points, cinq indices au plus ; une mauvaise
+//   - « Livre » (mode 'book') : un verset tiré au hasard ; de quel livre vient-il ? Un indice montre le verset qui suit (dans le même livre) et coûte 20 points, cinq indices au plus ; une mauvaise
 //     réponse coûte 20 points et écarte le livre choisi ; à zéro, le livre est dévoilé (rien n'est gagné).
-//   - « Livre et chapitre » (mode 'chapter') : même verset, même barème pour le livre. Une fois le livre trouvé, il faut donner le chapitre, en UN SEUL essai : le chapitre exact garde tous les
+//   - « Livre et chapitre » (mode 'chapter') : même verset, même barème pour le livre. Une fois le livre trouvé, il faut donner le chapitre, en UN SEUL essai : le chapitre exact garde tous les
 //     points restants ; chaque chapitre d'écart en retire une part (voir `chapterShare`), jusqu'à zéro. Le livre trouvé compte toujours comme une bonne réponse, même si le chapitre est loin.
-//   - « Contenu » (mode 'content') : le résumé d'un chapitre (data/tanakh/resume-<fichier>.json) est affiché, le nom du livre masqué ; de quel livre ? Pas d'indice, cinq essais : 100, 80, 60,
+//   - « Contenu » (mode 'content') : le résumé d'un chapitre (data/tanakh/resume-<fichier>.json) est affiché, le nom du livre masqué ; de quel livre ? Pas d'indice, cinq essais : 100, 80, 60,
 //     40 puis 20 points ; le cinquième essai raté dévoile le livre.
 // Les livres sont tirés au hasard SANS REMISE (cinq livres différents par partie), avec le poids de js/nakhRefs.js (la racine carrée de la taille du livre : les Psaumes et Chroniques ne
 // noient pas Ruth). Un verset n'est tiré que s'il a cinq versets après lui DANS LE MÊME LIVRE (on ne donne jamais en indice le verset d'un autre livre).
@@ -34,7 +34,7 @@
 
     // --- Le chapitre : la distance et les points -------------------------------------------------------------------------------------------------
     // La tolérance d'un livre : le nombre de chapitres d'écart à partir duquel le chapitre ne rapporte plus rien. Elle suit la longueur du livre (un huitième, entre 2 et 6 chapitres) :
-    // 2 chapitres pour Ruth, Esther ou Daniel, 4 pour Proverbes, 6 pour les Psaumes ou Isaïe. Sans cela, dans un livre de quatre chapitres, n'importe quel chapitre serait « proche ».
+    // 2 chapitres pour Ruth, Esther ou Daniel, 4 pour Proverbes, 6 pour les Psaumes ou Isaïe. Sans cela, dans un livre de quatre chapitres, n'importe quel chapitre serait « proche ».
     function tolerance(chapters) { return Math.min(MAX_TOLERANCE, Math.max(MIN_TOLERANCE, Math.round(chapters / 8))); }
 
     // La part des points gardée à `distance` chapitres de la bonne réponse : 1 au chapitre exact, puis une perte égale à chaque chapitre (1/tolérance), 0 à la tolérance.
@@ -49,7 +49,7 @@
     // --- Le résumé d'un chapitre, sans le nom du livre -------------------------------------------------------------------------------------------
     function escapeRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 
-    // Le résumé avec le nom du livre (`hide` de js/nakhRefs.js) remplacé par « … » : « Josué envoie deux espions » → « … envoie deux espions ». Mot entier, majuscules ou non.
+    // Le résumé avec le nom du livre (`hide` de js/nakhRefs.js) remplacé par « … » : « Josué envoie deux espions » → « … envoie deux espions ». Mot entier, majuscules ou non.
     function maskSummary(text, book) {
         var out = String(text || '');
         var names = (Refs.BOOKS[book].hide || []).slice().sort(function (a, b) { return b.length - a.length; });
@@ -89,7 +89,7 @@
 
     function resetRound(state) {
         Quiz.resetRound(state, state.cfg);
-        state.stage = 'book';          // 'book' ; puis 'chapter' (mode « Livre et chapitre ») une fois le livre trouvé
+        state.stage = 'book';          // 'book' ; puis 'chapter' (mode « Livre et chapitre ») une fois le livre trouvé
         state.chapterGuess = null;     // le chapitre donné
         state.distance = null;         // son écart avec le bon chapitre
         state.kept = null;             // la part des points gardée
@@ -111,7 +111,7 @@
         return state;
     }
 
-    // --- Mode « Contenu » ---------------------------------------------------------------------------------------------------------------------------
+    // --- Mode « Contenu » ---------------------------------------------------------------------------------------------------------------------------
     // `summaries` : { <fichier>: { chapters: [résumés] } } (les fichiers data/tanakh/resume-<fichier>.json).
     function makeContentQuestion(summaries, book, chapter) {
         var b = Refs.BOOKS[book];
@@ -167,7 +167,7 @@
     function hint(state) { return Quiz.roundHint(state, cfgOf(state)); }
 
     // Une réponse sur le livre (indice dans NakhRefs.BOOKS). ['right'] (les points restants sont gagnés), ['wrong'] (20 points de moins, le livre est écarté), ['wrong', 'revealed'] quand cette
-    // erreur fait tomber les points à zéro ; [] si rien ne se passe. Dans le mode « Livre et chapitre », le bon livre ne termine pas la question : ['book'], puis `guessChapter`.
+    // erreur fait tomber les points à zéro ; [] si rien ne se passe. Dans le mode « Livre et chapitre », le bon livre ne termine pas la question : ['book'], puis `guessChapter`.
     function guessBook(state, book) {
         var q = question(state);
         if (!q || !(book >= 0) || state.over || state.resolved || state.stage !== 'book') return [];
@@ -180,7 +180,7 @@
         return Quiz.roundGuess(state, book, right, cfgOf(state));
     }
 
-    // Le chapitre (de 1 au nombre de chapitres du livre), en un seul essai, une fois le livre trouvé (mode « Livre et chapitre »). ['right'] : les points gardés sont gagnés (peut-être 0) ;
+    // Le chapitre (de 1 au nombre de chapitres du livre), en un seul essai, une fois le livre trouvé (mode « Livre et chapitre »). ['right'] : les points gardés sont gagnés (peut-être 0) ;
     // `state.distance`, `state.kept` et `state.points` disent l'écart, la part gardée et les points gagnés. [] si rien ne se passe.
     function guessChapter(state, chapter) {
         var q = question(state);

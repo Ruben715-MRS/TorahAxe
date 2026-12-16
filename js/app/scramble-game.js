@@ -1,8 +1,8 @@
 // =========================================================================
-// === « LE VERSET EN DÉSORDRE » : LE JEU DES MOTS À REMETTRE EN ORDRE (onglet « Jouer ») ===
+// === « LE VERSET EN DÉSORDRE » : LE JEU DES MOTS À REMETTRE EN ORDRE (onglet « Jouer ») ===
 // =========================================================================
 // Les règles sont dans js/scrambleGameCore.js (pur, testé) : un verset de la Torah coupé en mots, donnés en désordre ; 100 points en jeu, 20 par indice (un mot se place seul) et
-// 20 par vérification fausse (les mots bien placés restent fixés). Ici : le chargement du texte (les cinq livres de data/tanakh/, partagés avec « Dans quelle paracha ? » quand ce jeu
+// 20 par vérification fausse (les mots bien placés restent fixés). Ici : le chargement du texte (les cinq livres de data/tanakh/, partagés avec « Dans quelle paracha ? » quand ce jeu
 // les a déjà lus), les places et les mots à toucher, la traduction facultative et la fiche. On touche un mot pour le poser à la première place libre, et un mot posé pour le reprendre.
 // Les places vont de droite à gauche, comme l'hébreu. Tout ce qui vient des données passe par textContent.
 

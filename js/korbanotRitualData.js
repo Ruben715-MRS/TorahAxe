@@ -3,7 +3,7 @@
 // =========================================================================
 // Pour chaque sorte d'offrande : où on l'abat, où va le sang, ce qu'on fait du reste du sang, qui mange la viande et où, et jusqu'à quand.
 // Les textes suivent le Lévitique (1 à 7), l'Exode 12, les Nombres 18 et la Michna (Zevachim 5, Pessahim 5), vérifiés sur data/tanakh ; la
-// division en « sainteté suprême » (kodechei kodachim) et « moindre sainteté » (kodachim kalim) est celle de la tradition. Les repères du
+// division en « sainteté suprême » (kodechei kodachim) et « moindre sainteté » (kodachim kalim) est celle de la tradition. Les repères du
 // diagramme de l'autel (`bloodMark`, `residualMark`) sont lus par js/app/korbanot-ritual.js. Contenu écrit à la main en français : **à relire par
 // une personne compétente**. Testé dans tests/korbanotRitual.test.js.
 

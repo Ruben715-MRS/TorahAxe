@@ -2,11 +2,11 @@
 // === SOUCCOT : LA CARTE DE L'ACCUEIL ET L'ÉCRAN DE LA FÊTE ===
 // =========================================================================
 // De la veille de Souccot (14 Tichri) à Sim'hat Torah, la carte de droite de l'accueil devient la carte de Souccot (vert palme) :
-// une jauge « jour N / 9 » (8 en Israël) : les sept jours de Souccot, puis Chemini Atséret et Sim'hat Torah.
+// une jauge « jour N / 9 » (8 en Israël) : les sept jours de Souccot, puis Chemini Atséret et Sim'hat Torah.
 // L'écran : le sens du jour, la soucca et ses bénédictions, le loulav (pas le Chabbat), le Hallel et les Hocha'anot, les téfilines à 'Hol haMoed
 // selon le rite, Hocha'ana Rabba, Chemini Atséret (la pluie, Yizkor) et Sim'hat Torah (les hakafot), les Ouchpizin du jour, l'Érouv tavchilin
-// et les bougies quand il le faut, et une barre fixe « Lois et coutumes » | « Soucca » (la veille, Chemini Atséret, Sim'hat Torah) ou « Loulav »
-// (du 1er au 7e jour) | « Siddour ». Sans cases à cocher : pendant la fête, on n'utilise pas d'appareil électronique.
+// et les bougies quand il le faut, et une barre fixe « Lois et coutumes » | « Soucca » (la veille, Chemini Atséret, Sim'hat Torah) ou « Loulav »
+// (du 1er au 7e jour) | « Siddour ». Sans cases à cocher : pendant la fête, on n'utilise pas d'appareil électronique.
 // La phase vient de js/souccotCore.js ; les textes, du groupe `souccot` du Siddour (scripts/build_souccot.js).
 
 let souccotReturn = 'screen-main';
@@ -42,7 +42,7 @@ function souccotRing(s, forCard) {
     return checkRing({ n: n, total: s.total, ratio: n / s.total }, t(s.phase === 'eve' ? 'souccot.center_eve' : 'souccot.center'), 'souccot-ring', forCard);
 }
 
-// « Souccot · jour 1 », « 'Hol haMoed · jour 4 », « Hocha'ana Rabba », « Chemini Atséret », « Sim'hat Torah », « Souccot · ce soir ».
+// « Souccot · jour 1 », « 'Hol haMoed · jour 4 », « Hocha'ana Rabba », « Chemini Atséret », « Sim'hat Torah », « Souccot · ce soir ».
 function souccotCardLabel(s) {
     if (s.phase === 'eve') return t('souccot.card_eve');
     if (s.kind === 'chemini' || s.kind === 'simhat' || s.kind === 'hr') return t('souccot.card_day_n', { n: s.day });

@@ -22,7 +22,7 @@ function stopTimer() {
 }
 
 // Certains noms de thème se terminent par une période entre parenthèses
-// (« Le Watergate (1972-1974) », « La guerre des Malouines (1982) »...), ce
+// (« Le Watergate (1972-1974) », « La guerre des Malouines (1982) »...), ce
 // qui est précieux dans les menus de navigation mais donnerait la réponse
 // si on l'affichait tel quel comme indice pendant un défi. On retire donc
 // cette parenthèse finale uniquement à l'affichage, ici, sans toucher au
@@ -64,17 +64,17 @@ function pickNextEvent() {
     questionStartTime = Date.now();
     A11y.announce([pendingPlacementAnnouncement, t('game.announce_next', { title: eventToPlace.titre })].filter(Boolean).join(' '));
     pendingPlacementAnnouncement = '';
-    // L'événement en jeu reste « en main », épinglé en bas de l'écran, date masquée
+    // L'événement en jeu reste « en main », épinglé en bas de l'écran, date masquée
     const hand = document.getElementById('hand');
     hand.classList.remove('hand-revealed');
     document.getElementById('hand-kicker').innerText =
         (placedEvents.length === 1) ? t('game.hand_kicker_first') : t('game.hand_kicker_default');
     document.getElementById('hand-year').innerText = '?';
     // Défis du jour/hebdomadaire : les événements viennent de thèmes très
-    // divers, et un titre seul manque parfois de contexte (« Fondation
-    // légendaire par saint Marin », « Colonisation française »...). On
+    // divers, et un titre seul manque parfois de contexte (« Fondation
+    // légendaire par saint Marin », « Colonisation française »...). On
     // rappelle donc le thème d'origine entre parenthèses tant que
-    // l'événement est « en main » ; une fois placé sur la frise, buildEntry
+    // l'événement est « en main » ; une fois placé sur la frise, buildEntry
     // n'affiche plus que le titre, comme dans les autres modes.
     const challengeEventsWithLocation = dailyChallengeMode
         ? dailyChallengeEventsWithLocation
@@ -237,7 +237,7 @@ function toggleAxesLegendPin() {
 // RENDU DE LA COLONNE CHRONOLOGIQUE
 // Un intervalle d'insertion nommé est intercalé entre chaque repère :
 // le joueur choisit explicitement la fourchette où il pense placer l'événement.
-// Le bouton « disposition » de la barre : en Découverte seulement, et seulement sur les grands écrans (là où la
+// Le bouton « disposition » de la barre : en Découverte seulement, et seulement sur les grands écrans (là où la
 // disposition en paysage existe). Il ouvre les Réglages sur ce choix, pour le changer au moment où l'on en a besoin.
 function updateLayoutButton() {
     const btn = document.getElementById('hud-layout-btn');
@@ -284,7 +284,7 @@ function renderTimeline() {
         for (let i = 0; i <= placedEvents.length; i++) {
             if (isPlaying) {
                 const slot = buildSlot(i);
-                // Clé de glissement : un intervalle est « celui qui sépare ces deux repères ».
+                // Clé de glissement : un intervalle est « celui qui sépare ces deux repères ».
                 const before = placedEvents[i - 1];
                 const after = placedEvents[i];
                 slot.dataset.flip = 's:' + (before ? before.id : '^') + '>' + (after ? after.id : '$');
@@ -335,7 +335,7 @@ function renderAxisLanes(timeline) {
     });
 }
 
-// Libellé de l'intervalle : « Avant 1789 », « Entre 1789 et 1848 », « Après 1981 »
+// Libellé de l'intervalle : « Avant 1789 », « Entre 1789 et 1848 », « Après 1981 »
 function slotLabel(index) {
     const before = placedEvents[index - 1];
     const after = placedEvents[index];
@@ -366,7 +366,7 @@ function buildEntry(evt) {
         const color = getAxisColor(evt.axe);
         if (color) {
             // Sur grand écran, la carte porte un liseré de cette couleur
-            // (voir « .entry[data-axis] » dans css/style.css).
+            // (voir « .entry[data-axis] » dans css/style.css).
             row.dataset.axis = color.name;
             row.style.setProperty('--axis-c', color.border);
             axeHtml = `<span class="entry-axe-badge" data-axis="${color.name}" title="${escapeHtml(evt.axe)}">${escapeHtml(evt.axe)}</span>`;
@@ -393,7 +393,7 @@ function buildEntry(evt) {
     }
     row.onclick = () => {
         // Défis du jour/hebdomadaire : les événements viennent de thèmes
-        // divers, donc on affiche la ligne « Jouer sur ce thème »
+        // divers, donc on affiche la ligne « Jouer sur ce thème »
         // (.modal-theme-row) pour pouvoir rejoindre le thème d'origine —
         // sans proposer de repiochage, qui n'a pas de sens pour un tirage
         // commun à tous les joueurs.
@@ -430,8 +430,8 @@ function focusEntry(eventId, extraClass) {
 
 // Calcule et applique les points d'une réponse (frise ou Quiz), et fait évoluer le
 // combo en conséquence. gap = écart en années entre la date réelle et la réponse
-// choisie (0 si la réponse est parfaite). Voir la modale « Explications du calcul
-// des points » pour le détail pédagogique de cette formule.
+// choisie (0 si la réponse est parfaite). Voir la modale « Explications du calcul
+// des points » pour le détail pédagogique de cette formule.
 function awardPoints(gap, isPerfect, opts = {}) {
     if (currentMode === 'training' || currentMode === 'discovery') return 0;
     const ratio = Math.max(0, 1 - gap / currentGameSpan);

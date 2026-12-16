@@ -1,5 +1,5 @@
 // =========================================================================
-// === LA CHRONOLOGIE (DONNÉES ET RÈGLES, outil « Explorer ») ===
+// === LA CHRONOLOGIE (DONNÉES ET RÈGLES, outil « Explorer ») ===
 // =========================================================================
 // Une grande frise où l'on voit, au même endroit, ce qui se passe en même temps : les époques, le Michkan et le Temple, les prophètes, les juges et les rois,
 // les événements. Pur, sans DOM : testé dans tests/chronologieCore.test.js. Les données sont dans data/chronologie.json ; les rois de Juda et le début
@@ -8,7 +8,7 @@
 // Un élément : { id, voie, fr, he?, from, to?, approx?, kind?, saut?, note?, gen?, outil? }
 //   from, to : années depuis la création du monde (AM) ; sans `to`, c'est un repère ponctuel ;
 //   approx : date approximative (≈) ;  kind : 'detail' (barre secondaire), 'oppression' (domination étrangère) ;
-//   saut : l'époque a un bouton de saut dans l'écran ;  gen : identifiant d'une personne de la généalogie ;  outil : l'outil à ouvrir (« mishkan »).
+//   saut : l'époque a un bouton de saut dans l'écran ;  gen : identifiant d'une personne de la généalogie ;  outil : l'outil à ouvrir (« mishkan »).
 // La datation est celle de la tradition (Séder Olam) : l'année N de la création est 3761 − N av. J.-C. L'année 3761 est l'an 1 de l'ère commune.
 // Quand une partie du livre d'origine (création, puis 3338 à nos jours) sera ajoutée, on élargit `plage` et on ajoute des éléments, sans toucher au code.
 
@@ -33,7 +33,7 @@
     // `mode` : 'am' (années hébraïques) ou 'civil'.
     function yearLabel(am, mode) { return mode === 'civil' ? civilLabel(am) : amLabel(am); }
 
-    // Les dates d'un élément : « AM 2448–2488 » ou « 1313 av. J.-C. – 1273 av. J.-C. », précédées de ≈ quand elles sont approximatives.
+    // Les dates d'un élément : « AM 2448–2488 » ou « 1313 av. J.-C. – 1273 av. J.-C. », précédées de ≈ quand elles sont approximatives.
     function dating(item, mode) {
         var ap = item.approx ? '≈ ' : '';
         if (item.to === undefined || item.to === item.from) return ap + yearLabel(item.from, mode);
@@ -53,7 +53,7 @@
     // --- Les rois : depuis js/genealogyChronology.js -----------------------------------------------------------------------------
     function yearsOf(length) {
         var m = /^(\d+) an/.exec(length || '');
-        return m ? parseInt(m[1], 10) : 0;    // « 6 mois », « 7 jours » : pas d'années entières
+        return m ? parseInt(m[1], 10) : 0;    // « 6 mois », « 7 jours » : pas d'années entières
     }
     function kingNote(k, trad) {
         var parts = [k.length ? 'Durée du règne : ' + k.length + '.' : ''];

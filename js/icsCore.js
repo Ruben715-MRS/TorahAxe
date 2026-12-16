@@ -6,8 +6,8 @@
 //  - Roch 'Hodech (un ou deux jours) ;
 //  - chaque Chabbat avec sa paracha ;
 //  - les dates personnelles du registre (Hazkarot, anniversaires hébraïques), marquées PRIVÉES.
-// Tout est calculé ici, sur l'appareil : rien n'est envoyé nulle part. Tous les événements sont des « journées entières » (DTSTART;VALUE=DATE) : le jour hébraïque commence
-// la veille au soir, ce que dit la description (« Commence la veille au soir »), pas l'horaire de l'événement, qui dépend du lieu (les horaires sont dans l'écran Zmanim).
+// Tout est calculé ici, sur l'appareil : rien n'est envoyé nulle part. Tous les événements sont des « journées entières » (DTSTART;VALUE=DATE) : le jour hébraïque commence
+// la veille au soir, ce que dit la description (« Commence la veille au soir »), pas l'horaire de l'événement, qui dépend du lieu (les horaires sont dans l'écran Zmanim).
 // Les textes (noms de fêtes, de mois, de parachiot) viennent de `names`, fournis par l'écran (ui/fr.json) : ce fichier ne contient aucune phrase à traduire.
 // Les règles des fêtes sont celles de js/hebrewCalendarCore.js, celles des dates personnelles de js/personalDatesCore.js (contenu halakhique à faire relire par une personne compétente).
 (function (root, factory) {
@@ -58,7 +58,7 @@
     // --- Les événements ------------------------------------------------------------------------------------------------------------------------
     // opts : { fromFixed, toFixed (inclus), israel, habad, rite, items (registre des dates personnelles), include: { feasts, roshChodesh, shabbat, personal, modern }, names }
     // names : { feast(id) → nom ; month(année, idDuMois) → nom ; roshChodesh(nomDuMois) → titre ; shabbat(texteDeLaParacha | null) → titre ; parasha(indices) → texte | null ;
-    //           eve() → « Commence la veille au soir » ; hebrewDate({ day, month, year }) → texte ; personal(item, occurrence) → { summary, description } }
+    //           eve() → « Commence la veille au soir » ; hebrewDate({ day, month, year }) → texte ; personal(item, occurrence) → { summary, description } }
     // Renvoie [{ uid, kind, start, end (inclus), summary, description, category, priv }] triés par jour.
     function events(opts) {
         var names = opts.names || {};
@@ -150,7 +150,7 @@
             lines.push('SUMMARY:' + escapeText(e.summary));
             if (e.description) lines.push('DESCRIPTION:' + escapeText(e.description));
             if (e.category) lines.push('CATEGORIES:' + escapeText(e.category));
-            lines.push('TRANSP:TRANSPARENT');                                          // une fête ne rend pas l'agenda « occupé »
+            lines.push('TRANSP:TRANSPARENT');                                          // une fête ne rend pas l'agenda « occupé »
             if (e.priv) lines.push('CLASS:PRIVATE');
             lines.push('END:VEVENT');
         });
@@ -164,7 +164,7 @@
     }
 
     // --- Remettre le fichier à l'appareil -----------------------------------------------------------------------------------------------------
-    // L'utilisateur qui ferme la feuille de partage n'a pas commis d'erreur : on le sait à ce que le plugin ou le navigateur annonce (« Share canceled », AbortError).
+    // L'utilisateur qui ferme la feuille de partage n'a pas commis d'erreur : on le sait à ce que le plugin ou le navigateur annonce (« Share canceled », AbortError).
     function isCancel(e) {
         if (e === undefined || e === null) return false;
         return /cancel|abort/i.test([e.name, e.message, e.errorMessage, typeof e === 'string' ? e : ''].join(' '));
@@ -209,7 +209,7 @@
     }
 
     // --- Ajouter directement à l'app Calendrier de l'iPhone ---------------------------------------------------------------------------------------
-    // Le plugin natif « CalendarExport » (ios/App/App/CalendarExportPlugin.swift, EventKit) écrit les événements dans un calendrier « TorahAxe » de l'iPhone : plus de fichier, plus de feuille de partage.
+    // Le plugin natif « CalendarExport » (ios/App/App/CalendarExportPlugin.swift, EventKit) écrit les événements dans un calendrier « TorahAxe » de l'iPhone : plus de fichier, plus de feuille de partage.
     // Seule l'application iOS l'a ; ailleurs (navigateur, ancienne version native), `calendarPlugin` renvoie null et l'écran garde le fichier .ics.
     function calendarPlugin(env) {
         try {

@@ -2,12 +2,12 @@
 // === TALMUD DE BABYLONE (la Guémara, amoud par amoud, écran de l'Atelier) ===
 // =========================================================================
 // La Guémara en araméen vocalisé, un amoud (une face de page : 2a, 2b…) à la fois, avec un menu des traités, un menu des amoudim, un saut par chapitre
-// et des boutons « précédent / suivant » qui passent d'un traité à l'autre. Les données : data/talmud/ (scripts/build_talmud.js, règles pures dans
+// et des boutons « précédent / suivant » qui passent d'un traité à l'autre. Les données : data/talmud/ (scripts/build_talmud.js, règles pures dans
 // js/talmudCore.js). Chaque traité est chargé à son ouverture, une seule fois. Même organisation que la Michna (js/app/michna.js).
-// « Sans voyelles » retire les voyelles et les accents. Tout le texte passe par des nœuds texte ; la police est celle des Réglages (--torah-font).
+// « Sans voyelles » retire les voyelles et les accents. Tout le texte passe par des nœuds texte ; la police est celle des Réglages (--torah-font).
 // Les commentateurs (Rachi, Rachbam, Ran, Rabbénou Guerchom, Tossafot) : même panneau repliable que la Michna ; chacun sous le segment de Guémara qu'il commente, avec sa couleur.
-// Une pastille « 💬 n » à côté de chaque segment commenté ouvre ses commentaires, même quand la case n'est pas cochée (data/talmud/counts-<traité>.json).
-// Le toucher d'un mot : une fiche du dictionnaire de la Guémara (js/gemaraCore.js) s'ouvre en bas de l'écran ; « Ouvrir dans le dictionnaire » mène à l'écran complet.
+// Une pastille « 💬 n » à côté de chaque segment commenté ouvre ses commentaires, même quand la case n'est pas cochée (data/talmud/counts-<traité>.json).
+// Le toucher d'un mot : une fiche du dictionnaire de la Guémara (js/gemaraCore.js) s'ouvre en bas de l'écran ; « Ouvrir dans le dictionnaire » mène à l'écran complet.
 // Le choix (traité, amoud, voyelles, commentateurs cochés, dictionnaire au toucher) est gardé dans localStorage, sans jamais bloquer si le stockage est refusé.
 
 const TALMUD_KEY = 'talmudPrefs';
@@ -27,7 +27,7 @@ let talmudSugyot = null;        // data/talmud/sugyot.json (titres de sugya, là
 let talmudResume = null;        // data/talmud/resume.json (une phrase par ordre, par traité et par chapitre) ; null tant qu'il n'est pas chargé ou s'il manque
 const talmudLoaded = {};        // traité -> data/talmud/<traité>.json
 const talmudCommLoaded = {};    // commentateur -> traité -> { pages } : commentaire chargé
-const talmudCommPending = {};   // « commentateur/traité » -> promesse en cours, pour ne charger qu'une fois
+const talmudCommPending = {};   // « commentateur/traité » -> promesse en cours, pour ne charger qu'une fois
 const talmudCounts = {};        // traité -> counts-<traité>.json : { order, pages[amoud][segment] = masque }
 let talmudState = { id: 'berakhot', page: 0, vowels: 'full', layout: 'paragraph', comm: { rashi: true }, seen: {}, lookup: true, summary: true, sugyot: true };
 
@@ -73,7 +73,7 @@ function talmudChips(box, items, current, onPick) {
     });
 }
 
-// Charge l'index une fois (la promesse est gardée : l'écran et « Ouvrir à cet amoud » ne le demandent qu'une fois) et pose le traité et l'amoud enregistrés.
+// Charge l'index une fois (la promesse est gardée : l'écran et « Ouvrir à cet amoud » ne le demandent qu'une fois) et pose le traité et l'amoud enregistrés.
 let talmudIndexPromise = null;
 function talmudLoadIndex() {
     if (talmudIndexPromise) return talmudIndexPromise;
@@ -111,7 +111,7 @@ function toolTalmudInit() {
         .catch(() => { msg.textContent = t('tools.torah_error'); });
 }
 
-// Les résumés (case « Résumé ») : une phrase par ordre, par traité et par chapitre, dans data/talmud/resume.json. Chargés une fois ; sans le fichier,
+// Les résumés (case « Résumé ») : une phrase par ordre, par traité et par chapitre, dans data/talmud/resume.json. Chargés une fois ; sans le fichier,
 // rien ne s'affiche et le reste de l'écran fonctionne.
 function talmudLoadResume() {
     if (talmudResume) return;
@@ -131,7 +131,7 @@ function talmudLoadSugyot() {
         .catch(() => { /* pas de titres */ });
 }
 
-// Les michnayot citées : une ligne « Michna 1:2 » devant le segment qui ouvre la citation, qui mène à la michna dans l'écran de la Michna. Même case que les titres de sugya.
+// Les michnayot citées : une ligne « Michna 1:2 » devant le segment qui ouvre la citation, qui mène à la michna dans l'écran de la Michna. Même case que les titres de sugya.
 function talmudLoadMichnaRef() {
     if (talmudMichnaRef) return;
     fetch('data/talmud/michna-ref.json')
@@ -159,7 +159,7 @@ function talmudToggleSugyot(checked) {
     talmudRender();
 }
 
-// « 58a–59b » : l'étendue d'une sugya, en amoudim.
+// « 58a–59b » : l'étendue d'une sugya, en amoudim.
 function talmudSugyaRange(s) {
     return s.from.label === s.to.label ? s.from.label : s.from.label + '–' + s.to.label;
 }
@@ -204,7 +204,7 @@ function talmudRenderSummary(tr) {
     box.ontoggle = () => { talmudSummaryOpen = box.open; };
 }
 
-// Ouvre le Talmud à un amoud (« 58a ») d'un traité : sert au Daf Yomi de l'accueil. À appeler après openTool('talmud') : l'écran est déjà affiché.
+// Ouvre le Talmud à un amoud (« 58a ») d'un traité : sert au Daf Yomi de l'accueil. À appeler après openTool('talmud') : l'écran est déjà affiché.
 function talmudOpenAt(id, label) {
     talmudLoadIndex().then(() => {
         const tr = TalmudCore.find(talmudIndex, id);
@@ -312,7 +312,7 @@ function talmudSegmentComms(page, seg) {
     return TalmudCore.maskIds(counts.order, mask).map(id => available.find(x => x.id === id)).filter(Boolean);
 }
 
-// La pastille « 💬 n » d'un segment : touchée, elle ouvre le panneau des commentaires du segment (un onglet par commentateur, cochés ou non).
+// La pastille « 💬 n » d'un segment : touchée, elle ouvre le panneau des commentaires du segment (un onglet par commentateur, cochés ou non).
 function talmudBadge(page, seg, list) {
     const key = page + ':' + seg;
     const names = list.map(x => x.name).join(', ');
@@ -396,8 +396,8 @@ function talmudToggleComm(id, checked) {
     if (checked) talmudLoadComments(talmudState.id);
 }
 
-// La partie « Commentateurs » du panneau « Affichage » : une case par exégète du registre, construites une fois (le focus du clavier ne se perd pas à chaque
-// affichage). Un exégète qui ne couvre pas le traité n'est pas proposé. Le titre replié dit qui est coché : « Commentateurs · Rachi ».
+// La partie « Commentateurs » du panneau « Affichage » : une case par exégète du registre, construites une fois (le focus du clavier ne se perd pas à chaque
+// affichage). Un exégète qui ne couvre pas le traité n'est pas proposé. Le titre replié dit qui est coché : « Commentateurs · Rachi ».
 function talmudRenderCommPanel() {
     const panel = toolEl('tool-talmud-comm');
     const list = toolEl('tool-talmud-comm-list');
@@ -471,7 +471,7 @@ function talmudCommParagraphs(page, seg) {
 
 // --- L'écran ------------------------------------------------------------------------------------------
 
-// « Situer dans la chronologie » : l'époque des maîtres de ce texte (une seule fois par ouverture de l'écran).
+// « Situer dans la chronologie » : l'époque des maîtres de ce texte (une seule fois par ouverture de l'écran).
 function talmudChrono() {
     const box = toolEl('tool-talmud-chrono');
     if (!box || box.firstChild || typeof chrAddTargetButton !== 'function' || typeof ChronologieCore === 'undefined') return;
@@ -537,7 +537,7 @@ function talmudRender() {
     const label = TalmudCore.amoudLabel(tr.start, page);
     const chapterNo = TalmudCore.chapterAt(tr, page, 0);
     readerHeadSet('tool-talmud', tr.fr + ' ' + label, tr.he + ' ' + TalmudCore.hebrewAmoud(label) + (tr.chapters[chapterNo] ? ' · ' + t('tools.talmud_chapter_n', { n: chapterNo + 1 }) : ''));
-    // Le bandeau « Reprendre » de l'onglet Étude (js/app/home.js) ramène ici.
+    // Le bandeau « Reprendre » de l'onglet Étude (js/app/home.js) ramène ici.
     if (typeof homeStudyMark === 'function') homeStudyMark({ tool: 'talmud', title: tr.fr + ' ' + label, he: tr.he, ratio: (page + 1) / (tr.amudim || 1), ref: { id: tr.id, label: label } });
     talmudRenderSource();
 }
@@ -556,7 +556,7 @@ function talmudSegment(raw) {
         else el.appendChild(document.createTextNode(text));
     });
     const parts = TalmudCore.parseComment(raw);
-    // « À la ligne » : une ligne après chaque ponctuation ; la pastille de commentaires se pose au bout de la dernière (talmudRenderText : p.lastLine).
+    // « À la ligne » : une ligne après chaque ponctuation ; la pastille de commentaires se pose au bout de la dernière (talmudRenderText : p.lastLine).
     if (talmudState.layout === 'lines') {
         p.classList.add('talmud-lines');
         TalmudCore.splitLineParts(parts).forEach(line => {
@@ -638,7 +638,7 @@ function talmudSelectTractate(id) {
     talmudOpen(id, mark ? mark.a - 1 : 0);
     if (!mark) talmudScrollTop();
 }
-// Un daf ou un chapitre choisi dans la liste : c'est le choix final, le panneau « Choisir le passage » se ferme.
+// Un daf ou un chapitre choisi dans la liste : c'est le choix final, le panneau « Choisir le passage » se ferme.
 function talmudSelectDaf(value) { talmudOpen(talmudState.id, parseInt(value, 10) || 0); readerSheetClose('tool-talmud-nav'); talmudScrollTop(); }
 function talmudSelectChapter(value) {
     const tr = TalmudCore.find(talmudIndex, talmudState.id);
@@ -659,7 +659,7 @@ function talmudScrollTop() {
 
 // --- Le dictionnaire au toucher -----------------------------------------------------------------------------
 
-let talmudLookupWord = null;        // le mot touché (tel qu'écrit dans le texte), pour « Ouvrir dans le dictionnaire »
+let talmudLookupWord = null;        // le mot touché (tel qu'écrit dans le texte), pour « Ouvrir dans le dictionnaire »
 let talmudLookupAbbr = false;       // le mot touché est une abréviation connue : on ouvre l'onglet des abréviations
 
 function talmudToggleLookup(checked) {
@@ -798,7 +798,7 @@ function talmudLookupClose() {
     talmudLookupHighlight(null);
 }
 
-// « Ouvrir dans le dictionnaire » : l'écran complet, déjà sur ce mot (ou son abréviation) ; « Retour » ramène ici.
+// « Ouvrir dans le dictionnaire » : l'écran complet, déjà sur ce mot (ou son abréviation) ; « Retour » ramène ici.
 function talmudLookupOpenDictionary() {
     const word = talmudLookupWord;
     if (!word) return;

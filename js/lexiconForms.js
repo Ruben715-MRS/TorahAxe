@@ -5,8 +5,8 @@
 //
 // Pour chaque mot du dictionnaire (numéro de Strong), les formes sous lesquelles il paraît dans le texte hébreu de la Bible (conjugaisons, pluriels,
 // états construits, suffixes pronominaux), écrites en consonnes seules, lettres finales ramenées à la lettre ordinaire, séparées par des espaces, la plus
-// fréquente d'abord. La forme du dictionnaire elle-même n'y figure pas (la recherche la trouve par son écriture). Les préfixes (« et », « le »,
-// « dans »…) en sont retirés : la recherche les retire elle aussi. Source : Open Scriptures Hebrew Bible (morphhb), licence CC BY 4.0.
+// fréquente d'abord. La forme du dictionnaire elle-même n'y figure pas (la recherche la trouve par son écriture). Les préfixes (« et », « le »,
+// « dans »…) en sont retirés : la recherche les retire elle aussi. Source : Open Scriptures Hebrew Bible (morphhb), licence CC BY 4.0.
 // Usage : js/lexiconCore.js (recherche d'un mot tel qu'on le lit dans un verset).
 
 (function (root, factory) {

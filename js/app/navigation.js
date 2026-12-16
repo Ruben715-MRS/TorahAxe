@@ -24,14 +24,14 @@ function showScreen(screenId, direction) {
         if (compass && !compass.classList.contains('hidden')) kotelStopSensor();
     }
     // La recherche globale (js/app/global-search.js) se ferme vraiment : simplement masquée (un widget ou une notification touchés pendant qu'elle était
-    // ouverte), elle restait « ouverte » pour son code et la loupe ne répondait plus.
+    // ouverte), elle restait « ouverte » pour son code et la loupe ne répondait plus.
     if (typeof gsEl !== 'undefined' && gsEl && typeof closeGlobalSearch === 'function') closeGlobalSearch();
     document.querySelectorAll('body > div').forEach(div => {
-        // Les Réglages et la barre « Simulation activée » (js/app/simulation.js) ne sont pas des écrans : ils restent là. Les fenêtres posées
-        // par-dessus l'app (fiche d'accueil, « Nouvelle mise à jour ») non plus : masquées, elles ne se seraient plus jamais montrées.
+        // Les Réglages et la barre « Simulation activée » (js/app/simulation.js) ne sont pas des écrans : ils restent là. Les fenêtres posées
+        // par-dessus l'app (fiche d'accueil, « Nouvelle mise à jour ») non plus : masquées, elles ne se seraient plus jamais montrées.
         if (div.id !== 'modal-settings' && div.id !== 'sim-bar' && !div.classList.contains('first-profile-overlay')) div.classList.add('hidden');
     });
-    // Sages et Hassidout partagent le même code (js/app/transmission.js) : en revenant sur l'un par « Retour », il reprend ses propres éléments.
+    // Sages et Hassidout partagent le même code (js/app/transmission.js) : en revenant sur l'un par « Retour », il reprend ses propres éléments.
     if (typeof trUseScreen === 'function') trUseScreen(screenId);
     target.classList.remove('hidden');
     if (screenId === 'screen-main' && typeof homeRefresh === 'function') homeRefresh();
@@ -40,7 +40,7 @@ function showScreen(screenId, direction) {
         void target.offsetWidth; // force le reflow pour rejouer l'animation
         target.classList.add(direction === 'forward' ? 'screen-slide-forward' : 'screen-slide-back');
     }
-    if (typeof scrollTopRefresh === 'function') scrollTopRefresh();     // « Haut de l'écran » : masqué sur l'écran qu'on vient d'ouvrir (js/app/scroll-top.js)
+    if (typeof scrollTopRefresh === 'function') scrollTopRefresh();     // « Haut de l'écran » : masqué sur l'écran qu'on vient d'ouvrir (js/app/scroll-top.js)
 }
 
 // Retour d'un jeu vers l'écran d'où on l'a ouvert (l'accueil, ou l'outil dictionnaire dont il est issu).

@@ -70,7 +70,7 @@ function gsPrayers(query) {
         const direct = all.filter(h => h.rank < 3);
         return (direct.length ? direct : all).slice(0, GS_LIST);
     }).then(hits => hits.map(h => {
-        const row = sdRowOfSection(h.id);              // une prière de « Vie » ou de « Bénédictions » garde les onglets de son rayon
+        const row = sdRowOfSection(h.id);              // une prière de « Vie » ou de « Bénédictions » garde les onglets de son rayon
         return {
             he: row ? row.he : sdShortHe(h.he), fr: h.fr, desc: 'Siddour · ' + sdCleanTitle(h.groupFr),
             run: () => openSiddurSections([h.id], h.fr, null, row ? row.rayonCtx : null)
@@ -121,7 +121,7 @@ function gsSearch(raw) {
             sync[0],
             { id: 'chrono', title: GS_TITLES.chrono, items: chrono },
             sync[1]
-        ], query, 'Aucun résultat pour « ' + query + ' ».');
+        ], query, 'Aucun résultat pour « ' + query + ' ».');
     });
 }
 

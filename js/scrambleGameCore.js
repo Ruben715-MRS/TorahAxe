@@ -1,16 +1,16 @@
 // =========================================================================
-// === TORAHAXE — « LE VERSET EN DÉSORDRE » : LES RÈGLES DU JEU DES MOTS À REMETTRE EN ORDRE (pur, sans DOM, testé) ===
+// === TORAHAXE — « LE VERSET EN DÉSORDRE » : LES RÈGLES DU JEU DES MOTS À REMETTRE EN ORDRE (pur, sans DOM, testé) ===
 // =========================================================================
 // Un verset de la Torah est coupé en mots, donnés en désordre : on les remet dans l'ordre. Cinq versets par partie, 100 points en jeu pour chacun. Un mot demandé en
 // indice se place tout seul à la bonne place (la première place libre) et coûte 20 points ; trois indices au plus. Une vérification fausse coûte 20 points aussi, mais
 // les mots qui étaient à la bonne place restent fixés : on avance. À zéro point, le verset est dévoilé et rien n'est gagné. La mécanique de points et d'indices est
-// celle de js/quizCore.js (les manches à indices), le texte et les références sont ceux du jeu « Dans quelle paracha ? » (js/verseGameCore.js, js/torahRefs.js).
+// celle de js/quizCore.js (les manches à indices), le texte et les références sont ceux du jeu « Dans quelle paracha ? » (js/verseGameCore.js, js/torahRefs.js).
 //
-// Un « mot » est ce qui est écrit entre deux espaces : le maqaf lie deux mots en un seul (« עַל־הָאָרֶץ »), comme dans le texte. Seul l'ordre exact du verset est
+// Un « mot » est ce qui est écrit entre deux espaces : le maqaf lie deux mots en un seul (« עַל־הָאָרֶץ »), comme dans le texte. Seul l'ordre exact du verset est
 // accepté ; deux mots identiques sont interchangeables (on compare les mots, pas les pièces). La traduction française (Bible du Rabbinat) est montrée pour guider, et
 // peut être masquée : sans elle, le jeu demande de connaître le verset. Le jeu a trois niveaux de longueur.
 //
-// Sont exclus du tirage : la formule « Vayédaber Hachem El Moché Lémor », les versets de moins de quatre mots ou de moins de trois mots différents.
+// Sont exclus du tirage : la formule « Vayédaber Hachem El Moché Lémor », les versets de moins de quatre mots ou de moins de trois mots différents.
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./quizCore.js'), require('./torahRefs.js'), require('./verseGameCore.js'));
     else root.ScrambleGameCore = factory(root.QuizCore, root.TorahRefs, root.VerseGameCore);

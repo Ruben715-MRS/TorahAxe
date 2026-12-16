@@ -1,5 +1,5 @@
 // =========================================================================
-// === LA CHRONOLOGIE (écran « Explorer ») ===
+// === LA CHRONOLOGIE (écran « Explorer ») ===
 // =========================================================================
 // Une frise qui se fait défiler de gauche à droite : en haut la règle (années hébraïques et civiles), dessous une voie par sujet (époques, Michkan et Temple,
 // prophètes, juges et royauté unie, rois de Juda, rois d'Israël, événements), où ce qui se passe en même temps est l'un au-dessus de l'autre. On touche un
@@ -63,7 +63,7 @@ function openChronologie(from, target) {
     go();
 }
 
-// Le bouton « Situer dans la chronologie » des autres fiches : une cible, ou rien (pas de bouton). Chaque outil appelle la fonction qui lui convient.
+// Le bouton « Situer dans la chronologie » des autres fiches : une cible, ou rien (pas de bouton). Chaque outil appelle la fonction qui lui convient.
 function chrButton(target, from) {
     if (!target) return null;
     const b = document.createElement('button');
@@ -175,7 +175,7 @@ function chrRenderControls() {
         m.onclick = chrClearMarker;
         markerRow.appendChild(m);
     }
-    // Les sauts d'époque, dans le menu « Époques ».
+    // Les sauts d'époque, dans le menu « Époques ».
     const jumps = toolEl('tool-chr-jumps');
     toolClear(jumps);
     chrModel.sauts.forEach(item => {
@@ -186,7 +186,7 @@ function chrRenderControls() {
     });
 }
 
-// Le menu « Époques » et la recherche s'ouvrent par-dessus la frise, sans la déplacer.
+// Le menu « Époques » et la recherche s'ouvrent par-dessus la frise, sans la déplacer.
 function chrToggleMenu(force) {
     const menu = toolEl('tool-chr-menu'), btn = toolEl('tool-chr-menu-btn');
     if (!menu || !btn) return;

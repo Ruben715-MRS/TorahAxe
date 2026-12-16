@@ -1,7 +1,7 @@
 // =========================================================================
-// === TORAHAXE — « À RÉVISER AUJOURD'HUI » : LA RÉVISION COMMUNE À TOUS LES JEUX À MÉMOIRE (pur, sans DOM, testé) ===
+// === TORAHAXE — « À RÉVISER AUJOURD'HUI » : LA RÉVISION COMMUNE À TOUS LES JEUX À MÉMOIRE (pur, sans DOM, testé) ===
 // =========================================================================
-// Chaque jeu à répétition espacée (« Mots du Tanakh », « Mots de la Guémara ») garde sa propre progression. Cette révision les réunit : elle prend, tous jeux
+// Chaque jeu à répétition espacée (« Mots du Tanakh », « Mots de la Guémara ») garde sa propre progression. Cette révision les réunit : elle prend, tous jeux
 // et tous niveaux confondus, ce qui arrive à échéance aujourd'hui (js/srs.js), les plus fragiles d'abord, et en fait une seule séance de dix questions à
 // quatre propositions, que js/quizCore.js fait jouer comme n'importe quelle partie. Rien de nouveau n'y est appris : on ne révise que ce qui a été vu.
 // Un jeu de plus à répétition espacée s'ajoute en une ligne dans SOURCES (il doit offrir dueItems, pickType et makeQuestions).

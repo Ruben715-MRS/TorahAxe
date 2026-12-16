@@ -3,17 +3,17 @@
 // =========================================================================
 // Qui a reçu la Torah de qui : de Moïse aux maîtres cités dans le traité Pirké Avot. Ce n'est PAS un arbre (contrairement à js/genealogyCore.js) :
 // un maître a souvent plusieurs élèves, et un élève plusieurs maîtres (Rabbi Meïr : Rabbi Akiva et Elisha ben Abouya). C'est un graphe orienté
-// « maître → élève », rangé par rangs de transmission (le rang d'un élève est toujours plus bas que celui de ses maîtres).
+// « maître → élève », rangé par rangs de transmission (le rang d'un élève est toujours plus bas que celui de ses maîtres).
 // Pur, sans DOM : testé dans tests/transmissionCore.test.js.
 //
 // Un maître : { id, fr, he (sans voyelles), grp ('sinai' | 'zougot' | 'tannaim' | 'amoraim_israel' | 'amoraim_babylonie' | 'gueonim' | 'richonim' | 'aharonim'), row (rang), role ('nassi' | 'avbeitdin' | null), avot (référence
 //   dans Pirké Avot, texte libre, ou null si le maître n'y est pas cité), dict (nom français de sa fiche du dictionnaire araméen, ou null),
 //   group (true pour un ensemble : les Anciens, les Prophètes, la Grande Assemblée), more (true pour un maître ajouté au-delà de Pirké Avot : les autres
-//   tannaïm de la Michna ; le mode « Pirké Avot » de l'écran les masque) }.
+//   tannaïm de la Michna ; le mode « Pirké Avot » de l'écran les masque) }.
 // Un lien : { from, to, kind, src, doubt } — kind : 'maitre' (a reçu de lui), 'second' (second maître), 'pere' (son père, qui fut aussi son maître),
 //   'beaupere' (son beau-père, qui fut aussi son maître), 'famille' (descendant et héritier de la fonction) ; src : la source en texte libre ; doubt : vrai quand le lien est discuté ou connu par la seule tradition tardive.
 //
-// Le contenu est écrit à la main d'après le texte de Pirké Avot (1:1 à 2:8 : la chaîne y est dite en toutes lettres : « X a reçu de Y »),
+// Le contenu est écrit à la main d'après le texte de Pirké Avot (1:1 à 2:8 : la chaîne y est dite en toutes lettres : « X a reçu de Y »),
 // la Michna Haguiga 2:2 (qui était Nassi et Av Beth Din dans chaque paire), le Talmud (Yévamot 62b, Haguiga 15a, Souka 28a, Sanhédrin 68a) et la
 // tradition (Séder haDorot, Séfer Yo'hassin). Les liens que le texte d'Avot ne dit pas sont signalés par `src` ; ceux de la seule tradition tardive
 // portent `doubt`. À relire par une personne compétente.
@@ -47,7 +47,7 @@
     s('prophetes', 'Les Prophètes', 'הנביאים', 'sinai', 3, { avot: '1:1', group: true });
     s('grande_assemblee', 'Les hommes de la Grande Assemblée', 'אנשי כנסת הגדולה', 'sinai', 4, { avot: '1:1', group: true });
 
-    // --- Les Zougot : les « paires » (Michna Haguiga 2:2 : le premier nommé est Nassi, le second Av Beth Din) ------
+    // --- Les Zougot : les « paires » (Michna Haguiga 2:2 : le premier nommé est Nassi, le second Av Beth Din) ------
     s('chimon_tsadik', 'Chimon HaTsadik', 'שמעון הצדיק', 'zougot', 5, { avot: '1:2', dict: 'Chimon HaTsadik' });
     s('antigonos', 'Antigonos de Sokho', 'אנטיגנוס איש סוכו', 'zougot', 6, { avot: '1:3', dict: 'Antigonos de Sokho' });
     s('yossi_yoezer', 'Yossi ben Yoezer', 'יוסי בן יועזר', 'zougot', 7, { avot: '1:4', role: 'nassi', dict: 'Yossi ben Yoezer' });
@@ -176,8 +176,8 @@
     e('josue', 'anciens', 'maitre', 'Avot 1:1');
     e('anciens', 'prophetes', 'maitre', 'Avot 1:1');
     e('prophetes', 'grande_assemblee', 'maitre', 'Avot 1:1');
-    e('grande_assemblee', 'chimon_tsadik', 'maitre', 'Avot 1:2 : « l’un des restes de la Grande Assemblée »');
-    // Avot 1:3 à 1:12 : « X a reçu de Y ».
+    e('grande_assemblee', 'chimon_tsadik', 'maitre', 'Avot 1:2 : « l’un des restes de la Grande Assemblée »');
+    // Avot 1:3 à 1:12 : « X a reçu de Y ».
     e('chimon_tsadik', 'antigonos', 'maitre', 'Avot 1:3');
     e('antigonos', 'yossi_yoezer', 'maitre', 'Avot 1:4');
     e('antigonos', 'yossi_yohanan', 'maitre', 'Avot 1:4');
@@ -205,11 +205,11 @@
     });
     // La famille des Nassi (Avot 1:16, 1:17, 1:18, 2:1, 2:2).
     e('hillel', 'gamliel_ancien', 'famille', 'Tradition : Rabban Gamliel l’Ancien descend de Hillel', true);
-    e('gamliel_ancien', 'chimon_gamliel1', 'pere', 'Avot 1:17 : « Chimon, son fils »');
+    e('gamliel_ancien', 'chimon_gamliel1', 'pere', 'Avot 1:17 : « Chimon, son fils »');
     e('chimon_gamliel1', 'gamliel_yavne', 'pere', 'Tradition (Séder haDorot)');
     e('gamliel_yavne', 'chimon_gamliel2', 'pere', 'Tradition (Séder haDorot)');
     e('chimon_gamliel2', 'yehouda_nassi', 'pere', 'Avot 1:18 et 2:1');
-    e('yehouda_nassi', 'gamliel3', 'pere', 'Avot 2:2 : « Rabban Gamliel, fils de Rabbi Yehouda HaNasi »');
+    e('yehouda_nassi', 'gamliel3', 'pere', 'Avot 2:2 : « Rabban Gamliel, fils de Rabbi Yehouda HaNasi »');
     // Les élèves de Hillel (Souka 28a : quatre-vingts élèves) : les deux convertis ou élèves cités à la fin d’Avot.
     e('hillel', 'ben_bagbag', 'maitre', 'Haguiga 9b : Ben Bag Bag, élève de Hillel (selon certains, Hillel lui-même)', true);
     e('hillel', 'ben_hehe', 'maitre', 'Haguiga 9b : Ben Hé Hé s’entretient avec Hillel', true);
@@ -220,7 +220,7 @@
     e('nehounya', 'ichmael', 'maitre', 'Tradition (Séder haDorot)', true);
     e('yehoshoua_hananya', 'ben_zoma', 'maitre', 'Haguiga 15a');
     e('akiva', 'ben_azzai', 'maitre', 'Tradition (Séder haDorot)');
-    e('yohanan_berokah', 'ichmael_berokah', 'pere', 'Avot 4 : « Rabbi Ichmaël, son fils »');
+    e('yohanan_berokah', 'ichmael_berokah', 'pere', 'Avot 4 : « Rabbi Ichmaël, son fils »');
     // Les cinq élèves de Rabbi Akiva (Yévamot 62b) et Elisha ben Abouya.
     ['meir', 'yehouda_ilai', 'yossi_halafta', 'chimon_yohai', 'elazar_chamoua'].forEach(function (id) {
         e('akiva', id, 'maitre', 'Yévamot 62b');
@@ -293,7 +293,7 @@
     }
 
     // --- La hassidout (js/hassidoutData.js, généré depuis scripts/hassidout) --------------------------------
-    // Personnes hors Pirké Avot et hors Guémara : `hass` vrai, grp « hassidout », courant précis (Habad, Breslev, Ger…), conjoint et statut.
+    // Personnes hors Pirké Avot et hors Guémara : `hass` vrai, grp « hassidout », courant précis (Habad, Breslev, Ger…), conjoint et statut.
     // Les successions (père → fils, rebbe → successeur) sont des liens `succession`, tracés autrement que les liens maître → élève.
     // Le rang d'une personne = 23 + la profondeur de son plus long chemin d'ascendance (les amoraïm s'arrêtent au rang 22).
     if (HD && HD.PEOPLE) {
@@ -426,7 +426,7 @@
 
     // Titre complet affiché dans la fiche (les cartes restent compactes, sans titre). Les noms des sages portent déjà leur titre (Rabbi, Rabban, Rav, Rabbénou)
     // ou n'en ont pas dans la tradition (Hillel, Chammaï, Ben Zoma…) : on n'y touche pas. Les personnes de la Hassidout, elles, sont données sans titre :
-    // on leur met « Rabbi » (forme neutre, comprise de toutes les communautés), sauf les exceptions ci-dessous, à la forme exacte.
+    // on leur met « Rabbi » (forme neutre, comprise de toutes les communautés), sauf les exceptions ci-dessous, à la forme exacte.
     var TITLES = {
         moche: { fr: 'Moché Rabbénou', he: 'משה רבנו' },
         menahem_mendel_schneerson: { fr: 'Menahem Mendel Schneerson (le Rabbi de Loubavitch)', he: 'מנחם מנדל שניאורסון' }

@@ -1,9 +1,9 @@
 // =========================================================================
-// === DICTIONNAIRES : LE PANNEAU « AFFICHAGE » (hébreu et araméen) ===
+// === DICTIONNAIRES : LE PANNEAU « AFFICHAGE » (hébreu et araméen) ===
 // =========================================================================
 // Trois écrans : les dictionnaires hébreu et araméen, et le glossaire de la vie juive.
-// Un bouton à droite du champ de recherche ouvre un panneau du même style que le « Aa » du Tanakh (js/app/reader-sheet.js : `.reader-sheet`), avec un
-// interrupteur par élément : ceux de l'écran (le bouton « S'entraîner », les filtres) et ceux des fiches (transcription, nature, fréquence…). Le mot et sa
+// Un bouton à droite du champ de recherche ouvre un panneau du même style que le « Aa » du Tanakh (js/app/reader-sheet.js : `.reader-sheet`), avec un
+// interrupteur par élément : ceux de l'écran (le bouton « S'entraîner », les filtres) et ceux des fiches (transcription, nature, fréquence…). Le mot et sa
 // traduction restent toujours affichés. Tout est affiché par défaut ; ce qu'on cache est gardé sur l'appareil (js/dictDisplayCore.js).
 // Cacher, c'est une classe `dd-hide-<clé>` sur l'écran (css/style.css) : rien n'est recalculé, et la recherche ne change pas. Les cartes portent des classes
 // (`lex-tr`, `lex-pos` ou `glo-cat`, `lex-level`, `lex-note`, `lex-ref`, `lex-origin`, `glo-aliases`, `glo-rel`, `glo-go`, `lex-chip-root`, `lex-chip-gem`, `lex-chip-heb`) que ces règles visent.
@@ -68,7 +68,7 @@ function dictDisplayToggle(id, key, on) {
     if (!on) DICT_DISPLAY[id].onHide(key);
 }
 
-// « Tout afficher » : les interrupteurs reviennent à l'affichage complet.
+// « Tout afficher » : les interrupteurs reviennent à l'affichage complet.
 function dictDisplayReset(id) {
     dictDisplayState[id] = DictDisplayCore.defaults(dictDisplayKeys(id));
     dictDisplaySave(id);

@@ -44,7 +44,7 @@ function gemaraRecord(id, isSuccess) {
     gemaraSave(data);
 }
 
-// Son et haptique d'une réponse : js/audio.js gère le réglage « Sons » / « Vibrations ».
+// Son et haptique d'une réponse : js/audio.js gère le réglage « Sons » / « Vibrations ».
 function arcadeSound(kind) {
     try {
         if (kind === 'good') {

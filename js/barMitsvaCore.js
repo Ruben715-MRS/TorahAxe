@@ -1,7 +1,7 @@
-// « Ma bar mitsva » : les calculs purs de la page des raccourcis (js/app/bar-mitsva.js). Testés par tests/barMitsvaCore.test.js.
-// La fiche gardée sur l'appareil : { v: 1, name ('' : « Ma bar mitsva »), hebrew (la naissance hébraïque), israel (le calendrier), done ({ étape: true }) }.
+// « Ma bar mitsva » : les calculs purs de la page des raccourcis (js/app/bar-mitsva.js). Testés par tests/barMitsvaCore.test.js.
+// La fiche gardée sur l'appareil : { v: 1, name ('' : « Ma bar mitsva »), hebrew (la naissance hébraïque), israel (le calendrier), done ({ étape: true }) }.
 // Le maftir du Chabbat : celui d'un Chabbat particulier (Chékalim, Zakhor, Para, HaHodech, Hanouka, Roch 'Hodech), sinon le maftir ordinaire de la paracha
-// (le début de la huitième « montée » de data/torah/aliyot.json, jusqu'à la fin de la paracha).
+// (le début de la huitième « montée » de data/torah/aliyot.json, jusqu'à la fin de la paracha).
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory();
     else root.BarMitsvaCore = factory();
@@ -101,7 +101,7 @@
         return { kind: null, r: [p.book, start[0], start[1]] };
     }
 
-    // « Exode 30:11–16 », « Nombres 7:54–8:4 » ; sans fin : « Exode 38:18 ».
+    // « Exode 30:11–16 », « Nombres 7:54–8:4 » ; sans fin : « Exode 38:18 ».
     function refLabel(r) {
         var book = TORAH_BOOKS[r[0] - 1] || '';
         if (r.length < 5) return book + ' ' + r[1] + ':' + r[2];

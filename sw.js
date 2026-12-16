@@ -55,7 +55,7 @@ self.addEventListener('fetch', event => {
     if (!CFG || req.method !== 'GET' || req.headers.has('range')) return;
     const kind = O.classify(req.url, SCOPE, SHELL);
     if (kind === 'shell') {
-        // La clé est celle du fichier de la coquille (« / » et « /?x=1 » sont index.html), pas l'adresse demandée.
+        // La clé est celle du fichier de la coquille (« / » et « /?x=1 » sont index.html), pas l'adresse demandée.
         const key = keyOf(O.relativePath(req.url, SCOPE));
         event.respondWith(caches.open(SHELL_CACHE).then(c => c.match(key)).then(hit => hit || fetch(req)));
     } else if (kind === 'data') {

@@ -1,15 +1,15 @@
 // =========================================================================
-// === « MOTS DU TANAKH » : LE JEU DE VOCABULAIRE HÉBREU (onglet « Jouer ») ===
+// === « MOTS DU TANAKH » : LE JEU DE VOCABULAIRE HÉBREU (onglet « Jouer ») ===
 // =========================================================================
 // Les règles sont dans js/lexiconGameCore.js (pur, testé) ; les mots et leurs niveaux de fréquence dans le dictionnaire (js/lexiconCore.js). L'écran et son
 // déroulé (boutons de réponse, fiche, fin de partie) viennent de js/app/quiz-ui.js ; ici : les réglages (niveau, rouleau), le bilan de mémoire et la fiche du mot.
-// La transcription n'est jamais montrée. Le jeu se lance depuis l'onglet « Jouer » ou depuis le dictionnaire (`screen-tool-lexicon`) et rend la main à l'écran
+// La transcription n'est jamais montrée. Le jeu se lance depuis l'onglet « Jouer » ou depuis le dictionnaire (`screen-tool-lexicon`) et rend la main à l'écran
 // d'où il vient. Tout ce qui vient des données passe par textContent.
 // 
 // La mémoire : chaque réponse est enregistrée aussitôt (js/memoryStore.js, `lexiconRecord`) dans les boîtes de révision espacée ; à l'ouverture, un bilan
-// (« 47 mots sur 107 maîtrisés », les mots à réviser aujourd'hui) ; une partie mêle les mots à réviser et des mots nouveaux (LexiconGameCore.chooseSession).
-// Les mots à réviser de tous les jeux se retrouvent aussi dans la séance « À réviser aujourd'hui » (js/app/review.js).
-// Les questions se corsent à mesure qu'un mot est su (le mot sans voyelles, « comment dit-on… ? », la racine, la valeur en guématria) ; le niveau « courants »
+// (« 47 mots sur 107 maîtrisés », les mots à réviser aujourd'hui) ; une partie mêle les mots à réviser et des mots nouveaux (LexiconGameCore.chooseSession).
+// Les mots à réviser de tous les jeux se retrouvent aussi dans la séance « À réviser aujourd'hui » (js/app/review.js).
+// Les questions se corsent à mesure qu'un mot est su (le mot sans voyelles, « comment dit-on… ? », la racine, la valeur en guématria) ; le niveau « courants »
 // est verrouillé jusqu'à 80 % de maîtrise des mots très fréquents. Les réglages (niveau, rouleau) sont propres à l'appareil.
 
 let lexgame = null;
@@ -23,13 +23,13 @@ function openLexiconGame(fromScreen) {
 }
 
 function lexgameBack() {
-    // Le dictionnaire a pu être rouvert depuis la partie (« Voir dans le dictionnaire ») : son « Retour » mène alors à la partie. Quand on quitte la
+    // Le dictionnaire a pu être rouvert depuis la partie (« Voir dans le dictionnaire ») : son « Retour » mène alors à la partie. Quand on quitte la
     // partie, il retrouve son écran d'origine, sinon les deux écrans se renvoient la balle sans jamais revenir au menu.
     if (toolReturns.lexicon === 'screen-lexgame') toolReturns.lexicon = lexgameDictOrigin;
     gamesBackTo(lexgameReturn);
 }
 
-// Les réglages de l'appareil : le niveau de fréquence joué (3 très fréquents, 2 courants, 1 rares, 0 absents de la Torah, chacun une fois débloqué) et le mode « rouleau ».
+// Les réglages de l'appareil : le niveau de fréquence joué (3 très fréquents, 2 courants, 1 rares, 0 absents de la Torah, chacun une fois débloqué) et le mode « rouleau ».
 const LEXGAME_PREFS_KEY = 'torahaxe_lexgame_prefs_v1';
 let lexgameLevel = 3;
 let lexgameScroll = false;
@@ -64,7 +64,7 @@ function lexgameSummary(level) {
     return LexiconGameCore.summary(lexiconLoad(), level || lexgameLevel, Date.now());
 }
 
-// Le texte court de progression (« 47 mots sur 107 maîtrisés », « 1 mot sur 107 maîtrisé »), repris par le dictionnaire.
+// Le texte court de progression (« 47 mots sur 107 maîtrisés », « 1 mot sur 107 maîtrisé »), repris par le dictionnaire.
 function lexgameProgressLabel(mastered, total) {
     return t(mastered < 2 ? 'lexgame.progress_one' : 'lexgame.progress', { mastered: mastered, total: total });
 }
@@ -128,7 +128,7 @@ function lexgameRender() {
     const q = LexiconGameCore.question(g);
     QuizUI.status('lexgame', g);
     document.getElementById('lexgame-question').textContent = lexgameAsk(q);
-    // Le mot hébreu en grand ; pour « comment dit-on… ? », c'est la traduction qui est en grand.
+    // Le mot hébreu en grand ; pour « comment dit-on… ? », c'est la traduction qui est en grand.
     const french = q.type === 'fr-he';
     QuizUI.word('lexgame', french ? q.prompt : q.shown, french);
     QuizUI.options('lexgame', q, option => ({ label: option.label, lang: option.lang }), lexgameAnswer);
@@ -157,8 +157,8 @@ function lexgameAnswer(choice) {
     QuizUI.resolve('lexgame', g, q, choice, { line: q.word.he + ' : ' + q.word.fr.join(' ; '), extra: lexgameExtra(q), note: q.word.note });
 }
 
-// Du retour à l'écran du dictionnaire, on retrouve la partie en cours : le bouton « Voir dans le dictionnaire » y mène.
-// L'écran d'où le dictionnaire a été ouvert avant la partie (ce que son « Retour » doit retrouver au final).
+// Du retour à l'écran du dictionnaire, on retrouve la partie en cours : le bouton « Voir dans le dictionnaire » y mène.
+// L'écran d'où le dictionnaire a été ouvert avant la partie (ce que son « Retour » doit retrouver au final).
 let lexgameDictOrigin = 'screen-main';
 
 function lexgameOpenDictionary() {

@@ -1,5 +1,5 @@
 // =========================================================================
-// === LA ROUE DES FÊTES — MINI-JEU DU NIVEAU 4 DU MONDE 0 (« Calendriers et fêtes ») ===
+// === LA ROUE DES FÊTES — MINI-JEU DU NIVEAU 4 DU MONDE 0 (« Calendriers et fêtes ») ===
 // =========================================================================
 // Un cercle découpé en douze parts (les douze mois d'un calendrier, écrits à plat sur la jante) et, dessous,
 // les fêtes de ce calendrier dans le désordre. On touche une fête, puis la part du mois où elle tombe ; on peut
@@ -18,7 +18,7 @@ const WHEEL_TOKEN_R = 12;
 const WHEEL_DRAG_THRESHOLD_PX = 6;
 
 let wheelCalendarId = CalendarWheel.defaultCalendarId();
-// Tant que le joueur n'a pas choisi un calendrier lui-même, la roue s'ouvre sur celui de son profil (« Judaïsme » pour « Religieux »,
+// Tant que le joueur n'a pas choisi un calendrier lui-même, la roue s'ouvre sur celui de son profil (« Judaïsme » pour « Religieux »,
 // le calendrier chrétien pour les autres) ; dès qu'il en choisit un, ce choix est gardé jusqu'à la fermeture de l'appli.
 let wheelCalendarPicked = false;
 // La famille dont la liste est ouverte (null : fermée).
@@ -64,7 +64,7 @@ function wheelGame() {
 let wheelReturn = 'screen-path';
 
 // `calendarId` (facultatif) : le calendrier sur lequel la roue s'ouvre cette fois, quand l'écran d'où l'on vient en impose un (la carte
-// « Calendrier hébraïque et fêtes » ouvre « juif »). Ce n'est pas un choix du joueur : la prochaine ouverture depuis ailleurs reprend le calendrier du profil.
+// « Calendrier hébraïque et fêtes » ouvre « juif »). Ce n'est pas un choix du joueur : la prochaine ouverture depuis ailleurs reprend le calendrier du profil.
 function openWheel(fromScreen, calendarId) {
     wheelReturn = fromScreen || 'screen-path';
     if (calendarId && CalendarWheel.find(calendarId)) wheelCalendarId = calendarId;
@@ -135,7 +135,7 @@ function wheelRenderAll() {
     wheelRenderDone();
 }
 
-// Deux boutons, « Religieux » et « Civil » : chacun ouvre la liste de ses calendriers (par ordre alphabétique) ;
+// Deux boutons, « Religieux » et « Civil » : chacun ouvre la liste de ses calendriers (par ordre alphabétique) ;
 // choisir un calendrier referme la liste. Le bouton de la famille du calendrier en cours reste marqué.
 function wheelRenderKinds() {
     const progress = wheelProgress();
@@ -411,7 +411,7 @@ function wheelStopSpin() {
     wheelSpinFrame = 0;
 }
 
-// Tourne de `deg` degrés, en douceur (d'un coup si « réduire les animations » est demandé).
+// Tourne de `deg` degrés, en douceur (d'un coup si « réduire les animations » est demandé).
 function wheelSpin(deg) {
     const game = wheelGame();
     wheelStopSpin();

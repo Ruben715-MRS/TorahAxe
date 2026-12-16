@@ -5,7 +5,7 @@
 let selectedCategoryIndex = null;
 let selectedSubcategoryIndex = null;
 let selectedThemeIndex = null;
-// Thème « Année entière » (lycée) en cours : construit à la volée à partir de la classe, hors de bdd. null pour un thème normal.
+// Thème « Année entière » (lycée) en cours : construit à la volée à partir de la classe, hors de bdd. null pour un thème normal.
 let selectedYearTheme = null;
 let currentMode = 'classic';
 let revisionMode = false;
@@ -38,7 +38,7 @@ let currentThemeAxes = [];
 let selectedAxes = new Set();
 // Thème auquel se rapporte selectedAxes. La sélection d'axes doit survivre
 // à un aller-retour sur le MÊME thème (retour de partie, bouton retour) et
-// repartir de « tous les axes » dès qu'on en ouvre un autre — voir
+// repartir de « tous les axes » dès qu'on en ouvre un autre — voir
 // initAxes(), qui comparait jusqu'ici les listes d'axes au lieu du thème.
 let selectedAxesThemeId = null;
 
@@ -71,8 +71,8 @@ let comboMultiplier = 1.0;
 let currentGameSpan = 1;
 let questionStartTime = 0;
 
-// Mode Quiz : QCM à 4 réponses, mêlant questions « événement → année »
-// et « année → événement », piochées dans le même pool que les autres modes.
+// Mode Quiz : QCM à 4 réponses, mêlant questions « événement → année »
+// et « année → événement », piochées dans le même pool que les autres modes.
 let quizQuestions = [];
 let quizIndex = 0;
 let quizFiftyLeft = 2;

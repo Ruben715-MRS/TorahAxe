@@ -1637,7 +1637,7 @@ const SD_MAGUEN_NEW_DIRECT_MARKS = {
         8: { fingerprint: 'e8f06bc9', marks: [[7,0]] },
     },
     // Maguen Avot 4.24, Havdala-0005–0007 : signes distinctifs vérifiés.
-    // L’ordre des extraits d’entrée et la vocalisation de « la’amim » diffèrent.
+    // L’ordre des extraits d’entrée et la vocalisation de « la’amim » diffèrent.
     'chabbat-havdala': {
         2: { fingerprint: 'fa974683', marks: [[5,1],[12,0],[15,0],[16,0],[19,1]] },
         9: { fingerprint: 'c73e94f2', marks: [[7,0]] },

@@ -13,9 +13,9 @@
     var FORMAT = 1;
     var LOCAL_DIR = 'packs/';
 
-    // Chemin d'une adresse relativement à data/ (« talmud/shabbat.json »), ou null si elle n'est pas dans data/. `base` : l'adresse de la page.
+    // Chemin d'une adresse relativement à data/ (« talmud/shabbat.json »), ou null si elle n'est pas dans data/. `base` : l'adresse de la page.
     // Chemin relatif à data/ d'une adresse, calculé sur le texte (sans new URL : WebKit gère mal
-    // les adresses capacitor:// — origine « null », chemins vides — et renvoyait null).
+    // les adresses capacitor:// — origine « null », chemins vides — et renvoyait null).
     function dataPath(url, base) {
         var re = /^[a-z][a-z0-9+.\-]*:\/\/[^\/?#]*/i;
         var s = String(url), bs = String(base);
@@ -92,7 +92,7 @@
         return !h || recorded === h;
     }
 
-    // « 74 Mo », « 850 Ko ».
+    // « 74 Mo », « 850 Ko ».
     function formatBytes(n) {
         if (n >= 1048576) return Math.round(n / 1048576) + ' Mo';
         return Math.max(1, Math.round(n / 1024)) + ' Ko';

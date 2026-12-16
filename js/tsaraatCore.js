@@ -1,12 +1,12 @@
 // =========================================================================
-// === TORAHAXE — TSARAAT : LES PARCOURS ET LE MODE « COHEN » (sans DOM) ===
+// === TORAHAXE — TSARAAT : LES PARCOURS ET LE MODE « COHEN » (sans DOM) ===
 // =========================================================================
 // Les données sont dans js/tsaraatData.js ; l'écran est dans js/app/tsaraat.js. Ici, ce qui se calcule, testé dans tests/tsaraatCore.test.js :
 //  - walk(support, choix) : rejouer un parcours (une suite de numéros d'options) et dire où il en est : question suivante ou verdict ;
 //  - timeline(support, parcours) : les jours de la frise (0, 7, 14, 21) et le dernier jour atteint ;
 //  - allPaths(support) : tous les parcours possibles, de la première question jusqu'à un verdict ;
 //  - validate() : les contrôles de cohérence des arbres (aucune impasse, aucun cycle, tout est atteignable, les jours augmentent, les versets existent) ;
-//  - makeCase(hasard) et checkCase(cas, choix) : le mode « Mets-toi à la place du cohen », un cas tiré au sort avec deux à quatre réponses.
+//  - makeCase(hasard) et checkCase(cas, choix) : le mode « Mets-toi à la place du cohen », un cas tiré au sort avec deux à quatre réponses.
 
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./tsaraatData.js'));
@@ -22,7 +22,7 @@
 
     function isLeaf(node) { return !!node.verdict; }
 
-    // Les versets cités par une `ref` : « 13:3, 13:10-11 » → [{ch: 13, from: 3, to: 3}, {ch: 13, from: 10, to: 11}].
+    // Les versets cités par une `ref` : « 13:3, 13:10-11 » → [{ch: 13, from: 3, to: 3}, {ch: 13, from: 10, to: 11}].
     function parseRef(ref) {
         var out = [];
         var re = /(\d+):(\d+)(?:-(\d+))?/g;
@@ -91,7 +91,7 @@
         return isLeaf(node) ? node.short : node.action;
     }
 
-    // Ce que voit le cohen, en une phrase : « La plaie s'est étendue » (le sujet du nœud, puis l'option) ou l'option seule.
+    // Ce que voit le cohen, en une phrase : « La plaie s'est étendue » (le sujet du nœud, puis l'option) ou l'option seule.
     function observation(node, option) {
         var text = node.subject ? node.subject + ' ' + option.t : option.t;
         return text.charAt(0).toUpperCase() + text.slice(1);
@@ -104,7 +104,7 @@
         function bad(id, msg) { problems.push(id + ' : ' + msg); }
         function checkRef(id, ref) {
             var cited = parseRef(ref);
-            if (!cited.length) bad(id, 'source absente ou illisible (« ' + ref + ' »)');
+            if (!cited.length) bad(id, 'source absente ou illisible (« ' + ref + ' »)');
             cited.forEach(function (c) {
                 if (!VERSES[c.ch]) bad(id, 'chapitre ' + c.ch + ' hors Lévitique 13-14');
                 else if (c.from < 1 || c.to < c.from || c.to > VERSES[c.ch]) bad(id, 'verset ' + c.ch + ':' + c.from + '-' + c.to + ' inexistant');
@@ -150,7 +150,7 @@
         return problems;
     }
 
-    // --- Le mode « Mets-toi à la place du cohen » ----------------------------------------------------------------------------------
+    // --- Le mode « Mets-toi à la place du cohen » ----------------------------------------------------------------------------------
     // Un cas = un parcours tiré au hasard, arrêté à une décision : ce que le cohen a déjà vu (`story`), ce qu'il voit maintenant (`observation`), et
     // jusqu'à quatre réponses (la bonne et trois autres résultats possibles du même arbre). `random` : une fonction qui rend un nombre dans [0, 1[.
     function pick(list, random) { return list[Math.min(list.length - 1, Math.floor(random() * list.length))]; }
@@ -189,7 +189,7 @@
         }
         var answerLabel = outcomeLabel(support.id, current.option.to);
         // Les autres résultats possibles de l'arbre : les verdicts, et les étapes qui viennent plus tard que cette décision (jamais une étape déjà passée,
-        // ni la première question). Un arbre court peut n'offrir que deux réponses, par exemple « pur ou métsora ? ».
+        // ni la première question). Un arbre court peut n'offrir que deux réponses, par exemple « pur ou métsora ? ».
         var pool = [];
         Object.keys(nodes).forEach(function (id) {
             if (isLeaf(nodes[id])) return;

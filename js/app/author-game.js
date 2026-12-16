@@ -1,7 +1,7 @@
 // =========================================================================
-// === « AUTEUR ET ŒUVRE » : LE JEU DE LA BIBLIOTHÈQUE (onglet « Jouer ») ===
+// === « AUTEUR ET ŒUVRE » : LE JEU DE LA BIBLIOTHÈQUE (onglet « Jouer ») ===
 // =========================================================================
-// Les règles et le choix des œuvres sont dans js/authorGameCore.js (pur, testé) ; les œuvres, leurs auteurs, leurs dates et leur description viennent d'« Auteurs et œuvres » (js/app/library.js)
+// Les règles et le choix des œuvres sont dans js/authorGameCore.js (pur, testé) ; les œuvres, leurs auteurs, leurs dates et leur description viennent d'« Auteurs et œuvres » (js/app/library.js)
 // (js/libraryCore.js, déjà chargé). L'écran et son déroulé viennent de js/app/quiz-ui.js (préfixe `authgame`) : ici, la série jouée, la question selon son type (auteur demandé, livre
 // demandé, époque, le plus ancien) et la fiche qui rappelle l'œuvre. Pas de chrono, pas de répétition espacée. Tout ce qui vient des données passe par textContent.
 
@@ -47,7 +47,7 @@ function authgameRender() {
     QuizUI.status('authgame', g);
     const ask = q.type === 'oldest' ? (q.last ? 'ask_newest' : 'ask_oldest') : 'ask_' + q.type;
     document.getElementById('authgame-question').textContent = t('authgame.' + ask);
-    // L'œuvre (ou, pour « Lequel a écrit ? », l'auteur) en grand ; son nom hébreu en dessous quand il ne donne pas l'auteur (on ne le montre que pour « qui a écrit ? » et « époque »).
+    // L'œuvre (ou, pour « Lequel a écrit ? », l'auteur) en grand ; son nom hébreu en dessous quand il ne donne pas l'auteur (on ne le montre que pour « qui a écrit ? » et « époque »).
     const word = q.type === 'work' ? LibraryNames.author(q.authorId) : q.type === 'oldest' ? '' : q.work.fr;
     QuizUI.word('authgame', word, true);
     document.getElementById('authgame-he').textContent = q.type === 'author' || q.type === 'era' ? q.work.he : '';
@@ -56,7 +56,7 @@ function authgameRender() {
 
 // Le nom d'usage d'un auteur du jeu.
 const LibraryNames = { author: id => AuthorGameCore.AUTHORS[id].name };
-// L'auteur d'une œuvre : son nom d'usage s'il est dans le jeu, sinon le texte d'« Auteurs et œuvres » (école, auteur discuté…).
+// L'auteur d'une œuvre : son nom d'usage s'il est dans le jeu, sinon le texte d'« Auteurs et œuvres » (école, auteur discuté…).
 const authgameWho = w => (AuthorGameCore.AUTHORS[w.authorId] ? LibraryNames.author(w.authorId) : w.author);
 
 // La fiche : la bonne réponse, puis l'œuvre (ce que c'est, quand, où).
@@ -70,7 +70,7 @@ function authgameInfo(q) {
         const era = LibraryCore.ERAS.filter(e => e.id === q.era)[0].fr;
         return { line: t('authgame.line_era', { work: w.fr, era: era }), extra: about, note: w.desc };
     }
-    // « le plus ancien » : les quatre œuvres, avec leur date, de la plus ancienne à la plus récente.
+    // « le plus ancien » : les quatre œuvres, avec leur date, de la plus ancienne à la plus récente.
     const all = q.options.map(o => LibraryCore.byId(o.id)).sort((a, b) => a.from - b.from);
     return { line: t(q.last ? 'authgame.line_newest' : 'authgame.line_oldest', { work: w.fr, when: LibraryCore.dating(w) }), extra: t('authgame.order', { list: all.map(x => x.fr + ' (' + LibraryCore.dating(x) + ')').join(' ; ') }), note: w.desc };
 }

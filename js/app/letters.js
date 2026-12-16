@@ -1,10 +1,10 @@
 // =========================================================================
-// === « LIRE L'HÉBREU » : L'APPRENTISSAGE DES LETTRES (Étude, « Autour des textes ») ===
+// === « LIRE L'HÉBREU » : L'APPRENTISSAGE DES LETTRES (Étude, « Autour des textes ») ===
 // =========================================================================
 // Les leçons, les lettres et les mots sont dans js/lettersCore.js (pur, testé). Ici : l'écran. Un menu de cinq leçons ; une leçon est une suite de cartes variées (fiche de lettre,
 // lettres qui se ressemblent, trouver une lettre, associer un son, trouver l'intrus, associer des paires, lire un mot). Les cartes à réponse se refont jusqu'à la bonne réponse :
 // on compte les erreurs, on ne bloque jamais. La prononciation suit le rite des réglages (riteGet). Ce fichier fournit aussi les deux plateaux de jeu (`LettersUI.oddBoard`,
-// `LettersUI.pairsBoard`), repris par le jeu « Lettres et lecture » (js/app/letters-game.js). Tout ce qui vient des données passe par textContent.
+// `LettersUI.pairsBoard`), repris par le jeu « Lettres et lecture » (js/app/letters-game.js). Tout ce qui vient des données passe par textContent.
 
 const LETTERS_KEY = 'torahaxe_letters_v1';
 // La police de l'écriture Rachi (imprimée par défaut, ou Noto) est un réglage partagé avec les commentaires du Tanakh, de la Michna et du Talmud : js/app/rashi-script.js.
@@ -16,7 +16,7 @@ function lettersRashiFontSet(font) {
 }
 
 // La police de l'écriture manuscrite (Gveret Levin par défaut, ou Playpen Sans Hebrew) : un réglage de cet écran, gardé sur l'appareil et posé sur le document (<html data-cursive-font>)
-// que lit le CSS. Les deux polices sont proposées dans « Lire l'hébreu », comme celles de l'écriture Rachi.
+// que lit le CSS. Les deux polices sont proposées dans « Lire l'hébreu », comme celles de l'écriture Rachi.
 const CURSIVE_FONT_KEY = 'torahaxe_cursive_font_v1';
 let lettersCursiveFontId = (() => {
     try { const raw = JSON.parse(localStorage.getItem(CURSIVE_FONT_KEY)); return LettersCore.normalizeCursiveFont(raw && raw.font); } catch (e) { return 'gveret'; }
@@ -138,7 +138,7 @@ const LettersUI = (function () {
     }
 
 
-    // Écrire un mot : un clavier hébreu à l'écran (chaque lettre et chaque finale), les lettres posées de droite à gauche, « Effacer » et « Valider ».
+    // Écrire un mot : un clavier hébreu à l'écran (chaque lettre et chaque finale), les lettres posées de droite à gauche, « Effacer » et « Valider ».
     // `opts` : { prompt (un nœud, au-dessus), length (le nombre de lettres du mot : des cases vides), keys, onDone(typed) }.
     function typeBoard(host, opts) {
         clear(host);
@@ -226,7 +226,7 @@ const LettersUI = (function () {
         draw();
     }
 
-    // Lecture éclair : le mot à lire ; « Voir la lecture » ; puis on dit soi-même si on l'avait bien lu. `opts` : { he, tr, fr, how, onDone(known) }.
+    // Lecture éclair : le mot à lire ; « Voir la lecture » ; puis on dit soi-même si on l'avait bien lu. `opts` : { he, tr, fr, how, onDone(known) }.
     function flashBoard(host, opts) {
         clear(host);
         host.classList.remove('let-grid', 'let-pairs');
@@ -502,7 +502,7 @@ function lettersDrawLetter(host, card) {
         [[letter.ch + 'ּ', letter.dagesh.tr, 'letters.with_dot'], [letter.ch, LettersCore.soundOf(letter, rite), 'letters.without_dot']].forEach(x => {
             const cell = LettersUI.el('div', 'let-two-cell');
             cell.appendChild(LettersUI.he('span', 'let-two-letter', x[0]));
-            cell.appendChild(LettersUI.el('strong', '', '« ' + x[1] + ' »'));
+            cell.appendChild(LettersUI.el('strong', '', '« ' + x[1] + ' »'));
             cell.appendChild(LettersUI.el('small', '', t(x[2])));
             row.appendChild(cell);
         });
@@ -536,7 +536,7 @@ function lettersDrawCompare(host, card) {
     host.appendChild(row);
 }
 
-// « Touche le Lamed » ou « Touche la lettre (la syllabe) qui se lit « m » » : quatre lettres ou syllabes.
+// « Touche le Lamed » ou « Touche la lettre (la syllabe) qui se lit « m » » : quatre lettres ou syllabes.
 function lettersDrawFind(host, card) {
     if (card.by === 'sound') lettersAsk(host, card.syl ? 'letters.find_sound_syl' : 'letters.find_sound', { tr: card.tr });
     else lettersAsk(host, 'letters.find_name', { name: card.name });
@@ -558,7 +558,7 @@ function lettersDrawFind(host, card) {
     host.appendChild(grid);
 }
 
-// « Comment se lit cette lettre ? » : quatre transcriptions.
+// « Comment se lit cette lettre ? » : quatre transcriptions.
 function lettersDrawSound(host, card) {
     lettersAsk(host, card.syl ? 'letters.sound_ask_syl' : 'letters.sound_ask');
     host.appendChild(LettersUI.he('p', 'let-big', card.shown));
@@ -678,7 +678,7 @@ function lettersDrawRashiLetter(host, card) {
     host.appendChild(LettersUI.el('p', 'let-note', card.note || t(card.cursive ? 'letters.cursive_generic' : 'letters.rashi_generic')));
 }
 
-// « Chaque main écrit à sa façon » : le même mot dans les deux polices manuscrites proposées, côte à côte, et en lettres carrées pour comparer.
+// « Chaque main écrit à sa façon » : le même mot dans les deux polices manuscrites proposées, côte à côte, et en lettres carrées pour comparer.
 function lettersDrawStyles(host, card) {
     host.appendChild(LettersUI.el('p', 'let-text', t('letters.styles_text')));
     const list = LettersUI.el('div', 'let-styles');

@@ -4,13 +4,13 @@
 // De Moïse aux maîtres cités dans Pirké Avot : une carte par maître, rangés du haut (Moïse) vers le bas, des traits entre un maître et ses élèves.
 // Un maître a souvent plusieurs élèves et un élève plusieurs maîtres : c'est un graphe, pas un arbre (voir js/transmissionCore.js, testé).
 // Toucher une carte met en valeur la chaîne qui la relie à Moïse et ouvre sa fiche (maîtres, élèves, source de chaque lien, bouton vers le
-// dictionnaire araméen). « A » / « א » choisit la langue des noms. Tout le texte passe par textContent.
+// dictionnaire araméen). « A » / « א » choisit la langue des noms. Tout le texte passe par textContent.
 
 const TR_CARD_W = 140;
 const TR_ROW_H = 64;
 const TR_GAP = 14;
 const TR_ROW_GAP = 46;
-const TR_LABEL_H = 16;   // la place du repère « Niveau N » au-dessus de la première rangée
+const TR_LABEL_H = 16;   // la place du repère « Niveau N » au-dessus de la première rangée
 const TR_ZOOMS = [0.4, 0.55, 0.7, 0.85, 1, 1.25];
 let trLang = 'fr';
 let trZoomIdx = 3;
@@ -36,7 +36,7 @@ try {
     if (savedLegend === 'shown' || savedLegend === 'hidden') trLegend = savedLegend === 'shown';
 } catch (e) { /* stockage indisponible */ }
 
-// Trois modes : « Pirké Avot » ne montre que les maîtres du traité ; « Tannaïm » y ajoute les autres tannaïm de la Michna (`more`) ; « Avec les amoraïm »
+// Trois modes : « Pirké Avot » ne montre que les maîtres du traité ; « Tannaïm » y ajoute les autres tannaïm de la Michna (`more`) ; « Avec les amoraïm »
 // montre aussi ceux de la Guémara (groupes `amoraim_israel` et `amoraim_babylonie`).
 function trIsAmora(p) { return p.grp.indexOf('amoraim') === 0; }
 // Le domaine seul (Guémara et Michna, ou Hassidout) : la recherche le respecte, mais pas la portée affichée.
@@ -53,9 +53,9 @@ function trShown(p) {
     return !p.more;
 }
 
-// L'écran « Hassidout » (Atelier, ou picker « Généalogie » du profil Religieux) : un document à part, avec sa propre carte et sa propre légende.
+// L'écran « Hassidout » (Atelier, ou picker « Généalogie » du profil Religieux) : un document à part, avec sa propre carte et sa propre légende.
 // L'écran affiché par showScreen (js/app/navigation.js) : sur celui des Sages ou de la Hassidout, le domaine et le préfixe des éléments
-// sont remis aux siens (un « Retour » y revient sans repasser par toolTransmissionInit / toolHassidoutInit).
+// sont remis aux siens (un « Retour » y revient sans repasser par toolTransmissionInit / toolHassidoutInit).
 function trUseScreen(screenId) {
     if (screenId === 'screen-tool-transmission') { trDomain = 'sages'; trPrefix = 'tr-'; }
     else if (screenId === 'screen-tool-hassidout') { trDomain = 'hass'; trPrefix = 'hd-'; }
@@ -131,7 +131,7 @@ function trSetLang(lang) {
 }
 
 // Les noms des groupes (la légende de couleurs) : un œil ouvert ou fermé, comme la légende des axes de la frise. Sans choix de l'utilisateur,
-// ils sont masqués sur un téléphone en portrait (la carte y a besoin de toute la hauteur ; le « ? » les explique) et affichés ailleurs.
+// ils sont masqués sur un téléphone en portrait (la carte y a besoin de toute la hauteur ; le « ? » les explique) et affichés ailleurs.
 function trLegendShown() {
     if (trLegend !== null) return trLegend;
     const phonePortrait = typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 600px) and (orientation: portrait)').matches;
@@ -191,7 +191,7 @@ function trSetScope(scope) {
     trRenderInfo();
 }
 
-// « 1040–1105 (dates approximatives) » : les années de l'ère commune.
+// « 1040–1105 (dates approximatives) » : les années de l'ère commune.
 function trLife(p) {
     const born = p.born === null ? '?' : p.born, died = p.died === null ? '?' : p.died;
     return born + '–' + died + (p.approx ? ' ' + t('tools.transmission_approx') : '');
@@ -275,12 +275,12 @@ function trRender() {
     });
     stage.appendChild(svg);
 
-    // Un repère « Niveau N » à gauche de chaque rangée : la rangée est la distance au point de départ de la chaîne, pas une époque.
+    // Un repère « Niveau N » à gauche de chaque rangée : la rangée est la distance au point de départ de la chaîne, pas une époque.
     const baseRow = trDomain === 'hass' ? Math.min.apply(null, TransmissionCore.SAGES.filter(q => q.hass).map(q => q.row)) : 0;
     const labelled = {};
     L.lines.forEach(line => {
         const first = trBoxes[line.ids[0]];
-        const more = !!labelled[line.row];   // une rangée trop longue passe sur plusieurs lignes : les suivantes sont marquées « suite »
+        const more = !!labelled[line.row];   // une rangée trop longue passe sur plusieurs lignes : les suivantes sont marquées « suite »
         labelled[line.row] = true;
         const label = document.createElement('div');
         label.className = 'tr-rowlabel';
@@ -370,7 +370,7 @@ function trGoTo(id) {
     trScrollTo(id);
 }
 
-// Une ligne « maître / élève » de la fiche : un bouton qui mène à lui, et la source du lien.
+// Une ligne « maître / élève » de la fiche : un bouton qui mène à lui, et la source du lien.
 function trRelationRow(label, edges, otherKey) {
     const row = document.createElement('div');
     row.className = 'lex-rel';
@@ -435,7 +435,7 @@ function trRenderInfo() {
     meta.className = 'lex-bio';
     meta.textContent = facts.join(' · ');
     card.appendChild(meta);
-    // Le bouton « Situer dans la chronologie » se met juste sous les faits : la feuille est courte, un bouton tout en bas passerait inaperçu.
+    // Le bouton « Situer dans la chronologie » se met juste sous les faits : la feuille est courte, un bouton tout en bas passerait inaperçu.
     const chrSlot = document.createElement('div');
     chrSlot.className = 'gen-actions';
     card.appendChild(chrSlot);
@@ -528,7 +528,7 @@ function trRenderInfo() {
     actions.appendChild(clear);
     card.appendChild(actions);
     box.appendChild(card);
-    // « Situer dans la chronologie » : le maître sur la frise (son élément, sa vie, ou son époque).
+    // « Situer dans la chronologie » : le maître sur la frise (son élément, sa vie, ou son époque).
     if (typeof ChronologieCore !== 'undefined' && typeof chrLoadModel === 'function') {
         const id = p.id;
         chrLoadModel().then(model => {
@@ -539,7 +539,7 @@ function trRenderInfo() {
     }
 }
 
-// L'aide « ? » : ce que veulent dire les signes des cartes (♛ ⚖︎), les lignes et les groupes. `open` force l'état ; sans lui, elle bascule.
+// L'aide « ? » : ce que veulent dire les signes des cartes (♛ ⚖︎), les lignes et les groupes. `open` force l'état ; sans lui, elle bascule.
 function trToggleHelp(open) {
     const box = trEl('help');
     const show = typeof open === 'boolean' ? open : box.classList.contains('hidden');

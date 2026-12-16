@@ -1,7 +1,7 @@
 // Profil de l'utilisateur : homme / femme. Le rite (séfarade, ashkénaze, 'Habad) reste dans js/app/settings.js (riteFull).
 // Pur : testable sous `npm test`. Ne touche ni au stockage ni à la page.
 //
-// Le livre (data/siddur/) note les variantes de la femme dans le texte même : « האשה אומרת: מודָה », « האיש מברך », « האשה מברכת ללא שם ומלכות »…
+// Le livre (data/siddur/) note les variantes de la femme dans le texte même : « האשה אומרת: מודָה », « האיש מברך », « האשה מברכת ללא שם ומלכות »…
 // Ce module les lit et rend, pour un profil, le texte qui le concerne seul. Sans profil (genre inconnu : on a passé l'accueil), rien ne change : le livre s'affiche tel qu'il est écrit.
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -12,17 +12,17 @@
     // Accepte n'importe quoi (valeur abîmée, inconnue) : 'm', 'f', ou null (pas de choix).
     function normalizeGender(v) { return GENDERS.indexOf(v) >= 0 ? v : null; }
 
-    // La consigne « La femme dit … » en fin de segment : « … שֶׁלֹּא עָשַׂנִי גּוֹי: <small>האשה אומרת: <b>גּוֹיה</b></small> ».
+    // La consigne « La femme dit … » en fin de segment : « … שֶׁלֹּא עָשַׂנִי גּוֹי: <small>האשה אומרת: <b>גּוֹיה</b></small> ».
     var SUFFIX_VARIANT = /(\S+?)(:?)\s*<small>האשה אומרת:\s*(?:<b>)?([^<]+?)(?:<\/b>)?<\/small>\s*$/;
-    // « <b>מוֹדֶה אֲנִי</b> <small>האשה אומרת: מודָה</small> … » : le mot du livre est remplacé au féminin.
+    // « <b>מוֹדֶה אֲנִי</b> <small>האשה אומרת: מודָה</small> … » : le mot du livre est remplacé au féminin.
     var MODEH_ANI = /<b>מוֹדֶה אֲנִי<\/b>\s*<small>האשה אומרת:[^<]*<\/small>/;
-    // Une variante au milieu du segment : « … מוֹדֶה <small>האשה אומרת: מוֹדָה</small> אֲנִי … » (Elohaï nechama) : le mot qui précède est remplacé par celui de la femme.
+    // Une variante au milieu du segment : « … מוֹדֶה <small>האשה אומרת: מוֹדָה</small> אֲנִי … » (Elohaï nechama) : le mot qui précède est remplacé par celui de la femme.
     var MID_VARIANT = /[^\s<>]+\s*<small>האשה אומרת:\s*(?:<b>)?([^<]+?)(?:<\/b>)?<\/small>(?=\s*[^\s<])/g;
     var ANY_VARIANT = /\s*<small>האשה אומרת:[^<]*(?:<b>[^<]*<\/b>)?[^<]*<\/small>/g;
 
     // Les consignes qui forment un bloc avec le segment qui les suit : le segment est montré à l'homme ou à la femme, pas aux deux.
-    var MARK_MAN = /^\s*האיש מברך\s*$/;          // « L'homme bénit » : le segment suivant est pour l'homme
-    var MARK_WOMAN = /^\s*האשה מברכת/;           // « La femme bénit sans mentionner le Nom » : le segment suivant est pour la femme
+    var MARK_MAN = /^\s*האיש מברך\s*$/;          // « L'homme bénit » : le segment suivant est pour l'homme
+    var MARK_WOMAN = /^\s*האשה מברכת/;           // « La femme bénit sans mentionner le Nom » : le segment suivant est pour la femme
 
     function plainText(html) { return String(html).replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim(); }
 
@@ -49,8 +49,8 @@
     }
 
     // La traduction française d'un segment, accordée au profil.
-    //   « … qui ne m'as pas fait non-Juif. La femme dit : non-Juive »  →  homme : « … non-Juif. » ; femme : « … non-Juive. »
-    //   « … (Variante pour la femme : « Je Te rends grâce » au féminin en hébreu, sans différence en français.) »  →  la parenthèse disparaît.
+    //   « … qui ne m'as pas fait non-Juif. La femme dit : non-Juive »  →  homme : « … non-Juif. » ; femme : « … non-Juive. »
+    //   « … (Variante pour la femme : « Je Te rends grâce » au féminin en hébreu, sans différence en français.) »  →  la parenthèse disparaît.
     function adaptFr(text, gender) {
         var g = normalizeGender(gender);
         if (!g || typeof text !== 'string') return text;

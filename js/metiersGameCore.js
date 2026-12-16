@@ -1,12 +1,12 @@
 // =========================================================================
-// === TORAHAXE — « QUIZ DES MÉTIERS » : LES RÈGLES DU JEU SUR « TORAH ET MÉTIER » (pur, sans DOM, testé) ===
+// === TORAHAXE — « QUIZ DES MÉTIERS » : LES RÈGLES DU JEU SUR « TORAH ET MÉTIER » (pur, sans DOM, testé) ===
 // =========================================================================
-// Dix questions à quatre propositions, 100 points chacune, tirées des fiches de « Torah et métier » (js/metiersData.js, js/metiersCore.js) :
-//  - « job »    : quel était le métier de tel personnage ? (trois questions) ;
-//  - « who »    : qui était berger, médecin, scribe… ? (trois) ;
-//  - « source » : où lit-on que tel personnage exerçait ce métier ? (verset ou page du Talmud ; seulement pour les fiches dont la source est précise et cliquable) ;
-//  - « when »   : où et quand vivait-il ? (pour les fiches sans passage précis ; ensemble avec « source », deux questions) ;
-//  - « kind »   : comment le sait-on : verset, Talmud, histoire documentée ou tradition ? (deux questions, seulement quand la réponse est sans discussion).
+// Dix questions à quatre propositions, 100 points chacune, tirées des fiches de « Torah et métier » (js/metiersData.js, js/metiersCore.js) :
+//  - « job »    : quel était le métier de tel personnage ? (trois questions) ;
+//  - « who »    : qui était berger, médecin, scribe… ? (trois) ;
+//  - « source » : où lit-on que tel personnage exerçait ce métier ? (verset ou page du Talmud ; seulement pour les fiches dont la source est précise et cliquable) ;
+//  - « when »   : où et quand vivait-il ? (pour les fiches sans passage précis ; ensemble avec « source », deux questions) ;
+//  - « kind »   : comment le sait-on : verset, Talmud, histoire documentée ou tradition ? (deux questions, seulement quand la réponse est sans discussion).
 // Cinq séries : toutes les fiches, la Bible, les sages du Talmud, le Moyen Âge et l'époque moderne, les femmes. La série ne limite que les personnages sur lesquels on interroge : les fausses
 // pistes viennent de toutes les fiches.
 //
@@ -24,7 +24,7 @@
     var SECTIONS = ['all', 'bible', 'talmud', 'later', 'femmes'];
     var TYPES_PLAN = ['job', 'job', 'job', 'who', 'who', 'who', 'place', 'place', 'kind', 'kind'];
     var KINDS = ['verset', 'talmud', 'histoire', 'tradition'];
-    // Une fiche « histoire » dont le récit s'appuie sur « on raconte », « selon la tradition »… n'est pas posée en « kind » : tradition et histoire s'y mêlent.
+    // Une fiche « histoire » dont le récit s'appuie sur « on raconte », « selon la tradition »… n'est pas posée en « kind » : tradition et histoire s'y mêlent.
     var MIXED = /tradition|on raconte|on lui prête|selon/i;
 
     function random(rng) { return (rng || Math.random)(); }
@@ -39,13 +39,13 @@
         return all.slice();
     }
 
-    // Deux fiches sont-elles « voisines » : même famille de métiers, ou l'une relève aussi de la famille de l'autre ? Alors l'une ne peut pas être la fausse piste de l'autre.
+    // Deux fiches sont-elles « voisines » : même famille de métiers, ou l'une relève aussi de la famille de l'autre ? Alors l'une ne peut pas être la fausse piste de l'autre.
     function conflict(a, b) {
         if (a.id === b.id || a.cat === b.cat) return true;
         return (a.also || []).indexOf(b.cat) >= 0 || (b.also || []).indexOf(a.cat) >= 0;
     }
 
-    // Peut-on interroger sur le « type de source » de cette fiche, avec une seule bonne réponse ?
+    // Peut-on interroger sur le « type de source » de cette fiche, avec une seule bonne réponse ?
     function kindAsked(f) { return KINDS.indexOf(f.type) >= 0 && (f.type !== 'histoire' || !MIXED.test(f.story)); }
 
     // Les fausses pistes : `n` fiches tirées au hasard parmi celles qui ne sont pas voisines de la bonne, du même genre si possible, avec une étiquette (`labelOf`) qui n'est pas déjà prise.
@@ -81,7 +81,7 @@
         return q;
     }
 
-    // Une question « kind » : les quatre types de source, dans le désordre.
+    // Une question « kind » : les quatre types de source, dans le désordre.
     function buildKind(f, rng) {
         var options = Quiz.shuffle(KINDS, rng).map(function (k) { return { id: k, label: '' }; });
         return { id: f.id + ':kind', type: 'kind', subject: f, options: options, answer: KINDS.indexOf(f.type) < 0 ? -1 : options.map(function (o) { return o.id; }).indexOf(f.type) };

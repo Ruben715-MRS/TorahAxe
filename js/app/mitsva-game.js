@@ -1,5 +1,5 @@
 // =========================================================================
-// === « MITSVA EXPRESS » : LE JEU SUR LES 613 COMMANDEMENTS (onglet « Jouer ») ===
+// === « MITSVA EXPRESS » : LE JEU SUR LES 613 COMMANDEMENTS (onglet « Jouer ») ===
 // =========================================================================
 // Les règles et les questions sont dans js/mitsvaGameCore.js (pur, testé) ; l'écran, son déroulé et la barre de temps viennent de js/app/quiz-ui.js (préfixe
 // `mitsvagame`). Ici : le chargement des parachiot (data/torah/parashot.json, une fois), le texte des questions et la fiche qui donne le verset cité par le
@@ -50,7 +50,7 @@ function mitsvagameRender() {
     QuizUI.status('mitsvagame', g);
     document.getElementById('mitsvagame-question').textContent = t('mitsvagame.ask_' + q.type);
     QuizUI.word('mitsvagame', q.shown, true);
-    // Les livres et les parachiot ont leur nom propre ; « positif » et « négatif » sont des clés de traduction.
+    // Les livres et les parachiot ont leur nom propre ; « positif » et « négatif » sont des clés de traduction.
     QuizUI.options('mitsvagame', q, option => ({ label: q.type === 'kind' ? t('mitsvagame.' + option.label) : option.label, he: option.he }), mitsvagameAnswer);
     QuizUI.timerStart('mitsvagame', q.timeMs, 'screen-mitsvagame', mitsvagameTimeout);
 }

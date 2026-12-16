@@ -7,7 +7,7 @@
 // { box, lastReviewed, failCount, successCount } — l'échéance se CALCULE, rien
 // de plus n'est écrit, et les données déjà enregistrées restent valides.
 //
-// Ce que ce module corrige : « maîtriser » un événement demandait quatre bonnes
+// Ce que ce module corrige : « maîtriser » un événement demandait quatre bonnes
 // réponses… qui pouvaient tomber en cinq minutes (chaque réussite montait d'une
 // boîte, `lastReviewed` n'était jamais lu). Une réussite AVANT l'échéance ne fait
 // maintenant rien : le temps entre deux révisions est ce qui fait la mémoire.
@@ -89,7 +89,7 @@
             var at = dueAt(entry);
             if (at <= now) {
                 out.due += 1;
-                // « En retard » : l'échéance est antérieure à ce matin.
+                // « En retard » : l'échéance est antérieure à ce matin.
                 if (at < startOfLocalDay(now).getTime()) out.overdue += 1;
             } else if (at <= tomorrowStart.getTime()) {
                 out.tomorrow += 1;
@@ -98,7 +98,7 @@
         return out;
     }
 
-    // Rappels « n événements à réviser » à programmer sur l'appareil (js/notifications.js). Une
+    // Rappels « n événements à réviser » à programmer sur l'appareil (js/notifications.js). Une
     // notification locale a un texte FIGÉ à la programmation : on programme donc chaque jour à venir
     // avec le nombre d'événements qui seront à échéance CE jour-là (dus au matin, si le joueur n'a
     // rien révisé d'ici là). Chaque ouverture de l'app et chaque fin de partie reprogramme tout à partir

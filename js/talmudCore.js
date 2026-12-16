@@ -1,12 +1,12 @@
 // =========================================================================
 // === LE TALMUD DE BABYLONE (DONNÉES ET RÈGLES, lecteur de l'Atelier) ===
 // =========================================================================
-// La Guémara en araméen vocalisé, amoud par amoud (une « page » = un amoud : 2a, 2b, 3a…). Pur, sans DOM : testé dans tests/talmudCore.test.js.
+// La Guémara en araméen vocalisé, amoud par amoud (une « page » = un amoud : 2a, 2b, 3a…). Pur, sans DOM : testé dans tests/talmudCore.test.js.
 // Les données viennent de data/talmud/ (scripts/build_talmud.js) :
 //   index.json : { sedarim: [ { id, he, fr, tractates: [ { id, he, fr, start, amudim, chapters: [ { he, from: [amoud, segment] } ] } ] } ] }
 //   <traité>.json : { start, pages: [ amoud → [ segment ] ], chapters } ; <commentateur>-<traité>.json : { pages: [ amoud → [ segment → [commentaires] ] ] } ;
-//   counts-<traité>.json : { order, pages: [ amoud → [ masque par segment ] ] } (le bit k du masque est celui de order[k]) ; `start` est l'amoud de pages[0] (« 2a »), `from` compte depuis 0.
-// Un segment est du texte avec <b> (les mots en gras : « Matni », « Guemara », mot d'ouverture, ligne « Hadran »).
+//   counts-<traité>.json : { order, pages: [ amoud → [ masque par segment ] ] } (le bit k du masque est celui de order[k]) ; `start` est l'amoud de pages[0] (« 2a »), `from` compte depuis 0.
+// Un segment est du texte avec <b> (les mots en gras : « Matni », « Guemara », mot d'ouverture, ligne « Hadran »).
 // Dépend de MichnaCore (numérotation hébraïque, voyelles, découpe des <b>) : js/michnaCore.js se charge avant ce fichier.
 // Le toucher d'un mot (dictionnaire) : `wordAt` retrouve le mot sous le doigt, `lookup` interroge le dictionnaire de la Guémara (GemaraCore, passé en argument).
 
@@ -45,20 +45,20 @@
         return Math.floor(n / 2) + (n % 2 ? 'b' : 'a');
     }
 
-    // L'indice d'un amoud (« 13a ») dans le traité, ou -1 s'il n'y est pas.
+    // L'indice d'un amoud (« 13a ») dans le traité, ou -1 s'il n'y est pas.
     function pageOf(tr, label) {
         var i = rank(label) - rank(tr.start);
         return i >= 0 && i < tr.amudim ? i : -1;
     }
 
-    // L'amoud en hébreu : 2a → « ב׳ ע״א », 13b → « י״ג ע״ב ».
+    // L'amoud en hébreu : 2a → « ב׳ ע״א », 13b → « י״ג ע״ב ».
     function hebrewAmoud(label) {
         var m = /^(\d+)([ab])$/.exec(String(label));
         if (!m) return String(label);
         return M.hebrewNumber(parseInt(m[1], 10)) + ' ' + (m[2] === 'a' ? 'ע״א' : 'ע״ב');
     }
 
-    // Le numéro de la page vue comme un « daf » : 2a et 2b sont le daf 2.
+    // Le numéro de la page vue comme un « daf » : 2a et 2b sont le daf 2.
     function dafOf(label) { return parseInt(label, 10) || 0; }
 
     // Le chapitre (indice depuis 0) où se trouve le segment `seg` de l'amoud `page` : le dernier chapitre commencé à ce point.
@@ -91,7 +91,7 @@
         return { id: list[j].id, page: delta > 0 ? 0 : list[j].amudim - 1 };
     }
 
-    // Un segment est-il la ligne qui clôt un chapitre (« Hadran alakh … ») ?
+    // Un segment est-il la ligne qui clôt un chapitre (« Hadran alakh … ») ?
     function isHadran(segment) {
         return /^הדרן עלך/.test(M.stripMarks(M.parseComment(segment).map(function (p) { return p.s; }).join('')));
     }
@@ -102,7 +102,7 @@
         'yevamot', 'ketubot', 'nedarim', 'nazir', 'sotah', 'gittin', 'kiddushin', 'bava-kamma', 'bava-metzia', 'bava-batra', 'sanhedrin', 'makkot', 'shevuot',
         'avodah-zarah', 'horayot', 'zevachim', 'menachot', 'chullin', 'bekhorot', 'arakhin', 'temurah', 'keritot', 'meilah', null, 'tamid', null, 'niddah'];
 
-    // Où ouvrir le Daf Yomi du jour : `daf` est le résultat de ZmanimCore.dafYomi ({ id, daf }). Un daf compte deux amoudim ; on ouvre le premier (« 58a »).
+    // Où ouvrir le Daf Yomi du jour : `daf` est le résultat de ZmanimCore.dafYomi ({ id, daf }). Un daf compte deux amoudim ; on ouvre le premier (« 58a »).
     // null si le traité n'a pas de Guémara ici. Avec l'index, on vérifie aussi que l'amoud existe et on donne son indice (`page`) ; sans l'index
     // (l'accueil ne le charge pas), `page` vaut -1 et l'écran du Talmud le calcule à l'ouverture.
     function dafYomiTarget(index, daf) {
@@ -129,7 +129,7 @@
         return out;
     }
 
-    // Les titres de sugya de data/talmud/sugyot.json : { tractates: { <traité>: [ { from: "58a:1", to: "59b:5", title } ] } }. Une référence est « amoud:segment »
+    // Les titres de sugya de data/talmud/sugyot.json : { tractates: { <traité>: [ { from: "58a:1", to: "59b:5", title } ] } }. Une référence est « amoud:segment »
     // (segments comptés depuis 1) ; `from` et `to` sont inclus. Un traité n'y figure que là où des titres ont été écrits.
     function refOf(tr, ref) {
         var m = /^(\d+[ab]):(\d+)$/.exec(String(ref || ''));

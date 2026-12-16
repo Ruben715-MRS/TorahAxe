@@ -1,5 +1,5 @@
 // =========================================================================
-// === « LETTRES ET LECTURE » : LE JEU DE RECONNAISSANCE DES LETTRES (onglet « Jouer », rayon « Hébreu et araméen ») ===
+// === « LETTRES ET LECTURE » : LE JEU DE RECONNAISSANCE DES LETTRES (onglet « Jouer », rayon « Hébreu et araméen ») ===
 // =========================================================================
 // Les règles et les manches sont dans js/lettersCore.js (pur, testé) ; l'écran et son déroulé viennent de js/app/quiz-ui.js (préfixe `letgame`) ; les deux plateaux (l'intrus dans une
 // grille, les paires à associer) sont ceux de js/app/letters.js. Ce ne sont pas des questions à choix multiples : on touche la lettre qui diffère parmi douze, ou l'on associe quatre
@@ -16,7 +16,7 @@ function openLetGame(fromScreen) {
     letgameReturn = fromScreen || 'screen-main';
     showScreen('screen-letgame', 'forward');
     const raw = QuizUI.loadPrefs(LETGAME_PREFS_KEY);
-    // Les anciens modes « Écriture Rachi » et « Écriture manuscrite » sont devenus « Les écritures ».
+    // Les anciens modes « Écriture Rachi » et « Écriture manuscrite » sont devenus « Les écritures ».
     const mode = raw && (raw.mode === 'rachi' || raw.mode === 'manuscrit') ? 'ecritures' : raw && raw.mode;
     letgameMode = LettersCore.MODES.indexOf(mode) >= 0 ? mode : 'all';
     letgameLevel = raw && LettersCore.LEVELS.indexOf(raw.level) >= 0 ? raw.level : 'debut';
@@ -31,13 +31,13 @@ function letgameSetup() {
     letgame = null;
     QuizUI.phase('letgame', 'setup');
     const pickMode = m => { letgameMode = m; letgameSavePrefs(); letgameSetup(); };
-    // La bande : les six modes (3 + 3). « Tout » (les manches mêlées) n'y figure pas : c'est le choix par défaut, sous la bande ; aucun mode n'est allumé quand il est choisi.
+    // La bande : les six modes (3 + 3). « Tout » (les manches mêlées) n'y figure pas : c'est le choix par défaut, sous la bande ; aucun mode n'est allumé quand il est choisi.
     QuizUI.chips('letgame', LettersCore.MODES.filter(m => m !== 'all').map(m => ({ id: m, label: t('letgame.section_' + m) })), letgameMode, pickMode);
     const all = document.getElementById('letgame-all');
     all.setAttribute('aria-pressed', letgameMode === 'all' ? 'true' : 'false');
     all.onclick = () => { if (letgameMode !== 'all') pickMode('all'); };
     QuizUI.chips('letgame', LettersCore.LEVELS.map(l => ({ id: l, label: t('letgame.level_' + l) })), letgameLevel, l => { letgameLevel = l; letgameSavePrefs(); letgameSetup(); }, 'modes');
-    // Les deux rangées de boutons ont des identifiants à part : « mode » et « niveau ».
+    // Les deux rangées de boutons ont des identifiants à part : « mode » et « niveau ».
     document.querySelectorAll('#letgame-modes button').forEach(b => { b.id = b.id.replace('-section-', '-level-'); });
     // Les syllabes, les écritures et les mots ont leur propre matière : pas de niveau de lettres à choisir.
     document.getElementById('letgame-modes').classList.toggle('hidden', ['syllabes', 'ecritures', 'mots'].indexOf(letgameMode) >= 0);

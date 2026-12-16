@@ -2,27 +2,27 @@
 // === TANAKH (les 24 livres de la Bible hébraïque, écran de l'Atelier) ===
 // =========================================================================
 // Le texte hébreu avec voyelles et accents, livre par livre, verset par verset : data/tanakh/<livre>.json, produit par
-// scripts/build_tanakh.js (édition « Tanach with Ta'amei Hamikra », domaine public). Les livres sont rangés comme dans la
+// scripts/build_tanakh.js (édition « Tanach with Ta'amei Hamikra », domaine public). Les livres sont rangés comme dans la
 // tradition : Torah, Nevi'im, Ketouvim. Le rouleau (Tikkoun) a sa propre section.
 // Les livres en plusieurs parties (Samuel, Rois, les douze petits prophètes…) gardent leurs chapitres numérotés par partie.
 // Ketiv et qere : même convention que le rouleau (js/torahCore.js). Tout ce qui vient du texte passe par textContent.
-// Choix par paracha (Torah seulement) : deux boutons « Par chapitre / Par paracha » ; en mode paracha, la liste déroulante et les boutons
+// Choix par paracha (Torah seulement) : deux boutons « Par chapitre / Par paracha » ; en mode paracha, la liste déroulante et les boutons
 // précédent / suivant parcourent les parachiot du livre (data/torah/parashot.json, partagé avec le lecteur de la Torah), et le texte
 // s'affiche d'un trait sur plusieurs chapitres, avec un titre à chaque début de chapitre. Les versets sont désignés par (chapitre, verset).
-// Découpage par aliyah (en mode paracha) : une rangée de boutons « Toute la paracha · 1 à 7 · Maftir » ; une aliyah choisie n'affiche que ses versets
+// Découpage par aliyah (en mode paracha) : une rangée de boutons « Toute la paracha · 1 à 7 · Maftir » ; une aliyah choisie n'affiche que ses versets
 // (data/torah/aliyot.json, produit par scripts/build_aliyot.js : le premier verset de chaque aliyah, depuis les marqueurs du lecteur de la Torah). Toute la
 // paracha porte un repère à chaque début d'aliyah. Le maftir reprend la fin de la septième : il ne la prolonge pas. Précédent / suivant parcourent les aliyot.
-// Chné Mikra (Torah seulement) : case « Chné Mikra », chaque verset hébreu deux fois puis son Targoum Onkelos en araméen (data/tanakh/onkelos-<livre>.json,
-// produit par scripts/build_onkelos.js, chargé à la première coche). L'hébreu s'affiche alors même en mode « Français » ; la répétition est masquée aux
-// lecteurs d'écran. « Sans voyelles » s'applique aussi à l'araméen.
-// Commentateurs : le panneau repliable « Commentateurs » liste les exégètes du registre TANAKH_COMMENTATORS, une case chacun ;
+// Chné Mikra (Torah seulement) : case « Chné Mikra », chaque verset hébreu deux fois puis son Targoum Onkelos en araméen (data/tanakh/onkelos-<livre>.json,
+// produit par scripts/build_onkelos.js, chargé à la première coche). L'hébreu s'affiche alors même en mode « Français » ; la répétition est masquée aux
+// lecteurs d'écran. « Sans voyelles » s'applique aussi à l'araméen.
+// Commentateurs : le panneau repliable « Commentateurs » liste les exégètes du registre TANAKH_COMMENTATORS, une case chacun ;
 // plusieurs peuvent être cochés ensemble, chacun sous le verset. Aujourd'hui : Rachi, Rashbam, Ibn Ezra, Radak (Genèse et Psaumes), Ramban, Daat Zekenim, Abarbanel, Sforno, Kli Yakar, Or HaChaim, Netziv et Malbim (Torah), Malbim, et Rachi, Ibn Ezra, Radak, Malbim sur les Prophètes et les Écrits quand ils les couvrent ; par ordre chronologique.
-// Le toucher d'un mot du texte hébreu : sa fiche du dictionnaire hébreu s'ouvre en bas de l'écran (js/app/reader-lookup.js, case « Dictionnaire au toucher » du panneau « Affichage »).
+// Le toucher d'un mot du texte hébreu : sa fiche du dictionnaire hébreu s'ouvre en bas de l'écran (js/app/reader-lookup.js, case « Dictionnaire au toucher » du panneau « Affichage »).
 // Pour ajouter un exégète : une entrée du registre, ses fichiers data/tanakh/<préfixe><livre>.json (même format que Rachi :
 // chapters[chapitre][verset] = [commentaires] ; scripts/build_commentary.js) et la clé qui le déclare dans index.json (`rashi` pour Rachi).
 // Rachi : data/tanakh/rashi-<livre>.json, produit par scripts/build_rashi.js, chargé à la première coche. La traduction française
 // (data/tanakh/rashi-fr-<livre>.json, scripts/rashi_fr.js) n'est chargée que pour un livre terminé (`rashiFr` dans index.json) :
-// « Hébreu » montre Rachi en hébreu, « Français » sa traduction, « Hébreu et français » les deux ; sans traduction, Rachi reste
+// « Hébreu » montre Rachi en hébreu, « Français » sa traduction, « Hébreu et français » les deux ; sans traduction, Rachi reste
 // en hébreu. Le panneau disparaît pour un livre qu'aucun exégète ne couvre (Lamentations et Qohélet n'ont que Rachi et Ibn Ezra ; Isaïe : Rachi et Ibn Ezra ; Chroniques : Malbim seul).
 
 const TANAKH_TORAH_IDS = ['genesis', 'exode', 'levitique', 'nombres', 'deuteronome'];  // dans l'ordre des numéros de livre de parashot.json
@@ -49,13 +49,13 @@ const TANAKH_COMMENTATORS = [
 let tanakhIndex = null;   // data/tanakh/index.json
 const tanakhLoaded = {};  // id -> livre chargé
 const tanakhCommLoaded = {};   // commentateur -> livre -> { he, fr } : commentaire chargé (fr : null sans traduction)
-const tanakhCommPending = {};  // « commentateur/livre » -> promesse en cours, pour ne charger qu'une fois
+const tanakhCommPending = {};  // « commentateur/livre » -> promesse en cours, pour ne charger qu'une fois
 const tanakhOnkelosLoaded = {};  // livre -> onkelos-<livre>.json (le Targoum)
 const tanakhSummaries = {};   // livre -> resume-<livre>.json : { book, parts?, chapters[c] } (un résumé d'une phrase par chapitre)
 const tanakhCounts = {};   // livre -> counts-<livre>.json : { order, chapters[c][v] = masque } (quels exégètes commentent le verset)
 let tanakhAliyot = null;     // data/torah/aliyot.json : { parashot[k] = [7 débuts [c, v], maftir ou null] } (null tant qu'il n'est pas chargé)
 let tanakhHaftarot = null;   // data/torah/haftarot.json : { regular, combined, sabbaths } (null tant qu'il n'est pas chargé)
-let tanakhWeekDate = null;   // la date choisie pour « Paracha et haftara par date » (null : aujourd'hui)
+let tanakhWeekDate = null;   // la date choisie pour « Paracha et haftara par date » (null : aujourd'hui)
 let tanakhWeekOpen = false;
 let tanakhParashot = null;  // data/torah/parashot.json : { books, parashot[] } (null tant qu'il n'est pas chargé)
 const TANAKH_FLOW_KEY = 'tanakhFlow';
@@ -63,7 +63,7 @@ const TANAKH_FLOW_CHUNK = 8;   // en texte continu, hébreu et français ensembl
 
 const TANAKH_SUMMARY_KEY = 'tanakhSummary';
 
-// La case « Résumé » est cochée par défaut ; le choix est gardé sur l'appareil.
+// La case « Résumé » est cochée par défaut ; le choix est gardé sur l'appareil.
 function tanakhStoredSummary() {
     try { return localStorage.getItem(TANAKH_SUMMARY_KEY) !== '0'; } catch (e) { return true; }
 }
@@ -118,7 +118,7 @@ function tanakhFocusApply() {
     setTimeout(() => nodes.forEach(node => node.classList.remove('is-flash')), 2500);
 }
 
-// Les cartes « Torah » et « Nakh » d'Étude : le Tanakh ouvert sur un groupe de livres ('torah' ou 'nevi' pour Prophètes et Écrits). Le livre lu en dernier dans ce groupe
+// Les cartes « Torah » et « Nakh » d'Étude : le Tanakh ouvert sur un groupe de livres ('torah' ou 'nevi' pour Prophètes et Écrits). Le livre lu en dernier dans ce groupe
 // est repris là où on l'a laissé ; sinon le premier du groupe (Béréchit, ou Josué).
 function tanakhOpenGroup(group, from) {
     const inGroup = (id) => group === 'torah' ? TANAKH_TORAH_IDS.indexOf(id) >= 0 : TANAKH_TORAH_IDS.indexOf(id) < 0;
@@ -126,7 +126,7 @@ function tanakhOpenGroup(group, from) {
     tanakhOpenBook(last || (group === 'torah' ? TANAKH_TORAH_IDS[0] : 'josue'), from);
 }
 
-// Une paracha et une montée demandées par l'accueil (« Paracha » du jour) : gi = indice dans data/torah/parashot.json, aliyah comme tanakhGoParasha.
+// Une paracha et une montée demandées par l'accueil (« Paracha » du jour) : gi = indice dans data/torah/parashot.json, aliyah comme tanakhGoParasha.
 let tanakhPendingParasha = null;
 function tanakhOpenParasha(gi, aliyah, from) {
     torahReaderLoadParashot().then(data => {
@@ -200,7 +200,7 @@ function tanakhOpen(id, extra) {
         tanakhLoaded[id] = book;
         tanakhState = { book: id, chapter: 0, parasha: 0, aliyah: 0, mode: tanakhState.mode, vowels: tanakhState.vowels, show: tanakhState.show, flow: tanakhState.flow, summary: tanakhState.summary, comm: tanakhState.comm, seen: {}, chne: tanakhState.chne, haftara: null };
         Object.assign(tanakhState, extra || {});
-        if (extra && Number.isInteger(extra.chapter) && !extra.mode) tanakhState.mode = 'chapter';   // un chapitre précis (Zmanim, « Reprendre », marque-page) : jamais en mode « Par paracha »
+        if (extra && Number.isInteger(extra.chapter) && !extra.mode) tanakhState.mode = 'chapter';   // un chapitre précis (Zmanim, « Reprendre », marque-page) : jamais en mode « Par paracha »
         msg.textContent = '';
         tanakhRender();
         tanakhLoadComments(id);
@@ -264,9 +264,9 @@ function tanakhToggleChne(checked) {
     if (checked) tanakhLoadOnkelos(tanakhState.book);
 }
 
-// La case « Chné Mikra » : visible seulement pour un livre qui a son Targoum.
+// La case « Chné Mikra » : visible seulement pour un livre qui a son Targoum.
 function tanakhRenderChneToggle() {
-    toolEl('tool-tanakh-chne-label').hidden = !tanakhHasOnkelos() || tanakhFlowOn();   // en texte continu, la case disparaît (elle reste cochée et revient en « Verset par verset »)
+    toolEl('tool-tanakh-chne-label').hidden = !tanakhHasOnkelos() || tanakhFlowOn();   // en texte continu, la case disparaît (elle reste cochée et revient en « Verset par verset »)
     toolEl('tool-tanakh-chne').checked = tanakhState.chne;
 }
 
@@ -344,7 +344,7 @@ function tanakhVerseComms(c, v) {
     return counts.order.map((id, k) => (mask >> k) & 1 ? available.find(c => c.id === id) : null).filter(Boolean);
 }
 
-// La pastille d'un verset : « 💬 n », n exégètes le commentent ; au toucher, elle ouvre le panneau des commentaires du verset (un onglet par
+// La pastille d'un verset : « 💬 n », n exégètes le commentent ; au toucher, elle ouvre le panneau des commentaires du verset (un onglet par
 // exégète, cochés ou non). Le nom des exégètes est dans l'infobulle et l'étiquette d'accessibilité.
 function tanakhBadge(c, v, list) {
     const key = c + ':' + v;
@@ -364,7 +364,7 @@ function tanakhBadge(c, v, list) {
 // --- Le panneau des commentaires d'un verset (js/app/reader-sheet.js) ------------------------------------------------------------------------
 let tanakhCommSheet = null;   // { book, c, v, comm } : le verset dont le panneau montre les commentaires, et l'onglet ouvert ; null : panneau fermé
 
-// Les versets commentés du texte affiché, dans l'ordre : « verset précédent / suivant » du panneau passent de l'un à l'autre.
+// Les versets commentés du texte affiché, dans l'ordre : « verset précédent / suivant » du panneau passent de l'un à l'autre.
 function tanakhCommPlaces() {
     const book = tanakhCurrent();
     if (!book) return [];
@@ -376,7 +376,7 @@ function tanakhCommPlaces() {
     return out;
 }
 
-// « Genèse 1, 3 » (ou « I Samuel 4, 2 » pour un livre en parties).
+// « Genèse 1, 3 » (ou « I Samuel 4, 2 » pour un livre en parties).
 function tanakhVersePlace(book, c, v) {
     const entry = tanakhIndex.books.find(b => b.id === tanakhState.book);
     const part = book.parts ? tanakhPartOf(book, c) : null;
@@ -475,7 +475,7 @@ function tanakhRenderSource() {
     toolEl('tool-tanakh-source').textContent = [source].concat(tanakhChneOn() ? [t('tools.tanakh_onkelos_source')] : [], tanakhCommSources().map(c => t(c.sourceNach && book.group !== 'torah' ? c.sourceNach : c.source))).join(' ');
 }
 
-// L'en-tête : ce qu'on lit (« Genèse 3 », « Vayéra · 2ᵉ aliyah », la haftara ouverte), et dessous le nom hébreu du livre. Le toucher ouvre « Choisir le passage ».
+// L'en-tête : ce qu'on lit (« Genèse 3 », « Vayéra · 2ᵉ aliyah », la haftara ouverte), et dessous le nom hébreu du livre. Le toucher ouvre « Choisir le passage ».
 function tanakhRenderHead(book) {
     const entry = tanakhIndex.books.find(b => b.id === tanakhState.book);
     if (!entry) return;
@@ -486,7 +486,7 @@ function tanakhRenderHead(book) {
         const n = tanakhState.aliyah;
         const main = p ? p.fr + (n ? ' · ' + (n === 8 ? t('tools.tanakh_maftir') : t('tools.tanakh_aliyah_n', { n })) : '') : entry.fr;
         readerHeadSet('tool-tanakh', main, entry.fr + (p ? ' · ' + p.he : ''));
-        // Le bandeau « Reprendre » de l'onglet Étude (js/app/home.js) ramène ici (une haftara, ouverte depuis un autre écran, n'est pas notée).
+        // Le bandeau « Reprendre » de l'onglet Étude (js/app/home.js) ramène ici (une haftara, ouverte depuis un autre écran, n'est pas notée).
         if (p && typeof homeStudyMark === 'function') homeStudyMark({ tool: 'tanakh', title: main, he: p.he, ref: { mode: 'parasha', gi: p.gi, aliyah: n } });
         return;
     }
@@ -522,7 +522,7 @@ function tanakhRenderBooks() {
         select.appendChild(og);
     });
     box.appendChild(select);
-    // « Situer dans la chronologie » : l'époque que raconte le livre.
+    // « Situer dans la chronologie » : l'époque que raconte le livre.
     if (tanakhState.book && typeof ChronologieCore !== 'undefined') {
         const id = tanakhState.book;
         const entry = tanakhIndex.books.find(b => b.id === id);
@@ -549,7 +549,7 @@ function tanakhLoadParashot() {
             .then(data => { tanakhAliyot = data; tanakhRender(); })
             .catch(() => { /* pas de découpage par aliyah */ });
     }
-    // Les haftarot et le calendrier des parachiot : sans eux, ni la rangée « Haftara » ni la recherche par date.
+    // Les haftarot et le calendrier des parachiot : sans eux, ni la rangée « Haftara » ni la recherche par date.
     if (!tanakhHaftarot) {
         fetch('data/torah/haftarot.json')
             .then(res => { if (!res.ok) throw new Error('haftarot HTTP ' + res.status); return res.json(); })
@@ -563,7 +563,7 @@ function tanakhHasParashot(ignoreLoaded) {
     return TANAKH_TORAH_IDS.includes(tanakhState.book) && (!!tanakhParashot || !!ignoreLoaded);
 }
 
-// Le mode d'affichage effectif : « paracha » seulement pour un livre de la Torah dont la liste est chargée.
+// Le mode d'affichage effectif : « paracha » seulement pour un livre de la Torah dont la liste est chargée.
 function tanakhMode() {
     return tanakhState.mode === 'parasha' && tanakhHasParashot() ? 'parasha' : 'chapter';
 }
@@ -652,7 +652,7 @@ function tanakhAliyahChoices() {
     return [1, 2, 3, 4, 5, 6, 7].concat(starts[7] ? [8] : []);
 }
 
-// Les résumés (case « Résumé ») : une phrase par chapitre pour les 929 chapitres des 24 livres, et une phrase par livre (ou par partie : I et II Samuel, les
+// Les résumés (case « Résumé ») : une phrase par chapitre pour les 929 chapitres des 24 livres, et une phrase par livre (ou par partie : I et II Samuel, les
 // douze prophètes…), dans `data/tanakh/resume-<livre>.json` (chapters : même ordre que les chapitres du livre ; parts : une phrase par partie du livre, quand il
 // en a). Texte écrit pour l'application, en français, à relire par une personne compétente. Chargés une fois par livre ; sans le fichier, rien ne s'affiche.
 function tanakhLoadSummaries(id) {
@@ -672,15 +672,15 @@ function tanakhChapterSummary(c) {
     return data && data.chapters && data.chapters[c] ? data.chapters[c] : '';
 }
 
-// Le nom d'un chapitre pour l'étiquette d'un résumé : « Chapitre 3 », ou « I Samuel 3 » pour un livre en parties.
+// Le nom d'un chapitre pour l'étiquette d'un résumé : « Chapitre 3 », ou « I Samuel 3 » pour un livre en parties.
 function tanakhChapterName(book, c) {
     const part = book.parts ? tanakhPartOf(book, c) : null;
     return part ? t('tools.tanakh_part_chapter', { part: part.fr, n: c - part.first + 1 }) : t('tools.tanakh_chapter_option', { n: c + 1 });
 }
 
-// Ce qu'on lit, résumé : la ligne du livre (ou de sa partie) et celle du chapitre ouvert (mode « Par chapitre ») ; en mode « Par paracha », la paracha
-// affichée (texte de « Commandements et principes », `tools.cmd_parachiot_*`, ui/fr.json : une seule rédaction, lue ici), les résumés de chapitre se
-// plaçant sous le titre de chaque chapitre (tanakhRenderText). Rien pour une haftara, ni quand la case « Résumé » est décochée.
+// Ce qu'on lit, résumé : la ligne du livre (ou de sa partie) et celle du chapitre ouvert (mode « Par chapitre ») ; en mode « Par paracha », la paracha
+// affichée (texte de « Commandements et principes », `tools.cmd_parachiot_*`, ui/fr.json : une seule rédaction, lue ici), les résumés de chapitre se
+// plaçant sous le titre de chaque chapitre (tanakhRenderText). Rien pour une haftara, ni quand la case « Résumé » est décochée.
 function tanakhSummaryLines() {
     const lines = [];
     if (!tanakhState.summary || tanakhState.haftara) return lines;
@@ -700,7 +700,7 @@ function tanakhSummaryLines() {
     return lines.filter(l => l[1]);
 }
 
-// La case « Résumé » : à droite de « Chné Mikra » sur la même ligne, ou à sa place quand ce mode n'est pas proposé (texte continu, ou livre sans Targoum).
+// La case « Résumé » : à droite de « Chné Mikra » sur la même ligne, ou à sa place quand ce mode n'est pas proposé (texte continu, ou livre sans Targoum).
 // Pour une haftara (qui montre des morceaux de chapitres), pas de résumé : la case disparaît.
 function tanakhRenderSummaryToggle() {
     toolEl('tool-tanakh-summary-label').hidden = !!tanakhState.haftara;
@@ -736,7 +736,7 @@ function tanakhRenderSummary() {
     box.ontoggle = () => { tanakhSummaryOpen = box.open; };
 }
 
-// La rangée « Toute la paracha · 1 à 7 · Maftir » : visible en mode paracha, une fois le fichier des aliyot chargé.
+// La rangée « Toute la paracha · 1 à 7 · Maftir » : visible en mode paracha, une fois le fichier des aliyot chargé.
 function tanakhRenderAliyah() {
     const box = toolEl('tool-tanakh-aliyah');
     toolClear(box);
@@ -813,7 +813,7 @@ function tanakhSegment(box, options, current, onPick) {
     });
 }
 
-// « Par chapitre » ou « Par paracha » : visible pour un livre de la Torah dont la liste des parachiot est chargée. Passer d'un mode à l'autre
+// « Par chapitre » ou « Par paracha » : visible pour un livre de la Torah dont la liste des parachiot est chargée. Passer d'un mode à l'autre
 // garde la place : la paracha qui contient le début du chapitre, ou le chapitre où commence la paracha.
 function tanakhRenderMode() {
     const box = toolEl('tool-tanakh-mode');
@@ -863,7 +863,7 @@ function tanakhSetFlow(mode) {
     }
 }
 
-// Le panneau « Commentateurs » : une case par exégète du registre, construites une fois (le focus du clavier ne se perd pas à chaque
+// Le panneau « Commentateurs » : une case par exégète du registre, construites une fois (le focus du clavier ne se perd pas à chaque
 // affichage). Le panneau disparaît si aucun exégète ne couvre le livre ; un exégète qui ne le couvre pas est grisé, sa case gardée.
 function tanakhRenderCommPanel() {
     const panel = toolEl('tool-tanakh-comm');
@@ -908,7 +908,7 @@ function tanakhRenderVowels() {
     tanakhSegment(box, [['full', t('tools.tanakh_vowels_full'), readerVowelSample('בְּרֵאשִׁ֖ית', t('tools.reader_vowels_accents'))], ['consonants', t('tools.tanakh_vowels_consonants'), readerVowelSample('בראשית', t('tools.reader_vowels_none'))]], tanakhState.vowels, mode => { tanakhState.vowels = mode; tanakhRender(); });
 }
 
-// Le texte hébreu d'un verset : le qere est lu ; « sans voyelles » garde les consonnes du ketiv.
+// Le texte hébreu d'un verset : le qere est lu ; « sans voyelles » garde les consonnes du ketiv.
 function tanakhHebrewVerse(verse) {
     return tanakhState.vowels === 'full'
         ? TorahCore.ketivText(verse).replace(/[{}]/g, '')
@@ -919,8 +919,8 @@ function tanakhHebrewVerse(verse) {
 // précédé de son petit numéro. Le paragraphe est coupé là où le texte le coupe (les marques (פ) et (ס) de la fin d'un verset) et à un repère
 // d'aliyah ; avec l'hébreu et le français ensemble, un paragraphe compte aussi au plus TANAKH_FLOW_CHUNK versets, et le français suit
 // l'hébreu de la même tranche.
-// Les commentaires : le numéro d'un verset que des exégètes commentent est un bouton (comme la pastille « 💬 n » du mode verset par verset) ; au
-// toucher, le panneau des commentaires du verset s'ouvre. Les cases du panneau « Commentateurs » (caché ici) ne jouent pas en texte continu.
+// Les commentaires : le numéro d'un verset que des exégètes commentent est un bouton (comme la pastille « 💬 n » du mode verset par verset) ; au
+// toucher, le panneau des commentaires du verset s'ouvre. Les cases du panneau « Commentateurs » (caché ici) ne jouent pas en texte continu.
 function tanakhRenderFlowText(box, c, from, to, verses, frChapter, marks, showHe, showFr) {
     const groups = [];
     for (let i = from; i < to; i++) {
@@ -993,7 +993,7 @@ function tanakhCommParagraphs(c, i) {
 }
 
 // Un verset par bloc, numéroté dans son chapitre : l'hébreu (voyelles ou consonnes) et, dessous, la traduction française.
-// Le qere est lu ; « sans voyelles » garde les consonnes du ketiv. `show` choisit ce qui s'affiche.
+// Le qere est lu ; « sans voyelles » garde les consonnes du ketiv. `show` choisit ce qui s'affiche.
 function tanakhRenderText(book) {
     const box = toolEl('tool-tanakh-text');
     // Le focus du clavier reste sur la pastille touchée quand le texte est reconstruit.
@@ -1015,7 +1015,7 @@ function tanakhRenderText(book) {
             const part = book.parts ? tanakhPartOf(book, c) : null;
             title.textContent = part ? t('tools.tanakh_part_chapter', { part: part.fr, n: c - part.first + 1 }) : t('tools.tanakh_chapter_option', { n: c + 1 });
             box.appendChild(title);
-            // Le résumé du chapitre, sous son titre (mode « Par paracha » : plusieurs chapitres à la suite ; pas pour une haftara).
+            // Le résumé du chapitre, sous son titre (mode « Par paracha » : plusieurs chapitres à la suite ; pas pour une haftara).
             const summary = tanakhState.summary && !tanakhState.haftara ? tanakhChapterSummary(c) : '';
             if (summary) {
                 const line = document.createElement('p');
@@ -1121,7 +1121,7 @@ function tanakhCommTag(comm, p) {
 }
 
 // Un commentaire : le texte avec <b> (mot commenté), <i> (citation) et <small> (variante). Les balises deviennent des éléments créés ici ; le
-// reste passe par des nœuds texte, jamais par du HTML brut. « Sans voyelles » retire aussi les voyelles du commentaire.
+// reste passe par des nœuds texte, jamais par du HTML brut. « Sans voyelles » retire aussi les voyelles du commentaire.
 function tanakhCommComment(comm, raw, lang) {
     const p = document.createElement('p');
     p.className = 'tanakh-comm tanakh-comm-' + comm.id + (lang === 'fr' ? ' tanakh-comm-fr' : '');
@@ -1166,7 +1166,7 @@ function tanakhRenderBottomNav() {
     if (typeof scPinSlot === 'function') scPinSlot(toolEl('tool-tanakh-pin'), tanakhPinItem());
 }
 
-// L'endroit à ajouter aux raccourcis (js/app/shortcuts.js) : la paracha lue (mode « Par paracha »), sinon le livre ; rien pour une haftara.
+// L'endroit à ajouter aux raccourcis (js/app/shortcuts.js) : la paracha lue (mode « Par paracha »), sinon le livre ; rien pour une haftara.
 function tanakhPinItem() {
     if (tanakhState.haftara || !tanakhIndex) return null;
     if (tanakhMode() === 'parasha') {
@@ -1225,12 +1225,12 @@ function tanakhGoChapter(delta) {
 
 
 // =====================================================================================================================================
-// === HAFTAROT ET PARACHA PAR DATE (mode « Par paracha ») ===
+// === HAFTAROT ET PARACHA PAR DATE (mode « Par paracha ») ===
 // =====================================================================================================================================
-// Sous les aliyot : la haftara de la paracha (rite achkénaze, et séfarade quand il diffère), qui ouvre le texte dans le livre des Prophètes ; et « Paracha et
-// haftara par date » : une date donne le chabbat, sa paracha, sa haftara (celle des chabbats spéciaux : Chékalim, Zakhor, Para, HaHodech, Hanoucca,
+// Sous les aliyot : la haftara de la paracha (rite achkénaze, et séfarade quand il diffère), qui ouvre le texte dans le livre des Prophètes ; et « Paracha et
+// haftara par date » : une date donne le chabbat, sa paracha, sa haftara (celle des chabbats spéciaux : Chékalim, Zakhor, Para, HaHodech, Hanoucca,
 // Roch ’Hodech…), calendrier de la diaspora, 2025 à 2036. Données : data/torah/haftarot.json et calendar.json (scripts/build_haftarot.js, build_calendar.js) ;
-// règles : js/haftarotCore.js (testé). Une haftara est affichée seule, avec un bandeau et « Retour à la paracha ».
+// règles : js/haftarotCore.js (testé). Une haftara est affichée seule, avec un bandeau et « Retour à la paracha ».
 
 // Les morceaux de texte de la haftara dans le livre chargé : [{ c, from, to }].
 function tanakhHaftaraSegments(book) {
@@ -1263,7 +1263,7 @@ const TANAKH_DAY_ALIYAH = { 0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7 };
 
 // Ouvre la paracha `gi` ; `aliyah` (0 : toute la paracha, 1 à 7, 8 : maftir) choisit la montée affichée.
 function tanakhGoParasha(gi, aliyah = 0) {
-    readerSheetClose('tool-tanakh-nav');   // « Lire la paracha », « Lecture du jour » : on va au texte
+    readerSheetClose('tool-tanakh-nav');   // « Lire la paracha », « Lecture du jour » : on va au texte
     const target = tanakhParashaTarget(gi);
     if (tanakhState.book === target.id && !tanakhState.haftara) {
         Object.assign(tanakhState, { mode: 'parasha', parasha: target.rank, aliyah });
@@ -1275,7 +1275,7 @@ function tanakhGoParasha(gi, aliyah = 0) {
 }
 
 // Ouvre une haftara : `info` = { refs, title, rite ('a' | 's' | ''), back : { id, rank }, kind ('reading' : une plage de la Torah, lue à une fête, au lieu d'une haftara) } ; plusieurs livres (rare) : le premier s'ouvre, un bouton ouvre l'autre.
-// `back` est facultatif : sans lui, pas de bouton « Retour à la paracha » (la touche Retour de l'écran ramène à l'écran d'origine).
+// `back` est facultatif : sans lui, pas de bouton « Retour à la paracha » (la touche Retour de l'écran ramène à l'écran d'origine).
 function tanakhOpenHaftara(info, group) {
     const groups = HaftarotCore.groupByBook(info.refs);
     const g = groups[group || 0];
@@ -1283,7 +1283,7 @@ function tanakhOpenHaftara(info, group) {
     tanakhOpen(g.id, { mode: 'chapter', haftara: { refs: g.refs, all: info.refs, title: info.title, rite: info.rite, back: info.back || null, group: group || 0, kind: info.kind || null } });
 }
 
-// Une haftara demandée par un autre écran (le bouton « Haftara » de l'écran Zmanim) : { refs, title, rite }, prise au prochain toolTanakhInit.
+// Une haftara demandée par un autre écran (le bouton « Haftara » de l'écran Zmanim) : { refs, title, rite }, prise au prochain toolTanakhInit.
 let tanakhPendingHaftara = null;
 function tanakhOpenHaftaraFrom(info, from) {
     tanakhPendingHaftara = { refs: info.refs, title: info.title, rite: info.rite, kind: info.kind || null };
@@ -1292,7 +1292,7 @@ function tanakhOpenHaftaraFrom(info, from) {
     openTool('tanakh', from || 'screen-main');
 }
 
-// Les boutons d'une haftara : « Achkénaze : Isaïe 54:1–55:5 », « Séfarade : … » ; un seul bouton quand les deux rites lisent la même chose.
+// Les boutons d'une haftara : « Achkénaze : Isaïe 54:1–55:5 », « Séfarade : … » ; un seul bouton quand les deux rites lisent la même chose.
 function tanakhHaftaraChips(entry, title, back) {
     const row = tanakhCycleNode('div', 'tool-history-chips tanakh-haftara-chips');
     row.setAttribute('role', 'group');
@@ -1312,8 +1312,8 @@ function tanakhHaftaraChips(entry, title, back) {
     return row;
 }
 
-// Une haftara ouverte : son bandeau au-dessus du texte (tool-tanakh-cycle). En mode « Par paracha » : la haftara de la paracha et « Paracha et
-// haftara par date », dans le panneau « Choisir le passage » (tool-tanakh-cycle-nav).
+// Une haftara ouverte : son bandeau au-dessus du texte (tool-tanakh-cycle). En mode « Par paracha » : la haftara de la paracha et « Paracha et
+// haftara par date », dans le panneau « Choisir le passage » (tool-tanakh-cycle-nav).
 function tanakhRenderCycle() {
     const banner = toolEl('tool-tanakh-cycle');
     const box = toolEl('tool-tanakh-cycle-nav');
@@ -1449,7 +1449,7 @@ function tanakhRenderWeek() {
         day.onclick = () => tanakhGoParasha(info.indices[0], dayAliyah);
         result.appendChild(day);
         if (info.haftara) {
-            // Sur sa propre ligne, sous les boutons « Lire la paracha » / « Lecture du jour ».
+            // Sur sa propre ligne, sous les boutons « Lire la paracha » / « Lecture du jour ».
             const hrow = tanakhCycleNode('div', 'tanakh-cycle-row tanakh-week-haftara-row');
             hrow.appendChild(tanakhCycleNode('strong', 'tanakh-week-haftara', t('tools.tanakh_haftara') + ' '));
             const target = tanakhParashaTarget(info.indices[0]);
@@ -1462,7 +1462,7 @@ function tanakhRenderWeek() {
     return details;
 }
 
-// --- Taille du texte du Tanakh et du Talmud (boutons A− / A+ à côté de « Résumé ») -----------------------------------------------------------
+// --- Taille du texte du Tanakh et du Talmud (boutons A− / A+ à côté de « Résumé ») -----------------------------------------------------------
 // Un réglage commun aux deux lecteurs : le niveau (0 à 4) multiplie la taille des textes via --reader-scale (style.css). Gardé sur l'appareil.
 const READER_SCALES = [0.85, 1, 1.2, 1.4, 1.7];
 const READER_SIZE_KEY = 'readerTextLevel';
@@ -1477,7 +1477,7 @@ function readerApplySize() {
     document.querySelectorAll('.reader-size-btn[data-step="-1"]').forEach(b => { b.disabled = readerLevel === 0; });
     document.querySelectorAll('.reader-size-btn[data-step="1"]').forEach(b => { b.disabled = readerLevel === READER_SCALES.length - 1; });
 }
-// Le curseur du panneau « Affichage » : un niveau choisi directement.
+// Le curseur du panneau « Affichage » : un niveau choisi directement.
 function readerSizeSet(level) {
     readerSizeStep((parseInt(level, 10) || 0) - readerLevel);
 }

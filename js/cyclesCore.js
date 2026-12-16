@@ -67,7 +67,7 @@
         { id: 'mishna', period: chained(MY.START, MY.DAYS, 1) }
     ];
 
-    // L'ordre d'affichage (l'étagère, les cartes « par livre ») : toujours le même, pour que chaque livre garde sa place ; c'est celui de la Bibliothèque, du Tanakh au Tanya
+    // L'ordre d'affichage (l'étagère, les cartes « par livre ») : toujours le même, pour que chaque livre garde sa place ; c'est celui de la Bibliothèque, du Tanakh au Tanya
     // (Torah, Téhilim, Michna, Talmud, Michné Torah, Tanya), les deux parcours du Rambam côte à côte (le plus lent, 1 chapitre, d'abord). Seuls les prochains siyoumim (`upcoming`) sont classés par date.
     var ORDER = ['houmach', 'tehilim', 'mishna', 'daf', 'rambam1', 'rambam3', 'tanya'];
     DEFS.sort(function (a, b) { return ORDER.indexOf(a.id) - ORDER.indexOf(b.id); });

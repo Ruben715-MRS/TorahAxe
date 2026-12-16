@@ -2,7 +2,7 @@
 // === TORAHAXE — LES 613 : SOURCES TALMUDIQUES (données) ===
 // =========================================================================
 // Pour chaque commandement, dans l'ordre de js/commandments613Data.js (POSITIVE : 248, NEGATIVE : 365) : la liste de ses principales sources dans le Talmud
-// de Babylone (« Chabbat 21a »), la Michna (« Michna Péa 7:2 ») ou le Talmud de Jérusalem (« Talmud de Jérusalem, Péa 8:1 »), dans l'ordre des traités.
+// de Babylone (« Chabbat 21a »), la Michna (« Michna Péa 7:2 ») ou le Talmud de Jérusalem (« Talmud de Jérusalem, Péa 8:1 »), dans l'ordre des traités.
 // Origine : les passages que Sefaria rattache à chaque commandement du Séfer ha-Mitsvot du Rambam (liens directs, citations du Rambam lui-même dans le
 // texte du Séfer ha-Mitsvot, et recoupements avec le Séfer ha-'Hinoukh, le Sémag et le Sémak) ; pour 54 commandements dont les liens directs manquaient,
 // les passages du Talmud liés au chapitre du Michné Torah que le Rambam indique pour eux ; pour trois (142, 246, 335 des négatifs), les passages
@@ -635,7 +635,7 @@
         ["Sanhédrin 21a", "Sanhédrin 21b"]
     ];
 
-    // Les sources du commandement numéro n (à partir de 1) de la liste « pos » ou « neg » ; [] hors des listes.
+    // Les sources du commandement numéro n (à partir de 1) de la liste « pos » ou « neg » ; [] hors des listes.
     function sourcesOf(kind, n) {
         var list = kind === 'pos' ? POSITIVE : kind === 'neg' ? NEGATIVE : null;
         return (list && list[n - 1]) || [];

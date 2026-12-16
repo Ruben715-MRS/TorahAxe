@@ -3,8 +3,8 @@
 // =========================================================================
 // Un fil qu'on parcourt en glissant vers le haut, comme un fil de réseau social, mais qui s'arrête : le jour même (js/quoteFeedCore.js, testé),
 // 7 citations — la citation du jour d'abord — puis un écran de fin. Sur chaque écran : la parole, son auteur, sa source, et à droite le cœur
-// (favori), la fiche (contexte, explication, sources et « Vos notes ») et le partage en image. Une rangée de thèmes en haut filtre le fil.
-// Ouvert par le bouton sous la carte « Citation du jour » de l'onglet Aujourd'hui (quoteFeedButton). Les favoris, les notes et l'image
+// (favori), la fiche (contexte, explication, sources et « Vos notes ») et le partage en image. Une rangée de thèmes en haut filtre le fil.
+// Ouvert par le bouton sous la carte « Citation du jour » de l'onglet Aujourd'hui (quoteFeedButton). Les favoris, les notes et l'image
 // sont ceux de js/app/quote.js. Tout ce qui s'affiche passe par textContent.
 
 let quoteFeedEl = null;          // la couche plein écran, créée à la première ouverture
@@ -106,7 +106,7 @@ function quoteFeedPage(c, i) {
     page.dataset.index = String(i);
     page.dataset.id = c.id;
     const body = hEl('div', 'qf-body');
-    body.appendChild(hEl('p', 'qf-text ' + quoteFeedLen(c.fr), '« ' + c.fr + ' »'));
+    body.appendChild(hEl('p', 'qf-text ' + quoteFeedLen(c.fr), '« ' + c.fr + ' »'));
     body.appendChild(hEl('p', 'qf-author', '— ' + c.auteur));
     let ref = c.sources && c.sources[0] ? c.sources[0].ref : '';
     if (ref.indexOf(c.auteur + ', ') === 0) ref = ref.slice(c.auteur.length + 2);

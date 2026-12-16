@@ -1,17 +1,17 @@
 // =========================================================================
-// === TORAHAXE — « QUELLE BÉNÉDICTION ? » : LES RÈGLES DU JEU DES BÉNÉDICTIONS (pur, sans DOM, testé) ===
+// === TORAHAXE — « QUELLE BÉNÉDICTION ? » : LES RÈGLES DU JEU DES BÉNÉDICTIONS (pur, sans DOM, testé) ===
 // =========================================================================
 // Dix questions à quatre propositions, 100 points chacune, trois façons de demander :
-//  - « blessing » : un aliment est montré, quelle bénédiction dit-on avant de le manger ? (la moitié des questions) ;
-//  - « food » : quel aliment, parmi quatre, prend telle bénédiction ? ;
-//  - « odd » : trois aliments prennent la même bénédiction, lequel est l'intrus ?
+//  - « blessing » : un aliment est montré, quelle bénédiction dit-on avant de le manger ? (la moitié des questions) ;
+//  - « food » : quel aliment, parmi quatre, prend telle bénédiction ? ;
+//  - « odd » : trois aliments prennent la même bénédiction, lequel est l'intrus ?
 // Quatre séries : tout, fruits et légumes (Haets, Haadama), pain et pâtisseries (Hamotsi, Mezonot), le reste (Chéhakol, Haguafen).
 // La mécanique de partie (questions, score, suite, jeu à plusieurs) est celle de js/quizCore.js ; les bénédictions, leurs noms, leur texte hébreu et la règle qui les fonde sont
 // celles de js/benedictionsData.js (guide du Beth Loubavitch).
 //
 // RIEN D'AUTRE QUE DES CAS SANS DISCUSSION. Le jeu ne pose pas les 471 lignes du guide : seuls les aliments de ASKED ci-dessous le sont. Ce sont des aliments courants, dont la
 // bénédiction est la même dans les trois usages de l'application (séfarade, ashkénaze, 'Habad) et ne dépend ni d'une note du guide, ni d'une quantité, ni de la façon de les manger. On écarte
-// ce que le guide assortit d'une note (banane, riz, pizza, chocolat, carotte crue…), tout aliment composé ou conditionnel (« avec », « sans », « si »…), les jus de fruits, les fruits
+// ce que le guide assortit d'une note (banane, riz, pizza, chocolat, carotte crue…), tout aliment composé ou conditionnel (« avec », « sans », « si »…), les jus de fruits, les fruits
 // et légumes dont le classement est discuté (avocat, framboise, goyave, houmous, pop-corn…), les pains et gâteaux qui demandent une quantité ou une précision (pain perdu, pain de dattes,
 // sushi…), et la bénédiction finale (les règles des finales sont celles de l'application, pas du guide : à faire relire avant d'en faire un jeu). tests/blessGameCore.test.js vérifie
 // que chaque aliment de ASKED existe dans le guide, avec cette bénédiction, sans note, sans écart de rite : si le guide change, le test le dit.
@@ -89,7 +89,7 @@
     // `count` aliments pris à tour de rôle dans les bénédictions `bs` (un de chacune avant d'en reprendre : les mauvaises propositions ne sont pas toutes de la même bénédiction), sans
     // jamais redonner un nom déjà pris dans la même question. `used` garde ce que la partie a déjà montré : 2 pour un aliment qui était LA réponse (visé ou intrus : `hard`), 1 pour
     // une mauvaise proposition. On prend d'abord ce qui n'a jamais été montré, puis ce qui n'a été qu'une mauvaise proposition ; une réponse déjà donnée ne revient qu'en dernier
-    // recours (la série « le reste » n'a que trois vins).
+    // recours (la série « le reste » n'a que trois vins).
     function takeFoods(count, bs, used, rng, hard) {
         var out = [];
         [function (f) { return !used[f.id]; }, function (f) { return used[f.id] !== 2; }, function () { return true; }].forEach(function (allowed) {
@@ -147,7 +147,7 @@
         return q;
     }
 
-    // Les types de la partie : la moitié « blessing », trois « food », le reste « odd ».
+    // Les types de la partie : la moitié « blessing », trois « food », le reste « odd ».
     function plan(rounds, rng) {
         var odd = Math.max(1, Math.floor(rounds / 5));
         var food = Math.max(1, Math.floor(rounds * 3 / 10));

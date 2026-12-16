@@ -1,5 +1,5 @@
 // =========================================================================
-// === « QUIZ DE LA PARACHA » : LE QUIZ PAR NIVEAUX (onglet « Jouer », carte « Aujourd'hui ») ===
+// === « QUIZ DE LA PARACHA » : LE QUIZ PAR NIVEAUX (onglet « Jouer », carte « Aujourd'hui ») ===
 // =========================================================================
 // Les règles sont dans js/parashaQuizCore.js (pur, testé) ; les questions de chaque paracha, dans data/torah/quiz/<paracha>.json (index.json : la liste). L'écran et son déroulé viennent
 // de js/app/quiz-ui.js (préfixe `pquiz`). Ici : le choix de la paracha (celle de la semaine d'abord), le choix du MODE (classé : chronomètre, points selon la rapidité, à plusieurs possible ;
@@ -17,7 +17,7 @@ let pquizLoading = false;
 let pquizSlug = '';               // la paracha choisie
 let pquizLevel = 1;               // le niveau choisi (1, 2 ou 3)
 let pquizMode = ParashaQuizCore.CLASSE;   // le mode choisi : 'classe' ou 'entrainement'
-let pquizPendingSlug = '';        // une paracha demandée par un autre écran (la carte « Aujourd'hui »)
+let pquizPendingSlug = '';        // une paracha demandée par un autre écran (la carte « Aujourd'hui »)
 
 const PQUIZ_PREFS_KEY = 'torahaxe_pquiz_prefs_v1';
 const PQUIZ_STARS = ['★', '★★', '★★★'];
@@ -139,7 +139,7 @@ function pquizChoose(slug) {
 
 function pquizSavePrefs() { QuizUI.savePrefs(PQUIZ_PREFS_KEY, { slug: pquizSlug, level: pquizLevel, mode: pquizMode }); }
 
-// Le bouton « Jouer à plusieurs » ne vaut qu'en mode classé, et une fois les questions chargées.
+// Le bouton « Jouer à plusieurs » ne vaut qu'en mode classé, et une fois les questions chargées.
 function pquizSyncMulti() {
     const multi = document.getElementById('pquiz-multi-open');
     const panel = document.getElementById('pquiz-multi');
@@ -178,7 +178,7 @@ function pquizSetLevel(level) {
     pquizCountNote();
 }
 
-// « 5 questions de niveau 2 (200 points chacune) », une fois les questions de la paracha chargées. En entraînement, toutes les questions du niveau.
+// « 5 questions de niveau 2 (200 points chacune) », une fois les questions de la paracha chargées. En entraînement, toutes les questions du niveau.
 function pquizCountNote() {
     const note = document.getElementById('pquiz-load');
     if (!pquizSlug || !pquizData[pquizSlug]) return;
@@ -244,7 +244,7 @@ function pquizInfo(q, right, points, timedOut) {
     };
 }
 
-// Les références écrites « 29:24 » deviennent « Genèse 29:24 » (le livre de la paracha en cours).
+// Les références écrites « 29:24 » deviennent « Genèse 29:24 » (le livre de la paracha en cours).
 const LibraryRefs = {
     label: ref => {
         const p = pquizParashot ? pquizParashot.parashot[pquizIndex.parashot[pquizSlug].index] : null;
@@ -265,19 +265,19 @@ function pquizAnswer(choice) {
     QuizUI.resolve('pquiz', g, q, choice, pquizInfo(q, g.resolved === 'right', points));
 }
 
-// Une proposition en entraînement : une mauvaise est retirée et la source s'affiche (on réessaie) ; la bonne résout la question (la fiche, « Question suivante »).
+// Une proposition en entraînement : une mauvaise est retirée et la source s'affiche (on réessaie) ; la bonne résout la question (la fiche, « Question suivante »).
 function pquizAnswerPractice(choice) {
     const g = pquiz;
     const q = ParashaQuizCore.question(g);
     const events = ParashaQuizCore.tryAnswer(g, choice);
     if (!events.length) return;
     if (events[0] === 'right') {
-        // La bonne réponse ferme la question : le bouton « Question suivante » revient (il était masqué pendant les essais).
+        // La bonne réponse ferme la question : le bouton « Question suivante » revient (il était masqué pendant les essais).
         pquizEl('next').classList.remove('hidden');
         QuizUI.resolve('pquiz', g, q, choice, pquizInfo(q, true));
         return;
     }
-    // Une mauvaise réponse : la proposition est grisée, la source s'affiche, pas de « Question suivante » tant que la bonne n'est pas trouvée.
+    // Une mauvaise réponse : la proposition est grisée, la source s'affiche, pas de « Question suivante » tant que la bonne n'est pas trouvée.
     const buttons = document.querySelectorAll('#pquiz-options .lexgame-option');
     if (buttons[choice]) { buttons[choice].disabled = true; buttons[choice].classList.add('wrong'); }
     pquizEl('feedback').classList.add('is-wrong');
@@ -300,7 +300,7 @@ function pquizTimeout() {
     QuizUI.resolve('pquiz', g, q, null, pquizInfo(q, false, 0, true));
 }
 
-// « Voir le chapitre » : ouvre le Tanakh au chapitre de la question ; le retour ramène au quiz.
+// « Voir le chapitre » : ouvre le Tanakh au chapitre de la question ; le retour ramène au quiz.
 function pquizOpenChapter() {
     const g = pquiz;
     const q = g && ParashaQuizCore.question(g);

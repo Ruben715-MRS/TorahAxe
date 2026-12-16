@@ -1,8 +1,8 @@
 // =========================================================================
-// === FENÊTRE « NOUVELLE MISE À JOUR » (app iPhone seulement) ===
+// === FENÊTRE « NOUVELLE MISE À JOUR » (app iPhone seulement) ===
 // =========================================================================
 // À l'ouverture de l'app et à chaque retour au premier plan (au plus une vérification toutes les 6 h), on demande à l'App Store (API iTunes Lookup) la version publiée ;
-// si elle est plus récente que celle installée, une fenêtre propose d'ouvrir la fiche de l'app. Libre : « Plus tard » la repousse de 3 jours. Le calcul est dans
+// si elle est plus récente que celle installée, une fenêtre propose d'ouvrir la fiche de l'app. Libre : « Plus tard » la repousse de 3 jours. Le calcul est dans
 // js/updateCore.js (testé). Toute erreur (hors ligne, API indisponible) est ignorée : l'app continue comme si de rien n'était. Rien n'est envoyé à part l'identifiant public de l'app.
 const UPDATE_KEY = 'torahaxe.update.dismissed';
 const UPDATE_CHECK_EVERY = 6 * 3600000;

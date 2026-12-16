@@ -3,10 +3,10 @@
 // =========================================================================
 // La recherche dans les deux sens, sur les entrées de js/gemaraData.js (voir js/app/gemara.js pour l'écran). Le moteur reprend les règles du
 // dictionnaire hébreu (js/lexiconCore.js, dont il emprunte la normalisation) avec quatre différences propres à l'araméen talmudique :
-//  - Les préfixes : le ד (« qui, de ») est le préfixe le plus courant de la Guémara ; il s'ajoute à ceux de l'hébreu (ו ה ב ל כ מ ש) :
-//    דהכא trouve הָכָא, ואמר trouve אָמַר. Ils ne sont retirés que si le mot tel quel ne donne rien (דינא n'est pas « ד » + « ינא »).
+//  - Les préfixes : le ד (« qui, de ») est le préfixe le plus courant de la Guémara ; il s'ajoute à ceux de l'hébreu (ו ה ב ל כ מ ש) :
+//    דהכא trouve הָכָא, ואמר trouve אָמַר. Ils ne sont retirés que si le mot tel quel ne donne rien (דינא n'est pas « ד » + « ינא »).
 //  - Les formes : il n'existe pas de texte lemmatisé libre du Talmud ; les formes écrites (אמרינן, אימא…) sont donc écrites à la main dans chaque
-//    entrée (champ « formes » de scripts/gemara/entries.tsv) et forment l'index des formes, comme js/lexiconForms.js pour la Bible.
+//    entrée (champ « formes » de scripts/gemara/entries.tsv) et forment l'index des formes, comme js/lexiconForms.js pour la Bible.
 //  - Le repli par la racine : quand aucun mot ni aucune forme écrite ne correspond, `guessRoots` retire les préfixes et les terminaisons verbales
 //    (י נ ת א מ…, ו י ה ת נן ין…) et les lettres faibles (ו י א) pour proposer des racines : אזלינן → אזל, קמו → קום, איתעביד → עבד. Le résultat est
 //    `{ kind: 'guess' }` : une hypothèse, annoncée comme telle, qui ne remplace jamais un mot trouvé.
@@ -14,9 +14,9 @@
 //  - Les abréviations (ת״ר, מ״ט…) forment un second jeu d'entrées, avec leur propre recherche (`searchAbbreviations`) : on tape le sigle avec ou sans
 //    guillemet (מ״ט, מ"ט, מט), son développé (קל וחומר) ou un de ses mots, ou la traduction en français. Les sigles ambigus (ר״י…) en sont absents.
 //  - Les sages (Tannaïm, Amoraïm d'Israël et de Babylonie) forment un troisième jeu d'entrées (`searchSages`) : on tape le nom en français (avec ses autres
-//    graphies : Akiba, Rachbi, Resh Lakish…) ou en hébreu, avec ou sans le titre (רבי, רב, רבן : « עקיבא » trouve רַבִּי עֲקִיבָא), ou un mot de la
-//    biographie (« Michna »), ou leur sigle (ר״ע, ר״י : plusieurs maîtres si le sigle est ambigu). Les maîtres et disciples cités qui ont leur fiche deviennent
-//    des liens (`sageByName`). Les sigles de sages sont aussi des abréviations (catégorie « sages », champ `sages`) : ils renvoient à leurs fiches.
+//    graphies : Akiba, Rachbi, Resh Lakish…) ou en hébreu, avec ou sans le titre (רבי, רב, רבן : « עקיבא » trouve רַבִּי עֲקִיבָא), ou un mot de la
+//    biographie (« Michna »), ou leur sigle (ר״ע, ר״י : plusieurs maîtres si le sigle est ambigu). Les maîtres et disciples cités qui ont leur fiche deviennent
+//    des liens (`sageByName`). Les sigles de sages sont aussi des abréviations (catégorie « sages », champ `sages`) : ils renvoient à leurs fiches.
 //  - Les paliers (1 essentiel, 2 courant, 3 spécialisé) remplacent les niveaux de fréquence dans la Torah : on ne dispose pas de comptes fiables,
 //    c'est un classement éditorial. Les catégories (question, réponse, mot de liaison, source, raisonnement, droit) servent de second filtre.
 // Les entrées sont rangées dans l'ordre du fichier de données : à score égal, la première passe avant.
@@ -50,7 +50,7 @@
             id: i, he: e[0], tr: e[1], cat: e[2], fr: e[3], root: e[4], origin: e[5], note: e[6] || null,
             forms: e[7] ? e[7].split(' ') : [], heb: e[8] || null, tier: e[9],
             key: key, rootKey: e[4] ? normalizeHebrew(e[4]) : null,
-            // Les mots d'une expression, sans voyelles : « מאי טעמא » → [« מאי », « טעמא »].
+            // Les mots d'une expression, sans voyelles : « מאי טעמא » → [« מאי », « טעמא »].
             wordKeys: e[0].split(/[\s־]+/).map(normalizeHebrew).filter(Boolean),
             frKeys: e[3].map(normalizeFrench)
         };
@@ -258,7 +258,7 @@
         ENTRIES.forEach(function (e) {
             if (e.key === key) offer(e, 100, false);
             else if (key.length >= 2 && e.key.indexOf(key) === 0) offer(e, 50, false);
-            // Un mot d'une expression (le premier est déjà couvert par le début de l'écriture) : « טעמא » → מַאי טַעְמָא.
+            // Un mot d'une expression (le premier est déjà couvert par le début de l'écriture) : « טעמא » → מַאי טַעְמָא.
             else if (e.wordKeys.length > 1 && e.wordKeys.indexOf(key) > 0) offer(e, 60, false);
         });
         if (!rootHit) {
@@ -311,8 +311,8 @@
                 var s = 0;
                 var words = g.split(' ');
                 if (g === q) s = i === 0 ? 100 : 90;
-                else if (words.indexOf(q) >= 0 || (' ' + g + ' ').indexOf(' ' + q + ' ') >= 0) s = 70;   // le mot, ou l'expression, dans une traduction : « il a dit », « a fortiori »
-                else if (g.indexOf(q) === 0) s = 60;                     // un début de traduction : « rais » → « raisonnement »
+                else if (words.indexOf(q) >= 0 || (' ' + g + ' ').indexOf(' ' + q + ' ') >= 0) s = 70;   // le mot, ou l'expression, dans une traduction : « il a dit », « a fortiori »
+                else if (g.indexOf(q) === 0) s = 60;                     // un début de traduction : « rais » → « raisonnement »
                 else if (q.length >= 3 && words.some(function (w) { return w.indexOf(q) === 0; })) s = 40;
                 score = Math.max(score, s);
             });
@@ -322,7 +322,7 @@
         return { kind: 'french', results: scored.slice(0, MAX_RESULTS).map(function (s) { return s.entry; }) };
     }
 
-    // Un des mots d'un développé, avec ou sans le préfixe collé (« וחומר » se trouve aussi par « חומר » ; il reste au moins trois lettres).
+    // Un des mots d'un développé, avec ou sans le préfixe collé (« וחומר » se trouve aussi par « חומר » ; il reste au moins trois lettres).
     function hasWord(wordKeys, key) {
         return wordKeys.some(function (w) { return w === key || (w.length >= 4 && PREFIXES.indexOf(w.charAt(0)) >= 0 && w.slice(1) === key); });
     }
@@ -339,7 +339,7 @@
                 if (a.key === key) score = 100;
                 else if (key.length >= 2 && a.key.indexOf(key) === 0) score = 50;
                 else if (hasWord(a.wordKeys, key)) score = 60;
-                else if (key.length >= 3 && a.wordKeys.join('') === key) score = 95;      // le développé entier, espaces compris : « קל וחומר »
+                else if (key.length >= 3 && a.wordKeys.join('') === key) score = 95;      // le développé entier, espaces compris : « קל וחומר »
                 if (score) scored.push({ entry: a, score: score });
             });
         } else {
@@ -380,9 +380,9 @@
         return list.filter(function (a) { return isAll(cat) || a.cat === cat; });
     }
 
-    // La recherche d'un sage. En hébreu : le nom exact (100), le nom sans son titre (95 ; « עקיבא » ou « ר עקיבא »), un début de nom (50), un mot du nom (60).
+    // La recherche d'un sage. En hébreu : le nom exact (100), le nom sans son titre (95 ; « עקיבא » ou « ר עקיבא »), un début de nom (50), un mot du nom (60).
     // En français : le nom ou une autre graphie (100 le nom usuel, 90 une autre graphie, 70 un mot ou une expression d'un nom, 60 un début de nom,
-    // 40 un début de mot), puis, plus bas (20), un mot de la biographie (« michna » trouve Rabbi Yehouda HaNasi) pour une saisie d'au moins quatre lettres.
+    // 40 un début de mot), puis, plus bas (20), un mot de la biographie (« michna » trouve Rabbi Yehouda HaNasi) pour une saisie d'au moins quatre lettres.
     function searchSages(text) {
         var s = String(text == null ? '' : text).trim();
         if (!s) return { kind: 'all', results: SAGES.slice() };
@@ -416,7 +416,7 @@
                 if (score) scored.push({ entry: a, score: score });
             });
         }
-        // À score égal : le nom le plus court (« Rabbi Yohanan » avant « Rabban Yohanan ben Zakkaï »), puis le plus célèbre, puis l'ordre chronologique.
+        // À score égal : le nom le plus court (« Rabbi Yohanan » avant « Rabban Yohanan ben Zakkaï »), puis le plus célèbre, puis l'ordre chronologique.
         // Un sigle trouvé tel quel (ר״ח) : on ne garde que les maîtres qu'il désigne, pas les noms qui commencent par les mêmes lettres.
         if (scored.some(function (x) { return x.score === 96; })) scored = scored.filter(function (x) { return x.score >= 95; });
         scored.sort(function (x, y) {

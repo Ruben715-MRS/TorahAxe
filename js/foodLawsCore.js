@@ -20,7 +20,7 @@
     function active(v) { return v !== undefined && v !== null && v !== '' && v !== 'all'; }
     function stripNiqqud(text) { return String(text || '').replace(/[֑-ׇ]/g, ''); }
 
-    // `f` : { cat, status, signs, query } ; une valeur absente, vide ou « all » ne filtre pas.
+    // `f` : { cat, status, signs, query } ; une valeur absente, vide ou « all » ne filtre pas.
     function filterAnimals(f) {
         f = f || {};
         var q = active(f.query) ? normalize(f.query) : '';
@@ -47,7 +47,7 @@
     }
 
     // Les signes cochés d'une sauterelle : { ok (vrai si les quatre signes de la Torah et de la Michna sont là), missing (les signes absents),
-    // nameKnown (le nom « hagav » est le cinquième signe, de Rabbi Yossi, facultatif) }.
+    // nameKnown (le nom « hagav » est le cinquième signe, de Rabbi Yossi, facultatif) }.
     function checkLocust(checked) {
         var set = {};
         (checked || []).forEach(function (id) { set[id] = true; });

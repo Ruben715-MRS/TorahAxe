@@ -5,7 +5,7 @@
 // js/recitsCore.js (pur, testé) ; les fichiers dans assets/recits/ (index.json, puis un fichier par récit, chargé à
 // l'ouverture et gardé hors ligne par le service worker) ; la charte d'écriture dans docs/recits-charte.md.
 // Trois portes d'entrée : la carte de l'accueil (le récit à lire ou à reprendre, selon le profil, voir recitsCard dans
-// js/viewProfileCore.js), le groupe « Lire » de l'Atelier, et la liste des récits. À la fin d'un récit : un quiz
+// js/viewProfileCore.js), le groupe « Lire » de l'Atelier, et la liste des récits. À la fin d'un récit : un quiz
 // chronologique sur ses grandes dates (une session de révision, voir revisionKind = 'recit' dans js/app/navigation.js).
 // Tout le texte d'un récit passe par textContent : aucun HTML venu d'un fichier n'est injecté.
 
@@ -394,7 +394,7 @@ function recitBlock(b) {
     if (b.type === 'citation') {
         const q = recitEl('blockquote', 'recit-citation');
         const p = recitEl('p');
-        recitAppendInline(p, '« ' + b.texte + ' »');
+        recitAppendInline(p, '« ' + b.texte + ' »');
         q.appendChild(p);
         q.appendChild(recitEl('cite', null, b.source));
         return q;
@@ -513,7 +513,7 @@ function recitFindTheme(themeId) {
 }
 
 // --- Le quiz de fin ---------------------------------------------------------------------------------------------
-// Une session de révision sur les événements du récit : l'écran des modes, puis le jeu choisi ; « Retour » ramène au récit.
+// Une session de révision sur les événements du récit : l'écran des modes, puis le jeu choisi ; « Retour » ramène au récit.
 function startRecitQuiz() {
     if (!recitCurrent) return;
     recitMarkFinished();
@@ -549,7 +549,7 @@ function recitCycleSize() {
     requestAnimationFrame(() => { screen.scrollTop = Math.round((screen.scrollHeight - screen.clientHeight) * y); });
 }
 
-// Toucher le fond referme la fiche (au clavier : Échap ou le bouton « Fermer »).
+// Toucher le fond referme la fiche (au clavier : Échap ou le bouton « Fermer »).
 document.addEventListener('click', (e) => {
     if (e.target && e.target.classList && e.target.classList.contains('recit-fiche-backdrop')) recitCloseFiche();
 });

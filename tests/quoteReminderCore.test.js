@@ -61,5 +61,5 @@ test('plan : le même jour redonne les mêmes citations (le rappel n\'est pas al
 
 test('describe', () => {
     const d = R.describe({ fr: 'Une parole', auteur: 'Hillel' }, k => 'T:' + k);
-    assert.deepStrictEqual(d, { title: 'T:quote.rem_title', body: '« Une parole » — Hillel' });
+    assert.deepStrictEqual(d, { title: 'T:quote.rem_title', body: '« Une parole » — Hillel' });
 });

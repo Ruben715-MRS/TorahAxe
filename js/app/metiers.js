@@ -1,5 +1,5 @@
 // =========================================================================
-// === TORAH ET MÉTIER (écran d'Explorer, section « Maîtres et lignées ») ===
+// === TORAH ET MÉTIER (écran d'Explorer, section « Maîtres et lignées ») ===
 // =========================================================================
 // De quoi vivaient nos maîtres : une fiche par personnage (hommes et femmes, de la Bible à nos jours) avec son métier, l'époque et le lieu, sa source précise (cliquable : le verset
 // ou la page du Talmud de l'app) et le type de cette source (Verset, Talmud, Histoire, Tradition), son histoire en deux phrases et ce que son métier éclaire de son enseignement.
@@ -21,7 +21,7 @@ function toolMetiersInit() {
     if (screen) screen.scrollTop = 0;
 }
 
-// Ouvre l'écran sur une fiche (pour un renvoi depuis un autre écran) : « Retour » ramène à l'écran d'où l'on vient.
+// Ouvre l'écran sur une fiche (pour un renvoi depuis un autre écran) : « Retour » ramène à l'écran d'où l'on vient.
 function toolMetiersOpenFiche(id, from) {
     if (!MetiersCore.get(id)) return;
     openTool('metiers', from || 'screen-main');
@@ -63,7 +63,7 @@ function toolMetiersToggle(id) {
     if (card && metiersOpenId && card.scrollIntoView) card.scrollIntoView({ block: 'nearest' });
 }
 
-// La source cliquable : le verset (Tanakh de l'app) ou la page du Talmud ; « Retour » ramène à la fiche.
+// La source cliquable : le verset (Tanakh de l'app) ou la page du Talmud ; « Retour » ramène à la fiche.
 function metiersOpenSource(f) {
     const open = f.open;
     if (!open) return;

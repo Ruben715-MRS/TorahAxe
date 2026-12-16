@@ -24,7 +24,7 @@
     var MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
     var DAYS_IN_MONTH = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
-    // Les fêtes chrétiennes à date fixe (calendrier civil, rite latin ; le « saint » est celui du jour). { m, d, label }.
+    // Les fêtes chrétiennes à date fixe (calendrier civil, rite latin ; le « saint » est celui du jour). { m, d, label }.
     var RELIGIOUS = [
         { m: 1, d: 1, label: 'Sainte Marie, Mère de Dieu' },
         { m: 1, d: 6, label: 'Épiphanie' },
@@ -196,7 +196,7 @@
         return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() };
     }
 
-    // Les journées des saints patrons des nations du Royaume-Uni (pas des fêtes nationales communes). Le drapeau est un emoji « sous-drapeau »
+    // Les journées des saints patrons des nations du Royaume-Uni (pas des fêtes nationales communes). Le drapeau est un emoji « sous-drapeau »
     // (séquence de balises) pour l'Angleterre, l'Écosse et le pays de Galles ; l'Irlande du Nord n'en a pas : son nom seul s'affiche.
     function regionFlag(code) {
         return String.fromCodePoint(0x1F3F4).concat([...code].map(function (c) { return String.fromCodePoint(0xE0000 + c.charCodeAt(0)); }).join(''), String.fromCodePoint(0xE007F));
@@ -243,8 +243,8 @@
         return MONTHS[month - 1];
     }
 
-    // Les 366 jours, dans l'ordre. `facts` : les fiches des pays (countries-facts.json) ; une fête « null » n'est pas comptée.
-    // `year` (facultatif) : ajoute les fêtes mobiles de cette année, libellées « Pâques (2026) ».
+    // Les 366 jours, dans l'ordre. `facts` : les fiches des pays (countries-facts.json) ; une fête « null » n'est pas comptée.
+    // `year` (facultatif) : ajoute les fêtes mobiles de cette année, libellées « Pâques (2026) ».
     function yearDays(facts, year) {
         var days = [];
         var mobile = year ? mobileFeasts(year) : [];
@@ -282,7 +282,7 @@
         return days;
     }
 
-    // Le libellé d'une date : « 1er janvier », « 14 juillet ».
+    // Le libellé d'une date : « 1er janvier », « 14 juillet ».
     function dateLabel(month, day) {
         return (day === 1 ? '1er' : String(day)) + ' ' + monthName(month);
     }

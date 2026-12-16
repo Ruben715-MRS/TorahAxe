@@ -40,7 +40,7 @@
     function era(id) { return ERAS.filter(function (e) { return e.id === id; })[0] || null; }
     function type(id) { return TYPES.filter(function (t) { return t.id === id; })[0] || null; }
 
-    // Les fiches qui répondent à la recherche (tous les mots, dans n'importe quel ordre) et à la famille de métiers (« all » : toutes). Dans l'ordre des données ; les fiches dont le nom
+    // Les fiches qui répondent à la recherche (tous les mots, dans n'importe quel ordre) et à la famille de métiers (« all » : toutes). Dans l'ordre des données ; les fiches dont le nom
     // contient la recherche passent en tête.
     function search(query, cat) {
         var words = normalize(query).split(' ').filter(Boolean);
@@ -81,21 +81,21 @@
             if (seen[f.id]) out.push(tag + ' : identifiant en double');
             seen[f.id] = true;
             ['fr', 'he', 'job', 'when', 'src', 'story', 'lesson'].forEach(function (k) {
-                if (typeof f[k] !== 'string' || f[k].trim().length < (k === 'he' ? 2 : 3)) out.push(tag + ' : « ' + k + ' » manquant');
+                if (typeof f[k] !== 'string' || f[k].trim().length < (k === 'he' ? 2 : 3)) out.push(tag + ' : « ' + k + ' » manquant');
             });
             if (cats.indexOf(f.cat) < 0) out.push(tag + ' : famille de métiers inconnue');
-            (f.also || []).forEach(function (c) { if (cats.indexOf(c) < 0 || c === f.cat) out.push(tag + ' : « also » : ' + c); });
+            (f.also || []).forEach(function (c) { if (cats.indexOf(c) < 0 || c === f.cat) out.push(tag + ' : « also » : ' + c); });
             if (eras.indexOf(f.era) < 0) out.push(tag + ' : époque inconnue');
             if (types.indexOf(f.type) < 0) out.push(tag + ' : type de source inconnu');
-            if (f.f !== undefined && f.f !== true) out.push(tag + ' : « f » vaut true ou n\'existe pas');
+            if (f.f !== undefined && f.f !== true) out.push(tag + ' : « f » vaut true ou n\'existe pas');
             if (f.open) {
                 if (f.open.k === 'tanakh') { if (!(typeof f.open.file === 'string' && Number.isInteger(f.open.fc) && f.open.fc >= 0)) out.push(tag + ' : source du Tanakh'); }
                 else if (f.open.k === 'talmud') { if (!(typeof f.open.id === 'string' && /^\d+[ab]$/.test(f.open.label || ''))) out.push(tag + ' : source du Talmud'); }
                 else out.push(tag + ' : type de lien de la source');
             }
             if (refs) {
-                if (f.gen && !refs.gen(f.gen)) out.push(tag + ' : « gen » inconnu de l\'arbre');
-                if (f.tr && !refs.tr(f.tr)) out.push(tag + ' : « tr » inconnu de la chaîne');
+                if (f.gen && !refs.gen(f.gen)) out.push(tag + ' : « gen » inconnu de l\'arbre');
+                if (f.tr && !refs.tr(f.tr)) out.push(tag + ' : « tr » inconnu de la chaîne');
             }
         });
         return out;

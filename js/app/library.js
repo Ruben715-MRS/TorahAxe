@@ -1,5 +1,5 @@
 // =========================================================================
-// === AUTEURS ET ŒUVRES (écran de la boîte à outils ; l'ancienne « Bibliothèque juive ») ===
+// === AUTEURS ET ŒUVRES (écran de la boîte à outils ; l'ancienne « Bibliothèque juive ») ===
 // =========================================================================
 // Qui a écrit quoi, quand et où : les œuvres rangées par période (frise), par genre (étagères), par ordre alphabétique ou par auteur, une recherche, et pour chaque œuvre sa fiche (auteur, date, lieu, ce que c'est,
 // attribution traditionnelle). Le lien vers l'auteur ouvre la chaîne de transmission (ou la carte Hassidout) sur sa fiche, et la fiche d'un maître de la
@@ -328,7 +328,7 @@ function libItem(x) {
             b.onclick = () => libOpenAuthor(who);
             actions.appendChild(b);
         }
-        // « Tombeau et hilloula » : la fiche du maître sur la carte des tombeaux (quand il y figure).
+        // « Tombeau et hilloula » : la fiche du maître sur la carte des tombeaux (quand il y figure).
         if (x.authorId && typeof KevarimCore !== 'undefined' && typeof kevLoad === 'function') {
             kevLoad().then(list => {
                 const kever = list ? KevarimCore.forAuthor(list, x.authorId) : null;
@@ -340,7 +340,7 @@ function libItem(x) {
             });
         }
         card.appendChild(body);
-        // « Situer dans la chronologie » : la période où l'œuvre a été écrite.
+        // « Situer dans la chronologie » : la période où l'œuvre a été écrite.
         if (typeof ChronologieCore !== 'undefined' && typeof chrLoadModel === 'function') {
             chrLoadModel().then(model => {
                 const button = chrButton(ChronologieCore.forYears(x.fr, x.from, x.to), 'screen-tool-library');

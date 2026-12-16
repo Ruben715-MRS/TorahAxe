@@ -1,11 +1,11 @@
 // =========================================================================
 // === LE DICTIONNAIRE AU TOUCHER DU TANAKH ET DE LA MICHNA (écrans de lecture) ===
 // =========================================================================
-// Comme dans le Talmud (js/app/talmud.js) : on touche un mot du texte, sa fiche du dictionnaire hébreu (js/lexiconCore.js, écran « Hébreu ») s'ouvre en bas de l'écran,
-// le mot touché reste surligné, et « Ouvrir dans le dictionnaire » mène à l'écran complet, déjà sur ce mot ; « Retour » ramène au texte.
+// Comme dans le Talmud (js/app/talmud.js) : on touche un mot du texte, sa fiche du dictionnaire hébreu (js/lexiconCore.js, écran « Hébreu ») s'ouvre en bas de l'écran,
+// le mot touché reste surligné, et « Ouvrir dans le dictionnaire » mène à l'écran complet, déjà sur ce mot ; « Retour » ramène au texte.
 // Seul le texte biblique ou michnaïque répond au toucher (pas les numéros, les boutons, les commentaires, le Targoum ni la traduction) : le dictionnaire est celui de
 // l'hébreu de la Bible, il n'a pas de sens sur un commentaire en araméen ou en hébreu rabbinique.
-// La case « Dictionnaire au toucher » du panneau « Affichage » est cochée par défaut ; le choix est gardé sur l'appareil, sans jamais bloquer si le stockage est refusé.
+// La case « Dictionnaire au toucher » du panneau « Affichage » est cochée par défaut ; le choix est gardé sur l'appareil, sans jamais bloquer si le stockage est refusé.
 // La fiche est la même que celle du Talmud (classes .talmud-lookup, css/style.css). Tout ce qui s'affiche passe par textContent.
 
 const READER_LOOKUPS = {
@@ -145,7 +145,7 @@ function readerLookupClick(id, ev) {
     if (hit) readerLookupOpen(id, hit.word, hit.range);
 }
 
-// « Ouvrir dans le dictionnaire » : l'écran « Hébreu », déjà sur ce mot ; « Retour » ramène au texte.
+// « Ouvrir dans le dictionnaire » : l'écran « Hébreu », déjà sur ce mot ; « Retour » ramène au texte.
 function readerLookupOpenDictionary(id) {
     const word = readerLookupState[id].word;
     if (!word) return;

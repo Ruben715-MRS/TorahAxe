@@ -5,7 +5,7 @@
 // la fiche ajoute le texte original (hébreu ou araméen, et la langue d'origine du sage si ce n'est pas le français), le contexte, l'explication et les sources, dont
 // celles que l'application contient s'ouvrent dans leur lecteur. Les notes de relecture (champ `relire`) ne s'affichent jamais. Tout passe par textContent.
 // Réglages › Cartes d'étude du jour permet de masquer la carte (studyCardOn('quote')).
-// Favoris et notes : dans la fiche, le cœur met la citation en favori et « Vos notes » garde ce qu'elle vous inspire (enregistré tout seul) ; « Mes citations favorites » liste
+// Favoris et notes : dans la fiche, le cœur met la citation en favori et « Vos notes » garde ce qu'elle vous inspire (enregistré tout seul) ; « Mes citations favorites » liste
 // les favoris, avec une recherche. Le registre (identifiants seulement) est géré par js/quoteFavoritesCore.js (testé) et gardé sur l'appareil.
 
 const QUOTE_URL = 'data/citations.json';
@@ -18,7 +18,7 @@ const QUOTE_FAV_KEY = 'torahaxe_quote_favorites';
 const QUOTE_NOTE_DELAY = 500;   // pause de frappe (ms) avant l'enregistrement automatique
 let quoteFavStore = null;
 let quoteView = 'sheet';        // 'sheet' (une citation) ou 'list' (les favoris)
-let quoteFromList = false;      // la fiche a été ouverte depuis la liste : « ‹ Mes favoris » y ramène
+let quoteFromList = false;      // la fiche a été ouverte depuis la liste : « ‹ Mes favoris » y ramène
 let quoteListQuery = '';
 let quoteNoteFlush = null;      // enregistre tout de suite la note en cours de frappe, s'il y en a une
 
@@ -64,7 +64,7 @@ function quoteHebrew(c) {
 function quoteCard(c) {
     const card = hButton('home-card home-quote', () => quoteOpenSheet(c, card));
     card.appendChild(hEl('small', '', t('quote.card_label')));
-    card.appendChild(hEl('strong', 'home-quote-text', '« ' + c.fr + ' »'));
+    card.appendChild(hEl('strong', 'home-quote-text', '« ' + c.fr + ' »'));
     card.appendChild(hEl('em', '', '— ' + c.auteur + ' · ' + c.sources[0].ref));
     card.setAttribute('aria-haspopup', 'dialog');
     return card;
@@ -90,8 +90,8 @@ function quoteOpenSource(s) {
 function quoteShareText(c) {
     const lines = [];
     if (c.he) lines.push(quoteHebrew(c));
-    if (c.originale) lines.push('« ' + c.originale.texte + ' »');
-    lines.push('« ' + c.fr + ' »');
+    if (c.originale) lines.push('« ' + c.originale.texte + ' »');
+    lines.push('« ' + c.fr + ' »');
     lines.push('— ' + c.auteur + ' (' + c.sources[0].ref + ')');
     if (c.fidelite === 'resume') lines.push(t('quote.resume_short'));
     lines.push('TorahAxe');
@@ -107,7 +107,7 @@ function quoteShare(c, btn) {
 
 // --- Partager en image ------------------------------------------------------------------------------------------------------------------------------
 // Une carte 1080 × 1350 (le format 4:5 des publications et des statuts) : bleu nuit et or comme l'application, la parole (et l'hébreu s'il est court), l'auteur,
-// la source, et « TorahAxe » en pied. La mise en page (coupe des lignes, taille de police) est dans js/quoteImageCore.js ; ici, le dessin.
+// la source, et « TorahAxe » en pied. La mise en page (coupe des lignes, taille de police) est dans js/quoteImageCore.js ; ici, le dessin.
 const QUOTE_IMG = { w: 1080, h: 1350, margin: 100, gold: '#d4a017', top: '#001a4b', bottom: '#00307a', cream: '#f6f1e3' };
 const QUOTE_SERIF = "Georgia, 'Times New Roman', serif";
 const QUOTE_HEB_FONT = "'Frank Ruhl Libre', 'SBL Hebrew', 'Times New Roman', serif";
@@ -138,8 +138,8 @@ function quoteDrawImage(c) {
 
     // Ce qu'il y a à écrire.
     let ref = c.sources && c.sources[0] ? c.sources[0].ref : '';
-    if (ref.indexOf(c.auteur + ', ') === 0) ref = ref.slice(c.auteur.length + 2);   // « Rabbi X, Titre » : l'auteur est déjà écrit au-dessus
-    const frText = '« ' + c.fr + ' »';
+    if (ref.indexOf(c.auteur + ', ') === 0) ref = ref.slice(c.auteur.length + 2);   // « Rabbi X, Titre » : l'auteur est déjà écrit au-dessus
+    const frText = '« ' + c.fr + ' »';
     const hebText = c.he ? quoteHebrew(c) : '';
     const heb = hebText ? QuoteImageCore.layout(hebText, { maxSize: 52, minSize: 34, maxWidth: maxW, maxHeight: 130, ratio: 1.5 }, measureWith(hebFont)) : null;
     const hebShown = heb && heb.lines.length <= 2 ? heb : null;   // un hébreu long alourdirait la carte : il reste dans la fiche
@@ -187,7 +187,7 @@ function quoteDrawImage(c) {
         ctx.fillText(t('quote.resume_short'), cx, y + 38 + 44 + 40);
     }
 
-    // Le pied : « TorahAxe », espacé.
+    // Le pied : « TorahAxe », espacé.
     ctx.fillStyle = QUOTE_IMG.gold;
     ctx.font = textFont('700')(34);
     if ('letterSpacing' in ctx) ctx.letterSpacing = '6px';
@@ -235,11 +235,11 @@ function quoteBuildSheet(c) {
         body.appendChild(he);
     }
     if (c.originale) {
-        const orig = hEl('p', 'quote-original', '« ' + c.originale.texte + ' »');
+        const orig = hEl('p', 'quote-original', '« ' + c.originale.texte + ' »');
         orig.lang = c.originale.langue;
         body.appendChild(orig);
     }
-    body.appendChild(hEl('p', 'quote-fr', '« ' + c.fr + ' »'));
+    body.appendChild(hEl('p', 'quote-fr', '« ' + c.fr + ' »'));
     if (c.fidelite === 'resume') body.appendChild(hEl('p', 'quote-note', t('quote.resume_note')));
     body.appendChild(quoteSection(t('quote.context'), c.contexte));
     body.appendChild(quoteSection(t('quote.explanation'), c.explication));
@@ -318,7 +318,7 @@ function quoteOpenFavorites() {
     quoteShowList();
 }
 
-// « Vos notes » : un champ libre, enregistré tout seul (une note sur une citation la met en favori).
+// « Vos notes » : un champ libre, enregistré tout seul (une note sur une citation la met en favori).
 function quoteNotesSection(c) {
     const sec = hEl('section', 'quote-section');
     const head = hEl('div', 'quote-notes-head');
@@ -419,7 +419,7 @@ function quoteBuildList(body, citations) {
         rows.forEach(r => {
             const li = hEl('li');
             const b = hButton('quote-fav-item', () => { quoteFromList = true; quoteBuildSheet(r.citation); const box = document.querySelector('#modal-quote .modal-content'); if (box) box.scrollTop = 0; });
-            b.appendChild(hEl('span', 'quote-fav-text', '« ' + r.citation.fr + ' »'));
+            b.appendChild(hEl('span', 'quote-fav-text', '« ' + r.citation.fr + ' »'));
             b.appendChild(hEl('span', 'quote-fav-author', '— ' + r.citation.auteur));
             if (r.item.note) b.appendChild(hEl('span', 'quote-fav-note', r.item.note));
             li.appendChild(b);

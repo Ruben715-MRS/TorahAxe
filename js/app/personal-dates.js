@@ -3,7 +3,7 @@
 // =========================================================================
 // Le calcul (règles de l'Adar, du 30 'Hechvan et du 30 Kislev, bar et bat-mitsva, rappels) est dans js/personalDatesCore.js (pur, testé). Ici : le registre local (localStorage,
 // `torahaxe_dates_v1`), l'écran (à venir, mes dates, calculateur de bar et bat-mitsva, rappels), le formulaire d'ajout et de modification, et les cartes de l'accueil.
-// Le mot « Hazkara » (séfarade) ou « Yahrzeit » (ashkénaze) et la règle de l'Adar viennent du rite choisi dans les Réglages (js/app/settings.js : riteGet, datesTerm). Les rappels sont des
+// Le mot « Hazkara » (séfarade) ou « Yahrzeit » (ashkénaze) et la règle de l'Adar viennent du rite choisi dans les Réglages (js/app/settings.js : riteGet, datesTerm). Les rappels sont des
 // notifications locales de l'iPhone (js/notifications.js), programmées avec les autres. Tout ce qui est saisi passe par textContent ou par la valeur d'un champ, jamais par du HTML.
 
 const DATES_KEY = 'torahaxe_dates_v1';
@@ -45,7 +45,7 @@ function datesYearsText(item, n) { return t(item.type === 'hazkara' ? 'dates.yea
 function datesTodayFixed() { return homeDay().fixed; }
 
 // --- L'accueil ----------------------------------------------------------------------------------------------------------------------------------------
-// Les dates des 7 prochains jours, pour les cartes de l'onglet « Aujourd'hui » : [{ label, value, sub }]. Une Hazkara de demain « commence ce soir » (le jour commence à la tombée de la nuit).
+// Les dates des 7 prochains jours, pour les cartes de l'onglet « Aujourd'hui » : [{ label, value, sub }]. Une Hazkara de demain « commence ce soir » (le jour commence à la tombée de la nuit).
 function datesTodayCards() {
     try {
         const store = datesStore();
@@ -69,7 +69,7 @@ function openDates(fromScreen) {
 function datesBack() {
     datesCloseForm();
     gamesBackTo(datesReturn);
-    if (datesReturn === 'screen-tool-shortcuts') toolShortcutsInit(true);   // « Changer la date » de la bar mitsva : la feuille se rouvre, à jour
+    if (datesReturn === 'screen-tool-shortcuts') toolShortcutsInit(true);   // « Changer la date » de la bar mitsva : la feuille se rouvre, à jour
 }
 
 // Les parachiot et le calendrier des Chabbats : ceux de l'accueil s'ils sont chargés, sinon on les charge (3 Ko et 11 Ko).
@@ -191,7 +191,7 @@ function datesCalcResultNode(r) {
     else box.appendChild(dEl('p', '', t('dates.calc_shabbat', { kindShort: t('dates.kindshort_' + r.sex), civil: datesCivilText(r.b.shabbatCivil) })));
     if (r.parasha) box.appendChild(dEl('p', '', t('dates.calc_parasha', { name: r.parasha })));
     else if (r.parasha === null) box.appendChild(dEl('p', 'tool-small', t('dates.calc_parasha_none')));
-    // Un garçon : préparer la lecture (« Ma bar mitsva », sous l'étoile des raccourcis : js/app/bar-mitsva.js).
+    // Un garçon : préparer la lecture (« Ma bar mitsva », sous l'étoile des raccourcis : js/app/bar-mitsva.js).
     if (r.sex === 'm') {
         const prep = dEl('button', 'btn', t('barmitsva.calc_btn'));
         prep.type = 'button';
@@ -319,7 +319,7 @@ function dCheck(labelText, checked, onChange) {
 
 // Le formulaire se dessine en deux temps. Le dessin complet (`datesRenderForm`) ne se refait que pour un changement qui modifie sa structure (le type, le mode de saisie). Un champ de date, lui, ne
 // rafraîchit que les parties qui en dépendent (les champs de date hébraïque, la date équivalente, les options) : si le formulaire entier se redessinait à la sortie d'un champ, le bouton
-// « Enregistrer » touché juste après serait remplacé avant le toucher, et il faudrait le toucher deux fois.
+// « Enregistrer » touché juste après serait remplacé avant le toucher, et il faudrait le toucher deux fois.
 let datesFormBusy = false;
 function datesRenderForm() {
     if (datesFormBusy) return;
@@ -397,7 +397,7 @@ function datesRenderFormNow() {
 }
 
 // Les champs de la date (civile, ou hébraïque), puis ce qui en dépend.
-let datesFieldsBusy = false;       // vrai pendant le dessin des champs : retirer un champ actif peut déclencher son « change » une seconde fois, qui ne doit pas redessiner en plein dessin
+let datesFieldsBusy = false;       // vrai pendant le dessin des champs : retirer un champ actif peut déclencher son « change » une seconde fois, qui ne doit pas redessiner en plein dessin
 function datesRenderFields(fieldsBox, derivedBox) {
     if (datesFieldsBusy) return;
     datesFieldsBusy = true;

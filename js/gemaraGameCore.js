@@ -1,24 +1,24 @@
 // =========================================================================
-// === TORAHAXE — « MOTS DE LA GUÉMARA » : LES RÈGLES DU JEU D'ENTRAÎNEMENT (sans DOM) ===
+// === TORAHAXE — « MOTS DE LA GUÉMARA » : LES RÈGLES DU JEU D'ENTRAÎNEMENT (sans DOM) ===
 // =========================================================================
 // Un jeu de réflexion, sans minuteur : on apprend ce que contient le dictionnaire araméen (js/gemaraCore.js) — ses mots, ses abréviations et ses
 // sages. Ici, seulement les règles (états purs, sans DOM ni stockage) ; l'écran est dans js/app/gemara-game.js. Testé dans tests/gemaraGameCore.test.js.
-// Le moteur suit celui de « Mots essentiels » (js/lexiconGameCore.js) : dix questions à quatre choix, 100 points par bonne réponse, répétition
+// Le moteur suit celui de « Mots essentiels » (js/lexiconGameCore.js) : dix questions à quatre choix, 100 points par bonne réponse, répétition
 // espacée (js/srs.js, boîtes de Leitner à échéances), parties qui mêlent les cartes à réviser aujourd'hui et des cartes nouvelles.
 //
-// Une « carte » est un mot, une abréviation ou un sage. Son identifiant est stable quand le dictionnaire grandit : un préfixe (w, a, s) et les
-// lettres hébraïques de son écriture (« w:מאי », « a:קו », « s:רביעקיבא »). La progression se range par identifiant et se synchronise avec le
+// Une « carte » est un mot, une abréviation ou un sage. Son identifiant est stable quand le dictionnaire grandit : un préfixe (w, a, s) et les
+// lettres hébraïques de son écriture (« w:מאי », « a:קו », « s:רביעקיבא »). La progression se range par identifiant et se synchronise avec le
 // compte (js/storage.js, `GEMARA_KEY`) : { v: 1, cards: { <identifiant>: { box, lastReviewed, failCount, successCount } } }.
 //
 // Les questions, selon la carte (un mot raté reste à la première ; plus il est su, plus on passe aux suivantes) :
-//  - mot         : ar-fr « que veut dire ce mot ? » (le mot vocalisé, quatre traductions) · fr-ar « comment dit-on… en araméen ? » ;
-//  - abréviation : sigle-fr « que signifie ce sigle ? » · fr-sigle « quelle abréviation correspond à… ? » ;
-//  - sage        : sage-name « qui est ce sage ? » (son nom hébreu, quatre noms français) · sage-era « à quelle époque a-t-il enseigné ? »
+//  - mot         : ar-fr « que veut dire ce mot ? » (le mot vocalisé, quatre traductions) · fr-ar « comment dit-on… en araméen ? » ;
+//  - abréviation : sigle-fr « que signifie ce sigle ? » · fr-sigle « quelle abréviation correspond à… ? » ;
+//  - sage        : sage-name « qui est ce sage ? » (son nom hébreu, quatre noms français) · sage-era « à quelle époque a-t-il enseigné ? »
 //                  (quatre réponses : Zougot, Tannaïm, Amoraïm d'Israël, Amoraïm de Babylonie).
 // Les sigles de maîtres (ר״ע, ר״מ…) sont des abréviations comme les autres, quand ils ne désignent qu'un maître ; ceux dont le sens dépend du passage
 // (ר״י, ר״א, ר״ג, ר״ח) n'ont pas de bonne réponse unique : ils sont dans le dictionnaire, pas dans le jeu.
-// Seules des questions à réponse certaine : jamais « qui est le disciple de… ? », dont la liste est incomplète (un vrai disciple non listé serait
-// compté faux). Deux mots ou abréviations qui partagent une traduction — ou dont l'une contient l'autre (« même » et « même si ») — ne sont jamais proposés
+// Seules des questions à réponse certaine : jamais « qui est le disciple de… ? », dont la liste est incomplète (un vrai disciple non listé serait
+// compté faux). Deux mots ou abréviations qui partagent une traduction — ou dont l'une contient l'autre (« même » et « même si ») — ne sont jamais proposés
 // ensemble, et leur libellé reçoit une seconde traduction quand la première est ambiguë, pour qu'une seule réponse soit juste.
 
 (function (root, factory) {
@@ -29,7 +29,7 @@
 
     var ROUNDS = Quiz.ROUNDS; // questions par partie
     var CHOICES = Quiz.CHOICES; // réponses proposées (l'époque d'un sage en propose autant que de groupes : quatre)
-    var MASTERED_BOX = 4;     // boîte à partir de laquelle une carte est « maîtrisée » (intervalle de 14 jours atteint)
+    var MASTERED_BOX = 4;     // boîte à partir de laquelle une carte est « maîtrisée » (intervalle de 14 jours atteint)
     var NEW_PER_SESSION = 5;  // cartes nouvelles au plus par partie…
     var MIN_NEW = 2;          // …et au moins deux tant qu'il en reste
     var SECTIONS = ['all', 'words', 'abbr', 'sages'];
@@ -58,10 +58,10 @@
     // --- Les libellés de traduction -------------------------------------------------------------------------------------
     // Les traductions normalisées d'une carte, calculées une fois (la comparaison de toutes les paires de cartes les redemande des centaines de milliers de fois).
     function glossKeys(c) { return c.glossKeys || (c.glossKeys = c.ref.fr.map(Lexicon.normalizeFrench)); }
-    // Les mots-outils : une traduction faite d'eux seuls (« que », « ce », « il est ») est contenue dans trop de phrases pour compter comme un recoupement.
+    // Les mots-outils : une traduction faite d'eux seuls (« que », « ce », « il est ») est contenue dans trop de phrases pour compter comme un recoupement.
     var STOP = ' que qui ce cet cette ces un une il elle le la les de du des a au en et si ne pas est sont nous on quel quelle ';
     function hasContent(phrase) { return phrase.split(' ').some(function (w) { return w && STOP.indexOf(' ' + w + ' ') < 0; }); }
-    // Une traduction en contient une autre, mot pour mot (« quelle en est la raison » contient « la raison », « même si » contient « même »).
+    // Une traduction en contient une autre, mot pour mot (« quelle en est la raison » contient « la raison », « même si » contient « même »).
     function containsPhrase(a, b) { return hasContent(b) && (' ' + a + ' ').indexOf(' ' + b + ' ') >= 0; }
     // Deux cartes se recoupent quand une traduction de l'une est celle de l'autre, ou la contient : ce sont presque des synonymes, une seule
     // réponse ne serait plus juste. Elles ne sont jamais proposées ensemble.
@@ -93,7 +93,7 @@
     // L'écriture affichée d'une carte en hébreu : le mot vocalisé, le sigle, ou le nom du sage.
     function hebrewOf(c) { return c.kind === 'w' ? c.ref.he : c.kind === 'a' ? c.ref.sigle : c.ref.he; }
 
-    // Le groupe d'une carte, pour choisir des fausses pistes du même genre : l'époque d'un sage, « sages » ou « autres » pour une abréviation.
+    // Le groupe d'une carte, pour choisir des fausses pistes du même genre : l'époque d'un sage, « sages » ou « autres » pour une abréviation.
     function groupOf(c) {
         if (c.kind === 's') return c.ref.grp;
         if (c.kind === 'a') return c.ref.cat === 'sages' ? 'sages' : 'autres';
@@ -231,7 +231,7 @@
 
     // --- La partie ---------------------------------------------------------------------------------------------------------
     // Une question : { type, id, card, shown, shownLang, options, answer }. `shown` : ce qui s'affiche en grand (le mot, le sigle, le nom hébreu du sage,
-    // ou, pour « fr-ar », « fr-sigle » et « sage-era », une traduction ou un nom français) ; `shownLang` : 'he' ou 'fr'. Chaque proposition :
+    // ou, pour « fr-ar », « fr-sigle » et « sage-era », une traduction ou un nom français) ; `shownLang` : 'he' ou 'fr'. Chaque proposition :
     // { label, lang } (`lang` : 'fr', 'he' ou 'grp' — pour l'époque d'un sage, `label` est alors la clé du groupe, que l'écran traduit).
     function makeQuestion(card, rng, type) {
         var kind = type && TYPES_OF_KIND[card.kind].indexOf(type) >= 0 ? type : TYPES_OF_KIND[card.kind][0];

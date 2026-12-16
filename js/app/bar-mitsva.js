@@ -1,6 +1,6 @@
-// « Ma bar mitsva » : un bandeau en haut de « Mes raccourcis » (l'étoile) et une feuille qui mène, pas à pas, à ce qu'il faut préparer pour le Chabbat
+// « Ma bar mitsva » : un bandeau en haut de « Mes raccourcis » (l'étoile) et une feuille qui mène, pas à pas, à ce qu'il faut préparer pour le Chabbat
 // de la bar mitsva : la paracha dans le rouleau (Tikkoun), le maftir, la haftara (Tanakh), les bénédictions (Siddour), puis le sens du texte.
-// On y arrive depuis le calculateur de « Mes dates » (« Ma bar mitsva ») ou depuis un anniversaire enregistré avec un prénom (« Bar mitsva de David »).
+// On y arrive depuis le calculateur de « Mes dates » (« Ma bar mitsva ») ou depuis un anniversaire enregistré avec un prénom (« Bar mitsva de David »).
 // Une seule bar mitsva à la fois, gardée sur l'appareil avec ses coches de progression. Les calculs sont dans js/barMitsvaCore.js (testé).
 // Tout passe par textContent, jamais par du HTML.
 
@@ -45,7 +45,7 @@ function bmButton(className, onclick, text) {
     return b;
 }
 
-// « Ma bar mitsva », ou « Bar mitsva de David » (« d’Elie » devant une voyelle).
+// « Ma bar mitsva », ou « Bar mitsva de David » (« d’Elie » devant une voyelle).
 function bmTitle(rec) {
     if (!rec.name) return t('barmitsva.mine');
     return t(/^[aeiouyàâäéèêëîïôöûüœ]/i.test(rec.name) ? 'barmitsva.of_vowel' : 'barmitsva.of', { name: rec.name });
@@ -74,7 +74,7 @@ function bmInfo(rec, data) {
 }
 
 function bmParashaName(I) { return I.parashot.length ? I.parashot.map(p => p.fr).join('–') : t('barmitsva.feast_short'); }
-// « samedi 1er mai 2027 » : le premier du mois s'écrit « 1er ».
+// « samedi 1er mai 2027 » : le premier du mois s'écrit « 1er ».
 function bmCivil(c) { return datesCivilText(c).replace(/(^|\s)1 (?=\D)/, '$11er '); }
 function bmDateText(I) { return bmCivil(I.bm.shabbatCivil); }
 function bmKindLabel(kind) { return t('barmitsva.kind_' + kind); }
@@ -86,7 +86,7 @@ function bmDelay(days) {
     return days > 0 ? t('barmitsva.in_days', { n: days }) : t('barmitsva.ago', { n: -days });
 }
 
-// La pastille du bandeau : [« J−86 », « encore 12 Chabbatot »] (la seconde partie s'efface sur un écran très étroit), ou « Mazal tov ! ».
+// La pastille du bandeau : [« J−86 », « encore 12 Chabbatot »] (la seconde partie s'efface sur un écran très étroit), ou « Mazal tov ! ».
 function bmCountText(days) {
     const c = BarMitsvaCore.countdown(days);
     if (c.past) return t('barmitsva.count_past');
@@ -96,7 +96,7 @@ function bmCountText(days) {
 }
 
 // --- Le bandeau ---------------------------------------------------------------------------------------------------------------------------------------
-// Dessiné dans `slot` (en haut de « Mes raccourcis ») s'il y a une bar mitsva ; les données arrivent ensuite.
+// Dessiné dans `slot` (en haut de « Mes raccourcis ») s'il y a une bar mitsva ; les données arrivent ensuite.
 function bmDrawBanner(slot) {
     const rec = bmGet();
     if (!rec || !slot) return;
@@ -315,7 +315,7 @@ function bmStart(opts, from) {
     if (!rec) return;
     bmPut(rec);
     bmArrive = true;
-    // Venu de la feuille (« Changer la date ») : on revient en arrière plutôt que d'empiler une seconde page des raccourcis.
+    // Venu de la feuille (« Changer la date ») : on revient en arrière plutôt que d'empiler une seconde page des raccourcis.
     if (from === 'screen-dates' && datesReturn === BM_FROM) { datesBack(); return; }
     openTool('shortcuts', from || 'screen-main');
 }

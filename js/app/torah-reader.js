@@ -98,7 +98,7 @@ function torahReaderSavedBlock() {
 }
 function torahReaderSavePosition(block) {
     try { localStorage.setItem(TORAH_READER_POSITION_KEY, JSON.stringify({ block: block })); } catch (e) { /* stockage indisponible */ }
-    // Le bandeau « Reprendre » de l'onglet Étude (js/app/home.js) : la paracha lue, et où l'on en est dans la paracha.
+    // Le bandeau « Reprendre » de l'onglet Étude (js/app/home.js) : la paracha lue, et où l'on en est dans la paracha.
     if (!torahReaderRanges || !torahReaderData) return;
     const k = torahReaderParashaOf(block);
     const p = torahReaderData.parashot[k];
@@ -146,7 +146,7 @@ function torahReaderRemembered() {
     try { return localStorage.getItem(TORAH_READER_ANNOTATIONS_KEY) === 'off' ? 'off' : 'on'; } catch (e) { return 'on'; }
 }
 
-// Comme tikkun.io : « on » = annotations activées (avec voyelles), « off » = sans voyelles.
+// Comme tikkun.io : « on » = annotations activées (avec voyelles), « off » = sans voyelles.
 function torahReaderApplyAnnotations(state) {
     const root = toolEl('screen-torah-reader');
     root.classList.toggle('tk-annotations-on', state === 'on');
@@ -624,7 +624,7 @@ function torahReaderUpdateTitle() {
     if (torahReaderSaveEnabled) torahReaderSavePosition(found);
 }
 
-// Le bouton « livre » de la barre : la paracha affichée, dans le Tanakh (verset par verset, avec les commentaires).
+// Le bouton « livre » de la barre : la paracha affichée, dans le Tanakh (verset par verset, avec les commentaires).
 // Ouvert depuis le Tanakh, on y retourne simplement ; sinon le Tanakh s'ouvre par-dessus, et son retour ramène au rouleau.
 function torahReaderOpenTanakh() {
     if (!torahReaderData || typeof tanakhOpenParasha !== 'function') return;
@@ -753,7 +753,7 @@ function torahReaderTogglePicker(force) {
     if (open) {
         toolEl('torah-reader-search').value = '';
         torahReaderSearch('');
-        // « ★ Ajouter … à mes raccourcis » : la paracha affichée (js/app/shortcuts.js).
+        // « ★ Ajouter … à mes raccourcis » : la paracha affichée (js/app/shortcuts.js).
         const block = torahReaderBlockAtCentre();
         const k = block === null ? null : torahReaderParashaOf(block);
         const p = k === null ? null : torahReaderData.parashot[k];

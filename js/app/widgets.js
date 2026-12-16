@@ -4,10 +4,10 @@
 // Les widgets (ios/App/TorahAxeWidgets, en Swift) ne calculent rien : ils lisent un fichier que l'app prépare ici avec js/widgetDataCore.js,
 // à l'ouverture, à chaque retour au premier plan, et quand le lieu ou une opinion des Zmanim change (zmWrite, js/app/zmanim.js). Le fichier
 // est déposé par le plugin natif WidgetBridge (ios/App/App/WidgetBridgePlugin.swift) dans l'espace partagé de l'app et de ses widgets
-// (App Group « group.com.torahaxe.app »), puis iOS redessine les widgets.
+// (App Group « group.com.torahaxe.app »), puis iOS redessine les widgets.
 //
 // Toucher un widget ouvre l'app sur un lien torahaxe://widget/<écran>. Le lien est reçu par l'app native (SceneDelegate), qui le garde et
-// prévient la page (événement « axewidgetroute ») ; la page le reprend avec WidgetBridge.takeRoute(). Le même lien arrive aussi par le plugin
+// prévient la page (événement « axewidgetroute ») ; la page le reprend avec WidgetBridge.takeRoute(). Le même lien arrive aussi par le plugin
 // App (appUrlOpen) : on prend le premier des deux, et l'écran ne s'ouvre qu'une fois.
 // Écrans : today (l'accueil), zmanim, shabbat (les Zmanim, vue Chabbat), daf, tehilim, mishna, mitsva (l'étude du jour), omer (le compte),
 // dates (les dates personnelles), calendar (le calendrier hébraïque), quote (la fiche de la citation du jour).
@@ -34,7 +34,7 @@ let widgetRambam = null;  // { days, book } : les 3 chapitres du jour du Rambam 
 
 function widgetLoadData() {
     const jobs = [];
-    if (typeof quoteLoad === 'function') jobs.push(quoteLoad());   // les citations (js/app/quote.js) pour le widget « Citation du jour »
+    if (typeof quoteLoad === 'function') jobs.push(quoteLoad());   // les citations (js/app/quote.js) pour le widget « Citation du jour »
     if (!widgetParashot) jobs.push(widgetFetchJson('data/torah/parashot.json').then(d => { widgetParashot = d && d.parashot ? d.parashot : null; }));
     // Le Tanya (la leçon du jour) et le Rambam (les 3 chapitres du jour) : leurs tableaux de jours et la structure des livres (pour nommer les parties).
     if (!widgetTanya || !widgetRambam) jobs.push(Promise.all([widgetFetchJson('data/sefarim/tanya/daily.json'), widgetFetchJson('data/sefarim/rambam/daily3.json'), widgetFetchJson('data/sefarim/index.json')]).then(([tanyaDaily, rambamDaily, index]) => {
@@ -63,7 +63,7 @@ function widgetDeviceTz() {
 }
 
 // L'apparence des widgets : auto (le mode du système), light ou dark. Réglage propre aux widgets, gardé sur l'appareil et envoyé aux widgets
-// avec leurs données (champ « appearance »). Sans choix enregistré : auto.
+// avec leurs données (champ « appearance »). Sans choix enregistré : auto.
 const WIDGET_THEME_KEY = 'torahaxe_widget_theme_v1';
 
 function widgetThemeGet() {
@@ -142,7 +142,7 @@ function widgetHaftaraOf(civil, israel) {
     return refs && refs.length ? HaftarotCore.refsLabel(refs) : null;
 }
 
-// Le nom d'un livre du Rambam : son nom français, ou le mot entre parenthèses quand il y en a un (« Déot », « Techouva »), plus court. L'article est gardé : « Le vol », « Les rois et les guerres ».
+// Le nom d'un livre du Rambam : son nom français, ou le mot entre parenthèses quand il y en a un (« Déot », « Techouva »), plus court. L'article est gardé : « Le vol », « Les rois et les guerres ».
 function widgetRambamName(part) {
     const m = part.fr.match(/\(([^)]+)\)/);
     return m ? m[1] : part.fr;
@@ -155,7 +155,7 @@ function widgetRambamSegments(day) {
     return segs.map(s => ({ part: s[0], name: widgetRambamName(widgetRambam.book.parts[s[0]]), from: s.length > 1 ? s[1] : null, to: s.length > 1 ? s[2] : null }));
 }
 
-// « Déot 1-2 » ; « Fondements de la Torah 10 · Déot 1-2 » quand le jour passe d'un livre au suivant.
+// « Déot 1-2 » ; « Fondements de la Torah 10 · Déot 1-2 » quand le jour passe d'un livre au suivant.
 function widgetRambamLabel(segs) {
     return segs.map(g => (g.from === null ? g.name : g.name + ' ' + (g.from === g.to ? g.from : g.from + '-' + g.to))).join(' · ');
 }
@@ -174,7 +174,7 @@ function widgetRambamRange(segs) {
     return { from: startOf(first), to: endOf(last) };
 }
 
-// Les études quotidiennes que le widget « Étude du jour » ajoute au Daf, aux Téhilim, à la Michna et à la mitsva : Rambam, Tanya, Houmach, 'Hafets 'Haïm.
+// Les études quotidiennes que le widget « Étude du jour » ajoute au Daf, aux Téhilim, à la Michna et à la mitsva : Rambam, Tanya, Houmach, 'Hafets 'Haïm.
 // Le Rambam : seule la place dans le cycle est connue (pas le détail des chapitres du jour). Le Tanya : la leçon du jour, nommée par sa partie et son chapitre.
 function widgetCyclesOf(fixed, israel) {
     if (typeof CyclesCore === 'undefined') return null;
@@ -342,7 +342,7 @@ function widgetOpenRoute(route) {
     let done = false;
     try { done = WIDGET_ROUTES[route] ? WIDGET_ROUTES[route]() !== false : false; } catch (e) { done = false; }
     if (done) return;
-    // « today », un écran introuvable aujourd'hui, ou un lien inconnu (widget d'une version future) : l'accueil, onglet Aujourd'hui.
+    // « today », un écran introuvable aujourd'hui, ou un lien inconnu (widget d'une version future) : l'accueil, onglet Aujourd'hui.
     showScreen('screen-main', 'back');
     if (typeof homeSelectTab === 'function') homeSelectTab('today');
 }

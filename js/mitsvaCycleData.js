@@ -1,12 +1,12 @@
 // =========================================================================
 // === CYCLE ANNUEL DU SÉFER HA-MITSVOT (données) : une mitsva du jour, selon le calendrier de Chabad.org ===
 // =========================================================================
-// Source : Chabad.org, « Study Schedule for Rambam's Sefer HaMitzvos », 46e cycle annuel : du 16 Chevat 5786 (3 février 2026) au 28 Tevet 5787 (7 janvier 2027).
+// Source : Chabad.org, « Study Schedule for Rambam's Sefer HaMitzvos », 46e cycle annuel : du 16 Chevat 5786 (3 février 2026) au 28 Tevet 5787 (7 janvier 2027).
 // Une leçon par jour civil, sans interruption : la leçon 1 tombe le 16 Chevat, la leçon N le (16 Chevat + N − 1 jours).
-// Chaque leçon liste les commandements étudiés ce jour-là : « P n » est le n-ième positif, « N n » le n-ième négatif, selon la numérotation du Séfer HaMitsvot
+// Chaque leçon liste les commandements étudiés ce jour-là : « P n » est le n-ième positif, « N n » le n-ième négatif, selon la numérotation du Séfer HaMitsvot
 // (les mêmes numéros que dans js/commandments613Data.js, où les positifs (248) puis les négatifs (365) sont numérotés à partir de 1).
 // Une leçon vide (1 à 4 : introduction et principes ; 36 : lecture du Mishné Torah sans commandement) n'a pas de mitsva du jour.
-// Un même commandement peut être étudié sur plusieurs jours de suite (ainsi « P73 » de la leçon 17 à la 20) : c'est le calendrier qui le veut.
+// Un même commandement peut être étudié sur plusieurs jours de suite (ainsi « P73 » de la leçon 17 à la 20) : c'est le calendrier qui le veut.
 // Données extraites du PDF de Chabad.org, puis vérifiées : 339 leçons, dates consécutives, les 248 positifs et les 365 négatifs présents.
 // Testé dans tests/mitsvaOfDayCore.test.js.
 

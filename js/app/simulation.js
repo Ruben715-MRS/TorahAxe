@@ -1,9 +1,9 @@
 // =========================================================================
-// === SIMULATION DE MOMENT : Réglages › Simulation de moment, et la barre « Simulation activée » ===
+// === SIMULATION DE MOMENT : Réglages › Simulation de moment, et la barre « Simulation activée » ===
 // =========================================================================
-// On choisit un jour et une heure (n'importe quand) : toute l'app les prend pour « maintenant » (Aujourd'hui, Zmanim, Siddour, calendrier…).
+// On choisit un jour et une heure (n'importe quand) : toute l'app les prend pour « maintenant » (Aujourd'hui, Zmanim, Siddour, calendrier…).
 // L'horloge est dans js/clockCore.js (`Clock`, pur et testé). Ici : le formulaire et la barre.
-// - L'heure est FIGÉE par défaut ; « Qui s'écoule » la fait avancer à partir de l'instant choisi.
+// - L'heure est FIGÉE par défaut ; « Qui s'écoule » la fait avancer à partir de l'instant choisi.
 // - Le lieu est facultatif : sans choix, on garde le lieu et le profil de l'utilisateur (Israël / diaspora compris) ; sinon on simule un autre lieu.
 // - Pendant la simulation, la série de jours, l'expérience et le défi du jour ne sont pas enregistrés ; les rappels et les widgets gardent le vrai moment.
 // - Tout changement recharge la page : les écrans (accueil, Zmanim, Siddour…) gardent leur jour en mémoire, un rechargement les recalcule tous, sans exception.

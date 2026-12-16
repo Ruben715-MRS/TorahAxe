@@ -5,7 +5,7 @@
 // une taille exprimée dans l'unité de base de sa famille (le doigt, l'œuf, la proutah) ; les rapports entre unités bibliques sont donc
 // exacts, et seule la conversion vers nos mesures (mètres, litres, grammes) porte une approximation.
 //
-// Références : les tableaux des livres (monnaies : le tableau « Vaut / Cette monnaie » ; solides : les œufs, ou bétsim) ; les valeurs
+// Références : les tableaux des livres (monnaies : le tableau « Vaut / Cette monnaie » ; solides : les œufs, ou bétsim) ; les valeurs
 // modernes sont celles de l'opinion la plus répandue (Rav Naé) ; pour les distances, l'opinion du 'Hazon Ich (coudée de 57,6 cm) est
 // proposée à côté. Voir js/app/biblical-measures.js pour l'écran.
 
@@ -175,7 +175,7 @@
         return Number(value.toPrecision(4)).toLocaleString(loc, { maximumSignificantDigits: 4 });
     }
 
-    // « 2 h 12 », « 36 min », « 4 min 30 » : une durée en minutes.
+    // « 2 h 12 », « 36 min », « 4 min 30 » : une durée en minutes.
     function formatDuration(minutes) {
         if (!isFinite(minutes) || minutes <= 0) return '';
         var total = Math.round(minutes);
@@ -188,7 +188,7 @@
 
     // --- Les tableaux de référence des livres, tels quels, pour la leçon (et pour vérifier le calcul dans les tests). -------------
 
-    // « Vaut / Cette monnaie » : combien de chaque monnaie (en ligne) vaut chaque monnaie en colonne. null = case vide du tableau.
+    // « Vaut / Cette monnaie » : combien de chaque monnaie (en ligne) vaut chaque monnaie en colonne. null = case vide du tableau.
     var MONEY_TABLE = (function () {
         var columns = ['talent_sacre', 'talent', 'mane_sacre', 'mane', 'shekel', 'beka', 'dinar', 'maah'];
         var rowIds = ['talent', 'mane_sacre', 'mane', 'shekel', 'beka', 'dinar', 'maah', 'proutah'];

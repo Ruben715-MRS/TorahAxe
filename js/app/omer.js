@@ -1,9 +1,9 @@
 // =========================================================================
 // === COMPTE DE L'OMER (écran) ===
 // =========================================================================
-// Ouvert depuis la carte du Omer de l'onglet Aujourd'hui (pendant les 49 jours, la carte de droite : une jauge « jour N / 49 »),
-// ou en touchant la notification du rappel de l'Omer (js/notifications.js). Une barre fixe : « Lois et coutumes » (la période du Omer) |
-// « Siddour » (Sefirat haOmer) | « Pirké Avot » (lus les Chabbatot entre Pessah et Chavouot).
+// Ouvert depuis la carte du Omer de l'onglet Aujourd'hui (pendant les 49 jours, la carte de droite : une jauge « jour N / 49 »),
+// ou en touchant la notification du rappel de l'Omer (js/notifications.js). Une barre fixe : « Lois et coutumes » (la période du Omer) |
+// « Siddour » (Sefirat haOmer) | « Pirké Avot » (lus les Chabbatot entre Pessah et Chavouot).
 // Le soir : la bénédiction puis le compte du jour. Le matin (si l'on a oublié la veille) : le compte seul, sans bénédiction.
 // Les textes hébreux viennent de data/siddur/omer.json (celui du Siddour) ; le calcul du jour, de SiddurCore.contextFor (jour hébraïque, tombée de la nuit).
 
@@ -12,7 +12,7 @@ let omerState = { n: 0, mode: 'evening' };
 let omerSection = null;
 
 // Le compte du moment : { n, tonight, mode } ; n = 0 hors de la période (1 → 49).
-//  Entre la chkia et la sortie des étoiles, le jour hébraïque n'a pas encore changé mais c'est déjà « ce soir » : on propose le compte de ce soir.
+//  Entre la chkia et la sortie des étoiles, le jour hébraïque n'a pas encore changé mais c'est déjà « ce soir » : on propose le compte de ce soir.
 function omerToday() {
     try {
         const ctx = sdComputeContext();
@@ -56,7 +56,7 @@ function omerOpenLaws() { if (typeof openPeriod === 'function') openPeriod('omer
 function omerOpenSiddur() { openSiddurSections(['omer'], t('omer.siddur_title')); }
 function omerOpenAvot() { openSiddurPrayer('pirkei-avot'); }
 
-// La jauge du compte : « 17/49 », et en dessous les semaines (« 2 sem. 3 j. »).
+// La jauge du compte : « 17/49 », et en dessous les semaines (« 2 sem. 3 j. »).
 function omerRing(n, forCard) {
     const w = Math.floor(n / 7), d = n % 7;
     const word = !w ? t('omer.ring_days') : d ? t('omer.ring_weeks_days', { w: w, d: d }) : t('omer.ring_weeks', { w: w });

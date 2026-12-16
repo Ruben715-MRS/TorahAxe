@@ -1,13 +1,13 @@
 // =========================================================================
-// === LES PLANS D'ÉTUDE PERSONNELS (« étudier ce livre en un an ») : règles ===
+// === LES PLANS D'ÉTUDE PERSONNELS (« étudier ce livre en un an ») : règles ===
 // =========================================================================
 // Pur, sans DOM : testé dans tests/planCore.test.js. Un plan découpe un texte de `total` unités (paragraphes d'un livre, michnayot d'un traité, chapitres
 // d'un livre du Tanakh, amoudim d'un traité du Talmud) en parts égales sur les jours d'étude choisis, entre `start` et `end` (jours fixes, inclus).
 // Tout reste sur l'appareil (localStorage, js/app/plans.js) ; rien n'est envoyé.
 //
 // Un plan : { id, src: { kind, id }, title, total, start, end, days: [7 booléens, dimanche d'abord], yomTov (vrai : on étudie aussi les jours de
-//   Yom Tov), noShorten (vrai : « non merci » à la suggestion d'avancer la date de fin), mode ('catchup' : la part prévue reste la même et le retard s'ajoute ; 'spread' : le reste est réparti sur les jours qui restent),
-//   read (unités étudiées), log: [{ d, from, to }] (ce qui a été marqué « étudié », jour par jour) }.
+//   Yom Tov), noShorten (vrai : « non merci » à la suggestion d'avancer la date de fin), mode ('catchup' : la part prévue reste la même et le retard s'ajoute ; 'spread' : le reste est réparti sur les jours qui restent),
+//   read (unités étudiées), log: [{ d, from, to }] (ce qui a été marqué « étudié », jour par jour) }.
 // `isOff(fixed)` : vrai si ce jour est un Yom Tov (donné par l'écran, qui a le calendrier) ; ignoré quand plan.yomTov est vrai.
 
 (function (root, factory) {
@@ -83,7 +83,7 @@
 
     // Ce qui est à étudier le jour `fixed` : { from, to, study (jour d'étude), done (déjà marqué aujourd'hui), behind (unités de retard),
     // behindDays (jours d'étude de retard), finished (tout est étudié), late (la date de fin est passée) }. [from, to[ peut être vide (jour de repos,
-    // ou en avance en mode « rattraper »). Plus : ahead (unités d'avance sur le calendrier du plan) et aheadDays (jours d'étude à venir déjà couverts).
+    // ou en avance en mode « rattraper »). Plus : ahead (unités d'avance sur le calendrier du plan) et aheadDays (jours d'étude à venir déjà couverts).
     function today(plan, fixed, isOff) {
         var mark = null;
         plan.log.forEach(function (e) { if (e.d === fixed) mark = mark ? { d: fixed, from: Math.min(mark.from, e.from), to: Math.max(mark.to, e.to) } : e; });
@@ -121,7 +121,7 @@
         return out;
     }
 
-    // Marque « étudié » la part [from, to[ le jour `fixed` : renvoie un nouveau plan (read avance jusqu'à `to`).
+    // Marque « étudié » la part [from, to[ le jour `fixed` : renvoie un nouveau plan (read avance jusqu'à `to`).
     function markDone(plan, fixed, from, to) {
         var p = normalize(plan);
         var a = Math.max(0, Math.min(from, p.total));
@@ -133,7 +133,7 @@
         return p;
     }
 
-    // La part « de plus » à étudier quand on veut continuer au-delà de la part du jour : la suite de ce qui est étudié, de la taille d'une part
+    // La part « de plus » à étudier quand on veut continuer au-delà de la part du jour : la suite de ce qui est étudié, de la taille d'une part
     // d'un jour d'étude (au moins une unité). Vide quand tout est étudié.
     function morePortion(plan, isOff) {
         var p = normalize(plan);
@@ -192,7 +192,7 @@
         return p.end - day >= (minDays || 7) ? day : null;
     }
 
-    // « Non merci » : on ne propose plus d'avancer la date de fin de ce plan.
+    // « Non merci » : on ne propose plus d'avancer la date de fin de ce plan.
     function declineShorten(plan) {
         var p = normalize(plan);
         p.noShorten = true;

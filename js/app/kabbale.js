@@ -3,7 +3,7 @@
 // =========================================================================
 // Six onglets : (1) ce que c'est (les quatre niveaux de lecture, ce que la Kabbale n'est pas, qui peut l'étudier, par où commencer) ; (2) l'histoire, de la Michna à nos jours ;
 // (3) les séfirot (l'arbre à toucher, Éin Sof, les quatre mondes, l'âme) ; (4) l'Arizal (tsimtsoum, bris des vases, réparation) ; (5) le Zohar ; (6) la pratique (coutumes et Omer).
-// Chaque élément porte un badge « Consensus », « Opinion » ou « Tradition », comme pour le Machiah : on ne confond pas ce que toute la tradition admet avec la position d'une école
+// Chaque élément porte un badge « Consensus », « Opinion » ou « Tradition », comme pour le Machiah : on ne confond pas ce que toute la tradition admet avec la position d'une école
 // ou une attribution transmise. Les données sont dans js/kabbaleData.js, les règles dans js/kabbaleCore.js (testées), les textes de l'écran sous `tools.kab_*` de ui/fr.json.
 // Outil d'étude, pas une décision de halakha ni un cours de Kabbale. Tout passe par textContent, jamais par du HTML.
 

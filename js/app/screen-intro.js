@@ -2,7 +2,7 @@
 // Sous le titre de chaque écran, l'introduction (.modes-header-subtitle)
 // s'affiche en entier quand elle est courte. Au-delà de FOLD_OVER lignes,
 // elle est repliée à trois lignes (classe .is-clamped, css/style.css) avec un
-// bouton « Lire la suite » / « Réduire » : le contenu de l'écran commence
+// bouton « Lire la suite » / « Réduire » : le contenu de l'écran commence
 // plus haut. Le texte reste entier dans la page (lecteurs d'écran).
 // Le nombre de lignes dépend de la largeur : un ResizeObserver refait la
 // mesure à l'ouverture de l'écran (il passe de display:none à visible), à la

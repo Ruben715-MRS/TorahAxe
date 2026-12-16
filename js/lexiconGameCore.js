@@ -1,5 +1,5 @@
 // =========================================================================
-// === TORAHAXE — « MOTS ESSENTIELS » : LES RÈGLES DU JEU DE VOCABULAIRE HÉBREU (sans DOM) ===
+// === TORAHAXE — « MOTS ESSENTIELS » : LES RÈGLES DU JEU DE VOCABULAIRE HÉBREU (sans DOM) ===
 // =========================================================================
 // Un jeu de réflexion, sans minuteur : on apprend les mots les plus fréquents de la Torah (les niveaux de fréquence du
 // dictionnaire, js/lexiconCore.js). Ici, seulement les règles (états purs, sans DOM ni stockage) ; l'écran est dans
@@ -9,27 +9,27 @@
 // un mot sait déjà le prononcer). Dix questions à quatre choix ; une bonne réponse vaut 100 points.
 //
 // Les mots du jeu (`isPlayable`) : les noms communs, verbes, adjectifs, adverbes et nombres. Sont écartés les noms propres et
-// divins (Moïse, Israël, le Tétragramme… : on les lit, on ne les apprend pas comme du vocabulaire) et les mots outils (« sur »,
-// « vers », « que », la marque du complément d'objet… : « marque du complément d'objet » est une mauvaise question de traduction).
+// divins (Moïse, Israël, le Tétragramme… : on les lit, on ne les apprend pas comme du vocabulaire) et les mots outils (« sur »,
+// « vers », « que », la marque du complément d'objet… : « marque du complément d'objet » est une mauvaise question de traduction).
 //
 // La mémoire (étape 2) : la même répétition espacée que pour les événements (js/srs.js, boîtes de Leitner à échéances). Un mot raté
 // retombe en boîte 1 et revient le lendemain ; un mot réussi à l'échéance monte d'une boîte (1, 3, 7, 14, puis 30 jours). Un mot est
-// « maîtrisé » à partir de la boîte 4 : trois révisions réussies, espacées. Chaque partie mêle, dans cet ordre de priorité, les mots
+// « maîtrisé » à partir de la boîte 4 : trois révisions réussies, espacées. Chaque partie mêle, dans cet ordre de priorité, les mots
 // à réviser aujourd'hui, au moins deux mots nouveaux (jusqu'à cinq, les plus fréquents d'abord) tant qu'il en reste, puis des mots déjà vus
 // pour renforcer. La progression se range par numéro de Strong et se synchronise avec le compte (js/storage.js, `LEXICON_KEY`).
 //
-// Les extensions (étape 3) : cinq sortes de questions, choisies mot par mot selon sa maîtrise (une boîte basse reste en « que veut dire ce
-// mot ? » ; plus le mot est su, plus la question se corse).
-//  - he-fr   : « que veut dire ce mot ? » (le mot vocalisé, quatre traductions) ;
+// Les extensions (étape 3) : cinq sortes de questions, choisies mot par mot selon sa maîtrise (une boîte basse reste en « que veut dire ce
+// mot ? » ; plus le mot est su, plus la question se corse).
+//  - he-fr   : « que veut dire ce mot ? » (le mot vocalisé, quatre traductions) ;
 //  - scroll  : la même, mais le mot s'écrit sans voyelles, comme dans un rouleau de la Torah ;
-//  - fr-he   : « comment dit-on … en hébreu ? » (une traduction, quatre mots hébreux) ;
-//  - root    : « quelle est la racine de ce mot ? » (quatre racines de trois lettres), pour les mots dérivés dont la racine a une famille ;
-//  - value   : « quelle est la valeur de ce mot en guématria ? » (quatre nombres), pour les mots de quatre lettres au plus.
-// Un réglage « rouleau » met toutes les questions en lettres sans voyelles. Le niveau « courants » (335 mots) se débloque quand 80 % des
+//  - fr-he   : « comment dit-on … en hébreu ? » (une traduction, quatre mots hébreux) ;
+//  - root    : « quelle est la racine de ce mot ? » (quatre racines de trois lettres), pour les mots dérivés dont la racine a une famille ;
+//  - value   : « quelle est la valeur de ce mot en guématria ? » (quatre nombres), pour les mots de quatre lettres au plus.
+// Un réglage « rouleau » met toutes les questions en lettres sans voyelles. Le niveau « courants » (335 mots) se débloque quand 80 % des
 // mots très fréquents sont maîtrisés.
 //
-// Pas d'ambiguïté : deux mots qui partagent une traduction (« homme » pour אִישׁ et אָדָם, « avec », « moi ») ne sont jamais
-// proposés ensemble, et leur libellé reçoit une seconde traduction (« homme, mari » / « homme, être humain ») pour qu'une seule
+// Pas d'ambiguïté : deux mots qui partagent une traduction (« homme » pour אִישׁ et אָדָם, « avec », « moi ») ne sont jamais
+// proposés ensemble, et leur libellé reçoit une seconde traduction (« homme, mari » / « homme, être humain ») pour qu'une seule
 // réponse soit juste.
 
 (function (root, factory) {
@@ -40,7 +40,7 @@
 
     var ROUNDS = Quiz.ROUNDS;   // questions par partie
     var CHOICES = Quiz.CHOICES; // réponses proposées
-    var MASTERED_BOX = 4;     // boîte à partir de laquelle un mot est « maîtrisé » (intervalle de 14 jours atteint)
+    var MASTERED_BOX = 4;     // boîte à partir de laquelle un mot est « maîtrisé » (intervalle de 14 jours atteint)
     var NEW_PER_SESSION = 5;  // mots nouveaux au plus par partie…
     var MIN_NEW = 2;          // …et au moins deux tant qu'il en reste, même quand beaucoup de mots sont à réviser
     var UNLOCK_RATIO = 0.8;   // part des mots du niveau précédent à maîtriser pour débloquer le suivant
@@ -178,7 +178,7 @@
         return types;
     }
 
-    // Le poids de chaque sorte de question selon la boîte du mot : un mot fragile reste en « que veut dire ce mot ? », un mot su se corse.
+    // Le poids de chaque sorte de question selon la boîte du mot : un mot fragile reste en « que veut dire ce mot ? », un mot su se corse.
     function typeWeights(box) {
         if (box <= 1) return { 'he-fr': 1 };
         if (box === 2) return { 'he-fr': 6, 'fr-he': 4 };
@@ -293,7 +293,7 @@
 
     // --- La partie ---------------------------------------------------------------------------------------------------------
     // Une question. `type` : voir l'en-tête ; `scroll` : tout en lettres sans voyelles. Une question : { type, strong, word, shown, prompt, options, answer } ;
-    // `shown` : le mot hébreu affiché (ou, pour « fr-he », rien) ; `prompt` : la traduction demandée (« fr-he ») ; chaque proposition : { label, lang }
+    // `shown` : le mot hébreu affiché (ou, pour « fr-he », rien) ; `prompt` : la traduction demandée (« fr-he ») ; chaque proposition : { label, lang }
     // (`lang` : 'fr', 'he' ou 'num'), plus son numéro de Strong quand c'est un mot.
     function makeQuestion(word, pool, rng, type, scroll) {
         var kind = type && typesFor(word).indexOf(type) >= 0 ? type : 'he-fr';
@@ -328,7 +328,7 @@
     }
 
     // `options` : { level: 3, rng, rounds, wordIds, types, scroll } ; `wordIds` (numéros de Strong), s'il est donné, fixe les mots et leur ordre ;
-    // `types` : { <numéro de Strong>: sorte de question } (par défaut « he-fr ») ; `scroll` : tout en lettres sans voyelles.
+    // `types` : { <numéro de Strong>: sorte de question } (par défaut « he-fr ») ; `scroll` : tout en lettres sans voyelles.
     // Les distractors viennent du niveau choisi, complété par les mots jouables des autres niveaux si le niveau est trop petit.
     function createGame(options) {
         options = options || {};

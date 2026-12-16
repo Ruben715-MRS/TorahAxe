@@ -5,7 +5,7 @@
 //  - avant la fête (bédika, vendredi du biour, veille) : une jauge des étapes du 'hamets (vente, recherche, annulations, biour) ;
 //  - pendant la fête : le jour de la fête (3/8).
 // L'écran montre les heures limites du 'hamets (selon le rite des réglages), les bougies, les étapes du 'hamets à cocher, et une barre fixe
-// « Lois et coutumes » | « Horaires » (avant la fête), « Haggada » (les jours du Séder) ou « Omer » (pendant) | « Siddour ».
+// « Lois et coutumes » | « Horaires » (avant la fête), « Haggada » (les jours du Séder) ou « Omer » (pendant) | « Siddour ».
 // Les quinze étapes du Séder sont seulement décrites, sans cases : pendant la fête, on n'utilise pas d'appareil électronique ; on les lit avant.
 // Chaque étape ouvre son texte dans la Haggada (le groupe `haggada` du Siddour, scripts/build_haggada.py).
 // Les phases viennent de js/pessahCore.js ; la jauge, de checkRing (js/app/pourim.js).

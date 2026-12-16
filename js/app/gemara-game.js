@@ -1,13 +1,13 @@
 // =========================================================================
-// === « MOTS DE LA GUÉMARA » : LE JEU D'ENTRAÎNEMENT (onglet « Jouer ») ===
+// === « MOTS DE LA GUÉMARA » : LE JEU D'ENTRAÎNEMENT (onglet « Jouer ») ===
 // =========================================================================
 // Les règles sont dans js/gemaraGameCore.js (pur, testé) ; le contenu dans le dictionnaire araméen (js/gemaraCore.js : mots, abréviations, sages). L'écran et son
-// déroulé viennent de js/app/quiz-ui.js ; ici : le choix de la section, le bilan de mémoire et la fiche de la carte. Le jeu se lance depuis l'onglet « Jouer » ou
+// déroulé viennent de js/app/quiz-ui.js ; ici : le choix de la section, le bilan de mémoire et la fiche de la carte. Le jeu se lance depuis l'onglet « Jouer » ou
 // depuis le dictionnaire araméen (`screen-tool-gemara`) et rend la main à l'écran d'où il vient. Tout ce qui vient des données passe par textContent.
 // 
 // La mémoire : chaque réponse est enregistrée aussitôt (js/memoryStore.js, `gemaraRecord`) dans les boîtes de révision espacée ; à l'ouverture, un bilan
-// (« 12 cartes sur 108 maîtrisées »…) ; une partie mêle les cartes à réviser et des cartes nouvelles (GemaraGameCore.chooseSession). Les cartes à réviser
-// se retrouvent aussi dans la séance « À réviser aujourd'hui » (js/app/review.js). On choisit la section jouée : tout, les mots, les abréviations ou les sages.
+// (« 12 cartes sur 108 maîtrisées »…) ; une partie mêle les cartes à réviser et des cartes nouvelles (GemaraGameCore.chooseSession). Les cartes à réviser
+// se retrouvent aussi dans la séance « À réviser aujourd'hui » (js/app/review.js). On choisit la section jouée : tout, les mots, les abréviations ou les sages.
 
 let gemgame = null;
 let gemgameReturn = 'screen-main';
@@ -27,7 +27,7 @@ function openGemaraGame(fromScreen) {
 }
 
 function gemgameBack() {
-    // Le dictionnaire a pu être rouvert depuis la partie (« Voir dans le dictionnaire ») : son « Retour » mène alors à la partie. Quand on quitte la
+    // Le dictionnaire a pu être rouvert depuis la partie (« Voir dans le dictionnaire ») : son « Retour » mène alors à la partie. Quand on quitte la
     // partie, il retrouve son écran d'origine, sinon les deux écrans se renvoient la balle sans jamais revenir au menu.
     if (toolReturns.gemara === 'screen-gemgame') toolReturns.gemara = gemgameDictOrigin;
     gamesBackTo(gemgameReturn);
@@ -55,7 +55,7 @@ function gemgameSummary(section) {
     return GemaraGameCore.summary(gemaraLoad(), section || gemgameSection, Date.now());
 }
 
-// Le texte court de progression (« 12 cartes sur 108 maîtrisées », « 1 carte sur 108 maîtrisée »), repris par le dictionnaire.
+// Le texte court de progression (« 12 cartes sur 108 maîtrisées », « 1 carte sur 108 maîtrisée »), repris par le dictionnaire.
 function gemgameProgressLabel(mastered, total) {
     return t(mastered < 2 ? 'gemgame.progress_one' : 'gemgame.progress', { mastered: mastered, total: total });
 }
@@ -65,7 +65,7 @@ function gemgameProgressText() {
     return gemgameProgressLabel(s.mastered, s.total);
 }
 
-// Les cartes maîtrisées, pour marquer leur fiche dans le dictionnaire (un ensemble d'identifiants : « w:… », « a:… », « s:… »).
+// Les cartes maîtrisées, pour marquer leur fiche dans le dictionnaire (un ensemble d'identifiants : « w:… », « a:… », « s:… »).
 function gemgameMasteredSet() {
     const cards = GemaraGameCore.normalizeProgress(gemaraLoad()).cards;
     return new Set(Object.keys(cards).filter(id => GemaraGameCore.isMastered(cards[id])));
@@ -111,12 +111,12 @@ function gemgameRender() {
     const q = GemaraGameCore.question(g);
     QuizUI.status('gemgame', g);
     document.getElementById('gemgame-question').textContent = gemgameAsk(q);
-    // Le mot, le sigle ou le nom hébreu en grand ; pour les questions « en français », c'est la traduction ou le nom français.
+    // Le mot, le sigle ou le nom hébreu en grand ; pour les questions « en français », c'est la traduction ou le nom français.
     QuizUI.word('gemgame', q.shown, q.shownLang === 'fr');
     QuizUI.options('gemgame', q, option => ({ label: gemgameOptionLabel(option), lang: option.lang }), gemgameAnswer);
 }
 
-// Les mots hébreux ou araméens, isolés dans une phrase française (sans quoi le « : » qui suit se glisse dans la lecture de droite à gauche).
+// Les mots hébreux ou araméens, isolés dans une phrase française (sans quoi le « : » qui suit se glisse dans la lecture de droite à gauche).
 function gemgameIsolate(text) { return '⁨' + text + '⁩'; }
 
 // La fiche de la carte après la réponse : une ligne, et une remarque (celle du dictionnaire, ou la biographie d'un sage).
@@ -136,8 +136,8 @@ function gemgameAnswer(choice) {
     QuizUI.resolve('gemgame', g, q, choice, gemgameCardInfo(q.card));
 }
 
-// Du retour à l'écran du dictionnaire, on retrouve la partie en cours : le bouton « Voir dans le dictionnaire » y mène, sur le bon onglet.
-// L'écran d'où le dictionnaire a été ouvert avant la partie (ce que son « Retour » doit retrouver au final).
+// Du retour à l'écran du dictionnaire, on retrouve la partie en cours : le bouton « Voir dans le dictionnaire » y mène, sur le bon onglet.
+// L'écran d'où le dictionnaire a été ouvert avant la partie (ce que son « Retour » doit retrouver au final).
 let gemgameDictOrigin = 'screen-main';
 
 function gemgameOpenDictionary() {

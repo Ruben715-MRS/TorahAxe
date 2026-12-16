@@ -1,9 +1,9 @@
 // =========================================================================
-// === « QUIZ DES MÉTIERS » : LE JEU SUR « TORAH ET MÉTIER » (onglet « Jouer ») ===
+// === « QUIZ DES MÉTIERS » : LE JEU SUR « TORAH ET MÉTIER » (onglet « Jouer ») ===
 // =========================================================================
-// Les règles et le choix des questions sont dans js/metiersGameCore.js (pur, testé) ; les fiches viennent de « Torah et métier » (js/metiersData.js, js/metiersCore.js). L'écran et son
+// Les règles et le choix des questions sont dans js/metiersGameCore.js (pur, testé) ; les fiches viennent de « Torah et métier » (js/metiersData.js, js/metiersCore.js). L'écran et son
 // déroulé viennent de js/app/quiz-ui.js (préfixe `metgame`) et de son plan dans js/gamesCatalog.js : ici, la série jouée, la question selon son type (métier, qui, source, lieu et époque,
-// type de source) et la fiche qui suit chaque réponse, avec un bouton pour ouvrir la fiche complète. Le jeu se lance depuis l'onglet « Jouer » ou depuis l'écran « Torah et métier »
+// type de source) et la fiche qui suit chaque réponse, avec un bouton pour ouvrir la fiche complète. Le jeu se lance depuis l'onglet « Jouer » ou depuis l'écran « Torah et métier »
 // et rend la main à l'écran d'où il vient. Pas de chrono. Tout ce qui vient des données passe par textContent.
 
 let metgame = null;
@@ -21,7 +21,7 @@ function openMetiersGame(fromScreen) {
 }
 
 function metgameBack() {
-    // Venu de « Torah et métier », qui a pu être rouvert depuis la partie (« Voir la fiche ») : son « Retour » ramène alors à l'accueil, pas à la partie.
+    // Venu de « Torah et métier », qui a pu être rouvert depuis la partie (« Voir la fiche ») : son « Retour » ramène alors à l'accueil, pas à la partie.
     if (metgameReturn === 'screen-tool-metiers' && toolReturns.metiers === 'screen-metgame') toolReturns.metiers = 'screen-main';
     gamesBackTo(metgameReturn);
 }
@@ -60,7 +60,7 @@ function metgameRender() {
     const f = q.subject;
     QuizUI.status('metgame', g);
     document.getElementById('metgame-question').textContent = t('metgame.ask_' + q.type);
-    // « Qui était… ? » : le métier en grand ; les autres questions : le nom du personnage, avec son nom hébreu dessous.
+    // « Qui était… ? » : le métier en grand ; les autres questions : le nom du personnage, avec son nom hébreu dessous.
     QuizUI.word('metgame', q.type === 'who' ? f.job : f.fr, true);
     document.getElementById('metgame-he').textContent = q.type === 'who' ? '' : f.he;
     QuizUI.options('metgame', q, option => q.type === 'kind' ? { label: t('metgame.kind_' + option.id) }
@@ -89,7 +89,7 @@ function metgameAnswer(choice) {
     QuizUI.resolve('metgame', g, q, choice, metgameInfo(q));
 }
 
-// Le bouton « Voir la fiche » ouvre « Torah et métier » sur le personnage de la question ; « Retour » ramène à la partie en cours.
+// Le bouton « Voir la fiche » ouvre « Torah et métier » sur le personnage de la question ; « Retour » ramène à la partie en cours.
 function metgameOpenFiche() {
     const g = metgame;
     const q = g && MetiersGameCore.question(g);

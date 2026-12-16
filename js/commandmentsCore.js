@@ -121,7 +121,7 @@
             ]
         },
         // Mitsvot des femmes : les trois de la Michna (Chabbat 2:6), celles du temps dont elles sont tenues malgré la règle (Kiddouchin 1:7), la prière
-        // de chaque jour, et celles dont elles sont exemptées mais que beaucoup accomplissent. Profil « Femme » (js/app/first-profile.js) : l'onglet s'ouvre en premier.
+        // de chaque jour, et celles dont elles sont exemptées mais que beaucoup accomplissent. Profil « Femme » (js/app/first-profile.js) : l'onglet s'ouvre en premier.
         {
             id: 'femmes',
             icon: '🕯️',
@@ -153,7 +153,7 @@
         },
     ];
 
-    // Le nombre de cas de karet que couvre chaque élément du groupe « karet36 » : la première Michna de Kritout en compte trente-six.
+    // Le nombre de cas de karet que couvre chaque élément du groupe « karet36 » : la première Michna de Kritout en compte trente-six.
     var KARET_CASES = { arayot: 14, foi: 5, shabbat: 1, hametz: 1, kippour: 2, alliance: 2, pur: 2, aliments: 4, dehors: 2, huile: 3 };
 
     // Les 613 commandements : deux listes, les positifs (de 1 à 248) et les négatifs (de 1 à 365), regroupées par thème. Chaque regroupement
@@ -232,11 +232,11 @@
     // Les clés de texte dans ui/fr.json : tools.cmd_<liste>_<élément>_<champ>.
     function itemKey(setId, itemId, field) { return 'tools.cmd_' + setId + '_' + itemId + '_' + field; }
 
-    // Les champs de texte d'un élément : son nom, son nom en lettres hébraïques (`he`, pour le bouton « א »), sa source (verset ou traité), son
+    // Les champs de texte d'un élément : son nom, son nom en lettres hébraïques (`he`, pour le bouton « א »), sa source (verset ou traité), son
     // explication ; les travaux du Chabbat ont aussi leur nom hébreu en transcription (`heb`).
     function fieldsOf(setId) { return setId === 'shabbat' ? ['name', 'heb', 'he', 'ref', 'text'] : ['name', 'he', 'ref', 'text']; }
 
-    // La liste qui suit (ou précède) celle-ci, pour les boutons « suivant » ; null aux deux bouts.
+    // La liste qui suit (ou précède) celle-ci, pour les boutons « suivant » ; null aux deux bouts.
     function neighbor(setId, step) {
         for (var i = 0; i < SETS.length; i++) {
             if (SETS[i].id === setId) return SETS[i + step] || null;
@@ -250,7 +250,7 @@
     function kindsOf(kind) { return kind === 'all' ? ['pos', 'neg'] : LISTS613[kind] ? [kind] : []; }
 
     // Les commandements d'un choix ('pos', 'neg' ou 'all'), dans l'ordre : { kind, n, text, ref, group, sanction, detail }. Le numéro est celui de la liste d'origine :
-    // dans « tous », il y a donc deux commandements n° 1 (le premier positif, le premier négatif).
+    // dans « tous », il y a donc deux commandements n° 1 (le premier positif, le premier négatif).
     function list613(kind) {
         var out = [];
         kindsOf(kind).forEach(function (k) {
@@ -278,7 +278,7 @@
         return null;
     }
 
-    // Pour chercher sans se soucier des accents, des majuscules, des apostrophes ni des tirets : « pessah », « Pessah » et « PESSAH » se valent.
+    // Pour chercher sans se soucier des accents, des majuscules, des apostrophes ni des tirets : « pessah », « Pessah » et « PESSAH » se valent.
     function normalize(s) {
         return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’`\-]/g, '');
     }
@@ -296,7 +296,7 @@
         '0g': 'sans peine tribunal roi peuple', E: 'aucune peine'
     };
 
-    // Les regroupements du filtre « sanction » : un commandement y entre s'il a au moins un des codes.
+    // Les regroupements du filtre « sanction » : un commandement y entre s'il a au moins un des codes.
     var SANCTION_FILTERS = [
         { id: 'death', codes: ['S', 'B', 'H', 'N'] },
         { id: 'karet', codes: ['K'] },
@@ -307,8 +307,8 @@
         { id: 'aucune', codes: ['E'] }
     ];
 
-    // La sanction du commandement numéro n de la liste « pos » ou « neg » : { codes: ['S', 'K'], uncertain: false }. Un « ? » dans les données la marque moins sûre.
-    // Les positifs n'ont aucune peine fixée (« E »), sauf les quatre cas de karet. Hors des listes : null.
+    // La sanction du commandement numéro n de la liste « pos » ou « neg » : { codes: ['S', 'K'], uncertain: false }. Un « ? » dans les données la marque moins sûre.
+    // Les positifs n'ont aucune peine fixée (« E »), sauf les quatre cas de karet. Hors des listes : null.
     function sanctionOf(kind, n) {
         var token;
         if (kind === 'neg') token = SANCTIONS.NEGATIVE[n - 1];
@@ -329,8 +329,8 @@
         return true;
     }
 
-    // Les commandements d'une liste qui répondent à une recherche : par mots (tous doivent s'y trouver), dans l'énoncé, le verset, le numéro, l'explication « en bref », les sources talmudiques ou les mots de la
-    // sanction (« karet », « malkout »…) ; et, si on en donne un, le filtre de sanction.
+    // Les commandements d'une liste qui répondent à une recherche : par mots (tous doivent s'y trouver), dans l'énoncé, le verset, le numéro, l'explication « en bref », les sources talmudiques ou les mots de la
+    // sanction (« karet », « malkout »…) ; et, si on en donne un, le filtre de sanction.
     function search613(kind, query, sanctionFilter) {
         var all = list613(kind).filter(function (c) { return matchesSanction(c, sanctionFilter); });
         var words = normalize(query).split(/\s+/).filter(Boolean);
@@ -347,9 +347,9 @@
     // Les cinq livres de la Torah, par leur nom français → identifiant du lecteur de Tanakh (data/tanakh/<id>.json).
     var BOOK_IDS = { 'Genèse': 'genesis', 'Exode': 'exode', 'Lévitique': 'levitique', 'Nombres': 'nombres', 'Deutéronome': 'deuteronome' };
 
-    // La référence d'un commandement (« Exode 22:17 », « Exode 30:30-31 », « Nombres 18:2,4 », « Lévitique 5:15 ; 5:21-25 ; 19:20-21 »), en morceaux qui ont chacun
+    // La référence d'un commandement (« Exode 22:17 », « Exode 30:30-31 », « Nombres 18:2,4 », « Lévitique 5:15 ; 5:21-25 ; 19:20-21 »), en morceaux qui ont chacun
     // leur lien : [ { text, book (identifiant), chapter, from, to } ], chapitre et versets depuis 1. Un morceau sans nom de livre garde celui du précédent.
-    // `from` et `to` sont le premier et le dernier verset (« 2,4 » : le premier seulement). Un morceau qu'on ne sait pas lire n'a que son `text` (pas de lien).
+    // `from` et `to` sont le premier et le dernier verset (« 2,4 » : le premier seulement). Un morceau qu'on ne sait pas lire n'a que son `text` (pas de lien).
     function parseVerseRef(ref) {
         var book = null;
         return String(ref).split(/\s*;\s*/).filter(Boolean).map(function (part) {
@@ -428,14 +428,14 @@
         'Érouvin': 'eruvin'
     };
 
-    // L'adresse d'un passage du Talmud de Jérusalem sur Sefaria (l'app n'a pas de lecteur pour lui) : « Jerusalem_Talmud_Peah.8.1 » pour le chapitre 8, halakha 1 de Péa.
+    // L'adresse d'un passage du Talmud de Jérusalem sur Sefaria (l'app n'a pas de lecteur pour lui) : « Jerusalem_Talmud_Peah.8.1 » pour le chapitre 8, halakha 1 de Péa.
     function sefariaYerushalmiUrl(id, chapter, halakha) {
         var name = id.split('-').map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join('_');
         return 'https://www.sefaria.org/Jerusalem_Talmud_' + name + '.' + chapter + '.' + halakha;
     }
 
-    // Une source talmudique (« Chevou'ot 21a », « Michna Péa 7:2 », « Talmud de Jérusalem, Péa 8:1 ») :
-    // { type: 'b', id, label } (Talmud de Babylone, label « 21a »), { type: 'm', id, chapter, mishna } (Michna) ou { type: 'y', id, text, url } (Talmud de Jérusalem : pas de lecteur dans l'app, un lien vers Sefaria).
+    // Une source talmudique (« Chevou'ot 21a », « Michna Péa 7:2 », « Talmud de Jérusalem, Péa 8:1 ») :
+    // { type: 'b', id, label } (Talmud de Babylone, label « 21a »), { type: 'm', id, chapter, mishna } (Michna) ou { type: 'y', id, text, url } (Talmud de Jérusalem : pas de lecteur dans l'app, un lien vers Sefaria).
     // null si le traité est inconnu.
     function parseSource(str) {
         var m = /^Talmud de Jérusalem, (.+) (\d+):(\d+)$/.exec(str);

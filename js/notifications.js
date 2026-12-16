@@ -55,7 +55,7 @@
 
     function isSupported() { return !!deps.plugin(); }
 
-    // « granted » | « denied » | « prompt » | « unsupported »
+    // « granted » | « denied » | « prompt » | « unsupported »
     function permission() {
         var p = deps.plugin();
         if (!p) return Promise.resolve('unsupported');

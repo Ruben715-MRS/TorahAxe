@@ -3,7 +3,7 @@
 // =========================================================================
 // La veille et le jour de Pourim, la carte de droite de l'accueil devient la carte de Pourim (violette) : une jauge des mitsvot cochées.
 // Elle ouvre l'écran de Pourim : les mitsvot à cocher (gardées sur l'appareil, pour l'année), et une barre fixe
-// « Lois et coutumes » | « Méguila » (le livre d'Esther dans le Tanakh) | « Siddour » (la Méguila, ses bénédictions, le jour).
+// « Lois et coutumes » | « Méguila » (le livre d'Esther dans le Tanakh) | « Siddour » (la Méguila, ses bénédictions, le jour).
 // La phase vient de js/pourimCore.js.
 
 const POURIM_KEY = 'torahaxe_pourim_v1';
@@ -41,7 +41,7 @@ function pourimToggle(year, id) {
     try { localStorage.setItem(POURIM_KEY, JSON.stringify({ year: year, done: done })); } catch (e) { /* valable pour cette séance */ }
 }
 
-// Une jauge de coches (Pourim, Tou Bichvat) : un anneau qui se remplit à chaque case cochée ; au centre « 2/5 » et un mot.
+// Une jauge de coches (Pourim, Tou Bichvat) : un anneau qui se remplit à chaque case cochée ; au centre « 2/5 » et un mot.
 function checkRing(p, word, cls, forCard) {
     const NS = 'http://www.w3.org/2000/svg';
     const el = (tag, attrs, parent) => {

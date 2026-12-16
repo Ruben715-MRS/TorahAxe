@@ -1,10 +1,10 @@
 // =========================================================================
-// === MES PLANS D'ÉTUDE (« étudier ce livre en un an » : réglage, cartes de l'accueil) ===
+// === MES PLANS D'ÉTUDE (« étudier ce livre en un an » : réglage, cartes de l'accueil) ===
 // =========================================================================
 // Un plan découpe un texte en parts égales sur les jours choisis (règles : js/planCore.js, testé). Textes possibles : les livres d'étude
 // (paragraphes, js/app/sefarim.js), un livre du Tanakh (chapitres), un traité de Michna (michnayot) ou de Talmud (amoudim).
-// Sur l'appareil seulement (localStorage), rien n'est envoyé. Le réglage s'affiche dans l'écran de la Bibliothèque (vue « plan ») ; les parts du jour
-// s'affichent en tête de la Bibliothèque et dans « Mon étude du jour » (onglet Aujourd'hui). Tout passe par textContent, jamais par du HTML.
+// Sur l'appareil seulement (localStorage), rien n'est envoyé. Le réglage s'affiche dans l'écran de la Bibliothèque (vue « plan ») ; les parts du jour
+// s'affichent en tête de la Bibliothèque et dans « Mon étude du jour » (onglet Aujourd'hui). Tout passe par textContent, jamais par du HTML.
 
 const PLANS_KEY = 'torahaxe_plans_v1';
 const PLAN_MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -114,7 +114,7 @@ function plansSource(src) {
     return plansSources[key];
 }
 
-// « 8 paragraphes », « 1 chapitre » : un nombre d'unités, accordé.
+// « 8 paragraphes », « 1 chapitre » : un nombre d'unités, accordé.
 function plansUnits(unit, n) {
     return t('plans.unit_' + unit + (n > 1 ? '_many' : '_one'), { n: n });
 }
@@ -136,7 +136,7 @@ function plansTodayAll(fixed) {
         .then(rows => rows.filter(Boolean));
 }
 
-// La légende d'une part : « Porte 4 · chapitre 3, § 5 → … · 8 paragraphes », ou l'état du plan (repos, siyoum…).
+// La légende d'une part : « Porte 4 · chapitre 3, § 5 → … · 8 paragraphes », ou l'état du plan (repos, siyoum…).
 function plansRangeText(src, from, to) {
     const n = to - from;
     const range = src.range ? src.range(from, to) : n === 1 ? src.where(from) : src.where(from) + ' → ' + src.where(to - 1);
@@ -158,7 +158,7 @@ function plansStatusText(row, noAhead) {
     if (!td.finished) bits.push(plansSiyoumText(row.plan));
     return bits.join(' · ');
 }
-// « siyoum dans 36 jours (mardi 3 février 2027) » : le compte à rebours quand le siyoum approche (trois mois), la date seule sinon.
+// « siyoum dans 36 jours (mardi 3 février 2027) » : le compte à rebours quand le siyoum approche (trois mois), la date seule sinon.
 function plansSiyoumText(plan) {
     const day = PlanCore.siyoum(plan, plansIsYomTov);
     const left = day - plansFixedToday();
@@ -209,8 +209,8 @@ function plansMoreInReader(planId) {
     sefTop();
 }
 
-// Les boutons sous la part d'un plan, dans le lecteur des livres : « Étudié » pour la part du jour ou, quand on lit la suite, « Marquer la suite
-// comme étudiée » ; puis « Étudier la suite » dès que la part du jour est faite (ou qu'il n'y en a pas : en avance).
+// Les boutons sous la part d'un plan, dans le lecteur des livres : « Étudié » pour la part du jour ou, quand on lit la suite, « Marquer la suite
+// comme étudiée » ; puis « Étudier la suite » dès que la part du jour est faite (ou qu'il n'y en a pas : en avance).
 function plansDoneButton(body, planId, r) {
     const old = body.querySelector('.plan-reader-actions');
     if (old) old.remove();
@@ -278,7 +278,7 @@ function plansCard(row, fixed, redraw) {
         row1.appendChild(state);
         card.appendChild(row1);
     }
-    // Continuer sans attendre demain : « La suite » (une part de plus), à lire puis à marquer.
+    // Continuer sans attendre demain : « La suite » (une part de plus), à lire puis à marquer.
     const more = !td.finished && td.study && (td.done || !has) ? PlanCore.morePortion(row.plan, plansIsYomTov) : null;
     if (more && more.to > more.from) {
         const box = sefEl('div', 'plan-more');
@@ -321,7 +321,7 @@ function plansCard(row, fixed, redraw) {
     return card;
 }
 
-// « Mes plans d'étude », en tête de la Bibliothèque.
+// « Mes plans d'étude », en tête de la Bibliothèque.
 function plansDrawList(body) {
     const box = sefEl('div', 'plan-list');
     body.appendChild(box);
@@ -339,7 +339,7 @@ function plansDrawList(body) {
     });
 }
 
-// Les cartes de l'accueil (« Mon étude du jour ») : une par plan qui a une part aujourd'hui (ou du retard). Rendues dans `box` dès que les textes sont chargés.
+// Les cartes de l'accueil (« Mon étude du jour ») : une par plan qui a une part aujourd'hui (ou du retard). Rendues dans `box` dès que les textes sont chargés.
 function plansHomeCards(box, fixed) {
     if (!plansAll().length) return;
     plansTodayAll(fixed).then(rows => {
@@ -432,7 +432,7 @@ function plansDrawSetup() {
             big.appendChild(sefEl('strong', '', (per.avg % 1 ? '≈ ' : '') + plansUnits(src.unit, n)));
             big.appendChild(document.createTextNode(' ' + t('plans.per_day')));
         } else {
-            // Moins d'une unité par jour : « 1 page tous les 3 jours d'étude ».
+            // Moins d'une unité par jour : « 1 page tous les 3 jours d'étude ».
             big.appendChild(sefEl('strong', '', plansUnits(src.unit, 1)));
             big.appendChild(document.createTextNode(' ' + t('plans.every_n_days', { n: Math.round(1 / Math.max(per.avg, 1e-9)) })));
         }

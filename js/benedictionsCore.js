@@ -18,7 +18,7 @@
         return String(text == null ? '' : text).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/œ/g, 'oe')
             .replace(/[^a-z0-9]+/g, ' ').trim();
     }
-    // Singulier et pluriel se confondent : « pâtes » trouve « pâte », « pommes » trouve « pomme » (un mot de plus de trois lettres perd son s ou son x final).
+    // Singulier et pluriel se confondent : « pâtes » trouve « pâte », « pommes » trouve « pomme » (un mot de plus de trois lettres perd son s ou son x final).
     function stem(word) { return word.length > 3 ? word.replace(/[sx]$/, '') : word; }
     function stemmed(text) { return normalize(text).split(' ').map(stem).join(' '); }
     function active(v) { return v !== undefined && v !== null && v !== '' && v !== 'all'; }
@@ -39,7 +39,7 @@
         if (o && o.steps) {
             v.steps = o.steps;
             v.b = undefined;
-            // Les cas d'un rite : « différent de 'Habad » s'ils ne sont pas ceux de la lecture 'Habad (les cas 'Habad, ou ceux du guide ; jamais pour 'Habad lui-même).
+            // Les cas d'un rite : « différent de 'Habad » s'ils ne sont pas ceux de la lecture 'Habad (les cas 'Habad, ou ceux du guide ; jamais pour 'Habad lui-même).
             var h = Data.RITE_OVERRIDES[food.n] && Data.RITE_OVERRIDES[food.n].habad;
             var ref = h && h.steps ? h.steps : food.steps;
             v.diff = riteOf(rite) !== 'habad' && JSON.stringify(o.steps) !== JSON.stringify(ref || [{ b: food.b }]);
@@ -75,8 +75,8 @@
         return stemmed(parts.join(' '));
     }
 
-    // `f` : { b (une clé de Data.ORDER, ou « all »), query, rite } ; une valeur absente, vide ou « all » ne filtre pas.
-    // Chaque mot de la recherche doit se retrouver (« tarte pomme » trouve « Tarte aux pommes »).
+    // `f` : { b (une clé de Data.ORDER, ou « all »), query, rite } ; une valeur absente, vide ou « all » ne filtre pas.
+    // Chaque mot de la recherche doit se retrouver (« tarte pomme » trouve « Tarte aux pommes »).
     function filterFoods(f) {
         f = f || {};
         var words = active(f.query) ? stemmed(f.query).split(' ').filter(Boolean) : [];
@@ -87,9 +87,9 @@
             return words.every(function (w) { return hay.indexOf(w) !== -1; });
         });
         if (!words.length) return found;
-        // Avec une recherche, par rang : 0 le nom exact ; 1 un autre nom exact (« eau » pour « Eau minérale… ») ; 2 le nom commence par la recherche (« Eau gazeuse ») ;
-        // 3 la recherche est un mot entier du nom ; 4 le reste (le mot n'apparaît que dans un alias, une description ou au milieu d'un mot : « Pita » pour « eau »).
-        // À rang égal : les noms les plus courts (le nom exact, « Pâtes », est le plus court), puis l'ordre du guide.
+        // Avec une recherche, par rang : 0 le nom exact ; 1 un autre nom exact (« eau » pour « Eau minérale… ») ; 2 le nom commence par la recherche (« Eau gazeuse ») ;
+        // 3 la recherche est un mot entier du nom ; 4 le reste (le mot n'apparaît que dans un alias, une description ou au milieu d'un mot : « Pita » pour « eau »).
+        // À rang égal : les noms les plus courts (le nom exact, « Pâtes », est le plus court), puis l'ordre du guide.
         var q = stemmed(f.query);
         function rank(food) {
             var n = stemmed(food.n);
@@ -150,8 +150,8 @@
         return counts;
     }
 
-    // « Mon plat » : la bénédiction de l'Ikar (le principal) d'un plat composé. `parts` : [{ b (une clé de Data.ORDER), pct (poids ou pourcentage), principal?, liant? }].
-    // Règles (Ikar veTafel, Halakha) : un ingrédient « liant » (ex. farine qui ne sert qu'à lier) est ignoré ; une des cinq céréales (Mezonot), même minoritaire, l'emporte ;
+    // « Mon plat » : la bénédiction de l'Ikar (le principal) d'un plat composé. `parts` : [{ b (une clé de Data.ORDER), pct (poids ou pourcentage), principal?, liant? }].
+    // Règles (Ikar veTafel, Halakha) : un ingrédient « liant » (ex. farine qui ne sert qu'à lier) est ignoré ; une des cinq céréales (Mezonot), même minoritaire, l'emporte ;
     // puis le pain (Hamotsi) ; puis l'unique ingrédient marqué principal ; sinon la bénédiction la plus présente en quantité (égalité : ordre Maga Esh).
     // Retour : { b, rule ('none' | 'mezonot' | 'hamotsi' | 'principal' | 'majorite' | 'egalite'), ignored (nombre d'ingrédients ignorés comme liants) }.
     function ikarOf(parts) {

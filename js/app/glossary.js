@@ -1,7 +1,7 @@
 // =========================================================================
-// === GLOSSAIRE DE LA VIE JUIVE (écran de l'Atelier, groupe « Autour des textes ») ===
+// === GLOSSAIRE DE LA VIE JUIVE (écran de l'Atelier, groupe « Autour des textes ») ===
 // =========================================================================
-// On tape un mot (sous n'importe quelle écriture : « shabbat », « shabbos », « Chabbat »), en hébreu ou un mot de la définition ; les entrées
+// On tape un mot (sous n'importe quelle écriture : « shabbat », « shabbos », « Chabbat »), en hébreu ou un mot de la définition ; les entrées
 // correspondantes s'affichent : le mot en hébreu, sa transcription, sa catégorie, sa définition, ses autres écritures, les mots voisins (un clic
 // les ouvre) et, quand l'app a un écran qui s'y rapporte, un bouton pour l'ouvrir. Au-dessus : un filtre par catégorie (liste déroulante) et l'index alphabétique,
 // replié derrière un bouton. Sans saisie, tout le glossaire s'affiche, par ordre alphabétique, par pages de 50 cartes.
@@ -61,7 +61,7 @@ function glossaryTyping() {
     return document.activeElement === input && input.value.trim() !== '';
 }
 
-// Les événements de la saisie, posés une fois : le focus rouvre les suggestions, sa perte rend les fiches ; « Rechercher » (Entrée) et Échap ferment le clavier.
+// Les événements de la saisie, posés une fois : le focus rouvre les suggestions, sa perte rend les fiches ; « Rechercher » (Entrée) et Échap ferment le clavier.
 function glossaryBindInput() {
     if (glossaryInputBound) return;
     glossaryInputBound = true;
@@ -71,7 +71,7 @@ function glossaryBindInput() {
         if (toolEl('tool-glossary-suggest').classList.contains('hidden')) return;
         toolGlossarySuggestHide();
         toolGlossaryRender();
-        // L'entrée choisie : l'écran défile jusqu'au message qui précède sa fiche (laissé sous le bouton « Retour », qui flotte en haut).
+        // L'entrée choisie : l'écran défile jusqu'au message qui précède sa fiche (laissé sous le bouton « Retour », qui flotte en haut).
         if (glossaryPicked) {
             const screen = toolEl('screen-tool-glossary');
             screen.scrollTop += toolEl('tool-glossary-msg').getBoundingClientRect().top - screen.getBoundingClientRect().top - 80;
@@ -85,7 +85,7 @@ function toolGlossarySuggestHide() {
     toolEl('screen-tool-glossary').classList.remove('is-lex-typing');
 }
 
-// Une ligne par entrée : le nom (en gras), sa définition tronquée dessous, le mot en hébreu à droite ; puis « Voir les N mots en fiches ».
+// Une ligne par entrée : le nom (en gras), sa définition tronquée dessous, le mot en hébreu à droite ; puis « Voir les N mots en fiches ».
 function toolGlossarySuggestRender() {
     const box = toolEl('tool-glossary-suggest');
     box.classList.remove('hidden');
@@ -101,7 +101,7 @@ function toolGlossarySuggestRender() {
     });
 }
 
-// Les filtres cachés (panneau « Affichage », js/app/dict-display.js) sont remis à zéro : un filtre qu'on ne voit plus ne doit pas continuer d'agir.
+// Les filtres cachés (panneau « Affichage », js/app/dict-display.js) sont remis à zéro : un filtre qu'on ne voit plus ne doit pas continuer d'agir.
 function glossaryDisplayFiltersOff() {
     glossaryCat = 'all';
     glossaryLetter = '';
@@ -150,7 +150,7 @@ function toolGlossaryOpenWord(id) {
     if (screen) screen.scrollTop = 0;
 }
 
-// Ouvre l'écran de l'app qui se rapporte au mot ; « Retour » ramène au glossaire. Pour « Commandements », un onglet précis peut être demandé.
+// Ouvre l'écran de l'app qui se rapporte au mot ; « Retour » ramène au glossaire. Pour « Commandements », un onglet précis peut être demandé.
 function toolGlossaryGo(go) {
     const target = GlossaryCore.parseGo(go);
     if (!target) return;
@@ -203,7 +203,7 @@ function glossaryCard(entry) {
 }
 
 function toolGlossaryRender() {
-    // Les catégories : « Tout » puis les dix, avec le nombre de mots de chacune, dans une liste déroulante (des puces prendraient six rangées).
+    // Les catégories : « Tout » puis les dix, avec le nombre de mots de chacune, dans une liste déroulante (des puces prendraient six rangées).
     const cats = toolEl('tool-glossary-cats');
     toolClear(cats);
     ['all'].concat(GlossaryCore.CATEGORIES).forEach(id => {

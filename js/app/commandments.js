@@ -3,7 +3,7 @@
 // =========================================================================
 // Quatre listes, dans l'ordre — les sept lois de Noé, les dix commandements, les trente-neuf travaux du Chabbat, les 613 commandements — avec des
 // boutons pour passer de l'une à l'autre. Chaque élément a son numéro, son nom, sa source et son explication ; chaque liste a un chapeau et des
-// « à savoir ». La structure est dans js/commandmentsCore.js, les textes dans ui/fr.json (`tools.cmd_*`). Les 613 (js/commandments613Data.js) ont
+// « à savoir ». La structure est dans js/commandmentsCore.js, les textes dans ui/fr.json (`tools.cmd_*`). Les 613 (js/commandments613Data.js) ont
 // deux sous-listes, positifs et négatifs, regroupées par thème, et une recherche. Tout passe par textContent, jamais par du HTML.
 
 let commandmentsSet = 'noah';
@@ -11,13 +11,13 @@ let commandments613Kind = 'all';
 let commandments613Query = '';
 // Le filtre par sanction des 613 : 'all', ou un regroupement de CommandmentsCore.SANCTION_FILTERS (peines de mort, karet, malkout…).
 let commandments613Sanction = 'all';
-// Le bouton « A / א » (comme sur la généalogie) : les noms hébreux en transcription (« A », par défaut) ou en lettres hébraïques (« א »).
+// Le bouton « A / א » (comme sur la généalogie) : les noms hébreux en transcription (« A », par défaut) ou en lettres hébraïques (« א »).
 let commandmentsLang = 'fr';
-try { if (localStorage.getItem('commandmentsLang') === 'he') commandmentsLang = 'he'; } catch (e) { /* stockage indisponible : « A » */ }
+try { if (localStorage.getItem('commandmentsLang') === 'he') commandmentsLang = 'he'; } catch (e) { /* stockage indisponible : « A » */ }
 
 function cmdText(key) { return t(key.indexOf('tools.') === 0 ? key : 'tools.' + key); }
 
-// Profil « Femme » : à la première ouverture de l'écran dans la séance, il s'ouvre sur l'onglet des mitsvot des femmes (un autre choix ensuite est respecté).
+// Profil « Femme » : à la première ouverture de l'écran dans la séance, il s'ouvre sur l'onglet des mitsvot des femmes (un autre choix ensuite est respecté).
 let commandmentsProfileApplied = false;
 
 function toolCommandmentsInit() {
@@ -68,7 +68,7 @@ function renderCommandments() {
     pick.onchange = () => toolCommandmentsPick(pick.value);
     tabs.appendChild(pick);
 
-    // Le bouton « A / א » : sans objet pour les 613, dont les énoncés sont en français.
+    // Le bouton « A / א » : sans objet pour les 613, dont les énoncés sont en français.
     toolEl('tool-commandments-lang').parentNode.classList.toggle('hidden', set.kind === 'list613');
     toolEl('tool-commandments-lang-fr').setAttribute('aria-pressed', commandmentsLang === 'fr' ? 'true' : 'false');
     toolEl('tool-commandments-lang-he').setAttribute('aria-pressed', commandmentsLang === 'he' ? 'true' : 'false');
@@ -162,7 +162,7 @@ function renderCommandments() {
     for (let i = 1; ; i++) {
         const key = 'cmd_' + set.id + '_know_' + i;
         const text = cmdText(key);
-        if (!text || text === 'tools.' + key) break; // la clé n'existe pas : plus de « à savoir »
+        if (!text || text === 'tools.' + key) break; // la clé n'existe pas : plus de « à savoir »
         const li = document.createElement('li');
         li.textContent = text;
         kl.appendChild(li);
@@ -247,7 +247,7 @@ function render613(body, set) {
     search.setAttribute('aria-label', cmdText('cmd_mitzvot_search_label'));
     search.oninput = () => { commandments613Query = search.value; update613(); };
 
-    // Le filtre par sanction : une liste déroulante, avec « toutes » en tête.
+    // Le filtre par sanction : une liste déroulante, avec « toutes » en tête.
     const sanction = document.createElement('select');
     sanction.id = 'tool-commandments-sanction';
     sanction.className = 'tool-input';
@@ -288,7 +288,7 @@ function update613() {
         : found.length === 1 ? t('tools.cmd_mitzvot_count_one', { total: total })
             : t('tools.cmd_mitzvot_count', { shown: found.length, total: total });
 
-    // Le menu : un seul choix de liste → les thèmes ; « tous » → les thèmes des positifs puis ceux des négatifs, sous deux intitulés.
+    // Le menu : un seul choix de liste → les thèmes ; « tous » → les thèmes des positifs puis ceux des négatifs, sous deux intitulés.
     // Avec une recherche, seuls les thèmes où il reste des commandements (les autres ne sont pas affichés, on ne pourrait pas y aller).
     const theme = toolEl('tool-commandments-theme');
     toolClear(theme);
@@ -357,7 +357,7 @@ function update613() {
     });
 }
 
-// Le détail d'un commandement des 613, replié sous son titre : « En bref » (ce que demande la mitsva), « Aujourd'hui » (ce qu'il en est de nos jours)
+// Le détail d'un commandement des 613, replié sous son titre : « En bref » (ce que demande la mitsva), « Aujourd'hui » (ce qu'il en est de nos jours)
 // et ses sources talmudiques.
 function detailBlock(detail) {
     const box = document.createElement('div');
@@ -412,7 +412,7 @@ function sefariaLink(source) {
     return link;
 }
 
-// La référence d'un commandement (« Exode 22:17 ») : chaque morceau est un lien vers le verset dans le Tanakh, qui s'ouvre au chapitre, au verset marqué.
+// La référence d'un commandement (« Exode 22:17 ») : chaque morceau est un lien vers le verset dans le Tanakh, qui s'ouvre au chapitre, au verset marqué.
 function appendVerseLinks(parent, ref) {
     CommandmentsCore.parseVerseRef(ref).forEach((seg, i) => {
         if (i) parent.appendChild(document.createTextNode(' ; '));
@@ -424,7 +424,7 @@ function appendVerseLinks(parent, ref) {
     });
 }
 
-// Une source talmudique : l'amoud dans le Talmud (« Chabbat 21a ») ou le chapitre et la michna dans la Michna (« Michna Péa 7:2 »).
+// Une source talmudique : l'amoud dans le Talmud (« Chabbat 21a ») ou le chapitre et la michna dans la Michna (« Michna Péa 7:2 »).
 function openSource(source) {
     if (source.type === 'b' && typeof talmudOpenAt === 'function') {
         openTool('talmud', CMD_SCREEN);
@@ -465,7 +465,7 @@ function makeExpandable(li, title, detailEl) {
     li.appendChild(detailEl);
 }
 
-// La ligne « Sanction : lapidation · karet » d'un commandement des 613.
+// La ligne « Sanction : lapidation · karet » d'un commandement des 613.
 function sanctionLine(sanction) {
     const p = document.createElement('p');
     p.className = 'cmd-ref cmd-sanction';
@@ -473,7 +473,7 @@ function sanctionLine(sanction) {
     const label = document.createElement('span');
     label.textContent = cmdText('cmd_sanction_label') + ' : ';
     p.append(label, document.createTextNode(sanction.codes.map(code => cmdText('cmd_sanction_' + code)).join(' · ')));
-    // `sanction.uncertain` (classement moins sûr, un « ? » dans les données) est une note pour le développeur : jamais affichée.
+    // `sanction.uncertain` (classement moins sûr, un « ? » dans les données) est une note pour le développeur : jamais affichée.
     return p;
 }
 
@@ -549,7 +549,7 @@ function commandmentItem(setId, itemId, hebrew, showRef = true) {
     name.textContent = cmdText(key('name'));
     li.appendChild(name);
 
-    // Sous le nom : sa transcription (travaux du Chabbat) ou, avec « א », le nom en lettres hébraïques.
+    // Sous le nom : sa transcription (travaux du Chabbat) ou, avec « א », le nom en lettres hébraïques.
     if (hebrew) {
         li.appendChild(cmdHebrew(Object.assign(document.createElement('span'), { className: 'cmd-heb' }), cmdText(key('he'))));
         // Le passage complet en hébreu, en petits caractères, quand il existe (les douze Psoukim).
@@ -677,7 +677,7 @@ function niddaPlace() {
 function niddaZmanimOpts() {
     try { return typeof zmStoredOpts === 'function' ? zmStoredOpts() : {}; } catch (e) { return {}; }
 }
-// « la nuit du 21 au 22 novembre » : le soir `evening` (date civile) et le matin qui suit.
+// « la nuit du 21 au 22 novembre » : le soir `evening` (date civile) et le matin qui suit.
 function niddaNightLabel(evening) {
     return t('nidda.when_night', { from: niddaFr(evening), to: niddaFr(NiddaCore.addDays(evening, 1)) });
 }
@@ -766,7 +766,7 @@ function niddaCalculator() {
     const hefsek = field(t('nidda.hefsek'), 'date', data.hefsek);
     box.appendChild(fields);
 
-    // Le début saisi : { date, ona, civil?, time? }. Avec une heure et un lieu (Zmanim), l'ona et la date viennent du soleil ; sinon, du choix « le jour / la nuit ».
+    // Le début saisi : { date, ona, civil?, time? }. Avec une heure et un lieu (Zmanim), l'ona et la date viennent du soleil ; sinon, du choix « le jour / la nuit ».
     let timeResult = null;
     const entry = () => {
         const d = onset.value;
@@ -855,7 +855,7 @@ function niddaCalculator() {
     const calBlock = document.createElement('div');
     calBlock.className = 'nidda-cal-wrap';
     let calMonth = null;     // { y, m } du mois montré ; null : le mois du début de flux
-    // Chaque repère a un symbole écrit dans la case : il s'imprime même sans les fonds de couleur (option « Imprimer l'arrière-plan » décochée).
+    // Chaque repère a un symbole écrit dans la case : il s'imprime même sans les fonds de couleur (option « Imprimer l'arrière-plan » décochée).
     const CAL_GLYPH = { nidda: '■', clean: '□', earliest: '▸', hefsek: 'H', tevila: '💧', beinonit: '30', hodesh: 'M', haflagah: 'F' };
     const CAL_KINDS = ['nidda', 'earliest', 'hefsek', 'clean', 'tevila', 'beinonit', 'hodesh', 'haflagah'];
     function paintCalendar(result, vestotResult, startIso) {

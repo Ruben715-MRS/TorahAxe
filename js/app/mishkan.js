@@ -113,7 +113,7 @@ function mknFillSheet(box, entry, sizeId) {
     mknPara(box, t('tools.mkn_source', { src: entry.ref }), 'tool-small hcal-source');
 }
 
-// « (≈ 48 × 24 m) » : la mesure du texte en mètres, selon l'avis choisi sur la longueur de la coudée.
+// « (≈ 48 × 24 m) » : la mesure du texte en mètres, selon l'avis choisi sur la longueur de la coudée.
 function mknMetresText(sizeId) {
     const sizes = sizeId && MishkanCore.SIZES[sizeId];
     if (!sizes) return '';
@@ -142,7 +142,7 @@ function mknOpinionControl(parent, onChange) {
 }
 
 // =========================================================================
-// Onglet « Plan »
+// Onglet « Plan »
 // =========================================================================
 function mknPlanTab(body) {
     const panel = mknEl('section', 'tool-panel');
@@ -468,7 +468,7 @@ function mknFillCampSheet(box, id) {
 }
 
 // =========================================================================
-// Onglet « Ustensiles »
+// Onglet « Ustensiles »
 // =========================================================================
 // Les petits dessins : une vue de face, en 100 × 80, dans les couleurs de la matière (or, cuivre, bois).
 const MKN_ICONS = {
@@ -572,7 +572,7 @@ function mknUtensilsTab(body) {
 }
 
 // =========================================================================
-// Onglet « Structure »
+// Onglet « Structure »
 // =========================================================================
 function mknStructureTab(body) {
     const M = MishkanCore;
@@ -653,7 +653,7 @@ function mknLayersSvg() {
 }
 
 // =========================================================================
-// Onglet « Cohen »
+// Onglet « Cohen »
 // =========================================================================
 function mknCohenTab(body) {
     const M = MishkanCore;
@@ -809,7 +809,7 @@ const MKN_ZOOMS = {
         });
         return svg;
     },
-    // La tunique « à mailles » : un tissage en alvéoles.
+    // La tunique « à mailles » : un tissage en alvéoles.
     ketonet() {
         const svg = mknRoot('0 0 220 80', t('tools.mkn_zoom_ketonet_title'));
         svg.classList.add('is-zoom');
@@ -912,7 +912,7 @@ function mknFigureSvg() {
 }
 
 // =========================================================================
-// Onglet « Kétoret » (l'encens) : données et calculs dans js/ketoretCore.js
+// Onglet « Kétoret » (l'encens) : données et calculs dans js/ketoretCore.js
 // =========================================================================
 function mknKetoretTab(body) {
     const K = KetoretCore;
@@ -1020,7 +1020,7 @@ function mknKetoretToday(K) {
 }
 
 // =========================================================================
-// Onglet « Mikdash »
+// Onglet « Mikdash »
 // =========================================================================
 function mknMikdashTab(body) {
     const M = MishkanCore;
@@ -1055,7 +1055,7 @@ function mknMikdashTab(body) {
     body.appendChild(list);
     body.appendChild(mknHolinessPanel());
     const quote = mknEl('section', 'tool-panel');
-    const q = mknEl('blockquote', 'mkn-quote', '« ' + M.TEMPLE_QUOTE.text + ' »');
+    const q = mknEl('blockquote', 'mkn-quote', '« ' + M.TEMPLE_QUOTE.text + ' »');
     quote.appendChild(q);
     mknPara(quote, t('tools.mkn_source', { src: M.TEMPLE_QUOTE.ref }), 'tool-small hcal-source');
     body.appendChild(quote);
@@ -1068,11 +1068,11 @@ function mknMikdashTab(body) {
     body.appendChild(cal);
 }
 
-// Les liens vers les cartes voisines : on y va depuis ici, « Retour » ramène ici.
+// Les liens vers les cartes voisines : on y va depuis ici, « Retour » ramène ici.
 function mknOpen(toolId) { openTool(toolId, 'screen-tool-mishkan'); }
 
 
-// Le plan du Temple vu du dessus (est à droite), refait d'après le tableau « Degrés de sainteté » du livre. Chaque zone est un degré de la liste ;
+// Le plan du Temple vu du dessus (est à droite), refait d'après le tableau « Degrés de sainteté » du livre. Chaque zone est un degré de la liste ;
 // le numéro dans le médaillon est celui de la liste (les degrés 1 à 3 entourent le Temple et n'ont pas de zone).
 function mknTemplePlanSvg(pick) {
     const M = MishkanCore, P = M.TEMPLE_PLAN;

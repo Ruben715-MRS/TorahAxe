@@ -2,8 +2,8 @@
 // === TORAHAXE — PHONÉTIQUE FRANÇAISE DE L'HÉBREU VOCALISÉ (cœur, sans DOM) ===
 // =========================================================================
 // Transforme un texte hébreu avec voyelles en lettres latines lisibles par un francophone (prononciation séfarade) :
-// « בָּרוּךְ אַתָּה יְהוָה » → « Baroukh ata Adonaï ». Pour aider celles et ceux qui ne savent pas encore lire l'hébreu ; le texte hébreu reste la référence.
-// Règles : ou = ז/וּ, kh = כ, 'h = ח, ch = שׁ, ts = צ ; le Nom divin se lit « Adonaï » ; chéva : sonore (é) en début de mot ou après une voyelle longue, muet sinon ;
+// « בָּרוּךְ אַתָּה יְהוָה » → « Baroukh ata Adonaï ». Pour aider celles et ceux qui ne savent pas encore lire l'hébreu ; le texte hébreu reste la référence.
+// Règles : ou = ז/וּ, kh = כ, 'h = ח, ch = שׁ, ts = צ ; le Nom divin se lit « Adonaï » ; chéva : sonore (é) en début de mot ou après une voyelle longue, muet sinon ;
 // le daguech fort double la lettre (nissim) ; le youd après 'hiriq, tséré ou ségol ne se prononce pas. Testé dans tests/translitCore.test.js.
 
 (function (root, factory) {
@@ -47,7 +47,7 @@
     function word(w) {
         var ls = letters(w);
         if (!ls.length) return w;
-        // Qamats katan (« kol », « kodech ») : lu « o ».
+        // Qamats katan (« kol », « kodech ») : lu « o ».
         if (ls.length === 2 && ls[0].c === 'כ' && ls[0].v === QAMATS && ls[1].c === 'ל') ls[0].v = 'ֹ';
         if (ls[0].c === 'ק' && ls[0].v === QAMATS && ls[1] && ls[1].c === 'ד' && ls[1].shva) ls[0].v = 'ֹ';
         var tail = '', prefix = false;
@@ -65,12 +65,12 @@
             // Voyelles écrites avec une lettre : chouroum, holam male.
             if (c === 'ו' && plain && l.dagesh && (!prev || (!prev.v && !prev.shva))) { out += 'ou'; open = true; prevLong = true; continue; }
             if (c === 'ו' && l.v === HOLAM && prev && !prev.v && !prev.shva && !l.dagesh) { out += 'o'; open = true; prevLong = true; continue; }
-            // Youd muet après 'hiriq, tséré, ségol ; « aï » après patah / qamats ; « av » pour ָיו.
+            // Youd muet après 'hiriq, tséré, ségol ; « aï » après patah / qamats ; « av » pour ָיו.
             if (c === 'י' && plain && !l.dagesh && prev) {
                 if (prev.v === HIRIQ || prev.v === 'ֵ' || prev.v === 'ֶ') { prevLong = true; continue; }
-                if (prev.c === 'י') continue;      // « héyanou » : le second youd (doublon d'orthographe) ne se lit pas
+                if (prev.c === 'י') continue;      // « héyanou » : le second youd (doublon d'orthographe) ne se lit pas
                 if (prev.v === 'ַ' || prev.v === QAMATS) {
-                    if (next && next.c === 'ו' && plain && !next.v && !next.shva && i + 1 === n - 1) continue;      // ָיו = « av »
+                    if (next && next.c === 'ו' && plain && !next.v && !next.shva && i + 1 === n - 1) continue;      // ָיו = « av »
                     out += 'ï'; open = true; continue;
                 }
             }
@@ -81,8 +81,8 @@
             var vowel = l.v ? VOWELS[l.v] : '';
             var dag = l.dagesh && !(c === 'ו' && !l.v);
             var shvaVocal = l.shva && !last && (i === 0 || prevLong || hadSilentShva || dag || c === 'י');
-            if (cons === 's' && open && (l.v || shvaVocal)) cons = 'ss';        // entre deux voyelles, « s » seul se lirait « z »
-            if (cons === 'g' && (vowel === 'i' || vowel === 'é' || shvaVocal)) cons = 'gu';     // « gi » se lirait « ji »
+            if (cons === 's' && open && (l.v || shvaVocal)) cons = 'ss';        // entre deux voyelles, « s » seul se lirait « z »
+            if (cons === 'g' && (vowel === 'i' || vowel === 'é' || shvaVocal)) cons = 'gu';     // « gi » se lirait « ji »
             var furtive = last && l.v === 'ַ' && (c === 'ח' || c === 'ע' || c === 'ה') && cons !== '';
             if (furtive) { out += vowel + cons; open = false; prevLong = false; continue; }
             out += cons;

@@ -3,18 +3,18 @@
 // =========================================================================
 // Tous les textes intégraux de l'application, rangés par rayon (js/sefarimCore.js : SHELVES) : le Tanakh, la Michna et le Talmud (ils ont leur propre écran),
 // puis les livres d'étude en hébreu (Tanya, Michné Torah, 'Hovot Halevavot…), importés de Sefaria par scripts/build_sefarim.js (licences vérifiées,
-// crédit affiché sous chaque livre). Règles : js/sefarimCore.js (testé). Les plans d'étude (« étudier ce livre en un an ») : js/app/plans.js.
+// crédit affiché sous chaque livre). Règles : js/sefarimCore.js (testé). Les plans d'étude (« étudier ce livre en un an ») : js/app/plans.js.
 // Vues : l'étagère (recherche, rayons, mes plans), un livre (son sommaire), la lecture (un chapitre, ou une part : leçon du jour, part d'un plan).
 // Tout passe par textContent, jamais par du HTML.
 
 let sefIndex = null;
 let sefIndexPromise = null;
-const sefFiles = {};   // « tanya/p4 » → promesse du fichier
+const sefFiles = {};   // « tanya/p4 » → promesse du fichier
 // view : 'shelf' | 'book' | 'read' ; read : { part, chapter } (un chapitre) ou { from, to, title, planId } (une part, en rangs depuis le début du livre).
 // shelf : le rayon affiché ('all', un rayon de SefarimCore.SHELVES, ou 'plans') ; query : la recherche ; shelfTop : où l'on était sur l'étagère.
 const sefState = { view: 'shelf', book: null, read: null, open: {}, token: 0, shelf: 'all', query: '', shelfTop: 0 };
 
-// Les couleurs des couvertures (le dos du livre sur l'étagère) ; « @… » : les textes qui ont leur propre écran.
+// Les couleurs des couvertures (le dos du livre sur l'étagère) ; « @… » : les textes qui ont leur propre écran.
 const SEF_COLORS = { tanya: '#2f6b4f', rambam: '#7a4a1e', hovot: '#3f3f8f', messilat: '#6b3a6b', 'chaare-techouva': '#2d5a7b', orhot: '#5a6b2f',
     hinoukh: '#8a3b2e', kitsour: '#35505f', kouzari: '#6b5a2f', nefesh: '#4b3a6b', tomer: '#2f6b6b', 'chemona-perakim': '#5f4b35', 'iggeret-haramban': '#4f5f2f', moharan: '#7a3550', zohar: '#3a2f6b',
     '@tanakh': '#5a3590', '@michna': '#9b2c48', '@talmud': '#7d2038', '@avot': '#5f6b2f' };
@@ -89,7 +89,7 @@ function sefOpenShelf(shelf, back) {
     sefState.pending = true;
     openTool('sefarim', back || 'screen-main');
 }
-// Ouvre un chapitre d'un livre (« Reprendre »).
+// Ouvre un chapitre d'un livre (« Reprendre »).
 function sefOpenChapter(bookId, part, chapter, back) {
     sefState.view = 'read';
     sefState.book = bookId;
@@ -97,7 +97,7 @@ function sefOpenChapter(bookId, part, chapter, back) {
     sefState.pending = true;
     openTool('sefarim', back || 'screen-main');
 }
-// Ouvre la leçon de Tanya du jour (carte « Tanya du jour » de l'onglet Étude). Le retour mène au sommaire du Tanya.
+// Ouvre la leçon de Tanya du jour (carte « Tanya du jour » de l'onglet Étude). Le retour mène au sommaire du Tanya.
 function sefOpenTanya(back) {
     sefState.view = 'book';
     sefState.book = 'tanya';
@@ -143,7 +143,7 @@ function sefGo(view, patch) {
     else sefTop();
 }
 
-// Le bouton « Retour » de l'écran : remonte d'une vue (lecture → livre → étagère), puis quitte.
+// Le bouton « Retour » de l'écran : remonte d'une vue (lecture → livre → étagère), puis quitte.
 function sefBack() {
     if (sefState.view === 'plan') { plansSetupBack(); return; }
     if (sefState.view === 'read' && sefState.read && sefState.read.planId) { sefGo('shelf'); return; }
@@ -249,7 +249,7 @@ function sefDrawShelfList(list) {
     // Pendant une recherche, on cherche dans toute la bibliothèque.
     const current = query ? 'all' : sefState.shelf;
 
-    // Les rayons, en pastilles : « Tout », chaque rayon, « Mes plans ».
+    // Les rayons, en pastilles : « Tout », chaque rayon, « Mes plans ».
     const chips = sefEl('div', 'sef-chips');
     chips.setAttribute('role', 'group');
     chips.setAttribute('aria-label', t('sefarim.shelves_aria'));
@@ -272,10 +272,10 @@ function sefDrawShelfList(list) {
     const active = chips.querySelector('.is-on');
     if (active && active !== chips.firstChild) requestAnimationFrame(() => { chips.scrollLeft = Math.max(0, active.offsetLeft - chips.offsetLeft - 16); });
 
-    // Le prochain siyoum du monde (Rambam, Téhilim, Daf Yomi…) : un bandeau qui ouvre « Ma progression ».
+    // Le prochain siyoum du monde (Rambam, Téhilim, Daf Yomi…) : un bandeau qui ouvre « Ma progression ».
     if (!query && current === 'all' && typeof homeSiyoumBanner === 'function') homeSiyoumBanner(list, 'screen-tool-sefarim');
 
-    // Mes plans d'étude, en tête (ou seuls, avec le rayon « Mes plans »).
+    // Mes plans d'étude, en tête (ou seuls, avec le rayon « Mes plans »).
     if (!query && (current === 'all' || current === 'plans') && typeof plansDrawList === 'function') plansDrawList(list);
     if (current === 'plans') {
         if (!hasPlans) list.appendChild(sefEl('p', 'tool-small', t('sefarim.plans_none')));
@@ -432,7 +432,7 @@ function sefDrawRead(book) {
     const body = toolEl('sef-body');
     const r = sefState.read;
     if (!r) { sefGo('book'); return; }
-    // Un chapitre gardé (« Reprendre ») qui n'existe plus dans le livre : son sommaire.
+    // Un chapitre gardé (« Reprendre ») qui n'existe plus dans le livre : son sommaire.
     if (r.from === undefined && !(book.parts[r.part] && r.chapter >= 0 && r.chapter < book.parts[r.part].chapters.length)) { sefGo('book', { read: null }); return; }
     // Les morceaux à lire : un chapitre, ou les chapitres d'une part.
     const slices = r.from !== undefined
@@ -477,13 +477,13 @@ function sefDrawRead(book) {
     });
 }
 
-// « Reprendre » (onglet Étude) : le chapitre qu'on vient d'ouvrir, et où il se trouve dans le livre.
+// « Reprendre » (onglet Étude) : le chapitre qu'on vient d'ouvrir, et où il se trouve dans le livre.
 function sefMarkStudy(book, first) {
     if (!first || typeof homeStudyMark !== 'function') return;
     const part = book.parts[first.part];
     const label = sefChapterLabel(part, first.chapter);
     // Le nom de la partie, s'il aide : plusieurs parties à chapitres (Tanya, Michné Torah…), ou une partie sans chapitres (une introduction).
-    // « Messilat Yecharim · chapitre 4 », pas « … · Chapitres, chapitre 4 ».
+    // « Messilat Yecharim · chapitre 4 », pas « … · Chapitres, chapitre 4 ».
     const withName = book.parts.length > 1 && (!part.unit || book.parts.filter(p => p.unit).length > 1);
     const place = [withName ? part.fr : '', label].filter(Boolean).join(', ');
     const total = SefarimCore.total(book);
@@ -508,14 +508,14 @@ function sefReadHeader(body, book, r, slices) {
     body.appendChild(size);
 }
 
-// « Porte 4 · chapitre 3, § 5 » : un endroit du livre, en clair.
+// « Porte 4 · chapitre 3, § 5 » : un endroit du livre, en clair.
 function sefWhere(book, pi, c, para) {
     const part = book.parts[pi];
     const label = sefChapterLabel(part, c);
     return (book.parts.length > 1 ? part.fr + ' · ' : '') + (label ? label + ', ' : '') + '§ ' + (para + 1);
 }
 
-// « Likoutei Amarim · chapitre 4, § 1 à 6 », ou « … chapitre 4, § 5 → chapitre 5, § 2 » : les rangs [from, to[ en clair.
+// « Likoutei Amarim · chapitre 4, § 1 à 6 », ou « … chapitre 4, § 5 → chapitre 5, § 2 » : les rangs [from, to[ en clair.
 function sefRange(book, from, to) {
     const a = SefarimCore.posOf(book, from);
     const z = SefarimCore.posOf(book, Math.max(from, to - 1));

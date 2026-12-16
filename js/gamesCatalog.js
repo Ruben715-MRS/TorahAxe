@@ -2,14 +2,14 @@
 // === TORAHAXE — CATALOGUE DES JEUX : LA LISTE UNIQUE (pur, sans DOM, testé) ===
 // =========================================================================
 // Un jeu = une ligne de GAMES. Le catalogue nourrit :
-//  - l'accueil (onglet « Jouer ») : js/app/home.js en tire les entrées (mot hébreu, nom, description, mots de recherche) et les sections ;
+//  - l'accueil (onglet « Jouer ») : js/app/home.js en tire les entrées (mot hébreu, nom, description, mots de recherche) et les sections ;
 //  - la progression : js/progressCore.js en tire le domaine de chaque jeu (hébreu, Tanakh, sages…), donc les points d'expérience, les niveaux et les badges ;
 //  - l'écran (facultatif) : le champ `screen` décrit l'écran du jeu, que js/app/game-screen.js construit au démarrage (plus de HTML à écrire à la main).
 // Pour ajouter un jeu : une ligne ici, son exemple dans EXAMPLES (plus bas), ses chaînes dans ui/fr.json (clé = l'identifiant du jeu), sa fonction d'ouverture (`open`) et son écran. tests/gamesCatalog.test.js
 // vérifie que tout est branché (fonction d'ouverture, écran, domaine, section).
 //
 // Champs : id (celui du préfixe des écrans et des clés de traduction, et celui du registre de progression) ; open (nom de la fonction d'ouverture : open(depuis, ...args)) ;
-// args (arguments de plus) ; domain (voir DOMAINS de js/progressCore.js) ; section (rayon de l'onglet « Jouer ») ; he, fr, desc, kw (l'entrée de l'accueil) ;
+// args (arguments de plus) ; domain (voir DOMAINS de js/progressCore.js) ; section (rayon de l'onglet « Jouer ») ; he, fr, desc, kw (l'entrée de l'accueil) ;
 // multi: true pour un jeu jouable à plusieurs, au tour par tour (le bouton est ajouté aux réglages, voir js/app/game-screen.js) ; home: false pour un jeu sans entrée propre (les frises sont lancées par thème) ; screen: le plan de l'écran (js/app/game-screen.js), absent pour un écran écrit à la main.
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -17,7 +17,7 @@
 }(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
 
-    // Les rayons de l'onglet « Jouer », dans l'ordre. Un rayon sans jeu n'est pas affiché.
+    // Les rayons de l'onglet « Jouer », dans l'ordre. Un rayon sans jeu n'est pas affiché.
     var SECTIONS = [
         { id: 'chemin', title: 'Le Chemin' },
         { id: 'daily', title: 'Chaque jour' },
@@ -58,7 +58,7 @@
         { id: 'frise', domain: 'histoire', home: false }
     ];
 
-    // L'exemple de chaque jeu : la petite vignette de sa carte dans l'onglet « Jouer » (dessinée par homeGameExample, js/app/home.js).
+    // L'exemple de chaque jeu : la petite vignette de sa carte dans l'onglet « Jouer » (dessinée par homeGameExample, js/app/home.js).
     // Des données seulement (le texte est inséré comme texte, jamais comme HTML). Types (kind) :
     //  choice   : une question (he : mot hébreu en grand, ou q : texte) et des choix (chips), dont la bonne réponse (ok : rang, -1 = aucune) ;
     //             heChips : les choix sont en hébreu ; timer : le chrono, en secondes ;
@@ -67,7 +67,7 @@
     //  stack    : des cartes de révision empilées (he : le mot du dessus), q dessous ;
     //  bars     : un petit histogramme de progression, q dessous ;
     //  slots    : des cases vides au-dessus de mots hébreux mélangés (chips) ;
-    //  order    : une liste à compléter (items, puis « ? ») ;
+    //  order    : une liste à compléter (items, puis « ? ») ;
     //  map      : un repère sur une carte, q dessous ;
     //  wheel    : une roue de mois, q dessous ;
     //  timeline : des années sur une frise (years) ;
@@ -82,13 +82,13 @@
         gimgame: { kind: 'equation', he: 'שָׁלוֹם', value: '376', q: '300 + 30 + 6 + 40' },
         rootgame: { kind: 'choice', he: 'מ־ל־ך', chips: ['מֶלֶךְ', 'מַלְכָּה', 'מַלְכוּת'], ok: -1, heChips: true },
         pquiz: { kind: 'choice', q: 'Classé, chrono ou entraînement', chips: ['100', '200', '300'], ok: -1 },
-        parashagame: { kind: 'choice', q: '« Tu feras un candélabre d’or pur »', chips: ['Terouma', 'Tetsavé'], ok: 0 },
-        nakhgame: { kind: 'choice', q: '« L’Éternel est mon berger »', chips: ['Psaumes', 'Job', 'Isaïe'], ok: 0 },
+        parashagame: { kind: 'choice', q: '« Tu feras un candélabre d’or pur »', chips: ['Terouma', 'Tetsavé'], ok: 0 },
+        nakhgame: { kind: 'choice', q: '« L’Éternel est mon berger »', chips: ['Psaumes', 'Job', 'Isaïe'], ok: 0 },
         scrgame: { kind: 'slots', chips: ['אֱלֹהִים', 'בְּרֵאשִׁית', 'בָּרָא'] },
         mitsvagame: { kind: 'choice', q: 'Fixer la mézouza', chips: ['Vaet’hanan', 'Ékev'], ok: 0, timer: 12 },
         mapgame: { kind: 'map', q: 'Où est Hébron ?' },
         ordergame: { kind: 'order', items: ['Béréchit', 'Chemot'] },
-        whogame: { kind: 'choice', q: '« J’ai construit l’arche… »', chips: ['Noa’h', 'Moché'], ok: 0 },
+        whogame: { kind: 'choice', q: '« J’ai construit l’arche… »', chips: ['Noa’h', 'Moché'], ok: 0 },
         authgame: { kind: 'choice', q: 'Michné Torah', chips: ['Rambam', 'Rachi'], ok: 0 },
         metgame: { kind: 'choice', q: 'Le métier de Hillel ?', chips: ['Journalier', 'Berger', 'Médecin'], ok: 0 },
         trgame: { kind: 'choice', q: 'Le maître de Hillel ?', chips: ['Chemaya et Avtalyon'], ok: 0 },
@@ -99,13 +99,13 @@
     GAMES.forEach(function (g) { if (EXAMPLES[g.id]) g.ex = EXAMPLES[g.id]; });
 
     // Les problèmes d'un exemple (liste vide : il est valide). Sert aux tests et aux exemples de js/app/home.js (frises, récits, progression, outils
-    // d'Étude et d'Explorer). « word » : un mot hébreu et sa légende ; « big » : un grand nombre et ses parts ; « chain » : des noms à la suite ;
-    // « art » : un dessin de HOME_ART (js/app/home.js) et sa légende.
+    // d'Étude et d'Explorer). « word » : un mot hébreu et sa légende ; « big » : un grand nombre et ses parts ; « chain » : des noms à la suite ;
+    // « art » : un dessin de HOME_ART (js/app/home.js) et sa légende.
     var EXAMPLE_KINDS = ['choice', 'equation', 'dots', 'stack', 'bars', 'slots', 'order', 'map', 'wheel', 'timeline', 'book', 'word', 'big', 'chain', 'art'];
     function exampleProblems(ex) {
         var out = [];
         if (!ex || typeof ex !== 'object') return ['pas d\'exemple'];
-        if (EXAMPLE_KINDS.indexOf(ex.kind) < 0) return ['type « ' + ex.kind + ' » inconnu'];
+        if (EXAMPLE_KINDS.indexOf(ex.kind) < 0) return ['type « ' + ex.kind + ' » inconnu'];
         var str = function (v) { return typeof v === 'string' && v.trim().length > 0; };
         var list = function (v, min) { return Array.isArray(v) && v.length >= min && v.every(str); };
         if (ex.kind === 'choice') {

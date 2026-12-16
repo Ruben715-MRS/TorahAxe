@@ -134,7 +134,7 @@ function profileRender(body) {
     body.appendChild(jer);
 }
 
-// La fiche d'accueil : au premier lancement seulement (« Plus tard » compte aussi : on ne la repose pas).
+// La fiche d'accueil : au premier lancement seulement (« Plus tard » compte aussi : on ne la repose pas).
 function profileWelcomeShow() {
     if (document.getElementById('first-profile')) return;
     // Présélections : Homme, rite séfarade, et le domicile d'après le lieu ou le fuseau (profileDomicileGuess) ; la personne peut tout changer.
@@ -217,7 +217,7 @@ function profileDomicileAskShow() {
     actions.append(ok, later);
     card.append(d, actions);
     overlay.appendChild(card);
-    document.body.appendChild(overlay);   // pas de focus automatique : sinon le bouton « Confirmer » s'entoure d'un cadre bleu
+    document.body.appendChild(overlay);   // pas de focus automatique : sinon le bouton « Confirmer » s'entoure d'un cadre bleu
 }
 
 function profileWelcomeMaybeShow() {

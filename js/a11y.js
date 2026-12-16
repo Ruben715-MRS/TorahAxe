@@ -103,7 +103,7 @@
         return null;
     }
 
-    // Quelle modale est « au-dessus » ? La plus haute par z-index, et à
+    // Quelle modale est « au-dessus » ? La plus haute par z-index, et à
     // z-index égal la dernière dans le document. La confirmation (z-index 105)
     // s'ouvre souvent par-dessus une autre modale (100) qui la précède ou la
     // suit dans le DOM : l'ordre du document seul ne suffit donc pas.
@@ -197,7 +197,7 @@
     // Nouvelle question : le focus va à la carte-question de l'écran (balisée
     // `data-focus-target` dans index.html), faute de quoi il retombait sur
     // <body> avec les options reconstruites, et Tab repartait du bouton
-    // « Quitter » à chaque question. Posé sur la carte plutôt que sur la
+    // « Quitter » à chaque question. Posé sur la carte plutôt que sur la
     // première option, pour qu'une touche Entrée enfoncée trop longtemps ne
     // réponde pas toute seule à la question suivante.
     function focusQuestion(screenId) {
@@ -337,7 +337,7 @@
 
     var started = false;
     // Annonce un texte aux lecteurs d'écran, sans rien montrer : une zone `role="status"` unique, créée à
-    // la demande. Le texte est vidé puis reposé : sans cela, la même phrase répétée (deux « Correct. »
+    // la demande. Le texte est vidé puis reposé : sans cela, la même phrase répétée (deux « Correct. »
     // d'affilée) ne serait pas relue.
     var liveRegion = null;
     var liveTimer = null;

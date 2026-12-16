@@ -53,7 +53,7 @@
         return best;
     }
 
-    // Raccourcit `text` avec « … » pour qu'il tienne sur `maxWidth` pixels.
+    // Raccourcit `text` avec « … » pour qu'il tienne sur `maxWidth` pixels.
     function ellipsize(text, size, maxWidth, measure) {
         var s = String(text == null ? '' : text);
         if (measure(s, size) <= maxWidth) return s;
@@ -76,7 +76,7 @@
         return m ? m[1] : null;
     }
 
-    // Où va l'image (`dataUrl` : « data:image/png;base64,… »), par ordre de préférence :
+    // Où va l'image (`dataUrl` : « data:image/png;base64,… »), par ordre de préférence :
     //  1. l'application iOS (Capacitor) : écrite dans le cache (@capacitor/filesystem, sans `encoding` = base64) puis donnée à la feuille de partage d'iOS (@capacitor/share) ;
     //  2. un navigateur qui sait partager un fichier (téléphone) : sa feuille de partage ;
     //  3. sinon, un téléchargement.

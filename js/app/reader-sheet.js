@@ -1,12 +1,12 @@
 // =========================================================================
 // === LECTEURS (Tanakh, Michna, Talmud) : LES PANNEAUX DU BAS ===
 // =========================================================================
-// Les trois lecteurs partagent la même mise en page : un en-tête collé en haut (le passage lu, qui ouvre « Choisir le passage », et le bouton « Aa »,
-// qui ouvre « Affichage »), le texte, puis une barre flottante en bas (précédent, passage, défilement, suivant). Les réglages vivent dans des panneaux
+// Les trois lecteurs partagent la même mise en page : un en-tête collé en haut (le passage lu, qui ouvre « Choisir le passage », et le bouton « Aa »,
+// qui ouvre « Affichage »), le texte, puis une barre flottante en bas (précédent, passage, défilement, suivant). Les réglages vivent dans des panneaux
 // qui montent du bas de l'écran (index.html : `.reader-sheet`), et les commentaires d'un verset (ou d'une michna, d'un passage du Talmud) s'ouvrent
 // dans un panneau à onglets, un onglet par commentateur, sans quitter le texte des yeux.
 //
-// - Un panneau est un dialogue (role="dialog", aria-modal) : à l'ouverture, le focus entre dans le panneau ; Échap, le fond ou « Terminé » le
+// - Un panneau est un dialogue (role="dialog", aria-modal) : à l'ouverture, le focus entre dans le panneau ; Échap, le fond ou « Terminé » le
 //   ferment, et le focus revient au bouton qui l'avait ouvert. Tab reste dans le panneau tant qu'il est ouvert.
 // - Pendant qu'un panneau est ouvert, l'écran derrière ne défile plus au doigt (classe `reader-sheet-open`).
 // - Rien n'est inséré par innerHTML.
@@ -17,7 +17,7 @@ let readerKeyboardUsed = false;
 document.addEventListener('keydown', ev => { if (ev.key === 'Tab' || ev.key === 'Escape' || ev.key === 'Enter' || ev.key === ' ') readerKeyboardUsed = true; }, true);
 document.addEventListener('pointerdown', () => { readerKeyboardUsed = false; }, true);
 
-// Rend le focus à un bouton du lecteur (le titre, « Aa », la pastille d'un verset) sans contour après un toucher.
+// Rend le focus à un bouton du lecteur (le titre, « Aa », la pastille d'un verset) sans contour après un toucher.
 function readerRestoreFocus(el) {
     if (!el || !document.contains(el) || !el.focus) return;
     if (!readerKeyboardUsed) {
@@ -101,7 +101,7 @@ function readerSheetCloseAll(screenId) {
 
 // --- Le panneau des commentaires ------------------------------------------------------------------------------------------------------------
 // Le panneau `id` (index.html : `id`-title, -tabs, -body, -prev, -next) montre les commentaires d'un endroit du texte. `view` :
-//   title    : « Genèse 1, 3 · 4 commentateurs » ;
+//   title    : « Genèse 1, 3 · 4 commentateurs » ;
 //   comms    : les commentateurs de cet endroit [{ id, name, he, color }] ;
 //   current  : l'id de l'onglet ouvert ;
 //   onPick   : (id) => …, au toucher d'un onglet ;
@@ -188,8 +188,8 @@ function readerHeadSet(prefix, main, sub) {
     if (s) { s.textContent = sub || ''; s.hidden = !sub; }
 }
 
-// --- Le panneau « Affichage » ---------------------------------------------------------------------------------------------------------------
-// La ligne « Commentateurs » : sous le titre, les cochés (ceux qui s'affichent sous le texte), et une pastille de leur couleur chacun.
+// --- Le panneau « Affichage » ---------------------------------------------------------------------------------------------------------------
+// La ligne « Commentateurs » : sous le titre, les cochés (ceux qui s'affichent sous le texte), et une pastille de leur couleur chacun.
 function readerCommSummary(prefix, active) {
     const small = document.getElementById(prefix + '-comm-summary');
     const dots = document.getElementById(prefix + '-comm-dots');
@@ -203,7 +203,7 @@ function readerCommSummary(prefix, active) {
     });
 }
 
-// Le choix des voyelles montre ce qu'il fait : un mot avec ses voyelles (« בְּרֵאשִׁ֖ית · accents ») ou sans (« בראשית · sans »).
+// Le choix des voyelles montre ce qu'il fait : un mot avec ses voyelles (« בְּרֵאשִׁ֖ית · accents ») ou sans (« בראשית · sans »).
 // Renvoie une fonction qui fabrique le contenu du bouton (le bouton garde le libellé complet pour les lecteurs d'écran).
 function readerVowelSample(he, text) {
     return () => {

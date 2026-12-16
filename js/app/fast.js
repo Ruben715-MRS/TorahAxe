@@ -4,7 +4,7 @@
 // La veille et le jour d'un jeûne (Guédalia, 10 Tévet, Esther, 17 Tamouz, 9 Av), la carte de droite de l'accueil devient la carte du jeûne
 // (le 17 Tamouz, l'écran ajoute les cinq malheurs, la prière du jour et l'entrée dans les Trois Semaines) :
 // une jauge du début à la fin du jeûne. Elle ouvre l'écran du jeûne : la jauge, les horaires, pourquoi l'on jeûne,
-// et une barre fixe « Lois et coutumes » | « Minha du jour » (le Siddour adapte déjà Minha au jeûne : 'Anénou…).
+// et une barre fixe « Lois et coutumes » | « Minha du jour » (le Siddour adapte déjà Minha au jeûne : 'Anénou…).
 // La phase et les horaires viennent de js/fastCore.js.
 
 let fastReturn = 'screen-main';
@@ -39,14 +39,14 @@ function fastToday() {
 
 function fastTime(s, ms) { return ms === null || !s.tz ? '—' : ZmanimCore.formatTime(ms, s.tz, 'fr'); }
 
-// « 2 h 14 », « 45 min ».
+// « 2 h 14 », « 45 min ».
 function fastDuration(ms) {
     const m = Math.max(0, Math.ceil(ms / 60000));
     const h = Math.floor(m / 60);
     return h ? h + ' h ' + String(m % 60).padStart(2, '0') : m + ' min';
 }
 
-// Le petit titre de la carte : « Jeûne · demain », « Jeûne · ce soir » (9 Av), « Jeûne · fin 17:12 »…
+// Le petit titre de la carte : « Jeûne · demain », « Jeûne · ce soir » (9 Av), « Jeûne · fin 17:12 »…
 function fastLabel(s) {
     if (s.phase === 'eve') return t(s.eveStart ? 'fast.label_tonight' : 'fast.label_tomorrow');
     if (s.phase === 'before') return t('fast.label_today');
@@ -107,7 +107,7 @@ function fastBack() {
 
 let fastShown = null;   // le jeûne affiché, pour la barre du bas
 
-// Les lois et coutumes : la fiche de « Périodes et usages » du jeûne (le retour ramène ici).
+// Les lois et coutumes : la fiche de « Périodes et usages » du jeûne (le retour ramène ici).
 const FAST_PERIOD = { kippour: 'kippour', tichabav: 'tichabav' };
 function fastOpenLaws() {
     if (typeof openPeriod !== 'function') return;

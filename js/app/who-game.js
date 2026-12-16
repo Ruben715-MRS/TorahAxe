@@ -1,5 +1,5 @@
 // =========================================================================
-// === « QUI SUIS-JE ? » : LE JEU DES INDICES (onglet « Jouer ») ===
+// === « QUI SUIS-JE ? » : LE JEU DES INDICES (onglet « Jouer ») ===
 // =========================================================================
 // Les règles sont dans js/whoGameCore.js (pur, testé) : un personnage parle à la première personne, quatre noms sont proposés, 100 points, 20 points de moins par
 // indice de plus, UNE SEULE réponse (une erreur vaut 0 point et dévoile la réponse). Les personnages de la Bible viennent de js/whoData.js, les sages du dictionnaire araméen. Ici :

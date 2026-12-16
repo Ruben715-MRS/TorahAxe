@@ -1,10 +1,10 @@
 // =========================================================================
-// === ZMANIM : LES HORAIRES DU JOUR POUR N'IMPORTE QUEL LIEU (écran de l'Atelier, groupe « Bible et tradition ») ===
+// === ZMANIM : LES HORAIRES DU JOUR POUR N'IMPORTE QUEL LIEU (écran de l'Atelier, groupe « Bible et tradition ») ===
 // =========================================================================
 // Le lieu se choisit par une recherche (n'importe quelle localité de la Terre), par la position de l'appareil, par des coordonnées saisies,
 // ou parmi des favoris. Les horaires sont calculés SUR L'APPAREIL (js/zmanimCore.js, pur et testé) : hors-ligne, rien n'est envoyé. Seule la
-// recherche d'une localité interroge un service de géocodage (Open-Meteo) avec le nom tapé ; et « Utiliser ma position » envoie les coordonnées
-// ARRONDIES à ~1 km à un service de géocodage inverse (BigDataCloud) pour afficher le nom de la ville (sans réseau : « Ma position »).
+// recherche d'une localité interroge un service de géocodage (Open-Meteo) avec le nom tapé ; et « Utiliser ma position » envoie les coordonnées
+// ARRONDIES à ~1 km à un service de géocodage inverse (BigDataCloud) pour afficher le nom de la ville (sans réseau : « Ma position »).
 // Les horaires, eux, se calculent sans rien envoyer (voir js/location.js). Le lieu, les favoris et les opinions sont gardés dans localStorage.
 // Réutilise les fonctions de date de js/app/hebrew-calendar.js (hcalGregorianText, hcalHebrewText, hcalHebrewLetters). Tout ce qui vient de
 // la saisie ou du réseau passe par textContent, jamais par du HTML. Contenu halakhique écrit à la main : à relire par une personne compétente.
@@ -12,25 +12,25 @@
 const ZM_KEYS = { place: 'zmanimPlace', favs: 'zmanimFavs', opts: 'zmanimOpts', follow: 'zmanimFollow', autoPos: 'zmanimAutoPos', gps: 'zmanimPlaceGps' };
 const ZM_GEOCODER = 'https://geocoding-api.open-meteo.com/v1/search';
 const ZM_REVERSE = 'https://api.bigdatacloud.net/data/reverse-geocode-client';
-const ZM_SHOWN = 3;          // résultats de recherche montrés d'abord ; le reste derrière « Voir plus de résultats »
+const ZM_SHOWN = 3;          // résultats de recherche montrés d'abord ; le reste derrière « Voir plus de résultats »
 const ZM_DAY_MS = 86400000;
 
 let zmPlace = null;          // le lieu courant { name, lat, lon, elevation, tz }
 let zmFavs = [];             // les lieux favoris
 let zmOpts = {};             // les opinions choisies (clés de ZmanimCore.DEFAULTS)
 let zmDate = null;           // le jour affiché { year, month, day }
-let zmEditing = false;       // le volet « Lieu » est ouvert
-let zmFollowOffer = null;    // le nom du lieu tout juste trouvé par la position : le volet « Suivre mes déplacements » est ouvert
+let zmEditing = false;       // le volet « Lieu » est ouvert
+let zmFollowOffer = null;    // le nom du lieu tout juste trouvé par la position : le volet « Suivre mes déplacements » est ouvert
 let zmGpsBusy = false;       // la position de l'appareil est en cours de lecture
 let zmShowAll = false;       // vrai : tous les résultats de la recherche sont montrés
 let zmFound = null;          // résultats de la dernière recherche : [{ place, detail }], ou { error }, ou { loading }
 let zmTimer = null;
-let zmHe = false;            // vrai : les noms des horaires en hébreu (bouton « A / א »), et la mise en page inversée : le nom à droite, l'heure à gauche
+let zmHe = false;            // vrai : les noms des horaires en hébreu (bouton « A / א »), et la mise en page inversée : le nom à droite, l'heure à gauche
 try { zmHe = localStorage.getItem('zmanimHebrew') === '1'; } catch (e) { /* stockage indisponible : français */ }
 let zmParasha = null;        // { calendar, parashot } une fois chargés
 let zmParashaLoading = false;
 let zmRem = null;            // les réglages des rappels (voir js/zmanimReminderCore.js)
-let zmNotifOffer = false;    // vrai : la carte « Activer les notifications ? » est affichée (une seule fois, à la première ouverture avec un lieu)
+let zmNotifOffer = false;    // vrai : la carte « Activer les notifications ? » est affichée (une seule fois, à la première ouverture avec un lieu)
 
 // Les groupes d'horaires : [clé] pour une ligne simple, [clé Magen Avraham, clé Gra] pour une ligne à deux colonnes.
 const ZM_GROUPS = [
@@ -44,19 +44,19 @@ const ZM_LABEL = {
     minchaGedola: 'guedola', minchaKetana: 'ketana', plag: 'plag', plagMa: 'plag', shemaNight: 'shema_night', fastEnd: 'fast_end', shkia: 'shkia', tzeit: 'tzeit', rabbenuTam: 'tam', chatzotLayla: 'chatzot_layla'
 };
 // Les usages de chaque horaire : de quoi il marque le début (zm_ub_<id>) et la fin (zm_ue_<id>), d'après la fiche de calcul de Zmanim Diffusion.
-// Un horaire absent d'une liste n'a pas de ligne correspondante ; « tam » n'a qu'une remarque (zm_use_tam).
-// Les horaires dont le sous-titre ferait double emploi avec « Début de » / « Fin de » : on ne garde que ces lignes (la formule y est reprise).
+// Un horaire absent d'une liste n'a pas de ligne correspondante ; « tam » n'a qu'une remarque (zm_use_tam).
+// Les horaires dont le sous-titre ferait double emploi avec « Début de » / « Fin de » : on ne garde que ces lignes (la formule y est reprise).
 const ZM_NO_DESC = ['misheyakir', 'shema', 'tefila', 'guedola', 'ketana'];
 const ZM_USE_BEGIN = ['shema_night', 'alot', 'misheyakir', 'netz', 'guedola', 'ketana', 'plag', 'shkia', 'tzeit', 'chatzot_layla'];
 const ZM_USE_END = ['fast_end', 'alot', 'netz', 'shema', 'tefila', 'chatzot', 'shkia', 'tzeit', 'chatzot_layla'];
-// Les libellés en hébreu (bouton « A / א »). Les noms sont ceux de la tradition ; ils ne passent pas par i18n (l'hébreu n'est pas traduit).
+// Les libellés en hébreu (bouton « A / א »). Les noms sont ceux de la tradition ; ils ne passent pas par i18n (l'hébreu n'est pas traduit).
 const ZM_HE = {
     alot: 'עלות השחר', misheyakir: 'משיכיר (זמן טלית ותפילין)', netz: 'הנץ החמה', shema: 'סוף זמן קריאת שמע', tefila: 'סוף זמן תפילה', chatzot: 'חצות היום',
     shema_night: 'תחילת זמן קריאת שמע של ערבית', fast_end: 'סיום הצום', guedola: 'מנחה גדולה', ketana: 'מנחה קטנה', plag: 'פלג המנחה', shkia: 'שקיעת החמה', tzeit: 'צאת הכוכבים', tam: 'צאת רבנו תם', chatzot_layla: 'חצות הלילה',
     morning: 'בוקר', day: 'יום', night: 'ערב ולילה', gra: 'גר״א', ma: 'מג״א', hours: 'שעה זמנית', shabbat: 'שבת', candles: 'הדלקת נרות', havdalah: 'צאת השבת',
     daf: 'דף יומי', tehilim: 'תהילים', tachanun: 'אומרים תחנון', tachanun_morning: 'תחנון בבוקר', rosh_chodesh: 'ראש חודש', no_tachanun: 'אין אומרים תחנון', next: 'הזמן הבא', levana: 'ברכת הלבנה', today: 'היום'
 };
-// Le libellé d'un identifiant, en hébreu si le bouton « א » est actif, sinon la clé i18n `tools.zm_<fr>` (ou `fr` donné).
+// Le libellé d'un identifiant, en hébreu si le bouton « א » est actif, sinon la clé i18n `tools.zm_<fr>` (ou `fr` donné).
 function zmL(id, frKey, params) {
     if (zmHe && ZM_HE[id]) return ZM_HE[id];
     return t('tools.' + (frKey || 'zm_' + id), params);
@@ -109,7 +109,7 @@ function zmStoredOpts() {
 }
 
 // La fenêtre de Birkat haLévana du mois en cours (ou du suivant si elle est passée), en une ligne ; null s'il n'y en a pas
-// ou si elle ne s'ouvre pas dans les 14 jours. Pendant la fenêtre : « Jusqu'au soir du … » ; avant : « Demain soir » / « Dans N jours ».
+// ou si elle ne s'ouvre pas dans les 14 jours. Pendant la fenêtre : « Jusqu'au soir du … » ; avant : « Demain soir » / « Dans N jours ».
 function zmLevanaInfo(place, civil, h, opts) {
     const Z = ZmanimCore;
     const months = HebrewCalendarCore.monthsOf(h.year);
@@ -152,7 +152,7 @@ function zmLocale() { return (typeof i18n !== 'undefined' && i18n.currentLang) |
 function zmTime(ms) { return ZmanimCore.formatTime(ms, zmPlace.tz, zmLocale()); }
 function zmEl(tag, className, text) { return hcalEl(tag, className, text); }
 
-// « dans 1 h 12 » / « dans 8 min »
+// « dans 1 h 12 » / « dans 8 min »
 function zmIn(ms) {
     const minutes = Math.max(0, Math.round(ms / 60000));
     if (minutes < 60) return t('tools.zm_in_min', { n: minutes });
@@ -287,7 +287,7 @@ function zmRender(keepScroll) {
     if (keepScroll && scroller) scroller.scrollTop = top;
 }
 
-// Hébreu ou transcription pour les noms des horaires (réglage « Noms des horaires en hébreu »).
+// Hébreu ou transcription pour les noms des horaires (réglage « Noms des horaires en hébreu »).
 function zmSetLang(he) {
     zmHe = he;
     try { localStorage.setItem('zmanimHebrew', he ? '1' : '0'); } catch (e) { /* stockage indisponible */ }
@@ -388,7 +388,7 @@ function zmPlaceBar(body) {
 }
 
 // fromGps : le lieu vient de la position de l'appareil. Sinon (recherche, favori, coordonnées), le suivi des déplacements se met
-// en pause : il remplacerait le lieu choisi au prochain trajet. holdChoice : le volet « Suivre mes déplacements » s'ouvre d'abord,
+// en pause : il remplacerait le lieu choisi au prochain trajet. holdChoice : le volet « Suivre mes déplacements » s'ouvre d'abord,
 // le retour à l'accueil attend sa réponse.
 function zmUsePlace(place, fromGps, holdChoice) {
     const normalized = ZmanimCore.normalizePlace(place);
@@ -424,9 +424,9 @@ function zmDeviceTimeZone() {
 }
 
 // --- Suivi des déplacements : le lieu suit la position de l'appareil -------------------------------------------------------------
-// Activé par le bouton « Suivre mes déplacements ». Ensuite, à l'ouverture de l'app et au retour sur l'app, la position est lue SANS
+// Activé par le bouton « Suivre mes déplacements ». Ensuite, à l'ouverture de l'app et au retour sur l'app, la position est lue SANS
 // demande d'autorisation (seulement si elle est déjà accordée) ; si elle a bougé de plus de ZM_MOVE_KM depuis le dernier lieu détecté,
-// le lieu devient « Ma position » et les horaires sont recalculés. Un lieu choisi à la main n'est pas écrasé tant que l'appareil ne bouge pas.
+// le lieu devient « Ma position » et les horaires sont recalculés. Un lieu choisi à la main n'est pas écrasé tant que l'appareil ne bouge pas.
 const ZM_MOVE_KM = 25;
 const ZM_AUTO_EVERY_MS = 10 * 60 * 1000;
 let zmAutoBusy = false;
@@ -453,7 +453,7 @@ function zmReverseName(pos) {
         .then(name => { clearTimeout(timeout); return name; });
 }
 
-// Le lieu devient la position détectée (même forme que « Utiliser ma position »), nommé d'après la ville si le réseau répond.
+// Le lieu devient la position détectée (même forme que « Utiliser ma position »), nommé d'après la ville si le réseau répond.
 function zmApplyDetected(pos, announce, finishChoice) {
     zmReverseName(pos).then(name => zmApplyDetectedNamed(pos, announce, name, finishChoice));
 }
@@ -477,7 +477,7 @@ function zmApplyDetectedNamed(pos, announce, name, finishChoice) {
 
 function zmHomeRefresh() { if (typeof homeVisible === 'function' && homeVisible() && typeof homeRefresh === 'function') homeRefresh(); }
 
-// « Nouveau lieu : Lyon. Horaires mis à jour. » avec « Annuler », qui rend le lieu d'avant (le suivi reste actif ; la position
+// « Nouveau lieu : Lyon. Horaires mis à jour. » avec « Annuler », qui rend le lieu d'avant (le suivi reste actif ; la position
 // de référence est la nouvelle, il ne se redéclenche donc qu'au prochain trajet).
 function zmMovedToast(place, previous) {
     showToast(t('tools.zm_auto_moved', { name: place.name || t('tools.zm_my_position') }), 6000);
@@ -530,8 +530,8 @@ function zmToggleFollow() {
     });
 }
 
-// « Utiliser ma position » : le lieu devient la position de l'appareil, puis, si le suivi est coupé, le volet
-// « Suivre mes déplacements » s'ouvre aussitôt (l'autorisation vient d'être donnée : l'activer ne redemande rien).
+// « Utiliser ma position » : le lieu devient la position de l'appareil, puis, si le suivi est coupé, le volet
+// « Suivre mes déplacements » s'ouvre aussitôt (l'autorisation vient d'être donnée : l'activer ne redemande rien).
 function zmLocate() {
     if (typeof TorahAxeLocation === 'undefined' || !TorahAxeLocation.isSupported()) { showToast(t('tools.zm_gps_unavailable')); return; }
     if (zmGpsBusy) return;
@@ -551,7 +551,7 @@ function zmLocate() {
     });
 }
 
-// Réponse au volet : activer le suivi, ou « Pas maintenant ». Puis le parcours reprend (retour à l'accueil s'il venait de là).
+// Réponse au volet : activer le suivi, ou « Pas maintenant ». Puis le parcours reprend (retour à l'accueil s'il venait de là).
 function zmFollowAnswer(yes) {
     if (!zmFollowOffer) return;
     zmFollowOffer = null;
@@ -608,7 +608,7 @@ function zmFollowSheet(body) {
     setTimeout(() => yes.focus && yes.focus(), 0);
 }
 
-// La pastille « Suivi de position » de la carte du jour (et des cartes Chabbat et Semaine).
+// La pastille « Suivi de position » de la carte du jour (et des cartes Chabbat et Semaine).
 function zmFollowPill(hero) {
     if (!zmFollowOn() || Clock.place()) return;
     const pill = zmEl('p', 'zm-follow-pill');
@@ -730,7 +730,7 @@ function zmPlaceEditor(body) {
     }
     panel.appendChild(results);
 
-    // Favoris : des pastilles (toucher le nom pour l'utiliser, ✕ pour le retirer), et « Ajouter » pour le lieu courant
+    // Favoris : des pastilles (toucher le nom pour l'utiliser, ✕ pour le retirer), et « Ajouter » pour le lieu courant
     const canAdd = zmPlace && !zmIsFavorite(zmPlace);
     if (zmFavs.length || canAdd) {
         panel.appendChild(zmEl('h4', 'zm-favs-title', t('tools.zm_favs_title')));
@@ -814,7 +814,7 @@ function zmHebrewOfCivil(d) {
 }
 function zmHebrewMonthName(h) { return zmHe ? HebrewCalendarCore.monthHebrew(h.year, h.month) : hcalMonthName(h.year, h.month); }
 
-// « 13 nov. 2026 » et, dessous, « 4 Kislev 5787 »
+// « 13 nov. 2026 » et, dessous, « 4 Kislev 5787 »
 function zmDateButtonTexts() {
     const lang = zmLocale();
     const dt = new Date(Date.UTC(zmDate.year, zmDate.month - 1, zmDate.day));
@@ -840,7 +840,7 @@ function zmDateNav(body) {
     next.id = 'zm-next';
     next.setAttribute('aria-label', t('tools.zm_next_day'));
     next.onclick = () => { zmDate = zmShift(zmDate, 1); zmRender(true); };
-    // Le champ « date » natif reste dans la page (invisible) : il garde la valeur et sert de point d'entrée programmatique ; l'affichage et le choix
+    // Le champ « date » natif reste dans la page (invisible) : il garde la valeur et sert de point d'entrée programmatique ; l'affichage et le choix
     // passent par le bouton ci-dessous et le calendrier de l'application, qui montre aussi les dates hébraïques (le sélecteur du système ne le peut pas).
     const pick = zmEl('input', 'zm-datepick-hidden');
     pick.type = 'date';
@@ -1006,7 +1006,7 @@ function zmCalendar(body) {
     panel.id = 'zm-cal';
     if (zmCalView !== 'days') { zmCalPicker(panel); body.appendChild(panel); return; }
     const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
-    // l'en-tête : « novembre 2026 » et les mois hébraïques couverts
+    // l'en-tête : « novembre 2026 » et les mois hébraïques couverts
     const head = zmEl('div', 'zm-cal-head');
     const mk = (id, label, aria, delta) => { const b = zmEl('button', 'zm-cal-nav', label); b.type = 'button'; b.id = id; b.setAttribute('aria-label', aria); zmHoldable(b, () => zmCalShift(delta)); return b; };
     head.appendChild(mk('zm-cal-prev', '‹', t('tools.zm_cal_prev'), -1));
@@ -1102,7 +1102,7 @@ function zmParashaText(date) {
     return indices.map(k => zmParasha.parashot.parashot[k][zmHe ? 'he' : 'fr']).join(' – ');
 }
 
-// Un jour en hébreu : « יום שישי ד׳ כסלו » (le nom du jour, puis la date hébraïque en lettres).
+// Un jour en hébreu : « יום שישי ד׳ כסלו » (le nom du jour, puis la date hébraïque en lettres).
 const ZM_WEEKDAYS_HE = ['יום ראשון', 'יום שני', 'יום שלישי', 'יום רביעי', 'יום חמישי', 'יום שישי', 'שבת'];
 function zmHebrewDay(date) {
     const fixed = zmFixed(date);
@@ -1112,7 +1112,7 @@ function zmHebrewDay(date) {
 
 // Les horaires triés d'un jour pour la mise en avant du prochain : [{ key, ms }].
 // Deux horaires ne s'affichent que dans certains cas : la fin du jeûne les jours de jeûne, et le début de la Chéma du soir (7,083°) quand il
-// diffère de la sortie des étoiles choisie (profil Rav Ovadia) ; sinon c'est la même heure, déjà dite dans les usages de « Tzeit haCokhavim ».
+// diffère de la sortie des étoiles choisie (profil Rav Ovadia) ; sinon c'est la même heure, déjà dite dans les usages de « Tzeit haCokhavim ».
 function zmRowShown(key, show) {
     if (key === 'fastEnd') return !!show.fastDay;
     if (key === 'shemaNight') return !!show.shemaNight;
@@ -1224,7 +1224,7 @@ function zmDay(body) {
     body.appendChild(extra);
 }
 
-// Les lignes « Début de : … » et « Fin de : … » d'un horaire (null s'il n'y en a pas).
+// Les lignes « Début de : … » et « Fin de : … » d'un horaire (null s'il n'y en a pas).
 function zmUseEl(id, show) {
     const box = zmEl('div', 'zm-r-use');
     if (ZM_USE_BEGIN.includes(id)) box.appendChild(zmUseLine('tools.zm_use_begin', 'tools.zm_ub_' + id + (id === 'tzeit' && show && show.shemaNight ? '_split' : '')));
@@ -1239,7 +1239,7 @@ function zmUseLine(labelKey, textKey) {
     return p;
 }
 
-// Les horaires du jour en une seule liste : le passé estompé, le prochain mis en valeur, un repère « maintenant ».
+// Les horaires du jour en une seule liste : le passé estompé, le prochain mis en valeur, un repère « maintenant ».
 // L'explication de chaque horaire s'ouvre au toucher (ou reste affichée si le réglage le demande).
 function zmTimesList(body, z, state) {
     const card = zmEl('section', 'zm-list' + (zmHe ? ' is-he' : ''));
@@ -1885,7 +1885,7 @@ function zmRemRerender() {
 
 // --- Proposition d'activer les notifications ---------------------------------------------------------------------------------------------------
 // À la première ouverture des Zmanim avec un lieu enregistré, dans l'app iPhone : une carte propose d'activer les rappels (la fenêtre du système
-// n'apparaît qu'une fois, autant la déclencher au bon moment). La réponse (« Activer » ou « Plus tard ») est retenue : la carte ne revient pas.
+// n'apparaît qu'une fois, autant la déclencher au bon moment). La réponse (« Activer » ou « Plus tard ») est retenue : la carte ne revient pas.
 const ZM_NOTIF_ASKED = 'zmanimNotifAsked';
 function zmNotifAsked() { try { return localStorage.getItem(ZM_NOTIF_ASKED) === '1'; } catch (e) { return true; } }
 function zmNotifMarkAsked() { try { localStorage.setItem(ZM_NOTIF_ASKED, '1'); } catch (e) { /* stockage indisponible */ } }
@@ -2017,7 +2017,7 @@ function zmReminders(body) {
             zmRem.omer.text, v => { zmRem.omer.text = v; });
     }
     // Roch 'Hodesh
-    // Plusieurs moments à la fois (boutons à bascule, comme les jours) ; « Non » vide la sélection
+    // Plusieurs moments à la fois (boutons à bascule, comme les jours) ; « Non » vide la sélection
     const rcField = zmEl('div', 'tool-field');
     rcField.appendChild(zmEl('label', '', t('tools.zm_rem_rc')));
     const rcChips = zmEl('div', 'tool-history-chips zm-rem-rc');

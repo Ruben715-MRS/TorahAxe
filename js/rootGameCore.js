@@ -1,12 +1,12 @@
 // =========================================================================
-// === TORAHAXE — « FAMILLES DE RACINES » : LES RÈGLES DU JEU DES RACINES HÉBRAÏQUES (pur, sans DOM, testé) ===
+// === TORAHAXE — « FAMILLES DE RACINES » : LES RÈGLES DU JEU DES RACINES HÉBRAÏQUES (pur, sans DOM, testé) ===
 // =========================================================================
 // Un mot hébreu vient d'une racine de trois consonnes ; ses voyelles, ses préfixes et ses suffixes en font toute une famille (roi, régner, royaume, reine : MLK). Dix questions à quatre
 // propositions, 100 points chacune, trois façons de demander :
-//  - « intruder » : trois de ces mots viennent de la même racine, lequel est l'intrus ? (quatre questions) ;
-//  - « family » : lequel de ces mots vient de telle racine ? (trois) ;
-//  - « root » : quelle est la racine de ce mot ? (trois).
-// Trois séries : tout, les racines (que des « quelle racine ? »), les familles (intrus et « lequel vient de ? »).
+//  - « intruder » : trois de ces mots viennent de la même racine, lequel est l'intrus ? (quatre questions) ;
+//  - « family » : lequel de ces mots vient de telle racine ? (trois) ;
+//  - « root » : quelle est la racine de ce mot ? (trois).
+// Trois séries : tout, les racines (que des « quelle racine ? »), les familles (intrus et « lequel vient de ? »).
 // La mécanique de partie (questions, score, suite, jeu à plusieurs) est celle de js/quizCore.js ; les mots, leur traduction et leur racine sont ceux du dictionnaire (js/lexiconCore.js).
 //
 // SEULES DES FAMILLES SANS DISCUSSION. Le dictionnaire compte 731 racines, mais il range sous une même suite de consonnes des racines homonymes qui n'ont rien à voir (SHVA :
@@ -149,7 +149,7 @@
 
     var BUILDERS = { intruder: qIntruder, family: qFamily, root: qRoot };
 
-    // `rounds` questions ; une question qu'on ne peut pas construire est remplacée par « quelle est la racine ? ».
+    // `rounds` questions ; une question qu'on ne peut pas construire est remplacée par « quelle est la racine ? ».
     function pick(section, rng, rounds) {
         var used = {};
         var plan = Quiz.shuffle(PLANS[section] || PLANS.all, rng).slice(0, rounds);

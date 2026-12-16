@@ -17,7 +17,7 @@ const MEASURES_TABS = [
 ];
 
 function measuresLang() { return (typeof i18n !== 'undefined' && i18n.currentLang) || 'fr'; }
-// Le bouton « A / א » : noms d'unités et avis en hébreu (choix mémorisé, comme sur la généalogie).
+// Le bouton « A / א » : noms d'unités et avis en hébreu (choix mémorisé, comme sur la généalogie).
 let measuresHe = false;
 try { measuresHe = localStorage.getItem('measuresHebrew') === '1'; } catch (e) { /* stockage indisponible : transcription */ }
 function measuresSetLang(lang) {
@@ -31,7 +31,7 @@ function measuresHebrew(key) {
     return he !== 'tools.' + key ? he : null;
 }
 function measuresName(id) { return (measuresHe && measuresHebrew('measures_he_u_' + id)) || t('tools.measures_u_' + id); }
-// Le nom sans son équivalent entre parenthèses : « Coudée (amah) » → « Coudée ».
+// Le nom sans son équivalent entre parenthèses : « Coudée (amah) » → « Coudée ».
 function measuresShort(id) { return measuresName(id).split(/ \(| \/ /)[0]; }
 function measuresFmt(value) { return MeasuresCore.formatNumber(value, measuresLang()); }
 
@@ -184,7 +184,7 @@ function measuresConverter(cat) {
     return panel;
 }
 
-// Une fenêtre qui se déplie, sur le modèle des « Notes importantes » : un titre avec un « + », et une liste de résultats.
+// Une fenêtre qui se déplie, sur le modèle des « Notes importantes » : un titre avec un « + », et une liste de résultats.
 function measuresFold(group, titleKey, open) {
     const box = document.createElement('div');
     box.className = 'subcategory-note measures-fold' + (open ? ' is-open' : '') + ' hidden';

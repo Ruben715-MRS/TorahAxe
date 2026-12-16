@@ -38,7 +38,7 @@
         return { cycle: Math.floor(n / DAYS) + 1, day: day + 1, daysLeft: DAYS - 1 - day, first: at(day * PER_DAY), second: at(day * PER_DAY + 1) };
     }
 
-    // « Oholot 18:10 – Negaïm 1:1 » ; dans un même traité : « Berakhot 1:1-2 » ; dans un même chapitre, « Berakhot 1:1-2 ».
+    // « Oholot 18:10 – Negaïm 1:1 » ; dans un même traité : « Berakhot 1:1-2 » ; dans un même chapitre, « Berakhot 1:1-2 ».
     function label(r) {
         if (!r) return '';
         var a = r.first, b = r.second;

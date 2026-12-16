@@ -1,5 +1,5 @@
 // =========================================================================
-// === DÉFILEMENT AUTOMATIQUE (« prompteur ») : barre de commande et boucle d'images ===
+// === DÉFILEMENT AUTOMATIQUE (« prompteur ») : barre de commande et boucle d'images ===
 // =========================================================================
 // Un texte long défile tout seul (Tanakh : les livres ; Michna ; Talmud ; Récits). Les règles (vitesse en pixels par seconde, fraction de pixel gardée, compte à
 // rebours au bas du texte) sont dans js/autoScrollCore.js ; ici : la barre collée au bas de l'écran (pause, vitesse, fermer), la boucle
@@ -10,15 +10,15 @@
 //   remonter au-dessus du bandeau). Il se ferme dès que l'écran est masqué.
 // - Jamais lancé tout seul : un bouton de l'écran le démarre. Un geste de l'utilisateur sur le texte (toucher, molette, clavier) le met en pause ;
 //   la barre reste, ▶ reprend, ✕ ferme.
-// - Au bas du texte, s'il y a un chapitre suivant : « Chapitre suivant dans 5 s » ; ⏸ annule et laisse dans ce chapitre. Sinon : « Fin du texte ».
-//   Le chapitre suivant apparaît, puis reste immobile 4 s (« reprise dans 4 s ») pour qu'on en lise le début avant que le défilement reprenne ;
+// - Au bas du texte, s'il y a un chapitre suivant : « Chapitre suivant dans 5 s » ; ⏸ annule et laisse dans ce chapitre. Sinon : « Fin du texte ».
+//   Le chapitre suivant apparaît, puis reste immobile 4 s (« reprise dans 4 s ») pour qu'on en lise le début avant que le défilement reprenne ;
 //   ⏸ pendant cette attente laisse la main, ▶ reprend tout de suite.
 // - L'écran ne doit pas se verrouiller pendant la lecture. Dans l'app iOS : le plugin Capacitor `@capacitor-community/keep-awake` (il coupe la minuterie
 //   de verrouillage de l'iPhone, `isIdleTimerDisabled`, tant que ça défile ; `Capacitor.Plugins.KeepAwake`, sans import car la page n'a pas de bundler).
 //   Dans un navigateur : Screen Wake Lock (navigator.wakeLock) quand il existe. Sans l'un ni l'autre, l'écran se verrouille à sa minuterie habituelle
 //   et le défilement s'arrête avec lui. Le verrou est rendu à la pause, à la fermeture, à la fin du texte, et quand l'app passe en arrière-plan.
 // - La vitesse choisie est mémorisée sur l'appareil (localStorage, `autoScrollSpeed`).
-// - « Finir en X minutes » (Récits seulement : l'écran fournit `pacing`) : la pastille « Vitesse 3/7 » du bandeau passe, au toucher, à « Durée 30 min » ;
+// - « Finir en X minutes » (Récits seulement : l'écran fournit `pacing`) : la pastille « Vitesse 3/7 » du bandeau passe, au toucher, à « Durée 30 min » ;
 //   − et + règlent alors la durée par pas de 5 minutes (5 à 120), et la vitesse est recalculée en continu (AutoScrollCore.paceSpeed) pour atteindre la fin du
 //   récit à l'heure : elle tient compte de ce qui reste à parcourir, des chapitres suivants (estimés d'après leur nombre de mots et de figures, à l'échelle du
 //   chapitre déjà affiché), et du coût de chaque passage de chapitre. Une pause ne consomme pas le temps ; la durée choisie est mémorisée (`autoScrollMinutes`).
@@ -28,7 +28,7 @@ const AUTOSCROLL_SPEED_KEY = 'autoScrollSpeed';
 
 const AUTOSCROLL_MINUTES_KEY = 'autoScrollMinutes';
 
-// La durée « finir en X minutes » gardée sur l'appareil, ou null.
+// La durée « finir en X minutes » gardée sur l'appareil, ou null.
 function autoScrollStoredMinutes() {
     try {
         const raw = localStorage.getItem(AUTOSCROLL_MINUTES_KEY);
@@ -60,7 +60,7 @@ function autoScrollNativeKeepAwake() {
 //   next()     : passe au chapitre suivant ;
 //   toStart()  : replace le texte au début du nouveau chapitre, facultatif (quand next() ne le fait pas déjà) ;
 //   theme      : classe ajoutée à la barre, facultatif ;
-//   pacing     : facultatif, active « finir en X minutes » : { minutes() : durée proposée la première fois, remaining() : { px : pixels estimés des
+//   pacing     : facultatif, active « finir en X minutes » : { minutes() : durée proposée la première fois, remaining() : { px : pixels estimés des
 //                chapitres suivants, transitions : leur nombre } }.
 function autoScrollCreate(host) {
     let state = AutoScrollCore.create(autoScrollStoredSpeed());
@@ -147,7 +147,7 @@ function autoScrollCreate(host) {
         try { localStorage.setItem(AUTOSCROLL_SPEED_KEY, String(state.speed)); } catch (e) {}
     }
 
-    // « Finir en X minutes » : la pastille passe de la vitesse à la durée (la dernière choisie, ou celle d'une lecture normale du récit), et inversement.
+    // « Finir en X minutes » : la pastille passe de la vitesse à la durée (la dernière choisie, ou celle d'une lecture normale du récit), et inversement.
     function toggleMode() {
         if (!pacing) return;
         if (timeMode()) setState(AutoScrollCore.clearBudget(state));
@@ -383,7 +383,7 @@ const autoScrollHosts = {
         label: () => (recitCurrent && recitCurrent.chapitres[recitChapter] ? recitCurrent.chapitres[recitChapter].titre : ''),
         hasNext: () => !!recitCurrent && recitChapter < recitCurrent.chapitres.length - 1,
         next: () => recitGoChapter(recitChapter + 1),   // le récit se remet lui-même en haut de l'écran
-        // « Finir en X minutes » : la durée proposée est celle d'une lecture normale du récit ; ce qui reste à parcourir après ce chapitre est estimé
+        // « Finir en X minutes » : la durée proposée est celle d'une lecture normale du récit ; ce qui reste à parcourir après ce chapitre est estimé
         // (RecitsCore.chapterPxEstimate), puis corrigé pour moitié par l'écart entre l'estimation et la hauteur réellement mesurée des chapitres déjà
         // affichés (largeur de l'écran, taille du texte). Le dernier chapitre n'a plus rien à estimer : la vitesse y est exacte.
         pacing: (() => {

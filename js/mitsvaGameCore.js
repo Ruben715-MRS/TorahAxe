@@ -1,16 +1,16 @@
 // =========================================================================
-// === TORAHAXE — « MITSVA EXPRESS » : LES RÈGLES DU JEU SUR LES 613 COMMANDEMENTS (sans DOM) ===
+// === TORAHAXE — « MITSVA EXPRESS » : LES RÈGLES DU JEU SUR LES 613 COMMANDEMENTS (sans DOM) ===
 // =========================================================================
 // On voit un commandement de la liste de Maïmonide (js/commandments613Data.js, par js/commandmentsCore.js) ; il faut vite retrouver d'où le Rambam le tire.
 // Dix questions par partie, 100 points chacune, un temps écoulé compte faux (js/quizCore.js). Trois sortes de questions :
-//  - « parasha » : la paracha du verset que le Rambam cite à l'appui (les 54 parachiot de data/torah/parashot.json) ; les trois fausses réponses viennent du
+//  - « parasha » : la paracha du verset que le Rambam cite à l'appui (les 54 parachiot de data/torah/parashot.json) ; les trois fausses réponses viennent du
 //    même livre, rangées dans l'ordre de la Torah, pour qu'on ne devine pas par le livre ;
-//  - « book » : le livre de la Torah (Genèse, Exode, Lévitique, Nombres, Deutéronome), quatre des cinq proposés : une question de chauffe ;
-//  - « kind » : positif ou négatif ? Posée seulement pour les rares commandements positifs formulés à la forme négative (« N'offrir que des animaux sans
-//    défaut »), que la formulation ne trahit pas : au plus une par partie.
-// Ne sont posés que les commandements dont le verset cité est un verset simple (« Exode 23:25 », ou une plage de versets d'une seule paracha) : les trois
+//  - « book » : le livre de la Torah (Genèse, Exode, Lévitique, Nombres, Deutéronome), quatre des cinq proposés : une question de chauffe ;
+//  - « kind » : positif ou négatif ? Posée seulement pour les rares commandements positifs formulés à la forme négative (« N'offrir que des animaux sans
+//    défaut »), que la formulation ne trahit pas : au plus une par partie.
+// Ne sont posés que les commandements dont le verset cité est un verset simple (« Exode 23:25 », ou une plage de versets d'une seule paracha) : les trois
 // qui citent plusieurs passages (Nombres 18:2,4…) sont écartés, aucune paracha n'étant alors LA bonne réponse. Les commandements ont plusieurs sources dans la
-// Torah : la question est toujours « le verset que le Rambam cite », jamais « où ce commandement apparaît ».
+// Torah : la question est toujours « le verset que le Rambam cite », jamais « où ce commandement apparaît ».
 // Contenu d'après le Mishné Torah et le Séfer ha-Mitsvot, comme l'outil des 613 : à relire par une personne compétente.
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./commandmentsCore.js'), require('./quizCore.js'), require('./torahRefs.js'));
@@ -44,8 +44,8 @@
 
     function parashaLabel(parashot, i) { return { index: i, fr: parashot.parashot[i].fr, he: parashot.parashot[i].he, book: parashot.parashot[i].book }; }
 
-    // Une question : { type, id, item, shown (l'énoncé), options: [{ label, ... }], answer, timeMs }. Les propositions de « parasha » portent `fr`/`he` ;
-    // celles de « book » et « kind » une clé de traduction (`label`, que l'écran traduit : mitsvagame.pos / mitsvagame.neg).
+    // Une question : { type, id, item, shown (l'énoncé), options: [{ label, ... }], answer, timeMs }. Les propositions de « parasha » portent `fr`/`he` ;
+    // celles de « book » et « kind » une clé de traduction (`label`, que l'écran traduit : mitsvagame.pos / mitsvagame.neg).
     function makeQuestion(parashot, item, type, rng) {
         var id = item.kind + item.n;
         var q = { type: type, id: id, item: item, shown: item.text, timeMs: TIMES[type] };
@@ -67,8 +67,8 @@
         return q;
     }
 
-    // Les questions d'une partie : `rounds` commandements, à parts égales de positifs et de négatifs ; « parasha » dans six cas sur dix, « book » dans les autres ;
-    // et, une fois sur deux, une question « kind » sur l'un des rares positifs formulés à la forme négative.
+    // Les questions d'une partie : `rounds` commandements, à parts égales de positifs et de négatifs ; « parasha » dans six cas sur dix, « book » dans les autres ;
+    // et, une fois sur deux, une question « kind » sur l'un des rares positifs formulés à la forme négative.
     function pick(parashot, rng, rounds) {
         var random = rng || Math.random;
         var all = items(parashot);

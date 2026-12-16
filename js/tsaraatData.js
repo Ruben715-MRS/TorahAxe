@@ -1,8 +1,8 @@
 // =========================================================================
-// === TORAHAXE — TSARAAT (LA « LÈPRE » BIBLIQUE) : DONNÉES ===
+// === TORAHAXE — TSARAAT (LA « LÈPRE » BIBLIQUE) : DONNÉES ===
 // =========================================================================
-// Le contenu de l'écran « Tsaraat » (Atelier, groupe « Bible et tradition ») : cinq arbres de décision (la peau, la calvitie, l'inflammation ou la
-// brûlure, le nétek, les vêtements, les maisons), le tableau des couleurs, la purification du métsora (« Et ensuite ? ») et un petit lexique.
+// Le contenu de l'écran « Tsaraat » (Atelier, groupe « Bible et tradition ») : cinq arbres de décision (la peau, la calvitie, l'inflammation ou la
+// brûlure, le nétek, les vêtements, les maisons), le tableau des couleurs, la purification du métsora (« Et ensuite ? ») et un petit lexique.
 // Les calculs (parcours, vérifications, cas tirés au sort) sont dans js/tsaraatCore.js, testés dans tests/tsaraatCore.test.js.
 //
 // Sources : le Lévitique 13 et 14, vérifié verset par verset contre le texte hébreu et la traduction du Rabbinat de data/tanakh/levitique.json ;
@@ -10,10 +10,10 @@
 // Là où la tradition précise ce que le verset ne dit pas (par exemple la deuxième semaine d'isolement d'une maison), la case porte `trad: true` : l'écran
 // le dit, au lieu de prêter le détail au verset. Outil d'étude, pas une décision halakhique : seul un cohen examine et déclare (Lévitique 13:2).
 //
-// Forme d'un arbre : `nodes` est un dictionnaire d'identifiants. Un nœud « question » a `q` (la situation), `day` (le jour écoulé depuis le constat :
+// Forme d'un arbre : `nodes` est un dictionnaire d'identifiants. Un nœud « question » a `q` (la situation), `day` (le jour écoulé depuis le constat :
 // 0, 7, 14, 21), `action` (ce que fait le cohen en arrivant à ce nœud, en une ligne) et `options` ([{ t: ce que le cohen voit, to: nœud suivant }]).
-// Une « feuille » a `verdict` (pur, metsora, partiel), `short` (le résultat en une ligne), `text`, `todo` (ce qui se fait ensuite) et `later` (ce qui
-// arrive si la plaie revient plus tard). Un nœud dont les options sont des fragments (« s'est étendue ») a `subject` (« La plaie »). Chaque nœud et chaque option cite sa source dans `ref`.
+// Une « feuille » a `verdict` (pur, metsora, partiel), `short` (le résultat en une ligne), `text`, `todo` (ce qui se fait ensuite) et `later` (ce qui
+// arrive si la plaie revient plus tard). Un nœud dont les options sont des fragments (« s'est étendue ») a `subject` (« La plaie »). Chaque nœud et chaque option cite sa source dans `ref`.
 
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -42,7 +42,7 @@
         'impur0': {
             verdict: 'metsora', short: 'Métsora confirmé',
             text: 'Le cohen le déclare impur sans attendre : un poil blanc ou un reste de chair saine suffit.',
-            todo: ['La personne est déclarée métsora ; elle suit les règles du métsora (voir « Et ensuite ? »).'],
+            todo: ['La personne est déclarée métsora ; elle suit les règles du métsora (voir « Et ensuite ? »).'],
             ref: '13:3, 13:10-11'
         },
         sem1: {
@@ -207,7 +207,7 @@
         },
         brule_sem1: {
             verdict: 'metsora', short: 'Métsora confirmé : on brûle le vêtement',
-            text: 'La tache s\'est étendue : c\'est une tsaraat « qui ronge » (tsaraat mam\'eret). Le vêtement est impur.',
+            text: 'La tache s\'est étendue : c\'est une tsaraat « qui ronge » (tsaraat mam\'eret). Le vêtement est impur.',
             todo: ['On brûle le vêtement, ou la pièce de cuir, au feu.'],
             ref: '13:51-52'
         },
@@ -301,13 +301,13 @@
         },
         pur_oiseaux: {
             verdict: 'pur', short: 'Maison déclarée pure : on offre deux oiseaux',
-            text: 'La plaie n\'a pas repris après le crépi : le cohen déclare la maison pure, « car la plaie est guérie ».',
+            text: 'La plaie n\'a pas repris après le crépi : le cohen déclare la maison pure, « car la plaie est guérie ».',
             todo: ['On prend deux oiseaux, du bois de cèdre, de l\'écarlate et de l\'hysope ; on en immole un, on trempe l\'autre avec les trois ingrédients dans le sang et l\'eau vive, on asperge la maison sept fois et on lâche l\'oiseau vivant hors de la ville (14:49-53).'],
             ref: '14:48-53'
         },
         demolition: {
             verdict: 'metsora', short: 'Maison impure : on la démolit',
-            text: 'La plaie a repris après le crépi : c\'est une tsaraat « qui ronge ». La maison est impure.',
+            text: 'La plaie a repris après le crépi : c\'est une tsaraat « qui ronge ». La maison est impure.',
             todo: ['On démolit la maison ; on porte les pierres, le bois et tout l\'enduit hors de la ville, dans un lieu impur (14:45).'],
             ref: '14:43-45'
         }
@@ -351,7 +351,7 @@
 
     // --- Les couleurs : le tableau des plaies ---------------------------------------------------------------------------------------
     // Pour la peau, quatre blancs : un blanc de base et son dérivé, pour la baheret et pour la séèt. `patoukh` : ces couleurs restent impures même teintées de rouge. Les couleurs de la peau
-    // viennent de la tradition (le verset dit « blanc », 13:3-4, et « blanc-rougeâtre », 13:19, 13:24) ; celles des vêtements et des maisons des versets.
+    // viennent de la tradition (le verset dit « blanc », 13:3-4, et « blanc-rougeâtre », 13:19, 13:24) ; celles des vêtements et des maisons des versets.
     var COLORS = {
         skin: [
             { t: 'Blanc vif comme la neige', he: 'בַּהֶרֶת', derived: false },
@@ -370,13 +370,13 @@
         ]
     };
 
-    // --- « Et ensuite ? » : la purification du métsora (Lévitique 14:1-32) -------------------------------------------------------------
+    // --- « Et ensuite ? » : la purification du métsora (Lévitique 14:1-32) -------------------------------------------------------------
     // Les étapes dans l'ordre, du temps de la maladie au huitième jour. `day` : le jour de la purification (null avant). Chaque étape cite son verset.
     var PURIFICATION = [
         {
             id: 'camp', day: null, title: 'Pendant la maladie',
             lines: [
-                'Il porte des vêtements déchirés, garde la tête découverte (cheveux libres), se couvre la moustache et crie : « Impur, impur ! » (13:45).',
+                'Il porte des vêtements déchirés, garde la tête découverte (cheveux libres), se couvre la moustache et crie : « Impur, impur ! » (13:45).',
                 'Il habite seul, hors du camp, aussi longtemps que la plaie est sur lui (13:46).'
             ],
             ref: '13:45-46'
@@ -433,7 +433,7 @@
         title: 'S\'il est pauvre',
         lines: [
             'Un seul agneau pour l\'acham, un dixième de fleur de farine à l\'huile et un log d\'huile (14:21).',
-            'Au lieu de la brebis et du deuxième agneau : deux tourterelles ou deux jeunes colombes, l\'une pour la \'hatat, l\'autre pour l\'ola, « selon ses moyens » (14:22, 14:30-31).',
+            'Au lieu de la brebis et du deuxième agneau : deux tourterelles ou deux jeunes colombes, l\'une pour la \'hatat, l\'autre pour l\'ola, « selon ses moyens » (14:22, 14:30-31).',
             'Le reste (balancement, sang, huile) se fait de la même façon (14:23-29).'
         ],
         ref: '14:21-32'
@@ -450,14 +450,14 @@
 
     // --- Le lexique ---------------------------------------------------------------------------------------------------------------
     var GLOSSARY = [
-        { he: 'צָרַעַת', fr: 'Tsaraat', text: 'Le mot de l\'atteinte entière : peau, tête, vêtement, maison. On la traduit souvent par « lèpre », mais ce n\'est pas la maladie que la médecine appelle ainsi : la tradition y voit une atteinte spirituelle, signe qui avertit (Rambam, Hilkhot Tum\'at Tsaraat 16:10).' },
-        { he: 'מְצֹרָע', fr: 'Métsora', text: 'La personne atteinte, une fois la tsaraat confirmée (14:2). Le Talmud rapproche le mot de « motsi chem ra », celui qui répand une mauvaise réputation (Arakhin 15b).' },
+        { he: 'צָרַעַת', fr: 'Tsaraat', text: 'Le mot de l\'atteinte entière : peau, tête, vêtement, maison. On la traduit souvent par « lèpre », mais ce n\'est pas la maladie que la médecine appelle ainsi : la tradition y voit une atteinte spirituelle, signe qui avertit (Rambam, Hilkhot Tum\'at Tsaraat 16:10).' },
+        { he: 'מְצֹרָע', fr: 'Métsora', text: 'La personne atteinte, une fois la tsaraat confirmée (14:2). Le Talmud rapproche le mot de « motsi chem ra », celui qui répand une mauvaise réputation (Arakhin 15b).' },
         { he: 'נֶגַע', fr: 'Nega', text: 'La plaie, l\'atteinte (13:2). Le mot est le même pour la peau, le vêtement et la maison.' },
         { he: 'הִסְגִּיר', fr: 'Hesgér', text: 'Isoler, enfermer : pour sept jours, la personne, le vêtement ou la maison sont mis à l\'écart (13:4, 13:50, 14:38).' },
         { he: 'שְׂאֵת · סַפַּחַת · בַּהֶרֶת', fr: 'Séèt, sapa\'hat, baheret', text: 'Les trois premières manières dont la tsaraat apparaît sur la peau (13:2) : enflure, croûte et tache claire.' },
-        { he: 'מִחְיָה', fr: 'Mi\'hya', text: 'Un reste de chair vive, de « chair saine », dans la plaie (13:10, 13:24) : un signe d\'impureté.' },
+        { he: 'מִחְיָה', fr: 'Mi\'hya', text: 'Un reste de chair vive, de « chair saine », dans la plaie (13:10, 13:24) : un signe d\'impureté.' },
         { he: 'נֶתֶק', fr: 'Nétek', text: 'La plaie de la tête ou de la barbe (13:30).' },
-        { he: 'צָרַעַת מַמְאֶרֶת', fr: 'Tsaraat mam\'eret', text: 'Une tsaraat « qui ronge » : celle du vêtement dont la tache s\'est étendue, ou de la maison dont la plaie est revenue (13:51, 14:44).' },
+        { he: 'צָרַעַת מַמְאֶרֶת', fr: 'Tsaraat mam\'eret', text: 'Une tsaraat « qui ronge » : celle du vêtement dont la tache s\'est étendue, ou de la maison dont la plaie est revenue (13:51, 14:44).' },
         { he: 'שְׁתִי · עֵרֶב', fr: 'Chéti et érèv', text: 'La chaîne et la trame d\'un tissu : les fils tendus sur le métier, et les fils qui les croisent. Le verset cite les deux séparément (13:48), car la tache peut n\'atteindre que l\'une.' },
         { he: 'בֹּהַק', fr: 'Bohak', text: 'Des taches d\'un blanc terne sur la peau : elles sont pures (13:38-39).' },
         { he: 'כֻּלּוֹ הָפַךְ לָבָן', fr: 'Kouloh hafakh lavan', text: 'Quand la tsaraat couvre toute la peau, de la tête aux pieds, devenue tout entière blanche, la personne est pure (13:12-13). Les détails de la tradition sont plus fins que ce rappel du verset.' }

@@ -27,7 +27,7 @@
         return ctx.fixed - CY.hebrewToFixed(ctx.hebrew.year, 'Kislev', 25) + 1;
     }
 
-    // L'occasion de data/torah/special-readings.json pour un jour de Hanouka : « hanouca-N », et « hanouca-7-rh » le 7e jour s'il est Roch 'Hodech (Kislev de 30 jours).
+    // L'occasion de data/torah/special-readings.json pour un jour de Hanouka : « hanouca-N », et « hanouca-7-rh » le 7e jour s'il est Roch 'Hodech (Kislev de 30 jours).
     function hanukkahItemId(reading) {
         return reading.day === 7 && reading.rc ? 'hanouca-7-rh' : 'hanouca-' + reading.day;
     }

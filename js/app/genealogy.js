@@ -1,7 +1,7 @@
 // =========================================================================
 // === LA GÉNÉALOGIE BIBLIQUE (écran de la boîte à outils) ===
 // =========================================================================
-// Trois présentations du même arbre, d'Adam à Zorobabel, au choix (sélecteur « Fiche · Lignées · Arbre », choix mémorisé) :
+// Trois présentations du même arbre, d'Adam à Zorobabel, au choix (sélecteur « Fiche · Lignées · Arbre », choix mémorisé) :
 // - la fiche (par défaut) : une personne au centre, avec sa lignée depuis Adam, ses parents, ses conjoints, ses frères et sœurs et ses enfants
 //   rangés par mère ; toucher un nom ouvre sa fiche ;
 // - les lignées : l'arbre en sommaire, qu'on lit de haut en bas ; une suite père → fils unique tient sur une ligne, et un bandeau rappelle la
@@ -10,8 +10,8 @@
 //   des pointillés pour les descendants lointains. En hauteur (par défaut), la mise en page est compacte : les branches s'emboîtent et les
 //   frères sans descendance s'empilent en colonne ; le bouton 🔄 passe à l'arbre en largeur (Adam à gauche).
 // Toucher une personne dans les lignées ou l'arbre la sélectionne (sa lignée jusqu'à Adam est soulignée) et propose d'ouvrir sa fiche ;
-// changer de présentation garde la personne choisie. Deux boutons collés en haut à droite choisissent la langue des noms : « A » (français,
-// par défaut) ou « א » (hébreu). Les données et les mises en page sont dans js/genealogyCore.js (testé). Tout le texte passe par textContent.
+// changer de présentation garde la personne choisie. Deux boutons collés en haut à droite choisissent la langue des noms : « A » (français,
+// par défaut) ou « א » (hébreu). Les données et les mises en page sont dans js/genealogyCore.js (testé). Tout le texte passe par textContent.
 
 const GEN_CARD_W = 132;
 const GEN_COL_STEP = 166;
@@ -31,7 +31,7 @@ let genCollapsed = {};
 let genBuilt = false;
 let genHeights = {};
 let genFocus = '';
-let genCat = '';              // la catégorie choisie dans le menu « Catégories » (vide : aucune)
+let genCat = '';              // la catégorie choisie dans le menu « Catégories » (vide : aucune)
 let genCatSet = {};           // ses personnes, entourées de sa couleur dans l'arbre
 let genCatColor = '';
 let genChronoScholar = 'thiele';
@@ -55,7 +55,7 @@ function genName(p) { return genLang === 'he' ? p.he : p.fr; }
 
 // Glisser et pincer dans la vue (généalogie biblique et chaîne de transmission, js/app/transmission.js).
 // Souris : maintenir le bouton et glisser déplace la vue. Doigt : glisser déplace la vue (le défilement natif est désactivé sur la
-// vue, voir css « .gen-screen .gen-view »). Deux doigts : pincer agrandit ou rétrécit, d'un cran à chaque écartement ou
+// vue, voir css « .gen-screen .gen-view »). Deux doigts : pincer agrandit ou rétrécit, d'un cran à chaque écartement ou
 // rapprochement d'environ 25 %, autour du milieu des doigts. zoomBy(delta, x, y) est appelé pour chaque cran (x, y : coordonnées écran).
 // Un clic sans déplacement (moins de 5 px) reste un clic sur la carte ; après un glissement ou un pincement, le clic qui suit est
 // ignoré, pour ne pas choisir une carte (ni replier une branche) par erreur.
@@ -385,7 +385,7 @@ function genRenderTree() {
     const sizer = document.getElementById('gen-sizer');
     const stage = document.getElementById('gen-stage');
     sizer.style.width = Math.ceil(width * scale + 24) + 'px';
-    // En hauteur, le bouton « − / + » dépasse de 24 px sous chaque carte : on réserve cette place sous la dernière rangée, sinon il reste hors de l'écran.
+    // En hauteur, le bouton « − / + » dépasse de 24 px sous chaque carte : on réserve cette place sous la dernière rangée, sinon il reste hors de l'écran.
     sizer.style.height = Math.ceil(height * scale + 24 + (vertical ? 24 * scale + 24 : 0)) + 'px';
     stage.style.width = width + 'px';
     stage.style.height = height + 'px';
@@ -704,7 +704,7 @@ function genRenderFamily() {
         });
         main.appendChild(chips);
     }
-    // Les catégories de la personne (leur couleur est celle du menu « Catégories »), sa nation (Genèse 10), une mention particulière.
+    // Les catégories de la personne (leur couleur est celle du menu « Catégories »), sa nation (Genèse 10), une mention particulière.
     const tags = genEl('div', 'gen-fam-chips');
     GenealogyCore.CATEGORIES.filter(c => !c.special && c.ids.includes(id)).forEach(c => {
         const tag = genEl('span', 'gen-fam-tag');
@@ -802,7 +802,7 @@ function genScrollTo(id) {
 }
 
 // Amène à l'écran les enfants d'une branche qu'on vient de déplier : la vue se déplace (le minimum possible), et si la
-// branche est plus grande que l'écran, son début s'aligne sur le bord. Pas utilisé par « Tout déplier ».
+// branche est plus grande que l'écran, son début s'aligne sur le bord. Pas utilisé par « Tout déplier ».
 function genRevealChildren(id) {
     const kids = GenealogyCore.childrenOf(id).filter(k => genBoxes[k]);
     if (!kids.length) return;
@@ -836,7 +836,7 @@ function genZoom(delta, clientX, clientY) {
 }
 
 // Replie toutes les branches sauf celle d'Adam, pour que l'arbre s'ouvre sur Adam et ses fils.
-// « Tout replier » : il ne reste qu'Adam et ses fils ; « Tout déplier » : tout l'arbre. Dans l'arbre ou dans les lignées, selon la présentation.
+// « Tout replier » : il ne reste qu'Adam et ses fils ; « Tout déplier » : tout l'arbre. Dans l'arbre ou dans les lignées, selon la présentation.
 function genCollapseAll() {
     const folded = {};
     GenealogyCore.parentsIds().forEach(id => { if (id !== 'adam') folded[id] = true; });
@@ -865,7 +865,7 @@ function genOnSearch() {
     });
 }
 
-// La barre « personne choisie » (arbre et lignées) : son nom, le bouton qui ouvre sa fiche, et celui qui la situe dans la chronologie
+// La barre « personne choisie » (arbre et lignées) : son nom, le bouton qui ouvre sa fiche, et celui qui la situe dans la chronologie
 // quand la frise la connaît. Dans la fiche, la personne est déjà au centre : la barre reste cachée.
 let genFocusBarToken = 0;   // une mise à jour plus récente de la barre annule l'ajout tardif du bouton de la chronologie
 function genUpdateFocusBar() {
@@ -920,7 +920,7 @@ function genGoTo(id) {
 }
 
 // --- Les catégories ---------------------------------------------------------------------------------------------------------------------
-// Un menu, à droite des repères « Hommes » et « Femmes », qui range les personnes par catégorie (origines : dix générations, patriarches et matriarches,
+// Un menu, à droite des repères « Hommes » et « Femmes », qui range les personnes par catégorie (origines : dix générations, patriarches et matriarches,
 // douze fils de Jacob, soixante-dix nations ; époques : juges, rois, prophètes, les 48 prophètes de Rachi, la chronologie des règnes). Chaque catégorie a une
 // couleur : celle de son point dans le menu, de sa liste, et du contour des cartes de l'arbre. Les données sont dans js/genealogyCore.js (CATEGORIES)
 // et js/genealogyChronology.js.
@@ -1129,7 +1129,7 @@ function genCatChrono(body) {
     body.appendChild(genEl('p', 'gen-cat-note', t('tools.genealogy_chrono_source', { src: G.CHRONOLOGY_SOURCE })));
 }
 
-// La case « Tradition » d'un roi : les années de la création (✓ ancré, ≈ ajusté) et en dessous les années avant J.-C. ; pour un roi d'Israël, l'année du roi de Juda.
+// La case « Tradition » d'un roi : les années de la création (✓ ancré, ≈ ajusté) et en dessous les années avant J.-C. ; pour un roi d'Israël, l'année du roi de Juda.
 function genChronoTradCell(king) {
     const G = GenealogyChronology;
     const cell = genEl('div', 'gen-chrono-dates is-trad');

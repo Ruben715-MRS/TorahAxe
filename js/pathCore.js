@@ -1,16 +1,16 @@
 // =========================================================================
 // === TORAHAXE — LE CHEMIN (הדרך) : MONDES, NIVEAUX, ÉTOILES, DÉBLOCAGE (pur, sans DOM, testé) ===
 // =========================================================================
-// « Halakha » vient de halakh, « marcher » : le Chemin est un parcours commun que tous les joueurs suivent dans le même ordre, celui de la vie juive :
+// « Halakha » vient de halakh, « marcher » : le Chemin est un parcours commun que tous les joueurs suivent dans le même ordre, celui de la vie juive :
 // les FONDATIONS (Monde 0), puis MA JOURNÉE (du réveil au soir), CHABBAT, L'ANNÉE (les fêtes, dans l'ordre de Tichri) et MA MAISON (cacheroute, mézouza,
 // tsédaka, parole, famille). Chaque monde a quelques NIVEAUX puis un BOSS ; le Tanakh et l'histoire sont dans des ÎLES rattachées au monde qu'elles
 // éclairent (la sortie d'Égypte à Pessah, les Hasmonéens à ’Hanouka…). Le plan complet et ses raisons : docs/le-chemin.md.
 //
 // Ce module ne touche ni au DOM ni au stockage : il dit quels mondes et niveaux existent, ce qui est ouvert, combien d'étoiles vaut une partie, quel est
-// le « monde du moment » (celui de la fête qui approche, ouvert même s'il n'est pas encore atteint) et compose les questions d'un niveau à partir des
+// le « monde du moment » (celui de la fête qui approche, ouvert même s'il n'est pas encore atteint) et compose les questions d'un niveau à partir des
 // séries rédigées (js/pathLessons.js) et des jeux existants (js/transmissionGameCore.js…). L'écran est dans js/app/path.js.
 //
-// Un monde « soon » est annoncé sur la carte mais pas encore jouable (son contenu n'est pas écrit). Les identifiants des niveaux (`reveil-2`,
+// Un monde « soon » est annoncé sur la carte mais pas encore jouable (son contenu n'est pas écrit). Les identifiants des niveaux (`reveil-2`,
 // `reveil-boss`) servent de clés à la progression enregistrée : ne pas les renommer, ne pas réordonner les niveaux d'un monde jouable.
 
 (function (root, factory) {
@@ -42,7 +42,7 @@
     ];
 
     // Les mondes du chemin principal, dans l'ordre. `levels` : les niveaux ordinaires (le boss est ajouté par levelsOf) ; un monde `soon` n'a que des titres.
-    // `feast` : l'identifiant de la fête (js/hebrewCalendarCore.js) qui fait de ce monde le « monde du moment » ; `alsoFeasts` : d'autres
+    // `feast` : l'identifiant de la fête (js/hebrewCalendarCore.js) qui fait de ce monde le « monde du moment » ; `alsoFeasts` : d'autres
     // périodes qui l'ouvrent aussi (l'Omer, que l'on compte dès Pessah, ouvre le monde de Chavouot une fois Pessah passé).
     var WORLDS = [
         {
@@ -423,7 +423,7 @@
         return out;
     }
 
-    // « Je connais déjà » : le monde suivant s'ouvre sans finir celui-ci (Monde 0 seulement).
+    // « Je connais déjà » : le monde suivant s'ouvre sans finir celui-ci (Monde 0 seulement).
     function skipWorld(progress, worldId) {
         var out = normalizeProgress(progress);
         var w = findWorld(worldId);
@@ -451,8 +451,8 @@
         return levelsOf(world).filter(function (l) { return !l.boss && starsOf(progress, l.id) > 0; }).length;
     }
 
-    // Un monde est ouvert : le premier, toujours ; un autre, quand le monde jouable qui le précède est fini (son boss réussi) ou passé (« je connais
-    // déjà »). Les mondes annoncés ne comptent pas comme une étape : le monde jouable suivant s'ouvre après le dernier monde jouable fini.
+    // Un monde est ouvert : le premier, toujours ; un autre, quand le monde jouable qui le précède est fini (son boss réussi) ou passé (« je connais
+    // déjà »). Les mondes annoncés ne comptent pas comme une étape : le monde jouable suivant s'ouvre après le dernier monde jouable fini.
     // `season` : l'identifiant du monde du moment (voir seasonOf), ouvert quoi qu'il arrive.
     function isWorldUnlocked(world, progress, season) {
         if (!isPlayable(world)) return false;
@@ -526,7 +526,7 @@
     // --- Le monde du moment --------------------------------------------------------------------------------------------------------------------------
     // `feasts` : [{ id, fixed, last }] (js/hebrewCalendarCore.js, feastsOf, sur l'année en cours et la suivante) ; `today` : le jour (nombre de jours fixe).
     // Renvoie { worldId, feast, days, ongoing, playable } pour la fête la plus proche qui a un monde, si elle est dans moins de SEASON_LEAD_DAYS jours ou
-    // en cours ; null sinon. `playable` : faux tant que le monde n'est qu'annoncé (l'écran peut alors dire « bientôt »).
+    // en cours ; null sinon. `playable` : faux tant que le monde n'est qu'annoncé (l'écran peut alors dire « bientôt »).
     function seasonOf(feasts, today) {
         var best = null;
         (feasts || []).forEach(function (f) {
@@ -614,7 +614,7 @@
         return settle(run, choice === q.answer, choice);
     }
 
-    // Une réponse à une question « dans l'ordre » : la suite des indices d'étapes choisie, complète.
+    // Une réponse à une question « dans l'ordre » : la suite des indices d'étapes choisie, complète.
     function answerOrder(run, order) {
         var q = current(run);
         if (run.over || !q || run.resolved || q.kind !== 'ordre' || !Array.isArray(order) || order.length !== q.steps.length) return [];
@@ -642,13 +642,13 @@
         };
     }
 
-    // « Revoir ce qu'on a vu » : la leçon de fin de niveau (comme dans HistoriAxe), proposée au bilan sans être imposée, et relisible depuis la carte.
+    // « Revoir ce qu'on a vu » : la leçon de fin de niveau (comme dans HistoriAxe), proposée au bilan sans être imposée, et relisible depuis la carte.
     // `run` : la partie qui vient de se finir (ou rien, depuis la carte) ; `earned` : le niveau est réussi (la fiche est gagnée). Renvoie
     //   { levelId, boss, fiches: [{ levelId, title, fiche }], missed: [item], seen: [item] } :
     //   - fiches : ce qu'il faut retenir, seulement si le niveau est réussi : sa fiche ; au boss, celles de tous les niveaux du monde ;
     //   - missed : les questions ratées, dans l'ordre où elles sont venues ;
     //   - seen : toutes les questions de la partie ; sans partie, toutes celles du niveau (au boss, rien : les fiches du monde le résument).
-    // Un item rédigé : { kind: 'choix' | 'ordre', id, q, answer (texte, ou liste des étapes pour « dans l'ordre »), explain, src, rite, missed } ;
+    // Un item rédigé : { kind: 'choix' | 'ordre', id, q, answer (texte, ou liste des étapes pour « dans l'ordre »), explain, src, rite, missed } ;
     // un item tiré d'un jeu : { kind: 'jeu', id, game, raw, missed } (l'écran le décrit comme le jeu lui-même).
     function recapItem(q, missed) {
         if (q.kind === 'jeu') return { kind: 'jeu', id: q.id, game: q.game, raw: q.raw, missed: missed };

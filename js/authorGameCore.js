@@ -1,19 +1,19 @@
 // =========================================================================
-// === TORAHAXE — « AUTEUR ET ŒUVRE » : LES RÈGLES DU JEU DE LA BIBLIOTHÈQUE (pur, sans DOM, testé) ===
+// === TORAHAXE — « AUTEUR ET ŒUVRE » : LES RÈGLES DU JEU DE LA BIBLIOTHÈQUE (pur, sans DOM, testé) ===
 // =========================================================================
 // Dix questions à quatre propositions, 100 points chacune, tirées de la Bibliothèque (js/libraryCore.js : qui a écrit quoi, quand et où) :
-//  - « author » : qui a écrit cette œuvre ? (quatre questions) ;
-//  - « work » : lequel de ces quatre livres a été écrit par tel maître ? (trois) ;
-//  - « era » : à quelle époque cette œuvre a-t-elle été écrite ? (deux) ;
-//  - « oldest » : lequel de ces quatre livres est le plus ancien (ou le plus récent) ? (une).
+//  - « author » : qui a écrit cette œuvre ? (quatre questions) ;
+//  - « work » : lequel de ces quatre livres a été écrit par tel maître ? (trois) ;
+//  - « era » : à quelle époque cette œuvre a-t-elle été écrite ? (deux) ;
+//  - « oldest » : lequel de ces quatre livres est le plus ancien (ou le plus récent) ? (une).
 // Trois séries : tout, les Richonim (1040-1500), les 'Aharonim (depuis 1500). (Avant 1040, trop peu d'œuvres ont un auteur unique et connu pour faire une série à part.)
 // La mécanique de partie (questions, score, suite, jeu à plusieurs) est celle de js/quizCore.js.
 //
-// SEULS DES CAS SANS DISCUSSION. Les œuvres du complément de la Bibliothèque (bib : true), datées par la vie de leur auteur, sont posées pour « qui a écrit ? » et « quelle époque ? » (si toute la vie de l'auteur tient dans une époque), jamais pour « le plus ancien ». La Bibliothèque garde toutes les nuances (école, anonyme, attribution traditionnelle) ; le jeu, lui, n'interroge que :
-//  - pour « qui a écrit ? » et « lequel a écrit ? » : les œuvres d'un auteur unique et connu (celles de AUTHORS ci-dessous), sans attribution traditionnelle qui diffère des historiens
-//    (le Zohar, le Séfer HaHinoukh, le Bahir… sont exclus), et dont le titre ne contient pas le nom de l'auteur (« Commentaire de Rachi » n'est pas une question) ;
-//  - pour « quelle époque ? » : les œuvres datées sur moins de soixante ans, tout entières dans une époque et à trente ans au moins d'une frontière entre deux époques ;
-//  - pour « le plus ancien » : des œuvres datées sur moins de soixante ans, sans attribution discutée, séparées d'au moins quarante ans les unes des autres.
+// SEULS DES CAS SANS DISCUSSION. Les œuvres du complément de la Bibliothèque (bib : true), datées par la vie de leur auteur, sont posées pour « qui a écrit ? » et « quelle époque ? » (si toute la vie de l'auteur tient dans une époque), jamais pour « le plus ancien ». La Bibliothèque garde toutes les nuances (école, anonyme, attribution traditionnelle) ; le jeu, lui, n'interroge que :
+//  - pour « qui a écrit ? » et « lequel a écrit ? » : les œuvres d'un auteur unique et connu (celles de AUTHORS ci-dessous), sans attribution traditionnelle qui diffère des historiens
+//    (le Zohar, le Séfer HaHinoukh, le Bahir… sont exclus), et dont le titre ne contient pas le nom de l'auteur (« Commentaire de Rachi » n'est pas une question) ;
+//  - pour « quelle époque ? » : les œuvres datées sur moins de soixante ans, tout entières dans une époque et à trente ans au moins d'une frontière entre deux époques ;
+//  - pour « le plus ancien » : des œuvres datées sur moins de soixante ans, sans attribution discutée, séparées d'au moins quarante ans les unes des autres.
 // Les noms d'auteurs de AUTHORS sont ceux d'usage courant. Les dates sont celles de la Bibliothèque. À relire par une personne compétente, en particulier la liste AUTHORS.
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./quizCore.js'), require('./libraryCore.js'));
@@ -152,8 +152,8 @@
         return BOUNDARIES.length;
     }
 
-    // Le titre donne-t-il le nom de l'auteur ? (« Commentaire de Rachi sur la Torah », « Hidouchim du Ritva », « Piské HaRosh », « Biour HaGra »…) : un mot du titre, avec ou sans
-    // l'article « ha » collé, ou une suite de mots, est un des noms de l'auteur.
+    // Le titre donne-t-il le nom de l'auteur ? (« Commentaire de Rachi sur la Torah », « Hidouchim du Ritva », « Piské HaRosh », « Biour HaGra »…) : un mot du titre, avec ou sans
+    // l'article « ha » collé, ou une suite de mots, est un des noms de l'auteur.
     function leaks(work) {
         var a = AUTHORS[work.authorId];
         if (!a) return false;
@@ -171,7 +171,7 @@
     // Une œuvre dont on peut demander l'époque : datée sur moins de soixante ans (ou, pour le complément de la Bibliothèque, par une vie d'auteur tout entière dans une époque), loin des frontières.
     function eraAsked(work) {
         if (work.trad || EXCLUDED[work.id]) return false;
-        // Une œuvre datée par la vie de son auteur (« life ») : sûre seulement si toute cette vie tient dans une même époque ; les dates « vers », « mort en » et « contemporain » ne suffisent pas.
+        // Une œuvre datée par la vie de son auteur (« life ») : sûre seulement si toute cette vie tient dans une même époque ; les dates « vers », « mort en » et « contemporain » ne suffisent pas.
         if (work.bib) { if (work.life !== 'life' || work.approx) return false; }
         else if (work.to - work.from > MAX_SPAN) return false;
         if (eraIndex(work.from) !== eraIndex(work.to)) return false;
@@ -272,7 +272,7 @@
 
     var BUILDERS = { author: qAuthor, work: qWork, era: qEra, oldest: qOldest };
 
-    // `rounds` questions. Un type qui ne peut pas être construit dans la série (peu d'œuvres) est remplacé par « qui a écrit ? ».
+    // `rounds` questions. Un type qui ne peut pas être construit dans la série (peu d'œuvres) est remplacé par « qui a écrit ? ».
     function pick(section, rng, rounds) {
         var used = {};
         var types = Quiz.shuffle(TYPES_PLAN, rng).slice(0, rounds);

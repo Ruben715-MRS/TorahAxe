@@ -1,8 +1,8 @@
 // =========================================================================
-// === « DÉFI GUÉMATRIA » : LE JEU DU CALCUL DES MOTS (onglet « Jouer ») ===
+// === « DÉFI GUÉMATRIA » : LE JEU DU CALCUL DES MOTS (onglet « Jouer ») ===
 // =========================================================================
 // Les règles, le choix des mots et le calcul sont dans js/gimGameCore.js (pur, testé) ; l'écran et son déroulé viennent de js/app/quiz-ui.js (préfixe `gimgame`). Ici : la série et
-// le chronomètre facultatif (le « défi » : de quoi additionner à la main, voir GimGameCore.timeFor ; à zéro, la question est comptée fausse), la question selon son type (lettre, mot,
+// le chronomètre facultatif (le « défi » : de quoi additionner à la main, voir GimGameCore.timeFor ; à zéro, la question est comptée fausse), la question selon son type (lettre, mot,
 // nombre, même valeur) et la fiche, qui montre le calcul lettre par lettre. Les mots hébreux sont isolés du texte français (FSI/PDI) pour que les nombres ne se déplacent pas.
 // Tout ce qui vient des données passe par textContent.
 
@@ -64,7 +64,7 @@ function gimgameRender() {
     const q = GimGameCore.question(g);
     QuizUI.status('gimgame', g);
     document.getElementById('gimgame-question').textContent = t('gimgame.ask_' + q.type);
-    // L'objet de la question en grand : la lettre, le mot, ou (« lequel vaut ? ») le nombre.
+    // L'objet de la question en grand : la lettre, le mot, ou (« lequel vaut ? ») le nombre.
     if (q.type === 'word') QuizUI.word('gimgame', String(q.value), true);
     else QuizUI.word('gimgame', q.type === 'letter' ? q.letter : q.word.he, false);
     const numbers = q.type === 'letter' || q.type === 'value';
@@ -73,7 +73,7 @@ function gimgameRender() {
     else QuizUI.timerHide('gimgame');
 }
 
-// « ש 300 + ל 30 + ו 6 + ם 40 = 376 » (le calcul standard : une lettre finale vaut comme la lettre ordinaire).
+// « ש 300 + ל 30 + ו 6 + ם 40 = 376 » (le calcul standard : une lettre finale vaut comme la lettre ordinaire).
 function gimgameSum(he) {
     const b = GimGameCore.breakdown(he);
     return b.parts.map(p => gimgameHe(p.letter) + ' ' + p.value).join(' + ') + ' = ' + b.total;

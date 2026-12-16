@@ -2,7 +2,7 @@
 // === TORAHAXE — LE HADRAN ET LE KADDICH DU SIYOUM : CE QU'ON DIT À LA FIN D'UN TRAITÉ (données, sans DOM) ===
 // =========================================================================
 // Affiché par l'écran du diplôme (js/app/siyoum.js) pour un siyoum de Michna ou de Talmud (SiyoumCore.hasHadran). Le nom du traité est inséré à la
-// place de {name} (en hébreu : « מַסֶּכֶת ברכות »). Le Hadran se dit trois fois ; suivent le Yéhi ratsone et les dix fils de Rav Papa (non donnés ici :
+// place de {name} (en hébreu : « מַסֶּכֶת ברכות »). Le Hadran se dit trois fois ; suivent le Yéhi ratsone et les dix fils de Rav Papa (non donnés ici :
 // l'écran renvoie au siddour), puis, pour un traité de Guémara, le Kaddich du siyoum (KADDICH, plus bas), avec un minyan.
 //
 // À RELIRE PAR UN RAV : la vocalisation, la traduction et la remarque sur l'usage (dire trois fois, Kaddich avec un minyan) n'ont pas été vérifiées
@@ -20,7 +20,7 @@
         fr: 'Nous reviendrons à toi, {name}, et tu reviendras à nous ; notre pensée est sur toi, {name}, et ta pensée est sur nous ; nous ne t’oublierons pas, {name}, et tu ne nous oublieras pas, ni dans ce monde-ci, ni dans le monde à venir.'
     };
 
-    // Le texte, le nom du traité inséré : { he, translit, fr }. `names` : { he (« ברכות »), fr (« Berakhot ») }.
+    // Le texte, le nom du traité inséré : { he, translit, fr }. `names` : { he (« ברכות »), fr (« Berakhot ») }.
     function hadran(names) {
         var heName = 'מַסֶּכֶת ' + (names && names.he ? names.he : '');
         var frName = names && names.fr ? names.fr : '';

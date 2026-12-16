@@ -1,8 +1,8 @@
 // =========================================================================
-// === « FAMILLES DE RACINES » : LE JEU DES RACINES HÉBRAÏQUES (onglet « Jouer ») ===
+// === « FAMILLES DE RACINES » : LE JEU DES RACINES HÉBRAÏQUES (onglet « Jouer ») ===
 // =========================================================================
 // Les règles et les familles sont dans js/rootGameCore.js (pur, testé : vingt et une racines régulières, mot par mot, tirées du dictionnaire) ; l'écran et son déroulé viennent de
-// js/app/quiz-ui.js (préfixe `rootgame`). Ici : la série jouée, la question selon son type (intrus, « lequel vient de la racine ? », « quelle est la racine ? ») et la fiche, qui montre
+// js/app/quiz-ui.js (préfixe `rootgame`). Ici : la série jouée, la question selon son type (intrus, « lequel vient de la racine ? », « quelle est la racine ? ») et la fiche, qui montre
 // toute la famille de la racine avec la traduction de chaque mot. Les mots hébreux sont isolés du texte français (FSI/PDI). Pas de chrono. Tout ce qui vient des données passe par
 // textContent.
 
@@ -49,12 +49,12 @@ function rootgameRender() {
     const q = RootGameCore.question(g);
     QuizUI.status('rootgame', g);
     document.getElementById('rootgame-question').textContent = t('rootgame.ask_' + q.type);
-    // L'objet de la question en grand : la racine (« lequel vient de ? »), le mot (« quelle racine ? »), rien pour l'intrus.
+    // L'objet de la question en grand : la racine (« lequel vient de ? »), le mot (« quelle racine ? »), rien pour l'intrus.
     QuizUI.word('rootgame', q.type === 'family' ? RootGameCore.rootShown(q.root) : q.type === 'root' ? q.word.he : '', false);
     QuizUI.options('rootgame', q, option => ({ label: option.label, lang: 'he' }), rootgameAnswer);
 }
 
-// « קֹדֶשׁ (sainteté) ; קָדַשׁ (être saint) ; … » : toute la famille d'une racine.
+// « קֹדֶשׁ (sainteté) ; קָדַשׁ (être saint) ; … » : toute la famille d'une racine.
 function rootgameFamily(r) {
     return RootGameCore.family(r).map(w => rootgameHe(w.he) + ' (' + w.fr + ')').join(' ; ');
 }

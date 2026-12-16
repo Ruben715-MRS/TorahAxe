@@ -1,5 +1,5 @@
 // =========================================================================
-// === BOUSSOLE DU KOTEL (écran de l'Atelier, groupe « Bible et tradition ») ===
+// === BOUSSOLE DU KOTEL (écran de l'Atelier, groupe « Bible et tradition ») ===
 // =========================================================================
 // Montre dans quelle direction se trouve le Kotel (Jérusalem) depuis le lieu de l'écran Zmanim (ou la position de l'appareil). Le cap vient de js/compassCore.js
 // (grand cercle, ou ligne droite sur la carte, au choix) ; le capteur de l'iPhone donne le nord MAGNÉTIQUE, corrigé de la déclinaison (js/geomagCore.js, WMM 2025)
@@ -9,7 +9,7 @@
 // Tout ce qui s'affiche passe par textContent / attributs SVG, jamais par du HTML. Contenu halakhique (le choix du calcul) : à relire par une personne compétente.
 
 const KOTEL_PREFS_KEY = 'kotelPrefs';
-const KOTEL_FACING_DEG = 3;           // « face au Kotel » à ±3°
+const KOTEL_FACING_DEG = 3;           // « face au Kotel » à ±3°
 
 let kotelPrefs = { method: 'great', declination: true, alignmentWave: true };
 let kotelPlace = null;                // { name, lat, lon } : le lieu de Zmanim, ou la position de l'appareil
@@ -104,7 +104,7 @@ function kotelOnOrientation(e) {
 
 // Dans l'app iPhone, le cap vient du plugin natif Compass (ios/App/App/CompassPlugin.swift, Core Location) : aucune autorisation à demander,
 // aucun bouton à toucher, l'aiguille tourne dès l'ouverture de l'écran. Sans ce plugin (navigateur, ancienne version de l'app), on passe par
-// les événements « deviceorientation » de la WebView.
+// les événements « deviceorientation » de la WebView.
 function kotelNativeCompass() {
     const c = window.Capacitor;
     try { return c && c.isNativePlatform && c.isNativePlatform() && c.Plugins && c.Plugins.Compass ? c.Plugins.Compass : null; }
@@ -114,7 +114,7 @@ let kotelNativeHandle = null;
 let kotelSlow = false;                // aucune mesure depuis un moment : on invite à bouger le téléphone
 
 // Hors app native, la boussole démarre d'elle-même partout où le système le permet (Android, navigateurs) et, sur iPhone, dès que l'autorisation a
-// déjà été accordée. Sinon (« auto » vrai, aucun geste de l'utilisateur) iOS refuse de poser la question : le bouton « Activer la boussole » reste
+// déjà été accordée. Sinon (« auto » vrai, aucun geste de l'utilisateur) iOS refuse de poser la question : le bouton « Activer la boussole » reste
 // alors le seul moyen, car la fenêtre d'autorisation d'Apple ne peut s'ouvrir que sur un toucher.
 let kotelAutoTimer = 0;
 let kotelSlowTimer = 0;
@@ -387,7 +387,7 @@ function kotelRender() {
     stage.appendChild(kotelDial(c.dir.bearing));
     body.appendChild(stage);
 
-    // La boussole de l'appareil : juste sous le cadran, au-dessus de la bulle « Cadran fixe ». Elle disparaît une fois activée.
+    // La boussole de l'appareil : juste sous le cadran, au-dessus de la bulle « Cadran fixe ». Elle disparaît une fois activée.
     if (!c.dir.here && (kotelSensor === 'off' || kotelSensor === 'denied' || kotelSensor === 'none')) {
         const btn = kotelEl('button', 'tool-history-chip kt-sensor', '🧭 ' + t('tools.kotel_sensor_on'));
         btn.type = 'button';

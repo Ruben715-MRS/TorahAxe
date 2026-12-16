@@ -85,7 +85,7 @@
         ["Pour chaque personne, offrir un sacrifice pour le péché commis par inadvertance", "Lévitique 5:1"],
         ["Offrir un sacrifice en cas de doute sur une faute passible de ce sacrifice", "Lévitique 5:17-18"],
         ["Offrir un sacrifice de réparation pour une faute précise (détournement de biens sacrés, vol, relation avec une servante fiancée…)", "Lévitique 5:15 ; 5:21-25 ; 19:20-21"],
-        ["Offrir le sacrifice « à valeur variable » (olé ve-yored), selon ses moyens", "Lévitique 5:1,11"],
+        ["Offrir le sacrifice « à valeur variable » (olé ve-yored), selon ses moyens", "Lévitique 5:1,11"],
         ["Confesser sa faute devant Dieu (vidouï), avec ou sans sacrifice", "Nombres 5:6"],
         ["Pour un zav guéri, offrir un sacrifice", "Lévitique 15:13"],
         ["Pour une zava guérie, offrir un sacrifice", "Lévitique 15:28"],

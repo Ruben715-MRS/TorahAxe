@@ -2,9 +2,9 @@
 // === LES DIX JOURS DE PÉNITENCE : LA CARTE DE L'ACCUEIL ET L'ÉCRAN ===
 // =========================================================================
 // Du 3 au 8 Tichri (Roch Hachana, le jeûne de Guedalia et la veille de Kippour ont leur propre carte), la carte de droite de l'accueil
-// devient la carte des dix jours (pourpre) : une jauge « jour N / 10 » jusqu'à Kippour.
+// devient la carte des dix jours (pourpre) : une jauge « jour N / 10 » jusqu'à Kippour.
 // L'écran : le sens de ces jours, ce qui change dans la prière (et ce qu'on fait si l'on s'est trompé), le Chabbat Chouva, la veille de Kippour,
-// et une barre fixe « Lois et coutumes » (Kippour) | « Séli'hot » | « Siddour ». Les jours viennent de RochHachanaCore.tenDays.
+// et une barre fixe « Lois et coutumes » (Kippour) | « Séli'hot » | « Siddour ». Les jours viennent de RochHachanaCore.tenDays.
 
 let tdReturn = 'screen-main';
 

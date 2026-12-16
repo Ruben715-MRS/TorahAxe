@@ -20,7 +20,7 @@ let kevPromise = null;
 let kevLand = null;
 let kevZones = null;           // data/world-land-10-zones.json : la côte en 1:10 m autour des zones denses (facultatif)
 let kevLandPromise = null;
-let kevBorders = false;         // « Frontières actuelles » cochée (réglage gardé sur l'appareil)
+let kevBorders = false;         // « Frontières actuelles » cochée (réglage gardé sur l'appareil)
 let kevBordersData = null;      // { world, levant } : data/world-borders.json et data/levant-borders.json
 let kevBordersPromise = null;
 let kevMap = null;
@@ -263,7 +263,7 @@ function kevOpenSheet(kind, from) {
     add('all', t('tools.kevarim_filter_all_' + kind), total, '');
     opts.forEach(o => add(o.id, o.fr, o.n, o.color));
     sheet.appendChild(list);
-    // Les maîtres sans rite indiqué (patriarches, tannaïm…) ne relèvent d'aucun des trois : le total « Tous les rites » les compte.
+    // Les maîtres sans rite indiqué (patriarches, tannaïm…) ne relèvent d'aucun des trois : le total « Tous les rites » les compte.
     if (kind === 'rite') sheet.appendChild(kevNode('p', 'tool-small kev-sheet-note', t('tools.kevarim_rite_note')));
     back.appendChild(sheet);
     motionEnter(back);
@@ -530,7 +530,7 @@ function kevEnsureMap() {
     map.on('load', () => {
         map.addSource('land', { type: 'geojson', data: kevLand });
         map.addLayer({ id: 'land-fill', type: 'fill', source: 'land', paint: { 'fill-color': KEV_LAND[theme] } });
-        // Le Levant plus fin (Natural Earth 1:50 m, le fond des cartes bibliques) par-dessus le planisphère, pour la vue « Terre d'Israël ».
+        // Le Levant plus fin (Natural Earth 1:50 m, le fond des cartes bibliques) par-dessus le planisphère, pour la vue « Terre d'Israël ».
         if (typeof countriesData !== 'undefined' && countriesData && countriesData.geo) {
             map.addSource('levant', { type: 'geojson', data: countriesData.geo });
             map.addLayer({ id: 'levant-fill', type: 'fill', source: 'levant', paint: { 'fill-color': KEV_LAND[theme] } });
@@ -575,7 +575,7 @@ function kevEnsureMap() {
         map.on('resize', kevScheduleLabels);
         map.on('mouseenter', 'kev-dot', () => { map.getCanvas().style.cursor = 'pointer'; });
         map.on('mouseleave', 'kev-dot', () => { map.getCanvas().style.cursor = ''; });
-        // Quand la carte bouge, le bouton « Voir sur la carte » suit : présent si le maître est sorti de la vue, absent sinon.
+        // Quand la carte bouge, le bouton « Voir sur la carte » suit : présent si le maître est sorti de la vue, absent sinon.
         map.on('moveend', () => { if (kevSelectedId) kevRenderFiche(kevFiltered()); });
         kevUpdateMap(kevFiltered());
         kevRenderFiche(kevFiltered());
@@ -599,7 +599,7 @@ let kevLabels = [];             // [{ el, kind, lon, lat, w, h, minZoom, maxZoom
 let kevLabelDots = [];          // les points visibles [{ lon, lat, r }] : les noms de pays et de mers ne les recouvrent pas
 let kevLabelFrame = 0;
 
-// Le rayon d'un point avec son liseré blanc, comme dans la couche « kev-halo » (7, 9 ou 11 px selon le nombre de maîtres).
+// Le rayon d'un point avec son liseré blanc, comme dans la couche « kev-halo » (7, 9 ou 11 px selon le nombre de maîtres).
 function kevDotRadius(n) { return n >= 4 ? 11 : n >= 2 ? 9 : 7; }
 
 function kevBuildLabels(list) {
@@ -694,7 +694,7 @@ function kevFitView() {
     if (kevMapReady && kevMap) kevMap.fitBounds(KEV_VIEWS[kevView].bounds, { padding: 12, duration: 600 });
 }
 
-// Le bouton « Frontières » posé sur la carte : charge les lignes au premier affichage, puis montre ou cache les deux couches.
+// Le bouton « Frontières » posé sur la carte : charge les lignes au premier affichage, puis montre ou cache les deux couches.
 function kevToggleBorders(on) {
     kevBorders = !!on;
     try { localStorage.setItem(KEV_BORDERS_KEY, kevBorders ? '1' : '0'); } catch (e) { /* stockage indisponible : réglage non gardé */ }

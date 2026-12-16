@@ -5,7 +5,7 @@
 // serveur. iOS limite à 64 le nombre de notifications en attente : on ne programme donc que les plus proches (quelques jours), et l'on recalcule
 // à chaque ouverture de l'app, après chaque changement de réglage, de lieu ou d'opinion.
 //
-// Les rappels, comme dans CalJ (« Réglages › Rappels ») :
+// Les rappels, comme dans CalJ (« Réglages › Rappels ») :
 //  - bougies de Chabbat et de fête : un délai avant l'allumage ;
 //  - Hanouka : chaque soir, à la sortie des étoiles (le vendredi : avant les bougies de Chabbat), avec le nombre de bougies ;
 //  - compte de l'Omer : à la sortie des étoiles ou au coucher, avec le texte du compte ou un simple rappel ;
@@ -26,7 +26,7 @@
     // Les horaires qu'on peut rappeler (les clés de ZmanimCore.zmanim), dans l'ordre de la journée.
     var CUSTOM_KEYS = ['alot', 'misheyakir', 'netz', 'shemaMa', 'shemaGra', 'tefilaMa', 'tefilaGra', 'chatzot', 'minchaGedola', 'minchaKetana', 'plagMa', 'plag', 'shkia', 'fastEnd', 'tzeit', 'rabbenuTam', 'chatzotLayla'];
     var CANDLE_BEFORE = [0, 15, 20, 30, 45, 60, 90];              // minutes avant l'allumage (0 : à l'heure)
-    var OFFSETS = [-30, -20, -15, -10, -5, 0, 5, 10, 15, 20, 30, 45, 60];   // minutes AVANT l'horaire (0 : à l'heure ; négatif : APRÈS, comme le « +20 min » de CalJ)
+    var OFFSETS = [-30, -20, -15, -10, -5, 0, 5, 10, 15, 20, 30, 45, 60];   // minutes AVANT l'horaire (0 : à l'heure ; négatif : APRÈS, comme le « +20 min » de CalJ)
     var RC_MOMENTS = ['eve14', 'eve', 'morning'];                  // les moments de l'alerte Roch 'Hodesh, dans l'ordre d'affichage (le rappel peut en avoir plusieurs)
     var MAX_PENDING = 40;                                        // iOS : 64 notifications en attente au plus, partagées avec le reste de l'app
 
@@ -199,7 +199,7 @@
     }
 
     // --- Les textes ----------------------------------------------------------------------------------------------------------------------
-    // Le texte du compte de l'Omer : « 8 jours, soit une semaine et un jour ».
+    // Le texte du compte de l'Omer : « 8 jours, soit une semaine et un jour ».
     function omerCount(n, tr) {
         var weeks = Math.floor(n / 7), days = n % 7;
         if (n < 7) return n === 1 ? tr('tools.zmr_omer_1') : tr('tools.zmr_omer_days', { n: n });

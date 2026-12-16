@@ -1,15 +1,15 @@
 // =========================================================================
 // === ÉCRITURE RACHI DES COMMENTAIRES : LE RÉGLAGE PARTAGÉ (Tanakh, Michna, Talmud) ===
 // =========================================================================
-// Les règles sont dans js/rashiScriptCore.js (pur, testé). Ici : le stockage, le réglage affiché dans le panneau « Commentateurs » de chaque lecteur, et l'application au texte d'un commentaire.
+// Les règles sont dans js/rashiScriptCore.js (pur, testé). Ici : le stockage, le réglage affiché dans le panneau « Commentateurs » de chaque lecteur, et l'application au texte d'un commentaire.
 // Deux réglages gardés sur l'appareil : l'écriture des commentaires (`torahaxe_rashiscript_v1` : off / rashi / all) et la police (`torahaxe_rashi_font_v1` : imprimée par défaut, ou Noto), appliquée
-// au document (<html data-rashi-font>) que lit le CSS. Les voyelles du commentaire suivent le réglage « Voyelles et accents / Sans voyelles » de chaque lecteur ; les accents ne sont pas dans
+// au document (<html data-rashi-font>) que lit le CSS. Les voyelles du commentaire suivent le réglage « Voyelles et accents / Sans voyelles » de chaque lecteur ; les accents ne sont pas dans
 // la police, ils sont retirés (TorahCore.rashiScriptText). Tout le texte passe par des nœuds texte, jamais par du HTML.
 
 const RashiScript = (function () {
     'use strict';
     const SCOPE_KEY = 'torahaxe_rashiscript_v1';
-    const LEGACY_KEY = 'torahaxe_tanakh_rashiscript_v1';   // l'ancienne case du Tanakh (« Rachi en écriture Rachi »)
+    const LEGACY_KEY = 'torahaxe_tanakh_rashiscript_v1';   // l'ancienne case du Tanakh (« Rachi en écriture Rachi »)
     const FONT_KEY = 'torahaxe_rashi_font_v1';
 
     const read = key => { try { return localStorage.getItem(key); } catch (e) { return null; } };

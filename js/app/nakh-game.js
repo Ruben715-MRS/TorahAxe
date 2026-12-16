@@ -1,8 +1,8 @@
 // =========================================================================
-// === « DANS QUEL LIVRE DU NAKH ? » : LE JEU DU VERSET ET DU CHAPITRE (onglet « Jouer ») ===
+// === « DANS QUEL LIVRE DU NAKH ? » : LE JEU DU VERSET ET DU CHAPITRE (onglet « Jouer ») ===
 // =========================================================================
-// Les règles sont dans js/nakhGameCore.js (pur, testé) et la disposition des 34 livres dans js/nakhRefs.js. Trois modes : « Livre » (un verset tiré au hasard : de quel livre ?, avec des
-// indices qui coûtent des points), « Livre et chapitre » (une fois le livre trouvé, le chapitre, en un seul essai, avec des points selon l'écart) et « Contenu » (le résumé d'un chapitre, sans
+// Les règles sont dans js/nakhGameCore.js (pur, testé) et la disposition des 34 livres dans js/nakhRefs.js. Trois modes : « Livre » (un verset tiré au hasard : de quel livre ?, avec des
+// indices qui coûtent des points), « Livre et chapitre » (une fois le livre trouvé, le chapitre, en un seul essai, avec des points selon l'écart) et « Contenu » (le résumé d'un chapitre, sans
 // le nom du livre). Ici : le chargement (les résumés des chapitres, 100 Ko, à l'ouverture ; le texte des seuls livres tirés, au lancement de la partie), les versets affichés, le choix du
 // livre (Neviim ou Ketouvim, puis la grille des livres), le sélecteur de chapitre et la fiche. La traduction française (Bible du Rabbinat) est facultative et sans effet sur les points.
 // Tout ce qui vient des données passe par textContent.
@@ -119,7 +119,7 @@ function nakhgameStart() {
     });
 }
 
-// Le statut : « Verset n sur 5 » ou « Résumé n sur 5 » selon le mode.
+// Le statut : « Verset n sur 5 » ou « Résumé n sur 5 » selon le mode.
 function nakhgameStatus(g) {
     QuizUI.status('nakhgame', g);
     if (g.mode === 'content' && !g.multi) document.getElementById('nakhgame-status').textContent = t('nakhgame.status_content', { n: g.index + 1, total: g.questions.length, score: g.score });
@@ -226,8 +226,8 @@ function nakhgameDrawBooks() {
     });
 }
 
-// --- Le chapitre (mode « Livre et chapitre ») ------------------------------------------------------------------------------------------------------
-// Le sélecteur : le numéro en grand, une barre, des boutons − et + (et ±10 dans un grand livre), « Valider ». Le chapitre de départ est le milieu du livre.
+// --- Le chapitre (mode « Livre et chapitre ») ------------------------------------------------------------------------------------------------------
+// Le sélecteur : le numéro en grand, une barre, des boutons − et + (et ±10 dans un grand livre), « Valider ». Le chapitre de départ est le milieu du livre.
 function nakhgameDrawChapter() {
     const g = nakhgame;
     const box = document.getElementById('nakhgame-chapter');
@@ -309,7 +309,7 @@ function nakhgameGuessBook(book) {
     const g = nakhgame;
     const events = NakhGameCore.guessBook(g, book);
     if (!events.length) return;
-    // Le bon livre en mode « Livre et chapitre » : on passe au chapitre.
+    // Le bon livre en mode « Livre et chapitre » : on passe au chapitre.
     if (events.includes('book')) {
         arcadeSound('good');
         nakhgameDrawAsk();
@@ -373,7 +373,7 @@ function nakhgameContinue() {
     nakhgameRender();
 }
 
-// « Lire le chapitre » : ouvre le Tanakh sur le chapitre de la question, « Retour » ramène à la partie en cours.
+// « Lire le chapitre » : ouvre le Tanakh sur le chapitre de la question, « Retour » ramène à la partie en cours.
 function nakhgameOpenChapter() {
     const q = nakhgame && NakhGameCore.question(nakhgame);
     if (!q) return;

@@ -1,7 +1,7 @@
 // === ZOOM DE L'APPLICATION ===
 // Le zoom au pincement et le double-tap sont désactivés partout, sauf sur les cartes
 // (planisphère des tombeaux, carte biblique), où le pincement sert à zoomer dans la carte.
-// iOS Safari ignore « user-scalable=no » : on bloque donc les gestes ici.
+// iOS Safari ignore « user-scalable=no » : on bloque donc les gestes ici.
 (function () {
     'use strict';
     var MAP_SELECTOR = '.tool-countries-map, .maplibregl-map, .maplibregl-canvas-container';

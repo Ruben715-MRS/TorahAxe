@@ -2,7 +2,7 @@
 // === LES LIVRES D'ÉTUDE (Tanya, Michné Torah, 'Hovot Halevavot… : règles) ===
 // =========================================================================
 // Pur, sans DOM : testé dans tests/sefarimCore.test.js. Les données (data/sefarim/, scripts/build_sefarim.js) : un livre = des parties, une partie = des
-// chapitres, un chapitre = des paragraphes. Une position est { part, chapter, para } (rangs depuis 0) ; un « rang » est le numéro d'un paragraphe compté
+// chapitres, un chapitre = des paragraphes. Une position est { part, chapter, para } (rangs depuis 0) ; un « rang » est le numéro d'un paragraphe compté
 // depuis le début du livre (0 = le premier), ce qui permet de découper un livre en parts égales (plan d'étude).
 
 (function (root, factory) {
@@ -95,9 +95,9 @@
     }
 
     // --- La leçon de Tanya du jour -----------------------------------------------------------------------------------------
-    // daily : data/sefarim/tanya/daily.json ({ regular, leap } : « Kislev-19 » → [partie, chapitre, paragraphe]) ; date : { month, day, leap, monthDays }
+    // daily : data/sefarim/tanya/daily.json ({ regular, leap } : « Kislev-19 » → [partie, chapitre, paragraphe]) ; date : { month, day, leap, monthDays }
     // (la date hébraïque du jour ; monthDays : le nombre de jours du mois ; leap : l'année où le cycle a commencé, le 19 Kislev, est embolismique). La leçon va du repère du jour au repère suivant dans le texte, ou à la fin du livre.
-    // Un mois de 29 jours qui a pourtant un repère « 30 » (’Hechvan et Kislev des années courtes) : le 29, on étudie aussi la leçon du 30.
+    // Un mois de 29 jours qui a pourtant un repère « 30 » (’Hechvan et Kislev des années courtes) : le 29, on étudie aussi la leçon du 30.
     // Renvoie { from, to } (positions ; `to` exclu, null = jusqu'à la fin du livre) ou null (pas de repère pour ce jour).
     function tanyaLesson(daily, date) {
         if (!daily || !date) return null;
@@ -116,10 +116,10 @@
     function pos3(a) { return { part: a[0], chapter: a[1], para: a[2] }; }
 
     // --- La Bibliothèque : les rayons -------------------------------------------------------------------------------------
-    // Chaque livre de data/sefarim/index.json est rangé dans un rayon (son identifiant). Les entrées « @… » sont les textes qui ont
+    // Chaque livre de data/sefarim/index.json est rangé dans un rayon (son identifiant). Les entrées « @… » sont les textes qui ont
     // leur propre écran : le Tanakh, la Michna, le Talmud et Pirké Avot (dans la Michna). Le Tikkoun n'est pas sur l'étagère :
     // son texte est celui du Houmach (dans le Tanakh), c'est une façon de le lire. Un livre ajouté à
-    // l'index sans rayon n'est pas perdu : il va dans « Autres livres » (shelves). Les noms français sont dans ui/fr.json (sefarim.shelf_*).
+    // l'index sans rayon n'est pas perdu : il va dans « Autres livres » (shelves). Les noms français sont dans ui/fr.json (sefarim.shelf_*).
     var SHELVES = [
         { id: 'textes', he: 'תורה שבכתב ושבעל פה', items: ['@tanakh', '@michna', '@talmud'] },
         { id: 'halakha', he: 'הלכה', items: ['rambam', 'kitsour', 'hinoukh'] },
@@ -128,7 +128,7 @@
     ];
     var LINKS = ['@tanakh', '@michna', '@talmud', '@avot'];
 
-    // Les rayons à afficher : [{ id, he, items }], sans les livres absents de l'index, avec « autres » pour les livres sans rayon.
+    // Les rayons à afficher : [{ id, he, items }], sans les livres absents de l'index, avec « autres » pour les livres sans rayon.
     function shelves(index) {
         var books = (index && index.books) || [];
         var known = {};

@@ -3,7 +3,7 @@
 // =========================================================================
 // HistoriAxe propose vingt modes de jeu et un écran de fin très riche (XP, ligue, séries, pièces,
 // trophées, partage). TorahAxe n'est qu'un aperçu : un seul thème choisi ouvre directement le mode
-// « frise » classique (js/app/frise.js, js/app/game-start.js, js/app/axes-rounds.js, repris tels
+// « frise » classique (js/app/frise.js, js/app/game-start.js, js/app/axes-rounds.js, repris tels
 // quels d'HistoriAxe), sans écran de choix d'axes ni de mode, et un écran de fin minimal, sans rien
 // de ce qui suppose un compte.
 
@@ -26,7 +26,7 @@ function startingLives() { return 3; }
 function expeditionCap(list) { return list; }
 
 // --- Lancement d'un thème ------------------------------------------------------------------------
-// Même mécanisme que l'« Année entière » d'HistoriAxe (js/app/themes-screens.js: openYearTheme) :
+// Même mécanisme que l'« Année entière » d'HistoriAxe (js/app/themes-screens.js: openYearTheme) :
 // selectedYearTheme fait que getCurrentTheme() renvoie ce thème sans jamais toucher à bdd/aux index
 // de catégories, qui n'existent pas dans TorahAxe.
 function openFriseTheme(theme, fromScreen) {
@@ -207,7 +207,7 @@ function showToast(message, duration = 2800) {
     }, duration);
 }
 
-// Mémorisation des « points faibles » (js/storage.js: srsRecord) : TorahAxe n'a pas l'écran de
+// Mémorisation des « points faibles » (js/storage.js: srsRecord) : TorahAxe n'a pas l'écran de
 // révision qui l'exploite (js/app/selection-revision.js), donc rien à enregistrer.
 function srsRecord() { }
 

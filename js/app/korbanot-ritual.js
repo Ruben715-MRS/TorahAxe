@@ -1,5 +1,5 @@
 // =========================================================================
-// === LES KORBANOT : LE RITUEL, OÙ ET COMMENT (huitième onglet de « Offrandes et sacrifices ») ===
+// === LES KORBANOT : LE RITUEL, OÙ ET COMMENT (huitième onglet de « Offrandes et sacrifices ») ===
 // =========================================================================
 // On choisit une sorte d'offrande ; l'écran dit où on l'abat, où va le sang (avec l'autel dessiné vu du dessus), ce qu'on fait du reste du sang et de
 // la viande, et jusqu'à quand on peut la manger (avec une ligne de temps). Les données sont dans js/korbanotRitualData.js (testé) ; les schémas

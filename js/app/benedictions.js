@@ -1,7 +1,7 @@
 // =========================================================================
-// === GUIDE DES BÉNÉDICTIONS : QUE DIRE SUR QUEL ALIMENT (écran de l'onglet « Explorer ») ===
+// === GUIDE DES BÉNÉDICTIONS : QUE DIRE SUR QUEL ALIMENT (écran de l'onglet « Explorer ») ===
 // =========================================================================
-// Une recherche (« banane », « pizza », « bouillon »…) et un filtre par bénédiction (Hamotsi, Mezonot, Haguafen, Haets, Haadama, Chéhakol) sur la liste
+// Une recherche (« banane », « pizza », « bouillon »…) et un filtre par bénédiction (Hamotsi, Mezonot, Haguafen, Haets, Haadama, Chéhakol) sur la liste
 // du Guide des bénédictions du Beth Loubavitch, avec ses notes. Au-dessus de la liste, les six textes, qui ouvrent le Siddour (Birkhot haNéhénin).
 // Les données sont dans js/benedictionsData.js, la recherche dans js/benedictionsCore.js (testée), les textes de l'écran sous `tools.ben_*` de
 // ui/fr.json. Outil d'étude, pas une décision de halakha. Tout passe par textContent, jamais par du HTML.
@@ -115,7 +115,7 @@ function benRender() {
     benRenderRows();
 }
 
-// « Mon plat » : on compose un plat (ingrédients, poids ou pourcentages) et l'outil donne la bénédiction de l'Ikar. Calcul : BenedictionsCore.ikarOf.
+// « Mon plat » : on compose un plat (ingrédients, poids ou pourcentages) et l'outil donne la bénédiction de l'Ikar. Calcul : BenedictionsCore.ikarOf.
 const IKAR_MAX = 6;
 let ikarRows = [{ b: 'haadama', pct: 60, principal: false, liant: false }, { b: 'chehakol', pct: 40, principal: false, liant: false }];
 const IKAR_MSG = {
@@ -132,7 +132,7 @@ function benIkarPanel() {
     const panel = benNode('details', 'kor-details ben-ikar');
     panel.id = 'ben-ikar';
     panel.appendChild(benNode('summary', '', 'Mon plat : quelle bénédiction pour mon plat ?'));
-    panel.appendChild(benNode('p', 'tool-small', 'Ajoutez les ingrédients avec leur poids ou leur pourcentage. Cochez « principal » pour l\'ingrédient qui fait le plat, et « liant » pour une farine ou une panure qui ne sert qu\'à lier.'));
+    panel.appendChild(benNode('p', 'tool-small', 'Ajoutez les ingrédients avec leur poids ou leur pourcentage. Cochez « principal » pour l\'ingrédient qui fait le plat, et « liant » pour une farine ou une panure qui ne sert qu\'à lier.'));
     const list = benNode('div', 'ben-ikar-rows');
     panel.appendChild(list);
     const result = benNode('div', 'ben-ikar-result');
@@ -264,7 +264,7 @@ function benHalakhaPanel() {
             sec.examples.forEach(ex => {
                 const li = benNode('li', '', ex.t);
                 if (ex.q && BenedictionsCore.filterFoods({ query: ex.q }).length) {
-                    const link = benNode('button', 'ben-halakha-link', 'Voir « ' + ex.q + ' » dans la liste');
+                    const link = benNode('button', 'ben-halakha-link', 'Voir « ' + ex.q + ' » dans la liste');
                     link.type = 'button';
                     link.onclick = () => benSearchFor(ex.q);
                     li.appendChild(link);
@@ -531,7 +531,7 @@ function benRenderFinalsRule() {
     rule.textContent = t('tools.ben_finals_rule', { rite: D.RITES[benState.rite].fr, food: S.food, drink: S.drink }) + ' ' + D.SHIUR_HINT[benState.rite];
 }
 
-// Les autres bénédictions du groupe « Bénédictions » du Siddour : à la vue de…, odorat, tonnerre, Chéhé'héyanou…
+// Les autres bénédictions du groupe « Bénédictions » du Siddour : à la vue de…, odorat, tonnerre, Chéhé'héyanou…
 const BEN_OTHER = [
     { he: 'ברכות הראייה', fr: 'À la vue de…', desc: 'Merveilles de la nature, lieux, sages et rois, cimetière', ids: ['birkhot-hareiyot'], title: 'Birkhot haRéyiyot' },
     { he: 'ברכות הריח', fr: 'À l\'odorat', desc: 'Aromates, arbustes, herbes, fruits odoriférants', ids: ['birkhot-hareach'], title: 'Birkhot haRéa\'h' },

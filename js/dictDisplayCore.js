@@ -1,8 +1,8 @@
 // =========================================================================
 // === TORAHAXE — RÉGLAGES D'AFFICHAGE DES DICTIONNAIRES (sans DOM) ===
 // =========================================================================
-// Le panneau « Affichage » des dictionnaires hébreu et araméen (js/app/dict-display.js) : chaque élément d'une fiche (nature, fréquence, première occurrence…)
-// ou de l'écran (bouton « S'entraîner », filtres) a un interrupteur. Tout est affiché par défaut. On ne garde que ce qui est CACHÉ, sous la forme
+// Le panneau « Affichage » des dictionnaires hébreu et araméen (js/app/dict-display.js) : chaque élément d'une fiche (nature, fréquence, première occurrence…)
+// ou de l'écran (bouton « S'entraîner », filtres) a un interrupteur. Tout est affiché par défaut. On ne garde que ce qui est CACHÉ, sous la forme
 // {"pos":false,…} : un interrupteur ajouté plus tard est donc affiché sans que personne ait à y toucher, et une valeur abîmée revient à l'affichage complet.
 
 (function (root, factory) {

@@ -1,8 +1,8 @@
 // =========================================================================
-// === « MAÎTRES ET ÉLÈVES » : LE JEU SUR LA CHAÎNE DE TRANSMISSION (onglet « Jouer ») ===
+// === « MAÎTRES ET ÉLÈVES » : LE JEU SUR LA CHAÎNE DE TRANSMISSION (onglet « Jouer ») ===
 // =========================================================================
 // Les règles sont dans js/transmissionGameCore.js (pur, testé) ; le contenu dans la chaîne de transmission (js/transmissionCore.js). L'écran et son déroulé
-// viennent de js/app/quiz-ui.js ; ici : le choix de la section et la fiche après chaque réponse. Le jeu se lance depuis l'onglet « Jouer » ou depuis l'écran de la
+// viennent de js/app/quiz-ui.js ; ici : le choix de la section et la fiche après chaque réponse. Le jeu se lance depuis l'onglet « Jouer » ou depuis l'écran de la
 // chaîne (`screen-tool-transmission`) et rend la main à l'écran d'où il vient. Pas de répétition espacée : les questions sont tirées au hasard dans les liens
 // sûrs. Tout ce qui vient des données passe par textContent.
 
@@ -21,7 +21,7 @@ function openTransmissionGame(fromScreen) {
 }
 
 function trgameBack() {
-    // Venu de l'écran de la chaîne, qui a pu être rouvert depuis la partie (« Voir la chaîne ») : son « Retour » ramène alors à l'accueil, pas à la partie.
+    // Venu de l'écran de la chaîne, qui a pu être rouvert depuis la partie (« Voir la chaîne ») : son « Retour » ramène alors à l'accueil, pas à la partie.
     if (trgameReturn === 'screen-tool-transmission' && toolReturns.transmission === 'screen-trgame') toolReturns.transmission = 'screen-main';
     gamesBackTo(trgameReturn);
 }
@@ -69,8 +69,8 @@ function trgameRender() {
     QuizUI.options('trgame', q, option => ({ label: option.label, he: option.he }), trgameAnswer);
 }
 
-// « Rabbi Meïr (son père, discuté), Rabbi Akiva » : les noms d'une liste de liens, avec la nature du lien quand ce n'est pas un simple maître,
-// et « discuté » pour un lien que seule la tradition tardive rapporte (« ? » sur la carte).
+// « Rabbi Meïr (son père, discuté), Rabbi Akiva » : les noms d'une liste de liens, avec la nature du lien quand ce n'est pas un simple maître,
+// et « discuté » pour un lien que seule la tradition tardive rapporte (« ? » sur la carte).
 function trgameNames(links) {
     return links.map(x => {
         const notes = [];
@@ -98,7 +98,7 @@ function trgameAnswer(choice) {
     QuizUI.resolve('trgame', g, q, choice, info);
 }
 
-// Le bouton « Voir la chaîne » ouvre la carte sur le sage de la question ; « Retour » ramène à la partie en cours.
+// Le bouton « Voir la chaîne » ouvre la carte sur le sage de la question ; « Retour » ramène à la partie en cours.
 function trgameOpenChain() {
     const g = trgame;
     const q = g && TransmissionGameCore.question(g);

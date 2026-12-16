@@ -1,7 +1,7 @@
 // =========================================================================
-// === TORAHAXE — RAPPEL « CITATION AU BON MOMENT » : QUOI ENVOYER, ET QUAND (calculs purs, sans DOM) ===
+// === TORAHAXE — RAPPEL « CITATION AU BON MOMENT » : QUOI ENVOYER, ET QUAND (calculs purs, sans DOM) ===
 // =========================================================================
-// L'utilisateur choisit une à trois heures par jour (réglages : « Rappel de citation »). À chacune, une notification locale de l'iPhone porte une
+// L'utilisateur choisit une à trois heures par jour (réglages : « Rappel de citation »). À chacune, une notification locale de l'iPhone porte une
 // citation : la première heure, la citation du jour (celle de la carte, du widget et de tête du fil) ; les suivantes, les citations suivantes du fil du jour
 // (js/quoteFeedCore.js). Rien ne dépend du lieu ni des Zmanim : l'heure est celle de l'appareil.
 // Les notifications sont programmées sur 7 jours au plus (iOS en garde 64 en attente, partagées avec les rappels des Zmanim : js/notifications.js) et renouvelées
@@ -60,7 +60,7 @@
 
     // Le texte de la notification : `tr` traduit (injecté, pour rester testable).
     function describe(item, tr) {
-        return { title: tr('quote.rem_title'), body: '« ' + item.fr + ' » — ' + item.auteur };
+        return { title: tr('quote.rem_title'), body: '« ' + item.fr + ' » — ' + item.auteur };
     }
 
     return { MAX_TIMES: MAX_TIMES, MAX_PENDING: MAX_PENDING, HORIZON_DAYS: HORIZON_DAYS, DEFAULT_TIME: DEFAULT_TIME, defaults: defaults, normalize: normalize, validTime: validTime, plan: plan, describe: describe };

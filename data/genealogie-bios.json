@@ -1,7 +1,7 @@
 {
   "v": 1,
-  "sources": "Courtes notices rédigées d'après le texte biblique (Bible du Rabbinat 1899, data/tanakh) ; ce qui vient de la tradition est introduit par « selon Rachi », « selon le Midrash », etc. Seules les personnes sur lesquelles le texte dit quelque chose ont une notice. À relire par une personne compétente.",
-  "style": "Une à trois phrases, au présent de narration. Le texte biblique d'abord, sans reprendre la filiation seule ; la tradition (Talmud, Midrash, Rachi) est introduite par « selon » et nommée avec sa source. Noms écrits comme dans l'arbre ; apostrophes typographiques (’) ; espaces insécables avant ; : » et après «. Seules les personnes dont le texte dit quelque chose ont une notice.",
+  "sources": "Courtes notices rédigées d'après le texte biblique (Bible du Rabbinat 1899, data/tanakh) ; ce qui vient de la tradition est introduit par « selon Rachi », « selon le Midrash », etc. Seules les personnes sur lesquelles le texte dit quelque chose ont une notice. À relire par une personne compétente.",
+  "style": "Une à trois phrases, au présent de narration. Le texte biblique d'abord, sans reprendre la filiation seule ; la tradition (Talmud, Midrash, Rachi) est introduite par « selon » et nommée avec sa source. Noms écrits comme dans l'arbre ; apostrophes typographiques (’) ; espaces insécables avant ; : » et après «. Seules les personnes dont le texte dit quelque chose ont une notice.",
   "bios": {
     "adam": {"t": "Premier homme, façonné de la poussière du sol, Dieu insuffle en lui un souffle de vie et le place dans le jardin d’Éden. Il mange du fruit défendu et est chassé du jardin. Il vit 930 ans et engendre des fils et des filles.", "ref": "Gn 2:7 ; 3:23 ; 5:5"},
     "eve": {"t": "Première femme, tirée d’Adam et nommée « Ève », car elle est « la mère de tout vivant ». Elle enfante Caïn et Abel, puis Seth après la mort d’Abel.", "ref": "Gn 2:22 ; 3:20 ; 4:1-2, 25"},

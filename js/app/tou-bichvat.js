@@ -3,7 +3,7 @@
 // =========================================================================
 // La veille et le jour de Tou Bichvat, la carte de droite de l'accueil devient la carte de Tou Bichvat (verte) : une jauge des sept espèces goûtées.
 // Elle ouvre l'écran : les sept espèces (Deutéronome 8:8) à cocher, chacune avec sa bénédiction d'avant et d'après, et une barre fixe
-// « Lois et coutumes » | « Bénédictions » (l'outil des bénédictions) | « Siddour » (Birkhot haNéhénin, Bérakha méeïn chalosh).
+// « Lois et coutumes » | « Bénédictions » (l'outil des bénédictions) | « Siddour » (Birkhot haNéhénin, Bérakha méeïn chalosh).
 // La phase et les espèces viennent de js/touBichvatCore.js ; la jauge, de checkRing (js/app/pourim.js).
 
 const TBV_KEY = 'torahaxe_toubichvat_v1';

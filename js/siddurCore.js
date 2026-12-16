@@ -2,15 +2,15 @@
 // === LE SIDDOUR SÉFARADE DES JOURS DE SEMAINE : QUELLE VARIANTE DIT-ON AUJOURD'HUI ? (calculs purs, sans DOM) ===
 // =========================================================================
 // Le texte (data/siddur/, en hébreu vocalisé, domaine public, voir scripts/build_siddur.js) est celui d'un siddour imprimé : il porte ses
-// consignes en petits caractères (<small>) : « בקיץ: » (en été), « בחורף: » (en hiver), « בעשרת ימי תשובה: », « בראש חדש: », « בחנוכה: »…
-// Ce fichier lit ces consignes et dit, pour un jour hébraïque donné, quelle variante s'applique : « on » (oui), « off » (non) ou « unknown »
-// (on ne sait pas : par exemple « בתענית יחיד », un jeûne que seul le fidèle connaît).
+// consignes en petits caractères (<small>) : « בקיץ: » (en été), « בחורף: » (en hiver), « בעשרת ימי תשובה: », « בראש חדש: », « בחנוכה: »…
+// Ce fichier lit ces consignes et dit, pour un jour hébraïque donné, quelle variante s'applique : « on » (oui), « off » (non) ou « unknown »
+// (on ne sait pas : par exemple « בתענית יחיד », un jeûne que seul le fidèle connaît).
 //
 // Règle d'or : on NE RETOUCHE JAMAIS le texte. Le résultat sert à mettre en valeur la variante du jour et à estomper les autres : rien n'est
-// supprimé, rien n'est déplacé (une consigne comme « עֹשֶׂה שָׁלוֹם [בעשרת ימי תשובה אומר: הַשָּׁלוֹם] בִּמְרוֹמָיו » REMPLACE un mot : ajouter ou
+// supprimé, rien n'est déplacé (une consigne comme « עֹשֶׂה שָׁלוֹם [בעשרת ימי תשובה אומר: הַשָּׁלוֹם] בִּמְרוֹמָיו » REMPLACE un mot : ajouter ou
 // retirer du texte à notre façon le fausserait). Une consigne que l'on ne reconnaît pas reste telle qu'elle est écrite.
 //
-// Le jour est le jour HÉBRAÏQUE : il change à la sortie des étoiles (hebrewDayFixed), donc Arvit du soir est déjà « demain ».
+// Le jour est le jour HÉBRAÏQUE : il change à la sortie des étoiles (hebrewDayFixed), donc Arvit du soir est déjà « demain ».
 // Contenu halakhique écrit à la main (la table des consignes, les dates des changements de saison) : **à relire par une personne compétente**.
 // Testé dans tests/siddurCore.test.js. Écran : js/app/siddur.js.
 
@@ -54,13 +54,13 @@
     }
     var NIQQUD = /[֑-ׇ]/g;
     function stripNiqqud(s) { return s.replace(NIQQUD, ''); }
-    var HEB_POINTS = /[\u0591-\u05BD\u05BF-\u05C7]/;       // les voyelles et signes de cantillation (pas le maqaf « ־ », qui est un trait d'union)
+    var HEB_POINTS = /[\u0591-\u05BD\u05BF-\u05C7]/;       // les voyelles et signes de cantillation (pas le maqaf « ־ », qui est un trait d'union)
     function hasHebrew(s) { return /[א-ת]/.test(s); }
     function norm(s) { return stripNiqqud(s.replace(/\u05BE/g, ' ')).replace(/["״”“'׳־\-–]/g, ' ').replace(/\s+/g, ' ').trim(); }
 
     // --- Les consignes ---------------------------------------------------------------------------------------------------------------------
-    // Les mots-clés d'une consigne (sans voyelles ni guillemets) : chacun est une « raison » de dire la variante ; une consigne qui en cite plusieurs
-    // vaut pour l'une OU l'autre (« בראש חודש ובחול המועד » : Roch 'Hodesh ou 'Hol haMoed). L'ordre compte : le plus précis d'abord.
+    // Les mots-clés d'une consigne (sans voyelles ni guillemets) : chacun est une « raison » de dire la variante ; une consigne qui en cite plusieurs
+    // vaut pour l'une OU l'autre (« בראש חודש ובחול המועד » : Roch 'Hodesh ou 'Hol haMoed). L'ordre compte : le plus précis d'abord.
     var ATOMS = [
         ['aseret', /עשרת ימי תשובה|בעשי ?ת(\s|$)|^עשי ת/],
         ['hoshanaRabba', /הושענא רבה|הושענה רבה/],
@@ -77,7 +77,7 @@
         ['yomTov', /ביום טוב|ביו ט|יום טוב|וביו ט|ויו ט/],
         ['musafDay', /ביום שמתפללים( בו)? מוסף/],        // Chabbat, fête, Roch 'Hodesh, 'Hol haMoed : tous les jours de Moussaf
         ['hanukkah', /חנוכה/],
-        ['hallelFull', /בימים שאין גומרים בהם את ההלל/],   // « les jours où l'on ne termine pas le Hallel, on saute ce passage » : le passage ne se dit qu'au Hallel complet
+        ['hallelFull', /בימים שאין גומרים בהם את ההלל/],   // « les jours où l'on ne termine pas le Hallel, on saute ce passage » : le passage ne se dit qu'au Hallel complet
         ['purim', /פורים/],
         ['tishaBav', /תשעה באב/],
         ['fastPublic', /תענית (ציבור|צבור)/],
@@ -88,10 +88,10 @@
         ['shabbat', /^בשבת|ובשבת|, בשבת/]
     ];
 
-    // Les consignes propres à Chabbat : elles ne valent pas pour tous les Chabbats (« בשבת שובה » : le Chabbat des dix jours de pénitence ; « בשבת ר"ח » : un Chabbat
-    // qui est aussi Roch 'Hodesh…). Une condition de cette liste REMPLACE les atomes simples qu'elle contient (« shabbat » + « rc » seraient lus « Chabbat OU Roch 'Hodesh »).
+    // Les consignes propres à Chabbat : elles ne valent pas pour tous les Chabbats (« בשבת שובה » : le Chabbat des dix jours de pénitence ; « בשבת ר"ח » : un Chabbat
+    // qui est aussi Roch 'Hodesh…). Une condition de cette liste REMPLACE les atomes simples qu'elle contient (« shabbat » + « rc » seraient lus « Chabbat OU Roch 'Hodesh »).
     var SHABBAT_ATOMS = [
-        ['notYomTovWeekday', /ביום טוב שאינו שבת מדלגים קטע זה/],       // « un jour de fête qui n'est pas Chabbat, on saute ce passage » : le passage se dit tous les autres jours
+        ['notYomTovWeekday', /ביום טוב שאינו שבת מדלגים קטע זה/],       // « un jour de fête qui n'est pas Chabbat, on saute ce passage » : le passage se dit tous les autres jours
         ['notShabbatRc', /(כשלא|שלא|לא) חל ראש (חדש|חודש) בשבת/],
         ['shabbatRc', /חל ראש (חדש|חודש) בשבת/],
         ['shabbatZachor', /בשבת זכור|שבת זכור/],
@@ -103,7 +103,7 @@
         ['shabbatCh', /בשבת (חול המועד|חוה מ|חוהמ)/]
     ];
 
-    // Le début d'une consigne (avant le premier « : », ou toute la consigne s'il n'y en a pas), borné pour ne pas prendre une phrase pour une condition.
+    // Le début d'une consigne (avant le premier « : », ou toute la consigne s'il n'y en a pas), borné pour ne pas prendre une phrase pour une condition.
     function rubricHead(text) {
         var n = norm(text);
         var colon = text.indexOf(':');
@@ -111,7 +111,7 @@
         return { n: n, head: head, endsWithColon: /:\s*$/.test(text.trim()), hasBody: colon >= 0 && hasHebrew(text.slice(colon + 1)) };
     }
 
-    // Une consigne reconnue : { atoms: [...], endsWithColon, hasBody, insert } ; null sinon. `insert` : la consigne annonce un ajout « ici » (« אומר כאן »).
+    // Une consigne reconnue : { atoms: [...], endsWithColon, hasBody, insert } ; null sinon. `insert` : la consigne annonce un ajout « ici » (« אומר כאן »).
     function conditionOf(text) {
         var r = rubricHead(text);
         if (!r.head || r.head.length > 110) return null;
@@ -119,18 +119,18 @@
         var rawHead = text.indexOf(':') >= 0 ? text.slice(0, text.indexOf(':')) : text;
         // (le livre vocalise par erreur un \u00AB \u05D0\u05B5\u05D9\u05DF \u00BB dans les consignes du Hallel : elles restent des consignes)
         if ((rawHead.match(/[\u05B0-\u05BD\u05BF-\u05C7]/g) || []).length > 1 && !/\u05D1\u05D9\u05DE\u05D9\u05DD \u05E9\u05D0\u05D9\u05DF \u05D2\u05D5\u05DE\u05E8\u05D9\u05DD \u05D1\u05D4\u05DD \u05D0\u05EA \u05D4\u05D4\u05DC\u05DC/.test(norm(rawHead))) return null;
-        // « si l'on a oublié… » n'est pas une variante du jour ; mais « בתענית… אומר כאן…, וכן שליח ציבור ששכח… » en est une (elle commence par sa condition)
-        if (/^אם /.test(r.head) || (/שכח/.test(r.head) && !/^ב(תענית|תשעה באב)/.test(r.head))) return null;          // « si l'on a oublié… » : ce n'est pas une variante du jour
+        // « si l'on a oublié… » n'est pas une variante du jour ; mais « בתענית… אומר כאן…, וכן שליח ציבור ששכח… » en est une (elle commence par sa condition)
+        if (/^אם /.test(r.head) || (/שכח/.test(r.head) && !/^ב(תענית|תשעה באב)/.test(r.head))) return null;          // « si l'on a oublié… » : ce n'est pas une variante du jour
         var atoms = [];
         ATOMS.forEach(function (a) { if (a[1].test(r.head) && atoms.indexOf(a[0]) === -1) atoms.push(a[0]); });
-        // « רק בשבת שובה » etc. : « שבת » seul reste « shabbat » ; « חול המועד פסח » ne doit pas aussi compter comme « ch » générique
+        // « רק בשבת שובה » etc. : « שבת » seul reste « shabbat » ; « חול המועד פסח » ne doit pas aussi compter comme « ch » générique
         if (atoms.indexOf('chPesach') !== -1 || atoms.indexOf('chSukkot') !== -1) atoms = atoms.filter(function (x) { return x !== 'ch'; });
         for (var si = 0; si < SHABBAT_ATOMS.length; si++) if (SHABBAT_ATOMS[si][1].test(r.head)) { atoms = [SHABBAT_ATOMS[si][0]]; break; }
         if (!atoms.length) return null;
         return { atoms: atoms, endsWithColon: r.endsWithColon, hasBody: r.hasBody, insert: /(אומר|אומרים|מוסיפים|מוסיף) כאן/.test(r.head), psalm: /מזמור זה/.test(r.head), says: /ואומרים$/.test(r.head) };
     }
 
-    // « été / hiver » : la même consigne sert à deux choses (Machiv haRouah / Morid hatal, et Barekh alénou / Barekhénou). Le corps du texte les distingue.
+    // « été / hiver » : la même consigne sert à deux choses (Machiv haRouah / Morid hatal, et Barekh alénou / Barekhénou). Le corps du texte les distingue.
     function refineSeason(atoms, bodyText) {
         if (atoms.indexOf('summer') === -1 && atoms.indexOf('winter') === -1) return atoms;
         var b = norm(bodyText);
@@ -140,7 +140,7 @@
 
     // --- Les variantes dans un segment ---------------------------------------------------------------------------------------------------
     // Annote l'arbre d'un segment : un nœud peut recevoir `m` = { id, atoms, role: 'self' | 'marker' | 'body', label }. Les nœuds de même `id` forment
-    // une variante (marqueur + corps) ; un nœud 'self' est une variante à lui seul (« בעשרת ימי תשובה אומר: הַשָּׁלוֹם »). Un marqueur sans corps
+    // une variante (marqueur + corps) ; un nœud 'self' est une variante à lui seul (« בעשרת ימי תשובה אומר: הַשָּׁלוֹם »). Un marqueur sans corps
     // (une simple consigne) reçoit role 'rubric' : on peut le mettre en valeur, il n'estompe rien.
     function isMarkerText(t) { return !!conditionOf(t); }
 
@@ -155,19 +155,19 @@
             var text = plain(k);
             var cond = conditionOf(text);
             if (!cond) { annotate(k, counter); continue; }
-            if (cond.hasBody) {                                              // « בעשרת ימי תשובה אומר: הַשָּׁלוֹם » : marqueur et corps dans la même balise
+            if (cond.hasBody) {                                              // « בעשרת ימי תשובה אומר: הַשָּׁלוֹם » : marqueur et corps dans la même balise
                 k.m = { id: counter.n++, atoms: refineSeason(cond.atoms, text.slice(text.indexOf(':') + 1)), role: 'self', label: text.slice(0, text.indexOf(':')).trim() };
                 continue;
             }
-            // 9 Av, Arvit : « מנהג ירושלים לומר בערבית של תשעה באב נחם » (sans « : ») annonce tout le passage « Na'hem », jusqu'à « וממשיך : את צמח ».
-            // C'est un bloc replié « pas aujourd'hui » les autres jours ; le « Boné Yérouchalayim » ordinaire qui le suit reste dit.
+            // 9 Av, Arvit : « מנהג ירושלים לומר בערבית של תשעה באב נחם » (sans « : ») annonce tout le passage « Na'hem », jusqu'à « וממשיך : את צמח ».
+            // C'est un bloc replié « pas aujourd'hui » les autres jours ; le « Boné Yérouchalayim » ordinaire qui le suit reste dit.
             if (!cond.endsWithColon && cond.atoms.length === 1 && cond.atoms[0] === 'tishaBav' && /נחם/.test(text)) {
                 var endAt = -1;
                 for (var f = i + 1; f < kids.length; f++) if (kids[f].t === 'tag' && kids[f].n === 'small' && /^וממשיך/.test(plain(kids[f]).trim())) { endAt = f; break; }
                 if (endAt > i) {
                     var nahemId = counter.n++;
                     k.m = { id: nahemId, atoms: cond.atoms, role: 'marker', label: text.trim() };
-                    // Les sauts de ligne qui entourent le passage (« <br><br> ») sont des « écarts » : ni dans le corps (ils feraient un grand vide dans le bloc
+                    // Les sauts de ligne qui entourent le passage (« <br><br> ») sont des « écarts » : ni dans le corps (ils feraient un grand vide dans le bloc
                     // déplié), ni dans le texte voisin (ils feraient un grand vide autour du bloc replié). Le rendu les ignore.
                     var isGap = function (n) { return (n.t === 'tag' && n.n === 'br') || (n.t === 'text' && !n.v.trim()); };
                     var gapM = { id: nahemId, atoms: cond.atoms, role: 'gap' };
@@ -180,14 +180,14 @@
                     continue;
                 }
             }
-            // « בפורים אומרים » (sans « : ») suivi d'une balise de texte : même chose qu'avec « : » (le corps est la balise suivante), sinon le texte de Pourim
-            // resterait affiché en plein Hanouka. On ne le fait que si le marqueur finit par « אומרים » et qu'un vrai corps le suit.
+            // « בפורים אומרים » (sans « : ») suivi d'une balise de texte : même chose qu'avec « : » (le corps est la balise suivante), sinon le texte de Pourim
+            // resterait affiché en plein Hanouka. On ne le fait que si le marqueur finit par « אומרים » et qu'un vrai corps le suit.
             var nx = i + 1;
             while (nx < kids.length && kids[nx].t === 'text' && !kids[nx].v.trim()) nx++;
             var impliedColon = !cond.endsWithColon && /(^|\s)אומרים$/.test(norm(text)) && nx < kids.length && kids[nx].t === 'tag' && kids[nx].n === 'small' &&
                 !isMarkerText(plain(kids[nx])) && hasHebrew(plain(kids[nx]));
             if (!cond.endsWithColon && !impliedColon) { k.m = { id: counter.n++, atoms: cond.atoms, role: 'rubric', label: text.trim() }; continue; }
-            // Un marqueur qui finit par « : » : son corps est le nœud suivant (une balise <small> qui n'est pas un marqueur), ou la suite du texte
+            // Un marqueur qui finit par « : » : son corps est le nœud suivant (une balise <small> qui n'est pas un marqueur), ou la suite du texte
             // jusqu'au marqueur suivant.
             var j = i + 1;
             while (j < kids.length && kids[j].t === 'text' && !kids[j].v.trim()) j++;
@@ -210,9 +210,9 @@
         }
     }
 
-    // La traduction française de l'Arvit (segment « Demeure au milieu de Jérusalem ») contient le passage « Na'hem » du 9 Av : hors 9 Av, on l'ôte, comme on replie le texte.
+    // La traduction française de l'Arvit (segment « Demeure au milieu de Jérusalem ») contient le passage « Na'hem » du 9 Av : hors 9 Av, on l'ôte, comme on replie le texte.
     function frWithoutNahem(fr) {
-        return fr.replace(/Selon l'usage de Jérusalem, à Arvit du 9 Av[\s\S]*?Puis on continue : « Fais germer… »\. /, '');
+        return fr.replace(/Selon l'usage de Jérusalem, à Arvit du 9 Av[\s\S]*?Puis on continue : « Fais germer… »\. /, '');
     }
 
     function analyseSegment(html, counter) {
@@ -222,14 +222,14 @@
     }
 
     // --- Les blocs : une consigne seule dans son segment, suivie de segments de texte ---------------------------------------------------
-    // « בקיץ: » (un segment) puis la bénédiction d'été (le segment suivant) ; « בראש חודש ובחול המועד מוסיפים: » puis tout l'ajout (Yaalé véyavo)…
+    // « בקיץ: » (un segment) puis la bénédiction d'été (le segment suivant) ; « בראש חודש ובחול המועד מוסיפים: » puis tout l'ajout (Yaalé véyavo)…
     // Retourne [{ from, to, atoms, title }] : les segments from..to (inclus) sont le corps ; `from - 1` est la consigne. Les consignes qui ne se
-    // terminent pas par « : » (sauf « אומר כאן ») ne forment pas de bloc : le segment suivant n'est pas forcément à elles (« בראש חדש יש לומר כאן הלל… »).
+    // terminent pas par « : » (sauf « אומר כאן ») ne forment pas de bloc : le segment suivant n'est pas forcément à elles (« בראש חדש יש לומר כאן הלל… »).
     function onlySmall(tree) {
         var kids = tree.c.filter(function (k) { return !(k.t === 'text' && !k.v.trim()); });
         return kids.length > 0 && kids.every(function (k) { return k.t === 'tag' && (k.n === 'small' || (k.n === 'b' && smallsOrEmpty(k))); });
     }
-    // Un gras qui n'entoure que des consignes (ou rien) : le segment reste une consigne (« <small><b></b></small><b> <small>על הניסים…</small></b> »).
+    // Un gras qui n'entoure que des consignes (ou rien) : le segment reste une consigne (« <small><b></b></small><b> <small>על הניסים…</small></b> »).
     function smallsOrEmpty(b) {
         var kids = b.c.filter(function (k) { return !(k.t === 'text' && !k.v.trim()); });
         return kids.every(function (k) { return k.t === 'tag' && (k.n === 'small' || (k.n === 'b' && smallsOrEmpty(k))); });
@@ -243,7 +243,7 @@
         return inner.length && inner.every(function (k) { return k.t === 'tag' && k.n === 'small'; }) ? { t: 'tag', n: 'root', c: kids[0].c } : tree;
     }
 
-    // Les consignes du Hallel (« בימים שאין גומרים בהם את ההלל… ») : dans les sections du Hallel, elles sont vocalisées par endroits et leur corps est en gras (le
+    // Les consignes du Hallel (« בימים שאין גומרים בהם את ההלל… ») : dans les sections du Hallel, elles sont vocalisées par endroits et leur corps est en gras (le
     // reste de la section n'est pas concerné : une consigne vocalisée n'est pas une consigne).
     var HALLEL_RUBRIC = /בימים שאין גומרים בהם את ההלל/;
 
@@ -262,7 +262,7 @@
             if (from >= segments.length) { i++; continue; }
             var next = trees[from];
             var to;
-            if (cond.psalm) {                                                // « …לומר מזמור זה » : le psaume (vocalisé) est le segment suivant, seul
+            if (cond.psalm) {                                                // « …לומר מזמור זה » : le psaume (vocalisé) est le segment suivant, seul
                 if (!HEB_POINTS.test(plain(next))) { i++; continue; }
                 to = from;
             } else if (!onlySmall(next)) {
@@ -400,7 +400,7 @@
         return n;
     }
 
-    // Omer : la ligne du jour N (les lignes « << הַיּוֹם … לָעֹמֶר >> » sont dans l'ordre) → l'indice du segment, ou -1.
+    // Omer : la ligne du jour N (les lignes « << הַיּוֹם … לָעֹמֶר >> » sont dans l'ordre) → l'indice du segment, ou -1.
     function omerSegment(segments, day) {
         var seen = 0;
         for (var i = 0; i < segments.length; i++) {
@@ -445,7 +445,7 @@
     var OCC_HE = { rc: 'ראש חודש', hanouka: 'חנוכה', pourim: 'פורים', chPesach: 'חול המועד פסח', chSukkot: 'חול המועד סוכות' };
     var RC_SECTIONS = ['rh-ordre', 'rh-hallel', 'rh-hallel@34-', 'rh-ouva-letsion', 'rh-chir-chel-yom', 'rh-moussaf', 'rh-barkhi-nafchi', 'rh-qave', 'rh-ketoret', 'rh-alenou'];
     var KEEP_AFTER = ['chacharit-apres-alenou', 'chacharit-treize-principes', 'chacharit-dix-souvenirs'];
-    // Les sections « Hallel » du livre se terminent par la sortie du rouleau et la lecture de Roch 'Hodech (Pin'has) : à partir de ce segment, on ne les montre pas
+    // Les sections « Hallel » du livre se terminent par la sortie du rouleau et la lecture de Roch 'Hodech (Pin'has) : à partir de ce segment, on ne les montre pas
     // quand l'occasion a sa propre lecture (Hanouka, 'Hol haMoed).
     var HALLEL_TAIL_FROM = 34;
 
@@ -475,7 +475,7 @@
     // Un jour de Roch 'Hodech qui n'est ni Chabbat ni jour de fête.
     function isRoshChodeshWeekday(ctx) { return occasionsOf(ctx).indexOf('rc') >= 0; }
 
-    // Les offices de Chabbat un Chabbat d'occasion. Le livre annonce le Hallel dans l'Amida de Chaharit (« en Chabbat Roch 'Hodech, 'Hol haMoed ou Hanouka, on dit ici le Hallel, avant le Kaddich »)
+    // Les offices de Chabbat un Chabbat d'occasion. Le livre annonce le Hallel dans l'Amida de Chaharit (« en Chabbat Roch 'Hodech, 'Hol haMoed ou Hanouka, on dit ici le Hallel, avant le Kaddich »)
     // sans en donner le texte : on le met après l'Amida (sans la sortie du rouleau de Roch 'Hodech qui le suit, la Torah de Chabbat étant celle du livre). À Hanouka, les lectures du
     // second rouleau suivent celle de Chabbat. Au Moussaf de 'Hol haMoed, le mizmor de la fête suit l'Amida.
     function shabbatOfficeFor(group, ids, occ, has) {
@@ -502,20 +502,20 @@
         var has_ = function (o) { return occ.indexOf(o) >= 0; };
         if (has_('rc')) {
             var rc = RC_SECTIONS.slice();
-            // la lecture de Hanouka (les Nessiim) n'est plus une section de l'office : elle est dans la feuille « Lecture de la Torah », avec le choix du jour
-            // Roch 'Hodech et Hanouka : après le psaume du jour, « Mizmor chir 'hanoukat habayit » (psaume 30), puis « Hochi'énou » (ordre du livre d'office de Roch 'Hodech et Hanouka)
+            // la lecture de Hanouka (les Nessiim) n'est plus une section de l'office : elle est dans la feuille « Lecture de la Torah », avec le choix du jour
+            // Roch 'Hodech et Hanouka : après le psaume du jour, « Mizmor chir 'hanoukat habayit » (psaume 30), puis « Hochi'énou » (ordre du livre d'office de Roch 'Hodech et Hanouka)
             if (has_('hanouka') && has('chacharit-chir-chel-yom')) rc.splice(rc.indexOf('rh-chir-chel-yom'), 1, 'rh-chir-chel-yom@0-13', 'chacharit-chir-chel-yom@18-20', 'rh-chir-chel-yom@13-');
-            var trimR = {}; trimR['rh-hallel'] = HALLEL_TAIL_FROM;      // l'onglet « Hallel » s'arrête avant la sortie du rouleau, qui ouvre l'onglet « Lecture de la Torah »
+            var trimR = {}; trimR['rh-hallel'] = HALLEL_TAIL_FROM;      // l'onglet « Hallel » s'arrête avant la sortie du rouleau, qui ouvre l'onglet « Lecture de la Torah »
             return all(rc) ? { ids: head.concat(rc, keep), trim: trimR } : null;
         }
         if (has_('hanouka')) {
-            var han = ['rh-hallel', 'chacharit-tora'];     // la lecture de Hanouka est dans la feuille du bouton « Lecture de la Torah »
+            var han = ['rh-hallel', 'chacharit-tora'];     // la lecture de Hanouka est dans la feuille du bouton « Lecture de la Torah »
             if (!all(han)) return null;
             var trimH = {}; trimH['rh-hallel'] = HALLEL_TAIL_FROM;
             return { ids: head.concat(han, without(tail, ['chacharit-vidoui', 'chacharit-tora'])), trim: trimH };
         }
         if (has_('pourim')) {
-            // la Méguila se lit après Achré, avant la fin d'Ouva lé-Tsion (« Véata kadoch ») ; la Torah de Pourim (Amalek) se lit comme en semaine
+            // la Méguila se lit après Achré, avant la fin d'Ouva lé-Tsion (« Véata kadoch ») ; la Torah de Pourim (Amalek) se lit comme en semaine
             var pou = ['pourim-jour', 'chacharit-tora', 'chacharit-achre', 'pourim-meguila', 'pourim-chochanat-yaakov'];
             if (!all(pou)) return null;
             return { ids: head.concat(pou, without(tail, ['chacharit-vidoui', 'chacharit-tora', 'chacharit-achre'])), trim: {} };
@@ -532,7 +532,7 @@
 
     // L'office du jour : { ids, trim } pour `base` ('chacharit', 'minha', 'arvit'), d'après les sections de la semaine (`ids`), les occasions du jour et les sections que le livre
     // contient (`available`, facultatif). `trim` : { identifiant de section : premier segment à ne pas montrer }. Un jour ordinaire : les sections de la semaine, telles quelles.
-    // `opts.friday` : le vendredi, avant Chabbat. `base` peut aussi être un groupe de Chabbat (« chabbat-chacharit », « chabbat-moussaf »…) : voir shabbatOfficeFor.
+    // `opts.friday` : le vendredi, avant Chabbat. `base` peut aussi être un groupe de Chabbat (« chabbat-chacharit », « chabbat-moussaf »…) : voir shabbatOfficeFor.
     function officeFor(base, ids, occ, available, opts) {
         var plain = { ids: ids.slice(), trim: {} };
         if (!occ || !occ.length) return plain;
@@ -552,10 +552,10 @@
         return plain;      // Minha : les sections de la semaine (Yaalé véyavo, Al hanissim sont dans l'Amida)
     }
 
-    // --- « Au réveil » en tête de chaque Chaharit ----------------------------------------------------------------------------------------------------
-    // Le groupe « reveil » du livre (Modé Ani, Birkhot haChahar, Birkhot haTora ; chez les autres rites, ses propres sections) précède chaque Chaharit : on le recopie en tête du groupe
-    // de la semaine et de celui de Chabbat (les offices d'occasion, composés sur ces groupes, le reprennent). Sauf chez les Ashkénazes un Chabbat, dont « chabbat-ch-debut » reprend
-    // déjà ces bénédictions. Idempotent : une section déjà présente n'est pas ajoutée deux fois. Retourne les identifiants du groupe « Au réveil » (vide s'il n'y en a pas).
+    // --- « Au réveil » en tête de chaque Chaharit ----------------------------------------------------------------------------------------------------
+    // Le groupe « reveil » du livre (Modé Ani, Birkhot haChahar, Birkhot haTora ; chez les autres rites, ses propres sections) précède chaque Chaharit : on le recopie en tête du groupe
+    // de la semaine et de celui de Chabbat (les offices d'occasion, composés sur ces groupes, le reprennent). Sauf chez les Ashkénazes un Chabbat, dont « chabbat-ch-debut » reprend
+    // déjà ces bénédictions. Idempotent : une section déjà présente n'est pas ajoutée deux fois. Retourne les identifiants du groupe « Au réveil » (vide s'il n'y en a pas).
     var REVEIL_OFFICES = ['chacharit', 'chabbat-chacharit'];
     function reveilIds(groups) {
         var g = (groups || []).filter(function (x) { return x.id === 'reveil'; })[0];
@@ -575,11 +575,11 @@
     }
 
     // --- Yom Tov : Pessah, Chavouot, Souccot, Chémini Atséret et Sim'hat Torah (l'office entier) -----------------------------------------------------
-    // Le livre (data/siddur/) n'a pas d'office de fête à lui : il dit « prier comme en Chabbat » et ne range à part que les textes propres aux trois fêtes (groupe « regalim » : l'Amida,
+    // Le livre (data/siddur/) n'a pas d'office de fête à lui : il dit « prier comme en Chabbat » et ne range à part que les textes propres aux trois fêtes (groupe « regalim » : l'Amida,
     // le Moussaf, les mizmorim). On compose donc l'office du jour avec les sections de Chabbat du livre, celles des trois fêtes, et les deux indications du livre sur la place des mizmorim :
-    // « בשלוש רגלים לפני תפילת ערבית, ובשחרית לאחר יושב בסתר עליון » (regalim-priere), et « אחר השכיבנו אומרים אלה מועדי » (regalim-mizmor-chemini). Rosh Hashana et Yom Kippour n'ont pas d'office ici.
+    // « בשלוש רגלים לפני תפילת ערבית, ובשחרית לאחר יושב בסתר עליון » (regalim-priere), et « אחר השכיבנו אומרים אלה מועדי » (regalim-mizmor-chemini). Rosh Hashana et Yom Kippour n'ont pas d'office ici.
     // Contenu halakhique **à relire par un rav** : le choix des sections de Chabbat et l'ordre. Testé dans tests/siddurCore.test.js.
-    // Une section peut être lue en tranche : « id@a-b » = ses segments a à b-1 (b absent : jusqu'au bout). RANGE_NAMES donne un nom à chaque tranche utilisée.
+    // Une section peut être lue en tranche : « id@a-b » = ses segments a à b-1 (b absent : jusqu'au bout). RANGE_NAMES donne un nom à chaque tranche utilisée.
     var YT_FESTIVALS = { pesach: 'pessah', shavuot: 'chavouot', sukkot: 'souccot', shemini: 'chemini' };
     var YT_NAMES = {
         pessah: { fr: 'Pessah', he: 'פסח' }, chavouot: { fr: 'Chavouot', he: 'שבועות' }, souccot: { fr: 'Souccot', he: 'סוכות' },
@@ -587,7 +587,7 @@
     };
     var RANGE_NAMES = {
         'rh-hallel@34-': { fr: 'Lecture de la Torah', he: 'קריאת התורה' },
-        // Roch 'Hodech et Hanouka : le psaume du jour, puis « Mizmor chir 'hanoukat habayit », puis « Hochi'énou » (le Chir chel yom de Roch 'Hodech est coupé en deux pour l'y glisser)
+        // Roch 'Hodech et Hanouka : le psaume du jour, puis « Mizmor chir 'hanoukat habayit », puis « Hochi'énou » (le Chir chel yom de Roch 'Hodech est coupé en deux pour l'y glisser)
         'rh-chir-chel-yom@0-13': { fr: 'Chir chel yom', he: 'שיר של יום' },
         'chacharit-chir-chel-yom@18-20': { fr: 'Psaume de Hanouka', he: 'מזמור שיר חנוכת הבית' },
         'rh-chir-chel-yom@13-': { fr: 'Hochi\'énou et remise de la Torah', he: 'הושיענו' },
@@ -596,7 +596,7 @@
         'regalim-mizmor-chemini@3-4': { fr: 'Éllé moadé (après Hachkivénou)', he: 'אלה מועדי' }
     };
 
-    // « id@a-b » → { base, from, to } (to : null jusqu'au bout) ; une section entière → { base: id, from: 0, to: null, range: false }.
+    // « id@a-b » → { base, from, to } (to : null jusqu'au bout) ; une section entière → { base: id, from: 0, to: null, range: false }.
     function parseRangeId(id) {
         var m = /^(.+?)@(\d*)-(\d*)$/.exec(String(id));
         if (!m) return { base: String(id), from: 0, to: null, range: false };
@@ -627,7 +627,7 @@
         var mizmor = 'regalim-mizmor-' + fest + '@0-2';           // le mizmor de la fête (sans la consigne du Moussaf de 'Hol haMoed qui le suit dans le livre)
         var ids, trim = {};
         if (base === 'chacharit') {
-            // Psaumes du Chabbat jusqu'à « Yochev besséter » (segment 7 : la consigne « ביו"ט מוסיפים כאן »), le mizmor de la fête, la suite des psaumes, puis comme en Chabbat ;
+            // Psaumes du Chabbat jusqu'à « Yochev besséter » (segment 7 : la consigne « ביו"ט מוסיפים כאן »), le mizmor de la fête, la suite des psaumes, puis comme en Chabbat ;
             // l'Amida des trois fêtes ; le Hallel après l'Amida (comme à Roch 'Hodech : le livre n'en donne pas la place autrement) ; la Torah, la Haftara, Achré.
             ids = ['chabbat-ch-psaumes', mizmor, 'chabbat-ch-psaumes@8-', 'chabbat-ch-pessoukei', 'chabbat-ch-chema', 'regalim-amida', 'hm-hallel', 'chabbat-ch-tora', 'chabbat-ch-haftara', 'chabbat-ch-achre'];
             trim['chabbat-ch-psaumes'] = 8;
@@ -638,7 +638,7 @@
             // Un jour de semaine : comme Minha de semaine (Qorbanot, Achré), sans Tahanoun, avec l'Amida des trois fêtes. Un Chabbat : Minha de Chabbat, avec la Torah.
             ids = shabbat ? ['chabbat-mi-qorbanot', 'chabbat-mi-achre', 'chabbat-mi-ouva-letsion', 'regalim-amida', 'chabbat-mi-alenou'] : ['minha-qorbanot', 'minha-achre', 'regalim-amida', 'minha-alenou'];
         } else if (base === 'arvit') {
-            // Le mizmor de la fête avant Arvit ; Arvit comme en Chabbat ; après Hachkivénou (et « Véchamrou » en Chabbat), « Éllé moadé » ; l'Amida des trois fêtes.
+            // Le mizmor de la fête avant Arvit ; Arvit comme en Chabbat ; après Hachkivénou (et « Véchamrou » en Chabbat), « Éllé moadé » ; l'Amida des trois fêtes.
             ids = [mizmor, 'chabbat-arvit-barekhou', 'chabbat-arvit-chema', 'regalim-mizmor-chemini@3-4', 'chabbat-arvit-chema@13-', 'regalim-amida', 'arvit-alenou'];
             trim['chabbat-arvit-chema'] = 13;
         } else return null;
@@ -658,7 +658,7 @@
         return null;
     }
 
-    // Mé'en chaloch : une ligne du menu « selon ce qu'on a mangé » → 0 (céréales), 1 (vin), 2 (sept espèces), ou -1.
+    // Mé'en chaloch : une ligne du menu « selon ce qu'on a mangé » → 0 (céréales), 1 (vin), 2 (sept espèces), ou -1.
     function mcRowKind(bare) {
         if (/^(אם אכל מזונות|על חמשת מיני דגן)/.test(bare)) return 0;
         if (/^(אם שתה יין|על היין)/.test(bare)) return 1;
@@ -675,8 +675,8 @@
         return out;
     }
 
-    // Le Vidouï et le Tahanoun de Chaharit et de Min'ha (les trois rites) s'arrêtent au Kaddich qui les suit (« Ve'omer hazan Kaddich », « Hazan omer Hatsi Kaddich »,
-    // « Kaddich Chalem », ou, dans le texte séfarade de Chaharit, le Kaddich lui-même). Rend l'indice de ce segment dans `bares` (segments sans voyelles), ou -1.
+    // Le Vidouï et le Tahanoun de Chaharit et de Min'ha (les trois rites) s'arrêtent au Kaddich qui les suit (« Ve'omer hazan Kaddich », « Hazan omer Hatsi Kaddich »,
+    // « Kaddich Chalem », ou, dans le texte séfarade de Chaharit, le Kaddich lui-même). Rend l'indice de ce segment dans `bares` (segments sans voyelles), ou -1.
     // Un jour sans Tahanoun, tout ce qui précède cet indice ne se dit pas ; le Kaddich et la suite restent.
     var TAHANOUN_END = /^(חצי קדיש$|ואומר החזן קדיש|(הש.?ץ|ש.?ץ|החזן) אומר (חצי )?קדיש|קדיש שלם|יתגדל ויתקדש)/;
     function tahanounEnd(bares) {
@@ -684,8 +684,8 @@
         return -1;
     }
 
-    // « Atah horeta » (sortie du rouleau, Chabbat et fêtes) : le segment coupé après « ואין כמעשיך » (les deux premiers versets, que l'on saute un jour de fête qui n'est pas Chabbat), avec
-    // sa traduction coupée après « rien n'égale Tes œuvres. ». Rend { first, second, fr1, fr2 } (deux arbres du même genre que le segment), ou null si le texte n'est pas celui qu'on attend :
+    // « Atah horeta » (sortie du rouleau, Chabbat et fêtes) : le segment coupé après « ואין כמעשיך » (les deux premiers versets, que l'on saute un jour de fête qui n'est pas Chabbat), avec
+    // sa traduction coupée après « rien n'égale Tes œuvres. ». Rend { first, second, fr1, fr2 } (deux arbres du même genre que le segment), ou null si le texte n'est pas celui qu'on attend :
     // le segment s'affiche alors entier.
     var ATA_SPLIT = new RegExp('ואיןכמעשיך'.split('').map(function (l) { return l + '[\\u0591-\\u05C7]*'; }).join('[\\s\\u05BE]*') + '[\\u0591-\\u05C7]*\\s*[:׃]?');
     function splitAtaHoreta(tree, fr) {
@@ -702,14 +702,14 @@
             var second = { t: 'tag', n: 'root', c: [{ t: 'text', v: rest }].concat(tree.c.slice(j + 1)) };
             var f = fr ? /^([\s\S]*?œuvres\.)\s*([\s\S]*)$/.exec(fr) : null;
             // La traduction de l'ensemble est entre guillemets : chaque moitié a les siens.
-            return { first: first, second: second, fr1: f ? f[1].replace(/^«\s*/, '« ') + ' »' : null, fr2: f ? '« ' + f[2].replace(/^«\s*/, '') : fr };
+            return { first: first, second: second, fr1: f ? f[1].replace(/^«\s*/, '« ') + ' »' : null, fr2: f ? '« ' + f[2].replace(/^«\s*/, '') : fr };
         }
         return null;
     }
 
     // --- Les parties proposées en lecture d'une section seule ------------------------------------------------------------------------------
-    // Une section ouverte depuis un rayon dont chaque ligne est une section seule (« Vie », « Bénédictions »…) garde ce rayon pour onglets : « 1 sur 4 », pas
-    // « 1 sur 17 » (tout le groupe du livre, qui rassemble d'autres textes). `rows` : les lignes du rayon (`ids`, `group`, `tanakh`, `recueil`).
+    // Une section ouverte depuis un rayon dont chaque ligne est une section seule (« Vie », « Bénédictions »…) garde ce rayon pour onglets : « 1 sur 4 », pas
+    // « 1 sur 17 » (tout le groupe du livre, qui rassemble d'autres textes). `rows` : les lignes du rayon (`ids`, `group`, `tanakh`, `recueil`).
     function rayonSiblings(rows) {
         if (!rows || !rows.length) return null;
         var ids = [];
@@ -760,17 +760,17 @@
         return limit ? out.slice(0, limit) : out;
     }
 
-    // « Ribono chel olam » : la prière de celui qui a fait un mauvais rêve et en est préoccupé, dite à Birkat Cohanim (Berakhot 55b). Le siddour la place entre
-    // la bénédiction des Cohanim (ou la formule de l'officiant, s'il n'y a pas de Cohanim) et « Sim chalom ». Texte hébreu repris du livre (photos de Ruben).
+    // « Ribono chel olam » : la prière de celui qui a fait un mauvais rêve et en est préoccupé, dite à Birkat Cohanim (Berakhot 55b). Le siddour la place entre
+    // la bénédiction des Cohanim (ou la formule de l'officiant, s'il n'y a pas de Cohanim) et « Sim chalom ». Texte hébreu repris du livre (photos de Ruben).
     // Traduction française écrite pour l'application. **À relire par un rav** (note pour le développeur : jamais affichée).
     var DREAM = {
         label: 'Si tu as fait un mauvais rêve',
         intro: 'Celui qui a fait un mauvais rêve et en est préoccupé récite ce texte après Birkat Cohanim.',
         he: 'רִבּוֹנוֹ שֶׁל עוֹלָם, אֲנִי שֶׁלָּךְ וַחֲלוֹמוֹתַי שֶׁלָּךְ, חֲלוֹם חָלַמְתִּי וְאֵינִי יוֹדֵעַ מַה הוּא. בֵּין שֶׁחָלַמְתִּי אֲנִי לְעַצְמִי, וּבֵין שֶׁחָלְמוּ לִי אֲחֵרִים, (וּבֵין שֶׁאֲנִי חָלַמְתִּי עַל אֲחֵרִים). אִם טוֹבִים הֵם, חַזְּקֵם וְאַמְּצֵם כַּחֲלוֹמוֹתָיו שֶׁל יוֹסֵף הַצַּדִּיק. וְאִם צְרִיכִים רְפוּאָה, רַפְּאֵם כְּמֵי מָרָה עַל־יְדֵי מֹשֶׁה רַבֵּנוּ עָלָיו הַשָּׁלוֹם, וּכְמֵי יְרִיחוֹ עַל־יְדֵי אֱלִישָׁע, וּכְנַעֲמָן מִצָּרַעְתּוֹ, וּכְחִזְקִיָּהוּ מֵחָלְיוֹ. וּכְשֵׁם שֶׁהָפַכְתָּ קִלְלַת בִּלְעָם בֶּן בְּעוֹר מְרָעָה לְטוֹבָה, כֵּן תַּהֲפוֹךְ לִי כָּל־חֲלוֹמוֹתַי לְטוֹבָה וּלְבְרָכָה, וְתִרְצֵנִי בְּרַחֲמֶיךָ הָרַבִּים. יִהְיוּ לְרָצוֹן אִמְרֵי־פִי וְהֶגְיוֹן לִבִּי לְפָנֶיךָ, יְהֹוָה צוּרִי וְגֹאֲלִי:',
-        fr: 'Maître du monde, je suis à Toi et mes rêves sont à Toi. J\'ai fait un rêve et je ne sais pas ce qu\'il est : que je l\'aie rêvé pour moi-même, que d\'autres l\'aient rêvé pour moi (ou que j\'aie rêvé pour d\'autres). S\'ils sont bons, fortifie-les et renforce-les comme les rêves de Joseph le juste. Et s\'ils ont besoin de guérison, guéris-les, comme les eaux de Mara par Moïse notre maître, paix sur lui, comme les eaux de Jéricho par Élisée, comme Naaman de sa lèpre et comme Ézéchias de sa maladie. Et de même que Tu as changé la malédiction de Bilam, fils de Beor, en bénédiction, de même change pour moi tous mes rêves en bien et en bénédiction, et agrée-moi par Tes grandes compassions. « Que les paroles de ma bouche et la méditation de mon cœur soient agréables devant Toi, Éternel, mon Rocher et mon Rédempteur ! »'
+        fr: 'Maître du monde, je suis à Toi et mes rêves sont à Toi. J\'ai fait un rêve et je ne sais pas ce qu\'il est : que je l\'aie rêvé pour moi-même, que d\'autres l\'aient rêvé pour moi (ou que j\'aie rêvé pour d\'autres). S\'ils sont bons, fortifie-les et renforce-les comme les rêves de Joseph le juste. Et s\'ils ont besoin de guérison, guéris-les, comme les eaux de Mara par Moïse notre maître, paix sur lui, comme les eaux de Jéricho par Élisée, comme Naaman de sa lèpre et comme Ézéchias de sa maladie. Et de même que Tu as changé la malédiction de Bilam, fils de Beor, en bénédiction, de même change pour moi tous mes rêves en bien et en bénédiction, et agrée-moi par Tes grandes compassions. « Que les paroles de ma bouche et la méditation de mon cœur soient agréables devant Toi, Éternel, mon Rocher et mon Rédempteur ! »'
     };
-    // Où l'insérer : l'indice du segment (sans voyelles, ponctuation retirée : `bares`) avant lequel il se place, ou -1. C'est le premier « Sim chalom » (ou « Chalom rav », ou son titre)
-    // qui suit de près le dernier verset de la bénédiction des Cohanim (« Yissa … »). Le repérage par le contenu vaut pour les trois rites et pour une section coupée en plages.
+    // Où l'insérer : l'indice du segment (sans voyelles, ponctuation retirée : `bares`) avant lequel il se place, ou -1. C'est le premier « Sim chalom » (ou « Chalom rav », ou son titre)
+    // qui suit de près le dernier verset de la bénédiction des Cohanim (« Yissa … »). Le repérage par le contenu vaut pour les trois rites et pour une section coupée en plages.
     function dreamAnchor(bares) {
         var yissa = /ישא \S+ פניו אליך/, shalom = /^(שים שלום|שלום רב|ברכה לשלום|ברכת השלום)/;
         for (var k = 0; k < bares.length; k++) {

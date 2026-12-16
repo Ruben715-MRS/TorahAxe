@@ -1,18 +1,18 @@
 // =========================================================================
-// === SIDDOUR : « JE PRIE SEUL » (ce qui ne se dit qu'avec un minyan, et ce qui change pour celui qui prie seul) — calculs purs, sans DOM ===
+// === SIDDOUR : « JE PRIE SEUL » (ce qui ne se dit qu'avec un minyan, et ce qui change pour celui qui prie seul) — calculs purs, sans DOM ===
 // =========================================================================
-// Le réglage « Je prie seul » (sdPrefs.alone, js/app/siddur.js) ne SUPPRIME jamais de texte : un passage réservé au minyan reste dans le livre, estompé et
-// marqué « Seul : on saute » (règle d'or de siddurCore.js : on ne retouche pas le texte). Ce fichier dit seulement :
-//   - quels blocs « Avec minyan » on saute quand on prie seul (skipsAlone) et l'infobulle d'une phrase qui l'explique (aloneHint) ;
+// Le réglage « Je prie seul » (sdPrefs.alone, js/app/siddur.js) ne SUPPRIME jamais de texte : un passage réservé au minyan reste dans le livre, estompé et
+// marqué « Seul : on saute » (règle d'or de siddurCore.js : on ne retouche pas le texte). Ce fichier dit seulement :
+//   - quels blocs « Avec minyan » on saute quand on prie seul (skipsAlone) et l'infobulle d'une phrase qui l'explique (aloneHint) ;
 //   - quelles sections sont une lecture publique de la Torah (isTorahReadingSection) ;
 //   - les consignes à ajouter pour celui qui prie seul (aloneNote) : lire la Qédoucha de Yotser et les versets d'Ouva lé-Tsion avec les téamim,
-//     et « El Mélekh néeman » avant le Chéma (rite séfarade).
+//     et « El Mélekh néeman » avant le Chéma (rite séfarade).
 // Contenu halakhique écrit à la main d'après l'arbitrage d'un rav séfarade (les références restent dans les commentaires, jamais à l'écran) :
 //   - Qédoucha de Yotser et Ouva lé-Tsion : le yahid les lit avec les téamim comme un verset de la Torah (Choul'han Aroukh, Ora'h 'Haïm 59:3 et 132:1) ;
 //   - Ouva lé-Tsion : le Targoum araméen ne se dit pas seul (Ora'h 'Haïm 132:1) — il est écrit dans le même segment que les versets : on l'annonce, on ne le coupe pas ;
 //   - Kaddich, Barékhou, Qédoucha et Modim dérabbanan de la répétition, Birkat Kohanim, Lecture de la Torah : minyan (Ora'h 'Haïm 55, 57, 124, 125, 127, 143) ;
 //   - Treize attributs du Tahanoun : prière réservée au minyan (Ora'h 'Haïm 565:5) ;
-//   - « El Mélekh néeman » avant le Chéma : le yahid l'ajoute (Ora'h 'Haïm 61:3, Rema ; Yalkout Yossef : « tov lomar »), les kabbalistes ne le disent pas : option.
+//   - « El Mélekh néeman » avant le Chéma : le yahid l'ajoute (Ora'h 'Haïm 61:3, Rema ; Yalkout Yossef : « tov lomar »), les kabbalistes ne le disent pas : option.
 // Testé dans tests/siddurMinyanCore.test.js. Écran : js/app/siddur.js.
 
 (function (root, factory) {
@@ -21,7 +21,7 @@
 }(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
 
-    // Les blocs « Avec minyan » (nom donné à sdMinyanBox) qu'on saute seul, avec leur infobulle. Les autres (« Hallel », « Officiant seul, à voix haute »…) restent.
+    // Les blocs « Avec minyan » (nom donné à sdMinyanBox) qu'on saute seul, avec leur infobulle. Les autres (« Hallel », « Officiant seul, à voix haute »…) restent.
     var MINYAN_ONLY = {
         'Kaddich': 'Le Kaddich nécessite un minyan de dix hommes.',
         'Barékhou': 'Nécessite un minyan.',
@@ -33,7 +33,7 @@
         'Maguen Avot (bénédiction des sept)': 'La bénédiction des sept (Maguen Avot) ne se dit qu\'avec un minyan : on ne répète pas la Amida.'
     };
     // --- Hallel : complet ou demi-Hallel (Choul'han Aroukh, Ora'h 'Haïm 422:2, 488:1) ----------------------------------------------------------------------
-    // Hallel complet (fêtes, 'Hol haMoed Souccot, Hanouka) : la bénédiction d'ouverture et la bénédiction finale (« Yéhalélouka ») se disent aussi seul.
+    // Hallel complet (fêtes, 'Hol haMoed Souccot, Hanouka) : la bénédiction d'ouverture et la bénédiction finale (« Yéhalélouka ») se disent aussi seul.
     // Demi-Hallel (Roch 'Hodech, fin de Pessah) : seul, aucune bénédiction (unanimité). Avec minyan : selon Maran et l'usage d'Erets Israël personne ne bénit ; selon
     // certains usages (Afrique du Nord, Bagdad), seul l'officiant bénit à voix haute — le livre suit ce second usage : on ne change pas son texte, on avertit.
     var HALLEL_OPEN = 'Hallel', HALLEL_FINAL = 'Bénédiction finale du Hallel';
@@ -53,7 +53,7 @@
     function aloneHint(name) { return skipsAlone(name) ? MINYAN_ONLY[name] : ''; }
     var SKIP_LABEL = 'Seul : on saute';
 
-    // La bénédiction des sept (« Maguen Avot », Arvit de Chabbat) : l'officiant seul, jamais celui qui prie seul. Du titre qui l'annonce jusqu'au Kaddich qui suit.
+    // La bénédiction des sept (« Maguen Avot », Arvit de Chabbat) : l'officiant seul, jamais celui qui prie seul. Du titre qui l'annonce jusqu'au Kaddich qui suit.
     // Les livres ashkénaze et 'Habad ont leur propre consigne : leurs textes n'ont pas ces titres.
     var MAGUEN_NAME = 'Maguen Avot (bénédiction des sept)';
     var MAGUEN_START = /^(ואומר החזן ברכת מעין שבע|ואחרכך הש.?ץ אומר ברכה מעין שבע)/;
@@ -83,7 +83,7 @@
     var KMN_HE = 'אֵל מֶלֶךְ נֶאֱמָן';
     var KMN_NOTE = 'Seul : il est recommandé d\'ajouter ces trois mots avant le Chéma (pour compléter les 248 mots). On peut les retirer dans les réglages.';
 
-    // { kind: 'teamim' | 'kmn', text, he? } ou null. opts : { rite: 'sefarade'|…, kmn: boolean (le réglage « El Mélekh néeman ») }.
+    // { kind: 'teamim' | 'kmn', text, he? } ou null. opts : { rite: 'sefarade'|…, kmn: boolean (le réglage « El Mélekh néeman ») }.
     function aloneNote(sectionId, bare, opts) {
         opts = opts || {};
         if (opts.rite !== 'sefarade') return null;
@@ -96,12 +96,12 @@
 
     // --- Officiant (chalia'h tsibbour) : mise en valeur des passages qui sont les siens (rien n'est sauté : il y a un minyan) ---------------------------------------
     // Les rappels d'une phrase, validés par un rav séfarade (Ora'h 'Haïm 55:1, 57:1, 123:5, 124:1, 125:1-2, 127:1-2, 128:10, 133:1, 268:8-10, 422:2).
-    // « Ya'alé véyavo » reste dans le texte de la Amida silencieuse : on ne le met pas en valeur (l'officiant le dit à voix basse dans la sienne) ; son rappel est dans celui de la répétition.
+    // « Ya'alé véyavo » reste dans le texte de la Amida silencieuse : on ne le met pas en valeur (l'officiant le dit à voix basse dans la sienne) ; son rappel est dans celui de la répétition.
     var ROLE_HAZAN = {
         'Kaddich': 'Officiant : réciter à voix haute avec le minyan (ajouter Titkabal après la Amida et Ouva lé-Tsion).',
         'Barékhou': 'Officiant : appeler l\'assemblée à voix haute avant le Chéma (et en fin d\'office selon l\'usage).',
         'Qédoucha': 'Officiant : répéter la Amida à voix haute avec au moins neuf répondants (inclure Ya\'alé véyavo les jours concernés). Entonner la Qédoucha à voix haute avec l\'assemblée, les pieds joints.',
-        'Birkat Kohanim': 'Officiant : réciter « Elohénou vélohé avoténou » à voix haute (ou appeler les Cohanim s\'ils montent).',
+        'Birkat Kohanim': 'Officiant : réciter « Elohénou vélohé avoténou » à voix haute (ou appeler les Cohanim s\'ils montent).',
         'Maguen Avot (bénédiction des sept)': 'Officiant : réciter debout à voix haute la bénédiction qui résume les sept bénédictions (uniquement à la synagogue).',
         'Bénédiction finale du Hallel': 'Officiant : réciter à voix haute (pour le demi-Hallel, uniquement dans les communautés ayant cet usage).'
     };
@@ -159,7 +159,7 @@
         return found;
     }
 
-    // La consigne du livre juste avant les mots araméens (« בקטע זה המילים בארמית נאמרות בלחש »). Seul, elle contredirait le rappel (« sans le Targoum ») : on la remplace.
+    // La consigne du livre juste avant les mots araméens (« בקטע זה המילים בארמית נאמרות בלחש »). Seul, elle contredirait le rappel (« sans le Targoum ») : on la remplace.
     var ARAMAIC_RUBRIC = /^בקטע זה המילים בארמית נאמרות בלחש$/;
     var ARAMAIC_RUBRIC_ALONE = 'Seul : on ne dit pas les mots en araméen (le Targoum), estompés ci-dessous.';
     function isAramaicRubric(bare) { return ARAMAIC_RUBRIC.test(String(bare || '').trim()); }
@@ -176,7 +176,7 @@
     // un endeuillé qui prie seul récite le Tahanoun. On l'omet aussi quand un 'Hatan (sept bénédictions) ou, à une Brit Mila, le père, le mohel ou le sandak est présent.
     // Pas de Bar-Mitsva : elle ne supprime pas le Tahanoun. Les dispenses du calendrier (Roch 'Hodech, fêtes…) restent calculées par le calendrier.
     // Maison en deuil, avec minyan : le psaume du jour est remplacé par le psaume 49 les jours où l'on dit Tahanoun, par le psaume 16 les jours où le calendrier le supprime.
-    // o : { cal: le calendrier supprime Tahanoun, house: « maison en deuil », alone: « je prie seul », local: « Sans Tahanoun (brit mila, 'hatan) » }.
+    // o : { cal: le calendrier supprime Tahanoun, house: « maison en deuil », alone: « je prie seul », local: « Sans Tahanoun (brit mila, 'hatan) » }.
     var HOUSE_ALONE_NOTE = 'Désactivé : un endeuillé priant seul récite le Tahanoun.';
     var LOCAL_NOTE = 'Brit mila (père, mohel ou sandak présent) ou \'hatan pendant les sept bénédictions.';
     function houseActive(o) { return !!(o && o.house && !o.alone); }
@@ -189,7 +189,7 @@
     // Le texte du psaume n dans une liste de segments (sdBare) : l'indice, ou -1.
     function psalmIndex(bares, n) { for (var i = 0; i < bares.length; i++) if (PSALM_START[n].test(bares[i])) return i; return -1; }
     function mourningPsalmLabel(n) { return n === 49 ? 'Maison en deuil : psaume 49' : 'Maison en deuil, jour sans Tahanoun : psaume 16'; }
-    // L'état d'un bloc du psaume du jour de Chaharit en maison en deuil : le psaume du jour est remplacé ; l'en-tête « בבית האבל » (psaume 49) vaut seulement si mp = 49.
+    // L'état d'un bloc du psaume du jour de Chaharit en maison en deuil : le psaume du jour est remplacé ; l'en-tête « בבית האבל » (psaume 49) vaut seulement si mp = 49.
     function houseDayPsalmState(state, text, mp) {
         if (!mp) return state === 'unknown' ? 'fold-unknown' : state;
         if (state === 'unknown') return MOURNING_HEADER.test(text) ? (mp === 49 ? 'on' : 'fold-house') : 'fold-unknown';

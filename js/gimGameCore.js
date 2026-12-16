@@ -1,12 +1,12 @@
 // =========================================================================
-// === TORAHAXE — « DÉFI GUÉMATRIA » : LES RÈGLES DU JEU DU CALCUL DES MOTS (pur, sans DOM, testé) ===
+// === TORAHAXE — « DÉFI GUÉMATRIA » : LES RÈGLES DU JEU DU CALCUL DES MOTS (pur, sans DOM, testé) ===
 // =========================================================================
 // Dix questions à quatre propositions, 100 points chacune, sur la guématria STANDARD (mispar hechrechi : alef = 1 … tav = 400 ; les lettres finales valent comme les autres) :
-//  - « letter » : quelle est la valeur de cette lettre ? ;
-//  - « value » : quelle est la valeur de ce mot ? (quatre propositions chiffrées) ;
-//  - « word » : lequel de ces mots vaut tel nombre ? ;
-//  - « same » : lequel de ces mots a la même valeur que celui-ci ?
-// Quatre séries : tout, les lettres seules, les mots courts (2 ou 3 lettres), les mots longs (4 à 6 lettres). Un chronomètre est facultatif : c'est le « défi » (voir timeFor).
+//  - « letter » : quelle est la valeur de cette lettre ? ;
+//  - « value » : quelle est la valeur de ce mot ? (quatre propositions chiffrées) ;
+//  - « word » : lequel de ces mots vaut tel nombre ? ;
+//  - « same » : lequel de ces mots a la même valeur que celui-ci ?
+// Quatre séries : tout, les lettres seules, les mots courts (2 ou 3 lettres), les mots longs (4 à 6 lettres). Un chronomètre est facultatif : c'est le « défi » (voir timeFor).
 // La mécanique de partie (questions, score, suite, jeu à plusieurs) est celle de js/quizCore.js ; le calcul est celui de js/gematriaCore.js (celui de l'outil Guématria) ; les mots sont
 // ceux du dictionnaire (js/lexiconCore.js).
 //
@@ -162,7 +162,7 @@
 
     var BUILDERS = { letter: qLetter, value: qValue, word: qWord, same: qSame };
 
-    // `rounds` questions ; un type qui ne peut pas être construit est remplacé par « valeur du mot » (ou de la lettre, dans la série des lettres).
+    // `rounds` questions ; un type qui ne peut pas être construit est remplacé par « valeur du mot » (ou de la lettre, dans la série des lettres).
     function pick(section, rng, rounds) {
         var used = {};
         var plan = Quiz.shuffle(PLANS[section] || PLANS.all, rng).slice(0, rounds);

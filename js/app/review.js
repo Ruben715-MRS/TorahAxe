@@ -1,10 +1,10 @@
 // =========================================================================
-// === « À RÉVISER AUJOURD'HUI » : L'ÉCRAN DE LA RÉVISION COMMUNE ===
+// === « À RÉVISER AUJOURD'HUI » : L'ÉCRAN DE LA RÉVISION COMMUNE ===
 // =========================================================================
 // Les règles sont dans js/reviewCore.js (pur, testé) ; l'écran partage son déroulé avec les autres jeux (js/app/quiz-ui.js, préfixe `review`). Chaque
-// question vient de « Mots du Tanakh » ou de « Mots de la Guémara » (`q.game`) : le texte de la question, la fiche et l'enregistrement de la réponse
+// question vient de « Mots du Tanakh » ou de « Mots de la Guémara » (`q.game`) : le texte de la question, la fiche et l'enregistrement de la réponse
 // sont ceux du jeu concerné (lexgameAsk, gemgameCardInfo, lexiconRecord…), si bien qu'une réponse met à jour la progression du bon jeu.
-// Lancée depuis l'onglet « Jouer » ou la carte de l'onglet « Aujourd'hui » ; rend la main à l'écran d'où elle vient.
+// Lancée depuis l'onglet « Jouer » ou la carte de l'onglet « Aujourd'hui » ; rend la main à l'écran d'où elle vient.
 
 let review = null;
 let reviewReturn = 'screen-main';

@@ -1,5 +1,5 @@
 // =========================================================================
-// === TORAHAXE — « LE BON ORDRE » : LES RÈGLES DU JEU DE CLASSEMENT (pur, sans DOM, testé) ===
+// === TORAHAXE — « LE BON ORDRE » : LES RÈGLES DU JEU DE CLASSEMENT (pur, sans DOM, testé) ===
 // =========================================================================
 // Cinq éléments pris dans une liste dont l'ordre est connu (les parachiot dans l'ordre de la Torah, les livres du Tanakh, les traités de la Michna ou du Talmud,
 // les générations d'Adam à Noé, les fils de Jacob, les rois…), donnés en désordre : il faut les remettre dans l'ordre. 20 points par élément à la bonne place

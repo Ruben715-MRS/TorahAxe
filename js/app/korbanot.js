@@ -1,7 +1,7 @@
 // =========================================================================
-// === LES KORBANOT : OFFRANDES ET SACRIFICES (écran de l'Atelier, groupe « Bible et tradition ») ===
+// === LES KORBANOT : OFFRANDES ET SACRIFICES (écran de l'Atelier, groupe « Bible et tradition ») ===
 // =========================================================================
-// Huit onglets, comme « Textes de référence » : (1) le tableau des offrandes, à filtrer ; (2) le moussaf, où l'on coche des jours pour obtenir les
+// Huit onglets, comme « Textes de référence » : (1) le tableau des offrandes, à filtrer ; (2) le moussaf, où l'on coche des jours pour obtenir les
 // totaux ; (3) les mena'hot et les libations : ce qui accompagne chaque animal (farine, huile, vin), à additionner, et les quatorze offrandes de farine,
 // à filtrer ; (4) les animaux, espèces et âges ; (5) les princes de l'inauguration de l'autel ; (6) les vingt-quatre dons au cohen, avec le calcul des
 // prélèvements et dîmes et celui du rachat des premiers-nés ; (7) les prémices, avec la procession pas à pas ; (8) le rituel : où et comment (js/korbanotRitualData.js, js/app/korbanot-ritual.js). Les données sont dans
@@ -49,10 +49,10 @@ function korHebrew(tag, text, className) {
     return el;
 }
 
-// « 1 taureau », « 7 agneaux » : le singulier pour 0 et 1.
+// « 1 taureau », « 7 agneaux » : le singulier pour 0 et 1.
 function korN(n, one, many) { return n.toLocaleString('fr-FR') + ' ' + (n > 1 ? many : one); }
 
-// Une liste d'animaux accordée : [[1, 'taureau', 'taureaux'], [2, 'bélier', 'béliers']] → « 1 taureau, 2 béliers ».
+// Une liste d'animaux accordée : [[1, 'taureau', 'taureaux'], [2, 'bélier', 'béliers']] → « 1 taureau, 2 béliers ».
 function korAnimalList(items) {
     return items.filter(i => i[0] > 0).map(i => korN(i[0], i[1], i[2])).join(', ');
 }
@@ -66,7 +66,7 @@ function korDictButton(key) {
     return btn;
 }
 
-// Un groupe de boutons exclusifs (« chips ») : options [{ id, label }], la valeur choisie, ce qu'on fait au choix.
+// Un groupe de boutons exclusifs (« chips ») : options [{ id, label }], la valeur choisie, ce qu'on fait au choix.
 function korChips(options, current, onPick, ariaLabel) {
     const box = korNode('div', 'tool-history-chips kor-chips');
     box.setAttribute('role', 'group');

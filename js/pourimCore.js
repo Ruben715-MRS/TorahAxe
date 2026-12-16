@@ -4,7 +4,7 @@
 // Pour la carte de l'accueil et l'écran de Pourim (js/app/pourim.js). Pur : testable sous `npm test`.
 //  - la veille (jour civil du 13 Adar, ou du 13 Adar II) : la Méguila se lit ce soir ;
 //  - le jour (14 Adar) : les quatre mitsvot du jour.
-// À Jérusalem (ville fortifiée, réglage du profil) : Chouchan Pourim, le 15 Adar. Quand le 15 tombe un Chabbat, c'est « Pourim méchoulach » :
+// À Jérusalem (ville fortifiée, réglage du profil) : Chouchan Pourim, le 15 Adar. Quand le 15 tombe un Chabbat, c'est « Pourim méchoulach » :
 // la Méguila et les dons aux pauvres le vendredi, Al hanissim le Chabbat, le festin et les cadeaux le dimanche ; la carte reste du vendredi au dimanche.
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./hebrewCalendarCore.js'));

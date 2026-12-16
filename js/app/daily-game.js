@@ -1,5 +1,5 @@
 // =========================================================================
-// === « DÉFI DU JOUR » : CINQ QUESTIONS DE HALAKHA TIRÉES DU CHEMIN (onglet « Aujourd'hui » et onglet « Jouer ») ===
+// === « DÉFI DU JOUR » : CINQ QUESTIONS DE HALAKHA TIRÉES DU CHEMIN (onglet « Aujourd'hui » et onglet « Jouer ») ===
 // =========================================================================
 // Les règles, le tirage du jour et le registre sont dans js/dailyGameCore.js (pur, testé) ; les questions sont celles du Chemin (js/pathLessons.js), sans chargement. Ici : le contexte du jour
 // (le jour et le lieu de l'écran Zmanim, comme l'accueil), l'écran de jeu (son déroulé vient de js/app/quiz-ui.js, préfixe `dailygame`) et l'enregistrement du premier défi terminé de chaque jour

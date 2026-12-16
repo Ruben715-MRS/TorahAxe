@@ -4,8 +4,8 @@
 // Tout vient d'un seul registre, alimenté à la fin de chaque partie de n'importe quel jeu : { v: 1, days: { 'AAAA-MM-JJ': { n, xp } }, games: { <jeu>: { n, perfect, best, xp } } }.
 //
 // La série de jours : un jour compte quand au moins une partie, de n'importe quel jeu (le défi du jour comme les autres), a été jouée jusqu'à la fin. Le Chabbat et les jours de
-// fête (Yom Tov) ne comptent pas, ni pour ni contre : ils sont sautés (la série est « gelée »), qu'on joue ces jours-là ou non. Un jour ordinaire sans partie interrompt la série,
-// sauf aujourd'hui, qui peut encore être joué (la série est « en attente »). La plus longue série se calcule de la même façon sur tout l'historique.
+// fête (Yom Tov) ne comptent pas, ni pour ni contre : ils sont sautés (la série est « gelée »), qu'on joue ces jours-là ou non. Un jour ordinaire sans partie interrompt la série,
+// sauf aujourd'hui, qui peut encore être joué (la série est « en attente »). La plus longue série se calcule de la même façon sur tout l'historique.
 //
 // Les niveaux : chaque partie terminée rapporte de 20 à 100 points d'expérience (20 pour avoir terminé, jusqu'à 80 de plus selon le score), versés au domaine du jeu (hébreu, Tanakh,
 // sages, halakha, histoire, géographie). Dix niveaux par domaine. Les badges se calculent sur le registre, sans rien stocker de plus.
@@ -179,8 +179,8 @@
 
     // --- Les médailles de maîtrise (une par jeu : bronze, argent, or) ----------------------------------------------------------------------------
     // Elles se calculent sur le registre (parties, sans-faute, meilleur score), sans rien stocker de plus. Une médaille ne se perd jamais : les trois
-    // chiffres ne font que monter. Ni le Chemin (il a ses médailles de monde, js/pathCore.js), ni la révision (elle ne se « maîtrise » pas), ni les
-    // frises (sans entrée propre dans « Jouer ») n'en ont.
+    // chiffres ne font que monter. Ni le Chemin (il a ses médailles de monde, js/pathCore.js), ni la révision (elle ne se « maîtrise » pas), ni les
+    // frises (sans entrée propre dans « Jouer ») n'en ont.
     var MEDAL_TIERS = ['bronze', 'argent', 'or'];
     var MEDAL_RULES = {
         bronze: { n: 3, best: 0, perfect: 0 },      // trois parties terminées
