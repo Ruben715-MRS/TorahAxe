@@ -172,6 +172,56 @@ function tfRenderHalakhot(body) {
 // --- Les schémas (dessins originaux, en traits simples) -----------------------------------------------------------------------------------------
 // Chaque schéma : une liste de formes [balise, attributs, texte?]. Les classes (tf-skin, tf-box…) donnent les couleurs, en clair comme en sombre.
 const TF_ART = {
+    parts: { label: 'Les deux téfilines : le boîtier, sa base, le passage de la lanière, la lettre chin', viewBox: '0 0 240 150', shapes: [
+        // Le bras (à gauche) : un boîtier lisse. La tête (à droite) : la lettre ש sur le côté, quatre compartiments.
+        ['path', { d: 'M110 99c10 0 16 10 16 22v26', class: 'tf-strap' }],
+        ['rect', { x: 86, y: 95, width: 26, height: 8, rx: 1, class: 'tf-box-side' }],
+        ['rect', { x: 16, y: 90, width: 74, height: 14, rx: 2, class: 'tf-box' }],
+        ['path', { d: 'M28 50l12-10h42l-12 10z', class: 'tf-box-side' }],
+        ['path', { d: 'M70 50l12-10v42l-12 10z', class: 'tf-box-side' }],
+        ['rect', { x: 28, y: 50, width: 42, height: 42, class: 'tf-box' }],
+        ['circle', { cx: 100, cy: 110, r: 4, class: 'tf-knot' }],
+        ['path', { d: 'M152 100c-8 8-10 22-8 46M160 100c-2 10 0 30 4 46', class: 'tf-strap' }],
+        ['rect', { x: 140, y: 90, width: 74, height: 14, rx: 2, class: 'tf-box' }],
+        ['path', { d: 'M150 50l12-10h40l-12 10z', class: 'tf-box-side' }],
+        ['path', { d: 'M190 50l12-10v42l-12 10z', class: 'tf-box-side' }],
+        ['path', { d: 'M194 47v42M198 44v42', class: 'tf-groove' }],
+        ['rect', { x: 150, y: 50, width: 40, height: 42, class: 'tf-box' }],
+        ['text', { x: 170, y: 82, class: 'tf-shin', 'text-anchor': 'middle' }, 'ש'],
+        ['text', { x: 4, y: 14, class: 'tf-label' }, 'le boîtier (bayit)'],
+        ['path', { d: 'M30 18l14 26', class: 'tf-arrow' }],
+        ['text', { x: 236, y: 14, class: 'tf-label', 'text-anchor': 'end' }, 'la lettre chin'],
+        ['path', { d: 'M206 18l-30 38', class: 'tf-arrow' }],
+        ['text', { x: 120, y: 62, class: 'tf-label', 'text-anchor': 'middle' }, 'la base'],
+        ['text', { x: 120, y: 73, class: 'tf-label', 'text-anchor': 'middle' }, '(titoura)'],
+        ['path', { d: 'M104 78l-14 12M136 78l8 12', class: 'tf-arrow' }],
+        ['text', { x: 4, y: 122, class: 'tf-label' }, 'passage de'],
+        ['text', { x: 4, y: 133, class: 'tf-label' }, 'la lanière'],
+        ['path', { d: 'M56 122l28-20', class: 'tf-arrow' }],
+        ['text', { x: 53, y: 147, class: 'tf-label tf-label-ok', 'text-anchor': 'middle' }, 'bras : lisse'],
+        ['text', { x: 236, y: 122, class: 'tf-label', 'text-anchor': 'end' }, '4 compar-'],
+        ['text', { x: 236, y: 133, class: 'tf-label', 'text-anchor': 'end' }, 'timents'],
+        ['path', { d: 'M220 112l-18-28', class: 'tf-arrow' }],
+        ['text', { x: 236, y: 147, class: 'tf-label tf-label-ok', 'text-anchor': 'end' }, 'tête : 4 parties']
+    ] },
+    tighten: { label: 'La bénédiction, puis on serre la lanière de l\'autre main, sans bouger le boîtier', shapes: [
+        ['rect', { x: 92, y: 8, width: 52, height: 90, rx: 24, class: 'tf-skin' }],
+        ['rect', { x: 96, y: 92, width: 44, height: 44, rx: 18, class: 'tf-skin' }],
+        ['path', { d: 'M93 84c16 6 34 6 50 0', class: 'tf-strap' }],
+        ['g', { transform: 'rotate(14 120 72)' }, [
+            ['rect', { x: 109, y: 60, width: 22, height: 22, rx: 2, class: 'tf-box' }],
+            ['rect', { x: 105, y: 80, width: 30, height: 5, rx: 1, class: 'tf-box' }]
+        ]],
+        ['circle', { cx: 140, cy: 84, r: 3.6, class: 'tf-knot' }],
+        ['path', { d: 'M141 86c8 10 12 22 14 36', class: 'tf-strap' }],
+        ['rect', { x: 146, y: 112, width: 22, height: 20, rx: 7, class: 'tf-skin' }],
+        ['path', { d: 'M180 88v34M175 116l5 7 5-7', class: 'tf-arrow' }],
+        ['text', { x: 4, y: 58, class: 'tf-label' }, '1. la bénédiction'],
+        ['text', { x: 4, y: 72, class: 'tf-label' }, '2. on tire la'],
+        ['text', { x: 4, y: 83, class: 'tf-label' }, 'lanière vers le bas'],
+        ['text', { x: 4, y: 118, class: 'tf-label tf-label-ok' }, 'le boîtier'],
+        ['text', { x: 4, y: 129, class: 'tf-label tf-label-ok' }, 'ne bouge pas']
+    ] },
     bag: { label: 'Les deux téfilines dans leur étui', shapes: [
         ['rect', { x: 40, y: 24, width: 120, height: 92, rx: 16, class: 'tf-bag' }],
         ['rect', { x: 62, y: 52, width: 30, height: 30, rx: 3, class: 'tf-box' }],
@@ -246,18 +296,33 @@ const TF_ART = {
         ['path', { d: 'M58 96l48 2', class: 'tf-arrow' }],
         ['text', { x: 4, y: 128, class: 'tf-label tf-label-no' }, 'pas sur le cou']
     ] },
-    hand: { label: 'La main : trois tours autour du majeur', shapes: [
-        ['rect', { x: 62, y: 70, width: 76, height: 62, rx: 18, class: 'tf-skin' }],
-        ['rect', { x: 64, y: 30, width: 15, height: 48, rx: 7, class: 'tf-skin' }],
-        ['rect', { x: 82, y: 14, width: 16, height: 62, rx: 8, class: 'tf-skin' }],
-        ['rect', { x: 101, y: 22, width: 15, height: 54, rx: 7, class: 'tf-skin' }],
-        ['rect', { x: 119, y: 40, width: 13, height: 40, rx: 6, class: 'tf-skin' }],
-        ['rect', { x: 44, y: 76, width: 15, height: 42, rx: 7, transform: 'rotate(-38 52 112)', class: 'tf-skin' }],
-        ['path', { d: 'M80 38h20M80 60h20M80 68h20', class: 'tf-strap' }],
-        ['path', { d: 'M90 70c-6 14-16 26-26 34M64 104c24 6 50 6 74-4', class: 'tf-strap' }],
-        ['text', { x: 146, y: 30, class: 'tf-label' }, '1 tour'],
-        ['text', { x: 146, y: 64, class: 'tf-label' }, '2 tours'],
-        ['path', { d: 'M144 28l-42 9M144 62l-42 3', class: 'tf-arrow' }]
+    hand: { label: 'La main : deux tours sur la phalange près de la main, un sur celle du milieu, puis le tour de la paume', viewBox: '0 0 240 150', shapes: [
+        // À gauche, le majeur de près ; à droite, la main gauche vue du dos (le pouce à droite), la lanière venue du poignet.
+        ['rect', { x: 20, y: 8, width: 30, height: 116, rx: 14, class: 'tf-skin' }],
+        ['path', { d: 'M24 44h22M24 80h22', class: 'tf-line' }],
+        ['path', { d: 'M17 62h36', class: 'tf-strap' }],
+        ['path', { d: 'M17 96h36M17 108h36', class: 'tf-strap' }],
+        ['text', { x: 58, y: 58, class: 'tf-label' }, 'phalange'],
+        ['text', { x: 58, y: 69, class: 'tf-label' }, 'du milieu :'],
+        ['text', { x: 58, y: 80, class: 'tf-label tf-label-ok' }, '1 tour'],
+        ['text', { x: 58, y: 98, class: 'tf-label' }, 'près de la'],
+        ['text', { x: 58, y: 109, class: 'tf-label' }, 'main :'],
+        ['text', { x: 58, y: 120, class: 'tf-label tf-label-ok' }, '2 tours'],
+        ['text', { x: 35, y: 142, class: 'tf-label', 'text-anchor': 'middle' }, 'le majeur'],
+        ['path', { d: 'M122 4v140', class: 'tf-body-edge' }],
+        ['rect', { x: 148, y: 112, width: 38, height: 36, rx: 6, class: 'tf-skin' }],
+        ['rect', { x: 200, y: 76, width: 11, height: 40, rx: 5.5, transform: 'rotate(18 205 114)', class: 'tf-skin' }],
+        ['rect', { x: 139, y: 66, width: 60, height: 56, rx: 16, class: 'tf-skin' }],
+        ['rect', { x: 141, y: 40, width: 10, height: 34, rx: 5, class: 'tf-skin' }],
+        ['rect', { x: 153, y: 24, width: 12, height: 48, rx: 6, class: 'tf-skin' }],
+        ['rect', { x: 167, y: 18, width: 13, height: 54, rx: 6.5, class: 'tf-skin' }],
+        ['rect', { x: 182, y: 32, width: 12, height: 42, rx: 6, class: 'tf-skin' }],
+        ['path', { d: 'M158 148c2-30 8-54 15-76', class: 'tf-strap' }],
+        ['path', { d: 'M164 46h19M164 60h19M164 66h19', class: 'tf-strap' }],
+        ['path', { d: 'M137 94h64M137 102h64', class: 'tf-strap' }],
+        ['text', { x: 238, y: 14, class: 'tf-label', 'text-anchor': 'end' }, 'tour de'],
+        ['text', { x: 238, y: 25, class: 'tf-label', 'text-anchor': 'end' }, 'la paume'],
+        ['path', { d: 'M226 30l-24 60', class: 'tf-arrow' }]
     ] },
     siddur: { label: 'Le Siddour', shapes: [
         ['path', { d: 'M100 30c-20-10-44-10-64-4v88c20-6 44-6 64 4 20-10 44-10 64-4V26c-20-6-44-6-64 4z', class: 'tf-bag' }],
@@ -274,7 +339,7 @@ function tfShapes(parent, shapes) {
 function tfArt(id) {
     const art = TF_ART[id];
     if (!art) return null;
-    const svg = tfSvg('svg', { viewBox: '0 0 200 140', class: 'tf-art', role: 'img', 'aria-label': art.label });
+    const svg = tfSvg('svg', { viewBox: art.viewBox || '0 0 200 140', class: 'tf-art', role: 'img', 'aria-label': art.label });
     tfShapes(svg, art.shapes);
     return svg;
 }

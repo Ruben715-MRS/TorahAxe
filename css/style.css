@@ -20325,7 +20325,7 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 
 /* Téfilines (js/app/tefilin.js) : la pose pas à pas, les halakhot, le miroir. */
 #screen-tool-tefilin, #screen-tool-mezouza { --tf-gold: #c9971a; --tf-ok: #2f8a4c; --tf-no: #c0392b; --tf-skin: #ecc9a7; --tf-skin-line: #b98a63; --tf-hair: #3b2b20; --tf-ink: #111; }
-:root[data-theme="dark"] #screen-tool-tefilin, #screen-tool-mezouza { --tf-gold: #e6b84a; --tf-ok: #5fc27f; --tf-no: #ef6b5c; --tf-skin: #c9a283; --tf-skin-line: #8d6a4e; --tf-hair: #241a14; --tf-ink: #050505; }
+:root[data-theme="dark"] #screen-tool-tefilin, :root[data-theme="dark"] #screen-tool-mezouza { --tf-gold: #e6b84a; --tf-ok: #5fc27f; --tf-no: #ef6b5c; --tf-skin: #c9a283; --tf-skin-line: #8d6a4e; --tf-hair: #241a14; --tf-ink: #050505; }
 .tf-panel { max-width: 640px; }
 .tf-body { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
 .tf-rite { margin: 0; font-size: 14px; color: var(--muted-text); }
@@ -20362,6 +20362,10 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .tf-art .tf-label-no { fill: var(--tf-no); }
 .tf-art .tf-strap-free { stroke-dasharray: 5 5; opacity: .55; }
 .tf-art .tf-label-free { fill: var(--muted-text); font-style: italic; }
+.tf-art .tf-box-side { fill: color-mix(in srgb, var(--tf-ink) 72%, #8a8a8a); }
+.tf-art .tf-groove { fill: none; stroke: #9a9a9a; stroke-width: 1; }
+.tf-art .tf-shin { font: 700 30px 'HX Frank', 'Times New Roman', serif; fill: #d9d9d9; }
+:root[data-theme="dark"] .tf-art :is(.tf-box, .tf-box-side, .tf-strap, .tf-knot) { filter: drop-shadow(0 0 .7px #9a9a9a); }
 .tf-bless { margin-top: 12px; padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--tf-gold) 12%, var(--surface)); border: 1px solid color-mix(in srgb, var(--tf-gold) 45%, transparent); }
 .tf-bless p { margin: 0; }
 .tf-bless-title { font-size: 13px; font-weight: 700; color: var(--muted-text); }

@@ -52,6 +52,16 @@
         var oneBlessing = r !== 'ashkenaze';
         var list = [];
         list.push({
+            id: 'parts', art: 'parts', title: 'Reconnaître les deux téfilines',
+            items: [
+                'La téfila du bras (chel yad) : un boîtier lisse, d\'un seul compartiment, qui renferme un seul parchemin portant les quatre passages.',
+                'La téfila de la tête (chel roch) : quatre compartiments, un passage dans chacun, et la lettre chin (ש) en relief sur les deux côtés.',
+                'Chaque boîtier (bayit) repose sur une base carrée (titoura). À l\'arrière, la lanière passe dans un prolongement de la base (ma\'abarta), puis forme un nœud : en forme de yod (י) pour le bras, de dalèt (ד) pour la tête.',
+                'Les lanières sont noires sur une face : cette face reste toujours tournée vers l\'extérieur.'
+            ],
+            src: 'Choulhan Aroukh, Ora\'h \'Haïm 32:39-52 et 33:3', review: true
+        });
+        list.push({
             id: 'prepare', art: 'bag', title: 'Avant de commencer',
             items: [
                 'On met d\'abord le talit, puis les téfilines (ce qui est plus fréquent passe avant).',
@@ -77,7 +87,7 @@
             src: 'Choulhan Aroukh, Ora\'h \'Haïm 27:1-2 et 27:6', review: true
         });
         list.push({
-            id: 'bless-arm', art: null, title: 'La bénédiction, puis serrer',
+            id: 'bless-arm', art: 'tighten', title: 'La bénédiction, puis serrer',
             items: [
                 'Le boîtier en place, juste avant de serrer la lanière, on dit la bénédiction.',
                 oneBlessing
@@ -130,13 +140,20 @@
         ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 27:10', review: true });
         list.push({
             id: 'hand', art: 'hand', title: 'La main',
-            items: sef ? [
-                'On défait les tours de la paume, puis on enroule la lanière autour de la paume et du majeur : trois tours sur le majeur.',
-                'Les tours de la main forment les lettres du nom Chaddaï, selon la coutume de sa famille.'
+            items: r === 'ashkenaze' ? [
+                'On défait les tours provisoires laissés autour de la paume.',
+                'Trois tours autour du majeur : un sur la phalange du milieu, puis deux sur la phalange près de la main. On dit en même temps les versets « Véérastikh li ».',
+                'Le reste de la lanière fait le tour de la paume, et on en coince le bout sous les tours.'
+            ] : r === 'habad' ? [
+                'On défait les tours provisoires laissés autour de la paume.',
+                'Trois tours autour du majeur : le premier sur la phalange près de la main, le second sur la phalange du milieu, le troisième de nouveau près de la main.',
+                'Le reste de la lanière s\'enroule autour de la paume, et on en coince le bout sous les tours.'
             ] : [
-                'On enroule la lanière trois fois autour du majeur : un tour sur la phalange du milieu, deux sur celle du bas.',
-                'Le reste de la lanière s\'enroule autour de la paume, et on l\'attache.'
-            ].concat(r === 'ashkenaze' ? ['On dit en même temps les versets « Véérastikh li ».'] : []),
+                'On défait les tours provisoires laissés autour de la paume.',
+                'Trois tours autour du majeur : deux sur la phalange près de la main, un sur la phalange du milieu. L\'ordre des tours varie selon les familles.',
+                'Le reste de la lanière fait le tour de la paume, et on en coince le bout sous les tours.',
+                'Les tours de la main forment les lettres du nom Chaddaï, et la façon de les tracer varie selon les familles : la première fois, faites-vous montrer.'
+            ],
             bless: r === 'ashkenaze' ? ['erastikh'] : [],
             src: r === 'habad' ? 'Siddour \'Habad (Tehilat Hachem)' : 'Choulhan Aroukh, Ora\'h \'Haïm 27:8 ; usages des communautés', review: true
         });

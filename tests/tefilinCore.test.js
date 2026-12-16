@@ -148,3 +148,17 @@ test('séfarade : les halakhot de Ruben (Maran, Rav Ovadia Yossef) ; le sens d\'
     assert.match(wrap('ashkenaze'), /vers l'intérieur/);
     assert.ok(!T.halakhot('ashkenaze').some(h => h.id === 'rabbenou-tam'), 'les autres rites gardent leur liste');
 });
+
+test('les schémas : les boîtiers d\'abord, le serrage, et la main expliquée phalange par phalange', () => {
+    T.RITES.forEach(rite => {
+        const st = T.steps(rite);
+        assert.equal(st[0].id, 'parts', rite);
+        assert.equal(st.find(s => s.id === 'bless-arm').art, 'tighten', rite);
+        const hand = st.find(s => s.id === 'hand').items.join(' ');
+        assert.match(hand, /phalange du milieu/, rite);
+        assert.match(hand, /près de la main/, rite);
+        assert.match(hand, /tours provisoires/, rite);
+    });
+    const wrap = T.steps('sefarade').find(s => s.id === 'wrap').items.join(' ');
+    assert.match(wrap, /ne compte pas/);
+});
