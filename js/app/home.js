@@ -355,6 +355,15 @@ function homeFitTitle(content) {
         size -= 0.5;
         title.style.fontSize = size + 'px';
     }
+    // La pastille du soir tient toujours sur une ligne : si le texte déborde (très grand texte d'accessibilité), on la resserre jusqu'à 10 px.
+    const pill = content.querySelector('.home-night');
+    if (!pill) return;
+    pill.style.fontSize = '';
+    let pillSize = parseFloat(getComputedStyle(pill).fontSize);
+    while (pillSize > 10 && pill.scrollWidth > pill.clientWidth + 0.5) {
+        pillSize -= 0.5;
+        pill.style.fontSize = pillSize + 'px';
+    }
 }
 
 // --- En-tête et briques communes ---------------------------------------------------------------------------------------------------------
@@ -363,11 +372,6 @@ function homeHeader(content, title, kicker, night) {
     const text = hEl('div', 'home-header-text');
     if (kicker) text.appendChild(hEl('div', 'home-kicker', kicker));
     text.appendChild(hEl('h1', 'home-title', title));
-    if (night) {
-        const pill = hEl('div', 'home-night', night);
-        pill.setAttribute('role', 'note');
-        text.appendChild(pill);
-    }
     head.appendChild(text);
     const actions = hEl('div', 'home-header-actions');
     // Les trois boutons ronds, les mêmes en haut des quatre onglets : l'étoile (Mes raccourcis, js/app/shortcuts.js), la loupe (la recherche globale :
@@ -388,6 +392,14 @@ function homeHeader(content, title, kicker, night) {
     gear.setAttribute('aria-label', 'Réglages');
     actions.appendChild(gear);
     head.appendChild(actions);
+    // La pastille du soir (« ☾ Coucher passé · 7 Tévet dès 17:43 ») prend toute la largeur, sous la date ET les boutons ronds :
+    // coincée dans la colonne de la date, elle passait sur deux lignes. Elle reste sur une seule ligne (homeFitTitle la resserre au besoin).
+    if (night) {
+        const pill = hEl('div', 'home-night', night);
+        pill.setAttribute('role', 'note');
+        head.classList.add('home-header-night');
+        head.appendChild(pill);
+    }
     content.appendChild(head);
 }
 
