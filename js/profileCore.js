@@ -16,6 +16,8 @@
     var SUFFIX_VARIANT = /(\S+?)(:?)\s*<small>האשה אומרת:\s*(?:<b>)?([^<]+?)(?:<\/b>)?<\/small>\s*$/;
     // « <b>מוֹדֶה אֲנִי</b> <small>האשה אומרת: מודָה</small> … » : le mot du livre est remplacé au féminin.
     var MODEH_ANI = /<b>מוֹדֶה אֲנִי<\/b>\s*<small>האשה אומרת:[^<]*<\/small>/;
+    // Une variante au milieu du segment : « … מוֹדֶה <small>האשה אומרת: מוֹדָה</small> אֲנִי … » (Elohaï nechama) : le mot qui précède est remplacé par celui de la femme.
+    var MID_VARIANT = /[^\s<>]+\s*<small>האשה אומרת:\s*(?:<b>)?([^<]+?)(?:<\/b>)?<\/small>(?=\s*[^\s<])/g;
     var ANY_VARIANT = /\s*<small>האשה אומרת:[^<]*(?:<b>[^<]*<\/b>)?[^<]*<\/small>/g;
 
     // Les consignes qui forment un bloc avec le segment qui les suit : le segment est montré à l'homme ou à la femme, pas aux deux.
@@ -27,6 +29,7 @@
     function adaptHtml(html, gender) {
         if (gender === 'm') return html.replace(ANY_VARIANT, '');
         if (MODEH_ANI.test(html)) return html.replace(MODEH_ANI, '<b>מוֹדָה אֲנִי</b>');
+        html = html.replace(MID_VARIANT, function (all, variant) { return variant.trim(); });
         return html.replace(SUFFIX_VARIANT, function (all, word, colon, variant) { return variant.trim() + (colon || ''); });
     }
 

@@ -84,3 +84,12 @@ test('domicile : valeurs, suggestion par fuseau, Israël ou diaspora, mention de
     assert.strictEqual(P.travelNote(null, true), null);
     assert.strictEqual(P.travelNote('israel', null), null);
 });
+
+test('Elohaï nechama : « modé » pour l\'homme, « modah » pour la femme, au milieu du segment', () => {
+    const s = sec('birkhot-hachahar').segments;
+    const k = s.findIndex(x => /נְשָׁמָה שֶׁנָּתַתָּ/.test(x));
+    const m = plain(P.adaptSection(s, 'm').segments[k]), f = plain(P.adaptSection(s, 'f').segments[k]);
+    assert.match(m, /מוֹדֶה אֲנִי/); assert.doesNotMatch(m, /מוֹדָה|האשה/);
+    assert.match(f, /מוֹדָה אֲנִי/); assert.doesNotMatch(f, /מוֹדֶה|האשה/);
+    assert.match(plain(s[k]), /מוֹדֶה\s*האשה אומרת: מוֹדָה\s*אֲנִי/);
+});
