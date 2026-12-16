@@ -9317,8 +9317,7 @@
     "say_he": "הֲרֵי זוֹ חַלָּה",
     "say_tr": "Haré zo 'halla.",
     "say_fr": "Voici la hallah.",
-    "note": "Les seuils varient selon les avis (1,2 kg, 1,666 kg, 2,25 kg) et certains usages séfarades et locaux diffèrent : à confirmer auprès de votre rabbin.",
-    "row_desc": "Combien de farine, avec ou sans bénédiction, et le texte"
+    "note": "Les seuils varient selon les avis (1,2 kg, 1,666 kg, 2,25 kg) et certains usages séfarades et locaux diffèrent : à confirmer auprès de votre rabbin."
   },
   "welcome": {
     "title": "Bienvenue sur TorahAxe",
@@ -9563,7 +9562,6 @@
     "vestot_haflagah": "Haflagah (même intervalle que les deux derniers débuts) : {when}.",
     "vestot_usages": "Certaines communautés ajoutent par stringence le 31e jour, ou les 24 heures complètes, pour l'ona beinonit. Le veset kavua (cycle établi) n'est pas détecté automatiquement.",
     "clear": "Effacer les dates",
-    "row_desc": "Sept jours de nidda, sept jours blancs, le soir de l'immersion",
     "rem_title": "Rappels",
     "rem_bedikah": "Les bedikot pendant les sept jours blancs se font selon l'usage de la communauté ; en cas de doute, consultez une rabbanit ou une yoetzet.",
     "rem_moch": "Le moch dachuk est un usage fortement recommandé (surtout dans les communautés ashkénazes), mais n'est pas strictement obligatoire.",
