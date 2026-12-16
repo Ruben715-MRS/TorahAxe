@@ -13,6 +13,16 @@ function countriesTheme() {
     return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
 }
 
+// Les couleurs d'une carte MapLibre sont posées à sa création : si le thème change ensuite (mode « Auto » qui bascule avec le téléphone, réglage modifié),
+// la carte garderait son ancien fond alors que les noms (CSS) passent à l'autre thème : texte clair sur mer claire, illisible. On la reconstruit donc.
+// kevarim.js est chargé avant ce fichier : les fonctions des cartes sont donc cherchées au moment du changement, pas au chargement.
+if (typeof MutationObserver === 'function') {
+    new MutationObserver(() => {
+        if (typeof bibThemeChanged === 'function') bibThemeChanged();
+        if (typeof kevThemeChanged === 'function') kevThemeChanged();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+}
+
 let biblicalLandPromise = null;
 function countriesLoad() {
     if (countriesData) return Promise.resolve(true);
