@@ -204,3 +204,17 @@ test('suivi du visage : chargé à l\'ouverture de la caméra, le calque suit le
     h.context.tefilinBack();
     assert.equal(h.run('tfRaf'), 0, 'la boucle s\'arrête avec la caméra');
 });
+
+test('séfarade : les halakhot de Ruben (Maran, Rav Ovadia Yossef) ; le sens d\'enroulement selon le rite', () => {
+    const sef = T.halakhot('sefarade'), text = sef.flatMap(h => h.items).join(' ');
+    ['who', 'when', 'not', 'blessing', 'interrupt', 'posture', 'place', 'nothing', 'respect', 'remove', 'lefty', 'bandage', 'rabbenou-tam', 'check'].forEach(id => assert.ok(sef.some(h => h.id === id), id));
+    assert.match(text, /même sans bénédiction/);           // 'Hol Hamoed
+    assert.match(text, /premier jour de son deuil/);
+    assert.match(text, /La nuit, il est interdit/);
+    assert.ok(sef.find(h => h.id === 'when').zmanim, 'lien vers les Horaires');
+    const wrap = rite => T.steps(rite).find(s => s.id === 'wrap').items.join(' ');
+    assert.match(wrap('sefarade'), /vers l'extérieur/);
+    assert.match(wrap('habad'), /vers l'extérieur/);
+    assert.match(wrap('ashkenaze'), /vers l'intérieur/);
+    assert.ok(!T.halakhot('ashkenaze').some(h => h.id === 'rabbenou-tam'), 'les autres rites gardent leur liste');
+});

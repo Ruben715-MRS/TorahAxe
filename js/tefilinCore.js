@@ -4,7 +4,9 @@
 // data/siddur/habad/chacharit-tefilin.json) : une bénédiction pour les deux téfilines chez les séfarades et en 'Habad (« ויכוין לפטור גם את של ראש »,
 // la seconde seulement si l'on a parlé entre les deux), deux bénédictions et « Baroukh chem » chez les ashkénazes ; les trois tours du majeur d'après le
 // siddour 'Habad. Le reste : Choulhan Aroukh, Ora'h 'Haïm 25 à 45, et Kitsour Choulhan Aroukh 10.
-// À RELIRE PAR UN RAV : tout ce qui porte `review: true` (champ caché, jamais affiché). Ruben fournira ses propres halakhot : elles remplaceront HALAKHOT.
+// Les halakhot séfarades et les précisions séfarades de la pose viennent du texte fourni par Ruben (décembre 2026). Sens d'enroulement : vers l'extérieur
+// chez les séfarades (texte de Ruben) et en 'Habad, vers l'intérieur chez les ashkénazes.
+// À RELIRE PAR UN RAV : tout ce qui porte `review: true` (champ caché, jamais affiché), en particulier les rites ashkénaze et 'Habad.
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory();
     else root.TefilinCore = factory();
@@ -46,16 +48,17 @@
     // Les étapes de la pose. `art` : le schéma dessiné par l'écran ; `bless` : les bénédictions de l'étape (clés de BLESSINGS) ; `src` : la source affichée.
     function steps(rite) {
         var r = normRite(rite);
+        var sef = r === 'sefarade';
         var oneBlessing = r !== 'ashkenaze';
         var list = [];
         list.push({
             id: 'prepare', art: 'bag', title: 'Avant de commencer',
             items: [
-                'On met d\'abord le talit, puis les téfilines.',
+                'On met d\'abord le talit, puis les téfilines (ce qui est plus fréquent passe avant).',
                 'Rien ne doit séparer les téfilines de la peau ou des cheveux : retirez montre et bracelet du bras, relevez la manche.',
                 'Rangez-les dans l\'étui de sorte que la téfila du bras sorte la première : on ne passe pas devant une mitsva pour en prendre une autre.',
-                r === 'sefarade'
-                    ? 'On met la téfila du bras assis, et celle de la tête debout (usage tiré du Zohar).'
+                sef
+                    ? 'Selon Maran, on met la téfila du bras assis, et on se lève pour celle de la tête. Le Ben Ich \'Haï, selon la Kabbale, les met toutes deux debout ; Rav Ovadia Yossef garde la règle de Maran, tout en validant l\'usage de ceux qui suivent le Ben Ich \'Haï.'
                     : 'On met les deux téfilines debout.',
                 'On pense en les mettant que l\'Éternel nous a ordonné de porter ces quatre passages de la Torah, qui parlent de Son unité et de la sortie d\'Égypte.'
             ],
@@ -64,8 +67,10 @@
         list.push({
             id: 'arm', art: 'arm', title: 'La téfila du bras (chel yad)',
             items: [
-                'Un droitier la met sur le bras gauche ; un gaucher, sur le bras droit (le bras le plus faible).',
-                'Le boîtier se pose sur le muscle (le biceps), dans la moitié du bas du haut du bras : ni sur le coude, ni dans la moitié du haut.',
+                sef
+                    ? 'Sur le bras gauche pour un droitier. C\'est la main qui écrit qui compte : celui qui écrit de la main gauche la met sur le bras droit.'
+                    : 'Un droitier la met sur le bras gauche ; un gaucher, sur le bras droit (le bras le plus faible).',
+                'Le boîtier se pose sur le muscle (le biceps), dans la moitié du bas du haut du bras, au moins deux doigts au-dessus du pli du coude : ni sur le coude, ni dans la moitié du haut.',
                 'Il est légèrement incliné vers le corps, pour être face au cœur quand le bras est baissé.',
                 'Le nœud en forme de yod (י) touche le boîtier, du côté du corps.'
             ],
@@ -74,35 +79,42 @@
         list.push({
             id: 'bless-arm', art: null, title: 'La bénédiction, puis serrer',
             items: [
-                'Le boîtier en place, avant de serrer la lanière, on dit la bénédiction.',
+                'Le boîtier en place, juste avant de serrer la lanière, on dit la bénédiction.',
                 oneBlessing
                     ? 'On pense en la disant à la téfila de la tête aussi : cette bénédiction vaut pour les deux.'
                     : 'Elle porte sur la téfila du bras ; celle de la tête aura sa propre bénédiction.',
                 'Puis on serre la lanière, sans déplacer le nœud du boîtier.',
-                'Dès la bénédiction, on ne parle plus jusqu\'à ce que la téfila de la tête soit en place.'
+                sef
+                    ? 'Dès la bénédiction, on ne parle pas, et on ne fait même pas de signe, jusqu\'à ce que la téfila de la tête soit en place.'
+                    : 'Dès la bénédiction, on ne parle plus jusqu\'à ce que la téfila de la tête soit en place.'
             ],
             bless: ['haniah'],
-            src: 'Choulhan Aroukh, Ora\'h \'Haïm 25:5, 25:8-9', review: true
+            src: 'Choulhan Aroukh, Ora\'h \'Haïm 25:5, 25:8-10', review: true
         });
         list.push({
             id: 'wrap', art: 'wrap', title: 'Les sept tours de l\'avant-bras',
             items: [
                 'On enroule la lanière sept fois autour de l\'avant-bras, entre le coude et le poignet.',
                 r === 'ashkenaze'
-                    ? 'Usage ashkénaze : on enroule vers l\'extérieur, en éloignant la lanière du corps.'
-                    : 'On enroule vers l\'intérieur, en ramenant la lanière vers le corps.',
+                    ? 'Usage ashkénaze : on enroule vers l\'intérieur, en ramenant la lanière vers le corps.'
+                    : sef
+                        ? 'Selon la Kabbale et l\'usage séfarade, on enroule vers l\'extérieur ; certains usages d\'Afrique du Nord enroulent vers l\'intérieur. Suivez celui de votre famille.'
+                        : 'En \'Habad, on enroule vers l\'extérieur, en éloignant la lanière du corps.',
                 'On garde le reste de la lanière autour de la paume, pour la main plus tard.'
             ],
-            src: 'Rema, Ora\'h \'Haïm 27:8 ; usages des communautés', review: true
+            src: 'Choulhan Aroukh, Ora\'h \'Haïm 27:8 ; usages des communautés', review: true
         });
         var headItems = [
-            'Le bas du boîtier se pose au-dessus de la racine des cheveux, jamais sur le front. Si l\'on a perdu ses cheveux, on se repère à leur racine d\'origine.',
+            'Le boîtier se pose au-dessus de la racine des cheveux : aucune partie du boîtier ni de sa base ne descend sur le front. Si l\'on a perdu ses cheveux, on se repère à leur racine d\'origine.',
             'Pas plus haut que l\'endroit où le crâne d\'un nourrisson est encore mou (la fontanelle).',
             'Le boîtier est centré, dans l\'axe du nez, entre les yeux.',
-            'Derrière, le nœud (en forme de dalèt, ד) se place au milieu, en haut de la nuque, sur la base du crâne : pas sur le cou.',
-            'Les deux lanières retombent devant, sur les épaules, face noire vers l\'extérieur.'
+            'Derrière, le nœud (en forme de dalèt, ד) se place sur l\'os du crâne, à sa base, juste au-dessus du creux de la nuque, centré entre les oreilles : pas sur le cou.',
+            sef
+                ? 'Les deux lanières passent devant les épaules et descendent jusqu\'au nombril ou à la ceinture, face noire vers l\'extérieur sur toute leur longueur.'
+                : 'Les deux lanières retombent devant, sur les épaules, face noire vers l\'extérieur.'
         ];
         if (r === 'ashkenaze') headItems.splice(4, 0, 'Une fois le boîtier posé, avant de serrer, on dit la bénédiction sur la téfila de la tête ; une fois serré, « Baroukh chem ».');
+        else if (sef) headItems.splice(4, 0, 'Pas de nouvelle bénédiction : la première valait pour les deux, et en dire une seconde sans interruption serait une bénédiction en vain. Si l\'on a parlé entre les deux, voir l\'onglet Halakhot.');
         else headItems.splice(4, 0, 'Pas de nouvelle bénédiction : la première valait pour les deux. Si l\'on a parlé entre les deux, on dit sur la tête « al mitsvat téfilin » (demandez à votre rabbin).');
         list.push({
             id: 'head', art: 'head', title: 'La téfila de la tête (chel roch)',
@@ -111,43 +123,118 @@
             src: 'Choulhan Aroukh, Ora\'h \'Haïm 25:5, 25:9, 27:9-11', review: true
         });
         list.push({ id: 'back', art: 'back', title: 'Vérifier le nœud derrière', items: [
-            'Le nœud est au centre, juste au-dessus de la nuque, sur l\'os du crâne.',
+            'Le nœud est au centre, juste au-dessus du creux de la nuque, sur l\'os du crâne.',
             'La lanière fait le tour de la tête sans glisser : bien serrée, sans écart avec la tête.',
             'Pour le voir, demandez à quelqu\'un de regarder, ou utilisez la caméra arrière dans l\'onglet Miroir.'
         ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 27:10', review: true });
         list.push({
             id: 'hand', art: 'hand', title: 'La main',
-            items: r === 'sefarade' ? [
-                'On défait les tours de la paume, puis on enroule la lanière trois fois autour du majeur, et le reste autour de la main.',
-                'Le détail des tours de la main varie selon les communautés : suivez l\'usage de la vôtre.'
+            items: sef ? [
+                'On défait les tours de la paume, puis on enroule la lanière autour de la paume et du majeur : trois tours sur le majeur.',
+                'Les tours de la main forment les lettres du nom Chaddaï, selon la coutume de sa famille.'
             ] : [
                 'On enroule la lanière trois fois autour du majeur : un tour sur la phalange du milieu, deux sur celle du bas.',
                 'Le reste de la lanière s\'enroule autour de la paume, et on l\'attache.'
             ].concat(r === 'ashkenaze' ? ['On dit en même temps les versets « Véérastikh li ».'] : []),
             bless: r === 'ashkenaze' ? ['erastikh'] : [],
-            src: r === 'habad' ? 'Siddour \'Habad (Tehilat Hachem)' : 'Usages des communautés', review: true
+            src: r === 'habad' ? 'Siddour \'Habad (Tehilat Hachem)' : 'Choulhan Aroukh, Ora\'h \'Haïm 27:8 ; usages des communautés', review: true
         });
         list.push({
             id: 'after', art: 'siddur', title: 'Ensuite, et pour les retirer',
             items: [
                 'Une fois les téfilines en place, on lit les passages « Kadech » et « Véhaya ki yéviakha » (dans le Siddour).',
                 'Pendant le Chéma, on touche la téfila du bras à « oukchartam léot al yadékha », puis celle de la tête à « véhayou létotafot ben énékha », et on embrasse ses doigts.',
-                'À la fin de la prière, on les retire dans l\'ordre inverse : les tours de la main, puis la tête, puis le bras. Le jour de Roch \'Hodech, avant Moussaf.',
+                sef
+                    ? 'À la fin de la prière, on les retire debout : d\'abord les tours de la main, puis la téfila de la tête (de la main gauche), enfin celle du bras. Le jour de Roch \'Hodech, avant Moussaf. On les range dans leur pochette avant de plier le talit.'
+                    : 'À la fin de la prière, on les retire dans l\'ordre inverse : les tours de la main, puis la tête, puis le bras. Le jour de Roch \'Hodech, avant Moussaf.',
                 r === 'habad'
                     ? 'En \'Habad, on met ensuite les téfilines de Rabbénou Tam, sans bénédiction.'
-                    : 'Certains mettent aussi les téfilines de Rabbénou Tam : demandez à votre rabbin.'
+                    : sef
+                        ? 'Rabbénou Tam : voir l\'onglet Halakhot.'
+                        : 'Certains mettent aussi les téfilines de Rabbénou Tam : demandez à votre rabbin.'
             ],
             src: 'Choulhan Aroukh, Ora\'h \'Haïm 25:13, 28:1-2, 34:2', review: true
         });
         return list;
     }
 
-    // Les halakhot : des questions courtes, une réponse par ligne.
+    // Les halakhot : des questions courtes, une réponse par ligne. Séfarade : le texte fourni par Ruben (décembre 2026), d'après Maran (Choulhan Aroukh,
+    // Ora'h 'Haïm 25 à 45), Rav Ovadia Yossef (Yabia Omer, Yé'havé Da'at, Halikhot Olam), le Ben Ich 'Haï, le Kaf Ha'Haïm et l'Or Létsion.
+    var HALAKHOT_SEFARADE = [
+        { id: 'who', title: 'À partir de quand ?', items: [
+            'L\'obligation commence le jour de la bar mitsva (treize ans et un jour). C\'est une mitsva de la Torah, chaque jour de semaine.',
+            'Certains habituent l\'enfant un à deux mois avant (coutume kabbalistique rapportée par le Ben Ich \'Haï). Rav Ovadia Yossef tranche qu\'il vaut mieux attendre le jour même de la bar mitsva, ou seulement quelques jours avant, pour éviter une bénédiction en vain ou un manque de concentration.'
+        ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 37:3 ; Yé\'havé Da\'at II, 4', review: true },
+        { id: 'when', title: 'À quelle heure ?', zmanim: true, items: [
+            'Dès Michéyakir (quand on reconnaît une personne familière à quatre coudées, environ 45 à 55 minutes avant le lever du soleil : l\'heure « Talit & Téfilines » des Horaires), et jusqu\'au coucher du soleil.',
+            'En cas de force majeure, après le coucher du soleil, on peut encore les mettre pendant le crépuscule (bein hachmachot), sans bénédiction.',
+            'La nuit, il est interdit de les porter.',
+            'On met d\'abord le talit gadol, puis les téfilines : ce qui est plus fréquent passe avant.'
+        ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 25:1, 30:1-2', review: true },
+        { id: 'not', title: 'Les jours où on ne les met pas', items: [
+            'Chabbat et Yom Tov : il est strictement interdit de les porter.',
+            '\'Hol Hamoed : selon Maran et le Zohar, il est interdit de les mettre, même sans bénédiction (Rav Ovadia Yossef, pour toutes les communautés séfarades). Une communauté marocaine qui a un ancien usage établi de les mettre sans bénédiction suit la coutume de ses pères.',
+            'Le 9 Av : on ne les met pas à Cha\'harit ; on les met avec bénédiction à Min\'ha.',
+            'L\'endeuillé (avel) ne les met pas le premier jour de son deuil.'
+        ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 31:1-2, 38:5, 555:1', review: true },
+        { id: 'blessing', title: 'Une seule bénédiction', items: [
+            'Selon Maran et l\'Ari zal, on dit une seule bénédiction, « léhaniah téfilin », juste avant de serrer la téfila du bras. Elle vaut pour les deux téfilines.',
+            'Contrairement à l\'usage ashkénaze (Rema), un séfarade ne dit jamais la seconde bénédiction (« al mitsvat téfilin ») s\'il n\'y a pas eu d\'interruption : ce serait une bénédiction en vain. On ne répond pas Amen quand on l\'entend d\'un officiant ashkénaze.'
+        ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 25:5', review: true },
+        { id: 'interrupt', title: 'Entre le bras et la tête', items: [
+            'Il est interdit de parler, et même de faire un signe, entre la pose du bras et celle de la tête.',
+            'Selon Maran et Rav Ovadia Yossef, on ne s\'interrompt pas même pour répondre au Kaddich ou à la Kédoucha, sauf pour « Amen, yehé chémé rabba » et les versets principaux de la Kédoucha si l\'on risque de les manquer. Dans ce cas, on dit « al mitsvat téfilin » avant de poser la téfila de la tête.',
+            'Si l\'on a parlé volontairement d\'un sujet profane, on dit « al mitsvat téfilin » avant de poser la téfila de la tête. Selon le Ben Ich \'Haï, on déplace aussi légèrement la téfila du bras et on redit « léhaniah téfilin ».'
+        ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 25:9-10', review: true },
+        { id: 'posture', title: 'Assis ou debout ?', items: [
+            'Maran : on met la téfila du bras assis, et on se lève pour mettre celle de la tête.',
+            'Le Ben Ich \'Haï, selon la Kabbale, les met toutes deux debout. Rav Ovadia Yossef garde la règle de Maran, tout en validant l\'usage de ceux qui suivent le Ben Ich \'Haï.'
+        ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 25:11', review: true },
+        { id: 'place', title: 'Les bonnes places', items: [
+            'Bras : sur le biceps du bras gauche pour un droitier, au moins deux doigts au-dessus du pli du coude, le boîtier légèrement incliné vers le cœur.',
+            'Enroulement : après le nœud, sept tours complets sur l\'avant-bras (vers l\'extérieur selon la Kabbale et l\'usage séfarade, vers l\'intérieur selon certains usages d\'Afrique du Nord), puis autour de la paume et du majeur, avec trois tours sur le majeur qui forment les lettres du nom Chaddaï, selon la coutume familiale.',
+            'Tête : strictement au-dessus de la racine des cheveux, là où le crâne d\'un nourrisson est mou, centré dans l\'axe du nez, entre les yeux. Aucune partie du boîtier ni de sa base (titoura) ne descend sur le front ; en cas de calvitie, on se repère à la racine d\'origine des cheveux.',
+            'Nœud de la tête : sur l\'os occipital, à la base du crâne, juste au-dessus du creux de la nuque, centré entre les oreilles.',
+            'Lanières : devant les épaules, jusqu\'au nombril ou à la ceinture, face noircie vers l\'extérieur sur toute leur longueur.'
+        ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 27:1-11', review: true },
+        { id: 'nothing', title: 'Rien entre la peau et les téfilines', items: [
+            'Rien ne doit s\'interposer entre la peau et les boîtiers du bras et de la tête, ni sous les lanières qui serrent le biceps et la tête.',
+            'Une kippa fine sous la lanière de la tête n\'est tolérée qu\'en cas de nécessité.'
+        ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 27:4', review: true },
+        { id: 'respect', title: 'Pendant qu\'on les porte', items: [
+            'On garde le corps propre (gouf naki) et on évite toute distraction (hessa\'h hada\'at).',
+            'Pendant le Chéma, quand la mitsva est mentionnée, on touche la téfila du bras puis celle de la tête, et on embrasse ses doigts.',
+            'Il est formellement interdit d\'entrer aux toilettes en portant les téfilines, ou en les tenant à la main hors de leur étui fermé.'
+        ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 28:1, 37:2, 43:1', review: true },
+        { id: 'remove', title: 'Pour les retirer', items: [
+            'On les retire debout : d\'abord les tours de la main, puis la téfila de la tête (de la main gauche, pour montrer son attachement à la mitsva), enfin celle du bras.',
+            'On range les téfilines dans leur pochette avant de plier le talit gadol.'
+        ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 28:2', review: true },
+        { id: 'lefty', title: 'Gauchers', items: [
+            'Celui qui écrit et fait ses tâches courantes de la main gauche met la téfila du bras sur le bras droit.',
+            'Pour un ambidextre, ou celui qui écrit de la main droite mais se sert de la gauche pour la force, Maran tranche que la main qui écrit compte : on met toujours les téfilines sur le bras opposé à la main qui écrit.'
+        ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 27:6', review: true },
+        { id: 'bandage', title: 'Plâtre ou pansement', items: [
+            'Si un pansement qu\'on ne peut pas retirer couvre une partie du biceps, on pose le boîtier sur une partie découverte du biceps (même un peu plus haut), avec bénédiction.',
+            'Si tout le biceps est couvert, on pose la téfila du bras par-dessus le pansement, sans bénédiction, et on dit « al mitsvat téfilin » avant de poser celle de la tête.'
+        ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 27:4 ; Yabia Omer II, 2', review: true },
+        { id: 'rabbenou-tam', title: 'Les téfilines de Rabbénou Tam', items: [
+            'Maran écrit que tout homme qui craint le Ciel devrait les porter après la prière, en lisant avec elles le Chéma et les passages « Kadech » et « Véhaya ki yéviakha ».',
+            'Rav Ovadia Yossef encourage vivement cette pratique pour celui qui prie chaque jour avec régularité : on les met sans bénédiction, en veillant à bien distinguer les deux paires.'
+        ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 34:2', review: true },
+        { id: 'check', title: 'Les faire vérifier', items: [
+            'Achetez-les chez un sofer ou un vendeur de confiance : des téfilines bon marché sont souvent inaptes.',
+            'Faites-les vérifier par un sofer régulièrement (beaucoup le font deux fois tous les sept ans), et aussi après une chute ou s\'ils ont été mouillés.',
+            'Les boîtiers doivent rester bien carrés et noirs, comme la face noire des lanières.'
+        ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 32:2, 33:1-3, 39:8', review: true }
+    ];
+
     function halakhot(rite) {
         var r = normRite(rite);
+        if (r === 'sefarade') return HALAKHOT_SEFARADE;
         var holHamoed = r === 'ashkenaze'
             ? 'À Hol Hamoed, l\'usage varie : beaucoup ne les mettent pas (surtout en Israël), d\'autres les mettent, parfois sans bénédiction. Suivez l\'usage de votre communauté.'
-            : r === 'habad' ? 'En \'Habad, on ne les met pas à Hol Hamoed.' : 'Usage séfarade : on ne les met pas à Hol Hamoed.';
+            : 'En \'Habad, on ne les met pas à Hol Hamoed.';
         return [
             { id: 'who', title: 'Qui les met ?', items: [
                 'Les hommes, chaque jour de semaine, à partir de la bar mitsva (13 ans).',
@@ -156,26 +243,27 @@
             { id: 'when', title: 'Quand ?', zmanim: true, items: [
                 'Le matin, à partir de Michéyakir (l\'heure « Talit & Téfilines » des Horaires).',
                 'Idéalement, on les porte pendant le Chéma et l\'Amida de Chaharit.',
-                'Si on ne les a pas mis le matin, on peut encore les mettre jusqu\'au coucher du soleil, et dire le Chéma avec.'
+                'Si on ne les a pas mis le matin, on peut encore les mettre jusqu\'au coucher du soleil, et dire le Chéma avec. La nuit, on ne les porte pas.'
             ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 25:4, 30:1-2', review: true },
             { id: 'not', title: 'Quand ne les met-on pas ?', items: [
                 'Ni le Chabbat, ni les jours de fête.',
                 holHamoed,
-                'Le 9 Av, on ne les met pas le matin : on les met à Minha.'
-            ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 31:1-2, 555:1', review: true },
+                'Le 9 Av, on ne les met pas le matin : on les met à Minha.',
+                'L\'endeuillé (avel) ne les met pas le premier jour de son deuil.'
+            ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 31:1-2, 38:5, 555:1', review: true },
             { id: 'order', title: 'Dans quel ordre ?', items: [
                 'On met le bras d\'abord, la tête ensuite ; on les retire dans l\'ordre inverse.',
                 'On ne parle pas entre les deux. En cas de doute après une interruption, demandez à votre rabbin s\'il faut une bénédiction de plus.'
             ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 25:5, 25:9, 28:2', review: true },
             { id: 'place', title: 'Les bonnes places, en bref', items: [
-                'Bras : sur le biceps du bras faible, moitié du bas, incliné vers le cœur.',
+                'Bras : sur le biceps du bras faible, moitié du bas, au moins deux doigts au-dessus du pli du coude, incliné vers le cœur.',
                 'Tête : tout le boîtier au-dessus de la racine des cheveux d\'origine, centré entre les yeux.',
                 'Nœud de la tête : au centre, sur la base du crâne, pas sur le cou.',
                 'Lanières : face noire vers l\'extérieur, bien serrées.'
             ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 27', review: true },
             { id: 'nothing', title: 'Rien entre la peau et les téfilines', items: [
                 'Ni manche, ni montre, ni pansement sous le boîtier ou sous la lanière qui l\'attache.',
-                'Pour la tête, les cheveux eux-mêmes ne gênent pas ; la kippa se met derrière le boîtier, jamais dessous.'
+                'Pour la tête, les cheveux eux-mêmes ne gênent pas ; la kippa ne passe jamais sous le boîtier.'
             ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 27:4', review: true },
             { id: 'respect', title: 'Pendant qu\'on les porte', items: [
                 'On garde l\'esprit sur elles : pas de plaisanterie ni de conversation futile.',
