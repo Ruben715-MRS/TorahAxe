@@ -392,7 +392,7 @@ function homeHeader(content, title, kicker, night) {
     gear.setAttribute('aria-label', 'Réglages');
     actions.appendChild(gear);
     head.appendChild(actions);
-    // La pastille du soir (« ☾ Coucher passé · 7 Tévet dès 17:43 ») prend toute la largeur, sous la date ET les boutons ronds :
+    // La pastille du soir (« ☾ 7 Tévet dès 17:43 ») prend toute la largeur, sous la date ET les boutons ronds :
     // coincée dans la colonne de la date, elle passait sur deux lignes. Elle reste sur une seule ligne (homeFitTitle la resserre au besoin).
     if (night) {
         const pill = hEl('div', 'home-night', night);
@@ -1041,7 +1041,7 @@ function homeNightNote(day) {
     const shkia = ZmanimCore.rounded(z, 'shkia'), tzeit = ZmanimCore.rounded(z, 'tzeit');
     const name = (fixed) => { const h = C.hebrewFromFixed(fixed); return h.day + ' ' + hcalMonthName(h.year, h.month); };
     if (day.ctx.fixed > day.fixed) return '☾ Nuit du ' + name(day.ctx.fixed) + (tzeit !== null ? ' · depuis ' + homeTime(day, tzeit) : '');
-    if (shkia !== null && day.now >= shkia && (tzeit === null || day.now < tzeit)) return '☾ Coucher passé · ' + name(day.ctx.fixed + 1) + (tzeit !== null ? ' dès ' + homeTime(day, tzeit) : '');
+    if (shkia !== null && day.now >= shkia && (tzeit === null || day.now < tzeit)) return tzeit !== null ? '☾ ' + name(day.ctx.fixed + 1) + ' dès ' + homeTime(day, tzeit) : '☾ Coucher passé · ' + name(day.ctx.fixed + 1);
     return '';
 }
 
