@@ -4328,6 +4328,16 @@ function sdRenderSection(section) {
     if (sdPrefs.alone && SiddurMinyanCore.isTorahReadingSection(section.id)) { const tn = sdEl('p', 'sd-alone-note', SiddurMinyanCore.TORAH_NOTE); tn.lang = 'fr'; box.appendChild(tn); }
     const halakha = typeof SiddurHalakhaData !== 'undefined' && sdRite() === 'sefarade' ? SiddurHalakhaData.forSection(section.id) : null;       // la halakha séfarade, pour le rite séfarade seulement
     if (halakha) box.appendChild(sdHalakhaCard(halakha));
+    // La mise des téfilines (les trois rites) : le guide pas à pas, les halakhot et le miroir (js/app/tefilin.js) ; le retour ramène ici.
+    if (typeof openTefilinGuide === 'function' && typeof TefilinCore !== 'undefined' && TefilinCore.SIDDUR_SECTIONS.indexOf(section.id) >= 0) {
+        const guide = sdEl('button', 'sd-tefilin-guide');
+        guide.type = 'button';
+        guide.id = 'sd-tefilin-guide';
+        guide.appendChild(sdEl('span', 'sd-tefilin-guide-title', 'Comment mettre ses téfilines ?'));
+        guide.appendChild(sdEl('span', 'sd-tefilin-guide-sub', 'Pas à pas, les halakhot et le miroir'));
+        guide.onclick = () => openTefilinGuide('screen-tool-siddur');
+        box.appendChild(guide);
+    }
     // Profil femme : les lois de la prière des femmes, tout au début du siddour séfarade (Modé Ani).
     if (typeof SiddurHalakhaData !== 'undefined' && sdRite() === 'sefarade' && section.id === 'modeh-ani' && typeof profileGender === 'function' && profileGender() === 'f') box.appendChild(sdHalakhaCard(SiddurHalakhaData.WOMEN));
     const counter = { n: 1 };

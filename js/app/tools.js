@@ -8,7 +8,7 @@
 const TOOL_SCREENS = {
     biblical: 'screen-tool-biblical', measures: 'screen-tool-measures', commandments: 'screen-tool-commandments',
     korbanot: 'screen-tool-korbanot', hebrewCalendar: 'screen-tool-hebrew-calendar', zmanim: 'screen-tool-zmanim',
-    siddur: 'screen-tool-siddur', kotel: 'screen-tool-kotel', mishkan: 'screen-tool-mishkan',
+    siddur: 'screen-tool-siddur', kotel: 'screen-tool-kotel', tefilin: 'screen-tool-tefilin', mishkan: 'screen-tool-mishkan',
     statuts: 'screen-tool-statuts', tsaraat: 'screen-tool-tsaraat', gematria: 'screen-tool-gematria',
     tanakh: 'screen-tool-tanakh', michna: 'screen-tool-michna', talmud: 'screen-tool-talmud', lexicon: 'screen-tool-lexicon', letters: 'screen-tool-letters', glossary: 'screen-tool-glossary', gemara: 'screen-tool-gemara', metiers: 'screen-tool-metiers',
     genealogy: 'screen-tool-genealogy', transmission: 'screen-tool-transmission', hassidout: 'screen-tool-hassidout',
@@ -203,7 +203,7 @@ function openTool(id, from) {
     const init = {
         biblical: toolBiblicalInit, measures: toolMeasuresInit, commandments: toolCommandmentsInit,
         korbanot: toolKorbanotInit, hebrewCalendar: toolHebrewCalendarInit, zmanim: toolZmanimInit,
-        siddur: toolSiddurInit, kotel: toolKotelInit, mishkan: toolMishkanInit, statuts: toolStatutsInit,
+        siddur: toolSiddurInit, kotel: toolKotelInit, tefilin: () => toolTefilinInit(), mishkan: toolMishkanInit, statuts: toolStatutsInit,
         tsaraat: toolTsaraatInit, gematria: toolGematriaInit, tanakh: toolTanakhInit, michna: toolMichnaInit, talmud: toolTalmudInit, lexicon: toolLexiconInit, letters: toolLettersInit, glossary: toolGlossaryInit, metiers: toolMetiersInit,
         gemara: toolGemaraInit, genealogy: toolGenealogyInit, transmission: toolTransmissionInit,
         hassidout: toolHassidoutInit, library: toolLibraryInit, kevarim: toolKevarimInit, chronologie: toolChronologieInit, foodlaws: toolFoodLawsInit, benedictions: toolBenedictionsInit, periods: toolPeriodsInit,
@@ -216,6 +216,7 @@ function toolBack(id) {
     const destination = toolReturns[id] || 'screen-main';
     showScreen(destination, 'back');
     if (destination === 'screen-tool-kotel') toolKotelInit();
+    if (destination === 'screen-tool-tefilin') toolTefilinInit();    // revenu des Horaires ou du Siddour : la caméra s'est arrêtée en partant
     if (destination === 'screen-tool-saved') toolSavedInit();
     if (destination === 'screen-tool-shortcuts') toolShortcutsInit(true);   // revenu du Siddour (ses prières épinglées ont pu changer) ou d'une étape de la bar mitsva
 }

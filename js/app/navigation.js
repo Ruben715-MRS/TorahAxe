@@ -23,6 +23,8 @@ function showScreen(screenId, direction) {
         const compass = document.getElementById('screen-tool-kotel');
         if (compass && !compass.classList.contains('hidden')) kotelStopSensor();
     }
+    // La caméra du miroir des téfilines (js/app/tefilin.js) ne tourne que sur son écran.
+    if (screenId !== 'screen-tool-tefilin' && typeof tfStopCamera === 'function') tfStopCamera();
     // La recherche globale (js/app/global-search.js) se ferme vraiment : simplement masquée (un widget ou une notification touchés pendant qu'elle était
     // ouverte), elle restait « ouverte » pour son code et la loupe ne répondait plus.
     if (typeof gsEl !== 'undefined' && gsEl && typeof closeGlobalSearch === 'function') closeGlobalSearch();
