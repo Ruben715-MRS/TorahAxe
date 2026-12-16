@@ -367,7 +367,7 @@ const SD_RAYONS = [
         { key: 's:chehehyanou', he: 'שהחיינו', ids: ['chehehyanou'] },
         { key: 's:remede', he: 'רפואה', ids: ['remede'] }
     ] },
-    { id: 'vie', he: 'שמחות', fr: 'Vie', rows: [
+    { id: 'vie', he: 'שמחות', fr: 'Joies', rows: [
         { key: 's:fiancailles', he: 'אירוסין', ids: ['fiancailles'] },
         { key: 's:cheva-berakhot', he: 'שבע ברכות', ids: ['cheva-berakhot'] },
         { key: 's:brit-mila', he: 'ברית מילה', ids: ['brit-mila'] },
