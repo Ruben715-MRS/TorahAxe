@@ -66,6 +66,7 @@ const HOME_ENTRIES = {
     foodlaws: { he: 'כשרות', fr: 'Cacherout', desc: 'Les animaux purs et impurs, les mélanges interdits', kw: 'casher kasher aliments sauterelles oiseaux poissons', ico: 'foodlaws', short: 'Animaux purs, mélanges', run: homeTool('foodlaws') },
     benedictions: { he: 'ברכות', fr: 'Bénédictions', desc: 'Quelle bénédiction dire sur quel aliment : 605 aliments, avec les notes (Beth Loubavitch)', kw: 'bracha berakha brakha berakhot aliment manger boire haets haadama mezonot chehakol hamotsi haguafen fruit légume pain vin birkhot hanehenin', ico: 'benedictions', short: '605 aliments', run: homeTool('benedictions') },
     tefilin: { he: 'תפילין', fr: 'Téfilines', desc: 'Les mettre pas à pas selon votre rite, les halakhot, et un miroir (la caméra du téléphone) pour placer celle de la tête', kw: 'tefilin tefillin tfilin téfilin tephilines phylactères phylacteres chel yad chel roch rosh bras tête poser mettre mise pose caméra miroir selfie bar mitsva hanahat', ico: 'tefilin', short: 'Les mettre pas à pas', run: homeTool('tefilin') },
+    mezouza: { he: 'מזוזה', fr: 'Mezouza', desc: 'Où et comment la fixer selon votre rite (montant, hauteur, inclinaison), la bénédiction, les pièces concernées et les halakhot', kw: 'mezouza mezuza mezuzah mézouza mezouzot porte portes maison montant linteau chambre klaf parchemin sofer bénédiction likboa location déménagement inclinée verticale', ico: 'mezouza', short: 'Où et comment la fixer', run: homeTool('mezouza') },
     specialReadings: { he: 'קריאות', fr: 'Lectures', desc: 'Torah, maftir et haftara des fêtes, des jeûnes et des Chabbatot spéciaux, avec le découpage en montées', kw: 'lectures spéciales lecture torah maftir haftara haftarot montées aliyot aliyah roch hodech roch hachana kippour souccot hol hamoed hochaana rabba chemini atseret simhat torah hanouca dix tevet chekalim zakhor para hahodech hagadol pourim jeûne guedalia esther pessah chavouot tamouz ticha beav tikkoun', ico: 'lectures', short: 'Torah et haftara des fêtes', run: homeTool('specialReadings') },
     periods: { he: 'זמנים', fr: 'Périodes', desc: 'Chabbat, fêtes, Omer, Trois Semaines, jeûnes : ce qui est interdit, permis ou obligatoire, selon votre rite', kw: 'chabbat chabbath shabbat roch hodech rosh chodesh pessah pessah souccot chavouot hanouka pourim roch hachana kippour omer ben hametsarim trois semaines tamouz av tisha tichabav jeune interdit permis deuil coutumes musique coiffure cheveux barbe mariage viande vin hamets kitniyot rite', ico: 'periods', short: 'Interdit, permis, obligatoire', run: homeTool('periods') },
     measures: { he: 'מידות', fr: 'Mesures', desc: 'Poids, volumes, distances et monnaies de la Bible', kw: 'coudée poids volumes monnaies chékel', ico: 'measures', short: 'Poids, volumes, monnaies', run: homeTool('measures') },
@@ -110,7 +111,7 @@ const HOME_LAYOUT = {
         { banner: 'season' },
         { id: 'sages', title: 'Maîtres et lignées', as: 'games', ids: ['genealogy', 'transmission', 'kabbale', 'hassidout', 'kevarim', 'metiers'] },
         { id: 'geographie', title: 'Lieux et temps', as: 'games', ids: ['chronologie', 'biblical', 'mishkan', 'hebrewCalendar'] },
-        { id: 'halakha', title: 'Lois et pratique', as: 'mini', ids: ['korbanot', 'tsaraat', 'statuts', 'foodlaws', 'benedictions', 'tefilin', 'periods', 'specialReadings', 'measures', 'kotel', 'personalDates'] },
+        { id: 'halakha', title: 'Lois et pratique', as: 'mini', ids: ['korbanot', 'tsaraat', 'statuts', 'foodlaws', 'benedictions', 'tefilin', 'mezouza', 'periods', 'specialReadings', 'measures', 'kotel', 'personalDates'] },
         { promo: 'tools' }
     ],
     // Les jeux sont rangés par thème (Hébreu, Tanakh, Sages, Halakha, Histoire) : un jeu de plus = un id dans la bonne section. Une section sans jeu n'est
@@ -168,7 +169,8 @@ const HOME_PICTOS = {
     periods: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/><path d="M14.5 13.2a3 3 0 1 0 1.3 4.3 2.4 2.4 0 0 1-1.3-4.3z"/>',
     lectures: '<path d="M6 4v16M18 4v16M6 6h12M6 18h12"/><path d="M9 9.5h6M9 12h6M9 14.5h4"/>',
     measures: '<path d="M12 4v16M5 20h14M4 8h16M4 8l-2 5a3 3 0 0 0 4 0zM20 8l-2 5a3 3 0 0 0 4 0z"/>',
-    tefilin: '<rect x="7" y="4" width="10" height="10" rx="1"/><path d="M5 14h14v3H5zM3 10.5c3 1 5 1 4 0M21 10.5c-3 1-5 1-4 0M9 17c-1 2-3 3-5 3M15 17c1 2 3 3 5 3"/>',
+    tefilin: '<path d="M8 6.5l4-2 4 2v5l-4 2-4-2z"/><path d="M8 6.5l4 2 4-2M12 8.5v5"/><path d="M3 16c4 3 14 3 18 0"/><path d="M12 13.5v3.6"/>',
+    mezouza: '<path d="M5 21V3h12v18M3 21h16"/><rect x="12.6" y="6.5" width="2.8" height="7.5" rx="1.3"/>',
     kotel: '<rect x="3" y="6" width="18" height="14" rx="1"/><path d="M3 10.5h18M3 15h18M9 6v4.5M15 6v4.5M6 10.5V15M12 10.5V15M18 10.5V15M9 15v5M15 15v5"/>',
     dates: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/><path d="M12 18.5s-3.5-2-3.5-4a1.75 1.75 0 0 1 3.5-.5 1.75 1.75 0 0 1 3.5.5c0 2-3.5 4-3.5 4z"/>'
 };
