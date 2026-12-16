@@ -24,12 +24,21 @@ let gemaraInputBound = false;
 
 function toolGemaraInit() {
     gemaraBindInput();
+    readerSheetCloseAll('screen-tool-gemara');
+    dictDisplayInit('gemara');
     gemaraPicked = null;
     toolEl('tool-gemara-input').value = '';
     gemaraTab = 'words';
     gemaraTier = 'all';
     gemaraCat = 'all';
     toolGemaraTierHelp(false);
+    toolGemaraUpdate();
+}
+
+// Les filtres cachés (panneau « Affichage », js/app/dict-display.js) sont remis à zéro : un filtre qu'on ne voit plus ne doit pas continuer d'agir.
+function gemaraDisplayFiltersOff() {
+    gemaraTier = 'all';
+    gemaraCat = 'all';
     toolGemaraUpdate();
 }
 
@@ -187,7 +196,7 @@ function gemaraCard(entry) {
 
     if (entry.note) {
         const note = document.createElement('p');
-        note.className = 'tool-small';
+        note.className = 'tool-small lex-note';
         note.textContent = entry.note;
         card.appendChild(note);
     }
@@ -195,14 +204,14 @@ function gemaraCard(entry) {
     const foot = document.createElement('div');
     foot.className = 'lex-foot';
     const origin = document.createElement('span');
-    origin.className = 'tool-small';
+    origin.className = 'tool-small lex-origin';
     origin.textContent = t('tools.gemara_origin', { lang: t('tools.gemara_origin_' + entry.origin) });
     foot.appendChild(origin);
 
     if (entry.root) {
         const rootBtn = document.createElement('button');
         rootBtn.type = 'button';
-        rootBtn.className = 'tool-history-chip lex-chip';
+        rootBtn.className = 'tool-history-chip lex-chip lex-chip-root';
         rootBtn.setAttribute('aria-label', t('tools.gemara_root_aria', { root: entry.root }));
         rootBtn.appendChild(document.createTextNode(t('tools.gemara_root') + ' '));
         rootBtn.appendChild(gemaraHebrew('span', entry.root));
@@ -214,7 +223,7 @@ function gemaraCard(entry) {
     if (hebrew) {
         const hebBtn = document.createElement('button');
         hebBtn.type = 'button';
-        hebBtn.className = 'tool-history-chip lex-chip';
+        hebBtn.className = 'tool-history-chip lex-chip lex-chip-heb';
         hebBtn.setAttribute('aria-label', t('tools.gemara_hebrew_link_aria', { word: hebrew }));
         const [before, after] = t('tools.gemara_hebrew_link', { word: '\u0000' }).split('\u0000');
         hebBtn.appendChild(document.createTextNode(before));
@@ -298,7 +307,7 @@ function gemaraAbbrCard(abbr) {
 
     if (abbr.note) {
         const note = document.createElement('p');
-        note.className = 'tool-small';
+        note.className = 'tool-small lex-note';
         note.textContent = abbr.note;
         card.appendChild(note);
     }

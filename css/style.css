@@ -20291,3 +20291,23 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 
 /* Dictionnaire araméen : les suggestions pendant la frappe masquent ce qui suit la saisie (les onglets et le bouton au-dessus restent en place, pour que la saisie ne saute pas). */
 #screen-tool-gemara.is-lex-typing .tool-field ~ :not(.lex-sugg) { display: none; }
+
+/* === Dictionnaires : le bouton et le panneau « Affichage » (js/app/dict-display.js). Le bouton est à droite du champ de recherche, du même style que le « Aa »
+   des lecteurs, avec un point quand un élément est caché. Cacher un élément = une classe `dd-hide-<clé>` sur l'écran. === */
+.lex-search-row { display: flex; align-items: center; gap: 8px; }
+.lex-search-row > .tool-input { flex: 1 1 auto; min-width: 0; }
+.lex-display-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.lex-display-btn.has-hidden::after { content: ""; position: absolute; top: 2px; right: 2px; width: 11px; height: 11px; border-radius: 50%; background: #f59e0b; border: 2px solid var(--bg-color); box-sizing: border-box; }
+#screen-tool-lexicon.reader-sheet-open, #screen-tool-gemara.reader-sheet-open { overflow: hidden; }
+.dd-hide-train .lex-train-btn, .dd-hide-train .lex-mastered { display: none; }
+.dd-hide-filters .lex-levels, .dd-hide-filters .lex-index-row, .dd-hide-filters #tool-lexicon-index, .dd-hide-filters #tool-lexicon-view { display: none; }
+.dd-hide-translit .lex-tr { display: none; }
+.dd-hide-pos .lex-pos { display: none; }
+.dd-hide-level .lex-level { display: none; }
+.dd-hide-note .lex-note { display: none; }
+.dd-hide-ref .lex-ref, .dd-hide-origin .lex-origin { display: none; }
+.dd-hide-root .lex-chip-root, .dd-hide-gem .lex-chip-gem, .dd-hide-heb .lex-chip-heb { display: none; }
+/* Plus rien dans le pied de la fiche : il disparaît (sinon son espace reste). */
+.dd-hide-ref.dd-hide-root.dd-hide-gem .lex-foot, .dd-hide-origin.dd-hide-root.dd-hide-heb .lex-foot { display: none; }
+/* Les sous-titres des interrupteurs des dictionnaires tiennent parfois sur deux lignes : un peu d'air avant le filet. */
+#tool-lexicon-display .reader-switch, #tool-gemara-display .reader-switch { flex: none; padding: 9px 0; }

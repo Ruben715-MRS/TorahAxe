@@ -709,7 +709,7 @@
         <div class="tool-panel">
             <div class="tool-field">
                 <label for="tool-lexicon-input" data-i18n="tools.lexicon_label">Un mot français ou hébreu</label>
-                <input type="text" id="tool-lexicon-input" class="tool-input" enterkeyhint="search" aria-controls="tool-lexicon-suggest" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="roi, מלך…" data-i18n-attr="placeholder:tools.lexicon_placeholder" oninput="toolLexiconUpdate()">
+                <div class="lex-search-row"><input type="text" id="tool-lexicon-input" class="tool-input" enterkeyhint="search" aria-controls="tool-lexicon-suggest" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="roi, מלך…" data-i18n-attr="placeholder:tools.lexicon_placeholder" oninput="toolLexiconUpdate()"><button type="button" class="reader-aa lex-display-btn" id="tool-lexicon-display-btn" onclick="dictDisplayOpen('lexicon', this)" aria-haspopup="dialog" aria-label="Affichage des fiches" data-i18n-attr="aria-label:tools.dd_open;title:tools.dd_open" title="Affichage des fiches"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button></div>
             </div>
             <div class="lex-sugg hidden" id="tool-lexicon-suggest" role="group" aria-label="Suggestions" data-i18n-attr="aria-label:tools.lexicon_suggest_aria"></div>
             <button type="button" class="btn lex-train-btn" onclick="openLexiconGame('screen-tool-lexicon')"><span data-i18n="tools.lexicon_train">S'entraîner : Mots hébreux essentiels</span><small id="tool-lexicon-train-progress"></small></button>
@@ -747,7 +747,7 @@
             </div>
             <div class="tool-field">
                 <label for="tool-gemara-input" id="tool-gemara-label"></label>
-                <input type="text" id="tool-gemara-input" class="tool-input" enterkeyhint="search" aria-controls="tool-gemara-suggest" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="toolGemaraUpdate()">
+                <div class="lex-search-row"><input type="text" id="tool-gemara-input" class="tool-input" enterkeyhint="search" aria-controls="tool-gemara-suggest" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="toolGemaraUpdate()"><button type="button" class="reader-aa lex-display-btn" id="tool-gemara-display-btn" onclick="dictDisplayOpen('gemara', this)" aria-haspopup="dialog" aria-label="Affichage des fiches" data-i18n-attr="aria-label:tools.dd_open;title:tools.dd_open" title="Affichage des fiches"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button></div>
             </div>
             <div class="lex-sugg hidden" id="tool-gemara-suggest" role="group" aria-label="Suggestions" data-i18n-attr="aria-label:tools.lexicon_suggest_aria"></div>
             <div class="lex-levels" id="tool-gemara-tier-block">
@@ -1300,7 +1300,9 @@
     <script src="js/lexiconData.js"></script>
     <script src="js/lexiconForms.js"></script>
     <script src="js/lexiconCore.js"></script>
+    <script src="js/dictDisplayCore.js"></script>
     <script src="js/app/lexicon.js"></script>
+    <script src="js/app/dict-display.js"></script>
     <script src="js/glossaryData.js"></script>
     <script src="js/glossaryCore.js"></script>
     <script src="js/app/glossary.js"></script>

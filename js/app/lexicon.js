@@ -31,6 +31,8 @@ let lexiconInputBound = false;
 
 function toolLexiconInit() {
     lexiconBindInput();
+    readerSheetCloseAll('screen-tool-lexicon');
+    dictDisplayInit('lexicon');
     lexiconPicked = null;
     toolEl('tool-lexicon-input').value = '';
     lexiconLetter = '';
@@ -38,6 +40,13 @@ function toolLexiconInit() {
     lexiconLevel = 'all';
     lexiconIndexOpen = false;
     toolLexiconLevelHelp(false);
+    toolLexiconUpdate();
+}
+
+// Les filtres cachés (panneau « Affichage », js/app/dict-display.js) sont remis à zéro : un filtre qu'on ne voit plus ne doit pas continuer d'agir.
+function lexiconDisplayFiltersOff() {
+    lexiconLevel = 'all';
+    lexiconIndexOpen = false;
     toolLexiconUpdate();
 }
 
@@ -228,7 +237,7 @@ function lexiconCard(entry) {
 
     if (entry.note) {
         const note = document.createElement('p');
-        note.className = 'tool-small';
+        note.className = 'tool-small lex-note';
         note.textContent = entry.note;
         card.appendChild(note);
     }
@@ -236,7 +245,7 @@ function lexiconCard(entry) {
     const foot = document.createElement('div');
     foot.className = 'lex-foot';
     const ref = document.createElement('span');
-    ref.className = 'tool-small';
+    ref.className = 'tool-small lex-ref';
     ref.appendChild(document.createTextNode(t('tools.lexicon_ref') + ' '));
     // La référence est un lien vers le verset dans le Tanakh (comme les sources des 613 commandements) ; sans lecteur ou référence illisible : du texte simple.
     const target = LexiconCore.verseTarget(entry.ref);
@@ -259,7 +268,7 @@ function lexiconCard(entry) {
     if (entry.root) {
         const rootBtn = document.createElement('button');
         rootBtn.type = 'button';
-        rootBtn.className = 'tool-history-chip lex-chip';
+        rootBtn.className = 'tool-history-chip lex-chip lex-chip-root';
         rootBtn.setAttribute('aria-label', t('tools.lexicon_root_aria', { root: entry.root }));
         rootBtn.appendChild(document.createTextNode(t('tools.lexicon_root') + ' '));
         rootBtn.appendChild(lexiconHebrew('span', entry.root));
@@ -271,7 +280,7 @@ function lexiconCard(entry) {
     const gem = GematriaCore.compute(entry.he, 'standard').total;
     const gemBtn = document.createElement('button');
     gemBtn.type = 'button';
-    gemBtn.className = 'tool-history-chip lex-chip';
+    gemBtn.className = 'tool-history-chip lex-chip lex-chip-gem';
     gemBtn.textContent = t('tools.lexicon_gematria', { n: gem });
     gemBtn.onclick = () => toolLexiconToGematria(entry);
     foot.appendChild(gemBtn);
