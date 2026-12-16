@@ -20279,5 +20279,12 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 #screen-tool-lexicon.is-lex-typing .tool-panel > :not(.tool-field):not(.lex-sugg) { display: none; }
 .lex-picked-all { align-self: flex-start; }
 
-/* Dictionnaire : le bouton « S'entraîner » est centré dans la ligne, texte compris. */
-#screen-tool-lexicon .lex-train-btn { align-self: center; align-items: center; text-align: center; }
+/* Les boutons « S'entraîner » des dictionnaires hébreu et araméen et de « Lire l'hébreu » sont centrés dans la ligne, texte compris. */
+.lex-train-btn { align-self: center; align-items: center; text-align: center; }
+
+/* Dictionnaire araméen : le filtre de palier est un sélecteur de 2 à 4 cases (celui de l'hébreu en a toujours 5). */
+.tool-tabs.lex-tier-tabs { grid-template-columns: repeat(var(--tier-cols, 3), minmax(0, 1fr)); }
+.tool-tabs.lex-tier-tabs[data-n="2"] { --tier-cols: 2; }
+.tool-tabs.lex-tier-tabs[data-n="3"] { --tier-cols: 3; }
+.tool-tabs.lex-tier-tabs[data-n="4"] { --tier-cols: 4; }
+.tool-tabs.lex-tier-tabs > .tool-tab { grid-column: span 1; }

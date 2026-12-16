@@ -69,14 +69,20 @@ function gemaraCompute() {
 function gemaraChips(holderId, values, current, labelOf, onPick, idPrefix) {
     const holder = toolEl(holderId);
     toolClear(holder);
+    // Un sélecteur segmenté (comme le filtre du dictionnaire hébreu) : une case par palier, avec ses points (essentiel = 3 pleins) ; le nombre de cases
+    // (« Tous » + les paliers qui ont des mots) règle la grille. Un second appui sur la case choisie ne la défait pas : on touche « Tous ».
+    holder.dataset.n = String(values.length + 1);
     ['all'].concat(values).forEach(value => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'tool-history-chip';
+        btn.className = 'tool-tab lex-level-tab';
         btn.id = idPrefix + value;
         btn.setAttribute('aria-pressed', value === current ? 'true' : 'false');
-        btn.textContent = labelOf(value);
-        btn.onclick = () => onPick(value === current ? 'all' : value);
+        if (value !== 'all' && typeof lexiconPips === 'function') btn.appendChild(lexiconPips(4 - value));
+        const label = document.createElement('span');
+        label.textContent = labelOf(value);
+        btn.appendChild(label);
+        btn.onclick = () => onPick(value);
         holder.appendChild(btn);
     });
 }
