@@ -25,8 +25,7 @@ test('verseTarget : chaque première occurrence du dictionnaire pointe un verset
         assert.ok(t, 'référence illisible : ' + ref);
         const chapter = load(t.book).chapters[t.chapter];
         assert.ok(chapter, 'chapitre introuvable : ' + ref);
-        // Seules exceptions connues : le dictionnaire numérote Exode 20:24-26 à la chrétienne (le chapitre hébreu n'a que 23 versets) ; le lien ouvre alors le chapitre.
-        if (!/^Exode 20:2[4-6]$/.test(ref)) assert.ok(t.verse < chapter.length, 'verset introuvable : ' + ref);
+        assert.ok(t.verse < chapter.length, 'verset introuvable : ' + ref);
     });
 });
 
