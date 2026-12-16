@@ -21,3 +21,11 @@ test('apply : pose les quatre attributs', () => {
     A.apply({ setAttribute: (k, v) => { attrs[k] = v; } }, { theme: 'auto', wallpaper: 'sky', motif: 'grid', intensity: 'high' }, true);
     assert.deepStrictEqual(attrs, { 'data-theme': 'dark', 'data-wallpaper': 'sky', 'data-motif': 'grid', 'data-motif-intensity': 'high' });
 });
+
+test('systemPrefersDark : la valeur native prime sur la media query', () => {
+    assert.strictEqual(A.systemPrefersDark('dark', false), true);
+    assert.strictEqual(A.systemPrefersDark('light', true), false);
+    assert.strictEqual(A.systemPrefersDark(undefined, true), true);
+    assert.strictEqual(A.systemPrefersDark(undefined, false), false);
+    assert.strictEqual(A.systemPrefersDark('autre', true), true);
+});

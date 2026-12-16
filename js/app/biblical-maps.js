@@ -125,9 +125,32 @@ function bibBuildStyle() {
     return { version: 8, sources: {}, layers: [{ id: 'ocean', type: 'background', paint: { 'background-color': COUNTRIES_OCEAN[theme] } }] };
 }
 
+// Détruit la carte (repères, bulle, échelle, flèche du nord) pour la recréer aux couleurs du thème courant.
+let bibMapTheme = '';
+function bibDisposeMap() {
+    bibMarkers.forEach(m => m.marker.remove());
+    bibMarkers = [];
+    if (bibPopup) { bibPopup.remove(); bibPopup = null; }
+    if (bibNorth) { bibNorth.remove(); bibNorth = null; }
+    bibScale = null;
+    if (bibMap) { try { bibMap.remove(); } catch (e) { } }
+    bibMap = null;
+    bibMapReady = false;
+}
+
+// Le thème a changé pendant que la carte existe : on la refait tout de suite si elle est à l'écran, sinon à la prochaine ouverture.
+function bibThemeChanged() {
+    if (!bibMap || bibMapTheme === countriesTheme()) return;
+    const container = document.getElementById('tool-biblical-map');
+    bibDisposeMap();
+    if (container && container.offsetParent !== null) bibEnsureMap();
+}
+
 function bibEnsureMap() {
     if (!countriesData) return;
+    if (bibMap && bibMapTheme !== countriesTheme()) bibDisposeMap();
     if (bibMap) { bibMap.resize(); return; }
+    bibMapTheme = countriesTheme();
     let map;
     try {
         map = new maplibregl.Map({

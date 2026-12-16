@@ -497,10 +497,30 @@ function kevRenderFiche(list) {
 }
 
 // --- La carte ------------------------------------------------------------------------------------------------------
+// Détruit la carte pour la recréer aux couleurs du thème courant (voir biblical-base.js : le thème peut changer après sa création).
+let kevMapTheme = '';
+function kevDisposeMap() {
+    if (kevMap) { try { kevMap.remove(); } catch (e) { } }
+    kevMap = null;
+    kevMapReady = false;
+    kevLabels = [];
+    const host = toolEl('tool-kev-labels');
+    if (host) toolClear(host);
+}
+
+function kevThemeChanged() {
+    if (!kevMap || kevMapTheme === countriesTheme()) return;
+    const container = document.getElementById('tool-kev-map');
+    kevDisposeMap();
+    if (container && container.offsetParent !== null) kevEnsureMap();
+}
+
 function kevEnsureMap() {
     if (!kevLand || !kevEntries) return;
+    if (kevMap && kevMapTheme !== countriesTheme()) kevDisposeMap();
     if (kevMap) { kevMap.resize(); return; }
     const theme = countriesTheme();
+    kevMapTheme = theme;
     let map;
     try {
         map = new maplibregl.Map({
