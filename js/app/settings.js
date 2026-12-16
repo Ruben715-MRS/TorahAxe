@@ -146,7 +146,7 @@ function ritRender(body) {
         const b = document.createElement('button');
         b.type = 'button';
         b.textContent = t(RITE_NAMES[id]);
-        const on = riteGet() === id;
+        const on = riteFull() === id;
         b.className = 'ben-rite';
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
         b.onclick = function () { riteSet(id); };
