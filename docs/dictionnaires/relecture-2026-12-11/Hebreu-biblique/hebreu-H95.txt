@@ -1,0 +1,100 @@
+H95|petite pièce d’argent / fraction de monnaie|||En 1 S 2:36, elle est réclamée avec un morceau de pain.|?
+H950|vide d’une ville abandonnée / dévastation|||En Na 2:11, le terme entre dans une suite sonore évoquant Ninive dévastée.|
+H951|gardien de bovins / bouvier||בקר|En Am 7:14, Amos évoque son travail auprès du bétail.|
+H952|examiner à fond / tirer au clair||בור|En Qo 9:1, l’orant applique son cœur à comprendre ce qui arrive aux justes et aux sages.|?
+H96|perle de rosée / goutte de rosée|||En Jb 38:28, la rosée est évoquée à côté de la pluie.|
+H960|être tenu pour méprisable / être dédaigné||בזה|En Is 49:7, la personne méprisée sera honorée par les rois.|
+H963|mépris dans le foyer / dédain||בזה|En Est 1:18, le mépris est ce que les conseillers prétendent redouter après le refus de Vachti.|
+H965|éclair d’un mouvement fulgurant / fulguration|||En Éz 1:14, l’image rend la rapidité des êtres vivants.|
+H969|essayeur des métaux / personne chargée d’éprouver||בחן|En Jr 6:27, le prophète doit éprouver la conduite du peuple comme on éprouve un métal.|
+H975|tour de guet abandonnée / poste de guet||בחן|En Is 32:14, la tour entre dans la description de la ville désertée.|
+H976|épreuve de la pierre / examen de solidité||בחן|En Is 28:16, le terme entre dans la description d’une pierre éprouvée.|
+H985|confiance dans le calme / assurance intérieure||בטח|En Is 30:15, la confiance et le calme sont présentés comme une force.|
+H987|sécurité des provocateurs / pleine assurance||בטח|En Jb 12:6, Job observe que ceux qui provoquent Dieu peuvent vivre en sécurité.|
+H988|cesser de moudre ou de travailler / arrêter son activité||בטל|En Qo 12:3, les meunières cessent leur travail, image du vieillissement.|
+H99|abattu en son âme / accablé de tristesse|||En Is 19:10, l’abattement apparaît dans la description de la crise du travail en Égypte.|?
+H1141|Benaya / Benayahou / Benaja|P|-|Benaya fils de Yehoyada commande les Kerétiens et les Pelétiens sous David (2 S 8:18).|
+H3448|Yichaï / Jessé|P|-|À la fin de Ruth, Yichaï est présenté comme le fils d’Oved et le père de David (Rt 4:17).|
+H5416|Nathan / Natan|P|-|Ce nom est porté par le prophète qui reprend David et par l’un des fils de David (2 S 5:14 ; 12:1).|
+H271|Achaz|P|-|Achaz, fils de Yotam, règne sur Juda ; Isaïe lui adresse le signe d’Emmanuel (2 R 15:38 ; Is 7:10–14).|
+H8098|Chemaya / Chemayahou / Schemaeja|P|-|Le prophète Chemaya empêche Roboam d’engager la guerre contre les tribus du nord (1 R 12:22–24).|
+H558|Amatsia / Amatsyahou / Amasias|P|-|Amatsia est le nom d’un roi de Juda et aussi celui du prêtre de Béthel qui s’oppose à Amos (2 R 12:22 ; Am 7:10).|
+H5654|Oved-Édom / Obed-Édom|P|-|L’Arche séjourne trois mois chez Oved-Édom le Guitite, dont la maison est bénie (2 S 6:10–11).|
+H1439|Guidéon / Gédéon|P|-|Guidéon est appelé alors qu’il bat le blé à l’abri des Madianites (Jg 6:11–14).|
+H223|Ouria / Urie|P|-|Ouria le Hittite est le mari de Batchéva ; un prêtre de ce nom apparaît aussi au temps d’Achaz (2 S 11:3 ; 2 R 16:10).|
+H3470|Yechaya / Isaïe|P|-|Le nom est notamment celui du prophète fils d’Amots auquel Ézéchias envoie des messagers (2 R 19:2).|
+H7157|Kiryat-Yearim / Qiryat-Yearim|L|-|L’arche est transportée à Kiryat-Yearim après son retour du pays philistin (1 S 7:1–2).|
+H8123|Chimchon / Samson|P|-|Chimchon naît de la femme de Manoah et commence à délivrer Israël des Philistins (Jg 13:5, 24).|
+H1391|Guivon / Gabaon|L|-|Les habitants de Guivon se font passer pour des voyageurs lointains afin d’obtenir une alliance (Jos 9:3–15).|
+H274|A’hazia / Ochozias|P|-|Il existe deux rois de ce nom : un fils d’Achab en Israël et un fils de Yehoram en Juda (1 R 22:40 ; 2 R 8:25).|
+H3079|Yehoyakim / Joiaqim|P|-|Le pharaon Néko donne ce nom à Élyaqim, fils de Yochiyahou, en l’établissant roi de Juda (2 R 23:34).|
+H3157|Yizréel / Jizreel / Jezraël|PL|-|Ce nom désigne des lieux et des personnes, notamment la ville près de la vigne de Navot et le fils d’Osée (1 R 21:1 ; Os 1:4).|
+H7414|Rama / Ramah|L|-|Plusieurs localités portent ce nom. Jos 18:25 cite celle du territoire de Benjamin.|
+H2518|Hilqiya / Hilkija|P|-|Le grand prêtre Hilqiya trouve le livre de la Torah dans le Temple au temps de Yochiyahou (2 R 22:8).|
+H4318|Mikha / Michée|P|-|Mikha, auteur d’un sanctuaire en Jg 17:5, n’est pas le prophète du livre de Michée (Mi 1:1).|
+H1661|Gat / Gath|L|-|Ville philistine dont vient Goliath ; elle figure parmi les villes où subsistent des Anaqim (Jos 11:22 ; 1 S 17:4).|
+H5941|Éli, le prêtre / Héli|P|-|Éli veille sur le sanctuaire de Chilo où Hanna vient prier et où Samuel grandit (1 S 1–3).|
+H1436|Guedalia / Guédalia|P|-|Guedalia fils d’Ahiqam gouverne le reste de Juda après la prise de Jérusalem par Babylone (2 R 25:22).|
+H1840|Daniel / Daniyel|P|-|Plusieurs personnes portent ce nom, dont un fils de David né à Hébron et le personnage du livre de Daniel (1 Ch 3:1 ; Dn 1:6).|
+H325|A’hachvéroch / Assuérus|P|-|Nom du roi de Perse dans le livre d’Esther, également mentionné en Esd 4:6.|
+H7887|Chilo, lieu du sanctuaire / Silo|L|-|La Tente de la Rencontre est dressée à Chilo au temps de Josué (Jos 18:1). Ne pas confondre avec l’expression de Gn 49:10.|
+H3316|Yifta’h / Jephté|PL|-|Ce nom est celui du juge de Galaad et celui d’une localité de Juda (Jg 11:1 ; Jos 15:43).|
+H54|Évyatar / Abiathar|P|-|Ce fils d’Ahimélekh échappe à la mise à mort des prêtres de Nov et rejoint David (1 S 22:20).|
+H3088|Yehoram / Jéhoram|P|-|Cette forme est portée notamment par un fils d’Achab en Israël et un fils de Yéhochafat en Juda (2 R 3:1 ; 8:16).|
+H3442|Yéchoua / Jésua|PL|-|Nom de plusieurs personnes, dont le grand prêtre de la génération du retour, et d’une localité de Juda (Esd 3:2 ; Ne 11:26).|
+H1032|Beth-Horon / Beit-Horon|L|-|Deux localités voisines, Beth-Horon-le-Haut et Beth-Horon-le-Bas, portent ce nom (Jos 16:3–5).|
+H1201|Baacha / Baésa|P|-|Baacha renverse Nadav fils de Jéroboam et règne sur Israël (1 R 15:27–33).|
+H2608|Hanania / Hananyahou|P|-|Nom de plusieurs personnes, dont un compagnon de Daniel et le prophète qui s’oppose à Jérémie (Dn 1:6 ; Jr 28:1).|
+H6539|Perse / Paras|PL|-|Le mot désigne le pays et peut s’étendre à son peuple ; Cyrus est appelé roi de Perse (2 Ch 36:22).|
+H5818|Ouzia / Ozias|P|-|Le roi de Juda aussi appelé Azaria porte le nom d’Ouzia dans le récit des Chroniques (2 R 15:1 ; 2 Ch 26:1).|
+H7967|Challoum / Shalloum|P|-|Nom de plusieurs personnes, dont Challoum fils de Yavech, qui prend brièvement le pouvoir en Israël (2 R 15:10–15).|
+H1263|Baroukh / Baruch|P|-|Baroukh fils de Neriya écrit sous la dictée de Jérémie ; un autre Baroukh travaille à la muraille (Jr 36:4 ; Ne 3:20).|
+H138|Adoniya / Adonias|P|-|Adoniya fils de Haguit tente de se proclamer roi à la fin de la vie de David (2 S 3:4 ; 1 R 1:5).|
+H2438|Hiram / Hirom|P|-|Nom porté par un roi de Tyr et par un artisan du métal qui œuvre au Temple de Salomon (2 S 5:11 ; 1 R 7:13–14).|
+H6870|Tserouya / Tserouïa|P|-|Mère de Yoav, Avichaï et Assaël, nommés d’après elle à plusieurs reprises (1 Ch 2:16).|
+H29|Aviya / Abia|P|-|Le nom est porté notamment par un fils de Samuel, un roi de Juda et la mère d’Ézéchias (1 S 8:2 ; 2 Ch 13:1 ; 29:1).|
+H4918|Mechoullam / Meshoullam|P|-|Ce nom est porté notamment par le grand-père du scribe Chafan (2 R 22:3).|
+H5028|Nevat / Nebat|P|-|Père de Jéroboam, premier roi du royaume du nord après la séparation (1 R 11:26).|
+H52|Avichaï / Abichaï|P|-|Fils de Tserouya et frère de Yoav, Avichaï accompagne David jusque dans le camp de Saül (1 S 26:6–9).|
+H1162|Boaz / Booz|P|-|Parent de Noémi qui épouse Ruth ; Boaz est aussi le nom d’une colonne du Temple (Rt 4:13 ; 1 R 7:21).|
+H281|Ahiya / Achija|P|-|Le prophète Ahiya de Chilo annonce à Jéroboam la division du royaume (1 R 11:29–31).|
+H3003|Yavech / Jabès|PL|-|Ce nom désigne la ville de Yavech-Galaad et le père du roi Challoum (Jg 21:8 ; 2 R 15:10).|
+H3147|Yotam / Jotham|P|-|Yotam fils de Guidéon raconte la fable des arbres ; un roi de Juda porte aussi ce nom (Jg 9:5–15 ; 2 R 15:32).|
+H3760|Carmel / Karmel|L|-|Le nom désigne le mont où Élie affronte les prophètes de Baal et une ville de Juda (1 R 18:19 ; Jos 15:55).|
+H3923|Lakhich / Lakish|L|-|Ville fortifiée de Juda où se trouve Sennachérib durant la campagne contre Ézéchias (2 R 18:14, 17).|
+H2371|Hazaël / Hazael|P|-|Élie reçoit l’ordre de l’oindre comme roi d’Aram ; Élisée le rencontre à Damas (1 R 19:15 ; 2 R 8:7–15).|
+H4641|Maasséya / Maaséja|P|-|Nom de plusieurs personnes, dont un lévite qui participe au transport de l’Arche (1 Ch 15:18).|
+H6214|Assaël / Asahel|P|-|Le frère de Yoav est tué par Avner après avoir refusé d’interrompre sa poursuite (2 S 2:18–23).|
+H1339|Batchéva / Bethsabée|P|-|Épouse d’Ouria, puis de David, elle devient la mère de Salomon (2 S 11:3 ; 12:24).|
+H3110|Yohanan / Johanan|P|-|Yohanan fils de Qaréah fait partie des chefs ralliés à Guedalia après la chute de Jérusalem (2 R 25:23).|
+H348|Izével / Jézabel|P|-|Épouse d’Achab et fille du roi des Sidoniens, elle est liée au culte de Baal et à l’affaire de Navot (1 R 16:31 ; 21:7–16).|
+H378|Ich-Bochet / Is-Bosheth|P|-|Fils de Saül, Avner le fait roi d’Israël tandis que David règne à Hébron (2 S 2:8–11).|
+H5022|Navot / Naboth|P|-|Navot refuse de céder à Achab la vigne héritée de ses pères (1 R 21:1–3).|
+H5037|Naval / Nabal|P|-|Mari d’Avigaïl, Naval refuse de donner des provisions aux hommes de David (1 S 25:3–11).|
+H5830|Ezra / Esdras|P|-|Prêtre et scribe, Ezra monte de Babylone à Jérusalem sous Artaxerxès (Esd 7:1–10).|
+H6138|Ékron / Eqrôn|L|-|Ville philistine citée parmi les cinq principautés et sur la route du retour de l’Arche (Jos 13:3 ; 1 S 5:10).|
+H1909|Hadadézer / Hadadézer de Tsova|P|-|Roi araméen de Tsova combattu par David lors d’une campagne vers l’Euphrate (2 S 8:3).|
+H2216|Zeroubavel / Zorobabel|P|-|Zeroubavel conduit le retour à Jérusalem et participe à la reconstruction du Temple (Esd 2:2 ; 3:8).|
+H397|Akhich / Akish|P|-|Roi philistin de Gat auprès duquel David se réfugie (1 S 21:11–16 ; 27:2–6).|
+H5281|Noémi / Naomi|P|-|Belle-mère de Ruth, elle revient avec elle de Moab à Bethléem (Rt 1:19–22).|
+H5516|Sisera / Sissera|P|-|Le chef de l’armée de Yavin combat contre Barak, puis trouve la mort chez Yaël (Jg 4:2, 15–21).|
+H7027|Qich / Kis|P|-|Plusieurs personnes portent ce nom, notamment le père de Saül (1 S 9:1–2).|
+H7433|Ramot-Guilad / Ramoth-Galaad|L|-|Ville de Galaad, à l’est du Jourdain, où Achab est blessé pendant une bataille (Jos 21:38 ; 1 R 22:29–37).|
+H7800|Chouchan / Suse|L|-|Ville royale perse où se déroule l’essentiel du livre d’Esther et où commence le récit de Néhémie (Est 1:2 ; Ne 1:1).|
+H296|Ahiqam / Ahikam|P|-|Fils de Chafan et père de Guedalia, il protège le prophète Jérémie (2 R 22:12 ; Jr 26:24 ; 39:14).|
+H302|Ahitofel / Achitophel|P|-|Conseiller de David originaire de Guilo, il rejoint la révolte d’Absalom (2 S 15:12, 31).|
+H3038|Yedoutoun / Jeduthun|P|-|Lévite associé au chant du culte et nommé dans le titre de plusieurs psaumes (1 Ch 25:1–3 ; Ps 39:1).|
+H3059|Yehoahaz / Joachaz|P|-|Nom de plusieurs rois, dont le fils de Yéhou en Israël et le fils de Yochiyahou en Juda (2 R 13:1 ; 23:31–34).|
+H3141|Yoram (forme courte de Yehoram) / Joram|P|-|Forme courte de Yehoram, également portée par un fils de Toï dans le récit de David (2 S 8:10 ; 2 R 8:28–29).|
+H5418|Netania / Netanyahou|P|-|Ce nom est celui du père d’Ichmaël, qui assassine Guedalia (2 R 25:23–25).|
+H5662|Ovadia / Abdias|P|-|Nom du responsable du palais qui protège des prophètes sous Achab, et du prophète d’un livre biblique (1 R 18:3–4 ; Ab 1:1).|
+H8304|Seraya / Serayahou|P|-|Nom porté par un scribe de David et par le grand prêtre emmené lors de la chute de Jérusalem (2 S 8:17 ; 2 R 25:18–21).|
+H26|Avigaïl / Abigaïl|P|-|Avigaïl, épouse de Naval, empêche David de verser le sang avant de devenir son épouse (1 S 25:3, 23–42).|
+H3100|Yoël / Joël|P|-|Nom porté par un fils de Samuel et par le prophète fils de Petouel (1 S 8:2 ; Jl 1:1).|
+H3124|Yona / Jonas|P|-|Le prophète fils d’Amittaï est mentionné au temps de Jéroboam II et reçoit une mission à Ninive (2 R 14:25 ; Jon 1:1–2).|
+H4321|Mikhayehou / Michée, fils de Yimla|P|-|Le prophète fils de Yimla annonce à Achab une issue funeste à la campagne de Ramot-Guilad (1 R 22:8–28).|
+H1052|Beit-Chean / Beth-Shéan|L|-|Ville mentionnée parmi les possessions de Manassé ; les Philistins y suspendent le corps de Saül (Jos 17:11 ; 1 S 31:10).|
+H1387|Guéva / Géba|L|-|Localité de Benjamin, distincte de Guivon. Elle est citée dans le récit de la réforme de Yochiyahou (Jos 18:24 ; 2 R 23:8).|
+H2674|Hatsor / Haçor|L|-|Plusieurs lieux portent le nom ; Hatsor du nord est la ville du roi Yavin (Jos 11:1 ; 15:23).|
+H2900|Tovia / Tobiya|P|-|Ce nom est porté par l’Ammonite qui s’oppose à la reconstruction de la muraille, ainsi que par d’autres personnes (Ne 2:10 ; Za 6:10).|
+H4324|Mikhal / Mical|P|-|Fille de Saül et épouse de David, elle aide David à s’enfuir par la fenêtre (1 S 14:49 ; 19:11–17).|

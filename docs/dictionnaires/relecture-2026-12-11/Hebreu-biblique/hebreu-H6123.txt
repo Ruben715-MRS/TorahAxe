@@ -1,0 +1,100 @@
+H6123|il a lié / il a attaché|||Abraham lie Isaac avant de le déposer sur l’autel (Gn 22:9).|
+H6133|rejeton d’une famille|m|עקר|Désigne la souche ou un membre de la famille de l’étranger en Lv 25:47.|?
+H6192|il a amoncelé / il s’est amoncelé|||Dans le Cantique de la mer, les eaux s’amoncellent (Ex 15:8).|
+H6229|il a contesté / il s’est querellé|||Les bergers de Guérar contestent à ceux d’Isaac la propriété du puits (Gn 26:20).|
+H6261|désigné pour le moment voulu|adj||L’homme désigné conduit le bouc vers le désert à Yom Kippour (Lv 16:21).|
+H628|foule rassemblée|m|אסף|La foule qui accompagne Israël est prise de convoitise dans le désert (Nb 11:4).|
+H6284|il a dispersé / il a soufflé au loin|||Verbe rare du Cantique de Moïse, compris notamment comme « disperser » (Dt 32:26).|?
+H6349|impétuosité / instabilité|m||Jacob reproche à Ruben d’être impétueux comme l’eau (Gn 49:4).|
+H6356|altération qui ronge|f||Atteinte d’une étoffe ou d’un cuir dans les lois de la tsaraat (Lv 13:55).|?
+H6479|bande d’écorce enlevée|f|פצל|Jacob écorce ses branches par bandes pour faire paraître le bois blanc (Gn 30:37).|
+H648|tardif / encore peu développé|adj||Le blé et l’épeautre sont épargnés par la grêle parce qu’ils sont tardifs (Ex 9:32).|
+H6528|grain de raisin tombé|m||Les grains épars de la vigne sont laissés au pauvre et à l’étranger (Lv 19:10).|
+H6618|tortueux / pervers|adj|פתל|Dans le Cantique de Moïse, qualifie une génération comparée à quelque chose de tordu (Dt 32:5).|
+H6626|il a rompu en morceaux / il a émietté|||L’offrande de farine préparée sur la plaque est rompue en morceaux (Lv 2:6).|
+H6639|gonflé / enflé|adj|צבה|Qualifie le ventre dans la formule liée à l’épreuve de la sota (Nb 5:21).|
+H6749|il a coulé / il a sombré|||Dans le Cantique de la mer, les poursuivants sombrent comme du plomb (Ex 15:10).|
+H6798|il s’est desséché / il s’est flétri|||Qualifie les épis maigres et desséchés du rêve de Pharaon (Gn 41:23).|
+H6803|jarre / récipient à conserver|f||Aaron met un omer de manne dans un récipient pour les générations futures (Ex 16:33).|
+H6812|jeunesse / rang du plus jeune|f|צער|Joseph place ses frères par ordre d’âge (Gn 43:33).|
+H6838|galette mince / fine pâtisserie|f||Le goût de la manne est comparé à celui d’une galette au miel (Ex 16:31).|
+H6839|Tsofim / champ des guetteurs|L|-|Balaam est conduit au champ de Tsofim, au sommet du Pisga (Nb 23:14).|
+H689|bouquetin / chèvre sauvage|m||Animal autorisé dans la liste de Dt 14:5. L’identification précise est discutée.|?
+H6896|estomac d’un ruminant / caillette|f||L’estomac fait partie des portions dues au prêtre (Dt 18:3).|
+H6897|bas-ventre / abdomen|f||Dans le récit de Pin’has, le terme désigne la partie du corps atteinte (Nb 25:8).|
+H6898|tente / pièce sous abri|f||Pin’has entre dans l’abri où se trouve le couple (Nb 25:8). Le type d’abri est discuté.|?
+H6968|la tête haute / debout|adv||L’Éternel a brisé le joug d’Israël et l’a fait marcher la tête haute (Lv 26:13).|
+H6988|encens offert|f|קטר|Dans la bénédiction de Lévi, le service de l’encens est cité avec les offrandes (Dt 33:10).|
+H7038|il a été rabougri ou trop court|||Employé pour un défaut de conformation d’un animal (Lv 22:23). La nuance anatomique exacte est discutée.|?
+H7052|sans consistance / misérable|adj|קלל|Le peuple dénigre la manne en parlant d’un pain sans consistance (Nb 21:5).|
+H7085|tatouage / marque inscrite|m||La loi interdit les marques inscrites de manière durable sur la peau (Lv 19:28).|
+H7115|manque de souffle / découragement|m|קצר|Le « souffle court » et le dur travail empêchent Israël d’écouter Moïse (Ex 6:9).|
+H7120|froid|m||Le froid et la chaleur figurent parmi les alternances appelées à durer après le Déluge (Gn 8:22).|
+H7137|incident nocturne|m|קרה|Un incident survenu la nuit entraîne une sortie temporaire du camp (Dt 23:11).|
+H7180|concombre / cucurbitacée|f||Aliment d’Égypte regretté par les Israélites dans le désert (Nb 11:5).|
+H7190|obstination / entêtement|m|קשה|Moïse demande que l’obstination d’Israël ne soit pas retenue contre lui (Dt 9:27).|
+H7199|archer / tireur à l’arc|m|קשת|Ismaël grandit au désert et devient archer (Gn 21:20).|
+H7201|rapace de type raa|f||Oiseau interdit cité en Dt 14:13. Son identification n’est pas certaine.|?
+H7268|tremblant / anxieux|adj|רגז|L’expression désigne un cœur tremblant dans les avertissements de l’alliance (Dt 28:65).|
+H7325|il a laissé couler / il a émis un écoulement|||Verbe employé dans les lois de pureté qui traitent d’un écoulement corporel (Lv 15:3).|
+H7391|délicatesse / douceur|m|רכך|La délicatesse du pied est évoquée dans la description de Dt 28:56.|
+H7527|il a percé avec un poinçon|||Le maître perce l’oreille du serviteur qui choisit de rester auprès de lui (Ex 21:6).|
+H7555|plaque de métal martelée|m|רקע|Les encensoirs de bronze sont martelés en plaques pour recouvrir l’autel (Nb 17:3).|
+H7556|il a craché|||L’action de cracher est mentionnée dans les lois sur les écoulements (Lv 15:8).|
+H7583|il a regardé avec étonnement / il a observé|||Le serviteur d’Abraham observe Rébecca en silence (Gn 24:21). La nuance du verbe rare est discutée.|?
+H7608|proche par le sang / parente|f||L’expression de Lv 18:17 désigne des femmes proches par la parenté.|
+H7656|Chiv’a (nom de puits)|L|-|Isaac donne ce nom au puits creusé par ses serviteurs, près de Beer-Chéva (Gn 26:33).|
+H7742|il a médité / il a prié|||Isaac sort dans les champs à l’approche du soir (Gn 24:63). La tradition rapproche ce passage de la prière de Min’ha (Berakhot 26b).|?
+H7762|ail|m||L’ail fait partie des aliments d’Égypte dont Israël se souvient (Nb 11:5).|
+H7818|il a pressé le raisin|||Dans son rêve, l’échanson presse les raisins directement dans la coupe de Pharaon (Gn 40:11).|
+H7827|onycha / opercule aromatique|f||Un des ingrédients de l’encens du Sanctuaire (Ex 30:34). La substance exacte est discutée.|?
+H7876|il a oublié / il a négligé|||En Dt 32:18, le contexte oppose l’oubli du Rocher à la mémoire de l’origine. Le verbe est rare.|?
+H7899|ronce / pointe de ronce|m||Les habitants restants sont comparés à des pointes dans les flancs (Nb 33:55).|
+H793|versant / pente|m||Dans le chant du puits, le versant des vallées s’étend vers Ar (Nb 21:15).|?
+H7933|demeure / lieu de résidence|m|שכן|Dt 12:5 évoque la demeure que l’Éternel choisira pour y placer Son nom.|
+H7988|arrière-faix / placenta|f||Dans Dt 28:57, le terme désigne ce qui suit l’enfant lors de l’accouchement.|
+H799|loi de feu / feu fulgurant|f||Mot difficile dans la bénédiction de Moïse (Dt 33:2). La lecture et le sens sont discutés.|?
+H8005|rétribution / sanction rendue|m|שלם|Dans le Cantique de Moïse, la rétribution appartient à l’Éternel (Dt 32:35).|
+H810|testicule|m||Le mot entre dans l’expression décrivant une lésion en Lv 21:20.|
+H8103|raillerie / opprobre|f||Le désordre du peuple donne prise à la raillerie de ses adversaires (Ex 32:25).|
+H8146|détesté / moins aimé|adj|שנא|La loi de l’aînesse oppose la femme aimée à celle qui l’est moins (Dt 21:15–17).|
+H8164|averse / pluie battante|m||Le Cantique de Moïse compare l’enseignement à des averses sur la végétation (Dt 32:2).|
+H8180|mesure de récolte|m||Isaac trouve une récolte au centuple dans le pays (Gn 26:12).|
+H8207|vipère / serpent de type chfifon|m||Dan est comparé à un serpent qui mord le cheval aux talons (Gn 49:17). L’espèce exacte est discutée.|?
+H8212|membre viril|f|שפך|Le mot fait partie d’une expression relative à une mutilation (Dt 23:2).|
+H8226|il a caché / il a enfoui|||La bénédiction de Moïse évoque des trésors cachés dans le sable (Dt 33:19).|
+H8228|abondance / richesse|m||Dans la bénédiction de Moïse, il s’agit de l’abondance des mers (Dt 33:19).|
+H8233|beauté / agrément|m||La bénédiction de Nephtali évoque des « paroles de beauté » selon une lecture de Gn 49:21.|?
+H8258|dépression / creux|f|שקע|Aspect creusé de la zone atteinte dans les lois sur la tsaraat des maisons (Lv 14:37).|
+H8331|chaîne d’anneaux / chaînette|f||Chaînes faites pour le pectoral du grand prêtre (Ex 28:22).|
+H837|bonheur / félicité|m|אשר|Léa exprime son bonheur à la naissance d’Acher (Gn 30:13).|
+H8379|extrémité / limite lointaine|f||Les bénédictions s’étendent jusqu’aux limites des collines anciennes (Gn 49:26). Le terme est discuté.|?
+H8400|opacité de l’œil / voile oculaire|m||Terme de la liste des défauts qui empêchent le service sacerdotal (Lv 21:20). Le diagnostic exact est incertain.|?
+H8497|il s’est placé aux pieds / il s’est rangé|||Verbe rare de Dt 33:3 ; le passage est notamment lu comme une évocation des fidèles aux pieds de l’Éternel.|?
+H8522|carquois|m||Isaac demande à Ésaü de prendre son carquois et son arc (Gn 27:3).|
+H86|à genoux ! / faites place !|interj|-|Cri lancé devant le char de Joseph (Gn 41:43). Le sens et l’origine exacte sont discutés.|?
+H8601|galettes préparées par cuisson|pl||Préparation prescrite pour l’offrande de farine du grand prêtre (Lv 6:14).|?
+H8617|capacité de tenir debout / résistance|f|קום|Dans les avertissements de l’alliance, Israël ne pourra pas tenir devant ses ennemis (Lv 26:37).|
+H8635|progéniture / descendance|f|רבה|Moïse dénonce une « descendance de pécheurs » lorsqu’il craint un retour à la faute des explorateurs (Nb 32:14).|
+H8665|tissu à motifs / tunique à motifs|m|שבץ|La tunique à motifs figure parmi les vêtements du grand prêtre (Ex 28:4).|
+H8667|bien remis en dépôt / gage remis|f|שים|Terme d’un cas de dépossession ou de dénégation de biens (Lv 5:21). Le détail est discuté.|?
+H933|tache claire de la peau|m||Diffère des signes qui rendent impur dans les lois de la tsaraat (Lv 13:39).|
+H992|pistache|f||Les pistaches font partie des produits envoyés par Jacob en Égypte (Gn 43:11).|
+H1537|Guilgal|L|-|Nom de plusieurs lieux bibliques, dont le campement d’Israël après la traversée du Jourdain (Jos 4:19–20).|
+H5857|Aï|L|-|Ville près de Béthel, citée dès les déplacements d’Abram (Gn 12:8) et dans le livre de Josué.|
+H4709|Mitspa|L|-|Nom porté par plusieurs lieux. En Gn 31:49, il rappelle la veille invoquée entre Jacob et Laban.|
+H2574|Hamat|L|-|Ville ou région du nord ; son entrée sert de repère dans l’itinéraire des explorateurs (Nb 13:21).|
+H5867|Élam|PL|-|Fils de Sem et nom de la région ou du peuple qui lui est associé (Gn 10:22).|
+H8659|Tarsis|L|-|Nom de lieu ou de peuple biblique et nom de personne selon le passage. Jonas s’embarque pour Tarsis (Jon 1:3).|
+H7614|Saba|PL|-|Nom d’ancêtres et de populations dans les généalogies ; la reine de Saba rend visite à Salomon (1 R 10:1).|
+H4601|Maaka|PL|-|Nom porté par plusieurs personnes, dont une fille de Nahor (Gn 22:24), et par une entité territoriale.|
+H6721|Sidon|PL|-|Sidon est nommé premier-né de Canaan (Gn 10:15) ; c’est aussi le nom d’une cité du littoral méditerranéen.|
+H511|Elqana|P|-|Nom de plusieurs Israélites, notamment le père de Samuel (1 S 1:1, 19–20).|
+H8656|Tirtsa|PL|-|Nom d’une fille de Tselofhad (Nb 26:33) et d’une ville ayant servi de capitale au royaume du Nord (1 R 14:17).|
+H3841|Livna|L|-|Nom d’une étape du désert (Nb 33:20) et d’une ville mentionnée dans Josué (Jos 10:29).|
+H5210|Ninive|L|-|Ville assyrienne mentionnée en Gn 10:11 ; elle est le lieu de la mission du prophète Jonas.|
+H1954|Hochéa|P|-|Nom porté notamment par le fils de Noun avant que Moïse l’appelle Yéhochoua (Nb 13:8, 16).|
+H5283|Naaman|P|-|Nom de plusieurs personnages, dont le chef militaire araméen envoyé à Élisée (2 R 5:1–14).|
+H4074|Madaï / les Mèdes|PL|-|Nom d’un fils de Japhet (Gn 10:2), associé aux Mèdes dans les autres livres bibliques.|
+H425|Éla|P|-|Nom de plusieurs personnages, dont un chef d’Édom (Gn 36:41) et un roi d’Israël (1 R 16:8).|
+H2174|Zimri|P|-|Nom porté notamment par un chef siméonite (Nb 25:14) et par un roi d’Israël (1 R 16:9).|

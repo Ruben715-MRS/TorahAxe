@@ -1,0 +1,100 @@
+H161|Ohad|P|-|Fils de Siméon nommé parmi les descendants de Jacob (Gn 46:10).|
+H1774|Di-Zahav|L|-|Lieu cité au début du Deutéronome (Dt 1:1).|
+H1850|Dofqa|L|-|Étape du désert après la traversée du désert de Sin (Nb 33:12).|
+H2332|Ève / Hava|P|-|Adam lui donne ce nom en l’appelant mère de tout vivant (Gn 3:20).|
+H2437|Hira|P|-|Adoullamite qui accompagne Juda dans le récit de Tamar (Gn 38:1, 12).|
+H244|Ozni|P|-|Ancêtre d’une famille de Gad (Nb 26:16).|
+H2692|Hatsar-Addar|L|-|Repère de la frontière méridionale du pays (Nb 34:4).|
+H2697|famille de Hetsron|G|-|Le gentilé désigne les descendants de Hetsron dans la tribu de Ruben (Nb 26:6).|
+H2732|Harada|L|-|Étape du désert après le mont Chéfer (Nb 33:24).|
+H2832|Hachmona|L|-|Étape du désert après Mitqa (Nb 33:29).|
+H3071|L’Éternel est ma bannière|NP|-|Nom donné par Moïse à un autel après le combat contre Amalek (Ex 17:15).|
+H3115|Yokhéved|P|-|Mère d’Aaron et de Moïse (Ex 6:20), et de Miriam (Nb 26:59).|
+H3177|Yahleël|P|-|Fils de Zabulon dans la liste des descendants de Jacob (Gn 46:14).|
+H3183|Yahtseël|P|-|Fils de Nephtali (Gn 46:24).|
+H3223|Yemouël|P|-|Nom d’un fils de Siméon dans Gn 46:10 et Ex 6:15.|
+H3274|Yeich (variante de Yeouch)|P|-|Autre graphie du nom d’un fils d’Ésaü en Gn 36:5. À rapprocher de H3266.|
+H3571|femme kouchite|G|-|Qualificatif de la femme de Moïse dans le récit de Miriam et Aaron (Nb 12:1).|
+H3579|Kozbi|P|-|Fille du chef madianite Tsour dans le récit de Pin’has (Nb 25:15).|
+H3625|Kélah|L|-|Ville assyrienne mentionnée dans la généalogie des peuples (Gn 10:11–12).|
+H364|El-Parân|L|-|Repère à la lisière du désert dans le récit des rois (Gn 14:6).|
+H3846|famille de Livni|G|-|Groupe lévitique issu de Guerchon (Nb 3:21), d’après le nom Livni.|
+H4188|famille de Mouchi|G|-|Groupe lévitique issu de Merari (Nb 3:33), d’après le nom Mouchi.|
+H419|Eldad|P|-|Un des deux hommes qui prophétisent dans le camp (Nb 11:26).|
+H4232|Mehouyaël|P|-|Personnage de la généalogie de Caïn, fils d’Irad (Gn 4:18).|
+H4250|famille de Mahli|G|-|Groupe lévitique issu de Merari (Nb 3:33), d’après le nom Mahli.|
+H4312|Médad|P|-|Il prophétise dans le camp avec Eldad (Nb 11:26).|
+H439|Allon-Bakhout / chêne des pleurs|NP|-|Arbre sous lequel Débora, nourrice de Rébecca, est enterrée (Gn 35:8).|
+H442|Alouch|L|-|Étape du désert entre Dofqa et Refidim (Nb 33:13–14).|
+H4722|Maqhélot|L|-|Étape du désert après Harada (Nb 33:25).|
+H495|Ellasar|L|-|Royaume d’Aryok dans le récit des quatre rois (Gn 14:1). L’identification précise du lieu est discutée.|?
+H4967|Metouchaël|P|-|Père de Lémekh dans la généalogie de Caïn (Gn 4:18).|
+H4980|Mattana|L|-|Étape entre le désert et Nahaliël (Nb 21:18–19).|
+H4989|Mitqa|L|-|Étape du désert entre Térakh et Hachmona (Nb 33:28–29).|
+H5160|Nahaliël|L|-|Étape entre Mattana et Bamot (Nb 21:19).|
+H5624|Séred|P|-|Fils de Zabulon dans la liste des descendants de Jacob (Gn 46:14).|
+H5684|Évrona|L|-|Étape de l’itinéraire du désert, après Yotvata (Nb 33:34).|
+H569|Amrafel|P|-|Roi de Chinéar dans le récit des quatre rois (Gn 14:1).|
+H5855|Atrot-Chofan|L|-|Ville que reconstruisent les fils de Gad (Nb 32:35).|
+H5880|Ein-Michpat|L|-|Lieu appelé Qadech dans le récit des rois (Gn 14:7).|
+H5897|Irad|P|-|Fils de Hanokh dans la généalogie de Caïn (Gn 4:18).|
+H6179|Éri|P|-|Fils de Gad, ancêtre d’une famille (Gn 46:16 ; Nb 26:16).|
+H6255|Achtérot-Qarnaïm|L|-|Lieu où les Refaïm sont frappés par les rois coalisés (Gn 14:5).|
+H63|Avel-Hachittim|L|-|Repère du campement dans les plaines de Moab (Nb 33:49). À distinguer de Chittim seul, H7851.|
+H6318|Potiphar|P|-|Officier de Pharaon qui achète Joseph (Gn 37:36). À distinguer de Poti-Féra (Gn 41:45).|
+H6325|Pounon|L|-|Étape du désert entre Tsalmonah et Ovot (Nb 33:42–43).|
+H6604|Petor|L|-|Lieu où demeurait Balaam selon Nb 22:5.|
+H67|Avel-Mitsraïm|L|-|Nom donné au lieu du deuil de Jacob à l’aire d’Atad (Gn 50:11).|
+H6758|Tsalmonah|L|-|Étape du désert après le mont Hor (Nb 33:41).|
+H6847|Tsafnat-Panéah|P|-|Nom égyptien que Pharaon donne à Joseph (Gn 41:45).|
+H6954|Qehélata|L|-|Étape du désert après Rissa (Nb 33:22).|
+H714|Ard|P|-|Nom mentionné dans la généalogie de Benjamin (Gn 46:21).|
+H7155|Qiryat-Houtsot|L|-|Localité de Moab où Balaq conduit Balaam (Nb 22:39).|
+H722|Arodi|P|-|Nom donné à un fils de Gad dans Gn 46:16. À comparer à la forme Arod en Nb 26:17.|
+H7446|Rissa|L|-|Étape du désert après Livna (Nb 33:21).|
+H746|Aryok|P|-|Nom du roi d’Ellasar (Gn 14:1), également porté par un officier dans Daniel (Dn 2:14).|
+H7575|Ritma|L|-|Étape du désert après Hatsérot (Nb 33:18).|
+H7740|Chavé|L|-|Composant de noms de lieux dans le récit des rois (Gn 14:5, 17).|
+H7749|famille de Chouham|G|-|Famille de la tribu de Dan issue de Chouham (Nb 26:42).|
+H7764|Chouni|P|-|Fils de Gad (Gn 46:16) et ancêtre de la famille citée en Nb 26:15.|
+H7770|Choua|P|-|Cananéen dont Juda épouse la fille (Gn 38:2).|
+H7886|Chilo (bénédiction de Juda)|NP|-|Expression de Gn 49:10 interprétée notamment comme une allusion au Messie ; d’autres lectures existent.|?
+H8006|Chillem|P|-|Fils de Nephtali (Gn 46:24).|
+H8221|Chefam|L|-|Repère de la frontière orientale dans Nb 34:10–11.|
+H8234|mont Chéfer|L|-|Montagne qui sert de repère dans l’itinéraire du désert (Nb 33:23).|
+H8404|Tavéra|L|-|Nom du lieu où le feu consume une partie du camp (Nb 11:3).|
+H8413|Tidal|P|-|Roi des Goyim dans le récit des quatre rois (Gn 14:1).|
+H110|Adbéel|P|-|Fils d’Ismaël dans la généalogie de Gn 25:13.|
+H1260|Béred|L|-|Lieu près du puits de Lahaï-Roï (Gn 16:14). Le nom est aussi porté par une personne.|
+H1666|Guéter|PL|-|Fils d’Aram en Gn 10:23 ; le nom désigne aussi le groupe qui lui est associé.|
+H1721|Dodanim|G|-|Nom collectif rattaché à Yavân en Gn 10:4 ; la forme Rodanim apparaît en 1 Ch 1:7.|
+H1838|Dinhava|L|-|Ville de Béla, roi d’Édom (Gn 36:32).|
+H1853|Diqla|PL|-|Nom rattaché à Yoqtan en Gn 10:27, associé à un groupe d’Arabie.|
+H189|Évi|P|-|L’un des rois de Madian (Nb 31:8).|
+H2175|Zimran|P|-|Fils d’Abraham et de Qetoura (Gn 25:2).|
+H2190|Zaavan|P|-|Fils d’Étser dans la descendance de Séïr (Gn 36:27).|
+H2246|Hovav|P|-|Parent madianite de Moïse à qui celui-ci demande d’accompagner Israël (Nb 10:29–32). Le lien familial précis est discuté.|?
+H2301|Hadad (fils d’Ismaël)|P|-|Un des fils d’Ismaël (Gn 25:15). À distinguer du nom des rois H1908.|
+H2313|Tigre (fleuve) / Hiddéqel|L|-|Troisième fleuve cité dans le récit de l’Éden (Gn 2:14).|
+H2343|Houl|PL|-|Fils d’Aram en Gn 10:23 ; le nom est aussi associé au groupe qui en descend.|
+H2507|Héleq|P|-|Ancêtre d’une famille de Manassé (Nb 26:30).|
+H2577|Hamatites|G|-|Population rattachée à Canaan dans la généalogie des peuples (Gn 10:18).|
+H2592|Hanniel|P|-|Représentant de Manassé pour le partage du pays (Nb 34:23). Le nom est aussi porté en 1 Ch 7:39.|
+H2700|Hatsarmavet|PL|-|Nom rattaché à Yoqtan en Gn 10:26, généralement rapproché du Hadramaout.|
+H28|Avida|P|-|Fils de Madian et petit-fils d’Abraham et Qetoura (Gn 25:4).|
+H3011|Yogbeha|L|-|Ville à l’est du Jourdain rebâtie par les fils de Gad (Nb 32:35).|
+H3228|famille de Yamin|G|-|Famille de Siméon issue de Yamin (Nb 26:12).|
+H3392|Yérah|P|-|Fils de Yoqtan dans la généalogie de Gn 10:26.|
+H3435|Yichbaq|P|-|Fils d’Abraham et de Qetoura (Gn 25:2).|
+H3438|Yichva|P|-|Fils d’Acher (Gn 46:17). À distinguer de son frère Yichvi.|
+H3481|Israélite|G|-|Appartenance à Israël ; au féminin pour la mère dans le récit de Lv 24:10.|
+H3509|Yétet|P|-|Nom d’un chef d’Édom (Gn 36:40).|
+H3695|Kaslouhim|G|-|Peuple rattaché à Mitsraïm dans la généalogie de Gn 10:14.|
+H3763|Kerân|P|-|Fils de Dichon dans la descendance de Séïr (Gn 36:26).|
+H3853|Lehavim|G|-|Peuple rattaché à Mitsraïm dans la généalogie de Gn 10:13.|
+H39|Avimaël|P|-|Fils de Yoqtan dans la généalogie de Gn 10:28.|
+H4014|Mivtsar|P|-|Nom d’un chef d’Édom (Gn 36:42).|
+H4025|Magdiel|P|-|Nom d’un chef d’Édom (Gn 36:43).|
+H4091|Medân|P|-|Fils d’Abraham et de Qetoura (Gn 25:2). À distinguer de Madian.|
+H4179|Moria|L|-|Pays où Abraham emmène Isaac en Gn 22:2 ; le mont Moria est associé au Temple en 2 Ch 3:1.|
+H420|Eldaa|P|-|Fils de Madian, petit-fils d’Abraham et Qetoura (Gn 25:4).|

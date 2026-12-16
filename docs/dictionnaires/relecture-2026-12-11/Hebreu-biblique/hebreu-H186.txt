@@ -1,0 +1,100 @@
+H186|Ouzaï / Uzai|P|-|Père de Palal, qui rebâtit une partie de la muraille (Ne 3:25).|
+H1862|Darda / Dardaï|P|-|Personnage cité parmi les sages auxquels Salomon est comparé (1 R 5:11).|
+H1873|Dara, forme des Chroniques / Dara|P|-|Nom d’un fils de Zérah dans la généalogie de Juda, à rapprocher de la forme Darda (1 Ch 2:6 ; 1 R 5:11).|
+H1914|Hiddaï / Hiddai|P|-|Guerrier de David associé aux torrents de Gaach (2 S 23:30).|
+H1919|Hadassa / Hadassah|P|-|Autre nom d’Esther, que Mardochée recueille après la mort de ses parents (Est 2:7).|
+H1936|Hod, nom personnel / Hod|P|-|Nom d’un homme de la descendance d’Acher (1 Ch 7:37).|
+H1937|Hodeva, ancêtre de Lévites revenus d’exil|P|-||
+H1939|Hodaviahou, descendant de la lignée de David|P|-||
+H1944|Hoham, roi de Hébron|P|-||
+H1950|Homam, fils de Lotan dans la généalogie de Séïr|P|-||
+H1953|Hochama, fils de Yekonia dans les Chroniques|P|-||
+H1987|Hélem, frère de Chomer / Hélem, nommé dans l’oracle de Zacharie|P|-||
+H1997|Hamona, ville évoquée lors de la défaite de Gog|L|-||
+H2024|Hara, lieu de déportation mentionné dans les Chroniques|L|-|Localisation incertaine.|?
+H2033|Harorite, qualificatif de Chammot|G|-|L’origine géographique du qualificatif et la relation avec Harod ne sont pas certaines.|?
+H2036|Horam, roi de Guézer|P|-||
+H2037|Haroum, père d’Aharhel|P|-||
+H2038|Harmon, lieu obscur dans l’oracle d’Amos|L|-|Le nom et la traduction exacte restent discutés.|?
+H2044|Hachem, le Guizonite|P|-||
+H2051|Vedan, nom dans la liste des marchands de Tyr|L|-|Identité et découpage du passage discutés.|?
+H2055|Vayezata, fils de Haman|P|-||
+H2057|Vania, de la famille de Bani dans Esdras|P|-||
+H2059|Vachni, lecture du nom dans le texte massorétique des Chroniques|P|-|En 1 Ch 6,13 certaines versions anciennes lisent « Joël, et le second ».|?
+H2071|Zaboud, fils de Nathan et proche de Salomon|P|-||
+H2072|Zabboud, fils de Bigvaï dans Esdras|P|-||
+H2081|Zebina, nommé dans la liste d’Esdras|P|-||
+H2093|Zaham, fils de Roboam et de Mahalat|P|-||
+H21|Abi, mère du roi Ézéchias|P|-||
+H2105|Zohèt, fils de Yichéï dans les Chroniques|P|-||
+H2117|Zaza, descendant de Yérahmeel|P|-||
+H2120|Zohélèt, pierre près d’En-Roguel|L|-||
+H2125|Ziza, descendant de Chimeï|P|-||
+H2126|Zina, fils de Chimeï le Lévite|P|-||
+H2127|Zia, membre d’un clan de Gad|P|-||
+H2129|Zifa, fils de Yehallel dans les Chroniques|P|-||
+H2133|Zétan, fils de Yediaël|P|-||
+H2144|Zéker, fils de Yeïel dans la généalogie de Gabaon|P|-||
+H2160|Zemira, fils de Béker|P|-||
+H2242|Zétar, eunuque au service d’Assuérus|P|-||
+H2262|Habatsania, ancêtre des Rékabites cités par Jérémie|P|-||
+H2285|Hagab, ancêtre de serviteurs du Temple revenus d’exil|P|-||
+H229|Ezbaï, père de Naaraï|P|-||
+H2293|Haguia, descendant de Merari|P|-||
+H2311|Hadlaï, père d’Amasa dans le récit du roi Achaz|P|-||
+H2317|Hadrak, pays nommé avec Damas dans Zacharie|L|-||
+H2321|Hodèch, épouse de Chaharaïm|P|-||
+H2322|Hadacha, localité de Juda|L|-||
+H2335|Hozaï, nom associé aux annales du roi Manassé|P|-|Le terme peut aussi être compris comme désignant les voyants ; préciser la lecture retenue.|?
+H2359|Houri, père d’Abihaïl dans la généalogie de Gad|P|-||
+H2360|Houraï, guerrier originaire des torrents de Gaach|P|-||
+H2364|Houcha, descendant de Juda par Ézer|P|-||
+H237|Ézel, pierre qui sert de repère à David et Jonathan|L|-||
+H2381|Haziel, fils de Chimeï et Lévite|P|-||
+H2382|Hazaya, ancêtre de Maasséya à Jérusalem|P|-||
+H2383|Hezyon, grand-père de Ben-Hadad|P|-||
+H2395|Hizki, fils d’Elpaal dans les Chroniques|P|-||
+H2419|Hiel, homme de Béthel qui rebâtit Jéricho|P|-||
+H2432|Hilèn, ville lévitique de Juda|L|-||
+H245|Azania, père de Yéchoua le Lévite dans Néhémie|P|-||
+H2460|Héleb, fils de Baana le Netofatite|P|-||
+H2462|Helba, ville que la tribu d’Aser ne conquit pas|L|-||
+H2463|Helbon, localité réputée pour son vin dans Ézéchiel|L|-||
+H2466|Héled, fils de Baana dans la liste des guerriers de David|P|-||
+H2478|Halhoul, localité de la montagne de Juda|L|-||
+H2482|Hali, localité du territoire d’Aser|L|-||
+H2494|Hélem, nom inscrit dans le passage des couronnes de Zacharie|P|-|Le contexte a Heldai au verset 10 ; relation entre ces formes discutée.|?
+H2501|Hélef, localité marquant la frontière de Nephtali|L|-||
+H2517|Helkaï, chef de la famille sacerdotale de Merayot|P|-||
+H2536|Hammouel, descendant de Siméon|P|-||
+H2547|Houmta, localité montagneuse de Juda|L|-||
+H2566|Hamran, fils de Dichon dans les Chroniques|P|-||
+H257|Ahban, fils d’Abichour et d’Abihaïl|P|-||
+H2581|Hen, nom ou désignation lié au fils de Sophonie|P|-|Les traductions divergent sur la lecture comme nom propre en Zacharie 6,14.|?
+H2609|Hanès, localité égyptienne citée par Isaïe|L|-||
+H261|Éhoud, personnage de la généalogie benjaminite des Chroniques|P|-|Ne pas confondre automatiquement cette graphie et celle du juge (H164).|?
+H2615|Hannaton, localité de la frontière de Zabulon|L|-||
+H2619|Hasadia, fils de Zorobabel|P|-||
+H2641|Hasra, aïeul de Challoum dans les Chroniques|P|-||
+H2647|Houppa, chef d’une classe sacerdotale|P|-||
+H265|Ahoah, descendant de Benjamin par Béla|P|-||
+H2663|Hafaraïm, localité du territoire d’Issacar|L|-||
+H267|Ahoumaï, fils de Yahat dans la généalogie de Juda|P|-||
+H273|Ahzaï, ancêtre d’un prêtre cité dans Néhémie|P|-||
+H2736|Harhaya, père d’Ouzziel l’orfèvre|P|-||
+H2739|Haroumaf, père de Yedaya dans Néhémie|P|-||
+H2743|Harouts, de Yotba, grand-père du roi Amon|P|-||
+H2745|Harhas, grand-père de Challoum dans les Rois|P|-||
+H275|Ahouzzam, fils d’Achhour et de Naara|P|-||
+H2765|Horem, ville fortifiée du territoire de Nephtali|L|-||
+H2769|Les Hermons, hauteurs évoquées par le psalmiste|L|-||
+H2774|Harnefer, fils de Tsofah dans les Chroniques|P|-||
+H2776|Hérès, montagne citée dans le récit des Amorites|L|-||
+H2780|Haref, chef de Beth-Gader|P|-||
+H2792|Hérech, Lévite nommé parmi les habitants de Jérusalem|P|-||
+H2798|Gé-Harachim, vallée des Artisans|L|-||
+H2802|Héreth, forêt où David se réfugie|L|-||
+H2806|Hachbaddana, auprès d’Esdras pendant la lecture de la Loi|P|-||
+H2807|Hachouva, fils de Zorobabel|P|-||
+H2812|Hachabna, chef du peuple dans la liste de Néhémie|P|-||
+H2829|Hechmon, ville du sud de Juda|L|-||

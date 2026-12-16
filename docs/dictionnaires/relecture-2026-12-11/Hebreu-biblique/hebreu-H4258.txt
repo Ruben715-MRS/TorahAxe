@@ -1,0 +1,100 @@
+H4258|Mahalath|P|-|Fille d’Ismaël épousée par Ésaü (Gn 28:9). Le nom est aussi celui d’une épouse de Roboam (2 Ch 11:18).|
+H4308|Matred|P|-|Mère de Méhétavel, épouse du roi édomite Hadar (Gn 36:39).|
+H4854|Massa|PL|-|Nom d’un fils d’Ismaël (Gn 25:14), ainsi que du groupe qui lui est associé.|
+H486|Almodad|P|-|Fils de Yoqtan dans la généalogie de Gn 10:26.|
+H4957|Masréqa|L|-|Ville d’où vient Samla, roi d’Édom (Gn 36:36).|
+H5320|Naftouhim|G|-|Peuple rattaché à Mitsraïm dans la généalogie de Gn 10:13.|
+H5454|Savta|PL|-|Fils de Kouch dans la généalogie de Gn 10:7.|
+H5455|Savtekha|PL|-|Fils de Kouch dans la généalogie de Gn 10:7, distinct de Savta.|
+H5513|Sinites|G|-|Peuple associé à Canaan (Gn 10:17).|
+H5761|Avim|G|-|Peuple autrefois établi dans des villages jusqu’à Gaza (Dt 2:23).|
+H5817|famille d’Ouzziël|G|-|Une des familles lévitiques issues de Qehat (Nb 3:27).|
+H5864|Iyim|L|-|Étape que les Israélites quittent pour Divon-Gad (Nb 33:45).|
+H5902|Iram|P|-|Nom d’un chef d’Édom (Gn 36:43).|
+H5935|Alvan|P|-|Fils de Choval dans la généalogie de Séïr (Gn 36:23).|
+H6020|famille d’Amram|G|-|Une des familles lévitiques issues de Qehat (Nb 3:27).|
+H6047|Anamim|G|-|Peuple rattaché à Mitsraïm en Gn 10:13.|
+H6208|Arqites|G|-|Peuple associé à Canaan (Gn 10:17).|
+H6373|Pinon|P|-|Nom d’un chef d’Édom (Gn 36:41).|
+H6406|Palti|P|-|Nom notamment porté par l’explorateur de la tribu de Benjamin (Nb 13:9).|
+H6409|Paltiel|P|-|Nom notamment porté par le représentant d’Issakhar pour le partage du pays (Nb 34:26).|
+H6431|Pélet|P|-|Nom du père d’On, associé au début du récit de Qorah (Nb 16:1).|
+H6464|Paou|L|-|Ville du roi édomite Hadar (Gn 36:39).|
+H6625|Patrousim|G|-|Peuple rattaché à Mitsraïm dans la généalogie de Gn 10:14.|
+H6657|Tsedad|L|-|Repère de la frontière septentrionale du pays (Nb 34:8).|
+H675|Etsbon|P|-|Nom d’un fils de Gad (Gn 46:16), aussi porté par un descendant de Benjamin (1 Ch 7:7).|
+H6786|Tsemarites|G|-|Peuple associé à Canaan dans la généalogie de Gn 10:18.|
+H6929|Qedma|P|-|Fils d’Ismaël dans la liste de Gn 25:15.|
+H7079|Qenat|L|-|Ville que Novah prend et renomme (Nb 32:42).|
+H721|Arvadites|G|-|Population associée à Canaan dans la généalogie de Gn 10:18.|
+H7254|Réva|P|-|Un des rois de Madian (Nb 31:8).|
+H7384|Rifat|P|-|Fils de Gomer dans la généalogie de Japhet (Gn 10:3).|
+H765|Arân|P|-|Fils de Dichan, descendant de Séïr (Gn 36:28).|
+H7744|Chouah|P|-|Fils d’Abraham et de Qetoura (Gn 25:2).|
+H790|Echban|P|-|Fils de Dichon dans la généalogie de Séïr (Gn 36:26).|
+H8004|Salem|L|-|Ville de Melchisédech (Gn 14:18), traditionnellement associée à Jérusalem.|
+H8026|Chélef|P|-|Fils de Yoqtan dans la généalogie de Gn 10:26.|
+H805|Achourim|G|-|Groupe nommé parmi les descendants de Dedân (Gn 25:3).|
+H8097|famille de Chimeï|G|-|Famille lévitique de la descendance de Guerchon (Nb 3:21).|
+H8195|Chefo|P|-|Fils de Choval dans la généalogie de Séïr (Gn 36:23).|
+H8197|Chefoufam|P|-|Ancêtre d’une famille de Benjamin (Nb 26:39).|
+H8303|Sirion|L|-|Nom que les Sidoniens donnent au mont Hermon (Dt 3:9).|
+H8465|Tahan|P|-|Ancêtre d’une famille d’Éphraïm (Nb 26:35).|
+H8494|Tiras|P|-|Fils de Japhet dans la généalogie de Gn 10:2.|
+H876|Beér (étape du désert)|L|-|Lieu dont le nom signifie « puits », dans le récit du puits donné à Israël (Nb 21:16).|
+H882|Beéri|P|-|Nom du père de Judith (Gn 26:34) et du père d’Osée (Os 1:1).|
+H911|Bedad|P|-|Père de Hadad, roi d’Édom (Gn 36:35).|
+H1076|famille de Békher|G|-|Famille d’Éphraïm nommée en Nb 26:35.|
+H1108|famille de Béla|G|-|Famille de Benjamin nommée en Nb 26:38.|
+H1194|Béon|L|-|Localité de Transjordanie parmi celles demandées par Ruben et Gad (Nb 32:3).|
+H1284|famille de Beria|G|-|Famille d’Acher citée dans le recensement (Nb 26:44).|
+H1298|Béra|P|-|Roi de Sodome dans le récit de Gn 14:2.|
+H1306|Bircha|P|-|Roi de Gomorrhe dans le récit de Gn 14:2.|
+H1345|Guéouël|P|-|Explorateur envoyé au nom de la tribu de Gad (Nb 13:15).|
+H1426|Gaddi|P|-|Explorateur envoyé au nom de Manassé (Nb 13:11).|
+H1427|Gaddiel|P|-|Explorateur envoyé au nom de Zabulon (Nb 13:10).|
+H1477|famille de Gouni|G|-|Famille de Nephtali nommée en Nb 26:48.|
+H1514|Gaham|P|-|Fils de Nahor et de Réouma (Gn 22:24).|
+H1582|Guemalli|P|-|Père d’Ammiel, explorateur de la tribu de Dan (Nb 13:12).|
+H1704|Divri|P|-|Père de Chelomit de la tribu de Dan (Lv 24:11).|
+H1924|Hadar|P|-|Roi d’Édom dont l’épouse est Méhétavel (Gn 36:39).|
+H1967|Hémam|P|-|Fils de Lotân dans la généalogie de Séïr (Gn 36:22).|
+H1990|Ham (localité)|L|-|Lieu où les Zouzim sont frappés par des rois coalisés (Gn 14:5). À distinguer de Cham, fils de Noé.|
+H203|On (fils de Pélet)|P|-|Rubénite nommé au début de la révolte de Qorah (Nb 16:1).|
+H2052|Vahev|L|-|Nom transmis dans une citation du livre des Guerres de l’Éternel (Nb 21:14). L’identification précise est incertaine.|?
+H2058|Vofsi|P|-|Père de Nahbi, explorateur de Nephtali (Nb 13:14).|
+H2104|Zouzim|G|-|Ancien peuple frappé à Ham dans le récit de la guerre des rois (Gn 14:5).|
+H2157|Zamzoumim|G|-|Nom que les Ammonites donnent aux Refaïm (Dt 2:20).|
+H2202|Zifron|L|-|Repère de la frontière nord décrite en Nb 34:9.|
+H2277|famille de Héber|G|-|Famille d’Acher issue de Héber (Nb 26:45).|
+H23|Aviasaf|P|-|Fils de Qorah dans la généalogie de Lévi (Ex 6:24).|
+H2327|Hova|L|-|Lieu au nord de Damas jusqu’auquel Abram poursuit les ravisseurs de Loth (Gn 14:15).|
+H2349|Houfam|P|-|Ancêtre d’une famille de Benjamin (Nb 26:39).|
+H2350|famille de Houfam|G|-|Famille de Benjamin nommée en Nb 26:39.|
+H2375|Hazo|P|-|Fils de Nahor dans la généalogie de Gn 22:22.|
+H2516|famille de Héleq|G|-|Famille de Manassé nommée en Nb 26:30.|
+H2533|Hemdân|P|-|Fils de Dichon dans la généalogie de Séïr (Gn 36:26).|
+H2539|famille de Hamoul|G|-|Famille issue de Pérets, de la tribu de Juda (Nb 26:21).|
+H2599|famille de Hanokh|G|-|Famille de Ruben nommée dans le recensement (Nb 26:5).|
+H2662|famille de Héfer|G|-|Famille de Manassé dans le recensement (Nb 26:32).|
+H276|Ahouzat|P|-|Proche d’Avimélekh venu rencontrer Isaac (Gn 26:26).|
+H278|Éhi|P|-|Nom transmis dans la liste des descendants de Benjamin (Gn 46:21).|
+H282|Ahihoud|P|-|Représentant de la tribu d’Acher pour le partage du pays (Nb 34:27).|
+H2875|Tévaḥ|P|-|Nom porté notamment par un fils de Nahor et de Réouma (Gn 22:24).|
+H297|Ahiram|P|-|Ancêtre d’une famille de Benjamin dans le recensement (Nb 26:38).|
+H298|famille d’Ahiram|G|-|Famille de Benjamin nommée en Nb 26:38.|
+H2989|Yaval|P|-|Fils de Lémekh et d’Ada, présenté comme l’ancêtre des pasteurs vivant sous la tente (Gn 4:20).|
+H3020|Yogli|P|-|Père de Bouqqi, représentant de Dan pour le partage du pays (Nb 34:22).|
+H3044|Yidlaf|P|-|Fils de Nahor dans la liste de Gn 22:22.|
+H3067|Judith (fille de Beéri)|P|-|Femme d’Ésaü, fille de Beéri le Hittite (Gn 26:34).|
+H3102|Yov (fils d’Issakhar)|P|-|Nom figurant dans la descendance d’Issakhar (Gn 46:13). À distinguer de Job, H347.|
+H3106|Youval|P|-|Fils de Lémekh et d’Ada, associé aux joueurs de lyre et de flûte (Gn 4:21).|
+H3178|famille de Yahleël|G|-|Famille de Zabulon dans le recensement (Nb 26:26).|
+H3184|famille de Yahtseël|G|-|Famille de Nephtali dans le recensement (Nb 26:48).|
+H3200|famille de Yakhin|G|-|Famille de Siméon dans le recensement (Nb 26:12).|
+H3252|Yiska|P|-|Fille de Harân et sœur de Milka (Gn 11:29).|
+H3340|famille de Yétser|G|-|Famille de Nephtali dans le recensement (Nb 26:49).|
+H3432|famille de Yachouv|G|-|Famille d’Issakhar dans le recensement (Nb 26:24).|
+H3441|famille de Yichvi|G|-|Famille d’Acher dans le recensement (Nb 26:44).|
+H3580|Keziv|L|-|Lieu où se trouve Juda à l’époque de la naissance de Chéla (Gn 38:5).|
+H3692|Kislon|P|-|Père d’Élidad, représentant de Benjamin pour le partage du pays (Nb 34:21).|

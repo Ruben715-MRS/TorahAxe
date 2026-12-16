@@ -1,0 +1,16 @@
+אַסְבַּר|asbar|verbe|il a expliqué / il a fait comprendre|סבר|a|S’emploie lorsqu’un maître éclaircit un mot ou le sens d’un enseignement.|||2
+גָּרֵיס|garéïs|verbe|il a étudié en répétant / il a récité ce qu’il a appris|גרס|a|Bava Batra 21a distingue l’aisance à transmettre le texte de la précision avec laquelle on le lit.|||2
+דָּיֵיק|dayéïk|verbe|il a tiré une déduction d’un détail / il a lu avec précision||a|Dans Ketoubot 31, deux sages tirent leur argument de parties différentes du même texte.|||2
+מַתְנֵי|matné|verbe|il a transmis un enseignement / il a rapporté une autre version||a|Suivi de « ainsi » ou « à propos de ceci », le verbe introduit parfois une autre façon de rapporter la discussion. À distinguer de l’abréviation de « Michna ».|||2
+אִיפְּשִׁיטָא|ippéchita|reponse|la question a été résolue / le doute a été levé|פשט|a|Introduit le résultat d’une enquête, parfois avant que le débat ne reprenne sur une autre difficulté.|||2
+אִיתּוֹתַב|ittotav|reponse|sa position a été réfutée / une objection décisive l’a contredit||a|Signale qu’une objection a abouti, à la différence du verbe qui introduit l’objection.|||2
+מוֹקֵי|moqé|raisonnement|il a interprété l’enseignement dans un cas précis / il a limité la portée du texte|קום|a|L’explication consiste à lire un texte comme visant une situation définie. On rencontre aussi la forme מוקים.|מוקי מוקים אוקמיה מוקמינן||2
+מְדַמֵּי|médammé|raisonnement|il a comparé un cas à un autre / il a assimilé deux situations|דמה|c|Dans Pessa’him 10a, deux sages rapprochent la même situation de deux cas différents.|||2
+אֵיפוֹךְ|éïfokh|reponse|inverse les deux avis / lis les attributions dans l’autre sens|הפך|a|Invite à permuter des positions, des noms ou des éléments d’un enseignement pour lever la difficulté.|||2
+מְפָרֵשׁ|méfarech|verbe|il a précisé le sens / il a expliqué le texte|פרש|c|Dans Pessa’him 39b, la seconde formulation précise comment comprendre la première, plutôt que d’ajouter un nouveau cas.|||2
+מַהְדַּר|mahdar|verbe|il a répliqué / il a adressé une réponse|הדר|a|Avec un destinataire, il désigne une réplique dans le débat ; le sens premier est celui du retour.|||2
+מְפָרֵק|méfaréq|reponse|il a résolu l’objection / il a dénoué la difficulté|פרק|c|Dans Pessa’him 59b, le même sage pose la difficulté puis la résout en distinguant un cas.|||2
+תַּרְגְּמַהּ|targuémah|raisonnement|il l’a interprétée / il a expliqué l’énoncé en le situant dans un cas||a|Dans Berakhot 14a, le sage précise dans quelle situation comprendre l’enseignement ; il ne s’agit pas de traduction d’une langue à l’autre.|||2
+מוֹכַח|mokhaḥ|raisonnement|il a démontré / il a apporté un élément de preuve|יכח|c|À la forme interrogative, il peut servir à demander qui ou quoi permet de trancher.|||2
+מַהֲנֵי|mahané|verbe|il a produit un effet / cela a été opérant||a|Dans Pessa’him 80b, la question est de savoir si une règle produit le même effet juridique dans un cas différent. Ne pas confondre avec « de ceux-ci ».|||2
+אִיצְטְרִיךְ|itsterikh|raisonnement|il a fallu préciser / cet enseignement était nécessaire|צרך|a|Sert à expliquer pourquoi un verset ou un enseignement apparemment redondant était nécessaire.|||2

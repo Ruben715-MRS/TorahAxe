@@ -1,0 +1,100 @@
+H3421|Yorkeam, nommé dans la généalogie de Caleb|PL|-|Le lien « père de » peut désigner une localité.|?
+H3428|Yéchevéav, chef de la quatorzième classe sacerdotale|P|-||
+H3431|Yichbah, nommé comme père d’Echtemoa|P|-||
+H3439|Yechohaya, chef de famille dans la généalogie de Siméon|P|-||
+H3450|Yessimiel, chef siméonite dans les Chroniques|P|-||
+H3454|Yechichaï, ancêtre d’Abihaïl dans la généalogie de Gad|P|-||
+H3457|Yichma, nommé parmi les descendants d’Étam|P|-||
+H3461|Yichmeraï, fils d’Elpaal dans les Chroniques|P|-||
+H3464|Yachen, nommé dans la liste des guerriers de David|P|-|La segmentation de la liste diverge dans le parallèle des Chroniques.|?
+H3472|Yichpa, fils de Beria dans la généalogie de Benjamin|P|-||
+H3473|Yichpan, fils de Chachak dans les Chroniques|P|-||
+H3475|Yécher, fils de Caleb nommé avec Chobab et Ardon|P|-||
+H3480|Yessaréla, musicien de la famille d’Asaf|P|-||
+H3494|Yitla, localité attribuée à Dan|L|-||
+H3495|Yitma, Moabite dans la liste des guerriers de David|P|-||
+H3496|Yatniel, quatrième fils de Mechélémia|P|-||
+H3497|Yitnan, localité du sud de Juda|L|-||
+H3501|Yitra, père d’Amasa dans le livre de Samuel|P|-|Le récit parallèle des Chroniques l’appelle Yéter l’Ismaélite.|?
+H3522|Kabon, ville du Bas-Pays de Juda|L|-||
+H3552|Koub, peuple nommé parmi les alliés de l’Égypte|G|-|L’identification du peuple est incertaine.|?
+H3560|Koun, ville du royaume de Hadadézer mentionnée avec Tibhath|L|-||
+H3572|Kouchan, pays nommé en parallèle avec Madian dans Habacuc|L|-|Ne pas identifier sans réserve avec Kouch ou Madian.|?
+H3578|Kozéva, localité nommée dans la généalogie de Chéla|L|-||
+H3592|Kidon, nom de l’aire où Ouzza meurt dans les Chroniques|L|-||
+H3594|Kiyyoun, divinité astrale citée par Amos / effigie de Kiyyoun|D|-|L’identification habituelle à Saturne est une interprétation.|?
+H36|Abitouv, fils de Chaharaïm nommé avec Elpaal|P|-||
+H3609|Kilav, fils de David et d’Abigaïl dans Samuel|P|-||
+H3614|Calébite, membre du clan de Caleb|G|-||
+H3621|Kelouvaï, nom de Caleb fils de Hetsron dans les Chroniques|P|-||
+H3636|Kelal, membre de la famille de Pahat-Moav dans Esdras|P|-||
+H3638|Kilmad, lieu nommé dans la liste des marchands de Tyr|L|-|Site non identifié avec certitude.|?
+H3656|Kanné, ville commerçante citée dans Ézéchiel|L|-||
+H3662|Kenani, Lévite nommé dans la prière de Néhémie|P|-||
+H3686|Kessil, ville du sud de Juda dans Josué|L|-||
+H3693|Kessalon, localité appelée aussi mont Ye’arim dans Josué|L|-||
+H3694|Kessoulot, localité du territoire d’Issacar|L|-||
+H3752|Karkas, eunuque au service d’Assuérus|P|-||
+H3771|Karchena, prince perse proche d’Assuérus|P|-||
+H379|Ichhod, fils de Hammolékèt|P|-||
+H3798|Kitlich, ville du Bas-Pays dans Josué|L|-||
+H3822|Levaot, ville du sud de Juda nommée avec Chilhim|L|-||
+H3829|Levona, localité située près de Silo dans les Juges|L|-||
+H3855|Lahad, fils de Yahat dans la généalogie de Juda|P|-||
+H3889|Laïch, localité associée à Palti dans Samuel|L|-|Le nom peut désigner le père de Palti plutôt que sa provenance.|?
+H3902|Lahmi, frère de Goliath dans les Chroniques|P|-|La comparaison avec 2 S 21,19 fait apparaître une divergence textuelle.|?
+H3903|Lahmas, ville du Bas-Pays dans le territoire de Juda|L|-||
+H3922|Léka, localité associée à Er, fils de Chéla|L|-||
+H3935|Laada, fils de Chéla nommé comme père de Marécha|P|-||
+H3941|Lappidot, époux de Débora selon une lecture du verset|P|-|Tradition interprétative : le terme a aussi été rapproché des torches.|?
+H3946|Lakkoum, localité de la limite de Nephtali|L|-||
+H3949|Likhi, fils de Chemida dans les Chroniques|P|-||
+H4006|Mivhar, fils de Hagri et guerrier de David|P|-||
+H401|Oukal, nom associé à Itiel au début de Proverbes 30|P|-|La segmentation du début du verset est discutée.|?
+H4012|Mevounnaï, le Houchatite dans Samuel|P|-||
+H4019|Magbich, nom du groupe des cent cinquante-six rapatriés|PL|-|Le texte seul ne décide pas entre un ancêtre et un lieu.|?
+H4047|Magpiach, chef du peuple dans la liste de Néhémie|P|-||
+H4075|Mède, membre du peuple de Médie|G|-||
+H4081|Middin, localité du désert de Juda|L|-|Josué 15,61 : distinct de Madian (H4080).|
+H4086|Madmen, localité moabite citée par Jérémie|L|-||
+H4088|Madména, localité que ses habitants fuient dans Isaïe|L|-||
+H4104|Mehouman, eunuque d’Assuérus nommé en tête de liste|P|-||
+H414|Éla, père de Chiméï, intendant de Salomon|P|-||
+H4140|Molid, fils d’Abichour et d’Abihaïl|P|-||
+H4153|Moadya, famille sacerdotale représentée par Piltaï|P|-||
+H4216|Mazzarot, astres ou constellations nommés dans Job|NP|-|Le groupe d’astres exact reste discuté ; ne pas imposer « zodiaque ».|?
+H4233|Mahavite, qualificatif du guerrier Éliel|G|-|Le lieu associé au qualificatif n’est pas identifié avec certitude.|?
+H4235|Mahol, nommé comme père de Héman, Kalkol et Darda|P|-||
+H4243|Mehir, fils de Kelouv dans la généalogie de Juda|P|-||
+H4309|Matri, ancêtre du clan benjaminite de Saül|P|-||
+H4331|Mécha, père de Tsivya dans les Chroniques / Mécha, lieu de Genèse 10,30|PL|-|L’identification et la situation géographique du lieu restent discutées.|?
+H4335|Méchak, nom babylonien donné à Michaël|P|-||
+H4337|Mécha, premier-né de Caleb dans la généalogie de Juda|P|-||
+H4338|Mécha, roi de Moab au temps du roi Joram|P|-||
+H434|vanité mensongère / chose sans valeur|f||Jérémie 14,14 : parmi les qualificatifs des fausses prophéties.|
+H4343|Makbéna, localité associée à Cheva dans la lignée de Caleb|L|-||
+H4344|Makbanite, qualificatif du guerrier Yerémaï|G|-||
+H435|Éloul, sixième mois du calendrier biblique|NP|-||
+H4367|Maknadbaï, membre de la famille de Bani dans Esdras|P|-||
+H4368|Mekona, localité judéenne citée dans Néhémie|L|-||
+H4381|Mikri, père d’Ouzzi dans la liste de Jérusalem|P|-||
+H4382|Mékératite, qualificatif du guerrier Héfer|G|-||
+H4401|Malachie, nom du prophète en tête du livre|P|-|Le mot peut aussi être lu comme un titre : « mon messager ».|?
+H4424|Melatya, Gabaonite qui participe aux travaux du rempart|P|-||
+H4443|Malkiram, membre de la descendance royale de Yekonia|P|-||
+H4447|Hammolékèt, femme mentionnée dans la généalogie de Manassé|P|-||
+H4450|Milalaï, nommé lors de la dédicace du rempart|P|-||
+H4507|Meni, divinité du destin dans Isaïe|D|-||
+H4508|Minni, royaume nommé avec Ararat et Achkenaz|L|-||
+H4558|Mispar, compagnon de Zorobabel nommé dans Esdras|P|-||
+H4559|Mispéret, compagnon de Zorobabel nommé dans Néhémie|P|-||
+H456|Elihorèf, secrétaire de Salomon et fils de Chicha|P|-||
+H4572|Maadaï, membre de la famille de Bani cité en Esdras 10,34|P|-||
+H4573|Maadya, prêtre nommé avec Bilga et Chemaya|P|-||
+H4582|Maok, père du roi Akich de Gath dans Samuel|P|-||
+H4587|Meonotaï, père d’Ofra dans la généalogie de Juda|P|-||
+H4597|Maaï, nommé avec Milalaï lors de la dédicace du rempart|P|-||
+H4619|Maats, fils de Ram et petit-fils de Yérahmeel|P|-||
+H462|Éliénaï, fils de Chimeï dans la généalogie de Benjamin|P|-||
+H4632|Meara, lieu lié aux Sidoniens dans Josué|L|-||
+H4638|Maarat, ville de la montagne de Juda|L|-||

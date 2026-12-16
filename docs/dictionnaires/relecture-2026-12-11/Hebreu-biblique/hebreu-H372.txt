@@ -1,0 +1,100 @@
+H372|Iézer|P|-|Ancêtre d’une famille de Manassé (Nb 26:30).|
+H373|famille d’Iézer|G|-|Famille de Manassé nommée en Nb 26:30.|
+H3757|famille de Karmi|G|-|Famille de Ruben nommée en Nb 26:6.|
+H3777|Késed|P|-|Fils de Nahor dans la généalogie de Gn 22:22.|
+H3815|Laël|P|-|Père d’Élyassaf, chef des familles de Guerchon (Nb 3:24).|
+H3817|Leoumim|G|-|Groupe nommé parmi les descendants de Dedân (Gn 25:3).|
+H390|Akkad|L|-|Ville citée dans le royaume de Nimrod (Gn 10:10).|
+H3912|Letouchim|G|-|Groupe nommé parmi les descendants de Dedân (Gn 25:3).|
+H3962|Lécha|L|-|Repère de la frontière cananéenne (Gn 10:19). Sa localisation est discutée.|?
+H4092|Medanites|G|-|Groupe auquel le texte attribue la vente de Joseph à Potiphar en Gn 37:36. D’autres passages emploient des désignations voisines.|?
+H4352|Makhi|P|-|Père de Guéouël, explorateur de Gad (Nb 13:15).|
+H4354|famille de Makhir|G|-|Famille de Manassé nommée en Nb 26:29.|
+H440|famille d’Élon|G|-|Famille de Zabulon dans le recensement (Nb 26:26).|
+H4440|famille de Malkiel|G|-|Famille d’Acher citée dans le recensement (Nb 26:45).|
+H449|Élidad|P|-|Représentant de Benjamin pour le partage du pays (Nb 34:21).|
+H4649|Mouppim|P|-|Nom dans la descendance de Benjamin (Gn 46:21).|
+H472|Élichéva|P|-|Fille d’Aminadav et épouse d’Aaron (Ex 6:23).|
+H4848|famille de Merari|G|-|Une des grandes familles lévitiques (Nb 26:57).|
+H4851|Mach|P|-|Fils d’Aram dans la liste de Gn 10:23.|
+H4852|Mécha|L|-|Repère géographique de l’habitat des descendants de Yoqtan (Gn 10:30).|
+H5113|pays de Nod|L|-|Lieu où Caïn s’établit à l’est d’Éden (Gn 4:16).|
+H5147|Nahbi|P|-|Explorateur envoyé au nom de Nephtali (Nb 13:14).|
+H5242|famille de Nemouël|G|-|Famille de Siméon nommée en Nb 26:12.|
+H5247|Nimra|L|-|Localité de Transjordanie demandée par Ruben et Gad (Nb 32:3).|
+H5280|famille de Naaman|G|-|Famille de Benjamin issue de Béla (Nb 26:40).|
+H5302|Nofah|L|-|Localité nommée dans le chant de Hechbon (Nb 21:30).|
+H5476|Sodi|P|-|Père de Gaddiel, explorateur de Zabulon (Nb 13:10).|
+H5485|Soussi|P|-|Père de Gaddi, explorateur de Manassé (Nb 13:11).|
+H5489|Souf (lieu)|L|-|Repère de l’introduction du Deutéronome (Dt 1:1). À ne pas confondre sans réserve avec la mer des Joncs.|?
+H5611|Séfar|L|-|Lieu nommé avec la montagne de l’Orient en Gn 10:30.|
+H5625|famille de Séred|G|-|Famille de Zabulon nommée en Nb 26:26.|
+H5639|Setour|P|-|Explorateur envoyé au nom d’Acher (Nb 13:13).|
+H5644|Sitri|P|-|Fils d’Ouzziël dans la généalogie de Lévi (Ex 6:22).|
+H5745|Oval|P|-|Fils de Yoqtan dans la généalogie de Gn 10:28.|
+H5821|Azzân|P|-|Père de Paltiel, représentant d’Issakhar (Nb 34:26).|
+H6130|Aqân|P|-|Fils d’Étser dans la descendance de Séïr (Gn 36:27).|
+H6180|famille d’Éri|G|-|Famille de Gad issue d’Éri (Nb 26:16).|
+H6197|Érân|P|-|Fils de Choutélah, dans la tribu d’Éphraïm (Nb 26:36).|
+H6198|famille d’Érân|G|-|Famille d’Éphraïm nommée en Nb 26:36.|
+H6230|Éseq / querelle|NP|-|Isaac appelle le puits Éseq à cause de la querelle avec les bergers de Guérar (Gn 26:20).|
+H6300|Pedahel|P|-|Représentant de Nephtali pour le partage du pays (Nb 34:28).|
+H6317|Poutiel|P|-|Personnage dont une fille épouse Éléazar, fils d’Aaron (Ex 6:25).|
+H6324|famille de Pouni|G|-|Famille d’Issakhar nommée en Nb 26:23.|
+H6326|Poua (sage-femme)|P|-|L’une des deux sages-femmes convoquées par Pharaon (Ex 1:15).|
+H6376|Pichon|L|-|Premier fleuve cité dans le récit de l’Éden (Gn 2:11).|
+H6384|famille de Pallou|G|-|Famille de Ruben nommée en Nb 26:5.|
+H6394|Pildach|P|-|Fils de Nahor dans la généalogie de Gn 22:22.|
+H641|Éfod (père de Hanniel)|P|-|Père de Hanniel, représentant de Manassé (Nb 34:23). À distinguer du vêtement nommé éphod.|
+H6535|Parnakh|P|-|Père d’Élitsafan, représentant de Zabulon (Nb 34:25).|
+H6558|famille de Pérets|G|-|Famille de Juda nommée dans le recensement (Nb 26:20).|
+H6619|Pitom|L|-|Ville-entrepôt construite pour Pharaon par les Israélites (Ex 1:11).|
+H6700|Tsouriel|P|-|Chef des familles lévitiques de Merari (Nb 3:35).|
+H6827|Tsefon|P|-|Ancêtre d’une famille de Gad (Nb 26:15).|
+H6831|famille de Tsefon|G|-|Famille de Gad nommée en Nb 26:15.|
+H6837|Tsifion|P|-|Nom d’un fils de Gad dans Gn 46:16.|
+H6935|Qadmonites|G|-|Peuple de la liste des territoires annoncés à Abram (Gn 15:19).|
+H716|famille d’Ard|G|-|Famille de Benjamin nommée en Nb 26:40.|
+H720|Arod|P|-|Ancêtre d’une famille de Gad (Nb 26:17).|
+H7208|Réouma|P|-|Concubine de Nahor et mère de quatre enfants selon Gn 22:24.|
+H7220|Roch (descendant de Benjamin)|P|-|Nom porté dans la liste de la descendance de Benjamin (Gn 46:21).|
+H7449|Résen|L|-|Ville entre Ninive et Kélah dans Gn 10:12.|
+H7505|Rafou|P|-|Père de Palti, explorateur de Benjamin (Nb 13:9).|
+H751|Érekh / Ourouk|L|-|Ville citée dans le royaume de Nimrod (Gn 10:10).|
+H7587|famille de Chaoul|G|-|Famille de Siméon nommée dans le recensement (Nb 26:13).|
+H7748|Chouham|P|-|Ancêtre de la famille de Dan citée en Nb 26:42.|
+H7765|famille de Chouni|G|-|Famille de Gad nommée en Nb 26:15.|
+H7781|famille de Choufam|G|-|Famille de Benjamin nommée en Nb 26:39.|
+H7856|Sitna|L|-|Nom d’un des puits d’Isaac, associé au conflit (Gn 26:21).|
+H7865|Sion (mont Hermon)|L|-|Nom donné à l’Hermon en Dt 4:48. À distinguer de Tsion, aussi écrit Sion en français.|
+H789|famille d’Achbel|G|-|Famille de Benjamin nommée en Nb 26:38.|
+H7930|famille de Chékhem|G|-|Famille de Manassé nommée en Nb 26:31.|
+H8015|Chelomi|P|-|Père d’Ahihoud, représentant de la tribu d’Acher (Nb 34:27).|
+H8016|famille de Chillem|G|-|Famille de Nephtali nommée en Nb 26:49.|
+H8024|famille de Chéla|G|-|Famille de Juda nommée en Nb 26:20.|
+H8038|Cheméver|P|-|Roi de Tsevoyim dans le récit de Gn 14:2.|
+H8062|famille de Chemida|G|-|Famille de Manassé nommée en Nb 26:32.|
+H8117|famille de Chimron|G|-|Famille d’Issakhar nommée en Nb 26:24.|
+H8134|Chinav|P|-|Roi d’Adma dans le récit de Gn 14:2.|
+H8204|Chiftân|P|-|Père de Qemouël, représentant d’Éphraïm (Nb 34:24).|
+H8236|Chifra|P|-|L’une des deux sages-femmes convoquées par Pharaon (Ex 1:15).|
+H8351|Chèt (prophétie de Balaam) / tumulte|NP|-|Dans Nb 24:17, l’expression « fils de Chèt » a reçu plusieurs interprétations.|?
+H8364|famille de Choutélah|G|-|Famille d’Éphraïm nommée en Nb 26:35.|
+H8440|famille de Tola|G|-|Famille d’Issakhar nommée en Nb 26:23.|
+H845|famille d’Asriel|G|-|Famille de Manassé nommée en Nb 26:31.|
+H8470|famille de Tahan|G|-|Famille d’Éphraïm nommée en Nb 26:35.|
+H8477|Tahach|P|-|Fils de Nahor et de Réouma (Gn 22:24). À distinguer du nom commun du même son.|
+H8603|Tofel|L|-|Lieu cité au début du Deutéronome (Dt 1:1).|
+H871|Atarim|L|-|Nom associé à la route suivie par Israël en Nb 21:1. L’identification précise est discutée.|?
+H1309|bonne nouvelle / récompense du messager|f|בשר|David rappelle l’annonce de la mort de Saül et l’attente d’une récompense (2 S 4:10).|
+H1377|reine mère / dame souveraine|f|גבר|Tahpenès porte ce titre dans le récit de Hadad (1 R 11:19).|
+H1518|il a jailli / il est sorti impétueusement|||L’embuscade débouche de sa position pendant le combat de Guivéa (Jg 20:33).|
+H1674|inquiétude / souci|f|דאג|Les tribus de l’est expliquent avoir agi par inquiétude pour leurs descendants (Jos 22:24).|
+H1785|ouvrage de siège|m||Les Babyloniens construisent un ouvrage de siège autour de Jérusalem (2 R 25:1).|
+H1794|il s’est affaissé / il s’est effondré|||Verbe d’un verset décrivant la chute des faibles sous l’action du méchant (Ps 10:10).|
+H1828|fumier / déjection répandue|m||Le récit de Jézabel compare ses restes à du fumier dans les champs (2 R 9:37).|
+H1844|connaissance / savoir|f|ידע|La prière de Hanna appelle l’Éternel « Dieu des connaissances » (1 S 2:3).|
+H1916|marchepied|m||David évoque le Temple comme lieu du marchepied divin (1 Ch 28:2).|
+H1918|myrte|m||Les branches de myrte sont citées parmi celles destinées aux souccot (Ne 8:15).|
+H2158|chant accompagné / cantique|m|זמר|Dans les dernières paroles de David, le mot évoque les chants d’Israël (2 S 23:1).|
+H217|flamme / feu lumineux|m||Le pluriel d’Is 24:15 est parfois compris comme le pays du levant ; le passage est discuté.|?

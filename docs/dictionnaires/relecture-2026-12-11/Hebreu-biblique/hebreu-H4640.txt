@@ -1,0 +1,100 @@
+H4640|Maassaï, prêtre nommé dans la liste des habitants de Jérusalem|P|-||
+H4644|Memphis, ville d’Égypte appelée Mof chez Osée|L|-||
+H465|Élifal, fils d’Our et guerrier de David|P|-||
+H4677|Metzovaya, lieu d’origine indiqué pour Yaassiel|L|-|La forme du passage peut être lue comme un nom de lieu ou comme un gentilé.|?
+H4681|Motsa, localité du territoire de Benjamin|L|-||
+H470|Élika, le Harodite de la liste des guerriers de David|P|-||
+H4739|Makats, localité du district de Ben-Déker sous Salomon|L|-||
+H4755|Mara, nom que Noémi se donne par amertume|P|-|Ruth 1,20 : elle oppose ce nom à Noémi.|
+H478|Élichafat, fils de Zikri et allié de Yehoyada|P|-||
+H4781|Mérodak, divinité babylonienne nommée par Jérémie|D|-||
+H4789|Méroz, lieu maudit dans le cantique de Débora|L|-||
+H4796|Marot, localité citée dans le deuil annoncé par Michée|L|-||
+H4811|Meraya, chef de la famille sacerdotale de Seraya|P|-||
+H4821|Mirma, fils de Chaharaïm et de Hodèch|P|-||
+H4825|Mérès, prince perse proche d’Assuérus|P|-||
+H4826|Marsena, l’un des princes perses du livre d’Esther|P|-||
+H4831|Marala, localité de la limite occidentale de Zabulon|L|-||
+H4850|Merataïm, nom donné à une contrée de la Babylonie|L|-|L’oracle peut jouer sur un nom géographique et l’idée de rébellion.|?
+H487|Allammélek, localité du territoire d’Aser|L|-||
+H4877|Mechovav, chef siméonite cité avec Yamlekh|P|-||
+H4913|Machal, ville lévitique du territoire d’Aser|L|-||
+H4921|Mechillemit, ancêtre d’un prêtre dans les Chroniques|P|-||
+H4922|Mechoullémet, mère du roi Amon|P|-||
+H4925|Machmanna, guerrier gadite rallié à David|P|-||
+H493|Elnaam, père de Yerivaï et de Yochavya|P|-||
+H4936|Micham, fils d’Elpaal nommé avec Héber et Chémed|P|-||
+H4954|Michraïte, membre d’un clan de Kiriath-Yearim|G|-||
+H496|Élad, descendant d’Éphraïm tué par les hommes de Gath|P|-||
+H497|Élada, nommé dans la généalogie d’Éphraïm|P|-||
+H498|Élouzaï, guerrier de Benjamin rallié à David|P|-||
+H4981|Mitnite, qualificatif du guerrier Yochafat|G|-||
+H4992|Mattatta, membre de la famille de Hachoum dans Esdras|P|-||
+H5|Avagta, eunuque au service d’Assuérus|P|-||
+H5026|Nibhaz, divinité des Avviens|D|-||
+H5041|Nevallat, localité de Benjamin dans Néhémie|L|-||
+H5044|Nibchan, ville du désert de Juda nommée avec la Ville du Sel|L|-||
+H507|Élef, ville du territoire de Benjamin|L|-||
+H5072|Nedavya, descendant de Yekonia nommé dans les Chroniques|P|-||
+H5114|Nodav, peuple cité avec les Hagrites|G|-||
+H5119|Noha, quatrième fils de Benjamin dans les Chroniques|P|-||
+H512|Elkochite, qualificatif du prophète Nahoum|G|-||
+H5149|Nehoum, compagnon de Zorobabel dans la liste de Néhémie|P|-||
+H515|Eltékon, localité de la montagne de Juda|L|-||
+H5151|Nahoum, prophète qui annonce la chute de Ninive|P|-||
+H5155|flûtes du Psaume 5 / instruments à vent|pl||Le terme désigne probablement un accompagnement musical, de nature non certaine.|?
+H5163|Naham, frère de l’épouse de Hodiya dans les Chroniques|P|-||
+H5167|Nahamani, compagnon de Zorobabel nommé après Réélaïa dans Néhémie|P|-||
+H5179|Nehouchta, mère du roi Yoyakîn|P|-||
+H5180|Nehouchtan, nom du serpent de bronze détruit par Ézéchias|NP|-||
+H5196|Netaïm, lieu où habitent les potiers du roi|L|-||
+H522|Amma, colline atteinte dans la poursuite d’Abner|L|-||
+H5225|Nakhon, nom attaché à l’aire du récit d’Ouzza|P|-|Le parallèle des Chroniques nomme l’aire Kidon.|?
+H5269|Néa, localité frontière de Zabulon|L|-||
+H5272|Neïel, localité de la frontière d’Aser|L|-||
+H5277|Naam, fils de Caleb fils de Yefounné dans les Chroniques|P|-||
+H5293|Naaraï, fils d’Ezbaï et guerrier de David|P|-||
+H5295|Naaran, ville de la région d’Éphraïm dans les Chroniques|L|-||
+H5300|Nefouchechissim, famille de serviteurs du Temple|P|-||
+H532|Ami, ancêtre de serviteurs de Salomon revenus d’exil|P|-||
+H5334|Netsiv, ville du Bas-Pays de Juda citée avec Kéïla|L|-||
+H5346|Nékev, localité de la frontière de Nephtali|L|-|Le nom peut être joint à Adami dans le même verset.|?
+H5370|Nergal, divinité vénérée par les gens de Kouta|D|-||
+H538|Amam, ville du sud du territoire de Juda|L|-||
+H5436|Sabéen de Séba, dans l’oracle d’Isaïe 45|G|-|Ne pas confondre Séba avec Cheba.|
+H5453|Sivraïm, localité entre les territoires de Damas et de Hamat|L|-||
+H5471|So, roi d’Égypte sollicité par Osée|P|-|L’identification historique précise est discutée.|?
+H5477|Souah, fils de Tsofah dans la généalogie d’Aser|P|-||
+H5495|Sour, porte mentionnée dans le récit du couronnement de Joas|L|-||
+H5510|Sivân, troisième mois du calendrier biblique|NP|-||
+H5515|Sinim, pays lointain nommé par Isaïe|L|-|L’emplacement n’est pas établi ; le texte ne suffit pas à identifier le pays à la Chine.|?
+H5522|Sikkout, nom d’une divinité ou de son objet cultuel dans Amos|D|-|Certaines lectures comprennent une tente ou un sanctuaire portatif.|?
+H5525|Soukkite, membre d’un peuple de l’armée de Chichak|G|-||
+H5527|Sekhakha, localité du désert de Juda|L|-||
+H5538|Silla, lieu mentionné lors de l’assassinat de Joas|L|-||
+H5565|Semakhya, fils de Chemaya dans la famille d’Obed-Édom|P|-||
+H5573|Séné, rocher du passage emprunté par Jonathan|L|-||
+H5578|Sansanna, ville méridionale du territoire de Juda|L|-||
+H5593|Saf, Philistin vaincu par Sibbekhaï à Gov|P|-||
+H5598|Sippaï, Philistin vaincu par Sibbekhaï à Guézer|P|-|Le nom Saf et le lieu Gov figurent dans le récit parallèle de Samuel.|
+H5614|Séfarad, lieu d’exil des habitants de Jérusalem cité par Abdias|L|-|Lieu biblique non assuré ; « Espagne » relève d’une identification traditionnelle ultérieure.|?
+H5616|Séfarvaïte, habitant de Séfarvaïm|G|-||
+H5623|Sargon, roi d’Assyrie qui envoie son commandant à Asdod|P|-||
+H5626|Sira, citerne d’où les hommes de Joab rappellent Abner|L|-||
+H5655|Avdeël, père de Chélémya dans Jérémie|P|-||
+H5661|Avdiel, père d’Ahi dans la généalogie de Gad|P|-||
+H5681|Ivri, Lévite de la famille de Merari|P|-||
+H5683|Évron, localité de la frontière d’Aser|L|-||
+H5721|Adina, chef rubénite et guerrier de David|P|-||
+H5722|Adino, nom donné au guerrier dans le texte massorétique|P|-|Le verset 2 S 23,8 est difficile ; le parallèle et certaines versions évoquent un coup de lance.|?
+H5723|Aditaïm, ville du Bas-Pays de Juda citée avec Chaaraïm|L|-||
+H5724|Adlaï, père de Chafat qui surveillait les troupeaux des vallées|P|-||
+H5735|Adada, ville du sud de Juda dans Josué|L|-||
+H5738|Éder, fils de Beria dans la généalogie de Benjamin|P|-||
+H5802|Azbouk, père de Néhémie qui répare une partie du rempart|P|-||
+H5811|Azaz, père de Béla dans la généalogie de Ruben|P|-||
+H5814|Ouzziya, guerrier de David qualifié d’Achteratite|P|-||
+H5815|Aziel, Lévite musicien nommé avec Zacharie|P|-||
+H5819|Aziza, membre de la famille de Zattou dans Esdras|P|-||
+H5827|Ézer, fils d’Éphraïm nommé avec Élad|P|-||
+H5834|Ezra, nom dans la généalogie de Juda, distinct du scribe|P|-||

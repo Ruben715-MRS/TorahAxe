@@ -1,0 +1,100 @@
+H7103|Ketsia, deuxième fille de Job nommée à la fin du récit|P|-|Son nom correspond à celui de la casse aromatique (H7102).|
+H7104|Ketsits, vallée du territoire de Benjamin|L|-||
+H715|Ardon, fils de Caleb fils de Hetsron|P|-||
+H7173|Karka, lieu situé à la frontière sud de Juda|L|-||
+H7174|Karkor, lieu où campent les deux rois madianites poursuivis par Gédéon|L|-||
+H7177|Karta, ville lévitique de Zabulon dans Josué|L|-||
+H7178|Kartan, ville lévitique de Nephtali nommée avec Hammot-Dor|L|-||
+H7204|Haroé, nom associé à Choval dans les Chroniques|P|-|Le mot peut aussi être compris comme un titre, « le voyant ».|?
+H7245|Rabbit, localité du territoire d’Issacar|L|-||
+H725|Arouma, localité où Abimélek séjourne après son attaque contre Sichem|L|-||
+H726|Édomite, lecture marginale dans le récit de la prise d’Élat|G|-|2 R 16,6 : le texte consonantique donne une forme liée à Aram.|?
+H7276|Réguem, fils de Yehdaï dans les Chroniques|P|-||
+H7288|Raddaï, fils de Jessé nommé dans les Chroniques|P|-||
+H7316|Rouma, lieu d’origine de la mère du roi Yoyakim|L|-||
+H7331|Rezon, fils d’Élyada devenu adversaire de Salomon|P|-||
+H7357|Raham, nommé comme père de Yorkeam|P|-||
+H7403|Rakal, localité destinataire d’une part du butin de David|L|-||
+H742|Aridaï, fils de Haman nommé auprès d’Arissaï|P|-||
+H7421|Araméen, qualificatif du roi Hazaël dans les Chroniques|G|-||
+H7422|Ramya, membre de la famille de Paroch dans Esdras|P|-||
+H743|Aridata, fils de Haman nommé auprès de Parmachta|P|-||
+H7432|Rémet, localité du territoire d’Issacar|L|-||
+H7435|Ramatite, originaire de Rama|G|-||
+H7441|Rinna, fils de Chimon dans la généalogie de Juda|P|-||
+H745|Aryé, personnage nommé lors de l’assassinat de Peqahya|P|-|La place du nom dans le récit de 2 R 15,25 laisse son rôle incertain.|?
+H747|Arissaï, fils de Haman nommé après Parmachta|P|-||
+H7472|Réï, homme qui ne se rallie pas à Adonias|P|-||
+H7480|Reélaïa, compagnon de Zorobabel dans Esdras|P|-||
+H7485|Raamya, compagnon de Zorobabel dans Néhémie|P|-||
+H7501|Réfaël, fils de Chemaya et portier dans les Chroniques|P|-||
+H7506|Réfah, nommé dans la généalogie d’Éphraïm|P|-||
+H7525|Ritsya, fils d’Oulla dans la généalogie d’Aser|P|-||
+H7542|Rakkôn, localité de Dan près des eaux du Yarkôn|L|-||
+H7557|Rakkat, ville fortifiée de Nephtali nommée avec Hammat|L|-||
+H7566|Réchef, personnage de la généalogie d’Éphraïm|P|-|Distinct de la divinité et du nom commun H7565.|
+H7594|Chéal, membre de la famille de Bani dans Esdras|P|-||
+H7609|Chééra, femme qui bâtit les deux Beth-Horon|P|-||
+H7615|Sabéen de Cheba, peuple lointain nommé par Joël|G|-|Distinct de Séba (H5436).|
+H7627|Chevat, onzième mois du calendrier biblique|NP|-||
+H7629|Chovi, fils de Nahach qui vient au secours de David|P|-||
+H7634|Chovya, fils de Chaharaïm et de Hodèch|P|-||
+H764|Armoni, fils de Saül et de Ritspa|P|-||
+H7669|Chéver, fils de Caleb et de Maaka|P|-||
+H767|Oren, fils aîné de Yérahmeel dans les Chroniques|P|-||
+H7671|Chevarim, lieu de la poursuite près d’Aï|L|-||
+H7681|Chagé, père de Jonathan le Hararite|P|-||
+H77|Évets, localité d’Issacar citée avec Rabbit et Kichyôn|L|-||
+H770|Arnan, descendant de Hanania dans la lignée davidique|P|-||
+H7714|Chadrak, nom babylonien donné à Hanania|P|-||
+H7719|Choham, Lévite de la famille de Yaaziya|P|-||
+H7733|Chovek, chef du peuple dans la liste de Néhémie|P|-||
+H7746|Chouha, frère de Kelouv dans la généalogie de Juda|P|-||
+H7756|Soukatite, membre d’un clan de scribes de Yabets|G|-||
+H777|Artsa, intendant du palais à Tirtsa sous le roi Éla|P|-||
+H7772|Choa, groupe cité avec Péqod et Koa dans Ézéchiel|G|-|L’identification du groupe demeure incertaine.|?
+H7796|Sorek, vallée où demeure Dalila|L|-||
+H7798|Chavcha, secrétaire de David dans les Chroniques|P|-||
+H7841|Cheharya, fils de Yeroham dans la généalogie de Benjamin|P|-||
+H7842|Chaharaïm, Benjaminite établi au pays de Moab|P|-||
+H7864|Cheya, secrétaire de David nommé dans Samuel|P|-||
+H7866|Chiyôn, localité d’Issacar citée avec Hafaraïm|L|-||
+H7877|Chiza, père d’Adina dans les Chroniques|P|-||
+H7889|Chimon, Judaïte nommé comme père d’Amnon et de Rinna|P|-||
+H7894|Chicha, père des deux secrétaires de Salomon|P|-||
+H7906|Sékou, lieu du grand puits sur le chemin de Rama|L|-||
+H791|Achbéa, ancêtre de familles de tisserands de lin|P|-||
+H7942|Chikkerôn, lieu situé à la frontière occidentale de Juda|L|-||
+H7968|Challoun, fils de Kol-Hozé qui répare la porte de la Source|P|-||
+H797|dans la langue d’Asdod / en asdodien|adv|||
+H7978|Chilhim, localité du sud de Juda nommée avec Levaot|L|-||
+H7996|Challékhet, porte du côté ouest dans la liste des portiers|L|-||
+H8009|Salma, fils de Nahchon dans la généalogie de David|P|-||
+H8012|Salmôn, père de Booz nommé à la fin de Ruth|P|-|Dans la même généalogie, le verset précédent a Salma (H8009).|
+H8020|Chalman, destructeur de Beth-Arbel dans l’oracle d’Osée|P|-|L’identité historique de Chalman est discutée.|?
+H8023|Chilonite, désignation de la lignée citée à propos de Maasséya|G|-|Le rattachement à Silo ou à la lignée de Chéla est discuté.|?
+H8028|Chélech, fils de Hélem dans la généalogie d’Aser|P|-||
+H8030|Chilcha, fils de Tsofah dans les Chroniques|P|-||
+H8031|Chalicha, région traversée par Saül à la recherche des ânesses|L|-||
+H8039|Chima, fils de Miklot dans la généalogie de Gabaon|P|-||
+H8043|Chimeam, fils de Miklot dans la seconde liste de Gabaon|P|-||
+H8049|Chamhout, chef de la cinquième division de David|P|-||
+H8053|Chamour, fils de Micha et Lévite de la lignée d’Ouzziel|P|-||
+H8054|Chammot, guerrier de David qualifié de Harorite|P|-||
+H807|Achima, divinité vénérée par les gens de Hamat|D|-||
+H8073|Chamlaï, ancêtre de serviteurs du Temple nommés dans Esdras|P|-||
+H8090|Chéma, localité du sud de Juda citée avec Molada|L|-||
+H8091|Chama, fils de Hotam l’Aroérite|P|-||
+H8094|Chemaa, père d’Ahiézer et de Yoach dans les Chroniques|P|-||
+H8101|Chimeatite, membre d’un clan de scribes de Yabets|G|-||
+H8116|Chimrit, Moabite et mère de Yehozavad|P|-||
+H8118|Samaritain, habitant de Samarie dans le récit du peuplement assyrien|G|-||
+H8119|Chimrat, fils de Chimeï dans la généalogie de Benjamin|P|-||
+H8125|Chamcheraï, fils de Yeroham dans les Chroniques|P|-||
+H8126|Choumatite, membre d’un clan de Kiriath-Yearim|G|-||
+H8129|Chen, lieu près duquel Samuel dresse la pierre Éven-Haézer|L|-||
+H8137|Chenatsar, nommé dans la descendance royale de Yekonia|P|-||
+H8167|Seïra, lieu où le juge Éhoud se réfugie|L|-||
+H8171|Chaalim, pays traversé par Saül et son serviteur|L|-||
+H8188|Seorim, chef de la quatrième classe sacerdotale|P|-||
+H8190|Chaachgaz, eunuque d’Assuérus chargé des concubines|P|-||

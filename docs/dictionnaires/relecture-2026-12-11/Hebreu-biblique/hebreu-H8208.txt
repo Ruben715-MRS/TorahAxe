@@ -1,0 +1,62 @@
+H8208|Chafir, localité apostrophée dans l’oracle de Michée|L|-||
+H8223|Chafam, chef du territoire de Gad en Basan|P|-||
+H8224|Sifmot, localité destinataire d’une part du butin de David|L|-||
+H8225|Chifmite, qualificatif de Zavdi chargé des réserves de vin|G|-||
+H8230|Chifi, père de Ziza dans la généalogie de Siméon|P|-||
+H824|Échan, localité de la montagne de Juda|L|-||
+H828|Achpenaz, chef des eunuques du roi de Babylone dans Daniel|P|-||
+H8287|Charouhen, localité attribuée à Siméon|L|-||
+H8290|Saronite, habitant du Sarôn|G|-||
+H8298|Charaï, membre de la famille de Bani dans Esdras|P|-||
+H8315|Saraf, descendant de Chéla nommé avec Yokim|P|-||
+H832|Achkélonite, habitant d’Ashkelon|G|-||
+H8325|Charar, père d’Ahiam le Hararite dans Samuel|P|-||
+H8329|Chérech, fils de Makhir et de Maaka|P|-||
+H8343|Chachaï, membre de la famille de Bani dans Esdras|P|-||
+H8369|Chétar, l’un des princes perses du livre d’Esther|P|-||
+H839|buis / bois des îles employé dans les navires de Tyr|m||Ézéchiel 27,6 : le découpage du texte et l’essence de bois sont discutés.|?
+H8390|Taaréa, fils de Mikha dans la lignée de Saül|P|-||
+H840|Assareel, fils de Yehallélel nommé dans les Chroniques|P|-||
+H841|Assaréla, fils d’Asaf dans la liste des musiciens|P|-||
+H843|Asérite, membre de la tribu d’Aser|G|-||
+H8430|Toah, ancêtre de Samuel dans la généalogie lévitique|P|-||
+H8434|Tolad, localité du territoire de Siméon dans les Chroniques|L|-||
+H8459|Tohou, ancêtre d’Elkana père de Samuel|P|-||
+H8461|Tahkemonite, qualificatif du premier guerrier nommé dans Samuel|G|-|L’interprétation du nom et la formulation parallèle des Chroniques divergent.|?
+H8468|Tehinna, nommé comme père d’Ir-Nahach dans les Chroniques|P|-||
+H8475|Tahrea, fils de Mikha dans la seconde généalogie de Saül|P|-||
+H848|Echtaolite, habitant d’Echtaol|G|-||
+H8488|Téméni, fils d’Achhour et de Naara|P|-||
+H8491|Titsite, qualificatif du guerrier Yediaël|G|-|Le clan ou la localité à l’origine du qualificatif n’est pas autrement identifié.|?
+H8493|Tirya, fils de Yehallélel dans la généalogie de Juda|P|-||
+H8507|Token, localité de Siméon citée avec Aïn et Rimmôn|L|-||
+H8520|Télah, nommé dans la généalogie d’Éphraïm|P|-||
+H8542|Tammouz, divinité pleurée par les femmes dans la vision d’Ézéchiel|D|-||
+H8554|Timnite, habitant de Timna|G|-||
+H856|Etbaal, roi des Sidoniens et père de Jézabel|P|-||
+H8613|Tofté, foyer de feu préparé dans l’oracle d’Isaïe|L|-|Le nom renvoie probablement à Tofet ; les traductions divergent sur sa portée dans le verset.|?
+H8634|Tarala, localité du territoire de Benjamin|L|-||
+H8647|Tirhana, fils de Caleb et de Maaka dans les Chroniques|P|-||
+H8654|Tirate, membre d’un clan de scribes de Yabets|G|-||
+H8662|Tartak, divinité vénérée par les Avviens|D|-||
+H867|Etni, nommé dans la généalogie lévitique de Guerchom|P|-||
+H869|Etnan, fils d’Achhour et de Hélea|P|-||
+H878|Beéra, fils de Tsofah dans la généalogie d’Aser|P|-||
+H880|Beéra, chef rubénite déporté par Tiglat-Piléser|P|-||
+H89|Agué, père de Chamma le Hararite|P|-||
+H903|Bigta, eunuque du roi Assuérus cité auprès de Harvona|P|-||
+H912|Bédeya, nommé dans la famille de Bani en Esdras 10,35|P|-||
+H920|Bidkar, officier de Jéhu lors de la mort de Joram|P|-||
+H94|Agour, fils de Yaké et auteur de paroles dans les Proverbes|P|-|Le texte ne l’identifie pas à Salomon.|
+H941|Bouzi, père du prophète Ézéchiel|P|-||
+H942|Bavvaï, fils de Hénadad et réparateur du rempart de Jérusalem|P|-||
+H945|Boul, huitième mois biblique dans le récit du Temple|NP|-||
+H946|Bouna, fils de Yérahmeel cité auprès d’Oren|P|-||
+H949|Botsèts, rocher du passage de Mikmas emprunté par Jonathan|L|-||
+H964|Bizyotya, localité du sud de Juda dans certaines lectures|L|-|Le découpage est discuté ; plusieurs traductions préfèrent comprendre « ses villages ».|?
+H968|Bizta, eunuque du roi Assuérus cité auprès de Mehouman|P|-||
+H97|Églaïm, localité moabite citée par Isaïe|L|-||
+H978|Baharoumite, originaire de Bahourim|G|-||
+H984|Bétah, ville du royaume de Hadadézer dans Samuel|L|-||
+H991|Béten, localité du territoire d’Aser|L|-||
+H993|Betonim, localité délimitant le territoire de Gad|L|-||

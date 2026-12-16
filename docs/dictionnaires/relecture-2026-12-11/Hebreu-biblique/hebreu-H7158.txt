@@ -1,0 +1,100 @@
+H7158|Qiryat-Sanna / Qiryat-Séfer|L|-|Deux anciens noms de Devir, ville de Juda mentionnée lors du récit de Caleb et d’Otniel (Jos 15:15–17 ; Jg 1:11–13).|
+H783|Artaxerxès / Artahchasta|P|-|Nom royal perse cité notamment dans les récits du départ d’Ezra et de la mission de Néhémie (Esd 7:1–10 ; Ne 2:1–8).|
+H7935|Chekhanya / Shecania|P|-|Nom porté notamment par l’homme qui propose à Ezra une alliance à propos des mariages (Esd 10:2–4).|
+H8018|Chelemya / Shélémia|P|-|Nom notamment porté par un gardien des portes du sanctuaire et par le père du messager qui arrête Jérémie (1 Ch 26:14 ; Jr 37:13).|
+H8396|Tavor / mont Thabor|L|-|Mont où Baraq rassemble ses hommes. Le nom désigne aussi un lieu dans le territoire de Zabulon (Jg 4:6, 12 ; Jos 19:22).|
+H1196|Baana / Baanah|P|-|Un officier de ce nom participe avec son frère Rékhav au meurtre d’Ich-Bochet (2 S 4:2, 5–7).|
+H1603|Gaal / Gaal fils d’Éved|P|-|Gaal conteste l’autorité d’Abimélekh devant les habitants de Sichem (Jg 9:26–29).|
+H164|Éhoud / Ehud|P|-|Juge benjaminite qui délivre Israël de la domination d’Églon, roi de Moab (Jg 3:15–30).|
+H1650|Guechour / Geshour|L|-|Royaume vers lequel Absalom se réfugie auprès du roi Talmaï (2 S 13:37–38).|
+H1673|Doëg / Doeg l’Édomite|P|-|Il rapporte à Saül l’aide donnée à David, puis met à mort des prêtres de Nov (1 S 21:8 ; 22:9–19).|
+H2069|Zevadya / Zebadia|P|-|Nom de plusieurs personnes, dont un chef que Yéhochafat charge des affaires royales (2 Ch 19:11).|
+H2292|Haggaï / Aggée|P|-|Prophète qui appelle à reprendre la construction du Temple au temps de Darius (Ag 1:1–8).|
+H454|Elyéhoénaï / Elioénaï|P|-|Nom notamment porté par un descendant de David et par un homme qui accompagne Ezra (1 Ch 3:23 ; Esd 8:4).|
+H467|Élifélet / Eliphelet|P|-|Nom porté notamment par un fils de David né à Jérusalem (2 S 5:16).|
+H4719|Maqquéda / Makkéda|L|-|Les rois de la coalition amorite se cachent dans une caverne à Maqquéda (Jos 10:16–17).|
+H5176|Na’hach / Nahash|P|-|Nom notamment porté par le roi ammonite qui assiège Yavech-Galaad (1 S 11:1–2).|
+H5371|Nergal-Sarétsèr / Nergal-Sharezer|P|-|Ce nom apparaît parmi les officiers babyloniens à la prise de Jérusalem ; l’un porte le titre de rav-mag (Jr 39:3, 13).|
+H5714|Iddo / Iddi|P|-|Nom porté notamment par le père d’Ahinadav, administrateur d’un district sous Salomon (1 R 4:14).|
+H5718|Adaya / Adaïa|P|-|Le grand-père maternel du roi Yochiyahou porte ce nom, comme plusieurs autres personnes (2 R 22:1).|
+H663|Afeq / Aphek|L|-|Plusieurs localités portent ce nom, dont le lieu où les Philistins campent avant la prise de l’Arche (1 S 4:1).|
+H7597|Chealtiel / Salathiel|P|-|Zeroubavel est appelé fils de Chealtiel dans les récits de la reconstruction du Temple (Esd 3:2 ; Ag 1:1).|
+H7644|Chevna / Shebna|P|-|Un officier de ce nom est secrétaire sous Ézéchias ; Isaïe s’adresse également à un Chevna en charge du palais (2 R 18:18 ; Is 22:15).|
+H8612|Tofet / Topheth|L|-|Lieu de la vallée de Ben-Hinnom que Yochiyahou rend impropre au culte (2 R 23:10).|
+H863|Ittaï / Ittai|P|-|Le Guitite Ittaï choisit de suivre David dans sa fuite ; un guerrier benjaminite porte aussi ce nom (2 S 15:19–22 ; 23:29).|
+H1049|Beit-Tsour / Beth-Tsur|L|-|Localité de Juda fortifiée par Roboam (Jos 15:58 ; 2 Ch 11:7).|
+H1075|Bikhri / Bicri|P|-|Père de Chéva, le Benjaminite qui appelle Israël à se séparer de David (2 S 20:1).|
+H1176|Baal-Zevouv / Baal-Zebub|D|-|Divinité d’Ékron que le roi Achazia fait consulter après sa chute (2 R 1:2–3).|
+H1188|Baal-Peratsim / Baal-Perazim|L|-|David donne ce nom au lieu d’une victoire sur les Philistins (2 S 5:20).|
+H143|Adar / mois d’Adar|NP|-|Douzième mois quand on compte à partir de Nissan ; Pourim y est célébré (Est 3:7 ; 9:21).|
+H1533|Guilboa / Gilboa|L|-|Mont où Saül et ses fils affrontent les Philistins lors de leur dernière bataille (1 S 31:1–6).|
+H1667|Gat-Rimmon / Gath-Rimmon|L|-|Localité citée dans le territoire de Dan et dans les listes de villes lévitiques (Jos 19:45 ; 21:24–25).|
+H2066|Zavad / Zabad|P|-|Nom de plusieurs hommes, dont l’un est cité parmi les guerriers de David (1 Ch 11:41).|
+H2705|Hatsar-Choual / Hatsar-Shual|L|-|Localité du sud de Juda, également attribuée à Siméon (Jos 15:28 ; 19:3).|
+H2985|Yavin / Jabin|P|-|Nom de deux rois cananéens associés à Hatsor, l’un combattu par Josué et l’autre au temps de Devora (Jos 11:1 ; Jg 4:2).|
+H3082|Yehonadav / Jehonadab|P|-|Forme longue de Yonadav, portée par le conseiller d’Amnon et par le fils de Rékhav (2 S 13:5 ; 2 R 10:15).|
+H3087|Yehotsadaq / Jotsadak|P|-|Il est déporté à Babylone ; son fils Yéchoua exerce le sacerdoce après le retour (1 Ch 5:40–41 ; Ag 1:1).|
+H3189|Yahat / Jahath|P|-|Nom porté notamment par un homme de la lignée de Juda et par un lévite associé à la descendance de Guerchon (1 Ch 4:2 ; 23:10–11).|
+H3396|Yerahméel / Jérakhméel|P|-|Personnage de la lignée de Juda dont le nom désigne aussi un groupe de descendants (1 Ch 2:9, 25–27 ; 1 S 27:10).|
+H3529|Kevar / Kebar|L|-|Cours d’eau du pays des Chaldéens près duquel Ézéchiel reçoit sa première vision (Éz 1:1–3).|
+H3573|Kouchan-Richataïm / Coushan-Rishathaïm|P|-|Roi d’Aram-Naharaïm dont Israël est délivré par Otniel (Jg 3:8–10).|
+H387|Étan / Ethan|P|-|Nom porté notamment par Étan l’Ezrahite, cité pour sa sagesse et dans le titre d’un psaume (1 R 5:11 ; Ps 89:1).|
+H4122|Maher-Chalal-Hach-Baz / prompt au butin|P|-|Nom-signe donné à un fils d’Isaïe, associé au pillage annoncé de Damas et de Samarie (Is 8:1–4).|
+H4409|Malloukh / Malluk|P|-|Nom porté par un lévite de la lignée de Merari et par des personnes citées au temps d’Ezra et de Néhémie (1 Ch 6:29 ; Esd 10:29).|
+H4505|Menahem|P|-|Roi d’Israël qui prend le pouvoir après Challoum et verse un tribut au roi d’Assyrie (2 R 15:14–20).|
+H4584|Maon|PL|-|Ville et désert liés aux déplacements de David. Le nom est aussi porté par un personnage de la lignée de Juda (Jos 15:55 ; 1 S 23:24 ; 1 Ch 2:45).|
+H4762|Marécha / Maresha|PL|-|Ville de Juda fortifiée par Roboam ; le nom apparaît aussi dans les généalogies (Jos 15:44 ; 2 Ch 11:8 ; 1 Ch 2:42).|
+H4993|Matitya / Mattithia|P|-|Nom porté par un lévite chargé de la cuisson des offrandes sur la plaque (1 Ch 9:31).|
+H5166|Nehemia / Néhémie|P|-|Échanson du roi de Perse devenu gouverneur de Juda, Néhémie dirige la reconstruction de la muraille (Ne 1:11 ; 2:4–8 ; 5:14).|
+H5658|Avdon / Abdon|PL|-|Nom d’un juge d’Israël et d’une ville lévitique d’Acher (Jg 12:13–15 ; Jos 21:30).|
+H5725|Adoullam / Adullam|L|-|Ville de Juda dont une caverne sert de refuge à David (Jos 12:15 ; 1 S 22:1).|
+H5820|Azmavet / Azmaveth|PL|-|Nom d’un guerrier de David et d’une localité mentionnée parmi les rapatriés (2 S 23:31 ; Esd 2:24).|
+H5883|Ein-Roguel / En-Rogel|L|-|Source près de Jérusalem, sur la limite de Juda et Benjamin. Adoniya y organise un sacrifice (Jos 15:7 ; 1 R 1:9).|
+H6084|Ofra / Ophra|PL|-|Nom du lieu de Guidéon, d’un autre lieu en Benjamin et d’un homme de Juda (Jg 6:11 ; Jos 18:23 ; 1 Ch 4:14).|
+H6126|Aqqouv / Akkub|P|-|Nom porté notamment par un descendant de David et par des portiers du Temple (1 Ch 3:24 ; 9:17).|
+H6222|Assaya / Asaïa|P|-|Serviteur du roi Yochiyahou envoyé consulter après la découverte du livre de la Torah (2 R 22:12–14).|
+H6305|Pedaya / Pedaïa|P|-|Nom notamment porté par le grand-père maternel du roi Yehoyakim et par un descendant de David (2 R 23:36 ; 1 Ch 3:18–19).|
+H6332|sort tiré devant Haman / pour||-|Le livre d’Esther traduit « pour » par « sort » et relie ce mot au nom de Pourim (Est 3:7 ; 9:24–26).|
+H6934|Qadmiel / Kadmiel|P|-|Nom d’un lévite dont la famille revient de l’exil et participe aux travaux du Temple (Esd 2:40 ; 3:9).|
+H7755|Sokho / Soko|L|-|Plusieurs lieux de Juda portent ce nom. Les Philistins se rassemblent près de l’un d’eux avant le duel de David (Jos 15:35, 48 ; 1 S 17:1).|
+H7895|Chichak / Shishak|P|-|Roi d’Égypte qui héberge Jéroboam et dont l’armée prend les trésors à Jérusalem sous Roboam (1 R 11:40 ; 14:25–26).|
+H8274|Chérévya / Sherebia|P|-|Lévite recruté pour accompagner Ezra et mentionné dans la prière publique au temps de Néhémie (Esd 8:18 ; Ne 9:4–5).|
+H8471|Tahpanès / Tahpanhes|L|-|Localité d’Égypte où des Judéens conduisent Jérémie après la mort de Guedalia (Jr 43:7–9).|
+H1131|Binnouï / Binnui|P|-|Nom de plusieurs hommes, dont un lévite cité parmi ceux à qui sont remis les objets du Temple (Esd 8:33).|
+H1446|Guedor / Gedor|PL|-|Ville des montagnes de Juda ; le nom est aussi porté par des personnes dans les généalogies (Jos 15:58 ; 1 Ch 8:31).|
+H1756|Dor|L|-|Ville côtière mentionnée avec ses hauteurs dans les campagnes de Josué et les districts de Salomon (Jos 11:2 ; 1 R 4:11).|
+H1806|Delaya / Delaïa|P|-|Nom notamment porté par un descendant de David et par un chef qui demande qu’on ne brûle pas le rouleau de Jérémie (1 Ch 3:24 ; Jr 36:25).|
+H2793|Horech / bois de Zif|L|-|Refuge de David dans le désert de Zif ; le même terme peut être compris comme désignant un bois (1 S 23:15–19).|?
+H293|Ahinoam / Ahino’am|P|-|Nom de l’épouse de Saül et de celle de David originaire de Yizréel (1 S 14:50 ; 25:43).|
+H3122|Yonadav (forme courte de Yehonadav) / Jonadab|P|-|Forme courte du nom porté par un conseiller d’Amnon et par le fils de Rékhav (2 S 13:3 ; Jr 35:6).|
+H3204|Yekhonia / Jékonias|P|-|Autre nom du roi Yehoyakhin, fils de Yehoyakim, emmené en exil à Babylone (1 Ch 3:16–17 ; Jr 24:1).|
+H3412|Yarmout / Jarmuth|L|-|Nom d’une ville de Juda dont le roi combat Josué et d’une ville lévitique d’Issachar (Jos 10:3 ; 21:29).|
+H3449|Yichiya / Ishshia|P|-|Nom de plusieurs personnes, notamment d’un chef de famille d’Issachar (1 Ch 7:3).|
+H3919|Laïch / Laïsh|L|-|Ville prise par les Danites puis renommée Dan. Un autre lieu marqué par une forme proche apparaît en Is 10:30 (Jg 18:27–29).|
+H3936|Laadan / Ladan|P|-|Nom d’un descendant d’Éphraïm et d’un chef de famille guershonite (1 Ch 7:26 ; 23:7–9).|
+H44|Aviézer / Abiézer|P|-|Le nom désigne un ancêtre du clan de Guidéon dans Manassé et un guerrier de David (Jos 17:2 ; Jg 6:11 ; 2 S 23:27).|
+H4812|Merayot / Merajoth|P|-|Nom d’hommes cités dans les lignées sacerdotales (1 Ch 5:32 ; 9:11).|
+H494|Elnatan / Elnathan|P|-|Nom porté notamment par le grand-père maternel de Yehoyakhin et par des chefs cités au temps d’Ezra (2 R 24:8 ; Esd 8:16).|
+H5297|Nof / Memphis|L|-|Ville d’Égypte citée par Isaïe et dans la description des communautés judéennes installées en Égypte (Is 19:13 ; Jr 44:1).|
+H5617|Sepharvaïm / Sefarvaïm|L|-|Lieu d’origine de populations transplantées dans les villes de Samarie par le roi d’Assyrie (2 R 17:24).|
+H5825|Azéqa / Azéka|L|-|Cette ville fortifiée de Juda est citée avec Lakhich parmi les dernières qui résistent à Babylone (Jr 34:7).|
+H5986|Amos, prophète de Teqoa / Amos|P|-|Amos se présente parmi les éleveurs de Teqoa ; il ne faut pas le confondre avec Amots, le père d’Isaïe (Am 1:1 ; Is 1:1).|
+H6159|Orev / Oreb|PL|-|Chef madianite tué sur le rocher auquel son nom reste associé (Jg 7:25).|
+H6274|Otniel / Othniel|P|-|Otniel prend Qiryat-Séfer et délivre ensuite Israël du roi Kouchan-Richataïm (Jos 15:17 ; Jg 3:9–11).|
+H682|Atsel / Atsèl|PL|-|Nom d’un descendant de Benjamin et d’un lieu mentionné à propos de la vallée de la fin des temps (1 Ch 8:37 ; Za 14:5).|
+H7410|Ram|P|-|Nom notamment porté par un ancêtre de David dans la lignée de Pérets (Rt 4:18–19).|
+H7645|Chevanya / Shebania|P|-|Nom porté notamment par un prêtre qui sonne de la trompette devant l’Arche (1 Ch 15:24).|
+H8289|Charon / plaine du Sharon|L|-|Nom notamment donné à la plaine côtière. Un lieu associé à l’est du Jourdain porte aussi ce nom en 1 Ch 5:16.|
+H847|Echtaol / Eshtaol|L|-|Localité voisine de Tsora, à proximité de laquelle l’esprit de l’Éternel commence à agir sur Samson (Jos 15:33 ; Jg 13:25).|
+H8590|Taanakh / Taanac|L|-|Ville citée près de Meguiddo dans le chant de Devora (Jos 12:21 ; Jg 5:19).|
+H8620|Teqoa / Tekoa|L|-|Localité de la femme envoyée par Yoav auprès de David et du prophète Amos (2 S 14:2 ; Am 1:1).|
+H1026|Beit-ha-Arava / Beth-Araba|L|-|Localité sur la limite de Juda, citée également dans la liste des villes de Benjamin (Jos 15:6 ; 18:22).|
+H1031|Beit-Hogla / Beth-Hogla|L|-|Localité citée sur la frontière proche du Jourdain et dans le territoire de Benjamin (Jos 15:6 ; 18:21).|
+H1043|Beit-Anat / Beth-Anath|L|-|Ville de Neftali dont les habitants cananéens ne sont pas chassés (Jos 19:38 ; Jg 1:33).|
+H1171|Baal-Gad|L|-|Lieu de la vallée du Liban au pied de l’Hermon, cité comme limite des conquêtes de Josué (Jos 11:17).|
+H137|Adoni-Vézeq / Adoni-Bézek|P|-|Chef cananéen vaincu à Bézeq au début du livre des Juges (Jg 1:5–7).|
+H1405|Guibbeton / Gibbethon|L|-|Ville de Dan tenue par les Philistins et assiégée par le royaume d’Israël (Jos 19:44 ; 1 R 15:27).|
+H1551|Galilée / Galil|L|-|Région septentrionale où se trouve Qédech, l’une des villes de refuge (Jos 20:7).|
+H1555|Goliath / Golyat|P|-|Combattant philistin de Gat que David affronte avec une fronde (1 S 17:4, 48–50).|
+H172|Oholiva / Oholibah|NP|-|Nom symbolique de Jérusalem dans l’allégorie des deux sœurs d’Ézéchiel (Éz 23:4).|
+H1734|Dodo|P|-|Nom porté notamment par le grand-père du juge Tola et par le père d’un guerrier de David (Jg 10:1 ; 2 S 23:9).|

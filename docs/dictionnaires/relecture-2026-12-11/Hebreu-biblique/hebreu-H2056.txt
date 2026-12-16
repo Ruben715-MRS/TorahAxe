@@ -1,0 +1,100 @@
+H2056|enfant / descendant|m||La stérilité de Sarah est exprimée par l’absence d’enfant (Gn 11:30).|
+H2064|il a accordé un don|||Léa présente la naissance de Zabulon comme un don que Dieu lui a accordé (Gn 30:20).|
+H2065|don accordé|m|זבד|Dans les paroles de Léa, « un bon don » répond au verbe de la même famille (Gn 30:20).|
+H2082|il a habité avec / il a honoré|||Léa espère que Jacob habitera avec elle ou l’honorera après la naissance de Zabulon (Gn 30:20).|?
+H2085|peau du raisin|m||Les parties du raisin sont énumérées dans les interdits du nazir (Nb 6:4). L’identification précise du terme est débattue.|?
+H2169|gazelle|m||Animal autorisé dans la liste de Dt 14:5. L’identification précise est discutée.|?
+H2173|meilleurs produits du pays|f||Jacob envoie à Joseph un présent composé de produits choisis du pays (Gn 43:11).|
+H2187|il a bondi|||Dan est comparé à un jeune lion qui bondit du Bachan (Dt 33:22).|
+H2188|sueur|f||Adam mangera son pain à la sueur de son front (Gn 3:19).|
+H2207|vieil âge / vieillesse|m|זקן|Les yeux de Jacob sont affaiblis par l’âge (Gn 48:10).|
+H2214|dégoût / répugnance|m||La viande tant réclamée finira par inspirer du dégoût (Nb 11:20).|
+H2245|il a chéri / il a aimé tendrement|||Le mot désigne l’amour porté aux peuples dans la bénédiction de Moïse (Dt 33:3).|
+H240|pelle / outil à creuser|m||Outil que la Torah prescrit d’emporter pour recouvrir les déjections hors du camp (Dt 23:14).|
+H2422|vigoureux / plein de vie|adj|חיה|Les sages-femmes décrivent les femmes hébreues comme vigoureuses (Ex 1:19).|
+H2447|sombre et brillant / rougi|adj||La bénédiction de Juda associe ses yeux au vin (Gn 49:12). Leur teinte est interprétée diversement.|?
+H2464|galbanum|f||Gomme aromatique comprise dans le mélange de l’encens du Sanctuaire (Ex 30:34).|
+H2467|belette / petit mammifère terrestre|m||Animal de la liste de Lv 11:29 ; l’espèce exacte n’est pas certaine.|?
+H2476|défaite / faiblesse|f|חלש|Moïse distingue le bruit entendu du cri d’une troupe vaincue (Ex 32:18).|
+H2546|lézard rampant / scinque|m||Animal cité en Lv 11:30. L’identification précise varie selon les traductions.|?
+H2561|vin fermenté|m||Le Cantique de Moïse appelle le vin « sang du raisin » (Dt 32:14).|
+H2567|il a prélevé un cinquième|||Joseph conseille de prélever un cinquième de la production pendant les années d’abondance (Gn 41:34).|
+H2569|cinquième prélevé / impôt du cinquième|m|חמש|La part destinée à Pharaon est fixée à un cinquième (Gn 47:26).|
+H2593|homme entraîné / homme de confiance|m|חנך|Abram mobilise ses hommes entraînés pour délivrer Loth (Gn 14:14).|
+H2628|il a dévoré / il a consommé entièrement|||En Dt 28:38, la sauterelle dévore la récolte.|
+H2636|granule / écaille fine|m||Le mot décrit l’aspect ténu de la manne (Ex 16:14). La nuance exacte est discutée.|?
+H2653|il a abrité / il a couvert pour protéger|||Benjamin est abrité tout le jour dans la bénédiction de Moïse (Dt 33:12).|
+H2666|il a affranchi / il a rendu libre|||Le verbe apparaît à propos d’une servante qui n’a pas été affranchie (Lv 19:20).|
+H2668|affranchissement / statut de personne libre|f|חפש|Exprime la liberté qui n’a pas été accordée à la servante dans le cas décrit en Lv 19:20.|
+H2699|Hatsérim|L|-|Nom associé à l’habitat des Avim, jusqu’à Gaza (Dt 2:23). On comprend aussi le terme comme « villages » dans ce passage.|?
+H2728|sauterelle de type hargol|m||Une des espèces d’insectes sauteurs énumérées en Lv 11:22. L’espèce exacte n’est pas certaine.|?
+H2746|chaleur fébrile|m||Un des maux énumérés dans les avertissements de l’alliance (Dt 28:22).|
+H2751|pain blanc / pâtisserie de farine fine|m||Le panetier de Pharaon voit des corbeilles de cette préparation dans son rêve (Gn 40:16). Le détail est discuté.|?
+H2785|pépin de raisin|m||Dans les lois du nazir, l’interdiction couvre jusqu’aux parties les plus modestes du raisin (Nb 6:4).|?
+H2801|il a gravé / il a incisé|||L’écriture est gravée sur les Tables (Ex 32:16).|
+H2826|il a faibli / il a perdu des forces|||Le participe décrit les personnes affaiblies restées à l’arrière du camp (Dt 25:18).|
+H2847|terreur / effroi|f|חתת|La terreur empêche les villes voisines de poursuivre les fils de Jacob (Gn 35:5).|
+H2858|sceau personnel / cachet|f|חתם|Tamar fait présenter le sceau, le cordon et le bâton de Juda (Gn 38:25).|
+H2909|il a tiré à l’arc|||Agar s’écarte à une distance d’environ un tir d’arc (Gn 21:16).|
+H2943|il a chargé une bête de somme|||Pharaon demande aux frères de Joseph de charger leurs bêtes pour le retour en Canaan (Gn 45:17).|
+H2965|fraîchement arraché|adj|טרף|La colombe revient avec une feuille d’olivier fraîchement arrachée (Gn 8:11).|
+H2990|porteur d’une verrue / porteur d’une excroissance|||Défaut d’un animal qui ne peut être offert en sacrifice (Lv 22:22). Le terme est interprété diversement.|?
+H3214|hurlement / cri prolongé|m|ילל|Le désert est évoqué comme un lieu de hurlements (Dt 32:10).|
+H3222|source chaude / eau thermale|m||Ce qu’Ana découvre au désert en Gn 36:24 est interprété de différentes façons.|?
+H3251|il a versé une huile / il a oint|||L’huile d’onction du Sanctuaire ne doit pas être versée sur un corps à usage ordinaire (Ex 30:32).|
+H340|il s’est montré hostile / il a traité en ennemi|||L’Éternel promet de se montrer hostile aux ennemis d’Israël (Ex 23:22).|
+H3517|difficulté de mouvement / lourdeur|f|כבד|Les chars égyptiens avancent avec difficulté dans la mer (Ex 14:25).|
+H3600|foyer de cuisson / réchaud|m||Appareil de cuisson cité avec le four dans les lois de pureté (Lv 11:35).|
+H3616|languissant / qui dépérit d’attente|adj|כלה|Les yeux languissent à force d’attendre le retour des enfants (Dt 28:32).|
+H3647|il a mis en réserve / il a gardé caché|||Le Cantique de Moïse évoque ce qui est conservé et scellé dans les trésors divins (Dt 32:34).|
+H3676|trône|m||Forme abrégée dans l’expression « trône de Yah », à la fin du récit d’Amalek (Ex 17:16).|?
+H3699|il a compté / il a estimé une part|||Le nombre de convives et ce que chacun peut manger déterminent le partage de l’agneau pascal (Ex 12:4).|
+H3776|jeune brebis / agnelle|f||L’agnelle est citée parmi les animaux pouvant servir d’offrande expiatoire (Lv 5:6).|
+H3780|il s’est épaissi / il s’est couvert de graisse|||Yechouroun s’engraisse et se rebelle dans le Cantique de Moïse (Dt 32:15).|
+H3793|inscription sur la peau|f|כתב|Dans l’expression de Lv 19:28, le terme désigne une inscription indélébile sur la peau.|
+H3827|flamme vive|f||L’ange apparaît à Moïse dans une flamme au milieu du buisson (Ex 3:2).|
+H3840|éclat clair / blancheur|f|לבן|Le terme décrit l’éclat de ce qui ressemble, sous les pieds, à un pavement de saphir (Ex 24:10).|
+H3869|amandier / arbre à noix|m||Jacob utilise les branches de cet arbre dans le récit des troupeaux (Gn 30:37). Son identification est discutée.|?
+H3893|vigueur préservée / fraîcheur|m||Même à cent vingt ans, Moïse conserve sa vigueur (Dt 34:7).|
+H3911|lézard de type letaah|f||Un des animaux de la liste de Lv 11:30 ; l’espèce précise n’est pas certaine.|?
+H3938|il a fait avaler / il a donné à engloutir|||Ésaü, épuisé, demande à Jacob de lui faire avaler du plat rouge (Gn 25:30).|
+H3989|préparation cuite au four|m|אפה|Expression employée pour l’offrande de farine cuite au four (Lv 2:4).|
+H4016|parties génitales masculines|pl||Le mot, au pluriel, apparaît dans le cas d’une altercation (Dt 25:11).|
+H4020|bordure / ornement de bord|f||Les chaînes d’or sont faites comme des cordons travaillés autour du pectoral (Ex 28:14). Le détail du terme est discuté.|?
+H4045|réprimande / blâme|f|גער|La réprimande figure parmi les malheurs décrits en Dt 28:20.|
+H4085|mortier de broyage|f|דוך|On moud ou on pile la manne dans un mortier (Nb 11:8).|
+H4096|emplacement d’un pas / place où poser le pied|m|דרך|Israël ne reçoit pas même de quoi poser un pied sur le territoire d’Ésaü (Dt 2:5).|
+H4139|circoncision|f|מול|Le mot apparaît dans la formule de Tsippora liée à la circoncision (Ex 4:26).|
+H4169|foyer de l’autel / brasier|f||L’holocauste reste sur le foyer de l’autel toute la nuit (Lv 6:2).|
+H4198|épuisé / consumé|adj||Qualifie ceux que la faim consume dans le Cantique de Moïse (Dt 32:24).|
+H4286|partie mise à nu par écorçage|m|חשף|Jacob fait apparaître le bois blanc en écorçant ses branches (Gn 30:37).|
+H4299|fil préparé / produit du filage|m|טוה|Des femmes apportent ce qu’elles ont filé pour le Sanctuaire (Ex 35:25).|
+H4380|arme / instrument de violence|f||Terme rare de la bénédiction de Jacob au sujet de Siméon et Lévi (Gn 49:5). Son sens exact est discuté.|?
+H4425|épi à égrener|f|מלל|Dans le champ d’autrui, on peut prendre des épis à la main mais non y porter la faucille (Dt 23:26).|
+H4466|vente / mise en vente|f|מכר|Le texte refuse que les Israélites soient vendus comme esclaves (Lv 25:42).|
+H4515|verrou / barre de fermeture|m|נעל|La bénédiction d’Acher associe ses verrous au fer et au bronze (Dt 33:25).|
+H4530|mesure d’un don volontaire / part offerte|f||À Chavouot, le don est fait selon la bénédiction reçue (Dt 16:10). Le mot exact est discuté.|?
+H4544|indigence / dénuement|f||En terre d’Israël, on mangera du pain sans dénuement (Dt 8:9).|
+H4624|parapet / garde-corps|m||La Torah prescrit un parapet sur un toit pour éviter les chutes (Dt 22:8).|
+H4729|foyer à encens / lieu où brûle l’encens|m|קטר|Employé à propos de l’autel destiné à l’encens dans le Sanctuaire (Ex 30:1).|
+H4760|jabot d’un oiseau|f||Le jabot de l’oiseau offert est retiré et jeté près de l’autel (Lv 1:16).|
+H4786|amertume / source de chagrin|f|מרר|Les mariages d’Ésaü causent de l’amertume à Isaac et Rébecca (Gn 26:35).|
+H4790|atteint d’une lésion par écrasement|adj||Figure dans la liste des défauts qui empêchent le service sacerdotal (Lv 21:20).|
+H4815|amer et venimeux / vénéneux|adj|מרר|Dans le Cantique de Moïse, le mot évoque le venin des bêtes rampantes (Dt 32:24).|?
+H4816|défaillance du courage / frayeur|m|רכך|La frayeur rend le bruit d’une feuille insupportable (Lv 26:36).|
+H4870|méprise / erreur involontaire|m|שגה|Jacob envisage que l’argent retrouvé dans les sacs s’y trouve par erreur (Gn 43:12).|
+H4874|créance / somme due|m|נשה|La remise des dettes interdit au créancier de réclamer sa créance à son prochain (Dt 15:2).|
+H4934|passage encaissé / chemin étroit|m||L’ange se place entre deux murets dans le chemin des vignes (Nb 22:24).|
+H4943|gestion de la maison / possession|m||Mot rare appliqué à la maison d’Abram dans sa plainte au sujet de son héritier (Gn 15:2).|?
+H4952|liquide de macération / infusion de raisin|f|שרה|Le nazir s’abstient de toute boisson obtenue en faisant macérer du raisin (Nb 6:3).|
+H4995|cru / insuffisamment cuit|adj||L’agneau pascal ne doit pas être mangé cru ou insuffisamment cuit (Ex 12:9). À distinguer de la particule « na », je t’en prie.|
+H5134|il a nourri au sein / il a allaité|||La fille de Pharaon confie le nourrisson à une femme pour qu’elle l’allaite (Ex 2:9).|
+H5231|ruse trompeuse / manœuvre|m||En Nb 25:18, les ruses se rapportent aux événements de Péor et de Kozbi.|
+H5319|lutte / rivalité|m|פתל|Rachel parle de sa lutte avec sa sœur à la naissance de Nephtali (Gn 30:8).|
+H5535|il a gardé le silence et écouté|||Moïse et les prêtres demandent à Israël le silence attentif (Dt 27:9).|
+H5551|échelle / escalier|m||Jacob voit en rêve des anges monter et descendre entre terre et ciel (Gn 28:12).|
+H5556|sauterelle de type solam|m||Un des insectes sauteurs de la liste de Lv 11:22. L’espèce exacte est discutée.|?
+H5629|excédent de tissu / pan qui dépasse|m|סרח|Les pans excédentaires des tentures retombent à l’arrière du Sanctuaire (Ex 26:12).|
+H5772|devoir conjugal / relations conjugales|f||Droit mentionné avec la nourriture et le vêtement dans la loi d’Ex 21:10.|
+H604|gecko / lézard de type anaqa|f||Animal de la liste de Lv 11:30. L’espèce exacte reste discutée.|?
+H6096|colonne vertébrale / épine dorsale|||Sert de repère pour prélever la queue grasse de l’animal offert (Lv 3:9).|

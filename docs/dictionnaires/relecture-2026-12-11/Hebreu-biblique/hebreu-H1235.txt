@@ -1,0 +1,100 @@
+H1235|demi-sicle|m|בקע|Poids d’un demi-sicle : celui de l’anneau donné à Rébecca (Gn 24:22).|
+H1311|bouilli|adj|בשל|Le sacrifice pascal ne devait pas être mangé bouilli (Ex 12:9).|
+H1334|il a partagé en deux / il a fendu|||Abraham partage les animaux en deux lors de l’alliance (Gn 15:10).|
+H1376|maître / seigneur|m|גבר|Dans la bénédiction, Jacob est établi maître de ses frères (Gn 27:29).|
+H1383|chaînette torsadée|f||Chaînettes d’or destinées au pectoral du grand prêtre (Ex 28:22).|
+H1407|graine de coriandre|m||La manne est comparée à une graine de coriandre (Ex 16:31 ; Nb 11:7).|
+H1409|bonne fortune / chance|m|-|À la naissance de Gad, les mots de Léa associent son nom à la fortune (Gn 30:11).|
+H1469|oisillon / petit d’un oiseau|m||Dans l’alliance avec Abraham, les oiseaux ne sont pas partagés (Gn 15:9–10).|
+H1591|objet volé / larcin|f|גנב|Ex 22:3 parle du bétail volé retrouvé vivant chez le voleur.|
+H1643|grain concassé|m||L’offrande des prémices comprend du grain grillé et concassé (Lv 2:14).|
+H1744|huppe|f|-|Oiseau cité parmi les espèces interdites à la consommation (Lv 11:19 ; Dt 14:18). L’identification précise n’est pas unanime.|?
+H1976|celui-là / cet homme-là|pron|-|Rébecca demande au serviteur qui est l’homme qui vient à leur rencontre (Gn 24:65).|
+H2118|il s’est déplacé / il s’est détaché|||Le pectoral ne doit pas se détacher de l’éphod (Ex 28:28 ; 39:21).|
+H2500|en échange de / en contrepartie de|prep|חלף|La dîme est donnée aux Lévites en contrepartie de leur service (Nb 18:21).|
+H2770|faucille|||On compte les sept semaines à partir du premier coup de faucille dans les moissons (Dt 16:9).|
+H2901|il a filé|||Des femmes filent les matières textiles du Sanctuaire (Ex 35:25–26).|
+H2993|beau-frère au sens du lévirat|m||Frère du mari défunt, concerné par le yiboum quand le défunt n’a pas de descendance (Dt 25:5).|
+H306|améthyste|f|-|Pierre du pectoral du grand prêtre, généralement rendue par « améthyste » (Ex 28:19).|?
+H3217|dartre / affection cutanée|f||Affection de la peau citée parmi les défauts empêchant le service d’un prêtre (Lv 21:20). Sa nature précise est incertaine.|?
+H3424|possession / patrimoine reçu|f|ירש|Seïr devient la possession d’Ésaü dans la prophétie de Balaam (Nb 24:18).|
+H3455|il a placé / il a posé|||Le verbe apparaît à la forme passive quand le repas est servi au serviteur d’Abraham (Gn 24:33).|
+H3555|brûlure|f|כוה|« Brûlure pour brûlure » dans les lois sur les dommages corporels (Ex 21:25).|
+H3558|parure d’or / bijou d’or|m||Parure donnée pour le Sanctuaire (Ex 35:22) ; sa forme exacte est discutée.|?
+H3681|couverture protectrice|m|כסה|Une couverture protège l’Arche lors du transport du Sanctuaire (Nb 4:6).|
+H3749|rebord de l’autel|m||La grille de bronze de l’autel se place sous ce rebord (Ex 27:5). La forme du rebord est discutée.|?
+H3858|flamboiement / flamme|m|להט|En Gn 3:24, la flamme de l’épée tournoyante garde le chemin de l’arbre de vie ; au pluriel, le mot désigne aussi les sortilèges (Ex 7:11).|
+H3910|résine de ladanum|||Résine aromatique transportée vers l’Égypte et envoyée plus tard en présent (Gn 37:25 ; 43:11). L’identification reste discutée.|?
+H3951|glanure / épis tombés à la moisson|m|לקט|Les épis tombés pendant la moisson doivent rester pour le pauvre et l’étranger (Lv 19:9–10).|
+H3958|pierre léchem / pierre du pectoral|||Première pierre du troisième rang du pectoral (Ex 28:19). Son identification minérale est incertaine.|?
+H4008|parole prononcée à la légère / engagement des lèvres|m|בטא|La formule « engagement de ses lèvres » appartient aux lois des vœux (Nb 30:7, 9).|
+H4029|Migdal-Éder / tour du troupeau|L|-|Jacob plante sa tente au-delà de Migdal-Éder après la mort de Rachel (Gn 35:21).|
+H4064|maladie / affection|m|דוה|Désigne notamment les maladies d’Égypte dont Israël doit être préservé (Dt 7:15).|
+H4117|il a versé le prix nuptial|||Verbe de la même famille que « mohar », la compensation nuptiale mentionnée en Ex 22:15–16.|
+H4275|moitié|f|חצה|Désigne la moitié du butin revenant aux combattants (Nb 31:36, 43).|
+H4373|nombre prévu / effectif|f|מכס|Le nombre de convives sert à répartir l’agneau pascal (Ex 12:4).|
+H4454|il a pratiqué la méliqa|||Geste rituel accompli par le prêtre à la nuque d’un oiseau offert en sacrifice (Lv 1:15 ; 5:8).|
+H4489|fois / reprise||מנה|Jacob reproche à Laban d’avoir changé dix fois son salaire (Gn 31:7, 41).|
+H4560|il a fourni / il a livré|||En Nb 31:5, le verbe est au passif : les hommes sont fournis par les tribus pour la campagne.|?
+H4742|angle / coin|m|קצע|Le mot désigne les angles du fond du Sanctuaire (Ex 26:23 ; 36:28).|
+H4802|récipient profond de cuisson|||Ustensile pour préparer une offrande de farine (Lv 2:7). La Michna le distingue de la poêle plate (Mena’hot 5:8).|
+H4836|poinçon / alêne|m|רצע|Le poinçon sert à percer l’oreille du serviteur qui choisit de rester auprès de son maître (Ex 21:6).|
+H5056|qui a l’habitude d’encorner|adj|נגח|La Torah distingue le bœuf déjà connu pour encorner du bœuf qui le fait pour la première fois (Ex 21:28–29).|
+H5173|divination / présage|m|נחש|Balaam affirme qu’il n’y a pas de divination contre Jacob (Nb 23:23).|
+H5219|gomme aromatique / résine odorante|f||Une des marchandises de la caravane qui descend en Égypte (Gn 37:25). Son identification exacte est incertaine.|?
+H5384|de la hanche|||Se lit dans « guid hanaché », le tendon interdit à la consommation dans le récit de Jacob (Gn 32:33). Le sens isolé du mot est discuté.|?
+H5497|vêtement / habit|m||Dans la bénédiction de Juda, le vêtement est lavé dans le sang du raisin (Gn 49:11).|
+H5597|éruption cutanée / dartre|f|ספח|Un des signes cutanés examinés par le prêtre dans les lois de la tsaraat (Lv 13:2).|?
+H5822|balbuzard / aigle de mer|f||Rapace des listes d’oiseaux interdits (Lv 11:13 ; Dt 14:12). L’espèce exacte n’est pas certaine.|?
+H601|héron|f||Oiseau que la Torah cite avec les espèces de son genre (Lv 11:19 ; Dt 14:18). L’identification est discutée.|?
+H614|rentrée des récoltes|m|אסף|La fête de la rentrée des récoltes est un nom biblique de Souccot (Ex 23:16 ; 34:22).|
+H6201|il a ruisselé / il a dégoutté|||Dans le cantique de Moïse, son enseignement ruisselle comme la pluie (Dt 32:2).|
+H6368|suie / poussière de fournaise|||La suie jetée en l’air précède la plaie des pustules (Ex 9:8–10).|
+H640|il a ajusté l’éphod|||S’emploie pour revêtir le grand prêtre de l’éphod et l’attacher avec sa ceinture (Ex 29:5 ; Lv 8:7).|
+H6478|il a écorcé / il a pelé|||Jacob écorce des branches par bandes pour faire apparaître le bois blanc (Gn 30:37–38).|
+H6493|voyant / clairvoyant|adj|פקח|L’Éternel oppose le voyant à l’aveugle quand il répond à Moïse (Ex 4:11).|
+H6538|gypaète / rapace|m||Rapace des listes d’oiseaux interdits (Lv 11:13 ; Dt 14:12), souvent identifié au gypaète.|?
+H6638|il a enflé / il s’est gonflé|||Dans la loi de la sota, le verbe décrit le gonflement du ventre (Nb 5:22, 27).|
+H6660|préméditation / intention délibérée|f||La présence ou l’absence d’intention distingue deux cas d’homicide (Nb 35:20, 22).|
+H6783|à perpétuité / définitivement|adv|צמת|Avec la préposition « le- » : une terre ne se vend pas définitivement, à la différence de certains biens (Lv 25:23, 30).|
+H6920|fièvre brûlante|f|קדח|La fièvre figure parmi les maladies mentionnées dans les avertissements de l’alliance (Lv 26:16 ; Dt 28:22).|
+H7360|vautour percnoptère|m||Oiseau des listes interdites (Lv 11:18 ; Dt 14:17). Son identification précise est discutée.|?
+H7405|il a fixé en liant / il a attaché|||Le pectoral est attaché aux anneaux de l’éphod par un cordon bleu (Ex 28:28).|
+H7545|mélange parfumé / composition aromatique|m|רקח|L’huile d’onction est préparée comme une composition de parfumeur (Ex 30:25).|
+H76|pustule / cloque|f||Les pustules apparaissent sur les personnes et les animaux lors d’une plaie d’Égypte (Ex 9:9–10).|
+H7618|agate|||Deuxième pierre du troisième rang du pectoral (Ex 28:19). L’identification minérale est incertaine.|?
+H7660|il a serti / il a tissé en motifs|||Pour rendre les deux emplois : pierres serties dans l’or (Ex 28:20) et tunique tissée en motifs (Ex 28:39).|
+H768|lièvre||-|Le lièvre est nommé parmi les animaux interdits à la consommation (Lv 11:6 ; Dt 14:7).|
+H7828|mouette / oiseau marin|m||Oiseau des listes de Lv 11:16 et Dt 14:15 ; son identification varie selon les traductions.|?
+H7829|consomption / maladie qui fait dépérir|f||L’une des maladies des avertissements de l’alliance ; le texte ne donne pas de diagnostic moderne (Lv 26:16).|
+H7874|il a enduit de chaux|||Les grandes pierres dressées après la traversée du Jourdain doivent être enduites de chaux (Dt 27:2, 4).|
+H79|il a lutté corps à corps|||Jacob lutte jusqu’à l’aube avec un homme au gué du Yabboq (Gn 32:25–26).|
+H7947|il a muni de tenons / il a disposé des tenons|||Les planches du Sanctuaire comportent deux tenons disposés l’un en face de l’autre (Ex 26:17 ; 36:22).|
+H7994|cormoran / oiseau plongeur|m||Oiseau interdit en Lv 11:17 et Dt 14:17. Le nom est traditionnellement rapproché d’un oiseau qui plonge pour pêcher.|?
+H8|ruine / disparition||אבד|Dans la prophétie de Balaam, la formule annonce la disparition d’Amalek (Nb 24:20).|
+H8107|veille / nuit de vigilance||שמר|La nuit de la sortie d’Égypte est appelée une nuit de veille pour l’Éternel (Ex 12:42).|
+H8162|chaatnez / mélange de laine et de lin|m|-|Dt 22:11 précise le mélange de laine et de lin interdit dans un vêtement (voir aussi Lv 19:19).|
+H8166|chèvre / femelle du bouc|f||Une chèvre sans défaut peut être apportée comme offrande expiatoire (Lv 4:28).|
+H8211|lieu de dépôt des cendres|m|שפך|Le taureau est brûlé hors du camp, là où l’on déverse les cendres (Lv 4:12).|
+H8268|abreuvoir||שקה|Rébecca verse l’eau de sa cruche dans l’abreuvoir pour les chameaux (Gn 24:20).|
+H8296|incision / entaille||שרט|La Torah interdit de se faire une incision pour un mort (Lv 19:28).|
+H8365|il a ouvert les yeux / il a eu le regard dévoilé|||Épithète du regard de Balaam (Nb 24:3, 15). Le terme a reçu des interprétations divergentes.|?
+H8376|il a tracé la limite / il a jalonné|||S’emploie pour le tracé de la frontière septentrionale du pays (Nb 34:7–8).|
+H8397|accouplement prohibé / confusion|m||Le mot qualifie les actes interdits décrits en Lv 18:23 et 20:12. Son sens précis est discuté.|?
+H8464|oiseau de proie nocturne|m||Oiseau nommé dans les listes de Lv 11:16 et Dt 14:15. L’espèce exacte est incertaine.|?
+H8473|cuirasse / vêtement à ouverture renforcée|||L’encolure de la robe du grand prêtre est bordée comme l’ouverture d’une cuirasse (Ex 28:32).|?
+H916|bdellium / résine de bdellium|m||Produit précieux du pays de Havila (Gn 2:12) auquel la manne est comparée (Nb 11:7). Son identification reste discutée.|?
+H106|poing|m||Le poing est distingué de la pierre dans les lois sur les coups et blessures (Ex 21:18).|
+H108|brume / vapeur montante|m||En Gn 2:6, quelque chose s’élève de la terre et arrose le sol ; les traductions divergent sur sa nature.|?
+H1163|il a rué / il a donné des coups de pied|||Dans le cantique de Moïse, Yechouroun s’engraisse puis se rebelle en ruant (Dt 32:15).|
+H1216|il s’est boursouflé / il a enflé|||Les pieds d’Israël n’ont pas enflé pendant les quarante ans au désert (Dt 8:4).|
+H1434|cordon torsadé / frange|m|גדל|Dt 22:12 prescrit des cordons aux quatre coins du vêtement.|
+H1468|il a emporté / il a fait passer|||Le vent venu de l’Éternel apporte les cailles depuis la mer (Nb 11:31). Le sens du verbe rare est discuté.|?
+H1506|morceau découpé / portion|m|גזר|Une torche passe entre les morceaux lors de l’alliance avec Abraham (Gn 15:17).|
+H1572|il a bu / il a avalé|||Le serviteur d’Abraham demande à boire un peu d’eau de la cruche de Rébecca (Gn 24:17).|
+H1772|milan / rapace|||Oiseau de la liste de Dt 14:13. Son identification précise varie selon les traductions.|?
+H1805|seau / récipient à puiser|m|דלה|Dans la bénédiction de Balaam, l’eau coule des seaux d’Israël (Nb 24:7).|
+H1863|chardon / plante épineuse|m||La terre produit des épines et des chardons après la faute d’Adam (Gn 3:18).|
+H1876|il a germé / il a fait pousser|||Au récit de la Création, l’Éternel ordonne à la terre de faire pousser la végétation (Gn 1:11).|
+H1887|voici / tiens|interj|-|Joseph introduit la remise de semence aux Égyptiens par ce mot (Gn 47:23).|
+H1974|action de grâce / célébration de louange|m|הלל|Les fruits de la quatrième année sont consacrés à la louange de l’Éternel (Lv 19:24).|

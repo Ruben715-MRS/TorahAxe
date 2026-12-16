@@ -1,0 +1,100 @@
+H7237|Rabba|L|-|Ville des Ammonites citée en Dt 3:11 ; d’autres lieux portent ce nom.|
+H1647|Guerchom|P|-|Fils de Moïse né en Madian (Ex 2:22) ; à distinguer de Guerchon, fils de Lévi.|
+H461|Éliézer|P|-|Nom notamment associé à l’intendant d’Abram (Gn 15:2) et à un fils de Moïse (Ex 18:4).|
+H2768|Hermon|L|-|Montagne qui sert de repère à la limite du territoire conquis à l’est du Jourdain (Dt 3:8–9).|
+H211|Ophir|PL|-|Nom d’un fils de Yoqtan (Gn 10:29) et d’une contrée connue pour son or (1 R 9:28).|
+H4266|Mahanaïm|L|-|Jacob donne ce nom au lieu où des anges le rencontrent (Gn 32:3).|
+H4317|Mikhaël / Michel|P|-|Nom de plusieurs Israélites (Nb 13:13) et du prince céleste mentionné dans Daniel (Dn 10:13).|
+H8553|Timna (localité)|L|-|Juda monte à Timna pour la tonte des moutons (Gn 38:12). À distinguer du nom de personne H8555.|
+H1908|Hadad|P|-|Nom de rois d’Édom et de souverains voisins. En Gn 36:35, il s’agit d’un roi d’Édom.|
+H4249|Mahli|P|-|Nom de Lévites ; l’un est fils de Merari (Ex 6:19).|
+H2147|Zikhri|P|-|Nom de plusieurs Israélites, dont un fils de Yitshar (Ex 6:21).|
+H6252|Achtarot|L|-|Ville du Bachan liée à Og (Dt 1:4). Le même nom apparaît dans des références au culte d’Astarté.|
+H6938|Qédar|PL|-|Fils d’Ismaël en Gn 25:13 ; le nom désigne aussi le groupe qui lui est associé.|
+H1719|Dedân|PL|-|Nom de plusieurs ancêtres et d’un peuple marchand cité par les prophètes (Gn 10:7 ; Éz 27:15).|
+H7073|Qenaz|P|-|Nom de plusieurs personnages, notamment un fils d’Éliphaz (Gn 36:11).|
+H8487|Témân|PL|-|Fils d’Éliphaz en Gn 36:11 ; nom également associé à une région d’Édom.|
+H2268|Héber|P|-|Nom de plusieurs personnages, dont un fils de Beria (Gn 46:17). À distinguer d’Éber (H5677).|
+H3120|Yavân / les Ioniens|PL|-|Fils de Japhet (Gn 10:2) ; le nom désigne aussi les Ioniens ou les Grecs selon le passage.|
+H7247|Rivla|L|-|Localité servant de repère à la frontière orientale dans Nb 34:11.|
+H3266|Yeouch|P|-|Nom de plusieurs personnes, dont un fils d’Ésaü (Gn 36:5).|
+H3794|Kittim|G|-|Le nom désigne des populations des rivages et îles méditerranéens ; il figure dans la descendance de Yavân (Gn 10:4).|
+H6439|Penouël / Peniël|L|-|Nom donné par Jacob au lieu de sa lutte (Gn 32:31–32), également porté par des personnes.|
+H1683|Débora|P|-|Nom de la nourrice de Rébecca (Gn 35:8) et de la prophétesse qui juge Israël (Jg 4:4).|
+H2139|Zakkour|P|-|Nom de plusieurs Israélites, dont le père de Chammoua, explorateur de Ruben (Nb 13:4).|
+H7340|Rehov|L|-|Localité citée dans le parcours des explorateurs (Nb 13:21). Le nom est aussi porté par des personnes.|
+H2660|Héfer|P|-|Nom porté notamment par un fils de Galaad, qui donne son nom à une famille (Nb 26:32). Sert aussi de nom de lieu.|
+H2767|Horma|L|-|Lieu jusqu’auquel les Amalécites et les Cananéens repoussent Israël (Nb 14:45).|
+H3103|Yovav|P|-|Nom de plusieurs personnages, dont un fils de Yoqtan (Gn 10:29) et un roi d’Édom (Gn 36:33).|
+H7732|Choval|P|-|Nom porté notamment par un fils de Séïr (Gn 36:20).|
+H2971|Yaïr|P|-|Yaïr, de Manassé, donne le nom de « bourgs de Yaïr » aux villages qu’il prend (Nb 32:41).|
+H3096|Yahats|L|-|Localité où Sihôn livre bataille à Israël (Nb 21:23).|
+H1617|Guéra|P|-|Nom porté par un descendant de Benjamin (Gn 46:21) et par le père d’Éhoud (Jg 3:15).|
+H3500|Yéter|P|-|Nom de plusieurs personnages ; en Ex 4:18, c’est le beau-père de Moïse qui est nommé ainsi.|
+H3645|Kémoch|D|-|Divinité associée à Moab dans le vers de Nb 21:29.|
+H4902|Méchekh|PL|-|Fils de Japhet en Gn 10:2 ; le nom désigne également un peuple.|
+H221|Ouri|P|-|Père de Betsalel, artisan désigné pour les travaux du Sanctuaire (Ex 31:2).|
+H3199|Yakhin|P|-|Nom d’un fils de Siméon (Gn 46:10) et de l’une des colonnes du Temple (1 R 7:21).|
+H3756|Karmi|P|-|Nom notamment porté par un fils de Ruben (Gn 46:9).|
+H3870|Louz|L|-|Nom ancien de la ville que Jacob appelle Béthel (Gn 28:19). À distinguer du nom d’arbre H3869.|
+H5780|Outs|PL|-|Nom d’un fils d’Aram (Gn 10:23) ; il est aussi porté par le pays où vit Job (Jb 1:1).|
+H1020|Beit-Hayechimot|L|-|Localité qui marque une extrémité du campement d’Israël dans les plaines de Moab (Nb 33:49).|
+H4187|Mouchi|P|-|Fils de Merari, de la tribu de Lévi (Ex 6:19).|
+H7156|Qiryataïm|L|-|Nom de plusieurs localités, dont celle mentionnée dans le récit des Refaïm (Gn 14:5).|
+H1224|Botsra|L|-|Ville d’Édom d’où vient Yovav, fils de Zérah (Gn 36:33).|
+H359|Élat / Éloth|L|-|Lieu proche de la mer des Joncs, mentionné dans le trajet autour de Séïr (Dt 2:8).|
+H6429|Philistie|L|-|Région des Philistins citée dans le Cantique de la mer (Ex 15:14).|
+H8202|Chafat|P|-|Nom notamment porté par l’explorateur de Siméon (Nb 13:5) et par le père d’Élisée (1 R 19:16).|
+H8422|Touval|PL|-|Fils de Japhet (Gn 10:2), et nom d’un peuple dans les écrits prophétiques.|
+H90|Agag|P|-|Nom d’un roi d’Amalek (1 S 15:8), également évoqué dans la prophétie de Balaam (Nb 24:7).|
+H1787|Dichon|P|-|Nom de personnages des généalogies de Séïr (Gn 36:21, 25). À distinguer de l’animal H1788.|
+H3672|Kinnéret|L|-|Nom donné au lac cité dans la description de la frontière orientale (Nb 34:11).|
+H4024|Migdol|L|-|Localité d’Égypte servant de repère au campement avant la traversée de la mer (Ex 14:2).|
+H4332|Mishaël|P|-|Nom porté par un fils d’Ouzziël (Ex 6:22) et par un compagnon de Daniel (Dn 1:6). Distinct de Mikhaël H4317.|
+H5907|Akhbor|P|-|Nom notamment porté par le père d’un des rois d’Édom (Gn 36:38).|
+H8048|Chamma|P|-|Nom de plusieurs personnes, dont un fils de Réouël (Gn 36:13).|
+H6316|Pout|PL|-|Nom d’un fils de Cham (Gn 10:6) et de la population associée.|
+H6814|Tsoan / Tanis|L|-|Ville d’Égypte évoquée comme repère ancien dans le récit des explorateurs (Nb 13:22).|
+H8019|Chelomit|P|-|Nom porté par plusieurs personnes ; l’une, fille de Divri, est nommée en Lv 24:11.|
+H3226|Yamin|P|-|Fils de Siméon (Gn 46:10) ; son nom est également porté par d’autres Israélites.|
+H3355|Yoqtan|P|-|Fils d’Éber et frère de Péleg (Gn 10:25).|
+H8555|Timna (personne)|P|-|Concubine d’Éliphaz et mère d’Amalek dans Gn 36:12. À distinguer de la localité H8553.|
+H1186|Baal-Méon|L|-|Localité à l’est du Jourdain, rebâtie par les fils de Ruben (Nb 32:38).|
+H1586|Gomer|PL|-|Fils de Japhet (Gn 10:2) et nom d’un peuple ; aussi nom de la femme d’Osée (Os 1:3).|
+H7643|Sibma / Sevam|L|-|Localité de Moab mentionnée dans les demandes des tribus transjordaniennes (Nb 32:3, 38).|
+H8439|Tola|P|-|Nom d’un fils d’Issakhar (Gn 46:13) et d’un juge d’Israël (Jg 10:1).|
+H8480|Tahat|L|-|Nom d’une étape du désert (Nb 33:26), également porté par des personnes.|
+H1474|Golan|L|-|Ville de refuge du territoire de Manassé, dans le Bachan (Dt 4:43).|
+H1521|Guihon|L|-|Nom d’un fleuve de l’Éden (Gn 2:13) et d’une source de Jérusalem (1 R 1:33).|
+H32|Avihayil|P|-|Nom de plusieurs personnes, dont le père du chef des familles de Merari (Nb 3:35).|
+H345|Aya|P|-|Nom notamment porté par un fils de Tsivon (Gn 36:24).|
+H5543|Salou|P|-|Père de Zimri, chef d’une famille de Siméon (Nb 25:14).|
+H5988|Ammiel|P|-|Nom notamment porté par l’explorateur de la tribu de Dan (Nb 13:12).|
+H7552|Réqem|P|-|En Nb 31:8, l’un des rois de Madian ; le nom désigne aussi une ville en Jos 18:27.|
+H8526|Talmaï|P|-|Nom d’un des descendants d’Anaq (Nb 13:22) et d’un roi de Guechour (2 S 3:3).|
+H218|Our|L|-|Our des Chaldéens est associée aux origines de la famille d’Abraham (Gn 11:28).|
+H3232|Yimna|P|-|Fils d’Acher (Gn 46:17). Son nom est aussi celui d’une famille.|
+H4244|Mahla|P|-|L’une des cinq filles de Tselofhad (Nb 26:33).|
+H5032|Nevayot|PL|-|Premier-né d’Ismaël (Gn 25:13), puis nom de la population qui lui est liée.|
+H687|Étser|P|-|Fils de Séïr dont la descendance est indiquée en Gn 36:21, 27.|
+H709|Argov|L|-|Région du Bachan, liée au royaume d’Og (Dt 3:4).|
+H1071|Békher|P|-|Nom porté dans les généalogies de Benjamin (Gn 46:21) et d’Éphraïm (Nb 26:35).|
+H3845|Livni|P|-|Fils de Guerchon, de la tribu de Lévi (Ex 6:17).|
+H500|Éléalé|L|-|Localité à l’est du Jourdain, réclamée puis rebâtie par Ruben (Nb 32:3, 37).|
+H5184|Nahat|P|-|Nom notamment porté par un fils de Réouël, petit-fils d’Ésaü (Gn 36:13).|
+H6166|Arad|L|-|Ville du Néguev dont le roi combat Israël (Nb 21:1). Le nom est aussi porté par des personnes.|
+H6698|Tsour|P|-|Père de Kozbi et chef madianite (Nb 25:15). À distinguer du nom commun « rocher ».|
+H7484|Raama|PL|-|Fils de Kouch (Gn 10:7) ; le nom est lié à des marchands cités en Éz 27:22.|
+H8110|Chimron|PL|-|Fils d’Issakhar (Gn 46:13) et nom d’une cité cananéenne (Jos 11:1).|
+H1221|Bétser|L|-|Ville de refuge de la tribu de Ruben, sur le plateau à l’est du Jourdain (Dt 4:43).|
+H1231|Bouqqi|P|-|Nom d’un représentant de Dan pour le partage du pays (Nb 34:22), aussi porté par un prêtre.|
+H3865|Loud|PL|-|Nom d’un fils de Sem (Gn 10:22) et d’un peuple mentionné dans les livres prophétiques.|
+H4311|Médeva|L|-|Localité du plateau moabite citée dans le chant de Hechbon (Nb 21:30).|
+H5279|Naama|P|-|Nom de plusieurs femmes, dont la sœur de Touval-Qaïn (Gn 4:22) ; aussi nom d’une localité.|
+H5871|Ayin (localité)|L|-|Localité citée dans la délimitation du pays (Nb 34:11). À distinguer du nom commun « œil » ou « source ».|
+H5891|Éfa|PL|-|Nom notamment porté par un fils de Madian (Gn 25:4) et d’une région évoquée avec Madian (Is 60:6).|
+H617|Assir|P|-|Un des fils de Qorah (Ex 6:24). Le nom est porté par plusieurs personnes.|
+H7851|Chittim|L|-|Étape d’Israël à l’est du Jourdain (Nb 25:1) et point de départ des explorateurs de Josué (Jos 2:1).|
+H8051|Chammoua|P|-|Fils de Zakkour, représentant de Ruben dans le récit des explorateurs (Nb 13:4).|
+H8485|Téma|PL|-|Fils d’Ismaël (Gn 25:15) et nom d’une contrée connue pour ses caravanes (Jb 6:19).|
+H1142|Bené-Yaaqan|L|-|Étape des Israélites au désert (Nb 33:31–32).|
