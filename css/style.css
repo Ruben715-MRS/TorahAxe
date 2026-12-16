@@ -20290,7 +20290,7 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .tool-tabs.lex-tier-tabs > .tool-tab { grid-column: span 1; }
 
 /* Dictionnaire araméen : les suggestions pendant la frappe masquent ce qui suit la saisie (les onglets et le bouton au-dessus restent en place, pour que la saisie ne saute pas). */
-#screen-tool-gemara.is-lex-typing .tool-field ~ :not(.lex-sugg) { display: none; }
+#screen-tool-gemara.is-lex-typing .tool-field ~ :not(.lex-sugg), #screen-tool-glossary.is-lex-typing .tool-panel > :not(.tool-field):not(.lex-sugg) { display: none; }
 
 /* === Dictionnaires : le bouton et le panneau « Affichage » (js/app/dict-display.js). Le bouton est à droite du champ de recherche, du même style que le « Aa »
    des lecteurs, avec un point quand un élément est caché. Cacher un élément = une classe `dd-hide-<clé>` sur l'écran. === */
@@ -20298,24 +20298,27 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .lex-search-row > .tool-input { flex: 1 1 auto; min-width: 0; }
 .lex-display-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
 .lex-display-btn.has-hidden::after { content: ""; position: absolute; top: 2px; right: 2px; width: 11px; height: 11px; border-radius: 50%; background: #f59e0b; border: 2px solid var(--bg-color); box-sizing: border-box; }
-#screen-tool-lexicon.reader-sheet-open, #screen-tool-gemara.reader-sheet-open { overflow: hidden; }
+#screen-tool-lexicon.reader-sheet-open, #screen-tool-gemara.reader-sheet-open, #screen-tool-glossary.reader-sheet-open { overflow: hidden; }
 .dd-hide-train .lex-train-btn, .dd-hide-train .lex-mastered { display: none; }
-.dd-hide-filters .lex-levels, .dd-hide-filters .lex-index-row, .dd-hide-filters #tool-lexicon-index, .dd-hide-filters #tool-lexicon-view { display: none; }
+.dd-hide-filters .lex-levels, .dd-hide-filters .lex-index-row, .dd-hide-filters #tool-lexicon-index, .dd-hide-filters #tool-lexicon-view, .dd-hide-filters #tool-glossary-cats, .dd-hide-filters #tool-glossary-index { display: none; }
 .dd-hide-translit .lex-tr { display: none; }
-.dd-hide-pos .lex-pos { display: none; }
+.dd-hide-pos .lex-pos, .dd-hide-pos .glo-cat { display: none; }
 .dd-hide-level .lex-level { display: none; }
 .dd-hide-note .lex-note { display: none; }
 .dd-hide-ref .lex-ref, .dd-hide-origin .lex-origin { display: none; }
-.dd-hide-root .lex-chip-root, .dd-hide-gem .lex-chip-gem, .dd-hide-heb .lex-chip-heb { display: none; }
+.dd-hide-root .lex-chip-root, .dd-hide-gem .lex-chip-gem, .dd-hide-heb .lex-chip-heb, .dd-hide-alias .glo-aliases, .dd-hide-rel .glo-rel, .dd-hide-go .glo-go { display: none; }
 /* Plus rien dans le pied de la fiche : il disparaît (sinon son espace reste). */
 .dd-hide-ref.dd-hide-root.dd-hide-gem .lex-foot, .dd-hide-origin.dd-hide-root.dd-hide-heb .lex-foot { display: none; }
 /* Les sous-titres des interrupteurs des dictionnaires tiennent parfois sur deux lignes : un peu d'air avant le filet. */
-#tool-lexicon-display .reader-switch, #tool-gemara-display .reader-switch { flex: none; padding: 9px 0; }
+#tool-lexicon-display .reader-switch, #tool-gemara-display .reader-switch, #tool-glossary-display .reader-switch { flex: none; padding: 9px 0; }
 
 /* Affichage compact (plus aucun élément de fiche affiché, js/app/dict-display.js) : une ligne par mot, le sens à gauche et le mot hébreu ou araméen à droite, comme les
    suggestions pendant la frappe. Seules les fiches de mots sont concernées (pas les abréviations ni les sages, qui ont d'autres contenus). */
 .dd-compact .lex-card-word { flex-direction: row-reverse; align-items: center; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
 .dd-compact .lex-card-word .lex-head { flex: none; flex-wrap: nowrap; }
 .dd-compact .lex-card-word .lex-he { font-size: 24px; line-height: 1.25; }
-.dd-compact .lex-card-word .lex-fr { flex: 1 1 auto; min-width: 0; font-size: 15px; }
-.dd-compact .lex-card-word .lex-foot, .dd-compact .lex-card-word .gemara-conj, .dd-compact .lex-card-word > .tool-small { display: none; }
+.dd-compact .lex-card-word .lex-fr, .dd-compact .lex-card-word .lex-bio { flex: 1 1 auto; min-width: 0; font-size: 15px; }
+.dd-compact .lex-card-word .lex-foot, .dd-compact .lex-card-word .gemara-conj, .dd-compact .lex-card-word > .tool-small, .dd-compact .lex-card-word .glo-rel, .dd-compact .lex-card-word .glo-go { display: none; }
+
+/* Glossaire : la définition tronquée sur une ligne dans les suggestions. */
+.lex-sugg-row.is-clip .lex-sugg-txt small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }

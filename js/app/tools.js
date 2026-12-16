@@ -39,11 +39,12 @@ function toolSuggestFill(box, opts) {
         box.appendChild(none);
         return;
     }
+    // `opts.clipSub` : la ligne du dessous (une définition) est tronquée sur une ligne.
     const keepFocus = e => e.preventDefault();
     opts.items.forEach(item => {
         const row = document.createElement('button');
         row.type = 'button';
-        row.className = 'lex-sugg-row';
+        row.className = 'lex-sugg-row' + (opts.clipSub ? ' is-clip' : '');
         const txt = document.createElement('span');
         txt.className = 'lex-sugg-txt';
         const main = document.createElement('strong');

@@ -13,8 +13,17 @@ let glossaryShown = GLOSSARY_PAGE;
 let glossaryCat = 'all';
 let glossaryLetter = '';
 let glossaryIndexOpen = false;
+// Les suggestions pendant la frappe (comme les dictionnaires hébreu et araméen) : tant que la saisie a le focus et n'est pas vide, quelques lignes s'affichent
+// sous elle et ce qui suit (filtres, fiches) est masqué. `glossaryPicked` : l'entrée choisie dans les suggestions (sa seule fiche est montrée).
+const GLOSSARY_SUGGEST = 6;
+let glossaryPicked = null;
+let glossaryInputBound = false;
 
 function toolGlossaryInit() {
+    glossaryBindInput();
+    readerSheetCloseAll('screen-tool-glossary');
+    dictDisplayInit('glossary');
+    glossaryPicked = null;
     toolEl('tool-glossary-input').value = '';
     glossaryCat = 'all';
     glossaryLetter = '';
@@ -38,11 +47,70 @@ function glossaryCompute() {
 function toolGlossaryUpdate() {
     // Taper dans la recherche quitte l'initiale : la saisie prend la main.
     glossaryLetter = '';
+    glossaryPicked = null;
     glossaryShown = GLOSSARY_PAGE;
+    if (glossaryTyping()) { toolGlossarySuggestRender(); return; }
+    toolGlossarySuggestHide();
+    toolGlossaryRender();
+}
+
+// --- Les suggestions pendant la frappe ---------------------------------------------------------------------------------------------------------
+
+function glossaryTyping() {
+    const input = toolEl('tool-glossary-input');
+    return document.activeElement === input && input.value.trim() !== '';
+}
+
+// Les événements de la saisie, posés une fois : le focus rouvre les suggestions, sa perte rend les fiches ; « Rechercher » (Entrée) et Échap ferment le clavier.
+function glossaryBindInput() {
+    if (glossaryInputBound) return;
+    glossaryInputBound = true;
+    const input = toolEl('tool-glossary-input');
+    input.addEventListener('focus', () => { if (glossaryTyping()) toolGlossarySuggestRender(); });
+    input.addEventListener('blur', () => {
+        if (toolEl('tool-glossary-suggest').classList.contains('hidden')) return;
+        toolGlossarySuggestHide();
+        toolGlossaryRender();
+        // L'entrée choisie : l'écran défile jusqu'au message qui précède sa fiche (laissé sous le bouton « Retour », qui flotte en haut).
+        if (glossaryPicked) {
+            const screen = toolEl('screen-tool-glossary');
+            screen.scrollTop += toolEl('tool-glossary-msg').getBoundingClientRect().top - screen.getBoundingClientRect().top - 80;
+        }
+    });
+    input.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); input.blur(); } });
+}
+
+function toolGlossarySuggestHide() {
+    toolEl('tool-glossary-suggest').classList.add('hidden');
+    toolEl('screen-tool-glossary').classList.remove('is-lex-typing');
+}
+
+// Une ligne par entrée : le nom (en gras), sa définition tronquée dessous, le mot en hébreu à droite ; puis « Voir les N mots en fiches ».
+function toolGlossarySuggestRender() {
+    const box = toolEl('tool-glossary-suggest');
+    box.classList.remove('hidden');
+    toolEl('screen-tool-glossary').classList.add('is-lex-typing');
+    const results = glossaryCompute();
+    const blur = () => toolEl('tool-glossary-input').blur();
+    toolSuggestFill(box, {
+        none: t('tools.glossary_none'),
+        clipSub: true,
+        items: results.slice(0, GLOSSARY_SUGGEST).map(entry => ({ main: entry.tr, sub: entry.fr, he: entry.he, onPick: () => { glossaryPicked = entry; blur(); } })),
+        allLabel: results.length === 1 ? t('tools.lexicon_suggest_all_one') : t('tools.lexicon_suggest_all', { n: results.length.toLocaleString('fr-FR') }),
+        onAll: () => { glossaryPicked = null; blur(); }
+    });
+}
+
+// Les filtres cachés (panneau « Affichage », js/app/dict-display.js) sont remis à zéro : un filtre qu'on ne voit plus ne doit pas continuer d'agir.
+function glossaryDisplayFiltersOff() {
+    glossaryCat = 'all';
+    glossaryLetter = '';
+    glossaryIndexOpen = false;
     toolGlossaryRender();
 }
 
 function toolGlossaryCat(id) {
+    glossaryPicked = null;
     glossaryCat = id;
     glossaryLetter = '';
     glossaryShown = GLOSSARY_PAGE;
@@ -55,6 +123,7 @@ function toolGlossaryIndexToggle() {
 }
 
 function toolGlossaryLetter(letter) {
+    glossaryPicked = null;
     glossaryLetter = letter === glossaryLetter ? '' : letter;
     glossaryIndexOpen = false;
     glossaryShown = GLOSSARY_PAGE;
@@ -71,6 +140,7 @@ function toolGlossaryMore() {
 function toolGlossaryOpenWord(id) {
     const entry = GlossaryCore.get(id);
     if (!entry) return;
+    glossaryPicked = null;
     glossaryCat = 'all';
     glossaryLetter = '';
     glossaryShown = GLOSSARY_PAGE;
@@ -89,7 +159,7 @@ function toolGlossaryGo(go) {
 }
 
 function glossaryCard(entry) {
-    const card = glossaryEl('article', 'tool-result lex-card');
+    const card = glossaryEl('article', 'tool-result lex-card lex-card-word');
     card.id = 'glo-entry-' + entry.id;
 
     const head = glossaryEl('div', 'lex-head');
@@ -146,6 +216,7 @@ function toolGlossaryRender() {
     // L'index alphabétique, replié derrière son bouton.
     const indexBtn = toolEl('tool-glossary-index-btn');
     indexBtn.setAttribute('aria-expanded', glossaryIndexOpen ? 'true' : 'false');
+    indexBtn.classList.toggle('has-letter', !!glossaryLetter);
     toolEl('tool-glossary-index-btn-label').textContent = glossaryLetter
         ? t('tools.glossary_index_btn_letter', { letter: glossaryLetter }) : t('tools.glossary_index_btn');
     const index = toolEl('tool-glossary-index');
@@ -172,6 +243,17 @@ function toolGlossaryRender() {
 
     const list = toolEl('tool-glossary-list');
     toolClear(list);
+    // Une entrée choisie dans les suggestions : sa seule fiche, et un bouton pour voir tous les résultats.
+    if (glossaryPicked && found.length > 1) {
+        msg.textContent = t('tools.lexicon_picked', { n: found.length.toLocaleString('fr-FR') });
+        list.appendChild(glossaryCard(glossaryPicked));
+        const all = glossaryEl('button', 'tool-history-chip lex-picked-all', t('tools.lexicon_picked_all', { n: found.length.toLocaleString('fr-FR') }));
+        all.type = 'button';
+        all.onclick = () => { glossaryPicked = null; toolGlossaryRender(); };
+        list.appendChild(all);
+        toolEl('tool-glossary-more').classList.add('hidden');
+        return;
+    }
     found.slice(0, glossaryShown).forEach(entry => list.appendChild(glossaryCard(entry)));
 
     const more = toolEl('tool-glossary-more');
