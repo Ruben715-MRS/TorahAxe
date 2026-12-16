@@ -18552,7 +18552,8 @@ body > #screen-tool-kotel { padding: var(--sat) 0 var(--sab); align-items: stret
 .sd-content.menora-off .sd-menora-btn { display: inline-block; }
 .sd-figure img { display: block; width: 100%; height: auto; background: #fff; border-radius: 12px; border: 1px solid var(--border-soft); }
 .sd-menora img { background: transparent; }
-:root[data-theme="dark"] .sd-menora img { content: url("../assets/images/menora-psaume.svg#clair"); }
+/* Thème sombre : le tracé est noir, on l'inverse en blanc (filter, fiable partout — l'astuce du fragment SVG « #clair » échoue sur iOS Safari). */
+:root[data-theme="dark"] .sd-menora img { filter: invert(1); }
 /* Les sons particuliers (gros kamats, chéva na, daguèch dur) : la lettre entière en gras, comme le gras du livre ci-dessus. */
 .sd-snd { font-synthesis: none; }
 .sd-content[data-bold="real"] .sd-snd { font-weight: 700; }
