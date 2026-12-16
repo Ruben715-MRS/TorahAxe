@@ -9,6 +9,8 @@ const SD_WEEKDAY_MARKS = {
         10: { fingerprint: "6db03692", marks: [[7,0]] },
         16: { fingerprint: "d36a321c", marks: [[8,0]] },
         18: { fingerprint: "9e983418", marks: [[8,0]] },
+        25: { fingerprint: "0d6ac4b5", marks: [[14,1],[20,0],[21,0],[22,0],[23,0],[24,0],[27,0],[30,0],[33,0],[36,0],[39,0],[40,0],[42,0],[45,0],[49,2],[51,0],[54,0],[56,0],[58,0],[58,1],[67,0]] },
+        26: { fingerprint: "b8291c39", marks: [[0,0],[2,1],[9,2],[38,0],[42,0]] },
     },
     "chacharit-achre": {
         1: { fingerprint: "acd7e16f", marks: [[1,2]] },
