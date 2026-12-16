@@ -1,5 +1,5 @@
 'use strict';
-// « Après Alénou » (Chaharit de semaine, rite séfarade) : versets de guérison, psaume 27, Kaddich 'Al Israël et Téhilim pour les 'Hayalim, tous facultatifs.
+// « Après Alénou » (Chaharit de semaine, rite séfarade) : versets de guérison, psaume 27, Kaddich Yé Chélama et Téhilim pour les 'Hayalim, tous facultatifs.
 // L'écran replie chaque passage d'après la consigne (<small>) qui le précède : si l'un de ces repères change dans les données, le passage ne se replie plus.
 const test = require('node:test');
 const assert = require('node:assert');
@@ -14,7 +14,7 @@ const fr = load('fr/chacharit-apres-alenou.json').t;
 const bare = h => S.stripNiqqud(S.plain(S.parse(h))).replace(/\s+/g, ' ').trim();
 
 // Les repères que lit SD_DAY_RULES (js/app/siddur.js), dans l'ordre des passages.
-const HEADS = [/^יש נוהגים לומר פסוקים אלו/, /^יש האומרים מזמור זה/, /^קדיש על ישראל/, /^מזמורים לשמירת חיילי ישראל/];
+const HEADS = [/^יש נוהגים לומר פסוקים אלו/, /^יש האומרים מזמור זה/, /^קדיש יהא שלמא/, /^מזמורים לשמירת חיילי ישראל/];
 
 test('Après Alénou : la section est dans le Chaharit de semaine, entre Alénou et les treize principes', () => {
     const group = load('index.json').groups.find(g => g.id === 'chacharit');
@@ -43,7 +43,9 @@ test('Après Alénou : le Kaddich est celui du Qavé, détecté comme Kaddich (b
     const qave = load('chacharit-qave.json').segments;
     const k = sec.segments.findIndex(h => /^(.{0,45}[ )])?יתגדל ויתקדש/.test(bare(h)));
     assert.ok(k > 0);
-    [0, 1, 2].forEach(n => assert.strictEqual(sec.segments[k + n], qave[13 + n]));
+    assert.strictEqual(sec.segments[k], qave[13]);
+    assert.strictEqual(sec.segments[k + 1], qave[15]);                                   // Yé chélama, sans « 'Al Israël ve'al rabanan »
+    assert.ok(!sec.segments.some(h => /^על ישראל ועל רבנן/.test(bare(h))));
 });
 
 test('Après Alénou : chaque segment hébreu est traduit, l\'empreinte correspond au texte', () => {
@@ -52,5 +54,5 @@ test('Après Alénou : chaque segment hébreu est traduit, l\'empreinte correspo
         assert.ok(fr[i] && fr[i][1], 'traduction du segment ' + i);
         assert.strictEqual(fr[i][0], S.fingerprint(h), 'empreinte du segment ' + i);
     });
-    assert.ok(load('fr/index.json').sections['chacharit-apres-alenou'] >= 15);
+    assert.ok(load('fr/index.json').sections['chacharit-apres-alenou'] >= 14);
 });

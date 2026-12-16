@@ -2,7 +2,7 @@
 // Les passages facultatifs, dans l'ordre où le Maguen Avot les donne :
 //   1. les versets « Vayomer im chamoa' tichma' » (Chemot 15:26, Michlé 3:18, 3:17, 18:10, 9:11) ;
 //   2. le psaume 27 (« LéDavid Adonaï ori »), dit surtout de Roch 'Hodech Eloul à Hocha'ana Raba ;
-//   3. le Kaddich « 'Al Israël » (repris tel quel du Qavé : texte et traduction), que l'on dit si l'on a dit les versets ;
+//   3. le Kaddich Yé Chélama (le Kaddich du Qavé sans le paragraphe « 'Al Israël » ; texte et traduction repris tels quels), que l'on dit si l'on a dit les versets ;
 //   4. les Téhilim pour les 'Hayalim : psaumes 130, 121 et 20, puis la prière « A'hénou kol bét Israël ».
 // L'écran (js/app/siddur.js, SD_DAY_RULES) replie chacun de ces passages sous son nom ; les consignes en tête (<small>) servent de repère et ne s'affichent pas.
 // Les versets et les psaumes viennent de data/tanakh/ (exode, proverbes, psaumes) : jamais retapés. On en retire seulement les accents, le maqaf, le paseq et les
@@ -40,7 +40,7 @@ const psalm = (n, titleWordCount) => {
 const psalmFr = n => ps.french[n - 1].join(' ').replace(/"([^"]*)"/g, '« $1 »').replace(/\s+/g, ' ').trim();
 const ref = s => ' <small>(' + s + ')</small>';
 
-const KADDICH = [13, 14, 15];            // les trois segments du Kaddich « 'Al Israël » du Qavé
+const KADDICH = [13, 15];                // Yitgadal… puis Yé chélama… du Qavé ; le segment 14 (« 'Al Israël ve'al rabanan ») n'est pas dit dans le Kaddich Yé Chélama
 const ACHENOU = 'אַחֵינוּ כָּל בֵּית יִשְׂרָאֵל, הַנְּתוּנִים בַּצָּרָה וּבַשִּׁבְיָה, הָעוֹמְדִים בֵּין בַּיָּם וּבֵין בַּיַּבָּשָׁה. הַמָּקוֹם יְרַחֵם עֲלֵיהֶם, וְיוֹצִיאֵם מִצָּרָה לִרְוָחָה, וּמֵאֲפֵלָה לְאוֹרָה, וּמִשִּׁעְבּוּד לִגְאֻלָּה, הַשְׁתָּא בַּעֲגָלָא וּבִזְמַן קָרִיב, וְאִמְרוּ אָמֵן.';
 
 // [segment, traduction française]
@@ -54,8 +54,8 @@ const rows = [
     // 2. Psaume 27
     ['<small>יש האומרים מזמור זה רק מראש חודש אלול עד הושענא רבה:</small>', 'Certains ne récitent ce psaume qu’entre Roch ’Hodech Eloul et Hocha’ana Raba :'],
     [psalm(27, 1), psalmFr(27)],
-    // 3. Kaddich 'Al Israël
-    ['<small>קדיש על ישראל, למי שאמר את הפסוקים (ואת המזמור) שלמעלה:</small>', 'Kaddich « sur Israël » : on le dit si l’on a récité les versets qui précèdent (et, selon la période, le psaume).'],
+    // 3. Kaddich Yé Chélama
+    ['<small>קדיש יהא שלמא, למי שאמר את הפסוקים (ואת המזמור) שלמעלה:</small>', 'Kaddich Yé Chélama : on le dit si l’on a récité les versets qui précèdent (et, selon la période, le psaume).'],
     ...KADDICH.map(k => [qave.segments[k], qaveFr[k][1]]),
     // 4. Téhilim pour les 'Hayalim
     ['<small>מזמורים לשמירת חיילי ישראל, הנהוג בקהילות אחר התפילה:</small>', 'Téhilim pour les ’Hayalim (les soldats d’Israël), lus chaque jour dans certaines communautés après Cha’harit :'],
