@@ -111,9 +111,9 @@
         intro: 'Les lois séfarades de Téfilat Haderekh sont codifiées dans le Choul\'han Aroukh (Ora\'h \'Haïm, chapitre 110) et précisées par le Ben Ich \'Haï (Chana Richona, Parachat Massé), le Kaf Ha\'Haïm et le Rav Ovadia Yossef (Yalkout Yossef).',
         blocks: [
             { h: '1. Obligation, distance minimale et limites urbaines', items: [
-                ['Seuil de la Parsa', 'L\'obligation de réciter Téfilat Haderekh avec le Nom divin et la Royauté (Chém ouMalkhout) s\'applique dès lors que l\'on entreprend un trajet d\'au moins une Parsa (soit quatre Mil, environ 3,84 km à 4,6 km selon les mesures séfarades) au-delà des limites de la ville.'],
+                ['Seuil de la Parsa', 'L\'obligation de réciter Téfilat Haderekh avec le Nom divin et la Royauté (Chém ouMalkhout) s\'applique dès lors que l\'on entreprend un trajet d\'au moins une Parsa (soit quatre Mil, environ 3,84 km à 4,6 km selon les mesures séfarades) au-delà des limites de la ville.'],
                 ['Sortie de ville (Ibour haïr)', 'La distance d\'une Parsa se mesure à partir de la limite halakhique de l\'agglomération, fixée à 70 coudées et deux tiers (environ 35 à 40 mètres) après les dernières habitations continues de la ville.'],
-                ['Trajets urbains', 'À l\'intérieur d\'une même ville (même dans une très grande métropole où le trajet dépasse 4 km), on ne récite jamais Téfilat Haderekh.'],
+                ['Trajets urbains', 'À l\'intérieur d\'une même ville (même dans une très grande métropole où le trajet dépasse 4 km), on ne récite jamais Téfilat Haderekh.'],
                 ['Trajets courts hors de la ville', 'Pour un trajet hors agglomération inférieur à une Parsa, on récite la prière sans Chém ouMalkhout en concluant simplement par « Baroukh choméa téfila » (sans prononcer « Ata Hachem »), sauf si la route présente un danger particulier avéré.'],
                 ['Statut des femmes', 'Selon le Rav Ovadia Yossef, les femmes sont pleinement astreintes à Téfilat Haderekh lorsqu\'elles voyagent sur la distance requise et la récitent avec Chém ouMalkhout.']
             ] },
@@ -181,7 +181,7 @@
                 head: ['Critère halakhique', 'Règle selon la tradition séfarade'],
                 rows: [
                     ['Poids d\'argent pur', 'Équivalent de cinq Sélaïm, soit 96,15 grammes d\'argent pur selon le Rav Ovadia Yossef (couramment arrondi à 100 grammes par précaution).'],
-                    ['Support du paiement', 'Pièces d\'argent pur (comme des pièces de collection en argent fin à 999 ‰) ou objet en argent massif évalué uniquement selon sa valeur marchande au poids du métal brut (sans tenir compte de la valeur artistique ou de la main-d\'œuvre). Les billets de banque et les chèques ne sont pas valides a priori.'],
+                    ['Support du paiement', 'Pièces d\'argent pur (comme des pièces de collection en argent fin à 999 ‰) ou objet en argent massif évalué uniquement selon sa valeur marchande au poids du métal brut (sans tenir compte de la valeur artistique ou de la main-d\'œuvre). Les billets de banque et les chèques ne sont pas valides a priori.'],
                     ['Propriété absolue', 'L\'argent remis au Kohén doit constituer un don définitif (Matana gémoura). Il est interdit de convenir à l\'avance avec le Kohén qu\'il restituera les pièces (Pidyon al ménat léha\'hazir). Si le Kohén décide librement, après la cérémonie, de rendre l\'argent en cadeau à l\'enfant, le rachat demeure valide, bien qu\'il soit préférable que le Kohén le conserve.']
                 ] } },
             { h: '4. Acteurs et déroulement de la cérémonie', items: [

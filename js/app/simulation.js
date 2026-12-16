@@ -259,7 +259,7 @@ function simRender(body) {
 
     if (on) {
         const steps = simEl('div', 'sim-actions sim-steps');
-        [['− 1 jour', -86400000], ['− 1 h', -3600000], ['+ 1 h', 3600000], ['+ 1 jour', 86400000]].forEach(s => {
+        [['− 1 jour', -86400000], ['− 1 h', -3600000], ['+ 1 h', 3600000], ['+ 1 jour', 86400000]].forEach(s => {
             const b = simEl('button', 'btn sim-btn sim-btn-alt', s[0]);
             b.type = 'button';
             b.onclick = () => simShift(s[1]);

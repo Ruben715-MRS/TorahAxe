@@ -1,5 +1,6 @@
 // Typographie française dans les textes affichés : une espace insécable avant « : » (U+00A0) et une fine insécable avant « ; ? ! » (U+202F),
 // jamais d'espace ordinaire (le signe resterait seul en début de ligne) ni de signe collé au mot (« Dieu! », « dit: »).
+// Pourcentages, monnaies et unités : insécable entre le nombre et le signe (« 12\u00a0% », « 5\u00a0km »).
 // Même convention que js/michnaCore.js (frenchTypography). Vaut pour ui/fr.json et les textes français des dossiers data/ (JSON).
 const test = require('node:test');
 const assert = require('node:assert');
@@ -28,6 +29,8 @@ function strings(x, out) {
 const BAD = [
     ['espace ordinaire avant « : ; ? ! »', new RegExp('[' + LAT + '\\d)»”] [:;?!](?=\\s|$|[»”)])')],
     ['« ? » ou « ! » collé au mot', new RegExp('[' + LAT + '\\d)»”][?!](?=\\s|$|[»”)])')],
+    ['espace ordinaire avant « % € » ou avant une unité', /\d (?:[%‰€£]|(?:°C|km\/h|km|cm|mm|kg|mg|ml|cl|min|Mo|Ko|Go|m²|g|h)(?![\wÀ-ÿ’'-]))/],
+    ['« % » collé au nombre', /\d%(?![\w%])/],
     ['« ; » ou « : » collé au mot', new RegExp('[' + LAT + '\\d)»”][;:](?=\\s+[' + LAT + '«“"(\\d’])')]
 ];
 

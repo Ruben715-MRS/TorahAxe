@@ -3258,7 +3258,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 - Après les toilettes : se laver les mains (le robinet suffit), s’essuyer, dire Acher yatsar.
 - Avant le pain : ablution avec récipient et bénédiction, puis Hamotsi sans interruption.
-- Pour moins qu’un kabeitsa de pain (environ 55 g) : ablution sans bénédiction.
+- Pour moins qu’un kabeitsa de pain (environ 55 g) : ablution sans bénédiction.
 - Aussi sans bénédiction : après s’être coupé les ongles ou les cheveux, en sortant d’un cimetière…
 - *Source : Choulhan Aroukh, Ora’h ’Haïm 4:18, 7, 158 et 166*
 
@@ -3303,7 +3303,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 ### La prière · niveau 1 : Les trois prières `priere-1`
 
 - Chaharit, Minha, Arvit : instituées par Avraham, Its’hak et Ya’akov, à la place des sacrifices quotidiens.
-- Chaharit jusqu’à la fin de la 4e heure ; Minha avant le coucher du soleil (a posteriori, jusqu’à environ 13 min 30 après).
+- Chaharit jusqu’à la fin de la 4e heure ; Minha avant le coucher du soleil (a posteriori, jusqu’à environ 13 min 30 après).
 - Prier avec un minyan, tourné vers Jérusalem. Une Amida manquée se compense à la suivante.
 - *Source : Berakhot 26b ; Choulhan Aroukh, Ora’h ’Haïm 89 à 108 et 233*
 
@@ -3671,7 +3671,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 - Le jeûne d’Esther : le 13 Adar, de l’aube à la sortie des étoiles ; avancé au jeudi si le 13 tombe un Chabbat.
 - Il rappelle le jeûne des Juifs le jour de la bataille. Femmes enceintes, qui allaitent ou qui viennent d’accoucher, et malades (même légers) en sont dispensés.
-- Avant Minha du jeûne, un don en souvenir du demi-sicle (environ 9 g d’argent, ou trois demi-pièces) ; le Chabbat d’avant, la lecture de Zakhor.
+- Avant Minha du jeûne, un don en souvenir du demi-sicle (environ 9 g d’argent, ou trois demi-pièces) ; le Chabbat d’avant, la lecture de Zakhor.
 - *Source : Choulhan Aroukh, Ora’h ’Haïm 685 et 686*
 
 ### Pourim · niveau 2 : La lecture de la Méguila `pourim-2`

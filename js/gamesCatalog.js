@@ -74,7 +74,7 @@
     //  book     : un récit et ses dates (range).
     // À RELIRE PAR UN RAV : les exemples ont été écrits avec l'aide de Claude (vocalisation, réponses, paracha de chaque mitsva).
     var EXAMPLES = {
-        dailygame: { kind: 'dots', n: 5, q: '5 questions · 2 min' },
+        dailygame: { kind: 'dots', n: 5, q: '5 questions · 2 min' },
         review: { kind: 'stack', he: 'מֶלֶךְ', q: 'Au bon moment' },
         letgame: { kind: 'choice', he: 'בּ', chips: ['b', 'v', 'k'], ok: 0 },
         lexgame: { kind: 'choice', he: 'מֶלֶךְ', chips: ['roi', 'pain', 'ange'], ok: 0 },
