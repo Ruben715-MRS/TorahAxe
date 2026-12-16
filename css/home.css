@@ -51,6 +51,12 @@ body > #screen-main {
     justify-content: space-between;
     gap: 12px;
 }
+/* Avec la pastille du soir : une grille (la date | les boutons ronds), la pastille sur toute la largeur en dessous. */
+.home-header.home-header-night {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 6px;
+}
 
 .home-header-text { min-width: 0; }
 
@@ -73,8 +79,14 @@ body > #screen-main {
 .home-kicker::first-letter { text-transform: uppercase; }
 
 .home-night {
-    display: inline-block;
-    margin-top: 6px;
+    /* Une ligne à elle, sous la date et les boutons ronds ; jamais sur deux lignes (homeFitTitle, js/app/home.js). */
+    grid-column: 1 / -1;
+    justify-self: start;
+    max-width: 100%;
+    box-sizing: border-box;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     padding: 3px 10px;
     border-radius: 999px;
     font-size: 12px;
