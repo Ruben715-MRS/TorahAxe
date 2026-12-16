@@ -204,8 +204,11 @@ const TF_ART = {
     ] },
     wrap: { label: 'Les sept tours de la lanière autour de l\'avant-bras', shapes: [
         ['path', { d: 'M14 46c40-6 120-4 172 6v30c-52 8-132 10-172 4z', class: 'tf-skin' }],
+        // La lanière qui descend du haut du bras et passe le coude : elle ne fait pas partie des sept tours.
+        ['path', { d: 'M8 36c14 4 22 14 26 26s0 22-10 26', class: 'tf-strap tf-strap-free' }],
         ['path', { d: 'M48 42l-6 46M66 42l-6 46M84 42l-6 46M102 42l-6 46M120 43l-6 46M138 45l-6 45M156 47l-6 43', class: 'tf-strap' }],
-        ['text', { x: 100, y: 116, class: 'tf-label', 'text-anchor': 'middle' }, '7 tours, entre le coude et le poignet'],
+        ['text', { x: 4, y: 104, class: 'tf-label tf-label-free' }, 'ne compte pas'],
+        ['text', { x: 100, y: 126, class: 'tf-label', 'text-anchor': 'middle' }, '7 tours, entre le coude et le poignet'],
         ['text', { x: 14, y: 30, class: 'tf-label' }, 'coude'],
         ['text', { x: 186, y: 30, class: 'tf-label', 'text-anchor': 'end' }, 'poignet']
     ] },

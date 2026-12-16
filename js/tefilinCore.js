@@ -95,6 +95,7 @@
             id: 'wrap', art: 'wrap', title: 'Les sept tours de l\'avant-bras',
             items: [
                 'On enroule la lanière sept fois autour de l\'avant-bras, entre le coude et le poignet.',
+                'Attention en comptant : le passage de la lanière qui descend du haut du bras et franchit le coude (en pointillé sur le schéma) ne compte pas parmi les sept tours, ni les tours éventuels autour du haut du bras. On compte à partir du premier tour complet sous le coude.',
                 r === 'ashkenaze'
                     ? 'Usage ashkénaze : on enroule vers l\'intérieur, en ramenant la lanière vers le corps.'
                     : sef
@@ -161,11 +162,11 @@
     // Les halakhot : des questions courtes, une réponse par ligne. Séfarade : le texte fourni par Ruben (décembre 2026), d'après Maran (Choulhan Aroukh,
     // Ora'h 'Haïm 25 à 45), Rav Ovadia Yossef (Yabia Omer, Yé'havé Da'at, Halikhot Olam), le Ben Ich 'Haï, le Kaf Ha'Haïm et l'Or Létsion.
     var HALAKHOT_SEFARADE = [
-        { id: 'who', title: 'À partir de quand ?', items: [
+        { id: 'who', title: 'À partir de quand ?', items: [
             'L\'obligation commence le jour de la bar mitsva (treize ans et un jour). C\'est une mitsva de la Torah, chaque jour de semaine.',
             'Certains habituent l\'enfant un à deux mois avant (coutume kabbalistique rapportée par le Ben Ich \'Haï). Rav Ovadia Yossef tranche qu\'il vaut mieux attendre le jour même de la bar mitsva, ou seulement quelques jours avant, pour éviter une bénédiction en vain ou un manque de concentration.'
         ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 37:3 ; Yé\'havé Da\'at II, 4', review: true },
-        { id: 'when', title: 'À quelle heure ?', zmanim: true, items: [
+        { id: 'when', title: 'À quelle heure ?', zmanim: true, items: [
             'Dès Michéyakir (quand on reconnaît une personne familière à quatre coudées, environ 45 à 55 minutes avant le lever du soleil : l\'heure « Talit & Téfilines » des Horaires), et jusqu\'au coucher du soleil.',
             'En cas de force majeure, après le coucher du soleil, on peut encore les mettre pendant le crépuscule (bein hachmachot), sans bénédiction.',
             'La nuit, il est interdit de les porter.',
@@ -186,7 +187,7 @@
             'Selon Maran et Rav Ovadia Yossef, on ne s\'interrompt pas même pour répondre au Kaddich ou à la Kédoucha, sauf pour « Amen, yehé chémé rabba » et les versets principaux de la Kédoucha si l\'on risque de les manquer. Dans ce cas, on dit « al mitsvat téfilin » avant de poser la téfila de la tête.',
             'Si l\'on a parlé volontairement d\'un sujet profane, on dit « al mitsvat téfilin » avant de poser la téfila de la tête. Selon le Ben Ich \'Haï, on déplace aussi légèrement la téfila du bras et on redit « léhaniah téfilin ».'
         ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 25:9-10', review: true },
-        { id: 'posture', title: 'Assis ou debout ?', items: [
+        { id: 'posture', title: 'Assis ou debout ?', items: [
             'Maran : on met la téfila du bras assis, et on se lève pour mettre celle de la tête.',
             'Le Ben Ich \'Haï, selon la Kabbale, les met toutes deux debout. Rav Ovadia Yossef garde la règle de Maran, tout en validant l\'usage de ceux qui suivent le Ben Ich \'Haï.'
         ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 25:11', review: true },
@@ -236,22 +237,22 @@
             ? 'À Hol Hamoed, l\'usage varie : beaucoup ne les mettent pas (surtout en Israël), d\'autres les mettent, parfois sans bénédiction. Suivez l\'usage de votre communauté.'
             : 'En \'Habad, on ne les met pas à Hol Hamoed.';
         return [
-            { id: 'who', title: 'Qui les met ?', items: [
+            { id: 'who', title: 'Qui les met ?', items: [
                 'Les hommes, chaque jour de semaine, à partir de la bar mitsva (13 ans).',
                 'Beaucoup de garçons commencent un peu avant pour s\'entraîner, selon l\'usage de leur famille.'
             ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 37:3', review: true },
-            { id: 'when', title: 'Quand ?', zmanim: true, items: [
+            { id: 'when', title: 'Quand ?', zmanim: true, items: [
                 'Le matin, à partir de Michéyakir (l\'heure « Talit & Téfilines » des Horaires).',
                 'Idéalement, on les porte pendant le Chéma et l\'Amida de Chaharit.',
                 'Si on ne les a pas mis le matin, on peut encore les mettre jusqu\'au coucher du soleil, et dire le Chéma avec. La nuit, on ne les porte pas.'
             ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 25:4, 30:1-2', review: true },
-            { id: 'not', title: 'Quand ne les met-on pas ?', items: [
+            { id: 'not', title: 'Quand ne les met-on pas ?', items: [
                 'Ni le Chabbat, ni les jours de fête.',
                 holHamoed,
                 'Le 9 Av, on ne les met pas le matin : on les met à Minha.',
                 'L\'endeuillé (avel) ne les met pas le premier jour de son deuil.'
             ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 31:1-2, 38:5, 555:1', review: true },
-            { id: 'order', title: 'Dans quel ordre ?', items: [
+            { id: 'order', title: 'Dans quel ordre ?', items: [
                 'On met le bras d\'abord, la tête ensuite ; on les retire dans l\'ordre inverse.',
                 'On ne parle pas entre les deux. En cas de doute après une interruption, demandez à votre rabbin s\'il faut une bénédiction de plus.'
             ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 25:5, 25:9, 28:2', review: true },

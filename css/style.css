@@ -20360,6 +20360,8 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .tf-art .tf-label { font: 600 9.5px system-ui, sans-serif; fill: var(--text-dark); }
 .tf-art .tf-label-ok { fill: var(--tf-ok); }
 .tf-art .tf-label-no { fill: var(--tf-no); }
+.tf-art .tf-strap-free { stroke-dasharray: 5 5; opacity: .55; }
+.tf-art .tf-label-free { fill: var(--muted-text); font-style: italic; }
 .tf-bless { margin-top: 12px; padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--tf-gold) 12%, var(--surface)); border: 1px solid color-mix(in srgb, var(--tf-gold) 45%, transparent); }
 .tf-bless p { margin: 0; }
 .tf-bless-title { font-size: 13px; font-weight: 700; color: var(--muted-text); }
