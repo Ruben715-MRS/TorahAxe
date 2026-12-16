@@ -20365,7 +20365,8 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .tf-art .tf-label-free { fill: var(--muted-text); font-style: italic; }
 .tf-art .tf-box-side { fill: color-mix(in srgb, var(--tf-ink) 72%, #8a8a8a); }
 .tf-art .tf-groove { fill: none; stroke: #9a9a9a; stroke-width: 1; }
-.tf-art .tf-shin { font: 700 30px 'HX Frank', 'Times New Roman', serif; fill: #d9d9d9; }
+.tf-art .tf-shin-line { fill: none; stroke: #d9d9d9; stroke-width: 3.2; stroke-linecap: round; }
+.tf-art .tf-shin-head { stroke-width: 4.2; }
 :root[data-theme="dark"] .tf-art :is(.tf-box, .tf-box-side, .tf-strap, .tf-knot) { filter: drop-shadow(0 0 .7px #9a9a9a); }
 .tf-bless { margin-top: 12px; padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--tf-gold) 12%, var(--surface)); border: 1px solid color-mix(in srgb, var(--tf-gold) 45%, transparent); }
 .tf-bless p { margin: 0; }

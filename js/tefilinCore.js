@@ -55,7 +55,7 @@
             id: 'parts', art: 'parts', title: 'Reconnaître les deux téfilines',
             items: [
                 'La téfila du bras (chel yad) : un boîtier lisse, d\'un seul compartiment, qui renferme un seul parchemin portant les quatre passages.',
-                'La téfila de la tête (chel roch) : quatre compartiments, un passage dans chacun, et la lettre chin (ש) en relief sur les deux côtés.',
+                'La téfila de la tête (chel roch) : quatre compartiments, un passage dans chacun, marqués par trois traits creusés sur le dessus. La lettre chin (ש) est en relief sur les deux côtés : à trois branches à droite, à quatre branches à gauche (pour celui qui les porte). Le détail est dans l\'onglet Halakhot.',
                 'Chaque boîtier (bayit) repose sur une base carrée (titoura). À l\'arrière, la lanière passe dans un prolongement de la base (ma\'abarta), puis forme un nœud : en forme de yod (י) pour le bras, de dalèt (ד) pour la tête.',
                 'Les lanières sont noires sur une face : cette face reste toujours tournée vers l\'extérieur.'
             ],
@@ -178,6 +178,32 @@
 
     // Les halakhot : des questions courtes, une réponse par ligne. Séfarade : le texte fourni par Ruben (décembre 2026), d'après Maran (Choulhan Aroukh,
     // Ora'h 'Haïm 25 à 45), Rav Ovadia Yossef (Yabia Omer, Yé'havé Da'at, Halikhot Olam), le Ben Ich 'Haï, le Kaf Ha'Haïm et l'Or Létsion.
+    // Les boîtiers (texte fourni par Ruben, d'après le Choulhan Aroukh, Ora'h 'Haïm 32:40-42 et le Beit Yossef) : communs à tous les rites.
+    var BATIM = [
+        { id: 'grooves', title: 'Les trois traits de la tête', items: [
+            'Le boîtier du bras n\'a qu\'un seul compartiment, avec un seul parchemin. Celui de la tête est divisé en quatre compartiments, chacun avec l\'un des quatre passages : « Kadech li », « Véhaya ki yéviakha », le « Chéma » et « Véhaya im chamoa ».',
+            'Trois traits creusés sur le dessus du boîtier de la tête marquent ces quatre compartiments. C\'est une loi transmise à Moché au Sinaï (halakha lé-Moché mi-Sinaï).',
+            'Les traits doivent être nets et descendre le long des parois jusqu\'à la base (titoura), pour qu\'on distingue bien les quatre parties.',
+            'Si les parois se décollent, ou si les traits s\'effacent au point que le boîtier paraît d\'un seul bloc, la téfila de la tête n\'est plus valable (passoul) jusqu\'à sa remise en état par un artisan (sofer ou fabricant de batim).'
+        ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 32:39-41', review: true },
+        { id: 'shin', title: 'Les deux lettres chin', items: [
+            'Le boîtier de la tête porte une lettre chin (ש) en relief sur chacun de ses deux côtés, formée dans le cuir lui-même (ni peinte, ni collée) : c\'est aussi une loi transmise à Moché au Sinaï.',
+            'À droite de celui qui les porte, un chin ordinaire à trois branches ; à gauche, un chin à quatre branches.',
+            'Le chin, le nœud en dalèt (ד) derrière la tête et le nœud en yod (י) contre le boîtier du bras forment le nom divin Chaddaï (שדי).',
+            'Selon le Midrach et la Kabbale, les trois branches rappellent les trois Patriarches, et les quatre branches les quatre Matriarches, ainsi que les quatre compartiments. Le Beit Yossef rapporte aussi qu\'elles rappellent les lettres gravées de part en part dans les Tables de la Loi.',
+            'Pour être valable, la pointe du bas du chin descend jusqu\'à la base du boîtier, et ses branches restent bien séparées les unes des autres.'
+        ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 32:42 ; Beit Yossef', review: true }
+    ];
+    // Les fiches des boîtiers se placent juste avant « Les faire vérifier ».
+    function withBatim(list) {
+        var out = [];
+        for (var i = 0; i < list.length; i++) {
+            if (list[i].id === 'check') out = out.concat(BATIM);
+            out.push(list[i]);
+        }
+        return out;
+    }
+
     var HALAKHOT_SEFARADE = [
         { id: 'who', title: 'À partir de quand ?', items: [
             'L\'obligation commence le jour de la bar mitsva (treize ans et un jour). C\'est une mitsva de la Torah, chaque jour de semaine.',
@@ -249,11 +275,11 @@
 
     function halakhot(rite) {
         var r = normRite(rite);
-        if (r === 'sefarade') return HALAKHOT_SEFARADE;
+        if (r === 'sefarade') return withBatim(HALAKHOT_SEFARADE);
         var holHamoed = r === 'ashkenaze'
             ? 'À Hol Hamoed, l\'usage varie : beaucoup ne les mettent pas (surtout en Israël), d\'autres les mettent, parfois sans bénédiction. Suivez l\'usage de votre communauté.'
             : 'En \'Habad, on ne les met pas à Hol Hamoed.';
-        return [
+        return withBatim([
             { id: 'who', title: 'Qui les met ?', items: [
                 'Les hommes, chaque jour de semaine, à partir de la bar mitsva (13 ans).',
                 'Beaucoup de garçons commencent un peu avant pour s\'entraîner, selon l\'usage de leur famille.'
@@ -293,7 +319,7 @@
                 'Faites-les vérifier par un sofer régulièrement (beaucoup le font deux fois tous les sept ans), et aussi après une chute ou s\'ils ont été mouillés.',
                 'Les boîtiers doivent rester bien carrés et noirs, comme la face noire des lanières.'
             ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 32:2, 33:1-3, 39:8 ; Michna Beroura 39', review: true }
-        ];
+        ]);
     }
 
     // --- Le miroir (caméra selfie) -----------------------------------------------------------------------------------------------------------------

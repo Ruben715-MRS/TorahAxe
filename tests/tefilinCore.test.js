@@ -162,3 +162,14 @@ test('les schémas : les boîtiers d\'abord, le serrage, et la main expliquée p
     const wrap = T.steps('sefarade').find(s => s.id === 'wrap').items.join(' ');
     assert.match(wrap, /ne compte pas/);
 });
+
+test('les boîtiers : les trois traits et les deux chin, dans les Halakhot de chaque rite, avant la vérification', () => {
+    T.RITES.forEach(rite => {
+        const ids = T.halakhot(rite).map(h => h.id);
+        assert.deepEqual(ids.slice(-3), ['grooves', 'shin', 'check'], rite);
+    });
+    const shin = T.halakhot('sefarade').find(h => h.id === 'shin').items.join(' ');
+    assert.match(shin, /trois branches/);
+    assert.match(shin, /quatre branches/);
+    assert.match(shin, /Chaddaï/);
+});
