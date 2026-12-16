@@ -209,8 +209,23 @@ function lexiconCard(entry) {
     foot.className = 'lex-foot';
     const ref = document.createElement('span');
     ref.className = 'tool-small';
-    ref.textContent = t('tools.lexicon_ref') + ' ' + entry.ref + ' · ' + t(entry.occ === 1 ? 'tools.lexicon_occ_one' : 'tools.lexicon_occ', { n: entry.occ.toLocaleString('fr-FR') })
-        + ' (' + (entry.torah > 0 ? t('tools.lexicon_in_torah', { n: entry.torah.toLocaleString('fr-FR') }) : t('tools.lexicon_not_in_torah')) + ')';
+    ref.appendChild(document.createTextNode(t('tools.lexicon_ref') + ' '));
+    // La référence est un lien vers le verset dans le Tanakh (comme les sources des 613 commandements) ; sans lecteur ou référence illisible : du texte simple.
+    const target = LexiconCore.verseTarget(entry.ref);
+    if (target && typeof tanakhOpenAt === 'function') {
+        const link = document.createElement('button');
+        link.type = 'button';
+        link.className = 'cmd-link';
+        link.textContent = entry.ref;
+        link.setAttribute('aria-label', t('tools.lexicon_ref_open', { ref: entry.ref }));
+        link.onclick = () => {
+            toolReturns.tanakh = 'screen-tool-lexicon';
+            tanakhOpenAt(target.book, target.chapter, undefined, [target.verse, target.verse]);
+        };
+        ref.appendChild(link);
+    } else ref.appendChild(document.createTextNode(entry.ref));
+    ref.appendChild(document.createTextNode(' · ' + t(entry.occ === 1 ? 'tools.lexicon_occ_one' : 'tools.lexicon_occ', { n: entry.occ.toLocaleString('fr-FR') })
+        + ' (' + (entry.torah > 0 ? t('tools.lexicon_in_torah', { n: entry.torah.toLocaleString('fr-FR') }) : t('tools.lexicon_not_in_torah')) + ')'));
     foot.appendChild(ref);
 
     if (entry.root) {

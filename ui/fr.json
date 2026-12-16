@@ -4579,6 +4579,7 @@
     "lexicon_none": "Aucun mot trouvé. Le dictionnaire contient 8 000 mots de la Bible.",
     "lexicon_family": "Famille de la racine {root} : {n} mots.",
     "lexicon_ref": "Première occurrence :",
+    "lexicon_ref_open": "Ouvrir {ref} dans le Tanakh",
     "lexicon_root": "Racine",
     "lexicon_root_aria": "Voir tous les mots de la racine {root}",
     "lexicon_occ": "{n} occurrences",
