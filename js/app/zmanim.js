@@ -9,7 +9,7 @@
 // Réutilise les fonctions de date de js/app/hebrew-calendar.js (hcalGregorianText, hcalHebrewText, hcalHebrewLetters). Tout ce qui vient de
 // la saisie ou du réseau passe par textContent, jamais par du HTML. Contenu halakhique écrit à la main : à relire par une personne compétente.
 
-const ZM_KEYS = { place: 'zmanimPlace', favs: 'zmanimFavs', opts: 'zmanimOpts', follow: 'zmanimFollow', autoPos: 'zmanimAutoPos' };
+const ZM_KEYS = { place: 'zmanimPlace', favs: 'zmanimFavs', opts: 'zmanimOpts', follow: 'zmanimFollow', autoPos: 'zmanimAutoPos', gps: 'zmanimPlaceGps' };
 const ZM_GEOCODER = 'https://geocoding-api.open-meteo.com/v1/search';
 const ZM_REVERSE = 'https://api.bigdatacloud.net/data/reverse-geocode-client';
 const ZM_SHOWN = 3;          // résultats de recherche montrés d'abord ; le reste derrière « Voir plus de résultats »
@@ -20,6 +20,8 @@ let zmFavs = [];             // les lieux favoris
 let zmOpts = {};             // les opinions choisies (clés de ZmanimCore.DEFAULTS)
 let zmDate = null;           // le jour affiché { year, month, day }
 let zmEditing = false;       // le volet « Lieu » est ouvert
+let zmFollowOffer = null;    // le nom du lieu tout juste trouvé par la position : le volet « Suivre mes déplacements » est ouvert
+let zmGpsBusy = false;       // la position de l'appareil est en cours de lecture
 let zmShowAll = false;       // vrai : tous les résultats de la recherche sont montrés
 let zmFound = null;          // résultats de la dernière recherche : [{ place, detail }], ou { error }, ou { loading }
 let zmTimer = null;
@@ -241,11 +243,12 @@ function zmRender(keepScroll) {
     body.classList.toggle('zm-week-view', !zmPlaceReturn && zmView === 'week' && !!zmPlace && !!zmDate && zmSupported(zmDate));
     body.parentElement.classList.toggle('zm-panel-day', body.classList.contains('zm-day-view') || body.classList.contains('zm-shabbat-view') || body.classList.contains('zm-week-view'));
     const title = toolEl('zm-title');
-    if (title) title.textContent = zmPlaceReturn ? t('tools.zm_search_title') : zmView === 'settings' ? 'Réglages' : 'Zmanim';
+    if (title) title.textContent = zmPlaceReturn ? t('tools.zm_choose_title') : zmView === 'settings' ? 'Réglages' : 'Zmanim';
     const gear = toolEl('zm-gear');
     if (gear) gear.classList.toggle('hidden', !!zmPlaceReturn || zmView === 'settings');
     if (zmPlaceReturn) {
         zmPlaceEditor(body);
+        zmFollowSheet(body);
         if (keepScroll && scroller) scroller.scrollTop = top;
         return;
     } else if (zmView === 'settings') {
@@ -280,6 +283,7 @@ function zmRender(keepScroll) {
     } else body.appendChild(zmEl('p', 'tool-small zm-disclaimer', t('tools.zm_disclaimer')));
     body.classList.remove('zm-split');
     zmSplitDay(body);
+    zmFollowSheet(body);
     if (keepScroll && scroller) scroller.scrollTop = top;
 }
 
@@ -305,6 +309,7 @@ function zmOpenSettings() {
 
 // Retour : des réglages à la vue précédente, sinon à l'écran d'où l'on vient.
 function zmBack() {
+    if (zmFollowOffer) { zmFollowAnswer(false); return; }
     if (zmPlaceReturn) {
         zmPlaceReturn = null;
         zmFound = null;
@@ -382,20 +387,28 @@ function zmPlaceBar(body) {
     body.appendChild(btn);
 }
 
-function zmUsePlace(place) {
+// fromGps : le lieu vient de la position de l'appareil. Sinon (recherche, favori, coordonnées), le suivi des déplacements se met
+// en pause : il remplacerait le lieu choisi au prochain trajet. holdChoice : le volet « Suivre mes déplacements » s'ouvre d'abord,
+// le retour à l'accueil attend sa réponse.
+function zmUsePlace(place, fromGps, holdChoice) {
     const normalized = ZmanimCore.normalizePlace(place);
     if (!normalized) { showToast(t('tools.zm_place_invalid')); return; }
     zmPlace = normalized;
     zmWrite(ZM_KEYS.place, normalized);
+    zmWrite(ZM_KEYS.gps, !!fromGps);
+    if (!fromGps && zmFollowOn()) { zmWrite(ZM_KEYS.follow, false); showToast(t('tools.zm_follow_paused')); }
     zmEditing = false;
     zmFound = null;
     zmDate = zmToday();
     zmResched();
-    if (zmFinishPlaceChoice()) return;
+    if (!holdChoice && zmFinishPlaceChoice()) return;
     zmRender();
-    zmNotifCheck();
+    if (!holdChoice) zmNotifCheck();
     window.scrollTo && window.scrollTo(0, 0);
 }
+
+// Le lieu courant vient-il de la position de l'appareil ? (le suivi actif le dit aussi, pour les lieux enregistrés avant ce repère)
+function zmPlaceIsGps() { return !!zmPlace && (zmFollowOn() || zmRead(ZM_KEYS.gps, false) === true); }
 
 function zmIsFavorite(place) { return zmFavs.some(f => ZmanimCore.sameSpot(f, place)); }
 function zmToggleFavorite() {
@@ -448,15 +461,43 @@ function zmApplyDetected(pos, announce, finishChoice) {
 function zmApplyDetectedNamed(pos, announce, name, finishChoice) {
     const place = ZmanimCore.normalizePlace({ name: name || t('tools.zm_my_position'), lat: pos.lat, lon: pos.lon, elevation: 0, tz: zmDeviceTimeZone() });
     if (!place) return;
+    const previous = zmPlace || ZmanimCore.normalizePlace(zmRead(ZM_KEYS.place, null));   // à l'ouverture de l'app, l'écran n'a pas encore chargé le lieu
     zmWrite(ZM_KEYS.autoPos, { lat: pos.lat, lon: pos.lon });
     zmPlace = place;
     zmWrite(ZM_KEYS.place, place);
+    zmWrite(ZM_KEYS.gps, true);
     zmFound = null;
     zmDate = zmToday();
     zmResched();
     if (finishChoice && zmFinishPlaceChoice()) return;
     zmRender(true);
-    if (announce) showToast(t('tools.zm_auto_moved'));
+    zmHomeRefresh();   // à l'ouverture de l'app, l'accueil affiche déjà les horaires : il prend le nouveau lieu
+    if (announce) zmMovedToast(place, previous);
+}
+
+function zmHomeRefresh() { if (typeof homeVisible === 'function' && homeVisible() && typeof homeRefresh === 'function') homeRefresh(); }
+
+// « Nouveau lieu : Lyon. Horaires mis à jour. » avec « Annuler », qui rend le lieu d'avant (le suivi reste actif ; la position
+// de référence est la nouvelle, il ne se redéclenche donc qu'au prochain trajet).
+function zmMovedToast(place, previous) {
+    showToast(t('tools.zm_auto_moved', { name: place.name || t('tools.zm_my_position') }), 6000);
+    const toast = typeof document.getElementById === 'function' ? document.getElementById('app-toast') : null;
+    if (!toast || !previous) return;
+    const undo = zmEl('button', 'toast-action', t('tools.zm_undo'));
+    undo.type = 'button';
+    undo.onclick = () => {
+        toast.classList.add('toast-hide', 'hidden');
+        zmPlace = previous;
+        zmWrite(ZM_KEYS.place, previous);
+        zmWrite(ZM_KEYS.gps, false);
+        zmDate = zmToday();
+        zmResched();
+        zmRender(true);
+        zmHomeRefresh();
+    };
+    toast.appendChild(undo);
+    toast.classList.add('has-action');
+    setTimeout(() => toast.classList.remove('has-action'), 6300);
 }
 
 // Lecture silencieuse de la position (jamais de fenêtre d'autorisation ici) ; ne fait rien si le suivi est coupé.
@@ -489,14 +530,91 @@ function zmToggleFollow() {
     });
 }
 
+// « Utiliser ma position » : le lieu devient la position de l'appareil, puis, si le suivi est coupé, le volet
+// « Suivre mes déplacements » s'ouvre aussitôt (l'autorisation vient d'être donnée : l'activer ne redemande rien).
 function zmLocate() {
     if (typeof TorahAxeLocation === 'undefined' || !TorahAxeLocation.isSupported()) { showToast(t('tools.zm_gps_unavailable')); return; }
-    zmFound = { loading: true };
+    if (zmGpsBusy) return;
+    zmGpsBusy = true;
+    zmFound = null;
     zmRender(true);
     TorahAxeLocation.locate().then(pos => {
-        if (!pos) { zmFound = { error: t('tools.zm_gps_failed') }; zmRender(true); return; }
-        zmReverseName(pos).then(name => zmUsePlace({ name: name || t('tools.zm_my_position'), lat: pos.lat, lon: pos.lon, elevation: 0, tz: zmDeviceTimeZone() }));
+        if (!pos) { zmGpsBusy = false; zmFound = { error: t('tools.zm_gps_failed') }; zmRender(true); return; }
+        zmReverseName(pos).then(name => {
+            zmGpsBusy = false;
+            const label = name || t('tools.zm_my_position');
+            zmWrite(ZM_KEYS.autoPos, { lat: pos.lat, lon: pos.lon });   // la référence du suivi, s'il est activé
+            const offer = !zmFollowOn();
+            if (offer) zmFollowOffer = label;
+            zmUsePlace({ name: label, lat: pos.lat, lon: pos.lon, elevation: 0, tz: zmDeviceTimeZone() }, true, offer);
+        });
     });
+}
+
+// Réponse au volet : activer le suivi, ou « Pas maintenant ». Puis le parcours reprend (retour à l'accueil s'il venait de là).
+function zmFollowAnswer(yes) {
+    if (!zmFollowOffer) return;
+    zmFollowOffer = null;
+    if (yes) { zmWrite(ZM_KEYS.follow, true); showToast(t('tools.zm_follow_on_toast')); }
+    if (zmFinishPlaceChoice()) return;
+    zmRender(true);
+    zmNotifCheck();
+}
+
+// Le volet du bas, juste après la localisation.
+function zmFollowSheet(body) {
+    if (!zmFollowOffer) return;
+    const shade = zmEl('div', 'zm-sheet-shade');
+    shade.onclick = (e) => { if (e.target === shade) zmFollowAnswer(false); };
+    const sheet = zmEl('section', 'zm-sheet');
+    sheet.id = 'zm-follow-sheet';
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-modal', 'true');
+    sheet.setAttribute('aria-labelledby', 'zm-sheet-title');
+    sheet.appendChild(zmEl('div', 'zm-sheet-grab'));
+    const found = zmEl('p', 'zm-sheet-found', t('tools.zm_found', { name: zmFollowOffer }));
+    found.prepend(zmLineIcon('check'));
+    sheet.appendChild(found);
+    const icon = zmEl('div', 'zm-sheet-icon');
+    icon.appendChild(zmLineIcon('nav'));
+    sheet.appendChild(icon);
+    const title = zmEl('h3', 'zm-sheet-title', t('tools.zm_follow_ask'));
+    title.id = 'zm-sheet-title';
+    sheet.appendChild(title);
+    sheet.appendChild(zmEl('p', 'zm-sheet-text', t('tools.zm_follow_ask_text')));
+    const list = zmEl('ul', 'zm-sheet-list');
+    [t('tools.zm_follow_point_km', { km: ZM_MOVE_KM }), t('tools.zm_follow_point_open'), t('tools.zm_follow_point_private')].forEach(text => {
+        const li = zmEl('li', '', text);
+        li.prepend(zmLineIcon('check'));
+        list.appendChild(li);
+    });
+    sheet.appendChild(list);
+    const yes = zmEl('button', 'zm-sheet-yes', t('tools.zm_follow'));
+    yes.type = 'button';
+    yes.id = 'zm-follow-yes';
+    yes.onclick = () => zmFollowAnswer(true);
+    const no = zmEl('button', 'zm-sheet-no', t('tools.zm_not_now'));
+    no.type = 'button';
+    no.id = 'zm-follow-no';
+    no.onclick = () => zmFollowAnswer(false);
+    sheet.appendChild(yes);
+    sheet.appendChild(no);
+    sheet.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { e.preventDefault(); zmFollowAnswer(false); }
+        else if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === yes ? no : yes).focus(); }
+    });
+    shade.appendChild(sheet);
+    body.appendChild(shade);
+    setTimeout(() => yes.focus && yes.focus(), 0);
+}
+
+// La pastille « Suivi de position » de la carte du jour (et des cartes Chabbat et Semaine).
+function zmFollowPill(hero) {
+    if (!zmFollowOn() || Clock.place()) return;
+    const pill = zmEl('p', 'zm-follow-pill');
+    pill.appendChild(zmLineIcon('nav'));
+    pill.appendChild(zmEl('span', '', t('tools.zm_follow_pill')));
+    hero.appendChild(pill);
 }
 
 function zmSearch(query) {
@@ -521,12 +639,60 @@ function zmSearch(query) {
 function zmPlaceEditor(body) {
     const panel = zmEl('section', 'tool-panel zm-editor');
     panel.id = 'zm-editor';
+    panel.appendChild(zmEl('h3', 'tool-h', t('tools.zm_where_title')));
+
+    // La position de l'appareil d'abord : le choix le plus simple, puis, s'il est fait, le suivi des déplacements.
+    if (zmPlaceIsGps() && !zmGpsBusy) {
+        const card = zmEl('div', 'zm-gps-card');
+        const here = zmEl('button', 'zm-gps-row');
+        here.type = 'button';
+        here.id = 'zm-gps';
+        here.setAttribute('aria-label', t('tools.zm_gps_refresh_aria', { name: zmPlace.name || t('tools.zm_my_position') }));
+        here.onclick = zmLocate;
+        const icon = zmEl('span', 'zm-gps-icon');
+        icon.appendChild(zmLineIcon('nav'));
+        here.appendChild(icon);
+        const text = zmEl('span', 'zm-gps-text');
+        text.appendChild(zmEl('strong', '', t('tools.zm_my_position')));
+        text.appendChild(zmEl('small', '', t('tools.zm_gps_current', { name: zmPlace.name || t('tools.zm_my_position') })));
+        here.appendChild(text);
+        card.appendChild(here);
+        const follow = zmEl('button', 'zm-follow-row');
+        follow.type = 'button';
+        follow.id = 'zm-follow';
+        follow.setAttribute('role', 'switch');
+        follow.setAttribute('aria-checked', zmFollowOn() ? 'true' : 'false');
+        follow.onclick = zmToggleFollow;
+        const ftext = zmEl('span', 'zm-gps-text');
+        ftext.appendChild(zmEl('strong', '', t('tools.zm_follow')));
+        ftext.appendChild(zmEl('small', '', t('tools.zm_follow_short', { km: ZM_MOVE_KM })));
+        follow.appendChild(ftext);
+        follow.appendChild(zmEl('span', 'zm-switch'));
+        card.appendChild(follow);
+        panel.appendChild(card);
+    } else {
+        const gps = zmEl('button', 'zm-gps-main');
+        gps.type = 'button';
+        gps.id = 'zm-gps';
+        gps.disabled = zmGpsBusy;
+        gps.onclick = zmLocate;
+        const icon = zmEl('span', 'zm-gps-icon');
+        icon.appendChild(zmLineIcon('nav'));
+        gps.appendChild(icon);
+        const text = zmEl('span', 'zm-gps-text');
+        text.appendChild(zmEl('strong', '', t('tools.zm_gps')));
+        text.appendChild(zmEl('small', '', zmGpsBusy ? t('tools.zm_gps_busy') : t('tools.zm_gps_sub')));
+        gps.appendChild(text);
+        panel.appendChild(gps);
+    }
+
+    panel.appendChild(zmEl('p', 'zm-or', t('tools.zm_or')));
 
     // Recherche d'une localité
-    panel.appendChild(zmEl('h3', 'tool-h', t('tools.zm_search_title')));
-    const form = zmEl('form', 'tool-inline');
+    const form = zmEl('form', 'zm-search');
+    form.setAttribute('role', 'search');
     form.onsubmit = (e) => { e.preventDefault(); zmSearch(input.value); };
-    const input = zmEl('input', 'tool-input');
+    const input = zmEl('input', 'zm-search-input');
     input.type = 'search';
     input.id = 'zm-search';
     input.placeholder = t('tools.zm_search_placeholder');
@@ -534,11 +700,14 @@ function zmPlaceEditor(body) {
     input.autocomplete = 'off';
     input.enterKeyHint = 'search';
     input.maxLength = 80;
-    const go = zmEl('button', 'btn tool-today', t('tools.zm_search_go'));
+    const go = zmEl('button', 'zm-search-go');
     go.type = 'submit';
+    go.setAttribute('aria-label', t('tools.zm_search_go'));
+    go.appendChild(zmLineIcon('search'));
     form.appendChild(input);
     form.appendChild(go);
     panel.appendChild(form);
+    if (zmFollowOn()) panel.appendChild(zmEl('p', 'tool-small zm-follow-pause-note', t('tools.zm_follow_pause_note')));
     const results = zmEl('div', 'zm-results');
     results.setAttribute('aria-live', 'polite');
     if (zmFound && zmFound.loading) results.appendChild(zmEl('p', 'tool-small', t('tools.zm_loading')));
@@ -561,51 +730,33 @@ function zmPlaceEditor(body) {
     }
     panel.appendChild(results);
 
-    // Position de l'appareil
-    const gps = zmEl('button', 'tool-history-chip zm-gps', '🛰️ ' + t('tools.zm_gps'));
-    gps.type = 'button';
-    gps.id = 'zm-gps';
-    gps.onclick = zmLocate;
-    const actions = zmEl('div', 'zm-actions');
-    actions.appendChild(gps);
-    panel.appendChild(actions);
-
-    // Suivi des déplacements
-    const follow = zmEl('button', 'tool-history-chip zm-follow', (zmFollowOn() ? '✓ ' : '') + t('tools.zm_follow'));
-    follow.type = 'button';
-    follow.id = 'zm-follow';
-    follow.setAttribute('aria-pressed', zmFollowOn() ? 'true' : 'false');
-    follow.onclick = zmToggleFollow;
-    actions.appendChild(follow);
-    panel.appendChild(zmEl('p', 'tool-small', t('tools.zm_follow_note', { km: ZM_MOVE_KM })));
-
-    // Favoris
-    if (zmFavs.length) {
-        panel.appendChild(zmEl('h3', 'tool-h', t('tools.zm_favs_title')));
-        const list = zmEl('div', 'zm-results');
+    // Favoris : des pastilles (toucher le nom pour l'utiliser, ✕ pour le retirer), et « Ajouter » pour le lieu courant
+    const canAdd = zmPlace && !zmIsFavorite(zmPlace);
+    if (zmFavs.length || canAdd) {
+        panel.appendChild(zmEl('h4', 'zm-favs-title', t('tools.zm_favs_title')));
+        const chips = zmEl('div', 'zm-fav-chips');
         zmFavs.forEach(f => {
-            const row = zmEl('div', 'zm-fav');
-            const pick = zmEl('button', 'zm-result');
+            const chip = zmEl('span', 'zm-fav-chip');
+            const pick = zmEl('button', 'zm-fav-pick', '★ ' + (f.name || t('tools.zm_place_unnamed')));
             pick.type = 'button';
-            pick.appendChild(zmEl('strong', '', f.name || t('tools.zm_place_unnamed')));
-            pick.appendChild(zmEl('small', '', zmPlaceLabel(f)));
+            pick.title = zmPlaceLabel(f);
             pick.onclick = () => zmUsePlace(f);
             const del = zmEl('button', 'zm-fav-del', '✕');
             del.type = 'button';
             del.setAttribute('aria-label', t('tools.zm_fav_remove', { name: f.name || '' }));
             del.onclick = () => { zmFavs = zmFavs.filter(x => x !== f); zmWrite(ZM_KEYS.favs, zmFavs); zmRender(true); };
-            row.appendChild(pick);
-            row.appendChild(del);
-            list.appendChild(row);
+            chip.appendChild(pick);
+            chip.appendChild(del);
+            chips.appendChild(chip);
         });
-        panel.appendChild(list);
-    }
-    if (zmPlace) {
-        const fav = zmEl('button', 'tool-history-chip', zmIsFavorite(zmPlace) ? '★ ' + t('tools.zm_fav_in') : '☆ ' + t('tools.zm_fav_add'));
-        fav.type = 'button';
-        fav.setAttribute('aria-pressed', zmIsFavorite(zmPlace) ? 'true' : 'false');
-        fav.onclick = zmToggleFavorite;
-        panel.appendChild(fav);
+        if (canAdd) {
+            const fav = zmEl('button', 'zm-fav-add', '☆ ' + t('tools.zm_fav_add_name', { name: zmPlace.name || t('tools.zm_place_unnamed') }));
+            fav.type = 'button';
+            fav.id = 'zm-fav-add';
+            fav.onclick = zmToggleFavorite;
+            chips.appendChild(fav);
+        }
+        panel.appendChild(chips);
     }
 
     // Coordonnées : n'importe quel point de la Terre
@@ -1012,6 +1163,7 @@ function zmDay(body) {
     const placeButton = body.querySelector('#zm-placebar');
     if (placeButton) heroTop.appendChild(placeButton);
     hero.appendChild(heroTop);
+    zmFollowPill(hero);
     const dateRow = zmEl('div', 'zm-hero-dates');
     dateRow.appendChild(zmEl('h3', 'zm-hero-date', hcalHebrewText(h)));
     const he = zmEl('p', 'zm-hero-he', C.hebrewNumeral(h.day) + ' ' + C.monthHebrew(h.year, h.month));
@@ -1244,6 +1396,7 @@ function zmShabbatDuo(body, s, par) {
     const place = body.querySelector('#zm-placebar');
     if (place) top.appendChild(place);
     hero.appendChild(top);
+    zmFollowPill(hero);
     const names = zmEl('div', 'zm-hero-dates');
     names.appendChild(zmEl('h3', 'zm-hero-date', par ? par.name : zmL('shabbat')));
     const indices = zmParasha ? TorahCore.parashaForDate(zmParasha.calendar, new Date(s.saturday.year, s.saturday.month - 1, s.saturday.day), zmStoredIsrael()) : null;
@@ -1325,6 +1478,7 @@ function zmWeekView(body) {
     const place = body.querySelector('#zm-placebar');
     if (place) top.appendChild(place);
     hero.appendChild(top);
+    zmFollowPill(hero);
     const dateOpts = { weekday: undefined, month: 'short', year: undefined };
     const range = hcalGregorianText(start, dateOpts) + ' – ' + hcalGregorianText(start + 6, Object.assign({}, dateOpts, { year: firstDate.year === lastDate.year ? undefined : 'numeric' }));
     hero.appendChild(zmEl('h3', 'zm-hero-date', range));
@@ -1546,6 +1700,8 @@ function zmLineIcon(name) {
         day: ['M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42'],
         night: ['M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z'],
         check: ['M20 6 9 17l-5-5'],
+        nav: ['M3 11 22 2l-9 19-2-8-8-2Z'],
+        search: ['M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM21 21l-5-5'],
         clock: ['M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 6v6l4 2'],
         info: ['M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 11v6M12 7v.01'],
         flame: ['M12 3c1 5 6 6 6 11a6 6 0 0 1-12 0c0-2 1-4 3-6 0 3 2 4 2 4s2-4 1-9Z'],
