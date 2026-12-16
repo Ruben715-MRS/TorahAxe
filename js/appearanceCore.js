@@ -30,6 +30,14 @@
         return prefersDark ? 'dark' : 'light';
     }
 
+    // Le système est-il en sombre ? Dans l'app iPhone, la valeur donnée par le code natif (« dark » / « light ») prime :
+    // la WebView peut rester bloquée sur « clair » après un passage en arrière-plan. Sinon, la media query du navigateur.
+    function systemPrefersDark(nativeTheme, mediaMatches) {
+        if (nativeTheme === 'dark') return true;
+        if (nativeTheme === 'light') return false;
+        return !!mediaMatches;
+    }
+
     // Pose les attributs lus par css/style.css (data-theme, data-wallpaper, data-motif, data-motif-intensity).
     function apply(el, prefs, prefersDark) {
         var p = normalize(prefs);
@@ -40,5 +48,5 @@
         return p;
     }
 
-    return { KEY: KEY, THEMES: THEMES, WALLPAPERS: WALLPAPERS, MOTIFS: MOTIFS, INTENSITIES: INTENSITIES, DEFAULTS: DEFAULTS, normalize: normalize, resolveTheme: resolveTheme, apply: apply };
+    return { KEY: KEY, THEMES: THEMES, WALLPAPERS: WALLPAPERS, MOTIFS: MOTIFS, INTENSITIES: INTENSITIES, DEFAULTS: DEFAULTS, normalize: normalize, resolveTheme: resolveTheme, systemPrefersDark: systemPrefersDark, apply: apply };
 }));

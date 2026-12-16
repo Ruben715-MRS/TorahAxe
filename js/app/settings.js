@@ -4,8 +4,11 @@
 let apPrefs = AppearanceCore.normalize(null);
 let apMedia = null;
 
+// Lu à neuf à chaque fois : après un passage en arrière-plan, l'ancien MediaQueryList d'iOS peut rester sur une valeur périmée.
 function apPrefersDark() {
-    try { return !!(apMedia && apMedia.matches); } catch (e) { return false; }
+    let matches = false;
+    try { matches = window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) { matches = !!(apMedia && apMedia.matches); }
+    return AppearanceCore.systemPrefersDark(window.__axeSystemTheme, matches);
 }
 function apLoad() {
     try { apPrefs = AppearanceCore.normalize(JSON.parse(localStorage.getItem(AppearanceCore.KEY) || 'null')); } catch (e) { apPrefs = AppearanceCore.normalize(null); }
@@ -308,6 +311,11 @@ function apInit() {
 apInit();
 // Page restaurée depuis le cache arrière/avant (iOS) ou rechargée : on repose les attributs depuis le stockage.
 window.addEventListener('pageshow', function () { apLoad(); apApply(); });
+// Retour au premier plan : le thème « Auto » est recalculé, sans se fier au dernier événement reçu pendant la mise en veille.
+// « axesystemtheme » vient du code natif de l'app iPhone (ios/App/App/MainViewController.swift).
+window.addEventListener('axesystemtheme', function () { if (apPrefs.theme === 'auto') apApply(); });
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && apPrefs.theme === 'auto') apApply(); });
+window.addEventListener('focus', function () { if (apPrefs.theme === 'auto') apApply(); });
 
 // --- Sons et vibrations ----------------------------------------------------------------------------------------------------------------------------
 // appSettings (js/app/friseShim.js) porte `sound` et `haptics`, lus par js/audio.js ; on le garde sur l'appareil. `settingsSave` est aussi appelé
