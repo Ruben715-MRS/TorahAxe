@@ -575,12 +575,15 @@ function zmFollowSheet(body) {
     const found = zmEl('p', 'zm-sheet-found', t('tools.zm_found', { name: zmFollowOffer }));
     found.prepend(zmLineIcon('check'));
     sheet.appendChild(found);
+    // Le rond et la question forment un seul en-tête : le titre prend la place à droite de l'icône.
+    const head = zmEl('div', 'zm-sheet-head');
     const icon = zmEl('div', 'zm-sheet-icon');
     icon.appendChild(zmLineIcon('nav'));
-    sheet.appendChild(icon);
+    head.appendChild(icon);
     const title = zmEl('h3', 'zm-sheet-title', t('tools.zm_follow_ask'));
     title.id = 'zm-sheet-title';
-    sheet.appendChild(title);
+    head.appendChild(title);
+    sheet.appendChild(head);
     sheet.appendChild(zmEl('p', 'zm-sheet-text', t('tools.zm_follow_ask_text')));
     const list = zmEl('ul', 'zm-sheet-list');
     [t('tools.zm_follow_point_km', { km: ZM_MOVE_KM }), t('tools.zm_follow_point_open'), t('tools.zm_follow_point_private')].forEach(text => {

@@ -459,9 +459,10 @@
 .zm-sheet-found { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 10px; border-radius: 10px; background: #e8f6ee; color: #1f7a45; font-size: 13.5px; font-weight: 600; }
 :root[data-theme="dark"] .zm-sheet-found { background: rgba(31, 157, 85, .18); color: #7fd6a4; }
 .zm-sheet-found .zm-line-icon { width: 16px; height: 16px; stroke-width: 2.2; flex: none; }
-.zm-sheet-icon { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; margin: 16px 0 10px; border-radius: 50%; background: #001a4b; color: #fed65b; }
+.zm-sheet-head { display: flex; align-items: center; gap: 14px; margin: 16px 0 10px; }
+.zm-sheet-icon { display: flex; align-items: center; justify-content: center; flex: none; width: 56px; height: 56px; border-radius: 50%; background: #001a4b; color: #fed65b; }
 .zm-sheet-icon .zm-line-icon { width: 26px; height: 26px; }
-.zm-sheet-title { margin: 0 0 8px; font-size: 19px; line-height: 1.25; font-weight: 700; color: var(--text-dark); }
+.zm-sheet-title { margin: 0; min-width: 0; font-size: 19px; line-height: 1.25; font-weight: 700; color: var(--text-dark); }
 .zm-sheet-text { margin: 0 0 10px; font-size: 14px; line-height: 1.45; color: var(--muted-text); }
 .zm-sheet-list { margin: 0 0 16px; padding: 0; list-style: none; font-size: 13.5px; }
 .zm-sheet-list li { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0; }
