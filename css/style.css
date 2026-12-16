@@ -19370,6 +19370,39 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 :root[data-theme="dark"] .mes-badge-opinion, :root[data-theme="dark"] .mes-verdict[data-verdict="presume"] { background: #78350f; color: #fef3c7; }
 :root[data-theme="dark"] .mes-badge-tradition { background: #312e81; color: #e0e7ff; }
 :root[data-theme="dark"] .mes-verdict[data-verdict="not"] { background: #7f1d1d; color: #fee2e2; }
+/* La Kabbale (js/app/kabbale.js). Réutilise les briques « kor- » et les étapes du Machiah (.mes-step) ; ici, les badges de niveau, l'arbre des séfirot et le compte de l'Omer. */
+.kab-badge { font-weight: 700; }
+.kab-badge-consensus { background: #dcfce7; color: #14532d; }
+.kab-badge-opinion { background: #fef3c7; color: #78350f; }
+.kab-badge-tradition { background: #e0e7ff; color: #312e81; }
+:root[data-theme="dark"] .kab-badge-consensus { background: #14532d; color: #dcfce7; }
+:root[data-theme="dark"] .kab-badge-opinion { background: #78350f; color: #fef3c7; }
+:root[data-theme="dark"] .kab-badge-tradition { background: #312e81; color: #e0e7ff; }
+.kab-when { font-weight: 700; color: var(--muted-text); }
+.kab-hint { text-align: center; }
+.kab-letter { color: var(--muted-text); }
+.kab-inapp { background: var(--surface-2); font-weight: 700; }
+.kab-people, .kab-books { margin-top: 8px; }
+.kab-go { min-height: 44px; }
+.kab-corr { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border-soft); }
+.kab-tree-box { max-width: 340px; margin: 6px auto 10px; }
+.kab-tree { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.kab-path { stroke: var(--border-soft); stroke-width: 2; fill: none; }
+.kab-path-daat { stroke-dasharray: 4 5; }
+.kab-node { --kab-c: #7a5c16; cursor: pointer; outline: none; }
+.kab-col-right { --kab-c: #2f6b8f; }
+.kab-col-left { --kab-c: #a14a3a; }
+.kab-node circle { fill: var(--surface); stroke: var(--kab-c); stroke-width: 3; transition: fill .15s; }
+.kab-uncounted circle { stroke-dasharray: 5 4; }
+.kab-node-he { fill: var(--text-dark); font-size: 15px; font-weight: 700; pointer-events: none; }
+.kab-node[aria-pressed="true"] circle { fill: var(--kab-c); }
+.kab-node[aria-pressed="true"] .kab-node-he { fill: #fff; }
+.kab-node:focus-visible circle { stroke-width: 5; }
+:root[data-theme="dark"] .kab-col-right { --kab-c: #6fb0d6; }
+:root[data-theme="dark"] .kab-col-left { --kab-c: #e08a78; }
+:root[data-theme="dark"] .kab-node:not(.kab-col-right):not(.kab-col-left) { --kab-c: #d9b45a; }
+:root[data-theme="dark"] .kab-node[aria-pressed="true"] .kab-node-he { fill: #111; }
+.kab-omer-out { margin: 8px 0 0; font-weight: 700; color: var(--text-dark); }
 /* Bibliothèque : les quatre modes de classement, dans l'habillage de la bande des rites du guide des bénédictions (.ben-rites) */
 .lib-modes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 /* Tanakh : bandes de 2 ou 3 cases ; `hidden` reste honoré malgré le display: grid ; l'espace entre les bandes remplace les anciens traits */

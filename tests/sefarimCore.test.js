@@ -17,7 +17,8 @@ test('chaque livre : une source et une licence admise, ses fichiers, et le bon n
         assert.ok(!ids.has(book.id), book.id + ' en double');
         ids.add(book.id);
         assert.ok(book.fr && book.he && book.author && book.desc, book.id + ' : titre, auteur, description');
-        (book.sources || [book.source]).forEach(s => assert.ok(LICENSES.indexOf(s.license) >= 0, book.id + ' : licence ' + s.license));
+        // Le Zohar (édition Sulam, 1945) : Sefaria ne précise pas la licence de cette version ; Ruben a choisi de l'inclure (voir scripts/build_sefarim.js). Aucun autre livre n'a cette exception.
+        (book.sources || [book.source]).forEach(s => assert.ok(LICENSES.indexOf(s.license) >= 0 || (book.id === 'zohar' && s.license === 'unknown'), book.id + ' : licence ' + s.license));
         book.parts.forEach(part => {
             assert.ok(part.fr, book.id + '/' + part.id + ' : nom français');
             assert.ok(part.group === -1 || book.groups[part.group], book.id + '/' + part.id + ' : groupe');
@@ -126,4 +127,14 @@ test('Likouté Moharan : les deux parties entières (286 et 125 enseignements), 
     assert.deepStrictEqual(unit, [286, 125]);
     assert.strictEqual(S.shelfOf('moharan'), 'pensee');
     (book.sources || [book.source]).forEach(s => assert.strictEqual(s.license, 'Public Domain'));
+});
+
+test('Le Zohar : toutes les parties (introduction, parachiot, Idra, ajouts), en araméen, dans « Pensée et Hassidout »', () => {
+    const book = S.find(index, 'zohar');
+    assert.ok(book);
+    assert.strictEqual(S.shelfOf('zohar'), 'pensee');
+    assert.strictEqual(S.total(book), 16852);
+    ['Introduction', 'Béréchit', 'Idra Rabba', 'Idra Zouta'].forEach(name => assert.ok(book.parts.some(p => p.fr === name), name));
+    assert.strictEqual(book.parts.length, 55);
+    assert.ok(book.parts.every(p => /[א-ת]/.test(p.he)), 'titres hébreux');
 });

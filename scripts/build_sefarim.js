@@ -122,6 +122,19 @@ const BOOKS = [
     { id: 'chemona-perakim', title: 'Eight Chapters', version: 'Wikisource', license: 'Public Domain', fr: 'Chemona Perakim', he: 'שמונה פרקים',
       author: 'Rambam, introduction à Pirké Avot (trad. hébraïque de Samuel ibn Tibbon)', desc: 'Les huit chapitres : l’âme, ses maladies et la voie du juste milieu.',
       names: { Introduction: 'Introduction', default: 'Chapitres' } },
+    // Le Zohar en araméen, tel que l'imprime l'édition Sulam (Jérusalem, 1945), sans voyelles ; les pages de Vilna sont celles où l'on cite le Zohar. Sefaria ne précise pas la licence de
+    // cette version (« unknown ») : le texte est celui d'un ouvrage du XIIIe siècle, mais l'édition est de 1945. L'indiquer dans le crédit (sefLicense, js/app/sefarim.js) ; à vérifier avant de publier.
+    { id: 'zohar', title: 'Zohar', version: 'Sulam Edition, Jerusalem 1945', license: 'unknown', fr: 'Le Zohar', he: 'ספר הזהר',
+      author: 'Rabbi Chimon bar Yo’haï et son école, selon la tradition ; diffusé en Espagne par Rabbi Moché de Léon, XIIIe siècle',
+      desc: 'Le « Livre de la Splendeur » : l’œuvre centrale de la Kabbale, un commentaire mystique de la Torah, en araméen, parachat après parachat.',
+      names: { Introduction: 'Introduction', Bereshit: 'Béréchit', Noach: 'Noa’h', 'Lech Lecha': 'Lekh Lékha', Vayera: 'Vayéra', 'Chayei Sara': '’Hayé Sara', Toldot: 'Toldot',
+          Vayetzei: 'Vayétsé', Vayishlach: 'Vayichla’h', Vayeshev: 'Vayéchev', Miketz: 'Mikets', Vayigash: 'Vayigach', Vayechi: 'Vaye’hi', Shemot: 'Chémot', Vaera: 'Vaéra', Bo: 'Bo',
+          Beshalach: 'Bechala’h', Yitro: 'Yitro', Mishpatim: 'Michpatim', Terumah: 'Téroumah', 'Sifra DiTzniuta': 'Sifra Ditsniouta', Tetzaveh: 'Tétsavé', 'Ki Tisa': 'Ki Tissa',
+          Vayakhel: 'Vayak’hel', Pekudei: 'Pékoudé', Vayikra: 'Vayikra', Tzav: 'Tsav', Shmini: 'Chémini', Tazria: 'Tazria', Metzora: 'Metsora', 'Achrei Mot': 'A’haré Mot',
+          Kedoshim: 'Kédochim', Emor: 'Émor', Behar: 'Béhar', Bechukotai: 'Be’houkotaï', Bamidbar: 'Bamidbar', Nasso: 'Nasso', 'Idra Rabba': 'Idra Rabba', 'Beha\'alotcha': 'Behaalotékha',
+          'Sh\'lach': 'Chela’h', Korach: 'Kora’h', Chukat: '’Houkat', Balak: 'Balak', Pinchas: 'Pin’has', Matot: 'Matot', Vaetchanan: 'Vaét’hanan', Eikev: 'Ékev', Shoftim: 'Chofetim',
+          'Ki Teitzei': 'Ki Tétsé', Vayeilech: 'Vayélekh', 'Ha\'Azinu': 'Haazinou', 'Idra Zuta': 'Idra Zouta', Addenda: 'Ajouts (Tossafot)', 'Volume I': 'Tome 1', 'Volume II': 'Tome 2',
+          'Volume III': 'Tome 3' } },
     { id: 'iggeret-haramban', title: 'Iggeret HaRamban', version: 'HeWiki', license: 'CC-BY-SA', fr: 'Iguéret HaRamban', he: 'אגרת הרמב״ן',
       author: 'Rabbi Moché ben Na’hman (Nahmanide), XIIIe siècle', desc: 'La lettre du Ramban à son fils : parler avec douceur, fuir la colère, cultiver l’humilité.', names: {} }
 ];

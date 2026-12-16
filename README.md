@@ -9,6 +9,11 @@ qui se remplit à chaque niveau réussi. Règles : `js/pathCore.js` ; questions 
 `js/pathLessons.js` ; écran : `js/app/path.js`. Le plan complet : `docs/le-chemin.md`. Les questions à faire relire par un rav :
 `docs/le-chemin-relecture.md` (`node scripts/path_review.js`).
 
+## La Kabbale et le Zohar
+
+Explorer › Maîtres et lignées › « Kabbale » : six onglets (ce que c'est, l'histoire, les dix séfirot sur un arbre à toucher avec Éin Sof, les quatre mondes et l'âme, l'Arizal, le Zohar, la pratique avec un calculateur de l'Omer). Chaque élément porte un badge consensus / opinion / tradition, comme le Machiah. Données : `js/kabbaleData.js` ; règles : `js/kabbaleCore.js` (testé dans `tests/kabbaleCore.test.js`) ; écran : `js/app/kabbale.js` ; textes : `tools.kab_*` de `ui/fr.json`. La note « à relire par un rav » est dans l'en-tête de `kabbaleData.js` seulement.
+Le Zohar en araméen (édition Sulam, 1945, via Sefaria : 55 parties, 16 852 paragraphes) est un livre de la Bibliothèque, rayon « Pensée et Hassidout » (`node scripts/build_sefarim.js zohar`). Sefaria n'indique pas de licence pour cette version (« unknown ») : le script et `tests/sefarimCore.test.js` l'admettent pour ce seul livre, et le crédit sous le texte le dit.
+
 ## Simulation de moment
 
 Réglages › Simulation de moment : on choisit un jour, une heure (24 h) et, en option, un lieu, et toute l'app les prend pour « maintenant » (Aujourd'hui, Zmanim, Siddour, calendrier), par exemple pour préparer Chaharit de Hanouka. L'heure est figée par défaut ; une barre « Simulation activée » avec « Revenir à aujourd'hui » reste en haut de l'écran. La série, l'expérience et le défi du jour ne sont pas enregistrés pendant la simulation ; rappels et widgets gardent le vrai moment. Horloge : `js/clockCore.js` (testée dans `tests/clockCore.test.js`) ; écran et barre : `js/app/simulation.js`.
