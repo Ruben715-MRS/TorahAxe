@@ -3313,11 +3313,11 @@ const SD_DAY_RULES = [
     { id: 'hanouka-chacharit', head: /^\s*שבת וראש חדש וחנוכה/, label: 'Chabbat, Roch \'Hodech et Hanouka', on: c => !!(c.flags.shabbat && c.flags.rc), toEnd: true },
     { id: 'tikoun-lea', head: /^בימים שאין אומרים תחנון לא יאמר פסוק/, usual: true, label: 'Verset « Ad ana bekhiya » (jours avec Tahanoun)', on: c => !c.flags.noTachanun },
     // Après Alénou (Chaharit de semaine) : tout est facultatif, donc replié (« selon le cas ») ; l'application ne sait pas si l'on dit les versets, le Kaddich ou les Téhilim.
-    // Le psaume 27 se dit de Roch 'Hodech Eloul à Hocha'ana Raba (certains le disent toute l'année) : ces jours-là, bloc doré « Aujourd'hui ». Le Kaddich 'Al Israël suit les versets.
+    // Le psaume 27 se dit de Roch 'Hodech Eloul à Hocha'ana Raba (certains le disent toute l'année) : ces jours-là, bloc doré « Aujourd'hui ». Le Kaddich Yé Chélama suit les versets.
     // fold : l'état est « selon le cas » (replié) tant que la règle on() ne dit pas « aujourd'hui » ; intro : la note du Maguen Avot, en tête du bloc.
     { id: 'chacharit-apres-alenou', head: /^יש נוהגים לומר פסוקים אלו/, fold: true, label: 'Versets « Vayomer im chamoa’ »', intro: 'Versets de guérison et de longue vie. Certains ont l’habitude de les réciter après la prière, puis les psaumes qui suivent.', until: /^יש האומרים מזמור זה/ },
-    { id: 'chacharit-apres-alenou', head: /^יש האומרים מזמור זה/, fold: true, label: 'Psaume 27', intro: '« LéDavid Adonaï ori ». Certains ne récitent ce psaume qu’entre Roch ’Hodech Eloul et Hocha’ana Raba.', on: c => sdElulToHoshanaRabba(c), until: /^קדיש על ישראל/ },
-    { id: 'chacharit-apres-alenou', head: /^קדיש על ישראל/, fold: true, label: 'Kaddich ’Al Israël', intro: 'On le dit si l’on a récité les versets ci-dessus (et, selon la période, le psaume 27).', until: /^מזמורים לשמירת חיילי ישראל/ },
+    { id: 'chacharit-apres-alenou', head: /^יש האומרים מזמור זה/, fold: true, label: 'Psaume 27', intro: '« LéDavid Adonaï ori ». Certains ne récitent ce psaume qu’entre Roch ’Hodech Eloul et Hocha’ana Raba.', on: c => sdElulToHoshanaRabba(c), until: /^קדיש יהא שלמא/ },
+    { id: 'chacharit-apres-alenou', head: /^קדיש יהא שלמא/, fold: true, label: 'Kaddich Yé Chélama', intro: 'On le dit si l’on a récité les versets ci-dessus (et, selon la période, le psaume 27).', until: /^מזמורים לשמירת חיילי ישראל/ },
     { id: 'chacharit-apres-alenou', head: /^מזמורים לשמירת חיילי ישראל/, fold: true, label: 'Téhilim pour les ’Hayalim', intro: 'Pour les soldats d’Israël. Lecture quotidienne de certaines communautés après Cha’harit : les psaumes 130, 121 et 20, puis la prière pour nos frères captifs ou en détresse.', toEnd: true }
 ];
 // Le jour de Hanouka (1 à 8) : le 25 Kislev est le 1er.
