@@ -586,7 +586,7 @@
                         'Il ne se lave pas les mains',
                         'Il dit seulement Acher yatsar'
                     ],
-                    explain: 'Pour moins qu’un kabeitsa (environ 55 g de pain selon les avis séfarades courants), on fait l’ablution sans sa bénédiction. Hamotsi se dit, lui, sur n’importe quelle quantité de pain.',
+                    explain: 'Pour moins qu’un kabeitsa (environ 55 g de pain selon les avis séfarades courants), on fait l’ablution sans sa bénédiction. Hamotsi se dit, lui, sur n’importe quelle quantité de pain.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 158:2',
                     review: false
                 },
@@ -768,7 +768,7 @@
                         'C’était l’amende imposée par Haman',
                         'C’est le cadeau donné à Esther par le roi'
                     ],
-                    explain: 'Le demi-sicle était collecté en Adar pour les sacrifices du Temple. Les Sages disent que ce don a devancé et annulé les sicles d’argent que Haman offrait au roi pour détruire les Juifs. Beaucoup de séfarades donnent la valeur d’environ 9 g d’argent pur, d’autres trois demi-pièces de la monnaie locale, de préférence avant Minha du jeûne d’Esther.',
+                    explain: 'Le demi-sicle était collecté en Adar pour les sacrifices du Temple. Les Sages disent que ce don a devancé et annulé les sicles d’argent que Haman offrait au roi pour détruire les Juifs. Beaucoup de séfarades donnent la valeur d’environ 9 g d’argent pur, d’autres trois demi-pièces de la monnaie locale, de préférence avant Minha du jeûne d’Esther.',
                     src: 'Chemot 30:13 ; Méguila 13b ; Rama, Ora’h ’Haïm 694:1 ; Yalkout Yossef',
                     review: false
                 },
@@ -5680,7 +5680,7 @@
                     id: 'ti-kippour-6',
                     q: 'Un malade doit manger à Kippour. Que fait-on ?',
                     choices: ['On suit l’avis du médecin', 'Il jeûne quand même', 'Il mange en cachette, sans demander', 'Il attend Né’ila'],
-                    explain: 'La vie passe avant tout : on suit le médecin et le Rav. Si cela suffit médicalement, on mange ou l’on boit de petites quantités espacées (selon Rav Ovadia Yossef, moins de 30 g de nourriture toutes les 9 minutes environ, moins de 30 ml de boisson toutes les 5 minutes) ; si le médecin exige davantage, on mange selon son besoin.',
+                    explain: 'La vie passe avant tout : on suit le médecin et le Rav. Si cela suffit médicalement, on mange ou l’on boit de petites quantités espacées (selon Rav Ovadia Yossef, moins de 30 g de nourriture toutes les 9 minutes environ, moins de 30 ml de boisson toutes les 5 minutes) ; si le médecin exige davantage, on mange selon son besoin.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 618 ; Yoma 82a-83a ; Yalkout Yossef',
                     review: false
                 },
@@ -7068,7 +7068,7 @@
             points: [
                 'Après les toilettes : se laver les mains (le robinet suffit), s’essuyer, dire Acher yatsar.',
                 'Avant le pain : ablution avec récipient et bénédiction, puis Hamotsi sans interruption.',
-                'Pour moins qu’un kabeitsa de pain (environ 55 g) : ablution sans bénédiction.',
+                'Pour moins qu’un kabeitsa de pain (environ 55 g) : ablution sans bénédiction.',
                 'Aussi sans bénédiction : après s’être coupé les ongles ou les cheveux, en sortant d’un cimetière…'
             ],
             src: 'Choulhan Aroukh, Ora’h ’Haïm 4:18, 7, 158 et 166'
@@ -7085,7 +7085,7 @@
             points: [
                 'Le jeûne d’Esther : le 13 Adar, de l’aube à la sortie des étoiles ; avancé au jeudi si le 13 tombe un Chabbat.',
                 'Il rappelle le jeûne des Juifs le jour de la bataille. Femmes enceintes, qui allaitent ou qui viennent d’accoucher, et malades (même légers) en sont dispensés.',
-                'Avant Minha du jeûne, un don en souvenir du demi-sicle (environ 9 g d’argent, ou trois demi-pièces) ; le Chabbat d’avant, la lecture de Zakhor.'
+                'Avant Minha du jeûne, un don en souvenir du demi-sicle (environ 9 g d’argent, ou trois demi-pièces) ; le Chabbat d’avant, la lecture de Zakhor.'
             ],
             src: 'Choulhan Aroukh, Ora’h ’Haïm 685 et 686'
         },
@@ -7319,7 +7319,7 @@
         'priere-1': {
             points: [
                 'Chaharit, Minha, Arvit : instituées par Avraham, Its’hak et Ya’akov, à la place des sacrifices quotidiens.',
-                'Chaharit jusqu’à la fin de la 4e heure ; Minha avant le coucher du soleil (a posteriori, jusqu’à environ 13 min 30 après).',
+                'Chaharit jusqu’à la fin de la 4e heure ; Minha avant le coucher du soleil (a posteriori, jusqu’à environ 13 min 30 après).',
                 'Prier avec un minyan, tourné vers Jérusalem. Une Amida manquée se compense à la suivante.'
             ],
             src: 'Berakhot 26b ; Choulhan Aroukh, Ora’h ’Haïm 89 à 108 et 233'

@@ -179,7 +179,7 @@
     function formatDuration(minutes) {
         if (!isFinite(minutes) || minutes <= 0) return '';
         var total = Math.round(minutes);
-        if (total < 1) return '< 1 min';
+        if (total < 1) return '< 1 min';
         var h = Math.floor(total / 60);
         var m = total % 60;
         if (h === 0) return m + ' min';

@@ -35,7 +35,7 @@
             id: 'chai', theme: 'vie', kind: 'single', value: 18,
             words: [{ he: 'חי', tr: 'Haï', fr: 'vivant, vie' }],
             title: 'Haï : la vie',
-            note: 'La plus connue dans la vie juive quotidienne : on offre des sommes en multiples de 18 (18 €, 36 €, 180 €…) pour souhaiter « la vie ».'
+            note: 'La plus connue dans la vie juive quotidienne : on offre des sommes en multiples de 18 (18 €, 36 €, 180 €…) pour souhaiter « la vie ».'
         },
         {
             id: 'echad-ahava', theme: 'vie', kind: 'equal', value: 13,
