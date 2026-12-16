@@ -20278,3 +20278,6 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .lex-sugg-none { margin: 0; padding: 14px; font-size: 14px; color: var(--muted-text); }
 #screen-tool-lexicon.is-lex-typing .tool-panel > :not(.tool-field):not(.lex-sugg) { display: none; }
 .lex-picked-all { align-self: flex-start; }
+
+/* Dictionnaire : le bouton « S'entraîner » est centré dans la ligne, texte compris. */
+#screen-tool-lexicon .lex-train-btn { align-self: center; align-items: center; text-align: center; }
