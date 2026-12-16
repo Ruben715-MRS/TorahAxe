@@ -16,10 +16,6 @@ test('classify : les textes de data/ sont des données, même inconnus', () => {
     assert.strictEqual(O.classify(SCOPE + 'data/siddur/fr/arvit-amida.json', SCOPE, SHELL), 'data');
 });
 
-test('classify : le suivi du visage (assets/vendor/) se range comme une donnée, à la demande', () => {
-    assert.strictEqual(O.classify(SCOPE + 'assets/vendor/mediapipe/wasm/vision_wasm_internal.wasm', SCOPE, SHELL), 'data');
-});
-
 test('classify : le reste passe sans le service worker (autre origine, fichier hors liste, sw.js lui-même)', () => {
     assert.strictEqual(O.classify('https://geocoding-api.open-meteo.com/v1/search?name=Paris', SCOPE, SHELL), 'skip');
     assert.strictEqual(O.classify(SCOPE + 'js/inconnu.js', SCOPE, SHELL), 'skip');

@@ -8,8 +8,7 @@ const crypto = require('crypto');
 const SHELL_FILES = ['index.html', 'manifest.webmanifest', 'apple_icon.jpg'];
 const SHELL_DIRS = ['css', 'js', 'ui', 'assets'];
 // Rangés nulle part : sources de build, licences, et la police d'icônes (jamais utilisée : 1,1 Mo pour rien).
-// assets/vendor/ : le suivi du visage (js/app/tefilin.js), 19 Mo, téléchargé seulement si on l'active (sw.js le range alors comme une donnée).
-const SKIP = /(^|\/)(tailwind-input\.css|material-symbols-outlined\.woff2|\.DS_Store)$|\.(txt|map|md)$|^assets\/vendor\//;
+const SKIP = /(^|\/)(tailwind-input\.css|material-symbols-outlined\.woff2|\.DS_Store)$|\.(txt|map|md)$/;
 
 function walk(root, dir, out) {
     const abs = path.join(root, dir);

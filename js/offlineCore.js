@@ -35,8 +35,6 @@
         var rel = relativePath(url, scope);
         if (rel === null) return 'skip';
         if (rel.indexOf('data/') === 0) return 'data';
-        // Les gros fichiers chargés à la demande (le suivi du visage des téfilines, 19 Mo) : hors de la coquille, rangés comme des données à la première utilisation.
-        if (rel.indexOf('assets/vendor/') === 0) return 'data';
         if (shell && shell.has(rel)) return 'shell';
         return 'skip';
     }

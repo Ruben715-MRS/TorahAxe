@@ -277,102 +277,15 @@ function tfArt(id) {
 }
 
 // --- Le miroir ---------------------------------------------------------------------------------------------------------------------------------
-// Deux façons de placer le calque. Le suivi du visage (MediaPipe Face Landmarker, dans assets/vendor/mediapipe/, chargé seulement quand on l'utilise) :
-// l'axe et le boîtier suivent la tête, l'utilisateur ne règle qu'une fois la racine de ses cheveux d'origine (`lift`). Sans suivi (appareil trop ancien,
-// suivi coupé, visage perdu) : deux lignes fixes qu'on glisse soi-même. Le calcul se fait sur l'appareil ; aucune image ne sort du téléphone.
-const TF_TRACK_KEY = 'tefilinTrack';
-const TF_DETECT_MS = 66;          // ~15 analyses par seconde : assez pour suivre la tête, sans chauffer le téléphone
-const TF_LOST_MS = 700;           // visage perdu depuis plus longtemps : on revient au calque fixe
-let tfTracker = null;             // null | 'loading' | 'failed' | le FaceLandmarker prêt
-let tfTrackError = '';
-let tfFace = null;                // les points du visage sur la scène (lissés), ou null
-let tfFaceAt = 0;
-let tfLastDetect = 0;
-let tfRaf = 0;
-let tfLastGuide = null;           // le dernier calque suivi dessiné (pour glisser la ligne des cheveux)
-let tfDragY = null;
-
 function tfCameraAvailable() {
     return typeof navigator !== 'undefined' && navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === 'function';
-}
-function tfTrackWanted() {
-    try { return localStorage.getItem(TF_TRACK_KEY) !== 'off'; } catch (e) { return true; }
-}
-function tfSetTrackWanted(on) {
-    try { localStorage.setItem(TF_TRACK_KEY, on ? 'on' : 'off'); } catch (e) { /* valable pour cette séance */ }
-}
-// Le moteur demande le WebAssembly SIMD (iOS 16.4 et plus, navigateurs récents).
-function tfTrackSupported() {
-    try {
-        return typeof WebAssembly === 'object' && WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11]));
-    } catch (e) { return false; }
-}
-function tfTracking() { return tfFacing === 'user' && tfTrackWanted() && tfTrackSupported() && tfTracker !== 'failed'; }
-function tfVendorUrl(file) { return new URL('assets/vendor/mediapipe/' + file, document.baseURI).href; }
-// Séparé pour que les tests puissent fournir un faux moteur.
-function tfLoadVision() { return import(tfVendorUrl('vision_bundle.js')); }
-
-function tfEnsureTracker() {
-    if (tfTracker && tfTracker !== 'failed') return;
-    tfTracker = 'loading';
-    tfTrackError = '';
-    const options = delegate => ({ baseOptions: { modelAssetPath: tfVendorUrl('face_landmarker.task'), delegate: delegate }, runningMode: 'VIDEO', numFaces: 1 });
-    Promise.resolve().then(tfLoadVision).then(vision => vision.FilesetResolver.forVisionTasks(tfVendorUrl('wasm')).then(files =>
-        vision.FaceLandmarker.createFromOptions(files, options('GPU')).catch(() => vision.FaceLandmarker.createFromOptions(files, options('CPU')))
-    )).then(landmarker => {
-        tfTracker = landmarker;
-        if (tfStream) tfLoop();
-        tfStatus('');
-    }).catch(err => {
-        tfTracker = 'failed';
-        tfTrackError = String((err && err.message) || err || '');
-        if (tfTab === 'mirror') tfRender();
-    });
-}
-
-function tfLoop() {
-    if (tfRaf || !tfStream || !tfTracking()) return;
-    const step = () => {
-        tfRaf = 0;
-        if (!tfStream || !tfTracking() || tfTab !== 'mirror') return;
-        tfDetect();
-        tfRaf = requestAnimationFrame(step);
-    };
-    tfRaf = requestAnimationFrame(step);
-}
-function tfStopLoop() {
-    if (tfRaf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(tfRaf);
-    tfRaf = 0;
-}
-
-function tfNow() { return typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now(); }
-function tfDetect() {
-    const video = toolEl('tf-video'), stage = toolEl('tf-stage');
-    if (!video || !stage || tfFrozen || typeof tfTracker !== 'object' || !tfTracker || !(video.readyState >= 2) || !video.videoWidth) return;
-    const now = tfNow();
-    if (now - tfLastDetect < TF_DETECT_MS) return;
-    tfLastDetect = now;
-    let result = null;
-    try { result = tfTracker.detectForVideo(video, now); } catch (e) { return; }
-    const raw = TefilinCore.pickLandmarks(result && result.faceLandmarks && result.faceLandmarks[0]);
-    if (raw) {
-        const map = TefilinCore.coverMap(video.videoWidth, video.videoHeight, stage.clientWidth || 300, stage.clientHeight || 400, true);
-        const pts = {};
-        Object.keys(raw).forEach(k => { pts[k] = map(raw[k]); });
-        tfFace = TefilinCore.smoothPoints(tfFace, pts, 0.45);
-        tfFaceAt = now;
-    } else if (tfFace && now - tfFaceAt > TF_LOST_MS) tfFace = null;
-    tfDrawOverlay();
 }
 
 function tfRenderMirror(body) {
     tfLoadMirror();
-    const tracking = tfTracking();
-    const intro = tfEl('p', 'tf-intro', tfFacing !== 'user'
-        ? 'Caméra arrière : une autre personne vérifie le nœud derrière votre tête (au centre, sur la base du crâne) ou la téfila du bras.'
-        : tracking
-            ? 'Le calque suit votre visage : l\'axe passe entre vos yeux. Réglez une fois la ligne orange sur la racine de vos cheveux d\'origine (glissez-la, ou ▲ ▼) : le carré vert montre où poser le boîtier.'
-            : 'Votre téléphone sert de miroir. Glissez la ligne horizontale sur la racine de vos cheveux d\'origine et la ligne verticale entre vos yeux : le carré montre où poser le boîtier.');
+    const intro = tfEl('p', 'tf-intro', tfFacing === 'user'
+        ? 'Votre téléphone sert de miroir. Glissez la ligne horizontale sur la racine de vos cheveux d\'origine et la ligne verticale entre vos yeux : le carré montre où poser le boîtier.'
+        : 'Caméra arrière : une autre personne vérifie le nœud derrière votre tête (au centre, sur la base du crâne) ou la téfila du bras.');
     body.appendChild(intro);
 
     const stage = tfEl('div', 'tf-stage' + (tfFacing === 'user' ? ' is-selfie' : ''));
@@ -411,49 +324,22 @@ function tfRenderMirror(body) {
     controls.appendChild(flip);
     body.appendChild(controls);
 
+    // Les mêmes réglages au clavier ou d'un doigt, sans glisser.
     if (tfFacing === 'user') {
-        // Le suivi du visage : proposé seulement si l'appareil sait le faire.
-        if (tfTrackSupported()) {
-            const row = tfEl('label', 'tf-switch');
-            const box = tfEl('input');
-            box.type = 'checkbox';
-            box.id = 'tf-track';
-            box.checked = tfTrackWanted();
-            box.onchange = () => {
-                tfSetTrackWanted(box.checked);
-                if (box.checked && tfTracker === 'failed') tfTracker = null;
-                tfFace = null; tfStopLoop();
-                tfRender();
-            };
-            row.appendChild(box);
-            row.appendChild(tfEl('span', '', 'Suivre mon visage automatiquement'));
-            body.appendChild(row);
-            if (tfTracker === 'failed' && tfTrackWanted()) body.appendChild(tfEl('p', 'tf-note', 'Le suivi du visage n\'a pas pu démarrer sur cet appareil : réglez les deux lignes à la main.'));
-        }
-        // Les mêmes réglages au clavier ou d'un doigt, sans glisser. Avec le suivi, seule la ligne des cheveux se règle.
         const nudge = tfEl('div', 'tf-nudge');
         nudge.setAttribute('role', 'group');
         nudge.setAttribute('aria-label', 'Ajuster les repères');
-        const moves = [['hair', -0.01, 'Racine plus haut', '▲'], ['hair', 0.01, 'Racine plus bas', '▼']];
-        if (!tracking) moves.push(['axis', -0.01, 'Axe vers la gauche', '◀'], ['axis', 0.01, 'Axe vers la droite', '▶']);
-        moves.forEach(([key, step, label, sign]) => {
+        [['hair', -0.01, 'Racine plus haut', '▲'], ['hair', 0.01, 'Racine plus bas', '▼'], ['axis', -0.01, 'Axe vers la gauche', '◀'], ['axis', 0.01, 'Axe vers la droite', '▶']].forEach(([key, step, label, sign]) => {
             const b = tfEl('button', 'tf-nudge-btn', sign);
             b.type = 'button';
             b.setAttribute('aria-label', label);
             b.title = label;
-            b.onclick = () => {
-                const change = tfTracking() && key === 'hair' ? { lift: tfMirror.lift - step } : { [key]: tfMirror[key] + step };
-                tfMirror = TefilinCore.normMirror(Object.assign({}, tfMirror, change));
-                tfSaveMirror(); tfDrawOverlay();
-            };
+            b.onclick = () => { tfMirror = TefilinCore.normMirror(Object.assign({}, tfMirror, { [key]: tfMirror[key] + step })); tfSaveMirror(); tfDrawOverlay(); };
             nudge.appendChild(b);
         });
-        const reset = tfEl('button', 'tf-link', tracking ? 'Ligne par défaut' : 'Recentrer');
+        const reset = tfEl('button', 'tf-link', 'Recentrer');
         reset.type = 'button';
-        reset.onclick = () => {
-            tfMirror = TefilinCore.normMirror(tfTracking() ? Object.assign({}, tfMirror, { lift: TefilinCore.MIRROR_DEFAULT.lift }) : Object.assign({}, TefilinCore.MIRROR_DEFAULT, { lift: tfMirror.lift }));
-            tfSaveMirror(); tfDrawOverlay();
-        };
+        reset.onclick = () => { tfMirror = TefilinCore.normMirror(TefilinCore.MIRROR_DEFAULT); tfSaveMirror(); tfDrawOverlay(); };
         nudge.appendChild(reset);
         body.appendChild(nudge);
     }
@@ -468,20 +354,16 @@ function tfRenderMirror(body) {
         'Au bras : le boîtier est sur la moitié basse du biceps, tourné vers le cœur.'
     ]).forEach(text => checks.appendChild(tfEl('li', '', text)));
     body.appendChild(checks);
-    body.appendChild(tfEl('p', 'tf-note', 'L\'image reste sur votre téléphone : rien n\'est enregistré ni envoyé, le suivi du visage se calcule sur l\'appareil. Le calque est une aide : la caméra ne peut pas savoir où était la racine d\'origine de vos cheveux. En cas de doute, demandez à votre rabbin.'));
+    body.appendChild(tfEl('p', 'tf-note', 'L\'image reste sur votre téléphone : rien n\'est enregistré ni envoyé. Le calque est une aide : la caméra ne peut pas savoir où était la racine d\'origine de vos cheveux. En cas de doute, demandez à votre rabbin.'));
 
     if (tfStream) { video.srcObject = tfStream; tfPlay(video); }
     tfStatus(tfStream ? '' : 'Touchez « Ouvrir la caméra ».');
-    if (tfStream && tracking) {
-        if (tfTracker === null || tfTracker === 'loading') { tfStatus('Chargement du suivi du visage…'); tfEnsureTracker(); }
-        else tfLoop();
-    }
     tfDrawOverlay();
 }
 
 function tfStatus(text) {
     const s = toolEl('tf-status');
-    if (s && s.textContent !== text) { s.textContent = text; s.classList.toggle('hidden', !text); }
+    if (s) { s.textContent = text; s.classList.toggle('hidden', !text); }
 }
 function tfPlay(video) {
     try { const p = video.play(); if (p && typeof p.catch === 'function') p.catch(() => {}); } catch (e) { /* lecture refusée : l'image reste figée */ }
@@ -510,8 +392,6 @@ function tfStopCamera() {
     tfSession++;
     tfFrozen = false;
     tfDrag = null;
-    tfStopLoop();
-    tfFace = null;
     if (tfStream) { tfStream.getTracks().forEach(tr => tr.stop()); tfStream = null; }
     const video = toolEl('tf-video');
     if (video) { try { video.pause(); } catch (e) { /* déjà arrêtée */ } video.srcObject = null; }
@@ -526,8 +406,7 @@ function tfToggleFreeze() {
     if (b) b.textContent = tfFrozen ? 'Reprendre' : 'Figer l\'image';
 }
 
-// Le calque, à la taille réelle de la scène. Visage suivi : l'axe du visage, la ligne des cheveux et le boîtier, tournés avec la tête.
-// Sinon : l'ovale où placer son visage, les deux lignes réglées à la main et la place du boîtier.
+// Le calque, à la taille réelle de la scène : l'ovale du visage, l'axe, la ligne des cheveux, la place du boîtier.
 function tfDrawOverlay() {
     const svg = toolEl('tf-overlay');
     const stage = toolEl('tf-stage');
@@ -535,28 +414,12 @@ function tfDrawOverlay() {
     const w = stage.clientWidth || 300, h = stage.clientHeight || 400;
     svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
     while (svg.firstChild) svg.removeChild(svg.firstChild);
-    tfLastGuide = null;
+    const g = TefilinCore.mirrorGuide(w, h, tfLoadMirror());
     if (tfFacing !== 'user') {
         svg.appendChild(tfSvg('line', { x1: w / 2, y1: 0, x2: w / 2, y2: h, class: 'tf-ov-axis' }));
         return;
     }
-    const tracked = tfTracking() && tfFace ? TefilinCore.faceGuide(tfFace, tfLoadMirror().lift) : null;
-    if (tracked) {
-        tfLastGuide = tracked;
-        const b = tracked.box;
-        svg.appendChild(tfSvg('rect', { x: b.cx - b.size / 2, y: b.cy - b.size / 2, width: b.size, height: b.size, rx: 3, class: 'tf-ov-box', transform: 'rotate(' + b.angle.toFixed(2) + ' ' + b.cx.toFixed(1) + ' ' + b.cy.toFixed(1) + ')' }));
-        svg.appendChild(tfSvg('line', { x1: tracked.axis.x1, y1: tracked.axis.y1, x2: tracked.axis.x2, y2: tracked.axis.y2, class: 'tf-ov-axis' }));
-        svg.appendChild(tfSvg('line', { x1: tracked.hair.x1, y1: tracked.hair.y1, x2: tracked.hair.x2, y2: tracked.hair.y2, class: 'tf-ov-hair' }));
-        svg.appendChild(tfSvg('circle', { cx: Math.max(14, Math.min(w - 14, tracked.hair.x2)), cy: Math.max(14, Math.min(h - 14, tracked.hair.y2)), r: 9, class: 'tf-ov-handle' }));
-        svg.appendChild(tfSvg('text', { x: Math.max(6, Math.min(tracked.hair.x1, tracked.hair.x2)), y: Math.max(14, Math.min(tracked.hair.y1, tracked.hair.y2) - 8), class: 'tf-ov-label' }, 'racine des cheveux'));
-        svg.appendChild(tfSvg('text', { x: b.cx, y: Math.max(14, b.cy - b.size / 2 - 8), 'text-anchor': 'middle', class: 'tf-ov-label' }, 'boîtier'));
-        tfStatus(Math.abs(tracked.roll) > 8 ? 'Tenez la tête droite, face à l\'écran.' : tracked.faceW < w * 0.3 ? 'Approchez un peu le téléphone.' : '');
-        return;
-    }
-    if (tfTracking() && tfStream && typeof tfTracker === 'object' && tfTracker) tfStatus('Placez votre visage face à l\'écran.');
-    const g = TefilinCore.mirrorGuide(w, h, tfLoadMirror());
     svg.appendChild(tfSvg('ellipse', { cx: g.oval.cx, cy: g.oval.cy, rx: g.oval.rx, ry: g.oval.ry, class: 'tf-ov-oval' }));
-    if (tfTracking()) return;          // en attendant le visage : seulement l'ovale
     svg.appendChild(tfSvg('rect', { x: g.box.x, y: g.box.y, width: g.box.w, height: g.box.h, rx: 3, class: 'tf-ov-box' }));
     svg.appendChild(tfSvg('line', { x1: g.axisX, y1: 0, x2: g.axisX, y2: h, class: 'tf-ov-axis' }));
     svg.appendChild(tfSvg('line', { x1: 0, y1: g.hairY, x2: w, y2: g.hairY, class: 'tf-ov-hair' }));
@@ -566,34 +429,26 @@ function tfDrawOverlay() {
     svg.appendChild(tfSvg('text', { x: g.box.x + g.box.w / 2, y: Math.max(14, g.box.y - 6), 'text-anchor': 'middle', class: 'tf-ov-label' }, 'boîtier'));
 }
 
-// Glisser d'un doigt. Visage suivi : on monte ou descend la ligne des cheveux. Sinon : le repère le plus proche (la ligne des cheveux ou l'axe) suit le doigt.
+// Glisser d'un doigt : on prend le repère le plus proche (la ligne des cheveux ou l'axe) et on le suit.
 function tfBindDrag(stage) {
     const point = e => {
         const r = stage.getBoundingClientRect();
-        return { x: (e.clientX - r.left) / (r.width || 1), y: (e.clientY - r.top) / (r.height || 1), py: e.clientY };
+        return { x: (e.clientX - r.left) / (r.width || 1), y: (e.clientY - r.top) / (r.height || 1) };
     };
     stage.addEventListener('pointerdown', e => {
         if (tfFacing !== 'user') return;
         const p = point(e);
-        if (tfTracking()) {
-            if (!tfLastGuide) return;
-            tfDrag = 'lift';
-            tfDragY = p.py;
-        } else tfDrag = Math.abs(p.y - tfMirror.hair) * 1.4 <= Math.abs(p.x - tfMirror.axis) ? 'hair' : 'axis';
+        tfDrag = Math.abs(p.y - tfMirror.hair) * 1.4 <= Math.abs(p.x - tfMirror.axis) ? 'hair' : 'axis';
         if (stage.setPointerCapture) { try { stage.setPointerCapture(e.pointerId); } catch (err) { /* pointeur déjà relâché */ } }
-        if (tfDrag !== 'lift') tfMove(p);
+        tfMove(p);
         e.preventDefault();
     });
     stage.addEventListener('pointermove', e => { if (tfDrag) { tfMove(point(e)); e.preventDefault(); } });
-    const end = () => { if (tfDrag) { tfDrag = null; tfDragY = null; tfSaveMirror(); } };
+    const end = () => { if (tfDrag) { tfDrag = null; tfSaveMirror(); } };
     stage.addEventListener('pointerup', end);
     stage.addEventListener('pointercancel', end);
 }
 function tfMove(p) {
-    if (tfDrag === 'lift') {
-        if (!tfLastGuide) return;
-        tfMirror = TefilinCore.normMirror(Object.assign({}, tfMirror, { lift: TefilinCore.liftAfterDrag(tfMirror.lift, p.py - tfDragY, tfLastGuide.faceH) }));
-        tfDragY = p.py;
-    } else tfMirror = TefilinCore.normMirror(Object.assign({}, tfMirror, tfDrag === 'hair' ? { hair: p.y } : { axis: p.x }));
+    tfMirror = TefilinCore.normMirror(Object.assign({}, tfMirror, tfDrag === 'hair' ? { hair: p.y } : { axis: p.x }));
     tfDrawOverlay();
 }
