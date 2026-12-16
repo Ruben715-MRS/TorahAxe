@@ -20324,8 +20324,8 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .lex-sugg-row.is-clip .lex-sugg-txt small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 
 /* Téfilines (js/app/tefilin.js) : la pose pas à pas, les halakhot, le miroir. */
-#screen-tool-tefilin { --tf-gold: #c9971a; --tf-ok: #2f8a4c; --tf-no: #c0392b; --tf-skin: #ecc9a7; --tf-skin-line: #b98a63; --tf-hair: #3b2b20; --tf-ink: #111; }
-:root[data-theme="dark"] #screen-tool-tefilin { --tf-gold: #e6b84a; --tf-ok: #5fc27f; --tf-no: #ef6b5c; --tf-skin: #c9a283; --tf-skin-line: #8d6a4e; --tf-hair: #241a14; --tf-ink: #050505; }
+#screen-tool-tefilin, #screen-tool-mezouza { --tf-gold: #c9971a; --tf-ok: #2f8a4c; --tf-no: #c0392b; --tf-skin: #ecc9a7; --tf-skin-line: #b98a63; --tf-hair: #3b2b20; --tf-ink: #111; }
+:root[data-theme="dark"] #screen-tool-tefilin, #screen-tool-mezouza { --tf-gold: #e6b84a; --tf-ok: #5fc27f; --tf-no: #ef6b5c; --tf-skin: #c9a283; --tf-skin-line: #8d6a4e; --tf-hair: #241a14; --tf-ink: #050505; }
 .tf-panel { max-width: 640px; }
 .tf-body { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
 .tf-rite { margin: 0; font-size: 14px; color: var(--muted-text); }
@@ -20394,3 +20394,28 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .sd-tefilin-guide-title { font-weight: 700; font-size: 15px; color: var(--primary-blue); }
 :root[data-theme="dark"] .sd-tefilin-guide-title { color: var(--text-dark); }
 .sd-tefilin-guide-sub { font-size: 13px; color: var(--muted-text); }
+
+/* Mezouza (js/app/mezouza.js) : reprend les cartes et les schémas des Téfilines. */
+#screen-tool-mezouza { --mz-wood: #c99a6b; --mz-wood-line: #8a6440; --mz-parch: #f3e6c8; }
+:root[data-theme="dark"] #screen-tool-mezouza { --mz-wood: #8f6a47; --mz-wood-line: #5e432b; --mz-parch: #d9c9a3; }
+.tf-art .mz-frame { fill: color-mix(in srgb, var(--surface) 70%, var(--mz-wood)); stroke: var(--mz-wood-line); stroke-width: 2; }
+.tf-art .mz-post { fill: var(--mz-wood); stroke: var(--mz-wood-line); stroke-width: 1.5; }
+.tf-art .mz-leaf { fill: var(--surface); stroke: var(--mz-wood-line); stroke-width: 1.5; }
+.tf-art .mz-wall { fill: color-mix(in srgb, var(--mz-wood) 35%, var(--surface)); stroke: var(--mz-wood-line); stroke-width: 1.5; }
+.tf-art .mz-case { fill: #c9a24a; stroke: #7b5d17; stroke-width: 1.4; }
+.tf-art .mz-shin { font: 700 8px 'HX Frank', 'Times New Roman', serif; fill: #4a3608; }
+.tf-art .mz-parchment { fill: var(--mz-parch); stroke: var(--mz-wood-line); stroke-width: 1.2; }
+.tf-art .mz-ink { fill: none; stroke: #3a2a1a; stroke-width: 2.2; stroke-dasharray: 3 2; }
+.mz-passages { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.mz-passages .tf-btn { flex: 1 1 150px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: start; }
+.mz-passage-ref { font-size: 13px; font-weight: 500; opacity: .8; }
+.mz-calc { margin-top: 12px; padding: 12px; border-radius: 14px; background: color-mix(in srgb, var(--primary-blue) 6%, var(--surface)); border: 1px solid var(--border-soft); }
+.mz-calc-label { display: block; font-size: 14px; font-weight: 600; }
+.mz-calc-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.mz-calc-input { width: 110px; }
+.mz-calc-unit { font-size: 15px; color: var(--muted-text); }
+.mz-calc-result { margin: 10px 0 0; font-size: 15px; line-height: 1.45; font-weight: 600; }
+.mz-table { overflow-x: auto; margin-top: 10px; }
+.mz-table table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.4; }
+.mz-table th, .mz-table td { padding: 7px 8px; border: 1px solid var(--border-soft); text-align: start; vertical-align: top; }
+.mz-table thead th { background: color-mix(in srgb, var(--primary-blue) 8%, var(--surface)); }
