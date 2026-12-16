@@ -17724,7 +17724,6 @@ body > .list-screen.reader-screen { padding-top: 0; }
 .zm-fav { display: flex; gap: 6px; align-items: stretch; }
 .zm-fav .zm-result { flex: 1; }
 .zm-fav-del { flex: none; width: 44px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); color: var(--muted-text); font: inherit; cursor: pointer; }
-.zm-gps { align-self: flex-start; }
 /* Les deux boutons de position, sur une même ligne : petits, sans contour, en gris foncé. */
 .zm-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 18px; }
 .zm-actions .tool-history-chip { min-height: 0; padding: 4px 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: #4a4f5c; font-size: 13px; }

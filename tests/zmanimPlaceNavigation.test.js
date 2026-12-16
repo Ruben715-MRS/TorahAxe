@@ -84,3 +84,59 @@ test('un lieu invalide conserve le sélecteur et ne quitte pas le parcours de ch
     assert.equal(h.run('zmPlaceReturn'), 'screen-main');
     assert.equal(h.messages.length, 1);
 });
+
+function withLocation(h, pos) {
+    h.context.TorahAxeLocation = { isSupported: () => true, locate: () => Promise.resolve(pos), status: () => Promise.resolve('granted'), currentPosition: () => Promise.resolve(pos) };
+    h.context.fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve({ city: 'Marseille' }) });
+    h.context.setTimeout = () => 0;
+    h.context.clearTimeout = () => {};
+}
+const settle = () => new Promise(resolve => setImmediate(resolve));
+const marseille = { lat: 43.2965, lon: 5.3698 };
+
+test('« Utiliser ma position » propose aussitôt de suivre les déplacements, avant de revenir à l’accueil', async () => {
+    const h = setup();
+    withLocation(h, marseille);
+    h.context.zmChoosePlaceFromHome();
+    h.context.zmLocate();
+    for (let i = 0; i < 5; i++) await settle();
+    assert.ok(h.run('zmFollowOffer'), 'le volet de suivi est ouvert');
+    assert.deepEqual(h.screens, ['screen-tool-zmanim'], 'on reste sur le choix du lieu tant que le volet attend');
+    assert.equal(h.storage.get('zmanimPlaceGps'), 'true');
+    h.context.zmFollowAnswer(true);
+    assert.equal(h.storage.get('zmanimFollow'), 'true');
+    assert.equal(h.run('zmFollowOffer'), null);
+    assert.deepEqual(h.screens, ['screen-tool-zmanim', 'screen-main']);
+});
+
+test('« Pas maintenant » ferme le volet sans activer le suivi', async () => {
+    const h = setup();
+    withLocation(h, marseille);
+    h.context.openTool();
+    h.context.zmLocate();
+    for (let i = 0; i < 5; i++) await settle();
+    h.context.zmFollowAnswer(false);
+    assert.notEqual(h.storage.get('zmanimFollow'), 'true');
+    assert.equal(h.run('zmFollowOffer'), null);
+    assert.ok(h.run('zmPlaceIsGps()'));
+});
+
+test('le volet ne revient pas quand le suivi est déjà actif', async () => {
+    const h = setup();
+    withLocation(h, marseille);
+    h.storage.set('zmanimFollow', 'true');
+    h.context.openTool();
+    h.context.zmLocate();
+    for (let i = 0; i < 5; i++) await settle();
+    assert.equal(h.run('zmFollowOffer'), null);
+});
+
+test('choisir une ville à la main met le suivi des déplacements en pause', () => {
+    const h = setup();
+    h.storage.set('zmanimFollow', 'true');
+    h.context.openTool();
+    h.context.zmUsePlace(paris);
+    assert.equal(h.storage.get('zmanimFollow'), 'false');
+    assert.equal(h.storage.get('zmanimPlaceGps'), 'false');
+    assert.deepEqual(h.messages, ['tools.zm_follow_paused']);
+});

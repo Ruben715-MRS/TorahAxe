@@ -411,3 +411,73 @@
 @media (pointer: coarse) {
     .zm-week-view .zm-seg-btn { min-height: 44px; }
 }
+
+/* --- Choix du lieu : la position d'abord, puis « ou », la recherche et les favoris (js/app/zmanim.js, zmPlaceEditor) --- */
+.zm-editor .tool-h { margin: 4px 2px 0; font-size: 16px; font-weight: 700; color: var(--text-dark); }
+.zm-editor .zm-manual summary { font-size: 14px; font-weight: 600; color: var(--muted-text); }
+.zm-gps-main { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 12px 14px; border: 0; border-radius: 16px; background: linear-gradient(165deg, #001a4b 0%, #0a2766 100%); color: #fff; font: inherit; text-align: left; cursor: pointer; box-shadow: var(--card-shadow); }
+.zm-gps-main:disabled { cursor: progress; opacity: .85; }
+.zm-gps-main:focus-visible, .zm-gps-row:focus-visible, .zm-follow-row:focus-visible, .zm-sheet button:focus-visible { outline: 2px solid var(--home-gold, #96621a); outline-offset: 2px; }
+.zm-gps-icon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: rgba(254, 214, 91, .18); color: #fed65b; }
+.zm-gps-icon .zm-line-icon { width: 18px; height: 18px; }
+.zm-gps-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.zm-gps-text strong { font-size: 15.5px; overflow-wrap: anywhere; }
+.zm-gps-text small { font-size: 12.5px; opacity: .78; overflow-wrap: anywhere; }
+.zm-gps-card { border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); box-shadow: var(--card-shadow); overflow: hidden; }
+.zm-gps-row, .zm-follow-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 12px 14px; border: 0; background: none; color: var(--text-dark); font: inherit; text-align: left; cursor: pointer; }
+.zm-gps-row .zm-gps-icon { background: #001a4b; }
+.zm-gps-card .zm-gps-text small { color: var(--muted-text); opacity: 1; }
+.zm-follow-row { border-top: 1px solid var(--border-soft); }
+.zm-follow-row .zm-gps-text strong { font-size: 14.5px; }
+.zm-switch { flex: none; position: relative; width: 46px; height: 28px; border-radius: 999px; background: #c3c7d1; transition: background .2s ease; }
+.zm-switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: transform .2s ease; }
+.zm-follow-row[aria-checked="true"] .zm-switch { background: #1f9d55; }
+.zm-follow-row[aria-checked="true"] .zm-switch::after { transform: translateX(18px); }
+:root[data-theme="dark"] .zm-switch { background: #4b5263; }
+.zm-or { display: flex; align-items: center; gap: 10px; margin: 2px 4px; font-size: 12.5px; color: var(--muted-text); }
+.zm-or::before, .zm-or::after { content: ''; flex: 1; height: 1px; background: var(--border-soft); }
+.zm-search { display: flex; align-items: center; min-height: 50px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); }
+.zm-search:focus-within { border-color: var(--primary-blue); }
+.zm-search-input { flex: 1; min-width: 0; height: 48px; padding: 0 4px 0 14px; border: 0; background: none; color: var(--text-dark); font: inherit; font-size: 15px; outline: none; }
+.zm-search-input::-webkit-search-cancel-button { display: none; }
+.zm-search-go { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 0; background: none; color: var(--primary-blue); cursor: pointer; border-radius: 0 14px 14px 0; }
+.zm-search-go .zm-line-icon { width: 21px; height: 21px; stroke-width: 2; }
+.zm-search-go:focus-visible { outline: 2px solid var(--home-gold, #96621a); outline-offset: -4px; }
+.zm-follow-pause-note { margin: -4px 4px 0; }
+.zm-favs-title { margin: 6px 2px 0; font-size: 13px; font-weight: 600; color: var(--muted-text); }
+.zm-fav-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.zm-fav-chip { display: inline-flex; align-items: stretch; border: 1px solid var(--border-soft); border-radius: 999px; background: var(--surface); overflow: hidden; }
+.zm-fav-pick, .zm-fav-add { min-height: 40px; padding: 6px 4px 6px 14px; border: 0; background: none; color: var(--text-dark); font: inherit; font-size: 14px; cursor: pointer; }
+.zm-fav-chip .zm-fav-del { width: 34px; border: 0; border-radius: 0; background: none; color: var(--muted-text); font-size: 12px; }
+.zm-fav-add { padding: 6px 14px; border: 1px dashed var(--border-soft); border-radius: 999px; color: var(--primary-blue); font-weight: 600; }
+.zm-fav-pick:focus-visible, .zm-fav-chip .zm-fav-del:focus-visible, .zm-fav-add:focus-visible { outline: 2px solid var(--home-gold, #96621a); outline-offset: -2px; border-radius: 999px; }
+
+/* --- Le volet « Suivre mes déplacements », juste après la localisation --- */
+.zm-sheet-shade { position: fixed; inset: 0; z-index: 9000; display: flex; align-items: flex-end; justify-content: center; background: rgba(0, 10, 30, .45); animation: zm-fade .2s ease; }
+.zm-sheet { width: 100%; max-width: 520px; padding: 10px 20px calc(20px + env(safe-area-inset-bottom, 0px)); border-radius: 24px 24px 0 0; background: var(--surface); color: var(--text-dark); box-shadow: 0 -8px 30px rgba(0, 0, 0, .2); animation: zm-rise .25s ease; }
+.zm-sheet-grab { width: 40px; height: 5px; margin: 0 auto 14px; border-radius: 3px; background: var(--border-soft); }
+.zm-sheet-found { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 10px; border-radius: 10px; background: #e8f6ee; color: #1f7a45; font-size: 13.5px; font-weight: 600; }
+:root[data-theme="dark"] .zm-sheet-found { background: rgba(31, 157, 85, .18); color: #7fd6a4; }
+.zm-sheet-found .zm-line-icon { width: 16px; height: 16px; stroke-width: 2.2; flex: none; }
+.zm-sheet-icon { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; margin: 16px 0 10px; border-radius: 50%; background: #001a4b; color: #fed65b; }
+.zm-sheet-icon .zm-line-icon { width: 26px; height: 26px; }
+.zm-sheet-title { margin: 0 0 8px; font-size: 19px; line-height: 1.25; font-weight: 700; color: var(--text-dark); }
+.zm-sheet-text { margin: 0 0 10px; font-size: 14px; line-height: 1.45; color: var(--muted-text); }
+.zm-sheet-list { margin: 0 0 16px; padding: 0; list-style: none; font-size: 13.5px; }
+.zm-sheet-list li { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0; }
+.zm-sheet-list .zm-line-icon { flex: none; width: 16px; height: 16px; margin-top: 2px; color: #1f9d55; stroke-width: 2.2; }
+.zm-sheet-yes { width: 100%; min-height: 50px; border: 0; border-radius: 14px; background: #001a4b; color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+:root[data-theme="dark"] .zm-sheet-yes { background: #fed65b; color: #001a4b; }
+.zm-sheet-no { width: 100%; min-height: 46px; margin-top: 4px; border: 0; background: none; color: var(--muted-text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+@keyframes zm-fade { from { opacity: 0; } }
+@keyframes zm-rise { from { transform: translateY(40px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .zm-sheet-shade, .zm-sheet { animation: none; } }
+
+/* --- La pastille « Suivi de position » sur les cartes du haut --- */
+.zm-follow-pill { display: inline-flex; align-items: center; gap: 5px; align-self: flex-start; width: max-content; margin: 6px 0 2px; padding: 3px 9px; border-radius: 999px; background: rgba(254, 214, 91, .16); color: #fed65b; font-size: 11.5px; font-weight: 600; }
+.zm-follow-pill .zm-line-icon { width: 12px; height: 12px; }
+
+/* Le message « Nouveau lieu » et son bouton « Annuler » */
+.toast-notification.has-action { pointer-events: auto; }
+.toast-action { margin-left: 6px; padding: 4px 2px; border: 0; background: none; color: #fed65b; font: inherit; font-weight: 700; cursor: pointer; }
+:root[data-theme="dark"] .zm-search-go, :root[data-theme="dark"] .zm-fav-add { color: #8fb8e8; }
