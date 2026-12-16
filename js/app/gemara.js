@@ -16,8 +16,15 @@ let gemaraCat = 'all';
 let gemaraLast = null;
 // Les cartes maîtrisées au jeu « Mots de la Guémara » (identifiants « w:… », « a:… », « s:… »), relevées une fois par affichage : leur fiche porte une marque.
 let gemaraMastered = null;
+// Les suggestions pendant la frappe (comme le dictionnaire hébreu, js/app/lexicon.js) : tant que la saisie a le focus et n'est pas vide, quelques lignes s'affichent
+// sous elle et ce qui suit (filtres, fiches) est masqué. `gemaraPicked` : la carte choisie dans les suggestions (sa seule fiche est montrée).
+const GEMARA_SUGGEST = 6;
+let gemaraPicked = null;
+let gemaraInputBound = false;
 
 function toolGemaraInit() {
+    gemaraBindInput();
+    gemaraPicked = null;
     toolEl('tool-gemara-input').value = '';
     gemaraTab = 'words';
     gemaraTier = 'all';
@@ -451,8 +458,81 @@ function toolGemaraSearch(text) {
 
 // Recalcule et affiche (à chaque saisie, et quand un filtre change : la saisie reste).
 function toolGemaraUpdate() {
+    gemaraPicked = null;
     gemaraLast = gemaraCompute();
+    if (gemaraTyping()) { toolGemaraSuggestRender(); return; }
+    toolGemaraSuggestHide();
     toolGemaraRender();
+}
+
+// --- Les suggestions pendant la frappe ---------------------------------------------------------------------------------------------------------
+
+function gemaraTyping() {
+    const input = toolEl('tool-gemara-input');
+    return document.activeElement === input && input.value.trim() !== '';
+}
+
+// Les événements de la saisie, posés une fois : le focus rouvre les suggestions, sa perte rend les fiches ; « Rechercher » (Entrée) et Échap ferment le clavier.
+function gemaraBindInput() {
+    if (gemaraInputBound) return;
+    gemaraInputBound = true;
+    const input = toolEl('tool-gemara-input');
+    input.addEventListener('focus', () => { if (gemaraTyping() && gemaraLast) toolGemaraSuggestRender(); });
+    input.addEventListener('blur', () => {
+        if (toolEl('tool-gemara-suggest').classList.contains('hidden')) return;
+        toolGemaraSuggestHide();
+        toolGemaraRender();
+        // La carte choisie : l'écran défile jusqu'au message qui précède sa fiche (laissé sous le bouton « Retour », qui flotte en haut).
+        if (gemaraPicked) {
+            const screen = toolEl('screen-tool-gemara');
+            screen.scrollTop += toolEl('tool-gemara-msg').getBoundingClientRect().top - screen.getBoundingClientRect().top - 80;
+        }
+    });
+    input.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); input.blur(); } });
+}
+
+function toolGemaraSuggestHide() {
+    toolEl('tool-gemara-suggest').classList.add('hidden');
+    toolEl('screen-tool-gemara').classList.remove('is-lex-typing');
+}
+
+// La ligne d'une carte : le sens, la transcription et la catégorie (ou l'époque d'un sage), le mot ou le sigle à droite.
+function gemaraSuggestItem(item) {
+    if (gemaraTab === 'sages') return { main: item.name, sub: item.period + ' · ' + t('tools.gemara_grp_' + item.grp), he: item.he };
+    if (gemaraTab === 'abbr') return { main: item.fr.join(', '), sub: item.tr + ' · ' + t('tools.gemara_abbr_cat_' + item.cat), he: item.sigle };
+    return { main: item.fr.join(', '), sub: item.tr + ' · ' + t('tools.gemara_cat_' + item.cat), he: item.he };
+}
+
+function toolGemaraSuggestRender() {
+    const box = toolEl('tool-gemara-suggest');
+    box.classList.remove('hidden');
+    toolEl('screen-tool-gemara').classList.add('is-lex-typing');
+    const results = gemaraLast.results;
+    const sages = gemaraTab === 'sages', abbr = gemaraTab === 'abbr';
+    const blur = () => toolEl('tool-gemara-input').blur();
+    // Un sigle tapé dans l'onglet des mots (ק״ו) : sans résultat, on le dit ici (le bouton qui mène aux abréviations suit à la sortie de la saisie).
+    const typed = toolEl('tool-gemara-input').value.trim();
+    const sigle = !sages && !abbr && typed ? GemaraCore.sigleOf(typed) : null;
+    toolSuggestFill(box, {
+        none: sigle ? t('tools.gemara_abbr_hint', { q: '\u2068' + typed + '\u2069' }) : t(sages ? 'tools.gemara_sage_none' : abbr ? 'tools.gemara_abbr_none' : 'tools.gemara_none'),
+        items: results.slice(0, GEMARA_SUGGEST).map(item => Object.assign(gemaraSuggestItem(item), { onPick: () => { gemaraPicked = item; blur(); } })),
+        allLabel: results.length === 1 ? t('tools.lexicon_suggest_all_one') : t('tools.lexicon_suggest_all', { n: results.length.toLocaleString('fr-FR') }),
+        onAll: () => { gemaraPicked = null; blur(); }
+    });
+}
+
+// Une carte choisie dans les suggestions : sa seule fiche, et un bouton pour voir tous les résultats. Vrai si c'est ce qui a été affiché.
+function gemaraShowPicked(found, msg, list, cardOf) {
+    if (!gemaraPicked || found.results.length < 2) return false;
+    msg.textContent = t('tools.lexicon_picked', { n: found.results.length.toLocaleString('fr-FR') });
+    list.appendChild(cardOf(gemaraPicked));
+    const all = document.createElement('button');
+    all.type = 'button';
+    all.className = 'tool-history-chip lex-picked-all';
+    all.textContent = t('tools.lexicon_picked_all', { n: found.results.length.toLocaleString('fr-FR') });
+    all.onclick = () => { gemaraPicked = null; toolGemaraRender(); };
+    list.appendChild(all);
+    return true;
 }
 
 function toolGemaraRender() {
@@ -477,6 +557,7 @@ function toolGemaraRender() {
         if (found.kind === 'all' && gemaraCat === 'all') msg.textContent = t('tools.gemara_sage_all', { n: found.results.length });
         else if (!found.results.length) msg.textContent = t('tools.gemara_sage_none');
         else msg.textContent = t(found.results.length === 1 ? 'tools.gemara_sage_count_one' : 'tools.gemara_sage_count', { n: found.results.length });
+        if (gemaraShowPicked(found, msg, list, gemaraSageCard)) return;
         found.results.forEach(a => list.appendChild(gemaraSageCard(a)));
         return;
     }
@@ -485,6 +566,7 @@ function toolGemaraRender() {
         if (found.kind === 'all' && gemaraCat === 'all') msg.textContent = t('tools.gemara_abbr_all', { n: found.results.length });
         else if (!found.results.length) msg.textContent = t('tools.gemara_abbr_none');
         else msg.textContent = t(found.results.length === 1 ? 'tools.gemara_abbr_count_one' : 'tools.gemara_abbr_count', { n: found.results.length });
+        if (gemaraShowPicked(found, msg, list, gemaraAbbrCard)) return;
         found.results.forEach(a => list.appendChild(gemaraAbbrCard(a)));
         return;
     }
@@ -513,6 +595,7 @@ function toolGemaraRender() {
     } else {
         msg.textContent = gemaraCount(found.results.length);
     }
+    if (gemaraShowPicked(found, msg, list, gemaraCard)) return;
     // Ce qui est tapé est exactement un sigle (ק״ו), et aucun mot ne s'écrit ainsi : on propose l'onglet des abréviations, même si des mots commencent par
     // les mêmes lettres (קוֹשֵׁר) — sans cela, plus il y a de mots, moins on verrait qu'il s'agit d'un sigle.
     const typedText = toolEl('tool-gemara-input').value.trim();

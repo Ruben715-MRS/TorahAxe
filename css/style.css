@@ -20288,3 +20288,6 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .tool-tabs.lex-tier-tabs[data-n="3"] { --tier-cols: 3; }
 .tool-tabs.lex-tier-tabs[data-n="4"] { --tier-cols: 4; }
 .tool-tabs.lex-tier-tabs > .tool-tab { grid-column: span 1; }
+
+/* Dictionnaire araméen : les suggestions pendant la frappe masquent ce qui suit la saisie (les onglets et le bouton au-dessus restent en place, pour que la saisie ne saute pas). */
+#screen-tool-gemara.is-lex-typing .tool-field ~ :not(.lex-sugg) { display: none; }

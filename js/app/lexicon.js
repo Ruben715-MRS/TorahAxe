@@ -339,42 +339,18 @@ function toolLexiconSuggestHide() {
 // Une ligne par mot (le sens, la transcription et la catégorie, le mot hébreu à droite), puis « Voir les N mots en fiches ».
 function toolLexiconSuggestRender() {
     const box = toolEl('tool-lexicon-suggest');
-    toolClear(box);
     box.classList.remove('hidden');
     toolEl('screen-tool-lexicon').classList.add('is-lex-typing');
     const results = lexiconLast.results;
-    if (!results.length) {
-        const none = document.createElement('p');
-        none.className = 'lex-sugg-none';
-        none.textContent = t('tools.lexicon_none');
-        box.appendChild(none);
-        return;
-    }
-    // Un appui garde le focus dans la saisie (sinon le clavier se fermerait et la liste bougerait avant le clic) ; le clic choisit, puis ferme le clavier.
-    const keepFocus = e => e.preventDefault();
-    results.slice(0, LEXICON_SUGGEST).forEach(entry => {
-        const row = document.createElement('button');
-        row.type = 'button';
-        row.className = 'lex-sugg-row';
-        const txt = document.createElement('span');
-        txt.className = 'lex-sugg-txt';
-        const fr = document.createElement('strong');
-        fr.textContent = entry.fr.join(', ');
-        const sub = document.createElement('small');
-        sub.textContent = entry.tr + ' · ' + entry.pos;
-        txt.append(fr, sub);
-        row.append(txt, lexiconHebrew('span', entry.he, 'lex-sugg-he'));
-        row.addEventListener('mousedown', keepFocus);
-        row.onclick = () => { lexiconPicked = entry; toolEl('tool-lexicon-input').blur(); };
-        box.appendChild(row);
+    const blur = () => toolEl('tool-lexicon-input').blur();
+    toolSuggestFill(box, {
+        none: t('tools.lexicon_none'),
+        items: results.slice(0, LEXICON_SUGGEST).map(entry => ({
+            main: entry.fr.join(', '), sub: entry.tr + ' · ' + entry.pos, he: entry.he, onPick: () => { lexiconPicked = entry; blur(); }
+        })),
+        allLabel: results.length === 1 ? t('tools.lexicon_suggest_all_one') : t('tools.lexicon_suggest_all', { n: results.length.toLocaleString('fr-FR') }),
+        onAll: () => { lexiconPicked = null; blur(); }
     });
-    const all = document.createElement('button');
-    all.type = 'button';
-    all.className = 'lex-sugg-row lex-sugg-all';
-    all.textContent = results.length === 1 ? t('tools.lexicon_suggest_all_one') : t('tools.lexicon_suggest_all', { n: results.length.toLocaleString('fr-FR') });
-    all.addEventListener('mousedown', keepFocus);
-    all.onclick = () => { lexiconPicked = null; toolEl('tool-lexicon-input').blur(); };
-    box.appendChild(all);
 }
 
 // Les cartes déjà affichées, le message, et le bouton « Afficher la suite » s'il en reste.

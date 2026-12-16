@@ -26,6 +26,50 @@ function toolClear(node) {
     while (node.firstChild) node.removeChild(node.firstChild);
 }
 
+// --- Les suggestions pendant la frappe (dictionnaires hébreu et araméen) -------------------------------------------------------------------
+// Remplit `box` : une ligne par élément de `items` ([{ main, sub, he, onPick }] : le sens en gras, la transcription et la catégorie dessous, le mot en hébreu
+// ou en araméen à droite), puis `allLabel` (« Voir les N mots en fiches ») qui appelle `onAll`. Sans élément : le texte `none`. Un appui garde le focus dans
+// la saisie (sinon le clavier se fermerait et la liste bougerait avant le clic) ; c'est le clic, géré par l'appelant, qui ferme le clavier.
+function toolSuggestFill(box, opts) {
+    toolClear(box);
+    if (!opts.items.length) {
+        const none = document.createElement('p');
+        none.className = 'lex-sugg-none';
+        none.textContent = opts.none;
+        box.appendChild(none);
+        return;
+    }
+    const keepFocus = e => e.preventDefault();
+    opts.items.forEach(item => {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'lex-sugg-row';
+        const txt = document.createElement('span');
+        txt.className = 'lex-sugg-txt';
+        const main = document.createElement('strong');
+        main.textContent = item.main;
+        const sub = document.createElement('small');
+        sub.textContent = item.sub;
+        txt.append(main, sub);
+        const he = document.createElement('span');
+        he.className = 'lex-sugg-he';
+        he.lang = 'he';
+        he.dir = 'rtl';
+        he.textContent = item.he;
+        row.append(txt, he);
+        row.addEventListener('mousedown', keepFocus);
+        row.onclick = item.onPick;
+        box.appendChild(row);
+    });
+    const all = document.createElement('button');
+    all.type = 'button';
+    all.className = 'lex-sugg-row lex-sugg-all';
+    all.textContent = opts.allLabel;
+    all.addEventListener('mousedown', keepFocus);
+    all.onclick = opts.onAll;
+    box.appendChild(all);
+}
+
 // --- Les onglets d'un écran ----------------------------------------------------------------------------
 // Un seul habillage pour tous les écrans : la bande segmentée de « Classer par » (Auteurs et œuvres), qui occupe
 // toujours toute la largeur. 2 à 4 onglets tiennent sur une rangée (l'icône au-dessus du nom), 5 se rangent

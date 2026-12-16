@@ -747,8 +747,9 @@
             </div>
             <div class="tool-field">
                 <label for="tool-gemara-input" id="tool-gemara-label"></label>
-                <input type="text" id="tool-gemara-input" class="tool-input" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="toolGemaraUpdate()">
+                <input type="text" id="tool-gemara-input" class="tool-input" enterkeyhint="search" aria-controls="tool-gemara-suggest" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="toolGemaraUpdate()">
             </div>
+            <div class="lex-sugg hidden" id="tool-gemara-suggest" role="group" aria-label="Suggestions" data-i18n-attr="aria-label:tools.lexicon_suggest_aria"></div>
             <div class="lex-levels" id="tool-gemara-tier-block">
                 <div class="lex-levels-head">
                     <span class="tool-small" id="tool-gemara-tiers-label" data-i18n="tools.gemara_tier_label">Palier</span>
