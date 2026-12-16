@@ -3311,7 +3311,14 @@ const SD_DAY_RULES = [
     { id: 'hanouka-chacharit', head: /^\s*ראש חדש טבת שחל בחול/, label: 'Roch \'Hodech Tévet pendant Hanouka : deux rouleaux', on: c => !!c.flags.rc, until: /^\s*שבת/ },
     { id: 'hanouka-chacharit', head: /^\s*שבת חנוכה/, label: 'Chabbat de Hanouka', on: c => !!c.flags.shabbat, until: /^\s*שבת וראש/ },
     { id: 'hanouka-chacharit', head: /^\s*שבת וראש חדש וחנוכה/, label: 'Chabbat, Roch \'Hodech et Hanouka', on: c => !!(c.flags.shabbat && c.flags.rc), toEnd: true },
-    { id: 'tikoun-lea', head: /^בימים שאין אומרים תחנון לא יאמר פסוק/, usual: true, label: 'Verset « Ad ana bekhiya » (jours avec Tahanoun)', on: c => !c.flags.noTachanun }
+    { id: 'tikoun-lea', head: /^בימים שאין אומרים תחנון לא יאמר פסוק/, usual: true, label: 'Verset « Ad ana bekhiya » (jours avec Tahanoun)', on: c => !c.flags.noTachanun },
+    // Après Alénou (Chaharit de semaine) : tout est facultatif, donc replié (« selon le cas ») ; l'application ne sait pas si l'on dit les versets, le Kaddich ou les Téhilim.
+    // Le psaume 27 se dit de Roch 'Hodech Eloul à Hocha'ana Raba (certains le disent toute l'année) : ces jours-là, bloc doré « Aujourd'hui ». Le Kaddich 'Al Israël suit les versets.
+    // fold : l'état est « selon le cas » (replié) tant que la règle on() ne dit pas « aujourd'hui » ; intro : la note du Maguen Avot, en tête du bloc.
+    { id: 'chacharit-apres-alenou', head: /^יש נוהגים לומר פסוקים אלו/, fold: true, label: 'Versets « Vayomer im chamoa’ »', intro: 'Versets de guérison et de longue vie. Certains ont l’habitude de les réciter après la prière, puis les psaumes qui suivent.', until: /^יש האומרים מזמור זה/ },
+    { id: 'chacharit-apres-alenou', head: /^יש האומרים מזמור זה/, fold: true, label: 'Psaume 27', intro: '« LéDavid Adonaï ori ». Certains ne récitent ce psaume qu’entre Roch ’Hodech Eloul et Hocha’ana Raba.', on: c => sdElulToHoshanaRabba(c), until: /^קדיש על ישראל/ },
+    { id: 'chacharit-apres-alenou', head: /^קדיש על ישראל/, fold: true, label: 'Kaddich ’Al Israël', intro: 'On le dit si l’on a récité les versets ci-dessus (et, selon la période, le psaume 27).', until: /^מזמורים לשמירת חיילי ישראל/ },
+    { id: 'chacharit-apres-alenou', head: /^מזמורים לשמירת חיילי ישראל/, fold: true, label: 'Téhilim pour les ’Hayalim', intro: 'Pour les soldats d’Israël. Lecture quotidienne de certaines communautés après Cha’harit : les psaumes 130, 121 et 20, puis la prière pour nos frères captifs ou en détresse.', toEnd: true }
 ];
 // Le jour de Hanouka (1 à 8) : le 25 Kislev est le 1er.
 function sdHanukkahDay(c) {
@@ -3343,7 +3350,7 @@ function sdMonThuBlock(sectionId, bares, i) {
     const r = SD_DAY_RULES.find(x => (x.id instanceof RegExp ? x.id.test(sectionId) : x.id === sectionId) && x.head.test(bares[i]));
     if (!r || i + 1 >= bares.length) return null;
     if (r.usual && r.on(sdCtx)) return null;
-    const state = r.on(sdCtx) ? 'on' : 'off';
+    const state = r.fold ? (r.on && r.on(sdCtx) ? 'on' : 'fold-unknown') : r.on(sdCtx) ? 'on' : 'off';
     let from = r.self ? i : i + 1;     // self : le bloc commence à la ligne même qui le repère (pas de consigne d'en-tête dans le livre)
     // Un passage facultatif annoncé au début du bloc (le jour où il s'applique) : replié à part, « selon le cas », et hors du bloc.
     const pre = [];
@@ -3357,7 +3364,12 @@ function sdMonThuBlock(sectionId, bares, i) {
     let to = from;
     if (r.toEnd) to = bares.length - 1;
     else if (r.until) { while (to + 1 < bares.length && !r.until.test(bares[to + 1])) to++; }
-    return { from: from, to, label: r.label, state: state, pre: pre };
+    return { from: from, to, label: r.label, state: state, pre: pre, intro: r.intro };
+}
+// Du 1er Eloul (Roch 'Hodech) au 21 Tichri (Hocha'ana Raba) : la période où l'on dit le psaume 27 (« LéDavid Adonaï ori ») après Alénou.
+function sdElulToHoshanaRabba(c) {
+    const h = c && c.hebrew;
+    return !!h && (h.month === 'Elul' || (h.month === 'Tishri' && h.day <= 21));
 }
 
 // Ce qui se dit avec un minyan (Kaddich, Qédoucha) : dans un bloc gris, marqué « Avec minyan ».
@@ -4620,7 +4632,10 @@ function sdRenderSection(section) {
         const mt = sdMonThuBlock(section.id, bares, i);
         if (mt) {
             mt.pre.forEach(p => out.appendChild(sdVarBlock([], p.label, SiddurCore.plain(trees.slice(p.from, p.to + 1)), host => sdAppendSegs(host, p.from, p.to, bares, byHeader, seg, tahan), p.state)));
-            out.appendChild(sdVarBlock([], mt.label, SiddurCore.plain(trees.slice(mt.from, mt.to + 1)), host => sdAppendSegs(host, mt.from, mt.to, bares, byHeader, seg, tahan), mt.state));
+            out.appendChild(sdVarBlock([], mt.label, SiddurCore.plain(trees.slice(mt.from, mt.to + 1)), host => {
+                if (mt.intro) { const note = sdEl('p', 'sd-var-note', mt.intro); note.lang = 'fr'; host.appendChild(note); }
+                sdAppendSegs(host, mt.from, mt.to, bares, byHeader, seg, tahan);
+            }, mt.state));
             i = mt.to + 1;
             continue;
         }

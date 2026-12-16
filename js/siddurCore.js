@@ -444,7 +444,7 @@
     var OCCASIONS = ['rc', 'hanouka', 'pourim', 'chPesach', 'chSukkot'];
     var OCC_HE = { rc: 'ראש חודש', hanouka: 'חנוכה', pourim: 'פורים', chPesach: 'חול המועד פסח', chSukkot: 'חול המועד סוכות' };
     var RC_SECTIONS = ['rh-ordre', 'rh-hallel', 'rh-hallel@34-', 'rh-ouva-letsion', 'rh-chir-chel-yom', 'rh-moussaf', 'rh-barkhi-nafchi', 'rh-qave', 'rh-ketoret', 'rh-alenou'];
-    var KEEP_AFTER = ['chacharit-treize-principes', 'chacharit-dix-souvenirs'];
+    var KEEP_AFTER = ['chacharit-apres-alenou', 'chacharit-treize-principes', 'chacharit-dix-souvenirs'];
     // Les sections « Hallel » du livre se terminent par la sortie du rouleau et la lecture de Roch 'Hodech (Pin'has) : à partir de ce segment, on ne les montre pas
     // quand l'occasion a sa propre lecture (Hanouka, 'Hol haMoed).
     var HALLEL_TAIL_FROM = 34;
