@@ -22,7 +22,16 @@ let lexiconLevel = 'all';
 // L'index des lettres est replié derrière un bouton (il prend quatre rangées) : il se referme quand on choisit une lettre.
 let lexiconIndexOpen = false;
 
+// Les suggestions pendant la frappe : tant que la saisie a le focus et n'est pas vide, quelques lignes s'affichent juste sous elle (au-dessus du clavier)
+// et le reste de l'écran (filtres, fiches) est masqué. Un appui sur une ligne, la touche « Rechercher » ou un appui ailleurs ferment le clavier et
+// rendent les fiches. `lexiconPicked` : le mot choisi dans les suggestions (sa seule fiche est montrée, avec un bouton pour voir tous les résultats).
+const LEXICON_SUGGEST = 6;
+let lexiconPicked = null;
+let lexiconInputBound = false;
+
 function toolLexiconInit() {
+    lexiconBindInput();
+    lexiconPicked = null;
     toolEl('tool-lexicon-input').value = '';
     lexiconLetter = '';
     lexiconView = 'words';
@@ -78,6 +87,7 @@ function toolLexiconIndexRender() {
     toolEl('tool-lexicon-index-btn-label').textContent = lexiconLetter
         ? t('tools.lexicon_index_btn_letter', { letter: '\u2068' + lexiconLetter + '\u2069', name: lexiconLetterName(lexiconLetter) })
         : t('tools.lexicon_index_btn');
+    toolEl('tool-lexicon-index-btn').classList.toggle('has-letter', !!lexiconLetter);
     toolEl('tool-lexicon-view').classList.toggle('hidden', !lexiconLetter);
     toolEl('tool-lexicon-view-words').setAttribute('aria-pressed', lexiconView === 'words' ? 'true' : 'false');
     toolEl('tool-lexicon-view-roots').setAttribute('aria-pressed', lexiconView === 'roots' ? 'true' : 'false');
@@ -93,6 +103,7 @@ function toolLexiconIndexToggle() {
 function toolLexiconLetter(letter) {
     lexiconLetter = letter === lexiconLetter ? '' : letter;
     lexiconIndexOpen = false;
+    lexiconPicked = null;
     toolEl('tool-lexicon-input').value = '';
     lexiconShown = LEXICON_PAGE;
     lexiconLast = lexiconCompute();
@@ -101,17 +112,21 @@ function toolLexiconLetter(letter) {
     if (screen) screen.scrollTop = 0;
 }
 
-// Les cinq boutons du filtre : toutes, très fréquents, courants, rares, absents de la Torah.
+// Le filtre : un sélecteur à cinq cases (toutes, très fréquents, courants, rares, absents de la Torah), avec les trois points des fiches.
 function toolLexiconLevelsRender() {
     const holder = toolEl('tool-lexicon-levels');
     toolClear(holder);
     ['all', 3, 2, 1, 0].forEach(level => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'tool-history-chip';
+        btn.className = 'tool-tab lex-level-tab';
         btn.id = 'tool-lexicon-level-' + level;
         btn.setAttribute('aria-pressed', level === lexiconLevel ? 'true' : 'false');
-        btn.textContent = t('tools.lexicon_level_' + level);
+        if (level !== 'all') btn.appendChild(lexiconPips(level));
+        const label = document.createElement('span');
+        label.textContent = t(level === 0 ? 'tools.lexicon_level_0_short' : 'tools.lexicon_level_' + level);
+        btn.appendChild(label);
+        if (level === 0) btn.setAttribute('aria-label', t('tools.lexicon_level_0'));
         btn.onclick = () => toolLexiconLevel(level);
         holder.appendChild(btn);
     });
@@ -126,7 +141,8 @@ function toolLexiconLevelHelp(open) {
 }
 
 function toolLexiconLevel(level) {
-    lexiconLevel = level === lexiconLevel ? 'all' : level;
+    lexiconLevel = level;
+    lexiconPicked = null;
     lexiconShown = LEXICON_PAGE;
     lexiconLast = lexiconCompute();
     toolLexiconRender();
@@ -155,13 +171,25 @@ function lexiconHebrew(tag, text, className) {
 function lexiconLevelBadge(level) {
     const badge = document.createElement('span');
     badge.className = 'lex-level lex-level-' + level;
+    badge.appendChild(lexiconPipsDots());
+    badge.appendChild(document.createTextNode(t('tools.lexicon_badge_' + level)));
+    return badge;
+}
+
+function lexiconPipsDots() {
     const pips = document.createElement('span');
     pips.className = 'lex-pips';
     pips.setAttribute('aria-hidden', 'true');
     for (let i = 0; i < 3; i++) pips.appendChild(document.createElement('i'));
-    badge.appendChild(pips);
-    badge.appendChild(document.createTextNode(t('tools.lexicon_badge_' + level)));
-    return badge;
+    return pips;
+}
+
+// Les trois points seuls (cases du filtre) : 0 = trois points vides (absent de la Torah).
+function lexiconPips(level) {
+    const holder = document.createElement('span');
+    holder.className = 'lex-level-dots lex-level-' + level;
+    holder.appendChild(lexiconPipsDots());
+    return holder;
 }
 
 // Les mots maîtrisés au jeu « Mots essentiels » (un ensemble de numéros de Strong), relevé une fois par affichage.
@@ -270,8 +298,83 @@ function toolLexiconToGematria(entry) {
 function toolLexiconUpdate() {
     lexiconShown = LEXICON_PAGE;
     lexiconLetter = '';
+    lexiconPicked = null;
     lexiconLast = lexiconCompute();
+    if (lexiconTyping()) { toolLexiconSuggestRender(); return; }
+    toolLexiconSuggestHide();
     toolLexiconRender();
+}
+
+// --- Les suggestions pendant la frappe ---------------------------------------------------------------------------------------------------------
+
+function lexiconTyping() {
+    const input = toolEl('tool-lexicon-input');
+    return document.activeElement === input && input.value.trim() !== '';
+}
+
+// Les événements de la saisie, posés une fois : le focus rouvre les suggestions, sa perte rend les fiches ; « Rechercher » (Entrée) et Échap ferment le clavier.
+function lexiconBindInput() {
+    if (lexiconInputBound) return;
+    lexiconInputBound = true;
+    const input = toolEl('tool-lexicon-input');
+    input.addEventListener('focus', () => { if (lexiconTyping() && lexiconLast) toolLexiconSuggestRender(); });
+    input.addEventListener('blur', () => {
+        if (toolEl('tool-lexicon-suggest').classList.contains('hidden')) return;
+        toolLexiconSuggestHide();
+        toolLexiconRender();
+        // Le mot choisi : l'écran défile jusqu'au message qui précède sa fiche (laissé sous le bouton « Retour », qui flotte en haut).
+        if (lexiconPicked) {
+            const screen = toolEl('screen-tool-lexicon');
+            screen.scrollTop += toolEl('tool-lexicon-msg').getBoundingClientRect().top - screen.getBoundingClientRect().top - 80;
+        }
+    });
+    input.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); input.blur(); } });
+}
+
+function toolLexiconSuggestHide() {
+    toolEl('tool-lexicon-suggest').classList.add('hidden');
+    toolEl('screen-tool-lexicon').classList.remove('is-lex-typing');
+}
+
+// Une ligne par mot (le sens, la transcription et la catégorie, le mot hébreu à droite), puis « Voir les N mots en fiches ».
+function toolLexiconSuggestRender() {
+    const box = toolEl('tool-lexicon-suggest');
+    toolClear(box);
+    box.classList.remove('hidden');
+    toolEl('screen-tool-lexicon').classList.add('is-lex-typing');
+    const results = lexiconLast.results;
+    if (!results.length) {
+        const none = document.createElement('p');
+        none.className = 'lex-sugg-none';
+        none.textContent = t('tools.lexicon_none');
+        box.appendChild(none);
+        return;
+    }
+    // Un appui garde le focus dans la saisie (sinon le clavier se fermerait et la liste bougerait avant le clic) ; le clic choisit, puis ferme le clavier.
+    const keepFocus = e => e.preventDefault();
+    results.slice(0, LEXICON_SUGGEST).forEach(entry => {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'lex-sugg-row';
+        const txt = document.createElement('span');
+        txt.className = 'lex-sugg-txt';
+        const fr = document.createElement('strong');
+        fr.textContent = entry.fr.join(', ');
+        const sub = document.createElement('small');
+        sub.textContent = entry.tr + ' · ' + entry.pos;
+        txt.append(fr, sub);
+        row.append(txt, lexiconHebrew('span', entry.he, 'lex-sugg-he'));
+        row.addEventListener('mousedown', keepFocus);
+        row.onclick = () => { lexiconPicked = entry; toolEl('tool-lexicon-input').blur(); };
+        box.appendChild(row);
+    });
+    const all = document.createElement('button');
+    all.type = 'button';
+    all.className = 'lex-sugg-row lex-sugg-all';
+    all.textContent = results.length === 1 ? t('tools.lexicon_suggest_all_one') : t('tools.lexicon_suggest_all', { n: results.length.toLocaleString('fr-FR') });
+    all.addEventListener('mousedown', keepFocus);
+    all.onclick = () => { lexiconPicked = null; toolEl('tool-lexicon-input').blur(); };
+    box.appendChild(all);
 }
 
 // Les cartes déjà affichées, le message, et le bouton « Afficher la suite » s'il en reste.
@@ -305,6 +408,19 @@ function toolLexiconRender() {
             chips.appendChild(chip);
         });
         list.appendChild(chips);
+        more.classList.add('hidden');
+        return;
+    }
+    // Un mot choisi dans les suggestions : sa seule fiche, et un bouton pour voir tous les résultats.
+    if (lexiconPicked && found.results.length > 1) {
+        msg.textContent = t('tools.lexicon_picked', { n: found.results.length.toLocaleString('fr-FR') });
+        list.appendChild(lexiconCard(lexiconPicked));
+        const all = document.createElement('button');
+        all.type = 'button';
+        all.className = 'tool-history-chip lex-picked-all';
+        all.textContent = t('tools.lexicon_picked_all', { n: found.results.length.toLocaleString('fr-FR') });
+        all.onclick = () => { lexiconPicked = null; toolLexiconRender(); };
+        list.appendChild(all);
         more.classList.add('hidden');
         return;
     }

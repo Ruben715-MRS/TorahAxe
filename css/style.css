@@ -20246,3 +20246,36 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .pk-card { position: relative; }
 .pk-close { position: absolute; top: 4px; right: 6px; width: 32px; height: 32px; border: 0; background: transparent; color: var(--text-muted, inherit); font-size: 22px; line-height: 1; cursor: pointer; border-radius: 50%; }
 .pk-text { padding-right: 26px; }
+
+/* === Dictionnaire (js/app/lexicon.js) : le filtre de fréquence en sélecteur à cinq cases, l'index des lettres en ligne pleine largeur,
+   et les suggestions pendant la frappe (des lignes juste sous la saisie ; le reste de l'écran est masqué tant qu'on tape). === */
+.tool-tabs.lex-level-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.tool-tabs.lex-level-tabs > .tool-tab { grid-column: span 1; flex-direction: column; gap: 4px; min-height: 58px; padding: 6px 2px; font-size: 12.5px; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
+.lex-level-dots { display: inline-flex; }
+.lex-level-dots .lex-pips i { width: 8px; height: 8px; background: currentColor; }
+.lex-level-dots.lex-level-0 .lex-pips i,
+.lex-level-dots.lex-level-1 .lex-pips i:nth-child(n + 2),
+.lex-level-dots.lex-level-2 .lex-pips i:nth-child(3) { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+
+.lex-index-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 8px 14px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); color: var(--text-dark); font: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; }
+.lex-index-row:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 2px; }
+.lex-index-label { flex: none; max-width: 75%; }
+.lex-index-preview { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; color: var(--muted-text); font-weight: 400; font-size: 17px; letter-spacing: 3px; text-align: right; }
+.lex-index-row.has-letter .lex-index-preview { visibility: hidden; }
+.lex-index-row .lex-chevron { flex: none; color: var(--muted-text); }
+.lex-index-row[aria-expanded="true"] .lex-chevron { transform: rotate(180deg); }
+:root[data-theme="dark"] .lex-index-row:focus-visible { outline-color: #7fa6c9; }
+
+.lex-sugg { margin-top: -4px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); overflow: hidden; box-shadow: 0 6px 18px rgba(0, 26, 75, 0.08); }
+.lex-sugg-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 8px 14px; border: 0; border-bottom: 1px solid var(--border-soft); background: none; font: inherit; color: var(--text-dark); text-align: left; cursor: pointer; }
+.lex-sugg-row:last-child { border-bottom: 0; }
+.lex-sugg-row:hover, .lex-sugg-row:focus-visible { background: var(--surface-2); }
+.lex-sugg-txt { flex: 1; min-width: 0; }
+.lex-sugg-txt strong { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lex-sugg-txt small { display: block; font-size: 12.5px; color: var(--muted-text); }
+.lex-sugg-he { flex: none; font-size: 23px; line-height: 1.2; }
+.lex-sugg-row.lex-sugg-all { justify-content: center; min-height: 48px; color: var(--primary-blue); font-weight: 700; font-size: 14px; }
+:root[data-theme="dark"] .lex-sugg-row.lex-sugg-all { color: #8fb8e8; }
+.lex-sugg-none { margin: 0; padding: 14px; font-size: 14px; color: var(--muted-text); }
+#screen-tool-lexicon.is-lex-typing .tool-panel > :not(.tool-field):not(.lex-sugg) { display: none; }
+.lex-picked-all { align-self: flex-start; }
