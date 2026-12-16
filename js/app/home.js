@@ -1255,18 +1255,6 @@ function homeLoadHilloulot() {
 }
 
 // Ouvre la liste des 613 à la mitsva donnée : on déplie ses ancêtres repliables, on la montre et on la fait clignoter un instant.
-function homeOpenHallah() {
-    openTool('commandments', 'screen-main');
-    if (typeof toolCommandmentsPick === 'function') toolCommandmentsPick('femmes');
-    setTimeout(() => { const el = document.getElementById('cmd-hallah-calc'); if (el) el.scrollIntoView({ block: 'center' }); }, 150);
-}
-
-function homeOpenNidda() {
-    openTool('commandments', 'screen-main');
-    if (typeof toolCommandmentsPick === 'function') toolCommandmentsPick('femmes');
-    setTimeout(() => { const el = document.getElementById('cmd-nidda-calc'); if (el) el.scrollIntoView({ block: 'center' }); }, 150);
-}
-
 function homeOpenWomen() {
     openTool('commandments', 'screen-main');
     if (typeof toolCommandmentsPick === 'function') toolCommandmentsPick('femmes');
@@ -1777,15 +1765,6 @@ function homeRenderToday(content) {
     }
 
     homeHilloulot(content, day);
-
-    const practice = [];
-    if (typeof profileGender === 'function' && profileGender() === 'f') practice.push({ id: 'hallah', he: 'הפרשת חלה', fr: 'Hafrachat halla', desc: t('hallah.row_desc'), run: () => homeOpenHallah() });
-    if (typeof profileGender === 'function' && profileGender() === 'f') practice.push({ id: 'nidda', he: 'נידה', fr: 'Pureté familiale', desc: t('nidda.row_desc'), run: () => homeOpenNidda() });
-    if (practice.length) {
-        const practiceSection = homeDisclosure('practice', 'Pratique', 'explorer', 'Halla et pureté familiale');
-        practiceSection.appendChild(homeRows(practice));
-        content.appendChild(practiceSection);
-    }
 
     // La citation du jour (js/app/quote.js) : en conclusion de l'onglet, comme la perle qui clôt un magazine. Réglages › Cartes d'étude du jour pour la masquer.
     const quote = cardOn('quote') && typeof quoteToday === 'function' ? quoteToday(day.fixed, HebrewCalendarCore.hebrewFromFixed(day.fixed)) : null;
