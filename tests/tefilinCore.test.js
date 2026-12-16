@@ -46,7 +46,7 @@ test('le calque : le boîtier posé au-dessus de la ligne des cheveux, centré s
     assert.ok(g.box.y + g.box.h < g.hairY, 'tout le boîtier au-dessus de la racine');
     assert.ok(Math.abs(g.box.x + g.box.w / 2 - g.axisX) < 1e-9, 'centré');
     assert.ok(g.box.w > g.oval.rx * 0.3 && g.box.w < g.oval.rx * 0.7, 'à l\'échelle du visage');
-    assert.deepEqual(T.normMirror({ axis: 5, hair: -1 }), { axis: 0.85, hair: 0.12 });
+    assert.deepEqual(T.normMirror({ axis: 5, hair: -1, lift: 9 }), { axis: 0.85, hair: 0.12, lift: 0.3 });
     assert.deepEqual(T.normMirror('n\'importe quoi'), T.MIRROR_DEFAULT);
 });
 
@@ -65,6 +65,45 @@ test('aucun chapelet (📿) dans les écrans : ce n\'est pas un objet du judaïs
     ['index.html', 'js/app/tefilin.js', 'js/tefilinCore.js', 'js/app/home.js', 'js/app/siddur.js'].forEach(f => {
         assert.ok(!fs.readFileSync(path.join(root, f), 'utf8').includes('\u{1F4FF}'), f);
     });
+});
+
+// Un visage droit, de face, au milieu d'une scène 300 × 400 (en pixels de la scène).
+const FACE = { top: { x: 150, y: 100 }, chin: { x: 150, y: 300 }, right: { x: 90, y: 190 }, left: { x: 210, y: 190 }, eyeR: { x: 115, y: 170 }, eyeL: { x: 185, y: 170 }, between: { x: 150, y: 170 } };
+
+test('suivi : le boîtier dans l\'axe du visage, posé au-dessus de la ligne des cheveux, à l\'échelle du visage', () => {
+    const g = T.faceGuide(FACE, 0);
+    assert.equal(g.hair.y, 100);
+    assert.ok(Math.abs(g.box.cx - 150) < 1e-9 && g.box.cy + g.box.size / 2 < g.hair.y, 'au-dessus de la racine, centré');
+    assert.ok(Math.abs(g.box.size - 120 * 0.24) < 1e-9);
+    assert.ok(Math.abs(g.box.angle) < 1e-9 && Math.abs(g.roll) < 1e-9);
+    assert.ok(T.faceGuide(FACE, 0.1).hair.y < g.hair.y, 'lift > 0 : racine plus haute');
+    assert.equal(T.faceGuide({ ...FACE, top: FACE.chin }, 0), null, 'visage dégénéré');
+});
+
+test('suivi : la tête penchée fait tourner le boîtier et signale l\'inclinaison', () => {
+    const a = 20 * Math.PI / 180, rot = q => ({ x: 150 + (q.x - 150) * Math.cos(a) - (q.y - 200) * Math.sin(a), y: 200 + (q.x - 150) * Math.sin(a) + (q.y - 200) * Math.cos(a) });
+    const tilted = {}; Object.keys(FACE).forEach(k => { tilted[k] = rot(FACE[k]); });
+    const g = T.faceGuide(tilted, 0);
+    assert.ok(Math.abs(g.box.angle - 20) < 1e-6, String(g.box.angle));
+    assert.ok(Math.abs(g.roll - 20) < 1e-6, String(g.roll));
+});
+
+test('suivi : de l\'image de la caméra à l\'écran (rognée, retournée en selfie)', () => {
+    const map = T.coverMap(640, 480, 300, 400, true);       // vidéo 4:3 paysage dans une scène 3:4 : rognée sur les côtés
+    assert.deepEqual(map({ x: 0.5, y: 0.5 }), { x: 150, y: 200 });
+    assert.ok(map({ x: 0.4, y: 0.5 }).x > 150, 'retournée : la gauche de l\'image passe à droite');
+    assert.equal(T.coverMap(640, 480, 300, 400, false)({ x: 0, y: 0 }).y, 0);
+    assert.equal(T.liftAfterDrag(0, -20, 200), 0.1, 'glisser vers le haut monte la racine');
+    assert.equal(T.pickLandmarks([]), null);
+    const list = Array.from({ length: 468 }, (_, i) => ({ x: i / 468, y: 0.5 }));
+    assert.deepEqual(T.pickLandmarks(list).top, { x: 10 / 468, y: 0.5 });
+    assert.deepEqual(T.smoothPoints({ top: { x: 0, y: 0 } }, { top: { x: 10, y: 20 } }, 0.5), { top: { x: 5, y: 10 } });
+});
+
+test('le moteur du suivi est livré avec l\'app, hors de la coquille téléchargée d\'office', () => {
+    ['vision_bundle.js', 'wasm/vision_wasm_internal.js', 'wasm/vision_wasm_internal.wasm', 'face_landmarker.task', 'LICENSE.txt'].forEach(f => assert.ok(fs.existsSync(path.join(root, 'assets/vendor/mediapipe', f)), f));
+    const m = require('../scripts/swManifest.js').buildManifest(root);
+    assert.ok(!m.files.some(f => f.startsWith('assets/vendor/')));
 });
 
 // --- La caméra, avec un DOM minimal -------------------------------------------------------------------------------------------------------------
@@ -87,6 +126,8 @@ function setup() {
     const body = new Element('div'); body.id = 'tool-tefilin-body';
     let pending = [];
     const stopped = [];
+    const frames = [];
+    const clock = { t: 1000 };
     const context = {
         TefilinCore: T, Object, Math, JSON, String, Promise,
         localStorage: { getItem: () => null, setItem: () => {} },
@@ -96,12 +137,15 @@ function setup() {
         navigator: { mediaDevices: { getUserMedia: () => new Promise(r => pending.push(r)) } },
         toolEl: id => body.find(id), toolClear: n => { n.children = []; },
         toolTabs: (box, items, active, pick) => { box.pick = pick; },
-        toolBack: () => {}, openTool: () => {}
+        toolBack: () => {}, openTool: () => {},
+        URL, WebAssembly, performance: { now: () => clock.t }, requestAnimationFrame: fn => { frames.push(fn); return frames.length; }, cancelAnimationFrame: () => {}
     };
+    Object.assign(context.document, { baseURI: 'https://example.test/' });
     vm.createContext(context);
     vm.runInContext(fs.readFileSync(path.join(root, 'js/app/tefilin.js'), 'utf8'), context);
     const stream = () => ({ getTracks: () => [{ stop: () => stopped.push(1) }] });
-    return { context, body, resolve: () => { const p = pending; pending = []; p.forEach(r => r(stream())); }, stopped, run: s => vm.runInContext(s, context) };
+    const tick = () => { clock.t += 100; const f = frames.splice(0); f.forEach(fn => fn()); };
+    return { context, body, resolve: () => { const p = pending; pending = []; p.forEach(r => r(stream())); }, stopped, run: s => vm.runInContext(s, context), tick };
 }
 
 test('la pose suit le rite choisi, avec ses bénédictions', () => {
@@ -131,4 +175,32 @@ test('la caméra : s\'ouvre au toucher, et une réponse tardive après la sortie
     h.context.toolTefilinInit('pose');       // changer d'onglet arrête la caméra
     assert.equal(h.run('tfStream'), null);
     assert.equal(h.stopped.length, 2);
+});
+
+test('suivi du visage : chargé à l\'ouverture de la caméra, le calque suit les points, puis revient à l\'ovale si le visage se perd', async () => {
+    const h = setup();
+    let face = true, loads = 0;
+    const landmarks = Array.from({ length: 468 }, () => ({ x: 0.5, y: 0.5 }));
+    Object.entries({ 10: [0.5, 0.25], 152: [0.5, 0.75], 234: [0.35, 0.5], 454: [0.65, 0.5], 33: [0.42, 0.45], 263: [0.58, 0.45], 168: [0.5, 0.45] }).forEach(([i, [x, y]]) => { landmarks[i] = { x, y }; });
+    h.context.fakeVision = {
+        FilesetResolver: { forVisionTasks: async () => ({}) },
+        FaceLandmarker: { createFromOptions: async (_, o) => { loads++; assert.match(o.baseOptions.modelAssetPath, /assets\/vendor\/mediapipe\/face_landmarker\.task$/); return { detectForVideo: () => ({ faceLandmarks: face ? [landmarks] : [] }) }; } }
+    };
+    h.run('tfLoadVision = () => Promise.resolve(fakeVision)');
+    h.context.toolTefilinInit('mirror');
+    h.context.tfStartCamera(); h.resolve();
+    for (let i = 0; i < 5; i++) await new Promise(r => setImmediate(r));
+    assert.equal(loads, 1);
+    const video = h.body.find('tf-video'); Object.assign(video, { readyState: 4, videoWidth: 640, videoHeight: 480 });
+    const stage = h.body.find('tf-stage'); Object.assign(stage, { clientWidth: 300, clientHeight: 400 });
+    h.tick();
+    const svg = h.body.find('tf-overlay');
+    const box = svg.children.find(n => n.attributes.class === 'tf-ov-box');
+    assert.ok(box && /^rotate\(/.test(box.attributes.transform), 'boîtier suivi');
+    assert.ok(!svg.children.some(n => n.attributes.class === 'tf-ov-oval'));
+    face = false;
+    for (let i = 0; i < 9; i++) h.tick();
+    assert.ok(h.body.find('tf-overlay').children.some(n => n.attributes.class === 'tf-ov-oval'), 'visage perdu : l\'ovale revient');
+    h.context.tefilinBack();
+    assert.equal(h.run('tfRaf'), 0, 'la boucle s\'arrête avec la caméra');
 });

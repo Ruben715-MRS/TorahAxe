@@ -193,13 +193,17 @@
     // --- Le miroir (caméra selfie) -----------------------------------------------------------------------------------------------------------------
     // Deux repères réglables, en fraction de l'image (0 à 1) : `axis`, la ligne verticale entre les yeux ; `hair`, la racine des cheveux d'origine.
     // La caméra ne peut pas trouver seule la racine D'ORIGINE (un front dégarni la tromperait) : c'est l'utilisateur qui pose la ligne.
-    var MIRROR_DEFAULT = { axis: 0.5, hair: 0.3 };
+    // `lift` : avec le suivi du visage, la racine des cheveux d'origine par rapport au haut du front que voit la caméra (en hauteur de visage ; + = plus haut).
+    // Par défaut un peu au-dessus du point 10 du maillage, qui tombe souvent sur le haut du front plutôt que sur la racine des cheveux.
+    var MIRROR_DEFAULT = { axis: 0.5, hair: 0.3, lift: 0.08 };
+    var LIFT_MIN = -0.15, LIFT_MAX = 0.3;
     function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
     function normMirror(p) {
         p = p || {};
         var axis = typeof p.axis === 'number' && isFinite(p.axis) ? p.axis : MIRROR_DEFAULT.axis;
         var hair = typeof p.hair === 'number' && isFinite(p.hair) ? p.hair : MIRROR_DEFAULT.hair;
-        return { axis: clamp(axis, 0.15, 0.85), hair: clamp(hair, 0.12, 0.75) };
+        var lift = typeof p.lift === 'number' && isFinite(p.lift) ? p.lift : MIRROR_DEFAULT.lift;
+        return { axis: clamp(axis, 0.15, 0.85), hair: clamp(hair, 0.12, 0.75), lift: clamp(lift, LIFT_MIN, LIFT_MAX) };
     }
     // Les formes du calque pour une image de `w` × `h` pixels : l'ovale du visage, l'axe, la ligne des cheveux et la zone du boîtier (posée sur la ligne,
     // centrée sur l'axe, d'environ un quart de la largeur du visage : une téfila fait 3 à 4 cm, un visage 14 à 16 cm).
@@ -219,9 +223,73 @@
         };
     }
 
+    // --- Le suivi du visage (MediaPipe Face Landmarker, 468 points) -----------------------------------------------------------------------------
+    // Les points utiles du maillage : le haut du front (10), le menton (152), les bords du visage (234 et 454), les coins extérieurs des yeux (33 et 263)
+    // et l'arête du nez entre les yeux (168).
+    var LANDMARKS = { top: 10, chin: 152, right: 234, left: 454, eyeR: 33, eyeL: 263, between: 168 };
+    function pickLandmarks(list) {
+        if (!list || list.length < 455) return null;
+        var out = {};
+        for (var k in LANDMARKS) {
+            var q = list[LANDMARKS[k]];
+            if (!q || !isFinite(q.x) || !isFinite(q.y)) return null;
+            out[k] = { x: q.x, y: q.y };
+        }
+        return out;
+    }
+
+    // De l'image de la caméra (vw × vh, points de 0 à 1) à la scène (W × H) où la vidéo est affichée « object-fit: cover » ; `mirrored` : selfie retourné.
+    function coverMap(vw, vh, W, H, mirrored) {
+        var s = Math.max(W / vw, H / vh);
+        var ox = (W - vw * s) / 2, oy = (H - vh * s) / 2;
+        return function (q) {
+            var x = ox + q.x * vw * s;
+            return { x: mirrored ? W - x : x, y: oy + q.y * vh * s };
+        };
+    }
+
+    // Le calque suivi, en pixels de la scène, depuis les points du visage déjà placés sur la scène (`pts` : top, chin, left, right, eyeL, eyeR, between).
+    // `lift` : la racine des cheveux réglée par l'utilisateur. Le boîtier est un carré posé sur cette ligne, dans l'axe du visage, tourné avec la tête.
+    function faceGuide(pts, lift) {
+        var l = clamp(typeof lift === 'number' && isFinite(lift) ? lift : 0, LIFT_MIN, LIFT_MAX);
+        var ux = pts.top.x - pts.chin.x, uy = pts.top.y - pts.chin.y;
+        var faceH = Math.sqrt(ux * ux + uy * uy);
+        if (!(faceH > 1)) return null;
+        ux /= faceH; uy /= faceH;                                   // vers le haut du visage
+        var px = -uy, py = ux;                                       // perpendiculaire (le long de la ligne des cheveux)
+        var faceW = Math.sqrt(Math.pow(pts.left.x - pts.right.x, 2) + Math.pow(pts.left.y - pts.right.y, 2));
+        var size = faceW * 0.24;
+        var hair = { x: pts.top.x + ux * l * faceH, y: pts.top.y + uy * l * faceH };
+        var gap = Math.max(2, faceH * 0.01);
+        var center = { x: hair.x + ux * (gap + size / 2), y: hair.y + uy * (gap + size / 2) };
+        var half = faceW * 0.62;
+        // L'inclinaison de la tête : l'angle de la ligne des yeux (0 = droite).
+        var roll = Math.atan2(pts.eyeL.y - pts.eyeR.y, pts.eyeL.x - pts.eyeR.x) * 180 / Math.PI;
+        if (roll > 90) roll -= 180; else if (roll < -90) roll += 180;
+        return {
+            axis: { x1: center.x + ux * size * 1.4, y1: center.y + uy * size * 1.4, x2: pts.chin.x - ux * faceH * 0.08, y2: pts.chin.y - uy * faceH * 0.08 },
+            hair: { x1: hair.x - px * half, y1: hair.y - py * half, x2: hair.x + px * half, y2: hair.y + py * half, x: hair.x, y: hair.y },
+            box: { cx: center.x, cy: center.y, size: size, angle: Math.atan2(ux, -uy) * 180 / Math.PI },
+            faceH: faceH, faceW: faceW, roll: roll
+        };
+    }
+    // Un pas de glissement vertical (en pixels de la scène) en réglage de `lift` : vers le haut de l'écran = racine plus haute.
+    function liftAfterDrag(lift, dyPixels, faceH) {
+        if (!(faceH > 1)) return clamp(lift, LIFT_MIN, LIFT_MAX);
+        return clamp(lift - dyPixels / faceH, LIFT_MIN, LIFT_MAX);
+    }
+    // Lissage des points d'une image à l'autre (le calque ne tremble pas) : `a` = la part du nouveau.
+    function smoothPoints(prev, next, a) {
+        if (!prev) return next;
+        var out = {};
+        for (var k in next) out[k] = { x: prev[k].x + (next[k].x - prev[k].x) * a, y: prev[k].y + (next[k].y - prev[k].y) * a };
+        return out;
+    }
+
     return {
         RITES: RITES, SIDDUR_SECTION: SIDDUR_SECTION, SIDDUR_SECTIONS: SIDDUR_SECTIONS, BLESSINGS: BLESSINGS, MIRROR_DEFAULT: MIRROR_DEFAULT,
         normRite: normRite, steps: steps, halakhot: halakhot, normMirror: normMirror, mirrorGuide: mirrorGuide,
+        LANDMARKS: LANDMARKS, pickLandmarks: pickLandmarks, coverMap: coverMap, faceGuide: faceGuide, liftAfterDrag: liftAfterDrag, smoothPoints: smoothPoints,
         siddurSection: function (rite) { return SIDDUR_SECTION[normRite(rite)]; }
     };
 }));
