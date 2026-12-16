@@ -34,6 +34,11 @@
         return keys.filter(function (k) { return state[k] === false; });
     }
 
+    // Plus aucun élément de fiche (`cardKeys`) n'est affiché : le mot et sa traduction passent sur une seule ligne (affichage compact).
+    function isCompact(state, cardKeys) {
+        return cardKeys.length > 0 && cardKeys.every(function (k) { return state[k] === false; });
+    }
+
     // Ce qu'on garde sur l'appareil : seulement les clés cachées.
     function serialize(state, keys) {
         var out = {};
@@ -41,5 +46,5 @@
         return JSON.stringify(out);
     }
 
-    return { defaults: defaults, parse: parse, hiddenKeys: hiddenKeys, serialize: serialize };
+    return { defaults: defaults, parse: parse, hiddenKeys: hiddenKeys, isCompact: isCompact, serialize: serialize };
 });

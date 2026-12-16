@@ -206,7 +206,7 @@ let lexiconMastered = null;
 
 function lexiconCard(entry) {
     const card = document.createElement('article');
-    card.className = 'tool-result lex-card';
+    card.className = 'tool-result lex-card lex-card-word';
     card.id = 'lex-entry-' + entry.id;
     card.dataset.strong = entry.strong;
 

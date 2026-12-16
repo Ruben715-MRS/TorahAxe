@@ -171,7 +171,7 @@ function gemaraHebrewTarget(entry) {
 
 function gemaraCard(entry) {
     const card = document.createElement('article');
-    card.className = 'tool-result lex-card';
+    card.className = 'tool-result lex-card lex-card-word';
     card.id = 'gem-entry-' + entry.id;
 
     const head = document.createElement('div');

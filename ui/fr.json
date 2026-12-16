@@ -4584,7 +4584,7 @@
     "dd_title": "Affichage",
     "dd_section_screen": "Écran",
     "dd_section_cards": "Fiches",
-    "dd_always": "Le mot et sa traduction restent toujours affichés.",
+    "dd_always": "Le mot et sa traduction restent toujours affichés. Sans aucun autre élément de fiche, ils se mettent sur une seule ligne.",
     "dd_reset": "Tout afficher",
     "dd_lexicon_train": "Bouton « S'entraîner »",
     "dd_lexicon_train_sub": "Le jeu reste dans l'onglet Jouer ; la marque « Maîtrisé » disparaît aussi",

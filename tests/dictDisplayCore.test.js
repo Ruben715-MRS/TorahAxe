@@ -27,6 +27,19 @@ test('une valeur abîmée ou inattendue revient à l\'affichage complet', () => 
     });
 });
 
+test('affichage compact : seulement quand plus aucun élément de fiche n\'est affiché', () => {
+    const cards = ['pos', 'level', 'ref'];
+    const state = D.defaults(KEYS);
+    assert.strictEqual(D.isCompact(state, cards), false);
+    state.pos = false; state.level = false;
+    assert.strictEqual(D.isCompact(state, cards), false);
+    state.ref = false;
+    assert.strictEqual(D.isCompact(state, cards), true);
+    state.train = true;   // un réglage d'écran ne compte pas
+    assert.strictEqual(D.isCompact(state, cards), true);
+    assert.strictEqual(D.isCompact(state, []), false);
+});
+
 test('les clés inconnues sont ignorées, et une clé ajoutée plus tard est affichée', () => {
     assert.deepStrictEqual(D.parse('{"disparue":false,"pos":false}', KEYS), { train: true, pos: false, level: true, ref: true });
     assert.deepStrictEqual(D.parse('{"pos":false}', KEYS.concat('nouvelle')), { train: true, pos: false, level: true, ref: true, nouvelle: true });

@@ -20311,3 +20311,11 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .dd-hide-ref.dd-hide-root.dd-hide-gem .lex-foot, .dd-hide-origin.dd-hide-root.dd-hide-heb .lex-foot { display: none; }
 /* Les sous-titres des interrupteurs des dictionnaires tiennent parfois sur deux lignes : un peu d'air avant le filet. */
 #tool-lexicon-display .reader-switch, #tool-gemara-display .reader-switch { flex: none; padding: 9px 0; }
+
+/* Affichage compact (plus aucun élément de fiche affiché, js/app/dict-display.js) : une ligne par mot, le sens à gauche et le mot hébreu ou araméen à droite, comme les
+   suggestions pendant la frappe. Seules les fiches de mots sont concernées (pas les abréviations ni les sages, qui ont d'autres contenus). */
+.dd-compact .lex-card-word { flex-direction: row-reverse; align-items: center; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+.dd-compact .lex-card-word .lex-head { flex: none; flex-wrap: nowrap; }
+.dd-compact .lex-card-word .lex-he { font-size: 24px; line-height: 1.25; }
+.dd-compact .lex-card-word .lex-fr { flex: 1 1 auto; min-width: 0; font-size: 15px; }
+.dd-compact .lex-card-word .lex-foot, .dd-compact .lex-card-word .gemara-conj, .dd-compact .lex-card-word > .tool-small { display: none; }

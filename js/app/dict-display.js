@@ -6,6 +6,7 @@
 // traduction restent toujours affichés. Tout est affiché par défaut ; ce qu'on cache est gardé sur l'appareil (js/dictDisplayCore.js).
 // Cacher, c'est une classe `dd-hide-<clé>` sur l'écran (css/style.css) : rien n'est recalculé, et la recherche ne change pas. Les cartes portent des classes
 // (`lex-tr`, `lex-pos`, `lex-level`, `lex-note`, `lex-ref`, `lex-origin`, `lex-chip-root`, `lex-chip-gem`, `lex-chip-heb`) que ces règles visent.
+// Quand plus aucun élément de fiche n'est affiché, le mot et sa traduction passent sur une seule ligne (classe `dd-compact`).
 // Cacher les filtres les remet à zéro (un filtre caché qui continuerait d'agir ferait croire à une liste incomplète).
 // Les textes sont sous `tools.dd_*` de ui/fr.json. Le panneau est construit ici, une fois par écran, sans innerHTML.
 
@@ -43,7 +44,11 @@ function dictDisplayApply(id) {
     const cfg = DICT_DISPLAY[id];
     const screen = document.getElementById(cfg.screen);
     const keys = dictDisplayKeys(id);
-    if (screen) keys.forEach(k => screen.classList.toggle('dd-hide-' + k, dictDisplayState[id][k] === false));
+    if (screen) {
+        keys.forEach(k => screen.classList.toggle('dd-hide-' + k, dictDisplayState[id][k] === false));
+        // Plus rien d'autre que le mot et sa traduction : une seule ligne par mot (css/style.css, `.dd-compact .lex-card-word`).
+        screen.classList.toggle('dd-compact', DictDisplayCore.isCompact(dictDisplayState[id], cfg.cardKeys));
+    }
     const btn = document.getElementById(cfg.button);
     if (btn) btn.classList.toggle('has-hidden', DictDisplayCore.hiddenKeys(dictDisplayState[id], keys).length > 0);
     document.querySelectorAll('#' + dictDisplaySheetId(id) + ' input[data-dd]').forEach(input => { input.checked = dictDisplayState[id][input.dataset.dd] !== false; });
