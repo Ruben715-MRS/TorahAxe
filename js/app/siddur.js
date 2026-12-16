@@ -3052,7 +3052,7 @@ SD_BANNERS.push(
 );
 
 // La traduction de la conclusion, entre crochets, sous chaque bénédiction courte (comme « [… qui crée le fruit de la vigne.] » du Maguen Avot). Repérage par la fin du segment, sans voyelles.
-const SD_SHORT_HAT_IDS = /^(birkhot-hanehenin|birkhot-hareach|chehehyanou|mezouza|arc-en-ciel|eclairs-tonnerre|maake|hala|tevilat-kelim|birkhot-hareiyot|dayan-haemet)$/;
+const SD_SHORT_HAT_IDS = /^(birkhot-hachahar|birkhot-hanehenin|birkhot-hareach|chehehyanou|mezouza|arc-en-ciel|eclairs-tonnerre|maake|hala|tevilat-kelim|birkhot-hareiyot|dayan-haemet)$/;
 const SD_SHORT_HATS = [
     [/בורא מיני מזונות$/, 'qui crée toutes sortes de nourritures'], [/בורא פרי הגפן$/, 'qui crée le fruit de la vigne'], [/בורא פרי העץ$/, 'qui crée le fruit de l\'arbre'],
     [/בורא פרי האדמה$/, 'qui crée le fruit de la terre'], [/שהכל נהיה בדברו$/, 'par la parole de qui tout fut'],
@@ -3066,10 +3066,20 @@ const SD_SHORT_HATS = [
     [/חכם הרזים$/, 'qui connaît les secrets'], [/מציב גבול אלמנה$/, 'qui fixe la frontière de la veuve'], [/שעשה נסים לאבותינו במקום הזה$/, 'qui a fait des miracles à nos pères en ce lieu'],
     [/שככה לו בעולמו$/, 'qui a de tels êtres dans Son monde'], [/משנה הבריות$/, 'qui varie les créatures'], [/עשה את הים הגדול$/, 'qui a fait la Grande Mer'],
     [/שחלק מחכמתו ליראיו$/, 'qui a partagé de Sa sagesse avec ceux qui Le craignent'], [/שנתן מחכמתו לבשר ודם$/, 'qui a donné de Sa sagesse à des êtres de chair et de sang'],
-    [/שחלק מכבודו ליראיו$/, 'qui a partagé de Sa gloire avec ceux qui Le craignent'], [/שנתן מכבודו לבשר ודם$/, 'qui a donné de Sa gloire à des êtres de chair et de sang']
+    [/שחלק מכבודו ליראיו$/, 'qui a partagé de Sa gloire avec ceux qui Le craignent'], [/שנתן מכבודו לבשר ודם$/, 'qui a donné de Sa gloire à des êtres de chair et de sang'],
+    // Bénédictions du matin (comme le Maguen Avot)
+    [/על נטילת ידים$/, 'et nous a ordonné l\'ablution des mains'], [/רופא כל בשר ומפליא לעשות$/, 'qui guérit toute chair et fait des prodiges'],
+    [/המחזיר נשמות לפגרים מתים$/, 'qui rend les âmes aux corps des morts'], [/בין יום ובין לילה$/, 'qui donne au cœur (au coq) l\'intelligence de discerner entre le jour et la nuit'],
+    [/פוקח עורים$/, 'qui ouvre les yeux des aveugles'], [/מתיר אסורים$/, 'qui délie ceux qui sont enchaînés'], [/זוקף כפופים$/, 'qui redresse ceux qui sont courbés'],
+    [/מלביש ערמים$/, 'qui habille ceux qui sont nus'], [/הנותן ליעף כח$/, 'qui donne de la force à l\'épuisé'], [/רוקע הארץ על המים$/, 'qui a étendu la terre sur l\'eau'],
+    [/המכין מצעדי גבר$/, 'qui prépare les pas de l\'homme'], [/שעשה לי כל צרכי$/, 'qui m\'a fait tout mon besoin'], [/אוזר ישראל בגבורה$/, 'qui ceint Israël de force'],
+    [/עוטר ישראל בתפארה$/, 'qui couronne Israël de splendeur'], [/שלא עשני גויה/, 'qui ne m\'a pas fait non-juive'], [/שלא עשני גוי/, 'qui ne m\'a pas fait non-juif'],
+    [/שלא עשני עבד.*שפחה/, 'qui ne m\'a pas fait esclave / servante'], [/שלא עשני שפחה/, 'qui ne m\'a pas fait servante'], [/שלא עשני עבד/, 'qui ne m\'a pas fait esclave'],
+    [/שלא עשני אשה$/, 'qui ne m\'a pas fait femme'], [/^ברוך שעשני כרצונו$/, 'qui m\'a faite selon Sa volonté'],
+    [/מעפעפי$/, 'qui fait partir le sommeil de mes yeux et l\'assoupissement de mes paupières'], [/גומל חסדים טובים לעמו ישראל$/, 'qui accorde des bontés bonnes à Son peuple Israël']
 ];
 function sdShortHat(id, bare) {
-    if (!SD_SHORT_HAT_IDS.test(id) || !/^ברוך אתה/.test(bare)) return null;
+    if (!SD_SHORT_HAT_IDS.test(id) || (id !== 'birkhot-hachahar' && !/^ברוך אתה/.test(bare))) return null;
     const h = SD_SHORT_HATS.find(x => x[0].test(bare));
     return h ? h[1] : null;
 }

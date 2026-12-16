@@ -54,7 +54,7 @@ test('Modeh ani : « modeh » pour l\'homme, « modah » pour la femme', () => {
 
 test('traductions : accordées au profil', () => {
     const t = fr('birkhot-hachahar');
-    const goy = t['19'][1];
+    const goy = t['20'][1];
     assert.strictEqual(P.adaptFr(goy, 'm'), 'Béni sois-Tu, Éternel notre Dieu, Roi de l\'univers, qui ne m\'as pas fait non-Juif.');
     assert.strictEqual(P.adaptFr(goy, 'f'), 'Béni sois-Tu, Éternel notre Dieu, Roi de l\'univers, qui ne m\'as pas fait non-Juive.');
     assert.strictEqual(P.adaptFr(goy, null), goy);
