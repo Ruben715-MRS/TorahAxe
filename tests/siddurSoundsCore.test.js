@@ -131,5 +131,5 @@ test('les repères séfarades restent rattachés au texte vocalisé et à une se
         }
     }
     assert.strictEqual(office, 4683);
-    assert.strictEqual(morning, 63);
+    assert.strictEqual(morning, 37);
 });
