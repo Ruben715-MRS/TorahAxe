@@ -4,8 +4,8 @@
  "levels": {
   "1": [
    {
-    "q": "Que dit la Torah d'un homme qui fait un vœu au Seigneur ou s'impose un serment ?",
-    "a": "Il ne peut violer sa parole : il doit l'accomplir",
+    "q": "Que dit la Torah d'un homme qui fait un vœu au Seigneur ou s'impose un serment ?",
+    "a": "Il ne peut violer sa parole : il doit l'accomplir",
     "w": [
      "Il peut l'annuler en offrant un sacrifice au sanctuaire",
      "Il peut le reporter à l'année suivante sans autre peine",
@@ -18,7 +18,7 @@
     "x": "Tout ce qu'a proféré sa bouche, il doit l'accomplir."
    },
    {
-    "q": "Combien d'hommes au total sont recrutés pour l'expédition contre Madian ?",
+    "q": "Combien d'hommes au total sont recrutés pour l'expédition contre Madian ?",
     "a": "Douze mille, mille par tribu",
     "w": [
      "Six mille, cinq cents par tribu, pour l'expédition",
@@ -33,7 +33,7 @@
     "x": "Ils sont équipés pour le combat."
    },
    {
-    "q": "Quel homme, fils de Beor, périt par le glaive avec les cinq rois de Madian ?",
+    "q": "Quel homme, fils de Beor, périt par le glaive avec les cinq rois de Madian ?",
     "a": {
      "t": "Balaam",
      "he": "בִּלְעָם"
@@ -59,7 +59,7 @@
     "x": "Les rois de Madian sont Evi, Rékem, Cour, Heur et Réba."
    },
    {
-    "q": "Quelle tribu, avec Ruben, possède de nombreux troupeaux et trouve le pays de Galaad avantageux ?",
+    "q": "Quelle tribu, avec Ruben, possède de nombreux troupeaux et trouve le pays de Galaad avantageux ?",
     "a": {
      "t": "Gad",
      "he": "גָד"
@@ -85,7 +85,7 @@
     "x": "Ils voient le pays de Yazer et celui de Galaad."
    },
    {
-    "q": "Combien de jours doivent rester hors du camp ceux qui ont tué une personne ou touché un cadavre ?",
+    "q": "Combien de jours doivent rester hors du camp ceux qui ont tué une personne ou touché un cadavre ?",
     "a": "Sept jours",
     "w": [
      "Trois jours, puis un lavage rituel complet",
@@ -99,7 +99,7 @@
     "x": "Ils se purifient le troisième et le septième jour."
    },
    {
-    "q": "Qui les Israélites tuent-ils, après avoir livré bataille à Madian ?",
+    "q": "Qui les Israélites tuent-ils, après avoir livré bataille à Madian ?",
     "a": "Tous les mâles",
     "w": [
      "Tous les chefs",
@@ -113,7 +113,7 @@
     "x": "Ils agissent comme l'Éternel l'avait ordonné à Moïse."
    },
    {
-    "q": "Qu'emmènent les Israélites de Madian, avec les bêtes de somme et les troupeaux ?",
+    "q": "Qu'emmènent les Israélites de Madian, avec les bêtes de somme et les troupeaux ?",
     "a": "Les femmes de Madian et leurs enfants, prisonniers",
     "w": [
      "Les chefs de Madian et leurs armes, prisonniers",
@@ -127,7 +127,7 @@
     "x": "Ils prennent aussi tous leurs biens."
    },
    {
-    "q": "Contre qui Moïse se met-il en colère, au retour de l'expédition ?",
+    "q": "Contre qui Moïse se met-il en colère, au retour de l'expédition ?",
     "a": "Contre les officiers de l'armée, chiliarques et centurions",
     "w": [
      "Contre les anciens du peuple, juges et scribes",
@@ -141,7 +141,7 @@
     "x": "Ils revenaient de l'expédition de guerre."
    },
    {
-    "q": "Quel jour doit-on laver ses vêtements, pour devenir pur avant de rentrer au camp ?",
+    "q": "Quel jour doit-on laver ses vêtements, pour devenir pur avant de rentrer au camp ?",
     "a": "Le septième jour",
     "w": [
      "Le troisième jour",
@@ -155,7 +155,7 @@
     "x": "Après quoi on peut rentrer au camp."
    },
    {
-    "q": "Que demandent Ruben et Gad à Moïse, en disant « ne nous fais point passer le Jourdain » ?",
+    "q": "Que demandent Ruben et Gad à Moïse, en disant « ne nous fais point passer le Jourdain » ?",
     "a": "Que ce pays leur soit donné en propriété",
     "w": [
      "Que ce pays leur soit prêté pour un temps",
@@ -171,7 +171,7 @@
   ],
   "2": [
    {
-    "q": "Quelle part du butin des gens de guerre est prélevée comme tribut pour le Seigneur ?",
+    "q": "Quelle part du butin des gens de guerre est prélevée comme tribut pour le Seigneur ?",
     "a": "Une tête sur cinq cents",
     "w": [
      "Une tête sur cent, pour chaque tribu",
@@ -185,7 +185,7 @@
     "x": "Cela comprend les individus humains, bœufs, ânes et menu bétail."
    },
    {
-    "q": "Combien de pièces de menu bétail composent le butin pris à Madian ?",
+    "q": "Combien de pièces de menu bétail composent le butin pris à Madian ?",
     "a": "Six cent soixante-quinze mille",
     "w": [
      "Six cent mille, comme les hommes du recensement",
@@ -199,7 +199,7 @@
     "x": "C'est la capture, complément de ce qu'avaient pillé les gens de guerre."
    },
    {
-    "q": "Combien d'ânes composent la capture, au total ?",
+    "q": "Combien d'ânes composent la capture, au total ?",
     "a": "Soixante et un mille",
     "w": [
      "Trente mille cinq cents",
@@ -213,8 +213,8 @@
     "x": "La moitié revenant aux gens de guerre compte trente mille cinq cents ânes."
    },
    {
-    "q": "Que apportent en hommage à l'Éternel les officiers de l'armée, pour racheter leurs personnes ?",
-    "a": "Les joyaux d'or qu'ils ont trouvés : chaînettes, bracelets, bagues, boucles et colliers",
+    "q": "Que apportent en hommage à l'Éternel les officiers de l'armée, pour racheter leurs personnes ?",
+    "a": "Les joyaux d'or qu'ils ont trouvés : chaînettes, bracelets, bagues, boucles et colliers",
     "w": [
      "Des bœufs et des brebis tirés du butin de Madian",
      "Des fils d'argent et des étoffes brodées",
@@ -227,7 +227,7 @@
     "x": "Ils offrent à l'Éternel ce que chacun d'eux a trouvé."
    },
    {
-    "q": "Que demandent Ruben et Gad de construire en Transjordanie ?",
+    "q": "Que demandent Ruben et Gad de construire en Transjordanie ?",
     "a": "Des parcs à brebis pour leur bétail et des villes pour leurs familles",
     "w": [
      "Des autels pour le service de l'Éternel et des tentes",
@@ -242,7 +242,7 @@
     "x": "Ils veulent que ce pays soit donné en propriété à leurs serviteurs, sans passer le Jourdain."
    },
    {
-    "q": "Combien de pièces de gros bétail compte-t-on parmi la part du peuple de la capture ?",
+    "q": "Combien de pièces de gros bétail compte-t-on parmi la part du peuple de la capture ?",
     "a": "Trente-six mille",
     "w": [
      "Soixante-quinze mille",
@@ -256,7 +256,7 @@
     "x": "C'est la part du peuple dans la capture."
    },
    {
-    "q": "À qui les Israélites ont-ils été entraînés à trahir l'Éternel, selon Moïse ?",
+    "q": "À qui les Israélites ont-ils été entraînés à trahir l'Éternel, selon Moïse ?",
     "a": "À Baal-Peor, sur l'instigation de Balaam",
     "w": [
      "À Astarté, sur l'instigation de Balak",
@@ -270,7 +270,7 @@
     "x": "La mort a sévi dans la communauté."
    },
    {
-    "q": "À qui donne-t-on le prélèvement pris sur la moitié des gens de guerre ?",
+    "q": "À qui donne-t-on le prélèvement pris sur la moitié des gens de guerre ?",
     "a": "Au pontife Éléazar",
     "w": [
      "À Moïse, le chef",
@@ -284,7 +284,7 @@
     "x": "C'est un prélèvement du Seigneur."
    },
    {
-    "q": "Comment Ruben et Gad doivent-ils marcher devant l'Éternel, selon Moïse ?",
+    "q": "Comment Ruben et Gad doivent-ils marcher devant l'Éternel, selon Moïse ?",
     "a": "Équipés pour la guerre",
     "w": [
      "Désarmés pour la paix",
@@ -298,7 +298,7 @@
     "x": "C'est la condition posée par Moïse."
    },
    {
-    "q": "Que dit la Torah d'un vœu fait par une jeune fille dans la maison de son père, si son père la désavoue ?",
+    "q": "Que dit la Torah d'un vœu fait par une jeune fille dans la maison de son père, si son père la désavoue ?",
     "a": "Tous ses vœux sont nuls",
     "w": [
      "Tous ses vœux sont valables",
@@ -314,7 +314,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, que signifie « voici la chose » (zeh hadavar) à propos des vœux ?",
+    "q": "Selon Rachi, que signifie « voici la chose » (zeh hadavar) à propos des vœux ?",
     "a": "Que Moïse a prophétisé avec une expression plus forte que celle des autres prophètes",
     "w": [
      "Que le vœu est une parole sacrée comme les dix paroles du Sinaï",
@@ -325,10 +325,10 @@
     "proof": [
      "זה הדבר"
     ],
-    "x": "Rachi sur Nombres 30:2 : Moïse a prophétisé par « ainsi dit l'Éternel », les prophètes aussi ; mais Moïse a ajouté « voici la chose »."
+    "x": "Rachi sur Nombres 30:2 : Moïse a prophétisé par « ainsi dit l'Éternel », les prophètes aussi ; mais Moïse a ajouté « voici la chose »."
    },
    {
-    "q": "Selon Rachi, pourquoi la guerre est-elle menée contre Madian et non contre Moab ?",
+    "q": "Selon Rachi, pourquoi la guerre est-elle menée contre Madian et non contre Moab ?",
     "a": "Parce que Moab s'est mêlé de cette affaire par crainte, tandis que Madian l'a fait par haine",
     "w": [
      "Parce que Moab était un peuple allié d'Israël depuis Abraham",
@@ -339,10 +339,10 @@
     "proof": [
      "מאת המדינים"
     ],
-    "x": "Rachi sur Nombres 31:2 : « des Madianites » et non des Moabites : car Moab s'est engagé par crainte d'être pillés ; Madian l'a fait pour semer la discorde."
+    "x": "Rachi sur Nombres 31:2 : « des Madianites » et non des Moabites : car Moab s'est engagé par crainte d'être pillés ; Madian l'a fait pour semer la discorde."
    },
    {
-    "q": "Selon Rachi, que prouve le choix de Phinéas, et non d'Éléazar, pour conduire l'expédition ?",
+    "q": "Selon Rachi, que prouve le choix de Phinéas, et non d'Éléazar, pour conduire l'expédition ?",
     "a": "Que Phinéas équivalait à tous les autres, et que celui qui a commencé le commandement doit l'achever",
     "w": [
      "Que Phinéas était plus âgé qu'Éléazar et plus savant",
@@ -353,10 +353,10 @@
     "proof": [
      "שקול כנגד כלם"
     ],
-    "x": "Rachi sur Nombres 31:6 : Phinéas équivalait à eux tous ; celui qui a commencé la mitsva en tuant Kozbi, fille de Tsour, l'achève."
+    "x": "Rachi sur Nombres 31:6 : Phinéas équivalait à eux tous ; celui qui a commencé la mitsva en tuant Kozbi, fille de Tsour, l'achève."
    },
    {
-    "q": "Selon Rachi, comment Balaam faisait-il voler les rois de Madian ?",
+    "q": "Selon Rachi, comment Balaam faisait-il voler les rois de Madian ?",
     "a": "Par la magie, il les faisait voler dans les airs avec lui",
     "w": [
      "Par des chars attelés de chevaux ailés",
@@ -367,10 +367,10 @@
     "proof": [
      "בכשפים"
     ],
-    "x": "Rachi sur Nombres 31:6 : Balaam les faisait voler par magie, volant avec eux ; on lui présenta alors la plaque portant le Nom, et ils sont tombés."
+    "x": "Rachi sur Nombres 31:6 : Balaam les faisait voler par magie, volant avec eux ; on lui présenta alors la plaque portant le Nom, et ils sont tombés."
    },
    {
-    "q": "Selon Rachi, que montre Ruben et Gad en construisant d'abord des parcs pour leur bétail, puis des villes pour leurs enfants ?",
+    "q": "Selon Rachi, que montre Ruben et Gad en construisant d'abord des parcs pour leur bétail, puis des villes pour leurs enfants ?",
     "a": "Qu'ils tenaient davantage à leurs biens qu'à leurs fils et filles",
     "w": [
      "Qu'ils voulaient sauver leur bétail de la guerre",
@@ -381,10 +381,10 @@
     "proof": [
      "חסים היו על ממונם"
     ],
-    "x": "Rachi sur Nombres 32:16 : ils tenaient plus à leurs biens qu'à leurs fils et filles ; Moïse leur dit : faites de l'essentiel l'essentiel, et du secondaire le secondaire."
+    "x": "Rachi sur Nombres 32:16 : ils tenaient plus à leurs biens qu'à leurs fils et filles ; Moïse leur dit : faites de l'essentiel l'essentiel, et du secondaire le secondaire."
    },
    {
-    "q": "Selon Rachi, que signifie « il ne profanera pas sa parole » ?",
+    "q": "Selon Rachi, que signifie « il ne profanera pas sa parole » ?",
     "a": "Qu'il ne fera pas de sa parole une chose profane",
     "w": [
      "Qu'il ne fera pas de sa parole une chose sainte",
@@ -395,10 +395,10 @@
     "proof": [
      "לא יעשה דברו חלין"
     ],
-    "x": "Rachi sur Nombres 30:3 : comme « ne profane pas sa parole » : qu'il ne la rende pas profane."
+    "x": "Rachi sur Nombres 30:3 : comme « ne profane pas sa parole » : qu'il ne la rende pas profane."
    },
    {
-    "q": "Selon Rachi, que conseilla Balaam aux Moabites pour faire tomber Israël ?",
+    "q": "Selon Rachi, que conseilla Balaam aux Moabites pour faire tomber Israël ?",
     "a": "De les faire pécher avec leurs filles, car leur Dieu hait l'immoralité",
     "w": [
      "De les faire jeûner avec leurs prêtres, car leur Dieu aime la faim",
@@ -409,11 +409,11 @@
     "proof": [
      "באו ואשיאכם עצה"
     ],
-    "x": "Rachi sur Nombres 31:16 : il leur dit : même si vous les attaquez, vous ne pourrez rien contre eux ; venez, je vous conseille : leur Dieu hait l'immoralité."
+    "x": "Rachi sur Nombres 31:16 : il leur dit : même si vous les attaquez, vous ne pourrez rien contre eux ; venez, je vous conseille : leur Dieu hait l'immoralité."
    },
    {
-    "q": "Selon Rachi, comment rend-on propres les ustensiles qui servent par le feu ?",
-    "a": "On les épure par le feu : comme leur usage",
+    "q": "Selon Rachi, comment rend-on propres les ustensiles qui servent par le feu ?",
+    "a": "On les épure par le feu : comme leur usage",
     "w": [
      "On les lave dans l'eau, comme leur usage",
      "On les frotte avec du sel, comme leur usage",
@@ -423,24 +423,24 @@
     "proof": [
      "כדרך תשמישו הגעלתו"
     ],
-    "x": "Rachi sur Nombres 31:23 : on rend chaque ustensile selon son usage : celui qui sert avec de l'eau chaude, par de l'eau chaude ; celui qui sert au rôtissage, par le feu."
+    "x": "Rachi sur Nombres 31:23 : on rend chaque ustensile selon son usage : celui qui sert avec de l'eau chaude, par de l'eau chaude ; celui qui sert au rôtissage, par le feu."
    },
    {
-    "q": "Selon Rachi, que signifie « vous le ferez passer par l'eau » pour les objets qui ne vont pas au feu ?",
-    "a": "On les plonge seulement dans l'eau : cela suffit, surtout pour les ustensiles de métal",
+    "q": "Selon Rachi, que signifie « vous le ferez passer par l'eau » pour les objets qui ne vont pas au feu ?",
+    "a": "On les plonge seulement dans l'eau : cela suffit, surtout pour les ustensiles de métal",
     "w": [
-     "On les passe seulement au feu : cela suffit, surtout pour les ustensiles de bois",
-     "On les frotte seulement au sable : cela suffit, surtout pour les ustensiles d'argile",
-     "On les cache seulement sous terre : cela suffit, surtout pour les ustensiles de pierre"
+     "On les passe seulement au feu : cela suffit, surtout pour les ustensiles de bois",
+     "On les frotte seulement au sable : cela suffit, surtout pour les ustensiles d'argile",
+     "On les cache seulement sous terre : cela suffit, surtout pour les ustensiles de pierre"
     ],
     "ref": "31:23",
     "proof": [
      "מטבילן ודיו"
     ],
-    "x": "Rachi sur Nombres 31:23 : on les trempe seulement, et cela suffit ; et surtout pour des ustensiles de métal."
+    "x": "Rachi sur Nombres 31:23 : on les trempe seulement, et cela suffit ; et surtout pour des ustensiles de métal."
    },
    {
-    "q": "Selon Rachi, que sont les « bracelets de cheville » (etsada) offerts par les officiers ?",
+    "q": "Selon Rachi, que sont les « bracelets de cheville » (etsada) offerts par les officiers ?",
     "a": "Des bracelets pour le pied",
     "w": [
      "Des bracelets pour la main",
@@ -451,7 +451,7 @@
     "proof": [
      "צמידים של רגל"
     ],
-    "x": "Rachi sur Nombres 31:50 : « etsada » : des bracelets de pied ; « tsamid » : de la main."
+    "x": "Rachi sur Nombres 31:50 : « etsada » : des bracelets de pied ; « tsamid » : de la main."
    }
   ]
  }

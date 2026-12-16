@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Combien de journées y a-t-il depuis le Horeb jusqu'à Kadéch-Barnéa, en passant par le mont Séir ?",
+    "q": "Combien de journées y a-t-il depuis le Horeb jusqu'à Kadéch-Barnéa, en passant par le mont Séir ?",
     "a": "Onze journées",
     "w": [
      "Trois journées",
@@ -18,7 +18,7 @@
     "x": "Moïse rappelle ainsi la distance parcourue par le peuple."
    },
    {
-    "q": "À quelle date Moïse redit-il aux enfants d'Israël tout ce que l'Éternel lui avait ordonné ?",
+    "q": "À quelle date Moïse redit-il aux enfants d'Israël tout ce que l'Éternel lui avait ordonné ?",
     "a": "La quarantième année, le premier jour du onzième mois",
     "w": [
      "La quarantième année, le premier jour du premier mois",
@@ -32,7 +32,7 @@
     "x": "C'est après avoir défait Sihon et Og."
    },
    {
-    "q": "Quel roi du Basan, qui résidait à Astaroth et à Edréi, fut défait par Israël ?",
+    "q": "Quel roi du Basan, qui résidait à Astaroth et à Edréi, fut défait par Israël ?",
     "a": {
      "t": "Og",
      "he": "עוֹג"
@@ -58,7 +58,7 @@
     "x": "Sihon, roi des Amorréens, résidait à Hesbon."
    },
    {
-    "q": "Quelle instruction Moïse donne-t-il aux juges ?",
+    "q": "Quelle instruction Moïse donne-t-il aux juges ?",
     "a": "Écouter également tous leurs frères et prononcer équitablement, même pour l'étranger",
     "w": [
      "Juger seulement les affaires importantes et laisser les autres au peuple",
@@ -72,7 +72,7 @@
     "x": "Entre chacun et son frère, entre chacun et l'étranger."
    },
    {
-    "q": "Quel explorateur seul verra le pays, car il est resté fidèle au Seigneur ?",
+    "q": "Quel explorateur seul verra le pays, car il est resté fidèle au Seigneur ?",
     "a": {
      "t": "Caleb",
      "he": "כָּלֵב"
@@ -98,7 +98,7 @@
     "x": "Dieu donnera à lui et à ses enfants le sol qu'il a foulé."
    },
    {
-    "q": "À qui l'Éternel a-t-il juré de donner le pays, selon Moïse ?",
+    "q": "À qui l'Éternel a-t-il juré de donner le pays, selon Moïse ?",
     "a": "À Abraham, Isaac et Jacob, et à leur postérité",
     "w": [
      "À Moïse, Aaron et Josué, et à leurs fils",
@@ -112,7 +112,7 @@
     "x": "Il leur ordonne d'aller en prendre possession."
    },
    {
-    "q": "Où Moïse envoie-t-il une députation à Sihôn, roi de Hesbon, avec des paroles pacifiques ?",
+    "q": "Où Moïse envoie-t-il une députation à Sihôn, roi de Hesbon, avec des paroles pacifiques ?",
     "a": "Du désert de Kedêmoth",
     "w": [
      "Du désert de Pharan",
@@ -126,7 +126,7 @@
     "x": "Sihôn refuse de livrer passage."
    },
    {
-    "q": "Que fait Israël des villes de Sihôn, après les avoir prises ?",
+    "q": "Que fait Israël des villes de Sihôn, après les avoir prises ?",
     "a": "Il les frappe d'anathème, sans laisser un survivant",
     "w": [
      "Il les partage entre les tribus, sans laisser un exilé",
@@ -140,7 +140,7 @@
     "x": "Il y comprend femmes et enfants."
    },
    {
-    "q": "Que dit Moïse de la direction à prendre, après la faute des explorateurs ?",
+    "q": "Que dit Moïse de la direction à prendre, après la faute des explorateurs ?",
     "a": "Changer de direction et aller vers le désert, du côté de la mer des Joncs",
     "w": [
      "Continuer tout droit et aller vers le pays, du côté du Jourdain",
@@ -154,7 +154,7 @@
     "x": "C'est un ordre donné au peuple."
    },
    {
-    "q": "Qui s'avance à la rencontre d'Israël, pour livrer bataille, vers Edréi ?",
+    "q": "Qui s'avance à la rencontre d'Israël, pour livrer bataille, vers Edréi ?",
     "a": "Og, roi du Basan, avec tout son peuple",
     "w": [
      "Sihôn, roi de Hesbon, avec toute son armée",
@@ -170,7 +170,7 @@
   ],
   "2": [
    {
-    "q": "Combien d'années dura le voyage depuis Kadêch-Barnéa jusqu'au torrent de Zéred ?",
+    "q": "Combien d'années dura le voyage depuis Kadêch-Barnéa jusqu'au torrent de Zéred ?",
     "a": "Trente-huit ans",
     "w": [
      "Quarante ans",
@@ -184,7 +184,7 @@
     "x": "Toute la génération guerrière avait alors disparu du camp."
    },
    {
-    "q": "Comment les Israélites doivent-ils se procurer aliments et eau auprès des fils d'Ésaü ?",
+    "q": "Comment les Israélites doivent-ils se procurer aliments et eau auprès des fils d'Ésaü ?",
     "a": "En les achetant à prix d'argent",
     "w": [
      "En les recevant en cadeau de leurs frères",
@@ -198,7 +198,7 @@
     "x": "Même l'eau doit être payée."
    },
    {
-    "q": "À quoi les Amorréens comparent-ils leur poursuite d'Israël après la faute des explorateurs ?",
+    "q": "À quoi les Amorréens comparent-ils leur poursuite d'Israël après la faute des explorateurs ?",
     "a": "À des abeilles",
     "w": [
      "À des lions",
@@ -212,7 +212,7 @@
     "x": "Ils taillèrent les Israélites en pièces dans Séir, jusqu'à Horma."
    },
    {
-    "q": "Comment la Torah décrit-elle les Emîm, premiers habitants de Moab ?",
+    "q": "Comment la Torah décrit-elle les Emîm, premiers habitants de Moab ?",
     "a": "Une nation grande, nombreuse et de haute stature, comme les Anakéens",
     "w": [
      "Une nation petite, dispersée et sans chef, comme les Horéens",
@@ -226,7 +226,7 @@
     "x": "Les Moabites les appelaient Emîm."
    },
    {
-    "q": "Comment sont les villes du Basan prises par Israël ?",
+    "q": "Comment sont les villes du Basan prises par Israël ?",
     "a": "Fortifiées de hauts remparts, avec portes et verrous",
     "w": [
      "Sans murailles, ouvertes sur la plaine",
@@ -240,7 +240,7 @@
     "x": "Sans compter les villes ouvertes, très nombreuses."
    },
    {
-    "q": "Que disent les explorateurs du peuple de Canaan, qui abat le courage d'Israël ?",
+    "q": "Que disent les explorateurs du peuple de Canaan, qui abat le courage d'Israël ?",
     "a": "Une race plus grande et plus forte, avec des villes fortifiées jusqu'au ciel",
     "w": [
      "Une race plus riche et plus nombreuse, avec des champs étendus jusqu'au fleuve",
@@ -254,7 +254,7 @@
     "x": "Ils ont fait trembler le cœur de leurs frères."
    },
    {
-    "q": "Comment Dieu a-t-il porté Israël dans le désert, selon Moïse ?",
+    "q": "Comment Dieu a-t-il porté Israël dans le désert, selon Moïse ?",
     "a": "Comme un père porte son fils",
     "w": [
      "Comme un berger porte son agneau",
@@ -268,7 +268,7 @@
     "x": "Il l'a porté durant tout le trajet."
    },
    {
-    "q": "Pourquoi Sihôn n'a-t-il pas voulu livrer passage à Israël ?",
+    "q": "Pourquoi Sihôn n'a-t-il pas voulu livrer passage à Israël ?",
     "a": "Parce que l'Éternel avait raidi son esprit et endurci son cœur",
     "w": [
      "Parce que l'Éternel avait troublé son armée et vidé ses villes",
@@ -282,7 +282,7 @@
     "x": "Dieu voulait le livrer à Israël."
    },
    {
-    "q": "Comment les Sidoniens nomment-ils le Hermon, et les Amorréens ?",
+    "q": "Comment les Sidoniens nomment-ils le Hermon, et les Amorréens ?",
     "a": "Les Sidoniens l'appellent Sinon, les Amorréens Senir",
     "w": [
      "Les Sidoniens l'appellent Senir, les Amorréens Sinon",
@@ -296,7 +296,7 @@
     "x": "C'est un détail rapporté entre parenthèses."
    },
    {
-    "q": "Que dit Moïse à propos de l'Éternel, qui accompagne Israël en avant, pour la guerre ?",
+    "q": "Que dit Moïse à propos de l'Éternel, qui accompagne Israël en avant, pour la guerre ?",
     "a": "Qu'il a combattu en leur faveur sous leurs yeux, en Égypte",
     "w": [
      "Qu'il a combattu contre eux sous leurs yeux, en Égypte",
@@ -312,8 +312,8 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, pourquoi Moïse n'énumère-t-il les lieux de la faute que par allusion ?",
-    "a": "Par respect pour Israël : ce sont des paroles de reproche",
+    "q": "Selon Rachi, pourquoi Moïse n'énumère-t-il les lieux de la faute que par allusion ?",
+    "a": "Par respect pour Israël : ce sont des paroles de reproche",
     "w": [
      "Parce qu'il avait oublié les noms exacts",
      "Parce que ces lieux n'existaient plus",
@@ -323,10 +323,10 @@
     "proof": [
      "מפני כבודן של ישראל"
     ],
-    "x": "Rachi sur Deutéronome 1:1 : ce sont des paroles de reproche ; il mentionne les lieux où ils ont irrité Dieu et les passe sous silence par respect pour Israël."
+    "x": "Rachi sur Deutéronome 1:1 : ce sont des paroles de reproche ; il mentionne les lieux où ils ont irrité Dieu et les passe sous silence par respect pour Israël."
    },
    {
-    "q": "Selon Rachi, pourquoi Moïse ne leur adresse-t-il ses reproches que peu avant sa mort ?",
+    "q": "Selon Rachi, pourquoi Moïse ne leur adresse-t-il ses reproches que peu avant sa mort ?",
     "a": "Il suit l'exemple de Jacob, qui n'a repris ses fils que peu avant sa mort",
     "w": [
      "Parce que le peuple n'était pas prêt auparavant",
@@ -337,10 +337,10 @@
     "proof": [
      "סמוך למיתה"
     ],
-    "x": "Rachi sur Deutéronome 1:3 : il ne les a repris que près de sa mort, comme Jacob, qui n'a repris ses fils que près de sa mort."
+    "x": "Rachi sur Deutéronome 1:3 : il ne les a repris que près de sa mort, comme Jacob, qui n'a repris ses fils que près de sa mort."
    },
    {
-    "q": "Selon Rachi, que montre le mot « votre fardeau » à propos des Israélites ?",
+    "q": "Selon Rachi, que montre le mot « votre fardeau » à propos des Israélites ?",
     "a": "Qu'ils étaient pénibles, toujours à chercher de nouveaux procès",
     "w": [
      "Qu'ils étaient pauvres et accablés d'impôts",
@@ -351,10 +351,10 @@
     "proof": [
      "טרחנין"
     ],
-    "x": "Rachi sur Deutéronome 1:12 : cela enseigne qu'ils étaient importuns : celui qui voyait son adversaire gagner disait « j'ai des témoins à présenter »."
+    "x": "Rachi sur Deutéronome 1:12 : cela enseigne qu'ils étaient importuns : celui qui voyait son adversaire gagner disait « j'ai des témoins à présenter »."
    },
    {
-    "q": "Selon Rachi, que signifie « vous écouterez le petit comme le grand » ?",
+    "q": "Selon Rachi, que signifie « vous écouterez le petit comme le grand » ?",
     "a": "Qu'une affaire d'une pièce doit compter autant qu'une affaire de cent mines",
     "w": [
      "Que les enfants peuvent témoigner devant les juges",
@@ -365,10 +365,10 @@
     "proof": [
      "דין של פרוטה כדין של מאה מנה"
     ],
-    "x": "Rachi sur Deutéronome 1:17 : que le procès d'une pièce te soit aussi cher que celui de cent mines."
+    "x": "Rachi sur Deutéronome 1:17 : que le procès d'une pièce te soit aussi cher que celui de cent mines."
    },
    {
-    "q": "Selon Rachi, que signifie « vous êtes restés assez longtemps (rav lakhem) auprès de cette montagne » ?",
+    "q": "Selon Rachi, que signifie « vous êtes restés assez longtemps (rav lakhem) auprès de cette montagne » ?",
     "a": "Que vous avez reçu beaucoup de grandeur et de récompense pour votre séjour au Sinaï",
     "w": [
      "Que vous avez été trop longtemps rassemblés autour du Horeb sans rien faire",
@@ -379,10 +379,10 @@
     "proof": [
      "גדלה ושכר"
     ],
-    "x": "Rachi sur Deutéronome 1:6 : une grande récompense pour votre séjour : vous avez fait le Tabernacle, le candélabre, reçu la Torah, institué le Sanhédrin."
+    "x": "Rachi sur Deutéronome 1:6 : une grande récompense pour votre séjour : vous avez fait le Tabernacle, le candélabre, reçu la Torah, institué le Sanhédrin."
    },
    {
-    "q": "Selon Rachi, que reproche Moïse en rappelant les « onze jours depuis le Horeb » ?",
+    "q": "Selon Rachi, que reproche Moïse en rappelant les « onze jours depuis le Horeb » ?",
     "a": "Que le peuple a parcouru en trois jours ce qui en prend onze, et a fauté",
     "w": [
      "Que le peuple a parcouru en onze jours ce qui en prend trois, et s'est reposé",
@@ -393,10 +393,10 @@
     "proof": [
      "בשלושה ימים"
     ],
-    "x": "Rachi sur Deutéronome 1:2 : il n'y a pas de route plus courte du Horeb à Kadéch-Barnéa que par le mont Séir, onze jours ; et ils l'ont faite en trois jours."
+    "x": "Rachi sur Deutéronome 1:2 : il n'y a pas de route plus courte du Horeb à Kadéch-Barnéa que par le mont Séir, onze jours ; et ils l'ont faite en trois jours."
    },
    {
-    "q": "Selon Rachi, que signifie « choisissez-vous » (havou lakhem) ?",
+    "q": "Selon Rachi, que signifie « choisissez-vous » (havou lakhem) ?",
     "a": "Disposez-vous à parler",
     "w": [
      "Cachez-vous pour écouter",
@@ -407,10 +407,10 @@
     "proof": [
      "הזמינו עצמכם לדבר"
     ],
-    "x": "Rachi sur Deutéronome 1:13 : préparez-vous à parler."
+    "x": "Rachi sur Deutéronome 1:13 : préparez-vous à parler."
    },
    {
-    "q": "Selon Rachi, quelle différence y a-t-il entre « sage » et « intelligent » (navon) ?",
+    "q": "Selon Rachi, quelle différence y a-t-il entre « sage » et « intelligent » (navon) ?",
     "a": "Le sage est comme un changeur riche, l'intelligent comprend une chose d'une autre",
     "w": [
      "Le sage est comme un berger riche, l'intelligent mène une chose à une autre",
@@ -421,10 +421,10 @@
     "proof": [
      "מבינים דבר מתוך דבר"
     ],
-    "x": "Rachi sur Deutéronome 1:13 : « nevonim » comprennent une chose à partir d'une autre ; le sage est comme un changeur riche qui examine les pièces qu'on lui apporte."
+    "x": "Rachi sur Deutéronome 1:13 : « nevonim » comprennent une chose à partir d'une autre ; le sage est comme un changeur riche qui examine les pièces qu'on lui apporte."
    },
    {
-    "q": "Selon Rachi, que montre le mot « votre faute » écrit sans yod (ashmekhem) ?",
+    "q": "Selon Rachi, que montre le mot « votre faute » écrit sans yod (ashmekhem) ?",
     "a": "Que les fautes d'Israël pèsent sur les têtes de leurs juges, qui devaient les corriger",
     "w": [
      "Que les fautes d'Israël pèsent sur les têtes de leurs enfants, qui devaient les subir",
@@ -435,10 +435,10 @@
     "proof": [
      "אשמותיהם של ישראל תלויות בראשי דיניהם"
     ],
-    "x": "Rachi sur Deutéronome 1:13 : cela enseigne que les fautes d'Israël sont suspendues aux têtes de leurs juges, qui auraient dû protester et les mettre sur la bonne voie."
+    "x": "Rachi sur Deutéronome 1:13 : cela enseigne que les fautes d'Israël sont suspendues aux têtes de leurs juges, qui auraient dû protester et les mettre sur la bonne voie."
    },
    {
-    "q": "Selon Rachi, que signifie « comme les abeilles vous poursuivirent » ?",
+    "q": "Selon Rachi, que signifie « comme les abeilles vous poursuivirent » ?",
     "a": "Que l'abeille qui pique l'homme meurt aussitôt, et eux aussi mouraient en les touchant",
     "w": [
      "Que l'abeille qui pique l'homme s'enfuit aussitôt, et eux aussi fuyaient en les touchant",
@@ -449,7 +449,7 @@
     "proof": [
      "מיד מתה"
     ],
-    "x": "Rachi sur Deutéronome 1:44 : comme l'abeille, quand elle frappe un homme, meurt aussitôt ; ainsi, quand ils vous touchaient, ils mouraient."
+    "x": "Rachi sur Deutéronome 1:44 : comme l'abeille, quand elle frappe un homme, meurt aussitôt ; ainsi, quand ils vous touchaient, ils mouraient."
    }
   ]
  }

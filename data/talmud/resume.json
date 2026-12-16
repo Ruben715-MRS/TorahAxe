@@ -1,17 +1,17 @@
 {
- "_note": "Résumés écrits pour l'application, en français, d'après le texte de la Guémara (début des michnayot et sujets de chaque chapitre, vérifiés sur le texte) : à relire par une personne compétente (note interne, non affichée).",
+ "_note": "Résumés écrits pour l'application, en français, d'après le texte de la Guémara (début des michnayot et sujets de chaque chapitre, vérifiés sur le texte) : à relire par une personne compétente (note interne, non affichée).",
  "v": 1,
  "sedarim": {
-  "zeraim": "Les lois agricoles et les bénédictions ; la Guémara de Babylone n'en commente que Berakhot, sur la prière et les bénédictions.",
-  "moed": "Les temps sacrés : Chabbat, fêtes, jeûnes, Roch Hachana, Yom Kippour et Pourim, en onze traités.",
-  "nashim": "Le mariage et la famille : lévirat, contrat de mariage, vœux, nazir, femme soupçonnée, divorce et fiançailles, en sept traités.",
-  "nezikin": "Le droit civil et pénal : dommages, biens, tribunaux, peines, serments, idolâtrie et enseignement des sages, en huit traités.",
+  "zeraim": "Les lois agricoles et les bénédictions ; la Guémara de Babylone n'en commente que Berakhot, sur la prière et les bénédictions.",
+  "moed": "Les temps sacrés : Chabbat, fêtes, jeûnes, Roch Hachana, Yom Kippour et Pourim, en onze traités.",
+  "nashim": "Le mariage et la famille : lévirat, contrat de mariage, vœux, nazir, femme soupçonnée, divorce et fiançailles, en sept traités.",
+  "nezikin": "Le droit civil et pénal : dommages, biens, tribunaux, peines, serments, idolâtrie et enseignement des sages, en huit traités.",
   "kodashim": "Le Temple et ses sacrifices, avec Houlin sur l'abattage profane, en neuf traités.",
-  "tohorot": "La pureté et l'impureté ; la Guémara de Babylone n'en commente que Nidda."
+  "tohorot": "La pureté et l'impureté ; la Guémara de Babylone n'en commente que Nidda."
  },
  "tractates": {
   "berakhot": {
-   "book": "La prière et les bénédictions : le Chéma, la Amida, les bénédictions des repas et celles qu'on dit devant les événements de la vie.",
+   "book": "La prière et les bénédictions : le Chéma, la Amida, les bénédictions des repas et celles qu'on dit devant les événements de la vie.",
    "chapters": [
     "Les heures du Chéma le soir et le matin, comment le lire, ses bénédictions et la mention de la sortie d'Égypte la nuit.",
     "L'intention requise pour le Chéma, les pauses permises, la dispense du jeune marié et les prières de sages qui closent le chapitre.",
@@ -19,26 +19,26 @@
     "Les heures des prières, leur origine (les patriarches ou les sacrifices), la prière abrégée et la prière dans un lieu dangereux.",
     "Le recueillement avant de prier, la pluie et la havdala dans la Amida, l'officiant qui se trompe et la prière de Hanina ben Dossa.",
     "Les bénédictions avant de manger selon l'aliment (fruits, pain, vin, légumes), l'aliment principal et l'accessoire, et la bénédiction finale.",
-    "Le zimoun : qui compte pour inviter à bénir après le repas, la formule à trois et à dix, et quand un groupe ne peut plus se diviser.",
-    "Les controverses de Beit Chammaï et Beit Hillel sur le repas : kiddouch et vin, lavage des mains, lumière et havdala.",
+    "Le zimoun : qui compte pour inviter à bénir après le repas, la formule à trois et à dix, et quand un groupe ne peut plus se diviser.",
+    "Les controverses de Beit Chammaï et Beit Hillel sur le repas : kiddouch et vin, lavage des mains, lumière et havdala.",
     "Les bénédictions devant les miracles, le tonnerre et les nouvelles, les quatre qui doivent remercier, les rêves et le respect du Mont du Temple."
    ]
   },
   "shabbat": {
-   "book": "Les lois du Chabbat : les trente-neuf travaux interdits, le transport d'un domaine à l'autre, la lumière, la cuisson et les soins.",
+   "book": "Les lois du Chabbat : les trente-neuf travaux interdits, le transport d'un domaine à l'autre, la lumière, la cuisson et les soins.",
    "chapters": [
     "Le transport d'un domaine à l'autre, ce qu'on ne commence pas à l'approche de Chabbat (coiffeur, bain, repas) et les dix-huit décrets.",
     "Les mèches et huiles permises pour la lumière de Chabbat, Hanouka, la leçon de Hillel au converti et les trois paroles de la veille.",
     "Garder un plat au chaud sur un four ou une plaque, ce qu'on peut y poser ou y laisser avant Chabbat, et le réchauffage de l'eau.",
-    "Ce qui permet de garder un plat au chaud avant Chabbat (tmina) : les matières permises et interdites, et ce qu'on peut couvrir ou déplacer.",
-    "Ce qu'un animal peut porter en sortant le Chabbat : harnais, anneaux et ornements, permis ou interdits.",
-    "Ce qu'une femme et un homme peuvent porter en sortant le Chabbat : bijoux, sandales, armes et parures, puis les pratiques de l'Amori.",
-    "La règle générale du Chabbat : les trente-neuf travaux interdits, l'oubli de Chabbat et le nombre de fautes.",
-    "Les quantités minimales à partir desquelles on est fautif en transportant : vin, lait, miel, huile, cordes et autres objets.",
+    "Ce qui permet de garder un plat au chaud avant Chabbat (tmina) : les matières permises et interdites, et ce qu'on peut couvrir ou déplacer.",
+    "Ce qu'un animal peut porter en sortant le Chabbat : harnais, anneaux et ornements, permis ou interdits.",
+    "Ce qu'une femme et un homme peuvent porter en sortant le Chabbat : bijoux, sandales, armes et parures, puis les pratiques de l'Amori.",
+    "La règle générale du Chabbat : les trente-neuf travaux interdits, l'oubli de Chabbat et le nombre de fautes.",
+    "Les quantités minimales à partir desquelles on est fautif en transportant : vin, lait, miel, huile, cordes et autres objets.",
     "Les enseignements de Rabbi Akiva sur l'idolâtrie et son impureté, le bateau et le jardin ensemencé, et divers cas de travaux.",
     "Sortir quelque chose pour le semer, comme échantillon ou comme remède, et le transport d'un domaine à l'autre selon le geste.",
     "Lancer d'un domaine à l'autre, transporter sur quatre coudées, et les objets qui roulent ou tombent.",
-    "La construction, le travail de la pierre, le labour et l'écriture : à partir de quelle mesure on est fautif.",
+    "La construction, le travail de la pierre, le labour et l'écriture : à partir de quelle mesure on est fautif.",
     "Le tissage, les travaux qui détruisent (dont on n'est pas fautif) et la chasse d'un oiseau ou d'un cerf dans une maison.",
     "Les huit reptiles dont on est fautif, la chasse, et les remèdes et soins permis ou interdits le Chabbat.",
     "Les nœuds interdits, ceux qui sont permis, et ce qu'on peut plier ou défaire le Chabbat.",
@@ -54,91 +54,91 @@
    ]
   },
   "eruvin": {
-   "book": "L'érouv : comment on unit des cours et des ruelles pour pouvoir porter le Chabbat, et les limites de déplacement (techoumin).",
+   "book": "L'érouv : comment on unit des cours et des ruelles pour pouvoir porter le Chabbat, et les limites de déplacement (techoumin).",
    "chapters": [
-    "Les dimensions d'une ruelle (mavoï) : hauteur, largeur, poteau et traverse, et ce qui permet d'y porter.",
+    "Les dimensions d'une ruelle (mavoï) : hauteur, largeur, poteau et traverse, et ce qui permet d'y porter.",
     "Les clôtures autour des puits et des enclos, les jardins de soixante-dix coudées et leurs mesures.",
     "Avec quoi on fait l'érouv, qui peut le porter et où le déposer, et les aliments qu'on peut y mettre.",
     "Celui que des non-juifs ou un esprit ont emmené hors de la limite, celui qui s'endort en route, et les deux mille coudées.",
-    "Comment on mesure et on étend les limites d'une ville : maisons, remparts, corde de cinquante coudées et mesureur.",
+    "Comment on mesure et on étend les limites d'une ville : maisons, remparts, corde de cinquante coudées et mesureur.",
     "Le voisin non-juif ou non pratiquant dans la même cour, celui qui oublie l'érouv, et les cours partagées.",
     "Les fenêtres, murs, fossés et mangeoires entre deux cours, qui séparent ou unissent les voisins pour l'érouv.",
-    "Le chitouf des limites et des cours : la jarre mise à la disposition de tous, la quantité de nourriture et l'oubli.",
+    "Le chitouf des limites et des cours : la jarre mise à la disposition de tous, la quantité de nourriture et l'oubli.",
     "Les toits de la ville, les grandes et petites cours, les brèches sur le domaine public et les règles du domaine privé.",
-    "Ce qu'on peut déplacer le Chabbat : tefilin trouvés, livre qui roule, objet sur une fenêtre, et le passage d'un domaine à l'autre."
+    "Ce qu'on peut déplacer le Chabbat : tefilin trouvés, livre qui roule, objet sur une fenêtre, et le passage d'un domaine à l'autre."
    ]
   },
   "pesachim": {
-   "book": "Pessah : l'élimination du hamets, le sacrifice pascal, le Pessah Chéni et le soir du Seder (matsa, maror, quatre coupes, Haggada).",
+   "book": "Pessah : l'élimination du hamets, le sacrifice pascal, le Pessah Chéni et le soir du Seder (matsa, maror, quatre coupes, Haggada).",
    "chapters": [
     "La recherche du hamets la nuit du 14 Nissan à la lumière d'une bougie, et le moment où on le détruit.",
     "Quand le hamets devient interdit, son usage, sa vente ou son prêt à un non-juif, et la façon de s'en défaire.",
     "Les produits qui contiennent du hamets (boissons, pâtes), le levain et le pétrissage de la 'halla pendant la fête.",
-    "Les coutumes des lieux : travail la veille de Pessah, vente de petit bétail, lumière à Yom Kippour et Ticha BéAv.",
-    "Le sacrifice pascal : l'heure de l'abattage, le sacrifice perpétuel (tamid) et les intentions qui l'invalident.",
+    "Les coutumes des lieux : travail la veille de Pessah, vente de petit bétail, lumière à Yom Kippour et Ticha BéAv.",
+    "Le sacrifice pascal : l'heure de l'abattage, le sacrifice perpétuel (tamid) et les intentions qui l'invalident.",
     "Les cas où le sacrifice de Pessah repousse le Chabbat, et ce qui n'est pas permis ce jour-là.",
     "La cuisson du sacrifice de Pessah (rôti), sa consommation en un seul lieu, l'impureté et le sort des os.",
-    "Le sacrifice pascal pour plusieurs personnes : qui s'inscrit, qui se retire du groupe, et la consommation.",
+    "Le sacrifice pascal pour plusieurs personnes : qui s'inscrit, qui se retire du groupe, et la consommation.",
     "Le deuxième Pessah (Pessah Chéni) pour l'impur ou le voyageur éloigné, et ce qui le distingue du premier.",
-    "Le soir du Seder : les quatre coupes, la Haggada qui commence par la honte et finit par la louange, la matsa, le maror et le Hallel."
+    "Le soir du Seder : les quatre coupes, la Haggada qui commence par la honte et finit par la louange, la matsa, le maror et le Hallel."
    ]
   },
   "rosh-hashanah": {
-   "book": "Roch Hachana : les quatre nouvelles années, la fixation du mois par les témoins, le shofar et les prières de la fête.",
+   "book": "Roch Hachana : les quatre nouvelles années, la fixation du mois par les témoins, le shofar et les prières de la fête.",
    "chapters": [
     "Les quatre nouvelles années, les quatre moments où le monde est jugé et les mois où l'on guette la nouvelle lune.",
-    "Les témoins de la nouvelle lune : comment on les reçoit et on les examine, les signaux de feu et les messagers.",
+    "Les témoins de la nouvelle lune : comment on les reçoit et on les examine, les signaux de feu et les messagers.",
     "Les shofars valides ou non, leur forme et leur usage, et l'intention requise pour entendre le son.",
-    "Roch Hachana un Chabbat : le shofar au Temple et ailleurs, les décrets de Rabban Yohanan ben Zakkaï et les bénédictions de la Amida."
+    "Roch Hachana un Chabbat : le shofar au Temple et ailleurs, les décrets de Rabban Yohanan ben Zakkaï et les bénédictions de la Amida."
    ]
   },
   "yoma": {
-   "book": "Yom Kippour : le service du Cohen Gadol au Temple, les deux boucs, l'encens, et les interdits du jeûne et du repentir.",
+   "book": "Yom Kippour : le service du Cohen Gadol au Temple, les deux boucs, l'encens, et les interdits du jeûne et du repentir.",
    "chapters": [
-    "Les sept jours avant Yom Kippour : le Cohen Gadol est mis à part, instruit et préparé au service.",
+    "Les sept jours avant Yom Kippour : le Cohen Gadol est mis à part, instruit et préparé au service.",
     "Le tirage au sort qui désigne qui prélève les cendres et fait les tâches du matin au Temple.",
     "L'annonce du lever du jour, l'abattage du sacrifice du matin, les ablutions et les vêtements du Cohen Gadol.",
     "Le tirage au sort des deux boucs, le fil écarlate et la confession sur le taureau.",
     "L'encens dans le Saint des Saints, la pierre de fondation et l'aspersion du sang du taureau et du bouc.",
-    "Les deux boucs : celui qu'on envoie à Azazel et celui qu'on offre, et la confession sur chacun.",
+    "Les deux boucs : celui qu'on envoie à Azazel et celui qu'on offre, et la confession sur chacun.",
     "La lecture de la Torah par le Cohen Gadol, ses huit vêtements et la fin du service.",
     "Les interdits de Yom Kippour (manger, boire, se laver), la techouva et la valeur du pardon."
    ]
   },
   "sukkah": {
-   "book": "Souccot : la souccah, le loulav et l'étrog, le saule, et la joie de la libation de l'eau au Temple.",
+   "book": "Souccot : la souccah, le loulav et l'étrog, le saule, et la joie de la libation de l'eau au Temple.",
    "chapters": [
     "La hauteur et la forme de la souccah, ses parois et son toit, l'ombre qui doit dépasser le soleil, et la vieille souccah.",
     "Dormir et manger dans la souccah, ses conditions de validité et qui en est dispensé.",
-    "Les quatre espèces : les conditions de validité du loulav, du myrte, du saule et de l'étrog.",
-    "Le nombre de jours de chaque rite de la fête : loulav, saule, Hallel, souccah, libation d'eau et flûte.",
-    "La joie de la Simhat Beit HaShoeva : flûte, danses et service du Temple pendant la fête."
+    "Les quatre espèces : les conditions de validité du loulav, du myrte, du saule et de l'étrog.",
+    "Le nombre de jours de chaque rite de la fête : loulav, saule, Hallel, souccah, libation d'eau et flûte.",
+    "La joie de la Simhat Beit HaShoeva : flûte, danses et service du Temple pendant la fête."
    ]
   },
   "beitzah": {
-   "book": "Les règles du jour de fête (Yom Tov) : ce qu'on peut cuire, porter ou déplacer, et les controverses de Beit Chammaï et Beit Hillel.",
+   "book": "Les règles du jour de fête (Yom Tov) : ce qu'on peut cuire, porter ou déplacer, et les controverses de Beit Chammaï et Beit Hillel.",
    "chapters": [
     "L'œuf pondu un jour de fête, les controverses de Beit Chammaï et Beit Hillel, et ce qu'on peut déplacer.",
-    "Une fête qui tombe la veille de Chabbat : l'érouv tavchilin, les préparatifs et les offrandes de la fête.",
+    "Une fête qui tombe la veille de Chabbat : l'érouv tavchilin, les préparatifs et les offrandes de la fête.",
     "La chasse et la pêche un jour de fête, les animaux qu'on peut abattre, et le premier-né tombé dans un puits.",
     "Transporter des jarres, du bois et des aliments d'un lieu à un autre un jour de fête, et ce qu'on peut fendre.",
     "Les soins aux provisions un jour de fête, et les actes que les sages interdisent aussi à la fête qu'au Chabbat."
    ]
   },
   "taanit": {
-   "book": "Les jeûnes : les prières pour la pluie, les jeûnes publics pour les fléaux, les cinq malheurs du 9 Av et les jours de joie.",
+   "book": "Les jeûnes : les prières pour la pluie, les jeûnes publics pour les fléaux, les cinq malheurs du 9 Av et les jours de joie.",
    "chapters": [
     "La mention de la pluie et la demande de pluie, leurs dates, et les jeûnes individuels qui suivent le retard des pluies.",
-    "Le déroulement des jeûnes publics : l'arche sur la place, les prières, les supplications et les anciens qui exhortent.",
+    "Le déroulement des jeûnes publics : l'arche sur la place, les prières, les supplications et les anciens qui exhortent.",
     "Les jeûnes décrétés pour les fléaux (sécheresse, sauterelles, bêtes sauvages, peste), les règles de l'alarme et les récits de Honi.",
     "La bénédiction des cohanim les jours de jeûne, les cinq malheurs du 17 Tamouz et du 9 Av, et les deux jours de joie."
    ]
   },
   "megillah": {
-   "book": "Pourim et la lecture de la Méguila : les jours et les règles de la lecture, la synagogue, et les lectures de la Torah.",
+   "book": "Pourim et la lecture de la Méguila : les jours et les règles de la lecture, la synagogue, et les lectures de la Torah.",
    "chapters": [
     "Les jours de lecture de la Méguila selon les villes (entourées de remparts ou non), Adar I et II, et l'étude du récit d'Esther.",
-    "Les règles de la lecture : la lecture à l'envers, par cœur ou en traduction, et qui peut la lire.",
+    "Les règles de la lecture : la lecture à l'envers, par cœur ou en traduction, et qui peut la lire.",
     "La lecture debout ou assis, les actes qui exigent dix personnes (Barekhou, bénédiction des cohanim) et les règles de la lecture de la Torah.",
     "La sainteté de la synagogue et ce qu'on peut en faire, puis les lectures de la Torah des fêtes et des jours spéciaux (Chekalim…)."
    ]
@@ -160,62 +160,62 @@
    ]
   },
   "yevamot": {
-   "book": "Le lévirat et la 'halitsa : qui doit épouser la femme de son frère mort, les unions interdites et le témoignage sur la mort d'un mari absent.",
+   "book": "Le lévirat et la 'halitsa : qui doit épouser la femme de son frère mort, les unions interdites et le témoignage sur la mort d'un mari absent.",
    "chapters": [
     "Les quinze femmes dispensées du lévirat et de la 'halitsa, elles et leurs rivales, à cause d'un lien de parenté interdit.",
     "Les belles-sœurs selon le degré d'interdit (érva, interdit de mitsva ou de sainteté) et le frère né après la mort.",
-    "Les frères mariés à deux sœurs, ou à une mère et sa fille : lévirat, 'halitsa et mariages dans la fratrie.",
-    "La 'halitsa : celle qui se découvre enceinte, l'héritage, et l'ordre des frères, la mitsva revenant à l'aîné.",
-    "Rabban Gamliel : pas de gett après un gett, ni de maamar après maamar, ni de relation après une relation.",
+    "Les frères mariés à deux sœurs, ou à une mère et sa fille : lévirat, 'halitsa et mariages dans la fratrie.",
+    "La 'halitsa : celle qui se découvre enceinte, l'héritage, et l'ordre des frères, la mitsva revenant à l'aîné.",
+    "Rabban Gamliel : pas de gett après un gett, ni de maamar après maamar, ni de relation après une relation.",
     "Celui qui s'unit à sa belle-sœur, volontairement ou non, les unions interdites au Cohen et le devoir d'avoir des enfants.",
-    "Qui mange de la teroumah : l'épouse du Cohen, ses esclaves, et les cas (fœtus, belle-sœur, fiancée) où elle n'en mange pas.",
-    "L'incirconcis et les impurs, le blessé et le mamzer : qui peut épouser qui, et l'interdit éternel d'Ammon et de Moab.",
+    "Qui mange de la teroumah : l'épouse du Cohen, ses esclaves, et les cas (fœtus, belle-sœur, fiancée) où elle n'en mange pas.",
+    "L'incirconcis et les impurs, le blessé et le mamzer : qui peut épouser qui, et l'interdit éternel d'Ammon et de Moab.",
     "Les femmes permises à leur mari mais interdites au beau-frère, et inversement, et celles qui mangent la teroumah.",
-    "Le mari parti outre-mer : le témoignage de sa mort, le remariage de la femme et le crédit accordé à un seul témoin.",
+    "Le mari parti outre-mer : le témoignage de sa mort, le remariage de la femme et le crédit accordé à un seul témoin.",
     "Épouser une femme violée ou séduite, la convertie dont les enfants se convertissent aussi, et les enfants mêlés.",
-    "La 'halitsa : trois juges, la sandale, les paroles prononcées et le crachat, et ce qui la rend valide ou non.",
-    "Le refus du mariage (mé'oun) de la jeune orpheline : qui peut le prononcer, ses effets et ses limites.",
+    "La 'halitsa : trois juges, la sandale, les paroles prononcées et le crachat, et ce qui la rend valide ou non.",
+    "Le refus du mariage (mé'oun) de la jeune orpheline : qui peut le prononcer, ses effets et ses limites.",
     "Le sourd-muet ou la personne démente qui se marie, et le divorce ou le lévirat dans ces cas.",
-    "Le couple parti outre-mer : si la femme est crue sur la mort de son mari, et les controverses de Beit Chammaï et Beit Hillel.",
+    "Le couple parti outre-mer : si la femme est crue sur la mort de son mari, et les controverses de Beit Chammaï et Beit Hillel.",
     "Le témoignage sur la mort du mari, les deux belles-sœurs qui se contredisent et l'identification du mort par le visage."
    ]
   },
   "ketubot": {
-   "book": "Le contrat de mariage (ketouba) : ce que le mari doit à sa femme, l'amende de la séduite, le recouvrement du contrat et les droits de la veuve.",
+   "book": "Le contrat de mariage (ketouba) : ce que le mari doit à sa femme, l'amende de la séduite, le recouvrement du contrat et les droits de la veuve.",
    "chapters": [
     "Le mariage de la vierge le mercredi et de la veuve le jeudi, le montant du contrat (deux cents et cent) et la présomption de virginité.",
     "Les contestations sur la virginité de la femme, la fiabilité des signatures et le témoignage sur le contrat.",
-    "L'amende (kenas) pour la jeune fille violée ou séduite : qui y a droit, et qui n'y a pas droit.",
+    "L'amende (kenas) pour la jeune fille violée ou séduite : qui y a droit, et qui n'y a pas droit.",
     "La jeune fille séduite et ce que touche son père, la fille fiancée ou divorcée, et le droit des fils au contrat de leur mère.",
-    "Ce que le mari doit à sa femme : nourriture, délai de douze mois pour se préparer, et les travaux qu'elle fait pour lui.",
+    "Ce que le mari doit à sa femme : nourriture, délai de douze mois pour se préparer, et les travaux qu'elle fait pour lui.",
     "Les trouvailles et le travail de la femme, qui reviennent au mari, la dot promise et ce qui se passe à la mort de l'un.",
     "Le mari qui interdit à sa femme de profiter de ses biens ou d'aller chez son père, et les femmes qui divorcent sans contrat.",
-    "Les biens tombés à la femme : qui les vend, qui en mange les fruits, et les esclaves âgés ou les fruits cueillis.",
+    "Les biens tombés à la femme : qui les vend, qui en mange les fruits, et les esclaves âgés ou les fruits cueillis.",
     "La femme qui renonce à des droits, la veuve face aux créanciers et aux héritiers, et l'épouse commerçante ou gérante.",
-    "Plusieurs épouses d'un même homme : l'ordre de préséance des contrats et le partage des biens, dont le cas des trois femmes.",
+    "Plusieurs épouses d'un même homme : l'ordre de préséance des contrats et le partage des biens, dont le cas des trois femmes.",
     "La veuve nourrie sur les biens des orphelins, la vente ou le gage du contrat, et les cas où elle peut le réclamer.",
     "L'obligation d'entretenir la fille de sa femme, la veuve qui reste dans la maison de son mari et le délai pour réclamer le contrat.",
     "Les deux juges de Jérusalem Admon et Hanan, les biens de la femme et du mari absent, et la valeur de vivre en Terre d'Israël."
    ]
   },
   "nedarim": {
-   "book": "Les vœux : les formules qui les créent, ce qu'ils interdisent, la façon de les annuler et le droit du père et du mari de les annuler.",
+   "book": "Les vœux : les formules qui les créent, ce qu'ils interdisent, la façon de les annuler et le droit du père et du mari de les annuler.",
    "chapters": [
     "Les expressions substitutives des vœux (« konam », « konas », « konah ») et ce qui vaut vœu, serment ou interdit.",
     "Les formules qui ne créent pas de vœu, les vœux sur le sommeil, la parole et la marche, et la différence entre vœu et serment.",
-    "Les quatre vœux que les sages tiennent pour nuls : vœux d'incitation, d'exagération, d'erreur et de contrainte.",
-    "Celui qui s'interdit un bénéfice ou une nourriture : ce qui reste permis, l'enseignement gratuit de la Torah et ce qu'on peut payer ou prêter.",
+    "Les quatre vœux que les sages tiennent pour nuls : vœux d'incitation, d'exagération, d'erreur et de contrainte.",
+    "Celui qui s'interdit un bénéfice ou une nourriture : ce qui reste permis, l'enseignement gratuit de la Torah et ce qu'on peut payer ou prêter.",
     "Les associés qui se sont interdit mutuellement, la formule « 'hérem » et ce qu'on peut donner à qui n'a rien à manger.",
-    "Ce que vise un vœu selon le mot employé : cuit, bouilli, rôti, mariné, plat de marmite.",
-    "Les vœux sur les légumes, les céréales, les vêtements et d'autres produits : ce qu'ils incluent ou excluent.",
+    "Ce que vise un vœu selon le mot employé : cuit, bouilli, rôti, mariné, plat de marmite.",
+    "Les vœux sur les légumes, les céréales, les vêtements et d'autres produits : ce qu'ils incluent ou excluent.",
     "La durée des vœux (« jusqu'à la moisson », « aux vendanges », « à la cueillette des olives ») et le moment où ils prennent fin.",
-    "L'ouverture qui permet d'annuler un vœu : l'honneur du père et de la mère, le fait nouveau et l'ouverture tirée de la Torah.",
-    "La jeune fille fiancée : son père et son mari annulent ses vœux, et les cas de mort, de divorce ou de remariage.",
+    "L'ouverture qui permet d'annuler un vœu : l'honneur du père et de la mère, le fait nouveau et l'ouverture tirée de la Torah.",
+    "La jeune fille fiancée : son père et son mari annulent ses vœux, et les cas de mort, de divorce ou de remariage.",
     "Les vœux que le mari peut annuler (privation de soi), ceux qu'il ne peut pas annuler, et le vœu de ne pas bénéficier des autres."
    ]
   },
   "nazir": {
-   "book": "Le nazir : les formules qui créent le nazirat, ses interdits (vin, impureté, rasage), sa durée et qui peut en être.",
+   "book": "Le nazir : les formules qui créent le nazirat, ses interdits (vin, impureté, rasage), sa durée et qui peut en être.",
    "chapters": [
     "Les expressions qui valent engagement de nazir (« comme Samson », les grains et les pépins de raisin) et ce qui s'y rattache.",
     "Les engagements de nazir énoncés par des mots détournés ou conditionnels (figues, vache, coupe de vin), selon Beit Chammaï et Beit Hillel.",
@@ -223,41 +223,41 @@
     "Celui qui s'engage après un autre (« moi aussi »), la femme nazir et le mari qui annule son vœu.",
     "Les engagements pris par erreur ou sous condition, le nazir qui demande l'annulation à un sage et les animaux perdus ou volés.",
     "Les trois interdits du nazir (impureté, rasage, produits de la vigne), le nazirat sans précision de durée et ce qui lui est permis.",
-    "Le Cohen Gadol et le nazir : on ne se rend pas impur pour des parents, les impuretés qui obligent le nazir à se raser, et le doute.",
-    "Deux nazirs dont l'un s'est rendu impur : le doute sur lequel, et le nazir de doute qui sort de l'impureté.",
+    "Le Cohen Gadol et le nazir : on ne se rend pas impur pour des parents, les impuretés qui obligent le nazir à se raser, et le doute.",
+    "Deux nazirs dont l'un s'est rendu impur : le doute sur lequel, et le nazir de doute qui sort de l'impureté.",
     "Qui peut être nazir (les femmes et les esclaves, pas les non-Juifs) et ce que le mari peut annuler."
    ]
   },
   "sotah": {
-   "book": "La femme soupçonnée d'adultère (sotah) : le rituel de l'eau amère, ce qui se dit en toute langue, la guerre facultative et la génisse à la nuque brisée.",
+   "book": "La femme soupçonnée d'adultère (sotah) : le rituel de l'eau amère, ce qui se dit en toute langue, la guerre facultative et la génisse à la nuque brisée.",
    "chapters": [
-    "La femme soupçonnée d'adultère : l'avertissement du mari, l'isolement, ce qui l'interdit à son mari et le tribunal.",
-    "Le rituel de la femme soupçonnée : l'offrande d'orge, l'eau amère, le rouleau écrit et le serment.",
-    "La suite du rituel : l'offrande, le rouleau effacé dans l'eau, la femme qui refuse de boire et l'effet de l'eau sur l'accusée.",
+    "La femme soupçonnée d'adultère : l'avertissement du mari, l'isolement, ce qui l'interdit à son mari et le tribunal.",
+    "Le rituel de la femme soupçonnée : l'offrande d'orge, l'eau amère, le rouleau écrit et le serment.",
+    "La suite du rituel : l'offrande, le rouleau effacé dans l'eau, la femme qui refuse de boire et l'effet de l'eau sur l'accusée.",
     "Les femmes qui ne boivent pas l'eau amère (la fiancée, la belle-sœur en attente) et ne touchent pas de contrat.",
-    "Comme l'eau éprouve la femme, elle éprouve aussi l'homme coupable : les deux sont soumis à l'épreuve.",
-    "Le mari qui a averti sa femme puis la soupçonne sur un simple bruit : il la renvoie et lui paie son contrat.",
+    "Comme l'eau éprouve la femme, elle éprouve aussi l'homme coupable : les deux sont soumis à l'épreuve.",
+    "Le mari qui a averti sa femme puis la soupçonne sur un simple bruit : il la renvoie et lui paie son contrat.",
     "Ce qui se dit en toute langue (sotah, Chéma, prière, Birkat haMazon) et ce qui se dit en hébreu, la bénédiction des cohanim et celle du Cohen Gadol.",
-    "Le prêtre oint pour la guerre : son discours en hébreu, ceux qui sont dispensés (maison neuve, vigne, fiancée, craintif) et la guerre facultative.",
-    "La génisse à la nuque brisée : l'endroit, les anciens qui viennent, la mesure entre deux villes, et la fin des rites avec la mort des sages."
+    "Le prêtre oint pour la guerre : son discours en hébreu, ceux qui sont dispensés (maison neuve, vigne, fiancée, craintif) et la guerre facultative.",
+    "La génisse à la nuque brisée : l'endroit, les anciens qui viennent, la mesure entre deux villes, et la fin des rites avec la mort des sages."
    ]
   },
   "gittin": {
-   "book": "Le divorce : la rédaction et la remise du gett, le messager, les conditions, les formules et les décrets pour le bon ordre du monde.",
+   "book": "Le divorce : la rédaction et la remise du gett, le messager, les conditions, les formules et les décrets pour le bon ordre du monde.",
    "chapters": [
-    "Le gett apporté de l'étranger : la formule « en ma présence il a été écrit et signé », les témoins non-juifs et les gets valides.",
-    "Le gett apporté de l'étranger (suite) : le messager qui ne peut dire qu'une partie, la date, l'écriture et les matières permises.",
-    "Le gett doit être écrit pour cette femme : ce qui l'invalide, les formulaires pré-rédigés et le gett perdu puis retrouvé.",
+    "Le gett apporté de l'étranger : la formule « en ma présence il a été écrit et signé », les témoins non-juifs et les gets valides.",
+    "Le gett apporté de l'étranger (suite) : le messager qui ne peut dire qu'une partie, la date, l'écriture et les matières permises.",
+    "Le gett doit être écrit pour cette femme : ce qui l'invalide, les formulaires pré-rédigés et le gett perdu puis retrouvé.",
     "L'envoi du gett par messager, l'annulation, et les décrets des sages pour le bon ordre du monde (noms, serment de la veuve).",
     "Le recouvrement des dommages, des dettes et du contrat de la femme sur les biens, la tutelle des orphelins et les dommages commis par erreur.",
-    "Le messager qui reçoit le gett : celui qui l'apporte, celui qui le reçoit pour elle, la jeune fiancée et qui peut le recevoir.",
+    "Le messager qui reçoit le gett : celui qui l'apporte, celui qui le reçoit pour elle, la jeune fiancée et qui peut le recevoir.",
     "Le gett dit ou écrit sous condition (« si je meurs »), par un homme malade ou frappé de démence, et les gets conditionnels.",
-    "Jeter le gett : où il doit tomber, sa remise dans la cour ou le domaine public, et la distance qui compte.",
+    "Jeter le gett : où il doit tomber, sa remise dans la cour ou le domaine public, et la distance qui compte.",
     "Le gett qui dit « tu es permise à tout homme sauf à… », la formule du gett, et les raisons qui permettent de divorcer."
    ]
   },
   "kiddushin": {
-   "book": "Les fiançailles et l'acquisition : les trois façons d'acquérir une épouse, le serviteur, les conditions du mariage et les lignées permises ou interdites.",
+   "book": "Les fiançailles et l'acquisition : les trois façons d'acquérir une épouse, le serviteur, les conditions du mariage et les lignées permises ou interdites.",
    "chapters": [
     "Les trois façons d'acquérir une épouse (argent, acte, relation), le serviteur hébreu et cananéen, et les devoirs des parents et des enfants.",
     "Le mariage par messager, la formule des fiançailles (« avec cette datte ») et les cas d'erreur sur la valeur donnée.",
@@ -266,121 +266,121 @@
    ]
   },
   "bava-kamma": {
-   "book": "Les dommages : les quatre pères de dommages, les dommages du bœuf et du feu, le vol et ses paiements, les blessures et la réparation du vol.",
+   "book": "Les dommages : les quatre pères de dommages, les dommages du bœuf et du feu, le vol et ses paiements, les blessures et la réparation du vol.",
    "chapters": [
     "Les quatre pères de dommages (bœuf, fosse, destructeur, feu), la responsabilité de la garde et l'évaluation du dommage.",
     "Les dommages causés par le pied et la dent, ce qui est un dommage prévisible, et les animaux qui sautent d'un toit.",
     "Les objets laissés dans le domaine public (la cruche, l'eau versée, la glissade) et la responsabilité de celui qui les y met.",
-    "Le bœuf qui cogne : le bœuf prévenu ou non, l'ordre des paiements quand il en cogne plusieurs, et le bœuf consacré.",
+    "Le bœuf qui cogne : le bœuf prévenu ou non, l'ordre des paiements quand il en cogne plusieurs, et le bœuf consacré.",
     "Le bœuf qui cogne une vache pleine, le potier qui entre dans une cour sans permission et la femme enceinte frappée.",
     "Le troupeau mal enfermé, la meule dans le champ d'autrui, le feu envoyé par un sourd-muet ou un enfant.",
-    "Le vol : le double, le quadruple et le quintuple, les faux témoins et le voleur qui abat ou vend l'animal.",
-    "Les blessures : les cinq paiements (dommage, douleur, guérison, arrêt de travail, honte), la honte et « œil pour œil ».",
-    "Le vol : ce que doit rendre celui qui transforme l'objet volé, l'animal ou l'esclave qui vieillit, et l'artisan qui abîme.",
+    "Le vol : le double, le quadruple et le quintuple, les faux témoins et le voleur qui abat ou vend l'animal.",
+    "Les blessures : les cinq paiements (dommage, douleur, guérison, arrêt de travail, honte), la honte et « œil pour œil ».",
+    "Le vol : ce que doit rendre celui qui transforme l'objet volé, l'animal ou l'esclave qui vieillit, et l'artisan qui abîme.",
     "Le voleur qui nourrit ses enfants, les biens des percepteurs et des brigands, et la restitution de ce qu'on a pris."
    ]
   },
   "bava-metzia": {
-   "book": "Les litiges d'argent : les objets trouvés, le dépôt, la tromperie, l'intérêt, le louage, le salaire des ouvriers et les prêts.",
+   "book": "Les litiges d'argent : les objets trouvés, le dépôt, la tromperie, l'intérêt, le louage, le salaire des ouvriers et les prêts.",
    "chapters": [
-    "Deux qui tiennent un même manteau : le partage et le serment, et qui acquiert l'objet trouvé qu'il a vu en premier.",
+    "Deux qui tiennent un même manteau : le partage et le serment, et qui acquiert l'objet trouvé qu'il a vu en premier.",
     "Les objets trouvés qu'on garde et ceux qu'on doit proclamer, les signes qui permettent de les restituer et le devoir de rendre.",
-    "Le dépôt : la responsabilité du dépositaire, du locataire et de l'emprunteur, le serment et la restitution à plusieurs.",
-    "Les achats et ventes : l'or et l'argent, la tromperie (ona'a, un sixième de la valeur) et les marchandises.",
+    "Le dépôt : la responsabilité du dépositaire, du locataire et de l'emprunteur, le serment et la restitution à plusieurs.",
+    "Les achats et ventes : l'or et l'argent, la tromperie (ona'a, un sixième de la valeur) et les marchandises.",
     "L'intérêt (nechekh et tarbit), l'interdit de prêter à intérêt, les locations de maison et l'intérêt déguisé.",
-    "Le louage des artisans et des bêtes : celui qui se trompe, change de chemin ou casse ce qu'on lui a confié.",
-    "Les ouvriers : le salaire, le droit de manger sur le champ, la coutume du lieu et la rupture du contrat.",
-    "Le prêt d'une vache : prêt et location, la responsabilité en cas de mort et la perte par force majeure.",
+    "Le louage des artisans et des bêtes : celui qui se trompe, change de chemin ou casse ce qu'on lui a confié.",
+    "Les ouvriers : le salaire, le droit de manger sur le champ, la coutume du lieu et la rupture du contrat.",
+    "Le prêt d'une vache : prêt et location, la responsabilité en cas de mort et la perte par force majeure.",
     "Les fermiers et métayers (coutume du lieu, champ en friche) et les gages pris pour une dette, notamment à la veuve et au pauvre.",
-    "La maison et l'étage de deux propriétaires qui s'effondrent : le partage des matériaux et la réparation."
+    "La maison et l'étage de deux propriétaires qui s'effondrent : le partage des matériaux et la réparation."
    ]
   },
   "bava-batra": {
-   "book": "Le droit de la propriété : les associés et les voisins, la possession (hazaka), la vente, l'héritage et les actes.",
+   "book": "Le droit de la propriété : les associés et les voisins, la possession (hazaka), la vente, l'héritage et les actes.",
    "chapters": [
-    "Les associés dans une cour : mur mitoyen, clôture, dépenses communes de la ville et tsedaka.",
+    "Les associés dans une cour : mur mitoyen, clôture, dépenses communes de la ville et tsedaka.",
     "Les distances à respecter (fosse, four, arbre), les nuisances d'un voisin et les droits du propriétaire.",
-    "La hazaka : la possession de trois ans qui établit la propriété d'une maison, d'un champ ou d'un puits, et ce qui la contredit.",
-    "La vente d'une maison : ce qui est inclus et exclu (étage, citerne, porte), et les mesures sans précision.",
-    "La vente d'un bateau, d'un char et d'un âne : ce que comprend la vente, et les récits de Rabba bar bar 'Hana en mer.",
-    "La vente de fruits et de vin : les graines qui ne poussent pas, la poussière tolérée et la garantie du vendeur.",
-    "La vente d'un champ à la mesure (beit kor) : le défaut, la corde, le terrain en plus ou en moins.",
-    "L'héritage : qui hérite et transmet, l'ordre (fils, filles, frères), les filles de Tselofhad et le premier-né.",
+    "La hazaka : la possession de trois ans qui établit la propriété d'une maison, d'un champ ou d'un puits, et ce qui la contredit.",
+    "La vente d'une maison : ce qui est inclus et exclu (étage, citerne, porte), et les mesures sans précision.",
+    "La vente d'un bateau, d'un char et d'un âne : ce que comprend la vente, et les récits de Rabba bar bar 'Hana en mer.",
+    "La vente de fruits et de vin : les graines qui ne poussent pas, la poussière tolérée et la garantie du vendeur.",
+    "La vente d'un champ à la mesure (beit kor) : le défaut, la corde, le terrain en plus ou en moins.",
+    "L'héritage : qui hérite et transmet, l'ordre (fils, filles, frères), les filles de Tselofhad et le premier-né.",
     "L'héritage des fils, des filles et du sexe indéterminé, le partage entre grands et petits, et la donation du malade.",
-    "Les actes : le gett plié et le gett noué, les actes avec ou sans témoins, la quittance et le montant écrit."
+    "Les actes : le gett plié et le gett noué, les actes avec ou sans témoins, la quittance et le montant écrit."
    ]
   },
   "sanhedrin": {
-   "book": "Les tribunaux et les peines : l'organisation du Sanhédrin, les témoins, les quatre peines capitales, le fils rebelle et le monde à venir.",
+   "book": "Les tribunaux et les peines : l'organisation du Sanhédrin, les témoins, les quatre peines capitales, le fils rebelle et le monde à venir.",
    "chapters": [
-    "Les tribunaux : trois juges pour l'argent, vingt-trois pour les peines capitales, soixante et onze pour le grand Sanhédrin.",
-    "Le Cohen Gadol et le roi : ce qui leur est permis ou interdit devant le tribunal, le deuil, la guerre facultative et les lois du roi.",
+    "Les tribunaux : trois juges pour l'argent, vingt-trois pour les peines capitales, soixante et onze pour le grand Sanhédrin.",
+    "Le Cohen Gadol et le roi : ce qui leur est permis ou interdit devant le tribunal, le deuil, la guerre facultative et les lois du roi.",
     "Le choix des juges par chaque partie, les arbitres, et les juges et témoins invalides (joueur de dés, prêteur à intérêt).",
     "L'enquête (dérisha et 'hakira), la disposition du Sanhédrin en demi-cercle et l'intimidation des témoins.",
-    "L'interrogatoire des témoins : les sept questions sur le jour, la semaine, l'année, l'heure et le lieu.",
-    "L'exécution de la lapidation : le lieu, l'annonce, la confession, et le devoir de chercher un mérite pour l'accusé.",
+    "L'interrogatoire des témoins : les sept questions sur le jour, la semaine, l'année, l'heure et le lieu.",
+    "L'exécution de la lapidation : le lieu, l'annonce, la confession, et le devoir de chercher un mérite pour l'accusé.",
     "Les quatre peines capitales (lapidation, feu, glaive, étranglement), leurs modalités, le blasphème, l'idolâtrie et les fils de Noé.",
     "Le fils rebelle (âge, quantité de viande et de vin, vol chez son père) et le cambrioleur qu'on peut tuer.",
     "Les condamnés au feu et au glaive (la mère et sa fille, le meurtrier, la ville idolâtre), le coup mortel et le poursuivant.",
-    "Les condamnés à l'étranglement : qui frappe son père ou sa mère, le kidnappeur, le vieux rebelle et le faux prophète.",
-    "Le monde à venir : tout Israël y a part sauf certains, la génération du déluge, les dix tribus, et la venue du Machia'h."
+    "Les condamnés à l'étranglement : qui frappe son père ou sa mère, le kidnappeur, le vieux rebelle et le faux prophète.",
+    "Le monde à venir : tout Israël y a part sauf certains, la génération du déluge, les dix tribus, et la venue du Machia'h."
    ]
   },
   "makkot": {
    "book": "Les faux témoins, les villes de refuge pour le meurtre involontaire, et les coups de lanière (malkout).",
    "chapters": [
-    "Les témoins qui deviennent faux (zomemim) : comment on les confond, ce qu'on leur fait subir, et la peine qu'ils reçoivent.",
-    "Le meurtre involontaire et les villes de refuge : qui y est exilé, les cas qui l'excluent, et le retour après la mort du grand prêtre.",
-    "Les coups de lanière : les interdits qui les entraînent, les quarante moins un coups, et les 613 commandements ramenés à quelques principes."
+    "Les témoins qui deviennent faux (zomemim) : comment on les confond, ce qu'on leur fait subir, et la peine qu'ils reçoivent.",
+    "Le meurtre involontaire et les villes de refuge : qui y est exilé, les cas qui l'excluent, et le retour après la mort du grand prêtre.",
+    "Les coups de lanière : les interdits qui les entraînent, les quarante moins un coups, et les 613 commandements ramenés à quelques principes."
    ]
   },
   "shevuot": {
-   "book": "Les serments : les serments d'engagement, du témoin, du dépôt et des juges, et les quatre gardiens.",
+   "book": "Les serments : les serments d'engagement, du témoin, du dépôt et des juges, et les quatre gardiens.",
    "chapters": [
     "Les deux serments qui en font quatre, et les cas où l'on est tenu d'apporter une offrande pour l'impureté du Temple.",
-    "Les impuretés connues ou oubliées : l'impureté du Temple et des choses saintes, et l'offrande variable (oleh veyored).",
+    "Les impuretés connues ou oubliées : l'impureté du Temple et des choses saintes, et l'offrande variable (oleh veyored).",
     "Les serments d'engagement (« je mangerai », « je ne mangerai pas »), les serments en vain et ce qui oblige à une offrande.",
-    "Le serment du témoin : qui y est tenu, comment on l'adresse aux témoins et ce qui l'oblige.",
-    "Le serment de dépôt : qui y est tenu, hommes et femmes, proches ou éloignés, et ce qui l'oblige.",
-    "Le serment des juges : la demande de deux pièces d'argent et la reconnaissance d'une prutah, et ce sur quoi on ne jure pas.",
-    "Les serments de la Torah : celui qui jure sans payer, et ceux qui jurent et reçoivent (le salarié, la victime).",
-    "Les quatre gardiens : le gardien gratuit, l'emprunteur, le gardien payé et le locataire."
+    "Le serment du témoin : qui y est tenu, comment on l'adresse aux témoins et ce qui l'oblige.",
+    "Le serment de dépôt : qui y est tenu, hommes et femmes, proches ou éloignés, et ce qui l'oblige.",
+    "Le serment des juges : la demande de deux pièces d'argent et la reconnaissance d'une prutah, et ce sur quoi on ne jure pas.",
+    "Les serments de la Torah : celui qui jure sans payer, et ceux qui jurent et reçoivent (le salarié, la victime).",
+    "Les quatre gardiens : le gardien gratuit, l'emprunteur, le gardien payé et le locataire."
    ]
   },
   "avodah-zarah": {
-   "book": "L'idolâtrie : les fêtes des païens, ce qu'on peut leur vendre, les idoles, leurs objets et le vin de libation.",
+   "book": "L'idolâtrie : les fêtes des païens, ce qu'on peut leur vendre, les idoles, leurs objets et le vin de libation.",
    "chapters": [
-    "Les fêtes des non-juifs : ce qu'on ne peut leur vendre ou acheter avant et après, la liste de leurs fêtes et les échanges permis.",
-    "Les non-juifs : les animaux qu'on ne leur confie pas, la sage-femme, les soins, et les produits (pain, fromage, huile).",
-    "Les idoles : celles qui sont interdites, les débris, les images du soleil, de la lune et du dragon, et les objets qui les portent.",
+    "Les fêtes des non-juifs : ce qu'on ne peut leur vendre ou acheter avant et après, la liste de leurs fêtes et les échanges permis.",
+    "Les non-juifs : les animaux qu'on ne leur confie pas, la sage-femme, les soins, et les produits (pain, fromage, huile).",
+    "Les idoles : celles qui sont interdites, les débris, les images du soleil, de la lune et du dragon, et les objets qui les portent.",
     "Ce qu'on peut tirer d'une idole (jardin, bain, ornements), les trois pierres près du Mercure et l'annulation d'une idole.",
-    "Le vin de libation : le salaire de l'ouvrier, le vin tombé sur des raisins et le vin transporté par un non-juif."
+    "Le vin de libation : le salaire de l'ouvrier, le vin tombé sur des raisins et le vin transporté par un non-juif."
    ]
   },
   "horayot": {
-   "book": "L'erreur d'enseignement : le tribunal qui se trompe, le Cohen oint, le prince, et l'ordre de priorité.",
+   "book": "L'erreur d'enseignement : le tribunal qui se trompe, le Cohen oint, le prince, et l'ordre de priorité.",
    "chapters": [
-    "L'erreur du tribunal : quand il ordonne de transgresser, l'offrande qui en résulte, et le juge qui sait qu'ils se trompent.",
-    "Le Cohen oint qui se trompe : son offrande, l'oubli de la loi et de l'acte, et celui qui enseigne pour lui-même.",
+    "L'erreur du tribunal : quand il ordonne de transgresser, l'offrande qui en résulte, et le juge qui sait qu'ils se trompent.",
+    "Le Cohen oint qui se trompe : son offrande, l'oubli de la loi et de l'acte, et celui qui enseigne pour lui-même.",
     "Le Cohen oint et le prince qui ont fauté, l'ordre de priorité (cohen, lévite, israélite) et le sage qui précède le grand prêtre ignorant."
    ]
   },
   "zevachim": {
-   "book": "Les sacrifices : les intentions qui les invalident, le sang et l'autel, l'ordre de priorité, le partage entre les prêtres et les sacrifices hors du Temple.",
+   "book": "Les sacrifices : les intentions qui les invalident, le sang et l'autel, l'ordre de priorité, le partage entre les prêtres et les sacrifices hors du Temple.",
    "chapters": [
-    "Les sacrifices offerts sous un autre nom : ceux qui restent valables sans acquitter l'obligation, le Pessah et le 'hatat.",
+    "Les sacrifices offerts sous un autre nom : ceux qui restent valables sans acquitter l'obligation, le Pessah et le 'hatat.",
     "Le sang reçu par un inapte (étranger, endeuillé, impur), le sang répandu et les gestes mal placés sur l'autel.",
     "Les inaptes qui abattent, les intentions de manger ou de brûler hors du temps ou du lieu (pigoul et nothar).",
     "Les controverses de Beit Chammaï et Beit Hillel sur le sang et le pigoul, ce qui n'y est pas soumis et les offrandes des non-juifs.",
     "L'endroit de chaque sacrifice (au nord pour les très saints), les offrandes publiques ou privées et les culpabilités.",
     "Les très saints abattus sur l'autel, les offrandes de farine, le sacrifice d'oiseau et l'endroit où l'on mange.",
-    "Le 'hatat d'oiseau (mélika) : ce qui l'invalide, son sang, et les offrandes impures dans le jabot.",
+    "Le 'hatat d'oiseau (mélika) : ce qui l'invalide, son sang, et les offrandes impures dans le jabot.",
     "Les sacrifices mélangés (avec des 'hatat interdits, d'autres offrandes ou des ossements) et la règle du plus nombreux.",
-    "L'autel qui sanctifie ce qui lui est destiné : ce qui, monté, ne descend pas, et ce qui descend.",
-    "L'ordre de priorité des sacrifices : le fréquent avant le non-fréquent, le plus saint avant, les 'hatat avant les asham.",
+    "L'autel qui sanctifie ce qui lui est destiné : ce qui, monté, ne descend pas, et ce qui descend.",
+    "L'ordre de priorité des sacrifices : le fréquent avant le non-fréquent, le plus saint avant, les 'hatat avant les asham.",
     "Le sang du 'hatat qui éclabousse un vêtement, le lavage, la vaisselle de terre et le récipient à rompre.",
     "Le partage des viandes entre les prêtres, l'impur et celui qui n'a pas fini son expiation, et la peau des sacrifices.",
-    "L'abattage et l'offrande hors du Temple : la faute et le châtiment, et la différence entre abattre et monter.",
+    "L'abattage et l'offrande hors du Temple : la faute et le châtiment, et la différence entre abattre et monter.",
     "La vache rousse, le bouc émissaire et les sacrifices faits en dehors, puis l'histoire des hauts lieux (Chilo, Nov, Guivon, Jérusalem)."
    ]
   },
@@ -390,33 +390,33 @@
     "Les offrandes de farine faites sous un autre nom ou par un inapte, la poignée (qomets) et ce qui en empêche l'usage.",
     "La poignée prise avec l'intention de manger ou de brûler hors du temps, et les offrandes qui ne comptent plus (pigoul).",
     "La poignée prise pour un usage interdit, les gestes de l'offrande (verser, mélanger, rompre, saler) et les offrandes mêlées.",
-    "Ce qui est essentiel ou non : le bleu et le blanc des tsitsit, la farine, l'huile et le vin des offrandes.",
+    "Ce qui est essentiel ou non : le bleu et le blanc des tsitsit, la farine, l'huile et le vin des offrandes.",
     "Les offrandes sans levain, celles qui exigent huile et encens, et la préparation de la pâte.",
-    "L'omer : la quantité, l'orge moissonnée la nuit, la mitsva de l'apporter et les envoyés du tribunal.",
+    "L'omer : la quantité, l'orge moissonnée la nuit, la mitsva de l'apporter et les envoyés du tribunal.",
     "Les offrandes de farine qui reçoivent la poignée, celles qu'on brûle entièrement, et les trois dons d'huile.",
-    "L'offrande d'action de grâce (toda) : ses quantités, ses pains, la part des cohanim et les offrandes d'investiture.",
+    "L'offrande d'action de grâce (toda) : ses quantités, ses pains, la part des cohanim et les offrandes d'investiture.",
     "Les offrandes publiques ou privées venues de la Terre ou de l'étranger, et le bon vin et la bonne huile (Tekoa, Regev).",
     "Les mesures du Temple (sèches et liquides), le quart de log et son usage, et les fractions du log.",
     "Les deux pains et les pains de proposition (pétrissage, cuisson, lieu) et les offrandes de la plaque du Cohen Gadol.",
     "Les offrandes impures avant ou après l'entrée en usage, et les engagements imprécis (« dans la poêle »).",
-    "Les engagements « un dixième, du bois, de l'encens… » : quantités minimales, et la leçon finale que le petit et le grand comptent si le cœur est tourné vers le Ciel."
+    "Les engagements « un dixième, du bois, de l'encens… » : quantités minimales, et la leçon finale que le petit et le grand comptent si le cœur est tourné vers le Ciel."
    ]
   },
   "chullin": {
-   "book": "L'abattage profane : qui peut abattre, les défauts qui rendent impropre, le sang, le nerf sciatique, la viande et le lait, et l'envoi de la mère.",
+   "book": "L'abattage profane : qui peut abattre, les défauts qui rendent impropre, le sang, le nerf sciatique, la viande et le lait, et l'envoi de la mère.",
    "chapters": [
     "Qui peut abattre (tous, sauf le sourd-muet, le fou et l'enfant), l'abattage du non-juif, de nuit ou de l'aveugle, et le couteau.",
-    "Les conditions de l'abattage : le nombre de conduits coupés et les cinq choses qui l'invalident (arrêt, pression, glissement, creux, arrachement).",
-    "Les maladies qui rendent la bête impropre (térefot) : poumon, trachée, œsophage, chez la bête et chez l'oiseau.",
+    "Les conditions de l'abattage : le nombre de conduits coupés et les cinq choses qui l'invalident (arrêt, pression, glissement, creux, arrachement).",
+    "Les maladies qui rendent la bête impropre (térefot) : poumon, trachée, œsophage, chez la bête et chez l'oiseau.",
     "La bête en travail ou dont le petit est mort, le fœtus trouvé dans une bête abattue et l'animal qui met bas difficilement.",
-    "L'interdit d'égorger la bête et son petit le même jour : où il s'applique, les cas de doute et d'achat en commun.",
-    "Le recouvrement du sang : quand et avec quoi, les animaux concernés et la bénédiction.",
-    "Le nerf sciatique (guid hanasheh) : où il s'applique, son envoi à un non-juif et la façon de l'enlever.",
-    "La viande et le lait : ce qu'on interdit de cuire ensemble, la volaille, la table et la poche, et le goût passé dans les aliments.",
-    "La peau, la sauce et les nerfs : l'impureté des aliments, les peaux assimilées à la chair et l'écorchage.",
+    "L'interdit d'égorger la bête et son petit le même jour : où il s'applique, les cas de doute et d'achat en commun.",
+    "Le recouvrement du sang : quand et avec quoi, les animaux concernés et la bénédiction.",
+    "Le nerf sciatique (guid hanasheh) : où il s'applique, son envoi à un non-juif et la façon de l'enlever.",
+    "La viande et le lait : ce qu'on interdit de cuire ensemble, la volaille, la table et la poche, et le goût passé dans les aliments.",
+    "La peau, la sauce et les nerfs : l'impureté des aliments, les peaux assimilées à la chair et l'écorchage.",
     "Les dons du prêtre (épaule, mâchoires, estomac), le premier-né mêlé et l'abattage d'un animal par un converti.",
-    "Les prémices de la tonte : ce qu'on donne au prêtre, la quantité et les animaux concernés.",
-    "L'envoi de la mère : la mitsva de renvoyer l'oiseau du nid, les oiseaux concernés et la récompense."
+    "Les prémices de la tonte : ce qu'on donne au prêtre, la quantité et les animaux concernés.",
+    "L'envoi de la mère : la mitsva de renvoyer l'oiseau du nid, les oiseaux concernés et la récompense."
    ]
   },
   "bekhorot": {
@@ -427,32 +427,32 @@
     "L'achat d'une bête à un non-juif quand on ignore si elle a déjà mis bas, la sortie de sang et la bête qui allaite.",
     "Le soin du premier-né pendant trente ou cinquante jours, l'abattage d'un premier-né avec défaut et le salaire des juges.",
     "Ce qui sert des animaux consacrés invalides (vente à la boucherie), les controverses sur le premier-né et la saignée.",
-    "Les défauts qui permettent d'abattre le premier-né : oreille, œil, nez, lèvres, dents, et les défauts qui passent.",
+    "Les défauts qui permettent d'abattre le premier-né : oreille, œil, nez, lèvres, dents, et les défauts qui passent.",
     "Les défauts, permanents ou passagers, qui rendent l'homme ou l'animal inapte, dont le « 'harum ».",
     "Le premier-né pour l'héritage ou pour le cohen, le rachat du fils premier-né (cinq sicles) et les cas de doute.",
-    "La dîme du bétail : où elle s'applique, comment on la prélève et ce qui l'exempte (achat, don)."
+    "La dîme du bétail : où elle s'applique, comment on la prélève et ce qui l'exempte (achat, don)."
    ]
   },
   "arakhin": {
-   "book": "Les évaluations de personnes et de biens consacrés : vœux d'estimation, champs consacrés, jubilé et maisons.",
+   "book": "Les évaluations de personnes et de biens consacrés : vœux d'estimation, champs consacrés, jubilé et maisons.",
    "chapters": [
-    "Qui peut évaluer ou être évalué : cohanim, lévites, femmes, esclaves, non-juifs, et l'âge minimal.",
+    "Qui peut évaluer ou être évalué : cohanim, lévites, femmes, esclaves, non-juifs, et l'âge minimal.",
     "Les limites des évaluations (au moins un sicle, au plus cinquante) et d'autres minimums et maximums fixés par la Mishna.",
     "Ce qui est plus ou moins sévère dans les évaluations, le champ de possession et le bœuf qui tue un esclave.",
-    "La capacité de payer : le pauvre qui s'enrichit, l'âge de la personne évaluée et le tarif selon la situation.",
+    "La capacité de payer : le pauvre qui s'enrichit, l'âge de la personne évaluée et le tarif selon la situation.",
     "Celui qui dit « mon poids sur moi » ou « la valeur de mes mains », et ce qui distingue l'évaluation du vœu.",
     "L'estimation des biens des orphelins (trente jours) et du consacré (soixante jours), et les dettes envers le consacré.",
-    "Le champ consacré et le jubilé : le délai avant le jubilé, le rachat et le prix selon la semence.",
-    "Le champ consacré hors du jubilé, la vente à plusieurs et l'interdit ('hérem) : ce qu'on peut y consacrer.",
+    "Le champ consacré et le jubilé : le délai avant le jubilé, le rachat et le prix selon la semence.",
+    "Le champ consacré hors du jubilé, la vente à plusieurs et l'interdit ('hérem) : ce qu'on peut y consacrer.",
     "Le champ vendu au jubilé, la maison d'une ville fortifiée, les maisons des lévites et le rachat."
    ]
   },
   "temurah": {
-   "book": "L'échange des animaux consacrés : qui peut le faire, ce qui est consacré en retour et ce qui est interdit à l'autel.",
+   "book": "L'échange des animaux consacrés : qui peut le faire, ce qui est consacré en retour et ce qui est interdit à l'autel.",
    "chapters": [
-    "L'échange d'un animal consacré : qui peut le faire, ce qui peut être échangé, et le cohen et l'israélite.",
+    "L'échange d'un animal consacré : qui peut le faire, ce qui peut être échangé, et le cohen et l'israélite.",
     "Ce que l'offrande de l'individu a que celle de la communauté n'a pas, le 'hatat qui meurt et la sévérité des consacrés.",
-    "Les offrandes dont les petits et les échanges sont consacrés : le sacrifice de paix, la toda et leurs petits.",
+    "Les offrandes dont les petits et les échanges sont consacrés : le sacrifice de paix, la toda et leurs petits.",
     "Le petit du 'hatat, l'échange du 'hatat, le 'hatat dont le propriétaire est mort et celui qui s'est perdu.",
     "Les ruses pour le premier-né et pour l'échange, et les formules ambiguës (« échange d'holocauste, échange de paix »).",
     "Les interdits à l'autel (l'animal qui s'est accouplé, le salaire de la prostituée, le prix du chien) et leur effet.",
@@ -467,26 +467,26 @@
     "Celui qu'on avertit d'avoir mangé de la graisse, la durée de la consommation, et la faute unique qui entraîne plusieurs offrandes.",
     "Le doute sur une graisse mangée, l'offrande de doute (asham talouï) et les mélanges de graisse et de reste.",
     "Le sang de l'abattage, l'asham talouï pour le détournement et la femme qui a accouché avant de présenter son offrande.",
-    "L'asham talouï : celui qui apprend qu'il n'a pas fauté, le don volontaire de l'asham et les offrandes mélangées."
+    "L'asham talouï : celui qui apprend qu'il n'a pas fauté, le don volontaire de l'asham et les offrandes mélangées."
    ]
   },
   "meilah": {
-   "book": "Le détournement des choses consacrées : quand il y a méïla, les sommes qui s'additionnent et le messager.",
+   "book": "Le détournement des choses consacrées : quand il y a méïla, les sommes qui s'additionnent et le messager.",
    "chapters": [
     "Les très saints abattus au sud, le détournement (méïla), la viande sortie et ce qui est plus ou moins sévère.",
-    "Le 'hatat d'oiseau et l'holocauste d'oiseau : à quel moment il y a méïla, la poignée, l'encens et les restes.",
+    "Le 'hatat d'oiseau et l'holocauste d'oiseau : à quel moment il y a méïla, la poignée, l'encens et les restes.",
     "Le petit du 'hatat, l'argent mis de côté pour le nazirat, le sang et les libations.",
     "Les offrandes qui s'additionnent pour la méïla et le pigoul (viande, graisse, farine, libation).",
     "Celui qui profite d'un consacré (une prutah), la détérioration, et ce qui n'est pas méïla (pierre, poutre).",
-    "Le messager qui exécute sa mission : qui est responsable, le propriétaire ou l'envoyé, et le salaire."
+    "Le messager qui exécute sa mission : qui est responsable, le propriétaire ou l'envoyé, et le salaire."
    ]
   },
   "tamid": {
-   "book": "Le sacrifice perpétuel du matin : la garde du Temple, les tirages au sort, l'abattage, les bénédictions et le service de l'autel.",
+   "book": "Le sacrifice perpétuel du matin : la garde du Temple, les tirages au sort, l'abattage, les bénédictions et le service de l'autel.",
    "chapters": [
     "La garde du Temple (trois endroits des cohanim, le réveil), l'ouverture des portes et les premières tâches du matin.",
     "Les cohanim qui se sanctifient les mains et les pieds, la fosse de cendres et le premier tirage au sort.",
-    "Le deuxième tirage au sort : qui abat, asperge, nettoie l'autel et la menorah, et qui monte les membres.",
+    "Le deuxième tirage au sort : qui abat, asperge, nettoie l'autel et la menorah, et qui monte les membres.",
     "L'abattage de l'agneau (on ne le ligote pas, on lui attache les pattes), le dépeçage et les membres.",
     "Les bénédictions du matin, les dix commandements et le Chéma, avant de continuer le service.",
     "La montée au vestibule, le service de l'intérieur (encens, menorah) et la fin de l'offrande.",
@@ -494,16 +494,16 @@
    ]
   },
   "niddah": {
-   "book": "Les lois de la nidda : l'impureté du flux de sang, les vérifications, les accouchements et les âges de la femme.",
+   "book": "Les lois de la nidda : l'impureté du flux de sang, les vérifications, les accouchements et les âges de la femme.",
    "chapters": [
-    "Les règles du flux de la femme selon Chammaï et Hillel : ce qui rend impure, la vérification et le moment de l'apparition.",
+    "Les règles du flux de la femme selon Chammaï et Hillel : ce qui rend impure, la vérification et le moment de l'apparition.",
     "La vérification, l'impureté de ce qu'elle touche, la nidda et la zava, et les femmes qui vérifient plus ou moins.",
-    "La femme qui perd un fœtus : ce qui est pur ou impur, les restes et les périodes d'impureté.",
+    "La femme qui perd un fœtus : ce qui est pur ou impur, les restes et les périodes d'impureté.",
     "Les filles de Samaritains (Cuthéens), leur statut d'impureté et les périodes de la zava et de la jeune fille.",
     "L'accouchement par césarienne, les périodes d'impureté de l'accouchée et la détermination du sexe de l'enfant.",
-    "Les signes de la puberté : quand le signe inférieur ou supérieur apparaît, et ce qu'il entraîne pour la 'halitsa et le lévirat.",
-    "L'impureté du sang de la nidda et de la chair du mort : humide ou sec, leur transmission et leurs degrés.",
-    "Les taches de sang (kétem) : leur lieu, leur couleur et leur effet sur la femme.",
+    "Les signes de la puberté : quand le signe inférieur ou supérieur apparaît, et ce qu'il entraîne pour la 'halitsa et le lévirat.",
+    "L'impureté du sang de la nidda et de la chair du mort : humide ou sec, leur transmission et leurs degrés.",
+    "Les taches de sang (kétem) : leur lieu, leur couleur et leur effet sur la femme.",
     "La femme qui voit du sang en faisant ses besoins ou ses travaux, et les couleurs du sang (rouge, noir).",
     "La jeune fille qui se marie avant d'avoir ses règles, la pureté après les règles, et la leçon finale du Tanna de la maison d'Eliyahou."
    ]

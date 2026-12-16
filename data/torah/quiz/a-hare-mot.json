@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Quel jour du septième mois est le jour des expiations ?",
+    "q": "Quel jour du septième mois est le jour des expiations ?",
     "a": "Le dixième jour",
     "w": [
      "Le premier jour",
@@ -18,7 +18,7 @@
     "x": "On mortifie alors ses personnes et l'on ne fait aucun ouvrage, indigène comme étranger."
    },
    {
-    "q": "Pour qui est le second lot, quand Aaron tire au sort entre les deux boucs ?",
+    "q": "Pour qui est le second lot, quand Aaron tire au sort entre les deux boucs ?",
     "a": {
      "t": "Azazel",
      "he": "עֲזָאזֵל"
@@ -44,7 +44,7 @@
     "x": "Un lot est pour l'Éternel, un lot pour Azazel."
    },
    {
-    "q": "Avec quels animaux Aaron entre-t-il dans le sanctuaire ?",
+    "q": "Avec quels animaux Aaron entre-t-il dans le sanctuaire ?",
     "a": "Un jeune taureau pour l'expiatoire et un bélier pour l'holocauste",
     "w": [
      "Un bouc pour l'expiatoire et un agneau pour l'holocauste",
@@ -59,7 +59,7 @@
     "x": "Il y entre ainsi pour obtenir grâce pour lui-même et pour sa maison."
    },
    {
-    "q": "Que doivent faire les enfants d'Israël ce jour-là, selon la loi perpétuelle ?",
+    "q": "Que doivent faire les enfants d'Israël ce jour-là, selon la loi perpétuelle ?",
     "a": "Mortifier leurs personnes et ne faire aucun ouvrage",
     "w": [
      "Offrir une double offrande et chanter des psaumes au sanctuaire",
@@ -73,7 +73,7 @@
     "x": "Cette règle vaut pour l'indigène comme pour l'étranger séjournant parmi eux."
    },
    {
-    "q": "Où gît, selon la Torah, le principe vital de la chair ?",
+    "q": "Où gît, selon la Torah, le principe vital de la chair ?",
     "a": "Dans le sang",
     "w": [
      "Dans le cœur",
@@ -87,7 +87,7 @@
     "x": "C'est pourquoi Dieu l'a accordé sur l'autel pour procurer l'expiation."
    },
    {
-    "q": "Pour qui Aaron offre-t-il d'abord le taureau expiatoire ?",
+    "q": "Pour qui Aaron offre-t-il d'abord le taureau expiatoire ?",
     "a": "Pour lui-même et pour sa maison",
     "w": [
      "Pour le peuple et pour les Lévites",
@@ -101,7 +101,7 @@
     "x": "Il l'amène pour obtenir grâce."
    },
    {
-    "q": "Comment Aaron doit-il traiter le bouc que le sort aura désigné pour l'Éternel ?",
+    "q": "Comment Aaron doit-il traiter le bouc que le sort aura désigné pour l'Éternel ?",
     "a": "Comme expiatoire",
     "w": [
      "Comme holocauste",
@@ -115,7 +115,7 @@
     "x": "L'autre bouc est envoyé à Azazel."
    },
    {
-    "q": "Que fait Aaron de son corps, avant de revêtir son costume et d'offrir les holocaustes ?",
+    "q": "Que fait Aaron de son corps, avant de revêtir son costume et d'offrir les holocaustes ?",
     "a": "Il le baigne dans l'eau, en lieu saint",
     "w": [
      "Il l'oint d'huile, en lieu pur",
@@ -129,7 +129,7 @@
     "x": "Il fait ensuite propitiation pour lui-même et pour le peuple."
    },
    {
-    "q": "Que promet la Torah, le jour des expiations, à ceux pour lesquels on fait propitiation ?",
+    "q": "Que promet la Torah, le jour des expiations, à ceux pour lesquels on fait propitiation ?",
     "a": "Qu'ils seront purs de tous leurs péchés devant l'Éternel",
     "w": [
      "Qu'ils seront libres de tous leurs vœux devant l'Éternel",
@@ -143,7 +143,7 @@
     "x": "On fait propitiation pour les purifier."
    },
    {
-    "q": "Que doit-on respecter dans sa conduite, au lieu des pratiques d'Égypte et de Canaan ?",
+    "q": "Que doit-on respecter dans sa conduite, au lieu des pratiques d'Égypte et de Canaan ?",
     "a": "Les statuts et les lois de l'Éternel",
     "w": [
      "Les coutumes et les usages des anciens",
@@ -160,7 +160,7 @@
   ],
   "2": [
    {
-    "q": "Que fait Aaron sur la tête du bouc vivant, avant de l'envoyer dans le désert ?",
+    "q": "Que fait Aaron sur la tête du bouc vivant, avant de l'envoyer dans le désert ?",
     "a": "Il appuie ses deux mains et confesse toutes les fautes des enfants d'Israël",
     "w": [
      "Il y verse de l'huile d'onction et prononce une bénédiction",
@@ -175,7 +175,7 @@
     "x": "Il l'envoie sous la conduite d'un exprès."
    },
    {
-    "q": "Que prend Aaron avec l'encensoir plein de charbons ardents, pour entrer derrière le voile ?",
+    "q": "Que prend Aaron avec l'encensoir plein de charbons ardents, pour entrer derrière le voile ?",
     "a": "Deux pleines poignées d'aromates pilés menu",
     "w": [
      "Une poignée de sel et de farine",
@@ -189,7 +189,7 @@
     "x": "Les charbons sont pris sur l'autel qui est devant le Seigneur."
    },
    {
-    "q": "Où la Torah demande-t-elle d'amener désormais les victimes, plutôt que de les sacrifier en plein champ ?",
+    "q": "Où la Torah demande-t-elle d'amener désormais les victimes, plutôt que de les sacrifier en plein champ ?",
     "a": "À l'entrée de la Tente d'assignation, auprès du pontife",
     "w": [
      "Au pied de la montagne de Sinaï, auprès de Moïse",
@@ -203,7 +203,7 @@
     "x": "Ils les égorgent comme victimes rémunératoires en l'honneur de l'Éternel."
    },
    {
-    "q": "Quelles pratiques les Israélites ne doivent-ils pas imiter ?",
+    "q": "Quelles pratiques les Israélites ne doivent-ils pas imiter ?",
     "a": "Celles du pays d'Égypte et celles du pays de Canaan",
     "w": [
      "Celles de Madian et celles du pays d'Amalek voisin",
@@ -218,7 +218,7 @@
     "x": "« Ne vous conformez point à leurs lois. »"
    },
    {
-    "q": "Qu'arriverait-il à Aaron s'il entrait à toute heure dans le sanctuaire, derrière le voile ?",
+    "q": "Qu'arriverait-il à Aaron s'il entrait à toute heure dans le sanctuaire, derrière le voile ?",
     "a": "Il encourrait la mort, car Dieu se manifeste dans un nuage au-dessus du propitiatoire",
     "w": [
      "Il perdrait le sacerdoce pour toute sa descendance",
@@ -232,7 +232,7 @@
     "x": "Dieu se manifeste dans un nuage, au-dessus du propitiatoire."
    },
    {
-    "q": "Où Aaron porte-t-il le sang du bouc expiatoire du peuple ?",
+    "q": "Où Aaron porte-t-il le sang du bouc expiatoire du peuple ?",
     "a": "Dans l'enceinte du voile",
     "w": [
      "Sur la porte du parvis",
@@ -246,7 +246,7 @@
     "x": "Il en fait aspersion comme pour le sang du taureau."
    },
    {
-    "q": "Que fait-on du taureau et du bouc dont le sang a été introduit dans le sanctuaire ?",
+    "q": "Que fait-on du taureau et du bouc dont le sang a été introduit dans le sanctuaire ?",
     "a": "On les transporte hors du camp et on les consume par le feu",
     "w": [
      "On les mange au parvis et on les offre aux prêtres",
@@ -260,7 +260,7 @@
     "x": "On y brûle leur peau, leur chair et leur fiente."
    },
    {
-    "q": "Combien de fois par an relève-t-on les enfants d'Israël de tous leurs péchés ?",
+    "q": "Combien de fois par an relève-t-on les enfants d'Israël de tous leurs péchés ?",
     "a": "Une fois",
     "w": [
      "Deux fois",
@@ -274,7 +274,7 @@
     "x": "C'est un statut perpétuel."
    },
    {
-    "q": "Que dit l'Éternel du principe vital de toute créature ?",
+    "q": "Que dit l'Éternel du principe vital de toute créature ?",
     "a": "Qu'il est son sang, qui est dans son corps",
     "w": [
      "Qu'il est son souffle, qui est dans ses narines",
@@ -288,7 +288,7 @@
     "x": "Aussi a-t-il dit de ne manger le sang d'aucune créature."
    },
    {
-    "q": "Que fait-on avec une femme isolée par son impureté ?",
+    "q": "Que fait-on avec une femme isolée par son impureté ?",
     "a": "On n'approche pas d'elle",
     "w": [
      "On l'envoie hors du camp",
@@ -304,7 +304,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, que montre la parabole du médecin appliquée à l'avertissement fait à Aaron ?",
+    "q": "Selon Rachi, que montre la parabole du médecin appliquée à l'avertissement fait à Aaron ?",
     "a": "Que la menace fonctionne mieux avec l'exemple de la mort de ses fils",
     "w": [
      "Que le prêtre ne doit entrer qu'un jour par an",
@@ -315,10 +315,10 @@
     "proof": [
      "משל לחולה"
     ],
-    "x": "Rachi sur Lévitique 16:1 : rabbi Éléazar ben Azaria raconte une parabole : un médecin dit au malade « ne mange pas de froid » ; un second ajoute « comme a fait untel, qui en est mort » : le second est plus efficace."
+    "x": "Rachi sur Lévitique 16:1 : rabbi Éléazar ben Azaria raconte une parabole : un médecin dit au malade « ne mange pas de froid » ; un second ajoute « comme a fait untel, qui en est mort » : le second est plus efficace."
    },
    {
-    "q": "Selon Rachi, que désigne « Azazel » ?",
+    "q": "Selon Rachi, que désigne « Azazel » ?",
     "a": "Un rocher dur et escarpé",
     "w": [
      "Un esprit mauvais du désert",
@@ -329,10 +329,10 @@
     "proof": [
      "הר עז וקשה"
     ],
-    "x": "Rachi sur Lévitique 16:8 : Azazel est une montagne dure et escarpée, un rocher élevé."
+    "x": "Rachi sur Lévitique 16:8 : Azazel est une montagne dure et escarpée, un rocher élevé."
    },
    {
-    "q": "Selon Rachi, pourquoi la Torah dit-elle « le bouc se tiendra vivant » devant l'Éternel ?",
+    "q": "Selon Rachi, pourquoi la Torah dit-elle « le bouc se tiendra vivant » devant l'Éternel ?",
     "a": "Pour qu'il reste en vie jusqu'à ce qu'on l'envoie",
     "w": [
      "Pour qu'il soit sacrifié avant le coucher du soleil",
@@ -343,10 +343,10 @@
     "proof": [
      "עד שישתלח"
     ],
-    "x": "Rachi sur Lévitique 16:10 : on ne savait pas si son envoyé le mènerait à la mort ou à la vie ; aussi est-il dit qu'il reste vivant jusqu'à ce qu'on l'envoie."
+    "x": "Rachi sur Lévitique 16:10 : on ne savait pas si son envoyé le mènerait à la mort ou à la vie ; aussi est-il dit qu'il reste vivant jusqu'à ce qu'on l'envoie."
    },
    {
-    "q": "Selon Rachi, que montre l'avertissement « ne faites pas comme en Égypte et à Canaan » ?",
+    "q": "Selon Rachi, que montre l'avertissement « ne faites pas comme en Égypte et à Canaan » ?",
     "a": "Que les Égyptiens et les Cananéens étaient les plus corrompus de tous les peuples",
     "w": [
      "Que les Égyptiens étaient plus cultivés que les Israélites",
@@ -357,10 +357,10 @@
     "proof": [
      "מקלקלים מכל האמות"
     ],
-    "x": "Rachi sur Lévitique 18:3 : les actes des Égyptiens et des Cananéens étaient plus corrompus que ceux de toutes les nations."
+    "x": "Rachi sur Lévitique 18:3 : les actes des Égyptiens et des Cananéens étaient plus corrompus que ceux de toutes les nations."
    },
    {
-    "q": "Selon Rachi, à quelle vie fait allusion « et il vivra par eux » ?",
+    "q": "Selon Rachi, à quelle vie fait allusion « et il vivra par eux » ?",
     "a": "À la vie du monde futur",
     "w": [
      "À la vie dans ce monde seulement",
@@ -371,10 +371,10 @@
     "proof": [
      "לעולם הבא"
     ],
-    "x": "Rachi sur Lévitique 18:5 : « il vivra par eux » : dans le monde futur ; car si l'on disait « dans ce monde », ne meurt-il pas à la fin ?"
+    "x": "Rachi sur Lévitique 18:5 : « il vivra par eux » : dans le monde futur ; car si l'on disait « dans ce monde », ne meurt-il pas à la fin ?"
    },
    {
-    "q": "Selon Rachi, comment tire-t-on au sort pour les deux boucs ?",
+    "q": "Selon Rachi, comment tire-t-on au sort pour les deux boucs ?",
     "a": "On les place l'un à droite et l'autre à gauche, et l'on tire deux sorts d'une urne",
     "w": [
      "On les place l'un à l'est et l'autre à l'ouest, et l'on tire trois sorts du sol",
@@ -385,10 +385,10 @@
     "proof": [
      "מעמיד אחד לימין ואחד לשמאל"
     ],
-    "x": "Rachi sur Lévitique 16:8 : il place l'un à sa droite et l'autre à sa gauche, met les deux mains dans l'urne et prend un sort de chaque main."
+    "x": "Rachi sur Lévitique 16:8 : il place l'un à sa droite et l'autre à sa gauche, met les deux mains dans l'urne et prend un sort de chaque main."
    },
    {
-    "q": "Selon Rachi, que veut dire « le sang sera compté comme celui qui a versé le sang » ?",
+    "q": "Selon Rachi, que veut dire « le sang sera compté comme celui qui a versé le sang » ?",
     "a": "Il est tenu comme celui qui verse le sang d'un homme passible de mort",
     "w": [
      "Il est tenu comme celui qui verse le sang d'un animal passible de vol",
@@ -399,10 +399,10 @@
     "proof": [
      "כשופך דם האדם שמתחיב בנפשו"
     ],
-    "x": "Rachi sur Lévitique 17:4 : « le sang sera réputé » : comme celui qui verse le sang d'un homme passible de mort."
+    "x": "Rachi sur Lévitique 17:4 : « le sang sera réputé » : comme celui qui verse le sang d'un homme passible de mort."
    },
    {
-    "q": "Selon Rachi, que sont « leurs statuts » (hukoteihem) qu'on ne doit pas suivre ?",
+    "q": "Selon Rachi, que sont « leurs statuts » (hukoteihem) qu'on ne doit pas suivre ?",
     "a": "Leurs usages codifiés, comme les théâtres et les stades",
     "w": [
      "Leurs prières codifiées, comme les temples et les autels",
@@ -413,10 +413,10 @@
     "proof": [
      "טרטיאות ואצטדיאות"
     ],
-    "x": "Rachi sur Lévitique 18:3 : ce sont leurs coutumes, des choses gravées chez eux, comme les théâtres et les stades."
+    "x": "Rachi sur Lévitique 18:3 : ce sont leurs coutumes, des choses gravées chez eux, comme les théâtres et les stades."
    },
    {
-    "q": "Selon Rachi, que sont les « statuts » (hukim) que l'on observe ?",
+    "q": "Selon Rachi, que sont les « statuts » (hukim) que l'on observe ?",
     "a": "Des décrets du Roi, auxquels le penchant au mal et les nations répondent par des objections",
     "w": [
      "Des conseils du roi, auxquels le penchant au bien et les justes répondent par des louanges",
@@ -427,10 +427,10 @@
     "proof": [
      "גזרת המלך"
     ],
-    "x": "Rachi sur Lévitique 18:4 : ce sont des décrets du Roi, auxquels le mauvais penchant et les nations objectent, comme le porc, le chaatnez, la purification par les eaux de l'expiation."
+    "x": "Rachi sur Lévitique 18:4 : ce sont des décrets du Roi, auxquels le mauvais penchant et les nations objectent, comme le porc, le chaatnez, la purification par les eaux de l'expiation."
    },
    {
-    "q": "Selon Rachi, que veut dire « je suis l'Éternel » à la fin du verset ?",
+    "q": "Selon Rachi, que veut dire « je suis l'Éternel » à la fin du verset ?",
     "a": "Qu'il est fidèle pour payer le salaire",
     "w": [
      "Qu'il est puissant pour envoyer la punition",
@@ -441,7 +441,7 @@
     "proof": [
      "נאמן לשלם שכר"
     ],
-    "x": "Rachi sur Lévitique 18:5 : fidèle pour payer le salaire."
+    "x": "Rachi sur Lévitique 18:5 : fidèle pour payer le salaire."
    }
   ]
  }

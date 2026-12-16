@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Comment Dieu appelle-t-il la lumière, et comment appelle-t-il les ténèbres, le premier jour ?",
+    "q": "Comment Dieu appelle-t-il la lumière, et comment appelle-t-il les ténèbres, le premier jour ?",
     "a": "La lumière « jour », les ténèbres « nuit »",
     "w": [
      "La lumière « aube », les ténèbres « soir »",
@@ -16,10 +16,10 @@
      "la lumière jour",
      "Nuit"
     ],
-    "x": "Il fut soir, il fut matin : un jour."
+    "x": "Il fut soir, il fut matin : un jour."
    },
    {
-    "q": "Que fait Dieu le septième jour ?",
+    "q": "Que fait Dieu le septième jour ?",
     "a": "Il met fin à l'œuvre, se repose, bénit ce jour et le proclame saint",
     "w": [
      "Il crée l'homme et la femme à son image",
@@ -33,7 +33,7 @@
     "x": "Il se repose de toute l'œuvre qu'il avait produite."
    },
    {
-    "q": "Avec quoi Dieu forme-t-il la femme ?",
+    "q": "Avec quoi Dieu forme-t-il la femme ?",
     "a": "Avec une des côtes de l'homme",
     "w": [
      "Avec la poussière du sol",
@@ -47,7 +47,7 @@
     "x": "Dieu fit peser une torpeur sur l'homme, qui s'endormit."
    },
    {
-    "q": "Quel animal pousse la femme à manger du fruit de l'arbre ?",
+    "q": "Quel animal pousse la femme à manger du fruit de l'arbre ?",
     "a": "Le serpent, rusé plus que tout animal",
     "w": [
      "Le lion, fort plus que tout animal",
@@ -58,10 +58,10 @@
     "proof": [
      "le serpent était rusé"
     ],
-    "x": "Il lui demande : « Est-il vrai que Dieu a dit... »"
+    "x": "Il lui demande : « Est-il vrai que Dieu a dit... »"
    },
    {
-    "q": "Quel fils d'Adam et Ève cultivait la terre, et tua son frère ?",
+    "q": "Quel fils d'Adam et Ève cultivait la terre, et tua son frère ?",
     "a": {
      "t": "Caïn",
      "he": "קַיִן"
@@ -87,8 +87,8 @@
     "x": "Abel était pasteur de menu bétail."
    },
    {
-    "q": "À l'image de qui Dieu crée-t-il l'homme ?",
-    "a": "À sa propre image : mâle et femelle à la fois",
+    "q": "À l'image de qui Dieu crée-t-il l'homme ?",
+    "a": "À sa propre image : mâle et femelle à la fois",
     "w": [
      "À l'image des anges qui l'entourent, avec des ailes",
      "À l'image des animaux qu'il avait déjà créés",
@@ -101,7 +101,7 @@
     "x": "« C'est à l'image de Dieu qu'il le créa. »"
    },
    {
-    "q": "De quoi l'Éternel-Dieu façonne-t-il l'homme, et que fait-il pénétrer dans ses narines ?",
+    "q": "De quoi l'Éternel-Dieu façonne-t-il l'homme, et que fait-il pénétrer dans ses narines ?",
     "a": "De poussière du sol, et un souffle de vie",
     "w": [
      "D'argile rouge, et un feu de vie",
@@ -116,7 +116,7 @@
     "x": "Et l'homme devint un être vivant."
    },
    {
-    "q": "Qui impose des noms à tous les animaux ?",
+    "q": "Qui impose des noms à tous les animaux ?",
     "a": "L'homme",
     "w": [
      "La femme",
@@ -130,7 +130,7 @@
     "x": "Mais pour lui-même, il ne trouva pas de compagne qui lui fût assortie."
    },
    {
-    "q": "Comment le serpent se déplacera-t-il, après avoir été maudit ?",
+    "q": "Comment le serpent se déplacera-t-il, après avoir été maudit ?",
     "a": "Il se traînera sur le ventre, et se nourrira de poussière",
     "w": [
      "Il marchera sur le dos, et se nourrira de terre",
@@ -144,7 +144,7 @@
     "x": "Il est maudit entre tous les animaux."
    },
    {
-    "q": "Qui trouve grâce aux yeux de l'Éternel, avant le déluge ?",
+    "q": "Qui trouve grâce aux yeux de l'Éternel, avant le déluge ?",
     "a": {
      "t": "Noé",
      "he": "נֹחַ"
@@ -172,7 +172,7 @@
   ],
   "2": [
    {
-    "q": "Quel âge Adam avait-il lorsqu'il mourut ?",
+    "q": "Quel âge Adam avait-il lorsqu'il mourut ?",
     "a": "Neuf cent trente ans",
     "w": [
      "Neuf cent soixante-neuf ans",
@@ -186,7 +186,7 @@
     "x": "Tel fut tout le temps qu'Adam vécut."
    },
    {
-    "q": "Que fait l'Éternel pour que personne ne frappe Caïn ?",
+    "q": "Que fait l'Éternel pour que personne ne frappe Caïn ?",
     "a": "Il le marque d'un signe, et punit au septuple celui qui le tuerait",
     "w": [
      "Il le chasse au désert, où nul ne peut le voir",
@@ -201,7 +201,7 @@
     "x": "Il le marque ainsi pour que nul ne le frappe en le rencontrant."
    },
    {
-    "q": "Que Dieu place-t-il à l'entrée du jardin d'Éden, après avoir chassé l'homme ?",
+    "q": "Que Dieu place-t-il à l'entrée du jardin d'Éden, après avoir chassé l'homme ?",
     "a": "Les chérubins, avec la lame de l'épée flamboyante",
     "w": [
      "Un ange, avec la verge de Moïse",
@@ -216,7 +216,7 @@
     "x": "Pour garder les abords de l'arbre de vie."
    },
    {
-    "q": "Où Dieu plante-t-il le jardin où il place l'homme ?",
+    "q": "Où Dieu plante-t-il le jardin où il place l'homme ?",
     "a": "En Éden, vers l'orient",
     "w": [
      "En Éden, vers l'occident",
@@ -230,7 +230,7 @@
     "x": "Il y place l'homme qu'il avait façonné."
    },
    {
-    "q": "Quel nom Ève donne-t-elle à son fils, né après la mort d'Abel ?",
+    "q": "Quel nom Ève donne-t-elle à son fils, né après la mort d'Abel ?",
     "a": {
      "t": "Seth",
      "he": "שֵׁת"
@@ -256,7 +256,7 @@
     "x": "« Parce que Dieu m'a accordé une nouvelle postérité au lieu d'Abel. »"
    },
    {
-    "q": "Que dit Dieu de tout ce qu'il avait fait, au sixième jour ?",
+    "q": "Que dit Dieu de tout ce qu'il avait fait, au sixième jour ?",
     "a": "Que c'était éminemment bien",
     "w": [
      "Que c'était à peu près achevé",
@@ -267,15 +267,15 @@
     "proof": [
      "éminemment bien"
     ],
-    "x": "Le soir se fit, puis le matin : ce fut le sixième jour."
+    "x": "Le soir se fit, puis le matin : ce fut le sixième jour."
    },
    {
-    "q": "Que dit Ève à la naissance de Caïn ?",
-    "a": "« J'ai fait naître un homme, conjointement avec l'Éternel ! »",
+    "q": "Que dit Ève à la naissance de Caïn ?",
+    "a": "« J'ai fait naître un homme, conjointement avec l'Éternel ! »",
     "w": [
-     "« J'ai donné la vie à un homme, par la grâce de Dieu seul ! »",
-     "« Dieu m'a accordé un fils, pour remplacer mon mari ! »",
-     "« J'ai mis au monde un héritier, pour garder le jardin ! »"
+     "« J'ai donné la vie à un homme, par la grâce de Dieu seul ! »",
+     "« Dieu m'a accordé un fils, pour remplacer mon mari ! »",
+     "« J'ai mis au monde un héritier, pour garder le jardin ! »"
     ],
     "ref": "4:1",
     "proof": [
@@ -284,7 +284,7 @@
     "x": "Elle conçut et enfanta Caïn."
    },
    {
-    "q": "Entre qui Dieu fera-t-il régner la haine, en maudissant le serpent ?",
+    "q": "Entre qui Dieu fera-t-il régner la haine, en maudissant le serpent ?",
     "a": "Entre le serpent et la femme, entre leurs postérités",
     "w": [
      "Entre le serpent et l'homme, entre leurs maisons",
@@ -298,7 +298,7 @@
     "x": "Elle te visera à la tête, et toi, tu l'attaqueras au talon."
    },
    {
-    "q": "Que dit la Torah de Hénoc, qui se conduisait selon Dieu ?",
+    "q": "Que dit la Torah de Hénoc, qui se conduisait selon Dieu ?",
     "a": "Il disparut, Dieu l'ayant retiré du monde",
     "w": [
      "Il mourut à l'âge de neuf cent soixante-neuf ans",
@@ -312,7 +312,7 @@
     "x": "Hénoc se conduisait selon Dieu."
    },
    {
-    "q": "À quoi servent les corps lumineux créés le quatrième jour, selon Dieu ?",
+    "q": "À quoi servent les corps lumineux créés le quatrième jour, selon Dieu ?",
     "a": "À distinguer le jour de la nuit, et de signes pour les saisons, les jours et les années",
     "w": [
      "À éclairer seulement la nuit, et de signes pour les mois",
@@ -328,7 +328,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, par quel commandement la Torah aurait-elle dû commencer ?",
+    "q": "Selon Rachi, par quel commandement la Torah aurait-elle dû commencer ?",
     "a": "Par « ce mois-ci sera pour vous », première mitsva donnée à Israël",
     "w": [
      "Par « tu ne tueras pas », première des dix paroles",
@@ -339,10 +339,10 @@
     "proof": [
      "החדש הזה לכם"
     ],
-    "x": "Rachi sur Genèse 1:1 : rabbi Isaac dit : il aurait suffi de commencer par « ce mois-ci sera pour vous » ; pourquoi la Torah commence-t-elle par Béréchit ? Pour montrer la puissance de Dieu qui donne la terre à qui lui plaît."
+    "x": "Rachi sur Genèse 1:1 : rabbi Isaac dit : il aurait suffi de commencer par « ce mois-ci sera pour vous » ; pourquoi la Torah commence-t-elle par Béréchit ? Pour montrer la puissance de Dieu qui donne la terre à qui lui plaît."
    },
    {
-    "q": "Selon Rachi, pourquoi la Torah dit-elle « un jour » et non « premier jour » ?",
+    "q": "Selon Rachi, pourquoi la Torah dit-elle « un jour » et non « premier jour » ?",
     "a": "Parce que Dieu était seul au monde ce jour-là",
     "w": [
      "Parce que le premier jour est le plus important",
@@ -353,10 +353,10 @@
     "proof": [
      "יחיד בעולמו"
     ],
-    "x": "Rachi sur Genèse 1:5 : pourquoi « un » ? Parce que Dieu était unique dans son monde : les anges n'avaient pas encore été créés."
+    "x": "Rachi sur Genèse 1:5 : pourquoi « un » ? Parce que Dieu était unique dans son monde : les anges n'avaient pas encore été créés."
    },
    {
-    "q": "Selon Rachi, que nous apprend « faisons l'homme » ?",
+    "q": "Selon Rachi, que nous apprend « faisons l'homme » ?",
     "a": "L'humilité de Dieu, qui consulte avant de créer",
     "w": [
      "La puissance de Dieu, qui crée sans effort",
@@ -367,24 +367,24 @@
     "proof": [
      "ענותנותו של הקב\"ה"
     ],
-    "x": "Rachi sur Genèse 1:26 : nous apprenons ici l'humilité de Dieu : l'homme est à l'image des anges qui seraient jaloux de lui ; Dieu les consulte."
+    "x": "Rachi sur Genèse 1:26 : nous apprenons ici l'humilité de Dieu : l'homme est à l'image des anges qui seraient jaloux de lui ; Dieu les consulte."
    },
    {
-    "q": "Selon Rachi, que signifient les deux « yod » de « vayitser » (il façonna) l'homme ?",
-    "a": "Deux créations : l'une pour ce monde, l'autre pour la résurrection des morts",
+    "q": "Selon Rachi, que signifient les deux « yod » de « vayitser » (il façonna) l'homme ?",
+    "a": "Deux créations : l'une pour ce monde, l'autre pour la résurrection des morts",
     "w": [
-     "Deux souffles : l'un du corps, l'autre de l'âme",
-     "Deux sexes : l'un mâle, l'autre femelle",
-     "Deux mondes : le ciel et la terre"
+     "Deux souffles : l'un du corps, l'autre de l'âme",
+     "Deux sexes : l'un mâle, l'autre femelle",
+     "Deux mondes : le ciel et la terre"
     ],
     "ref": "2:7",
     "proof": [
      "יצירה לעולם הזה ויצירה לתחית המתים"
     ],
-    "x": "Rachi sur Genèse 2:7 : deux créations : une pour ce monde et une pour la résurrection des morts."
+    "x": "Rachi sur Genèse 2:7 : deux créations : une pour ce monde et une pour la résurrection des morts."
    },
    {
-    "q": "Selon Rachi, pourquoi Dieu a-t-il fait mourir Hénoc avant son temps ?",
+    "q": "Selon Rachi, pourquoi Dieu a-t-il fait mourir Hénoc avant son temps ?",
     "a": "Parce qu'il était juste mais risquait de retomber dans le mal",
     "w": [
      "Parce qu'il était méchant et corrompu",
@@ -395,10 +395,10 @@
     "proof": [
      "קל בדעתו לשוב להרשיע"
     ],
-    "x": "Rachi sur Genèse 5:24 : il était juste mais facile à ramener au mal ; Dieu l'a hâté et fait mourir avant son temps."
+    "x": "Rachi sur Genèse 5:24 : il était juste mais facile à ramener au mal ; Dieu l'a hâté et fait mourir avant son temps."
    },
    {
-    "q": "Selon Rachi, à quoi la Présence divine est-elle comparée, au-dessus des eaux, au début de la création ?",
+    "q": "Selon Rachi, à quoi la Présence divine est-elle comparée, au-dessus des eaux, au début de la création ?",
     "a": "À une colombe qui plane sur son nid",
     "w": [
      "À un aigle qui veille sur ses petits",
@@ -409,10 +409,10 @@
     "proof": [
      "כיונה המרחפת על הקן"
     ],
-    "x": "Rachi sur Genèse 1:2 : le trône de gloire se tient dans l'air et plane sur les eaux, par le souffle de la bouche de Dieu, comme une colombe qui plane sur le nid."
+    "x": "Rachi sur Genèse 1:2 : le trône de gloire se tient dans l'air et plane sur les eaux, par le souffle de la bouche de Dieu, comme une colombe qui plane sur le nid."
    },
    {
-    "q": "Selon Rachi, pourquoi le texte dit-il « Elohim » et non le Nom de miséricorde au commencement ?",
+    "q": "Selon Rachi, pourquoi le texte dit-il « Elohim » et non le Nom de miséricorde au commencement ?",
     "a": "Parce que Dieu pensa d'abord créer par la rigueur, puis y associa la miséricorde",
     "w": [
      "Parce que le Nom de miséricorde n'était pas encore révélé",
@@ -423,10 +423,10 @@
     "proof": [
      "הקדים מדת רחמים"
     ],
-    "x": "Rachi sur Genèse 1:1 : il pensa d'abord à créer le monde par la rigueur, vit qu'il ne subsisterait pas, et lui associa la miséricorde."
+    "x": "Rachi sur Genèse 1:1 : il pensa d'abord à créer le monde par la rigueur, vit qu'il ne subsisterait pas, et lui associa la miséricorde."
    },
    {
-    "q": "Selon Rachi, que signifie « à notre image » (betsalmenou) ?",
+    "q": "Selon Rachi, que signifie « à notre image » (betsalmenou) ?",
     "a": "Dans notre moule, notre modèle",
     "w": [
      "Dans notre gloire, notre éclat",
@@ -437,11 +437,11 @@
     "proof": [
      "בדפוס שלנו"
     ],
-    "x": "Rachi sur Genèse 1:26 : dans notre moule."
+    "x": "Rachi sur Genèse 1:26 : dans notre moule."
    },
    {
-    "q": "Selon Rachi, que signifie l'adjectif « rusé » du serpent, par rapport à sa chute ?",
-    "a": "Qu'à la mesure de sa ruse fut sa chute : rusé plus que tous, maudit plus que tous",
+    "q": "Selon Rachi, que signifie l'adjectif « rusé » du serpent, par rapport à sa chute ?",
+    "a": "Qu'à la mesure de sa ruse fut sa chute : rusé plus que tous, maudit plus que tous",
     "w": [
      "Que sa ruse lui valut une grande récompense",
      "Que sa ruse lui permit d'échapper à la punition",
@@ -451,10 +451,10 @@
     "proof": [
      "ערום מכל ארור מכל"
     ],
-    "x": "Rachi sur Genèse 3:1 : selon sa ruse et sa grandeur fut sa chute : rusé plus que tous, maudit plus que tous."
+    "x": "Rachi sur Genèse 3:1 : selon sa ruse et sa grandeur fut sa chute : rusé plus que tous, maudit plus que tous."
    },
    {
-    "q": "Selon Rachi, que signifie « Dieu se tourna (vayish'a) vers Abel et son offrande » ?",
+    "q": "Selon Rachi, que signifie « Dieu se tourna (vayish'a) vers Abel et son offrande » ?",
     "a": "Qu'un feu descendit et consuma son offrande",
     "w": [
      "Qu'un ange vint la prendre",
@@ -465,7 +465,7 @@
     "proof": [
      "ירדה אש ולחכה מנחתו"
     ],
-    "x": "Rachi sur Genèse 4:4 : « vayisha » signifie qu'il se tourna ; et l'on dit : un feu descendit et dévora son offrande."
+    "x": "Rachi sur Genèse 4:4 : « vayisha » signifie qu'il se tourna ; et l'on dit : un feu descendit et dévora son offrande."
    }
   ]
  }

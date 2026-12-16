@@ -51,7 +51,7 @@
                 { title: 'Torah écrite, Torah orale', stages: [lesson('f-torah')] },
                 { title: 'La chaîne de la transmission', stages: [lesson('f-chaine'), game('trgame', 'avot', 2)] },
                 { title: 'Les grands livres de la halakha', stages: [lesson('f-livres')] },
-                { title: 'Qu’est-ce qu’une halakha ?', stages: [lesson('f-halakha')] }
+                { title: 'Qu’est-ce qu’une halakha ?', stages: [lesson('f-halakha')] }
             ],
             boss: { title: 'Le grand examen des fondations', stages: [lesson(['f-torah', 'f-chaine', 'f-livres', 'f-halakha'], 8), game('trgame', 'avot', 2)] }
         },
@@ -90,7 +90,7 @@
             id: 'table', arc: 'journee', icon: '🍞', title: 'À table',
             levels: [
                 { title: 'Les six bénédictions', stages: [lesson('ta-six'), game('blessgame', 'all', 3)] },
-                { title: 'Qui passe en premier ?', stages: [lesson('ta-ordre')] },
+                { title: 'Qui passe en premier ?', stages: [lesson('ta-ordre')] },
                 { title: 'Les bénédictions finales', stages: [lesson('ta-finales')] },
                 { title: 'Le pain et le Birkat haMazon', stages: [lesson('ta-pain')] }
             ],

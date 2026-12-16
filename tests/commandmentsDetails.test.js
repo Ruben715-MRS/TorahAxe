@@ -7,13 +7,13 @@ const N = require('../js/commandments613Data.js');
 const ui = JSON.parse(fs.readFileSync(__dirname + '/../ui/fr.json', 'utf8'));
 const tools = ui.tools || ui;
 
-test('613 détails : un par commandement (248 positifs, 365 négatifs)', () => {
+test('613 détails : un par commandement (248 positifs, 365 négatifs)', () => {
     assert.strictEqual(D.POSITIVE.length, N.POSITIVE.length);
     assert.strictEqual(D.NEGATIVE.length, N.NEGATIVE.length);
     assert.strictEqual(D.POSITIVE.length + D.NEGATIVE.length, 613);
 });
 
-test('613 détails : chaque entrée a un « en bref » et un code connu, dont le libellé existe', () => {
+test('613 détails : chaque entrée a un « en bref » et un code connu, dont le libellé existe', () => {
     D.POSITIVE.concat(D.NEGATIVE).forEach((e, i) => {
         assert.ok(typeof e[0] === 'string' && e[0].length >= 10, 'en bref #' + i);
         assert.ok(D.CODES.includes(e[1]), 'code #' + i + ' : ' + e[1]);
@@ -23,7 +23,7 @@ test('613 détails : chaque entrée a un « en bref » et un code connu, dont le
     ['cmd_detail_brief', 'cmd_detail_today'].forEach(k => assert.ok(tools[k], k));
 });
 
-test('613 détails : detailOf et list613 donnent le détail du bon commandement', () => {
+test('613 détails : detailOf et list613 donnent le détail du bon commandement', () => {
     assert.strictEqual(D.detailOf('pos', 1).brief, D.POSITIVE[0][0]);
     assert.strictEqual(D.detailOf('neg', 365).today, 'k');
     assert.strictEqual(D.detailOf('neg', 366), null);
@@ -36,13 +36,13 @@ test('613 détails : detailOf et list613 donnent le détail du bon commandement'
     assert.strictEqual(sorciere.detail.today, 'j');
 });
 
-test('613 détails : la recherche porte aussi sur l\'explication « en bref »', () => {
+test('613 détails : la recherche porte aussi sur l\'explication « en bref »', () => {
     const found = C.search613('all', 'astrologie');
     assert.ok(found.length > 0);
     assert.ok(found.every(c => C.normalize(c.text + ' ' + c.ref + ' ' + c.detail.brief).includes('astrologie')));
 });
 
-test('613 sources talmudiques : une liste non vide pour chaque commandement, au bon format', () => {
+test('613 sources talmudiques : une liste non vide pour chaque commandement, au bon format', () => {
     const S = require('../js/commandmentsSourcesData.js');
     assert.strictEqual(S.POSITIVE.length, N.POSITIVE.length);
     assert.strictEqual(S.NEGATIVE.length, N.NEGATIVE.length);
@@ -54,7 +54,7 @@ test('613 sources talmudiques : une liste non vide pour chaque commandement, au 
     });
 });
 
-test('613 sources talmudiques : repères connus et recherche par traité', () => {
+test('613 sources talmudiques : repères connus et recherche par traité', () => {
     const S = require('../js/commandmentsSourcesData.js');
     assert.ok(S.sourcesOf('neg', 61).includes('Chevou\'ot 21a'));
     assert.ok(S.sourcesOf('neg', 310).some(r => r.startsWith('Sanhédrin 67')));
@@ -65,12 +65,12 @@ test('613 sources talmudiques : repères connus et recherche par traité', () =>
     assert.ok(tools.cmd_detail_talmud);
 });
 
-test('613 liens : chaque référence de verset se lit et mène à un livre de la Torah', () => {
+test('613 liens : chaque référence de verset se lit et mène à un livre de la Torah', () => {
     const refs = N.POSITIVE.concat(N.NEGATIVE).map(e => e[1]);
     refs.forEach(ref => {
         const segs = C.parseVerseRef(ref);
         assert.ok(segs.length >= 1, ref);
-        assert.strictEqual(segs.map(s => s.text).join(' ; '), ref);
+        assert.strictEqual(segs.map(s => s.text).join(' ; '), ref.replace(/\u202f/g, ' '));
         segs.forEach(s => {
             assert.ok(['genesis', 'exode', 'levitique', 'nombres', 'deuteronome'].includes(s.book), ref);
             assert.ok(s.chapter >= 1 && s.from >= 1 && s.to >= s.from, ref);
@@ -78,12 +78,12 @@ test('613 liens : chaque référence de verset se lit et mène à un livre de la
     });
     assert.deepStrictEqual(C.parseVerseRef('Exode 22:17'), [{ text: 'Exode 22:17', book: 'exode', chapter: 22, from: 17, to: 17 }]);
     assert.deepStrictEqual(C.parseVerseRef('Exode 30:30-31')[0].to, 31);
-    const multi = C.parseVerseRef('Lévitique 5:15 ; 5:21-25 ; 19:20-21');
+    const multi = C.parseVerseRef('Lévitique 5:15 ; 5:21-25 ; 19:20-21');
     assert.deepStrictEqual(multi.map(s => [s.book, s.chapter, s.from, s.to]), [['levitique', 5, 15, 15], ['levitique', 5, 21, 25], ['levitique', 19, 20, 21]]);
     assert.deepStrictEqual(C.parseVerseRef('Foo 1:1'), [{ text: 'Foo 1:1' }]);
 });
 
-test('613 liens : chaque verset existe dans le livre du lecteur de Tanakh', () => {
+test('613 liens : chaque verset existe dans le livre du lecteur de Tanakh', () => {
     const books = {};
     ['genesis', 'exode', 'levitique', 'nombres', 'deuteronome'].forEach(id => { books[id] = JSON.parse(fs.readFileSync(__dirname + '/../data/tanakh/' + id + '.json', 'utf8')); });
     N.POSITIVE.concat(N.NEGATIVE).forEach(e => C.parseVerseRef(e[1]).forEach(s => {
@@ -94,7 +94,7 @@ test('613 liens : chaque verset existe dans le livre du lecteur de Tanakh', () =
     }));
 });
 
-test('613 liens : chaque source talmudique se lit, et son amoud ou son chapitre existe dans le lecteur', () => {
+test('613 liens : chaque source talmudique se lit, et son amoud ou son chapitre existe dans le lecteur', () => {
     const S = require('../js/commandmentsSourcesData.js');
     const T = require('../js/talmudCore.js');
     const ti = JSON.parse(fs.readFileSync(__dirname + '/../data/talmud/index.json', 'utf8'));
@@ -114,7 +114,7 @@ test('613 liens : chaque source talmudique se lit, et son amoud ou son chapitre 
     assert.strictEqual(C.parseSource('Inconnu 3a'), null);
 });
 
-test('613 liens : le Talmud de Jérusalem renvoie vers Sefaria', () => {
+test('613 liens : le Talmud de Jérusalem renvoie vers Sefaria', () => {
     const S = require('../js/commandmentsSourcesData.js');
     assert.strictEqual(C.parseSource('Talmud de Jérusalem, Péa 8:1').url, 'https://www.sefaria.org/Jerusalem_Talmud_Peah.8.1');
     assert.strictEqual(C.parseSource('Talmud de Jérusalem, Ma\'asser Chéni 2:3').url, 'https://www.sefaria.org/Jerusalem_Talmud_Maaser_Sheni.2.3');

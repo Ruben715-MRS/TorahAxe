@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Quelle est la huitième plaie d'Égypte ?",
+    "q": "Quelle est la huitième plaie d'Égypte ?",
     "a": "Les sauterelles",
     "w": [
      "La grêle",
@@ -15,10 +15,10 @@
     "proof": [
      "sauterelles"
     ],
-    "x": "Moïse étendit sa verge ; un vent d'est amena les sauterelles sur tout le pays d'Égypte."
+    "x": "Moïse étendit sa verge ; un vent d'est amena les sauterelles sur tout le pays d'Égypte."
    },
    {
-    "q": "Pendant combien de jours les épaisses ténèbres couvrent-elles l'Égypte ?",
+    "q": "Pendant combien de jours les épaisses ténèbres couvrent-elles l'Égypte ?",
     "a": "Trois jours",
     "w": [
      "Sept jours",
@@ -29,10 +29,10 @@
     "proof": [
      "trois jours"
     ],
-    "x": "On ne se voyait pas l'un l'autre ; mais tous les enfants d'Israël jouissaient de la lumière dans leurs demeures."
+    "x": "On ne se voyait pas l'un l'autre ; mais tous les enfants d'Israël jouissaient de la lumière dans leurs demeures."
    },
    {
-    "q": "Que doit se procurer chaque famille le dixième jour du mois ?",
+    "q": "Que doit se procurer chaque famille le dixième jour du mois ?",
     "a": "Un agneau",
     "w": [
      "Un taureau",
@@ -47,7 +47,7 @@
     "x": "« Au dixième jour de ce mois, que chacun se procure un agneau pour sa famille paternelle. »"
    },
    {
-    "q": "Combien d'hommes quittent Ramsès pour Soukkoth, sans compter les enfants ?",
+    "q": "Combien d'hommes quittent Ramsès pour Soukkoth, sans compter les enfants ?",
     "a": "Environ six cent mille",
     "w": [
      "Environ soixante mille",
@@ -61,7 +61,7 @@
     "x": "Les enfants d'Israël partirent de Ramsès, dans la direction de Soukkoth."
    },
    {
-    "q": "Combien de temps le séjour des Israélites en Égypte a-t-il duré, selon le texte ?",
+    "q": "Combien de temps le séjour des Israélites en Égypte a-t-il duré, selon le texte ?",
     "a": "Quatre cent trente ans",
     "w": [
      "Quatre cents ans",
@@ -75,7 +75,7 @@
     "x": "Au bout de quatre cent trente ans, précisément le même jour, toutes les milices du Seigneur sortirent du pays d'Égypte."
    },
    {
-    "q": "Que fait le vent d'ouest soufflant avec violence, après la plaie des sauterelles ?",
+    "q": "Que fait le vent d'ouest soufflant avec violence, après la plaie des sauterelles ?",
     "a": "Il les emporte et les noie dans la mer des Joncs",
     "w": [
      "Il les chasse vers le désert du sud",
@@ -89,7 +89,7 @@
     "x": "Il ne reste plus une sauterelle."
    },
    {
-    "q": "Que doit demander chacun à son voisin, avant de quitter l'Égypte ?",
+    "q": "Que doit demander chacun à son voisin, avant de quitter l'Égypte ?",
     "a": "Des vases d'argent et des vases d'or",
     "w": [
      "Des vêtements de lin et des manteaux",
@@ -103,7 +103,7 @@
     "x": "Dieu demande à Moïse de le faire entendre au peuple."
    },
    {
-    "q": "Où met-on le sang de l'agneau pascal sur les maisons ?",
+    "q": "Où met-on le sang de l'agneau pascal sur les maisons ?",
     "a": "Sur les deux poteaux et sur le linteau",
     "w": [
      "Sur le seuil et sur le toit",
@@ -117,7 +117,7 @@
     "x": "On le teint aux maisons où l'on mange l'agneau."
    },
    {
-    "q": "Que fait le peuple de sa pâte, en quittant l'Égypte ?",
+    "q": "Que fait le peuple de sa pâte, en quittant l'Égypte ?",
     "a": "Il l'emporte non encore levée",
     "w": [
      "Il la jette dans le fleuve",
@@ -131,12 +131,12 @@
     "x": "Il emporte aussi ses sébiles sur l'épaule."
    },
    {
-    "q": "Que dit Pharaon à Moïse, la nuit où périssent les premiers-nés ?",
-    "a": "« Allez ! Partez du milieu de mon peuple »",
+    "q": "Que dit Pharaon à Moïse, la nuit où périssent les premiers-nés ?",
+    "a": "« Allez ! Partez du milieu de mon peuple »",
     "w": [
-     "« Restez ! Priez pour moi et mon peuple »",
-     "« Revenez ! Sacrifiez ici dans le pays »",
-     "« Attendez ! Partez après le lever du jour »"
+     "« Restez ! Priez pour moi et mon peuple »",
+     "« Revenez ! Sacrifiez ici dans le pays »",
+     "« Attendez ! Partez après le lever du jour »"
     ],
     "ref": "12:31",
     "proof": [
@@ -147,7 +147,7 @@
   ],
   "2": [
    {
-    "q": "Comment doit être l'animal destiné à la pâque ?",
+    "q": "Comment doit être l'animal destiné à la pâque ?",
     "a": "Sans défaut, mâle, dans sa première année",
     "w": [
      "Sans défaut, femelle, de deux ans",
@@ -162,7 +162,7 @@
     "x": "On le choisit parmi les brebis ou les chèvres."
    },
    {
-    "q": "Jusqu'à quel jour l'animal est-il tenu en réserve avant d'être immolé ?",
+    "q": "Jusqu'à quel jour l'animal est-il tenu en réserve avant d'être immolé ?",
     "a": "Jusqu'au quatorzième jour du mois",
     "w": [
      "Jusqu'au quinzième jour",
@@ -176,7 +176,7 @@
     "x": "Toute la communauté d'Israël l'immolera vers le soir."
    },
    {
-    "q": "Comment doit-on manger la pâque ?",
+    "q": "Comment doit-on manger la pâque ?",
     "a": "La ceinture aux reins, la chaussure aux pieds, le bâton à la main, à la hâte",
     "w": [
      "Assis à table, une couronne sur la tête",
@@ -191,7 +191,7 @@
     "x": "« C'est la pâque en l'honneur de l'Éternel. »"
    },
    {
-    "q": "Avec quoi mange-t-on la chair de l'agneau pascal ?",
+    "q": "Avec quoi mange-t-on la chair de l'agneau pascal ?",
     "a": "Avec des azymes et des herbes amères",
     "w": [
      "Avec du pain levé et du vin",
@@ -206,7 +206,7 @@
     "x": "On la mange cette même nuit, rôtie au feu."
    },
    {
-    "q": "Pendant combien de jours mange-t-on des pains azymes ?",
+    "q": "Pendant combien de jours mange-t-on des pains azymes ?",
     "a": "Sept jours",
     "w": [
      "Trois jours",
@@ -218,10 +218,10 @@
      "sept jours",
      "azymes"
     ],
-    "x": "Sept jours durant, on mange des azymes ; le levain doit disparaître des maisons."
+    "x": "Sept jours durant, on mange des azymes ; le levain doit disparaître des maisons."
    },
    {
-    "q": "Que dit Pharaon à Moïse, à la fin de la plaie des ténèbres ?",
+    "q": "Que dit Pharaon à Moïse, à la fin de la plaie des ténèbres ?",
     "a": "Qu'il ne reparaisse plus à sa vue, sous peine de mort",
     "w": [
      "Qu'il revienne le lendemain, pour sa réponse",
@@ -235,7 +235,7 @@
     "x": "Le jour où il verra son visage, il mourra."
    },
    {
-    "q": "Que doit faire un ménage trop peu nombreux pour manger un agneau ?",
+    "q": "Que doit faire un ménage trop peu nombreux pour manger un agneau ?",
     "a": "S'associer avec son plus proche voisin",
     "w": [
      "Manger seul un morceau",
@@ -249,7 +249,7 @@
     "x": "On compte selon le nombre des personnes."
    },
    {
-    "q": "Que ne doit-on pas faire aux os de l'agneau pascal ?",
+    "q": "Que ne doit-on pas faire aux os de l'agneau pascal ?",
     "a": "En rompre un seul",
     "w": [
      "Les jeter au feu",
@@ -263,7 +263,7 @@
     "x": "Il est consommé dans une même maison."
    },
    {
-    "q": "Qui ne mange pas de l'agneau pascal, selon la règle donnée à Moïse et à Aaron ?",
+    "q": "Qui ne mange pas de l'agneau pascal, selon la règle donnée à Moïse et à Aaron ?",
     "a": "Nul étranger",
     "w": [
      "Nul serviteur",
@@ -277,7 +277,7 @@
     "x": "Ceci est la règle de l'agneau pascal."
    },
    {
-    "q": "Dans quel mois, selon Moïse, les Israélites partent-ils d'Égypte ?",
+    "q": "Dans quel mois, selon Moïse, les Israélites partent-ils d'Égypte ?",
     "a": "Dans le mois de la germination",
     "w": [
      "Dans le mois des moissons",
@@ -293,7 +293,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, pourquoi Dieu demande-t-il à Moïse « de grâce » de parler au peuple pour qu'ils demandent de l'or et de l'argent aux Égyptiens ?",
+    "q": "Selon Rachi, pourquoi Dieu demande-t-il à Moïse « de grâce » de parler au peuple pour qu'ils demandent de l'or et de l'argent aux Égyptiens ?",
     "a": "Pour qu'Abraham ne puisse pas dire que la promesse de sortir avec de grandes richesses n'avait pas été tenue",
     "w": [
      "Pour que les Égyptiens ne se mettent pas en colère",
@@ -305,11 +305,11 @@
      "אברהם",
      "ברכש גדול"
     ],
-    "x": "Rachi sur Exode 11:2 : il fallait accomplir la promesse faite à Abraham : « ensuite ils sortiront avec de grandes richesses »."
+    "x": "Rachi sur Exode 11:2 : il fallait accomplir la promesse faite à Abraham : « ensuite ils sortiront avec de grandes richesses »."
    },
    {
-    "q": "Selon Rachi, que montre Dieu à Moïse en lui disant « ce mois-ci est pour vous le commencement des mois » ?",
-    "a": "La lune dans son renouvellement : « vois ainsi, et sanctifie »",
+    "q": "Selon Rachi, que montre Dieu à Moïse en lui disant « ce mois-ci est pour vous le commencement des mois » ?",
+    "a": "La lune dans son renouvellement : « vois ainsi, et sanctifie »",
     "w": [
      "Une étoile qui annonce le printemps",
      "Le soleil à son lever dans la constellation du Bélier",
@@ -320,10 +320,10 @@
      "הלבנה",
      "כזה ראה וקדש"
     ],
-    "x": "Rachi sur Exode 12:2 : il lui montra la lune à son renouvellement et lui dit : « vois ainsi, et sanctifie. »"
+    "x": "Rachi sur Exode 12:2 : il lui montra la lune à son renouvellement et lui dit : « vois ainsi, et sanctifie. »"
    },
    {
-    "q": "Selon Rachi, que signifie « je passerai par-dessus » les maisons d'Israël ?",
+    "q": "Selon Rachi, que signifie « je passerai par-dessus » les maisons d'Israël ?",
     "a": "Dieu saute par-dessus les maisons des Israélites pour aller d'une maison égyptienne à l'autre",
     "w": [
      "Dieu épargne en détournant le regard de chaque porte",
@@ -335,10 +335,10 @@
      "דלוג",
      "בתי ישראל"
     ],
-    "x": "Rachi sur Exode 12:13 : il sautait des maisons d'Israël aux maisons d'Égypte, qui étaient mêlées les unes aux autres."
+    "x": "Rachi sur Exode 12:13 : il sautait des maisons d'Israël aux maisons d'Égypte, qui étaient mêlées les unes aux autres."
    },
    {
-    "q": "Selon Rachi, pourquoi les Israélites ne doivent-ils pas sortir de leurs maisons cette nuit-là ?",
+    "q": "Selon Rachi, pourquoi les Israélites ne doivent-ils pas sortir de leurs maisons cette nuit-là ?",
     "a": "Parce que, une fois le destructeur autorisé à frapper, il ne distingue plus le juste du méchant",
     "w": [
      "Parce que les rues d'Égypte étaient gardées par les soldats de Pharaon",
@@ -350,10 +350,10 @@
      "מבחין",
      "לרשע"
     ],
-    "x": "Rachi sur Exode 12:22 : dès que le destructeur a le droit de frapper, il ne distingue plus entre juste et méchant ; et la nuit est le temps des destructeurs."
+    "x": "Rachi sur Exode 12:22 : dès que le destructeur a le droit de frapper, il ne distingue plus entre juste et méchant ; et la nuit est le temps des destructeurs."
    },
    {
-    "q": "Selon Rachi, combien de tiges forment la « botte » d'hysope avec laquelle on applique le sang ?",
+    "q": "Selon Rachi, combien de tiges forment la « botte » d'hysope avec laquelle on applique le sang ?",
     "a": "Trois tiges",
     "w": [
      "Sept tiges",
@@ -365,10 +365,10 @@
      "שלושה",
      "אגדה"
     ],
-    "x": "Rachi sur Exode 12:22 : trois tiges sont appelées une botte."
+    "x": "Rachi sur Exode 12:22 : trois tiges sont appelées une botte."
    },
    {
-    "q": "Selon Rachi, que signifie « je me suis joué » (hitalalti) des Égyptiens ?",
+    "q": "Selon Rachi, que signifie « je me suis joué » (hitalalti) des Égyptiens ?",
     "a": "Que Dieu s'est moqué d'eux",
     "w": [
      "Que Dieu s'est caché d'eux",
@@ -379,24 +379,24 @@
     "proof": [
      "שחקתי"
     ],
-    "x": "Rachi sur Exode 10:2 : « hitalalti » : je me suis moqué."
+    "x": "Rachi sur Exode 10:2 : « hitalalti » : je me suis moqué."
    },
    {
-    "q": "Selon Rachi, pourquoi l'agneau pascal est-il pris quatre jours avant d'être immolé ?",
-    "a": "Pour l'examiner : il faut le contrôler quatre jours avant l'immolation",
+    "q": "Selon Rachi, pourquoi l'agneau pascal est-il pris quatre jours avant d'être immolé ?",
+    "a": "Pour l'examiner : il faut le contrôler quatre jours avant l'immolation",
     "w": [
-     "Pour le nourrir : il faut l'engraisser quatre jours",
-     "Pour le bénir : il faut le consacrer quatre jours",
-     "Pour le garder : il faut le surveiller quatre jours"
+     "Pour le nourrir : il faut l'engraisser quatre jours",
+     "Pour le bénir : il faut le consacrer quatre jours",
+     "Pour le garder : il faut le surveiller quatre jours"
     ],
     "ref": "12:6",
     "proof": [
      "בקור ממום ארבעה ימים"
     ],
-    "x": "Rachi sur Exode 12:6 : « mishmeret » est un langage d'examen : il doit être contrôlé pour ses défauts quatre jours avant l'immolation."
+    "x": "Rachi sur Exode 12:6 : « mishmeret » est un langage d'examen : il doit être contrôlé pour ses défauts quatre jours avant l'immolation."
    },
    {
-    "q": "Selon Rachi, pourquoi la pâque est-elle ainsi appelée ?",
+    "q": "Selon Rachi, pourquoi la pâque est-elle ainsi appelée ?",
     "a": "Parce que Dieu a passé par-dessus les maisons d'Israël, entre celles des Égyptiens",
     "w": [
      "Parce que Dieu a passé le fleuve, entre les mains des Égyptiens",
@@ -407,10 +407,10 @@
     "proof": [
      "הדלוג והפסיחה"
     ],
-    "x": "Rachi sur Exode 12:11 : le sacrifice est appelé pessah à cause de l'enjambée : Dieu sautait les maisons d'Israël entre celles des Égyptiens."
+    "x": "Rachi sur Exode 12:11 : le sacrifice est appelé pessah à cause de l'enjambée : Dieu sautait les maisons d'Israël entre celles des Égyptiens."
    },
    {
-    "q": "Selon Rachi, à quelle main met-on les tefillin, d'après « sur ta main » ?",
+    "q": "Selon Rachi, à quelle main met-on les tefillin, d'après « sur ta main » ?",
     "a": "À la main gauche, la plus faible",
     "w": [
      "À la main droite, la plus forte",
@@ -421,10 +421,10 @@
     "proof": [
      "יד שמאל"
     ],
-    "x": "Rachi sur Exode 13:9 : sur la main gauche ; c'est pourquoi le mot est écrit « yadkha » avec un « heh » : la main faible."
+    "x": "Rachi sur Exode 13:9 : sur la main gauche ; c'est pourquoi le mot est écrit « yadkha » avec un « heh » : la main faible."
    },
    {
-    "q": "Selon Rachi, que montre l'expression « en ce jour même » à propos de la sortie d'Égypte ?",
+    "q": "Selon Rachi, que montre l'expression « en ce jour même » à propos de la sortie d'Égypte ?",
     "a": "Que, dès la fin du délai, Dieu ne les retint pas un instant",
     "w": [
      "Que, dès la fin du délai, Pharaon les renvoya sans attendre",
@@ -435,7 +435,7 @@
     "proof": [
      "לא עכבן המקום כהרף עין"
     ],
-    "x": "Rachi sur Exode 12:41 : quand la fin arriva, Dieu ne les retint pas même le temps d'un clin d'œil : le quinze Nissan, à la mi-journée."
+    "x": "Rachi sur Exode 12:41 : quand la fin arriva, Dieu ne les retint pas même le temps d'un clin d'œil : le quinze Nissan, à la mi-journée."
    }
   ]
  }

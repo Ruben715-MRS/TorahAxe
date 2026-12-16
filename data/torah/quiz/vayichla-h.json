@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "À qui Jacob envoie-t-il des messagers pour annoncer son retour ?",
+    "q": "À qui Jacob envoie-t-il des messagers pour annoncer son retour ?",
     "a": {
      "t": "Ésaü",
      "he": "עֵשָׂו"
@@ -31,7 +31,7 @@
     "x": "Jacob envoya des messagers en avant, vers Ésaü son frère, au pays de Séir."
    },
    {
-    "q": "Combien d'hommes accompagnent Ésaü quand il vient à la rencontre de Jacob ?",
+    "q": "Combien d'hommes accompagnent Ésaü quand il vient à la rencontre de Jacob ?",
     "a": "Quatre cents",
     "w": [
      "Deux cents",
@@ -42,10 +42,10 @@
     "proof": [
      "quatre cents hommes"
     ],
-    "x": "Les messagers rapportent : « Ésaü vient à ta rencontre et quatre cents hommes l'accompagnent. »"
+    "x": "Les messagers rapportent : « Ésaü vient à ta rencontre et quatre cents hommes l'accompagnent. »"
    },
    {
-    "q": "Quel nouveau nom l'homme qui lutte avec Jacob lui donne-t-il ?",
+    "q": "Quel nouveau nom l'homme qui lutte avec Jacob lui donne-t-il ?",
     "a": {
      "t": "Israël",
      "he": "יִשְׂרָאֵל"
@@ -68,10 +68,10 @@
     "proof": [
      "Israël"
     ],
-    "x": "« Jacob ne sera plus désormais ton nom, mais bien Israël ; car tu as jouté contre des puissances célestes et humaines et tu es resté fort. »"
+    "x": "« Jacob ne sera plus désormais ton nom, mais bien Israël ; car tu as jouté contre des puissances célestes et humaines et tu es resté fort. »"
    },
    {
-    "q": "Quelle fille de Jacob est enlevée par Sichem, fils de Hamor ?",
+    "q": "Quelle fille de Jacob est enlevée par Sichem, fils de Hamor ?",
     "a": {
      "t": "Dina",
      "he": "דִּינָה"
@@ -98,7 +98,7 @@
     "x": "Dina, la fille que Léa avait enfantée, fut remarquée de Sichem, qui l'enleva."
    },
    {
-    "q": "Où Rachel est-elle ensevelie après être morte en couches ?",
+    "q": "Où Rachel est-elle ensevelie après être morte en couches ?",
     "a": {
      "t": "Éfrath",
      "he": "אֶפְרָת"
@@ -124,7 +124,7 @@
     "x": "Rachel mourut et fut ensevelie sur le chemin d'Éfrath, qui est Bethléem."
    },
    {
-    "q": "Comment Ésaü accueille-t-il Jacob, quand ils se retrouvent ?",
+    "q": "Comment Ésaü accueille-t-il Jacob, quand ils se retrouvent ?",
     "a": "Il court à sa rencontre, l'embrasse, se jette à son cou, et ils pleurent",
     "w": [
      "Il le regarde en silence, puis lui tend la main sans un mot",
@@ -139,7 +139,7 @@
     "x": "Ils pleurèrent ensemble."
    },
    {
-    "q": "Que dit le Seigneur à Jacob de faire à Béthel ?",
+    "q": "Que dit le Seigneur à Jacob de faire à Béthel ?",
     "a": "D'y séjourner et d'y élever un autel au Dieu qui lui est apparu",
     "w": [
      "D'y bâtir une maison et d'y habiter avec Esaü",
@@ -154,7 +154,7 @@
     "x": "Il lui rappelle l'apparition lors de sa fuite devant Ésaü."
    },
    {
-    "q": "Quel âge Isaac avait-il à sa mort ?",
+    "q": "Quel âge Isaac avait-il à sa mort ?",
     "a": "Cent quatre-vingts ans",
     "w": [
      "Cent vingt ans",
@@ -168,7 +168,7 @@
     "x": "Ésaü et Jacob l'ensevelissent."
    },
    {
-    "q": "Que répondent les fils de Jacob à Hamor et à Sichem qui demandent Dina ?",
+    "q": "Que répondent les fils de Jacob à Hamor et à Sichem qui demandent Dina ?",
     "a": "Qu'ils ne peuvent donner leur sœur à un homme incirconcis, ce serait un déshonneur",
     "w": [
      "Qu'ils ne peuvent la donner sans l'accord de Laban",
@@ -182,7 +182,7 @@
     "x": "Ils posent la condition de la circoncision de tous les mâles."
    },
    {
-    "q": "Que remettent à Jacob les gens de sa maison, avant de monter à Béthel ?",
+    "q": "Que remettent à Jacob les gens de sa maison, avant de monter à Béthel ?",
     "a": "Tous les dieux étrangers et les joyaux de leurs oreilles",
     "w": [
      "Tous les troupeaux et les tentes du camp",
@@ -198,7 +198,7 @@
   ],
   "2": [
    {
-    "q": "En combien de bandes Jacob partage-t-il son monde, son bétail et ses chameaux en apprenant qu'Ésaü approche ?",
+    "q": "En combien de bandes Jacob partage-t-il son monde, son bétail et ses chameaux en apprenant qu'Ésaü approche ?",
     "a": "En deux bandes",
     "w": [
      "En trois bandes",
@@ -212,7 +212,7 @@
     "x": "Si Ésaü attaque l'une des bandes, la bande restante deviendra une ressource."
    },
    {
-    "q": "Quelle partie du corps de Jacob est touchée pendant la lutte avec l'homme ?",
+    "q": "Quelle partie du corps de Jacob est touchée pendant la lutte avec l'homme ?",
     "a": "La cuisse",
     "w": [
      "L'épaule",
@@ -223,10 +223,10 @@
     "proof": [
      "cuisse"
     ],
-    "x": "Il lui pressa la cuisse, et la cuisse de Jacob se luxa ; il boitait ensuite à cause de sa cuisse."
+    "x": "Il lui pressa la cuisse, et la cuisse de Jacob se luxa ; il boitait ensuite à cause de sa cuisse."
    },
    {
-    "q": "Quel cadeau de chèvres et de boucs Jacob prépare-t-il pour Ésaü ?",
+    "q": "Quel cadeau de chèvres et de boucs Jacob prépare-t-il pour Ésaü ?",
     "a": "Deux cents chèvres et vingt boucs",
     "w": [
      "Cent chèvres et dix boucs",
@@ -241,7 +241,7 @@
     "x": "Le cadeau comprend aussi deux cents brebis et vingt béliers, puis des chamelles, des vaches et des ânes."
    },
    {
-    "q": "Que construit Jacob à Soukkoth ?",
+    "q": "Que construit Jacob à Soukkoth ?",
     "a": "Une demeure pour lui et des enclos pour son bétail",
     "w": [
      "Un autel et une stèle",
@@ -256,7 +256,7 @@
     "x": "C'est pourquoi l'on appela cet endroit Soukkoth, « les enclos »."
    },
    {
-    "q": "Pour quel prix Jacob acquiert-il le terrain où il plante sa tente, près de Sichem ?",
+    "q": "Pour quel prix Jacob acquiert-il le terrain où il plante sa tente, près de Sichem ?",
     "a": "Cent kesita",
     "w": [
      "Dix kesita",
@@ -270,7 +270,7 @@
     "x": "Il l'acquit de la main des enfants de Hamor, père de Sichem, pour cent kesita."
    },
    {
-    "q": "Combien de chamelles laitières, avec leurs petits, Jacob prépare-t-il parmi le présent pour Ésaü ?",
+    "q": "Combien de chamelles laitières, avec leurs petits, Jacob prépare-t-il parmi le présent pour Ésaü ?",
     "a": "Trente",
     "w": [
      "Vingt",
@@ -284,7 +284,7 @@
     "x": "Il y ajoute quarante vaches, dix taureaux, vingt ânesses et dix ânes."
    },
    {
-    "q": "Combien d'enfants Jacob a-t-il alors, en passant le gué de Jaboc la nuit ?",
+    "q": "Combien d'enfants Jacob a-t-il alors, en passant le gué de Jaboc la nuit ?",
     "a": "Onze enfants",
     "w": [
      "Douze enfants",
@@ -298,7 +298,7 @@
     "x": "Il passe aussi avec ses deux femmes et ses deux servantes."
    },
    {
-    "q": "Comment est appelé l'endroit où Débora, nourrice de Rébecca, est enterrée ?",
+    "q": "Comment est appelé l'endroit où Débora, nourrice de Rébecca, est enterrée ?",
     "a": "Le Chêne des Pleurs",
     "w": [
      "Le Chêne de Mamré",
@@ -312,7 +312,7 @@
     "x": "Elle est enterrée au-dessous de Béthel."
    },
    {
-    "q": "Qui, parmi les fils de Jacob, cohabite avec Bilha, concubine de son père ?",
+    "q": "Qui, parmi les fils de Jacob, cohabite avec Bilha, concubine de son père ?",
     "a": {
      "t": "Ruben",
      "he": "רְאוּבֵן"
@@ -338,7 +338,7 @@
     "x": "Israël en fut informé."
    },
    {
-    "q": "Sur quelle montagne Ésaü se fixe-t-il, selon la Torah ?",
+    "q": "Sur quelle montagne Ésaü se fixe-t-il, selon la Torah ?",
     "a": {
      "t": "Séir",
      "he": "שְׂעִיר"
@@ -366,7 +366,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, qui sont les « messagers » que Jacob envoie à Ésaü ?",
+    "q": "Selon Rachi, qui sont les « messagers » que Jacob envoie à Ésaü ?",
     "a": "De véritables anges",
     "w": [
      "Des serviteurs choisis parmi ses bergers",
@@ -377,10 +377,10 @@
     "proof": [
      "מלאכים ממש"
     ],
-    "x": "Rachi sur Genèse 32:4 : « des anges au sens propre »."
+    "x": "Rachi sur Genèse 32:4 : « des anges au sens propre »."
    },
    {
-    "q": "Selon Rachi, pourquoi Jacob est-il à la fois « effrayé » et « plein d'anxiété » avant de rencontrer Ésaü ?",
+    "q": "Selon Rachi, pourquoi Jacob est-il à la fois « effrayé » et « plein d'anxiété » avant de rencontrer Ésaü ?",
     "a": "Il craignait d'être tué, et s'angoissait à l'idée de devoir tuer d'autres hommes",
     "w": [
      "Il craignait pour ses troupeaux, et s'angoissait pour ses femmes",
@@ -392,10 +392,10 @@
      "שמא יהרג",
      "אחרים"
     ],
-    "x": "Rachi sur Genèse 32:8 : il avait peur d'être tué, et il était angoissé à l'idée de tuer lui-même d'autres hommes."
+    "x": "Rachi sur Genèse 32:8 : il avait peur d'être tué, et il était angoissé à l'idée de tuer lui-même d'autres hommes."
    },
    {
-    "q": "Selon Rachi, qui est l'homme qui lutte avec Jacob jusqu'à l'aube ?",
+    "q": "Selon Rachi, qui est l'homme qui lutte avec Jacob jusqu'à l'aube ?",
     "a": "L'ange gardien d'Ésaü",
     "w": [
      "L'ange qui avait annoncé la naissance d'Isaac",
@@ -406,10 +406,10 @@
     "proof": [
      "שרו של עשו"
     ],
-    "x": "Rachi sur Genèse 32:25 : nos Sages expliquent qu'il s'agit du « chef » céleste d'Ésaü."
+    "x": "Rachi sur Genèse 32:25 : nos Sages expliquent qu'il s'agit du « chef » céleste d'Ésaü."
    },
    {
-    "q": "Selon Rachi, pourquoi la Torah appelle-t-elle Dina « fille de Léa » plutôt que « fille de Jacob » ?",
+    "q": "Selon Rachi, pourquoi la Torah appelle-t-elle Dina « fille de Léa » plutôt que « fille de Jacob » ?",
     "a": "Parce qu'elle aimait sortir, comme sa mère Léa",
     "w": [
      "Parce que Léa l'avait élevée seule",
@@ -421,10 +421,10 @@
      "יציאתה",
      "לאה"
     ],
-    "x": "Rachi sur Genèse 34:1 : à cause de sa sortie : elle aussi aimait sortir, comme sa mère qui était « sortie » à la rencontre de Jacob."
+    "x": "Rachi sur Genèse 34:1 : à cause de sa sortie : elle aussi aimait sortir, comme sa mère qui était « sortie » à la rencontre de Jacob."
    },
    {
-    "q": "Selon Rachi, pourquoi Jacob appelle-t-il son dernier fils Benjamin, « fils de la droite » ?",
+    "q": "Selon Rachi, pourquoi Jacob appelle-t-il son dernier fils Benjamin, « fils de la droite » ?",
     "a": "Parce qu'il est le seul fils né en terre de Canaan, c'est-à-dire au sud, côté « droit »",
     "w": [
      "Parce qu'il est né à la droite de la tente de Rachel",
@@ -436,10 +436,10 @@
      "נולד",
      "בנגב"
     ],
-    "x": "Rachi sur Genèse 35:18 : Benjamin est le seul né en terre de Canaan, qui se trouve au sud (« la droite ») quand on vient d'Aram-Naharayim."
+    "x": "Rachi sur Genèse 35:18 : Benjamin est le seul né en terre de Canaan, qui se trouve au sud (« la droite ») quand on vient d'Aram-Naharayim."
    },
    {
-    "q": "Selon Rachi, que signifie « avec mon bâton seul j'ai passé ce Jourdain » ?",
+    "q": "Selon Rachi, que signifie « avec mon bâton seul j'ai passé ce Jourdain » ?",
     "a": "Que Jacob n'avait que son bâton, ou qu'il l'avait jeté dans le Jourdain et qu'il s'était fendu",
     "w": [
      "Que Jacob avait fait fortune grâce à son bâton",
@@ -450,10 +450,10 @@
     "proof": [
      "מקלי"
     ],
-    "x": "Rachi sur Genèse 32:11 : je n'avais ni argent, ni or, ni bétail, mais mon bâton seul ; une autre explication : il jeta son bâton dans le Jourdain et le fleuve se fendit."
+    "x": "Rachi sur Genèse 32:11 : je n'avais ni argent, ni or, ni bétail, mais mon bâton seul ; une autre explication : il jeta son bâton dans le Jourdain et le fleuve se fendit."
    },
    {
-    "q": "Selon Rachi, pourquoi le mot « il l'embrassa » (vayishakehou) est-il pointé de points au-dessus ?",
+    "q": "Selon Rachi, pourquoi le mot « il l'embrassa » (vayishakehou) est-il pointé de points au-dessus ?",
     "a": "Certains disent qu'il ne l'a pas embrassé de tout son cœur, d'autres que son cœur s'est ému",
     "w": [
      "Parce que le mot est répété dans le texte",
@@ -464,10 +464,10 @@
     "proof": [
      "נקוד עליו"
     ],
-    "x": "Rachi sur Genèse 33:4 : le mot est pointé ; certains y voient qu'il n'embrassa pas de tout son cœur ; rabbi Simon bar Yohaï dit : c'est une règle connue qu'Ésaü hait Jacob, mais alors sa compassion s'émut."
+    "x": "Rachi sur Genèse 33:4 : le mot est pointé ; certains y voient qu'il n'embrassa pas de tout son cœur ; rabbi Simon bar Yohaï dit : c'est une règle connue qu'Ésaü hait Jacob, mais alors sa compassion s'émut."
    },
    {
-    "q": "Selon Rachi, que veut dire « avec ruse » (bemirmah) à propos des fils de Jacob ?",
+    "q": "Selon Rachi, que veut dire « avec ruse » (bemirmah) à propos des fils de Jacob ?",
     "a": "Avec sagesse",
     "w": [
      "Avec violence",
@@ -478,10 +478,10 @@
     "proof": [
      "בחכמה"
     ],
-    "x": "Rachi sur Genèse 34:13 : avec sagesse ; l'Écriture ajoute que ce n'était pas une ruse, car il avait souillé leur sœur Dina."
+    "x": "Rachi sur Genèse 34:13 : avec sagesse ; l'Écriture ajoute que ce n'était pas une ruse, car il avait souillé leur sœur Dina."
    },
    {
-    "q": "Selon Rachi, pourquoi Dieu dit-il à Jacob « monte à Béthel » ?",
+    "q": "Selon Rachi, pourquoi Dieu dit-il à Jacob « monte à Béthel » ?",
     "a": "Parce qu'il était puni d'avoir retardé son vœu, et la faute de sa fille lui est venue",
     "w": [
      "Parce qu'il devait y retrouver Ésaü",
@@ -492,10 +492,10 @@
     "proof": [
      "לפי שאחרת בדרך נענשת"
     ],
-    "x": "Rachi sur Genèse 35:1 : parce que tu as été puni de t'être attardé en chemin : cela t'est venu par ta fille."
+    "x": "Rachi sur Genèse 35:1 : parce que tu as été puni de t'être attardé en chemin : cela t'est venu par ta fille."
    },
    {
-    "q": "Selon Rachi, pourquoi Débora est-elle mentionnée dans la maison de Jacob ?",
+    "q": "Selon Rachi, pourquoi Débora est-elle mentionnée dans la maison de Jacob ?",
     "a": "Parce que Rébecca l'avait envoyée à Padan-Aram pour dire à Jacob de revenir",
     "w": [
      "Parce que Débora était la nourrice des fils de Jacob",
@@ -506,7 +506,7 @@
     "proof": [
      "שלחה דבורה אצלו לפדן ארם"
     ],
-    "x": "Rachi sur Genèse 35:8 : Rébecca avait dit : « j'enverrai te chercher » ; elle envoya Débora à Padan-Aram, et elle mourut en chemin."
+    "x": "Rachi sur Genèse 35:8 : Rébecca avait dit : « j'enverrai te chercher » ; elle envoya Débora à Padan-Aram, et elle mourut en chemin."
    }
   ]
  }

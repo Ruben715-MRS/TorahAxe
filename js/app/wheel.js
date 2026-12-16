@@ -415,7 +415,7 @@ function wheelStopSpin() {
 function wheelSpin(deg) {
     const game = wheelGame();
     wheelStopSpin();
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion : reduce)').matches;
     if (reduce) { game.rot += deg; wheelApplyRotation(); return; }
     const from = game.rot;
     const start = performance.now();

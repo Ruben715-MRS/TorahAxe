@@ -120,18 +120,18 @@ const IKAR_MAX = 6;
 let ikarRows = [{ b: 'haadama', pct: 60, principal: false, liant: false }, { b: 'chehakol', pct: 40, principal: false, liant: false }];
 const IKAR_MSG = {
     none: 'Ajoutez au moins un ingrédient.',
-    mezonot: 'Une des cinq céréales donne du goût ou de la satiété : Mezonot, même en petite quantité. Un ingrédient ne servant qu\'à lier n\'est pas compté.',
-    hamotsi: 'Il y a du pain : Hamotsi prime sur les autres bénédictions du plat.',
-    principal: 'Un seul ingrédient est marqué principal : c\'est lui qui donne la bénédiction.',
+    mezonot: 'Une des cinq céréales donne du goût ou de la satiété : Mezonot, même en petite quantité. Un ingrédient ne servant qu\'à lier n\'est pas compté.',
+    hamotsi: 'Il y a du pain : Hamotsi prime sur les autres bénédictions du plat.',
+    principal: 'Un seul ingrédient est marqué principal : c\'est lui qui donne la bénédiction.',
     majorite: 'C\'est la bénédiction la plus présente en quantité (l\'Ikar).',
-    egalite: 'Égalité entre plusieurs bénédictions : on suit l\'ordre Maga Esh (la première de la liste l\'emporte). À demander à votre rav.'
+    egalite: 'Égalité entre plusieurs bénédictions : on suit l\'ordre Maga Esh (la première de la liste l\'emporte). À demander à votre rav.'
 };
 
 function benIkarPanel() {
     const D = BenedictionsData;
     const panel = benNode('details', 'kor-details ben-ikar');
     panel.id = 'ben-ikar';
-    panel.appendChild(benNode('summary', '', 'Mon plat : quelle bénédiction pour mon plat ?'));
+    panel.appendChild(benNode('summary', '', 'Mon plat : quelle bénédiction pour mon plat ?'));
     panel.appendChild(benNode('p', 'tool-small', 'Ajoutez les ingrédients avec leur poids ou leur pourcentage. Cochez « principal » pour l\'ingrédient qui fait le plat, et « liant » pour une farine ou une panure qui ne sert qu\'à lier.'));
     const list = benNode('div', 'ben-ikar-rows');
     panel.appendChild(list);
@@ -144,7 +144,7 @@ function benIkarPanel() {
         toolClear(result);
         if (!r.b) { result.appendChild(benNode('p', 'tool-small', IKAR_MSG.none)); return; }
         const line = benNode('div', 'kor-tags');
-        line.appendChild(benNode('span', 'tool-small', 'Bénédiction de l\'Ikar :'));
+        line.appendChild(benNode('span', 'tool-small', 'Bénédiction de l\'Ikar :'));
         line.appendChild(benBlessingTag(r.b));
         result.appendChild(line);
         result.appendChild(benNode('p', 'tool-small', IKAR_MSG[r.rule]));
@@ -223,7 +223,7 @@ function benHalakhaPanel() {
     const H = BenedictionsData.HALAKHA;
     const panel = benNode('details', 'ben-halakha');
     panel.id = 'ben-halakha';
-    panel.appendChild(benNode('summary', 'ben-halakha-title', 'Halakha : ordre des bénédictions, plats mélangés, desserts'));
+    panel.appendChild(benNode('summary', 'ben-halakha-title', 'Halakha : ordre des bénédictions, plats mélangés, desserts'));
     panel.appendChild(benNode('p', 'ben-halakha-note', H.note));
     H.sections.forEach(sec => {
         const part = benNode('section', 'ben-halakha-sec');
@@ -247,7 +247,7 @@ function benHalakhaPanel() {
             const wrap = benNode('div', 'ben-halakha-table');
             const table = benNode('table', '');
             const head = benNode('tr', '');
-            ['Type de dessert', 'Bénédiction avant ?', 'Remarque'].forEach(h => head.appendChild(benNode('th', '', h)));
+            ['Type de dessert', 'Bénédiction avant ?', 'Remarque'].forEach(h => head.appendChild(benNode('th', '', h)));
             table.appendChild(head);
             sec.table.forEach(row => {
                 const tr = benNode('tr', '');
@@ -352,7 +352,7 @@ function benRenderRows() {
         const view = BenedictionsCore.view(food, benState.rite);
         card.appendChild(benNode('strong', 'kor-situation', food.n));
         if (food.hint) card.appendChild(benNode('span', 'tool-small ben-hint', food.hint));       // la précision de contexte, sous le nom
-        if (food.alt && food.alt.length) card.appendChild(benNode('span', 'tool-small', 'Aussi : ' + food.alt.join(', ')));
+        if (food.alt && food.alt.length) card.appendChild(benNode('span', 'tool-small', 'Aussi : ' + food.alt.join(', ')));
         if (view.steps) {
             const steps = benNode('ol', 'ben-steps');
             view.steps.forEach(s => {
@@ -536,10 +536,10 @@ const BEN_OTHER = [
     { he: 'ברכות הראייה', fr: 'À la vue de…', desc: 'Merveilles de la nature, lieux, sages et rois, cimetière', ids: ['birkhot-hareiyot'], title: 'Birkhot haRéyiyot' },
     { he: 'ברכות הריח', fr: 'À l\'odorat', desc: 'Aromates, arbustes, herbes, fruits odoriférants', ids: ['birkhot-hareach'], title: 'Birkhot haRéa\'h' },
     { he: 'קשת', fr: 'Arc-en-ciel', desc: 'Celui qui se souvient de l\'alliance', ids: ['arc-en-ciel'], title: 'Arc-en-ciel' },
-    { he: 'ברקים', fr: 'Éclairs et tonnerre', desc: 'Œuvre de la Création ; Sa force remplit le monde', ids: ['eclairs-tonnerre'], title: 'Éclairs et tonnerre' },
+    { he: 'ברקים', fr: 'Éclairs et tonnerre', desc: 'Œuvre de la Création ; Sa force remplit le monde', ids: ['eclairs-tonnerre'], title: 'Éclairs et tonnerre' },
     { he: 'שהחיינו', fr: 'Chéhé\'héyanou', desc: 'Vêtement neuf, fruit de saison, nouvelle maison', ids: ['chehehyanou'], title: 'Chéhé\'héyanou' },
     { he: 'ברכת האילנות', fr: 'Birkat haIlanot', desc: 'Les arbres en fleurs, au printemps (Nissan)', ids: ['nissan-ilanot'], title: 'Birkat haIlanot' },
-    { he: 'דיין האמת', fr: 'Dayan haEmet, Hatov véhaMétiv', desc: 'Un décès ; une bonne nouvelle partagée', ids: ['dayan-haemet'], title: 'Dayan haEmet et Hatov véhaMétiv' }
+    { he: 'דיין האמת', fr: 'Dayan haEmet, Hatov véhaMétiv', desc: 'Un décès ; une bonne nouvelle partagée', ids: ['dayan-haemet'], title: 'Dayan haEmet et Hatov véhaMétiv' }
 ];
 
 function benOtherPanel() {

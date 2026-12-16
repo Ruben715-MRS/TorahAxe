@@ -170,7 +170,7 @@ let zmPlaceReturn = null;    // choix du lieu depuis l'accueil : retourner à ce
 try { zmExplain = localStorage.getItem('zmanimExplain') === '1'; } catch (e) { /* stockage indisponible : explications au toucher */ }
 
 // iPad : les vues Jour, Chabbat et Semaine se partagent en deux (zmSplitDay). On tourne l'iPad : l'écran se recompose, s'il est ouvert.
-const ZM_WIDE = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(min-width: 700px)') : null;
+const ZM_WIDE = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(min-width : 700px)') : null;
 if (ZM_WIDE) ZM_WIDE.addEventListener('change', () => {
     const screen = document.getElementById('screen-tool-zmanim');
     if (screen && !screen.classList.contains('hidden')) zmRender(true);

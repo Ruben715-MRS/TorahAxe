@@ -69,7 +69,7 @@
             tachanun: TACHANUN,
             today: 'Aujourd\'hui', tomorrow: 'Demain', inDays: 'Dans {n} jours',
             shabbat: 'Chabbat',
-            dafSiyum: function (n) { return n === 0 ? 'Dernier jour du traité : siyoum !' : 'Jours restants dans le traité : ' + n; },
+            dafSiyum: function (n) { return n === 0 ? 'Dernier jour du traité : siyoum !' : 'Jours restants dans le traité : ' + n; },
             tehilimDay: function (n) { return 'Jour ' + n + ' du mois hébraïque'; },
             omerCount: function (n) { return n + (n === 1 ? ' jour' : ' jours') + ' du Omer'; },
             dateShort: function (type) { return type === 'hazkara' ? 'Hazkara' : 'Anniversaire'; },

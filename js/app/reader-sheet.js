@@ -172,7 +172,7 @@ function readerCommSheetShow(block) {
     document.querySelectorAll('.reader-comm-current').forEach(el => el.classList.remove('reader-comm-current'));
     if (!block) return;
     block.classList.add('reader-comm-current');
-    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion : reduce)').matches;
     if (block.scrollIntoView) block.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
 }
 

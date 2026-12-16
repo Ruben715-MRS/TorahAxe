@@ -64,7 +64,7 @@ test('en Israël, la paracha et les fêtes d\'Israël', () => {
     assert.strictEqual(r.periods[0].parasha, 'Vayétsé');
 });
 
-test('sans lieu : le jour civil de l\'appareil, sans horaires', () => {
+test('sans lieu : le jour civil de l\'appareil, sans horaires', () => {
     const r = W.build({ nowMs: Date.UTC(2026, 10, 19, 20, 0), parashot: parashot, days: 2, deviceTz: 'America/New_York' });
     assert.strictEqual(r.place, null);
     assert.strictEqual(r.zmanim.length, 0);
@@ -79,7 +79,7 @@ test('trente jours par défaut, et des données de taille raisonnable', () => {
     assert.ok(JSON.stringify(r).length < 100000);
 });
 
-test('sans les noms des parachiot : pas de paracha, le reste fonctionne', () => {
+test('sans les noms des parachiot : pas de paracha, le reste fonctionne', () => {
     const r = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 19, 12, 0), days: 1 });
     assert.strictEqual(r.periods[0].parasha, null);
     assert.ok(r.periods[0].hebrew);
@@ -97,13 +97,13 @@ test('chaque horaire porte son jour civil, et chaque jour civil son étude', () 
     assert.strictEqual(d.label, 'jeudi 19 novembre');
     assert.strictEqual(d.start, Z.localToUtc('Europe/Paris', 2026, 11, 19, 0));
     assert.strictEqual(d.end, r.days[1].start);
-    assert.deepStrictEqual(d.study.daf, { text: 'Arakhin 2', he: 'ערכין ב׳', sub: 'Jours restants dans le traité : 32' });
+    assert.deepStrictEqual(d.study.daf, { text: 'Arakhin 2', he: 'ערכין ב׳', sub: 'Jours restants dans le traité : 32' });
     assert.deepStrictEqual(d.study.tehilim, { text: '49–54', sub: 'Jour 9 du mois hébraïque' });
     assert.deepStrictEqual(d.study.mishna, { text: 'Michna', sub: 's' });
     assert.ok(r.days.some(x => !x.study.mitsva) && r.days.some(x => x.study.mitsva));
 });
 
-test('Chabbat : de l\'allumage à la havdala, avec paracha et haftara', () => {
+test('Chabbat : de l\'allumage à la havdala, avec paracha et haftara', () => {
     const r = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 19, 10, 0), parashot: parashot, days: 10, haftaraOf: () => 'Osée 12:13' });
     const s = r.holy[0];
     assert.strictEqual(s.name, 'Chabbat Vayétsé');
@@ -117,7 +117,7 @@ test('Chabbat : de l\'allumage à la havdala, avec paracha et haftara', () => {
     assert.strictEqual(r.holy.length, 2);
 });
 
-test('une fête qui touche Chabbat forme une seule période ; Kippour seul', () => {
+test('une fête qui touche Chabbat forme une seule période ; Kippour seul', () => {
     const r = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 8, 10, 10, 0), parashot: parashot, days: 12, text: { feast: id => id.toUpperCase() } });
     const rh = r.holy[0];
     assert.strictEqual(rh.name, 'ROSH · Chabbat');
@@ -129,7 +129,7 @@ test('une fête qui touche Chabbat forme une seule période ; Kippour seul', () 
     assert.strictEqual(kip.startDay, 'dimanche 20 septembre');
 });
 
-test('pendant Chabbat, la période en cours reste ; sans lieu, aucune', () => {
+test('pendant Chabbat, la période en cours reste ; sans lieu, aucune', () => {
     const during = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 21, 10, 0), parashot: parashot, days: 3 });
     assert.strictEqual(during.holy[0].name, 'Chabbat Vayétsé');
     assert.ok(during.holy[0].start < Date.UTC(2026, 10, 21, 10, 0));
@@ -138,7 +138,7 @@ test('pendant Chabbat, la période en cours reste ; sans lieu, aucune', () => {
 
 const HIL = require('../data/hilloulot/hilloulot.json').entries;
 
-test('Omer : le jour du compte dans chaque période, et quand il commence', () => {
+test('Omer : le jour du compte dans chaque période, et quand il commence', () => {
     const during = W.build({ place: MARSEILLE, nowMs: Date.UTC(2027, 3, 25, 10, 0), parashot: parashot, days: 2 });
     assert.strictEqual(during.periods[0].omer, 3);
     assert.strictEqual(during.periods[0].omerText, '3 jours du Omer');
@@ -148,7 +148,7 @@ test('Omer : le jour du compte dans chaque période, et quand il commence', () =
     assert.deepStrictEqual(before.omerStart, { day: '2027-04-22', label: 'jeudi 22 avril' });   // 15 Nissan 5787 au soir
 });
 
-test('À venir : fêtes et jeûnes, Birkat haLévana', () => {
+test('À venir : fêtes et jeûnes, Birkat haLévana', () => {
     const r = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 20, 10, 0), parashot: parashot, days: 2, text: { feast: id => id } });
     assert.deepStrictEqual(r.feasts.slice(0, 2).map(f => [f.name, f.kind, f.day]), [['hanouka', 'minor', '2026-12-05'], ['tevet10', 'fast', '2026-12-20']]);
     assert.strictEqual(r.levana.firstDay, '2026-11-16');
@@ -157,7 +157,7 @@ test('À venir : fêtes et jeûnes, Birkat haLévana', () => {
     assert.strictEqual(W.build({ nowMs: Date.UTC(2026, 10, 20, 10, 0), days: 2 }).levana, null);   // sans lieu
 });
 
-test('Hilloulot : celles du jour et les prochaines', () => {
+test('Hilloulot : celles du jour et les prochaines', () => {
     const r = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 20, 10, 0), parashot: parashot, days: 12, hilloulot: HIL });
     const p19 = r.periods.find(p => p.hebrewShort === '19 Kislev');
     assert.ok(p19.hilloulot.some(h => /Maguid/.test(h.fr)));
@@ -166,14 +166,14 @@ test('Hilloulot : celles du jour et les prochaines', () => {
     assert.strictEqual(W.build({ nowMs: 0, days: 1 }).hilloulotNext.length, 0);
 });
 
-test('Dates personnelles : les prochaines, avec leur date hébraïque', () => {
+test('Dates personnelles : les prochaines, avec leur date hébraïque', () => {
     const r = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 20, 10, 0), parashot: parashot, days: 2, rite: 'sefarade',
         dates: [{ id: 'a', name: 'Papa', type: 'hazkara', hebrew: { year: 5770, month: 'Tevet', day: 3 } }] });
     assert.deepStrictEqual(r.dates, [{ name: 'Papa', type: 'hazkara', kind: 'Hazkara', years: '17 ans depuis le décès', hebrew: '3 Tévet', day: '2026-12-13', label: 'dimanche 13 décembre' }]);
     assert.deepStrictEqual(W.build({ nowMs: Date.UTC(2026, 10, 20), days: 1 }).dates, []);
 });
 
-test('widgets : « Fin du jeûne » seulement les jours de jeûne (17 Tamouz 5786 = jeudi 2 juillet 2026)', () => {
+test('widgets : « Fin du jeûne » seulement les jours de jeûne (17 Tamouz 5786 = jeudi 2 juillet 2026)', () => {
     const W = require('../js/widgetDataCore.js');
     const Z = require('../js/zmanimCore.js');
     const place = Z.normalizePlace({ name: 'Marseille', lat: 43.2965, lon: 5.3698, elevation: 0, tz: 'Europe/Paris' });
@@ -184,7 +184,7 @@ test('widgets : « Fin du jeûne » seulement les jours de jeûne (17 Tamouz 578
     assert.ok(fast[0].at > r.zmanim.find(z => z.key === 'shkia' && z.day === '2026-07-02').at);
 });
 
-test('Fin de la téfila : Chaharit, Minha et Arvit à Marseille, le 19 novembre 2026', () => {
+test('Fin de la téfila : Chaharit, Minha et Arvit à Marseille, le 19 novembre 2026', () => {
     const r = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 19, 9, 0), days: 2 });
     const [chaharit, minha, arvit] = r.tefilot;
     assert.deepStrictEqual([chaharit.key, minha.key, arvit.key], ['shacharit', 'mincha', 'arvit']);
@@ -212,7 +212,7 @@ test('Fin de la téfila : Chaharit, Minha et Arvit à Marseille, le 19 novembre 
     }
 });
 
-test('Fin de la téfila : l\'Arvit d\'hier soir dure encore le matin, une fenêtre finie disparaît, sans lieu rien', () => {
+test('Fin de la téfila : l\'Arvit d\'hier soir dure encore le matin, une fenêtre finie disparaît, sans lieu rien', () => {
     const night = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 19, 4, 0), days: 2 });   // 05:00 à Marseille
     assert.strictEqual(night.tefilot[0].key, 'arvit');
     assert.ok(night.tefilot[0].start < Date.UTC(2026, 10, 19, 4, 0) && night.tefilot[0].late.end > Date.UTC(2026, 10, 19, 4, 0));
@@ -221,19 +221,19 @@ test('Fin de la téfila : l\'Arvit d\'hier soir dure encore le matin, une fenêt
     assert.deepStrictEqual(W.build({ nowMs: Date.UTC(2026, 10, 19, 13, 0), days: 2 }).tefilot, []);
 });
 
-test('Fin de la téfila : la sortie des étoiles choisie dans les réglages est suivie', () => {
+test('Fin de la téfila : la sortie des étoiles choisie dans les réglages est suivie', () => {
     const base = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 19, 13, 0), days: 1 }).tefilot.find(t => t.key === 'arvit');
     const late = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 19, 13, 0), days: 1, opts: { tzeit: 'deg85' } }).tefilot.find(t => t.key === 'arvit');
     assert.ok(late.start > base.start);
 });
 
-test('l\'apparence des widgets : auto par défaut, light et dark sinon', () => {
+test('l\'apparence des widgets : auto par défaut, light et dark sinon', () => {
     assert.strictEqual(W.appearanceOf('light'), 'light');
     assert.strictEqual(W.appearanceOf('dark'), 'dark');
     for (const v of ['auto', '', null, undefined, 'sombre', 3]) assert.strictEqual(W.appearanceOf(v), 'auto');
 });
 
-test('citation du jour : chaque jour civil porte celle que l\'appelant choisit, sans l\'auteur répété dans la source', () => {
+test('citation du jour : chaque jour civil porte celle que l\'appelant choisit, sans l\'auteur répété dans la source', () => {
     const cits = [
         { id: 'a-1', fr: 'Une parole', auteur: 'Rabbi X', fidelite: 'texte', sources: [{ type: 'ouvrage', ref: 'Rabbi X, Un livre' }] },
         { id: 'b-2', fr: 'Une autre', auteur: 'Hillel', fidelite: 'resume', sources: [{ type: 'michna', ref: 'Pirkei Avot 1:14' }] }
@@ -250,7 +250,7 @@ test('citation du jour : chaque jour civil porte celle que l\'appelant choisit, 
     assert.ok(seen.every(([fixed, day]) => Number.isInteger(fixed) && day >= 1 && day <= 30));
 });
 
-test('citation du jour : sans choix de l\'appelant, ou sans citation, le jour n\'a pas de citation', () => {
+test('citation du jour : sans choix de l\'appelant, ou sans citation, le jour n\'a pas de citation', () => {
     const none = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 19, 4, 0), parashot: parashot, days: 1 });
     assert.strictEqual(none.days[0].quote, null);
     assert.strictEqual(W.quoteItem(null), null);
@@ -259,7 +259,7 @@ test('citation du jour : sans choix de l\'appelant, ou sans citation, le jour n\
     assert.strictEqual(empty.days[0].quote, null);
 });
 
-test('studyOf : les études quotidiennes de cyclesOf (Rambam, Tanya, Houmach, \'Hafets \'Haïm) s\'ajoutent, le reste est ignoré', () => {
+test('studyOf : les études quotidiennes de cyclesOf (Rambam, Tanya, Houmach, \'Hafets \'Haïm) s\'ajoutent, le reste est ignoré', () => {
     const W = require('../js/widgetDataCore.js');
     const text = { dafSiyum: () => '', tehilimDay: () => '' };
     const out = W.studyOf(740000, { cyclesOf: () => ({ rambam: { text: 'a', sub: 'b' }, tanya: { text: 'c', sub: 'd' }, houmach: null, inconnu: { text: 'x', sub: 'y' } }) }, text);

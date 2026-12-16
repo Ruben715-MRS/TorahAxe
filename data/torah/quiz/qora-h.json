@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Qui forme un parti avec Dathan et Abirâm contre Moïse et Aaron ?",
+    "q": "Qui forme un parti avec Dathan et Abirâm contre Moïse et Aaron ?",
     "a": {
      "t": "Coré",
      "he": "קֹרַח"
@@ -30,7 +30,7 @@
     "x": "Il est fils de Yiçhar, fils de Kehath, fils de Lévi."
    },
    {
-    "q": "Combien de princes de la communauté s'avancent avec les révoltés devant Moïse ?",
+    "q": "Combien de princes de la communauté s'avancent avec les révoltés devant Moïse ?",
     "a": "Deux cent cinquante",
     "w": [
      "Soixante-dix",
@@ -44,7 +44,7 @@
     "x": "Ce sont des personnages notables, membres des réunions."
    },
    {
-    "q": "Que fait la terre pour Coré, ses gens et tout ce qui est à eux ?",
+    "q": "Que fait la terre pour Coré, ses gens et tout ce qui est à eux ?",
     "a": "Elle ouvre son sein et les dévore",
     "w": [
      "Elle tremble et les rejette hors du camp",
@@ -58,7 +58,7 @@
     "x": "Un feu consume aussi les deux cent cinquante hommes qui avaient offert l'encens."
    },
    {
-    "q": "Quel fruit mûrit sur la verge d'Aaron déposée dans la tente du statut ?",
+    "q": "Quel fruit mûrit sur la verge d'Aaron déposée dans la tente du statut ?",
     "a": "Des amandes",
     "w": [
      "Des grenades",
@@ -72,7 +72,7 @@
     "x": "La verge avait germé des boutons, éclos des fleurs, mûri des amandes."
    },
    {
-    "q": "Que fait-on des encensoirs des hommes coupables de leur propre mort ?",
+    "q": "Que fait-on des encensoirs des hommes coupables de leur propre mort ?",
     "a": "On les transforme en plaques minces pour revêtir l'autel",
     "w": [
      "On les enterre hors du camp, avec les corps",
@@ -87,7 +87,7 @@
     "x": "Ils sont devenus saints parce qu'ils ont été présentés devant le Seigneur."
    },
    {
-    "q": "Que devient le groupe des deux cent cinquante hommes qui avaient offert l'encens ?",
+    "q": "Que devient le groupe des deux cent cinquante hommes qui avaient offert l'encens ?",
     "a": "Un feu s'élance de devant le Seigneur et les consume",
     "w": [
      "Un vent se lève de devant le Seigneur et les disperse",
@@ -101,12 +101,12 @@
     "x": "Les deux cent cinquante avaient apporté l'encens."
    },
    {
-    "q": "Que dit toute la communauté, le lendemain, en murmurant contre Moïse et Aaron ?",
-    "a": "« C'est vous qui avez tué le peuple de l'Éternel ! »",
+    "q": "Que dit toute la communauté, le lendemain, en murmurant contre Moïse et Aaron ?",
+    "a": "« C'est vous qui avez tué le peuple de l'Éternel ! »",
     "w": [
-     "« C'est vous qui avez trompé le peuple de l'Éternel ! »",
-     "« C'est vous qui avez vendu le peuple de l'Éternel ! »",
-     "« C'est vous qui avez chassé le peuple de l'Éternel ! »"
+     "« C'est vous qui avez trompé le peuple de l'Éternel ! »",
+     "« C'est vous qui avez vendu le peuple de l'Éternel ! »",
+     "« C'est vous qui avez chassé le peuple de l'Éternel ! »"
     ],
     "ref": "17:6",
     "proof": [
@@ -115,7 +115,7 @@
     "x": "Ils murmurent contre eux le lendemain."
    },
    {
-    "q": "Qu'arrive-t-il à la verge de l'homme que l'Éternel aura élu ?",
+    "q": "Qu'arrive-t-il à la verge de l'homme que l'Éternel aura élu ?",
     "a": "Elle fleurit",
     "w": [
      "Elle verdit",
@@ -129,7 +129,7 @@
     "x": "Ainsi Dieu mettra fin aux murmures."
    },
    {
-    "q": "Que reçoit le prêtre, parmi les prémices offertes au Seigneur ?",
+    "q": "Que reçoit le prêtre, parmi les prémices offertes au Seigneur ?",
     "a": "Le meilleur de l'huile, du vin et du blé",
     "w": [
      "Le premier du bétail, des brebis et des chèvres",
@@ -143,7 +143,7 @@
     "x": "Dieu les lui donne."
    },
    {
-    "q": "Qu'est-il interdit aux enfants d'Israël de faire, désormais, selon l'Éternel ?",
+    "q": "Qu'est-il interdit aux enfants d'Israël de faire, désormais, selon l'Éternel ?",
     "a": "S'approcher de la tente d'assignation",
     "w": [
      "Se compter dans le désert",
@@ -159,7 +159,7 @@
   ],
   "2": [
    {
-    "q": "Combien de verges Moïse doit-il recevoir des chefs de familles paternelles ?",
+    "q": "Combien de verges Moïse doit-il recevoir des chefs de familles paternelles ?",
     "a": "Douze verges, une par famille paternelle",
     "w": [
      "Quatorze verges, une par tribu et deux pour Lévi",
@@ -170,10 +170,10 @@
     "proof": [
      "douze verges"
     ],
-    "x": "Le nom de chacun est écrit sur sa verge ; celui d'Aaron, sur la verge de Lévi."
+    "x": "Le nom de chacun est écrit sur sa verge ; celui d'Aaron, sur la verge de Lévi."
    },
    {
-    "q": "Que dit Moïse n'avoir jamais pris à un seul des révoltés ?",
+    "q": "Que dit Moïse n'avoir jamais pris à un seul des révoltés ?",
     "a": "Son âne",
     "w": [
      "Son bœuf",
@@ -187,7 +187,7 @@
     "x": "Moïse est fort contristé et demande à Dieu de n'accueillir point leur hommage."
    },
    {
-    "q": "Que donne Dieu aux enfants de Lévi comme héritage, en échange de leur service ?",
+    "q": "Que donne Dieu aux enfants de Lévi comme héritage, en échange de leur service ?",
     "a": "Toute dîme en Israël",
     "w": [
      "Des villes fortifiées en Canaan",
@@ -201,8 +201,8 @@
     "x": "Ils n'auront point de patrimoine entre les enfants d'Israël."
    },
    {
-    "q": "Que dit la Torah du premier-né de la vache, de la brebis ou de la chèvre ?",
-    "a": "Il ne se libère pas : il est saint, et son sang est répandu sur l'autel",
+    "q": "Que dit la Torah du premier-né de la vache, de la brebis ou de la chèvre ?",
+    "a": "Il ne se libère pas : il est saint, et son sang est répandu sur l'autel",
     "w": [
      "Il se libère pour cinq sicles d'argent",
      "Il est donné aux Lévites en échange d'un agneau",
@@ -216,7 +216,7 @@
     "x": "On brûle ensuite leur graisse comme combustion en odeur agréable à l'Éternel."
    },
    {
-    "q": "Où replace-t-on la verge d'Aaron, comme signe durable à l'encontre des rebelles ?",
+    "q": "Où replace-t-on la verge d'Aaron, comme signe durable à l'encontre des rebelles ?",
     "a": "Devant le statut",
     "w": [
      "Sur l'autel de cuivre",
@@ -230,7 +230,7 @@
     "x": "Ce signe fait cesser leurs murmures."
    },
    {
-    "q": "Combien d'encensoirs Moïse demande-t-il aux révoltés d'apporter devant le Seigneur ?",
+    "q": "Combien d'encensoirs Moïse demande-t-il aux révoltés d'apporter devant le Seigneur ?",
     "a": "Deux cent cinquante, un par homme",
     "w": [
      "Cent vingt, un pour deux hommes",
@@ -244,7 +244,7 @@
     "x": "Moïse et Aaron apportent aussi chacun le leur."
    },
    {
-    "q": "Que reproche Moïse aux fils de Lévi, déjà approchés de l'Éternel ?",
+    "q": "Que reproche Moïse aux fils de Lévi, déjà approchés de l'Éternel ?",
     "a": "De réclamer encore le sacerdoce",
     "w": [
      "De refuser encore le service",
@@ -258,7 +258,7 @@
     "x": "Il leur dit que Dieu les a approchés de lui."
    },
    {
-    "q": "Quand cesse la mortalité, selon le texte, qui frappait le peuple ?",
+    "q": "Quand cesse la mortalité, selon le texte, qui frappait le peuple ?",
     "a": "Quand Aaron retourne vers Moïse à l'entrée de la tente",
     "w": [
      "Quand Moïse revient vers Aaron au pied de la montagne",
@@ -272,7 +272,7 @@
     "x": "Aaron retourne auprès de Moïse."
    },
    {
-    "q": "Qui doit retirer les encensoirs du milieu de l'embrasement et en disperser le feu au loin ?",
+    "q": "Qui doit retirer les encensoirs du milieu de l'embrasement et en disperser le feu au loin ?",
     "a": "Éléazar, fils d'Aaron le pontife",
     "w": [
      "Ithamar, fils d'Aaron le pontife",
@@ -286,7 +286,7 @@
     "x": "Car les encensoirs sont devenus saints."
    },
    {
-    "q": "À quoi l'impôt des Lévites est-il comparé, selon l'Éternel ?",
+    "q": "À quoi l'impôt des Lévites est-il comparé, selon l'Éternel ?",
     "a": "Au blé prélevé de la grange et à la liqueur prélevée du pressoir",
     "w": [
      "Au pain cuit du four et au vin versé du cellier",
@@ -302,7 +302,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, que signifie « Coré prit » (vayiqah) ?",
+    "q": "Selon Rachi, que signifie « Coré prit » (vayiqah) ?",
     "a": "Il se prit lui-même à part, pour se séparer de la communauté",
     "w": [
      "Il prit les encensoirs d'Aaron",
@@ -313,11 +313,11 @@
     "proof": [
      "לקח את עצמו"
     ],
-    "x": "Rachi sur Nombres 16:1 : il se prit lui-même d'un côté, pour se séparer du reste de la communauté et provoquer une querelle sur le sacerdoce."
+    "x": "Rachi sur Nombres 16:1 : il se prit lui-même d'un côté, pour se séparer du reste de la communauté et provoquer une querelle sur le sacerdoce."
    },
    {
-    "q": "Selon Rachi, pourquoi Dathan et Abirâm se sont-ils associés à Coré ?",
-    "a": "Parce que la tribu de Ruben campait au sud, voisine de Kehath : malheur au méchant et à son voisin",
+    "q": "Selon Rachi, pourquoi Dathan et Abirâm se sont-ils associés à Coré ?",
+    "a": "Parce que la tribu de Ruben campait au sud, voisine de Kehath : malheur au méchant et à son voisin",
     "w": [
      "Parce qu'ils étaient frères de Coré",
      "Parce qu'ils avaient été chassés de leur tribu",
@@ -327,10 +327,10 @@
     "proof": [
      "אוי לרשע אוי לשכנו"
     ],
-    "x": "Rachi sur Nombres 16:1 : la tribu de Ruben campait au sud, près de Kehath, et ils se sont associés à la querelle de Coré : malheur au méchant, malheur à son voisin."
+    "x": "Rachi sur Nombres 16:1 : la tribu de Ruben campait au sud, près de Kehath, et ils se sont associés à la querelle de Coré : malheur au méchant, malheur à son voisin."
    },
    {
-    "q": "Selon Rachi, pourquoi la Torah ne dit-elle pas « fils de Jacob » dans la généalogie de Coré ?",
+    "q": "Selon Rachi, pourquoi la Torah ne dit-elle pas « fils de Jacob » dans la généalogie de Coré ?",
     "a": "Parce que Jacob a demandé que son nom ne soit pas mentionné dans leur querelle",
     "w": [
      "Parce que Coré n'était pas de la descendance de Jacob",
@@ -341,10 +341,10 @@
     "proof": [
      "שבקש רחמים"
     ],
-    "x": "Rachi sur Nombres 16:1 : Jacob a demandé grâce pour que son nom ne soit pas associé à leur querelle : « que mon honneur ne s'unisse pas à leur assemblée »."
+    "x": "Rachi sur Nombres 16:1 : Jacob a demandé grâce pour que son nom ne soit pas associé à leur querelle : « que mon honneur ne s'unisse pas à leur assemblée »."
    },
    {
-    "q": "Selon Rachi, comment Moïse explique-t-il n'avoir pas pris un seul âne, même lorsqu'il alla de Madian en Égypte ?",
+    "q": "Selon Rachi, comment Moïse explique-t-il n'avoir pas pris un seul âne, même lorsqu'il alla de Madian en Égypte ?",
     "a": "Il fit monter sa femme et ses fils sur son âne, sans prendre celui d'un autre",
     "w": [
      "Il traversa le désert à pied avec ses fils",
@@ -355,10 +355,10 @@
     "proof": [
      "ממדין למצרים"
     ],
-    "x": "Rachi sur Nombres 16:15 : même quand il alla de Madian en Égypte et fit monter sa femme et ses fils sur l'âne, Moïse n'en prit pas un autre que le sien."
+    "x": "Rachi sur Nombres 16:15 : même quand il alla de Madian en Égypte et fit monter sa femme et ses fils sur l'âne, Moïse n'en prit pas un autre que le sien."
    },
    {
-    "q": "Selon Rachi, que signifie « alliance de sel » pour les prêtres ?",
+    "q": "Selon Rachi, que signifie « alliance de sel » pour les prêtres ?",
     "a": "Une alliance éternelle, comme le sel qui ne se corrompt jamais",
     "w": [
      "Une alliance de pauvreté, comme le sel de la mer",
@@ -369,10 +369,10 @@
     "proof": [
      "שאינו מסריח לעולם"
     ],
-    "x": "Rachi sur Nombres 18:19 : comme l'alliance conclue avec le sel, qui ne se gâte jamais."
+    "x": "Rachi sur Nombres 18:19 : comme l'alliance conclue avec le sel, qui ne se gâte jamais."
    },
    {
-    "q": "Selon Rachi, que veut dire Moïse en disant « c'en est assez pour vous, fils de Lévi » ?",
+    "q": "Selon Rachi, que veut dire Moïse en disant « c'en est assez pour vous, fils de Lévi » ?",
     "a": "Que c'est une grande chose que vous avez prise en vous opposant à Dieu",
     "w": [
      "Que c'est une petite chose que vous avez reçue en vous soumettant à Dieu",
@@ -383,24 +383,24 @@
     "proof": [
      "דבר גדול נטלתם"
     ],
-    "x": "Rachi sur Nombres 16:7 : une grande chose vous avez prise sur vous, de vous opposer à Dieu."
+    "x": "Rachi sur Nombres 16:7 : une grande chose vous avez prise sur vous, de vous opposer à Dieu."
    },
    {
-    "q": "Selon Rachi, comment Coré a-t-il persuadé les tribus pendant la nuit ?",
-    "a": "Par des paroles de moquerie : « croyez-vous que je ne m'oppose que pour moi ? »",
+    "q": "Selon Rachi, comment Coré a-t-il persuadé les tribus pendant la nuit ?",
+    "a": "Par des paroles de moquerie : « croyez-vous que je ne m'oppose que pour moi ? »",
     "w": [
-     "Par des paroles de prière : « croyez-vous que je ne prie que pour moi ? »",
-     "Par des paroles de menace : « croyez-vous que je ne parle que pour moi ? »",
-     "Par des paroles de louange : « croyez-vous que je ne loue que pour moi ? »"
+     "Par des paroles de prière : « croyez-vous que je ne prie que pour moi ? »",
+     "Par des paroles de menace : « croyez-vous que je ne parle que pour moi ? »",
+     "Par des paroles de louange : « croyez-vous que je ne loue que pour moi ? »"
     ],
     "ref": "16:19",
     "proof": [
      "בדברי לצנות"
     ],
-    "x": "Rachi sur Nombres 16:19 : par des paroles de moquerie : toute la nuit, il alla vers les tribus pour les persuader."
+    "x": "Rachi sur Nombres 16:19 : par des paroles de moquerie : toute la nuit, il alla vers les tribus pour les persuader."
    },
    {
-    "q": "Selon Rachi, que signifie « qu'il ne soit pas comme Coré » ?",
+    "q": "Selon Rachi, que signifie « qu'il ne soit pas comme Coré » ?",
     "a": "Pour que personne ne se comporte comme Coré dans la querelle",
     "w": [
      "Pour que personne ne naisse comme Coré dans la tribu",
@@ -411,10 +411,10 @@
     "proof": [
      "כדי שלא יהיה כקרח"
     ],
-    "x": "Rachi sur Nombres 17:5 : afin qu'il ne soit pas comme Coré."
+    "x": "Rachi sur Nombres 17:5 : afin qu'il ne soit pas comme Coré."
    },
    {
-    "q": "Selon Rachi, que signifie « tsits » dans la verge d'Aaron ?",
+    "q": "Selon Rachi, que signifie « tsits » dans la verge d'Aaron ?",
     "a": "Le fruit qui se forme quand la fleur tombe",
     "w": [
      "La fleur qui s'ouvre quand le bouton éclôt",
@@ -425,10 +425,10 @@
     "proof": [
      "חנטת הפרי"
     ],
-    "x": "Rachi sur Nombres 17:23 : « tsits » : la formation du fruit quand la fleur tombe."
+    "x": "Rachi sur Nombres 17:23 : « tsits » : la formation du fruit quand la fleur tombe."
    },
    {
-    "q": "Selon Rachi, que signifie « je te l'ai donné pour l'onction » (lemashkha) ?",
+    "q": "Selon Rachi, que signifie « je te l'ai donné pour l'onction » (lemashkha) ?",
     "a": "Pour la grandeur",
     "w": [
      "Pour la joie",
@@ -439,7 +439,7 @@
     "proof": [
      "לגדלה"
     ],
-    "x": "Rachi sur Nombres 18:8 : « lemashkha » : pour la grandeur."
+    "x": "Rachi sur Nombres 18:8 : « lemashkha » : pour la grandeur."
    }
   ]
  }

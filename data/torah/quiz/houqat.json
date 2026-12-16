@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Quel animal les enfants d'Israël doivent-ils choisir pour la loi de la purification ?",
+    "q": "Quel animal les enfants d'Israël doivent-ils choisir pour la loi de la purification ?",
     "a": "Une vache rousse, intacte, qui n'a pas porté le joug",
     "w": [
      "Un taureau blanc, sans défaut, qui n'a jamais été attelé",
@@ -18,7 +18,7 @@
     "x": "Elle doit être sans aucun défaut."
    },
    {
-    "q": "Que jette le pontife dans le feu où se consume la vache ?",
+    "q": "Que jette le pontife dans le feu où se consume la vache ?",
     "a": "Du bois de cèdre, de l'hysope et de l'écarlate",
     "w": [
      "Du sel, de la farine fine et de l'huile d'olive pure",
@@ -32,7 +32,7 @@
     "x": "On brûle la vache sous les yeux du pontife, avec sa peau, sa chair, son sang et sa fiente."
    },
    {
-    "q": "Qui meurt à Kadêch, où le peuple s'est arrêté, et y est ensevelie ?",
+    "q": "Qui meurt à Kadêch, où le peuple s'est arrêté, et y est ensevelie ?",
     "a": {
      "t": "Miryam",
      "he": "מִרְיָם"
@@ -58,7 +58,7 @@
     "x": "Le peuple s'arrête à Kadêch, dans le désert de Cîn, au premier mois."
    },
    {
-    "q": "Combien de fois Moïse frappe-t-il le rocher de sa verge ?",
+    "q": "Combien de fois Moïse frappe-t-il le rocher de sa verge ?",
     "a": "Deux fois",
     "w": [
      "Une fois",
@@ -72,7 +72,7 @@
     "x": "Il en sort de l'eau en abondance, et la communauté et ses bêtes en boivent."
    },
    {
-    "q": "Que fait Moïse pour guérir les Israélites mordus par les serpents brûlants ?",
+    "q": "Que fait Moïse pour guérir les Israélites mordus par les serpents brûlants ?",
     "a": "Il fait un serpent d'airain et le fixe sur une perche",
     "w": [
      "Il ordonne de faire un sacrifice d'expiation devant l'autel",
@@ -87,7 +87,7 @@
     "x": "Quiconque lève les yeux vers lui est sauvé."
    },
    {
-    "q": "Où un homme pur dépose-t-il les cendres de la vache ?",
+    "q": "Où un homme pur dépose-t-il les cendres de la vache ?",
     "a": "Hors du camp, en lieu pur",
     "w": [
      "Dans le camp, près de l'autel",
@@ -101,7 +101,7 @@
     "x": "Elles restent en dépôt pour la communauté."
    },
    {
-    "q": "Combien de jours est impur celui qui touche le cadavre d'un être humain ?",
+    "q": "Combien de jours est impur celui qui touche le cadavre d'un être humain ?",
     "a": "Sept jours",
     "w": [
      "Trois jours",
@@ -115,7 +115,7 @@
     "x": "Il se purifie avec les cendres."
    },
    {
-    "q": "Avec quoi mêle-t-on les cendres du purificatoire, pour purifier l'impur ?",
+    "q": "Avec quoi mêle-t-on les cendres du purificatoire, pour purifier l'impur ?",
     "a": "Avec de l'eau vive dans un vase",
     "w": [
      "Avec de l'huile pure dans une urne",
@@ -129,7 +129,7 @@
     "x": "On prend des cendres provenant de la combustion du purificatoire."
    },
    {
-    "q": "Que manque-t-il à la communauté au début du chapitre 20, qui l'ameute contre Moïse et Aaron ?",
+    "q": "Que manque-t-il à la communauté au début du chapitre 20, qui l'ameute contre Moïse et Aaron ?",
     "a": "L'eau",
     "w": [
      "Le pain",
@@ -143,7 +143,7 @@
     "x": "Elle s'ameute contre eux."
    },
    {
-    "q": "Combien de jours la maison d'Israël pleure-t-elle Aaron ?",
+    "q": "Combien de jours la maison d'Israël pleure-t-elle Aaron ?",
     "a": "Trente jours",
     "w": [
      "Sept jours",
@@ -159,7 +159,7 @@
   ],
   "2": [
    {
-    "q": "Pourquoi Dieu interdit-il à Moïse et à Aaron de conduire le peuple dans le pays ?",
+    "q": "Pourquoi Dieu interdit-il à Moïse et à Aaron de conduire le peuple dans le pays ?",
     "a": "Parce qu'ils n'ont pas assez cru en lui pour le sanctifier aux yeux d'Israël",
     "w": [
      "Parce qu'ils ont frappé un Égyptien dans le désert",
@@ -173,7 +173,7 @@
     "x": "Ainsi ils ne conduisent pas ce peuple dans le pays que Dieu leur a donné."
    },
    {
-    "q": "Qui Moïse fait-il revêtir du costume d'Aaron, avant la mort de ce dernier ?",
+    "q": "Qui Moïse fait-il revêtir du costume d'Aaron, avant la mort de ce dernier ?",
     "a": {
      "t": "Éléazar",
      "he": "אֶלְעָזָר"
@@ -199,7 +199,7 @@
     "x": "Aaron meurt là, au sommet de la montagne."
    },
    {
-    "q": "Que répond le roi d'Édom à la demande de passage pacifique des Israélites ?",
+    "q": "Que répond le roi d'Édom à la demande de passage pacifique des Israélites ?",
     "a": "« Tu ne traverseras point mon pays, car je me porterais en armes à ta rencontre »",
     "w": [
      "« Tu traverseras mon pays, mais sans boire de mon eau ni toucher aux vignes »",
@@ -213,7 +213,7 @@
     "x": "Moïse lui avait envoyé des députés, de Kadêch."
    },
    {
-    "q": "Où Og, roi du Basan, s'avance-t-il à la rencontre des Israélites pour leur livrer bataille ?",
+    "q": "Où Og, roi du Basan, s'avance-t-il à la rencontre des Israélites pour leur livrer bataille ?",
     "a": {
      "t": "Edréi",
      "he": "אֶדְרֶעִי"
@@ -236,10 +236,10 @@
     "proof": [
      "Edréi"
     ],
-    "x": "Dieu dit à Moïse : « Ne le crains point, je le livre en tes mains. »"
+    "x": "Dieu dit à Moïse : « Ne le crains point, je le livre en tes mains. »"
    },
    {
-    "q": "Entre quelles deux rivières Israël conquiert-il le pays de Sihôn, roi des Amorréens ?",
+    "q": "Entre quelles deux rivières Israël conquiert-il le pays de Sihôn, roi des Amorréens ?",
     "a": "Entre l'Arnon et le Jaboc",
     "w": [
      "Entre l'Arnon et le Jourdain",
@@ -253,12 +253,12 @@
     "x": "Il le passe au fil de l'épée, jusqu'aux possessions des Ammonites."
    },
    {
-    "q": "Que dit le peuple du pays où Moïse l'a amené, pour se plaindre ?",
-    "a": "Qu'il n'est pas un pays de culture : ni figuiers, ni vignes, ni grenadiers, ni eau",
+    "q": "Que dit le peuple du pays où Moïse l'a amené, pour se plaindre ?",
+    "a": "Qu'il n'est pas un pays de culture : ni figuiers, ni vignes, ni grenadiers, ni eau",
     "w": [
-     "Qu'il est un pays de pierres : ni villes, ni routes, ni tentes, ni pain",
-     "Qu'il est un pays de sable : ni arbres, ni sources, ni bétail, ni sel",
-     "Qu'il est un pays de montagnes : ni champs, ni puits, ni fleuves, ni huile"
+     "Qu'il est un pays de pierres : ni villes, ni routes, ni tentes, ni pain",
+     "Qu'il est un pays de sable : ni arbres, ni sources, ni bétail, ni sel",
+     "Qu'il est un pays de montagnes : ni champs, ni puits, ni fleuves, ni huile"
     ],
     "ref": "20:5",
     "proof": [
@@ -267,7 +267,7 @@
     "x": "Il se plaint du « méchant pays »."
    },
    {
-    "q": "Qu'arrive-t-il quand Édom refuse à Israël la permission de traverser son territoire ?",
+    "q": "Qu'arrive-t-il quand Édom refuse à Israël la permission de traverser son territoire ?",
     "a": "Israël prend une autre direction",
     "w": [
      "Israël attaque Édom avec ses légions",
@@ -281,7 +281,7 @@
     "x": "Édom refuse."
    },
    {
-    "q": "Sur quel mont Moïse fait-il monter Aaron et Éléazar ?",
+    "q": "Sur quel mont Moïse fait-il monter Aaron et Éléazar ?",
     "a": "Le mont Hor",
     "w": [
      "Le mont Nébo",
@@ -295,7 +295,7 @@
     "x": "Moïse dépouille Aaron de son costume pour en revêtir Éléazar."
    },
    {
-    "q": "Quel nom reçoit le lieu où Israël frappe d'anathème les villes cananéennes ?",
+    "q": "Quel nom reçoit le lieu où Israël frappe d'anathème les villes cananéennes ?",
     "a": "Horma",
     "w": [
      "Hesbon",
@@ -309,12 +309,12 @@
     "x": "L'Éternel écoute la voix d'Israël."
    },
    {
-    "q": "Que dit le peuple à Moïse après les serpents, pour demander qu'ils soient éloignés ?",
-    "a": "« Nous avons péché ; intercède auprès de l'Éternel »",
+    "q": "Que dit le peuple à Moïse après les serpents, pour demander qu'ils soient éloignés ?",
+    "a": "« Nous avons péché ; intercède auprès de l'Éternel »",
     "w": [
-     "« Nous avons trahi ; délivre-nous auprès de Pharaon »",
-     "« Nous avons failli ; parle-nous auprès du peuple »",
-     "« Nous avons erré ; sauve-nous auprès d'Aaron »"
+     "« Nous avons trahi ; délivre-nous auprès de Pharaon »",
+     "« Nous avons failli ; parle-nous auprès du peuple »",
+     "« Nous avons erré ; sauve-nous auprès d'Aaron »"
     ],
     "ref": "21:7",
     "proof": [
@@ -325,7 +325,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, pourquoi la Torah appelle-t-elle la loi de la vache rousse un « statut » (houqa) ?",
+    "q": "Selon Rachi, pourquoi la Torah appelle-t-elle la loi de la vache rousse un « statut » (houqa) ?",
     "a": "Parce que c'est un décret de Dieu, sans permission de remettre en question",
     "w": [
      "Parce que c'est une loi inventée par Moïse et acceptée par le peuple",
@@ -336,10 +336,10 @@
     "proof": [
      "גזרה היא מלפני"
     ],
-    "x": "Rachi sur Nombres 19:2 : Satan et les nations demandent : quelle est cette loi et quel est son sens ? D'où le mot « statut » : c'est un décret de ma part, nul n'a le droit d'en douter."
+    "x": "Rachi sur Nombres 19:2 : Satan et les nations demandent : quelle est cette loi et quel est son sens ? D'où le mot « statut » : c'est un décret de ma part, nul n'a le droit d'en douter."
    },
    {
-    "q": "Selon Rachi, pourquoi la vache est-elle toujours appelée du nom de Moïse ?",
+    "q": "Selon Rachi, pourquoi la vache est-elle toujours appelée du nom de Moïse ?",
     "a": "Parce que c'est la vache que Moïse a préparée dans le désert",
     "w": [
      "Parce que Moïse a reçu la loi sur le mont Sinaï en premier",
@@ -350,10 +350,10 @@
     "proof": [
      "פרה שעשה משה במדבר"
     ],
-    "x": "Rachi sur Nombres 19:2 : elle est toujours appelée du nom de Moïse : c'est la vache que Moïse a préparée dans le désert."
+    "x": "Rachi sur Nombres 19:2 : elle est toujours appelée du nom de Moïse : c'est la vache que Moïse a préparée dans le désert."
    },
    {
-    "q": "Selon Rachi, pourquoi la mort de Miryam suit-elle la loi de la vache rousse ?",
+    "q": "Selon Rachi, pourquoi la mort de Miryam suit-elle la loi de la vache rousse ?",
     "a": "Pour enseigner que la mort des justes expie, comme les sacrifices",
     "w": [
      "Pour enseigner que Miryam a elle-même offert la vache rousse",
@@ -364,10 +364,10 @@
     "proof": [
      "מיתת צדיקים מכפרת"
     ],
-    "x": "Rachi sur Nombres 20:1 : pourquoi la mort de Miryam suit-elle la section de la vache ? Pour dire que, comme les sacrifices, la mort des justes expie."
+    "x": "Rachi sur Nombres 20:1 : pourquoi la mort de Miryam suit-elle la section de la vache ? Pour dire que, comme les sacrifices, la mort des justes expie."
    },
    {
-    "q": "Selon Rachi, qu'aurait dû faire Moïse pour sanctifier le nom de Dieu au rocher ?",
+    "q": "Selon Rachi, qu'aurait dû faire Moïse pour sanctifier le nom de Dieu au rocher ?",
     "a": "Parler au rocher, qui aurait donné de l'eau sans être frappé",
     "w": [
      "Frapper le rocher une seule fois, avec la verge d'Aaron",
@@ -378,10 +378,10 @@
     "proof": [
      "אל הסלע"
     ],
-    "x": "Rachi sur Nombres 20:12 : s'ils avaient parlé au rocher et qu'il avait donné de l'eau, Dieu aurait été sanctifié aux yeux de la communauté."
+    "x": "Rachi sur Nombres 20:12 : s'ils avaient parlé au rocher et qu'il avait donné de l'eau, Dieu aurait été sanctifié aux yeux de la communauté."
    },
    {
-    "q": "Selon Rachi, pourquoi Dieu envoie-t-il des serpents contre le peuple qui a médit ?",
+    "q": "Selon Rachi, pourquoi Dieu envoie-t-il des serpents contre le peuple qui a médit ?",
     "a": "Parce que le serpent, puni pour sa médisance, punit ceux qui médisent",
     "w": [
      "Parce que les serpents vivent dans le désert",
@@ -392,24 +392,24 @@
     "proof": [
      "נחש שלקה על הוצאת דבה"
     ],
-    "x": "Rachi sur Nombres 21:6 : que vienne le serpent, qui fut puni pour avoir médit, et qu'il punisse ceux qui médisent."
+    "x": "Rachi sur Nombres 21:6 : que vienne le serpent, qui fut puni pour avoir médit, et qu'il punisse ceux qui médisent."
    },
    {
-    "q": "Selon Rachi, en combien de parts divise-t-on les cendres de la vache rousse ?",
-    "a": "En trois : le mont des Oliviers, la garde des prêtres et l'enceinte",
+    "q": "Selon Rachi, en combien de parts divise-t-on les cendres de la vache rousse ?",
+    "a": "En trois : le mont des Oliviers, la garde des prêtres et l'enceinte",
     "w": [
-     "En deux : le mont Hor et la garde des Lévites",
-     "En quatre : le Sinaï, le camp, la tente et le parvis",
-     "En sept : une par tribu aînée du peuple"
+     "En deux : le mont Hor et la garde des Lévites",
+     "En quatre : le Sinaï, le camp, la tente et le parvis",
+     "En sept : une par tribu aînée du peuple"
     ],
     "ref": "19:9",
     "proof": [
      "לשלשה חלקים"
     ],
-    "x": "Rachi sur Nombres 19:9 : on les divise en trois : une part sur le mont de l'Onction, une répartie entre les gardes, une dans l'enceinte."
+    "x": "Rachi sur Nombres 19:9 : on les divise en trois : une part sur le mont de l'Onction, une répartie entre les gardes, une dans l'enceinte."
    },
    {
-    "q": "Selon Rachi, que montre le manque d'eau à la mort de Miryam ?",
+    "q": "Selon Rachi, que montre le manque d'eau à la mort de Miryam ?",
     "a": "Que, pendant quarante ans, le puits était donné par le mérite de Miryam",
     "w": [
      "Que, pendant quarante ans, la manne était donnée par le mérite de Miryam",
@@ -420,10 +420,10 @@
     "proof": [
      "הבאר בזכות מרים"
     ],
-    "x": "Rachi sur Nombres 20:2 : pendant les quarante ans, ils eurent le puits par le mérite de Miryam."
+    "x": "Rachi sur Nombres 20:2 : pendant les quarante ans, ils eurent le puits par le mérite de Miryam."
    },
    {
-    "q": "Selon Rachi, qui est « le roi cananéen d'Arad » qui attaque Israël ?",
+    "q": "Selon Rachi, qui est « le roi cananéen d'Arad » qui attaque Israël ?",
     "a": "Amalek, qui a changé sa langue pour parler comme Canaan",
     "w": [
      "Édom, qui a changé son nom pour se dire Israël",
@@ -434,10 +434,10 @@
     "proof": [
      "עמלק"
     ],
-    "x": "Rachi sur Nombres 21:1 : c'est Amalek, qui habite le Néguev, et qui a changé sa langue pour parler comme Canaan."
+    "x": "Rachi sur Nombres 21:1 : c'est Amalek, qui habite le Néguev, et qui a changé sa langue pour parler comme Canaan."
    },
    {
-    "q": "Selon Rachi, que montre « contre Dieu et contre Moïse » dans la plainte du peuple ?",
+    "q": "Selon Rachi, que montre « contre Dieu et contre Moïse » dans la plainte du peuple ?",
     "a": "Qu'ils ont comparé le serviteur à son maître",
     "w": [
      "Qu'ils ont séparé le maître de son serviteur",
@@ -448,10 +448,10 @@
     "proof": [
      "השוו עבד לקונו"
     ],
-    "x": "Rachi sur Nombres 21:5 : ils ont mis le serviteur sur le même plan que son maître."
+    "x": "Rachi sur Nombres 21:5 : ils ont mis le serviteur sur le même plan que son maître."
    },
    {
-    "q": "Selon Rachi, qui sont « les princes » qui ont creusé le puits ?",
+    "q": "Selon Rachi, qui sont « les princes » qui ont creusé le puits ?",
     "a": "Moïse et Aaron",
     "w": [
      "Josué et Caleb",
@@ -462,7 +462,7 @@
     "proof": [
      "משה ואהרן"
     ],
-    "x": "Rachi sur Nombres 21:18 : « le puits que les princes ont creusé » : Moïse et Aaron."
+    "x": "Rachi sur Nombres 21:18 : « le puits que les princes ont creusé » : Moïse et Aaron."
    }
   ]
  }

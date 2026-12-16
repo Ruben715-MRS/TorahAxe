@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Quelle huile les Israélites doivent-ils apporter pour alimenter les lampes du candélabre ?",
+    "q": "Quelle huile les Israélites doivent-ils apporter pour alimenter les lampes du candélabre ?",
     "a": "Une huile pure d'olives concassées",
     "w": [
      "Une huile parfumée de myrrhe et de cannelle",
@@ -18,7 +18,7 @@
     "x": "C'est pour le luminaire, afin d'alimenter les lampes en permanence."
    },
    {
-    "q": "Quel est le quatrième fils d'Aaron, cité après Nadab, Abihou et Éléazar ?",
+    "q": "Quel est le quatrième fils d'Aaron, cité après Nadab, Abihou et Éléazar ?",
     "a": {
      "t": "Ithamar",
      "he": "אִיתָמָר"
@@ -41,10 +41,10 @@
     "proof": [
      "Ithamar"
     ],
-    "x": "Aaron avait quatre fils : Nadab, Abihou, Éléazar et Ithamar."
+    "x": "Aaron avait quatre fils : Nadab, Abihou, Éléazar et Ithamar."
    },
    {
-    "q": "En combien de rangées les pierres précieuses du pectoral sont-elles disposées ?",
+    "q": "En combien de rangées les pierres précieuses du pectoral sont-elles disposées ?",
     "a": "Quatre rangées de trois pierres",
     "w": [
      "Trois rangées de quatre pierres",
@@ -58,7 +58,7 @@
     "x": "Les douze pierres portent le nom de chacune des douze tribus."
    },
    {
-    "q": "Quelle inscription est gravée sur la plaque d'or pur placée sur la tiare ?",
+    "q": "Quelle inscription est gravée sur la plaque d'or pur placée sur la tiare ?",
     "a": "« Consacré au Seigneur »",
     "w": [
      "« L'Éternel est un »",
@@ -72,7 +72,7 @@
     "x": "La plaque est fixée par un ruban d'azur, sur le front d'Aaron."
    },
    {
-    "q": "Quels animaux prend-on pour la consécration des prêtres ?",
+    "q": "Quels animaux prend-on pour la consécration des prêtres ?",
     "a": "Un jeune taureau et deux béliers sans défaut",
     "w": [
      "Deux taureaux et un bélier sans défaut",
@@ -86,7 +86,7 @@
     "x": "On apporte aussi des pains azymes, des gâteaux azymes et des galettes azymes, de la plus pure farine."
    },
    {
-    "q": "Combien de pierres de choham porte l'éphod, sur lesquelles on grave les noms des fils d'Israël ?",
+    "q": "Combien de pierres de choham porte l'éphod, sur lesquelles on grave les noms des fils d'Israël ?",
     "a": "Deux",
     "w": [
      "Une",
@@ -100,7 +100,7 @@
     "x": "Elles sont fixées aux épaulières de l'éphod."
    },
    {
-    "q": "De quel matériau est la tunique à mailles du prêtre ?",
+    "q": "De quel matériau est la tunique à mailles du prêtre ?",
     "a": "De lin",
     "w": [
      "De laine",
@@ -114,7 +114,7 @@
     "x": "La tiare et l'écharpe sont aussi de lin."
    },
    {
-    "q": "Où conduit-on Aaron et ses fils, pour les faire baigner, avant de les vêtir ?",
+    "q": "Où conduit-on Aaron et ses fils, pour les faire baigner, avant de les vêtir ?",
     "a": "À l'entrée de la Tente d'assignation",
     "w": [
      "Au pied de l'autel de cuivre",
@@ -128,7 +128,7 @@
     "x": "Moïse les lave avec de l'eau."
    },
    {
-    "q": "Que verse Moïse sur la tête d'Aaron, en lui donnant l'onction ?",
+    "q": "Que verse Moïse sur la tête d'Aaron, en lui donnant l'onction ?",
     "a": "L'huile d'onction",
     "w": [
      "Le sang du taureau",
@@ -142,7 +142,7 @@
     "x": "Il lui donne ainsi l'onction."
    },
    {
-    "q": "En quel bois est fait l'autel de la combustion des parfums ?",
+    "q": "En quel bois est fait l'autel de la combustion des parfums ?",
     "a": "En bois de chittîm",
     "w": [
      "En bois de cèdre",
@@ -158,7 +158,7 @@
   ],
   "2": [
    {
-    "q": "Combien de noms de fils d'Israël sont gravés sur chacune des deux pierres de choham ?",
+    "q": "Combien de noms de fils d'Israël sont gravés sur chacune des deux pierres de choham ?",
     "a": "Six noms sur chaque pierre, selon l'ordre de naissance",
     "w": [
      "Douze noms sur chaque pierre, dans l'ordre alphabétique",
@@ -172,7 +172,7 @@
     "x": "Ces pierres sont fixées aux épaulières de l'éphod, comme pierres commémoratives."
    },
    {
-    "q": "Quelles sont les dimensions du pectoral, plié en deux ?",
+    "q": "Quelles sont les dimensions du pectoral, plié en deux ?",
     "a": "Un empan de longueur et un empan de largeur",
     "w": [
      "Une coudée de longueur et une demi-coudée de largeur",
@@ -186,7 +186,7 @@
     "x": "Le pectoral est carré, artistement ouvragé, à la façon de l'éphod."
    },
    {
-    "q": "Qu'est-ce qui alterne avec les clochettes d'or au bas de la robe de l'éphod ?",
+    "q": "Qu'est-ce qui alterne avec les clochettes d'or au bas de la robe de l'éphod ?",
     "a": "Des grenades",
     "w": [
      "Des chérubins brodés",
@@ -197,14 +197,14 @@
     "proof": [
      "grenade"
     ],
-    "x": "Une clochette d'or, puis une grenade : afin que le son s'entende quand Aaron entre dans le saint lieu."
+    "x": "Une clochette d'or, puis une grenade : afin que le son s'entende quand Aaron entre dans le saint lieu."
    },
    {
-    "q": "Combien d'agneaux de première année offre-t-on chaque jour sur l'autel ?",
-    "a": "Deux : l'un le matin, l'autre vers le soir",
+    "q": "Combien d'agneaux de première année offre-t-on chaque jour sur l'autel ?",
+    "a": "Deux : l'un le matin, l'autre vers le soir",
     "w": [
      "Un seul, offert au lever du soleil",
-     "Quatre : deux le matin, deux le soir",
+     "Quatre : deux le matin, deux le soir",
      "Sept, un pour chaque jour de la semaine"
     ],
     "ref": "29:38-39",
@@ -215,7 +215,7 @@
     "x": "Ce sacrifice est offert constamment."
    },
    {
-    "q": "Quand Aaron fait-il l'encensement sur l'autel des parfums ?",
+    "q": "Quand Aaron fait-il l'encensement sur l'autel des parfums ?",
     "a": "Chaque matin, lorsqu'il accommode les lampes",
     "w": [
      "Chaque soir, après le coucher du soleil",
@@ -230,7 +230,7 @@
     "x": "L'autel des parfums est fait en bois de chittîm."
    },
    {
-    "q": "Où Aaron porte-t-il les noms des enfants d'Israël, quand il entre dans le sanctuaire ?",
+    "q": "Où Aaron porte-t-il les noms des enfants d'Israël, quand il entre dans le sanctuaire ?",
     "a": "Sur son cœur, sur le pectoral du jugement",
     "w": [
      "Sur sa tête, sur la tiare de lin",
@@ -244,7 +244,7 @@
     "x": "C'est une commémoration perpétuelle devant le Seigneur."
    },
    {
-    "q": "Qu'est-ce qui est entremêlé aux grenades au bord de la robe de l'éphod ?",
+    "q": "Qu'est-ce qui est entremêlé aux grenades au bord de la robe de l'éphod ?",
     "a": "Des clochettes d'or",
     "w": [
      "Des anneaux d'argent",
@@ -258,7 +258,7 @@
     "x": "Les grenades sont d'azur, de pourpre et d'écarlate."
    },
    {
-    "q": "Où applique-t-on le sang du taureau de la consécration, avec le doigt ?",
+    "q": "Où applique-t-on le sang du taureau de la consécration, avec le doigt ?",
     "a": "Sur les cornes de l'autel",
     "w": [
      "Sur le seuil de la Tente",
@@ -272,7 +272,7 @@
     "x": "Le reste du sang est répandu dans le réceptacle de l'autel."
    },
    {
-    "q": "Quand offre-t-on le second agneau de l'holocauste perpétuel ?",
+    "q": "Quand offre-t-on le second agneau de l'holocauste perpétuel ?",
     "a": "Vers le soir",
     "w": [
      "Au matin",
@@ -286,7 +286,7 @@
     "x": "On y joint une oblation et une libation semblables à celles du matin."
    },
    {
-    "q": "Combien de fois par an Aaron purifie-t-il les cornes de l'autel des parfums ?",
+    "q": "Combien de fois par an Aaron purifie-t-il les cornes de l'autel des parfums ?",
     "a": "Une fois",
     "w": [
      "Deux fois",
@@ -302,7 +302,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, que signifie que l'huile doit être « pure » ?",
+    "q": "Selon Rachi, que signifie que l'huile doit être « pure » ?",
     "a": "Sans lie ni dépôt",
     "w": [
      "Sans mélange d'une autre huile",
@@ -313,10 +313,10 @@
     "proof": [
      "שמרים"
     ],
-    "x": "Rachi sur Exode 27:20 : pure, c'est-à-dire sans lie."
+    "x": "Rachi sur Exode 27:20 : pure, c'est-à-dire sans lie."
    },
    {
-    "q": "Selon Rachi, que sont les « ourîm et toummîm » placés dans le pectoral ?",
+    "q": "Selon Rachi, que sont les « ourîm et toummîm » placés dans le pectoral ?",
     "a": "Un écrit portant le Nom explicite de Dieu, glissé dans les replis du pectoral",
     "w": [
      "Deux pierres supplémentaires, gravées du nom d'Aaron",
@@ -328,10 +328,10 @@
      "שם המפרש",
      "כפלי החשן"
     ],
-    "x": "Rachi sur Exode 28:30 : c'est un écrit du Nom explicite, placé dans les replis du pectoral, par lequel le pectoral éclairait ses paroles."
+    "x": "Rachi sur Exode 28:30 : c'est un écrit du Nom explicite, placé dans les replis du pectoral, par lequel le pectoral éclairait ses paroles."
    },
    {
-    "q": "Selon Rachi, que signifie « Aaron se chargera des péchés des consécrations » ?",
+    "q": "Selon Rachi, que signifie « Aaron se chargera des péchés des consécrations » ?",
     "a": "Qu'il obtient le pardon pour les offrandes devenues impures",
     "w": [
      "Qu'il doit jeûner pour les fautes du peuple",
@@ -343,10 +343,10 @@
      "סליחה",
      "הקדשים"
     ],
-    "x": "Rachi sur Exode 28:38 : « porter » a ici le sens de pardonner : la plaque obtient l'agrément pour le sang et la graisse offerts en état d'impureté."
+    "x": "Rachi sur Exode 28:38 : « porter » a ici le sens de pardonner : la plaque obtient l'agrément pour le sang et la graisse offerts en état d'impureté."
    },
    {
-    "q": "Selon Rachi, de combien de vêtements le grand prêtre est-il habillé ?",
+    "q": "Selon Rachi, de combien de vêtements le grand prêtre est-il habillé ?",
     "a": "Huit vêtements, contre quatre pour un prêtre ordinaire",
     "w": [
      "Douze vêtements, comme les tribus d'Israël",
@@ -358,10 +358,10 @@
      "שמונה בגדים",
      "ארבעה"
     ],
-    "x": "Rachi sur Exode 28:42 : huit vêtements pour le grand prêtre et quatre pour le prêtre ordinaire."
+    "x": "Rachi sur Exode 28:42 : huit vêtements pour le grand prêtre et quatre pour le prêtre ordinaire."
    },
    {
-    "q": "Selon Rachi, pour quelle faute le jeune taureau de la consécration fait-il expiation ?",
+    "q": "Selon Rachi, pour quelle faute le jeune taureau de la consécration fait-il expiation ?",
     "a": "Pour la faute du veau d'or",
     "w": [
      "Pour la faute des explorateurs",
@@ -372,10 +372,10 @@
     "proof": [
      "מעשה העגל"
     ],
-    "x": "Rachi sur Exode 29:1 : un taureau, pour réparer l'affaire du veau, qui est un jeune taureau."
+    "x": "Rachi sur Exode 29:1 : un taureau, pour réparer l'affaire du veau, qui est un jeune taureau."
    },
    {
-    "q": "Selon Rachi, quand Moïse fait-il approcher Aaron et ses fils pour le sacerdoce ?",
+    "q": "Selon Rachi, quand Moïse fait-il approcher Aaron et ses fils pour le sacerdoce ?",
     "a": "Après avoir terminé l'ouvrage du tabernacle",
     "w": [
      "Avant de commencer l'ouvrage du tabernacle",
@@ -386,10 +386,10 @@
     "proof": [
      "לאחר שתגמר מלאכת המשכן"
     ],
-    "x": "Rachi sur Exode 28:1 : une fois l'ouvrage du tabernacle achevé."
+    "x": "Rachi sur Exode 28:1 : une fois l'ouvrage du tabernacle achevé."
    },
    {
-    "q": "Selon Rachi, combien de sortes de fils composent chaque fil de l'éphod ?",
+    "q": "Selon Rachi, combien de sortes de fils composent chaque fil de l'éphod ?",
     "a": "Cinq, l'or étant tressé avec les autres",
     "w": [
      "Trois, la laine étant tressée avec le lin",
@@ -400,10 +400,10 @@
     "proof": [
      "חמשת מינים"
     ],
-    "x": "Rachi sur Exode 28:6 : ces cinq espèces sont tressées dans chaque fil ; on étirait l'or en feuilles et on le coupait en fils."
+    "x": "Rachi sur Exode 28:6 : ces cinq espèces sont tressées dans chaque fil ; on étirait l'or en feuilles et on le coupait en fils."
    },
    {
-    "q": "Selon Rachi, pourquoi appelle-t-on « mil'ouïm » (remplissages) les pierres du pectoral ?",
+    "q": "Selon Rachi, pourquoi appelle-t-on « mil'ouïm » (remplissages) les pierres du pectoral ?",
     "a": "Parce que les pierres remplissent les creux des sertissures",
     "w": [
      "Parce que les pierres remplissent les yeux des prêtres",
@@ -414,24 +414,24 @@
     "proof": [
      "ממלאות גמות המשבצות"
     ],
-    "x": "Rachi sur Exode 28:17 : « mil'ouïm » : parce que les pierres remplissent les creux des sertissures qui leur sont préparées."
+    "x": "Rachi sur Exode 28:17 : « mil'ouïm » : parce que les pierres remplissent les creux des sertissures qui leur sont préparées."
    },
    {
-    "q": "Selon Rachi, que signifie « remplir leur main » (milouï yadam) ?",
-    "a": "Un langage d'inauguration : celui qui entre dans une charge pour s'y consacrer",
+    "q": "Selon Rachi, que signifie « remplir leur main » (milouï yadam) ?",
+    "a": "Un langage d'inauguration : celui qui entre dans une charge pour s'y consacrer",
     "w": [
-     "Un langage de partage : celui qui reçoit une part pour la manger",
-     "Un langage de récompense : celui qui reçoit un prix pour son travail",
-     "Un langage de purification : celui qui lave sa main pour le service"
+     "Un langage de partage : celui qui reçoit une part pour la manger",
+     "Un langage de récompense : celui qui reçoit un prix pour son travail",
+     "Un langage de purification : celui qui lave sa main pour le service"
     ],
     "ref": "28:41",
     "proof": [
      "לשון חנוך"
     ],
-    "x": "Rachi sur Exode 28:41 : tout « remplissage des mains » est un langage d'initiation : quand on entre dans une fonction pour s'y fortifier."
+    "x": "Rachi sur Exode 28:41 : tout « remplissage des mains » est un langage d'initiation : quand on entre dans une fonction pour s'y fortifier."
    },
    {
-    "q": "Selon Rachi, quel est le jour où Aaron purifie l'autel des parfums « une fois par an » ?",
+    "q": "Selon Rachi, quel est le jour où Aaron purifie l'autel des parfums « une fois par an » ?",
     "a": "Le jour des expiations, Yom Kippour",
     "w": [
      "Le jour de Pessah, la Pâque",
@@ -442,7 +442,7 @@
     "proof": [
      "ביום הכפורים"
     ],
-    "x": "Rachi sur Exode 30:10 : c'est le jour des expiations, comme il est écrit au livre du Lévitique."
+    "x": "Rachi sur Exode 30:10 : c'est le jour des expiations, comme il est écrit au livre du Lévitique."
    }
   ]
  }

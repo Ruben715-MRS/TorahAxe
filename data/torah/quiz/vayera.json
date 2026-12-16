@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Combien de personnages Abraham voit-il debout près de lui, à l'entrée de sa tente ?",
+    "q": "Combien de personnages Abraham voit-il debout près de lui, à l'entrée de sa tente ?",
     "a": "Trois",
     "w": [
      "Deux",
@@ -18,7 +18,7 @@
     "x": "Il court à eux du seuil de la tente et se prosterne contre terre."
    },
    {
-    "q": "Comment Sara réagit-elle en entendant l'annonce d'un fils ?",
+    "q": "Comment Sara réagit-elle en entendant l'annonce d'un fils ?",
     "a": "Elle rit en elle-même",
     "w": [
      "Elle pleure en silence",
@@ -29,10 +29,10 @@
     "proof": [
      "Sara rit en elle-même"
     ],
-    "x": "Elle se dit : « Flétrie par l'âge, ce bonheur me serait réservé ! »"
+    "x": "Elle se dit : « Flétrie par l'âge, ce bonheur me serait réservé ! »"
    },
    {
-    "q": "Au bout de combien de justes Abraham s'arrête-t-il dans sa prière pour Sodome ?",
+    "q": "Au bout de combien de justes Abraham s'arrête-t-il dans sa prière pour Sodome ?",
     "a": "Dix",
     "w": [
      "Cinquante",
@@ -46,7 +46,7 @@
     "x": "Dieu répond qu'il renoncera à détruire en faveur des dix."
    },
    {
-    "q": "Que devient la femme de Loth, ayant regardé en arrière ?",
+    "q": "Que devient la femme de Loth, ayant regardé en arrière ?",
     "a": "Une statue de sel",
     "w": [
      "Une colonne de feu",
@@ -60,7 +60,7 @@
     "x": "Elle regarde derrière elle malgré l'ordre reçu."
    },
    {
-    "q": "Quel âge Abraham a-t-il lorsque son fils Isaac vient au monde ?",
+    "q": "Quel âge Abraham a-t-il lorsque son fils Isaac vient au monde ?",
     "a": "Cent ans",
     "w": [
      "Quatre-vingt-dix-neuf ans",
@@ -74,7 +74,7 @@
     "x": "Abraham nomma le fils qui venait de lui naître Isaac."
    },
    {
-    "q": "Quel nom la fille aînée de Loth donne-t-elle à son fils ?",
+    "q": "Quel nom la fille aînée de Loth donne-t-elle à son fils ?",
     "a": {
      "t": "Moab",
      "he": "מוֹאָב"
@@ -100,7 +100,7 @@
     "x": "Ce fut le père des Moabites."
    },
    {
-    "q": "Que trouve Abraham, les cornes embarrassées dans un buisson, à la place d'Isaac ?",
+    "q": "Que trouve Abraham, les cornes embarrassées dans un buisson, à la place d'Isaac ?",
     "a": "Un bélier",
     "w": [
      "Un agneau",
@@ -114,7 +114,7 @@
     "x": "Abraham l'offre en holocauste à la place de son fils."
    },
    {
-    "q": "Comment le Seigneur avertit-il Abimélec de ne pas toucher à Sara ?",
+    "q": "Comment le Seigneur avertit-il Abimélec de ne pas toucher à Sara ?",
     "a": "Dans un songe nocturne",
     "w": [
      "Par un ange sur la route",
@@ -125,10 +125,10 @@
     "proof": [
      "songe nocturne"
     ],
-    "x": "Il lui dit : « Tu vas mourir, à cause de cette femme. »"
+    "x": "Il lui dit : « Tu vas mourir, à cause de cette femme. »"
    },
    {
-    "q": "Quel nom Abraham donne-t-il au fils qui vient de lui naître de Sara ?",
+    "q": "Quel nom Abraham donne-t-il au fils qui vient de lui naître de Sara ?",
     "a": {
      "t": "Isaac",
      "he": "יִצְחָק"
@@ -154,7 +154,7 @@
     "x": "Il avait cent ans à sa naissance."
    },
    {
-    "q": "Quelle viande Abraham fait-il préparer pour les trois visiteurs ?",
+    "q": "Quelle viande Abraham fait-il préparer pour les trois visiteurs ?",
     "a": "Un veau tendre et gras",
     "w": [
      "Un agneau de lait et du gibier",
@@ -170,7 +170,7 @@
   ],
   "2": [
    {
-    "q": "Que fait pleuvoir l'Éternel sur Sodome et Gommorrhe ?",
+    "q": "Que fait pleuvoir l'Éternel sur Sodome et Gommorrhe ?",
     "a": "Du soufre et du feu",
     "w": [
      "De l'eau et des grêlons",
@@ -184,7 +184,7 @@
     "x": "Il fait pleuvoir du haut des cieux."
    },
    {
-    "q": "Quel roi de Gherar envoie prendre Sara, après qu'Abraham l'a présentée comme sa sœur ?",
+    "q": "Quel roi de Gherar envoie prendre Sara, après qu'Abraham l'a présentée comme sa sœur ?",
     "a": {
      "t": "Abimélec",
      "he": "אֲבִימֶלֶךְ"
@@ -210,7 +210,7 @@
     "x": "Le Seigneur visite ce roi dans un songe nocturne."
    },
    {
-    "q": "Que remet Abraham à Agar en la renvoyant avec l'enfant ?",
+    "q": "Que remet Abraham à Agar en la renvoyant avec l'enfant ?",
     "a": "Du pain et une outre pleine d'eau",
     "w": [
      "Des dattes et un sac de farine",
@@ -224,7 +224,7 @@
     "x": "Il les pose sur son épaule."
    },
    {
-    "q": "Pourquoi appelle-t-on l'endroit Beer Shava ?",
+    "q": "Pourquoi appelle-t-on l'endroit Beer Shava ?",
     "a": "Parce que là ils jurèrent l'un et l'autre",
     "w": [
      "Parce que là ils trouvèrent sept puits",
@@ -238,7 +238,7 @@
     "x": "Abraham et Abimélec y concluent une alliance."
    },
    {
-    "q": "Vers quelle terre Dieu demande-t-il à Abraham de s'acheminer pour offrir Isaac en holocauste ?",
+    "q": "Vers quelle terre Dieu demande-t-il à Abraham de s'acheminer pour offrir Isaac en holocauste ?",
     "a": {
      "t": "Moria",
      "he": "מֹּרִיָּה"
@@ -264,7 +264,7 @@
     "x": "Sur une montagne que Dieu lui désignera."
    },
    {
-    "q": "Combien de mesures de farine de pur froment Abraham demande-t-il à Sara de pétrir ?",
+    "q": "Combien de mesures de farine de pur froment Abraham demande-t-il à Sara de pétrir ?",
     "a": "Trois mesures",
     "w": [
      "Une mesure",
@@ -278,7 +278,7 @@
     "x": "Elle en fait des gâteaux."
    },
    {
-    "q": "Combien de justes Abraham propose-t-il d'abord, pour sauver la ville ?",
+    "q": "Combien de justes Abraham propose-t-il d'abord, pour sauver la ville ?",
     "a": "Cinquante justes",
     "w": [
      "Quarante-cinq justes",
@@ -292,7 +292,7 @@
     "x": "Il descend ensuite progressivement jusqu'à dix."
    },
    {
-    "q": "Quand les deux envoyés arrivent-ils à Sodome, où Loth est assis à la porte ?",
+    "q": "Quand les deux envoyés arrivent-ils à Sodome, où Loth est assis à la porte ?",
     "a": "Le soir",
     "w": [
      "Le matin",
@@ -306,7 +306,7 @@
     "x": "Loth se lève à leur rencontre et se prosterne."
    },
    {
-    "q": "Que voit Sara faire au fils d'Agar l'Égyptienne, avant de demander son renvoi ?",
+    "q": "Que voit Sara faire au fils d'Agar l'Égyptienne, avant de demander son renvoi ?",
     "a": "Il se livre à des railleries",
     "w": [
      "Il pille les troupeaux d'Isaac",
@@ -317,10 +317,10 @@
     "proof": [
      "railleries"
     ],
-    "x": "Elle dit : « Le fils de cette esclave n'héritera point avec mon fils. »"
+    "x": "Elle dit : « Le fils de cette esclave n'héritera point avec mon fils. »"
    },
    {
-    "q": "Que fait Dieu pour sauver Agar et son fils dans le désert ?",
+    "q": "Que fait Dieu pour sauver Agar et son fils dans le désert ?",
     "a": "Il lui dessille les yeux et elle aperçoit une source",
     "w": [
      "Il lui envoie un nuage chargé de pluie",
@@ -336,8 +336,8 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, pourquoi Dieu se révèle-t-il à Abraham dans les plaines de Mamré ?",
-    "a": "Pour visiter le malade : c'était le troisième jour après sa circoncision",
+    "q": "Selon Rachi, pourquoi Dieu se révèle-t-il à Abraham dans les plaines de Mamré ?",
+    "a": "Pour visiter le malade : c'était le troisième jour après sa circoncision",
     "w": [
      "Pour renouveler l'alliance sous le chêne",
      "Pour annoncer la naissance d'Isaac",
@@ -347,11 +347,11 @@
     "proof": [
      "לבקר את החולה"
     ],
-    "x": "Rachi sur Genèse 18:1 : pour visiter le malade : c'était le troisième jour après sa circoncision, et Dieu vint s'enquérir de sa santé."
+    "x": "Rachi sur Genèse 18:1 : pour visiter le malade : c'était le troisième jour après sa circoncision, et Dieu vint s'enquérir de sa santé."
    },
    {
-    "q": "Selon Rachi, pourquoi y a-t-il trois messagers qui visitent Abraham ?",
-    "a": "Parce qu'un ange ne remplit pas deux missions : annoncer à Sara, détruire Sodome et guérir Abraham",
+    "q": "Selon Rachi, pourquoi y a-t-il trois messagers qui visitent Abraham ?",
+    "a": "Parce qu'un ange ne remplit pas deux missions : annoncer à Sara, détruire Sodome et guérir Abraham",
     "w": [
      "Parce que trois anges gardent les trois patriarches",
      "Parce que trois anges portent la voix de Dieu",
@@ -361,10 +361,10 @@
     "proof": [
      "אחד לבשר את שרה"
     ],
-    "x": "Rachi sur Genèse 18:2 : l'un pour annoncer à Sara, l'un pour retourner Sodome, l'un pour guérir Abraham ; un ange n'a pas deux missions."
+    "x": "Rachi sur Genèse 18:2 : l'un pour annoncer à Sara, l'un pour retourner Sodome, l'un pour guérir Abraham ; un ange n'a pas deux missions."
    },
    {
-    "q": "Selon Rachi, pourquoi la femme de Loth est-elle devenue une statue de sel ?",
+    "q": "Selon Rachi, pourquoi la femme de Loth est-elle devenue une statue de sel ?",
     "a": "Parce qu'elle avait failli par le sel et fut punie par le sel",
     "w": [
      "Parce qu'elle avait désobéi à l'ordre de ne pas manger",
@@ -375,10 +375,10 @@
     "proof": [
      "במלח חטאה ובמלח לקתה"
     ],
-    "x": "Rachi sur Genèse 19:26 : elle avait péché par le sel et fut frappée par le sel : Loth lui dit « donne un peu de sel aux hôtes » ; elle répondit : « tu veux ici encore instaurer cette mauvaise coutume ? »"
+    "x": "Rachi sur Genèse 19:26 : elle avait péché par le sel et fut frappée par le sel : Loth lui dit « donne un peu de sel aux hôtes » ; elle répondit : « tu veux ici encore instaurer cette mauvaise coutume ? »"
    },
    {
-    "q": "Selon Rachi, quelle est la « terre de Moria » dont Dieu parle à Abraham ?",
+    "q": "Selon Rachi, quelle est la « terre de Moria » dont Dieu parle à Abraham ?",
     "a": "Jérusalem, où sera bâti le Temple",
     "w": [
      "Hébron, où sont enterrés les patriarches",
@@ -389,10 +389,10 @@
     "proof": [
      "ירושלים"
     ],
-    "x": "Rachi sur Genèse 22:2 : c'est Jérusalem, comme il est dit : « pour bâtir la maison de l'Éternel à Jérusalem, au mont Moria »."
+    "x": "Rachi sur Genèse 22:2 : c'est Jérusalem, comme il est dit : « pour bâtir la maison de l'Éternel à Jérusalem, au mont Moria »."
    },
    {
-    "q": "Selon Rachi, que signifie « ne porte pas la main sur ce jeune homme » (al tishlah) ?",
+    "q": "Selon Rachi, que signifie « ne porte pas la main sur ce jeune homme » (al tishlah) ?",
     "a": "Ne l'immole pas, mais ne lui fais pas non plus la moindre blessure",
     "w": [
      "Ne le touche pas, car il est consacré à Dieu",
@@ -403,10 +403,10 @@
     "proof": [
      "אל תעש בו מום"
     ],
-    "x": "Rachi sur Genèse 22:12 : « ne l'égorge pas » ; Abraham dit : « donc je suis venu pour rien ? Je ferai une blessure, un peu de sang » ; Dieu répond : « ne lui fais aucun mal »."
+    "x": "Rachi sur Genèse 22:12 : « ne l'égorge pas » ; Abraham dit : « donc je suis venu pour rien ? Je ferai une blessure, un peu de sang » ; Dieu répond : « ne lui fais aucun mal »."
    },
    {
-    "q": "Selon Rachi, pourquoi Abraham prépare-t-il trois veaux pour ses invités ?",
+    "q": "Selon Rachi, pourquoi Abraham prépare-t-il trois veaux pour ses invités ?",
     "a": "Pour leur faire manger trois langues avec de la moutarde",
     "w": [
      "Pour nourrir tous les gens de sa maison",
@@ -417,10 +417,10 @@
     "proof": [
      "ג' פרים"
     ],
-    "x": "Rachi sur Genèse 18:7 : il y avait trois veaux, pour leur faire manger trois langues avec de la moutarde."
+    "x": "Rachi sur Genèse 18:7 : il y avait trois veaux, pour leur faire manger trois langues avec de la moutarde."
    },
    {
-    "q": "Selon Rachi, qui est « le garçon » à qui Abraham donne le veau à préparer ?",
+    "q": "Selon Rachi, qui est « le garçon » à qui Abraham donne le veau à préparer ?",
     "a": "Ismaël, pour l'éduquer aux mitsvot",
     "w": [
      "Éliézer, pour le récompenser de son service",
@@ -431,10 +431,10 @@
     "proof": [
      "זה ישמעאל"
     ],
-    "x": "Rachi sur Genèse 18:7 : c'est Ismaël, pour l'initier aux mitsvot."
+    "x": "Rachi sur Genèse 18:7 : c'est Ismaël, pour l'initier aux mitsvot."
    },
    {
-    "q": "Selon Rachi, que signifie « Dieu m'a donné de quoi rire » (tsehok asa li Elohim) ?",
+    "q": "Selon Rachi, que signifie « Dieu m'a donné de quoi rire » (tsehok asa li Elohim) ?",
     "a": "Que beaucoup de stériles ont été visitées avec elle et se réjouiront",
     "w": [
      "Que Sara se moquera des nations",
@@ -445,10 +445,10 @@
     "proof": [
      "הרבה עקרות נפקדו"
     ],
-    "x": "Rachi sur Genèse 21:6 : beaucoup de stériles furent visitées avec elle, beaucoup de malades guéris, beaucoup de prières exaucées, et il y eut grande joie dans le monde."
+    "x": "Rachi sur Genèse 21:6 : beaucoup de stériles furent visitées avec elle, beaucoup de malades guéris, beaucoup de prières exaucées, et il y eut grande joie dans le monde."
    },
    {
-    "q": "Selon Rachi, que signifie « après ces événements » avant l'épreuve d'Abraham ?",
+    "q": "Selon Rachi, que signifie « après ces événements » avant l'épreuve d'Abraham ?",
     "a": "Après les paroles de l'accusateur, qui disait qu'Abraham n'avait rien offert à Dieu",
     "w": [
      "Après la naissance d'Isaac, au jour de son sevrage",
@@ -459,10 +459,10 @@
     "proof": [
      "אחר דבריו של שטן"
     ],
-    "x": "Rachi sur Genèse 22:1 : certains disent : après les paroles de Satan, qui accusait : de tout le repas qu'Abraham a fait, il n'a rien offert devant toi."
+    "x": "Rachi sur Genèse 22:1 : certains disent : après les paroles de Satan, qui accusait : de tout le repas qu'Abraham a fait, il n'a rien offert devant toi."
    },
    {
-    "q": "Selon Rachi, pourquoi Dieu dit-il « ton fils, ton unique, que tu aimes » en trois étapes ?",
+    "q": "Selon Rachi, pourquoi Dieu dit-il « ton fils, ton unique, que tu aimes » en trois étapes ?",
     "a": "Pour ne pas troubler Abraham d'un coup et lui donner plus de récompense pour chaque mot",
     "w": [
      "Pour qu'Abraham comprenne lequel de ses deux fils",
@@ -473,7 +473,7 @@
     "proof": [
      "שני בנים יש לי"
     ],
-    "x": "Rachi sur Genèse 22:2 : « J'ai deux fils. » « Ton unique. » « Chacun est l'unique de sa mère. » « Que tu aimes. » « J'aime les deux. » « Isaac. » Pour ne pas le troubler d'un coup."
+    "x": "Rachi sur Genèse 22:2 : « J'ai deux fils. » « Ton unique. » « Chacun est l'unique de sa mère. » « Que tu aimes. » « J'aime les deux. » « Isaac. » Pour ne pas le troubler d'un coup."
    }
   ]
  }

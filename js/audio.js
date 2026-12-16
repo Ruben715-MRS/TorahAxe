@@ -321,7 +321,7 @@ function getConfettiCanvas() {
 
 function triggerConfetti(duration = 2500) {
     try {
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion : reduce)').matches) return;
 
         const canvas = getConfettiCanvas();
         const ctx = confettiCtx;

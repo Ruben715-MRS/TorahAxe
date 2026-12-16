@@ -143,7 +143,7 @@ function simShortcutRender(body) {
     btn.onclick = simScrollToSettings;
     const text = simEl('span', 'sim-shortcut-text');
     text.appendChild(simEl('strong', '', 'Simulation de moment'));
-    text.appendChild(simEl('span', 'sim-shortcut-sub', Clock.isOn() ? 'Simulation activée : toucher pour la modifier' : 'Voir l\'application un autre jour, à une autre heure'));
+    text.appendChild(simEl('span', 'sim-shortcut-sub', Clock.isOn() ? 'Simulation activée : toucher pour la modifier' : 'Voir l\'application un autre jour, à une autre heure'));
     btn.appendChild(text);
     btn.appendChild(simEl('span', 'sim-shortcut-chevron', '›'));
     btn.lastChild.setAttribute('aria-hidden', 'true');
@@ -160,7 +160,7 @@ function simRender(body) {
     const title = simEl('h3', 'settings-section', 'Simulation de moment');
     title.id = 'sim-settings';
     body.appendChild(title);
-    body.appendChild(simEl('p', 'modal-desc', 'Choisissez un jour et une heure : l\'application s\'affiche comme à ce moment-là (Aujourd\'hui, Zmanim, Siddour, calendrier). Pratique pour préparer une téfila, par exemple Chaharit de Hanouka. La série de jours et le défi du jour ne sont pas enregistrés pendant la simulation.'));
+    body.appendChild(simEl('p', 'modal-desc', 'Choisissez un jour et une heure : l\'application s\'affiche comme à ce moment-là (Aujourd\'hui, Zmanim, Siddour, calendrier). Pratique pour préparer une téfila, par exemple Chaharit de Hanouka. La série de jours et le défi du jour ne sont pas enregistrés pendant la simulation.'));
 
     // Jour et heure
     const row = simEl('div', 'sim-row');
@@ -172,11 +172,11 @@ function simRender(body) {
     // L'heure : deux listes en 24 h (le sélecteur d'heure du navigateur suit ses propres réglages et peut afficher AM/PM).
     const tm = /^(\d{1,2}):(\d{2})$/.exec(d.time) || ['', '9', '00'];
     const hourSel = simEl('select', 'tool-input sim-input sim-time');
-    hourSel.setAttribute('aria-label', 'Heure simulée : heures');
+    hourSel.setAttribute('aria-label', 'Heure simulée : heures');
     for (let h = 0; h < 24; h++) hourSel.appendChild(Object.assign(simEl('option', '', simPad(h)), { value: simPad(h) }));
     hourSel.value = simPad(+tm[1]);
     const minSel = simEl('select', 'tool-input sim-input sim-time');
-    minSel.setAttribute('aria-label', 'Heure simulée : minutes');
+    minSel.setAttribute('aria-label', 'Heure simulée : minutes');
     for (let m = 0; m < 60; m++) minSel.appendChild(Object.assign(simEl('option', '', simPad(m)), { value: simPad(m) }));
     minSel.value = tm[2];
     const setTime = () => { d.time = hourSel.value + ':' + minSel.value; };
@@ -193,12 +193,12 @@ function simRender(body) {
         sel.appendChild(Object.assign(simEl('option', '', 'Choisir une fête…'), { value: '' }));
         feasts.forEach(f => sel.appendChild(Object.assign(simEl('option', '', f.label), { value: f.iso })));
         sel.onchange = () => { if (sel.value) { d.date = sel.value; apRender(); } };
-        simGroup(body, 'Aller à une fête', sel, 'Choisit le premier jour de la fête ; réglez ensuite l\'heure (la veille au soir, le matin…).');
+        simGroup(body, 'Aller à une fête', sel, 'Choisit le premier jour de la fête ; réglez ensuite l\'heure (la veille au soir, le matin…).');
     }
 
     // Heure figée ou qui s'écoule
     simGroup(body, 'Heure', simSeg('Heure', [['frozen', 'Figée'], ['running', 'Qui s\'écoule']], d.running ? 'running' : 'frozen', v => { d.running = v === 'running'; apRender(); }),
-        d.running ? 'L\'heure avance à partir de l\'instant choisi : on voit la téfila changer au fil de la journée.' : 'L\'heure reste exactement celle que vous avez choisie.');
+        d.running ? 'L\'heure avance à partir de l\'instant choisi : on voit la téfila changer au fil de la journée.' : 'L\'heure reste exactement celle que vous avez choisie.');
 
     // Lieu (facultatif) : par défaut, le lieu et le profil de l'utilisateur ; sinon un lieu trouvé par la même recherche que dans Zmanim.
     const box = simEl('div', 'sim-place');
@@ -241,7 +241,7 @@ function simRender(body) {
         });
     }
     box.appendChild(results);
-    simGroup(body, 'Lieu (facultatif)', box, d.place ? 'Autre lieu : horaires, Israël ou diaspora (fêtes, paracha) suivent ce lieu, pas votre profil.' : 'Par défaut : votre lieu des Zmanim et votre profil (Israël ou diaspora) comme dans le reste de l\'application. Pour un autre lieu, cherchez une ville.');
+    simGroup(body, 'Lieu (facultatif)', box, d.place ? 'Autre lieu : horaires, Israël ou diaspora (fêtes, paracha) suivent ce lieu, pas votre profil.' : 'Par défaut : votre lieu des Zmanim et votre profil (Israël ou diaspora) comme dans le reste de l\'application. Pour un autre lieu, cherchez une ville.');
 
     // Boutons
     const actions = simEl('div', 'sim-actions');
@@ -303,7 +303,7 @@ function simScrollToSettings() {
     const target = document.getElementById('sim-settings');
     if (!target || !target.scrollIntoView) return;
     let smooth = true;
-    try { smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* défilement direct */ }
+    try { smooth = !window.matchMedia('(prefers-reduced-motion : reduce)').matches; } catch (e) { /* défilement direct */ }
     target.scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' });
 }
 

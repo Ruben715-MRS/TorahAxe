@@ -125,7 +125,7 @@
                 seen[nodeId] = true;
                 checkRef(id, node.ref);
                 if (isLeaf(node)) {
-                    if (!Data.VERDICTS[node.verdict]) bad(id, 'verdict inconnu : ' + node.verdict);
+                    if (!Data.VERDICTS[node.verdict]) bad(id, 'verdict inconnu : ' + node.verdict);
                     if (!node.short || !node.text) bad(id, 'résultat sans texte');
                     if (!Array.isArray(node.todo) || !node.todo.length) bad(id, 'rien à faire indiqué');
                     return;
@@ -134,7 +134,7 @@
                 if (node.day > support.maxDay) bad(id, 'jour ' + node.day + ' au-delà du maximum ' + support.maxDay);
                 if (node.day > maxDay) maxDay = node.day;
                 if (!node.q || !node.action) bad(id, 'question ou action absente');
-                if (!Array.isArray(node.options) || !node.options.length) { bad(id, 'impasse : aucune option'); return; }
+                if (!Array.isArray(node.options) || !node.options.length) { bad(id, 'impasse : aucune option'); return; }
                 node.options.forEach(function (opt, i) {
                     var oid = id + '#' + i;
                     if (!opt.t) bad(oid, 'option sans texte');

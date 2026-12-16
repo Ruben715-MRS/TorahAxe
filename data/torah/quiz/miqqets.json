@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Que voit Pharaon sortir du fleuve dans son premier songe ?",
+    "q": "Que voit Pharaon sortir du fleuve dans son premier songe ?",
     "a": "Sept vaches belles et grasses",
     "w": [
      "Sept brebis blanches",
@@ -15,10 +15,10 @@
     "proof": [
      "sept vaches belles et grasses"
     ],
-    "x": "Sept vaches belles et grasses sortent du fleuve et paissent ; sept vaches chétives les dévorent ensuite."
+    "x": "Sept vaches belles et grasses sortent du fleuve et paissent ; sept vaches chétives les dévorent ensuite."
    },
    {
-    "q": "Quel âge Joseph a-t-il lorsqu'il paraît devant Pharaon ?",
+    "q": "Quel âge Joseph a-t-il lorsqu'il paraît devant Pharaon ?",
     "a": "Trente ans",
     "w": [
      "Vingt ans",
@@ -32,7 +32,7 @@
     "x": "Joseph avait trente ans lorsqu'il parut devant Pharaon, roi d'Égypte."
    },
    {
-    "q": "Comment Joseph appelle-t-il son premier fils ?",
+    "q": "Comment Joseph appelle-t-il son premier fils ?",
     "a": {
      "t": "Manassé",
      "he": "מְנַשֶּׁה"
@@ -58,7 +58,7 @@
     "x": "« Car Dieu m'a fait oublier toutes mes tribulations et toute la maison de mon père. »"
    },
    {
-    "q": "Lequel des frères Joseph fait-il incarcérer en leur présence ?",
+    "q": "Lequel des frères Joseph fait-il incarcérer en leur présence ?",
     "a": {
      "t": "Siméon",
      "he": "שִׁמְעוֹן"
@@ -84,7 +84,7 @@
     "x": "Il sépara d'eux Siméon, qu'il fit incarcérer en leur présence."
    },
    {
-    "q": "Quel frère Jacob refuse-t-il de laisser partir avec les autres en Égypte ?",
+    "q": "Quel frère Jacob refuse-t-il de laisser partir avec les autres en Égypte ?",
     "a": {
      "t": "Benjamin",
      "he": "בִנְיָמִן"
@@ -108,10 +108,10 @@
      "Benjamin",
      "n’ira point"
     ],
-    "x": "« Mon fils n'ira point avec vous ; car son frère n'est plus et lui seul reste encore. »"
+    "x": "« Mon fils n'ira point avec vous ; car son frère n'est plus et lui seul reste encore. »"
    },
    {
-    "q": "Que répond Joseph à Pharaon, qui dit qu'il sait interpréter les songes ?",
+    "q": "Que répond Joseph à Pharaon, qui dit qu'il sait interpréter les songes ?",
     "a": "Que ce n'est pas lui, mais Dieu, qui apaisera Pharaon",
     "w": [
      "Que c'est lui, par la sagesse reçue de son père",
@@ -125,7 +125,7 @@
     "x": "Il répond avec humilité."
    },
    {
-    "q": "Quel titre Pharaon donne-t-il à Joseph, en lui confiant le pays ?",
+    "q": "Quel titre Pharaon donne-t-il à Joseph, en lui confiant le pays ?",
     "a": "Chef de sa maison, dont tout le peuple suivra la parole",
     "w": [
      "Chef de son armée, dont tous les soldats suivront l'ordre",
@@ -139,7 +139,7 @@
     "x": "Pharaon n'a au-dessus de lui que le trône."
    },
    {
-    "q": "Quel nom Joseph donne-t-il à son second fils ?",
+    "q": "Quel nom Joseph donne-t-il à son second fils ?",
     "a": {
      "t": "Éphraïm",
      "he": "אֶפְרַיִם"
@@ -165,7 +165,7 @@
     "x": "« Car Dieu m'a fait fructifier dans le pays de ma misère. »"
    },
    {
-    "q": "Que propose Ruben à Jacob, pour qu'il lui confie Benjamin ?",
+    "q": "Que propose Ruben à Jacob, pour qu'il lui confie Benjamin ?",
     "a": "Que Jacob fasse mourir ses deux fils s'il ne le ramène pas",
     "w": [
      "Que Jacob garde Siméon à sa place s'il ne revient pas",
@@ -176,10 +176,10 @@
     "proof": [
      "Fais mourir mes deux fils"
     ],
-    "x": "Il dit : « Confie-le à mes mains. »"
+    "x": "Il dit : « Confie-le à mes mains. »"
    },
    {
-    "q": "Que voit Pharaon au début de son songe, après deux années ?",
+    "q": "Que voit Pharaon au début de son songe, après deux années ?",
     "a": "Il se tient debout au bord du fleuve",
     "w": [
      "Il marche dans un jardin au bord de la mer",
@@ -195,7 +195,7 @@
   ],
   "2": [
    {
-    "q": "Que représentent les sept vaches maigres et les sept épis vides du songe de Pharaon ?",
+    "q": "Que représentent les sept vaches maigres et les sept épis vides du songe de Pharaon ?",
     "a": "Sept années de famine",
     "w": [
      "Sept rois d'Égypte",
@@ -206,10 +206,10 @@
     "proof": [
      "sept années de famine"
     ],
-    "x": "Joseph explique à Pharaon que ces deux songes n'en font qu'un : sept années d'abondance, puis sept années de famine."
+    "x": "Joseph explique à Pharaon que ces deux songes n'en font qu'un : sept années d'abondance, puis sept années de famine."
    },
    {
-    "q": "Combien de frères de Joseph descendent en Égypte acheter du blé ?",
+    "q": "Combien de frères de Joseph descendent en Égypte acheter du blé ?",
     "a": "Dix",
     "w": [
      "Onze",
@@ -220,10 +220,10 @@
     "proof": [
      "à dix"
     ],
-    "x": "Les frères de Joseph partirent à dix pour acheter du grain en Égypte ; Jacob garda Benjamin auprès de lui."
+    "x": "Les frères de Joseph partirent à dix pour acheter du grain en Égypte ; Jacob garda Benjamin auprès de lui."
    },
    {
-    "q": "Qu'est-ce que chacun des frères retrouve dans son sac sur le chemin du retour ?",
+    "q": "Qu'est-ce que chacun des frères retrouve dans son sac sur le chemin du retour ?",
     "a": "Son argent",
     "w": [
      "Une coupe d'argent",
@@ -238,7 +238,7 @@
     "x": "À la vue de cet argent, eux et leur père frémirent."
    },
    {
-    "q": "Que fait Joseph quand il entend ses frères regretter leur faute ?",
+    "q": "Que fait Joseph quand il entend ses frères regretter leur faute ?",
     "a": "Il s'éloigne d'eux et pleure",
     "w": [
      "Il éclate de rire",
@@ -249,10 +249,10 @@
     "proof": [
      "pleura"
     ],
-    "x": "Il s'éloigna d'eux et pleura ; puis il revint à eux et leur parla."
+    "x": "Il s'éloigna d'eux et pleura ; puis il revint à eux et leur parla."
    },
    {
-    "q": "Où Joseph fait-il déposer sa coupe d'argent ?",
+    "q": "Où Joseph fait-il déposer sa coupe d'argent ?",
     "a": "À l'entrée du sac du plus jeune",
     "w": [
      "Dans le sac de Juda",
@@ -267,7 +267,7 @@
     "x": "« Ma coupe, la coupe d'argent, tu la mettras à l'entrée du sac du plus jeune, avec le prix de son blé. »"
    },
    {
-    "q": "Quelle part du territoire d'Égypte Joseph propose-t-il d'imposer pendant les sept années d'abondance ?",
+    "q": "Quelle part du territoire d'Égypte Joseph propose-t-il d'imposer pendant les sept années d'abondance ?",
     "a": "Un cinquième",
     "w": [
      "Un dixième",
@@ -281,7 +281,7 @@
     "x": "Il propose aussi d'établir des commissaires dans le pays."
    },
    {
-    "q": "À quoi Joseph compare-t-il les amas de blé qu'il fait, au point qu'on cesse de les compter ?",
+    "q": "À quoi Joseph compare-t-il les amas de blé qu'il fait, au point qu'on cesse de les compter ?",
     "a": "Au sable de la mer",
     "w": [
      "Aux étoiles du ciel",
@@ -295,7 +295,7 @@
     "x": "Car c'était incalculable."
    },
    {
-    "q": "Que disent les frères de Joseph de leur famille, quand il les accuse d'être des espions ?",
+    "q": "Que disent les frères de Joseph de leur famille, quand il les accuse d'être des espions ?",
     "a": "Qu'ils sont douze frères nés d'un même père, en Canaan",
     "w": [
      "Qu'ils sont dix frères sans père, en Égypte",
@@ -309,7 +309,7 @@
     "x": "Le plus jeune est avec leur père, et un autre n'est plus."
    },
    {
-    "q": "Combien de frères Joseph propose-t-il de garder prisonniers, tandis que les autres rapportent du blé ?",
+    "q": "Combien de frères Joseph propose-t-il de garder prisonniers, tandis que les autres rapportent du blé ?",
     "a": "Un seul",
     "w": [
      "Deux",
@@ -323,12 +323,12 @@
     "x": "Ils devaient apporter ensuite leur plus jeune frère."
    },
    {
-    "q": "Que dit Jacob à ses fils, en voyant qu'il y avait vente de blé en Égypte ?",
-    "a": "« Pourquoi vous entre-regardez-vous ? »",
+    "q": "Que dit Jacob à ses fils, en voyant qu'il y avait vente de blé en Égypte ?",
+    "a": "« Pourquoi vous entre-regardez-vous ? »",
     "w": [
-     "« Pourquoi vous attardez-vous au puits ? »",
-     "« Pourquoi vous plaignez-vous de la faim ? »",
-     "« Pourquoi vous disputez-vous à voix haute ? »"
+     "« Pourquoi vous attardez-vous au puits ? »",
+     "« Pourquoi vous plaignez-vous de la faim ? »",
+     "« Pourquoi vous disputez-vous à voix haute ? »"
     ],
     "ref": "42:1",
     "proof": [
@@ -339,7 +339,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, pourquoi aucun des mages ne parvient-il à interpréter les songes de Pharaon ?",
+    "q": "Selon Rachi, pourquoi aucun des mages ne parvient-il à interpréter les songes de Pharaon ?",
     "a": "Ils les interprétaient, mais pas d'une façon qui plaise à Pharaon (« tu auras sept filles et tu en enterreras sept »)",
     "w": [
      "Ils ne se souvenaient pas des songes que Pharaon avait oubliés",
@@ -351,10 +351,10 @@
      "לפרעה",
      "בנות"
     ],
-    "x": "Rachi sur Genèse 41:8 : ils les interprétaient, mais pas pour Pharaon, dont l'oreille ne pouvait accepter leurs explications."
+    "x": "Rachi sur Genèse 41:8 : ils les interprétaient, mais pas pour Pharaon, dont l'oreille ne pouvait accepter leurs explications."
    },
    {
-    "q": "Selon Rachi, que reproche Jacob à ses fils en leur disant « pourquoi vous regardez-vous ? » ?",
+    "q": "Selon Rachi, que reproche Jacob à ses fils en leur disant « pourquoi vous regardez-vous ? » ?",
     "a": "De se montrer rassasiés devant les fils d'Ismaël et d'Ésaü alors qu'il leur restait encore du blé",
     "w": [
      "De rester là à pleurer Joseph au lieu d'agir",
@@ -366,10 +366,10 @@
      "שבעים",
      "בני ישמעאל"
     ],
-    "x": "Rachi sur Genèse 42:1 : pourquoi vous montrer rassasiés devant les fils d'Ismaël et d'Ésaü ?"
+    "x": "Rachi sur Genèse 42:1 : pourquoi vous montrer rassasiés devant les fils d'Ismaël et d'Ésaü ?"
    },
    {
-    "q": "Selon Rachi, pourquoi les frères ne reconnaissent-ils pas Joseph ?",
+    "q": "Selon Rachi, pourquoi les frères ne reconnaissent-ils pas Joseph ?",
     "a": "Ils l'avaient quitté sans barbe, et il revenait avec une barbe",
     "w": [
      "Il portait un voile et parlait par un interprète",
@@ -380,11 +380,11 @@
     "proof": [
      "זקן"
     ],
-    "x": "Rachi sur Genèse 42:8 : Joseph les avait laissés « sans la marque de la barbe », il se présentait maintenant avec la barbe."
+    "x": "Rachi sur Genèse 42:8 : Joseph les avait laissés « sans la marque de la barbe », il se présentait maintenant avec la barbe."
    },
    {
-    "q": "Selon Rachi, pourquoi Joseph choisit-il Siméon pour le garder en prison ?",
-    "a": "C'est lui qui avait jeté Joseph dans la citerne et dit à Lévi : « Voici le maître des songes qui arrive »",
+    "q": "Selon Rachi, pourquoi Joseph choisit-il Siméon pour le garder en prison ?",
+    "a": "C'est lui qui avait jeté Joseph dans la citerne et dit à Lévi : « Voici le maître des songes qui arrive »",
     "w": [
      "C'est lui qui avait vendu Joseph aux Ismaélites",
      "C'est lui le plus âgé après Ruben",
@@ -395,11 +395,11 @@
      "השליכו לבור",
      "בעל החלמות"
     ],
-    "x": "Rachi sur Genèse 42:24 : Siméon est celui qui l'avait jeté dans la citerne et avait lancé : « Voici le maître des songes. »"
+    "x": "Rachi sur Genèse 42:24 : Siméon est celui qui l'avait jeté dans la citerne et avait lancé : « Voici le maître des songes. »"
    },
    {
-    "q": "Selon Rachi, comment Joseph traite-t-il Siméon une fois ses frères partis ?",
-    "a": "Il ne l'avait enchaîné que devant eux ; ensuite il le libère, le nourrit et lui donne à boire",
+    "q": "Selon Rachi, comment Joseph traite-t-il Siméon une fois ses frères partis ?",
+    "a": "Il ne l'avait enchaîné que devant eux ; ensuite il le libère, le nourrit et lui donne à boire",
     "w": [
      "Il le garde enchaîné dans un cachot sans lumière",
      "Il l'envoie travailler dans les champs de Pharaon",
@@ -410,10 +410,10 @@
      "לעיניהם",
      "והאכילו"
     ],
-    "x": "Rachi sur Genèse 42:24 : il ne l'enchaîna que sous leurs yeux ; dès qu'ils furent partis, il le fit sortir, le nourrit et le fit boire."
+    "x": "Rachi sur Genèse 42:24 : il ne l'enchaîna que sous leurs yeux ; dès qu'ils furent partis, il le fit sortir, le nourrit et le fit boire."
    },
    {
-    "q": "Selon Rachi, pourquoi le Nil est-il appelé « yeor » ?",
+    "q": "Selon Rachi, pourquoi le Nil est-il appelé « yeor » ?",
     "a": "Parce que seul le Nil est ainsi nommé, tous les canaux d'Égypte étant faits de main d'homme",
     "w": [
      "Parce que le Nil coule du nord au sud",
@@ -424,10 +424,10 @@
     "proof": [
      "נילוס"
     ],
-    "x": "Rachi sur Genèse 41:1 : les autres fleuves ne sont pas appelés ainsi, sauf le Nil, parce que tout le pays est creusé de canaux par la main de l'homme."
+    "x": "Rachi sur Genèse 41:1 : les autres fleuves ne sont pas appelés ainsi, sauf le Nil, parce que tout le pays est creusé de canaux par la main de l'homme."
    },
    {
-    "q": "Selon Rachi, que signifie « il n'y avait personne pour les interpréter à Pharaon » ?",
+    "q": "Selon Rachi, que signifie « il n'y avait personne pour les interpréter à Pharaon » ?",
     "a": "Ils l'interprétaient, mais leur interprétation n'entrait pas dans son oreille",
     "w": [
      "Ils ne pouvaient absolument pas l'interpréter",
@@ -438,10 +438,10 @@
     "proof": [
      "פותרים היו אותם"
     ],
-    "x": "Rachi sur Genèse 41:8 : ils les interprétaient, mais pas pour Pharaon : leur voix n'entrait pas dans son oreille."
+    "x": "Rachi sur Genèse 41:8 : ils les interprétaient, mais pas pour Pharaon : leur voix n'entrait pas dans son oreille."
    },
    {
-    "q": "Selon Rachi, qu'est-ce que « le second char » dans lequel Joseph monte ?",
+    "q": "Selon Rachi, qu'est-ce que « le second char » dans lequel Joseph monte ?",
     "a": "Celui qui suit le char de Pharaon, juste à côté du sien",
     "w": [
      "Celui qui précède le char de Pharaon",
@@ -452,10 +452,10 @@
     "proof": [
      "השניה למרכבתו"
     ],
-    "x": "Rachi sur Genèse 41:43 : le second après son char, qui marche à côté du sien."
+    "x": "Rachi sur Genèse 41:43 : le second après son char, qui marche à côté du sien."
    },
    {
-    "q": "Selon Rachi, pourquoi Joseph se détourne-t-il de ses frères pour pleurer ?",
+    "q": "Selon Rachi, pourquoi Joseph se détourne-t-il de ses frères pour pleurer ?",
     "a": "Pour qu'ils ne le voient pas pleurer",
     "w": [
      "Pour cacher sa colère",
@@ -466,10 +466,10 @@
     "proof": [
      "שלא יראוהו בוכה"
     ],
-    "x": "Rachi sur Genèse 42:24 : il s'éloigna d'eux, pour qu'ils ne le voient pas pleurer."
+    "x": "Rachi sur Genèse 42:24 : il s'éloigna d'eux, pour qu'ils ne le voient pas pleurer."
    },
    {
-    "q": "Selon Rachi, pourquoi Joseph fit-il attacher Siméon « sous leurs yeux » seulement ?",
+    "q": "Selon Rachi, pourquoi Joseph fit-il attacher Siméon « sous leurs yeux » seulement ?",
     "a": "Car après leur départ, il le libéra, le nourrit et lui donna à boire",
     "w": [
      "Car il le garda enchaîné jusqu'à leur retour",
@@ -480,7 +480,7 @@
     "proof": [
      "לא אסרו אלא לעיניהם"
     ],
-    "x": "Rachi sur Genèse 42:24 : il ne le lia que devant eux ; quand ils furent partis, on le fit sortir, on lui donna à manger et à boire."
+    "x": "Rachi sur Genèse 42:24 : il ne le lia que devant eux ; quand ils furent partis, on le fit sortir, on lui donna à manger et à boire."
    }
   ]
  }

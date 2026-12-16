@@ -131,9 +131,9 @@
         var errors = [];
         if (!recit || typeof recit !== 'object') return ['pas un objet'];
         ['id', 'titre', 'sousTitre', 'auteur'].forEach(function (k) {
-            if (typeof recit[k] !== 'string' || !recit[k].trim()) errors.push('champ manquant : ' + k);
+            if (typeof recit[k] !== 'string' || !recit[k].trim()) errors.push('champ manquant : ' + k);
         });
-        if (NIVEAUX.indexOf(recit.niveau) < 0) errors.push('niveau inconnu : ' + recit.niveau);
+        if (NIVEAUX.indexOf(recit.niveau) < 0) errors.push('niveau inconnu : ' + recit.niveau);
         if (!Array.isArray(recit.chapitres) || recit.chapitres.length < 2) errors.push('il faut au moins deux chapitres');
         var fiches = recit.fiches || {};
         (recit.chapitres || []).forEach(function (ch, ci) {
@@ -154,17 +154,17 @@
             });
         });
         links(recit).forEach(function (l) {
-            if (LINK_KINDS.indexOf(l.kind) < 0) errors.push('lien de sorte inconnue : ' + l.kind + ':' + l.id);
-            else if (l.kind === 'fiche' && !fiches[l.id]) errors.push('fiche introuvable : ' + l.id);
-            else if (l.kind === 'evt' && knownEvents && !knownEvents.has(l.id)) errors.push('événement introuvable : ' + l.id);
+            if (LINK_KINDS.indexOf(l.kind) < 0) errors.push('lien de sorte inconnue : ' + l.kind + ':' + l.id);
+            else if (l.kind === 'fiche' && !fiches[l.id]) errors.push('fiche introuvable : ' + l.id);
+            else if (l.kind === 'evt' && knownEvents && !knownEvents.has(l.id)) errors.push('événement introuvable : ' + l.id);
         });
         Object.keys(fiches).forEach(function (id) {
             var f = fiches[id];
-            if (!f || !f.titre || !f.texte) errors.push('fiche incomplète : ' + id);
+            if (!f || !f.titre || !f.texte) errors.push('fiche incomplète : ' + id);
             if (f && f.image && !f.legende) errors.push('fiche ' + id + ' : image sans légende');
         });
         if (!Array.isArray(recit.evenements) || recit.evenements.length < 5) errors.push('il faut au moins cinq événements pour le quiz');
-        else if (knownEvents) recit.evenements.forEach(function (id) { if (!knownEvents.has(id)) errors.push('événement du quiz introuvable : ' + id); });
+        else if (knownEvents) recit.evenements.forEach(function (id) { if (!knownEvents.has(id)) errors.push('événement du quiz introuvable : ' + id); });
         return errors;
     }
 

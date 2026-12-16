@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Qui s'approche de Joseph pour plaider en faveur de Benjamin ?",
+    "q": "Qui s'approche de Joseph pour plaider en faveur de Benjamin ?",
     "a": {
      "t": "Juda",
      "he": "יְהוּדָה"
@@ -30,7 +30,7 @@
     "x": "Juda s'approcha de Joseph et lui offrit de rester esclave à la place de Benjamin."
    },
    {
-    "q": "Que dit Joseph à ses frères pour se faire connaître ?",
+    "q": "Que dit Joseph à ses frères pour se faire connaître ?",
     "a": "« Je suis Joseph »",
     "w": [
      "« Je suis le vice-roi d'Égypte »",
@@ -41,10 +41,10 @@
     "proof": [
      "Je suis Joseph"
     ],
-    "x": "« Je suis Joseph ! Mon père vit-il encore ? » Ses frères ne purent lui répondre, tant ils étaient troublés."
+    "x": "« Je suis Joseph ! Mon père vit-il encore ? » Ses frères ne purent lui répondre, tant ils étaient troublés."
    },
    {
-    "q": "Quel âge Jacob déclare-t-il à Pharaon ?",
+    "q": "Quel âge Jacob déclare-t-il à Pharaon ?",
     "a": "Cent trente ans",
     "w": [
      "Cent dix ans",
@@ -55,10 +55,10 @@
     "proof": [
      "cent trente ans"
     ],
-    "x": "« Le nombre des années de mes pérégrinations : cent trente ans. »"
+    "x": "« Le nombre des années de mes pérégrinations : cent trente ans. »"
    },
    {
-    "q": "Combien de personnes de la maison de Jacob se trouvent réunies en Égypte ?",
+    "q": "Combien de personnes de la maison de Jacob se trouvent réunies en Égypte ?",
     "a": "Soixante-dix",
     "w": [
      "Soixante-six",
@@ -69,10 +69,10 @@
     "proof": [
      "soixante-dix"
     ],
-    "x": "Total des individus de la maison de Jacob réunis en Égypte : soixante-dix."
+    "x": "Total des individus de la maison de Jacob réunis en Égypte : soixante-dix."
    },
    {
-    "q": "Dans quelle province Pharaon propose-t-il d'établir le père et les frères de Joseph ?",
+    "q": "Dans quelle province Pharaon propose-t-il d'établir le père et les frères de Joseph ?",
     "a": {
      "t": "Gessen",
      "he": "גֹּשֶׁן"
@@ -98,7 +98,7 @@
     "x": "« Qu'ils habitent la terre de Gessen. »"
    },
    {
-    "q": "Que propose Juda à Joseph, pour que Benjamin reparte ?",
+    "q": "Que propose Juda à Joseph, pour que Benjamin reparte ?",
     "a": "De rester esclave à sa place",
     "w": [
      "De donner tout son argent",
@@ -112,7 +112,7 @@
     "x": "Il ne supporte pas de voir le malheur de son père."
    },
    {
-    "q": "Que dit Joseph à ses frères, sur la raison de sa venue en Égypte ?",
+    "q": "Que dit Joseph à ses frères, sur la raison de sa venue en Égypte ?",
     "a": "Que ce n'est pas eux, mais Dieu, qui l'a fait venir",
     "w": [
      "Que c'est Pharaon, par un songe",
@@ -126,7 +126,7 @@
     "x": "Dieu l'a fait devenir le père de Pharaon."
    },
    {
-    "q": "Que fait Joseph à Benjamin, quand il se fait connaître ?",
+    "q": "Que fait Joseph à Benjamin, quand il se fait connaître ?",
     "a": "Il se jette à son cou et pleure",
     "w": [
      "Il lui offre sa robe et le bénit",
@@ -140,7 +140,7 @@
     "x": "Benjamin pleure aussi dans ses bras."
    },
    {
-    "q": "Que promet Dieu à Jacob, au sujet de sa mort, en Égypte ?",
+    "q": "Que promet Dieu à Jacob, au sujet de sa mort, en Égypte ?",
     "a": "Que Joseph lui fermera les yeux",
     "w": [
      "Que Benjamin l'enterrera à Hébron",
@@ -151,10 +151,10 @@
     "proof": [
      "Joseph qui te fermera les yeux"
     ],
-    "x": "Dieu lui dit : « Moi-même, je descendrai avec toi en Égypte. »"
+    "x": "Dieu lui dit : « Moi-même, je descendrai avec toi en Égypte. »"
    },
    {
-    "q": "Que répondent les frères de Joseph à Pharaon, sur leurs occupations ?",
+    "q": "Que répondent les frères de Joseph à Pharaon, sur leurs occupations ?",
     "a": "Qu'ils sont une famille de bergers",
     "w": [
      "Qu'ils sont une famille de marchands",
@@ -170,7 +170,7 @@
   ],
   "2": [
    {
-    "q": "Que donne Joseph à Benjamin, en plus de cinq habillements de rechange ?",
+    "q": "Que donne Joseph à Benjamin, en plus de cinq habillements de rechange ?",
     "a": "Trois cents pièces d'argent",
     "w": [
      "Cent pièces d'or",
@@ -182,10 +182,10 @@
      "trois cents pièces d'argent",
      "cinq habillements"
     ],
-    "x": "À ses frères, il donne des habillements de rechange ; à Benjamin, beaucoup plus."
+    "x": "À ses frères, il donne des habillements de rechange ; à Benjamin, beaucoup plus."
    },
    {
-    "q": "Qui Jacob envoie-t-il devant lui vers Joseph, pour préparer l'entrée de Gessen ?",
+    "q": "Qui Jacob envoie-t-il devant lui vers Joseph, pour préparer l'entrée de Gessen ?",
     "a": {
      "t": "Juda",
      "he": "יְהוּדָה"
@@ -212,7 +212,7 @@
     "x": "Jacob avait envoyé Juda en avant, vers Joseph, pour qu'il lui préparât l'entrée de Gessen."
    },
    {
-    "q": "Que fait Jacob à Beer-Chéva avant de descendre en Égypte ?",
+    "q": "Que fait Jacob à Beer-Chéva avant de descendre en Égypte ?",
     "a": "Il offre des sacrifices au Dieu de son père Isaac",
     "w": [
      "Il construit un puits et le nomme Chéva",
@@ -227,7 +227,7 @@
     "x": "Israël partit avec tout ce qui lui appartenait et offrit des sacrifices au Dieu de son père Isaac."
    },
    {
-    "q": "Que dit Jacob en revoyant Joseph vivant ?",
+    "q": "Que dit Jacob en revoyant Joseph vivant ?",
     "a": "Qu'il peut maintenant mourir, après avoir vu son visage",
     "w": [
      "Qu'il veut s'installer en Égypte pour toujours",
@@ -241,7 +241,7 @@
     "x": "« Maintenant, je puis mourir, après avoir vu ton visage, car tu vis encore. »"
    },
    {
-    "q": "Quelle part des produits les Égyptiens doivent-ils donner à Pharaon, d'après la loi de Joseph ?",
+    "q": "Quelle part des produits les Égyptiens doivent-ils donner à Pharaon, d'après la loi de Joseph ?",
     "a": "Un cinquième",
     "w": [
      "Un dixième",
@@ -255,7 +255,7 @@
     "x": "Les quatre autres parts leur servent à ensemencer les champs et à nourrir leurs familles."
    },
    {
-    "q": "Combien d'ânes chargés de produits d'Égypte Joseph envoie-t-il à son père ?",
+    "q": "Combien d'ânes chargés de produits d'Égypte Joseph envoie-t-il à son père ?",
     "a": "Dix ânes et dix ânesses",
     "w": [
      "Cinq ânes et cinq ânesses",
@@ -269,7 +269,7 @@
     "x": "Les ânesses portent du blé, du pain et des vivres."
    },
    {
-    "q": "Combien d'années de famine reste-t-il encore, selon Joseph ?",
+    "q": "Combien d'années de famine reste-t-il encore, selon Joseph ?",
     "a": "Cinq années",
     "w": [
      "Sept années",
@@ -283,7 +283,7 @@
     "x": "Il promet à sa famille de la nourrir à Gessen."
    },
    {
-    "q": "Combien de personnes comptent les fils de Rachel, nés à Jacob ?",
+    "q": "Combien de personnes comptent les fils de Rachel, nés à Jacob ?",
     "a": "Quatorze en tout",
     "w": [
      "Seize en tout",
@@ -297,7 +297,7 @@
     "x": "Ce sont Joseph, Benjamin et leurs fils."
    },
    {
-    "q": "Combien de personnes comptent les fils de Bilha, la servante de Rachel ?",
+    "q": "Combien de personnes comptent les fils de Bilha, la servante de Rachel ?",
     "a": "Sept en tout",
     "w": [
      "Seize en tout",
@@ -311,7 +311,7 @@
     "x": "Laban l'avait donnée à Rachel sa fille."
    },
    {
-    "q": "Qui sont les deux fils de Rachel, épouse de Jacob ?",
+    "q": "Qui sont les deux fils de Rachel, épouse de Jacob ?",
     "a": {
      "t": "Joseph et Benjamin",
      "he": "יוֹסֵף"
@@ -339,8 +339,8 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, sur quel ton Juda s'adresse-t-il à Joseph ?",
-    "a": "Avec dureté : il lui parle rudement",
+    "q": "Selon Rachi, sur quel ton Juda s'adresse-t-il à Joseph ?",
+    "a": "Avec dureté : il lui parle rudement",
     "w": [
      "Avec une humilité complète, en se prosternant",
      "En pleurant, la voix brisée",
@@ -350,10 +350,10 @@
     "proof": [
      "קשות"
     ],
-    "x": "Rachi sur Genèse 44:18 : « ne t'irrite pas contre ton serviteur » : de là on apprend qu'il lui parla durement."
+    "x": "Rachi sur Genèse 44:18 : « ne t'irrite pas contre ton serviteur » : de là on apprend qu'il lui parla durement."
    },
    {
-    "q": "Selon Rachi, pourquoi Joseph fait-il sortir tous les Égyptiens avant de se faire connaître à ses frères ?",
+    "q": "Selon Rachi, pourquoi Joseph fait-il sortir tous les Égyptiens avant de se faire connaître à ses frères ?",
     "a": "Pour ne pas que ses frères aient honte de lui être connus devant les Égyptiens",
     "w": [
      "Pour que les Égyptiens n'apprennent pas qu'il était hébreu",
@@ -365,10 +365,10 @@
      "מתבישין",
      "מצרים"
     ],
-    "x": "Rachi sur Genèse 45:1 : il ne pouvait supporter que les Égyptiens entendent ses frères humiliés lorsqu'il se ferait connaître à eux."
+    "x": "Rachi sur Genèse 45:1 : il ne pouvait supporter que les Égyptiens entendent ses frères humiliés lorsqu'il se ferait connaître à eux."
    },
    {
-    "q": "Selon Rachi, pourquoi les frères restent-ils sans voix quand Joseph se fait connaître ?",
+    "q": "Selon Rachi, pourquoi les frères restent-ils sans voix quand Joseph se fait connaître ?",
     "a": "Par honte devant lui",
     "w": [
      "Par peur de la vengeance de Pharaon",
@@ -379,10 +379,10 @@
     "proof": [
      "הבושה"
     ],
-    "x": "Rachi sur Genèse 45:3 : ils furent troublés « par honte » devant lui."
+    "x": "Rachi sur Genèse 45:3 : ils furent troublés « par honte » devant lui."
    },
    {
-    "q": "Selon Rachi, pourquoi la Torah dit-elle que Jacob offre des sacrifices « au Dieu de son père Isaac » et non d'Abraham ?",
+    "q": "Selon Rachi, pourquoi la Torah dit-elle que Jacob offre des sacrifices « au Dieu de son père Isaac » et non d'Abraham ?",
     "a": "Pour enseigner qu'on doit plus d'honneur à son père qu'à son grand-père",
     "w": [
      "Parce qu'Isaac vivait encore et avait demandé ces sacrifices",
@@ -394,10 +394,10 @@
      "בכבוד אביו",
      "זקנו"
     ],
-    "x": "Rachi sur Genèse 46:1 : on est tenu d'honorer son père plus que son grand-père ; c'est pourquoi la Torah mentionne Isaac et non Abraham."
+    "x": "Rachi sur Genèse 46:1 : on est tenu d'honorer son père plus que son grand-père ; c'est pourquoi la Torah mentionne Isaac et non Abraham."
    },
    {
-    "q": "Selon Rachi, pourquoi Jacob ne se jette-t-il pas au cou de Joseph, alors que Joseph pleure longuement sur le sien ?",
+    "q": "Selon Rachi, pourquoi Jacob ne se jette-t-il pas au cou de Joseph, alors que Joseph pleure longuement sur le sien ?",
     "a": "Parce qu'il était en train de réciter le Chéma",
     "w": [
      "Parce qu'il ne reconnaissait pas son fils",
@@ -409,10 +409,10 @@
      "נפל על צוארי",
      "קורא את שמע"
     ],
-    "x": "Rachi sur Genèse 46:29 : Jacob ne tomba pas sur le cou de Joseph et ne l'embrassa pas : nos Sages disent qu'il lisait le Chéma."
+    "x": "Rachi sur Genèse 46:29 : Jacob ne tomba pas sur le cou de Joseph et ne l'embrassa pas : nos Sages disent qu'il lisait le Chéma."
    },
    {
-    "q": "Selon Rachi, que signifie « tu es comme Pharaon » dans les paroles de Juda ?",
+    "q": "Selon Rachi, que signifie « tu es comme Pharaon » dans les paroles de Juda ?",
     "a": "Qu'à la fin Joseph sera frappé de lèpre, comme Pharaon",
     "w": [
      "Que Joseph est aussi puissant que le roi",
@@ -423,10 +423,10 @@
     "proof": [
      "סופך ללקות עליו בצרעת"
     ],
-    "x": "Rachi sur Genèse 44:18 : selon le sens simple, tu es aussi grand que le roi ; autrement, tu seras frappé de lèpre comme Pharaon à cause de Sara."
+    "x": "Rachi sur Genèse 44:18 : selon le sens simple, tu es aussi grand que le roi ; autrement, tu seras frappé de lèpre comme Pharaon à cause de Sara."
    },
    {
-    "q": "Selon Rachi, que montre Joseph à ses frères pour les convaincre qu'il est bien Joseph ?",
+    "q": "Selon Rachi, que montre Joseph à ses frères pour les convaincre qu'il est bien Joseph ?",
     "a": "Qu'il est circoncis comme eux, et qu'il parle la langue sainte",
     "w": [
      "Qu'il porte la robe de leur père",
@@ -437,10 +437,10 @@
     "proof": [
      "מהול ככם"
     ],
-    "x": "Rachi sur Genèse 45:12 : par mon honneur, et parce que je suis circoncis comme vous ; et aussi parce que c'est ma bouche qui vous parle en hébreu."
+    "x": "Rachi sur Genèse 45:12 : par mon honneur, et parce que je suis circoncis comme vous ; et aussi parce que c'est ma bouche qui vous parle en hébreu."
    },
    {
-    "q": "Selon Rachi, pourquoi Jacob offre-t-il des sacrifices au Dieu d'Isaac et non d'Abraham ?",
+    "q": "Selon Rachi, pourquoi Jacob offre-t-il des sacrifices au Dieu d'Isaac et non d'Abraham ?",
     "a": "Parce qu'on doit plus d'honneur à son père qu'à son grand-père",
     "w": [
      "Parce qu'Abraham n'était pas son père",
@@ -451,10 +451,10 @@
     "proof": [
      "חיב אדם בכבוד אביו"
     ],
-    "x": "Rachi sur Genèse 46:1 : on doit plus d'honneur à son père qu'à son grand-père ; c'est pourquoi il est écrit Isaac et non Abraham."
+    "x": "Rachi sur Genèse 46:1 : on doit plus d'honneur à son père qu'à son grand-père ; c'est pourquoi il est écrit Isaac et non Abraham."
    },
    {
-    "q": "Selon Rachi, pourquoi Jacob était-il tourmenté de descendre en Égypte ?",
+    "q": "Selon Rachi, pourquoi Jacob était-il tourmenté de descendre en Égypte ?",
     "a": "Parce qu'il souffrait de devoir quitter la terre d'Israël",
     "w": [
      "Parce qu'il craignait la colère de Pharaon",
@@ -465,10 +465,10 @@
     "proof": [
      "מצר על שנזקק לצאת לחוצה לארץ"
     ],
-    "x": "Rachi sur Genèse 46:3 : il souffrait d'avoir à sortir hors du pays d'Israël."
+    "x": "Rachi sur Genèse 46:3 : il souffrait d'avoir à sortir hors du pays d'Israël."
    },
    {
-    "q": "Selon Rachi, que signifie « les années de mes pérégrinations » dans les paroles de Jacob à Pharaon ?",
+    "q": "Selon Rachi, que signifie « les années de mes pérégrinations » dans les paroles de Jacob à Pharaon ?",
     "a": "Les années où j'ai vécu en étranger",
     "w": [
      "Les années où j'ai servi Laban",
@@ -479,7 +479,7 @@
     "proof": [
      "ימי גרותי"
     ],
-    "x": "Rachi sur Genèse 47:9 : les jours de mon séjour d'étranger : toute ma vie, j'ai été étranger dans le pays."
+    "x": "Rachi sur Genèse 47:9 : les jours de mon séjour d'étranger : toute ma vie, j'ai été étranger dans le pays."
    }
   ]
  }

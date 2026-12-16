@@ -4,8 +4,8 @@
  "levels": {
   "1": [
    {
-    "q": "Pour quels défunts un prêtre peut-il se rendre impur ?",
-    "a": "Pour ses parents les plus proches : mère, père, fils, fille ou frère",
+    "q": "Pour quels défunts un prêtre peut-il se rendre impur ?",
+    "a": "Pour ses parents les plus proches : mère, père, fils, fille ou frère",
     "w": [
      "Pour tous ses concitoyens et amis du camp",
      "Pour tout homme mort dans le camp d'Israël, sans exception",
@@ -18,7 +18,7 @@
     "x": "Hors de ces proches, nul prêtre ne doit se souiller par le cadavre d'un de ses concitoyens."
    },
    {
-    "q": "Quel jour du premier mois la Pâque est-elle offerte au Seigneur ?",
+    "q": "Quel jour du premier mois la Pâque est-elle offerte au Seigneur ?",
     "a": "Le quatorze, vers le soir",
     "w": [
      "Le quinze, au matin",
@@ -32,7 +32,7 @@
     "x": "Le quinzième jour commence la fête des Azymes, durant sept jours."
    },
    {
-    "q": "Combien de semaines compte-t-on entre l'offrande de l'ômer et la fête suivante ?",
+    "q": "Combien de semaines compte-t-on entre l'offrande de l'ômer et la fête suivante ?",
     "a": "Sept semaines entières",
     "w": [
      "Cinq semaines entières",
@@ -46,7 +46,7 @@
     "x": "On compte à partir du lendemain de la fête, le jour de l'ômer du balancement."
    },
    {
-    "q": "Combien de jours demeure-t-on sous des tentes à la fête du septième mois ?",
+    "q": "Combien de jours demeure-t-on sous des tentes à la fête du septième mois ?",
     "a": "Sept jours",
     "w": [
      "Trois jours",
@@ -60,7 +60,7 @@
     "x": "« Tout indigène en Israël demeurera sous la tente. »"
    },
    {
-    "q": "Que fait-on du blasphémateur, selon l'ordre donné à Moïse ?",
+    "q": "Que fait-on du blasphémateur, selon l'ordre donné à Moïse ?",
     "a": "On l'emmène hors du camp et on le lapide",
     "w": [
      "On l'enferme dans le sanctuaire sept jours",
@@ -75,12 +75,12 @@
     "x": "Ceux qui l'ont entendu imposent leurs mains sur sa tête."
    },
    {
-    "q": "Que dit la Torah d'un animal qui aurait un défaut, destiné au sacrifice ?",
-    "a": "Qu'on ne doit pas l'offrir : il ne sera pas agréé",
+    "q": "Que dit la Torah d'un animal qui aurait un défaut, destiné au sacrifice ?",
+    "a": "Qu'on ne doit pas l'offrir : il ne sera pas agréé",
     "w": [
-     "Qu'on doit l'offrir : il sera agréé en dernier",
-     "Qu'on doit le vendre : il sera racheté au sanctuaire",
-     "Qu'on doit le garder : il sera offert plus tard"
+     "Qu'on doit l'offrir : il sera agréé en dernier",
+     "Qu'on doit le vendre : il sera racheté au sanctuaire",
+     "Qu'on doit le garder : il sera offert plus tard"
     ],
     "ref": "22:20",
     "proof": [
@@ -89,7 +89,7 @@
     "x": "Tout animal défectueux est écarté de l'autel."
    },
    {
-    "q": "Que ne doit-on pas égorger le même jour, parmi le gros et le menu bétail ?",
+    "q": "Que ne doit-on pas égorger le même jour, parmi le gros et le menu bétail ?",
     "a": "L'animal avec son petit",
     "w": [
      "Deux animaux de la même espèce",
@@ -103,7 +103,7 @@
     "x": "Cette règle vaut pour le gros comme pour le menu bétail."
    },
    {
-    "q": "Que ne doit-on pas faire de son saint nom, selon l'Éternel ?",
+    "q": "Que ne doit-on pas faire de son saint nom, selon l'Éternel ?",
     "a": "Le déshonorer",
     "w": [
      "L'écrire",
@@ -117,7 +117,7 @@
     "x": "Afin qu'il soit sanctifié au milieu des enfants d'Israël."
    },
    {
-    "q": "Que fait-on pendant six jours, avant le septième jour de repos solennel ?",
+    "q": "Que fait-on pendant six jours, avant le septième jour de repos solennel ?",
     "a": "On se livre au travail",
     "w": [
      "On se livre à la prière",
@@ -131,7 +131,7 @@
     "x": "Le septième jour est le Sabbat de l'Éternel."
    },
    {
-    "q": "Que doivent faire les Israélites le dixième jour du septième mois, jour des Expiations ?",
+    "q": "Que doivent faire les Israélites le dixième jour du septième mois, jour des Expiations ?",
     "a": "Mortifier leurs personnes",
     "w": [
      "Dresser des tentes",
@@ -147,7 +147,7 @@
   ],
   "2": [
    {
-    "q": "Combien de jours compte-t-on jusqu'au lendemain de la septième semaine ?",
+    "q": "Combien de jours compte-t-on jusqu'au lendemain de la septième semaine ?",
     "a": "Cinquante jours",
     "w": [
      "Quarante-neuf jours",
@@ -161,7 +161,7 @@
     "x": "On offre alors à l'Éternel une oblation nouvelle."
    },
    {
-    "q": "Qu'a-t-on le premier jour du septième mois, selon la Torah ?",
+    "q": "Qu'a-t-on le premier jour du septième mois, selon la Torah ?",
     "a": "Un repos solennel, commémoré par une fanfare",
     "w": [
      "Un jeûne complet avec mortification des personnes",
@@ -175,7 +175,7 @@
     "x": "Ce jour-là est une convocation sainte."
    },
    {
-    "q": "Quelles branches prend-on le premier jour, selon le verset 23:40 ?",
+    "q": "Quelles branches prend-on le premier jour, selon le verset 23:40 ?",
     "a": "Du fruit de l'arbre hadar, des branches de palmier, des rameaux d'aboth et des saules de rivière",
     "w": [
      "Du blé nouveau, des rameaux d'olivier, de la vigne et du figuier",
@@ -190,7 +190,7 @@
     "x": "On se réjouit en présence de l'Éternel pendant sept jours."
    },
    {
-    "q": "Combien de gâteaux prépare-t-on pour la table des pains de proposition, et combien chacun contient-il ?",
+    "q": "Combien de gâteaux prépare-t-on pour la table des pains de proposition, et combien chacun contient-il ?",
     "a": "Douze gâteaux de deux dixièmes chacun",
     "w": [
      "Sept gâteaux de dix dixièmes chacun",
@@ -205,7 +205,7 @@
     "x": "Ils sont faits de fleur de farine."
    },
    {
-    "q": "Comment s'appelle la mère du blasphémateur, de la tribu de Dan ?",
+    "q": "Comment s'appelle la mère du blasphémateur, de la tribu de Dan ?",
     "a": {
      "t": "Chelomith",
      "he": "שְׁלֹמִית"
@@ -231,7 +231,7 @@
     "x": "Elle est fille de Dibri."
    },
    {
-    "q": "Pourquoi le prêtre doit-il être tenu pour saint ?",
+    "q": "Pourquoi le prêtre doit-il être tenu pour saint ?",
     "a": "Parce que c'est lui qui offre le pain de son Dieu",
     "w": [
      "Parce que c'est lui qui juge les procès de son peuple",
@@ -245,7 +245,7 @@
     "x": "Il est saint parce que l'Éternel est saint."
    },
    {
-    "q": "Que ne doit pas faire le grand prêtre, qui porte le sacre de l'huile d'onction ?",
+    "q": "Que ne doit pas faire le grand prêtre, qui porte le sacre de l'huile d'onction ?",
     "a": "Quitter le sanctuaire",
     "w": [
      "Entrer dans le sanctuaire",
@@ -259,7 +259,7 @@
     "x": "Il ne doit pas ravaler le sanctuaire de son Dieu."
    },
    {
-    "q": "Que ne fait-on pas le premier jour de la fête des Azymes, selon la convocation sainte ?",
+    "q": "Que ne fait-on pas le premier jour de la fête des Azymes, selon la convocation sainte ?",
     "a": "Aucune œuvre servile",
     "w": [
      "Aucune prière",
@@ -273,7 +273,7 @@
     "x": "Il y a pour vous convocation sainte."
    },
    {
-    "q": "Quand fête-t-on la fête du Seigneur qui dure sept jours, après la récolte ?",
+    "q": "Quand fête-t-on la fête du Seigneur qui dure sept jours, après la récolte ?",
     "a": "Le quinzième jour du septième mois",
     "w": [
      "Le dixième jour du septième mois",
@@ -287,7 +287,7 @@
     "x": "Le premier jour, il y a chômage."
    },
    {
-    "q": "Que met-on sur chaque rangée des pains de proposition ?",
+    "q": "Que met-on sur chaque rangée des pains de proposition ?",
     "a": "De l'encens pur, en mémorial",
     "w": [
      "De l'huile pure, en mémorial",
@@ -303,7 +303,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, que montre la répétition « dis… et tu leur diras » à propos des prêtres ?",
+    "q": "Selon Rachi, que montre la répétition « dis… et tu leur diras » à propos des prêtres ?",
     "a": "Que les adultes doivent veiller sur les enfants pour les avertir",
     "w": [
      "Que seuls les prêtres doivent être avertis",
@@ -314,10 +314,10 @@
     "proof": [
      "להזהיר גדולים על הקטנים"
     ],
-    "x": "Rachi sur Lévitique 21:1 : « dis… et dis-leur » : pour avertir les grands à propos des petits."
+    "x": "Rachi sur Lévitique 21:1 : « dis… et dis-leur » : pour avertir les grands à propos des petits."
    },
    {
-    "q": "Selon Rachi, pourquoi balance-t-on la gerbe de l'ômer dans toutes les directions ?",
+    "q": "Selon Rachi, pourquoi balance-t-on la gerbe de l'ômer dans toutes les directions ?",
     "a": "Pour arrêter les mauvais vents, et vers le haut et le bas pour arrêter les mauvaises rosées",
     "w": [
      "Pour montrer que Dieu est partout dans le monde",
@@ -328,10 +328,10 @@
     "proof": [
      "רוחות רעות"
     ],
-    "x": "Rachi sur Lévitique 23:11 : on la fait aller et venir pour arrêter les mauvais vents, monter et descendre pour arrêter les mauvaises rosées."
+    "x": "Rachi sur Lévitique 23:11 : on la fait aller et venir pour arrêter les mauvais vents, monter et descendre pour arrêter les mauvaises rosées."
    },
    {
-    "q": "Selon Rachi, quel fruit est « le fruit de l'arbre hadar » ?",
+    "q": "Selon Rachi, quel fruit est « le fruit de l'arbre hadar » ?",
     "a": "L'étrog (cédrat), fruit qui reste sur l'arbre d'une année à l'autre",
     "w": [
      "La grenade, fruit des sept espèces",
@@ -342,10 +342,10 @@
     "proof": [
      "אתרוג"
     ],
-    "x": "Rachi sur Lévitique 23:40 : « hadar » : celui qui demeure (hadar) sur l'arbre d'une année à l'autre : c'est l'étrog."
+    "x": "Rachi sur Lévitique 23:40 : « hadar » : celui qui demeure (hadar) sur l'arbre d'une année à l'autre : c'est l'étrog."
    },
    {
-    "q": "Selon Rachi, que sont les « tentes » dans lesquelles Dieu a fait demeurer les enfants d'Israël ?",
+    "q": "Selon Rachi, que sont les « tentes » dans lesquelles Dieu a fait demeurer les enfants d'Israël ?",
     "a": "Les nuées de gloire",
     "w": [
      "Les tentes de peaux de bélier",
@@ -356,10 +356,10 @@
     "proof": [
      "ענני כבוד"
     ],
-    "x": "Rachi sur Lévitique 23:43 : « car dans des cabanes j'ai fait habiter » : ce sont les nuées de gloire."
+    "x": "Rachi sur Lévitique 23:43 : « car dans des cabanes j'ai fait habiter » : ce sont les nuées de gloire."
    },
    {
-    "q": "Selon Rachi, pourquoi la mère du blasphémateur s'appelle-t-elle Chelomith, fille de Dibri ?",
+    "q": "Selon Rachi, pourquoi la mère du blasphémateur s'appelle-t-elle Chelomith, fille de Dibri ?",
     "a": "Parce qu'elle bavardait et saluait tout le monde, d'où sa faute",
     "w": [
      "Parce qu'elle était née en Égypte, fille d'un prêtre",
@@ -371,10 +371,10 @@
      "שלמית",
      "דברנית"
     ],
-    "x": "Rachi sur Lévitique 24:11 : elle bavardait, saluait tout le monde (« chalom aleikh ») et parlait avec chacun ; c'est pourquoi elle a failli."
+    "x": "Rachi sur Lévitique 24:11 : elle bavardait, saluait tout le monde (« chalom aleikh ») et parlait avec chacun ; c'est pourquoi elle a failli."
    },
    {
-    "q": "Selon Rachi, que précise « fils d'Aaron » pour les prêtres concernés par l'interdit ?",
+    "q": "Selon Rachi, que précise « fils d'Aaron » pour les prêtres concernés par l'interdit ?",
     "a": "Les fils, et non les filles d'Aaron",
     "w": [
      "Les filles, et non les fils d'Aaron",
@@ -385,10 +385,10 @@
     "proof": [
      "ולא בנות אהרן"
     ],
-    "x": "Rachi sur Lévitique 21:1 : « fils d'Aaron » : et non les filles d'Aaron."
+    "x": "Rachi sur Lévitique 21:1 : « fils d'Aaron » : et non les filles d'Aaron."
    },
    {
-    "q": "Selon Rachi, que montre « et je serai sanctifié » dans « ne profanez pas mon saint nom » ?",
+    "q": "Selon Rachi, que montre « et je serai sanctifié » dans « ne profanez pas mon saint nom » ?",
     "a": "Qu'il faut se livrer à la mort plutôt que de transgresser",
     "w": [
      "Qu'il faut se cacher plutôt que de transgresser",
@@ -399,10 +399,10 @@
     "proof": [
      "מסר עצמך וקדש שמי"
     ],
-    "x": "Rachi sur Lévitique 22:32 : livre-toi et sanctifie mon nom : on se livre pour mourir plutôt que de transgresser."
+    "x": "Rachi sur Lévitique 22:32 : livre-toi et sanctifie mon nom : on se livre pour mourir plutôt que de transgresser."
    },
    {
-    "q": "Selon Rachi, pourquoi la Torah dit-elle « les fêtes de l'Éternel » ?",
+    "q": "Selon Rachi, pourquoi la Torah dit-elle « les fêtes de l'Éternel » ?",
     "a": "Pour que les Israélites les enseignent, en intercalant l'année pour les exilés montant en pèlerinage",
     "w": [
      "Pour que les Israélites les chantent, en sonnant du cor pour les voyageurs partant en pèlerinage",
@@ -413,10 +413,10 @@
     "proof": [
      "שמעברים את השנה"
     ],
-    "x": "Rachi sur Lévitique 23:2 : il a fait des fêtes pour qu'Israël s'y instruise, et que l'on intercale l'année pour les exilés qui montent en pèlerinage."
+    "x": "Rachi sur Lévitique 23:2 : il a fait des fêtes pour qu'Israël s'y instruise, et que l'on intercale l'année pour les exilés qui montent en pèlerinage."
    },
    {
-    "q": "Selon Rachi, que montre « sept semaines complètes » pour le compte de l'ômer ?",
+    "q": "Selon Rachi, que montre « sept semaines complètes » pour le compte de l'ômer ?",
     "a": "Qu'on commence à compter dès le soir",
     "w": [
      "Qu'on commence à compter dès l'aube",
@@ -427,10 +427,10 @@
     "proof": [
      "מתחיל ומונה מבערב"
     ],
-    "x": "Rachi sur Lévitique 23:15 : qu'on compte à partir du soir, car sinon elles ne seraient pas complètes."
+    "x": "Rachi sur Lévitique 23:15 : qu'on compte à partir du soir, car sinon elles ne seraient pas complètes."
    },
    {
-    "q": "Selon Rachi, que signifient « rameaux d'arbre touffu » parmi les quatre espèces ?",
+    "q": "Selon Rachi, que signifient « rameaux d'arbre touffu » parmi les quatre espèces ?",
     "a": "Le myrte, aux rameaux tressés comme des cordes",
     "w": [
      "Le saule, aux rameaux pendants comme des cordes",
@@ -441,7 +441,7 @@
     "proof": [
      "וזהו הדס"
     ],
-    "x": "Rachi sur Lévitique 23:40 : un arbre dont les rameaux sont tressés comme des cordes : c'est le myrte."
+    "x": "Rachi sur Lévitique 23:40 : un arbre dont les rameaux sont tressés comme des cordes : c'est le myrte."
    }
   ]
  }

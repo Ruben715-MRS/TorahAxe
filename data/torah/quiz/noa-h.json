@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Quel fils de Noé, père de Canaan, voit la nudité de son père et va l'annoncer à ses frères ?",
+    "q": "Quel fils de Noé, père de Canaan, voit la nudité de son père et va l'annoncer à ses frères ?",
     "a": {
      "t": "Cham",
      "he": "חָם"
@@ -30,7 +30,7 @@
     "x": "Sem et Japhet couvrent leur père à reculons."
    },
    {
-    "q": "En quel bois Noé fait-il l'arche ?",
+    "q": "En quel bois Noé fait-il l'arche ?",
     "a": "En bois de gôfèr",
     "w": [
      "En bois de chittîm",
@@ -44,7 +44,7 @@
     "x": "Il l'enduit de poix en dedans et en dehors."
    },
    {
-    "q": "Pendant combien de temps la pluie tombe-t-elle sur la terre ?",
+    "q": "Pendant combien de temps la pluie tombe-t-elle sur la terre ?",
     "a": "Quarante jours et quarante nuits",
     "w": [
      "Sept jours et sept nuits",
@@ -58,7 +58,7 @@
     "x": "La crue des eaux dure ensuite cent cinquante jours."
    },
    {
-    "q": "Que rapporte la colombe à Noé, sur le soir ?",
+    "q": "Que rapporte la colombe à Noé, sur le soir ?",
     "a": "Une feuille d'olivier fraîche dans son bec",
     "w": [
      "Un rameau de palmier encore vert",
@@ -72,7 +72,7 @@
     "x": "Noé juge que les eaux avaient baissé sur la terre."
    },
    {
-    "q": "Quel signe Dieu donne-t-il de son alliance avec la terre après le déluge ?",
+    "q": "Quel signe Dieu donne-t-il de son alliance avec la terre après le déluge ?",
     "a": "Son arc dans la nue",
     "w": [
      "Une colonne de feu dans le ciel",
@@ -86,7 +86,7 @@
     "x": "C'est le signe d'une alliance perpétuelle entre Dieu et tous les êtres animés."
    },
    {
-    "q": "Comment la Torah décrit-elle Noé entre ses contemporains ?",
+    "q": "Comment la Torah décrit-elle Noé entre ses contemporains ?",
     "a": "Un homme juste, irréprochable, qui se conduisait selon Dieu",
     "w": [
      "Un homme riche, puissant, que tous écoutaient",
@@ -97,15 +97,15 @@
     "proof": [
      "juste, irréprochable"
     ],
-    "x": "Noé engendra trois fils : Sem, Cham et Japhet."
+    "x": "Noé engendra trois fils : Sem, Cham et Japhet."
    },
    {
-    "q": "Combien d'êtres vivants de chaque espèce Noé recueille-t-il dans l'arche, pour les conserver ?",
-    "a": "Deux : un mâle et une femelle",
+    "q": "Combien d'êtres vivants de chaque espèce Noé recueille-t-il dans l'arche, pour les conserver ?",
+    "a": "Deux : un mâle et une femelle",
     "w": [
-     "Sept : trois mâles et quatre femelles",
-     "Un seul : le plus fort de l'espèce",
-     "Quatre : deux mâles et deux femelles"
+     "Sept : trois mâles et quatre femelles",
+     "Un seul : le plus fort de l'espèce",
+     "Quatre : deux mâles et deux femelles"
     ],
     "ref": "6:19",
     "proof": [
@@ -114,7 +114,7 @@
     "x": "Ils sont recueillis pour être conservés avec lui."
    },
    {
-    "q": "Quel oiseau Noé lâche-t-il en premier, après quarante jours ?",
+    "q": "Quel oiseau Noé lâche-t-il en premier, après quarante jours ?",
     "a": "Le corbeau",
     "w": [
      "La colombe",
@@ -128,7 +128,7 @@
     "x": "Il partit, allant et revenant jusqu'à ce que les eaux eussent laissé la terre à sec."
    },
    {
-    "q": "Que plante Noé, d'abord cultivateur, après le déluge ?",
+    "q": "Que plante Noé, d'abord cultivateur, après le déluge ?",
     "a": "Une vigne",
     "w": [
      "Un olivier",
@@ -142,7 +142,7 @@
     "x": "Il but de son vin et s'enivra."
    },
    {
-    "q": "Quelle ville et quelle tour les hommes veulent-ils bâtir, pour ne pas se disperser ?",
+    "q": "Quelle ville et quelle tour les hommes veulent-ils bâtir, pour ne pas se disperser ?",
     "a": "Une ville et une tour dont le sommet atteigne le ciel",
     "w": [
      "Une ville et un temple dont le sommet porte un nom",
@@ -158,7 +158,7 @@
   ],
   "2": [
    {
-    "q": "Quelle est la longueur de l'arche ?",
+    "q": "Quelle est la longueur de l'arche ?",
     "a": "Trois cents coudées",
     "w": [
      "Cent coudées",
@@ -172,7 +172,7 @@
     "x": "Sa largeur est de cinquante coudées et sa hauteur de trente coudées."
    },
    {
-    "q": "Quel âge Noé avait-il quand le déluge commença ?",
+    "q": "Quel âge Noé avait-il quand le déluge commença ?",
     "a": "Six cents ans",
     "w": [
      "Quatre cent quatre-vingts ans",
@@ -186,7 +186,7 @@
     "x": "Ce fut le deuxième mois, le dix-septième jour du mois."
    },
    {
-    "q": "Sur quels monts l'arche s'arrête-t-elle ?",
+    "q": "Sur quels monts l'arche s'arrête-t-elle ?",
     "a": {
      "t": "Ararat",
      "he": "אֲרָרָט"
@@ -212,7 +212,7 @@
     "x": "C'est le septième mois, le dix-septième jour du mois."
    },
    {
-    "q": "Quel matériau les hommes de Babel utilisent-ils comme mortier ?",
+    "q": "Quel matériau les hommes de Babel utilisent-ils comme mortier ?",
     "a": "Le bitume",
     "w": [
      "La chaux",
@@ -226,7 +226,7 @@
     "x": "Ils préparent aussi des briques cuites au feu."
    },
    {
-    "q": "Quel puissant ravisseur est le premier à être puissant sur la terre, fils de Kouch ?",
+    "q": "Quel puissant ravisseur est le premier à être puissant sur la terre, fils de Kouch ?",
     "a": {
      "t": "Nemrod",
      "he": "נִמְרֹד"
@@ -252,7 +252,7 @@
     "x": "Le commencement de sa domination fut Babel."
    },
    {
-    "q": "Combien de jours la crue des eaux dure-t-elle sur la terre ?",
+    "q": "Combien de jours la crue des eaux dure-t-elle sur la terre ?",
     "a": "Cent cinquante jours",
     "w": [
      "Quarante jours",
@@ -266,7 +266,7 @@
     "x": "Elle suit les quarante jours de pluie."
    },
    {
-    "q": "Combien de jours Noé attend-il encore avant de renvoyer la colombe la seconde fois ?",
+    "q": "Combien de jours Noé attend-il encore avant de renvoyer la colombe la seconde fois ?",
     "a": "Sept autres jours",
     "w": [
      "Quarante jours",
@@ -280,7 +280,7 @@
     "x": "La colombe revient alors avec une feuille d'olivier fraîche."
    },
    {
-    "q": "Quel âge Tharé avait-il lorsqu'il engendra Abram, Nacor et Harân ?",
+    "q": "Quel âge Tharé avait-il lorsqu'il engendra Abram, Nacor et Harân ?",
     "a": "Soixante-dix ans",
     "w": [
      "Quarante ans",
@@ -294,7 +294,7 @@
     "x": "Tharé est le père d'Abram."
    },
    {
-    "q": "Par quelle ville commença la domination de Nemrod ?",
+    "q": "Par quelle ville commença la domination de Nemrod ?",
     "a": {
      "t": "Babel",
      "he": "בָּבֶל"
@@ -320,7 +320,7 @@
     "x": "Puis Érec, Akkad et Kalné, dans le pays de Sennaar."
    },
    {
-    "q": "Comment Sem et Japhet couvrent-ils la nudité de leur père ?",
+    "q": "Comment Sem et Japhet couvrent-ils la nudité de leur père ?",
     "a": "En marchant à reculons, sans la voir, avec une couverture sur leurs épaules",
     "w": [
      "En fermant les yeux, avec un manteau sur la tête",
@@ -336,8 +336,8 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, que signifie « juste dans ses générations » (bedorotav), à propos de Noé ?",
-    "a": "Certains l'expliquent à son éloge, d'autres à son détriment : juste seulement pour sa génération",
+    "q": "Selon Rachi, que signifie « juste dans ses générations » (bedorotav), à propos de Noé ?",
+    "a": "Certains l'expliquent à son éloge, d'autres à son détriment : juste seulement pour sa génération",
     "w": [
      "Que Noé fut juste uniquement envers sa famille",
      "Que Noé fut juste uniquement envers ses fils",
@@ -347,10 +347,10 @@
     "proof": [
      "לפי דורו היה צדיק"
     ],
-    "x": "Rachi sur Genèse 6:9 : certains Sages l'expliquent à son éloge : s'il avait vécu dans une génération de justes, il l'aurait été encore plus ; d'autres à son détriment : selon sa génération il était juste, mais pas au temps d'Abraham."
+    "x": "Rachi sur Genèse 6:9 : certains Sages l'expliquent à son éloge : s'il avait vécu dans une génération de justes, il l'aurait été encore plus ; d'autres à son détriment : selon sa génération il était juste, mais pas au temps d'Abraham."
    },
    {
-    "q": "Selon Rachi, pourquoi Dieu a-t-il fait construire l'arche à Noé pendant cent vingt ans ?",
+    "q": "Selon Rachi, pourquoi Dieu a-t-il fait construire l'arche à Noé pendant cent vingt ans ?",
     "a": "Pour que les gens de sa génération le voient et s'interrogent, et se repentent",
     "w": [
      "Parce que l'arche était trop grande pour être bâtie plus vite",
@@ -361,10 +361,10 @@
     "proof": [
      "ק\"כ שנה"
     ],
-    "x": "Rachi sur Genèse 6:14 : pour que les gens du déluge le voient s'occuper de cette arche cent vingt ans, qu'ils lui demandent ce que c'est, et qu'il leur réponde : Dieu va amener un déluge ; peut-être se repentiront-ils."
+    "x": "Rachi sur Genèse 6:14 : pour que les gens du déluge le voient s'occuper de cette arche cent vingt ans, qu'ils lui demandent ce que c'est, et qu'il leur réponde : Dieu va amener un déluge ; peut-être se repentiront-ils."
    },
    {
-    "q": "Selon Rachi, pourquoi le corbeau ne rapporta-t-il rien, allant et venant autour de l'arche ?",
+    "q": "Selon Rachi, pourquoi le corbeau ne rapporta-t-il rien, allant et venant autour de l'arche ?",
     "a": "Parce qu'il soupçonnait Noé au sujet de sa compagne",
     "w": [
      "Parce qu'il avait trouvé de la nourriture ailleurs",
@@ -375,10 +375,10 @@
     "proof": [
      "חושדו על בת זוגו"
     ],
-    "x": "Rachi sur Genèse 8:7 : il tournait autour de l'arche sans accomplir sa mission ; il soupçonnait Noé au sujet de sa compagne."
+    "x": "Rachi sur Genèse 8:7 : il tournait autour de l'arche sans accomplir sa mission ; il soupçonnait Noé au sujet de sa compagne."
    },
    {
-    "q": "Selon Rachi, que signifie « puissant chasseur devant l'Éternel » à propos de Nemrod ?",
+    "q": "Selon Rachi, que signifie « puissant chasseur devant l'Éternel » à propos de Nemrod ?",
     "a": "Qu'il séduisait les gens par ses paroles et les poussait à se révolter contre Dieu",
     "w": [
      "Qu'il chassait les animaux sauvages pour nourrir son peuple",
@@ -389,10 +389,10 @@
     "proof": [
      "צד דעתן של בריות בפיו"
     ],
-    "x": "Rachi sur Genèse 10:9 : il capturait l'esprit des gens par ses paroles et les poussait à se révolter contre Dieu."
+    "x": "Rachi sur Genèse 10:9 : il capturait l'esprit des gens par ses paroles et les poussait à se révolter contre Dieu."
    },
    {
-    "q": "Selon Rachi, que montre le fait que Dieu dispersa la génération de la tour de Babel ?",
+    "q": "Selon Rachi, que montre le fait que Dieu dispersa la génération de la tour de Babel ?",
     "a": "Que cette génération n'a pas de part au monde futur",
     "w": [
      "Que cette génération a été sauvée du déluge",
@@ -403,10 +403,10 @@
     "proof": [
      "אין להם חלק לעולם הבא"
     ],
-    "x": "Rachi sur Genèse 11:9 : il en résulte qu'ils n'ont pas de part au monde futur."
+    "x": "Rachi sur Genèse 11:9 : il en résulte qu'ils n'ont pas de part au monde futur."
    },
    {
-    "q": "Selon Rachi, que montre « Noé marcha avec Dieu », comparé à Abraham ?",
+    "q": "Selon Rachi, que montre « Noé marcha avec Dieu », comparé à Abraham ?",
     "a": "Que Noé avait besoin d'un soutien, alors qu'Abraham marchait par sa propre force",
     "w": [
      "Que Noé était plus juste qu'Abraham",
@@ -417,10 +417,10 @@
     "proof": [
      "צריך סעד"
     ],
-    "x": "Rachi sur Genèse 6:9 : Noé avait besoin d'un soutien pour le fortifier, alors qu'Abraham se fortifiait et marchait dans sa justice de lui-même."
+    "x": "Rachi sur Genèse 6:9 : Noé avait besoin d'un soutien pour le fortifier, alors qu'Abraham se fortifiait et marchait dans sa justice de lui-même."
    },
    {
-    "q": "Selon Rachi, que désigne le mot « tsohar » donné à l'arche ?",
+    "q": "Selon Rachi, que désigne le mot « tsohar » donné à l'arche ?",
     "a": "Une fenêtre, ou une pierre précieuse qui les éclairait",
     "w": [
      "Une porte, ou un escalier qui les protégeait",
@@ -432,10 +432,10 @@
      "חלון",
      "אבן טובה"
     ],
-    "x": "Rachi sur Genèse 6:16 : certains disent une fenêtre, d'autres une pierre précieuse qui leur donnait de la lumière."
+    "x": "Rachi sur Genèse 6:16 : certains disent une fenêtre, d'autres une pierre précieuse qui leur donnait de la lumière."
    },
    {
-    "q": "Selon Rachi, à quoi servaient les trois étages de l'arche ?",
+    "q": "Selon Rachi, à quoi servaient les trois étages de l'arche ?",
     "a": "Le haut pour l'homme, le milieu pour les animaux, le bas pour les déchets",
     "w": [
      "Le haut pour les oiseaux, le milieu pour l'homme, le bas pour les bêtes",
@@ -446,10 +446,10 @@
     "proof": [
      "עליונים לאדם"
     ],
-    "x": "Rachi sur Genèse 6:16 : trois étages l'un sur l'autre : les supérieurs pour l'homme, ceux du milieu pour les animaux, ceux du bas pour les déchets."
+    "x": "Rachi sur Genèse 6:16 : trois étages l'un sur l'autre : les supérieurs pour l'homme, ceux du milieu pour les animaux, ceux du bas pour les déchets."
    },
    {
-    "q": "Selon Rachi, que signifie « Noé commença » (vayahel) à cultiver la terre ?",
+    "q": "Selon Rachi, que signifie « Noé commença » (vayahel) à cultiver la terre ?",
     "a": "Qu'il se rendit profane, en plantant une vigne alors qu'il aurait dû planter autre chose",
     "w": [
      "Qu'il commença à travailler avec un tel zèle",
@@ -460,10 +460,10 @@
     "proof": [
      "עשה עצמו חלין"
     ],
-    "x": "Rachi sur Genèse 9:20 : il s'est rendu profane : il aurait dû commencer par une autre plantation."
+    "x": "Rachi sur Genèse 9:20 : il s'est rendu profane : il aurait dû commencer par une autre plantation."
    },
    {
-    "q": "Selon Rachi, que signifie « une seule langue » à propos de la génération de Babel ?",
+    "q": "Selon Rachi, que signifie « une seule langue » à propos de la génération de Babel ?",
     "a": "La langue sainte, l'hébreu",
     "w": [
      "La langue d'Adam, perdue ensuite",
@@ -474,7 +474,7 @@
     "proof": [
      "לשון הקדש"
     ],
-    "x": "Rachi sur Genèse 11:1 : la langue sainte."
+    "x": "Rachi sur Genèse 11:1 : la langue sainte."
    }
   ]
  }

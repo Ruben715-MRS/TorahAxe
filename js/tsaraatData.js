@@ -31,7 +31,7 @@
     // --- Les arbres ------------------------------------------------------------------------------------------------------
     var PEAU = {
         start: {
-            q: 'Une plaie suspecte apparaît sur la peau (une tache gonflée, une croûte ou une tache claire). Le cohen l\'examine : que voit-il ?',
+            q: 'Une plaie suspecte apparaît sur la peau (une tache gonflée, une croûte ou une tache claire). Le cohen l\'examine : que voit-il ?',
             day: 0, action: 'Le cohen examine la plaie',
             ref: '13:2-3, 13:10',
             options: [
@@ -41,12 +41,12 @@
         },
         'impur0': {
             verdict: 'metsora', short: 'Métsora confirmé',
-            text: 'Le cohen le déclare impur sans attendre : un poil blanc ou un reste de chair saine suffit.',
-            todo: ['La personne est déclarée métsora ; elle suit les règles du métsora (voir « Et ensuite ? »).'],
+            text: 'Le cohen le déclare impur sans attendre : un poil blanc ou un reste de chair saine suffit.',
+            todo: ['La personne est déclarée métsora ; elle suit les règles du métsora (voir « Et ensuite ? »).'],
             ref: '13:3, 13:10-11'
         },
         sem1: {
-            q: 'La personne est isolée pendant sept jours. Le septième jour, le cohen examine à nouveau : la plaie…',
+            q: 'La personne est isolée pendant sept jours. Le septième jour, le cohen examine à nouveau : la plaie…',
             day: 7, action: 'La personne est isolée sept jours',
             subject: 'La plaie',
             ref: '13:4-5',
@@ -73,14 +73,14 @@
         },
         pur: {
             verdict: 'pur', short: 'Déclaré pur',
-            text: 'Ce n\'était qu\'une croûte (mispa\'hat) : la personne est pure.',
+            text: 'Ce n\'était qu\'une croûte (mispa\'hat) : la personne est pure.',
             todo: ['Elle lave ses vêtements (13:6) et, selon la tradition, se trempe au mikvé.'],
             later: 'Si la plaie s\'étend plus tard, la personne est déclarée métsora tout de suite, sans nouvelle isolation (13:7-8).',
             ref: '13:6-8'
         },
         impur_sem2: {
             verdict: 'metsora', short: 'Métsora confirmé',
-            text: 'La plaie n\'a pas pâli en deux semaines, ou elle s\'est étendue : c\'est bien la tsaraat.',
+            text: 'La plaie n\'a pas pâli en deux semaines, ou elle s\'est étendue : c\'est bien la tsaraat.',
             todo: ['La personne est déclarée métsora.'],
             ref: '13:8'
         }
@@ -88,7 +88,7 @@
 
     var INFLAMMATION = {
         start: {
-            q: 'Une tache claire apparaît à l\'endroit d\'une inflammation (shé\'hin), d\'une blessure ou d\'une brûlure en train de guérir. Que voit le cohen ?',
+            q: 'Une tache claire apparaît à l\'endroit d\'une inflammation (shé\'hin), d\'une blessure ou d\'une brûlure en train de guérir. Que voit le cohen ?',
             day: 0, action: 'Le cohen examine la plaie',
             ref: '13:18-20, 13:24-25',
             options: [
@@ -98,7 +98,7 @@
         },
         'impur0': {
             verdict: 'metsora', short: 'Métsora confirmé',
-            text: 'Un poil blanc dans la plaie : la tsaraat a fleuri sur la blessure (13:20, 13:25).',
+            text: 'Un poil blanc dans la plaie : la tsaraat a fleuri sur la blessure (13:20, 13:25).',
             todo: ['La personne est déclarée métsora.'],
             ref: '13:20, 13:25'
         },
@@ -114,7 +114,7 @@
         },
         impur: {
             verdict: 'metsora', short: 'Métsora confirmé',
-            text: 'La plaie s\'est étendue : c\'est la tsaraat.',
+            text: 'La plaie s\'est étendue : c\'est la tsaraat.',
             todo: ['La personne est déclarée métsora.'],
             ref: '13:22, 13:27'
         },
@@ -128,7 +128,7 @@
 
     var NETEK = {
         start: {
-            q: 'Une plaie suspecte apparaît sur le cuir chevelu ou dans la barbe : le nétek. Le cohen regarde les poils du nétek.',
+            q: 'Une plaie suspecte apparaît sur le cuir chevelu ou dans la barbe : le nétek. Le cohen regarde les poils du nétek.',
             day: 0, action: 'Le cohen examine le nétek',
             ref: '13:30-31, 13:37',
             note: 'Les couleurs qui décident du statut du nétek ne nous ont pas été transmises (voir Rachi).',
@@ -140,19 +140,19 @@
         },
         pur_noir: {
             verdict: 'pur', short: 'Déclaré pur',
-            text: 'Des poils sains ont poussé dans le nétek : il est guéri.',
+            text: 'Des poils sains ont poussé dans le nétek : il est guéri.',
             todo: ['Le cohen le déclare pur.'],
             later: 'Si le nétek s\'étend plus tard, la personne est déclarée métsora tout de suite, sans chercher de poil jaune (13:35-36).',
             ref: '13:37'
         },
         impur_jaune: {
             verdict: 'metsora', short: 'Métsora confirmé',
-            text: 'Un poil jaune : c\'est la tsaraat de la tête ou de la barbe.',
+            text: 'Un poil jaune : c\'est la tsaraat de la tête ou de la barbe.',
             todo: ['La personne est déclarée métsora.'],
             ref: '13:30, 13:36'
         },
         sem1: {
-            q: 'La personne est isolée pendant sept jours. Le septième jour, le cohen examine : le nétek…',
+            q: 'La personne est isolée pendant sept jours. Le septième jour, le cohen examine : le nétek…',
             day: 7, action: 'La personne est isolée sept jours',
             subject: 'Le nétek',
             ref: '13:31-32',
@@ -163,12 +163,12 @@
         },
         impur: {
             verdict: 'metsora', short: 'Métsora confirmé',
-            text: 'Le nétek s\'est étendu, ou un poil jaune est apparu : c\'est la tsaraat.',
+            text: 'Le nétek s\'est étendu, ou un poil jaune est apparu : c\'est la tsaraat.',
             todo: ['La personne est déclarée métsora.'],
             ref: '13:32, 13:36'
         },
         sem2: {
-            q: 'Le cohen fait raser autour du nétek, sans toucher au nétek lui-même ; selon la tradition, il laisse deux poils au bord. La personne est isolée une deuxième fois, sept jours. Au quatorzième jour, le nétek…',
+            q: 'Le cohen fait raser autour du nétek, sans toucher au nétek lui-même ; selon la tradition, il laisse deux poils au bord. La personne est isolée une deuxième fois, sept jours. Au quatorzième jour, le nétek…',
             day: 14, action: 'Le cohen fait raser autour du nétek et isole la personne une deuxième fois',
             subject: 'Le nétek',
             ref: '13:33-34', trad: true,
@@ -179,7 +179,7 @@
         },
         pur: {
             verdict: 'pur', short: 'Déclaré pur',
-            text: 'Le nétek est resté tel quel pendant deux semaines, sans poil jaune : il est pur.',
+            text: 'Le nétek est resté tel quel pendant deux semaines, sans poil jaune : il est pur.',
             todo: ['La personne lave ses vêtements (13:34) et, selon la tradition, se trempe au mikvé.'],
             later: 'Si le nétek s\'étend plus tard, la personne est déclarée métsora tout de suite (13:35-36).',
             ref: '13:34-36'
@@ -206,8 +206,8 @@
             ]
         },
         brule_sem1: {
-            verdict: 'metsora', short: 'Métsora confirmé : on brûle le vêtement',
-            text: 'La tache s\'est étendue : c\'est une tsaraat « qui ronge » (tsaraat mam\'eret). Le vêtement est impur.',
+            verdict: 'metsora', short: 'Métsora confirmé : on brûle le vêtement',
+            text: 'La tache s\'est étendue : c\'est une tsaraat « qui ronge » (tsaraat mam\'eret). Le vêtement est impur.',
             todo: ['On brûle le vêtement, ou la pièce de cuir, au feu.'],
             ref: '13:51-52'
         },
@@ -224,20 +224,20 @@
         },
         pur: {
             verdict: 'pur', short: 'Déclaré pur',
-            text: 'La tache a disparu après le lavage : le vêtement est pur.',
+            text: 'La tache a disparu après le lavage : le vêtement est pur.',
             todo: ['Le vêtement est lavé une seconde fois (13:58) et, selon la tradition, trempé au mikvé.'],
             ref: '13:58'
         },
         dechire: {
             verdict: 'partiel', short: 'On déchire l\'endroit, on le brûle, on répare',
-            text: 'La tache a pâli sans disparaître : le cohen fait arracher l\'endroit atteint ; le reste du vêtement peut être gardé.',
+            text: 'La tache a pâli sans disparaître : le cohen fait arracher l\'endroit atteint ; le reste du vêtement peut être gardé.',
             todo: ['On déchire l\'endroit de la tache, on le brûle et on répare le vêtement.'],
-            later: 'Si la tache réapparaît plus tard dans le vêtement, c\'est une tsaraat confirmée tout de suite : on brûle tout le vêtement (13:57).',
+            later: 'Si la tache réapparaît plus tard dans le vêtement, c\'est une tsaraat confirmée tout de suite : on brûle tout le vêtement (13:57).',
             ref: '13:56-57'
         },
         brule_sem2: {
-            verdict: 'metsora', short: 'Métsora confirmé : on brûle le vêtement',
-            text: 'La tache n\'a pas changé d\'aspect après le lavage, même sans s\'étendre : elle est impure (13:55).',
+            verdict: 'metsora', short: 'Métsora confirmé : on brûle le vêtement',
+            text: 'La tache n\'a pas changé d\'aspect après le lavage, même sans s\'étendre : elle est impure (13:55).',
             todo: ['On brûle le vêtement au feu.'],
             ref: '13:55'
         }
@@ -245,7 +245,7 @@
 
     var MAISON = {
         start: {
-            q: 'Après l\'entrée dans le pays, une altération apparaît dans un mur : des creux verdâtres ou rougeâtres. Le propriétaire le dit au cohen. Avant la visite, on vide la maison pour que son contenu ne devienne pas impur.',
+            q: 'Après l\'entrée dans le pays, une altération apparaît dans un mur : des creux verdâtres ou rougeâtres. Le propriétaire le dit au cohen. Avant la visite, on vide la maison pour que son contenu ne devienne pas impur.',
             day: 0, action: 'On vide la maison, puis le cohen la visite',
             ref: '14:34-37',
             options: [
@@ -264,7 +264,7 @@
             ]
         },
         pierres: {
-            q: 'On retire les pierres touchées, on gratte l\'enduit tout autour, et on les remplace par d\'autres pierres et un autre enduit ; la maison est isolée une deuxième fois, sept jours. Au quatorzième jour, la plaie…',
+            q: 'On retire les pierres touchées, on gratte l\'enduit tout autour, et on les remplace par d\'autres pierres et un autre enduit ; la maison est isolée une deuxième fois, sept jours. Au quatorzième jour, la plaie…',
             day: 14, action: 'On remplace les pierres touchées et on isole la maison une deuxième fois',
             subject: 'La plaie',
             ref: '14:40-43',
@@ -294,21 +294,21 @@
             ]
         },
         pur_gratte: {
-            verdict: 'pur', short: 'La plaie est partie : on gratte l\'endroit',
-            text: 'La plaie a disparu ou pâli dès la première semaine : on gratte l\'endroit de la plaie. Le schéma de référence ne mentionne pas d\'oiseaux dans ce cas.',
+            verdict: 'pur', short: 'La plaie est partie : on gratte l\'endroit',
+            text: 'La plaie a disparu ou pâli dès la première semaine : on gratte l\'endroit de la plaie. Le schéma de référence ne mentionne pas d\'oiseaux dans ce cas.',
             todo: ['On gratte l\'endroit de la plaie.'],
             ref: '14:38-39', trad: true
         },
         pur_oiseaux: {
-            verdict: 'pur', short: 'Maison déclarée pure : on offre deux oiseaux',
-            text: 'La plaie n\'a pas repris après le crépi : le cohen déclare la maison pure, « car la plaie est guérie ».',
-            todo: ['On prend deux oiseaux, du bois de cèdre, de l\'écarlate et de l\'hysope ; on en immole un, on trempe l\'autre avec les trois ingrédients dans le sang et l\'eau vive, on asperge la maison sept fois et on lâche l\'oiseau vivant hors de la ville (14:49-53).'],
+            verdict: 'pur', short: 'Maison déclarée pure : on offre deux oiseaux',
+            text: 'La plaie n\'a pas repris après le crépi : le cohen déclare la maison pure, « car la plaie est guérie ».',
+            todo: ['On prend deux oiseaux, du bois de cèdre, de l\'écarlate et de l\'hysope ; on en immole un, on trempe l\'autre avec les trois ingrédients dans le sang et l\'eau vive, on asperge la maison sept fois et on lâche l\'oiseau vivant hors de la ville (14:49-53).'],
             ref: '14:48-53'
         },
         demolition: {
-            verdict: 'metsora', short: 'Maison impure : on la démolit',
-            text: 'La plaie a repris après le crépi : c\'est une tsaraat « qui ronge ». La maison est impure.',
-            todo: ['On démolit la maison ; on porte les pierres, le bois et tout l\'enduit hors de la ville, dans un lieu impur (14:45).'],
+            verdict: 'metsora', short: 'Maison impure : on la démolit',
+            text: 'La plaie a repris après le crépi : c\'est une tsaraat « qui ronge ». La maison est impure.',
+            todo: ['On démolit la maison ; on porte les pierres, le bois et tout l\'enduit hors de la ville, dans un lieu impur (14:45).'],
             ref: '14:43-45'
         }
     };
@@ -322,7 +322,7 @@
         },
         {
             id: 'calvitie', fr: 'Calvitie ou front dégarni', he: 'קָרַחַת · גַּבַּחַת', ref: 'Lévitique 13:40-44', maxDay: 14, nodes: PEAU,
-            lead: 'Sur le crâne chauve (qara\'hat) ou le front dégarni (gaba\'hat), une tache blanc-rougeâtre : les lois sont les mêmes que pour la peau (13:42-44). Cette personne est pure en elle-même : seule la plaie compte.'
+            lead: 'Sur le crâne chauve (qara\'hat) ou le front dégarni (gaba\'hat), une tache blanc-rougeâtre : les lois sont les mêmes que pour la peau (13:42-44). Cette personne est pure en elle-même : seule la plaie compte.'
         },
         {
             id: 'inflammation', fr: 'Inflammation ou brûlure', he: 'שְׁחִין · מִכְוָה', ref: 'Lévitique 13:18-28', maxDay: 7, nodes: INFLAMMATION,
@@ -330,11 +330,11 @@
         },
         {
             id: 'netek', fr: 'Cuir chevelu et barbe', he: 'נֶתֶק', ref: 'Lévitique 13:29-37', maxDay: 14, nodes: NETEK,
-            lead: 'Le nétek est la tsaraat de la tête ou de la barbe : ici ce sont les poils, jaunes ou non, qui décident. Le cohen rase autour sans toucher au nétek.'
+            lead: 'Le nétek est la tsaraat de la tête ou de la barbe : ici ce sont les poils, jaunes ou non, qui décident. Le cohen rase autour sans toucher au nétek.'
         },
         {
             id: 'vetement', fr: 'Vêtements', he: 'צָרַעַת הַבֶּגֶד', ref: 'Lévitique 13:47-59', maxDay: 14, nodes: VETEMENT,
-            lead: 'Une tache sur la laine, le lin ou le cuir. Il n\'y a plus de personne à isoler : c\'est le vêtement qu\'on enferme, qu\'on lave, déchire ou brûle.'
+            lead: 'Une tache sur la laine, le lin ou le cuir. Il n\'y a plus de personne à isoler : c\'est le vêtement qu\'on enferme, qu\'on lave, déchire ou brûle.'
         },
         {
             id: 'maison', fr: 'Maisons', he: 'צָרַעַת הַבַּיִת', ref: 'Lévitique 14:33-53', maxDay: 21, nodes: MAISON,
@@ -376,7 +376,7 @@
         {
             id: 'camp', day: null, title: 'Pendant la maladie',
             lines: [
-                'Il porte des vêtements déchirés, garde la tête découverte (cheveux libres), se couvre la moustache et crie : « Impur, impur ! » (13:45).',
+                'Il porte des vêtements déchirés, garde la tête découverte (cheveux libres), se couvre la moustache et crie : « Impur, impur ! » (13:45).',
                 'Il habite seul, hors du camp, aussi longtemps que la plaie est sur lui (13:46).'
             ],
             ref: '13:45-46'
@@ -401,7 +401,7 @@
         {
             id: 'rasage1', day: 0, title: 'Premier rasage et bain',
             lines: [
-                'Il lave ses vêtements, se rase tout le poil et se baigne : il est pur (14:8).',
+                'Il lave ses vêtements, se rase tout le poil et se baigne : il est pur (14:8).',
                 'Il rentre dans le camp, mais reste sept jours hors de sa tente (14:8).'
             ],
             ref: '14:8'
@@ -409,17 +409,17 @@
         {
             id: 'septieme', day: 7, title: 'Le septième jour',
             lines: [
-                'Il se rase de nouveau tout le poil : la tête, la barbe, les sourcils (14:9).',
-                'Il lave ses vêtements et baigne son corps dans l\'eau : il est pur (14:9).'
+                'Il se rase de nouveau tout le poil : la tête, la barbe, les sourcils (14:9).',
+                'Il lave ses vêtements et baigne son corps dans l\'eau : il est pur (14:9).'
             ],
             ref: '14:9'
         },
         {
-            id: 'offrandes', day: 8, title: 'Le huitième jour : les offrandes',
+            id: 'offrandes', day: 8, title: 'Le huitième jour : les offrandes',
             lines: [
                 'Il apporte deux agneaux sans défaut, une brebis d\'un an sans défaut, trois dixièmes de fleur de farine pétrie à l\'huile et un log d\'huile (14:10).',
                 'Le cohen l\'amène, avec ces offrandes, à l\'entrée de la Tente d\'assignation (14:11).',
-                'Le premier agneau est l\'acham (le délictif) : avec le log d\'huile, il est balancé (tenoufa) devant l\'Éternel, puis immolé (14:12-13).',
+                'Le premier agneau est l\'acham (le délictif) : avec le log d\'huile, il est balancé (tenoufa) devant l\'Éternel, puis immolé (14:12-13).',
                 'Le cohen met du sang de l\'acham sur le lobe de l\'oreille droite, le pouce de la main droite et l\'orteil du pied droit (14:14).',
                 'Il verse de l\'huile dans sa main gauche, en fait sept aspersions, en met sur les mêmes trois endroits par-dessus le sang, et le reste sur la tête (14:15-18).',
                 'Puis la \'hatat (l\'expiatoire, la brebis), puis l\'ola (l\'holocauste, le deuxième agneau) avec la minha (14:19-20).'
@@ -433,7 +433,7 @@
         title: 'S\'il est pauvre',
         lines: [
             'Un seul agneau pour l\'acham, un dixième de fleur de farine à l\'huile et un log d\'huile (14:21).',
-            'Au lieu de la brebis et du deuxième agneau : deux tourterelles ou deux jeunes colombes, l\'une pour la \'hatat, l\'autre pour l\'ola, « selon ses moyens » (14:22, 14:30-31).',
+            'Au lieu de la brebis et du deuxième agneau : deux tourterelles ou deux jeunes colombes, l\'une pour la \'hatat, l\'autre pour l\'ola, « selon ses moyens » (14:22, 14:30-31).',
             'Le reste (balancement, sang, huile) se fait de la même façon (14:23-29).'
         ],
         ref: '14:21-32'
@@ -441,25 +441,25 @@
 
     // La maison se purifie par les deux oiseaux seulement (14:49-53) : pas de rasage, pas d'offrandes.
     var HOUSE_PURIFICATION = {
-        title: 'Et la maison ?',
+        title: 'Et la maison ?',
         lines: [
-            'La maison déclarée pure se purifie avec deux oiseaux, du cèdre, de l\'écarlate et de l\'hysope : le même rite que celui du métsora, mais sans rasage ni offrandes (14:49-53).'
+            'La maison déclarée pure se purifie avec deux oiseaux, du cèdre, de l\'écarlate et de l\'hysope : le même rite que celui du métsora, mais sans rasage ni offrandes (14:49-53).'
         ],
         ref: '14:49-53'
     };
 
     // --- Le lexique ---------------------------------------------------------------------------------------------------------------
     var GLOSSARY = [
-        { he: 'צָרַעַת', fr: 'Tsaraat', text: 'Le mot de l\'atteinte entière : peau, tête, vêtement, maison. On la traduit souvent par « lèpre », mais ce n\'est pas la maladie que la médecine appelle ainsi : la tradition y voit une atteinte spirituelle, signe qui avertit (Rambam, Hilkhot Tum\'at Tsaraat 16:10).' },
+        { he: 'צָרַעַת', fr: 'Tsaraat', text: 'Le mot de l\'atteinte entière : peau, tête, vêtement, maison. On la traduit souvent par « lèpre », mais ce n\'est pas la maladie que la médecine appelle ainsi : la tradition y voit une atteinte spirituelle, signe qui avertit (Rambam, Hilkhot Tum\'at Tsaraat 16:10).' },
         { he: 'מְצֹרָע', fr: 'Métsora', text: 'La personne atteinte, une fois la tsaraat confirmée (14:2). Le Talmud rapproche le mot de « motsi chem ra », celui qui répand une mauvaise réputation (Arakhin 15b).' },
         { he: 'נֶגַע', fr: 'Nega', text: 'La plaie, l\'atteinte (13:2). Le mot est le même pour la peau, le vêtement et la maison.' },
-        { he: 'הִסְגִּיר', fr: 'Hesgér', text: 'Isoler, enfermer : pour sept jours, la personne, le vêtement ou la maison sont mis à l\'écart (13:4, 13:50, 14:38).' },
-        { he: 'שְׂאֵת · סַפַּחַת · בַּהֶרֶת', fr: 'Séèt, sapa\'hat, baheret', text: 'Les trois premières manières dont la tsaraat apparaît sur la peau (13:2) : enflure, croûte et tache claire.' },
-        { he: 'מִחְיָה', fr: 'Mi\'hya', text: 'Un reste de chair vive, de « chair saine », dans la plaie (13:10, 13:24) : un signe d\'impureté.' },
+        { he: 'הִסְגִּיר', fr: 'Hesgér', text: 'Isoler, enfermer : pour sept jours, la personne, le vêtement ou la maison sont mis à l\'écart (13:4, 13:50, 14:38).' },
+        { he: 'שְׂאֵת · סַפַּחַת · בַּהֶרֶת', fr: 'Séèt, sapa\'hat, baheret', text: 'Les trois premières manières dont la tsaraat apparaît sur la peau (13:2) : enflure, croûte et tache claire.' },
+        { he: 'מִחְיָה', fr: 'Mi\'hya', text: 'Un reste de chair vive, de « chair saine », dans la plaie (13:10, 13:24) : un signe d\'impureté.' },
         { he: 'נֶתֶק', fr: 'Nétek', text: 'La plaie de la tête ou de la barbe (13:30).' },
-        { he: 'צָרַעַת מַמְאֶרֶת', fr: 'Tsaraat mam\'eret', text: 'Une tsaraat « qui ronge » : celle du vêtement dont la tache s\'est étendue, ou de la maison dont la plaie est revenue (13:51, 14:44).' },
-        { he: 'שְׁתִי · עֵרֶב', fr: 'Chéti et érèv', text: 'La chaîne et la trame d\'un tissu : les fils tendus sur le métier, et les fils qui les croisent. Le verset cite les deux séparément (13:48), car la tache peut n\'atteindre que l\'une.' },
-        { he: 'בֹּהַק', fr: 'Bohak', text: 'Des taches d\'un blanc terne sur la peau : elles sont pures (13:38-39).' },
+        { he: 'צָרַעַת מַמְאֶרֶת', fr: 'Tsaraat mam\'eret', text: 'Une tsaraat « qui ronge » : celle du vêtement dont la tache s\'est étendue, ou de la maison dont la plaie est revenue (13:51, 14:44).' },
+        { he: 'שְׁתִי · עֵרֶב', fr: 'Chéti et érèv', text: 'La chaîne et la trame d\'un tissu : les fils tendus sur le métier, et les fils qui les croisent. Le verset cite les deux séparément (13:48), car la tache peut n\'atteindre que l\'une.' },
+        { he: 'בֹּהַק', fr: 'Bohak', text: 'Des taches d\'un blanc terne sur la peau : elles sont pures (13:38-39).' },
         { he: 'כֻּלּוֹ הָפַךְ לָבָן', fr: 'Kouloh hafakh lavan', text: 'Quand la tsaraat couvre toute la peau, de la tête aux pieds, devenue tout entière blanche, la personne est pure (13:12-13). Les détails de la tradition sont plus fins que ce rappel du verset.' }
     ];
 

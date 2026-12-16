@@ -81,7 +81,7 @@ function toolLexiconIndexRender() {
         btn.className = 'tool-history-chip lex-letter';
         btn.id = 'tool-lexicon-letter-' + stat.letter.charCodeAt(0).toString(16);
         btn.setAttribute('aria-pressed', stat.letter === lexiconLetter ? 'true' : 'false');
-        btn.setAttribute('aria-label', stat.letter + ' (' + lexiconLetterName(stat.letter) + ') : ' + (lexiconView === 'roots' ? lexiconNRoots(n) : lexiconNWords(n)));
+        btn.setAttribute('aria-label', stat.letter + ' (' + lexiconLetterName(stat.letter) + ') : ' + (lexiconView === 'roots' ? lexiconNRoots(n) : lexiconNWords(n)));
         btn.disabled = n === 0 && stat.letter !== lexiconLetter;
         btn.appendChild(lexiconHebrew('strong', stat.letter));
         const count = document.createElement('small');

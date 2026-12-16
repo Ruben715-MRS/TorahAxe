@@ -17,7 +17,7 @@
     var HADRAN = {
         he: 'הֲדְרָן עֲלָךְ {name} וְהַדְרָךְ עֲלָן, דַּעְתָּן עֲלָךְ {name} וְדַעְתָּךְ עֲלָן, לָא נִתְנְשֵׁי מִינָּךְ {name} וְלָא תִתְנְשֵׁי מִינָּן, לָא בְּעָלְמָא הָדֵין וְלָא בְּעָלְמָא דְּאָתֵי.',
         translit: 'Hadran ’alakh {name} véhadrakh ’alan, da’tan ’alakh {name} véda’takh ’alan, la nitnéché minakh {name} vélo titnéché minan, la bé’alma hadén vélo bé’alma déaté.',
-        fr: 'Nous reviendrons à toi, {name}, et tu reviendras à nous ; notre pensée est sur toi, {name}, et ta pensée est sur nous ; nous ne t’oublierons pas, {name}, et tu ne nous oublieras pas, ni dans ce monde-ci, ni dans le monde à venir.'
+        fr: 'Nous reviendrons à toi, {name}, et tu reviendras à nous ; notre pensée est sur toi, {name}, et ta pensée est sur nous ; nous ne t’oublierons pas, {name}, et tu ne nous oublieras pas, ni dans ce monde-ci, ni dans le monde à venir.'
     };
 
     // Le texte, le nom du traité inséré : { he, translit, fr }. `names` : { he (« ברכות »), fr (« Berakhot ») }.

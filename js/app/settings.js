@@ -19,7 +19,7 @@ function apApply() {
 
 const AP_GROUPS = [
     { key: 'theme', label: 'Apparence', options: [['auto', 'Auto'], ['light', 'Clair'], ['dark', 'Sombre']],
-      note: '« Auto » suit le réglage clair/sombre programmé sur votre système. L\'icône de l\'app (claire ou sombre) se règle depuis l\'écran d\'accueil de l\'iPhone : appui long sur le fond, puis Modifier > Personnaliser (iOS 18 ou plus).' },
+      note: '« Auto » suit le réglage clair/sombre programmé sur votre système. L\'icône de l\'app (claire ou sombre) se règle depuis l\'écran d\'accueil de l\'iPhone : appui long sur le fond, puis Modifier > Personnaliser (iOS 18 ou plus).' },
     { key: 'wallpaper', label: 'Fond d\'écran', options: [['none', 'Aucun'], ['sand', 'Sable'], ['sky', 'Ciel'], ['sage', 'Sauge'], ['slate', 'Ardoise']],
       note: 'Un fond de couleur douce, visible derrière les écrans. Il s\'adapte au mode clair ou sombre.' },
     { key: 'motif', label: 'Motif', options: [['none', 'Aucun'], ['dots', 'Points'], ['grid', 'Quadrillage'], ['meander', 'Frise']],
@@ -273,7 +273,7 @@ function rdRender(body) {
     snd.setAttribute('role', 'group');
     snd.setAttribute('aria-label', 'Sons particuliers en gras dans le Siddour');
     snd.append(rdChip('En gras', sn, function () { rdSetSounds(true); }), rdChip('Normal', !sn, function () { rdSetSounds(false); }));
-    rdGroup(body, 'Sons particuliers en gras (Siddour)', snd, 'Gros kamats [o], chéva na [é] et daguèch dur : la lettre entière est en gras. Seuls les cas sûrs sont marqués.');
+    rdGroup(body, 'Sons particuliers en gras (Siddour)', snd, 'Gros kamats [o], chéva na [é] et daguèch dur : la lettre entière est en gras. Seuls les cas sûrs sont marqués.');
 
     const sp = rdSpeed();
     const spd = document.createElement('div');
@@ -300,7 +300,7 @@ function apSet(key, value) {
 }
 
 function apInit() {
-    try { apMedia = window.matchMedia('(prefers-color-scheme: dark)'); } catch (e) { apMedia = null; }
+    try { apMedia = window.matchMedia('(prefers-color-scheme : dark)'); } catch (e) { apMedia = null; }
     apLoad();
     apApply();
     if (apMedia && apMedia.addEventListener) apMedia.addEventListener('change', function () { if (apPrefs.theme === 'auto') apApply(); });
@@ -362,13 +362,13 @@ let plMsg = '';
 function plMessage(text) { plMsg = text; apRender(); }
 function plDownload(id) {
     if (plBusy[id]) return;
-    if (typeof navigator !== 'undefined' && navigator.onLine === false) { plMessage('Pas de connexion : le téléchargement est impossible pour le moment.'); return; }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) { plMessage('Pas de connexion : le téléchargement est impossible pour le moment.'); return; }
     plMsg = '';
     plBusy[id] = { done: 0, total: 0 };
     apRender();
     TorahPacks.downloadPack(id, function (p) { plBusy[id] = p; apRender(); }).then(function (r) {
         delete plBusy[id];
-        plMessage(r && r.failed ? r.failed + ' fichier(s) n\'ont pas pu être téléchargés. Vérifiez la connexion, puis réessayez : ce qui est déjà arrivé est conservé.' : 'Téléchargement terminé : ce texte est disponible sans connexion.');
+        plMessage(r && r.failed ? r.failed + ' fichier(s) n\'ont pas pu être téléchargés. Vérifiez la connexion, puis réessayez : ce qui est déjà arrivé est conservé.' : 'Téléchargement terminé : ce texte est disponible sans connexion.');
     }, function () { delete plBusy[id]; plMessage('Le téléchargement a échoué. Vérifiez la connexion, puis réessayez.'); });
 }
 function plRemove(id) {
@@ -380,7 +380,7 @@ function plRender(body) {
     if (typeof TorahPacks === 'undefined' || typeof DataPacksCore === 'undefined' || !TorahPacks.active()) return;
     const wrap = document.createElement('div');
     wrap.className = 'pl-list';
-    rdGroup(body, 'Textes hors-ligne', wrap, 'Ces textes ne sont pas dans l\'application : ils se téléchargent une fois, puis restent lisibles sans connexion. Les tailles sont celles occupées sur l\'appareil. Sans téléchargement préalable, un texte se télécharge à la première ouverture (connexion nécessaire).');
+    rdGroup(body, 'Textes hors-ligne', wrap, 'Ces textes ne sont pas dans l\'application : ils se téléchargent une fois, puis restent lisibles sans connexion. Les tailles sont celles occupées sur l\'appareil. Sans téléchargement préalable, un texte se télécharge à la première ouverture (connexion nécessaire).');
     TorahPacks.manifest().then(function (m) {
         if (!m || !wrap.isConnected) return;
         return Promise.all(Object.keys(m.packs).map(function (id) { return TorahPacks.status(id); })).then(function (list) {
@@ -395,7 +395,7 @@ function plRender(body) {
                 row.className = 'settings-actions';
                 const info = document.createElement('div');
                 info.className = 'modal-desc';
-                let status = st === 'full' ? 'Sur l\'appareil' : (st === 'outdated' ? 'Mise à jour disponible (' + prog.stale + ' fichier(s) corrigé(s))' : (st === 'partial' ? 'Partiel : ' + prog.have + ' sur ' + prog.total + ' fichiers' : 'Non téléchargé'));
+                let status = st === 'full' ? 'Sur l\'appareil' : (st === 'outdated' ? 'Mise à jour disponible (' + prog.stale + ' fichier(s) corrigé(s))' : (st === 'partial' ? 'Partiel : ' + prog.have + ' sur ' + prog.total + ' fichiers' : 'Non téléchargé'));
                 if (busy) status = 'Téléchargement… ' + busy.done + ' sur ' + (busy.total || prog.total);
                 info.textContent = pack.label + ' · ' + DataPacksCore.formatBytes(pack.bytes) + ' · ' + status;
                 row.appendChild(info);
@@ -411,7 +411,7 @@ function plRender(body) {
                     const rm = document.createElement('button');
                     rm.type = 'button';
                     rm.className = 'settings-link-btn settings-danger';
-                    rm.textContent = plConfirmId === id ? 'Confirmer : supprimer' : 'Supprimer';
+                    rm.textContent = plConfirmId === id ? 'Confirmer : supprimer' : 'Supprimer';
                     rm.onclick = function () { plRemove(id); };
                     row.appendChild(rm);
                 }
@@ -467,7 +467,7 @@ function dtImportFile(file) {
         if (!r.ok) { dtMessage(r.error); return; }
         try {
             Object.keys(r.data).forEach(function (k) { localStorage.setItem(k, r.data[k]); });
-        } catch (e) { dtMessage('Restauration impossible : le stockage est plein ou indisponible.'); return; }
+        } catch (e) { dtMessage('Restauration impossible : le stockage est plein ou indisponible.'); return; }
         location.reload();
     };
     reader.onerror = function () { dtMessage('Lecture du fichier impossible.'); };
@@ -507,7 +507,7 @@ function dtRender(body) {
     const rst = document.createElement('button');
     rst.type = 'button';
     rst.className = 'settings-link-btn settings-danger';
-    rst.textContent = dtConfirm ? 'Confirmer : tout effacer' : 'Effacer mes données';
+    rst.textContent = dtConfirm ? 'Confirmer : tout effacer' : 'Effacer mes données';
     rst.onclick = dtReset;
     row.append(exp, imp, input, rst);
     if (dtConfirm) {
@@ -526,16 +526,16 @@ function dtRender(body) {
         m.textContent = dtMsg;
         wrap.appendChild(m);
     }
-    rdGroup(body, 'Mes données', wrap, 'Réglages, lieu, favoris, positions de lecture et progression des jeux, gardés sur cet appareil. La sauvegarde est un fichier à conserver ; « Effacer » remet l\'application à zéro et ne se défait pas.');
+    rdGroup(body, 'Mes données', wrap, 'Réglages, lieu, favoris, positions de lecture et progression des jeux, gardés sur cet appareil. La sauvegarde est un fichier à conserver ; « Effacer » remet l\'application à zéro et ne se défait pas.');
 }
 
 // --- À propos ----------------------------------------------------------------------------------------------------------------------------------
 const AB_VERSION = '2.1';
 const AB_CREDITS = [
-    'Siddour, Tanakh, Targoum Onkelos : Sefaria (domaine public).',
-    'Tikkoun : tikkun.io (licence MIT), d\'après l\'API Sefaria.',
-    'Cartes et frontières : Natural Earth (domaine public) ; cartes affichées avec MapLibre.',
-    'Textes français, résumés, titres et outils : TorahAxe.'
+    'Siddour, Tanakh, Targoum Onkelos : Sefaria (domaine public).',
+    'Tikkoun : tikkun.io (licence MIT), d\'après l\'API Sefaria.',
+    'Cartes et frontières : Natural Earth (domaine public) ; cartes affichées avec MapLibre.',
+    'Textes français, résumés, titres et outils : TorahAxe.'
 ];
 function abRender(body) {
     const box = document.createElement('div');
@@ -563,7 +563,7 @@ function contactRender(body) {
     const box = document.createElement('div');
     box.className = 'settings-contact';
     const p = document.createElement('p');
-    p.append("Vous avez envie de m'adresser un message ? Compliment, remarque, question ou autre : vous pouvez m'écrire à ");
+    p.append("Vous avez envie de m'adresser un message ? Compliment, remarque, question ou autre : vous pouvez m'écrire à ");
     const a = document.createElement('a');
     a.href = 'mailto:historiaxe.app@gmail.com';
     a.textContent = 'historiaxe.app@gmail.com';

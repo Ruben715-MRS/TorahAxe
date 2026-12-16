@@ -306,7 +306,7 @@ function bibDrawMap(fit) {
 }
 
 function bibFit(view) {
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion : reduce)').matches;
     const camera = bibMap.cameraForBounds(view.bounds, { padding: 12 });
     bibBaseZoom = camera && typeof camera.zoom === 'number' ? camera.zoom : bibMap.getZoom();
     bibMap.fitBounds(view.bounds, { padding: 12, duration: reduce ? 0 : 600 });
@@ -465,7 +465,7 @@ function bibSelect(placeId, fromList) {
         bibPopup = new maplibregl.Popup({ closeButton: true, closeOnClick: true, offset: 16, maxWidth: '260px', className: 'bib-popup' })
             .setLngLat(place.c).setDOMContent(bibPlaceCard(place)).addTo(bibMap);
         if (fromList) {
-            const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion : reduce)').matches;
             bibMap.easeTo({ center: place.c, zoom: Math.max(bibMap.getZoom(), bibBaseZoom + (bibCurrentView().full ? 0 : 1)), duration: reduce ? 0 : 500 });
             document.getElementById('tool-biblical-map').scrollIntoView({ block: 'nearest' });
         }

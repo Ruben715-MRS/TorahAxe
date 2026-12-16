@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Combien de temps dure l'exploration du pays de Canaan par les explorateurs ?",
+    "q": "Combien de temps dure l'exploration du pays de Canaan par les explorateurs ?",
     "a": "Quarante jours",
     "w": [
      "Sept jours",
@@ -18,7 +18,7 @@
     "x": "Ils reviennent de cette exploration au bout de quarante jours."
    },
    {
-    "q": "Quel explorateur de la tribu de Juda, fils de Yefounné, calme le peuple devant Moïse ?",
+    "q": "Quel explorateur de la tribu de Juda, fils de Yefounné, calme le peuple devant Moïse ?",
     "a": {
      "t": "Caleb",
      "he": "כָּלֵב"
@@ -44,7 +44,7 @@
     "x": "Avec Josué, il déchire ses vêtements et affirme que le pays est excellent."
    },
    {
-    "q": "Quel était le nom de Josué, avant que Moïse le renomme, parmi les explorateurs ?",
+    "q": "Quel était le nom de Josué, avant que Moïse le renomme, parmi les explorateurs ?",
     "a": {
      "t": "Hochéa",
      "he": "הוֹשֵׁעַ"
@@ -70,7 +70,7 @@
     "x": "Moïse l'avait nommé Josué, fils de Noun, de la tribu d'Éphraïm."
    },
    {
-    "q": "Comment les explorateurs portent-ils la grappe de raisin coupée dans la vallée d'Echkol ?",
+    "q": "Comment les explorateurs portent-ils la grappe de raisin coupée dans la vallée d'Echkol ?",
     "a": "À deux, au moyen d'une perche",
     "w": [
      "Dans un panier tressé de roseaux",
@@ -84,7 +84,7 @@
     "x": "Ils rapportent aussi quelques grenades et quelques figues."
    },
    {
-    "q": "Que doit-on ajouter à la frange de chaque coin du vêtement ?",
+    "q": "Que doit-on ajouter à la frange de chaque coin du vêtement ?",
     "a": "Un cordon d'azur",
     "w": [
      "Un cordon de pourpre",
@@ -98,7 +98,7 @@
     "x": "Les enfants d'Israël se font des franges aux coins de leurs vêtements."
    },
    {
-    "q": "Que dit le peuple, après le rapport des explorateurs, sur le retour ?",
+    "q": "Que dit le peuple, après le rapport des explorateurs, sur le retour ?",
     "a": "Qu'il vaut mieux retourner en Égypte",
     "w": [
      "Qu'il vaut mieux attendre au désert",
@@ -112,7 +112,7 @@
     "x": "Il craint de périr par le glaive."
    },
    {
-    "q": "Que disent Josué et Caleb du pays qu'ils ont parcouru ?",
+    "q": "Que disent Josué et Caleb du pays qu'ils ont parcouru ?",
     "a": "Qu'il est bon, il est excellent",
     "w": [
      "Qu'il est grand, il est vide",
@@ -126,7 +126,7 @@
     "x": "Ils parlent à toute la communauté."
    },
    {
-    "q": "Que dit l'Éternel de ceux qui l'ont outragé, quant au pays qu'il a promis ?",
+    "q": "Que dit l'Éternel de ceux qui l'ont outragé, quant au pays qu'il a promis ?",
     "a": "Qu'ils ne le verront point",
     "w": [
      "Qu'ils le verront de loin",
@@ -140,7 +140,7 @@
     "x": "Il l'avait promis à leurs aïeux."
    },
    {
-    "q": "Qui Dieu fera-t-il entrer dans le pays dont le peuple n'a point voulu ?",
+    "q": "Qui Dieu fera-t-il entrer dans le pays dont le peuple n'a point voulu ?",
     "a": "Leurs enfants, dont ils disaient qu'ils seraient ravis",
     "w": [
      "Leurs frères, dont ils disaient qu'ils seraient vendus",
@@ -154,7 +154,7 @@
     "x": "Ils connaîtront ce pays que leurs pères ont méprisé."
    },
    {
-    "q": "Que dit-on, selon la tentative des Israélites de monter au pays, sur le chemin ?",
+    "q": "Que dit-on, selon la tentative des Israélites de monter au pays, sur le chemin ?",
     "a": "Que l'Amalécite et le Cananéen y sont",
     "w": [
      "Que l'Égyptien et le Philistin y sont",
@@ -170,7 +170,7 @@
   ],
   "2": [
    {
-    "q": "Combien d'années avant Tanis d'Égypte Hébrôn a-t-elle été bâtie ?",
+    "q": "Combien d'années avant Tanis d'Égypte Hébrôn a-t-elle été bâtie ?",
     "a": "Sept ans",
     "w": [
      "Quarante ans",
@@ -181,10 +181,10 @@
     "proof": [
      "sept ans avant Tanis"
     ],
-    "x": "Des descendants d'Anak y demeurent : Ahimân, Chêchaï et Talmaï."
+    "x": "Des descendants d'Anak y demeurent : Ahimân, Chêchaï et Talmaï."
    },
    {
-    "q": "Combien d'années les Israélites devront-ils errer dans le désert, selon le décret divin ?",
+    "q": "Combien d'années les Israélites devront-ils errer dans le désert, selon le décret divin ?",
     "a": "Quarante années, une par jour d'exploration",
     "w": [
      "Quarante jours, autant que dura l'exploration",
@@ -198,7 +198,7 @@
     "x": "Autant de jours d'exploration, autant d'années de peine."
    },
    {
-    "q": "Quelle oblation offre-t-on avec un bélier, selon la loi donnée pour le pays ?",
+    "q": "Quelle oblation offre-t-on avec un bélier, selon la loi donnée pour le pays ?",
     "a": "Deux dixièmes de fleur de farine pétrie avec un tiers de hîn d'huile",
     "w": [
      "Un dixième de fleur de farine pétri avec un quart de hîn d'huile",
@@ -212,7 +212,7 @@
     "x": "Un tiers de hîn d'huile accompagne le bélier."
    },
    {
-    "q": "Que faisait l'homme que les Israélites ont trouvé dans le désert, et qu'on a conduit devant Moïse ?",
+    "q": "Que faisait l'homme que les Israélites ont trouvé dans le désert, et qu'on a conduit devant Moïse ?",
     "a": "Il ramassait du bois le jour du Sabbat",
     "w": [
      "Il allumait un feu sur le mont Sinaï",
@@ -226,7 +226,7 @@
     "x": "On le mit en lieu sûr, car on ignorait comment agir à son égard."
    },
    {
-    "q": "Que doit-on prélever, comme prémices de la pâte, une fois dans le pays ?",
+    "q": "Que doit-on prélever, comme prémices de la pâte, une fois dans le pays ?",
     "a": "Un gâteau en tribut",
     "w": [
      "Un dixième de la pâte en farine",
@@ -240,7 +240,7 @@
     "x": "Ce prélèvement se fait à l'instar du tribut de la grange."
    },
    {
-    "q": "Quels descendants de géants les explorateurs disent-ils avoir vus ?",
+    "q": "Quels descendants de géants les explorateurs disent-ils avoir vus ?",
     "a": "Les descendants d'Anak",
     "w": [
      "Les descendants d'Amalek",
@@ -254,12 +254,12 @@
     "x": "Les villes sont fortifiées et très grandes."
    },
    {
-    "q": "Que dit l'Éternel à Moïse, pour la lenteur du peuple à croire ?",
-    "a": "« Quand cessera ce peuple de m'outrager ? »",
+    "q": "Que dit l'Éternel à Moïse, pour la lenteur du peuple à croire ?",
+    "a": "« Quand cessera ce peuple de m'outrager ? »",
     "w": [
-     "« Quand cessera ce peuple de me quitter ? »",
-     "« Quand cessera ce peuple de me craindre ? »",
-     "« Quand cessera ce peuple de me prier ? »"
+     "« Quand cessera ce peuple de me quitter ? »",
+     "« Quand cessera ce peuple de me craindre ? »",
+     "« Quand cessera ce peuple de me prier ? »"
     ],
     "ref": "14:11",
     "proof": [
@@ -268,7 +268,7 @@
     "x": "Il parle des prodiges opérés au milieu de lui."
    },
    {
-    "q": "Quelle libation offre-t-on avec le veau, selon la loi des sacrifices ?",
+    "q": "Quelle libation offre-t-on avec le veau, selon la loi des sacrifices ?",
     "a": "Un demi-hîn de vin",
     "w": [
      "Un tiers de hîn de vin",
@@ -282,7 +282,7 @@
     "x": "C'est un sacrifice d'odeur agréable."
    },
    {
-    "q": "Que dit la Torah de celui qui agit de propos délibéré ?",
+    "q": "Que dit la Torah de celui qui agit de propos délibéré ?",
     "a": "Qu'il outrage le Seigneur et sera retranché de son peuple",
     "w": [
      "Qu'il offense le prêtre et sera exilé de son camp",
@@ -296,7 +296,7 @@
     "x": "Il s'agit d'un national ou d'un étranger."
    },
    {
-    "q": "Comment réagit le peuple quand Moïse rapporte les paroles de Dieu sur leur sort ?",
+    "q": "Comment réagit le peuple quand Moïse rapporte les paroles de Dieu sur leur sort ?",
     "a": "Il s'afflige fort",
     "w": [
      "Il se réjouit fort",
@@ -312,7 +312,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, pourquoi la section des explorateurs suit-elle celle de Miryam ?",
+    "q": "Selon Rachi, pourquoi la section des explorateurs suit-elle celle de Miryam ?",
     "a": "Parce que Miryam fut frappée pour avoir médit, et que ces méchants n'ont pas tiré la leçon",
     "w": [
      "Parce que Miryam a conseillé d'envoyer les explorateurs",
@@ -323,11 +323,11 @@
     "proof": [
      "לקתה על עסקי דבה"
     ],
-    "x": "Rachi sur Nombres 13:2 : elle fut frappée à cause de la médisance contre son frère, et ces méchants l'ont vu et n'ont pas appris."
+    "x": "Rachi sur Nombres 13:2 : elle fut frappée à cause de la médisance contre son frère, et ces méchants l'ont vu et n'ont pas appris."
    },
    {
-    "q": "Selon Rachi, que fait Moïse en renommant Hochéa Josué ?",
-    "a": "Il prie pour lui : que Dieu le sauve du conseil des explorateurs",
+    "q": "Selon Rachi, que fait Moïse en renommant Hochéa Josué ?",
+    "a": "Il prie pour lui : que Dieu le sauve du conseil des explorateurs",
     "w": [
      "Il lui donne le nom de son père",
      "Il lui confie la direction des douze tribus",
@@ -337,10 +337,10 @@
     "proof": [
      "יה יושיעך"
     ],
-    "x": "Rachi sur Nombres 13:16 : il pria pour lui : « que Dieu te sauve du conseil des explorateurs »."
+    "x": "Rachi sur Nombres 13:16 : il pria pour lui : « que Dieu te sauve du conseil des explorateurs »."
    },
    {
-    "q": "Selon Rachi, que fait Caleb seul lorsqu'il arrive à Hébrôn ?",
+    "q": "Selon Rachi, que fait Caleb seul lorsqu'il arrive à Hébrôn ?",
     "a": "Il se prosterne sur les tombeaux des patriarches, pour ne pas être entraîné dans le complot",
     "w": [
      "Il y bâtit un autel pour remercier Dieu",
@@ -351,11 +351,11 @@
     "proof": [
      "קברי אבות"
     ],
-    "x": "Rachi sur Nombres 13:22 : Caleb seul y alla et se prosterna sur les tombeaux des pères, pour ne pas être entraîné dans le conseil de ses compagnons."
+    "x": "Rachi sur Nombres 13:22 : Caleb seul y alla et se prosterna sur les tombeaux des pères, pour ne pas être entraîné dans le conseil de ses compagnons."
    },
    {
-    "q": "Selon Rachi, que signifie « un autre esprit » en parlant de Caleb ?",
-    "a": "Deux esprits : un dans la bouche, un dans le cœur",
+    "q": "Selon Rachi, que signifie « un autre esprit » en parlant de Caleb ?",
+    "a": "Deux esprits : un dans la bouche, un dans le cœur",
     "w": [
      "Un esprit plus ancien que celui des explorateurs",
      "Un esprit de prophétie venu du ciel",
@@ -365,10 +365,10 @@
     "proof": [
      "שתי רוחות"
     ],
-    "x": "Rachi sur Nombres 14:24 : deux esprits, un dans la bouche et un dans le cœur : aux explorateurs il dit « je suis avec vous », mais dans son cœur il voulait dire la vérité."
+    "x": "Rachi sur Nombres 14:24 : deux esprits, un dans la bouche et un dans le cœur : aux explorateurs il dit « je suis avec vous », mais dans son cœur il voulait dire la vérité."
    },
    {
-    "q": "Selon Rachi, que représentent la valeur du mot tsitsit, ses huit fils et ses cinq nœuds ?",
+    "q": "Selon Rachi, que représentent la valeur du mot tsitsit, ses huit fils et ses cinq nœuds ?",
     "a": "Six cent treize, le nombre des commandements",
     "w": [
      "Quarante, le nombre des années du désert",
@@ -379,10 +379,10 @@
     "proof": [
      "שמונה חוטין וחמשה קשרים"
     ],
-    "x": "Rachi sur Nombres 15:39 : la valeur numérique de tsitsit est six cents, plus huit fils et cinq nœuds : cela fait 613."
+    "x": "Rachi sur Nombres 15:39 : la valeur numérique de tsitsit est six cents, plus huit fils et cinq nœuds : cela fait 613."
    },
    {
-    "q": "Selon Rachi, que veut dire Caleb en disant « montons, montons » : Moïse a-t-il pu les faire monter ?",
+    "q": "Selon Rachi, que veut dire Caleb en disant « montons, montons » : Moïse a-t-il pu les faire monter ?",
     "a": "Même au ciel, s'il disait de faire des échelles, nous réussirions",
     "w": [
      "Même au désert, s'il disait de faire des routes, nous avancerions",
@@ -393,24 +393,24 @@
     "proof": [
      "אפלו בשמים"
     ],
-    "x": "Rachi sur Nombres 13:30 : même au ciel, s'il disait « faites des échelles et montez », nous réussirions en tout."
+    "x": "Rachi sur Nombres 13:30 : même au ciel, s'il disait « faites des échelles et montez », nous réussirions en tout."
    },
    {
-    "q": "Selon Rachi, comment Caleb a-t-il réduit le peuple au silence ?",
-    "a": "En disant : « n'est-ce que cela que le fils d'Amram nous a fait ? »",
+    "q": "Selon Rachi, comment Caleb a-t-il réduit le peuple au silence ?",
+    "a": "En disant : « n'est-ce que cela que le fils d'Amram nous a fait ? »",
     "w": [
-     "En disant : « n'est-ce que cela que le roi d'Égypte nous a fait ? »",
-     "En disant : « n'est-ce que cela que le fils de Noun nous a promis ? »",
-     "En disant : « n'est-ce que cela que le père de Moïse nous a laissé ? »"
+     "En disant : « n'est-ce que cela que le roi d'Égypte nous a fait ? »",
+     "En disant : « n'est-ce que cela que le fils de Noun nous a promis ? »",
+     "En disant : « n'est-ce que cela que le père de Moïse nous a laissé ? »"
     ],
     "ref": "13:30",
     "proof": [
      "וכי זו בלבד עשה לנו בן עמרם"
     ],
-    "x": "Rachi sur Nombres 13:30 : ils crurent qu'il allait parler contre Moïse, et se turent ; alors il dit : « montons »."
+    "x": "Rachi sur Nombres 13:30 : ils crurent qu'il allait parler contre Moïse, et se turent ; alors il dit : « montons »."
    },
    {
-    "q": "Selon Rachi, que signifie « jusqu'à quand » (ad anah) dit à Moïse ?",
+    "q": "Selon Rachi, que signifie « jusqu'à quand » (ad anah) dit à Moïse ?",
     "a": "Jusqu'où",
     "w": [
      "Jusqu'à demain",
@@ -421,10 +421,10 @@
     "proof": [
      "עד היכן"
     ],
-    "x": "Rachi sur Nombres 14:11 : jusqu'où."
+    "x": "Rachi sur Nombres 14:11 : jusqu'où."
    },
    {
-    "q": "Selon Rachi, pourquoi Dieu décréta-t-il quarante années, et non moins ?",
+    "q": "Selon Rachi, pourquoi Dieu décréta-t-il quarante années, et non moins ?",
     "a": "Pour qu'aucun des morts n'ait moins de soixante ans, les plus jeunes ayant vingt ans",
     "w": [
      "Pour qu'aucun des morts n'ait moins de quatre-vingts ans, les plus jeunes ayant quarante ans",
@@ -435,10 +435,10 @@
     "proof": [
      "לא מת אחד מהם פחות מבן ששים"
     ],
-    "x": "Rachi sur Nombres 14:33 : nul n'est mort avant soixante ans ; quarante ans amènent ceux de vingt ans à soixante."
+    "x": "Rachi sur Nombres 14:33 : nul n'est mort avant soixante ans ; quarante ans amènent ceux de vingt ans à soixante."
    },
    {
-    "q": "Selon Rachi, à quoi correspond le fil d'azur sur les franges ?",
+    "q": "Selon Rachi, à quoi correspond le fil d'azur sur les franges ?",
     "a": "À la couleur du ciel, qui rappelle le trône de gloire",
     "w": [
      "À la couleur de la mer, qui rappelle la sortie d'Égypte",
@@ -449,7 +449,7 @@
     "proof": [
      "צבע התכלת"
     ],
-    "x": "Rachi sur Nombres 15:41 : le bleu ressemble au firmament au moment de l'obscurité."
+    "x": "Rachi sur Nombres 15:41 : le bleu ressemble au firmament au moment de l'obscurité."
    }
   ]
  }

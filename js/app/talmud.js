@@ -653,7 +653,7 @@ function talmudGo(delta) {
 
 function talmudScrollTop() {
     const screen = toolEl('screen-tool-talmud');
-    if (screen && screen.scrollTo) screen.scrollTo({ top: 0, behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    if (screen && screen.scrollTo) screen.scrollTo({ top: 0, behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion : reduce)').matches ? 'auto' : 'smooth' });
 }
 
 

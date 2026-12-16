@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Quel présent Jacob fait-il à Joseph, qui provoque la jalousie de ses frères ?",
+    "q": "Quel présent Jacob fait-il à Joseph, qui provoque la jalousie de ses frères ?",
     "a": "Une tunique à rayures",
     "w": [
      "Un troupeau de brebis",
@@ -18,7 +18,7 @@
     "x": "Israël préférait Joseph, le fils de sa vieillesse, et lui fit une tunique à rayures."
    },
    {
-    "q": "Que voit Joseph se prosterner devant lui dans son second songe ?",
+    "q": "Que voit Joseph se prosterner devant lui dans son second songe ?",
     "a": "Le soleil, la lune et onze étoiles",
     "w": [
      "Onze gerbes de blé",
@@ -30,10 +30,10 @@
      "soleil",
      "onze étoiles"
     ],
-    "x": "Dans le premier songe, ce sont les gerbes de ses frères qui se prosternent ; dans le second, le soleil, la lune et onze étoiles."
+    "x": "Dans le premier songe, ce sont les gerbes de ses frères qui se prosternent ; dans le second, le soleil, la lune et onze étoiles."
    },
    {
-    "q": "Pour combien de pièces d'argent Joseph est-il vendu aux Ismaélites ?",
+    "q": "Pour combien de pièces d'argent Joseph est-il vendu aux Ismaélites ?",
     "a": "Vingt pièces d'argent",
     "w": [
      "Dix pièces d'argent",
@@ -47,7 +47,7 @@
     "x": "Des marchands madianites tirèrent Joseph de la citerne et le vendirent aux Ismaélites pour vingt pièces d'argent."
    },
    {
-    "q": "Chez qui Joseph est-il vendu en Égypte ?",
+    "q": "Chez qui Joseph est-il vendu en Égypte ?",
     "a": {
      "t": "Putiphar",
      "he": "פּוֹטִיפַר"
@@ -73,7 +73,7 @@
     "x": "Les Madianites le vendirent en Égypte à Putiphar, officier de Pharaon, chef des gardes."
    },
    {
-    "q": "Comment s'appelle la belle-fille de Juda dont il reconnaît : « Elle est plus juste que moi » ?",
+    "q": "Comment s'appelle la belle-fille de Juda dont il reconnaît : « Elle est plus juste que moi » ?",
     "a": {
      "t": "Thamar",
      "he": "תָּמָר"
@@ -97,10 +97,10 @@
      "Thamar",
      "plus juste que moi"
     ],
-    "x": "Juda reconnaît son sceau, son cordon et son bâton, et dit : « Elle est plus juste que moi. »"
+    "x": "Juda reconnaît son sceau, son cordon et son bâton, et dit : « Elle est plus juste que moi. »"
    },
    {
-    "q": "Que voit Joseph dans son premier songe, quand les gerbes des champs se dressent ?",
+    "q": "Que voit Joseph dans son premier songe, quand les gerbes des champs se dressent ?",
     "a": "Sa gerbe se dresse, les leurs s'inclinent",
     "w": [
      "Les gerbes de ses frères se dressent, et la sienne s'incline devant elles",
@@ -114,7 +114,7 @@
     "x": "Ce songe provoque encore plus la haine de ses frères."
    },
    {
-    "q": "Que font les frères de Joseph de la robe, après l'avoir vendu ?",
+    "q": "Que font les frères de Joseph de la robe, après l'avoir vendu ?",
     "a": "Ils égorgent un chevreau et trempent la robe dans son sang",
     "w": [
      "Ils la brûlent et enterrent les cendres",
@@ -128,7 +128,7 @@
     "x": "Ils la font porter à leur père."
    },
    {
-    "q": "Comment Jacob manifeste-t-il son deuil, en voyant la robe ?",
+    "q": "Comment Jacob manifeste-t-il son deuil, en voyant la robe ?",
     "a": "Il déchire ses vêtements et met un cilice sur ses reins",
     "w": [
      "Il se couvre de cendres et jeûne sept jours",
@@ -143,7 +143,7 @@
     "x": "Il porta longtemps le deuil de son fils."
    },
    {
-    "q": "Que fait Joseph, quand la femme de Putiphar le saisit par son vêtement ?",
+    "q": "Que fait Joseph, quand la femme de Putiphar le saisit par son vêtement ?",
     "a": "Il lui laisse son vêtement et s'enfuit",
     "w": [
      "Il se débat et la renverse par terre",
@@ -157,7 +157,7 @@
     "x": "Elle garde le vêtement jusqu'à ce que son maître rentre."
    },
    {
-    "q": "Que dit Joseph au maître panetier, en interprétant son songe ?",
+    "q": "Que dit Joseph au maître panetier, en interprétant son songe ?",
     "a": "Qu'il sera décapité puis pendu",
     "w": [
      "Que dans trois jours Pharaon le remettra à sa charge",
@@ -173,7 +173,7 @@
   ],
   "2": [
    {
-    "q": "Quel gage Thamar demande-t-elle à Juda ?",
+    "q": "Quel gage Thamar demande-t-elle à Juda ?",
     "a": "Son sceau, son cordon et son bâton",
     "w": [
      "Sa ceinture, son manteau et son anneau",
@@ -189,7 +189,7 @@
     "x": "Il les lui donna, il approcha d'elle et elle conçut de son fait."
    },
    {
-    "q": "Qu'est-ce que Thamar met au monde ?",
+    "q": "Qu'est-ce que Thamar met au monde ?",
     "a": "Des jumeaux",
     "w": [
      "Un seul fils",
@@ -203,7 +203,7 @@
     "x": "Lors de son enfantement, il se trouva qu'elle portait des jumeaux dans son sein."
    },
    {
-    "q": "Dans quel état est la citerne où les frères jettent Joseph ?",
+    "q": "Dans quel état est la citerne où les frères jettent Joseph ?",
     "a": "Elle est vide, sans une goutte d'eau",
     "w": [
      "Elle est à moitié pleine d'eau",
@@ -218,7 +218,7 @@
     "x": "« Cette citerne était vide et sans eau. »"
    },
    {
-    "q": "Lequel des frères propose de jeter Joseph dans la citerne pour le sauver de leurs mains ?",
+    "q": "Lequel des frères propose de jeter Joseph dans la citerne pour le sauver de leurs mains ?",
     "a": {
      "t": "Ruben",
      "he": "רְאוּבֵן"
@@ -245,7 +245,7 @@
     "x": "Ruben voulait le sauver de leurs mains et le ramener à son père."
    },
    {
-    "q": "Quels deux officiers de Pharaon sont détenus avec Joseph et font un rêve la même nuit ?",
+    "q": "Quels deux officiers de Pharaon sont détenus avec Joseph et font un rêve la même nuit ?",
     "a": "L'échanson et le panetier",
     "w": [
      "Le chef des gardes et le scribe",
@@ -260,7 +260,7 @@
     "x": "L'échanson et le panetier du roi d'Égypte avaient offensé leur maître."
    },
    {
-    "q": "Qui naît le premier des deux jumeaux de Thamar, et quel nom reçoit-il ?",
+    "q": "Qui naît le premier des deux jumeaux de Thamar, et quel nom reçoit-il ?",
     "a": {
      "t": "Péreç",
      "he": "פָּרֶץ"
@@ -283,10 +283,10 @@
     "proof": [
      "nom de Péreç"
     ],
-    "x": "Elle dit : « Avec quelle violence tu te fais jour ! »"
+    "x": "Elle dit : « Avec quelle violence tu te fais jour ! »"
    },
    {
-    "q": "Que fait la sage-femme, quand l'un des jumeaux avance la main ?",
+    "q": "Que fait la sage-femme, quand l'un des jumeaux avance la main ?",
     "a": "Elle y attache un fil d'écarlate",
     "w": [
      "Elle y noue un ruban d'azur",
@@ -300,7 +300,7 @@
     "x": "Pour indiquer que celui-ci était né le premier."
    },
    {
-    "q": "Que signifient les trois pampres du songe de l'échanson, selon Joseph ?",
+    "q": "Que signifient les trois pampres du songe de l'échanson, selon Joseph ?",
     "a": "Trois jours",
     "w": [
      "Trois mois",
@@ -314,7 +314,7 @@
     "x": "Dans trois jours Pharaon lui rendra sa charge."
    },
    {
-    "q": "Où monte Juda pour tondre ses brebis, au moment où Thamar est informée ?",
+    "q": "Où monte Juda pour tondre ses brebis, au moment où Thamar est informée ?",
     "a": "À Timna",
     "w": [
      "À Adoullam",
@@ -328,7 +328,7 @@
     "x": "Thamar quitte alors ses vêtements de veuve."
    },
    {
-    "q": "Comment Jacob réagit-il quand tous ses fils et ses filles veulent le consoler ?",
+    "q": "Comment Jacob réagit-il quand tous ses fils et ses filles veulent le consoler ?",
     "a": "Il refuse toute consolation",
     "w": [
      "Il accepte leur consolation, puis part à Sichem",
@@ -344,7 +344,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, qui est l'« homme » qui trouve Joseph errant dans les champs de Sichem ?",
+    "q": "Selon Rachi, qui est l'« homme » qui trouve Joseph errant dans les champs de Sichem ?",
     "a": "L'ange Gabriel",
     "w": [
      "Le prophète Élie",
@@ -355,10 +355,10 @@
     "proof": [
      "גבריאל"
     ],
-    "x": "Rachi sur Genèse 37:15 : cet homme est Gabriel."
+    "x": "Rachi sur Genèse 37:15 : cet homme est Gabriel."
    },
    {
-    "q": "Selon Rachi, que signifie que la citerne est « vide, sans eau » ?",
+    "q": "Selon Rachi, que signifie que la citerne est « vide, sans eau » ?",
     "a": "Qu'elle n'avait pas d'eau, mais qu'elle contenait des serpents et des scorpions",
     "w": [
      "Qu'elle n'avait pas d'eau, mais qu'elle était remplie de sable",
@@ -370,11 +370,11 @@
      "נחשים",
      "עקרבים"
     ],
-    "x": "Rachi sur Genèse 37:24 : « sans eau », mais il y avait des serpents et des scorpions."
+    "x": "Rachi sur Genèse 37:24 : « sans eau », mais il y avait des serpents et des scorpions."
    },
    {
-    "q": "Selon Rachi, comment comprendre que Joseph soit vendu tantôt aux Madianites, tantôt aux Ismaélites ?",
-    "a": "Il a été vendu plusieurs fois : par ses frères aux Ismaélites, par ceux-ci aux Madianites, puis aux Égyptiens",
+    "q": "Selon Rachi, comment comprendre que Joseph soit vendu tantôt aux Madianites, tantôt aux Ismaélites ?",
+    "a": "Il a été vendu plusieurs fois : par ses frères aux Ismaélites, par ceux-ci aux Madianites, puis aux Égyptiens",
     "w": [
      "Les Ismaélites et les Madianites formaient une seule caravane",
      "Les frères l'ont vendu aux Madianites, qui l'ont revendu à Putiphar sans passer par d'autres",
@@ -385,11 +385,11 @@
      "לישמעאלים",
      "למדינים"
     ],
-    "x": "Rachi sur Genèse 37:28 : ses frères le vendirent aux Ismaélites, les Ismaélites aux Madianites, et les Madianites aux Égyptiens."
+    "x": "Rachi sur Genèse 37:28 : ses frères le vendirent aux Ismaélites, les Ismaélites aux Madianites, et les Madianites aux Égyptiens."
    },
    {
-    "q": "Selon Rachi, pourquoi Thamar dit-elle « à qui appartiennent ces objets » sans nommer Juda ?",
-    "a": "Pour ne pas le faire rougir en public : s'il avouait, il avouerait de lui-même, sinon elle préférait être brûlée",
+    "q": "Selon Rachi, pourquoi Thamar dit-elle « à qui appartiennent ces objets » sans nommer Juda ?",
+    "a": "Pour ne pas le faire rougir en public : s'il avouait, il avouerait de lui-même, sinon elle préférait être brûlée",
     "w": [
      "Pour que Juda ne puisse pas la faire taire avant le jugement",
      "Parce qu'elle ne savait pas qui était le propriétaire du sceau",
@@ -400,10 +400,10 @@
      "להלבין",
      "פניו"
     ],
-    "x": "Rachi sur Genèse 38:25 : elle ne voulut pas faire rougir Juda ; mieux vaut se jeter dans la fournaise que faire rougir son prochain en public."
+    "x": "Rachi sur Genèse 38:25 : elle ne voulut pas faire rougir Juda ; mieux vaut se jeter dans la fournaise que faire rougir son prochain en public."
    },
    {
-    "q": "Selon Rachi, pourquoi Joseph reste-t-il deux années de plus en prison après avoir demandé à l'échanson de se souvenir de lui ?",
+    "q": "Selon Rachi, pourquoi Joseph reste-t-il deux années de plus en prison après avoir demandé à l'échanson de se souvenir de lui ?",
     "a": "Parce qu'il a compté sur l'échanson, au lieu de placer sa confiance en Dieu seul",
     "w": [
      "Parce que Pharaon avait ordonné de prolonger sa peine",
@@ -415,10 +415,10 @@
      "שתי שנים",
      "מבטחו"
     ],
-    "x": "Rachi sur Genèse 40:23 : pour avoir mis sa confiance dans l'échanson, Joseph dut rester emprisonné deux ans de plus."
+    "x": "Rachi sur Genèse 40:23 : pour avoir mis sa confiance dans l'échanson, Joseph dut rester emprisonné deux ans de plus."
    },
    {
-    "q": "Selon Rachi, que veut dire « Joseph était un garçon » (naar) ?",
+    "q": "Selon Rachi, que veut dire « Joseph était un garçon » (naar) ?",
     "a": "Qu'il arrangeait ses cheveux pour paraître beau",
     "w": [
      "Qu'il était encore trop jeune pour travailler",
@@ -429,11 +429,11 @@
     "proof": [
      "מתקן בשערו"
     ],
-    "x": "Rachi sur Genèse 37:2 : il faisait des actes de jeunesse : il arrangeait ses cheveux, touchait ses yeux, pour paraître beau."
+    "x": "Rachi sur Genèse 37:2 : il faisait des actes de jeunesse : il arrangeait ses cheveux, touchait ses yeux, pour paraître beau."
    },
    {
-    "q": "Selon Rachi, que signifie « robe de pasim » ?",
-    "a": "Un vêtement de laine fine ; ou un nom en rapport avec ses tourments, vendu à plusieurs reprises",
+    "q": "Selon Rachi, que signifie « robe de pasim » ?",
+    "a": "Un vêtement de laine fine ; ou un nom en rapport avec ses tourments, vendu à plusieurs reprises",
     "w": [
      "Un vêtement rayé de couleurs vives",
      "Un vêtement brodé d'or et d'argent",
@@ -443,10 +443,10 @@
     "proof": [
      "פסים"
     ],
-    "x": "Rachi sur Genèse 37:3 : « pasim » est un tissu fin, comme « karpas » ; ou les lettres désignent ses tourments : Putiphar, les marchands, les Ismaélites, les Madianites."
+    "x": "Rachi sur Genèse 37:3 : « pasim » est un tissu fin, comme « karpas » ; ou les lettres désignent ses tourments : Putiphar, les marchands, les Ismaélites, les Madianites."
    },
    {
-    "q": "Selon Rachi, pourquoi Jacob refuse-t-il d'être consolé ?",
+    "q": "Selon Rachi, pourquoi Jacob refuse-t-il d'être consolé ?",
     "a": "Parce qu'on ne se console pas de quelqu'un que l'on croit mort mais qui est vivant",
     "w": [
      "Parce que Jacob craignait pour Benjamin",
@@ -457,10 +457,10 @@
     "proof": [
      "אין אדם מקבל תנחומין על החי"
     ],
-    "x": "Rachi sur Genèse 37:35 : on n'accepte pas de consolation pour un vivant que l'on croit mort : le décret de l'oubli n'est fait que pour le mort."
+    "x": "Rachi sur Genèse 37:35 : on n'accepte pas de consolation pour un vivant que l'on croit mort : le décret de l'oubli n'est fait que pour le mort."
    },
    {
-    "q": "Selon Rachi, pourquoi l'histoire de Juda et Thamar interrompt-elle celle de Joseph ?",
+    "q": "Selon Rachi, pourquoi l'histoire de Juda et Thamar interrompt-elle celle de Joseph ?",
     "a": "Parce que ses frères l'avaient abaissé de sa grandeur",
     "w": [
      "Pour montrer que Juda était plus important que Joseph",
@@ -471,11 +471,11 @@
     "proof": [
      "הורידוהו אחיו מגדלתו"
     ],
-    "x": "Rachi sur Genèse 38:1 : pour enseigner que ses frères l'avaient fait descendre de sa grandeur quand ils virent la douleur de leur père : « c'est toi qui as dit de le vendre »."
+    "x": "Rachi sur Genèse 38:1 : pour enseigner que ses frères l'avaient fait descendre de sa grandeur quand ils virent la douleur de leur père : « c'est toi qui as dit de le vendre »."
    },
    {
-    "q": "Selon Rachi, que signifie « elle est plus juste que moi » (mimenni) ?",
-    "a": "Elle est enceinte de moi ; une voix du ciel dit : de moi sont sortis ces faits",
+    "q": "Selon Rachi, que signifie « elle est plus juste que moi » (mimenni) ?",
+    "a": "Elle est enceinte de moi ; une voix du ciel dit : de moi sont sortis ces faits",
     "w": [
      "Elle est plus pieuse que moi",
      "Elle est plus âgée que moi",
@@ -485,7 +485,7 @@
     "proof": [
      "בת קול"
     ],
-    "x": "Rachi sur Genèse 38:26 : « mimenni » : elle est enceinte de moi ; nos maîtres disent qu'une voix du ciel dit : « de moi viennent ces choses »."
+    "x": "Rachi sur Genèse 38:26 : « mimenni » : elle est enceinte de moi ; nos maîtres disent qu'une voix du ciel dit : « de moi viennent ces choses »."
    }
   ]
  }

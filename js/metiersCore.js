@@ -84,7 +84,7 @@
                 if (typeof f[k] !== 'string' || f[k].trim().length < (k === 'he' ? 2 : 3)) out.push(tag + ' : « ' + k + ' » manquant');
             });
             if (cats.indexOf(f.cat) < 0) out.push(tag + ' : famille de métiers inconnue');
-            (f.also || []).forEach(function (c) { if (cats.indexOf(c) < 0 || c === f.cat) out.push(tag + ' : « also » : ' + c); });
+            (f.also || []).forEach(function (c) { if (cats.indexOf(c) < 0 || c === f.cat) out.push(tag + ' : « also » : ' + c); });
             if (eras.indexOf(f.era) < 0) out.push(tag + ' : époque inconnue');
             if (types.indexOf(f.type) < 0) out.push(tag + ' : type de source inconnu');
             if (f.f !== undefined && f.f !== true) out.push(tag + ' : « f » vaut true ou n\'existe pas');

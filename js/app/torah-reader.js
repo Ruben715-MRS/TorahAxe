@@ -215,7 +215,7 @@ function torahReaderBlockEm(block) {
 function torahReaderLineWidth(body, px) {
     const style = getComputedStyle(body);
     let width = body.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 4;
-    if (window.matchMedia('(max-width: 600px)').matches) width -= 3 * px;
+    if (window.matchMedia('(max-width : 600px)').matches) width -= 3 * px;
     return width;
 }
 
@@ -719,7 +719,7 @@ function torahReaderShowWeek() {
     const names = indices.map(k => torahReaderData.parashot[k].he);
     btn.textContent = names.join(' – ');
     btn.title = indices.map(k => torahReaderData.parashot[k].fr).join(' – ');
-    btn.setAttribute('aria-label', 'Paracha de la semaine : ' + btn.title);
+    btn.setAttribute('aria-label', 'Paracha de la semaine : ' + btn.title);
     btn.onclick = () => torahReaderPick(indices[0]);
     btn.classList.remove('hidden');
 }

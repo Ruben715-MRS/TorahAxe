@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Combien de jours une femme qui enfante un garçon est-elle impure ?",
+    "q": "Combien de jours une femme qui enfante un garçon est-elle impure ?",
     "a": "Sept jours",
     "w": [
      "Quatorze jours",
@@ -18,7 +18,7 @@
     "x": "C'est comme lorsqu'elle est isolée à cause de sa souffrance."
    },
    {
-    "q": "Quel jour circoncit-on l'enfant mâle ?",
+    "q": "Quel jour circoncit-on l'enfant mâle ?",
     "a": "Au huitième jour",
     "w": [
      "Au septième jour",
@@ -32,7 +32,7 @@
     "x": "« Au huitième jour, on circoncira l'excroissance de l'enfant. »"
    },
    {
-    "q": "Pendant combien de jours la mère d'une fille reste-t-elle dans le sang de purification, après ses deux semaines d'impureté ?",
+    "q": "Pendant combien de jours la mère d'une fille reste-t-elle dans le sang de purification, après ses deux semaines d'impureté ?",
     "a": "Soixante-six jours",
     "w": [
      "Trente-trois jours",
@@ -46,7 +46,7 @@
     "x": "Elle est impure deux semaines, comme lors de son isolement."
    },
    {
-    "q": "Que la femme apporte-t-elle comme holocauste, quand sa purification est accomplie ?",
+    "q": "Que la femme apporte-t-elle comme holocauste, quand sa purification est accomplie ?",
     "a": "Un agneau d'un an",
     "w": [
      "Un taureau d'un an",
@@ -60,12 +60,12 @@
     "x": "Elle apporte aussi une jeune colombe ou une tourterelle comme expiatoire."
    },
    {
-    "q": "Que doit crier le lépreux, les vêtements déchirés et la tête découverte ?",
-    "a": "« Impur ! Impur ! »",
+    "q": "Que doit crier le lépreux, les vêtements déchirés et la tête découverte ?",
+    "a": "« Impur ! Impur ! »",
     "w": [
-     "« Au secours ! Au secours ! »",
-     "« Pur ! Pur ! »",
-     "« Éloignez-vous de moi, mon Dieu ! »"
+     "« Au secours ! Au secours ! »",
+     "« Pur ! Pur ! »",
+     "« Éloignez-vous de moi, mon Dieu ! »"
     ],
     "ref": "13:45",
     "proof": [
@@ -74,7 +74,7 @@
     "x": "Il s'enveloppe aussi jusqu'à la moustache."
    },
    {
-    "q": "Que prend la femme dont les moyens ne permettent pas d'offrir un agneau ?",
+    "q": "Que prend la femme dont les moyens ne permettent pas d'offrir un agneau ?",
     "a": "Deux tourterelles ou deux jeunes colombes",
     "w": [
      "Deux agneaux ou deux jeunes chevreaux",
@@ -88,7 +88,7 @@
     "x": "L'une pour l'holocauste, l'autre pour l'expiatoire."
    },
    {
-    "q": "Où peut apparaître la plaie teigneuse, chez un homme ou une femme ?",
+    "q": "Où peut apparaître la plaie teigneuse, chez un homme ou une femme ?",
     "a": "À la tête ou au menton",
     "w": [
      "Aux mains ou aux pieds",
@@ -102,12 +102,12 @@
     "x": "Le pontife l'examine selon les règles."
    },
    {
-    "q": "Que dit la Torah de taches d'un blanc obscur sur la peau ?",
-    "a": "C'est un exanthème : la personne est pure",
+    "q": "Que dit la Torah de taches d'un blanc obscur sur la peau ?",
+    "a": "C'est un exanthème : la personne est pure",
     "w": [
-     "C'est une lèpre : la personne est impure",
-     "C'est une brûlure : la personne est isolée",
-     "C'est une cicatrice : la personne est guérie"
+     "C'est une lèpre : la personne est impure",
+     "C'est une brûlure : la personne est isolée",
+     "C'est une cicatrice : la personne est guérie"
     ],
     "ref": "13:39",
     "proof": [
@@ -116,7 +116,7 @@
     "x": "Le pontife examine les taches de la peau du corps."
    },
    {
-    "q": "Dans quelles matières l'altération lépreuse peut-elle apparaître, d'après la Torah ?",
+    "q": "Dans quelles matières l'altération lépreuse peut-elle apparaître, d'après la Torah ?",
     "a": "Dans la laine, le lin ou la peau",
     "w": [
      "Dans le bois, la pierre ou le fer",
@@ -131,7 +131,7 @@
     "x": "Elle peut toucher la chaîne ou la trame."
    },
    {
-    "q": "Que fait le pontife d'une étoffe où la plaie n'a pas grandi ?",
+    "q": "Que fait le pontife d'une étoffe où la plaie n'a pas grandi ?",
     "a": "Il la fait laver, puis enfermer sept jours",
     "w": [
      "Il la fait brûler, puis enterrer hors du camp",
@@ -148,7 +148,7 @@
   ],
   "2": [
    {
-    "q": "Pendant combien de jours la mère d'un garçon reste-t-elle ensuite dans le sang de purification ?",
+    "q": "Pendant combien de jours la mère d'un garçon reste-t-elle ensuite dans le sang de purification ?",
     "a": "Trente-trois jours",
     "w": [
      "Quarante jours",
@@ -162,7 +162,7 @@
     "x": "Elle ne touche à rien de consacré et n'entre point dans le saint lieu avant que ces jours soient accomplis."
    },
    {
-    "q": "Où le lépreux demeure-t-il pendant que dure son affection ?",
+    "q": "Où le lépreux demeure-t-il pendant que dure son affection ?",
     "a": "Isolé, hors du camp",
     "w": [
      "Dans une tente à l'entrée du camp",
@@ -176,8 +176,8 @@
     "x": "Tant qu'il garde cette plaie, il est impur."
    },
    {
-    "q": "Que dit la Torah d'un homme dont la tête se dégarnit de cheveux ?",
-    "a": "Il n'est que chauve : il est pur",
+    "q": "Que dit la Torah d'un homme dont la tête se dégarnit de cheveux ?",
+    "a": "Il n'est que chauve : il est pur",
     "w": [
      "Il est impur et doit être isolé",
      "Il doit se présenter au pontife chaque semaine",
@@ -190,7 +190,7 @@
     "x": "La calvitie n'est pas une plaie de lèpre."
    },
    {
-    "q": "Que fait-on d'une étoffe de laine ou de lin atteinte de lèpre corrosive ?",
+    "q": "Que fait-on d'une étoffe de laine ou de lin atteinte de lèpre corrosive ?",
     "a": "On la brûle",
     "w": [
      "On la lave sept fois",
@@ -204,7 +204,7 @@
     "x": "Elle doit être brûlée par le feu."
    },
    {
-    "q": "Que fait le pontife en voyant que la plaie ne s'est pas étendue, après avoir séquestré le malade sept jours ?",
+    "q": "Que fait le pontife en voyant que la plaie ne s'est pas étendue, après avoir séquestré le malade sept jours ?",
     "a": "Il le déclare pur après lavage de ses vêtements",
     "w": [
      "Il le déclare impur sur-le-champ",
@@ -218,7 +218,7 @@
     "x": "Il lave alors ses vêtements et devient pur."
    },
    {
-    "q": "À qui présente-t-on celui qui a sur la peau une tumeur, une dartre ou une tache ?",
+    "q": "À qui présente-t-on celui qui a sur la peau une tumeur, une dartre ou une tache ?",
     "a": "À Aaron le pontife ou à l'un de ses fils pontifes",
     "w": [
      "À Moïse ou à l'un des anciens",
@@ -232,7 +232,7 @@
     "x": "Elle peut dégénérer en affection lépreuse."
    },
    {
-    "q": "Quel jour le pontife visite-t-il la teigne, après l'avoir séquestrée ?",
+    "q": "Quel jour le pontife visite-t-il la teigne, après l'avoir séquestrée ?",
     "a": "Le septième jour",
     "w": [
      "Le troisième jour",
@@ -246,7 +246,7 @@
     "x": "Si elle ne s'est pas étendue, la personne lave ses vêtements."
    },
    {
-    "q": "Que devient une plaie blanche-vermeille sur la tête chauve ?",
+    "q": "Que devient une plaie blanche-vermeille sur la tête chauve ?",
     "a": "Une lèpre qui se développe",
     "w": [
      "Une brûlure qui se guérit",
@@ -260,7 +260,7 @@
     "x": "Elle apparaît sur le derrière ou le devant de la tête."
    },
    {
-    "q": "Quelle couleur de la partie attaquée indique une plaie de lèpre dans l'étoffe ?",
+    "q": "Quelle couleur de la partie attaquée indique une plaie de lèpre dans l'étoffe ?",
     "a": "Vert ou rouge foncé",
     "w": [
      "Noir ou gris foncé",
@@ -274,7 +274,7 @@
     "x": "Il faut la montrer au pontife."
    },
    {
-    "q": "Que doit-on faire de l'objet où la plaie reparaît après lavage ?",
+    "q": "Que doit-on faire de l'objet où la plaie reparaît après lavage ?",
     "a": "Le brûler, car c'est une recrudescence",
     "w": [
      "Le laver encore, car c'est une trace",
@@ -290,7 +290,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, pourquoi la loi de la femme qui enfante est-elle placée après celle des animaux ?",
+    "q": "Selon Rachi, pourquoi la loi de la femme qui enfante est-elle placée après celle des animaux ?",
     "a": "Comme l'homme a été créé après les animaux, sa loi est expliquée après la leur",
     "w": [
      "Parce que la femme est moins sainte que les animaux",
@@ -301,10 +301,10 @@
     "proof": [
      "אחר תורת בהמה חיה ועוף"
     ],
-    "x": "Rachi sur Lévitique 12:2 : de même que la création de l'homme est postérieure à celle des animaux, sa loi est exposée après celle des animaux."
+    "x": "Rachi sur Lévitique 12:2 : de même que la création de l'homme est postérieure à celle des animaux, sa loi est exposée après celle des animaux."
    },
    {
-    "q": "Selon Rachi, que signifie « elle restera » (tashev) dans le sang de purification ?",
+    "q": "Selon Rachi, que signifie « elle restera » (tashev) dans le sang de purification ?",
     "a": "Un temps d'attente, de retenue",
     "w": [
      "Un temps de fête et de repos",
@@ -315,10 +315,10 @@
     "proof": [
      "לשון עכבה"
     ],
-    "x": "Rachi sur Lévitique 12:4 : « tashev » n'est qu'un langage de retard, d'attente."
+    "x": "Rachi sur Lévitique 12:4 : « tashev » n'est qu'un langage de retard, d'attente."
    },
    {
-    "q": "Selon Rachi, qui seul peut déclarer pur ou impur un malade des plaies ?",
+    "q": "Selon Rachi, qui seul peut déclarer pur ou impur un malade des plaies ?",
     "a": "Un prêtre, par décision de la Torah",
     "w": [
      "Un juge, après témoignage de deux hommes",
@@ -329,10 +329,10 @@
     "proof": [
      "על פי כהן"
     ],
-    "x": "Rachi sur Lévitique 13:2 : c'est un décret de l'Écriture que l'impureté des plaies et leur purification dépendent du prêtre."
+    "x": "Rachi sur Lévitique 13:2 : c'est un décret de l'Écriture que l'impureté des plaies et leur purification dépendent du prêtre."
    },
    {
-    "q": "Selon Rachi, pourquoi le lépreux demeure-t-il seul, à l'écart des autres impurs ?",
+    "q": "Selon Rachi, pourquoi le lépreux demeure-t-il seul, à l'écart des autres impurs ?",
     "a": "Parce qu'il a séparé par la médisance un homme de sa femme ou de son prochain",
     "w": [
      "Parce que sa maladie est contagieuse",
@@ -343,10 +343,10 @@
     "proof": [
      "הבדיל בלשון הרע"
     ],
-    "x": "Rachi sur Lévitique 13:46 : puisqu'il a séparé, par la médisance, un homme de sa femme et de son prochain, lui aussi sera séparé."
+    "x": "Rachi sur Lévitique 13:46 : puisqu'il a séparé, par la médisance, un homme de sa femme et de son prochain, lui aussi sera séparé."
    },
    {
-    "q": "Selon Rachi, pourquoi le lépreux crie-t-il « impur, impur » ?",
+    "q": "Selon Rachi, pourquoi le lépreux crie-t-il « impur, impur » ?",
     "a": "Pour annoncer son état et que les gens s'écartent de lui",
     "w": [
      "Pour attirer la pitié des passants",
@@ -357,10 +357,10 @@
     "proof": [
      "ויפרשו ממנו"
     ],
-    "x": "Rachi sur Lévitique 13:45 : il annonce qu'il est impur, afin que les gens se séparent de lui."
+    "x": "Rachi sur Lévitique 13:45 : il annonce qu'il est impur, afin que les gens se séparent de lui."
    },
    {
-    "q": "Selon Rachi, quelle offrande est apportée avant l'autre, de l'holocauste et de l'expiatoire ?",
+    "q": "Selon Rachi, quelle offrande est apportée avant l'autre, de l'holocauste et de l'expiatoire ?",
     "a": "L'expiatoire d'abord, bien que le texte nomme l'holocauste en premier",
     "w": [
      "L'holocauste d'abord, comme l'ordre du texte",
@@ -371,10 +371,10 @@
     "proof": [
      "חטאת קודם לעולה"
     ],
-    "x": "Rachi sur Lévitique 12:8 : le texte place l'holocauste d'abord pour la lecture, mais pour l'offrande, l'expiatoire précède l'holocauste."
+    "x": "Rachi sur Lévitique 12:8 : le texte place l'holocauste d'abord pour la lecture, mais pour l'offrande, l'expiatoire précède l'holocauste."
    },
    {
-    "q": "Selon Rachi, que dit le pontife à celui dont le poil est devenu blanc dans la plaie ?",
+    "q": "Selon Rachi, que dit le pontife à celui dont le poil est devenu blanc dans la plaie ?",
     "a": "« Tu es impur », car le poil blanc est un signe d'impureté par décret de la Torah",
     "w": [
      "« Tu es pur », car le poil blanc est un signe de guérison par décret de la Torah",
@@ -385,10 +385,10 @@
     "proof": [
      "יאמר לו טמא אתה"
     ],
-    "x": "Rachi sur Lévitique 13:3 : il lui dit : « tu es impur » ; car le poil blanc est un signe d'impureté, c'est un décret de l'Écriture."
+    "x": "Rachi sur Lévitique 13:3 : il lui dit : « tu es impur » ; car le poil blanc est un signe d'impureté, c'est un décret de l'Écriture."
    },
    {
-    "q": "Selon Rachi, que signifie « plus profonde que la peau » dans la plaie ?",
+    "q": "Selon Rachi, que signifie « plus profonde que la peau » dans la plaie ?",
     "a": "Toute apparence blanche est profonde, comme le soleil paraît plus profond que l'ombre",
     "w": [
      "Toute apparence rouge est profonde, comme le feu paraît plus profond que la cendre",
@@ -399,10 +399,10 @@
     "proof": [
      "כמראה חמה עמקה מן הצל"
     ],
-    "x": "Rachi sur Lévitique 13:3 : toute apparence blanche est profonde, comme l'aspect du soleil est plus profond que l'ombre."
+    "x": "Rachi sur Lévitique 13:3 : toute apparence blanche est profonde, comme l'aspect du soleil est plus profond que l'ombre."
    },
    {
-    "q": "Selon Rachi, que signifie « il le séquestrera » (vehisgir) ?",
+    "q": "Selon Rachi, que signifie « il le séquestrera » (vehisgir) ?",
     "a": "Il l'enfermera dans une maison, où il ne sera pas vu jusqu'à la fin de la semaine",
     "w": [
      "Il l'enverra hors du camp, où il sera vu jusqu'à la fin du mois",
@@ -413,10 +413,10 @@
     "proof": [
      "יסגירנו בבית אחד"
     ],
-    "x": "Rachi sur Lévitique 13:4 : il le fermera dans une maison et on ne le verra pas jusqu'à la fin de la semaine, afin que les signes parlent."
+    "x": "Rachi sur Lévitique 13:4 : il le fermera dans une maison et on ne le verra pas jusqu'à la fin de la semaine, afin que les signes parlent."
    },
    {
-    "q": "Selon Rachi, que montre « il le déclarera impur, impur » (tamé yetamenou) à propos de la plaie à la tête ?",
+    "q": "Selon Rachi, que montre « il le déclarera impur, impur » (tamé yetamenou) à propos de la plaie à la tête ?",
     "a": "Qu'il s'applique à toutes les autres plaies aussi",
     "w": [
      "Qu'il s'applique à la teigne seulement",
@@ -427,7 +427,7 @@
     "proof": [
      "טמא יטמאנו"
     ],
-    "x": "Rachi sur Lévitique 13:44 : on pourrait ne viser que la teigne ; « il le déclarera impur, impur » inclut toutes les autres plaies."
+    "x": "Rachi sur Lévitique 13:44 : on pourrait ne viser que la teigne ; « il le déclarera impur, impur » inclut toutes les autres plaies."
    }
   ]
  }

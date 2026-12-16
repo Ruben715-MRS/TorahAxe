@@ -113,7 +113,7 @@
         </div>
         <!-- Titre et consigne ne s'affichent plus (la place revient à l'arbre) ; ils restent lus par les lecteurs d'écran. -->
         <h2 class="header-title sr-only" data-i18n="tools.genealogy_title">Généalogie biblique</h2>
-        <p class="modes-header-subtitle sr-only" data-i18n="tools.genealogy_intro">Choisissez la présentation : la fiche d'une personne, les lignées ou l'arbre. Touchez « A » pour les noms en français, « א » pour l'hébreu.</p>
+        <p class="modes-header-subtitle sr-only" data-i18n="tools.genealogy_intro">Choisissez la présentation : la fiche d'une personne, les lignées ou l'arbre. Touchez « A » pour les noms en français, « א » pour l'hébreu.</p>
         <div class="gen-bar">
             <input type="search" id="gen-search" class="tool-input" autocomplete="off" placeholder="Chercher un nom" aria-label="Chercher un nom" data-i18n-attr="placeholder:tools.genealogy_search;aria-label:tools.genealogy_search">
             <ul class="gen-results" id="gen-results"></ul>
@@ -162,15 +162,15 @@
             </div>
         </div>
         <h2 class="header-title sr-only" data-i18n="tools.transmission_title">La chaîne de transmission</h2>
-        <p class="modes-header-subtitle sr-only" data-i18n="tools.transmission_intro">Les maîtres sont rangés de Moïse (en haut) vers le bas. Touchez une carte pour voir la chaîne qui la relie à Moïse, ses maîtres et ses élèves ; « A » donne les noms en français, « א » en hébreu.</p>
+        <p class="modes-header-subtitle sr-only" data-i18n="tools.transmission_intro">Les maîtres sont rangés de Moïse (en haut) vers le bas. Touchez une carte pour voir la chaîne qui la relie à Moïse, ses maîtres et ses élèves ; « A » donne les noms en français, « א » en hébreu.</p>
         <div class="gen-bar tr-bar">
             <div class="tr-row">
                 <input type="search" id="tr-search" class="tool-input" autocomplete="off" placeholder="Chercher un maître" aria-label="Chercher un maître" data-i18n-attr="placeholder:tools.transmission_search;aria-label:tools.transmission_search">
                 <button type="button" class="btn tr-mini-btn" onclick="trZoom(-1)" aria-label="Rétrécir" data-i18n-attr="aria-label:tools.genealogy_zoom_out">−</button>
                 <button type="button" class="btn tr-mini-btn" onclick="trZoom(1)" aria-label="Agrandir" data-i18n-attr="aria-label:tools.genealogy_zoom_in">+</button>
-                <button type="button" class="btn tr-mini-btn" id="tr-play-btn" onclick="openTransmissionGame('screen-tool-transmission')" aria-label="S'entraîner : Maîtres et élèves" title="S'entraîner : Maîtres et élèves" data-i18n-attr="aria-label:trgame.train;title:trgame.train">🎮</button>
+                <button type="button" class="btn tr-mini-btn" id="tr-play-btn" onclick="openTransmissionGame('screen-tool-transmission')" aria-label="S'entraîner : Maîtres et élèves" title="S'entraîner : Maîtres et élèves" data-i18n-attr="aria-label:trgame.train;title:trgame.train">🎮</button>
             </div>
-            <p class="tr-hint hidden" id="tr-hint" role="note" onclick="trDismissHint()" data-i18n="tools.transmission_hint">Touchez un sage : ses maîtres et ses élèves s'allument. Une même rangée = le même éloignement de Moïse, sans lien entre ces cartes.</p>
+            <p class="tr-hint hidden" id="tr-hint" role="note" onclick="trDismissHint()" data-i18n="tools.transmission_hint">Touchez un sage : ses maîtres et ses élèves s'allument. Une même rangée = le même éloignement de Moïse, sans lien entre ces cartes.</p>
             <ul class="gen-results" id="tr-results"></ul>
             <div class="gen-lang tr-scope" role="group" aria-label="Maîtres affichés" data-i18n-attr="aria-label:tools.transmission_scope_aria">
                 <button type="button" class="gen-lang-btn" id="tr-scope-avot" aria-pressed="false" onclick="trSetScope('avot')" data-i18n-ignore="rempli par js/app/transmission.js (avec le compte {n})">Pirké Avot</button>
@@ -187,31 +187,31 @@
             <p class="tool-small" data-i18n="tools.transmission_help_position">Plus une carte est basse, plus elle est loin de Moïse dans la transmission. La hauteur montre l'influence du maître sur l'élève, pas l'âge ni le nombre d'années entre eux.</p>
             <h4 data-i18n="tools.transmission_help_marks_title">Les petits signes sur les cartes</h4>
             <ul class="tr-help-list">
-                <li><span class="tr-help-sample"><span class="tr-role is-nassi" aria-hidden="true">♛</span></span><span data-i18n="tools.transmission_help_nassi">La couronne ♛ en haut à droite : le Nassi, chef de la génération et président du Sanhédrin. Dans chaque paire de Zougot, c'est le premier nommé (Michna Haguiga 2:2). Dans la famille de Hillel, la fonction passe de père en fils.</span></li>
+                <li><span class="tr-help-sample"><span class="tr-role is-nassi" aria-hidden="true">♛</span></span><span data-i18n="tools.transmission_help_nassi">La couronne ♛ en haut à droite : le Nassi, chef de la génération et président du Sanhédrin. Dans chaque paire de Zougot, c'est le premier nommé (Michna Haguiga 2:2). Dans la famille de Hillel, la fonction passe de père en fils.</span></li>
                 <li><span class="tr-help-sample"><span class="tr-role is-avbeitdin" aria-hidden="true">⚖︎</span></span><span data-i18n="tools.transmission_help_avbeitdin">La balance ⚖︎ : l'Av Beth Din, juge suprême du Sanhédrin, le second de chaque paire (Michna Haguiga 2:2).</span></li>
-                <li><span class="tr-help-sample"><span class="tr-help-card is-sinai is-group" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_group">Un cadre double : un ensemble de maîtres (les Anciens, les Prophètes, la Grande Assemblée), pas une seule personne.</span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-sinai is-group" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_group">Un cadre double : un ensemble de maîtres (les Anciens, les Prophètes, la Grande Assemblée), pas une seule personne.</span></li>
             </ul>
             <h4 data-i18n="tools.transmission_help_lines_title">Les lignes</h4>
             <ul class="tr-help-list">
-                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line " d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_maitre">Trait continu : l'élève a reçu la Torah de ce maître. L'élève est toujours plus bas que son maître.</span></li>
-                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-pere" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_pere">Trait continu épais : le maître est aussi le père de l'élève (ou son beau-père).</span></li>
-                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-second" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_second">Petits points serrés : un second maître, en plus de son maître principal.</span></li>
-                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-famille" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_famille">Points espacés : un lien de famille. L'élève est un descendant et l'héritier de la fonction.</span></li>
-                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-far" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_doubt">Trait discontinu (tirets), avec un « ? » dans la fiche : un lien discuté, que seule la tradition tardive rapporte.</span></li>
-                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-chain" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_chain">Trait orange épais : la chaîne qui relie la carte touchée à Moïse.</span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line " d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_maitre">Trait continu : l'élève a reçu la Torah de ce maître. L'élève est toujours plus bas que son maître.</span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-pere" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_pere">Trait continu épais : le maître est aussi le père de l'élève (ou son beau-père).</span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-second" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_second">Petits points serrés : un second maître, en plus de son maître principal.</span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-famille" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_famille">Points espacés : un lien de famille. L'élève est un descendant et l'héritier de la fonction.</span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-far" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_doubt">Trait discontinu (tirets), avec un « ? » dans la fiche : un lien discuté, que seule la tradition tardive rapporte.</span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-chain" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_chain">Trait orange épais : la chaîne qui relie la carte touchée à Moïse.</span></li>
             </ul>
-            <p class="tool-small" data-i18n="tools.transmission_help_select">Touchez une carte : sa chaîne jusqu'à Moïse s'allume en orange, ses élèves directs en vert, et le reste s'estompe. Sa fiche donne la source de chaque lien.</p>
-            <p class="tool-small" data-i18n="tools.transmission_help_titles">Les noms sont donnés comme on les cite d'habitude : avec leur titre (Rabbi, Rabban, Rav) quand il fait partie du nom, sans titre sinon (Hillel, Chammaï…). Tous les maîtres présentés sont des maîtres de la Torah.</p>
+            <p class="tool-small" data-i18n="tools.transmission_help_select">Touchez une carte : sa chaîne jusqu'à Moïse s'allume en orange, ses élèves directs en vert, et le reste s'estompe. Sa fiche donne la source de chaque lien.</p>
+            <p class="tool-small" data-i18n="tools.transmission_help_titles">Les noms sont donnés comme on les cite d'habitude : avec leur titre (Rabbi, Rabban, Rav) quand il fait partie du nom, sans titre sinon (Hillel, Chammaï…). Tous les maîtres présentés sont des maîtres de la Torah.</p>
             <h4 data-i18n="tools.transmission_help_groups_title">Les groupes de maîtres</h4>
             <ul class="tr-help-list">
-                <li><span class="tr-help-sample"><span class="tr-help-card is-sinai" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_sinai">Du Sinaï à la Grande Assemblée (jaune) : Moïse, Josué, les Anciens, les Prophètes et les hommes de la Grande Assemblée, qui se transmettent la Torah (Avot 1:1).</span></li>
-                <li><span class="tr-help-sample"><span class="tr-help-card is-zougot" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_zougot">Zougot, « les paires » (violet) : de Yossi ben Yoezer à Hillel et Chammaï, cinq paires de maîtres, à l'époque du Second Temple. Dans chaque paire, un Nassi et un Av Beth Din.</span></li>
-                <li><span class="tr-help-sample"><span class="tr-help-card is-tannaim" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_tannaim">Tannaïm (bleu) : les sages de la Michna, dont les enseignements ont été mis par écrit par Rabbi Yehouda HaNasi, vers l'an 200. Le mot vient de « tana », enseigner et répéter.</span></li>
-                <li><span class="tr-help-sample"><span class="tr-help-card is-amoraim_israel" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_amoraim_israel">Amoraïm d'Israël (vert) : les maîtres de la Guémara qui enseignent en Terre d'Israël, après Rabbi Yehouda HaNasi (Rabbi Yohanan, Rech Lakich…). « Amora » vient de « dire » : ils expliquent la Michna.</span></li>
-                <li><span class="tr-help-sample"><span class="tr-help-card is-amoraim_babylonie" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_amoraim_babylonie">Amoraïm de Babylonie (orange) : les maîtres de la Guémara qui enseignent en Babylonie, de Rav et Chmouel à Rav Achi et Ravina. Seuls les amoraïm principaux sont sur la carte.</span></li>
-                <li><span class="tr-help-sample"><span class="tr-help-card is-gueonim" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_gueonim">Savoraïm et Guéonim (rose) : de la fin de la Guémara (vers 500) à 1038, les chefs des académies de Babylonie, Soura et Poumbedita. Ils répondent aux questions de toutes les communautés.</span></li>
-                <li><span class="tr-help-sample"><span class="tr-help-card is-richonim" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_richonim">Richonim, « les premiers » (ocre) : de 1038 à 1500 environ, Rachi, les Tossafistes, le Rif, le Rambam, le Ramban… On les cite sur chaque page du Talmud.</span></li>
-                <li><span class="tr-help-sample"><span class="tr-help-card is-aharonim" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_aharonim">'Aharonim, « les derniers » (indigo) : depuis 1500 environ, le Choulhan Aroukh, le Rema, le Ari, le Gaon de Vilna… jusqu'à nos jours (la Hassidout a sa carte à part).</span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-sinai" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_sinai">Du Sinaï à la Grande Assemblée (jaune) : Moïse, Josué, les Anciens, les Prophètes et les hommes de la Grande Assemblée, qui se transmettent la Torah (Avot 1:1).</span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-zougot" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_zougot">Zougot, « les paires » (violet) : de Yossi ben Yoezer à Hillel et Chammaï, cinq paires de maîtres, à l'époque du Second Temple. Dans chaque paire, un Nassi et un Av Beth Din.</span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-tannaim" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_tannaim">Tannaïm (bleu) : les sages de la Michna, dont les enseignements ont été mis par écrit par Rabbi Yehouda HaNasi, vers l'an 200. Le mot vient de « tana », enseigner et répéter.</span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-amoraim_israel" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_amoraim_israel">Amoraïm d'Israël (vert) : les maîtres de la Guémara qui enseignent en Terre d'Israël, après Rabbi Yehouda HaNasi (Rabbi Yohanan, Rech Lakich…). « Amora » vient de « dire » : ils expliquent la Michna.</span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-amoraim_babylonie" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_amoraim_babylonie">Amoraïm de Babylonie (orange) : les maîtres de la Guémara qui enseignent en Babylonie, de Rav et Chmouel à Rav Achi et Ravina. Seuls les amoraïm principaux sont sur la carte.</span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-gueonim" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_gueonim">Savoraïm et Guéonim (rose) : de la fin de la Guémara (vers 500) à 1038, les chefs des académies de Babylonie, Soura et Poumbedita. Ils répondent aux questions de toutes les communautés.</span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-richonim" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_richonim">Richonim, « les premiers » (ocre) : de 1038 à 1500 environ, Rachi, les Tossafistes, le Rif, le Rambam, le Ramban… On les cite sur chaque page du Talmud.</span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-aharonim" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_aharonim">'Aharonim, « les derniers » (indigo) : depuis 1500 environ, le Choulhan Aroukh, le Rema, le Ari, le Gaon de Vilna… jusqu'à nos jours (la Hassidout a sa carte à part).</span></li>
             </ul>
         </section>
         <div class="gen-view" id="tr-view" tabindex="0" role="region" aria-label="Chaîne de transmission" data-i18n-attr="aria-label:tools.transmission_view_aria">
@@ -236,27 +236,27 @@
                 <button type="button" class="btn tr-mini-btn" onclick="trZoom(-1)" aria-label="Rétrécir" data-i18n-attr="aria-label:tools.genealogy_zoom_out">−</button>
                 <button type="button" class="btn tr-mini-btn" onclick="trZoom(1)" aria-label="Agrandir" data-i18n-attr="aria-label:tools.genealogy_zoom_in">+</button>
             </div>
-            <p class="tr-hint hidden" id="hd-hint" role="note" onclick="trDismissHint()" data-i18n="tools.hassidout_hint">Touchez une personne : ses maîtres et ses élèves s'allument. Une même rangée = le même éloignement du Baal Chem Tov, sans lien entre ces cartes.</p>
+            <p class="tr-hint hidden" id="hd-hint" role="note" onclick="trDismissHint()" data-i18n="tools.hassidout_hint">Touchez une personne : ses maîtres et ses élèves s'allument. Une même rangée = le même éloignement du Baal Chem Tov, sans lien entre ces cartes.</p>
             <ul class="gen-results" id="hd-results"></ul>
             <p class="gen-legend tr-legend" id="hd-legend"></p>
         </div>
         <section class="tr-help hidden" id="hd-help" role="region" aria-label="Comment lire la carte" data-i18n-attr="aria-label:tools.transmission_help_aria">
             <button type="button" class="tr-help-close" onclick="trToggleHelp(false)" aria-label="Fermer" data-i18n-attr="aria-label:tools.transmission_help_close">×</button>
             <h3 data-i18n="tools.transmission_help_title">Comment lire la carte</h3>
-            <p class="tool-small" data-i18n="tools.hassidout_help_intro">Chaque carte est une personne de la Hassidout. Les plus hautes sont les plus anciennes de la lignée (le Baal Chem Tov, puis ses premiers disciples) ; plus une carte est basse, plus elle vient tard dans la transmission. La hauteur montre la filiation, pas l'âge ni le nombre d'années entre les personnes.</p>
+            <p class="tool-small" data-i18n="tools.hassidout_help_intro">Chaque carte est une personne de la Hassidout. Les plus hautes sont les plus anciennes de la lignée (le Baal Chem Tov, puis ses premiers disciples) ; plus une carte est basse, plus elle vient tard dans la transmission. La hauteur montre la filiation, pas l'âge ni le nombre d'années entre les personnes.</p>
             <h4 data-i18n="tools.transmission_help_lines_title">Les lignes</h4>
             <ul class="tr-help-list">
-                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-maitre" d="M2 7 H54"/></svg><span data-i18n="tools.hassidout_help_line_maitre">Trait continu : l'élève a reçu la transmission de ce maître (disciple, successeur direct).</span></li>
-                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-succession" d="M2 7 H54"/></svg><span data-i18n="tools.hassidout_help_line_succession">Tirets et points : succession à la tête d'un courant (le rebbe qui suit un autre), à distinguer de la transmission d'un maître à son disciple.</span></li>
-                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-maitre is-far" d="M2 7 H54"/></svg><span data-i18n="tools.hassidout_help_line_doubt">Trait discontinu, avec un « ? » dans la fiche : un lien à vérifier, que les sources consultées ne confirment pas encore.</span></li>
-                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-chain" d="M2 7 H54"/></svg><span data-i18n="tools.hassidout_help_line_chain">Trait orange épais : la chaîne qui relie la carte touchée à son point de départ, le Baal Chem Tov.</span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-maitre" d="M2 7 H54"/></svg><span data-i18n="tools.hassidout_help_line_maitre">Trait continu : l'élève a reçu la transmission de ce maître (disciple, successeur direct).</span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-succession" d="M2 7 H54"/></svg><span data-i18n="tools.hassidout_help_line_succession">Tirets et points : succession à la tête d'un courant (le rebbe qui suit un autre), à distinguer de la transmission d'un maître à son disciple.</span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-maitre is-far" d="M2 7 H54"/></svg><span data-i18n="tools.hassidout_help_line_doubt">Trait discontinu, avec un « ? » dans la fiche : un lien à vérifier, que les sources consultées ne confirment pas encore.</span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-chain" d="M2 7 H54"/></svg><span data-i18n="tools.hassidout_help_line_chain">Trait orange épais : la chaîne qui relie la carte touchée à son point de départ, le Baal Chem Tov.</span></li>
             </ul>
             <h4 data-i18n="tools.hassidout_help_colors_title">Les couleurs</h4>
             <p class="tool-small" data-i18n="tools.hassidout_help_colors">Une couleur par courant (Habad, Breslev, Ger, Karlin…), à lire dans la légende en haut de l'écran. Les personnes d'un même courant ont la même couleur, même quand elles ne sont pas de la même génération.</p>
             <h4 data-i18n="tools.hassidout_help_fiche_title">La fiche</h4>
-            <p class="tool-small" data-i18n="tools.hassidout_help_fiche">Elle indique le courant, le conjoint, le statut des sources : « sûr » lorsque les dates, les liens et l'épouse sont confirmés, sinon la liste de ce qui reste à vérifier (une date, un lien avec un maître, une épouse). Et la source de chaque lien.</p>
-            <p class="tool-small" data-i18n="tools.hassidout_help_select">Touchez une carte : sa chaîne jusqu'au Baal Chem Tov s'allume en orange, ses élèves directs en vert, et le reste s'estompe.</p>
-            <p class="tool-small" data-i18n="tools.hassidout_help_titles">Les titres (Rabbi, Rav, Rebbe) sont volontairement omis sur les cartes pour garder les noms lisibles : toutes les personnes présentées sont des rabbanim. Le titre complet figure dans la fiche.</p>
+            <p class="tool-small" data-i18n="tools.hassidout_help_fiche">Elle indique le courant, le conjoint, le statut des sources : « sûr » lorsque les dates, les liens et l'épouse sont confirmés, sinon la liste de ce qui reste à vérifier (une date, un lien avec un maître, une épouse). Et la source de chaque lien.</p>
+            <p class="tool-small" data-i18n="tools.hassidout_help_select">Touchez une carte : sa chaîne jusqu'au Baal Chem Tov s'allume en orange, ses élèves directs en vert, et le reste s'estompe.</p>
+            <p class="tool-small" data-i18n="tools.hassidout_help_titles">Les titres (Rabbi, Rav, Rebbe) sont volontairement omis sur les cartes pour garder les noms lisibles : toutes les personnes présentées sont des rabbanim. Le titre complet figure dans la fiche.</p>
         </section>
         <div class="gen-view" id="hd-view" tabindex="0" role="region" aria-label="Hassidout" data-i18n-attr="aria-label:tools.hassidout_title">
             <div class="gen-sizer" id="hd-sizer"><div class="gen-stage" id="hd-stage"></div></div>
@@ -267,7 +267,7 @@
 <div id="screen-tool-library" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('library')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="tools.library_title">Auteurs et œuvres</h2>
-        <p class="modes-header-subtitle" data-i18n="tools.library_intro">Les grandes œuvres de la tradition juive après la Bible, de la Michna à nos jours : codes, commentaires, midrachim, Moussar, Hassidout. L'auteur, la date, le lieu, ce que c'est. Touchez une œuvre pour sa fiche. Dates approximatives (« vers »), attributions traditionnelles et œuvres datées par la vie de leur auteur sont signalées.</p>
+        <p class="modes-header-subtitle" data-i18n="tools.library_intro">Les grandes œuvres de la tradition juive après la Bible, de la Michna à nos jours : codes, commentaires, midrachim, Moussar, Hassidout. L'auteur, la date, le lieu, ce que c'est. Touchez une œuvre pour sa fiche. Dates approximatives (« vers »), attributions traditionnelles et œuvres datées par la vie de leur auteur sont signalées.</p>
         <div class="tool-panel">
             <!-- Recherche, classement et filtres : sur iPad, un volet à gauche de la frise (css/style.css, .lib-side) ; ailleurs, le conteneur est transparent. -->
             <div class="lib-side">
@@ -284,7 +284,7 @@
 <div id="screen-tool-kevarim" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('kevarim')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="tools.kevarim_title">Tombeaux des maîtres</h2>
-        <p class="modes-header-subtitle" data-i18n="tools.kevarim_intro">Les tombeaux de 250 grands maîtres, de la Bible à nos jours, de tous les rites et de tous les pays. Touchez un point ou un nom pour sa fiche : hilloula, statut du tombeau, œuvres.</p>
+        <p class="modes-header-subtitle" data-i18n="tools.kevarim_intro">Les tombeaux de 250 grands maîtres, de la Bible à nos jours, de tous les rites et de tous les pays. Touchez un point ou un nom pour sa fiche : hilloula, statut du tombeau, œuvres.</p>
         <div class="tool-panel">
             <input type="search" id="tool-kev-search" class="tool-input" autocomplete="off" placeholder="Chercher un maître, une ville, un livre" aria-label="Chercher un maître, une ville, un livre" data-i18n-attr="placeholder:tools.kevarim_search;aria-label:tools.kevarim_search">
             <div id="tool-kev-filters" class="kev-filters" role="group" aria-label="Filtrer les maîtres" data-i18n-attr="aria-label:tools.kevarim_filters_aria"></div>
@@ -299,9 +299,9 @@
                 <div class="kev-map-wrap">
                     <div id="tool-kev-map" class="tool-countries-map kev-map" role="application" aria-label="Planisphère des tombeaux des grands maîtres" data-i18n-attr="aria-label:tools.kevarim_map_label"></div>
                     <div id="tool-kev-labels" class="kev-labels" aria-hidden="true"></div>
-                    <div class="kev-legend" id="tool-kev-legend" role="list" aria-label="Couleur des points : statut du tombeau" data-i18n-attr="aria-label:tools.kevarim_legend_aria"></div>
+                    <div class="kev-legend" id="tool-kev-legend" role="list" aria-label="Couleur des points : statut du tombeau" data-i18n-attr="aria-label:tools.kevarim_legend_aria"></div>
                 </div>
-                <p class="tool-small tool-countries-credit" data-i18n="tools.kevarim_credit">Fond de carte : Natural Earth (domaine public).</p>
+                <p class="tool-small tool-countries-credit" data-i18n="tools.kevarim_credit">Fond de carte : Natural Earth (domaine public).</p>
             </div>
             <div class="tool-result tool-countries-fiche" id="tool-kev-fiche" role="region" aria-live="polite" aria-label="Fiche du maître" data-i18n-attr="aria-label:tools.kevarim_fiche_label"></div>
             <div class="kev-list-head">
@@ -318,7 +318,7 @@
 <div id="screen-tool-chronologie" class="list-screen gen-screen chr-screen hidden">
         <button class="back-btn" onclick="toolBack('chronologie')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title sr-only" data-i18n="tools.chronologie_title">Chronologie</h2>
-        <p class="modes-header-subtitle sr-only" data-i18n="tools.chronologie_intro">Une grande frise de l'histoire juive : ce qui se passe en même temps, l'un au-dessus de l'autre. Faites-la défiler vers la droite ; touchez un élément pour sa fiche. Dates de la tradition (Séder Olam).</p>
+        <p class="modes-header-subtitle sr-only" data-i18n="tools.chronologie_intro">Une grande frise de l'histoire juive : ce qui se passe en même temps, l'un au-dessus de l'autre. Faites-la défiler vers la droite ; touchez un élément pour sa fiche. Dates de la tradition (Séder Olam).</p>
         <div class="gen-bar chr-bar">
             <!-- Une seule ligne, à la hauteur du bouton retour : recherche, années, zoom, époques. Le reste se déplie à la demande. -->
             <div class="chr-toolbar" id="tool-chr-toolbar">
@@ -337,7 +337,7 @@
                 <div class="tool-history-chips chr-jumps" id="tool-chr-jumps" role="group" aria-label="Aller à une époque" data-i18n-attr="aria-label:tools.chronologie_jumps_aria"></div>
                 <details class="chr-about">
                     <summary data-i18n="tools.chronologie_sources">Sources et méthode</summary>
-                    <p class="tool-small" data-i18n="tools.chronologie_intro">Une grande frise de l'histoire juive : ce qui se passe en même temps, l'un au-dessus de l'autre. Faites-la défiler vers la droite ; touchez un élément pour sa fiche. Dates de la tradition (Séder Olam).</p>
+                    <p class="tool-small" data-i18n="tools.chronologie_intro">Une grande frise de l'histoire juive : ce qui se passe en même temps, l'un au-dessus de l'autre. Faites-la défiler vers la droite ; touchez un élément pour sa fiche. Dates de la tradition (Séder Olam).</p>
                     <p class="tool-small" id="tool-chr-source"></p>
                 </details>
             </div>
@@ -349,8 +349,8 @@
 
 <div id="screen-tool-foodlaws" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('foodlaws')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
-        <h2 class="header-title" data-i18n="tools.food_title">Pur et impur : animaux et aliments</h2>
-        <p class="modes-header-subtitle" data-i18n="tools.food_intro">Lévitique 11 et Deutéronome 14 : ce que la Torah permet et interdit de manger, et ce que la tradition en précise. Les noms français sont ceux de la Bible du Rabbinat ; pour beaucoup d'espèces, l'identification est discutée. Outil d'étude, pas une décision de halakha.</p>
+        <h2 class="header-title" data-i18n="tools.food_title">Pur et impur : animaux et aliments</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.food_intro">Lévitique 11 et Deutéronome 14 : ce que la Torah permet et interdit de manger, et ce que la tradition en précise. Les noms français sont ceux de la Bible du Rabbinat ; pour beaucoup d'espèces, l'identification est discutée. Outil d'étude, pas une décision de halakha.</p>
         <div class="tool-panel kor-panel">
             <div class="tool-tabs" id="tool-food-tabs" role="group" aria-label="Choisir une partie" data-i18n-attr="aria-label:tools.food_tabs_aria"></div>
             <div class="food-today-row tool-subtabs hidden" id="tool-food-today" role="group" aria-label="Liste contemporaine" data-i18n-attr="aria-label:tools.food_tab_today"></div>
@@ -361,7 +361,7 @@
 <div id="screen-tool-messiah" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('messiah')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="tools.mes_title">Le Machiah et la résurrection</h2>
-        <p class="modes-header-subtitle" data-i18n="tools.mes_intro">Qui est le Machiah, comment le reconnaître, les étapes de sa venue et la résurrection des morts, d'après la Torah, les Prophètes, le Talmud et le Rambam. Chaque point porte un badge : consensus, opinion d'un maître ou tradition d'aggada. Outil d'étude, pas une décision de halakha.</p>
+        <p class="modes-header-subtitle" data-i18n="tools.mes_intro">Qui est le Machiah, comment le reconnaître, les étapes de sa venue et la résurrection des morts, d'après la Torah, les Prophètes, le Talmud et le Rambam. Chaque point porte un badge : consensus, opinion d'un maître ou tradition d'aggada. Outil d'étude, pas une décision de halakha.</p>
         <div class="tool-panel kor-panel">
             <div class="tool-tabs" id="tool-mes-tabs" role="group" aria-label="Choisir une partie" data-i18n-attr="aria-label:tools.mes_tabs_aria"></div>
             <div id="tool-mes-body" class="kor-body"></div>
@@ -371,7 +371,7 @@
 <div id="screen-tool-kabbale" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('kabbale')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="tools.kab_title">La Kabbale</h2>
-        <p class="modes-header-subtitle" data-i18n="tools.kab_intro">La mystique juive : ce que c'est, son histoire, les dix séfirot, l'Arizal, le Zohar et les coutumes qui en viennent. Chaque point porte un badge : consensus, opinion d'une école ou tradition transmise. Outil d'étude, pas un cours de Kabbale : la tradition demande un maître.</p>
+        <p class="modes-header-subtitle" data-i18n="tools.kab_intro">La mystique juive : ce que c'est, son histoire, les dix séfirot, l'Arizal, le Zohar et les coutumes qui en viennent. Chaque point porte un badge : consensus, opinion d'une école ou tradition transmise. Outil d'étude, pas un cours de Kabbale : la tradition demande un maître.</p>
         <div class="tool-panel kor-panel">
             <div class="tool-tabs" id="tool-kab-tabs" role="group" aria-label="Choisir une partie" data-i18n-attr="aria-label:tools.kab_tabs_aria"></div>
             <div id="tool-kab-body" class="kor-body"></div>
@@ -381,7 +381,7 @@
 <div id="screen-tool-chemirat" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('chemirat')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="chemirat.title">Le 'Hafets 'Haïm, un extrait par jour</h2>
-        <p class="modes-header-subtitle" data-i18n="chemirat.intro">Les lois de la médisance (lachon hara) et du colportage (rekhilouth), d'après le Séfer 'Hafets 'Haïm : le texte hébreu et sa traduction, un extrait par jour.</p>
+        <p class="modes-header-subtitle" data-i18n="chemirat.intro">Les lois de la médisance (lachon hara) et du colportage (rekhilouth), d'après le Séfer 'Hafets 'Haïm : le texte hébreu et sa traduction, un extrait par jour.</p>
         <div class="tool-panel chem-panel">
             <div id="chem-body" class="chem-body"></div>
         </div>
@@ -422,7 +422,7 @@
 <div id="screen-tool-sefarim" class="list-screen hidden">
         <button class="back-btn" onclick="sefBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" id="sef-title" data-i18n="sefarim.title">Bibliothèque</h2>
-        <p class="modes-header-subtitle" data-i18n="sefarim.intro">Tous les textes de TorahAxe, rangés par rayon : le Tanakh, la Michna et le Talmud, puis les livres de Halakha, de Moussar, de pensée et de Hassidout. À lire chapitre par chapitre, ou à étudier chaque jour avec un plan.</p>
+        <p class="modes-header-subtitle" data-i18n="sefarim.intro">Tous les textes de TorahAxe, rangés par rayon : le Tanakh, la Michna et le Talmud, puis les livres de Halakha, de Moussar, de pensée et de Hassidout. À lire chapitre par chapitre, ou à étudier chaque jour avec un plan.</p>
         <div class="tool-panel chem-panel">
             <div id="sef-body" class="chem-body sef-body"></div>
         </div>
@@ -432,7 +432,7 @@
 <div id="screen-tool-benedictions" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('benedictions')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="tools.ben_title">Guide des bénédictions</h2>
-        <p class="modes-header-subtitle" data-i18n="tools.ben_intro">Quelle bénédiction dire avant de manger ou de boire ? Cherchez un aliment, ou parcourez la liste par bénédiction. Liste du Beth Loubavitch ('Habad), avec les écarts des rites séfarade et ashkénaze. Outil d'étude, pas une décision de halakha.</p>
+        <p class="modes-header-subtitle" data-i18n="tools.ben_intro">Quelle bénédiction dire avant de manger ou de boire ? Cherchez un aliment, ou parcourez la liste par bénédiction. Liste du Beth Loubavitch ('Habad), avec les écarts des rites séfarade et ashkénaze. Outil d'étude, pas une décision de halakha.</p>
         <div class="tool-panel kor-panel">
             <div id="tool-ben-body" class="kor-body"></div>
         </div>
@@ -465,7 +465,7 @@
 <div id="screen-tool-statuts" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('statuts')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="tools.statuts_title">Statuts et unions</h2>
-        <p class="modes-header-subtitle" data-i18n="tools.statuts_intro">D'après les Hilkhot Issouré Biah du Rambam (Séfer Kédoucha). Deux parties : le catalogue des statuts, et le triangle père · mère · enfant.</p>
+        <p class="modes-header-subtitle" data-i18n="tools.statuts_intro">D'après les Hilkhot Issouré Biah du Rambam (Séfer Kédoucha). Deux parties : le catalogue des statuts, et le triangle père · mère · enfant.</p>
         <div class="tool-panel kor-panel">
             <div class="tool-tabs" id="tool-statuts-tabs" role="group" aria-label="Choisir une partie" data-i18n-attr="aria-label:tools.statuts_tabs_aria"></div>
             <div id="tool-statuts-body" class="kor-body"></div>
@@ -475,7 +475,7 @@
 <div id="screen-tool-biblical" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('biblical')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="tools.biblical_title">Cartes bibliques</h2>
-        <p class="modes-header-subtitle" data-i18n="tools.biblical_intro">Une carte, une vue, et chaque lieu relié à son verset ; touchez un lieu pour lire sa note.</p>
+        <p class="modes-header-subtitle" data-i18n="tools.biblical_intro">Une carte, une vue, et chaque lieu relié à son verset ; touchez un lieu pour lire sa note.</p>
         <div class="tool-panel">
             <div class="tool-field">
                 <label for="tool-biblical-select" data-i18n="tools.biblical_select_label">Carte</label>
@@ -488,7 +488,7 @@
             </div>
             <p class="tool-msg" id="tool-biblical-status" role="status"></p>
             <div id="tool-biblical-map" class="tool-countries-map bib-map" role="application" aria-label="Carte biblique" data-i18n-attr="aria-label:tools.biblical_map_label"></div>
-            <p class="tool-small tool-countries-credit" data-i18n="tools.biblical_credit">Cartes dessinées à la main d'après un ouvrage de référence en culture biblique : les positions sont des repères approximatifs, et (?) signale un emplacement discuté. Fond : Natural Earth (domaine public).</p>
+            <p class="tool-small tool-countries-credit" data-i18n="tools.biblical_credit">Cartes dessinées à la main d'après un ouvrage de référence en culture biblique : les positions sont des repères approximatifs, et (?) signale un emplacement discuté. Fond : Natural Earth (domaine public).</p>
             <div class="tool-result tool-countries-fiche" id="tool-biblical-fiche" role="region" aria-live="polite" aria-label="Fiche de la carte" data-i18n-attr="aria-label:tools.biblical_fiche_label"></div>
         </div>
     </div>
@@ -496,7 +496,7 @@
 <div id="screen-tool-measures" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('measures')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="tools.measures_title">Poids et mesures bibliques</h2>
-        <p class="modes-header-subtitle" data-i18n="tools.measures_intro">Coudées, éphas, chékels : retrouvez leur valeur d'aujourd'hui, et comprenez comment les unités s'enchaînent.</p>
+        <p class="modes-header-subtitle" data-i18n="tools.measures_intro">Coudées, éphas, chékels : retrouvez leur valeur d'aujourd'hui, et comprenez comment les unités s'enchaînent.</p>
         <div class="tool-panel">
             <div class="measures-toolbar">
                 <div class="gen-lang" role="group" aria-label="Noms en transcription ou en hébreu" data-i18n-attr="aria-label:tools.measures_he_toggle_aria">
@@ -512,7 +512,7 @@
 <div id="screen-tool-korbanot" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('korbanot')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="tools.korbanot_title">Offrandes et sacrifices</h2>
-        <p class="modes-header-subtitle" data-i18n="tools.korbanot_intro">Les korbanot (au singulier : korban) sont les offrandes faites au Temple ; le mot vient de « s'approcher » (קרב). Huit parties à filtrer, à calculer et à parcourir ; chaque ligne cite sa source.</p>
+        <p class="modes-header-subtitle" data-i18n="tools.korbanot_intro">Les korbanot (au singulier : korban) sont les offrandes faites au Temple ; le mot vient de « s'approcher » (קרב). Huit parties à filtrer, à calculer et à parcourir ; chaque ligne cite sa source.</p>
         <div class="tool-panel kor-panel">
             <div class="tool-tabs" id="tool-korbanot-tabs" role="group" aria-label="Choisir une partie" data-i18n-attr="aria-label:tools.korbanot_tabs_aria"></div>
             <div id="tool-korbanot-body" class="kor-body"></div>
@@ -521,8 +521,8 @@
 
 <div id="screen-tool-tsaraat" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('tsaraat')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
-        <h2 class="header-title" data-i18n="tools.tsaraat_title">Tsaraat : la plaie biblique</h2>
-        <p class="modes-header-subtitle" data-i18n="tools.tsaraat_intro">D'après le Lévitique 13 et 14. Un parcours en étapes : le cohen examine, on dit ce qu'il voit, et l'écran mène à la suite jusqu'au verdict.</p>
+        <h2 class="header-title" data-i18n="tools.tsaraat_title">Tsaraat : la plaie biblique</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.tsaraat_intro">D'après le Lévitique 13 et 14. Un parcours en étapes : le cohen examine, on dit ce qu'il voit, et l'écran mène à la suite jusqu'au verdict.</p>
         <div class="tool-panel kor-panel">
             <div class="tool-tabs" id="tool-tsaraat-tabs" role="group" aria-label="Choisir une partie" data-i18n-attr="aria-label:tools.tsaraat_tabs_aria"></div>
             <div id="tool-tsaraat-body" class="kor-body"></div>
@@ -531,11 +531,11 @@
 
 <div id="screen-tool-commandments" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('commandments')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
-        <h2 class="header-title" data-i18n="tools.commandments_title">Textes essentiels : synthèses</h2>
-        <p class="modes-header-subtitle" data-i18n="tools.commandments_intro">Selon la tradition juive et rabbinique : chaque liste avec sa source (verset ou traité du Talmud) et ce qu'il faut en savoir.</p>
+        <h2 class="header-title" data-i18n="tools.commandments_title">Textes essentiels : synthèses</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.commandments_intro">Selon la tradition juive et rabbinique : chaque liste avec sa source (verset ou traité du Talmud) et ce qu'il faut en savoir.</p>
         <div class="tool-panel cmd-panel">
             <div class="cmd-toolbar">
-                <div class="gen-lang" id="tool-commandments-lang" role="group" aria-label="Noms hébreux : en transcription (A) ou en lettres hébraïques (א)" data-i18n-attr="aria-label:tools.commandments_lang_aria">
+                <div class="gen-lang" id="tool-commandments-lang" role="group" aria-label="Noms hébreux : en transcription (A) ou en lettres hébraïques (א)" data-i18n-attr="aria-label:tools.commandments_lang_aria">
                     <button type="button" class="gen-lang-btn" id="tool-commandments-lang-fr" aria-pressed="true" lang="fr" onclick="commandmentsSetLang('fr')">A</button>
                     <button type="button" class="gen-lang-btn" id="tool-commandments-lang-he" aria-pressed="false" lang="he" onclick="commandmentsSetLang('he')">א</button>
                 </div>
@@ -598,7 +598,7 @@
 <div id="screen-tool-mishkan" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('mishkan')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="tools.mkn_title">Michkan et Mikdash</h2>
-        <p class="modes-header-subtitle" data-i18n="tools.mkn_intro">Le Tabernacle est construit sur l'ordre donné à Moïse (Exode 25-31 ; 35-40), avec des mesures en coudées. Touchez un élément pour lire sa fiche, et choisissez l'avis sur la longueur de la coudée pour voir les mètres.</p>
+        <p class="modes-header-subtitle" data-i18n="tools.mkn_intro">Le Tabernacle est construit sur l'ordre donné à Moïse (Exode 25-31 ; 35-40), avec des mesures en coudées. Touchez un élément pour lire sa fiche, et choisissez l'avis sur la longueur de la coudée pour voir les mètres.</p>
         <div class="tool-panel">
             <div class="tool-tabs" id="tool-mkn-tabs" role="group" aria-label="Plan, ustensiles, structure, vêtements, kétoret ou Temples" data-i18n-attr="aria-label:tools.mkn_tabs_aria"></div>
             <div id="tool-mkn-body" class="mkn-body"></div>
@@ -606,7 +606,7 @@
         <div class="arcade-menu hcal-game">
             <button type="button" class="arcade-card" id="tool-mkn-link-korbanot" onclick="mknOpen('korbanot')">
                 <span class="arcade-card-icon" aria-hidden="true">🐑</span>
-                <span class="arcade-card-text"><strong data-i18n="tools.korbanot_title">Offrandes et sacrifices</strong><small data-i18n="tools.korbanot_desc">Les korbanot : qui offre quoi, quand et combien. Des tableaux à filtrer et à calculer.</small></span>
+                <span class="arcade-card-text"><strong data-i18n="tools.korbanot_title">Offrandes et sacrifices</strong><small data-i18n="tools.korbanot_desc">Les korbanot : qui offre quoi, quand et combien. Des tableaux à filtrer et à calculer.</small></span>
             </button>
             <button type="button" class="arcade-card" id="tool-mkn-link-calendar" onclick="mknOpen('hebrewCalendar')">
                 <span class="arcade-card-icon" aria-hidden="true">🕯️</span>
@@ -614,7 +614,7 @@
             </button>
             <button type="button" class="arcade-card" id="tool-mkn-link-measures" onclick="mknOpen('measures')">
                 <span class="arcade-card-icon" aria-hidden="true">⚖️</span>
-                <span class="arcade-card-text"><strong data-i18n="tools.measures_title">Poids et mesures bibliques</strong><small data-i18n="tools.measures_desc">Distances, volumes et monnaies de la Bible : un convertisseur vers nos mètres, litres et kilos, et une leçon.</small></span>
+                <span class="arcade-card-text"><strong data-i18n="tools.measures_title">Poids et mesures bibliques</strong><small data-i18n="tools.measures_desc">Distances, volumes et monnaies de la Bible : un convertisseur vers nos mètres, litres et kilos, et une leçon.</small></span>
             </button>
         </div>
     </div>
@@ -628,7 +628,7 @@
             <p class="tool-msg" id="saved-msg" role="status"></p>
             <div class="saved-empty" id="saved-empty" hidden>
                 <p class="saved-empty-title" data-i18n="saved.empty_title">Rien de sauvegardé pour l'instant.</p>
-                <p class="tool-small" data-i18n="saved.empty_text">Ouvrez le Tanakh, la Michna ou le Talmud, puis appuyez longuement sur un verset, une michna ou un passage : un petit menu propose de le sauvegarder, ou de poser un marque-page pour reprendre votre lecture au même endroit. Sur ordinateur, faites un clic droit.</p>
+                <p class="tool-small" data-i18n="saved.empty_text">Ouvrez le Tanakh, la Michna ou le Talmud, puis appuyez longuement sur un verset, une michna ou un passage : un petit menu propose de le sauvegarder, ou de poser un marque-page pour reprendre votre lecture au même endroit. Sur ordinateur, faites un clic droit.</p>
             </div>
             <div id="saved-list"></div>
             <button type="button" class="btn" id="saved-more" onclick="savedMore()" hidden></button>
@@ -647,7 +647,7 @@
 <div id="screen-tool-glossary" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('glossary')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="tools.glossary_title">Glossaire de la vie juive</h2>
-        <p class="modes-header-subtitle" data-i18n="tools.glossary_intro">Tapez un mot sous l'écriture qui vous vient : « shabbat », « shabbos » et « Chabbat » mènent au même mot. On cherche aussi en hébreu, ou dans les définitions.</p>
+        <p class="modes-header-subtitle" data-i18n="tools.glossary_intro">Tapez un mot sous l'écriture qui vous vient : « shabbat », « shabbos » et « Chabbat » mènent au même mot. On cherche aussi en hébreu, ou dans les définitions.</p>
         <div class="tool-panel">
             <div class="tool-field">
                 <label for="tool-glossary-input" data-i18n="tools.glossary_label">Un mot de la vie juive</label>
@@ -656,18 +656,18 @@
             <div class="lex-sugg hidden" id="tool-glossary-suggest" role="group" aria-label="Suggestions" data-i18n-attr="aria-label:tools.lexicon_suggest_aria"></div>
             <select id="tool-glossary-cats" class="tool-input gemara-cats" aria-label="Filtrer par catégorie" data-i18n-attr="aria-label:tools.glossary_cats_aria" onchange="toolGlossaryCat(this.value)"></select>
             <button type="button" class="lex-index-row" id="tool-glossary-index-btn" aria-expanded="false" aria-controls="tool-glossary-index" onclick="toolGlossaryIndexToggle()"><span class="lex-index-label" id="tool-glossary-index-btn-label" data-i18n="tools.glossary_index_btn">Index alphabétique</span><span class="lex-index-preview" aria-hidden="true">A B C D E F G H I J K L M N O P Q R S T U V Y Z</span><span class="lex-chevron" aria-hidden="true">▾</span></button>
-            <div class="lex-index hidden" id="tool-glossary-index" role="group" aria-label="Index alphabétique : choisir une initiale" data-i18n-attr="aria-label:tools.glossary_index_aria"></div>
+            <div class="lex-index hidden" id="tool-glossary-index" role="group" aria-label="Index alphabétique : choisir une initiale" data-i18n-attr="aria-label:tools.glossary_index_aria"></div>
             <p class="tool-msg" id="tool-glossary-msg" role="status"></p>
             <div class="lex-list" id="tool-glossary-list"></div>
             <button type="button" class="btn hidden" id="tool-glossary-more" onclick="toolGlossaryMore()"></button>
-            <p class="tool-small" data-i18n="tools.glossary_caveat">Définitions courtes, à titre d'information. Les usages varient d'une communauté à l'autre ; pour une question pratique, on s'adresse à un rabbin.</p>
+            <p class="tool-small" data-i18n="tools.glossary_caveat">Définitions courtes, à titre d'information. Les usages varient d'une communauté à l'autre ; pour une question pratique, on s'adresse à un rabbin.</p>
         </div>
     </div>
 
 <div id="screen-tool-metiers" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('metiers')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="tools.metiers_title">Torah et métier</h2>
-        <p class="modes-header-subtitle" data-i18n="tools.metiers_intro">De quoi vivaient nos maîtres ? Bergers, médecins, scribes, marchands, hommes et femmes, de la Bible à nos jours : leur métier, leur source, et ce qu'il éclaire de leur enseignement.</p>
+        <p class="modes-header-subtitle" data-i18n="tools.metiers_intro">De quoi vivaient nos maîtres ? Bergers, médecins, scribes, marchands, hommes et femmes, de la Bible à nos jours : leur métier, leur source, et ce qu'il éclaire de leur enseignement.</p>
         <div class="tool-panel">
             <div class="tool-field">
                 <label for="tool-metiers-input" data-i18n="tools.metiers_label">Un nom, un métier, un lieu</label>
@@ -685,11 +685,11 @@
 <div id="screen-tool-letters" class="list-screen hidden">
         <button class="back-btn" onclick="lettersBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="letters.title">Lire l'hébreu</h2>
-        <p class="modes-header-subtitle" data-i18n="letters.intro">Pour apprendre à lire pas à pas : l'alphabet, les voyelles, les premiers mots, puis l'écriture de Rachi, celle du commentaire dans un Houmach ou un Talmud, et pour finir, en bonus, l'écriture manuscrite, en dix-huit leçons courtes.</p>
+        <p class="modes-header-subtitle" data-i18n="letters.intro">Pour apprendre à lire pas à pas : l'alphabet, les voyelles, les premiers mots, puis l'écriture de Rachi, celle du commentaire dans un Houmach ou un Talmud, et pour finir, en bonus, l'écriture manuscrite, en dix-huit leçons courtes.</p>
         <div class="tool-panel">
             <div id="letters-rite"></div>
             <div id="letters-menu"></div>
-            <button type="button" class="btn lex-train-btn" id="letters-train" onclick="openLetGame('screen-tool-letters')"><span data-i18n="letters.train">S'entraîner : Lettres et lecture</span></button>
+            <button type="button" class="btn lex-train-btn" id="letters-train" onclick="openLetGame('screen-tool-letters')"><span data-i18n="letters.train">S'entraîner : Lettres et lecture</span></button>
             <div id="letters-lesson" class="hidden">
                 <h3 class="let-lesson-title" id="letters-lesson-title"></h3>
                 <div class="lexgame-bar let-bar" role="presentation"><i id="letters-bar-fill"></i></div>
@@ -699,7 +699,7 @@
                     <button type="button" class="btn" id="letters-next" onclick="lettersNext()"></button>
                 </div>
             </div>
-            <p class="tool-small" data-i18n="letters.caveat">Transcription en lettres françaises, simplifiée. La prononciation de quelques lettres et voyelles change d'une communauté à l'autre : elle suit le rite choisi. Outil d'étude ; à compléter avec un enseignant.</p>
+            <p class="tool-small" data-i18n="letters.caveat">Transcription en lettres françaises, simplifiée. La prononciation de quelques lettres et voyelles change d'une communauté à l'autre : elle suit le rite choisi. Outil d'étude ; à compléter avec un enseignant.</p>
         </div>
     </div>
 
@@ -713,17 +713,17 @@
                 <div class="lex-search-row"><input type="text" id="tool-lexicon-input" class="tool-input" enterkeyhint="search" aria-controls="tool-lexicon-suggest" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="roi, מלך…" data-i18n-attr="placeholder:tools.lexicon_placeholder" oninput="toolLexiconUpdate()"><button type="button" class="reader-aa lex-display-btn" id="tool-lexicon-display-btn" onclick="dictDisplayOpen('lexicon', this)" aria-haspopup="dialog" aria-label="Affichage des fiches" data-i18n-attr="aria-label:tools.dd_open;title:tools.dd_open" title="Affichage des fiches"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button></div>
             </div>
             <div class="lex-sugg hidden" id="tool-lexicon-suggest" role="group" aria-label="Suggestions" data-i18n-attr="aria-label:tools.lexicon_suggest_aria"></div>
-            <button type="button" class="btn lex-train-btn" onclick="openLexiconGame('screen-tool-lexicon')"><span data-i18n="tools.lexicon_train">S'entraîner : Mots hébreux essentiels</span><small id="tool-lexicon-train-progress"></small></button>
+            <button type="button" class="btn lex-train-btn" onclick="openLexiconGame('screen-tool-lexicon')"><span data-i18n="tools.lexicon_train">S'entraîner : Mots hébreux essentiels</span><small id="tool-lexicon-train-progress"></small></button>
             <div class="lex-levels">
                 <div class="lex-levels-head">
                     <span class="tool-small" id="tool-lexicon-levels-label" data-i18n="tools.lexicon_level_label">Fréquence dans la Torah</span>
                     <button type="button" class="lex-help-btn" id="tool-lexicon-level-help-btn" aria-expanded="false" aria-controls="tool-lexicon-level-help" aria-label="Expliquer les niveaux de fréquence" data-i18n-attr="aria-label:tools.lexicon_level_help_btn" onclick="toolLexiconLevelHelp()">?</button>
                 </div>
                 <div class="tool-tabs lex-level-tabs" id="tool-lexicon-levels" role="group" aria-labelledby="tool-lexicon-levels-label"></div>
-                <p class="tool-small hidden" id="tool-lexicon-level-help" data-i18n="tools.lexicon_level_help">Dans la Torah (de la Genèse au Deutéronome) : très fréquent = 100 occurrences ou plus ; courant = 20 à 99 ; rare = 1 à 19. Les mots absents de la Torah se trouvent dans les Prophètes et les Écrits.</p>
+                <p class="tool-small hidden" id="tool-lexicon-level-help" data-i18n="tools.lexicon_level_help">Dans la Torah (de la Genèse au Deutéronome) : très fréquent = 100 occurrences ou plus ; courant = 20 à 99 ; rare = 1 à 19. Les mots absents de la Torah se trouvent dans les Prophètes et les Écrits.</p>
             </div>
             <button type="button" class="lex-index-row" id="tool-lexicon-index-btn" aria-expanded="false" aria-controls="tool-lexicon-index" onclick="toolLexiconIndexToggle()"><span class="lex-index-label" id="tool-lexicon-index-btn-label" data-i18n="tools.lexicon_index_btn">Index des lettres</span><span class="lex-index-preview" lang="he" dir="rtl" aria-hidden="true">א ב ג ד ה ו ז ח ט י כ ל מ נ ס ע פ צ ק ר ש ת</span><span class="lex-chevron" aria-hidden="true">▾</span></button>
-            <div class="lex-index hidden" id="tool-lexicon-index" role="group" aria-label="Index des lettres : choisir une initiale" data-i18n-attr="aria-label:tools.lexicon_index_aria" dir="rtl"></div>
+            <div class="lex-index hidden" id="tool-lexicon-index" role="group" aria-label="Index des lettres : choisir une initiale" data-i18n-attr="aria-label:tools.lexicon_index_aria" dir="rtl"></div>
             <div class="tool-tabs hidden" data-n="2" id="tool-lexicon-view" role="group" aria-label="Feuilleter les mots ou les racines" data-i18n-attr="aria-label:tools.lexicon_view_aria">
                 <button type="button" class="tool-tab" id="tool-lexicon-view-words" aria-pressed="true" onclick="toolLexiconView('words')" data-i18n="tools.lexicon_view_words">Mots</button>
                 <button type="button" class="tool-tab" id="tool-lexicon-view-roots" aria-pressed="false" onclick="toolLexiconView('roots')" data-i18n="tools.lexicon_view_roots">Racines</button>
@@ -731,7 +731,7 @@
             <p class="tool-msg" id="tool-lexicon-msg" role="status"></p>
             <div class="lex-list" id="tool-lexicon-list"></div>
             <button type="button" class="btn hidden" id="tool-lexicon-more" onclick="toolLexiconMore()"></button>
-            <p class="tool-small" data-i18n="tools.lexicon_caveat">Mots, fréquences et références : Open Scriptures Hebrew Bible (licence CC BY 4.0) et lexique de Strong. La transcription est simplifiée, et les racines suivent les lexiques classiques, dont le rattachement est parfois discuté.</p>
+            <p class="tool-small" data-i18n="tools.lexicon_caveat">Mots, fréquences et références : Open Scriptures Hebrew Bible (licence CC BY 4.0) et lexique de Strong. La transcription est simplifiée, et les racines suivent les lexiques classiques, dont le rattachement est parfois discuté.</p>
         </div>
     </div>
 
@@ -740,7 +740,7 @@
         <h2 class="header-title" data-i18n="tools.gemara_title">Dictionnaire français – araméen (Guémara)</h2>
         <p class="modes-header-subtitle" data-i18n="tools.gemara_intro">Tapez un mot français (pourquoi) ou araméen (מאי, avec ou sans voyelles), éventuellement tel qu’il est écrit dans le texte (אמרינן, דהכא). Une racine de trois lettres donne toute sa famille. L’onglet « Sages » présente les maîtres cités, leur époque, leurs maîtres et leurs disciples. L’onglet « Abréviations » explique les sigles (⁨מ״ט⁩, ⁨ת״ר⁩, ⁨ק״ו⁩…).</p>
         <div class="tool-panel">
-            <button type="button" class="btn lex-train-btn" onclick="openGemaraGame('screen-tool-gemara')"><span data-i18n="gemgame.train">S'entraîner : Mots de la Guémara</span><small id="tool-gemara-train-progress"></small></button>
+            <button type="button" class="btn lex-train-btn" onclick="openGemaraGame('screen-tool-gemara')"><span data-i18n="gemgame.train">S'entraîner : Mots de la Guémara</span><small id="tool-gemara-train-progress"></small></button>
             <div class="tool-tabs" data-n="3" id="tool-gemara-tabs" role="group" aria-label="Mots ou abréviations" data-i18n-attr="aria-label:tools.gemara_tabs_aria">
                 <button type="button" class="tool-tab" id="tool-gemara-tab-words" aria-pressed="true" onclick="toolGemaraTab('words')" data-i18n="tools.gemara_tab_words">Mots</button>
                 <button type="button" class="tool-tab" id="tool-gemara-tab-abbr" aria-pressed="false" onclick="toolGemaraTab('abbr')" data-i18n="tools.gemara_tab_abbr">Abréviations</button>
@@ -757,7 +757,7 @@
                     <button type="button" class="lex-help-btn" id="tool-gemara-tier-help-btn" aria-expanded="false" aria-controls="tool-gemara-tier-help" aria-label="Expliquer les paliers" data-i18n-attr="aria-label:tools.gemara_tier_help_btn" onclick="toolGemaraTierHelp()">?</button>
                 </div>
                 <div class="tool-tabs lex-level-tabs lex-tier-tabs" id="tool-gemara-tiers" role="group" aria-labelledby="tool-gemara-tiers-label"></div>
-                <p class="tool-small hidden" id="tool-gemara-tier-help" data-i18n="tools.gemara_tier_help">Les paliers sont un classement éditorial, pas un décompte : essentiel = les mots sans lesquels on ne suit pas une discussion de la Guémara ; courant = le vocabulaire qu’on rencontre dans la plupart des pages ; spécialisé = les termes propres à un traité (Bava Kama pour les dommages, Berakhot pour la prière, Chabbat pour les travaux interdits, Pessahim pour le levain et le Séder, Bava Metsia pour les prêts, les salaires et les objets trouvés, Sanhédrin pour les tribunaux et les peines, Bava Batra pour la propriété et l’héritage, Guittin pour le divorce…).</p>
+                <p class="tool-small hidden" id="tool-gemara-tier-help" data-i18n="tools.gemara_tier_help">Les paliers sont un classement éditorial, pas un décompte : essentiel = les mots sans lesquels on ne suit pas une discussion de la Guémara ; courant = le vocabulaire qu’on rencontre dans la plupart des pages ; spécialisé = les termes propres à un traité (Bava Kama pour les dommages, Berakhot pour la prière, Chabbat pour les travaux interdits, Pessahim pour le levain et le Séder, Bava Metsia pour les prêts, les salaires et les objets trouvés, Sanhédrin pour les tribunaux et les peines, Bava Batra pour la propriété et l’héritage, Guittin pour le divorce…).</p>
             </div>
             <div class="lex-levels">
                 <label class="tool-small" id="tool-gemara-cats-label" for="tool-gemara-cats"></label>
@@ -772,7 +772,7 @@
 <div id="screen-tool-gematria" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('gematria')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="tools.gematria_title">Guématria</h2>
-        <p class="modes-header-subtitle" data-i18n="tools.gematria_intro">Tapez un mot en hébreu : chaque lettre s'affiche avec sa valeur, puis l'addition. Les voyelles sont ignorées.</p>
+        <p class="modes-header-subtitle" data-i18n="tools.gematria_intro">Tapez un mot en hébreu : chaque lettre s'affiche avec sa valeur, puis l'addition. Les voyelles sont ignorées.</p>
         <div class="tool-panel">
             <div class="tool-tabs" id="tool-gematria-modes" role="group" aria-label="Mode de calcul" data-i18n-attr="aria-label:tools.gematria_modes_aria"></div>
             <p class="tool-small" id="tool-gematria-help"></p>
@@ -820,7 +820,7 @@
                 <p class="tool-small" data-i18n="tools.gematria_examples_intro">Des mots dont la valeur est célèbre dans la tradition. Touchez « Essayer » pour les calculer ci-dessus.</p>
                 <div class="tool-history-chips" id="tool-gematria-examples-themes" role="group" aria-label="Filtrer par thème" data-i18n-attr="aria-label:tools.gematria_examples_themes_aria"></div>
                 <div class="gem-examples-list" id="tool-gematria-examples-list"></div>
-                <p class="tool-small" data-i18n="tools.gematria_examples_caveat">La guématria n'est pas une preuve : c'est un outil d'interprétation traditionnel (midrash, Kabbale). Deux mots de même valeur sont considérés comme liés sur le plan spirituel ou conceptuel.</p>
+                <p class="tool-small" data-i18n="tools.gematria_examples_caveat">La guématria n'est pas une preuve : c'est un outil d'interprétation traditionnel (midrash, Kabbale). Deux mots de même valeur sont considérés comme liés sur le plan spirituel ou conceptuel.</p>
             </section>
         </div>
     </div>
@@ -846,16 +846,16 @@
             </div>
             <div class="torah-help-body">
                 <h3 data-i18n="tools.torah_help_what_title">Ce que c'est</h3>
-                <p data-i18n="tools.torah_help_what">Le Tikkoun Korim est le livre que le lecteur de la Torah consulte pour préparer la lecture. Il reproduit le texte du rouleau (Sefer Torah) tel qu'il est écrit : page par page, avec les voyelles et les accents, et les marques qui permettent de lire sans erreur.</p>
+                <p data-i18n="tools.torah_help_what">Le Tikkoun Korim est le livre que le lecteur de la Torah consulte pour préparer la lecture. Il reproduit le texte du rouleau (Sefer Torah) tel qu'il est écrit : page par page, avec les voyelles et les accents, et les marques qui permettent de lire sans erreur.</p>
                 <ul>
                     <li data-i18n="tools.torah_help_what_1">Chaque ligne est une ligne du rouleau, avec les mots à leur place.</li>
                     <li data-i18n="tools.torah_help_what_2">À droite de la ligne, le chiffre indique le verset qui commence sur cette ligne (א:א est le chapitre 1, verset 1).</li>
-                    <li data-i18n="tools.torah_help_what_3">En bleu, les aliyot : le nom de la paracha pour la première, ראשון à שביעי pour les suivantes, et מפטיר pour la dernière. « סוף » indique la fin d'une aliyah.</li>
-                    <li data-i18n="tools.torah_help_what_4">Le qere (surligné) est la lecture ; le ketiv est la forme écrite dans le rouleau. Ils ne diffèrent que pour quelques mots.</li>
+                    <li data-i18n="tools.torah_help_what_3">En bleu, les aliyot : le nom de la paracha pour la première, ראשון à שביעי pour les suivantes, et מפטיר pour la dernière. « סוף » indique la fin d'une aliyah.</li>
+                    <li data-i18n="tools.torah_help_what_4">Le qere (surligné) est la lecture ; le ketiv est la forme écrite dans le rouleau. Ils ne diffèrent que pour quelques mots.</li>
                 </ul>
                 <h3 data-i18n="tools.torah_help_how_title">Comment l'utiliser ici</h3>
                 <ol>
-                    <li data-i18n="tools.torah_help_how_1">Le nom de la paracha, en haut, ouvre le menu : choisissez une paracha, ou cherchez-la par son nom.</li>
+                    <li data-i18n="tools.torah_help_how_1">Le nom de la paracha, en haut, ouvre le menu : choisissez une paracha, ou cherchez-la par son nom.</li>
                     <li data-i18n="tools.torah_help_how_2">Faites défiler pour lire. Les pages précédentes et suivantes se chargent en silence, dans les deux sens.</li>
                     <li data-i18n="tools.torah_help_how_3">Glissez vers la gauche pour faire apparaître les aliyot en bleu. La page revient à sa place quand vous relâchez.</li>
                     <li data-i18n="tools.torah_help_how_4">Le bouton en bas à droite affiche ou masque les voyelles. Sans voyelles, seules les consonnes du ketiv restent, sans accents ni versets.</li>
@@ -863,9 +863,9 @@
                     <li data-i18n="tools.torah_help_how_6">Le lecteur retrouve la dernière ligne lue, sur cet appareil. Le bouton de la paracha de la semaine, dans le menu, ouvre la paracha en cours.</li>
                 </ol>
                 <h3 id="torah-help-fonts-title" data-i18n="tools.torah_help_fonts_title">Police du texte</h3>
-                <p data-i18n="tools.torah_help_fonts_what">Choisissez la police du texte. Shlomo semiStam est celle de tikkun.io, la plus proche de l'écriture d'un Sefer Torah. Les autres polices sont des choix de substitution : les accents qu'elles ne contiennent pas sont pris dans Noto Serif Hebrew. Votre choix est mémorisé sur cet appareil.</p>
+                <p data-i18n="tools.torah_help_fonts_what">Choisissez la police du texte. Shlomo semiStam est celle de tikkun.io, la plus proche de l'écriture d'un Sefer Torah. Les autres polices sont des choix de substitution : les accents qu'elles ne contiennent pas sont pris dans Noto Serif Hebrew. Votre choix est mémorisé sur cet appareil.</p>
                 <div class="torah-font-list" id="torah-reader-fonts" role="radiogroup" aria-labelledby="torah-help-fonts-title"></div>
-                <p class="tool-small" data-i18n="tools.torah_help_caution">Cette application ne remplace pas un rouleau : pour une lecture publique, vérifiez toujours sur un Sefer Torah. Le texte suit la source tikkun.io.</p>
+                <p class="tool-small" data-i18n="tools.torah_help_caution">Cette application ne remplace pas un rouleau : pour une lecture publique, vérifiez toujours sur un Sefer Torah. Le texte suit la source tikkun.io.</p>
             </div>
         </div>
         <div class="torah-picker hidden" id="torah-reader-picker" role="dialog" aria-modal="true" aria-labelledby="torah-picker-title">
@@ -903,7 +903,7 @@
         <div class="tanakh-nav-bottom reader-dock" id="tool-michna-nav-bottom">
             <button type="button" class="tool-history-chip" id="tool-michna-prev2" onclick="michnaGo(-1)" aria-label="Chapitre précédent" data-i18n-attr="aria-label:tools.torah_prev">‹</button>
             <button type="button" class="tool-history-chip tanakh-nav-label" id="tool-michna-nav-label" onclick="michnaScrollTop()" aria-label="Remonter au début du texte" data-i18n-attr="aria-label:tools.tanakh_top"></button>
-            <button type="button" class="tool-history-chip reader-play" id="tool-michna-auto" aria-pressed="false" onclick="autoScrollToggle('michna')" aria-label="Défilement automatique" data-i18n-attr="aria-label:autoscroll.title;title:autoscroll.help" title="Le texte défile tout seul ; vous réglez la vitesse"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"></path></svg></button>
+            <button type="button" class="tool-history-chip reader-play" id="tool-michna-auto" aria-pressed="false" onclick="autoScrollToggle('michna')" aria-label="Défilement automatique" data-i18n-attr="aria-label:autoscroll.title;title:autoscroll.help" title="Le texte défile tout seul ; vous réglez la vitesse"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"></path></svg></button>
             <button type="button" class="tool-history-chip" id="tool-michna-next2" onclick="michnaGo(1)" aria-label="Chapitre suivant" data-i18n-attr="aria-label:tools.torah_next">›</button>
         </div>
         <div class="gen-actions" id="tool-michna-chrono"></div>
@@ -944,7 +944,7 @@
                 <label class="dict-toggle reader-switch" data-i18n-attr="title:tools.michna_lookup_help" title="Touchez un mot du texte pour voir sa fiche dans le dictionnaire hébreu"><input type="checkbox" id="tool-michna-lookup-on" checked onchange="readerLookupToggle('michna', this.checked)"> <span class="reader-row-text"><span data-i18n="tools.talmud_lookup_toggle">Dictionnaire au toucher</span><small data-i18n="tools.reader_lookup_sub">Touchez un mot pour voir sa fiche</small></span></label>
                 <details class="tanakh-comm-panel" id="tool-michna-comm" hidden>
                     <summary><span class="reader-row-text"><span data-i18n="tools.tanakh_comm_title">Commentateurs</span><small id="tool-michna-comm-summary"></small></span><span class="reader-comm-dots" id="tool-michna-comm-dots" aria-hidden="true"></span></summary>
-                    <p class="tool-small" data-i18n="tools.reader_comm_inline_michna">Les commentateurs cochés s'affichent sous chaque michna. Les autres restent à portée de main : touchez la pastille d'une michna.</p>
+                    <p class="tool-small" data-i18n="tools.reader_comm_inline_michna">Les commentateurs cochés s'affichent sous chaque michna. Les autres restent à portée de main : touchez la pastille d'une michna.</p>
                     <div class="tanakh-comm-list" id="tool-michna-comm-list" role="group" aria-label="Commentateurs" data-i18n-attr="aria-label:tools.tanakh_comm_title"></div>
                     <div class="rashiscript-box" id="tool-michna-rashiscript"></div>
                 </details>
@@ -994,7 +994,7 @@
         <div class="tanakh-nav-bottom reader-dock" id="tool-talmud-nav-bottom">
             <button type="button" class="tool-history-chip" id="tool-talmud-prev2" onclick="talmudGo(-1)" aria-label="Amoud précédent" data-i18n-attr="aria-label:tools.talmud_prev">‹</button>
             <button type="button" class="tool-history-chip tanakh-nav-label" id="tool-talmud-nav-label" onclick="talmudScrollTop()" aria-label="Remonter au début du texte" data-i18n-attr="aria-label:tools.tanakh_top"></button>
-            <button type="button" class="tool-history-chip reader-play" id="tool-talmud-auto" aria-pressed="false" onclick="autoScrollToggle('talmud')" aria-label="Défilement automatique" data-i18n-attr="aria-label:autoscroll.title;title:autoscroll.help" title="Le texte défile tout seul ; vous réglez la vitesse"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"></path></svg></button>
+            <button type="button" class="tool-history-chip reader-play" id="tool-talmud-auto" aria-pressed="false" onclick="autoScrollToggle('talmud')" aria-label="Défilement automatique" data-i18n-attr="aria-label:autoscroll.title;title:autoscroll.help" title="Le texte défile tout seul ; vous réglez la vitesse"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"></path></svg></button>
             <button type="button" class="tool-history-chip" id="tool-talmud-next2" onclick="talmudGo(1)" aria-label="Amoud suivant" data-i18n-attr="aria-label:tools.talmud_next">›</button>
         </div>
         <div class="gen-actions" id="tool-talmud-chrono"></div>
@@ -1031,11 +1031,11 @@
                 <div class="reader-size-row reader-size" role="group" aria-label="Taille du texte" data-i18n-attr="aria-label:tools.reader_size"><button type="button" class="reader-size-btn reader-size-small" data-step="-1" onclick="readerSizeStep(-1)" aria-label="Réduire le texte">A</button><input type="range" class="reader-size-range" min="0" max="4" step="1" value="1" aria-label="Taille du texte" data-i18n-attr="aria-label:tools.reader_size" oninput="readerSizeSet(this.value)"><button type="button" class="reader-size-btn reader-size-big" data-step="1" onclick="readerSizeStep(1)" aria-label="Agrandir le texte">A</button></div>
                 <p class="reader-sheet-label" data-i18n="tools.reader_section_help">Aides à la lecture</p>
                 <label class="dict-toggle reader-switch" data-i18n-attr="title:tools.talmud_summary_help" title="Une phrase pour l'ordre, une pour le traité et une pour le chapitre"><input type="checkbox" id="tool-talmud-summary-on" checked onchange="talmudToggleSummary(this.checked)"> <span class="reader-row-text"><span data-i18n="tools.tanakh_summary_toggle">Résumé</span><small data-i18n="tools.reader_summary_sub">Une ligne repliable au-dessus du texte</small></span></label>
-                <label class="dict-toggle reader-switch" data-i18n-attr="title:tools.talmud_sugyot_help" title="Un titre devant chaque développement (sugya) là où il est écrit, et la michna citée avec un lien vers l'écran de la Michna"><input type="checkbox" id="tool-talmud-sugyot-on" checked onchange="talmudToggleSugyot(this.checked)"> <span class="reader-row-text"><span data-i18n="tools.talmud_sugyot_toggle">Repères : sugya et michna</span><small data-i18n="tools.reader_sugyot_sub">Titres des sugyot et michnayot citées</small></span></label>
+                <label class="dict-toggle reader-switch" data-i18n-attr="title:tools.talmud_sugyot_help" title="Un titre devant chaque développement (sugya) là où il est écrit, et la michna citée avec un lien vers l'écran de la Michna"><input type="checkbox" id="tool-talmud-sugyot-on" checked onchange="talmudToggleSugyot(this.checked)"> <span class="reader-row-text"><span data-i18n="tools.talmud_sugyot_toggle">Repères : sugya et michna</span><small data-i18n="tools.reader_sugyot_sub">Titres des sugyot et michnayot citées</small></span></label>
                 <label class="dict-toggle reader-switch" data-i18n-attr="title:tools.talmud_lookup_help" title="Touchez un mot du texte pour voir sa fiche dans le dictionnaire de la Guémara"><input type="checkbox" id="tool-talmud-lookup-on" checked onchange="talmudToggleLookup(this.checked)"> <span class="reader-row-text"><span data-i18n="tools.talmud_lookup_toggle">Dictionnaire au toucher</span><small data-i18n="tools.reader_lookup_sub">Touchez un mot pour voir sa fiche</small></span></label>
                 <details class="tanakh-comm-panel" id="tool-talmud-comm" hidden>
                     <summary><span class="reader-row-text"><span data-i18n="tools.tanakh_comm_title">Commentateurs</span><small id="tool-talmud-comm-summary"></small></span><span class="reader-comm-dots" id="tool-talmud-comm-dots" aria-hidden="true"></span></summary>
-                    <p class="tool-small" data-i18n="tools.reader_comm_inline_talmud">Les commentateurs cochés s'affichent sous chaque passage. Les autres restent à portée de main : touchez la pastille d'un passage.</p>
+                    <p class="tool-small" data-i18n="tools.reader_comm_inline_talmud">Les commentateurs cochés s'affichent sous chaque passage. Les autres restent à portée de main : touchez la pastille d'un passage.</p>
                     <div class="tanakh-comm-list" id="tool-talmud-comm-list" role="group" aria-label="Commentateurs" data-i18n-attr="aria-label:tools.tanakh_comm_title"></div>
                     <div class="rashiscript-box" id="tool-talmud-rashiscript"></div>
                 </details>
@@ -1069,10 +1069,10 @@
 
     <div id="screen-tool-tanakh" class="list-screen reader-screen hidden">
         <button class="back-btn" onclick="toolBack('tanakh')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
-        <h2 class="sr-only" data-i18n="tools.tanakh_title">Tanakh : les livres</h2>
+        <h2 class="sr-only" data-i18n="tools.tanakh_title">Tanakh : les livres</h2>
         <div class="reader-head">
             <button type="button" class="reader-title" id="tool-tanakh-head" onclick="readerSheetOpen('tool-tanakh-nav', this)" aria-haspopup="dialog" data-i18n-attr="title:tools.reader_nav_title" title="Choisir le passage">
-                <span class="reader-title-main" id="tool-tanakh-head-main" data-i18n="tools.tanakh_title">Tanakh : les livres</span>
+                <span class="reader-title-main" id="tool-tanakh-head-main" data-i18n="tools.tanakh_title">Tanakh : les livres</span>
                 <span class="reader-title-sub" id="tool-tanakh-head-sub" hidden></span>
             </button>
             <button type="button" class="reader-aa" onclick="readerSheetOpen('tool-tanakh-display', this)" aria-haspopup="dialog" aria-label="Réglages d'affichage" data-i18n-attr="aria-label:tools.reader_display_label;title:tools.reader_display_label" title="Réglages d'affichage">Aa</button>
@@ -1086,7 +1086,7 @@
         <div class="tanakh-nav-bottom reader-dock" id="tool-tanakh-nav-bottom">
             <button type="button" class="tool-history-chip" id="tool-tanakh-prev2" onclick="tanakhGoBottom(-1)" aria-label="Chapitre précédent" data-i18n-attr="aria-label:tools.torah_prev">‹</button>
             <button type="button" class="tool-history-chip tanakh-nav-label" id="tool-tanakh-nav-label" onclick="tanakhScrollTop()" aria-label="Remonter au début du texte" data-i18n-attr="aria-label:tools.tanakh_top"></button>
-            <button type="button" class="tool-history-chip reader-play" id="tool-tanakh-auto" aria-pressed="false" onclick="autoScrollToggle('tanakh')" aria-label="Défilement automatique" data-i18n-attr="aria-label:autoscroll.title;title:autoscroll.help" title="Le texte défile tout seul ; vous réglez la vitesse"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"></path></svg></button>
+            <button type="button" class="tool-history-chip reader-play" id="tool-tanakh-auto" aria-pressed="false" onclick="autoScrollToggle('tanakh')" aria-label="Défilement automatique" data-i18n-attr="aria-label:autoscroll.title;title:autoscroll.help" title="Le texte défile tout seul ; vous réglez la vitesse"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"></path></svg></button>
             <button type="button" class="tool-history-chip" id="tool-tanakh-next2" onclick="tanakhGoBottom(1)" aria-label="Chapitre suivant" data-i18n-attr="aria-label:tools.torah_next">›</button>
         </div>
         <p class="tool-small" id="tool-tanakh-source"></p>
@@ -1130,7 +1130,7 @@
                 <label class="dict-toggle reader-switch" data-i18n-attr="title:tools.tanakh_lookup_help" title="Touchez un mot du texte pour voir sa fiche dans le dictionnaire hébreu"><input type="checkbox" id="tool-tanakh-lookup-on" checked onchange="readerLookupToggle('tanakh', this.checked)"> <span class="reader-row-text"><span data-i18n="tools.talmud_lookup_toggle">Dictionnaire au toucher</span><small data-i18n="tools.reader_lookup_sub">Touchez un mot pour voir sa fiche</small></span></label>
                 <details class="tanakh-comm-panel" id="tool-tanakh-comm" hidden>
                     <summary><span class="reader-row-text"><span data-i18n="tools.tanakh_comm_title">Commentateurs</span><small id="tool-tanakh-comm-summary"></small></span><span class="reader-comm-dots" id="tool-tanakh-comm-dots" aria-hidden="true"></span></summary>
-                    <p class="tool-small" data-i18n="tools.reader_comm_inline">Les commentateurs cochés s'affichent sous chaque verset. Les autres restent à portée de main : touchez la pastille d'un verset.</p>
+                    <p class="tool-small" data-i18n="tools.reader_comm_inline">Les commentateurs cochés s'affichent sous chaque verset. Les autres restent à portée de main : touchez la pastille d'un verset.</p>
                     <div class="tanakh-comm-list" id="tool-tanakh-comm-list" role="group" aria-label="Commentateurs" data-i18n-attr="aria-label:tools.tanakh_comm_title"></div>
                     <div class="rashiscript-box" id="tool-tanakh-rashiscript"></div>
                 </details>
@@ -1444,7 +1444,7 @@
                 <div id="recit-dots" class="recit-dots"></div>
                 <div id="recit-bar-title" class="recit-bar-title"></div>
             </div>
-            <button type="button" id="recit-auto-btn" class="recit-bar-btn" aria-pressed="false" onclick="autoScrollToggle('recit')" aria-label="Défilement automatique" data-i18n-attr="aria-label:autoscroll.title;title:autoscroll.help" title="Le texte défile tout seul ; vous réglez la vitesse" data-i18n-ignore="symbole typographique">▶︎</button>
+            <button type="button" id="recit-auto-btn" class="recit-bar-btn" aria-pressed="false" onclick="autoScrollToggle('recit')" aria-label="Défilement automatique" data-i18n-attr="aria-label:autoscroll.title;title:autoscroll.help" title="Le texte défile tout seul ; vous réglez la vitesse" data-i18n-ignore="symbole typographique">▶︎</button>
             <button type="button" class="recit-bar-btn recit-size-btn" onclick="recitCycleSize()" aria-label="Taille du texte" data-i18n-attr="aria-label:recits.text_size" title="Taille du texte" data-i18n-ignore="symbole typographique">Aa</button>
         </div>
         <article id="recit-article" class="recit-article" lang="fr"></article>
@@ -1504,7 +1504,7 @@
     </div>
 
 <div id="screen-frise-end" class="hidden">
-        <h2 class="end-title" id="frise-end-title">Frise terminée !</h2>
+        <h2 class="end-title" id="frise-end-title">Frise terminée !</h2>
         <p class="end-score"><span id="frise-end-score">0</span> pts</p>
         <button type="button" class="btn" onclick="friseEndReplay()">Rejouer</button>
         <button type="button" class="btn btn-secondary" onclick="friseEndHome()">Retour à l'accueil</button>
@@ -1529,8 +1529,8 @@
             <label class="gem-reduce"><input type="checkbox" id="lexgame-scroll" onchange="lexgameToggleScroll()"> <span data-i18n="lexgame.scroll">Tout en lettres de rouleau (sans voyelles)</span></label>
             <p class="tool-small" id="lexgame-today"></p>
             <button type="button" class="btn" onclick="lexgameStart()" data-i18n="arcade.play">Jouer</button>
-            <p class="tool-small how-item"><strong class="how-head" data-i18n="lexgame.how_head">Révision espacée.</strong> <span data-i18n="lexgame.how">Un mot raté revient le lendemain ; un mot réussi revient 3, 7, 14, puis 30 jours plus tard. Il est « maîtrisé » après trois révisions réussies, espacées.</span></p>
-            <p class="tool-small how-item"><strong class="how-head" data-i18n="lexgame.how_types_head">Questions progressives.</strong> <span data-i18n="lexgame.how_types">Les questions se corsent à mesure qu'un mot est su : le mot sans voyelles, « comment dit-on… ? », la racine, la valeur en guématria.</span></p>
+            <p class="tool-small how-item"><strong class="how-head" data-i18n="lexgame.how_head">Révision espacée.</strong> <span data-i18n="lexgame.how">Un mot raté revient le lendemain ; un mot réussi revient 3, 7, 14, puis 30 jours plus tard. Il est « maîtrisé » après trois révisions réussies, espacées.</span></p>
+            <p class="tool-small how-item"><strong class="how-head" data-i18n="lexgame.how_types_head">Questions progressives.</strong> <span data-i18n="lexgame.how_types">Les questions se corsent à mesure qu'un mot est su : le mot sans voyelles, « comment dit-on… ? », la racine, la valeur en guématria.</span></p>
             <p class="tool-small how-item"><strong class="how-head" data-i18n="lexgame.how_save_head">Votre progression.</strong> <span data-i18n="lexgame.how_save">Elle est enregistrée sur cet appareil.</span></p>
         </div>
         <div id="lexgame-play" class="hidden">
@@ -1565,7 +1565,7 @@
             <div class="lexgame-bar" id="review-bar" role="progressbar" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-labelledby="review-progress-text"><i id="review-bar-fill"></i></div>
             <p class="tool-small" id="review-today"></p>
             <button type="button" class="btn" id="review-start" onclick="reviewStart()" data-i18n="review.start">Lancer la révision</button>
-            <p class="tool-small" data-i18n="review.how">Une seule séance pour tout ce qui arrive à échéance aujourd'hui, dans « Mots du Tanakh » comme dans « Mots de la Guémara » : les éléments les plus fragiles d'abord. Rien de nouveau n'y est appris. Chaque réponse met à jour la progression du jeu concerné.</p>
+            <p class="tool-small" data-i18n="review.how">Une seule séance pour tout ce qui arrive à échéance aujourd'hui, dans « Mots du Tanakh » comme dans « Mots de la Guémara » : les éléments les plus fragiles d'abord. Rien de nouveau n'y est appris. Chaque réponse met à jour la progression du jeu concerné.</p>
         </div>
         <div id="review-play" class="hidden">
             <p class="cause-question" id="review-question"></p>
@@ -1599,7 +1599,7 @@
             <button type="button" class="btn" id="dailygame-start" onclick="dailygameStart()" data-i18n="arcade.play">Jouer</button>
             <p class="tool-small" data-i18n="dailygame.how">Cinq questions de halakha, les mêmes pour tout le monde un jour donné. 100 points par bonne réponse.</p>
             <p class="tool-small how-item"><strong class="how-head" data-i18n="dailygame.how_questions_head">Les questions.</strong> <span data-i18n="dailygame.how_questions">Cinq questions piochées au hasard dans tout le Chemin (la journée, Chabbat, l'année, la maison…), chacune d'un monde différent, avec au plus une question sur le Tanakh ou l'histoire. Après chaque réponse, l'explication et la source.</span></p>
-            <p class="tool-small how-item"><strong class="how-head" data-i18n="dailygame.how_where_head">Pour s'entraîner.</strong> <span data-i18n="dailygame.how_where">Les réponses se trouvent dans le Chemin : chaque niveau explique ce qu'il enseigne, et « Mon aide-mémoire » rassemble les fiches.</span></p>
+            <p class="tool-small how-item"><strong class="how-head" data-i18n="dailygame.how_where_head">Pour s'entraîner.</strong> <span data-i18n="dailygame.how_where">Les réponses se trouvent dans le Chemin : chaque niveau explique ce qu'il enseigne, et « Mon aide-mémoire » rassemble les fiches.</span></p>
             <p class="tool-small how-item"><strong class="how-head" data-i18n="dailygame.how_rest_head">Chabbat et fêtes.</strong> <span data-i18n="dailygame.how_rest">Il n'y a pas de défi le Chabbat ni les jours de fête.</span></p>
         </div>
         <div id="dailygame-play" class="hidden">
@@ -1632,7 +1632,7 @@
             </div>
             <div id="path-season" class="path-season hidden" role="note"></div>
             <div id="path-map" class="path-map"></div>
-            <p class="tool-small path-disclaimer" data-i18n="path.disclaimer">Outil d'étude, pas une décision de halakha : pour une question pratique, demandez à votre Rav. Les réponses suivent l'usage séfarade.</p>
+            <p class="tool-small path-disclaimer" data-i18n="path.disclaimer">Outil d'étude, pas une décision de halakha : pour une question pratique, demandez à votre Rav. Les réponses suivent l'usage séfarade.</p>
         </div>
         <div id="path-play" class="hidden path-play">
             <p class="tool-small path-play-level" id="path-play-level"></p>
@@ -1642,7 +1642,7 @@
             <p class="path-he" id="path-he" lang="he" dir="rtl"></p>
             <div class="cause-cards" id="path-options"></div>
             <div class="path-order hidden" id="path-order">
-                <p class="tool-small ordergame-help" data-i18n="path.order_help">Touchez les étapes dans l'ordre ; touchez une étape posée pour la retirer.</p>
+                <p class="tool-small ordergame-help" data-i18n="path.order_help">Touchez les étapes dans l'ordre ; touchez une étape posée pour la retirer.</p>
                 <ol class="ordergame-slots" id="path-order-slots"></ol>
                 <div class="ordergame-pool" id="path-order-pool" role="group" data-i18n-attr="aria-label:path.pool_aria"></div>
                 <div class="lexgame-actions ordergame-actions" id="path-order-actions">
@@ -1840,8 +1840,8 @@
             <div class="tool-tabs" id="gemgame-sections" role="group" aria-label="Ce qu'on révise" data-i18n-attr="aria-label:gemgame.section_aria"></div>
             <p class="tool-small" id="gemgame-today"></p>
             <button type="button" class="btn" onclick="gemgameStart()" data-i18n="arcade.play">Jouer</button>
-            <p class="tool-small how-item"><strong class="how-head" data-i18n="gemgame.how_head">Révision espacée.</strong> <span data-i18n="gemgame.how">Une carte (un mot, une abréviation ou un sage) ratée revient le lendemain ; une carte réussie revient 3, 7, 14, puis 30 jours plus tard. Elle est « maîtrisée » après trois révisions réussies, espacées.</span></p>
-            <p class="tool-small how-item"><strong class="how-head" data-i18n="gemgame.how_types_head">Questions progressives.</strong> <span data-i18n="gemgame.how_types">Les questions se corsent à mesure qu'une carte est sue : on passe de « que veut dire ce mot ? » à « comment dit-on… ? », et, pour un sage, de « qui est-ce ? » à son époque.</span></p>
+            <p class="tool-small how-item"><strong class="how-head" data-i18n="gemgame.how_head">Révision espacée.</strong> <span data-i18n="gemgame.how">Une carte (un mot, une abréviation ou un sage) ratée revient le lendemain ; une carte réussie revient 3, 7, 14, puis 30 jours plus tard. Elle est « maîtrisée » après trois révisions réussies, espacées.</span></p>
+            <p class="tool-small how-item"><strong class="how-head" data-i18n="gemgame.how_types_head">Questions progressives.</strong> <span data-i18n="gemgame.how_types">Les questions se corsent à mesure qu'une carte est sue : on passe de « que veut dire ce mot ? » à « comment dit-on… ? », et, pour un sage, de « qui est-ce ? » à son époque.</span></p>
         </div>
         <div id="gemgame-play" class="hidden">
             <p class="cause-question" id="gemgame-question"></p>

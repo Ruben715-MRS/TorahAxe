@@ -231,7 +231,7 @@ function render613(body, set) {
     theme.onchange = () => {
         const target = theme.value && document.getElementById(theme.value);
         if (target) {
-            const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion : reduce)').matches;
             target.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
         }
         theme.value = ''; // pour pouvoir choisir deux fois de suite le même thème
@@ -406,7 +406,7 @@ function sefariaLink(source) {
     link.href = source.url;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.textContent = source.text.replace(/^Talmud de Jérusalem, /, 'Jérusalem : ');
+    link.textContent = source.text.replace(/^Talmud de Jérusalem, /, 'Jérusalem : ');
     link.setAttribute('aria-label', source.text + ' — ' + cmdText('cmd_sefaria_open'));
     link.title = cmdText('cmd_sefaria_open');
     return link;
@@ -530,7 +530,7 @@ function sectionThemeMenu(set) {
     select.onchange = () => {
         const target = select.value && document.getElementById(select.value);
         if (target) {
-            const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion : reduce)').matches;
             target.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
         }
         select.value = ''; // pour pouvoir choisir deux fois de suite le même thème
@@ -910,7 +910,7 @@ function niddaCalculator() {
         printBtn.className = 'tool-history-chip nidda-cal-printbtn';
         printBtn.textContent = t('nidda.cal_print');
         // Sur téléphone, Safari n'imprime pas depuis ce bouton (rien ne sort) : il est retiré. Le calendrier reste à l'écran.
-        if (window.matchMedia && matchMedia('(pointer: coarse) and (max-width: 700px)').matches) printBtn.style.display = 'none';
+        if (window.matchMedia && matchMedia('(pointer : coarse) and (max-width : 700px)').matches) printBtn.style.display = 'none';
         printBtn.onclick = () => {
             // Le calendrier passe sous <body> le temps de l'impression : dans l'écran qui défile, il sortait de la page imprimée.
             document.body.appendChild(wrap);

@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Sur quelle montagne Moïse doit-il monter pour voir le pays, puisqu'il ne passera pas le Jourdain ?",
+    "q": "Sur quelle montagne Moïse doit-il monter pour voir le pays, puisqu'il ne passera pas le Jourdain ?",
     "a": "Le sommet du Pisga",
     "w": [
      "Le sommet du Horeb, où il a reçu la Torah",
@@ -18,7 +18,7 @@
     "x": "Il porte sa vue au couchant, au nord, au midi et à l'orient."
    },
    {
-    "q": "Sur quoi Dieu écrit-il les dix paroles de son alliance ?",
+    "q": "Sur quoi Dieu écrit-il les dix paroles de son alliance ?",
     "a": "Sur deux tables de pierre",
     "w": [
      "Sur deux rouleaux de parchemin, en lettres noires",
@@ -32,7 +32,7 @@
     "x": "Il enjoint au peuple d'observer son alliance."
    },
    {
-    "q": "Quelle est la première déclaration de l'Éternel dans les dix paroles ?",
+    "q": "Quelle est la première déclaration de l'Éternel dans les dix paroles ?",
     "a": "« Je suis l'Éternel, ton Dieu, qui t'ai fait sortir du pays d'Égypte »",
     "w": [
      "« Tu n'auras pas d'autres dieux devant moi »",
@@ -43,11 +43,11 @@
     "proof": [
      "Je suis l'Éternel, ton Dieu, qui t'ai fait sortir"
     ],
-    "x": "C'est la première parole : d'une maison d'esclavage."
+    "x": "C'est la première parole : d'une maison d'esclavage."
    },
    {
-    "q": "Quelle est la déclaration que prononce Israël dans « Écoute, Israël » ?",
-    "a": "« L'Éternel est notre Dieu, l'Éternel est un ! »",
+    "q": "Quelle est la déclaration que prononce Israël dans « Écoute, Israël » ?",
+    "a": "« L'Éternel est notre Dieu, l'Éternel est un ! »",
     "w": [
      "« L'Éternel est mon berger, je ne manquerai de rien, jamais »",
      "« L'Éternel est roi pour toujours et à jamais, sur toute la terre »",
@@ -60,7 +60,7 @@
     "x": "C'est l'affirmation fondamentale de l'unité divine."
    },
    {
-    "q": "Où doit-on attacher les paroles de Dieu, comme symbole ?",
+    "q": "Où doit-on attacher les paroles de Dieu, comme symbole ?",
     "a": "Sur le bras, et en fronteau entre les yeux",
     "w": [
      "Sur la poitrine, et en collier autour du cou",
@@ -75,7 +75,7 @@
     "x": "On les inscrit aussi sur les poteaux de la maison et sur les portes."
    },
    {
-    "q": "Que seront l'observation et la pratique des lois, aux yeux des peuples ?",
+    "q": "Que seront l'observation et la pratique des lois, aux yeux des peuples ?",
     "a": "La sagesse et l'intelligence d'Israël",
     "w": [
      "La force et la richesse d'Israël",
@@ -86,10 +86,10 @@
     "proof": [
      "votre sagesse et votre intelligence"
     ],
-    "x": "Les peuples diront : « Cette grande nation est sage. »"
+    "x": "Les peuples diront : « Cette grande nation est sage. »"
    },
    {
-    "q": "Comment la Torah décrit-elle l'Éternel, dans le verset sur la jalousie ?",
+    "q": "Comment la Torah décrit-elle l'Éternel, dans le verset sur la jalousie ?",
     "a": "Un feu dévorant, une divinité jalouse",
     "w": [
      "Un roc solide, une divinité fidèle",
@@ -103,7 +103,7 @@
     "x": "Moïse met Israël en garde contre l'idolâtrie."
    },
    {
-    "q": "Que doit faire Israël, pour retrouver l'Éternel dans l'exil ?",
+    "q": "Que doit faire Israël, pour retrouver l'Éternel dans l'exil ?",
     "a": "Le chercher de tout son cœur et de toute son âme",
     "w": [
      "Le prier de tout son souffle et de toute sa voix",
@@ -117,7 +117,7 @@
     "x": "Alors il aura recours à l'Éternel et le retrouvera."
    },
    {
-    "q": "Que dit la cinquième parole du Décalogue, à propos du père et de la mère ?",
+    "q": "Que dit la cinquième parole du Décalogue, à propos du père et de la mère ?",
     "a": "« Honore ton père et ta mère »",
     "w": [
      "« Aime ton père et ta mère »",
@@ -131,7 +131,7 @@
     "x": "Afin de prolonger ses jours et de vivre heureux."
    },
    {
-    "q": "Que dit la sixième parole du Décalogue ?",
+    "q": "Que dit la sixième parole du Décalogue ?",
     "a": "« Ne commets point d'homicide »",
     "w": [
      "« Ne commets point de larcin »",
@@ -147,7 +147,7 @@
   ],
   "2": [
    {
-    "q": "Que Moïse interdit-il de faire aux commandements de l'Éternel ?",
+    "q": "Que Moïse interdit-il de faire aux commandements de l'Éternel ?",
     "a": "D'y ajouter ou d'en retrancher quoi que ce soit",
     "w": [
      "De les modifier selon les circonstances de chaque génération",
@@ -161,7 +161,7 @@
     "x": "« De manière à observer les commandements de l'Éternel, tels que je vous les prescris. »"
    },
    {
-    "q": "À quelle tribu appartient Golân, ville de refuge située dans le Basan ?",
+    "q": "À quelle tribu appartient Golân, ville de refuge située dans le Basan ?",
     "a": "Manassé",
     "w": [
      "Ruben, à l'est du Jourdain",
@@ -173,10 +173,10 @@
      "Golân, dans le Basan",
      "Manassé"
     ],
-    "x": "Bécer est chez Ruben ; Ramoth, en Galaad, chez Gad."
+    "x": "Bécer est chez Ruben ; Ramoth, en Galaad, chez Gad."
    },
    {
-    "q": "Que prescrit la Torah au sujet d'une alliance matrimoniale avec les nations du pays ?",
+    "q": "Que prescrit la Torah au sujet d'une alliance matrimoniale avec les nations du pays ?",
     "a": "Ne pas donner sa fille à leur fils, ni prendre leur fille pour son fils",
     "w": [
      "Autoriser les mariages à condition de les convertir",
@@ -190,7 +190,7 @@
     "x": "« Ne t'allie avec aucun d'eux. »"
    },
    {
-    "q": "Quand doit-on s'entretenir des paroles de Dieu, selon le verset ?",
+    "q": "Quand doit-on s'entretenir des paroles de Dieu, selon le verset ?",
     "a": "À la maison, en voyage, en se couchant et en se levant",
     "w": [
      "À l'aube et au crépuscule seulement",
@@ -204,8 +204,8 @@
     "x": "On les inculque aussi aux enfants."
    },
    {
-    "q": "Pourquoi, selon la Torah, Dieu a-t-il préféré Israël aux autres peuples ?",
-    "a": "Pas parce qu'il est plus nombreux : il est le moindre de tous",
+    "q": "Pourquoi, selon la Torah, Dieu a-t-il préféré Israël aux autres peuples ?",
+    "a": "Pas parce qu'il est plus nombreux : il est le moindre de tous",
     "w": [
      "Parce qu'il est le plus fort de tous les peuples",
      "Parce qu'il est le plus ancien des peuples",
@@ -218,12 +218,12 @@
     "x": "Il est un peuple consacré à l'Éternel, un peuple spécial entre tous."
    },
    {
-    "q": "Quel peuple a, selon Moïse, des divinités accessibles comme l'Éternel pour Israël ?",
-    "a": "Aucun : où est le peuple assez grand pour cela ?",
+    "q": "Quel peuple a, selon Moïse, des divinités accessibles comme l'Éternel pour Israël ?",
+    "a": "Aucun : où est le peuple assez grand pour cela ?",
     "w": [
-     "Plusieurs : les peuples voisins ont aussi des divinités proches",
-     "Un seul : le peuple d'Égypte a une divinité proche",
-     "Tous : les peuples du monde ont des divinités proches"
+     "Plusieurs : les peuples voisins ont aussi des divinités proches",
+     "Un seul : le peuple d'Égypte a une divinité proche",
+     "Tous : les peuples du monde ont des divinités proches"
     ],
     "ref": "4:7",
     "proof": [
@@ -232,7 +232,7 @@
     "x": "L'Éternel est proche toutes les fois qu'on l'invoque."
    },
    {
-    "q": "Qu'a appris Israël, selon Moïse, de ce qu'il a vu ?",
+    "q": "Qu'a appris Israël, selon Moïse, de ce qu'il a vu ?",
     "a": "Que l'Éternel seul est Dieu, et qu'il n'en est point d'autre",
     "w": [
      "Que l'Éternel est un des dieux, et qu'il en est d'autres",
@@ -246,7 +246,7 @@
     "x": "Israël a été initié à cette connaissance."
    },
    {
-    "q": "Que dit la quatrième parole du Décalogue du Sabbat ?",
+    "q": "Que dit la quatrième parole du Décalogue du Sabbat ?",
     "a": "« Observe le jour du Sabbat pour le sanctifier »",
     "w": [
      "« Souviens-toi du jour du Sabbat pour le garder »",
@@ -260,7 +260,7 @@
     "x": "Comme te l'a prescrit l'Éternel, ton Dieu."
    },
    {
-    "q": "De quoi Moïse invite-t-il Israël à se garder, dans le désert, à propos de l'Éternel ?",
+    "q": "De quoi Moïse invite-t-il Israël à se garder, dans le désert, à propos de l'Éternel ?",
     "a": "D'oublier l'Éternel, qui l'a tiré d'Égypte",
     "w": [
      "De nommer l'Éternel, qui l'a conduit en Égypte",
@@ -274,7 +274,7 @@
     "x": "Il l'a tiré d'une maison de servitude."
    },
    {
-    "q": "Que dit Moïse de l'Éternel, Dieu véridique, quant à sa fidélité ?",
+    "q": "Que dit Moïse de l'Éternel, Dieu véridique, quant à sa fidélité ?",
     "a": "Qu'il est fidèle au pacte de bienveillance, jusqu'à la millième génération",
     "w": [
      "Qu'il est fidèle au pacte d'alliance, jusqu'à la septième génération",
@@ -290,7 +290,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, quels exemples illustrent « n'ajoutez rien » ?",
+    "q": "Selon Rachi, quels exemples illustrent « n'ajoutez rien » ?",
     "a": "Cinq sections dans les tefillin, cinq espèces du loulav, cinq fils des tsitsit",
     "w": [
      "Quatre sections dans les tefillin, quatre espèces au loulav, quatre fils",
@@ -301,10 +301,10 @@
     "proof": [
      "חמש פרשיות בתפלין"
     ],
-    "x": "Rachi sur Deutéronome 4:2 : par exemple ajouter une cinquième section aux tefillin, une cinquième espèce au loulav, un cinquième fil aux tsitsit."
+    "x": "Rachi sur Deutéronome 4:2 : par exemple ajouter une cinquième section aux tefillin, une cinquième espèce au loulav, un cinquième fil aux tsitsit."
    },
    {
-    "q": "Selon Rachi, que signifie « l'Éternel est un » à propos d'« notre Dieu » ?",
+    "q": "Selon Rachi, que signifie « l'Éternel est un » à propos d'« notre Dieu » ?",
     "a": "Que l'Éternel, notre Dieu maintenant et pas celui des nations, sera un jour reconnu comme unique",
     "w": [
      "Que l'Éternel n'a pas de commencement et pas de fin",
@@ -315,10 +315,10 @@
     "proof": [
      "עתיד להיות ה' אחד"
     ],
-    "x": "Rachi sur Deutéronome 6:4 : celui qui est notre Dieu maintenant, et non celui des nations, sera un jour « Éternel unique »."
+    "x": "Rachi sur Deutéronome 6:4 : celui qui est notre Dieu maintenant, et non celui des nations, sera un jour « Éternel unique »."
    },
    {
-    "q": "Selon Rachi, que signifie « de tout ton cœur » (bechol levavekha) ?",
+    "q": "Selon Rachi, que signifie « de tout ton cœur » (bechol levavekha) ?",
     "a": "Avec tes deux penchants, le bon et le mauvais",
     "w": [
      "Avec toute ta fortune, sans en réserver",
@@ -329,10 +329,10 @@
     "proof": [
      "בשני יצריך"
     ],
-    "x": "Rachi sur Deutéronome 6:5 : « avec tes deux penchants »."
+    "x": "Rachi sur Deutéronome 6:5 : « avec tes deux penchants »."
    },
    {
-    "q": "Selon Rachi, que signifie « tu les inculqueras » (veshinantam) ?",
+    "q": "Selon Rachi, que signifie « tu les inculqueras » (veshinantam) ?",
     "a": "Que les paroles soient bien aiguisées dans ta bouche, pour répondre sans hésiter",
     "w": [
      "Que les paroles soient écrites sur un livre et lues chaque jour",
@@ -343,10 +343,10 @@
     "proof": [
      "מחדדים"
     ],
-    "x": "Rachi sur Deutéronome 6:7 : un langage d'aiguisement : si quelqu'un t'interroge, tu n'auras pas à hésiter."
+    "x": "Rachi sur Deutéronome 6:7 : un langage d'aiguisement : si quelqu'un t'interroge, tu n'auras pas à hésiter."
    },
    {
-    "q": "Selon Rachi, que signifie « vous êtes le moindre » (hame'at) ?",
+    "q": "Selon Rachi, que signifie « vous êtes le moindre » (hame'at) ?",
     "a": "Que vous vous diminuez vous-mêmes, comme Abraham, Moïse et Aaron",
     "w": [
      "Que vous êtes le plus petit des peuples du monde",
@@ -357,24 +357,24 @@
     "proof": [
      "הממעטין עצמכם"
     ],
-    "x": "Rachi sur Deutéronome 7:7 : vous vous diminuez vous-mêmes : Abraham (« poussière et cendre »), Moïse et Aaron (« que sommes-nous ? »)."
+    "x": "Rachi sur Deutéronome 7:7 : vous vous diminuez vous-mêmes : Abraham (« poussière et cendre »), Moïse et Aaron (« que sommes-nous ? »)."
    },
    {
-    "q": "Selon Rachi, que signifie « je demandai grâce » (vaetchanan) ?",
-    "a": "Un don gratuit : les justes ne demandent à Dieu qu'un cadeau",
+    "q": "Selon Rachi, que signifie « je demandai grâce » (vaetchanan) ?",
+    "a": "Un don gratuit : les justes ne demandent à Dieu qu'un cadeau",
     "w": [
-     "Un paiement dû : les justes demandent à Dieu un salaire",
-     "Un droit acquis : les justes demandent à Dieu une part",
-     "Un prêt demandé : les justes demandent à Dieu un délai"
+     "Un paiement dû : les justes demandent à Dieu un salaire",
+     "Un droit acquis : les justes demandent à Dieu une part",
+     "Un prêt demandé : les justes demandent à Dieu un délai"
     ],
     "ref": "3:23",
     "proof": [
      "מתנת חנם"
     ],
-    "x": "Rachi sur Deutéronome 3:23 : « hanoun » désigne toujours un don gratuit."
+    "x": "Rachi sur Deutéronome 3:23 : « hanoun » désigne toujours un don gratuit."
    },
    {
-    "q": "Selon Rachi, que signifie « et vous observerez » (ushmartem) dans « observez-les et pratiquez-les » ?",
+    "q": "Selon Rachi, que signifie « et vous observerez » (ushmartem) dans « observez-les et pratiquez-les » ?",
     "a": "Cela désigne la Michna, l'étude",
     "w": [
      "Cela désigne le jeûne, la prière",
@@ -385,10 +385,10 @@
     "proof": [
      "זו משנה"
     ],
-    "x": "Rachi sur Deutéronome 4:6 : « ushmartem » : c'est la Michna."
+    "x": "Rachi sur Deutéronome 4:6 : « ushmartem » : c'est la Michna."
    },
    {
-    "q": "Selon Rachi, que veut dire « dieu jaloux » (el kana) ?",
+    "q": "Selon Rachi, que veut dire « dieu jaloux » (el kana) ?",
     "a": "Qu'il est zélé pour punir, en s'irritant contre les idolâtres",
     "w": [
      "Qu'il est jaloux pour aimer, en se réjouissant avec les justes",
@@ -399,10 +399,10 @@
     "proof": [
      "מקנא לנקם"
     ],
-    "x": "Rachi sur Deutéronome 4:24 : jaloux pour se venger : il s'irrite pour faire payer à ceux qui servent les idoles."
+    "x": "Rachi sur Deutéronome 4:24 : jaloux pour se venger : il s'irrite pour faire payer à ceux qui servent les idoles."
    },
    {
-    "q": "Selon Rachi, pourquoi « observe » (shamor) alors que le premier Décalogue disait « souviens-toi » ?",
+    "q": "Selon Rachi, pourquoi « observe » (shamor) alors que le premier Décalogue disait « souviens-toi » ?",
     "a": "Parce que les deux mots furent dits ensemble, en une seule parole et entendus en une seule fois",
     "w": [
      "Parce que les deux mots furent dits séparément, en deux paroles et entendus en deux fois",
@@ -413,10 +413,10 @@
     "proof": [
      "שניהם בדבור אחד"
     ],
-    "x": "Rachi sur Deutéronome 5:12 : « zakhor » et « shamor » ont été dits en une seule parole, en un seul mot, et entendus en une seule fois."
+    "x": "Rachi sur Deutéronome 5:12 : « zakhor » et « shamor » ont été dits en une seule parole, en un seul mot, et entendus en une seule fois."
    },
    {
-    "q": "Selon Rachi, que signifie « aux poteaux de ta maison » (mezouzot), écrit sans vav ?",
+    "q": "Selon Rachi, que signifie « aux poteaux de ta maison » (mezouzot), écrit sans vav ?",
     "a": "Qu'un seul poteau suffit",
     "w": [
      "Que deux poteaux sont nécessaires",
@@ -427,7 +427,7 @@
     "proof": [
      "שאין צריך אלא אחת"
     ],
-    "x": "Rachi sur Deutéronome 6:9 : « mezouzat » est écrit défectif : une seule mezouza suffit."
+    "x": "Rachi sur Deutéronome 6:9 : « mezouzat » est écrit défectif : une seule mezouza suffit."
    }
   ]
  }

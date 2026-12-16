@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Combien d'années un esclave hébreu reste-t-il esclave, avant d'être remis en liberté ?",
+    "q": "Combien d'années un esclave hébreu reste-t-il esclave, avant d'être remis en liberté ?",
     "a": "Six années",
     "w": [
      "Sept années",
@@ -18,7 +18,7 @@
     "x": "À la septième année, il sera remis en liberté sans rançon."
    },
    {
-    "q": "Que fait le maître pour garder à son service l'esclave qui refuse la liberté ?",
+    "q": "Que fait le maître pour garder à son service l'esclave qui refuse la liberté ?",
     "a": "Il lui perce l'oreille avec un poinçon",
     "w": [
      "Il lui coupe une mèche de cheveux devant le tribunal",
@@ -30,10 +30,10 @@
      "percera l'oreille",
      "poinçon"
     ],
-    "x": "Son maître l'amène devant le tribunal, le place près d'une porte ou d'un poteau, et lui perce l'oreille ; il le servira à perpétuité."
+    "x": "Son maître l'amène devant le tribunal, le place près d'une porte ou d'un poteau, et lui perce l'oreille ; il le servira à perpétuité."
    },
    {
-    "q": "Combien de fois par an tous les mâles paraissent-ils devant l'Éternel ?",
+    "q": "Combien de fois par an tous les mâles paraissent-ils devant l'Éternel ?",
     "a": "Trois fois par an",
     "w": [
      "Une fois par an, à l'automne",
@@ -47,7 +47,7 @@
     "x": "Trois fois par an, tous tes mâles paraîtront par-devant le Souverain, l'Éternel."
    },
    {
-    "q": "Combien de temps Moïse reste-t-il sur la montagne, au milieu du nuage ?",
+    "q": "Combien de temps Moïse reste-t-il sur la montagne, au milieu du nuage ?",
     "a": "Quarante jours et quarante nuits",
     "w": [
      "Sept jours et sept nuits, sans manger",
@@ -61,7 +61,7 @@
     "x": "Moïse pénétra au milieu du nuage et s'éleva sur la montagne."
    },
    {
-    "q": "Pourquoi la Torah interdit-elle de molester l'étranger ?",
+    "q": "Pourquoi la Torah interdit-elle de molester l'étranger ?",
     "a": "Parce que les Israélites ont eux-mêmes été étrangers en Égypte",
     "w": [
      "Parce que l'étranger est protégé par un impôt versé au sanctuaire",
@@ -72,10 +72,10 @@
     "proof": [
      "étrangers en Égypte"
     ],
-    "x": "« Tu ne contristeras point l'étranger ni ne le molesteras ; car vous-mêmes avez été étrangers en Égypte. »"
+    "x": "« Tu ne contristeras point l'étranger ni ne le molesteras ; car vous-mêmes avez été étrangers en Égypte. »"
    },
    {
-    "q": "Quelle est la peine de celui qui enlève un homme et le vend, pris sur le fait ?",
+    "q": "Quelle est la peine de celui qui enlève un homme et le vend, pris sur le fait ?",
     "a": "Il est mis à mort",
     "w": [
      "Il est banni du camp",
@@ -89,7 +89,7 @@
     "x": "C'est la loi de l'enlèvement d'un homme."
    },
    {
-    "q": "Qui la Torah interdit-elle d'humilier, dans les lois sociales ?",
+    "q": "Qui la Torah interdit-elle d'humilier, dans les lois sociales ?",
     "a": "La veuve et l'orphelin",
     "w": [
      "Le riche et le puissant",
@@ -103,7 +103,7 @@
     "x": "« N'humiliez jamais la veuve ni l'orphelin. »"
    },
    {
-    "q": "Que fait-on d'un bœuf qui heurte un homme ou une femme à mort ?",
+    "q": "Que fait-on d'un bœuf qui heurte un homme ou une femme à mort ?",
     "a": "On le lapide, sans manger sa chair",
     "w": [
      "On le vend, sans garder le prix",
@@ -117,7 +117,7 @@
     "x": "Son propriétaire est quitte."
    },
    {
-    "q": "Pendant combien de jours mange-t-on des pains azymes, à la fête des Azymes ?",
+    "q": "Pendant combien de jours mange-t-on des pains azymes, à la fête des Azymes ?",
     "a": "Sept jours",
     "w": [
      "Trois jours",
@@ -131,7 +131,7 @@
     "x": "« Ainsi que je te l'ai ordonné. »"
    },
    {
-    "q": "Qui la Torah interdit-elle d'outrager ou de maudire, dans le peuple ?",
+    "q": "Qui la Torah interdit-elle d'outrager ou de maudire, dans le peuple ?",
     "a": "L'autorité suprême et le chef du peuple",
     "w": [
      "Le voisin et l'ami du peuple",
@@ -148,7 +148,7 @@
   ],
   "2": [
    {
-    "q": "Quel animal la Torah interdit-elle de faire cuire dans le lait de sa mère ?",
+    "q": "Quel animal la Torah interdit-elle de faire cuire dans le lait de sa mère ?",
     "a": "Un chevreau",
     "w": [
      "Une colombe",
@@ -163,7 +163,7 @@
     "x": "« Tu ne feras point cuire un chevreau dans le lait de sa mère. »"
    },
    {
-    "q": "Quelle règle de réparation la Torah énonce-t-elle pour une blessure grave ?",
+    "q": "Quelle règle de réparation la Torah énonce-t-elle pour une blessure grave ?",
     "a": "Œil pour œil, dent pour dent, main pour main, pied pour pied",
     "w": [
      "Une amende de cent sicles d'argent par blessure",
@@ -175,10 +175,10 @@
      "œil pour œil",
      "dent pour dent"
     ],
-    "x": "Suivent : brûlure pour brûlure, meurtrissure pour meurtrissure."
+    "x": "Suivent : brûlure pour brûlure, meurtrissure pour meurtrissure."
    },
    {
-    "q": "Que fait Moïse de la moitié du sang des sacrifices, avant de lire le livre de l'alliance ?",
+    "q": "Que fait Moïse de la moitié du sang des sacrifices, avant de lire le livre de l'alliance ?",
     "a": "Il la met dans des bassins, et répand l'autre moitié sur l'autel",
     "w": [
      "Il en asperge le peuple, puis verse le reste au pied de la montagne",
@@ -193,7 +193,7 @@
     "x": "Alors Moïse prit la moitié du sang, la mit dans des bassins et répandit l'autre moitié sur l'autel."
    },
    {
-    "q": "Combien d'années ensemence-t-on la terre avant l'année de jachère ?",
+    "q": "Combien d'années ensemence-t-on la terre avant l'année de jachère ?",
     "a": "Six années",
     "w": [
      "Cinq années",
@@ -204,10 +204,10 @@
     "proof": [
      "six années"
     ],
-    "x": "Six années tu ensemenceras ta terre et en recueilleras le produit ; la septième, tu la laisseras reposer."
+    "x": "Six années tu ensemenceras ta terre et en recueilleras le produit ; la septième, tu la laisseras reposer."
    },
    {
-    "q": "À quoi ressemble la substance sous les pieds de la Divinité d'Israël, vue par les anciens ?",
+    "q": "À quoi ressemble la substance sous les pieds de la Divinité d'Israël, vue par les anciens ?",
     "a": "Au brillant du saphir, limpide comme la substance du ciel",
     "w": [
      "À de l'or fondu, pur et ruisselant",
@@ -221,7 +221,7 @@
     "x": "Ils contemplèrent la Divinité d'Israël."
    },
    {
-    "q": "Combien de pièces de gros bétail celui qui vole et égorge un bœuf doit-il payer ?",
+    "q": "Combien de pièces de gros bétail celui qui vole et égorge un bœuf doit-il payer ?",
     "a": "Cinq pièces",
     "w": [
      "Quatre pièces",
@@ -235,7 +235,7 @@
     "x": "Il donne quatre pièces de menu bétail pour une brebis."
    },
    {
-    "q": "Que doit payer le voleur, si l'objet volé est retrouvé intact entre ses mains ?",
+    "q": "Que doit payer le voleur, si l'objet volé est retrouvé intact entre ses mains ?",
     "a": "Le double",
     "w": [
      "Le triple",
@@ -249,7 +249,7 @@
     "x": "Il s'agit d'un bœuf, d'un âne ou d'une brebis."
    },
    {
-    "q": "Que paie l'auteur d'une blessure, quand le blessé se relève et sort appuyé sur son bâton ?",
+    "q": "Que paie l'auteur d'une blessure, quand le blessé se relève et sort appuyé sur son bâton ?",
     "a": "Le chômage et les frais de guérison",
     "w": [
      "Le double de la blessure et une amende",
@@ -263,7 +263,7 @@
     "x": "Il est absous de la peine."
    },
    {
-    "q": "Que doit-on faire avec le pauvre à qui on prête de l'argent ?",
+    "q": "Que doit-on faire avec le pauvre à qui on prête de l'argent ?",
     "a": "Ne pas se comporter comme un créancier, ni exiger d'intérêts",
     "w": [
      "Lui demander un gage et des intérêts légers",
@@ -277,7 +277,7 @@
     "x": "Il s'agit du pauvre « qui est avec toi »."
    },
    {
-    "q": "Qui se repose le septième jour, selon la loi du chômage ?",
+    "q": "Qui se repose le septième jour, selon la loi du chômage ?",
     "a": "Ton bœuf et ton âne, le fils de ton esclave et l'étranger",
     "w": [
      "Ton fils et ta fille, le fils de ton voisin et l'étranger",
@@ -293,7 +293,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, pourquoi les lois civiles suivent-elles directement les lois de l'autel ?",
+    "q": "Selon Rachi, pourquoi les lois civiles suivent-elles directement les lois de l'autel ?",
     "a": "Pour enseigner qu'il faut placer le Sanhédrin près du Temple",
     "w": [
      "Pour montrer que les sacrifices passent avant la justice",
@@ -305,10 +305,10 @@
      "סנהדרין",
      "המקדש"
     ],
-    "x": "Rachi sur Exode 21:1 : pourquoi la section des lois est-elle juxtaposée à celle de l'autel ? Pour te dire de placer le Sanhédrin près du Sanctuaire."
+    "x": "Rachi sur Exode 21:1 : pourquoi la section des lois est-elle juxtaposée à celle de l'autel ? Pour te dire de placer le Sanhédrin près du Sanctuaire."
    },
    {
-    "q": "Selon Rachi, que signifie « les lois que tu leur exposeras », littéralement « que tu placeras devant eux » ?",
+    "q": "Selon Rachi, que signifie « les lois que tu leur exposeras », littéralement « que tu placeras devant eux » ?",
     "a": "Les leur présenter comme une table dressée et prête, en leur expliquant les raisons",
     "w": [
      "Les leur faire répéter deux ou trois fois par cœur sans explication",
@@ -320,10 +320,10 @@
      "כשלחן הערוך",
      "טעמי"
     ],
-    "x": "Rachi sur Exode 21:1 : comme une table dressée et prête à manger : il ne suffit pas de leur faire répéter la loi, il faut leur expliquer le pourquoi."
+    "x": "Rachi sur Exode 21:1 : comme une table dressée et prête à manger : il ne suffit pas de leur faire répéter la loi, il faut leur expliquer le pourquoi."
    },
    {
-    "q": "Selon Rachi, quelle oreille le maître perce-t-il à l'esclave qui refuse la liberté ?",
+    "q": "Selon Rachi, quelle oreille le maître perce-t-il à l'esclave qui refuse la liberté ?",
     "a": "L'oreille droite",
     "w": [
      "L'oreille gauche",
@@ -334,10 +334,10 @@
     "proof": [
      "הימנית"
     ],
-    "x": "Rachi sur Exode 21:6 : l'oreille droite, par analogie avec la purification du lépreux."
+    "x": "Rachi sur Exode 21:6 : l'oreille droite, par analogie avec la purification du lépreux."
    },
    {
-    "q": "Selon Rachi, que signifie « vous avez été étrangers en Égypte » après l'interdiction de molester l'étranger ?",
+    "q": "Selon Rachi, que signifie « vous avez été étrangers en Égypte » après l'interdiction de molester l'étranger ?",
     "a": "Qu'il ne faut pas reprocher à autrui le défaut que l'on a soi-même",
     "w": [
      "Qu'il faut offrir un repas à l'étranger chaque semaine",
@@ -349,10 +349,10 @@
      "מום שבך",
      "אל תאמר לחברך"
     ],
-    "x": "Rachi sur Exode 22:20 : « le défaut que tu as, ne le reproche pas à ton prochain » : toi aussi tu as été étranger."
+    "x": "Rachi sur Exode 22:20 : « le défaut que tu as, ne le reproche pas à ton prochain » : toi aussi tu as été étranger."
    },
    {
-    "q": "Selon Rachi, que contient le « livre de l'alliance » que Moïse lit au peuple ?",
+    "q": "Selon Rachi, que contient le « livre de l'alliance » que Moïse lit au peuple ?",
     "a": "Tout ce qui va de la Genèse jusqu'au don de la Torah, et les commandements reçus à Mara",
     "w": [
      "Seulement les dix paroles prononcées au Sinaï",
@@ -364,10 +364,10 @@
      "מבראשית",
      "במרה"
     ],
-    "x": "Rachi sur Exode 24:7 : le livre de l'alliance : de la Genèse au don de la Torah, avec les commandements donnés à Mara."
+    "x": "Rachi sur Exode 24:7 : le livre de l'alliance : de la Genèse au don de la Torah, avec les commandements donnés à Mara."
    },
    {
-    "q": "Selon Rachi, que signifie « Dieu lui a fait rencontrer » (ana leyado) dans la loi du meurtre involontaire ?",
+    "q": "Selon Rachi, que signifie « Dieu lui a fait rencontrer » (ana leyado) dans la loi du meurtre involontaire ?",
     "a": "Que Dieu l'a mis à sa portée, sans guet-apens",
     "w": [
      "Que Dieu l'a chassé loin de lui, avec guet-apens",
@@ -378,10 +378,10 @@
     "proof": [
      "זמן לידו"
     ],
-    "x": "Rachi sur Exode 21:13 : « ana » est un langage de préparation : Dieu l'a mis à sa portée."
+    "x": "Rachi sur Exode 21:13 : « ana » est un langage de préparation : Dieu l'a mis à sa portée."
    },
    {
-    "q": "Selon Rachi, que paie celui qui fait avorter une femme enceinte, dans une rixe ?",
+    "q": "Selon Rachi, que paie celui qui fait avorter une femme enceinte, dans une rixe ?",
     "a": "Le prix des enfants, fixé selon la valeur de la femme",
     "w": [
      "Le prix des enfants, fixé selon la valeur du bœuf",
@@ -392,10 +392,10 @@
     "proof": [
      "דמי ולדות"
     ],
-    "x": "Rachi sur Exode 21:22 : il paie à son mari le prix des enfants : on estime combien elle valait à la vente avec sa grossesse."
+    "x": "Rachi sur Exode 21:22 : il paie à son mari le prix des enfants : on estime combien elle valait à la vente avec sa grossesse."
    },
    {
-    "q": "Selon Rachi, qui passe en premier dans la charité, d'après « mon peuple » ?",
+    "q": "Selon Rachi, qui passe en premier dans la charité, d'après « mon peuple » ?",
     "a": "Le pauvre de ta ville avant le pauvre d'une autre ville",
     "w": [
      "Le riche de ta ville avant le riche d'une autre ville",
@@ -407,10 +407,10 @@
      "עניי עירך",
      "קודמין"
     ],
-    "x": "Rachi sur Exode 22:24 : mon peuple avant l'étranger, le pauvre avant le riche, les pauvres de ta famille et de ta ville avant les autres."
+    "x": "Rachi sur Exode 22:24 : mon peuple avant l'étranger, le pauvre avant le riche, les pauvres de ta famille et de ta ville avant les autres."
    },
    {
-    "q": "Selon Rachi, que signifie « tu l'aideras à le décharger » (azov taazov imo) ?",
+    "q": "Selon Rachi, que signifie « tu l'aideras à le décharger » (azov taazov imo) ?",
     "a": "Aider à décharger le fardeau de l'animal",
     "w": [
      "Aider à charger le fardeau de l'animal",
@@ -421,10 +421,10 @@
     "proof": [
      "לפרק המשא"
     ],
-    "x": "Rachi sur Exode 23:5 : « azov » est un langage d'aide : décharger le fardeau."
+    "x": "Rachi sur Exode 23:5 : « azov » est un langage d'aide : décharger le fardeau."
    },
    {
-    "q": "Selon Rachi, que devient le sage qui prend un pot-de-vin ?",
+    "q": "Selon Rachi, que devient le sage qui prend un pot-de-vin ?",
     "a": "Son esprit se trouble, son étude s'oublie et ses yeux s'obscurcissent",
     "w": [
      "Son esprit se renforce, son étude grandit et ses yeux s'éclairent",
@@ -435,7 +435,7 @@
     "proof": [
      "יעור פקחים"
     ],
-    "x": "Rachi sur Exode 23:8 : même un sage en Torah qui prend un pot-de-vin finit par voir son esprit troublé, son étude oubliée, et la lumière de ses yeux s'éteindre."
+    "x": "Rachi sur Exode 23:8 : même un sage en Torah qui prend un pot-de-vin finit par voir son esprit troublé, son étude oubliée, et la lumière de ses yeux s'éteindre."
    }
   ]
  }

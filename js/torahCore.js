@@ -42,7 +42,7 @@
         if (mode === 'consonants') {
             return text.replace(MARKS, function (c) { return KEEP_IN_CONSONANTS[c] ? c : ''; });
         }
-        throw new Error('Torah : mode inconnu « ' + mode + ' »');
+        throw new Error('Torah : mode inconnu « ' + mode + ' »');
     }
 
     // Un texte hébreu pour l'écriture Rachi (police « Rashi », js/app/tanakh.js) : la police pose les voyelles, le daguesh et les points du chin et du sin, pas les accents (te'amim) ni
@@ -55,10 +55,10 @@
 
     // Transforme le format compact en blocs au format de la source.
     function decode(compact) {
-        if (!compact || FORMAT_VERSIONS.indexOf(compact.v) < 0) throw new Error('Torah : version de format inconnue');
+        if (!compact || FORMAT_VERSIONS.indexOf(compact.v) < 0) throw new Error('Torah : version de format inconnue');
         var texts = compact.t.split(BLOCK_SEP);
-        if (texts.length !== compact.n) throw new Error('Torah : nombre de blocs incohérent');
-        if (compact.vs.length % 4 !== 0 || compact.a.length % 3 !== 0) throw new Error('Torah : index mal formé');
+        if (texts.length !== compact.n) throw new Error('Torah : nombre de blocs incohérent');
+        if (compact.vs.length % 4 !== 0 || compact.a.length % 3 !== 0) throw new Error('Torah : index mal formé');
 
         var blocks = new Array(texts.length);
         for (var i = 0; i < texts.length; i++) {
@@ -97,7 +97,7 @@
     function applyReading(text, reading) {
         if (reading === 'ketiv') return text.replace(/(\S*)#\[[^\]]*\]/g, '$1');
         if (reading === undefined || reading === 'qere') return text.replace(KETIV_QERE, '$1');
-        throw new Error('Torah : lecture inconnue « ' + reading + ' »');
+        throw new Error('Torah : lecture inconnue « ' + reading + ' »');
     }
 
     // Marques de la source qui ne sont pas du texte : le nun hafukha s'écrit « (׆) » ou « #(׆) »
@@ -162,12 +162,12 @@
         var map = verseBlockIndex(blocks);
         var ranges = starts.map(function (s, k) {
             var key = s.book + ':' + s.c + ':' + s.v;
-            if (!(key in map)) throw new Error('Torah : verset de paracha introuvable (' + key + ')');
+            if (!(key in map)) throw new Error('Torah : verset de paracha introuvable (' + key + ')');
             return { index: k, start: map[key], end: blocks.length };
         });
         for (var k = 0; k + 1 < ranges.length; k++) {
             ranges[k].end = ranges[k + 1].start;
-            if (ranges[k].end < ranges[k].start) throw new Error('Torah : parachiot dans le désordre');
+            if (ranges[k].end < ranges[k].start) throw new Error('Torah : parachiot dans le désordre');
         }
         return ranges;
     }
@@ -299,7 +299,7 @@
             pending = Promise.resolve()
                 .then(function () { return fetchFn(url || DEFAULT_URL); })
                 .then(function (res) {
-                    if (!res || !res.ok) throw new Error('Torah : HTTP ' + (res ? res.status : 'sans réponse'));
+                    if (!res || !res.ok) throw new Error('Torah : HTTP ' + (res ? res.status : 'sans réponse'));
                     return res.json();
                 })
                 .then(decode)

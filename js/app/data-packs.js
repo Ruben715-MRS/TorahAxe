@@ -38,7 +38,7 @@ function packCard(id, pack, textStr, noteStr, onDone, label) {
     card.append(text, btn, bar, note);
     btn.onclick = () => {
         if (btn.disabled) return;
-        if (typeof navigator !== 'undefined' && navigator.onLine === false) { note.textContent = 'Pas de connexion : le téléchargement est impossible pour le moment.'; return; }
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) { note.textContent = 'Pas de connexion : le téléchargement est impossible pour le moment.'; return; }
         btn.disabled = true;
         bar.hidden = false;
         note.textContent = '';
@@ -53,7 +53,7 @@ function packCard(id, pack, textStr, noteStr, onDone, label) {
             if (r && r.failed) {
                 btn.disabled = false;
                 btn.textContent = 'Réessayer (' + size + ')';
-                note.textContent = r.failed + ' fichier(s) n\'ont pas pu être téléchargés (connexion ?). Ce qui est déjà arrivé est conservé.';
+                note.textContent = r.failed + ' fichier(s) n\'ont pas pu être téléchargés (connexion ?). Ce qui est déjà arrivé est conservé.';
                 return;
             }
             if (onDone) onDone();
@@ -73,7 +73,7 @@ function packShowError(msg, e, fallback, retry) {
     const m = id && typeof TorahPacks !== 'undefined' && TorahPacks.native() ? TorahPacks.manifestSync() : null;
     msg.textContent = '';
     if (!m || !m.packs[id]) { msg.textContent = fallback + (typeof TorahPacks !== 'undefined' && TorahPacks.native() && e && e.message ? ' (' + String(e.message) + ')' : ''); return; }
-    const reason = e && e.message ? 'Détail : ' + String(e.message) : '';
+    const reason = e && e.message ? 'Détail : ' + String(e.message) : '';
     msg.appendChild(packCard(id, m.packs[id], 'Ce texte fait partie de « ' + m.packs[id].label + ' », qui n\'est pas encore sur l\'appareil.', reason, () => { msg.textContent = ''; if (retry) retry(); }));
 }
 

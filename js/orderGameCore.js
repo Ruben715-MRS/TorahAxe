@@ -47,7 +47,7 @@
         out.push({
             id: 'tanakh', section: 'textes', instruction: 'Remettez ces livres dans l’ordre du Tanakh, celui des éditions imprimées (Torah, Prophètes, Hagiographes).',
             items: data.tanakh.books.map(function (b) { return item('t:' + b.id, b.fr, b.he, TANAKH_GROUPS[b.group] || ''); }),
-            after: 'Le Talmud (Bava Batra 14b) range les Prophètes et les Hagiographes dans un autre ordre : celui-ci est l’ordre des éditions imprimées.'
+            after: 'Le Talmud (Bava Batra 14b) range les Prophètes et les Hagiographes dans un autre ordre : celui-ci est l’ordre des éditions imprimées.'
         });
         var michna = [];
         data.michna.sedarim.forEach(function (s) { s.tractates.forEach(function (t) { michna.push(item('m:' + t.id, t.fr, t.he, 'Séder ' + s.fr)); }); });
@@ -56,13 +56,13 @@
         data.talmud.sedarim.forEach(function (s) { s.tractates.forEach(function (t) { talmud.push(item('b:' + t.id, t.fr, t.he, 'Séder ' + s.fr)); }); });
         out.push({
             id: 'talmud', section: 'textes', instruction: 'Remettez ces traités dans l’ordre du Talmud de Babylone (édition de Vilna).', items: talmud,
-            after: 'Cet ordre diffère de celui de la Michna : par exemple, Roch Hachana précède Yoma dans le Talmud, et le suit dans la Michna.'
+            after: 'Cet ordre diffère de celui de la Michna : par exemple, Roch Hachana précède Yoma dans le Talmud, et le suit dans la Michna.'
         });
         out.push({ id: 'generations', section: 'personnages', instruction: 'Remettez ces personnages dans l’ordre des générations, d’Adam à Noé.',
             items: genealogyItems(genealogyIds('ten'), function (i) { return ordinal(i + 1) + ' génération'; }) });
         out.push({ id: 'fils', section: 'personnages', instruction: 'Remettez ces fils de Jacob dans l’ordre de leur naissance.',
             items: genealogyItems(genealogyIds('tribes'), function (i) { return ordinal(i + 1) + ' fils'; }) });
-        out.push({ id: 'rois', section: 'personnages', instruction: 'Remettez ces souverains dans l’ordre de leur règne : Saül, David et Salomon, puis ceux de Juda.',
+        out.push({ id: 'rois', section: 'personnages', instruction: 'Remettez ces souverains dans l’ordre de leur règne : Saül, David et Salomon, puis ceux de Juda.',
             items: genealogyItems(genealogyIds('united').concat(genealogyIds('judah')), function (i) { return i < 3 ? 'Royaume réuni' : 'Roi de Juda'; }) });
         return out;
     }

@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Que prend-on pour purifier le lépreux, avec deux oiseaux vivants et purs ?",
+    "q": "Que prend-on pour purifier le lépreux, avec deux oiseaux vivants et purs ?",
     "a": "Du bois de cèdre, de l'écarlate et de l'hysope",
     "w": [
      "Du bois de chittîm, de l'azur et du sel",
@@ -15,10 +15,10 @@
     "proof": [
      "bois de cèdre, de l'écarlate et de l'hysope"
     ],
-    "x": "L'un des oiseaux est égorgé ; l'autre, trempé dans son sang, est lâché dans la campagne."
+    "x": "L'un des oiseaux est égorgé ; l'autre, trempé dans son sang, est lâché dans la campagne."
    },
    {
-    "q": "Que fait le lépreux, le septième jour de sa purification ?",
+    "q": "Que fait le lépreux, le septième jour de sa purification ?",
     "a": "Il se rase tout le poil, lave ses vêtements et baigne son corps",
     "w": [
      "Il offre un sacrifice sur l'autel d'or",
@@ -29,10 +29,10 @@
     "proof": [
      "il se rasera tout le poil"
     ],
-    "x": "Sa chevelure, sa barbe, ses sourcils : tout son poil."
+    "x": "Sa chevelure, sa barbe, ses sourcils : tout son poil."
    },
    {
-    "q": "Combien de fois asperge-t-on celui qui se purifie de la lèpre ?",
+    "q": "Combien de fois asperge-t-on celui qui se purifie de la lèpre ?",
     "a": "Sept fois",
     "w": [
      "Trois fois",
@@ -46,7 +46,7 @@
     "x": "Le pontife lâche ensuite l'oiseau vivant dans la campagne."
    },
    {
-    "q": "Dans quel pays la plaie de lèpre peut-elle apparaître sur une maison ?",
+    "q": "Dans quel pays la plaie de lèpre peut-elle apparaître sur une maison ?",
     "a": "Le pays de Canaan, donné en possession",
     "w": [
      "Le pays d'Égypte, où Israël a séjourné",
@@ -60,7 +60,7 @@
     "x": "« Je ferai naître une altération lépreuse dans une maison du pays que vous posséderez. »"
    },
    {
-    "q": "Que prend l'homme pauvre, dont les moyens sont insuffisants, comme délictif ?",
+    "q": "Que prend l'homme pauvre, dont les moyens sont insuffisants, comme délictif ?",
     "a": "Un agneau",
     "w": [
      "Un taureau",
@@ -74,7 +74,7 @@
     "x": "Il prend aussi un dixième de fleur de farine pour l'oblation, et un log d'huile."
    },
    {
-    "q": "Au-dessus de quoi le pontife égorge-t-il l'un des oiseaux, pour purifier le lépreux ?",
+    "q": "Au-dessus de quoi le pontife égorge-t-il l'un des oiseaux, pour purifier le lépreux ?",
     "a": "Au-dessus d'un vaisseau d'argile, sur de l'eau vive",
     "w": [
      "Au-dessus d'un bassin de cuivre, sur du sel pilé",
@@ -88,7 +88,7 @@
     "x": "Il ordonne de l'égorger ainsi."
    },
    {
-    "q": "Où met-on du sang du délictif, sur celui qui se purifie ?",
+    "q": "Où met-on du sang du délictif, sur celui qui se purifie ?",
     "a": "Sur le lobe de l'oreille droite, le pouce droit et l'orteil droit",
     "w": [
      "Sur le front, la poitrine et l'épaule gauche",
@@ -102,7 +102,7 @@
     "x": "C'est le sang du délictif."
    },
    {
-    "q": "Où lâche-t-on l'oiseau vivant, pour purifier la maison ?",
+    "q": "Où lâche-t-on l'oiseau vivant, pour purifier la maison ?",
     "a": "Hors de la ville, dans la campagne",
     "w": [
      "Dans la cour, près de la porte",
@@ -116,7 +116,7 @@
     "x": "Ainsi la maison devient pure."
    },
    {
-    "q": "Combien de jours celui qui est délivré de sa gonorrhée compte-t-il depuis son rétablissement ?",
+    "q": "Combien de jours celui qui est délivré de sa gonorrhée compte-t-il depuis son rétablissement ?",
     "a": "Sept jours",
     "w": [
      "Trois jours",
@@ -130,7 +130,7 @@
     "x": "Puis il lave ses vêtements et baigne son corps dans une eau vive."
    },
    {
-    "q": "Que se procure celui qui est pur de sa gonorrhée, au huitième jour ?",
+    "q": "Que se procure celui qui est pur de sa gonorrhée, au huitième jour ?",
     "a": "Deux tourterelles ou deux jeunes colombes",
     "w": [
      "Deux agneaux ou deux jeunes chevreaux",
@@ -146,7 +146,7 @@
   ],
   "2": [
    {
-    "q": "Que fait le pontife avant d'entrer examiner une maison atteinte de plaie ?",
+    "q": "Que fait le pontife avant d'entrer examiner une maison atteinte de plaie ?",
     "a": "Il ordonne qu'on la vide",
     "w": [
      "Il y allume un feu de cèdre",
@@ -160,7 +160,7 @@
     "x": "Ainsi, tout ce qui est dans la maison ne sera pas impur."
    },
    {
-    "q": "Que fait-on d'une maison dont la plaie s'est étendue après nouvelle visite ?",
+    "q": "Que fait-on d'une maison dont la plaie s'est étendue après nouvelle visite ?",
     "a": "On la démolit et on transporte les matériaux hors de la ville",
     "w": [
      "On la bénit et on y habite sept jours",
@@ -174,7 +174,7 @@
     "x": "Les pierres, la charpente et tout l'enduit sont portés dans un lieu impur."
    },
    {
-    "q": "Combien de jours la femme qui éprouve un flux reste-t-elle dans son isolement ?",
+    "q": "Combien de jours la femme qui éprouve un flux reste-t-elle dans son isolement ?",
     "a": "Sept jours",
     "w": [
      "Trois jours",
@@ -188,7 +188,7 @@
     "x": "Quiconque la touchera sera souillé jusqu'au soir."
    },
    {
-    "q": "Que fait-on d'un vaisseau d'argile touché par celui qui a le flux ?",
+    "q": "Que fait-on d'un vaisseau d'argile touché par celui qui a le flux ?",
     "a": "On le brise",
     "w": [
      "On le recouvre de cuivre",
@@ -203,7 +203,7 @@
     "x": "Un vaisseau de bois, lui, sera nettoyé dans l'eau."
    },
    {
-    "q": "Avec quel doigt le pontife fait-il sept aspersions d'huile devant le Seigneur ?",
+    "q": "Avec quel doigt le pontife fait-il sept aspersions d'huile devant le Seigneur ?",
     "a": "Avec l'index droit",
     "w": [
      "Avec le pouce droit",
@@ -217,7 +217,7 @@
     "x": "L'huile est prise de la main gauche du pontife."
    },
    {
-    "q": "Que prend le lépreux le huitième jour, comme offrande ?",
+    "q": "Que prend le lépreux le huitième jour, comme offrande ?",
     "a": "Deux agneaux sans défaut et une brebis d'un an",
     "w": [
      "Deux béliers sans défaut et une génisse de deux ans",
@@ -231,7 +231,7 @@
     "x": "Il ajoute trois dixièmes de fleur de farine."
    },
    {
-    "q": "Que prend le pontife pour purifier la maison atteinte ?",
+    "q": "Que prend le pontife pour purifier la maison atteinte ?",
     "a": "Deux oiseaux, du bois de cèdre, de l'écarlate et de l'hysope",
     "w": [
      "Un oiseau, du bois de chittîm, de l'azur et du sel",
@@ -246,7 +246,7 @@
     "x": "Il égorge l'un des oiseaux au-dessus d'un vase d'argile."
    },
    {
-    "q": "Que fait-on à une maison dont la plaie est apparue, avant de la recrépir ?",
+    "q": "Que fait-on à une maison dont la plaie est apparue, avant de la recrépir ?",
     "a": "On remplace les pierres altérées par d'autres pierres",
     "w": [
      "On efface les pierres altérées par de la chaux",
@@ -260,7 +260,7 @@
     "x": "On prend aussi d'autre mortier."
    },
    {
-    "q": "Que dit la Torah de l'écoulement de celui qui est affligé de gonorrhée ?",
+    "q": "Que dit la Torah de l'écoulement de celui qui est affligé de gonorrhée ?",
     "a": "Qu'il est impur",
     "w": [
      "Qu'il est pur",
@@ -274,7 +274,7 @@
     "x": "La Torah parle de quiconque en est affligé."
    },
    {
-    "q": "Que doit faire celui qui a laissé échapper de la matière séminale ?",
+    "q": "Que doit faire celui qui a laissé échapper de la matière séminale ?",
     "a": "Baigner tout son corps dans l'eau, et être souillé jusqu'au soir",
     "w": [
      "Laver ses vêtements dans l'huile, et être souillé jusqu'au matin",
@@ -290,7 +290,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, pourquoi ne purifie-t-on pas le lépreux de nuit ?",
+    "q": "Selon Rachi, pourquoi ne purifie-t-on pas le lépreux de nuit ?",
     "a": "Parce que la règle de sa purification doit s'accomplir le jour",
     "w": [
      "Parce qu'il faut attendre la nuit pour l'isolement",
@@ -301,10 +301,10 @@
     "proof": [
      "בלילה"
     ],
-    "x": "Rachi sur Lévitique 14:2 : « voici la loi » : on ne le purifie pas de nuit."
+    "x": "Rachi sur Lévitique 14:2 : « voici la loi » : on ne le purifie pas de nuit."
    },
    {
-    "q": "Selon Rachi, pourquoi utilise-t-on des oiseaux pour purifier le lépreux ?",
+    "q": "Selon Rachi, pourquoi utilise-t-on des oiseaux pour purifier le lépreux ?",
     "a": "Parce que les plaies viennent de la médisance, et que les oiseaux gazouillent sans cesse",
     "w": [
      "Parce que les oiseaux sont les messagers du pontife",
@@ -316,10 +316,10 @@
      "פטפוט",
      "לשון הרע"
     ],
-    "x": "Rachi sur Lévitique 14:4 : les plaies viennent de la médisance, qui est un bavardage ; aussi sa purification demande des oiseaux qui gazouillent sans cesse."
+    "x": "Rachi sur Lévitique 14:4 : les plaies viennent de la médisance, qui est un bavardage ; aussi sa purification demande des oiseaux qui gazouillent sans cesse."
    },
    {
-    "q": "Selon Rachi, que rappelle le bois de cèdre dans la purification du lépreux ?",
+    "q": "Selon Rachi, que rappelle le bois de cèdre dans la purification du lépreux ?",
     "a": "Que les plaies viennent de l'orgueil",
     "w": [
      "Que les plaies viennent de la paresse",
@@ -330,10 +330,10 @@
     "proof": [
      "גסות הרוח"
     ],
-    "x": "Rachi sur Lévitique 14:4 : les plaies viennent de l'orgueil, d'où le cèdre, arbre élevé."
+    "x": "Rachi sur Lévitique 14:4 : les plaies viennent de l'orgueil, d'où le cèdre, arbre élevé."
    },
    {
-    "q": "Selon Rachi, quel remède l'écarlate (tolaat) et l'hysope enseignent-ils au lépreux ?",
+    "q": "Selon Rachi, quel remède l'écarlate (tolaat) et l'hysope enseignent-ils au lépreux ?",
     "a": "S'abaisser comme un ver et comme l'hysope",
     "w": [
      "Se dresser comme un cèdre",
@@ -344,10 +344,10 @@
     "proof": [
      "ישפיל עצמו"
     ],
-    "x": "Rachi sur Lévitique 14:4 : que doit-il faire pour guérir ? Qu'il s'humilie de son orgueil, comme un ver et comme l'hysope."
+    "x": "Rachi sur Lévitique 14:4 : que doit-il faire pour guérir ? Qu'il s'humilie de son orgueil, comme un ver et comme l'hysope."
    },
    {
-    "q": "Selon Rachi, pourquoi l'annonce de la plaie dans les maisons est-elle une bonne nouvelle ?",
+    "q": "Selon Rachi, pourquoi l'annonce de la plaie dans les maisons est-elle une bonne nouvelle ?",
     "a": "Parce que les Amorites y avaient caché des trésors d'or, que la démolition révèle",
     "w": [
      "Parce que la maison est reconstruite aux frais du temple",
@@ -358,10 +358,10 @@
     "proof": [
      "מטמוניות של זהב"
     ],
-    "x": "Rachi sur Lévitique 14:34 : c'est une bonne nouvelle : les Amorites avaient caché des trésors d'or dans les murs de leurs maisons ; en démolissant la maison, on les trouve."
+    "x": "Rachi sur Lévitique 14:34 : c'est une bonne nouvelle : les Amorites avaient caché des trésors d'or dans les murs de leurs maisons ; en démolissant la maison, on les trouve."
    },
    {
-    "q": "Selon Rachi, que signifie que le lépreux « habite hors de sa tente » après sa purification ?",
+    "q": "Selon Rachi, que signifie que le lépreux « habite hors de sa tente » après sa purification ?",
     "a": "Qu'il lui est interdit d'avoir des relations conjugales",
     "w": [
      "Qu'il lui est interdit de manger avec sa famille",
@@ -372,10 +372,10 @@
     "proof": [
      "אסור בתשמיש המטה"
     ],
-    "x": "Rachi sur Lévitique 14:8 : cela enseigne qu'il lui est interdit de partager sa couche."
+    "x": "Rachi sur Lévitique 14:8 : cela enseigne qu'il lui est interdit de partager sa couche."
    },
    {
-    "q": "Selon Rachi, que signifient les « trois dixièmes » de farine du lépreux ?",
+    "q": "Selon Rachi, que signifient les « trois dixièmes » de farine du lépreux ?",
     "a": "Qu'ils sont pour les libations de ses trois agneaux",
     "w": [
      "Qu'ils sont pour les oblations de ses trois prêtres",
@@ -386,10 +386,10 @@
     "proof": [
      "לנסכי שלושה כבשים"
     ],
-    "x": "Rachi sur Lévitique 14:10 : ce sont les libations de ces trois agneaux : l'expiatoire et le délictif du lépreux demandent des libations."
+    "x": "Rachi sur Lévitique 14:10 : ce sont les libations de ces trois agneaux : l'expiatoire et le délictif du lépreux demandent des libations."
    },
    {
-    "q": "Selon Rachi, pourquoi la Torah dit-elle « de sa chair » (mibsaro) à propos de l'écoulement ?",
+    "q": "Selon Rachi, pourquoi la Torah dit-elle « de sa chair » (mibsaro) à propos de l'écoulement ?",
     "a": "Pour exclure l'écoulement qui ne vient pas de toute sa chair",
     "w": [
      "Pour inclure l'écoulement qui vient de tout son corps",
@@ -400,10 +400,10 @@
     "proof": [
      "מבשרו"
     ],
-    "x": "Rachi sur Lévitique 15:2 : « de sa chair » et non de toute sa chair : on exclut certains cas."
+    "x": "Rachi sur Lévitique 15:2 : « de sa chair » et non de toute sa chair : on exclut certains cas."
    },
    {
-    "q": "Selon Rachi, pourquoi la femme devient-elle impure par les relations conjugales ?",
+    "q": "Selon Rachi, pourquoi la femme devient-elle impure par les relations conjugales ?",
     "a": "C'est un décret du Roi, sans raison liée au contact",
     "w": [
      "C'est une punition du Roi, avec une raison liée au péché",
@@ -414,10 +414,10 @@
     "proof": [
      "גזרת מלך"
     ],
-    "x": "Rachi sur Lévitique 15:18 : c'est un décret du Roi que la femme devienne impure par la relation."
+    "x": "Rachi sur Lévitique 15:18 : c'est un décret du Roi que la femme devienne impure par la relation."
    },
    {
-    "q": "Selon Rachi, combien de jours sont « plusieurs jours » dans le flux sanguin de la femme ?",
+    "q": "Selon Rachi, combien de jours sont « plusieurs jours » dans le flux sanguin de la femme ?",
     "a": "Trois jours",
     "w": [
      "Sept jours",
@@ -428,7 +428,7 @@
     "proof": [
      "שלשה ימים"
     ],
-    "x": "Rachi sur Lévitique 15:25 : « jours nombreux » : trois jours."
+    "x": "Rachi sur Lévitique 15:25 : « jours nombreux » : trois jours."
    }
   ]
  }

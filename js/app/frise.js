@@ -140,7 +140,7 @@ function renderComboChip(el, multiplier) {
 // (ici en rappelant t() pour rester juste dans toutes les langues, plutôt
 // que de manipuler le texte déjà traduit). Respecte prefers-reduced-motion.
 function animateCountUp(from, to, duration, onFrame) {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion : reduce)').matches) {
         onFrame(to, true);
         return;
     }

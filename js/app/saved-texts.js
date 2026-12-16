@@ -156,7 +156,7 @@ function savedTextsDecorate(reader) {
             const flash = hit.el.closest('p') || hit.el;
             flash.classList.add('saved-flash');
             setTimeout(() => flash.classList.remove('saved-flash'), 1800);
-            const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion : reduce)').matches;
             if (hit.el.scrollIntoView) hit.el.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
         }
     } else if (!want) savedHintOnce();

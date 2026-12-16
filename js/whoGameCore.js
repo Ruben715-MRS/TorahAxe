@@ -100,12 +100,12 @@
         var clues = [];
         var used = [];
         if (SAGE_ERAS[sage.grp]) clues.push(SAGE_ERAS[sage.grp]);
-        if (sage.period) clues.push('Mon époque : ' + sage.period.replace(/\.$/, '') + '.');
-        if (sage.masters.length) { used = used.concat(sage.masters); clues.push((sage.masters.length > 1 ? 'Mes maîtres : ' : 'Mon maître : ') + sage.masters.slice(0, 2).join(', ') + '.'); }
-        if (sage.disciples.length) { used = used.concat(sage.disciples); clues.push((sage.disciples.length > 1 ? 'Parmi mes disciples : ' : 'Mon disciple : ') + sage.disciples.slice(0, 2).join(', ') + '.'); }
+        if (sage.period) clues.push('Mon époque : ' + sage.period.replace(/\.$/, '') + '.');
+        if (sage.masters.length) { used = used.concat(sage.masters); clues.push((sage.masters.length > 1 ? 'Mes maîtres : ' : 'Mon maître : ') + sage.masters.slice(0, 2).join(', ') + '.'); }
+        if (sage.disciples.length) { used = used.concat(sage.disciples); clues.push((sage.disciples.length > 1 ? 'Parmi mes disciples : ' : 'Mon disciple : ') + sage.disciples.slice(0, 2).join(', ') + '.'); }
         // Ni phrase qui nomme le sage, ni phrase qui répète les maîtres ou les disciples, ni phrase qui renvoie à une phrase écartée (« Leurs débats… »).
         var bio = sentences(sage.bio).filter(function (x) { return !mentionsPerson(x, person) && !repeatsKinship(x, used) && !/^(leurs?|ils|elles|ces|cet|cette)\b/i.test(x); });
-        bio.slice(0, 2).forEach(function (x) { clues.push('Ce que l’on dit de moi : ' + x); });
+        bio.slice(0, 2).forEach(function (x) { clues.push('Ce que l’on dit de moi : ' + x); });
         return { clues: clues, bioClues: Math.min(2, bio.length) };
     }
 

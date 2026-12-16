@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Combien d'années Jacob vit-il en Égypte ?",
+    "q": "Combien d'années Jacob vit-il en Égypte ?",
     "a": "Dix-sept ans",
     "w": [
      "Sept ans",
@@ -15,10 +15,10 @@
     "proof": [
      "dix-sept"
     ],
-    "x": "Jacob vécut dix-sept ans en Égypte ; les jours de sa vie furent de cent quarante-sept ans."
+    "x": "Jacob vécut dix-sept ans en Égypte ; les jours de sa vie furent de cent quarante-sept ans."
    },
    {
-    "q": "Qui Jacob appelle-t-il avant de mourir pour lui faire jurer de ne pas l'enterrer en Égypte ?",
+    "q": "Qui Jacob appelle-t-il avant de mourir pour lui faire jurer de ne pas l'enterrer en Égypte ?",
     "a": {
      "t": "Joseph",
      "he": "יוֹסֵף"
@@ -41,10 +41,10 @@
     "proof": [
      "Joseph"
     ],
-    "x": "Israël appela son fils Joseph : « Je t'en prie, ne m'ensevelis pas en Égypte. »"
+    "x": "Israël appela son fils Joseph : « Je t'en prie, ne m'ensevelis pas en Égypte. »"
    },
    {
-    "q": "Sur la tête duquel de ses deux petits-fils Jacob pose-t-il sa main droite ?",
+    "q": "Sur la tête duquel de ses deux petits-fils Jacob pose-t-il sa main droite ?",
     "a": {
      "t": "Éphraïm",
      "he": "אֶפְרַיִם"
@@ -68,10 +68,10 @@
      "Éphraïm",
      "main droite"
     ],
-    "x": "Jacob croisa ses mains : sa main droite sur Éphraïm, le plus jeune, et sa gauche sur Manassé, l'aîné."
+    "x": "Jacob croisa ses mains : sa main droite sur Éphraïm, le plus jeune, et sa gauche sur Manassé, l'aîné."
    },
    {
-    "q": "Auquel de ses fils Jacob dit-il : « Juda est un jeune lion » ?",
+    "q": "Auquel de ses fils Jacob dit-il : « Juda est un jeune lion » ?",
     "a": {
      "t": "Juda",
      "he": "יְהוּדָה"
@@ -95,10 +95,10 @@
      "lion",
      "Juda"
     ],
-    "x": "« Juda est un jeune lion : tu t'es relevé de la proie, mon fils. »"
+    "x": "« Juda est un jeune lion : tu t'es relevé de la proie, mon fils. »"
    },
    {
-    "q": "Où Jacob demande-t-il à être enseveli ?",
+    "q": "Où Jacob demande-t-il à être enseveli ?",
     "a": "Dans la grotte de Makhpéla, avec ses pères",
     "w": [
      "En Égypte, près de Joseph",
@@ -112,7 +112,7 @@
     "x": "« Ensevelissez-moi près de mes pères, dans la grotte du champ d'Éfrôn le Héthéen, la grotte du champ de Makhpêla. »"
    },
    {
-    "q": "Quel fils de Jacob « sera un serpent sur le chemin, un aspic dans le sentier » ?",
+    "q": "Quel fils de Jacob « sera un serpent sur le chemin, un aspic dans le sentier » ?",
     "a": {
      "t": "Dan",
      "he": "דָן"
@@ -138,7 +138,7 @@
     "x": "Il pique le pied du cheval, et le cavalier tombe renversé."
    },
    {
-    "q": "Quel fils de Jacob est comparé à « une biche qui s'élance » ?",
+    "q": "Quel fils de Jacob est comparé à « une biche qui s'élance » ?",
     "a": {
      "t": "Nephtali",
      "he": "נַפְתָּלִי"
@@ -164,7 +164,7 @@
     "x": "Il apporte d'heureux messages."
    },
    {
-    "q": "Quel fils de Jacob « occupera le littoral des mers » et dont la plage atteindra Sidon ?",
+    "q": "Quel fils de Jacob « occupera le littoral des mers » et dont la plage atteindra Sidon ?",
     "a": {
      "t": "Zabulon",
      "he": "זְבוּלֻן"
@@ -190,7 +190,7 @@
     "x": "Il offre des ports aux vaisseaux."
    },
    {
-    "q": "Que dit Jacob à Ruben, son premier-né, en commençant sa bénédiction ?",
+    "q": "Que dit Jacob à Ruben, son premier-né, en commençant sa bénédiction ?",
     "a": "« Tu fus mon premier-né, mon orgueil »",
     "w": [
      "« Tu es mon premier-né, ma gloire et le soutien de ma maison »",
@@ -204,7 +204,7 @@
     "x": "Il était le premier en dignité, le premier en puissance."
    },
    {
-    "q": "Qui Joseph emmène-t-il avec lui, quand on lui dit que son père est malade ?",
+    "q": "Qui Joseph emmène-t-il avec lui, quand on lui dit que son père est malade ?",
     "a": "Manassé et Éphraïm, ses fils",
     "w": [
      "Ses deux frères, Juda et Benjamin",
@@ -220,7 +220,7 @@
   ],
   "2": [
    {
-    "q": "Combien de jours les Égyptiens pleurent-ils Jacob ?",
+    "q": "Combien de jours les Égyptiens pleurent-ils Jacob ?",
     "a": "Soixante-dix jours",
     "w": [
      "Quarante jours",
@@ -234,7 +234,7 @@
     "x": "Quarante jours furent nécessaires pour l'embaumement, et les Égyptiens le pleurèrent soixante-dix jours."
    },
    {
-    "q": "Quel âge Joseph a-t-il à sa mort ?",
+    "q": "Quel âge Joseph a-t-il à sa mort ?",
     "a": "Cent dix ans",
     "w": [
      "Cent vingt ans",
@@ -245,10 +245,10 @@
     "proof": [
      "cent dix ans"
     ],
-    "x": "Joseph mourut à l'âge de cent dix ans ; on l'embauma et on le déposa dans un cercueil en Égypte."
+    "x": "Joseph mourut à l'âge de cent dix ans ; on l'embauma et on le déposa dans un cercueil en Égypte."
    },
    {
-    "q": "À qui Abraham avait-il acheté le champ de Makhpéla, où Jacob est enseveli ?",
+    "q": "À qui Abraham avait-il acheté le champ de Makhpéla, où Jacob est enseveli ?",
     "a": {
      "t": "Éfrôn",
      "he": "עֶפְרֹן"
@@ -274,7 +274,7 @@
     "x": "Ses fils l'ensevelirent dans la grotte du champ de Makhpêla, qu'Abraham avait acquise d'Éfrôn le Héthéen."
    },
    {
-    "q": "Que répond Joseph à ses frères qui craignent sa vengeance après la mort de Jacob ?",
+    "q": "Que répond Joseph à ses frères qui craignent sa vengeance après la mort de Jacob ?",
     "a": "Qu'ils avaient médité le mal contre lui, mais que Dieu l'avait combiné pour le bien",
     "w": [
      "Qu'il leur pardonnait parce que Jacob le lui avait demandé",
@@ -286,10 +286,10 @@
      "médité contre moi le mal",
      "pour le bien"
     ],
-    "x": "« Soyez sans crainte ; car suis-je à la place de Dieu ? Vous aviez médité contre moi le mal : Dieu l'a combiné pour le bien. »"
+    "x": "« Soyez sans crainte ; car suis-je à la place de Dieu ? Vous aviez médité contre moi le mal : Dieu l'a combiné pour le bien. »"
    },
    {
-    "q": "Quelle formule de bénédiction Jacob dit-il que l'on prononcera en Israël ?",
+    "q": "Quelle formule de bénédiction Jacob dit-il que l'on prononcera en Israël ?",
     "a": "« Que Dieu te rende semblable à Éphraïm et à Manassé »",
     "w": [
      "« Que Dieu te rende semblable à Abraham, Isaac et Jacob »",
@@ -300,10 +300,10 @@
     "proof": [
      "Éphraïm et Manassé"
     ],
-    "x": "« C'est par toi qu'Israël bénira, en disant : Dieu te rende semblable à Éphraïm et à Manassé. »"
+    "x": "« C'est par toi qu'Israël bénira, en disant : Dieu te rende semblable à Éphraïm et à Manassé. »"
    },
    {
-    "q": "Que dit Jacob de Gad dans sa bénédiction ?",
+    "q": "Que dit Jacob de Gad dans sa bénédiction ?",
     "a": "Assailli, il assaillira à son tour",
     "w": [
      "Qu'il sera un lion qui dort, sans craindre ses ennemis",
@@ -317,7 +317,7 @@
     "x": "Il les assaillira à son tour."
    },
    {
-    "q": "Quel fils de Jacob « a livré son épaule au joug et est devenu tributaire » ?",
+    "q": "Quel fils de Jacob « a livré son épaule au joug et est devenu tributaire » ?",
     "a": {
      "t": "Issachar",
      "he": "יִשָּׂשכָר"
@@ -343,7 +343,7 @@
     "x": "Il a goûté le charme du repos et les délices du pâturage."
    },
    {
-    "q": "Comment Jacob qualifie-t-il les armes de Siméon et de Lévi ?",
+    "q": "Comment Jacob qualifie-t-il les armes de Siméon et de Lévi ?",
     "a": "Des instruments de violence",
     "w": [
      "Des instruments de justice",
@@ -357,7 +357,7 @@
     "x": "Maudite soit leur colère, car elle fut malfaisante."
    },
    {
-    "q": "Que dit Jacob de la mort de Rachel, quand il revint du territoire d'Aram ?",
+    "q": "Que dit Jacob de la mort de Rachel, quand il revint du territoire d'Aram ?",
     "a": "Qu'elle mourut dans ses bras, en chemin",
     "w": [
      "Qu'elle mourut en couches à Béthel, à l'aube",
@@ -371,7 +371,7 @@
     "x": "C'était à quelque distance d'Éfrath."
    },
    {
-    "q": "Que dit Jacob à Joseph, avant de mourir, au sujet du retour au pays ?",
+    "q": "Que dit Jacob à Joseph, avant de mourir, au sujet du retour au pays ?",
     "a": "Que Dieu les ramènera au pays de leurs aïeux",
     "w": [
      "Que Dieu enverra un ange et les guidera vers Hébron",
@@ -387,7 +387,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, pourquoi Jacob ne veut-il pas être enseveli en Égypte ?",
+    "q": "Selon Rachi, pourquoi Jacob ne veut-il pas être enseveli en Égypte ?",
     "a": "Entre autres raisons, de peur que les Égyptiens ne fassent de lui une idole",
     "w": [
      "Parce que la terre d'Égypte appartenait à Pharaon",
@@ -399,11 +399,11 @@
      "עבודה זרה",
      "במצרים"
     ],
-    "x": "Rachi sur Genèse 47:29 : il craignait notamment que les Égyptiens fassent de lui une idole ; il pensait aussi aux vers et aux souffrances des morts enterrés hors de la terre d'Israël."
+    "x": "Rachi sur Genèse 47:29 : il craignait notamment que les Égyptiens fassent de lui une idole ; il pensait aussi aux vers et aux souffrances des morts enterrés hors de la terre d'Israël."
    },
    {
-    "q": "Selon Rachi, pourquoi Jacob demande-t-il à Joseph « une bonté de vérité » ?",
-    "a": "Parce que la bonté envers les morts est une bonté de vérité : on n'en attend aucune récompense",
+    "q": "Selon Rachi, pourquoi Jacob demande-t-il à Joseph « une bonté de vérité » ?",
+    "a": "Parce que la bonté envers les morts est une bonté de vérité : on n'en attend aucune récompense",
     "w": [
      "Parce que Joseph devait jurer sur la vérité de Dieu",
      "Parce que la bonté de Joseph envers ses frères était sincère",
@@ -414,11 +414,11 @@
      "חסד של אמת",
      "תשלום גמול"
     ],
-    "x": "Rachi sur Genèse 47:29 : la bonté que l'on fait aux morts est une bonté de vérité, car on n'en attend pas de récompense."
+    "x": "Rachi sur Genèse 47:29 : la bonté que l'on fait aux morts est une bonté de vérité, car on n'en attend pas de récompense."
    },
    {
-    "q": "Selon Rachi, comment Jacob croise-t-il ses mains en bénissant Éphraïm et Manassé ?",
-    "a": "Avec sagesse et en connaissance de cause : il savait que Manassé était l'aîné",
+    "q": "Selon Rachi, comment Jacob croise-t-il ses mains en bénissant Éphraïm et Manassé ?",
+    "a": "Avec sagesse et en connaissance de cause : il savait que Manassé était l'aîné",
     "w": [
      "Par erreur, car il ne voyait presque plus",
      "Parce que Joseph avait mal placé ses fils",
@@ -429,10 +429,10 @@
      "הבכור",
      "בהשכל"
     ],
-    "x": "Rachi sur Genèse 48:14 : il croisa ses mains avec sagesse et intention, sachant bien que Manassé était le premier-né."
+    "x": "Rachi sur Genèse 48:14 : il croisa ses mains avec sagesse et intention, sachant bien que Manassé était le premier-né."
    },
    {
-    "q": "Selon Rachi, qui est « Chilo » dans la bénédiction de Juda ?",
+    "q": "Selon Rachi, qui est « Chilo » dans la bénédiction de Juda ?",
     "a": "Le roi Machia'h, à qui appartient la royauté",
     "w": [
      "Le prophète Samuel, qui oint les rois",
@@ -444,11 +444,11 @@
      "מלך המשיח",
      "שילה"
     ],
-    "x": "Rachi sur Genèse 49:10 : « jusqu'à ce que vienne Chilo » : le roi Machia'h, à qui appartient la royauté."
+    "x": "Rachi sur Genèse 49:10 : « jusqu'à ce que vienne Chilo » : le roi Machia'h, à qui appartient la royauté."
    },
    {
-    "q": "Selon Rachi, pourquoi les Égyptiens pleurent-ils Jacob soixante-dix jours ?",
-    "a": "Une bénédiction leur était venue grâce à lui : la famine avait cessé et le Nil était béni",
+    "q": "Selon Rachi, pourquoi les Égyptiens pleurent-ils Jacob soixante-dix jours ?",
+    "a": "Une bénédiction leur était venue grâce à lui : la famine avait cessé et le Nil était béni",
     "w": [
      "Parce que Jacob avait sauvé l'Égypte d'une invasion",
      "Parce que Pharaon l'avait ordonné pour honorer Joseph",
@@ -459,10 +459,10 @@
      "ברכה",
      "הרעב"
     ],
-    "x": "Rachi sur Genèse 50:3 : quarante jours pour l'embaumement, trente pour le deuil, car une bénédiction leur était venue à cause de lui : la famine avait pris fin."
+    "x": "Rachi sur Genèse 50:3 : quarante jours pour l'embaumement, trente pour le deuil, car une bénédiction leur était venue à cause de lui : la famine avait pris fin."
    },
    {
-    "q": "Selon Rachi, que signifie « Israël se prosterna sur le chevet du lit » ?",
+    "q": "Selon Rachi, que signifie « Israël se prosterna sur le chevet du lit » ?",
     "a": "Qu'il se tourna vers la Présence divine",
     "w": [
      "Qu'il se tourna vers la porte, pour voir Joseph",
@@ -473,10 +473,10 @@
     "proof": [
      "השכינה למעלה מראשותיו של חולה"
     ],
-    "x": "Rachi sur Genèse 47:31 : il se tourna vers la Présence : de là on a dit que la Présence se tient au-dessus du chevet du malade."
+    "x": "Rachi sur Genèse 47:31 : il se tourna vers la Présence : de là on a dit que la Présence se tient au-dessus du chevet du malade."
    },
    {
-    "q": "Selon Rachi, quelle part Jacob donne-t-il à Joseph avec « une portion de Sichem » ?",
+    "q": "Selon Rachi, quelle part Jacob donne-t-il à Joseph avec « une portion de Sichem » ?",
     "a": "Sichem même, où Joseph sera enterré",
     "w": [
      "Un champ voisin d'Hébron, où il sera enterré",
@@ -487,10 +487,10 @@
     "proof": [
      "שכם ממש"
     ],
-    "x": "Rachi sur Genèse 48:22 : Sichem même, qui sera pour toi une part de plus que tes frères : c'est là que reposeront les os de Joseph."
+    "x": "Rachi sur Genèse 48:22 : Sichem même, qui sera pour toi une part de plus que tes frères : c'est là que reposeront les os de Joseph."
    },
    {
-    "q": "Selon Rachi, pourquoi Jacob voulait-il révéler la fin des temps, puis changea de sujet ?",
+    "q": "Selon Rachi, pourquoi Jacob voulait-il révéler la fin des temps, puis changea de sujet ?",
     "a": "Parce que la Présence le quitta",
     "w": [
      "Parce qu'il oublia ce qu'il voulait dire",
@@ -501,10 +501,10 @@
     "proof": [
      "נסתלקה ממנו שכינה"
     ],
-    "x": "Rachi sur Genèse 49:1 : il voulut révéler la fin ; la Présence se retira de lui, et il commença à dire autre chose."
+    "x": "Rachi sur Genèse 49:1 : il voulut révéler la fin ; la Présence se retira de lui, et il commença à dire autre chose."
    },
    {
-    "q": "Selon Rachi, que signifie « les prémices de ma vigueur » à propos de Ruben ?",
+    "q": "Selon Rachi, que signifie « les prémices de ma vigueur » à propos de Ruben ?",
     "a": "Qu'il fut sa première goutte",
     "w": [
      "Que Ruben fut son premier chef de camp",
@@ -515,10 +515,10 @@
     "proof": [
      "טפה ראשונה"
     ],
-    "x": "Rachi sur Genèse 49:3 : c'est la première goutte, car il n'avait jamais vu d'émission de sa vie."
+    "x": "Rachi sur Genèse 49:3 : c'est la première goutte, car il n'avait jamais vu d'émission de sa vie."
    },
    {
-    "q": "Selon Rachi, que signifie « les filles marchaient sur le mur » dans la bénédiction de Joseph ?",
+    "q": "Selon Rachi, que signifie « les filles marchaient sur le mur » dans la bénédiction de Joseph ?",
     "a": "Que les filles d'Égypte le regardaient",
     "w": [
      "Que les filles de Canaan marchaient sur le chemin",
@@ -529,7 +529,7 @@
     "proof": [
      "בנות מצרים"
     ],
-    "x": "Rachi sur Genèse 49:22 : les filles d'Égypte marchaient sur le mur pour regarder sa beauté ; chacune jetait un bijou pour qu'il la regarde."
+    "x": "Rachi sur Genèse 49:22 : les filles d'Égypte marchaient sur le mur pour regarder sa beauté ; chacune jetait un bijou pour qu'il la regarde."
    }
   ]
  }

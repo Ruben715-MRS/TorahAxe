@@ -453,7 +453,7 @@ function mknFillCampSheet(box, id) {
             t('tools.mkn_tribe_camp', { head: headTribe.fr, n: mknFmtInt(M.campTotal(tribe.side, 'nb1')) })
         ];
         mknFillSheet(box, {
-            fr: tribe.fr, he: tribe.he, ref: side.ref + ' ; Nombres 1:20-46 ; 26:5-51',
+            fr: tribe.fr, he: tribe.he, ref: side.ref + ' ; Nombres 1:20-46 ; 26:5-51',
             dims: t('tools.mkn_camp_' + tribe.side) + (side.head === tribe.id ? ' · ' + t('tools.mkn_banner_head') : ''),
             text: t('tools.mkn_tribe_text', { color: tribe.colorFr, sign: tribe.sign }), facts: facts
         });
@@ -757,7 +757,7 @@ const MKN_ZOOMS = {
         const lines = oneLine ? M.TSITS.oneLine : M.TSITS.lines;
         lines.forEach((line, i) => {
             const text = mknSvg('text', { x: 110, y: oneLine ? 43 : 44 + i * 26, 'font-size': oneLine ? 28 : 26, 'text-anchor': 'middle', class: 'mkn-engraving', lang: 'he', direction: 'rtl' }, svg, line);
-            text.setAttribute('style', 'font-family: var(--torah-font);');
+            text.setAttribute('style', 'font-family : var(--torah-font);');
         });
         mknDim(svg, 222, 10, 222, oneLine ? 54 : 78, t('tools.mkn_two_fingers'), 7);
         wrap.appendChild(svg);
@@ -771,7 +771,7 @@ const MKN_ZOOMS = {
             wrap.appendChild(block);
         });
         mknPara(wrap, T.halakha);
-        mknPara(wrap, t('tools.mkn_source', { src: 'Soucca 5a ; Chabbat 63b ; Rambam, Klei HaMikdash 9:1' }), 'tool-small hcal-source');
+        mknPara(wrap, t('tools.mkn_source', { src: 'Soucca 5a ; Chabbat 63b ; Rambam, Klei HaMikdash 9:1' }), 'tool-small hcal-source');
         return wrap;
     },
     // Le bord de la robe : clochettes d'or et grenades en alternance.

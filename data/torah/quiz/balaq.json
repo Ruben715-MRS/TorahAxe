@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Quel roi de Moab, fils de Cippor, envoie des messagers à Balaam ?",
+    "q": "Quel roi de Moab, fils de Cippor, envoie des messagers à Balaam ?",
     "a": {
      "t": "Balak",
      "he": "בָּלָק"
@@ -30,7 +30,7 @@
     "x": "Il a su tout ce qu'Israël avait fait aux Amorréens, et Moab a grand peur."
    },
    {
-    "q": "Qui voit l'ange du Seigneur sur la route, avant Balaam ?",
+    "q": "Qui voit l'ange du Seigneur sur la route, avant Balaam ?",
     "a": "L'ânesse de Balaam",
     "w": [
      "Les princes de Moab",
@@ -44,7 +44,7 @@
     "x": "Elle se serre contre le mur et froisse le pied de Balaam."
    },
    {
-    "q": "Que dit Balaam de dresser, avant de bénir Israël sur les hauteurs ?",
+    "q": "Que dit Balaam de dresser, avant de bénir Israël sur les hauteurs ?",
     "a": "Sept autels, avec sept taureaux et sept béliers",
     "w": [
      "Douze autels, avec douze taureaux et douze agneaux",
@@ -59,21 +59,21 @@
     "x": "Balak fait ce qu'a dit Balaam, et offrent un taureau et un bélier sur chaque autel."
    },
    {
-    "q": "Que dit Balaam en voyant les tentes d'Israël dans le désert ?",
-    "a": "« Qu'elles sont belles tes tentes, ô Jacob ! »",
+    "q": "Que dit Balaam en voyant les tentes d'Israël dans le désert ?",
+    "a": "« Qu'elles sont belles tes tentes, ô Jacob ! »",
     "w": [
-     "« Que sont grandes tes armées, ô Jacob ! »",
-     "« Que sont fortes tes murailles, ô Israël ! »",
-     "« Que sont nombreux tes troupeaux, ô Jacob ! »"
+     "« Que sont grandes tes armées, ô Jacob ! »",
+     "« Que sont fortes tes murailles, ô Israël ! »",
+     "« Que sont nombreux tes troupeaux, ô Jacob ! »"
     ],
     "ref": "24:5",
     "proof": [
      "Qu'elles sont belles tes tentes"
     ],
-    "x": "« Tes demeures, ô Israël ! »"
+    "x": "« Tes demeures, ô Israël ! »"
    },
    {
-    "q": "Que dit Balaam de ce peuple, de la cime des rochers ?",
+    "q": "Que dit Balaam de ce peuple, de la cime des rochers ?",
     "a": "Il vit solitaire et ne se confond pas avec les nations",
     "w": [
      "Il est nombreux comme les étoiles du ciel et le sable de la mer",
@@ -87,7 +87,7 @@
     "x": "Balaam le voit du haut des collines."
    },
    {
-    "q": "Que voit Balaam sur la route, quand le Seigneur lui dessille les yeux ?",
+    "q": "Que voit Balaam sur la route, quand le Seigneur lui dessille les yeux ?",
     "a": "L'ange du Seigneur, l'épée nue à la main",
     "w": [
      "Une colonne de feu, la verge dressée",
@@ -101,7 +101,7 @@
     "x": "Il s'incline et se prosterne sur sa face."
    },
    {
-    "q": "Que dit Balaam à Balak : « comment maudirais-je celui que Dieu n'a point maudit » ?",
+    "q": "Que dit Balaam à Balak : « comment maudirais-je celui que Dieu n'a point maudit » ?",
     "a": "Qu'il ne peut pas maudire Israël",
     "w": [
      "Qu'il peut bénir Israël moyennant paiement",
@@ -112,10 +112,10 @@
     "proof": [
      "Comment maudirais-je celui que Dieu n'a point maudit"
     ],
-    "x": "Comment menacerait-il, quand l'Éternel est sans colère ?"
+    "x": "Comment menacerait-il, quand l'Éternel est sans colère ?"
    },
    {
-    "q": "Où Balak conduit-il Balaam la deuxième fois, où dressent-ils sept autels ?",
+    "q": "Où Balak conduit-il Balaam la deuxième fois, où dressent-ils sept autels ?",
     "a": "Au plateau de Çofîm, sur la crête du Pisga",
     "w": [
      "Aux hauteurs de Baal, sur la crête du Hermon",
@@ -129,7 +129,7 @@
     "x": "Ils offrent un taureau et un bélier sur chaque autel."
    },
    {
-    "q": "Qu'est-ce qui s'empare de Balaam, quand il voit les tribus d'Israël déployées ?",
+    "q": "Qu'est-ce qui s'empare de Balaam, quand il voit les tribus d'Israël déployées ?",
     "a": "L'esprit divin",
     "w": [
      "La peur de Balak",
@@ -143,7 +143,7 @@
     "x": "Il porte ses regards sur le camp."
    },
    {
-    "q": "Où Balak conduit-il Balaam, le matin, la première fois, d'où il voit les dernières lignes du peuple ?",
+    "q": "Où Balak conduit-il Balaam, le matin, la première fois, d'où il voit les dernières lignes du peuple ?",
     "a": "Sur les hauteurs de Baal",
     "w": [
      "Sur les hauteurs de Moab",
@@ -159,7 +159,7 @@
   ],
   "2": [
    {
-    "q": "Combien de fois Balaam a-t-il frappé son ânesse, selon ses paroles ?",
+    "q": "Combien de fois Balaam a-t-il frappé son ânesse, selon ses paroles ?",
     "a": "À trois reprises",
     "w": [
      "À sept reprises",
@@ -173,7 +173,7 @@
     "x": "Le Seigneur ouvre la bouche de l'ânesse, qui parle à Balaam."
    },
    {
-    "q": "À quoi Moab compare-t-il la multitude d'Israël, en parlant aux anciens de Madian ?",
+    "q": "À quoi Moab compare-t-il la multitude d'Israël, en parlant aux anciens de Madian ?",
     "a": "À un bœuf qui fourrage l'herbe des champs",
     "w": [
      "À une nuée de sauterelles qui dévore les récoltes du pays",
@@ -187,7 +187,7 @@
     "x": "« Bientôt cette multitude aura fourragé tous nos alentours. »"
    },
    {
-    "q": "De quelle ville Balaam, fils de Beor, est-il originaire, au bord du fleuve ?",
+    "q": "De quelle ville Balaam, fils de Beor, est-il originaire, au bord du fleuve ?",
     "a": {
      "t": "Pethor",
      "he": "פְּתוֹר"
@@ -213,7 +213,7 @@
     "x": "Balak y envoie des messagers pour le mander."
    },
    {
-    "q": "Que dit Balaam de Dieu, dans sa seconde déclaration ?",
+    "q": "Que dit Balaam de Dieu, dans sa seconde déclaration ?",
     "a": "Dieu n'est pas un mortel pour mentir ni un fils d'Adam pour se raviser",
     "w": [
      "Dieu est un roi qui se repent après sa colère et revient sur ses décisions",
@@ -224,10 +224,10 @@
     "proof": [
      "Dieu n'est pas un mortel"
     ],
-    "x": "Est-ce lui qui parle et ne tient point parole ?"
+    "x": "Est-ce lui qui parle et ne tient point parole ?"
    },
    {
-    "q": "Que dit Balaam à Balak de tout ce que dira l'Éternel ?",
+    "q": "Que dit Balaam à Balak de tout ce que dira l'Éternel ?",
     "a": "Qu'il doit le faire",
     "w": [
      "Qu'il doit le taire",
@@ -238,10 +238,10 @@
     "proof": [
      "je dois le faire"
     ],
-    "x": "« Ne t'avais-je pas fait cette déclaration ? »"
+    "x": "« Ne t'avais-je pas fait cette déclaration ? »"
    },
    {
-    "q": "Avec quoi les anciens de Moab et de Madian arrivent-ils chez Balaam ?",
+    "q": "Avec quoi les anciens de Moab et de Madian arrivent-ils chez Balaam ?",
     "a": "Avec les honoraires de la divination",
     "w": [
      "Avec les chameaux de Balak",
@@ -255,7 +255,7 @@
     "x": "Ils transmettent les paroles de Balak."
    },
    {
-    "q": "Que dit Balaam aux officiers de Balak le matin, après la nuit de réflexion ?",
+    "q": "Que dit Balaam aux officiers de Balak le matin, après la nuit de réflexion ?",
     "a": "« Retournez dans votre pays, car l'Éternel n'a pas voulu me permettre de partir »",
     "w": [
      "« Restez dans ce pays, car l'Éternel n'a pas encore voulu me répondre »",
@@ -269,7 +269,7 @@
     "x": "Il s'était levé le matin."
    },
    {
-    "q": "Que dit Balaam de sa mission, dans sa deuxième déclaration ?",
+    "q": "Que dit Balaam de sa mission, dans sa deuxième déclaration ?",
     "a": "Qu'il a reçu mission de bénir, et ne peut le dédire",
     "w": [
      "Qu'il a reçu mission de maudire, et ne peut le taire",
@@ -283,7 +283,7 @@
     "x": "Il a béni, il ne peut le dédire."
    },
    {
-    "q": "À quel animal Balaam compare-t-il l'élan d'Israël, qui dévore les peuples ?",
+    "q": "À quel animal Balaam compare-t-il l'élan d'Israël, qui dévore les peuples ?",
     "a": "Au réêm",
     "w": [
      "Au lion",
@@ -297,12 +297,12 @@
     "x": "Quand Dieu l'a fait sortir de l'Égypte."
    },
    {
-    "q": "Que dit Balak à Balaam, en lui reprochant de ne pas être venu ?",
-    "a": "« Ne t'avais-je pas appelé par un premier message ? »",
+    "q": "Que dit Balak à Balaam, en lui reprochant de ne pas être venu ?",
+    "a": "« Ne t'avais-je pas appelé par un premier message ? »",
     "w": [
-     "« Ne t'avais-je pas annoncé par un seul prophète ? »",
-     "« Ne t'avais-je pas envoyé par un grand cortège ? »",
-     "« Ne t'avais-je pas commandé par un fort décret ? »"
+     "« Ne t'avais-je pas annoncé par un seul prophète ? »",
+     "« Ne t'avais-je pas envoyé par un grand cortège ? »",
+     "« Ne t'avais-je pas commandé par un fort décret ? »"
     ],
     "ref": "22:37",
     "proof": [
@@ -313,7 +313,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, pourquoi Balak a-t-il peur d'Israël ?",
+    "q": "Selon Rachi, pourquoi Balak a-t-il peur d'Israël ?",
     "a": "Parce que deux rois dont on se croyait sûr, Sihôn et Og, n'ont pu leur résister",
     "w": [
      "Parce qu'Israël avait détruit les murs de Jéricho et de toute la plaine",
@@ -324,10 +324,10 @@
     "proof": [
      "אלו שני מלכים"
     ],
-    "x": "Rachi sur Nombres 22:2 : « ces deux rois sur lesquels nous comptions n'ont pas tenu devant eux ; nous, à plus forte raison ! »."
+    "x": "Rachi sur Nombres 22:2 : « ces deux rois sur lesquels nous comptions n'ont pas tenu devant eux ; nous, à plus forte raison ! »."
    },
    {
-    "q": "Selon Rachi, pourquoi Dieu a-t-il fait résider sa présence sur un païen méchant comme Balaam ?",
+    "q": "Selon Rachi, pourquoi Dieu a-t-il fait résider sa présence sur un païen méchant comme Balaam ?",
     "a": "Pour que les nations ne puissent pas dire qu'elles auraient été meilleures avec un prophète",
     "w": [
      "Pour que Balaam devienne le prophète d'Israël pour les générations",
@@ -338,10 +338,10 @@
     "proof": [
      "כדי שלא יהיה פתחון פה לאמות"
     ],
-    "x": "Rachi sur Nombres 22:5 : pour que les nations n'aient pas de prétexte pour dire : si nous avions eu des prophètes, nous serions revenus au bien."
+    "x": "Rachi sur Nombres 22:5 : pour que les nations n'aient pas de prétexte pour dire : si nous avions eu des prophètes, nous serions revenus au bien."
    },
    {
-    "q": "Selon Rachi, que montre le fait que Balaam selle lui-même son ânesse ?",
+    "q": "Selon Rachi, que montre le fait que Balaam selle lui-même son ânesse ?",
     "a": "Que la haine fait passer par-dessus les règles de la dignité",
     "w": [
      "Que Balaam était pauvre et n'avait pas de serviteur à son service",
@@ -352,10 +352,10 @@
     "proof": [
      "השנאה מקלקלת את השורה"
     ],
-    "x": "Rachi sur Nombres 22:21 : la haine corrompt la règle : il a sellé lui-même ; Abraham avait fait de même pour accomplir l'ordre divin."
+    "x": "Rachi sur Nombres 22:21 : la haine corrompt la règle : il a sellé lui-même ; Abraham avait fait de même pour accomplir l'ordre divin."
    },
    {
-    "q": "Selon Rachi, que signifie « trois fois » (shalosh regalim) que l'ânesse dit à Balaam ?",
+    "q": "Selon Rachi, que signifie « trois fois » (shalosh regalim) que l'ânesse dit à Balaam ?",
     "a": "Une allusion aux trois fêtes de pèlerinage que le peuple célèbre chaque année",
     "w": [
      "Une allusion aux trois patriarches qu'il avait voulu maudire en son cœur",
@@ -366,10 +366,10 @@
     "proof": [
      "שלש רגלים"
     ],
-    "x": "Rachi sur Nombres 22:28 : il lui fait allusion : tu veux déraciner une nation qui célèbre trois pèlerinages par an ?"
+    "x": "Rachi sur Nombres 22:28 : il lui fait allusion : tu veux déraciner une nation qui célèbre trois pèlerinages par an ?"
    },
    {
-    "q": "Selon Rachi, qui est « celui qui écrase les sommités de Moab » dans la prophétie de Balaam ?",
+    "q": "Selon Rachi, qui est « celui qui écrase les sommités de Moab » dans la prophétie de Balaam ?",
     "a": "David",
     "w": [
      "Josué",
@@ -380,24 +380,24 @@
     "proof": [
      "זה דוד"
     ],
-    "x": "Rachi sur Nombres 24:17 : c'est David, dont il est dit : « il les coucha à terre et les mesura avec deux cordes pour en faire mourir »."
+    "x": "Rachi sur Nombres 24:17 : c'est David, dont il est dit : « il les coucha à terre et les mesura avec deux cordes pour en faire mourir »."
    },
    {
-    "q": "Selon Rachi, que répond Dieu à Balaam qui voulait maudire Israël depuis sa propre place ?",
-    "a": "« Ce peuple est béni » : on ne maudit pas, comme on dit à la guêpe : ni ton miel ni ton dard",
+    "q": "Selon Rachi, que répond Dieu à Balaam qui voulait maudire Israël depuis sa propre place ?",
+    "a": "« Ce peuple est béni » : on ne maudit pas, comme on dit à la guêpe : ni ton miel ni ton dard",
     "w": [
-     "« Ce peuple est faible » : on ne maudit pas, comme on dit à l'abeille : ni ta cire ni ton essaim",
-     "« Ce peuple est saint » : on ne maudit pas, comme on dit au lion : ni ta force ni ta griffe",
-     "« Ce peuple est nombreux » : on ne maudit pas, comme on dit au loup : ni ta faim ni ta dent"
+     "« Ce peuple est faible » : on ne maudit pas, comme on dit à l'abeille : ni ta cire ni ton essaim",
+     "« Ce peuple est saint » : on ne maudit pas, comme on dit au lion : ni ta force ni ta griffe",
+     "« Ce peuple est nombreux » : on ne maudit pas, comme on dit au loup : ni ta faim ni ta dent"
     ],
     "ref": "22:12",
     "proof": [
      "לצרעה לא מדבשך ולא מעקצך"
     ],
-    "x": "Rachi sur Nombres 22:12 : « maudis-les de chez toi » ; « ne maudis pas le peuple » ; « alors bénis-les » ; « ils n'ont pas besoin de ta bénédiction : il est béni » ; comme on dit à la guêpe : ni ton miel ni ton dard."
+    "x": "Rachi sur Nombres 22:12 : « maudis-les de chez toi » ; « ne maudis pas le peuple » ; « alors bénis-les » ; « ils n'ont pas besoin de ta bénédiction : il est béni » ; comme on dit à la guêpe : ni ton miel ni ton dard."
    },
    {
-    "q": "Selon Rachi, que signifie « du sommet des rochers je le vois » ?",
+    "q": "Selon Rachi, que signifie « du sommet des rochers je le vois » ?",
     "a": "Que Balaam voit leurs origines, solides comme les rochers, par les pères et les mères",
     "w": [
      "Que Balaam voit leur avenir, brillant comme les astres, par les rois et les prêtres",
@@ -408,10 +408,10 @@
     "proof": [
      "כצורים וגבעות"
     ],
-    "x": "Rachi sur Nombres 23:9 : je regarde leurs débuts et leurs racines : je les vois solides et forts comme les rochers et les collines, par les pères et les mères."
+    "x": "Rachi sur Nombres 23:9 : je regarde leurs débuts et leurs racines : je les vois solides et forts comme les rochers et les collines, par les pères et les mères."
    },
    {
-    "q": "Selon Rachi, que signifie « Il n'aperçoit point d'iniquité en Jacob » ?",
+    "q": "Selon Rachi, que signifie « Il n'aperçoit point d'iniquité en Jacob » ?",
     "a": "Que Dieu ne scrute pas leurs fautes de près",
     "w": [
      "Que Dieu ne punit pas leurs fautes du tout",
@@ -422,24 +422,24 @@
     "proof": [
      "אינו מדקדק אחריהם"
     ],
-    "x": "Rachi sur Nombres 23:21 : quand ils transgressent ses paroles, il ne les surveille pas de près pour examiner leurs iniquités."
+    "x": "Rachi sur Nombres 23:21 : quand ils transgressent ses paroles, il ne les surveille pas de près pour examiner leurs iniquités."
    },
    {
-    "q": "Selon Rachi, que signifie « l'amitié d'un roi le protège » (terouat melekh bo) ?",
-    "a": "Un langage d'affection : la Présence de leur roi est au milieu d'eux",
+    "q": "Selon Rachi, que signifie « l'amitié d'un roi le protège » (terouat melekh bo) ?",
+    "a": "Un langage d'affection : la Présence de leur roi est au milieu d'eux",
     "w": [
-     "Un langage de crainte : l'armée de leur roi est autour d'eux",
-     "Un langage de fête : la musique de leur roi est parmi eux",
-     "Un langage de guerre : le glaive de leur roi est sur eux"
+     "Un langage de crainte : l'armée de leur roi est autour d'eux",
+     "Un langage de fête : la musique de leur roi est parmi eux",
+     "Un langage de guerre : le glaive de leur roi est sur eux"
     ],
     "ref": "23:21",
     "proof": [
      "לשון חבה ורעות"
     ],
-    "x": "Rachi sur Nombres 23:21 : un langage d'amour et d'amitié : la Présence de leur Roi est parmi eux."
+    "x": "Rachi sur Nombres 23:21 : un langage d'amour et d'amitié : la Présence de leur Roi est parmi eux."
    },
    {
-    "q": "Selon Rachi, pourquoi Balaam dit-il « qu'elles sont belles tes tentes » ?",
+    "q": "Selon Rachi, pourquoi Balaam dit-il « qu'elles sont belles tes tentes » ?",
     "a": "Parce qu'il voit que leurs entrées ne se font pas face",
     "w": [
      "Parce qu'il voit que leurs toits sont décorés d'or",
@@ -450,7 +450,7 @@
     "proof": [
      "פתחיהם שאינן מכונין"
     ],
-    "x": "Rachi sur Nombres 24:5 : il voit que leurs portes ne sont pas alignées en face les unes des autres : nul ne regarde chez son voisin."
+    "x": "Rachi sur Nombres 24:5 : il voit que leurs portes ne sont pas alignées en face les unes des autres : nul ne regarde chez son voisin."
    }
   ]
  }

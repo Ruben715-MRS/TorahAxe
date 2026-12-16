@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Quel jour les enfants d'Israël partent-ils de Ramsès ?",
+    "q": "Quel jour les enfants d'Israël partent-ils de Ramsès ?",
     "a": "Le quinzième jour du premier mois, le lendemain de la Pâque",
     "w": [
      "Le premier jour du premier mois, à l'aube de l'année",
@@ -19,7 +19,7 @@
     "x": "Ils sortent triomphants, à la vue de toute l'Égypte."
    },
    {
-    "q": "Quel âge avait Aaron lorsqu'il mourut à Hor-la-Montagne ?",
+    "q": "Quel âge avait Aaron lorsqu'il mourut à Hor-la-Montagne ?",
     "a": "Cent vingt-trois ans",
     "w": [
      "Cent vingt ans",
@@ -33,7 +33,7 @@
     "x": "Aaron monte sur la montagne par ordre de l'Éternel et y meurt."
    },
    {
-    "q": "Combien de villes de refuge les Israélites doivent-ils donner aux Lévites, pour le meurtrier ?",
+    "q": "Combien de villes de refuge les Israélites doivent-ils donner aux Lévites, pour le meurtrier ?",
     "a": "Six villes",
     "w": [
      "Trois villes",
@@ -47,7 +47,7 @@
     "x": "Le meurtrier s'y retire."
    },
    {
-    "q": "Combien de villes les Israélites ajoutent-ils aux six villes de refuge, pour les Lévites ?",
+    "q": "Combien de villes les Israélites ajoutent-ils aux six villes de refuge, pour les Lévites ?",
     "a": "Quarante-deux villes",
     "w": [
      "Douze villes",
@@ -61,7 +61,7 @@
     "x": "Les Lévites ont ainsi quarante-huit villes en tout, avec leurs banlieues."
    },
    {
-    "q": "Que ne peut pas faire un témoin unique, dans un cas d'homicide ?",
+    "q": "Que ne peut pas faire un témoin unique, dans un cas d'homicide ?",
     "a": "Faire condamner une personne à mort par sa déposition",
     "w": [
      "Faire acquitter un accusé de meurtre",
@@ -75,7 +75,7 @@
     "x": "C'est sur une déclaration de témoins qu'on fait mourir l'assassin."
    },
    {
-    "q": "Que Moïse inscrit-il, sur l'ordre de l'Éternel, au début de la paracha ?",
+    "q": "Que Moïse inscrit-il, sur l'ordre de l'Éternel, au début de la paracha ?",
     "a": "Les départs et les stations des enfants d'Israël",
     "w": [
      "Les noms et les familles des enfants d'Israël",
@@ -89,7 +89,7 @@
     "x": "Voici leurs stations et leurs départs."
    },
    {
-    "q": "Que trouvent les Israélites à Élim, après être partis de Mara ?",
+    "q": "Que trouvent les Israélites à Élim, après être partis de Mara ?",
     "a": "Douze sources d'eau et soixante-dix palmiers",
     "w": [
      "Sept puits d'eau et douze figuiers",
@@ -103,7 +103,7 @@
     "x": "Ils s'y campent."
    },
    {
-    "q": "Que doit-on anéantir quand on aura chassé les habitants du pays ?",
+    "q": "Que doit-on anéantir quand on aura chassé les habitants du pays ?",
     "a": "Leurs symboles, leurs idoles de métal et leurs hauts-lieux",
     "w": [
      "Leurs maisons, leurs champs et leurs villes",
@@ -117,7 +117,7 @@
     "x": "Il faut ruiner tous leurs hauts-lieux."
    },
    {
-    "q": "Quel explorateur est nommé pour la tribu de Juda, parmi ceux qui partageront le pays ?",
+    "q": "Quel explorateur est nommé pour la tribu de Juda, parmi ceux qui partageront le pays ?",
     "a": {
      "t": "Caleb",
      "he": "כָּלֵב"
@@ -143,7 +143,7 @@
     "x": "Il est fils de Yefounné."
    },
    {
-    "q": "Que dit la Torah du meurtrier qui a frappé avec un instrument de fer, et la victime est morte ?",
+    "q": "Que dit la Torah du meurtrier qui a frappé avec un instrument de fer, et la victime est morte ?",
     "a": "C'est un assassin, qui doit être mis à mort",
     "w": [
      "C'est un imprudent, qui doit être exilé",
@@ -159,7 +159,7 @@
   ],
   "2": [
    {
-    "q": "À quelle date Aaron meurt-il, la quarantième année du départ d'Égypte ?",
+    "q": "À quelle date Aaron meurt-il, la quarantième année du départ d'Égypte ?",
     "a": "Le premier jour du cinquième mois",
     "w": [
      "Le premier jour du septième mois",
@@ -173,7 +173,7 @@
     "x": "C'est la quarantième année du départ des Israélites du pays d'Égypte."
    },
    {
-    "q": "Quel désert forme le côté méridional du pays de Canaan, sur la lisière d'Édom ?",
+    "q": "Quel désert forme le côté méridional du pays de Canaan, sur la lisière d'Édom ?",
     "a": {
      "t": "Cîn",
      "he": "צִן"
@@ -199,7 +199,7 @@
     "x": "Cette limite du midi commence à la pointe orientale de la mer Salée."
    },
    {
-    "q": "Quelle est la frontière occidentale du pays de Canaan ?",
+    "q": "Quelle est la frontière occidentale du pays de Canaan ?",
     "a": "La grande mer",
     "w": [
      "Le Jourdain",
@@ -213,7 +213,7 @@
     "x": "La grande mer sert de frontière occidentale."
    },
    {
-    "q": "Combien de villes de refuge sont données en deçà du Jourdain, et combien en Canaan ?",
+    "q": "Combien de villes de refuge sont données en deçà du Jourdain, et combien en Canaan ?",
     "a": "Trois en deçà du Jourdain et trois dans le pays de Canaan",
     "w": [
      "Deux en deçà du Jourdain et quatre en Canaan",
@@ -227,7 +227,7 @@
     "x": "Elles seront villes de refuge."
    },
    {
-    "q": "Qui apprend l'arrivée des enfants d'Israël, alors qu'il habite au midi du pays de Canaan ?",
+    "q": "Qui apprend l'arrivée des enfants d'Israël, alors qu'il habite au midi du pays de Canaan ?",
     "a": "Le Cananéen, roi d'Arad",
     "w": [
      "Le roi d'Édom, frère d'Israël",
@@ -241,7 +241,7 @@
     "x": "Il apprend l'arrivée des enfants d'Israël."
    },
    {
-    "q": "Que seront les habitants épargnés, si Israël ne les dépossède pas ?",
+    "q": "Que seront les habitants épargnés, si Israël ne les dépossède pas ?",
     "a": "Des épines dans les yeux et des aiguillons aux flancs",
     "w": [
      "Des alliés dans les guerres et des frères aux fêtes",
@@ -255,7 +255,7 @@
     "x": "Ils vexeront Israël dans le pays."
    },
    {
-    "q": "Où aboutit la limite du pays, en descendant le long du Jourdain ?",
+    "q": "Où aboutit la limite du pays, en descendant le long du Jourdain ?",
     "a": "À la mer Salée",
     "w": [
      "À la grande mer",
@@ -269,7 +269,7 @@
     "x": "Tel est le territoire, avec ses limites."
    },
    {
-    "q": "À quoi serviront les banlieues des villes données aux Lévites ?",
+    "q": "À quoi serviront les banlieues des villes données aux Lévites ?",
     "a": "À leur bétail, à leurs biens et à tous les besoins de leur vie",
     "w": [
      "À leurs fêtes, à leurs offrandes et à tous les rites de leur culte",
@@ -283,7 +283,7 @@
     "x": "Les villes servent à l'habitation."
    },
    {
-    "q": "Que dit la Torah de la terre où le sang a coulé ?",
+    "q": "Que dit la Torah de la terre où le sang a coulé ?",
     "a": "Qu'elle ne peut être lavée que par le sang de celui qui l'a versé",
     "w": [
      "Qu'elle ne peut être labourée que par la main de celui qui l'a vendue",
@@ -297,7 +297,7 @@
     "x": "On ne souille pas le pays où l'on demeure."
    },
    {
-    "q": "Avec qui se marient les filles de Celofhad, comme l'Éternel l'avait ordonné ?",
+    "q": "Avec qui se marient les filles de Celofhad, comme l'Éternel l'avait ordonné ?",
     "a": "Avec les fils de leurs oncles",
     "w": [
      "Avec les fils de leurs frères",
@@ -313,7 +313,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, pourquoi la Torah écrit-elle la liste des étapes du désert ?",
+    "q": "Selon Rachi, pourquoi la Torah écrit-elle la liste des étapes du désert ?",
     "a": "Pour montrer la bonté de Dieu, qui ne les a pas fait errer sans cesse pendant quarante ans",
     "w": [
      "Pour montrer que le peuple a péché à chaque étape",
@@ -324,10 +324,10 @@
     "proof": [
      "חסדיו של מקום"
     ],
-    "x": "Rachi sur Nombres 33:1 : pour faire connaître les bontés de Dieu : bien qu'il ait décrété de les faire errer, ils n'ont pas été ballottés d'étape en étape pendant les quarante années."
+    "x": "Rachi sur Nombres 33:1 : pour faire connaître les bontés de Dieu : bien qu'il ait décrété de les faire errer, ils n'ont pas été ballottés d'étape en étape pendant les quarante années."
    },
    {
-    "q": "Selon Rachi, que signifie « Aaron mourut sur l'ordre de l'Éternel » ?",
+    "q": "Selon Rachi, que signifie « Aaron mourut sur l'ordre de l'Éternel » ?",
     "a": "Qu'il est mort par un baiser divin",
     "w": [
      "Qu'il est mort sur un ordre de Moïse",
@@ -338,10 +338,10 @@
     "proof": [
      "מת בנשיקה"
     ],
-    "x": "Rachi sur Nombres 33:38 : « sur l'ordre de l'Éternel » nous enseigne qu'il est mort par un baiser."
+    "x": "Rachi sur Nombres 33:38 : « sur l'ordre de l'Éternel » nous enseigne qu'il est mort par un baiser."
    },
    {
-    "q": "Selon Rachi, pourquoi la Torah indique-t-elle les limites du pays ?",
+    "q": "Selon Rachi, pourquoi la Torah indique-t-elle les limites du pays ?",
     "a": "Parce que de nombreuses mitsvot ne s'appliquent que dans le pays, il faut en connaître les frontières",
     "w": [
      "Parce que Moïse devait tracer la carte des tribus",
@@ -352,10 +352,10 @@
     "proof": [
      "מצות נוהגות בארץ"
     ],
-    "x": "Rachi sur Nombres 34:2 : puisque de nombreuses mitsvot s'appliquent dans le pays et non hors du pays, il fallait écrire les limites pour dire : de ces frontières vers l'intérieur."
+    "x": "Rachi sur Nombres 34:2 : puisque de nombreuses mitsvot s'appliquent dans le pays et non hors du pays, il fallait écrire les limites pour dire : de ces frontières vers l'intérieur."
    },
    {
-    "q": "Selon Rachi, que ne peut-on pas faire dans la banlieue (migrach) des villes lévitiques ?",
+    "q": "Selon Rachi, que ne peut-on pas faire dans la banlieue (migrach) des villes lévitiques ?",
     "a": "Y construire une maison, y planter une vigne ou y semer",
     "w": [
      "Y faire paître du bétail ou y marcher",
@@ -366,10 +366,10 @@
     "proof": [
      "אין רשאין לבנות"
     ],
-    "x": "Rachi sur Nombres 35:2 : la banlieue est un espace libre autour de la ville, pour l'embellir : on n'a pas le droit d'y bâtir une maison, d'y planter une vigne ni d'y semer."
+    "x": "Rachi sur Nombres 35:2 : la banlieue est un espace libre autour de la ville, pour l'embellir : on n'a pas le droit d'y bâtir une maison, d'y planter une vigne ni d'y semer."
    },
    {
-    "q": "Selon Rachi, pourquoi le meurtrier reste-t-il dans la ville de refuge jusqu'à la mort du grand prêtre ?",
+    "q": "Selon Rachi, pourquoi le meurtrier reste-t-il dans la ville de refuge jusqu'à la mort du grand prêtre ?",
     "a": "Parce que le grand prêtre fait résider la Présence et allonge les jours, alors que le meurtrier les raccourcit",
     "w": [
      "Parce que le grand prêtre doit juger chaque meurtrier",
@@ -380,10 +380,10 @@
     "proof": [
      "להשרות שכינה"
     ],
-    "x": "Rachi sur Nombres 35:25 : le grand prêtre est là pour faire résider la Présence en Israël et pour prolonger leurs jours ; le meurtrier raccourcit la vie : il ne mérite pas de paraître devant lui."
+    "x": "Rachi sur Nombres 35:25 : le grand prêtre est là pour faire résider la Présence en Israël et pour prolonger leurs jours ; le meurtrier raccourcit la vie : il ne mérite pas de paraître devant lui."
    },
    {
-    "q": "Selon Rachi, que signifie « les Égyptiens enterraient » (mekabrim) leurs premiers-nés ?",
+    "q": "Selon Rachi, que signifie « les Égyptiens enterraient » (mekabrim) leurs premiers-nés ?",
     "a": "Qu'ils étaient accaparés par leur deuil",
     "w": [
      "Qu'ils étaient occupés par leur fête",
@@ -394,10 +394,10 @@
     "proof": [
      "טרודים באבלם"
     ],
-    "x": "Rachi sur Nombres 33:4 : ils étaient absorbés par leur deuil."
+    "x": "Rachi sur Nombres 33:4 : ils étaient absorbés par leur deuil."
    },
    {
-    "q": "Selon Rachi, que signifie « vous les dépossèderez » (vehorashtem) ?",
+    "q": "Selon Rachi, que signifie « vous les dépossèderez » (vehorashtem) ?",
     "a": "Vous les chasserez",
     "w": [
      "Vous les vendrez",
@@ -408,24 +408,24 @@
     "proof": [
      "וגרשתם"
     ],
-    "x": "Rachi sur Nombres 33:52 : et vous les chasserez."
+    "x": "Rachi sur Nombres 33:52 : et vous les chasserez."
    },
    {
-    "q": "Selon Rachi, que signifie « vous choisirez » (vehikrītem) les villes d'asile ?",
-    "a": "Un langage de préparation : vous les préparerez",
+    "q": "Selon Rachi, que signifie « vous choisirez » (vehikrītem) les villes d'asile ?",
+    "a": "Un langage de préparation : vous les préparerez",
     "w": [
-     "Un langage de pardon : vous les accorderez",
-     "Un langage de justice : vous les jugerez",
-     "Un langage de fête : vous les célébrerez"
+     "Un langage de pardon : vous les accorderez",
+     "Un langage de justice : vous les jugerez",
+     "Un langage de fête : vous les célébrerez"
     ],
     "ref": "35:11",
     "proof": [
      "לשון הזמנה"
     ],
-    "x": "Rachi sur Nombres 35:11 : « hikrah » est un langage de préparation."
+    "x": "Rachi sur Nombres 35:11 : « hikrah » est un langage de préparation."
    },
    {
-    "q": "Selon Rachi, pourquoi le meurtrier reste-t-il en exil jusqu'à la mort du grand prêtre ?",
+    "q": "Selon Rachi, pourquoi le meurtrier reste-t-il en exil jusqu'à la mort du grand prêtre ?",
     "a": "Parce que le grand prêtre prolonge les jours, et que le meurtrier les raccourcit",
     "w": [
      "Parce que le grand prêtre juge les causes, et que le meurtrier les complique",
@@ -436,10 +436,10 @@
     "proof": [
      "להאריך ימיהם"
     ],
-    "x": "Rachi sur Nombres 35:25 : le grand prêtre vient pour faire résider la Présence en Israël et prolonger leurs jours ; le meurtrier vient la retirer."
+    "x": "Rachi sur Nombres 35:25 : le grand prêtre vient pour faire résider la Présence en Israël et prolonger leurs jours ; le meurtrier vient la retirer."
    },
    {
-    "q": "Selon Rachi, qui est « toute fille héritière » dans la loi du mariage ?",
+    "q": "Selon Rachi, qui est « toute fille héritière » dans la loi du mariage ?",
     "a": "Celle dont le père n'avait pas de fils",
     "w": [
      "Celle dont le père avait plusieurs fils",
@@ -450,7 +450,7 @@
     "proof": [
      "שלא היה בן לאביה"
     ],
-    "x": "Rachi sur Nombres 36:8 : celle dont le père n'avait pas de fils."
+    "x": "Rachi sur Nombres 36:8 : celle dont le père n'avait pas de fils."
    }
   ]
  }

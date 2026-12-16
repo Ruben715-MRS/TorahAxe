@@ -6,7 +6,7 @@
 const MOTION_EASE = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
 
 function motionReduced() {
-    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion : reduce)').matches);
 }
 
 // --- FRISE : les repères glissent vers leur nouvelle place ---------------------------------------------

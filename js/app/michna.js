@@ -550,7 +550,7 @@ function michnaRenderText(tr) {
             if (target) {
                 target.classList.add('is-flash');
                 setTimeout(() => target.classList.remove('is-flash'), 1600);
-                if (target.scrollIntoView) target.scrollIntoView({ block: 'center', behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+                if (target.scrollIntoView) target.scrollIntoView({ block: 'center', behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion : reduce)').matches ? 'auto' : 'smooth' });
             }
         }
         michnaLoadTalmudRefs();
@@ -628,5 +628,5 @@ function michnaGo(delta) {
 
 function michnaScrollTop() {
     const screen = toolEl('screen-tool-michna');
-    if (screen && screen.scrollTo) screen.scrollTo({ top: 0, behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    if (screen && screen.scrollTo) screen.scrollTo({ top: 0, behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion : reduce)').matches ? 'auto' : 'smooth' });
 }

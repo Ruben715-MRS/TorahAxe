@@ -50,13 +50,13 @@
         if (!isText(c.id) || !/^[a-z0-9-]+$/.test(c.id)) tag('id absent ou invalide');
         if (!isText(c.fr)) tag('fr absent');
         if (c.he !== undefined && !isText(c.he)) tag('he vide');
-        if (c.originale !== undefined && !(c.originale && isText(c.originale.langue) && isText(c.originale.texte))) tag('originale : { langue, texte } attendu');
-        if (FIDELITES.indexOf(c.fidelite) === -1) tag('fidelite : « texte » ou « resume »');
+        if (c.originale !== undefined && !(c.originale && isText(c.originale.langue) && isText(c.originale.texte))) tag('originale : { langue, texte } attendu');
+        if (FIDELITES.indexOf(c.fidelite) === -1) tag('fidelite : « texte » ou « resume »');
         if (!isText(c.auteur)) tag('auteur absent');
         if (!isText(c.epoque)) tag('epoque absente');
         if (!isText(c.contexte)) tag('contexte absent');
         if (!isText(c.explication)) tag('explication absente');
-        if (c.themes !== undefined && !(Array.isArray(c.themes) && c.themes.every(isText))) tag('themes : liste de textes');
+        if (c.themes !== undefined && !(Array.isArray(c.themes) && c.themes.every(isText))) tag('themes : liste de textes');
         if (!Array.isArray(c.sources) || !c.sources.length) tag('au moins une source');
         else c.sources.forEach(function (s, i) {
             if (!s || SOURCE_TYPES.indexOf(s.type) === -1) { tag('source ' + (i + 1) + ' : type inconnu'); return; }
@@ -69,12 +69,12 @@
             if (!ok) tag('source ' + (i + 1) + ' : open invalide pour le type ' + s.type);
         });
         if (c.quand !== undefined) {
-            if (!Array.isArray(c.quand) || !c.quand.length) tag('quand : liste non vide');
+            if (!Array.isArray(c.quand) || !c.quand.length) tag('quand : liste non vide');
             else c.quand.forEach(function (w) {
-                if (!w || MONTHS.indexOf(w.mois) === -1) { tag('quand : mois inconnu'); return; }
-                if (w.du !== undefined && !(w.du >= 1 && w.du <= 30)) tag('quand : du invalide');
-                if (w.au !== undefined && !(w.au >= 1 && w.au <= 30)) tag('quand : au invalide');
-                if (w.du !== undefined && w.au !== undefined && w.du > w.au) tag('quand : du > au');
+                if (!w || MONTHS.indexOf(w.mois) === -1) { tag('quand : mois inconnu'); return; }
+                if (w.du !== undefined && !(w.du >= 1 && w.du <= 30)) tag('quand : du invalide');
+                if (w.au !== undefined && !(w.au >= 1 && w.au <= 30)) tag('quand : au invalide');
+                if (w.du !== undefined && w.au !== undefined && w.du > w.au) tag('quand : du > au');
             });
         }
         return p;

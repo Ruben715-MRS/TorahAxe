@@ -311,7 +311,7 @@ const SD_RAYONS = [
         { key: 'g:chabbat-minha', he: 'מנחה', group: 'chabbat-minha' },
         { key: 'g:chabbat-seouda-3', he: 'שלישית', group: 'chabbat-seouda-3' },
         { key: 'g:motsei-chabbat', he: 'הבדלה', group: 'motsei-chabbat' },
-        { key: 'g:zemirot-chabbat', he: 'זמירות', group: 'zemirot-chabbat', recueil: true, unit: 'chants, du vendredi soir au samedi soir : choisissez le moment' },
+        { key: 'g:zemirot-chabbat', he: 'זמירות', group: 'zemirot-chabbat', recueil: true, unit: 'chants, du vendredi soir au samedi soir : choisissez le moment' },
         { key: 'g:michnayot-chabbat', he: 'משניות', group: 'michnayot-chabbat' },
         { key: 'g:pirkei-avot', he: 'אבות', group: 'pirkei-avot' }
     ] },
@@ -333,7 +333,7 @@ const SD_RAYONS = [
         { key: 'g:azharot', he: 'אזהרות', group: 'azharot' },
         { key: 'x:hanouka', he: 'חנוכה', title: 'Hanouka', ids: ['hanouka-allumage', 'hanouka-maoz-tsour', 'hanouka-yoshev-besseter', 'hanouka-chacharit', 'hanouka-zemer-chabbat'] },
         { key: 'x:pourim', he: 'פורים', title: 'Pourim', ids: ['pourim-zakhor', 'pourim-meguila', 'pourim-chochanat-yaakov', 'pourim-jour', 'pourim-qerovets'] },
-        { key: 't:esther', he: 'אסתר', tanakh: 'esther', title: 'Méguilat Esther', desc: 'Dans le Tanakh : le texte, la traduction française, les résumés et le défilement automatique' },
+        { key: 't:esther', he: 'אסתר', tanakh: 'esther', title: 'Méguilat Esther', desc: 'Dans le Tanakh : le texte, la traduction française, les résumés et le défilement automatique' },
         { key: 'x:nissan', he: 'ניסן', title: 'Nissan', ids: ['nissan-ilanot', 'nissan-etude'] },
         { key: 's:omer', he: 'עומר', ids: ['omer'] }
     ] },
@@ -341,7 +341,7 @@ const SD_RAYONS = [
         { key: 'x:selihot', he: 'סליחות', title: 'Sélihot des jeûnes', ids: ['jeune-guedalia', 'jeune-tevet', 'jeune-esther', 'jeune-tamouz'] },
         { key: 's:jeune-tora', he: 'קריאה', ids: ['jeune-tora'] },
         { key: 's:selihot-generales', he: 'סליחות', ids: ['selihot-generales'] },
-        { key: 't:eikha', he: 'איכה', tanakh: 'lamentations', title: 'Méguilat Eikha (Ticha BéAv)', desc: 'Dans le Tanakh : le texte, la traduction française, les résumés et le défilement automatique' },
+        { key: 't:eikha', he: 'איכה', tanakh: 'lamentations', title: 'Méguilat Eikha (Ticha BéAv)', desc: 'Dans le Tanakh : le texte, la traduction française, les résumés et le défilement automatique' },
         { key: 'g:tichabav-arvit', he: 'ערבית ט׳ באב', group: 'tichabav-arvit' },
         { key: 'g:tichabav-chacharit', he: 'שחרית ט׳ באב', group: 'tichabav-chacharit' },
         { key: 'g:tichabav-minha', he: 'מנחה ט׳ באב', group: 'tichabav-minha' },
@@ -527,7 +527,7 @@ function sdSearchDraw(box, query) {
         const row = rows.filter(r => r.ids.length === 1 && r.ids[0] === h.id)[0];
         box.appendChild(sdRowButton({ he: row ? row.he : sdShortHe(h.he), title: h.fr, desc: sdCleanTitle(h.groupFr) }, () => sdOpen([h.id], h.fr, null, row ? row.rayonCtx : null)));
     });
-    if (hits.length > SD_SEARCH_MAX) box.appendChild(sdEl('p', 'sd-sheet-note', (hits.length - SD_SEARCH_MAX) + ' autres résultats : précisez la recherche.'));
+    if (hits.length > SD_SEARCH_MAX) box.appendChild(sdEl('p', 'sd-sheet-note', (hits.length - SD_SEARCH_MAX) + ' autres résultats : précisez la recherche.'));
 }
 
 // Une ligne de rayon, complétée d'après l'index : { key, he, title, ids, desc }.
@@ -537,7 +537,7 @@ function sdRowInfo(row) {
     if (row.group) {
         const g = sdIndex.groups.filter(x => x.id === row.group)[0];
         if (!g) return null;
-        return { key: row.key, he: row.he, title: sdCleanTitle(g.fr), ids: g.sections.map(x => x.id), recueil: !!row.recueil, desc: row.unit ? g.sections.length + ' ' + row.unit : g.sections.length > 1 ? g.sections.length + ' parties : tout lire d\'un trait, ou partie par partie' : '', group: g.id };
+        return { key: row.key, he: row.he, title: sdCleanTitle(g.fr), ids: g.sections.map(x => x.id), recueil: !!row.recueil, desc: row.unit ? g.sections.length + ' ' + row.unit : g.sections.length > 1 ? g.sections.length + ' parties : tout lire d\'un trait, ou partie par partie' : '', group: g.id };
     }
     const ids = row.ids.map(sdRiteId);
     const found = ids.map(sdFindSection).filter(Boolean);
@@ -599,11 +599,11 @@ function sdSeasonItems(ctx) {
     }
     if (!f.yomTov && civilWeekday === 6 && ctx.weekday === 0) add('g:motsei-chabbat', 'Havdala et prières du samedi soir');
     if (ctx.omer > 0) add('s:omer', t('tools.sd_note_omer', { n: ctx.omer }));
-    if (f.rc) add('g:roch-hodech', 'C\'est Roch \'Hodesh : Hallel, Moussaf, Barkhi nafchi…');
+    if (f.rc) add('g:roch-hodech', 'C\'est Roch \'Hodesh : Hallel, Moussaf, Barkhi nafchi…');
     if (f.ch) add('g:hol-hamoed', 'Hallel et Moussaf');
     const fastIds = { guedalia: 'jeune-guedalia', tevet10: 'jeune-tevet', esther: 'jeune-esther', tamouz17: 'jeune-tamouz' };
     if (ctx.fast && fastIds[ctx.fast]) add('x:selihot', 'Sélihot du jeûne d\'aujourd\'hui', [fastIds[ctx.fast]]);
-    if (f.hanukkah) add('x:hanouka', 'Pendant Hanouka : l\'allumage, Al hanissim, Hallel');
+    if (f.hanukkah) add('x:hanouka', 'Pendant Hanouka : l\'allumage, Al hanissim, Hallel');
     else { const d = daysTo('Kislev', 25); if (d > 0 && d <= 14) add('x:hanouka', d === 1 ? 'Demain soir' : 'Dans ' + d + ' jours'); }
     const purimMonth = HebrewCalendarCore.leap(h.year) ? 'AdarII' : 'Adar';
     if (f.purim) { add('x:pourim', 'C\'est Pourim'); add('t:esther', 'Le texte de la Méguila, dans le Tanakh'); }
@@ -621,7 +621,7 @@ function sdSeasonItems(ctx) {
     const toTishri = h.month === 'Elul' ? next('Tishri', 15, h.year + 1) : next('Tishri', 15);
     const festival = f.pesach ? 'Pessah' : f.sukkot || f.shemini ? 'Souccot' : f.shavuot ? 'Chavouot' : '';
     const upcoming = [['Pessah', next('Nisan', 15)], ['Chavouot', next('Sivan', 6)], ['Souccot', toTishri]].filter(x => x[1] > 0 && x[1] <= 15)[0];
-    if (festival) add('g:regalim', 'Amida, Moussaf et mizmorim : ' + festival);
+    if (festival) add('g:regalim', 'Amida, Moussaf et mizmorim : ' + festival);
     else if (upcoming) add('g:regalim', upcoming[0] + (upcoming[1] === 1 ? ' : demain' : ' : dans ' + upcoming[1] + ' jours'));
     const lev = sdPlace ? zmLevanaInfo(sdPlace, ZmanimCore.civilDateOf(sdPlace.tz, Clock.now()), h, zmStoredOpts()) : null;
     if (lev) add('s:birkat-halevana', lev);
@@ -1356,7 +1356,7 @@ function sdAddInterFab(wrap) {
     fab.id = 'sd-fab';
     fab.setAttribute('aria-haspopup', 'dialog');
     fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>';   // icône fixe
-    fab.appendChild(document.createTextNode('Puis-je répondre ?'));
+    fab.appendChild(document.createTextNode('Puis-je répondre ?'));
     fab.onclick = () => { const pl = sdReadingPlace(); sdOpenInterruptions(InterruptionsCore.rowForPlace(pl.id, pl.bk), true); };
     wrap.appendChild(fab);
 }
@@ -1368,9 +1368,9 @@ function sdOpenInterruptions(rowId, detected) {
     sdLoadInter().then(data => {
         let cur = data.rows.find(r => r.id === rowId) || null;
         let view = 'list';
-        sdSheet('Puis-je répondre ?', (body) => {
+        sdSheet('Puis-je répondre ?', (body) => {
             const where = sdEl('div', 'sd-ix-where');
-            const lab = sdEl('label', 'sd-ix-label', 'Où en êtes-vous dans la prière ?');
+            const lab = sdEl('label', 'sd-ix-label', 'Où en êtes-vous dans la prière ?');
             lab.setAttribute('for', 'sd-ix-row');
             where.appendChild(lab);
             const sel = sdEl('select', 'sd-ix-select');
@@ -1378,7 +1378,7 @@ function sdOpenInterruptions(rowId, detected) {
             if (!cur) { const o = sdEl('option', '', 'Choisir un moment…'); o.value = ''; sel.appendChild(o); }
             data.rows.forEach(r => { const o = sdEl('option', '', r.fr); o.value = r.id; if (cur && r.id === cur.id) o.selected = true; sel.appendChild(o); });
             where.appendChild(sel);
-            const hint = sdEl('p', 'sd-ix-hint', cur && detected ? 'Détecté d\'après votre lecture : changez-le si besoin.' : '');
+            const hint = sdEl('p', 'sd-ix-hint', cur && detected ? 'Détecté d\'après votre lecture : changez-le si besoin.' : '');
             where.appendChild(hint);
             body.appendChild(where);
             const tabs = sdEl('div', 'sd-seg-btns sd-ix-views');
@@ -1391,14 +1391,14 @@ function sdOpenInterruptions(rowId, detected) {
             const out = sdEl('div', 'sd-ix-out');
             out.setAttribute('aria-live', 'polite');
             body.appendChild(out);
-            const note = sdEl('p', 'sd-ix-note', 'Tableau écrit par le rav Yits\'haq Yossef chalita, tel qu\'imprimé dans le siddour Maguen Avot ; transcrit pour l\'application. « Idem » : comme la case du dessus. En cas de doute, demandez à votre rabbin.');
+            const note = sdEl('p', 'sd-ix-note', 'Tableau écrit par le rav Yits\'haq Yossef chalita, tel qu\'imprimé dans le siddour Maguen Avot ; transcrit pour l\'application. « Idem » : comme la case du dessus. En cas de doute, demandez à votre rabbin.');
             body.appendChild(note);
             sel.onchange = () => { cur = data.rows.find(r => r.id === sel.value) || null; hint.textContent = ''; const blank = sel.querySelector('option[value=""]'); if (blank && cur) blank.remove(); draw(); };
             function draw() {
                 tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view ? 'true' : 'false'));
                 toolClear(out);
                 if (view === 'grid') { out.appendChild(sdIxGrid(data, cur)); return; }
-                if (!cur) { out.appendChild(sdEl('p', 'sd-ix-empty', 'Choisissez le moment de la prière où vous êtes : la liste de ce que vous pouvez dire s\'affiche ici.')); return; }
+                if (!cur) { out.appendChild(sdEl('p', 'sd-ix-empty', 'Choisissez le moment de la prière où vous êtes : la liste de ce que vous pouvez dire s\'affiche ici.')); return; }
                 const n = InterruptionsCore.tally(cur);
                 const sum = sdEl('p', 'sd-ix-sum');
                 [['o', n.o + ' oui'], ['c', n.c + ' avec limite'], ['n', n.n + ' non']].forEach(([c, txt]) => sum.appendChild(sdEl('span', 'sd-ix-pill ' + SD_IX_PILL[c][1], txt)));
@@ -1419,7 +1419,7 @@ function sdOpenInterruptions(rowId, detected) {
             }
             draw();
         });
-    }).catch(() => sdSheet('Puis-je répondre ?', (body) => body.appendChild(sdEl('p', 'sd-info', 'Le tableau n\'a pas pu être chargé. Vérifiez votre connexion.'))));
+    }).catch(() => sdSheet('Puis-je répondre ?', (body) => body.appendChild(sdEl('p', 'sd-info', 'Le tableau n\'a pas pu être chargé. Vérifiez votre connexion.'))));
 }
 // La vue « comme dans le livre » : moments en lignes, cas en colonnes, première colonne et en-têtes fixes, cases en couleur.
 function sdIxGrid(data, cur) {
@@ -1491,7 +1491,7 @@ function sdSkipButton() {
     const b = sdEl('button', 'sd-skip-btn');
     b.type = 'button';
     b.appendChild(sdEl('span', 'sd-skip-main', 'Aller directement à la remise du Séfer Torah et au Moussaf'));
-    b.appendChild(sdEl('span', 'sd-skip-sub', 'Usage de nombreuses communautés séfarades à Roch \'Hodech : on s\'arrête ici'));
+    b.appendChild(sdEl('span', 'sd-skip-sub', 'Usage de nombreuses communautés séfarades à Roch \'Hodech : on s\'arrête ici'));
     b.appendChild(sdEl('span', 'sd-skip-arrow', '\u2193'));
     b.onclick = sdSkipToTorahReturn;
     return b;
@@ -1550,7 +1550,7 @@ function sdOpenReading(dayOverride) {
             head.appendChild(sdEl('p', 'sd-reading-title', title));
             if (parasha) { const he = sdEl('p', 'sd-reading-he', 'פרשת ' + parasha.he); he.lang = 'he'; he.dir = 'rtl'; head.appendChild(he); }
             if (parasha && r.shabbat) head.appendChild(sdEl('p', 'sd-reading-when', 'Paracha ' + parasha.fr + '.'));
-            if (next.fixed !== sdCtx.fixed) head.appendChild(sdEl('p', 'sd-reading-when', 'Pas de lecture aujourd\'hui. Prochaine lecture : ' + sdCivilLabel(next.fixed) + '.'));
+            if (next.fixed !== sdCtx.fixed) head.appendChild(sdEl('p', 'sd-reading-when', 'Pas de lecture aujourd\'hui. Prochaine lecture : ' + sdCivilLabel(next.fixed) + '.'));
             else if (hanDay && r.day !== todayDay) head.appendChild(sdEl('p', 'sd-reading-when', 'Ce n\'est pas la lecture d\'aujourd\'hui (' + (todayDay === 1 ? '1er' : todayDay + 'e') + ' jour).'));
             body.appendChild(head);
             if (hanDay) {
@@ -1568,7 +1568,7 @@ function sdOpenReading(dayOverride) {
                     days.appendChild(b);
                 }
                 body.appendChild(days);
-                body.appendChild(sdEl('p', 'sd-info', 'On appelle trois hommes (Cohen, Lévi, Israël) : chaque jour de Hanouka, on lit dans la section Nasso l\'offrande du chef de tribu de ce jour. Après la lecture, on dit le demi-Kaddich.'));
+                body.appendChild(sdEl('p', 'sd-info', 'On appelle trois hommes (Cohen, Lévi, Israël) : chaque jour de Hanouka, on lit dans la section Nasso l\'offrande du chef de tribu de ce jour. Après la lecture, on dit le demi-Kaddich.'));
             }
             const list = TorahReadingCore.aliyot(r, data, { special: sdSpecial, cholHamoed: sdChm, shabbatHanukkah: sdShabbatHan, yomTov: sdYomTov });
             if (!list) { body.appendChild(sdEl('p', 'sd-info', 'La lecture de ' + SD_READING_NAMES[r.kind] + ' n\'est pas encore dans l\'application.')); return; }
@@ -1603,14 +1603,14 @@ function sdOpenReading(dayOverride) {
                 } else if (r.kind === 'yomTov') {
                     const simhat = list[0].book === 5;
                     body.appendChild(sdEl('p', 'sd-info', simhat
-                        ? 'Sim\'hat Torah : on lit « Vézot haBérakha » (Deutéronome 33-34) dans le premier Séfer Torah, en répétant les montées pour que chacun soit appelé, « Béréchit » (Hatan Béréchit) dans le deuxième, et le maftir dans le troisième. La haftara est dans « Explorer › Lectures ».'
-                        : (r.shabbat ? 'Chabbat : sept montées' : 'Cinq montées') + ' dans le premier Séfer Torah ; le maftir lit dans le second les sacrifices du Moussaf de la fête. La haftara est dans « Explorer › Lectures ».'));
+                        ? 'Sim\'hat Torah : on lit « Vézot haBérakha » (Deutéronome 33-34) dans le premier Séfer Torah, en répétant les montées pour que chacun soit appelé, « Béréchit » (Hatan Béréchit) dans le deuxième, et le maftir dans le troisième. La haftara est dans « Explorer › Lectures ».'
+                        : (r.shabbat ? 'Chabbat : sept montées' : 'Cinq montées') + ' dans le premier Séfer Torah ; le maftir lit dans le second les sacrifices du Moussaf de la fête. La haftara est dans « Explorer › Lectures ».'));
                 } else if (r.kind === 'cholHamoed') {
-                    if (r.shabbat) body.appendChild(sdEl('p', 'sd-info', 'Chabbat : sept montées dans le premier Séfer Torah ; le maftir lit dans le second le sacrifice de Moussaf du jour de la fête. La haftara est dans « Explorer › Lectures ».'));
+                    if (r.shabbat) body.appendChild(sdEl('p', 'sd-info', 'Chabbat : sept montées dans le premier Séfer Torah ; le maftir lit dans le second le sacrifice de Moussaf du jour de la fête. La haftara est dans « Explorer › Lectures ».'));
                     else body.appendChild(sdEl('p', 'sd-info', r.festival === 'pesach'
-                        ? 'On sort deux Sifré Torah : trois montées dans le premier, la quatrième lit dans le second les sacrifices de Moussaf de Pessah (Nombres 28:19-25).'
+                        ? 'On sort deux Sifré Torah : trois montées dans le premier, la quatrième lit dans le second les sacrifices de Moussaf de Pessah (Nombres 28:19-25).'
                         : 'La quatrième montée reprend le début de la lecture, comme l\'usage le veut pour un jour de \'Hol HaMoèd.'));
-                    body.appendChild(sdEl('p', 'sd-ix-note', 'La lecture dépend du lieu (Israël ou diaspora) et du jour de la semaine où commence la fête : elle se décale quand Chabbat tombe pendant \'Hol HaMoèd.'));
+                    body.appendChild(sdEl('p', 'sd-ix-note', 'La lecture dépend du lieu (Israël ou diaspora) et du jour de la semaine où commence la fête : elle se décale quand Chabbat tombe pendant \'Hol HaMoèd.'));
                 }
             });
         }).catch(() => { toolClear(body); body.appendChild(sdEl('p', 'sd-info', 'La lecture n\'a pas pu être chargée. Vérifiez votre connexion.')); });
@@ -1644,8 +1644,8 @@ function sdGuestFr(st) {
     const people = [x.who, st.kids ? x.kids : '', st.married && x.spouse ? x.spouse : ''].filter(Boolean);
     const list = people.length > 1 ? people.slice(0, -1).join(', ') + ', ' + people[people.length - 1] : people[0];
     return 'Que le Miséricordieux bénisse ' + x.host + ' : ' + list + ' et tout ce qui est ' + x.his + ', ' + (st.kids ? 'par des enfants qui vivent et des biens qui se multiplient' : 'par des biens qui se multiplient')
-        + '. Bénis, Éternel, ' + x.poss + ' force, et agrée l\'œuvre de ' + x.poss2 + ' mains. Que ' + x.poss2 + ' biens et les nôtres prospèrent et soient proches de la ville ; que ne se présente ni devant ' + x.obj
-        + ' ni devant nous aucune occasion de faute ni pensée de péché. Qu\'' + (x.s === 'il' ? 'il soit ' : x.s === 'elle' ? 'elle soit ' : 'ils soient ') + x.joy + ' tous les jours, dans la richesse et l\'honneur, dès maintenant et pour toujours ; '
+        + '. Bénis, Éternel, ' + x.poss + ' force, et agrée l\'œuvre de ' + x.poss2 + ' mains. Que ' + x.poss2 + ' biens et les nôtres prospèrent et soient proches de la ville ; que ne se présente ni devant ' + x.obj
+        + ' ni devant nous aucune occasion de faute ni pensée de péché. Qu\'' + (x.s === 'il' ? 'il soit ' : x.s === 'elle' ? 'elle soit ' : 'ils soient ') + x.joy + ' tous les jours, dans la richesse et l\'honneur, dès maintenant et pour toujours ; '
         + x.shame + '. Amen, qu\'il en soit ainsi.';
 }
 function sdGuestPara(html, fr, host) {
@@ -1660,7 +1660,7 @@ function sdGuestPara(html, fr, host) {
 function sdGuestBlock() {
     const fold = sdEl('details', 'sd-fold sd-guest');
     const sum = sdEl('summary');
-    sum.appendChild(sdEl('span', 'sd-fold-lab', 'Si l\'on est invité : bénédiction de l\'hôte'));
+    sum.appendChild(sdEl('span', 'sd-fold-lab', 'Si l\'on est invité : bénédiction de l\'hôte'));
     const he = sdEl('span', 'sd-fold-he', 'הָרַחֲמָן הוּא יְבָרֵךְ…');
     he.lang = 'he'; he.dir = 'rtl';
     sum.appendChild(he);
@@ -1670,7 +1670,7 @@ function sdGuestBlock() {
     const draw = () => {
         const st = sdGuestState();
         toolClear(text);
-        sdGuestPara(SD_GUEST_TABLE, 'Que le Miséricordieux bénisse cette table sur laquelle nous avons mangé, qu\'Il y dispose tous les délices du monde, et qu\'elle soit comme la table d\'Abraham notre père : que tout affamé en mange et tout assoiffé en boive, et qu\'aucun bien n\'y manque jamais, à tout jamais. Amen.', text);
+        sdGuestPara(SD_GUEST_TABLE, 'Que le Miséricordieux bénisse cette table sur laquelle nous avons mangé, qu\'Il y dispose tous les délices du monde, et qu\'elle soit comme la table d\'Abraham notre père : que tout affamé en mange et tout assoiffé en boive, et qu\'aucun bien n\'y manque jamais, à tout jamais. Amen.', text);
         sdGuestPara(sdGuestHe(st), sdGuestFr(st), text);
         ctrls.querySelectorAll('button[data-k]').forEach(b => b.setAttribute('aria-pressed', String(st[b.dataset.k]) === b.dataset.v ? 'true' : 'false'));
         const mar = ctrls.querySelector('.sd-guest-married');
@@ -1698,12 +1698,12 @@ function sdGuestBlock() {
         r.appendChild(seg);
         ctrls.appendChild(r);
     };
-    row('Qui nous reçoit ?', 'who', [['m', 'Un homme'], ['f', 'Une femme'], ['c', 'Un couple']]);
-    row('Marié(e) ?', 'married', [['true', 'Oui'], ['false', 'Non']], 'sd-guest-married');
-    row('Des enfants ?', 'kids', [['true', 'Oui'], ['false', 'Non']]);
+    row('Qui nous reçoit ?', 'who', [['m', 'Un homme'], ['f', 'Une femme'], ['c', 'Un couple']]);
+    row('Marié(e) ?', 'married', [['true', 'Oui'], ['false', 'Non']], 'sd-guest-married');
+    row('Des enfants ?', 'kids', [['true', 'Oui'], ['false', 'Non']]);
     fold.appendChild(ctrls);
     fold.appendChild(text);
-    fold.appendChild(sdEl('p', 'sd-var-note', 'Texte du Consistoire ; les accords (femme, couple, sans enfants, non marié) sont faits par l\'application.'));
+    fold.appendChild(sdEl('p', 'sd-var-note', 'Texte du Consistoire ; les accords (femme, couple, sans enfants, non marié) sont faits par l\'application.'));
     draw();
     return fold;
 }
@@ -1711,15 +1711,15 @@ function sdGuestBlock() {
 // --- Les « Haraḥaman » des occasions : le marié et la mariée, la Brit Mila (Birkat haMazon séfarade) ----------------------------------------
 // Texte du Consistoire (« En présence d'un 'Hatan », « Lors d'une Brit Mila »). Chaque bloc s'ouvre tout seul quand la case correspondante du Zimoun est cochée.
 const SD_OCCASIONS = [
-    { key: 'wed', label: 'Mariage : bénédiction du marié et de la mariée', first: 'הָרַחֲמָן הוּא יְבָרֵךְ…',
+    { key: 'wed', label: 'Mariage : bénédiction du marié et de la mariée', first: 'הָרַחֲמָן הוּא יְבָרֵךְ…',
       paras: [
         ['<b>הָרַחֲמָן</b> הוּא יְבָרֵךְ אֶת הֶחָתָן וְהַכַּלָּה, בְּבָנִים זְכָרִים שֶׁל קַיָּמָא, לַעֲבוֹדָתוֹ יִתְבָּרַךְ:', 'Que le Miséricordieux bénisse le marié et la mariée, par des fils qui perpétueront la lignée, pour Son service, béni soit-Il.'],
         ['<b>הָרַחֲמָן</b> הוּא יְבָרֵךְ אֶת כָּל הַמְסֻבִּין בַּשֻּׁלְחָן הַזֶּה, וְיִתֵּן לָנוּ הַקָּדוֹשׁ בָּרוּךְ הוּא, כָּל מִשְׁאֲלוֹת לִבֵּנוּ לְטוֹבָה:', 'Que le Miséricordieux bénisse tous ceux qui sont attablés à cette table, et que le Saint, béni soit-Il, nous accorde pour le bien tous les désirs de notre cœur.']
       ] },
-    { key: 'brit', label: 'Brit Mila : bénédictions du repas de circoncision', first: 'הָרַחֲמָן הוּא יְבָרֵךְ…',
+    { key: 'brit', label: 'Brit Mila : bénédictions du repas de circoncision', first: 'הָרַחֲמָן הוּא יְבָרֵךְ…',
       paras: [
         ['<b>הָרַחֲמָן</b> הוּא יְבָרֵךְ אֶת בַּעַל הַבַּיִת הַזֶּה, אֲבִי הַבֵּן, הוּא וְאִשְׁתּוֹ הַיּוֹלֶדֶת, מֵעַתָּה וְעַד עוֹלָם:', 'Que le Miséricordieux bénisse le maître de cette maison, père de l\'enfant, lui et son épouse qui vient d\'accoucher, dès maintenant et à jamais.'],
-        ['<b>הָרַחֲמָן</b> הוּא יְבָרֵךְ אֶת הַיֶּלֶד הַנּוֹלָד, וּכְשֵׁם שֶׁזָּכָה לַמִּילָה, כָּךְ יִזְכֶּה לְהִכָּנֵס לַתּוֹרָה וְלַחֻפָּה וּלְמִצְוֹת וּלְמַעֲשִׂים טוֹבִים, וְכֵן יְהִי רָצוֹן וְנֹאמַר אָמֵן:', 'Que le Miséricordieux bénisse l\'enfant qui vient de naître : de même qu\'il a mérité la circoncision, qu\'il mérite d\'entrer dans la Torah, sous la ‘Houpa, aux commandements et aux bonnes actions ; qu\'il en soit ainsi, et disons Amen.'],
+        ['<b>הָרַחֲמָן</b> הוּא יְבָרֵךְ אֶת הַיֶּלֶד הַנּוֹלָד, וּכְשֵׁם שֶׁזָּכָה לַמִּילָה, כָּךְ יִזְכֶּה לְהִכָּנֵס לַתּוֹרָה וְלַחֻפָּה וּלְמִצְוֹת וּלְמַעֲשִׂים טוֹבִים, וְכֵן יְהִי רָצוֹן וְנֹאמַר אָמֵן:', 'Que le Miséricordieux bénisse l\'enfant qui vient de naître : de même qu\'il a mérité la circoncision, qu\'il mérite d\'entrer dans la Torah, sous la ‘Houpa, aux commandements et aux bonnes actions ; qu\'il en soit ainsi, et disons Amen.'],
         ['<b>הָרַחֲמָן</b> הוּא יְבָרֵךְ אֶת מַעֲלַת הַסַּנְדָּק וְהַמּוֹהֵל וּשְׁאָר הַמִּשְׁתַּדְּלִים בַּמִּצְוָה, הֵם וְכָל אֲשֶׁר לָהֶם:', 'Que le Miséricordieux bénisse le sandak, le mohel et ceux qui s\'emploient à cette mitsva, eux et tout ce qui leur appartient.']
       ] }
 ];
@@ -1908,7 +1908,7 @@ function sdOpenDisplay() {
         const nm = sdSwitch('Nom divin écrit יְהֹוָה avec « אדני »', sdPrefs.name !== 'source', (on) => { sdPrefs.name = on ? 'adonai' : 'source'; sdSavePrefs(); sdRerender(); });
         nm.querySelector('button').id = 'sd-name';
         body.appendChild(nm);
-        const fabSw = sdSwitch('Bouton « Puis-je répondre ? »', sdPrefs.fab, (on) => {
+        const fabSw = sdSwitch('Bouton « Puis-je répondre ? »', sdPrefs.fab, (on) => {
             sdPrefs.fab = on;
             sdSavePrefs();
             const wrap = toolEl('sd-reader');
@@ -1953,9 +1953,9 @@ function sdOpenDisplay() {
         roleBtns.forEach(x => x.setAttribute('aria-pressed', x.dataset.role === sdRole() ? 'true' : 'false'));
         roleRow.appendChild(roleSeg);
         body.appendChild(roleRow);
-        if (sdIsWoman()) body.appendChild(sdEl('p', 'sd-sheet-note sd-opt-hint', 'Profil « Femme » : une femme n\'a pas besoin de minyan pour prier, le mode reste « Seul » ; les passages réservés au minyan sont marqués « Femme : on saute ».'));
+        if (sdIsWoman()) body.appendChild(sdEl('p', 'sd-sheet-note sd-opt-hint', 'Profil « Femme » : une femme n\'a pas besoin de minyan pour prier, le mode reste « Seul » ; les passages réservés au minyan sont marqués « Femme : on saute ».'));
         if (sdRite() === 'sefarade') {
-            const kmn = sdSwitch('Seul : ajouter « El Mélekh néeman » avant le Chéma', sdPrefs.kmn !== false, (on) => { sdPrefs.kmn = on; sdSavePrefs(); sdRerender(); });
+            const kmn = sdSwitch('Seul : ajouter « El Mélekh néeman » avant le Chéma', sdPrefs.kmn !== false, (on) => { sdPrefs.kmn = on; sdSavePrefs(); sdRerender(); });
             kmn.querySelector('button').id = 'sd-kmn';
             body.appendChild(kmn);
         }
@@ -2197,7 +2197,7 @@ function sdApplySubstitutions(nodes) {
 // Seul : les mots araméens du Targoum (Ouva lé-Tsion) ne se disent pas : estompés, jamais retirés.
 function sdAramEl(child) {
     const el = sdEl('span', 'sd-aram');
-    el.title = 'Seul : on ne dit pas le Targoum araméen.';
+    el.title = 'Seul : on ne dit pas le Targoum araméen.';
     el.appendChild(child);
     return el;
 }
@@ -2322,7 +2322,7 @@ const SD_INLINE_RUBRICS = {
     'וכשהאב הוא מברך אומר': 'Et quand c\'est le père qui bénit, il dit', 'ואביו יאמר': 'et son père dira',
     'נותן יין באצבעו בפי התינוק, וכן בפעם השניה כשחוזר לומר "ואומר לך"': 'On met du vin avec le doigt dans la bouche de l\'enfant, et de même la seconde fois quand on répète « et je te dis »',
     // Consignes courtes au milieu des textes (tous rites) : leur traduction française
-    'וממשיך הושיענו ...': 'Et l\'on continue : « Hochiénou… »', 'ואחר כך יאמר את התפלה לעלוי הנשמות': 'Ensuite on dit la prière pour l\'élévation des âmes', 'על חמשת מיני דגן—': 'Pour les cinq espèces de céréales —',
+    'וממשיך הושיענו ...': 'Et l\'on continue : « Hochiénou… »', 'ואחר כך יאמר את התפלה לעלוי הנשמות': 'Ensuite on dit la prière pour l\'élévation des âmes', 'על חמשת מיני דגן—': 'Pour les cinq espèces de céréales —',
     'על היין—': 'Pour le vin —', 'על פירות משבעת המינים—': 'Pour les fruits des sept espèces —', 'של ארץ ישראל': 'De la terre d\'Israël',
     'בחנוכה אומרים': 'À Hanouka, on dit', 'בפורים אומרים': 'À Pourim, on dit', 'בראש חדש': 'À Roch \'Hodech', 'בחוה"מ פסח': 'À \'Hol haMoèd Pessah',
     'בחוה"מ סוכות': 'À \'Hol haMoèd Souccot', 'בעשרה': 'À dix', 'האומרים קדיש – אומרים': 'Ceux qui disent le Kaddich disent',
@@ -2337,20 +2337,20 @@ const SD_INLINE_RUBRICS = {
     'ט\' באב': '9 Av', 'צום גדליה': 'jeûne de Guédalia', 'עשרה בטבת': '10 Tévet',
     'אם סיים לפני השליח ציבור – עונה אמן אחריו': 'S\'il a terminé avant l\'officiant, il répond « Amen » après lui', 'אומר העולה': 'Celui qui est appelé à la Torah dit', 'ואומר העולה': 'Et celui qui est appelé à la Torah dit',
     'וחוזר העולה': 'Et celui qui est appelé à la Torah répète', 'והעולה חוזר': 'Et celui qui est appelé à la Torah répète', 'אחד כנגד זכור ואחד כנגד שמור': 'l\'un pour « Zakhor », l\'autre pour « Chamor »',
-    'אם אין לו הדס יקח מיני בשמים אחרים': 'S\'il n\'a pas de myrte, qu\'il prenne d\'autres plantes odorantes', 'לוי - חוזר מ"ואמרת להם"': 'Lévi : on reprend à « Véamarta lahem »', 'לעיל בצום גדליה': 'voir plus haut, au jeûne de Guédalia',
-    'לעיל': 'Voir plus haut', 'אם חל בשבת יוסיף': 'Si c\'est Chabbat, on ajoute', 'מנהג ירושלים לומר בערבית של תשעה באב נחם': 'Usage de Jérusalem : à l\'office du soir du 9 Av, on dit « Na\'hem »',
-    'וממשיך: את צמח ...': 'Et l\'on continue : « Et Tsémah… »', 'וממשיכים: את צמח...': 'Et l\'on continue : « Et Tsémah… »', 'וממשיכים "את צמח" וכו\'..': 'Et l\'on continue : « Et Tsémah… »',
+    'אם אין לו הדס יקח מיני בשמים אחרים': 'S\'il n\'a pas de myrte, qu\'il prenne d\'autres plantes odorantes', 'לוי - חוזר מ"ואמרת להם"': 'Lévi : on reprend à « Véamarta lahem »', 'לעיל בצום גדליה': 'voir plus haut, au jeûne de Guédalia',
+    'לעיל': 'Voir plus haut', 'אם חל בשבת יוסיף': 'Si c\'est Chabbat, on ajoute', 'מנהג ירושלים לומר בערבית של תשעה באב נחם': 'Usage de Jérusalem : à l\'office du soir du 9 Av, on dit « Na\'hem »',
+    'וממשיך: את צמח ...': 'Et l\'on continue : « Et Tsémah… »', 'וממשיכים: את צמח...': 'Et l\'on continue : « Et Tsémah… »', 'וממשיכים "את צמח" וכו\'..': 'Et l\'on continue : « Et Tsémah… »',
     'בתשעה באב מוסיפים': 'Le 9 Av, on ajoute', 'ידלג ג"פ': 'On saute trois fois', 'שלוש פעמים': 'Trois fois',
     'שלש פעמים': 'Trois fois', 'שבע פעמים': 'Sept fois', 'ואומרים ג\' פעמים': 'On dit trois fois',
-    'ואם היה ער כל הלילה – לא יברך אלא יטול בלא ברכה': 'si l\'on est resté éveillé toute la nuit, on ne dit pas la bénédiction : on se lave les mains sans bénédiction', 'חוץ מז\' מינים': 'sauf les sept espèces', 'חוץ מן היין': 'sauf le vin',
+    'ואם היה ער כל הלילה – לא יברך אלא יטול בלא ברכה': 'si l\'on est resté éveillé toute la nuit, on ne dit pas la bénédiction : on se lave les mains sans bénédiction', 'חוץ מז\' מינים': 'sauf les sept espèces', 'חוץ מן היין': 'sauf le vin',
     '4 דקות, וי"א 8 דקות': '4 minutes, selon certains 8 minutes', 'המופיע בתפילת ערבית של חול': 'qui figure dans l\'office du soir de la semaine', 'באמרו "ופרש עלינו" יעמוד ויכוון לקבל תוספת נשמה': 'En disant « Ouféros alénou », on se lève avec l\'intention de recevoir l\'âme supplémentaire',
     'קודם שיר השירים אומרים פסוק זה': 'Avant le Cantique des Cantiques, on dit ce verset', 'ואומר המקדש': 'Et celui qui fait le Kiddouch dit', 'בתיבת איה יכוון לקבל תוספת נשמה דבחינת היום': 'Au mot « Ayé », on a l\'intention de recevoir l\'âme supplémentaire propre au jour',
-    'אומר פסוק "ואמרתם" ז\' פעמים, וי"א אותו כמנין בני הבית': 'On dit sept fois le verset « Véamartem » ; certains le disent autant de fois qu\'il y a de personnes dans la maison', 'ג\' פעמים - בבית שאין שלום בית רח"ל לא יאמרו - רבי מרדכי שרעבי זצוק"ל': 'Trois fois — dans une maison sans paix conjugale, que Dieu nous en préserve, on ne le dit pas — Rabbi Mordekhaï Charabi', 'ואחר כך אומר הש"צ חצי קדיש ...': 'Ensuite l\'officiant dit le demi-Kaddich…',
-    'ויאמר החזן קדיש תתקבל': 'Et l\'officiant dit le Kaddich « Titkabal »', 'כשיאמר "בכל" יתן שלוש מטבעות לצדקה, שתי הפרוטות הראשונות בבת אחת, וח"כ השלישית': 'En disant « Bakol », on donne trois pièces à la tsédaka : les deux premières ensemble, puis la troisième', 'בימים א ג ד ו ממשיכים יהי חסדך .. ואשרי': 'Le dimanche, le mardi, le mercredi et le vendredi, on continue avec « Yehi \'hasdékha… » puis « Achré »',
-    'בלילות החול אומרים': 'Les nuits de semaine, on dit', 'בלילות שבת וימים טובים אומרים': 'Les nuits de Chabbat et de Yom Tov, on dit', 'יש להשתדל בכל עוז שלא להפסיק בדיבור בין ברכת "המפיל" לשינה, זולת בפסוקי "קריאת שמע" ושאר פסוקים שנוהגים לומר. ואם עבר ודיבר, אין ברכתו לבטלה, ואינו חוזר ומברך. ואם צמא למים רשאי לברך "ברכת הנהנין" ולשתות אחר ברכת "המפיל". וכן רשאי לברך ברכת "אשר יצר" אחר ברכת "המפיל". וכן מותר לדבר לצורך גדול, כגון להשתיק תינוק המפריעו לישון (יחו"ד ח"ג)': 'Il faut faire tout son possible pour ne pas parler entre la bénédiction « Hamapil » et le sommeil, sauf pour les versets du Chéma et les autres versets que l\'on a l\'usage de dire. Si l\'on a parlé, la bénédiction n\'est pas vaine et l\'on ne la répète pas. Si l\'on a soif, on peut dire la bénédiction sur la boisson et boire après « Hamapil » ; de même on peut dire « Acher yatsar ». On peut aussi parler pour un besoin important, par exemple pour calmer un bébé qui empêche de dormir',
+    'אומר פסוק "ואמרתם" ז\' פעמים, וי"א אותו כמנין בני הבית': 'On dit sept fois le verset « Véamartem » ; certains le disent autant de fois qu\'il y a de personnes dans la maison', 'ג\' פעמים - בבית שאין שלום בית רח"ל לא יאמרו - רבי מרדכי שרעבי זצוק"ל': 'Trois fois — dans une maison sans paix conjugale, que Dieu nous en préserve, on ne le dit pas — Rabbi Mordekhaï Charabi', 'ואחר כך אומר הש"צ חצי קדיש ...': 'Ensuite l\'officiant dit le demi-Kaddich…',
+    'ויאמר החזן קדיש תתקבל': 'Et l\'officiant dit le Kaddich « Titkabal »', 'כשיאמר "בכל" יתן שלוש מטבעות לצדקה, שתי הפרוטות הראשונות בבת אחת, וח"כ השלישית': 'En disant « Bakol », on donne trois pièces à la tsédaka : les deux premières ensemble, puis la troisième', 'בימים א ג ד ו ממשיכים יהי חסדך .. ואשרי': 'Le dimanche, le mardi, le mercredi et le vendredi, on continue avec « Yehi \'hasdékha… » puis « Achré »',
+    'בלילות החול אומרים': 'Les nuits de semaine, on dit', 'בלילות שבת וימים טובים אומרים': 'Les nuits de Chabbat et de Yom Tov, on dit', 'יש להשתדל בכל עוז שלא להפסיק בדיבור בין ברכת "המפיל" לשינה, זולת בפסוקי "קריאת שמע" ושאר פסוקים שנוהגים לומר. ואם עבר ודיבר, אין ברכתו לבטלה, ואינו חוזר ומברך. ואם צמא למים רשאי לברך "ברכת הנהנין" ולשתות אחר ברכת "המפיל". וכן רשאי לברך ברכת "אשר יצר" אחר ברכת "המפיל". וכן מותר לדבר לצורך גדול, כגון להשתיק תינוק המפריעו לישון (יחו"ד ח"ג)': 'Il faut faire tout son possible pour ne pas parler entre la bénédiction « Hamapil » et le sommeil, sauf pour les versets du Chéma et les autres versets que l\'on a l\'usage de dire. Si l\'on a parlé, la bénédiction n\'est pas vaine et l\'on ne la répète pas. Si l\'on a soif, on peut dire la bénédiction sur la boisson et boire après « Hamapil » ; de même on peut dire « Acher yatsar ». On peut aussi parler pour un besoin important, par exemple pour calmer un bébé qui empêche de dormir',
     'אם ישן אחר חצות הלילה יאמר ברכת המפיל ללא שם ומלכות': 'Si l\'on a dormi après minuit, on dit la bénédiction « Hamapil » sans le Nom ni la Royauté', 'וחוזר ואומר': 'Et l\'on répète', 'וחוזר': 'Et l\'on répète',
     'ידגיש את הט\' של מטתו': 'On appuie sur le « Tet » de « mitato »', 'טוב לומר פסוקים אלו לפני יושב בסתר עליון': 'Il est bon de dire ces versets avant « Yochev bésséter Elyon »', 'ואומרים המנחמים': 'Les consolateurs disent',
-    'אם הם שלושה אומרים': 'S\'ils sont trois, ils disent', 'כשיאמר תיבת "את" ימזוג הכוס': 'En disant le mot « Et », on verse le vin dans la coupe', 'בימים המיוחדים: תיקון לאה, בימי בין המיצרים: תיקון רחל': 'Les jours spéciaux : Tikoun Léa ; pendant les Trois Semaines (Bein haMétsarim) : Tikoun Ra\'hel',
+    'אם הם שלושה אומרים': 'S\'ils sont trois, ils disent', 'כשיאמר תיבת "את" ימזוג הכוס': 'En disant le mot « Et », on verse le vin dans la coupe', 'בימים המיוחדים: תיקון לאה, בימי בין המיצרים: תיקון רחל': 'Les jours spéciaux : Tikoun Léa ; pendant les Trois Semaines (Bein haMétsarim) : Tikoun Ra\'hel',
     'הש"ץ אומר': 'L\'officiant dit', 'ואם הם שנים או יותר': 'S\'ils sont deux ou plus', 'כל זה יאמר ג\' פעמים.': 'On dit tout cela trois fois.',
     'בחוץ לארץ מתחילים': 'En diaspora, on commence', 'כשקורין אותו לתורה יאמר זה': 'Quand on est appelé à la Torah, on dit ceci', 'יברך על הכוס ויאמר': 'On bénit la coupe et l\'on dit',
     'אם דעתו לחזור מיד אומר': 'S\'il compte revenir tout de suite, il dit', 'המוהל מברך': 'Le Mohel bénit', 'והעומדים שם עונים': 'Et les personnes présentes répondent',
@@ -2376,7 +2376,7 @@ const SD_INLINE_RUBRICS = {
     'בחמישי בשבת': 'Le jeudi', 'בשישי בשבת': 'Le vendredi', 'לשליח ציבור': 'À l\'officiant',
     'ואומר השליח צבור חצי קדיש': 'L\'officiant dit le demi-Kaddich', 'יש המוסיפים': 'Certains ajoutent', 'יש אומרים': 'Certains disent',
     'יש נוהגים לומר': 'Certains ont l\'usage de dire', 'יש מוסיפים': 'Certains ajoutent', 'ואומר השליח ציבור קדיש': 'L\'officiant dit le Kaddich',
-    'ואומרים קדיש יהא שלמא': 'On dit le Kaddich « Yéhé Chelama »', 'הבי"ת בדגש קל': 'Le « Bet » avec un dagech léger', 'כך גרס הרע"ב, ויש גורסים להפך': 'ainsi lit Rabbi Ovadia de Bartenura ; d\'autres lisent l\'inverse',
+    'ואומרים קדיש יהא שלמא': 'On dit le Kaddich « Yéhé Chelama »', 'הבי"ת בדגש קל': 'Le « Bet » avec un dagech léger', 'כך גרס הרע"ב, ויש גורסים להפך': 'ainsi lit Rabbi Ovadia de Bartenura ; d\'autres lisent l\'inverse',
     'מזמור ליום ראשון': 'Psaume du premier jour', 'מזמור כנגד יום ראשון': 'Psaume correspondant au premier jour', 'מזמור ליום שני': 'Psaume du deuxième jour',
     'מזמור כנגד יום שני': 'Psaume correspondant au deuxième jour', 'מזמור ליום שלישי': 'Psaume du troisième jour', 'מזמור כנגד יום שלישי': 'Psaume correspondant au troisième jour',
     'מזמור ליום רביעי': 'Psaume du quatrième jour', 'מזמור כנגד יום רביעי': 'Psaume correspondant au quatrième jour', 'מזמור ליום חמישי': 'Psaume du cinquième jour',
@@ -2476,7 +2476,7 @@ Object.assign(SD_INLINE_RUBRICS, {
     'האשה אומרת': 'La femme dit',
     'האשה אומרת בלי שם ומלכות': 'La femme dit, sans le Nom ni la Royauté',
     'החזן אומר חצי קדיש': 'L\'officiant dit le demi-Kaddich',
-    'החיד"א בשם היעב"ץ, בא"ח': 'Le \'Hida au nom du Yaavets ; Ben Ich \'Haï',
+    'החיד"א בשם היעב"ץ, בא"ח': 'Le \'Hida au nom du Yaavets ; Ben Ich \'Haï',
     'הכהנים מברכים': 'Les Cohanim bénissent',
     'המזמן חוזר ואומר': 'Celui qui invite répète et dit',
     'המסבים עונים': 'Les convives répondent',
@@ -2498,7 +2498,7 @@ Object.assign(SD_INLINE_RUBRICS, {
     'ואחר כך יברך ויאכלנו בלי הסבה': 'Ensuite il bénit et le mange sans s\'accouder',
     'ואחר קריאת התורה מברך העולה': 'Et après la lecture de la Torah, celui qui est appelé bénit',
     'ואחרכך אומר החזן חצי קדיש': 'Ensuite l\'officiant dit le demi-Kaddich',
-    'ואחרכך הש"ץ אומר ברכה מעין שבע, ואין היחיד אומר אותה.': 'Ensuite l\'officiant dit la bénédiction « Méeïn chéva » ; celui qui prie seul ne la dit pas.',
+    'ואחרכך הש"ץ אומר ברכה מעין שבע, ואין היחיד אומר אותה.': 'Ensuite l\'officiant dit la bénédiction « Méeïn chéva » ; celui qui prie seul ne la dit pas.',
     'ואחרכך יאמרו המתירים קבלת מסירת המודעה, וזה נוסחה': 'Ensuite ceux qui délient acceptent la déclaration, dont voici le texte',
     'ואחרכך יאמרו השואלים': 'Ensuite ceux qui demandent l\'annulation disent',
     'ואחרכך יאמרו השואלים מודעה זו': 'Ensuite ceux qui demandent l\'annulation disent cette déclaration',
@@ -2568,7 +2568,7 @@ Object.assign(SD_INLINE_RUBRICS, {
     'יקח רימון ויאמר': 'On prend une grenade et l\'on dit',
     'יקח תמר ויאמר בקשה זו, ויכוין על האויבים התחתונים': 'On prend une datte et l\'on dit cette supplication, en visant les ennemis d\'en bas',
     'יקח תפוח מבושל בסוכר ויאמר': 'On prend une pomme cuite au sucre et l\'on dit',
-    'ירחץ ידיו וקודם שירחץ טוב לומר בקשה זו': 'On se lave les mains ; avant de se les laver, il est bon de dire cette supplication',
+    'ירחץ ידיו וקודם שירחץ טוב לומר בקשה זו': 'On se lave les mains ; avant de se les laver, il est bon de dire cette supplication',
     'ירחץ ידיו. וקודם שינגבן יגביהן כנגד פניו ויברך': 'On se lave les mains. Avant de les essuyer, on les lève à hauteur du visage et l\'on bénit',
     'יש הנוהגים למסור גם מודעה זו, שתיקן הגאון מרן החיד"א': 'Certains ont l\'usage de remettre aussi cette déclaration, composée par le Gaon Maran le \'Hida',
     'יש לצרף': 'Il faut joindre',
@@ -2637,7 +2637,7 @@ Object.assign(SD_INLINE_RUBRICS, {
     'עומדים ואומרים': 'On se tient debout et l\'on dit',
     'על של א"י': 'De la terre d\'Israël',
     'עשר פעמים.': 'Dix fois.',
-    'פיוט נאה לר\' שלמה הלוי אלקבץ ז"ל. ושמו חתום בראשו.': 'Beau piyout de Rabbi Chlomo Halévi Alkabets, de mémoire bénie ; son nom est signé en acrostiche au début des strophes.',
+    'פיוט נאה לר\' שלמה הלוי אלקבץ ז"ל. ושמו חתום בראשו.': 'Beau piyout de Rabbi Chlomo Halévi Alkabets, de mémoire bénie ; son nom est signé en acrostiche au début des strophes.',
     'פרק ל"ז': 'Chapitre 37',
     'צריך להדגיש החי"ת': 'Il faut bien marquer le « \'Het »',
     'צריך לקרוא': 'Il faut lire',
@@ -2645,12 +2645,12 @@ Object.assign(SD_INLINE_RUBRICS, {
     'קודם הקידוש יאמר בקשה זו (מלשון חכמים ח"א)': 'Avant le Kiddouch, on dit cette supplication (de « Lachon \'Hakhamim », vol. 1)',
     'קודם שיברך המוציא יאמר': 'Avant de bénir « Hamotsi », on dit',
     'קודם שיטבל הכרפס במי המלח יאמר בקשה זו (מלשון חכמים ח"א)': 'Avant de tremper le karpas dans l\'eau salée, on dit cette supplication (de « Lachon \'Hakhamim », vol. 1)',
-    'ראשי תיבות הפסוקים: קרע שטן': 'Initiales des versets : « Kera Satan »',
+    'ראשי תיבות הפסוקים: קרע שטן': 'Initiales des versets : « Kera Satan »',
     'שותה בהסיבת שמאל ואינו מברך ברכה אחרונה.': 'On boit en s\'accoudant à gauche, sans dire de bénédiction finale.',
     'שותה רביעית ומברך "על הגפן".': 'On boit une révi\'it et l\'on dit « Al haguéfen ».',
     'שותים את הכוס בהסבת שמאל.': 'On boit la coupe en s\'accoudant à gauche.',
     'תפלה שתיקן הרש"ש ז"ל לפתיחת ההיכל בראש השנה': 'Prière composée par le Rachach, de mémoire bénie, pour l\'ouverture de l\'arche à Roch Hachana',
-    'אומרים ההגדה בשמחה ובקול רם והיא ספור יציאת מצרים שהיא מצות עשה מן התורה': 'On dit la Haggada avec joie et à voix haute : c\'est le récit de la sortie d\'Égypte, commandement positif de la Torah',
+    'אומרים ההגדה בשמחה ובקול רם והיא ספור יציאת מצרים שהיא מצות עשה מן התורה': 'On dit la Haggada avec joie et à voix haute : c\'est le récit de la sortie d\'Égypte, commandement positif de la Torah',
     'אחר גמר הסעודה לוקח כל אחד מהמסבים כזית מהמצה שהייתה צפונה לאפיקומן ואוכל ממנה כזית בהסבה. וצריך לאוכלה קודם חצות הלילה.': 'Après la fin du repas, chacun des convives prend un kazaït de la matsa cachée pour l\'Afikoman et en mange un kazaït en s\'accoudant. Il faut la manger avant minuit.',
     'אם אמר מלך אוהב צדקה ומשפט ולא נזכר מיד חוזר לברכת השיבה. ואם סיים תפילתו חוזר לראש, וטוב שיעשה תנאי נדבה.': 'Si l\'on a dit « Mélekh ohev tsedaka oumichpat » et qu\'on ne s\'en souvient pas aussitôt, on reprend à la bénédiction « Hachivah ». Si l\'on a terminé sa prière, on la reprend depuis le début, et il est bon de poser la condition d\'une prière volontaire (nedava).',
     'אם בשבת שכח לומר "רצה" ונזכר לפני שהתחיל ברכת "הטוב והמטיב" יאמר': 'Si, le Chabbat, on a oublié de dire « Retsé » et qu\'on s\'en souvient avant d\'avoir commencé la bénédiction « Hatov véhamétiv », on dit',
@@ -2668,12 +2668,12 @@ Object.assign(SD_INLINE_RUBRICS, {
     'בחול אומר החזן קדיש שלם. במוצאי שבת אומר חצי קדיש ואחר כך אומרים הקהל': 'En semaine, l\'officiant dit le Kaddich complet. À la sortie de Chabbat, il dit le demi-Kaddich, puis l\'assemblée dit',
     'ביום ב\' של ר"ה יש נוהגים לומר "חון תחון" במקום הפסוקים "לעולם" וכו\'.': 'Le 2e jour de Roch Hachana, certains ont l\'usage de dire « \'Hon ta\'hon » à la place des versets « Léolam » etc.',
     'ביום השני של ראשהשנה אינו מברך "שהחיינו", אלא אם כן חל היום הראשון בשבת': 'Le deuxième jour de Roch Hachana, on ne dit pas « Chéhééhyanou », sauf si le premier jour tombait un Chabbat',
-    'בליל שני יש נוהגים לומר פיוט "חון תחון" קודם תפלת ערבית, סימן: חזק.': 'La deuxième nuit, certains ont l\'usage de dire le piyout « \'Hon ta\'hon » avant l\'office du soir ; acrostiche : « \'Hazak ».',
+    'בליל שני יש נוהגים לומר פיוט "חון תחון" קודם תפלת ערבית, סימן: חזק.': 'La deuxième nuit, certains ont l\'usage de dire le piyout « \'Hon ta\'hon » avant l\'office du soir ; acrostiche : « \'Hazak ».',
     'במקום שכלו הג\' פסיעות יעמוד ולא יחזור למקומו עד שיגיע הש"ץ לקדושה.': 'À l\'endroit où se terminent les trois pas, on reste debout et l\'on ne retourne pas à sa place avant que l\'officiant n\'arrive à la Kedoucha.',
-    'בעיר הקודש ירושלים ת"ו יש נוהגים לומר התרת קללות בנוסח זה, יעמדו השואלים לפני עשרה או שלושה יראי ה\', ויתחרטו על כל מעשיהם הרעים ויאמרו': 'Dans la ville sainte de Jérusalem (qu\'elle soit rebâtie), certains ont l\'usage de dire l\'annulation des malédictions selon ce texte : ceux qui la demandent se tiennent devant dix ou trois personnes craignant Dieu, regrettent toutes leurs mauvaises actions et disent',
+    'בעיר הקודש ירושלים ת"ו יש נוהגים לומר התרת קללות בנוסח זה, יעמדו השואלים לפני עשרה או שלושה יראי ה\', ויתחרטו על כל מעשיהם הרעים ויאמרו': 'Dans la ville sainte de Jérusalem (qu\'elle soit rebâtie), certains ont l\'usage de dire l\'annulation des malédictions selon ce texte : ceux qui la demandent se tiennent devant dix ou trois personnes craignant Dieu, regrettent toutes leurs mauvaises actions et disent',
     'בשבת יכוין באמירת ג\' תיבות "נשמת כל חי" לקבל תוספת נפש יתירה דבחינת היום.': 'Le Chabbat, en disant les trois mots « Nichmat kol haï », on a l\'intention de recevoir un supplément de « néfech » propre au jour.',
     'בשעת אמירת "מזמור לדוד" ו"לכה דודי", יהפוך פניו כנגד צד מערב, ויעמוד באימה וביראה, ויכוין לקבל עליו תוספת קדושת שבת.': 'Pendant « Mizmor leDavid » et « Lékha Dodi », on se tourne vers l\'ouest, on se tient debout avec crainte et respect, et l\'on a l\'intention d\'accueillir le supplément de sainteté du Chabbat.',
-    'גם בליל ב\' מברכים "שהחיינו", ואם אפשר טוב להביא פרי חדש על השולחן, ולכוין עליו.': 'La deuxième nuit aussi, on dit « Chéhééhyanou » ; si possible, il est bon d\'apporter un fruit nouveau sur la table et d\'avoir son intention.',
+    'גם בליל ב\' מברכים "שהחיינו", ואם אפשר טוב להביא פרי חדש על השולחן, ולכוין עליו.': 'La deuxième nuit aussi, on dit « Chéhééhyanou » ; si possible, il est bon d\'apporter un fruit nouveau sur la table et d\'avoir son intention.',
     'ואח"כ יאמר "יברכך" וכו\' עד "ואני אברכם", ואחר כל פסוק עונים הקהל "כן יהי רצון".': 'Ensuite on dit « Yévarékhékha » etc. jusqu\'à « Va\'ani avarakhem », et après chaque verset l\'assemblée répond « Ken yehi ratsone ».',
     'ואם לא אמר ובספר וכו\' ונזכר אחר שהזכיר שם ה\' בברכה, לא יחזור.': 'Si l\'on n\'a pas dit « Oubséfer » etc. et qu\'on s\'en souvient après avoir prononcé le Nom dans la bénédiction, on ne reprend pas.',
     'ואם שכח ואמר "האל הקדוש" או שהוא מסופק, ולא נזכר תוך כדי דיבור, חוזר לראש התפלה': 'Si l\'on a oublié et dit « Haël hakadoch », ou si l\'on a un doute, et qu\'on ne s\'en est pas souvenu sur-le-champ, on reprend la prière depuis le début',
@@ -2686,24 +2686,24 @@ Object.assign(SD_INLINE_RUBRICS, {
     'ותוקע תשר"ת תש"ת תר"ת פעם אחת. ויש נוהגים לתקוע תשר"ת ג\' פעמים. גם מי שלא סיים עדיין את הברכה, יפסיק תפלתו וישמע את התקיעות': 'On sonne Tachrat, Tachat, Tarat une fois. Certains ont l\'usage de sonner Tachrat trois fois. Même celui qui n\'a pas encore terminé la bénédiction interrompt sa prière et écoute les sonneries',
     'טוב לומר נוסח זה מלוקט מהזוהר הקדוש, הובא בספר "לשון חכמים" חלק א\'': 'Il est bon de dire ce texte, compilé du saint Zohar, rapporté dans le livre « Lachon \'Hakhamim », vol. 1',
     'טוב לומר פתיחת אליהו הנביא ז"ל לפני הקידוש, עד "קום רבי שמעון" ואח"כ יאמר': 'Il est bon de dire l\'ouverture d\'Éliyahou le prophète avant le Kiddouch, jusqu\'à « Koum Rabbi Chimon », puis l\'on dit',
-    'טוב לומר פתיחת אליהו הנביא ז"ל לפני כל תפלה, ומועיל לפתיחת הלב': 'Il est bon de dire l\'ouverture d\'Éliyahou le prophète avant chaque prière ; elle aide à ouvrir le cœur',
+    'טוב לומר פתיחת אליהו הנביא ז"ל לפני כל תפלה, ומועיל לפתיחת הלב': 'Il est bon de dire l\'ouverture d\'Éliyahou le prophète avant chaque prière ; elle aide à ouvrir le cœur',
     'יאכל סעודתו בשמחה ולא ישבע הרבה כדי שיוכל לאכול אפיקומן בתיאבון': 'On prend son repas avec joie, sans trop se rassasier, afin de pouvoir manger l\'Afikoman avec appétit',
     'יברך "בורא פרי האדמה" על אבטיח או בננה וכדומה, ואחרכך יקח לוביא ויאמר': 'On bénit « Boré péri haadama » sur une pastèque, une banane ou autre, puis on prend des haricots (lobia) et l\'on dit',
     'יברך "בורא פרי האדמה" על אבטיח או בננה וכדומה, ויקח כרתי ויאמר בקשה זו, ויכוין על הכוחות הרעות שנבראו מהעוונות ומניצוצי קרי': 'On bénit « Boré péri haadama » sur une pastèque, une banane ou autre, puis on prend du poireau et l\'on dit cette supplication, en visant les forces mauvaises nées des fautes et des étincelles d\'émission séminale',
     'יכוין שהפרנסה מאתו יתברך ובוטח בו שיפרנסנו בכבוד כי הוא המפרנס לכל בריה די מחסורה': 'On a l\'intention que la subsistance vient de Lui, béni soit-Il, et l\'on a confiance qu\'Il nous fera vivre dans l\'honneur, car Il pourvoit chaque créature de ce qui lui manque',
-    'ימזגו כוס של אליהו ופותחים את הדלת יטול מים אחרונים ויאחז בידו כוס שלישי ויברך ברכת המזון וקודם שיברך יאמר': 'On verse la coupe d\'Éliyahou et l\'on ouvre la porte ; on se lave les mains avec l\'eau finale, on tient la troisième coupe à la main et l\'on dit le Birkat hamazon ; avant de bénir, on dit',
+    'ימזגו כוס של אליהו ופותחים את הדלת יטול מים אחרונים ויאחז בידו כוס שלישי ויברך ברכת המזון וקודם שיברך יאמר': 'On verse la coupe d\'Éliyahou et l\'on ouvre la porte ; on se lave les mains avec l\'eau finale, on tient la troisième coupe à la main et l\'on dit le Birkat hamazon ; avant de bénir, on dit',
     'יקח כזית (כ"ט גרם) מרור ויטבל אותו בחרוסת וינער מעט מהחרוסת שעליו כדי שישאר בו קצת מרירות': 'On prend un kazaït (29 g) de maror, on le trempe dans le harosset et l\'on secoue un peu le harosset pour qu\'il garde un peu d\'amertume',
     'יקח כרפס פחות מכזית כדי שלא יתחייב בברכה אחרונה ויטבל אותו במי המלח ויברך ויכוין לפטור בברכה זו גם אכילת מרור': 'On prend du karpas, moins d\'un kazaït pour ne pas être tenu à la bénédiction finale, on le trempe dans l\'eau salée, on bénit et l\'on a l\'intention de couvrir par cette bénédiction aussi la consommation du maror',
     'יקח כרתי ויאמר בקשה זו, ויכוין על הכוחות הרעות שנבראו מהעוונות ומניצוצי קרי': 'On prend du poireau et l\'on dit cette supplication, en visant les forces mauvaises nées des fautes et des étincelles d\'émission séminale',
     'יקח מצה השלישית ויבצע ממנה בזית ויקח כזית מרור ויכרוך שניהם יחד ויטבלם בחרוסת ויאמר': 'On prend la troisième matsa, on en coupe un kazaït, on prend un kazaït de maror, on les enveloppe ensemble, on les trempe dans le harosset et l\'on dit',
     'יקח סלקא [עלי תרד] ויאמר בקשה זו, ויכוין על המקטרגים וכוחות הדין המשטינים למעלה': 'On prend des blettes [feuilles d\'épinard] et l\'on dit cette supplication, en visant les accusateurs et les forces du jugement qui accusent en haut',
     'יקח סלקא ויאמר בקשה זו, ויכוין על המקטרגים וכוחות הדין המשטינים למעלה': 'On prend des blettes et l\'on dit cette supplication, en visant les accusateurs et les forces du jugement qui accusent en haut',
-    'יקח קרא ויאמר בקשה זו, וכשאומר: "שתקרע רוע גזר דיננו" יכוין בשם קר"ע': 'On prend une courge et l\'on dit cette supplication ; en disant « Chétikra roa guézar dinénou », on a l\'intention du Nom « Kera »',
-    'יקח ראש כבש, ואם אין לו יקח ראש עוף, אבל אם אין לו ראש כבש לא יאמר: "ותזכור לנו עקידתו ואילו" וכו\', אלא רק "שנהיה לראש ולא לזנב"': 'On prend une tête d\'agneau, et à défaut une tête de volaille ; mais si l\'on n\'a pas de tête d\'agneau, on ne dit pas « Vétizkor lanou akédato véélo » etc., mais seulement « Chéniyé lérosh véló lézanav »',
-    'יקח תמר ויברך "בורא פרי העץ" ויאכל, ואח"כ יקח עוד תמר ויאמר בקשה זו, ויכוין על האויבים התחתונים': 'On prend une datte, on bénit « Boré péri haéts » et on la mange ; puis on prend une autre datte et l\'on dit cette supplication, en visant les ennemis d\'en bas',
+    'יקח קרא ויאמר בקשה זו, וכשאומר: "שתקרע רוע גזר דיננו" יכוין בשם קר"ע': 'On prend une courge et l\'on dit cette supplication ; en disant « Chétikra roa guézar dinénou », on a l\'intention du Nom « Kera »',
+    'יקח ראש כבש, ואם אין לו יקח ראש עוף, אבל אם אין לו ראש כבש לא יאמר: "ותזכור לנו עקידתו ואילו" וכו\', אלא רק "שנהיה לראש ולא לזנב"': 'On prend une tête d\'agneau, et à défaut une tête de volaille ; mais si l\'on n\'a pas de tête d\'agneau, on ne dit pas « Vétizkor lanou akédato véélo » etc., mais seulement « Chéniyé lérosh véló lézanav »',
+    'יקח תמר ויברך "בורא פרי העץ" ויאכל, ואח"כ יקח עוד תמר ויאמר בקשה זו, ויכוין על האויבים התחתונים': 'On prend une datte, on bénit « Boré péri haéts » et on la mange ; puis on prend une autre datte et l\'on dit cette supplication, en visant les ennemis d\'en bas',
     'יקח תפוח מבושל בסוכר ויברך "בורא פרי העץ", ויאכל, ואחר כך יאמר': 'On prend une pomme cuite au sucre, on bénit « Boré péri haéts », on la mange, puis l\'on dit',
     'יש להפסיק מעט בין אחד לברוך כי עיקר קבול עול מלכות שמים היא פסוק ראשון. ויאמר בלחש': 'Il faut marquer une courte pause entre « É\'had » et « Baroukh », car l\'essentiel de l\'acceptation du joug du Royaume des Cieux est le premier verset. Et l\'on dit à voix basse',
-    'יש נוהגים לומר פיוט זה לפני החזרה, ויש שנמנעים מלאמרו מחשש הפסק בין התפלה לחזרה.': 'Certains ont l\'usage de dire ce piyout avant la répétition ; d\'autres s\'en abstiennent par crainte d\'une interruption entre la prière et la répétition.',
+    'יש נוהגים לומר פיוט זה לפני החזרה, ויש שנמנעים מלאמרו מחשש הפסק בין התפלה לחזרה.': 'Certains ont l\'usage de dire ce piyout avant la répétition ; d\'autres s\'en abstiennent par crainte d\'une interruption entre la prière et la répétition.',
     'יש נוהגים לעשות התרה ביום י"ט אב שהוא ארבעים יום לפני ראשהשנה, ובערב ראשחודש אלול שהוא ארבעים יום לפני כיפור, ובערב ראשהשנה ובערב כיפור.': 'Certains ont l\'usage de faire l\'annulation des vœux le 19 Av, quarante jours avant Roch Hachana, la veille de Roch \'Hodech Eloul, quarante jours avant Kippour, ainsi que la veille de Roch Hachana et la veille de Kippour.',
     'ישב וישתה רביעית או מלוא לוגמיו, ולא יברך אחריו ברכה אחרונה, אף אם שתה רביעית.': 'On s\'assoit et l\'on boit une révi\'it ou une pleine gorgée, et l\'on ne dit pas de bénédiction finale après, même si l\'on a bu une révi\'it.',
     'כל אחד מן המסובים מגדול עד קטן לוקחים בצל ירוק ומצליף בעדינות זה את זה': 'Chacun des convives, du plus grand au plus petit, prend un oignon vert, et ils se frappent doucement les uns les autres',
@@ -2711,9 +2711,9 @@ Object.assign(SD_INLINE_RUBRICS, {
     'כשחל ראשהשנה בשבת יש נוהגים לומר בקשה זו אחרי שאמרו מזמור מ"ז שבע פעמים כדלעיל.': 'Quand Roch Hachana tombe un Chabbat, certains ont l\'usage de dire cette supplication après avoir dit sept fois le psaume 47, comme ci-dessus.',
     'מוזגים כוס שני ומסלקים את הקערה כאלו כבר אכלו כדי שיראו התינוקות וישאלו': 'On verse la deuxième coupe et l\'on retire le plateau comme si l\'on avait déjà mangé, pour que les enfants le remarquent et posent des questions',
     'מחזירים הקערה למקומה על השולחן ואומר ההגדה, ותהיה המצה מגולה בשעת אמירת ההגדה. ורק בעת שאוחז הכוס בידו יכסנה': 'On remet le plateau à sa place sur la table et l\'on dit la Haggada, la matsa étant découverte pendant la lecture. Ce n\'est que lorsqu\'on tient la coupe à la main qu\'on la couvre',
-    'נוהגים לומר פיוט זה לפני תקיעת שופר, ואפילו בשבת. סימן עבאש יהודה שמואל.': 'On a l\'usage de dire ce piyout avant la sonnerie du chofar, même le Chabbat. Signature en acrostiche : « Avach Yehouda Chemouel ».',
+    'נוהגים לומר פיוט זה לפני תקיעת שופר, ואפילו בשבת. סימן עבאש יהודה שמואל.': 'On a l\'usage de dire ce piyout avant la sonnerie du chofar, même le Chabbat. Signature en acrostiche : « Avach Yehouda Chemouel ».',
     'נוהגים לעמוד בעת הברכות, ויושבים בעת התקיעות. ויכוונו לצאת ידי חובה בברכות ובתקיעות, והתוקע יכוין להוציא כל מי ששומע אותו בברכות ובתקיעות.': 'On a l\'usage de se tenir debout pendant les bénédictions et de s\'asseoir pendant les sonneries. On a l\'intention de s\'acquitter de son obligation par les bénédictions et les sonneries, et le sonneur a l\'intention d\'acquitter tous ceux qui l\'entendent, par les bénédictions et les sonneries.',
-    'קוראים ענין הולדת יצחק בפרשת וירא, אם חל בשבת עולים שבעה, ואם חל בחול עולים חמשה.': 'On lit le récit de la naissance d\'Its\'hak dans la paracha Vayéra ; si c\'est Chabbat, sept personnes sont appelées, et si c\'est un jour de semaine, cinq.',
+    'קוראים ענין הולדת יצחק בפרשת וירא, אם חל בשבת עולים שבעה, ואם חל בחול עולים חמשה.': 'On lit le récit de la naissance d\'Its\'hak dans la paracha Vayéra ; si c\'est Chabbat, sept personnes sont appelées, et si c\'est un jour de semaine, cinq.',
     'במידה א\'': 'Au 1er attribut',
     'במידה ב\'': 'Au 2e attribut',
     'במידה ג\'': 'Au 3e attribut',
@@ -2728,17 +2728,17 @@ Object.assign(SD_INLINE_RUBRICS, {
     'במידה י"ג': 'Au 13e attribut',
     'במידה י\'': 'Au 10e attribut',
     'משמאל': 'À gauche',
-    'יקח בידו כוס יין. וישפוך בכלי שלש פעמים כשיאמר דם ואש ותימרות עשן וכן באומרו עשר מכות ישפוך עשר פעמים בכל מכה ישפוך מעט וכן דצ"ך עד"ש באח"ב סך הכל ט"ז פעמים.': 'On prend une coupe de vin à la main et l\'on en verse trois fois dans un récipient en disant « Dam vaech vétimrot achan » ; de même en disant « dix plaies », on verse dix fois, un peu à chaque plaie ; de même pour « Détsakh Adach Béa\'hav » : au total seize fois.',
-    'כל אחד מבני הבית יקח כוסו בידו ויעמוד, והמקדש יקבל את הכוס בשתי ידיו משתי ידיו של אדם אחר, ואחר כך יאחזנו רק בימין ויקדש ויכוין להוציא את השומעים ידי חובתם וגם הם יכונו לצאת ידי חובה': 'Chacun des membres de la maison prend sa coupe à la main et se tient debout ; celui qui fait le Kiddouch reçoit la coupe à deux mains de celui d\'un autre, puis ne la tient que de la main droite et fait le Kiddouch, avec l\'intention d\'acquitter ceux qui l\'entendent, et eux aussi ont l\'intention de s\'acquitter de leur obligation',
+    'יקח בידו כוס יין. וישפוך בכלי שלש פעמים כשיאמר דם ואש ותימרות עשן וכן באומרו עשר מכות ישפוך עשר פעמים בכל מכה ישפוך מעט וכן דצ"ך עד"ש באח"ב סך הכל ט"ז פעמים.': 'On prend une coupe de vin à la main et l\'on en verse trois fois dans un récipient en disant « Dam vaech vétimrot achan » ; de même en disant « dix plaies », on verse dix fois, un peu à chaque plaie ; de même pour « Détsakh Adach Béa\'hav » : au total seize fois.',
+    'כל אחד מבני הבית יקח כוסו בידו ויעמוד, והמקדש יקבל את הכוס בשתי ידיו משתי ידיו של אדם אחר, ואחר כך יאחזנו רק בימין ויקדש ויכוין להוציא את השומעים ידי חובתם וגם הם יכונו לצאת ידי חובה': 'Chacun des membres de la maison prend sa coupe à la main et se tient debout ; celui qui fait le Kiddouch reçoit la coupe à deux mains de celui d\'un autre, puis ne la tient que de la main droite et fait le Kiddouch, avec l\'intention d\'acquitter ceux qui l\'entendent, et eux aussi ont l\'intention de s\'acquitter de leur obligation',
     'יקח שלשת המצות (שתי השלמות והפרוסה שביניהן) ויברך המוציא וישמיט מצה התחתונה ויברך על השלימה והפרוסה על אכילת מצה ויבצע שתי כזיתות (נ"ח גרם) משתיהן יחד ויאכלם בהסבה ויזהר שלא ידבר בדברים חיצונים בין אכילת מצה לאכילת הכורך': 'On prend les trois matsot (les deux entières et la moitié entre elles), on bénit « Hamotsi », on écarte la matsa du dessous, on bénit sur l\'entière et la moitié « Al akhilat matsa », on coupe deux kazaït (58 g) des deux ensemble et on les mange en s\'accoudant, en veillant à ne pas parler de choses étrangères entre la consommation de la matsa et celle du Korekh',
-    'אחר שגמר סעודתו יקח חצי המצה ששמר לאפיקומן ויאכל ממנו שתי כזיתות בהסבה ואם הוא חלש וקשה עליו לאכול שתי כזיתות יאכל רק כזית אחת ויאכל אותו במקום אחד ולא בשתי מקומות ויזהר לאכלו קודם חצות ולא יאכל שום דבר אחריו וקודם שיאכלנו יאמר': 'Après avoir terminé son repas, on prend la moitié de la matsa gardée pour l\'Afikoman et l\'on en mange deux kazaït en s\'accoudant ; si l\'on est faible et qu\'il est pénible d\'en manger deux, on n\'en mange qu\'un seul. On le mange à un seul endroit et non à deux, on veille à le manger avant minuit, on ne mange plus rien après, et avant de le manger on dit',
-    'יקח מצה האמצעית ויחלקנה לשני חלקים חלק אחד גדול כצורת "ו" ויצניענו לאפיקומן וחלק השני קטן כצורת "ד" יניחנו בין שתי המצות וקודם שיעשה מצות יחץ יאמר': 'On prend la matsa du milieu et on la divise en deux parts : une grande, en forme de « vav », que l\'on cache pour l\'Afikoman, et une petite, en forme de « dalet », que l\'on place entre les deux autres matsot ; avant de faire le Yahats, on dit',
-    'ראשי תיבות הפסוקים דלהלן: יקהרוע"ה ישהטונ"ה, דהיינו קרע שטן שהוא משולב כל אחד בשם הוי"ה ברוך הוא, כדי למתקם.': 'Initiales des versets suivants : « Yékharoéa Yéchatonéa », c\'est-à-dire « Kera Satan », chacune combinée avec le Nom Havaya, béni soit-Il, afin de l\'adoucir.',
+    'אחר שגמר סעודתו יקח חצי המצה ששמר לאפיקומן ויאכל ממנו שתי כזיתות בהסבה ואם הוא חלש וקשה עליו לאכול שתי כזיתות יאכל רק כזית אחת ויאכל אותו במקום אחד ולא בשתי מקומות ויזהר לאכלו קודם חצות ולא יאכל שום דבר אחריו וקודם שיאכלנו יאמר': 'Après avoir terminé son repas, on prend la moitié de la matsa gardée pour l\'Afikoman et l\'on en mange deux kazaït en s\'accoudant ; si l\'on est faible et qu\'il est pénible d\'en manger deux, on n\'en mange qu\'un seul. On le mange à un seul endroit et non à deux, on veille à le manger avant minuit, on ne mange plus rien après, et avant de le manger on dit',
+    'יקח מצה האמצעית ויחלקנה לשני חלקים חלק אחד גדול כצורת "ו" ויצניענו לאפיקומן וחלק השני קטן כצורת "ד" יניחנו בין שתי המצות וקודם שיעשה מצות יחץ יאמר': 'On prend la matsa du milieu et on la divise en deux parts : une grande, en forme de « vav », que l\'on cache pour l\'Afikoman, et une petite, en forme de « dalet », que l\'on place entre les deux autres matsot ; avant de faire le Yahats, on dit',
+    'ראשי תיבות הפסוקים דלהלן: יקהרוע"ה ישהטונ"ה, דהיינו קרע שטן שהוא משולב כל אחד בשם הוי"ה ברוך הוא, כדי למתקם.': 'Initiales des versets suivants : « Yékharoéa Yéchatonéa », c\'est-à-dire « Kera Satan », chacune combinée avec le Nom Havaya, béni soit-Il, afin de l\'adoucir.',
     'בעת התקיעות אסור לדבר, ואפילו בלחש, כדי שישמע כל התקיעות מתחילה ועד סוף. ובין תשר"ת לתש"ת, ובין תש"ת לתר"ת יש נוהגין להתוודות בלחש, וצריך התוקע להמתין מעט, כדי לתת לציבור זמן להתוודות. וזה נוסח הוידוי הכתוב בספר "לשון חכמים" (ולפי דעת מרן הגר"ע יוסף שליט"א אין להתוודות כלל)': 'Pendant les sonneries, il est interdit de parler, même à voix basse, afin d\'entendre toutes les sonneries du début à la fin. Entre Tachrat et Tachat, et entre Tachat et Tarat, certains ont l\'usage de confesser leurs fautes à voix basse, et le sonneur doit attendre un peu pour laisser à l\'assemblée le temps de se confesser. Voici le texte de la confession écrit dans le livre « Lachon \'Hakhamim » (selon l\'avis de Maran le Gaon Rabbi Ovadia Yossef, il ne faut pas du tout se confesser).',
     'ביום א\' של ר"ה, ואפילו אם חל בשבת, הולכים אחר תפלת מנחה אל הים או נהר או מעין או בור, ואומרים סדר תשליך. ואם אפשר טוב לצאת מחוץ לעיר. וטוב אם יש במקום המים גם דגים. מי שלא אמר תשליך ביום א\', יאמר ביום ב\' לאחר תפלת מוסף. ומתחילים במאמר זה מהזוהר הקדוש.': 'Le 1er jour de Roch Hachana, même si c\'est Chabbat, on va après la prière de Minha vers la mer, un fleuve, une source ou un puits, et l\'on dit l\'office de Tachlikh. Si possible, il est bon de sortir de la ville, et mieux encore s\'il y a aussi des poissons dans l\'eau. Celui qui n\'a pas dit Tachlikh le premier jour le dit le deuxième jour après la prière de Moussaf. On commence par ce passage du saint Zohar.',
-    'יגביה שני צידי הגלימה או המעיל מחציים, ויאמר "מי אל כמוך" וגו\' מילה במילה, ויכוין בליבו שהם כנגד י"ג מידות. וכשיאמר "ותשליך" וגו\', ינער הבגד לכיוון המים, ויכוין שכל המלאכים הרעים שנבראו מכח עוונותיו, וגם המקטרג העליון, יושלכו במצולות ים העליון דפלוני ונחש. ויחזור סדר זה ג\' פעמים. מה שמנער הבגד הוא פועל דמיוני לחיזוק הדבר שמתכוונים עליו, כמ"ש (נחמיה ה, יג): "גם חוצני (פירוש בגדי) נערתי ואומרה ככה ינער האלהים".': 'On soulève les deux côtés de son vêtement ou de son manteau à mi-hauteur et l\'on dit « Mi El Kamokha » etc. mot à mot, en ayant dans le cœur l\'intention qu\'ils correspondent aux treize attributs. En disant « Véttachlikh » etc., on secoue le vêtement en direction de l\'eau, avec l\'intention que tous les mauvais anges créés par la force de ses fautes, ainsi que l\'accusateur d\'en haut, soient jetés dans les profondeurs de la mer d\'en haut, celle de « Peloni » et du Serpent. On répète ce rituel trois fois. Secouer le vêtement est un geste symbolique qui renforce ce que l\'on a en vue, comme il est écrit (Néhémie 5, 13) : « Je secouai aussi mon vêtement et je dis : ainsi Dieu secouera… ».',
+    'יגביה שני צידי הגלימה או המעיל מחציים, ויאמר "מי אל כמוך" וגו\' מילה במילה, ויכוין בליבו שהם כנגד י"ג מידות. וכשיאמר "ותשליך" וגו\', ינער הבגד לכיוון המים, ויכוין שכל המלאכים הרעים שנבראו מכח עוונותיו, וגם המקטרג העליון, יושלכו במצולות ים העליון דפלוני ונחש. ויחזור סדר זה ג\' פעמים. מה שמנער הבגד הוא פועל דמיוני לחיזוק הדבר שמתכוונים עליו, כמ"ש (נחמיה ה, יג) : "גם חוצני (פירוש בגדי) נערתי ואומרה ככה ינער האלהים".': 'On soulève les deux côtés de son vêtement ou de son manteau à mi-hauteur et l\'on dit « Mi El Kamokha » etc. mot à mot, en ayant dans le cœur l\'intention qu\'ils correspondent aux treize attributs. En disant « Véttachlikh » etc., on secoue le vêtement en direction de l\'eau, avec l\'intention que tous les mauvais anges créés par la force de ses fautes, ainsi que l\'accusateur d\'en haut, soient jetés dans les profondeurs de la mer d\'en haut, celle de « Peloni » et du Serpent. On répète ce rituel trois fois. Secouer le vêtement est un geste symbolique qui renforce ce que l\'on a en vue, comme il est écrit (Néhémie 5, 13) : « Je secouai aussi mon vêtement et je dis : ainsi Dieu secouera… ».',
     'ושותה רביעית או מלוא לוגמיו ויתן לכל המסובין, ואח"כ יטול ידיו, ויברך "על נטילת ידיים" ויבצע על שני כיכרות. ויש נוהגים לעשות גם ביום את סדר הסימנים שעושים בלילה.': 'On boit une révi\'it ou une pleine gorgée et l\'on donne à boire à tous les convives, puis l\'on se lave les mains, on bénit « Al nétilat yadayim » et l\'on coupe le pain sur deux pains. Certains ont l\'usage de faire aussi de jour le rituel des signes de bon augure que l\'on fait la nuit.',
-    'לפני החזרה יש נוהגים לומר את הפיוט "ה\' שמעתי שמעך יראתי" המובא בשחרית, והמדקדקים מקפידים לא להפסיק בין תפלת לחש לחזרה, ורק אומרים: "אוחילה לאל"': 'Avant la répétition, certains ont l\'usage de dire le piyout « Adonaï chamati chimakha yaréti », donné à Chaharit ; les scrupuleux veillent à ne pas interrompre entre la prière silencieuse et la répétition, et disent seulement : « Ohila laël »',
+    'לפני החזרה יש נוהגים לומר את הפיוט "ה\' שמעתי שמעך יראתי" המובא בשחרית, והמדקדקים מקפידים לא להפסיק בין תפלת לחש לחזרה, ורק אומרים: "אוחילה לאל"': 'Avant la répétition, certains ont l\'usage de dire le piyout « Adonaï chamati chimakha yaréti », donné à Chaharit ; les scrupuleux veillent à ne pas interrompre entre la prière silencieuse et la répétition, et disent seulement : « Ohila laël »',
     'טוב לומר לפני התפלה הזוהר הק\' "אמר רבי שמעון" כי דברים אלה עמוקים מאד, והמבין סודם של דברים אלה ידע כמה תועלת גדולה נעשה באמירתם לתיקון אותו היום.': 'Il est bon de dire avant la prière le saint Zohar « Amar Rabbi Chimon », car ces choses sont très profondes, et celui qui comprend leur secret saura quel grand profit est obtenu en les disant, pour la réparation de ce jour.',
     'לוקח מן הכרפס פחות מכזית – כדי שלא יתחייב בברכה אחרונה – טובל במי מלח, מברך "בורא פרי האדמה", ומכווין לפטור בברכה גם את המרור. אוכל בלא הסבה.': 'On prend du karpas, moins d\'un kazaït pour ne pas être tenu à la bénédiction finale, on le trempe dans l\'eau salée, on bénit « Boré péri haadama » avec l\'intention de couvrir aussi le maror. On le mange sans s\'accouder.'
 });
@@ -2791,14 +2791,14 @@ function sdFirstWords(text, n) {
 const SD_VAR_SINCE = {
     dewWinter: 'depuis Moussaf de Chémini Atséret',
     dewSummer: 'depuis Moussaf du 1er jour de Pessah',
-    barechSummer: 'depuis \'Hol hamoèd Pessah jusqu\'au 7 \'Hechvan ; hors d\'Israël, jusqu\'au 60e jour après la Tekoufa de Tichri (nuit du 4 au 5, ou du 5 au 6 décembre)',
-    barechWinter: 'depuis la nuit du 7 \'Hechvan ; hors d\'Israël, depuis le 60e jour après la Tekoufa de Tichri (nuit du 4 au 5, ou du 5 au 6 décembre) ; jusqu\'à Minha de la veille de Pessah'
+    barechSummer: 'depuis \'Hol hamoèd Pessah jusqu\'au 7 \'Hechvan ; hors d\'Israël, jusqu\'au 60e jour après la Tekoufa de Tichri (nuit du 4 au 5, ou du 5 au 6 décembre)',
+    barechWinter: 'depuis la nuit du 7 \'Hechvan ; hors d\'Israël, depuis le 60e jour après la Tekoufa de Tichri (nuit du 4 au 5, ou du 5 au 6 décembre) ; jusqu\'à Minha de la veille de Pessah'
 };
 const SD_ERR_NOTES = {
     dewSummer: 'Si, en été, on a dit « morid haguéchem », mais qu\'on s\'en rende compte avant d\'avoir dit « baroukh ata Adonaï », on reprend « Ata guibor ». Si l\'on s\'en rend compte au moment où l\'on a dit « baroukh ata Adonaï », on ajoute « lamedéni \'houkékha » puis on reprend « Ata guibor ». Si l\'on a déjà dit « mé\'hayé hamétim », on reprend au début de la Amida. Si l\'on est dans le doute, pendant les trente jours qui suivent le premier jour de Pessah, on reprend au début de la Amida.',
     dewWinter: 'Si, en hiver, on a dit « morid hatal », mais qu\'on s\'en rende compte avant d\'avoir dit « baroukh ata Adonaï », il convient de reprendre à « Ata guibor ». Si l\'on s\'en rend compte au moment où l\'on a dit « baroukh ata Adonaï », on continue « mé\'hayé hamétim », et non « lamedéni \'houkékha ». On ne l\'intercalera pas non plus entre deux bénédictions.',
-    barechSummer: 'Si l\'on s\'est trompé en disant « Barekh \'alénou » en été et qu\'on s\'en rende compte au milieu de la bénédiction, on reprendra « Barékhénou ». Si l\'on s\'en rend compte après avoir dit « baroukh ata Adonaï » mais avant « mévarekh hachanim », on dira « lamedéni \'houkékha » et on dira à nouveau « Barékhénou ». Si l\'on a déjà dit « mévarekh hachanim », ou si l\'on s\'en rend compte plus tard, on reprendra dans l\'ordre depuis « Barékhénou ». Si l\'on ne s\'en rend compte qu\'après avoir dit le « Yihyou leratson » qui suit « Elohaï netsor », même si l\'on n\'a pas fait les trois pas en arrière, on reprendra au début de la Amida. Si l\'on a dit « Barekh \'alénou » pendant les jours qui suivent Souccot mais avant le 7 \'Hechvan, selon la loi stricte on n\'aurait pas besoin de se reprendre ; cependant il conviendrait de réciter à nouveau la Amida à titre d\'offrande volontaire, en disant : « Si j\'ai l\'obligation de répéter la Amida, je le fais pour m\'acquitter de mon devoir, et sinon que ce soit à titre d\'offrande volontaire. »',
-    barechWinter: 'Si l\'on s\'est trompé en disant « Barékhénou » en hiver, et qu\'on s\'en rende compte au milieu de la bénédiction, on reprendra « Barekh \'alénou ». Si l\'on s\'en rend compte après avoir dit « mévarekh hachanim », mais avant de commencer « Téka\' », on dira alors « véten tal oumatar liverakha » puis « Téka\' béchofar gadol ». Si l\'on ne s\'en rend compte qu\'après avoir commencé « Téka\' », on continuera la prière jusqu\'à « Chéma\' kolénou » ; là, avant de dire « ki ata choméa\' téfilat kol pé », on ajoutera « véten tal oumatar liverakha ». Si, là aussi, on a oublié de le dire et qu\'on s\'en rende compte entre « baroukh ata Adonaï » et « choméa\' téfila », on dira « lamedéni \'houkékha » et on reprendra « Chéma\' kolénou » en ajoutant « véten tal oumatar liverakha ». Si l\'on s\'en rend compte après avoir dit « choméa\' téfila » mais avant de commencer « Retsé », on ajoutera alors « véten tal oumatar liverakha ». Si l\'on a déjà commencé « Retsé », ou si l\'on s\'en rend compte par la suite, on reprendra dans l\'ordre à partir de « Barekh \'alénou ». Si l\'on ne s\'en rend compte qu\'après avoir dit le « Yihyou leratson » qui suit « Elohaï netsor », même si l\'on n\'a pas encore fait trois pas en arrière, on reprendra au début de la Amida.'
+    barechSummer: 'Si l\'on s\'est trompé en disant « Barekh \'alénou » en été et qu\'on s\'en rende compte au milieu de la bénédiction, on reprendra « Barékhénou ». Si l\'on s\'en rend compte après avoir dit « baroukh ata Adonaï » mais avant « mévarekh hachanim », on dira « lamedéni \'houkékha » et on dira à nouveau « Barékhénou ». Si l\'on a déjà dit « mévarekh hachanim », ou si l\'on s\'en rend compte plus tard, on reprendra dans l\'ordre depuis « Barékhénou ». Si l\'on ne s\'en rend compte qu\'après avoir dit le « Yihyou leratson » qui suit « Elohaï netsor », même si l\'on n\'a pas fait les trois pas en arrière, on reprendra au début de la Amida. Si l\'on a dit « Barekh \'alénou » pendant les jours qui suivent Souccot mais avant le 7 \'Hechvan, selon la loi stricte on n\'aurait pas besoin de se reprendre ; cependant il conviendrait de réciter à nouveau la Amida à titre d\'offrande volontaire, en disant : « Si j\'ai l\'obligation de répéter la Amida, je le fais pour m\'acquitter de mon devoir, et sinon que ce soit à titre d\'offrande volontaire. »',
+    barechWinter: 'Si l\'on s\'est trompé en disant « Barékhénou » en hiver, et qu\'on s\'en rende compte au milieu de la bénédiction, on reprendra « Barekh \'alénou ». Si l\'on s\'en rend compte après avoir dit « mévarekh hachanim », mais avant de commencer « Téka\' », on dira alors « véten tal oumatar liverakha » puis « Téka\' béchofar gadol ». Si l\'on ne s\'en rend compte qu\'après avoir commencé « Téka\' », on continuera la prière jusqu\'à « Chéma\' kolénou » ; là, avant de dire « ki ata choméa\' téfilat kol pé », on ajoutera « véten tal oumatar liverakha ». Si, là aussi, on a oublié de le dire et qu\'on s\'en rende compte entre « baroukh ata Adonaï » et « choméa\' téfila », on dira « lamedéni \'houkékha » et on reprendra « Chéma\' kolénou » en ajoutant « véten tal oumatar liverakha ». Si l\'on s\'en rend compte après avoir dit « choméa\' téfila » mais avant de commencer « Retsé », on ajoutera alors « véten tal oumatar liverakha ». Si l\'on a déjà commencé « Retsé », ou si l\'on s\'en rend compte par la suite, on reprendra dans l\'ordre à partir de « Barekh \'alénou ». Si l\'on ne s\'en rend compte qu\'après avoir dit le « Yihyou leratson » qui suit « Elohaï netsor », même si l\'on n\'a pas encore fait trois pas en arrière, on reprendra au début de la Amida.'
 };
 // Les autres ajouts : reconnus par leurs mots (sans voyelles) et leur condition.
 const SD_TEXT_NOTES = [
@@ -2867,9 +2867,9 @@ function sdVarBlock(atoms, label, bodyText, fill, forced) {
 
 // La bénédiction finale du Hallel (« … Mélekh méhoulal bétichbahot ») selon le rite : qui la dit, et quand.
 const SD_HALLEL_FINAL = {
-    sefarade: 'Usage séfarade : au Hallel complet, l\'officiant dit cette bénédiction finale à voix haute pour l\'assemblée, qui répond « Amen » ; celui qui prie seul la dit aussi. Au demi-Hallel (Roch \'Hodech…), on ne la dit pas.',
-    ashkenaze: 'Usage ashkénaze : chacun dit cette bénédiction finale, même en priant seul.',
-    habad: 'Usage \'Habad : on dit cette bénédiction finale aussi les jours de demi-Hallel (Roch \'Hodech, \'Hol haMoed Pessah).'
+    sefarade: 'Usage séfarade : au Hallel complet, l\'officiant dit cette bénédiction finale à voix haute pour l\'assemblée, qui répond « Amen » ; celui qui prie seul la dit aussi. Au demi-Hallel (Roch \'Hodech…), on ne la dit pas.',
+    ashkenaze: 'Usage ashkénaze : chacun dit cette bénédiction finale, même en priant seul.',
+    habad: 'Usage \'Habad : on dit cette bénédiction finale aussi les jours de demi-Hallel (Roch \'Hodech, \'Hol haMoed Pessah).'
 };
 function sdHallelFinalNote(rite) {
     const p = sdEl('p', 'sd-origin sd-hallel-final', '');
@@ -3018,7 +3018,7 @@ const SD_BH = [
     { id: 'yerouchalayim', he: 'בונה ירושלים', fr: 'Jérusalem (Boné Yérouchalayim)', start: /^רחם (נא )?יהוה אלהינו/, end: /בונה (ברחמיו )?ירושלים|מנחם ציון/, hat: 'qui construit Jérusalem', hatTishaBav: 'qui console Sion et réédifie Jérusalem',
       origin: 'La troisième bérakha fut instituée par David haMélèkh pour Israël et Jérusalem, et complétée par Chélomo haMélèkh pour le Temple.' },
     { id: 'hatov', he: 'הטוב והמטיב', fr: 'La bonté (Hatov véhaMétiv)', start: /^ברוך אתה יהוה אלהינו מלך העולם( לעד)? האל אבינו/,
-      origin: 'La quatrième bérakha fut instituée par les sages de Yavné quand les morts de Bétar purent enfin être enterrés : « Hatov », car leurs corps ne s\'étaient pas décomposés ; « Véhamétiv », car on leur donna une sépulture.',
+      origin: 'La quatrième bérakha fut instituée par les sages de Yavné quand les morts de Bétar purent enfin être enterrés : « Hatov », car leurs corps ne s\'étaient pas décomposés ; « Véhamétiv », car on leur donna une sépulture.',
       endNote: 'Fin de la quatrième bérakha.' }
 ];
 // Dans l'édition ashkénaze, la source porte déjà la note d'origine devant la bénédiction : on ne la double pas.
@@ -3037,7 +3037,7 @@ const SD_BANNERS = [
 // Les autres bénédictions : bandeau de chaque section (le nom, quand on la dit). Noms et phrases écrits pour l'application : **à relire**.
 SD_BANNERS.push(
     { id: /^birkhot-hanehenin$/, fr: 'Birkot haNéhénin', sub: 'Bénédictions avant de manger ou de boire', he: 'בִּרְכוֹת הַנֶּהֱנִין' },
-    { id: /^birkhot-hareach$/, fr: 'Bénédictions sur les parfums', sub: 'Birkot haRéa\'h : avant de sentir', he: 'בִּרְכוֹת הָרֵיחַ',
+    { id: /^birkhot-hareach$/, fr: 'Bénédictions sur les parfums', sub: 'Birkot haRéa\'h : avant de sentir', he: 'בִּרְכוֹת הָרֵיחַ',
       legend: [['Ni arbre ni plante, ou doute', 'musc, rue, parfum synthétique en flacon…'], ['Plantes, herbes', 'menthe, géranium…'], ['Arbres, arbustes', 'clous de girofle, roses, jasmin, romarin, basilic, bâtons de cannelle…']] },
     { id: /^chehehyanou$/, fr: 'Chéhé\'héyanou', sub: 'Vêtement neuf, fruit de saison, nouvelle maison', he: 'בִּרְכַּת שֶׁהֶחֱיָנוּ' },
     { id: /^mezouza$/, fr: 'Pose de la mézouza', sub: 'Avant de la fixer', he: 'בִּרְכַּת הַמְּזוּזָה' },
@@ -3177,7 +3177,7 @@ function sdSpecialNode(node) {
         return b;
     }
     const el = sdEl('span', 'sd-name');
-    el.title = node.v === 'יְהֹוָה' || node.v === 'יְהוָֹה' ? 'Nom divin : on prononce « Adonaï »' : 'Nom divin : on prononce « Adonaï » (dans la source : ' + node.v + ')';
+    el.title = node.v === 'יְהֹוָה' || node.v === 'יְהוָֹה' ? 'Nom divin : on prononce « Adonaï »' : 'Nom divin : on prononce « Adonaï » (dans la source : ' + node.v + ')';
     el.appendChild(sdTextNode(node.pre ? 'יהֹוָה' : 'יְהֹוָה'));
     return el;
 }
@@ -3278,37 +3278,37 @@ function sdSelfBlock(tree) {
 const SD_DAY_RULES = [
     // Vidouï de Chaharit : le Kaddich des autres jours, et les supplications du lundi et du jeudi (« אל מלך… » jusqu'au Kaddich final).
     { id: 'chacharit-vidoui', head: /^בימים שני וחמישי אין אומרים/, usual: true, label: 'Kaddich des autres jours (ni lundi ni jeudi)', on: c => !((c.weekday === 1 || c.weekday === 4) && !c.flags.noTachanun) },
-    { id: 'chacharit-vidoui', head: /^בימי שני וחמישי מוסיפים/, label: 'Lundi et jeudi : supplications ajoutées', on: c => (c.weekday === 1 || c.weekday === 4) && !c.flags.noTachanun, toEnd: true },
+    { id: 'chacharit-vidoui', head: /^בימי שני וחמישי מוסיפים/, label: 'Lundi et jeudi : supplications ajoutées', on: c => (c.weekday === 1 || c.weekday === 4) && !c.flags.noTachanun, toEnd: true },
     // Fin du Vidouï de Minha : Lamnatséa'h, sauf la veille de Chabbat ; « Adonaï malakh » la veille de Chabbat ; « Téfila léani » un jour de jeûne public.
     { id: 'minha-vidoui', head: /^בערב שבת לא אומרים/, usual: true, label: 'Lamnatséa\'h (sauf la veille de Chabbat)', on: c => c.weekday !== 5 },
-    { id: 'minha-vidoui', head: /^בערב שבת אומרים/, label: 'Veille de Chabbat : « Adonaï malakh »', on: c => c.weekday === 5 },
-    { id: 'minha-vidoui', head: /^בתענית ציבור אומרים/, label: 'Jeûne public : « Téfila léani »', on: c => !!c.flags.fastPublic },
+    { id: 'minha-vidoui', head: /^בערב שבת אומרים/, label: 'Veille de Chabbat : « Adonaï malakh »', on: c => c.weekday === 5 },
+    { id: 'minha-vidoui', head: /^בתענית ציבור אומרים/, label: 'Jeûne public : « Téfila léani »', on: c => !!c.flags.fastPublic },
     // Arvit : « Ata 'honantanou » à la sortie de Chabbat et de fête ; Kaddich Titqabal les autres soirs ; ajouts de la sortie de Chabbat.
-    { id: 'arvit-amida', head: /^במוצאי שבת ויום טוב מוסיפים/, label: 'Sortie de Chabbat ou de fête : « Ata \'honantanou »', on: c => c.weekday === 0 || sdPrevYomTov(c) },
+    { id: 'arvit-amida', head: /^במוצאי שבת ויום טוב מוסיפים/, label: 'Sortie de Chabbat ou de fête : « Ata \'honantanou »', on: c => c.weekday === 0 || sdPrevYomTov(c) },
     { id: 'arvit-amida', head: /^בכל לילות החול מלבד מוצאי שבת/, usual: true, label: 'Kaddich Titqabal (sauf à la sortie de Chabbat)', on: c => c.weekday !== 0 },
     // La sortie de Chabbat commence à « Chouva » ; la requête facultative qui le précède (« לפני שובה ») est repliée à part, « selon le cas ».
-    { id: 'arvit-amida', head: /^במוצאי שבת/, label: 'Sortie de Chabbat : « Chouva »', on: c => c.weekday === 0, until: /^שיר למעלות/,
+    { id: 'arvit-amida', head: /^במוצאי שבת/, label: 'Sortie de Chabbat : « Chouva »', on: c => c.weekday === 0, until: /^שיר למעלות/,
         optional: { head: /^לפני .?שובה.? יש נוהגים/, until: /^שובה/, label: 'Requête facultative avant « Chouva »' } },
     // Birkhot hacha'har : pas de « chéassa li kol tsorki » le 9 Av et à Kippour.
     { id: 'birkhot-hachahar', head: /^בתשעה באב וביום הכיפורים/, usual: true, label: '« Chéassa li kol tsorki » (sauf 9 Av et Kippour)', on: c => !c.flags.tishaBav && !(c.hebrew.month === 'Tishri' && c.hebrew.day === 10) },
     // Les passages qui ne se disent que les jours avec Tahanoun, ou seulement les jours sans.
     { id: 'chacharit-achre', head: /^ביום שאין אומרים בו תחנון/, usual: true, label: 'Lamnatséa\'h ya\'ankha (jours avec Tahanoun)', on: c => !c.flags.noTachanun },
     { id: 'chacharit-beit-yaakov', head: /^בימים שאין אומרים תחנון/, usual: true, label: 'Téfila lédavid (jours avec Tahanoun)', on: c => !c.flags.noTachanun },
-    { id: 'chacharit-tora', head: /^ביום שיש בו תחנון/, usual: true, label: 'Jours avec Tahanoun : « El érekh apayim »', on: c => !c.flags.noTachanun, until: /^ביום שאין בו תחנון/ },
-    { id: 'chacharit-tora', head: /^ביום שאין בו תחנון/, label: 'Jours sans Tahanoun : « Yehi Adonaï élohénou imanou »', on: c => !!c.flags.noTachanun },
+    { id: 'chacharit-tora', head: /^ביום שיש בו תחנון/, usual: true, label: 'Jours avec Tahanoun : « El érekh apayim »', on: c => !c.flags.noTachanun, until: /^ביום שאין בו תחנון/ },
+    { id: 'chacharit-tora', head: /^ביום שאין בו תחנון/, label: 'Jours sans Tahanoun : « Yehi Adonaï élohénou imanou »', on: c => !!c.flags.noTachanun },
     // Minha : la veille d'un jour sans Tahanoun (le vendredi, la veille de Roch 'Hodech, de fête, de Hanouka…), on ne dit pas Tahanoun : c'est un jour sans Tahanoun pour Minha.
-    { id: 'chacharit-amida', head: /^בימים שאין בהם תחנון יש אומרים/, label: 'Jours sans Tahanoun : « Yehi chem » (selon l\'usage)', on: c => !!c.flags.noTachanun },
-    { id: 'minha-amida', head: /^בימים שאין בהם תחנון יש אומרים/, label: 'Jours sans Tahanoun : « Yehi chem » (selon l\'usage)', on: c => sdMinhaNoTahanoun(c) },
+    { id: 'chacharit-amida', head: /^בימים שאין בהם תחנון יש אומרים/, label: 'Jours sans Tahanoun : « Yehi chem » (selon l\'usage)', on: c => !!c.flags.noTachanun },
+    { id: 'minha-amida', head: /^בימים שאין בהם תחנון יש אומרים/, label: 'Jours sans Tahanoun : « Yehi chem » (selon l\'usage)', on: c => sdMinhaNoTahanoun(c) },
     // Le Tahanoun de Minha (« El érekh apayim » jusqu'au Kaddich), les trois rites : replié les jours où l'on ne le dit pas à Minha.
     { id: 'minha-vidoui', head: /^אל ארך ?אפים אתה/, self: true, usual: true, label: 'Tahanoun (pas à Minha la veille d\'un jour sans Tahanoun)', on: c => !sdMinhaNoTahanoun(c), until: /^(ואומר החזן קדיש|הש.?ץ אומר קדיש|קדיש שלם)/ },
     { id: 'tikoun-lea', head: /^בימים שאין אומרים תחנון לא יאמר מזמור/, usual: true, label: 'Lamnatséa\'h ya\'ankha (jours avec Tahanoun)', on: c => !c.flags.noTachanun },
     // Birkat hamazon ashkénaze et 'Habad (Michna Beroura 1, 11, d'après le Chelah) : « Al naharot Bavel » les jours où l'on dit Tahanoun,
     // « Chir hamaalot » les jours sans Tahanoun (Chabbat, fêtes, Roch 'Hodech, Hanouka…). Le rite séfarade dit le psaume 67 tous les jours.
-    { id: /^birkat-hamazon-(ashkenaze|habad)$/, head: /^בחול קודם ברכת המזון/, label: 'Jours avec Tahanoun : « Al naharot Bavel »', on: c => !sdNoTachanun(c) },
-    { id: /^birkat-hamazon-(ashkenaze|habad)$/, head: /^בשבת קודם ברכת המזון/, label: 'Jours sans Tahanoun (Chabbat, fêtes, Roch \'Hodech…) : « Chir hamaalot »', on: c => sdNoTachanun(c) },
+    { id: /^birkat-hamazon-(ashkenaze|habad)$/, head: /^בחול קודם ברכת המזון/, label: 'Jours avec Tahanoun : « Al naharot Bavel »', on: c => !sdNoTachanun(c) },
+    { id: /^birkat-hamazon-(ashkenaze|habad)$/, head: /^בשבת קודם ברכת המזון/, label: 'Jours sans Tahanoun (Chabbat, fêtes, Roch \'Hodech…) : « Chir hamaalot »', on: c => sdNoTachanun(c) },
     // Hanouka : Chaharit donne la lecture de chacun des huit jours, puis celles de Roch 'Hodech Tévet et des Chabbat de Hanouka : on ne montre que celle du jour.
     ...['הראשון', 'השני', 'השלישי', 'הרביעי', 'החמישי', 'הששי', 'השביעי', 'השמיני'].map((w, k) => ({ id: 'hanouka-chacharit', head: new RegExp('^קריאה ליום ' + w), label: 'Lecture du ' + (k ? (k + 1) + 'e' : '1er') + ' jour de Hanouka', on: c => sdHanukkahDay(c) === k + 1, until: /^(קריאה ליום|\s*ראש חדש טבת|\s*שבת)/ })),
-    { id: 'hanouka-chacharit', head: /^\s*ראש חדש טבת שחל בחול/, label: 'Roch \'Hodech Tévet pendant Hanouka : deux rouleaux', on: c => !!c.flags.rc, until: /^\s*שבת/ },
+    { id: 'hanouka-chacharit', head: /^\s*ראש חדש טבת שחל בחול/, label: 'Roch \'Hodech Tévet pendant Hanouka : deux rouleaux', on: c => !!c.flags.rc, until: /^\s*שבת/ },
     { id: 'hanouka-chacharit', head: /^\s*שבת חנוכה/, label: 'Chabbat de Hanouka', on: c => !!c.flags.shabbat, until: /^\s*שבת וראש/ },
     { id: 'hanouka-chacharit', head: /^\s*שבת וראש חדש וחנוכה/, label: 'Chabbat, Roch \'Hodech et Hanouka', on: c => !!(c.flags.shabbat && c.flags.rc), toEnd: true },
     { id: 'tikoun-lea', head: /^בימים שאין אומרים תחנון לא יאמר פסוק/, usual: true, label: 'Verset « Ad ana bekhiya » (jours avec Tahanoun)', on: c => !c.flags.noTachanun },
@@ -3318,7 +3318,7 @@ const SD_DAY_RULES = [
     { id: 'chacharit-apres-alenou', head: /^יש נוהגים לומר פסוקים אלו/, fold: true, label: 'Versets « Vayomer im chamoa’ »', intro: 'Versets de guérison et de longue vie. Certains ont l’habitude de les réciter après la prière, puis les psaumes qui suivent.', until: /^יש האומרים מזמור זה/ },
     { id: 'chacharit-apres-alenou', head: /^יש האומרים מזמור זה/, fold: true, label: 'Psaume 27', intro: '« LéDavid Adonaï ori ». Certains ne récitent ce psaume qu’entre Roch ’Hodech Eloul et Hocha’ana Raba.', on: c => sdElulToHoshanaRabba(c), until: /^קדיש יהא שלמא/ },
     { id: 'chacharit-apres-alenou', head: /^קדיש יהא שלמא/, fold: true, label: 'Kaddich Yé Chélama', intro: 'On le dit si l’on a récité les versets ci-dessus (et, selon la période, le psaume 27).', until: /^מזמורים לשמירת חיילי ישראל/ },
-    { id: 'chacharit-apres-alenou', head: /^מזמורים לשמירת חיילי ישראל/, fold: true, label: 'Téhilim pour les ’Hayalim', intro: 'Pour les soldats d’Israël. Lecture quotidienne de certaines communautés après Cha’harit : les psaumes 130, 121 et 20, puis la prière pour nos frères captifs ou en détresse.', toEnd: true }
+    { id: 'chacharit-apres-alenou', head: /^מזמורים לשמירת חיילי ישראל/, fold: true, label: 'Téhilim pour les ’Hayalim', intro: 'Pour les soldats d’Israël. Lecture quotidienne de certaines communautés après Cha’harit : les psaumes 130, 121 et 20, puis la prière pour nos frères captifs ou en détresse.', toEnd: true }
 ];
 // Le jour de Hanouka (1 à 8) : le 25 Kislev est le 1er.
 function sdHanukkahDay(c) {
@@ -3614,7 +3614,7 @@ function sdEnforceGender() {
         sdSavePrefs();
     }
 }
-function sdSkipLabel() { return sdIsWoman() ? 'Femme : on saute' : SiddurMinyanCore.SKIP_LABEL; }
+function sdSkipLabel() { return sdIsWoman() ? 'Femme : on saute' : SiddurMinyanCore.SKIP_LABEL; }
 function sdRole() { return sdPrefs.alone ? 'seul' : sdPrefs.officiant ? 'officiant' : 'minyan'; }
 function sdSetRole(r) {
     if (sdIsWoman()) return;      // profil « Femme » : toujours « Seul »
@@ -3645,19 +3645,19 @@ function sdTahanounControls() {
 // L'encadré de Halakha du Tahanoun : qui dit quoi, seul ou avec un minyan. Écrit pour l'application.
 function sdTahanounHalakha() {
     const fold = sdEl('details', 'sd-about');
-    fold.appendChild(sdEl('summary', '', 'Halakha : Tahanoun avec ou sans minyan'));
-    [['Pourquoi un minyan ?', 'Les treize attributs de miséricorde (« Vayaavor Adonaï al panav vayikra… ») sont une prière sacrée (davar chébikdoucha), comme le Kaddich et la Qédoucha : on ne les dit comme prière qu\'avec un minyan (dix hommes adultes). « El Mélekh yochev al kissé rahamim », qui les introduit, suit la même règle. Ces passages sont dans un bloc gris « Avec minyan ».'],
-     ['Avec un minyan', 'On dit « El Mélekh yochev » (le lundi et le jeudi) et « Vayaavor », jusqu\'à « vé-Naké » : on s\'arrête là, sans poursuivre par « lo yénaké », pour ne garder que la miséricorde.'],
-     ['Seul', 'On saute « El Mélekh yochev » et « Vayaavor » : un individu ne les dit pas en prière (Choul\'han Aroukh, Ora\'h \'Haïm 565:5). S\'il tient à les dire, il les lit avec les téamim (la cantilation de la Torah), comme un passage de Houmach qu\'on étudie ; mais le Ben Ish Haï, le Kaf haHaïm et le Yalkout Yossef préfèrent qu\'on les omette tout à fait. « El érekh apayim » et « Rahoum véHanoun » se disent normalement.'],
-     ['Posture', 'On dit le Vidouï (« Ana Adonaï… Achamnou ») debout, puis on s\'assoit pour « El Mélekh yochev », « Vayaavor » et la suite de Nefilat Apayim (Ben Ish Haï, Yalkout Yossef). Seul, on saute « El Mélekh yochev » et « Vayaavor » : on dit le Vidouï debout, puis on s\'assoit pour « Lédavid élékha » ; celui qui est fatigué peut dire le Vidouï assis.'],
-     ['Cas fréquents', 'Si un dixième homme quitte la synagogue avant le Tahanoun, on ne dit ni « El Mélekh yochev » ni « Vayaavor » : le Tahanoun est distinct de la répétition de la Amida, et la règle qui permet d\'achever à neuf ce qu\'on a commencé à dix ne s\'applique pas ici. Celui qui prie chez lui à l\'heure où la communauté prie à la synagogue reste un orant seul : il saute ces passages.']].forEach(r => {
+    fold.appendChild(sdEl('summary', '', 'Halakha : Tahanoun avec ou sans minyan'));
+    [['Pourquoi un minyan ?', 'Les treize attributs de miséricorde (« Vayaavor Adonaï al panav vayikra… ») sont une prière sacrée (davar chébikdoucha), comme le Kaddich et la Qédoucha : on ne les dit comme prière qu\'avec un minyan (dix hommes adultes). « El Mélekh yochev al kissé rahamim », qui les introduit, suit la même règle. Ces passages sont dans un bloc gris « Avec minyan ».'],
+     ['Avec un minyan', 'On dit « El Mélekh yochev » (le lundi et le jeudi) et « Vayaavor », jusqu\'à « vé-Naké » : on s\'arrête là, sans poursuivre par « lo yénaké », pour ne garder que la miséricorde.'],
+     ['Seul', 'On saute « El Mélekh yochev » et « Vayaavor » : un individu ne les dit pas en prière (Choul\'han Aroukh, Ora\'h \'Haïm 565:5). S\'il tient à les dire, il les lit avec les téamim (la cantilation de la Torah), comme un passage de Houmach qu\'on étudie ; mais le Ben Ish Haï, le Kaf haHaïm et le Yalkout Yossef préfèrent qu\'on les omette tout à fait. « El érekh apayim » et « Rahoum véHanoun » se disent normalement.'],
+     ['Posture', 'On dit le Vidouï (« Ana Adonaï… Achamnou ») debout, puis on s\'assoit pour « El Mélekh yochev », « Vayaavor » et la suite de Nefilat Apayim (Ben Ish Haï, Yalkout Yossef). Seul, on saute « El Mélekh yochev » et « Vayaavor » : on dit le Vidouï debout, puis on s\'assoit pour « Lédavid élékha » ; celui qui est fatigué peut dire le Vidouï assis.'],
+     ['Cas fréquents', 'Si un dixième homme quitte la synagogue avant le Tahanoun, on ne dit ni « El Mélekh yochev » ni « Vayaavor » : le Tahanoun est distinct de la répétition de la Amida, et la règle qui permet d\'achever à neuf ce qu\'on a commencé à dix ne s\'applique pas ici. Celui qui prie chez lui à l\'heure où la communauté prie à la synagogue reste un orant seul : il saute ces passages.']].forEach(r => {
         const row = sdEl('p', 'sd-about-row');
         row.lang = 'fr';
         row.appendChild(sdEl('strong', '', r[0] + (/\?$/.test(r[0]) ? ' ' : '. ')));
         row.appendChild(document.createTextNode(r[1]));
         fold.appendChild(row);
     });
-    const src = sdEl('p', 'sd-about-note', 'Sources : Choul\'han Aroukh, Ora\'h \'Haïm 565:5 ; Ben Ish Haï ; Kaf haHaïm ; Yalkout Yossef. En cas de doute, demandez à votre rav : les usages varient selon les communautés.');
+    const src = sdEl('p', 'sd-about-note', 'Sources : Choul\'han Aroukh, Ora\'h \'Haïm 565:5 ; Ben Ish Haï ; Kaf haHaïm ; Yalkout Yossef. En cas de doute, demandez à votre rav : les usages varient selon les communautés.');
     src.lang = 'fr';
     fold.appendChild(src);
     return fold;
@@ -3831,18 +3831,18 @@ const SD_BH_FORGOT = [
 function sdMayimHalakha() {
     const rite = sdRite();
     const fold = sdEl('details', 'sd-about');
-    fold.appendChild(sdEl('summary', '', 'Halakha : Mayim Aharonim'));
+    fold.appendChild(sdEl('summary', '', 'Halakha : Mayim Aharonim'));
     const oblig = rite === 'ashkenaze'
         ? 'Le Rema (181:10) note que beaucoup ont l\'habitude de ne pas le faire aujourd\'hui, faute de sel de Sodome (et comme on mange avec des couverts). Mais la Michna Beroura et de nombreux décisionnaires ashkénazes recommandent d\'être rigoureux et de le faire, surtout à Chabbat et aux fêtes, ou si les mains sont sales. Les femmes ashkénazes n\'ont généralement pas l\'usage de le faire.'
         : rite === 'habad'
-        ? 'Chez \'Habad, c\'est une obligation (\'hova), comme l\'indique le siddour, même sans sel de Sodome : pour la raison kabbalistique, et parce qu\'une ordonnance rabbinique reste en vigueur quand sa cause a disparu.'
-        : 'Chez les Séfarades, c\'est une obligation (\'hova), même sans sel de Sodome : pour la raison kabbalistique, et parce qu\'une ordonnance rabbinique reste en vigueur quand sa cause a disparu. Selon le Yalkout Yossef, les femmes qui ont mangé du pain y sont tenues aussi.';
+        ? 'Chez \'Habad, c\'est une obligation (\'hova), comme l\'indique le siddour, même sans sel de Sodome : pour la raison kabbalistique, et parce qu\'une ordonnance rabbinique reste en vigueur quand sa cause a disparu.'
+        : 'Chez les Séfarades, c\'est une obligation (\'hova), même sans sel de Sodome : pour la raison kabbalistique, et parce qu\'une ordonnance rabbinique reste en vigueur quand sa cause a disparu. Selon le Yalkout Yossef, les femmes qui ont mangé du pain y sont tenues aussi.';
     const lips = rite === 'ashkenaze' ? ''
         : ' Selon le Zohar et certains usages (' + (rite === 'habad' ? '\'Habad' : 'séfarades') + '), on passe d\'abord les doigts encore humides sur les lèvres' + (rite === 'habad' ? ' (sauf à Pessah)' : '') + '.';
-    [['De quoi s\'agit-il ?', 'Mayim Aharonim (« les dernières eaux ») est le lavage du bout des doigts à la fin d\'un repas avec du pain, juste avant le Birkat haMazon.'],
-     ['Pourquoi ?', 'D\'après le Talmud (Houllin 105a), on utilisait à table du sel de Sodome, très corrosif : des doigts qui en gardaient pouvaient abîmer les yeux. Selon le Zohar, le lavage ôte aussi des doigts une influence négative (Roua\'h Ra\'a) qui s\'y attache pendant le repas, pour bénir les mains propres.'],
-     ['Est-ce obligatoire aujourd\'hui ?', oblig],
-     ['Comment faire', 'Aucune bénédiction. On lave les doigts jusqu\'à la deuxième phalange (certains disent toute leur longueur, et plus haut si les mains sont salies plus haut), les doigts dirigés vers le bas. Peu d\'eau suffit (pas besoin d\'un Revi\'it), froide ou tiède, pas chaude. Pas besoin d\'un verre rituel ni de verser à la main : le robinet convient. On ne verse pas cette eau sur un sol où l\'on marche, car un Roua\'h Ra\'a y réside ; un bol laissé à table se retire ou se couvre avant le Birkat haMazon.'],
+    [['De quoi s\'agit-il ?', 'Mayim Aharonim (« les dernières eaux ») est le lavage du bout des doigts à la fin d\'un repas avec du pain, juste avant le Birkat haMazon.'],
+     ['Pourquoi ?', 'D\'après le Talmud (Houllin 105a), on utilisait à table du sel de Sodome, très corrosif : des doigts qui en gardaient pouvaient abîmer les yeux. Selon le Zohar, le lavage ôte aussi des doigts une influence négative (Roua\'h Ra\'a) qui s\'y attache pendant le repas, pour bénir les mains propres.'],
+     ['Est-ce obligatoire aujourd\'hui ?', oblig],
+     ['Comment faire', 'Aucune bénédiction. On lave les doigts jusqu\'à la deuxième phalange (certains disent toute leur longueur, et plus haut si les mains sont salies plus haut), les doigts dirigés vers le bas. Peu d\'eau suffit (pas besoin d\'un Revi\'it), froide ou tiède, pas chaude. Pas besoin d\'un verre rituel ni de verser à la main : le robinet convient. On ne verse pas cette eau sur un sol où l\'on marche, car un Roua\'h Ra\'a y réside ; un bol laissé à table se retire ou se couvre avant le Birkat haMazon.'],
      ['Essuyage', 'On s\'essuie les mains avant le Birkat haMazon, pour ne pas bénir avec des mains mouillées ou souillées.' + lips],
      ['Sans interruption', 'On commence le Birkat haMazon tout de suite après le lavage et l\'essuyage, sans parler ni s\'interrompre. En cas d\'interruption ou de parole inutile, on refait Mayim Aharonim.'],
      ['À plusieurs', 'Avec Zimoun (trois hommes ou plus), si l\'assemblée compte cinq personnes ou plus, on donne Mayim Aharonim en premier à celui qui dirige le Zimoun, pour qu\'il se prépare pendant que les autres se lavent les mains.']].forEach(r => {
@@ -3852,7 +3852,7 @@ function sdMayimHalakha() {
         row.appendChild(document.createTextNode(r[1]));
         fold.appendChild(row);
     });
-    const src = sdEl('p', 'sd-about-note', 'Source : Choul\'han Aroukh, Ora\'h \'Haïm 181. En cas de doute, demandez à votre rav : les usages varient selon les communautés.');
+    const src = sdEl('p', 'sd-about-note', 'Source : Choul\'han Aroukh, Ora\'h \'Haïm 181. En cas de doute, demandez à votre rav : les usages varient selon les communautés.');
     src.lang = 'fr';
     fold.appendChild(src);
     return fold;
@@ -3862,10 +3862,10 @@ function sdMayimHalakha() {
 // `sub` : un choix qui apparaît quand la case est cochée (un Cohen ou plusieurs, maître ou maîtresse de maison) ; `cohen` : la case « je suis moi-même Cohen » la neutralise.
 const SD_ZIM_WHO = {
     rav:   { fr: 'Un rabbin ou un maître (Rav)', he: 'בִּרְשׁוּת הָרַב' },
-    cohen: { fr: 'Cohen', cohen: true, sub: { key: 'zimCohen', label: 'Combien de Cohanim ?', opts: [['one', 'Seul'], ['many', '2 ou plus']], he: { one: 'בִּרְשׁוּת הַכֹּהֵן', many: 'בִּרְשׁוּת הַכֹּהֲנִים' } } },
+    cohen: { fr: 'Cohen', cohen: true, sub: { key: 'zimCohen', label: 'Combien de Cohanim ?', opts: [['one', 'Seul'], ['many', '2 ou plus']], he: { one: 'בִּרְשׁוּת הַכֹּהֵן', many: 'בִּרְשׁוּת הַכֹּהֲנִים' } } },
     pere:  { fr: 'Mon père ou mon beau-père', he: 'בִּרְשׁוּת אָבִי מוֹרִי' },
-    bh:    { fr: 'Maître ou maîtresse de maison (je suis invité)', sub: { key: 'zimHost', label: 'Qui reçoit ?', opts: [['m', 'Maître'], ['f', 'Maîtresse']], he: { m: 'בִּרְשׁוּת בַּעַל הַבַּיִת', f: 'בִּרְשׁוּת בַּעֲלַת הַבַּיִת' } } },
-    brit:  { fr: 'Brit Mila : le père du bébé', he: 'בִּרְשׁוּת אֲבִי הַבֵּן' },
+    bh:    { fr: 'Maître ou maîtresse de maison (je suis invité)', sub: { key: 'zimHost', label: 'Qui reçoit ?', opts: [['m', 'Maître'], ['f', 'Maîtresse']], he: { m: 'בִּרְשׁוּת בַּעַל הַבַּיִת', f: 'בִּרְשׁוּת בַּעֲלַת הַבַּיִת' } } },
+    brit:  { fr: 'Brit Mila : le père du bébé', he: 'בִּרְשׁוּת אֲבִי הַבֵּן' },
     simha: { fr: 'Celui qui fête sa Bar Mitsva', he: 'בִּרְשׁוּת בַּעַל הַשִּׂמְחָה' }
 };
 function sdZimounHe(k) { const w = SD_ZIM_WHO[k]; return w.sub ? w.sub.he[sdPrefs[w.sub.key]] : w.he; }
@@ -3890,18 +3890,18 @@ function sdZimounCheck(key, label) {
 // L'encadré de Halakha du Zimoun (Choul'han Aroukh, Ora'h 'Haïm 201) : qui dirige, à qui demander la permission.
 function sdZimounHalakha() {
     const fold = sdEl('details', 'sd-about');
-    fold.appendChild(sdEl('summary', '', 'Halakha : qui dirige le Zimoun ?'));
-    [['Ordre d\'usage', 'Chez lui, le maître de maison dirige (il peut céder l\'honneur à un invité). Sinon, à érudition comparable : le Cohen (« vékidachto »), puis le Lévi, puis l\'Israël, le père avant son fils. Le plus grand en Torah passe avant : en pratique, on cède presque toujours la place au Rav. À niveau égal entre deux érudits, le Cohen l\'emporte.'],
-     ['Demander la permission', 'Celui qui dirige demande la permission (« birchout… ») aux personnes à honorer avant « Névarekh » : Rav, Cohen (ou Cohanim), père, maître de maison. S\'il est lui-même Cohen, il ne mentionne pas le Cohen. Un érudit qui dirige n\'a pas à demander au Cohen moins instruit, mais beaucoup le font par courtoisie.'],
+    fold.appendChild(sdEl('summary', '', 'Halakha : qui dirige le Zimoun ?'));
+    [['Ordre d\'usage', 'Chez lui, le maître de maison dirige (il peut céder l\'honneur à un invité). Sinon, à érudition comparable : le Cohen (« vékidachto »), puis le Lévi, puis l\'Israël, le père avant son fils. Le plus grand en Torah passe avant : en pratique, on cède presque toujours la place au Rav. À niveau égal entre deux érudits, le Cohen l\'emporte.'],
+     ['Demander la permission', 'Celui qui dirige demande la permission (« birchout… ») aux personnes à honorer avant « Névarekh » : Rav, Cohen (ou Cohanim), père, maître de maison. S\'il est lui-même Cohen, il ne mentionne pas le Cohen. Un érudit qui dirige n\'a pas à demander au Cohen moins instruit, mais beaucoup le font par courtoisie.'],
      ['Père et fils', 'Chez son père, le fils lui laisse diriger. Si le père est invité chez son fils, celui-ci lui cède l\'honneur par respect (kiboud av), sauf si le fils est un grand Rav et que son père lui cède la place.'],
-     ['Fêtes', 'Au mariage ou à une Brit Mila, c\'est en général le marié ou le père du bébé qui dirige, ou le Rav à qui ils cèdent. Un invité de marque honoré par le maître de maison dirige à sa place ; il le bénit ensuite (« Haraḥaman hou yévarekh et ba\'al habayit hazé »).']].forEach(r => {
+     ['Fêtes', 'Au mariage ou à une Brit Mila, c\'est en général le marié ou le père du bébé qui dirige, ou le Rav à qui ils cèdent. Un invité de marque honoré par le maître de maison dirige à sa place ; il le bénit ensuite (« Haraḥaman hou yévarekh et ba\'al habayit hazé »).']].forEach(r => {
         const row = sdEl('p', 'sd-about-row');
         row.lang = 'fr';
         row.appendChild(sdEl('strong', '', r[0] + '. '));
         row.appendChild(document.createTextNode(r[1]));
         fold.appendChild(row);
     });
-    const src = sdEl('p', 'sd-about-note', 'Source : Choul\'han Aroukh, Ora\'h \'Haïm 201. En cas de doute, demandez à votre rav : les usages varient selon les communautés.');
+    const src = sdEl('p', 'sd-about-note', 'Source : Choul\'han Aroukh, Ora\'h \'Haïm 201. En cas de doute, demandez à votre rav : les usages varient selon les communautés.');
     src.lang = 'fr';
     fold.appendChild(src);
     return fold;
@@ -3942,7 +3942,7 @@ function sdZimounControls(withForm) {
         const g = sdEl('div', 'sd-zim-who');
         g.setAttribute('role', 'group');
         g.setAttribute('aria-label', 'Qui est à table');
-        g.appendChild(sdEl('span', 'sd-guest-lab', 'Qui est à table ? (on demande leur permission)'));
+        g.appendChild(sdEl('span', 'sd-guest-lab', 'Qui est à table ? (on demande leur permission)'));
         Object.keys(SD_ZIM_WHO).forEach(k => {
             g.appendChild(sdZimounCheck(k, SD_ZIM_WHO[k].fr));
             const sub = SD_ZIM_WHO[k].sub;
@@ -3951,7 +3951,7 @@ function sdZimounControls(withForm) {
         if ((sdPrefs.zimWho || {}).cohen || (sdPrefs.zimWho || {}).meCohen) g.appendChild(sdZimounCheck('meCohen', 'Je dirige et je suis moi-même Cohen (pas de permission à demander)'));
         box.appendChild(g);
     }
-    const note = sdEl('p', 'sd-origin', sdPrefs.zim === 1 ? 'Seul ou à deux, on ne fait pas de Zimoun : on commence directement par la première bénédiction.' : 'Trois hommes adultes au moins doivent avoir mangé ensemble pour faire le Zimoun. À dix (minyan), on ajoute « Élohénou » et au moins sept d\'entre eux doivent avoir mangé du pain. Une fois que dix hommes ont mangé ensemble, il est interdit de se séparer en petits groupes pour le Zimoun.');
+    const note = sdEl('p', 'sd-origin', sdPrefs.zim === 1 ? 'Seul ou à deux, on ne fait pas de Zimoun : on commence directement par la première bénédiction.' : 'Trois hommes adultes au moins doivent avoir mangé ensemble pour faire le Zimoun. À dix (minyan), on ajoute « Élohénou » et au moins sept d\'entre eux doivent avoir mangé du pain. Une fois que dix hommes ont mangé ensemble, il est interdit de se séparer en petits groupes pour le Zimoun.');
     note.lang = 'fr';
     box.appendChild(note);
     if (sdPrefs.zim !== 1) box.appendChild(sdZimounHalakha());
@@ -3974,7 +3974,7 @@ function sdZimounSefarade() {
     if (sdPrefs.zimWed) {       // le Zimoun d'un mariage : « chéhassim'ha bim'ono », le poème d'ouverture, et la suite des sept bénédictions
         const wl = (t) => { const e = sdEl('p', 'sd-origin', t); e.lang = 'fr'; return e; };
         box.appendChild(sdRoleEl('lead'));
-        box.appendChild(wl('Le meneur tient une coupe de vin (kos chel bérakha) dans la main droite. Poème d\'ouverture, dit ou chanté avant le Zimoun :'));
+        box.appendChild(wl('Le meneur tient une coupe de vin (kos chel bérakha) dans la main droite. Poème d\'ouverture, dit ou chanté avant le Zimoun :'));
         box.appendChild(sdHeLine(['דְּוַי הָסֵר וְגַם חָרוֹן. וְאָז אִלֵּם בְּשִׁיר יָרוֹן. נְחֵנוּ בְּמַעְגְּלֵי צֶדֶק. שְׁעֵה בִּרְכַּת יְשׁוּרוּן.']));
         box.appendChild(sdRoleEl('lead'));
         box.appendChild(sdHeLine([a ? 'הַב לָן וְנִבְרִיךְ לְמַלְכָּא עִלָּאָה קַדִּישָׁא' : 'בִּרְשׁוּתְכֶם הַב לָן נְבָרֵךְ']));
@@ -3989,8 +3989,8 @@ function sdZimounSefarade() {
         box.appendChild(wl('Puis l\'officiant dit le Birkat haMazon à voix haute. Avec trois à neuf hommes, c\'est la même formule, sans « Élohénou ».'));
         const fold = sdEl('details', 'sd-about');
         fold.appendChild(sdEl('summary', '', 'Règles propres au mariage et aux Chéva Berakhot'));
-        [['Les sept bénédictions', 'À la fin du Birkat haMazon, on récite les sept bénédictions nuptiales sur une coupe de vin, souvent distribuées entre des invités que l\'on veut honorer. La bénédiction sur le vin (Boré péri haguéfen) se dit avant ou à la fin, selon l\'usage ; puis le marié, la mariée et les convives boivent.'],
-         ['Conditions', 'Pour dire les sept bénédictions complètes après le Zimoun : la présence d\'un minyan (dix hommes, dont le marié), celle des deux époux, et un repas pris chez le couple ou dans la salle de réception.'],
+        [['Les sept bénédictions', 'À la fin du Birkat haMazon, on récite les sept bénédictions nuptiales sur une coupe de vin, souvent distribuées entre des invités que l\'on veut honorer. La bénédiction sur le vin (Boré péri haguéfen) se dit avant ou à la fin, selon l\'usage ; puis le marié, la mariée et les convives boivent.'],
+         ['Conditions', 'Pour dire les sept bénédictions complètes après le Zimoun : la présence d\'un minyan (dix hommes, dont le marié), celle des deux époux, et un repas pris chez le couple ou dans la salle de réception.'],
          ['Partir avant la fin', 'Tous les invités de la salle forment un seul groupe pour le Zimoun. Comme les mariages se prolongent tard, un invité qui doit partir avant le Birkat haMazon général peut faire un Zimoun à trois avec d\'autres personnes qui partent aussi, ou dire son Birkat haMazon seul en cas de nécessité.']].forEach(r => {
             const row = sdEl('p', 'sd-about-row');
             row.lang = 'fr';
@@ -4008,7 +4008,7 @@ function sdZimounSefarade() {
     box.appendChild(sdRoleEl('lead'));
     box.appendChild(sdHeLine(['בִּרְשׁוּת מַלְכָּא עִלָּאָה קַדִּישָׁא, ' + who + 'וּבִרְשׁוּת מָרָנָן וְרַבָּנָן וְרַבּוֹתַי, נְבָרֵךְ', ten, ' שֶׁאָכַלְנוּ מִשֶּׁלּוֹ']));
     if (!who) {
-        const more = sdEl('p', 'sd-origin', 'Selon l\'assistance, cochez plus haut les personnes présentes : leur permission (« birchout… ») s\'ajoute alors ici.');
+        const more = sdEl('p', 'sd-origin', 'Selon l\'assistance, cochez plus haut les personnes présentes : leur permission (« birchout… ») s\'ajoute alors ici.');
         more.lang = 'fr';
         box.appendChild(more);
     }
@@ -4033,7 +4033,7 @@ function sdKotelPill() {
     const b = sdEl('button', 'sd-kotel-pill');
     b.type = 'button';
     b.id = 'sd-kotel-pill';
-    b.setAttribute('aria-label', 'Direction du Kotel : la boussole');
+    b.setAttribute('aria-label', 'Direction du Kotel : la boussole');
     b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>';
     b.appendChild(sdEl('span', '', 'Direction de Jérusalem'));
     b.onclick = () => openTool('kotel', 'screen-tool-siddur');
@@ -4388,15 +4388,15 @@ function sdRenderSection(section) {
     const frOf = (i) => { const tr = frAll && frAll[i]; const r = tr && tr[0] === SiddurCore.fingerprint(section.segments[i]) ? ProfileCore.adaptFr(tr[1], gender) : null; 
         if (hallelBless && (i === 1 || i === 3) && !sdPrefs.all && sdCtx) {      // les deux consignes disent le jour : Hallel complet ou demi-Hallel
             const f = sdCtx.flags, kind = f.hallelFull ? 'Au Hallel complet' : (f.rc || f.chPesach) ? 'Au demi-Hallel' : null;
-            if (kind) return kind + ' (aujourd\'hui), ' + (i === 1 ? 'l\'officiant dit :' : 'on bénit :');
+            if (kind) return kind + ' (aujourd\'hui), ' + (i === 1 ? 'l\'officiant dit :' : 'on bénit :');
         }
         // Roch 'Hodech et Hanouka : le Kaddich Titqabal complet après le Hallel (le demi-Kaddich n'est que pour Hanouka seul) ; deux rouleaux, dont le second pour les Nessiim.
         const rcHan = !sdPrefs.all && sdCtx && sdCtx.flags.hanukkah && sdCtx.flags.rc;
-        if (r && rcHan && /^On sort un rouleau de la Torah et l'on lit pour quatre appelés/.test(r)) return 'On sort deux rouleaux de la Torah. Trois appelés lisent le passage des sacrifices quotidiens et de Moussaf de Roch \'Hodech ; le quatrième lit dans le second rouleau les offrandes des Nessiim du jour :';
+        if (r && rcHan && /^On sort un rouleau de la Torah et l'on lit pour quatre appelés/.test(r)) return 'On sort deux rouleaux de la Torah. Trois appelés lisent le passage des sacrifices quotidiens et de Moussaf de Roch \'Hodech ; le quatrième lit dans le second rouleau les offrandes des Nessiim du jour :';
         if (r && rcHan && /^On remet le rouleau de la Torah à sa place/.test(r)) return r.replace('le rouleau de la Torah à sa place', 'les rouleaux de la Torah à leur place');
         // À Hanouka, pas de « Berikh shmeh » (règle du livre) : l'arche s'ouvre sans lui.
-        if (r && !sdPrefs.all && sdCtx && sdCtx.flags.hanukkah && /^On ouvre l'arche sainte et on dit :/.test(r)) return 'On ouvre l\'arche sainte (sans « Berikh shmeh » à Hanouka) :';
-        if (r && !sdPrefs.all && sdCtx && (!sdCtx.flags.hanukkah || sdCtx.flags.rc) && /à Hanouka il ne dit que le demi-Kaddich/.test(r)) return r.replace(/ ; à Hanouka il ne dit que le demi-Kaddich/, '');      // Hanouka n'est pas aujourd'hui, ou Roch 'Hodech y tombe : Titqabal complet
+        if (r && !sdPrefs.all && sdCtx && sdCtx.flags.hanukkah && /^On ouvre l'arche sainte et on dit\s:/.test(r)) return 'On ouvre l\'arche sainte (sans « Berikh shmeh » à Hanouka) :';
+        if (r && !sdPrefs.all && sdCtx && (!sdCtx.flags.hanukkah || sdCtx.flags.rc) && /à Hanouka il ne dit que le demi-Kaddich/.test(r)) return r.replace(/\s;\sà Hanouka il ne dit que le demi-Kaddich/, '');      // Hanouka n'est pas aujourd'hui, ou Roch 'Hodech y tombe : Titqabal complet
         if (r && !sdPrefs.all && sdCtx && !sdCtx.flags.tishaBav && /Selon l'usage de Jérusalem, à Arvit du 9 Av/.test(r)) return SiddurCore.frWithoutNahem(r);      // « Na'hem » (9 Av) : pas aujourd'hui
         return r && halfHallel && i === 4 ? r.replace('terminer le Hallel', 'lire le Hallel') : r; };
     if (sdPrefs.fr && !frAll) box.appendChild(sdEl('p', 'sd-fr-missing', t('tools.sd_fr_missing')));
@@ -4479,7 +4479,7 @@ function sdRenderSection(section) {
                 lg.lang = 'fr';
                 const ic = sdSpecialNode({ k: 'bow' });
                 lg.appendChild(ic);
-                lg.appendChild(document.createTextNode('On s\'incline au début et à la fin de la première bénédiction, et au début et à la fin de Modim, aux endroits marqués de ce signe ; pas pour les autres bénédictions. Façon de s\'incliner selon les Séfaradim : quand on dit « Baroukh », on se courbe sans fléchir les genoux ; quand on dit « Atta », on baisse la tête ; quand on prononce le Nom divin, on se redresse.'));
+                lg.appendChild(document.createTextNode('On s\'incline au début et à la fin de la première bénédiction, et au début et à la fin de Modim, aux endroits marqués de ce signe ; pas pour les autres bénédictions. Façon de s\'incliner selon les Séfaradim : quand on dit « Baroukh », on se courbe sans fléchir les genoux ; quand on dit « Atta », on baisse la tête ; quand on prononce le Nom divin, on se redresse.'));
                 out.appendChild(lg);
             }
             const h = sdEl('p', 'sd-bk');
@@ -4732,7 +4732,7 @@ function sdRenderSection(section) {
     }
     if (section.id === 'birkat-hamazon' && sdPrefs.zimWed && sdPrefs.zim !== 1) {
         const note = sdEl('div', 'sd-chevaberakhot');
-        const tx = sdEl('p', 'sd-origin', 'Repas de mariage : on récite maintenant les sept bénédictions nuptiales sur une coupe de vin (voir le texte).');
+        const tx = sdEl('p', 'sd-origin', 'Repas de mariage : on récite maintenant les sept bénédictions nuptiales sur une coupe de vin (voir le texte).');
         tx.lang = 'fr';
         note.appendChild(tx);
         const btn = sdEl('button', 'tool-history-chip', 'Ouvrir les sept bénédictions');

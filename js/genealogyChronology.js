@@ -20,7 +20,7 @@
     var PROPHETS48 = [
         { n: 1, fr: 'Abraham', he: 'אברהם', id: 'abraham', ref: 'Genèse 20:7' },
         { n: 2, fr: 'Isaac', he: 'יצחק', id: 'isaac', ref: 'Genèse 26:2-5' },
-        { n: 3, fr: 'Jacob', he: 'יעקב', id: 'jacob', ref: 'Genèse 28:12-15 ; 35:9-12' },
+        { n: 3, fr: 'Jacob', he: 'יעקב', id: 'jacob', ref: 'Genèse 28:12-15 ; 35:9-12' },
         { n: 4, fr: 'Moïse', he: 'משה', id: 'moise', ref: 'Deutéronome 34:10' },
         { n: 5, fr: 'Aaron', he: 'אהרן', id: 'aaron', ref: 'Exode 7:1' },
         { n: 6, fr: 'Josué', he: 'יהושע', id: 'josue', ref: 'Josué 1:1' },
@@ -28,11 +28,11 @@
         { n: 8, fr: 'Elkana', he: 'אלקנה', id: 'elkana', ref: "1 Samuel 2:27 (l'homme de Dieu, selon Rachi)" },
         { n: 9, fr: 'Éli', he: 'עלי', id: 'eli', ref: '', note: 'Nommé par Rachi, sans verset précis.' },
         { n: 10, fr: 'Samuel', he: 'שמואל', id: 'samuel', ref: '1 Samuel 3:20' },
-        { n: 11, fr: 'Gad (le voyant)', he: 'גד', id: null, ref: '1 Samuel 22:5 ; 2 Samuel 24:11' },
-        { n: 12, fr: 'Nathan', he: 'נתן', id: 'nathan_prophete', ref: '2 Samuel 7:2 ; 12:1' },
+        { n: 11, fr: 'Gad (le voyant)', he: 'גד', id: null, ref: '1 Samuel 22:5 ; 2 Samuel 24:11' },
+        { n: 12, fr: 'Nathan', he: 'נתן', id: 'nathan_prophete', ref: '2 Samuel 7:2 ; 12:1' },
         { n: 13, fr: 'David', he: 'דוד', id: 'david', ref: '2 Samuel 23:2' },
-        { n: 14, fr: 'Salomon', he: 'שלמה', id: 'salomon', ref: '1 Rois 3:5 ; 11:9' },
-        { n: 15, fr: 'Iddo', he: 'עידו', id: null, ref: "1 Rois 13:1-2 (celui qui crie contre l'autel de Béthel, selon Rachi) ; 2 Chroniques 9:29" },
+        { n: 14, fr: 'Salomon', he: 'שלמה', id: 'salomon', ref: '1 Rois 3:5 ; 11:9' },
+        { n: 15, fr: 'Iddo', he: 'עידו', id: null, ref: "1 Rois 13:1-2 (celui qui crie contre l'autel de Béthel, selon Rachi) ; 2 Chroniques 9:29" },
         { n: 16, fr: 'Michaïhou fils de Yimla', he: 'מיכיהו בן ימלה', id: null, ref: '1 Rois 22:8' },
         { n: 17, fr: 'Abdias', he: 'עובדיה', id: null, ref: 'Abdias 1:1' },
         { n: 18, fr: 'Ahiya le Chilonite', he: 'אחיה השילוני', id: null, ref: '1 Rois 11:29' },
@@ -46,7 +46,7 @@
         { n: 26, fr: 'Amots', he: 'אמוץ', id: 'amoz', ref: '2 Chroniques 25:15-16 (le prophète qui parle à Amatsia, selon Rachi)' },
         { n: 27, fr: 'Élie', he: 'אליהו', id: 'elijah', ref: '1 Rois 17:1' },
         { n: 28, fr: 'Élisée', he: 'אלישע', id: 'elisha', ref: '2 Rois 2:15' },
-        { n: 29, fr: 'Jonas fils d’Amitaï', he: 'יונה בן אמיתי', id: 'jonah', ref: '2 Rois 14:25 ; Jonas 1:1' },
+        { n: 29, fr: 'Jonas fils d’Amitaï', he: 'יונה בן אמיתי', id: 'jonah', ref: '2 Rois 14:25 ; Jonas 1:1' },
         { n: 30, fr: 'Isaïe', he: 'ישעיהו', id: 'isaiah', ref: 'Isaïe 1:1' },
         { n: 31, fr: 'Joël', he: 'יואל', id: 'joel_prophete', ref: 'Joël 1:1' },
         { n: 32, fr: 'Nahoum', he: 'נחום', id: 'nahum', ref: 'Nahoum 1:1' },
@@ -55,8 +55,8 @@
         { n: 35, fr: 'Ouriyahou de Qiryat-Yéarim', he: 'אוריה מקרית יערים', id: null, ref: 'Jérémie 26:20' },
         { n: 36, fr: 'Jérémie', he: 'ירמיהו', id: 'jeremiah', ref: 'Jérémie 1:1' },
         { n: 37, fr: 'Ézéchiel', he: 'יחזקאל', id: 'ezekiel', ref: 'Ézéchiel 1:3' },
-        { n: 38, fr: 'Chemaya (à la place de Daniel)', he: 'שמעיה', id: null, ref: '1 Rois 12:22-24 ; 2 Chroniques 11:2',
-            note: "Le Seder Olam compte ici Daniel. Rachi l'écarte (Meguila 3a : les autres sont prophètes, lui non) et le remplace par Chemaya, qui parle à Roboam." },
+        { n: 38, fr: 'Chemaya (à la place de Daniel)', he: 'שמעיה', id: null, ref: '1 Rois 12:22-24 ; 2 Chroniques 11:2',
+            note: "Le Seder Olam compte ici Daniel. Rachi l'écarte (Meguila 3a : les autres sont prophètes, lui non) et le remplace par Chemaya, qui parle à Roboam." },
         { n: 39, fr: 'Baruch', he: 'ברוך', id: null, ref: 'Jérémie 36:4' },
         { n: 40, fr: 'Nériya', he: 'נריה', id: null, ref: 'Jérémie 32:12' },
         { n: 41, fr: 'Seraya fils de Nériya', he: 'שריה', id: null, ref: 'Jérémie 51:59' },
@@ -64,9 +64,9 @@
         { n: 43, fr: 'Aggée', he: 'חגי', id: 'haggai', ref: 'Aggée 1:1' },
         { n: 44, fr: 'Zacharie', he: 'זכריה', id: 'zechariah', ref: 'Zacharie 1:1' },
         { n: 45, fr: 'Malachie', he: 'מלאכי', id: null, ref: 'Malachie 1:1' },
-        { n: 46, fr: 'Mardochée Bilchan', he: 'מרדכי בלשן', id: 'mordechai', ref: 'Esther 2:5 ; Esdras 2:2' },
+        { n: 46, fr: 'Mardochée Bilchan', he: 'מרדכי בלשן', id: 'mordechai', ref: 'Esther 2:5 ; Esdras 2:2' },
         { n: 47, fr: 'Deux prophètes que Rachi ne connaît pas', he: 'שנים לא ידעתי', id: null, ref: '', unknown: 2,
-            note: 'Rachi ne nomme que 46 prophètes et écrit : « pour deux, je ne sais pas ». Les 48 comptent donc ces deux-là.' }
+            note: 'Rachi ne nomme que 46 prophètes et écrit : « pour deux, je ne sais pas ». Les 48 comptent donc ces deux-là.' }
     ];
     var PROPHETS48_SOURCE = 'Rachi, Meguila 14a (« Nevoua chehoutserkha ledorot »), d\'après le Seder Olam';
 
@@ -120,7 +120,7 @@
         k(null, 'Pekah', '20 ans', '737–732', '740–732', '736–732', '737–732'),
         k(null, 'Osée', '9 ans', '732–722', '732–722', '732–722', '732–722')
     ];
-    var CHRONOLOGY_SOURCE = 'Durées : 1 et 2 Rois, 2 Chroniques. Dates : tableaux de Wikipédia (Kings of Judah ; Kings of Israel and Judah), d\'après Albright, Thiele, Galil et Kitchen.';
+    var CHRONOLOGY_SOURCE = 'Durées : 1 et 2 Rois, 2 Chroniques. Dates : tableaux de Wikipédia (Kings of Judah ; Kings of Israel and Judah), d\'après Albright, Thiele, Galil et Kitchen.';
 
     // --- La datation de la tradition, roi par roi ------------------------------------------------------------------------------------------
     // Le Seder Olam ne donne pas de date par roi : il donne les durées, des synchronismes (« la n-ième année de tel roi ») et quatre totaux que j'ai lus dans
@@ -142,7 +142,7 @@
         shallum_josias: [3315, 3315, 'chain'], jehoiakim: [3315, 3326, 'chain'], jeconiah: [3326, 3326, 'chain'], zedekiah: [3326, 3337, 'anchor']
     };
     var TRAD_NOTES = {
-        joram_roi: "Le Seder Olam le fait régner dès la 19e année de Josaphat (SO 17) ; les 155 ans de SO 18 n'en laissent que 4 de chevauchement.",
+        joram_roi: "Le Seder Olam le fait régner dès la 19e année de Josaphat (SO 17) ; les 155 ans de SO 18 n'en laissent que 4 de chevauchement.",
         jotham_roi: "Ses 16 ans sont les derniers des 52 d'Ozias (SO 19).",
         shallum_josias: "Trois mois (2 Rois 23:31).", jeconiah: "Trois mois et dix jours (2 Chroniques 36:9).",
         zedekiah: "Sa 11e année s'achève avec la destruction du Temple, en 3338 (les deux règnes de trois mois font l'écart d'un an)."
@@ -151,7 +151,7 @@
     // ancrée), on en tire l'année de la création ; au-delà, les synchronismes se contredisent (Zacharie, Challoum, Menahem, Pekahya et Pekah sont rattachés aux
     // années d'Ozias, dont Jéroboam II enterre trois successeurs, SO 19) : on donne seulement le synchronisme.
     var ISRAEL_SYNC = {
-        jeroboam: { of: null, year: 1, ref: '1 Rois 12 : à la division du royaume' },
+        jeroboam: { of: null, year: 1, ref: '1 Rois 12 : à la division du royaume' },
         nadab_jer: { of: 'asa_roi', year: 2, ref: '1 Rois 15:25' }, baasha: { of: 'asa_roi', year: 3, ref: '1 Rois 15:33' },
         elah_israel: { of: 'asa_roi', year: 26, ref: '1 Rois 16:8' }, zimri: { of: 'asa_roi', year: 27, ref: '1 Rois 16:15' },
         omri: { of: 'asa_roi', year: 31, ref: '1 Rois 16:23' }, achab: { of: 'asa_roi', year: 38, ref: '1 Rois 16:29' },
@@ -181,7 +181,7 @@
         var start = base + sy.year - 1;
         return { start: start, startBce: bce(start), status: 'chain', sync: sy };
     }
-    var TRADITION_METHOD = "Datation du Seder Olam, en années depuis la création (AM) ; l'année N correspond à 3761 − N av. J.-C. Le Seder Olam ne donne pas de date par roi : il donne des durées, des synchronismes et quatre totaux (Asa commence la 20e année de Jéroboam, SO 16 ; 155 ans de la fondation du Temple à la réfection de Joas, SO 18 ; 218 ans de celle-ci à celle de Josias, SO 24 ; 410 ans de Temple, soit jusqu'en 3338, Yoma 9a). Ces dates les additionnent. ✓ : ancré par un de ces totaux ; ≈ : ajusté ; sans signe : déduit en ajoutant les durées. Ozias et Jotham : les 16 ans de Jotham sont dans les 52 d'Ozias (SO 19). Josaphat, Joram, Achazia et Athalie : le texte parle de 7 ans de chevauchement (SO 17) mais les 155 ans n'en laissent que 4 ; ces trois règnes sont donc à quelques années près. Un an d'écart est possible partout (comptage des années d'avènement) : le tableau de Chabad donne par exemple 3199 pour Ézéchias, ici 3198. Pour Israël, les Rois donnent seulement l'année du roi de Juda où chacun commence : on en tire la date quand elle est sûre, et le synchronisme sinon.";
+    var TRADITION_METHOD = "Datation du Seder Olam, en années depuis la création (AM) ; l'année N correspond à 3761 − N av. J.-C. Le Seder Olam ne donne pas de date par roi : il donne des durées, des synchronismes et quatre totaux (Asa commence la 20e année de Jéroboam, SO 16 ; 155 ans de la fondation du Temple à la réfection de Joas, SO 18 ; 218 ans de celle-ci à celle de Josias, SO 24 ; 410 ans de Temple, soit jusqu'en 3338, Yoma 9a). Ces dates les additionnent. ✓ : ancré par un de ces totaux ; ≈ : ajusté ; sans signe : déduit en ajoutant les durées. Ozias et Jotham : les 16 ans de Jotham sont dans les 52 d'Ozias (SO 19). Josaphat, Joram, Achazia et Athalie : le texte parle de 7 ans de chevauchement (SO 17) mais les 155 ans n'en laissent que 4 ; ces trois règnes sont donc à quelques années près. Un an d'écart est possible partout (comptage des années d'avènement) : le tableau de Chabad donne par exemple 3199 pour Ézéchias, ici 3198. Pour Israël, les Rois donnent seulement l'année du roi de Juda où chacun commence : on en tire la date quand elle est sûre, et le synchronisme sinon.";
 
     // --- Les repères des deux datations ---------------------------------------------------------------------------------------
     // La tradition rabbinique (Seder Olam) compte les années depuis la création, et place l'an 1 en 3761 av. J.-C. : l'année N de la création est donc
@@ -191,9 +191,9 @@
     var ANCHORS = [
         { id: 'exodus', am: 2448, historians: 'XIIIe siècle av. J.-C. (très discuté)', ref: 'Seder Olam' },
         { id: 'david', am: 2884, historians: 'vers 1010 av. J.-C.', ref: '2 Samuel 5:4' },
-        { id: 'temple', am: 2928, historians: 'vers 966 av. J.-C.', ref: '1 Rois 6:1 ; Seder Olam 15' },
+        { id: 'temple', am: 2928, historians: 'vers 966 av. J.-C.', ref: '1 Rois 6:1 ; Seder Olam 15' },
         { id: 'division', am: 2964, historians: '931 av. J.-C.', ref: '1 Rois 11:42' },
-        { id: 'destruction', am: 3338, historians: '586 av. J.-C.', ref: '2 Rois 25:8-9 ; Seder Olam 28' }
+        { id: 'destruction', am: 3338, historians: '586 av. J.-C.', ref: '2 Rois 25:8-9 ; Seder Olam 28' }
     ];
     // Le Seder Olam fixe ces années, mais pas chaque roi : il traite les règnes qui se chevauchent cas par cas (par exemple Ozias et Jotham, Seder Olam 19).
 

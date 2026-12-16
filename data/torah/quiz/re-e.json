@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Sur quel mont proclame-t-on la bénédiction, quand Israël est installé dans le pays ?",
+    "q": "Sur quel mont proclame-t-on la bénédiction, quand Israël est installé dans le pays ?",
     "a": {
      "t": "Garizim",
      "he": "גְּרִזִים"
@@ -30,7 +30,7 @@
     "x": "La malédiction est proclamée sur le mont Hébal."
    },
    {
-    "q": "Pourquoi la Torah interdit-elle de manger le sang ?",
+    "q": "Pourquoi la Torah interdit-elle de manger le sang ?",
     "a": "Parce que le sang c'est la vie, et qu'on ne doit pas absorber la vie avec la chair",
     "w": [
      "Parce que le sang est réservé aux prêtres du sanctuaire",
@@ -44,7 +44,7 @@
     "x": "Il faut éviter avec soin d'en manger le sang."
    },
    {
-    "q": "Que la Torah interdit-elle de faire en l'honneur d'un mort, puisque les Israélites sont les enfants de l'Éternel ?",
+    "q": "Que la Torah interdit-elle de faire en l'honneur d'un mort, puisque les Israélites sont les enfants de l'Éternel ?",
     "a": "Se taillader le corps et se raser entre les yeux",
     "w": [
      "Pleurer plus de sept jours entiers",
@@ -58,7 +58,7 @@
     "x": "« Vous êtes les enfants de l'Éternel, votre Dieu. »"
    },
    {
-    "q": "Quel animal est impur parce qu'il a l'ongle fendu mais ne rumine point ?",
+    "q": "Quel animal est impur parce qu'il a l'ongle fendu mais ne rumine point ?",
     "a": "Le porc",
     "w": [
      "Le chameau",
@@ -72,7 +72,7 @@
     "x": "Le chameau, le lièvre et la gerboise ruminent mais n'ont pas l'ongle fendu."
    },
    {
-    "q": "À quelles trois fêtes tous les mâles paraissent-ils devant l'Éternel, trois fois l'an ?",
+    "q": "À quelles trois fêtes tous les mâles paraissent-ils devant l'Éternel, trois fois l'an ?",
     "a": "La fête des azymes, celle des semaines et celle des tentes",
     "w": [
      "La fête des trompettes, celle des expiations et celle des tentes",
@@ -88,7 +88,7 @@
     "x": "Ils viennent dans l'endroit que Dieu aura élu."
    },
    {
-    "q": "Où Israël ira-t-il invoquer l'Éternel, entre toutes ses tribus ?",
+    "q": "Où Israël ira-t-il invoquer l'Éternel, entre toutes ses tribus ?",
     "a": "À l'endroit que l'Éternel aura adopté pour y attacher son nom",
     "w": [
      "À l'endroit que le roi aura bâti pour y fixer sa cour",
@@ -102,12 +102,12 @@
     "x": "C'est le lieu de sa résidence."
    },
    {
-    "q": "Que doit-on faire d'un prophète qui propose de suivre des dieux étrangers, même si son signe s'accomplit ?",
-    "a": "Ne pas l'écouter : l'Éternel met Israël à l'épreuve",
+    "q": "Que doit-on faire d'un prophète qui propose de suivre des dieux étrangers, même si son signe s'accomplit ?",
+    "a": "Ne pas l'écouter : l'Éternel met Israël à l'épreuve",
     "w": [
-     "L'écouter avec prudence : l'Éternel instruit Israël par lui",
-     "Le suivre avec soin : l'Éternel parle à Israël par lui",
-     "Le chasser aussitôt : l'Éternel punit Israël par lui"
+     "L'écouter avec prudence : l'Éternel instruit Israël par lui",
+     "Le suivre avec soin : l'Éternel parle à Israël par lui",
+     "Le chasser aussitôt : l'Éternel punit Israël par lui"
     ],
     "ref": "13:4",
     "proof": [
@@ -116,7 +116,7 @@
     "x": "Il s'agit de savoir si Israël l'aime de tout son cœur."
    },
    {
-    "q": "Qui frappe le premier celui qui séduit vers des dieux étrangers ?",
+    "q": "Qui frappe le premier celui qui séduit vers des dieux étrangers ?",
     "a": "Ta main, puis la main de tout le peuple",
     "w": [
      "La main du juge, puis la main du roi",
@@ -130,7 +130,7 @@
     "x": "Il devra être mis à mort."
    },
    {
-    "q": "Que fait-on d'une bête morte, selon la Torah ?",
+    "q": "Que fait-on d'une bête morte, selon la Torah ?",
     "a": "On la donne à l'étranger ou on la vend, mais on ne la mange pas",
     "w": [
      "On la brûle hors du camp, sans la donner",
@@ -144,7 +144,7 @@
     "x": "Car Israël est un peuple consacré à l'Éternel."
    },
    {
-    "q": "Que doit-on ouvrir à son frère indigent, selon la Torah ?",
+    "q": "Que doit-on ouvrir à son frère indigent, selon la Torah ?",
     "a": "Sa main",
     "w": [
      "Sa porte",
@@ -160,7 +160,7 @@
   ],
   "2": [
    {
-    "q": "Quelle loi s'applique tous les sept ans, selon la Torah ?",
+    "q": "Quelle loi s'applique tous les sept ans, selon la Torah ?",
     "a": "La loi de rémission",
     "w": [
      "La loi du jubilé",
@@ -174,7 +174,7 @@
     "x": "Chaque créancier remet alors ce qu'il a prêté à son prochain."
    },
    {
-    "q": "Combien d'années un Hébreu vendu sert-il, avant d'être renvoyé libre ?",
+    "q": "Combien d'années un Hébreu vendu sert-il, avant d'être renvoyé libre ?",
     "a": "Six ans, puis il est libre la septième année",
     "w": [
      "Sept ans, puis il est libre la huitième année",
@@ -188,7 +188,7 @@
     "x": "La même règle s'applique à une femme hébreue."
    },
    {
-    "q": "Qui vient manger la dîme entière déposée dans les murs, à la fin de la troisième année ?",
+    "q": "Qui vient manger la dîme entière déposée dans les murs, à la fin de la troisième année ?",
     "a": "Le Lévite, l'étranger, l'orphelin et la veuve",
     "w": [
      "Les prêtres, les juges, les anciens et les chefs",
@@ -203,7 +203,7 @@
     "x": "Le Lévite n'a point de part ni de patrimoine comme le propriétaire."
    },
    {
-    "q": "Quel mois la Torah appelle-t-elle celui de la Pâque, où Israël est sorti d'Égypte ?",
+    "q": "Quel mois la Torah appelle-t-elle celui de la Pâque, où Israël est sorti d'Égypte ?",
     "a": "Le mois de la germination",
     "w": [
      "Le mois des moissons",
@@ -217,7 +217,7 @@
     "x": "« Prends garde au mois de la germination. »"
    },
    {
-    "q": "Que prélève-t-on annuellement, selon la loi de la dîme ?",
+    "q": "Que prélève-t-on annuellement, selon la loi de la dîme ?",
     "a": "La dîme du produit de la semence venu sur le champ",
     "w": [
      "La dîme du bétail né en cours d'année seulement",
@@ -231,7 +231,7 @@
     "x": "On la mange devant l'Éternel, dans le lieu qu'il choisira."
    },
    {
-    "q": "Que dit la Torah du peuple d'Israël, que l'Éternel a choisi entre tous les peuples ?",
+    "q": "Que dit la Torah du peuple d'Israël, que l'Éternel a choisi entre tous les peuples ?",
     "a": "Qu'il est un peuple consacré et spécial",
     "w": [
      "Qu'il est un peuple nombreux et riche",
@@ -245,7 +245,7 @@
     "x": "Il est choisi entre tous les peuples répandus sur la terre."
    },
    {
-    "q": "Que doit faire tout créancier, selon la loi de la rémission ?",
+    "q": "Que doit faire tout créancier, selon la loi de la rémission ?",
     "a": "Faire remise de ce qu'il a prêté à son prochain",
     "w": [
      "Réclamer double de ce qu'il a prêté à son prochain",
@@ -259,7 +259,7 @@
     "x": "Il n'exerce pas de contrainte contre son frère."
    },
    {
-    "q": "Que dit la Torah des nécessiteux dans le pays ?",
+    "q": "Que dit la Torah des nécessiteux dans le pays ?",
     "a": "Qu'il y en aura toujours, c'est pourquoi il faut ouvrir sa main",
     "w": [
      "Qu'il n'y en aura plus, c'est pourquoi il faut fermer sa main",
@@ -273,7 +273,7 @@
     "x": "« Ouvre, ouvre ta main à ton frère. »"
    },
    {
-    "q": "De quoi Israël doit-il se souvenir, pour affranchir à son tour ?",
+    "q": "De quoi Israël doit-il se souvenir, pour affranchir à son tour ?",
     "a": "Qu'il fut esclave en Égypte, et que l'Éternel l'a affranchi",
     "w": [
      "Qu'il fut étranger en Canaan, et que l'Éternel l'a nourri",
@@ -287,7 +287,7 @@
     "x": "C'est pourquoi il prescrit ce commandement."
    },
    {
-    "q": "Qui se réjouit pendant la fête, avec le fils et la fille, le serviteur et la servante ?",
+    "q": "Qui se réjouit pendant la fête, avec le fils et la fille, le serviteur et la servante ?",
     "a": "Le Lévite, l'étranger, l'orphelin et la veuve",
     "w": [
      "Le prêtre, le juge, l'ancien et le roi",
@@ -303,7 +303,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, de quelles bénédiction et malédiction est-il question dans « voyez, je vous propose »  ?",
+    "q": "Selon Rachi, de quelles bénédiction et malédiction est-il question dans « voyez, je vous propose » ?",
     "a": "Celles qui seront dites sur le mont Garizim et le mont Hébal",
     "w": [
      "Celles du Sinaï, gravées sur les tables",
@@ -314,10 +314,10 @@
     "proof": [
      "בהר גרזים"
     ],
-    "x": "Rachi sur Deutéronome 11:26 : celles qui sont dites sur le mont Garizim et le mont Hébal."
+    "x": "Rachi sur Deutéronome 11:26 : celles qui sont dites sur le mont Garizim et le mont Hébal."
    },
    {
-    "q": "Selon Rachi, que montre « vous détruirez, vous détruirez » (abed teabedoun) à propos de l'idolâtrie ?",
+    "q": "Selon Rachi, que montre « vous détruirez, vous détruirez » (abed teabedoun) à propos de l'idolâtrie ?",
     "a": "Qu'on doit déraciner même ses restes, après l'avoir détruite",
     "w": [
      "Qu'on doit l'interdire seulement dans le pays",
@@ -328,10 +328,10 @@
     "proof": [
      "צריך לשרש"
     ],
-    "x": "Rachi sur Deutéronome 12:2 : celui qui déracine l'idolâtrie doit aussi en arracher les racines."
+    "x": "Rachi sur Deutéronome 12:2 : celui qui déracine l'idolâtrie doit aussi en arracher les racines."
    },
    {
-    "q": "Selon Rachi, que signifie « vous êtes les enfants de l'Éternel : ne vous tailladez pas » ?",
+    "q": "Selon Rachi, que signifie « vous êtes les enfants de l'Éternel : ne vous tailladez pas » ?",
     "a": "Que vous êtes dignes d'être beaux et non mutilés ni rasés",
     "w": [
      "Que vous devez porter le deuil comme les prêtres",
@@ -342,10 +342,10 @@
     "proof": [
      "נאים ולא גדודים"
     ],
-    "x": "Rachi sur Deutéronome 14:1 : parce que vous êtes les fils de Dieu, vous êtes dignes d'être beaux et non lacérés et chauves."
+    "x": "Rachi sur Deutéronome 14:1 : parce que vous êtes les fils de Dieu, vous êtes dignes d'être beaux et non lacérés et chauves."
    },
    {
-    "q": "Selon Rachi, qui passe avant dans la charité, parmi les pauvres ?",
+    "q": "Selon Rachi, qui passe avant dans la charité, parmi les pauvres ?",
     "a": "Les pauvres de ta ville, avant ceux d'une autre ville",
     "w": [
      "Les pauvres d'une autre ville, avant ceux de ta ville",
@@ -356,10 +356,10 @@
     "proof": [
      "עניי עירך קודמים"
     ],
-    "x": "Rachi sur Deutéronome 15:7 : « dans une de tes portes » : les pauvres de ta ville passent avant ceux d'une autre ville."
+    "x": "Rachi sur Deutéronome 15:7 : « dans une de tes portes » : les pauvres de ta ville passent avant ceux d'une autre ville."
    },
    {
-    "q": "Selon Rachi, pourquoi appelle-t-on la matsa « pain d'affliction » (lehem oni) ?",
+    "q": "Selon Rachi, pourquoi appelle-t-on la matsa « pain d'affliction » (lehem oni) ?",
     "a": "Parce qu'elle rappelle l'affliction des Israélites en Égypte",
     "w": [
      "Parce qu'elle est mangée dans le deuil",
@@ -370,10 +370,10 @@
     "proof": [
      "לחם שמזכיר את העני"
     ],
-    "x": "Rachi sur Deutéronome 16:3 : un pain qui rappelle l'affliction que les Israélites ont subie en Égypte."
+    "x": "Rachi sur Deutéronome 16:3 : un pain qui rappelle l'affliction que les Israélites ont subie en Égypte."
    },
    {
-    "q": "Selon Rachi, que désigne « sa demeure vous chercherez » (leshikhno tidreshou) ?",
+    "q": "Selon Rachi, que désigne « sa demeure vous chercherez » (leshikhno tidreshou) ?",
     "a": "Le tabernacle de Silo",
     "w": [
      "Le temple de Jérusalem",
@@ -384,10 +384,10 @@
     "proof": [
      "זה משכן שילה"
     ],
-    "x": "Rachi sur Deutéronome 12:5 : c'est le tabernacle de Silo."
+    "x": "Rachi sur Deutéronome 12:5 : c'est le tabernacle de Silo."
    },
    {
-    "q": "Selon Rachi, que signifie « car tu es un peuple saint » (ki am kadosh) ?",
+    "q": "Selon Rachi, que signifie « car tu es un peuple saint » (ki am kadosh) ?",
     "a": "Que tu t'es sanctifié par tes pères, et que Dieu t'a aussi choisi",
     "w": [
      "Que tu t'es instruit par tes maîtres, et que Dieu t'a aussi gardé",
@@ -398,10 +398,10 @@
     "proof": [
      "קדשת עצמך מאבותיך"
     ],
-    "x": "Rachi sur Deutéronome 14:2 : tu es sanctifié de tes pères ; et de plus, l'Éternel t'a choisi."
+    "x": "Rachi sur Deutéronome 14:2 : tu es sanctifié de tes pères ; et de plus, l'Éternel t'a choisi."
    },
    {
-    "q": "Selon Rachi, qui est « l'étranger dans tes portes » à qui l'on donne la bête morte ?",
+    "q": "Selon Rachi, qui est « l'étranger dans tes portes » à qui l'on donne la bête morte ?",
     "a": "Un résident qui a accepté de ne pas servir les idoles et mange des bêtes mortes",
     "w": [
      "Un voyageur qui a refusé de jeûner les jours de fête et boit du vin pur",
@@ -412,24 +412,24 @@
     "proof": [
      "גר תושב שקבל עליו שלא לעבד ע\"ז"
     ],
-    "x": "Rachi sur Deutéronome 14:21 : un « guer toshav » qui a accepté de ne pas servir l'idolâtrie, et qui mange des bêtes mortes."
+    "x": "Rachi sur Deutéronome 14:21 : un « guer toshav » qui a accepté de ne pas servir l'idolâtrie, et qui mange des bêtes mortes."
    },
    {
-    "q": "Selon Rachi, que signifie « ne cuis pas le chevreau dans le lait de sa mère » répété ?",
-    "a": "Trois fois : interdit de cuire, de manger et de profiter",
+    "q": "Selon Rachi, que signifie « ne cuis pas le chevreau dans le lait de sa mère » répété ?",
+    "a": "Trois fois : interdit de cuire, de manger et de profiter",
     "w": [
-     "Deux fois : interdit de cuire et de manger",
-     "Quatre fois : interdit de cuire, de manger, de vendre et de profiter",
-     "Une fois : interdit de cuire seulement"
+     "Deux fois : interdit de cuire et de manger",
+     "Quatre fois : interdit de cuire, de manger, de vendre et de profiter",
+     "Une fois : interdit de cuire seulement"
     ],
     "ref": "14:21",
     "proof": [
      "שלוש פעמים"
     ],
-    "x": "Rachi sur Deutéronome 14:21 : trois fois (Exode 23, 34 et ici) : cuire, manger et profiter."
+    "x": "Rachi sur Deutéronome 14:21 : trois fois (Exode 23, 34 et ici) : cuire, manger et profiter."
    },
    {
-    "q": "Selon Rachi, que signifie « quand tu commenceras à compter dès que la faucille » ?",
+    "q": "Selon Rachi, que signifie « quand tu commenceras à compter dès que la faucille » ?",
     "a": "Dès que la gerbe, prémices de la moisson, a été coupée",
     "w": [
      "Dès que le blé, fruit de la moisson, a été battu",
@@ -440,7 +440,7 @@
     "proof": [
      "משנקצר העמר"
     ],
-    "x": "Rachi sur Deutéronome 16:9 : à partir du moment où l'on coupe l'ômer, prémices de la moisson."
+    "x": "Rachi sur Deutéronome 16:9 : à partir du moment où l'on coupe l'ômer, prémices de la moisson."
    }
   ]
  }

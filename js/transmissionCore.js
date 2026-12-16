@@ -176,7 +176,7 @@
     e('josue', 'anciens', 'maitre', 'Avot 1:1');
     e('anciens', 'prophetes', 'maitre', 'Avot 1:1');
     e('prophetes', 'grande_assemblee', 'maitre', 'Avot 1:1');
-    e('grande_assemblee', 'chimon_tsadik', 'maitre', 'Avot 1:2 : « l’un des restes de la Grande Assemblée »');
+    e('grande_assemblee', 'chimon_tsadik', 'maitre', 'Avot 1:2 : « l’un des restes de la Grande Assemblée »');
     // Avot 1:3 à 1:12 : « X a reçu de Y ».
     e('chimon_tsadik', 'antigonos', 'maitre', 'Avot 1:3');
     e('antigonos', 'yossi_yoezer', 'maitre', 'Avot 1:4');
@@ -198,29 +198,29 @@
     e('chemaya', 'chammai', 'maitre', 'Avot 1:12');
     e('avtalyon', 'chammai', 'maitre', 'Avot 1:12');
     // Rabban Yohanan ben Zakkaï et ses cinq élèves (Avot 2:8).
-    e('hillel', 'yohanan_zakkai', 'maitre', 'Avot 2:8 ; Souka 28a');
+    e('hillel', 'yohanan_zakkai', 'maitre', 'Avot 2:8 ; Souka 28a');
     e('chammai', 'yohanan_zakkai', 'maitre', 'Avot 2:8');
     ['eliezer_hyrcanus', 'yehoshoua_hananya', 'yossi_cohen', 'chimon_netanel', 'elazar_arakh'].forEach(function (id) {
         e('yohanan_zakkai', id, 'maitre', 'Avot 2:8');
     });
     // La famille des Nassi (Avot 1:16, 1:17, 1:18, 2:1, 2:2).
-    e('hillel', 'gamliel_ancien', 'famille', 'Tradition : Rabban Gamliel l’Ancien descend de Hillel', true);
-    e('gamliel_ancien', 'chimon_gamliel1', 'pere', 'Avot 1:17 : « Chimon, son fils »');
+    e('hillel', 'gamliel_ancien', 'famille', 'Tradition : Rabban Gamliel l’Ancien descend de Hillel', true);
+    e('gamliel_ancien', 'chimon_gamliel1', 'pere', 'Avot 1:17 : « Chimon, son fils »');
     e('chimon_gamliel1', 'gamliel_yavne', 'pere', 'Tradition (Séder haDorot)');
     e('gamliel_yavne', 'chimon_gamliel2', 'pere', 'Tradition (Séder haDorot)');
     e('chimon_gamliel2', 'yehouda_nassi', 'pere', 'Avot 1:18 et 2:1');
-    e('yehouda_nassi', 'gamliel3', 'pere', 'Avot 2:2 : « Rabban Gamliel, fils de Rabbi Yehouda HaNasi »');
+    e('yehouda_nassi', 'gamliel3', 'pere', 'Avot 2:2 : « Rabban Gamliel, fils de Rabbi Yehouda HaNasi »');
     // Les élèves de Hillel (Souka 28a : quatre-vingts élèves) : les deux convertis ou élèves cités à la fin d’Avot.
-    e('hillel', 'ben_bagbag', 'maitre', 'Haguiga 9b : Ben Bag Bag, élève de Hillel (selon certains, Hillel lui-même)', true);
-    e('hillel', 'ben_hehe', 'maitre', 'Haguiga 9b : Ben Hé Hé s’entretient avec Hillel', true);
+    e('hillel', 'ben_bagbag', 'maitre', 'Haguiga 9b : Ben Bag Bag, élève de Hillel (selon certains, Hillel lui-même)', true);
+    e('hillel', 'ben_hehe', 'maitre', 'Haguiga 9b : Ben Hé Hé s’entretient avec Hillel', true);
     // La génération de Rabbi Akiva.
-    e('eliezer_hyrcanus', 'akiva', 'maitre', 'Sanhédrin 68a ; Avot de-Rabbi Natan 6');
+    e('eliezer_hyrcanus', 'akiva', 'maitre', 'Sanhédrin 68a ; Avot de-Rabbi Natan 6');
     e('yehoshoua_hananya', 'akiva', 'maitre', 'Tradition (Séder haDorot)');
-    e('nahoum_gamzou', 'akiva', 'maitre', 'Tradition (Haguiga 12a ; Séder haDorot)');
+    e('nahoum_gamzou', 'akiva', 'maitre', 'Tradition (Haguiga 12a ; Séder haDorot)');
     e('nehounya', 'ichmael', 'maitre', 'Tradition (Séder haDorot)', true);
     e('yehoshoua_hananya', 'ben_zoma', 'maitre', 'Haguiga 15a');
     e('akiva', 'ben_azzai', 'maitre', 'Tradition (Séder haDorot)');
-    e('yohanan_berokah', 'ichmael_berokah', 'pere', 'Avot 4 : « Rabbi Ichmaël, son fils »');
+    e('yohanan_berokah', 'ichmael_berokah', 'pere', 'Avot 4 : « Rabbi Ichmaël, son fils »');
     // Les cinq élèves de Rabbi Akiva (Yévamot 62b) et Elisha ben Abouya.
     ['meir', 'yehouda_ilai', 'yossi_halafta', 'chimon_yohai', 'elazar_chamoua'].forEach(function (id) {
         e('akiva', id, 'maitre', 'Yévamot 62b');
@@ -232,17 +232,17 @@
 
 
     // --- Liens des autres tannaïm de la Michna ---------------------------------------------------------------
-    e('hillel', 'yonatan_ouziel', 'maitre', 'Souka 28a : le plus grand des quatre-vingts élèves de Hillel');
+    e('hillel', 'yonatan_ouziel', 'maitre', 'Souka 28a : le plus grand des quatre-vingts élèves de Hillel');
     e('hillel', 'chmouel_qatan', 'maitre', 'Tradition (Séder haDorot)', true);
-    e('chammai', 'baba_buta', 'maitre', 'Beitsa 20a : Baba ben Bouta, élève de Chammaï');
+    e('chammai', 'baba_buta', 'maitre', 'Beitsa 20a : Baba ben Bouta, élève de Chammaï');
     e('yohanan_zakkai', 'hanina_dossa', 'maitre', 'Berakhot 34b');
     e('akiva', 'nehemia', 'maitre', 'Tradition (Séder haDorot)');
     e('akiva', 'yohanan_sandlar', 'maitre', 'Tradition (Séder haDorot)', true);
     e('meir', 'chimon_elazar', 'maitre', 'Tradition (Séder haDorot)');
     e('chimon_yohai', 'elazar_chimon', 'pere', 'Bava Metsia 84b');
-    e('chimon_yohai', 'pinhas_yair', 'beaupere', 'Méïla 17b : son gendre');
-    e('yossi_halafta', 'ichmael_yossi', 'pere', 'Michna ; Séder haDorot');
-    e('yehouda_ilai', 'yossi_yehouda', 'pere', 'Michna ; Séder haDorot');
+    e('chimon_yohai', 'pinhas_yair', 'beaupere', 'Méïla 17b : son gendre');
+    e('yossi_halafta', 'ichmael_yossi', 'pere', 'Michna ; Séder haDorot');
+    e('yehouda_ilai', 'yossi_yehouda', 'pere', 'Michna ; Séder haDorot');
     e('elazar_kappar', 'bar_kappara', 'pere', 'Tradition (Séder haDorot)');
 
     // --- Liens des amoraïm (les liens de la Michna au Talmud : élèves de Rabbi Yehouda HaNasi, puis de génération en génération) -----------------
@@ -273,8 +273,8 @@
     e('rav_yossef', 'rava', 'maitre', AM);
     e('abaye', 'rav_papa', 'maitre', AM);
     e('rava', 'rav_papa', 'maitre', AM);
-    e('rav_papa', 'rav_achi', 'maitre', 'Rav Achi et Rav Papa sont de la même génération d’amoraïm : pas de lien de maître à élève linéaire, la transmission passe par les académies de Babylonie', true);
-    e('rava', 'ravina', 'maitre', 'Plusieurs maîtres portent le nom de Ravina ; celui de la rédaction finale, avec Rav Achi, n’est pas élève direct de Rava', true);
+    e('rav_papa', 'rav_achi', 'maitre', 'Rav Achi et Rav Papa sont de la même génération d’amoraïm : pas de lien de maître à élève linéaire, la transmission passe par les académies de Babylonie', true);
+    e('rava', 'ravina', 'maitre', 'Plusieurs maîtres portent le nom de Ravina ; celui de la rédaction finale, avec Rav Achi, n’est pas élève direct de Rava', true);
 
     // --- Après la Guémara : savoraïm, guéonim, richonim, 'aharonim (js/transmissionMedievalData.js) ---------------------------------
     // Rang : donné par les données (24 et au-delà) ; `med` vrai, `more` vrai (hors Pirké Avot et hors Michna), dates, lieu et œuvres dans la fiche.

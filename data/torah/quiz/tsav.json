@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Que dit la Torah du feu de l'autel ?",
+    "q": "Que dit la Torah du feu de l'autel ?",
     "a": "Il doit brûler sans s'éteindre",
     "w": [
      "Il est éteint chaque soir et rallumé le matin",
@@ -18,7 +18,7 @@
     "x": "« Un feu continuel sera entretenu sur l'autel, il ne devra point s'éteindre. »"
    },
    {
-    "q": "Combien de jours dure l'installation d'Aaron et de ses fils à l'entrée de la Tente d'assignation ?",
+    "q": "Combien de jours dure l'installation d'Aaron et de ses fils à l'entrée de la Tente d'assignation ?",
     "a": "Sept jours",
     "w": [
      "Trois jours",
@@ -32,7 +32,7 @@
     "x": "Ils ne quittent point le seuil de la Tente durant ces jours."
    },
    {
-    "q": "Où mange-t-on ce qui reste de l'oblation ?",
+    "q": "Où mange-t-on ce qui reste de l'oblation ?",
     "a": "En lieu saint, dans le parvis de la Tente d'assignation",
     "w": [
      "Dans les tentes de chaque tribu",
@@ -46,7 +46,7 @@
     "x": "Aaron et ses fils le mangent sous forme d'azymes."
    },
    {
-    "q": "Quel aliment la Torah interdit-elle de manger dans toutes les demeures, pour les oiseaux comme pour les quadrupèdes ?",
+    "q": "Quel aliment la Torah interdit-elle de manger dans toutes les demeures, pour les oiseaux comme pour les quadrupèdes ?",
     "a": "Le sang",
     "w": [
      "La graisse du foie",
@@ -60,7 +60,7 @@
     "x": "« Vous ne mangerez, dans toutes vos demeures, aucune espèce de sang. »"
    },
    {
-    "q": "Avec quoi Moïse purifie-t-il Aaron et ses fils avant de les vêtir ?",
+    "q": "Avec quoi Moïse purifie-t-il Aaron et ses fils avant de les vêtir ?",
     "a": "Avec de l'eau",
     "w": [
      "Avec de l'huile d'onction",
@@ -74,7 +74,7 @@
     "x": "Moïse les fait approcher, puis les lave avant de revêtir Aaron."
    },
    {
-    "q": "Que revêt le pontife avant d'enlever la cendre de l'autel ?",
+    "q": "Que revêt le pontife avant d'enlever la cendre de l'autel ?",
     "a": "Son habit de lin, sur un caleçon de lin",
     "w": [
      "Sa tiare d'or, sur une robe d'azur",
@@ -88,7 +88,7 @@
     "x": "Il dépose la cendre à côté de l'autel."
    },
    {
-    "q": "Que fait le pontife du bois, chaque matin, sur l'autel ?",
+    "q": "Que fait le pontife du bois, chaque matin, sur l'autel ?",
     "a": "Il y allume du bois et arrange l'holocauste",
     "w": [
      "Il y pose du bois et y verse de l'huile",
@@ -102,7 +102,7 @@
     "x": "Il y fait aussi fumer les graisses du rémunératoire."
    },
    {
-    "q": "Que doit-on faire de l'oblation d'Aaron et de ses fils au jour de l'onction ?",
+    "q": "Que doit-on faire de l'oblation d'Aaron et de ses fils au jour de l'onction ?",
     "a": "La consumer entièrement",
     "w": [
      "La manger au parvis",
@@ -116,7 +116,7 @@
     "x": "C'est un tribut invariable offert à l'Éternel."
    },
    {
-    "q": "Quand doit-on manger la chair du sacrifice rémunératoire de reconnaissance ?",
+    "q": "Quand doit-on manger la chair du sacrifice rémunératoire de reconnaissance ?",
     "a": "Le jour même de l'offrande, sans en laisser pour le lendemain",
     "w": [
      "Le lendemain de l'offrande, sans en manger le jour même",
@@ -130,7 +130,7 @@
     "x": "On n'en laissera rien pour le lendemain."
    },
    {
-    "q": "Que ne doit-on pas manger du bœuf, de la brebis et de la chèvre ?",
+    "q": "Que ne doit-on pas manger du bœuf, de la brebis et de la chèvre ?",
     "a": "Le suif",
     "w": [
      "Le foie",
@@ -146,7 +146,7 @@
   ],
   "2": [
    {
-    "q": "Que fait-on d'un vaisseau d'argile où a bouilli la chair d'un expiatoire ?",
+    "q": "Que fait-on d'un vaisseau d'argile où a bouilli la chair d'un expiatoire ?",
     "a": "On le brise",
     "w": [
      "On le lave à l'eau claire",
@@ -161,7 +161,7 @@
     "x": "Un vaisseau de cuivre, lui, est nettoyé et lavé avec de l'eau."
    },
    {
-    "q": "Où Moïse applique-t-il le sang du bélier d'inauguration sur Aaron ?",
+    "q": "Où Moïse applique-t-il le sang du bélier d'inauguration sur Aaron ?",
     "a": "Sur le lobe de l'oreille droite, le pouce de la main droite et l'orteil du pied droit",
     "w": [
      "Sur le front, la poitrine et les épaules",
@@ -175,7 +175,7 @@
     "x": "Il fait de même pour les fils d'Aaron."
    },
    {
-    "q": "À partir de quand la chair du sacrifice rémunératoire n'est-elle plus agréée si l'on en mange ?",
+    "q": "À partir de quand la chair du sacrifice rémunératoire n'est-elle plus agréée si l'on en mange ?",
     "a": "Dès le troisième jour",
     "w": [
      "Dès le lendemain matin",
@@ -186,10 +186,10 @@
     "proof": [
      "troisième jour"
     ],
-    "x": "La victime votive ou volontaire se consomme le jour de l'offrande ; le lendemain, s'il en reste, on peut en manger."
+    "x": "La victime votive ou volontaire se consomme le jour de l'offrande ; le lendemain, s'il en reste, on peut en manger."
    },
    {
-    "q": "Quelle est l'oblation qu'Aaron et ses fils présentent chacun au jour de leur onction ?",
+    "q": "Quelle est l'oblation qu'Aaron et ses fils présentent chacun au jour de leur onction ?",
     "a": "Un dixième d'êpha de fleur de farine, moitié le matin, moitié le soir",
     "w": [
      "Un êpha entier de fleur de farine, le matin",
@@ -203,7 +203,7 @@
     "x": "Elle est présentée régulièrement."
    },
    {
-    "q": "Combien de fois Moïse asperge-t-il l'autel avec l'huile d'onction ?",
+    "q": "Combien de fois Moïse asperge-t-il l'autel avec l'huile d'onction ?",
     "a": "Sept fois",
     "w": [
      "Trois fois",
@@ -217,7 +217,7 @@
     "x": "Il oint ensuite l'autel, tous ses ustensiles, la cuve et son support."
    },
    {
-    "q": "Où est-il mangé, le surplus de l'oblation, selon Moïse ?",
+    "q": "Où est-il mangé, le surplus de l'oblation, selon Moïse ?",
     "a": "En lieu saint, dans le parvis de la Tente d'assignation",
     "w": [
      "Dans la tente d'Aaron, à l'ombre de l'autel",
@@ -231,7 +231,7 @@
     "x": "On le mange sous forme d'azymes."
    },
    {
-    "q": "Qui consomme l'expiatoire, dans le parvis, en lieu saint ?",
+    "q": "Qui consomme l'expiatoire, dans le parvis, en lieu saint ?",
     "a": "Le pontife expiateur",
     "w": [
      "Le peuple repentant",
@@ -245,7 +245,7 @@
     "x": "On ne mange pas un expiatoire dont le sang a été introduit dans la Tente."
    },
    {
-    "q": "Où immole-t-on le délictif ?",
+    "q": "Où immole-t-on le délictif ?",
     "a": "À l'endroit où l'on immole l'holocauste",
     "w": [
      "À l'entrée du camp, loin de l'autel",
@@ -259,7 +259,7 @@
     "x": "On asperge de son sang le tour de l'autel."
    },
    {
-    "q": "Que pose le pontife sur la poitrine, pour opérer le balancement ?",
+    "q": "Que pose le pontife sur la poitrine, pour opérer le balancement ?",
     "a": "La graisse",
     "w": [
      "Le sang",
@@ -273,7 +273,7 @@
     "x": "Il le fait devant l'Éternel."
    },
    {
-    "q": "Qu'ajoute Moïse au pectoral, en vêtant Aaron ?",
+    "q": "Qu'ajoute Moïse au pectoral, en vêtant Aaron ?",
     "a": "Les ourîm et les toummîm",
     "w": [
      "Les anneaux et les chaînettes",
@@ -289,7 +289,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, que signifie le mot « ordonne » (tsav) adressé à Aaron et à ses fils ?",
+    "q": "Selon Rachi, que signifie le mot « ordonne » (tsav) adressé à Aaron et à ses fils ?",
     "a": "Un encouragement à agir tout de suite et pour toujours, surtout quand cela coûte de l'argent",
     "w": [
      "Un ordre qui ne vaut que pour les prêtres de cette génération",
@@ -301,10 +301,10 @@
      "זרוז",
      "חסרון כיס"
     ],
-    "x": "Rachi sur Lévitique 6:2 : « ordonne » est toujours un langage d'encouragement, pour tout de suite et pour les générations ; surtout là où il y a une perte d'argent."
+    "x": "Rachi sur Lévitique 6:2 : « ordonne » est toujours un langage d'encouragement, pour tout de suite et pour les générations ; surtout là où il y a une perte d'argent."
    },
    {
-    "q": "Selon Rachi, quelle faute commet celui qui éteint le feu de l'autel ?",
+    "q": "Selon Rachi, quelle faute commet celui qui éteint le feu de l'autel ?",
     "a": "Il transgresse deux interdits à la fois",
     "w": [
      "Il transgresse trois interdits à la fois",
@@ -315,10 +315,10 @@
     "proof": [
      "בשני לאוין"
     ],
-    "x": "Rachi sur Lévitique 6:6 : celui qui éteint le feu sur l'autel transgresse deux interdits."
+    "x": "Rachi sur Lévitique 6:6 : celui qui éteint le feu sur l'autel transgresse deux interdits."
    },
    {
-    "q": "Selon Rachi, qui doit offrir un sacrifice de reconnaissance (todah) ?",
+    "q": "Selon Rachi, qui doit offrir un sacrifice de reconnaissance (todah) ?",
     "a": "Ceux qui ont traversé la mer ou le désert, les prisonniers libérés et les malades guéris",
     "w": [
      "Ceux qui ont transgressé le Chabbat par inadvertance",
@@ -330,10 +330,10 @@
      "יורדי הים",
      "חולה שנתרפא"
     ],
-    "x": "Rachi sur Lévitique 7:12 : ceux qui descendent en mer, ceux qui voyagent dans le désert, les prisonniers et le malade guéri doivent rendre grâce."
+    "x": "Rachi sur Lévitique 7:12 : ceux qui descendent en mer, ceux qui voyagent dans le désert, les prisonniers et le malade guéri doivent rendre grâce."
    },
    {
-    "q": "Selon Rachi, que montre « ne sera pas cuite avec du levain » pour le reste de l'oblation ?",
+    "q": "Selon Rachi, que montre « ne sera pas cuite avec du levain » pour le reste de l'oblation ?",
     "a": "Que même les restes de l'oblation sont interdits de levain",
     "w": [
      "Que seule la part de l'autel est sans levain",
@@ -345,10 +345,10 @@
      "השירים",
      "חמץ"
     ],
-    "x": "Rachi sur Lévitique 6:10 : même les restes sont interdits au levain."
+    "x": "Rachi sur Lévitique 6:10 : même les restes sont interdits au levain."
    },
    {
-    "q": "Selon Rachi, quel sang n'est pas visé par l'interdit « du sang d'oiseau ou de quadrupède » ?",
+    "q": "Selon Rachi, quel sang n'est pas visé par l'interdit « du sang d'oiseau ou de quadrupède » ?",
     "a": "Le sang des poissons et des sauterelles",
     "w": [
      "Le sang des animaux sauvages",
@@ -359,10 +359,10 @@
     "proof": [
      "דם דגים וחגבים"
     ],
-    "x": "Rachi sur Lévitique 7:26 : « d'oiseau ou de bête » exclut le sang des poissons et des sauterelles."
+    "x": "Rachi sur Lévitique 7:26 : « d'oiseau ou de bête » exclut le sang des poissons et des sauterelles."
    },
    {
-    "q": "Selon Rachi, que signifie « son habit de mesure » (middo vad) ?",
+    "q": "Selon Rachi, que signifie « son habit de mesure » (middo vad) ?",
     "a": "Qu'il doit être à sa mesure, ni trop grand ni trop petit",
     "w": [
      "Qu'il doit être à sa couleur, ni trop clair ni trop foncé",
@@ -373,10 +373,10 @@
     "proof": [
      "שתהא כמדתו"
     ],
-    "x": "Rachi sur Lévitique 6:3 : pourquoi « middo » ? Pour qu'il soit à sa mesure."
+    "x": "Rachi sur Lévitique 6:3 : pourquoi « middo » ? Pour qu'il soit à sa mesure."
    },
    {
-    "q": "Selon Rachi, que signifie que « le pontife revêtira son habit sur sa chair » ?",
+    "q": "Selon Rachi, que signifie que « le pontife revêtira son habit sur sa chair » ?",
     "a": "Qu'aucun objet ne s'interpose entre l'habit et le corps",
     "w": [
      "Qu'aucun vêtement ne s'ajoute au-dessus de l'habit",
@@ -387,10 +387,10 @@
     "proof": [
      "שלא יהא דבר חוצץ"
     ],
-    "x": "Rachi sur Lévitique 6:3 : « sur sa chair » : rien ne s'interpose entre les deux."
+    "x": "Rachi sur Lévitique 6:3 : « sur sa chair » : rien ne s'interpose entre les deux."
    },
    {
-    "q": "Selon Rachi, où se tient « devant l'Éternel » dans l'offrande de l'oblation ?",
+    "q": "Selon Rachi, où se tient « devant l'Éternel » dans l'offrande de l'oblation ?",
     "a": "À l'ouest, du côté de la Tente d'assignation",
     "w": [
      "À l'est, du côté de l'entrée du camp",
@@ -401,24 +401,24 @@
     "proof": [
      "הוא מערב"
     ],
-    "x": "Rachi sur Lévitique 6:7 : « devant l'Éternel » : c'est l'ouest, côté de la Tente d'assignation."
+    "x": "Rachi sur Lévitique 6:7 : « devant l'Éternel » : c'est l'ouest, côté de la Tente d'assignation."
    },
    {
-    "q": "Selon Rachi, combien de sortes de pain accompagnent le sacrifice de reconnaissance ?",
-    "a": "Quatre : trois de matsa et une de pain levé",
+    "q": "Selon Rachi, combien de sortes de pain accompagnent le sacrifice de reconnaissance ?",
+    "a": "Quatre : trois de matsa et une de pain levé",
     "w": [
-     "Trois : deux de matsa et une de pain levé",
-     "Quatre : deux de matsa et deux de pain levé",
-     "Cinq : quatre de matsa et une de pain levé"
+     "Trois : deux de matsa et une de pain levé",
+     "Quatre : deux de matsa et deux de pain levé",
+     "Cinq : quatre de matsa et une de pain levé"
     ],
     "ref": "7:12",
     "proof": [
      "ארבעה מיני לחם"
     ],
-    "x": "Rachi sur Lévitique 7:12 : quatre sortes de pain : gâteaux, galettes et pain gras, trois sortes de matsa, et du pain levé."
+    "x": "Rachi sur Lévitique 7:12 : quatre sortes de pain : gâteaux, galettes et pain gras, trois sortes de matsa, et du pain levé."
    },
    {
-    "q": "Selon Rachi, que prélève-t-on de chaque espèce de pain, pour le prêtre qui sert ?",
+    "q": "Selon Rachi, que prélève-t-on de chaque espèce de pain, pour le prêtre qui sert ?",
     "a": "Un pain de chaque espèce, le reste étant mangé par les propriétaires",
     "w": [
      "Deux pains de chaque espèce, le reste étant brûlé par les prêtres",
@@ -429,7 +429,7 @@
     "proof": [
      "לחם אחד מכל מין ומין"
     ],
-    "x": "Rachi sur Lévitique 7:14 : un pain de chaque espèce est prélevé pour le prêtre qui fait le service ; le reste est mangé par les propriétaires."
+    "x": "Rachi sur Lévitique 7:14 : un pain de chaque espèce est prélevé pour le prêtre qui fait le service ; le reste est mangé par les propriétaires."
    }
   ]
  }

@@ -31,20 +31,20 @@
     // --- Les sept sortes d'offrandes ------------------------------------------------------------------------------------
     // key : les lettres du mot (pour ouvrir le dictionnaire) ; holiness : la sainteté du sacrifice (kodachim kalim = de moindre sainteté).
     var TYPES = [
-        { id: 'ola', fr: 'Ola, offrande d\'élévation', he: 'עֹלָה', key: 'עלה', holiness: 'suprême', ref: 'Lévitique 1 ; 6:1-6',
-          summary: 'Tout l\'animal est brûlé sur l\'autel : c\'est une offrande « qui monte ». Seule la peau revient au cohen (Lévitique 7:8).' },
-        { id: 'hatat', fr: '\'Hatat, offrande de faute', he: 'חַטָּאת', key: 'חטאת', holiness: 'suprême', ref: 'Lévitique 4-5 ; 6:17-23',
-          summary: 'Offerte pour une faute commise par erreur, ou en purification (accouchée, nazir, métsora). Son sang est appliqué sur les cornes de l\'autel. Dans la \'hatat « extérieure », les cohanim mangent la viande dans la cour ; dans la \'hatat « intérieure » (dont le sang entre dans le Sanctuaire), l\'animal est brûlé hors du camp.' },
-        { id: 'acham', fr: 'Acham, offrande de délit', he: 'אָשָׁם', key: 'אשם', holiness: 'suprême', ref: 'Lévitique 5:14-26 ; 7:1-7',
-          summary: 'Offerte pour un délit (détournement de biens sacrés, vol, faute dont on doute). Un bélier, ou un agneau pour le nazir et le métsora. Son sang est jeté autour de l\'autel ; les cohanim mangent la viande.' },
-        { id: 'chelamim', fr: 'Chelamim, offrandes de paix', he: 'שְׁלָמִים', key: 'שלמימ', holiness: 'moindre', ref: 'Lévitique 3 ; 7:11-34',
+        { id: 'ola', fr: 'Ola, offrande d\'élévation', he: 'עֹלָה', key: 'עלה', holiness: 'suprême', ref: 'Lévitique 1 ; 6:1-6',
+          summary: 'Tout l\'animal est brûlé sur l\'autel : c\'est une offrande « qui monte ». Seule la peau revient au cohen (Lévitique 7:8).' },
+        { id: 'hatat', fr: '\'Hatat, offrande de faute', he: 'חַטָּאת', key: 'חטאת', holiness: 'suprême', ref: 'Lévitique 4-5 ; 6:17-23',
+          summary: 'Offerte pour une faute commise par erreur, ou en purification (accouchée, nazir, métsora). Son sang est appliqué sur les cornes de l\'autel. Dans la \'hatat « extérieure », les cohanim mangent la viande dans la cour ; dans la \'hatat « intérieure » (dont le sang entre dans le Sanctuaire), l\'animal est brûlé hors du camp.' },
+        { id: 'acham', fr: 'Acham, offrande de délit', he: 'אָשָׁם', key: 'אשם', holiness: 'suprême', ref: 'Lévitique 5:14-26 ; 7:1-7',
+          summary: 'Offerte pour un délit (détournement de biens sacrés, vol, faute dont on doute). Un bélier, ou un agneau pour le nazir et le métsora. Son sang est jeté autour de l\'autel ; les cohanim mangent la viande.' },
+        { id: 'chelamim', fr: 'Chelamim, offrandes de paix', he: 'שְׁלָמִים', key: 'שלמימ', holiness: 'moindre', ref: 'Lévitique 3 ; 7:11-34',
           summary: 'Les graisses sont brûlées sur l\'autel, la poitrine et la cuisse reviennent au cohen, et le reste est mangé par celui qui offre, avec sa famille et ses invités. Cette famille comprend l\'offrande de remerciement (toda).' },
         { id: 'pessah', fr: 'Pessah, l\'agneau pascal', he: 'פֶּסַח', key: 'פסח', holiness: 'moindre', ref: 'Exode 12:3-11',
-          summary: 'Un agneau ou un chevreau d\'un an, sans défaut, offert l\'après-midi du 14 nissan et rôti ; on le mange la nuit du 15, avec des pains azymes et des herbes amères.' },
-        { id: 'bekhor', fr: 'Bekhor, le premier-né du bétail', he: 'בְּכוֹר', key: 'בכור', holiness: 'moindre', ref: 'Nombres 18:15-18 ; Deutéronome 15:19-23',
-          summary: 'Le premier-né mâle d\'un animal pur appartient à Dieu : il est offert, son sang est jeté autour de l\'autel, et sa viande revient au cohen.' },
+          summary: 'Un agneau ou un chevreau d\'un an, sans défaut, offert l\'après-midi du 14 nissan et rôti ; on le mange la nuit du 15, avec des pains azymes et des herbes amères.' },
+        { id: 'bekhor', fr: 'Bekhor, le premier-né du bétail', he: 'בְּכוֹר', key: 'בכור', holiness: 'moindre', ref: 'Nombres 18:15-18 ; Deutéronome 15:19-23',
+          summary: 'Le premier-né mâle d\'un animal pur appartient à Dieu : il est offert, son sang est jeté autour de l\'autel, et sa viande revient au cohen.' },
         { id: 'maasser', fr: 'Maasser, la dîme du bétail', he: 'מַעֲשֵׂר', key: 'מעשר', holiness: 'moindre', ref: 'Lévitique 27:32-33',
-          summary: 'Chaque année, les animaux nés au cours de l\'année passent un à un sous le bâton ; le dixième est consacré. Il est offert à Jérusalem, et son propriétaire en mange la viande.' }
+          summary: 'Chaque année, les animaux nés au cours de l\'année passent un à un sous le bâton ; le dixième est consacré. Il est offert à Jérusalem, et son propriétaire en mange la viande.' }
     ];
 
     // --- Le tableau des offrandes : une ligne par circonstance ------------------------------------------------------------
@@ -60,29 +60,29 @@
         R('h-idolatrie-collective', 'hatat', 'intérieure', 'Culte idolâtre collectif (par erreur)', 'collectif', ['caprin'], 'Bouc', 'M', 'obligatoire', 'Nombres 15:24'),
         R('h-cohen-oint', 'hatat', 'intérieure', 'Taureau du cohen oint (grand prêtre fautif)', 'individuel', ['bovin'], 'Taureau', 'M', 'obligatoire', 'Lévitique 4:3-12'),
         // 'Hatat « extérieure » : le sang reste dans la cour.
-        R('h-moussaf', 'hatat', 'extérieure', 'Moussaf de Roch \'Hodech, des trois fêtes, de Roch Hachana et de Kippour', 'collectif', ['caprin'], 'Bouc', 'M', 'obligatoire', 'Nombres 28:15 ; 28:22 ; 28:30 ; 29:5 ; 29:11'),
+        R('h-moussaf', 'hatat', 'extérieure', 'Moussaf de Roch \'Hodech, des trois fêtes, de Roch Hachana et de Kippour', 'collectif', ['caprin'], 'Bouc', 'M', 'obligatoire', 'Nombres 28:15 ; 28:22 ; 28:30 ; 29:5 ; 29:11'),
         R('h-deux-pains', 'hatat', 'extérieure', 'Joint aux deux pains de Chavouot', 'collectif', ['caprin'], 'Bouc', 'M', 'obligatoire', 'Lévitique 23:19'),
         R('h-individuelle', 'hatat', 'extérieure', 'Faute individuelle (\'hatat variable)', 'individuel', ['caprin', 'ovin'], 'Chevrette ou agnelle', 'F', 'obligatoire', 'Lévitique 4:27-35'),
         R('h-idolatrie-particulier', 'hatat', 'extérieure', 'Culte idolâtre d\'un particulier (par erreur)', 'individuel', ['caprin'], 'Chevrette', 'F', 'obligatoire', 'Nombres 15:27-29'),
         R('h-prince', 'hatat', 'extérieure', 'Faute d\'un prince', 'individuel', ['caprin'], 'Bouc', 'M', 'obligatoire', 'Lévitique 4:22-26'),
-        R('h-nazir-metsora', 'hatat', 'extérieure', 'Nazir tahor et métsora (riche)', 'individuel', ['ovin'], 'Agnelle', 'F', 'obligatoire', 'Nombres 6:14 ; Lévitique 14:10, 19'),
+        R('h-nazir-metsora', 'hatat', 'extérieure', 'Nazir tahor et métsora (riche)', 'individuel', ['ovin'], 'Agnelle', 'F', 'obligatoire', 'Nombres 6:14 ; Lévitique 14:10, 19'),
         // Ola.
         R('o-tamid', 'ola', '', 'Tamid, le sacrifice quotidien', 'collectif', ['ovin'], 'Un agneau le matin, un agneau l\'après-midi', 'M', 'obligatoire', 'Nombres 28:3-4'),
         R('o-omer', 'ola', '', 'Avec l\'offrande du Omer', 'collectif', ['ovin'], 'Agneau', 'M', 'obligatoire', 'Lévitique 23:12'),
         R('o-deux-pains', 'ola', '', 'Avec les deux pains de Chavouot', 'collectif', ['bovin', 'ovin'], '1 taureau, 2 béliers, 7 agneaux', 'M', 'obligatoire', 'Lévitique 23:18'),
         R('o-kippour-cohen-gadol', 'ola', '', 'Le cohen gadol à Kippour', 'individuel', ['ovin'], 'Bélier', 'M', 'obligatoire', 'Lévitique 16:3'),
         R('o-reiya', 'ola', '', 'Olat réiya, aux trois fêtes de pèlerinage', 'individuel', ['bovin', 'ovin', 'caprin'], 'Mouton, chèvre ou bovin', 'M', 'obligatoire', 'Deutéronome 16:16-17'),
-        R('o-accouchee', 'ola', '', 'Femme après l\'accouchement, nazir tahor, métsora', 'individuel', ['ovin'], 'Agneau', 'M', 'obligatoire', 'Lévitique 12:6 ; Nombres 6:14 ; Lévitique 14:10'),
+        R('o-accouchee', 'ola', '', 'Femme après l\'accouchement, nazir tahor, métsora', 'individuel', ['ovin'], 'Agneau', 'M', 'obligatoire', 'Lévitique 12:6 ; Nombres 6:14 ; Lévitique 14:10'),
         R('o-idolatrie-collective', 'ola', '', 'Culte idolâtre collectif (par erreur)', 'collectif', ['bovin'], 'Taureau', 'M', 'obligatoire', 'Nombres 15:24'),
         R('o-proselyte', 'ola', '', 'Le prosélyte (qui se convertit)', 'individuel', ['bovin', 'ovin', 'caprin'], 'Mouton, chèvre ou bovin', 'M', 'obligatoire', 'Talmud, Kéritot 9a'),
         R('o-volontaire', 'ola', '', 'Offrande volontaire', 'individuel', ['bovin', 'ovin', 'caprin'], 'Mouton, chèvre ou bovin', 'M', 'spontane', 'Lévitique 1:2-3'),
         R('o-kayits', 'ola', '', 'Kayits hamizbéa\'h (vacance de l\'autel, fin de l\'été)', 'collectif', ['bovin', 'ovin', 'caprin'], 'Mouton, chèvre ou bovin', 'M', 'spontane', 'Michna Chekalim 4'),
         // Acham.
-        R('a-faute-incertaine', 'acham', '', 'Faute incertaine, méïla (détournement de biens sacrés), vol, servante fiancée', 'individuel', ['ovin'], 'Bélier', 'M', 'obligatoire', 'Lévitique 5:14-26 ; 19:20-22'),
-        R('a-nazir-metsora', 'acham', '', 'Nazir devenu impur, métsora', 'individuel', ['ovin'], 'Agneau', 'M', 'obligatoire', 'Nombres 6:12 ; Lévitique 14:12'),
+        R('a-faute-incertaine', 'acham', '', 'Faute incertaine, méïla (détournement de biens sacrés), vol, servante fiancée', 'individuel', ['ovin'], 'Bélier', 'M', 'obligatoire', 'Lévitique 5:14-26 ; 19:20-22'),
+        R('a-nazir-metsora', 'acham', '', 'Nazir devenu impur, métsora', 'individuel', ['ovin'], 'Agneau', 'M', 'obligatoire', 'Nombres 6:12 ; Lévitique 14:12'),
         // Chelamim.
         R('c-deux-pains', 'chelamim', '', 'Avec les deux pains de Chavouot', 'collectif', ['ovin'], '2 agneaux', 'M', 'obligatoire', 'Lévitique 23:19'),
-        R('c-haguiga', 'chelamim', '', '\'Haguiga et sim\'ha, aux trois fêtes', 'individuel', ['bovin', 'ovin', 'caprin'], 'Mouton, chèvre ou bovin', 'MF', 'obligatoire', 'Deutéronome 16:14-17 ; 27:7'),
+        R('c-haguiga', 'chelamim', '', '\'Haguiga et sim\'ha, aux trois fêtes', 'individuel', ['bovin', 'ovin', 'caprin'], 'Mouton, chèvre ou bovin', 'MF', 'obligatoire', 'Deutéronome 16:14-17 ; 27:7'),
         R('c-nazir', 'chelamim', '', 'Nazir tahor', 'individuel', ['ovin'], 'Bélier', 'M', 'obligatoire', 'Nombres 6:14, 17'),
         R('c-volontaire', 'chelamim', '', 'Offrande volontaire', 'individuel', ['bovin', 'ovin', 'caprin'], 'Mouton, chèvre ou bovin', 'MF', 'spontane', 'Lévitique 3:1-17'),
         R('c-toda', 'chelamim', '', 'Toda, offrande de remerciement', 'individuel', ['bovin', 'ovin', 'caprin'], 'Mouton, chèvre ou bovin', 'MF', 'les-deux', 'Lévitique 7:12-15'),
@@ -118,9 +118,9 @@
     // en log (un douzième de hin : 12 log font 1 hin). Le bouc de 'hatat n'a pas d'accompagnement. Les deux dernières lignes sont celles du métsora
     // (son agnelle de 'hatat et son agneau d'acham reçoivent aussi leur minha, Lévitique 14:10, 21).
     var ACCOMPANIMENTS = [
-        { id: 'bull', fr: 'Taureau', one: 'taureau', many: 'taureaux', flour: 3, oil: 6, wine: 6, ref: 'Nombres 15:8-10 ; 28:12' },
-        { id: 'ram', fr: 'Bélier', one: 'bélier', many: 'béliers', flour: 2, oil: 4, wine: 4, ref: 'Nombres 15:6-7 ; 28:12' },
-        { id: 'lamb', fr: 'Agneau', one: 'agneau', many: 'agneaux', flour: 1, oil: 3, wine: 3, ref: 'Nombres 15:4-5 ; 28:13' },
+        { id: 'bull', fr: 'Taureau', one: 'taureau', many: 'taureaux', flour: 3, oil: 6, wine: 6, ref: 'Nombres 15:8-10 ; 28:12' },
+        { id: 'ram', fr: 'Bélier', one: 'bélier', many: 'béliers', flour: 2, oil: 4, wine: 4, ref: 'Nombres 15:6-7 ; 28:12' },
+        { id: 'lamb', fr: 'Agneau', one: 'agneau', many: 'agneaux', flour: 1, oil: 3, wine: 3, ref: 'Nombres 15:4-5 ; 28:13' },
         { id: 'kid', fr: 'Chevreau', one: 'chevreau', many: 'chevreaux', flour: 1, oil: 3, wine: 3, ref: 'Nombres 15:11' },
         { id: 'metsora-hatat', fr: '\'Hatat du métsora (agnelle)', one: 'agnelle de \'hatat du métsora', many: 'agnelles de \'hatat du métsora', flour: 1, oil: 3, wine: 3, ref: 'Lévitique 14:10, 19' },
         { id: 'metsora-acham', fr: 'Acham du métsora (agneau)', one: 'agneau d\'acham du métsora', many: 'agneaux d\'acham du métsora', flour: 1, oil: 3, wine: 3, ref: 'Lévitique 14:12, 21' }
@@ -136,20 +136,20 @@
         return { id: id, fr: fr, he: he, key: key, flour: flour, measure: measure, oil: oil, incense: incense, burned: burned, scope: scope, ref: ref, note: note };
     };
     var MENAHOT = [
-        M('soleth', 'Fleur de farine', 'מִנְחַת סֹלֶת', 'מנחה', 'blé', '1 à 60 issaron', '1 log par issaron', true, 'komets-encens', 'individuel', 'Lévitique 2:1-3', 'La plus simple : de la fleur de farine, de l\'huile et de l\'encens, apportée crue.'),
+        M('soleth', 'Fleur de farine', 'מִנְחַת סֹלֶת', 'מנחה', 'blé', '1 à 60 issaron', '1 log par issaron', true, 'komets-encens', 'individuel', 'Lévitique 2:1-3', 'La plus simple : de la fleur de farine, de l\'huile et de l\'encens, apportée crue.'),
         M('mahavat', 'Poêle', 'מִנְחַת מַחֲבַת', 'מנחה', 'blé', '1 à 60 issaron', '1 log par issaron', true, 'komets-encens', 'individuel', 'Lévitique 2:5-6', 'La pâte est cuite sur une plaque.'),
         M('marhechet', 'Poêle creuse', 'מִנְחַת מַרְחֶשֶׁת', 'מנחה', 'blé', '1 à 60 issaron', '1 log par issaron', true, 'komets-encens', 'individuel', 'Lévitique 2:7', 'La pâte est cuite dans une poêle creuse, plus profonde.'),
         M('hallot', 'Pains', 'מִנְחַת מַאֲפֶה – חַלּוֹת', 'מנחה', 'blé', '1 à 60 issaron', '1 log par issaron', true, 'komets-encens', 'individuel', 'Lévitique 2:4', 'Des pains azymes cuits au four, pétris à l\'huile.'),
         M('rekikin', 'Galettes', 'מִנְחַת מַאֲפֶה – רְקִיקִין', 'מנחה', 'blé', '1 à 60 issaron', '1 log par issaron', true, 'komets-encens', 'individuel', 'Lévitique 2:4', 'Des galettes azymes minces, enduites d\'huile.'),
-        M('havitin', '\'Havitin du cohen gadol', 'חֲבִיתֵי כֹהֵן גָּדוֹל', 'מנחה', 'blé', '1 issaron', '3 log', true, 'integral', 'individuel', 'Lévitique 6:12-15', 'Offerte chaque jour par le grand prêtre : la moitié le matin, la moitié le soir.'),
+        M('havitin', '\'Havitin du cohen gadol', 'חֲבִיתֵי כֹהֵן גָּדוֹל', 'מנחה', 'blé', '1 issaron', '3 log', true, 'integral', 'individuel', 'Lévitique 6:12-15', 'Offerte chaque jour par le grand prêtre : la moitié le matin, la moitié le soir.'),
         M('hinoukh', 'Investiture du cohen', 'מִנְחַת חִנּוּךְ', 'מנחה', 'blé', '1 issaron', '3 log', true, 'integral', 'individuel', 'Lévitique 6:12-15', 'Offerte par chaque cohen le jour où il entre en fonction.'),
-        M('hote', 'Minha du pécheur', 'מִנְחַת חוֹטֵא', 'מנחה', 'blé', '1 issaron', '', false, 'komets', 'individuel', 'Lévitique 5:11-13', 'Pour un pauvre, à la place d\'un animal ou d\'oiseaux : sans huile ni encens.'),
-        M('sotah', 'Minha de la sotah', 'מִנְחַת סוֹטָה', 'מנחה', 'orge', '1 issaron', '', false, 'komets', 'individuel', 'Nombres 5:15, 25', 'Offerte pour la femme soupçonnée d\'adultère : de l\'orge, sans huile ni encens.'),
+        M('hote', 'Minha du pécheur', 'מִנְחַת חוֹטֵא', 'מנחה', 'blé', '1 issaron', '', false, 'komets', 'individuel', 'Lévitique 5:11-13', 'Pour un pauvre, à la place d\'un animal ou d\'oiseaux : sans huile ni encens.'),
+        M('sotah', 'Minha de la sotah', 'מִנְחַת סוֹטָה', 'מנחה', 'orge', '1 issaron', '', false, 'komets', 'individuel', 'Nombres 5:15, 25', 'Offerte pour la femme soupçonnée d\'adultère : de l\'orge, sans huile ni encens.'),
         M('omer', 'Minha du Omer', 'מִנְחַת הָעוֹמֶר', 'מנחה', 'orge', '1 issaron', '1 log', true, 'komets-encens', 'collectif', 'Lévitique 23:10-14', 'Offerte le 16 nissan, avec la première gerbe d\'orge.'),
         M('nessakhim-bull', 'Minhat nessakhim du taureau', 'מִנְחַת נְסָכִים – פַּר', 'נסכ', 'blé', '3 issaron', '6 log', false, 'integral', 'les-deux', 'Nombres 15:8-10', 'L\'accompagnement d\'une ola ou d\'un chelamim de taureau.'),
         M('nessakhim-ram', 'Minhat nessakhim du bélier', 'מִנְחַת נְסָכִים – אַיִל', 'נסכ', 'blé', '2 issaron', '4 log', false, 'integral', 'les-deux', 'Nombres 15:6-7', 'L\'accompagnement d\'une ola ou d\'un chelamim de bélier.'),
         M('nessakhim-lamb', 'Minhat nessakhim de l\'agneau', 'מִנְחַת נְסָכִים – כֶּבֶשׂ', 'נסכ', 'blé', '1 issaron', '3 log', false, 'integral', 'les-deux', 'Nombres 15:4-5', 'L\'accompagnement d\'une ola ou d\'un chelamim d\'agneau.'),
-        M('nessakhim-omer', 'Minhat nessakhim jointe au Omer', 'מִנְחַת נְסָכִים עִם הָעוֹמֶר', 'נסכ', 'blé', '2 issaron', '3 log', false, 'integral', 'collectif', 'Lévitique 23:13', 'L\'accompagnement de l\'agneau offert avec le Omer : deux issaron, au lieu d\'un.')
+        M('nessakhim-omer', 'Minhat nessakhim jointe au Omer', 'מִנְחַת נְסָכִים עִם הָעוֹמֶר', 'נסכ', 'blé', '2 issaron', '3 log', false, 'integral', 'collectif', 'Lévitique 23:13', 'L\'accompagnement de l\'agneau offert avec le Omer : deux issaron, au lieu d\'un.')
     ];
     var MENAHOT_LABELS = {
         flour: { 'blé': 'Blé', orge: 'Orge' },
@@ -158,7 +158,7 @@
         scope: { individuel: 'Individuel', collectif: 'Collectif', 'les-deux': 'Individuel ou collectif' }
     };
     var MENAHOT_NOTES = [
-        'Un issaron est un dixième d\'épha ; un log est un douzième de hin (12 log font 1 hin).',
+        'Un issaron est un dixième d\'épha ; un log est un douzième de hin (12 log font 1 hin).',
         'Pour les cinq premières, de 1 à 60 issaron selon ce qu\'on offre (Michna Mena\'hot 9:3), avec un log d\'huile par issaron.',
         'Les mena\'hot offertes par un cohen sont entièrement brûlées sur l\'autel. Le komets de la minha d\'une sotah qui serait la femme d\'un cohen est déposé avec les cendres.'
     ];
@@ -173,12 +173,12 @@
         { id: 'belier', group: 'petit-betail', fr: 'Jeune bélier', he: 'אַיִל', key: 'איל', note: 'De treize mois jusqu\'à la fin de sa deuxième année.' },
         { id: 'chevreau', group: 'petit-betail', fr: 'Chevreau, chevrette', he: 'שְׂעִיר עִזִּים / שְׂעִירַת עִזִּים', key: 'שעיר', note: 'Dans leur première année.' },
         { id: 'bouc', group: 'petit-betail', fr: 'Bouc', he: 'שָׂעִיר / שְׂעִירָה', key: 'שעיר', note: 'De treize mois jusqu\'à la fin de la deuxième année.' },
-        { id: 'tourterelle', group: 'oiseaux', fr: 'Tourterelle', he: 'תּוֹר', key: 'תור', note: 'Adulte : quand les plumes du cou prennent une teinte dorée.' },
-        { id: 'colombe', group: 'oiseaux', fr: 'Jeune colombe', he: 'בֶּן יוֹנָה', key: 'יונה', note: 'Jeune : quand on arrache une plume, le follicule saigne.' }
+        { id: 'tourterelle', group: 'oiseaux', fr: 'Tourterelle', he: 'תּוֹר', key: 'תור', note: 'Adulte : quand les plumes du cou prennent une teinte dorée.' },
+        { id: 'colombe', group: 'oiseaux', fr: 'Jeune colombe', he: 'בֶּן יוֹנָה', key: 'יונה', note: 'Jeune : quand on arrache une plume, le follicule saigne.' }
     ];
     var ANIMAL_GROUPS = { bovins: 'Bovins', 'petit-betail': 'Petit bétail', oiseaux: 'Oiseaux' };
     var ANIMAL_GROUP_HE = { bovins: 'בָּקָר', 'petit-betail': 'צֹאן', oiseaux: 'עוֹף' };
-    var ANIMAL_NOTE = 'Les avis divergent sur certaines limites d\'âge (par exemple pour la vache ou pour le chevreau et le bouc : voir Michna Para 1:4).';
+    var ANIMAL_NOTE = 'Les avis divergent sur certaines limites d\'âge (par exemple pour la vache ou pour le chevreau et le bouc : voir Michna Para 1:4).';
 
     // --- Les princes, à l'inauguration de l'autel (Nombres 7) ----------------------------------------------------------------
     var PRINCES = [
@@ -207,29 +207,29 @@
     // group : 'temple' (dix, dans le Temple), 'jerusalem' (quatre), 'pays' (dix, dans le reste du pays).
     var G = function (n, group, fr, he, key, text, ref) { return { n: n, group: group, fr: fr, he: he, key: key, text: text, ref: ref }; };
     var GIFTS = [
-        G(1, 'temple', '\'Hatat de bétail', 'חַטָּאת בְּהֵמָה', 'חטאת', 'La viande de l\'offrande de faute, quand elle n\'est pas brûlée : les cohanim la mangent dans la cour du Temple.', 'Lévitique 6:19'),
-        G(2, 'temple', '\'Hatat des oiseaux', 'חַטַּאת הָעוֹף', 'חטאת', 'Les oiseaux offerts pour une faute : ce qui n\'est pas brûlé sur l\'autel revient aux cohanim.', 'Lévitique 5:8-9'),
-        G(3, 'temple', 'Acham vadaï (délit certain)', 'אָשָׁם וַדַּאי', 'אשמ', 'L\'offrande de délit pour une faute certaine (vol, détournement de biens sacrés…) : la viande est mangée par les cohanim.', 'Lévitique 7:6'),
-        G(4, 'temple', 'Acham talouï (délit incertain)', 'אָשָׁם תָּלוּי', 'אשמ', 'L\'offrande de délit pour un doute (a-t-on fauté ?) : elle revient aux cohanim.', 'Lévitique 5:17-19'),
-        G(5, 'temple', 'Les agneaux de paix de Chavouot', 'זִבְחֵי שַׁלְמֵי צִבּוּר', 'שלמימ', 'Les deux agneaux offerts avec les deux pains : ils sont consacrés au cohen.', 'Lévitique 23:19-20'),
+        G(1, 'temple', '\'Hatat de bétail', 'חַטָּאת בְּהֵמָה', 'חטאת', 'La viande de l\'offrande de faute, quand elle n\'est pas brûlée : les cohanim la mangent dans la cour du Temple.', 'Lévitique 6:19'),
+        G(2, 'temple', '\'Hatat des oiseaux', 'חַטַּאת הָעוֹף', 'חטאת', 'Les oiseaux offerts pour une faute : ce qui n\'est pas brûlé sur l\'autel revient aux cohanim.', 'Lévitique 5:8-9'),
+        G(3, 'temple', 'Acham vadaï (délit certain)', 'אָשָׁם וַדַּאי', 'אשמ', 'L\'offrande de délit pour une faute certaine (vol, détournement de biens sacrés…) : la viande est mangée par les cohanim.', 'Lévitique 7:6'),
+        G(4, 'temple', 'Acham talouï (délit incertain)', 'אָשָׁם תָּלוּי', 'אשמ', 'L\'offrande de délit pour un doute (a-t-on fauté ?) : elle revient aux cohanim.', 'Lévitique 5:17-19'),
+        G(5, 'temple', 'Les agneaux de paix de Chavouot', 'זִבְחֵי שַׁלְמֵי צִבּוּר', 'שלמימ', 'Les deux agneaux offerts avec les deux pains : ils sont consacrés au cohen.', 'Lévitique 23:19-20'),
         G(6, 'temple', 'Le log d\'huile du métsora', 'לוֹג שֶׁמֶן שֶׁל מְצוֹרָע', 'שמנ', 'L\'huile (un log) que le métsora apporte pour sa purification est remise aux cohanim.', 'Lévitique 14:10-12'),
         G(7, 'temple', 'Le reste de l\'offrande du Omer', 'מוֹתַר הָעוֹמֶר', 'עומר', 'Après la poignée brûlée sur l\'autel, le reste de l\'offrande de farine du Omer est mangé par les cohanim.', 'Lévitique 6:9-11'),
         G(8, 'temple', 'Les deux pains de Chavouot', 'שְׁתֵּי הַלֶּחֶם', 'לחמ', 'Les deux pains levés offerts à Chavouot sont consacrés aux cohanim.', 'Lévitique 23:17, 20'),
-        G(9, 'temple', 'Les pains de proposition', 'לֶחֶם הַפָּנִים', 'לחמ', 'Douze pains posés chaque Chabbat sur la table, puis remplacés ; ceux qu\'on retire sont mangés par les cohanim.', 'Lévitique 24:5-9'),
+        G(9, 'temple', 'Les pains de proposition', 'לֶחֶם הַפָּנִים', 'לחמ', 'Douze pains posés chaque Chabbat sur la table, puis remplacés ; ceux qu\'on retire sont mangés par les cohanim.', 'Lévitique 24:5-9'),
         G(10, 'temple', 'Les restes des offrandes de farine', 'שִׁירֵי מִנְחוֹת', 'מנחה', 'Ce qui reste d\'une offrande de farine après la poignée brûlée sur l\'autel.', 'Lévitique 2:3, 10'),
         G(11, 'jerusalem', 'Le premier-né du bétail', 'בְּכוֹר', 'בכור', 'Le premier-né mâle d\'un animal pur est offert, et sa viande revient au cohen.', 'Nombres 18:15-18'),
-        G(12, 'jerusalem', 'Les prémices des fruits', 'בִּכּוּרִים', 'בכורימ', 'Les premiers fruits des sept espèces, apportés à Jérusalem et remis au cohen.', 'Nombres 18:13 ; Deutéronome 26:1-11'),
-        G(13, 'jerusalem', 'Les parties prélevées de la toda et du bélier du nazir', 'הַמּוֹרָם מִן הַתּוֹדָה וְאֵיל נָזִיר', 'תודה', 'Le pain prélevé sur l\'offrande de remerciement, et l\'épaule et les pains prélevés sur le bélier du nazir.', 'Lévitique 7:14 ; Nombres 6:19-20'),
+        G(12, 'jerusalem', 'Les prémices des fruits', 'בִּכּוּרִים', 'בכורימ', 'Les premiers fruits des sept espèces, apportés à Jérusalem et remis au cohen.', 'Nombres 18:13 ; Deutéronome 26:1-11'),
+        G(13, 'jerusalem', 'Les parties prélevées de la toda et du bélier du nazir', 'הַמּוֹרָם מִן הַתּוֹדָה וְאֵיל נָזִיר', 'תודה', 'Le pain prélevé sur l\'offrande de remerciement, et l\'épaule et les pains prélevés sur le bélier du nazir.', 'Lévitique 7:14 ; Nombres 6:19-20'),
         G(14, 'jerusalem', 'Les peaux des offrandes suprêmement saintes', 'עוֹרוֹת קָדָשִׁים', 'עור', 'La peau de l\'animal offert en ola (et des autres sacrifices suprêmement saints) revient au cohen.', 'Lévitique 7:8'),
-        G(15, 'pays', 'La terouma', 'תְּרוּמָה', 'תרומה', 'Le prélèvement sur la récolte (en moyenne un cinquantième), donné au cohen.', 'Nombres 18:8-12 ; Deutéronome 18:4'),
+        G(15, 'pays', 'La terouma', 'תְּרוּמָה', 'תרומה', 'Le prélèvement sur la récolte (en moyenne un cinquantième), donné au cohen.', 'Nombres 18:8-12 ; Deutéronome 18:4'),
         G(16, 'pays', 'La terouma de la dîme', 'תְּרוּמַת מַעֲשֵׂר', 'תרומה', 'Le dixième que le lévite prélève sur la dîme qu\'il a reçue, pour le cohen.', 'Nombres 18:26-28'),
         G(17, 'pays', 'La \'halla', 'חַלָּה', 'חלה', 'Une part de la pâte, prélevée pour le cohen.', 'Nombres 15:18-21'),
         G(18, 'pays', 'Les prémices de la tonte', 'רֵאשִׁית הַגֵּז', 'גז', 'La première laine du petit bétail, donnée au cohen.', 'Deutéronome 18:4'),
-        G(19, 'pays', 'Les parties de l\'offrande de bétail offertes', 'הַמַּתָּנוֹת', 'מתנות', 'De tout animal pur abattu pour un usage non sacré : la patte avant, la mâchoire et la caillette.', 'Deutéronome 18:3'),
+        G(19, 'pays', 'Les parties de l\'offrande de bétail offertes', 'הַמַּתָּנוֹת', 'מתנות', 'De tout animal pur abattu pour un usage non sacré : la patte avant, la mâchoire et la caillette.', 'Deutéronome 18:3'),
         G(20, 'pays', 'Le rachat du fils premier-né', 'פִּדְיוֹן הַבֵּן', 'פדיונ', 'Le père rachète son fils premier-né au cohen, pour cinq chekels.', 'Nombres 18:15-16'),
         G(21, 'pays', 'Le rachat du premier-né de l\'ânesse', 'פִּדְיוֹן פֶּטֶר חֲמוֹר', 'חמור', 'Le premier-né de l\'ânesse se rachète avec un agneau, donné au cohen.', 'Exode 13:13'),
-        G(22, 'pays', 'Le champ d\'héritage consacré', 'שְׂדֵה אֲחֻזָּה', 'אחזה', 'Un champ hérité, consacré puis non racheté : il passe aux cohanim au jubilé.', 'Lévitique 27:20-21'),
-        G(23, 'pays', 'Le champ déclaré \'hérem', 'שְׂדֵה חֲרָמִים', 'חרמ', 'Un champ voué en \'hérem : il revient aux cohanim.', 'Lévitique 27:21 ; Nombres 18:14'),
+        G(22, 'pays', 'Le champ d\'héritage consacré', 'שְׂדֵה אֲחֻזָּה', 'אחזה', 'Un champ hérité, consacré puis non racheté : il passe aux cohanim au jubilé.', 'Lévitique 27:20-21'),
+        G(23, 'pays', 'Le champ déclaré \'hérem', 'שְׂדֵה חֲרָמִים', 'חרמ', 'Un champ voué en \'hérem : il revient aux cohanim.', 'Lévitique 27:21 ; Nombres 18:14'),
         G(24, 'pays', 'Ce qui a été volé à un converti sans héritier', 'גֶּזֶל הַגֵּר', 'גזל', 'Quand un converti meurt sans héritier, ce qu\'on lui avait volé et que le voleur restitue revient au cohen.', 'Nombres 5:6-8')
     ];
     var GIFT_GROUPS = {
@@ -242,8 +242,8 @@
     // Une terouma de 1/40 (généreux), 1/50 (moyen) ou 1/60 (mesquin) : Michna Terouma 4:3.
     var TEROUMA = [{ den: 40, fr: 'Un quarantième (généreux)' }, { den: 50, fr: 'Un cinquantième (moyen)' }, { den: 60, fr: 'Un soixantième (mesquin)' }];
     var TITHE_YEARS = [
-        { id: 'sheni', fr: 'Maasser chéni (1re, 2e, 4e et 5e années du cycle de sept ans)', second: 'Maasser chéni : consommé à Jérusalem' },
-        { id: 'ani', fr: 'Maasser \'ani (3e et 6e années)', second: 'Maasser \'ani : remis aux pauvres' }
+        { id: 'sheni', fr: 'Maasser chéni (1re, 2e, 4e et 5e années du cycle de sept ans)', second: 'Maasser chéni : consommé à Jérusalem' },
+        { id: 'ani', fr: 'Maasser \'ani (3e et 6e années)', second: 'Maasser \'ani : remis aux pauvres' }
     ];
 
     // Le dénombrement des lévites et le rachat des premiers-nés (Nombres 3).
@@ -267,16 +267,16 @@
     ];
     var SPECIES_REF = 'Deutéronome 8:8';
     var BIKKURIM_STEPS = [
-        { fr: 'Dans le champ', text: 'Quand un agriculteur voit mûrir un premier fruit de l\'une des sept espèces, il lui noue un ruban et déclare : « Voici les prémices ! »', ref: 'Michna Bikkourim 3:1' },
-        { fr: 'La cueillette', text: 'Une fois mûrs, les fruits sont cueillis et déposés dans des corbeilles : d\'or ou d\'argent pour les riches, en osier pour les pauvres.', ref: 'Michna Bikkourim 3:8' },
-        { fr: 'Le rassemblement', text: 'Les habitants de plusieurs villes se retrouvent dans la ville principale de leur « maamad » et y passent la nuit sur la place. Le matin, on annonce : « Levons-nous et montons à Sion, vers l\'Éternel, notre Dieu ! »', ref: 'Michna Bikkourim 3:2 ; Jérémie 31:5' },
+        { fr: 'Dans le champ', text: 'Quand un agriculteur voit mûrir un premier fruit de l\'une des sept espèces, il lui noue un ruban et déclare : « Voici les prémices ! »', ref: 'Michna Bikkourim 3:1' },
+        { fr: 'La cueillette', text: 'Une fois mûrs, les fruits sont cueillis et déposés dans des corbeilles : d\'or ou d\'argent pour les riches, en osier pour les pauvres.', ref: 'Michna Bikkourim 3:8' },
+        { fr: 'Le rassemblement', text: 'Les habitants de plusieurs villes se retrouvent dans la ville principale de leur « maamad » et y passent la nuit sur la place. Le matin, on annonce : « Levons-nous et montons à Sion, vers l\'Éternel, notre Dieu ! »', ref: 'Michna Bikkourim 3:2 ; Jérémie 31:5' },
         { fr: 'La procession', text: 'Les pèlerins avancent en cortège, avec leurs prémices. Un bœuf aux cornes recouvertes d\'or et à la tête couronnée de feuilles d\'olivier ouvre la marche, devant les joueurs de flûte.', ref: 'Michna Bikkourim 3:3' },
         { fr: 'Le chemin', text: 'En route vers Jérusalem, les pèlerins déclament des versets sacrés et chantent des psaumes.', ref: 'Michna Bikkourim 3:3' },
         { fr: 'Aux abords de la ville', text: 'Les anciens sortent à leur rencontre et, sur le chemin du parvis du Temple, les artisans de Jérusalem se lèvent et les saluent.', ref: 'Michna Bikkourim 3:3' },
-        { fr: 'Sur le mont du Temple', text: 'Chacun porte sa corbeille sur l\'épaule et se dirige vers le parvis. À leur arrivée, les lévites chantent : « Je T\'exalterai, Seigneur, car Tu m\'as relevé… »', ref: 'Michna Bikkourim 3:4 ; Psaumes 30:2' },
-        { fr: 'Devant le cohen', text: 'Le propriétaire se présente au cohen et déclare : « Je déclare aujourd\'hui à l\'Éternel ton Dieu que je suis venu dans le pays que l\'Éternel avait juré à nos ancêtres de nous donner. »', ref: 'Deutéronome 26:3' },
-        { fr: 'Le balancement', text: 'Le pèlerin retire la corbeille de son épaule et la tient par ses bords ; le cohen glisse ses mains dessous, et ensemble ils la soulèvent et la balancent, vers le haut, vers le bas et aux quatre points cardinaux, puis la posent devant l\'autel, à l\'angle sud-est.', ref: 'Michna Bikkourim 3:6' },
-        { fr: 'La déclaration', text: 'Le pèlerin reprend la corbeille et récite le passage « Un Araméen a voulu anéantir mon ancêtre… », jusqu\'à « …et maintenant, voici que j\'apporte les prémices des fruits de la terre que Tu m\'as donnée ». Il la dépose à l\'angle de l\'autel, se prosterne, puis s\'en va.', ref: 'Deutéronome 26:5-10 ; Michna Bikkourim 3:6' }
+        { fr: 'Sur le mont du Temple', text: 'Chacun porte sa corbeille sur l\'épaule et se dirige vers le parvis. À leur arrivée, les lévites chantent : « Je T\'exalterai, Seigneur, car Tu m\'as relevé… »', ref: 'Michna Bikkourim 3:4 ; Psaumes 30:2' },
+        { fr: 'Devant le cohen', text: 'Le propriétaire se présente au cohen et déclare : « Je déclare aujourd\'hui à l\'Éternel ton Dieu que je suis venu dans le pays que l\'Éternel avait juré à nos ancêtres de nous donner. »', ref: 'Deutéronome 26:3' },
+        { fr: 'Le balancement', text: 'Le pèlerin retire la corbeille de son épaule et la tient par ses bords ; le cohen glisse ses mains dessous, et ensemble ils la soulèvent et la balancent, vers le haut, vers le bas et aux quatre points cardinaux, puis la posent devant l\'autel, à l\'angle sud-est.', ref: 'Michna Bikkourim 3:6' },
+        { fr: 'La déclaration', text: 'Le pèlerin reprend la corbeille et récite le passage « Un Araméen a voulu anéantir mon ancêtre… », jusqu\'à « …et maintenant, voici que j\'apporte les prémices des fruits de la terre que Tu m\'as donnée ». Il la dépose à l\'angle de l\'autel, se prosterne, puis s\'en va.', ref: 'Deutéronome 26:5-10 ; Michna Bikkourim 3:6' }
     ];
 
     return {

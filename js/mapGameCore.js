@@ -40,18 +40,18 @@
     // --- Les lieux ([longitude, latitude]) ----------------------------------------------------------------------------------------------------
     var GAZETTEER = [
         // La terre d'Israël et ses voisines
-        p('jerusalem', 'Jérusalem', 'ירושלים', [35.2137, 31.7683], 'terre', 'city', '2 Samuel 5:7', 'La ville de David, puis la capitale du royaume de Juda : le Temple y fut bâti.'),
+        p('jerusalem', 'Jérusalem', 'ירושלים', [35.2137, 31.7683], 'terre', 'city', '2 Samuel 5:7', 'La ville de David, puis la capitale du royaume de Juda : le Temple y fut bâti.'),
         p('hebron', 'Hébron (Kiriat Arba)', 'חברון', [35.0998, 31.5326], 'terre', 'city', 'Genèse 23:2', 'Abraham y acheta la grotte de Makhpéla pour y enterrer Sara.'),
         p('chekhem', 'Chékhem', 'שכם', [35.2840, 32.2130], 'terre', 'city', 'Genèse 12:6', 'La première halte d’Abraham en Canaan, entre le mont Guerizim et le mont Ebal.'),
         p('beitel', 'Beit-El', 'בית אל', [35.2217, 31.9400], 'terre', 'city', 'Genèse 28:19', 'Jacob y rêva de l’échelle et nomma le lieu « maison de Dieu ».'),
-        p('beersheva', 'Béer-Chéva', 'באר שבע', [34.7913, 31.2518], 'terre', 'city', 'Genèse 21:31', 'Abraham y creusa un puits et conclut une alliance avec Avimélekh : la limite sud du pays (« de Dan à Béer-Chéva »).'),
-        p('bethleem', 'Bethléem', 'בית לחם', [35.2010, 31.7054], 'terre', 'city', 'Genèse 35:19', 'Rachel y fut enterrée ; David y naquit.'),
-        p('jericho', 'Jéricho', 'יריחו', [35.4440, 31.8700], 'terre', 'city', 'Josué 6:20', 'La première ville prise par Josué : ses murailles tombèrent.'),
+        p('beersheva', 'Béer-Chéva', 'באר שבע', [34.7913, 31.2518], 'terre', 'city', 'Genèse 21:31', 'Abraham y creusa un puits et conclut une alliance avec Avimélekh : la limite sud du pays (« de Dan à Béer-Chéva »).'),
+        p('bethleem', 'Bethléem', 'בית לחם', [35.2010, 31.7054], 'terre', 'city', 'Genèse 35:19', 'Rachel y fut enterrée ; David y naquit.'),
+        p('jericho', 'Jéricho', 'יריחו', [35.4440, 31.8700], 'terre', 'city', 'Josué 6:20', 'La première ville prise par Josué : ses murailles tombèrent.'),
         p('chilo', 'Chilo', 'שילה', [35.2896, 32.0558], 'terre', 'city', 'Josué 18:1', 'Le Tabernacle y resta pendant des siècles, avant le Temple de Jérusalem.'),
         p('gabaon', 'Gabaon', 'גבעון', [35.1850, 31.8490], 'terre', 'city', 'Josué 10:12', 'C’est là que Josué dit au soleil de s’arrêter.'),
         p('hatsor', 'Hatsor', 'חצור', [35.5681, 33.0172], 'terre', 'city', 'Josué 11:10', 'La grande ville du nord de Canaan, brûlée par Josué.'),
-        p('meguiddo', 'Meguiddo', 'מגידו', [35.1850, 32.5850], 'terre', 'city', 'Juges 5:19', 'La plaine de Meguiddo : la bataille de Déborah et Barak, et celle où mourut Josias.'),
-        p('dan', 'Dan', 'דן', [35.6520, 33.2480], 'terre', 'city', 'Juges 18:29', 'La ville la plus au nord du pays : « de Dan à Béer-Chéva ».'),
+        p('meguiddo', 'Meguiddo', 'מגידו', [35.1850, 32.5850], 'terre', 'city', 'Juges 5:19', 'La plaine de Meguiddo : la bataille de Déborah et Barak, et celle où mourut Josias.'),
+        p('dan', 'Dan', 'דן', [35.6520, 33.2480], 'terre', 'city', 'Juges 18:29', 'La ville la plus au nord du pays : « de Dan à Béer-Chéva ».'),
         p('achkelon', 'Ashkelon', 'אשקלון', [34.5667, 31.6667], 'terre', 'city', 'Juges 14:19', 'Une des cinq villes des Philistins, sur la côte.'),
         p('gaza', 'Gaza', 'עזה', [34.4667, 31.5167], 'terre', 'city', 'Juges 16:21', 'Là, les Philistins aveuglèrent Sanson et l’enchaînèrent.'),
         p('ashdod', 'Ashdod', 'אשדוד', [34.6500, 31.8044], 'terre', 'city', '1 Samuel 5:1', 'Les Philistins y déposèrent l’Arche, dans le temple de Dagon.'),
@@ -74,15 +74,15 @@
         p('nebo', 'Mont Nebo', 'הר נבו', [35.7250, 31.7680], 'terre', 'mountain', 'Deutéronome 34:1', 'Moïse y vit la terre promise avant de mourir.'),
         // Hors de la terre d'Israël
         p('our', 'Our Kasdim', 'אור כשדים', [46.1050, 30.9610], 'monde', 'city', 'Genèse 11:31', 'La ville natale d’Abraham, en Chaldée, tout près du golfe Persique.'),
-        p('haran', 'Haran', 'חרן', [39.0292, 36.8636], 'monde', 'city', 'Genèse 11:31', 'La famille de Téra’h s’y arrêta ; Jacob y vécut chez Laban.'),
+        p('haran', 'Haran', 'חרן', [39.0292, 36.8636], 'monde', 'city', 'Genèse 11:31', 'La famille de Téra’h s’y arrêta ; Jacob y vécut chez Laban.'),
         p('ninive', 'Ninive', 'נינוה', [43.1500, 36.3667], 'monde', 'city', 'Jonas 1:2', 'La grande capitale assyrienne, où Dieu envoya Jonas.'),
         p('babylone', 'Babylone', 'בבל', [44.4208, 32.5364], 'monde', 'city', '2 Rois 24:10', 'La capitale de Nabuchodonosor, qui détruisit le premier Temple.'),
-        p('suse', 'Suse (Chouchan)', 'שושן', [48.2430, 32.1900], 'monde', 'city', 'Esther 1:2', 'La capitale d’Assuérus : l’histoire de Pourim s’y passe.'),
+        p('suse', 'Suse (Chouchan)', 'שושן', [48.2430, 32.1900], 'monde', 'city', 'Esther 1:2', 'La capitale d’Assuérus : l’histoire de Pourim s’y passe.'),
         p('memphis', 'Memphis (Nof)', 'נף', [31.2500, 29.8500], 'monde', 'city', 'Isaïe 19:13', 'Une capitale de l’Égypte ancienne, au sud du Delta.'),
         p('thebes', 'Thèbes (No-Amon)', 'נא אמון', [32.6396, 25.7188], 'monde', 'city', 'Nahoum 3:8', 'La grande ville de la Haute-Égypte, sur le Nil.'),
         p('ramses', 'Ramsès', 'רעמסס', [31.8333, 30.7833], 'monde', 'city', 'Exode 12:37', 'Le point de départ de la sortie d’Égypte, dans le Delta.'),
         p('sinai', 'Mont Sinaï', 'הר סיני', [33.9750, 28.5390], 'monde', 'mountain', 'Exode 19:2', 'Le mont de la Torah, selon la tradition (Djebel Moussa), au sud de la péninsule du Sinaï. Son emplacement exact est discuté.'),
-        p('kadesh', 'Kadèch-Barnéa', 'קדש ברנע', [34.4208, 30.6881], 'monde', 'city', 'Nombres 13:26', 'D’où partirent les explorateurs ; Israël y resta de longues années.'),
+        p('kadesh', 'Kadèch-Barnéa', 'קדש ברנע', [34.4208, 30.6881], 'monde', 'city', 'Nombres 13:26', 'D’où partirent les explorateurs ; Israël y resta de longues années.'),
         p('etsion', 'Etsion-Guéver', 'עציון גבר', [34.9500, 29.5500], 'monde', 'city', 'Nombres 33:35', 'Un port de la mer Rouge, au fond du golfe d’Eilat, et plus tard celui de Salomon.'),
         p('ararat', 'Mont Ararat', 'הרי אררט', [44.2980, 39.7020], 'monde', 'mountain', 'Genèse 8:4', 'Les monts d’Ararat, où l’arche de Noé se posa.')
     ];
@@ -104,7 +104,7 @@
         ['issakhar', 'Tribu d’Issakhar', 'יששכר'], ['zabulon', 'Tribu de Zabulon', 'זבולון'], ['asher', 'Tribu d’Acher', 'אשר'], ['naphtali', 'Tribu de Naphtali', 'נפתלי'],
         ['dan', 'Tribu de Dan (sur la côte)', 'דן'], ['ruben', 'Tribu de Ruben', 'ראובן'], ['gad', 'Tribu de Gad', 'גד'], ['manasse-e', 'Tribu de Manassé (à l’est du Jourdain)', 'מנשה']
     ];
-    var TRIBES_NOTE = 'Les contours de la carte « Le partage de la terre d’Israël » sont approximatifs : ils indiquent la région, pas une frontière exacte.';
+    var TRIBES_NOTE = 'Les contours de la carte « Le partage de la terre d’Israël » sont approximatifs : ils indiquent la région, pas une frontière exacte.';
     var LAKES = [['mer-morte', 'Mer Morte (mer du Sel)', 'ים המלח', 'Genèse 14:3', 'Le point le plus bas de la terre, au bout du Jourdain.'], ['tiberiade', 'Mer de Galilée (Kinnéret)', 'ים כנרת', 'Nombres 34:11', 'Le lac d’où descend le Jourdain, au nord-est du pays.']];
 
     // Les questions « contour » : les tribus et les mers, avec leur anneau [[lon, lat], …].

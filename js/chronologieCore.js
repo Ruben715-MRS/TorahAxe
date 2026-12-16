@@ -56,7 +56,7 @@
         return m ? parseInt(m[1], 10) : 0;    // « 6 mois », « 7 jours » : pas d'années entières
     }
     function kingNote(k, trad) {
-        var parts = [k.length ? 'Durée du règne : ' + k.length + '.' : ''];
+        var parts = [k.length ? 'Durée du règne : ' + k.length + '.' : ''];
         if (trad && trad.note) parts.push(trad.note);
         return parts.filter(Boolean).join(' ');
     }

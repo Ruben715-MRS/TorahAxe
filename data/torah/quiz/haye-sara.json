@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Quel âge Sara avait-elle à sa mort ?",
+    "q": "Quel âge Sara avait-elle à sa mort ?",
     "a": "Cent vingt-sept ans",
     "w": [
      "Cent vingt ans",
@@ -18,7 +18,7 @@
     "x": "Elle mourut à Kiryath-Arba, qui est Hébron, dans le pays de Canaan."
    },
    {
-    "q": "Quel est le nom du champ et du caveau qu'Abraham achète pour enterrer Sara ?",
+    "q": "Quel est le nom du champ et du caveau qu'Abraham achète pour enterrer Sara ?",
     "a": {
      "t": "Makpéla",
      "he": "מַכְפֵּלָה"
@@ -44,7 +44,7 @@
     "x": "C'est le champ d'Éfron, en face de Mamré."
    },
    {
-    "q": "Quelle somme Abraham pèse-t-il à Éfron pour le champ ?",
+    "q": "Quelle somme Abraham pèse-t-il à Éfron pour le champ ?",
     "a": "Quatre cents sicles d'argent",
     "w": [
      "Quarante sicles d'argent",
@@ -58,7 +58,7 @@
     "x": "C'est en monnaie courante, devant les enfants de Heth."
    },
    {
-    "q": "Combien de chameaux le serviteur d'Abraham emmène-t-il vers Aram Double Fleuve ?",
+    "q": "Combien de chameaux le serviteur d'Abraham emmène-t-il vers Aram Double Fleuve ?",
     "a": "Dix chameaux",
     "w": [
      "Trois chameaux",
@@ -72,7 +72,7 @@
     "x": "Il est chargé de ce que son maître avait de meilleur."
    },
    {
-    "q": "Quel est le nom du frère de Rébecca, qui accourt auprès du serviteur à la fontaine ?",
+    "q": "Quel est le nom du frère de Rébecca, qui accourt auprès du serviteur à la fontaine ?",
     "a": {
      "t": "Laban",
      "he": "לָבָן"
@@ -98,7 +98,7 @@
     "x": "Rébecca est fille de Bathuel, fils de Milka."
    },
    {
-    "q": "Où Sara meurt-elle, dans le pays de Canaan ?",
+    "q": "Où Sara meurt-elle, dans le pays de Canaan ?",
     "a": "À Kiryath-Arba, qui est Hébron",
     "w": [
      "À Beer Shava, dans le désert",
@@ -112,7 +112,7 @@
     "x": "Abraham y vient pour dire sur Sara les paroles funèbres et pour la pleurer."
    },
    {
-    "q": "Où Abraham demande-t-il à son serviteur de chercher une épouse pour Isaac ?",
+    "q": "Où Abraham demande-t-il à son serviteur de chercher une épouse pour Isaac ?",
     "a": "Dans son pays et son lieu natal, pas parmi les Cananéennes",
     "w": [
      "Parmi les filles des Philistins, voisins de Gherar",
@@ -126,7 +126,7 @@
     "x": "Il le fait jurer par l'Éternel, Dieu du ciel et de la terre."
    },
    {
-    "q": "Que fait Rébecca en apercevant Isaac et en apprenant que c'est le maître du serviteur ?",
+    "q": "Que fait Rébecca en apercevant Isaac et en apprenant que c'est le maître du serviteur ?",
     "a": "Elle prend son voile et s'en couvre",
     "w": [
      "Elle se prosterne devant lui",
@@ -140,7 +140,7 @@
     "x": "Elle se jette d'abord à bas du chameau."
    },
    {
-    "q": "Où Isaac conduit-il Rébecca, avant de la prendre pour femme ?",
+    "q": "Où Isaac conduit-il Rébecca, avant de la prendre pour femme ?",
     "a": "Dans la tente de Sara, sa mère",
     "w": [
      "Dans la tente d'Abraham, son père",
@@ -154,7 +154,7 @@
     "x": "Il l'aima et se consola d'avoir perdu sa mère."
    },
    {
-    "q": "Qui inhume Abraham dans le caveau de Makpéla ?",
+    "q": "Qui inhume Abraham dans le caveau de Makpéla ?",
     "a": "Isaac et Ismaël, ses fils",
     "w": [
      "Isaac et Jacob, ses fils",
@@ -170,7 +170,7 @@
   ],
   "2": [
    {
-    "q": "Quel est le poids de la boucle en or offerte à Rébecca ?",
+    "q": "Quel est le poids de la boucle en or offerte à Rébecca ?",
     "a": "Un béka",
     "w": [
      "Dix sicles",
@@ -184,7 +184,7 @@
     "x": "Les deux bracelets pesaient dix sicles d'or."
    },
    {
-    "q": "Combien de jours la famille de Rébecca demande-t-elle qu'elle reste avec eux avant de partir ?",
+    "q": "Combien de jours la famille de Rébecca demande-t-elle qu'elle reste avec eux avant de partir ?",
     "a": "Une dizaine de jours",
     "w": [
      "Trois jours",
@@ -198,7 +198,7 @@
     "x": "Le serviteur demande de ne pas le retarder."
    },
    {
-    "q": "Comment s'appelle la nouvelle épouse qu'Abraham prend après la mort de Sara ?",
+    "q": "Comment s'appelle la nouvelle épouse qu'Abraham prend après la mort de Sara ?",
     "a": {
      "t": "Ketoura",
      "he": "קְטוּרָה"
@@ -224,7 +224,7 @@
     "x": "Abraham prit une nouvelle épouse."
    },
    {
-    "q": "Quel âge Abraham avait-il à sa mort ?",
+    "q": "Quel âge Abraham avait-il à sa mort ?",
     "a": "Cent soixante-quinze ans",
     "w": [
      "Cent vingt-sept ans",
@@ -238,7 +238,7 @@
     "x": "Il mourut dans une heureuse vieillesse, âgé et satisfait."
    },
    {
-    "q": "Que faisait Isaac dans les champs, à l'approche du soir, quand il vit venir les chameaux ?",
+    "q": "Que faisait Isaac dans les champs, à l'approche du soir, quand il vit venir les chameaux ?",
     "a": "Il s'était livré à la méditation",
     "w": [
      "Il labourait la terre de son père",
@@ -252,7 +252,7 @@
     "x": "En levant les yeux, il vit que des chameaux s'avançaient."
    },
    {
-    "q": "Comment le serviteur doit-il prêter serment à Abraham ?",
+    "q": "Comment le serviteur doit-il prêter serment à Abraham ?",
     "a": "En mettant sa main sous la hanche d'Abraham",
     "w": [
      "En levant la main vers le ciel",
@@ -266,7 +266,7 @@
     "x": "Abraham l'adjure par l'Éternel, Dieu du ciel et de la terre."
    },
    {
-    "q": "De qui Rébecca est-elle la fille ?",
+    "q": "De qui Rébecca est-elle la fille ?",
     "a": {
      "t": "Bathuel",
      "he": "בְּתוּאֵל"
@@ -292,7 +292,7 @@
     "x": "Bathuel est fils de Milka, épouse de Nahor."
    },
    {
-    "q": "Que dit la Torah de la mort d'Abraham ?",
+    "q": "Que dit la Torah de la mort d'Abraham ?",
     "a": "Il mourut dans une heureuse vieillesse, âgé et satisfait, et rejoignit ses pères",
     "w": [
      "Il mourut à la fin de la famine, aux côtés de Sara",
@@ -306,7 +306,7 @@
     "x": "Il fut inhumé dans le caveau de Makpéla."
    },
    {
-    "q": "Où se trouve le caveau de Makpéla, dans le champ d'Éfron ?",
+    "q": "Où se trouve le caveau de Makpéla, dans le champ d'Éfron ?",
     "a": "Au bout de son champ, en face de Mamré",
     "w": [
      "Au centre de sa vigne, en face de Hébron",
@@ -320,7 +320,7 @@
     "x": "Abraham demande à l'acheter pour argent comptant."
    },
    {
-    "q": "Combien de sicles pèsent les deux bracelets offerts par le serviteur à Rébecca ?",
+    "q": "Combien de sicles pèsent les deux bracelets offerts par le serviteur à Rébecca ?",
     "a": "Dix sicles d'or",
     "w": [
      "Cinq sicles d'or",
@@ -336,7 +336,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, pourquoi Hébron est-elle appelée « ville des Quatre » (Kiryath-Arba) ?",
+    "q": "Selon Rachi, pourquoi Hébron est-elle appelée « ville des Quatre » (Kiryath-Arba) ?",
     "a": "À cause de quatre géants, ou de quatre couples qui y furent enterrés",
     "w": [
      "À cause de quatre portes de la ville",
@@ -348,10 +348,10 @@
      "ארבע ענקים",
      "ארבע זוגות"
     ],
-    "x": "Rachi sur Genèse 23:2 : à cause de quatre géants (Ahiman, Chéchaï, Talmaï et leur père), ou de quatre couples enterrés là : Adam et Ève, Abraham et Sara, Isaac et Rébecca, Jacob et Léa."
+    "x": "Rachi sur Genèse 23:2 : à cause de quatre géants (Ahiman, Chéchaï, Talmaï et leur père), ou de quatre couples enterrés là : Adam et Ève, Abraham et Sara, Isaac et Rébecca, Jacob et Léa."
    },
    {
-    "q": "Selon Rachi, que montre le nom « Éfron » écrit sans « vav » ?",
+    "q": "Selon Rachi, que montre le nom « Éfron » écrit sans « vav » ?",
     "a": "Qu'il a promis beaucoup et n'a même pas fait peu",
     "w": [
      "Qu'il était un homme pauvre",
@@ -362,10 +362,10 @@
     "proof": [
      "אמר הרבה ואפלו מעט לא עשה"
     ],
-    "x": "Rachi sur Genèse 23:16 : Éfron manque du « vav » : il a beaucoup promis et n'a rien fait, même un peu."
+    "x": "Rachi sur Genèse 23:16 : Éfron manque du « vav » : il a beaucoup promis et n'a rien fait, même un peu."
    },
    {
-    "q": "Selon Rachi, que veut dire « c'est toi qui l'as désignée » (hokhahta) à propos de Rébecca ?",
+    "q": "Selon Rachi, que veut dire « c'est toi qui l'as désignée » (hokhahta) à propos de Rébecca ?",
     "a": "Qu'elle est digne de lui et capable de faire des bonnes actions",
     "w": [
      "Que Dieu l'a choisie depuis sa naissance",
@@ -376,10 +376,10 @@
     "proof": [
      "גומלת חסדים"
     ],
-    "x": "Rachi sur Genèse 24:14 : elle est digne de lui : elle fait des actes de bonté ; et il lui convient d'entrer dans la maison d'Abraham."
+    "x": "Rachi sur Genèse 24:14 : elle est digne de lui : elle fait des actes de bonté ; et il lui convient d'entrer dans la maison d'Abraham."
    },
    {
-    "q": "Selon Rachi, que signifie le mot « lasouah » à propos d'Isaac dans les champs ?",
+    "q": "Selon Rachi, que signifie le mot « lasouah » à propos d'Isaac dans les champs ?",
     "a": "Un langage de prière",
     "w": [
      "Un langage de repos",
@@ -390,10 +390,10 @@
     "proof": [
      "לשון תפלה"
     ],
-    "x": "Rachi sur Genèse 24:63 : « lasouah » est un langage de prière, comme « que sa plainte s'épanche »."
+    "x": "Rachi sur Genèse 24:63 : « lasouah » est un langage de prière, comme « que sa plainte s'épanche »."
    },
    {
-    "q": "Selon Rachi, quel signe voyait-on dans la tente de Sara tant qu'elle vivait ?",
+    "q": "Selon Rachi, quel signe voyait-on dans la tente de Sara tant qu'elle vivait ?",
     "a": "Une lumière allumée d'un vendredi soir à l'autre",
     "w": [
      "Une colonne de fumée au-dessus de la tente",
@@ -404,10 +404,10 @@
     "proof": [
      "נר דלוק מערב שבת לערב שבת"
     ],
-    "x": "Rachi sur Genèse 24:67 : tant que Sara vivait, une lumière était allumée d'un vendredi soir au suivant, la pâte était bénie et une nuée était attachée à la tente ; à sa mort ces signes cessèrent ; avec Rébecca, ils revinrent."
+    "x": "Rachi sur Genèse 24:67 : tant que Sara vivait, une lumière était allumée d'un vendredi soir au suivant, la pâte était bénie et une nuée était attachée à la tente ; à sa mort ces signes cessèrent ; avec Rébecca, ils revinrent."
    },
    {
-    "q": "Selon Rachi, pourquoi la mort de Sara est-elle placée juste après le sacrifice d'Isaac ?",
+    "q": "Selon Rachi, pourquoi la mort de Sara est-elle placée juste après le sacrifice d'Isaac ?",
     "a": "Parce qu'à la nouvelle que son fils était presque égorgé, son âme s'envola",
     "w": [
      "Parce que Sara était morte avant le sacrifice",
@@ -418,10 +418,10 @@
     "proof": [
      "בשורת העקדה"
     ],
-    "x": "Rachi sur Genèse 23:2 : par la nouvelle de l'Akeda, que son fils avait été destiné à l'immolation et presque égorgé, son âme s'envola et elle mourut."
+    "x": "Rachi sur Genèse 23:2 : par la nouvelle de l'Akeda, que son fils avait été destiné à l'immolation et presque égorgé, son âme s'envola et elle mourut."
    },
    {
-    "q": "Selon Rachi, d'où Abraham vint-il pour pleurer Sara à Hébron ?",
+    "q": "Selon Rachi, d'où Abraham vint-il pour pleurer Sara à Hébron ?",
     "a": "De Beer Shava",
     "w": [
      "De Mamré",
@@ -432,10 +432,10 @@
     "proof": [
      "מבאר שבע"
     ],
-    "x": "Rachi sur Genèse 23:2 : « Abraham vint » : de Beer Shava."
+    "x": "Rachi sur Genèse 23:2 : « Abraham vint » : de Beer Shava."
    },
    {
-    "q": "Selon Rachi, pourquoi le serviteur jure-t-il en tenant la hanche d'Abraham ?",
+    "q": "Selon Rachi, pourquoi le serviteur jure-t-il en tenant la hanche d'Abraham ?",
     "a": "Parce que celui qui jure tient un objet de mitsva, et la circoncision fut sa première mitsva",
     "w": [
      "Parce que la hanche est le siège de la force",
@@ -446,25 +446,25 @@
     "proof": [
      "המילה היתה מצוה ראשונה"
     ],
-    "x": "Rachi sur Genèse 24:2 : le jureur doit tenir un objet de mitsva, comme un rouleau de Torah ou des tefillin ; la circoncision fut la première mitsva d'Abraham."
+    "x": "Rachi sur Genèse 24:2 : le jureur doit tenir un objet de mitsva, comme un rouleau de Torah ou des tefillin ; la circoncision fut la première mitsva d'Abraham."
    },
    {
-    "q": "Selon Rachi, que signifie « à ceci je saurai » dans la demande du serviteur ?",
-    "a": "Un langage de supplication : fais-moi connaître par là",
+    "q": "Selon Rachi, que signifie « à ceci je saurai » dans la demande du serviteur ?",
+    "a": "Un langage de supplication : fais-moi connaître par là",
     "w": [
-     "Un langage d'ordre : donne-moi un signe",
-     "Un langage de doute : montre-moi ta force",
-     "Un langage de remerciement : je te loue"
+     "Un langage d'ordre : donne-moi un signe",
+     "Un langage de doute : montre-moi ta force",
+     "Un langage de remerciement : je te loue"
     ],
     "ref": "24:14",
     "proof": [
      "לשון תחנה"
     ],
-    "x": "Rachi sur Genèse 24:14 : « ubah eda » est un langage de supplication : fais-le moi connaître par elle."
+    "x": "Rachi sur Genèse 24:14 : « ubah eda » est un langage de supplication : fais-le moi connaître par elle."
    },
    {
-    "q": "Selon Rachi, que montre « il se consola après sa mère » ?",
-    "a": "Que tant que sa mère vit, l'homme lui est attaché ; après sa mort, il est consolé par sa femme",
+    "q": "Selon Rachi, que montre « il se consola après sa mère » ?",
+    "a": "Que tant que sa mère vit, l'homme lui est attaché ; après sa mort, il est consolé par sa femme",
     "w": [
      "Que l'homme doit pleurer sa mère un an",
      "Que l'homme doit honorer sa mère plus que sa femme",
@@ -474,7 +474,7 @@
     "proof": [
      "דרך ארץ"
     ],
-    "x": "Rachi sur Genèse 24:67 : tant que sa mère est vivante, l'homme est attaché à elle ; quand elle meurt, il se console avec sa femme."
+    "x": "Rachi sur Genèse 24:67 : tant que sa mère est vivante, l'homme est attaché à elle ; quand elle meurt, il se console avec sa femme."
    }
   ]
  }

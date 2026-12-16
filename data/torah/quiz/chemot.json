@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Comment Moïse appelle-t-il son premier fils, né chez les Madianites ?",
+    "q": "Comment Moïse appelle-t-il son premier fils, né chez les Madianites ?",
     "a": {
      "t": "Gersom",
      "he": "גֵּרְשֹׁם"
@@ -30,7 +30,7 @@
     "x": "« Je suis un émigré sur une terre étrangère. »"
    },
    {
-    "q": "Pendant combien de temps la mère de Moïse le tient-elle caché ?",
+    "q": "Pendant combien de temps la mère de Moïse le tient-elle caché ?",
     "a": "Trois mois",
     "w": [
      "Sept jours",
@@ -44,7 +44,7 @@
     "x": "Elle considéra qu'il était beau et le tint caché pendant trois mois."
    },
    {
-    "q": "Comment s'appelle le beau-père de Moïse, prêtre de Madian ?",
+    "q": "Comment s'appelle le beau-père de Moïse, prêtre de Madian ?",
     "a": {
      "t": "Jéthro",
      "he": "יִתְרוֹ"
@@ -71,7 +71,7 @@
     "x": "Moïse faisait paître les brebis de Jéthro son beau-père, prêtre de Madian."
    },
    {
-    "q": "Quel frère de Moïse Dieu désigne-t-il pour parler au peuple à sa place ?",
+    "q": "Quel frère de Moïse Dieu désigne-t-il pour parler au peuple à sa place ?",
     "a": {
      "t": "Aaron",
      "he": "אַהֲרֹן"
@@ -94,10 +94,10 @@
     "proof": [
      "Aaron"
     ],
-    "x": "« N'y a-t-il pas Aaron, ton frère, le lévite ? Je sais qu'il parle avec facilité. »"
+    "x": "« N'y a-t-il pas Aaron, ton frère, le lévite ? Je sais qu'il parle avec facilité. »"
    },
    {
-    "q": "En quoi le bâton de Moïse se change-t-il quand il le jette à terre ?",
+    "q": "En quoi le bâton de Moïse se change-t-il quand il le jette à terre ?",
     "a": "En serpent",
     "w": [
      "En fleuve",
@@ -108,10 +108,10 @@
     "proof": [
      "serpent"
     ],
-    "x": "Moïse jeta le bâton à terre : il devint un serpent, et Moïse s'enfuit devant lui."
+    "x": "Moïse jeta le bâton à terre : il devint un serpent, et Moïse s'enfuit devant lui."
    },
    {
-    "q": "Quel ordre Pharaon donne-t-il à tout son peuple au sujet des nouveau-nés mâles ?",
+    "q": "Quel ordre Pharaon donne-t-il à tout son peuple au sujet des nouveau-nés mâles ?",
     "a": "Les jeter dans le fleuve, en laissant vivre les filles",
     "w": [
      "Les enfermer dans un camp, en laissant vivre les filles",
@@ -125,7 +125,7 @@
     "x": "Tout mâle nouveau-né doit y être jeté."
    },
    {
-    "q": "Dans quoi la mère de Moïse place-t-elle l'enfant, quand elle ne peut plus le cacher ?",
+    "q": "Dans quoi la mère de Moïse place-t-elle l'enfant, quand elle ne peut plus le cacher ?",
     "a": "Dans un berceau de jonc enduit de bitume et de poix",
     "w": [
      "Dans un panier d'osier enduit de cire et de miel",
@@ -139,7 +139,7 @@
     "x": "Elle le dépose parmi les roseaux, au bord du fleuve."
    },
    {
-    "q": "Qui Moïse épouse-t-il, fille du prêtre de Madian ?",
+    "q": "Qui Moïse épouse-t-il, fille du prêtre de Madian ?",
     "a": {
      "t": "Séphora",
      "he": "צִפֹּרָה"
@@ -165,7 +165,7 @@
     "x": "Moïse consent à demeurer avec cet homme."
    },
    {
-    "q": "Que devient la main de Moïse quand il la remet dans son sein, puis la retire ?",
+    "q": "Que devient la main de Moïse quand il la remet dans son sein, puis la retire ?",
     "a": "Elle est lépreuse, blanche comme la neige",
     "w": [
      "Elle est brûlée, noire comme la suie",
@@ -179,10 +179,10 @@
     "x": "Le Seigneur lui donne ce signe."
    },
    {
-    "q": "Quelle consigne Pharaon donne-t-il à propos de la paille pour les briques ?",
-    "a": "Qu'on ne leur en fournisse plus : ils iront la chercher eux-mêmes",
+    "q": "Quelle consigne Pharaon donne-t-il à propos de la paille pour les briques ?",
+    "a": "Qu'on ne leur en fournisse plus : ils iront la chercher eux-mêmes",
     "w": [
-     "Qu'on leur en donne la moitié : ils chercheront le reste",
+     "Qu'on leur en donne la moitié : ils chercheront le reste",
      "Qu'on la leur fournisse au prix de l'argent",
      "Qu'on la leur fournisse sans compter le matin"
     ],
@@ -196,7 +196,7 @@
   ],
   "2": [
    {
-    "q": "Que doit faire Moïse de ses sandales devant le buisson ardent ?",
+    "q": "Que doit faire Moïse de ses sandales devant le buisson ardent ?",
     "a": "Les ôter, car l'endroit où il se tient est un sol sacré",
     "w": [
      "Les laisser à l'entrée de sa tente",
@@ -207,10 +207,10 @@
     "proof": [
      "sol sacré"
     ],
-    "x": "« N'approche point d'ici ! Ôte ta chaussure, car l'endroit que tu foules est un sol sacré ! »"
+    "x": "« N'approche point d'ici ! Ôte ta chaussure, car l'endroit que tu foules est un sol sacré ! »"
    },
    {
-    "q": "Que répond Dieu à Moïse qui lui demande son Nom ?",
+    "q": "Que répond Dieu à Moïse qui lui demande son Nom ?",
     "a": "« Je suis l'Être invariable »",
     "w": [
      "« Je suis le Dieu de la montagne »",
@@ -221,10 +221,10 @@
     "proof": [
      "l'Être invariable"
     ],
-    "x": "« Ainsi parleras-tu aux enfants d'Israël : C'est l'Être invariable qui m'a délégué auprès de vous. »"
+    "x": "« Ainsi parleras-tu aux enfants d'Israël : C'est l'Être invariable qui m'a délégué auprès de vous. »"
    },
    {
-    "q": "Que fait Moïse après avoir vu un Égyptien frapper un Hébreu ?",
+    "q": "Que fait Moïse après avoir vu un Égyptien frapper un Hébreu ?",
     "a": "Il tue l'Égyptien et le cache dans le sable",
     "w": [
      "Il le dénonce à Pharaon",
@@ -238,7 +238,7 @@
     "x": "Il regarda de tous côtés, ne vit personne, frappa l'Égyptien et le cacha dans le sable."
    },
    {
-    "q": "Quelle consigne Pharaon donne-t-il aux Hébreux après la demande de Moïse et Aaron d'aller au désert ?",
+    "q": "Quelle consigne Pharaon donne-t-il aux Hébreux après la demande de Moïse et Aaron d'aller au désert ?",
     "a": "De fabriquer le même nombre de briques, mais sans qu'on leur fournisse de paille",
     "w": [
      "De partir au désert pendant trois jours seulement",
@@ -249,10 +249,10 @@
     "proof": [
      "paille"
     ],
-    "x": "« Vous ne continuerez plus à fournir de la paille au peuple pour faire des briques : qu'ils aillent eux-mêmes en ramasser. »"
+    "x": "« Vous ne continuerez plus à fournir de la paille au peuple pour faire des briques : qu'ils aillent eux-mêmes en ramasser. »"
    },
    {
-    "q": "Pourquoi la fille de Pharaon appelle-t-elle l'enfant Moïse ?",
+    "q": "Pourquoi la fille de Pharaon appelle-t-elle l'enfant Moïse ?",
     "a": "Parce qu'elle l'a retiré des eaux",
     "w": [
      "Parce qu'il est né sur le Nil",
@@ -263,10 +263,10 @@
     "proof": [
      "retiré des eaux"
     ],
-    "x": "Elle lui donna le nom de Moïse, disant : « Parce que je l'ai retiré des eaux. »"
+    "x": "Elle lui donna le nom de Moïse, disant : « Parce que je l'ai retiré des eaux. »"
    },
    {
-    "q": "Comment Dieu appelle-t-il Israël, devant Pharaon ?",
+    "q": "Comment Dieu appelle-t-il Israël, devant Pharaon ?",
     "a": "Son premier-né",
     "w": [
      "Son héritier",
@@ -280,7 +280,7 @@
     "x": "Moïse doit le dire à Pharaon."
    },
    {
-    "q": "À quelle distance les Hébreux veulent-ils aller dans le désert pour sacrifier ?",
+    "q": "À quelle distance les Hébreux veulent-ils aller dans le désert pour sacrifier ?",
     "a": "À trois journées de chemin",
     "w": [
      "À sept journées de chemin",
@@ -294,7 +294,7 @@
     "x": "Autrement, disent-ils, la peste ou le glaive les frappera."
    },
    {
-    "q": "Que dit Dieu à Moïse, en Madian, pour qu'il retourne en Égypte ?",
+    "q": "Que dit Dieu à Moïse, en Madian, pour qu'il retourne en Égypte ?",
     "a": "Que sont morts tous ceux qui en voulaient à sa vie",
     "w": [
      "Que sont partis tous ceux qui gardaient les troupeaux",
@@ -308,7 +308,7 @@
     "x": "« Va, retourne en Égypte. »"
    },
    {
-    "q": "De quel pays Dieu promet-il de faire monter Israël, vers le territoire du Cananéen, du Héthéen et de l'Amorréen ?",
+    "q": "De quel pays Dieu promet-il de faire monter Israël, vers le territoire du Cananéen, du Héthéen et de l'Amorréen ?",
     "a": "Du servage de l'Égypte",
     "w": [
      "Du désert de Madian",
@@ -322,7 +322,7 @@
     "x": "Il parle aussi du Phérézéen, du Hévéen et du Jébuséen."
    },
    {
-    "q": "Avec qui l'Éternel se ressouvient-il de son alliance, en entendant les soupirs d'Israël ?",
+    "q": "Avec qui l'Éternel se ressouvient-il de son alliance, en entendant les soupirs d'Israël ?",
     "a": "Avec Abraham, Isaac et Jacob",
     "w": [
      "Avec Noé, Abraham et Isaac",
@@ -338,7 +338,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, qui sont les sages-femmes Chiphra et Poua ?",
+    "q": "Selon Rachi, qui sont les sages-femmes Chiphra et Poua ?",
     "a": "Yokhéved et Miriam",
     "w": [
      "Léa et Rachel",
@@ -350,10 +350,10 @@
      "יוכבד",
      "מרים"
     ],
-    "x": "Rachi sur Exode 1:15 : Chiphra est Yokhéved, et Poua est Miriam."
+    "x": "Rachi sur Exode 1:15 : Chiphra est Yokhéved, et Poua est Miriam."
    },
    {
-    "q": "Selon Rachi, que veut dire l'expression « il vit qu'il n'y avait personne » quand Moïse regarde autour de lui avant de frapper l'Égyptien ?",
+    "q": "Selon Rachi, que veut dire l'expression « il vit qu'il n'y avait personne » quand Moïse regarde autour de lui avant de frapper l'Égyptien ?",
     "a": "Qu'il ne verrait jamais un homme se convertir parmi les descendants de cet Égyptien",
     "w": [
      "Qu'aucun témoin ne se trouvait sur le chemin",
@@ -364,10 +364,10 @@
     "proof": [
      "שיתגיר"
     ],
-    "x": "Rachi sur Exode 2:12 : il vit qu'aucun homme ne sortirait de lui qui se convertirait."
+    "x": "Rachi sur Exode 2:12 : il vit qu'aucun homme ne sortirait de lui qui se convertirait."
    },
    {
-    "q": "Selon Rachi, pourquoi Dieu apparaît-il à Moïse dans un buisson d'épines plutôt que dans un grand arbre ?",
+    "q": "Selon Rachi, pourquoi Dieu apparaît-il à Moïse dans un buisson d'épines plutôt que dans un grand arbre ?",
     "a": "Pour montrer qu'il est avec Israël dans sa détresse",
     "w": [
      "Parce que le buisson poussait seul au milieu du désert",
@@ -378,10 +378,10 @@
     "proof": [
      "בצרה"
     ],
-    "x": "Rachi sur Exode 3:2 : Dieu est avec Israël dans la détresse, comme le buisson d'épines est entouré de ronces."
+    "x": "Rachi sur Exode 3:2 : Dieu est avec Israël dans la détresse, comme le buisson d'épines est entouré de ronces."
    },
    {
-    "q": "Selon Rachi, que se passe-t-il dans la maison quand Moïse naît ?",
+    "q": "Selon Rachi, que se passe-t-il dans la maison quand Moïse naît ?",
     "a": "Elle se remplit de lumière",
     "w": [
      "Les murs tremblent",
@@ -392,10 +392,10 @@
     "proof": [
      "אורה"
     ],
-    "x": "Rachi sur Exode 2:2 : quand Moïse naquit, la maison entière fut remplie de lumière."
+    "x": "Rachi sur Exode 2:2 : quand Moïse naquit, la maison entière fut remplie de lumière."
    },
    {
-    "q": "Selon Rachi, que montre la Torah en comptant à nouveau les fils d'Israël par leur nom au début de l'Exode ?",
+    "q": "Selon Rachi, que montre la Torah en comptant à nouveau les fils d'Israël par leur nom au début de l'Exode ?",
     "a": "Qu'ils sont chers à Dieu, comparés aux étoiles qu'il fait sortir en nombre et appelle chacune par son nom",
     "w": [
      "Qu'ils étaient devenus aussi nombreux que le sable de la mer",
@@ -407,10 +407,10 @@
      "כוכבים",
      "במספר"
     ],
-    "x": "Rachi sur Exode 1:1 : Dieu les compte encore, par amour, comme les étoiles qu'il fait sortir par nombre et appelle toutes par leur nom."
+    "x": "Rachi sur Exode 1:1 : Dieu les compte encore, par amour, comme les étoiles qu'il fait sortir par nombre et appelle toutes par leur nom."
    },
    {
-    "q": "Selon Rachi, que signifie « plus on les opprimait, plus ils se multipliaient » ?",
+    "q": "Selon Rachi, que signifie « plus on les opprimait, plus ils se multipliaient » ?",
     "a": "Que l'Esprit saint dit « ainsi il multipliera » en réponse à leur « qu'il ne multiplie pas »",
     "w": [
      "Que l'Esprit saint dit « ainsi il souffrira » en réponse à leur « qu'il se taise »",
@@ -421,10 +421,10 @@
     "proof": [
      "רוח הקדש אומרת כן"
     ],
-    "x": "Rachi sur Exode 1:12 : l'Esprit saint dit « ainsi il multipliera » : vous dites « de peur qu'il ne multiplie », et moi je dis « ainsi il multipliera »."
+    "x": "Rachi sur Exode 1:12 : l'Esprit saint dit « ainsi il multipliera » : vous dites « de peur qu'il ne multiplie », et moi je dis « ainsi il multipliera »."
    },
    {
-    "q": "Selon Rachi, que signifie la répétition « Moïse grandit » ?",
+    "q": "Selon Rachi, que signifie la répétition « Moïse grandit » ?",
     "a": "La première fois pour la taille, la seconde pour la grandeur, quand Pharaon le nomma sur sa maison",
     "w": [
      "La première fois pour la sagesse, la seconde pour la richesse",
@@ -435,10 +435,10 @@
     "proof": [
      "הראשון לקומה והשני לגדלה"
     ],
-    "x": "Rachi sur Exode 2:11 : le premier pour la taille, le second pour la grandeur : Pharaon l'avait nommé sur sa maison."
+    "x": "Rachi sur Exode 2:11 : le premier pour la taille, le second pour la grandeur : Pharaon l'avait nommé sur sa maison."
    },
    {
-    "q": "Selon Rachi, que montre « me tueras-tu ? » dit à Moïse par l'Hébreu ?",
+    "q": "Selon Rachi, que montre « me tueras-tu ? » dit à Moïse par l'Hébreu ?",
     "a": "Que Moïse avait tué l'Égyptien par le Nom explicite",
     "w": [
      "Que Moïse avait tué l'Égyptien par l'épée",
@@ -449,10 +449,10 @@
     "proof": [
      "בשם המפרש"
     ],
-    "x": "Rachi sur Exode 2:14 : de là on apprend qu'il l'avait tué par le Nom explicite."
+    "x": "Rachi sur Exode 2:14 : de là on apprend qu'il l'avait tué par le Nom explicite."
    },
    {
-    "q": "Selon Rachi, que signifie « Je serai celui que je serai » ?",
+    "q": "Selon Rachi, que signifie « Je serai celui que je serai » ?",
     "a": "Que Dieu sera avec Israël dans cette détresse, comme dans les servitudes des autres royaumes",
     "w": [
      "Que Dieu est le premier et le dernier, sans changement",
@@ -463,10 +463,10 @@
     "proof": [
      "אהיה עמם בצרה"
     ],
-    "x": "Rachi sur Exode 3:14 : je serai avec eux dans cette détresse comme je serai avec eux dans leur asservissement par les autres royaumes."
+    "x": "Rachi sur Exode 3:14 : je serai avec eux dans cette détresse comme je serai avec eux dans leur asservissement par les autres royaumes."
    },
    {
-    "q": "Selon Rachi, pourquoi un ange cherchait-il à faire mourir Moïse en chemin, à l'auberge ?",
+    "q": "Selon Rachi, pourquoi un ange cherchait-il à faire mourir Moïse en chemin, à l'auberge ?",
     "a": "Parce qu'il n'avait pas circoncis son fils Éliézer, et qu'il avait tardé",
     "w": [
      "Parce qu'il avait refusé la mission, et qu'il avait désobéi",
@@ -477,7 +477,7 @@
     "proof": [
      "לא מל את אליעזר בנו"
     ],
-    "x": "Rachi sur Exode 4:24 : parce qu'il n'avait pas circoncis son fils Éliézer, et fut puni de mort pour sa négligence."
+    "x": "Rachi sur Exode 4:24 : parce qu'il n'avait pas circoncis son fils Éliézer, et fut puni de mort pour sa négligence."
    }
   ]
  }

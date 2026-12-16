@@ -1180,7 +1180,7 @@ function tanakhPinItem() {
 // Remonte en douceur au début de l'écran (le résumé, puis le texte). Sans animation si l'appareil la réduit (prefers-reduced-motion).
 function tanakhScrollTop() {
     const screen = toolEl('screen-tool-tanakh');
-    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion : reduce)').matches;
     if (screen && screen.scrollTo) screen.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
 }
 

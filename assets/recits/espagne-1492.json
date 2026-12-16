@@ -35,28 +35,28 @@
       "blocs": [
         {
           "type": "p",
-          "texte": "Au début du mois d’août 1492, sur les routes de Castille et d’Andalousie, de longues files de charrettes, d’ânes et de piétons avancent vers la frontière du Portugal et vers les ports de la côte. Il y a là des hommes, des femmes, des vieillards et des enfants. Ce sont les Juifs d’Espagne. Un décret des souverains, Isabelle de Castille et Ferdinand d’Aragon, leur a laissé quatre mois pour choisir : se faire baptiser, ou quitter le pays pour toujours. Le délai expire."
+          "texte": "Au début du mois d’août 1492, sur les routes de Castille et d’Andalousie, de longues files de charrettes, d’ânes et de piétons avancent vers la frontière du Portugal et vers les ports de la côte. Il y a là des hommes, des femmes, des vieillards et des enfants. Ce sont les Juifs d’Espagne. Un décret des souverains, Isabelle de Castille et Ferdinand d’Aragon, leur a laissé quatre mois pour choisir : se faire baptiser, ou quitter le pays pour toujours. Le délai expire."
         },
         {
           "type": "p",
-          "texte": "Un prêtre de campagne les regarde passer. [[Andrés Bernáldez|fiche:bernaldez]], curé d’un bourg proche de Séville, n’aime pas les juifs. Il les accuse d’avoir entraîné les convertis dans l’erreur, et il approuve leur expulsion. Pourtant, ce qu’il voit le trouble. Il l’écrit dans sa chronique :"
+          "texte": "Un prêtre de campagne les regarde passer. [[Andrés Bernáldez|fiche:bernaldez]], curé d’un bourg proche de Séville, n’aime pas les juifs. Il les accuse d’avoir entraîné les convertis dans l’erreur, et il approuve leur expulsion. Pourtant, ce qu’il voit le trouble. Il l’écrit dans sa chronique :"
         },
         {
           "type": "citation",
           "texte": "Ils allaient par les chemins et par les champs, avec beaucoup de peine et de malheur, les uns tombant, les autres se relevant, les uns mourant, les autres naissant, d’autres tombant malades, si bien qu’il n’y avait pas de chrétien qui n’eût pitié d’eux.",
-          "source": "Andrés Bernáldez, Mémoires du règne des Rois Catholiques (vers 1500 ; traduction approchée)."
+          "source": "Andrés Bernáldez, Mémoires du règne des Rois Catholiques (vers 1500 ; traduction approchée)."
         },
         {
           "type": "p",
-          "texte": "Pour se donner du courage, raconte encore Bernáldez, les rabbins font chanter les femmes et les jeunes gens, et jouer des tambourins. Beaucoup ont tout vendu pour presque rien : une maison contre un âne, une vigne contre un morceau de drap. Car il leur est interdit d’emporter de l’or, de l’argent ou de la monnaie."
+          "texte": "Pour se donner du courage, raconte encore Bernáldez, les rabbins font chanter les femmes et les jeunes gens, et jouer des tambourins. Beaucoup ont tout vendu pour presque rien : une maison contre un âne, une vigne contre un morceau de drap. Car il leur est interdit d’emporter de l’or, de l’argent ou de la monnaie."
         },
         {
           "type": "p",
-          "texte": "Le vendredi 3 août au matin, trois navires quittent le petit port de Palos, sur la côte atlantique. Ils sont commandés par un marin génois, [[Christophe Colomb|evt:pan_it_colomb]], qui veut atteindre les Indes en naviguant vers l’ouest. Dans le prologue de son journal de bord, connu par un résumé de [[Bartolomé de las Casas|evt:pan_es_lascasas]], Colomb rapproche lui-même les deux événements : c’est « après avoir chassé tous les Juifs » de leurs royaumes, écrit-il aux souverains, qu’ils l’ont envoyé vers l’Inde. La même année, l’Espagne s’ouvre un monde et se ferme à une partie de son peuple."
+          "texte": "Le vendredi 3 août au matin, trois navires quittent le petit port de Palos, sur la côte atlantique. Ils sont commandés par un marin génois, [[Christophe Colomb|evt:pan_it_colomb]], qui veut atteindre les Indes en naviguant vers l’ouest. Dans le prologue de son journal de bord, connu par un résumé de [[Bartolomé de las Casas|evt:pan_es_lascasas]], Colomb rapproche lui-même les deux événements : c’est « après avoir chassé tous les Juifs » de leurs royaumes, écrit-il aux souverains, qu’ils l’ont envoyé vers l’Inde. La même année, l’Espagne s’ouvre un monde et se ferme à une partie de son peuple."
         },
         {
           "type": "p",
-          "texte": "Les juifs vivaient dans la péninsule Ibérique depuis plus de mille ans. Ils l’appelaient [[Sefarad|fiche:sefarad]]. Pourquoi des souverains qui comptaient des juifs parmi leurs financiers et leurs médecins ont-ils décidé de les chasser ? Combien sont partis, et où sont-ils allés ? Que sont devenus ceux qui sont restés en acceptant le baptême ? Et pourquoi, cinq siècles plus tard, des familles dispersées de Salonique à New York se disent-elles encore séfarades ?"
+          "texte": "Les juifs vivaient dans la péninsule Ibérique depuis plus de mille ans. Ils l’appelaient [[Sefarad|fiche:sefarad]]. Pourquoi des souverains qui comptaient des juifs parmi leurs financiers et leurs médecins ont-ils décidé de les chasser ? Combien sont partis, et où sont-ils allés ? Que sont devenus ceux qui sont restés en acceptant le baptême ? Et pourquoi, cinq siècles plus tard, des familles dispersées de Salonique à New York se disent-elles encore séfarades ?"
         },
         {
           "type": "p",
@@ -73,11 +73,11 @@
         },
         {
           "type": "p",
-          "texte": "Le mot Sefarad vient d’un verset du prophète Abdias, qui évoque « les exilés de Jérusalem qui sont à Sefarad ». Personne ne sait quel pays il désignait. Au Moyen Âge, les juifs l’identifient à l’Espagne, et le nom leur reste : on les appelle encore aujourd’hui les Séfarades, comme on appelle Ashkénazes ceux d’Allemagne et d’Europe centrale."
+          "texte": "Le mot Sefarad vient d’un verset du prophète Abdias, qui évoque « les exilés de Jérusalem qui sont à Sefarad ». Personne ne sait quel pays il désignait. Au Moyen Âge, les juifs l’identifient à l’Espagne, et le nom leur reste : on les appelle encore aujourd’hui les Séfarades, comme on appelle Ashkénazes ceux d’Allemagne et d’Europe centrale."
         },
         {
           "type": "p",
-          "texte": "Leur présence est ancienne. Au début du IVe siècle, un concile d’évêques réuni à Elvira, près de l’actuelle Grenade, interdit aux paysans chrétiens de faire bénir leurs champs par des juifs : c’est donc qu’il y en avait, et qu’ils vivaient en bon voisinage avec les chrétiens. Les rois wisigoths, convertis au catholicisme à la fin du VIe siècle, sont beaucoup plus durs. Ils ordonnent des baptêmes forcés, interdisent la circoncision et finissent, en 694, par réduire les juifs en esclavage."
+          "texte": "Leur présence est ancienne. Au début du IVe siècle, un concile d’évêques réuni à Elvira, près de l’actuelle Grenade, interdit aux paysans chrétiens de faire bénir leurs champs par des juifs : c’est donc qu’il y en avait, et qu’ils vivaient en bon voisinage avec les chrétiens. Les rois wisigoths, convertis au catholicisme à la fin du VIe siècle, sont beaucoup plus durs. Ils ordonnent des baptêmes forcés, interdisent la circoncision et finissent, en 694, par réduire les juifs en esclavage."
         },
         {
           "type": "p",
@@ -105,7 +105,7 @@
         },
         {
           "type": "p",
-          "texte": "Car au nord, la Reconquête progresse. En [[1085, le roi de Castille prend Tolède|evt:isl_56]], la vieille capitale wisigothe. Les rois chrétiens ont besoin des juifs : ils parlent arabe, savent administrer, soigner, compter. Ils deviennent leurs médecins, leurs traducteurs, leurs collecteurs d’impôts. Juridiquement, ils dépendent directement du souverain, qui les protège comme son bien propre : ils sont, selon une formule de l’époque, le [[« trésor du roi »|fiche:tresor-roi]]."
+          "texte": "Car au nord, la Reconquête progresse. En [[1085, le roi de Castille prend Tolède|evt:isl_56]], la vieille capitale wisigothe. Les rois chrétiens ont besoin des juifs : ils parlent arabe, savent administrer, soigner, compter. Ils deviennent leurs médecins, leurs traducteurs, leurs collecteurs d’impôts. Juridiquement, ils dépendent directement du souverain, qui les protège comme son bien propre : ils sont, selon une formule de l’époque, le [[« trésor du roi »|fiche:tresor-roi]]."
         },
         {
           "type": "p",
@@ -113,7 +113,7 @@
         },
         {
           "type": "p",
-          "texte": "Il ne faut pas imaginer pour autant une communauté de banquiers et de conseillers du roi. Ces grands personnages sont quelques dizaines. L’immense majorité des juifs de Castille et d’Aragon sont des artisans et des petits commerçants : tailleurs, cordonniers, tisserands, teinturiers, orfèvres, marchands d’étoffes, colporteurs. Certains cultivent des vignes et des jardins aux portes des villes. Ils parlent le castillan ou le catalan comme leurs voisins chrétiens, et réservent l’hébreu à la prière et à l’étude."
+          "texte": "Il ne faut pas imaginer pour autant une communauté de banquiers et de conseillers du roi. Ces grands personnages sont quelques dizaines. L’immense majorité des juifs de Castille et d’Aragon sont des artisans et des petits commerçants : tailleurs, cordonniers, tisserands, teinturiers, orfèvres, marchands d’étoffes, colporteurs. Certains cultivent des vignes et des jardins aux portes des villes. Ils parlent le castillan ou le catalan comme leurs voisins chrétiens, et réservent l’hébreu à la prière et à l’étude."
         },
         {
           "type": "p",
@@ -133,7 +133,7 @@
         },
         {
           "type": "p",
-          "texte": "Puis vient la guerre civile. De 1366 à 1369, Henri de Trastamare dispute la couronne de Castille à son demi-frère, le roi Pierre Ier. Pour rallier le peuple, il présente Pierre comme le « roi des juifs », et ses troupes pillent plusieurs quartiers juifs. Une fois victorieux, Henri garde pourtant des financiers juifs à son service. Le mal est fait : la haine des juifs est devenue une arme politique."
+          "texte": "Puis vient la guerre civile. De 1366 à 1369, Henri de Trastamare dispute la couronne de Castille à son demi-frère, le roi Pierre Ier. Pour rallier le peuple, il présente Pierre comme le « roi des juifs », et ses troupes pillent plusieurs quartiers juifs. Une fois victorieux, Henri garde pourtant des financiers juifs à son service. Le mal est fait : la haine des juifs est devenue une arme politique."
         },
         {
           "type": "frise",
@@ -191,7 +191,7 @@
         },
         {
           "type": "p",
-          "texte": "Au début du mois de juin 1391, la foule de Séville envahit le quartier juif. Les maisons sont pillées, les synagogues incendiées ou transformées en églises. Ceux qui refusent le baptême sont tués. On ignore le nombre des morts : des centaines, sans doute davantage. Une grande partie des survivants se convertit, l’épée sur la gorge."
+          "texte": "Au début du mois de juin 1391, la foule de Séville envahit le quartier juif. Les maisons sont pillées, les synagogues incendiées ou transformées en églises. Ceux qui refusent le baptême sont tués. On ignore le nombre des morts : des centaines, sans doute davantage. Une grande partie des survivants se convertit, l’épée sur la gorge."
         },
         {
           "type": "h",
@@ -199,20 +199,20 @@
         },
         {
           "type": "p",
-          "texte": "La violence se propage comme un incendie. Cordoue, Jaén, Tolède sont touchées en juin, Valence le 9 juillet, puis Majorque, Barcelone, Gérone et Lérida en août. Les autorités interviennent tard, et souvent sans conviction. Les émeutiers sont des artisans, des paysans, des pauvres : la haine religieuse se mêle à la colère contre les impôts, les dettes et la richesse supposée des juifs."
+          "texte": "La violence se propage comme un incendie. Cordoue, Jaén, Tolède sont touchées en juin, Valence le 9 juillet, puis Majorque, Barcelone, Gérone et Lérida en août. Les autorités interviennent tard, et souvent sans conviction. Les émeutiers sont des artisans, des paysans, des pauvres : la haine religieuse se mêle à la colère contre les impôts, les dettes et la richesse supposée des juifs."
         },
         {
           "type": "p",
-          "texte": "À Barcelone, la communauté juive disparaît presque entièrement. Parmi les morts se trouve le fils unique de [[Hasdaï Crescas|fiche:crescas]], rabbin de Saragosse et l’un des plus grands philosophes juifs de son temps. À l’automne, il écrit aux juifs d’Avignon pour leur raconter le désastre :"
+          "texte": "À Barcelone, la communauté juive disparaît presque entièrement. Parmi les morts se trouve le fils unique de [[Hasdaï Crescas|fiche:crescas]], rabbin de Saragosse et l’un des plus grands philosophes juifs de son temps. À l’automne, il écrit aux juifs d’Avignon pour leur raconter le désastre :"
         },
         {
           "type": "citation",
           "texte": "Parmi eux se trouvait mon fils unique, un jeune marié, un agneau sans défaut, que j’ai offert en holocauste. J’accepte sur moi le jugement de Dieu, et je me console par le bonheur de sa part et la douceur de son sort.",
-          "source": "Hasdaï Crescas, lettre aux communautés d’Avignon, 20 heshvan 5152 (19 octobre 1391) ; traduction approchée."
+          "source": "Hasdaï Crescas, lettre aux communautés d’Avignon, 20 heshvan 5152 (19 octobre 1391) ; traduction approchée."
         },
         {
           "type": "p",
-          "texte": "À la fin de l’été, le bilan est effroyable. Des milliers de juifs ont été tués, des dizaines de milliers baptisés de force. Plusieurs grandes communautés, comme celles de Séville, de Valence ou de Barcelone, n’existent pratiquement plus. Un groupe nouveau est né, appelé à jouer un rôle immense dans l’histoire de l’Espagne : les convertis, les [[conversos|fiche:conversos]]."
+          "texte": "À la fin de l’été, le bilan est effroyable. Des milliers de juifs ont été tués, des dizaines de milliers baptisés de force. Plusieurs grandes communautés, comme celles de Séville, de Valence ou de Barcelone, n’existent pratiquement plus. Un groupe nouveau est né, appelé à jouer un rôle immense dans l’histoire de l’Espagne : les convertis, les [[conversos|fiche:conversos]]."
         },
         {
           "type": "p",
@@ -221,7 +221,7 @@
         {
           "type": "figure",
           "src": "assets/recits/espagne-1492/sefarad.svg",
-          "legende": "La péninsule Ibérique à la fin du XVe siècle : les royaumes (frontières approximatives), l’émirat de Grenade, les grandes communautés juives, les violences de 1391 et les lieux cités dans ce récit.",
+          "legende": "La péninsule Ibérique à la fin du XVe siècle : les royaumes (frontières approximatives), l’émirat de Grenade, les grandes communautés juives, les violences de 1391 et les lieux cités dans ce récit.",
           "credit": "Carte HistoriAxe"
         },
         {
@@ -230,7 +230,7 @@
         },
         {
           "type": "p",
-          "texte": "Le baptême forcé est-il valable ? Pour l’Église de l’époque, oui : celui qui l’a reçu, même sous la menace, est chrétien pour toujours. Revenir au judaïsme, c’est devenir hérétique. Les convertis de 1391 ne peuvent donc plus faire marche arrière, même quand le calme revient."
+          "texte": "Le baptême forcé est-il valable ? Pour l’Église de l’époque, oui : celui qui l’a reçu, même sous la menace, est chrétien pour toujours. Revenir au judaïsme, c’est devenir hérétique. Les convertis de 1391 ne peuvent donc plus faire marche arrière, même quand le calme revient."
         },
         {
           "type": "p",
@@ -238,7 +238,7 @@
         },
         {
           "type": "p",
-          "texte": "Au même moment, des lois votées à Valladolid en 1412 enferment les juifs de Castille dans des quartiers séparés, leur interdisent de nombreux métiers et de commercer librement avec les chrétiens, et leur imposent un signe distinctif. Le but est clair : rendre la vie juive si difficile que la conversion paraisse la seule issue."
+          "texte": "Au même moment, des lois votées à Valladolid en 1412 enferment les juifs de Castille dans des quartiers séparés, leur interdisent de nombreux métiers et de commercer librement avec les chrétiens, et leur imposent un signe distinctif. Le but est clair : rendre la vie juive si difficile que la conversion paraisse la seule issue."
         },
         {
           "type": "p",
@@ -246,8 +246,8 @@
         },
         {
           "type": "encadre",
-          "titre": "Juifs, conversos, marranes : de quoi parle-t-on ?",
-          "texte": "Les juifs sont ceux qui pratiquent la religion juive. En 1492, ce sont eux, et eux seuls, que vise le décret d’expulsion.\n\nLes conversos, ou « nouveaux chrétiens », sont les juifs baptisés et leurs descendants, même plusieurs générations après. Certains sont des chrétiens sincères ; d’autres gardent en secret des pratiques juives ; beaucoup se situent entre les deux, attachés à des habitudes familiales plus qu’à une foi.\n\nLe mot marrane est une insulte, d’origine discutée, que l’on rattache souvent à un mot espagnol désignant le porc. Il visait les convertis soupçonnés de rester juifs. Les historiens l’emploient parfois pour parler des crypto-juifs, ceux qui pratiquaient le judaïsme en cachette. En hébreu, on les appelle les anoussim, « les forcés »."
+          "titre": "Juifs, conversos, marranes : de quoi parle-t-on ?",
+          "texte": "Les juifs sont ceux qui pratiquent la religion juive. En 1492, ce sont eux, et eux seuls, que vise le décret d’expulsion.\n\nLes conversos, ou « nouveaux chrétiens », sont les juifs baptisés et leurs descendants, même plusieurs générations après. Certains sont des chrétiens sincères ; d’autres gardent en secret des pratiques juives ; beaucoup se situent entre les deux, attachés à des habitudes familiales plus qu’à une foi.\n\nLe mot marrane est une insulte, d’origine discutée, que l’on rattache souvent à un mot espagnol désignant le porc. Il visait les convertis soupçonnés de rester juifs. Les historiens l’emploient parfois pour parler des crypto-juifs, ceux qui pratiquaient le judaïsme en cachette. En hébreu, on les appelle les anoussim, « les forcés »."
         },
         {
           "type": "h",
@@ -255,11 +255,11 @@
         },
         {
           "type": "p",
-          "texte": "Vers 1415, la population juive de la péninsule a peut-être diminué de moitié en une génération. Mais les convertis, eux, découvrent un monde nouveau. Toutes les carrières interdites aux juifs leur sont ouvertes : l’université, l’Église, les conseils des villes, les charges royales. Ils épousent des filles de la noblesse et achètent des terres."
+          "texte": "Vers 1415, la population juive de la péninsule a peut-être diminué de moitié en une génération. Mais les convertis, eux, découvrent un monde nouveau. Toutes les carrières interdites aux juifs leur sont ouvertes : l’université, l’Église, les conseils des villes, les charges royales. Ils épousent des filles de la noblesse et achètent des terres."
         },
         {
           "type": "p",
-          "texte": "Le cas le plus célèbre est celui de [[Salomon ha-Levi|fiche:santa-maria]], grand rabbin de Burgos, baptisé en 1390 sous le nom de Pablo de Santa María. Il devient évêque de Burgos et chancelier de Castille, et son fils lui succède à la tête du diocèse. Dans le même temps, les familles se déchirent : un frère est resté juif, l’autre est devenu chanoine ; on habite toujours la même rue, on se retrouve pour les naissances et pour les deuils."
+          "texte": "Le cas le plus célèbre est celui de [[Salomon ha-Levi|fiche:santa-maria]], grand rabbin de Burgos, baptisé en 1390 sous le nom de Pablo de Santa María. Il devient évêque de Burgos et chancelier de Castille, et son fils lui succède à la tête du diocèse. Dans le même temps, les familles se déchirent : un frère est resté juif, l’autre est devenu chanoine ; on habite toujours la même rue, on se retrouve pour les naissances et pour les deuils."
         },
         {
           "type": "p",
@@ -276,11 +276,11 @@
         },
         {
           "type": "p",
-          "texte": "En 1449, à Tolède, un impôt exceptionnel exigé par le favori du roi de Castille met la ville en ébullition. La colère se tourne contre un riche converso chargé de le percevoir. Les émeutiers pillent les maisons des convertis du quartier de la Magdalena, puis le chef de la révolte, Pero Sarmiento, fait adopter par la ville un texte sans précédent : aucun converti, « de la lignée des juifs », ne pourra plus exercer une charge publique à Tolède."
+          "texte": "En 1449, à Tolède, un impôt exceptionnel exigé par le favori du roi de Castille met la ville en ébullition. La colère se tourne contre un riche converso chargé de le percevoir. Les émeutiers pillent les maisons des convertis du quartier de la Magdalena, puis le chef de la révolte, Pero Sarmiento, fait adopter par la ville un texte sans précédent : aucun converti, « de la lignée des juifs », ne pourra plus exercer une charge publique à Tolède."
         },
         {
           "type": "p",
-          "texte": "Le pape Nicolas V condamne aussitôt ce texte. Pour l’Église, tous les baptisés sont égaux, quelle que soit leur origine. Mais l’idée a fait son chemin. Au cours des décennies suivantes, des chapitres de cathédrales, des ordres militaires, des collèges universitaires exigent de leurs membres la [[pureté de sang|fiche:limpieza]] : la preuve qu’aucun de leurs ancêtres n’était juif ou musulman."
+          "texte": "Le pape Nicolas V condamne aussitôt ce texte. Pour l’Église, tous les baptisés sont égaux, quelle que soit leur origine. Mais l’idée a fait son chemin. Au cours des décennies suivantes, des chapitres de cathédrales, des ordres militaires, des collèges universitaires exigent de leurs membres la [[pureté de sang|fiche:limpieza]] : la preuve qu’aucun de leurs ancêtres n’était juif ou musulman."
         },
         {
           "type": "p",
@@ -296,11 +296,11 @@
         },
         {
           "type": "p",
-          "texte": "Leur entourage compte des conversos : le secrétaire et chroniqueur de la reine, Hernando del Pulgar ; le trésorier de Ferdinand, Luis de Santángel, qui avancera l’argent du voyage de Colomb. Il compte aussi des juifs, comme leurs médecins ou le vieux grand rabbin de Castille, Abraham Senior, qui gère une partie des finances du royaume. Rien ne semble annoncer une expulsion."
+          "texte": "Leur entourage compte des conversos : le secrétaire et chroniqueur de la reine, Hernando del Pulgar ; le trésorier de Ferdinand, Luis de Santángel, qui avancera l’argent du voyage de Colomb. Il compte aussi des juifs, comme leurs médecins ou le vieux grand rabbin de Castille, Abraham Senior, qui gère une partie des finances du royaume. Rien ne semble annoncer une expulsion."
         },
         {
           "type": "p",
-          "texte": "Mais en 1477 et 1478, la reine séjourne à Séville. Des religieux lui décrivent une ville où les convertis vivent encore en juifs : ils respectent le sabbat, mangent selon les règles juives, font circoncire leurs fils. Les sermons du prieur dominicain Alonso de Hojeda la convainquent qu’il faut agir."
+          "texte": "Mais en 1477 et 1478, la reine séjourne à Séville. Des religieux lui décrivent une ville où les convertis vivent encore en juifs : ils respectent le sabbat, mangent selon les règles juives, font circoncire leurs fils. Les sermons du prieur dominicain Alonso de Hojeda la convainquent qu’il faut agir."
         },
         {
           "type": "h",
@@ -308,19 +308,19 @@
         },
         {
           "type": "p",
-          "texte": "Le 1er novembre 1478, le pape Sixte IV accorde aux souverains le droit de nommer eux-mêmes des inquisiteurs dans leurs royaumes. Une inquisition existait déjà [[depuis le XIIIe siècle|evt:chr105]], mais elle dépendait de Rome et s’était presque éteinte en Espagne. [[La nouvelle|evt:isa_06]] est tout autre : elle dépend des rois, qui en choisissent les juges, et elle a un objectif précis, les convertis soupçonnés de judaïser."
+          "texte": "Le 1er novembre 1478, le pape Sixte IV accorde aux souverains le droit de nommer eux-mêmes des inquisiteurs dans leurs royaumes. Une inquisition existait déjà [[depuis le XIIIe siècle|evt:chr105]], mais elle dépendait de Rome et s’était presque éteinte en Espagne. [[La nouvelle|evt:isa_06]] est tout autre : elle dépend des rois, qui en choisissent les juges, et elle a un objectif précis, les convertis soupçonnés de judaïser."
         },
         {
           "type": "p",
-          "texte": "Les deux premiers inquisiteurs, des dominicains, arrivent à Séville à la fin de 1480. Des centaines de conversos fuient la ville. Un riche converti, Diego de Susán, est accusé d’avoir préparé une résistance armée. Le 6 février 1481, a lieu le premier [[autodafé|fiche:autodafe]] de l’Inquisition espagnole : six personnes sont brûlées hors des murs de la ville. Dans les mois qui suivent, des centaines d’autres les rejoignent."
+          "texte": "Les deux premiers inquisiteurs, des dominicains, arrivent à Séville à la fin de 1480. Des centaines de conversos fuient la ville. Un riche converti, Diego de Susán, est accusé d’avoir préparé une résistance armée. Le 6 février 1481, a lieu le premier [[autodafé|fiche:autodafe]] de l’Inquisition espagnole : six personnes sont brûlées hors des murs de la ville. Dans les mois qui suivent, des centaines d’autres les rejoignent."
         },
         {
           "type": "p",
-          "texte": "Le tribunal fonctionne selon des règles strictes. Il publie d’abord un délai de grâce, pendant lequel ceux qui se dénoncent d’eux-mêmes reçoivent des peines légères. Puis viennent les dénonciations, souvent anonymes. Les signes cherchés sont précis : ne pas allumer de feu le samedi, changer de linge ce jour-là, refuser le porc, laver les morts selon le rite juif. L’accusé ignore le nom de ses accusateurs, ses biens sont saisis dès son arrestation, et la torture est permise. Les condamnés portent un vêtement d’infamie, le [[sambenito|fiche:sambenito]] ; les plus durement frappés sont livrés aux juges du roi, qui les font brûler."
+          "texte": "Le tribunal fonctionne selon des règles strictes. Il publie d’abord un délai de grâce, pendant lequel ceux qui se dénoncent d’eux-mêmes reçoivent des peines légères. Puis viennent les dénonciations, souvent anonymes. Les signes cherchés sont précis : ne pas allumer de feu le samedi, changer de linge ce jour-là, refuser le porc, laver les morts selon le rite juif. L’accusé ignore le nom de ses accusateurs, ses biens sont saisis dès son arrestation, et la torture est permise. Les condamnés portent un vêtement d’infamie, le [[sambenito|fiche:sambenito]] ; les plus durement frappés sont livrés aux juges du roi, qui les font brûler."
         },
         {
           "type": "p",
-          "texte": "Un point est essentiel pour la suite : l’Inquisition ne juge pas les juifs. Elle n’a autorité que sur les baptisés. Les juifs restés fidèles à leur religion échappent à ses tribunaux. Mais ils deviennent, aux yeux des inquisiteurs, le grand obstacle à leur mission."
+          "texte": "Un point est essentiel pour la suite : l’Inquisition ne juge pas les juifs. Elle n’a autorité que sur les baptisés. Les juifs restés fidèles à leur religion échappent à ses tribunaux. Mais ils deviennent, aux yeux des inquisiteurs, le grand obstacle à leur mission."
         },
         {
           "type": "p",
@@ -328,12 +328,12 @@
         },
         {
           "type": "p",
-          "texte": "Le tribunal a ses critiques, jusque dans l’entourage de la reine. Le chroniqueur Hernando del Pulgar, lui-même d’origine juive, écrit à l’archevêque de Tolède que l’on ne fait pas de bons chrétiens par le feu, et que des enfants élevés dans des familles juives ne peuvent pas devenir chrétiens du jour au lendemain. Des villes protestent contre la ruine de leurs marchands. Rien n’y fait : la reine tient à son Inquisition, et le pape, qui a tenté de reprendre la main, finit par céder."
+          "texte": "Le tribunal a ses critiques, jusque dans l’entourage de la reine. Le chroniqueur Hernando del Pulgar, lui-même d’origine juive, écrit à l’archevêque de Tolède que l’on ne fait pas de bons chrétiens par le feu, et que des enfants élevés dans des familles juives ne peuvent pas devenir chrétiens du jour au lendemain. Des villes protestent contre la ruine de leurs marchands. Rien n’y fait : la reine tient à son Inquisition, et le pape, qui a tenté de reprendre la main, finit par céder."
         },
         {
           "type": "encadre",
-          "titre": "Combien de victimes ?",
-          "texte": "Pendant longtemps, les chiffres les plus fous ont circulé. Au début du XIXe siècle, un ancien secrétaire de l’Inquisition, Juan Antonio Llorente, estimait à plus de trente mille le nombre des condamnés brûlés en trois siècles. Ses calculs sont aujourd’hui jugés très exagérés.\n\nLes historiens ont depuis dépouillé les archives du tribunal. Pour la période 1540-1700, une étude fondée sur les rapports, incomplets, de près de 45 000 procès a compté environ 830 accusés exécutés en personne, et presque autant brûlés en effigie, parce qu’ils avaient fui ou étaient déjà morts. La période la plus sanglante est la première : on estime qu’environ 2 000 personnes ont été mises à mort entre 1480 et 1530, en très grande majorité des convertis d’origine juive.\n\nCe chiffre paraît faible à côté des légendes. Il est pourtant considérable pour l’époque, et il ne dit rien des milliers de vies brisées par les confiscations, les peines d’infamie et la peur."
+          "titre": "Combien de victimes ?",
+          "texte": "Pendant longtemps, les chiffres les plus fous ont circulé. Au début du XIXe siècle, un ancien secrétaire de l’Inquisition, Juan Antonio Llorente, estimait à plus de trente mille le nombre des condamnés brûlés en trois siècles. Ses calculs sont aujourd’hui jugés très exagérés.\n\nLes historiens ont depuis dépouillé les archives du tribunal. Pour la période 1540-1700, une étude fondée sur les rapports, incomplets, de près de 45 000 procès a compté environ 830 accusés exécutés en personne, et presque autant brûlés en effigie, parce qu’ils avaient fui ou étaient déjà morts. La période la plus sanglante est la première : on estime qu’environ 2 000 personnes ont été mises à mort entre 1480 et 1530, en très grande majorité des convertis d’origine juive.\n\nCe chiffre paraît faible à côté des légendes. Il est pourtant considérable pour l’époque, et il ne dit rien des milliers de vies brisées par les confiscations, les peines d’infamie et la peur."
         },
         {
           "type": "h",
@@ -382,7 +382,7 @@
         },
         {
           "type": "p",
-          "texte": "Le [[2 janvier 1492|evt:isa_09]], l’émir Boabdil remet les clés de Grenade aux souverains. Les [[capitulations|fiche:capitulations]] signées quelques semaines plus tôt sont généreuses : les musulmans gardent leurs mosquées, leurs lois et leurs juges, et les juifs de la ville bénéficient des mêmes garanties. Isabelle et Ferdinand s’installent dans le palais de l’Alhambra. Pour la première fois depuis 711, aucun souverain musulman ne règne plus dans la péninsule."
+          "texte": "Le [[2 janvier 1492|evt:isa_09]], l’émir Boabdil remet les clés de Grenade aux souverains. Les [[capitulations|fiche:capitulations]] signées quelques semaines plus tôt sont généreuses : les musulmans gardent leurs mosquées, leurs lois et leurs juges, et les juifs de la ville bénéficient des mêmes garanties. Isabelle et Ferdinand s’installent dans le palais de l’Alhambra. Pour la première fois depuis 711, aucun souverain musulman ne règne plus dans la péninsule."
         },
         {
           "type": "p",
@@ -394,11 +394,11 @@
         },
         {
           "type": "p",
-          "texte": "Moins de trois mois plus tard, le 31 mars 1492, les souverains signent à Grenade le [[décret d’expulsion|evt:hjc_51]] des juifs. Un projet avait été préparé par Torquemada dix jours plus tôt. Il existe deux versions du texte : l’une pour la Castille, signée par les deux souverains, l’autre pour l’Aragon, signée par Ferdinand seul, qui ajoute aux juifs le reproche de pratiquer l’usure. Le décret reste secret près d’un mois, puis il est proclamé au son des trompettes, dans les villes, à la fin d’avril."
+          "texte": "Moins de trois mois plus tard, le 31 mars 1492, les souverains signent à Grenade le [[décret d’expulsion|evt:hjc_51]] des juifs. Un projet avait été préparé par Torquemada dix jours plus tôt. Il existe deux versions du texte : l’une pour la Castille, signée par les deux souverains, l’autre pour l’Aragon, signée par Ferdinand seul, qui ajoute aux juifs le reproche de pratiquer l’usure. Le décret reste secret près d’un mois, puis il est proclamé au son des trompettes, dans les villes, à la fin d’avril."
         },
         {
           "type": "p",
-          "texte": "Le texte castillan ne parle ni d’argent, ni de race, ni de crime rituel. Il donne une seule raison : l’influence des juifs sur les convertis, que l’Inquisition n’a pas réussi à supprimer."
+          "texte": "Le texte castillan ne parle ni d’argent, ni de race, ni de crime rituel. Il donne une seule raison : l’influence des juifs sur les convertis, que l’Inquisition n’a pas réussi à supprimer."
         },
         {
           "type": "citation",
@@ -407,7 +407,7 @@
         },
         {
           "type": "p",
-          "texte": "Les conditions sont précises. Les juifs ont jusqu’à la fin du mois de juillet pour partir, sous peine de mort et de confiscation de leurs biens. D’ici là, ils sont sous la protection royale. Ils peuvent vendre leurs biens et emporter ce qu’ils veulent, sauf ce que les lois du royaume interdisent de faire sortir du pays : l’or, l’argent, la monnaie, les chevaux et les armes. Pour le reste de leur fortune, ils doivent passer par des lettres de change, auprès de banquiers qui leur imposent leurs conditions. Le décret ne le dit pas, mais tout le monde le comprend : celui qui accepte le baptême peut rester."
+          "texte": "Les conditions sont précises. Les juifs ont jusqu’à la fin du mois de juillet pour partir, sous peine de mort et de confiscation de leurs biens. D’ici là, ils sont sous la protection royale. Ils peuvent vendre leurs biens et emporter ce qu’ils veulent, sauf ce que les lois du royaume interdisent de faire sortir du pays : l’or, l’argent, la monnaie, les chevaux et les armes. Pour le reste de leur fortune, ils doivent passer par des lettres de change, auprès de banquiers qui leur imposent leurs conditions. Le décret ne le dit pas, mais tout le monde le comprend : celui qui accepte le baptême peut rester."
         },
         {
           "type": "h",
@@ -415,29 +415,29 @@
         },
         {
           "type": "p",
-          "texte": "Abravanel et Senior tentent tout pour faire annuler la décision. Abravanel parle au roi à plusieurs reprises et lui propose, au nom des juifs, de l’or et de l’argent. Il racontera la scène un an plus tard, en exil à Naples :"
+          "texte": "Abravanel et Senior tentent tout pour faire annuler la décision. Abravanel parle au roi à plusieurs reprises et lui propose, au nom des juifs, de l’or et de l’argent. Il racontera la scène un an plus tard, en exil à Naples :"
         },
         {
           "type": "citation",
-          "texte": "J’ai parlé au roi deux et trois fois, je l’ai supplié de ma bouche : « Sauve-nous, ô roi ! Pourquoi agis-tu ainsi envers tes serviteurs ? » Mais, comme l’aspic sourd, il se bouchait l’oreille et ne répondait à personne. Et la reine se tenait à sa droite pour l’égarer ; elle le persuada par ses paroles de mener son œuvre jusqu’au bout.",
-          "source": "Isaac Abravanel, introduction à son commentaire des livres des Rois (Naples, 1493 ; traduction approchée de l’hébreu)."
+          "texte": "J’ai parlé au roi deux et trois fois, je l’ai supplié de ma bouche : « Sauve-nous, ô roi ! Pourquoi agis-tu ainsi envers tes serviteurs ? » Mais, comme l’aspic sourd, il se bouchait l’oreille et ne répondait à personne. Et la reine se tenait à sa droite pour l’égarer ; elle le persuada par ses paroles de mener son œuvre jusqu’au bout.",
+          "source": "Isaac Abravanel, introduction à son commentaire des livres des Rois (Naples, 1493 ; traduction approchée de l’hébreu)."
         },
         {
           "type": "p",
-          "texte": "Une légende célèbre veut que Torquemada ait alors fait irruption dans la salle, un crucifix à la main, en lançant aux souverains : « Judas a vendu son maître pour trente deniers ; vous voulez le vendre pour trente mille ! » La scène n’est rapportée que par des auteurs bien plus tardifs, et rien ne prouve qu’elle a eu lieu. Elle a surtout servi à faire porter toute la responsabilité sur un seul homme."
+          "texte": "Une légende célèbre veut que Torquemada ait alors fait irruption dans la salle, un crucifix à la main, en lançant aux souverains : « Judas a vendu son maître pour trente deniers ; vous voulez le vendre pour trente mille ! » La scène n’est rapportée que par des auteurs bien plus tardifs, et rien ne prouve qu’elle a eu lieu. Elle a surtout servi à faire porter toute la responsabilité sur un seul homme."
         },
         {
           "type": "p",
-          "texte": "Or la décision est bien celle des souverains, et Abravanel, qui était dans la salle, ne nomme aucun religieux. Le jour même de la signature, Ferdinand écrit au comte d’Aranda, un grand seigneur aragonais, pour qu’il fasse appliquer le décret sur ses terres, et il y justifie la mesure par des raisons religieuses. Les historiens discutent encore de la part de chacun, du roi, de la reine et de l’inquisiteur. Ils s’accordent sur un point : l’expulsion est le prolongement logique de la politique de l’Inquisition."
+          "texte": "Or la décision est bien celle des souverains, et Abravanel, qui était dans la salle, ne nomme aucun religieux. Le jour même de la signature, Ferdinand écrit au comte d’Aranda, un grand seigneur aragonais, pour qu’il fasse appliquer le décret sur ses terres, et il y justifie la mesure par des raisons religieuses. Les historiens discutent encore de la part de chacun, du roi, de la reine et de l’inquisiteur. Ils s’accordent sur un point : l’expulsion est le prolongement logique de la politique de l’Inquisition."
         },
         {
           "type": "p",
-          "texte": "Le 15 juin 1492, au monastère de Guadalupe, Abraham Senior se fait baptiser avec son gendre. Les souverains eux-mêmes sont ses parrains. Il prend le nom de Fernán Pérez Coronel et reçoit des charges importantes. Lâcheté d’un vieillard, ou sacrifice consenti sous la menace ? Des chroniqueurs juifs ont rapporté que la reine aurait menacé de s’en prendre aux communautés s’il refusait. On ne le saura sans doute jamais. Abravanel, lui, choisit l’exil."
+          "texte": "Le 15 juin 1492, au monastère de Guadalupe, Abraham Senior se fait baptiser avec son gendre. Les souverains eux-mêmes sont ses parrains. Il prend le nom de Fernán Pérez Coronel et reçoit des charges importantes. Lâcheté d’un vieillard, ou sacrifice consenti sous la menace ? Des chroniqueurs juifs ont rapporté que la reine aurait menacé de s’en prendre aux communautés s’il refusait. On ne le saura sans doute jamais. Abravanel, lui, choisit l’exil."
         },
         {
           "type": "encadre",
-          "titre": "Pourquoi l’expulsion ?",
-          "texte": "On a longtemps cherché des raisons cachées. L’argent ? Les souverains perdent en réalité des contribuables précieux, et la couronne ne confisque pas systématiquement les biens des partants. La haine populaire ? Elle existe, mais elle ne suffit pas à expliquer le moment de la décision.\n\nLa plupart des historiens prennent aujourd’hui au sérieux la raison donnée par le décret lui-même : supprimer la tentation du judaïsme pour les convertis, en faisant disparaître les juifs. L’expulsion s’inscrit aussi dans un projet plus large, celui d’un royaume dont l’unité repose sur la foi catholique. Dix ans plus tard, ce sera [[le tour des musulmans de Castille|evt:isa_16]], sommés à leur tour de choisir entre le baptême et l’exil.\n\nLe débat porte enfin sur la nature de cette hostilité. Pour certains historiens, elle reste avant tout religieuse ; pour d’autres, comme Benzion Netanyahu, les statuts de pureté de sang montrent qu’une haine fondée sur l’origine était déjà à l’œuvre."
+          "titre": "Pourquoi l’expulsion ?",
+          "texte": "On a longtemps cherché des raisons cachées. L’argent ? Les souverains perdent en réalité des contribuables précieux, et la couronne ne confisque pas systématiquement les biens des partants. La haine populaire ? Elle existe, mais elle ne suffit pas à expliquer le moment de la décision.\n\nLa plupart des historiens prennent aujourd’hui au sérieux la raison donnée par le décret lui-même : supprimer la tentation du judaïsme pour les convertis, en faisant disparaître les juifs. L’expulsion s’inscrit aussi dans un projet plus large, celui d’un royaume dont l’unité repose sur la foi catholique. Dix ans plus tard, ce sera [[le tour des musulmans de Castille|evt:isa_16]], sommés à leur tour de choisir entre le baptême et l’exil.\n\nLe débat porte enfin sur la nature de cette hostilité. Pour certains historiens, elle reste avant tout religieuse ; pour d’autres, comme Benzion Netanyahu, les statuts de pureté de sang montrent qu’une haine fondée sur l’origine était déjà à l’œuvre."
         }
       ]
     },
@@ -450,15 +450,15 @@
         },
         {
           "type": "p",
-          "texte": "Trois mois pour liquider une vie : c’est le temps qui reste aux juifs après la proclamation du décret. Ils doivent récupérer l’argent qu’on leur doit et rembourser leurs propres dettes. Les acheteurs chrétiens le savent, et ils attendent que les prix s’effondrent. Les maisons, les vignes, les boutiques sont cédées pour presque rien. Les biens des communautés, synagogues et cimetières, passent aux mains de la couronne ou des villes."
+          "texte": "Trois mois pour liquider une vie : c’est le temps qui reste aux juifs après la proclamation du décret. Ils doivent récupérer l’argent qu’on leur doit et rembourser leurs propres dettes. Les acheteurs chrétiens le savent, et ils attendent que les prix s’effondrent. Les maisons, les vignes, les boutiques sont cédées pour presque rien. Les biens des communautés, synagogues et cimetières, passent aux mains de la couronne ou des villes."
         },
         {
           "type": "p",
-          "texte": "À Vitoria, au Pays basque, les juifs cèdent leur cimetière à la ville, à une condition : qu’il ne soit jamais labouré ni bâti. La promesse sera tenue pendant 460 ans : c’est seulement en 1952 que la ville demande l’accord de la communauté juive de Bayonne, qui descend en partie des juifs de Vitoria, pour aménager un parc sur le terrain. Ailleurs, les pierres tombales servent bientôt à construire des maisons et des églises."
+          "texte": "À Vitoria, au Pays basque, les juifs cèdent leur cimetière à la ville, à une condition : qu’il ne soit jamais labouré ni bâti. La promesse sera tenue pendant 460 ans : c’est seulement en 1952 que la ville demande l’accord de la communauté juive de Bayonne, qui descend en partie des juifs de Vitoria, pour aménager un parc sur le terrain. Ailleurs, les pierres tombales servent bientôt à construire des maisons et des églises."
         },
         {
           "type": "p",
-          "texte": "Chacun cherche un moyen d’emporter un peu de sa fortune. Selon Bernáldez, certains, surtout des femmes, avalent des ducats d’or avant de passer la frontière ; d’autres en cousent dans leurs vêtements ou dans les selles de leurs ânes. Les familles les plus riches paient le voyage des plus pauvres. Et pour que personne ne parte seul, on marie à la hâte tous les garçons et les filles de plus de douze ans."
+          "texte": "Chacun cherche un moyen d’emporter un peu de sa fortune. Selon Bernáldez, certains, surtout des femmes, avalent des ducats d’or avant de passer la frontière ; d’autres en cousent dans leurs vêtements ou dans les selles de leurs ânes. Les familles les plus riches paient le voyage des plus pauvres. Et pour que personne ne parte seul, on marie à la hâte tous les garçons et les filles de plus de douze ans."
         },
         {
           "type": "p",
@@ -486,11 +486,11 @@
         },
         {
           "type": "p",
-          "texte": "La plupart des exilés de Castille prennent la route du Portugal, tout proche. Le roi [[Jean II|evt:pan_pt_jean2]] accepte de les recevoir, contre paiement : chacun doit verser huit cruzados pour avoir le droit de séjourner huit mois dans le royaume. Six cents familles riches obtiennent, pour une somme bien plus élevée, le droit de s’y installer. Le roi promet aux autres des navires pour repartir. Il en fournit peu. À l’expiration du délai, ceux qui n’ont pas pu partir sont réduits en esclavage, et des centaines d’enfants sont arrachés à leurs parents pour être envoyés sur l’île de [[São Tomé|fiche:sao-tome]], au large de l’Afrique."
+          "texte": "La plupart des exilés de Castille prennent la route du Portugal, tout proche. Le roi [[Jean II|evt:pan_pt_jean2]] accepte de les recevoir, contre paiement : chacun doit verser huit cruzados pour avoir le droit de séjourner huit mois dans le royaume. Six cents familles riches obtiennent, pour une somme bien plus élevée, le droit de s’y installer. Le roi promet aux autres des navires pour repartir. Il en fournit peu. À l’expiration du délai, ceux qui n’ont pas pu partir sont réduits en esclavage, et des centaines d’enfants sont arrachés à leurs parents pour être envoyés sur l’île de [[São Tomé|fiche:sao-tome]], au large de l’Afrique."
         },
         {
           "type": "p",
-          "texte": "D’autres s’embarquent dans les ports de Cadix, du Puerto de Santa María ou de Carthagène vers l’Afrique du Nord. Au Maroc, le sultan de Fès les accueille, mais le voyage est terrible. Des capitaines rançonnent leurs passagers ou les abandonnent sur la côte ; des brigands les dépouillent sur les routes. Bernáldez raconte même qu’ils éventrent des exilés pour chercher l’or avalé, mais des historiens doutent de ce récit, très proche d’un épisode que Flavius Josèphe rapporte à propos du siège de Jérusalem. Plusieurs centaines reviennent en Espagne, désespérés, pour recevoir le baptême. À Fès, ceux qui restent fondent une communauté à part, qui garde sa langue et ses coutumes."
+          "texte": "D’autres s’embarquent dans les ports de Cadix, du Puerto de Santa María ou de Carthagène vers l’Afrique du Nord. Au Maroc, le sultan de Fès les accueille, mais le voyage est terrible. Des capitaines rançonnent leurs passagers ou les abandonnent sur la côte ; des brigands les dépouillent sur les routes. Bernáldez raconte même qu’ils éventrent des exilés pour chercher l’or avalé, mais des historiens doutent de ce récit, très proche d’un épisode que Flavius Josèphe rapporte à propos du siège de Jérusalem. Plusieurs centaines reviennent en Espagne, désespérés, pour recevoir le baptême. À Fès, ceux qui restent fondent une communauté à part, qui garde sa langue et ses coutumes."
         },
         {
           "type": "p",
@@ -499,17 +499,17 @@
         {
           "type": "figure",
           "src": "assets/recits/espagne-1492/exil.svg",
-          "legende": "Les chemins de l’exil, de 1492 au XVIIe siècle : les départs de 1492 et leurs suites, puis les migrations plus tardives des convertis qui quittent la péninsule. Les flèches indiquent des directions, non des itinéraires précis.",
+          "legende": "Les chemins de l’exil, de 1492 au XVIIe siècle : les départs de 1492 et leurs suites, puis les migrations plus tardives des convertis qui quittent la péninsule. Les flèches indiquent des directions, non des itinéraires précis.",
           "credit": "Carte HistoriAxe"
         },
         {
           "type": "p",
-          "texte": "La destination la plus sûre se révèle être l’Empire ottoman. Le sultan [[Bayezid II|fiche:bayezid]] accueille les exilés, qui s’installent à Constantinople, à Salonique, à Edirne et dans de nombreuses villes des Balkans et d’Anatolie. On lui prête une phrase restée célèbre : vous dites que Ferdinand est un roi sage, lui qui appauvrit son pays pour enrichir le mien ? Elle n’est connue que par des récits postérieurs, mais elle résume bien l’intérêt des Ottomans pour ces marchands, ces médecins et ces artisans. Dès 1493, deux frères venus d’Espagne, David et Samuel ibn Nahmias, installent à Constantinople la première imprimerie de l’empire."
+          "texte": "La destination la plus sûre se révèle être l’Empire ottoman. Le sultan [[Bayezid II|fiche:bayezid]] accueille les exilés, qui s’installent à Constantinople, à Salonique, à Edirne et dans de nombreuses villes des Balkans et d’Anatolie. On lui prête une phrase restée célèbre : vous dites que Ferdinand est un roi sage, lui qui appauvrit son pays pour enrichir le mien ? Elle n’est connue que par des récits postérieurs, mais elle résume bien l’intérêt des Ottomans pour ces marchands, ces médecins et ces artisans. Dès 1493, deux frères venus d’Espagne, David et Samuel ibn Nahmias, installent à Constantinople la première imprimerie de l’empire."
         },
         {
           "type": "encadre",
-          "titre": "Combien sont-ils partis ?",
-          "texte": "Les contemporains avancent des chiffres considérables. Abravanel parle de 300 000 exilés ; d’autres auteurs juifs, plus tard, vont jusqu’à 800 000. Ces chiffres sont impossibles : ils dépassent de loin le nombre des juifs qui vivaient alors en Espagne.\n\nLes historiens actuels estiment qu’il restait en 1492, en Castille et en Aragon, entre 100 000 et 200 000 juifs, sur une population totale d’environ six millions d’habitants. Les estimations du nombre de départs vont de 50 000 à 150 000 personnes. Les autres se sont convertis, avant le départ ou après un retour.\n\nCar les retours ont été nombreux. Dès novembre 1492, un décret royal permet à ceux qui reviennent et se font baptiser de racheter leurs biens au prix auquel ils les avaient vendus. Des milliers d’exilés, épuisés par le voyage ou chassés de leur premier refuge, en profitent."
+          "titre": "Combien sont-ils partis ?",
+          "texte": "Les contemporains avancent des chiffres considérables. Abravanel parle de 300 000 exilés ; d’autres auteurs juifs, plus tard, vont jusqu’à 800 000. Ces chiffres sont impossibles : ils dépassent de loin le nombre des juifs qui vivaient alors en Espagne.\n\nLes historiens actuels estiment qu’il restait en 1492, en Castille et en Aragon, entre 100 000 et 200 000 juifs, sur une population totale d’environ six millions d’habitants. Les estimations du nombre de départs vont de 50 000 à 150 000 personnes. Les autres se sont convertis, avant le départ ou après un retour.\n\nCar les retours ont été nombreux. Dès novembre 1492, un décret royal permet à ceux qui reviennent et se font baptiser de racheter leurs biens au prix auquel ils les avaient vendus. Des milliers d’exilés, épuisés par le voyage ou chassés de leur premier refuge, en profitent."
         },
         {
           "type": "p",
@@ -526,11 +526,11 @@
         },
         {
           "type": "p",
-          "texte": "En 1495, [[Manuel Ier|evt:pan_pt_manuel1]] succède à Jean II. Il libère les juifs réduits en esclavage et semble bien disposé. Mais il veut épouser la fille des Rois Catholiques, Isabelle, et celle-ci pose une condition : que le Portugal soit débarrassé des juifs. En décembre 1496, Manuel ordonne leur expulsion. Ils ont jusqu’en octobre 1497 pour partir."
+          "texte": "En 1495, [[Manuel Ier|evt:pan_pt_manuel1]] succède à Jean II. Il libère les juifs réduits en esclavage et semble bien disposé. Mais il veut épouser la fille des Rois Catholiques, Isabelle, et celle-ci pose une condition : que le Portugal soit débarrassé des juifs. En décembre 1496, Manuel ordonne leur expulsion. Ils ont jusqu’en octobre 1497 pour partir."
         },
         {
           "type": "p",
-          "texte": "Le roi ne veut pourtant pas perdre des sujets si utiles. Au moment de la Pâque juive, en mars 1497, il fait enlever les enfants juifs pour les faire baptiser. Puis, quand des milliers de juifs se rassemblent à Lisbonne pour embarquer, il ne leur fournit pas de navires et les fait baptiser de force. [[Presque personne n’a pu partir|evt:hjc_52]]. Le Portugal n’a pas expulsé ses juifs : il les a gardés en les rendant chrétiens malgré eux. En 1506, à Lisbonne, la foule massacre en trois jours des milliers de ces nouveaux chrétiens. Une Inquisition portugaise est créée en 1536. La Navarre, dernier refuge de la péninsule, a expulsé ses juifs dès 1498."
+          "texte": "Le roi ne veut pourtant pas perdre des sujets si utiles. Au moment de la Pâque juive, en mars 1497, il fait enlever les enfants juifs pour les faire baptiser. Puis, quand des milliers de juifs se rassemblent à Lisbonne pour embarquer, il ne leur fournit pas de navires et les fait baptiser de force. [[Presque personne n’a pu partir|evt:hjc_52]]. Le Portugal n’a pas expulsé ses juifs : il les a gardés en les rendant chrétiens malgré eux. En 1506, à Lisbonne, la foule massacre en trois jours des milliers de ces nouveaux chrétiens. Une Inquisition portugaise est créée en 1536. La Navarre, dernier refuge de la péninsule, a expulsé ses juifs dès 1498."
         },
         {
           "type": "h",
@@ -538,7 +538,7 @@
         },
         {
           "type": "p",
-          "texte": "Dans l’Empire ottoman, les exilés reconstruisent Sefarad. À [[Salonique|fiche:salonique]], ils deviennent la majorité de la population. Chaque groupe y fonde sa synagogue et lui donne le nom de sa ville ou de sa région d’origine : Castille, Aragon, Catalogne, Lisbonne. Ils parlent entre eux le castillan qu’ils ont emporté, qui deviendra le [[judéo-espagnol|fiche:ladino]]. Pendant quatre siècles, on y chantera les vieilles romances d’Espagne."
+          "texte": "Dans l’Empire ottoman, les exilés reconstruisent Sefarad. À [[Salonique|fiche:salonique]], ils deviennent la majorité de la population. Chaque groupe y fonde sa synagogue et lui donne le nom de sa ville ou de sa région d’origine : Castille, Aragon, Catalogne, Lisbonne. Ils parlent entre eux le castillan qu’ils ont emporté, qui deviendra le [[judéo-espagnol|fiche:ladino]]. Pendant quatre siècles, on y chantera les vieilles romances d’Espagne."
         },
         {
           "type": "p",
@@ -550,7 +550,7 @@
         },
         {
           "type": "p",
-          "texte": "Car les descendants des convertis, eux aussi, partent peu à peu. Au XVIIe siècle, des familles venues du Portugal reviennent au judaïsme à Amsterdam, qu’on surnomme bientôt la « Jérusalem hollandaise ». C’est là que naît en 1632 [[Baruch Spinoza|evt:pan_benelux_spinoza]], fils d’un marchand d’origine portugaise, que sa communauté [[exclura en 1656|evt:spinoza_04]]. D’autres s’installent à Bordeaux, à Bayonne, à Livourne, à Hambourg, à Londres, et jusqu’en Amérique : en 1654, vingt-trois juifs venus du Brésil débarquent à La Nouvelle-Amsterdam, la future New York."
+          "texte": "Car les descendants des convertis, eux aussi, partent peu à peu. Au XVIIe siècle, des familles venues du Portugal reviennent au judaïsme à Amsterdam, qu’on surnomme bientôt la « Jérusalem hollandaise ». C’est là que naît en 1632 [[Baruch Spinoza|evt:pan_benelux_spinoza]], fils d’un marchand d’origine portugaise, que sa communauté [[exclura en 1656|evt:spinoza_04]]. D’autres s’installent à Bordeaux, à Bayonne, à Livourne, à Hambourg, à Londres, et jusqu’en Amérique : en 1654, vingt-trois juifs venus du Brésil débarquent à La Nouvelle-Amsterdam, la future New York."
         },
         {
           "type": "h",
@@ -574,7 +574,7 @@
         },
         {
           "type": "p",
-          "texte": "Dans le monde séfarade, une belle histoire se transmet : certaines familles auraient gardé, de génération en génération, la clé de leur maison de Tolède ou de Saragosse. Peu de ces clés ont été authentifiées. Mais l’image dit l’essentiel : pour les exilés, Sefarad n’a jamais cessé d’être un pays perdu, et des noms de famille comme Toledano, Cordovero ou Navarro en gardent la trace."
+          "texte": "Dans le monde séfarade, une belle histoire se transmet : certaines familles auraient gardé, de génération en génération, la clé de leur maison de Tolède ou de Saragosse. Peu de ces clés ont été authentifiées. Mais l’image dit l’essentiel : pour les exilés, Sefarad n’a jamais cessé d’être un pays perdu, et des noms de famille comme Toledano, Cordovero ou Navarro en gardent la trace."
         },
         {
           "type": "p",
@@ -582,7 +582,7 @@
         },
         {
           "type": "p",
-          "texte": "Les historiens, eux, ont nuancé une idée ancienne, selon laquelle l’expulsion aurait ruiné l’Espagne : en 1492, les juifs n’étaient plus assez nombreux pour que leur départ suffise à expliquer le déclin qui viendra un siècle plus tard. La perte est ailleurs. En quelques mois, une présence de plus de mille ans s’est achevée, et une société a choisi de ne tolérer qu’une seule foi, puis de soupçonner ceux-là mêmes qui l’avaient embrassée."
+          "texte": "Les historiens, eux, ont nuancé une idée ancienne, selon laquelle l’expulsion aurait ruiné l’Espagne : en 1492, les juifs n’étaient plus assez nombreux pour que leur départ suffise à expliquer le déclin qui viendra un siècle plus tard. La perte est ailleurs. En quelques mois, une présence de plus de mille ans s’est achevée, et une société a choisi de ne tolérer qu’une seule foi, puis de soupçonner ceux-là mêmes qui l’avaient embrassée."
         },
         {
           "type": "p",
@@ -594,7 +594,7 @@
   "fiches": {
     "sefarad": {
       "titre": "Sefarad",
-      "texte": "Le nom hébreu de la péninsule Ibérique. Il vient d’un verset du prophète Abdias, qui mentionne « les exilés de Jérusalem qui sont à Sefarad », sans que l’on sache quel pays il désignait. Au Moyen Âge, les juifs l’appliquent à l’Espagne. Les Séfarades sont les juifs originaires de la péninsule et leurs descendants, dispersés après 1492 autour de la Méditerranée ; par extension, le mot désigne aujourd’hui aussi les juifs d’Afrique du Nord et du Proche-Orient qui suivent leurs rites."
+      "texte": "Le nom hébreu de la péninsule Ibérique. Il vient d’un verset du prophète Abdias, qui mentionne « les exilés de Jérusalem qui sont à Sefarad », sans que l’on sache quel pays il désignait. Au Moyen Âge, les juifs l’appliquent à l’Espagne. Les Séfarades sont les juifs originaires de la péninsule et leurs descendants, dispersés après 1492 autour de la Méditerranée ; par extension, le mot désigne aujourd’hui aussi les juifs d’Afrique du Nord et du Proche-Orient qui suivent leurs rites."
     },
     "bernaldez": {
       "titre": "Andrés Bernáldez",
@@ -606,7 +606,7 @@
     },
     "halevi": {
       "titre": "Juda Halevi",
-      "texte": "Un poète, médecin et philosophe juif né vers 1075 à Tudèle, en Navarre, et mort en 1141, sans doute en Égypte ou en terre d’Israël. Ses poèmes, d’amour, de foi ou de nostalgie de Sion, sont parmi les plus beaux de la littérature hébraïque : « Mon cœur est en Orient, et moi au bout de l’Occident. » Dans son livre le Kuzari, il défend le judaïsme face à la philosophie, au christianisme et à l’islam. Il quitte l’Espagne à la fin de sa vie pour Jérusalem."
+      "texte": "Un poète, médecin et philosophe juif né vers 1075 à Tudèle, en Navarre, et mort en 1141, sans doute en Égypte ou en terre d’Israël. Ses poèmes, d’amour, de foi ou de nostalgie de Sion, sont parmi les plus beaux de la littérature hébraïque : « Mon cœur est en Orient, et moi au bout de l’Occident. » Dans son livre le Kuzari, il défend le judaïsme face à la philosophie, au christianisme et à l’islam. Il quitte l’Espagne à la fin de sa vie pour Jérusalem."
     },
     "lucena": {
       "titre": "Lucena",
@@ -614,7 +614,7 @@
     },
     "tresor-roi": {
       "titre": "Le « trésor du roi »",
-      "texte": "Dans les royaumes chrétiens d’Espagne, les juifs ne relèvent ni des seigneurs ni des villes, mais directement du souverain. Des textes de l’époque les désignent comme son trésor ou sa propriété. Le roi les protège, car ils lui paient des impôts directs et le servent comme administrateurs, médecins ou financiers. Cette dépendance est à double tranchant : elle les met à l’abri tant que le roi le veut, mais les rend impopulaires et les laisse sans défense quand le pouvoir royal faiblit."
+      "texte": "Dans les royaumes chrétiens d’Espagne, les juifs ne relèvent ni des seigneurs ni des villes, mais directement du souverain. Des textes de l’époque les désignent comme son trésor ou sa propriété. Le roi les protège, car ils lui paient des impôts directs et le servent comme administrateurs, médecins ou financiers. Cette dépendance est à double tranchant : elle les met à l’abri tant que le roi le veut, mais les rend impopulaires et les laisse sans défense quand le pouvoir royal faiblit."
     },
     "aljama": {
       "titre": "L’aljama",
@@ -654,7 +654,7 @@
     },
     "autodafe": {
       "titre": "L’autodafé",
-      "texte": "Du portugais auto da fé, « acte de foi ». Une grande cérémonie publique au cours de laquelle l’Inquisition proclame ses sentences : procession des condamnés, messe, sermon, lecture des jugements. Les accusés qui se repentent sont « réconciliés » avec l’Église et reçoivent des peines de prison, d’amende ou d’infamie. Ceux qui sont condamnés à mort sont remis aux juges royaux, qui les font brûler ensuite, hors de la cérémonie elle-même."
+      "texte": "Du portugais auto da fé, « acte de foi ». Une grande cérémonie publique au cours de laquelle l’Inquisition proclame ses sentences : procession des condamnés, messe, sermon, lecture des jugements. Les accusés qui se repentent sont « réconciliés » avec l’Église et reçoivent des peines de prison, d’amende ou d’infamie. Ceux qui sont condamnés à mort sont remis aux juges royaux, qui les font brûler ensuite, hors de la cérémonie elle-même."
     },
     "sambenito": {
       "titre": "Le sambenito",
@@ -682,7 +682,7 @@
     },
     "capitulations": {
       "titre": "Les capitulations de Grenade",
-      "texte": "L’accord signé le 25 novembre 1491 entre les Rois Catholiques et le dernier émir de Grenade, Boabdil. En échange de la remise de la ville, les musulmans conservent leurs biens, leurs mosquées, leurs juges et leur droit, et ceux qui le souhaitent peuvent partir pour l’Afrique du Nord. Les juifs de Grenade sont compris dans l’accord. Ces promesses sont bientôt trahies : à partir de 1499, les conversions forcées provoquent une révolte, puis l’islam est interdit."
+      "texte": "L’accord signé le 25 novembre 1491 entre les Rois Catholiques et le dernier émir de Grenade, Boabdil. En échange de la remise de la ville, les musulmans conservent leurs biens, leurs mosquées, leurs juges et leur droit, et ceux qui le souhaitent peuvent partir pour l’Afrique du Nord. Les juifs de Grenade sont compris dans l’accord. Ces promesses sont bientôt trahies : à partir de 1499, les conversions forcées provoquent une révolte, puis l’islam est interdit."
     },
     "sao-tome": {
       "titre": "Les enfants de São Tomé",
@@ -690,7 +690,7 @@
     },
     "bayezid": {
       "titre": "Bayezid II",
-      "texte": "Le sultan ottoman qui règne de 1481 à 1512, fils de Mehmed II, le conquérant de Constantinople. Plus pacifique que son père, il consolide l’empire et fait bâtir de nombreuses mosquées. Il accueille les juifs chassés d’Espagne puis du Portugal, qui renforcent l’économie et la vie urbaine de son empire. Une tradition turque veut qu’il ait envoyé des navires les chercher ; elle n’est pas confirmée par les sources de l’époque."
+      "texte": "Le sultan ottoman qui règne de 1481 à 1512, fils de Mehmed II, le conquérant de Constantinople. Plus pacifique que son père, il consolide l’empire et fait bâtir de nombreuses mosquées. Il accueille les juifs chassés d’Espagne puis du Portugal, qui renforcent l’économie et la vie urbaine de son empire. Une tradition turque veut qu’il ait envoyé des navires les chercher ; elle n’est pas confirmée par les sources de l’époque."
     },
     "salonique": {
       "titre": "Salonique",
@@ -706,11 +706,11 @@
     },
     "chuetas": {
       "titre": "Les Chuetas",
-      "texte": "Le nom donné à Majorque aux descendants de juifs convertis, regroupés autour de quelques familles et de quelques rues de Palma. Après une série de procès de l’Inquisition et d’autodafés en 1691, ils sont tenus à l’écart pendant plus de deux siècles : on refuse de les épouser, de les admettre dans les confréries ou dans le clergé. Les discriminations ne disparaissent vraiment qu’au XXe siècle. Certains d’entre eux sont revenus au judaïsme."
+      "texte": "Le nom donné à Majorque aux descendants de juifs convertis, regroupés autour de quelques familles et de quelques rues de Palma. Après une série de procès de l’Inquisition et d’autodafés en 1691, ils sont tenus à l’écart pendant plus de deux siècles : on refuse de les épouser, de les admettre dans les confréries ou dans le clergé. Les discriminations ne disparaissent vraiment qu’au XXe siècle. Certains d’entre eux sont revenus au judaïsme."
     },
     "belmonte": {
       "titre": "Les crypto-juifs de Belmonte",
-      "texte": "Un village du centre du Portugal, près de la frontière espagnole. En 1917, un ingénieur des mines juif d’origine polonaise, Samuel Schwarz, y découvre des familles qui pratiquent en secret, depuis le XVIe siècle, quelques rites juifs : prières transmises par les femmes, bougies du vendredi soir, jeûne de Kippour. Elles ignorent presque tout du judaïsme et n’osent se déclarer. La communauté est revenue officiellement au judaïsme à la fin du XXe siècle."
+      "texte": "Un village du centre du Portugal, près de la frontière espagnole. En 1917, un ingénieur des mines juif d’origine polonaise, Samuel Schwarz, y découvre des familles qui pratiquent en secret, depuis le XVIe siècle, quelques rites juifs : prières transmises par les femmes, bougies du vendredi soir, jeûne de Kippour. Elles ignorent presque tout du judaïsme et n’osent se déclarer. La communauté est revenue officiellement au judaïsme à la fin du XXe siècle."
     }
   },
   "sources": [
@@ -718,6 +718,6 @@
     "Béatrice Leroy, Les Juifs dans l’Espagne chrétienne avant 1492, Albin Michel, 1993.",
     "Henry Méchoulan (dir.), Les Juifs d’Espagne. Histoire d’une diaspora, 1492-1992, Liana Levi, 1992.",
     "Yitzhak Baer, A History of the Jews in Christian Spain, 2 volumes, Jewish Publication Society, 1961-1966.",
-    "Andrés Bernáldez, Memorias del reinado de los Reyes Católicos (vers 1500) ; Hasdaï Crescas, lettre aux communautés d’Avignon (1391) ; Isaac Abravanel, introduction au commentaire des livres des Rois (1493). Le texte du décret du 31 mars 1492 est traduit dans le livre de Joseph Pérez."
+    "Andrés Bernáldez, Memorias del reinado de los Reyes Católicos (vers 1500) ; Hasdaï Crescas, lettre aux communautés d’Avignon (1391) ; Isaac Abravanel, introduction au commentaire des livres des Rois (1493). Le texte du décret du 31 mars 1492 est traduit dans le livre de Joseph Pérez."
   ]
 }

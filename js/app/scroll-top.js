@@ -28,7 +28,7 @@ function scrollTopRefresh() {
 function scrollTopGo() {
     const screen = scrollTopScreen();
     if (!screen) return;
-    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion : reduce)').matches;
     screen.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
 }
 

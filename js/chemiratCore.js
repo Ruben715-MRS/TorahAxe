@@ -79,7 +79,7 @@
         else {
             var ids = {};
             plan.cycles.forEach(function (c) {
-                if (!c || !Number.isInteger(c.id) || ids[c.id]) out.push('cycle : id invalide ou en double');
+                if (!c || !Number.isInteger(c.id) || ids[c.id]) out.push('cycle : id invalide ou en double');
                 else ids[c.id] = true;
                 if (!c || !c.depart || typeof c.depart.mois !== 'string' || !Number.isInteger(c.depart.jour)) out.push('cycle ' + (c && c.id) + ' : départ invalide');
             });

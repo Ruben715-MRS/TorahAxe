@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Que donne chaque homme de vingt ans et plus lors du dénombrement, pour racheter sa personne ?",
+    "q": "Que donne chaque homme de vingt ans et plus lors du dénombrement, pour racheter sa personne ?",
     "a": "Un demi-sicle",
     "w": [
      "Un sicle entier",
@@ -15,10 +15,10 @@
     "proof": [
      "demi-sicle"
     ],
-    "x": "Le riche ne donne pas plus, le pauvre pas moins : afin qu'il n'y ait point de mortalité lors du dénombrement."
+    "x": "Le riche ne donne pas plus, le pauvre pas moins : afin qu'il n'y ait point de mortalité lors du dénombrement."
    },
    {
-    "q": "Qui est « désigné expressément », de la tribu de Juda, pour diriger les travaux du Tabernacle ?",
+    "q": "Qui est « désigné expressément », de la tribu de Juda, pour diriger les travaux du Tabernacle ?",
     "a": {
      "t": "Beçalêl",
      "he": "בְּצַלְאֵל"
@@ -44,7 +44,7 @@
     "x": "Beçalêl, fils d'Ouri, fils de Hour, est rempli d'une inspiration divine, d'habileté et de science."
    },
    {
-    "q": "Avec quoi Aaron fabrique-t-il le veau de métal ?",
+    "q": "Avec quoi Aaron fabrique-t-il le veau de métal ?",
     "a": "Avec les pendants d'or que le peuple détache de ses oreilles",
     "w": [
      "Avec les ornements d'argent pris aux Égyptiens",
@@ -56,10 +56,10 @@
      "pendants d'or",
      "veau de métal"
     ],
-    "x": "Aaron jette l'or en moule, et le peuple dit : « Voilà tes dieux, ô Israël ! »"
+    "x": "Aaron jette l'or en moule, et le peuple dit : « Voilà tes dieux, ô Israël ! »"
    },
    {
-    "q": "Que fait Moïse des tables de la Loi en voyant le veau et les danses ?",
+    "q": "Que fait Moïse des tables de la Loi en voyant le veau et les danses ?",
     "a": "Il les jette de ses mains et les brise au pied de la montagne",
     "w": [
      "Il les cache dans la cavité du roc",
@@ -73,7 +73,7 @@
     "x": "Le courroux de Moïse s'alluma à l'approche du camp."
    },
    {
-    "q": "Que fait Moïse lorsqu'il a achevé de parler au peuple, après sa descente du Sinaï ?",
+    "q": "Que fait Moïse lorsqu'il a achevé de parler au peuple, après sa descente du Sinaï ?",
     "a": "Il couvre son visage d'un voile",
     "w": [
      "Il s'enferme dans sa tente trois jours",
@@ -87,7 +87,7 @@
     "x": "Sa peau était devenue rayonnante lorsque Dieu lui avait parlé."
    },
    {
-    "q": "Que dit l'Éternel que le Sabbat est entre lui et les enfants d'Israël ?",
+    "q": "Que dit l'Éternel que le Sabbat est entre lui et les enfants d'Israël ?",
     "a": "Un symbole pour toutes leurs générations",
     "w": [
      "Un devoir pour toutes leurs tribus",
@@ -101,7 +101,7 @@
     "x": "Il leur dit de garder ses sabbats."
    },
    {
-    "q": "Que font les Israélites dès le lendemain, après avoir fait le veau ?",
+    "q": "Que font les Israélites dès le lendemain, après avoir fait le veau ?",
     "a": "Ils offrent des holocaustes, mangent, boivent et se réjouissent",
     "w": [
      "Ils offrent des encens, jeûnent, prient et pleurent",
@@ -115,12 +115,12 @@
     "x": "Ils amènent aussi des victimes rémunératoires."
    },
    {
-    "q": "Que dit Moïse à la porte du camp, pour rallier ceux qui sont fidèles ?",
-    "a": "« Qui aime l'Éternel me suive ! »",
+    "q": "Que dit Moïse à la porte du camp, pour rallier ceux qui sont fidèles ?",
+    "a": "« Qui aime l'Éternel me suive ! »",
     "w": [
-     "« Qui craint l'Éternel me suive ! »",
-     "« Qui sert l'Éternel me suive ! »",
-     "« Qui loue l'Éternel me suive ! »"
+     "« Qui craint l'Éternel me suive ! »",
+     "« Qui sert l'Éternel me suive ! »",
+     "« Qui loue l'Éternel me suive ! »"
     ],
     "ref": "32:26",
     "proof": [
@@ -129,7 +129,7 @@
     "x": "Tous les Lévites se groupent autour de lui."
    },
    {
-    "q": "Comment l'Éternel s'entretenait-il avec Moïse dans la Tente d'assignation ?",
+    "q": "Comment l'Éternel s'entretenait-il avec Moïse dans la Tente d'assignation ?",
     "a": "Face à face, comme un homme avec un autre",
     "w": [
      "De loin, comme un roi avec un serviteur",
@@ -143,7 +143,7 @@
     "x": "Josué, fils de Noun, son serviteur, ne quittait pas la tente."
    },
    {
-    "q": "Que Dieu demande-t-il à Moïse de tailler pour renouveler les tables ?",
+    "q": "Que Dieu demande-t-il à Moïse de tailler pour renouveler les tables ?",
     "a": "Deux tables de pierre semblables aux précédentes",
     "w": [
      "Deux tables de bois semblables aux précédentes",
@@ -159,7 +159,7 @@
   ],
   "2": [
    {
-    "q": "Combien de ghéra comprend le sicle du sanctuaire ?",
+    "q": "Combien de ghéra comprend le sicle du sanctuaire ?",
     "a": "Vingt ghéra",
     "w": [
      "Dix ghéra",
@@ -173,7 +173,7 @@
     "x": "La moitié du sicle, soit dix ghéra, est l'offrande réservée à l'Éternel."
    },
    {
-    "q": "Quelle quantité de myrrhe franche entre dans l'huile de l'onction sainte ?",
+    "q": "Quelle quantité de myrrhe franche entre dans l'huile de l'onction sainte ?",
     "a": "Cinq cents sicles",
     "w": [
      "Deux cent cinquante sicles",
@@ -187,7 +187,7 @@
     "x": "On y ajoute du cinnamone, du jonc aromatique, de la casse et un hîn d'huile d'olive."
    },
    {
-    "q": "Où place-t-on la cuve de cuivre destinée aux ablutions ?",
+    "q": "Où place-t-on la cuve de cuivre destinée aux ablutions ?",
     "a": "Entre la Tente d'assignation et l'autel",
     "w": [
      "Devant l'entrée du camp",
@@ -201,7 +201,7 @@
     "x": "Aaron et ses fils s'y lavent les mains et les pieds pour ne pas mourir."
    },
    {
-    "q": "Combien d'hommes périssent dans le peuple, le jour où les Lévites se groupent autour de Moïse ?",
+    "q": "Combien d'hommes périssent dans le peuple, le jour où les Lévites se groupent autour de Moïse ?",
     "a": "Environ trois mille hommes",
     "w": [
      "Environ trois cents hommes",
@@ -215,7 +215,7 @@
     "x": "Les enfants de Lévi se conforment à l'ordre de Moïse."
    },
    {
-    "q": "Où Dieu cache-t-il Moïse, lorsque passe sa gloire ?",
+    "q": "Où Dieu cache-t-il Moïse, lorsque passe sa gloire ?",
     "a": "Dans la cavité du roc, abrité de sa main",
     "w": [
      "Dans la Tente d'assignation, sous la nuée",
@@ -226,10 +226,10 @@
     "proof": [
      "cavité du roc"
     ],
-    "x": "Dieu retire ensuite sa main : Moïse le voit par derrière, mais sa face ne peut être vue."
+    "x": "Dieu retire ensuite sa main : Moïse le voit par derrière, mais sa face ne peut être vue."
    },
    {
-    "q": "Que peut-on mettre dans l'huile d'onction sainte, selon la recette de l'Éternel ?",
+    "q": "Que peut-on mettre dans l'huile d'onction sainte, selon la recette de l'Éternel ?",
     "a": "Du cinnamone, du jonc aromatique et de la casse",
     "w": [
      "Du safran, du cèdre et du laurier",
@@ -244,7 +244,7 @@
     "x": "On y joint de la myrrhe franche et un hîn d'huile d'olive."
    },
    {
-    "q": "Que dit Dieu de la nature des tables, et de leur écriture ?",
+    "q": "Que dit Dieu de la nature des tables, et de leur écriture ?",
     "a": "Elles étaient l'ouvrage de Dieu, et l'écriture, divine",
     "w": [
      "Elles étaient l'ouvrage de Moïse, et l'écriture, humaine",
@@ -258,7 +258,7 @@
     "x": "Les caractères sont des caractères divins."
    },
    {
-    "q": "Que Moïse dresse-t-il hors du camp, loin de son enceinte, en l'appelant Tente d'assignation ?",
+    "q": "Que Moïse dresse-t-il hors du camp, loin de son enceinte, en l'appelant Tente d'assignation ?",
     "a": "Sa tente",
     "w": [
      "Un autel",
@@ -272,7 +272,7 @@
     "x": "Tout homme ayant à consulter le Seigneur s'y rend."
    },
    {
-    "q": "Que dit l'Éternel des prodiges qu'il fera, en renouvelant le pacte ?",
+    "q": "Que dit l'Éternel des prodiges qu'il fera, en renouvelant le pacte ?",
     "a": "Qu'aucun pays ni nation n'en a connu de tels",
     "w": [
      "Que tous les pays et nations en ont connu de tels",
@@ -286,7 +286,7 @@
     "x": "Il renouvelle le pacte à la face de tout le peuple."
    },
    {
-    "q": "Qu'apporte-t-on à la maison de l'Éternel, parmi les produits de la terre ?",
+    "q": "Qu'apporte-t-on à la maison de l'Éternel, parmi les produits de la terre ?",
     "a": "Les prémices nouvelles de la terre",
     "w": [
      "Les premiers-nés du bétail",
@@ -302,7 +302,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, que montre Dieu à Moïse pour illustrer le demi-sicle ?",
+    "q": "Selon Rachi, que montre Dieu à Moïse pour illustrer le demi-sicle ?",
     "a": "Une pièce de feu pesant un demi-sicle",
     "w": [
      "Une balance d'or tenue par un ange",
@@ -313,10 +313,10 @@
     "proof": [
      "מטבע של אש"
     ],
-    "x": "Rachi sur Exode 30:13 : Dieu lui montra une sorte de monnaie de feu, pesant un demi-sicle, en disant : « comme celle-ci ils donneront »."
+    "x": "Rachi sur Exode 30:13 : Dieu lui montra une sorte de monnaie de feu, pesant un demi-sicle, en disant : « comme celle-ci ils donneront »."
    },
    {
-    "q": "Selon Rachi, que signifie « Moïse tardait » (boshesh) à descendre de la montagne ?",
+    "q": "Selon Rachi, que signifie « Moïse tardait » (boshesh) à descendre de la montagne ?",
     "a": "Que les Israélites avaient compté les six heures du jour de la montée, et s'étaient trompés dans le calcul",
     "w": [
      "Que Moïse avait promis de revenir au bout de sept jours",
@@ -327,10 +327,10 @@
     "proof": [
      "שש שעות"
     ],
-    "x": "Rachi sur Exode 32:1 : Moïse avait dit : « au bout de quarante jours, je viendrai dans les six heures »."
+    "x": "Rachi sur Exode 32:1 : Moïse avait dit : « au bout de quarante jours, je viendrai dans les six heures »."
    },
    {
-    "q": "Selon Rachi, qui a fabriqué le veau de métal à partir de l'or jeté au feu ?",
+    "q": "Selon Rachi, qui a fabriqué le veau de métal à partir de l'or jeté au feu ?",
     "a": "Les sorciers de la multitude hétéroclite sortie d'Égypte avec Israël",
     "w": [
      "Les Lévites, sur ordre des chefs de tribus",
@@ -342,10 +342,10 @@
      "ערב רב",
      "מכשפי"
     ],
-    "x": "Rachi sur Exode 32:4 : quand l'or fut jeté dans le feu, les sorciers de la multitude mêlée l'ont façonné par la magie."
+    "x": "Rachi sur Exode 32:4 : quand l'or fut jeté dans le feu, les sorciers de la multitude mêlée l'ont façonné par la magie."
    },
    {
-    "q": "Selon Rachi, pourquoi Aaron proclame-t-il « à demain une solennité pour l'Éternel » ?",
+    "q": "Selon Rachi, pourquoi Aaron proclame-t-il « à demain une solennité pour l'Éternel » ?",
     "a": "Dans l'espoir que Moïse arrive avant que le peuple n'adore le veau",
     "w": [
      "Pour laisser au peuple le temps de rassembler plus d'or",
@@ -356,10 +356,10 @@
     "proof": [
      "שמא יבא משה"
     ],
-    "x": "Rachi sur Exode 32:5 : « demain » et non aujourd'hui, de peur que Moïse ne vienne avant qu'ils ne l'aient adoré."
+    "x": "Rachi sur Exode 32:5 : « demain » et non aujourd'hui, de peur que Moïse ne vienne avant qu'ils ne l'aient adoré."
    },
    {
-    "q": "Selon Rachi, que montre Dieu à Moïse par derrière quand il lui dit « tu me verras par derrière » ?",
+    "q": "Selon Rachi, que montre Dieu à Moïse par derrière quand il lui dit « tu me verras par derrière » ?",
     "a": "Le nœud des tefillin",
     "w": [
      "La nuée qui précède le peuple",
@@ -370,10 +370,10 @@
     "proof": [
      "קשר של תפלין"
     ],
-    "x": "Rachi sur Exode 33:23 : il lui montra le nœud des tefillin (traité Bérakhot)."
+    "x": "Rachi sur Exode 33:23 : il lui montra le nœud des tefillin (traité Bérakhot)."
    },
    {
-    "q": "Selon Rachi, que signifie « quand tu relèveras la tête » (ki tissa) des enfants d'Israël ?",
+    "q": "Selon Rachi, que signifie « quand tu relèveras la tête » (ki tissa) des enfants d'Israël ?",
     "a": "Quand tu voudras recevoir leur total, ne les compte pas par tête, mais par demi-sicles",
     "w": [
      "Quand tu voudras recevoir leur don, ne les compte pas par famille, mais par tribu",
@@ -384,24 +384,24 @@
     "proof": [
      "אל תמנם לגלגלת"
     ],
-    "x": "Rachi sur Exode 30:12 : quand tu voudras connaître leur nombre, ne les compte pas par tête, mais qu'ils donnent chacun un demi-sicle."
+    "x": "Rachi sur Exode 30:12 : quand tu voudras connaître leur nombre, ne les compte pas par tête, mais qu'ils donnent chacun un demi-sicle."
    },
    {
-    "q": "Selon Rachi, pourquoi le décompte attire-t-il le mauvais œil ?",
-    "a": "Parce que le compte livre à l'œil du malheur : la peste vint du temps de David",
+    "q": "Selon Rachi, pourquoi le décompte attire-t-il le mauvais œil ?",
+    "a": "Parce que le compte livre à l'œil du malheur : la peste vint du temps de David",
     "w": [
-     "Parce que le compte attire la colère des juges : la guerre vint du temps de David",
-     "Parce que le compte attire la jalousie des voisins : la famine vint du temps de David",
-     "Parce que le compte attire la curiosité des rois : la mort vint du temps de David"
+     "Parce que le compte attire la colère des juges : la guerre vint du temps de David",
+     "Parce que le compte attire la jalousie des voisins : la famine vint du temps de David",
+     "Parce que le compte attire la curiosité des rois : la mort vint du temps de David"
     ],
     "ref": "30:12",
     "proof": [
      "המנין שולט בו עין הרע"
     ],
-    "x": "Rachi sur Exode 30:12 : le dénombrement attire le mauvais œil, et la peste vient sur eux, comme au temps de David."
+    "x": "Rachi sur Exode 30:12 : le dénombrement attire le mauvais œil, et la peste vient sur eux, comme au temps de David."
    },
    {
-    "q": "Selon Rachi, que montre « et toi, parle aux enfants d'Israël » à propos du Chabbat ?",
+    "q": "Selon Rachi, que montre « et toi, parle aux enfants d'Israël » à propos du Chabbat ?",
     "a": "Que, même pressé par l'ouvrage du tabernacle, on ne repousse pas le Chabbat",
     "w": [
      "Que, même pressé par l'ouvrage du tabernacle, on repousse le Chabbat",
@@ -412,10 +412,10 @@
     "proof": [
      "שבת אל תדחה מפניה"
     ],
-    "x": "Rachi sur Exode 31:13 : même si vous êtes pressés dans l'ouvrage, le Chabbat ne doit pas être repoussé."
+    "x": "Rachi sur Exode 31:13 : même si vous êtes pressés dans l'ouvrage, le Chabbat ne doit pas être repoussé."
    },
    {
-    "q": "Selon Rachi, que veut dire « va, descends » (lekh red) dit à Moïse ?",
+    "q": "Selon Rachi, que veut dire « va, descends » (lekh red) dit à Moïse ?",
     "a": "Que Dieu ne lui avait donné sa grandeur qu'à cause d'Israël",
     "w": [
      "Que Dieu ne lui avait donné sa tente qu'à cause d'Aaron",
@@ -426,21 +426,21 @@
     "proof": [
      "לא נתתי לך גדלה אלא בשבילם"
     ],
-    "x": "Rachi sur Exode 32:7 : descends de ta grandeur : je ne t'ai donné de grandeur qu'à cause d'eux."
+    "x": "Rachi sur Exode 32:7 : descends de ta grandeur : je ne t'ai donné de grandeur qu'à cause d'eux."
    },
    {
-    "q": "Selon Rachi, que signifie « ADONAÏ, ADONAÏ » dans les treize attributs ?",
-    "a": "Deux attributs de miséricorde : l'un avant la faute, l'autre après le repentir",
+    "q": "Selon Rachi, que signifie « ADONAÏ, ADONAÏ » dans les treize attributs ?",
+    "a": "Deux attributs de miséricorde : l'un avant la faute, l'autre après le repentir",
     "w": [
-     "Deux attributs de rigueur : l'un avant la faute, l'autre après le jugement",
-     "Deux attributs de justice : l'un avant le procès, l'autre après le verdict",
-     "Deux attributs de grandeur : l'un avant la création, l'autre après le déluge"
+     "Deux attributs de rigueur : l'un avant la faute, l'autre après le jugement",
+     "Deux attributs de justice : l'un avant le procès, l'autre après le verdict",
+     "Deux attributs de grandeur : l'un avant la création, l'autre après le déluge"
     ],
     "ref": "34:6",
     "proof": [
      "מדת רחמים היא"
     ],
-    "x": "Rachi sur Exode 34:6 : c'est l'attribut de miséricorde : une fois avant qu'il ait fauté, et une fois après qu'il a fauté et s'est repenti."
+    "x": "Rachi sur Exode 34:6 : c'est l'attribut de miséricorde : une fois avant qu'il ait fauté, et une fois après qu'il a fauté et s'est repenti."
    }
   ]
  }

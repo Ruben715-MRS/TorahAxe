@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Quel âge Moïse déclare-t-il avoir aujourd'hui ?",
+    "q": "Quel âge Moïse déclare-t-il avoir aujourd'hui ?",
     "a": "Cent vingt ans",
     "w": [
      "Cent dix ans",
@@ -18,7 +18,7 @@
     "x": "Il ne peut plus servir de guide, et l'Éternel lui a dit qu'il ne traversera pas le Jourdain."
    },
    {
-    "q": "Qui Moïse appelle-t-il en présence de tout Israël, pour lui dire « sois fort et vaillant » ?",
+    "q": "Qui Moïse appelle-t-il en présence de tout Israël, pour lui dire « sois fort et vaillant » ?",
     "a": {
      "t": "Josué",
      "he": "יְהוֹשֻׁעַ"
@@ -44,7 +44,7 @@
     "x": "C'est lui qui entrera avec le peuple dans le pays promis à leurs pères."
    },
    {
-    "q": "À quelle fête lit-on la Loi devant tout le peuple, à la fin de chaque septième année ?",
+    "q": "À quelle fête lit-on la Loi devant tout le peuple, à la fin de chaque septième année ?",
     "a": "À la fête des tentes",
     "w": [
      "À la fête des azymes",
@@ -58,7 +58,7 @@
     "x": "C'est à l'époque de l'année de relâche."
    },
    {
-    "q": "Que doit-on écrire et enseigner aux enfants d'Israël, afin qu'il serve de témoignage contre eux ?",
+    "q": "Que doit-on écrire et enseigner aux enfants d'Israël, afin qu'il serve de témoignage contre eux ?",
     "a": "Un cantique",
     "w": [
      "Une prière",
@@ -72,7 +72,7 @@
     "x": "On le met dans leur bouche."
    },
    {
-    "q": "Où dépose-t-on le livre de la Loi, qui restera comme témoin contre Israël ?",
+    "q": "Où dépose-t-on le livre de la Loi, qui restera comme témoin contre Israël ?",
     "a": "À côté de l'arche d'alliance",
     "w": [
      "Dans l'arche d'alliance, sous le propitiatoire",
@@ -86,7 +86,7 @@
     "x": "Moïse ordonne cela aux Lévites, porteurs de l'arche."
    },
    {
-    "q": "Qui marche lui-même devant Israël, pour anéantir les peuples ?",
+    "q": "Qui marche lui-même devant Israël, pour anéantir les peuples ?",
     "a": "L'Éternel, ton Dieu",
     "w": [
      "Josué, le chef",
@@ -100,7 +100,7 @@
     "x": "Josué sera son guide."
    },
    {
-    "q": "Que promet Moïse à Israël, en lui disant d'être fort et vaillant ?",
+    "q": "Que promet Moïse à Israël, en lui disant d'être fort et vaillant ?",
     "a": "Que l'Éternel marche lui-même avec lui et ne l'abandonnera point",
     "w": [
      "Que l'ange marche à ses côtés et ne l'abandonnera point",
@@ -114,7 +114,7 @@
     "x": "Il ne laissera pas succomber."
    },
    {
-    "q": "Où le Seigneur demande-t-il à Moïse et Josué de se présenter ?",
+    "q": "Où le Seigneur demande-t-il à Moïse et Josué de se présenter ?",
     "a": "Dans la tente d'assignation",
     "w": [
      "Au pied du mont Nébo",
@@ -128,7 +128,7 @@
     "x": "Pour qu'il donne ses ordres à Josué."
    },
    {
-    "q": "Que dit le Seigneur que fera le peuple, après la mort de Moïse ?",
+    "q": "Que dit le Seigneur que fera le peuple, après la mort de Moïse ?",
     "a": "Il se laissera débaucher par les divinités du pays, et abandonnera l'alliance",
     "w": [
      "Il retournera vers l'Égypte, et oubliera l'alliance",
@@ -142,7 +142,7 @@
     "x": "Il brisera l'alliance de l'Éternel."
    },
    {
-    "q": "Que dit Moïse de la docilité du peuple, de son vivant ?",
+    "q": "Que dit Moïse de la docilité du peuple, de son vivant ?",
     "a": "Qu'il s'est déjà insurgé contre l'Éternel, alors que Moïse était avec lui",
     "w": [
      "Qu'il s'est toujours soumis à l'Éternel, tant que Moïse était avec lui",
@@ -153,12 +153,12 @@
     "proof": [
      "vous vous êtes insurgés contre l'Éternel"
     ],
-    "x": "Que sera-ce après sa mort ?"
+    "x": "Que sera-ce après sa mort ?"
    }
   ],
   "2": [
    {
-    "q": "Qui doit-on convoquer pour entendre la lecture de la Loi, à la fête des tentes ?",
+    "q": "Qui doit-on convoquer pour entendre la lecture de la Loi, à la fête des tentes ?",
     "a": "Le peuple entier, hommes, femmes, enfants et l'étranger",
     "w": [
      "Les anciens et les prêtres seulement, dans le parvis",
@@ -172,7 +172,7 @@
     "x": "Afin qu'ils entendent, s'instruisent et révèrent l'Éternel."
    },
    {
-    "q": "À quelle époque la Loi est-elle lue devant tout Israël ?",
+    "q": "À quelle époque la Loi est-elle lue devant tout Israël ?",
     "a": "À la fin de chaque septième année, lors de l'année de relâche",
     "w": [
      "À la fin de chaque année, avant la fête de la Pâque",
@@ -186,7 +186,7 @@
     "x": "C'est lors de la fête des tentes."
    },
    {
-    "q": "À qui Moïse confie-t-il la Loi qu'il a mise par écrit ?",
+    "q": "À qui Moïse confie-t-il la Loi qu'il a mise par écrit ?",
     "a": "Aux pontifes, descendants de Lévi, et à tous les anciens d'Israël",
     "w": [
      "À Josué et à Caleb seulement",
@@ -201,7 +201,7 @@
     "x": "Ils portent l'arche d'alliance du Seigneur."
    },
    {
-    "q": "Que dit l'Éternel à Moïse, au sujet du Jourdain ?",
+    "q": "Que dit l'Éternel à Moïse, au sujet du Jourdain ?",
     "a": "« Tu ne traverseras pas ce Jourdain »",
     "w": [
      "« Tu traverseras le Jourdain en dernier »",
@@ -215,7 +215,7 @@
     "x": "Moïse dit qu'il ne peut plus servir de guide."
    },
    {
-    "q": "Que dit Moïse à Josué à propos de qui entrera avec le peuple dans le pays ?",
+    "q": "Que dit Moïse à Josué à propos de qui entrera avec le peuple dans le pays ?",
     "a": "C'est lui qui entrera avec ce peuple dans le pays juré à leurs pères",
     "w": [
      "C'est Caleb qui entrera avec les anciens dans le pays",
@@ -229,7 +229,7 @@
     "x": "Il doit être fort et vaillant."
    },
    {
-    "q": "Quel est le dernier conseil de l'Éternel à Josué, en lui parlant de marche et de présence ?",
+    "q": "Quel est le dernier conseil de l'Éternel à Josué, en lui parlant de marche et de présence ?",
     "a": "« Sois sans peur et sans faiblesse »",
     "w": [
      "« Sois sans honte et sans orgueil »",
@@ -243,7 +243,7 @@
     "x": "L'Éternel marchera devant lui et sera à ses côtés."
    },
    {
-    "q": "Que fait-on dans l'endroit que l'Éternel aura élu, quand tout Israël y comparaît ?",
+    "q": "Que fait-on dans l'endroit que l'Éternel aura élu, quand tout Israël y comparaît ?",
     "a": "On y lit la doctrine en présence de tout Israël",
     "w": [
      "On y offre les prémices en présence de tout Israël",
@@ -257,7 +257,7 @@
     "x": "Israël écoutera attentivement."
    },
    {
-    "q": "Que dit le Seigneur à Moïse de ses jours ?",
+    "q": "Que dit le Seigneur à Moïse de ses jours ?",
     "a": "Qu'ils approchent de leur terme",
     "w": [
      "Qu'ils sont prolongés de sept ans",
@@ -271,7 +271,7 @@
     "x": "Il lui demande d'appeler Josué."
    },
    {
-    "q": "Que portera témoignage face au peuple, quand viendra la multitude de maux ?",
+    "q": "Que portera témoignage face au peuple, quand viendra la multitude de maux ?",
     "a": "Le cantique, que sa postérité n'oubliera point",
     "w": [
      "La loi, que sa postérité ne comprendra point",
@@ -285,7 +285,7 @@
     "x": "La bouche de sa postérité ne l'oubliera point."
    },
    {
-    "q": "Que dit Moïse du comportement du peuple après sa mort ?",
+    "q": "Que dit Moïse du comportement du peuple après sa mort ?",
     "a": "Qu'il ira dégénérant et déviera du chemin prescrit",
     "w": [
      "Qu'il ira prospérant et gardera le chemin prescrit",
@@ -301,8 +301,8 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, que signifie « j'ai cent vingt ans aujourd'hui » ?",
-    "a": "Que ses jours sont accomplis : il est né et mourra le même jour",
+    "q": "Selon Rachi, que signifie « j'ai cent vingt ans aujourd'hui » ?",
+    "a": "Que ses jours sont accomplis : il est né et mourra le même jour",
     "w": [
      "Que ses jours sont comptés depuis la sortie d'Égypte",
      "Que ses années sont comptées depuis le Sinaï",
@@ -312,10 +312,10 @@
     "proof": [
      "היום מלאו ימי"
     ],
-    "x": "Rachi sur Deutéronome 31:2 : aujourd'hui mes jours et mes années sont accomplis : en ce jour je suis né et en ce jour je mourrai."
+    "x": "Rachi sur Deutéronome 31:2 : aujourd'hui mes jours et mes années sont accomplis : en ce jour je suis né et en ce jour je mourrai."
    },
    {
-    "q": "Selon Rachi, que signifie « je ne peux plus aller et venir » ?",
+    "q": "Selon Rachi, que signifie « je ne peux plus aller et venir » ?",
     "a": "Que l'autorisation lui a été retirée et donnée à Josué",
     "w": [
      "Que ses forces l'ont abandonné",
@@ -326,10 +326,10 @@
     "proof": [
      "איני רשאי"
     ],
-    "x": "Rachi sur Deutéronome 31:2 : non pas que sa force ait faibli, mais l'autorisation lui a été retirée et donnée à Josué."
+    "x": "Rachi sur Deutéronome 31:2 : non pas que sa force ait faibli, mais l'autorisation lui a été retirée et donnée à Josué."
    },
    {
-    "q": "Selon Rachi, quelle année est « l'année de relâche » ?",
+    "q": "Selon Rachi, quelle année est « l'année de relâche » ?",
     "a": "La huitième année, qui suit la septième",
     "w": [
      "La septième année, en cours",
@@ -340,10 +340,10 @@
     "proof": [
      "בשמינית"
     ],
-    "x": "Rachi sur Deutéronome 31:10 : la première année après la shemita, la huitième ; on l'appelle « année de relâche » car la shemita s'y applique encore pour la moisson."
+    "x": "Rachi sur Deutéronome 31:10 : la première année après la shemita, la huitième ; on l'appelle « année de relâche » car la shemita s'y applique encore pour la moisson."
    },
    {
-    "q": "Selon Rachi, pourquoi amène-t-on aussi les enfants à la lecture ?",
+    "q": "Selon Rachi, pourquoi amène-t-on aussi les enfants à la lecture ?",
     "a": "Pour donner une récompense à ceux qui les amènent",
     "w": [
      "Pour qu'ils apprennent à lire la Torah",
@@ -354,10 +354,10 @@
     "proof": [
      "לתת שכר למביאיהם"
     ],
-    "x": "Rachi sur Deutéronome 31:12 : les enfants viennent pour donner une récompense à ceux qui les amènent."
+    "x": "Rachi sur Deutéronome 31:12 : les enfants viennent pour donner une récompense à ceux qui les amènent."
    },
    {
-    "q": "Selon Rachi, que signifie « je cacherai ma face » ?",
+    "q": "Selon Rachi, que signifie « je cacherai ma face » ?",
     "a": "Que Dieu ne regardera pas leur détresse",
     "w": [
      "Que Dieu se retirera du Tabernacle",
@@ -368,10 +368,10 @@
     "proof": [
      "כמו שאיני רואה בצרתם"
     ],
-    "x": "Rachi sur Deutéronome 31:17 : comme si je ne voyais pas leur détresse."
+    "x": "Rachi sur Deutéronome 31:17 : comme si je ne voyais pas leur détresse."
    },
    {
-    "q": "Selon Rachi, que signifie « il ne te laissera pas succomber » (lo yarpkha) ?",
+    "q": "Selon Rachi, que signifie « il ne te laissera pas succomber » (lo yarpkha) ?",
     "a": "Qu'il ne te laissera pas faiblir, au point d'être abandonné par lui",
     "w": [
      "Qu'il ne te laissera pas parler, au point d'être découvert par lui",
@@ -382,10 +382,10 @@
     "proof": [
      "לא יתן לך רפיון"
     ],
-    "x": "Rachi sur Deutéronome 31:6 : il ne te donnera pas de faiblesse qui te ferait délaisser par lui."
+    "x": "Rachi sur Deutéronome 31:6 : il ne te donnera pas de faiblesse qui te ferait délaisser par lui."
    },
    {
-    "q": "Selon Rachi, par où le roi commence-t-il la lecture de la Torah devant tout Israël ?",
+    "q": "Selon Rachi, par où le roi commence-t-il la lecture de la Torah devant tout Israël ?",
     "a": "Depuis « voici les paroles » (le début du Deutéronome)",
     "w": [
      "Depuis « au commencement » (le début de la Genèse)",
@@ -396,10 +396,10 @@
     "proof": [
      "מתחלת \"אלה הדברים\""
     ],
-    "x": "Rachi sur Deutéronome 31:11 : le roi lisait depuis « elleh haderarim », sur une estrade de bois, dans la cour du Temple."
+    "x": "Rachi sur Deutéronome 31:11 : le roi lisait depuis « elleh haderarim », sur une estrade de bois, dans la cour du Temple."
    },
    {
-    "q": "Selon Rachi, que veut dire « je l'exciterai » (veatsavvennou) ?",
+    "q": "Selon Rachi, que veut dire « je l'exciterai » (veatsavvennou) ?",
     "a": "Je l'encouragerai",
     "w": [
      "Je l'avertirai",
@@ -410,10 +410,10 @@
     "proof": [
      "ואזרזנו"
     ],
-    "x": "Rachi sur Deutéronome 31:14 : « je l'enhardirai »."
+    "x": "Rachi sur Deutéronome 31:14 : « je l'enhardirai »."
    },
    {
-    "q": "Selon Rachi, que signifient « les divinités du pays étranger » ?",
+    "q": "Selon Rachi, que signifient « les divinités du pays étranger » ?",
     "a": "Les nations du pays",
     "w": [
      "Les rois du pays",
@@ -424,10 +424,10 @@
     "proof": [
      "גויי הארץ"
     ],
-    "x": "Rachi sur Deutéronome 31:16 : « nekhar haarets » : les nations de la terre."
+    "x": "Rachi sur Deutéronome 31:16 : « nekhar haarets » : les nations de la terre."
    },
    {
-    "q": "Selon Rachi, que promet « sa postérité n'oubliera pas le cantique » ?",
+    "q": "Selon Rachi, que promet « sa postérité n'oubliera pas le cantique » ?",
     "a": "Que la Torah ne sera jamais oubliée de leur descendance, complètement",
     "w": [
      "Que le Temple ne sera jamais détruit pour leur descendance, entièrement",
@@ -438,7 +438,7 @@
     "proof": [
      "אין תורה משתכחת מזרעם לגמרי"
     ],
-    "x": "Rachi sur Deutéronome 31:21 : c'est une promesse faite à Israël : la Torah ne sera jamais complètement oubliée de leur descendance."
+    "x": "Rachi sur Deutéronome 31:21 : c'est une promesse faite à Israël : la Torah ne sera jamais complètement oubliée de leur descendance."
    }
   ]
  }

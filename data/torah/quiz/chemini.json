@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Quel jour Moïse convoque-t-il Aaron, ses fils et les anciens d'Israël ?",
+    "q": "Quel jour Moïse convoque-t-il Aaron, ses fils et les anciens d'Israël ?",
     "a": "Le huitième jour",
     "w": [
      "Le septième jour",
@@ -18,7 +18,7 @@
     "x": "C'est le jour de l'inauguration du culte au Tabernacle."
    },
    {
-    "q": "Quel fils d'Aaron meurt avec Nadab, après avoir apporté devant le Seigneur un feu profane ?",
+    "q": "Quel fils d'Aaron meurt avec Nadab, après avoir apporté devant le Seigneur un feu profane ?",
     "a": {
      "t": "Abihou",
      "he": "אֲבִיהוּא"
@@ -44,7 +44,7 @@
     "x": "Chacun avait pris son encensoir, y avait mis du feu et de l'encens, sans que Dieu l'eût commandé."
    },
    {
-    "q": "Comment le peuple réagit-il en voyant le feu consumer l'holocauste sur l'autel ?",
+    "q": "Comment le peuple réagit-il en voyant le feu consumer l'holocauste sur l'autel ?",
     "a": "Il jette des cris de joie et tombe sur ses faces",
     "w": [
      "Il s'enfuit hors du camp en silence",
@@ -59,7 +59,7 @@
     "x": "Un feu s'élance de devant le Seigneur et consume l'holocauste et les graisses."
    },
    {
-    "q": "Quel animal a le pied corné et le sabot bifurqué, mais ne rumine point ?",
+    "q": "Quel animal a le pied corné et le sabot bifurqué, mais ne rumine point ?",
     "a": "Le porc",
     "w": [
      "Le chameau",
@@ -73,7 +73,7 @@
     "x": "Il sera immonde pour vous."
    },
    {
-    "q": "Que doit avoir un animal aquatique pour pouvoir être mangé ?",
+    "q": "Que doit avoir un animal aquatique pour pouvoir être mangé ?",
     "a": "Des nageoires et des écailles",
     "w": [
      "Des nageoires seulement",
@@ -87,7 +87,7 @@
     "x": "Tout ce qui, dans les eaux, en est privé est une abomination."
    },
    {
-    "q": "Que fait Moïse avec Aaron, en entrant dans la Tente d'assignation puis en ressortant ?",
+    "q": "Que fait Moïse avec Aaron, en entrant dans la Tente d'assignation puis en ressortant ?",
     "a": "Ils bénissent le peuple, et la gloire du Seigneur se manifeste",
     "w": [
      "Ils offrent un sacrifice, et le feu du Seigneur se manifeste",
@@ -101,7 +101,7 @@
     "x": "La gloire du Seigneur se manifeste au peuple entier."
    },
    {
-    "q": "Que dit l'Éternel de ceux qui l'approchent, selon Moïse après la mort de Nadab et Abihou ?",
+    "q": "Que dit l'Éternel de ceux qui l'approchent, selon Moïse après la mort de Nadab et Abihou ?",
     "a": "Qu'il veut être sanctifié par eux, et glorifié à la face de tout le peuple",
     "w": [
      "Qu'il veut être servi par eux, et loué à la face de tout le camp",
@@ -115,7 +115,7 @@
     "x": "Et Aaron garda le silence."
    },
    {
-    "q": "Qu'est-il arrivé au bouc expiatoire, dont Moïse fit des recherches ?",
+    "q": "Qu'est-il arrivé au bouc expiatoire, dont Moïse fit des recherches ?",
     "a": "On l'avait brûlé",
     "w": [
      "On l'avait perdu",
@@ -129,7 +129,7 @@
     "x": "Moïse s'irrita contre Éléazar et Ithamar."
    },
    {
-    "q": "Parmi les oiseaux, lequel la Torah range-t-elle parmi ceux qu'on ne mange pas ?",
+    "q": "Parmi les oiseaux, lequel la Torah range-t-elle parmi ceux qu'on ne mange pas ?",
     "a": "L'aigle",
     "w": [
      "La colombe",
@@ -143,7 +143,7 @@
     "x": "Ils sont abominables."
    },
    {
-    "q": "Que dit la Torah de l'insecte ailé qui marche sur quatre pieds ?",
+    "q": "Que dit la Torah de l'insecte ailé qui marche sur quatre pieds ?",
     "a": "Qu'il est une abomination",
     "w": [
      "Qu'il est permis aux pauvres",
@@ -159,7 +159,7 @@
   ],
   "2": [
    {
-    "q": "Dont Michaël et Elçafan, que Moïse appelle pour emporter Nadab et Abihou hors du camp, sont-ils les fils ?",
+    "q": "Dont Michaël et Elçafan, que Moïse appelle pour emporter Nadab et Abihou hors du camp, sont-ils les fils ?",
     "a": {
      "t": "Ouzziel",
      "he": "עֻזִּיאֵל"
@@ -185,7 +185,7 @@
     "x": "Ouzziel est l'oncle d'Aaron."
    },
    {
-    "q": "Quel animal les enfants d'Israël doivent-ils prendre pour l'expiatoire du peuple ?",
+    "q": "Quel animal les enfants d'Israël doivent-ils prendre pour l'expiatoire du peuple ?",
     "a": "Un bouc",
     "w": [
      "Un veau adulte",
@@ -199,7 +199,7 @@
     "x": "Aaron, lui, prend un veau adulte pour son propre expiatoire."
    },
    {
-    "q": "Que Moïse interdit-il à Aaron et à ses fils après la mort de Nadab et Abihou ?",
+    "q": "Que Moïse interdit-il à Aaron et à ses fils après la mort de Nadab et Abihou ?",
     "a": "De découvrir leurs têtes et de déchirer leurs vêtements",
     "w": [
      "De quitter l'entrée de la Tente pendant sept jours",
@@ -210,10 +210,10 @@
     "proof": [
      "Ne découvrez point vos têtes"
     ],
-    "x": "Il leur dit de ne pas mourir et d'attirer la colère divine sur la communauté ; c'est aux frères et à la maison d'Israël de pleurer."
+    "x": "Il leur dit de ne pas mourir et d'attirer la colère divine sur la communauté ; c'est aux frères et à la maison d'Israël de pleurer."
    },
    {
-    "q": "Que fait Aaron après avoir offert l'expiatoire, l'holocauste et le rémunératoire ?",
+    "q": "Que fait Aaron après avoir offert l'expiatoire, l'holocauste et le rémunératoire ?",
     "a": "Il étend ses mains vers le peuple et le bénit",
     "w": [
      "Il verse l'huile d'onction sur la tête du peuple",
@@ -227,7 +227,7 @@
     "x": "Puis il redescend de l'autel."
    },
    {
-    "q": "Que ne doivent pas boire Aaron et ses fils quand ils entrent dans la Tente d'assignation ?",
+    "q": "Que ne doivent pas boire Aaron et ses fils quand ils entrent dans la Tente d'assignation ?",
     "a": "Ni vin ni liqueur forte",
     "w": [
      "Ni eau ni lait",
@@ -238,10 +238,10 @@
     "proof": [
      "ni vin ni liqueur forte"
     ],
-    "x": "Afin qu'ils ne meurent pas : règle perpétuelle pour toutes les générations."
+    "x": "Afin qu'ils ne meurent pas : règle perpétuelle pour toutes les générations."
    },
    {
-    "q": "Quel animal les enfants d'Israël prennent-ils pour l'holocauste, âgé d'un an, avec l'agneau ?",
+    "q": "Quel animal les enfants d'Israël prennent-ils pour l'holocauste, âgé d'un an, avec l'agneau ?",
     "a": "Un veau",
     "w": [
      "Un taureau",
@@ -255,7 +255,7 @@
     "x": "Ils prennent aussi un bouc pour l'expiatoire."
    },
    {
-    "q": "Que doit-on faire de la part d'oblation qui reste des combustions du Seigneur ?",
+    "q": "Que doit-on faire de la part d'oblation qui reste des combustions du Seigneur ?",
     "a": "La manger en pains azymes à côté de l'autel",
     "w": [
      "La brûler hors du camp, sans la goûter",
@@ -269,7 +269,7 @@
     "x": "Elle est éminemment sainte."
    },
    {
-    "q": "Quels reptiles sont impurs, parmi ceux qui se traînent sur la terre ?",
+    "q": "Quels reptiles sont impurs, parmi ceux qui se traînent sur la terre ?",
     "a": "La taupe, le rat et le lézard",
     "w": [
      "Le lion, le loup et l'ours",
@@ -283,7 +283,7 @@
     "x": "Ils sont impurs selon leurs espèces."
    },
    {
-    "q": "Que devient un objet sur lequel il tombe quelque chose après la mort d'un reptile impur ?",
+    "q": "Que devient un objet sur lequel il tombe quelque chose après la mort d'un reptile impur ?",
     "a": "Il devient impur",
     "w": [
      "Il devient saint",
@@ -294,10 +294,10 @@
     "proof": [
      "deviendrait impur"
     ],
-    "x": "Ustensile de bois, vêtement, peau ou sac : il doit être passé dans l'eau."
+    "x": "Ustensile de bois, vêtement, peau ou sac : il doit être passé dans l'eau."
    },
    {
-    "q": "Pourquoi Dieu rappelle-t-il aux Israélites qu'ils doivent se sanctifier ?",
+    "q": "Pourquoi Dieu rappelle-t-il aux Israélites qu'ils doivent se sanctifier ?",
     "a": "Parce qu'il est saint",
     "w": [
      "Parce qu'il est puissant",
@@ -313,7 +313,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, pourquoi le huitième jour est-il si important ?",
+    "q": "Selon Rachi, pourquoi le huitième jour est-il si important ?",
     "a": "Il est le premier de Nissan, jour où le Tabernacle est dressé, et il reçoit dix couronnes",
     "w": [
      "Il est le jour de Chavouot, quand la Torah est donnée",
@@ -325,10 +325,10 @@
      "עשר עטרות",
      "ראש חדש ניסן"
     ],
-    "x": "Rachi sur Lévitique 9:1 : c'est le premier Nissan, jour où le Tabernacle fut dressé ; il reçut dix couronnes."
+    "x": "Rachi sur Lévitique 9:1 : c'est le premier Nissan, jour où le Tabernacle fut dressé ; il reçut dix couronnes."
    },
    {
-    "q": "Selon Rachi, pourquoi Aaron doit-il prendre un veau pour son expiatoire ?",
+    "q": "Selon Rachi, pourquoi Aaron doit-il prendre un veau pour son expiatoire ?",
     "a": "Pour que Dieu lui pardonne la faute du veau d'or",
     "w": [
      "Parce que le veau est l'animal le plus pur",
@@ -339,10 +339,10 @@
     "proof": [
      "מעשה העגל"
     ],
-    "x": "Rachi sur Lévitique 9:2 : pour annoncer que Dieu lui a pardonné, par ce veau, l'affaire du veau d'or."
+    "x": "Rachi sur Lévitique 9:2 : pour annoncer que Dieu lui a pardonné, par ce veau, l'affaire du veau d'or."
    },
    {
-    "q": "Selon Rachi, pour quelle faute Nadab et Abihou meurent-ils, selon rabbi Ismaël ?",
+    "q": "Selon Rachi, pour quelle faute Nadab et Abihou meurent-ils, selon rabbi Ismaël ?",
     "a": "Ils sont entrés dans le Sanctuaire après avoir bu du vin",
     "w": [
      "Ils ont enseigné la loi en présence de Moïse",
@@ -353,10 +353,10 @@
     "proof": [
      "שתויי יין"
     ],
-    "x": "Rachi sur Lévitique 10:2 : rabbi Éliézer dit qu'ils ont décidé de la loi devant leur maître ; rabbi Ismaël dit qu'ils sont entrés ivres dans le Sanctuaire."
+    "x": "Rachi sur Lévitique 10:2 : rabbi Éliézer dit qu'ils ont décidé de la loi devant leur maître ; rabbi Ismaël dit qu'ils sont entrés ivres dans le Sanctuaire."
    },
    {
-    "q": "Selon Rachi, quelle récompense Aaron reçoit-il pour avoir gardé le silence ?",
+    "q": "Selon Rachi, quelle récompense Aaron reçoit-il pour avoir gardé le silence ?",
     "a": "Que Dieu lui parle à lui seul, pour lui donner l'interdit de l'ivresse",
     "w": [
      "Qu'il devienne le chef du Sanhédrin",
@@ -367,10 +367,10 @@
     "proof": [
      "שנתיחד עמו הדבור"
     ],
-    "x": "Rachi sur Lévitique 10:3 : il reçut un salaire pour son silence : la parole se tourna vers lui seul, pour la section de l'interdit du vin."
+    "x": "Rachi sur Lévitique 10:3 : il reçut un salaire pour son silence : la parole se tourna vers lui seul, pour la section de l'interdit du vin."
    },
    {
-    "q": "Selon Rachi, combien de séries de coups reçoit celui qui mange une fourmi ?",
+    "q": "Selon Rachi, combien de séries de coups reçoit celui qui mange une fourmi ?",
     "a": "Cinq séries de coups, une par interdit transgressé",
     "w": [
      "Quatre séries de coups, comme pour un insecte rampant",
@@ -381,24 +381,24 @@
     "proof": [
      "נמלה לוקה חמש"
     ],
-    "x": "Rachi sur Lévitique 11:44 : celui qui mange un ver reçoit quatre séries, une fourmi cinq, une guêpe six."
+    "x": "Rachi sur Lévitique 11:44 : celui qui mange un ver reçoit quatre séries, une fourmi cinq, une guêpe six."
    },
    {
-    "q": "Selon Rachi, quelle bénédiction Aaron prononce-t-il en bénissant le peuple ?",
-    "a": "La bénédiction des prêtres : « Que l'Éternel te bénisse... »",
+    "q": "Selon Rachi, quelle bénédiction Aaron prononce-t-il en bénissant le peuple ?",
+    "a": "La bénédiction des prêtres : « Que l'Éternel te bénisse... »",
     "w": [
-     "La bénédiction du Chabbat : « Que l'Éternel te sanctifie... »",
-     "La bénédiction des pères : « Que l'Éternel te garde... »",
-     "La bénédiction du jour : « Que l'Éternel te conduise... »"
+     "La bénédiction du Chabbat : « Que l'Éternel te sanctifie... »",
+     "La bénédiction des pères : « Que l'Éternel te garde... »",
+     "La bénédiction du jour : « Que l'Éternel te conduise... »"
     ],
     "ref": "9:22",
     "proof": [
      "ברכת כהנים"
     ],
-    "x": "Rachi sur Lévitique 9:22 : la bénédiction des prêtres : « Que l'Éternel te bénisse », « fasse rayonner », « tourne sa face »."
+    "x": "Rachi sur Lévitique 9:22 : la bénédiction des prêtres : « Que l'Éternel te bénisse », « fasse rayonner », « tourne sa face »."
    },
    {
-    "q": "Selon Rachi, pourquoi Moïse s'irrite-t-il contre Éléazar et Ithamar ?",
+    "q": "Selon Rachi, pourquoi Moïse s'irrite-t-il contre Éléazar et Ithamar ?",
     "a": "Il soupçonne qu'ils ont brûlé le bouc au lieu de le manger, car Aaron et eux étaient en deuil",
     "w": [
      "Il soupçonne qu'ils ont mangé le bouc hors du lieu saint, car Aaron et eux étaient en retard",
@@ -409,24 +409,24 @@
     "proof": [
      "אנינות"
     ],
-    "x": "Rachi sur Lévitique 10:19 : il leur dit : peut-être avez-vous offert le sang étant en deuil, un endeuillé qui sert profane le service."
+    "x": "Rachi sur Lévitique 10:19 : il leur dit : peut-être avez-vous offert le sang étant en deuil, un endeuillé qui sert profane le service."
    },
    {
-    "q": "Selon Rachi, que signifie « voici l'animal » (zot hahaya) à propos des animaux purs ?",
-    "a": "Que Moïse tenait l'animal et le montrait aux Israélites : celui-ci, mangez ; celui-ci, non",
+    "q": "Selon Rachi, que signifie « voici l'animal » (zot hahaya) à propos des animaux purs ?",
+    "a": "Que Moïse tenait l'animal et le montrait aux Israélites : celui-ci, mangez ; celui-ci, non",
     "w": [
-     "Que Moïse écrivait le nom de l'animal et le lisait aux Israélites : celui-ci, offrez ; celui-ci, non",
-     "Que Moïse comptait les animaux et les comparait aux Israélites : ceux-ci, gardez ; ceux-ci, non",
-     "Que Moïse plaçait l'animal et le présentait aux Israélites : celui-ci, vendez ; celui-ci, non"
+     "Que Moïse écrivait le nom de l'animal et le lisait aux Israélites : celui-ci, offrez ; celui-ci, non",
+     "Que Moïse comptait les animaux et les comparait aux Israélites : ceux-ci, gardez ; ceux-ci, non",
+     "Que Moïse plaçait l'animal et le présentait aux Israélites : celui-ci, vendez ; celui-ci, non"
     ],
     "ref": "11:2",
     "proof": [
      "משה אוחז בחיה"
     ],
-    "x": "Rachi sur Lévitique 11:2 : Moïse tenait l'animal et le montrait aux Israélites : celui-ci, vous le mangerez ; celui-ci, non."
+    "x": "Rachi sur Lévitique 11:2 : Moïse tenait l'animal et le montrait aux Israélites : celui-ci, vous le mangerez ; celui-ci, non."
    },
    {
-    "q": "Selon Rachi, que sont les « nageoires » (snapir) d'un poisson ?",
+    "q": "Selon Rachi, que sont les « nageoires » (snapir) d'un poisson ?",
     "a": "Ce avec quoi il nage",
     "w": [
      "Ce avec quoi il respire",
@@ -437,10 +437,10 @@
     "proof": [
      "ששט בהם"
     ],
-    "x": "Rachi sur Lévitique 11:9 : ses nageoires sont ce avec quoi il nage ; les écailles sont les plaques fixées sur lui."
+    "x": "Rachi sur Lévitique 11:9 : ses nageoires sont ce avec quoi il nage ; les écailles sont les plaques fixées sur lui."
    },
    {
-    "q": "Selon Rachi, pourquoi Dieu dit-il « celui qui vous fait monter » (hamaaleh) d'Égypte ?",
+    "q": "Selon Rachi, pourquoi Dieu dit-il « celui qui vous fait monter » (hamaaleh) d'Égypte ?",
     "a": "Pour que vous acceptiez mes commandements, je vous ai fait monter",
     "w": [
      "Pour que vous soyez nombreux, je vous ai fait monter",
@@ -451,7 +451,7 @@
     "proof": [
      "על מנת שתקבלו מצותי"
     ],
-    "x": "Rachi sur Lévitique 11:45 : à la condition que vous acceptiez mes commandements, je vous ai fait monter."
+    "x": "Rachi sur Lévitique 11:45 : à la condition que vous acceptiez mes commandements, je vous ai fait monter."
    }
   ]
  }

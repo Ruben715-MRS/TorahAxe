@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Qui vient retrouver Moïse au désert avec ses fils et sa femme ?",
+    "q": "Qui vient retrouver Moïse au désert avec ses fils et sa femme ?",
     "a": {
      "t": "Jéthro",
      "he": "יִתְרוֹ"
@@ -30,7 +30,7 @@
     "x": "Jéthro, beau-père de Moïse, vint le trouver au désert, où il campait près de la montagne de Dieu."
    },
    {
-    "q": "Comment s'appelle le second fils de Moïse ?",
+    "q": "Comment s'appelle le second fils de Moïse ?",
     "a": {
      "t": "Éliézer",
      "he": "אֱלִיעֶזֶר"
@@ -56,7 +56,7 @@
     "x": "« Le Dieu de mon père est venu à mon aide et m'a sauvé du glaive de Pharaon. »"
    },
    {
-    "q": "Quel conseil de Jéthro Moïse applique-t-il pour juger le peuple ?",
+    "q": "Quel conseil de Jéthro Moïse applique-t-il pour juger le peuple ?",
     "a": "Choisir des hommes de mérite et les créer magistrats du peuple",
     "w": [
      "Juger seulement le septième jour, après la prière de l'aube",
@@ -70,7 +70,7 @@
     "x": "Il choisit des hommes de mérite entre tout Israël et les créa magistrats du peuple."
    },
    {
-    "q": "Dans quel désert Israël arrive-t-il et campe-t-il en face de la montagne ?",
+    "q": "Dans quel désert Israël arrive-t-il et campe-t-il en face de la montagne ?",
     "a": {
      "t": "Sinaï",
      "he": "סִינָי"
@@ -96,7 +96,7 @@
     "x": "Partis de Refidim, ils entrèrent dans le désert de Sinaï et y campèrent, Israël en face de la montagne."
    },
    {
-    "q": "Que se passe-t-il le troisième jour au matin sur la montagne ?",
+    "q": "Que se passe-t-il le troisième jour au matin sur la montagne ?",
     "a": "Des tonnerres, des éclairs, une nuée épaisse et un son de cor très intense",
     "w": [
      "Un tremblement de terre et un vent d'est qui renverse les tentes",
@@ -111,7 +111,7 @@
     "x": "Tout le peuple, dans le camp, trembla."
    },
    {
-    "q": "Comment Dieu dit-il avoir porté les Israélites, depuis l'Égypte jusqu'à lui ?",
+    "q": "Comment Dieu dit-il avoir porté les Israélites, depuis l'Égypte jusqu'à lui ?",
     "a": "Sur l'aile des aigles",
     "w": [
      "Sur les ailes du vent",
@@ -125,7 +125,7 @@
     "x": "Il les a rapprochés de lui."
    },
    {
-    "q": "Que dit la première des dix paroles prononcées à propos des autres dieux ?",
+    "q": "Que dit la première des dix paroles prononcées à propos des autres dieux ?",
     "a": "« Tu n'auras point d'autre dieu que moi »",
     "w": [
      "« Tu ne feras point d'autre dieu que moi »",
@@ -136,10 +136,10 @@
     "proof": [
      "Tu n'auras point d'autre dieu que moi"
     ],
-    "x": "Elle suit la déclaration : « Je suis l'Éternel, ton Dieu. »"
+    "x": "Elle suit la déclaration : « Je suis l'Éternel, ton Dieu. »"
    },
    {
-    "q": "Que promet la Torah à celui qui honore son père et sa mère ?",
+    "q": "Que promet la Torah à celui qui honore son père et sa mère ?",
     "a": "Que ses jours se prolongent sur la terre",
     "w": [
      "Que ses biens se multiplient dans sa maison",
@@ -153,7 +153,7 @@
     "x": "C'est sur la terre que l'Éternel lui accordera."
    },
    {
-    "q": "De quoi doit être fait l'autel que Dieu demande de lui construire ?",
+    "q": "De quoi doit être fait l'autel que Dieu demande de lui construire ?",
     "a": "De terre",
     "w": [
      "De pierre taillée",
@@ -167,7 +167,7 @@
     "x": "On y sacrifie holocaustes et victimes rémunératoires."
    },
    {
-    "q": "Combien de temps Moïse siège-t-il pour juger, le peuple se tenant debout autour de lui ?",
+    "q": "Combien de temps Moïse siège-t-il pour juger, le peuple se tenant debout autour de lui ?",
     "a": "Du matin jusqu'au soir",
     "w": [
      "Du matin jusqu'à midi",
@@ -183,7 +183,7 @@
   ],
   "2": [
    {
-    "q": "À quelle date arrivent-ils au désert de Sinaï ?",
+    "q": "À quelle date arrivent-ils au désert de Sinaï ?",
     "a": "À la troisième néoménie depuis leur départ d'Égypte, le jour même",
     "w": [
      "À la première néoménie, au moment où l'on célèbre le début du printemps",
@@ -197,7 +197,7 @@
     "x": "Le jour même, ils arrivèrent au désert de Sinaï."
    },
    {
-    "q": "Quelles qualités Jéthro demande-t-il aux hommes que Moïse placera à la tête du peuple ?",
+    "q": "Quelles qualités Jéthro demande-t-il aux hommes que Moïse placera à la tête du peuple ?",
     "a": "Éminents, craignant Dieu, amis de la vérité et ennemis du lucre",
     "w": [
      "Riches, âgés, savants et patients",
@@ -212,7 +212,7 @@
     "x": "« Choisis entre tout le peuple des hommes éminents, craignant Dieu, amis de la vérité, ennemis du lucre. »"
    },
    {
-    "q": "Quels magistrats Moïse établit-il à la tête du peuple ?",
+    "q": "Quels magistrats Moïse établit-il à la tête du peuple ?",
     "a": "Des chiliarques, centurions, cinquanteniers et décurions",
     "w": [
      "Des juges d'Israël, des scribes et des chefs de maison",
@@ -224,10 +224,10 @@
      "chiliarques",
      "décurions"
     ],
-    "x": "Ils jugeaient le peuple en tout temps ; les affaires difficiles allaient à Moïse."
+    "x": "Ils jugeaient le peuple en tout temps ; les affaires difficiles allaient à Moïse."
    },
    {
-    "q": "Que doivent faire les Israélites pour être prêts au troisième jour ?",
+    "q": "Que doivent faire les Israélites pour être prêts au troisième jour ?",
     "a": "Se sanctifier et laver leurs vêtements",
     "w": [
      "Jeûner trois jours",
@@ -242,7 +242,7 @@
     "x": "« Va vers le peuple, sanctifie-les aujourd'hui et demain, et qu'ils lavent leurs vêtements. »"
    },
    {
-    "q": "En combien de jours l'Éternel a-t-il fait le ciel, la terre et la mer, d'après le motif du Chabbat ?",
+    "q": "En combien de jours l'Éternel a-t-il fait le ciel, la terre et la mer, d'après le motif du Chabbat ?",
     "a": "En six jours",
     "w": [
      "En sept jours",
@@ -253,10 +253,10 @@
     "proof": [
      "six jours"
     ],
-    "x": "Il s'est reposé le septième jour ; c'est pourquoi l'Éternel a béni le jour du sabbat et l'a sanctifié."
+    "x": "Il s'est reposé le septième jour ; c'est pourquoi l'Éternel a béni le jour du sabbat et l'a sanctifié."
    },
    {
-    "q": "Comment Moïse accueille-t-il son beau-père Jéthro ?",
+    "q": "Comment Moïse accueille-t-il son beau-père Jéthro ?",
     "a": "Il va au-devant de lui, se prosterne et l'embrasse",
     "w": [
      "Il l'attend à la tente, le salue et l'invite",
@@ -271,7 +271,7 @@
     "x": "Ils s'informent mutuellement de leur bien-être, puis entrent dans la tente."
    },
    {
-    "q": "Jusqu'à quelle génération l'Éternel étend-il sa bienveillance, pour ceux qui l'aiment ?",
+    "q": "Jusqu'à quelle génération l'Éternel étend-il sa bienveillance, pour ceux qui l'aiment ?",
     "a": "Jusqu'à la millième",
     "w": [
      "Jusqu'à la septième",
@@ -285,7 +285,7 @@
     "x": "Ceux qui l'aiment gardent ses commandements."
    },
    {
-    "q": "Que fait le son du cor, au pied de la montagne ?",
+    "q": "Que fait le son du cor, au pied de la montagne ?",
     "a": "Il va redoublant d'intensité",
     "w": [
      "Il s'éteint peu à peu",
@@ -299,7 +299,7 @@
     "x": "Moïse parlait et la voix divine lui répondait."
    },
    {
-    "q": "Que doit-on faire à celui qui touche la montagne, ou à la bête qui la touche ?",
+    "q": "Que doit-on faire à celui qui touche la montagne, ou à la bête qui la touche ?",
     "a": "Le lapider ou le percer de flèches, sans y porter la main",
     "w": [
      "Le chasser du camp, sans le toucher",
@@ -313,7 +313,7 @@
     "x": "Homme ou bête, il cesserait de vivre."
    },
    {
-    "q": "Qui reste éloigné, tandis que Moïse s'approche de la brume où est le Seigneur ?",
+    "q": "Qui reste éloigné, tandis que Moïse s'approche de la brume où est le Seigneur ?",
     "a": "Le peuple",
     "w": [
      "Les anciens",
@@ -329,7 +329,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, qu'est-ce que Jéthro avait entendu pour qu'il vienne rejoindre Moïse ?",
+    "q": "Selon Rachi, qu'est-ce que Jéthro avait entendu pour qu'il vienne rejoindre Moïse ?",
     "a": "La traversée de la mer des Joncs et la guerre contre Amalec",
     "w": [
      "La révélation du buisson ardent et les plaies d'Égypte",
@@ -341,10 +341,10 @@
      "קריעת ים סוף",
      "עמלק"
     ],
-    "x": "Rachi sur Exode 18:1 : il apprit l'ouverture de la mer des Joncs et la guerre d'Amalec."
+    "x": "Rachi sur Exode 18:1 : il apprit l'ouverture de la mer des Joncs et la guerre d'Amalec."
    },
    {
-    "q": "Selon Rachi, pourquoi le nom de Jéthro est-il devenu plus long que « Yéter » ?",
+    "q": "Selon Rachi, pourquoi le nom de Jéthro est-il devenu plus long que « Yéter » ?",
     "a": "Une lettre lui a été ajoutée quand il s'est converti et qu'il a accompli les commandements",
     "w": [
      "Parce que Moïse lui avait donné ce nom en l'honneur de la Torah",
@@ -356,10 +356,10 @@
      "וקים המצוות",
      "אות אחד"
     ],
-    "x": "Rachi sur Exode 18:1 : « Yitro » : lorsqu'il se convertit et accomplit les commandements, on ajouta une lettre à son nom."
+    "x": "Rachi sur Exode 18:1 : « Yitro » : lorsqu'il se convertit et accomplit les commandements, on ajouta une lettre à son nom."
    },
    {
-    "q": "Selon Rachi, pourquoi Dieu compare-t-il Israël à un aigle qui porte ses petits « sur ses ailes » ?",
+    "q": "Selon Rachi, pourquoi Dieu compare-t-il Israël à un aigle qui porte ses petits « sur ses ailes » ?",
     "a": "Parce que l'aigle ne craint que les flèches de l'homme et porte donc ses petits au-dessus de lui, pour les protéger",
     "w": [
      "Parce que l'aigle est le plus haut de tous les oiseaux et ne redescend jamais sur la terre ferme",
@@ -371,10 +371,10 @@
      "כנשר",
      "גוזליו"
     ],
-    "x": "Rachi sur Exode 19:4 : comme l'aigle qui porte ses petits sur ses ailes ; les autres oiseaux les mettent entre leurs pattes, mais lui ne craint que l'homme."
+    "x": "Rachi sur Exode 19:4 : comme l'aigle qui porte ses petits sur ses ailes ; les autres oiseaux les mettent entre leurs pattes, mais lui ne craint que l'homme."
    },
    {
-    "q": "Selon Rachi, qui désigne l'expression « la maison de Jacob » quand Dieu envoie Moïse parler au peuple ?",
+    "q": "Selon Rachi, qui désigne l'expression « la maison de Jacob » quand Dieu envoie Moïse parler au peuple ?",
     "a": "Les femmes, à qui l'on parle en termes doux",
     "w": [
      "Les douze tribus réunies devant la montagne, hommes et femmes",
@@ -386,11 +386,11 @@
      "הנשים",
      "רכה"
     ],
-    "x": "Rachi sur Exode 19:3 : « à la maison de Jacob », ce sont les femmes : on leur parle avec douceur."
+    "x": "Rachi sur Exode 19:3 : « à la maison de Jacob », ce sont les femmes : on leur parle avec douceur."
    },
    {
-    "q": "Selon Rachi, que signifie le commandement « souviens-toi du jour du Chabbat » pour toute la semaine ?",
-    "a": "Penser tout le temps au Chabbat : si l'on trouve un bel objet, le réserver pour le Chabbat",
+    "q": "Selon Rachi, que signifie le commandement « souviens-toi du jour du Chabbat » pour toute la semaine ?",
+    "a": "Penser tout le temps au Chabbat : si l'on trouve un bel objet, le réserver pour le Chabbat",
     "w": [
      "Réciter chaque jour le kiddouch devant la bougie",
      "Compter les jours jusqu'au Chabbat en les nommant",
@@ -401,10 +401,10 @@
      "חפץ יפה",
      "לשבת"
     ],
-    "x": "Rachi sur Exode 20:8 : on pense toujours au Chabbat ; si un bel objet se présente, on le garde pour le Chabbat."
+    "x": "Rachi sur Exode 20:8 : on pense toujours au Chabbat ; si un bel objet se présente, on le garde pour le Chabbat."
    },
    {
-    "q": "Selon Rachi, que dit Jéthro à Moïse pour qu'il vienne à sa rencontre ?",
+    "q": "Selon Rachi, que dit Jéthro à Moïse pour qu'il vienne à sa rencontre ?",
     "a": "Que, s'il ne sort pas pour lui, il sorte pour sa femme et ses fils",
     "w": [
      "Que, s'il ne sort pas pour lui, il envoie Aaron au camp",
@@ -415,24 +415,24 @@
     "proof": [
      "אם אין אתה יוצא בגיני"
     ],
-    "x": "Rachi sur Exode 18:6 : si tu ne sors pas pour moi, sors pour ta femme ; si tu ne sors pas pour ta femme, sors pour tes deux fils."
+    "x": "Rachi sur Exode 18:6 : si tu ne sors pas pour moi, sors pour ta femme ; si tu ne sors pas pour ta femme, sors pour tes deux fils."
    },
    {
-    "q": "Selon Rachi, que signifie « Jéthro se réjouit » (vayichad) de tout le bien ?",
-    "a": "Selon le sens simple, il se réjouit ; selon l'autre explication, sa chair se hérissa de peine pour la perte des Égyptiens",
+    "q": "Selon Rachi, que signifie « Jéthro se réjouit » (vayichad) de tout le bien ?",
+    "a": "Selon le sens simple, il se réjouit ; selon l'autre explication, sa chair se hérissa de peine pour la perte des Égyptiens",
     "w": [
-     "Selon le sens simple, il s'étonna ; selon l'autre explication, son cœur se brisa de peine pour sa fille",
-     "Selon le sens simple, il loua ; selon l'autre explication, ses yeux pleurèrent de peine pour Pharaon",
-     "Selon le sens simple, il pria ; selon l'autre explication, ses mains tremblèrent de peine pour Moïse"
+     "Selon le sens simple, il s'étonna ; selon l'autre explication, son cœur se brisa de peine pour sa fille",
+     "Selon le sens simple, il loua ; selon l'autre explication, ses yeux pleurèrent de peine pour Pharaon",
+     "Selon le sens simple, il pria ; selon l'autre explication, ses mains tremblèrent de peine pour Moïse"
     ],
     "ref": "18:9",
     "proof": [
      "נעשה בשרו חדודין"
     ],
-    "x": "Rachi sur Exode 18:9 : il se réjouit ; ou bien sa chair se couvrit de piqûres, de peine pour la perte de l'Égypte."
+    "x": "Rachi sur Exode 18:9 : il se réjouit ; ou bien sa chair se couvrit de piqûres, de peine pour la perte de l'Égypte."
    },
    {
-    "q": "Selon Rachi, quand Jéthro vint-il, d'après « le lendemain » ?",
+    "q": "Selon Rachi, quand Jéthro vint-il, d'après « le lendemain » ?",
     "a": "Au lendemain de Yom Kippour, le lendemain de la descente de la montagne",
     "w": [
      "Au lendemain de Chavouot, le lendemain du don de la Torah",
@@ -443,10 +443,10 @@
     "proof": [
      "מוצאי יום הכפורים"
     ],
-    "x": "Rachi sur Exode 18:13 : c'était la fin de Yom Kippour : le lendemain de la descente de Moïse de la montagne."
+    "x": "Rachi sur Exode 18:13 : c'était la fin de Yom Kippour : le lendemain de la descente de Moïse de la montagne."
    },
    {
-    "q": "Selon Rachi, que signifient « ennemis du gain injuste » à propos des juges ?",
+    "q": "Selon Rachi, que signifient « ennemis du gain injuste » à propos des juges ?",
     "a": "Qu'ils détestent leur propre argent dans un jugement",
     "w": [
      "Qu'ils haïssent l'argent des autres dans une affaire",
@@ -457,10 +457,10 @@
     "proof": [
      "שונאין את ממונם בדין"
     ],
-    "x": "Rachi sur Exode 18:21 : ils haïssent leur argent en jugement : un jugement qui retire de l'argent à quelqu'un n'est pas un jugement."
+    "x": "Rachi sur Exode 18:21 : ils haïssent leur argent en jugement : un jugement qui retire de l'argent à quelqu'un n'est pas un jugement."
    },
    {
-    "q": "Selon Rachi, que signifie qu'Israël campa « comme un seul homme, d'un seul cœur » ?",
+    "q": "Selon Rachi, que signifie qu'Israël campa « comme un seul homme, d'un seul cœur » ?",
     "a": "Que cette halte-là fut sans murmure ni querelle, contrairement aux autres",
     "w": [
      "Que cette halte-là fut sans pluie ni vent, contrairement aux autres",
@@ -471,7 +471,7 @@
     "proof": [
      "כאיש אחד בלב אחד"
     ],
-    "x": "Rachi sur Exode 19:2 : comme un seul homme, d'un seul cœur ; les autres campements furent avec des murmures et des querelles."
+    "x": "Rachi sur Exode 19:2 : comme un seul homme, d'un seul cœur ; les autres campements furent avec des murmures et des querelles."
    }
   ]
  }

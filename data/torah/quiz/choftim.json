@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Que doit instituer Israël dans toutes les villes que l'Éternel lui donnera, dans chaque tribu ?",
+    "q": "Que doit instituer Israël dans toutes les villes que l'Éternel lui donnera, dans chaque tribu ?",
     "a": "Des juges et des magistrats",
     "w": [
      "Des prêtres et des Lévites pour chaque ville",
@@ -18,7 +18,7 @@
     "x": "Ils devront juger le peuple selon la justice."
    },
    {
-    "q": "Combien de témoins faut-il au minimum pour condamner à mort quelqu'un ?",
+    "q": "Combien de témoins faut-il au minimum pour condamner à mort quelqu'un ?",
     "a": "Deux ou trois témoins",
     "w": [
      "Un seul témoin suffit, s'il est un juge reconnu",
@@ -32,7 +32,7 @@
     "x": "Il ne peut être supplicié sur le dire d'un seul témoin."
    },
    {
-    "q": "De quoi le roi d'Israël doit-il se garder d'amasser en excès ?",
+    "q": "De quoi le roi d'Israël doit-il se garder d'amasser en excès ?",
     "a": "De chevaux, de femmes, d'argent et d'or",
     "w": [
      "De terres, de maisons, de vignes et de bétail",
@@ -47,7 +47,7 @@
     "x": "Il ne doit pas non plus ramener le peuple en Égypte."
    },
    {
-    "q": "Combien de villes de refuge Israël doit-il se réserver dans le pays ?",
+    "q": "Combien de villes de refuge Israël doit-il se réserver dans le pays ?",
     "a": "Trois villes",
     "w": [
      "Six villes, trois de chaque côté du Jourdain",
@@ -61,7 +61,7 @@
     "x": "Elles sont à réserver dans le pays dont Dieu accorde la possession."
    },
    {
-    "q": "Quelle règle de réparation la Torah énonce-t-elle à propos du faux témoin ?",
+    "q": "Quelle règle de réparation la Torah énonce-t-elle à propos du faux témoin ?",
     "a": "Vie pour vie, œil pour œil, dent pour dent",
     "w": [
      "Une amende de vingt sicles d'argent par témoin fautif",
@@ -75,7 +75,7 @@
     "x": "Il ne faut pas laisser s'attendrir son regard."
    },
    {
-    "q": "Que fait la corruption, selon la Torah, aux yeux des sages ?",
+    "q": "Que fait la corruption, selon la Torah, aux yeux des sages ?",
     "a": "Elle les aveugle et fausse la parole des justes",
     "w": [
      "Elle les ferme et trouble la mémoire des juges",
@@ -89,7 +89,7 @@
     "x": "Il ne faut pas accepter de présent corrupteur."
    },
    {
-    "q": "Que ne doit-on pas planter auprès de l'autel de l'Éternel ?",
+    "q": "Que ne doit-on pas planter auprès de l'autel de l'Éternel ?",
     "a": "Un bosquet ou un arbre quelconque",
     "w": [
      "Une vigne ou un figuier",
@@ -103,12 +103,12 @@
     "x": "C'est un interdit à proximité de l'autel."
    },
    {
-    "q": "Que dit la Torah du prophète que l'Éternel suscitera ?",
-    "a": "Qu'il sera un de leurs frères, comme Moïse : il faut l'écouter",
+    "q": "Que dit la Torah du prophète que l'Éternel suscitera ?",
+    "a": "Qu'il sera un de leurs frères, comme Moïse : il faut l'écouter",
     "w": [
-     "Qu'il sera un de leurs rois, comme David : il faut le suivre",
-     "Qu'il sera un de leurs prêtres, comme Aaron : il faut le servir",
-     "Qu'il sera un de leurs juges, comme Josué : il faut le craindre"
+     "Qu'il sera un de leurs rois, comme David : il faut le suivre",
+     "Qu'il sera un de leurs prêtres, comme Aaron : il faut le servir",
+     "Qu'il sera un de leurs juges, comme Josué : il faut le craindre"
     ],
     "ref": "18:15",
     "proof": [
@@ -117,7 +117,7 @@
     "x": "Il sortira de leurs rangs."
    },
    {
-    "q": "Que ne doit-on pas déplacer dans son lot de terrain ?",
+    "q": "Que ne doit-on pas déplacer dans son lot de terrain ?",
     "a": "La borne du voisin, posée par les devanciers",
     "w": [
      "Le puits du voisin, creusé par les devanciers",
@@ -131,7 +131,7 @@
     "x": "Elle est dans le lot que l'Éternel accorde."
    },
    {
-    "q": "De quoi Israël ne doit-il pas être effrayé, quand il part en guerre ?",
+    "q": "De quoi Israël ne doit-il pas être effrayé, quand il part en guerre ?",
     "a": "De la cavalerie, des chariots de guerre et d'une armée supérieure",
     "w": [
      "Des murailles, des tours de siège et d'une famine prolongée",
@@ -147,7 +147,7 @@
   ],
   "2": [
    {
-    "q": "Que doit écrire le roi, quand il occupe le siège royal ?",
+    "q": "Que doit écrire le roi, quand il occupe le siège royal ?",
     "a": "Une copie de la Loi dans un livre",
     "w": [
      "Une liste des tribus et de leurs chefs",
@@ -161,7 +161,7 @@
     "x": "Il l'écrit en s'inspirant des pontifes descendants de Lévi."
    },
    {
-    "q": "Que ne doit pas détruire celui qui assiège longtemps une ville ?",
+    "q": "Que ne doit pas détruire celui qui assiège longtemps une ville ?",
     "a": "Les arbres fruitiers, qu'il ne doit pas abattre à coups de cognée",
     "w": [
      "Les maisons des habitants, qu'il peut épargner s'il le veut",
@@ -173,11 +173,11 @@
      "arbres",
      "cognée"
     ],
-    "x": "Ces arbres le nourrissent : il ne doit pas les abattre."
+    "x": "Ces arbres le nourrissent : il ne doit pas les abattre."
    },
    {
-    "q": "Qu'est-ce que la Torah dit de l'héritage de la tribu de Lévi ?",
-    "a": "Dieu est leur héritage : ils n'ont point de part au milieu de leurs frères",
+    "q": "Qu'est-ce que la Torah dit de l'héritage de la tribu de Lévi ?",
+    "a": "Dieu est leur héritage : ils n'ont point de part au milieu de leurs frères",
     "w": [
      "Les Lévites reçoivent la moitié du pays, au centre de tout Israël",
      "Les Lévites reçoivent le tiers de chaque tribu du pays",
@@ -190,7 +190,7 @@
     "x": "Ils n'ont ni part ni héritage comme le reste d'Israël."
    },
    {
-    "q": "Que ne doit-on pas faire de son fils ou de sa fille, selon l'interdiction de la divination ?",
+    "q": "Que ne doit-on pas faire de son fils ou de sa fille, selon l'interdiction de la divination ?",
     "a": "Les faire passer par le feu",
     "w": [
      "Les envoyer au loin en exil",
@@ -204,7 +204,7 @@
     "x": "Il ne doit se trouver chez toi personne qui pratique les enchantements."
    },
    {
-    "q": "Qui Israël peut-il se donner pour roi ?",
+    "q": "Qui Israël peut-il se donner pour roi ?",
     "a": "Un de ses frères, pas un étranger",
     "w": [
      "Un étranger respecté par les nations voisines",
@@ -218,7 +218,7 @@
     "x": "Il doit être celui dont l'Éternel, ton Dieu, approuvera le choix."
    },
    {
-    "q": "Vers qui le juge impuissant à trancher doit-il aller, selon la loi ?",
+    "q": "Vers qui le juge impuissant à trancher doit-il aller, selon la loi ?",
     "a": "Vers les pontifes lévites ou le juge qui siège alors",
     "w": [
      "Vers les anciens de la ville ou le roi qui règne alors",
@@ -232,7 +232,7 @@
     "x": "Ils éclairent sur le jugement à prononcer."
    },
    {
-    "q": "Que doit faire le roi toute sa vie, avec la copie de la Loi ?",
+    "q": "Que doit faire le roi toute sa vie, avec la copie de la Loi ?",
     "a": "La lire, pour s'habituer à révérer l'Éternel",
     "w": [
      "La garder, pour s'habituer à régner seul",
@@ -246,7 +246,7 @@
     "x": "Il exécute tout son contenu."
    },
    {
-    "q": "Qu'est-il accordé aux pontifes lévites, au lieu d'un héritage ?",
+    "q": "Qu'est-il accordé aux pontifes lévites, au lieu d'un héritage ?",
     "a": "Les sacrifices de l'Éternel et son patrimoine",
     "w": [
      "Les villes de refuge et leurs banlieues",
@@ -260,7 +260,7 @@
     "x": "Ils n'ont ni part ni héritage comme le reste d'Israël."
    },
    {
-    "q": "Combien de villes Israël se réserve-t-il dans le pays que l'Éternel donne ?",
+    "q": "Combien de villes Israël se réserve-t-il dans le pays que l'Éternel donne ?",
     "a": "Trois villes",
     "w": [
      "Six villes",
@@ -274,7 +274,7 @@
     "x": "Ce sont des villes de refuge."
    },
    {
-    "q": "Combien de témoins faut-il pour qu'un fait soit établi contre une personne ?",
+    "q": "Combien de témoins faut-il pour qu'un fait soit établi contre une personne ?",
     "a": "Deux témoins, ou trois",
     "w": [
      "Un seul témoin, si c'est un juge",
@@ -290,7 +290,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, que sont les « chotrim » (magistrats) à côté des juges ?",
+    "q": "Selon Rachi, que sont les « chotrim » (magistrats) à côté des juges ?",
     "a": "Ceux qui font exécuter le jugement, au bâton et à la lanière",
     "w": [
      "Ceux qui enregistrent par écrit les jugements",
@@ -301,10 +301,10 @@
     "proof": [
      "במקל וברצועה"
     ],
-    "x": "Rachi sur Deutéronome 16:18 : les chotrim châtient le peuple selon leur ordre, avec un bâton et une lanière, jusqu'à ce qu'il accepte le jugement."
+    "x": "Rachi sur Deutéronome 16:18 : les chotrim châtient le peuple selon leur ordre, avec un bâton et une lanière, jusqu'à ce qu'il accepte le jugement."
    },
    {
-    "q": "Selon Rachi, pourquoi ne faut-il pas accepter de pot-de-vin, même pour juger avec justice ?",
+    "q": "Selon Rachi, pourquoi ne faut-il pas accepter de pot-de-vin, même pour juger avec justice ?",
     "a": "Parce qu'on penche alors vers le donateur",
     "w": [
      "Parce que le pot-de-vin est puni de mort",
@@ -315,11 +315,11 @@
     "proof": [
      "אפלו לשפט צדק"
     ],
-    "x": "Rachi sur Deutéronome 16:19 : même pour juger avec justice ; dès qu'on a reçu le pot-de-vin, on penche son cœur vers lui."
+    "x": "Rachi sur Deutéronome 16:19 : même pour juger avec justice ; dès qu'on a reçu le pot-de-vin, on penche son cœur vers lui."
    },
    {
-    "q": "Selon Rachi, combien de rouleaux de la Torah le roi doit-il avoir ?",
-    "a": "Deux : un au trésor, un avec lui",
+    "q": "Selon Rachi, combien de rouleaux de la Torah le roi doit-il avoir ?",
+    "a": "Deux : un au trésor, un avec lui",
     "w": [
      "Un seul, déposé dans le sanctuaire",
      "Trois, dont un dans chaque tribu",
@@ -329,10 +329,10 @@
     "proof": [
      "שתי ספרי תורה"
     ],
-    "x": "Rachi sur Deutéronome 17:18 : deux rouleaux : l'un déposé dans sa trésorerie, l'autre qui entre et sort avec lui."
+    "x": "Rachi sur Deutéronome 17:18 : deux rouleaux : l'un déposé dans sa trésorerie, l'autre qui entre et sort avec lui."
    },
    {
-    "q": "Selon Rachi, que signifie « tu seras intègre avec l'Éternel, ton Dieu » ?",
+    "q": "Selon Rachi, que signifie « tu seras intègre avec l'Éternel, ton Dieu » ?",
     "a": "Marche avec lui sans sonder l'avenir",
     "w": [
      "Marche avec lui en silence, sans parler à personne",
@@ -343,10 +343,10 @@
     "proof": [
      "ולא תחקר אחר העתידות"
     ],
-    "x": "Rachi sur Deutéronome 18:13 : tout ce qui t'arrive, accepte-le avec intégrité ; alors tu seras avec lui et à sa part."
+    "x": "Rachi sur Deutéronome 18:13 : tout ce qui t'arrive, accepte-le avec intégrité ; alors tu seras avec lui et à sa part."
    },
    {
-    "q": "Selon Rachi, combien de jours avant le Chabbat peut-on assiéger une ville des nations ?",
+    "q": "Selon Rachi, combien de jours avant le Chabbat peut-on assiéger une ville des nations ?",
     "a": "Pas moins de trois jours avant le Chabbat",
     "w": [
      "Pas moins de sept jours avant le Chabbat",
@@ -357,10 +357,10 @@
     "proof": [
      "פחות משלושה ימים קדם לשבת"
     ],
-    "x": "Rachi sur Deutéronome 20:19 : on n'assiège pas les villes des nations moins de trois jours avant le Chabbat."
+    "x": "Rachi sur Deutéronome 20:19 : on n'assiège pas les villes des nations moins de trois jours avant le Chabbat."
    },
    {
-    "q": "Selon Rachi, que montre l'interdit de planter un arbre auprès de l'autel ?",
+    "q": "Selon Rachi, que montre l'interdit de planter un arbre auprès de l'autel ?",
     "a": "Un avertissement à celui qui plante un arbre ou bâtit une maison sur le mont du Temple",
     "w": [
      "Un avertissement à celui qui coupe un arbre ou rase une maison sur le mont du Temple",
@@ -371,10 +371,10 @@
     "proof": [
      "אזהרה לנוטע אילן ולבונה בית"
     ],
-    "x": "Rachi sur Deutéronome 16:21 : un avertissement pour celui qui plante un arbre ou bâtit une maison sur le mont du Temple."
+    "x": "Rachi sur Deutéronome 16:21 : un avertissement pour celui qui plante un arbre ou bâtit une maison sur le mont du Temple."
    },
    {
-    "q": "Selon Rachi, que montre « à droite ou à gauche » : si le tribunal te dit que la droite est la gauche ?",
+    "q": "Selon Rachi, que montre « à droite ou à gauche » : si le tribunal te dit que la droite est la gauche ?",
     "a": "Qu'il faut lui obéir, même s'il te dit que droite est gauche",
     "w": [
      "Qu'il faut lui résister, même s'il te dit que droite est droite",
@@ -385,10 +385,10 @@
     "proof": [
      "אפלו אומר לך על ימין שהוא שמאל"
     ],
-    "x": "Rachi sur Deutéronome 17:11 : même s'il te dit que la droite est la gauche, et la gauche la droite, a fortiori s'il te dit de la droite qu'elle est la droite."
+    "x": "Rachi sur Deutéronome 17:11 : même s'il te dit que la droite est la gauche, et la gauche la droite, a fortiori s'il te dit de la droite qu'elle est la droite."
    },
    {
-    "q": "Selon Rachi, que signifie « n'avance pas la borne » (lo tasig gvoul) ?",
+    "q": "Selon Rachi, que signifie « n'avance pas la borne » (lo tasig gvoul) ?",
     "a": "Qu'on ne recule pas la marque du champ de son voisin, pour agrandir le sien",
     "w": [
      "Qu'on ne creuse pas le puits du champ de son voisin, pour irriguer le sien",
@@ -399,24 +399,24 @@
     "proof": [
      "מחזיר סימן חלקת הקרקע"
     ],
-    "x": "Rachi sur Deutéronome 19:14 : il fait reculer le signe de la parcelle dans le champ de son prochain pour agrandir le sien."
+    "x": "Rachi sur Deutéronome 19:14 : il fait reculer le signe de la parcelle dans le champ de son prochain pour agrandir le sien."
    },
    {
-    "q": "Selon Rachi, que signifie « contre ton ennemi » à propos de la guerre ?",
-    "a": "Qu'ils soient à tes yeux des ennemis : n'aie pas pitié d'eux, ils n'auraient pas pitié de toi",
+    "q": "Selon Rachi, que signifie « contre ton ennemi » à propos de la guerre ?",
+    "a": "Qu'ils soient à tes yeux des ennemis : n'aie pas pitié d'eux, ils n'auraient pas pitié de toi",
     "w": [
-     "Qu'ils soient à tes yeux des frères : aie pitié d'eux, ils auraient pitié de toi",
-     "Qu'ils soient à tes yeux des étrangers : fuis-les, ils te fuiraient aussi",
-     "Qu'ils soient à tes yeux des inconnus : ignore-les, ils t'ignoreraient aussi"
+     "Qu'ils soient à tes yeux des frères : aie pitié d'eux, ils auraient pitié de toi",
+     "Qu'ils soient à tes yeux des étrangers : fuis-les, ils te fuiraient aussi",
+     "Qu'ils soient à tes yeux des inconnus : ignore-les, ils t'ignoreraient aussi"
     ],
     "ref": "20:1",
     "proof": [
      "אל תרחם עליהם"
     ],
-    "x": "Rachi sur Deutéronome 20:1 : qu'ils soient pour toi comme des ennemis : ne les épargne pas, car ils ne t'épargneront pas."
+    "x": "Rachi sur Deutéronome 20:1 : qu'ils soient pour toi comme des ennemis : ne les épargne pas, car ils ne t'épargneront pas."
    },
    {
-    "q": "Selon Rachi, combien de femmes le roi peut-il avoir, d'après « il n'aura pas beaucoup de femmes » ?",
+    "q": "Selon Rachi, combien de femmes le roi peut-il avoir, d'après « il n'aura pas beaucoup de femmes » ?",
     "a": "Dix-huit",
     "w": [
      "Douze",
@@ -427,7 +427,7 @@
     "proof": [
      "אלא י\"ח"
     ],
-    "x": "Rachi sur Deutéronome 17:17 : pas plus de dix-huit ; David en avait six, et il lui fut dit : « si c'est peu, j'y ajouterai autant »."
+    "x": "Rachi sur Deutéronome 17:17 : pas plus de dix-huit ; David en avait six, et il lui fut dit : « si c'est peu, j'y ajouterai autant »."
    }
   ]
  }

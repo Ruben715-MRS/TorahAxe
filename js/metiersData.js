@@ -62,7 +62,7 @@
         {
             id: 'yossef', fr: 'Yossef (Joseph)', he: 'יוסף', cat: 'cour', also: ['commerce'], job: 'Administrateur, vice-roi d’Égypte', era: 'bible', when: 'Égypte', type: 'verset',
             src: 'Genèse 41:37-57', open: { k: 'tanakh', file: 'genesis', fc: 40 },
-            story: "Pharaon le place à la tête de sa maison et de toute l’Égypte. Pendant sept années d’abondance, Yossef fait stocker le blé dans les villes ; quand vient la famine, il ouvre les greniers et vend du grain à l’Égypte et aux pays voisins.",
+            story: "Pharaon le place à la tête de sa maison et de toute l’Égypte. Pendant sept années d’abondance, Yossef fait stocker le blé dans les villes ; quand vient la famine, il ouvre les greniers et vend du grain à l’Égypte et aux pays voisins.",
             lesson: "La sagesse de Yossef n’est pas seulement d’interpréter les rêves : c’est de les transformer en plan. Prévoir, stocker, distribuer : le métier d’administrateur est un service du peuple.",
             gen: 'joseph'
         },
@@ -103,14 +103,14 @@
         },
         {
             id: 'nehemie', fr: 'Néhémie', he: 'נחמיה', cat: 'cour', also: ['metier'], job: 'Échanson du roi', era: 'bible', when: 'Suse, puis Jérusalem', type: 'verset',
-            src: 'Néhémie 1:11 ; 2:1-8 ; 6:15', open: { k: 'tanakh', file: 'esdras', fc: 10 },
+            src: 'Néhémie 1:11 ; 2:1-8 ; 6:15', open: { k: 'tanakh', file: 'esdras', fc: 10 },
             story: "Échanson du roi Artaxerxès, il lui sert le vin. Voyant son visage triste, le roi lui accorde d’aller rebâtir Jérusalem. Les murailles sont achevées en cinquante-deux jours, pendant que la moitié des hommes travaille et l’autre veille.",
             lesson: "Un homme de cour devient bâtisseur : son métier lui a appris l’organisation, les autorisations et le service qui se relaie sans relâche.",
             gen: 'nehemiah'
         },
         {
             id: 'ezra', fr: 'Ezra (Esdras)', he: 'עזרא', cat: 'ecrit', also: ['cour'], job: 'Scribe', era: 'bible', when: 'Babylone, puis Jérusalem', type: 'verset',
-            src: 'Esdras 7:6, 7:10 ; Néhémie 8:1-8', open: { k: 'tanakh', file: 'esdras', fc: 6 },
+            src: 'Esdras 7:6, 7:10 ; Néhémie 8:1-8', open: { k: 'tanakh', file: 'esdras', fc: 6 },
             story: "« Scribe expert dans la Torah de Moïse », il monte de Babylone avec la loi de Dieu. Il la lit publiquement devant le peuple rassemblé, tandis que les Lévites l’expliquent, « et l’on comprenait ce qu’on lisait ».",
             lesson: "Le scribe ne se contente pas de copier : il rend le texte accessible, avec explication. C’est l’ancêtre de l’étude publique.",
             gen: 'ezra'
@@ -118,7 +118,7 @@
 
         {
             id: 'daniel', fr: 'Daniel', he: 'דניאל', cat: 'cour', job: 'Gouverneur et chef des sages de Babylone', era: 'bible', when: 'Babylone, sous Nabuchodonosor puis Darius', type: 'verset',
-            src: 'Daniel 2:48 ; 6:2-5', open: { k: 'tanakh', file: 'daniel', fc: 1 },
+            src: 'Daniel 2:48 ; 6:2-5', open: { k: 'tanakh', file: 'daniel', fc: 1 },
             story: "Après avoir interprété le rêve du roi, il est établi gouverneur de toute la province de Babylone et chef de tous ses sages (2:48). Sous Darius, il est l’un des trois ministres chargés de surveiller les satrapes, et il les surpasse tous (6:2-4).",
             lesson: "Haut fonctionnaire en terre étrangère, il sert le roi avec une telle loyauté que ses accusateurs ne trouvent rien contre lui, « à moins que ce ne soit dans la loi de son Dieu » (6:5-6)."
         },
@@ -131,7 +131,7 @@
 
         {
             id: 'avraham', fr: 'Avraham', he: 'אברהם', cat: 'terre', job: 'Éleveur', era: 'bible', when: 'Canaan, Beer-Chéva', type: 'verset',
-            src: 'Genèse 13:2 ; 21:25-31', open: { k: 'tanakh', file: 'genesis', fc: 12 },
+            src: 'Genèse 13:2 ; 21:25-31', open: { k: 'tanakh', file: 'genesis', fc: 12 },
             story: "Avraham est « très riche en troupeau, en argent et en or » (13:2). À Beer-Chéva, il règle avec Avimélekh une dispute au sujet d’un puits, et scelle l’accord par le don de brebis et de bœufs (21:25-31).",
             lesson: "Le père des croyants est un éleveur : sa richesse se compte en bétail, et il défend l’eau de ses puits comme un travailleur défend son outil.",
             gen: 'abraham'
@@ -145,7 +145,7 @@
         },
         {
             id: 'noe', fr: 'Noé', he: 'נח', cat: 'metier', also: ['terre'], job: 'Constructeur de l’arche, puis vigneron', era: 'bible', when: 'Avant et après le Déluge', type: 'verset',
-            src: 'Genèse 6:14-22 ; 9:20', open: { k: 'tanakh', file: 'genesis', fc: 5 },
+            src: 'Genèse 6:14-22 ; 9:20', open: { k: 'tanakh', file: 'genesis', fc: 5 },
             story: "Dieu lui donne les plans de l’arche : matériaux, dimensions, étages, ouverture. Noé fait « tout ce que Dieu lui avait ordonné » (6:22). Après le Déluge, il « commença à cultiver la terre » et planta une vigne (9:20).",
             lesson: "Sauver le monde commence par un chantier : charpentier selon un plan précis, puis cultivateur pour tout recommencer."
         },
@@ -158,13 +158,13 @@
         },
         {
             id: 'chlomo', fr: 'Chlomo (Salomon)', he: 'שלמה', cat: 'cour', also: ['metier', 'ecrit'], job: 'Roi et bâtisseur du Temple', era: 'bible', when: 'Jérusalem', type: 'verset',
-            src: '1 Rois 5:15-26 ; 6:1-2', open: { k: 'tanakh', file: 'rois', fc: 5 },
+            src: '1 Rois 5:15-26 ; 6:1-2', open: { k: 'tanakh', file: 'rois', fc: 5 },
             story: "Chlomo conclut avec Hiram, roi de Tyr, un accord pour obtenir les cèdres du Liban, et lève des ouvriers pour le chantier. Il bâtit le Temple, qui lui prend sept ans (6:38), et Hiram de Tyr fournit aussi un artisan du bronze (7:13-14).",
             lesson: "Le roi le plus sage est aussi un maître d’œuvre : commandes, contrats et équipes de métier au service d’un seul édifice."
         },
         {
             id: 'mordekhai', fr: 'Mordekhaï', he: 'מרדכי', cat: 'cour', job: 'Siégeant à la porte du roi', era: 'bible', when: 'Suse', type: 'verset',
-            src: 'Esther 2:19-23 ; 10:3', open: { k: 'tanakh', file: 'esther', fc: 1 },
+            src: 'Esther 2:19-23 ; 10:3', open: { k: 'tanakh', file: 'esther', fc: 1 },
             story: "Mordekhaï siège « à la porte du roi » : c’est là qu’il apprend le complot des deux eunuques, le fait savoir à Esther, et que son nom est consigné dans les chroniques. À la fin du livre, il est le second après le roi Assuérus (10:3).",
             lesson: "Un poste à la porte, c’est être au courant : l’attention d’un homme à son poste sauve le roi, puis tout un peuple.",
             gen: 'mordechai'
@@ -180,8 +180,8 @@
         },
         {
             id: 'chifra-pouah', fr: 'Chifra et Pouah', he: 'שפרה ופועה', f: true, cat: 'soin', job: 'Sages-femmes des Hébreues', era: 'bible', when: 'Égypte', type: 'verset',
-            src: 'Exode 1:15-21 ; Sota 11b', open: { k: 'tanakh', file: 'exode', fc: 0 },
-            story: "Pharaon leur ordonne de faire mourir les garçons à la naissance. Elles « craignent Dieu » et laissent vivre les enfants ; interrogées, elles répondent que les Hébreues accouchent avant l’arrivée de la sage-femme. Selon le Talmud (Sota 11b), Chifra serait Yokhéved et Pouah, Myriam.",
+            src: 'Exode 1:15-21 ; Sota 11b', open: { k: 'tanakh', file: 'exode', fc: 0 },
+            story: "Pharaon leur ordonne de faire mourir les garçons à la naissance. Elles « craignent Dieu » et laissent vivre les enfants ; interrogées, elles répondent que les Hébreues accouchent avant l’arrivée de la sage-femme. Selon le Talmud (Sota 11b), Chifra serait Yokhéved et Pouah, Myriam.",
             lesson: "Leur métier est de faire naître : c’est en l’exerçant fidèlement qu’elles désobéissent au roi, et Dieu « leur fait des maisons » (1:21)."
         },
         {
@@ -201,7 +201,7 @@
         {
             id: 'echet-hayil', fr: 'La femme vaillante (Échet Hayil)', he: 'אשת חיל', f: true, cat: 'metier', also: ['commerce'], job: 'Tisserande et marchande', era: 'bible', when: 'Un portrait des Proverbes', type: 'verset',
             src: 'Proverbes 31:13-24', open: { k: 'tanakh', file: 'proverbes', fc: 30 },
-            story: "Elle cherche la laine et le lin et travaille de ses mains. Elle fait des tuniques qu’elle vend et livre des ceintures au marchand ; elle considère un champ, l’achète, et du fruit de ses mains plante une vigne.",
+            story: "Elle cherche la laine et le lin et travaille de ses mains. Elle fait des tuniques qu’elle vend et livre des ceintures au marchand ; elle considère un champ, l’achète, et du fruit de ses mains plante une vigne.",
             lesson: "Le poème que l’on chante le vendredi soir ne loue pas une inactive : il loue une femme qui travaille, achète, vend et plante. Chez elle, le travail est une vertu."
         },
 
@@ -220,13 +220,13 @@
         },
         {
             id: 'femmes-michkan', fr: 'Les femmes artisanes du Michkan', he: 'נשים חכמות לב', f: true, cat: 'metier', job: 'Fileuses et tisseuses', era: 'bible', when: 'Désert du Sinaï', type: 'verset',
-            src: 'Exode 35:25-26 ; 38:8', open: { k: 'tanakh', file: 'exode', fc: 34 },
+            src: 'Exode 35:25-26 ; 38:8', open: { k: 'tanakh', file: 'exode', fc: 34 },
             story: "« Toutes les femmes au cœur sage filèrent de leurs mains » le fil bleu, pourpre, écarlate et le lin, et celles dont le cœur les portait « avec sagesse » filèrent aussi le poil de chèvre (35:25-26). Le bassin de bronze fut fait avec les miroirs des femmes qui servaient à l’entrée de la Tente (38:8).",
             lesson: "Le sanctuaire se construit avec des mains de femmes : leur savoir-faire et leurs propres objets entrent dans l’ouvrage sacré."
         },
         {
             id: 'esther', fr: 'Esther', he: 'אסתר', f: true, cat: 'cour', job: 'Reine de Perse', era: 'bible', when: 'Suse', type: 'verset',
-            src: 'Esther 2:17 ; 4:11-16 ; 7:3-4', open: { k: 'tanakh', file: 'esther', fc: 1 },
+            src: 'Esther 2:17 ; 4:11-16 ; 7:3-4', open: { k: 'tanakh', file: 'esther', fc: 1 },
             story: "Le roi aime Esther plus que toutes les femmes et la fait reine. Quand Haman décrète la destruction des Juifs, elle accepte d’aller chez le roi sans y être appelée — « si je dois périr, je périrai » — puis plaide pour son peuple au banquet.",
             lesson: "Une fonction à la cour est une responsabilité : la reine met sa place au service de son peuple, au péril de sa vie.",
             gen: 'esther'
@@ -242,8 +242,8 @@
         },
         {
             id: 'akiva', fr: 'Rabbi Akiva', he: 'רבי עקיבא', cat: 'terre', job: 'Berger', era: 'talmud', when: 'Terre d’Israël', type: 'talmud',
-            src: 'Ketoubot 62b-63a ; Yévamot 62b', open: { k: 'talmud', id: 'ketubot', label: '62b' },
-            story: "Berger de Kalba Savoua, il épouse en secret la fille de son employeur ; Rachel l’envoie étudier, contre la volonté de son père. Selon Avot de-Rabbi Nathan (6), il commence à quarante ans, après avoir vu l’eau creuser la pierre goutte à goutte.",
+            src: 'Ketoubot 62b-63a ; Yévamot 62b', open: { k: 'talmud', id: 'ketubot', label: '62b' },
+            story: "Berger de Kalba Savoua, il épouse en secret la fille de son employeur ; Rachel l’envoie étudier, contre la volonté de son père. Selon Avot de-Rabbi Nathan (6), il commence à quarante ans, après avoir vu l’eau creuser la pierre goutte à goutte.",
             lesson: "Le berger sans instruction devient le maître de douze mille paires de disciples (Yévamot 62b) : la patience du pâturage devient une méthode d’étude, lettre après lettre.",
             tr: 'akiva'
         },
@@ -257,7 +257,7 @@
         {
             id: 'yehoshoua', fr: 'Rabbi Yehoshoua ben Hananya', he: 'רבי יהושע בן חנניה', cat: 'metier', job: 'Charbonnier', era: 'talmud', when: 'Terre d’Israël, époque de Yavné', type: 'talmud',
             src: 'Berakhot 28a', open: { k: 'talmud', id: 'berakhot', label: '28a' },
-            story: "Rabban Gamliel, qui l’avait humilié, vient l’apaiser chez lui. Voyant les murs noircis de suie, il s’exclame : « À tes murs on voit que tu es charbonnier ! » Rabbi Yehoshoua répond : « Malheur à la génération dont tu es le chef : tu ne connais pas la peine des sages, ni comment ils vivent ! »",
+            story: "Rabban Gamliel, qui l’avait humilié, vient l’apaiser chez lui. Voyant les murs noircis de suie, il s’exclame : « À tes murs on voit que tu es charbonnier ! » Rabbi Yehoshoua répond : « Malheur à la génération dont tu es le chef : tu ne connais pas la peine des sages, ni comment ils vivent ! »",
             lesson: "Le même Rabbi Yehoshoua répond à la voix céleste : « Elle n’est pas dans le ciel » (Bava Metsia 59b). Le travail des mains n’enlève rien à la liberté du jugement.",
             tr: 'yehoshoua_hananya'
         },
@@ -271,19 +271,19 @@
         {
             id: 'abba-oumna', fr: 'Abba Oumna', he: 'אבא אומנא', cat: 'soin', job: 'Saigneur (chirurgien)', era: 'talmud', when: 'Babylonie', type: 'talmud',
             src: 'Taanit 21b-22a', open: { k: 'talmud', id: 'taanit', label: '21b' },
-            story: "L’académie céleste le saluait chaque jour ; Abaye la recevait chaque veille de Chabbat, Rava chaque veille de Kippour. Il soignait avec pudeur, déposait la caisse à l’entrée pour que les pauvres ne soient pas humiliés devant lui, et soignait gratuitement les sages en leur donnant de quoi manger.",
+            story: "L’académie céleste le saluait chaque jour ; Abaye la recevait chaque veille de Chabbat, Rava chaque veille de Kippour. Il soignait avec pudeur, déposait la caisse à l’entrée pour que les pauvres ne soient pas humiliés devant lui, et soignait gratuitement les sages en leur donnant de quoi manger.",
             lesson: "Le Talmud place la délicatesse au travail au-dessus du savoir seul : un artisan du corps reçoit plus d’honneur céleste que de grands maîtres."
         },
         {
             id: 'chmouel', fr: 'Chmouel (Mar Chmouel)', he: 'שמואל', cat: 'soin', job: 'Médecin et astronome', era: 'talmud', when: 'Neharde’a, Babylonie', type: 'talmud',
-            src: 'Bava Metsia 85b ; Berakhot 58b', open: { k: 'talmud', id: 'berakhot', label: '58b' },
-            story: "Surnommé « Yarhina’a », il soigne l’œil de Rabbi Yehouda haNassi, qui refuse son collyre ; il pose alors le remède sous son chevet. Et il déclare : « Je connais les sentiers du ciel comme les rues de Neharde’a, sauf la comète. »",
+            src: 'Bava Metsia 85b ; Berakhot 58b', open: { k: 'talmud', id: 'berakhot', label: '58b' },
+            story: "Surnommé « Yarhina’a », il soigne l’œil de Rabbi Yehouda haNassi, qui refuse son collyre ; il pose alors le remède sous son chevet. Et il déclare : « Je connais les sentiers du ciel comme les rues de Neharde’a, sauf la comète. »",
             lesson: "Soigner un œil ou lire le ciel demande la même précision : Chmouel unit la médecine, l’astronomie et la Torah sans les opposer.",
             tr: 'chmouel'
         },
         {
             id: 'rav-papa', fr: 'Rav Papa', he: 'רב פפא', cat: 'commerce', also: ['metier'], job: 'Brasseur de bière de dattes', era: 'talmud', when: 'Babylonie', type: 'talmud',
-            src: 'Pessahim 113a ; Bava Metsia 65a', open: { k: 'talmud', id: 'pesachim', label: '113a' },
+            src: 'Pessahim 113a ; Bava Metsia 65a', open: { k: 'talmud', id: 'pesachim', label: '113a' },
             story: "« Si je n’avais pas brassé de la bière, je ne serais pas devenu riche », dit-il (selon une autre version, c’est Rav Hisda qui le dit). Ailleurs, le Talmud le montre s’interrogeant sur le prix de sa bière vendue à crédit.",
             lesson: "Le brasseur devient l’expert des lois du commerce : son métier lui donne les questions, la Torah lui donne les réponses.",
             tr: 'rav_papa'
@@ -292,7 +292,7 @@
         {
             id: 'chammai', fr: 'Chammaï', he: 'שמאי', cat: 'metier', job: 'Bâtisseur', era: 'talmud', when: 'Jérusalem, Ier siècle avant l’ère courante', type: 'tradition',
             src: 'Chabbat 31a (la coudée du bâtisseur à la main)', open: { k: 'talmud', id: 'shabbat', label: '31a' },
-            story: "Un homme lui demande de le convertir à condition qu’il lui enseigne toute la Torah pendant qu’il se tient sur un pied. Chammaï le repousse avec la coudée du bâtisseur qu’il tient à la main ; Hillel, lui, l’accueille. Que Chammaï ait été bâtisseur est la tradition ; le texte montre l’outil.",
+            story: "Un homme lui demande de le convertir à condition qu’il lui enseigne toute la Torah pendant qu’il se tient sur un pied. Chammaï le repousse avec la coudée du bâtisseur qu’il tient à la main ; Hillel, lui, l’accueille. Que Chammaï ait été bâtisseur est la tradition ; le texte montre l’outil.",
             lesson: "L’outil du bâtisseur mesure et ne plie pas : on y a vu la rigueur de Chammaï, face à la patience de Hillel.",
             tr: 'chammai'
         },
@@ -304,7 +304,7 @@
         },
         {
             id: 'yossi-halafta', fr: 'Rabbi Yossé ben Halafta', he: 'רבי יוסי בן חלפתא', cat: 'metier', job: 'Tanneur (selon la tradition)', era: 'talmud', when: 'Sepphoris, IIe siècle', type: 'tradition',
-            src: 'Tradition ; Pessahim 65a (sur le métier de tanneur)', open: null,
+            src: 'Tradition ; Pessahim 65a (sur le métier de tanneur)', open: null,
             story: "La tradition fait de ce maître de Sepphoris un tanneur, travailleur du cuir et des peaux. Le Talmud ne cache pas la dureté de ce métier : « Heureux celui dont le métier est la parfumerie, malheur à celui dont le métier est le tannage » (Pessahim 65a).",
             lesson: "Un métier pénible n’a pas empêché ce maître de devenir l’un des grands tannaïm, auteur, selon la tradition, du Séder Olam.",
             tr: 'yossi_halafta'
@@ -325,7 +325,7 @@
         {
             id: 'rav-houna', fr: 'Rav Houna', he: 'רב הונא', cat: 'terre', job: 'Cultivateur (il portait lui-même sa bêche)', era: 'talmud', when: 'Babylonie, IIIe siècle', type: 'talmud',
             src: 'Meguila 28a', open: { k: 'talmud', id: 'megillah', label: '28a' },
-            story: "Il portait sa bêche sur l’épaule. Rav Hana bar Hanilaï voulut la lui prendre ; Rav Houna répondit : si tu as l’habitude de porter, prends-la, sinon je ne veux pas m’honorer de l’humiliation de mon prochain.",
+            story: "Il portait sa bêche sur l’épaule. Rav Hana bar Hanilaï voulut la lui prendre ; Rav Houna répondit : si tu as l’habitude de porter, prends-la, sinon je ne veux pas m’honorer de l’humiliation de mon prochain.",
             lesson: "Le travail ne déshonore pas : et l’honneur ne se prend jamais aux dépens d’autrui.",
             tr: 'rav_houna'
         },
@@ -333,14 +333,14 @@
         // ---- Moyen Âge -----------------------------------------------------------------------------------------------------------------
         {
             id: 'saadia', fr: 'Rav Saadia Gaon', he: 'רב סעדיה גאון', cat: 'ecrit', also: ['cour'], job: 'Gaon de Soura, traducteur et grammairien', era: 'moyenage', when: 'Égypte et Babylonie, 882-942', type: 'histoire',
-            src: 'Notices historiques ; sa traduction arabe de la Torah, son dictionnaire et ses ouvrages', open: null,
+            src: 'Notices historiques ; sa traduction arabe de la Torah, son dictionnaire et ses ouvrages', open: null,
             story: "Né en Égypte, il devient en 928 gaon de Soura, en Babylonie. Il traduit la Torah en arabe, compose le premier dictionnaire hébreu connu (l’Agron) et un livre de pensée, Émounot véDéot, pour répondre aux doutes de son temps.",
             lesson: "Le maître écrit dans la langue de son public pour que la Torah reste accessible, comme Onkelos en araméen.",
             tr: 'saadia_gaon'
         },
         {
             id: 'chmouel-hanaguid', fr: 'Chmouel haNaguid (Samuel ibn Nagrela)', he: 'שמואל הנגיד', cat: 'cour', also: ['ecrit'], job: 'Vizir de Grenade, poète et talmudiste', era: 'moyenage', when: 'Cordoue, puis Grenade, 993-1056', type: 'histoire',
-            src: 'Notices historiques ; ses poèmes et son introduction au Talmud', open: null,
+            src: 'Notices historiques ; ses poèmes et son introduction au Talmud', open: null,
             story: "Réfugié à Malaga, il tient d’abord une boutique d’épices, puis sa belle écriture et sa culture le mènent au service du vizir de Grenade, dont il devient lui-même le vizir. Il conduit les armées du royaume et est reconnu comme chef (naguid) des Juifs.",
             lesson: "Le vizir qui commande des armées écrit aussi des poèmes et une introduction au Talmud : un métier de pouvoir n’a pas fait taire l’étude."
         },
@@ -359,48 +359,48 @@
 
         {
             id: 'rachi', fr: 'Rachi', he: 'רש״י', cat: 'terre', also: ['ecrit'], job: 'Viticulteur (selon la tradition)', era: 'moyenage', when: 'Troyes, 1040-1105', type: 'tradition',
-            src: 'Tradition juive de Troyes ; ses commentaires et ses réponses', open: null,
+            src: 'Tradition juive de Troyes ; ses commentaires et ses réponses', open: null,
             story: "La tradition juive en fait un viticulteur de Troyes, en Champagne. Ses commentaires et ses réponses décrivent avec précision la vigne, la vendange, le pressoir et le vin.",
             lesson: "Ses commentaires sont pleins de la vie des champs, de la vigne, de la moisson, des outils : ceux d’un homme qui connaissait ce travail de près, qu’il l’ait exercé ou qu’il ait vécu parmi les vignerons de Champagne.",
             tr: 'rachi'
         },
         {
             id: 'rambam', fr: 'Rambam (Maïmonide)', he: 'רמב״ם', cat: 'soin', also: ['ecrit', 'cour'], job: 'Médecin', era: 'moyenage', when: 'Cordoue, Fès, puis Fostat (Le Caire), 1138-1204', type: 'histoire',
-            src: 'Lettre à Samuel ibn Tibbon ; Hilkhot Déot 4:1', open: null,
+            src: 'Lettre à Samuel ibn Tibbon ; Hilkhot Déot 4:1', open: null,
             story: "Médecin à la cour du vizir al-Fadil et de la famille du sultan, il raconte ses journées épuisantes : de retour à Fostat à la tombée du jour, harassé, il trouve les malades qui l’attendent, et il ne lui reste que la nuit pour écrire et répondre aux lettres du monde juif.",
             lesson: "Le codificateur de la halakha soignait les corps le jour : pour lui, veiller à la santé du corps fait partie des voies de Dieu (Hilkhot Déot 4:1).",
             tr: 'rambam'
         },
         {
             id: 'yehouda-halevi', fr: 'Rabbi Yehouda haLévi', he: 'רבי יהודה הלוי', cat: 'soin', also: ['ecrit'], job: 'Médecin et poète', era: 'moyenage', when: 'Espagne, vers 1075-1141', type: 'histoire',
-            src: 'Notices historiques ; le Kouzari et ses poèmes', open: null,
-            story: "Il exerce la médecine en Espagne et compose des poèmes profanes et liturgiques, puis le Kouzari. Vers la fin de sa vie, il part vers la terre d’Israël ; selon la tradition, il serait mort près de Jérusalem en chantant son ode à Sion.",
+            src: 'Notices historiques ; le Kouzari et ses poèmes', open: null,
+            story: "Il exerce la médecine en Espagne et compose des poèmes profanes et liturgiques, puis le Kouzari. Vers la fin de sa vie, il part vers la terre d’Israël ; selon la tradition, il serait mort près de Jérusalem en chantant son ode à Sion.",
             lesson: "Le médecin-poète soigne les corps et compose les chants : son Kouzari défend le judaïsme avec la rigueur d’un diagnostic.",
             tr: 'yehouda_halevi'
         },
         {
             id: 'ibn-ezra', fr: 'Rabbi Avraham ibn Ezra', he: 'רבי אברהם אבן עזרא', cat: 'ecrit', also: ['soin'], job: 'Poète, grammairien et astronome itinérant', era: 'moyenage', when: 'Espagne, Italie, France, Angleterre, vers 1089-1167', type: 'histoire',
-            src: 'Notices historiques ; ses commentaires et ses poèmes', open: null,
+            src: 'Notices historiques ; ses commentaires et ses poèmes', open: null,
             story: "Pauvre, il voyage de communauté en communauté et écrit ses commentaires au gré de ses protecteurs. On lui prête cette plaisanterie sur sa malchance : « Si je vendais des linceuls, plus personne ne mourrait. »",
             lesson: "Sans poste fixe, il dit ce qu’il pense du texte avec une liberté que peu de commentateurs ont prise.",
             tr: 'ibn_ezra'
         },
         {
             id: 'hasdai', fr: 'Hasdaï ibn Chaprout', he: 'חסדאי אבן שפרוט', cat: 'soin', also: ['cour', 'ecrit'], job: 'Médecin et diplomate', era: 'moyenage', when: 'Cordoue, Xe siècle', type: 'histoire',
-            src: 'Notices historiques ; sa lettre au roi des Khazars', open: null,
+            src: 'Notices historiques ; sa lettre au roi des Khazars', open: null,
             story: "Médecin et conseiller du calife Abd al-Rahman III, il prépare pour lui la thériaque et dirige sa diplomatie. Vers 960, il écrit au roi des Khazars pour vérifier qu’un royaume juif indépendant existe.",
             lesson: "Son métier ouvre les portes du palais : le médecin de cour devient le protecteur des Juifs d’Espagne et le mécène de leurs poètes et grammairiens."
         },
         {
             id: 'ramban', fr: 'Ramban (Nahmanide)', he: 'רמב״ן', cat: 'soin', also: ['ecrit'], job: 'Médecin', era: 'moyenage', when: 'Gérone, 1194-1270', type: 'histoire',
-            src: 'Notices historiques ; la dispute de Barcelone (1263)', open: null,
-            story: "Médecin à Gérone, il débat publiquement à Barcelone, en 1263, devant le roi d’Aragon. Sur la fin de sa vie, il part pour la terre d’Israël ; selon la tradition, il y relance la vie juive de Jérusalem.",
+            src: 'Notices historiques ; la dispute de Barcelone (1263)', open: null,
+            story: "Médecin à Gérone, il débat publiquement à Barcelone, en 1263, devant le roi d’Aragon. Sur la fin de sa vie, il part pour la terre d’Israël ; selon la tradition, il y relance la vie juive de Jérusalem.",
             lesson: "Le médecin soigne le corps, et le commentateur cherche dans la Torah ce qui s’y cache : deux lectures d’un même monde.",
             tr: 'ramban'
         },
         {
             id: 'abravanel', fr: 'Don Yitzhak Abravanel', he: 'דון יצחק אברבנאל', cat: 'cour', also: ['commerce', 'ecrit'], job: 'Trésorier et ministre des finances', era: 'moyenage', when: 'Lisbonne, Tolède, Naples, 1437-1508', type: 'histoire',
-            src: 'Notices historiques ; ses commentaires sur les Rois', open: null,
+            src: 'Notices historiques ; ses commentaires sur les Rois', open: null,
             story: "Trésorier du roi Alphonse V de Portugal, il sert ensuite Ferdinand et Isabelle comme financier. En 1492, il plaide en vain contre l’expulsion des Juifs d’Espagne, et part avec son peuple.",
             lesson: "Il commente les livres des Rois en homme qui a servi des rois : son métier lui a appris ce que coûte le pouvoir.",
             tr: 'abarbanel'
@@ -436,7 +436,7 @@
             id: 'henrietta-szold', fr: 'Henrietta Szold', he: 'הנריאטה סולד', f: true, cat: 'ecrit', also: ['cour'], job: 'Éditrice et fondatrice de Hadassah', era: 'moderne', when: 'Baltimore puis Jérusalem, 1860-1945', type: 'histoire',
             src: 'Biographies de Henrietta Szold', open: null,
             story: "Fille d’un rabbin de Baltimore, elle travaille comme éditrice et traductrice pour la Jewish Publication Society. Elle fonde Hadassah en 1912, s’installe en Eretz Israël, et dirige à partir de 1933 l’Alyat HaNoar, qui sauve des milliers d’enfants d’Europe.",
-            lesson: "Son métier d’éditrice a nourri la Torah ; son métier de bâtisseuse a sauvé des enfants : elle n’a pas séparé l’étude de l’action."
+            lesson: "Son métier d’éditrice a nourri la Torah ; son métier de bâtisseuse a sauvé des enfants : elle n’a pas séparé l’étude de l’action."
         },
         {
             id: 'golda-meir', fr: 'Golda Meir', he: 'גולדה מאיר', f: true, cat: 'cour', also: ['metier'], job: 'Institutrice, puis Première ministre', era: 'moderne', when: 'Milwaukee puis Israël, 1898-1978', type: 'histoire',
@@ -447,8 +447,8 @@
 
         {
             id: 'hafets-haim', fr: 'Hafets Haïm (Rabbi Israël Méïr Kagan)', he: 'החפץ חיים', cat: 'commerce', also: ['ecrit'], job: 'Épicier', era: 'moderne', when: 'Radin, 1838-1933', type: 'histoire',
-            src: 'Notices biographiques ; récits de ses élèves', open: null,
-            story: "La famille vivait d’une petite épicerie, surtout tenue par sa femme ; il tenait les comptes, pesait toujours en faveur du client et limitait les heures d’ouverture pour ne pas prendre la clientèle des autres commerçants. On raconte qu’un client non juif avait reçu moins de hareng qu’il n’en avait payé, sans qu’on sache qui c’était : il offrit alors un hareng gratuit à chaque client non juif, jusqu’à être sûr d’avoir rendu ce qu’il devait.",
+            src: 'Notices biographiques ; récits de ses élèves', open: null,
+            story: "La famille vivait d’une petite épicerie, surtout tenue par sa femme ; il tenait les comptes, pesait toujours en faveur du client et limitait les heures d’ouverture pour ne pas prendre la clientèle des autres commerçants. On raconte qu’un client non juif avait reçu moins de hareng qu’il n’en avait payé, sans qu’on sache qui c’était : il offrit alors un hareng gratuit à chaque client non juif, jusqu’à être sûr d’avoir rendu ce qu’il devait.",
             lesson: "L’homme qui écrivit les lois de la médisance et la Michna Beroura a d’abord appliqué la Torah au comptoir : des poids justes, des prix honnêtes, et la boutique fermée dès que le gain du jour suffit.",
             tr: 'chafetz_haim'
         },
@@ -460,19 +460,19 @@
         },
         {
             id: 'ben-yehouda', fr: 'Éliézer Ben-Yehouda', he: 'אליעזר בן יהודה', cat: 'ecrit', job: 'Lexicographe', era: 'moderne', when: 'Jérusalem, 1858-1922', type: 'histoire',
-            src: 'Notices historiques ; son Dictionnaire complet de l’hébreu ancien et moderne', open: null,
+            src: 'Notices historiques ; son Dictionnaire complet de l’hébreu ancien et moderne', open: null,
             story: "Auteur du grand dictionnaire de l’hébreu ancien et moderne (premier volume en 1908, achevé après sa mort), il fonde en 1890 le Comité de la langue hébraïque. Il impose l’hébreu comme langue parlée à la maison : son fils Itamar est le premier enfant à grandir en hébreu moderne.",
             lesson: "Le maître de la langue rend l’hébreu au quotidien : des mots d’aujourd’hui, comme ofanayim (le vélo), naissent dans son atelier."
         },
         {
             id: 'leibowitz', fr: 'Nehama Leibowitz', he: 'נחמה ליבוביץ', f: true, cat: 'ecrit', job: 'Professeure de Bible', era: 'moderne', when: 'Jérusalem, 1905-1997', type: 'histoire',
-            src: 'Notices historiques ; ses feuillets sur la paracha de la semaine (depuis 1942)', open: null,
+            src: 'Notices historiques ; ses feuillets sur la paracha de la semaine (depuis 1942)', open: null,
             story: "Elle enseigne la Bible à l’université et envoie chaque semaine, par courrier, un feuillet d’étude sur la paracha. Elle lit un verset avec Rachi, les autres commentateurs et le Midrach, et pose une question avant de donner la réponse.",
             lesson: "Son métier d’enseignante est une méthode : lire lentement, comparer les commentaires et laisser l’élève chercher avant de lui répondre."
         },
         {
             id: 'steinsaltz', fr: 'Rabbi Adin Steinsaltz', he: 'הרב עדין שטיינזלץ', cat: 'ecrit', job: 'Traducteur et commentateur du Talmud', era: 'moderne', when: 'Jérusalem, 1937-2020', type: 'histoire',
-            src: 'Notices historiques ; son édition du Talmud', open: null,
+            src: 'Notices historiques ; son édition du Talmud', open: null,
             story: "Il commence en 1965 sa traduction du Talmud en hébreu moderne, avec ponctuation et explications, et l’achève en 2010. Elle est ensuite traduite en anglais et en d’autres langues.",
             lesson: "Le traducteur est le scribe d’aujourd’hui : comme Rabbi Méïr copiait les rouleaux lettre par lettre, il rend le texte accessible à toute une génération."
         }

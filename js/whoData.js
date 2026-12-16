@@ -20,17 +20,17 @@
             'Je n’ai connu ni père ni mère.',
             'J’ai vécu dans un jardin que Dieu avait planté à l’est, en Éden.',
             'C’est moi qui ai donné leur nom à tous les animaux.',
-            'Je suis le premier être humain ; mon épouse s’appelle Ève.'] },
+            'Je suis le premier être humain ; mon épouse s’appelle Ève.'] },
         { id: 'noe', fr: 'Noé', he: 'נח', sex: 'm', grp: 'origines', aliases: ['Noah'], clues: [
             'J’ai vécu 950 ans.',
             'Mon père s’appelait Lémec et mon grand-père, Metuschélah.',
-            'J’ai eu trois fils : Sem, Cham et Japhet.',
+            'J’ai eu trois fils : Sem, Cham et Japhet.',
             'Dieu m’a ordonné de construire une arche en bois.',
             'J’ai survécu au Déluge avec ma famille et des animaux de chaque espèce.'] },
         { id: 'abraham', fr: 'Abraham', he: 'אברהם', sex: 'm', grp: 'patriarches', aliases: ['Abram'], clues: [
             'J’ai vécu 175 ans.',
-            'Mon père s’appelait Téra’h ; mes frères, Na’hor et Haran.',
-            'Dieu m’a dit : « Va-t’en de ton pays, de ta famille et de la maison de ton père. »',
+            'Mon père s’appelait Téra’h ; mes frères, Na’hor et Haran.',
+            'Dieu m’a dit : « Va-t’en de ton pays, de ta famille et de la maison de ton père. »',
             'J’ai acheté la grotte de Makhpéla pour y enterrer mon épouse.',
             'J’ai failli sacrifier mon fils Isaac sur l’ordre de Dieu, puis un bélier a pris sa place.'] },
         { id: 'sara', fr: 'Sara', he: 'שרה', sex: 'f', grp: 'matriarches', aliases: ['Sarah', 'Saraï', 'Yisca'], clues: [
@@ -85,8 +85,8 @@
             'Selon la tradition, je suis l’une des sept prophétesses d’Israël.',
             'J’ai veillé de loin sur un bébé qui flottait sur le Nil.',
             'Après la traversée de la mer, les femmes m’ont suivie avec des tambourins.',
-            'J’ai parlé contre mon frère et je suis devenue blanche comme la neige ; le peuple n’est pas reparti avant que je sois réintégrée dans le camp.',
-            'Mes frères sont Moïse et Aaron ; je suis morte à Kadesh.'] },
+            'J’ai parlé contre mon frère et je suis devenue blanche comme la neige ; le peuple n’est pas reparti avant que je sois réintégrée dans le camp.',
+            'Mes frères sont Moïse et Aaron ; je suis morte à Kadesh.'] },
         { id: 'josue', fr: 'Josué', he: 'יהושע', sex: 'm', grp: 'sortie', aliases: ['Yehoshoua'], clues: [
             'J’ai pris la tête du peuple après la mort de mon maître.',
             'J’étais l’un des douze explorateurs envoyés en Canaan, et l’un des deux seuls à en rapporter un bon rapport.',
@@ -95,10 +95,10 @@
             'Je suis le fils de Noun, et j’ai partagé le pays entre les tribus.'] },
         { id: 'samson', fr: 'Sanson', he: 'שמשון', sex: 'm', grp: 'juges', aliases: ['Samson', 'Shimshon'], clues: [
             'Un ange a annoncé ma naissance à ma mère.',
-            'Je suis nazir depuis le ventre de ma mère : le rasoir ne doit pas toucher ma tête.',
+            'Je suis nazir depuis le ventre de ma mère : le rasoir ne doit pas toucher ma tête.',
             'J’ai tué un lion à mains nues.',
             'J’ai attaché des torches à la queue de renards pour incendier les champs de mes ennemis.',
-            'Dalila m’a coupé les cheveux ; aveuglé, j’ai fait s’écrouler un temple sur les Philistins.'] },
+            'Dalila m’a coupé les cheveux ; aveuglé, j’ai fait s’écrouler un temple sur les Philistins.'] },
         { id: 'deborah', fr: 'Déborah', he: 'דבורה', sex: 'f', grp: 'juges', aliases: ['Devorah'], clues: [
             'Je rendais la justice sous un palmier, entre Rama et Béthel.',
             'J’étais prophétesse, et mon mari s’appelait Lappidot.',
@@ -133,7 +133,7 @@
             'Je suis monté sur le trône alors que mon frère aîné Adoniyahou se proclamait roi à ma place.',
             'Ma mère s’appelle Bath-Schéba.',
             'J’ai demandé à Dieu un cœur qui comprend, plutôt que la richesse.',
-            'Deux femmes se disputaient un enfant : j’ai proposé de le couper en deux.',
+            'Deux femmes se disputaient un enfant : j’ai proposé de le couper en deux.',
             'J’ai bâti le premier Temple de Jérusalem.'] },
         { id: 'ezechias', fr: 'Ézéchias', he: 'חזקיהו', sex: 'm', grp: 'rois', aliases: ['Hizkiyahou'], clues: [
             'J’ai fait détruire le serpent d’airain que Moïse avait fabriqué.',
@@ -152,10 +152,10 @@
             'Des corbeaux m’ont apporté du pain et de la viande près d’un torrent.',
             'J’ai défié quatre cent cinquante prophètes de Baal sur le mont Carmel.',
             'J’ai entendu Dieu non dans le vent, le tremblement de terre ou le feu, mais dans une voix de fin silence.',
-            'Je suis monté au ciel dans un tourbillon, sur un char de feu ; mon disciple Élisée m’a succédé.'] },
+            'Je suis monté au ciel dans un tourbillon, sur un char de feu ; mon disciple Élisée m’a succédé.'] },
         { id: 'isaie', fr: 'Isaïe', he: 'ישעיהו', sex: 'm', grp: 'prophetes', aliases: ['Yechayahou'], clues: [
             'J’ai prophétisé à Jérusalem, sous plusieurs rois de Juda, dont Ouzias et Ahaz.',
-            'J’ai vu le Seigneur sur un trône élevé, entouré de séraphins qui disaient : « Saint, saint, saint ».',
+            'J’ai vu le Seigneur sur un trône élevé, entouré de séraphins qui disaient : « Saint, saint, saint ».',
             'J’ai annoncé que de la tige de Jessé sortirait un rejeton.',
             'J’ai annoncé que « les loups habiteront avec les agneaux ».',
             'J’ai conseillé le roi Ézéchias pendant le siège de Jérusalem par Sennachérib.'] },
@@ -174,18 +174,18 @@
         { id: 'jonas', fr: 'Jonas', he: 'יונה', sex: 'm', grp: 'prophetes', aliases: ['Yona'], clues: [
             'Dieu m’a envoyé à Ninive, mais j’ai pris un bateau dans l’autre direction, vers Tarsis.',
             'Une tempête a éclaté, et les marins m’ont jeté à la mer.',
-            'Un grand poisson m’a avalé : j’y suis resté trois jours et trois nuits.',
+            'Un grand poisson m’a avalé : j’y suis resté trois jours et trois nuits.',
             'J’ai prié depuis les entrailles du poisson.',
             'On lit mon livre à Yom Kippour, à l’office de Minha.'] },
         { id: 'esther', fr: 'Esther', he: 'אסתר', sex: 'f', grp: 'autres', aliases: ['Hadassa'], clues: [
-            'J’ai deux noms : l’un hébreu, l’autre perse.',
+            'J’ai deux noms : l’un hébreu, l’autre perse.',
             'J’ai été élevée par mon cousin, après la mort de mes parents.',
             'Je suis devenue reine de Perse.',
             'J’ai demandé aux Juifs de jeûner trois jours avant de me présenter chez le roi sans y avoir été appelée.',
-            'J’ai démasqué Haman devant le roi Assuérus : on fête chaque année ce sauvetage à Pourim.'] },
+            'J’ai démasqué Haman devant le roi Assuérus : on fête chaque année ce sauvetage à Pourim.'] },
         { id: 'ruth', fr: 'Ruth', he: 'רות', sex: 'f', grp: 'autres', aliases: [], clues: [
-            'Je ne suis pas née dans le peuple d’Israël : je viens de Moab.',
-            'J’ai dit à ma belle-mère : « Où tu iras, j’irai ; ton peuple sera mon peuple. »',
+            'Je ne suis pas née dans le peuple d’Israël : je viens de Moab.',
+            'J’ai dit à ma belle-mère : « Où tu iras, j’irai ; ton peuple sera mon peuple. »',
             'J’ai glané dans le champ d’un homme de Bethléem pendant la moisson des orges.',
             'J’ai épousé Boaz, qui m’a rachetée.',
             'Je suis l’arrière-grand-mère du roi David.'] }

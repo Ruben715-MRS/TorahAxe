@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Jusqu'à qui s'étend l'alliance, « depuis le fendeur de bois » ?",
+    "q": "Jusqu'à qui s'étend l'alliance, « depuis le fendeur de bois » ?",
     "a": "Jusqu'au puiseur d'eau",
     "w": [
      "Jusqu'au berger du troupeau",
@@ -18,7 +18,7 @@
     "x": "Tout le peuple est placé en présence de l'Éternel."
    },
    {
-    "q": "À quelles villes la terre d'Israël désolée est-elle comparée ?",
+    "q": "À quelles villes la terre d'Israël désolée est-elle comparée ?",
     "a": "Sodome et Gomorrhe, Adma et Séboïm",
     "w": [
      "Ninive et Babylone, Tyr et Sidon",
@@ -32,7 +32,7 @@
     "x": "Une terre de soufre et de sel, inculte et improductive."
    },
    {
-    "q": "Où se trouve la loi, selon Moïse : elle n'est ni dans le ciel, ni au-delà de l'océan ?",
+    "q": "Où se trouve la loi, selon Moïse : elle n'est ni dans le ciel, ni au-delà de l'océan ?",
     "a": "Tout près de toi, dans ta bouche et dans ton cœur",
     "w": [
      "Dans le sanctuaire, auprès de l'arche",
@@ -46,7 +46,7 @@
     "x": "Pour pouvoir l'observer."
    },
    {
-    "q": "Que dit Moïse de placer devant Israël, en prenant à témoin le ciel et la terre ?",
+    "q": "Que dit Moïse de placer devant Israël, en prenant à témoin le ciel et la terre ?",
     "a": "La vie et la mort, le bonheur et la calamité",
     "w": [
      "Le jour et la nuit, la lumière et l'ombre",
@@ -57,10 +57,10 @@
     "proof": [
      "la vie et la mort"
     ],
-    "x": "« Choisis la vie ! Et tu vivras alors, toi et ta postérité. »"
+    "x": "« Choisis la vie ! Et tu vivras alors, toi et ta postérité. »"
    },
    {
-    "q": "À qui appartiennent les choses cachées, selon la Torah ?",
+    "q": "À qui appartiennent les choses cachées, selon la Torah ?",
     "a": "Au Seigneur, notre Dieu",
     "w": [
      "Aux prophètes, qui les révèlent",
@@ -74,7 +74,7 @@
     "x": "Les choses révélées importent à nous et à nos enfants jusqu'aux derniers âges."
    },
    {
-    "q": "Pourquoi les enfants d'Israël se tiennent-ils tous en présence de l'Éternel ce jour-là ?",
+    "q": "Pourquoi les enfants d'Israël se tiennent-ils tous en présence de l'Éternel ce jour-là ?",
     "a": "Pour entrer dans l'alliance de l'Éternel et dans son pacte solennel",
     "w": [
      "Pour compter la tribu de Lévi et reconnaître ses chefs",
@@ -88,12 +88,12 @@
     "x": "Il traite avec eux en ce jour."
    },
    {
-    "q": "Que diront tous les peuples en voyant le pays désolé ?",
-    "a": "« À quel propos l'Éternel a-t-il ainsi traité ce pays ? »",
+    "q": "Que diront tous les peuples en voyant le pays désolé ?",
+    "a": "« À quel propos l'Éternel a-t-il ainsi traité ce pays ? »",
     "w": [
-     "« À quel signe l'Éternel a-t-il ainsi frappé ce roi ? »",
-     "« À quel moment l'Éternel a-t-il ainsi quitté ce temple ? »",
-     "« À quel prix l'Éternel a-t-il ainsi vendu ce peuple ? »"
+     "« À quel signe l'Éternel a-t-il ainsi frappé ce roi ? »",
+     "« À quel moment l'Éternel a-t-il ainsi quitté ce temple ? »",
+     "« À quel prix l'Éternel a-t-il ainsi vendu ce peuple ? »"
     ],
     "ref": "29:23",
     "proof": [
@@ -102,7 +102,7 @@
     "x": "Ils demanderont pourquoi cette grande colère."
    },
    {
-    "q": "Que fait l'Éternel des proscrits d'Israël, même à l'extrémité des cieux ?",
+    "q": "Que fait l'Éternel des proscrits d'Israël, même à l'extrémité des cieux ?",
     "a": "Il les rappelle de là, et les reprend",
     "w": [
      "Il les oublie là, et les laisse",
@@ -116,7 +116,7 @@
     "x": "Ses proscrits ne sont pas perdus."
    },
    {
-    "q": "Que fera l'Éternel du cœur d'Israël et de celui de sa postérité ?",
+    "q": "Que fera l'Éternel du cœur d'Israël et de celui de sa postérité ?",
     "a": "Il le circoncira, pour qu'ils l'aiment de tout leur cœur",
     "w": [
      "Il le brisera, pour qu'ils le craignent de tout leur corps",
@@ -130,7 +130,7 @@
     "x": "Afin qu'ils assurent leur existence."
    },
    {
-    "q": "Que promet l'Éternel à celui qui aime, marche dans ses voies et garde ses lois ?",
+    "q": "Que promet l'Éternel à celui qui aime, marche dans ses voies et garde ses lois ?",
     "a": "Il vivra, grandira et sera béni",
     "w": [
      "Il régnera, vaincra et sera craint",
@@ -146,7 +146,7 @@
   ],
   "2": [
    {
-    "q": "Avec qui l'alliance est-elle instituée, outre ceux qui sont présents ce jour-là ?",
+    "q": "Avec qui l'alliance est-elle instituée, outre ceux qui sont présents ce jour-là ?",
     "a": "Avec ceux qui ne sont pas là, à côté de nous, en ce jour",
     "w": [
      "Avec les nations voisines d'Israël",
@@ -160,7 +160,7 @@
     "x": "Ce n'est pas avec les seuls présents que Dieu institue cette alliance."
    },
    {
-    "q": "Selon Moïse, où la loi ne se trouve-t-elle pas, de sorte que nul ne doive aller la quérir ?",
+    "q": "Selon Moïse, où la loi ne se trouve-t-elle pas, de sorte que nul ne doive aller la quérir ?",
     "a": "Ni dans le ciel, ni au-delà de l'océan",
     "w": [
      "Ni dans le désert, ni dans les montagnes",
@@ -172,10 +172,10 @@
      "pas dans le ciel",
      "au delà de l'océan"
     ],
-    "x": "Elle est tout près : dans la bouche et dans le cœur."
+    "x": "Elle est tout près : dans la bouche et dans le cœur."
    },
    {
-    "q": "Qui prend-on à témoin, en ce jour, contre Israël ?",
+    "q": "Qui prend-on à témoin, en ce jour, contre Israël ?",
     "a": "Le ciel et la terre",
     "w": [
      "Le soleil et la lune",
@@ -189,7 +189,7 @@
     "x": "« J'en atteste sur vous, en ce jour. »"
    },
    {
-    "q": "Que fera l'Éternel, quand Israël retournera à lui de tout son cœur ?",
+    "q": "Que fera l'Éternel, quand Israël retournera à lui de tout son cœur ?",
     "a": "Il mettra un terme à son exil et le rassemblera du sein des peuples",
     "w": [
      "Il enverra un roi pour le guider vers le pays",
@@ -203,7 +203,7 @@
     "x": "Il le prend en pitié."
    },
    {
-    "q": "Que doit faire Israël pour se maintenir dans le pays que l'Éternel a juré à ses pères ?",
+    "q": "Que doit faire Israël pour se maintenir dans le pays que l'Éternel a juré à ses pères ?",
     "a": "Aimer l'Éternel, écouter sa voix et lui rester fidèle",
     "w": [
      "Offrir chaque jour deux agneaux sur l'autel",
@@ -217,7 +217,7 @@
     "x": "C'est là la condition de sa vie et de sa longévité."
    },
    {
-    "q": "Pourquoi le pays a-t-il été désolé, selon la réponse aux peuples ?",
+    "q": "Pourquoi le pays a-t-il été désolé, selon la réponse aux peuples ?",
     "a": "Parce qu'ils sont allés servir des divinités étrangères",
     "w": [
      "Parce qu'ils ont oublié de compter les années sabbatiques",
@@ -231,7 +231,7 @@
     "x": "Des divinités qu'ils ne connaissaient point."
    },
    {
-    "q": "Que fera l'Éternel pour tout le travail de la main d'Israël, s'il revient à lui ?",
+    "q": "Que fera l'Éternel pour tout le travail de la main d'Israël, s'il revient à lui ?",
     "a": "Il lui prodiguera des biens et se plaira de nouveau en lui",
     "w": [
      "Il lui retirera des charges et se tiendra loin de lui",
@@ -245,7 +245,7 @@
     "x": "Il se plaira de nouveau à lui faire du bien."
    },
    {
-    "q": "À quoi Israël doit-il revenir, de tout son cœur et de toute son âme ?",
+    "q": "À quoi Israël doit-il revenir, de tout son cœur et de toute son âme ?",
     "a": "À l'Éternel, son Dieu",
     "w": [
      "Au Sinaï, sa montagne",
@@ -259,7 +259,7 @@
     "x": "Il doit écouter sa voix et garder ses préceptes."
    },
    {
-    "q": "Que dit la Torah du commandement de ce jour, quant à sa proximité ?",
+    "q": "Que dit la Torah du commandement de ce jour, quant à sa proximité ?",
     "a": "Qu'il n'est ni trop ardu ni trop loin",
     "w": [
      "Qu'il n'est ni trop court ni trop long",
@@ -273,7 +273,7 @@
     "x": "Elle n'est pas au ciel, ni au-delà de l'océan."
    },
    {
-    "q": "Qu'est-ce que Moïse propose à Israël, d'un côté et de l'autre ?",
+    "q": "Qu'est-ce que Moïse propose à Israël, d'un côté et de l'autre ?",
     "a": "La vie avec le bien, et la mort avec le mal",
     "w": [
      "La paix avec le bien, et la guerre avec le mal",
@@ -289,7 +289,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, quand Moïse a-t-il réuni le peuple devant Dieu pour l'introduire dans l'alliance ?",
+    "q": "Selon Rachi, quand Moïse a-t-il réuni le peuple devant Dieu pour l'introduire dans l'alliance ?",
     "a": "Le jour de sa mort",
     "w": [
      "Le jour de la sortie d'Égypte",
@@ -300,10 +300,10 @@
     "proof": [
      "ביום מותו"
     ],
-    "x": "Rachi sur Deutéronome 29:9 : il les a rassemblés devant Dieu le jour de sa mort, pour les faire entrer dans l'alliance."
+    "x": "Rachi sur Deutéronome 29:9 : il les a rassemblés devant Dieu le jour de sa mort, pour les faire entrer dans l'alliance."
    },
    {
-    "q": "Selon Rachi, pourquoi les chefs sont-ils nommés avant les autres ?",
+    "q": "Selon Rachi, pourquoi les chefs sont-ils nommés avant les autres ?",
     "a": "Parce que le plus important passe d'abord, puis tout homme d'Israël",
     "w": [
      "Parce que les chefs sont plus nombreux que les autres",
@@ -314,10 +314,10 @@
     "proof": [
      "החשוב חשוב קודם"
     ],
-    "x": "Rachi sur Deutéronome 29:9 : le plus éminent passe en premier, puis tout homme d'Israël."
+    "x": "Rachi sur Deutéronome 29:9 : le plus éminent passe en premier, puis tout homme d'Israël."
    },
    {
-    "q": "Selon Rachi, que montre « elle n'est pas dans le ciel » ?",
+    "q": "Selon Rachi, que montre « elle n'est pas dans le ciel » ?",
     "a": "Que si elle y était, il faudrait monter pour l'y apprendre",
     "w": [
      "Que la Torah n'est pas un texte du ciel",
@@ -328,10 +328,10 @@
     "proof": [
      "אלו היתה בשמים"
     ],
-    "x": "Rachi sur Deutéronome 30:12 : si elle était dans le ciel, tu devrais y monter pour l'apprendre."
+    "x": "Rachi sur Deutéronome 30:12 : si elle était dans le ciel, tu devrais y monter pour l'apprendre."
    },
    {
-    "q": "Selon Rachi, que signifie « elle est tout près de toi » ?",
+    "q": "Selon Rachi, que signifie « elle est tout près de toi » ?",
     "a": "Que la Torah vous a été donnée par écrit et oralement",
     "w": [
      "Que la Torah est lue chaque jour au tabernacle",
@@ -342,10 +342,10 @@
     "proof": [
      "בכתב ובעל פה"
     ],
-    "x": "Rachi sur Deutéronome 30:14 : la Torah vous a été donnée par écrit et oralement."
+    "x": "Rachi sur Deutéronome 30:14 : la Torah vous a été donnée par écrit et oralement."
    },
    {
-    "q": "Selon Rachi, pourquoi prend-on à témoin le ciel et la terre ?",
+    "q": "Selon Rachi, pourquoi prend-on à témoin le ciel et la terre ?",
     "a": "Parce qu'ils existent pour toujours et seront témoins si le malheur survient",
     "w": [
      "Parce qu'ils sont les plus grands témoins de la création",
@@ -356,10 +356,10 @@
     "proof": [
      "שהם קימים לעולם"
     ],
-    "x": "Rachi sur Deutéronome 30:19 : parce qu'ils existent pour toujours ; quand le malheur vous frappera, ils seront témoins que je vous ai avertis."
+    "x": "Rachi sur Deutéronome 30:19 : parce qu'ils existent pour toujours ; quand le malheur vous frappera, ils seront témoins que je vous ai avertis."
    },
    {
-    "q": "Selon Rachi, que signifie « de peur qu'il n'y ait parmi vous » (pen yesh bakhem) ?",
+    "q": "Selon Rachi, que signifie « de peur qu'il n'y ait parmi vous » (pen yesh bakhem) ?",
     "a": "Peut-être y en a-t-il parmi vous",
     "w": [
      "Sûrement y en a-t-il parmi vous",
@@ -370,10 +370,10 @@
     "proof": [
      "שמא יש בכם"
     ],
-    "x": "Rachi sur Deutéronome 29:17 : peut-être y en a-t-il parmi vous."
+    "x": "Rachi sur Deutéronome 29:17 : peut-être y en a-t-il parmi vous."
    },
    {
-    "q": "Selon Rachi, que signifie « dont le cœur se détourne aujourd'hui » ?",
+    "q": "Selon Rachi, que signifie « dont le cœur se détourne aujourd'hui » ?",
     "a": "Qu'il refuse d'accepter l'alliance",
     "w": [
      "Qu'il oublie d'honorer le Sabbat",
@@ -384,10 +384,10 @@
     "proof": [
      "מלקבל עליו הברית"
     ],
-    "x": "Rachi sur Deutéronome 29:17 : de recevoir sur lui l'alliance."
+    "x": "Rachi sur Deutéronome 29:17 : de recevoir sur lui l'alliance."
    },
    {
-    "q": "Selon Rachi, que veut dire « racine qui porte du poison et de l'absinthe » ?",
+    "q": "Selon Rachi, que veut dire « racine qui porte du poison et de l'absinthe » ?",
     "a": "Une racine d'herbe amère, qui fait croître la méchanceté parmi vous",
     "w": [
      "Une racine d'arbre doux, qui fait croître la sagesse parmi vous",
@@ -398,10 +398,10 @@
     "proof": [
      "שרש מגדל עשב מר"
     ],
-    "x": "Rachi sur Deutéronome 29:17 : une racine qui fait pousser une herbe amère : c'est-à-dire qui fructifie et multiplie le mal parmi vous."
+    "x": "Rachi sur Deutéronome 29:17 : une racine qui fait pousser une herbe amère : c'est-à-dire qui fructifie et multiplie le mal parmi vous."
    },
    {
-    "q": "Selon Rachi, que montre « et l'Éternel fera revenir ses captifs » (veshav) ?",
+    "q": "Selon Rachi, que montre « et l'Éternel fera revenir ses captifs » (veshav) ?",
     "a": "Que la Présence divine est avec Israël dans l'exil",
     "w": [
      "Que la Présence divine est loin d'Israël dans l'exil",
@@ -412,10 +412,10 @@
     "proof": [
      "השכינה שרויה עם ישראל בצרת גלו"
     ],
-    "x": "Rachi sur Deutéronome 30:3 : il aurait dû écrire « il fera revenir » ; nos maîtres en ont déduit que la Présence est avec Israël dans l'exil."
+    "x": "Rachi sur Deutéronome 30:3 : il aurait dû écrire « il fera revenir » ; nos maîtres en ont déduit que la Présence est avec Israël dans l'exil."
    },
    {
-    "q": "Selon Rachi, que signifie « il n'est pas caché » (lo niflet) pour le commandement ?",
+    "q": "Selon Rachi, que signifie « il n'est pas caché » (lo niflet) pour le commandement ?",
     "a": "Qu'il n'est pas caché à toi",
     "w": [
      "Qu'il n'est pas dur pour toi",
@@ -426,7 +426,7 @@
     "proof": [
      "לא מכסה היא ממך"
     ],
-    "x": "Rachi sur Deutéronome 30:11 : elle n'est pas cachée de toi."
+    "x": "Rachi sur Deutéronome 30:11 : elle n'est pas cachée de toi."
    }
   ]
  }

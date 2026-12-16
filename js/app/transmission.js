@@ -134,7 +134,7 @@ function trSetLang(lang) {
 // ils sont masqués sur un téléphone en portrait (la carte y a besoin de toute la hauteur ; le « ? » les explique) et affichés ailleurs.
 function trLegendShown() {
     if (trLegend !== null) return trLegend;
-    const phonePortrait = typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 600px) and (orientation: portrait)').matches;
+    const phonePortrait = typeof window.matchMedia === 'function' && window.matchMedia('(max-width : 600px) and (orientation : portrait)').matches;
     return !phonePortrait;
 }
 

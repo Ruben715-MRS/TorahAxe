@@ -41,8 +41,8 @@
     var EPOCH_FIXED = CY.gregorianToFixed(1970, 1, 1);     // le jour 0 (1er janvier 1970) en « jours fixes » du calendrier
     // Le premier jour de nidda qui permet le hefsek, selon l'usage (1 = le début du flux).
     var USAGES = {
-        ashk: { id: 'ashk', firstHefsekDay: 5, note: 'Usage ashkénaze : hefsek à partir du 5e jour (Rama, YD 196).' },
-        sef: { id: 'sef', firstHefsekDay: 4, note: 'Usage séfarade selon le Choulhan Aroukh : hefsek à partir du 4e jour. Certaines communautés attendent le 5e jour.' }
+        ashk: { id: 'ashk', firstHefsekDay: 5, note: 'Usage ashkénaze : hefsek à partir du 5e jour (Rama, YD 196).' },
+        sef: { id: 'sef', firstHefsekDay: 4, note: 'Usage séfarade selon le Choulhan Aroukh : hefsek à partir du 4e jour. Certaines communautés attendent le 5e jour.' }
     };
 
     // « 2026-11-21 » → nombre de jours depuis 1970 (sans fuseau horaire) ; null si la date n'est pas valide.

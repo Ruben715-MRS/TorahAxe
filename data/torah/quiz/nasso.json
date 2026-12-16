@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Qui doit-on renvoyer du camp, hors des enceintes où Dieu réside ?",
+    "q": "Qui doit-on renvoyer du camp, hors des enceintes où Dieu réside ?",
     "a": "Le lépreux, celui qui a un flux et celui qui est souillé par un cadavre",
     "w": [
      "Le voleur, le menteur et celui qui jure en vain au nom de Dieu",
@@ -19,7 +19,7 @@
     "x": "Hommes ou femmes, on les relègue hors du camp, afin qu'ils ne souillent point les enceintes où Dieu réside."
    },
    {
-    "q": "De quoi s'abstient celui qui fait vœu d'être abstème (nazir) ?",
+    "q": "De quoi s'abstient celui qui fait vœu d'être abstème (nazir) ?",
     "a": "De vin et de boisson enivrante, et de tout produit de la vigne",
     "w": [
      "De viande et de lait",
@@ -33,7 +33,7 @@
     "x": "Il ne mange ni raisins frais ni secs, depuis les pépins jusqu'à l'enveloppe."
    },
    {
-    "q": "Que ne doit pas toucher la tête de l'abstème pendant sa période d'abstinence ?",
+    "q": "Que ne doit pas toucher la tête de l'abstème pendant sa période d'abstinence ?",
     "a": "Le rasoir",
     "w": [
      "L'eau",
@@ -47,21 +47,21 @@
     "x": "Il laisse croître librement la chevelure de sa tête."
    },
    {
-    "q": "Par quelles paroles commence la bénédiction que les prêtres adressent au peuple ?",
-    "a": "« Que l'Éternel te bénisse et te protège ! »",
+    "q": "Par quelles paroles commence la bénédiction que les prêtres adressent au peuple ?",
+    "a": "« Que l'Éternel te bénisse et te protège ! »",
     "w": [
-     "« Que l'Éternel te garde et te soutienne ! »",
-     "« Que l'Éternel te sanctifie et te conduise ! »",
-     "« Que l'Éternel te répande ses grâces et t'écoute ! »"
+     "« Que l'Éternel te garde et te soutienne ! »",
+     "« Que l'Éternel te sanctifie et te conduise ! »",
+     "« Que l'Éternel te répande ses grâces et t'écoute ! »"
     ],
     "ref": "6:24",
     "proof": [
      "Que l'Éternel te bénisse et te protège"
     ],
-    "x": "Puis : « Que l'Éternel fasse rayonner sa face sur toi » et « t'accorde la paix »."
+    "x": "Puis : « Que l'Éternel fasse rayonner sa face sur toi » et « t'accorde la paix »."
    },
    {
-    "q": "Qui présente son offrande le premier jour, parmi les phylarques ?",
+    "q": "Qui présente son offrande le premier jour, parmi les phylarques ?",
     "a": {
      "t": "Nahchôn",
      "he": "נַחְשׁוֹן"
@@ -87,7 +87,7 @@
     "x": "Il est fils d'Amminadab, de la tribu de Juda."
    },
    {
-    "q": "Que fait l'abstème rasé de sa chevelure consacrée, à l'entrée de la tente d'assignation ?",
+    "q": "Que fait l'abstème rasé de sa chevelure consacrée, à l'entrée de la tente d'assignation ?",
     "a": "Il la jette sur le feu qui est sous le sacrifice",
     "w": [
      "Il la garde dans une urne, sous l'autel",
@@ -101,7 +101,7 @@
     "x": "Il le fait à la fin de son vœu."
    },
    {
-    "q": "Que souhaite la bénédiction des prêtres, pour la face de l'Éternel ?",
+    "q": "Que souhaite la bénédiction des prêtres, pour la face de l'Éternel ?",
     "a": "Qu'elle rayonne sur toi",
     "w": [
      "Qu'elle se cache de toi",
@@ -115,7 +115,7 @@
     "x": "Que l'Éternel te soit bienveillant."
    },
    {
-    "q": "Que souhaite la dernière bénédiction des prêtres ?",
+    "q": "Que souhaite la dernière bénédiction des prêtres ?",
     "a": "Que l'Éternel dirige son regard vers toi et t'accorde la paix",
     "w": [
      "Que l'Éternel ouvre sa main sur toi et te donne la force",
@@ -129,7 +129,7 @@
     "x": "C'est la fin de la bénédiction des prêtres."
    },
    {
-    "q": "Que présentent les phylarques comme holocauste, au premier jour, en plus du taureau ?",
+    "q": "Que présentent les phylarques comme holocauste, au premier jour, en plus du taureau ?",
     "a": "Un bélier et un agneau d'un an",
     "w": [
      "Un bouc et un chevreau d'un an",
@@ -143,7 +143,7 @@
     "x": "Ils offrent un jeune taureau, un bélier, un agneau d'un an."
    },
    {
-    "q": "Que se passe-t-il quand Moïse entre dans la tente d'assignation pour que Dieu lui parle ?",
+    "q": "Que se passe-t-il quand Moïse entre dans la tente d'assignation pour que Dieu lui parle ?",
     "a": "Il entend la voix s'adresser à lui de dessus le propitiatoire",
     "w": [
      "Il voit la nuée descendre sur le candélabre",
@@ -159,7 +159,7 @@
   ],
   "2": [
    {
-    "q": "Quelles offrandes les phylarques apportent-ils pour le transport du tabernacle ?",
+    "q": "Quelles offrandes les phylarques apportent-ils pour le transport du tabernacle ?",
     "a": "Six voitures-litières et douze bêtes à cornes",
     "w": [
      "Douze voitures-litières et six taureaux gras pour le sacrifice",
@@ -174,7 +174,7 @@
     "x": "Une voiture par deux phylarques, un taureau par phylarque."
    },
    {
-    "q": "Quel est le poids de l'écuelle d'argent de la première offrande de tribu ?",
+    "q": "Quel est le poids de l'écuelle d'argent de la première offrande de tribu ?",
     "a": "Cent trente sicles",
     "w": [
      "Soixante-dix sicles",
@@ -188,7 +188,7 @@
     "x": "Le bassin d'argent fait soixante-dix sicles, au poids du sanctuaire."
    },
    {
-    "q": "Pourquoi Moïse ne donne-t-il pas de voitures aux enfants de Kehath ?",
+    "q": "Pourquoi Moïse ne donne-t-il pas de voitures aux enfants de Kehath ?",
     "a": "Parce qu'ils sont chargés des objets sacrés, qu'ils portent sur l'épaule",
     "w": [
      "Parce qu'ils sont trop nombreux pour utiliser des voitures dans le désert",
@@ -202,7 +202,7 @@
     "x": "Les fils de Gerson et de Merari reçoivent, eux, des voitures."
    },
    {
-    "q": "Quelle part ajoute-t-on à l'objet du délit, restitué à la personne lésée ?",
+    "q": "Quelle part ajoute-t-on à l'objet du délit, restitué à la personne lésée ?",
     "a": "Un cinquième",
     "w": [
      "Un dixième",
@@ -216,7 +216,7 @@
     "x": "Le coupable confesse le préjudice commis, puis restitue intégralement."
    },
    {
-    "q": "Que présente l'abstème à la fin de la période de son abstinence, comme rémunératoire ?",
+    "q": "Que présente l'abstème à la fin de la période de son abstinence, comme rémunératoire ?",
     "a": "Un bélier sans défaut",
     "w": [
      "Un agneau d'un an",
@@ -230,7 +230,7 @@
     "x": "Il apporte aussi un agneau d'un an pour l'holocauste et une brebis d'un an pour l'expiatoire."
    },
    {
-    "q": "Combien de voitures et de taureaux Moïse donne-t-il aux enfants de Gerson ?",
+    "q": "Combien de voitures et de taureaux Moïse donne-t-il aux enfants de Gerson ?",
     "a": "Deux voitures et quatre taureaux",
     "w": [
      "Quatre voitures et huit taureaux",
@@ -244,7 +244,7 @@
     "x": "Eu égard à leur tâche."
    },
    {
-    "q": "Combien de voitures et de taureaux donne-t-il aux enfants de Merari ?",
+    "q": "Combien de voitures et de taureaux donne-t-il aux enfants de Merari ?",
     "a": "Quatre voitures et huit taureaux",
     "w": [
      "Deux voitures et quatre taureaux",
@@ -258,7 +258,7 @@
     "x": "Leur tâche est dirigée par Ithamar."
    },
    {
-    "q": "Qui dirige la surveillance des familles de Gerson, dans la tente d'assignation ?",
+    "q": "Qui dirige la surveillance des familles de Gerson, dans la tente d'assignation ?",
     "a": "Ithamar, fils d'Aaron le pontife",
     "w": [
      "Éléazar, fils d'Aaron le pontife",
@@ -272,7 +272,7 @@
     "x": "Telle est la tâche des familles de Gerson."
    },
    {
-    "q": "Combien de coupes d'or composent le présent dédicatoire de l'autel, offert par les phylarques ?",
+    "q": "Combien de coupes d'or composent le présent dédicatoire de l'autel, offert par les phylarques ?",
     "a": "Douze coupes d'or",
     "w": [
      "Sept coupes d'or",
@@ -286,7 +286,7 @@
     "x": "Ils offrent aussi douze écuelles et douze bassins d'argent."
    },
    {
-    "q": "Quel est le total de l'or des douze coupes pleines de parfum ?",
+    "q": "Quel est le total de l'or des douze coupes pleines de parfum ?",
     "a": "Cent vingt sicles",
     "w": [
      "Cent sicles",
@@ -302,7 +302,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, que sont les trois « camps » dont il est question en renvoyant les impurs ?",
+    "q": "Selon Rachi, que sont les trois « camps » dont il est question en renvoyant les impurs ?",
     "a": "Le camp de la Présence, le camp des Lévites et le camp d'Israël",
     "w": [
      "Le camp des prêtres, le camp des juges et le camp des chefs de tribus",
@@ -314,10 +314,10 @@
      "שלש מחנות",
      "מחנה שכינה"
     ],
-    "x": "Rachi sur Nombres 5:2 : il y avait trois camps au moment du campement : l'enceinte (camp de la Présence), le camp des Lévites autour, et le camp des bannières."
+    "x": "Rachi sur Nombres 5:2 : il y avait trois camps au moment du campement : l'enceinte (camp de la Présence), le camp des Lévites autour, et le camp des bannières."
    },
    {
-    "q": "Selon Rachi, pourquoi la section du nazir suit-elle celle de la femme soupçonnée d'infidélité ?",
+    "q": "Selon Rachi, pourquoi la section du nazir suit-elle celle de la femme soupçonnée d'infidélité ?",
     "a": "Pour enseigner que celui qui voit une telle femme dans sa déchéance s'abstiendrait du vin",
     "w": [
      "Parce que les deux lois sont données le même jour",
@@ -328,10 +328,10 @@
     "proof": [
      "הרואה סוטה בקלקולה"
     ],
-    "x": "Rachi sur Nombres 6:2 : pour te dire que celui qui voit la femme infidèle dans sa ruine doit s'abstenir de vin, qui mène à l'adultère."
+    "x": "Rachi sur Nombres 6:2 : pour te dire que celui qui voit la femme infidèle dans sa ruine doit s'abstenir de vin, qui mène à l'adultère."
    },
    {
-    "q": "Selon Rachi, que signifie « Que l'Éternel te protège » dans la bénédiction des prêtres ?",
+    "q": "Selon Rachi, que signifie « Que l'Éternel te protège » dans la bénédiction des prêtres ?",
     "a": "Qu'aucun brigand ne vienne te prendre ton bien",
     "w": [
      "Que tu ne sois jamais malade",
@@ -342,10 +342,10 @@
     "proof": [
      "לסטים"
     ],
-    "x": "Rachi sur Nombres 6:24 : que ne viennent pas des brigands prendre ton bien ; car celui qui donne un don à son serviteur ne peut le protéger de tous, mais Dieu donne et protège."
+    "x": "Rachi sur Nombres 6:24 : que ne viennent pas des brigands prendre ton bien ; car celui qui donne un don à son serviteur ne peut le protéger de tous, mais Dieu donne et protège."
    },
    {
-    "q": "Selon Rachi, que montre l'écriture « kallot » (épousailles) dans « le jour où Moïse eut achevé de dresser le tabernacle » ?",
+    "q": "Selon Rachi, que montre l'écriture « kallot » (épousailles) dans « le jour où Moïse eut achevé de dresser le tabernacle » ?",
     "a": "Que ce jour-là, Israël était comme une mariée qui entre sous le dais nuptial",
     "w": [
      "Que ce jour-là, Israël était comme un roi sur son trône",
@@ -356,10 +356,10 @@
     "proof": [
      "ככלה הנכנסת לחפה"
     ],
-    "x": "Rachi sur Nombres 7:1 : « kallot » s'écrit défectif, comme « kalla » : le jour où le Tabernacle fut dressé, Israël était comme une épouse qui entre sous le dais."
+    "x": "Rachi sur Nombres 7:1 : « kallot » s'écrit défectif, comme « kalla » : le jour où le Tabernacle fut dressé, Israël était comme une épouse qui entre sous le dais."
    },
    {
-    "q": "Selon Rachi, que sont les « voitures de tsav » offertes par les phylarques ?",
+    "q": "Selon Rachi, que sont les « voitures de tsav » offertes par les phylarques ?",
     "a": "Des chariots couverts, qui se ferment par le haut",
     "w": [
      "Des chars d'argent ornés de pierres",
@@ -371,24 +371,24 @@
      "מחפים",
      "מכסות"
     ],
-    "x": "Rachi sur Nombres 7:3 : « tsav » signifie qui couvre ; ce sont des chariots couverts."
+    "x": "Rachi sur Nombres 7:3 : « tsav » signifie qui couvre ; ce sont des chariots couverts."
    },
    {
-    "q": "Selon Rachi, que montre la répétition de la section du voleur et du faux serment ici ?",
-    "a": "Que la section est répétée pour deux choses nouvelles : la confession et le principal avec un cinquième",
+    "q": "Selon Rachi, que montre la répétition de la section du voleur et du faux serment ici ?",
+    "a": "Que la section est répétée pour deux choses nouvelles : la confession et le principal avec un cinquième",
     "w": [
-     "Que la section est répétée pour deux choses connues : l'offrande et le serment",
-     "Que la section est répétée pour deux choses rares : le jeûne et la prière",
-     "Que la section est répétée pour deux choses graves : la mort et l'exil"
+     "Que la section est répétée pour deux choses connues : l'offrande et le serment",
+     "Que la section est répétée pour deux choses rares : le jeûne et la prière",
+     "Que la section est répétée pour deux choses graves : la mort et l'exil"
     ],
     "ref": "5:6",
     "proof": [
      "שנתחדשו בה"
     ],
-    "x": "Rachi sur Nombres 5:6 : la section du voleur et du faux serment est répétée ici pour deux innovations : la confession, et le principal avec le cinquième."
+    "x": "Rachi sur Nombres 5:6 : la section du voleur et du faux serment est répétée ici pour deux innovations : la confession, et le principal avec le cinquième."
    },
    {
-    "q": "Selon Rachi, pourquoi l'oblation de la femme soupçonnée est-elle d'orge ?",
+    "q": "Selon Rachi, pourquoi l'oblation de la femme soupçonnée est-elle d'orge ?",
     "a": "Parce qu'elle a agi comme une bête, et son offrande est une nourriture de bête",
     "w": [
      "Parce qu'elle a agi comme une pauvre, et son offrande est une nourriture de pauvre",
@@ -399,38 +399,38 @@
     "proof": [
      "עשתה מעשה בהמה"
     ],
-    "x": "Rachi sur Nombres 5:15 : l'orge et non le froment : elle a fait un acte de bête, son offrande est nourriture de bête."
+    "x": "Rachi sur Nombres 5:15 : l'orge et non le froment : elle a fait un acte de bête, son offrande est nourriture de bête."
    },
    {
-    "q": "Selon Rachi, pourquoi le pontife découvre-t-il la tête de la femme soupçonnée ?",
-    "a": "Pour l'humilier : pour les filles d'Israël, tête découverte est une honte",
+    "q": "Selon Rachi, pourquoi le pontife découvre-t-il la tête de la femme soupçonnée ?",
+    "a": "Pour l'humilier : pour les filles d'Israël, tête découverte est une honte",
     "w": [
-     "Pour la nourrir : pour les filles d'Israël, tête découverte est une joie",
-     "Pour la purifier : pour les filles d'Israël, tête découverte est un signe",
-     "Pour la bénir : pour les filles d'Israël, tête découverte est un honneur"
+     "Pour la nourrir : pour les filles d'Israël, tête découverte est une joie",
+     "Pour la purifier : pour les filles d'Israël, tête découverte est un signe",
+     "Pour la bénir : pour les filles d'Israël, tête découverte est un honneur"
     ],
     "ref": "5:18",
     "proof": [
      "גלוי הראש גנאי להן"
     ],
-    "x": "Rachi sur Nombres 5:18 : il défait la tresse de ses cheveux pour l'humilier : pour les filles d'Israël, la tête découverte est une honte."
+    "x": "Rachi sur Nombres 5:18 : il défait la tresse de ses cheveux pour l'humilier : pour les filles d'Israël, la tête découverte est une honte."
    },
    {
-    "q": "Selon Rachi, pourquoi les eaux sont-elles dites « amères » (hamerim) ?",
-    "a": "À cause de leur fin : elles seront amères pour la femme",
+    "q": "Selon Rachi, pourquoi les eaux sont-elles dites « amères » (hamerim) ?",
+    "a": "À cause de leur fin : elles seront amères pour la femme",
     "w": [
-     "À cause de leur goût : elles seront amères pour la bouche",
-     "À cause de leur source : elles seront amères pour la terre",
-     "À cause de leur couleur : elles seront amères pour l'œil"
+     "À cause de leur goût : elles seront amères pour la bouche",
+     "À cause de leur source : elles seront amères pour la terre",
+     "À cause de leur couleur : elles seront amères pour l'œil"
     ],
     "ref": "5:18",
     "proof": [
      "על שם סופן"
     ],
-    "x": "Rachi sur Nombres 5:18 : à cause de leur fin : elles lui seront amères."
+    "x": "Rachi sur Nombres 5:18 : à cause de leur fin : elles lui seront amères."
    },
    {
-    "q": "Selon Rachi, que veut dire « le jour où il l'oignit » pour les offrandes des phylarques ?",
+    "q": "Selon Rachi, que veut dire « le jour où il l'oignit » pour les offrandes des phylarques ?",
     "a": "Que le jour même où l'autel fut oint, ils l'offrirent",
     "w": [
      "Que le lendemain du jour où l'autel fut oint, ils l'offrirent",
@@ -441,7 +441,7 @@
     "proof": [
      "בו ביום שנמשח הקריב"
     ],
-    "x": "Rachi sur Nombres 7:84 : le jour même de l'onction, ils offrirent."
+    "x": "Rachi sur Nombres 7:84 : le jour même de l'onction, ils offrirent."
    }
   ]
  }

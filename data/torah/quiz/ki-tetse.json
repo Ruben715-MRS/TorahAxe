@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Combien de temps la captive pleure-t-elle son père et sa mère dans la maison de son nouveau mari ?",
+    "q": "Combien de temps la captive pleure-t-elle son père et sa mère dans la maison de son nouveau mari ?",
     "a": "Un mois entier",
     "w": [
      "Une semaine entière, dans la maison",
@@ -18,7 +18,7 @@
     "x": "Elle se rase la tête, se coupe les ongles et se dépouille de son vêtement de captive."
    },
    {
-    "q": "Que doit-on faire de la mère, quand on rencontre un nid d'oiseaux avec des petits ?",
+    "q": "Que doit-on faire de la mère, quand on rencontre un nid d'oiseaux avec des petits ?",
     "a": "La laisser envoler, mais on peut prendre les petits",
     "w": [
      "La prendre avec ses petits, sans autre souci",
@@ -32,7 +32,7 @@
     "x": "« De la sorte, tu seras heureux et tu verras se prolonger tes jours. »"
    },
    {
-    "q": "Que doit-on établir autour du toit d'une maison neuve ?",
+    "q": "Que doit-on établir autour du toit d'une maison neuve ?",
     "a": "Un appui, pour éviter une chute mortelle",
     "w": [
      "Une tente, pour éviter la chaleur excessive",
@@ -46,7 +46,7 @@
     "x": "Ainsi la maison n'est pas cause d'une mort, si quelqu'un venait à en tomber."
    },
    {
-    "q": "Quelle étoffe la Torah interdit-elle de porter ?",
+    "q": "Quelle étoffe la Torah interdit-elle de porter ?",
     "a": "Une étoffe mixte, mélangée de laine et de lin",
     "w": [
      "Une étoffe teinte d'azur et de pourpre en même temps",
@@ -60,7 +60,7 @@
     "x": "On ne laboure pas non plus avec un bœuf et un âne attelés ensemble."
    },
    {
-    "q": "Que la Torah interdit-elle de faire au bœuf qui foule le grain ?",
+    "q": "Que la Torah interdit-elle de faire au bœuf qui foule le grain ?",
     "a": "Le museler",
     "w": [
      "Le vendre",
@@ -74,7 +74,7 @@
     "x": "Il doit pouvoir manger pendant le travail."
    },
    {
-    "q": "Que fait-on du fils libertin et rebelle, sourd à la voix de son père et de sa mère ?",
+    "q": "Que fait-on du fils libertin et rebelle, sourd à la voix de son père et de sa mère ?",
     "a": "Les anciens de la ville le lapident",
     "w": [
      "Les anciens de la ville le chassent",
@@ -88,7 +88,7 @@
     "x": "Ses parents le traduisent devant le tribunal."
    },
    {
-    "q": "Que doit-on faire du bœuf ou de la brebis égarés de son frère ?",
+    "q": "Que doit-on faire du bœuf ou de la brebis égarés de son frère ?",
     "a": "Les ramener à son frère, sans s'en dérober",
     "w": [
      "Les garder pour soi, sans en parler",
@@ -102,7 +102,7 @@
     "x": "Il ne faut pas se dérober à eux."
    },
    {
-    "q": "Que doit-on faire aux quatre coins du vêtement dont on se couvre ?",
+    "q": "Que doit-on faire aux quatre coins du vêtement dont on se couvre ?",
     "a": "Des cordons en franges",
     "w": [
      "Des boutons en pierre",
@@ -116,7 +116,7 @@
     "x": "Ce sont les franges (tsitsit)."
    },
    {
-    "q": "Que ne doit-on pas exiger de son frère, en prêtant ?",
+    "q": "Que ne doit-on pas exiger de son frère, en prêtant ?",
     "a": "Des intérêts",
     "w": [
      "Des témoins",
@@ -130,7 +130,7 @@
     "x": "Ni pour argent, ni pour denrées."
    },
    {
-    "q": "Que peut-on manger en entrant dans la vigne de son prochain, sans les mettre dans son panier ?",
+    "q": "Que peut-on manger en entrant dans la vigne de son prochain, sans les mettre dans son panier ?",
     "a": "Des raisins à son appétit",
     "w": [
      "Des figues à sa guise",
@@ -146,7 +146,7 @@
   ],
   "2": [
    {
-    "q": "Quelle part de l'héritage doit recevoir le fils aîné, même s'il est de la femme dédaignée ?",
+    "q": "Quelle part de l'héritage doit recevoir le fils aîné, même s'il est de la femme dédaignée ?",
     "a": "Une part double dans tout son avoir",
     "w": [
      "La moitié de l'héritage, avant le partage",
@@ -160,8 +160,8 @@
     "x": "Il est le premier fruit de la force de son père."
    },
    {
-    "q": "Au bout de combien de générations l'Ammonite et le Moabite sont-ils admis dans l'assemblée du Seigneur ?",
-    "a": "Jamais : même après la dixième génération, ils sont exclus à perpétuité",
+    "q": "Au bout de combien de générations l'Ammonite et le Moabite sont-ils admis dans l'assemblée du Seigneur ?",
+    "a": "Jamais : même après la dixième génération, ils sont exclus à perpétuité",
     "w": [
      "Après la troisième génération, à condition de se convertir",
      "Après la septième génération, s'ils offrent un sacrifice",
@@ -174,7 +174,7 @@
     "x": "Ils ne vous ont pas offert le pain et l'eau, et ils ont stipendié Balaam."
    },
    {
-    "q": "Combien de temps le nouveau marié est-il dispensé de l'armée et de toute corvée ?",
+    "q": "Combien de temps le nouveau marié est-il dispensé de l'armée et de toute corvée ?",
     "a": "Un an",
     "w": [
      "Un mois",
@@ -188,7 +188,7 @@
     "x": "Il peut vaquer librement à son intérieur et rendre heureuse la femme qu'il a prise."
    },
    {
-    "q": "Quand doit-on rendre à un pauvre le vêtement qu'il avait donné en gage ?",
+    "q": "Quand doit-on rendre à un pauvre le vêtement qu'il avait donné en gage ?",
     "a": "Au coucher du soleil, pour qu'il puisse reposer sous sa couverture",
     "w": [
      "Au lever du soleil, pour qu'il puisse partir au travail",
@@ -202,7 +202,7 @@
     "x": "Cela sera compté comme une bonne œuvre devant l'Éternel."
    },
    {
-    "q": "Quel peuple s'est jeté sur les traînards d'Israël, par derrière, au sortir d'Égypte ?",
+    "q": "Quel peuple s'est jeté sur les traînards d'Israël, par derrière, au sortir d'Égypte ?",
     "a": {
      "t": "Amalec",
      "he": "עֲמָלֵק"
@@ -225,10 +225,10 @@
     "proof": [
      "Amalec"
     ],
-    "x": "Il ne craignait pas Dieu : Israël devra effacer sa mémoire."
+    "x": "Il ne craignait pas Dieu : Israël devra effacer sa mémoire."
    },
    {
-    "q": "Que fait la captive, une fois dans la maison, avant d'être prise pour épouse ?",
+    "q": "Que fait la captive, une fois dans la maison, avant d'être prise pour épouse ?",
     "a": "Elle rase sa tête et coupe ses ongles",
     "w": [
      "Elle brûle ses habits et lave ses cheveux",
@@ -242,12 +242,12 @@
     "x": "Elle se dépouille aussi de son vêtement de captive."
    },
    {
-    "q": "Que dit la Torah de l'Édomite et de l'Égyptien ?",
-    "a": "Qu'on ne doit pas les avoir en horreur : l'un est un frère, l'autre a accueilli Israël",
+    "q": "Que dit la Torah de l'Édomite et de l'Égyptien ?",
+    "a": "Qu'on ne doit pas les avoir en horreur : l'un est un frère, l'autre a accueilli Israël",
     "w": [
-     "Qu'on doit les chasser du camp : l'un est un ennemi, l'autre a trahi Israël",
-     "Qu'on doit les compter parmi les siens : l'un est un parent, l'autre a battu Israël",
-     "Qu'on doit les craindre à jamais : l'un est un guerrier, l'autre a vaincu Israël"
+     "Qu'on doit les chasser du camp : l'un est un ennemi, l'autre a trahi Israël",
+     "Qu'on doit les compter parmi les siens : l'un est un parent, l'autre a battu Israël",
+     "Qu'on doit les craindre à jamais : l'un est un guerrier, l'autre a vaincu Israël"
     ],
     "ref": "23:8",
     "proof": [
@@ -256,7 +256,7 @@
     "x": "Israël a séjourné dans le pays d'Égypte."
    },
    {
-    "q": "Que doit écrire l'homme qui renvoie sa femme, qui a cessé de lui plaire ?",
+    "q": "Que doit écrire l'homme qui renvoie sa femme, qui a cessé de lui plaire ?",
     "a": "Un libelle de divorce",
     "w": [
      "Un acte de vente",
@@ -270,7 +270,7 @@
     "x": "Il le lui remet."
    },
    {
-    "q": "Que ne doit-on pas saisir comme gage, parce que ce serait prendre la vie en gage ?",
+    "q": "Que ne doit-on pas saisir comme gage, parce que ce serait prendre la vie en gage ?",
     "a": "Une meule inférieure ni une meule courante",
     "w": [
      "Un lit ni une couverture",
@@ -284,7 +284,7 @@
     "x": "On ne prend pas en gage ce qui sert à nourrir."
    },
    {
-    "q": "Que doit-on faire d'une javelle oubliée dans son champ, lors de la moisson ?",
+    "q": "Que doit-on faire d'une javelle oubliée dans son champ, lors de la moisson ?",
     "a": "La laisser à l'étranger, à l'orphelin et à la veuve",
     "w": [
      "La reprendre pour soi, avant le soir",
@@ -300,7 +300,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, pourquoi la Torah autorise-t-elle d'épouser une captive de guerre ?",
+    "q": "Selon Rachi, pourquoi la Torah autorise-t-elle d'épouser une captive de guerre ?",
     "a": "Seulement pour répondre au mauvais penchant, car sinon on la prendrait de façon interdite",
     "w": [
      "Parce que la captive devient aussitôt israélite",
@@ -311,10 +311,10 @@
     "proof": [
      "כנגד יצר הרע"
     ],
-    "x": "Rachi sur Deutéronome 21:11 : la Torah n'a parlé qu'en réponse au mauvais penchant ; mais s'il la prend, il finira par la haïr."
+    "x": "Rachi sur Deutéronome 21:11 : la Torah n'a parlé qu'en réponse au mauvais penchant ; mais s'il la prend, il finira par la haïr."
    },
    {
-    "q": "Selon Rachi, que montre le lien entre la mitsva du nid et celle du parapet ?",
+    "q": "Selon Rachi, que montre le lien entre la mitsva du nid et celle du parapet ?",
     "a": "Qu'une mitsva en amène une autre",
     "w": [
      "Qu'une faute en amène une autre",
@@ -325,11 +325,11 @@
     "proof": [
      "מצוה גוררת מצוה"
     ],
-    "x": "Rachi sur Deutéronome 22:8 : si tu as accompli la mitsva du nid, tu bâtiras une maison neuve et tu accompliras celle du parapet : une mitsva en entraîne une autre."
+    "x": "Rachi sur Deutéronome 22:8 : si tu as accompli la mitsva du nid, tu bâtiras une maison neuve et tu accompliras celle du parapet : une mitsva en entraîne une autre."
    },
    {
-    "q": "Selon Rachi, que signifie le mot « chaatnez » ?",
-    "a": "Un mot composé : étoffe cardée, filée et tissée",
+    "q": "Selon Rachi, que signifie le mot « chaatnez » ?",
+    "a": "Un mot composé : étoffe cardée, filée et tissée",
     "w": [
      "Un mot qui signifie mélange de laine et de poil",
      "Un mot qui signifie étoffe teinte en secret",
@@ -339,10 +339,10 @@
     "proof": [
      "שוע טווי ונוז"
     ],
-    "x": "Rachi sur Deutéronome 22:11 : langage de mélange ; les Sages l'expliquent : « shou'a » (cardé), « tavoui » (filé), « nouz » (tissé)."
+    "x": "Rachi sur Deutéronome 22:11 : langage de mélange ; les Sages l'expliquent : « shou'a » (cardé), « tavoui » (filé), « nouz » (tissé)."
    },
    {
-    "q": "Selon Rachi, que signifie « il réjouira sa femme » pour le nouveau marié ?",
+    "q": "Selon Rachi, que signifie « il réjouira sa femme » pour le nouveau marié ?",
     "a": "Qu'il doit rendre sa femme heureuse",
     "w": [
      "Qu'il doit l'emmener en voyage",
@@ -353,10 +353,10 @@
     "proof": [
      "ישמח את אשתו"
     ],
-    "x": "Rachi sur Deutéronome 24:5 : « il réjouira sa femme » ; celui qui traduit « et il se réjouira avec sa femme » se trompe."
+    "x": "Rachi sur Deutéronome 24:5 : « il réjouira sa femme » ; celui qui traduit « et il se réjouira avec sa femme » se trompe."
    },
    {
-    "q": "Selon Rachi, que doit craindre celui qui triche sur les mesures et les poids ?",
+    "q": "Selon Rachi, que doit craindre celui qui triche sur les mesures et les poids ?",
     "a": "Une attaque de l'ennemi, comme Amalec",
     "w": [
      "Une famine dans le pays",
@@ -367,10 +367,10 @@
     "proof": [
      "מאזני מרמה"
     ],
-    "x": "Rachi sur Deutéronome 25:17 : si tu as triché sur les mesures et les poids, crains l'excitation de l'ennemi : « la balance fausse est une abomination » ; et ensuite vient l'orgueilleux."
+    "x": "Rachi sur Deutéronome 25:17 : si tu as triché sur les mesures et les poids, crains l'excitation de l'ennemi : « la balance fausse est une abomination » ; et ensuite vient l'orgueilleux."
    },
    {
-    "q": "Selon Rachi, que signifie « libertin » (sorer) dans le fils libertin et rebelle ?",
+    "q": "Selon Rachi, que signifie « libertin » (sorer) dans le fils libertin et rebelle ?",
     "a": "Celui qui s'écarte du chemin",
     "w": [
      "Celui qui rejette la loi",
@@ -381,10 +381,10 @@
     "proof": [
      "סר מן הדרך"
     ],
-    "x": "Rachi sur Deutéronome 21:18 : « sorer » : celui qui s'est écarté du chemin."
+    "x": "Rachi sur Deutéronome 21:18 : « sorer » : celui qui s'est écarté du chemin."
    },
    {
-    "q": "Selon Rachi, que signifie « tu te déroberas » (vehit'alamta) à propos de l'objet perdu ?",
+    "q": "Selon Rachi, que signifie « tu te déroberas » (vehit'alamta) à propos de l'objet perdu ?",
     "a": "Tu fermeras les yeux, comme si tu ne le voyais pas",
     "w": [
      "Tu ouvriras la main, comme si tu le prenais",
@@ -395,10 +395,10 @@
     "proof": [
      "כובש עין כאלו אינו רואהו"
     ],
-    "x": "Rachi sur Deutéronome 22:1 : il ferme les yeux, comme s'il ne le voyait pas."
+    "x": "Rachi sur Deutéronome 22:1 : il ferme les yeux, comme s'il ne le voyait pas."
    },
    {
-    "q": "Selon Rachi, que sont les « mélanges » (kilayim) dans la vigne ?",
+    "q": "Selon Rachi, que sont les « mélanges » (kilayim) dans la vigne ?",
     "a": "Du blé, de l'orge et un pépin de raisin, dans une poignée",
     "w": [
      "De l'orge, du seigle et un grain de blé, dans un champ",
@@ -409,24 +409,24 @@
     "proof": [
      "חטה ושעורה וחרצן"
     ],
-    "x": "Rachi sur Deutéronome 22:9 : du blé, de l'orge et un pépin de raisin, jetés d'une poignée."
+    "x": "Rachi sur Deutéronome 22:9 : du blé, de l'orge et un pépin de raisin, jetés d'une poignée."
    },
    {
-    "q": "Selon Rachi, que signifie « salaire d'une prostituée » (etnan zona) ?",
-    "a": "Un agneau qu'on lui a donné : il est impropre au sacrifice",
+    "q": "Selon Rachi, que signifie « salaire d'une prostituée » (etnan zona) ?",
+    "a": "Un agneau qu'on lui a donné : il est impropre au sacrifice",
     "w": [
-     "Un bœuf qu'on lui a vendu : il est interdit à la vente",
-     "Un chevreau qu'on lui a pris : il est étranger à l'autel",
-     "Un bélier qu'on lui a prêté : il est destiné à la dîme"
+     "Un bœuf qu'on lui a vendu : il est interdit à la vente",
+     "Un chevreau qu'on lui a pris : il est étranger à l'autel",
+     "Un bélier qu'on lui a prêté : il est destiné à la dîme"
     ],
     "ref": "23:19",
     "proof": [
      "נתן לה טלה באתננה פסול להקרבה"
     ],
-    "x": "Rachi sur Deutéronome 23:19 : s'il lui a donné un agneau en salaire, il est impropre à l'offrande."
+    "x": "Rachi sur Deutéronome 23:19 : s'il lui a donné un agneau en salaire, il est impropre à l'offrande."
    },
    {
-    "q": "Selon Rachi, que signifie « les pères ne seront pas mis à mort pour les fils » ?",
+    "q": "Selon Rachi, que signifie « les pères ne seront pas mis à mort pour les fils » ?",
     "a": "Pas sur le témoignage de leurs fils",
     "w": [
      "Pas pour la faute de leurs fils",
@@ -437,7 +437,7 @@
     "proof": [
      "בעדות בנים"
     ],
-    "x": "Rachi sur Deutéronome 24:16 : pas sur le témoignage des fils ; pour leur faute, il est déjà dit : « chacun mourra pour son péché »."
+    "x": "Rachi sur Deutéronome 24:16 : pas sur le témoignage des fils ; pour leur faute, il est déjà dit : « chacun mourra pour son péché »."
    }
   ]
  }

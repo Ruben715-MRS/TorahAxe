@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Combien de lampes Aaron dispose-t-il face au candélabre ?",
+    "q": "Combien de lampes Aaron dispose-t-il face au candélabre ?",
     "a": "Sept lampes",
     "w": [
      "Six lampes, une pour chaque branche",
@@ -18,7 +18,7 @@
     "x": "Elles projettent la lumière vis-à-vis de la face du candélabre."
    },
    {
-    "q": "À partir de quel âge un Lévite est-il admis au service de la tente d'assignation ?",
+    "q": "À partir de quel âge un Lévite est-il admis au service de la tente d'assignation ?",
     "a": "À partir de vingt-cinq ans",
     "w": [
      "À partir de treize ans, âge de la majorité",
@@ -29,10 +29,10 @@
     "proof": [
      "vingt-cinq ans"
     ],
-    "x": "Ceci concerne les Lévites : à cinquante ans, ils se retirent du service."
+    "x": "Ceci concerne les Lévites : à cinquante ans, ils se retirent du service."
    },
    {
-    "q": "Que doit fabriquer Moïse pour convoquer la communauté et faire décamper les légions ?",
+    "q": "Que doit fabriquer Moïse pour convoquer la communauté et faire décamper les légions ?",
     "a": "Deux trompettes d'argent, d'une seule pièce",
     "w": [
      "Deux cors de bélier, sertis d'argent",
@@ -46,7 +46,7 @@
     "x": "Elles seront façonnées d'une seule pièce."
    },
    {
-    "q": "Comment la Torah décrit-elle Moïse ?",
+    "q": "Comment la Torah décrit-elle Moïse ?",
     "a": "Fort humble, plus qu'aucun homme sur la terre",
     "w": [
      "Fort savant, plus qu'aucun homme sur la terre",
@@ -60,7 +60,7 @@
     "x": "Cette phrase suit la médisance de Miryam et d'Aaron."
    },
    {
-    "q": "Combien de jours Miryam est-elle séquestrée hors du camp, après avoir été frappée de lèpre ?",
+    "q": "Combien de jours Miryam est-elle séquestrée hors du camp, après avoir été frappée de lèpre ?",
     "a": "Sept jours",
     "w": [
      "Trois jours",
@@ -74,12 +74,12 @@
     "x": "Le peuple ne repart que lorsque Miryam est réintégrée."
    },
    {
-    "q": "Combien de jeunes taureaux les Lévites prennent-ils pour leur purification, avec leur oblation ?",
-    "a": "Deux : l'un expiatoire, l'autre holocauste",
+    "q": "Combien de jeunes taureaux les Lévites prennent-ils pour leur purification, avec leur oblation ?",
+    "a": "Deux : l'un expiatoire, l'autre holocauste",
     "w": [
-     "Un seul : expiatoire et holocauste ensemble",
-     "Trois : deux expiatoires et un holocauste",
-     "Sept : un pour chaque Lévite en chef"
+     "Un seul : expiatoire et holocauste ensemble",
+     "Trois : deux expiatoires et un holocauste",
+     "Sept : un pour chaque Lévite en chef"
     ],
     "ref": "8:8",
     "proof": [
@@ -88,7 +88,7 @@
     "x": "Les Lévites appuient leurs mains sur leur tête."
    },
    {
-    "q": "À quoi ressemblait la nuée du soir, au-dessus du tabernacle ?",
+    "q": "À quoi ressemblait la nuée du soir, au-dessus du tabernacle ?",
     "a": "À un météore de feu, jusqu'au matin",
     "w": [
      "À un nuage de brume, jusqu'au matin",
@@ -102,7 +102,7 @@
     "x": "Le jour où l'on eut érigé le tabernacle, la nuée le couvrit."
    },
    {
-    "q": "Que font les enfants d'Israël, chaque fois que la nuée s'élève de dessus la tente ?",
+    "q": "Que font les enfants d'Israël, chaque fois que la nuée s'élève de dessus la tente ?",
     "a": "Ils lèvent le camp",
     "w": [
      "Ils dressent le camp",
@@ -116,21 +116,21 @@
     "x": "Ils s'arrêtent là où se fixe la nuée."
    },
    {
-    "q": "Que disait Moïse, quand l'arche partait ?",
-    "a": "« Lève-toi, Éternel ! que tes ennemis soient dissipés »",
+    "q": "Que disait Moïse, quand l'arche partait ?",
+    "a": "« Lève-toi, Éternel ! que tes ennemis soient dissipés »",
     "w": [
-     "« Marche, Éternel ! que tes ennemis soient confondus »",
-     "« Réponds, Éternel ! que tes ennemis soient écrasés »",
-     "« Garde-nous, Éternel ! que tes ennemis soient chassés »"
+     "« Marche, Éternel ! que tes ennemis soient confondus »",
+     "« Réponds, Éternel ! que tes ennemis soient écrasés »",
+     "« Garde-nous, Éternel ! que tes ennemis soient chassés »"
     ],
     "ref": "10:35",
     "proof": [
      "Lève-toi, Éternel"
     ],
-    "x": "« Que tes adversaires fuient de devant ta face ! »"
+    "x": "« Que tes adversaires fuient de devant ta face ! »"
    },
    {
-    "q": "De quoi le peuple se souvient-il, avec nostalgie, quand il réclame de la viande ?",
+    "q": "De quoi le peuple se souvient-il, avec nostalgie, quand il réclame de la viande ?",
     "a": "Du poisson, des concombres, des melons, des poireaux, des oignons et de l'ail",
     "w": [
      "Du pain, du vin, de l'huile, du miel, des figues et des dattes",
@@ -147,7 +147,7 @@
   ],
   "2": [
    {
-    "q": "À quelle date ceux qui n'ont pu faire la Pâque, souillés ou en voyage lointain, la font-ils ?",
+    "q": "À quelle date ceux qui n'ont pu faire la Pâque, souillés ou en voyage lointain, la font-ils ?",
     "a": "Au deuxième mois, le quatorzième jour, vers le soir",
     "w": [
      "Au premier mois, le quinzième jour, au matin",
@@ -161,7 +161,7 @@
     "x": "Ils la mangent avec des azymes et des herbes amères."
    },
    {
-    "q": "Combien d'anciens Moïse doit-il assembler devant la tente d'assignation ?",
+    "q": "Combien d'anciens Moïse doit-il assembler devant la tente d'assignation ?",
     "a": "Soixante-dix hommes",
     "w": [
      "Douze hommes, un par tribu",
@@ -175,7 +175,7 @@
     "x": "Dieu détourne une partie de l'esprit de Moïse et la reporte sur eux."
    },
    {
-    "q": "Qui prophétise dans le camp avec Médad, selon le jeune homme qui l'annonce à Moïse ?",
+    "q": "Qui prophétise dans le camp avec Médad, selon le jeune homme qui l'annonce à Moïse ?",
     "a": {
      "t": "Eldad",
      "he": "אֶלְדָּד"
@@ -201,7 +201,7 @@
     "x": "Un jeune homme court l'annoncer à Moïse."
    },
    {
-    "q": "Combien d'omer celui qui en recueillit le moins ramasse-t-il de cailles ?",
+    "q": "Combien d'omer celui qui en recueillit le moins ramasse-t-il de cailles ?",
     "a": "Dix omer",
     "w": [
      "Un seul omer",
@@ -215,7 +215,7 @@
     "x": "Le peuple ramasse les cailles tout ce jour-là, toute la nuit et toute la journée du lendemain."
    },
    {
-    "q": "À quelle hauteur les cailles tombent-elles sur le sol autour du camp ?",
+    "q": "À quelle hauteur les cailles tombent-elles sur le sol autour du camp ?",
     "a": "Environ deux coudées",
     "w": [
      "Environ une coudée seulement",
@@ -229,7 +229,7 @@
     "x": "Un vent les suscite du côté de la mer, dans un rayon d'une journée de part et d'autre."
    },
    {
-    "q": "Comment l'Éternel se manifeste-t-il au prophète ordinaire, selon ses paroles à Miryam et Aaron ?",
+    "q": "Comment l'Éternel se manifeste-t-il au prophète ordinaire, selon ses paroles à Miryam et Aaron ?",
     "a": "Par une vision, et en songe",
     "w": [
      "Par une voix, et en nuée",
@@ -244,7 +244,7 @@
     "x": "Moïse est traité à part."
    },
    {
-    "q": "Comment l'Éternel parle-t-il à Moïse, selon sa réponse ?",
+    "q": "Comment l'Éternel parle-t-il à Moïse, selon sa réponse ?",
     "a": "Face à face, dans une claire apparition et sans énigmes",
     "w": [
      "De loin, dans une nuée épaisse et avec énigmes",
@@ -259,21 +259,21 @@
     "x": "C'est l'image de Dieu même qu'il contemple."
    },
    {
-    "q": "Que dit Moïse, quand Josué lui demande d'interdire à Eldad et Médad de prophétiser ?",
-    "a": "« Plût au Ciel que tout le peuple fût prophète ! »",
+    "q": "Que dit Moïse, quand Josué lui demande d'interdire à Eldad et Médad de prophétiser ?",
+    "a": "« Plût au Ciel que tout le peuple fût prophète ! »",
     "w": [
-     "« Plût au Ciel que tout le peuple se taise ! »",
-     "« Plût au Ciel que tout le peuple soit roi ! »",
-     "« Plût au Ciel que tout le peuple soit prêtre ! »"
+     "« Plût au Ciel que tout le peuple se taise ! »",
+     "« Plût au Ciel que tout le peuple soit roi ! »",
+     "« Plût au Ciel que tout le peuple soit prêtre ! »"
     ],
     "ref": "11:29",
     "proof": [
      "tout le peuple de Dieu se composât de prophètes"
     ],
-    "x": "« Que l'Éternel fit reposer son esprit sur eux ! »"
+    "x": "« Que l'Éternel fit reposer son esprit sur eux ! »"
    },
    {
-    "q": "Combien d'hommes composent le peuple, selon Moïse, qui doutait de pouvoir leur donner de la viande ?",
+    "q": "Combien d'hommes composent le peuple, selon Moïse, qui doutait de pouvoir leur donner de la viande ?",
     "a": "Six cent mille voyageurs",
     "w": [
      "Trois cent mille voyageurs",
@@ -287,12 +287,12 @@
     "x": "Il dit qu'on ne peut leur donner de la viande pour un mois entier."
    },
    {
-    "q": "Que demande Moïse à Dieu pour Miryam frappée de lèpre ?",
-    "a": "« Seigneur, oh ! Guéris-la, de grâce ! »",
+    "q": "Que demande Moïse à Dieu pour Miryam frappée de lèpre ?",
+    "a": "« Seigneur, oh ! Guéris-la, de grâce ! »",
     "w": [
-     "« Seigneur, oh ! Pardonne-la, de grâce ! »",
-     "« Seigneur, oh ! Éloigne-la, de grâce ! »",
-     "« Seigneur, oh ! Éclaire-la, de grâce ! »"
+     "« Seigneur, oh ! Pardonne-la, de grâce ! »",
+     "« Seigneur, oh ! Éloigne-la, de grâce ! »",
+     "« Seigneur, oh ! Éclaire-la, de grâce ! »"
     ],
     "ref": "12:13",
     "proof": [
@@ -303,7 +303,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, pourquoi la section du candélabre suit-elle celle des offrandes des phylarques ?",
+    "q": "Selon Rachi, pourquoi la section du candélabre suit-elle celle des offrandes des phylarques ?",
     "a": "Parce qu'Aaron était affligé de n'avoir pas pris part à l'inauguration, et Dieu lui promet une part plus grande",
     "w": [
      "Parce que les chefs avaient offert le candélabre lui-même",
@@ -314,10 +314,10 @@
     "proof": [
      "חייך שלך גדולה משלהם"
     ],
-    "x": "Rachi sur Nombres 8:2 : Aaron se découragea en voyant l'inauguration des chefs ; Dieu lui dit : « par ta vie, la tienne est plus grande que la leur : tu allumes et prépares les lampes »."
+    "x": "Rachi sur Nombres 8:2 : Aaron se découragea en voyant l'inauguration des chefs ; Dieu lui dit : « par ta vie, la tienne est plus grande que la leur : tu allumes et prépares les lampes »."
    },
    {
-    "q": "Selon Rachi, que signifie « voici l'ouvrage du candélabre » (vezeh), à propos du candélabre ?",
+    "q": "Selon Rachi, que signifie « voici l'ouvrage du candélabre » (vezeh), à propos du candélabre ?",
     "a": "Que Dieu le lui a montré du doigt, car Moïse avait de la peine à le comprendre",
     "w": [
      "Que Moïse l'a taillé de ses propres mains dans l'or",
@@ -329,10 +329,10 @@
      "נתקשה",
      "באצבע"
     ],
-    "x": "Rachi sur Nombres 8:4 : Dieu le lui a montré du doigt car Moïse avait eu de la peine à le réaliser ; c'est pourquoi « et ceci »."
+    "x": "Rachi sur Nombres 8:4 : Dieu le lui a montré du doigt car Moïse avait eu de la peine à le réaliser ; c'est pourquoi « et ceci »."
    },
    {
-    "q": "Selon Rachi, que signifie « le peuple fut comme des gens qui se plaignent » (kemitonenim) ?",
+    "q": "Selon Rachi, que signifie « le peuple fut comme des gens qui se plaignent » (kemitonenim) ?",
     "a": "Qu'ils cherchaient un prétexte pour se détourner de Dieu",
     "w": [
      "Qu'ils se plaignaient de la fatigue du voyage seulement",
@@ -343,10 +343,10 @@
     "proof": [
      "עלילה"
     ],
-    "x": "Rachi sur Nombres 11:1 : « mitonenim » est un langage de prétexte : ils cherchaient un prétexte pour s'éloigner de Dieu."
+    "x": "Rachi sur Nombres 11:1 : « mitonenim » est un langage de prétexte : ils cherchaient un prétexte pour s'éloigner de Dieu."
    },
    {
-    "q": "Selon Rachi, comment Miryam a-t-elle appris que Moïse s'était séparé de sa femme ?",
+    "q": "Selon Rachi, comment Miryam a-t-elle appris que Moïse s'était séparé de sa femme ?",
     "a": "Elle était à côté de Tsippora quand on annonça à Moïse qu'Eldad et Médad prophétisaient",
     "w": [
      "Elle l'a vu elle-même en passant devant sa tente",
@@ -358,10 +358,10 @@
      "צפורה",
      "אלדד ומידד"
     ],
-    "x": "Rachi sur Nombres 12:1 : rabbi Nathan dit : Miryam était à côté de Tsippora quand on dit à Moïse « Eldad et Médad prophétisent »."
+    "x": "Rachi sur Nombres 12:1 : rabbi Nathan dit : Miryam était à côté de Tsippora quand on dit à Moïse « Eldad et Médad prophétisent »."
    },
    {
-    "q": "Selon Rachi, pourquoi Moïse prie-t-il « qu'elle ne soit pas comme un mort » ?",
+    "q": "Selon Rachi, pourquoi Moïse prie-t-il « qu'elle ne soit pas comme un mort » ?",
     "a": "Parce que le lépreux est considéré comme un mort",
     "w": [
      "Parce que Miryam était sur le point de mourir",
@@ -372,10 +372,10 @@
     "proof": [
      "המצרע חשוב כמת"
     ],
-    "x": "Rachi sur Nombres 12:12 : le lépreux est considéré comme un mort ; comme le mort, il rend impur par l'entrée sous son toit."
+    "x": "Rachi sur Nombres 12:12 : le lépreux est considéré comme un mort ; comme le mort, il rend impur par l'entrée sous son toit."
    },
    {
-    "q": "Selon Rachi, que signifie « quand tu feras monter » (behaalotekha) les lampes ?",
+    "q": "Selon Rachi, que signifie « quand tu feras monter » (behaalotekha) les lampes ?",
     "a": "Qu'on doit allumer jusqu'à ce que la flamme monte d'elle-même",
     "w": [
      "Qu'on doit étendre jusqu'à ce que la mèche brûle d'elle-même",
@@ -386,10 +386,10 @@
     "proof": [
      "שתהא שלהבת עולה מאליה"
     ],
-    "x": "Rachi sur Nombres 8:2 : un langage de montée : il faut allumer jusqu'à ce que la flamme monte d'elle-même."
+    "x": "Rachi sur Nombres 8:2 : un langage de montée : il faut allumer jusqu'à ce que la flamme monte d'elle-même."
    },
    {
-    "q": "Selon Rachi, comment sont disposées les sept lampes ?",
+    "q": "Selon Rachi, comment sont disposées les sept lampes ?",
     "a": "Les mèches des six lampes latérales se tournent vers la lampe du milieu",
     "w": [
      "Les mèches des six lampes latérales se tournent vers l'extérieur, vers le peuple",
@@ -400,10 +400,10 @@
     "proof": [
      "למול האמצעי"
     ],
-    "x": "Rachi sur Nombres 8:2 : trois à l'est tournées vers celle du milieu, trois à l'ouest de même, pour qu'on ne dise pas qu'il en avait besoin pour sa lumière."
+    "x": "Rachi sur Nombres 8:2 : trois à l'est tournées vers celle du milieu, trois à l'ouest de même, pour qu'on ne dise pas qu'il en avait besoin pour sa lumière."
    },
    {
-    "q": "Selon Rachi, que signifient les signes que Dieu a placés devant et derrière le passage « quand l'arche partait » ?",
+    "q": "Selon Rachi, que signifient les signes que Dieu a placés devant et derrière le passage « quand l'arche partait » ?",
     "a": "Que ce passage n'est pas à sa place",
     "w": [
      "Que ce passage est le plus important",
@@ -414,10 +414,10 @@
     "proof": [
      "אין זה מקומו"
     ],
-    "x": "Rachi sur Nombres 10:35 : il a fait des signes devant et derrière, pour dire que ce n'est pas sa place."
+    "x": "Rachi sur Nombres 10:35 : il a fait des signes devant et derrière, pour dire que ce n'est pas sa place."
    },
    {
-    "q": "Selon Rachi, que veut dire « êtes-vous jaloux pour moi » (hamekanne atah li) ?",
+    "q": "Selon Rachi, que veut dire « êtes-vous jaloux pour moi » (hamekanne atah li) ?",
     "a": "Es-tu jaloux à ma place, par zèle pour moi",
     "w": [
      "Es-tu jaloux de ma place, par envie de moi",
@@ -428,21 +428,21 @@
     "proof": [
      "המקנא אתה לי"
     ],
-    "x": "Rachi sur Nombres 11:29 : est-ce que tu es zélé pour moi ? « li » signifie à ma place."
+    "x": "Rachi sur Nombres 11:29 : est-ce que tu es zélé pour moi ? « li » signifie à ma place."
    },
    {
-    "q": "Selon Rachi, que signifie « mon serviteur Moïse » (beavdi bemoshe) ?",
-    "a": "Que, même sans être Moïse, il est mon serviteur : vous deviez le craindre",
+    "q": "Selon Rachi, que signifie « mon serviteur Moïse » (beavdi bemoshe) ?",
+    "a": "Que, même sans être Moïse, il est mon serviteur : vous deviez le craindre",
     "w": [
-     "Que, même sans être mon serviteur, il est Moïse : vous deviez l'aimer",
-     "Que, même sans être Moïse, il est mon prophète : vous deviez le suivre",
-     "Que, même sans être mon serviteur, il est votre frère : vous deviez l'écouter"
+     "Que, même sans être mon serviteur, il est Moïse : vous deviez l'aimer",
+     "Que, même sans être Moïse, il est mon prophète : vous deviez le suivre",
+     "Que, même sans être mon serviteur, il est votre frère : vous deviez l'écouter"
     ],
     "ref": "12:8",
     "proof": [
      "בעבדי אע\"פ שאינו משה"
     ],
-    "x": "Rachi sur Nombres 12:8 : même s'il n'était pas Moïse, vous deviez le craindre, parce qu'il est mon serviteur."
+    "x": "Rachi sur Nombres 12:8 : même s'il n'était pas Moïse, vous deviez le craindre, parce qu'il est mon serviteur."
    }
   ]
  }

@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "En quoi les eaux du fleuve se changent-elles quand Aaron les frappe avec la verge ?",
+    "q": "En quoi les eaux du fleuve se changent-elles quand Aaron les frappe avec la verge ?",
     "a": "En sang",
     "w": [
      "En huile",
@@ -15,10 +15,10 @@
     "proof": [
      "sang"
     ],
-    "x": "Les poissons du fleuve moururent, le fleuve devint infect : il n'y eut que du sang dans tout le pays d'Égypte."
+    "x": "Les poissons du fleuve moururent, le fleuve devint infect : il n'y eut que du sang dans tout le pays d'Égypte."
    },
    {
-    "q": "Quelle plaie succède à celle du sang ?",
+    "q": "Quelle plaie succède à celle du sang ?",
     "a": "Les grenouilles",
     "w": [
      "La vermine",
@@ -29,10 +29,10 @@
     "proof": [
      "grenouilles"
     ],
-    "x": "Aaron dirigea sa main sur les eaux de l'Égypte ; les grenouilles montèrent et envahirent le pays."
+    "x": "Aaron dirigea sa main sur les eaux de l'Égypte ; les grenouilles montèrent et envahirent le pays."
    },
    {
-    "q": "Quel âge Moïse a-t-il lorsqu'ils parlent à Pharaon ?",
+    "q": "Quel âge Moïse a-t-il lorsqu'ils parlent à Pharaon ?",
     "a": "Quatre-vingts ans",
     "w": [
      "Quarante ans",
@@ -46,7 +46,7 @@
     "x": "Moïse était âgé de quatre-vingts ans et Aaron de quatre-vingt-trois ans."
    },
    {
-    "q": "Quelle province d'Égypte est épargnée par la grêle ?",
+    "q": "Quelle province d'Égypte est épargnée par la grêle ?",
     "a": {
      "t": "Gessen",
      "he": "גֹּשֶׁן"
@@ -72,7 +72,7 @@
     "x": "La seule province de Gessen, où habitaient les enfants d'Israël, fut exempte de la grêle."
    },
    {
-    "q": "Comment s'appelle la mère d'Aaron et de Moïse ?",
+    "q": "Comment s'appelle la mère d'Aaron et de Moïse ?",
     "a": {
      "t": "Jocabed",
      "he": "יוֹכֶבֶד"
@@ -95,10 +95,10 @@
     "proof": [
      "Jocabed"
     ],
-    "x": "Amram choisit Jocabed, sa tante, pour épouse ; elle lui enfanta Aaron et Moïse."
+    "x": "Amram choisit Jocabed, sa tante, pour épouse ; elle lui enfanta Aaron et Moïse."
    },
    {
-    "q": "Que prennent Moïse et Aaron pour provoquer l'éruption sur les hommes et les bêtes ?",
+    "q": "Que prennent Moïse et Aaron pour provoquer l'éruption sur les hommes et les bêtes ?",
     "a": "Une poignée de suie de fournaise",
     "w": [
      "Une poignée de cendres de l'autel",
@@ -112,12 +112,12 @@
     "x": "Moïse la lance vers le ciel, devant Pharaon."
    },
    {
-    "q": "Comment l'Éternel décrit-il le cœur de Pharaon ?",
-    "a": "Opiniâtre : il refuse de laisser partir le peuple",
+    "q": "Comment l'Éternel décrit-il le cœur de Pharaon ?",
+    "a": "Opiniâtre : il refuse de laisser partir le peuple",
     "w": [
-     "Faible : il hésite à laisser partir le peuple",
-     "Ouvert : il consent à laisser partir le peuple",
-     "Fermé : il ignore la demande du peuple"
+     "Faible : il hésite à laisser partir le peuple",
+     "Ouvert : il consent à laisser partir le peuple",
+     "Fermé : il ignore la demande du peuple"
     ],
     "ref": "7:14",
     "proof": [
@@ -126,7 +126,7 @@
     "x": "Dieu lui envoie Moïse au bord du fleuve."
    },
    {
-    "q": "Quelle est l'épouse d'Aaron, fille d'Amminadab et sœur de Nahchôn ?",
+    "q": "Quelle est l'épouse d'Aaron, fille d'Amminadab et sœur de Nahchôn ?",
     "a": {
      "t": "Élichéba",
      "he": "אֱלִישֶׁבַע"
@@ -152,7 +152,7 @@
     "x": "Elle lui enfante Nadab, Abihou, Éléazar et Ithamar."
    },
    {
-    "q": "Que dit Moïse à Pharaon pour qu'il sache que nul n'égale l'Éternel ?",
+    "q": "Que dit Moïse à Pharaon pour qu'il sache que nul n'égale l'Éternel ?",
     "a": "« Soit fait selon ta parole »",
     "w": [
      "« Soit fait selon ma parole »",
@@ -163,10 +163,10 @@
     "proof": [
      "Soit fait selon ta parole"
     ],
-    "x": "Pharaon avait dit : « Dès demain. »"
+    "x": "Pharaon avait dit : « Dès demain. »"
    },
    {
-    "q": "Que dit Pharaon après la plaie des animaux malfaisants, sur le lieu où sacrifier ?",
+    "q": "Que dit Pharaon après la plaie des animaux malfaisants, sur le lieu où sacrifier ?",
     "a": "Qu'ils peuvent partir dans le désert, mais pas trop loin",
     "w": [
      "Qu'ils peuvent sacrifier ici, mais sans le peuple",
@@ -182,7 +182,7 @@
   ],
   "2": [
    {
-    "q": "Quel âge Aaron a-t-il lorsqu'ils parlent à Pharaon ?",
+    "q": "Quel âge Aaron a-t-il lorsqu'ils parlent à Pharaon ?",
     "a": "Quatre-vingt-trois ans",
     "w": [
      "Quatre-vingts ans",
@@ -196,7 +196,7 @@
     "x": "Moïse avait quatre-vingts ans, Aaron quatre-vingt-trois."
    },
    {
-    "q": "En quoi la poussière de la terre se transforme-t-elle quand Aaron la frappe de sa verge ?",
+    "q": "En quoi la poussière de la terre se transforme-t-elle quand Aaron la frappe de sa verge ?",
     "a": "En vermine",
     "w": [
      "En sauterelles",
@@ -207,11 +207,11 @@
     "proof": [
      "vermine"
     ],
-    "x": "La vermine couvrit hommes et bêtes ; toute la poussière de la terre se transforma en vermine."
+    "x": "La vermine couvrit hommes et bêtes ; toute la poussière de la terre se transforma en vermine."
    },
    {
-    "q": "Que disent les devins à Pharaon devant la vermine qu'ils ne peuvent imiter ?",
-    "a": "« Le doigt de Dieu est là ! »",
+    "q": "Que disent les devins à Pharaon devant la vermine qu'ils ne peuvent imiter ?",
+    "a": "« Le doigt de Dieu est là ! »",
     "w": [
      "« Le Nil est maudit »",
      "« Cette plaie vient de Pharaon lui-même »",
@@ -224,7 +224,7 @@
     "x": "Mais le cœur de Pharaon persista et il ne les écouta point."
    },
    {
-    "q": "Que devient le bétail des Israélites pendant la peste du bétail ?",
+    "q": "Que devient le bétail des Israélites pendant la peste du bétail ?",
     "a": "Pas un seul animal n'en meurt",
     "w": [
      "La moitié du troupeau meurt",
@@ -235,10 +235,10 @@
     "proof": [
      "pas un animal n'était mort"
     ],
-    "x": "Pharaon fit vérifier : pas un animal n'était mort du bétail des Israélites. Cependant son cœur s'obstina."
+    "x": "Pharaon fit vérifier : pas un animal n'était mort du bétail des Israélites. Cependant son cœur s'obstina."
    },
    {
-    "q": "Que se passe-t-il quand Moïse implore le Seigneur au sujet des grenouilles ?",
+    "q": "Que se passe-t-il quand Moïse implore le Seigneur au sujet des grenouilles ?",
     "a": "Elles périssent dans les maisons, les fermes et les champs",
     "w": [
      "Elles s'enfoncent dans le sable du désert",
@@ -250,10 +250,10 @@
      "implora",
      "périrent"
     ],
-    "x": "Le Seigneur agit selon la parole de Moïse : les grenouilles périrent dans les maisons, dans les fermes et dans les champs."
+    "x": "Le Seigneur agit selon la parole de Moïse : les grenouilles périrent dans les maisons, dans les fermes et dans les champs."
    },
    {
-    "q": "Qui Pharaon fait-il venir, pour imiter les prodiges de Moïse et d'Aaron ?",
+    "q": "Qui Pharaon fait-il venir, pour imiter les prodiges de Moïse et d'Aaron ?",
     "a": "Les experts et les magiciens",
     "w": [
      "Les prêtres et les généraux",
@@ -267,7 +267,7 @@
     "x": "Les devins d'Égypte font de même par leurs prestiges."
    },
    {
-    "q": "Que font les devins, devant la plaie des grenouilles ?",
+    "q": "Que font les devins, devant la plaie des grenouilles ?",
     "a": "Ils en font autant",
     "w": [
      "Ils les chassent par leurs prières",
@@ -281,7 +281,7 @@
     "x": "Pharaon n'en est pas ému."
    },
    {
-    "q": "Pourquoi les devins ne peuvent-ils lutter contre Moïse, après la plaie de l'éruption ?",
+    "q": "Pourquoi les devins ne peuvent-ils lutter contre Moïse, après la plaie de l'éruption ?",
     "a": "Parce que l'éruption les frappait",
     "w": [
      "Parce que Moïse était trop éloigné",
@@ -295,7 +295,7 @@
     "x": "Ils sont couverts d'ulcères, comme tous les Égyptiens."
    },
    {
-    "q": "Qui doit parler à Pharaon pour qu'il renvoie les Israélites, selon l'ordre de Dieu ?",
+    "q": "Qui doit parler à Pharaon pour qu'il renvoie les Israélites, selon l'ordre de Dieu ?",
     "a": "Aaron, frère de Moïse",
     "w": [
      "Moïse seul, sans son frère",
@@ -309,7 +309,7 @@
     "x": "Moïse dit tout ce que Dieu lui ordonne."
    },
    {
-    "q": "De quoi Dieu se souvient-il, en entendant les gémissements des enfants d'Israël ?",
+    "q": "De quoi Dieu se souvient-il, en entendant les gémissements des enfants d'Israël ?",
     "a": "De son alliance",
     "w": [
      "De sa colère",
@@ -325,7 +325,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, que signifie que Moïse devient « Dieu » pour Pharaon ?",
+    "q": "Selon Rachi, que signifie que Moïse devient « Dieu » pour Pharaon ?",
     "a": "Un juge et un maître qui le châtie par les plaies et les souffrances",
     "w": [
      "Un prophète que Pharaon doit adorer",
@@ -337,11 +337,11 @@
      "שופט",
      "ורודה"
     ],
-    "x": "Rachi sur Exode 7:1 : il sera juge et maître, pour le châtier par les plaies et les souffrances."
+    "x": "Rachi sur Exode 7:1 : il sera juge et maître, pour le châtier par les plaies et les souffrances."
    },
    {
-    "q": "Selon Rachi, pourquoi Pharaon sort-il le matin vers le fleuve ?",
-    "a": "Pour faire ses besoins en cachette : il se faisait passer pour un dieu qui n'en a pas besoin",
+    "q": "Selon Rachi, pourquoi Pharaon sort-il le matin vers le fleuve ?",
+    "a": "Pour faire ses besoins en cachette : il se faisait passer pour un dieu qui n'en a pas besoin",
     "w": [
      "Pour offrir un sacrifice au Nil à l'aube",
      "Pour y prendre un bain rituel",
@@ -352,11 +352,11 @@
      "לנקביו",
      "אלוה"
     ],
-    "x": "Rachi sur Exode 7:15 : il prétendait ne pas avoir de besoins naturels et sortait de bon matin vers le Nil pour les faire."
+    "x": "Rachi sur Exode 7:15 : il prétendait ne pas avoir de besoins naturels et sortait de bon matin vers le Nil pour les faire."
    },
    {
-    "q": "Selon Rachi, pourquoi est-ce Aaron, et non Moïse, qui frappe le fleuve ?",
-    "a": "Parce que le fleuve avait protégé Moïse quand il y avait été jeté : Moïse ne devait pas le frapper",
+    "q": "Selon Rachi, pourquoi est-ce Aaron, et non Moïse, qui frappe le fleuve ?",
+    "a": "Parce que le fleuve avait protégé Moïse quand il y avait été jeté : Moïse ne devait pas le frapper",
     "w": [
      "Parce que Moïse était trop âgé pour lever la verge",
      "Parce que Pharaon n'aurait pas écouté Moïse",
@@ -367,10 +367,10 @@
      "הגן",
      "משה"
     ],
-    "x": "Rachi sur Exode 7:19 : le fleuve avait protégé Moïse bébé ; c'est pourquoi il ne fut pas frappé par lui, ni par le sang ni par les grenouilles."
+    "x": "Rachi sur Exode 7:19 : le fleuve avait protégé Moïse bébé ; c'est pourquoi il ne fut pas frappé par lui, ni par le sang ni par les grenouilles."
    },
    {
-    "q": "Selon Rachi, pourquoi est-ce encore Aaron qui frappe la poussière pour la vermine ?",
+    "q": "Selon Rachi, pourquoi est-ce encore Aaron qui frappe la poussière pour la vermine ?",
     "a": "Parce que la terre avait protégé Moïse en cachant l'Égyptien qu'il avait tué dans le sable",
     "w": [
      "Parce que Moïse était impur après la plaie du sang",
@@ -382,11 +382,11 @@
      "הגן",
      "בחול"
     ],
-    "x": "Rachi sur Exode 8:12 : la poussière ne devait pas être frappée par Moïse, car elle l'avait protégé en cachant l'Égyptien."
+    "x": "Rachi sur Exode 8:12 : la poussière ne devait pas être frappée par Moïse, car elle l'avait protégé en cachant l'Égyptien."
    },
    {
-    "q": "Selon Rachi, que veut dire Dieu en disant aux Hébreux qu'il ne s'est pas fait connaître à leurs pères sous son nom « l'Éternel » ?",
-    "a": "Qu'il ne s'était pas montré fidèle à sa parole : il avait promis sans accomplir de leur vivant",
+    "q": "Selon Rachi, que veut dire Dieu en disant aux Hébreux qu'il ne s'est pas fait connaître à leurs pères sous son nom « l'Éternel » ?",
+    "a": "Qu'il ne s'était pas montré fidèle à sa parole : il avait promis sans accomplir de leur vivant",
     "w": [
      "Qu'il leur était apparu sous un nom que personne ne savait prononcer",
      "Qu'il n'avait parlé à eux que par des anges",
@@ -397,10 +397,10 @@
      "נאמן",
      "הבטחתים"
     ],
-    "x": "Rachi sur Exode 6:3 : ils ne l'ont pas connu par sa qualité de vérité, lui qui est fidèle à sa parole : il leur avait promis et n'avait pas encore accompli."
+    "x": "Rachi sur Exode 6:3 : ils ne l'ont pas connu par sa qualité de vérité, lui qui est fidèle à sa parole : il leur avait promis et n'avait pas encore accompli."
    },
    {
-    "q": "Selon Rachi, pourquoi Dieu « parla » (et non « dit ») à Moïse au début de la paracha ?",
+    "q": "Selon Rachi, pourquoi Dieu « parla » (et non « dit ») à Moïse au début de la paracha ?",
     "a": "Avec rigueur, à cause de sa plainte",
     "w": [
      "Avec joie, à cause de son obéissance",
@@ -411,10 +411,10 @@
     "proof": [
      "על שהקשה לדבר"
     ],
-    "x": "Rachi sur Exode 6:2 : il lui parla en jugement, pour avoir durci ses paroles : « pourquoi as-tu fait du mal à ce peuple »."
+    "x": "Rachi sur Exode 6:2 : il lui parla en jugement, pour avoir durci ses paroles : « pourquoi as-tu fait du mal à ce peuple »."
    },
    {
-    "q": "Selon Rachi, que signifie « ils n'écoutèrent pas Moïse, par abattement » ?",
+    "q": "Selon Rachi, que signifie « ils n'écoutèrent pas Moïse, par abattement » ?",
     "a": "Qu'ils refusèrent toute consolation",
     "w": [
      "Qu'ils n'acceptèrent pas de loi, et avaient le cœur dur",
@@ -425,10 +425,10 @@
     "proof": [
      "לא קבלו תנחומין"
     ],
-    "x": "Rachi sur Exode 6:9 : ils n'acceptèrent pas de consolation ; qui est oppressé a le souffle et la respiration courts."
+    "x": "Rachi sur Exode 6:9 : ils n'acceptèrent pas de consolation ; qui est oppressé a le souffle et la respiration courts."
    },
    {
-    "q": "Selon Rachi, que veut dire « j'endurcirai le cœur de Pharaon » ?",
+    "q": "Selon Rachi, que veut dire « j'endurcirai le cœur de Pharaon » ?",
     "a": "Qu'il valait mieux l'endurcir, puisqu'il s'est révolté",
     "w": [
      "Que Dieu change le cœur de Pharaon, sans sa volonté",
@@ -439,10 +439,10 @@
     "proof": [
      "טוב שיתקשה לבו"
     ],
-    "x": "Rachi sur Exode 7:3 : puisqu'il s'est révolté contre moi et qu'il est clair qu'il ne se repentira pas de tout cœur, il vaut mieux que son cœur s'endurcisse."
+    "x": "Rachi sur Exode 7:3 : puisqu'il s'est révolté contre moi et qu'il est clair qu'il ne se repentira pas de tout cœur, il vaut mieux que son cœur s'endurcisse."
    },
    {
-    "q": "Selon Rachi, pourquoi le fleuve n'est-il pas frappé par Moïse, mais par Aaron ?",
+    "q": "Selon Rachi, pourquoi le fleuve n'est-il pas frappé par Moïse, mais par Aaron ?",
     "a": "Parce que le fleuve l'avait protégé enfant",
     "w": [
      "Parce que Moïse n'avait pas de verge",
@@ -453,10 +453,10 @@
     "proof": [
      "הגן היאור על משה"
     ],
-    "x": "Rachi sur Exode 7:19 : puisque le fleuve avait protégé Moïse quand il y avait été jeté, il ne fut pas frappé par lui, ni par le sang ni par les grenouilles."
+    "x": "Rachi sur Exode 7:19 : puisque le fleuve avait protégé Moïse quand il y avait été jeté, il ne fut pas frappé par lui, ni par le sang ni par les grenouilles."
    },
    {
-    "q": "Selon Rachi, que signifie « le doigt de Dieu » dit par les devins ?",
+    "q": "Selon Rachi, que signifie « le doigt de Dieu » dit par les devins ?",
     "a": "Que cette plaie ne vient pas de la magie, mais de Dieu",
     "w": [
      "Que cette plaie vient de la lune, et non de Dieu",
@@ -467,7 +467,7 @@
     "proof": [
      "מכה זו אינה על ידי כשפים"
     ],
-    "x": "Rachi sur Exode 8:15 : cette plaie n'est pas par la magie, mais du Tout-Puissant."
+    "x": "Rachi sur Exode 8:15 : cette plaie n'est pas par la magie, mais du Tout-Puissant."
    }
   ]
  }

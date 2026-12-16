@@ -1,7 +1,7 @@
 {
  "v": 1,
  "source": "Tableau des interruptions dans la prière, écrit par le rav Yits'haq Yossef chalita (siddour Maguen Avot, Zmanim Diffusion).",
- "note": "Transcrit pour l'application depuis le livre imprimé ; à relire sur le livre.",
+ "note": "Transcrit pour l'application depuis le livre imprimé ; à relire sur le livre.",
  "groups": [
   {
    "id": "qaddich",
@@ -137,7 +137,7 @@
   {
    "id": "officiant",
    "group": "autres",
-   "fr": "L'officiant doit-il répondre ?"
+   "fr": "L'officiant doit-il répondre ?"
   },
   {
    "id": "penser",
@@ -337,7 +337,7 @@
     },
     null,
     {
-     "t": "Divré Torah : interdit · compte : éviter",
+     "t": "Divré Torah : interdit · compte : éviter",
      "c": "n"
     },
     {
@@ -539,7 +539,7 @@
      "c": "c"
     },
     {
-     "t": "Divré Torah : interdit · compte : éviter",
+     "t": "Divré Torah : interdit · compte : éviter",
      "c": "n"
     },
     {
@@ -553,7 +553,7 @@
    "fr": "Au milieu des Psouké dézimra (de « Mizmor létoda » à « Yichtaba'h »)",
    "cells": [
     {
-     "t": "Permis entre les mizmorim ; mieux vaut les mettre entre « Yichtaba'h » et le « Yotser »",
+     "t": "Permis entre les mizmorim ; mieux vaut les mettre entre « Yichtaba'h » et le « Yotser »",
      "c": "c"
     },
     {
@@ -1035,7 +1035,7 @@
      "c": "c"
     },
     {
-     "t": "Divré Torah : interdit · compte : mieux vaut éviter",
+     "t": "Divré Torah : interdit · compte : mieux vaut éviter",
      "c": "n"
     },
     {
@@ -1221,7 +1221,7 @@
      "c": "c"
     },
     {
-     "t": "Interdit ; on le dira après la Amida",
+     "t": "Interdit ; on le dira après la Amida",
      "c": "n"
     },
     {

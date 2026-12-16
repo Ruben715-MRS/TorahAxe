@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Que donne Dieu aux Israélites s'ils se conduisent selon ses lois ?",
+    "q": "Que donne Dieu aux Israélites s'ils se conduisent selon ses lois ?",
     "a": "Les pluies en leur saison",
     "w": [
      "Une longue vie sans maladie",
@@ -18,7 +18,7 @@
     "x": "La terre livre son produit et l'arbre du champ donne son fruit."
    },
    {
-    "q": "Combien d'Israélites en poursuivent une centaine, dans la promesse faite à Israël ?",
+    "q": "Combien d'Israélites en poursuivent une centaine, dans la promesse faite à Israël ?",
     "a": "Cinq",
     "w": [
      "Dix",
@@ -32,7 +32,7 @@
     "x": "Cent d'entre eux en poursuivent une myriade, et leurs ennemis tombent devant leur glaive."
    },
    {
-    "q": "En quoi Dieu transformerait-il le ciel et la terre, si Israël ne l'écoute pas ?",
+    "q": "En quoi Dieu transformerait-il le ciel et la terre, si Israël ne l'écoute pas ?",
     "a": "Un ciel de fer et une terre d'airain",
     "w": [
      "Un ciel de feu et une terre de sable",
@@ -47,7 +47,7 @@
     "x": "Il brise ainsi leur arrogante audace."
    },
    {
-    "q": "Combien de femmes cuiront le pain dans un même four, quand Dieu coupera les vivres ?",
+    "q": "Combien de femmes cuiront le pain dans un même four, quand Dieu coupera les vivres ?",
     "a": "Dix femmes",
     "w": [
      "Trois femmes",
@@ -61,7 +61,7 @@
     "x": "Elles rapporteront le pain au poids, et l'on mangera sans se rassasier."
    },
    {
-    "q": "Comment compte-t-on la dîme du gros et du menu bétail ?",
+    "q": "Comment compte-t-on la dîme du gros et du menu bétail ?",
     "a": "Le dixième animal qui passe sous la verge est consacré à l'Éternel",
     "w": [
      "Le premier-né de chaque troupeau est consacré à l'Éternel",
@@ -75,7 +75,7 @@
     "x": "Le dixième animal est consacré à l'Éternel."
    },
    {
-    "q": "Jusqu'à quand se prolonge le battage des grains, si Israël suit les lois de Dieu ?",
+    "q": "Jusqu'à quand se prolonge le battage des grains, si Israël suit les lois de Dieu ?",
     "a": "Jusqu'à la vendange",
     "w": [
      "Jusqu'à la moisson",
@@ -89,7 +89,7 @@
     "x": "La vendange durera jusqu'aux semailles."
    },
    {
-    "q": "Que fait l'Éternel disparaître du pays, en faisant régner la paix ?",
+    "q": "Que fait l'Éternel disparaître du pays, en faisant régner la paix ?",
     "a": "Les animaux nuisibles",
     "w": [
      "Les ennemis proches",
@@ -103,7 +103,7 @@
     "x": "Le glaive ne traversera point le territoire."
    },
    {
-    "q": "Que dit l'Éternel de son esprit, une fois sa résidence fixée au milieu d'Israël ?",
+    "q": "Que dit l'Éternel de son esprit, une fois sa résidence fixée au milieu d'Israël ?",
     "a": "Qu'il ne se lassera point d'être avec lui",
     "w": [
      "Qu'il ne se fâchera plus contre lui",
@@ -117,7 +117,7 @@
     "x": "« Je fixerai ma résidence au milieu de vous. »"
    },
    {
-    "q": "Que fait l'Éternel de la terre, si Israël ne l'écoute pas ?",
+    "q": "Que fait l'Éternel de la terre, si Israël ne l'écoute pas ?",
     "a": "Il la désole, au point que ses ennemis en sont stupéfaits",
     "w": [
      "Il la partage, au point que ses voisins en sont heureux",
@@ -131,7 +131,7 @@
     "x": "Les ennemis qui l'occuperont en seront stupéfaits."
    },
    {
-    "q": "À qui appartient toute dîme de la terre, prélevée sur la semence ou sur le fruit ?",
+    "q": "À qui appartient toute dîme de la terre, prélevée sur la semence ou sur le fruit ?",
     "a": "À l'Éternel",
     "w": [
      "Au pontife",
@@ -147,7 +147,7 @@
   ],
   "2": [
    {
-    "q": "Quelle est la valeur d'un homme de vingt à soixante ans ?",
+    "q": "Quelle est la valeur d'un homme de vingt à soixante ans ?",
     "a": "Cinquante sicles d'argent, au poids du sanctuaire",
     "w": [
      "Vingt sicles d'argent, au poids du sanctuaire",
@@ -161,7 +161,7 @@
     "x": "Telle est l'estimation de la personne vouée au Seigneur."
    },
    {
-    "q": "Quelle est la valeur d'une femme de vingt à soixante ans ?",
+    "q": "Quelle est la valeur d'une femme de vingt à soixante ans ?",
     "a": "Trente sicles",
     "w": [
      "Dix sicles",
@@ -175,7 +175,7 @@
     "x": "Pour l'homme du même âge, la valeur est de cinquante sicles."
    },
    {
-    "q": "Quelle est la valeur d'un homme de soixante ans et plus ?",
+    "q": "Quelle est la valeur d'un homme de soixante ans et plus ?",
     "a": "Quinze sicles",
     "w": [
      "Cinquante sicles",
@@ -189,7 +189,7 @@
     "x": "Pour une femme du même âge, la valeur est de dix sicles."
    },
    {
-    "q": "De combien de ghéra un sicle du sanctuaire est-il formé ?",
+    "q": "De combien de ghéra un sicle du sanctuaire est-il formé ?",
     "a": "Vingt ghéra",
     "w": [
      "Dix ghéra",
@@ -203,7 +203,7 @@
     "x": "Toute évaluation se fait d'après le sicle du sanctuaire."
    },
    {
-    "q": "Que doit ajouter celui qui veut racheter la personne ou la terre qu'il a consacrée à l'Éternel ?",
+    "q": "Que doit ajouter celui qui veut racheter la personne ou la terre qu'il a consacrée à l'Éternel ?",
     "a": "Un cinquième en sus de l'estimation",
     "w": [
      "Un dixième en sus de l'estimation",
@@ -217,7 +217,7 @@
     "x": "C'est la règle du rachat."
    },
    {
-    "q": "Quelle est la valeur d'un garçon de cinq à vingt ans ?",
+    "q": "Quelle est la valeur d'un garçon de cinq à vingt ans ?",
     "a": "Vingt sicles",
     "w": [
      "Dix sicles",
@@ -231,7 +231,7 @@
     "x": "Pour une fille du même âge, elle est de dix sicles."
    },
    {
-    "q": "Quelle est la valeur d'un garçon d'un mois à cinq ans ?",
+    "q": "Quelle est la valeur d'un garçon d'un mois à cinq ans ?",
     "a": "Cinq sicles d'argent",
     "w": [
      "Trois sicles d'argent",
@@ -245,7 +245,7 @@
     "x": "Pour une fille du même âge, elle est de trois sicles."
    },
    {
-    "q": "Que fait la terre pendant la désolation, pour ce qu'elle n'a pas chômé ?",
+    "q": "Que fait la terre pendant la désolation, pour ce qu'elle n'a pas chômé ?",
     "a": "Elle chôme, pour les années sabbatiques non observées",
     "w": [
      "Elle fleurit, pour les années fertiles observées",
@@ -259,7 +259,7 @@
     "x": "Elle chôme pour ce qu'elle n'aura pas chômé quand on l'habitait."
    },
    {
-    "q": "Que devient un animal consacré, si on le remplace par un autre ?",
+    "q": "Que devient un animal consacré, si on le remplace par un autre ?",
     "a": "L'animal et son remplaçant sont tous deux saints",
     "w": [
      "L'animal est profane et son remplaçant est saint",
@@ -273,7 +273,7 @@
     "x": "On ne peut ni le changer ni le remplacer."
    },
    {
-    "q": "Que dit l'Éternel des peuples, même quand Israël sera dans le pays de ses ennemis ?",
+    "q": "Que dit l'Éternel des peuples, même quand Israël sera dans le pays de ses ennemis ?",
     "a": "Qu'il ne l'aura ni dédaigné ni repoussé au point de l'anéantir",
     "w": [
      "Qu'il ne l'aura ni oublié ni maudit au point de le bannir",
@@ -289,7 +289,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, que signifie « si vous vous conduisez selon mes lois » ?",
+    "q": "Selon Rachi, que signifie « si vous vous conduisez selon mes lois » ?",
     "a": "Que vous soyez appliqués à l'étude de la Torah",
     "w": [
      "Que vous observiez tous les sabbats",
@@ -300,10 +300,10 @@
     "proof": [
      "עמלים בתורה"
     ],
-    "x": "Rachi sur Lévitique 26:3 : « selon mes lois vous marcherez » : que vous soyez assidus à l'étude de la Torah."
+    "x": "Rachi sur Lévitique 26:3 : « selon mes lois vous marcherez » : que vous soyez assidus à l'étude de la Torah."
    },
    {
-    "q": "Selon Rachi, pourquoi la paix vient-elle après les autres bénédictions ?",
+    "q": "Selon Rachi, pourquoi la paix vient-elle après les autres bénédictions ?",
     "a": "Car la paix équivaut à tout, et sans paix il n'y a rien",
     "w": [
      "Car la paix est la plus facile à obtenir",
@@ -314,10 +314,10 @@
     "proof": [
      "השלום שקול כנגד הכל"
     ],
-    "x": "Rachi sur Lévitique 26:6 : « Je ferai régner la paix » : la paix équivaut à tout le reste."
+    "x": "Rachi sur Lévitique 26:6 : « Je ferai régner la paix » : la paix équivaut à tout le reste."
    },
    {
-    "q": "Selon Rachi, que signifie « je marcherai au milieu de vous » ?",
+    "q": "Selon Rachi, que signifie « je marcherai au milieu de vous » ?",
     "a": "Que Dieu se promènera avec eux dans le jardin d'Éden comme l'un d'eux",
     "w": [
      "Que Dieu habitera dans le Tabernacle seul",
@@ -328,10 +328,10 @@
     "proof": [
      "גן עדן"
     ],
-    "x": "Rachi sur Lévitique 26:12 : je me promènerai avec vous dans le jardin d'Éden comme l'un d'entre vous, sans que vous soyez effrayés de moi."
+    "x": "Rachi sur Lévitique 26:12 : je me promènerai avec vous dans le jardin d'Éden comme l'un d'entre vous, sans que vous soyez effrayés de moi."
    },
    {
-    "q": "Selon Rachi, combien de calamités l'expression « couper le pain » annonce-t-elle ?",
+    "q": "Selon Rachi, combien de calamités l'expression « couper le pain » annonce-t-elle ?",
     "a": "Sept calamités, dont l'épée, le siège, la peste et la disette",
     "w": [
      "Trois calamités, dont la famine et la peste",
@@ -342,10 +342,10 @@
     "proof": [
      "שבע פרעניות"
     ],
-    "x": "Rachi sur Lévitique 26:26 : sept châtiments : l'épée, le siège, la peste, la rupture du pain, le manque de bois, le pain rassis, le mal dans les entrailles."
+    "x": "Rachi sur Lévitique 26:26 : sept châtiments : l'épée, le siège, la peste, la rupture du pain, le manque de bois, le pain rassis, le mal dans les entrailles."
    },
    {
-    "q": "Selon Rachi, pourquoi le nom de Jacob est-il écrit ici avec un vav (« Yaakov »), plein ?",
+    "q": "Selon Rachi, pourquoi le nom de Jacob est-il écrit ici avec un vav (« Yaakov »), plein ?",
     "a": "Parce qu'il a pris une lettre du nom d'Élie en gage, pour qu'Élie annonce la délivrance",
     "w": [
      "Parce qu'il a reçu une lettre du nom d'Isaac en héritage",
@@ -357,10 +357,10 @@
      "אליהו",
      "ערבון"
     ],
-    "x": "Rachi sur Lévitique 26:42 : cinq fois « Yaakov » est écrit plein, et cinq fois « Élie » est écrit défectif : Jacob a pris une lettre du nom d'Élie en gage, qu'il viendra annoncer la délivrance de ses fils."
+    "x": "Rachi sur Lévitique 26:42 : cinq fois « Yaakov » est écrit plein, et cinq fois « Élie » est écrit défectif : Jacob a pris une lettre du nom d'Élie en gage, qu'il viendra annoncer la délivrance de ses fils."
    },
    {
-    "q": "Selon Rachi, que signifie « je me tournerai vers vous » (ufanitti) ?",
+    "q": "Selon Rachi, que signifie « je me tournerai vers vous » (ufanitti) ?",
     "a": "Que Dieu se détournera de toutes ses occupations pour payer leur salaire",
     "w": [
      "Que Dieu se retirera de tous ses travaux pour juger leur faute",
@@ -371,10 +371,10 @@
     "proof": [
      "אפנה מכל עסקי"
     ],
-    "x": "Rachi sur Lévitique 26:9 : je me détournerai de toutes mes affaires pour payer votre salaire."
+    "x": "Rachi sur Lévitique 26:9 : je me détournerai de toutes mes affaires pour payer votre salaire."
    },
    {
-    "q": "Selon Rachi, que veut dire « la tête haute » (komemiyyout) ?",
+    "q": "Selon Rachi, que veut dire « la tête haute » (komemiyyout) ?",
     "a": "Debout, la taille droite",
     "w": [
      "Le front baissé",
@@ -385,10 +385,10 @@
     "proof": [
      "בקומה זקופה"
     ],
-    "x": "Rachi sur Lévitique 26:13 : le corps dressé."
+    "x": "Rachi sur Lévitique 26:13 : le corps dressé."
    },
    {
-    "q": "Selon Rachi, que désigne « l'orgueil de votre force » que Dieu brisera ?",
+    "q": "Selon Rachi, que désigne « l'orgueil de votre force » que Dieu brisera ?",
     "a": "Le Temple",
     "w": [
      "La ville",
@@ -399,10 +399,10 @@
     "proof": [
      "זה בית המקדש"
     ],
-    "x": "Rachi sur Lévitique 26:19 : c'est le Temple, comme il est dit : « je profane mon sanctuaire, l'orgueil de votre force »."
+    "x": "Rachi sur Lévitique 26:19 : c'est le Temple, comme il est dit : « je profane mon sanctuaire, l'orgueil de votre force »."
    },
    {
-    "q": "Selon Rachi, que signifie « le bruit d'une feuille qui tombe » ?",
+    "q": "Selon Rachi, que signifie « le bruit d'une feuille qui tombe » ?",
     "a": "Le vent la pousse contre une autre feuille, qui crépite",
     "w": [
      "Le vent la déchire dans le ciel, qui hurle",
@@ -413,10 +413,10 @@
     "proof": [
      "עלה נדף"
     ],
-    "x": "Rachi sur Lévitique 26:36 : le vent la pousse et la heurte contre une autre feuille, qui crépite et fait du bruit."
+    "x": "Rachi sur Lévitique 26:36 : le vent la pousse et la heurte contre une autre feuille, qui crépite et fait du bruit."
    },
    {
-    "q": "Selon Rachi, que veut dire « je ne les dédaignerai pas pour les anéantir » ?",
+    "q": "Selon Rachi, que veut dire « je ne les dédaignerai pas pour les anéantir » ?",
     "a": "Même si je leur fais ces châtiments en terre ennemie, je ne les rejetterai pas",
     "w": [
      "Même si je les récompense dans ces années en terre promise, je ne les rappellerai pas",
@@ -427,7 +427,7 @@
     "proof": [
      "לא אמאסם לכלתם"
     ],
-    "x": "Rachi sur Lévitique 26:44 : même si je leur fais cette punition que j'ai annoncée, quand ils sont en terre ennemie, je ne les rejetterai pas pour les anéantir."
+    "x": "Rachi sur Lévitique 26:44 : même si je leur fais cette punition que j'ai annoncée, quand ils sont en terre ennemie, je ne les rejetterai pas pour les anéantir."
    }
   ]
  }

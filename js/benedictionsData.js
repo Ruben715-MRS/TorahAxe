@@ -257,7 +257,7 @@
         {"id": 351, "n": "Flageolet", "b": "haadama", "alt": ["haricot flageolet"]},
         {"id": 102, "n": "Flan", "b": "chehakol"},
         {"id": 103, "n": "Flocon d'avoine", "b": "mezonot"},
-        {"id": 586, "n": "Foie gras", "alt": ["foie gras d'oie","foie gras de canard"], "steps": [{"t": "Mangé seul (sans pain) : Chéhakol avant, puis Boré Nefachot après", "b": "chehakol", "notes": [48]}, {"t": "Mangé avec du pain ou au cours d'un repas : aucune bénédiction spécifique, il est acquitté par le Hamotsi récité sur le pain", "b": "aucune"}]},
+        {"id": 586, "n": "Foie gras", "alt": ["foie gras d'oie","foie gras de canard"], "steps": [{"t": "Mangé seul (sans pain) : Chéhakol avant, puis Boré Nefachot après", "b": "chehakol", "notes": [48]}, {"t": "Mangé avec du pain ou au cours d'un repas : aucune bénédiction spécifique, il est acquitté par le Hamotsi récité sur le pain", "b": "aucune"}]},
         {"id": 104, "n": "Foie de bœuf", "b": "chehakol"},
         {"id": 105, "n": "Foie de volaille", "b": "chehakol"},
         {"id": 551, "n": "Foul medames", "b": "haadama", "alt": ["ful medames","fèves à l'égyptienne","foul"], "notes": [36]},
@@ -415,7 +415,7 @@
         {"id": 418, "n": "Mayonnaise", "b": "chehakol", "alt": ["mayo"]},
         {"id": 550, "n": "Mbakbaka", "b": "mezonot", "alt": ["mbakbaka libyenne","pâtes à la sauce"], "notes": [36]},
         {"id": 495, "n": "Mechouia", "b": "haadama", "alt": ["salade mechouia","salade de poivrons grillés"], "notes": [36]},
-        {"id": 587, "n": "Médicament", "alt": ["médicaments","cachet","comprimé","gélule","sirop","pastille","médicaments"], "steps": [{"t": "Comprimés, gélules et sirops amers : aucune bénédiction, ni avant ni après", "b": "aucune", "notes": [49]}, {"t": "Sirops sucrés, pastilles ou comprimés à sucer au goût agréable : Chéhakol avant la prise", "b": "chehakol", "notes": [49]}]},
+        {"id": 587, "n": "Médicament", "alt": ["médicaments","cachet","comprimé","gélule","sirop","pastille","médicaments"], "steps": [{"t": "Comprimés, gélules et sirops amers : aucune bénédiction, ni avant ni après", "b": "aucune", "notes": [49]}, {"t": "Sirops sucrés, pastilles ou comprimés à sucer au goût agréable : Chéhakol avant la prise", "b": "chehakol", "notes": [49]}]},
         {"id": 476, "n": "Mekbouba", "b": "haadama", "alt": ["mkabbaa","mekbouba tunisienne"], "notes": [36]},
         {"id": 166, "n": "Melon", "b": "haadama", "alt": ["melons"]},
         {"id": 326, "n": "Melon miel", "b": "haadama", "alt": ["melon blanc","honeydew"]},
@@ -507,7 +507,7 @@
         {"id": 367, "n": "Piment", "b": "haadama", "alt": ["chili","piment vert","piment rouge"]},
         {"id": 366, "n": "Pissenlit", "b": "haadama", "alt": ["dent-de-lion"]},
         {"id": 207, "n": "Pistache", "b": "haets", "alt": ["pistaches"]},
-        {"id": 425, "n": "Pita", "b": "hamotsi", "alt": ["pain pita", "pain pitta"], "steps": [{"t": "Pita cuite au four ou sur une plaque sèche, faite à la farine et à l'eau (ou avec un peu de sucre)", "b": "hamotsi"}, {"t": "Pita frite dans une grande quantité d'huile, sans lavage des mains préalable", "b": "mezonot"}, {"t": "Pita sucrée (faite au jus de fruits, au lait, au miel ou au sucre à la place de l'eau, goût net), en petite quantité (collation, moins d'environ 216 g) : Al Hamihya après", "b": "mezonot"}, {"t": "Pita sucrée en grande quantité (un vrai repas, plus d'environ 216 à 230 g), avec Nétilat Yadaïm et Birkat Hamazon après", "b": "hamotsi"}], "notes": [43, 44]},
+        {"id": 425, "n": "Pita", "b": "hamotsi", "alt": ["pain pita", "pain pitta"], "steps": [{"t": "Pita cuite au four ou sur une plaque sèche, faite à la farine et à l'eau (ou avec un peu de sucre)", "b": "hamotsi"}, {"t": "Pita frite dans une grande quantité d'huile, sans lavage des mains préalable", "b": "mezonot"}, {"t": "Pita sucrée (faite au jus de fruits, au lait, au miel ou au sucre à la place de l'eau, goût net), en petite quantité (collation, moins d'environ 216 g) : Al Hamihya après", "b": "mezonot"}, {"t": "Pita sucrée en grande quantité (un vrai repas, plus d'environ 216 à 230 g), avec Nétilat Yadaïm et Birkat Hamazon après", "b": "hamotsi"}], "notes": [43, 44]},
         {"id": 208, "n": "Pizza", "b": "mezonot", "notes": [25]},
         {"id": 483, "n": "Pkéïla", "b": "chehakol", "alt": ["pkaila","pkéila","pkaïla"], "notes": [36]},
         {"id": 328, "n": "Plantain (banane à cuire)", "b": "haadama", "alt": ["banane plantain","banane à cuire"]},
@@ -619,7 +619,7 @@
         {"id": 274, "n": "Soupe de pois cassés", "b": "chehakol"},
         {"id": 411, "n": "Soupe miso", "b": "chehakol", "alt": ["miso"]},
         {"id": 275, "n": "Spaghetti", "b": "mezonot"},
-        {"id": 276, "n": "Spaghetti et boulettes de viande, s'ils sont consommés en étant placés conjointement dans la bouche :", "b": "mezonot", "notes": [32]},
+        {"id": 276, "n": "Spaghetti et boulettes de viande, s'ils sont consommés en étant placés conjointement dans la bouche :", "b": "mezonot", "notes": [32]},
         {"id": 277, "n": "Spaghetti et boulettes de viande, s'ils sont mangés séparément", "steps": [{"t": "Sur les spaghetti, tout d'abord", "b": "mezonot"}, {"t": "Puis, sur les boulettes de viande", "b": "chehakol"}]},
         {"id": 557, "n": "Spanakopita", "b": "mezonot", "alt": ["tourte aux épinards","feuilletés grecs aux épinards"], "notes": [36]},
         {"id": 406, "n": "Steak", "b": "chehakol", "alt": ["entrecôte","faux-filet","bifteck"]},
@@ -639,7 +639,7 @@
         {"id": 280, "n": "Tarte aux citrons meringuée", "b": "mezonot"},
         {"id": 281, "n": "Tarte aux pommes", "b": "mezonot", "notes": [33]},
         {"id": 502, "n": "Tcholente (cholent)", "b": "chehakol", "alt": ["tcholent","cholent","hamin ashkénaze","chulent"], "notes": [40]},
-        {"id": 500, "n": "Tchoutchouka (chakchouka)", "b": "haadama", "alt": ["chakchouka", "shakshuka", "shakshouka", "tchoutchouka algérienne", "ratatouille algérienne", "œufs à la tomate et aux poivrons"], "steps": [{"t": "Préparation classique aux légumes, sans œuf (poivrons, tomates, oignons) : sur l'ensemble", "b": "haadama"}, {"t": "Ou bien, avec des œufs pochés et des légumes en morceaux distincts : sur un morceau de poivron ou de tomate, tout d'abord", "b": "haadama"}, {"t": "Puis, sur l'œuf", "b": "chehakol"}, {"t": "Ou bien, si la préparation est une purée lisse et mélangée (avis de certains décisionnaires) : sur l'ensemble", "b": "chehakol"}], "notes": [36, 42]},
+        {"id": 500, "n": "Tchoutchouka (chakchouka)", "b": "haadama", "alt": ["chakchouka", "shakshuka", "shakshouka", "tchoutchouka algérienne", "ratatouille algérienne", "œufs à la tomate et aux poivrons"], "steps": [{"t": "Préparation classique aux légumes, sans œuf (poivrons, tomates, oignons) : sur l'ensemble", "b": "haadama"}, {"t": "Ou bien, avec des œufs pochés et des légumes en morceaux distincts : sur un morceau de poivron ou de tomate, tout d'abord", "b": "haadama"}, {"t": "Puis, sur l'œuf", "b": "chehakol"}, {"t": "Ou bien, si la préparation est une purée lisse et mélangée (avis de certains décisionnaires) : sur l'ensemble", "b": "chehakol"}], "notes": [36, 42]},
         {"id": 584, "n": "Teiglach", "b": "mezonot", "alt": ["teyglakh","boulettes de pâte au miel"], "notes": [36]},
         {"id": 282, "n": "Thé", "b": "chehakol"},
         {"id": 539, "n": "Thé à la menthe", "b": "chehakol", "alt": ["thé à la menthe marocain", "maâtae"]},
@@ -675,7 +675,7 @@
         2: "Peut-être faut-il dire Haets en mangeant une banane. En conséquence, si l'on consomme un autre fruit dont la bénédiction est Haets, on procédera de la façon suivante, afin de se libérer du doute. Après avoir dit Haets et mangé ce fruit, on prendra, avant de consommer la banane, un autre aliment dont la bénédiction est Haadama et l'on dira cette bénédiction avec l'intention de la réciter également pour la banane. Toutefois, si l'on désire manger la banane avant l'autre fruit, on dira Haadama avec l'intention de ne pas inclure dans cette bénédiction l'autre fruit, pour lequel il faudra dire Haets (Séder Birkat Ha Néhénin, chapitre 1, paragraphe 6 et Rabbi 'Haïm Naé sur Kitsour Choul'han Arou'h, chapitre 49, au paragraphe 18 et dans les notes).",
         3: "Ils contiennent de la farine provenant des cinq espèces de céréales, qui est à l'origine de leur consistance et de leur forme.",
         4: "On dit la bénédiction finale Al Hamé'hya uniquement si la quantité de biscuits ou de gâteaux consommée en six minutes (A'hilat Prass) est d'au moins une trentaine de grammes (Kezait) de farine issue d'une des cinq céréales.",
-        5: "Attention ! si les biscuits salés remplacent le pain, il est préférable de manger d'abord du véritable pain, après avoir dit la bénédiction Hamotsi. C'est seulement après cela que l'on consommera ces biscuits salés. Si ces derniers sont faits uniquement avec de l'eau, de nombreuses autorités hala'hiques considèrent qu'il faut dire Mezonot. L'Admour Hazaken, en revanche, à la différence de ce qu'il dit dans le Choul'han Arou'h, chapitre 168, au paragraphe 12, affirme, dans son Sidour, qu'il est préférable de les consommer à l'intérieur du repas, après avoir dit la bénédiction Hamotsi.",
+        5: "Attention ! si les biscuits salés remplacent le pain, il est préférable de manger d'abord du véritable pain, après avoir dit la bénédiction Hamotsi. C'est seulement après cela que l'on consommera ces biscuits salés. Si ces derniers sont faits uniquement avec de l'eau, de nombreuses autorités hala'hiques considèrent qu'il faut dire Mezonot. L'Admour Hazaken, en revanche, à la différence de ce qu'il dit dans le Choul'han Arou'h, chapitre 168, au paragraphe 12, affirme, dans son Sidour, qu'il est préférable de les consommer à l'intérieur du repas, après avoir dit la bénédiction Hamotsi.",
         6: "Il est préférable de le consommer à l'intérieur du repas, après avoir dit la bénédiction Hamotsi. Si ce n'est pas le cas, la bénédiction finale sera Boré Nefachot (Séder Birkat Ha Néhénin, chapitre 1, au paragraphe 8).",
         7: "La bénédiction finale Boré Nefachot, après une boisson au chocolat ou un café, est récitée uniquement dans la mesure où l'on en a bu environ un huitième de litre (Reviit) en six minutes (A'hilat Prass). Il en est de même pour les autres boissons.",
         8: "Il est préférable de consommer des bretzels à l'intérieur d'un repas introduit par la bénédiction Hamotsi prononcée sur le pain. D'après le Choul'han Arou'h Ha Rav, chapitre 168, au paragraphe 12, on peut penser qu'il faut dire Mezonot en consommant des bretzels. Toutefois, l'Admour Hazaken ne fait pas mention de cet avis dans son Sidour.",
@@ -700,25 +700,25 @@
         27: "Si le raisin n'est pas mûr, on dira Haadama. En outre, il est préférable de ne pas manger, en dehors du repas, une grappe entière de raisin ou bien une trentaine de grammes de raisins (Kazait). En pareil cas, il y aurait un doute sur la bénédiction finale, qui peut être Al Haets ou bien Boré Nefachot.",
         28: "Telle est la décision hala'hique du Rav Dvorkin, concernant les cacahuètes ou les raisins secs enrobés de chocolat. Celui-ci considère, en effet, que le chocolat y reçoit le rôle essentiel. A propos du chocolat, on verra également la note 12.",
         29: "Pour une soupe de pois cassés ou bien de champignons, en revanche, la bénédiction est Chéhakol.",
-        30: "Une soupe d'orge sans légume soulève, en effet, un double doute. Le premier concerne la bénédiction initiale qui doit être récitée : Est-ce Mezonot ou Haadama (Séder Birkat Ha Néhénin, chapitre 1, au paragraphe 11) ? Le second est lié à la bénédiction finale. Si cette soupe n'est pas consommée pendant le repas, on dira Chéhakol (Séder Birkat Ha Néhénin, chapitre 1, au paragraphe 4), puis Boré Nefachot (Séder Birkat Ha Néhénin, chapitre 1, au paragraphe 8). Si l'on dit Haadama ou Mezonot comme bénédiction initiale, on est considéré comme s'étant acquitté de son obligation. La bénédiction finale sera alors Boré Nefachot, que l'on ait dit Haadama, Mezonot ou Chéhakol.",
+        30: "Une soupe d'orge sans légume soulève, en effet, un double doute. Le premier concerne la bénédiction initiale qui doit être récitée : Est-ce Mezonot ou Haadama (Séder Birkat Ha Néhénin, chapitre 1, au paragraphe 11) ? Le second est lié à la bénédiction finale. Si cette soupe n'est pas consommée pendant le repas, on dira Chéhakol (Séder Birkat Ha Néhénin, chapitre 1, au paragraphe 4), puis Boré Nefachot (Séder Birkat Ha Néhénin, chapitre 1, au paragraphe 8). Si l'on dit Haadama ou Mezonot comme bénédiction initiale, on est considéré comme s'étant acquitté de son obligation. La bénédiction finale sera alors Boré Nefachot, que l'on ait dit Haadama, Mezonot ou Chéhakol.",
         31: "Voir la note précédente. Si la soupe d'orge et de légumes n'est pas consommée durant un repas, il suffira de dire la bénédiction Haadama.",
         32: "Si, à la fin du plat, il ne reste plus que des boulettes de viande, il ne sera pas nécessaire de dire la bénédiction Chéhakol pour les consommer (Choul'han Arou'h, chapitre 168, au paragraphe 9).",
         33: "Il est préférable de ne pas consommer la quantité de tarte aux pommes permettant de se rassasier (Kedei Svya), soit plus de deux cent seize ou de deux cent vingt-quatre grammes. Si l'on souhaite atteindre cette quantité, on s'efforcera de le faire à l'intérieur d'un repas, introduit par la bénédiction Hamotsi. Ce principe s'applique, de la même façon, à tout aliment qui, une fois cuit, requiert la bénédiction Mezonot.",
-        34: "Classement discuté : la plante (arbuste, liane, cactus, papayer) n'est pas un arbre au sens strict, et les autorités ne sont pas unanimes. Demandez à votre rav avant de dire la bénédiction.",
-        35: "Herbe aromatique : par analogie avec la menthe et la ciboulette du guide, on dit Chéhakol quand on la consomme pour son goût, en petite quantité. Si on la mange en quantité, comme un légume, la bénédiction est Haadama. Demandez à votre rav.",
-        38: "Condiment : ajouté à un autre aliment pour son goût (par exemple du ketchup sur des frites), il n'a pas de bénédiction séparée : la bénédiction porte sur l'aliment principal. Si on en mange une quantité notable pour lui-même, on dit Chéhakol. Quantité : au moins un kezayit.",
-        39: "Citron vert : Haets lorsqu'il est mangé comme fruit. Chéhakol peut être dit, selon certains avis, s'il est très acide et consommé seul sans plaisir ; le guide Habad mentionne cette règle pour le citron cru, mais ne tranche pas explicitement le cas du citron vert. Pressé en jus : Chéhakol. Utilisé comme condiment : pas de bénédiction séparée. À faire trancher par un rav selon la manière de consommer et la coutume.",
-        40: "Tcholente : Chéhakol pour une recette simple (pommes de terre, viande, haricots, peu ou pas d'orge). Si l'orge y est en quantité notable et reconnaissable, beaucoup de poskim disent Mezonot, même en minorité. Si les grains restent entiers et non écrasés, certains disent Haadama. Chez 'Habad, en cas de doute, manger dans un repas introduit par Hamotsi. À demander à un rav selon la composition exacte et le minhag.",
-        43: "Pita frite : si la pâte est frite dans une grande quantité d'huile (et non cuite au four ou sur une plaque sèche), son statut change : Mezonot, sans lavage des mains préalable.",
-        44: "Pita sucrée (Pat Habaah Békissanin) : si la pâte est faite au jus de fruits, au lait, au miel ou au sucre à la place de l'eau, et que le goût sucré est net, la pita devient une pâtisserie. En petite quantité (collation, moins d'environ 216 g, selon la majorité des décisionnaires) : Mezonot, puis Al Hamihya après. En grande quantité (un repas, plus d'environ 216 à 230 g) : elle redevient du pain, avec Hamotsi, Nétilat Yadaïm et Birkat Hamazon. Une pita légèrement sucrée (eau et un peu de sucre) reste du pain : Hamotsi, quelle que soit la quantité.",
-        47: "Sandwich (fourre-tout) : la bénédiction dépend de deux critères cumulatifs, la pâte et la quantité de pain. Pain ordinaire : Hamotsi. Pain sucré, enrichi (viennois, brioché, au lait) : Mezonot en séfarade si le goût est net ; en ashkénaze si le liquide n'est pas de l'eau, hors repas. Wrap, tortilla : Mezonot en séfarade hors repas ; Hamotsi en ashkénaze pour la majorité des décisionnaires. Pain croustillant ou matsa hors Pessah : Mezonot. Pain sans gluten : avoine, Hamotsi ; maïs, riz, sarrasin, pomme de terre, Chéhakol. Quantité : à partir d'environ 216 g de pain sans garniture, c'est un repas (Hamotsi, Nétilat Yadaïm, Birkat Hamazon). La garniture suit le pain (Ikar veTafel), sauf si on la mange séparément.",
-        46: "Pain de mie : la bénédiction dépend de la recette, de la quantité et du rite. Hamotsi pour le pain de mie ordinaire, et dès qu'on en mange une grande quantité en repas (environ 200 à 216 g, selon les avis). Selon le rite séfarade, Mezonot si la pâte est sucrée ou enrichie (sucre, lait, beurre, jus de fruit) et que le goût est net, en consommation modérée. Selon l'usage ashkénaze, Mezonot seulement si les ingrédients riches dépassent en proportion la farine et l'eau, ou selon l'avis suivi. Une mention Mezonot sur l'emballage ne tranche pas la question.",
-        45: "Fricassé : la pâte est frite (et non cuite au four), donc Mezonot, que la pâte soit sucrée ou non (Choul'han 'Aroukh 168, 13, selon la source retenue). On dit Al Hamihya après l'avoir consommé.",
-        42: "Tchoutchouka (chakchouka) : au cours d'un repas introduit par Hamotsi, aucune bénédiction particulière : Hamotsi couvre les plats qui l'accompagnent. Sans pain, la bénédiction dépend de la préparation (voir les étapes). Le cas de la purée lisse est un avis de certains décisionnaires.",
-        41: "Kneidlach (boulettes de matsa) : Mezonot, selon l'usage courant. Certains avis plus anciens pourraient pencher vers Hamotsi si les boulettes sont grosses. La bénédiction de la matsa elle-même dépend du rite : à vérifier selon la communauté.",
-        48: "Foie gras : on dit Boré Nefachot après si l'on en a mangé au moins un kazayit (environ 27 à 30 grammes) en moins de quatre minutes. Avec du pain ou au cours d'un repas, il est couvert par le Hamotsi du pain : pas de bénédiction propre, ni avant ni après.",
-        49: "Médicament : une bénédiction ne se dit que sur ce qui nourrit ou procure un plaisir gustatif. Pour un comprimé, une gélule ou un sirop amer : aucune bénédiction, ni avant ni après. Si l'on boit un peu d'eau uniquement pour faire passer un cachet, sans avoir soif, on ne dit pas non plus de bénédiction sur l'eau. Si le goût est plaisant et que le palais en tire un réel agrément (sirop sucré, pastille ou comprimé à sucer), on dit Chéhakol avant la prise.",
-        36: "Plat composé : la bénédiction dépend de ce qui domine entre l'enveloppe (pâte, galette, riz) et la garniture. Voir la section Halakha (« Plat mélangé : Ikar veTafel ») ou l'outil « Mon plat ». Le classement indiqué est indicatif."
+        34: "Classement discuté : la plante (arbuste, liane, cactus, papayer) n'est pas un arbre au sens strict, et les autorités ne sont pas unanimes. Demandez à votre rav avant de dire la bénédiction.",
+        35: "Herbe aromatique : par analogie avec la menthe et la ciboulette du guide, on dit Chéhakol quand on la consomme pour son goût, en petite quantité. Si on la mange en quantité, comme un légume, la bénédiction est Haadama. Demandez à votre rav.",
+        38: "Condiment : ajouté à un autre aliment pour son goût (par exemple du ketchup sur des frites), il n'a pas de bénédiction séparée : la bénédiction porte sur l'aliment principal. Si on en mange une quantité notable pour lui-même, on dit Chéhakol. Quantité : au moins un kezayit.",
+        39: "Citron vert : Haets lorsqu'il est mangé comme fruit. Chéhakol peut être dit, selon certains avis, s'il est très acide et consommé seul sans plaisir ; le guide Habad mentionne cette règle pour le citron cru, mais ne tranche pas explicitement le cas du citron vert. Pressé en jus : Chéhakol. Utilisé comme condiment : pas de bénédiction séparée. À faire trancher par un rav selon la manière de consommer et la coutume.",
+        40: "Tcholente : Chéhakol pour une recette simple (pommes de terre, viande, haricots, peu ou pas d'orge). Si l'orge y est en quantité notable et reconnaissable, beaucoup de poskim disent Mezonot, même en minorité. Si les grains restent entiers et non écrasés, certains disent Haadama. Chez 'Habad, en cas de doute, manger dans un repas introduit par Hamotsi. À demander à un rav selon la composition exacte et le minhag.",
+        43: "Pita frite : si la pâte est frite dans une grande quantité d'huile (et non cuite au four ou sur une plaque sèche), son statut change : Mezonot, sans lavage des mains préalable.",
+        44: "Pita sucrée (Pat Habaah Békissanin) : si la pâte est faite au jus de fruits, au lait, au miel ou au sucre à la place de l'eau, et que le goût sucré est net, la pita devient une pâtisserie. En petite quantité (collation, moins d'environ 216 g, selon la majorité des décisionnaires) : Mezonot, puis Al Hamihya après. En grande quantité (un repas, plus d'environ 216 à 230 g) : elle redevient du pain, avec Hamotsi, Nétilat Yadaïm et Birkat Hamazon. Une pita légèrement sucrée (eau et un peu de sucre) reste du pain : Hamotsi, quelle que soit la quantité.",
+        47: "Sandwich (fourre-tout) : la bénédiction dépend de deux critères cumulatifs, la pâte et la quantité de pain. Pain ordinaire : Hamotsi. Pain sucré, enrichi (viennois, brioché, au lait) : Mezonot en séfarade si le goût est net ; en ashkénaze si le liquide n'est pas de l'eau, hors repas. Wrap, tortilla : Mezonot en séfarade hors repas ; Hamotsi en ashkénaze pour la majorité des décisionnaires. Pain croustillant ou matsa hors Pessah : Mezonot. Pain sans gluten : avoine, Hamotsi ; maïs, riz, sarrasin, pomme de terre, Chéhakol. Quantité : à partir d'environ 216 g de pain sans garniture, c'est un repas (Hamotsi, Nétilat Yadaïm, Birkat Hamazon). La garniture suit le pain (Ikar veTafel), sauf si on la mange séparément.",
+        46: "Pain de mie : la bénédiction dépend de la recette, de la quantité et du rite. Hamotsi pour le pain de mie ordinaire, et dès qu'on en mange une grande quantité en repas (environ 200 à 216 g, selon les avis). Selon le rite séfarade, Mezonot si la pâte est sucrée ou enrichie (sucre, lait, beurre, jus de fruit) et que le goût est net, en consommation modérée. Selon l'usage ashkénaze, Mezonot seulement si les ingrédients riches dépassent en proportion la farine et l'eau, ou selon l'avis suivi. Une mention Mezonot sur l'emballage ne tranche pas la question.",
+        45: "Fricassé : la pâte est frite (et non cuite au four), donc Mezonot, que la pâte soit sucrée ou non (Choul'han 'Aroukh 168, 13, selon la source retenue). On dit Al Hamihya après l'avoir consommé.",
+        42: "Tchoutchouka (chakchouka) : au cours d'un repas introduit par Hamotsi, aucune bénédiction particulière : Hamotsi couvre les plats qui l'accompagnent. Sans pain, la bénédiction dépend de la préparation (voir les étapes). Le cas de la purée lisse est un avis de certains décisionnaires.",
+        41: "Kneidlach (boulettes de matsa) : Mezonot, selon l'usage courant. Certains avis plus anciens pourraient pencher vers Hamotsi si les boulettes sont grosses. La bénédiction de la matsa elle-même dépend du rite : à vérifier selon la communauté.",
+        48: "Foie gras : on dit Boré Nefachot après si l'on en a mangé au moins un kazayit (environ 27 à 30 grammes) en moins de quatre minutes. Avec du pain ou au cours d'un repas, il est couvert par le Hamotsi du pain : pas de bénédiction propre, ni avant ni après.",
+        49: "Médicament : une bénédiction ne se dit que sur ce qui nourrit ou procure un plaisir gustatif. Pour un comprimé, une gélule ou un sirop amer : aucune bénédiction, ni avant ni après. Si l'on boit un peu d'eau uniquement pour faire passer un cachet, sans avoir soif, on ne dit pas non plus de bénédiction sur l'eau. Si le goût est plaisant et que le palais en tire un réel agrément (sirop sucré, pastille ou comprimé à sucer), on dit Chéhakol avant la prise.",
+        36: "Plat composé : la bénédiction dépend de ce qui domine entre l'enveloppe (pâte, galette, riz) et la garniture. Voir la section Halakha (« Plat mélangé : Ikar veTafel ») ou l'outil « Mon plat ». Le classement indiqué est indicatif."
     };
 
     // Les rites. La liste du Beth Loubavitch est celle de 'Habad : c'est le rite par défaut, et celui des colonnes que l'on ne modifie pas.
@@ -734,16 +734,16 @@
     var DEFAULT_RITE = 'habad';
 
     var RICE_SEF = { b: 'mezonot', note: 'Mezonot, surtout si le riz est cuit et mou ou collant, car il nourrit. Certains décisionnaires disent aussi Mezonot quand les grains restent distincts. La bénédiction finale reste Boré Nefachot.' };
-    var RICE_ASH = { b: 'mezonot', note: 'Généralement Mezonot, surtout si le riz est cuit et un peu collant ou mou : c\'est l\'avis le plus répandu chez les Ashkénazes non-\'Habad. La bénédiction finale reste Boré Nefachot.' };
+    var RICE_ASH = { b: 'mezonot', note: 'Généralement Mezonot, surtout si le riz est cuit et un peu collant ou mou : c\'est l\'avis le plus répandu chez les Ashkénazes non-\'Habad. La bénédiction finale reste Boré Nefachot.' };
     // Le petit pain au jus de fruits est une autre ligne de la liste : c'est le liquide de la pâte, non le sucre, qui change la bénédiction chez 'Habad et chez les Ashkénazes.
-    var JUS_PAIN = 'Ne pas le confondre avec le « petit pain confectionné avec du jus de fruits » (ligne à part, Mezonot) : chez \'Habad et chez les Ashkénazes, ce n\'est pas le sucre qui change la bénédiction, mais le liquide de la pâte (jus de fruits plutôt qu\'eau).';
+    var JUS_PAIN = 'Ne pas le confondre avec le « petit pain confectionné avec du jus de fruits » (ligne à part, Mezonot) : chez \'Habad et chez les Ashkénazes, ce n\'est pas le sucre qui change la bénédiction, mais le liquide de la pâte (jus de fruits plutôt qu\'eau).';
     var SALTY = 'Mezonot. De nombreuses autorités (dont des Séfarades) ne reprennent pas la précaution \'Habad de les manger dans un repas, après Hamotsi.';
 
     // La pizza : le guide ne donne que Mezonot (notes 25 et 33). Selon la pâte et la quantité, la bénédiction change : un écart peut donc aussi porter des cas (`steps`),
     // pour n'importe quel rite, 'Habad compris. Le plus sûr, en cas de doute : se laver les mains, dire Hamotsi sur du pain ordinaire et manger la pizza dans ce repas.
     var PIZZA_SEF = [
         { t: 'Pâte ordinaire (eau, farine, sel, levure), même garnie de fromage et de tomate', b: 'hamotsi' },
-        { t: 'Pâte enrichie de lait, de sucre ou de jus de fruit, dont le goût est réellement perceptible : une petite portion', b: 'mezonot' },
+        { t: 'Pâte enrichie de lait, de sucre ou de jus de fruit, dont le goût est réellement perceptible : une petite portion', b: 'mezonot' },
         { t: 'Quantité de repas (classiquement autour de 216 g de pâte, soit environ deux parts) ou plus, même sur une pâte Mezonot', b: 'hamotsi' },
         { t: 'Pizza accompagnée de salade, de frites, etc., qui en font un repas', b: 'hamotsi' }
     ];
@@ -755,43 +755,43 @@
     var PIZZA_SAFE = 'En cas de doute sérieux, le plus sûr est de se laver les mains, de dire Hamotsi sur du pain ordinaire et de manger la pizza dans ce repas.';
     var RITE_OVERRIDES = {
         'Pizza': {
-            sefarade: { steps: PIZZA_SEF, note: 'Une étiquette « Mezonot » sur une pizza ne suffit pas : il faut vérifier la recette et le goût de la pâte. ' + PIZZA_SAFE },
+            sefarade: { steps: PIZZA_SEF, note: 'Une étiquette « Mezonot » sur une pizza ne suffit pas : il faut vérifier la recette et le goût de la pâte. ' + PIZZA_SAFE },
             ashkenaze: { steps: PIZZA_ASH, note: 'Beaucoup considèrent la pizza comme un en-cas. ' + PIZZA_SAFE },
-            habad: { steps: PIZZA_ASH, note: 'Le guide indique Mezonot (notes 25 et 33) : on ne mange pas la quantité d\'un repas hors d\'un repas introduit par Hamotsi. ' + PIZZA_SAFE }
+            habad: { steps: PIZZA_ASH, note: 'Le guide indique Mezonot (notes 25 et 33) : on ne mange pas la quantité d\'un repas hors d\'un repas introduit par Hamotsi. ' + PIZZA_SAFE }
         },
         'Riz': { sefarade: RICE_SEF, ashkenaze: RICE_ASH },
         'Soupe au riz': { sefarade: RICE_SEF, ashkenaze: RICE_ASH },
         'Omelette au riz': { sefarade: RICE_SEF, ashkenaze: RICE_ASH },
         'Banane': {
-            sefarade: { note: 'Haadama, de façon claire et certaine : pas de doute de Haets, contrairement à ce que dit la note 2 pour \'Habad. Si l\'on a dit Haets par erreur, de nombreux décisionnaires considèrent qu\'on est quitte.' },
-            ashkenaze: { note: 'Haadama, comme chez \'Habad : le doute de Haets que mentionne la note 2 reste théorique, et la pratique courante est Haadama.' }
+            sefarade: { note: 'Haadama, de façon claire et certaine : pas de doute de Haets, contrairement à ce que dit la note 2 pour \'Habad. Si l\'on a dit Haets par erreur, de nombreux décisionnaires considèrent qu\'on est quitte.' },
+            ashkenaze: { note: 'Haadama, comme chez \'Habad : le doute de Haets que mentionne la note 2 reste théorique, et la pratique courante est Haadama.' }
         },
         'Sandwich': {
-            sefarade: { steps: [{"t": "Pain ordinaire (baguette, campagne, complet, levain, pita, bagel), panini, croque-monsieur : Hamotsi, tout d'abord", "b": "hamotsi"}, {"t": "Pain viennois, brioché ou au lait, au goût sucré ou lacté net : Mezonot, puis Al Hamihya après", "b": "mezonot"}, {"t": "Wrap ou tortilla de blé, pain croustillant (biscottes, crackers), matsa hors Pessah, hors repas : Mezonot, puis Al Hamihya après", "b": "mezonot"}, {"t": "Pain sans gluten à l'avoine : Hamotsi", "b": "hamotsi"}, {"t": "Pain sans gluten au maïs, au riz, au sarrasin ou à la pomme de terre : Chéhakol", "b": "chehakol"}, {"t": "Quantité de repas (plus d'environ 216 g de pain, sans la garniture) : Hamotsi, avec Nétilat Yadaïm avant et Birkat Hamazon après", "b": "hamotsi"}], note: 'Le goût compte : un pain viennois légèrement doux reste Hamotsi. Quantité de repas : Hamotsi, quel que soit le pain. Pas de lavage des mains pour le Mezonot, sauf repas complet. Note 47.' },
-            ashkenaze: { steps: [{"t": "Pain ordinaire (baguette, campagne, complet, levain, pita, bagel), panini, croque-monsieur, wrap roulé en sandwich : Hamotsi, tout d'abord", "b": "hamotsi"}, {"t": "Pain viennois, brioché ou au lait, hors repas, dont le liquide de la pâte est surtout du lait, des œufs, du beurre ou de l'huile (et non de l'eau) : Mezonot, puis Al Hamihya après", "b": "mezonot"}, {"t": "Hallot douces de Chabbat, buns de burger : Hamotsi", "b": "hamotsi"}, {"t": "Pain croustillant (biscottes, crackers), matsa hors Pessah, hors repas : Mezonot, puis Al Hamihya après", "b": "mezonot"}, {"t": "Pain sans gluten à l'avoine : Hamotsi", "b": "hamotsi"}, {"t": "Pain sans gluten au maïs, au riz, au sarrasin ou à la pomme de terre : Chéhakol", "b": "chehakol"}, {"t": "Quantité de repas (plus d'environ 216 g de pain, sans la garniture) : Hamotsi, avec Nétilat Yadaïm avant et Birkat Hamazon après", "b": "hamotsi"}], note: 'Le liquide de la pâte compte : Mezonot si ce n\'est pas de l\'eau, hors repas. Wrap : Hamotsi, selon la majorité des décisionnaires. Note 47.' },
-            habad: { note: 'Hamotsi pour le pain ordinaire. Le cas des pains enrichis n\'est pas tranché ici : à demander à un rav (voir la note 47).' }
+            sefarade: { steps: [{"t": "Pain ordinaire (baguette, campagne, complet, levain, pita, bagel), panini, croque-monsieur : Hamotsi, tout d'abord", "b": "hamotsi"}, {"t": "Pain viennois, brioché ou au lait, au goût sucré ou lacté net : Mezonot, puis Al Hamihya après", "b": "mezonot"}, {"t": "Wrap ou tortilla de blé, pain croustillant (biscottes, crackers), matsa hors Pessah, hors repas : Mezonot, puis Al Hamihya après", "b": "mezonot"}, {"t": "Pain sans gluten à l'avoine : Hamotsi", "b": "hamotsi"}, {"t": "Pain sans gluten au maïs, au riz, au sarrasin ou à la pomme de terre : Chéhakol", "b": "chehakol"}, {"t": "Quantité de repas (plus d'environ 216 g de pain, sans la garniture) : Hamotsi, avec Nétilat Yadaïm avant et Birkat Hamazon après", "b": "hamotsi"}], note: 'Le goût compte : un pain viennois légèrement doux reste Hamotsi. Quantité de repas : Hamotsi, quel que soit le pain. Pas de lavage des mains pour le Mezonot, sauf repas complet. Note 47.' },
+            ashkenaze: { steps: [{"t": "Pain ordinaire (baguette, campagne, complet, levain, pita, bagel), panini, croque-monsieur, wrap roulé en sandwich : Hamotsi, tout d'abord", "b": "hamotsi"}, {"t": "Pain viennois, brioché ou au lait, hors repas, dont le liquide de la pâte est surtout du lait, des œufs, du beurre ou de l'huile (et non de l'eau) : Mezonot, puis Al Hamihya après", "b": "mezonot"}, {"t": "Hallot douces de Chabbat, buns de burger : Hamotsi", "b": "hamotsi"}, {"t": "Pain croustillant (biscottes, crackers), matsa hors Pessah, hors repas : Mezonot, puis Al Hamihya après", "b": "mezonot"}, {"t": "Pain sans gluten à l'avoine : Hamotsi", "b": "hamotsi"}, {"t": "Pain sans gluten au maïs, au riz, au sarrasin ou à la pomme de terre : Chéhakol", "b": "chehakol"}, {"t": "Quantité de repas (plus d'environ 216 g de pain, sans la garniture) : Hamotsi, avec Nétilat Yadaïm avant et Birkat Hamazon après", "b": "hamotsi"}], note: 'Le liquide de la pâte compte : Mezonot si ce n\'est pas de l\'eau, hors repas. Wrap : Hamotsi, selon la majorité des décisionnaires. Note 47.' },
+            habad: { note: 'Hamotsi pour le pain ordinaire. Le cas des pains enrichis n\'est pas tranché ici : à demander à un rav (voir la note 47).' }
         },
         'Pain de mie': {
             sefarade: { steps: [
-                { t: 'Pâte sucrée ou enrichie (sucre, lait, beurre, jus de fruit), goût net, consommation modérée : Mezonot, puis Al Hamihya après', b: 'mezonot' },
-                { t: 'Pâte ordinaire, ou grande quantité en repas : Hamotsi, avec Netilat Yadaïm et Birkat Hamazon après', b: 'hamotsi' }
-            ], note: 'Mezonot si la pâte est sucrée ou enrichie et que le goût est net ; sinon Hamotsi, surtout en grande quantité. Pas de lavage des mains préalable pour le Mezonot, sauf si l\'on fait un repas complet.' },
+                { t: 'Pâte sucrée ou enrichie (sucre, lait, beurre, jus de fruit), goût net, consommation modérée : Mezonot, puis Al Hamihya après', b: 'mezonot' },
+                { t: 'Pâte ordinaire, ou grande quantité en repas : Hamotsi, avec Netilat Yadaïm et Birkat Hamazon après', b: 'hamotsi' }
+            ], note: 'Mezonot si la pâte est sucrée ou enrichie et que le goût est net ; sinon Hamotsi, surtout en grande quantité. Pas de lavage des mains préalable pour le Mezonot, sauf si l\'on fait un repas complet.' },
             ashkenaze: { note: 'Hamotsi. Mezonot seulement si les ingrédients riches (sucre, lait, beurre…) dépassent en proportion la farine et l\'eau, ou selon l\'avis rabbinique suivi.' }
         },
         'Petit pain': {
-            sefarade: { note: 'Hamotsi, sauf si la douceur est notable (goût sucré net, comme beaucoup de challot modernes au sucre ou aux raisins) : on dit alors Mezonot. Un Séfarade invité chez des Ashkénazes ou des \'Habad peut demander une challa non sucrée, ou apporter la sienne. ' + JUS_PAIN },
+            sefarade: { note: 'Hamotsi, sauf si la douceur est notable (goût sucré net, comme beaucoup de challot modernes au sucre ou aux raisins) : on dit alors Mezonot. Un Séfarade invité chez des Ashkénazes ou des \'Habad peut demander une challa non sucrée, ou apporter la sienne. ' + JUS_PAIN },
             ashkenaze: { note: 'Hamotsi, y compris pour les challot sucrées, comme chez \'Habad. ' + JUS_PAIN }
         },
         'Matsa': {
             sefarade: { b: 'mezonot', note: 'Mezonot toute l\'année, sauf à Pessah, où elle devient Hamotsi (c\'est alors le seul pain que l\'on a).' },
             ashkenaze: { note: 'Hamotsi hors de Pessah, comme chez \'Habad.' }
         },
-        'Chocolat': { sefarade: { note: 'Chéhakol aussi, le plus souvent ; certains décisionnaires séfarades discutent davantage la possibilité de Haets (voir la note 12).' } },
+        'Chocolat': { sefarade: { note: 'Chéhakol aussi, le plus souvent ; certains décisionnaires séfarades discutent davantage la possibilité de Haets (voir la note 12).' } },
         'Bretzel': { sefarade: { note: SALTY }, ashkenaze: { note: SALTY } },
         'Biscuit salé': { sefarade: { note: SALTY }, ashkenaze: { note: SALTY } },
-        'Soupe d\'orge sans légume': { sefarade: { note: 'Les règles très précises de ce cas sont celles de l\'Admour Hazaken. Chez les Séfarades, elles sont parfois plus souples ou classées autrement : suivre son rav.' } },
-        'Soupe d\'orge et de légumes': { sefarade: { note: 'Les règles très précises de ce cas sont celles de l\'Admour Hazaken. Chez les Séfarades, elles sont parfois plus souples ou classées autrement : suivre son rav.' } },
-        'Soupe de champignon et d\'orge': { sefarade: { note: 'Les règles très précises de ce cas sont celles de l\'Admour Hazaken. Chez les Séfarades, elles sont parfois plus souples ou classées autrement : suivre son rav.' } }
+        'Soupe d\'orge sans légume': { sefarade: { note: 'Les règles très précises de ce cas sont celles de l\'Admour Hazaken. Chez les Séfarades, elles sont parfois plus souples ou classées autrement : suivre son rav.' } },
+        'Soupe d\'orge et de légumes': { sefarade: { note: 'Les règles très précises de ce cas sont celles de l\'Admour Hazaken. Chez les Séfarades, elles sont parfois plus souples ou classées autrement : suivre son rav.' } },
+        'Soupe de champignon et d\'orge': { sefarade: { note: 'Les règles très précises de ce cas sont celles de l\'Admour Hazaken. Chez les Séfarades, elles sont parfois plus souples ou classées autrement : suivre son rav.' } }
     };
 
     // --- Les bénédictions finales (après avoir mangé ou bu) -----------------------------------------------------------------------------
@@ -813,7 +813,7 @@
         hamazon: { he: 'בִּרְכַּת הַמָּזוֹן', fr: 'Birkat Hamazon', use: 'Après un repas avec du pain.', open: { sefarade: { ids: ['birkat-hamazon'], title: 'Birkat haMazon' }, ashkenaze: { ids: ['birkat-hamazon-ashkenaze'], title: 'Birkat haMazon (nusach ashkénaze)' }, habad: { ids: ['birkat-hamazon-habad'], title: 'Birkat haMazon (nusach Sefard)' } } },
         hamihya: { he: 'עַל הַמִּחְיָה', fr: 'Al Hamihya', use: 'Après un aliment des cinq céréales, hors pain (Méeïn Chalosh).', open: MEEIN('Al Hamihya') },
         hagefen: { he: 'עַל הַגֶּפֶן', fr: 'Al Haguéfen', use: 'Après le vin ou le jus de raisin (Méeïn Chalosh).', open: MEEIN('Al Haguéfen') },
-        haets: { he: 'עַל הָעֵץ', fr: 'Al Haets', use: 'Après l\'un des fruits des sept espèces : raisin, figue, grenade, olive, datte (Méeïn Chalosh).', open: MEEIN('Al Haets') },
+        haets: { he: 'עַל הָעֵץ', fr: 'Al Haets', use: 'Après l\'un des fruits des sept espèces : raisin, figue, grenade, olive, datte (Méeïn Chalosh).', open: MEEIN('Al Haets') },
         nefachot: { he: 'בּוֹרֵא נְפָשׁוֹת', fr: 'Boré Nefachot', use: 'Après tout autre aliment ou boisson.', open: SAME(['birkhot-hanehenin'], 'Boré Nefachot') }
     };
     var FINAL_ORDER = ['hamazon', 'hamihya', 'hagefen', 'haets', 'nefachot'];
@@ -832,7 +832,7 @@
         'Ayran', 'Bière sans alcool', 'Boisson énergisante', 'Cappuccino', 'Chocolat chaud', 'Cocktail alcoolisé', 'Cognac', 'Cola', 'Eau de coco', 'Eau minérale ou du robinet', 'Expresso', 'Jus de betterave', 'Jus de citron', 'Jus de grenade', 'Jus de mangue', 'Kéfir', 'Kombucha', 'Lait chocolaté', 'Lait d\'avoine', 'Lait de coco', 'Liqueur', 'Tequila', 'Thé vert'];
     // Une précision de plus sur la bénédiction finale, pour un aliment et un rite.
     var FINAL_NOTES = {
-        'Matsa': { sefarade: 'À Pessah, où la matsa devient Hamotsi : Birkat Hamazon.' }
+        'Matsa': { sefarade: 'À Pessah, où la matsa devient Hamotsi : Birkat Hamazon.' }
     };
     // --- La halakha générale (avant la liste des aliments) -----------------------------------------------------------------------------
     // Synthèse des règles de l'ordre des bénédictions, du plat mélangé (Ikar veTafel) et du dessert après un repas. Ce texte n'est PAS du guide du Beth Loubavitch :
@@ -840,10 +840,10 @@
     var HALAKHA = {
         note: 'Synthèse pour l\'étude. Elle n\'est pas du guide du Beth Loubavitch, et la liste des aliments ci-dessous n\'a pas été modifiée pour s\'y conformer.',
         sections: [
-            { id: 'ordre', title: 'Plusieurs aliments devant soi : l\'ordre des bénédictions',
-              paras: ['Quand plusieurs aliments ont des bénédictions différentes, on suit l\'ordre Maga Esh (מג״ע א״ש) :'],
+            { id: 'ordre', title: 'Plusieurs aliments devant soi : l\'ordre des bénédictions',
+              paras: ['Quand plusieurs aliments ont des bénédictions différentes, on suit l\'ordre Maga Esh (מג״ע א״ש) :'],
               list: [
-                  { b: 'hamotsi', t: 'Hamotsi (pain) : prime toujours sur tout le reste et acquitte les autres aliments, sauf le vin et les desserts.' },
+                  { b: 'hamotsi', t: 'Hamotsi (pain) : prime toujours sur tout le reste et acquitte les autres aliments, sauf le vin et les desserts.' },
                   { b: 'mezonot', t: 'Mezonot (gâteaux, biscuits, pâtes, riz… à base des cinq céréales).' },
                   { b: 'haguafen', t: 'Haguafen (vin, jus de raisin).' },
                   { b: 'haets', t: 'Haets (fruits d\'arbre).' },
@@ -856,50 +856,50 @@
               ],
               sources: [{ ref: 'Devarim 8:8', for: 'Les sept espèces' }, { ref: 'Choul\'han Arou\'h, Orah Haïm 211', for: 'Priorité entre les fruits' }],
               bullets: [
-                  'Même bénédiction : on bénit sur le plus important, d\'abord les Shiv\'at haMinim, puis l\'aliment entier (shalem), puis celui qu\'on préfère (\'chaviv).',
-                  'Parmi les fruits des Shiv\'at haMinim, la priorité dépend de la proximité avec le mot « erets » dans le verset (Devarim 8:8), et non de l\'ordre de la liste : olive, datte, raisin, figue, grenade.',
-                  'Entre Haets et Haadama : si l\'un est clairement préféré, on le choisit. Sinon, beaucoup d\'avis permettent de commencer par Haets.',
+                  'Même bénédiction : on bénit sur le plus important, d\'abord les Shiv\'at haMinim, puis l\'aliment entier (shalem), puis celui qu\'on préfère (\'chaviv).',
+                  'Parmi les fruits des Shiv\'at haMinim, la priorité dépend de la proximité avec le mot « erets » dans le verset (Devarim 8:8), et non de l\'ordre de la liste : olive, datte, raisin, figue, grenade.',
+                  'Entre Haets et Haadama : si l\'un est clairement préféré, on le choisit. Sinon, beaucoup d\'avis permettent de commencer par Haets.',
                   'On mange un peu de l\'aliment sur lequel on a béni avant de passer à la bénédiction suivante.'
               ] },
-            { id: 'ikar', title: 'Plat mélangé : Ikar veTafel (principal et secondaire)',
-              paras: ['Pour un mélange (casserole, salade, ragoût, plat composé…), on ne dit qu\'une seule bénédiction, sur le plat entier : celle de l\'Ikar, l\'élément principal.'],
+            { id: 'ikar', title: 'Plat mélangé : Ikar veTafel (principal et secondaire)',
+              paras: ['Pour un mélange (casserole, salade, ragoût, plat composé…), on ne dit qu\'une seule bénédiction, sur le plat entier : celle de l\'Ikar, l\'élément principal.'],
               bullets: [
-                  'Les cinq céréales (blé, orge, épeautre, seigle, avoine) qui donnent du goût ou de la satiété : en général Mezonot, même minoritaires. Exception : une céréale qui n\'est là que comme liant (farine dans une farce de viande pure) est ignorée.',
+                  'Les cinq céréales (blé, orge, épeautre, seigle, avoine) qui donnent du goût ou de la satiété : en général Mezonot, même minoritaires. Exception : une céréale qui n\'est là que comme liant (farine dans une farce de viande pure) est ignorée.',
                   'Sinon, on regarde ce qui est clairement le principal, c\'est-à-dire ce pour quoi on mange le plat. À défaut d\'un principal évident, on suit la majorité, en volume ou en quantité.'
               ],
               // q : la recherche qui montre l'aliment dans la liste (absent : pas de lien).
               examples: [
-                  { t: 'Quiche aux légumes et aux œufs : majoritairement légumes, Haadama ; majoritairement œufs, Chéhakol.' },
-                  { t: 'Riz avec un peu de légumes ou de viande : Mezonot.', q: 'Riz' },
-                  { t: 'Salade de fruits : la bénédiction du fruit majoritaire, ou du plus important en cas d\'égalité.', q: 'Macédoine de fruits' },
-                  { t: 'Spaghetti bolognaise : Mezonot, les pâtes dominent.', q: 'Spaghetti' },
-                  { t: 'Poulet pané : Chéhakol, la panure n\'est que secondaire.', q: 'Poulet' },
-                  { t: 'Yaourt aux fruits : Chéhakol, le yaourt est l\'Ikar.', q: 'Yaourt' }
+                  { t: 'Quiche aux légumes et aux œufs : majoritairement légumes, Haadama ; majoritairement œufs, Chéhakol.' },
+                  { t: 'Riz avec un peu de légumes ou de viande : Mezonot.', q: 'Riz' },
+                  { t: 'Salade de fruits : la bénédiction du fruit majoritaire, ou du plus important en cas d\'égalité.', q: 'Macédoine de fruits' },
+                  { t: 'Spaghetti bolognaise : Mezonot, les pâtes dominent.', q: 'Spaghetti' },
+                  { t: 'Poulet pané : Chéhakol, la panure n\'est que secondaire.', q: 'Poulet' },
+                  { t: 'Yaourt aux fruits : Chéhakol, le yaourt est l\'Ikar.', q: 'Yaourt' }
               ],
               bullets: [
                   'Si les aliments sont clairement séparés et mangés indépendamment (riz d\'un côté, légumes de l\'autre), on bénit séparément, selon l\'ordre Maga Esh.'
               ] },
             { id: 'dessert', title: 'Dessert après un repas avec Hamotsi',
-              paras: ['Après un repas avec Hamotsi, tout ce qui fait partie du repas (viande, poisson, légumes, riz, pâtes…, ce qui nourrit et rassasie) est couvert par Hamotsi : on ne bénit pas dessus.',
-                  'Le dessert, qu\'on mange pour le plaisir alors qu\'on est déjà rassasié, ne fait pas partie du repas. Il demande donc une bénédiction avant (beracha rishona), mais pas de bénédiction après : Birkat Hamazon le couvre.'],
+              paras: ['Après un repas avec Hamotsi, tout ce qui fait partie du repas (viande, poisson, légumes, riz, pâtes…, ce qui nourrit et rassasie) est couvert par Hamotsi : on ne bénit pas dessus.',
+                  'Le dessert, qu\'on mange pour le plaisir alors qu\'on est déjà rassasié, ne fait pas partie du repas. Il demande donc une bénédiction avant (beracha rishona), mais pas de bénédiction après : Birkat Hamazon le couvre.'],
               table: [
                   { type: 'Fruits (pomme, raisin, etc.)', before: 'Oui (Haets ou Haadama)', note: 'Haets pour un fruit d\'arbre (pomme, raisin), Haadama pour un fruit de la terre (fraise, melon).' },
-                  { type: 'Noix, amandes, graines', before: 'Oui', note: 'Haets pour les noix et les amandes ; Haadama pour les cacahuètes et les graines (tournesol, courge).' },
-                  { type: 'Bonbons, chocolat', before: 'Oui (Chéhakol)', note: 'Friandises de plaisir : elles ne font pas partie du repas et n\'accompagnent pas le pain.' },
+                  { type: 'Noix, amandes, graines', before: 'Oui', note: 'Haets pour les noix et les amandes ; Haadama pour les cacahuètes et les graines (tournesol, courge).' },
+                  { type: 'Bonbons, chocolat', before: 'Oui (Chéhakol)', note: 'Friandises de plaisir : elles ne font pas partie du repas et n\'accompagnent pas le pain.' },
                   { type: 'Glace', before: 'Oui (Chéhakol)', note: 'Mieux de la manger après Birkat Hamazon si possible.' },
-                  { type: 'Gâteaux et pâtisseries ordinaires (gâteau moelleux, cookies simples, biscuits secs)', before: 'Généralement non', note: 'On s\'appuie sur Hamotsi : ils sont considérés comme pat haba\'ah bekisnin.' },
-                  { type: 'Gâteaux clairement Mezonot (croustillants, sucrés et fourrés : baklava, wafers, sandwich cookies…)', before: 'Oui (Mezonot)', note: 'Seulement s\'ils remplissent les trois critères.' }
+                  { type: 'Gâteaux et pâtisseries ordinaires (gâteau moelleux, cookies simples, biscuits secs)', before: 'Généralement non', note: 'On s\'appuie sur Hamotsi : ils sont considérés comme pat haba\'ah bekisnin.' },
+                  { type: 'Gâteaux clairement Mezonot (croustillants, sucrés et fourrés : baklava, wafers, sandwich cookies…)', before: 'Oui (Mezonot)', note: 'Seulement s\'ils remplissent les trois critères.' }
               ],
               bullets: [
-                  'Shabbat et Yom Tov : certains disent Birkat Hamazon avant le dessert, pour pouvoir bénir le dessert après (beracha rishona et acharona). C\'est permis Shabbat et Yom Tov, pas en semaine, où l\'on atteint facilement les cent bénédictions.',
-                  'Shabbat, après le Kiddouch sur le vin : certains avis, surtout séfarades, préfèrent manger la glace après Birkat Hamazon.',
-                  'Gaufrettes et sandwich cookies : la pâte du biscuit doit être elle-même nettement sucrée. Si elle est presque neutre et ne sert que de support à la crème ou au chocolat, le doute reste entier et on ne bénit pas.',
-                  'Baklava : elle ne compte parmi les gâteaux Mezonot que si sa pâte est fine, croustillante et sucrée. Une pâtisserie fourrée à pâte molle (brioche fourrée, chausson) ne réunit pas les trois critères : on ne bénit pas pendant le repas.',
+                  'Shabbat et Yom Tov : certains disent Birkat Hamazon avant le dessert, pour pouvoir bénir le dessert après (beracha rishona et acharona). C\'est permis Shabbat et Yom Tov, pas en semaine, où l\'on atteint facilement les cent bénédictions.',
+                  'Shabbat, après le Kiddouch sur le vin : certains avis, surtout séfarades, préfèrent manger la glace après Birkat Hamazon.',
+                  'Gaufrettes et sandwich cookies : la pâte du biscuit doit être elle-même nettement sucrée. Si elle est presque neutre et ne sert que de support à la crème ou au chocolat, le doute reste entier et on ne bénit pas.',
+                  'Baklava : elle ne compte parmi les gâteaux Mezonot que si sa pâte est fine, croustillante et sucrée. Une pâtisserie fourrée à pâte molle (brioche fourrée, chausson) ne réunit pas les trois critères : on ne bénit pas pendant le repas.',
                   'Par prudence, plusieurs décisionnaires séfarades préfèrent manger ces gâteaux croustillants et fourrés après Birkat Hamazon, pour éviter toute divergence.',
-                  'Conseil : au moment de dire Hamotsi, avoir l\'intention d\'acquitter les gâteaux ou biscuits qu\'on prévoit de manger pendant le repas, ou mieux, les garder pour après Birkat Hamazon.',
-                  'Résumé : fruits, noix, chocolat et glace se bénissent toujours avant. Un gâteau ordinaire ne se bénit en général pas. Birkat Hamazon couvre tout le dessert.'
+                  'Conseil : au moment de dire Hamotsi, avoir l\'intention d\'acquitter les gâteaux ou biscuits qu\'on prévoit de manger pendant le repas, ou mieux, les garder pour après Birkat Hamazon.',
+                  'Résumé : fruits, noix, chocolat et glace se bénissent toujours avant. Un gâteau ordinaire ne se bénit en général pas. Birkat Hamazon couvre tout le dessert.'
               ] },
-            { id: 'rites', title: 'Ashkénazes et séfarades : les différences',
+            { id: 'rites', title: 'Ashkénazes et séfarades : les différences',
               paras: ['Les principes sont les mêmes (Maga Esh et Ikar veTafel viennent du Choul\'han Arou\'h). Dans la plupart des situations du quotidien, les deux traditions font la même chose. Les différences portent sur quelques cas.'],
               sources: [
                   { ref: 'Kaf haHaïm', for: 'Vin, olives et dattes (séfarades)' },
@@ -909,10 +909,10 @@
                   { ref: 'Arou\'h haChoul\'han', for: 'Cas limites du plat mélangé (ashkénazes)' }
               ],
               bullets: [
-                  'Vin, olives et dattes : chez les Ashkénazes, Haguafen précède presque toujours Haets, y compris pour les olives et les dattes. Selon beaucoup de séfarades (le Kaf haHaïm), le vin ne précède pas les olives et les dattes, qu\'on peut donc bénir d\'abord.',
-                  'Haets et Haadama : les deux traditions suivent le \'chaviv. Sans préférence claire, les Ashkénazes (Mishna Beroura) penchent souvent vers Haets. Les séfarades suivent davantage le \'chaviv actuel, ou un Shiv\'at haMinim plus strict selon les poskim (Ben Ish \'Haï).',
-                  'Riz : la plupart des Ashkénazes disent Mezonot. Beaucoup de séfarades disent Haadama (ou Chéhakol), surtout si le riz n\'est pas collant. Voir le point à trancher ci-dessous.',
-                  'Cas limites du plat mélangé (farce, panure, quantités proches) : les Ashkénazes s\'appuient sur le Mishna Beroura et l\'Arou\'h haChoul\'han, les séfarades sur le Kaf haHaïm, le Ben Ish \'Haï et le Yalkout Yossef, parfois plus stricts sur la notion de majorité.'
+                  'Vin, olives et dattes : chez les Ashkénazes, Haguafen précède presque toujours Haets, y compris pour les olives et les dattes. Selon beaucoup de séfarades (le Kaf haHaïm), le vin ne précède pas les olives et les dattes, qu\'on peut donc bénir d\'abord.',
+                  'Haets et Haadama : les deux traditions suivent le \'chaviv. Sans préférence claire, les Ashkénazes (Mishna Beroura) penchent souvent vers Haets. Les séfarades suivent davantage le \'chaviv actuel, ou un Shiv\'at haMinim plus strict selon les poskim (Ben Ish \'Haï).',
+                  'Riz : la plupart des Ashkénazes disent Mezonot. Beaucoup de séfarades disent Haadama (ou Chéhakol), surtout si le riz n\'est pas collant. Voir le point à trancher ci-dessous.',
+                  'Cas limites du plat mélangé (farce, panure, quantités proches) : les Ashkénazes s\'appuient sur le Mishna Beroura et l\'Arou\'h haChoul\'han, les séfarades sur le Kaf haHaïm, le Ben Ish \'Haï et le Yalkout Yossef, parfois plus stricts sur la notion de majorité.'
               ] },
             { id: 'a-trancher', title: 'Points à faire trancher par un rav',
               sources: [
@@ -921,11 +921,11 @@
                   { ref: 'Mishna Beroura, gâteaux servis en fin de repas', for: 'Gâteau en dessert' },
                   { ref: 'Règles de la pat haba\'ah bekisnin', for: 'Gâteau en dessert' }
               ],
-              paras: ['Ces trois points se réconcilient en grande partie selon le cas : riz cuit ou cru, hors repas ou pendant un repas avec Hamotsi, gâteau ordinaire ou gâteau mézonot vadai. Il reste à trancher la formulation exacte et son application à chaque produit. Les sources ci-dessous n\'ont pas été vérifiées dans ce projet.'],
+              paras: ['Ces trois points se réconcilient en grande partie selon le cas : riz cuit ou cru, hors repas ou pendant un repas avec Hamotsi, gâteau ordinaire ou gâteau mézonot vadai. Il reste à trancher la formulation exacte et son application à chaque produit. Les sources ci-dessous n\'ont pas été vérifiées dans ce projet.'],
               bullets: [
-                  'Riz cuit (rite séfarade). Statut le plus prudent : Mezonot avant, puis Boré Nefachot après. Le Haadama de certaines synthèses séfarades peut viser du riz cru, ou un riz dont la cuisson n\'a pas changé suffisamment sa nature. À confirmer : la fiche du riz vise-t-elle un riz non cuit ou une préparation particulière ?',
-                  'Gâteau. Hors repas : Mezonot, puis Al Hamihya après si la mesure est atteinte. Pendant un repas avec Hamotsi, servi en dessert : en général couvert par Birkat Hamazon, sans bénédiction. Le cas à trancher est celui du dessert après Birkat Hamazon.',
-                  'Gâteau sucré, croustillant et fourré (mézonot vadai) : statut de la règle cumulative, et application à chaque produit (baklava, wafers, ma\'amoul, sandwich cookies). Les trois critères doivent être réunis ; ce n\'est pas une règle générale pour tout gâteau sucré, croustillant ou fourré.'
+                  'Riz cuit (rite séfarade). Statut le plus prudent : Mezonot avant, puis Boré Nefachot après. Le Haadama de certaines synthèses séfarades peut viser du riz cru, ou un riz dont la cuisson n\'a pas changé suffisamment sa nature. À confirmer : la fiche du riz vise-t-elle un riz non cuit ou une préparation particulière ?',
+                  'Gâteau. Hors repas : Mezonot, puis Al Hamihya après si la mesure est atteinte. Pendant un repas avec Hamotsi, servi en dessert : en général couvert par Birkat Hamazon, sans bénédiction. Le cas à trancher est celui du dessert après Birkat Hamazon.',
+                  'Gâteau sucré, croustillant et fourré (mézonot vadai) : statut de la règle cumulative, et application à chaque produit (baklava, wafers, ma\'amoul, sandwich cookies). Les trois critères doivent être réunis ; ce n\'est pas une règle générale pour tout gâteau sucré, croustillant ou fourré.'
               ] }
         ]
     };
@@ -939,8 +939,8 @@
     };
     var SHIUR_HINT = {
         habad: 'Mesures du guide du Beth Loubavitch (notes 4 et 7).',
-        sefarade: 'Les mesures en grammes, en centilitres et en minutes varient selon les avis : demandez à votre rav.',
-        ashkenaze: 'Les mesures en grammes, en centilitres et en minutes varient selon les avis : demandez à votre rav.'
+        sefarade: 'Les mesures en grammes, en centilitres et en minutes varient selon les avis : demandez à votre rav.',
+        ashkenaze: 'Les mesures en grammes, en centilitres et en minutes varient selon les avis : demandez à votre rav.'
     };
 
     return { FINALS: FINALS, FINAL_ORDER: FINAL_ORDER, FINAL_NONE: FINAL_NONE, SEVEN_SPECIES: SEVEN_SPECIES, FINAL_OVERRIDES: FINAL_OVERRIDES, LIQUIDS: LIQUIDS,

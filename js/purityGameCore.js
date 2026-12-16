@@ -24,14 +24,14 @@
 
     // Les animaux de mer et d'eau douce impurs, sans discussion : sans nageoires ou sans écailles (Lévitique 11:10-12 ; Deutéronome 14:10). [nom, raison]
     var SEA_IMPURE = [
-        ['La crevette', 'Un crustacé : ni nageoires ni écailles.'], ['Le crabe', 'Un crustacé : ni nageoires ni écailles.'],
-        ['Le homard', 'Un crustacé : ni nageoires ni écailles.'], ['La langoustine', 'Un crustacé : ni nageoires ni écailles.'],
-        ['La moule', 'Un mollusque : ni nageoires ni écailles.'], ['L’huître', 'Un mollusque : ni nageoires ni écailles.'],
-        ['La coquille Saint-Jacques', 'Un mollusque : ni nageoires ni écailles.'], ['Le calamar', 'Un mollusque : ni nageoires ni écailles.'],
-        ['Le poulpe', 'Un mollusque : ni nageoires ni écailles.'], ['La seiche', 'Un mollusque : ni nageoires ni écailles.'],
+        ['La crevette', 'Un crustacé : ni nageoires ni écailles.'], ['Le crabe', 'Un crustacé : ni nageoires ni écailles.'],
+        ['Le homard', 'Un crustacé : ni nageoires ni écailles.'], ['La langoustine', 'Un crustacé : ni nageoires ni écailles.'],
+        ['La moule', 'Un mollusque : ni nageoires ni écailles.'], ['L’huître', 'Un mollusque : ni nageoires ni écailles.'],
+        ['La coquille Saint-Jacques', 'Un mollusque : ni nageoires ni écailles.'], ['Le calamar', 'Un mollusque : ni nageoires ni écailles.'],
+        ['Le poulpe', 'Un mollusque : ni nageoires ni écailles.'], ['La seiche', 'Un mollusque : ni nageoires ni écailles.'],
         ['L’anguille', 'Elle n’a pas d’écailles.'], ['Le requin', 'Il n’a pas d’écailles au sens de la Torah.'],
         ['La raie', 'Elle n’a pas d’écailles.'], ['Le silure (poisson-chat)', 'Il n’a pas d’écailles.'],
-        ['Le dauphin', 'Un mammifère marin : ni nageoires ni écailles au sens de la Torah.'], ['La baleine', 'Un mammifère marin : ni nageoires ni écailles au sens de la Torah.']
+        ['Le dauphin', 'Un mammifère marin : ni nageoires ni écailles au sens de la Torah.'], ['La baleine', 'Un mammifère marin : ni nageoires ni écailles au sens de la Torah.']
     ];
 
     // Les quadrupèdes impurs courants, sans discussion : ni pied fendu ni rumination (ou, pour le sanglier, le pied fendu sans la rumination, comme le porc).
@@ -63,7 +63,7 @@
         // Les animaux nommés dans la Torah : quadrupèdes (purs et impurs) et rampants.
         Data.ANIMALS.forEach(function (a) {
             if (a.cat === 'terre' && (a.status === 'impur' || TORAH_PURE[a.id])) add({ id: 'a:' + a.id, fr: a.fr, he: a.he, status: a.status, group: 'terre', why: terreWhy(a), ref: a.ref });
-            else if (a.cat === 'rampant' && !/^Tout/.test(a.fr)) add({ id: 'a:' + a.id, fr: a.fr, he: a.he, status: 'impur', group: 'terre', why: 'Un rampant : interdit.', ref: a.ref });
+            else if (a.cat === 'rampant' && !/^Tout/.test(a.fr)) add({ id: 'a:' + a.id, fr: a.fr, he: a.he, status: 'impur', group: 'terre', why: 'Un rampant : interdit.', ref: a.ref });
         });
         // Les animaux d'aujourd'hui qui portent les deux signes, reconnaissables ; et les quadrupèdes impurs courants.
         Data.LAND_CONTEMPORARY.forEach(function (a) {

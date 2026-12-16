@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Que dit le Seigneur à Rébecca, enceinte, de ce qu'elle porte dans son sein ?",
+    "q": "Que dit le Seigneur à Rébecca, enceinte, de ce qu'elle porte dans son sein ?",
     "a": "Deux nations, dont l'aîné obéira au plus jeune",
     "w": [
      "Deux fils, qui hériteront ensemble de leur père",
@@ -18,7 +18,7 @@
     "x": "Un peuple sera plus puissant que l'autre."
    },
    {
-    "q": "Comment est le premier fils qui naît, Ésaü ?",
+    "q": "Comment est le premier fils qui naît, Ésaü ?",
     "a": "Roux, et tout son corps comme une pelisse",
     "w": [
      "Blond, avec une voix puissante",
@@ -32,7 +32,7 @@
     "x": "On lui donna le nom d'Ésaü."
    },
    {
-    "q": "Que tient la main du second fils à sa naissance, d'où son nom de Jacob ?",
+    "q": "Que tient la main du second fils à sa naissance, d'où son nom de Jacob ?",
     "a": "Le talon d'Ésaü",
     "w": [
      "La main d'Ésaü",
@@ -46,7 +46,7 @@
     "x": "Isaac avait soixante ans lors de leur naissance."
    },
    {
-    "q": "Que sert Jacob à Ésaü, en échange de son droit d'aînesse ?",
+    "q": "Que sert Jacob à Ésaü, en échange de son droit d'aînesse ?",
     "a": "Du pain et un plat de lentilles",
     "w": [
      "Du gibier et du vin",
@@ -60,7 +60,7 @@
     "x": "Ésaü dédaigna ainsi le droit d'aînesse."
    },
    {
-    "q": "Quel rendement Isaac recueille-t-il la même année qu'il sème dans le pays de Gherar ?",
+    "q": "Quel rendement Isaac recueille-t-il la même année qu'il sème dans le pays de Gherar ?",
     "a": "Le centuple",
     "w": [
      "Le double",
@@ -74,12 +74,12 @@
     "x": "Tant le Seigneur le bénissait."
    },
    {
-    "q": "Quel métier Ésaü exerce-t-il en grandissant, et où vit Jacob ?",
-    "a": "Ésaü est un habile chasseur ; Jacob vit sous la tente",
+    "q": "Quel métier Ésaü exerce-t-il en grandissant, et où vit Jacob ?",
+    "a": "Ésaü est un habile chasseur ; Jacob vit sous la tente",
     "w": [
-     "Ésaü est un berger ; Jacob cultive la terre",
-     "Ésaü est un guerrier ; Jacob est un scribe",
-     "Ésaü est un marchand ; Jacob est un pêcheur"
+     "Ésaü est un berger ; Jacob cultive la terre",
+     "Ésaü est un guerrier ; Jacob est un scribe",
+     "Ésaü est un marchand ; Jacob est un pêcheur"
     ],
     "ref": "25:27",
     "proof": [
@@ -89,7 +89,7 @@
     "x": "Jacob est un homme inoffensif."
    },
    {
-    "q": "Que dit le Seigneur à Isaac, au moment de la famine ?",
+    "q": "Que dit le Seigneur à Isaac, au moment de la famine ?",
     "a": "De ne pas descendre en Égypte, mais de fixer sa demeure dans le pays qu'il lui désignera",
     "w": [
      "De descendre en Égypte, comme Abraham",
@@ -103,7 +103,7 @@
     "x": "Isaac alla chez Abimélec, roi des Philistins, à Gherar."
    },
    {
-    "q": "Que fait Isaac des puits creusés du temps d'Abraham, comblés par les Philistins ?",
+    "q": "Que fait Isaac des puits creusés du temps d'Abraham, comblés par les Philistins ?",
     "a": "Il se remet à les creuser",
     "w": [
      "Il les laisse à sec, par prudence",
@@ -117,7 +117,7 @@
     "x": "Les Philistins les avaient comblés après la mort d'Abraham."
    },
    {
-    "q": "À quel peuple appartiennent les deux femmes qu'Ésaü prend à quarante ans ?",
+    "q": "À quel peuple appartiennent les deux femmes qu'Ésaü prend à quarante ans ?",
     "a": "Aux Héthéens",
     "w": [
      "Aux Cananéens",
@@ -131,7 +131,7 @@
     "x": "Elles se nomment Judith et Bâsemath."
    },
    {
-    "q": "Qu'arrive-t-il à la vue d'Isaac, devenu vieux ?",
+    "q": "Qu'arrive-t-il à la vue d'Isaac, devenu vieux ?",
     "a": "Elle s'obscurcit",
     "w": [
      "Elle s'améliore miraculeusement",
@@ -147,7 +147,7 @@
   ],
   "2": [
    {
-    "q": "Quel âge Isaac avait-il lorsqu'il prit Rébecca pour épouse ?",
+    "q": "Quel âge Isaac avait-il lorsqu'il prit Rébecca pour épouse ?",
     "a": "Quarante ans",
     "w": [
      "Soixante ans",
@@ -161,7 +161,7 @@
     "x": "Rébecca est fille de Bathuel et sœur de Laban, l'Araméen."
    },
    {
-    "q": "Quel âge Isaac avait-il à la naissance de ses fils ?",
+    "q": "Quel âge Isaac avait-il à la naissance de ses fils ?",
     "a": "Soixante ans",
     "w": [
      "Quarante ans",
@@ -175,7 +175,7 @@
     "x": "Rébecca était stérile, et Isaac avait imploré l'Éternel."
    },
    {
-    "q": "Quel nom Ésaü reçoit-il à cause du mets rouge qu'il demande à Jacob ?",
+    "q": "Quel nom Ésaü reçoit-il à cause du mets rouge qu'il demande à Jacob ?",
     "a": {
      "t": "Édom",
      "he": "אֱדוֹם"
@@ -198,10 +198,10 @@
     "proof": [
      "on le nomma Édom"
     ],
-    "x": "Il dit : « Laisse-moi avaler de ce rouge. »"
+    "x": "Il dit : « Laisse-moi avaler de ce rouge. »"
    },
    {
-    "q": "Qui Isaac préfère-t-il, et qui Rébecca préfère-t-elle ?",
+    "q": "Qui Isaac préfère-t-il, et qui Rébecca préfère-t-elle ?",
     "a": "Isaac préfère Ésaü, Rébecca préfère Jacob",
     "w": [
      "Isaac préfère Jacob, Rébecca préfère Ésaü",
@@ -216,7 +216,7 @@
     "x": "Isaac aimait le gibier qu'Ésaü mettait dans sa bouche."
    },
    {
-    "q": "Quel roi des Philistins Isaac va-t-il trouver à Gherar à cause de la famine ?",
+    "q": "Quel roi des Philistins Isaac va-t-il trouver à Gherar à cause de la famine ?",
     "a": {
      "t": "Abimélec",
      "he": "אֲבִימֶלֶךְ"
@@ -242,7 +242,7 @@
     "x": "Le Seigneur lui dit de ne pas descendre en Égypte."
    },
    {
-    "q": "Pourquoi Isaac implore-t-il l'Éternel au sujet de sa femme ?",
+    "q": "Pourquoi Isaac implore-t-il l'Éternel au sujet de sa femme ?",
     "a": "Parce qu'elle était stérile",
     "w": [
      "Parce qu'elle était malade",
@@ -256,12 +256,12 @@
     "x": "L'Éternel accueille sa prière et Rébecca devient enceinte."
    },
    {
-    "q": "Que répond Ésaü à Jacob qui lui demande son droit d'aînesse ?",
-    "a": "« Je marche à la mort ; à quoi me sert le droit d'aînesse ? »",
+    "q": "Que répond Ésaü à Jacob qui lui demande son droit d'aînesse ?",
+    "a": "« Je marche à la mort ; à quoi me sert le droit d'aînesse ? »",
     "w": [
-     "« Je suis l'aîné ; ce droit m'appartient pour toujours »",
-     "« Je suis fatigué ; reprends-le contre un repas »",
-     "« Je suis chasseur ; je n'ai pas besoin de ce droit »"
+     "« Je suis l'aîné ; ce droit m'appartient pour toujours »",
+     "« Je suis fatigué ; reprends-le contre un repas »",
+     "« Je suis chasseur ; je n'ai pas besoin de ce droit »"
     ],
     "ref": "25:32",
     "proof": [
@@ -270,7 +270,7 @@
     "x": "Jacob lui demande de le jurer dès à présent."
    },
    {
-    "q": "Que sont les femmes d'Ésaü pour Isaac et Rébecca ?",
+    "q": "Que sont les femmes d'Ésaü pour Isaac et Rébecca ?",
     "a": "Une amère affliction",
     "w": [
      "Une grande joie",
@@ -284,7 +284,7 @@
     "x": "Ésaü les avait prises à quarante ans."
    },
    {
-    "q": "Que fait cuire Jacob, quand Ésaü revient des champs fatigué ?",
+    "q": "Que fait cuire Jacob, quand Ésaü revient des champs fatigué ?",
     "a": "Un potage",
     "w": [
      "Du gibier",
@@ -298,7 +298,7 @@
     "x": "Ésaü lui demande de ce mets rouge."
    },
    {
-    "q": "Que fait Ésaü après avoir mangé et bu, selon la Torah ?",
+    "q": "Que fait Ésaü après avoir mangé et bu, selon la Torah ?",
     "a": "Il se lève et s'en va, dédaignant le droit d'aînesse",
     "w": [
      "Il se lave et se couche, remerciant son frère",
@@ -314,7 +314,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, pourquoi la Torah répète-t-elle « Abraham engendra Isaac » ?",
+    "q": "Selon Rachi, pourquoi la Torah répète-t-elle « Abraham engendra Isaac » ?",
     "a": "Parce que les railleurs disaient qu'Isaac était d'Abimélec, et Dieu a fait ressembler Isaac à Abraham",
     "w": [
      "Parce qu'Abraham avait deux fils nommés Isaac",
@@ -325,11 +325,11 @@
     "proof": [
      "ליצני הדור"
     ],
-    "x": "Rachi sur Genèse 25:19 : les railleurs de la génération disaient qu'Isaac était d'Abimélec ; Dieu fit ressembler son visage à celui d'Abraham, et le texte atteste : Abraham engendra Isaac."
+    "x": "Rachi sur Genèse 25:19 : les railleurs de la génération disaient qu'Isaac était d'Abimélec ; Dieu fit ressembler son visage à celui d'Abraham, et le texte atteste : Abraham engendra Isaac."
    },
    {
-    "q": "Selon Rachi, que signifie « les enfants se heurtaient » (vayitrotsetsou) dans son sein ?",
-    "a": "Qu'ils couraient : à la porte de l'étude, Jacob s'agitait ; à la porte de l'idolâtrie, Ésaü",
+    "q": "Selon Rachi, que signifie « les enfants se heurtaient » (vayitrotsetsou) dans son sein ?",
+    "a": "Qu'ils couraient : à la porte de l'étude, Jacob s'agitait ; à la porte de l'idolâtrie, Ésaü",
     "w": [
      "Qu'ils luttaient pour sortir les premiers",
      "Qu'ils chantaient dans son sein",
@@ -339,10 +339,10 @@
     "proof": [
      "לשון ריצה"
     ],
-    "x": "Rachi sur Genèse 25:22 : les Sages l'expliquent comme une course : lorsqu'elle passait devant la porte de l'étude, Jacob courait pour sortir ; devant celle de l'idolâtrie, Ésaü s'agitait."
+    "x": "Rachi sur Genèse 25:22 : les Sages l'expliquent comme une course : lorsqu'elle passait devant la porte de l'étude, Jacob courait pour sortir ; devant celle de l'idolâtrie, Ésaü s'agitait."
    },
    {
-    "q": "Selon Rachi, pourquoi Isaac avait-il soixante ans à la naissance de ses fils ?",
+    "q": "Selon Rachi, pourquoi Isaac avait-il soixante ans à la naissance de ses fils ?",
     "a": "Parce qu'il attendit dix ans après les trois ans de Rébecca, puis dix ans encore, avant d'avoir un fils",
     "w": [
      "Parce qu'il avait épousé Rébecca à soixante ans",
@@ -353,10 +353,10 @@
     "proof": [
      "צפה והמתין לה"
     ],
-    "x": "Rachi sur Genèse 25:26 : dix ans jusqu'à ce qu'elle ait treize ans, puis dix ans d'attente ; comme Abraham pour Sara ; puis ils prièrent."
+    "x": "Rachi sur Genèse 25:26 : dix ans jusqu'à ce qu'elle ait treize ans, puis dix ans d'attente ; comme Abraham pour Sara ; puis ils prièrent."
    },
    {
-    "q": "Selon Rachi, pourquoi « Ésaü rentra des champs, fatigué » (« ce jour-là, Abraham était mort ») ?",
+    "q": "Selon Rachi, pourquoi « Ésaü rentra des champs, fatigué » (« ce jour-là, Abraham était mort ») ?",
     "a": "Parce qu'Abraham mourut ce jour-là, afin de ne pas voir Ésaü tomber dans le mal",
     "w": [
      "Parce que Jacob avait empoisonné son frère",
@@ -367,10 +367,10 @@
     "proof": [
      "אותו היום מת אברהם"
     ],
-    "x": "Rachi sur Genèse 25:30 : ce jour-là Abraham mourut, pour qu'il ne voie pas Ésaü, son petit-fils, se tourner vers une mauvaise voie."
+    "x": "Rachi sur Genèse 25:30 : ce jour-là Abraham mourut, pour qu'il ne voie pas Ésaü, son petit-fils, se tourner vers une mauvaise voie."
    },
    {
-    "q": "Selon Rachi, que montre « Ésaü méprisa le droit d'aînesse » ?",
+    "q": "Selon Rachi, que montre « Ésaü méprisa le droit d'aînesse » ?",
     "a": "Qu'il dédaigna le service de Dieu",
     "w": [
      "Qu'il dédaigna son père Isaac",
@@ -381,10 +381,10 @@
     "proof": [
      "שבזה עבודתו של מקום"
     ],
-    "x": "Rachi sur Genèse 25:34 : l'Écriture témoigne de sa méchanceté : il a méprisé le service de Dieu."
+    "x": "Rachi sur Genèse 25:34 : l'Écriture témoigne de sa méchanceté : il a méprisé le service de Dieu."
    },
    {
-    "q": "Selon Rachi, où Rébecca « alla consulter l'Éternel » ?",
+    "q": "Selon Rachi, où Rébecca « alla consulter l'Éternel » ?",
     "a": "À l'école de Sem",
     "w": [
      "Dans la tente d'Abraham",
@@ -395,10 +395,10 @@
     "proof": [
      "בית מדרשו של שם"
     ],
-    "x": "Rachi sur Genèse 25:22 : elle alla à l'école de Sem, afin qu'il lui dise ce qu'il adviendra d'elle."
+    "x": "Rachi sur Genèse 25:22 : elle alla à l'école de Sem, afin qu'il lui dise ce qu'il adviendra d'elle."
    },
    {
-    "q": "Selon Rachi, que montre « la main de Jacob tenait le talon d'Ésaü » ?",
+    "q": "Selon Rachi, que montre « la main de Jacob tenait le talon d'Ésaü » ?",
     "a": "Que le règne d'Ésaü ne s'achèvera que lorsque Jacob viendra le lui prendre",
     "w": [
      "Que Jacob était plus faible qu'Ésaü",
@@ -409,10 +409,10 @@
     "proof": [
      "סימן שאין זה מספיק לגמר מלכותו"
     ],
-    "x": "Rachi sur Genèse 25:26 : un signe que la royauté d'Ésaü ne sera pas terminée jusqu'à ce que celle de Jacob la lui prenne."
+    "x": "Rachi sur Genèse 25:26 : un signe que la royauté d'Ésaü ne sera pas terminée jusqu'à ce que celle de Jacob la lui prenne."
    },
    {
-    "q": "Selon Rachi, qui donna à Jacob son nom ?",
+    "q": "Selon Rachi, qui donna à Jacob son nom ?",
     "a": "Dieu, ou son père selon une autre explication, à cause du talon",
     "w": [
      "Sa mère seule, en l'enfantant",
@@ -423,10 +423,10 @@
     "proof": [
      "הקב\"ה"
     ],
-    "x": "Rachi sur Genèse 25:26 : « il l'appela Jacob » : Dieu ; ou son père, à cause de la prise du talon."
+    "x": "Rachi sur Genèse 25:26 : « il l'appela Jacob » : Dieu ; ou son père, à cause de la prise du talon."
    },
    {
-    "q": "Selon Rachi, que signifie « laisse-moi avaler » (hal'itheni) ?",
+    "q": "Selon Rachi, que signifie « laisse-moi avaler » (hal'itheni) ?",
     "a": "Que j'ouvre la bouche et qu'on y verse beaucoup",
     "w": [
      "Que je goûte un peu de ce mets",
@@ -437,10 +437,10 @@
     "proof": [
      "אפתח פי ושפך הרבה"
     ],
-    "x": "Rachi sur Genèse 25:30 : j'ouvrirai la bouche et l'on versera beaucoup dedans, comme on engraisse un chameau."
+    "x": "Rachi sur Genèse 25:30 : j'ouvrirai la bouche et l'on versera beaucoup dedans, comme on engraisse un chameau."
    },
    {
-    "q": "Selon Rachi, que veut dire Rébecca par « s'il en est ainsi, pourquoi suis-je ? » ?",
+    "q": "Selon Rachi, que veut dire Rébecca par « s'il en est ainsi, pourquoi suis-je ? » ?",
     "a": "Que la douleur de la grossesse est grande",
     "w": [
      "Que la naissance est proche",
@@ -451,7 +451,7 @@
     "proof": [
      "גדול צער העבור"
     ],
-    "x": "Rachi sur Genèse 25:22 : grande est la douleur de la grossesse ; elle désire et prie pour la grossesse, et se demande pourquoi elle a voulu cela."
+    "x": "Rachi sur Genèse 25:22 : grande est la douleur de la grossesse ; elle désire et prie pour la grossesse, et se demande pourquoi elle a voulu cela."
    }
   ]
  }

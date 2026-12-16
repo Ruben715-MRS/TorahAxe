@@ -4,7 +4,7 @@
  "levels": {
   "1": [
    {
-    "q": "Dans quel désert Dieu parle-t-il à Moïse au début du livre des Nombres ?",
+    "q": "Dans quel désert Dieu parle-t-il à Moïse au début du livre des Nombres ?",
     "a": {
      "t": "Sinaï",
      "he": "סִינָי"
@@ -30,7 +30,7 @@
     "x": "Dieu parle dans la tente d'assignation, le premier jour du second mois de la deuxième année après la sortie d'Égypte."
    },
    {
-    "q": "À partir de quel âge compte-t-on les Israélites aptes au service dans l'armée ?",
+    "q": "À partir de quel âge compte-t-on les Israélites aptes au service dans l'armée ?",
     "a": "À partir de vingt ans",
     "w": [
      "À partir de treize ans",
@@ -44,7 +44,7 @@
     "x": "Moïse et Aaron les classent selon leurs légions."
    },
    {
-    "q": "Quel est le total des Israélites recensés, hors les Lévites ?",
+    "q": "Quel est le total des Israélites recensés, hors les Lévites ?",
     "a": "Six cent trois mille cinq cent cinquante",
     "w": [
      "Six cent mille",
@@ -58,7 +58,7 @@
     "x": "C'est le total de tous les recensés, âgés de vingt ans et plus."
    },
    {
-    "q": "Qui est le chef de la tribu de Juda, parmi les chefs de tribus ?",
+    "q": "Qui est le chef de la tribu de Juda, parmi les chefs de tribus ?",
     "a": {
      "t": "Nahchôn",
      "he": "נַחְשׁוֹן"
@@ -84,7 +84,7 @@
     "x": "Il est fils d'Amminadab."
    },
    {
-    "q": "Pourquoi les Lévites campent-ils autour du tabernacle ?",
+    "q": "Pourquoi les Lévites campent-ils autour du tabernacle ?",
     "a": "Pour que la colère divine ne sévisse point sur la communauté d'Israël",
     "w": [
      "Pour que le tabernacle soit protégé des animaux du désert",
@@ -98,7 +98,7 @@
     "x": "Les Lévites ont la garde du tabernacle du statut."
    },
    {
-    "q": "Que devient le profane qui approcherait du tabernacle, quand les Lévites l'ont dressé ?",
+    "q": "Que devient le profane qui approcherait du tabernacle, quand les Lévites l'ont dressé ?",
     "a": "Il est frappé de mort",
     "w": [
      "Il est chassé du camp",
@@ -112,7 +112,7 @@
     "x": "Ce sont les Lévites qui démontent et dressent le tabernacle."
    },
    {
-    "q": "En échange de quoi Dieu prend-il les Lévites parmi les enfants d'Israël ?",
+    "q": "En échange de quoi Dieu prend-il les Lévites parmi les enfants d'Israël ?",
     "a": "De tous les premiers-nés",
     "w": [
      "De tous les prêtres",
@@ -126,7 +126,7 @@
     "x": "« Les Lévites sont donc à moi. »"
    },
    {
-    "q": "Qu'arrive-t-il à Nadab et Abihou, dans le désert de Sinaï ?",
+    "q": "Qu'arrive-t-il à Nadab et Abihou, dans le désert de Sinaï ?",
     "a": "Ils meurent devant le Seigneur sans enfants, pour un feu profane",
     "w": [
      "Ils se querellent devant le peuple, sans pardon, pour une idole",
@@ -140,7 +140,7 @@
     "x": "Éléazar et Ithamar exercent le sacerdoce."
    },
    {
-    "q": "Avec quoi Aaron et ses fils couvrent-ils l'arche du statut, au départ du camp ?",
+    "q": "Avec quoi Aaron et ses fils couvrent-ils l'arche du statut, au départ du camp ?",
     "a": "Avec le voile protecteur",
     "w": [
      "Avec la peau de tahach",
@@ -154,7 +154,7 @@
     "x": "Ils le détachent pour en couvrir l'arche."
    },
    {
-    "q": "Où s'avance la tente d'assignation, parmi les camps, quand on se met en marche ?",
+    "q": "Où s'avance la tente d'assignation, parmi les camps, quand on se met en marche ?",
     "a": "Au centre des camps, avec le camp des Lévites",
     "w": [
      "En tête des camps, avec le camp de Juda",
@@ -170,7 +170,7 @@
   ],
   "2": [
    {
-    "q": "Combien d'hommes compte la légion du camp de Juda ?",
+    "q": "Combien d'hommes compte la légion du camp de Juda ?",
     "a": "Soixante-quatorze mille six cents",
     "w": [
      "Soixante-deux mille sept cents",
@@ -184,7 +184,7 @@
     "x": "La bannière de Juda campe en avant, à l'orient."
    },
    {
-    "q": "Combien de Lévites mâles, d'un mois et plus, sont dénombrés ?",
+    "q": "Combien de Lévites mâles, d'un mois et plus, sont dénombrés ?",
     "a": "Vingt-deux mille",
     "w": [
      "Vingt-deux mille deux cent soixante-treize",
@@ -198,7 +198,7 @@
     "x": "Ils sont recensés par Moïse et Aaron sur l'ordre de l'Éternel."
    },
    {
-    "q": "Combien de premiers-nés mâles sont dénombrés, depuis l'âge d'un mois et au-delà ?",
+    "q": "Combien de premiers-nés mâles sont dénombrés, depuis l'âge d'un mois et au-delà ?",
     "a": "Vingt-deux mille deux cent soixante-treize",
     "w": [
      "Vingt-deux mille",
@@ -212,7 +212,7 @@
     "x": "Ils dépassent de 273 le nombre des Lévites."
    },
    {
-    "q": "Quel âge faut-il avoir pour effectuer le service des Kehathites dans la tente d'assignation ?",
+    "q": "Quel âge faut-il avoir pour effectuer le service des Kehathites dans la tente d'assignation ?",
     "a": "Entre trente et cinquante ans",
     "w": [
      "Entre vingt et soixante ans",
@@ -227,7 +227,7 @@
     "x": "Quiconque est admissible à l'exécution d'une tâche dans la tente d'assignation."
    },
    {
-    "q": "Qui est le chef général des Lévites, chargé de l'inspection du sanctuaire ?",
+    "q": "Qui est le chef général des Lévites, chargé de l'inspection du sanctuaire ?",
     "a": {
      "t": "Éléazar",
      "he": "אֶלְעָזָר"
@@ -253,7 +253,7 @@
     "x": "Il est fils d'Aaron, le pontife."
    },
    {
-    "q": "Combien d'hommes compte la légion de la tribu d'Issachar ?",
+    "q": "Combien d'hommes compte la légion de la tribu d'Issachar ?",
     "a": "Cinquante-quatre mille quatre cents",
     "w": [
      "Soixante-quatre mille trois cents",
@@ -267,7 +267,7 @@
     "x": "Son phylarque est Nethanel, fils de Çouar."
    },
    {
-    "q": "Combien d'hommes compte la légion de la tribu de Dan ?",
+    "q": "Combien d'hommes compte la légion de la tribu de Dan ?",
     "a": "Soixante-deux mille sept cents",
     "w": [
      "Soixante-quatre mille trois cents",
@@ -281,7 +281,7 @@
     "x": "Son phylarque est Ahïézer, fils d'Ammichaddaï."
    },
    {
-    "q": "Combien d'hommes compte la légion de la tribu de Nephtali ?",
+    "q": "Combien d'hommes compte la légion de la tribu de Nephtali ?",
     "a": "Cinquante-trois mille quatre cents",
     "w": [
      "Cinquante-quatre mille quatre cents",
@@ -295,7 +295,7 @@
     "x": "Son phylarque est Ahira, fils d'Enân."
    },
    {
-    "q": "Quel est le total des mâles gersonites, depuis l'âge d'un mois ?",
+    "q": "Quel est le total des mâles gersonites, depuis l'âge d'un mois ?",
     "a": "Sept mille cinq cents",
     "w": [
      "Huit mille six cents",
@@ -309,7 +309,7 @@
     "x": "Ils sont recensés par familles."
    },
    {
-    "q": "Combien de sicles reçoit Moïse des premiers-nés, pour le rachat de la portion excédante ?",
+    "q": "Combien de sicles reçoit Moïse des premiers-nés, pour le rachat de la portion excédante ?",
     "a": "Mille trois cent soixante-cinq sicles",
     "w": [
      "Mille deux cent soixante-cinq sicles",
@@ -325,7 +325,7 @@
   ],
   "3": [
    {
-    "q": "Selon Rachi, pourquoi Dieu compte-t-il si souvent les Israélites ?",
+    "q": "Selon Rachi, pourquoi Dieu compte-t-il si souvent les Israélites ?",
     "a": "Par affection pour eux, il les compte à chaque grande étape",
     "w": [
      "Pour connaître leur nombre exact, car il l'ignore",
@@ -336,10 +336,10 @@
     "proof": [
      "חבתן"
     ],
-    "x": "Rachi sur Nombres 1:1 : par affection pour eux, il les compte à tout moment : à la sortie d'Égypte, après le veau d'or, et quand il vint faire résider sa présence parmi eux."
+    "x": "Rachi sur Nombres 1:1 : par affection pour eux, il les compte à tout moment : à la sortie d'Égypte, après le veau d'or, et quand il vint faire résider sa présence parmi eux."
    },
    {
-    "q": "Selon Rachi, pourquoi ne compte-t-on pas ceux de moins de vingt ans parmi ceux qui sortent en armée ?",
+    "q": "Selon Rachi, pourquoi ne compte-t-on pas ceux de moins de vingt ans parmi ceux qui sortent en armée ?",
     "a": "Car on ne sort à l'armée qu'à partir de vingt ans",
     "w": [
      "Car les jeunes ne sont pas aptes à l'étude",
@@ -350,10 +350,10 @@
     "proof": [
      "פחות מבן עשרים"
     ],
-    "x": "Rachi sur Nombres 1:3 : « tout homme apte à l'armée » : on ne sort à l'armée qu'à partir de vingt ans."
+    "x": "Rachi sur Nombres 1:3 : « tout homme apte à l'armée » : on ne sort à l'armée qu'à partir de vingt ans."
    },
    {
-    "q": "Selon Rachi, comment chaque bannière (degel) se distinguait-elle ?",
+    "q": "Selon Rachi, comment chaque bannière (degel) se distinguait-elle ?",
     "a": "Par un drap d'une couleur propre, comme la pierre de la tribu sur le pectoral",
     "w": [
      "Par un animal gravé sur un poteau d'or",
@@ -365,10 +365,10 @@
      "צבעו",
      "בחשן"
     ],
-    "x": "Rachi sur Nombres 2:2 : chaque bannière avait un drap de couleur différente, selon la pierre de la tribu sur le pectoral."
+    "x": "Rachi sur Nombres 2:2 : chaque bannière avait un drap de couleur différente, selon la pierre de la tribu sur le pectoral."
    },
    {
-    "q": "Selon Rachi, pourquoi la Torah appelle-t-elle les fils d'Aaron aussi « fils de Moïse » ?",
+    "q": "Selon Rachi, pourquoi la Torah appelle-t-elle les fils d'Aaron aussi « fils de Moïse » ?",
     "a": "Parce que Moïse leur a enseigné la Torah, et celui qui enseigne est comme le père",
     "w": [
      "Parce que Moïse les a adoptés après la mort d'Aaron",
@@ -379,10 +379,10 @@
     "proof": [
      "המלמד את בן חברו"
     ],
-    "x": "Rachi sur Nombres 3:1 : celui qui enseigne la Torah au fils de son prochain, l'Écriture le considère comme s'il l'avait engendré."
+    "x": "Rachi sur Nombres 3:1 : celui qui enseigne la Torah au fils de son prochain, l'Écriture le considère comme s'il l'avait engendré."
    },
    {
-    "q": "Selon Rachi, pourquoi les tribus d'Issachar et de Zabulon sont-elles devenues grandes en Torah ?",
+    "q": "Selon Rachi, pourquoi les tribus d'Issachar et de Zabulon sont-elles devenues grandes en Torah ?",
     "a": "Parce qu'elles campaient à côté de Juda, voisin de Moïse qui étudiait la Torah",
     "w": [
      "Parce qu'elles recevaient la dîme des Lévites",
@@ -393,24 +393,24 @@
     "proof": [
      "טוב לצדיק טוב לשכנו"
     ],
-    "x": "Rachi sur Nombres 3:38 : bon pour le juste, bon pour son voisin : elles étaient voisines de Moïse qui étudiait la Torah, et sont devenues grandes en Torah."
+    "x": "Rachi sur Nombres 3:38 : bon pour le juste, bon pour son voisin : elles étaient voisines de Moïse qui étudiait la Torah, et sont devenues grandes en Torah."
    },
    {
-    "q": "Selon Rachi, que signifie « par tête » (legulgolotam) dans le recensement ?",
-    "a": "Par les sicles : un demi-sicle par tête",
+    "q": "Selon Rachi, que signifie « par tête » (legulgolotam) dans le recensement ?",
+    "a": "Par les sicles : un demi-sicle par tête",
     "w": [
-     "Par les noms : une ligne par tête",
-     "Par les fils : un fils par tête",
-     "Par les tentes : une tente par tête"
+     "Par les noms : une ligne par tête",
+     "Par les fils : un fils par tête",
+     "Par les tentes : une tente par tête"
     ],
     "ref": "1:2",
     "proof": [
      "ע\"י שקלים"
     ],
-    "x": "Rachi sur Nombres 1:2 : par l'intermédiaire de sicles : un béka par tête."
+    "x": "Rachi sur Nombres 1:2 : par l'intermédiaire de sicles : un béka par tête."
    },
    {
-    "q": "Selon Rachi, de quelle tribu est celui dont le père est d'une tribu et la mère d'une autre ?",
+    "q": "Selon Rachi, de quelle tribu est celui dont le père est d'une tribu et la mère d'une autre ?",
     "a": "De la tribu de son père",
     "w": [
      "De la tribu de sa mère",
@@ -421,10 +421,10 @@
     "proof": [
      "יקום על שבט אביו"
     ],
-    "x": "Rachi sur Nombres 1:2 : celui dont le père est d'une tribu et la mère d'une autre se place sous la tribu de son père."
+    "x": "Rachi sur Nombres 1:2 : celui dont le père est d'une tribu et la mère d'une autre se place sous la tribu de son père."
    },
    {
-    "q": "Selon Rachi, combien de tribus forment chaque bannière, d'après l'ordre du livre ?",
+    "q": "Selon Rachi, combien de tribus forment chaque bannière, d'après l'ordre du livre ?",
     "a": "Trois tribus",
     "w": [
      "Deux tribus",
@@ -435,10 +435,10 @@
     "proof": [
      "שלשה שבטים לכל דגל"
     ],
-    "x": "Rachi sur Nombres 1:52 : comme les bannières sont ordonnées dans ce livre : trois tribus à chaque bannière."
+    "x": "Rachi sur Nombres 1:52 : comme les bannières sont ordonnées dans ce livre : trois tribus à chaque bannière."
    },
    {
-    "q": "Selon Rachi, quand la tente d'assignation se met-elle en marche ?",
+    "q": "Selon Rachi, quand la tente d'assignation se met-elle en marche ?",
     "a": "Après les deux premières bannières",
     "w": [
      "Avant la première bannière",
@@ -449,10 +449,10 @@
     "proof": [
      "לאחר שני דגלים"
     ],
-    "x": "Rachi sur Nombres 2:17 : après ces deux bannières."
+    "x": "Rachi sur Nombres 2:17 : après ces deux bannières."
    },
    {
-    "q": "Selon Rachi, quelles sont les personnes aptes à porter le tabernacle ?",
+    "q": "Selon Rachi, quelles sont les personnes aptes à porter le tabernacle ?",
     "a": "Celles de trente à cinquante ans",
     "w": [
      "Celles de vingt à quarante ans",
@@ -463,7 +463,7 @@
     "proof": [
      "מבן שלשים ועד בן חמשים שנה"
     ],
-    "x": "Rachi sur Nombres 4:2 : ceux qui sont aptes au service de charge, de trente à cinquante ans ; moins de trente ans, la force n'est pas complète."
+    "x": "Rachi sur Nombres 4:2 : ceux qui sont aptes au service de charge, de trente à cinquante ans ; moins de trente ans, la force n'est pas complète."
    }
   ]
  }
