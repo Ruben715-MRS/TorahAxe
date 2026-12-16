@@ -58,6 +58,9 @@ test('branché dans l\'app : écran, outil, accueil, Siddour, iOS', () => {
     assert.match(fs.readFileSync(path.join(root, 'js/app/tools.js'), 'utf8'), /tefilin: 'screen-tool-tefilin'/);
     assert.match(fs.readFileSync(path.join(root, 'js/app/home.js'), 'utf8'), /tefilin: \{ he: 'תפילין'/);
     assert.match(fs.readFileSync(path.join(root, 'js/app/siddur.js'), 'utf8'), /openTefilinGuide\('screen-tool-siddur'\)/);
+    // Le bouton du Siddour : profil Homme seulement ; pas de ligne Téfilines dans l'onglet Aujourd'hui.
+    assert.match(fs.readFileSync(path.join(root, 'js/app/siddur.js'), 'utf8'), /profileGender\(\) === 'm' && typeof TefilinCore/);
+    assert.doesNotMatch(fs.readFileSync(path.join(root, 'js/app/home.js'), 'utf8'), /practice\.push\(\{ id: 'tefilin'/);
     assert.match(fs.readFileSync(path.join(root, 'ios/App/App/Info.plist'), 'utf8'), /<key>NSCameraUsageDescription<\/key>/);
 });
 

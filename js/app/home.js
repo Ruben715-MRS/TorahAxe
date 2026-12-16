@@ -1779,9 +1779,8 @@ function homeRenderToday(content) {
     const practice = [];
     if (typeof profileGender === 'function' && profileGender() === 'f') practice.push({ id: 'hallah', he: 'הפרשת חלה', fr: 'Hafrachat halla', desc: t('hallah.row_desc'), run: () => homeOpenHallah() });
     if (typeof profileGender === 'function' && profileGender() === 'f') practice.push({ id: 'nidda', he: 'נידה', fr: 'Pureté familiale', desc: t('nidda.row_desc'), run: () => homeOpenNidda() });
-    if (typeof profileGender === 'function' && profileGender() === 'm') practice.push({ id: 'tefilin', he: 'תפילין', fr: 'Téfilines', desc: 'Les mettre pas à pas, les halakhot, le miroir', run: homeTool('tefilin') });
     if (practice.length) {
-        const practiceSection = homeDisclosure('practice', 'Pratique', 'explorer', profileGender() === 'f' ? 'Halla et pureté familiale' : 'Téfilines');
+        const practiceSection = homeDisclosure('practice', 'Pratique', 'explorer', 'Halla et pureté familiale');
         practiceSection.appendChild(homeRows(practice));
         content.appendChild(practiceSection);
     }
