@@ -230,10 +230,37 @@
         };
     }
 
+    // --- Le lien de la « première occurrence » vers le verset dans le Tanakh ---------------------------------------------------------------------
+
+    // Le nom français d'un livre, tel qu'il est dans les références du dictionnaire → [identifiant du lecteur de Tanakh (data/tanakh/<id>.json), rang du premier
+    // chapitre de la partie dans le livre]. Les livres en parties (Samuel, Rois, Chroniques, Esdras-Néhémie, les Douze) numérotent leurs chapitres d'un seul tenant :
+    // « Néhémie 1 » est le chapitre d'index 10 d'Esdras (même décalage que `parts[].first` de data/tanakh/<id>.json).
+    var BOOK_PLACES = {
+        'Genèse': ['genesis', 0], 'Exode': ['exode', 0], 'Lévitique': ['levitique', 0], 'Nombres': ['nombres', 0], 'Deutéronome': ['deuteronome', 0],
+        'Josué': ['josue', 0], 'Juges': ['juges', 0], '1 Samuel': ['samuel', 0], '2 Samuel': ['samuel', 31], '1 Rois': ['rois', 0], '2 Rois': ['rois', 22],
+        'Isaïe': ['isaie', 0], 'Jérémie': ['jeremie', 0], 'Ézéchiel': ['ezechiel', 0],
+        'Osée': ['douze', 0], 'Joël': ['douze', 14], 'Amos': ['douze', 18], 'Abdias': ['douze', 27], 'Jonas': ['douze', 28], 'Michée': ['douze', 32],
+        'Nahum': ['douze', 39], 'Habacuc': ['douze', 42], 'Sophonie': ['douze', 45], 'Aggée': ['douze', 48], 'Zacharie': ['douze', 50], 'Malachie': ['douze', 64],
+        'Psaumes': ['psaumes', 0], 'Proverbes': ['proverbes', 0], 'Job': ['job', 0], 'Cantique des Cantiques': ['cantique', 0], 'Ruth': ['ruth', 0],
+        'Lamentations': ['lamentations', 0], 'Ecclésiaste': ['qohelet', 0], 'Esther': ['esther', 0], 'Daniel': ['daniel', 0],
+        'Esdras': ['esdras', 0], 'Néhémie': ['esdras', 10], '1 Chroniques': ['chroniques', 0], '2 Chroniques': ['chroniques', 29]
+    };
+
+    // La référence d'une entrée (« Genèse 48:16 », « 2 Samuel 5:7 ») → { book (identifiant), chapter (index depuis 0 dans le livre), verse (index depuis 0) }, ou null si on
+    // ne sait pas la lire (aucun lien alors).
+    function verseTarget(ref) {
+        var m = /^(.+?)\s+(\d+):(\d+)$/.exec(String(ref || '').trim());
+        var place = m && Object.prototype.hasOwnProperty.call(BOOK_PLACES, m[1]) ? BOOK_PLACES[m[1]] : null;
+        if (!place) return null;
+        var chapter = parseInt(m[2], 10), verse = parseInt(m[3], 10);
+        if (chapter < 1 || verse < 1) return null;
+        return { book: place[0], chapter: place[1] + chapter - 1, verse: verse - 1 };
+    }
+
     return {
         ENTRIES: ENTRIES, normalizeHebrew: normalizeHebrew, normalizeFrench: normalizeFrench, hasHebrew: hasHebrew,
         LEVEL_HIGH: LEVEL_HIGH, LEVEL_MID: LEVEL_MID, levelOf: levelOf, filterByLevel: filterByLevel,
         ALPHABET: ALPHABET, initialStats: initialStats, byInitial: byInitial, rootsOf: rootsOf,
-        entryById: entryById, family: family, search: search, lookup: lookup
+        entryById: entryById, family: family, search: search, lookup: lookup, verseTarget: verseTarget, BOOK_PLACES: BOOK_PLACES
     };
 });
