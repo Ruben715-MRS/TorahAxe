@@ -20,7 +20,10 @@ test('lookup : une racine connue donne l\'écriture exacte d\'abord, puis la fam
     const r = L.lookup('מֶלֶךְ');
     assert.strictEqual(r.direct[0].fr[0], 'roi');
     assert.ok(r.direct.length <= 4);
-    assert.strictEqual(r.direct.length + r.moreDirect, L.family('מלך').length);
+    // La famille, plus les homographes qui s'écrivent exactement comme le mot tapé sans en faire partie (le nom propre Mélekh, H4429).
+    const family = L.family('מלך');
+    const homographs = L.ENTRIES.filter(e => e.key === 'מלכ' && family.indexOf(e) < 0);
+    assert.strictEqual(r.direct.length + r.moreDirect, family.length + homographs.length);
 });
 
 test('lookup : un mot inconnu ne donne rien de direct, et rien du tout sans lettre hébraïque', () => {

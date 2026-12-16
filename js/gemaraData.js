@@ -1688,7 +1688,23 @@
         ["בָּעֵינַן", "baʿénan", "raisonnement", ["nous exigeons", "il nous faut"], "בעי", "araméen", "Dit d’une condition : « בָּעֵינַן… » : « il faut que… ».", "בעינן", null, 2],
         ["מִיבַּעְיָא", "mibbaya", "question", ["est-il besoin de… ?"], "בעי", "araméen", "« Est-il besoin de le dire ? » : introduit un argument a fortiori.", "מיבעיא", null, 3],
         ["אֵימוֹר", "émor", "raisonnement", ["dis (peut-être)", "on pourrait dire"], "אמר", "araméen", "Une proposition provisoire : « אֵימוֹר… » : « on pourrait dire… ».", "אימור", null, 3],
-        ["וּלְמָה לִי", "oulema li", "question", ["et pourquoi en ai-je besoin ?"], null, "araméen", "Contestation : à quoi bon un enseignement supplémentaire ?", "ולמה לי", null, 3]
+        ["וּלְמָה לִי", "oulema li", "question", ["et pourquoi en ai-je besoin ?"], null, "araméen", "Contestation : à quoi bon un enseignement supplémentaire ?", "ולמה לי", null, 3],
+        ["אַסְבַּר", "asbar", "verbe", ["il a expliqué", "il a fait comprendre"], "סבר", "araméen", "S’emploie lorsqu’un maître éclaircit un mot ou le sens d’un enseignement.", "", null, 2],
+        ["גָּרֵיס", "garéïs", "verbe", ["il a étudié en répétant", "il a récité ce qu’il a appris"], "גרס", "araméen", "Bava Batra 21a distingue l’aisance à transmettre le texte de la précision avec laquelle on le lit.", "", null, 2],
+        ["דָּיֵיק", "dayéïk", "verbe", ["il a tiré une déduction d’un détail", "il a lu avec précision"], null, "araméen", "Dans Ketoubot 31, deux sages tirent leur argument de parties différentes du même texte.", "", null, 2],
+        ["מַתְנֵי", "matné", "verbe", ["il a transmis un enseignement", "il a rapporté une autre version"], null, "araméen", "Suivi de « ainsi » ou « à propos de ceci », le verbe introduit parfois une autre façon de rapporter la discussion. À distinguer de l’abréviation de « Michna ».", "", null, 2],
+        ["אִיפְּשִׁיטָא", "ippéchita", "reponse", ["la question a été résolue", "le doute a été levé"], "פשט", "araméen", "Introduit le résultat d’une enquête, parfois avant que le débat ne reprenne sur une autre difficulté.", "", null, 2],
+        ["אִיתּוֹתַב", "ittotav", "reponse", ["sa position a été réfutée", "une objection décisive l’a contredit"], null, "araméen", "Signale qu’une objection a abouti, à la différence du verbe qui introduit l’objection.", "", null, 2],
+        ["מוֹקֵי", "moqé", "raisonnement", ["il a interprété l’enseignement dans un cas précis", "il a limité la portée du texte"], "קום", "araméen", "L’explication consiste à lire un texte comme visant une situation définie. On rencontre aussi la forme מוקים.", "מוקי מוקים אוקמיה מוקמינן", null, 2],
+        ["מְדַמֵּי", "médammé", "raisonnement", ["il a comparé un cas à un autre", "il a assimilé deux situations"], "דמה", "commun", "Dans Pessa’him 10a, deux sages rapprochent la même situation de deux cas différents.", "", null, 2],
+        ["אֵיפוֹךְ", "éïfokh", "reponse", ["inverse les deux avis", "lis les attributions dans l’autre sens"], "הפך", "araméen", "Invite à permuter des positions, des noms ou des éléments d’un enseignement pour lever la difficulté.", "", null, 2],
+        ["מְפָרֵשׁ", "méfarech", "verbe", ["il a précisé le sens", "il a expliqué le texte"], "פרש", "commun", "Dans Pessa’him 39b, la seconde formulation précise comment comprendre la première, plutôt que d’ajouter un nouveau cas.", "", null, 2],
+        ["מַהְדַּר", "mahdar", "verbe", ["il a répliqué", "il a adressé une réponse"], "הדר", "araméen", "Avec un destinataire, il désigne une réplique dans le débat ; le sens premier est celui du retour.", "", null, 2],
+        ["מְפָרֵק", "méfaréq", "reponse", ["il a résolu l’objection", "il a dénoué la difficulté"], "פרק", "commun", "Dans Pessa’him 59b, le même sage pose la difficulté puis la résout en distinguant un cas.", "", null, 2],
+        ["תַּרְגְּמַהּ", "targuémah", "raisonnement", ["il l’a interprétée", "il a expliqué l’énoncé en le situant dans un cas"], null, "araméen", "Dans Berakhot 14a, le sage précise dans quelle situation comprendre l’enseignement ; il ne s’agit pas de traduction d’une langue à l’autre.", "", null, 2],
+        ["מוֹכַח", "mokhaḥ", "raisonnement", ["il a démontré", "il a apporté un élément de preuve"], "יכח", "commun", "À la forme interrogative, il peut servir à demander qui ou quoi permet de trancher.", "", null, 2],
+        ["מַהֲנֵי", "mahané", "verbe", ["il a produit un effet", "cela a été opérant"], null, "araméen", "Dans Pessa’him 80b, la question est de savoir si une règle produit le même effet juridique dans un cas différent. Ne pas confondre avec « de ceux-ci ».", "", null, 2],
+        ["אִיצְטְרִיךְ", "itsterikh", "raisonnement", ["il a fallu préciser", "cet enseignement était nécessaire"], "צרך", "araméen", "Sert à expliquer pourquoi un verset ou un enseignement apparemment redondant était nécessaire.", "", null, 2]
     ];
 
     var ABBREVIATIONS = [
