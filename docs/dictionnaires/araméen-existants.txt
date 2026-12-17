@@ -1,4 +1,4 @@
-# Mots araméens / talmudiques DÉJÀ dans le dictionnaire (2295) : ne pas les redonner. Format : mot | catégorie | première traduction.
+# Mots araméens / talmudiques DÉJÀ dans le dictionnaire (2467) : ne pas les redonner. Format : mot | catégorie | première traduction.
 # Un mot est le même si ses consonnes (sans voyelles, lettres finales comptées comme ordinaires) sont les mêmes.
 מַאי | question | quoi ?
 מַאי טַעְמָא | question | quelle en est la raison ?
@@ -2295,3 +2295,175 @@
 הַמּוֹכֵר עַבְדּוֹ לְחוּצָה לָאָרֶץ | guittin | celui qui vend son esclave hors de la Terre d’Israël
 הִתְקִין רַבָּן גַּמְלִיאֵל הַזָּקֵן | guittin | Rabban Gamliel l’Ancien institua
 כָּל שֶׁאֵינָהּ יְכוֹלָה לִשְׁמֹר אֶת גִּטָּהּ | guittin | celle qui ne sait pas garder son acte
+קְרִיאַת הַמְּגִלָּה | moed | lecture de la Méguila
+כְּרַכִּין הַמֻּקָּפִין חוֹמָה | moed | villes entourées d’une muraille
+שׁוּשַׁן פּוּרִים | moed | Pourim de Suse (le 15 Adar)
+יוֹם הַכְּנִיסָה | moed | jour de rassemblement
+אַרְבַּע פָּרָשִׁיּוֹת | moed | les quatre sections
+פָּרָשַׁת זָכוֹר | moed | la section « Souviens-toi » (d’Amalek)
+פָּרָשַׁת שְׁקָלִים | moed | la section des sicles
+חַיָּב אִינִישׁ לְבַסּוּמֵי בְּפוּרְיָא | moed | on doit s’enivrer à Pourim
+וְנַהֲפוֹךְ הוּא | moed | et ce fut le contraire
+אֵין בֵּין … אֶלָּא | moed | il n’y a de différence entre… que…
+הַקּוֹרֵא אֶת הַמְּגִלָּה לְמַפְרֵעַ | moed | celui qui lit la Méguila à rebours
+עֲשֶׂרֶת בְּנֵי הָמָן | moed | les dix fils d’Haman
+אִגֶּרֶת | moed | lettre (épître)
+מִקְדָּשׁ מְעַט | moed | un petit sanctuaire
+מְתֻרְגְּמָן | moed | traducteur (à la synagogue)
+נִקְרָא וְלֹא מִתַּרְגֵּם | moed | lu mais non traduit
+כְּפִיַּת הַמִּטָּה | moed | renversement du lit
+עֲטִיפַת הָרֹאשׁ | moed | voilement de la tête
+רֶגֶל מַפְסִיק | moed | la fête interrompt (le deuil)
+מִקְצָת הַיּוֹם כְּכֻלּוֹ | moed | une partie du jour vaut le jour entier
+אִחוּי | moed | recousage (de la déchirure)
+שְׁנֵים עָשָׂר חֹדֶשׁ | moed | douze mois (de deuil pour un parent)
+שְׁלֹשָׁה לִבְכִי | moed | trois jours pour les pleurs
+מְנַחֲמִין | moed | consolateurs
+שׁוּרָה | moed | rangée (de consolateurs)
+תַּכְרִיכִין | moed | linceul
+מְנֻדֶּה | moed | mis au ban
+שַׁמְתָּא | moed | excommunication
+צָרְכֵי רַבִּים | moed | besoins publics
+מְצַיְּנִין אֶת הַקְּבָרוֹת | moed | on marque les tombes
+הַכֹּל חַיָּבִין בִּרְאִיָּה | moed | tous sont tenus de se présenter (au Temple)
+שַׁלְמֵי שִׂמְחָה | moed | sacrifices de joie
+מַעֲשֵׂה מֶרְכָּבָה | moed | l’œuvre du Char
+אַרְבָּעָה נִכְנְסוּ לַפַּרְדֵּס | moed | quatre entrèrent dans le verger
+מַה לְּמַעְלָה מַה לְּמַטָּה | moed | ce qui est en haut, ce qui est en bas
+הֲרָרִים הַתְּלוּיִים בְּשַׂעֲרָה | moed | montagnes suspendues à un cheveu
+זוּגוֹת | moed | les paires (de maîtres)
+בֵּיצָה שֶׁנּוֹלְדָה בְּיוֹם טוֹב | moed | œuf pondu un jour de fête
+הֲכָנָה | moed | préparation
+אֹכֶל נֶפֶשׁ | moed | nourriture (des personnes)
+מִתּוֹךְ שֶׁהֻתְּרָה לְצֹרֶךְ | moed | puisqu’il est permis pour un besoin
+יוֹם טוֹב שֵׁנִי שֶׁל גָּלֻיּוֹת | moed | second jour de fête en exil
+חֶצְיוֹ לַה׳ וְחֶצְיוֹ לָכֶם | moed | moitié pour Dieu, moitié pour vous
+כָּל מְזוֹנוֹתָיו שֶׁל אָדָם קְצוּבִים לוֹ | moed | la subsistance de l’homme lui est fixée
+צַדִּיקִים גְּמוּרִים | rosh | justes accomplis
+רְשָׁעִים גְּמוּרִים | rosh | méchants accomplis
+תְּלוּיִין וְעוֹמְדִין | rosh | en suspens
+בְּאַרְבָּעָה פְּרָקִים הָעוֹלָם נִדּוֹן | rosh | le monde est jugé à quatre moments
+יוֹם הַדִּין | rosh | jour du jugement
+עִבּוּר | rosh | intercalation (ajout d’un mois ou d’un jour)
+חֹדֶשׁ מָלֵא | rosh | mois plein (de trente jours)
+חֹדֶשׁ חָסֵר | rosh | mois manquant (de vingt-neuf jours)
+מוֹלָד | rosh | naissance de la lune (conjonction)
+מְקֻדָּשׁ | rosh | sanctifié !
+אַתֶּם אֲפִילוּ שׁוֹגְגִין | rosh | « vous », même par erreur
+מַקְלוֹ וּמְעוֹתָיו | rosh | son bâton et son argent
+לֹא נִרְאָה בִזְמַנּוֹ | rosh | il n’a pas été vu en son temps
+מְחַלְּלִין אֶת הַשַּׁבָּת | rosh | on transgresse le Chabbat
+הַמְשַׂחֵק בְּקֻבְיָא | rosh | celui qui joue aux dés
+רֹאשׁ הַשָּׁנָה לַמְּלָכִים | rosh | nouvel an des rois
+רֹאשׁ הַשָּׁנָה לָאִילָן | rosh | nouvel an des arbres
+תְּקוּפָה | rosh | saison (équinoxe ou solstice)
+הַיּוֹם הֲרַת עוֹלָם | rosh | aujourd’hui le monde a été conçu
+שִׁעוּר תְּקִיעָה | rosh | durée d’une teqiʿa
+בַּעַל תּוֹקֵעַ | rosh | sonneur du chofar
+הַתּוֹקֵעַ לְתוֹךְ הַבּוֹר | rosh | celui qui sonne dans une fosse
+וְכִי יָדָיו שֶׁל מֹשֶׁה עוֹשׂוֹת מִלְחָמָה | rosh | les mains de Moïse faisaient-elles la guerre ?
+נְחַשׁ הַנְּחֹשֶׁת | rosh | le serpent d’airain
+שׁוֹפָר שֶׁל פָּרָה | rosh | corne de vache
+אֵין קָטֵגוֹר נַעֲשֶׂה סָנֵגוֹר | rosh | l’accusateur ne devient pas défenseur
+עֲשָׂרָה פְּסוּקִים | rosh | dix versets
+לְעַרְבֵּב הַשָּׂטָן | rosh | pour confondre l’accusateur
+מִפְּנֵי מָה תּוֹקְעִין בְּשׁוֹפָר שֶׁל אַיִל | rosh | pourquoi sonne-t-on avec une corne de bélier ?
+אִמְרוּ לְפָנַי מַלְכֻיּוֹת | rosh | dites devant moi des royautés
+יוֹמָא אֲרִיכְתָּא | rosh | un long jour
+שִׁבְעַת יָמִים קֹדֶם | yoma | sept jours avant (Kippour)
+לִשְׁכַּת פַּלְהֶדְרִין | yoma | la chambre des parèdres
+כֹּהֵן אַחֵר תַּחְתָּיו | yoma | un autre prêtre à sa place
+זִקְנֵי בֵּית דִּין | yoma | les anciens du tribunal
+הַשְׁבָּעָה | yoma | adjuration (serment)
+חָמֵשׁ טְבִילוֹת וַעֲשָׂרָה קִדּוּשִׁין | yoma | cinq immersions et dix sanctifications
+בִּגְדֵי זָהָב | yoma | les habits d’or
+אָנָּא הַשֵּׁם | yoma | de grâce, ô Éternel
+כּוֹרְעִים וּמִשְׁתַּחֲוִים | yoma | ils s’agenouillent et se prosternent
+קַלְפִּי | yoma | urne (pour les sorts)
+אַחַת לְמַעְלָה וְשֶׁבַע לְמַטָּה | yoma | une fois vers le haut et sept vers le bas
+שָׂעִיר הַמִּשְׁתַּלֵּחַ | yoma | le bouc envoyé
+צוּק | yoma | rocher escarpé
+הִלְבִּין | yoma | il devint blanc
+יוֹם טוֹב הָיָה עוֹשֶׂה לְאוֹהֲבָיו | yoma | il faisait une fête pour ses amis
+כְּכוֹתֶבֶת הַגַּסָּה | yoma | comme une grosse datte
+מְלֹא לֻגְמָיו | yoma | une gorgée pleine
+וָחַי בָּהֶם | yoma | il vivra par eux
+מַפֹּלֶת | yoma | éboulement
+עֻבָּרָה שֶׁהֵרִיחָה | yoma | femme enceinte qui a senti (une odeur de nourriture)
+אֶחֱטָא וְאָשׁוּב | yoma | je fauterai puis je me repentirai
+עֲבֵרוֹת שֶׁבֵּין אָדָם לַחֲבֵרוֹ | yoma | fautes entre l’homme et son prochain
+מִקְוֵה יִשְׂרָאֵל ה׳ | yoma | l’espérance (le bain) d’Israël, c’est l’Éternel
+אַשְׁרֵיכֶם יִשְׂרָאֵל | yoma | heureux êtes-vous, Israël
+מִיתָה וְיוֹם הַכִּפּוּרִים מְכַפְּרִין עִם הַתְּשׁוּבָה | yoma | la mort et Kippour expient avec le repentir
+גְּדוֹלָה תְּשׁוּבָה | yoma | grand est le repentir
+זְדוֹנוֹת נַעֲשׂוֹת לוֹ כִּשְׁגָגוֹת | yoma | ses fautes volontaires deviennent involontaires
+שִׁמְעוֹן הַצַּדִּיק | yoma | Chimon le Juste
+תְּפִלָּה קְצָרָה | yoma | prière brève
+יֵצֶר הָרָע שֶׁל עֲבוֹדָה זָרָה | yoma | le penchant pour l’idolâtrie
+סֻכָּה יְשָׁנָה | soukka | vieille soucca
+חַמָּתָהּ מְרֻבָּה מִצִּלָּתָהּ | soukka | plus de soleil que d’ombre
+תַּעֲשֶׂה וְלֹא מִן הֶעָשׂוּי | soukka | « tu feras », et non avec ce qui est déjà fait
+גִּדּוּלוֹ מִן הָאָרֶץ | soukka | ce qui pousse de la terre
+מְקַבֵּל טֻמְאָה | soukka | susceptible d’impureté
+סֻכָּה תַּחַת הָאִילָן | soukka | soucca sous un arbre
+סֻכָּה עַל גַּבֵּי סֻכָּה | soukka | soucca sur une soucca
+דֹּפֶן עֲקֻמָּה | soukka | paroi courbée
+לָבוּד | soukka | « collé » (vide de moins de trois palmes)
+שְׁתַּיִם כְּהִלְכָתָן וּשְׁלִישִׁית אֲפִלּוּ טֶפַח | soukka | deux parois complètes, la troisième d’un palme
+סֻכָּתוֹ קֶבַע וּבֵיתוֹ עֲרַאי | soukka | sa soucca fixe et sa maison provisoire
+יָרְדוּ גְשָׁמִים | soukka | la pluie est tombée
+שְׁלוּחֵי מִצְוָה | soukka | envoyés pour un commandement
+נָשִׁים וַעֲבָדִים וּקְטַנִּים | soukka | femmes, esclaves et mineurs
+נִפְרְצוּ עָלָיו | soukka | ses feuilles se sont dispersées
+תְּיוֹמֶת | soukka | feuille centrale (du loulav)
+הֲדַס שׁוֹטֶה | soukka | myrte « sauvage »
+עָבֹת | soukka | aux feuilles entrelacées
+עַרְבֵי נַחַל | soukka | saules de rivière
+צַפְצָפָה | soukka | espèce de saule (non valable)
+פִּטְמָה | soukka | pitom (bout de l’étrog)
+חֲזָזִית | soukka | tache (sur l’étrog)
+הוֹשַׁעְנָא | soukka | Hochaana (« sauve donc »)
+אָנָּא ה׳ הוֹשִׁיעָה נָּא | soukka | de grâce, Éternel, sauve donc
+יֹפִי לְךָ מִזְבֵּחַ | soukka | beauté à toi, autel !
+חֲבִיטַת עֲרָבָה | soukka | battage du saule
+מְנוֹרוֹת שֶׁל זָהָב | soukka | chandeliers d’or
+חֲסִידִים וְאַנְשֵׁי מַעֲשֶׂה | soukka | les pieux et les hommes d’action
+מִי שֶׁלֹּא רָאָה שִׂמְחַת בֵּית הַשּׁוֹאֵבָה | soukka | qui n’a pas vu la joie du puisage
+צְלוֹחִית שֶׁל זָהָב | soukka | flacon d’or
+הַגְבֵּהַּ יָדְךָ | soukka | lève la main !
+שִׁבְעִים פָּרִים | soukka | soixante-dix taureaux
+פַּר יְחִידִי | soukka | un seul taureau
+אַגְרִיפַּס הַמֶּלֶךְ | soukka | le roi Agrippa
+כָּל יִשְׂרָאֵל רְאוּיִים לֵישֵׁב בְּסֻכָּה אַחַת | soukka | tout Israël peut s’asseoir dans une seule soucca
+לֵילֵי יוֹם טוֹב הָרִאשׁוֹן | soukka | la première nuit de la fête
+בָּסִילְקִי | avodazara | basilique
+אִיצְטַדְיָא | avodazara | stade
+טַרְטִיאוֹת וְקִרְקְסִיאוֹת | avodazara | théâtres et cirques
+מַרְקוּלִיס | avodazara | Mercure (idole)
+כְּדַרְכָּהּ | avodazara | selon son propre culte
+פּוֹעֵר עַצְמוֹ לִפְעוֹר | avodazara | se découvrir devant Pe’or
+תִּקְרֹבֶת עֲבוֹדָה זָרָה | avodazara | offrande à une idole
+עוֹרוֹת לְבוּבִין | avodazara | peaux percées au cœur
+גְּבִינוֹת בֵּית אוּנְיָקִי | avodazara | fromages de Beit Ouniaqi
+פַּת גּוֹיִם | avodazara | pain des non-juifs
+בִּשּׁוּלֵי גּוֹיִם | avodazara | plats cuits par des non-juifs
+חָלָב שֶׁחֲלָבוֹ גּוֹי | avodazara | lait trait par un non-juif
+מַגַּע גּוֹי | avodazara | contact d’un non-juif (avec le vin)
+הֶכְשֵׁר כֵּלִים | avodazara | cachérisation des ustensiles
+הַגְעָלָה | avodazara | ébouillantage (cachérisation)
+לִבּוּן | avodazara | chauffage au rouge (cachérisation)
+טְבִילַת כֵּלִים | avodazara | immersion des ustensiles
+נוֹתֵן טַעַם | avodazara | qui donne du goût
+נוֹתֵן טַעַם לִפְגָם | avodazara | qui donne un mauvais goût
+בֶּן יוֹמוֹ | avodazara | (ustensile) utilisé depuis moins d’un jour
+אֵין מִתְיַחֲדִין עִמָּהֶם | avodazara | on ne s’isole pas avec eux
+מִתְרַפְּאִין רִפּוּי מָמוֹן | avodazara | on accepte des soins payés
+בֶּן דָּמָא | avodazara | Ben Dama
+מִינוּת | avodazara | hérésie
+אַנְטוֹנִינוֹס | avodazara | Antonin (l’empereur ami de Rabbi)
+יֵשׁ קוֹנֶה עוֹלָמוֹ בְּשָׁעָה אַחַת | avodazara | il en est qui acquièrent leur monde en une heure
+מְשֻׁמָּד | avodazara | apostat
+לֹא תְחָנֵּם | avodazara | ne leur accorde pas de grâce
+צְלָמִים | avodazara | statues
+מַקֵּל אוֹ צִפּוֹר אוֹ כַּדּוּר | avodazara | bâton, oiseau ou globe
+מֶרְחָץ שֶׁל אַפְרוֹדִיטִי | avodazara | le bain d’Aphrodite
