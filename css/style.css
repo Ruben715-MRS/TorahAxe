@@ -17969,7 +17969,7 @@ body > .list-screen.reader-screen { padding-top: 0; }
 .sd-group-badge { margin: 0 0 4px; font-size: 12px; font-weight: 700; color: var(--text-dark); }
 .sd-omer-note { margin: 0 0 8px; padding: 8px 12px; border-radius: 12px; background: #fed65b; color: #241a00; font-size: 14px; font-weight: 600; }
 .sd-omer-today { background: color-mix(in srgb, #fed65b 45%, transparent); border-radius: 10px; box-shadow: 0 0 0 3px color-mix(in srgb, #fed65b 45%, transparent); scroll-margin-top: 120px; }
-.sd-nav { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.sd-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: stretch; }
 .sd-disclaimer { padding: 0 2px; }
 :root[data-theme="dark"] .sd-warning, :root[data-theme="dark"] .sd-omer-note { color: #241a00; }
 .sd-seg-small { line-height: 1.5; padding: 4px 0; }
