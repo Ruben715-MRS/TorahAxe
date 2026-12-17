@@ -198,12 +198,19 @@ function sdLoadSection(id) {
 }
 // La traduction française d'une section (facultative) : { indice : [empreinte, texte] }, ou null s'il n'y en a pas.
 const sdFrCache = {};
+// La liste des sections traduites d'un dossier (son fr/index.json) : un Set, ou null si la liste n'a pas pu être lue (on tente alors le fichier).
+const sdFrIndexes = {};
+function sdFrIndex(base) {
+    if (!sdFrIndexes[base]) sdFrIndexes[base] = sdFetchJson(base + 'fr/index.json').then(idx => new Set(Object.keys((idx && idx.sections) || {}))).catch(() => null);
+    return sdFrIndexes[base];
+}
 function sdLoadFr(id) {
     const r = SiddurCore.parseRangeId(id);
     const base = sdBaseOf(id);
     if ((base + id) in sdFrCache) return Promise.resolve(sdFrCache[base + id]);
-    // Les siddourim ashkénaze et 'Habad n'ont pas (encore) de traduction française : le fichier manque, la section s'affiche en hébreu seul.
-    return sdFetchJson(base + 'fr/' + r.base + '.json').then(d => d.t || null).catch(() => null).then(tr => {
+    // Une section sans traduction française (beaucoup dans les siddourim ashkénaze et 'Habad) s'affiche en hébreu seul. La liste du dossier le dit :
+    // on ne demande pas un fichier qui n'existe pas (des centaines de requêtes en échec en parcourant le siddour).
+    return sdFrIndex(base).then(known => known && !known.has(r.base) ? null : sdFetchJson(base + 'fr/' + r.base + '.json').then(d => d.t || null)).catch(() => null).then(tr => {
         if (tr && r.range) {       // une tranche : les indices repartent de 0
             const part = {};
             Object.keys(tr).forEach(k => { const i = +k - r.from; if (i >= 0 && (r.to === null || +k < r.to)) part[i] = tr[k]; });

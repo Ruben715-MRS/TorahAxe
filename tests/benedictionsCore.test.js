@@ -311,3 +311,13 @@ test('le fourre-tout « Sandwich » : le nom exact d\'abord, Hamotsi en habad, M
     assert.ok(C.blessingsOf(f, 'sefarade').indexOf('mezonot') !== -1);
     assert.ok(C.blessingsOf(f, 'ashkenaze').indexOf('mezonot') !== -1);
 });
+
+// Une fiche n'a qu'une liste « bullets » : une seconde clé du même nom remplaçait la première sans erreur, et le plat mélangé perdait ses deux règles principales.
+test('la halakha du plat mélangé (Ikar veTafel) garde ses règles : les cinq céréales, l\'élément principal, les aliments séparés', () => {
+    const ikar = D.HALAKHA.sections.find(s => s.id === 'ikar');
+    assert.ok(ikar, 'la fiche « ikar » existe');
+    assert.strictEqual(ikar.bullets.length, 3);
+    assert.ok(/cinq céréales/.test(ikar.bullets[0]));
+    assert.ok(/clairement le principal/.test(ikar.bullets[1]));
+    assert.ok(/clairement séparés/.test(ikar.bullets[2]));
+});

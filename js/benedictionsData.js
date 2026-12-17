@@ -863,10 +863,6 @@
               ] },
             { id: 'ikar', title: 'Plat mélangé : Ikar veTafel (principal et secondaire)',
               paras: ['Pour un mélange (casserole, salade, ragoût, plat composé…), on ne dit qu\'une seule bénédiction, sur le plat entier : celle de l\'Ikar, l\'élément principal.'],
-              bullets: [
-                  'Les cinq céréales (blé, orge, épeautre, seigle, avoine) qui donnent du goût ou de la satiété : en général Mezonot, même minoritaires. Exception : une céréale qui n\'est là que comme liant (farine dans une farce de viande pure) est ignorée.',
-                  'Sinon, on regarde ce qui est clairement le principal, c\'est-à-dire ce pour quoi on mange le plat. À défaut d\'un principal évident, on suit la majorité, en volume ou en quantité.'
-              ],
               // q : la recherche qui montre l'aliment dans la liste (absent : pas de lien).
               examples: [
                   { t: 'Quiche aux légumes et aux œufs : majoritairement légumes, Haadama ; majoritairement œufs, Chéhakol.' },
@@ -876,7 +872,10 @@
                   { t: 'Poulet pané : Chéhakol, la panure n\'est que secondaire.', q: 'Poulet' },
                   { t: 'Yaourt aux fruits : Chéhakol, le yaourt est l\'Ikar.', q: 'Yaourt' }
               ],
+              // Une seule liste « bullets » par fiche : une seconde clé remplacerait la première sans erreur. Elle s'affiche après les exemples.
               bullets: [
+                  'Les cinq céréales (blé, orge, épeautre, seigle, avoine) qui donnent du goût ou de la satiété : en général Mezonot, même minoritaires. Exception : une céréale qui n\'est là que comme liant (farine dans une farce de viande pure) est ignorée.',
+                  'Sinon, on regarde ce qui est clairement le principal, c\'est-à-dire ce pour quoi on mange le plat. À défaut d\'un principal évident, on suit la majorité, en volume ou en quantité.',
                   'Si les aliments sont clairement séparés et mangés indépendamment (riz d\'un côté, légumes de l\'autre), on bénit séparément, selon l\'ordre Maga Esh.'
               ] },
             { id: 'dessert', title: 'Dessert après un repas avec Hamotsi',

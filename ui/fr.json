@@ -1661,6 +1661,7 @@
   },
   "saved": {
     "title": "Textes sauvegardés",
+    "intro": "Les versets, michnayot et passages du Talmud que vous avez gardés. Pour en ajouter un, appuyez longuement dessus dans le texte.",
     "filter_aria": "Filtrer par texte",
     "filter_all": "Tout",
     "empty_title": "Rien de sauvegardé pour l'instant.",

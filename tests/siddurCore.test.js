@@ -492,3 +492,13 @@ test('Al hanissim : « בפורים אומרים » (sans « : ») est une 
     assert.deepStrictEqual(found.map(m => m.role), ['marker', 'body']);
     assert.deepStrictEqual(found[0].atoms, ['purim']);
 });
+
+// Le lecteur (js/app/siddur.js, sdLoadFr) ne demande une traduction que si fr/index.json la liste : un fichier oublié dans l'index ne s'afficherait jamais.
+test('chaque dossier de traductions du siddour : fr/index.json liste exactement les fichiers présents', () => {
+    ['', 'ashkenaz/', 'habad/'].forEach(rite => {
+        const dir = __dirname + '/../data/siddur/' + rite + 'fr/';
+        const listed = Object.keys(JSON.parse(fs.readFileSync(dir + 'index.json', 'utf8')).sections).sort();
+        const files = fs.readdirSync(dir).filter(f => /\.json$/.test(f) && f !== 'index.json').map(f => f.replace(/\.json$/, '')).sort();
+        assert.deepStrictEqual(listed, files, (rite || 'séfarade/') + 'fr');
+    });
+});
