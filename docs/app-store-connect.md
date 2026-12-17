@@ -66,7 +66,7 @@ TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre r
 Nouveautés de la version 3.1
 
 Une parole de sage chaque jour
-• « Citation du jour » en bas d'Aujourd'hui : plus de 200 paroles de la Bible, de la Michna, du Talmud, de Rachi, du Rambam, du Ramban, du 'Hafets 'Haïm, de Rav Kook, de Rabbi Sacks…, avec le contexte, l'explication et les sources.
+• « Citation du jour » en bas d'Aujourd'hui : plus de 300 paroles de la Bible, de la Michna, du Talmud, de Rachi, du Rambam, du Ramban, du 'Hafets 'Haïm, de Rav Kook, de Rabbi Sacks…, avec le contexte, l'explication et les sources.
 
 Le 'Hafets 'Haïm du jour
 • La loi du jour sur la médisance (lachon hara) et la discrétion (rekhilout) : le texte intégral en 144 jours, en hébreu et en français.
