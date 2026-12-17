@@ -40,25 +40,26 @@ function quoteRemSetTimes(times) {
     apRender();
 }
 
+// Le groupe des Réglages, en liste de lignes (js/app/ui-rows.js) : l'interrupteur, puis une ligne par heure (l'heure à droite, « Retirer » s'il y en a
+// plusieurs), puis « Ajouter une heure » tant qu'on n'en a pas trois ; la note dessous.
 function quoteReminderRender(body) {
     if (typeof TorahAxeNotifications === 'undefined' || !TorahAxeNotifications.isSupported()) return;
     const s = quoteRemGet();
-    const wrap = document.createElement('div');
-    const row = document.createElement('label');
-    row.className = 'settings-check';
-    const box = document.createElement('input');
-    box.type = 'checkbox';
-    box.checked = s.on;
-    box.onchange = () => quoteRemToggle(box.checked);
-    const text = document.createElement('span');
-    text.textContent = ' ' + t('quote.rem_on');
-    row.append(box, text);
-    wrap.appendChild(row);
+    const group = uiNode('div', 'settings-group');
+    group.appendChild(uiListHead(t('quote.rem_label')));
+    const list = uiList();
+    list.appendChild(uiSwitchRow({ title: t('quote.rem_on'), checked: s.on, onChange: quoteRemToggle }));
     if (s.on) {
         s.times.forEach((time, i) => {
-            const line = document.createElement('div');
-            line.className = 'quote-rem-time';
-            const input = document.createElement('input');
+            const row = uiNode('div', 'ui-row');
+            row.appendChild(uiRowText(t('quote.rem_time_short', { n: i + 1 })));
+            if (s.times.length > 1) {
+                const rm = uiNode('button', 'ui-row-remove', t('quote.rem_remove'));
+                rm.type = 'button';
+                rm.onclick = () => quoteRemSetTimes(s.times.filter((x, k) => k !== i));
+                row.appendChild(rm);
+            }
+            const input = uiNode('input', 'ui-row-time');
             input.type = 'time';
             input.value = time;
             input.setAttribute('aria-label', t('quote.rem_time', { n: i + 1 }));
@@ -66,28 +67,20 @@ function quoteReminderRender(body) {
                 if (!QuoteReminderCore.validTime(input.value)) { apRender(); return; }
                 quoteRemSetTimes(s.times.map((x, k) => (k === i ? input.value : x)));
             };
-            line.appendChild(input);
-            if (s.times.length > 1) {
-                const rm = document.createElement('button');
-                rm.type = 'button';
-                rm.className = 'settings-link-btn';
-                rm.textContent = t('quote.rem_remove');
-                rm.onclick = () => quoteRemSetTimes(s.times.filter((x, k) => k !== i));
-                line.appendChild(rm);
-            }
-            wrap.appendChild(line);
+            row.appendChild(input);
+            list.appendChild(row);
         });
         if (s.times.length < QuoteReminderCore.MAX_TIMES) {
-            const add = document.createElement('button');
+            const add = uiNode('button', 'ui-row is-action', '+ ' + t('quote.rem_add'));
             add.type = 'button';
-            add.className = 'settings-link-btn';
-            add.textContent = t('quote.rem_add');
             add.onclick = () => {
                 const free = ['12:30', '18:00', '21:00', '07:00'].find(x => s.times.indexOf(x) < 0) || '12:30';
                 quoteRemSetTimes(s.times.concat([free]));
             };
-            wrap.appendChild(add);
+            list.appendChild(add);
         }
     }
-    rdGroup(body, t('quote.rem_label'), wrap, t('quote.rem_note'));
+    group.appendChild(list);
+    group.appendChild(uiListFoot(t('quote.rem_note')));
+    body.appendChild(group);
 }

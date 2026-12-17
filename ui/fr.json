@@ -8821,6 +8821,7 @@
     "rem_on": "Recevoir une citation chaque jour",
     "rem_title": "Citation du jour",
     "rem_time": "Heure du rappel {n}",
+    "rem_time_short": "Rappel {n}",
     "rem_add": "Ajouter une heure",
     "rem_remove": "Retirer",
     "rem_denied": "Notifications refusées : activez-les pour TorahAxe dans les Réglages de l'iPhone.",

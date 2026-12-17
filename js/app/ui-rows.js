@@ -66,7 +66,7 @@ function uiValueRow(label, value, onClick) {
     return row;
 }
 
-// Une ligne avec une liste déroulante à droite : { id, title, sub, options: [[valeur, texte]], value, onChange(valeur) }.
+// Une ligne avec une liste déroulante à droite : { id, title, sub, options: [[valeur, texte]], value, onChange(valeur), stacked }.
 // La valeur choisie s'affiche en bleu, suivie d'un petit chevron ; le titre est l'étiquette de la liste.
 function uiSelectRow(o) {
     const row = uiNode('div', 'ui-row has-select');
@@ -85,6 +85,15 @@ function uiSelectRow(o) {
     });
     select.value = String(o.value);
     select.onchange = () => o.onChange(select.value);
+    if (o.stacked) {
+        // Valeurs longues (opinions des Zmanim) : le libellé en haut, la valeur entière dessous, qui passe à la ligne au besoin ; la liste déroulante,
+        // invisible, couvre toute la ligne : un appui n'importe où l'ouvre.
+        row.classList.add('is-stacked');
+        const opt = select.options[select.selectedIndex];
+        const current = uiNode('span', 'ui-row-current', opt ? opt.textContent : '');
+        current.setAttribute('aria-hidden', 'true');
+        label.appendChild(current);
+    }
     row.appendChild(select);
     const chev = uiNode('span', 'ui-row-chev', '⌄');
     chev.setAttribute('aria-hidden', 'true');
