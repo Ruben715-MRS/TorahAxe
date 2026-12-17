@@ -1293,15 +1293,8 @@ function tanakhOpenHaftaraFrom(info, from) {
 }
 
 // Les boutons d'une haftara : « Achkénaze : Isaïe 54:1–55:5 », « Séfarade : … » ; un seul bouton quand les deux rites lisent la même chose.
-// Une ligne touchable d'une liste (tanakh-link-list) : le libellé à gauche, la référence à droite, un chevron. Pas de deux-points : la colonne fait le lien.
-function tanakhLinkRow(label, value, onclick) {
-    const btn = tanakhCycleNode('button', 'tanakh-link-row');
-    btn.type = 'button';
-    btn.appendChild(tanakhCycleNode('span', 'tanakh-link-label', label));
-    btn.appendChild(tanakhCycleNode('span', 'tanakh-link-value', value));
-    btn.onclick = onclick;
-    return btn;
-}
+// Une ligne touchable « libellé → référence » (js/app/ui-rows.js, uiValueRow).
+function tanakhLinkRow(label, value, onclick) { return uiValueRow(label, value, onclick); }
 
 // Les lignes d'une haftara dans la liste `list` : une par rite quand achkénazes et séfarades diffèrent, sinon une seule, avec `label`.
 function tanakhHaftaraRows(list, entry, title, back, label) {
@@ -1366,7 +1359,7 @@ function tanakhRenderHaftaraBanner(box, hf) {
 function tanakhRenderParashaCycle(box, here) {
     // La même paracha dans le rouleau (le Tikkoun), pour s'entraîner à la lecture ; le retour ramène ici.
     if (typeof openTikkounAtParasha === 'function') {
-        const scroll = tanakhCycleNode('div', 'tanakh-link-list');
+        const scroll = uiList();
         const row = tanakhLinkRow(t('tools.tanakh_tikkoun'), t('tools.tanakh_tikkoun_open'), () => openTikkounAtParasha(here.gi, 'screen-tool-tanakh'));
         row.id = 'tool-tanakh-tikkoun';
         scroll.appendChild(row);
@@ -1374,13 +1367,13 @@ function tanakhRenderParashaCycle(box, here) {
     }
     // La haftara de la paracha affichée, puis les haftarot spéciales qui peuvent la remplacer (Hanoucca, Chékalim, Zakhor, Roch ’Hodech…),
     // dans une même liste sous le titre « Haftara » : à gauche le rite ou l'occasion, à droite la référence.
-    box.appendChild(tanakhCycleNode('p', 'tanakh-link-head', t('tools.tanakh_haftara')));
-    const list = tanakhCycleNode('div', 'tanakh-link-list');
+    box.appendChild(uiListHead(t('tools.tanakh_haftara')));
+    const list = uiList();
     list.setAttribute('role', 'group');
     const back = { id: tanakhState.book, rank: tanakhState.parasha };
     const reg = HaftarotCore.regular(tanakhHaftarot, here.gi);
     if (reg) tanakhHaftaraRows(list, reg, here.fr, back, here.fr);
-    else list.appendChild(tanakhCycleNode('p', 'tool-small tanakh-link-empty', t('tools.tanakh_haftara_none')));
+    else list.appendChild(tanakhCycleNode('p', 'tool-small ui-list-empty', t('tools.tanakh_haftara_none')));
     HaftarotCore.specialsFor(tanakhHaftarot, here.gi, (d, israel) => TorahCore.parashaForDate(null, d, israel)).forEach(sp => {
         const label = sp.label || t('tools.tanakh_haftara_special');
         const before = list.children.length;
@@ -1454,7 +1447,7 @@ function tanakhRenderWeek() {
         actions.appendChild(day);
         result.appendChild(actions);
         if (info.haftara) {
-            const hlist = tanakhCycleNode('div', 'tanakh-link-list tanakh-week-haftara-row');
+            const hlist = uiList('tanakh-week-haftara-row');
             hlist.setAttribute('role', 'group');
             const target = tanakhParashaTarget(info.indices[0]);
             tanakhHaftaraRows(hlist, info.haftara, names.map(p => p.fr).join(' – '), { id: target.id, rank: target.rank }, t('tools.tanakh_haftara'));

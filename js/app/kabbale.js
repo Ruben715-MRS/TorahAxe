@@ -165,11 +165,16 @@ function kabRenderWhat(body) {
 
     body.appendChild(kabNode('h3', 'kor-group-title', t('tools.kab_start_title')));
     body.appendChild(kabNode('p', 'tool-small', t('tools.kab_start_lead')));
-    const row = kabNode('div', 'tool-history-chips kab-books');
-    row.setAttribute('role', 'group');
-    row.setAttribute('aria-label', t('tools.kab_start_aria'));
-    [['tomer', 'tools.kab_book_tomer'], ['tanya', 'tools.kab_book_tanya'], ['zohar', 'tools.kab_book_zohar']].forEach(b => row.appendChild(kabBookButton(b[0], t(b[1]))));
-    body.appendChild(row);
+    // Les trois livres en liste de lignes (js/app/ui-rows.js) : le titre, l'auteur dessous, un chevron ; chaque ligne ouvre le livre dans la Bibliothèque.
+    const list = uiList('kab-books');
+    list.setAttribute('role', 'group');
+    list.setAttribute('aria-label', t('tools.kab_start_aria'));
+    ['tomer', 'tanya', 'zohar'].forEach(id => {
+        const row = uiLinkRow({ title: t('tools.kab_book_' + id), sub: t('tools.kab_book_' + id + '_by'), onClick: () => sefOpenBook(id, KAB_SCREEN) });
+        row.dataset.book = id;
+        list.appendChild(row);
+    });
+    body.appendChild(list);
     body.appendChild(kabLegend());
 }
 

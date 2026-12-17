@@ -79,29 +79,17 @@ function stRender(body) {
     body.appendChild(group);
 }
 
-// Le réglage des cartes (Réglages) : une case par carte.
+// Le réglage des cartes (Réglages) : une ligne avec un interrupteur par carte (js/app/ui-rows.js) ; la précision entre parenthèses passe en sous-titre.
 function stCardsRender(body) {
     const group = document.createElement('div');
     group.className = 'settings-group';
-    const label = document.createElement('div');
-    label.className = 'settings-label';
-    label.textContent = t('study.cards_label');
-    group.appendChild(label);
+    group.appendChild(uiListHead(t('study.cards_label')));
+    const list = uiList();
     StudyCore.KINDS.forEach(kind => {
-        const row = document.createElement('label');
-        row.className = 'settings-check';
-        const box = document.createElement('input');
-        box.type = 'checkbox';
-        box.checked = studyCardOn(kind);
-        box.onchange = () => studySetCard(kind, box.checked);
-        const text = document.createElement('span');
-        text.textContent = ' ' + t('study.card_' + kind);
-        row.append(box, text);
-        group.appendChild(row);
+        const label = uiSplitParen(t('study.card_' + kind));
+        list.appendChild(uiSwitchRow({ title: label.title, sub: label.sub, checked: studyCardOn(kind), onChange: on => studySetCard(kind, on) }));
     });
-    const note = document.createElement('p');
-    note.className = 'modal-desc';
-    note.textContent = t('study.cards_note');
-    group.appendChild(note);
+    group.appendChild(list);
+    group.appendChild(uiListFoot(t('study.cards_note')));
     body.appendChild(group);
 }
