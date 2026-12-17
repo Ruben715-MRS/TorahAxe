@@ -2070,70 +2070,57 @@ function zmReminders(body) {
     body.appendChild(details);
 }
 
-// Le choix du profil (Rav Posen / Rav Ovadia Yossef) : règle d'un coup les six opinions de ZmanimCore.PROFILE_KEYS.
+// Le choix du profil (Rav Posen / Rav Ovadia Yossef) : règle d'un coup les six opinions de ZmanimCore.PROFILE_KEYS. Une ligne dans sa propre liste (js/app/ui-rows.js),
+// avec sa note dessous.
 function zmProfileField(parent) {
-    const wrap = zmEl('div', 'tool-field');
-    const label = zmEl('label', '', t('tools.zm_s_profile'));
-    const select = zmEl('select', 'tool-input');
-    select.id = 'zm-s-profile';
-    label.htmlFor = select.id;
     const current = ZmanimCore.profileOf(zmOpts);
     const ids = Object.keys(ZmanimCore.PROFILES).concat(current === 'custom' ? ['custom'] : []);
-    ids.forEach(id => {
-        const o = document.createElement('option');
-        o.value = id;
-        o.textContent = t('tools.zm_o_profile_' + id);
-        select.appendChild(o);
-    });
-    select.value = current;
-    select.onchange = () => {
-        if (!ZmanimCore.PROFILES[select.value]) return;
-        const next = ZmanimCore.applyProfile(zmOpts, select.value);
-        zmOpts = {};
-        ZM_SETTINGS.forEach(([key, values]) => {   // comme zmLoad : seules les valeurs connues et différentes du défaut sont gardées
-            if (values.includes(next[key]) && next[key] !== ZmanimCore.DEFAULTS[key]) zmOpts[key] = next[key];
-        });
-        zmWrite(ZM_KEYS.opts, zmOpts);
-        zmResched();
-        zmRender(true);
-    };
-    wrap.appendChild(label);
-    wrap.appendChild(select);
-    parent.appendChild(wrap);
-    parent.appendChild(zmEl('p', 'tool-small', t('tools.zm_profile_note')));
+    const label = uiSplitParen(t('tools.zm_s_profile'));
+    const list = uiList();
+    list.appendChild(uiSelectRow({
+        id: 'zm-s-profile', title: label.title, sub: label.sub, stacked: true,
+        options: ids.map(id => [id, t('tools.zm_o_profile_' + id)]), value: current,
+        onChange: v => {
+            if (!ZmanimCore.PROFILES[v]) return;
+            const next = ZmanimCore.applyProfile(zmOpts, v);
+            zmOpts = {};
+            ZM_SETTINGS.forEach(([key, values]) => {   // comme zmLoad : seules les valeurs connues et différentes du défaut sont gardées
+                if (values.includes(next[key]) && next[key] !== ZmanimCore.DEFAULTS[key]) zmOpts[key] = next[key];
+            });
+            zmWrite(ZM_KEYS.opts, zmOpts);
+            zmResched();
+            zmRender(true);
+        }
+    }));
+    parent.appendChild(list);
+    parent.appendChild(uiListFoot(t('tools.zm_profile_note')));
 }
 
+// Les opinions de calcul : une ligne par opinion, la valeur choisie à droite (js/app/ui-rows.js).
 function zmOptions(body) {
     body.appendChild(zmEl('h3', 'home-section-title', t('tools.zm_opts_title')));
     const details = zmEl('div', 'zm-set-card');
     details.id = 'zm-options';
     details.appendChild(zmEl('p', 'tool-small', t('tools.zm_opts_note')));
     zmProfileField(details);
+    const list = uiList();
     ZM_SETTINGS.forEach(([key, values]) => {
-        const wrap = zmEl('div', 'tool-field');
-        const label = zmEl('label', '', t('tools.zm_s_' + key));
-        const select = zmEl('select', 'tool-input');
-        select.id = 'zm-s-' + key;
-        label.htmlFor = select.id;
-        values.forEach(v => {
-            const o = document.createElement('option');
-            o.value = String(v);
-            o.textContent = typeof v === 'number' ? t('tools.zm_o_candles_n', { n: v }) : t('tools.zm_o_' + key + '_' + v);
-            select.appendChild(o);
-        });
+        const label = uiSplitParen(t('tools.zm_s_' + key));
         const current = zmOpts[key] !== undefined ? zmOpts[key] : ZmanimCore.DEFAULTS[key];
-        select.value = String(current);
-        select.onchange = () => {
-            const v = values.find(x => String(x) === select.value);
-            if (v === ZmanimCore.DEFAULTS[key]) delete zmOpts[key]; else zmOpts[key] = v;
-            zmWrite(ZM_KEYS.opts, zmOpts);
-            zmResched();
-            zmRender(true);
-        };
-        wrap.appendChild(label);
-        wrap.appendChild(select);
-        details.appendChild(wrap);
+        list.appendChild(uiSelectRow({
+            id: 'zm-s-' + key, title: label.title, sub: label.sub, stacked: true,
+            options: values.map(v => [v, typeof v === 'number' ? t('tools.zm_o_candles_n', { n: v }) : t('tools.zm_o_' + key + '_' + v)]),
+            value: current,
+            onChange: sv => {
+                const v = values.find(x => String(x) === sv);
+                if (v === ZmanimCore.DEFAULTS[key]) delete zmOpts[key]; else zmOpts[key] = v;
+                zmWrite(ZM_KEYS.opts, zmOpts);
+                zmResched();
+                zmRender(true);
+            }
+        }));
     });
+    details.appendChild(list);
     body.appendChild(details);
 }
 

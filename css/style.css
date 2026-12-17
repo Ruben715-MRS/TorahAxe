@@ -17973,6 +17973,18 @@ button.ui-row:active { background: var(--surface-2); }
 :root[data-theme="dark"] .ui-row-select { color: #9cc0e0; }
 .ui-row-select:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 2px; border-radius: 6px; }
 .ui-row-chev { flex: 0 0 auto; margin-inline-start: -6px; color: var(--muted-text); font-size: 13px; }
+/* Ligne à liste déroulante « empilée » (valeurs longues : opinions des Zmanim) : le libellé, puis la valeur entière en bleu dessous ; la liste, invisible, couvre la ligne. */
+.ui-row.has-select.is-stacked { position: relative; }
+.ui-row.has-select.is-stacked > .ui-row-text { flex: 1 1 auto; }
+.ui-row-current { margin-top: 2px; color: var(--primary-blue); font-size: 14px; font-weight: 600; line-height: 1.35; }
+:root[data-theme="dark"] .ui-row-current { color: #9cc0e0; }
+.ui-row.has-select.is-stacked > .ui-row-select { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; opacity: 0; }
+.ui-row.has-select.is-stacked:has(.ui-row-select:focus-visible) { outline: 2px solid var(--primary-blue); outline-offset: -2px; }
+/* Une heure dans une ligne (Réglages, rappel de citation) : l'heure en bleu à droite, « Retirer » discret à côté ; « Ajouter une heure » en bleu. */
+.ui-row-time { flex: 0 0 auto; margin: 0; padding: 4px 0; border: 0; background: transparent; box-shadow: none; color: var(--primary-blue); font: inherit; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+:root[data-theme="dark"] .ui-row-time, :root[data-theme="dark"] .ui-row.is-action { color: #9cc0e0; }
+.ui-row-remove { flex: 0 0 auto; margin: 0; padding: 6px 4px; border: 0; background: none; color: var(--muted-text); font: inherit; font-size: 13px; cursor: pointer; }
+.ui-row.is-action { color: var(--primary-blue); font-weight: 600; }
 /* Les sept jours de la semaine sur une seule ligne, à parts égales. */
 .ui-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 8px 0; }
 .ui-days .tool-history-chip { min-width: 0; min-height: 40px; padding: 0; font-size: 13px; }
