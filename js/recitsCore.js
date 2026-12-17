@@ -217,8 +217,32 @@
         return { recit: byDate[0], status: 'relire' };
     }
 
+    // Ce qu'un récit retrouve dans les frises de TorahAxe (data/frises-themes.json) : `themes`, les frises que le récit cite (dans son ordre) ;
+    // `events`, ses événements présents dans une frise (dans l'ordre du récit, chacun une fois, pris dans la première frise qui l'a) ;
+    // `event(id)`, l'événement d'un lien du texte, ou null. Les thèmes et événements d'HistoriAxe absents de TorahAxe sont ignorés.
+    function friseLinks(recit, themes) {
+        var byEvent = {};
+        var byTheme = {};
+        (themes || []).forEach(function (th) {
+            if (!th || !th.id) return;
+            byTheme[th.id] = th;
+            (th.events || []).forEach(function (e) { if (e && e.id && !byEvent[e.id]) byEvent[e.id] = e; });
+        });
+        var seen = {};
+        var events = [];
+        ((recit && recit.evenements) || []).forEach(function (id) {
+            if (byEvent[id] && !seen[id]) { seen[id] = true; events.push(byEvent[id]); }
+        });
+        var used = {};
+        var list = [];
+        ((recit && recit.themes) || []).forEach(function (id) {
+            if (byTheme[id] && !used[id]) { used[id] = true; list.push(byTheme[id]); }
+        });
+        return { themes: list, events: events, event: function (id) { return byEvent[id] || null; } };
+    }
+
     return {
-        WORDS_PER_MINUTE: WORDS_PER_MINUTE, NIVEAUX: NIVEAUX,
+        WORDS_PER_MINUTE: WORDS_PER_MINUTE, NIVEAUX: NIVEAUX, friseLinks: friseLinks,
         parseInline: parseInline, plainText: plainText, countWords: countWords,
         wordCount: wordCount, chapterWords: chapterWords, chapterPxEstimate: chapterPxEstimate, readingMinutes: readingMinutes, readingRange: readingRange,
         links: links, validate: validate, progress: progress, featured: featured, byNewest: byNewest, byChronology: byChronology
