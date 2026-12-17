@@ -1,4 +1,4 @@
-# Mots araméens / talmudiques DÉJÀ dans le dictionnaire (2467) : ne pas les redonner. Format : mot | catégorie | première traduction.
+# Mots araméens / talmudiques DÉJÀ dans le dictionnaire (2596) : ne pas les redonner. Format : mot | catégorie | première traduction.
 # Un mot est le même si ses consonnes (sans voyelles, lettres finales comptées comme ordinaires) sont les mêmes.
 מַאי | question | quoi ?
 מַאי טַעְמָא | question | quelle en est la raison ?
@@ -2467,3 +2467,132 @@
 צְלָמִים | avodazara | statues
 מַקֵּל אוֹ צִפּוֹר אוֹ כַּדּוּר | avodazara | bâton, oiseau ou globe
 מֶרְחָץ שֶׁל אַפְרוֹדִיטִי | avodazara | le bain d’Aphrodite
+זֶה אוֹמֵר אֲנִי מְצָאתִיהָ | metsia | « l’un dit : c’est moi qui l’ai trouvée »
+רָאָה אֶת הַמְּצִיאָה וְנָפַל עָלֶיהָ | metsia | il a vu l’objet trouvé et s’est jeté dessus
+קִנְיַן חָצֵר | metsia | acquisition par la cour
+חָצֵר הַמִּשְׁתַּמֶּרֶת | metsia | cour gardée
+מִיגּוֹ דְּזָכֵי לְנַפְשֵׁיהּ זָכֵי לְחַבְרֵיהּ | metsia | puisqu’il acquiert pour lui, il acquiert pour autrui
+יֵאוּשׁ שֶׁלֹּא מִדַּעַת | metsia | abandon inconscient
+אֵלּוּ מְצִיאוֹת שֶׁלּוֹ | metsia | voici les objets trouvés qui lui reviennent
+פֵּירוֹת מְפוּזָּרִין | metsia | fruits éparpillés
+טְבִיעוּת עַיִן | metsia | reconnaissance à l’œil
+סִימָנִים דְּאוֹרָיְיתָא | metsia | les signes distinctifs ont-ils force biblique ?
+עַד דְּרֹשׁ אָחִיךָ אֹתוֹ | metsia | jusqu’à ce que ton frère le réclame
+זָקֵן וְאֵינָהּ לְפִי כְבוֹדוֹ | metsia | un vieillard, pour qui ce n’est pas digne
+לִפְנִים מִשּׁוּרַת הַדִּין | metsia | au-delà de la stricte loi
+פְּרִיקָה וּטְעִינָה | metsia | décharger et recharger
+צַעַר בַּעֲלֵי חַיִּים | metsia | souffrance des animaux
+אֲבֵדָתוֹ וַאֲבֵדַת רַבּוֹ | metsia | son objet perdu et celui de son maître
+שְׁלִיחוּת יָד | metsia | appropriation (d’un dépôt)
+שְׁבוּעַת הַשּׁוֹמְרִים | metsia | serment des gardiens
+שׁוּלְחָנִי | metsia | changeur/banquier
+הַזָּהָב קוֹנֶה אֶת הַכֶּסֶף | metsia | l’or acquiert l’argent
+מִי שֶׁפָּרַע | metsia | Celui qui a puni…
+שְׁתוּת | metsia | un sixième
+בִּטּוּל מִקָּח | metsia | annulation de la vente
+אוֹנָאַת דְּבָרִים | metsia | blessure par les paroles
+הַמַּלְבִּין פְּנֵי חֲבֵרוֹ בָּרַבִּים | metsia | qui fait pâlir le visage de son prochain en public
+תַּנּוּרוֹ שֶׁל עַכְנַאי | metsia | le four d’Akhnaï
+נִצְּחוּנִי בָּנַי | metsia | mes enfants m’ont vaincu
+אוֹנָאַת הַגֵּר | metsia | faire souffrir le converti
+רִבִּית קְצוּצָה | metsia | intérêt fixé d’avance
+סְאָה בִּסְאָה | metsia | un séa contre un séa
+יָצָא הַשַּׁעַר | metsia | le cours est fixé
+עִסְקָא | metsia | association commerciale
+הַלֹּוֶה וְהַמַּלְוֶה | metsia | l’emprunteur et le prêteur
+עֲבָדַי הֵם | metsia | ce sont mes serviteurs
+כָּל הַמְשַׁנֶּה יָדוֹ עַל הַתַּחְתּוֹנָה | metsia | qui change (l’accord) a le dessous
+פּוֹעֵל אוֹכֵל | metsia | l’ouvrier mange
+בַּל תָּלִין | metsia | ne pas garder (le salaire) jusqu’au matin
+בְּיוֹמוֹ תִתֵּן שְׂכָרוֹ | metsia | le jour même, tu lui donneras son salaire
+בְּעָלָיו עִמּוֹ | metsia | son propriétaire était avec lui
+מֵתָה מֵחֲמַת מְלָאכָה | metsia | elle est morte du fait du travail
+מְקַבֵּל שָׂדֶה | metsia | qui prend un champ (à ferme)
+הַבַּיִת וְהָעֲלִיָּה | metsia | la maison et l’étage
+חֹמֶץ בֶּן יַיִן | metsia | vinaigre fils de vin
+בֵּית דִּין שֶׁל שְׁלֹשָׁה | sanhedrin | tribunal de trois
+עִבּוּר הַשָּׁנָה | sanhedrin | intercalation de l’année
+עֵדָה | sanhedrin | assemblée (de dix)
+כַּחֲצִי גֹּרֶן עֲגֻלָּה | sanhedrin | comme une demi-aire ronde
+מֶלֶךְ לֹא דָן וְלֹא דָנִין אוֹתוֹ | sanhedrin | le roi ne juge pas et on ne le juge pas
+לֹא יַרְבֶּה לּוֹ נָשִׁים | sanhedrin | il n’aura pas trop de femmes
+שׂוֹם תָּשִׂים עָלֶיךָ מֶלֶךְ | sanhedrin | tu mettras un roi au-dessus de toi
+זֶה בּוֹרֵר לוֹ אֶחָד | sanhedrin | chacun en choisit un
+מְשַׂחֵק בְּקוּבְיָא | sanhedrin | joueur de dés
+מַפְרִיחֵי יוֹנִים | sanhedrin | ceux qui font voler les pigeons
+סוֹחֲרֵי שְׁבִיעִית | sanhedrin | marchands des fruits de la septième année
+לֹא יֹאמַר אֲנִי מְזַכֶּה | sanhedrin | il ne dira pas « moi, j’acquittais »
+מַתְחִילִין מִן הַצַּד | sanhedrin | on commence par le côté
+הֲלָנַת דִּין | sanhedrin | report du verdict
+פָּתְחוּ כֻּלָּם בְּחוֹבָה | sanhedrin | tous ont commencé par condamner
+מְאַיְּמִין עַל הָעֵדִים | sanhedrin | on intimide les témoins
+כָּל הַמְקַיֵּם נֶפֶשׁ אַחַת | sanhedrin | qui sauve une seule vie
+בִּשְׁבִילִי נִבְרָא הָעוֹלָם | sanhedrin | pour moi le monde a été créé
+שֶׁבַע חֲקִירוֹת | sanhedrin | les sept questions
+הַמַּרְבֶּה בִּבְדִיקוֹת | sanhedrin | qui multiplie les vérifications
+בֵּית הַסְּקִילָה | sanhedrin | le lieu de la lapidation
+כָּרוֹז | sanhedrin | héraut
+סוּדָרִין | sanhedrin | étoffes (pour faire signe)
+קַלָּנִי מֵרֹאשִׁי | sanhedrin | j’ai mal à la tête
+בַּעַל אוֹב | sanhedrin | nécromancien
+יִדְּעוֹנִי | sanhedrin | devin
+אוֹחֵז אֶת הָעֵינַיִם | sanhedrin | illusionniste
+הַבָּא בַּמַּחְתֶּרֶת | sanhedrin | celui qui entre par effraction
+הַבָּא לְהָרְגְּךָ הַשְׁכֵּם לְהָרְגוֹ | sanhedrin | si quelqu’un vient te tuer, devance-le
+רוֹדֵף | sanhedrin | poursuivant
+מַאי חָזֵית דִּדְמָא דִּידָךְ סוּמָּק טְפֵי | sanhedrin | qu’as-tu vu pour que ton sang soit plus rouge ?
+קַנָּאִין פּוֹגְעִין בּוֹ | sanhedrin | les zélateurs le frappent
+כִּיפָּה | sanhedrin | cellule (voûtée)
+אֶפִּיקוֹרוֹס | sanhedrin | épicurien/qui méprise la Torah
+סְפָרִים הַחִיצוֹנִים | sanhedrin | livres extérieurs
+הַהוֹגֶה אֶת הַשֵּׁם | sanhedrin | qui prononce le Nom
+שְׁלֹשָׁה מְלָכִים וְאַרְבָּעָה הֶדְיוֹטוֹת | sanhedrin | trois rois et quatre simples particuliers
+דּוֹר הַמַּבּוּל | sanhedrin | la génération du Déluge
+אִם זָכוּ אֲחִישֶׁנָּה | sanhedrin | s’ils le méritent, Je la hâterai
+תִּיפַּח עַצְמָן שֶׁל מְחַשְּׁבֵי קִצִּין | sanhedrin | maudits soient ceux qui calculent la fin
+יֵיתֵי וְלָא אִיחְמִינֵיהּ | sanhedrin | qu’il vienne, mais que je ne le voie pas
+בַּר נַפְלֵי | sanhedrin | « fils des tombés »
+יְמוֹת הַמָּשִׁיחַ | sanhedrin | les jours du Messie
+בְּרָא כַּרְעָא דַּאֲבוּהּ | sanhedrin | le fils est la jambe de son père
+אַף עַל פִּי שֶׁחָטָא יִשְׂרָאֵל הוּא | sanhedrin | même s’il a fauté, il est Israël
+עֲרֵבִים זֶה בָּזֶה | sanhedrin | garants les uns des autres
+שֶׁבַע מִצְוֹת בְּנֵי נֹחַ | sanhedrin | les sept commandements des fils de Noé
+בְּמַשֶּׁהוּ | pessah | en quantité infime
+אוֹכְלִין כָּל אַרְבַּע | pessah | on mange toute la quatrième heure
+תּוֹלִין | pessah | on laisse en suspens
+שְׁתֵּי חַלּוֹת שֶׁל תּוֹדָה | pessah | les deux pains du sacrifice de reconnaissance
+חָמֵץ שֶׁעָבַר עָלָיו הַפֶּסַח | pessah | ḥaméts sur lequel Pessah a passé
+כּוּתָּח הַבַּבְלִי | pessah | le koutah babylonien
+חֲמֵשֶׁת הַמִּינִים | pessah | les cinq espèces (de céréales)
+מַיִם שֶׁלָּנוּ | pessah | eau qui a passé la nuit
+מֵי פֵירוֹת | pessah | jus de fruits
+וּשְׁמַרְתֶּם אֶת הַמַּצּוֹת | pessah | vous garderez les matsot
+כָּל חֲמִירָא | pessah | tout levain
+אֵין בִּיעוּר חָמֵץ אֶלָּא שְׂרֵפָה | pessah | on ne fait disparaître le ḥaméts que par le feu
+שֶׁלְּךָ אִי אַתָּה רוֹאֶה | pessah | le tien, tu ne le vois pas
+מְקוֹם שֶׁנָּהֲגוּ | pessah | là où l’on a l’usage
+אַל יְשַׁנֶּה אָדָם מִפְּנֵי הַמַּחֲלוֹקֶת | pessah | qu’on ne change pas (d’usage), à cause de la discorde
+שְׁחִיטָה עַל הֶחָמֵץ | pessah | égorger (l’agneau) en possédant du ḥaméts
+שָׁלֹשׁ כִּתּוֹת | pessah | trois groupes
+פֶּסַח דּוֹחֶה שַׁבָּת | pessah | le sacrifice pascal passe outre le Chabbat
+בְּנֵי בְתֵירָא | pessah | les fils de Batyra
+הַנַּח לָהֶם לְיִשְׂרָאֵל | pessah | laisse faire Israël
+טֻמְאָה הוּתְּרָה בְּצִבּוּר | pessah | l’impureté est permise pour la communauté
+שִׁפּוּד שֶׁל רִמּוֹן | pessah | broche en bois de grenadier
+מְנוּיִין | pessah | ceux qui sont inscrits
+עֶצֶם לֹא תִשְׁבְּרוּ בוֹ | pessah | vous n’en briserez pas d’os
+סָמוּךְ לַמִּנְחָה | pessah | peu avant l’après-midi
+אֲפִילּוּ עָנִי שֶׁבְּיִשְׂרָאֵל | pessah | même le pauvre en Israël
+תַּמְחוּי | pessah | soupe populaire
+מַתְחִיל בִּגְנוּת וּמְסַיֵּם בְּשֶׁבַח | pessah | on commence par la honte et l’on finit par la louange
+בְּכָל דּוֹר וָדוֹר | pessah | à chaque génération
+פֶּסַח מַצָּה וּמָרוֹר | pessah | pessah, matsa et maror
+כּוֹרֵךְ | pessah | il enroule
+טִיבּוּל | pessah | trempage
+שְׁנֵי תַבְשִׁילִין | pessah | deux mets cuits
+לֶחֶם עֹנִי | pessah | pain de pauvreté
+הָא לַחְמָא עַנְיָא | pessah | voici le pain de pauvreté
+הַלֵּל הַגָּדוֹל | pessah | le grand Hallel
+בִּרְכַּת הַשִּׁיר | pessah | la bénédiction du chant
+עַד הֵיכָן הוּא אוֹמֵר | pessah | jusqu’où dit-on (le Hallel) ?
+קַבָּלַת אַחְרָיוּת | pessah | prise de responsabilité

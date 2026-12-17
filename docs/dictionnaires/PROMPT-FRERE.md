@@ -9,7 +9,7 @@ TorahAxe est une application d'étude juive en français. Elle contient deux dic
 | Dictionnaire | Aujourd'hui | Fichier | Comment on l'agrandit |
 |---|---|---|---|
 | **Hébreu biblique** (français ⇄ hébreu) | 3 000 mots | `js/lexiconData.js` | On t'envoie des **lots de 100 mots hébreux déjà choisis** (4 962 mots restants, 50 lots). Tu écris seulement la **traduction française, la racine, une remarque**. Tout le reste (occurrences, références, transcription, formes écrites) est **calculé automatiquement** à partir du texte biblique : tu n'as rien d'autre à inventer. |
-| **Araméen / Guémara** (français ⇄ araméen) | 2 467 mots | `js/gemaraData.js` | Il n'y a pas de texte de référence à calculer : tu écris des **fiches complètes** (dix champs) de mots et d'expressions du Talmud, **sans doublon** avec la liste fournie. |
+| **Araméen / Guémara** (français ⇄ araméen) | 2 596 mots | `js/gemaraData.js` | Il n'y a pas de texte de référence à calculer : tu écris des **fiches complètes** (dix champs) de mots et d'expressions du Talmud, **sans doublon** avec la liste fournie. |
 
 Le but est que tes ajouts soient **indiscernables** de ce qui existe déjà : même format, mêmes conventions, même ton. Les deux parties ci-dessous (§3 et §4) donnent exactement ce qu'il faut ; les prompts sont au §5 (hébreu) et §6 (araméen).
 
