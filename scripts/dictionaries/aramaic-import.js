@@ -29,7 +29,8 @@ const keyOf = function (he) { return he.replace(/[^א-ת]/g, '').split('').map(f
 const keys = new Map();
 Data.ENTRIES.forEach(function (e) { keys.set(keyOf(e[0]), e[0]); });
 const ORIGINS = { a: 'araméen', h: 'hébreu', c: 'commun' };
-const fix = function (s) { return s.replace(/'/g, '’'); };
+// Apostrophe typographique, et espace insécable (U+00A0) contre les guillemets français (tests/guillemetsInsecables.test.js).
+const fix = function (s) { return s.replace(/'/g, '’').replace(/«[ \u202f]*/g, '«\u00a0').replace(/[ \u202f]*»/g, '\u00a0»'); };
 
 const errors = [], added = [];
 files.forEach(function (f) {
