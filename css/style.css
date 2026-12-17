@@ -18003,7 +18003,7 @@ button.ui-row:active { background: var(--surface-2); }
 .ui-switch { appearance: none; -webkit-appearance: none; flex: 0 0 auto; position: relative; box-sizing: border-box; width: 46px; height: 28px; margin: 0; padding: 0; border: 0; border-radius: 14px; background: color-mix(in srgb, var(--text-dark) 25%, var(--surface)); cursor: pointer; transition: background 0.15s; }
 .ui-switch::after { content: ""; position: absolute; top: 50%; left: 3px; transform: translateY(-50%); width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); transition: left 0.15s; }
 .ui-switch:checked { background: var(--primary-blue); }
-:root[data-theme="dark"] .ui-switch:checked { background: #7fa6c9; }
+:root[data-theme="dark"] .ui-switch:checked { background: var(--accent-soft); }
 .ui-switch:checked::after { left: 21px; }
 .ui-switch:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 2px; }
 /* La liste déroulante d'une ligne : seule la valeur se voit, en bleu, suivie d'un petit chevron. */
