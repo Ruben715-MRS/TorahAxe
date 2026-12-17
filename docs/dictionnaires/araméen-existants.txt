@@ -1,12 +1,12 @@
-# Mots araméens / talmudiques DÉJÀ dans le dictionnaire (1661) : ne pas les redonner. Format : mot | catégorie | première traduction.
+# Mots araméens / talmudiques DÉJÀ dans le dictionnaire (2052) : ne pas les redonner. Format : mot | catégorie | première traduction.
 # Un mot est le même si ses consonnes (sans voyelles, lettres finales comptées comme ordinaires) sont les mêmes.
-מַאי | question | quoi ?
-מַאי טַעְמָא | question | quelle en est la raison ?
-אֲמַאי | question | pourquoi ?
-מִנָּלַן | question | d’où le savons-nous ?
-מַאן | question | qui ?
-מַאי שְׁנָא | question | en quoi est-ce différent ?
-לֵימָא | question | disons ?
+מַאי | question | quoi ?
+מַאי טַעְמָא | question | quelle en est la raison ?
+אֲמַאי | question | pourquoi ?
+מִנָּלַן | question | d’où le savons-nous ?
+מַאן | question | qui ?
+מַאי שְׁנָא | question | en quoi est-ce différent ?
+לֵימָא | question | disons ?
 אִיבַּעְיָא לְהוּ | question | ils se sont demandé
 קַשְׁיָא | reponse | c’est difficile
 פְּשִׁיטָא | reponse | c’est évident
@@ -37,18 +37,18 @@
 כְּגוֹן | raisonnement | par exemple
 חַיָּיב | droit | tenu
 פָּטוּר | droit | exempt
-מִנַּיִן | question | d’où ?
-הֵיכִי | question | comment ?
-הֵיכִי דָּמֵי | question | de quel cas s’agit-il ?
-מַאי נָפְקָא מִינָּהּ | question | quelle différence cela fait-il ?
-לָמָּה לִי | question | à quoi bon ?
-מִנָּא הָנֵי מִילֵּי | question | d’où ces paroles ?
-אֶלָּא מַאי | question | alors quoi ?
-מַאי אִירְיָא | question | pourquoi donc… en particulier ?
-הֵיכִי מַשְׁכַּחַתְּ לַהּ | question | dans quel cas peut-on le trouver ?
-בְּמַאי פְּלִיגִי | question | sur quoi divergent-ils ?
-מַהוּ דְּתֵימָא | question | qu’aurait-on pu dire ?
-מַאי קָא מַשְׁמַע לַן | question | qu’est-ce que cela nous apprend ?
+מִנַּיִן | question | d’où ?
+הֵיכִי | question | comment ?
+הֵיכִי דָּמֵי | question | de quel cas s’agit-il ?
+מַאי נָפְקָא מִינָּהּ | question | quelle différence cela fait-il ?
+לָמָּה לִי | question | à quoi bon ?
+מִנָּא הָנֵי מִילֵּי | question | d’où ces paroles ?
+אֶלָּא מַאי | question | alors quoi ?
+מַאי אִירְיָא | question | pourquoi donc… en particulier ?
+הֵיכִי מַשְׁכַּחַתְּ לַהּ | question | dans quel cas peut-on le trouver ?
+בְּמַאי פְּלִיגִי | question | sur quoi divergent-ils ?
+מַהוּ דְּתֵימָא | question | qu’aurait-on pu dire ?
+מַאי קָא מַשְׁמַע לַן | question | qu’est-ce que cela nous apprend ?
 קָא מַשְׁמַע לַן | reponse | il nous apprend (que…)
 צְרִיכָא | reponse | c’était nécessaire
 דַּיְקָא | reponse | précisément
@@ -254,7 +254,7 @@
 בֵּית הַמִּדְרָשׁ | priere | la maison d’étude
 תְּפִלַּת הַדֶּרֶךְ | priere | la prière du voyageur
 יְהֵא שְׁמֵיהּ רַבָּא | priere | que son grand Nom soit (béni)
-שֶׁהֶחֱיָנוּ | priere | « qui nous a fait vivre »
+שֶׁהֶחֱיָנוּ | priere | « qui nous a fait vivre »
 הֲנָאָה | priere | jouissance
 עָנָה | priere | il a répondu
 הֶפְסֵק | priere | interruption
@@ -262,14 +262,14 @@
 כּוֹס | priere | coupe
 מָזוֹן | priere | nourriture
 בִּרְכַּת הַמָּזוֹן | priere | les grâces après le repas
-הַמּוֹצִיא | priere | « qui fait sortir (le pain de la terre) »
+הַמּוֹצִיא | priere | « qui fait sortir (le pain de la terre) »
 פַּת | priere | pain
 יַיִן | priere | vin
 עֵץ | priere | arbre
 אֲדָמָה | priere | terre
-בּוֹרֵא פְּרִי הָעֵץ | priere | « qui crée le fruit de l’arbre »
-בּוֹרֵא פְּרִי הָאֲדָמָה | priere | « qui crée le fruit de la terre »
-בּוֹרֵא מִינֵי מְזוֹנוֹת | priere | « qui crée des sortes d’aliments »
+בּוֹרֵא פְּרִי הָעֵץ | priere | « qui crée le fruit de l’arbre »
+בּוֹרֵא פְּרִי הָאֲדָמָה | priere | « qui crée le fruit de la terre »
+בּוֹרֵא מִינֵי מְזוֹנוֹת | priere | « qui crée des sortes d’aliments »
 אַשְׁמוּרָה | priere | veille (de la nuit)
 עֲמוּד הַשַּׁחַר | priere | le lever de l’aurore
 נֵץ הַחַמָּה | priere | le lever du soleil
@@ -343,7 +343,7 @@
 מֵזִיד | chabbat | volontaire
 מִתְכַּוֵּן | chabbat | il a l’intention
 דָּבָר שֶׁאֵינוֹ מִתְכַּוֵּן | chabbat | un acte dont on n’a pas l’intention du résultat
-פְּסִיק רֵישֵׁיהּ | chabbat | la conséquence inévitable (« coupe-lui la tête »)
+פְּסִיק רֵישֵׁיהּ | chabbat | la conséquence inévitable (« coupe-lui la tête »)
 חַטָּאת | chabbat | sacrifice d’expiation (pour une faute involontaire)
 סְקִילָה | chabbat | lapidation
 כָּרֵת | chabbat | retranchement (peine céleste)
@@ -399,7 +399,7 @@
 סֵדֶר | pessah | ordre
 הַגָּדָה | pessah | récit
 יְצִיאַת מִצְרַיִם | pessah | la sortie d’Égypte
-מַה נִּשְׁתַּנָּה | pessah | en quoi est-ce différent ?
+מַה נִּשְׁתַּנָּה | pessah | en quoi est-ce différent ?
 אַרְבַּע כּוֹסוֹת | pessah | les quatre coupes (de vin)
 מָרוֹר | pessah | herbes amères
 חֲזֶרֶת | pessah | laitue (herbe amère)
@@ -414,7 +414,7 @@
 פָּרֵיךְ | reponse | il objecte
 מְתָרֵץ | reponse | il résout
 מַתְקֵיף | reponse | il objecte (avec force)
-וְהָתְנַן | reponse | mais n’avons-nous pas appris ?
+וְהָתְנַן | reponse | mais n’avons-nous pas appris ?
 מְצִיאָה | metsia | objet trouvé
 אֲבֵדָה | metsia | objet perdu
 הֲשָׁבַת אֲבֵדָה | metsia | la restitution d’un objet perdu
@@ -434,7 +434,7 @@
 רִבִּית | metsia | intérêt
 נֶשֶׁךְ | metsia | intérêt (sur un prêt d’argent)
 תַּרְבִּית | metsia | intérêt (sur une denrée)
-אֲבַק רִבִּית | metsia | « poussière d’intérêt » (intérêt d’origine rabbinique)
+אֲבַק רִבִּית | metsia | « poussière d’intérêt » (intérêt d’origine rabbinique)
 קֶרֶן | metsia | capital
 מַשְׁכּוֹן | metsia | gage (laissé en garantie)
 עֲבוֹט | metsia | gage (pris à un débiteur)
@@ -568,7 +568,7 @@
 תִּקּוּן הָעוֹלָם | guittin | la bonne marche du monde (de la société)
 מִפְּנֵי דַּרְכֵי שָׁלוֹם | guittin | pour les voies de la paix
 שָׁלוֹם | guittin | paix
-עֲגוּנָה | guittin | femme « enchaînée » (dont le mari a disparu)
+עֲגוּנָה | guittin | femme « enchaînée » (dont le mari a disparu)
 שִׁחְרוּר | guittin | affranchissement
 תְּנַאי | guittin | condition
 עַל מְנָת | guittin | à condition que
@@ -583,8 +583,8 @@
 מָנֶה | ketoubot | maneh (cent zouz)
 מֹהַר | ketoubot | prix de la fiancée
 נְדוּנְיָה | ketoubot | dot (apportée par la femme)
-נִכְסֵי מְלוֹג | ketoubot | biens « de plume » (dont le mari a l’usufruit)
-נִכְסֵי צֹאן בַּרְזֶל | ketoubot | biens « de fer » (dont le mari garantit la valeur)
+נִכְסֵי מְלוֹג | ketoubot | biens « de plume » (dont le mari a l’usufruit)
+נִכְסֵי צֹאן בַּרְזֶל | ketoubot | biens « de fer » (dont le mari garantit la valeur)
 אוֹכֵל פֵּרוֹת | ketoubot | usufruitier (qui mange les fruits)
 מְזוֹנוֹת | ketoubot | nourriture
 כְּסוּת | ketoubot | vêtement
@@ -752,7 +752,7 @@
 כִּוֵּן לִבּוֹ | rosh | il a dirigé son cœur (avec l’intention voulue)
 תְּפִלַּת מוּסָף | rosh | prière additionnelle
 תִּקֵּן רַבָּן יוֹחָנָן בֶּן זַכַּאי | rosh | Rabban Yoḥanan ben Zakkaï a institué
-מוֹעֵד קָטָן | moed | Moed Katan (« petite fête »)
+מוֹעֵד קָטָן | moed | Moed Katan (« petite fête »)
 חֹל הַמּוֹעֵד | moed | jours intermédiaires de la fête
 צָרְכֵי הַמּוֹעֵד | moed | besoins de la fête
 דָּבָר הָאָבֵד | moed | chose qui se perdrait (perte à éviter)
@@ -775,7 +775,7 @@
 חֵרֶם | moed | anathème
 חַיֵּי בְּנֵי וּמְזוֹנֵי | moed | vie, enfants et subsistance
 מַזָּלָא | moed | sort
-יְבָמוֹת | yevamot | Yevamot (« belles-sœurs »)
+יְבָמוֹת | yevamot | Yevamot (« belles-sœurs »)
 יִבּוּם | yevamot | mariage avec la veuve du frère (lévirat)
 יָבָם | yevamot | beau-frère (frère du mari mort)
 יְבָמָה | yevamot | veuve du frère (belle-sœur)
@@ -796,7 +796,7 @@
 גִּיּוּר | yevamot | conversion
 מִילָה וּטְבִילָה | yevamot | circoncision et immersion
 קַבָּלַת עֹל מִצְוֹת | yevamot | acceptation du joug des commandements
-קָא | verbe | marque l’action en cours ou l’insistance (« il est en train de dire »)
+קָא | verbe | marque l’action en cours ou l’insistance (« il est en train de dire »)
 מָצֵי | verbe | il peut
 נִיחָא | verbe | ça va
 אַקְשִׁי | verbe | il a objecté
@@ -939,7 +939,7 @@
 אִינְהוּ | connecteur | eux
 הָנְהוּ | connecteur | ces (personnes ou choses-là)
 הַיְינוּ | connecteur | c’est-à-dire
-מַנּוּ | connecteur | qui est-ce ?
+מַנּוּ | connecteur | qui est-ce ?
 לֵיהּ | connecteur | à lui
 לַהּ | connecteur | à elle
 לַן | connecteur | à nous
@@ -1059,7 +1059,7 @@
 קַב | droit | kav (mesure de volume)
 סְאָה | droit | séa (mesure de volume)
 לוֹג | droit | log (mesure de liquide)
-זְרָעִים | zeraim | Zeraïm (« semences »)
+זְרָעִים | zeraim | Zeraïm (« semences »)
 אֶרֶץ יִשְׂרָאֵל | zeraim | la Terre d’Israël
 חוּצָה לָאָרֶץ | zeraim | hors de la Terre (la diaspora)
 גָּלִיל | zeraim | la Galilée
@@ -1168,29 +1168,29 @@
 שֶׁבַע מִצְווֹת בְּנֵי נֹחַ | avodazara | les sept commandements des fils de Noé
 גֵּר תּוֹשָׁב | avodazara | résident étranger (qui a renoncé à l’idolâtrie)
 יֵהָרֵג וְאַל יַעֲבֹר | avodazara | qu’il se laisse tuer plutôt que de transgresser
-גִּלּוּי עֲרָיוֹת | avodazara | relations interdites (mot à mot : « découvrir la nudité »)
+גִּלּוּי עֲרָיוֹת | avodazara | relations interdites (mot à mot : « découvrir la nudité »)
 שְׁפִיכוּת דָּמִים | avodazara | effusion de sang (meurtre)
 מוֹלֶךְ | avodazara | Molekh (idole)
 פְּעוֹר | avodazara | Pe’or (idole)
 אוֹב וְיִדְּעוֹנִי | avodazara | nécromancien et devin
 מְכַשֵּׁף | avodazara | sorcier
-קָדָשִׁים | kodachim | Kodachim (« choses saintes »)
-זְבָחִים | kodachim | Zevaḥim (« sacrifices »)
-מְנָחוֹת | kodachim | Menaḥot (« offrandes végétales »)
-חוּלִּין | kodachim | Houlin (« choses profanes »)
-בְּכוֹרוֹת | kodachim | Bekhorot (« premiers-nés »)
-עֲרָכִין | kodachim | Arakhin (« évaluations »)
+קָדָשִׁים | kodachim | Kodachim (« choses saintes »)
+זְבָחִים | kodachim | Zevaḥim (« sacrifices »)
+מְנָחוֹת | kodachim | Menaḥot (« offrandes végétales »)
+חוּלִּין | kodachim | Houlin (« choses profanes »)
+בְּכוֹרוֹת | kodachim | Bekhorot (« premiers-nés »)
+עֲרָכִין | kodachim | Arakhin (« évaluations »)
 תְּמוּרָה | kodachim | substitution (d’un animal consacré)
 הוּא וּתְמוּרָתוֹ | kodachim | lui et sa substitution
-כְּרִיתוֹת | kodachim | Kritout (« retranchements »)
+כְּרִיתוֹת | kodachim | Kritout (« retranchements »)
 שְׁלֹשִׁים וְשֵׁשׁ כְּרֵיתוֹת | kodachim | trente-six retranchements
-עוֹלֶה וְיוֹרֵד | kodachim | sacrifice « qui monte et qui descend »
+עוֹלֶה וְיוֹרֵד | kodachim | sacrifice « qui monte et qui descend »
 אָשָׁם תָּלוּי | kodachim | sacrifice de culpabilité en suspens
 מְעִילָה | kodachim | détournement (d’un bien consacré)
 אָשָׁם מְעִילוֹת | kodachim | sacrifice pour détournement de biens consacrés
 קָרְבַּן תָּמִיד | kodachim | sacrifice perpétuel (du matin et du soir)
-מִדּוֹת | kodachim | Middot (« mesures »)
-קִנִּים | kodachim | Kinnim (« nids »)
+מִדּוֹת | kodachim | Middot (« mesures »)
+קִנִּים | kodachim | Kinnim (« nids »)
 תּוֹרִים וּבְנֵי יוֹנָה | kodachim | tourterelles et jeunes pigeons
 קָדְשֵׁי קָדָשִׁים | kodachim | le plus saint (sacrifices de rang supérieur)
 קָדָשִׁים קַלִּים | kodachim | sacrifices de rang moindre
@@ -1264,17 +1264,17 @@
 אוֹתוֹ וְאֶת בְּנוֹ | kodachim | elle et son petit
 זְרוֹעַ לְחָיַיִם וְקֵיבָה | kodachim | épaule, mâchoires et estomac
 רֵאשִׁית הַגֵּז | kodachim | première tonte
-טָהֳרוֹת | taharot | Taharot (« puretés »)
-כֵּלִים | taharot | Kélim (« ustensiles »)
-אֳהָלוֹת | taharot | Ohalot (« tentes »)
-נְגָעִים | taharot | Négaïm (« plaies »)
+טָהֳרוֹת | taharot | Taharot (« puretés »)
+כֵּלִים | taharot | Kélim (« ustensiles »)
+אֳהָלוֹת | taharot | Ohalot (« tentes »)
+נְגָעִים | taharot | Négaïm (« plaies »)
 פָּרָה | taharot | Para (la vache rousse)
-מִקְוָאוֹת | taharot | Miqvaot (« bains rituels »)
-מַכְשִׁירִין | taharot | Makhchirin (« ce qui rend apte »)
-זָבִים | taharot | Zavim (« ceux qui ont un écoulement »)
+מִקְוָאוֹת | taharot | Miqvaot (« bains rituels »)
+מַכְשִׁירִין | taharot | Makhchirin (« ce qui rend apte »)
+זָבִים | taharot | Zavim (« ceux qui ont un écoulement »)
 טְבוּל יוֹם | taharot | celui qui s’est immergé dans la journée
-יָדַיִם | taharot | Yadayim (« les mains »)
-עֻקְצִין | taharot | Oqtsin (« tiges des fruits »)
+יָדַיִם | taharot | Yadayim (« les mains »)
+עֻקְצִין | taharot | Oqtsin (« tiges des fruits »)
 טֻמְאָה | taharot | impureté (rituelle)
 טָהֳרָה | taharot | pureté (rituelle)
 אֲבִי אֲבוֹת הַטֻּמְאָה | taharot | père des pères d’impureté (le cadavre)
@@ -1464,15 +1464,15 @@
 כְּשֵׁם שֶׁ | connecteur | de même que
 כָּךְ | connecteur | ainsi
 אֶלָּא מֵעַתָּה | reponse | s’il en est ainsi, alors
-אֵימָא | reponse | dis !
+אֵימָא | reponse | dis !
 אֵימָא סֵיפָא | reponse | dis la fin (de la Michna)
-מִי | question | est-ce que ?
+מִי | question | est-ce que ?
 לְמַאי | question | à quoi
 בְּמַאי | question | en quoi
-מַאי חֲזֵית | question | qu’as-tu vu (pour préférer) ?
-וּמִי | question | est-ce vraiment ?
-מְנָא לֵיהּ | question | d’où le tient-il ?
-לָאו הַיְינוּ | question | n’est-ce pas la même chose ?
+מַאי חֲזֵית | question | qu’as-tu vu (pour préférer) ?
+וּמִי | question | est-ce vraiment ?
+מְנָא לֵיהּ | question | d’où le tient-il ?
+לָאו הַיְינוּ | question | n’est-ce pas la même chose ?
 וְהָא | connecteur | or voici que
 אָמַר לֵיהּ | source | il lui dit
 דִּכְתִיב | source | comme il est écrit
@@ -1485,7 +1485,7 @@
 בִּנְיַן אָב | raisonnement | modèle fondamental
 כְּלָל וּפְרָט | raisonnement | général puis particulier
 דָּבָר הַלָּמֵד מֵעִנְיָנוֹ | raisonnement | ce qui se déduit du contexte
-מַה מָּצִינוּ | raisonnement | qu’avons-nous trouvé (dans ce cas) ?
+מַה מָּצִינוּ | raisonnement | qu’avons-nous trouvé (dans ce cas) ?
 לוֹוֶה | droit | emprunteur
 אוֹנֶס | droit | force majeure
 תַּשְׁלוּמֵי אַרְבָּעָה וַחֲמִשָּׁה | droit | paiement du quadruple et du quintuple
@@ -1544,16 +1544,16 @@
 תִּשְׁעָה | monde | neuf
 קַדִּישׁ | priere | Qaddich (sanctification du Nom)
 קְדֻשָּׁה | priere | Qedoucha (sanctification, dans l’Amida)
-בָּרְכוּ | priere | Barekhou (« bénissez ! »)
+בָּרְכוּ | priere | Barekhou (« bénissez ! »)
 קְרִיאַת הַתּוֹרָה | priere | lecture de la Torah
 הַפְטָרָה | priere | Haftara (lecture des Prophètes)
 בִּרְכַּת כֹּהֲנִים | priere | bénédiction des prêtres
 נְשִׂיאַת כַּפַּיִם | priere | élévation des mains (des prêtres)
 אָבוֹת | priere | Avot (première bénédiction de l’Amida)
-גְּבוּרוֹת | priere | Gvourot (« puissances », deuxième bénédiction)
-מוֹדִים | priere | Modim (« nous te remercions »)
+גְּבוּרוֹת | priere | Gvourot (« puissances », deuxième bénédiction)
+מוֹדִים | priere | Modim (« nous te remercions »)
 חֲזָרַת הַשַּׁ״ץ | priere | répétition de l’Amida par l’officiant
-בִּרְכַּת הַגּוֹמֵל | priere | bénédiction de reconnaissance (« Gomel »)
+בִּרְכַּת הַגּוֹמֵל | priere | bénédiction de reconnaissance (« Gomel »)
 בִּרְכַּת הַנֶּהֱנִין | priere | bénédictions de jouissance
 בִּרְכַּת הַמִּצְוֹת | priere | bénédictions sur les commandements
 עוֹל מַלְכוּת שָׁמַיִם | priere | joug du Royaume des cieux
@@ -1578,7 +1578,7 @@
 יָד חֲזָקָה | pessah | main forte
 זְרוֹעַ | pessah | bras
 כַּרְפַּס | pessah | karpas (légume trempé dans l’eau salée)
-אֲרַמִּי אֹבֵד אָבִי | pessah | « un Araméen errant était mon père »
+אֲרַמִּי אֹבֵד אָבִי | pessah | « un Araméen errant était mon père »
 פֶּסַח מִצְרַיִם | pessah | Pessah d’Égypte
 חֲגִיגָה | pessah | offrande de fête
 שְׁנֵי שְׂעִירִים | yoma | les deux boucs
@@ -1638,26 +1638,417 @@
 נֶתֶק | taharot | teigne
 אֹהֶל הַמֵּת | taharot | tente du mort (impureté qui se propage)
 הָכִי קָאָמַר | reponse | voici ce qu’il dit (reformulation)
-וְהָאָמַר | question | mais n’a-t-il pas dit ?
-וְהָתַנְיָא | question | mais n’a-t-on pas enseigné ?
+וְהָאָמַר | question | mais n’a-t-il pas dit ?
+וְהָתַנְיָא | question | mais n’a-t-on pas enseigné ?
 שָׁאנֵי | reponse | c’est différent
 לָא צְרִיכָא | reponse | il n’y a pas de nécessité (mais…)
 הָנִיחָא | reponse | cela se comprend
-אֶלָּא לָאו | question | n’est-ce pas plutôt ?
+אֶלָּא לָאו | question | n’est-ce pas plutôt ?
 סוֹף סוֹף | reponse | en fin de compte
 אָמַר מָר | source | le maître a dit
 אֵין מִקְרָא יוֹצֵא מִידֵי פְשׁוּטוֹ | raisonnement | un verset ne sort pas de son sens littéral
 קָא סָבַר | raisonnement | il est donc d’avis que
 מַשְׁמַע | raisonnement | le sens
-הֵיכָן | question | où ?
-אֵימָתַי | question | quand ?
-מִפְּנֵי מָה | question | pourquoi ?
-בַּמֶּה | question | de quelle manière ?
+הֵיכָן | question | où ?
+אֵימָתַי | question | quand ?
+מִפְּנֵי מָה | question | pourquoi ?
+בַּמֶּה | question | de quelle manière ?
 יֵשׁ | connecteur | il y a
 וְאִי | connecteur | et si
 וְאִי תֵּימָא | raisonnement | et si tu dis
 דְּחוּיָה | reponse | repoussée
 בָּעֵינַן | raisonnement | nous exigeons
-מִיבַּעְיָא | question | est-il besoin de… ?
+מִיבַּעְיָא | question | est-il besoin de… ?
 אֵימוֹר | raisonnement | dis (peut-être)
-וּלְמָה לִי | question | et pourquoi en ai-je besoin ?
+וּלְמָה לִי | question | et pourquoi en ai-je besoin ?
+אַסְבַּר | verbe | il a expliqué
+גָּרֵיס | verbe | il a étudié en répétant
+דָּיֵיק | verbe | il a tiré une déduction d’un détail
+מַתְנֵי | verbe | il a transmis un enseignement
+אִיפְּשִׁיטָא | reponse | la question a été résolue
+אִיתּוֹתַב | reponse | sa position a été réfutée
+מוֹקֵי | raisonnement | il a interprété l’enseignement dans un cas précis
+מְדַמֵּי | raisonnement | il a comparé un cas à un autre
+אֵיפוֹךְ | reponse | inverse les deux avis
+מְפָרֵשׁ | verbe | il a précisé le sens
+מַהְדַּר | verbe | il a répliqué
+מְפָרֵק | reponse | il a résolu l’objection
+תַּרְגְּמַהּ | raisonnement | il l’a interprétée
+מוֹכַח | raisonnement | il a démontré
+מַהֲנֵי | verbe | il a produit un effet
+אִיצְטְרִיךְ | raisonnement | il a fallu préciser
+חוֹנִי הַמְּעַגֵּל | taanit | Honi le traceur de cercles
+עוּגָה | taanit | cercle (tracé sur le sol)
+מִתְחַטֵּא | taanit | il se rend aimable (comme un enfant gâté)
+גִּשְׁמֵי רָצוֹן | taanit | pluies de bienveillance
+אֶבֶן הַטּוֹעִים | taanit | la pierre des égarés (où l’on annonçait les objets perdus)
+רֹב גְּשָׁמִים | taanit | excès de pluie
+עַל כָּל צָרָה שֶׁלֹּא תָבֹא | taanit | pour tout malheur – qu’il n’arrive pas !
+חָרוּבָא | taanit | caroubier
+אוֹ חַבְרוּתָא אוֹ מִיתוּתָא | taanit | ou la compagnie, ou la mort
+גַּם זוּ לְטוֹבָה | taanit | cela aussi est pour le bien
+עֲנֵנוּ | taanit | « Réponds-nous » (prière des jours de jeûne)
+עֶשְׂרִים וְאַרְבַּע בְּרָכוֹת | taanit | vingt-quatre bénédictions
+זָקֵן וְרָגִיל | taanit | un ancien, habitué (à prier)
+דִּבְרֵי כִבּוּשִׁין | taanit | paroles d’exhortation (qui poussent au repentir)
+אַנְשֵׁי נִינְוֵה | taanit | les gens de Ninive
+רְחוֹבָהּ שֶׁל עִיר | taanit | la place de la ville
+שַׂק | taanit | sac (toile grossière de deuil)
+מִתְעַנֶּה | taanit | il jeûne
+יְחִידִים | taanit | des particuliers (sages qui jeûnent pour tous)
+שָׁלֹשׁ תַּעֲנִיּוֹת | taanit | trois jeûnes
+מְמַעֲטִין בְּמַשָּׂא וּמַתָּן | taanit | on réduit le commerce
+שְׁאִילַת שָׁלוֹם | taanit | salutation
+מַתְרִיעִין | taanit | on sonne l’alarme
+שִׁדָּפוֹן | taanit | rouille (brûlure des blés)
+יֵרָקוֹן | taanit | jaunisse (des blés)
+חָסִיל | taanit | sauterelle (espèce dévoreuse)
+אַרְבֶּה | taanit | sauterelle (criquet)
+דֶּבֶר | taanit | peste
+חַיָּה רָעָה | taanit | bête féroce
+עִיר שֶׁהִקִּיפוּהָ נָכְרִים | taanit | ville encerclée par l’ennemi
+סְפִינָה הַמִּטָּרֶפֶת בַּיָּם | taanit | navire en perdition
+מַשִּׁיב הָרוּחַ וּמוֹרִיד הַגֶּשֶׁם | taanit | qui fait souffler le vent et tomber la pluie
+וְתֵן טַל וּמָטָר | taanit | et donne rosée et pluie
+עוֹלֵי רְגָלִים | taanit | pèlerins
+רְבִיעָה | taanit | pluie qui imprègne la terre
+גָּדוֹל יוֹם הַגְּשָׁמִים | taanit | grand est le jour de la pluie
+שְׁלֹשָׁה מַפְתְּחוֹת | taanit | trois clés (que Dieu garde)
+עֲבוֹדָה שֶׁבַּלֵּב | taanit | le service du cœur (la prière)
+בַּצֹּרֶת | taanit | sécheresse
+רְבִיבִים | taanit | averses
+תַּעֲנִית חֲלוֹם | taanit | jeûne pour un mauvais rêve
+לֹוֶה תַּעֲנִיתוֹ וּפוֹרֵעַ | taanit | il emprunte son jeûne et le rembourse
+קַבָּלַת תַּעֲנִית | taanit | prise du jeûne sur soi
+תַּעֲנִית יָחִיד | taanit | jeûne individuel
+כָּל הַיּוֹשֵׁב בְּתַעֲנִית נִקְרָא חוֹטֵא | taanit | quiconque jeûne est appelé pécheur
+סְעוּדָה הַמַּפְסֶקֶת | taanit | le dernier repas avant le jeûne
+תִּסְפֹּרֶת | taanit | coupe de cheveux
+כִּבּוּס | taanit | lessive (lavage du linge)
+בֵּיתָר | taanit | Betar
+נֶחְרְשָׁה הָעִיר | taanit | la ville fut labourée
+בָּטַל הַתָּמִיד | taanit | le sacrifice perpétuel cessa
+הֻבְקְעָה הָעִיר | taanit | la muraille de la ville fut percée
+אַפּוֹסְטְמוֹס | taanit | Apostomos
+נִשְׁתַּבְּרוּ הַלּוּחוֹת | taanit | les tables furent brisées
+כְּלֵי לָבָן שְׁאוּלִין | taanit | vêtements blancs empruntés
+חוֹלוֹת בַּכְּרָמִים | taanit | elles dansaient dans les vignes
+בָּחוּר שָׂא נָא עֵינֶיךָ | taanit | jeune homme, lève donc les yeux
+יוֹם תְּבַר מַגָּל | taanit | le jour où l’on brise la hache
+זְמַן עֲצֵי כֹהֲנִים וְהָעָם | taanit | le temps du bois des prêtres et du peuple
+מְגִלַּת תַּעֲנִית | taanit | le rouleau des jeûnes
+דְּלָא לְמִסְפַּד | taanit | (jour) où l’on ne fait pas d’éloge funèbre
+אַנְשֵׁי מִשְׁמָר | taanit | les prêtres de la garde (de la semaine)
+בֵּית אָב | taanit | famille sacerdotale (subdivision de la garde)
+מַעֲשֵׂה בְרֵאשִׁית | taanit | le récit de la Création
+נְעִילַת שְׁעָרִים | taanit | fermeture des portes (prière de clôture)
+עֲשָׂרָה בְּטֵבֵת | taanit | le dix Tévet
+צוֹם גְּדַלְיָה | taanit | le jeûne de Guedalia
+מִטְרָא | taanit | pluie
+עֲנָנָא | taanit | nuage
+לָמָּה נִמְשְׁלוּ דִּבְרֵי תוֹרָה לְמַיִם | taanit | pourquoi la Torah est-elle comparée à l’eau ?
+נַקְדִּימוֹן בֶּן גּוּרְיוֹן | taanit | Naqdimon ben Gourion
+קַב חֲרוּבִין | taanit | une mesure de caroubes
+אַבָּא חִלְקִיָּה | taanit | Abba Hilqiya
+סִימַן קְלָלָה | taanit | signe de malédiction
+כָּל הַמִּתְאַבֵּל עַל יְרוּשָׁלַיִם | taanit | quiconque prend le deuil de Jérusalem
+רָעָב | taanit | famine
+חוֹלֶצֶת | yevamot | elle fait la ḥalitsa
+מִתְיַבֶּמֶת | yevamot | elle est épousée par lévirat
+צָרַת עֶרְוָה | yevamot | coépouse d’une parente interdite
+אַחִים מִן הָאָב | yevamot | frères de père
+אָחִיו שֶׁלֹּא הָיָה בְּעוֹלָמוֹ | yevamot | son frère qui n’était pas de son vivant
+מַאֲמָר | yevamot | déclaration (fiançailles rabbiniques de la veuve)
+יְבָמָה לַשּׁוּק | yevamot | la veuve (libre) pour le marché
+מִצְוָה בַּגָּדוֹל | yevamot | la priorité revient à l’aîné
+מִצְוַת חֲלִיצָה קוֹדֶמֶת | yevamot | la ḥalitsa passe avant le lévirat
+שְׁנִיּוֹת | yevamot | parentes au second degré (interdites par les Sages)
+אִסּוּר מִצְוָה | yevamot | interdit de commandement
+אִסּוּר קְדֻשָּׁה | yevamot | interdit de sainteté
+חַיָּבֵי לָאוִין | yevamot | ceux qui encourent un interdit simple
+חַיָּבֵי כְּרֵיתוֹת | yevamot | ceux qui encourent le retranchement
+אַלְמָנָה לְכֹהֵן גָּדוֹל | yevamot | la veuve pour le grand prêtre
+גְּרוּשָׁה וַחֲלוּצָה לְכֹהֵן הֶדְיוֹט | yevamot | la divorcée et la ḥaloutsa pour un simple prêtre
+חֲלוּצָה | yevamot | femme libérée par la ḥalitsa
+נְתִינִים | yevamot | Netinim (descendants des Gabaonites)
+עַמּוֹנִי וְלֹא עַמּוֹנִית | yevamot | un Ammonite, et non une Ammonite
+מִצְרִי וַאֲדוֹמִי | yevamot | l’Égyptien et l’Édomite
+פְּצוּעַ דַּכָּא | yevamot | homme blessé aux organes génitaux
+כְּרוּת שָׁפְכָה | yevamot | homme mutilé (au canal)
+סְרִיס חַמָּה | yevamot | eunuque de naissance
+מְמָאֶנֶת | yevamot | elle refuse (le mariage contracté pendant sa minorité)
+שָׁהָה עִמָּהּ עֶשֶׂר שָׁנִים | yevamot | il est resté avec elle dix ans
+לָעֶרֶב אַל תַּנַּח יָדֶךָ | yevamot | le soir, ne laisse pas ta main en repos
+כָּל אָדָם שֶׁאֵין לוֹ אִשָּׁה | yevamot | tout homme qui n’a pas de femme
+הָאוֹהֵב אֶת אִשְׁתּוֹ כְּגוּפוֹ | yevamot | celui qui aime sa femme comme lui-même
+עֵזֶר כְּנֶגְדּוֹ | yevamot | une aide face à lui
+מֵת בַּעְלִי | yevamot | mon mari est mort
+מִשּׁוּם עִגּוּנָא אַקִּילוּ בַהּ רַבָּנַן | yevamot | pour ne pas la laisser « ancrée », les Sages ont été indulgents
+עֵד מִפִּי עֵד | yevamot | témoin qui rapporte un autre témoin
+מֵסִיחַ לְפִי תֻמּוֹ | yevamot | qui parle en toute innocence
+מַיִם שֶׁאֵין לָהֶם סוֹף | yevamot | eaux sans fin (dont on ne voit pas le rivage)
+נָפְלָה לִפְנֵי יָבָם | yevamot | elle est « tombée » devant le beau-frère
+שׁוֹמֶרֶת יָבָם | yevamot | veuve en attente du beau-frère
+הַבְחָנָה | yevamot | distinction (délai de trois mois)
+גֵּר שֶׁנִּתְגַּיֵּר כְּקָטָן שֶׁנּוֹלַד דָּמֵי | yevamot | le converti est comme un nouveau-né
+קָשִׁים גֵּרִים לְיִשְׂרָאֵל כְּסַפַּחַת | yevamot | les convertis sont pénibles à Israël comme une plaie
+מָה רָאִיתָ שֶׁבָּאתָ לְהִתְגַּיֵּר | yevamot | pourquoi viens-tu te convertir ?
+מוֹדִיעִין אוֹתוֹ | yevamot | on lui fait connaître (quelques commandements)
+גֵּר צָרִיךְ שְׁלֹשָׁה | yevamot | un converti a besoin de trois (juges)
+בַּאֲשֶׁר תֵּלְכִי אֵלֵךְ | yevamot | là où tu iras, j’irai
+שְׁנֵים עָשָׂר אֶלֶף זוּגִים תַּלְמִידִים | yevamot | douze mille paires de disciples
+אֲחוֹת אִשְׁתּוֹ | yevamot | la sœur de sa femme
+חֲמוֹתוֹ | yevamot | sa belle-mère
+כַּלָּתוֹ | yevamot | sa belle-fille
+מֵאֵן יְבָמִי | yevamot | mon beau-frère refuse
+לֹא חָפַצְתִּי לְקַחְתָּהּ | yevamot | je ne veux pas l’épouser
+כָּכָה יֵעָשֶׂה לָאִישׁ | yevamot | ainsi sera-t-il fait à l’homme
+רְקִיקָה | yevamot | crachat (dans la ḥalitsa)
+אַנְפִּילְיָא | yevamot | chausson (d’étoffe)
+טֻמְטוּם | yevamot | personne au sexe caché
+אַנְדְּרוֹגִינוֹס | yevamot | androgyne
+פְּנוּיָה | yevamot | femme non mariée
+בֵּן מִכָּל מָקוֹם | yevamot | un fils, quel qu’il soit
+פּוֹטֵר | yevamot | il exempte (du lévirat)
+קַטְלָנִית | yevamot | femme « fatale » (dont deux maris sont morts)
+שְׁתוּקִי | yevamot | enfant de père inconnu
+אֲסוּפִי | yevamot | enfant trouvé
+עֲשָׂרָה יוּחֲסִין | yevamot | les dix lignages
+מְעֻבֶּרֶת | yevamot | femme enceinte
+בַּר קַיָּמָא | yevamot | enfant viable
+שָׁלוֹם בֵּינוֹ לְבֵינָהּ | yevamot | la paix (régnait) entre eux
+מִלְחָמָה בָּעוֹלָם | yevamot | guerre dans le monde
+דַּיְקָא וּמִנַּסְבָא | yevamot | elle vérifie, puis se remarie
+חָמֵשׁ נָשִׁים שֶׁאֵין מְעִידוֹת לָהּ | yevamot | cinq femmes qui ne témoignent pas pour elle
+סִימָנִים | yevamot | signes (d’identification)
+פַּרְצוּף פָּנִים | yevamot | le visage (avec le nez)
+עַד שְׁלֹשָׁה יָמִים | yevamot | jusqu’à trois jours
+אִסּוּר עוֹלָם | yevamot | interdit perpétuel
+קְהַל ה׳ | yevamot | l’assemblée de l’Éternel
+אֵין מְקַבְּלִין גֵּרִים לִימוֹת הַמָּשִׁיחַ | yevamot | on n’accepte pas de convertis aux jours du Messie
+לְשֵׁם אִישׁוּת | yevamot | en vue du mariage
+יְתוֹמָה | yevamot | orpheline (de père)
+תַּנְיָא אִידָךְ | source | une autre braïta enseigne
+תָּנָא דְּבֵי רַבִּי יִשְׁמָעֵאל | source | il a été enseigné à l’école de Rabbi Yichmaël
+תְּנֵינָא | source | nous l’avons déjà appris
+מֵימְרָא | source | déclaration (d’un Amora)
+תּוֹסֶפְתָּא | source | la Tossefta
+סִפְרָא | source | le Sifra (midrach sur le Lévitique)
+סִפְרֵי | source | le Sifré (midrach sur les Nombres et le Deutéronome)
+מְכִילְתָּא | source | la Mekhilta (midrach sur l’Exode)
+אַגַּדְתָּא | source | aggada (récit, enseignement non juridique)
+דִּבְרֵי קַבָּלָה | source | paroles de tradition (Prophètes et Hagiographes)
+דִּבְרֵי סוֹפְרִים | source | paroles des scribes (règle rabbinique)
+גְּמִירִי | source | nous avons une tradition
+מְקֻבְּלַנִי | source | j’ai reçu une tradition
+גִּרְסָא | source | leçon
+אִיכָּא דְּאָמְרִי | source | certains disent (une autre version)
+וְאָמְרִי לַהּ | source | et certains le rapportent (au nom d’un autre)
+סְתָם מַתְנִיתִין | source | une Michna anonyme
+תַּנָּאֵי הִיא | source | c’est une divergence entre Tannaïm
+כְּתַנָּאֵי | source | comme (une divergence) des Tannaïm
+מְסַיַּע לֵיהּ | source | cela le soutient
+תַּנְיָא נַמִי הָכִי | source | une braïta enseigne aussi ainsi
+תַּנְיָא כְּוָתֵיהּ | source | une braïta va dans son sens
+אִתְּמַר נַמִי | source | il a aussi été dit
+כִּדְתַנְיָא | source | comme il est enseigné (dans une braïta)
+מִשְּׁמֵיהּ דְּ | source | au nom de
+הָאוֹמֵר דָּבָר בְּשֵׁם אוֹמְרוֹ | source | qui rapporte une parole au nom de son auteur
+שָׁלְחוּ מִתָּם | source | ils ont envoyé de là-bas (de Terre d’Israël)
+מַעְרְבָא | source | l’Occident (la Terre d’Israël)
+כִּי אֲתָא | source | quand (tel maître) est venu
+נְחוּתֵי | source | ceux qui descendaient (de Terre d’Israël en Babylonie)
+סוֹף הוֹרָאָה | source | la fin de l’enseignement (clôture du Talmud)
+אֲמוֹרָא | source | Amora (maître du Talmud)
+מְצִיעֲתָא | source | la partie centrale (de la Michna)
+פִּירְקָא | source | leçon publique
+מַסֶּכְתָּא | source | traité
+דְּרָשָׁה | source | interprétation
+וּכְתִיב | source | et (pourtant) il est écrit
+קְרִי וּכְתִיב | source | ce qui se lit et ce qui s’écrit
+וּמְתַרְגְּמִינַן | source | et nous traduisons (dans le Targoum)
+כִּדְמְתַרְגֵּם רַב יוֹסֵף | source | comme traduit Rav Yossef
+תַּרְגּוּם | source | traduction araméenne (Targoum)
+אוּנְקְלוֹס | source | Onqelos
+בֶּן סִירָא | source | Ben Sira
+וְהִלְכְתָא | source | et la halakha est
+לֵית הִלְכְתָא | source | la halakha ne suit pas
+הֲלָכָה וְאֵין מוֹרִין כֵּן | source | c’est la règle, mais on ne l’enseigne pas ainsi
+מַעֲשֶׂה רָב | source | un acte (est un enseignement de poids)
+אַלִּיבָּא דְּ | source | selon (l’avis de)
+תְּרֵי תַּנָּאֵי אַלִּיבָּא דְּ | source | deux Tannaïm (rapportent) l’avis d’un même maître
+לְדִבְרֵי | source | selon les paroles de
+דִּבְרֵי הַכֹּל | source | de l’avis de tous
+רַבָּן | source | Rabban (titre des princes)
+אָמְרֵי בֵּי רַב | source | on dit à l’école (de Rav)
+מְתִיבְתָּא | source | académie (yéchiva)
+רֵישׁ גָּלוּתָא | source | l’exilarque (chef de l’exil)
+נְבִיאִים | source | les Prophètes (deuxième partie de la Bible)
+כִּתְבֵי הַקֹּדֶשׁ | source | les Écrits saints
+תּוֹרָה שֶׁבְּעַל פֶּה | source | la Torah orale
+סְתָמָא דִּגְמָרָא | source | le texte anonyme de la Guémara
+חַבְרַיָּא | source | les compagnons (d’étude)
+סוֹף מִשְׁנָה | source | la fin de la Michna
+תּוֹרָה שֶׁבִּכְתָב | source | la Torah écrite
+כְּתוּבִים | source | les Hagiographes (troisième partie de la Bible)
+מִדְרָשׁ | source | interprétation (de l’Écriture)
+מִשְׁנָה לֹא זָזָה מִמְּקוֹמָהּ | source | la Michna n’a pas bougé de sa place
+דְּבֵי | source | de la maison (de l’école) de
+שְׁמוּעָה | source | enseignement reçu (tradition orale)
+אִם הֲלָכָה נְקַבֵּל | source | si c’est une tradition, nous l’acceptons
+תַּלְמוּד לוֹמַר | source | le verset vient dire
+וְאוֹמֵר | source | et il (le verset) dit aussi
+הַכָּתוּב | source | le texte (de l’Écriture)
+אָמְרָה תּוֹרָה | source | la Torah a dit
+שַׁ״ס | source | le Talmud (les six ordres)
+הַדְרָן | source | nous reviendrons (à toi)
+סִיּוּם | source | conclusion (d’un traité)
+מָסֹרֶת | source | tradition (du texte biblique)
+תַּנָּא קַמָּא | source | le premier Tanna (l’avis anonyme)
+מַאן דְּאָמַר | source | celui qui dit (tel avis)
+אִתְּמַר | source | il a été dit (entre Amoraïm)
+כָּל שֶׁכֵּן | raisonnement | à plus forte raison
+דַּיּוֹ לַבָּא מִן הַדִּין לִהְיוֹת כַּנִּדּוֹן | raisonnement | il suffit que la conclusion égale sa source
+אֵין עוֹנְשִׁין מִן הַדִּין | raisonnement | on ne punit pas sur un raisonnement
+הֶקֵּשׁ | raisonnement | rapprochement (de deux sujets dans un verset)
+סְמוּכִין | raisonnement | juxtaposition (de deux passages)
+רִבּוּי | raisonnement | inclusion (mot qui élargit la règle)
+מִעוּט | raisonnement | restriction (mot qui limite la règle)
+אֵין רִבּוּי אַחַר רִבּוּי אֶלָּא לְמַעֵט | raisonnement | deux inclusions à la suite servent à restreindre
+אַתְיָא | raisonnement | cela se déduit (de)
+שְׁנֵי כְתוּבִים הַבָּאִים כְּאֶחָד | raisonnement | deux versets qui viennent ensemble
+פְּרָט וּכְלָל | raisonnement | particulier puis général
+כְּלָל וּפְרָט וּכְלָל | raisonnement | général, particulier, général
+שְׁלֹשׁ עֶשְׂרֵה מִדּוֹת | raisonnement | les treize règles (d’interprétation)
+שְׁנֵי כְתוּבִים הַמַּכְחִישִׁים זֶה אֶת זֶה | raisonnement | deux versets qui se contredisent
+מֻפְנֶה | raisonnement | libre (mot disponible pour une analogie)
+אֵין אָדָם דָּן גְּזֵרָה שָׁוָה מֵעַצְמוֹ | raisonnement | nul ne tire une analogie verbale de lui-même
+לֹא בָּא הַכָּתוּב אֶלָּא | raisonnement | le verset ne vient que pour…
+לְמַעוּטֵי | raisonnement | pour exclure
+לְאַתּוֹיֵי | raisonnement | pour inclure
+דָּרְשִׁינַן טַעְמָא דִּקְרָא | raisonnement | on interprète la raison du verset
+קְרָא יְתֵירָא | raisonnement | verset superflu
+מִכְּלַל לָאו אַתָּה שׁוֹמֵעַ הֵן | raisonnement | de la négation, tu entends l’affirmation
+מִכְּלָל דְּ | raisonnement | il en découle que
+תַּרְתֵּי שְׁמַע מִינַּהּ | raisonnement | apprends-en deux choses
+סְפֵק סְפֵיקָא | raisonnement | double doute
+סְפֵיקָא דְּאוֹרַיְתָא לְחוּמְרָא | raisonnement | un doute sur une loi de la Torah se tranche avec sévérité
+סְפֵיקָא דְּרַבָּנַן לְקוּלָּא | raisonnement | un doute sur une règle rabbinique se tranche avec indulgence
+זִיל בָּתַר רוּבָּא | raisonnement | suis la majorité
+כָּל דְּפָרֵישׁ מֵרוּבָּא פָּרֵישׁ | raisonnement | ce qui se détache, se détache de la majorité
+כָּל קָבוּעַ כְּמֶחֱצָה עַל מֶחֱצָה דָּמֵי | raisonnement | ce qui est fixé est comme moitié-moitié
+בָּטֵל בְּרֹב | raisonnement | annulé dans la majorité
+אֵין סָפֵק מוֹצִיא מִידֵי וַדַּאי | raisonnement | un doute ne l’emporte pas sur une certitude
+חָיְשִׁינַן | raisonnement | nous craignons (et en tenons compte)
+גְּזֵרָה שֶׁמָּא | raisonnement | décret, de peur que
+גְּזֵרָה לִגְזֵרָה | raisonnement | un décret pour protéger un décret
+לָא פְּלוּג רַבָּנַן | raisonnement | les Sages n’ont pas fait de distinction
+לֹא רָאִינוּ אֵינוֹ רְאָיָה | raisonnement | « nous n’avons pas vu » n’est pas une preuve
+אֵין לְמֵדִין מִן הַכְּלָלוֹת | raisonnement | on ne déduit rien des règles générales
+תָּפַשְׂתָּ מְרֻבֶּה לֹא תָּפַשְׂתָּ | raisonnement | qui saisit trop ne saisit rien
+כָּל הַמּוֹסִיף גּוֹרֵעַ | raisonnement | qui ajoute retranche
+אֵין דָּנִין אֶפְשָׁר מִשֶּׁאִי אֶפְשָׁר | raisonnement | on ne compare pas le possible à l’impossible
+דִּין הוּא | raisonnement | c’est logique (que…)
+אֵין מֻקְדָּם וּמְאֻחָר בַּתּוֹרָה | raisonnement | il n’y a ni avant ni après dans la Torah
+דִּבְּרָה תוֹרָה כִּלְשׁוֹן בְּנֵי אָדָם | raisonnement | la Torah parle le langage des hommes
+יֵשׁ אֵם לַמִּקְרָא | raisonnement | la lecture fait autorité
+לְטַעְמֵיהּ | raisonnement | selon sa propre logique
+אֲתָאן | raisonnement | nous en arrivons (à l’avis de)
+פְּשָׁטֵיהּ דִּקְרָא | raisonnement | le sens simple du verset
+עֲשֵׂה דּוֹחֶה לֹא תַעֲשֶׂה | raisonnement | un commandement positif repousse un interdit
+מַה לְּ… שֶׁכֵּן | raisonnement | que dire de… puisque…
+מָה הַצַּד הַשָּׁוֶה | raisonnement | quel est le point commun ?
+מִלְּתָא דְּלָא שְׁכִיחָא | raisonnement | une chose rare
+אֵין אִסּוּר חָל עַל אִסּוּר | raisonnement | un interdit ne s’ajoute pas à un interdit
+מִלְּתָא דְּאָתְיָא בְּקַל וָחֹמֶר טָרַח וְכָתַב לַהּ קְרָא | raisonnement | ce qui se déduit par a fortiori, le verset prend la peine de l’écrire
+יָכוֹל | raisonnement | on pourrait croire
+יָצָא לִדּוֹן בַּדָּבָר הֶחָדָשׁ | raisonnement | sorti de la règle pour un cas nouveau
+דָּבָר הַלָּמֵד מִסּוֹפוֹ | raisonnement | ce qui s’apprend de la suite
+נוֹטָרִיקוֹן | raisonnement | lecture d’un mot comme sigle
+גִּימַטְרִיָּא | raisonnement | guématria (valeur numérique des lettres)
+אַל תִּקְרֵי | raisonnement | ne lis pas (ainsi, mais ainsi)
+אִם אֵינוֹ עִנְיָן | raisonnement | si (le verset) n’a pas d’objet ici
+סְבָרָא הוּא | raisonnement | c’est une évidence logique
+לָא שְׁנָא | raisonnement | il n’y a pas de différence
+גַּלֵּי רַחֲמָנָא | raisonnement | la Torah l’a révélé (pour un cas)
+בְּרֵרָה | raisonnement | choix rétroactif
+אֵין אָדָם מֵשִׂים עַצְמוֹ רָשָׁע | raisonnement | nul ne se déclare lui-même méchant
+פַּלְגִינַן דִּבּוּרָא | raisonnement | on divise la déclaration
+מִצְוָה הַבָּאָה בַּעֲבֵרָה | raisonnement | commandement accompli par une faute
+אַחֲרֵי רַבִּים לְהַטֹּת | raisonnement | suivre la majorité
+יָחִיד וְרַבִּים הֲלָכָה כְּרַבִּים | raisonnement | un contre plusieurs : la halakha suit la majorité
+לֹא בַשָּׁמַיִם הִיא | raisonnement | elle n’est pas dans le ciel
+אֵלּוּ וָאֵלּוּ דִּבְרֵי אֱלֹהִים חַיִּים | raisonnement | les uns et les autres sont paroles du Dieu vivant
+קִים לִי | raisonnement | j’ai la certitude
+כֵּיוָן דְּ | raisonnement | puisque
+מִסְּתָמָא | raisonnement | selon toute vraisemblance
+אוֹרְחָא דְּמִלְּתָא | raisonnement | la manière habituelle des choses
+זֵכֶר לַדָּבָר | raisonnement | allusion (à la règle)
+מֵיתִיבֵי | reponse | on objecta (en citant une source)
+וּרְמִינְהוּ | reponse | et on les a opposés (deux textes contradictoires)
+לָא קַשְׁיָא | reponse | ce n’est pas une difficulté
+וְתִסְבְּרָא | reponse | et le penses-tu vraiment ?
+מִידֵּי אִירְיָא | reponse | est-ce comparable ?
+וְאִידָךְ | reponse | et l’autre (maître) ?
+מִבְּעֵי לֵיהּ | reponse | il en a besoin (pour autre chose)
+תְּיוּבְתָּא וְהִלְכְתָא | reponse | réfutation, et pourtant c’est la halakha
+לָאו דַּוְקָא | reponse | pas au sens strict
+דַּוְקָא | reponse | précisément
+אַיְּדֵי | reponse | par entraînement
+לֹא זוֹ אַף זוֹ קָתָנֵי | reponse | il enseigne « non seulement ceci, mais aussi cela »
+תְּנָא וְשַׁיֵּר | reponse | le Tanna a énuméré et laissé de côté
+חַסּוֹרֵי מְחַסְּרָא | reponse | il manque quelque chose (au texte)
+מְשַׁבַּשְׁתָּא | reponse | corrompue (une braïta mal transmise)
+תִּפְשׁוֹט | reponse | tranche (la question)
+וְדִלְמָא | reponse | mais peut-être (que)…
+שִׁנּוּיָא | reponse | réponse (qui distingue les cas)
+תְּרִיץ | reponse | réponds (ainsi)
+תֵּרוּץ | reponse | réponse (à une difficulté)
+קוּשְׁיָא | reponse | difficulté
+וְכִי תֵּימָא | reponse | et si tu dis
+הַיְנוּ | reponse | c’est la même chose
+הַיְנוּ טַעְמָא | reponse | voilà la raison
+אִיכָּא בֵּינַיְהוּ | reponse | il y a une différence entre eux
+אִשְׁתִּיק | reponse | il se tut
+הֲדַר בֵּיהּ | reponse | il est revenu sur son avis
+לָא שְׁמִיעַ לֵיהּ | reponse | il ne l’avait pas entendu
+אוֹקִימְתָּא | reponse | interprétation (qui situe un texte dans un cas précis)
+וְלָא הִיא | reponse | mais ce n’est pas le cas
+אֶלָּא אִי אִתְּמַר הָכִי אִתְּמַר | reponse | si cela a été dit, cela a été dit ainsi
+נְהִי | reponse | admettons que
+לָא תֵּימָא … אֶלָּא | reponse | ne dis pas…, mais dis…
+לָא מִבַּעְיָא קָאָמַר | reponse | il dit « il n’est pas besoin de dire »
+יָאוּת | reponse | (il dit) bien
+לְדִידָךְ | reponse | selon toi
+חֲדָא וְעוֹד | reponse | d’une part, et de plus
+לָא דָּמֵי | reponse | ce n’est pas comparable
+כְּדַאֲמַרַן | reponse | comme nous l’avons dit
+כִּדְשַׁנִּינַן | reponse | comme nous avons répondu
+תִּינַח | reponse | admettons (pour ce cas)
+אַטּוּ | reponse | est-ce que… ? (objection rhétorique)
+מִכָּל מָקוֹם | reponse | en tout cas
+בִּשְׁלָמָא | reponse | cela se comprend (pour…)
+אָמַר לָךְ | reponse | il te répondra
+וּלְטַעְמָיךְ | reponse | et selon ton propre raisonnement
+הָא מַנִּי | reponse | de qui est cet enseignement ?
+קַשְׁיָא דְּרַבִּי יוֹחָנָן אַדְּרַבִּי יוֹחָנָן | reponse | Rabbi Yoḥanan contredit Rabbi Yoḥanan
+כָּאן … כָּאן | reponse | ici… là
+הָתָם … הָכָא | reponse | là-bas… ici
+הָכָא בְּמַאי עָסְקִינַן | reponse | de quoi s’agit-il ici ?
+שַׁנִּי לֵיהּ | reponse | il lui a répondu (en distinguant)
+פִּרְכָא | reponse | réfutation (d’un raisonnement)
+אִיכָּא לְמִפְרַךְ | reponse | on peut objecter
+לֵיכָּא לְמֵימַר | reponse | on ne peut pas dire
+הָכִי נַמִי מִסְתַּבְּרָא | reponse | c’est aussi logique
+לָא מִסְתַּבְּרָא | reponse | ce n’est pas logique
+תּוּ | reponse | encore
+אָמְרִי | reponse | ils répondent (les maîtres)
+הֲוָה לֵיהּ לְמִתְנֵי | reponse | il aurait dû enseigner
+לִתְנֵי | reponse | qu’il enseigne (donc)…
+פְּלוּגְתָּא | reponse | divergence (d’avis)
+לָאו מִי אָמְרַתְּ | reponse | n’as-tu pas dit ?
+וַהֲלֹא | reponse | et n’est-ce pas que… ?
+וְאִם תֹּאמַר | reponse | et si tu dis
+וְיֵשׁ לוֹמַר | reponse | et l’on peut dire
+וְצָרִיךְ לוֹמַר | reponse | et il faut dire
+דְּחִיקָא | reponse | forcée (réponse)
