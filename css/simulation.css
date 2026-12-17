@@ -38,14 +38,14 @@
 :root { --sat-fixed: var(--sat); }
 html.sim-on { --sat: 0px; --sat-fixed: var(--sim-bar-h, 70px); }
 
-.sim-row { display: flex; gap: 8px; }
-.sim-row .sim-input { flex: 1 1 0; min-width: 0; }
+/* Le jour et l'heure exacts : date | heures : minutes sur une ligne ; sous 380 px, la date sur sa propre ligne (les listes gardent la place de leur flèche). */
+.sim-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; }
+.sim-row .sim-input { min-width: 0; }
+@media (max-width: 379px) { .sim-row { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); } .sim-row .sim-date { grid-column: 1 / -1; } }
 .sim-input { width: 100%; box-sizing: border-box; }
 .sim-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
 .sim-btn { flex: 1 1 140px; padding: 10px 16px; font-size: 14px; }
 .sim-btn-alt { background: transparent; color: var(--text-dark); border: 1px solid var(--rule); }
-.sim-row { align-items: center; }
-.sim-row .sim-time { flex: 0 0 64px; }
 .sim-colon { font-weight: 700; }
 .sim-place-current { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; }
 .sim-place .zm-results { margin-top: 8px; }
@@ -120,11 +120,6 @@ html.sim-on .sim-shortcut { background: color-mix(in srgb, #b45309 12%, var(--su
 .sim-knob:focus-visible { outline: 3px solid var(--primary-blue); outline-offset: 2px; }
 .sim-track.is-dragging .sim-knob { transform: scale(1.15); }
 
-.sim-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.sim-chips-center { justify-content: center; }
-.sim-chip { min-height: 38px; padding: 0 13px; border: 1px solid var(--border-soft); border-radius: 19px; background: var(--surface); color: var(--text-dark); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
-.sim-chip.active { background: var(--primary-blue); border-color: var(--primary-blue); color: #fff; }
-.sim-chips .sim-chip-select { flex: 0 1 auto; max-width: 100%; width: 9.5em; field-sizing: content; height: 38px; margin: 0; padding: 0 34px 0 13px; background-color: var(--surface); color: var(--text-dark); line-height: 36px; text-overflow: ellipsis; }
 
 .sim-preview { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--selected-tint); }
 .sim-preview[hidden] { display: none; }
@@ -136,11 +131,6 @@ html.sim-on .sim-shortcut { background: color-mix(in srgb, #b45309 12%, var(--su
 .sim-preview-text strong { font-size: 15px; }
 .sim-preview-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-text); }
 
-.sim-options { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-.sim-options .sim-seg { flex: 0 0 auto; width: auto; margin: 0; }
-.sim-seg button { flex: 0 0 auto; padding-left: 14px; padding-right: 14px; white-space: nowrap; }
-.sim-place-btn { min-height: 40px; padding: 0 4px; border: 0; background: none; color: var(--primary-blue); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
-:root[data-theme="dark"] .sim-place-btn { color: #9cc0e0; }
 .sim-note { margin: -6px 0 0; }
 .sim-sheet .sim-actions { margin: 4px 0 0; }
 .sim-sheet .sim-btn { min-height: 50px; border-radius: 25px; background: #b45309; color: #fff; font-size: 16px; font-weight: 700; }
@@ -148,7 +138,23 @@ html.sim-on .sim-shortcut { background: color-mix(in srgb, #b45309 12%, var(--su
 
 @media (prefers-reduced-motion: reduce) { .sim-track.is-dragging .sim-knob { transform: none; } }
 
-/* L'horloge d'Aujourd'hui (js/app/home.js) : entourée d'orange pendant une simulation. */
-.home-sim-btn.is-on { box-shadow: inset 0 0 0 2px #b45309; color: #b45309; }
-/* Sous 360 px, quatre boutons ronds feraient passer la date sur deux lignes : l'horloge ne reste que pendant une simulation (Réglages ouvre aussi la feuille). */
-@media (max-width: 359px) { .home-sim-btn:not(.is-on) { display: none; } }
+
+/* Les cases de la feuille : la même famille que le choix du profil (.profile-choices) — une grille qui remplit la ligne. */
+.sim-grid { display: grid; gap: 8px; }
+.sim-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sim-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sim-grid-steps { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr); }
+.sim-tile { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; padding: 8px 6px; border: 1px solid var(--rule); border-radius: 14px; background: var(--surface); color: var(--ink-soft, var(--text-dark)); font: inherit; font-size: 14px; font-weight: 600; text-align: center; cursor: pointer; transition: background 0.15s, color 0.15s; }
+.sim-tile.active { background: var(--primary-blue); border-color: var(--primary-blue); color: #fff; }
+.sim-tile-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; }
+.sim-tile-dot-shacharit { background: #C98A1B; }
+.sim-tile-dot-mincha { background: #2F6FB3; }
+.sim-tile-dot-arvit { background: #6B5BA8; }
+.sim-quick { display: flex; flex-direction: column; gap: 8px; }
+.sim-feast { width: 100%; box-sizing: border-box; margin: 0; }
+
+/* La ligne du lieu : toute la largeur, comme une ligne de réglage. */
+.sim-place-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 0 14px; box-sizing: border-box; border: 1px solid var(--rule); border-radius: 14px; background: var(--surface); color: var(--text-dark); font: inherit; font-size: 14px; cursor: pointer; }
+.sim-place-row strong { font-weight: 700; color: var(--primary-blue); text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root[data-theme="dark"] .sim-place-row strong { color: #9cc0e0; }
+.sim-seg { width: 100%; }

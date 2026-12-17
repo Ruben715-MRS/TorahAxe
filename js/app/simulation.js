@@ -128,7 +128,7 @@ function simSeg(label, options, current, onPick) {
 }
 
 // --- La feuille « Simulation de moment » (index.html : #sim-sheet) --------------------------------------------------------------------------------
-// On l'ouvre depuis le raccourci en tête de Réglages, la barre « Simulation » et le bouton horloge de l'accueil (js/app/home.js).
+// On l'ouvre depuis le raccourci en tête de Réglages et depuis la barre « Simulation ».
 // Le haut : le jour (civil et hébraïque) et l'heure en grand ; une semaine de jours ; la frise de la journée (nuit, aube, jour, coucher, et les
 // fenêtres de Chaharit, Minha et Arvit), avec un curseur qu'on fait glisser ; ce qu'on verra à cet instant ; des raccourcis ; le réglage fin.
 let simExact = false;      // vrai : le jour et l'heure exacts (sélecteurs) sont dépliés
@@ -367,14 +367,14 @@ function simFriseRender(d) {
     track.addEventListener('pointercancel', stop);
     box.appendChild(track);
 
-    const steps = simEl('div', 'sim-chips sim-chips-center');
+    const steps = simEl('div', 'sim-grid sim-grid-steps');
     const stepBtn = (label, delta) => {
-        const b = simEl('button', 'sim-chip', label);
+        const b = simEl('button', 'sim-tile', label);
         b.type = 'button';
         b.onclick = () => simSetMinute(simMinutesOf(simDraft.time) + delta);
         return b;
     };
-    const exact = simEl('button', 'sim-chip' + (simExact ? ' active' : ''), 'Jour et heure exacts');
+    const exact = simEl('button', 'sim-tile' + (simExact ? ' active' : ''), 'Jour et heure exacts');
     exact.type = 'button';
     exact.setAttribute('aria-expanded', simExact ? 'true' : 'false');
     exact.onclick = () => { simExact = !simExact; simSheetRender(); };
@@ -386,7 +386,7 @@ function simFriseRender(d) {
 // Le jour et l'heure exacts : un champ date (pour aller loin) et deux listes en 24 h (le sélecteur d'heure du navigateur peut afficher AM/PM).
 function simExactRender(d) {
     const row = simEl('div', 'sim-row');
-    const date = simEl('input', 'tool-input sim-input');
+    const date = simEl('input', 'tool-input sim-input sim-date');
     date.type = 'date';
     date.value = d.date;
     date.setAttribute('aria-label', 'Jour simulé');
@@ -524,37 +524,47 @@ function simSheetRender() {
     preview.append(dot, ptext);
     body.appendChild(preview);
 
-    // Aller directement à
+    // Aller directement à : les trois prières (avec la couleur de leur bande sur la frise), puis le Chabbat, puis une fête (une liste).
     body.appendChild(simEl('p', 'sim-label', 'Aller directement à'));
-    const chips = simEl('div', 'sim-chips');
-    simQuickMoments(d).forEach(q => {
-        const b = simEl('button', 'sim-chip', q[0]);
+    const quick = simEl('div', 'sim-quick');
+    const moments = simQuickMoments(d);
+    const tile = (q, dotKey) => {
+        const b = simEl('button', 'sim-tile');
         b.type = 'button';
+        if (dotKey) {
+            const dotEl = simEl('span', 'sim-tile-dot sim-tile-dot-' + dotKey);
+            dotEl.setAttribute('aria-hidden', 'true');
+            b.appendChild(dotEl);
+        }
+        b.appendChild(document.createTextNode(q[0]));
         b.onclick = () => { const r = q[1](); d.date = r.date; d.time = r.time; simSheetRender(); };
-        chips.appendChild(b);
-    });
+        return b;
+    };
+    const prayers = simEl('div', 'sim-grid sim-grid-3');
+    ['shacharit', 'mincha', 'arvit'].forEach((key, i) => prayers.appendChild(tile(moments[i], key)));
+    const shabbat = simEl('div', 'sim-grid sim-grid-2');
+    shabbat.append(tile(moments[3]), tile(moments[4]));
+    quick.append(prayers, shabbat);
     const feasts = simUpcomingFeasts();
     if (feasts.length) {
-        const sel = simEl('select', 'sim-chip sim-chip-select');
+        const sel = simEl('select', 'tool-input sim-feast');
         sel.setAttribute('aria-label', 'Aller à une fête');
-        sel.appendChild(Object.assign(simEl('option', '', 'Une fête…'), { value: '' }));
+        sel.appendChild(Object.assign(simEl('option', '', 'Aller à une fête ou un jeûne…'), { value: '' }));
         feasts.forEach(f => sel.appendChild(Object.assign(simEl('option', '', f.label), { value: f.iso })));
         sel.onchange = () => { if (sel.value) { d.date = sel.value; simSheetRender(); } };
-        chips.appendChild(sel);
+        quick.appendChild(sel);
     }
-    body.appendChild(chips);
+    body.appendChild(quick);
 
-    // L'heure figée ou qui s'écoule, et le lieu
-    const opts = simEl('div', 'sim-options');
-    opts.appendChild(simSeg('Heure', [['frozen', 'Heure figée'], ['running', 'Qui s\u2019écoule']], d.running ? 'running' : 'frozen', v => { d.running = v === 'running'; simSheetRender(); }));
+    // L'heure figée ou qui s'écoule (toute la largeur, comme les choix des Réglages), puis le lieu
+    body.appendChild(simSeg('Heure', [['frozen', 'Heure figée'], ['running', 'Qui s\u2019écoule']], d.running ? 'running' : 'frozen', v => { d.running = v === 'running'; simSheetRender(); }));
     const place = simPlaceOf(d);
-    const placeBtn = simEl('button', 'sim-place-btn', (place ? place.name + (d.place ? '' : ' (mon lieu)') : 'Choisir un lieu') + ' ›');
+    const placeBtn = simEl('button', 'sim-place-row');
     placeBtn.type = 'button';
     placeBtn.setAttribute('aria-expanded', simPlaceOpen ? 'true' : 'false');
-    placeBtn.setAttribute('aria-label', 'Lieu\u00a0: ' + (place ? place.name : 'aucun') + '. Changer de lieu');
+    placeBtn.append(simEl('span', '', 'Lieu'), simEl('strong', '', (place ? place.name + (d.place ? '' : ' (mon lieu)') : 'Choisir') + ' ›'));
     placeBtn.onclick = () => { simPlaceOpen = !simPlaceOpen; simSheetRender(); };
-    opts.appendChild(placeBtn);
-    body.appendChild(opts);
+    body.appendChild(placeBtn);
     body.appendChild(simEl('p', 'modal-desc sim-note', d.running ? 'L\u2019heure avance à partir de l\u2019instant choisi : on voit la téfila changer au fil de la journée.' : 'Toute l\u2019application s\u2019affiche comme à ce moment-là : Aujourd\u2019hui, Zmanim, Siddour, calendrier. La série de jours et le défi du jour ne sont pas enregistrés.'));
     if (simPlaceOpen || !place) simPlaceRender(d, body);
 
@@ -577,7 +587,7 @@ function simSheetRender() {
     if (panel) panel.scrollTop = keepScroll;
 }
 
-// Ouvre la feuille (depuis les Réglages, la barre ou l'accueil), sur la simulation en cours ou sur maintenant.
+// Ouvre la feuille (depuis les Réglages ou la barre), sur la simulation en cours ou sur maintenant.
 function simOpen(opener) {
     simDraft = simDraftInit();
     simExact = false;
