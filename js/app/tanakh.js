@@ -1293,23 +1293,29 @@ function tanakhOpenHaftaraFrom(info, from) {
 }
 
 // Les boutons d'une haftara : « Achkénaze : Isaïe 54:1–55:5 », « Séfarade : … » ; un seul bouton quand les deux rites lisent la même chose.
-function tanakhHaftaraChips(entry, title, back) {
-    const row = tanakhCycleNode('div', 'tool-history-chips tanakh-haftara-chips');
-    row.setAttribute('role', 'group');
-    const add = (refs, rite, label) => {
-        const btn = tanakhCycleNode('button', 'tool-history-chip', label + HaftarotCore.refsLabel(refs));
-        btn.type = 'button';
-        btn.dataset.rite = rite || 'all';
-        btn.onclick = () => tanakhOpenHaftara({ refs: refs, title: title, rite: rite, back: back });
-        row.appendChild(btn);
+// Une ligne touchable d'une liste (tanakh-link-list) : le libellé à gauche, la référence à droite, un chevron. Pas de deux-points : la colonne fait le lien.
+function tanakhLinkRow(label, value, onclick) {
+    const btn = tanakhCycleNode('button', 'tanakh-link-row');
+    btn.type = 'button';
+    btn.appendChild(tanakhCycleNode('span', 'tanakh-link-label', label));
+    btn.appendChild(tanakhCycleNode('span', 'tanakh-link-value', value));
+    btn.onclick = onclick;
+    return btn;
+}
+
+// Les lignes d'une haftara dans la liste `list` : une par rite quand achkénazes et séfarades diffèrent, sinon une seule, avec `label`.
+function tanakhHaftaraRows(list, entry, title, back, label) {
+    const add = (refs, rite, text) => {
+        const row = tanakhLinkRow(text, HaftarotCore.refsLabel(refs), () => tanakhOpenHaftara({ refs: refs, title: title, rite: rite, back: back }));
+        row.dataset.rite = rite || 'all';
+        list.appendChild(row);
     };
     if (entry.s) {
-        add(entry.a, 'a', t('tools.tanakh_haftara_ashk') + ' : ');
-        add(entry.s, 's', t('tools.tanakh_haftara_seph') + ' : ');
+        add(entry.a, 'a', t('tools.tanakh_haftara_ashk'));
+        add(entry.s, 's', t('tools.tanakh_haftara_seph'));
     } else {
-        add(entry.a, '', '');
+        add(entry.a, '', label);
     }
-    return row;
 }
 
 // Une haftara ouverte : son bandeau au-dessus du texte (tool-tanakh-cycle). En mode « Par paracha » : la haftara de la paracha et « Paracha et
@@ -1360,33 +1366,29 @@ function tanakhRenderHaftaraBanner(box, hf) {
 function tanakhRenderParashaCycle(box, here) {
     // La même paracha dans le rouleau (le Tikkoun), pour s'entraîner à la lecture ; le retour ramène ici.
     if (typeof openTikkounAtParasha === 'function') {
-        const scroll = tanakhCycleNode('div', 'tanakh-cycle-row');
-        scroll.appendChild(tanakhCycleNode('strong', '', t('tools.tanakh_tikkoun') + ' '));
-        const btn = tanakhCycleNode('button', 'tool-history-chip', t('tools.tanakh_tikkoun_open'));
-        btn.type = 'button';
-        btn.id = 'tool-tanakh-tikkoun';
-        btn.onclick = () => openTikkounAtParasha(here.gi, 'screen-tool-tanakh');
-        scroll.appendChild(btn);
+        const scroll = tanakhCycleNode('div', 'tanakh-link-list');
+        const row = tanakhLinkRow(t('tools.tanakh_tikkoun'), t('tools.tanakh_tikkoun_open'), () => openTikkounAtParasha(here.gi, 'screen-tool-tanakh'));
+        row.id = 'tool-tanakh-tikkoun';
+        scroll.appendChild(row);
         box.appendChild(scroll);
     }
-    // La haftara de la paracha affichée.
-    const reg = HaftarotCore.regular(tanakhHaftarot, here.gi);
-    const line = tanakhCycleNode('div', 'tanakh-cycle-row');
-    line.appendChild(tanakhCycleNode('strong', '', t('tools.tanakh_haftara') + ' '));
-    if (reg) {
-        line.appendChild(tanakhHaftaraChips(reg, here.fr, { id: tanakhState.book, rank: tanakhState.parasha }));
-    } else {
-        line.appendChild(tanakhCycleNode('span', 'tool-small', t('tools.tanakh_haftara_none')));
-    }
-    box.appendChild(line);
-    // Les haftarot spéciales qui peuvent la remplacer (Hanoucca, Chékalim, Zakhor, Roch ’Hodech…) : un choix de plus, avec le nom de l'occasion.
+    // La haftara de la paracha affichée, puis les haftarot spéciales qui peuvent la remplacer (Hanoucca, Chékalim, Zakhor, Roch ’Hodech…),
+    // dans une même liste sous le titre « Haftara » : à gauche le rite ou l'occasion, à droite la référence.
+    box.appendChild(tanakhCycleNode('p', 'tanakh-link-head', t('tools.tanakh_haftara')));
+    const list = tanakhCycleNode('div', 'tanakh-link-list');
+    list.setAttribute('role', 'group');
     const back = { id: tanakhState.book, rank: tanakhState.parasha };
+    const reg = HaftarotCore.regular(tanakhHaftarot, here.gi);
+    if (reg) tanakhHaftaraRows(list, reg, here.fr, back, here.fr);
+    else list.appendChild(tanakhCycleNode('p', 'tool-small tanakh-link-empty', t('tools.tanakh_haftara_none')));
     HaftarotCore.specialsFor(tanakhHaftarot, here.gi, (d, israel) => TorahCore.parashaForDate(null, d, israel)).forEach(sp => {
-        const row = tanakhCycleNode('div', 'tanakh-cycle-row tanakh-haftara-special');
-        row.appendChild(tanakhCycleNode('strong', '', (sp.label || t('tools.tanakh_haftara_special')) + ' : '));
-        row.appendChild(tanakhHaftaraChips(sp.haftara, (sp.label ? sp.label + ' — ' : '') + here.fr, back));
-        box.appendChild(row);
+        const label = sp.label || t('tools.tanakh_haftara_special');
+        const before = list.children.length;
+        tanakhHaftaraRows(list, sp.haftara, (sp.label ? sp.label + ' — ' : '') + here.fr, back, label);
+        // Une haftara spéciale qui diffère selon le rite : l'occasion devant le rite (« Hanoucca · Achkénaze »).
+        if (sp.haftara.s) Array.from(list.children).slice(before).forEach(r => { r.firstChild.textContent = label + ' · ' + r.firstChild.textContent; });
     });
+    box.appendChild(list);
     // Par date.
     box.appendChild(tanakhRenderWeek());
 }
@@ -1437,24 +1439,28 @@ function tanakhRenderWeek() {
         const names = info.indices.map(gi => tanakhParashot.parashot[gi]);
         result.appendChild(tanakhCycleNode('p', 'tanakh-week-parasha', names.map(p => p.fr).join(' – ') + ' · ' + names.map(p => p.he).join(' – ')));
         if (info.why) result.appendChild(tanakhCycleNode('p', 'tool-small tanakh-week-why', info.why));
+        // Les deux lectures côte à côte, à parts égales ; la haftara de ce chabbat dessous, dans le même style de ligne que plus haut.
+        const actions = tanakhCycleNode('div', 'tanakh-week-actions');
         const open = tanakhCycleNode('button', 'tool-history-chip', t('tools.tanakh_week_open'));
         open.type = 'button';
         open.id = 'tool-tanakh-week-open';
         open.onclick = () => tanakhGoParasha(info.indices[0]);
-        result.appendChild(open);
+        actions.appendChild(open);
         const dayAliyah = TANAKH_DAY_ALIYAH[Clock.date().getDay()];
         const day = tanakhCycleNode('button', 'tool-history-chip', t('tools.tanakh_week_day'));
         day.type = 'button';
         day.id = 'tool-tanakh-week-day';
         day.onclick = () => tanakhGoParasha(info.indices[0], dayAliyah);
-        result.appendChild(day);
+        actions.appendChild(day);
+        result.appendChild(actions);
         if (info.haftara) {
-            // Sur sa propre ligne, sous les boutons « Lire la paracha » / « Lecture du jour ».
-            const hrow = tanakhCycleNode('div', 'tanakh-cycle-row tanakh-week-haftara-row');
-            hrow.appendChild(tanakhCycleNode('strong', 'tanakh-week-haftara', t('tools.tanakh_haftara') + ' '));
+            const hlist = tanakhCycleNode('div', 'tanakh-link-list tanakh-week-haftara-row');
+            hlist.setAttribute('role', 'group');
             const target = tanakhParashaTarget(info.indices[0]);
-            hrow.appendChild(tanakhHaftaraChips(info.haftara, names.map(p => p.fr).join(' – '), { id: target.id, rank: target.rank }));
-            result.appendChild(hrow);
+            tanakhHaftaraRows(hlist, info.haftara, names.map(p => p.fr).join(' – '), { id: target.id, rank: target.rank }, t('tools.tanakh_haftara'));
+            // Achkénaze / Séfarade : on rappelle que c'est la haftara.
+            if (info.haftara.s) Array.from(hlist.children).forEach(r => { r.firstChild.textContent = t('tools.tanakh_haftara') + ' · ' + r.firstChild.textContent.toLowerCase(); });
+            result.appendChild(hlist);
         }
     }
     details.appendChild(result);

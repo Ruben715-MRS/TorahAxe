@@ -17938,8 +17938,21 @@ body > .list-screen.reader-screen { padding-top: 0; }
 .tanakh-cycle-title { display: block; margin-bottom: 2px; }
 .tanakh-cycle-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
 .tanakh-haftara-chips { margin: 4px 0; }
-.tanakh-week-haftara-row { margin-top: 12px; }
-.tanakh-week-haftara-row .tanakh-haftara-chips { margin: 0; }
+/* Panneau « Choisir le passage », mode « Par paracha » (js/app/tanakh.js, tanakhRenderParashaCycle) : le rouleau et les haftarot en listes groupées,
+   une ligne par lecture, le libellé (rite ou occasion) à gauche, la référence à droite, un chevron ; pas de deux-points qui passent à la ligne. */
+.tanakh-link-head { margin: 14px 4px 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-text); }
+.tanakh-link-list { margin: 8px 0; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.tanakh-link-head + .tanakh-link-list { margin-top: 0; }
+.tanakh-link-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 10px 12px 10px 14px; border: 0; background: none; color: var(--text-dark); font: inherit; font-size: 14px; text-align: start; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tanakh-link-row + .tanakh-link-row { border-top: 1px solid var(--border-soft); }
+.tanakh-link-row:active { background: var(--surface-2); }
+.tanakh-link-label { flex: 1 1 auto; min-width: 0; color: var(--muted-text); line-height: 1.3; }
+.tanakh-link-value { flex: 0 0 auto; font-weight: 600; white-space: nowrap; }
+.tanakh-link-row::after { content: '›'; flex: 0 0 auto; margin-inline-start: 2px; color: var(--muted-text); font-size: 18px; line-height: 1; }
+.tanakh-link-empty { margin: 0; padding: 12px 14px; }
+.tanakh-week-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+.tanakh-week-actions .tool-history-chip { width: 100%; }
+.tanakh-week-haftara-row { margin-top: 4px; }
 .tanakh-week { margin-top: 6px; }
 .tanakh-week summary { cursor: pointer; font-weight: 600; }
 .tanakh-week-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; }
