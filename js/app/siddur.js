@@ -2274,7 +2274,8 @@ function sdRenderNodes(nodes, parent, skipMark) {
             if (inlineFr) { const r = sdEl('span', 'sd-small sd-small-rub', inlineFr); r.lang = 'fr'; r.dir = 'ltr'; parent.appendChild(r); return; }
             const split = node.n === 'small' && !m && !sdPrefs.heRub ? sdSplitRubricFr(SiddurCore.plain(node)) : null;
             if (split) {
-                const r = sdEl('span', 'sd-small sd-small-rub', split.fr + (split.rest ? ' :' : '')); r.lang = 'fr'; r.dir = 'ltr'; parent.appendChild(r);
+                // split.fr finit déjà par deux-points quand la consigne le portait : on ne le double pas. Avec du texte hébreu derrière, la consigne a sa propre ligne, alignée à gauche.
+                const r = sdEl('span', 'sd-small sd-small-rub' + (split.rest ? ' sd-rub-line' : ''), split.fr + (split.rest && !/:\s*\)?$/.test(split.fr) ? ' :' : '')); r.lang = 'fr'; r.dir = 'ltr'; parent.appendChild(r);
                 if (split.rest) { const h = sdEl('strong', 'sd-small sd-small-text'); h.lang = 'he'; h.dir = 'rtl'; h.appendChild(sdTextNode(' ' + split.rest)); parent.appendChild(h); }
                 if (split.tail) parent.appendChild(document.createTextNode(split.tail));
                 return;
