@@ -35,23 +35,23 @@
 כְּתוּבָּה|ktouba|ketoubot|contrat de mariage / ketouba|כתב|h|L’acte qui fixe ce que le mari doit à sa femme s’il divorce ou meurt. Le traité Ketoubot lui est consacré ; la Michna fixe deux cents zouz pour une vierge, cent pour une veuve (Ketoubot 1:2).|כתובות כתובתה||2
 הָאָב חַיָּב בִּבְנוֹ|haav ḥayav bivno|ketoubot|le père a des devoirs envers son fils||h|Le circoncire, le racheter, lui enseigner la Torah, le marier, lui apprendre un métier ; certains ajoutent : à nager (Kiddouchin 29a).|||2
 יוֹם הַכִּפּוּרִים|yom hakipourim|yoma|Yom Kippour / le jour des expiations||h|Le dixième jour de tichri, jour de jeûne et d’expiation (Lévitique 16 ; 23:27-32). Le traité Yoma (« le jour ») lui est consacré.|כיפור הכיפורים||2
-אֶבֶן שְׁתִיָּה|évén chtiya|yoma|la pierre de fondation||h|La pierre qui occupait la place de l’arche dans le Saint des Saints, selon la Michna (Yoma 5:2).|||3
+עַל חֵטְא|al ḥét|yoma|Al ḥet (liste de fautes)|חטא|h|La confession de Kippour : « pour la faute que nous avons commise… ».|על חטא||1
 תַּעֲנִית|taʿanit|taanit|jeûne||h|Le jeûne qu’on décrète en cas de sécheresse ou de malheur. Le traité Taanit lui est consacré.|תעניות||2
 אַרְבֶּה|arbé|taanit|sauterelle (criquet)|רבה|h|La huitième plaie d’Égypte (Ex 10:4) ; pour une invasion de sauterelles, on sonne l’alarme en tout lieu (Taanit 3:5).|ארבה||3
 חַג הַסֻּכּוֹת|ḥag hassoukkot|soukka|la fête des Cabanes (Souccot)||h|La fête de sept jours qui commence le quinze du mois de Tichri (Lévitique 23:34). Le traité Soukka en règle la cabane, le loulav, l’étrog et les cérémonies du Temple.|חג הסוכות|חג|1
-עֲנָנֵי כָּבוֹד|ʿanané khavod|soukka|nuées de gloire|ענן|h|Selon la Guémara, Rabbi Eliezer voit dans les cabanes des fils d’Israël les nuées de gloire du désert, et Rabbi Akiva de vraies cabanes (Soukka 11b).|ענני כבוד ענני הכבוד||3
+חַמָּתָהּ מְרֻבָּה מִצִּלָּתָהּ|ḥamatah mérouba mitsilatah|soukka|plus de soleil que d’ombre||h|Une soucca où le soleil l’emporte sur l’ombre n’est pas valable (Soukka 1:1).|||2
 אַרְבָּעָה אָבוֹת נְזִיקִין|arbaʿa avot nzikin|kama|les quatre pères de dommages|נזק|h|Le début de la Michna Baba Kama énumère le bœuf, la fosse, le dévorant et le feu (Baba Kama 1:1). Chacun est une catégorie de dommage dont d’autres dérivent.|ארבעה אבות נזיקין נזיקין||2
 הַמַּבְעִיר|hamavʿir|kama|celui qui allume (le feu)|בער|h|« שַׁלֵּם יְשַׁלֵּם הַמַּבְעִר אֶת הַבְּעֵרָה » (Ex 22:5).|||3
 רֹאשׁ הַשָּׁנָה|roch hachana|rosh|Roch Hachana (le nouvel an)||h|Le nom du traité et de la fête du premier du mois de Tichri. La Michna y distingue quatre « débuts d’année » selon l’usage (Roch Hachana 1:1).|ראש השנה||1
-יוֹם תְּרוּעָה|yom terouʿa|rosh|jour de sonnerie||h|Le nom de la fête dans le livre des Nombres (Nombres 29:1).|יום תרועה||3
+תִּקֵּן רַבָּן יוֹחָנָן בֶּן זַכַּאי|tiqqén raban yoḥanan ben zakkaï|rosh|Rabban Yoḥanan ben Zakkaï a institué||h|Après la destruction du Temple, il fit sonner le chofar à Roch Hachana, même un chabbat, partout où siège un tribunal (Roch Hachana 4:1).|תקן רבן יוחנן בן זכאי||3
 מוֹעֵד קָטָן|moʿéd qatan|moed|Moed Katan (« petite fête »)||h|Le nom du traité, qui traite des jours intermédiaires des fêtes et des règles du deuil.|מועד קטן||1
-נְעִילַת הַסַּנְדָּל|nʿilat hassandal|moed|le fait de se chausser||h|L’endeuillé s’en abstient pendant la période qui suit l’enterrement (Moed Katan, chapitre 3).|נעילת הסנדל||3
+חַיָּב אִינִישׁ לְבַסּוּמֵי בְּפוּרְיָא|ḥayav inich lévassoumé béfourya|moed|on doit s’enivrer à Pourim||a|« … jusqu’à ne plus distinguer entre ‘maudit soit Haman’ et ‘béni soit Mardochée’ » (Méguila 7b).|||2
 יְבָמוֹת|yvamot|yevamot|Yevamot (« belles-sœurs »)|יבם|h|Le nom du traité, qui traite du mariage avec la veuve du frère mort sans enfant, et de nombreuses règles sur les unions interdites et le statut de la femme.|יבמות||1
 מְמָאֶנֶת|mémaénét|yevamot|elle refuse (le mariage contracté pendant sa minorité)|מאן|h|La mineure qui use du droit de refus ; voir מֵיאוּן.|ממאנת ממאנות מיאנה||3
 זְרָעִים|zraim|zeraim|Zeraïm (« semences »)||h|Le premier des six ordres de la Michna : lois de l’agriculture, des dîmes, des dons aux prêtres et aux pauvres, et de la Terre d’Israël. Berakhot, sur les prières, y figure aussi. Le Talmud de Babylone ne commente que ce traité-là ; les autres sont commentés dans le Talmud de Jérusalem.|||2
 עֲרוּגָה|arouga|zeraim|planche de jardin||h|Un carré de jardin où l’on sème ; la Michna y règle les mélanges (Kilayim, chapitre 3).|||3
 עֲבוֹדָה זָרָה|avoda zara|avodazara|Avoda Zara (l’idolâtrie)||h|Le nom du traité : le culte rendu à une autre divinité que Dieu, et les règles qui séparent le juif de l’idolâtre (commerce, nourriture, fêtes).|||1
-אֵיד|éid|avodazara|fête idolâtre||h|La fête d’une religion étrangère : la Michna interdit le commerce avec les idolâtres avant ces fêtes (Avoda Zara 1:1).|אידיהם אידיהן||2
+פְּעוֹר|péor|avodazara|Pe’or (idole)||h|L’idole de Moab, adorée par Israël à Chittim (Nombres 25:3).|||3
 קָדָשִׁים|qodachim|kodachim|Kodachim (« choses saintes »)||h|Le cinquième ordre de la Michna : les sacrifices, les offrandes, l’abattage des animaux, les premiers-nés, les évaluations consacrées et la description du Temple. Le Talmud de Babylone commente huit de ses traités ; Middot et Kinnim n’ont pas de Guémara, et Tamid n’en a qu’une partie.|||2
 נְסָכִים|nssakhim|kodachim|libations (de vin, d’huile et de farine)||h|Les libations qui accompagnent les sacrifices (Nombres 15:5 ; Menaḥot, chapitre 9).|||3
 טָהֳרוֹת|tahorot|taharot|Taharot (« puretés »)||h|Le sixième ordre de la Michna : la pureté et l’impureté rituelles. Son traité du même nom règle l’impureté des aliments. Le Talmud de Babylone ne commente que Nidda ; le reste n’existe que dans la Michna et la Tossefta.|||2
