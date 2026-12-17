@@ -1338,22 +1338,20 @@ function tanakhRenderHaftaraBanner(box, hf) {
     box.appendChild(tanakhCycleNode('strong', 'tanakh-cycle-title', t(hf.kind === 'reading' ? 'tools.tanakh_reading_title' : 'tools.tanakh_haftara_title', { name: hf.title })));
     const rite = hf.rite ? t('tools.tanakh_haftara_rite_' + hf.rite) + ' · ' : '';
     box.appendChild(tanakhCycleNode('p', 'tool-small', rite + HaftarotCore.refsLabel(hf.all)));
-    const row = tanakhCycleNode('div', 'tool-history-chips');
+    // Les autres livres de la même haftara, puis le retour : en lignes, à fleur du bandeau (js/app/ui-rows.js).
+    const list = uiList('is-flush');
     HaftarotCore.groupByBook(hf.all).forEach((g, i) => {
         if (i === hf.group) return;
-        const btn = tanakhCycleNode('button', 'tool-history-chip', t('tools.tanakh_haftara_other', { ref: HaftarotCore.refsLabel(g.refs) }));
-        btn.type = 'button';
-        btn.onclick = () => tanakhOpenHaftara(hf, i);
-        row.appendChild(btn);
+        list.appendChild(uiValueRow(t('tools.tanakh_haftara_also'), HaftarotCore.refsLabel(g.refs), () => tanakhOpenHaftara(hf, i)));
     });
     if (hf.back) {
-        const back = tanakhCycleNode('button', 'tool-history-chip', t('tools.tanakh_haftara_back'));
+        const back = uiNode('button', 'ui-row is-action', t('tools.tanakh_haftara_back'));
         back.type = 'button';
         back.id = 'tool-tanakh-haftara-back';
         back.onclick = () => tanakhOpen(hf.back.id, { mode: 'parasha', parasha: hf.back.rank, aliyah: 0 });
-        row.appendChild(back);
+        list.appendChild(back);
     }
-    box.appendChild(row);
+    if (list.children.length) box.appendChild(list);
 }
 
 function tanakhRenderParashaCycle(box, here) {

@@ -17973,6 +17973,12 @@ button.ui-row:active { background: var(--surface-2); }
 :root[data-theme="dark"] .ui-row-select { color: #9cc0e0; }
 .ui-row-select:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 2px; border-radius: 6px; }
 .ui-row-chev { flex: 0 0 auto; margin-inline-start: -6px; color: var(--muted-text); font-size: 13px; }
+/* Une liste à fleur de sa carte (bandeau d'une haftara, carte d'une bénédiction finale) : ni cadre ni fond, un trait fin au-dessus de chaque ligne. */
+.ui-list.is-flush { margin: 8px -10px -8px; border: 0; border-radius: 0; background: none; }
+.ui-list.is-flush > .ui-row { border-top: 1px solid var(--border-soft); padding-left: 10px; padding-right: 10px; }
+.tool-result > .ui-list.is-flush { margin: 2px -14px -12px; border-radius: 0 0 14px 14px; overflow: hidden; }
+.tool-result > .ui-list.is-flush > .ui-row { padding-left: 14px; padding-right: 14px; font-size: 14px; }
+.tool-result > .ui-list.is-flush .ui-row-title { font-weight: 500; }
 /* Ligne à liste déroulante « empilée » (valeurs longues : opinions des Zmanim) : le libellé, puis la valeur entière en bleu dessous ; la liste, invisible, couvre la ligne. */
 .ui-row.has-select.is-stacked { position: relative; }
 .ui-row.has-select.is-stacked > .ui-row-text { flex: 1 1 auto; }

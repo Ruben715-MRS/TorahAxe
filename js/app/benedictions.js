@@ -509,10 +509,10 @@ function benFinalsPanel() {
         head.appendChild(benNode('span', 'kor-type-name', def.fr));
         card.appendChild(head);
         card.appendChild(benNode('p', 'tool-small', def.use));
-        const btn = benNode('button', 'tool-history-chip', t('tools.ben_final_open', { name: def.fr }));
-        btn.type = 'button';
-        btn.onclick = () => { const o = BenedictionsCore.finalOpen(k, benState.rite); benOpenSiddur(o.ids, o.title); };
-        card.appendChild(btn);
+        // L'ouverture dans le Siddour : une ligne fine à fleur du bas de la carte, avec un chevron (js/app/ui-rows.js).
+        const open = uiList('is-flush');
+        open.appendChild(uiLinkRow({ title: t('tools.ben_final_open', { name: def.fr }), onClick: () => { const o = BenedictionsCore.finalOpen(k, benState.rite); benOpenSiddur(o.ids, o.title); } }));
+        card.appendChild(open);
         panel.appendChild(card);
     });
     const rule = benNode('p', 'tool-small ben-finals-rule');
