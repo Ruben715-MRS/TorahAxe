@@ -16,17 +16,9 @@ class MainViewController: CAPBridgeViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         NotificationCenter.default.addObserver(self, selector: #selector(appDidBecomeActive), name: UIApplication.didBecomeActiveNotification, object: nil)
-        if #available(iOS 17.0, *) {
-            registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (controller: MainViewController, _: UITraitCollection) in
-                controller.pushSystemTheme()
-            }
+        registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (controller: MainViewController, _: UITraitCollection) in
+            controller.pushSystemTheme()
         }
-    }
-
-    // iOS 15 et 16 (sur iOS 17 et plus, registerForTraitChanges ci-dessus s'en charge).
-    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-        super.traitCollectionDidChange(previousTraitCollection)
-        if #unavailable(iOS 17.0) { pushSystemTheme() }
     }
 
     override func viewDidAppear(_ animated: Bool) {

@@ -36,7 +36,7 @@ Réglages › « Rappel de citation » (app iPhone seulement) : une à trois heu
 
 ## Widgets de l'iPhone et de l'iPad (WidgetKit)
 
-Une extension WidgetKit, `ios/App/TorahAxeWidgets` (Swift, SwiftUI), pour iOS 17 et suivants (l'app reste compatible avec iOS 15).
+Une extension WidgetKit, `ios/App/TorahAxeWidgets` (Swift, SwiftUI), pour iOS 18 et suivants, comme l'app (version minimale : iOS 18.0).
 Couleurs de l'app (bleu nuit `#001a4b`, or `#d4a017`) ; en mode teinté ou transparent et sur l'écran verrouillé, iOS retire le fond.
 
 - **« Aujourd'hui » (T1, T8)** : petit, moyen, écran verrouillé (une ligne, rectangle). Date hébraïque (elle change à la sortie des
