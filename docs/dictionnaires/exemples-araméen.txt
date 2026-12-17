@@ -1,7 +1,7 @@
 # Exemples (araméen) : des lignes déjà dans le dictionnaire, au format attendu (dix champs séparés par « | »), une ou deux par catégorie.
 # mot vocalisé | transcription | catégorie | traductions (" / ") | racine | origine (a/h/c) | remarque | formes écrites | équivalent hébreu | palier
 מַאי טַעְמָא|maï taʿma|question|quelle en est la raison ? / pourquoi ?|טעם|a|On l’écrit souvent en abrégé : מ״ט. On demande ainsi à un maître de justifier son avis. Littéralement : « quel est le goût (le sens) ? ».|||1
-מַהוּ דְּתֵימָא|mahou détéïma|question|qu’aurait-on pu dire ? / on aurait pu penser que…|אמר|a|Introduit l’erreur qu’on aurait pu faire sans l’enseignement qui vient : il explique pourquoi cet enseignement n’était pas inutile. Racine « dire ».|||2
+עַד כַּמָּה|ʿad kama|question|jusqu’à combien ? / jusqu’où ?||c|On demande la limite d’une règle : « עַד כַּמָּה ? ».|||2
 קַשְׁיָא|kachya|reponse|c’est difficile / objection|קשי|a|Le mot de l’objection : « קַשְׁיָא » (« voilà qui pose difficulté »). Voisin de l’hébreu קָשֶׁה, « dur ».|קשיה ליה|קשה|1
 קוּשְׁיָא|qouchya|reponse|difficulté / question||a|La forme courante chez les commentateurs du mot « קַשְׁיָא » : une difficulté qui attend une réponse.|קושיא קושיות||2
 הָכָא|hakha|connecteur|ici / dans ce cas||a|« Ici » désigne le cas qu’on étudie. Il s’oppose à הָתָם : « ici… là-bas ».|והכא||1
@@ -29,11 +29,11 @@
 סַנְהֶדְרִין|sanhédrin|sanhedrin|Sanhédrin / assemblée de juges||h|Du grec « synédrion » (assemblée). Le grand Sanhédrin siégeait au Temple avec soixante et onze juges (Sanhédrin 1:5).|סנהדרי||2
 חֶנֶק|ḥénék|sanhedrin|étranglement|חנק|h|La quatrième peine : on serre le cou du condamné avec un linge (Sanhédrin 7:3).|נחנק||3
 שֻׁתָּפוּת|choutafout|batra|association / copropriété|שתף|h|Posséder ou exploiter un bien à plusieurs : le traité s’ouvre sur des associés qui veulent séparer leur cour par une cloison (Bava Batra 1:1).|שותפות שותפין||3
-אֵיפָה|éifa|batra|épha (mesure de volume)||h|Une mesure de capacité pour les grains, de plusieurs dizaines de litres selon les avis : « אֵיפַת צֶדֶק » (Lévitique 19:36).||איפה|3
+שָׁלֹשׁ אֲרָצוֹת לַחֲזָקָה|chaloch aratsot laḥazaqa|batra|trois pays pour la possession||h|Judée, Transjordanie et Galilée : la possession ne vaut pas contre un propriétaire qui se trouve dans un autre de ces pays (Bava Batra 3:2).|||3
 גֵּט|guét|guittin|acte de divorce / get||h|L’acte écrit par lequel le mari renvoie sa femme (Deutéronome 24:1-3). Le traité Guittin (« les actes de divorce ») lui est consacré.|גיטין גיטו||2
-עֵדֵי מְסִירָה|édé mssira|guittin|les témoins de la remise (de l’acte)|מסר|h|Les témoins qui voient le mari remettre l’acte à sa femme.|||3
+תֹּרֶף|toréf|guittin|la partie essentielle (noms et date)||h|Les noms et la date, qui doivent être écrits pour cette femme précise.|תורף||3
 כְּתוּבָּה|ktouba|ketoubot|contrat de mariage / ketouba|כתב|h|L’acte qui fixe ce que le mari doit à sa femme s’il divorce ou meurt. Le traité Ketoubot lui est consacré ; la Michna fixe deux cents zouz pour une vierge, cent pour une veuve (Ketoubot 1:2).|כתובות כתובתה||2
-בְּתוּלִים|btoulim|ketoubot|virginité||h|Une affaire que la Torah traite (Deutéronome 22:13-21) et dont la Michna parle (Ketoubot, chapitre 1).|||3
+הָאָב חַיָּב בִּבְנוֹ|haav ḥayav bivno|ketoubot|le père a des devoirs envers son fils||h|Le circoncire, le racheter, lui enseigner la Torah, le marier, lui apprendre un métier ; certains ajoutent : à nager (Kiddouchin 29a).|||2
 יוֹם הַכִּפּוּרִים|yom hakipourim|yoma|Yom Kippour / le jour des expiations||h|Le dixième jour de tichri, jour de jeûne et d’expiation (Lévitique 16 ; 23:27-32). Le traité Yoma (« le jour ») lui est consacré.|כיפור הכיפורים||2
 אֶבֶן שְׁתִיָּה|évén chtiya|yoma|la pierre de fondation||h|La pierre qui occupait la place de l’arche dans le Saint des Saints, selon la Michna (Yoma 5:2).|||3
 תַּעֲנִית|taʿanit|taanit|jeûne||h|Le jeûne qu’on décrète en cas de sécheresse ou de malheur. Le traité Taanit lui est consacré.|תעניות||2
@@ -41,7 +41,7 @@
 חַג הַסֻּכּוֹת|ḥag hassoukkot|soukka|la fête des Cabanes (Souccot)||h|La fête de sept jours qui commence le quinze du mois de Tichri (Lévitique 23:34). Le traité Soukka en règle la cabane, le loulav, l’étrog et les cérémonies du Temple.|חג הסוכות|חג|1
 עֲנָנֵי כָּבוֹד|ʿanané khavod|soukka|nuées de gloire|ענן|h|Selon la Guémara, Rabbi Eliezer voit dans les cabanes des fils d’Israël les nuées de gloire du désert, et Rabbi Akiva de vraies cabanes (Soukka 11b).|ענני כבוד ענני הכבוד||3
 אַרְבָּעָה אָבוֹת נְזִיקִין|arbaʿa avot nzikin|kama|les quatre pères de dommages|נזק|h|Le début de la Michna Baba Kama énumère le bœuf, la fosse, le dévorant et le feu (Baba Kama 1:1). Chacun est une catégorie de dommage dont d’autres dérivent.|ארבעה אבות נזיקין נזיקין||2
-תַּשְׁלוּמֵי כֶפֶל|tachloumé khéfél|kama|paiement du double||h|Le voleur doit rendre le double de ce qu’il a pris (Exode 22:3).|תשלומי כפל|כפל|3
+הַמַּבְעִיר|hamavʿir|kama|celui qui allume (le feu)|בער|h|« שַׁלֵּם יְשַׁלֵּם הַמַּבְעִר אֶת הַבְּעֵרָה » (Ex 22:5).|||3
 רֹאשׁ הַשָּׁנָה|roch hachana|rosh|Roch Hachana (le nouvel an)||h|Le nom du traité et de la fête du premier du mois de Tichri. La Michna y distingue quatre « débuts d’année » selon l’usage (Roch Hachana 1:1).|ראש השנה||1
 יוֹם תְּרוּעָה|yom terouʿa|rosh|jour de sonnerie||h|Le nom de la fête dans le livre des Nombres (Nombres 29:1).|יום תרועה||3
 מוֹעֵד קָטָן|moʿéd qatan|moed|Moed Katan (« petite fête »)||h|Le nom du traité, qui traite des jours intermédiaires des fêtes et des règles du deuil.|מועד קטן||1

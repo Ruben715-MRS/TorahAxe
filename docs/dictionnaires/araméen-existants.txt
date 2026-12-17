@@ -1,4 +1,4 @@
-# Mots araméens / talmudiques DÉJÀ dans le dictionnaire (2052) : ne pas les redonner. Format : mot | catégorie | première traduction.
+# Mots araméens / talmudiques DÉJÀ dans le dictionnaire (2295) : ne pas les redonner. Format : mot | catégorie | première traduction.
 # Un mot est le même si ses consonnes (sans voyelles, lettres finales comptées comme ordinaires) sont les mêmes.
 מַאי | question | quoi ?
 מַאי טַעְמָא | question | quelle en est la raison ?
@@ -2052,3 +2052,246 @@
 וְיֵשׁ לוֹמַר | reponse | et l’on peut dire
 וְצָרִיךְ לוֹמַר | reponse | et il faut dire
 דְּחִיקָא | reponse | forcée (réponse)
+לְמַאי הִלְכְתָא | question | pour quelle règle (pratique) ?
+מַאי בֵּינַיְהוּ | question | quelle différence entre eux ?
+מַאי אִיכָּא לְמֵימַר | question | que peut-on dire ?
+מַאי הָוֵי עֲלַהּ | question | qu’en est-il finalement ?
+הֵיכִי נַעֲבֵיד | question | comment ferons-nous ?
+מַאי עָבֵיד לֵיהּ | question | que fait-il de (ce verset) ?
+מַאי לְמֵימְרָא | question | qu’y a-t-il à dire ? (c’est évident)
+מִי אִיכָּא מִידֵּי | question | y a-t-il donc une chose (telle que…) ?
+מַה נַּפְשָׁךְ | question | de quelque côté que tu le prennes
+עַד כַּמָּה | question | jusqu’à combien ?
+כְּמַאן | question | selon qui ?
+כְּמַאן אָזְלָא | question | selon qui va (cet enseignement) ?
+מַנִּי | question | de qui est-il ?
+מַאי קָסָבַר | question | que pense-t-il ?
+בְּעָא מִינֵּיהּ | question | il lui a demandé
+בַּעְיָא | question | question (de droit non résolue)
+תִּבְעֵי לָךְ | question | la question se pose (aussi) pour toi
+אִם תִּמְצָא לוֹמַר | question | si tu veux dire (si tu tranches que)
+מַהוּ | question | qu’en est-il ?
+מִי דָּמֵי | question | est-ce comparable ?
+מֵאֵימָתַי | question | à partir de quand ?
+כֵּיצַד | question | comment ?
+מַה בֵּין | question | quelle différence entre… ?
+מָה טַעַם | question | pour quelle raison ?
+וְכִי | question | est-ce que… vraiment ?
+מִשּׁוּם מַאי | question | à cause de quoi ?
+וְאַמַּאי | question | et pourquoi donc ?
+מִי סָבְרַתְּ | question | penses-tu (vraiment) ?
+הֵי מִינַּיְהוּ | question | lequel d’entre eux ?
+מַאי הִיא | question | qu’est-ce que c’est ?
+מַאי קָאָמַר | question | que dit-il ?
+מַאי קָתָנֵי | question | qu’enseigne-t-il ?
+מִידֵּי הוּא טַעְמָא אֶלָּא | question | n’est-ce pas pour la seule raison que… ?
+מַאי כּוּלֵּי הַאי | question | pourquoi tout cela ?
+מְנָא תֵּימְרָא | question | d’où le dis-tu ?
+לָמָּה לִי קְרָא | question | pourquoi un verset ?
+מָה הוּא | question | qu’en est-il ?
+הֵיאַךְ | question | comment ?
+לְמַאן | question | pour qui ?
+מַאן דְּכַר שְׁמֵיהּ | question | qui en a parlé ?
+מַאן חֲכָמִים | question | qui sont « les Sages » ?
+מַאי שְׁנָא רֵישָׁא וּמַאי שְׁנָא סֵיפָא | question | en quoi le début diffère-t-il de la fin ?
+אִי הָכִי מַאי אִירְיָא | question | s’il en est ainsi, pourquoi ce cas ?
+לְמַאי חֲזֵי | question | à quoi cela peut-il servir ?
+הֵיכִי מְשַׁנֵּי | question | comment répondra-t-il ?
+מִכְּדִי | question | or donc
+מַאי נִיהוּ | question | qu’est-ce que c’est ?
+מַאן נִיהוּ | question | qui est-ce ?
+מִי לָא עָסְקִינַן | question | ne s’agit-il pas aussi du cas où… ?
+אַמַּאי קָרֵי לֵיהּ | question | pourquoi l’appelle-t-on (ainsi) ?
+בְּמַאי עָסְקִינַן | question | de quoi traitons-nous ?
+מַאי שְׁנָא מִ | question | en quoi est-ce différent de… ?
+כֶּסֶף שְׁטָר וּבִיאָה | ketoubot | argent, acte et union
+הָאִשָּׁה נִקְנֵית | ketoubot | la femme est « acquise » (par le mariage)
+הֲרֵי אַתְּ מְקֻדֶּשֶׁת לִי | ketoubot | te voici consacrée à moi
+טַבַּעַת | ketoubot | bague
+מִצְוָה בּוֹ יוֹתֵר מִבִּשְׁלוּחוֹ | ketoubot | le commandement vaut plus fait en personne que par un messager
+אָסוּר לְאָדָם שֶׁיְּקַדֵּשׁ אֶת הָאִשָּׁה עַד שֶׁיִּרְאֶנָּה | ketoubot | un homme ne doit pas se fiancer avant d’avoir vu la femme
+טַב לְמֵיתַב טַן דּוּ מִלְּמֵיתַב אַרְמְלוּ | ketoubot | mieux vaut vivre à deux que vivre seule
+גָּדוֹל הַמְּצֻוֶּה וְעוֹשֶׂה | ketoubot | plus grand est celui qui a reçu l’ordre et l’accomplit
+מוֹרָא | ketoubot | crainte (révérence envers les parents)
+כָּל שֶׁאֵינוֹ מְלַמֵּד אֶת בְּנוֹ אֻמָּנוּת | ketoubot | qui n’enseigne pas un métier à son fils
+הָאָב חַיָּב בִּבְנוֹ | ketoubot | le père a des devoirs envers son fils
+קוֹנָם | ketoubot | qonam (formule de vœu)
+כִּנּוּיִין | ketoubot | substituts (de formules de vœu)
+יָדוֹת | ketoubot | « poignées » (formules incomplètes de vœu)
+הֲפָרַת נְדָרִים | ketoubot | annulation des vœux
+הַתָּרַת נְדָרִים | ketoubot | déliement des vœux (par un sage)
+חֲרָטָה | ketoubot | regret
+עִנּוּי נֶפֶשׁ | ketoubot | affliction de soi
+מֻדָּר הֲנָאָה | ketoubot | privé de tout profit (par un vœu)
+נְזִירוּת | ketoubot | naziréat
+נְזִיר עוֹלָם | ketoubot | nazir à vie
+נְזִיר שִׁמְשׁוֹן | ketoubot | nazir comme Samson
+תִּגְלַחַת | ketoubot | rasage (de la tête du nazir)
+הֲרֵינִי נָזִיר | ketoubot | me voici nazir
+סוֹטָה | ketoubot | femme soupçonnée d’adultère
+קִנּוּי | ketoubot | mise en garde (du mari)
+סְתִירָה | ketoubot | isolement (avec l’homme désigné)
+מֵי הַמָּרִים | ketoubot | les eaux amères
+מְגִלַּת סוֹטָה | ketoubot | le rouleau de la sota
+בְּמִדָּה שֶׁאָדָם מוֹדֵד בָּהּ מוֹדְדִין לוֹ | ketoubot | on mesure à l’homme selon sa propre mesure
+מְשׁוּחַ מִלְחָמָה | ketoubot | prêtre oint pour la guerre
+הַיָּרֵא וְרַךְ הַלֵּבָב | ketoubot | le peureux et le faible de cœur
+כְּתֻבַּת בְּנִין דִּכְרִין | ketoubot | la ketouba des fils
+תְּנַאי בֵּית דִּין | ketoubot | clause du tribunal
+פִּדְיוֹן שְׁבוּיָה | ketoubot | rachat de la captive
+אֵלּוּ מְלָאכוֹת שֶׁהָאִשָּׁה עוֹשָׂה לְבַעְלָהּ | ketoubot | voici les travaux que la femme fait pour son mari
+הַבַּטָּלָה מְבִיאָה לִידֵי זִמָּה | ketoubot | l’oisiveté mène à la débauche
+עִקַּר כְּתֻבָּה | ketoubot | le capital de la ketouba
+גּוֹבָה | ketoubot | elle perçoit (sa ketouba)
+יוֹצְאָה שֶׁלֹּא בִּכְתֻבָּה | ketoubot | elle part sans sa ketouba
+דָּת מֹשֶׁה וִיהוּדִית | ketoubot | la loi de Moïse et l’usage juif
+כּוֹפִין אוֹתוֹ לְהוֹצִיא | ketoubot | on le contraint à divorcer
+מוּמִין | ketoubot | défauts (physiques)
+מִקַּח טָעוּת | ketoubot | transaction faite par erreur
+מֻכַּת עֵץ | ketoubot | (jeune fille) blessée par un morceau de bois
+אֵין אָדָם טוֹרֵחַ בִּסְעוּדָה וּמַפְסִידָהּ | ketoubot | nul ne se donne la peine d’un festin pour le perdre
+בְּתוּלָה נִשֵּׂאת לַיּוֹם הָרְבִיעִי | ketoubot | une vierge se marie le quatrième jour
+כַּלָּה נָאָה וַחֲסוּדָה | ketoubot | mariée belle et gracieuse
+שׁוֹשְׁבִין | ketoubot | garçon d’honneur
+סִבְלוֹנוֹת | ketoubot | cadeaux du fiancé
+אַלְמְנוּת | ketoubot | veuvage
+הָאָב אֵינוֹ חַיָּב בִּמְזוֹנוֹת בִּתּוֹ | ketoubot | le père n’est pas obligé de nourrir sa fille
+הַמְבַזְבֵּז אַל יְבַזְבֵּז יוֹתֵר מֵחֹמֶשׁ | ketoubot | qui donne largement ne donnera pas plus du cinquième
+מֵינִיקָה | ketoubot | elle allaite
+צְרוֹרוֹת | kama | cailloux (projetés par l’animal)
+רְשׁוּת הַנִּזָּק | kama | le domaine de la victime
+מֵיטַב | kama | le meilleur (de ses biens)
+עִדִּית | kama | la meilleure terre
+בֵּינוֹנִית | kama | la terre moyenne
+זִבּוּרִית | kama | la plus mauvaise terre
+דִּינָא דְּגַרְמֵי | kama | la loi du dommage causé (de façon proche)
+פָּטוּר מִדִּינֵי אָדָם וְחַיָּב בְּדִינֵי שָׁמַיִם | kama | exempt devant les hommes, coupable devant le Ciel
+הַמַּבְעִיר | kama | celui qui allume (le feu)
+אִשּׁוֹ מִשּׁוּם חִצָּיו | kama | son feu est comme ses flèches
+הֶפְקֵר | kama | bien sans maître
+שִׁנּוּי מַעֲשֶׂה | kama | transformation (de l’objet volé)
+כְּשַׁעַת הַגְּזֵלָה | kama | (selon la valeur) au moment du vol
+הֲשָׁבַת גְּזֵלָה | kama | restitution du bien volé
+תַּקָּנַת הַשָּׁבִים | kama | disposition en faveur des repentis
+הַכֹּל לְפִי כְּבוֹדוֹ | kama | tout selon sa dignité
+סְטִירָה | kama | gifle
+אֵינוֹ נִמְחָל לוֹ עַד שֶׁיְּבַקֵּשׁ מִמֶּנּוּ | kama | il n’est pas pardonné tant qu’il n’a pas demandé pardon
+לֹא יְגַדֵּל אָדָם בְּהֵמָה דַּקָּה | kama | on n’élève pas de petit bétail (en Terre d’Israël)
+אֵין מְגַדְּלִין חֲזִירִין | kama | on n’élève pas de porcs
+מוֹדֶה בִּקְנָס פָּטוּר | kama | qui avoue (une faute punie d’)une amende en est exempt
+הַמּוֹסֵר | kama | le délateur
+דְּמֵי וְלָדוֹת | kama | le prix des enfants (de la femme blessée)
+הַמּוֹצִיא מֵחֲבֵרוֹ עָלָיו הָרְאָיָה | kama | qui réclame à un autre doit apporter la preuve
+זֶה נֶהֱנֶה וְזֶה לֹא חָסֵר | kama | l’un profite et l’autre ne perd rien
+שְׁמִירָה פְּחוּתָה | kama | garde minimale
+שׁוֹר שֶׁנָּגַח אֶת הַפָּרָה | kama | bœuf qui a encorné une vache
+הַחוֹפֵר בּוֹר | kama | celui qui creuse une fosse
+לְסַטִים | kama | brigands armés
+הַמַּנִּיחַ אֶת הַכַּד בִּרְשׁוּת הָרַבִּים | kama | celui qui pose une cruche dans le domaine public
+הַשּׁוֹפֵךְ מַיִם בִּרְשׁוּת הָרַבִּים | kama | celui qui verse de l’eau dans le domaine public
+קוֹץ וּזְכוּכִית | kama | épine et verre
+שׁוֹר הָאִצְטַדִּין | kama | bœuf de stade (dressé au combat)
+תַּרְנְגוֹלִים | kama | poules et coqs
+הַנִּכְנָס לַחֲצַר בַּעַל הַבַּיִת שֶׁלֹּא בִרְשׁוּת | kama | celui qui entre dans une cour sans permission
+הֵעִידוּ בוֹ שְׁלֹשָׁה יָמִים | kama | on a témoigné contre lui trois fois
+חָזַר לְתַמּוּתוֹ | kama | il redevient inoffensif
+אַבְנוֹ סַכִּינוֹ וּמַשָּׂאוֹ | kama | sa pierre, son couteau et son fardeau
+מָמוֹנוֹ | kama | son bien (dont il répond)
+אָדָם הַמַּזִּיק | kama | l’homme qui endommage
+כְּשֵׁן כְּרֶגֶל | kama | comme la dent, comme le pied
+הֶזֵּק שֶׁאֵינוֹ נִיכָּר | kama | dommage invisible
+הַמְטַמֵּא וְהַמְדַמֵּעַ וְהַמְנַסֵּךְ | kama | qui rend impur, qui mêle de la terouma, qui fait une libation
+הַשּׁוֹלֵחַ אֶת הַבְּעֵרָה בְּיַד חֵרֵשׁ שׁוֹטֶה וְקָטָן | kama | qui confie le feu à un sourd-muet, un fou ou un enfant
+כֶּלֶב שֶׁנָּטַל חֲרָרָה | kama | chien qui a pris une galette
+הַגּוֹזֵל וּמַאֲכִיל אֶת בָּנָיו | kama | qui vole et en nourrit ses enfants
+מוֹכְסִין | kama | percepteurs de péage
+אֵין לוֹקְחִין צֶמֶר וְחָלָב מִן הָרוֹעִים | kama | on n’achète pas de laine ni de lait aux bergers
+מְחִצָּה | batra | mur de séparation
+כֹּתֶל | batra | mur
+גְּוִיל | batra | pierres brutes
+כְּמִנְהַג הַמְּדִינָה | batra | selon l’usage du lieu
+הֶזֵּק שְׁכֵנִים | batra | dommage entre voisins
+הַרְחָקָה | batra | éloignement (distance à respecter)
+בַּר מִצְרָא | batra | le voisin (propriétaire mitoyen)
+שָׁלֹשׁ אֲרָצוֹת לַחֲזָקָה | batra | trois pays pour la possession
+טַעֲנָה | batra | prétention
+עַרְבוּת | batra | cautionnement
+קַבְּלָן | batra | garant direct
+קִיּוּם שְׁטָרוֹת | batra | authentification des actes
+שְׁטָר פָּשׁוּט | batra | acte simple
+גֵּט מְקֻשָּׁר | batra | acte plié (et noué)
+הַמּוֹכֵר אֶת הַבַּיִת | batra | celui qui vend la maison
+הַקּוֹנֶה שְׁלֹשָׁה אִילָנוֹת | batra | celui qui achète trois arbres
+הַבֵּן קוֹדֵם לַבַּת | batra | le fils passe avant la fille
+סֵדֶר נְחָלוֹת | batra | l’ordre des héritiers
+יֵשׁ נוֹחֲלִין וּמַנְחִילִין | batra | il en est qui héritent et transmettent
+רָאוּי | batra | (bien) à venir
+מֻחְזָק | batra | (bien) déjà possédé
+זָכִין לָאָדָם שֶׁלֹּא בְּפָנָיו | batra | on peut acquérir pour quelqu’un en son absence
+מַתְּנַת בָּרִיא | batra | don d’un homme bien portant
+אֻמְדְּנָא | batra | estimation (de l’intention)
+קִנְיַן אַגַּב | batra | acquisition « avec » (un terrain)
+נְכָסִים שֶׁיֵּשׁ לָהֶם אַחֲרָיוּת | batra | biens qui offrent une garantie (immeubles)
+לָקוֹחוֹת | batra | acheteurs (de biens hypothéqués)
+טוֹרֵף | batra | il saisit (des biens vendus)
+מְשֻׁעְבָּדִים | batra | biens grevés (vendus mais hypothéqués)
+בְּנֵי חוֹרִין | batra | biens libres
+מִלְוָה עַל פֶּה | batra | prêt verbal
+מִלְוָה בִּשְׁטָר | batra | prêt par acte
+שְׁטָר מֻקְדָּם | batra | acte antidaté
+גּוּד אוֹ אַגּוּד | batra | « achète ou je t’achète »
+כּוֹפִין עַל מִדַּת סְדוֹם | batra | on contraint contre l’attitude de Sodome
+שׁוּדָא דְּדַיָּנֵי | batra | appréciation des juges
+כָּל דְּאַלִּים גָּבַר | batra | le plus fort l’emporte
+אֵין חוֹלְקִין אֶת הֶחָצֵר | batra | on ne partage pas la cour
+הַמְחַלֵּק נְכָסָיו עַל פִּיו | batra | celui qui partage ses biens oralement
+אֵין אָדָם מַקְנֶה דָּבָר שֶׁלֹּא בָּא לָעוֹלָם | batra | on ne transfère pas ce qui n’existe pas encore
+חַלּוֹן | batra | fenêtre
+הָאַחִין שֶׁחָלְקוּ | batra | les frères qui ont partagé
+בֵּית כּוֹר | batra | surface ensemencée par un kor
+אֲרִיס | batra | métayer
+אֻמָּנִין | batra | artisans
+אַפּוֹטְרוֹפּוֹס | batra | tuteur
+מֵצַר | batra | limite (d’un champ)
+תָּלוּשׁ | guittin | détaché (du sol)
+דְּיוֹ | guittin | encre
+הַכֹּל כְּשֵׁרִין לִכְתֹּב אֶת הַגֵּט | guittin | tous peuvent écrire l’acte
+הָאִשָּׁה כּוֹתֶבֶת אֶת גִּטָּהּ | guittin | la femme écrit elle-même son acte
+טֹפֶס | guittin | le formulaire (partie commune de l’acte)
+תֹּרֶף | guittin | la partie essentielle (noms et date)
+עֵדֵי מְסִירָה כָּרְתֵי | guittin | les témoins de la remise font le divorce
+קָרוֹב לָהּ | guittin | plus près d’elle
+גֵּט יָשָׁן | guittin | acte « vieilli »
+גֵּט קֵרֵחַ | guittin | acte « chauve »
+בִּטּוּל גֵּט | guittin | annulation de l’acte (par le mari)
+וְכָל שֵׁם שֶׁיֵּשׁ לוֹ | guittin | et tout autre nom qu’il porte
+הָאוֹמֵר כִּתְבוּ גֵּט לְאִשְׁתִּי | guittin | celui qui dit : « écrivez un acte pour ma femme »
+סִיקָרִיקוֹן | guittin | (loi du) sicaire
+קַמְצָא וּבַר קַמְצָא | guittin | Qamtsa et Bar Qamtsa
+עַנְוְתָנוּתוֹ שֶׁל רַבִּי זְכַרְיָה | guittin | l’humilité de Rabbi Zekharia
+תֵּן לִי יַבְנֶה וַחֲכָמֶיהָ | guittin | donne-moi Yavné et ses sages
+טִיטוּס | guittin | Titus
+כָּל הַמְגָרֵשׁ אִשְׁתּוֹ רִאשׁוֹנָה | guittin | quiconque répudie sa première femme
+אֲפִלּוּ הִקְדִּיחָה תַּבְשִׁילוֹ | guittin | même si elle a brûlé son plat
+מִלֵּי לָא מִימְסְרָן לִשְׁלִיחַ | guittin | des paroles ne se transmettent pas à un messager
+שְׁלוּחוֹ שֶׁל אָדָם כְּמוֹתוֹ | guittin | le messager d’un homme est comme lui-même
+אֵין שָׁלִיחַ לִדְבַר עֲבֵרָה | guittin | pas de messager pour une faute
+גֵּט שִׁחְרוּר | guittin | acte d’affranchissement
+חֶצְיוֹ עֶבֶד וְחֶצְיוֹ בֶּן חוֹרִין | guittin | à moitié esclave, à moitié libre
+הַמּוֹכֵר עַבְדּוֹ לְגוֹי | guittin | celui qui vend son esclave à un non-juif
+אֵין פּוֹדִין אֶת הַשְּׁבוּיִים יוֹתֵר עַל כְּדֵי דְמֵיהֶן | guittin | on ne rachète pas les captifs au-dessus de leur prix
+עַרְכָּאוֹת שֶׁל גּוֹיִם | guittin | tribunaux des non-juifs
+כּוֹפִין אוֹתוֹ עַד שֶׁיֹּאמַר רוֹצֶה אֲנִי | guittin | on le contraint jusqu’à ce qu’il dise : « je veux »
+תְּנַאי כָּפוּל | guittin | condition double
+מֵעַכְשָׁיו | guittin | dès maintenant
+מֵהַיּוֹם וּלְאַחַר מִיתָה | guittin | aujourd’hui et après la mort
+גֵּט עַל תְּנַאי | guittin | acte conditionnel
+מְגֹרֶשֶׁת | guittin | divorcée (dont le divorce est effectif)
+סְפֵק מְגֹרֶשֶׁת | guittin | divorce douteux
+חֲצֵרָהּ | guittin | sa cour (le domaine de la femme)
+שָׁלִיחַ עוֹשֶׂה שָׁלִיחַ | guittin | le messager peut nommer un messager
+שֵׁם עִירוֹ וְשֵׁם עִירָהּ | guittin | le nom de sa ville et le nom de la sienne
+תֵּצֵא מִזֶּה וּמִזֶּה | guittin | elle doit quitter l’un et l’autre
+הַמּוֹכֵר עַבְדּוֹ לְחוּצָה לָאָרֶץ | guittin | celui qui vend son esclave hors de la Terre d’Israël
+הִתְקִין רַבָּן גַּמְלִיאֵל הַזָּקֵן | guittin | Rabban Gamliel l’Ancien institua
+כָּל שֶׁאֵינָהּ יְכוֹלָה לִשְׁמֹר אֶת גִּטָּהּ | guittin | celle qui ne sait pas garder son acte
