@@ -18730,7 +18730,7 @@ body:has(#screen-recit:not(.hidden))::after {
 .talmud-lookup .tool-small { margin: 2px 0; font-size: 12px; }
 .talmud-lookup .tool-history-chip { margin-top: 4px; }
 #screen-tool-talmud.talmud-lookup-open #tool-talmud-source, #screen-tool-tanakh.talmud-lookup-open #tool-tanakh-source, #screen-tool-michna.talmud-lookup-open #tool-michna-source { margin-bottom: 48vh; }   /* de la place pour faire défiler le texte au-dessus de la fiche */
-::highlight(talmud-word) { background-color: rgba(212, 160, 23, 0.35); color: inherit; }
+mark.lookup-word { background-color: rgba(212, 160, 23, 0.35); color: inherit; border-radius: 4px; box-shadow: 0 2px 0 var(--accent, #d4a017); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 /* Écran du Talmud, réglages resserrés : le traité en un menu, le daf et le chapitre sur une même ligne, les options repliées, le résumé replié. */
 .talmud-nav { flex-wrap: nowrap; gap: 6px; margin: 6px 0; }

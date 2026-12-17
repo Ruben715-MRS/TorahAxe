@@ -46,15 +46,8 @@ function readerLookupWordAt(id, x, y) {
     return { word: hit.word, range };
 }
 
-// Le mot touché reste surligné tant que la fiche est ouverte (là où le navigateur sait surligner une plage sans toucher au texte).
-function readerLookupHighlight(range) {
-    try {
-        if (window.CSS && CSS.highlights && typeof Highlight !== 'undefined') {
-            if (range) CSS.highlights.set('talmud-word', new Highlight(range));
-            else CSS.highlights.delete('talmud-word');
-        }
-    } catch (e) {}
-}
+// Le mot touché reste marqué tant que la fiche est ouverte (lookupMarkWord, js/app/talmud.js).
+function readerLookupHighlight(range) { lookupMarkWord(range); }
 
 function readerLookupNode(tag, className, text) {
     const el = document.createElement(tag);
@@ -141,6 +134,7 @@ function readerLookupClick(id, ev) {
     if (ev.target.closest && ev.target.closest('button, a, summary')) return;
     const selection = window.getSelection && window.getSelection();
     if (selection && String(selection).length) return;   // une sélection de texte en cours : on ne l'interrompt pas
+    lookupUnmarkWord();   // d'abord retirer la marque du mot précédent (js/app/talmud.js)
     const hit = readerLookupWordAt(id, ev.clientX, ev.clientY);
     if (hit) readerLookupOpen(id, hit.word, hit.range);
 }

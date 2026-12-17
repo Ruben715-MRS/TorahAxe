@@ -695,21 +695,37 @@ function talmudWordAtPoint(x, y) {
     return { word: hit.word, range };
 }
 
-// Le mot touché reste surligné tant que la fiche est ouverte (là où le navigateur sait surligner une plage sans toucher au texte).
-function talmudLookupHighlight(range) {
+// Le mot touché reste marqué tant que la fiche est ouverte : il est entouré d'un <mark class="lookup-word"> (fond doré et trait dessous, css/style.css),
+// retiré à la fermeture ; le texte lui-même n'est pas changé (textContent identique). On n'utilise plus l'API CSS.highlights : absente avant iOS 17.2,
+// elle ne s'affichait pas dans l'application. Partagé avec le Tanakh et la Michna (js/app/reader-lookup.js). Un seul mot marqué à la fois dans toute l'application.
+let lookupWordMark = null;
+function lookupUnmarkWord() {
+    const mark = lookupWordMark;
+    lookupWordMark = null;
+    if (!mark || !mark.parentNode) return;
+    const parent = mark.parentNode;
+    while (mark.firstChild) parent.insertBefore(mark.firstChild, mark);
+    parent.removeChild(mark);
+    try { parent.normalize(); } catch (e) {}
+}
+function lookupMarkWord(range) {
+    lookupUnmarkWord();
+    if (!range) return;
     try {
-        if (window.CSS && CSS.highlights && typeof Highlight !== 'undefined') {
-            if (range) CSS.highlights.set('talmud-word', new Highlight(range));
-            else CSS.highlights.delete('talmud-word');
-        }
+        const mark = document.createElement('mark');
+        mark.className = 'lookup-word';
+        range.surroundContents(mark);
+        lookupWordMark = mark;
     } catch (e) {}
 }
+function talmudLookupHighlight(range) { lookupMarkWord(range); }
 
 function talmudTextClick(ev) {
     if (!talmudState.lookup) return;
     if (ev.target.closest && ev.target.closest('button, a, summary')) return;
     const selection = window.getSelection && window.getSelection();
     if (selection && String(selection).length) return;   // une sélection de texte en cours : on ne l'interrompt pas
+    lookupUnmarkWord();   // d'abord retirer la marque du mot précédent : le texte retrouve ses nœuds d'origine avant qu'on cherche le mot touché
     const hit = talmudWordAtPoint(ev.clientX, ev.clientY);
     if (hit) talmudLookupOpen(hit.word, hit.range);
 }
