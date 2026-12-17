@@ -696,8 +696,8 @@ function talmudWordAtPoint(x, y) {
 }
 
 // Le mot touché reste marqué tant que la fiche est ouverte : il est entouré d'un <mark class="lookup-word"> (fond doré et trait dessous, css/style.css),
-// retiré à la fermeture ; le texte lui-même n'est pas changé (textContent identique). On n'utilise plus l'API CSS.highlights : absente avant iOS 17.2,
-// elle ne s'affichait pas dans l'application. Partagé avec le Tanakh et la Michna (js/app/reader-lookup.js). Un seul mot marqué à la fois dans toute l'application.
+// retiré à la fermeture ; le texte lui-même n'est pas changé (textContent identique). On n'utilise plus l'API CSS.highlights : absente des Safari anciens (version web),
+// elle ne s'affichait pas non plus dans l'application. Partagé avec le Tanakh et la Michna (js/app/reader-lookup.js). Un seul mot marqué à la fois dans toute l'application.
 let lookupWordMark = null;
 function lookupUnmarkWord() {
     const mark = lookupWordMark;

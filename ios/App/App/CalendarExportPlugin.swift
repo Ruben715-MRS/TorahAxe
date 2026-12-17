@@ -59,18 +59,13 @@ public class CalendarExportPlugin: CAPPlugin, CAPBridgedPlugin {
         let status = EKEventStore.authorizationStatus(for: .event)
         if hasFullAccess(status) { done(true); return }
         if status == .denied || status == .restricted { done(false); return }
-        if #available(iOS 17.0, *) {
-            // .writeOnly : l'utilisateur a déjà répondu ; iOS ne reposera pas la question.
-            if status == .writeOnly { done(false); return }
-            store.requestFullAccessToEvents { granted, _ in DispatchQueue.main.async { done(granted) } }
-        } else {
-            store.requestAccess(to: .event) { granted, _ in DispatchQueue.main.async { done(granted) } }
-        }
+        // .writeOnly : l'utilisateur a déjà répondu ; iOS ne reposera pas la question.
+        if status == .writeOnly { done(false); return }
+        store.requestFullAccessToEvents { granted, _ in DispatchQueue.main.async { done(granted) } }
     }
 
     private func hasFullAccess(_ status: EKAuthorizationStatus) -> Bool {
-        if #available(iOS 17.0, *) { return status == .fullAccess }
-        return status == .authorized
+        return status == .fullAccess
     }
 
     // --- Lecture de la demande -----------------------------------------------------------------------------------------------------------------
