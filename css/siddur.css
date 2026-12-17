@@ -222,7 +222,7 @@
 .sd-rub.is-on { color: var(--text-dark); }
 .sd-rub.is-off { opacity: 0.6; }
 /* Dans le texte : une consigne en petit passe en police d'interface ; un texte de prière en petit garde presque sa taille et sa couleur. */
-.sd-seg .sd-small-rub.sd-rub-line { display: block; text-align: left; direction: ltr; margin-bottom: 4px; }
+.sd-seg .sd-small-rub.sd-rub-line { display: block; text-align: left; text-align-last: left; direction: ltr; margin-bottom: 4px; }
 .sd-seg .sd-small-rub { font-family: var(--font-main); font-size: 0.56em; color: var(--muted-text); }
 .sd-seg .sd-small-text { font-size: 0.9em; color: var(--text-dark); line-height: inherit; }
 .sd-seg .sd-small-text .sd-small-text { font-size: 1em; }
@@ -266,7 +266,7 @@
 :root[data-theme="dark"] .sd-bk { color: #dcaa4c; }
 .sd-bk-he { font-family: var(--sd-font, 'HX Frank', serif); font-size: 16px; font-weight: 500; letter-spacing: 0; text-transform: none; }
 /* La traduction de la conclusion, comme dans le Maguen Avot : entre crochets, en italique, sous la bénédiction. */
-.sd-hat { margin: -2px 0 4px; font-family: var(--font-main); font-size: 12.5px; font-style: italic; color: var(--muted-text); text-align: left; }
+.sd-hat { margin: -2px 0 4px; font-family: var(--font-main); font-size: 12.5px; font-style: italic; color: var(--muted-text); text-align: left; text-align-last: left; }
 /* Le signe d'inclinaison. */
 .sd-bow { display: inline-block; width: 0.6em; height: 0.6em; margin-inline-end: 0.1em; vertical-align: 0.55em; color: var(--home-gold, #96621a); }
 :root[data-theme="dark"] .sd-bow { color: #dcaa4c; }
@@ -521,7 +521,7 @@
 .sd-nv-clear { align-self: center; border: 0; background: transparent; color: var(--muted-text); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; padding: 10px; }
 
 /* Phonétique française sous le texte hébreu (réglage « Phonétique française ») */
-.sd-ph { margin: -2px 0 10px; padding: 0 10px; font-size: 0.82em; line-height: 1.5; font-style: italic; color: var(--text-secondary, inherit); direction: ltr; text-align: start; }
+.sd-ph { margin: -2px 0 10px; padding: 0 10px; font-size: 0.82em; line-height: 1.5; font-style: italic; color: var(--text-secondary, inherit); direction: ltr; text-align: start; text-align-last: start; }
 .sd-fold > .sd-ph, .sd-guest-text > .sd-ph { margin: 0 12px 10px; }
 
 /* Je prie seul : consignes ajoutées (téamim, El Mélekh néeman) et lecture de la Torah sautée. */
@@ -546,7 +546,7 @@
 .sd-opt-role .sd-seg-btns button[aria-pressed="true"] { background: var(--selected-tint); border-color: var(--primary-blue); }
 
 /* La consigne « les mots en araméen se disent à voix basse » : sa propre ligne (sinon elle se coupe en fin de ligne dans le texte hébreu). */
-.sd-aram-note { display: block; text-align: left; margin: 6px 0; }
+.sd-aram-note { display: block; text-align: left; text-align-last: left; margin: 6px 0; }
 
 /* Le Chéma Israël : le verset en grand et en gras, chaque mot sur sa traduction (taille intermédiaire entre le texte et le titre de la Amida). */
 .sd-jx-big { flex-wrap: nowrap; justify-content: space-between; gap: 4px; padding: 12px 0 10px; font-size: min(calc(var(--sd-size) * 1.45), 5.9vw); }   /* le verset tient sur une seule ligne */
