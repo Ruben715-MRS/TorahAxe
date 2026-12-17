@@ -26,6 +26,23 @@ test('chaque récit cite au moins une frise de TorahAxe', () => {
     ids.forEach(id => assert.ok(C.friseLinks(recit(id), themes).themes.length >= 1, id));
 });
 
-test('le quiz de fin : assez d\'événements dans les frises pour Bar Kokhba, 1948 et 1492', () => {
-    ['bar-kokhba', 'israel-1948', 'espagne-1492'].forEach(id => assert.ok(C.friseLinks(recit(id), themes).events.length >= 3, id));
+test('le quiz de fin : assez d\'événements dans les frises pour chaque récit', () => {
+    ['bar-kokhba', 'israel-1948', 'espagne-1492', 'affaire-dreyfus'].forEach(id => assert.ok(C.friseLinks(recit(id), themes).events.length >= 3, id));
+});
+
+// La fiche d'un événement propose « Lire le récit » d'après index.json (RecitsCore.forEvent) : la liste doit y être celle du fichier du récit.
+test('index.json : chaque récit y porte la même liste d\'événements que son fichier', () => {
+    const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/recits/index.json'), 'utf8'));
+    index.recits.forEach(r => assert.deepStrictEqual(r.evenements, recit(r.id).evenements, r.id));
+});
+
+test('forEvent : les récits qui racontent un événement, du plus ancien au plus récent', () => {
+    const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/recits/index.json'), 'utf8')).recits;
+    assert.deepStrictEqual(C.forEvent(index, ['hjc_60']).map(r => r.id), ['affaire-dreyfus', 'israel-1948']);
+    assert.deepStrictEqual(C.forEvent(index, ['inconnu']), []);
+    assert.deepStrictEqual(C.forEvent(index, []), []);
+});
+
+test('les fiches des frises : chaque événement a sa description', () => {
+    themes.forEach(th => th.events.forEach(e => assert.ok(typeof e.description === 'string' && e.description.length > 40, th.id + '/' + e.id)));
 });

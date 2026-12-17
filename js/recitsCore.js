@@ -241,8 +241,18 @@
         return { themes: list, events: events, event: function (id) { return byEvent[id] || null; } };
     }
 
+    // Les récits du catalogue qui racontent l'un de ces événements (`evenements` de chaque entrée d'index.json), du plus ancien au plus récent.
+    // Repris d'HistoriAxe : la fiche d'un événement propose « Lire le récit ».
+    function forEvent(catalog, eventIds) {
+        var ids = [].concat(eventIds || []).filter(Boolean);
+        if (!Array.isArray(catalog) || !ids.length) return [];
+        return byChronology(catalog.filter(function (r) {
+            return Array.isArray(r.evenements) && ids.some(function (id) { return r.evenements.indexOf(id) !== -1; });
+        }));
+    }
+
     return {
-        WORDS_PER_MINUTE: WORDS_PER_MINUTE, NIVEAUX: NIVEAUX, friseLinks: friseLinks,
+        WORDS_PER_MINUTE: WORDS_PER_MINUTE, NIVEAUX: NIVEAUX, friseLinks: friseLinks, forEvent: forEvent,
         parseInline: parseInline, plainText: plainText, countWords: countWords,
         wordCount: wordCount, chapterWords: chapterWords, chapterPxEstimate: chapterPxEstimate, readingMinutes: readingMinutes, readingRange: readingRange,
         links: links, validate: validate, progress: progress, featured: featured, byNewest: byNewest, byChronology: byChronology

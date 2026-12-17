@@ -460,7 +460,9 @@ function recitOpenLink(kind, id, opener) {
             const evt = found && found.event(id);
             if (!evt) { showToast(t('recits.unavailable')); return; }
             recitFicheOpener = opener || null;
-            openEventFiche(evt);
+            // Sa frise, pour « Jouer sur… » (comme la fiche ouverte depuis un récit dans HistoriAxe).
+            const theme = (FRISE_THEMES || []).find(th => (th.events || []).indexOf(evt) !== -1) || null;
+            openEventFiche(evt, theme ? { theme } : null);
         });
     }
 }

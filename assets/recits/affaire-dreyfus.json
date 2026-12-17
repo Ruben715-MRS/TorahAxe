@@ -11,6 +11,8 @@
     "thm_medias"
   ],
   "evenements": [
+    "hjc_54",
+    "hjc_55",
     "pan_fr_zola",
     "amfr102",
     "pan_fr_dreyfus",
@@ -73,7 +75,7 @@
         },
         {
           "type": "p",
-          "texte": "Les Juifs de France sont pourtant peu nombreux : environ 70 000 en métropole, sur près de quarante millions d’habitants. La France a été le premier pays d’Europe à leur accorder l’égalité des droits, en 1791. Beaucoup sont profondément attachés à la République qui les a émancipés, et à l’armée. Plusieurs centaines d’officiers sont juifs. Beaucoup viennent d’Alsace, la région qui comptait le plus de Juifs en France, et qui vient d’être perdue."
+          "texte": "Les Juifs de France sont pourtant peu nombreux : environ 70 000 en métropole, sur près de quarante millions d’habitants. La France a été le premier pays d’Europe à leur accorder [[l’égalité des droits, en 1791|evt:hjc_54]]. Beaucoup sont profondément attachés à la République qui les a émancipés, et à l’armée. Plusieurs centaines d’officiers sont juifs. Beaucoup viennent d’Alsace, la région qui comptait le plus de Juifs en France, et qui vient d’être perdue."
         },
         {
           "type": "h",
