@@ -16942,7 +16942,10 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 .kor-details[open] > summary::after { transform: rotate(225deg) translate(-2px, -2px); }
 .kor-details > summary:focus-visible { outline: 2px solid var(--home-gold, #96621a); outline-offset: 2px; border-radius: 10px; }
 @media (prefers-reduced-motion: reduce) { .kor-details > summary::after { transition: none; } }
-.kor-details[open] { display: flex; flex-direction: column; gap: 10px; }
+/* 10 px entre les éléments d'un panneau ouvert. Par des marges et non par `gap` : les navigateurs récents (Chrome 131+, Safari 18.4+) placent le contenu
+   d'un <details> dans un bloc à part (::details-content), où le `gap` du <details> ne s'applique plus ; les cartes se touchaient. */
+.kor-details[open] { display: flex; flex-direction: column; }
+.kor-details[open] > * + * { margin-top: 10px; }
 .kor-type, .kor-animal, .kor-gift, .kor-step, .kor-species-card, .kor-offering { gap: 6px; }
 .kor-type-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
 .kor-he { font-size: 24px; line-height: 1.3; color: var(--text-dark); }
@@ -17976,18 +17979,60 @@ body > .list-screen.reader-screen { padding-top: 0; }
 .tanakh-cycle-title { display: block; margin-bottom: 2px; }
 .tanakh-cycle-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
 .tanakh-haftara-chips { margin: 4px 0; }
-/* Panneau « Choisir le passage », mode « Par paracha » (js/app/tanakh.js, tanakhRenderParashaCycle) : le rouleau et les haftarot en listes groupées,
-   une ligne par lecture, le libellé (rite ou occasion) à gauche, la référence à droite, un chevron ; pas de deux-points qui passent à la ligne. */
-.tanakh-link-head { margin: 14px 4px 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-text); }
-.tanakh-link-list { margin: 8px 0; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); overflow: hidden; }
-.tanakh-link-head + .tanakh-link-list { margin-top: 0; }
-.tanakh-link-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 10px 12px 10px 14px; border: 0; background: none; color: var(--text-dark); font: inherit; font-size: 14px; text-align: start; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.tanakh-link-row + .tanakh-link-row { border-top: 1px solid var(--border-soft); }
-.tanakh-link-row:active { background: var(--surface-2); }
-.tanakh-link-label { flex: 1 1 auto; min-width: 0; color: var(--muted-text); line-height: 1.3; }
-.tanakh-link-value { flex: 0 0 auto; font-weight: 600; white-space: nowrap; }
-.tanakh-link-row::after { content: '›'; flex: 0 0 auto; margin-inline-start: 2px; color: var(--muted-text); font-size: 18px; line-height: 1; }
-.tanakh-link-empty { margin: 0; padding: 12px 14px; }
+/* Listes de lignes (js/app/ui-rows.js) : une carte arrondie, une ligne par élément, un trait fin entre les lignes ; titre discret au-dessus, note grise dessous.
+   Libellé ou titre à gauche, valeur, interrupteur, liste déroulante ou chevron à droite ; pas de deux-points qui passent seuls à la ligne.
+   Tanakh (Choisir le passage), Réglages (accueil, cartes d'étude), Zmanim (rappels), Kabbale (par où commencer). */
+.ui-list-head { margin: 16px 4px 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-text); }
+.ui-list { margin: 8px 0; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.ui-list-head + .ui-list { margin-top: 0; }
+.ui-list-foot { margin: 6px 4px 0; font-size: 12.5px; line-height: 1.45; color: var(--muted-text); }
+.ui-list-empty { margin: 0; padding: 12px 14px; }
+.ui-row { display: flex; align-items: center; gap: 12px; box-sizing: border-box; width: 100%; min-height: 48px; margin: 0; padding: 9px 14px; border: 0; background: none; color: var(--text-dark); font: inherit; font-size: 15px; text-align: start; -webkit-tap-highlight-color: transparent; }
+.ui-row + .ui-row { border-top: 1px solid var(--border-soft); }
+button.ui-row, label.ui-row { cursor: pointer; }
+button.ui-row:active { background: var(--surface-2); }
+.ui-row-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; line-height: 1.3; cursor: inherit; }
+.ui-row-title { font-weight: 600; }
+.ui-row.has-select .ui-row-title { font-weight: 500; }
+.ui-row-sub { font-size: 12.5px; font-weight: 400; color: var(--muted-text); }
+.ui-row-label { flex: 1 1 auto; min-width: 0; line-height: 1.3; color: var(--muted-text); }
+.ui-row-value { flex: 0 0 auto; font-weight: 600; white-space: nowrap; }
+.ui-row.is-value { font-size: 14px; }
+.ui-row.is-link::after { content: '›'; flex: 0 0 auto; margin-inline-start: 2px; color: var(--muted-text); font-size: 20px; line-height: 1; }
+/* L'interrupteur : même dessin que celui des panneaux de lecture (.reader-switch), bleu marine quand il est ouvert (bleu clair en mode sombre). */
+.ui-switch { appearance: none; -webkit-appearance: none; flex: 0 0 auto; position: relative; box-sizing: border-box; width: 46px; height: 28px; margin: 0; padding: 0; border: 0; border-radius: 14px; background: color-mix(in srgb, var(--text-dark) 25%, var(--surface)); cursor: pointer; transition: background 0.15s; }
+.ui-switch::after { content: ""; position: absolute; top: 50%; left: 3px; transform: translateY(-50%); width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); transition: left 0.15s; }
+.ui-switch:checked { background: var(--primary-blue); }
+:root[data-theme="dark"] .ui-switch:checked { background: #7fa6c9; }
+.ui-switch:checked::after { left: 21px; }
+.ui-switch:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 2px; }
+/* La liste déroulante d'une ligne : seule la valeur se voit, en bleu, suivie d'un petit chevron. */
+.ui-row.has-select > .ui-row-text { flex: 1 1 40%; }
+.ui-row-select { flex: 0 0 auto; min-width: 0; max-width: 60%; margin: 0; padding: 4px 0; border: 0; background: transparent none; -webkit-appearance: none; appearance: none; box-shadow: none; color: var(--primary-blue); font: inherit; font-size: 15px; font-weight: 600; text-align: right; text-align-last: right; text-overflow: ellipsis; cursor: pointer; }
+:root[data-theme="dark"] .ui-row-select { color: #9cc0e0; }
+.ui-row-select:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 2px; border-radius: 6px; }
+.ui-row-chev { flex: 0 0 auto; margin-inline-start: -6px; color: var(--muted-text); font-size: 13px; }
+/* Une liste à fleur de sa carte (bandeau d'une haftara, carte d'une bénédiction finale) : ni cadre ni fond, un trait fin au-dessus de chaque ligne. */
+.ui-list.is-flush { margin: 8px -10px -8px; border: 0; border-radius: 0; background: none; }
+.ui-list.is-flush > .ui-row { border-top: 1px solid var(--border-soft); padding-left: 10px; padding-right: 10px; }
+.tool-result > .ui-list.is-flush { margin: 2px -14px -12px; border-radius: 0 0 14px 14px; overflow: hidden; }
+.tool-result > .ui-list.is-flush > .ui-row { padding-left: 14px; padding-right: 14px; font-size: 14px; }
+.tool-result > .ui-list.is-flush .ui-row-title { font-weight: 500; }
+/* Ligne à liste déroulante « empilée » (valeurs longues : opinions des Zmanim) : le libellé, puis la valeur entière en bleu dessous ; la liste, invisible, couvre la ligne. */
+.ui-row.has-select.is-stacked { position: relative; }
+.ui-row.has-select.is-stacked > .ui-row-text { flex: 1 1 auto; }
+.ui-row-current { margin-top: 2px; color: var(--primary-blue); font-size: 14px; font-weight: 600; line-height: 1.35; }
+:root[data-theme="dark"] .ui-row-current { color: #9cc0e0; }
+.ui-row.has-select.is-stacked > .ui-row-select { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; opacity: 0; }
+.ui-row.has-select.is-stacked:has(.ui-row-select:focus-visible) { outline: 2px solid var(--primary-blue); outline-offset: -2px; }
+/* Une heure dans une ligne (Réglages, rappel de citation) : l'heure en bleu à droite, « Retirer » discret à côté ; « Ajouter une heure » en bleu. */
+.ui-row-time { flex: 0 0 auto; margin: 0; padding: 4px 0; border: 0; background: transparent; box-shadow: none; color: var(--primary-blue); font: inherit; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+:root[data-theme="dark"] .ui-row-time, :root[data-theme="dark"] .ui-row.is-action { color: #9cc0e0; }
+.ui-row-remove { flex: 0 0 auto; margin: 0; padding: 6px 4px; border: 0; background: none; color: var(--muted-text); font: inherit; font-size: 13px; cursor: pointer; }
+.ui-row.is-action { color: var(--primary-blue); font-weight: 600; }
+/* Les sept jours de la semaine sur une seule ligne, à parts égales. */
+.ui-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 8px 0; }
+.ui-days .tool-history-chip { min-width: 0; min-height: 40px; padding: 0; font-size: 13px; }
 .tanakh-week-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
 .tanakh-week-actions .tool-history-chip { width: 100%; }
 .tanakh-week-haftara-row { margin-top: 4px; }
@@ -18331,8 +18376,6 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
 .recit-zoom-img { display: block; width: max(100%, min(1400px, 200vw)); max-width: none; }
 .recit-fiche.is-zoom .recit-fiche-close { position: sticky; float: right; top: 8px; margin: 8px 8px -44px 0; z-index: 2; background: var(--recit-paper); }
 .zm-options .tool-field { margin-top: 8px; }
-.zm-rem-master { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; color: var(--text-dark); cursor: pointer; }
-.zm-rem-master input { width: 22px; height: 22px; }
 .zm-rem-days { margin-top: 4px; }
 
 /* Le 'hamets, la veille de Pessah (écran Zmanim) */

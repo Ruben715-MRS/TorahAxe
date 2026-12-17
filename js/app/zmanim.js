@@ -1940,23 +1940,23 @@ function zmNotifCard(body) {
     body.appendChild(card);
 }
 
+// Un rappel réglé par une liste déroulante : une ligne (js/app/ui-rows.js), ajoutée à la liste de lignes en cours au bas de `parent`
+// (créée au besoin) ; la précision entre parenthèses du libellé passe en sous-titre.
+function zmRemList(parent) {
+    const last = parent.lastElementChild;
+    if (last && last.dataset.zmRemRows) return last;
+    const list = uiList();
+    list.dataset.zmRemRows = '1';
+    parent.appendChild(list);
+    return list;
+}
+
 function zmRemSelect(parent, id, labelText, options, current, onChange) {
-    const wrap = zmEl('div', 'tool-field');
-    const label = zmEl('label', '', labelText);
-    const select = zmEl('select', 'tool-input');
-    select.id = id;
-    label.htmlFor = id;
-    options.forEach(([value, text]) => {
-        const o = document.createElement('option');
-        o.value = String(value);
-        o.textContent = text;
-        select.appendChild(o);
-    });
-    select.value = String(current);
-    select.onchange = () => { onChange(select.value); zmRemSave(); zmRemRerender(); };
-    wrap.appendChild(label);
-    wrap.appendChild(select);
-    parent.appendChild(wrap);
+    const label = uiSplitParen(labelText);
+    zmRemList(parent).appendChild(uiSelectRow({
+        id: id, title: label.title, sub: label.sub, options: options, value: current,
+        onChange: v => { onChange(v); zmRemSave(); zmRemRerender(); }
+    }));
 }
 
 function zmReminders(body) {
@@ -1968,35 +1968,33 @@ function zmReminders(body) {
     const native = typeof TorahAxeNotifications !== 'undefined' && TorahAxeNotifications.isSupported && TorahAxeNotifications.isSupported();
     details.appendChild(zmEl('p', 'tool-small', t(native ? 'tools.zm_rem_note' : 'tools.zm_rem_note_web')));
 
-    const master = zmEl('label', 'zm-rem-master');
-    const box = document.createElement('input');
-    box.type = 'checkbox';
-    box.id = 'zm-r-on';
-    box.checked = zmRem.on;
-    box.onchange = () => {
-        if (box.checked && native) {
-            TorahAxeNotifications.enableZmanim().then(ok => {
-                zmRem.on = ok;
-                if (!ok) showToast(t('tools.zm_rem_denied'));
-                zmRemSave();
-                zmRemRerender();
-            });
-            return;
+    // L'interrupteur général, et dans l'app iPhone le rappel d'essai, dans une même liste.
+    const top = uiList();
+    top.appendChild(uiSwitchRow({
+        id: 'zm-r-on', title: t('tools.zm_rem_master'), checked: zmRem.on,
+        onChange: on => {
+            if (on && native) {
+                TorahAxeNotifications.enableZmanim().then(ok => {
+                    zmRem.on = ok;
+                    if (!ok) showToast(t('tools.zm_rem_denied'));
+                    zmRemSave();
+                    zmRemRerender();
+                });
+                return;
+            }
+            zmRem.on = on;
+            zmRemSave();
+            zmRemRerender();
         }
-        zmRem.on = box.checked;
-        zmRemSave();
-        zmRemRerender();
-    };
-    master.appendChild(box);
-    master.appendChild(document.createTextNode(' ' + t('tools.zm_rem_master')));
-    details.appendChild(master);
+    }));
     if (native) {
-        const test = zmEl('button', 'tool-history-chip', t('tools.zm_rem_test'));
-        test.type = 'button';
-        test.id = 'zm-r-test';
-        test.onclick = () => TorahAxeNotifications.sendTest(5).then(ok => showToast(t(ok ? 'tools.zm_rem_test_sent' : 'tools.zm_rem_denied')));
-        details.appendChild(test);
+        const test = uiSplitParen(t('tools.zm_rem_test'));
+        top.appendChild(uiLinkRow({
+            id: 'zm-r-test', title: test.title, sub: test.sub,
+            onClick: () => TorahAxeNotifications.sendTest(5).then(ok => showToast(t(ok ? 'tools.zm_rem_test_sent' : 'tools.zm_rem_denied')))
+        }));
     }
+    details.appendChild(top);
 
     // Bougies
     zmRemSelect(details, 'zm-r-candles', t('tools.zm_rem_candles'),
@@ -2020,36 +2018,25 @@ function zmReminders(body) {
             [['count', t('tools.zm_rem_omer_text_count')], ['simple', t('tools.zm_rem_omer_text_simple')]],
             zmRem.omer.text, v => { zmRem.omer.text = v; });
     }
-    // Roch 'Hodesh
-    // Plusieurs moments à la fois (boutons à bascule, comme les jours) ; « Non » vide la sélection
-    const rcField = zmEl('div', 'tool-field');
-    rcField.appendChild(zmEl('label', '', t('tools.zm_rem_rc')));
-    const rcChips = zmEl('div', 'tool-history-chips zm-rem-rc');
-    rcChips.setAttribute('role', 'group');
-    rcChips.setAttribute('aria-label', t('tools.zm_rem_rc'));
+    // Roch 'Hodesh : plusieurs moments à la fois, un interrupteur par moment ; tous éteints = pas d'alerte.
+    details.appendChild(uiListHead(t('tools.zm_rem_rc')));
+    const rcList = uiList();
+    rcList.setAttribute('role', 'group');
+    rcList.setAttribute('aria-label', t('tools.zm_rem_rc'));
     const rcSet = (when) => {
         zmRem.roshChodesh.when = R.RC_MOMENTS.filter(m => when.indexOf(m) !== -1);
         zmRem.roshChodesh.on = zmRem.roshChodesh.when.length > 0;
         zmRemSave();
         zmRemRerender();
     };
-    const rcOff = zmEl('button', 'tool-history-chip', t('tools.zm_rem_off'));
-    rcOff.type = 'button';
-    rcOff.id = 'zm-r-rc-off';
-    rcOff.setAttribute('aria-pressed', zmRem.roshChodesh.when.length === 0 ? 'true' : 'false');
-    rcOff.onclick = () => rcSet([]);
-    rcChips.appendChild(rcOff);
     [['eve14', t('tools.zm_rem_rc_eve14')], ['eve', t('tools.zm_rem_rc_eve')], ['morning', t('tools.zm_rem_rc_morning')]].forEach(([v, text]) => {
-        const b = zmEl('button', 'tool-history-chip', text);
-        b.type = 'button';
-        b.id = 'zm-r-rc-' + v;
-        const on = zmRem.roshChodesh.when.indexOf(v) !== -1;
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        b.onclick = () => rcSet(on ? zmRem.roshChodesh.when.filter(x => x !== v) : zmRem.roshChodesh.when.concat([v]));
-        rcChips.appendChild(b);
+        const when = zmRem.roshChodesh.when;
+        rcList.appendChild(uiSwitchRow({
+            id: 'zm-r-rc-' + v, title: text, checked: when.indexOf(v) !== -1,
+            onChange: on => rcSet(on ? when.concat([v]) : when.filter(x => x !== v))
+        }));
     });
-    rcField.appendChild(rcChips);
-    details.appendChild(rcField);
+    details.appendChild(rcList);
     // Birkat haLévana
     zmRemSelect(details, 'zm-r-levana', t('tools.zm_rem_levana'),
         [['off', t('tools.zm_rem_no')], ['every', t('tools.zm_rem_levana_every')], ['ends', t('tools.zm_rem_levana_ends')]],
@@ -2058,7 +2045,7 @@ function zmReminders(body) {
     // Rappels personnalisés : les jours de la semaine, puis chaque horaire avec son décalage
     details.appendChild(zmEl('h3', 'tool-h', t('tools.zm_rem_custom_title')));
     details.appendChild(zmEl('p', 'tool-small', t('tools.zm_rem_custom_note')));
-    const days = zmEl('div', 'tool-history-chips zm-rem-days');
+    const days = zmEl('div', 'ui-days zm-rem-days');
     days.setAttribute('role', 'group');
     days.setAttribute('aria-label', t('tools.zm_rem_days'));
     for (let d = 0; d < 7; d++) {
@@ -2083,70 +2070,57 @@ function zmReminders(body) {
     body.appendChild(details);
 }
 
-// Le choix du profil (Rav Posen / Rav Ovadia Yossef) : règle d'un coup les six opinions de ZmanimCore.PROFILE_KEYS.
+// Le choix du profil (Rav Posen / Rav Ovadia Yossef) : règle d'un coup les six opinions de ZmanimCore.PROFILE_KEYS. Une ligne dans sa propre liste (js/app/ui-rows.js),
+// avec sa note dessous.
 function zmProfileField(parent) {
-    const wrap = zmEl('div', 'tool-field');
-    const label = zmEl('label', '', t('tools.zm_s_profile'));
-    const select = zmEl('select', 'tool-input');
-    select.id = 'zm-s-profile';
-    label.htmlFor = select.id;
     const current = ZmanimCore.profileOf(zmOpts);
     const ids = Object.keys(ZmanimCore.PROFILES).concat(current === 'custom' ? ['custom'] : []);
-    ids.forEach(id => {
-        const o = document.createElement('option');
-        o.value = id;
-        o.textContent = t('tools.zm_o_profile_' + id);
-        select.appendChild(o);
-    });
-    select.value = current;
-    select.onchange = () => {
-        if (!ZmanimCore.PROFILES[select.value]) return;
-        const next = ZmanimCore.applyProfile(zmOpts, select.value);
-        zmOpts = {};
-        ZM_SETTINGS.forEach(([key, values]) => {   // comme zmLoad : seules les valeurs connues et différentes du défaut sont gardées
-            if (values.includes(next[key]) && next[key] !== ZmanimCore.DEFAULTS[key]) zmOpts[key] = next[key];
-        });
-        zmWrite(ZM_KEYS.opts, zmOpts);
-        zmResched();
-        zmRender(true);
-    };
-    wrap.appendChild(label);
-    wrap.appendChild(select);
-    parent.appendChild(wrap);
-    parent.appendChild(zmEl('p', 'tool-small', t('tools.zm_profile_note')));
+    const label = uiSplitParen(t('tools.zm_s_profile'));
+    const list = uiList();
+    list.appendChild(uiSelectRow({
+        id: 'zm-s-profile', title: label.title, sub: label.sub, stacked: true,
+        options: ids.map(id => [id, t('tools.zm_o_profile_' + id)]), value: current,
+        onChange: v => {
+            if (!ZmanimCore.PROFILES[v]) return;
+            const next = ZmanimCore.applyProfile(zmOpts, v);
+            zmOpts = {};
+            ZM_SETTINGS.forEach(([key, values]) => {   // comme zmLoad : seules les valeurs connues et différentes du défaut sont gardées
+                if (values.includes(next[key]) && next[key] !== ZmanimCore.DEFAULTS[key]) zmOpts[key] = next[key];
+            });
+            zmWrite(ZM_KEYS.opts, zmOpts);
+            zmResched();
+            zmRender(true);
+        }
+    }));
+    parent.appendChild(list);
+    parent.appendChild(uiListFoot(t('tools.zm_profile_note')));
 }
 
+// Les opinions de calcul : une ligne par opinion, la valeur choisie à droite (js/app/ui-rows.js).
 function zmOptions(body) {
     body.appendChild(zmEl('h3', 'home-section-title', t('tools.zm_opts_title')));
     const details = zmEl('div', 'zm-set-card');
     details.id = 'zm-options';
     details.appendChild(zmEl('p', 'tool-small', t('tools.zm_opts_note')));
     zmProfileField(details);
+    const list = uiList();
     ZM_SETTINGS.forEach(([key, values]) => {
-        const wrap = zmEl('div', 'tool-field');
-        const label = zmEl('label', '', t('tools.zm_s_' + key));
-        const select = zmEl('select', 'tool-input');
-        select.id = 'zm-s-' + key;
-        label.htmlFor = select.id;
-        values.forEach(v => {
-            const o = document.createElement('option');
-            o.value = String(v);
-            o.textContent = typeof v === 'number' ? t('tools.zm_o_candles_n', { n: v }) : t('tools.zm_o_' + key + '_' + v);
-            select.appendChild(o);
-        });
+        const label = uiSplitParen(t('tools.zm_s_' + key));
         const current = zmOpts[key] !== undefined ? zmOpts[key] : ZmanimCore.DEFAULTS[key];
-        select.value = String(current);
-        select.onchange = () => {
-            const v = values.find(x => String(x) === select.value);
-            if (v === ZmanimCore.DEFAULTS[key]) delete zmOpts[key]; else zmOpts[key] = v;
-            zmWrite(ZM_KEYS.opts, zmOpts);
-            zmResched();
-            zmRender(true);
-        };
-        wrap.appendChild(label);
-        wrap.appendChild(select);
-        details.appendChild(wrap);
+        list.appendChild(uiSelectRow({
+            id: 'zm-s-' + key, title: label.title, sub: label.sub, stacked: true,
+            options: values.map(v => [v, typeof v === 'number' ? t('tools.zm_o_candles_n', { n: v }) : t('tools.zm_o_' + key + '_' + v)]),
+            value: current,
+            onChange: sv => {
+                const v = values.find(x => String(x) === sv);
+                if (v === ZmanimCore.DEFAULTS[key]) delete zmOpts[key]; else zmOpts[key] = v;
+                zmWrite(ZM_KEYS.opts, zmOpts);
+                zmResched();
+                zmRender(true);
+            }
+        }));
     });
+    details.appendChild(list);
     body.appendChild(details);
 }
 

@@ -101,23 +101,18 @@ let homeCountdownEnabled = (() => {
 function homeCountdownSettingsRender(body) {
     const group = document.createElement('div');
     group.className = 'settings-group';
-    const title = document.createElement('div');
-    title.className = 'settings-label';
-    title.textContent = 'Accueil';
-    const row = document.createElement('label');
-    row.className = 'settings-check';
-    const box = document.createElement('input');
-    box.type = 'checkbox';
-    box.checked = homeCountdownEnabled;
-    box.onchange = () => {
-        homeCountdownEnabled = box.checked;
-        try { localStorage.setItem(HOME_COUNTDOWN_KEY, String(box.checked)); } catch (e) { /* valable pour cette séance */ }
-        homeRefresh();
-    };
-    const text = document.createElement('span');
-    text.textContent = ' Afficher le compte à rebours de la prière';
-    row.append(box, text);
-    group.append(title, row);
+    group.appendChild(uiListHead('Accueil'));
+    const list = uiList();
+    list.appendChild(uiSwitchRow({
+        title: 'Compte à rebours de la prière',
+        checked: homeCountdownEnabled,
+        onChange: on => {
+            homeCountdownEnabled = on;
+            try { localStorage.setItem(HOME_COUNTDOWN_KEY, String(on)); } catch (e) { /* valable pour cette séance */ }
+            homeRefresh();
+        }
+    }));
+    group.appendChild(list);
     body.appendChild(group);
 }
 
