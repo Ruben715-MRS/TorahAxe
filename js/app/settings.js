@@ -23,6 +23,11 @@ function apApply() {
 const AP_GROUPS = [
     { key: 'theme', label: 'Apparence', options: [['auto', 'Auto'], ['light', 'Clair'], ['dark', 'Sombre']],
       note: '« Auto » suit le réglage clair/sombre programmé sur votre système. L\'icône de l\'app (claire ou sombre) se règle depuis l\'écran d\'accueil de l\'iPhone : appui long sur le fond, puis Modifier > Personnaliser (iOS 18 ou plus).' },
+    // Une pastille par teinte (la 3e valeur : sa couleur, la même que --accent dans css/style.css).
+    { key: 'accent', label: 'Couleur', swatches: true,
+      options: [['blue', 'Bleu nuit', '#001a4b'], ['green', 'Vert sapin', '#0f3d2e'], ['burgundy', 'Bordeaux', '#5c1424'],
+                ['terracotta', 'Terracotta', '#8a3214'], ['raspberry', 'Framboise', '#7a1a4a'], ['walnut', 'Noyer', '#3e2a1e']],
+      note: 'La couleur des cartes, des titres et des liens. Les tuiles d\'Étude, d\'Explorer et de Jouer gardent leurs couleurs.' },
     { key: 'wallpaper', label: 'Fond d\'écran', options: [['none', 'Aucun'], ['sand', 'Sable'], ['sky', 'Ciel'], ['sage', 'Sauge'], ['slate', 'Ardoise']],
       note: 'Un fond de couleur douce, visible derrière les écrans. Il s\'adapte au mode clair ou sombre.' },
     { key: 'motif', label: 'Motif', options: [['none', 'Aucun'], ['dots', 'Points'], ['grid', 'Quadrillage'], ['meander', 'Frise']],
@@ -44,15 +49,26 @@ function apRender() {
         label.className = 'settings-label';
         label.textContent = g.label;
         const seg = document.createElement('div');
-        seg.className = 'segmented';
+        seg.className = g.swatches ? 'ap-swatches' : 'segmented';
         seg.setAttribute('role', 'group');
         seg.setAttribute('aria-label', g.label);
         g.options.forEach(function (o) {
             const b = document.createElement('button');
             b.type = 'button';
-            b.textContent = o[1];
             const on = apPrefs[g.key] === o[0];
-            b.className = on ? 'active' : '';
+            if (g.swatches) {
+                const dot = document.createElement('span');
+                dot.className = 'ap-swatch-dot';
+                dot.style.background = o[2];
+                const name = document.createElement('span');
+                name.className = 'ap-swatch-name';
+                name.textContent = o[1];
+                b.append(dot, name);
+                b.className = 'ap-swatch' + (on ? ' active' : '');
+            } else {
+                b.textContent = o[1];
+                b.className = on ? 'active' : '';
+            }
             b.setAttribute('aria-pressed', on ? 'true' : 'false');
             b.onclick = function () { apSet(g.key, o[0]); };
             seg.appendChild(b);

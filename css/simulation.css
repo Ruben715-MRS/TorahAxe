@@ -101,7 +101,7 @@ html.sim-on .sim-shortcut { background: color-mix(in srgb, #b45309 12%, var(--su
 .sim-day-shabbat { background: color-mix(in srgb, #b45309 12%, var(--surface)); }
 .sim-day.active { background: var(--primary-blue); color: #fff; }
 .sim-day.active small { color: rgba(255, 255, 255, 0.85); }
-:root[data-theme="dark"] .sim-day.active { background: #7fa6c9; color: #0d1626; }
+:root[data-theme="dark"] .sim-day.active { background: var(--accent-soft); color: #0d1626; }
 :root[data-theme="dark"] .sim-day.active small { color: #0d1626; }
 
 /* La frise du jour : le ciel (nuit, aube, jour, coucher), les fenêtres des prières dessous, et le curseur. */
