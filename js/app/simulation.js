@@ -2,7 +2,7 @@
 // === SIMULATION DE MOMENT : Réglages › Simulation de moment, et la barre « Simulation activée » ===
 // =========================================================================
 // On choisit un jour et une heure (n'importe quand) : toute l'app les prend pour « maintenant » (Aujourd'hui, Zmanim, Siddour, calendrier…).
-// L'horloge est dans js/clockCore.js (`Clock`, pur et testé). Ici : le formulaire et la barre.
+// L'horloge est dans js/clockCore.js (`Clock`, pur et testé). Ici : la feuille glissante (frise du jour, raccourcis) et la barre.
 // - L'heure est FIGÉE par défaut ; « Qui s'écoule » la fait avancer à partir de l'instant choisi.
 // - Le lieu est facultatif : sans choix, on garde le lieu et le profil de l'utilisateur (Israël / diaspora compris) ; sinon on simule un autre lieu.
 // - Pendant la simulation, la série de jours, l'expérience et le défi du jour ne sont pas enregistrés ; les rappels et les widgets gardent le vrai moment.
@@ -74,7 +74,7 @@ function simShift(ms) {
 
 // Les prochaines fêtes (avec leur jour), pour y sauter d'un geste : [{ fixed, label, iso }].
 function simUpcomingFeasts() {
-    const israel = simDraft && simDraft.place ? ZmanimCore.inIsrael(simDraft.place) : (typeof profileIsrael === 'function' ? profileIsrael(simUserPlace()) : false);
+    const israel = simIsraelOf(simDraft || { place: null });
     const base = Clock.isOn() ? Clock.now() : Clock.realNow();
     const w = ClockCore.instantToWall(simTzOf(simDraft ? simDraft.place : null), base);
     const today = CalendarYearCore.gregorianToFixed(w.year, w.month, w.day);
@@ -91,9 +91,9 @@ function simUpcomingFeasts() {
 // La même recherche de localité que dans Zmanim (Open-Meteo, js/app/zmanim.js) : les résultats sont des lieux complets (coordonnées, altitude, fuseau).
 function simSearch(query) {
     const q = String(query || '').trim();
-    if (q.length < 2) { simFound = { error: t('tools.zm_search_short') }; apRender(); return; }
+    if (q.length < 2) { simFound = { error: t('tools.zm_search_short') }; simSheetRender(); return; }
     simFound = { loading: true };
-    apRender();
+    simSheetRender();
     const controller = typeof AbortController === 'function' ? new AbortController() : null;
     const timeout = setTimeout(() => { if (controller) controller.abort(); }, 8000);
     fetch(ZM_GEOCODER + '?name=' + encodeURIComponent(q) + '&count=10&format=json&language=' + encodeURIComponent(zmLocale()), controller ? { signal: controller.signal } : undefined)
@@ -103,7 +103,7 @@ function simSearch(query) {
             simFound = list.length ? list : { error: t('tools.zm_search_none', { q: q }) };
         })
         .catch(() => { simFound = { error: t('tools.zm_search_offline') }; })
-        .then(() => { clearTimeout(timeout); apRender(); });
+        .then(() => { clearTimeout(timeout); simSheetRender(); });
 }
 
 function simEl(tag, className, text) {
@@ -114,7 +114,7 @@ function simEl(tag, className, text) {
 }
 
 function simSeg(label, options, current, onPick) {
-    const seg = simEl('div', 'segmented');
+    const seg = simEl('div', 'segmented sim-seg');
     seg.setAttribute('role', 'group');
     seg.setAttribute('aria-label', label);
     options.forEach(o => {
@@ -127,87 +127,325 @@ function simSeg(label, options, current, onPick) {
     return seg;
 }
 
-function simGroup(body, labelText, control, noteText) {
-    const group = simEl('div', 'settings-group');
-    group.appendChild(simEl('div', 'settings-label', labelText));
-    group.appendChild(control);
-    if (noteText) group.appendChild(simEl('p', 'modal-desc', noteText));
-    body.appendChild(group);
+// --- La feuille « Simulation de moment » (index.html : #sim-sheet) --------------------------------------------------------------------------------
+// On l'ouvre depuis le raccourci en tête de Réglages, la barre « Simulation » et le bouton horloge de l'accueil (js/app/home.js).
+// Le haut : le jour (civil et hébraïque) et l'heure en grand ; une semaine de jours ; la frise de la journée (nuit, aube, jour, coucher, et les
+// fenêtres de Chaharit, Minha et Arvit), avec un curseur qu'on fait glisser ; ce qu'on verra à cet instant ; des raccourcis ; le réglage fin.
+let simExact = false;      // vrai : le jour et l'heure exacts (sélecteurs) sont dépliés
+let simPlaceOpen = false;  // vrai : la recherche d'un autre lieu est dépliée
+const SIM_STEP = 5;        // le curseur avance de 5 minutes en 5 minutes
+const SIM_WEEKDAYS = ['dim', 'lun', 'mar', 'mer', 'jeu', 'ven', 'sam'];
+const SIM_WEEKDAYS_LONG = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+const SIM_MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+
+function simFixedOf(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    return m ? CalendarYearCore.gregorianToFixed(+m[1], +m[2], +m[3]) : null;
+}
+function simIsoOf(fixed) {
+    const g = CalendarYearCore.fixedToGregorian(fixed);
+    return g.year + '-' + simPad(g.month) + '-' + simPad(g.day);
+}
+function simMinutesOf(time) {
+    const m = /^(\d{1,2}):(\d{2})$/.exec(time || '');
+    return m ? +m[1] * 60 + +m[2] : 9 * 60;
+}
+function simTimeOf(minutes) {
+    const v = Math.max(0, Math.min(1439, Math.round(minutes)));
+    return simPad(Math.floor(v / 60)) + ':' + simPad(v % 60);
+}
+function simWeekdayOf(fixed) { return ((fixed % 7) + 7) % 7; }   // 0 = dimanche (le jour fixe 1, 1er janvier de l'an 1, est un lundi)
+// Le lieu des calculs : le lieu simulé choisi, sinon le lieu des Zmanim de l'utilisateur, sinon aucun (pas d'horaires).
+function simPlaceOf(d) { return d.place || simUserPlace(); }
+function simIsraelOf(d) {
+    if (d.place) return ZmanimCore.inIsrael(d.place);
+    const own = simUserPlace();
+    return typeof ProfileCore !== 'undefined' && typeof profileDomicile === 'function'
+        ? ProfileCore.isIsrael(profileDomicile(), own ? ZmanimCore.inIsrael(own) : false) : false;
+}
+function simOpts() { return typeof zmStoredOpts === 'function' ? zmStoredOpts() : {}; }
+// Les horaires du jour `fixed` au lieu `place`, ou null sans lieu.
+function simZmanimOf(place, fixed) {
+    if (!place || fixed === null) return null;
+    const g = CalendarYearCore.fixedToGregorian(fixed);
+    return ZmanimCore.zmanim(place, g.year, g.month, g.day, simOpts());
+}
+// Un instant → minutes depuis minuit, à l'heure du lieu (0 ou 1440 s'il tombe la veille ou le lendemain).
+function simMinuteOfInstant(tz, ms, fixed) {
+    if (ms === null || ms === undefined) return null;
+    const w = ClockCore.instantToWall(tz, ms);
+    const day = CalendarYearCore.gregorianToFixed(w.year, w.month, w.day);
+    if (day !== fixed) return day < fixed ? 0 : 1440;
+    return w.hour * 60 + w.minute;
 }
 
-// Le raccourci en tête de Réglages (appelé par apRender dans js/app/settings.js) : la section est tout en bas, ce bouton y mène d'un geste.
-function simShortcutRender(body) {
-    const group = simEl('div', 'settings-group');
-    const btn = simEl('button', 'sim-shortcut');
-    btn.type = 'button';
-    btn.onclick = simScrollToSettings;
-    const text = simEl('span', 'sim-shortcut-text');
-    text.appendChild(simEl('strong', '', 'Simulation de moment'));
-    text.appendChild(simEl('span', 'sim-shortcut-sub', Clock.isOn() ? 'Simulation activée : toucher pour la modifier' : 'Voir l\'application un autre jour, à une autre heure'));
-    btn.appendChild(text);
-    btn.appendChild(simEl('span', 'sim-shortcut-chevron', '›'));
-    btn.lastChild.setAttribute('aria-hidden', 'true');
-    group.appendChild(btn);
-    body.appendChild(group);
+// Les repères de la frise du jour : { alot, netz, shkia, tzeit (minutes), marks: [{ id, label, at }], bands: [{ key, from, to }] }, ou null sans lieu.
+function simDayFrise(d) {
+    const place = simPlaceOf(d), fixed = simFixedOf(d.date);
+    const z = simZmanimOf(place, fixed);
+    if (!z) return null;
+    const at = (key) => simMinuteOfInstant(place.tz, ZmanimCore.rounded(z, key), fixed);
+    const alot = at('alot'), netz = at('netz'), chatzot = at('chatzot'), shkia = at('shkia'), tzeit = at('tzeit');
+    const marks = [['alot', 'Aube', alot], ['netz', 'Lever', netz], ['chatzot', 'Midi', chatzot], ['shkia', 'Coucher', shkia], ['tzeit', 'Étoiles', tzeit]]
+        .filter(m => m[2] !== null && m[2] > 0 && m[2] < 1440).map(m => ({ id: m[0], label: m[1], at: m[2] }));
+    const bands = [];
+    const band = (key, from, to) => { if (from !== null && to !== null && to > from) bands.push({ key: key, from: from, to: to }); };
+    band('shacharit', alot, at('tefilaGra'));
+    band('mincha', at('minchaGedola'), z.minchaLate ? at('minchaLate') : shkia);
+    band('arvit', tzeit, 1440);
+    return { alot: alot, netz: netz, shkia: shkia, tzeit: tzeit, marks: marks, bands: bands };
 }
 
-// La section de Réglages (appelée par apRender dans js/app/settings.js).
-function simRender(body) {
-    if (!simDraft) simDraft = simDraftInit();
-    const d = simDraft;
-    const on = Clock.isOn();
+// Le dégradé du ciel : nuit, aube, jour, coucher, nuit (couleurs fixes : la frise reste lisible en mode sombre).
+function simSkyGradient(f) {
+    const NIGHT = '#1c2a4a', TWILIGHT = '#8fa7cc', DAY = '#e6edf6';
+    if (!f || f.netz === null || f.shkia === null) return 'linear-gradient(90deg, ' + NIGHT + ', ' + TWILIGHT + ' 30%, ' + DAY + ' 50%, ' + TWILIGHT + ' 70%, ' + NIGHT + ')';
+    const pct = (m) => (Math.max(0, Math.min(1440, m)) / 14.4).toFixed(2) + '%';
+    const dawn = f.alot !== null ? f.alot : f.netz - 90, night = f.tzeit !== null ? f.tzeit : f.shkia + 45;
+    return 'linear-gradient(90deg, ' + NIGHT + ' 0%, ' + NIGHT + ' ' + pct(dawn) + ', ' + TWILIGHT + ' ' + pct(f.netz) + ', ' + DAY + ' ' + pct((f.netz + f.shkia) / 2)
+        + ', ' + TWILIGHT + ' ' + pct(f.shkia) + ', ' + NIGHT + ' ' + pct(night) + ', ' + NIGHT + ' 100%)';
+}
 
-    const title = simEl('h3', 'settings-section', 'Simulation de moment');
-    title.id = 'sim-settings';
-    body.appendChild(title);
-    body.appendChild(simEl('p', 'modal-desc', 'Choisissez un jour et une heure : l\'application s\'affiche comme à ce moment-là (Aujourd\'hui, Zmanim, Siddour, calendrier). Pratique pour préparer une téfila, par exemple Chaharit de Hanouka. La série de jours et le défi du jour ne sont pas enregistrés pendant la simulation.'));
+// Ce que l'app montrera à l'instant choisi : la prière du moment, par le même calcul que le compte à rebours de l'accueil (js/app/home.js).
+function simPreview(d) {
+    const place = simPlaceOf(d), at = simDraftInstant(d), fixed = simFixedOf(d.date);
+    if (!place || at === null || typeof homePrayerCountdown !== 'function') return null;
+    const g = CalendarYearCore.fixedToGregorian(fixed);
+    const state = homePrayerCountdown({ place: place, civil: { year: g.year, month: g.month, day: g.day }, now: at });
+    const time = (ms) => ZmanimCore.formatTime(ms, place.tz, 'fr');
+    if (!state) return { title: 'Pas de prière à cette heure', detail: '', key: '' };
+    const p = state.prayer;
+    if (state.phase === 'upcoming') return { title: 'Bientôt ' + p.name, detail: p.name + ' commence à ' + time(state.target), key: p.key };
+    if (state.phase === 'late') return { title: p.name + ', après-coup', detail: 'Horaire conseillé passé · jusqu\u2019à ' + time(state.target) + ' (' + p.late.label + ')', key: p.key };
+    return { title: p.name, detail: 'Jusqu\u2019à ' + time(state.target) + ' (' + p.endLabel.toLowerCase() + ')', key: p.key };
+}
 
-    // Jour et heure
+// La ligne sous le jour : la date hébraïque (celle de la nuit après la sortie des étoiles), la fête du jour, le lieu.
+function simHebrewLine(d) {
+    const fixed = simFixedOf(d.date);
+    if (fixed === null) return '';
+    const f = simDayFrise(d), minute = simMinutesOf(d.time);
+    const night = !!(f && f.tzeit !== null && minute >= f.tzeit);
+    const hf = fixed + (night ? 1 : 0);
+    const israel = simIsraelOf(d);
+    let feast = '';
+    try {
+        const info = HebrewCalendarCore.dayInfo(hf, israel);
+        const f0 = info && info.feasts && info.feasts.find(x => x.kind !== 'period');
+        if (f0) feast = t('tools.hcal_f_' + HebrewCalendarCore.feastNameId(f0.id, hf, israel) + '_name');
+    } catch (e) { /* pas de fête */ }
+    const place = simPlaceOf(d);
+    return [(night ? 'Nuit du ' : '') + hcalHebrewText(HebrewCalendarCore.hebrewFromFixed(hf)), feast, place ? place.name : ''].filter(Boolean).join(' · ');
+}
+
+// Les raccourcis : [libellé, () => { date, time }]. Sans lieu, des heures ordinaires.
+function simQuickMoments(d) {
+    const place = simPlaceOf(d), fixed = simFixedOf(d.date);
+    const wallOf = (ms, fallback) => {
+        if (!place || ms === null || ms === undefined) return fallback;
+        const w = ClockCore.instantToWall(place.tz, ms);
+        return { date: w.year + '-' + simPad(w.month) + '-' + simPad(w.day), time: simPad(w.hour) + ':' + simPad(w.minute - (w.minute % SIM_STEP)) };
+    };
+    const z = simZmanimOf(place, fixed), R = (key) => (z ? ZmanimCore.rounded(z, key) : null);
+    const MIN = 60000;
+    const friday = fixed + ((5 - simWeekdayOf(fixed) + 7) % 7);   // le vendredi qui suit (ou qui est) le jour choisi
+    return [
+        ['Chaharit', () => wallOf(R('netz') !== null ? R('netz') + 15 * MIN : null, { date: d.date, time: '07:30' })],
+        ['Minha', () => {
+            const shkia = R('shkia'), gedola = R('minchaGedola');
+            return wallOf(shkia !== null ? Math.max(gedola || 0, shkia - 30 * MIN) : null, { date: d.date, time: '16:00' });
+        }],
+        ['Arvit', () => wallOf(R('tzeit') !== null ? R('tzeit') + 15 * MIN : null, { date: d.date, time: '20:00' })],
+        ['Veille de Chabbat', () => {
+            const zf = simZmanimOf(place, friday), c = zf ? ZmanimCore.rounded(zf, 'candles') : null;
+            return wallOf(c !== null ? c - 15 * MIN : null, { date: simIsoOf(friday), time: '17:00' });
+        }],
+        ['Chabbat matin', () => {
+            const zs = simZmanimOf(place, friday + 1), n = zs ? ZmanimCore.rounded(zs, 'netz') : null;
+            return wallOf(n !== null ? n + 60 * MIN : null, { date: simIsoOf(friday + 1), time: '09:30' });
+        }]
+    ];
+}
+
+function simCtaLabel(d) {
+    const fixed = simFixedOf(d.date);
+    if (fixed === null) return 'Activer la simulation';
+    const g = CalendarYearCore.fixedToGregorian(fixed);
+    const w = ClockCore.instantToWall(simTzOf(d.place), Clock.realNow());
+    const today = CalendarYearCore.gregorianToFixed(w.year, w.month, w.day);
+    const day = fixed === today ? 'aujourd\u2019hui' : fixed === today + 1 ? 'demain' : fixed === today - 1 ? 'hier'
+        : Math.abs(fixed - today) < 7 ? SIM_WEEKDAYS_LONG[simWeekdayOf(fixed)]
+        : 'le ' + g.day + ' ' + SIM_MONTHS[g.month - 1] + (g.year !== w.year ? ' ' + g.year : '');
+    return 'Voir l\u2019app ' + day + ' à ' + d.time;
+}
+
+// Les éléments mis à jour pendant qu'on glisse sur la frise (sans tout reconstruire : le doigt garde la main).
+let simLive = null;
+
+function simLiveUpdate() {
+    if (!simLive || !simDraft) return;
+    const d = simDraft, minute = simMinutesOf(d.time);
+    const pct = (minute / 14.4).toFixed(2) + '%';
+    simLive.knob.style.left = pct;
+    simLive.line.style.left = pct;
+    simLive.knob.setAttribute('aria-valuenow', String(minute));
+    simLive.knob.setAttribute('aria-valuetext', d.time.replace(':', ' h '));
+    simLive.time.textContent = d.time;
+    simLive.hebrew.textContent = simHebrewLine(d);
+    simLive.cta.textContent = simCtaLabel(d);
+    const pv = simPreview(d);
+    simLive.preview.hidden = !pv;
+    if (pv) {
+        simLive.previewTitle.textContent = pv.title;
+        simLive.previewDetail.textContent = pv.detail;
+        simLive.previewDetail.hidden = !pv.detail;
+        simLive.preview.dataset.prayer = pv.key || '';
+    }
+}
+
+function simSetMinute(minute) {
+    const v = Math.round(minute / SIM_STEP) * SIM_STEP;
+    simDraft.time = simTimeOf(Math.max(0, Math.min(1435, v)));
+    simLiveUpdate();
+}
+
+function simFriseRender(d) {
+    const box = simEl('div', 'sim-frise');
+    box.appendChild(simEl('p', 'sim-label', 'Glissez sur la journée'));
+    const f = simDayFrise(d);
+    const track = simEl('div', 'sim-track');
+    const sky = simEl('div', 'sim-sky');
+    sky.style.background = simSkyGradient(f);
+    sky.setAttribute('aria-hidden', 'true');
+    track.appendChild(sky);
+    const pct = (m) => (m / 14.4).toFixed(2) + '%';
+    const marks = f ? f.marks.map(m => [m.label, m.at]) : [['6 h', 360], ['12 h', 720], ['18 h', 1080]];
+    if (f) f.bands.forEach(b => {
+        const band = simEl('div', 'sim-band sim-band-' + b.key);
+        band.style.left = pct(b.from);
+        band.style.width = pct(b.to - b.from);
+        band.setAttribute('aria-hidden', 'true');
+        track.appendChild(band);
+    });
+    marks.forEach((m, i) => {
+        const mark = simEl('span', 'sim-mark ' + (i % 2 ? 'sim-mark-below' : 'sim-mark-above'), m[0]);
+        mark.style.left = pct(m[1]);
+        mark.setAttribute('aria-hidden', 'true');
+        track.appendChild(mark);
+    });
+    const line = simEl('div', 'sim-cursor-line');
+    line.setAttribute('aria-hidden', 'true');
+    const knob = simEl('div', 'sim-knob');
+    knob.tabIndex = 0;
+    knob.setAttribute('role', 'slider');
+    knob.setAttribute('aria-label', 'Heure simulée');
+    knob.setAttribute('aria-valuemin', '0');
+    knob.setAttribute('aria-valuemax', '1435');
+    knob.onkeydown = (ev) => {
+        const m = simMinutesOf(simDraft.time);
+        const steps = { ArrowRight: SIM_STEP, ArrowUp: SIM_STEP, ArrowLeft: -SIM_STEP, ArrowDown: -SIM_STEP, PageUp: 60, PageDown: -60 };
+        if (ev.key in steps) { ev.preventDefault(); simSetMinute(m + steps[ev.key]); }
+        else if (ev.key === 'Home') { ev.preventDefault(); simSetMinute(0); }
+        else if (ev.key === 'End') { ev.preventDefault(); simSetMinute(1435); }
+    };
+    track.append(line, knob);
+    // Le doigt (ou la souris) sur la frise : l'heure suit, de 5 en 5 minutes.
+    const fromEvent = (ev) => {
+        const r = track.getBoundingClientRect();
+        if (r.width > 0) simSetMinute((ev.clientX - r.left) / r.width * 1440);
+    };
+    track.addEventListener('pointerdown', (ev) => {
+        ev.preventDefault();
+        try { track.setPointerCapture(ev.pointerId); } catch (e) { /* capture indisponible */ }
+        track.classList.add('is-dragging');
+        fromEvent(ev);
+        knob.focus({ preventScroll: true });
+    });
+    track.addEventListener('pointermove', (ev) => { if (track.classList.contains('is-dragging')) fromEvent(ev); });
+    const stop = () => track.classList.remove('is-dragging');
+    track.addEventListener('pointerup', stop);
+    track.addEventListener('pointercancel', stop);
+    box.appendChild(track);
+
+    const steps = simEl('div', 'sim-chips sim-chips-center');
+    const stepBtn = (label, delta) => {
+        const b = simEl('button', 'sim-chip', label);
+        b.type = 'button';
+        b.onclick = () => simSetMinute(simMinutesOf(simDraft.time) + delta);
+        return b;
+    };
+    const exact = simEl('button', 'sim-chip' + (simExact ? ' active' : ''), 'Jour et heure exacts');
+    exact.type = 'button';
+    exact.setAttribute('aria-expanded', simExact ? 'true' : 'false');
+    exact.onclick = () => { simExact = !simExact; simSheetRender(); };
+    steps.append(stepBtn('− 15 min', -15), exact, stepBtn('+ 15 min', 15));
+    box.appendChild(steps);
+    return { box: box, knob: knob, line: line };
+}
+
+// Le jour et l'heure exacts : un champ date (pour aller loin) et deux listes en 24 h (le sélecteur d'heure du navigateur peut afficher AM/PM).
+function simExactRender(d) {
     const row = simEl('div', 'sim-row');
     const date = simEl('input', 'tool-input sim-input');
     date.type = 'date';
     date.value = d.date;
     date.setAttribute('aria-label', 'Jour simulé');
-    date.onchange = () => { d.date = date.value; };
-    // L'heure : deux listes en 24 h (le sélecteur d'heure du navigateur suit ses propres réglages et peut afficher AM/PM).
+    date.onchange = () => { if (simFixedOf(date.value) !== null) { d.date = date.value; simSheetRender(); } };
     const tm = /^(\d{1,2}):(\d{2})$/.exec(d.time) || ['', '9', '00'];
     const hourSel = simEl('select', 'tool-input sim-input sim-time');
-    hourSel.setAttribute('aria-label', 'Heure simulée : heures');
+    hourSel.setAttribute('aria-label', 'Heure simulée : heures');
     for (let h = 0; h < 24; h++) hourSel.appendChild(Object.assign(simEl('option', '', simPad(h)), { value: simPad(h) }));
     hourSel.value = simPad(+tm[1]);
     const minSel = simEl('select', 'tool-input sim-input sim-time');
-    minSel.setAttribute('aria-label', 'Heure simulée : minutes');
+    minSel.setAttribute('aria-label', 'Heure simulée : minutes');
     for (let m = 0; m < 60; m++) minSel.appendChild(Object.assign(simEl('option', '', simPad(m)), { value: simPad(m) }));
     minSel.value = tm[2];
-    const setTime = () => { d.time = hourSel.value + ':' + minSel.value; };
+    const setTime = () => { d.time = hourSel.value + ':' + minSel.value; simSheetRender(); };
     hourSel.onchange = setTime;
     minSel.onchange = setTime;
     row.append(date, hourSel, simEl('span', 'sim-colon', ':'), minSel);
-    simGroup(body, 'Jour et heure', row, 'L\'heure est celle du lieu choisi plus bas (par défaut, votre lieu des Zmanim, sinon celle de l\'appareil).');
+    return row;
+}
 
-    // Aller à une fête
-    const feasts = simUpcomingFeasts();
-    if (feasts.length) {
-        const sel = simEl('select', 'tool-input sim-input');
-        sel.setAttribute('aria-label', 'Aller à une fête');
-        sel.appendChild(Object.assign(simEl('option', '', 'Choisir une fête…'), { value: '' }));
-        feasts.forEach(f => sel.appendChild(Object.assign(simEl('option', '', f.label), { value: f.iso })));
-        sel.onchange = () => { if (sel.value) { d.date = sel.value; apRender(); } };
-        simGroup(body, 'Aller à une fête', sel, 'Choisit le premier jour de la fête ; réglez ensuite l\'heure (la veille au soir, le matin…).');
+// Une semaine (dimanche → Chabbat) autour du jour choisi, avec la date hébraïque ; les flèches changent de semaine.
+function simWeekRender(d) {
+    const fixed = simFixedOf(d.date);
+    const strip = simEl('div', 'sim-week');
+    strip.setAttribute('role', 'group');
+    strip.setAttribute('aria-label', 'Jour simulé');
+    const arrow = (label, sign, delta) => {
+        const b = simEl('button', 'sim-week-arrow', sign);
+        b.type = 'button';
+        b.setAttribute('aria-label', label);
+        b.onclick = () => { d.date = simIsoOf(fixed + delta); simSheetRender(); };
+        return b;
+    };
+    strip.appendChild(arrow('Semaine précédente', '‹', -7));
+    const sunday = fixed - simWeekdayOf(fixed);
+    for (let i = 0; i < 7; i++) {
+        const day = sunday + i, g = CalendarYearCore.fixedToGregorian(day), h = HebrewCalendarCore.hebrewFromFixed(day);
+        const on = day === fixed;
+        const b = simEl('button', 'sim-day' + (on ? ' active' : '') + (i === 6 ? ' sim-day-shabbat' : ''));
+        b.type = 'button';
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.setAttribute('aria-label', SIM_WEEKDAYS_LONG[i] + ' ' + g.day + ' ' + SIM_MONTHS[g.month - 1] + ', ' + h.day + ' ' + hcalMonthName(h.year, h.month));
+        b.append(simEl('small', '', i === 6 ? 'Chab.' : SIM_WEEKDAYS[i]), simEl('strong', '', String(g.day)), simEl('small', 'sim-day-heb', String(h.day)));
+        b.onclick = () => { d.date = simIsoOf(day); simSheetRender(); };
+        strip.appendChild(b);
     }
+    strip.appendChild(arrow('Semaine suivante', '›', 7));
+    return strip;
+}
 
-    // Heure figée ou qui s'écoule
-    simGroup(body, 'Heure', simSeg('Heure', [['frozen', 'Figée'], ['running', 'Qui s\'écoule']], d.running ? 'running' : 'frozen', v => { d.running = v === 'running'; apRender(); }),
-        d.running ? 'L\'heure avance à partir de l\'instant choisi : on voit la téfila changer au fil de la journée.' : 'L\'heure reste exactement celle que vous avez choisie.');
-
-    // Lieu (facultatif) : par défaut, le lieu et le profil de l'utilisateur ; sinon un lieu trouvé par la même recherche que dans Zmanim.
+// Le lieu (facultatif) : par défaut, le lieu et le profil de l'utilisateur ; sinon un lieu trouvé par la même recherche que dans Zmanim.
+function simPlaceRender(d, body) {
     const box = simEl('div', 'sim-place');
     if (d.place) {
         const current = simEl('p', 'sim-place-current');
         current.appendChild(simEl('strong', '', d.place.name + (ZmanimCore.inIsrael(d.place) ? ' — Israël' : '')));
         const reset = simEl('button', 'tool-history-chip', 'Revenir à mon lieu');
         reset.type = 'button';
-        reset.onclick = () => { d.place = null; apRender(); };
+        reset.onclick = () => { d.place = null; simSheetRender(); };
         current.appendChild(reset);
         box.appendChild(current);
     }
@@ -236,47 +474,149 @@ function simRender(body) {
             b.type = 'button';
             b.appendChild(simEl('strong', '', r.place.name));
             b.appendChild(simEl('small', '', [r.detail, r.place.lat.toFixed(2) + '°, ' + r.place.lon.toFixed(2) + '° · ' + r.place.tz].filter(Boolean).join(' — ')));
-            b.onclick = () => { d.place = r.place; simFound = null; simQuery = ''; apRender(); };
+            b.onclick = () => { d.place = r.place; simFound = null; simQuery = ''; simPlaceOpen = false; simSheetRender(); };
             results.appendChild(b);
         });
     }
     box.appendChild(results);
-    simGroup(body, 'Lieu (facultatif)', box, d.place ? 'Autre lieu : horaires, Israël ou diaspora (fêtes, paracha) suivent ce lieu, pas votre profil.' : 'Par défaut : votre lieu des Zmanim et votre profil (Israël ou diaspora) comme dans le reste de l\'application. Pour un autre lieu, cherchez une ville.');
+    box.appendChild(simEl('p', 'modal-desc', d.place ? 'Autre lieu : horaires, Israël ou diaspora (fêtes, paracha) suivent ce lieu, pas votre profil.' : 'Par défaut : votre lieu des Zmanim et votre profil (Israël ou diaspora). Pour un autre lieu, cherchez une ville.'));
+    body.appendChild(box);
+}
 
-    // Boutons
+function simSheetRender() {
+    const body = document.getElementById('sim-sheet-body');
+    if (!body) return;
+    if (!simDraft) simDraft = simDraftInit();
+    const d = simDraft;
+    if (simFixedOf(d.date) === null) d.date = simDraftInit().date;
+    const on = Clock.isOn();
+    const panel = body.closest('.reader-sheet-panel');
+    const keepScroll = panel ? panel.scrollTop : 0;
+    body.textContent = '';
+
+    // Le jour et l'heure en grand
+    const fixed = simFixedOf(d.date), g = CalendarYearCore.fixedToGregorian(fixed);
+    const head = simEl('div', 'sim-when');
+    const left = simEl('div', 'sim-when-text');
+    const dayName = SIM_WEEKDAYS_LONG[simWeekdayOf(fixed)];
+    left.appendChild(simEl('strong', 'sim-when-day', dayName.charAt(0).toUpperCase() + dayName.slice(1) + ' ' + g.day + ' ' + SIM_MONTHS[g.month - 1] + ' ' + g.year));
+    const hebrew = simEl('span', 'sim-when-heb', '');
+    left.appendChild(hebrew);
+    const time = simEl('div', 'sim-when-time', d.time);
+    time.setAttribute('aria-hidden', 'true');
+    head.append(left, time);
+    body.appendChild(head);
+
+    body.appendChild(simWeekRender(d));
+    const frise = simFriseRender(d);
+    body.appendChild(frise.box);
+    if (simExact) body.appendChild(simExactRender(d));
+
+    // Ce qu'on verra
+    const preview = simEl('div', 'sim-preview');
+    preview.setAttribute('aria-live', 'polite');
+    const dot = simEl('span', 'sim-preview-dot');
+    dot.setAttribute('aria-hidden', 'true');
+    const ptext = simEl('div', 'sim-preview-text');
+    const ptitle = simEl('strong', '');
+    const pdetail = simEl('span', '');
+    ptext.append(simEl('span', 'sim-preview-kicker', 'Vous verrez'), ptitle, pdetail);
+    preview.append(dot, ptext);
+    body.appendChild(preview);
+
+    // Aller directement à
+    body.appendChild(simEl('p', 'sim-label', 'Aller directement à'));
+    const chips = simEl('div', 'sim-chips');
+    simQuickMoments(d).forEach(q => {
+        const b = simEl('button', 'sim-chip', q[0]);
+        b.type = 'button';
+        b.onclick = () => { const r = q[1](); d.date = r.date; d.time = r.time; simSheetRender(); };
+        chips.appendChild(b);
+    });
+    const feasts = simUpcomingFeasts();
+    if (feasts.length) {
+        const sel = simEl('select', 'sim-chip sim-chip-select');
+        sel.setAttribute('aria-label', 'Aller à une fête');
+        sel.appendChild(Object.assign(simEl('option', '', 'Une fête…'), { value: '' }));
+        feasts.forEach(f => sel.appendChild(Object.assign(simEl('option', '', f.label), { value: f.iso })));
+        sel.onchange = () => { if (sel.value) { d.date = sel.value; simSheetRender(); } };
+        chips.appendChild(sel);
+    }
+    body.appendChild(chips);
+
+    // L'heure figée ou qui s'écoule, et le lieu
+    const opts = simEl('div', 'sim-options');
+    opts.appendChild(simSeg('Heure', [['frozen', 'Heure figée'], ['running', 'Qui s\u2019écoule']], d.running ? 'running' : 'frozen', v => { d.running = v === 'running'; simSheetRender(); }));
+    const place = simPlaceOf(d);
+    const placeBtn = simEl('button', 'sim-place-btn', (place ? place.name + (d.place ? '' : ' (mon lieu)') : 'Choisir un lieu') + ' ›');
+    placeBtn.type = 'button';
+    placeBtn.setAttribute('aria-expanded', simPlaceOpen ? 'true' : 'false');
+    placeBtn.setAttribute('aria-label', 'Lieu\u00a0: ' + (place ? place.name : 'aucun') + '. Changer de lieu');
+    placeBtn.onclick = () => { simPlaceOpen = !simPlaceOpen; simSheetRender(); };
+    opts.appendChild(placeBtn);
+    body.appendChild(opts);
+    body.appendChild(simEl('p', 'modal-desc sim-note', d.running ? 'L\u2019heure avance à partir de l\u2019instant choisi : on voit la téfila changer au fil de la journée.' : 'Toute l\u2019application s\u2019affiche comme à ce moment-là : Aujourd\u2019hui, Zmanim, Siddour, calendrier. La série de jours et le défi du jour ne sont pas enregistrés.'));
+    if (simPlaceOpen || !place) simPlaceRender(d, body);
+
+    // Les boutons
     const actions = simEl('div', 'sim-actions');
-    const go = simEl('button', 'btn sim-btn', on ? 'Mettre à jour la simulation' : 'Activer la simulation');
+    const go = simEl('button', 'btn sim-btn');
     go.type = 'button';
     go.onclick = simApply;
     actions.appendChild(go);
     if (on) {
-        const back = simEl('button', 'btn sim-btn sim-btn-alt', 'Revenir à aujourd\'hui');
+        const back = simEl('button', 'btn sim-btn sim-btn-alt', 'Revenir à maintenant');
         back.type = 'button';
         back.onclick = simBackToToday;
         actions.appendChild(back);
     }
     body.appendChild(actions);
 
-    if (on) {
-        const steps = simEl('div', 'sim-actions sim-steps');
-        [['− 1 jour', -86400000], ['− 1 h', -3600000], ['+ 1 h', 3600000], ['+ 1 jour', 86400000]].forEach(s => {
-            const b = simEl('button', 'btn sim-btn sim-btn-alt', s[0]);
-            b.type = 'button';
-            b.onclick = () => simShift(s[1]);
-            steps.appendChild(b);
-        });
-        body.appendChild(steps);
-    }
+    simLive = { knob: frise.knob, line: frise.line, time: time, hebrew: hebrew, cta: go, preview: preview, previewTitle: ptitle, previewDetail: pdetail };
+    simLiveUpdate();
+    if (panel) panel.scrollTop = keepScroll;
 }
 
-// --- La barre en haut de l'écran ---------------------------------------------------------------------------------------------------------------------
+// Ouvre la feuille (depuis les Réglages, la barre ou l'accueil), sur la simulation en cours ou sur maintenant.
+function simOpen(opener) {
+    simDraft = simDraftInit();
+    simExact = false;
+    simPlaceOpen = false;
+    simFound = null;
+    simSheetRender();
+    if (typeof readerSheetOpen === 'function') readerSheetOpen('sim-sheet', opener);
+}
+
+// Le raccourci en tête de Réglages (appelé dans js/app/settings.js) : il ouvre la feuille.
+function simShortcutRender(body) {
+    const group = simEl('div', 'settings-group');
+    const btn = simEl('button', 'sim-shortcut');
+    btn.type = 'button';
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.onclick = () => simOpen(btn);
+    const text = simEl('span', 'sim-shortcut-text');
+    text.appendChild(simEl('strong', '', 'Simulation de moment'));
+    text.appendChild(simEl('span', 'sim-shortcut-sub', Clock.isOn() ? 'Simulation activée : toucher pour la modifier' : 'Voir l\u2019application un autre jour, à une autre heure'));
+    btn.appendChild(text);
+    btn.appendChild(simEl('span', 'sim-shortcut-chevron', '›'));
+    btn.lastChild.setAttribute('aria-hidden', 'true');
+    group.appendChild(btn);
+    body.appendChild(group);
+}
+
+// --- La barre en haut de l'écran (index.html : #sim-bar) ---------------------------------------------------------------------------------------------
+// Compacte : « Simulation · jeu. 17 déc. · 15:30 · Paris › » (toucher rouvre la feuille), puis −1 h, +1 h, Demain et Quitter.
 function simBarText() {
     const p = Clock.place();
     const own = simUserPlace();
     const tz = p ? p.tz : (own ? own.tz : undefined);
     let when;
-    try { when = new Date(Clock.now()).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: tz }); } catch (e) { when = new Date(Clock.now()).toLocaleString('fr-FR'); }
-    return 'Simulation activée · ' + when + (p ? ' · ' + p.name : '') + (Clock.isRunning() ? ' · heure qui s\'écoule' : '');
+    try {
+        const date = new Date(Clock.now()).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', timeZone: tz });
+        const time = new Date(Clock.now()).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: tz });
+        when = date + ' · ' + time;
+    } catch (e) { when = new Date(Clock.now()).toLocaleString('fr-FR'); }
+    return 'Simulation · ' + when + (p ? ' · ' + p.name : '') + (Clock.isRunning() ? ' · l\u2019heure avance' : '');
 }
 
 // La hauteur de la barre (elle passe sur deux lignes sur un écran étroit) : les boutons fixés à la fenêtre se placent dessous (--sat-fixed, css/simulation.css).
@@ -298,26 +638,13 @@ function simBarUpdate() {
     }
 }
 
-// Fait défiler les Réglages jusqu'à la section de simulation (doucement, sauf si l'utilisateur a demandé moins d'animations).
-function simScrollToSettings() {
-    const target = document.getElementById('sim-settings');
-    if (!target || !target.scrollIntoView) return;
-    let smooth = true;
-    try { smooth = !window.matchMedia('(prefers-reduced-motion : reduce)').matches; } catch (e) { /* défilement direct */ }
-    target.scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' });
-}
-
-function simBarEdit() {
-    if (typeof openSettings === 'function') openSettings();
-    const target = document.getElementById('sim-settings');
-    if (target && target.scrollIntoView) target.scrollIntoView({ block: 'start' });
-}
-
 (function simInit() {
-    const back = document.getElementById('sim-bar-back');
-    if (back) back.onclick = simBackToToday;
-    const edit = document.getElementById('sim-bar-edit');
-    if (edit) edit.onclick = simBarEdit;
+    const on = (id, fn) => { const b = document.getElementById(id); if (b) b.onclick = fn; };
+    on('sim-bar-back', simBackToToday);
+    on('sim-bar-edit', () => simOpen(document.getElementById('sim-bar-edit')));
+    on('sim-bar-minus', () => simShift(-3600000));
+    on('sim-bar-plus', () => simShift(3600000));
+    on('sim-bar-day', () => simShift(86400000));
     simBarUpdate();
     const bar = document.getElementById('sim-bar');
     if (bar && typeof ResizeObserver === 'function') new ResizeObserver(() => { if (Clock.isOn()) simBarMeasure(bar); }).observe(bar);

@@ -31,7 +31,7 @@ function showScreen(screenId, direction) {
     document.querySelectorAll('body > div').forEach(div => {
         // Les Réglages et la barre « Simulation activée » (js/app/simulation.js) ne sont pas des écrans : ils restent là. Les fenêtres posées
         // par-dessus l'app (fiche d'accueil, « Nouvelle mise à jour ») non plus : masquées, elles ne se seraient plus jamais montrées.
-        if (div.id !== 'modal-settings' && div.id !== 'sim-bar' && !div.classList.contains('first-profile-overlay')) div.classList.add('hidden');
+        if (div.id !== 'modal-settings' && div.id !== 'sim-bar' && div.id !== 'sim-sheet' && !div.classList.contains('first-profile-overlay')) div.classList.add('hidden');
     });
     // Sages et Hassidout partagent le même code (js/app/transmission.js) : en revenant sur l'un par « Retour », il reprend ses propres éléments.
     if (typeof trUseScreen === 'function') trUseScreen(screenId);

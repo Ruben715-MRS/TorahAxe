@@ -133,6 +133,7 @@ const HOME_LAYOUT = {
 const HOME_ICONS = {
     hanouka: '<path d="M12 3v18M8 22h8M2 7v4c0 5 20 5 20 0V7M4.5 7v4c0 3.5 15 3.5 15 0V7M7 7v4c0 2 10 2 10 0V7M9.5 7v4c0 .7 5 .7 5 0V7"/>',
     search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     star: '<path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z"/>',
     language: '<path d="M3 5h12M9 3v2M5 5c0 5 4 9 9 11M13 5c0 5-4 9-9 11M14 21l4-10 4 10M15.5 18h5"/>',
     settings: '<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/>',
@@ -371,15 +372,24 @@ function homeFitTitle(content) {
 }
 
 // --- En-tête et briques communes ---------------------------------------------------------------------------------------------------------
-function homeHeader(content, title, kicker, night) {
+function homeHeader(content, title, kicker, night, clock) {
     const head = hEl('header', 'home-header');
     const text = hEl('div', 'home-header-text');
     if (kicker) text.appendChild(hEl('div', 'home-kicker', kicker));
     text.appendChild(hEl('h1', 'home-title', title));
     head.appendChild(text);
     const actions = hEl('div', 'home-header-actions');
-    // Les trois boutons ronds, les mêmes en haut des quatre onglets : l'étoile (Mes raccourcis, js/app/shortcuts.js), la loupe (la recherche globale :
+    // Les trois boutons ronds, les mêmes en haut des quatre onglets (plus l'horloge sur Aujourd'hui) : l'étoile (Mes raccourcis, js/app/shortcuts.js), la loupe (la recherche globale :
     // prières, outils, chronologie, glossaire), les réglages.
+    // Aujourd'hui seulement : l'horloge ouvre la Simulation de moment (js/app/simulation.js), entourée d'orange pendant une simulation.
+    if (clock && typeof simOpen === 'function') {
+        const sim = hButton('home-search-btn home-sim-btn' + (Clock.isOn() ? ' is-on' : ''), () => simOpen(sim));
+        sim.id = 'home-sim-btn';
+        sim.appendChild(homeIcon('clock'));
+        sim.setAttribute('aria-label', 'Simulation de moment');
+        sim.setAttribute('aria-haspopup', 'dialog');
+        actions.appendChild(sim);
+    }
     const star = hButton('home-search-btn home-star-btn', () => openTool('shortcuts', 'screen-main'));
     star.id = 'home-star-btn';
     star.appendChild(homeIcon('star'));
@@ -1507,7 +1517,7 @@ function homeRenderToday(content) {
     const C = HebrewCalendarCore;
     let kicker = '';
     try { kicker = new Intl.DateTimeFormat('fr', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(day.civil.year, day.civil.month - 1, day.civil.day))); } catch (e) { kicker = ''; }
-    homeHeader(content, hcalHebrewText(day.ctx.hebrew), kicker, homeNightNote(day));
+    homeHeader(content, hcalHebrewText(day.ctx.hebrew), kicker, homeNightNote(day), true);
     const travel = profileTravelNoteEl(day.place);   // domicile et lieu qui se contredisent : une mention discrète
     if (travel) content.appendChild(travel);
     homeCountdownState = homePrayerCountdown(day);

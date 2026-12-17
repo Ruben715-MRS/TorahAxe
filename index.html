@@ -60,11 +60,29 @@
 <body>
     <!-- BARRE « SIMULATION ACTIVÉE » : toujours en haut, dans le flux (les écrans se placent dessous). Gérée par js/app/simulation.js. -->
     <div id="sim-bar" class="sim-bar hidden" role="status" aria-live="polite">
-        <span class="sim-bar-text" id="sim-bar-text"></span>
+        <button type="button" class="sim-bar-main" id="sim-bar-edit" aria-haspopup="dialog" aria-label="Modifier la simulation">
+            <svg class="sim-bar-clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span class="sim-bar-text" id="sim-bar-text"></span>
+            <span class="sim-bar-chevron" aria-hidden="true">›</span>
+        </button>
         <span class="sim-bar-actions">
-            <button type="button" class="sim-bar-btn" id="sim-bar-edit">Modifier</button>
-            <button type="button" class="sim-bar-btn sim-bar-back" id="sim-bar-back">Revenir à aujourd'hui</button>
+            <button type="button" class="sim-bar-btn" id="sim-bar-minus" aria-label="Une heure plus tôt">− 1 h</button>
+            <button type="button" class="sim-bar-btn" id="sim-bar-plus" aria-label="Une heure plus tard">+ 1 h</button>
+            <button type="button" class="sim-bar-btn" id="sim-bar-day" aria-label="Le lendemain, à la même heure">Demain</button>
+            <button type="button" class="sim-bar-btn sim-bar-back" id="sim-bar-back" aria-label="Quitter la simulation, revenir à maintenant">Quitter</button>
         </span>
+    </div>
+
+    <!-- LA FEUILLE « SIMULATION DE MOMENT » : par-dessus tout (Réglages compris), ouverte par la barre, les Réglages ou l'accueil. js/app/simulation.js. -->
+    <div class="reader-sheet sim-sheet" id="sim-sheet" role="dialog" aria-modal="true" aria-labelledby="sim-sheet-title" hidden>
+        <div class="reader-sheet-backdrop" onclick="readerSheetClose('sim-sheet')"></div>
+        <div class="reader-sheet-panel" tabindex="-1">
+            <div class="reader-sheet-head">
+                <h3 id="sim-sheet-title">Simulation de moment</h3>
+                <button type="button" class="reader-sheet-close" aria-label="Fermer" onclick="readerSheetClose('sim-sheet')">✕</button>
+            </div>
+            <div id="sim-sheet-body" class="sim-sheet-body"></div>
+        </div>
     </div>
 
     <!-- ÉCRAN : ACCUEIL
