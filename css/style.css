@@ -16760,6 +16760,8 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 
 /* Jouer à plusieurs : le panneau des réglages, l'écran « passez le téléphone » et le classement. */
 .multi-panel { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; padding: 12px; border-radius: 14px; border: 1px solid var(--border-soft); background: var(--surface); }
+.multi-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.multi-actions > .btn { flex: 1 1 140px; width: auto; margin-left: 0; margin-right: 0; }
 .multi-names { display: flex; flex-direction: column; gap: 8px; }
 .multi-gate { position: fixed; inset: 0; z-index: 9000; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--surface-2, #f2f4f7); }
 .multi-gate-card { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; max-width: 380px; text-align: center; }

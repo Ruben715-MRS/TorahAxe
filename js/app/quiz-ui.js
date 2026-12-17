@@ -274,8 +274,14 @@ const QuizUI = (function () {
             if (!panel.classList.contains('hidden')) multiCountPick(p, multiPrefs().count);
         };
         const start = setup.querySelector('button[onclick^="' + p + 'Start"]');
-        if (start && start.nextSibling) { setup.insertBefore(open, start.nextSibling); setup.insertBefore(panel, open.nextSibling); }
-        else { setup.appendChild(open); setup.appendChild(panel); }
+        // « Jouer » et « Jouer à plusieurs » côte à côte sur une même ligne ; le panneau s'ouvre dessous.
+        const row = multiNode('div', 'multi-actions');
+        if (start && start.parentNode === setup) {
+            setup.insertBefore(row, start);
+            row.appendChild(start);
+            row.appendChild(open);
+            setup.insertBefore(panel, row.nextSibling);
+        } else { setup.appendChild(open); setup.appendChild(panel); }
     }
 
     // L'écran « passez le téléphone » : plein écran, le nom du joueur, les points de chacun, un bouton. Le chrono retenu repart à ce moment-là.
