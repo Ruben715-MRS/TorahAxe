@@ -105,6 +105,14 @@
 .sd-read-prog i { display: block; height: 100%; width: 0; background: var(--favorite-yellow, #d4a017); }
 #screen-tool-siddur.is-reading .sd-content { padding: 14px 16px 24px; }
 #screen-tool-siddur.is-reading .sd-nav { padding: 0 16px 40px; }
+/* Précédent / suivant : deux cases de même largeur, le nom passe à la ligne. */
+.sd-nav-btn { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; min-height: 56px; margin: 0; padding: 10px 14px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); color: var(--text-dark); font: inherit; text-align: start; line-height: 1.3; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sd-nav-btn:active { background: var(--surface-2); }
+.sd-nav-btn.sd-next { grid-column: 2; text-align: end; }
+.sd-nav-dir { font-size: 12px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--primary-blue, #1d3566); }
+:root[data-theme="dark"] .sd-nav-dir { color: #9cc0e0; }
+.sd-nav-name { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+.sd-nav-sub { font-size: 12.5px; color: var(--muted-text); }
 .sd-section-box { scroll-margin-top: calc(var(--sat) + 70px); }
 
 /* --- Double-tap : les barres du haut se retirent / reviennent --- */
@@ -313,6 +321,8 @@
 .sd-fab:focus-visible { outline: 3px solid var(--favorite-yellow, #d4a017); outline-offset: 2px; }
 #screen-tool-siddur.is-reading .sd-nav { padding-bottom: 96px; }
 #screen-tool-siddur.is-reading .sd-content { padding-bottom: 80px; }
+/* Suivie des boutons Précédent / Suivant : ce sont eux qui laissent la place au bouton flottant. */
+#screen-tool-siddur.is-reading .sd-content:has(+ .sd-nav) { padding-bottom: 20px; }
 /* La feuille. */
 .sd-ix-where { display: flex; flex-direction: column; gap: 6px; }
 .sd-ix-label { font-size: 13px; font-weight: 700; color: var(--muted-text); }

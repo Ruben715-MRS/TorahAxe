@@ -2148,15 +2148,24 @@ function sdAddNav(wrap) {
     if (!found) return;
     const list = sdSingleParts(found);
     const i = list.findIndex(s => s.id === found.section.id);
-    const nav = sdEl('div', 'sd-nav');
-    const go = (s, label, cls) => {
-        const b = sdEl('button', 'tool-history-chip ' + cls, label);
+    if (list.length < 2) return;
+    // Deux cases côte à côte : « Précédent » à gauche, « Suivant » à droite.
+    // Le nom passe à la ligne dans sa case au lieu d'empiler les boutons ;
+    // une parenthèse finale devient un sous-titre.
+    const nav = sdEl('nav', 'sd-nav');
+    nav.setAttribute('aria-label', t('tools.sd_nav_label'));
+    const go = (s, dir, cls) => {
+        const b = sdEl('button', 'sd-nav-btn ' + cls);
         b.type = 'button';
+        const parts = uiSplitParen(s.fr);
+        b.appendChild(sdEl('span', 'sd-nav-dir', dir));
+        b.appendChild(sdEl('span', 'sd-nav-name', parts.title));
+        if (parts.sub) b.appendChild(sdEl('span', 'sd-nav-sub', parts.sub));
         b.onclick = () => sdOpen([s.id], s.fr, null, sdView.rayon);
         nav.appendChild(b);
     };
-    if (i > 0) go(list[i - 1], '‹ ' + list[i - 1].fr, 'sd-prev');
-    if (i < list.length - 1) go(list[i + 1], list[i + 1].fr + ' ›', 'sd-next');
+    if (i > 0) go(list[i - 1], '‹ ' + t('tools.sd_nav_prev'), 'sd-prev');
+    if (i < list.length - 1) go(list[i + 1], t('tools.sd_nav_next') + ' ›', 'sd-next');
     wrap.appendChild(nav);
 }
 
