@@ -70,7 +70,7 @@
 .zm-r.is-past .zm-r-name, .zm-r.is-past .zm-r-time b { color: var(--muted-text); font-weight: 500; }
 .zm-r.is-next { background: var(--selected-tint); }
 .zm-r.is-next .zm-r-time b { color: var(--primary-blue); }
-:root[data-theme="dark"] .zm-r.is-next .zm-r-time b { color: #8fb8e8; }
+:root[data-theme="dark"] .zm-r.is-next .zm-r-time b { color: var(--accent-light); }
 .zm-nowmark {
     display: flex;
     align-items: center;
@@ -175,7 +175,7 @@
 }
 @media (min-width: 420px) { #screen-tool-zmanim { padding-inline: 16px; } }
 .zm-day-view { gap: 12px; }
-.zm-day-view .zm-hero { padding: 16px 16px 13px; border-radius: 19px; box-shadow: none; background: radial-gradient(ellipse at 100% 0%, #2a5db0 0%, transparent 68%), linear-gradient(165deg, #001a4b, #0a2766); }
+.zm-day-view .zm-hero { padding: 16px 16px 13px; border-radius: 19px; box-shadow: none; background: radial-gradient(ellipse at 100% 0%, var(--accent-hi) 0%, transparent 68%), linear-gradient(165deg, var(--accent), var(--accent-2)); }
 .zm-hero-top, .zm-hero-dates { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .zm-day-view .zm-hero-greg { min-width: 0; font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; }
 .zm-day-view .zm-hero-greg::first-letter { text-transform: uppercase; }
@@ -197,7 +197,7 @@
 .zm-suntrack { margin: 12px 0 4px; padding-top: 7px; }
 .zm-suntrack-rail { position: relative; height: 2px; margin: 0 0 13px; background: rgba(255,255,255,.3); }
 .zm-suntrack-progress { display: block; height: 100%; width: var(--zm-day-progress); background: #fed65b; }
-.zm-suntrack-sun { position: absolute; top: 50%; left: var(--zm-day-progress); display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #123471; color: #fed65b; box-shadow: 0 0 0 3px rgba(254,214,91,.12); transform: translate(-50%,-50%); }
+.zm-suntrack-sun { position: absolute; top: 50%; left: var(--zm-day-progress); display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-sun); color: #fed65b; box-shadow: 0 0 0 3px rgba(254,214,91,.12); transform: translate(-50%,-50%); }
 .zm-suntrack-sun .zm-line-icon { width: 22px; height: 22px; stroke-width: 1.8; }
 .zm-suntrack-sun path { fill: none; }
 .zm-suntrack-labels { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; color: rgba(255,255,255,.88); }
@@ -220,7 +220,7 @@
 .zm-day-view .zm-today:disabled { opacity: 1; }
 .zm-day-view .zm-seg { gap: 3px; border-radius: 12px; }
 .zm-day-view .zm-seg-btn { min-height: 36px; padding: 8px 2px; border-radius: 9px; font-size: 12px; font-weight: 400; }
-.zm-day-view .zm-seg-btn.is-on { font-weight: 650; box-shadow: 0 1px 5px rgba(0,26,75,.05); }
+.zm-day-view .zm-seg-btn.is-on { font-weight: 650; box-shadow: 0 1px 5px rgba(var(--accent-rgb), .05); }
 
 /* Liseré continu et points : la couleur ne porte jamais seule l'état. */
 .zm-day-view .zm-list { padding: 0 0 0 9px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
@@ -297,7 +297,7 @@
 
 /* Chabbat — « Deux temps », avec les mêmes surfaces que la vue Jour. */
 .zm-shabbat-view { gap: 14px; }
-.zm-shabbat-hero { padding: 16px; border-radius: 19px; box-shadow: none; background: radial-gradient(ellipse at 100% 0%, #2a5db0, transparent 68%), linear-gradient(165deg, #001a4b, #0a2766); }
+.zm-shabbat-hero { padding: 16px; border-radius: 19px; box-shadow: none; background: radial-gradient(ellipse at 100% 0%, var(--accent-hi), transparent 68%), linear-gradient(165deg, var(--accent), var(--accent-2)); }
 .zm-shabbat-hero .zm-hero-top { margin-bottom: 12px; }
 .zm-shabbat-hero .zm-hero-greg { min-width: 0; font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; }
 .zm-shabbat-hero .zm-hero-dates { align-items: baseline; flex-wrap: wrap; }
@@ -314,7 +314,7 @@
 .zm-shabbat-view .zm-today:disabled { opacity: 1; }
 .zm-shabbat-view .zm-seg { gap: 3px; border-radius: 12px; }
 .zm-shabbat-view .zm-seg-btn { min-height: 36px; padding: 8px 2px; border-radius: 9px; font-size: 12px; font-weight: 400; }
-.zm-shabbat-view .zm-seg-btn.is-on { font-weight: 650; box-shadow: 0 1px 5px rgba(0,26,75,.05); }
+.zm-shabbat-view .zm-seg-btn.is-on { font-weight: 650; box-shadow: 0 1px 5px rgba(var(--accent-rgb), .05); }
 .zm-shabbat-section { display: flex; align-items: center; gap: 7px; padding-top: 4px; }
 .zm-shabbat-section .zm-line-icon { width: 14px; height: 14px; }
 .zm-shabbat-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -323,7 +323,7 @@
 .zm-shabbat-when { margin: 0; font-size: 11px; color: var(--muted-text); text-transform: capitalize; }
 .zm-shabbat-tile h4 { margin: 5px 0 8px; font-size: 13px; font-weight: 500; color: var(--text-dark); }
 .zm-shabbat-time { display: block; margin-bottom: 9px; font-size: 32px; line-height: 1.2; font-weight: 650; letter-spacing: -.6px; font-variant-numeric: tabular-nums; color: var(--primary-blue); }
-:root[data-theme="dark"] .zm-shabbat-time { color: #a4c6ff; }
+:root[data-theme="dark"] .zm-shabbat-time { color: var(--accent-pale); }
 .zm-shabbat-caption { margin: 0; font-size: 11px; line-height: 1.5; color: var(--muted-text); }
 .zm-shabbat-tam { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 3px; border-bottom: 1px solid var(--border-soft); font-size: 12px; color: var(--muted-text); }
 .zm-shabbat-tam strong { font-size: 18px; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--text-dark); }
@@ -347,7 +347,7 @@
 
 /* Semaine — « Panorama » : comparaison, sélection et détail dans la même vue. */
 .zm-week-view { gap: 14px; }
-.zm-week-hero { padding: 16px; border-radius: 19px; box-shadow: none; background: radial-gradient(ellipse at 100% 0%, #2a5db0, transparent 68%), linear-gradient(165deg, #001a4b, #0a2766); }
+.zm-week-hero { padding: 16px; border-radius: 19px; box-shadow: none; background: radial-gradient(ellipse at 100% 0%, var(--accent-hi), transparent 68%), linear-gradient(165deg, var(--accent), var(--accent-2)); }
 .zm-week-hero .zm-hero-top { margin-bottom: 12px; }
 .zm-week-hero .zm-hero-greg { min-width: 0; font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; }
 .zm-week-hero .zm-hero-date { margin: 0; font-size: 23px; line-height: 1.2; font-weight: 650; letter-spacing: -.6px; }
@@ -359,7 +359,7 @@
 .zm-week-view .zm-week-current { padding-inline: 8px; border-radius: 8px; background: var(--selected-tint); }
 .zm-week-view .zm-seg { gap: 3px; border-radius: 12px; }
 .zm-week-view .zm-seg-btn { min-height: 36px; padding: 8px 2px; border-radius: 9px; font-size: 12px; font-weight: 400; }
-.zm-week-view .zm-seg-btn.is-on { font-weight: 650; box-shadow: 0 1px 5px rgba(0,26,75,.05); }
+.zm-week-view .zm-seg-btn.is-on { font-weight: 650; box-shadow: 0 1px 5px rgba(var(--accent-rgb), .05); }
 .zm-week-view .zm-week-wrap { overflow: hidden; border-radius: 16px; box-shadow: none; }
 .zm-week-view .zm-week { table-layout: fixed; font-size: 12px; }
 .zm-week-view .zm-week th { padding: 7px 3px 6px; font-size: 10px; font-weight: 500; text-align: center; vertical-align: bottom; text-transform: none; letter-spacing: 0; }
@@ -396,7 +396,7 @@
 .zm-week-shabbat small { display: block; margin-top: 3px; font-size: 11px; line-height: 1.5; }
 .zm-week-shabbat small b { font-weight: 500; font-variant-numeric: tabular-nums; }
 .zm-week-all:focus-visible, .zm-week-shabbat:focus-visible, .zm-week-view .zm-week-navbtn:focus-visible { outline: 2px solid var(--home-gold, #96621a); outline-offset: 3px; border-radius: 6px; }
-:root[data-theme="dark"] .zm-week-view .zm-week tr.is-selected td, :root[data-theme="dark"] .zm-week-view .zm-week tr.is-selected .zm-week-day { color: #a4c6ff; }
+:root[data-theme="dark"] .zm-week-view .zm-week tr.is-selected td, :root[data-theme="dark"] .zm-week-view .zm-week tr.is-selected .zm-week-day { color: var(--accent-pale); }
 @media (max-width: 360px) {
     .zm-week-hero { padding: 14px; }
     .zm-week-hero .zm-hero-date { font-size: 21px; }
@@ -415,7 +415,7 @@
 /* --- Choix du lieu : la position d'abord, puis « ou », la recherche et les favoris (js/app/zmanim.js, zmPlaceEditor) --- */
 .zm-editor .tool-h { margin: 4px 2px 0; font-size: 16px; font-weight: 700; color: var(--text-dark); }
 .zm-editor .zm-manual summary { font-size: 14px; font-weight: 600; color: var(--muted-text); }
-.zm-gps-main { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 12px 14px; border: 0; border-radius: 16px; background: linear-gradient(165deg, #001a4b 0%, #0a2766 100%); color: #fff; font: inherit; text-align: left; cursor: pointer; box-shadow: var(--card-shadow); }
+.zm-gps-main { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 12px 14px; border: 0; border-radius: 16px; background: linear-gradient(165deg, var(--accent) 0%, var(--accent-2) 100%); color: #fff; font: inherit; text-align: left; cursor: pointer; box-shadow: var(--card-shadow); }
 .zm-gps-main:disabled { cursor: progress; opacity: .85; }
 .zm-gps-main:focus-visible, .zm-gps-row:focus-visible, .zm-follow-row:focus-visible, .zm-sheet button:focus-visible { outline: 2px solid var(--home-gold, #96621a); outline-offset: 2px; }
 .zm-gps-icon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: rgba(254, 214, 91, .18); color: #fed65b; }
@@ -425,7 +425,7 @@
 .zm-gps-text small { font-size: 12.5px; opacity: .78; overflow-wrap: anywhere; }
 .zm-gps-card { border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); box-shadow: var(--card-shadow); overflow: hidden; }
 .zm-gps-row, .zm-follow-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 12px 14px; border: 0; background: none; color: var(--text-dark); font: inherit; text-align: left; cursor: pointer; }
-.zm-gps-row .zm-gps-icon { background: #001a4b; }
+.zm-gps-row .zm-gps-icon { background: var(--accent); }
 .zm-gps-card .zm-gps-text small { color: var(--muted-text); opacity: 1; }
 .zm-follow-row { border-top: 1px solid var(--border-soft); }
 .zm-follow-row .zm-gps-text strong { font-size: 14.5px; }
@@ -460,15 +460,15 @@
 :root[data-theme="dark"] .zm-sheet-found { background: rgba(31, 157, 85, .18); color: #7fd6a4; }
 .zm-sheet-found .zm-line-icon { width: 16px; height: 16px; stroke-width: 2.2; flex: none; }
 .zm-sheet-head { display: flex; align-items: center; gap: 14px; margin: 16px 0 10px; }
-.zm-sheet-icon { display: flex; align-items: center; justify-content: center; flex: none; width: 56px; height: 56px; border-radius: 50%; background: #001a4b; color: #fed65b; }
+.zm-sheet-icon { display: flex; align-items: center; justify-content: center; flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: #fed65b; }
 .zm-sheet-icon .zm-line-icon { width: 26px; height: 26px; }
 .zm-sheet-title { margin: 0; min-width: 0; font-size: 19px; line-height: 1.25; font-weight: 700; color: var(--text-dark); }
 .zm-sheet-text { margin: 0 0 10px; font-size: 14px; line-height: 1.45; color: var(--muted-text); }
 .zm-sheet-list { margin: 0 0 16px; padding: 0; list-style: none; font-size: 13.5px; }
 .zm-sheet-list li { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0; }
 .zm-sheet-list .zm-line-icon { flex: none; width: 16px; height: 16px; margin-top: 2px; color: #1f9d55; stroke-width: 2.2; }
-.zm-sheet-yes { width: 100%; min-height: 50px; border: 0; border-radius: 14px; background: #001a4b; color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
-:root[data-theme="dark"] .zm-sheet-yes { background: #fed65b; color: #001a4b; }
+.zm-sheet-yes { width: 100%; min-height: 50px; border: 0; border-radius: 14px; background: var(--accent); color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+:root[data-theme="dark"] .zm-sheet-yes { background: #fed65b; color: var(--accent); }
 .zm-sheet-no { width: 100%; min-height: 46px; margin-top: 4px; border: 0; background: none; color: var(--muted-text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 @keyframes zm-fade { from { opacity: 0; } }
 @keyframes zm-rise { from { transform: translateY(40px); opacity: 0; } }
@@ -481,4 +481,4 @@
 /* Le message « Nouveau lieu » et son bouton « Annuler » */
 .toast-notification.has-action { pointer-events: auto; }
 .toast-action { margin-left: 6px; padding: 4px 2px; border: 0; background: none; color: #fed65b; font: inherit; font-weight: 700; cursor: pointer; }
-:root[data-theme="dark"] .zm-search-go, :root[data-theme="dark"] .zm-fav-add { color: #8fb8e8; }
+:root[data-theme="dark"] .zm-search-go, :root[data-theme="dark"] .zm-fav-add { color: var(--accent-light); }

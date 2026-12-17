@@ -109,6 +109,10 @@ function quoteShare(c, btn) {
 // Une carte 1080 × 1350 (le format 4:5 des publications et des statuts) : bleu nuit et or comme l'application, la parole (et l'hébreu s'il est court), l'auteur,
 // la source, et « TorahAxe » en pied. La mise en page (coupe des lignes, taille de police) est dans js/quoteImageCore.js ; ici, le dessin.
 const QUOTE_IMG = { w: 1080, h: 1350, margin: 100, gold: '#d4a017', top: '#001a4b', bottom: '#00307a', cream: '#f6f1e3' };
+// La couleur de l'app choisie (Réglages › Apparence › Couleur), lue dans css/style.css ; le bleu nuit si elle manque.
+function appAccent(name, fallback) {
+    try { return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback; } catch (e) { return fallback; }
+}
 const QUOTE_SERIF = "Georgia, 'Times New Roman', serif";
 const QUOTE_HEB_FONT = "'Frank Ruhl Libre', 'SBL Hebrew', 'Times New Roman', serif";
 const QUOTE_SANS = "Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif";
@@ -126,8 +130,8 @@ function quoteDrawImage(c) {
 
     // Le fond : dégradé bleu nuit, léger halo d'or en haut.
     const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, QUOTE_IMG.top);
-    bg.addColorStop(1, QUOTE_IMG.bottom);
+    bg.addColorStop(0, appAccent('--accent', QUOTE_IMG.top));
+    bg.addColorStop(1, appAccent('--accent-2', QUOTE_IMG.bottom));
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
     const glow = ctx.createRadialGradient(W / 2, 0, 0, W / 2, 0, 700);

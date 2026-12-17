@@ -378,7 +378,7 @@ function siyoumDrawImage(entry) {
     const ctx = canvas.getContext('2d');
     const serif = 'Georgia, "Times New Roman", serif';
     const heb = '"HX Frank", "HX Torah", "Times New Roman", serif';
-    ctx.fillStyle = '#001a4b';
+    ctx.fillStyle = (typeof appAccent === 'function') ? appAccent('--accent', '#001a4b') : '#001a4b';
     ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = '#FBFAF7';
     ctx.fillRect(60, 60, W - 120, H - 120);
@@ -390,7 +390,7 @@ function siyoumDrawImage(entry) {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'alphabetic';
     let y = 300;
-    ctx.fillStyle = '#001a4b';
+    ctx.fillStyle = (typeof appAccent === 'function') ? appAccent('--accent', '#001a4b') : '#001a4b';
     ctx.font = '700 150px ' + heb;
     ctx.direction = 'rtl';
     ctx.fillText('סיום', W / 2, y);
@@ -413,7 +413,7 @@ function siyoumDrawImage(entry) {
     ctx.font = '600 30px ' + serif;
     ctx.fillText(t(name ? 'siyoum.lead_named' : 'siyoum.lead').toUpperCase(), W / 2, y);
     y += 100;
-    ctx.fillStyle = '#001a4b';
+    ctx.fillStyle = (typeof appAccent === 'function') ? appAccent('--accent', '#001a4b') : '#001a4b';
     ctx.font = '700 76px ' + serif;
     siyoumWrap(ctx, entry.title, W - 300).forEach(l => { ctx.fillText(l, W / 2, y); y += 88; });
     const he = siyoumHebrewTitle(entry);
