@@ -1,0 +1,93 @@
+// =========================================================================
+// === LISTES DE LIGNES (« listes groupées », à la manière des Réglages de l'iPhone) ===
+// =========================================================================
+// Une carte arrondie, une ligne par élément, un trait fin entre les lignes ; au-dessus, un titre discret en petites capitales (uiListHead), dessous une
+// note grise (uiListFoot). Pas de « Libellé : » suivi de pastilles : la ligne met le libellé à gauche et la valeur (ou l'interrupteur) à droite.
+// Utilisé par le panneau « Choisir le passage » du Tanakh, les Réglages (cartes d'étude, accueil), les rappels des Zmanim et la Kabbale.
+// Styles : css/style.css, « Listes de lignes ». Tout le texte passe par textContent.
+
+function uiNode(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
+}
+
+// « Michna Yomit (deux michnayot par jour) » → { title: 'Michna Yomit', sub: 'Deux michnayot par jour' } : la parenthèse finale passe en sous-titre.
+function uiSplitParen(text) {
+    const m = /^(.*?)\s*\((.+)\)\s*$/.exec(String(text || '').trim());
+    if (!m) return { title: String(text || '').trim(), sub: '' };
+    return { title: m[1], sub: m[2].charAt(0).toUpperCase() + m[2].slice(1) };
+}
+
+function uiList(extraClass) { return uiNode('div', 'ui-list' + (extraClass ? ' ' + extraClass : '')); }
+function uiListHead(text) { return uiNode('p', 'ui-list-head', text); }
+function uiListFoot(text) { return uiNode('p', 'ui-list-foot', text); }
+
+// Le titre et son sous-titre (facultatif), dans la colonne de gauche d'une ligne.
+function uiRowText(title, sub) {
+    const box = uiNode('span', 'ui-row-text');
+    box.appendChild(uiNode('span', 'ui-row-title', title));
+    if (sub) box.appendChild(uiNode('span', 'ui-row-sub', sub));
+    return box;
+}
+
+// Une ligne avec un interrupteur à droite : { title, sub, checked, onChange(checked), id }. Toute la ligne est touchable (label).
+function uiSwitchRow(o) {
+    const row = uiNode('label', 'ui-row');
+    row.appendChild(uiRowText(o.title, o.sub));
+    const box = uiNode('input', 'ui-switch');
+    box.type = 'checkbox';
+    box.setAttribute('role', 'switch');
+    if (o.id) box.id = o.id;
+    box.checked = !!o.checked;
+    box.onchange = () => o.onChange(box.checked);
+    row.appendChild(box);
+    return row;
+}
+
+// Une ligne qui mène ailleurs : { title, sub, onClick, id } ; un chevron à droite.
+function uiLinkRow(o) {
+    const row = uiNode('button', 'ui-row is-link');
+    row.type = 'button';
+    if (o.id) row.id = o.id;
+    row.appendChild(uiRowText(o.title, o.sub));
+    row.onclick = o.onClick;
+    return row;
+}
+
+// Une ligne « libellé → valeur » qui mène ailleurs : le libellé gris à gauche, la valeur en gras à droite, un chevron (haftarot du Tanakh).
+function uiValueRow(label, value, onClick) {
+    const row = uiNode('button', 'ui-row is-link is-value');
+    row.type = 'button';
+    row.appendChild(uiNode('span', 'ui-row-label', label));
+    row.appendChild(uiNode('span', 'ui-row-value', value));
+    row.onclick = onClick;
+    return row;
+}
+
+// Une ligne avec une liste déroulante à droite : { id, title, sub, options: [[valeur, texte]], value, onChange(valeur) }.
+// La valeur choisie s'affiche en bleu, suivie d'un petit chevron ; le titre est l'étiquette de la liste.
+function uiSelectRow(o) {
+    const row = uiNode('div', 'ui-row has-select');
+    const text = uiRowText(o.title, o.sub);
+    const label = uiNode('label', 'ui-row-text');
+    label.append(...text.childNodes);
+    label.htmlFor = o.id;
+    row.appendChild(label);
+    const select = uiNode('select', 'ui-row-select');
+    select.id = o.id;
+    o.options.forEach(([value, txt]) => {
+        const opt = document.createElement('option');
+        opt.value = String(value);
+        opt.textContent = txt;
+        select.appendChild(opt);
+    });
+    select.value = String(o.value);
+    select.onchange = () => o.onChange(select.value);
+    row.appendChild(select);
+    const chev = uiNode('span', 'ui-row-chev', '⌄');
+    chev.setAttribute('aria-hidden', 'true');
+    row.appendChild(chev);
+    return row;
+}
