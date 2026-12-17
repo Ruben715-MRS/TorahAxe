@@ -6,7 +6,7 @@
 // l'ouverture et gardé hors ligne par le service worker) ; la charte d'écriture dans docs/recits-charte.md.
 // Trois portes d'entrée : la carte de l'accueil (le récit à lire ou à reprendre, selon le profil, voir recitsCard dans
 // js/viewProfileCore.js), le groupe « Lire » de l'Atelier, et la liste des récits. À la fin d'un récit : un quiz
-// chronologique sur ses grandes dates (une session de révision, voir revisionKind = 'recit' dans js/app/navigation.js).
+// chronologique sur ses grandes dates (une frise faite des événements du récit), et les frises que le récit cite (voir recitFriseLinks).
 // Tout le texte d'un récit passe par textContent : aucun HTML venu d'un fichier n'est injecté.
 
 let recitsCatalog = null;
@@ -15,7 +15,6 @@ let recitCurrent = null;       // le récit ouvert (objet complet)
 let recitCurrentEntry = null;  // son entrée du catalogue
 let recitChapter = 0;
 let recitsListReturn = 'screen-categories';
-let recitQuizEvents = [];      // les événements du quiz de fin, rejoués tels quels (voir navigation.js)
 let recitScrollTimer = null;
 
 const RECITS_SIZES = ['s', 'm', 'l', 'xl'];
@@ -423,13 +422,17 @@ function recitEnd(recit) {
     quiz.type = 'button';
     quiz.onclick = () => startRecitQuiz();
     end.appendChild(quiz);
-    (recit.themes || []).forEach(themeId => {
-        const loc = recitFindTheme(themeId);
-        if (!loc) return;
-        const btn = recitEl('button', 'btn btn-secondary recit-end-btn', t('recits.play_theme', { theme: loc.theme.nom }));
-        btn.type = 'button';
-        btn.onclick = () => openThemeAt(loc.categoryIndex, loc.subcategoryIndex, loc.themeIndex);
-        end.appendChild(btn);
+    // Les frises de TorahAxe que le récit cite : un bouton chacune, ajouté une fois les frises chargées (data/frises-themes.json), à cette place.
+    const themesBox = recitEl('div', 'recit-end-themes');
+    end.appendChild(themesBox);
+    recitFriseLinks(recit).then(found => {
+        if (!found) return;
+        found.themes.forEach(theme => {
+            const btn = recitEl('button', 'btn btn-secondary recit-end-btn', t('recits.play_theme', { theme: theme.nom }));
+            btn.type = 'button';
+            btn.onclick = () => recitPlayFrise(theme);
+            themesBox.appendChild(btn);
+        });
     });
     const list = recitEl('button', 'btn btn-secondary recit-end-btn', t('recits.back_list'));
     list.type = 'button';
@@ -450,9 +453,15 @@ let recitFicheOpener = null;
 function recitOpenLink(kind, id, opener) {
     if (kind === 'fiche') { recitOpenFiche(id, opener); return; }
     if (kind === 'evt') {
-        const item = recitFindEvent(id);
-        if (!item) { showToast(t('recits.unavailable')); return; }
-        openModal(item.event, Object.assign({}, item, { hideRedraw: true }));
+        // L'événement, s'il est dans une frise de TorahAxe : sa fiche (date, axe, article). Sinon, il n'existe que dans HistoriAxe.
+        const recit = recitCurrent;
+        recitFriseLinks(recit).then(found => {
+            if (recit !== recitCurrent) return;
+            const evt = found && found.event(id);
+            if (!evt) { showToast(t('recits.unavailable')); return; }
+            recitFicheOpener = opener || null;
+            openEventFiche(evt);
+        });
     }
 }
 
@@ -501,35 +510,31 @@ function recitCloseFiche() {
     recitFicheOpener = null;
 }
 
-function recitFindEvent(id) {
-    if (typeof getAllEventsWithLocation !== 'function') return null;
-    return getAllEventsWithLocation().find(item => item.event && item.event.id === id) || null;
+// Ce que le récit retrouve dans les frises de TorahAxe (RecitsCore.friseLinks) ; null si les frises n'ont pas pu être chargées.
+function recitFriseLinks(recit) {
+    if (!recit || typeof friseThemesLoad !== 'function') return Promise.resolve(null);
+    return friseThemesLoad().then(themes => RecitsCore.friseLinks(recit, themes)).catch(() => null);
 }
 
-function recitFindTheme(themeId) {
-    if (typeof getAllEventsWithLocation !== 'function') return null;
-    const item = getAllEventsWithLocation().find(it => it.theme && it.theme.id === themeId);
-    return item || null;
+// Une frise lancée depuis la fin du récit : « Retour » et la fin de partie ramènent au récit, à l'endroit où on l'a laissé.
+function recitPlayFrise(theme) {
+    const screen = document.getElementById('screen-recit');
+    recitMarkFinished();
+    recitSavePosition(recitScrollRatio(screen));
+    openFriseTheme(theme, 'screen-recit');
 }
 
 // --- Le quiz de fin ---------------------------------------------------------------------------------------------
-// Une session de révision sur les événements du récit : l'écran des modes, puis le jeu choisi ; « Retour » ramène au récit.
+// Une frise faite des seuls événements du récit qu'on retrouve dans les frises de TorahAxe (au moins trois).
 function startRecitQuiz() {
-    if (!recitCurrent) return;
-    recitMarkFinished();
-    const events = (recitCurrent.evenements || []).map(id => recitFindEvent(id)).filter(Boolean).map(item => item.event);
-    if (events.length < 3) { showToast(t('recits.quiz_unavailable')); return; }
-    const screen = document.getElementById('screen-recit');
-    recitSavePosition(recitScrollRatio(screen));
-    recitQuizEvents = events;
-    revisionKind = 'recit';
-    revisionRequestedSize = events.length;
-    revisionMode = true;
-    favoritesMode = false;
-    dailyChallengeMode = false;
-    weeklyChallengeMode = false;
-    revisionEvents = shuffleArray(events.slice());
-    showScreen('screen-modes', 'forward');
+    const recit = recitCurrent;
+    if (!recit) return;
+    recitFriseLinks(recit).then(found => {
+        if (recit !== recitCurrent) return;
+        const events = found ? found.events : [];
+        if (events.length < 3) { recitMarkFinished(); showToast(t('recits.quiz_unavailable')); return; }
+        recitPlayFrise({ id: 'recit_' + recit.id, nom: t('recits.quiz_title', { titre: recit.titre }), difficulte: 1, events: events.slice() });
+    });
 }
 
 function recitApplySize(size) {
