@@ -262,7 +262,8 @@
         for (var i = 0; i <= days; i++) {
             var z = zOf(i), next = zOf(i + 1);
             add('shacharit', 'Chaharit', Z.rounded(z, 'alot'), Z.rounded(z, 'tefilaGra'), 'Fin de la Téfila', point(Z.rounded(z, 'chatzot'), 'Midi solaire'));
-            add('mincha', 'Minha', Z.rounded(z, 'minchaGedola'), Z.rounded(z, 'shkia'), 'Coucher du soleil', null);
+            // Réglage « Fin de Minha » : après le coucher, un délai d'après-coup jusqu'à 13,5 min. zmaniyot (Bein hachémachot).
+            add('mincha', 'Minha', Z.rounded(z, 'minchaGedola'), Z.rounded(z, 'shkia'), 'Coucher du soleil', point(Z.rounded(z, 'minchaLate'), 'Bein hachémachot'));
             add('arvit', 'Arvit', Z.rounded(z, 'tzeit'), Z.rounded(z, 'chatzotLayla'), 'Hatsot laïla', point(Z.rounded(next, 'alot'), 'Aube'));
         }
         return out.sort(function (a, b) { return a.start - b.start; });

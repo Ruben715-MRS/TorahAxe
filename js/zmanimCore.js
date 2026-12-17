@@ -148,7 +148,7 @@
     var MISHEYAKIR_OPINIONS = { deg11: 11, deg102: 10.2, alot6: 0 };   // alot6 : 6 minutes zmaniyot après l'aube (voir zmanim)
 
     // tzeit : la sortie des étoiles ; havdalah : la fin de Chabbat et des fêtes ; rabbenuTam : la nuit de Rabénou Tam.
-    var DEFAULTS = { elevation: 'yes', dawn: 'deg161', maBasis: 'deg161', tzeit: 'deg7083', havdalah: 'deg85', rabbenuTam: 'deg161', misheyakir: 'deg11', guedola: 'lahumra', chatzotLayla: 'chatzot12', candles: 'auto' };
+    var DEFAULTS = { elevation: 'yes', dawn: 'deg161', maBasis: 'deg161', tzeit: 'deg7083', havdalah: 'deg85', rabbenuTam: 'deg161', misheyakir: 'deg11', guedola: 'lahumra', chatzotLayla: 'chatzot12', candles: 'auto', minchaEnd: 'shkia' };
 
     // Les profils : un jeu d'opinions qui va ensemble, selon l'autorité suivie (fiche « Zmanim Diffusion », Siddour Maguen Avot).
     //  posen : les défauts (degrés sous l'horizon) ; ovadia : minutes zmaniyot (« proportionnelles ») et Minha Guedola une demi-heure zmanit après midi.
@@ -252,9 +252,11 @@
             out.plag = seaRise + 10.75 * gra;
             out.plagMa = out.tzeit === null ? null : out.tzeit - 1.25 * gra;   // Plag selon Magen Avraham : 1 h 15 (zmanit du Gra) avant la sortie des étoiles choisie
             out.chatzotLayla = out.chatzot + 12 * HOUR;
+            // Fin de Minha a posteriori (réglage « minchaEnd ») : 13,5 minutes zmaniyot après le coucher visible (Yalkout Yossef). null : le coucher seul.
+            out.minchaLate = o.minchaEnd === 'zm135' && shkia !== null ? shkia + 13.5 * gra / 60 : null;
             if (o.chatzotLayla === 'stars6') out.chatzotLayla = out.tzeit === null ? null : out.tzeit + 6 * HOUR;   // Breslev : 6 heures après la sortie des étoiles
         } else {
-            ['shemaGra', 'tefilaGra', 'chatzot', 'minchaGedola', 'minchaKetana', 'plag', 'plagMa', 'chatzotLayla'].forEach(function (k) { out[k] = null; });
+            ['shemaGra', 'tefilaGra', 'chatzot', 'minchaGedola', 'minchaKetana', 'plag', 'plagMa', 'minchaLate', 'chatzotLayla'].forEach(function (k) { out[k] = null; });
         }
         if (maDawn !== null && maDusk !== null) {
             var ma = (maDusk - maDawn) / 12;
@@ -305,7 +307,7 @@
     // Le sens d'arrondi de chaque horaire (voir l'en-tête) : prudence.
     var ROUNDING = {
         alot: 'ceil', misheyakir: 'ceil', netz: 'ceil', shemaMa: 'floor', shemaGra: 'floor', tefilaMa: 'floor', tefilaGra: 'floor',
-        chatzot: 'round', minchaGedola: 'ceil', minchaKetana: 'ceil', plag: 'ceil', plagMa: 'ceil', shemaNight: 'ceil', fastEnd: 'ceil', shkia: 'floor', tzeit: 'ceil', rabbenuTam: 'ceil',
+        chatzot: 'round', minchaGedola: 'ceil', minchaKetana: 'ceil', plag: 'ceil', plagMa: 'ceil', shemaNight: 'ceil', fastEnd: 'ceil', shkia: 'floor', minchaLate: 'floor', tzeit: 'ceil', rabbenuTam: 'ceil',
         chatzotLayla: 'round', candles: 'floor', havdalah: 'ceil'
     };
     function rounded(z, key) { return roundMinute(z[key], ROUNDING[key] || 'round'); }

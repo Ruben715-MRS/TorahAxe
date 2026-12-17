@@ -69,6 +69,7 @@ const ZM_SETTINGS = [
     ['misheyakir', ['deg11', 'alot6', 'deg102']],
     ['maBasis', ['deg161', 'prop72', 'min72', 'min90', 'deg19', 'deg18']],
     ['guedola', ['lahumra', 'halfHour', 'fixed30']],
+    ['minchaEnd', ['shkia', 'zm135']],
     ['tzeit', ['deg7083', 'deg85', 'zm135', 'min30', 'min40', 'min42']],
     ['havdalah', ['deg85', 'deg7083', 'min30', 'min42', 'min50', 'min72']],
     ['rabbenuTam', ['deg161', 'prop72', 'min72']],

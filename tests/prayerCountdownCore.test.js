@@ -82,3 +82,23 @@ test('compteur : rouge progressif avant une fin, jamais avant une ouverture', ()
     assert.equal(P.urgency(P.select(windows, morning.late.end), afternoon.start - 1), 0);
     assert.equal(P.urgency(P.select(windows, morning.end), morning.end), 1);
 });
+
+test('compteur : réglage « Fin de Minha » à 13,5 min. zmaniyot, après-coup après le coucher', () => {
+    const zLate = i => Z.zmanim(MARSEILLE, 2026, 11, 18 + i, { minchaEnd: 'zm135' });
+    const z = zLate(1);
+    // 13,5 minutes zmaniyot après le coucher visible (arrondi vers le bas, par prudence).
+    assert.equal(Z.rounded(z, 'minchaLate'), Math.floor((z.shkia + 13.5 * z.shaaGra * 60000 / 60) / 60000) * 60000);
+    const list = W.tefilotOf(zLate, 2, MARSEILLE.tz);
+    const mincha = list.find(w => w.key === 'mincha' && w.start >= Date.UTC(2026, 10, 19) && w.start < Date.UTC(2026, 10, 20));
+    assert.equal(mincha.end, Z.rounded(z, 'shkia'));
+    assert.equal(mincha.late.end, Z.rounded(z, 'minchaLate'));
+    assert.equal(mincha.late.label, 'Bein hachémachot');
+    const late = P.select(list, mincha.end);
+    assert.equal(late.phase, 'late');
+    assert.equal(late.prayer.key, 'mincha');
+    assert.equal(late.target, mincha.late.end);
+    assert.equal(P.select(list, mincha.late.end).prayer.key, 'arvit');
+    // Par défaut, pas de délai : la fin reste le coucher du soleil.
+    assert.equal(afternoon.late, null);
+    assert.equal(Z.zmanim(MARSEILLE, 2026, 11, 19, {}).minchaLate, null);
+});
