@@ -418,7 +418,7 @@ function benTextsPanel() {
         card.appendChild(benNode('p', 'tool-small', def.trad));
         panel.appendChild(card);
     });
-    const open = benNode('button', 'tool-history-chip', t('tools.ben_open_siddur'));
+    const open = benNode('button', 'action-btn-wide', t('tools.ben_open_siddur'));
     open.type = 'button';
     open.id = 'ben-open-siddur';
     open.onclick = () => benOpenSiddur(['birkhot-hanehenin'], 'Birkhot haNéhénin');
