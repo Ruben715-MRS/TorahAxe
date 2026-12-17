@@ -222,6 +222,7 @@
 .sd-rub.is-on { color: var(--text-dark); }
 .sd-rub.is-off { opacity: 0.6; }
 /* Dans le texte : une consigne en petit passe en police d'interface ; un texte de prière en petit garde presque sa taille et sa couleur. */
+.sd-seg .sd-small-rub.sd-rub-line { display: block; text-align: left; direction: ltr; margin-bottom: 4px; }
 .sd-seg .sd-small-rub { font-family: var(--font-main); font-size: 0.56em; color: var(--muted-text); }
 .sd-seg .sd-small-text { font-size: 0.9em; color: var(--text-dark); line-height: inherit; }
 .sd-seg .sd-small-text .sd-small-text { font-size: 1em; }
