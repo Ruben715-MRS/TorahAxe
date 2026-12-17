@@ -3318,7 +3318,12 @@ const SD_DAY_RULES = [
     { id: 'chacharit-apres-alenou', head: /^יש נוהגים לומר פסוקים אלו/, fold: true, label: 'Versets « Vayomer im chamoa’ »', intro: 'Versets de guérison et de longue vie. Certains ont l’habitude de les réciter après la prière, puis les psaumes qui suivent.', until: /^יש האומרים מזמור זה/ },
     { id: 'chacharit-apres-alenou', head: /^יש האומרים מזמור זה/, fold: true, label: 'Psaume 27', intro: '« LéDavid Adonaï ori ». Certains ne récitent ce psaume qu’entre Roch ’Hodech Eloul et Hocha’ana Raba.', on: c => sdElulToHoshanaRabba(c), until: /^קדיש יהא שלמא/ },
     { id: 'chacharit-apres-alenou', head: /^קדיש יהא שלמא/, fold: true, label: 'Kaddich Yé Chélama', intro: 'On le dit si l’on a récité les versets ci-dessus (et, selon la période, le psaume 27).', until: /^מזמורים לשמירת חיילי ישראל/ },
-    { id: 'chacharit-apres-alenou', head: /^מזמורים לשמירת חיילי ישראל/, fold: true, label: 'Téhilim pour les ’Hayalim', intro: 'Pour les soldats d’Israël. Lecture quotidienne de certaines communautés après Cha’harit : les psaumes 130, 121 et 20, puis la prière pour nos frères captifs ou en détresse.', toEnd: true }
+    { id: 'chacharit-apres-alenou', head: /^מזמורים לשמירת חיילי ישראל/, fold: true, label: 'Téhilim pour les ’Hayalim', intro: 'Pour les soldats d’Israël. Lecture quotidienne de certaines communautés après Cha’harit : les psaumes 130, 121 et 20, puis la prière pour nos frères captifs ou en détresse.', toEnd: true },
+    // Avant de partir (fin du Chaharit de semaine) : un court moment d'étude, que chacun fait ou non selon son usage ; chaque passage est donc replié, sous son nom.
+    { id: 'chacharit-avant-de-partir', head: /^משה קבל תורה מסיני/, fold: true, label: 'Moché kibel Tora (Pirké Avot)', intro: 'Quelques paroles de Torah écrite et de Torah orale, à étudier avant de quitter la synagogue.', until: /^משניות לשבת וליום טוב/ },
+    { id: 'chacharit-avant-de-partir', head: /^משניות לשבת וליום טוב/, fold: true, label: 'Michnayot de Chabbat et de Yom Tov', intro: 'Une michna sur le Chabbat (« Yétsiot haChabbat ») et une sur Yom Tov (l’œuf pondu un jour de fête).', until: /^תנא דבי אליהו/ },
+    { id: 'chacharit-avant-de-partir', head: /^תנא דבי אליהו/, fold: true, label: 'Tana dévé Eliyahou', intro: 'Celui qui étudie les lois chaque jour est assuré d’avoir part au monde à venir ; puis, les sages augmentent la paix dans le monde.', until: /^רבי חנניא בן עקשיא/ },
+    { id: 'chacharit-avant-de-partir', head: /^רבי חנניא בן עקשיא/, fold: true, label: 'Rabbi ’Hanania ben ’Akachya', intro: 'La michna qui conclut le traité Makkot, et que l’on dit à la fin de l’étude.', toEnd: true }
 ];
 // Le jour de Hanouka (1 à 8) : le 25 Kislev est le 1er.
 function sdHanukkahDay(c) {
