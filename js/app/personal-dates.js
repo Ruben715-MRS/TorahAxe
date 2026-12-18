@@ -268,6 +268,7 @@ function datesNewForm(item, prefill) {
         mode: item && !item.civil ? 'hebrew' : 'civil',
         civil: '', after: false, hDay: 1, hMonth: 'Tishri', hYear: HebrewCalendarCore.hebrewFromFixed(datesTodayFixed()).year,
         sex: item && item.sex ? item.sex : (p.sex || ''), adar: item && item.adar ? item.adar : 'rite', bothDays: !!(item && item.bothDays),
+        stone: item && item.stone ? item.stone.year + '-' + String(item.stone.month).padStart(2, '0') + '-' + String(item.stone.day).padStart(2, '0') : '', kaddishFrom: item && item.kaddishFrom === 'death' ? 'death' : 'burial',
         burial: item && item.burial ? item.burial.year + '-' + String(item.burial.month).padStart(2, '0') + '-' + String(item.burial.day).padStart(2, '0') : '', parent: !!(item && item.parent),
         eve: item ? item.remind.eve : type === 'hazkara', morning: item ? item.remind.morning : type !== 'hazkara', note: item && item.note ? item.note : '', error: ''
     };
@@ -379,7 +380,20 @@ function datesRenderFormNow() {
         burial.onchange = () => { f.burial = burial.value; datesRenderSteps(); };
         body.appendChild(dField(t('dates.f_burial'), burial));
         body.appendChild(dEl('p', 'tool-small', t('dates.f_burial_note', { term: datesTerm() })));
-        body.appendChild(dCheck(t('dates.f_parent'), f.parent, v => { f.parent = v; datesRenderSteps(); }));
+        const kaddishBox = dEl('div', 'dates-kaddish-from');
+        const kaddishDraw = () => {
+            toolClear(kaddishBox);
+            if (!f.parent) return;
+            kaddishBox.appendChild(dEl('div', 'settings-label', t('dates.f_kaddish_from')));
+            kaddishBox.appendChild(dSegment([['burial', t('dates.f_kaddish_burial')], ['death', t('dates.f_kaddish_death')]], f.kaddishFrom, v => { f.kaddishFrom = v; kaddishDraw(); datesRenderSteps(); }, t('dates.f_kaddish_from')));
+        };
+        body.appendChild(dCheck(t('dates.f_parent'), f.parent, v => { f.parent = v; kaddishDraw(); datesRenderSteps(); }));
+        kaddishDraw();
+        body.appendChild(kaddishBox);
+        const stone = document.createElement('input');
+        stone.type = 'date'; stone.className = 'dates-input'; stone.value = f.stone;
+        stone.onchange = () => { f.stone = stone.value; datesRenderSteps(); };
+        body.appendChild(dField(t('dates.f_stone'), stone));
         body.appendChild(steps);
     } else datesStepsBox = null;
     datesRenderFields(fieldsBox, derivedBox);
@@ -517,9 +531,11 @@ function datesFormDraft() {
     const f = datesForm;
     const h = f ? datesFormHebrew(f) : null;
     if (!h) return null;
-    const raw = { type: 'hazkara', name: f.name || '-', hebrew: h, parent: f.parent, adar: f.adar !== 'rite' ? f.adar : undefined, bothDays: f.bothDays };
+    const raw = { type: 'hazkara', name: f.name || '-', hebrew: h, parent: f.parent, kaddishFrom: f.kaddishFrom, adar: f.adar !== 'rite' ? f.adar : undefined, bothDays: f.bothDays };
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f.burial);
     if (m) raw.burial = { year: Number(m[1]), month: Number(m[2]), day: Number(m[3]) };
+    const sm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f.stone);
+    if (sm) raw.stone = { year: Number(sm[1]), month: Number(sm[2]), day: Number(sm[3]) };
     if (f.mode === 'civil') { const c = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f.civil); if (c) raw.civil = { year: Number(c[1]), month: Number(c[2]), day: Number(c[3]), after: f.after }; }
     return PersonalDatesCore.normalizeStore({ items: [raw] }).items[0] || null;
 }
@@ -550,8 +566,9 @@ function datesStepsList(m, today) {
         val.appendChild(dEl('small', '', st.end ? datesShortHebrew(st.fixed) + ' – ' + datesShortHebrew(st.end) : datesShortHebrew(st.fixed)));
         line.appendChild(val);
         row.appendChild(line);
+        if (st.cancelledBy) row.appendChild(dEl('p', 'dates-step-warn', t('dates.step_' + st.id + '_cancelled', { feast: t('dates.moed_' + st.cancelledBy) })));
         const info = datesOptT('dates.step_' + st.id + '_info_' + m.rite) || datesOptT('dates.step_' + st.id + '_info');
-        if (info) row.appendChild(dEl('p', 'dates-step-info', info));
+        if (info && !st.cancelledBy) row.appendChild(dEl('p', 'dates-step-info', info));
         if (st.cemetery) row.appendChild(dEl('p', 'dates-step-cem', datesCemeteryText(st, m.rite)));
         list.appendChild(row);
     });
@@ -585,7 +602,9 @@ function datesSubmitForm() {
         if (f.bothDays && h.day === 30) raw.bothDays = true;
         const b = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f.burial);
         if (b) raw.burial = { year: Number(b[1]), month: Number(b[2]), day: Number(b[3]) };
-        if (f.parent) raw.parent = true;
+        if (f.parent) { raw.parent = true; if (f.kaddishFrom === 'death') raw.kaddishFrom = 'death'; }
+        const sm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f.stone);
+        if (sm) raw.stone = { year: Number(sm[1]), month: Number(sm[2]), day: Number(sm[3]) };
     }
     const store = datesStore();
     if (!f.id && store.items.length >= PersonalDatesCore.MAX_ITEMS) { f.error = t('dates.err_full'); datesRenderForm(); return; }

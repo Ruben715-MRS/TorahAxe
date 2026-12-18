@@ -151,8 +151,12 @@
     //  - Jours où l'on ne va pas au cimetière : Chabbat, fêtes, 'Hol Hamoed ; on évite aussi Roch 'Hodech, 'Hanouka et Pourim. Le septième jour tombe Chabbat : on y va le dimanche, pas le
     //    vendredi ; il tombe Roch 'Hodech, 'Hanouka ou Pourim : on y va plus tard ('Hazon Ovadia). Pour la Azkara, Yalkout Yossef (Avélout p. 628-632) permet Roch 'Hodech, 'Hanouka,
     //    Pourim et Nissan si l'on ne pleure pas ; sinon on y va avant. Le mois de Nissan : certains l'évitent, Rav Ovadia le permet (la Azkara, les 7e et 30e jours).
-    //  - Une fête (Roch Hachana, Kippour, Pessa'h, Chavou'ot, Souccot) pendant les trente jours peut écourter ou annuler la Chiv'a ou les Chloshim (Choulhan Aroukh, Yoré Dé'a 399) :
-    //    l'application ne fait pas ce calcul, elle avertit.
+    //  - Une fête pendant le deuil (Choulhan Aroukh, Yoré Dé'a 399:1-2) : Roch Hachana, Kippour, Souccot, Chemini Atséret, Pessa'h et Chavou'ot qui commencent après l'enterrement, avant la fin
+    //    des sept jours, ANNULENT la Chiv'a : elle s'achève la veille de la fête (on se lève et l'on va au cimetière avant la fête) et les jours de la fête comptent pour les Chlochim, qui gardent
+    //    leur date. Si la Chiv'a était déjà finie, Souccot, Chemini Atséret, Pessa'h et Chavou'ot ANNULENT les Chlochim, qui s'achèvent la veille de la fête. Roch Hachana et Kippour pour les
+    //    Chlochim, et toute autre combinaison de fêtes, ne sont pas calculés : l'application avertit (`moed`). À FAIRE RELIRE PAR UN RAV.
+    //  - Le kaddich de onze mois se compte, au choix, depuis l'enterrement (par défaut) ou depuis le décès (`kaddishFrom`). La pose de la pierre tombale : la date est choisie par la personne
+    //    (l'usage varie, souvent entre onze mois et un an) ; l'application ne fait que dire si le jour est un jour de cimetière.
     var MOED_IDS = ['rosh', 'kippour', 'souccot', 'chemini', 'pessah', 'chavouot'];
 
     // La date d'un jour fixe, n mois hébraïques plus tard (le même quantième ; le dernier jour du mois s'il n'existe pas). Les années embolismiques comptent leurs treize mois.
@@ -212,11 +216,30 @@
             return { fixed: fixed, reason: reason, shifted: false };
         }
         steps.push({ id: 'burial', fixed: burial });
-        var chiva = burial + 6, chloshim = burial + 29;
-        steps.push({ id: 'chiva', fixed: chiva, cemetery: visit(chiva, true) });
-        steps.push({ id: 'chloshim', fixed: chloshim, cemetery: visit(chloshim, true) });
+        // Les fêtes qui annulent la Chiv'a ou les Chlochim.
+        var by = HC.hebrewFromFixed(burial).year, feastList = HC.feastsOf(by, !!opts.israel, false).concat(HC.feastsOf(by + 1, !!opts.israel, false)).filter(function (f) { return MOED_IDS.indexOf(f.id) >= 0; }).sort(function (a, b) { return a.fixed - b.fixed; });
+        var chiva = burial + 6, chloshim = burial + 29, chivaBy = null, chloshimBy = null, used = {};
+        var cutChiva = feastList.filter(function (f) { return f.fixed > burial && f.fixed <= burial + 6; })[0];
+        if (cutChiva) { chiva = cutChiva.fixed - 1; chivaBy = cutChiva; used[cutChiva.id] = true; }
+        else {
+            var cutChloshim = feastList.filter(function (f) { return f.id !== 'rosh' && f.id !== 'kippour' && f.fixed > burial + 6 && f.fixed <= burial + 29; })[0];
+            if (cutChloshim) { chloshim = cutChloshim.fixed - 1; chloshimBy = cutChloshim; used[cutChloshim.id] = true; }
+        }
+        // La visite d'une étape annulée : le dernier jour possible avant la fête (la veille, sinon plus tôt), à défaut le premier jour possible après.
+        function visitBefore(feast) {
+            var f = feast.fixed - 1;
+            while (AVOIDED.indexOf(cemeteryAvoid(f, opts.israel)) >= 0 && f > burial) f--;
+            if (AVOIDED.indexOf(cemeteryAvoid(f, opts.israel)) >= 0) { var g = nextCemeteryDay(feast.last + 1, opts.israel); return { fixed: g, reason: 'moed', shifted: true }; }
+            return { fixed: f, reason: f !== feast.fixed - 1 ? cemeteryAvoid(feast.fixed - 1, opts.israel) : null, shifted: f !== feast.fixed - 1 };
+        }
+        var chivaStep = { id: 'chiva', fixed: chiva, cemetery: chivaBy ? visitBefore(chivaBy) : visit(chiva, true) };
+        if (chivaBy) chivaStep.cancelledBy = chivaBy.id;
+        var chloshimStep = { id: 'chloshim', fixed: chloshim, cemetery: chloshimBy ? visitBefore(chloshimBy) : visit(chloshim, true) };
+        if (chloshimBy) chloshimStep.cancelledBy = chloshimBy.id;
+        steps.push(chivaStep, chloshimStep);
+        if (item.stone) { var sf = fixedOfCivil(item.stone); steps.push({ id: 'stone', fixed: sf, cemetery: visit(sf, true) }); }
         if (item.parent) {
-            var m11 = addHebrewMonths(burial, 11) - 1;
+            var m11 = addHebrewMonths(item.kaddishFrom === 'death' ? deathFixed : burial, 11) - 1;
             steps.push({ id: 'kaddish11', fixed: m11, cemetery: visit(m11, true) });
             if (rite === 'sefarade') steps.push({ id: 'pause', fixed: m11 + 1, end: m11 + 7 });
             steps.push({ id: 'year12', fixed: addHebrewMonths(burial, 12) - 1 });
@@ -225,10 +248,10 @@
         if (first) steps.push({ id: 'azkara', fixed: first.fixed, years: first.years, cemetery: visit(first.fixed, false) });
         steps.sort(function (a, b) { return a.fixed - b.fixed; });
         var moed = [];
-        HC.feastsOf(HC.hebrewFromFixed(burial).year, !!opts.israel, false).concat(HC.feastsOf(HC.hebrewFromFixed(burial).year + 1, !!opts.israel, false)).forEach(function (f) {
-            if (MOED_IDS.indexOf(f.id) >= 0 && f.last >= burial && f.fixed <= chloshim && moed.indexOf(f.id) < 0) moed.push(f.id);
+        feastList.forEach(function (f) {
+            if (!used[f.id] && f.last >= burial && f.fixed <= burial + 29 && moed.indexOf(f.id) < 0) moed.push(f.id);
         });
-        return { from: from, burial: burial, rite: rite, steps: steps, moed: moed };
+        return { from: from, burial: burial, rite: rite, kaddishFrom: item.kaddishFrom === 'death' ? 'death' : 'burial', steps: steps, moed: moed };
     }
 
     // Les étapes du deuil à venir dans les `days` jours, pour toutes les Hazkarot : [{ item, step, fixed (le jour de l'étape, ou du cimetière s'il est déplacé), inDays }].
@@ -267,7 +290,8 @@
 
     // --- Le registre ----------------------------------------------------------------------------------------------------------------------------
     // { v: 1, items: [{ id, type, name, hebrew: { day, month, year }, civil?: { year, month, day, after }, sex?, adar?, bothDays?, burial?: { year, month, day } (date civile de l'enterrement, Hazkara),
-    //   parent? (un père ou une mère : kaddich et deuil de douze mois), remind: { eve, morning }, note? }], eveAt: 'shkia' | 'tzeit' }
+    //   parent? (un père ou une mère : kaddich et deuil de douze mois), kaddishFrom? ('death' : les onze mois de kaddich comptés depuis le décès ; sinon depuis l'enterrement),
+    //   stone? (date civile prévue pour la pose de la pierre tombale), remind: { eve, morning }, note? }], eveAt: 'shkia' | 'tzeit' }
     function emptyStore() { return { v: 1, items: [], eveAt: 'shkia' }; }
 
     function cleanItem(raw, i) {
@@ -284,7 +308,9 @@
         if (raw.type === 'hazkara') {
             var b = raw.burial;
             if (b && Number.isInteger(b.year) && Number.isInteger(b.month) && Number.isInteger(b.day) && HC.isSupportedGregorian(b.year, b.month, b.day)) item.burial = { year: b.year, month: b.month, day: b.day };
-            if (raw.parent === true) item.parent = true;
+            if (raw.parent === true) { item.parent = true; if (raw.kaddishFrom === 'death') item.kaddishFrom = 'death'; }
+            var st = raw.stone;
+            if (st && Number.isInteger(st.year) && Number.isInteger(st.month) && Number.isInteger(st.day) && HC.isSupportedGregorian(st.year, st.month, st.day)) item.stone = { year: st.year, month: st.month, day: st.day };
         }
         if (typeof raw.note === 'string' && raw.note.trim()) item.note = raw.note.trim().slice(0, 300);
         var c = raw.civil;

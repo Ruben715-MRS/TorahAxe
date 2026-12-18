@@ -319,3 +319,34 @@ test('deuil : une fête dans les trente jours est signalée ; upcomingSteps et l
     const text = P.describe(reminders[0], (k, p) => k + (p && p.name ? ':' + p.name : ''), 'Hazkara');
     assert.strictEqual(text.title, 'dates.rem_step_chiva_title:X');
 });
+
+test('deuil : une fête annule la Chiv\'a (veille de la fête) ou, si la Chiv\'a est finie, les Chlochim (Souccot, Pessah, Chavouot)', () => {
+    // Enterrement le 10 septembre 2026, Roch Hachana le 12 : la Chiv'a s'achève le 11, la veille de la fête ; les Chlochim gardent leur date.
+    const rh = P.mourning(mourner({ year: 2026, month: 9, day: 9 }, { year: 2026, month: 9, day: 10 }), { rite: 'sefarade' });
+    assert.strictEqual(stepOf(rh, 'chiva').fixed, civ(2026, 9, 11));
+    assert.strictEqual(stepOf(rh, 'chiva').cancelledBy, 'rosh');
+    assert.strictEqual(stepOf(rh, 'chloshim').fixed, civ(2026, 10, 9));
+    assert.ok(rh.moed.indexOf('rosh') < 0 && rh.moed.indexOf('kippour') >= 0);          // le reste est signalé, pas calculé
+    // Enterrement le 12 avril 2027 : la Chiv'a finit le 18 ; Pessah commence le 22 et annule les Chlochim, qui finissent le 21.
+    const pe = P.mourning(mourner({ year: 2027, month: 4, day: 10 }, { year: 2027, month: 4, day: 12 }), { rite: 'sefarade' });
+    assert.strictEqual(stepOf(pe, 'chiva').cancelledBy, undefined);
+    assert.strictEqual(stepOf(pe, 'chloshim').fixed, civ(2027, 4, 21));
+    assert.strictEqual(stepOf(pe, 'chloshim').cancelledBy, 'pessah');
+    // Un enterrement sans fête dans les trente jours : rien n'est annulé.
+    const plain = P.mourning(mourner({ year: 2026, month: 12, day: 1 }, { year: 2026, month: 12, day: 2 }), { rite: 'sefarade' });
+    assert.ok(!stepOf(plain, 'chiva').cancelledBy && !stepOf(plain, 'chloshim').cancelledBy && plain.moed.length === 0);
+});
+
+test('deuil : le kaddich depuis le décès ou l\'enterrement ; la pierre tombale est une étape à date choisie, déplacée si c\'est un Chabbat', () => {
+    const base = { parent: true };
+    const b = P.mourning(mourner({ year: 2026, month: 12, day: 1 }, { year: 2026, month: 12, day: 6 }, base), { rite: 'sefarade' });
+    const d = P.mourning(mourner({ year: 2026, month: 12, day: 1 }, { year: 2026, month: 12, day: 6 }, Object.assign({ kaddishFrom: 'death' }, base)), { rite: 'sefarade' });
+    assert.strictEqual(b.kaddishFrom, 'burial');
+    assert.strictEqual(d.kaddishFrom, 'death');
+    assert.ok(stepOf(d, 'kaddish11').fixed < stepOf(b, 'kaddish11').fixed);
+    assert.strictEqual(stepOf(b, 'year12').fixed, stepOf(d, 'year12').fixed);          // les douze mois restent comptés depuis l'enterrement
+    assert.strictEqual(P.normalizeStore({ items: [mourner({ year: 2026, month: 12, day: 1 }, null, { kaddishFrom: 'death' })] }).items[0].kaddishFrom, undefined);   // pas un parent
+    const stone = P.mourning(mourner({ year: 2026, month: 12, day: 1 }, null, { stone: { year: 2027, month: 7, day: 10 } }), { rite: 'sefarade' });   // un Chabbat
+    assert.deepStrictEqual(stepOf(stone, 'stone').cemetery, { fixed: civ(2027, 7, 11), reason: 'shabbat', shifted: true });
+    assert.strictEqual(P.mourning(mourner({ year: 2026, month: 12, day: 1 }, null, { stone: { year: 2027, month: 2, day: 31 } }), {}).steps.some(x => x.id === 'stone'), false);   // date impossible : écartée
+});

@@ -20582,3 +20582,4 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .dates-step-info, .dates-step-cem { margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--muted-text); }
 .dates-step-cem { color: var(--text-dark); font-weight: 600; }
 .dates-step-warn { margin: 0; font-size: 13px; color: var(--danger-red-text); }
+.dates-kaddish-from { display: flex; flex-direction: column; gap: 6px; }
