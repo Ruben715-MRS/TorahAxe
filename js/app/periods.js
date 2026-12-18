@@ -90,6 +90,7 @@ function periodsBack() {
 
 function perShowList() {
     perState.id = null;
+    perState.direct = false; // on est maintenant dans la liste : le bouton rond ramène à l'écran d'où l'on venait
     perRender();
     const screen = toolEl('screen-tool-periods');
     if (screen) screen.scrollTop = 0;
@@ -192,11 +193,15 @@ function perRenderDetail(body) {
     const view = PeriodsCore.view(perState.id, { rite: ctx.rite, sex: ctx.sex, phase: perState.phase, filter: perState.filter });
     const state = PeriodsCore.stateOf(perState.id, ctx.fixed, ctx);
 
-    const back = perNode('button', 'final-link per-back', '‹ ' + t('tools.per_all_periods'));
-    back.type = 'button';
-    back.id = 'per-back-list';
-    back.onclick = () => { if (perState.direct) toolBack('periods'); else perShowList(); };
-    body.appendChild(back);
+    // Ouvert depuis l'écran Aujourd'hui, le bouton rond ramène à Aujourd'hui : ce lien mène à la liste des périodes.
+    // Ouvert depuis la liste, il ferait double emploi avec le bouton rond : on ne l'affiche pas.
+    if (perState.direct) {
+        const back = perNode('button', 'final-link per-back', '‹ ' + t('tools.per_all_periods'));
+        back.type = 'button';
+        back.id = 'per-back-list';
+        back.onclick = perShowList;
+        body.appendChild(back);
+    }
 
     const head = perNode('div', 'per-head');
     head.appendChild(perNode('h3', 'per-title', view.fr));
@@ -205,7 +210,7 @@ function perRenderDetail(body) {
     body.appendChild(perNode('p', 'tool-small', view.lead));
     // Chabbat : la liste complète des 39 travaux est dans l'écran des commandements ; on y mène, et son Retour ramène ici.
     if (view.id === 'chabbat') {
-        const link = perNode('button', 'per-melakhot-link', t('tools.per_melakhot_link'));
+        const link = perNode('button', 'action-btn-wide per-melakhot-link', t('tools.per_melakhot_link'));
         link.type = 'button';
         link.id = 'per-melakhot-link';
         link.onclick = () => { openTool('commandments', 'screen-tool-periods'); if (typeof toolCommandmentsPick === 'function') toolCommandmentsPick('shabbat'); };
@@ -242,11 +247,13 @@ function perRenderDetail(body) {
     }
 
     // Le filtre par statut.
-    const filters = perNode('div', 'tool-history-chips');
-    filters.setAttribute('role', 'group');
-    filters.setAttribute('aria-label', t('tools.per_filter_aria'));
-    PeriodsData.FILTERS.forEach(f => filters.appendChild(perChip('per-filter-' + f, t('tools.per_filter_' + f), f === perState.filter, () => { perState.filter = f; perRender(); })));
-    body.appendChild(filters);
+    body.appendChild(uiLevelFilter({
+        items: PeriodsData.FILTERS.map(f => ({ id: f, label: t('tools.per_filter_' + f) })),
+        current: perState.filter,
+        prefix: 'per-filter-',
+        aria: t('tools.per_filter_aria'),
+        onPick: f => { perState.filter = f; perRender(); }
+    }));
 
     if (!view.groups.length) body.appendChild(perNode('p', 'tool-small', t('tools.per_empty')));
     view.groups.forEach(g => {
