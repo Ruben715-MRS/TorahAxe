@@ -19,6 +19,15 @@ const config: CapacitorConfig = {
     allowsLinkPreview: false,
     handleApplicationURL: true
   },
+  experimental: {
+    ios: {
+      spm: {
+        // Requis pour que `cap sync` écrive `.iOS(.v18)` dans CapApp-SPM/Package.swift
+        // (le défaut 5.9 ne connaît que jusqu'à v17). Ne pas descendre sous 6.0.
+        swiftToolsVersion: '6.0'
+      }
+    }
+  },
   plugins: {
     SplashScreen: {
       launchShowDuration: 1800,
