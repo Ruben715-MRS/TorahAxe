@@ -1,4 +1,4 @@
-# Mots araméens / talmudiques DÉJÀ dans le dictionnaire (2596) : ne pas les redonner. Format : mot | catégorie | première traduction.
+# Mots araméens / talmudiques DÉJÀ dans le dictionnaire (2737) : ne pas les redonner. Format : mot | catégorie | première traduction.
 # Un mot est le même si ses consonnes (sans voyelles, lettres finales comptées comme ordinaires) sont les mêmes.
 מַאי | question | quoi ?
 מַאי טַעְמָא | question | quelle en est la raison ?
@@ -1182,7 +1182,7 @@
 עֲרָכִין | kodachim | Arakhin (« évaluations »)
 תְּמוּרָה | kodachim | substitution (d’un animal consacré)
 הוּא וּתְמוּרָתוֹ | kodachim | lui et sa substitution
-כְּרִיתוֹת | kodachim | Kritout (« retranchements »)
+כְּרִיתוֹת | kodachim | Keritot (« retranchements »)
 שְׁלֹשִׁים וְשֵׁשׁ כְּרֵיתוֹת | kodachim | trente-six retranchements
 עוֹלֶה וְיוֹרֵד | kodachim | sacrifice « qui monte et qui descend »
 אָשָׁם תָּלוּי | kodachim | sacrifice de culpabilité en suspens
@@ -2596,3 +2596,144 @@
 בִּרְכַּת הַשִּׁיר | pessah | la bénédiction du chant
 עַד הֵיכָן הוּא אוֹמֵר | pessah | jusqu’où dit-on (le Hallel) ?
 קַבָּלַת אַחְרָיוּת | pessah | prise de responsabilité
+מֵאֵימָתַי קוֹרִין אֶת שְׁמַע בְּעַרְבִית | priere | à partir de quand lit-on le Chema le soir ?
+עַד חֲצוֹת | priere | jusqu’à minuit
+בֵּין תְּכֵלֶת לְלָבָן | priere | entre le bleu et le blanc
+בְּשָׁכְבְּךָ וּבְקוּמֶךָ | priere | quand tu te couches et quand tu te lèves
+סְמִיכַת גְּאֻלָּה לִתְפִלָּה | priere | joindre la délivrance à la prière
+בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד | priere | béni soit le nom de la gloire de Son règne à jamais
+אֱמֶת וְיַצִּיב | priere | vrai et stable
+אֱמֶת וֶאֱמוּנָה | priere | vrai et digne de foi
+הַשְׁכִּיבֵנוּ | priere | fais-nous coucher (en paix)
+יוֹצֵר אוֹר | priere | qui forme la lumière
+אַהֲבָה רַבָּה | priere | un grand amour
+וָתִיקִין | priere | les hommes de mérite
+תְּפִלּוֹת אָבוֹת תִּקְּנוּם | priere | les Patriarches ont institué les prières
+תְּפִלּוֹת כְּנֶגֶד תְּמִידִין תִּקְּנוּם | priere | les prières correspondent aux sacrifices quotidiens
+תְּפִלַּת נְדָבָה | priere | prière volontaire
+הִלְכְתָא גַּבְרְוָותָא מֵחַנָּה | priere | de grandes règles tirées de Hanna
+וּשְׂפָתֶיהָ נָעוֹת | priere | ses lèvres remuaient
+מְכַוֵּן אֶת רַגְלָיו | priere | il ajuste ses pieds
+פּוֹסֵעַ שָׁלֹשׁ פְּסִיעוֹת | priere | il recule de trois pas
+אֲדֹנָי שְׂפָתַי תִּפְתָּח | priere | Seigneur, ouvre mes lèvres
+יִהְיוּ לְרָצוֹן | priere | qu’elles soient agréées
+אֱלֹהַי נְצֹר | priere | mon Dieu, garde (ma langue)
+שְׁאֵלַת גְּשָׁמִים | priere | demande de pluie
+הַבְדָּלָה בְּחוֹנֵן הַדַּעַת | priere | la havdala dans « qui accorde l’intelligence »
+יַעֲלֶה וְיָבֹא | priere | qu’il monte et vienne
+עַל הַנִּסִּים | priere | pour les miracles
+מוֹדִים דְּרַבָּנַן | priere | le Modim des maîtres
+הָאוֹמֵר מוֹדִים מוֹדִים | priere | qui dit « Modim, Modim »
+עַל קַן צִפּוֹר יַגִּיעוּ רַחֲמֶיךָ | priere | Ta miséricorde s’étend jusqu’au nid de l’oiseau
+עוֹבֵר לִפְנֵי הַתֵּבָה | priere | celui qui passe devant l’arche
+אִם שְׁגוּרָה תְּפִלָּתִי בְּפִי | priere | si ma prière coule dans ma bouche
+עוֹשֶׂה מַעֲשֵׂה בְרֵאשִׁית | priere | qui accomplit l’œuvre de la création
+שֶׁכֹּחוֹ וּגְבוּרָתוֹ מָלֵא עוֹלָם | priere | dont la force et la puissance remplissent le monde
+הַטּוֹב וְהַמֵּטִיב | priere | qui est bon et fait du bien
+דַּיַּן הָאֱמֶת | priere | le Juge de vérité
+חַיָּיב אָדָם לְבָרֵךְ עַל הָרָעָה | priere | l’homme doit bénir pour le mal
+מֵאָה בְּרָכוֹת | priere | cent bénédictions
+עִיקָּר וְטָפֵל | priere | principal et accessoire
+בּוֹרֵא פְּרִי הַגָּפֶן | priere | qui crée le fruit de la vigne
+שֶׁהַכֹּל נִהְיָה בִּדְבָרוֹ | priere | par la parole de qui tout existe
+בּוֹרֵא נְפָשׁוֹת | priere | qui crée les âmes
+מֵעֵין שָׁלֹשׁ | priere | résumé des trois
+מַיִם אַחֲרוֹנִים | priere | eau de la fin (du repas)
+הַב לַן וְנִבְרִיךְ | priere | donne, et bénissons
+נְבָרֵךְ שֶׁאָכַלְנוּ מִשֶּׁלּוֹ | priere | bénissons Celui dont nous avons mangé
+אָמֵן יְתוֹמָה | priere | amen orphelin
+גָּדוֹל הָעוֹנֶה אָמֵן | priere | plus grand est celui qui répond amen
+סְפֵקָא דְאוֹרַיְיתָא לְחוּמְרָא | droit | un doute sur la Torah, on est strict
+סְפֵקָא דְרַבָּנַן לְקוּלָּא | droit | un doute sur un décret des Sages, on est indulgent
+אֵין גּוֹזְרִין גְּזֵרָה עַל הַצִּבּוּר | droit | on n’impose pas de décret à la communauté
+כָּל דְּתַקּוּן רַבָּנַן כְּעֵין דְּאוֹרַיְיתָא תַּקּוּן | droit | ce que les Sages ont institué, ils l’ont fait sur le modèle de la Torah
+הֶפְקֵר בֵּית דִּין הֶפְקֵר | droit | ce que le tribunal déclare sans maître est sans maître
+שֵׁב וְאַל תַּעֲשֶׂה | droit | reste assis et ne fais rien
+קוּם עֲשֵׂה | droit | lève-toi et fais
+כְּבוֹד הַבְּרִיּוֹת | droit | la dignité humaine
+הָעוֹסֵק בְּמִצְוָה פָּטוּר מִן הַמִּצְוָה | droit | qui est occupé à un commandement est dispensé d’un autre
+אֵין מַעֲבִירִין עַל הַמִּצְוֹת | droit | on ne passe pas devant un commandement
+זְרִיזִין מַקְדִּימִין לְמִצְוֹת | droit | les zélés accomplissent tôt les commandements
+מִצְוֹת צְרִיכוֹת כַּוָּנָה | droit | les commandements exigent l’intention
+מִצְוֹת לָאו לֵיהָנוֹת נִיתְּנוּ | droit | les commandements n’ont pas été donnés pour en jouir
+עֵד אֶחָד נֶאֱמָן בְּאִיסּוּרִין | droit | un seul témoin est cru pour les interdits
+הוֹדָאַת בַּעַל דִּין כְּמֵאָה עֵדִים | droit | l’aveu d’une partie vaut cent témoins
+כָּל קָבוּעַ כְּמֶחֱצָה עַל מֶחֱצָה | droit | tout ce qui est fixe vaut moitié-moitié
+דָּבָר שֶׁיֵּשׁ לוֹ מַתִּירִין | droit | une chose qui deviendra permise
+אֵין אִיסּוּר חָל עַל אִיסּוּר | droit | un interdit ne s’ajoute pas à un interdit
+חֲצִי שִׁיעוּר | droit | une demi-mesure
+מִתְעַסֵּק | droit | celui qui agit sans le vouloir
+אֵין לְךָ דָּבָר שֶׁעוֹמֵד בִּפְנֵי פִּקּוּחַ נֶפֶשׁ | droit | rien ne résiste au sauvetage d’une vie
+יָכוֹל בֵּית דִּין לַעֲקוֹר דָּבָר מִן הַתּוֹרָה | droit | le tribunal peut-il déraciner une loi de la Torah ?
+הֶעֱרֵב שֶׁמֶשׁ | taharot | coucher du soleil
+שְׁלִישִׁי לְטֻמְאָה | taharot | troisième degré d’impureté
+רְבִיעִי לְטֻמְאָה | taharot | quatrième degré d’impureté
+חָבֵר | taharot | associé (qui garde la pureté)
+בֵּית קִבּוּל | taharot | réceptacle
+כְּלֵי גְּלָלִים כְּלֵי אֲבָנִים כְּלֵי אֲדָמָה | taharot | ustensiles de bouse, de pierre et de terre crue
+כְּלֵי זְכוּכִית | taharot | ustensiles de verre
+אֶרֶץ הָעַמִּים | taharot | la terre des peuples
+טֶפַח עַל טֶפַח | taharot | un palme sur un palme
+כְּזַיִת מִן הַמֵּת | taharot | une olive (de chair) d’un mort
+רְבִיעִית דָּם | taharot | un quart de log de sang
+עֶצֶם כִּשְׂעוֹרָה | taharot | un os de la taille d’un grain d’orge
+גּוֹלֵל וְדוֹפֵק | taharot | la pierre tombale et ses appuis
+בֵּית הַפְּרָס | taharot | champ du labour (d’une tombe)
+שְׁמוֹנָה עָשָׂר דָּבָר | taharot | les dix-huit choses
+סְתָם יָדַיִם | taharot | des mains quelconques
+כִּתְבֵי הַקֹּדֶשׁ מְטַמְּאִין אֶת הַיָּדַיִם | taharot | les Écritures saintes rendent les mains impures
+שִׁיר הַשִּׁירִים קֹדֶשׁ קָדָשִׁים | taharot | le Cantique des Cantiques est saint des saints
+רְבִיעִית לְיָדַיִם | taharot | un quart de log pour les mains
+שָׁלֹשׁ רְאִיּוֹת | taharot | trois écoulements
+כִּי יֻתַּן | taharot | « s’il a été mis (de l’eau) »
+מַיִם שְׁאוּבִין | taharot | eau puisée
+זוֹחֲלִין | taharot | eaux qui s’écoulent
+הַשָּׁקָה | taharot | mise en contact (des eaux)
+חֲצִיצָה | taharot | interposition
+טֻמְאַת עֲבוֹדָה זָרָה | taharot | impureté de l’idole
+טֻמְאַת נְבֵלָה | taharot | impureté de la bête morte
+שְׁמוֹנָה שְׁרָצִים | taharot | les huit reptiles
+פַּיִיס | yoma | tirage au sort
+רָצִין וְעוֹלִין בַּכֶּבֶשׁ | yoma | ils couraient et montaient la rampe
+בָּרְקַאי | yoma | il a brillé (l’aube)
+שְׁלֹשָׁה וִידּוּיִים | yoma | les trois confessions
+נִיקָנוֹר | yoma | Nicanor
+בֶּן גַּמְלָא | yoma | Ben Gamla
+בֵּית גַּרְמוּ | yoma | la famille Garmou
+בֵּית אַבְטִינָס | yoma | la famille Avtinas
+הוּגְרַס בֶּן לֵוִי | yoma | Hougras ben Lévi
+זֵכֶר צַדִּיק לִבְרָכָה | yoma | le souvenir du juste est en bénédiction
+חֲפִינָה | yoma | prise à pleines mains
+קְרִיאַת כֹּהֵן גָּדוֹל | yoma | la lecture du grand prêtre
+מִלִּפְנֵי ה׳ תִּטְהָרוּ | yoma | devant l’Éternel vous serez purs
+עַד שֶׁיְּרַצֶּה אֶת חֲבֵרוֹ | yoma | jusqu’à ce qu’il apaise son prochain
+סָפֵק נְפָשׁוֹת לְהָקֵל | yoma | dans le doute sur une vie, on est indulgent
+מְפַקְּחִין אֶת הַגַּל | yoma | on déblaie le tas (de décombres)
+עַל פִּי בְּקִיאִין | yoma | sur l’avis des experts
+לֵב יוֹדֵעַ מָרַת נַפְשׁוֹ | yoma | le cœur connaît l’amertume de son âme
+בּוּלְמוֹס | yoma | faim maladive
+אֶלָּא גְּדוֹלֵי יִשְׂרָאֵל | yoma | mais les grands d’Israël
+קִדּוּשׁ הַשֵּׁם | yoma | sanctification du Nom
+חִילּוּל הַשֵּׁם | yoma | profanation du Nom
+בִּמְקוֹם שֶׁבַּעֲלֵי תְשׁוּבָה עוֹמְדִין | yoma | là où se tiennent les repentis
+כָּל הָאוֹכֵל וְשׁוֹתֶה בַּתְּשִׁיעִי | yoma | quiconque mange et boit le neuf (Tichri)
+תּוֹסֶפֶת יוֹם הַכִּפּוּרִים | yoma | ajout à Yom Kippour
+תְּקִיעוֹת דִּמְיוּשָּׁב | rosh | sonneries assis
+תְּקִיעוֹת דִּמְעוּמָּד | rosh | sonneries debout
+סִימָנָא מִלְּתָא | rosh | un signe, c’est quelque chose
+רוּבְיָא | rosh | haricot (fenugrec)
+כַּרְתִּי | rosh | poireau
+סִילְקָא | rosh | bette
+כִּי חֹק לְיִשְׂרָאֵל הוּא | rosh | car c’est une loi pour Israël
+בַּכֶּסֶה לְיוֹם חַגֵּנוּ | rosh | au jour caché de notre fête
+נִכְתָּבִין וְנֶחְתָּמִין | rosh | ils sont inscrits et scellés
+אַרְבָּעָה דְּבָרִים מְקָרְעִין גְּזַר דִּינוֹ | rosh | quatre choses déchirent le décret
+שִׁינּוּי הַשֵּׁם | rosh | changement de nom
+שִׁינּוּי מָקוֹם | rosh | changement de lieu
+רַב חֶסֶד מַטֶּה כְּלַפֵּי חֶסֶד | rosh | grand en bonté, Il penche vers la bonté
+כָּל הַמַּעֲבִיר עַל מִדּוֹתָיו | rosh | qui passe sur ses ressentiments
+דִּרְשׁוּ ה׳ בְּהִמָּצְאוֹ | rosh | cherchez l’Éternel quand Il se laisse trouver
+צוֹם הָרְבִיעִי וְצוֹם הַחֲמִישִׁי | rosh | le jeûne du quatrième et le jeûne du cinquième
+עַל שִׁשָּׁה חֳדָשִׁים הַשְּׁלוּחִין יוֹצְאִין | rosh | pour six mois, les envoyés partent
+בְּיַבְנֶה | rosh | à Yavné
+גְּזֵרָה שֶׁמָּא יַעֲבִירֶנּוּ | rosh | décret, de peur qu’il ne le transporte

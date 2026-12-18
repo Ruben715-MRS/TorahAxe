@@ -11,7 +11,7 @@
 קָסָבַר|kasavar|raisonnement|il est d’avis que / il pense que|סבר|a|On explique l’avis d’un maître en disant de quel principe il part.|סבר סברי||2
 סְפֵיקָא דְּאוֹרַיְתָא לְחוּמְרָא|sféqa déorayta léḥoumra|raisonnement|un doute sur une loi de la Torah se tranche avec sévérité||a|Principe général ; pour une règle rabbinique, on est indulgent.|||2
 אָסוּר|assour|droit|interdit|אסר|h|Le contraire de מֻתָּר.|אסורין אסורה||1
-תֵּירוּצָא|tirouta|droit|solution / réponse (à une objection)|תרץ|a|La réponse qui résout une difficulté.|תירוץ תירוצי||2
+אִיסוּרָא|issoura|droit|interdit|אסר|a|La racine de אָסוּר ; la Guémara parle de « איסורא » ou « איסור » (voir הֶיתֵּר, « permis »).|איסורא איסור איסורין|איסור|1
 אֲתָא|ata|verbe|il est venu / il vient|אתי|a|« הָא אֲתָא » : « le voici qui vient ». Aussi : « אָתֵי » (il vient).|אתי אתו אתיא||1
 קִיֵּים|qiyyem|verbe|il a accompli / il a maintenu|קום|h|Accomplir un commandement ou maintenir une règle.|קיימו מקיים||3
 אִינִישׁ|inich|monde|homme / quelqu’un||a|« אִינִישׁ » : quelqu’un, un homme quelconque.|אינשי|איש|1
@@ -19,7 +19,7 @@
 לַחְמָא|laḥma|quotidien|pain|לחם|a|Le pain, aliment de base, dans les lois de la bénédiction et du repas.|לחם|לחם|1
 תַּרְנְגוֹלָא|tarnegola|quotidien|coq||a|Le coq ou la poule.|תרנגול||3
 בְּרָכָה|bérakha|priere|bénédiction|ברך|h|Une bénédiction : ce que l’on dit avant ou après avoir joui d’un bien, ou à l’occasion d’un événement. Berakhot est le traité des bénédictions.|ברכות|ברכה|2
-בִּרְכַּת הַמָּזוֹן|birkat hamazon|priere|les grâces après le repas|ברך|h|Les bénédictions dites après avoir mangé du pain à satiété (Berakhot, chapitre 7).|||2
+גְּבוּרוֹת|gvourot|priere|Gvourot (« puissances », deuxième bénédiction)|גבר|h|Elle célèbre la puissance de Dieu qui ressuscite les morts et fait descendre la pluie.|גבורות||2
 מְלָאכָה|mlakha|chabbat|travail (interdit le chabbat) / activité||h|Le travail interdit le chabbat n’est pas l’effort, mais l’une des trente-neuf activités créatrices que la Michna énumère (Chabbat 7:2), modelées sur la construction du Sanctuaire.|מלאכות|מלאכה|2
 פְּתִילָה|petila|chabbat|mèche||h|La mèche de la lampe : on discute des matières dont elle peut être faite.|פתילות||3
 פֶּסַח|pésaḥ|pessah|Pâque / agneau pascal|פסח|h|À la fois la fête (le 15 nissan) et l’agneau qu’on offrait l’après-midi du 14, puis qu’on mangeait la nuit. Le traité Pessahim (« les Pâques ») lui est consacré.|פסחים|פסח|2
@@ -35,7 +35,7 @@
 כְּתוּבָּה|ktouba|ketoubot|contrat de mariage / ketouba|כתב|h|L’acte qui fixe ce que le mari doit à sa femme s’il divorce ou meurt. Le traité Ketoubot lui est consacré ; la Michna fixe deux cents zouz pour une vierge, cent pour une veuve (Ketoubot 1:2).|כתובות כתובתה||2
 הָאָב חַיָּב בִּבְנוֹ|haav ḥayav bivno|ketoubot|le père a des devoirs envers son fils||h|Le circoncire, le racheter, lui enseigner la Torah, le marier, lui apprendre un métier ; certains ajoutent : à nager (Kiddouchin 29a).|||2
 יוֹם הַכִּפּוּרִים|yom hakipourim|yoma|Yom Kippour / le jour des expiations||h|Le dixième jour de tichri, jour de jeûne et d’expiation (Lévitique 16 ; 23:27-32). Le traité Yoma (« le jour ») lui est consacré.|כיפור הכיפורים||2
-עַל חֵטְא|al ḥét|yoma|Al ḥet (liste de fautes)|חטא|h|La confession de Kippour : « pour la faute que nous avons commise… ».|על חטא||1
+שָׂעִיר הַמִּשְׁתַּלֵּחַ|saʿir hamichtaléaḥ|yoma|le bouc envoyé||h|Le bouc pour Azazel, conduit au désert et poussé du haut d’un rocher (Yoma 6:6).|||3
 תַּעֲנִית|taʿanit|taanit|jeûne||h|Le jeûne qu’on décrète en cas de sécheresse ou de malheur. Le traité Taanit lui est consacré.|תעניות||2
 אַרְבֶּה|arbé|taanit|sauterelle (criquet)|רבה|h|La huitième plaie d’Égypte (Ex 10:4) ; pour une invasion de sauterelles, on sonne l’alarme en tout lieu (Taanit 3:5).|ארבה||3
 חַג הַסֻּכּוֹת|ḥag hassoukkot|soukka|la fête des Cabanes (Souccot)||h|La fête de sept jours qui commence le quinze du mois de Tichri (Lévitique 23:34). Le traité Soukka en règle la cabane, le loulav, l’étrog et les cérémonies du Temple.|חג הסוכות|חג|1
@@ -43,7 +43,7 @@
 אַרְבָּעָה אָבוֹת נְזִיקִין|arbaʿa avot nzikin|kama|les quatre pères de dommages|נזק|h|Le début de la Michna Baba Kama énumère le bœuf, la fosse, le dévorant et le feu (Baba Kama 1:1). Chacun est une catégorie de dommage dont d’autres dérivent.|ארבעה אבות נזיקין נזיקין||2
 הַמַּבְעִיר|hamavʿir|kama|celui qui allume (le feu)|בער|h|« שַׁלֵּם יְשַׁלֵּם הַמַּבְעִר אֶת הַבְּעֵרָה » (Ex 22:5).|||3
 רֹאשׁ הַשָּׁנָה|roch hachana|rosh|Roch Hachana (le nouvel an)||h|Le nom du traité et de la fête du premier du mois de Tichri. La Michna y distingue quatre « débuts d’année » selon l’usage (Roch Hachana 1:1).|ראש השנה||1
-תִּקֵּן רַבָּן יוֹחָנָן בֶּן זַכַּאי|tiqqén raban yoḥanan ben zakkaï|rosh|Rabban Yoḥanan ben Zakkaï a institué||h|Après la destruction du Temple, il fit sonner le chofar à Roch Hachana, même un chabbat, partout où siège un tribunal (Roch Hachana 4:1).|תקן רבן יוחנן בן זכאי||3
+מְקֻדָּשׁ|méqoudach|rosh|sanctifié !|קדש|h|Le chef du tribunal proclame « מְקֻדָּשׁ », et tout le peuple répond : « מְקֻדָּשׁ, מְקֻדָּשׁ » (Roch Hachana 2:7).|||3
 מוֹעֵד קָטָן|moʿéd qatan|moed|Moed Katan (« petite fête »)||h|Le nom du traité, qui traite des jours intermédiaires des fêtes et des règles du deuil.|מועד קטן||1
 חַיָּב אִינִישׁ לְבַסּוּמֵי בְּפוּרְיָא|ḥayav inich lévassoumé béfourya|moed|on doit s’enivrer à Pourim||a|« … jusqu’à ne plus distinguer entre ‘maudit soit Haman’ et ‘béni soit Mardochée’ » (Méguila 7b).|||2
 יְבָמוֹת|yvamot|yevamot|Yevamot (« belles-sœurs »)|יבם|h|Le nom du traité, qui traite du mariage avec la veuve du frère mort sans enfant, et de nombreuses règles sur les unions interdites et le statut de la femme.|יבמות||1
@@ -55,4 +55,4 @@
 קָדָשִׁים|qodachim|kodachim|Kodachim (« choses saintes »)||h|Le cinquième ordre de la Michna : les sacrifices, les offrandes, l’abattage des animaux, les premiers-nés, les évaluations consacrées et la description du Temple. Le Talmud de Babylone commente huit de ses traités ; Middot et Kinnim n’ont pas de Guémara, et Tamid n’en a qu’une partie.|||2
 נְסָכִים|nssakhim|kodachim|libations (de vin, d’huile et de farine)||h|Les libations qui accompagnent les sacrifices (Nombres 15:5 ; Menaḥot, chapitre 9).|||3
 טָהֳרוֹת|tahorot|taharot|Taharot (« puretés »)||h|Le sixième ordre de la Michna : la pureté et l’impureté rituelles. Son traité du même nom règle l’impureté des aliments. Le Talmud de Babylone ne commente que Nidda ; le reste n’existe que dans la Michna et la Tossefta.|||2
-שִׁבְעָה נְקִיִּים|chivaa nekiyyim|taharot|sept jours propres||h|La période sans écoulement qu’on compte avant l’immersion (Lévitique 15:13, 28).|||3
+שִׁבְעָה מַשְׁקִין|chivaa machqin|taharot|les sept liquides||h|La Michna cite la rosée, l’eau, le vin, l’huile, le sang, le lait et le miel (Makhchirin 6:4).|||3

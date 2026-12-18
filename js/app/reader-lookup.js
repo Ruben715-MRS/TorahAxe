@@ -7,15 +7,26 @@
 // l'hébreu de la Bible, il n'a pas de sens sur un commentaire en araméen ou en hébreu rabbinique.
 // La case « Dictionnaire au toucher » du panneau « Affichage » est cochée par défaut ; le choix est gardé sur l'appareil, sans jamais bloquer si le stockage est refusé.
 // La fiche est la même que celle du Talmud (classes .talmud-lookup, css/style.css). Tout ce qui s'affiche passe par textContent.
+// Le Siddour (js/app/siddur.js) a aussi sa fiche, avec trois différences : la case est DÉCOCHÉE par défaut (on fait défiler la prière du pouce, une fiche ouverte
+// par mégarde dérangerait), la fiche attend la fin d'un éventuel double toucher (qui masque les barres du haut), et le mot est retrouvé par le Siddour lui-même
+// (sdLookupWordAt : avec ses voyelles même quand elles sont masquées, et sans toucher au texte, gardé à part pour le réglage des voyelles ; sdLookupMark le surligne).
 
 const READER_LOOKUPS = {
     tanakh: { screen: 'screen-tool-tanakh', text: 'tool-tanakh-text', prefix: 'tool-tanakh', textSelector: '.tanakh-verse', noneKey: 'tools.tanakh_lookup_none', storage: 'tanakhLookup' },
-    michna: { screen: 'screen-tool-michna', text: 'tool-michna-text', prefix: 'tool-michna', textSelector: '.michna-mishna', noneKey: 'tools.michna_lookup_none', storage: 'michnaLookup' }
+    michna: { screen: 'screen-tool-michna', text: 'tool-michna-text', prefix: 'tool-michna', textSelector: '.michna-mishna', noneKey: 'tools.michna_lookup_none', storage: 'michnaLookup' },
+    siddur: {
+        screen: 'screen-tool-siddur', text: 'tool-siddur-body', prefix: 'tool-siddur', noneKey: 'tools.siddur_lookup_none', storage: 'siddurLookup', defaultOn: false,
+        delay: 330, wordAt: (x, y) => sdLookupWordAt(x, y), highlight: range => sdLookupMark(range)
+    }
 };
 const readerLookupState = {};   // lecteur -> { on, word } : la case cochée, et le mot de la fiche ouverte
 
 function readerLookupStoredOn(cfg) {
-    try { return localStorage.getItem(cfg.storage) !== '0'; } catch (e) { return true; }
+    const fallback = cfg.defaultOn !== false;
+    try {
+        const v = localStorage.getItem(cfg.storage);
+        return v === null ? fallback : v !== '0';
+    } catch (e) { return fallback; }
 }
 
 // La position du curseur sous un point de l'écran : { node, offset } ou null (Firefox : caretPositionFromPoint ; Safari et Chrome : caretRangeFromPoint).
@@ -34,6 +45,7 @@ function readerLookupCaretAt(x, y) {
 // Un mot touché dans le texte du lecteur `id` : { word, range } ou null. Un seul signe (les marques (פ) et (ס) de fin de paracha) n'est pas un mot.
 function readerLookupWordAt(id, x, y) {
     const cfg = READER_LOOKUPS[id];
+    if (cfg.wordAt) return cfg.wordAt(x, y);
     const caret = readerLookupCaretAt(x, y);
     if (!caret || caret.node.nodeType !== Node.TEXT_NODE) return null;
     const parent = caret.node.parentElement;
@@ -47,7 +59,11 @@ function readerLookupWordAt(id, x, y) {
 }
 
 // Le mot touché reste marqué tant que la fiche est ouverte (lookupMarkWord, js/app/talmud.js).
-function readerLookupHighlight(range) { lookupMarkWord(range); }
+function readerLookupHighlight(id, range) {
+    const cfg = READER_LOOKUPS[id];
+    if (cfg.highlight) cfg.highlight(range);
+    else lookupMarkWord(range);
+}
 
 function readerLookupNode(tag, className, text) {
     const el = document.createElement(tag);
@@ -110,17 +126,20 @@ function readerLookupOpen(id, word, range) {
         const bottom = range.getBoundingClientRect().bottom;
         if (bottom > limit) screen.scrollTop += bottom - limit + 24;
     }
-    readerLookupHighlight(range);
+    readerLookupHighlight(id, range);
 }
 
 function readerLookupClose(id) {
     const cfg = READER_LOOKUPS[id];
+    const state = readerLookupState[id];
+    if (!state) return;
+    if (state.timer) { clearTimeout(state.timer); state.timer = null; }
     const sheet = toolEl(cfg.prefix + '-lookup');
     if (sheet && !sheet.hidden) motionLeave(sheet, () => { sheet.hidden = true; });
     const screen = toolEl(cfg.screen);
     if (screen) screen.classList.remove('talmud-lookup-open');
-    readerLookupState[id].word = null;
-    readerLookupHighlight(null);
+    state.word = null;
+    readerLookupHighlight(id, null);
 }
 
 function readerLookupToggle(id, checked) {
@@ -134,6 +153,21 @@ function readerLookupClick(id, ev) {
     if (ev.target.closest && ev.target.closest('button, a, summary')) return;
     const selection = window.getSelection && window.getSelection();
     if (selection && String(selection).length) return;   // une sélection de texte en cours : on ne l'interrompt pas
+    const cfg = READER_LOOKUPS[id];
+    const state = readerLookupState[id];
+    // Siddour : un deuxième toucher rapide est un double toucher (les barres du haut se retirent, js/app/siddur.js) ; il annule la fiche du premier.
+    if (cfg.delay) {
+        if (state.timer) { clearTimeout(state.timer); state.timer = null; return; }
+        const x = ev.clientX, y = ev.clientY;
+        state.timer = setTimeout(() => {
+            state.timer = null;
+            const sel = window.getSelection && window.getSelection();
+            if (sel && String(sel).length) return;
+            const hit = readerLookupWordAt(id, x, y);
+            if (hit) readerLookupOpen(id, hit.word, hit.range);
+        }, cfg.delay);
+        return;
+    }
     lookupUnmarkWord();   // d'abord retirer la marque du mot précédent (js/app/talmud.js)
     const hit = readerLookupWordAt(id, ev.clientX, ev.clientY);
     if (hit) readerLookupOpen(id, hit.word, hit.range);
@@ -152,7 +186,7 @@ function readerLookupOpenDictionary(id) {
 (function () {
     Object.keys(READER_LOOKUPS).forEach(id => {
         const cfg = READER_LOOKUPS[id];
-        readerLookupState[id] = { on: readerLookupStoredOn(cfg), word: null };
+        readerLookupState[id] = { on: readerLookupStoredOn(cfg), word: null, timer: null };
         const box = document.getElementById(cfg.text);
         if (box) box.addEventListener('click', ev => readerLookupClick(id, ev));
         const check = document.getElementById(cfg.prefix + '-lookup-on');
