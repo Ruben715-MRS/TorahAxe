@@ -243,3 +243,79 @@ test('describe : titre et corps traduits, avec le nom, les années et le terme (
     assert.strictEqual(d.title, 'dates.rem_hazkara_eve_title{"name":"Père","term":"Hazkara"}');
     assert.strictEqual(d.body, 'dates.rem_hazkara_eve_body{"name":"Père","years":7,"term":"Hazkara"}');
 });
+
+// --- Les étapes du deuil et le cimetière -------------------------------------------------------------------------------------------------------
+const civ = (y, m, d) => CY.gregorianToFixed(y, m, d);
+const stepOf = (m, id) => m.steps.find(s => s.id === id);
+const mourner = (death, burial, extra) => {
+    const raw = Object.assign({ type: 'hazkara', name: 'X', hebrew: P.hebrewOfCivil(death, false), civil: Object.assign({ after: false }, death), burial: burial }, extra);
+    return P.normalizeStore({ items: [raw] }).items[0];
+};
+
+test('deuil : le 7e et le 30e jour se comptent depuis l\'enterrement (premier jour) ; sans enterrement, depuis le décès', () => {
+    const item = mourner({ year: 2026, month: 3, day: 1 }, { year: 2026, month: 3, day: 3 });
+    assert.deepStrictEqual(item.burial, { year: 2026, month: 3, day: 3 });
+    const m = P.mourning(item, { rite: 'sefarade' });
+    assert.strictEqual(m.from, 'burial');
+    assert.strictEqual(stepOf(m, 'chiva').fixed, civ(2026, 3, 9));
+    assert.strictEqual(stepOf(m, 'chloshim').fixed, civ(2026, 4, 1));
+    assert.strictEqual(stepOf(m, 'kaddish11'), undefined);                 // pas un parent : ni kaddich de onze mois, ni douze mois
+    const noBurial = P.mourning(mourner({ year: 2026, month: 3, day: 1 }), { rite: 'sefarade' });
+    assert.strictEqual(noBurial.from, 'death');
+    assert.strictEqual(stepOf(noBurial, 'chiva').fixed, civ(2026, 3, 7));
+    assert.strictEqual(P.mourning(hz(1, 'Nisan', 5786), {}).from, 'death');
+    assert.strictEqual(P.mourning(ev(1, 'Nisan', 5786), {}), null);
+});
+
+test('deuil d\'un parent : onze mois de kaddich, semaine sans kaddich (séfarades), fin des douze mois ; la première Azkara suit le décès', () => {
+    // Décès le 23 Chevat 5786, enterrement le 25 Chevat ; 5787 est embolismique, mais Adar I et II viennent après Chevat.
+    const item = mourner({ year: 2026, month: 2, day: 10 }, { year: 2026, month: 2, day: 12 }, { parent: true });
+    const m = P.mourning(item, { rite: 'sefarade' });
+    assert.strictEqual(dm(stepOf(m, 'kaddish11').fixed), '24 Tevet');
+    assert.deepStrictEqual([dm(stepOf(m, 'pause').fixed), dm(stepOf(m, 'pause').end)], ['25 Tevet', '2 Shevat']);
+    assert.strictEqual(dm(stepOf(m, 'year12').fixed), '24 Shevat');
+    assert.strictEqual(dm(stepOf(m, 'azkara').fixed), '23 Shevat');
+    assert.strictEqual(P.mourning(item, { rite: 'ashkenaze' }).steps.some(s => s.id === 'pause'), false);
+    // Une année embolismique dans les douze mois : ils s'achèvent un mois avant l'anniversaire du décès.
+    const leapItem = mourner({ year: 2026, month: 11, day: 1 }, { year: 2026, month: 11, day: 1 }, { parent: true });   // 21 'Hechvan 5787
+    const lm = P.mourning(leapItem, { rite: 'sefarade' });
+    assert.strictEqual(dm(stepOf(lm, 'year12').fixed), '20 Tishri');
+    assert.strictEqual(dm(stepOf(lm, 'azkara').fixed), '21 Heshvan');
+});
+
+test('cimetière : Chabbat, fête, \'Hol Hamoed, Roch \'Hodech, \'Hanouka, Pourim, Nissan ; un 7e jour un Chabbat se reporte au dimanche', () => {
+    assert.strictEqual(P.cemeteryAvoid(civ(2026, 12, 19)), 'shabbat');
+    assert.strictEqual(P.cemeteryAvoid(civ(2026, 9, 12)), 'yomtov');
+    assert.strictEqual(P.cemeteryAvoid(civ(2026, 10, 1)), 'cholhamoed');
+    assert.strictEqual(P.cemeteryAvoid(civ(2026, 12, 10)), 'roshchodesh');
+    assert.strictEqual(P.cemeteryAvoid(civ(2026, 12, 7)), 'hanouka');
+    assert.strictEqual(P.cemeteryAvoid(civ(2027, 3, 23)), 'pourim');
+    assert.strictEqual(P.cemeteryAvoid(civ(2027, 4, 12)), 'nisan');
+    assert.strictEqual(P.cemeteryAvoid(civ(2026, 12, 17)), null);
+    // Enterrement le dimanche 13 décembre 2026 : le 7e jour est le samedi 19 ; on va au cimetière le dimanche 20.
+    const m = P.mourning(mourner({ year: 2026, month: 12, day: 13 }, { year: 2026, month: 12, day: 13 }), { rite: 'sefarade' });
+    assert.deepStrictEqual(stepOf(m, 'chiva').cemetery, { fixed: civ(2026, 12, 20), reason: 'shabbat', shifted: true });
+    // Enterrement le 4 décembre 2026 : le 7e jour (10 décembre) est Roch 'Hodech et 'Hanouka ; le premier jour possible est après 'Hanouka (le 13).
+    const h = P.mourning(mourner({ year: 2026, month: 12, day: 4 }, { year: 2026, month: 12, day: 4 }), { rite: 'sefarade' });
+    assert.strictEqual(stepOf(h, 'chiva').cemetery.fixed, civ(2026, 12, 13));
+    // La Azkara n'est jamais déplacée : on dit ce qu'il faut savoir.
+    const az = stepOf(h, 'azkara');
+    assert.strictEqual(az.cemetery.shifted, false);
+});
+
+test('deuil : une fête dans les trente jours est signalée ; upcomingSteps et les rappels de la veille', () => {
+    const m = P.mourning(mourner({ year: 2026, month: 9, day: 1 }, { year: 2026, month: 9, day: 1 }), { rite: 'sefarade' });
+    assert.ok(m.moed.includes('rosh') && m.moed.includes('kippour'));
+    const item = mourner({ year: 2026, month: 12, day: 13 }, { year: 2026, month: 12, day: 13 }, { parent: true });
+    const up = P.upcomingSteps([item], civ(2026, 12, 14), 20, { rite: 'sefarade' });
+    assert.deepStrictEqual(up.map(u => u.step.id), ['chiva']);
+    assert.strictEqual(up[0].fixed, civ(2026, 12, 20));
+    const place = { lat: 48.8566, lon: 2.3522, elevation: 0, tz: 'Europe/Paris', name: 'Paris' };
+    const from = Date.UTC(2026, 11, 14, 8);
+    const reminders = P.plan({ items: [item] }, place, {}, from, 7, 'sefarade', false).filter(r => r.when === 'step');
+    assert.strictEqual(reminders.length, 1);
+    assert.strictEqual(reminders[0].step, 'chiva');
+    assert.ok(reminders[0].at < Date.UTC(2026, 11, 20) && reminders[0].at > Date.UTC(2026, 11, 19, 12));
+    const text = P.describe(reminders[0], (k, p) => k + (p && p.name ? ':' + p.name : ''), 'Hazkara');
+    assert.strictEqual(text.title, 'dates.rem_step_chiva_title:X');
+});

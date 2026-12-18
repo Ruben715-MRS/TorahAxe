@@ -20568,3 +20568,17 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .ap-swatch-name { min-width: 0; font-size: 14px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-dark); }
 .ap-swatch.active .ap-swatch-name { font-weight: 700; }
 .ap-swatch:focus-visible { outline: 2px solid var(--text-dark); outline-offset: 2px; }
+/* « Dates personnelles » : les étapes du deuil d'une Hazkara (une ligne par étape, le libellé à gauche, la date à droite, le cimetière dessous). */
+.dates-steps { display: flex; flex-direction: column; gap: 6px; }
+.dates-steps-title { margin-top: 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-text); }
+.dates-steps-list { display: flex; flex-direction: column; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.dates-step { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; }
+.dates-step + .dates-step { border-top: 1px solid var(--border-soft); }
+.dates-step.is-past { opacity: 0.55; }
+.dates-step-line { display: flex; align-items: baseline; gap: 10px; }
+.dates-step-label { font-weight: 700; font-size: 14px; color: var(--text-dark); }
+.dates-step-date { margin-left: auto; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; text-align: right; font-size: 13px; color: var(--text-dark); white-space: nowrap; }
+.dates-step-date small { color: var(--muted-text); font-size: 12px; }
+.dates-step-info, .dates-step-cem { margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--muted-text); }
+.dates-step-cem { color: var(--text-dark); font-weight: 600; }
+.dates-step-warn { margin: 0; font-size: 13px; color: var(--danger-red-text); }

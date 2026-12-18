@@ -97,7 +97,7 @@
         // Les rappels des dates personnelles ne dépendent pas du réglage des Zmanim : ils ont leur choix par date. Ils ont besoin du lieu (lever du soleil, coucher, sortie des étoiles).
         var dates = deps.datesCore ? deps.datesCore() : null;
         var rite = deps.rite ? deps.rite() : 'sefarade';
-        var personalItems = dates && place && deps.dates ? dates.plan(deps.dates(), place, deps.opts(), deps.now(), HORIZON_DAYS, rite) : [];
+        var personalItems = dates && place && deps.dates ? dates.plan(deps.dates(), place, deps.opts(), deps.now(), HORIZON_DAYS, rite, israelNow) : [];
         var items = zmanimItems.concat(personalItems).sort(function (a, b) { return a.at - b.at; }).slice(0, core.MAX_PENDING);
         var term = deps.tr(rite === 'ashkenaze' ? 'dates.term_yahrzeit' : 'dates.term_hazkara');
         var quoteP = deps.quoteItems ? deps.quoteItems(deps.now()) : Promise.resolve([]);

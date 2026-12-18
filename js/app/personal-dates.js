@@ -95,9 +95,13 @@ function datesRender() {
     // À venir (90 jours).
     body.appendChild(dEl('h2', 'home-section-title', t('dates.upcoming_title')));
     const up = PersonalDatesCore.upcoming(store.items, today, 90, rite);
+    const steps = PersonalDatesCore.upcomingSteps(store.items, today, 90, { rite: rite, israel: datesIsrael() });
     if (!store.items.length) body.appendChild(dEl('p', 'tool-small', t('dates.empty', { term: datesTerm() })));
-    else if (!up.length) body.appendChild(dEl('p', 'tool-small', t('dates.upcoming_none')));
-    up.forEach(u => body.appendChild(datesRow(u.item, u)));
+    else if (!up.length && !steps.length) body.appendChild(dEl('p', 'tool-small', t('dates.upcoming_none')));
+    up.map(u => ({ fixed: u.fixed, node: () => datesRow(u.item, u) }))
+        .concat(steps.map(u => ({ fixed: u.fixed, node: () => datesStepRow(u) })))
+        .sort((a, b) => a.fixed - b.fixed)
+        .forEach(x => body.appendChild(x.node()));
 
     // Mes dates : chacune avec sa prochaine occurrence.
     if (store.items.length) {
@@ -129,7 +133,23 @@ function datesRow(item, occ, compact) {
     } else {
         row.appendChild(dEl('small', 'dates-card-meta', t('dates.next_none')));
     }
-    if (compact) row.appendChild(dEl('small', 'dates-card-meta', t('dates.born_line', { hebrew: datesHebrewText(item.hebrew) })));
+    if (compact) row.appendChild(dEl('small', 'dates-card-meta', t(item.type === 'hazkara' ? 'dates.death_line' : 'dates.born_line', { hebrew: datesHebrewText(item.hebrew) })));
+    return row;
+}
+
+// Une étape du deuil à venir (le 7e jour, le 30e, la fin des onze mois…) : le nom, l'étape, le jour (celui du cimetière s'il y a une visite) ; un appui ouvre le formulaire et ses étapes.
+function datesStepRow(u) {
+    const row = dEl('button', 'dates-card');
+    row.type = 'button';
+    row.onclick = () => datesOpenForm(u.item);
+    const head = dEl('div', 'dates-card-head');
+    head.appendChild(dEl('strong', '', u.item.name));
+    head.appendChild(dEl('span', 'dates-card-type', t('dates.step_' + u.step.id + (u.step.id === 'kaddish11' ? '_' + (riteGet() === 'ashkenaze' ? 'ashkenaze' : 'sefarade') : ''), { term: datesTerm() })));
+    row.appendChild(head);
+    const h = HebrewCalendarCore.hebrewFromFixed(u.fixed);
+    row.appendChild(dEl('span', 'dates-card-date', datesCivilText(datesFixedCivil(u.fixed)) + ' · ' + datesHebrewText({ day: h.day, month: h.month, year: h.year })));
+    const meta = u.step.cemetery ? (u.step.id === 'kaddish11' ? t('dates.step_meta_cem_some') : t('dates.step_meta_cem')) : '';
+    row.appendChild(dEl('small', 'dates-card-meta', datesInText(u.inDays) + (meta ? ' · ' + meta : '')));
     return row;
 }
 
@@ -248,6 +268,7 @@ function datesNewForm(item, prefill) {
         mode: item && !item.civil ? 'hebrew' : 'civil',
         civil: '', after: false, hDay: 1, hMonth: 'Tishri', hYear: HebrewCalendarCore.hebrewFromFixed(datesTodayFixed()).year,
         sex: item && item.sex ? item.sex : (p.sex || ''), adar: item && item.adar ? item.adar : 'rite', bothDays: !!(item && item.bothDays),
+        burial: item && item.burial ? item.burial.year + '-' + String(item.burial.month).padStart(2, '0') + '-' + String(item.burial.day).padStart(2, '0') : '', parent: !!(item && item.parent),
         eve: item ? item.remind.eve : type === 'hazkara', morning: item ? item.remind.morning : type !== 'hazkara', note: item && item.note ? item.note : '', error: ''
     };
     const c = item ? item.civil : p.civil;
@@ -348,6 +369,19 @@ function datesRenderFormNow() {
     const fieldsBox = dEl('div', 'dates-fields');
     const derivedBox = dEl('div', 'dates-derived');
     body.append(fieldsBox, derivedBox);
+
+    // Une Hazkara : l'enterrement (le deuil se compte depuis ce jour-là) et le lien (un père ou une mère : kaddich, douze mois), puis les étapes du deuil.
+    if (f.type === 'hazkara') {
+        const steps = dEl('div', 'dates-steps-box');
+        datesStepsBox = steps;
+        const burial = document.createElement('input');
+        burial.type = 'date'; burial.className = 'dates-input'; burial.value = f.burial;
+        burial.onchange = () => { f.burial = burial.value; datesRenderSteps(); };
+        body.appendChild(dField(t('dates.f_burial'), burial));
+        body.appendChild(dEl('p', 'tool-small', t('dates.f_burial_note', { term: datesTerm() })));
+        body.appendChild(dCheck(t('dates.f_parent'), f.parent, v => { f.parent = v; datesRenderSteps(); }));
+        body.appendChild(steps);
+    } else datesStepsBox = null;
     datesRenderFields(fieldsBox, derivedBox);
 
     body.appendChild(dEl('div', 'settings-label', t('dates.f_remind')));
@@ -455,6 +489,87 @@ function datesRenderDerived(box) {
         box.appendChild(dCheck(t('dates.f_both_days'), f.bothDays, v => { f.bothDays = v; }));
         box.appendChild(dEl('p', 'tool-small', t('dates.f_both_days_note')));
     }
+    datesRenderSteps();
+}
+
+// --- Les étapes du deuil (Hazkara) ------------------------------------------------------------------------------------------------------------------
+// Le calcul et ses sources sont dans js/personalDatesCore.js (mourning) : le 7e jour, le 30e, les onze mois de kaddich, la semaine sans kaddich (séfarades), la fin des douze mois, la
+// première Azkara ; pour chacune, le jour où l'on va au cimetière, déplacé si c'est un jour où l'on n'y va pas.
+let datesStepsBox = null;
+
+// Une traduction facultative : '' si la clé n'existe pas.
+function datesOptT(key) { const v = t(key, { term: datesTerm() }); return v === key ? '' : v; }
+
+function datesIsrael() { return typeof profileIsrael === 'function' ? !!profileIsrael(datesStoredPlace()) : false; }
+
+function datesShortCivil(fixed) {
+    const c = datesFixedCivil(fixed);
+    return new Date(c.year, c.month - 1, c.day).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+}
+function datesDayMonth(fixed) {
+    const c = datesFixedCivil(fixed);
+    return new Date(c.year, c.month - 1, c.day).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+}
+function datesShortHebrew(fixed) { const h = HebrewCalendarCore.hebrewFromFixed(fixed); return h.day + ' ' + datesMonthName(h.year, h.month); }
+
+// L'élément brouillon d'une Hazkara, tel que le formulaire le décrit (ou null si la date n'est pas valide).
+function datesFormDraft() {
+    const f = datesForm;
+    const h = f ? datesFormHebrew(f) : null;
+    if (!h) return null;
+    const raw = { type: 'hazkara', name: f.name || '-', hebrew: h, parent: f.parent, adar: f.adar !== 'rite' ? f.adar : undefined, bothDays: f.bothDays };
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f.burial);
+    if (m) raw.burial = { year: Number(m[1]), month: Number(m[2]), day: Number(m[3]) };
+    if (f.mode === 'civil') { const c = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f.civil); if (c) raw.civil = { year: Number(c[1]), month: Number(c[2]), day: Number(c[3]), after: f.after }; }
+    return PersonalDatesCore.normalizeStore({ items: [raw] }).items[0] || null;
+}
+
+function datesRenderSteps() {
+    const box = datesStepsBox;
+    if (!box || !datesForm || datesForm.type !== 'hazkara') return;
+    toolClear(box);
+    const item = datesFormDraft();
+    if (!item) return;
+    const m = PersonalDatesCore.mourning(item, { rite: riteGet(), israel: datesIsrael() });
+    if (!m) return;
+    box.appendChild(datesStepsList(m, datesTodayFixed()));
+}
+
+// La liste des étapes : une ligne par étape (le libellé à gauche, la date à droite), et sous elle le cimetière et ce qu'il faut savoir.
+function datesStepsList(m, today) {
+    const wrap = dEl('div', 'dates-steps');
+    wrap.appendChild(dEl('div', 'dates-steps-title', t('dates.steps_title')));
+    if (m.from === 'death') wrap.appendChild(dEl('p', 'tool-small', t('dates.steps_from_death')));
+    const list = dEl('div', 'dates-steps-list');
+    m.steps.forEach(st => {
+        const row = dEl('div', 'dates-step' + ((st.end || st.fixed) < today ? ' is-past' : ''));
+        const line = dEl('div', 'dates-step-line');
+        line.appendChild(dEl('span', 'dates-step-label', t('dates.step_' + st.id + (st.id === 'kaddish11' ? '_' + m.rite : ''), { term: datesTerm() })));
+        const when = st.end ? t('dates.step_range', { from: datesDayMonth(st.fixed), to: datesDayMonth(st.end) }) : datesShortCivil(st.fixed);
+        const val = dEl('span', 'dates-step-date', when);
+        val.appendChild(dEl('small', '', st.end ? datesShortHebrew(st.fixed) + ' – ' + datesShortHebrew(st.end) : datesShortHebrew(st.fixed)));
+        line.appendChild(val);
+        row.appendChild(line);
+        const info = datesOptT('dates.step_' + st.id + '_info_' + m.rite) || datesOptT('dates.step_' + st.id + '_info');
+        if (info) row.appendChild(dEl('p', 'dates-step-info', info));
+        if (st.cemetery) row.appendChild(dEl('p', 'dates-step-cem', datesCemeteryText(st, m.rite)));
+        list.appendChild(row);
+    });
+    wrap.appendChild(list);
+    if (m.moed.length) wrap.appendChild(dEl('p', 'dates-step-warn', t('dates.steps_moed', { feasts: m.moed.map(id => t('dates.moed_' + id)).join(', ') })));
+    wrap.appendChild(dEl('p', 'tool-small', t(m.rite === 'ashkenaze' ? 'dates.steps_cem_note_ashkenaze' : 'dates.steps_cem_note_sefarade', { term: datesTerm() })));
+    return wrap;
+}
+
+// La phrase du cimetière d'une étape : le jour, et pourquoi il est déplacé (ou ce qu'il faut savoir s'il tombe un jour particulier).
+function datesCemeteryText(st, rite) {
+    const c = st.cemetery;
+    const prefix = st.id === 'kaddish11' ? 'dates.cem_some' : 'dates.cem_go';
+    if (st.id === 'azkara' && c.reason) return t('dates.cem_azkara_' + c.reason, { date: datesShortCivil(c.fixed) });
+    if (c.shifted) return t('dates.cem_shifted', { date: datesShortCivil(c.fixed), reason: t('dates.cem_reason_' + c.reason) });
+    if (c.reason === 'nisan') return t(prefix, { date: datesShortCivil(c.fixed) }) + ' ' + t('dates.cem_nisan');
+    if (rite === 'ashkenaze' && st.id !== 'azkara') return t('dates.cem_ashkenaze', { date: datesShortCivil(c.fixed) });
+    return t(prefix, { date: datesShortCivil(c.fixed) });
 }
 
 function datesSubmitForm() {
@@ -465,7 +580,13 @@ function datesSubmitForm() {
     const raw = { type: f.type, name: f.name, hebrew: h, remind: { eve: f.eve, morning: f.morning }, note: f.note };
     if (f.mode === 'civil') { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f.civil); raw.civil = { year: Number(m[1]), month: Number(m[2]), day: Number(m[3]), after: f.after }; }
     if (f.type === 'birthday' && f.sex) raw.sex = f.sex;
-    if (f.type === 'hazkara') { if (f.adar !== 'rite') raw.adar = f.adar; if (f.bothDays && h.day === 30) raw.bothDays = true; }
+    if (f.type === 'hazkara') {
+        if (f.adar !== 'rite') raw.adar = f.adar;
+        if (f.bothDays && h.day === 30) raw.bothDays = true;
+        const b = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f.burial);
+        if (b) raw.burial = { year: Number(b[1]), month: Number(b[2]), day: Number(b[3]) };
+        if (f.parent) raw.parent = true;
+    }
     const store = datesStore();
     if (!f.id && store.items.length >= PersonalDatesCore.MAX_ITEMS) { f.error = t('dates.err_full'); datesRenderForm(); return; }
     datesSave(f.id ? PersonalDatesCore.updateItem(store, f.id, raw) : PersonalDatesCore.addItem(store, raw));

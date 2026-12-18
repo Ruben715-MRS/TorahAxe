@@ -138,6 +138,114 @@
         return out.sort(function (a, b) { return a.fixed - b.fixed || (a.item.name < b.item.name ? -1 : 1); });
     }
 
+    // --- Les étapes du deuil et le cimetière (usage séfarade) ------------------------------------------------------------------------------------
+    // À FAIRE RELIRE PAR UN RAV. Sources consultées (décembre 2026) :
+    //  - Les sept jours (Chiv'a), les trente jours (Chloshim) et les douze mois se comptent depuis le jour de l'ENTERREMENT ; le jour de l'enterrement est le premier jour (Peninei Halakha,
+    //    Kaddich 6, note 6). La Chiv'a s'achève le septième jour, le matin, après la prière et la « levée » des endeuillés ('Hazon Ovadia, Avélout) ; de même le trentième jour.
+    //  - La Azkara (l'anniversaire) suit la date du DÉCÈS, même la première année (Yalkout Yossef, Avélout 7, 22:3 ; Pné Baroukh 39:35) : c'est `occurrences`.
+    //  - Le kaddich, chez les séfarades : onze mois, puis on s'arrête la première semaine du douzième mois, et on le reprend jusqu'à la Azkara (Birké Yossef ; Rav Ovadia Yossef ;
+    //    Peninei Halakha). Les ashkénazes s'arrêtent après onze mois (Rema, Yoré Dé'a 376:4). Ici, les onze mois se comptent depuis l'enterrement comme le deuil (certains comptent depuis le décès).
+    //  - Le cimetière : on y va le septième jour, après la levée (on y dit des Tehilim, et le kaddich s'il y a dix hommes), le trentième jour, et à la Azkara ; certains y vont à la fin des
+    //    onze mois, le jour où le kaddich s'arrête (Univers Torah ; Dayan haEmet ; 'Hazon Ovadia) ; beaucoup de séfarades y vont chaque mois la première année, souvent la veille de
+    //    Roch 'Hodech (Dayan haEmet).
+    //  - Jours où l'on ne va pas au cimetière : Chabbat, fêtes, 'Hol Hamoed ; on évite aussi Roch 'Hodech, 'Hanouka et Pourim. Le septième jour tombe Chabbat : on y va le dimanche, pas le
+    //    vendredi ; il tombe Roch 'Hodech, 'Hanouka ou Pourim : on y va plus tard ('Hazon Ovadia). Pour la Azkara, Yalkout Yossef (Avélout p. 628-632) permet Roch 'Hodech, 'Hanouka,
+    //    Pourim et Nissan si l'on ne pleure pas ; sinon on y va avant. Le mois de Nissan : certains l'évitent, Rav Ovadia le permet (la Azkara, les 7e et 30e jours).
+    //  - Une fête (Roch Hachana, Kippour, Pessa'h, Chavou'ot, Souccot) pendant les trente jours peut écourter ou annuler la Chiv'a ou les Chloshim (Choulhan Aroukh, Yoré Dé'a 399) :
+    //    l'application ne fait pas ce calcul, elle avertit.
+    var MOED_IDS = ['rosh', 'kippour', 'souccot', 'chemini', 'pessah', 'chavouot'];
+
+    // La date d'un jour fixe, n mois hébraïques plus tard (le même quantième ; le dernier jour du mois s'il n'existe pas). Les années embolismiques comptent leurs treize mois.
+    function addHebrewMonths(fixed, n) {
+        var h = HC.hebrewFromFixed(fixed);
+        var year = h.year, months = HC.monthsOf(year), i = months.map(function (m) { return m.id; }).indexOf(h.month);
+        for (var k = 0; k < n; k++) {
+            i++;
+            if (i >= months.length) { year++; months = HC.monthsOf(year); i = 0; }
+        }
+        // Le mois d'Elloul est le dernier de l'année : Tichri ouvre la suivante (monthsOf commence par Tichri).
+        var day = Math.min(h.day, months[i].days);
+        return CY.hebrewToFixed(year, months[i].id, day);
+    }
+
+    // Pourquoi on ne va pas (ou on évite d'aller) au cimetière un jour donné : 'shabbat', 'yomtov', 'cholhamoed' (on n'y va pas), 'roshchodesh', 'hanouka', 'pourim' (on évite),
+    // 'nisan' (certains évitent), ou null.
+    function cemeteryAvoid(fixed, israel) {
+        var info = HC.dayInfo(fixed, !!israel, false);
+        var ids = info.feasts.map(function (f) { return f.id; });
+        if (HC.cholHamoedOf(fixed, !!israel)) return 'cholhamoed';
+        if (ids.some(function (id) { return MOED_IDS.indexOf(id) >= 0; })) return 'yomtov';
+        if (HC.weekdayOf(fixed) === 6) return 'shabbat';
+        if (info.roshChodesh) return 'roshchodesh';
+        if (ids.indexOf('hanouka') >= 0) return 'hanouka';
+        if (ids.indexOf('pourim') >= 0 || ids.indexOf('chouchan') >= 0) return 'pourim';
+        if (info.hebrew.month === 'Nisan') return 'nisan';
+        return null;
+    }
+    var FORBIDDEN = ['shabbat', 'yomtov', 'cholhamoed'];
+    var AVOIDED = ['shabbat', 'yomtov', 'cholhamoed', 'roshchodesh', 'hanouka', 'pourim'];
+
+    // Le premier jour, à partir de `fixed`, où l'on peut aller au cimetière (Nissan n'est pas écarté).
+    function nextCemeteryDay(fixed, israel) {
+        var f = fixed;
+        while (AVOIDED.indexOf(cemeteryAvoid(f, israel)) >= 0 && f < fixed + 40) f++;
+        return f;
+    }
+
+    // Les étapes du deuil d'une Hazkara : null si ce n'est pas une Hazkara. o : { rite, israel }.
+    // { from: 'burial' | 'death' (l'enterrement n'est pas indiqué : on compte depuis le décès), burial (fixe), steps: [{ id, fixed, end?, cemetery?: { fixed, reason, shifted } , note? }], moed: [ids de fêtes dans les 30 jours] }
+    // Étapes : 'burial' (l'enterrement), 'chiva' (le 7e jour), 'chloshim' (le 30e jour), 'kaddish11' (le dernier jour des onze mois de kaddich, pour un parent), 'pause' (la semaine sans
+    // kaddich, séfarades, pour un parent), 'year12' (le dernier jour des douze mois de deuil, pour un parent), 'azkara' (la première Azkara, date du décès).
+    function mourning(item, o) {
+        if (!item || item.type !== 'hazkara') return null;
+        var opts = o || {};
+        var rite = opts.rite === 'ashkenaze' ? 'ashkenaze' : 'sefarade';
+        var deathFixed = CY.hebrewToFixed(item.hebrew.year, item.hebrew.month, item.hebrew.day);
+        var burial = item.burial ? fixedOfCivil(item.burial) : deathFixed;
+        if (burial < deathFixed - 1 || burial > deathFixed + 60) burial = deathFixed;   // un enterrement avant le décès, ou plus de deux mois après : ignoré
+        var from = burial !== deathFixed || item.burial ? 'burial' : 'death';
+        var steps = [];
+        function visit(fixed, laterOnly) {
+            var reason = cemeteryAvoid(fixed, opts.israel);
+            if (!reason || reason === 'nisan') return { fixed: fixed, reason: reason, shifted: false };
+            if (laterOnly) { var g = nextCemeteryDay(fixed, opts.israel); return { fixed: g, reason: reason, shifted: g !== fixed }; }
+            return { fixed: fixed, reason: reason, shifted: false };
+        }
+        steps.push({ id: 'burial', fixed: burial });
+        var chiva = burial + 6, chloshim = burial + 29;
+        steps.push({ id: 'chiva', fixed: chiva, cemetery: visit(chiva, true) });
+        steps.push({ id: 'chloshim', fixed: chloshim, cemetery: visit(chloshim, true) });
+        if (item.parent) {
+            var m11 = addHebrewMonths(burial, 11) - 1;
+            steps.push({ id: 'kaddish11', fixed: m11, cemetery: visit(m11, true) });
+            if (rite === 'sefarade') steps.push({ id: 'pause', fixed: m11 + 1, end: m11 + 7 });
+            steps.push({ id: 'year12', fixed: addHebrewMonths(burial, 12) - 1 });
+        }
+        var first = next(item, deathFixed + 1, rite);
+        if (first) steps.push({ id: 'azkara', fixed: first.fixed, years: first.years, cemetery: visit(first.fixed, false) });
+        steps.sort(function (a, b) { return a.fixed - b.fixed; });
+        var moed = [];
+        HC.feastsOf(HC.hebrewFromFixed(burial).year, !!opts.israel, false).concat(HC.feastsOf(HC.hebrewFromFixed(burial).year + 1, !!opts.israel, false)).forEach(function (f) {
+            if (MOED_IDS.indexOf(f.id) >= 0 && f.last >= burial && f.fixed <= chloshim && moed.indexOf(f.id) < 0) moed.push(f.id);
+        });
+        return { from: from, burial: burial, rite: rite, steps: steps, moed: moed };
+    }
+
+    // Les étapes du deuil à venir dans les `days` jours, pour toutes les Hazkarot : [{ item, step, fixed (le jour de l'étape, ou du cimetière s'il est déplacé), inDays }].
+    function upcomingSteps(items, fromFixed, days, o) {
+        var out = [];
+        items.forEach(function (item) {
+            var m = mourning(item, o);
+            if (!m) return;
+            m.steps.forEach(function (st) {
+                if (st.id === 'burial' || st.id === 'azkara') return;          // l'enterrement est passé ; la Azkara est déjà dans `upcoming`
+                var f = st.cemetery ? st.cemetery.fixed : st.fixed;
+                if (f >= fromFixed && f <= fromFixed + days) out.push({ item: item, step: st, fixed: f, inDays: f - fromFixed });
+            });
+        });
+        return out.sort(function (a, b) { return a.fixed - b.fixed; });
+    }
+
     // --- Bar et bat-mitsva ---------------------------------------------------------------------------------------------------------------------
     // La bar-mitsva (13 ans) ou la bat-mitsva (12 ans) d'une naissance hébraïque `birth` : { age, year, fixed, civil, weekday, shabbat (le premier Chabbat à partir de ce jour, sans compter le jour si ce n'est pas un Chabbat) }.
     // `sex` : 'm' ou 'f'. Les mêmes règles que l'anniversaire de naissance (Adar, 30 'Hechvan, 30 Kislev).
@@ -158,7 +266,8 @@
     }
 
     // --- Le registre ----------------------------------------------------------------------------------------------------------------------------
-    // { v: 1, items: [{ id, type, name, hebrew: { day, month, year }, civil?: { year, month, day, after }, sex?, adar?, bothDays?, remind: { eve, morning }, note? }], eveAt: 'shkia' | 'tzeit' }
+    // { v: 1, items: [{ id, type, name, hebrew: { day, month, year }, civil?: { year, month, day, after }, sex?, adar?, bothDays?, burial?: { year, month, day } (date civile de l'enterrement, Hazkara),
+    //   parent? (un père ou une mère : kaddich et deuil de douze mois), remind: { eve, morning }, note? }], eveAt: 'shkia' | 'tzeit' }
     function emptyStore() { return { v: 1, items: [], eveAt: 'shkia' }; }
 
     function cleanItem(raw, i) {
@@ -172,6 +281,11 @@
         if (raw.sex === 'm' || raw.sex === 'f') item.sex = raw.sex;
         if (ADAR_CHOICES.indexOf(raw.adar) > 0) item.adar = raw.adar;
         if (raw.bothDays === true) item.bothDays = true;
+        if (raw.type === 'hazkara') {
+            var b = raw.burial;
+            if (b && Number.isInteger(b.year) && Number.isInteger(b.month) && Number.isInteger(b.day) && HC.isSupportedGregorian(b.year, b.month, b.day)) item.burial = { year: b.year, month: b.month, day: b.day };
+            if (raw.parent === true) item.parent = true;
+        }
         if (typeof raw.note === 'string' && raw.note.trim()) item.note = raw.note.trim().slice(0, 300);
         var c = raw.civil;
         if (c && Number.isInteger(c.year) && Number.isInteger(c.month) && Number.isInteger(c.day)) item.civil = { year: c.year, month: c.month, day: c.day, after: c.after === true };
@@ -223,7 +337,7 @@
 
     // Les rappels des `days` prochains jours civils du lieu : [{ at, kind: 'personal', id, type, name, when: 'eve' | 'morning', years, time }] triés. « La veille au soir » : au coucher du soleil
     // ou à la sortie des étoiles (`eveAt`), le soir qui commence le jour de la date (la Hazkara commence à la tombée de la nuit) ; « le matin » : au lever du soleil, le jour même.
-    function plan(store, place, zmanimOpts, fromMs, days, rite) {
+    function plan(store, place, zmanimOpts, fromMs, days, rite, israel) {
         var s = normalizeStore(store);
         if (!place || !s.items.length) return [];
         var today = Z.civilDateOf(place.tz, fromMs);
@@ -245,11 +359,22 @@
                 }
             });
         });
+        // Les étapes du deuil (le 7e jour, le 30e, la fin des onze mois) : un rappel la veille au soir du jour où l'on va au cimetière, si la date a un rappel.
+        s.items.forEach(function (item) {
+            if (item.type !== 'hazkara' || (!item.remind.eve && !item.remind.morning)) return;
+            upcomingSteps([item], fromFixed, horizon + 1, { rite: rite, israel: israel === undefined ? !!(Z.inIsrael && Z.inIsrael(place)) : !!israel }).forEach(function (u) {
+                if (u.step.id === 'year12' || u.step.id === 'pause') return;
+                var e = civilOfFixed(u.fixed - 1);
+                var t = Z.rounded(Z.zmanim(place, e.year, e.month, e.day, zmanimOpts), s.eveAt);
+                if (t !== null && t > fromMs) out.push({ at: t, kind: 'personal', id: item.id, type: item.type, name: item.name, when: 'step', step: u.step.id, years: 0, time: t });
+            });
+        });
         return out.sort(function (a, b) { return a.at - b.at; });
     }
 
     // { title, body } d'un rappel. `tr(clé, params)` : la traduction (ui/fr.json, dates.rem_*) ; `term` : « Hazkara » ou « Yahrzeit » (le rite choisi).
     function describe(item, tr, term) {
+        if (item.when === 'step') return { title: tr('dates.rem_step_' + item.step + '_title', { name: item.name }), body: tr('dates.rem_step_' + item.step + '_body', { name: item.name }) };
         var key = 'dates.rem_' + item.type + '_' + item.when;
         return { title: tr(key + '_title', { name: item.name, term: term }), body: tr(key + '_body', { name: item.name, years: item.years, term: term }) };
     }
@@ -258,6 +383,7 @@
         TYPES: TYPES, RITES: RITES, ADAR_CHOICES: ADAR_CHOICES, MAX_ITEMS: MAX_ITEMS,
         hebrewOfCivil: hebrewOfCivil, monthDays: monthDays, isValidHebrew: isValidHebrew, resolve: resolve, daysIn: daysIn, occurrences: occurrences, next: next, upcoming: upcoming,
         barBatMitsva: barBatMitsva, parashaOfShabbat: parashaOfShabbat, emptyStore: emptyStore, normalizeStore: normalizeStore, addItem: addItem, updateItem: updateItem, removeItem: removeItem,
-        plan: plan, describe: describe
+        plan: plan, describe: describe,
+        addHebrewMonths: addHebrewMonths, cemeteryAvoid: cemeteryAvoid, nextCemeteryDay: nextCemeteryDay, mourning: mourning, upcomingSteps: upcomingSteps
     };
 }));
