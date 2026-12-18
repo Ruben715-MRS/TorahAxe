@@ -100,3 +100,25 @@ function uiSelectRow(o) {
     row.appendChild(chev);
     return row;
 }
+
+// Filtre par niveau (Consensus, Opinion, Tradition) : une seule bande de cases égales,
+// chaque niveau précédé d'une pastille de la couleur de son badge ; la case choisie
+// prend cette couleur (bleu pour « Tous »). items : [{ id, label }].
+function uiLevelFilter({ items, current, onPick, prefix, aria }) {
+    const bar = uiNode('div', 'ui-seg ui-level-filter');
+    bar.setAttribute('role', 'group');
+    if (aria) bar.setAttribute('aria-label', aria);
+    bar.style.setProperty('--n', String(items.length));
+    items.forEach(item => {
+        const btn = uiNode('button', 'ui-seg-btn');
+        btn.type = 'button';
+        if (prefix) btn.id = prefix + item.id;
+        btn.dataset.level = item.id;
+        btn.setAttribute('aria-pressed', item.id === current ? 'true' : 'false');
+        if (item.id !== 'all') btn.appendChild(uiNode('span', 'ui-seg-dot'));
+        btn.appendChild(uiNode('span', 'ui-seg-label', item.label));
+        btn.onclick = () => onPick(item.id);
+        bar.appendChild(btn);
+    });
+    return bar;
+}

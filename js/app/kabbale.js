@@ -122,18 +122,10 @@ function kabPeopleRow(ids) {
 
 // Les boutons de filtre par niveau.
 function kabLevelChips(current, onPick, prefix) {
-    const chips = kabNode('div', 'tool-history-chips');
-    chips.setAttribute('role', 'group');
-    chips.setAttribute('aria-label', t('tools.kab_filter_aria'));
-    ['all'].concat(KabbaleData.LEVELS).forEach(level => {
-        const btn = kabNode('button', 'tool-history-chip', t(level === 'all' ? 'tools.kab_filter_all' : 'tools.kab_level_' + level));
-        btn.type = 'button';
-        btn.id = prefix + level;
-        btn.setAttribute('aria-pressed', level === current ? 'true' : 'false');
-        btn.onclick = () => onPick(level);
-        chips.appendChild(btn);
+    return uiLevelFilter({
+        items: ['all'].concat(KabbaleData.LEVELS).map(level => ({ id: level, label: t(level === 'all' ? 'tools.kab_filter_all' : 'tools.kab_level_' + level) })),
+        current: current, onPick: onPick, prefix: prefix, aria: t('tools.kab_filter_aria')
     });
-    return chips;
 }
 
 // --- 1. Ce que c'est ---------------------------------------------------------------------------------------------------------------

@@ -165,18 +165,11 @@ function mesUpdateVerdict() {
 
 // --- 3. Les étapes -----------------------------------------------------------------------------------------------------------------
 function mesRenderSteps(body) {
-    const chips = mesNode('div', 'tool-history-chips');
-    chips.setAttribute('role', 'group');
-    chips.setAttribute('aria-label', t('tools.mes_filter_aria'));
-    ['all'].concat(MessiahData.LEVELS).forEach(level => {
-        const btn = mesNode('button', 'tool-history-chip', t(level === 'all' ? 'tools.mes_filter_all' : 'tools.mes_level_' + level));
-        btn.type = 'button';
-        btn.id = 'mes-filter-' + level;
-        btn.setAttribute('aria-pressed', level === mesState.level ? 'true' : 'false');
-        btn.onclick = () => { mesState.level = level; mesRender(); };
-        chips.appendChild(btn);
-    });
-    body.appendChild(chips);
+    body.appendChild(uiLevelFilter({
+        items: ['all'].concat(MessiahData.LEVELS).map(level => ({ id: level, label: t(level === 'all' ? 'tools.mes_filter_all' : 'tools.mes_level_' + level) })),
+        current: mesState.level, onPick: level => { mesState.level = level; mesRender(); },
+        prefix: 'mes-filter-', aria: t('tools.mes_filter_aria')
+    }));
     const steps = MessiahCore.stepsByLevel(mesState.level);
     const list = mesNode('div', 'kor-list mes-steps');
     list.id = 'mes-steps';
