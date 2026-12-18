@@ -1793,8 +1793,8 @@ function sdLookupWordAt(x, y) {
         pieces.push({ node: n, start: text.length });
         text += n.data;
     }
-    const hit = at < 0 ? null : TalmudCore.wordAt(text, at);
-    if (!hit || LexiconCore.normalizeHebrew(hit.word).length < 2) return null;
+    const hit = at < 0 ? null : TalmudCore.wordAt(SiddurCore.lookupScanText(text), at);
+    if (!hit || LexiconCore.normalizeHebrew(SiddurCore.cleanLookupWord(text.slice(hit.start, hit.end))).length < 2) return null;
     const range = document.createRange();
     let word = '';
     pieces.forEach(p => {
@@ -1805,7 +1805,7 @@ function sdLookupWordAt(x, y) {
         const orig = sdOrigText.get(p.node);
         word += orig !== undefined && orig !== p.node.data && sdText(orig) === p.node.data ? SiddurCore.niqqudSlice(orig, a, b) : p.node.data.slice(a, b);
     });
-    return { word, range };
+    return { word: SiddurCore.cleanLookupWord(word), range };
 }
 
 // Le surlignage du mot touché : des pavés dorés sous le texte (un par ligne si le mot est coupé), dans .sd-content ; null les retire.

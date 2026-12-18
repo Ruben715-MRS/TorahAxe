@@ -16,7 +16,8 @@ const READER_LOOKUPS = {
     michna: { screen: 'screen-tool-michna', text: 'tool-michna-text', prefix: 'tool-michna', textSelector: '.michna-mishna', noneKey: 'tools.michna_lookup_none', storage: 'michnaLookup' },
     siddur: {
         screen: 'screen-tool-siddur', text: 'tool-siddur-body', prefix: 'tool-siddur', noneKey: 'tools.siddur_lookup_none', storage: 'siddurLookup', defaultOn: false,
-        delay: 330, wordAt: (x, y) => sdLookupWordAt(x, y), highlight: range => sdLookupMark(range)
+        delay: 330, wordAt: (x, y) => sdLookupWordAt(x, y), highlight: range => sdLookupMark(range),
+        lookup: word => (typeof SiddurLexicon !== 'undefined' ? SiddurLexicon : LexiconCore).lookup(word)
     }
 };
 const readerLookupState = {};   // lecteur -> { on, word } : la case cochée, et le mot de la fiche ouverte
@@ -101,7 +102,7 @@ function readerLookupCard(entry) {
 function readerLookupOpen(id, word, range) {
     const cfg = READER_LOOKUPS[id];
     if (typeof LexiconCore === 'undefined') return;
-    const found = LexiconCore.lookup(word);
+    const found = cfg.lookup ? cfg.lookup(word) : LexiconCore.lookup(word);
     if (!found) return;
     readerLookupState[id].word = word;
     const sheet = toolEl(cfg.prefix + '-lookup');
@@ -115,6 +116,9 @@ function readerLookupOpen(id, word, range) {
         found.near.forEach(e => body.appendChild(readerLookupCard(e)));
     }
     if (!found.direct.length && !found.near.length) body.appendChild(readerLookupNode('p', 'tool-small', t(cfg.noneKey)));
+    // « Ouvrir dans le dictionnaire » mène au dictionnaire biblique : inutile pour un mot que seul le glossaire du Siddour connaît.
+    const openBtn = sheet.querySelector('.action-btn-wide');
+    if (openBtn) openBtn.hidden = found.direct.length > 0 && found.direct.every(e => e.siddur);
     motionEnter(sheet);
     sheet.hidden = false;
     sheet.scrollTop = 0;

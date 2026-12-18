@@ -57,6 +57,15 @@
     // Le dictionnaire au toucher (js/app/reader-lookup.js) : le lecteur peut masquer les voyelles, mais on cherche le mot avec ses voyelles, plus sûr.
     // `orig` est le texte d'origine d'un nœud, `a`..`b` une portion du même texte affiché sans voyelles (stripNiqqud(orig)) : la même portion dans `orig`,
     // avec les voyelles et signes qui suivent sa dernière lettre.
+    // Le texte du Siddour contient des signes qui coupent un mot sans en être la fin : des caractères invisibles (U+200D, U+034F, U+200E, dans « יְרוּשָׁלָ‍ִם »), le trait d'union insécable qui sépare le Nom divin par déférence (« אֱ‑לֹהֵינוּ »),
+    // des lettres précomposées (וֹ, שׁ, כּ : U+FB1D à U+FB4F) et le guillemet ” employé comme gerchayim (יוּ”ד). `lookupScanText` les remplace, caractère pour
+    // caractère (même longueur, donc mêmes positions), par ce que la recherche du mot touché sait lire ; `cleanLookupWord` nettoie le mot trouvé.
+    function lookupScanText(text) {
+        return String(text).replace(/[\u200D\u200E\u034F\u2011]/g, '\u05B0').replace(/[\uFB1D-\uFB4F]/g, 'א').replace(/\u201D/g, '\u05F4');
+    }
+    function cleanLookupWord(word) {
+        return String(word).replace(/[\u200D\u200E\u034F\u2011]/g, '').replace(/\u201D/g, '\u05F4').normalize('NFD');
+    }
     function niqqudSlice(orig, a, b) {
         var mark = /[֑-ׇ]/, i = 0, n = 0, start = -1;
         orig = String(orig);
@@ -805,7 +814,7 @@
         RC_SECTIONS: RC_SECTIONS, OCCASIONS: OCCASIONS, OCC_HE: OCC_HE, HALLEL_TAIL_FROM: HALLEL_TAIL_FROM, occasionsOf: occasionsOf, shabbatOccasionsOf: shabbatOccasionsOf, isRoshChodeshWeekday: isRoshChodeshWeekday, officeFor: officeFor,
         addReveilToChaharit: addReveilToChaharit, reveilIds: reveilIds,
         fingerprint: fingerprint, parse: parse, splitAtaHoreta: splitAtaHoreta,
-        YT_NAMES: YT_NAMES, RANGE_NAMES: RANGE_NAMES, parseRangeId: parseRangeId, yomTovFestival: yomTovFestival, yomTovName: yomTovName, yomTovOffice: yomTovOffice, plain: plain, stripNiqqud: stripNiqqud, niqqudSlice: niqqudSlice, conditionOf: conditionOf, analyseSegment: analyseSegment, groups: groups,
+        YT_NAMES: YT_NAMES, RANGE_NAMES: RANGE_NAMES, parseRangeId: parseRangeId, yomTovFestival: yomTovFestival, yomTovName: yomTovName, yomTovOffice: yomTovOffice, plain: plain, stripNiqqud: stripNiqqud, niqqudSlice: niqqudSlice, lookupScanText: lookupScanText, cleanLookupWord: cleanLookupWord, conditionOf: conditionOf, analyseSegment: analyseSegment, groups: groups,
         contextFor: contextFor, mevarchim: mevarchim, evaluate: evaluate, frWithoutNahem: frWithoutNahem, hebrewDayFixed: hebrewDayFixed, notesFor: notesFor, omerSegment: omerSegment, decemberStart: decemberStart, dayPsalm: dayPsalm
     };
 }));
