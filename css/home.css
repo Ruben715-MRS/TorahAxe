@@ -1047,8 +1047,8 @@ div.home-card:active { background: var(--surface); }
 /* Le champ prend le reste de la ligne : « Ou jusqu'au : » et le sélecteur restent côte à côte, même sur un petit écran. */
 .plan-until input[type="date"], .plan-until input[type="date"][data-empty="true"] { flex: 1 1 0; min-width: 0; }
 .plan-until input { min-height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--border-color, rgba(0, 0, 0, 0.2)); background: var(--card-bg, #fff); color: inherit; font: inherit; }
-.plan-days { display: flex; flex-wrap: wrap; gap: 8px; }
-.plan-day { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border-color, rgba(0, 0, 0, 0.25)); background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.plan-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.plan-day { width: 100%; max-width: 44px; aspect-ratio: 1; justify-self: center; padding: 0; border-radius: 50%; border: 1px solid var(--border-color, rgba(0, 0, 0, 0.25)); background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
 .plan-day.active { background: var(--home-gold); border-color: var(--home-gold); color: #1a1a1a; }
 .plan-check, .plan-mode { display: flex; align-items: flex-start; gap: 8px; line-height: 1.4; min-height: 44px; }
 .plan-check input, .plan-mode input { width: 20px; height: 20px; margin-top: 2px; flex: 0 0 auto; }
