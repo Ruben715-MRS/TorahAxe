@@ -1385,6 +1385,14 @@ function homePessahCard(pessah) {
     return card;
 }
 
+// Une carte d'étude avec sa coche « étudié » (js/app/study.js) : la coche est posée à côté de la carte, dans un conteneur commun, car une carte est déjà un bouton.
+function homeStudyItem(card, fixed) {
+    const check = typeof studyCheck === 'function' && card.dataset.studyKind ? studyCheck(card.dataset.studyKind, fixed) : null;
+    if (!check) return card;
+    const item = hEl('div', 'home-study-item');
+    item.append(card, check);
+    return item;
+}
 function homeStudyColumn(card) {
     const heading = hEl('span', 'home-study-column-heading');
     heading.append(card.querySelector('small'), homeIcon('etude'));
@@ -1652,10 +1660,14 @@ function homeRenderToday(content) {
         const dafTarget = TalmudCore.dafYomiTarget(null, daf);
         firstRow.push(homeInfoCard('Daf Yomi', daf.masechet + ' ' + daf.daf, daf.daysLeft === 0 ? t('tools.zm_daf_siyum_today') : t('tools.zm_daf_siyum', { n: daf.daysLeft }),
             dafTarget ? () => { openTool('talmud', 'screen-main'); talmudOpenAt(dafTarget.id, dafTarget.label); } : null));
+        firstRow[firstRow.length - 1].dataset.studyKind = 'daf';
     }
     const h = day.ctx.hebrew;
     const tehilim = cardOn('tehilim') ? zmTehilimText(h) : null;
-    if (tehilim) firstRow.push(homeInfoCard('Téhilim du jour', tehilim, t('tools.zm_tehilim_day', { n: h.day }), () => openTehilim('screen-main')));
+    if (tehilim) {
+        firstRow.push(homeInfoCard('Téhilim du jour', tehilim, t('tools.zm_tehilim_day', { n: h.day }), () => openTehilim('screen-main')));
+        firstRow[firstRow.length - 1].dataset.studyKind = 'tehilim';
+    }
 
     const secondRow = [];
     // La Michna Yomit : deux michnayot par jour ; la carte ouvre la première dans la Michna.
@@ -1664,6 +1676,7 @@ function homeRenderToday(content) {
         const card = homeInfoCard(t('mishnayomi.card_label'), MishnaYomiCore.label(my), t('mishnayomi.card_sub_short', { n: my.daysLeft }),
             () => michnaOpenAt(my.first.id, my.first.chapter, my.first.mishna, 'screen-main'));
         card.classList.add('home-card-compact');
+        card.dataset.studyKind = 'mishna';
         secondRow.push(card);
     }
     // La mitsva du jour : le cycle annuel du Séfer ha-Mitsvot (Chabad.org), leçon 1 le 16 Chevat (voir js/mitsvaOfDayCore.js). Pas de carte hors du cycle ou sans commandement.
@@ -1679,6 +1692,7 @@ function homeRenderToday(content) {
         const card = homeInfoCard(t('study.mitsva_label'), c.text, t(c.kind === 'pos' ? 'study.mitsva_pos' : 'study.mitsva_neg', { n: c.n }) + ' · ' + c.ref + more,
             () => homeOpenMitsva(c));
         card.classList.add('home-card-compact', 'home-mitsva-open');
+        card.dataset.studyKind = 'mitsva';
         mitsvaCard = card;
     }
     // La loi du jour sur la médisance (js/app/chemirat.js) : une carte visible sous la mitsva (Réglages › Cartes d'étude pour la masquer) ; absente hors cycle ou si la loi n'est pas encore écrite.
@@ -1688,6 +1702,7 @@ function homeRenderToday(content) {
         chemCard = homeInfoCard(t('chemirat.card_label'), chem.day.titre, t('chemirat.position', { n: chem.position.day, total: chem.total, cycle: chem.position.cycle }),
             () => openTool('chemirat', 'screen-main'));
         chemCard.classList.add('home-card-compact', 'home-chemirat-open');
+        chemCard.dataset.studyKind = 'chemirat';
     }
     const study = hEl('section', 'home-study');
     const studyTitle = hEl('h2', 'home-section-title', 'Mon étude du jour');
@@ -1710,13 +1725,13 @@ function homeRenderToday(content) {
         } else {
             featured.prepend(homeIcon('etude'));
         }
-        study.appendChild(featured);
+        study.appendChild(homeStudyItem(featured, day.fixed));
     }
     if (mitsvaCard) {
-        study.appendChild(mitsvaCard);
+        study.appendChild(homeStudyItem(mitsvaCard, day.fixed));
     }
     if (chemCard) {
-        study.appendChild(chemCard);
+        study.appendChild(homeStudyItem(chemCard, day.fixed));
     }
     // Mes plans d'étude (js/app/plans.js) : une carte par plan qui a une part aujourd'hui ; ajoutées dès que les textes sont chargés.
     const hasPlans = typeof plansAll === 'function' && plansAll().length > 0;
@@ -1729,7 +1744,7 @@ function homeRenderToday(content) {
     if (otherStudies.length) {
         const more = homeDisclosure('study', 'Les autres études du jour');
         const list = hEl('div', 'home-study-list');
-        otherStudies.forEach(card => list.appendChild(homeStudyColumn(card)));
+        otherStudies.forEach(card => list.appendChild(homeStudyItem(homeStudyColumn(card), day.fixed)));
         more.appendChild(list);
         study.appendChild(more);
     }
@@ -1742,18 +1757,6 @@ function homeRenderToday(content) {
         wrow.appendChild(wcard);
         content.appendChild(wrow);
     }
-    // « Étudié » (facultatif, désactivé par défaut) : une case par étude qui existe aujourd'hui.
-    if (typeof studyChips === 'function') {
-        const kinds = [];
-        if (daf) kinds.push('daf');
-        if (tehilim) kinds.push('tehilim');
-        if (my) kinds.push('mishna');
-        if (mitsva) kinds.push('mitsva');
-        if (chem) kinds.push('chemirat');
-        const chips = studyChips(kinds, day.fixed);
-        if (chips) study.appendChild(chips);
-    }
-
     // La révision du jour : la carte n'apparaît que s'il y a quelque chose à revoir.
     const due = typeof reviewSummary === 'function' ? reviewSummary() : null;
     if (due && due.total) {

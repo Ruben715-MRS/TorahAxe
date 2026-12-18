@@ -2,10 +2,10 @@ const test = require('node:test');
 const assert = require('node:assert');
 const S = require('../js/studyCore.js');
 
-test('un magasin vide ou abîmé devient un magasin sûr, désactivé', () => {
+test('un magasin vide ou abîmé devient un magasin sûr, activé par défaut', () => {
     [null, 'x', 5, { done: 3 }, { on: 'oui', done: { daf: 'a', tehilim: [1.5, -2, 'z'] } }].forEach(raw => {
         const s = S.normalize(raw);
-        assert.strictEqual(s.on, false);
+        assert.strictEqual(s.on, true);
         S.KINDS.forEach(k => assert.deepStrictEqual(s.done[k], []));
     });
 });
@@ -56,4 +56,11 @@ test('le \'Hafets \'Haïm du jour : affiché par défaut, et on peut le masquer'
     const base = S.normalize(null);
     assert.strictEqual(S.cardOn(base, 'chemirat'), true);
     assert.strictEqual(S.cardOn(S.setCard(base, 'chemirat', false), 'chemirat'), false);
+});
+
+test('seul un « non » choisi désactive le suivi ; il reste désactivé après une coche', () => {
+    assert.strictEqual(S.normalize({ on: false }).on, false);
+    assert.strictEqual(S.normalize({ on: true }).on, true);
+    assert.strictEqual(S.toggle(S.normalize({ on: false }), 'daf', 100).on, false);
+    assert.strictEqual(S.toggle(null, 'daf', 100).on, true);
 });

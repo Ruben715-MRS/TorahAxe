@@ -102,7 +102,7 @@ test('les cartes des rayons mènent aux rayons de la Bibliothèque, avec leur co
 
 test('la carte du \'Hafets \'Haïm : légende du jour, et placée sous la mitsva dans Aujourd\'hui, pas dans le volet', () => {
     assert.match(entryLine('chemirat'), /exLive: \(\) =>/);
-    assert.match(home, /if \(chemCard\) \{\s*study\.appendChild\(chemCard\);/);
+    assert.match(home, /if \(chemCard\) \{\s*study\.appendChild\(homeStudyItem\(chemCard, day\.fixed\)\);/);
     assert.ok(!/secondRow\.push\(chemCard\)/.test(home), 'la carte ne doit plus être rangée dans « Les autres études du jour »');
 });
 

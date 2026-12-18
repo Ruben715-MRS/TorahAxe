@@ -1,7 +1,7 @@
 // =========================================================================
 // === SUIVI D'ÉTUDE (« étudié ✓ » du Daf Yomi, des Téhilim et de la Michna Yomit) ===
 // =========================================================================
-// Facultatif (désactivé par défaut) et volontairement minimal : une case par étude du jour, sur l'appareil, rien d'envoyé. Une étude cochée compte dans la série de jours (js/progressCore.js, `streak`), mais pas dans
+// Activé par défaut (Réglages › Suivi d'étude pour le couper) et volontairement minimal : une coche discrète sur chaque carte d'étude du jour, sur l'appareil, rien d'envoyé. Une étude cochée compte dans la série de jours (js/progressCore.js, `streak`), mais pas dans
 // les niveaux ni les médailles (qui récompensent les jeux) : c'est un simple repère personnel. On ne garde que les derniers jours.
 // Pur, sans DOM : testé dans tests/studyCore.test.js.
 // Magasin : { v: 1, on: false, cards: { daf: true, … }, done: { daf: [jours fixes], tehilim: [...], mishna: [...], mitsva: [...] } }
@@ -19,10 +19,10 @@
     var KEEP_DAYS = 400;
 
     function normalize(raw) {
-        var out = { v: 1, on: false, cards: {}, done: {} };
+        var out = { v: 1, on: true, cards: {}, done: {} };
         KINDS.forEach(function (k) { out.done[k] = []; out.cards[k] = CARD_DEFAULTS[k]; });
         if (!raw || typeof raw !== 'object') return out;
-        out.on = raw.on === true;
+        out.on = raw.on !== false;   // activé par défaut : seul un « non » choisi est gardé
         if (raw.cards && typeof raw.cards === 'object') KINDS.forEach(function (k) { if (typeof raw.cards[k] === 'boolean') out.cards[k] = raw.cards[k]; });
         if (raw.done && typeof raw.done === 'object') {
             KINDS.forEach(function (k) {

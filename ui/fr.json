@@ -8787,6 +8787,7 @@
   },
   "study": {
     "group": "Étude du jour",
+    "check_aria": "Marquer « {kind} » comme étudié aujourd'hui",
     "kind_daf": "Daf Yomi",
     "kind_tehilim": "Téhilim",
     "kind_mishna": "Michna Yomit",
@@ -8805,7 +8806,7 @@
     "setting_label": "Suivi d'étude",
     "off": "Désactivé",
     "on": "Cases « étudié »",
-    "setting_note": "Affiche, sous les cartes d'étude du jour, une case à cocher par étude quand vous l'avez faite. Simple repère personnel, gardé sur cet appareil. Une étude cochée compte aussi dans la série de jours.",
+    "setting_note": "Affiche une coche en haut à droite de chaque carte d'étude du jour, à toucher quand vous l'avez faite. Simple repère personnel, gardé sur cet appareil. Une étude cochée compte aussi dans la série de jours.",
     "streak_label": "Série de jours",
     "streak_shown": "Affichée",
     "streak_hidden": "Masquée",
