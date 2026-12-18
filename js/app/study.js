@@ -29,26 +29,23 @@ function studySetCard(kind, on) {
     if (typeof apRender === 'function') apRender();
 }
 
-// Les cases de l'onglet Aujourd'hui : [{ kind, label }] ; `kinds` : celles dont l'étude existe aujourd'hui.
-function studyChips(kinds, fixed) {
+// La coche d'une carte d'étude de l'onglet Aujourd'hui : un petit rond en haut à droite de la carte, plein quand l'étude est faite. Null si le suivi est désactivé
+// (Réglages › Suivi d'étude). Elle est posée à côté de la carte, jamais dedans : la carte est déjà un bouton (js/app/home.js, homeStudyItem).
+function studyCheck(kind, fixed) {
     const store = studyStore();
-    kinds = kinds.filter(k => StudyCore.cardOn(store, k));
-    if (!store.on || !kinds.length) return null;
-    const row = document.createElement('div');
-    row.className = 'study-chips';
-    row.setAttribute('role', 'group');
-    row.setAttribute('aria-label', t('study.group'));
-    kinds.forEach(kind => {
-        const done = StudyCore.isDone(store, kind, fixed);
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'study-chip' + (done ? ' is-done' : '');
-        b.setAttribute('aria-pressed', done ? 'true' : 'false');
-        b.textContent = (done ? '✓ ' : '○ ') + t('study.kind_' + kind);
-        b.onclick = () => studyToggle(kind, fixed);
-        row.appendChild(b);
-    });
-    return row;
+    if (!store.on || !StudyCore.cardOn(store, kind)) return null;
+    const done = StudyCore.isDone(store, kind, fixed);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'study-check' + (done ? ' is-done' : '');
+    b.setAttribute('aria-pressed', done ? 'true' : 'false');
+    b.setAttribute('aria-label', t('study.check_aria', { kind: t('study.kind_' + kind) }));
+    const mark = document.createElement('span');
+    mark.setAttribute('aria-hidden', 'true');
+    mark.textContent = '✓';
+    b.appendChild(mark);
+    b.onclick = () => studyToggle(kind, fixed);
+    return b;
 }
 
 // Le réglage (Réglages) : une case à cocher, avec une phrase d'explication.

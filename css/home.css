@@ -364,10 +364,16 @@ div.home-card:active { background: var(--surface); }
     @keyframes homeFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 }
 
-/* Suivi d'étude : les cases « étudié » sous l'étude du jour */
-.study-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 6px; }
-.study-chip { padding: 8px 12px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; font-size: .9rem; opacity: .75; }
-.study-chip.is-done { opacity: 1; font-weight: 700; background: rgba(46,160,67,.18); border-color: rgba(46,160,67,.9); }
+/* Suivi d'étude : la coche « étudié » en haut à droite de chaque carte d'étude (js/app/study.js, studyCheck). */
+.home-study-item { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.home-study-item > .home-card { flex: 1; }
+.study-check { position: absolute; top: 2px; inset-inline-end: 2px; width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--muted-text); cursor: pointer; }
+.study-check span { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--muted-text); opacity: .7; font-size: 12px; line-height: 1; color: transparent; transition: background .15s, opacity .15s; }
+.study-check.is-done span { opacity: 1; color: #fff; background: #2ea043; border-color: #2ea043; }
+.study-check:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: -6px; border-radius: 12px; }
+/* Dans le volet « Les autres études », la coche prend la place de l'icône décorative du titre. */
+.home-study-item:has(.study-check) .home-study-column-heading .home-icon { display: none; }
+.home-study-list .study-check { top: -4px; inset-inline-end: 0; }
 
 .cmd-flash { animation: cmd-flash 2.5s ease-out; }
 @keyframes cmd-flash { 0%, 40% { background: rgba(255, 200, 0, .35); } 100% { background: transparent; } }
@@ -438,9 +444,10 @@ div.home-card:active { background: var(--surface); }
 .home-disclosure .home-rows { border: 0; box-shadow: none; border-radius: 0 0 18px 18px; }
 .home-study-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 14px 14px; }
 .home-study-list .home-card { border: 0; box-shadow: none; border-radius: 0; padding: 4px 12px; gap: 8px; }
-.home-study-list .home-card:first-child { padding-inline-start: 0; }
-.home-study-list .home-card + .home-card { border-inline-start: 1px solid var(--border-soft); padding-inline-end: 0; }
-.home-study-list .home-card:only-child { grid-column: 1 / -1; padding-inline: 0; }
+.home-study-list > :first-child .home-card { padding-inline-start: 0; }
+.home-study-list > * + * .home-card { border-inline-start: 1px solid var(--border-soft); padding-inline-end: 0; }
+.home-study-list > :only-child { grid-column: 1 / -1; }
+.home-study-list > :only-child .home-card { padding-inline: 0; }
 .home-study-column-heading, .home-study-column-bottom { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .home-study-column-heading small { font-weight: 500; }
 .home-study-column-heading .home-icon { width: 16px; height: 16px; flex: none; }
