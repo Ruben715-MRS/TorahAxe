@@ -20608,4 +20608,5 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .tr-scan { position: relative; width: min(100%, 320px); aspect-ratio: 1; margin: 0 auto; border-radius: 12px; overflow: hidden; background: #000; }
 .tr-scan video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .tr-scan::after { content: ''; position: absolute; inset: 16%; border: 3px solid rgba(255, 255, 255, 0.9); border-radius: 14px; box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.25); pointer-events: none; }
-.progress-streak .btn { margin-top: 12px; }
+/* Raccourci « Activer les cases d'étude » : un bouton discret, pleine largeur de la carte, détaché du texte par un filet. */
+.progress-card .progress-enable { display: block; width: 100%; margin-top: 16px; padding: 11px 14px; text-align: center; font-size: 14px; }

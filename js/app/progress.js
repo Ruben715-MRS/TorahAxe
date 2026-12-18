@@ -316,7 +316,7 @@ function progressRenderMedals(body, store, streak) {
         streakBox.appendChild(pEl('p', 'tool-small', t('progress.streak_best', { n: progressStreakText(streak.longest) })));
         streakBox.appendChild(pEl('p', 'tool-small progress-rule', t('progress.rule')));
         if (studyOff) {
-            const on = pEl('button', 'btn', t('progress.study_enable'));
+            const on = pEl('button', 'settings-link-btn progress-enable', t('progress.study_enable'));
             on.type = 'button';
             on.onclick = () => { studySetOn(true); progressRender(); };
             streakBox.appendChild(on);
