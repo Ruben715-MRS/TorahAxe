@@ -985,6 +985,9 @@ div.home-card:active { background: var(--surface); }
 .sef-book-he { font-family: var(--home-heb); font-size: 22px; }
 .sef-book-author { font-size: 14px; font-weight: 600; }
 .sef-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+/* Les actions d'un livre : discrètes, pleine largeur (ou à parts égales si elles sont deux), détachées de la présentation. */
+.sef-actions { margin-top: 16px; }
+.sef-actions .sef-action { flex: 1 1 140px; width: auto; min-width: 0; padding: 11px 14px; text-align: center; font-size: 14px; }
 .sef-toc { display: flex; flex-direction: column; gap: 10px; }
 .sef-group { border: 1px solid var(--border-color, rgba(0, 0, 0, 0.12)); border-radius: 12px; padding: 4px 12px; }
 .sef-group summary { cursor: pointer; font-weight: 700; padding: 8px 0; }

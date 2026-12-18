@@ -341,8 +341,8 @@ function sefDrawBook(book) {
     body.appendChild(head);
 
     const actions = sefEl('div', 'sef-actions');
-    if (typeof plansOpenSetup === 'function') actions.appendChild(sefButton('btn', t('plans.study_daily'), () => plansOpenSetup({ kind: 'sefer', id: book.id })));
-    if (book.id === 'tanya') actions.appendChild(sefButton('btn btn-secondary', t('sefarim.tanya_today'), () => sefOpenTanyaToday()));
+    if (typeof plansOpenSetup === 'function') actions.appendChild(sefButton('settings-link-btn sef-action', t('plans.study_daily'), () => plansOpenSetup({ kind: 'sefer', id: book.id })));
+    if (book.id === 'tanya') actions.appendChild(sefButton('settings-link-btn sef-action', t('sefarim.tanya_today'), () => sefOpenTanyaToday()));
     body.appendChild(actions);
 
     // Le sommaire : les groupes (portes, livres du Michné Torah…), dépliables ; dans chacun, ses parties et leurs chapitres.
