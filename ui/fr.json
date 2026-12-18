@@ -8659,6 +8659,8 @@
     "status_pending": "Une étude ou une partie aujourd'hui prolonge la série.",
     "status_frozen": "C'est Chabbat ou un jour de fête : la série est gelée, elle reprend demain.",
     "status_none": "Marquez une étude comme étudiée ou terminez une partie, de n'importe quel jeu, pour commencer une série.",
+    "status_none_nostudy": "Terminez une partie pour commencer une série. Pour que vos études comptent aussi, activez les cases d'étude.",
+    "study_enable": "Activer les cases d'étude",
     "rule": "Une étude marquée « étudiée » (Téhilim, plan d'étude…) ou n'importe quel jeu terminé fait compter la journée. Le Chabbat et les jours de fête ne comptent pas : ils ne cassent pas la série, ils ne l'allongent pas.",
     "levels_title": "Niveaux par domaine",
     "domain_hebreu": "Hébreu et araméen",

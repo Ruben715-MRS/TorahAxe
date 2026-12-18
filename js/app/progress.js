@@ -310,9 +310,17 @@ function progressRenderMedals(body, store, streak) {
         const streakBox = pEl('section', 'progress-card progress-streak is-' + streak.status);
         streakBox.appendChild(pEl('small', '', t('progress.streak_title')));
         streakBox.appendChild(pEl('strong', 'progress-big', progressStreakText(streak.current)));
-        streakBox.appendChild(pEl('p', 'tool-small', t('progress.status_' + streak.status)));
+        const studyOff = typeof studyOn === 'function' && !studyOn();
+        // Sans les cases d'étude, rien d'autre qu'un jeu ne peut prolonger la série : on le dit, et on offre le raccourci pour les activer (Réglages › Suivi d'étude).
+        streakBox.appendChild(pEl('p', 'tool-small', t(studyOff && streak.status === 'none' ? 'progress.status_none_nostudy' : 'progress.status_' + streak.status)));
         streakBox.appendChild(pEl('p', 'tool-small', t('progress.streak_best', { n: progressStreakText(streak.longest) })));
         streakBox.appendChild(pEl('p', 'tool-small progress-rule', t('progress.rule')));
+        if (studyOff) {
+            const on = pEl('button', 'btn', t('progress.study_enable'));
+            on.type = 'button';
+            on.onclick = () => { studySetOn(true); progressRender(); };
+            streakBox.appendChild(on);
+        }
         body.appendChild(streakBox);
     }
 
