@@ -54,6 +54,23 @@
     }
     var NIQQUD = /[֑-ׇ]/g;
     function stripNiqqud(s) { return s.replace(NIQQUD, ''); }
+    // Le dictionnaire au toucher (js/app/reader-lookup.js) : le lecteur peut masquer les voyelles, mais on cherche le mot avec ses voyelles, plus sûr.
+    // `orig` est le texte d'origine d'un nœud, `a`..`b` une portion du même texte affiché sans voyelles (stripNiqqud(orig)) : la même portion dans `orig`,
+    // avec les voyelles et signes qui suivent sa dernière lettre.
+    function niqqudSlice(orig, a, b) {
+        var mark = /[֑-ׇ]/, i = 0, n = 0, start = -1;
+        orig = String(orig);
+        while (i < orig.length) {
+            if (mark.test(orig.charAt(i))) { i++; continue; }
+            if (n === a && start < 0) start = i;
+            if (n === b) break;
+            n++;
+            i++;
+        }
+        if (start < 0) start = i;
+        while (i < orig.length && mark.test(orig.charAt(i))) i++;
+        return orig.slice(start, i);
+    }
     var HEB_POINTS = /[\u0591-\u05BD\u05BF-\u05C7]/;       // les voyelles et signes de cantillation (pas le maqaf « ־ », qui est un trait d'union)
     function hasHebrew(s) { return /[א-ת]/.test(s); }
     function norm(s) { return stripNiqqud(s.replace(/\u05BE/g, ' ')).replace(/["״”“'׳־\-–]/g, ' ').replace(/\s+/g, ' ').trim(); }
@@ -788,7 +805,7 @@
         RC_SECTIONS: RC_SECTIONS, OCCASIONS: OCCASIONS, OCC_HE: OCC_HE, HALLEL_TAIL_FROM: HALLEL_TAIL_FROM, occasionsOf: occasionsOf, shabbatOccasionsOf: shabbatOccasionsOf, isRoshChodeshWeekday: isRoshChodeshWeekday, officeFor: officeFor,
         addReveilToChaharit: addReveilToChaharit, reveilIds: reveilIds,
         fingerprint: fingerprint, parse: parse, splitAtaHoreta: splitAtaHoreta,
-        YT_NAMES: YT_NAMES, RANGE_NAMES: RANGE_NAMES, parseRangeId: parseRangeId, yomTovFestival: yomTovFestival, yomTovName: yomTovName, yomTovOffice: yomTovOffice, plain: plain, stripNiqqud: stripNiqqud, conditionOf: conditionOf, analyseSegment: analyseSegment, groups: groups,
+        YT_NAMES: YT_NAMES, RANGE_NAMES: RANGE_NAMES, parseRangeId: parseRangeId, yomTovFestival: yomTovFestival, yomTovName: yomTovName, yomTovOffice: yomTovOffice, plain: plain, stripNiqqud: stripNiqqud, niqqudSlice: niqqudSlice, conditionOf: conditionOf, analyseSegment: analyseSegment, groups: groups,
         contextFor: contextFor, mevarchim: mevarchim, evaluate: evaluate, frWithoutNahem: frWithoutNahem, hebrewDayFixed: hebrewDayFixed, notesFor: notesFor, omerSegment: omerSegment, decemberStart: decemberStart, dayPsalm: dayPsalm
     };
 }));

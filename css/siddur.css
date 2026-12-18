@@ -569,3 +569,9 @@
 .sd-kotel-pill:focus-visible { outline: 2px solid var(--home-gold, #96621a); outline-offset: 2px; }
 /* Vé'ahavta : un vrai blanc après « Baroukh Chem », pour séparer les deux lignes essentielles du début des paragraphes. */
 .sd-jx-para { margin-top: 26px; }
+
+/* Le dictionnaire au toucher (js/app/siddur.js, sdLookupMark) : le mot touché est surligné par un pavé doré posé sur le texte, sans modifier le texte lui-même. */
+.sd-content { position: relative; }
+.sd-lookup-mark { position: absolute; pointer-events: none; border-radius: 4px; background: rgba(212, 160, 23, 0.32); box-shadow: 0 2px 0 var(--accent, #d4a017); mix-blend-mode: multiply; }
+:root[data-theme="dark"] .sd-lookup-mark { mix-blend-mode: normal; background: rgba(212, 160, 23, 0.28); }
+#screen-tool-siddur.talmud-lookup-open .sd-content { margin-bottom: 48vh; }   /* de la place pour faire défiler le texte au-dessus de la fiche */

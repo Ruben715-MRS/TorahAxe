@@ -650,6 +650,7 @@ function sdCloseSheet(animate) {
 }
 
 function sdSheet(title, build) {
+    sdLookupClose();
     // Une feuille déjà ouverte (un autre jour de Hanouka, un autre onglet…) change de contenu sur place : pas de nouvelle montée.
     const renew = !!sdSheetEl && sdSheetEl.isConnected && !sdSheetEl.classList.contains('is-closing');
     sdCloseSheet();
@@ -965,6 +966,7 @@ function sdDayNoteLabels(ctx, base) {
 }
 
 function sdRender() {
+    sdLookupClose();
     sdEnforceGender();
     const body = toolEl('tool-siddur-body');
     const screen = toolEl('screen-tool-siddur');
@@ -1768,6 +1770,67 @@ function sdSwitch(label, on, onToggle) {
 
 function sdContentEl() { return toolEl('screen-tool-siddur').querySelector('.sd-content'); }
 
+// --- Le dictionnaire au toucher (js/app/reader-lookup.js, case « Dictionnaire au toucher » d'« Affichage du texte », décochée par défaut) -------------------
+// Seul le texte de la prière répond : pas la traduction, la phonétique, les consignes, les titres, le mot à mot français ni le Nom divin.
+// Un mot peut être coupé en plusieurs nœuds (lettres en gras des « sons particuliers ») : on lit tout le paragraphe. Le texte affiché n'est jamais modifié
+// (sdOrigText garde l'original de chaque nœud pour le réglage des voyelles) : le mot touché est surligné par un calque posé dessous (sdLookupMark).
+const SD_LOOKUP_SKIP = '.sd-fr-seg, .sd-fr-note, .sd-ph, .sd-rub, .sd-small-rub, .sd-jx-f, .sd-v-lab, .sd-name, summary, button';
+function sdLookupWordAt(x, y) {
+    if (sdView.mode !== 'reader' || typeof readerLookupCaretAt !== 'function' || typeof TalmudCore === 'undefined') return null;
+    const caret = readerLookupCaretAt(x, y);
+    if (!caret || caret.node.nodeType !== Node.TEXT_NODE) return null;
+    const parent = caret.node.parentElement;
+    if (!parent || parent.closest(SD_LOOKUP_SKIP)) return null;
+    const seg = parent.closest('p.sd-seg, .sd-jx-h');
+    if (!seg || seg.closest('.sd-rub, .sd-small-rub')) return null;
+    const pieces = [];
+    let text = '', at = -1;
+    const walker = document.createTreeWalker(seg, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+        const n = walker.currentNode;
+        if (n.parentElement.closest(SD_LOOKUP_SKIP)) { text += ' '; continue; }   // un passage écarté sépare les mots
+        if (n === caret.node) at = text.length + caret.offset;
+        pieces.push({ node: n, start: text.length });
+        text += n.data;
+    }
+    const hit = at < 0 ? null : TalmudCore.wordAt(text, at);
+    if (!hit || LexiconCore.normalizeHebrew(hit.word).length < 2) return null;
+    const range = document.createRange();
+    let word = '';
+    pieces.forEach(p => {
+        const a = Math.max(hit.start, p.start) - p.start, b = Math.min(hit.end, p.start + p.node.data.length) - p.start;
+        if (a >= b) return;
+        if (p.start <= hit.start && hit.start < p.start + p.node.data.length) range.setStart(p.node, a);
+        if (p.start < hit.end && hit.end <= p.start + p.node.data.length) range.setEnd(p.node, b);
+        const orig = sdOrigText.get(p.node);
+        word += orig !== undefined && orig !== p.node.data && sdText(orig) === p.node.data ? SiddurCore.niqqudSlice(orig, a, b) : p.node.data.slice(a, b);
+    });
+    return { word, range };
+}
+
+// Le surlignage du mot touché : des pavés dorés sous le texte (un par ligne si le mot est coupé), dans .sd-content ; null les retire.
+function sdLookupMark(range) {
+    const content = sdContentEl();
+    document.querySelectorAll('.sd-lookup-mark').forEach(m => m.remove());
+    if (!range || !content) return;
+    const box = content.getBoundingClientRect();
+    Array.prototype.forEach.call(range.getClientRects(), r => {
+        if (!r.width) return;
+        const m = sdEl('span', 'sd-lookup-mark');
+        m.setAttribute('aria-hidden', 'true');
+        m.style.left = (r.left - box.left) + 'px';
+        m.style.top = (r.top - box.top) + 'px';
+        m.style.width = r.width + 'px';
+        m.style.height = r.height + 'px';
+        content.appendChild(m);
+    });
+}
+
+// Ferme la fiche (nouveau rendu, feuille de réglages…) : le texte en dessous change ou se cache.
+function sdLookupClose() {
+    if (typeof readerLookupClose === 'function') readerLookupClose('siddur');
+}
+
 // Voyelles : on change le texte en place (le texte d'origine est gardé), la lecture ne bouge pas.
 function sdApplyNiqqud() {
     const content = sdContentEl();
@@ -1912,6 +1975,10 @@ function sdOpenDisplay() {
         const jx = sdSwitch('Mot à mot (Chéma Israël, Vé\'ahavta et début de la Amida)', sdPrefs.jx, (on) => { sdPrefs.jx = on; sdSavePrefs(); sdRerender(); });
         jx.querySelector('button').id = 'sd-jx';
         body.appendChild(jx);
+        const lk = sdSwitch('Dictionnaire au toucher (touchez un mot pour voir sa fiche)', !!(typeof readerLookupState !== 'undefined' && readerLookupState.siddur && readerLookupState.siddur.on),
+            (on) => { if (typeof readerLookupToggle === 'function') readerLookupToggle('siddur', on); });
+        lk.querySelector('button').id = 'sd-lookup';
+        body.appendChild(lk);
         const nm = sdSwitch('Nom divin écrit יְהֹוָה avec « אדני »', sdPrefs.name !== 'source', (on) => { sdPrefs.name = on ? 'adonai' : 'source'; sdSavePrefs(); sdRerender(); });
         nm.querySelector('button').id = 'sd-name';
         body.appendChild(nm);

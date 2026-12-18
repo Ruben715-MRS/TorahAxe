@@ -629,6 +629,12 @@
         <div class="tool-panel sd-panel">
             <div id="tool-siddur-body" class="sd-body"></div>
         </div>
+        <div class="talmud-lookup" id="tool-siddur-lookup" role="dialog" aria-labelledby="tool-siddur-lookup-word" hidden>
+            <button type="button" class="talmud-lookup-close" onclick="readerLookupClose('siddur')" aria-label="Fermer" data-i18n-attr="aria-label:tools.talmud_lookup_close">✕</button>
+            <strong class="lex-he talmud-lookup-word" id="tool-siddur-lookup-word" lang="he" dir="rtl"></strong>
+            <div id="tool-siddur-lookup-body" aria-live="polite"></div>
+            <button type="button" class="action-btn-wide" onclick="readerLookupOpenDictionary('siddur')" data-i18n="tools.talmud_lookup_open">Ouvrir dans le dictionnaire</button>
+        </div>
     </div>
 
 <div id="screen-tool-mishkan" class="list-screen hidden">
