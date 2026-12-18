@@ -54,3 +54,76 @@ function trQrSvg(code) {
     const qr = QrCore.encode(code);
     return qr ? QrCore.toSvg(qr, 'QR code de la sauvegarde') : null;
 }
+
+// --- Lecture d'un QR code par la caméra -------------------------------------------------------------------------------------------------------
+// jsQR (assets/vendor/jsqr, licence Apache 2.0) n'est chargé qu'au moment du scan. L'image de la caméra reste sur l'appareil : elle n'est ni enregistrée ni envoyée.
+let trScannerPromise = null;
+function trLoadScanner() {
+    if (typeof jsQR === 'function') return Promise.resolve(true);
+    if (!trScannerPromise) {
+        trScannerPromise = new Promise(function (resolve) {
+            const js = document.createElement('script');
+            js.src = 'assets/vendor/jsqr/jsQR.min.js';
+            js.onload = function () { resolve(typeof jsQR === 'function'); };
+            js.onerror = function () { trScannerPromise = null; resolve(false); };
+            document.head.appendChild(js);
+        });
+    }
+    return trScannerPromise;
+}
+
+function trCameraAvailable() {
+    return typeof navigator !== 'undefined' && !!navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === 'function';
+}
+
+function trCameraError(err) {
+    const name = err && err.name;
+    if (name === 'NotAllowedError' || name === 'SecurityError') return 'L\'accès à la caméra est refusé : autorisez-le dans les réglages de votre téléphone (Confidentialité › Caméra › TorahAxe), ou collez le code.';
+    if (name === 'NotFoundError' || name === 'OverconstrainedError') return 'Aucune caméra disponible sur cet appareil : collez le code.';
+    return 'La caméra n\'a pas pu s\'ouvrir : collez le code.';
+}
+
+// Ouvre la caméra arrière dans `video` et lit les images jusqu'à trouver un code de transfert valide.
+// `onCode(texte)` est appelé une fois, caméra déjà fermée ; `onError(message)` si elle ne peut pas servir. Renvoie { stop }.
+// La lecture s'arrête d'elle-même si `video` quitte la page (écran refermé).
+function trScanStart(video, onCode, onError) {
+    let stopped = false, stream = null, timer = 0;
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    function stop() {
+        stopped = true;
+        clearTimeout(timer);
+        if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
+        try { video.pause(); } catch (e) { /* déjà arrêtée */ }
+        video.srcObject = null;
+    }
+    function tick() {
+        if (stopped) return;
+        if (!video.isConnected) { stop(); return; }
+        if (video.readyState >= 2 && video.videoWidth) {
+            const scale = Math.min(1, 800 / video.videoWidth);
+            const w = Math.round(video.videoWidth * scale), h = Math.round(video.videoHeight * scale);
+            canvas.width = w; canvas.height = h;
+            ctx.drawImage(video, 0, 0, w, h);
+            const found = jsQR(ctx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' });
+            if (found && found.data && TransferCore.unframe(found.data).ok) { stop(); onCode(found.data); return; }
+        }
+        timer = setTimeout(tick, 120);
+    }
+    const loading = trLoadScanner();
+    navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } } }).then(function (s) {
+        if (stopped) { s.getTracks().forEach(function (t) { t.stop(); }); return null; }
+        stream = s;
+        video.srcObject = s;
+        return video.play().catch(function () { /* la lecture démarre dès que possible */ }).then(function () { return loading; });
+    }).then(function (ready) {
+        if (stopped || ready === null) return;
+        if (!ready) { stop(); onError('Le lecteur de QR code n\'a pas pu se charger : collez le code.'); return; }
+        tick();
+    }, function (err) {
+        if (stopped) return;
+        stop();
+        onError(trCameraError(err));
+    });
+    return { stop: stop };
+}

@@ -450,6 +450,7 @@ function plRender(body) {
 let dtConfirm = false;   // « Tout effacer » attend une seconde pression
 let dtMsg = '';
 let dtTransfer = null;   // { code, svg } : le code de transfert affiché après « Envoyer un code »
+let dtScan = null;       // { fresh, stop } : la caméra est ouverte pour lire un QR code
 let dtReceive = null;    // { text, result } : la zone de saisie d'un code, puis ce que le code contient
 
 function dtEntries() {
@@ -457,7 +458,7 @@ function dtEntries() {
     try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); out[k] = localStorage.getItem(k); } } catch (e) { /* rien à lire */ }
     return out;
 }
-function dtMessage(text) { dtMsg = text; dtConfirm = false; dtTransfer = null; dtReceive = null; apRender(); }
+function dtMessage(text) { dtStopScan(); dtMsg = text; dtConfirm = false; dtTransfer = null; dtReceive = null; apRender(); }
 
 function dtExport() {
     const json = JSON.stringify(DataCore.buildExport(dtEntries()), null, 1);
@@ -508,7 +509,25 @@ function dtShowTransfer() {
     }, function () { dtMessage('Impossible de créer le code sur cet appareil.'); });
 }
 function dtShowReceive() { dtMsg = ''; dtConfirm = false; dtTransfer = null; dtReceive = { text: '', result: null }; apRender(); }
-function dtClosePanels() { dtTransfer = null; dtReceive = null; apRender(); }
+function dtStopScan() { if (dtScan && dtScan.stop) dtScan.stop(); dtScan = null; }
+function dtClosePanels() { dtStopScan(); dtTransfer = null; dtReceive = null; apRender(); }
+
+function dtStartScan() {
+    dtStopScan();
+    dtScan = { fresh: true, stop: null };
+    apRender();
+    const video = document.querySelector('#settings-body .tr-video');
+    if (!video || !dtScan) return;
+    const mine = dtScan;
+    const done = function (fn) { return function (arg) { if (dtScan !== mine) return; dtScan = null; fn(arg); }; };
+    mine.stop = trScanStart(video, done(function (text) {
+        dtReceive.text = text; dtReceive.result = null;
+        dtReadReceive();
+    }), done(function (msg) {
+        dtReceive.result = { ok: false, error: msg };
+        apRender();
+    })).stop;
+}
 
 function dtCopy(text, field) {
     const done = function () { dtMsg = 'Code copié.'; apRender(); };
@@ -585,6 +604,24 @@ function dtTransferPanel() {
 function dtReceivePanel() {
     const box = document.createElement('div');
     box.className = 'tr-panel';
+    if (dtScan) {
+        const stage = document.createElement('div');
+        stage.className = 'tr-scan';
+        const video = document.createElement('video');
+        video.className = 'tr-video';
+        video.setAttribute('playsinline', '');
+        video.setAttribute('aria-label', 'Image de la caméra');
+        video.muted = true;
+        stage.appendChild(video);
+        box.appendChild(stage);
+        const hint = document.createElement('p');
+        hint.className = 'modal-desc';
+        hint.setAttribute('role', 'status');
+        hint.textContent = 'Placez le QR code de l\'autre appareil dans le cadre. L\'image reste sur cet appareil.';
+        box.appendChild(hint);
+        box.appendChild(dtActionRow([dtButton('Annuler le scan', function () { dtStopScan(); apRender(); })]));
+        return box;
+    }
     const field = dtCodeField(dtReceive.text, false);
     field.placeholder = 'Collez ici le code de transfert';
     field.setAttribute('aria-label', 'Code de transfert à lire');
@@ -609,6 +646,7 @@ function dtReceivePanel() {
             box.appendChild(err);
         }
         const buttons = [];
+        if (trCameraAvailable()) buttons.push(dtButton('Scanner', dtStartScan));
         if (navigator.clipboard && navigator.clipboard.readText) buttons.push(dtButton('Coller', function () { dtPaste(field); }));
         buttons.push(dtButton('Lire le code', function () { if (dtReceive.text.trim()) dtReadReceive(); else field.focus(); }));
         buttons.push(dtButton('Annuler', dtClosePanels));
@@ -629,6 +667,7 @@ function dtReset() {
 }
 
 function dtRender(body) {
+    if (dtScan) { if (dtScan.fresh) dtScan.fresh = false; else dtStopScan(); }   // un autre rendu referme la caméra
     const wrap = document.createElement('div');
     const row = document.createElement('div');
     row.className = 'settings-actions';
