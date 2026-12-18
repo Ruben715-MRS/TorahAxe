@@ -201,3 +201,52 @@ test('médailles : ni le Chemin, ni la révision, ni les frises ; changes signal
     const c = P.changes(s, after, day(2026, 11, 16), day(2026, 11, 16), false);
     assert.deepStrictEqual(c.newMedals, [{ game: 'lexgame', tier: 'bronze' }]);
 });
+
+// --- L'étude compte dans la série (jours fixes passés à `streak`, sans toucher au registre des jeux) ---
+const CY = require('../js/calendarYearCore.js');
+const fx = (y, m, d) => CY.gregorianToFixed(y, m, d);
+
+test('série : l\'étude seule fait une série, sans aucune partie', () => {
+    const study = [fx(2026, 11, 16), fx(2026, 11, 17), fx(2026, 11, 18)];
+    const r = P.streak(P.emptyStore(), day(2026, 11, 18), false, study);
+    assert.deepStrictEqual([r.current, r.longest, r.status, r.lastActive], [3, 3, 'active', '2026-11-18']);
+    assert.strictEqual(P.streak(P.emptyStore(), day(2026, 11, 18), false).status, 'none');   // sans étude : comme avant
+});
+
+test('série : jeux et études se complètent, un jour avec les deux ne compte qu\'une fois', () => {
+    const s = played([[2026, 11, 16], [2026, 11, 18]]);
+    const r = P.streak(s, day(2026, 11, 18), false, [fx(2026, 11, 17), fx(2026, 11, 18)]);
+    assert.strictEqual(r.current, 3);
+    assert.strictEqual(r.longest, 3);
+});
+
+test('série : une étude un jour de Chabbat ne compte ni pour ni contre, le jour sauté ne casse rien', () => {
+    const study = [fx(2026, 11, 19), fx(2026, 11, 20), fx(2026, 11, 22)];   // jeu, ven, (sam sauté), dim
+    assert.strictEqual(P.streak(P.emptyStore(), day(2026, 11, 22), false, study).current, 3);
+    const onShabbat = study.concat(fx(2026, 11, 21));
+    assert.strictEqual(P.streak(P.emptyStore(), day(2026, 11, 22), false, onShabbat).current, 3);
+    const frozen = P.streak(P.emptyStore(), day(2026, 11, 21), false, onShabbat);
+    assert.deepStrictEqual([frozen.current, frozen.status], [2, 'frozen']);
+});
+
+test('série : un jour ordinaire sans étude ni partie interrompt ; aujourd\'hui reste « en attente »', () => {
+    const study = [fx(2026, 11, 16), fx(2026, 11, 17), fx(2026, 11, 19)];   // le 18 manque
+    assert.strictEqual(P.streak(P.emptyStore(), day(2026, 11, 19), false, study).current, 1);
+    assert.strictEqual(P.streak(P.emptyStore(), day(2026, 11, 19), false, study).longest, 2);
+    const pending = P.streak(P.emptyStore(), day(2026, 11, 18), false, [fx(2026, 11, 16), fx(2026, 11, 17)]);
+    assert.deepStrictEqual([pending.current, pending.status], [2, 'pending']);
+});
+
+test('série : des jours d\'étude abîmés (texte, négatif, décimal, doublon) sont écartés', () => {
+    const r = P.streak(P.emptyStore(), day(2026, 11, 18), false, ['x', -3, 0, 1.5, null, fx(2026, 11, 18), fx(2026, 11, 18)]);
+    assert.strictEqual(r.current, 1);
+    assert.strictEqual(P.streak(P.emptyStore(), day(2026, 11, 18), false, 'pas un tableau').status, 'none');
+});
+
+test('changes : la série d\'une partie tient compte des études déjà faites', () => {
+    const before = P.emptyStore();
+    const after = P.record(before, { date: day(2026, 11, 18), game: 'lexgame', score: 500, max: 1000 });
+    const study = [fx(2026, 11, 16), fx(2026, 11, 17)];
+    assert.strictEqual(P.changes(before, after, day(2026, 11, 18), day(2026, 11, 18), false).streak.current, 1);
+    assert.strictEqual(P.changes(before, after, day(2026, 11, 18), day(2026, 11, 18), false, study).streak.current, 3);
+});

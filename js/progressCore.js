@@ -3,7 +3,8 @@
 // =========================================================================
 // Tout vient d'un seul registre, alimenté à la fin de chaque partie de n'importe quel jeu : { v: 1, days: { 'AAAA-MM-JJ': { n, xp } }, games: { <jeu>: { n, perfect, best, xp } } }.
 //
-// La série de jours : un jour compte quand au moins une partie, de n'importe quel jeu (le défi du jour comme les autres), a été jouée jusqu'à la fin. Le Chabbat et les jours de
+// La série de jours : un jour compte quand au moins une partie, de n'importe quel jeu (le défi du jour comme les autres), a été jouée jusqu'à la fin, OU quand une étude a été
+// marquée « étudiée » (Téhilim, Daf Yomi, plan d'étude… : js/studyCore.js et js/planCore.js ; ces jours-là sont passés à `streak` en jours fixes, ils ne sont pas dans le registre). Le Chabbat et les jours de
 // fête (Yom Tov) ne comptent pas, ni pour ni contre : ils sont sautés (la série est « gelée »), qu'on joue ces jours-là ou non. Un jour ordinaire sans partie interrompt la série,
 // sauf aujourd'hui, qui peut encore être joué (la série est « en attente »). La plus longue série se calcule de la même façon sur tout l'historique.
 //
@@ -111,19 +112,23 @@
     // La série à la date `today` ({ year, month, day }) : { current, longest, status, lastActive }.
     //  status : 'active' (une partie a été jouée aujourd'hui), 'pending' (pas encore aujourd'hui : la série tient jusqu'à ce soir), 'frozen' (aujourd'hui est un Chabbat ou un jour de fête :
     //  elle attend), 'none' (pas de série). `israel` : les jours de fête d'Israël (un jour de moins qu'en diaspora).
-    function streak(store, today, israel) {
+    //  `studyDays` (facultatif) : les jours fixes où une étude a été marquée ; ils comptent comme un jour joué (une étude suffit, un jeu aussi).
+    function streak(store, today, israel, studyDays) {
         var s = normalize(store);
-        var keys = Object.keys(s.days).sort();
+        var extra = {};
+        (Array.isArray(studyDays) ? studyDays : []).forEach(function (f) { if (Number.isInteger(f) && f > 0) extra[f] = true; });
+        var active = Object.keys(s.days).map(function (k) { var p = k.split('-').map(Number); return CY.gregorianToFixed(p[0], p[1], p[2]); });
+        Object.keys(extra).forEach(function (f) { active.push(Number(f)); });
         var T = fixedOf(today);
-        var activeAt = function (fixed) { var g = CY.fixedToGregorian(fixed); return !!s.days[dateKey(g)]; };
-        var out = { current: 0, longest: 0, status: 'none', lastActive: keys.length ? keys[keys.length - 1] : null };
-        if (!keys.length) return out;
-        var first = keys[0].split('-').map(Number);
-        var firstFixed = CY.gregorianToFixed(first[0], first[1], first[2]);
+        var activeAt = function (fixed) { var g = CY.fixedToGregorian(fixed); return !!s.days[dateKey(g)] || extra[fixed] === true; };
+        var out = { current: 0, longest: 0, status: 'none', lastActive: null };
+        if (!active.length) return out;
+        var firstFixed = Math.min.apply(null, active);
+        out.lastActive = dateKey(CY.fixedToGregorian(Math.max.apply(null, active)));
         var todayRest = isRest(T, israel);
         var todayActive = !todayRest && activeAt(T);
-        // La série en cours : en remontant depuis aujourd'hui, on saute les jours de repos, on compte les jours jouées, on s'arrête au premier jour ordinaire sans partie
-        // (aujourd'hui excepté : il peut encore être joué).
+        // La série en cours : en remontant depuis aujourd'hui, on saute les jours de repos, on compte les jours actifs, on s'arrête au premier jour ordinaire sans partie ni étude
+        // (aujourd'hui excepté : il peut encore être fait).
         for (var d = T; d >= firstFixed; d--) {
             if (isRest(d, israel)) continue;
             if (activeAt(d)) out.current += 1;
@@ -218,8 +223,8 @@
     }
 
     // Ce qu'une partie vient de changer : les badges gagnés, les niveaux franchis. `before` et `after` : les registres avant et après (`record`).
-    function changes(before, after, todayBefore, todayAfter, israel) {
-        var sb = streak(before, todayBefore, israel), sa = streak(after, todayAfter, israel);
+    function changes(before, after, todayBefore, todayAfter, israel, studyDays) {
+        var sb = streak(before, todayBefore, israel, studyDays), sa = streak(after, todayAfter, israel, studyDays);
         var bb = badges(before, sb).filter(function (b) { return b.earned; }).map(function (b) { return b.id; });
         var newBadges = badges(after, sa).filter(function (b) { return b.earned && bb.indexOf(b.id) < 0; }).map(function (b) { return b.id; });
         var lb = domainLevels(before), la = domainLevels(after), levelUps = [];

@@ -16,10 +16,37 @@ function progressToday() {
     return { civil: d.civil, israel: d.israel };
 }
 
+// Les jours fixes où une étude a été marquée « étudiée » : Téhilim, Daf Yomi, Michna Yomit… (js/studyCore.js) et les parts d'un plan d'étude (js/planCore.js, `log`).
+// Ils comptent dans la série comme une partie jouée.
+function progressStudyDays() {
+    const out = [];
+    try {
+        if (typeof studyStore === 'function') {
+            const done = studyStore().done;
+            Object.keys(done).forEach(k => done[k].forEach(f => out.push(f)));
+        }
+    } catch (e) { /* les jeux comptent seuls */ }
+    try {
+        if (typeof plansAll === 'function') plansAll().forEach(p => (p.log || []).forEach(e => out.push(e.d)));
+    } catch (e) { /* les jeux comptent seuls */ }
+    return out;
+}
+
 // La série d'aujourd'hui : { current, longest, status, lastActive }.
 function progressStreak() {
     const d = progressToday();
-    return ProgressCore.streak(progressStore(), d.civil, d.israel);
+    return ProgressCore.streak(progressStore(), d.civil, d.israel, progressStudyDays());
+}
+
+// Afficher la série ? (Réglages › Étude.) Masquée : ni sur l'accueil, ni en fin de partie, ni dans « Ma progression » ; elle continue de se compter.
+const PROGRESS_STREAK_HIDDEN_KEY = 'torahaxe_streak_hidden_v1';
+function progressStreakShown() {
+    try { return localStorage.getItem(PROGRESS_STREAK_HIDDEN_KEY) !== 'on'; } catch (e) { return true; }
+}
+function progressSetStreakShown(shown) {
+    try { if (shown) localStorage.removeItem(PROGRESS_STREAK_HIDDEN_KEY); else localStorage.setItem(PROGRESS_STREAK_HIDDEN_KEY, 'on'); } catch (e) { /* valable pour cette séance */ }
+    if (typeof apRender === 'function') apRender();
+    if (typeof homeRefresh === 'function') homeRefresh();
 }
 
 function progressDomainName(id) { return t('progress.domain_' + id); }
@@ -38,10 +65,11 @@ function progressRecord(game, score, max, xp) {
         if (xp !== undefined) play.xp = xp;
         const after = ProgressCore.record(before, play);
         QuizUI.savePrefs(PROGRESS_KEY, after);
-        const change = ProgressCore.changes(before, after, d.civil, d.civil, d.israel);
+        const change = ProgressCore.changes(before, after, d.civil, d.civil, d.israel, progressStudyDays());
         const gained = xp !== undefined ? xp : ProgressCore.xpOf(score, max);
         const parts = [t('progress.gain_xp', { xp: gained })];
-        if (change.streak.status === 'frozen') parts.push(t('progress.gain_frozen'));
+        if (!progressStreakShown()) { /* série masquée : rien à en dire */ }
+        else if (change.streak.status === 'frozen') parts.push(t('progress.gain_frozen'));
         else if (change.streak.current > 0) parts.push(t('progress.gain_streak', { n: progressStreakText(change.streak.current) }));
         change.levelUps.forEach(u => parts.push(t('progress.gain_level', { n: u.level, domain: progressDomainName(u.domain) })));
         change.newMedals.forEach(m => parts.push(t('progress.gain_medal', { medal: t('progress.medal_' + m.tier), game: progressGameName(m.game) })));
@@ -96,13 +124,13 @@ function progressRender() {
     if (!progressTab) progressTab = 'siyoum';   // les cycles communs s'y affichent toujours : c'est l'onglet qui a toujours quelque chose à montrer
     const store = progressStore();
     const d = progressToday();
-    const streak = ProgressCore.streak(store, d.civil, d.israel);
+    const streak = ProgressCore.streak(store, d.civil, d.israel, progressStudyDays());
     const medalCount = ProgressCore.medalCounts(ProgressCore.medals(store)).total + progressWorldMedals().filter(w => w.tier).length;
     body.appendChild(pEl('p', 'tool-small progress-summary', [
-        t('progress.summary_streak', { n: progressStreakText(streak.current) }),
+        progressStreakShown() ? t('progress.summary_streak', { n: progressStreakText(streak.current) }) : '',
         t(siyoumStore().list.length === 1 ? 'progress.summary_siyoum_one' : 'progress.summary_siyoum_many', { n: siyoumStore().list.length }),
         t(medalCount === 1 ? 'progress.summary_medal_one' : 'progress.summary_medal_many', { n: medalCount })
-    ].join(' · ')));
+    ].filter(Boolean).join(' · ')));
 
     const tabs = pEl('div', 'tool-tabs progress-tabs');
     tabs.dataset.n = '2';
@@ -278,13 +306,15 @@ function progressRenderMedals(body, store, streak) {
     body.appendChild(tally);
 
     // La série.
-    const streakBox = pEl('section', 'progress-card progress-streak is-' + streak.status);
-    streakBox.appendChild(pEl('small', '', t('progress.streak_title')));
-    streakBox.appendChild(pEl('strong', 'progress-big', progressStreakText(streak.current)));
-    streakBox.appendChild(pEl('p', 'tool-small', t('progress.status_' + streak.status)));
-    streakBox.appendChild(pEl('p', 'tool-small', t('progress.streak_best', { n: progressStreakText(streak.longest) })));
-    streakBox.appendChild(pEl('p', 'tool-small progress-rule', t('progress.rule')));
-    body.appendChild(streakBox);
+    if (progressStreakShown()) {
+        const streakBox = pEl('section', 'progress-card progress-streak is-' + streak.status);
+        streakBox.appendChild(pEl('small', '', t('progress.streak_title')));
+        streakBox.appendChild(pEl('strong', 'progress-big', progressStreakText(streak.current)));
+        streakBox.appendChild(pEl('p', 'tool-small', t('progress.status_' + streak.status)));
+        streakBox.appendChild(pEl('p', 'tool-small', t('progress.streak_best', { n: progressStreakText(streak.longest) })));
+        streakBox.appendChild(pEl('p', 'tool-small progress-rule', t('progress.rule')));
+        body.appendChild(streakBox);
+    }
 
     // Le Chemin : une médaille par monde. On montre les mondes commencés et le suivant à commencer ; les autres sont comptés.
     if (worlds.length) {
