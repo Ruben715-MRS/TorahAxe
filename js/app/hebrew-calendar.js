@@ -208,6 +208,7 @@ function hcalGregorianPanel() {
     input.min = '1583-01-01';
     input.max = '2400-12-31';
     input.value = hcalInputs.gregorian;
+    dateInputSetup(input);
     input.oninput = () => { hcalInputs.gregorian = input.value; hcalUpdateGregorian(); };
     field.appendChild(label);
     field.appendChild(input);

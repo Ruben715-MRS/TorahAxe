@@ -8785,6 +8785,9 @@
     "tanya_sub": "Leçon du jour · jour {day} sur {length}",
     "houmach_last": "dernière paracha du cycle"
   },
+  "dateinput": {
+    "pick": "Choisir dans le calendrier"
+  },
   "study": {
     "group": "Étude du jour",
     "check_aria": "Marquer « {kind} » comme étudié aujourd'hui",

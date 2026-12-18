@@ -457,16 +457,13 @@ function plansDrawSetup() {
         const g0 = CalendarYearCore.fixedToGregorian(start + 1);
         input.min = g0.year + '-' + String(g0.month).padStart(2, '0') + '-' + String(g0.day).padStart(2, '0');
         if (s.until) { const g = CalendarYearCore.fixedToGregorian(s.until); input.value = g.year + '-' + String(g.month).padStart(2, '0') + '-' + String(g.day).padStart(2, '0'); }
-        // Sur iPhone, le sélecteur de date natif envoie « change » dès qu'il s'ouvre (il pose la date du jour) puis à chaque cran de la roue : redessiner l'écran à ce
-        // moment-là détruit le champ et referme le sélecteur aussitôt. On retient donc la date tout de suite, et on ne redessine qu'à la fermeture du sélecteur (« blur »).
-        let untilChanged = false;
-        input.onchange = () => {
-            const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input.value);
+        // Sélecteur natif d'iPhone : la date est retenue tout de suite, l'écran n'est redessiné qu'à la fermeture du sélecteur (js/app/date-input.js).
+        dateInputSetup(input);
+        dateInputWire(input, value => {
+            const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
             s.until = m ? CalendarYearCore.gregorianToFixed(+m[1], +m[2], +m[3]) : null;
             if (s.until !== null && s.until <= start) s.until = null;
-            untilChanged = true;
-        };
-        input.onblur = () => { if (untilChanged) { untilChanged = false; plansDrawSetup(); } };
+        }, plansDrawSetup);
         dateRow.appendChild(input);
         body.appendChild(dateRow);
 

@@ -1401,11 +1401,12 @@ function tanakhRenderWeek() {
     input.type = 'date';
     input.id = 'tool-tanakh-date';
     input.value = tanakhWeekValue();
-    input.onchange = () => {
-        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input.value);
+    dateInputSetup(input);
+    // Sélecteur natif d'iPhone : la date est retenue tout de suite, l'écran n'est redessiné qu'à la fermeture du sélecteur (js/app/date-input.js).
+    dateInputWire(input, value => {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
         tanakhWeekDate = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
-        tanakhRenderCycle();
-    };
+    }, tanakhRenderCycle);
     pick.appendChild(input);
     const today = tanakhCycleNode('button', 'tool-history-chip', t('tools.tanakh_week_today'));
     today.type = 'button';

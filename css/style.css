@@ -20610,3 +20610,9 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .tr-scan::after { content: ''; position: absolute; inset: 16%; border: 3px solid rgba(255, 255, 255, 0.9); border-radius: 14px; box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.25); pointer-events: none; }
 /* Raccourci « Activer les cases d'étude » : un bouton discret, pleine largeur de la carte, détaché du texte par un filet. */
 .progress-card .progress-enable { display: block; width: 100%; margin-top: 16px; padding: 11px 14px; text-align: center; font-size: 14px; }
+
+/* Champ « date » natif vide : sur iPhone, une petite case blanche sans rien dedans. On y inscrit l'invite (js/app/date-input.js, dateInputSetup). */
+input[type="date"][data-empty="true"] { min-width: 13em; max-width: 100%; box-sizing: border-box; text-align: start; }
+input[type="date"][data-empty="true"]::before { content: attr(data-placeholder); color: var(--muted-text, #6b7280); }
+input[type="date"][data-empty="true"]::-webkit-datetime-edit { display: none; }
+input[type="date"][data-empty="true"] { display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; }

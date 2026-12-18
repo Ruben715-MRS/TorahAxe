@@ -390,7 +390,9 @@ function simExactRender(d) {
     date.type = 'date';
     date.value = d.date;
     date.setAttribute('aria-label', 'Jour simulé');
-    date.onchange = () => { if (simFixedOf(date.value) !== null) { d.date = date.value; simSheetRender(); } };
+    dateInputSetup(date);
+    // Sélecteur natif d'iPhone : la date est retenue tout de suite, la feuille n'est redessinée qu'à la fermeture du sélecteur (js/app/date-input.js).
+    dateInputWire(date, value => { if (simFixedOf(value) !== null) d.date = value; }, simSheetRender);
     const tm = /^(\d{1,2}):(\d{2})$/.exec(d.time) || ['', '9', '00'];
     const hourSel = simEl('select', 'tool-input sim-input sim-time');
     hourSel.setAttribute('aria-label', 'Heure simulée : heures');

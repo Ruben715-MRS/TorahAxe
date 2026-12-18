@@ -161,6 +161,7 @@ function datesRenderCalculator(body) {
     birth.type = 'date';
     birth.className = 'dates-input';
     birth.value = datesCalc.civil;
+    dateInputSetup(birth);
     birth.setAttribute('aria-label', t('dates.calc_birth'));
     const lab1 = dEl('label', 'dates-field');
     lab1.append(dEl('span', '', t('dates.calc_birth')), birth);
@@ -376,7 +377,7 @@ function datesRenderFormNow() {
         const steps = dEl('div', 'dates-steps-box');
         datesStepsBox = steps;
         const burial = document.createElement('input');
-        burial.type = 'date'; burial.className = 'dates-input'; burial.value = f.burial;
+        burial.type = 'date'; burial.className = 'dates-input'; burial.value = f.burial; dateInputSetup(burial);
         burial.onchange = () => { f.burial = burial.value; datesRenderSteps(); };
         body.appendChild(dField(t('dates.f_burial'), burial));
         body.appendChild(dEl('p', 'tool-small', t('dates.f_burial_note', { term: datesTerm() })));
@@ -391,7 +392,7 @@ function datesRenderFormNow() {
         kaddishDraw();
         body.appendChild(kaddishBox);
         const stone = document.createElement('input');
-        stone.type = 'date'; stone.className = 'dates-input'; stone.value = f.stone;
+        stone.type = 'date'; stone.className = 'dates-input'; stone.value = f.stone; dateInputSetup(stone);
         stone.onchange = () => { f.stone = stone.value; datesRenderSteps(); };
         body.appendChild(dField(t('dates.f_stone'), stone));
         body.appendChild(steps);
@@ -461,7 +462,7 @@ function datesRenderFieldsNow(fieldsBox, derivedBox) {
     const derived = () => datesRenderDerived(derivedBox);
     if (f.mode === 'civil') {
         const civil = document.createElement('input');
-        civil.type = 'date'; civil.className = 'dates-input'; civil.value = f.civil;
+        civil.type = 'date'; civil.className = 'dates-input'; civil.value = f.civil; dateInputSetup(civil);
         civil.onchange = () => { f.civil = civil.value; derived(); };
         fieldsBox.appendChild(dField(t('dates.f_civil'), civil));
         fieldsBox.appendChild(dCheck(t('dates.f_after'), f.after, v => { f.after = v; derived(); }));
