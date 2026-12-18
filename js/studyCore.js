@@ -1,8 +1,8 @@
 // =========================================================================
 // === SUIVI D'ÉTUDE (« étudié ✓ » du Daf Yomi, des Téhilim et de la Michna Yomit) ===
 // =========================================================================
-// Facultatif (désactivé par défaut) et volontairement minimal : une case par étude du jour, sur l'appareil, rien d'envoyé. Cela ne compte ni dans la série
-// ni dans les niveaux (qui récompensent les jeux) : c'est un simple repère personnel. On ne garde que les derniers jours.
+// Facultatif (désactivé par défaut) et volontairement minimal : une case par étude du jour, sur l'appareil, rien d'envoyé. Une étude cochée compte dans la série de jours (js/progressCore.js, `streak`), mais pas dans
+// les niveaux ni les médailles (qui récompensent les jeux) : c'est un simple repère personnel. On ne garde que les derniers jours.
 // Pur, sans DOM : testé dans tests/studyCore.test.js.
 // Magasin : { v: 1, on: false, cards: { daf: true, … }, done: { daf: [jours fixes], tehilim: [...], mishna: [...], mitsva: [...] } }
 //  `on` : les cases « étudié » ; `cards` : les cartes d'étude affichées dans l'onglet Aujourd'hui (Daf Yomi, Téhilim, Michna Yomit, mitsva du jour : affichées par défaut ; la loi du jour sur la médisance, le 'Hafets 'Haïm : affichée par défaut, comme les autres ; elle n'apparaît que les jours où un cycle est en cours ; la citation du jour : affichée par défaut, en bas de l'onglet Aujourd'hui, sans case « étudié »).

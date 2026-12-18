@@ -1,7 +1,7 @@
 // =========================================================================
 // === SUIVI D'ÉTUDE (case « étudié » sous l'étude du jour ; réglage dans les Réglages) ===
 // =========================================================================
-// Désactivé par défaut. Voir js/studyCore.js pour le principe (repère personnel, sur l'appareil ; hors série et niveaux).
+// Désactivé par défaut. Voir js/studyCore.js pour le principe (repère personnel, sur l'appareil ; une étude cochée compte dans la série de jours, pas dans les niveaux).
 const STUDY_KEY = 'torahaxe_study_v1';
 
 function studyStore() {
@@ -75,6 +75,36 @@ function stRender(body) {
     const note = document.createElement('p');
     note.className = 'modal-desc';
     note.textContent = t('study.setting_note');
+    group.append(label, seg, note);
+    body.appendChild(group);
+    stStreakRender(body);
+}
+
+// Afficher ou masquer la série de jours (js/app/progress.js) : un choix discret, pour ceux à qui un compteur ne convient pas.
+function stStreakRender(body) {
+    if (typeof progressStreakShown !== 'function') return;
+    const group = document.createElement('div');
+    group.className = 'settings-group';
+    const label = document.createElement('div');
+    label.className = 'settings-label';
+    label.textContent = t('study.streak_label');
+    const seg = document.createElement('div');
+    seg.className = 'segmented';
+    seg.setAttribute('role', 'group');
+    seg.setAttribute('aria-label', t('study.streak_label'));
+    const shown = progressStreakShown();
+    [[true, t('study.streak_shown')], [false, t('study.streak_hidden')]].forEach(([value, text]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = text;
+        b.className = shown === value ? 'active' : '';
+        b.setAttribute('aria-pressed', shown === value ? 'true' : 'false');
+        b.onclick = () => progressSetStreakShown(value);
+        seg.appendChild(b);
+    });
+    const note = document.createElement('p');
+    note.className = 'modal-desc';
+    note.textContent = t('study.streak_note');
     group.append(label, seg, note);
     body.appendChild(group);
 }

@@ -66,3 +66,25 @@ test('parseImport : renvoie aussi la date de la sauvegarde', () => {
     const r = D.parseImport(JSON.stringify(D.buildExport({ a: '1' }, Date.UTC(2026, 11, 18))));
     assert.strictEqual(r.date, '2026-12-18T00:00:00.000Z');
 });
+
+test('scan : jsQR (embarqué) relit le QR code produit par QrCore, du plus court au plus dense affiché', () => {
+    const Q = require('../js/qrCore.js');
+    const jsQR = require('../assets/vendor/jsqr/jsQR.min.js');
+    for (const n of [10, 150, 400, 700]) {
+        const code = T.frame(T.RAW, Uint8Array.from({ length: Math.round((n - 5) * 3 / 4) - 5 }, (_, i) => (i * 131 + 7) & 255));
+        const qr = Q.encode(code);
+        const scale = 4, quiet = 4, dim = (qr.size + quiet * 2) * scale;
+        const px = new Uint8ClampedArray(dim * dim * 4).fill(255);
+        qr.modules.forEach((row, y) => row.forEach((dark, x) => {
+            if (!dark) return;
+            for (let dy = 0; dy < scale; dy++) for (let dx = 0; dx < scale; dx++) {
+                const o = (((y + quiet) * scale + dy) * dim + (x + quiet) * scale + dx) * 4;
+                px[o] = px[o + 1] = px[o + 2] = 0;
+            }
+        }));
+        const found = jsQR(px, dim, dim);
+        assert.ok(found, 'longueur ' + code.length);
+        assert.strictEqual(found.data, code);
+        assert.strictEqual(T.unframe(found.data).ok, true);
+    }
+});

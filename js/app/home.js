@@ -459,7 +459,7 @@ function homeDailyDesc() {
 
 // Ce que la ligne « Ma progression » annonce : la série en cours.
 function homeProgressDesc() {
-    if (typeof progressStreak !== 'function') return HOME_ENTRIES.progress.desc;
+    if (typeof progressStreak !== 'function' || !progressStreakShown()) return HOME_ENTRIES.progress.desc;
     const st = progressStreak();
     return st.current > 0 ? t('progress.streak_title') + ' : ' + progressStreakText(st.current) + ' · ' + t('progress.row_desc') : t('progress.row_desc');
 }
