@@ -59,7 +59,7 @@
         if (obj.v !== VERSION) return { ok: false, error: 'Version de sauvegarde non prise en charge.' };
         var data = {};
         Object.keys(obj.data).forEach(function (k) { if (typeof obj.data[k] === 'string') data[k] = obj.data[k]; });
-        return { ok: true, data: migrateEntries(data) };
+        return { ok: true, data: migrateEntries(data), date: typeof obj.date === 'string' ? obj.date : '' };
     }
 
     function fileName(now) {

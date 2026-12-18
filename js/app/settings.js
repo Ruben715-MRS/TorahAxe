@@ -449,13 +449,15 @@ function plRender(body) {
 // --- Données : sauvegarde, restauration, remise à zéro ---------------------------------------------------------------------------------------------
 let dtConfirm = false;   // « Tout effacer » attend une seconde pression
 let dtMsg = '';
+let dtTransfer = null;   // { code, svg } : le code de transfert affiché après « Envoyer un code »
+let dtReceive = null;    // { text, result } : la zone de saisie d'un code, puis ce que le code contient
 
 function dtEntries() {
     const out = {};
     try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); out[k] = localStorage.getItem(k); } } catch (e) { /* rien à lire */ }
     return out;
 }
-function dtMessage(text) { dtMsg = text; dtConfirm = false; apRender(); }
+function dtMessage(text) { dtMsg = text; dtConfirm = false; dtTransfer = null; dtReceive = null; apRender(); }
 
 function dtExport() {
     const json = JSON.stringify(DataCore.buildExport(dtEntries()), null, 1);
@@ -477,19 +479,142 @@ function dtExport() {
     } catch (e) { dtMessage('Impossible de créer la sauvegarde sur cet appareil.'); }
 }
 
+// Écrit les données reçues (fichier ou code) dans le stockage, puis recharge l'application pour qu'elle les relise.
+function dtApply(data) {
+    try {
+        Object.keys(data).forEach(function (k) { localStorage.setItem(k, data[k]); });
+    } catch (e) { dtMessage('Restauration impossible : le stockage est plein ou indisponible.'); return; }
+    location.reload();
+}
+
 function dtImportFile(file) {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = function () {
         const r = DataCore.parseImport(String(reader.result || ''));
         if (!r.ok) { dtMessage(r.error); return; }
-        try {
-            Object.keys(r.data).forEach(function (k) { localStorage.setItem(k, r.data[k]); });
-        } catch (e) { dtMessage('Restauration impossible : le stockage est plein ou indisponible.'); return; }
-        location.reload();
+        dtApply(r.data);
     };
     reader.onerror = function () { dtMessage('Lecture du fichier impossible.'); };
     reader.readAsText(file);
+}
+
+// --- Transfert par code (et QR code) : js/app/transfer.js ---
+function dtShowTransfer() {
+    trMakeCode(dtEntries()).then(function (code) {
+        dtMsg = ''; dtConfirm = false; dtReceive = null;
+        dtTransfer = { code: code, svg: trQrSvg(code) };
+        apRender();
+    }, function () { dtMessage('Impossible de créer le code sur cet appareil.'); });
+}
+function dtShowReceive() { dtMsg = ''; dtConfirm = false; dtTransfer = null; dtReceive = { text: '', result: null }; apRender(); }
+function dtClosePanels() { dtTransfer = null; dtReceive = null; apRender(); }
+
+function dtCopy(text, field) {
+    const done = function () { dtMsg = 'Code copié.'; apRender(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function () { field.select(); }); return; }
+    try { field.select(); if (document.execCommand('copy')) { done(); return; } } catch (e) { /* le code reste sélectionné pour un copier manuel */ }
+}
+function dtShare(code) {
+    if (!navigator.share) return;
+    navigator.share({ title: 'Sauvegarde TorahAxe', text: trShareText(code) }).catch(function () { /* annulé */ });
+}
+function dtPaste(field) {
+    if (!navigator.clipboard || !navigator.clipboard.readText) { field.focus(); return; }
+    navigator.clipboard.readText().then(function (t) { field.value = t; dtReceive.text = t; dtReceive.result = null; dtReadReceive(); }, function () { field.focus(); });
+}
+function dtReadReceive() {
+    const text = dtReceive.text;
+    trReadCode(text).then(function (r) { if (dtReceive && dtReceive.text === text) { dtReceive.result = r; apRender(); } });
+}
+
+function dtButton(label, onclick, extraClass) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'settings-link-btn' + (extraClass ? ' ' + extraClass : '');
+    b.textContent = label;
+    b.onclick = onclick;
+    return b;
+}
+function dtActionRow(buttons) {
+    const row = document.createElement('div');
+    row.className = 'settings-actions-row';
+    buttons.forEach(function (b) { row.appendChild(b); });
+    return row;
+}
+function dtCodeField(value, readOnly) {
+    const f = document.createElement('textarea');
+    f.className = 'form-input tr-code';
+    f.rows = 4;
+    f.value = value;
+    f.readOnly = readOnly;
+    f.spellcheck = false;
+    f.setAttribute('autocapitalize', 'off');
+    f.setAttribute('autocomplete', 'off');
+    f.setAttribute('autocorrect', 'off');
+    return f;
+}
+
+function dtTransferPanel() {
+    const box = document.createElement('div');
+    box.className = 'tr-panel';
+    const field = dtCodeField(dtTransfer.code, true);
+    field.setAttribute('aria-label', 'Code de transfert');
+    field.onfocus = function () { field.select(); };
+    box.appendChild(field);
+    if (dtTransfer.svg) {
+        const qr = document.createElement('div');
+        qr.className = 'tr-qr';
+        qr.innerHTML = dtTransfer.svg;   // dessin produit par QrCore à partir du seul code : aucune donnée extérieure
+        box.appendChild(qr);
+    }
+    const buttons = [dtButton('Copier', function () { dtCopy(dtTransfer.code, field); })];
+    if (navigator.share) buttons.push(dtButton('Partager', function () { dtShare(dtTransfer.code); }));
+    buttons.push(dtButton('Fermer', dtClosePanels));
+    box.appendChild(dtActionRow(buttons));
+    const note = document.createElement('p');
+    note.className = 'modal-desc';
+    note.textContent = (dtTransfer.svg
+        ? 'Sur l\'autre appareil : Réglages › Mes données › Recevoir un code. Le QR code se lit avec l\'appareil photo : copiez le texte qu\'il affiche, puis collez-le. '
+        : 'Sur l\'autre appareil : Réglages › Mes données › Recevoir un code, puis collez le code. Trop volumineux pour un QR code. ')
+        + 'Ce code contient toutes vos données et n\'est pas chiffré : ne le publiez pas.';
+    box.appendChild(note);
+    return box;
+}
+
+function dtReceivePanel() {
+    const box = document.createElement('div');
+    box.className = 'tr-panel';
+    const field = dtCodeField(dtReceive.text, false);
+    field.placeholder = 'Collez ici le code de transfert';
+    field.setAttribute('aria-label', 'Code de transfert à lire');
+    field.oninput = function () { dtReceive.text = field.value; dtReceive.result = null; };
+    box.appendChild(field);
+    const r = dtReceive.result;
+    if (r && r.ok) {
+        const n = Object.keys(r.data).length;
+        const when = r.date && !isNaN(new Date(r.date)) ? ' du ' + new Date(r.date).toLocaleDateString('fr-FR') : '';
+        const info = document.createElement('p');
+        info.className = 'modal-desc';
+        info.setAttribute('role', 'status');
+        info.textContent = 'Sauvegarde' + when + ' : ' + n + ' élément' + (n > 1 ? 's' : '') + '. Elle remplacera les données correspondantes de cet appareil.';
+        box.appendChild(info);
+        box.appendChild(dtActionRow([dtButton('Restaurer', function () { dtApply(r.data); }), dtButton('Annuler', dtClosePanels)]));
+    } else {
+        if (r) {
+            const err = document.createElement('p');
+            err.className = 'modal-desc';
+            err.setAttribute('role', 'alert');
+            err.textContent = r.error;
+            box.appendChild(err);
+        }
+        const buttons = [];
+        if (navigator.clipboard && navigator.clipboard.readText) buttons.push(dtButton('Coller', function () { dtPaste(field); }));
+        buttons.push(dtButton('Lire le code', function () { if (dtReceive.text.trim()) dtReadReceive(); else field.focus(); }));
+        buttons.push(dtButton('Annuler', dtClosePanels));
+        box.appendChild(dtActionRow(buttons));
+    }
+    return box;
 }
 
 function dtReset() {
@@ -510,12 +635,12 @@ function dtRender(body) {
     const exp = document.createElement('button');
     exp.type = 'button';
     exp.className = 'settings-link-btn';
-    exp.textContent = 'Sauvegarder mes données';
+    exp.textContent = 'Sauvegarder';
     exp.onclick = dtExport;
     const imp = document.createElement('button');
     imp.type = 'button';
     imp.className = 'settings-link-btn';
-    imp.textContent = 'Restaurer une sauvegarde';
+    imp.textContent = 'Restaurer';
     const input = document.createElement('input');
     input.type = 'file';
     input.accept = 'application/json,.json';
@@ -527,7 +652,9 @@ function dtRender(body) {
     rst.className = 'settings-link-btn settings-danger';
     rst.textContent = dtConfirm ? 'Confirmer : tout effacer' : 'Effacer mes données';
     rst.onclick = dtReset;
-    row.append(exp, imp, input, rst);
+    const send = dtButton('Envoyer un code', dtShowTransfer);
+    const recv = dtButton('Recevoir un code', dtShowReceive);
+    row.append(dtActionRow([exp, imp]), dtActionRow([send, recv]), input, rst);
     if (dtConfirm) {
         const cancel = document.createElement('button');
         cancel.type = 'button';
@@ -537,6 +664,8 @@ function dtRender(body) {
         row.appendChild(cancel);
     }
     wrap.appendChild(row);
+    if (dtTransfer) wrap.appendChild(dtTransferPanel());
+    if (dtReceive) wrap.appendChild(dtReceivePanel());
     if (dtMsg) {
         const m = document.createElement('p');
         m.className = 'modal-desc';
@@ -544,7 +673,7 @@ function dtRender(body) {
         m.textContent = dtMsg;
         wrap.appendChild(m);
     }
-    rdGroup(body, 'Mes données', wrap, 'Réglages, lieu, favoris, positions de lecture et progression des jeux, gardés sur cet appareil. La sauvegarde est un fichier à conserver ; « Effacer » remet l\'application à zéro et ne se défait pas.');
+    rdGroup(body, 'Mes données', wrap, 'Réglages, lieu, favoris, positions de lecture et progression des jeux, gardés sur cet appareil. « Sauvegarder » crée un fichier à conserver ; « Envoyer un code » fabrique un texte (et un QR code) à lire sur l\'autre appareil, sans serveur. « Effacer » remet l\'application à zéro et ne se défait pas.');
 }
 
 // --- À propos ----------------------------------------------------------------------------------------------------------------------------------
