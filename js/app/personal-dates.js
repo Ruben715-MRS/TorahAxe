@@ -421,16 +421,18 @@ function datesRenderFormNow() {
     }
 
     if (f.error) body.appendChild(dEl('p', 'dates-error', f.error));
-    const actions = dEl('div', 'lexgame-actions');
-    const save = dEl('button', 'btn', t('dates.save'));
+    // Enregistrer : le bouton plein de toute la largeur ; Annuler et Supprimer dessous, côte à côte à parts égales.
+    const save = dEl('button', 'action-btn-wide', t('dates.save'));
     save.type = 'button';
     save.onclick = datesSubmitForm;
-    const cancel = dEl('button', 'btn btn-secondary', t('dates.cancel'));
+    body.appendChild(save);
+    const actions = dEl('div', 'dates-actions-row');
+    const cancel = dEl('button', 'dates-action-secondary', t('dates.cancel'));
     cancel.type = 'button';
     cancel.onclick = datesCloseForm;
-    actions.append(save, cancel);
+    actions.appendChild(cancel);
     if (f.id) {
-        const del = dEl('button', 'btn btn-secondary', datesDeleteAsk ? t('dates.delete_yes') : t('dates.delete'));
+        const del = dEl('button', 'dates-action-secondary is-danger', datesDeleteAsk ? t('dates.delete_yes') : t('dates.delete'));
         del.type = 'button';
         del.onclick = () => {
             if (!datesDeleteAsk) { datesDeleteAsk = true; redraw(); return; }
@@ -440,7 +442,7 @@ function datesRenderFormNow() {
         };
         actions.appendChild(del);
         if (datesDeleteAsk) body.appendChild(dEl('p', 'tool-small', t('dates.delete_confirm')));
-    }
+    } else actions.classList.add('is-single');
     body.appendChild(actions);
 }
 
