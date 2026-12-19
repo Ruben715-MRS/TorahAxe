@@ -18915,10 +18915,11 @@ mark.lookup-word { background-color: rgba(212, 160, 23, 0.35); color: inherit; b
 .ben-rite[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); font-weight: 800; }
 .ben-rite-info { margin: 0; }
 /* La halakha générale : un dépliant en carte, des rubriques à liseré, l'ordre Maga Esh en pastilles colorées, des points à puces, des sources en étiquettes. */
-.ben-halakha { margin: 12px 0; padding: 4px 14px 14px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); box-shadow: var(--card-shadow); font-size: 14px; line-height: 1.5; color: var(--text-dark); }
+.ben-halakha { margin: 0; padding: 4px 14px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); box-shadow: var(--card-shadow); font-size: 14px; line-height: 1.5; color: var(--text-dark); }
 .ben-halakha-title { min-height: 44px; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; cursor: pointer; list-style: none; }
 .ben-halakha-title::-webkit-details-marker { display: none; }
 .ben-halakha-title::after { content: ''; flex: none; width: 8px; height: 8px; margin-inline-start: auto; margin-inline-end: 4px; border-inline-end: 2px solid var(--muted-text); border-bottom: 2px solid var(--muted-text); transform: rotate(45deg) translate(-2px, -2px); transition: transform .15s ease; }
+.ben-halakha[open] { padding-bottom: 14px; }
 .ben-halakha[open] > .ben-halakha-title::after { transform: rotate(225deg) translate(-2px, -2px); }
 .ben-halakha-note { margin: 0 0 4px; padding: 8px 12px; border-radius: 10px; background: var(--surface-2); font-size: 12.5px; line-height: 1.45; color: var(--muted-text); }
 .ben-halakha-sec { margin-top: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--border-soft); border-inline-start: 4px solid #d97706; border-radius: 14px; background: var(--surface-2); }
@@ -18960,7 +18961,7 @@ mark.lookup-word { background-color: rgba(212, 160, 23, 0.35); color: inherit; b
 :root[data-theme="dark"] .ben-halakha-table tr:first-child th { color: var(--accent-light); }
 .ben-halakha-table td:first-child { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .ben-halakha-title::after { transition: none; } }
-.ben-ikar { margin: 12px 0; }
+.ben-ikar { margin: 0; }
 .ben-ikar-rows { display: flex; flex-direction: column; gap: 8px; margin: 8px 0; }
 .ben-ikar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .ben-ikar-sel { flex: 1 1 140px; min-width: 0; }
