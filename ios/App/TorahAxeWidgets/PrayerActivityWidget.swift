@@ -42,10 +42,13 @@ struct PrayerActivityWidget: Widget {
 @MainActor
 private func finishButton(_ attributes: PrayerActivityAttributes, stale: Bool) -> some View {
     Button(intent: FinishPrayerIntent(prayerID: attributes.prayerID)) {
-        Label(stale ? "Fermer" : "Terminé", systemImage: stale ? "xmark" : "checkmark.circle")
+        Label(stale ? "Fermer" : "Terminé", systemImage: stale ? "xmark" : "checkmark")
             .font(.caption2.weight(.medium))
             .foregroundStyle(Color.white.opacity(0.8))
-            .padding(.horizontal, 6)
+            .padding(.horizontal, 9)
+            .padding(.vertical, 5)
+            .background(Capsule().fill(Color.white.opacity(0.04)))
+            .overlay(Capsule().strokeBorder(Color.white.opacity(0.27), lineWidth: 1))
             .frame(minWidth: 44, minHeight: 44)
             .contentShape(Rectangle())
     }
