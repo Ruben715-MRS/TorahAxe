@@ -907,12 +907,13 @@
                     <li data-i18n="tools.torah_help_how_6">Le lecteur retrouve la dernière ligne lue, sur cet appareil. Le bouton de la paracha de la semaine, dans le menu, ouvre la paracha en cours.</li>
                 </ol>
                 <h3 id="torah-help-taamim-title" data-i18n="tools.torah_help_taamim_title">Les noms des taamim</h3>
-                <p data-i18n="tools.torah_help_taamim_what">Les accents de la cantillation, dans l'ordre où on les récite, avec leur lecture. Chaque communauté a sa liste : choisissez la vôtre.</p>
+                <p data-i18n="tools.torah_help_taamim_what">Les accents de la cantillation, dans l'ordre où on les récite, chacun avec son signe et sa lecture. Chaque communauté a sa liste : choisissez la vôtre.</p>
                 <div class="torah-taamim-tabs" id="torah-reader-taamim-tabs" role="radiogroup" aria-labelledby="torah-help-taamim-title">
                     <button type="button" role="radio" aria-checked="true" data-tradition="sefarade" onclick="torahReaderSetTaamim('sefarade')" data-i18n="tools.torah_help_taamim_sefarade">Séfarade</button>
                     <button type="button" role="radio" aria-checked="false" data-tradition="ashkenaze" onclick="torahReaderSetTaamim('ashkenaze')" data-i18n="tools.torah_help_taamim_ashkenaze">Ashkénaze</button>
                 </div>
-                <div class="torah-taamim" id="torah-reader-taamim" lang="he" dir="rtl"></div>
+                <p class="torah-taam-sens" id="torah-reader-taam-sens" role="status" aria-live="polite" data-i18n="tools.torah_help_taamim_hint">Touchez un nom pour en lire le sens.</p>
+                <div class="torah-taamim" id="torah-reader-taamim" dir="rtl"></div>
                 <h3 id="torah-help-fonts-title" data-i18n="tools.torah_help_fonts_title">Police du texte</h3>
                 <p data-i18n="tools.torah_help_fonts_what">Choisissez la police du texte. Shlomo semiStam est celle de tikkun.io, la plus proche de l'écriture d'un Sefer Torah. Les autres polices sont des choix de substitution : les accents qu'elles ne contiennent pas sont pris dans Noto Serif Hebrew. Votre choix est mémorisé sur cet appareil.</p>
                 <div class="torah-font-list" id="torah-reader-fonts" role="radiogroup" aria-labelledby="torah-help-fonts-title"></div>

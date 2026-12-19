@@ -17416,7 +17416,11 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 .torah-taamim-tabs button { flex: 1 1 0; min-height: 40px; border: 1px solid var(--tk-heavy); border-radius: 12px; background: var(--tk-paper); color: var(--tk-ink); font: inherit; cursor: pointer; }
 .torah-taamim-tabs button[aria-checked="true"] { border-color: var(--tk-toggle-active); background: var(--tk-accent); box-shadow: inset 0 0 0 1px var(--tk-toggle-active); font-weight: 600; }
 .torah-taamim { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; padding: 10px 8px; border: 1px solid var(--tk-heavy); border-radius: 12px; background: var(--tk-paper); color: var(--tk-ink); font-family: var(--torah-font); }
-.torah-taam { display: inline-flex; flex-direction: column; align-items: center; text-align: center; }
+.torah-taam-sens { margin: 6px 0; padding: 8px 12px; border-radius: 12px; background: var(--tk-accent); color: var(--tk-ink); font-size: 14px; line-height: 1.45; }
+.torah-taam-sens strong { font-family: var(--torah-font); font-size: 18px; font-weight: 400; }
+.torah-taam { display: inline-flex; flex-direction: column; align-items: center; text-align: center; padding: 2px 6px; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.torah-taam:disabled { cursor: default; opacity: 1; }
+.torah-taam[aria-pressed="true"] { background: var(--tk-accent); box-shadow: inset 0 0 0 1px var(--tk-toggle-active); }
 .torah-taam-he { font-size: 22px; line-height: 1.5; white-space: nowrap; }
 .torah-taam-fr { font-family: system-ui, sans-serif; font-size: 11px; line-height: 1.2; color: var(--muted-text); direction: ltr; }
 .torah-taam-sep { align-self: center; font-size: 26px; color: var(--muted-text); }
