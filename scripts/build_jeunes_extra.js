@@ -1,7 +1,7 @@
 // Sections du siddour séfarade ajoutées pour les jeûnes publics (node scripts/build_jeunes_extra.js) :
 // - jeune-dirchou : la haftara « Dirchou » (Isaïe 55, 6 à 56, 8), prise dans le Tanakh de l'application (data/tanakh/isaie.json, sans les téamim),
 //   entre les bénédictions de la haftara de Minha de Ticha BéAv (tichabav-minha-haftara) ; traduction : Bible du Rabbinat (1899, domaine public).
-// - minha-chema-qoli : la supplique « Chéma qoli » avant Minha, transcrite d'après le siddour envoyé par Ruben (décembre 2026).
+// - minha-chema-qoli : la supplique « Chéma qoli » (Rav Haï Gaon), placée par l'office les jours où on la dit (SiddurCore.withChemaQoli), transcrite d'après le siddour envoyé par Ruben (décembre 2026).
 // Met aussi à jour data/siddur/index.json et data/siddur/fr/index.json.
 const fs = require('fs');
 const path = require('path');
@@ -50,7 +50,7 @@ const q = [
     'וְהָעוֹנֶה לְכָל צוֹעֵק וְקוֹרֵא. וְכָל בָּאִים לְפָנֶיךָ לְחַלּוֹת:',
     'עֲנֵה עָנִי שְׁפַל כָּל הַשְּׁפָלִים. וְשָׂא חֲטָאָיו מְקַבֵּל הַתְּפִלּוֹת: וְהַאֲרֵךְ נָא בְּרַחֲמֶיךָ שְׁנוֹתָיו. וְצַוֵּה כָּל שְׁאֵלוֹתָיו לִמְלֹאוֹת: וְתַחְשׁוֹב כָּל תְּפִלּוֹתָיו קְטֹרֶת לְפָנֶיךָ. כְּקָרְבָּנוֹת וְעוֹלוֹת: וְהָאֵל הַמְקַבֵּל הַתְּפִלּוֹת. שְׁמַע קוֹלִי אֲשֶׁר יִשְׁמַע בְּקוֹלוֹת:'
 ].map(bold);
-write(sd('minha-chema-qoli.json'), { v: 1, id: 'minha-chema-qoli', he: 'מנחה לימי החול › שמע קולי', fr: 'Chéma qoli (supplique avant Minha)', ref: '', segments: q });
+write(sd('minha-chema-qoli.json'), { v: 1, id: 'minha-chema-qoli', he: 'שמע קולי', fr: 'Chéma qoli (supplique)', ref: '', segments: q });
 
 // --- les index ---
 const idx = read(sd('index.json'));
@@ -61,7 +61,8 @@ const put = (gid, entry, before) => {
     if (at >= 0) g.sections.splice(at, 0, entry); else g.sections.push(entry);
 };
 put('jeunes', { id: 'jeune-dirchou', he: 'תעניות ואבילות › הפטרה לתענית ציבור', fr: 'Haftara « Dirchou »', segments: dSegs.length }, 'deuil');
-put('minha', { id: 'minha-chema-qoli', he: 'מנחה לימי החול › שמע קולי', fr: 'Chéma qoli (supplique avant Minha)', segments: q.length }, 'minha-qorbanot');
+idx.groups.forEach(g => { g.sections = g.sections.filter(x => x.id !== 'minha-chema-qoli'); });       // pas dans Minha de chaque jour
+put('jeunes', { id: 'minha-chema-qoli', he: 'תעניות ואבילות › שמע קולי', fr: 'Chéma qoli (supplique)', segments: q.length }, 'deuil');
 write(sd('index.json'), idx);
 const fidx = read(sd('fr/index.json'));
 fidx.sections['jeune-dirchou'] = 2;

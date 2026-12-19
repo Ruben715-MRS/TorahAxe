@@ -900,11 +900,12 @@ function sdOffice(groupId) {
     }
     if (SD_PRAYERS.indexOf(groupId) < 0) return { ids: ids, title: title, trim: {} };
     const occ = sdOccasions(groupId);
-    if (!occ.length) return { ids: ids, title: title, trim: {} };
+    const qoli = list => SiddurCore.withChemaQoli(groupId, list, sdCtx, { rite: sdRite() });
+    if (!occ.length) return { ids: qoli(ids), title: title, trim: {} };
     title += ' de\u00a0' + sdOccasionNames(occ).join(' ' + t('tools.sd_occ_and') + ' ');
     const friday = HebrewCalendarCore.weekdayOf(sdCtx.fixed) === 5;     // le vendredi de Hanouka : l'allumage, avant Chabbat
     const o = SiddurCore.officeFor(groupId, ids, occ, all, { friday: friday, rite: sdRite() });
-    return { ids: o.ids, title: title, trim: o.trim };
+    return { ids: qoli(o.ids), title: title, trim: o.trim };
 }
 
 // L'ouverture en attente, résolue en { ids, title } (une prière entière, ou des sections données).
@@ -3398,11 +3399,8 @@ const SD_DAY_RULES = [
         intro: 'L\'usage des communautés séfarades, selon le rav \'Ovadia Yossef, est de ne pas lire de haftara aux jeûnes publics, sauf le 9 Av. Certaines communautés lisent celle-ci, la haftara du 9 Av, au 10 Tévet, au jeûne d\'Esther et au 17 Tamouz ; d\'autres lisent « Dirchou » (Isaïe 55, 6 à 56, 8), parfois seulement au jeûne de Guédalia.' },
     { id: 'jeune-dirchou', head: /^ברוך אתה .*אשר בחר בנביאים/, self: true, fold: true, toEnd: true, label: 'Haftara « Dirchou » (selon l\'usage)',
         intro: 'Isaïe 55, 6 à 56, 8. Certaines communautés la lisent aux jeûnes publics autres que le 9 Av ; d\'autres seulement au jeûne de Guédalia. L\'usage séfarade est de ne pas la lire.' },
-    // Avant Minha : « Chéma qoli », que certains disent chaque jour sauf le vendredi et la veille de Pourim, d'autres seulement la veille de Roch 'Hodech.
-    // Replié « selon le cas » ; « aujourd'hui » la veille de Roch 'Hodech ; « pas aujourd'hui » le vendredi et la veille de Pourim (off).
-    { id: 'minha-chema-qoli', head: /^שמע קולי אשר ישמע/, self: true, fold: true, toEnd: true, label: 'Chéma qoli (selon l\'usage)',
-        intro: 'Avant la prière de Minha, certains récitent cette supplique, sauf le vendredi et la veille de Pourim. D\'autres ne la disent que la veille de Roch \'Hodech.',
-        on: c => sdTomorrow(c, f => f.rc) && !c.flags.rc, off: c => c.weekday === 5 || sdTomorrow(c, f => f.purim) },
+    // « Chéma qoli » : seulement les jours où l'office la place (SiddurCore.withChemaQoli), repliée « selon l'usage ».
+    { id: 'minha-chema-qoli', head: /^שמע קולי אשר ישמע/, self: true, fold: true, toEnd: true, label: 'Chéma qoli (selon l\'usage)', intro: 'Supplique attribuée à Rav Haï Gaon, qui ne fait pas partie de l\'office. Certaines communautés séfarades (notamment au Maroc) la récitent avant Minha des jeûnes publics ; d\'autres la veille de Roch \'Hodech (Yom Kippour Katan), ou le matin de Roch \'Hodech avant Chaharit.' },
     // Hanouka : Chaharit donne la lecture de chacun des huit jours, puis celles de Roch 'Hodech Tévet et des Chabbat de Hanouka : on ne montre que celle du jour.
     ...['הראשון', 'השני', 'השלישי', 'הרביעי', 'החמישי', 'הששי', 'השביעי', 'השמיני'].map((w, k) => ({ id: 'hanouka-chacharit', head: new RegExp('^קריאה ליום ' + w), label: 'Lecture du ' + (k ? (k + 1) + 'e' : '1er') + ' jour de Hanouka', on: c => sdHanukkahDay(c) === k + 1, until: /^(קריאה ליום|\s*ראש חדש טבת|\s*שבת)/ })),
     { id: 'hanouka-chacharit', head: /^\s*ראש חדש טבת שחל בחול/, label: 'Roch \'Hodech Tévet pendant Hanouka : deux rouleaux', on: c => !!c.flags.rc, until: /^\s*שבת/ },
@@ -3447,8 +3445,6 @@ function sdTabOf(id) {
 // Minha sans Tahanoun : le jour est un jour sans Tahanoun, ou la veille d'un tel jour (le vendredi…) : le Tahanoun ne se dit alors que le matin.
 function sdMinhaNoTahanoun(c) { return !!(c.flags.noTachanun || c.flags.tachanunMorning); }
 function sdNoTachanun(c) { return !!(c.flags.noTachanun || c.flags.shabbat || c.flags.yomTov); }
-// Le lendemain (jour hébraïque) : `test` reçoit ses drapeaux (Roch 'Hodech, Pourim…).
-function sdTomorrow(c, test) { try { return !!test(SiddurCore.contextFor(c.fixed + 1, c.israel, { jerusalem: c.jerusalem }).flags); } catch (e) { return false; } }
 function sdPrevYomTov(c) { try { return !!SiddurCore.contextFor(c.fixed - 1, c.israel, { jerusalem: c.jerusalem }).flags.yomTov; } catch (e) { return false; } }
 function sdMonThuBlock(sectionId, bares, i) {
     // Une tranche (« id@a-b ») suit les règles de sa section ; une règle en expression régulière lit l'identifiant entier (elle peut viser une tranche seule).
@@ -3456,7 +3452,7 @@ function sdMonThuBlock(sectionId, bares, i) {
     const r = SD_DAY_RULES.find(x => (x.id instanceof RegExp ? x.id.test(sectionId) : x.id === base) && x.head.test(bares[i]));
     if (!r || i + 1 >= bares.length) return null;
     if (r.usual && r.on(sdCtx)) return null;
-    const state = r.off && r.off(sdCtx) ? 'off' : r.fold ? (r.on && r.on(sdCtx) ? 'on' : 'fold-unknown') : r.on(sdCtx) ? 'on' : 'off';
+    const state = r.fold ? (r.on && r.on(sdCtx) ? 'on' : 'fold-unknown') : r.on(sdCtx) ? 'on' : 'off';
     let from = r.self ? i : i + 1;     // self : le bloc commence à la ligne même qui le repère (pas de consigne d'en-tête dans le livre)
     // Un passage facultatif annoncé au début du bloc (le jour où il s'applique) : replié à part, « selon le cas », et hors du bloc.
     const pre = [];

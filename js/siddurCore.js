@@ -588,6 +588,43 @@
         return { ids: out, trim: {} };
     }
 
+    // « Chéma qoli » (supplique attribuée à Rav Haï Gaon) : pas à Minha des jours ordinaires. On la place, repliée « selon l'usage », seulement :
+    // - avant Minha d'un jeûne public, sauf si le jeûne tombe un vendredi (pas de Tahanoun à Minha avant Chabbat) et au jeûne d'Esther la veille de Pourim
+    //   (pas de Tahanoun à Minha ; mais l'année où le jeûne est avancé au jeudi, on la dit) ;
+    // - avant Minha de Yom Kippour Katan : la veille de Roch 'Hodech, avancée au jeudi quand elle tomberait un vendredi ou un Chabbat ; ni avant Roch Hachana,
+    //   ni un jour sans Tahanoun (avant Roch 'Hodech Tévet, pendant Hanouka ; avant Roch 'Hodech Iyar, en Nissan) ;
+    // - le matin de Roch 'Hodech, avant Chaharit (les communautés qui chantent les bakachot avant la prière).
+    // La veille de Kippour (avant Kol Nidré) et les Chovavim n'ont pas d'office dans l'application.
+    function yomKippourKatan(ctx) {
+        if (!ctx || !ctx.flags || ctx.flags.noTachanun || ctx.flags.shabbat || ctx.flags.yomTov) return false;
+        var opts = { jerusalem: ctx.jerusalem };
+        for (var d = 1; d <= 4; d++) {
+            var next = contextFor(ctx.fixed + d, ctx.israel, opts);
+            if (!next.flags.rc || contextFor(ctx.fixed + d - 1, ctx.israel, opts).flags.rc) continue;
+            if (next.hebrew.month === 'Tishri') return false;
+            var eve = ctx.fixed + d - 1, wd = HC.weekdayOf(eve);
+            if (wd === 5 || wd === 6) eve -= wd - 4;          // vendredi ou Chabbat : le jeudi qui précède
+            return eve === ctx.fixed;
+        }
+        return false;
+    }
+    function chemaQoliToday(base, ctx) {
+        if (!ctx || !ctx.flags) return false;
+        if (base === 'chacharit') return occasionsOf(ctx).indexOf('rc') >= 0;
+        if (base !== 'minha' || ctx.flags.shabbat || ctx.flags.yomTov) return false;
+        var fast = ctx.fast && FAST_OCCASIONS.indexOf(ctx.fast) >= 0 ? ctx.fast : null;
+        if (fast) return HC.weekdayOf(ctx.fixed) !== 5 && !(fast === 'esther' && (ctx.flags.noTachanun || ctx.flags.tachanunMorning));
+        return yomKippourKatan(ctx);
+    }
+    // Les sections d'un office, avec « Chéma qoli » le jour où on la dit (rite séfarade) : en tête de Minha, avant « Pethi'hat Eliyahou » à Chaharit.
+    function withChemaQoli(base, ids, ctx, opts) {
+        if (!opts || opts.rite !== 'sefarade' || !chemaQoliToday(base, ctx) || ids.indexOf('minha-chema-qoli') >= 0) return ids;
+        var at = base === 'chacharit' ? ids.indexOf('chacharit-petihat-eliyahou') : 0;
+        var out = ids.slice();
+        out.splice(at < 0 ? 0 : at, 0, 'minha-chema-qoli');
+        return out;
+    }
+
     // L'office du jour : { ids, trim } pour `base` ('chacharit', 'minha', 'arvit'), d'après les sections de la semaine (`ids`), les occasions du jour et les sections que le livre
     // contient (`available`, facultatif). `trim` : { identifiant de section : premier segment à ne pas montrer }. Un jour ordinaire : les sections de la semaine, telles quelles.
     // `opts.friday` : le vendredi, avant Chabbat. `base` peut aussi être un groupe de Chabbat (« chabbat-chacharit », « chabbat-moussaf »…) : voir shabbatOfficeFor.
@@ -860,7 +897,7 @@
         searchKey: searchKey, searchSections: searchSections,
         rayonSiblings: rayonSiblings, partsFor: partsFor,
         zimounRole: zimounRole, mcRowKind: mcRowKind, mcTables: mcTables, tahanounEnd: tahanounEnd,
-        RC_SECTIONS: RC_SECTIONS, OCCASIONS: OCCASIONS, FAST_OCCASIONS: FAST_OCCASIONS, FAST_SELIHOT: FAST_SELIHOT, MINHA_FAST_TORAH: MINHA_FAST_TORAH, OCC_HE: OCC_HE, HALLEL_TAIL_FROM: HALLEL_TAIL_FROM, occasionsOf: occasionsOf, shabbatOccasionsOf: shabbatOccasionsOf, isRoshChodeshWeekday: isRoshChodeshWeekday, officeFor: officeFor,
+        RC_SECTIONS: RC_SECTIONS, OCCASIONS: OCCASIONS, FAST_OCCASIONS: FAST_OCCASIONS, FAST_SELIHOT: FAST_SELIHOT, MINHA_FAST_TORAH: MINHA_FAST_TORAH, yomKippourKatan: yomKippourKatan, chemaQoliToday: chemaQoliToday, withChemaQoli: withChemaQoli, OCC_HE: OCC_HE, HALLEL_TAIL_FROM: HALLEL_TAIL_FROM, occasionsOf: occasionsOf, shabbatOccasionsOf: shabbatOccasionsOf, isRoshChodeshWeekday: isRoshChodeshWeekday, officeFor: officeFor,
         addReveilToChaharit: addReveilToChaharit, reveilIds: reveilIds,
         fingerprint: fingerprint, parse: parse, splitAtaHoreta: splitAtaHoreta,
         YT_NAMES: YT_NAMES, RANGE_NAMES: RANGE_NAMES, parseRangeId: parseRangeId, yomTovFestival: yomTovFestival, yomTovName: yomTovName, yomTovOffice: yomTovOffice, plain: plain, stripNiqqud: stripNiqqud, niqqudSlice: niqqudSlice, lookupScanText: lookupScanText, cleanLookupWord: cleanLookupWord, conditionOf: conditionOf, analyseSegment: analyseSegment, groups: groups,

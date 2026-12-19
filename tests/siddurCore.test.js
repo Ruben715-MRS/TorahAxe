@@ -189,7 +189,7 @@ test('Jeûnes publics : Chaharit avec Vidouï, Sélihot du jour, textes communs,
     assert.deepStrictEqual(S2.officeFor('minha', officeIds('minha'), ['tevet10'], OFFICE_ALL, { rite: 'habad' }).ids, officeIds('minha'));
     // Minha : Achré, sortie du rouleau, Vayé'hal, haftara (repliée à l'affichage), retour du rouleau et Tikon téfilati, puis l'Amida
     const mi = S2.officeFor('minha', officeIds('minha'), ['tevet10'], OFFICE_ALL, SEF).ids;
-    assert.deepStrictEqual(mi, ['minha-chema-qoli', 'minha-qorbanot', 'minha-achre@0-3', 'chacharit-tora@6-10', 'tichabav-minha-sefer-torah', 'tichabav-minha-haftara@0-8', 'jeune-dirchou', 'tichabav-minha-haftara@8-', 'minha-amida', 'minha-vidoui', 'minha-alenou']);
+    assert.deepStrictEqual(mi, ['minha-qorbanot', 'minha-achre@0-3', 'chacharit-tora@6-10', 'tichabav-minha-sefer-torah', 'tichabav-minha-haftara@0-8', 'jeune-dirchou', 'tichabav-minha-haftara@8-', 'minha-amida', 'minha-vidoui', 'minha-alenou']);
     const es = S2.officeFor('minha', officeIds('minha'), ['esther'], OFFICE_ALL, SEF).ids;
     assert.deepStrictEqual(es.slice(-4), ['minha-vidoui@0-21', 'chacharit-chir-chel-yom@21-22', 'minha-vidoui@21-', 'minha-alenou']);
     assert.match(bare('minha-achre', 3), /^תכון תפלתי/);
@@ -203,6 +203,29 @@ test('Jeûnes publics : Chaharit avec Vidouï, Sélihot du jour, textes communs,
     assert.match(bare('minha-vidoui', 21), /^הציבור אומרים כאן קדיש/);
     S2.MINHA_FAST_TORAH.concat(['minha-vidoui@0-21', 'chacharit-chir-chel-yom@21-22', 'minha-vidoui@21-']).filter(id => id.indexOf('@') > 0).forEach(id => assert.ok(S2.RANGE_NAMES[id], id));
     assert.deepStrictEqual(S2.officeFor('arvit', officeIds('arvit'), S2.occasionsOf({ fast: 'tevet10', flags: {} }, 'arvit'), OFFICE_ALL, SEF).ids, officeIds('arvit'));
+});
+
+test("Chéma qoli : avant Minha des jeûnes publics (sauf un vendredi, et Esther la veille de Pourim), à Yom Kippour Katan, le matin de Roch 'Hodech ; jamais un jour ordinaire", () => {
+    const S2 = require('../js/siddurCore.js');
+    const CY = require('../js/calendarYearCore.js');
+    const ctx = (y, m, d) => S2.contextFor(CY.gregorianToFixed(y, m, d), false, {});
+    const SEF = { rite: 'sefarade' };
+    const minha = officeIds('minha');
+    assert.strictEqual(S2.chemaQoliToday('minha', ctx(2026, 12, 20)), true);        // 10 Tévet 5787, un dimanche
+    assert.strictEqual(S2.chemaQoliToday('minha', ctx(2026, 12, 17)), false);       // un jeudi ordinaire
+    assert.strictEqual(S2.chemaQoliToday('minha', ctx(2026, 12, 18)), false);       // un vendredi ordinaire
+    assert.strictEqual(S2.chemaQoliToday('minha', ctx(2027, 3, 22)), false);        // jeûne d'Esther 5787, veille de Pourim : pas de Tahanoun à Minha
+    assert.strictEqual(S2.chemaQoliToday('minha', ctx(2027, 3, 8)), true);          // veille de Roch 'Hodech Adar II (lundi) : Yom Kippour Katan
+    assert.strictEqual(S2.chemaQoliToday('minha', ctx(2027, 1, 7)), true);          // Roch 'Hodech Chevat un Chabbat : avancé au jeudi
+    assert.strictEqual(S2.chemaQoliToday('minha', ctx(2027, 1, 8)), false);         // … donc pas le vendredi
+    assert.strictEqual(S2.chemaQoliToday('minha', ctx(2026, 9, 11)), false);        // veille de Roch Hachana : non
+    assert.strictEqual(S2.chemaQoliToday('chacharit', ctx(2026, 12, 11)), true);    // Roch 'Hodech Tévet (un vendredi), au matin
+    assert.deepStrictEqual(S2.withChemaQoli('minha', minha, ctx(2026, 12, 20), SEF)[0], 'minha-chema-qoli');
+    assert.deepStrictEqual(S2.withChemaQoli('minha', minha, ctx(2026, 12, 20), { rite: 'ashkenaze' }), minha);
+    assert.deepStrictEqual(S2.withChemaQoli('minha', minha, ctx(2026, 12, 17), SEF), minha);
+    const ch = S2.withChemaQoli('chacharit', officeIds('chacharit'), ctx(2026, 12, 11), SEF);
+    assert.strictEqual(ch[ch.indexOf('minha-chema-qoli') + 1], 'chacharit-petihat-eliyahou');
+    assert.ok(!minha.includes('minha-chema-qoli'));
 });
 
 test('Pourim : la Méguila après Achré, Chochanat Ya\'akov ; Arvit : la Méguila après l\'Amida', () => {
