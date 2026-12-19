@@ -20281,7 +20281,7 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .siyoum-actions .btn { min-height: 48px; margin: 0; }
 .siyoum-msg { margin: -6px 0 0; min-height: 1em; }
 .siyoum-hadran { border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); padding: 12px 14px; }
-.siyoum-hadran summary { min-height: 32px; font-weight: 700; cursor: pointer; }
+.siyoum-hadran summary { min-height: 32px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
 .siyoum-hadran p { margin: 8px 0 0; line-height: 1.55; }
 .progress-next .lexgame-bar { display: block; }
 .progress-medal-more { margin: 0; padding: 10px 0; color: var(--muted-text); }
