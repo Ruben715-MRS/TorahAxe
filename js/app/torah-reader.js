@@ -21,6 +21,28 @@ const TORAH_READER_FONTS = [
     { id: 'miriam', label: 'Miriam Libre', stack: "'HX Miriam', 'HX Torah', serif" },
     { id: 'noto-sans', label: 'Noto Sans', stack: "'HX Sans', 'HX Torah', sans-serif" }
 ];
+const TORAH_READER_TAAMIM_KEY = 'torahaxe_torah_reader_taamim';
+// Les noms des taamim, dans l'ordre où on les récite (écrits en vraies lettres, pas en image). Chaque entrée : [hébreu, lecture en
+// français] ; « | » marque la coupure du paseq, qui sépare les deux moitiés de la liste.
+const TORAH_READER_TAAMIM = {
+    sefarade: [
+        ['זַרְקָא', 'Zarqa'], ['מַקַּף־שׁוֹפָר הוֹלֵךְ', 'Maqaf-chofar holékh'], ['סְגוֹלְתָּא', 'Ségolta'], ['פָּזֵר־גָּדוֹל', 'Pazér gadol'],
+        ['תַּלְשָׁא', 'Talécha'], ['תְּלִישָׁא', 'Tilcha'], ['אַזְלָא־גֵּרֵישׁ', 'Azla-guéréch'], ['פָּסֵק', 'Passéq'], '|',
+        ['רְבִיעַ', 'Révia'], ['שְׁנֵי גְרֵשִׁין', 'Chné guéréchine'], ['דַּרְגָּא', 'Dargua'], ['תְּבִיר', 'Tévir'], ['מַאֲרִיךְ', 'Maarikh'],
+        ['טַרְחָא', 'Tar\'ha'], ['אַתְנָח', 'Atna\'h'], ['שׁוֹפָר מְהֻפָּךְ', 'Chofar méhoupakh'], ['קַדְמָא', 'Qadma'], ['תְּרֵי קַדְמִין', 'Téré qadmine'],
+        ['זָקֵף־קָטֹן', 'Zaqéf qatone'], ['זָקֵף־גָּדוֹל', 'Zaqéf gadol'], ['שַׁלְשֶׁלֶת', 'Chalchéléte'], ['תְּרֵי טַעֲמֵי', 'Téré taamé'],
+        ['יְתִיב', 'Yétiv'], ['סוֹף פָּסוּק', 'Sof passouq']
+    ],
+    ashkenaze: [
+        ['פַּשְׁטָא', 'Pachta'], ['מֻנַּח', 'Mounah'], ['זַרְקָא', 'Zarqa'], ['מֻנַּח', 'Mounah'], ['סֶגּוֹל', 'Ségol'], ['מֻנַּח', 'Mounah'],
+        ['מֻנַּח', 'Mounah'], ['רְבִיעַ', 'Révia'], ['מַהְפַּךְ', 'Mahpakh'], ['פַּשְׁטָא', 'Pachta'], ['זָקֵף־קָטֹן', 'Zaqéf qatone'],
+        ['זָקֵף־גָּדוֹל', 'Zaqéf gadol'], ['מֵרְכָא', 'Merkha'], ['טִפְחָא', 'Tipha'], ['מֻנַּח', 'Mounah'], ['אֶתְנַחְתָּא', 'Etna\'hta'],
+        ['פָּזֵר', 'Pazér'], ['תְּלִישָׁא־קְטַנָּה', 'Tlicha qetana'], ['תְּלִישָׁא־גְדוֹלָה', 'Tlicha guédola'], ['קַדְמָא וְאַזְלָא', 'Qadma véazla'],
+        ['אַזְלָא־גֵּרֵשׁ', 'Azla-guéréch'], ['גֵּרְשַׁיִם', 'Guérchayim'], ['דַּרְגָּא', 'Dargua'], ['תְּבִיר', 'Tévir'], ['יְתִיב', 'Yétiv'],
+        ['פְּסִיק', 'Pessiq'], '|', ['סוֹף־פָּסוּק', 'Sof-passouq'],
+        ['שַׁלְשֶׁלֶת', 'Chalchélet'], ['קַרְנֵי־פָרָה', 'Qarné para'], ['מֵרְכָא־כְּפוּלָה', 'Merkha kefoula'], ['יֶרַח־בֶּן־יוֹמוֹ', 'Yérah ben yomo']
+    ]
+};
 let torahReaderBlocks = null;
 let torahReaderRanges = null;   // paraschiyot : [{ index, start, end }]
 let torahReaderData = null;     // { books, parashot } de data/torah/parashot.json
@@ -65,6 +87,7 @@ function toolTorahReaderInit() {
     torahReaderToggleHelp(false);
     torahReaderApplyAnnotations(torahReaderRemembered());
     torahReaderSetFont(torahReaderFontId());
+    torahReaderSetTaamim(torahReaderTaamimId());
     const msg = toolEl('torah-reader-msg');
     msg.textContent = t('tools.torah_loading');
     toolEl('torah-reader-retry').classList.add('hidden');
@@ -359,6 +382,42 @@ function torahReaderBuildFonts() {
         btn.appendChild(name);
         btn.onclick = () => torahReaderSetFont(font.id);
         box.appendChild(btn);
+    });
+}
+
+// Tradition choisie pour la liste des taamim (séfarade par défaut) : mémorisée sur l'appareil.
+function torahReaderTaamimId() {
+    try { return localStorage.getItem(TORAH_READER_TAAMIM_KEY) === 'ashkenaze' ? 'ashkenaze' : 'sefarade'; } catch (e) { return 'sefarade'; }
+}
+
+// Écrit la liste de la tradition choisie : chaque nom en hébreu, sa lecture française dessous. Tout passe par textContent.
+function torahReaderSetTaamim(id) {
+    const key = id === 'ashkenaze' ? 'ashkenaze' : 'sefarade';
+    try { localStorage.setItem(TORAH_READER_TAAMIM_KEY, key); } catch (e) { /* valable pour cette session */ }
+    const tabs = toolEl('torah-reader-taamim-tabs');
+    if (tabs) Array.from(tabs.children).forEach(btn => btn.setAttribute('aria-checked', btn.dataset.tradition === key ? 'true' : 'false'));
+    const box = toolEl('torah-reader-taamim');
+    if (!box) return;
+    toolClear(box);
+    TORAH_READER_TAAMIM[key].forEach(entry => {
+        const item = document.createElement('span');
+        if (entry === '|') {
+            item.className = 'torah-taam-sep';
+            item.setAttribute('aria-hidden', 'true');
+            item.textContent = '׀';
+        } else {
+            item.className = 'torah-taam';
+            const he = document.createElement('span');
+            he.className = 'torah-taam-he';
+            he.lang = 'he';
+            he.textContent = entry[0];
+            const fr = document.createElement('small');
+            fr.className = 'torah-taam-fr';
+            fr.textContent = entry[1];
+            item.appendChild(he);
+            item.appendChild(fr);
+        }
+        box.appendChild(item);
     });
 }
 
