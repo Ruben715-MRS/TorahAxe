@@ -75,6 +75,7 @@ function benRender() {
     info.id = 'ben-rite-info';
     body.appendChild(info);
     benRenderRiteInfo();
+    if (typeof window.foldLongText === 'function') window.foldLongText(info);   // note de rite longue : repliée à 3 lignes, « Lire la suite »
 
     // La recherche.
     const search = benNode('label', 'kor-filter kor-search');
