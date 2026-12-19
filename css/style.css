@@ -298,11 +298,15 @@ body {
     line-clamp: 3;
     overflow: hidden;
     margin-bottom: 0;
+    /* Dans la colonne flex de l'écran, un élément en overflow:hidden peut être écrasé à une
+       fine bande de texte quand le contenu est long : il garde ses trois lignes. */
+    flex-shrink: 0;
 }
 
 .list-screen > .modes-header-subtitle.is-foldable:not(.is-clamped) { margin-bottom: 0; }
 
 .ben-rite-info.is-clamped {
+    flex-shrink: 0;
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
