@@ -42,22 +42,29 @@ struct PrayerActivityWidget: Widget {
 @MainActor
 private func finishButton(_ attributes: PrayerActivityAttributes, stale: Bool) -> some View {
     Button(intent: FinishPrayerIntent(prayerID: attributes.prayerID)) {
-        Label(stale ? "Fermer" : "Prière terminée", systemImage: "checkmark")
-            .font(.caption.weight(.semibold))
+        Label(stale ? "Fermer" : "Terminé", systemImage: stale ? "xmark" : "checkmark.circle")
+            .font(.caption2.weight(.medium))
+            .foregroundStyle(Color.white.opacity(0.8))
+            .padding(.horizontal, 6)
+            .frame(minWidth: 44, minHeight: 44)
+            .contentShape(Rectangle())
     }
-    .buttonStyle(.bordered)
-    .tint(.white)
+    .buttonStyle(.plain)
+    .accessibilityLabel(stale ? "Fermer l’activité" : "Prière terminée")
 }
 
 private struct PrayerActivityCard: View {
     let context: ActivityViewContext<PrayerActivityAttributes>
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Text("TorahAxe").font(.caption.weight(.semibold))
                 Spacer()
-                Text(context.isStale ? "Horaire dépassé" : "Temps restant").font(.caption)
+                if context.isStale {
+                    Text("Horaire dépassé").font(.caption2)
+                }
+                finishButton(context.attributes, stale: context.isStale)
             }
             HStack(alignment: .center) {
                 VStack(alignment: .leading, spacing: 3) {
@@ -66,7 +73,7 @@ private struct PrayerActivityCard: View {
                 }
                 Spacer(minLength: 8)
                 PrayerActivityTimer(context: context)
-                    .font(.system(size: 32, weight: .bold, design: .rounded).monospacedDigit())
+                    .font(.system(size: 36, weight: .bold, design: .rounded).monospacedDigit())
                     .lineLimit(1).minimumScaleFactor(0.7)
             }
             if !context.isStale {
@@ -74,10 +81,11 @@ private struct PrayerActivityCard: View {
                              countsDown: true) { EmptyView() } currentValueLabel: { EmptyView() }
                     .tint(PrayerActivityTimer.tint(context))
             }
-            HStack { Spacer(); finishButton(context.attributes, stale: context.isStale) }
         }
         .foregroundStyle(Color.white)
-        .padding(16)
+        .padding(.horizontal, 16)
+        .padding(.top, 4)
+        .padding(.bottom, 14)
     }
 }
 
