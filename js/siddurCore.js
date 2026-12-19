@@ -467,8 +467,14 @@
     // Le livre (data/siddur/) range chacune de ces occasions à part. Ici, on compose l'office du jour à partir de ses sections : celles de la semaine jusqu'à
     // l'Amida, puis celles de l'occasion à la place des sections de la semaine qu'elles remplacent, puis la fin habituelle. Chabbat et les fêtes (Yom Tov) ont leurs
     // propres offices : aucune occasion n'est rendue ces jours-là.
-    var OCCASIONS = ['rc', 'hanouka', 'pourim', 'chPesach', 'chSukkot'];
-    var OCC_HE = { rc: 'ראש חודש', hanouka: 'חנוכה', pourim: 'פורים', chPesach: 'חול המועד פסח', chSukkot: 'חול המועד סוכות' };
+    var OCCASIONS = ['rc', 'hanouka', 'pourim', 'chPesach', 'chSukkot', 'guedalia', 'tevet10', 'esther', 'tamouz17'];
+    var OCC_HE = { rc: 'ראש חודש', hanouka: 'חנוכה', pourim: 'פורים', chPesach: 'חול המועד פסח', chSukkot: 'חול המועד סוכות',
+        guedalia: 'צום גדליה', tevet10: 'עשרה בטבת', esther: 'תענית אסתר', tamouz17: 'שבעה עשר בתמוז' };
+    // Les quatre jeûnes publics (Ticha BéAv a son propre office) : à Chaharit, après le Vidouï et la Nefilat apayim, les Sélihot du jour, puis les textes communs
+    // aux quatre jeûnes (« El mélekh », « Anché émouna »… jusqu'à « Hapotéa'h yad », dans les Sélihot de Guédalia), le demi-Kaddich, puis la Torah (Vayé'hal).
+    // Les consignes de fin du livre (« on continue El mélekh… ») ne sont pas reprises : l'office est déjà dans l'ordre, et le psaume du jour est choisi dans le Chir chel yom.
+    var FAST_OCCASIONS = ['guedalia', 'tevet10', 'esther', 'tamouz17'];
+    var FAST_SELIHOT = { guedalia: ['jeune-guedalia@3-29'], tevet10: ['jeune-tevet@2-13', 'jeune-guedalia@6-29'], esther: ['jeune-esther@2-11', 'jeune-guedalia@6-29'], tamouz17: ['jeune-tamouz@3-16', 'jeune-guedalia@6-29'] };
     var RC_SECTIONS = ['rh-ordre', 'rh-hallel', 'rh-hallel@34-', 'rh-ouva-letsion', 'rh-chir-chel-yom', 'rh-moussaf', 'rh-barkhi-nafchi', 'rh-qave', 'rh-ketoret', 'rh-alenou'];
     var KEEP_AFTER = ['chacharit-apres-alenou', 'chacharit-treize-principes', 'chacharit-dix-souvenirs', 'chacharit-avant-de-partir'];
     // Les sections « Hallel » du livre se terminent par la sortie du rouleau et la lecture de Roch 'Hodech (Pin'has) : à partir de ce segment, on ne les montre pas
@@ -476,9 +482,11 @@
     var HALLEL_TAIL_FROM = 34;
 
     // Les occasions du jour, dans l'ordre : ['rc', 'hanouka'] (Roch 'Hodech Tévet tombe pendant Hanouka), ['pourim'], ['chPesach']… Vide un jour ordinaire, un Chabbat, un Yom Tov.
-    function occasionsOf(ctx) {
+    // `base` : 'arvit' ne compte pas les jeûnes (le soir qui précède un jeûne mineur, on ne jeûne pas encore ; rien ne change à Arvit).
+    function occasionsOf(ctx, base) {
         if (!ctx || !ctx.flags || ctx.flags.shabbat || ctx.flags.yomTov) return [];
         var f = ctx.flags, out = [];
+        if (ctx.fast && FAST_OCCASIONS.indexOf(ctx.fast) >= 0 && base !== 'arvit') out.push(ctx.fast);
         if (f.rc) out.push('rc');
         if (f.hanukkah) out.push('hanouka');
         if (f.purim) out.push('pourim');
@@ -545,6 +553,14 @@
             var pou = ['pourim-jour', 'chacharit-tora', 'chacharit-achre', 'pourim-meguila', 'pourim-chochanat-yaakov'];
             if (!all(pou)) return null;
             return { ids: head.concat(pou, without(tail, ['chacharit-vidoui', 'chacharit-tora', 'chacharit-achre'])), trim: {} };
+        }
+        var fast = occ.filter(function (o) { return FAST_OCCASIONS.indexOf(o) >= 0; })[0];
+        if (fast) {
+            var vid = tail.indexOf('chacharit-vidoui');
+            if (vid < 0) return null;
+            var fs = ['chacharit-vidoui@0-10'].concat(FAST_SELIHOT[fast], ['chacharit-vidoui@33-']);
+            if (!all(fs)) return null;
+            return { ids: head.concat(tail.slice(0, vid), fs, tail.slice(vid + 1)), trim: {} };
         }
         if (has_('chPesach') || has_('chSukkot')) {
             var mizmor = has_('chPesach') ? 'regalim-mizmor-pessah' : 'regalim-mizmor-souccot';
@@ -619,7 +635,15 @@
         'rh-chir-chel-yom@13-': { fr: 'Hochi\'énou et remise de la Torah', he: 'הושיענו' },
         'chabbat-ch-psaumes@8-': { fr: 'Psaumes du Chabbat (suite)', he: 'שחרית של שבת (המשך)' },
         'chabbat-arvit-chema@13-': { fr: 'Chéma et ses bénédictions (fin)', he: 'ק"ש וברכותיה (סיום)' },
-        'regalim-mizmor-chemini@3-4': { fr: 'Éllé moadé (après Hachkivénou)', he: 'אלה מועדי' }
+        'regalim-mizmor-chemini@3-4': { fr: 'Éllé moadé (après Hachkivénou)', he: 'אלה מועדי' },
+        // Chaharit d'un jeûne public (FAST_SELIHOT)
+        'chacharit-vidoui@0-10': { fr: 'Vidouï et Nefilat apayim', he: 'וידוי ונפילת אפים' },
+        'jeune-guedalia@3-29': { fr: 'Sélihot du jeûne de Guédalia', he: 'סליחות לצום גדליה' },
+        'jeune-tevet@2-13': { fr: 'Sélihot du 10 Tévet', he: 'סליחות לעשרה בטבת' },
+        'jeune-esther@2-11': { fr: 'Sélihot du jeûne d\'Esther', he: 'סליחות לתענית אסתר' },
+        'jeune-tamouz@3-16': { fr: 'Sélihot du 17 Tamouz', he: 'סליחות לי"ז בתמוז' },
+        'jeune-guedalia@6-29': { fr: 'Textes communs aux quatre jeûnes', he: 'לארבע תעניות' },
+        'chacharit-vidoui@33-': { fr: 'Demi-Kaddich', he: 'חצי קדיש' }
     };
 
     // « id@a-b » → { base, from, to } (to : null jusqu'au bout) ; une section entière → { base: id, from: 0, to: null, range: false }.
@@ -811,7 +835,7 @@
         searchKey: searchKey, searchSections: searchSections,
         rayonSiblings: rayonSiblings, partsFor: partsFor,
         zimounRole: zimounRole, mcRowKind: mcRowKind, mcTables: mcTables, tahanounEnd: tahanounEnd,
-        RC_SECTIONS: RC_SECTIONS, OCCASIONS: OCCASIONS, OCC_HE: OCC_HE, HALLEL_TAIL_FROM: HALLEL_TAIL_FROM, occasionsOf: occasionsOf, shabbatOccasionsOf: shabbatOccasionsOf, isRoshChodeshWeekday: isRoshChodeshWeekday, officeFor: officeFor,
+        RC_SECTIONS: RC_SECTIONS, OCCASIONS: OCCASIONS, FAST_OCCASIONS: FAST_OCCASIONS, FAST_SELIHOT: FAST_SELIHOT, OCC_HE: OCC_HE, HALLEL_TAIL_FROM: HALLEL_TAIL_FROM, occasionsOf: occasionsOf, shabbatOccasionsOf: shabbatOccasionsOf, isRoshChodeshWeekday: isRoshChodeshWeekday, officeFor: officeFor,
         addReveilToChaharit: addReveilToChaharit, reveilIds: reveilIds,
         fingerprint: fingerprint, parse: parse, splitAtaHoreta: splitAtaHoreta,
         YT_NAMES: YT_NAMES, RANGE_NAMES: RANGE_NAMES, parseRangeId: parseRangeId, yomTovFestival: yomTovFestival, yomTovName: yomTovName, yomTovOffice: yomTovOffice, plain: plain, stripNiqqud: stripNiqqud, niqqudSlice: niqqudSlice, lookupScanText: lookupScanText, cleanLookupWord: cleanLookupWord, conditionOf: conditionOf, analyseSegment: analyseSegment, groups: groups,

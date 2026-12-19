@@ -156,6 +156,37 @@ test("Hanouka : Hallel (sans la lecture de Roch 'Hodech), Torah, puis la suite�
     assert.ok(S2.officeFor('chacharit', group, ['rc'], OFFICE_ALL).ids.includes('rh-chir-chel-yom'));       // Roch 'Hodech seul : le Chir chel yom entier
 });
 
+test('Jeûnes publics : Chaharit avec Vidouï, Sélihot du jour, textes communs, demi-Kaddich, puis la Torah ; Arvit sans le jeûne', () => {
+    const S2 = require('../js/siddurCore.js');
+    const fs2 = require('node:fs');
+    const path2 = require('node:path');
+    const segs = id => JSON.parse(fs2.readFileSync(path2.join(__dirname, '..', 'data', 'siddur', id + '.json'), 'utf8')).segments;
+    const bare = (id, i) => S2.stripNiqqud(S2.plain(S2.parse(segs(id)[i]))).trim();
+    assert.deepStrictEqual(S2.occasionsOf({ fast: 'tevet10', flags: {} }), ['tevet10']);
+    assert.deepStrictEqual(S2.occasionsOf({ fast: 'tevet10', flags: {} }, 'arvit'), []);
+    assert.deepStrictEqual(S2.occasionsOf({ fast: 'tichabav', flags: {} }), []);
+    const group = officeIds('chacharit');
+    const tevet = S2.officeFor('chacharit', group, ['tevet10'], OFFICE_ALL);
+    const cut = tevet.ids.indexOf('chacharit-amida');
+    assert.deepStrictEqual(tevet.ids.slice(cut + 1, cut + 6), ['chacharit-vidoui@0-10', 'jeune-tevet@2-13', 'jeune-guedalia@6-29', 'chacharit-vidoui@33-', 'chacharit-tora']);
+    assert.ok(!tevet.ids.includes('chacharit-vidoui'));
+    assert.deepStrictEqual(S2.officeFor('chacharit', group, ['guedalia'], OFFICE_ALL).ids.slice(cut + 1, cut + 4), ['chacharit-vidoui@0-10', 'jeune-guedalia@3-29', 'chacharit-vidoui@33-']);
+    ['esther', 'tamouz17'].forEach(f => assert.ok(S2.officeFor('chacharit', group, [f], OFFICE_ALL).ids.includes('jeune-guedalia@6-29'), f));
+    // les tranches tombent sur les bons segments du livre
+    assert.match(bare('chacharit-vidoui', 10), /^בימים שני וחמישי אין אומרים/);
+    assert.match(bare('chacharit-vidoui', 33), /^יתגדל/);
+    assert.strictEqual(segs('chacharit-vidoui').length, 34);
+    assert.match(bare('jeune-guedalia', 6), /^אל מלך/);
+    assert.match(bare('jeune-guedalia', 28), /^הפותח/);
+    [['jeune-guedalia', 2, 29], ['jeune-tevet', 1, 13], ['jeune-esther', 1, 11], ['jeune-tamouz', 2, 16]].forEach(([id, intro, end]) => {
+        assert.match(bare(id, intro), /^אחר החזרה אומרים וידוי/, id);
+        assert.strictEqual(segs(id).length, end + 1, id);          // la consigne de fin du livre n'est pas reprise
+    });
+    Object.values(S2.FAST_SELIHOT).forEach(list => list.forEach(id => assert.ok(S2.RANGE_NAMES[id], id)));
+    // un autre rite (sans Sélihot dans son livre) garde son office de semaine
+    assert.deepStrictEqual(S2.officeFor('chacharit', group, ['tevet10'], group).ids, group);
+});
+
 test('Pourim : la Méguila après Achré, Chochanat Ya\'akov ; Arvit : la Méguila après l\'Amida', () => {
     const S2 = require('../js/siddurCore.js');
     const ch = S2.officeFor('chacharit', officeIds('chacharit'), ['pourim'], OFFICE_ALL).ids;

@@ -199,8 +199,9 @@
 .sd-tabs .zm-seg-btn { font-size: 12.5px; padding: 8px 2px; line-height: 1.2; }
 
 /* --- Paratexte d'un chant --- */
-.sd-about { margin: 4px 0 14px; padding: 4px 14px 12px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); box-shadow: var(--card-shadow); font-size: 14px; line-height: 1.5; color: var(--text-dark); }
+.sd-about { margin: 4px 0 14px; padding: 4px 14px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); box-shadow: var(--card-shadow); font-size: 14px; line-height: 1.5; color: var(--text-dark); }
 .sd-about:not([open]):is(.sd-halakha, :has(> .sd-about-note), .sd-zimoun > .sd-about) { background: transparent; box-shadow: none; }
+.sd-about[open] { padding-bottom: 12px; }
 .sd-about > summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
 .sd-about-row { margin: 0 0 8px; }
 .sd-about-row strong { color: var(--primary-blue); }
