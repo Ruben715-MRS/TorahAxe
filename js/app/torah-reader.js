@@ -22,25 +22,66 @@ const TORAH_READER_FONTS = [
     { id: 'noto-sans', label: 'Noto Sans', stack: "'HX Sans', 'HX Torah', sans-serif" }
 ];
 const TORAH_READER_TAAMIM_KEY = 'torahaxe_torah_reader_taamim';
-// Les noms des taamim, dans l'ordre où on les récite (écrits en vraies lettres, pas en image). Chaque entrée : [hébreu, lecture en
-// français] ; « | » marque la coupure du paseq, qui sépare les deux moitiés de la liste.
+// Les noms des taamim, dans l'ordre où on les récite (écrits en vraies lettres, chacun avec son signe), d'après la liste de
+// « Hebrew cantillation » (Wikipédia, tableaux « Zarqa »). Chaque entrée : [hébreu, lecture en français, clé du sens dans
+// tools.torah_taam_sens_*] ; « | » marque la coupure du paseq, qui sépare les deux moitiés de la liste.
 const TORAH_READER_TAAMIM = {
     sefarade: [
-        ['זַרְקָא', 'Zarqa'], ['מַקַּף־שׁוֹפָר הוֹלֵךְ', 'Maqaf-chofar holékh'], ['סְגוֹלְתָּא', 'Ségolta'], ['פָּזֵר־גָּדוֹל', 'Pazér gadol'],
-        ['תַּלְשָׁא', 'Talécha'], ['תְּלִישָׁא', 'Tilcha'], ['אַזְלָא־גֵּרֵישׁ', 'Azla-guéréch'], ['פָּסֵק', 'Passéq'], '|',
-        ['רְבִיעַ', 'Révia'], ['שְׁנֵי גְרֵשִׁין', 'Chné guéréchine'], ['דַּרְגָּא', 'Dargua'], ['תְּבִיר', 'Tévir'], ['מַאֲרִיךְ', 'Maarikh'],
-        ['טַרְחָא', 'Tar\'ha'], ['אַתְנָח', 'Atna\'h'], ['שׁוֹפָר מְהֻפָּךְ', 'Chofar méhoupakh'], ['קַדְמָא', 'Qadma'], ['תְּרֵי קַדְמִין', 'Téré qadmine'],
-        ['זָקֵף־קָטֹן', 'Zaqéf qatone'], ['זָקֵף־גָּדוֹל', 'Zaqéf gadol'], ['שַׁלְשֶׁלֶת', 'Chalchéléte'], ['תְּרֵי טַעֲמֵי', 'Téré taamé'],
-        ['יְתִיב', 'Yétiv'], ['סוֹף פָּסוּק', 'Sof passouq']
+        ['זַרְקָא֮', 'Zarqa', 'zarqa'],
+        ['מַקַּף־שׁוֹפָ֣ר הוֹלֵךְ', 'Maqaf-chofar holékh', 'munah'],
+        ['סְגוֹלְתָּא֒', 'Ségolta', 'segol'],
+        ['פָּזֶ֡ר־גָּדוֹל', 'Pazér gadol', 'pazer'],
+        ['תַּ֩לְשָׁא', 'Talcha', 'telisha'],
+        ['תְּלִישָׁא֠', 'Tilcha', 'telisha'],
+        ['אַזְלָ֨א־גֵּרִ֜ישׁ', 'Azla-guéréch', 'geresh'],
+        ['פָּסֶק', 'Passéq', null],
+        '|',
+        ['רְבִ֗יעַ', 'Révia', 'revia'],
+        ['שְׁנֵי־גְרִישִׁ֞ין', 'Chné guéréchine', 'gershayim'],
+        ['דַּרְגָּ֧א', 'Dargua', 'darga'],
+        ['תְּבִ֛יר', 'Tévir', 'tevir'],
+        ['מַאֲרִ֥יךְ', 'Maarikh', 'merkha'],
+        ['טַרְחָ֖א', 'Tar\'ha', 'tifha'],
+        ['אַתְנָ֑ח', 'Atna\'h', 'etnahta'],
+        ['שׁוֹפָר־מְהֻפָּ֤ךְ', 'Chofar méhoupakh', 'mahpakh'],
+        ['קַדְמָא֙', 'Qadma', 'qadma'],
+        ['תְּרֵי־קַדְ֨מִין֙', 'Téré qadmine', 'qadma'],
+        ['זָקֵף־קָטוֹ֔ן', 'Zaqéf qatone', 'zaqef_qatan'],
+        ['זָקֵף־גָּדֹ֕ול', 'Zaqéf gadol', 'zaqef_gadol'],
+        ['שַׁלְשֶׁ֓לֶת', 'Chalchéléte', 'shalshelet'],
+        ['תְּרֵי־טַעֲמֵ֦י', 'Téré taamé', 'merkha_kefula'],
+        ['יְ֚תִיב', 'Yétiv', 'yetiv'],
+        ['סוֹף־פָּסוּק׃', 'Sof passouq', 'sof_pasuk']
     ],
     ashkenaze: [
-        ['פַּשְׁטָא', 'Pachta'], ['מֻנַּח', 'Mounah'], ['זַרְקָא', 'Zarqa'], ['מֻנַּח', 'Mounah'], ['סֶגּוֹל', 'Ségol'], ['מֻנַּח', 'Mounah'],
-        ['מֻנַּח', 'Mounah'], ['רְבִיעַ', 'Révia'], ['מַהְפַּךְ', 'Mahpakh'], ['פַּשְׁטָא', 'Pachta'], ['זָקֵף־קָטֹן', 'Zaqéf qatone'],
-        ['זָקֵף־גָּדוֹל', 'Zaqéf gadol'], ['מֵרְכָא', 'Merkha'], ['טִפְחָא', 'Tipha'], ['מֻנַּח', 'Mounah'], ['אֶתְנַחְתָּא', 'Etna\'hta'],
-        ['פָּזֵר', 'Pazér'], ['תְּלִישָׁא־קְטַנָּה', 'Tlicha qetana'], ['תְּלִישָׁא־גְדוֹלָה', 'Tlicha guédola'], ['קַדְמָא וְאַזְלָא', 'Qadma véazla'],
-        ['אַזְלָא־גֵּרֵשׁ', 'Azla-guéréch'], ['גֵּרְשַׁיִם', 'Guérchayim'], ['דַּרְגָּא', 'Dargua'], ['תְּבִיר', 'Tévir'], ['יְתִיב', 'Yétiv'],
-        ['פְּסִיק', 'Pessiq'], '|', ['סוֹף־פָּסוּק', 'Sof-passouq'],
-        ['שַׁלְשֶׁלֶת', 'Chalchélet'], ['קַרְנֵי־פָרָה', 'Qarné para'], ['מֵרְכָא־כְּפוּלָה', 'Merkha kefoula'], ['יֶרַח־בֶּן־יוֹמוֹ', 'Yérah ben yomo']
+        ['זַרְקָא֮', 'Zarqa', 'zarqa'],
+        ['סֶגוֹל֒', 'Ségol', 'segol'],
+        ['מֻנַּ֣ח', 'Mounah', 'munah'],
+        ['מֻנַּ֣ח', 'Mounah', 'munah'],
+        ['רְבִ֗יעִי', 'Révii', 'revia'],
+        ['מַהְפַּ֤ךְ', 'Mahpakh', 'mahpakh'],
+        ['פַּשְׁטָא֙', 'Pachta', 'pashta'],
+        ['זָקֵף־קָטָ֔ן', 'Zaqéf qatane', 'zaqef_qatan'],
+        ['זָקֵף־גָּדֹ֕ול', 'Zaqéf gadol', 'zaqef_gadol'],
+        ['מֵרְכָ֥א', 'Merkha', 'merkha'],
+        ['טִפְחָ֖א', 'Tifha', 'tifha'],
+        ['אֶתְנַחְתָּ֑א', 'Etna\'hta', 'etnahta'],
+        ['פָּזֵ֡ר', 'Pazér', 'pazer'],
+        ['תְּ֩לִישָׁא־קְטַנָּה', 'Tlicha qetana', 'telisha'],
+        ['תְּלִישָׁא־גְדוֹלָה֠', 'Tlicha guédola', 'telisha'],
+        ['קַדְמָ֨א וְאַזְלָ֨א', 'Qadma véazla', 'azla'],
+        ['אַזְלָ֨א־גֶּרֶ֜שׁ', 'Azla-guéréch', 'geresh'],
+        ['גֵּרְשַׁ֞יִם', 'Guérchayim', 'gershayim'],
+        ['דַּרְגָּ֧א', 'Dargua', 'darga'],
+        ['תְּבִ֛יר', 'Tévir', 'tevir'],
+        ['יְ֚תִיב', 'Yétiv', 'yetiv'],
+        ['פְּסִיק', 'Pessiq', null],
+        '|',
+        ['סוֹף־פָּסוּק׃', 'Sof-passouq', 'sof_pasuk'],
+        ['שַׁלְשֶׁ֓לֶת', 'Chalchélet', 'shalshelet'],
+        ['קַרְנֵי־פָרָ֟ה', 'Qarné para', 'qarne_para'],
+        ['מֵרְכָא־כְּפוּלָ֦ה', 'Merkha kefoula', 'merkha_kefula'],
+        ['יֶרַח־בֶּן־יוֹמֹ֪ו', 'Yérah ben yomo', 'yerah']
     ]
 };
 let torahReaderBlocks = null;
@@ -390,7 +431,8 @@ function torahReaderTaamimId() {
     try { return localStorage.getItem(TORAH_READER_TAAMIM_KEY) === 'ashkenaze' ? 'ashkenaze' : 'sefarade'; } catch (e) { return 'sefarade'; }
 }
 
-// Écrit la liste de la tradition choisie : chaque nom en hébreu, sa lecture française dessous. Tout passe par textContent.
+// Écrit la liste de la tradition choisie : chaque nom en hébreu, sa lecture française dessous. Toucher un nom en affiche le sens.
+// Tout passe par textContent.
 function torahReaderSetTaamim(id) {
     const key = id === 'ashkenaze' ? 'ashkenaze' : 'sefarade';
     try { localStorage.setItem(TORAH_READER_TAAMIM_KEY, key); } catch (e) { /* valable pour cette session */ }
@@ -399,26 +441,48 @@ function torahReaderSetTaamim(id) {
     const box = toolEl('torah-reader-taamim');
     if (!box) return;
     toolClear(box);
+    torahReaderShowTaamSens(null);
     TORAH_READER_TAAMIM[key].forEach(entry => {
-        const item = document.createElement('span');
         if (entry === '|') {
-            item.className = 'torah-taam-sep';
-            item.setAttribute('aria-hidden', 'true');
-            item.textContent = '׀';
-        } else {
-            item.className = 'torah-taam';
-            const he = document.createElement('span');
-            he.className = 'torah-taam-he';
-            he.lang = 'he';
-            he.textContent = entry[0];
-            const fr = document.createElement('small');
-            fr.className = 'torah-taam-fr';
-            fr.textContent = entry[1];
-            item.appendChild(he);
-            item.appendChild(fr);
+            const sep = document.createElement('span');
+            sep.className = 'torah-taam-sep';
+            sep.setAttribute('aria-hidden', 'true');
+            sep.textContent = '׀';
+            box.appendChild(sep);
+            return;
         }
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'torah-taam';
+        item.setAttribute('aria-pressed', 'false');
+        const he = document.createElement('span');
+        he.className = 'torah-taam-he';
+        he.lang = 'he';
+        he.textContent = entry[0];
+        const fr = document.createElement('small');
+        fr.className = 'torah-taam-fr';
+        fr.textContent = entry[1];
+        item.appendChild(he);
+        item.appendChild(fr);
+        if (entry[2]) item.onclick = () => torahReaderShowTaamSens(item, entry);
+        else item.disabled = true;
         box.appendChild(item);
     });
+}
+
+// Le sens du nom touché, dans l'encadré au-dessus de la liste (revenir sur le même nom le referme).
+function torahReaderShowTaamSens(item, entry) {
+    const box = toolEl('torah-reader-taamim');
+    const out = toolEl('torah-reader-taam-sens');
+    if (box) Array.from(box.querySelectorAll('.torah-taam')).forEach(b => b.setAttribute('aria-pressed', b === item ? 'true' : 'false'));
+    if (!out) return;
+    toolClear(out);
+    if (!item) { out.textContent = t('tools.torah_help_taamim_hint'); return; }
+    const title = document.createElement('strong');
+    title.lang = 'he';
+    title.textContent = entry[0];
+    out.appendChild(title);
+    out.appendChild(document.createTextNode(' ' + entry[1] + ' : ' + t('tools.torah_taam_sens_' + entry[2])));
 }
 
 function torahReaderToggleVowels() {
