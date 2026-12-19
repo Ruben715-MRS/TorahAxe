@@ -8,6 +8,10 @@
 // mesure à l'ouverture de l'écran (il passe de display:none à visible), à la
 // rotation, au changement de taille du texte et à la traduction.
 // Les sous-titres d'état des jeux (role="status") ne sont jamais repliés.
+// Le seuil est « 5 lignes ou plus ». Un texte construit par un écran (par
+// exemple la note de rite du guide des bénédictions) s'enregistre avec
+// window.foldLongText(p) ; le texte à replier doit alors avoir une classe
+// .is-clamped stylée dans css/style.css.
 (function () {
     'use strict';
     const FOLD_OVER = 5;
@@ -41,7 +45,7 @@
             if (!p.offsetParent) return;            // écran caché : on mesurera à son ouverture
             const was = p.classList.contains('is-clamped');
             p.classList.remove('is-clamped');
-            const long = lineCount(p) > FOLD_OVER + 0.5;
+            const long = lineCount(p) >= FOLD_OVER - 0.5;
             p.classList.toggle('is-foldable', long);
             btn.classList.toggle('hidden', !long);
             if (long) render(); else if (was) p.classList.remove('is-clamped');
@@ -57,6 +61,12 @@
         // Le texte peut changer (traduction, intro remplie par l'écran) sans changer de largeur.
         new MutationObserver(() => { lastText = ''; measure(); }).observe(p, { childList: true, characterData: true, subtree: true });
     }
+
+    let counter = 0;
+    window.foldLongText = function (p) {
+        if (typeof ResizeObserver !== 'function' || !p) return;
+        setup(p, 'x' + (++counter));
+    };
 
     function init() {
         if (typeof ResizeObserver !== 'function') return;

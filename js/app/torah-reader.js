@@ -34,7 +34,7 @@ const TORAH_READER_TAAMIM = {
         ['תַּ֩לְשָׁא', 'Talcha', 'telisha'],
         ['תְּלִישָׁא֠', 'Tilcha', 'telisha'],
         ['אַזְלָ֨א־גֵּרִ֜ישׁ', 'Azla-guéréch', 'geresh'],
-        ['פָּסֶק', 'Passéq', null],
+        ['פָּסֶק', 'Passéq', 'paseq'],
         '|',
         ['רְבִ֗יעַ', 'Révia', 'revia'],
         ['שְׁנֵי־גְרִישִׁ֞ין', 'Chné guéréchine', 'gershayim'],
@@ -75,8 +75,9 @@ const TORAH_READER_TAAMIM = {
         ['דַּרְגָּ֧א', 'Dargua', 'darga'],
         ['תְּבִ֛יר', 'Tévir', 'tevir'],
         ['יְ֚תִיב', 'Yétiv', 'yetiv'],
-        ['פְּסִיק', 'Pessiq', null],
+        ['פְּסִיק', 'Pessiq', 'paseq'],
         '|',
+        ['מֶֽתֶג', 'Métèg', 'meteg'],
         ['סוֹף־פָּסוּק׃', 'Sof-passouq', 'sof_pasuk'],
         ['שַׁלְשֶׁ֓לֶת', 'Chalchélet', 'shalshelet'],
         ['קַרְנֵי־פָרָ֟ה', 'Qarné para', 'qarne_para'],
@@ -464,14 +465,14 @@ function torahReaderSetTaamim(id) {
         fr.textContent = entry[1];
         item.appendChild(he);
         item.appendChild(fr);
-        if (entry[2]) item.onclick = () => torahReaderShowTaamSens(item, entry);
+        if (entry[2]) item.onclick = () => torahReaderShowTaamSens(item, entry, key);
         else item.disabled = true;
         box.appendChild(item);
     });
 }
 
 // Le sens du nom touché, dans l'encadré au-dessus de la liste (revenir sur le même nom le referme).
-function torahReaderShowTaamSens(item, entry) {
+function torahReaderShowTaamSens(item, entry, tradition) {
     const box = toolEl('torah-reader-taamim');
     const out = toolEl('torah-reader-taam-sens');
     if (box) Array.from(box.querySelectorAll('.torah-taam')).forEach(b => b.setAttribute('aria-pressed', b === item ? 'true' : 'false'));
@@ -482,7 +483,11 @@ function torahReaderShowTaamSens(item, entry) {
     title.lang = 'he';
     title.textContent = entry[0];
     out.appendChild(title);
-    out.appendChild(document.createTextNode(' ' + entry[1] + ' : ' + t('tools.torah_taam_sens_' + entry[2])));
+    // Le texte commun, puis, s'il y en a un, ce qui concerne l'autre tradition (clé « _s » dans l'onglet séfarade, « _a » dans l'ashkénaze).
+    const base = 'tools.torah_taam_sens_' + entry[2];
+    const extraKey = base + (tradition === 'sefarade' ? '_s' : '_a');
+    const extra = t(extraKey);
+    out.appendChild(document.createTextNode(' ' + entry[1] + ' : ' + t(base) + (extra && extra !== extraKey ? ' ' + extra : '')));
 }
 
 function torahReaderToggleVowels() {

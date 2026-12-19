@@ -409,7 +409,6 @@ function plansDrawSetup() {
             plansDrawSetup();
         };
         body.appendChild(sel);
-        body.appendChild(sefButton('btn btn-secondary', t('plans.cancel'), plansSetupBack));
         return;
     }
 
@@ -530,7 +529,6 @@ function plansDrawSetup() {
             if (typeof homeRefresh === 'function') homeRefresh();
         });
         body.appendChild(go);
-        body.appendChild(sefButton('btn btn-secondary', t('plans.cancel'), plansSetupBack));
         body.appendChild(sefEl('p', 'tool-small', t('plans.note')));
     });
 }

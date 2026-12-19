@@ -581,6 +581,8 @@ div.home-card:active { background: var(--surface); }
 .home-fast-card .home-card-visual { color: #eef2f6; }
 .home-fast-card .home-card-visual::before { content: none; }
 .home-fast-card .fast-ring { width: min(100%, 104px); }
+/* L'anneau (104 px) dépassait la zone visuelle (88 px) et touchait le lien d'action : la zone s'adapte à l'anneau et garde un espace dessous. */
+.home-fast-card .home-card-visual { height: auto; padding: 2px 0 8px; }
 .home-card.home-fast-card .home-card-action { color: inherit; }
 .home-schedule-more:focus-visible { outline: 2px solid var(--home-gold); outline-offset: 2px; }
 @media (max-width: 360px) {
@@ -1056,7 +1058,7 @@ div.home-card:active { background: var(--surface); }
 .plan-siyoum { margin: 8px 0 0; font-size: 17px; font-weight: 600; }
 .plan-siyoum-star { color: var(--home-gold); }
 .plan-select { min-height: 44px; border-radius: 10px; padding: 0 10px; font: inherit; color: inherit; background: var(--card-bg, #fff); border: 1px solid var(--border-color, rgba(0, 0, 0, 0.2)); }
-.plan-go { align-self: center; min-width: 60%; }
+.plan-go { width: 100%; text-align: center; padding: 11px 14px; font-size: 14px; border-radius: 14px; }
 .home-plans { display: contents; }
 .sef-he-small { margin-left: 0.5em; display: inline-block; }
 .plan-siyoum-he { display: block; margin: 2px 0 0 1.4em; text-align: left; }
