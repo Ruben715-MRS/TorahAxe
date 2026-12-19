@@ -477,7 +477,7 @@ function sdCurrentService(prayerBase) {
         const map = { chacharit: ['chabbat-chacharit', 'Chaharit', 'שחרית'], minha: ['chabbat-minha', 'Minha', 'מנחה'], arvit: ['chabbat-arvit', 'Arvit', 'ערבית'] };
         return sdShabbatService(base, map[base][0], map[base][1], map[base][2]);
     }
-    const occ = SiddurCore.occasionsOf(sdCtx);
+    const occ = SiddurCore.occasionsOf(sdCtx, base);
     const svc = { base: base, group: base, title: t('tools.sd_p_' + base), he: SD_HE_PRAYER[base], shabbat: false, occasions: occ };
     // Un jour d'occasion : le nom sur plusieurs lignes, en français (« Chaharit de » / « Roch 'Hodech ») comme en hébreu (« שחרית של » / « ראש חודש »).
     if (occ.length) {
@@ -852,7 +852,7 @@ function toolSiddurInit() {
 }
 
 // Les occasions du jour (Roch 'Hodech, Hanouka, Pourim, 'Hol haMoed ; jamais Chabbat ni jour de fête), et leur nom en français et en hébreu.
-function sdOccasions() { return SiddurCore.occasionsOf(sdComputeContext()); }
+function sdOccasions(base) { return SiddurCore.occasionsOf(sdComputeContext(), base); }
 function sdOccasionNames(occ) { return occ.map(o => t('tools.sd_occ_' + o)); }
 
 // Le nom d'un office un jour d'occasion, sur plusieurs lignes : « Chaharit de » puis le nom de la fête (et, si deux se rencontrent, « et Hanouka »), en français comme en hébreu.
@@ -899,7 +899,7 @@ function sdOffice(groupId) {
         return { ids: o.ids, title: title + ' (' + sdOccasionNames(so).join(' ' + t('tools.sd_occ_and') + ' ') + ')', trim: o.trim };
     }
     if (SD_PRAYERS.indexOf(groupId) < 0) return { ids: ids, title: title, trim: {} };
-    const occ = sdOccasions();
+    const occ = sdOccasions(groupId);
     if (!occ.length) return { ids: ids, title: title, trim: {} };
     title += ' de\u00a0' + sdOccasionNames(occ).join(' ' + t('tools.sd_occ_and') + ' ');
     const friday = HebrewCalendarCore.weekdayOf(sdCtx.fixed) === 5;     // le vendredi de Hanouka : l'allumage, avant Chabbat
@@ -3682,7 +3682,7 @@ function sdKaddichEnd(bares, i, byHeader) {
 // Tahanoun séfarade (Vidouï de Chaharit et de Minha, et les supplications des jeûnes) : « El Mélekh yochev al kissé rahamim » et les treize attributs (« Vayaavor… ») sont un davar chébikdoucha :
 // avec un minyan seulement (Choul'han Aroukh, Ora'h 'Haïm 565:5). Ils vont dans un bloc gris « Avec minyan » ; « El érekh apayim » et « Rahoum véHanoun » se disent aussi seul.
 // Rite séfarade seulement : les livres ashkénaze et 'Habad ont leurs propres usages.
-const SD_TAHANOUN_SECTION = /^((chacharit|minha)-vidoui|jeune-(esther|guedalia|tamouz|tevet))$/;
+const SD_TAHANOUN_SECTION = /^((chacharit|minha)-vidoui|jeune-(esther|guedalia|tamouz|tevet))(@\d*-\d*)?$/;
 function sdTahanounMinyan(bares, i) {
     if (/^אל מלך יושב על כסא רחמים/.test(bares[i]) && /^ויעבר יהוה על פניו ויקרא/.test(bares[i + 1] || '')) return { from: i, to: i + 1, name: 'El Mélekh yochev et les treize attributs' };
     if (/^ויעבר יהוה על פניו ויקרא/.test(bares[i])) return { from: i, to: i, name: 'Les treize attributs (Vayaavor)' };
@@ -4445,6 +4445,9 @@ function sdRenderSection(section) {
         });
     }
     // Birkhot haChahar : la consigne « On enchaîne Elohaï nechama à Acher yatsar » n'a rien à faire dans la lecture ; on la masque (les indices du livre ne bougent pas).
+    // Chaharit (séfarade) : « À Roch 'Hodech, on dit ici le Hallel… » est à la mauvaise place (le Hallel suit « Yehi ratson… chéyibané beit hamikdach ») et inutile : l'office
+    // de Roch 'Hodech est composé d'avance, Hallel compris. On la masque (les indices du livre ne bougent pas).
+    if (section.id === 'chacharit-amida' && sdRite() === 'sefarade') section.segments.forEach((html, k) => { if (/^\s*בראש חודש יש לומר כאן הלל/.test(SiddurCore.stripNiqqud(SiddurCore.plain(SiddurCore.parse(html))))) prof.hidden.add(k); });
     if (section.id === 'birkhot-hachahar') section.segments.forEach((html, k) => { if (/^\s*יסמוך ברכת אלהי נצור/.test(SiddurCore.stripNiqqud(SiddurCore.plain(SiddurCore.parse(html))))) prof.hidden.add(k); });
     const trees = prof.segments.map(html => SiddurCore.analyseSegment(html, counter));
     const amida = sdIsAmida(section.id);
@@ -4452,6 +4455,8 @@ function sdRenderSection(section) {
     const bkList = sdBerakhotFor(section.id);           // les bénédictions à titrer (Amida, Birkat haMazon), ou null
     const bares = trees.map(sdBare);
     const tahan = SD_TAHANOUN_SECTION.test(section.id) && sdRite() === 'sefarade';
+    // Un jeûne public : le Vidouï et les Sélihot se suivent ; « Je prie avec un minyan / seul » n'est proposé qu'une fois, en tête du premier.
+    const tahanFirst = sdView.ids.find(id => SD_TAHANOUN_SECTION.test(id)) === section.id || sdView.ids.indexOf(section.id) < 0;
     const bhSection = /^birkat-hamazon/.test(section.id);
     const mcAt = {};
     if (/^al-hamihya/.test(section.id)) SiddurCore.mcTables(bares).forEach(tb => { mcAt[tb.from] = tb; });
@@ -4623,7 +4628,7 @@ function sdRenderSection(section) {
         if (prof.hidden.has(i)) { i++; continue; }       // la version de l'autre profil
         if (i === dreamAt) { dreamAt = -1; out.appendChild(sdDreamBlock()); }
         if (i === 0 && banner) { box.appendChild(sdBannerEl(banner)); i++; continue; }
-        if (tahan && !tahanCtrl && !(section.id === 'minha-vidoui' && sdMinhaNoTahanoun(sdCtx))) { tahanCtrl = true; box.appendChild(sdTahanounControls()); }
+        if (tahan && !tahanCtrl && tahanFirst && !(section.id === 'minha-vidoui' && sdMinhaNoTahanoun(sdCtx))) { tahanCtrl = true; box.appendChild(sdTahanounControls()); }
         if (mcAt[i]) { out.appendChild(sdMcTable(trees.slice(i, mcAt[i].to + 1))); i = mcAt[i].to + 1; continue; }
         if (section.id === 'birkat-hamazon' && i === 4 && /^אם המסובים שלושה/.test(bares[4]) && /^ברוך אתה/.test(bares[15] || '')) { out.appendChild(sdZimounSefarade()); i = 15; continue; }
         if (bhSection && section.id !== 'birkat-hamazon' && /^שלושה שאכלו/.test(bares[i])) {
