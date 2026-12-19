@@ -189,10 +189,13 @@ test('Jeûnes publics : Chaharit avec Vidouï, Sélihot du jour, textes communs,
     assert.deepStrictEqual(S2.officeFor('minha', officeIds('minha'), ['tevet10'], OFFICE_ALL, { rite: 'habad' }).ids, officeIds('minha'));
     // Minha : Achré, sortie du rouleau, Vayé'hal, haftara (repliée à l'affichage), retour du rouleau et Tikon téfilati, puis l'Amida
     const mi = S2.officeFor('minha', officeIds('minha'), ['tevet10'], OFFICE_ALL, SEF).ids;
-    assert.deepStrictEqual(mi, ['minha-qorbanot', 'minha-achre@0-3', 'chacharit-tora@6-10', 'tichabav-minha-sefer-torah', 'tichabav-minha-haftara@0-8', 'tichabav-minha-haftara@8-', 'minha-amida', 'minha-vidoui', 'minha-alenou']);
+    assert.deepStrictEqual(mi, ['minha-chema-qoli', 'minha-qorbanot', 'minha-achre@0-3', 'chacharit-tora@6-10', 'tichabav-minha-sefer-torah', 'tichabav-minha-haftara@0-8', 'jeune-dirchou', 'tichabav-minha-haftara@8-', 'minha-amida', 'minha-vidoui', 'minha-alenou']);
     const es = S2.officeFor('minha', officeIds('minha'), ['esther'], OFFICE_ALL, SEF).ids;
     assert.deepStrictEqual(es.slice(-4), ['minha-vidoui@0-21', 'chacharit-chir-chel-yom@21-22', 'minha-vidoui@21-', 'minha-alenou']);
     assert.match(bare('minha-achre', 3), /^תכון תפלתי/);
+    assert.match(bare('jeune-dirchou', 1), /^דרשו יהוה בהמצאו/);
+    assert.match(bare('jeune-dirchou', 2), /^כה אמר יהוה שמרו משפט/);
+    assert.match(bare('minha-chema-qoli', 0), /^שמע קולי אשר ישמע בקולות/);
     assert.match(bare('chacharit-tora', 7), /^ברוך המקום/);
     assert.match(bare('chacharit-tora', 10), /^ואומר העולה/);
     assert.match(bare('tichabav-minha-haftara', 8), /^יהללו/);

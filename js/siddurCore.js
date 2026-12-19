@@ -573,10 +573,10 @@
         return null;
     }
 
-    // Minha d'un jeûne public (séfarade) : Achré ; on sort le rouleau, lecture de Vayé'hal (sections de Minha de Ticha BéAv), la haftara facultative
+    // Minha d'un jeûne public (séfarade) : Achré ; on sort le rouleau, lecture de Vayé'hal (sections de Minha de Ticha BéAv), les haftarot facultatives
     // (« Chouva Israël », repliée : l'usage séfarade est de ne pas la lire), on remet le rouleau, « Tikon téfilati », demi-Kaddich, l'Amida. Au jeûne d'Esther, après
     // la répétition, « Lamnatséa'h 'al ayélet hacha'har » avant le Kaddich « Yéhé chlama » (le reste est réglé dans l'affichage, d'après le jour).
-    var MINHA_FAST_TORAH = ['minha-achre@0-3', 'chacharit-tora@6-10', 'tichabav-minha-sefer-torah', 'tichabav-minha-haftara@0-8', 'tichabav-minha-haftara@8-'];
+    var MINHA_FAST_TORAH = ['minha-achre@0-3', 'chacharit-tora@6-10', 'tichabav-minha-sefer-torah', 'tichabav-minha-haftara@0-8', 'jeune-dirchou', 'tichabav-minha-haftara@8-'];
     function minhaFastFor(ids, occ, has, opts) {
         var fast = occ.filter(function (o) { return FAST_OCCASIONS.indexOf(o) >= 0; })[0];
         if (!fast || !opts || opts.rite !== 'sefarade') return null;
