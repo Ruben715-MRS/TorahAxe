@@ -150,17 +150,22 @@ function measuresConverter(cat) {
         ol.id = 'tool-measures-opinion-label';
         ol.textContent = (measuresHe && measuresHebrew('measures_he_label_' + cat))
             || t({ volumes: 'tools.measures_opinion_label_vol', money: 'tools.measures_opinion_label_money', surfaces: 'tools.measures_opinion_label_surf' }[cat] || 'tools.measures_opinion_label');
-        const chips = document.createElement('div');
-        chips.className = 'tool-history-chips';
+        // Une seule bande de cases égales (comme les filtres par niveau) : le nom de l'avis en gras, la mesure dessous.
+        const chips = uiNode('div', 'ui-seg');
         chips.setAttribute('role', 'group');
         chips.setAttribute('aria-labelledby', 'tool-measures-opinion-label');
-        MeasuresCore.CATEGORIES[cat].opinions.forEach(op => {
-            const btn = document.createElement('button');
+        const ops = MeasuresCore.CATEGORIES[cat].opinions;
+        chips.style.setProperty('--n', String(ops.length));
+        ops.forEach(op => {
+            const btn = uiNode('button', 'ui-seg-btn is-stacked');
             btn.type = 'button';
-            btn.className = 'tool-history-chip';
+            btn.dataset.level = 'all';
             btn.setAttribute('aria-pressed', op === measuresOpinion ? 'true' : 'false');
-            btn.textContent = (measuresHe && measuresHebrew('measures_he_op_' + op))
-                || t('tools.measures_opinion_' + ({ volumes: 'vol_', money: 'money_', surfaces: 'surf_' }[cat] || '') + op);
+            const full = t('tools.measures_opinion_' + ({ volumes: 'vol_', money: 'money_', surfaces: 'surf_' }[cat] || '') + op);
+            const cut = full.indexOf(' : ');
+            const he = measuresHe && measuresHebrew('measures_he_op_' + op);
+            btn.appendChild(uiNode('span', 'ui-seg-label', he || (cut > 0 ? full.slice(0, cut) : full)));
+            if (!he && cut > 0) btn.appendChild(uiNode('span', 'ui-seg-sub', full.slice(cut + 3)));
             btn.onclick = () => {
                 measuresOpinion = op;
                 chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
