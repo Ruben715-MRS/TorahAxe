@@ -77,7 +77,7 @@ const TORAH_READER_TAAMIM = {
         ['יְ֚תִיב', 'Yétiv', 'yetiv'],
         ['פְּסִיק', 'Pessiq', 'paseq'],
         '|',
-        ['מֶֽתֶג', 'Métèg', null],
+        ['מֶֽתֶג', 'Métèg', 'meteg'],
         ['סוֹף־פָּסוּק׃', 'Sof-passouq', 'sof_pasuk'],
         ['שַׁלְשֶׁ֓לֶת', 'Chalchélet', 'shalshelet'],
         ['קַרְנֵי־פָרָ֟ה', 'Qarné para', 'qarne_para'],
