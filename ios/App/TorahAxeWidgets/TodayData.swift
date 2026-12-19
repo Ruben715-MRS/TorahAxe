@@ -35,7 +35,34 @@ struct TodayFile: Decodable {
 
         var countdown: String {
             if days > 0 { return "J−\(days)" }
-            return total > 1 ? "J\(day)/\(total)" : "J0"
+            return total > 1 ? "J\(day)/\(total)" : "Aujourd’hui"
+        }
+    }
+
+    struct LockFast: Decodable, Hashable {
+        let id: String
+        let name: String
+        let dayStart: Double
+        let dayEnd: Double
+        let start: Double?
+        let end: Double?
+        let endTime: String?
+
+        func isVisible(at date: Date) -> Bool {
+            let ms = date.timeIntervalSince1970 * 1000
+            return ms >= min(dayStart, start ?? dayStart) && ms < max(dayEnd, end ?? dayEnd)
+        }
+
+        func countdown(at date: Date) -> String {
+            let ms = date.timeIntervalSince1970 * 1000
+            if let end, ms >= end { return "Terminé" }
+            guard let endTime else { return "Aujourd’hui" }
+            return ms < dayStart ? endTime : "Fin \(endTime)"
+        }
+
+        func subtitle(at date: Date) -> String? {
+            guard endTime != nil else { return nil }
+            return date.timeIntervalSince1970 * 1000 < dayStart ? "Fin demain" : "Aujourd’hui"
         }
     }
 
@@ -220,6 +247,7 @@ struct TodayFile: Decodable {
     let appearance: String?          // auto | light | dark (Réglages › Apparence des widgets)
     let omerStart: DayLabel?
     let feasts: [UpcomingFeast]?
+    let lockFasts: [LockFast]?
     let levana: Levana?
     let hilloulotNext: [Hilloula]?
     let dates: [PersonalDate]?
@@ -287,6 +315,7 @@ struct TodayFile: Decodable {
         ms += (days ?? []).flatMap { [$0.start, $0.end] }
         ms += (holy ?? []).flatMap { [$0.start, $0.end].compactMap { $0 } }
         ms += (tefilot ?? []).flatMap { [$0.start, $0.end] + [$0.late?.end].compactMap { $0 } }
+        ms += (lockFasts ?? []).flatMap { [$0.dayStart, $0.dayEnd] + [$0.start, $0.end].compactMap { $0 } }
         return ms.map { Date(timeIntervalSince1970: $0 / 1000) }
     }
 }

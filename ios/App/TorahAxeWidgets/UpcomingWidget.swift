@@ -149,13 +149,30 @@ struct UpcomingView: View {
 private struct LockEventsRectangular: View {
     let entry: TodayEntry
 
+    private var currentFast: TodayFile.LockFast? {
+        entry.file?.lockFasts?.first { $0.isVisible(at: entry.date) }
+    }
+
     private var events: [TodayFile.LockEvent] {
-        if let events = entry.period?.lockEvents { return events }
+        if let events = entry.period?.lockEvents {
+            guard let fast = currentFast else { return events }
+            let today = TodayFile.LockEvent(id: fast.id, name: fast.name, days: 0, day: 1, total: 1)
+            return [today] + Array(events.filter { $0.id != fast.id && $0.days <= 14 }.prefix(1))
+        }
         // Les données des anciennes versions restent lisibles jusqu'à la prochaine ouverture de l'app.
         if let event = entry.period?.feast {
             return [.init(id: "", name: event.name, days: event.days, day: event.ongoing ? 1 : 0, total: 1)]
         }
         return []
+    }
+
+    private func countdown(for event: TodayFile.LockEvent) -> String {
+        if let fast = currentFast, fast.id == event.id { return fast.countdown(at: entry.date) }
+        let now = entry.date.timeIntervalSince1970 * 1000
+        if event.days == 0, let fast = entry.file?.lockFasts?.first(where: { $0.id == event.id && $0.dayStart > now && $0.dayStart - now < 26 * 3_600_000 }) {
+            if !fast.isVisible(at: entry.date) { return "Demain" }
+        }
+        return event.countdown
     }
 
     private var tahanoun: String? {
@@ -182,7 +199,8 @@ private struct LockEventsRectangular: View {
             TodayMessageView(state: .stale, family: .accessoryRectangular)
         } else if let event = events.first {
             GeometryReader { geometry in
-                let size = max(18, min(geometry.size.height - 2, geometry.size.height - CGFloat(detailCount) * 14 - 2))
+                let fast = currentFast?.id == event.id ? currentFast : nil
+                let size = max(18, min(geometry.size.width * (fast == nil ? 0.45 : 0.34), geometry.size.height - CGFloat(detailCount) * 14 - 2))
                 VStack(alignment: .leading, spacing: 1) {
                     HStack(spacing: 5) {
                         FestivalIcon(id: event.id)
@@ -190,9 +208,12 @@ private struct LockEventsRectangular: View {
                             .id("\(event.id)-\(event.days == 0)")
                             .transition(event.id == "roch-hodech" ? .scale(scale: 1.5).combined(with: .opacity) : .opacity)
                         VStack(alignment: .leading, spacing: 0) {
-                            Text(event.name).font(.caption.weight(.semibold)).lineLimit(detailCount == 0 ? 2 : 1).minimumScaleFactor(0.65)
-                            Text(event.countdown).font((detailCount == 2 ? Font.headline : .title3).weight(.bold).monospacedDigit())
+                            Text(event.name).font(.caption.weight(.semibold)).lineLimit(detailCount < 2 ? 2 : 1).minimumScaleFactor(0.65)
+                            Text(countdown(for: event)).font((detailCount == 2 ? Font.headline : .title3).weight(.bold).monospacedDigit())
                                 .lineLimit(1).minimumScaleFactor(0.7)
+                            if let subtitle = fast?.subtitle(at: entry.date) {
+                                Text(subtitle).font(.caption2.weight(.medium)).lineLimit(1).minimumScaleFactor(0.7)
+                            }
                         }
                         Spacer(minLength: 0)
                     }
@@ -219,7 +240,7 @@ private struct LockEventsRectangular: View {
     }
 
     private func eventLine(_ event: TodayFile.LockEvent) -> some View {
-        detail(icon: event.id, label: event.name, value: event.countdown)
+        detail(icon: event.id, label: event.name, value: countdown(for: event))
     }
 
     private func detail(icon: String, label: String, value: String) -> some View {
@@ -227,7 +248,7 @@ private struct LockEventsRectangular: View {
             FestivalIcon(id: icon).frame(width: 14, height: 13)
             Text(label).lineLimit(1).minimumScaleFactor(0.65)
             Spacer(minLength: 1)
-            Text(value).monospacedDigit().fontWeight(.semibold).lineLimit(1)
+            Text(value).monospacedDigit().fontWeight(.semibold).lineLimit(1).minimumScaleFactor(0.75)
         }
         .font(.caption2)
     }

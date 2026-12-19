@@ -27,11 +27,11 @@
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) {
         module.exports = factory(require('./calendarYearCore.js'), require('./hebrewCalendarCore.js'), require('./zmanimCore.js'), require('./sedraCore.js'),
-            require('./siddurCore.js'), require('./personalDatesCore.js'));
+            require('./siddurCore.js'), require('./personalDatesCore.js'), require('./fastCore.js'));
     } else {
-        root.WidgetDataCore = factory(root.CalendarYearCore, root.HebrewCalendarCore, root.ZmanimCore, root.SedraCore, root.SiddurCore, root.PersonalDatesCore);
+        root.WidgetDataCore = factory(root.CalendarYearCore, root.HebrewCalendarCore, root.ZmanimCore, root.SedraCore, root.SiddurCore, root.PersonalDatesCore, root.FastCore);
     }
-}(typeof self !== 'undefined' ? self : this, function (CY, HC, Z, Sedra, S, PD) {
+}(typeof self !== 'undefined' ? self : this, function (CY, HC, Z, Sedra, S, PD, Fast) {
     'use strict';
 
     var VERSION = 3;
@@ -130,6 +130,17 @@
             return a.days - b.days || Number(bMoon) - Number(aMoon);
         });
         return events.slice(0, 2).filter(function (e, i) { return i === 0 || e.days <= 14; });
+    }
+
+    // Les jeûnes suivent leur journée civile et leur fin réelle, même si le jour hébraïque change avant celle-ci.
+    function lockFastOf(fixed, israel, tz, text, zmanimOf) {
+        if (!Fast.fastOn(fixed, israel)) return null;
+        var civil = civilOfFixed(fixed), next = civilOfFixed(fixed + 1);
+        var dayStart = Z.localToUtc(tz, civil.year, civil.month, civil.day, 0);
+        var dayEnd = Z.localToUtc(tz, next.year, next.month, next.day, 0);
+        var fast = Fast.state({ fixed: fixed, israel: israel, now: dayStart, zmanimOf: zmanimOf });
+        return { id: fast.id, name: text.feast(fast.id), dayStart: dayStart, dayEnd: dayEnd,
+            start: fast.start, end: fast.end, endTime: fast.end === null ? null : Z.formatTime(fast.end, tz, 'fr') };
     }
 
     // La paracha de la semaine du jour hébraïque `fixed` (celle du Chabbat qui vient), en français et en hébreu ; null pour un Chabbat de fête
@@ -408,15 +419,24 @@
         var periods = [];
         var zmanim = [];
         var civilDays = [];
+        var lockFasts = [];
         var bounds = [];     // l'instant où commence le jour hébraïque de chaque jour civil + 1
         var zCache = {};
         var zOf = function (i) {
             if (!zCache[i]) { var c = civilOfFixed(firstFixed + i); zCache[i] = Z.zmanim(place, c.year, c.month, c.day, input.opts || {}); }
             return zCache[i];
         };
+        var fastZmanimOf = function (fixed) {
+            if (!place) return null;
+            var z = zOf(fixed - firstFixed);
+            return { alot: Z.rounded(z, 'alot'), shkia: Z.rounded(z, 'shkia'), fastEnd: Z.rounded(z, 'fastEnd'),
+                candles: Z.rounded(z, 'candles'), havdalah: Z.rounded(z, 'havdalah') };
+        };
         for (var i = 0; i <= days + 1; i++) {
             var civil = civilOfFixed(firstFixed + i);
             var midnight = Z.localToUtc(tz, civil.year, civil.month, civil.day, 0);
+            var lockFast = lockFastOf(firstFixed + i, israel, tz, text, fastZmanimOf);
+            if (lockFast) lockFasts.push(lockFast);
             if (i >= 1 && i <= days) {
                 var nextCivil = civilOfFixed(firstFixed + i + 1);
                 civilDays.push({ day: dayKeyOf(civil), start: midnight, end: Z.localToUtc(tz, nextCivil.year, nextCivil.month, nextCivil.day, 0),
@@ -453,6 +473,7 @@
             place: place ? { name: place.name || '', tz: place.tz, israel: israel } : null,
             tz: tz,
             periods: periods,
+            lockFasts: lockFasts,
             zmanim: zmanim.filter(function (e) { return e.at > nowMs - DAY_MS; }),
             days: civilDays,
             tefilot: place ? tefilotOf(zOf, days, tz).filter(function (t) { return (t.late ? t.late.end : t.end) > nowMs; }) : [],
