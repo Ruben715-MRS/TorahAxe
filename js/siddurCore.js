@@ -526,7 +526,7 @@
     }
 
     // Les sections de Chaharit de l'office du jour ; null si le livre n'a pas de quoi composer l'office (on garde alors celui de la semaine).
-    function chacharitFor(ids, occ, has) {
+    function chacharitFor(ids, occ, has, opts) {
         var cut = ids.indexOf('chacharit-amida');
         if (cut < 0) return null;
         var head = ids.slice(0, cut + 1), tail = ids.slice(cut + 1);
@@ -556,6 +556,7 @@
         }
         var fast = occ.filter(function (o) { return FAST_OCCASIONS.indexOf(o) >= 0; })[0];
         if (fast) {
+            if (!opts || opts.rite !== 'sefarade') return null;      // les indices des tranches sont ceux du livre séfarade
             var vid = tail.indexOf('chacharit-vidoui');
             if (vid < 0) return null;
             var fs = ['chacharit-vidoui@0-10'].concat(FAST_SELIHOT[fast], ['chacharit-vidoui@33-']);
@@ -572,6 +573,21 @@
         return null;
     }
 
+    // Minha d'un jeûne public (séfarade) : Achré ; on sort le rouleau, lecture de Vayé'hal (sections de Minha de Ticha BéAv), la haftara facultative
+    // (« Chouva Israël », repliée : l'usage séfarade est de ne pas la lire), on remet le rouleau, « Tikon téfilati », demi-Kaddich, l'Amida. Au jeûne d'Esther, après
+    // la répétition, « Lamnatséa'h 'al ayélet hacha'har » avant le Kaddich « Yéhé chlama » (le reste est réglé dans l'affichage, d'après le jour).
+    var MINHA_FAST_TORAH = ['minha-achre@0-3', 'chacharit-tora@6-10', 'tichabav-minha-sefer-torah', 'tichabav-minha-haftara@0-8', 'tichabav-minha-haftara@8-'];
+    function minhaFastFor(ids, occ, has, opts) {
+        var fast = occ.filter(function (o) { return FAST_OCCASIONS.indexOf(o) >= 0; })[0];
+        if (!fast || !opts || opts.rite !== 'sefarade') return null;
+        var at = ids.indexOf('minha-achre');
+        if (at < 0 || !MINHA_FAST_TORAH.every(function (id) { return has(parseRangeId(id).base); })) return null;
+        var out = ids.slice(0, at).concat(MINHA_FAST_TORAH, ids.slice(at + 1));
+        var v = out.indexOf('minha-vidoui');
+        if (fast === 'esther' && v >= 0 && has('chacharit-chir-chel-yom')) out.splice(v, 1, 'minha-vidoui@0-21', 'chacharit-chir-chel-yom@21-22', 'minha-vidoui@21-');
+        return { ids: out, trim: {} };
+    }
+
     // L'office du jour : { ids, trim } pour `base` ('chacharit', 'minha', 'arvit'), d'après les sections de la semaine (`ids`), les occasions du jour et les sections que le livre
     // contient (`available`, facultatif). `trim` : { identifiant de section : premier segment à ne pas montrer }. Un jour ordinaire : les sections de la semaine, telles quelles.
     // `opts.friday` : le vendredi, avant Chabbat. `base` peut aussi être un groupe de Chabbat (« chabbat-chacharit », « chabbat-moussaf »…) : voir shabbatOfficeFor.
@@ -582,7 +598,8 @@
         if (/^chabbat-/.test(base)) return shabbatOfficeFor(base, ids, occ, has);
         // Le vendredi de Hanouka, on allume avant Chabbat : l'allumage suit Minha (les bougies de Hanouka avant celles de Chabbat).
         if (base === 'minha' && occ.indexOf('hanouka') >= 0 && opts && opts.friday && has('hanouka-allumage')) return { ids: ids.concat(['hanouka-allumage']), trim: {} };
-        if (base === 'chacharit') return chacharitFor(ids, occ, has) || plain;
+        if (base === 'chacharit') return chacharitFor(ids, occ, has, opts) || plain;
+        if (base === 'minha') { var mf = minhaFastFor(ids, occ, has, opts); if (mf) return mf; }
         if (base === 'arvit') {
             var out = ids.slice();
             if (occ.indexOf('pourim') >= 0 && has('pourim-meguila') && has('pourim-chochanat-yaakov')) {
@@ -643,7 +660,15 @@
         'jeune-esther@2-11': { fr: 'Sélihot du jeûne d\'Esther', he: 'סליחות לתענית אסתר' },
         'jeune-tamouz@3-16': { fr: 'Sélihot du 17 Tamouz', he: 'סליחות לי"ז בתמוז' },
         'jeune-guedalia@6-29': { fr: 'Textes communs aux quatre jeûnes', he: 'לארבע תעניות' },
-        'chacharit-vidoui@33-': { fr: 'Demi-Kaddich', he: 'חצי קדיש' }
+        'chacharit-vidoui@33-': { fr: 'Demi-Kaddich', he: 'חצי קדיש' },
+        // Minha d'un jeûne public (MINHA_FAST_TORAH)
+        'minha-achre@0-3': { fr: 'Achré', he: 'אשרי' },
+        'chacharit-tora@6-10': { fr: 'Sortie du Séfer Torah', he: 'הוצאת ספר תורה' },
+        'tichabav-minha-haftara@0-8': { fr: 'Haftara (selon l\'usage)', he: 'הפטרה' },
+        'tichabav-minha-haftara@8-': { fr: 'Retour du Séfer Torah, Tikon téfilati', he: 'החזרת ספר תורה' },
+        'minha-vidoui@0-21': { fr: 'Vidouï et Tahanoun', he: 'וידוי' },
+        'chacharit-chir-chel-yom@21-22': { fr: 'Lamnatséa\'h \'al ayélet hacha\'har', he: 'למנצח על אילת השחר' },
+        'minha-vidoui@21-': { fr: 'Kaddich Yéhé chlama', he: 'קדיש יהא שלמא' }
     };
 
     // « id@a-b » → { base, from, to } (to : null jusqu'au bout) ; une section entière → { base: id, from: 0, to: null, range: false }.
@@ -835,7 +860,7 @@
         searchKey: searchKey, searchSections: searchSections,
         rayonSiblings: rayonSiblings, partsFor: partsFor,
         zimounRole: zimounRole, mcRowKind: mcRowKind, mcTables: mcTables, tahanounEnd: tahanounEnd,
-        RC_SECTIONS: RC_SECTIONS, OCCASIONS: OCCASIONS, FAST_OCCASIONS: FAST_OCCASIONS, FAST_SELIHOT: FAST_SELIHOT, OCC_HE: OCC_HE, HALLEL_TAIL_FROM: HALLEL_TAIL_FROM, occasionsOf: occasionsOf, shabbatOccasionsOf: shabbatOccasionsOf, isRoshChodeshWeekday: isRoshChodeshWeekday, officeFor: officeFor,
+        RC_SECTIONS: RC_SECTIONS, OCCASIONS: OCCASIONS, FAST_OCCASIONS: FAST_OCCASIONS, FAST_SELIHOT: FAST_SELIHOT, MINHA_FAST_TORAH: MINHA_FAST_TORAH, OCC_HE: OCC_HE, HALLEL_TAIL_FROM: HALLEL_TAIL_FROM, occasionsOf: occasionsOf, shabbatOccasionsOf: shabbatOccasionsOf, isRoshChodeshWeekday: isRoshChodeshWeekday, officeFor: officeFor,
         addReveilToChaharit: addReveilToChaharit, reveilIds: reveilIds,
         fingerprint: fingerprint, parse: parse, splitAtaHoreta: splitAtaHoreta,
         YT_NAMES: YT_NAMES, RANGE_NAMES: RANGE_NAMES, parseRangeId: parseRangeId, yomTovFestival: yomTovFestival, yomTovName: yomTovName, yomTovOffice: yomTovOffice, plain: plain, stripNiqqud: stripNiqqud, niqqudSlice: niqqudSlice, lookupScanText: lookupScanText, cleanLookupWord: cleanLookupWord, conditionOf: conditionOf, analyseSegment: analyseSegment, groups: groups,

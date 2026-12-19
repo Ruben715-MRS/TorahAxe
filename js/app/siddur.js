@@ -903,7 +903,7 @@ function sdOffice(groupId) {
     if (!occ.length) return { ids: ids, title: title, trim: {} };
     title += ' de\u00a0' + sdOccasionNames(occ).join(' ' + t('tools.sd_occ_and') + ' ');
     const friday = HebrewCalendarCore.weekdayOf(sdCtx.fixed) === 5;     // le vendredi de Hanouka : l'allumage, avant Chabbat
-    const o = SiddurCore.officeFor(groupId, ids, occ, all, { friday: friday });
+    const o = SiddurCore.officeFor(groupId, ids, occ, all, { friday: friday, rite: sdRite() });
     return { ids: o.ids, title: title, trim: o.trim };
 }
 
@@ -3364,9 +3364,10 @@ const SD_DAY_RULES = [
     { id: 'chacharit-vidoui', head: /^בימים שני וחמישי אין אומרים/, usual: true, label: 'Kaddich des autres jours (ni lundi ni jeudi)', on: c => !((c.weekday === 1 || c.weekday === 4) && !c.flags.noTachanun) },
     { id: 'chacharit-vidoui', head: /^בימי שני וחמישי מוסיפים/, label: 'Lundi et jeudi : supplications ajoutées', on: c => (c.weekday === 1 || c.weekday === 4) && !c.flags.noTachanun, toEnd: true },
     // Fin du Vidouï de Minha : Lamnatséa'h, sauf la veille de Chabbat ; « Adonaï malakh » la veille de Chabbat ; « Téfila léani » un jour de jeûne public.
-    { id: 'minha-vidoui', head: /^בערב שבת לא אומרים/, usual: true, label: 'Lamnatséa\'h (sauf la veille de Chabbat)', on: c => c.weekday !== 5 },
+    // Au jeûne d'Esther, l'officiant dit « Lamnatséa'h 'al ayélet hacha'har » à la place (composé dans l'office) : ni Lamnatséa'h bineguinot, ni « Téfila léani ».
+    { id: 'minha-vidoui', head: /^בערב שבת לא אומרים/, usual: true, label: 'Lamnatséa\'h (sauf la veille de Chabbat et le jeûne d\'Esther)', on: c => c.weekday !== 5 && c.fast !== 'esther' },
     { id: 'minha-vidoui', head: /^בערב שבת אומרים/, label: 'Veille de Chabbat : « Adonaï malakh »', on: c => c.weekday === 5 },
-    { id: 'minha-vidoui', head: /^בתענית ציבור אומרים/, label: 'Jeûne public : « Téfila léani »', on: c => !!c.flags.fastPublic },
+    { id: 'minha-vidoui', head: /^בתענית ציבור אומרים/, label: 'Jeûne public : « Téfila léani » (sauf le jeûne d\'Esther)', on: c => !!c.flags.fastPublic && c.fast !== 'esther' },
     // Arvit : « Ata 'honantanou » à la sortie de Chabbat et de fête ; Kaddich Titqabal les autres soirs ; ajouts de la sortie de Chabbat.
     { id: 'arvit-amida', head: /^במוצאי שבת ויום טוב מוסיפים/, label: 'Sortie de Chabbat ou de fête : « Ata \'honantanou »', on: c => c.weekday === 0 || sdPrevYomTov(c) },
     { id: 'arvit-amida', head: /^בכל לילות החול מלבד מוצאי שבת/, usual: true, label: 'Kaddich Titqabal (sauf à la sortie de Chabbat)', on: c => c.weekday !== 0 },
@@ -3390,6 +3391,11 @@ const SD_DAY_RULES = [
     // « Chir hamaalot » les jours sans Tahanoun (Chabbat, fêtes, Roch 'Hodech, Hanouka…). Le rite séfarade dit le psaume 67 tous les jours.
     { id: /^birkat-hamazon-(ashkenaze|habad)$/, head: /^בחול קודם ברכת המזון/, label: 'Jours avec Tahanoun : « Al naharot Bavel »', on: c => !sdNoTachanun(c) },
     { id: /^birkat-hamazon-(ashkenaze|habad)$/, head: /^בשבת קודם ברכת המזון/, label: 'Jours sans Tahanoun (Chabbat, fêtes, Roch \'Hodech…) : « Chir hamaalot »', on: c => sdNoTachanun(c) },
+    // Textes communs aux quatre jeûnes : « Ma nomar » et « Yehi ratson », que certains ne disent pas (ils passent d'« Ezra hassofer » à « Véhou ra'houm ») : repliés.
+    { id: /^jeune-guedalia(@|$)/, head: /^מה ?נאמר לפניך/, self: true, fold: true, label: '« Ma nomar » et « Yehi ratson » (selon l\'usage)', intro: 'Certains ajoutent ici ces deux passages ; d\'autres passent directement d\'« Ezra hassofer » à « Véhou ra\'houm ».', until: /^והוא רחום/ },
+    // Minha d'un jeûne public : la haftara, repliée (seulement la tranche de l'office des jeûnes, pas Minha de Ticha BéAv, où elle se lit).
+    { id: /^tichabav-minha-haftara@0-/, head: /^ברוך אתה .*אשר בחר בנביאים/, self: true, fold: true, toEnd: true, label: 'Haftara « Chouva Israël » (selon l\'usage)',
+        intro: 'L\'usage des communautés séfarades, selon le rav \'Ovadia Yossef, est de ne pas lire de haftara aux jeûnes publics, sauf le 9 Av. Certaines communautés lisent celle-ci, la haftara du 9 Av, au 10 Tévet, au jeûne d\'Esther et au 17 Tamouz ; d\'autres lisent « Dirchou » (Isaïe 55, 6 à 56, 8), parfois seulement au jeûne de Guédalia.' },
     // Hanouka : Chaharit donne la lecture de chacun des huit jours, puis celles de Roch 'Hodech Tévet et des Chabbat de Hanouka : on ne montre que celle du jour.
     ...['הראשון', 'השני', 'השלישי', 'הרביעי', 'החמישי', 'הששי', 'השביעי', 'השמיני'].map((w, k) => ({ id: 'hanouka-chacharit', head: new RegExp('^קריאה ליום ' + w), label: 'Lecture du ' + (k ? (k + 1) + 'e' : '1er') + ' jour de Hanouka', on: c => sdHanukkahDay(c) === k + 1, until: /^(קריאה ליום|\s*ראש חדש טבת|\s*שבת)/ })),
     { id: 'hanouka-chacharit', head: /^\s*ראש חדש טבת שחל בחול/, label: 'Roch \'Hodech Tévet pendant Hanouka : deux rouleaux', on: c => !!c.flags.rc, until: /^\s*שבת/ },
@@ -3436,7 +3442,9 @@ function sdMinhaNoTahanoun(c) { return !!(c.flags.noTachanun || c.flags.tachanun
 function sdNoTachanun(c) { return !!(c.flags.noTachanun || c.flags.shabbat || c.flags.yomTov); }
 function sdPrevYomTov(c) { try { return !!SiddurCore.contextFor(c.fixed - 1, c.israel, { jerusalem: c.jerusalem }).flags.yomTov; } catch (e) { return false; } }
 function sdMonThuBlock(sectionId, bares, i) {
-    const r = SD_DAY_RULES.find(x => (x.id instanceof RegExp ? x.id.test(sectionId) : x.id === sectionId) && x.head.test(bares[i]));
+    // Une tranche (« id@a-b ») suit les règles de sa section ; une règle en expression régulière lit l'identifiant entier (elle peut viser une tranche seule).
+    const base = String(sectionId).replace(/@.*$/, '');
+    const r = SD_DAY_RULES.find(x => (x.id instanceof RegExp ? x.id.test(sectionId) : x.id === base) && x.head.test(bares[i]));
     if (!r || i + 1 >= bares.length) return null;
     if (r.usual && r.on(sdCtx)) return null;
     const state = r.fold ? (r.on && r.on(sdCtx) ? 'on' : 'fold-unknown') : r.on(sdCtx) ? 'on' : 'off';

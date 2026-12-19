@@ -165,13 +165,14 @@ test('Jeûnes publics : Chaharit avec Vidouï, Sélihot du jour, textes communs,
     assert.deepStrictEqual(S2.occasionsOf({ fast: 'tevet10', flags: {} }), ['tevet10']);
     assert.deepStrictEqual(S2.occasionsOf({ fast: 'tevet10', flags: {} }, 'arvit'), []);
     assert.deepStrictEqual(S2.occasionsOf({ fast: 'tichabav', flags: {} }), []);
+    const SEF = { rite: 'sefarade' };
     const group = officeIds('chacharit');
-    const tevet = S2.officeFor('chacharit', group, ['tevet10'], OFFICE_ALL);
+    const tevet = S2.officeFor('chacharit', group, ['tevet10'], OFFICE_ALL, SEF);
     const cut = tevet.ids.indexOf('chacharit-amida');
     assert.deepStrictEqual(tevet.ids.slice(cut + 1, cut + 6), ['chacharit-vidoui@0-10', 'jeune-tevet@2-13', 'jeune-guedalia@6-29', 'chacharit-vidoui@33-', 'chacharit-tora']);
     assert.ok(!tevet.ids.includes('chacharit-vidoui'));
-    assert.deepStrictEqual(S2.officeFor('chacharit', group, ['guedalia'], OFFICE_ALL).ids.slice(cut + 1, cut + 4), ['chacharit-vidoui@0-10', 'jeune-guedalia@3-29', 'chacharit-vidoui@33-']);
-    ['esther', 'tamouz17'].forEach(f => assert.ok(S2.officeFor('chacharit', group, [f], OFFICE_ALL).ids.includes('jeune-guedalia@6-29'), f));
+    assert.deepStrictEqual(S2.officeFor('chacharit', group, ['guedalia'], OFFICE_ALL, SEF).ids.slice(cut + 1, cut + 4), ['chacharit-vidoui@0-10', 'jeune-guedalia@3-29', 'chacharit-vidoui@33-']);
+    ['esther', 'tamouz17'].forEach(f => assert.ok(S2.officeFor('chacharit', group, [f], OFFICE_ALL, SEF).ids.includes('jeune-guedalia@6-29'), f));
     // les tranches tombent sur les bons segments du livre
     assert.match(bare('chacharit-vidoui', 10), /^בימים שני וחמישי אין אומרים/);
     assert.match(bare('chacharit-vidoui', 33), /^יתגדל/);
@@ -183,8 +184,22 @@ test('Jeûnes publics : Chaharit avec Vidouï, Sélihot du jour, textes communs,
         assert.strictEqual(segs(id).length, end + 1, id);          // la consigne de fin du livre n'est pas reprise
     });
     Object.values(S2.FAST_SELIHOT).forEach(list => list.forEach(id => assert.ok(S2.RANGE_NAMES[id], id)));
-    // un autre rite (sans Sélihot dans son livre) garde son office de semaine
-    assert.deepStrictEqual(S2.officeFor('chacharit', group, ['tevet10'], group).ids, group);
+    // un autre rite : ses sections ne suivent pas les indices du livre séfarade, il garde son office de semaine
+    assert.deepStrictEqual(S2.officeFor('chacharit', group, ['tevet10'], OFFICE_ALL, { rite: 'ashkenaze' }).ids, group);
+    assert.deepStrictEqual(S2.officeFor('minha', officeIds('minha'), ['tevet10'], OFFICE_ALL, { rite: 'habad' }).ids, officeIds('minha'));
+    // Minha : Achré, sortie du rouleau, Vayé'hal, haftara (repliée à l'affichage), retour du rouleau et Tikon téfilati, puis l'Amida
+    const mi = S2.officeFor('minha', officeIds('minha'), ['tevet10'], OFFICE_ALL, SEF).ids;
+    assert.deepStrictEqual(mi, ['minha-qorbanot', 'minha-achre@0-3', 'chacharit-tora@6-10', 'tichabav-minha-sefer-torah', 'tichabav-minha-haftara@0-8', 'tichabav-minha-haftara@8-', 'minha-amida', 'minha-vidoui', 'minha-alenou']);
+    const es = S2.officeFor('minha', officeIds('minha'), ['esther'], OFFICE_ALL, SEF).ids;
+    assert.deepStrictEqual(es.slice(-4), ['minha-vidoui@0-21', 'chacharit-chir-chel-yom@21-22', 'minha-vidoui@21-', 'minha-alenou']);
+    assert.match(bare('minha-achre', 3), /^תכון תפלתי/);
+    assert.match(bare('chacharit-tora', 7), /^ברוך המקום/);
+    assert.match(bare('chacharit-tora', 10), /^ואומר העולה/);
+    assert.match(bare('tichabav-minha-haftara', 8), /^יהללו/);
+    assert.match(bare('chacharit-chir-chel-yom', 21), /^למנצח על אילת השחר/);
+    assert.match(bare('minha-vidoui', 21), /^הציבור אומרים כאן קדיש/);
+    S2.MINHA_FAST_TORAH.concat(['minha-vidoui@0-21', 'chacharit-chir-chel-yom@21-22', 'minha-vidoui@21-']).filter(id => id.indexOf('@') > 0).forEach(id => assert.ok(S2.RANGE_NAMES[id], id));
+    assert.deepStrictEqual(S2.officeFor('arvit', officeIds('arvit'), S2.occasionsOf({ fast: 'tevet10', flags: {} }, 'arvit'), OFFICE_ALL, SEF).ids, officeIds('arvit'));
 });
 
 test('Pourim : la Méguila après Achré, Chochanat Ya\'akov ; Arvit : la Méguila après l\'Amida', () => {
