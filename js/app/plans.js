@@ -518,7 +518,7 @@ function plansDrawSetup() {
         body.appendChild(siyoum);
         body.appendChild(sefEl('p', 'tool-small', t('plans.study_days', { n: per.days })));
 
-        const go = sefButton('settings-link-btn plan-go', t('plans.start'), () => {
+        const go = sefButton('btn plan-go', t('plans.start'), () => {
             const plan = plansDraft(s, src.total, start);
             plan.title = src.title;
             plansPut(plan);
