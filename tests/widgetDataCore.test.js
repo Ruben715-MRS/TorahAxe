@@ -157,6 +157,29 @@ test('À venir : fêtes et jeûnes, Birkat haLévana', () => {
     assert.strictEqual(W.build({ nowMs: Date.UTC(2026, 10, 20, 10, 0), days: 2 }).levana, null);   // sans lieu
 });
 
+test('écran verrouillé : Roch Hodech passe devant Hanouka les deux jours, dès la sortie des étoiles', () => {
+    const r = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 11, 9, 9), days: 4 });
+    const [before, first, second] = r.periods;
+    assert.deepStrictEqual(before.lockEvents.map(e => [e.id, e.days, e.day, e.total]), [
+        ['hanouka', 0, 5, 8], ['roch-hodech', 1, 0, 2]
+    ]);
+    assert.deepStrictEqual(first.lockEvents.map(e => [e.id, e.day, e.total]), [
+        ['roch-hodech', 1, 2], ['hanouka', 6, 8]
+    ]);
+    assert.deepStrictEqual(second.lockEvents.map(e => [e.id, e.day, e.total]), [
+        ['roch-hodech', 2, 2], ['hanouka', 7, 8]
+    ]);
+    assert.equal(first.start, before.end);
+});
+
+test('écran verrouillé : les jeûnes sont visibles et une deuxième fête éloignée est écartée', () => {
+    const r = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 11, 15, 9), days: 1 });
+    assert.deepStrictEqual(r.periods[0].lockEvents.map(e => [e.id, e.days]), [['tevet10', 5]]);
+    const fast = W.build({ nowMs: Date.UTC(2026, 11, 20, 12), days: 1 });
+    assert.equal(fast.periods[0].lockEvents[0].id, 'tevet10');
+    assert.equal(fast.periods[0].lockEvents[0].days, 0);
+});
+
 test('Hilloulot : celles du jour et les prochaines', () => {
     const r = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 20, 10, 0), parashot: parashot, days: 12, hilloulot: HIL });
     const p19 = r.periods.find(p => p.hebrewShort === '19 Kislev');

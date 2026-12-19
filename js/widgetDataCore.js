@@ -66,6 +66,7 @@
         return {
             month: function (year, id) { return FR_MONTHS[HC.monthLabelId(year, id)] || FR_MONTHS[id] || id; },
             feast: function (id) { return id; },
+            roshChodesh: "Roch ‘Hodech",
             tachanun: TACHANUN,
             today: 'Aujourd\'hui', tomorrow: 'Demain', inDays: 'Dans {n} jours',
             shabbat: 'Chabbat',
@@ -102,6 +103,33 @@
         if (feast.ongoing) return text.today;
         if (feast.days === 1) return text.tomorrow;
         return text.inDays.replace('{n}', feast.days);
+    }
+
+    // Deux événements au plus pour le rectangle de l'écran verrouillé. Le jour hébraïque (et non minuit civil) détermine J−n.
+    function lockEventsOf(fixed, israel, text) {
+        var h = HC.hebrewFromFixed(fixed);
+        var events = [];
+        [h.year, h.year + 1].forEach(function (year) {
+            HC.feastsOf(year, israel).forEach(function (f) {
+                if (f.last < fixed || ['moed', 'minor', 'fast'].indexOf(f.kind) === -1) return;
+                var days = Math.max(0, f.fixed - fixed);
+                var id = days ? f.id : HC.feastNameId(f.id, fixed, israel);
+                events.push({ id: id, name: text.feast(id), days: days, day: days ? 0 : fixed - f.fixed + 1, total: f.days });
+            });
+        });
+        for (var n = 0; n <= 7; n++) {
+            if (!HC.dayInfo(fixed + n, israel).roshChodesh) continue;
+            var rcDay = HC.hebrewFromFixed(fixed + n).day;
+            var total = rcDay === 30 || HC.dayInfo(fixed + n - 1, israel).roshChodesh ? 2 : 1;
+            events.push({ id: 'roch-hodech', name: text.roshChodesh, days: n, day: n ? 0 : (total === 2 && rcDay === 1 ? 2 : 1), total: total });
+            break;
+        }
+        events.sort(function (a, b) {
+            var aMoon = a.id === 'roch-hodech' && a.days === 0;
+            var bMoon = b.id === 'roch-hodech' && b.days === 0;
+            return a.days - b.days || Number(bMoon) - Number(aMoon);
+        });
+        return events.slice(0, 2).filter(function (e, i) { return i === 0 || e.days <= 14; });
     }
 
     // La paracha de la semaine du jour hébraïque `fixed` (celle du Chabbat qui vient), en français et en hébreu ; null pour un Chabbat de fête
@@ -141,6 +169,7 @@
             parashaHe: par ? par.he : null,
             tachanun: tachanun,
             tachanunLabel: text.tachanun[tachanun] || '',
+            lockEvents: lockEventsOf(fixed, israel, text),
             feast: feast ? { name: text.feast(feast.id), when: whenLabel(feast, text), ongoing: feast.ongoing, days: feast.days } : null
         };
     }

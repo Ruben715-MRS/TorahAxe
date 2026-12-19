@@ -15,7 +15,9 @@ public class WidgetBridgePlugin: CAPPlugin, CAPBridgedPlugin {
     public let jsName = "WidgetBridge"
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "setData", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "takeRoute", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "takeRoute", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "prayerActivitiesStatus", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "setPrayerActivities", returnType: CAPPluginReturnPromise)
     ]
 
     // À garder identiques à TorahAxeWidgets/TodayData.swift (WidgetShared).
@@ -50,9 +52,26 @@ public class WidgetBridgePlugin: CAPPlugin, CAPBridgedPlugin {
         do {
             try data.write(to: dir.appendingPathComponent(Self.dataFile), options: .atomic)
             WidgetCenter.shared.reloadAllTimelines()
+            Task { @MainActor in await PrayerActivityCoordinator.shared.refresh() }
             call.resolve()
         } catch {
             call.reject("Écriture des données du widget impossible", nil, error)
+        }
+    }
+
+    @objc func prayerActivitiesStatus(_ call: CAPPluginCall) {
+        Task { @MainActor in
+            let status = PrayerActivityCoordinator.shared.status
+            call.resolve(status.mapValues { $0 as Any })
+        }
+    }
+
+    @objc func setPrayerActivities(_ call: CAPPluginCall) {
+        guard let enabled = call.getBool("enabled") else { call.reject("Réglage absent"); return }
+        Task { @MainActor in
+            await PrayerActivityCoordinator.shared.setEnabled(enabled)
+            let status = PrayerActivityCoordinator.shared.status
+            call.resolve(status.mapValues { $0 as Any })
         }
     }
 

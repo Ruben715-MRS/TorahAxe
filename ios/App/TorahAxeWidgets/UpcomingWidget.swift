@@ -1,5 +1,6 @@
 import SwiftUI
 import WidgetKit
+import UIKit
 
 // T9 « À venir » (petit, moyen, écran verrouillé) : les prochaines fêtes et les jeûnes, avec le compte à rebours, et la fenêtre de Birkat
 // haLévana (il faut un lieu). Toucher ouvre le calendrier hébraïque de l'app.
@@ -63,16 +64,7 @@ struct UpcomingView: View {
         } else {
             switch family {
             case .accessoryRectangular:
-                VStack(alignment: .leading, spacing: 0) {
-                    if let f = feasts.first {
-                        Text(f.item.name).font(.headline).widgetAccentable().lineLimit(1)
-                        Text(f.when).font(.caption)
-                    }
-                    if let l = levanaText {
-                        Text("Lévana : \(l)").font(.caption).lineLimit(1)
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
+                LockEventsRectangular(entry: entry)
             case .systemMedium:
                 HStack(alignment: .top, spacing: 14) {
                     VStack(alignment: .leading, spacing: 5) {
@@ -151,6 +143,114 @@ struct UpcomingView: View {
             .textCase(.uppercase)
             .axeGold()
             .lineLimit(1)
+    }
+}
+
+private struct LockEventsRectangular: View {
+    let entry: TodayEntry
+
+    private var events: [TodayFile.LockEvent] {
+        if let events = entry.period?.lockEvents { return events }
+        // Les données des anciennes versions restent lisibles jusqu'à la prochaine ouverture de l'app.
+        if let event = entry.period?.feast {
+            return [.init(id: "", name: event.name, days: event.days, day: event.ongoing ? 1 : 0, total: 1)]
+        }
+        return []
+    }
+
+    private var tahanoun: String? {
+        guard let period = entry.period else { return nil }
+        if period.tachanun == "no" { return "Sans Tahanoun" }
+        if period.tachanun == "morning", period.weekday != 5 { return "Sans Tahanoun à Minha" }
+        return nil
+    }
+
+    private var omer: Int? {
+        guard let count = entry.period?.omer, (1...49).contains(count) else { return nil }
+        return count
+    }
+
+    private var detailCount: Int {
+        min(2, (events.count > 1 ? 1 : 0) + (omer != nil ? 1 : 0) + (tahanoun != nil ? 1 : 0))
+    }
+
+    private var showSecond: Bool { events.count > 1 && (omer == nil || tahanoun == nil) }
+
+    @ViewBuilder
+    var body: some View {
+        if entry.state != .ready || events.isEmpty {
+            TodayMessageView(state: .stale, family: .accessoryRectangular)
+        } else if let event = events.first {
+            GeometryReader { geometry in
+                let size = max(18, min(geometry.size.height - 2, geometry.size.height - CGFloat(detailCount) * 14 - 2))
+                VStack(alignment: .leading, spacing: 1) {
+                    HStack(spacing: 5) {
+                        FestivalIcon(id: event.id)
+                            .frame(width: size, height: size)
+                            .id("\(event.id)-\(event.days == 0)")
+                            .transition(event.id == "roch-hodech" ? .scale(scale: 1.5).combined(with: .opacity) : .opacity)
+                        VStack(alignment: .leading, spacing: 0) {
+                            Text(event.name).font(.caption.weight(.semibold)).lineLimit(detailCount == 0 ? 2 : 1).minimumScaleFactor(0.65)
+                            Text(event.countdown).font((detailCount == 2 ? Font.headline : .title3).weight(.bold).monospacedDigit())
+                                .lineLimit(1).minimumScaleFactor(0.7)
+                        }
+                        Spacer(minLength: 0)
+                    }
+                    .widgetAccentable()
+                    if showSecond, let second = events.dropFirst().first {
+                        eventLine(second)
+                    }
+                    if let omer, !showSecond || tahanoun == nil {
+                        detail(icon: "omer", label: "Omer", value: "\(omer)/49")
+                    }
+                    if let tahanoun {
+                        HStack(spacing: 3) {
+                            Image(systemName: "book.closed").font(.caption2)
+                            Text(tahanoun).font(.caption2.weight(.medium)).lineLimit(1).minimumScaleFactor(0.65)
+                            Spacer(minLength: 0)
+                        }
+                    }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                .animation(.easeInOut(duration: 1), value: event.id + String(event.days == 0))
+                .animation(.easeInOut(duration: 0.3), value: detailCount)
+            }
+        }
+    }
+
+    private func eventLine(_ event: TodayFile.LockEvent) -> some View {
+        detail(icon: event.id, label: event.name, value: event.countdown)
+    }
+
+    private func detail(icon: String, label: String, value: String) -> some View {
+        HStack(spacing: 3) {
+            FestivalIcon(id: icon).frame(width: 14, height: 13)
+            Text(label).lineLimit(1).minimumScaleFactor(0.65)
+            Spacer(minLength: 1)
+            Text(value).monospacedDigit().fontWeight(.semibold).lineLimit(1)
+        }
+        .font(.caption2)
+    }
+}
+
+private struct FestivalIcon: View {
+    let id: String
+
+    private var assetName: String {
+        switch id {
+        case "pessah_ch": return "hol-pessah"
+        case "souccot_ch": return "hol-souccot"
+        case "tichabav": return "ticha-beav"
+        default: return id
+        }
+    }
+
+    var body: some View {
+        if let image = UIImage(named: "calendar-\(assetName)") {
+            Image(uiImage: image).renderingMode(.template).resizable().scaledToFit()
+        } else {
+            Image(systemName: "sparkles").resizable().scaledToFit()
+        }
     }
 }
 

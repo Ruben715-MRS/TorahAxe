@@ -1,0 +1,106 @@
+import ActivityKit
+import AppIntents
+import SwiftUI
+import WidgetKit
+
+struct PrayerActivityWidget: Widget {
+    var body: some WidgetConfiguration {
+        ActivityConfiguration(for: PrayerActivityAttributes.self) { context in
+            PrayerActivityCard(context: context)
+                .activityBackgroundTint(Color(red: 0.08, green: 0.14, blue: 0.19))
+                .activitySystemActionForegroundColor(.white)
+                .widgetURL(WidgetShared.zmanimURL)
+        } dynamicIsland: { context in
+            DynamicIsland {
+                DynamicIslandExpandedRegion(.leading) {
+                    Text(context.attributes.name).font(.headline)
+                }
+                DynamicIslandExpandedRegion(.trailing) {
+                    PrayerActivityTimer(context: context).font(.title2.monospacedDigit().weight(.bold))
+                }
+                DynamicIslandExpandedRegion(.bottom) {
+                    HStack {
+                        Text("Fin à \(context.attributes.deadlineLabel)").font(.caption)
+                        Spacer()
+                        finishButton(context.attributes, stale: context.isStale)
+                    }
+                }
+            } compactLeading: {
+                Image(systemName: "clock")
+                    .foregroundStyle(PrayerActivityTimer.tint(context))
+            } compactTrailing: {
+                PrayerActivityTimer(context: context).font(.caption2.monospacedDigit().weight(.bold))
+            } minimal: {
+                Image(systemName: "clock").foregroundStyle(PrayerActivityTimer.tint(context))
+            }
+            .widgetURL(WidgetShared.zmanimURL)
+            .keylineTint(PrayerActivityTimer.tint(context))
+        }
+    }
+}
+
+@MainActor
+private func finishButton(_ attributes: PrayerActivityAttributes, stale: Bool) -> some View {
+    Button(intent: FinishPrayerIntent(prayerID: attributes.prayerID)) {
+        Label(stale ? "Fermer" : "Prière terminée", systemImage: "checkmark")
+            .font(.caption.weight(.semibold))
+    }
+    .buttonStyle(.bordered)
+    .tint(.white)
+}
+
+private struct PrayerActivityCard: View {
+    let context: ActivityViewContext<PrayerActivityAttributes>
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("TorahAxe").font(.caption.weight(.semibold))
+                Spacer()
+                Text(context.isStale ? "Horaire dépassé" : "Temps restant").font(.caption)
+            }
+            HStack(alignment: .center) {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(context.attributes.name).font(.headline)
+                    Text("Fin à \(context.attributes.deadlineLabel)").font(.subheadline)
+                }
+                Spacer(minLength: 8)
+                PrayerActivityTimer(context: context)
+                    .font(.system(size: 32, weight: .bold, design: .rounded).monospacedDigit())
+                    .lineLimit(1).minimumScaleFactor(0.7)
+            }
+            if !context.isStale {
+                ProgressView(timerInterval: context.attributes.countdownStart...context.attributes.deadline,
+                             countsDown: true) { EmptyView() } currentValueLabel: { EmptyView() }
+                    .tint(PrayerActivityTimer.tint(context))
+            }
+            HStack { Spacer(); finishButton(context.attributes, stale: context.isStale) }
+        }
+        .foregroundStyle(Color.white)
+        .padding(16)
+    }
+}
+
+private struct PrayerActivityTimer: View {
+    let context: ActivityViewContext<PrayerActivityAttributes>
+
+    static func tint(_ context: ActivityViewContext<PrayerActivityAttributes>) -> Color {
+        if context.isStale { return .secondary }
+        return context.state.urgent ? Color(red: 1, green: 0.46, blue: 0.46) : Color(red: 1, green: 0.72, blue: 0.35)
+    }
+
+    var body: some View {
+        Group {
+            if context.isStale {
+                Text("00:00")
+            } else if context.state.urgent {
+                Text(timerInterval: context.attributes.countdownStart...context.attributes.deadline,
+                     pauseTime: context.attributes.deadline, countsDown: true, showsHours: false)
+            } else {
+                Text(.currentDate, format: .timer(countingDownIn: context.attributes.countdownStart..<context.attributes.deadline,
+                     showsHours: false, maxPrecision: .seconds(60)))
+            }
+        }
+        .foregroundStyle(Self.tint(context))
+    }
+}

@@ -26,6 +26,19 @@ struct TodayFile: Decodable {
         let days: Int
     }
 
+    struct LockEvent: Decodable, Hashable {
+        let id: String
+        let name: String
+        let days: Int
+        let day: Int
+        let total: Int
+
+        var countdown: String {
+            if days > 0 { return "J−\(days)" }
+            return total > 1 ? "J\(day)/\(total)" : "J0"
+        }
+    }
+
     // Un jour hébraïque, de la sortie des étoiles de la veille à celle du jour (instants en millisecondes UTC).
     struct Period: Decodable {
         let start: Double
@@ -42,6 +55,7 @@ struct TodayFile: Decodable {
         let omer: Int?                // le jour du compte de l'Omer (1 → 49), 0 hors de la période
         let omerText: String?         // « 23 jours, soit 3 semaines et 2 jours »
         let hilloulot: [HilloulaName]?
+        var lockEvents: [LockEvent]? = nil
     }
 
     struct HilloulaName: Decodable, Hashable {
@@ -261,6 +275,11 @@ struct TodayFile: Decodable {
         return nil
     }
 
+    // Le rectangle de l'écran verrouillé passe directement à la prochaine prière, même avant son début.
+    func priorityPrayer(at date: Date) -> Tefila? {
+        tefilot?.first { $0.endDate > date }
+    }
+
     // Tous les instants où un widget change d'aspect.
     var changeDates: [Date] {
         var ms: [Double] = zmanim.map(\.at)
@@ -336,7 +355,8 @@ struct TodayEntry: TimelineEntry {
             hebrew: "9 Kislev 5787", hebrewShort: "9 Kislev", hebrewLetters: "ט׳ כסלו",
             parasha: "Vayétsé", parashaHe: "ויצא", tachanun: "yes", tachanunLabel: "Avec Tahanoun",
             feast: TodayFile.Feast(name: "Hanouka", when: "Dans 16 jours", ongoing: false, days: 16),
-            omer: 0, omerText: nil, hilloulot: []
+            omer: 0, omerText: nil, hilloulot: [],
+            lockEvents: [.init(id: "hanouka", name: "Hanouka", days: 16, day: 0, total: 8)]
         )
         let study = TodayFile.Study(
             daf: TodayFile.StudyItem(text: "Arakhin 2", sub: "Jours restants dans le traité : 32", he: "ערכין ב׳"),
@@ -362,6 +382,7 @@ struct TodayEntry: TimelineEntry {
 }
 
 struct TodayProvider: TimelineProvider {
+    var prayerThresholds = false
     func placeholder(in context: Context) -> TodayEntry { .sample }
 
     func getSnapshot(in context: Context, completion: @escaping (TodayEntry) -> Void) {
@@ -382,6 +403,14 @@ struct TodayProvider: TimelineProvider {
         let horizon = now.addingTimeInterval(36 * 3600)
         var dates: Set<Date> = [now]
         for d in file.changeDates where d > now && d <= horizon { dates.insert(d) }
+        if prayerThresholds {
+            for prayer in file.tefilot ?? [] {
+                for interval in [3600.0, 600.0] {
+                    let threshold = prayer.endDate.addingTimeInterval(-interval)
+                    if threshold >= prayer.startDate && threshold > now && threshold <= horizon { dates.insert(threshold) }
+                }
+            }
+        }
         let entries = dates.sorted().prefix(80).map { TodayEntry.make(from: file, at: $0) }
         let last = entries.last?.date ?? now
         completion(Timeline(entries: Array(entries), policy: .after(max(last, now.addingTimeInterval(15 * 60)))))
