@@ -409,7 +409,6 @@ function plansDrawSetup() {
             plansDrawSetup();
         };
         body.appendChild(sel);
-        body.appendChild(sefButton('btn btn-secondary', t('plans.cancel'), plansSetupBack));
         return;
     }
 
@@ -519,7 +518,7 @@ function plansDrawSetup() {
         body.appendChild(siyoum);
         body.appendChild(sefEl('p', 'tool-small', t('plans.study_days', { n: per.days })));
 
-        const go = sefButton('btn plan-go', t('plans.start'), () => {
+        const go = sefButton('settings-link-btn plan-go', t('plans.start'), () => {
             const plan = plansDraft(s, src.total, start);
             plan.title = src.title;
             plansPut(plan);
@@ -530,7 +529,6 @@ function plansDrawSetup() {
             if (typeof homeRefresh === 'function') homeRefresh();
         });
         body.appendChild(go);
-        body.appendChild(sefButton('btn btn-secondary', t('plans.cancel'), plansSetupBack));
         body.appendChild(sefEl('p', 'tool-small', t('plans.note')));
     });
 }
