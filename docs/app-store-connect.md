@@ -12,7 +12,7 @@ Siddour, Zmanim, étude et jeux
 
 ## Texte promotionnel (170)
 
-Nouveau : une citation de sage chaque jour, le ‘Hafets ‘Haïm en 144 jours, le Malbim sur la Torah, le Tikoun Haklali et la Michna en français. Siddour, Zmanim, jeux.
+Touchez un mot de la Bible : analyse grammaticale et traduction. Sources cliquables, Talmud en page classique, jeûnes détaillés. Siddour, Zmanim, jeux.
 
 ## Description (4 000)
 
@@ -60,6 +60,60 @@ VOS DONNÉES RESTENT CHEZ VOUS
 Pas de compte, pas de publicité, aucune collecte : tout est gardé sur votre appareil, et presque tout fonctionne sans connexion.
 
 TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre rav.
+
+## Version 4.0.2 (build 8)
+
+- Version : 4.0.2
+- Build : 8
+- Catégorie : Référence
+- Identifiant : com.torahaxe.app
+
+## Quoi de neuf dans la version 4.0.2 (4 000)
+
+Nouveautés de la version 4.0.2
+
+Un dictionnaire qui analyse chaque mot
+• Touchez un mot du Tanakh : l'application donne sa forme, sa racine, son temps, sa personne et sa voix, avec la traduction française conjuguée (« ils les prêtèrent », « il le fera rencontrer »…).
+• Formes à suffixe reconnues (עָלֵינוּ = « sur nous »), verbes à la voix active, passive, causative ou réfléchie, et des centaines de rendus choisis un à un.
+• Le badge de fréquence d'un mot compte désormais sur tout le Tanakh.
+
+Talmud : la page comme dans l'imprimé
+• Nouvelle option « Page (tsourat ha-daf) » : la Guémara au centre, Rachi et Tossafot autour.
+• Nouvelle option « Page originale (image) », avec zoom, pour les premières pages de Berakhot. La présentation par segments reste le choix par défaut.
+
+Des sources qui s'ouvrent d'un toucher
+• Toute référence reconnue dans un texte ouvre le Tanakh, le Talmud ou la Michna : fêtes, jeûnes, textes courants, règles.
+• Liens vers le Michné Torah du Rambam, le Zohar, le Kitsour Choulhan Aroukh, le 'Hinoukh, le Tanya, Messilat Yécharim et le Kuzari, avec défilement jusqu'au paragraphe cité.
+• Références sur deux chapitres, Néhémie, Esdras et 1 et 2 Chroniques.
+
+Les jeûnes, du matin à la sortie des étoiles
+• Pour chaque jeûne (10 Tévet, Guédalia, Esther, 17 Tamouz, 9 Av, Yom Kippour) : un « En bref » et un développement.
+• Nouveau réglage Zmanim : fin des jeûnes mineurs à la nuit des Guéonim ou à la sortie des étoiles (par défaut).
+• Ticha Béav : le jeûne se termine à la sortie complète des étoiles, comme Chabbat.
+• Minha de jeûne : demi-Kaddich après Achré, « El érekh apayim » avant la sortie du séfer Torah, lecture de la Torah et Haftara réunies sous un seul titre, Kaddich entier dans l'encadré « Avec minyan ».
+
+Siddour
+• Barékhou : l'encadré « Avec minyan » inclut la réponse et les bénédictions de la Torah.
+• Anénou de l'officiant : estompé et marqué « on saute » hors du mode Officiant.
+• Consigne « trois pas en arrière » après le Kaddich, sur sa propre ligne.
+
+Widgets et activités en direct
+• Widgets : dix widgets, rectangles « À venir » et « Fin de la téfila » plus lisibles sur l'écran verrouillé.
+• Activités en direct : changer le réglage repart de zéro.
+• Compte à rebours des dix dernières minutes au même format que le reste, avec les secondes en alerte.
+
+Et aussi
+• Sages : « Jusqu'à nos jours » est le choix par défaut.
+• Espaces insécables avant les unités et autour des guillemets.
+• Corrections et nombreuses améliorations.
+
+TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre rav.
+
+## Notes pour l'équipe (à ne pas coller dans App Store Connect)
+
+- Dans la description, la rubrique WIDGETS mentionne encore « le prochain horaire », retiré en 4.0.2 : retirer ces trois mots.
+- Ajouter dans LES TEXTES : « Touchez un mot du Tanakh pour son analyse grammaticale. »
+- Notes de version : « Quoi de neuf » est limité à 4 000 caractères ; le texte ci-dessus en fait moins de 3 000.
 
 ## Quoi de neuf dans la version 3.1 (4 000)
 
