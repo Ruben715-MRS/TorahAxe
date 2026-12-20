@@ -3476,7 +3476,7 @@ function sdElulToHoshanaRabba(c) {
 
 // Ce qui se dit avec un minyan (Kaddich, Qédoucha) : dans un bloc gris, marqué « Avec minyan ».
 const SD_KADDICH_START = /^(.{0,45}[ )])?יתגדל ויתקדש/;
-const SD_KADDICH_NEXT = /^(תתקבל|יהא שלמא|על ישראל ועל רבנן|עושה שלום)/;
+const SD_KADDICH_NEXT = /^(תתקבל|יהא שלמא|על ישראל ועל רבנן|עושה שלום|בעלמא די ברא|בחייכון וביומיכון|יהא שמיה רבא|לעלא מן כל|לעילא מן כל)/;
 // Une consigne pour celui qui prie seul : lecture avec les téamim, ou l'encart « El Mélekh néeman » (texte hébreu en tête).
 // Maison en deuil : quel psaume (49 ou 16) ? Arvit relève du jour hébraïque qui commence : entre la chkia et la sortie des étoiles, c'est déjà celui de demain.
 function sdMourningPsalmFor(sectionId) {
@@ -4802,6 +4802,12 @@ function sdRenderSection(section) {
         if (SiddurCore.parseRangeId(section.id).base === 'rh-hallel' && !byHeader[i] && /^וידבר יהוה אל משה לאמר צו את בני ישראל/.test(bares[i])) {
             out.appendChild(sdReadingButton());
             i++; continue;
+        }
+        // Minha d'un jeûne public : le texte de Vayé'hal (trois montées) est remplacé par le bouton « Lecture de la Torah », comme à Chaharit.
+        if (section.id === 'tichabav-minha-sefer-torah' && !byHeader[i] && /^ויחל משה את פני/.test(bares[i])) {
+            out.appendChild(sdReadingButton());
+            while (i < bares.length && !byHeader[i] && /^(ויחל משה את פני|ויאמר יהוה אל משה פסל לך|ויפסל שני לחת)/.test(bares[i])) i++;
+            continue;
         }
         const g = byHeader[i];
         if (!g) {
