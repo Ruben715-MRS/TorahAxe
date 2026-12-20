@@ -2,12 +2,12 @@
 // === TORAHAXE — DICTIONNAIRE HÉBREU : L'ANALYSE GRAMMATICALE DU TEXTE DE LA TORAH (prototype), sans DOM ===
 // =========================================================================
 // Le texte de la Torah est analysé mot à mot par l'Open Scriptures Hebrew Bible (morphhb, CC BY 4.0) : pour chaque mot, ses préfixes, son radical (numéro de Strong) et son suffixe,
-// avec le code grammatical (« Ncmsc » : nom commun masculin singulier construit). scripts/lexicon/morph.js en tire data/lexicon/morph-torah.json : une forme écrite → ses analyses,
-// la plus fréquente d'abord, chacune écrite « préfixe:lettre/…/Strong:code/…/:code du suffixe » (par exemple « l:R/4327:Ncmsc/:Sp3ms » pour לְמִינוֹ « selon son espèce »).
+// avec le code grammatical (« Ncmsc » : nom commun masculin singulier construit). scripts/lexicon/morph.js en tire data/lexicon/morph-torah.json : une forme écrite → ses analyses,
+// la plus fréquente d'abord, chacune écrite « préfixe:lettre/…/Strong:code/…/:code du suffixe » (par exemple « l:R/4327:Ncmsc/:Sp3ms » pour לְמִינוֹ « selon son espèce »).
 // Ce module lit une analyse et en tire { form, fr (le sens de la forme entière), label (la grammaire, pour les verbes), entry, name, tr, pos, bare }. `bare` : la forme est celle du
 // dictionnaire elle-même (pas de préfixe, de suffixe, de pluriel…) : l'écran garde alors sa fiche habituelle.
 // Les noms et les prépositions se traduisent en entier (mêmes règles que js/lexiconSuffixCore.js) ; pour un verbe, on donne l'infinitif du dictionnaire et la grammaire
-// (« Qal · récit (inaccompli consécutif) · 3e pers. masc. sing. »), jamais une conjugaison française devinée.
+// (« Qal · récit (inaccompli consécutif) · 3e pers. masc. sing. »), jamais une conjugaison française devinée.
 
 (function (root, factory) {
     if (typeof module === 'object' && typeof module.exports === 'object') module.exports = factory(require('./lexiconCore.js'), require('./lexiconSuffixCore.js'));
@@ -45,8 +45,8 @@
 
     function stripNote(fr) { return String(fr || '').replace(/\s*\([^)]*\)/g, '').trim(); }
 
-    // « sa/son », « le/la » : le genre du mot FRANÇAIS (voir js/lexiconSuffixCore.js).
-    // `def` : défini (le, la, les) ; `indef` : après une préposition sans article (« dans un commencement ») ; sinon rien.
+    // « sa/son », « le/la » : le genre du mot FRANÇAIS (voir js/lexiconSuffixCore.js).
+    // `def` : défini (le, la, les) ; `indef` : après une préposition sans article (« dans un commencement ») ; sinon rien.
     function article(entry, base, plural, def, indef) {
         if (!def && !indef) return '';
         var g = Suffix.genderOf(entry, base);
@@ -55,14 +55,14 @@
         if (def) return g === 'f' ? 'la ' : g === 'm' ? 'le ' : 'le/la ';
         return g === 'f' ? 'une ' : g === 'm' ? 'un ' : 'un(e) ';
     }
-    // « à » + « le » → « au », « de » + « les » → « des » …
+    // « à » + « le » → « au », « de » + « les » → « des » …
     function contract(prep, art) {
         if (prep === 'à') { if (art === 'le ') return 'au '; if (art === 'les ') return 'aux '; }
         if (prep === 'de') { if (art === 'le ') return 'du '; if (art === 'les ') return 'des '; if (art === "l\u2019") return "de l\u2019"; }
         return null;
     }
 
-    // Une analyse « préfixe:lettre/…/Strong:code/…/:code » → { prefixes: [lettres], stem: { strong, code } | null, suffix: code | null }.
+    // Une analyse « préfixe:lettre/…/Strong:code/…/:code » → { prefixes: [lettres], stem: { strong, code } | null, suffix: code | null }.
     function parse(analysis) {
         var out = { prefixes: [], stem: null, suffix: null };
         String(analysis).split('/').forEach(function (seg) {

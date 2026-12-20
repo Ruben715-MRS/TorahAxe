@@ -2,7 +2,7 @@
 
 `morph.js` génère `data/lexicon/morph-torah.json` (prototype : la Torah seule) à partir de l'Open Scriptures Hebrew Bible
 (morphhb, licence CC BY 4.0, déjà utilisé par `scripts/dictionaries/`). Pour chaque mot écrit : ses analyses, la plus fréquente
-d'abord, chacune « préfixe:lettre/…/Strong:code/…/:code du suffixe ». La lecture (sens français de la forme entière) est dans
+d'abord, chacune « préfixe:lettre/…/Strong:code/…/:code du suffixe ». La lecture (sens français de la forme entière) est dans
 `js/lexiconMorphCore.js`, l'affichage dans `js/app/reader-lookup.js`.
 
 ```

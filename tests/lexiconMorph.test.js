@@ -40,7 +40,7 @@ test('morph : un verbe donne son infinitif et sa grammaire, jamais une conjugais
     assert.strictEqual(M.analyze('שָׁמְעוּ', data)[0].label, 'Qal \u00b7 accompli \u00b7 3e pers. com. plur.');
 });
 
-test('morph : un mot tel qu\u2019il est au dictionnaire est « bare » (la fiche habituelle reste)', () => {
+test('morph : un mot tel qu\u2019il est au dictionnaire est « bare » (la fiche habituelle reste)', () => {
     assert.strictEqual(M.analyze('בָּרָא', data)[0].bare, true);
     assert.strictEqual(M.analyze('יִשְׂרָאֵל', data)[0].bare, true);
     assert.strictEqual(M.analyze('כִּי', data)[0].bare, true);
@@ -56,7 +56,7 @@ test('morph : la cantillation, le maqaf et les mots inconnus', () => {
     assert.strictEqual(M.analyze('עָלֵינוּ', null), null);
 });
 
-test('morph : chaque analyse de la Torah se lit sans erreur (pas de rendu vide ni « undefined »)', () => {
+test('morph : chaque analyse de la Torah se lit sans erreur (pas de rendu vide ni « undefined »)', () => {
     let read = 0, total = 0;
     Object.keys(data.forms).forEach(k => data.forms[k].split(' ').forEach(an => {
         total++;
