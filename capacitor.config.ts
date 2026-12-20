@@ -19,6 +19,10 @@ const config: CapacitorConfig = {
     allowsLinkPreview: false,
     handleApplicationURL: true
   },
+  android: {
+    backgroundColor: '#F2F4F7',
+    allowMixedContent: false
+  },
   experimental: {
     ios: {
       spm: {
@@ -45,6 +49,10 @@ const config: CapacitorConfig = {
     StatusBar: {
       style: 'DEFAULT',
       overlaysWebView: true
+    },
+    LocalNotifications: {
+      smallIcon: 'ic_stat_torahaxe',
+      iconColor: '#001a4b'
     },
     Haptics: {
       enabled: true
