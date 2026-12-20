@@ -4832,9 +4832,17 @@ function sdRenderSection(section) {
         const anenou = /^עננו/.test(bares[g.from]) && g.atoms.some(x => /fast/.test(x));
         const name = anenou ? (indFast ? '\'Anénou (jour de jeûne)' : g.atoms.indexOf('fastPublic') !== -1 && g.atoms.length === 1 ? '\'Anénou de l\'officiant (jeûne public)' : label) : label;
         const hallelFinal = isHallel && sdRite() === 'sefarade' && g.atoms.indexOf('hallelFull') !== -1 && /^יהללוך/.test(bares[g.from]);
-        out.appendChild(sdVarBlock(g.atoms, name, bodyText, hallelFinal
+        const officiantOnly = anenou && !indFast && g.atoms.length === 1 && g.atoms[0] === 'fastPublic';   // 'Anénou de la répétition : dit par l'officiant seul
+        const varBlock = sdVarBlock(g.atoms, name, bodyText, hallelFinal
             ? host => { const hb = sdMinyanBox(SiddurMinyanCore.HALLEL_FINAL, sdHallelKind() === 'half' ? 'half' : 'full'); hb.appendChild(sdHallelFinalNote('sefarade')); sdAppendSegs(hb, g.from, g.to, bares, byHeader, seg); host.appendChild(hb); }
-            : host => sdAppendSegs(host, g.from, g.to, bares, byHeader, seg), indFast ? 'fold-ind' : undefined));
+            : host => sdAppendSegs(host, g.from, g.to, bares, byHeader, seg), indFast ? 'fold-ind' : undefined);
+        // Avec minyan ou seul, on saute ce passage (seul l'officiant le dit) : il reste dans le livre, estompé et marqué, comme les autres passages qu'on saute.
+        if (officiantOnly && sdRole() !== 'officiant' && varBlock.classList && varBlock.classList.contains('sd-var')) {
+            varBlock.classList.add('sd-minyan', 'is-skipped');
+            const vh = varBlock.querySelector('.sd-var-head');
+            if (vh) vh.appendChild(sdEl('span', 'sd-minyan-skip', 'On saute (l\'officiant le dit)'));
+        }
+        out.appendChild(varBlock);
         // 9 Av (Minha) : ce jour-là, la conclusion ordinaire qui suit est repliée.
         if (g.atoms.indexOf('tishaBav') !== -1 && SiddurCore.evaluate(g.atoms, sdCtx) === 'on' && g.to + 1 < trees.length && /^ברוך אתה .*בונה ירושלים/.test(bares[g.to + 1])) {
             const k = g.to + 1;
