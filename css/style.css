@@ -19240,6 +19240,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .home-fast-card .fast-ring-center small { font-size: .7rem; }
 .fast-phase { text-align: center; margin: 0; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; opacity: .8; }
 .fast-times { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border-soft); }
+.fast-end-seg { margin: 10px 0 0; } .fast-end-seg .zm-seg-btn { min-height: 44px; font-size: 14px; }
 .fast-time { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 .fast-time b { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
 

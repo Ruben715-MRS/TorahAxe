@@ -87,6 +87,22 @@ function fastRing(s, forCard) {
     return wrap;
 }
 
+// Les deux boutons de l'heure de fin des jeûnes mineurs (le même réglage que Fin des jeûnes mineurs des Zmanim).
+function fastEndChoice() {
+    const current = (zmStoredOpts().fastEnd) === 'stars' ? 'stars' : 'gueonim';
+    const seg = fastEl('div', 'zm-seg fast-end-seg');
+    seg.setAttribute('role', 'group');
+    seg.setAttribute('aria-label', t('fast.end_choice'));
+    ['gueonim', 'stars'].forEach(id => {
+        const b = fastEl('button', 'zm-seg-btn' + (id === current ? ' is-on' : ''), t('fast.end_' + id));
+        b.type = 'button';
+        b.setAttribute('aria-pressed', id === current ? 'true' : 'false');
+        b.onclick = () => { zmSetStoredOpt('fastEnd', id); fastRender(); };
+        seg.appendChild(b);
+    });
+    return seg;
+}
+
 function openFast(fromScreen) {
     fastReturn = fromScreen || 'screen-main';
     showScreen('screen-fast', 'forward');
@@ -190,6 +206,8 @@ function fastRender() {
         row(t(s.id === 'kippour' ? 'fast.start_candles' : s.eveStart ? 'fast.start_eve' : 'fast.start_dawn'), fastTime(s, s.start));
         row(t(s.id === 'kippour' ? 'fast.end_kippour' : 'fast.end'), fastTime(s, s.end));
         body.appendChild(times);
+        // Jeûnes mineurs seulement : l'heure de fin (nuit des Guéonim ou sortie des étoiles). Yom Kippour et le 9 Av ont leur propre règle.
+        if (s.id !== 'kippour' && s.id !== 'tichabav' && typeof zmSetStoredOpt === 'function') body.appendChild(fastEndChoice());
         body.appendChild(fastEl('p', 'han-note', t('fast.times_note')));
     } else {
         body.appendChild(fastEl('p', 'han-note', t('fast.no_place')));

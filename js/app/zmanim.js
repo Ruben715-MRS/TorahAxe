@@ -99,6 +99,15 @@ function zmLoad() {
     });
 }
 
+// Change une opinion depuis un autre écran (l'écran des jeûnes) : même effet que dans Opinions et réglages.
+function zmSetStoredOpt(key, value) {
+    const opts = zmStoredOpts();
+    if (value === ZmanimCore.DEFAULTS[key]) delete opts[key]; else opts[key] = value;
+    zmOpts = opts;
+    zmWrite(ZM_KEYS.opts, zmOpts);
+    if (typeof zmResched === 'function') zmResched();
+}
+
 // Les opinions enregistrées, lues sans toucher au lieu courant ni aux réglages chargés (pour l'accueil et le Siddour).
 function zmStoredOpts() {
     const stored = zmRead(ZM_KEYS.opts, {});
