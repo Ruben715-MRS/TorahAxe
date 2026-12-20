@@ -47,6 +47,16 @@
 	<string>La caméra sert de miroir pour bien placer vos téfilines et à lire le QR code d’une sauvegarde. L’image reste sur votre téléphone : rien n’est enregistré ni envoyé.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Votre position sert à calculer les horaires (Zmanim) de l'endroit où vous êtes et la direction de Jérusalem. Elle reste sur votre appareil.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>com.torahaxe.app.prayer-activities</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

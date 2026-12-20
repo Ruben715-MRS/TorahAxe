@@ -11,7 +11,7 @@ struct TefilaWidget: Widget {
     let kind = "TorahAxeTefila"
 
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: kind, provider: TodayProvider()) { entry in
+        StaticConfiguration(kind: kind, provider: TodayProvider(prayerThresholds: true)) { entry in
             TefilaView(entry: entry)
         }
         .configurationDisplayName("Fin de la téfila")
@@ -79,17 +79,30 @@ struct TefilaView: View {
     private var content: some View {
         if entry.state == .ready, !entry.hasPlace {
             noPlace
+        } else if family == .accessoryRectangular, entry.state == .ready {
+            if let prayer = entry.file?.priorityPrayer(at: entry.date) {
+                TefilaPriorityRectangular(prayer: prayer, date: entry.date,
+                    following: entry.file?.tefilot?.first { $0.start > prayer.start && $0.endDate > entry.date })
+            } else if entry.file == nil {
+                TefilaPriorityRectangular(prayer: Self.samplePrayer, date: entry.date, following: nil)
+            } else {
+                TodayMessageView(state: .stale, family: family)
+            }
         } else if entry.state != .ready || display == nil {
             TodayMessageView(state: entry.state == .ready ? .stale : entry.state, family: family)
         } else if let d = display {
             switch family {
             case .accessoryCircular: TefilaCircular(d: d)
-            case .accessoryRectangular: TefilaRectangular(d: d)
             case .accessoryInline: TefilaInline(d: d)
             default: TefilaSmall(d: d)
             }
         }
     }
+
+    private static let samplePrayer = TodayFile.Tefila(
+        key: "shacharit", name: "Chaharit", start: Date().addingTimeInterval(-3600).timeIntervalSince1970 * 1000,
+        startTime: "07:08", end: Date().addingTimeInterval(45 * 60).timeIntervalSince1970 * 1000,
+        endLabel: "Fin de la Téfila", endTime: "11:00", late: nil)
 
     @ViewBuilder
     private var noPlace: some View {
@@ -104,6 +117,64 @@ struct TefilaView: View {
         default:
             PlaceNeededView()
         }
+    }
+}
+
+// Le rectangle prioritaire : limite fixe, compte à rebours pendant la dernière heure, puis prochaine prière.
+struct TefilaPriorityRectangular: View {
+    let prayer: TodayFile.Tefila
+    let date: Date
+    let following: TodayFile.Tefila?
+
+    private var waiting: Bool { date < prayer.startDate }
+    private var remaining: TimeInterval { prayer.endDate.timeIntervalSince(date) }
+    private var counting: Bool { !waiting && remaining <= 3600 && remaining > 0 }
+    private var urgent: Bool { counting && remaining <= 600 }
+    private var range: ClosedRange<Date> { max(prayer.startDate, prayer.endDate.addingTimeInterval(-3600))...prayer.endDate }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack(spacing: 3) {
+                Text(waiting ? "\(prayer.name) dès" : "Fin \(prayer.name)")
+                    .font(.caption.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
+                Spacer(minLength: 0)
+                if counting { Text(prayer.endTime).font(.caption.weight(.semibold).monospacedDigit()) }
+            }
+            HStack(spacing: 4) {
+                if counting {
+                    if urgent { Image(systemName: "exclamationmark.circle").font(.caption.weight(.bold)) }
+                    Group {
+                        if urgent {
+                            Text(timerInterval: range, pauseTime: prayer.endDate, countsDown: true, showsHours: false)
+                        } else {
+                            Text(.currentDate, format: .timer(countingDownIn: range.lowerBound..<range.upperBound,
+                                showsHours: false, maxPrecision: .seconds(60)))
+                        }
+                    }
+                    .font(.title2.weight(.bold).monospacedDigit()).lineLimit(1).minimumScaleFactor(0.6)
+                    .fixedSize(horizontal: true, vertical: false)
+                    ProgressView(timerInterval: range, countsDown: true) { EmptyView() } currentValueLabel: { EmptyView() }
+                        .progressViewStyle(.linear)
+                } else {
+                    Text(waiting ? prayer.startTime : prayer.endTime)
+                        .font(.title2.weight(.bold).monospacedDigit())
+                }
+            }
+            .widgetAccentable()
+            HStack(spacing: 3) {
+                if waiting {
+                    Text("Fin")
+                    Spacer(minLength: 0)
+                    Text(prayer.endTime)
+                } else if let following {
+                    Text("Puis \(following.name)")
+                    Spacer(minLength: 0)
+                    Text(following.endTime)
+                }
+            }
+            .font(.caption2.monospacedDigit()).lineLimit(1).minimumScaleFactor(0.75)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
     }
 }
 
@@ -133,35 +204,6 @@ struct TefilaCircular: View {
             }
             .padding(.horizontal, 6)
         }
-    }
-}
-
-// Écran verrouillé, rectangle : le nom et l'heure de la fin, ce que l'on attend, et le temps qui reste.
-struct TefilaRectangular: View {
-    let d: TefilaDisplay
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text(d.name)
-                    .font(.headline)
-                    .widgetAccentable()
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                Spacer(minLength: 2)
-                Text(d.time)
-                    .font(.headline.monospacedDigit())
-            }
-            Text(d.caption)
-                .font(.caption)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-            (Text("\(d.prefix) ") + Text(d.until, style: .relative))
-                .font(.caption.weight(.semibold))
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

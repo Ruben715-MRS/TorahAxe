@@ -26,6 +26,46 @@ struct TodayFile: Decodable {
         let days: Int
     }
 
+    struct LockEvent: Decodable, Hashable {
+        let id: String
+        let name: String
+        let days: Int
+        let day: Int
+        let total: Int
+
+        var countdown: String {
+            if days > 0 { return "J−\(days)" }
+            return total > 1 ? "J\(day)/\(total)" : "Aujourd’hui"
+        }
+    }
+
+    struct LockFast: Decodable, Hashable {
+        let id: String
+        let name: String
+        let dayStart: Double
+        let dayEnd: Double
+        let start: Double?
+        let end: Double?
+        let endTime: String?
+
+        func isVisible(at date: Date) -> Bool {
+            let ms = date.timeIntervalSince1970 * 1000
+            return ms >= min(dayStart, start ?? dayStart) && ms < max(dayEnd, end ?? dayEnd)
+        }
+
+        func countdown(at date: Date) -> String {
+            let ms = date.timeIntervalSince1970 * 1000
+            if let end, ms >= end { return "Terminé" }
+            guard let endTime else { return "Aujourd’hui" }
+            return ms < dayStart ? endTime : "Fin \(endTime)"
+        }
+
+        func subtitle(at date: Date) -> String? {
+            guard endTime != nil else { return nil }
+            return date.timeIntervalSince1970 * 1000 < dayStart ? "Fin demain" : "Aujourd’hui"
+        }
+    }
+
     // Un jour hébraïque, de la sortie des étoiles de la veille à celle du jour (instants en millisecondes UTC).
     struct Period: Decodable {
         let start: Double
@@ -42,6 +82,7 @@ struct TodayFile: Decodable {
         let omer: Int?                // le jour du compte de l'Omer (1 → 49), 0 hors de la période
         let omerText: String?         // « 23 jours, soit 3 semaines et 2 jours »
         let hilloulot: [HilloulaName]?
+        var lockEvents: [LockEvent]? = nil
     }
 
     struct HilloulaName: Decodable, Hashable {
@@ -206,6 +247,7 @@ struct TodayFile: Decodable {
     let appearance: String?          // auto | light | dark (Réglages › Apparence des widgets)
     let omerStart: DayLabel?
     let feasts: [UpcomingFeast]?
+    let lockFasts: [LockFast]?
     let levana: Levana?
     let hilloulotNext: [Hilloula]?
     let dates: [PersonalDate]?
@@ -261,6 +303,11 @@ struct TodayFile: Decodable {
         return nil
     }
 
+    // Le rectangle de l'écran verrouillé passe directement à la prochaine prière, même avant son début.
+    func priorityPrayer(at date: Date) -> Tefila? {
+        tefilot?.first { $0.endDate > date }
+    }
+
     // Tous les instants où un widget change d'aspect.
     var changeDates: [Date] {
         var ms: [Double] = zmanim.map(\.at)
@@ -268,6 +315,7 @@ struct TodayFile: Decodable {
         ms += (days ?? []).flatMap { [$0.start, $0.end] }
         ms += (holy ?? []).flatMap { [$0.start, $0.end].compactMap { $0 } }
         ms += (tefilot ?? []).flatMap { [$0.start, $0.end] + [$0.late?.end].compactMap { $0 } }
+        ms += (lockFasts ?? []).flatMap { [$0.dayStart, $0.dayEnd] + [$0.start, $0.end].compactMap { $0 } }
         return ms.map { Date(timeIntervalSince1970: $0 / 1000) }
     }
 }
@@ -336,7 +384,8 @@ struct TodayEntry: TimelineEntry {
             hebrew: "9 Kislev 5787", hebrewShort: "9 Kislev", hebrewLetters: "ט׳ כסלו",
             parasha: "Vayétsé", parashaHe: "ויצא", tachanun: "yes", tachanunLabel: "Avec Tahanoun",
             feast: TodayFile.Feast(name: "Hanouka", when: "Dans 16 jours", ongoing: false, days: 16),
-            omer: 0, omerText: nil, hilloulot: []
+            omer: 0, omerText: nil, hilloulot: [],
+            lockEvents: [.init(id: "hanouka", name: "Hanouka", days: 16, day: 0, total: 8)]
         )
         let study = TodayFile.Study(
             daf: TodayFile.StudyItem(text: "Arakhin 2", sub: "Jours restants dans le traité : 32", he: "ערכין ב׳"),
@@ -362,6 +411,7 @@ struct TodayEntry: TimelineEntry {
 }
 
 struct TodayProvider: TimelineProvider {
+    var prayerThresholds = false
     func placeholder(in context: Context) -> TodayEntry { .sample }
 
     func getSnapshot(in context: Context, completion: @escaping (TodayEntry) -> Void) {
@@ -382,6 +432,14 @@ struct TodayProvider: TimelineProvider {
         let horizon = now.addingTimeInterval(36 * 3600)
         var dates: Set<Date> = [now]
         for d in file.changeDates where d > now && d <= horizon { dates.insert(d) }
+        if prayerThresholds {
+            for prayer in file.tefilot ?? [] {
+                for interval in [3600.0, 600.0] {
+                    let threshold = prayer.endDate.addingTimeInterval(-interval)
+                    if threshold >= prayer.startDate && threshold > now && threshold <= horizon { dates.insert(threshold) }
+                }
+            }
+        }
         let entries = dates.sorted().prefix(80).map { TodayEntry.make(from: file, at: $0) }
         let last = entries.last?.date ?? now
         completion(Timeline(entries: Array(entries), policy: .after(max(last, now.addingTimeInterval(15 * 60)))))

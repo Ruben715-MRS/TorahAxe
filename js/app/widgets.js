@@ -103,6 +103,59 @@ function widgetThemeRender(body) {
     note.textContent = t('widgets.theme_note');
     group.append(label, seg, note);
     body.appendChild(group);
+    widgetPrayerActivitiesRender(body);
+}
+
+// Réglage natif : l'arrêt annule immédiatement les activités programmées, même sans recalcul des Zmanim.
+function widgetPrayerActivitiesRender(body) {
+    const plugin = widgetPlugin();
+    if (!plugin || typeof plugin.prayerActivitiesStatus !== 'function') return;
+    const group = document.createElement('div');
+    group.className = 'settings-group';
+    const label = document.createElement('div');
+    label.className = 'settings-label';
+    label.textContent = t('widgets.prayer_activity_label');
+    const seg = document.createElement('div');
+    seg.className = 'segmented';
+    seg.setAttribute('role', 'group');
+    seg.setAttribute('aria-label', label.textContent);
+    const note = document.createElement('p');
+    note.className = 'modal-desc';
+    const buttons = [false, true].map(enabled => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = t(enabled ? 'widgets.prayer_activity_on' : 'widgets.prayer_activity_off');
+        button.disabled = true;
+        button.onclick = async () => {
+            buttons.forEach(b => { b.disabled = true; });
+            try {
+                update(await plugin.setPrayerActivities({ enabled }));
+                if (enabled) widgetsRefresh();
+            } catch (e) {
+                note.textContent = t('widgets.prayer_activity_error');
+                buttons.forEach(b => { b.disabled = false; });
+            }
+        };
+        seg.appendChild(button);
+        return button;
+    });
+    function update(status) {
+        if (!status || !status.supported) {
+            note.textContent = t('widgets.prayer_activity_unsupported');
+            buttons.forEach(b => { b.disabled = true; });
+            return;
+        }
+        buttons.forEach((b, i) => {
+            const active = !!status.enabled === !!i;
+            b.className = active ? 'active' : '';
+            b.setAttribute('aria-pressed', String(active));
+            b.disabled = !!i && !status.authorized;
+        });
+        note.textContent = t(status.authorized ? 'widgets.prayer_activity_note' : 'widgets.prayer_activity_permission');
+    }
+    group.append(label, seg, note);
+    body.appendChild(group);
+    plugin.prayerActivitiesStatus().then(update).catch(() => { note.textContent = t('widgets.prayer_activity_error'); });
 }
 
 function widgetStudyOn(kind) {
@@ -228,6 +281,7 @@ function widgetBuild() {
         text: {
             month: (year, id) => t('tools.hcal_month_' + HC.monthLabelId(year, id)),
             feast: id => t('tools.hcal_f_' + id + '_name'),
+            roshChodesh: t('tools.hcal_roch_hodesh'),
             tachanun: { yes: t('tools.zm_tachanun'), morning: t('tools.zm_tachanun_morning'), no: t('tools.zm_no_tachanun') },
             dafSiyum: n => (n === 0 ? t('tools.zm_daf_siyum_today') : t('tools.zm_daf_siyum', { n: n })),
             tehilimDay: n => t('tools.zm_tehilim_day', { n: n }),

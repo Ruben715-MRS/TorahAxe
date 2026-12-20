@@ -157,6 +157,54 @@ test('À venir : fêtes et jeûnes, Birkat haLévana', () => {
     assert.strictEqual(W.build({ nowMs: Date.UTC(2026, 10, 20, 10, 0), days: 2 }).levana, null);   // sans lieu
 });
 
+test('écran verrouillé : Roch Hodech passe devant Hanouka les deux jours, dès la sortie des étoiles', () => {
+    const r = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 11, 9, 9), days: 4 });
+    const [before, first, second] = r.periods;
+    assert.deepStrictEqual(before.lockEvents.map(e => [e.id, e.days, e.day, e.total]), [
+        ['hanouka', 0, 5, 8], ['roch-hodech', 1, 0, 2]
+    ]);
+    assert.deepStrictEqual(first.lockEvents.map(e => [e.id, e.day, e.total]), [
+        ['roch-hodech', 1, 2], ['hanouka', 6, 8]
+    ]);
+    assert.deepStrictEqual(second.lockEvents.map(e => [e.id, e.day, e.total]), [
+        ['roch-hodech', 2, 2], ['hanouka', 7, 8]
+    ]);
+    assert.equal(first.start, before.end);
+});
+
+test('écran verrouillé : les jeûnes sont visibles et une deuxième fête éloignée est écartée', () => {
+    const r = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 11, 15, 9), days: 1 });
+    assert.deepStrictEqual(r.periods[0].lockEvents.map(e => [e.id, e.days]), [['tevet10', 5]]);
+    const fast = W.build({ nowMs: Date.UTC(2026, 11, 20, 12), days: 1 });
+    assert.equal(fast.periods[0].lockEvents[0].id, 'tevet10');
+    assert.equal(fast.periods[0].lockEvents[0].days, 0);
+});
+
+test('écran verrouillé : le 10 Tévet garde sa fin exacte pendant la journée civile', () => {
+    const r = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 11, 19, 12), days: 3,
+        text: { feast: id => id === 'tevet10' ? 'Jeûne du 10 Tévet' : id } });
+    const f = r.lockFasts.find(fast => fast.id === 'tevet10');
+    const fastEnd = r.zmanim.find(z => z.key === 'fastEnd' && z.day === '2026-12-20');
+    assert.equal(f.name, 'Jeûne du 10 Tévet');
+    assert.equal(f.end, fastEnd.at);
+    assert.equal(f.endTime, fastEnd.time);
+    assert.equal(f.dayStart, Z.localToUtc('Europe/Paris', 2026, 12, 20, 0));
+    assert.equal(f.dayEnd, Z.localToUtc('Europe/Paris', 2026, 12, 21, 0));
+    assert.ok(f.start > f.dayStart && f.end < f.dayEnd);
+    const noPlace = W.build({ nowMs: Date.UTC(2026, 11, 20, 12), days: 1 });
+    assert.equal(noPlace.lockFasts[0].endTime, null);
+});
+
+test('écran verrouillé : Kippour utilise la havdala et le 9 Av commence la veille', () => {
+    const kippour = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 8, 20, 12), days: 3 }).lockFasts.find(f => f.id === 'kippour');
+    const kippourZmanim = Z.zmanim(MARSEILLE, 2026, 9, 21, {});
+    assert.equal(kippour.end, Z.rounded(kippourZmanim, 'havdalah'));
+    assert.ok(kippour.start < kippour.dayStart);
+    const av = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 6, 22, 12), days: 3 }).lockFasts.find(f => f.id === 'tichabav');
+    assert.equal(av.start, Z.rounded(Z.zmanim(MARSEILLE, 2026, 7, 22, {}), 'shkia'));
+    assert.ok(av.start < av.dayStart);
+});
+
 test('Hilloulot : celles du jour et les prochaines', () => {
     const r = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 20, 10, 0), parashot: parashot, days: 12, hilloulot: HIL });
     const p19 = r.periods.find(p => p.hebrewShort === '19 Kislev');
