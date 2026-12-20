@@ -203,15 +203,22 @@
         return skeletonCache[key] === true;
     }
 
-    function nounGloss(entry, who, plural) {
+    // Le nom français d'une entrée, au singulier ou au pluriel : { base, noun, plural }.
+    function nounForm(entry, plural) {
         var over = NOUN_FR[entry.strong] || {};
-        if (over.custom) return over.custom[who] || null;
         var plOnly = entry.pos === 'nom m. pl.';
         var base = over.sg || entry.fr[0].replace(/\s*\([^)]*\)/g, '');
         // Un nom toujours au pluriel en hébreu (פָּנִים, אֱלֹהִים) se dit au singulier en français, sauf les eaux et les cieux.
         var isPlural = plural && !over.plAsSg && (!plOnly || !!over.pl);
         var noun = !isPlural ? base : (over.pl || (/^[a-zà-ÿœ]+$/i.test(base) ? pluralize(base) : base + ' (pluriel)'));
-        return possessive(who, genderOf(entry, base), noun, isPlural) + ' ' + noun;
+        return { base: base, noun: noun, plural: isPlural };
+    }
+
+    function nounGloss(entry, who, plural) {
+        var over = NOUN_FR[entry.strong] || {};
+        if (over.custom) return over.custom[who] || null;
+        var f = nounForm(entry, plural);
+        return possessive(who, genderOf(entry, f.base), f.noun, f.plural) + ' ' + f.noun;
     }
 
     // Les radicaux possibles d'un nom une fois le suffixe ôté : [{ key, plural }] — tel quel, sans « י » final (אָבִיו), « ת » devenu « ה » (תּוֹרָתוֹ → תּוֹרָה) ; sans la finale
@@ -337,5 +344,12 @@
         return results.length ? results : null;
     }
 
-    return { analyze: analyze, clean: clean, pluralize: pluralize, PRONOUNS: PRONOUNS };
+    // Les prépositions par numéro de Strong → leurs traductions (pour js/lexiconMorphCore.js).
+    var PREP_FR = {};
+    Object.keys(PREPOSITIONS).forEach(function (k) { PREPOSITIONS[k].forEach(function (d) { if (d.strong && !d.object && !PREP_FR[d.strong]) PREP_FR[d.strong] = d.fr; }); });
+
+    return {
+        analyze: analyze, clean: clean, plain: plain, core: core, pluralize: pluralize, nounGloss: nounGloss, nounForm: nounForm, possessive: possessive, genderOf: genderOf,
+        PRONOUNS: PRONOUNS, OBJECTS: OBJECTS, PREP_FR: PREP_FR
+    };
 });

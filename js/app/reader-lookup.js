@@ -12,7 +12,7 @@
 // (sdLookupWordAt : avec ses voyelles même quand elles sont masquées, et sans toucher au texte, gardé à part pour le réglage des voyelles ; sdLookupMark le surligne).
 
 const READER_LOOKUPS = {
-    tanakh: { screen: 'screen-tool-tanakh', text: 'tool-tanakh-text', prefix: 'tool-tanakh', textSelector: '.tanakh-verse', noneKey: 'tools.tanakh_lookup_none', storage: 'tanakhLookup' },
+    tanakh: { screen: 'screen-tool-tanakh', text: 'tool-tanakh-text', prefix: 'tool-tanakh', textSelector: '.tanakh-verse', noneKey: 'tools.tanakh_lookup_none', storage: 'tanakhLookup', morph: true },
     michna: { screen: 'screen-tool-michna', text: 'tool-michna-text', prefix: 'tool-michna', textSelector: '.michna-mishna', noneKey: 'tools.michna_lookup_none', storage: 'michnaLookup' },
     siddur: {
         screen: 'screen-tool-siddur', text: 'tool-siddur-body', prefix: 'tool-siddur', noneKey: 'tools.siddur_lookup_none', storage: 'siddurLookup', defaultOn: false,
@@ -20,7 +20,17 @@ const READER_LOOKUPS = {
         lookup: word => (typeof SiddurLexicon !== 'undefined' ? SiddurLexicon : LexiconCore).lookup(word)
     }
 };
-const readerLookupState = {};   // lecteur -> { on, word } : la case cochée, et le mot de la fiche ouverte
+const readerLookupState = {};
+// L'analyse grammaticale de la Torah (data/lexicon/morph-torah.json, js/lexiconMorphCore.js) : chargée au premier toucher, puis la fiche se met à jour. null : pas encore ; false : en cours ou indisponible.
+let readerLookupMorphData = null;
+function readerLookupLoadMorph() {
+    if (readerLookupMorphData) return Promise.resolve(readerLookupMorphData);
+    return fetch('data/lexicon/morph-torah.json')
+        .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+        .then(data => { readerLookupMorphData = data; return data; })
+        .catch(() => false);
+}
+let readerLookupMorphAsked = false;   // lecteur -> { on, word } : la case cochée, et le mot de la fiche ouverte
 
 function readerLookupStoredOn(cfg) {
     const fallback = cfg.defaultOn !== false;
@@ -114,8 +124,10 @@ function readerLookupFormCard(form) {
     base.lang = 'he';
     base.dir = 'rtl';
     of.appendChild(base);
-    of.appendChild(document.createTextNode((form.tr ? ' (' + form.tr + ')' : '') + ' · ' + t('tools.lexicon_form_' + (form.kind === 'preposition' ? 'prep' : form.kind))));
+    const kindText = form.pos || t('tools.lexicon_form_' + (form.kind === 'preposition' ? 'prep' : form.kind));
+    of.appendChild(document.createTextNode((form.tr ? ' (' + form.tr + ')' : '') + ' \u00b7 ' + kindText));
     card.appendChild(of);
+    if (form.label) card.appendChild(readerLookupNode('p', 'tool-small', form.label));
     if (form.entry) card.appendChild(readerLookupNode('p', 'tool-small', form.entry.fr.join(', ')));
     return card;
 }
@@ -128,7 +140,20 @@ function readerLookupOpen(id, word, range) {
     if (!found) return;
     readerLookupState[id].word = word;
     // Une préposition ou un nom avec suffixe (עָלֵינוּ « sur nous ») : la forme entière d'abord, à la place du mot de base seul ; le Siddour garde son glossaire.
-    const forms = !cfg.lookup && typeof LexiconSuffix !== 'undefined' ? LexiconSuffix.analyze(word) : null;
+    // Dans la Torah, l'analyse grammaticale d'abord ; sinon les règles des suffixes. Un mot tel qu'il est au dictionnaire garde sa fiche habituelle.
+    let forms = null;
+    if (!cfg.lookup) {
+        const morph = cfg.morph && readerLookupMorphData && typeof LexiconMorph !== 'undefined' ? LexiconMorph.analyze(word, readerLookupMorphData) : null;
+        if (morph) forms = morph[0].bare ? null : morph;
+        else if (typeof LexiconSuffix !== 'undefined') forms = LexiconSuffix.analyze(word);
+    }
+    if (cfg.morph && !readerLookupMorphData && !readerLookupMorphAsked) {
+        readerLookupMorphAsked = true;
+        readerLookupLoadMorph().then(data => {
+            readerLookupMorphAsked = !!data;
+            if (data && readerLookupState[id].word === word) readerLookupOpen(id, word, range);
+        });
+    }
     readerLookupState[id].dictWord = forms && forms[0].entry ? forms[0].entry.he : null;
     const sheet = toolEl(cfg.prefix + '-lookup');
     const body = toolEl(cfg.prefix + '-lookup-body');
