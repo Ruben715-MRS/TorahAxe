@@ -122,7 +122,9 @@
         H8213h: 'humilier', H553p: 'fortifier', H56t: 'mener le deuil', H8074h: 'dévaster', H5157h: 'donner en héritage', H3513h: 'alourdir', H2470p: 'affaiblir',
         H2603t: 'implorer', H2729h: 'épouvanter', H954h: 'couvrir de honte', H7646h: 'rassasier', H6584h: 'dépouiller', H3176h: 'attendre', H5128h: 'secouer',
         H6779h: 'faire germer', H3238h: 'opprimer', H2421h: 'faire vivre', H7999h: 'payer', H7043h: 'alléger', H2717h: 'dévaster', H4591h: 'diminuer', H6663h: 'justifier',
-        H3243h: 'allaiter', H1869h: 'faire marcher', H1361h: 'élever', H3557h: 'contenir'
+        H3243h: 'allaiter', H1869h: 'faire marcher', H1361h: 'élever', H3557h: 'contenir',
+        H6908N: 'se rassembler', H5641N: 'se cacher', H5080N: 'être dispersé', H6485N: 'être recensé', H6950N: 'se rassembler', H1692h: 'attacher', H3867N: 'se joindre',
+        H3582N: 'être anéanti', H914N: 'se séparer', H8252h: 'apaiser', H2498h: 'faire changer', H5782h: 'réveiller', H8199N: 'plaider'
     };
 
     // Le verbe français et sa voix pour une forme (binyan) d'un verbe du dictionnaire : { verb: { inf, refl, rest }, passive } ou null quand on ne sait pas. Le mot du dictionnaire dit le sens

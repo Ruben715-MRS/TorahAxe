@@ -2,9 +2,9 @@
 
 Note pour le développeur : ces fiches ne s’affichent pas dans l’application. Pour chaque verbe, le mot français du dictionnaire est celui de la forme principale ; la forme listée ici en est déduite, ou son rendu a été choisi à la main (table `VOICES` de `js/lexiconMorphCore.js` : la corriger là). À vérifier : le français rend-il bien le sens de cette forme dans la Bible ? Trié par nombre d’emplois de la forme dans le Tanakh. « N310q2 » = 310 fois au nifal, 2 au qal. Régénéré par `node scripts/lexicon/voices.js`.
 
-Total : 833 couples verbe + forme (table 95, causatif 231, passif 378, factitif 36, réfléchi 93).
+Total : 833 couples verbe + forme (table 108, causatif 228, passif 369, factitif 35, réfléchi 93).
 
-## Choisis à la main (table VOICES) (95)
+## Choisis à la main (table VOICES) (108)
 
 | Emplois | Verbe (Strong) | Dictionnaire | Forme | Exemple | Rendu français | Formes de ce verbe |
 |---|---|---|---|---|---|---|
@@ -50,13 +50,16 @@ Total : 833 couples verbe + forme (table 95, causatif 231, passif 378, factitif 
 | 37 | נָגַשׁ (H5066) | s'approcher / avancer | Hifil | וְהִגִישוֹ | il le présentera | q68h37N17H2t1 |
 | 37 | יָשַׁב (H3427) | s'asseoir / habiter / rester | Hifil | וַיוֹשֶב | il fit habiter | q1032h37N8H2p1 |
 | 37 | שָׁמַר (H8104) | garder / observer / surveiller | Nifal | נִשְמָר | il s’est gardé | q427N37t3p1 |
+| 33 | עוּר (H5782) | se réveiller / éveiller | Hifil | הֵעִיר | il a réveillé | h33q21o14N7r5 |
 | 33 | נוּחַ (H5117) | se reposer / s'installer | Hifil | הֵנִיחַ | il a laissé | h33q32H1 |
 | 33 | גָּדַל (H1431) | grandir / devenir grand | Hifil | הִגְדִיל | il a agrandi | q51h33p25t4P1 |
 | 32 | סָבַב (H5437) | faire le tour / entourer / se tourner | Hifil | הֵסֵב | il a fait tourner | q90h32N20m12H2p1 |
 | 32 | לָבַשׁ (H3847) | revêtir / s'habiller | Hifil | וַיַלְבֵש | il habilla | q71h32P4 |
 | 32 | נָשָׂא (H5375) | porter / lever / prendre | Nifal | וְנִשָא | il sera élevé | q597N32p12t8h2 |
+| 31 | קָבַץ (H6908) | rassembler / réunir | Nifal | וְיִקָבְצו | et ils se rassembleront | p49q38N31t8P1 |
 | 30 | חָשַׁב (H2803) | penser / compter / estimer | Nifal | יֵחָשֵב | il sera considéré | q77N30p16t1 |
 | 30 | סָגַר (H5462) | fermer / enfermer / livrer | Hifil | הִסְגִירָם | il les a livrés | q36h30N8P5p4 |
+| 30 | סָתַר (H5641) | cacher / se cacher | Nifal | יִסָתֵר | il se cachera | h44N30t5P1p1 |
 | 29 | פָּקַד (H6485) | visiter / inspecter / recenser | Hifil | וְהִפְקִיד | et il a préposé | q234h29N21H8t4u4P2p1 |
 | 29 | יָבֵשׁ (H3001) | se dessécher / être honteux | Hifil | הֹבִיש | il a couvert de honte | q40h29p3N1 |
 | 28 | נָחָה (H5148) | conduire / guider | Hifil | יַנְחֶנו | il le conduira | h28q11 |
@@ -71,14 +74,17 @@ Total : 833 couples verbe + forme (table 95, causatif 231, passif 378, factitif 
 | 23 | רוּם (H7311) | être haut / s'élever / élever | Polel | יְרוֹמֵם | il exaltera | h89q69o23H3O2r2m1 |
 | 23 | חָיָה (H2421) | vivre / rester en vie / faire vivre | Hifil | הֶחֱיָה | il a fait vivre | q183p56h23 |
 | 22 | יָעַץ (H3289) | conseiller / décider | Nifal | וַיִוָעַץ | il se concerta | q56N22t1 |
+| 22 | נָדַח (H5080) | pousser / chasser / disperser | Nifal | יִדַח | il sera dispersé | h27N22H1P1q1 |
 | 22 | בִּין (H995) | comprendre / discerner | Nifal | וְנָבוֹן | et il est intelligent | q64h61N22r21o1t1 |
 | 22 | מָרָה (H4784) | se rebeller / être amer | Hifil | יַמְרֶה | il se rebellera | q23h22 |
 | 21 | רָפָה (H7503) | lâcher / relâcher / faiblir | Hifil | יַרְפְךָ | il t’abandonnera | h21q14p5N3t3 |
 | 21 | אָכַל (H398) | manger / dévorer | Hifil | וַיַאֲכִלְךָ | il te nourrit | q739N45h21Q5p2 |
 | 21 | תָּעָה (H8582) | errer / s'égarer | Hifil | וַיֶתַע | il égara | q27h21N2 |
+| 21 | פָּקַד (H6485) | visiter / inspecter / recenser | Nifal | יִפָקֵד | il sera recensé | q234h29N21H8t4u4P2p1 |
 | 21 | בִּין (H995) | comprendre / discerner | Hitpolel | הִתְבוֹנָן | il a considéré | q64h61N22r21o1t1 |
 | 20 | סָבַב (H5437) | faire le tour / entourer / se tourner | Nifal | וְנָסַב | il se tournera | q90h32N20m12H2p1 |
 | 19 | אָמַץ (H553) | être fort / être courageux | Piel | וַיְאַמֵץ | il fortifia | p19q16t4h2 |
+| 19 | קָהַל (H6950) | convoquer / rassembler | Nifal | וַיִקָהֵל | il se rassembla | h20N19 |
 | 19 | אָבַל (H56) | faire le deuil / se lamenter | Hitpael | וַיִתְאַבֵל | il mena le deuil | t19q18h2 |
 | 19 | שָׁפֵל (H8213) | s'abaisser / être humilié | Hifil | הִשְפִיל | il a humilié | h19q10 |
 | 18 | שָׁמֵם (H8074) | être dévasté / être stupéfait | Hifil | יַשִים | il dévastera | q30N24h18r5H4m4 |
@@ -86,6 +92,7 @@ Total : 833 couples verbe + forme (table 95, causatif 231, passif 378, factitif 
 | 17 | נָחַל (H5157) | recevoir en héritage / posséder | Hifil | יַנְחִיל | il donnera en héritage | q30h17t7p4H1 |
 | 17 | חָנַן (H2603) | faire grâce / avoir pitié | Hitpael | וַיִתְחַנֶן | il implora | q54t17H2m2p2N1 |
 | 17 | חָלָה (H2470) | être malade / être faible | Piel | חִלָה | il a affaibli | q37p17N10h4H3t3P1 |
+| 17 | שָׁפַט (H8199) | juger / gouverner | Nifal | וְנִשְפַטְתִי | et j’ai plaidé | q184N17m1 |
 | 16 | חָרַד (H2729) | trembler / s'effrayer | Hifil | הֶחֱרִיד | il a épouvanté | q23h16 |
 | 16 | בּוּשׁ (H954) | avoir honte | Hifil | הֹבִיש | il a couvert de honte | q95h16o2r1 |
 | 16 | שָׂבַע (H7646) | être rassasié / se rassasier | Hifil | וְהִשְבִיעַ | il rassasiera | q78h16p2N1 |
@@ -99,12 +106,18 @@ Total : 833 couples verbe + forme (table 95, causatif 231, passif 378, factitif 
 | 13 | חָרַב (H2717) | être desséché / être dévasté | Hifil | הֶחֱרִיב | il a dévasté | q19h13H3N3P2 |
 | 13 | דָּרַךְ (H1869) | fouler / marcher / tendre (un arc) | Hifil | יַדְרִכֵנִי | il me fera marcher | q49h13 |
 | 13 | מָעַט (H4591) | être peu nombreux / diminuer | Hifil | יַמְעִיט | il diminuera | h13q8p1 |
+| 12 | דָּבַק (H1692) | s'attacher / coller / s'unir | Hifil | יַדְבֵק | il attachera | q39h12P2H1 |
 | 12 | צָדַק (H6663) | être juste / être innocent / justifier | Hifil | יַצְדִיק | il justifiera | q22h12p5N1t1 |
 | 11 | כּוּל (H3557) | contenir / mesurer / soutenir | Hifil | יָכִיל | il contiendra | l23h11L1p1q1 |
+| 11 | לָוָה (H3867) | emprunter / s'attacher / se joindre | Nifal | יִלָוֶה | il se joindra | N11h9q6 |
+| 11 | כָּחַד (H3582) | cacher / détruire / faire disparaître | Nifal | נִכְחַד | il a été anéanti | p15N11h6 |
+| 10 | בָּדַל (H914) | séparer / distinguer | Nifal | וַיִבָדֵל | il se sépara | h32N10 |
 | 10 | גָּבַהּ (H1361) | être haut / s'enorgueillir | Hifil | וַיַגְבִיהֶהָ | il l’éleva | q24h10 |
 | 10 | יָנַק (H3243) | téter / allaiter | Hifil | וַיֵנִקֵהו | il l’allaita | q18h10 |
+| 10 | שָׁקַט (H8252) | être tranquille / se calmer | Hifil | יַשְקִט | il apaisera | q31h10 |
+| 10 | חָלַף (H2498) | passer / changer / se renouveler | Hifil | וְהֶחֱלִף | et il a fait changer | q16h10p2 |
 
-## Causatif : « faire » + verbe (231)
+## Causatif : « faire » + verbe (228)
 
 | Emplois | Verbe (Strong) | Dictionnaire | Forme | Exemple | Rendu français | Formes de ce verbe |
 |---|---|---|---|---|---|---|
@@ -115,12 +128,9 @@ Total : 833 couples verbe + forme (table 95, causatif 231, passif 378, factitif 
 | 63 | שָׁמַע (H8085) | entendre / écouter / obéir | Hifil | הִשְמִיעֲךָ | il t’a fait entendre | q1050h63N43p2 |
 | 61 | נָפַל (H5307) | tomber / se jeter | Hifil | וְהִפִיל | et il a fait tomber | q367h61t5l1 |
 | 40 | שָׁבַת (H7673) | cesser / se reposer | Hifil | וַיַשְבֵת | il fit cesser | h40q27N4 |
-| 33 | עוּר (H5782) | se réveiller / éveiller | Hifil | הֵעִיר | il a fait réveiller | h33q21o14N7r5 |
 | 32 | חָטָא (H2398) | pécher / commettre une faute | Hifil | יַחֲטִא | il fera pécher | q181h32p15t9 |
 | 20 | רָכַב (H7392) | monter (à cheval, sur un char) | Hifil | יַרְכִבֵהו | il le fera monter | q58h20 |
 | 14 | נָסַךְ (H5258) | verser (une libation) / fondre (un métal) | Hifil | וַיַסֵךְ | il fit verser | h14q7H2N1p1 |
-| 12 | דָּבַק (H1692) | s'attacher / coller / s'unir | Hifil | יַדְבֵק | il fera attacher | q39h12P2H1 |
-| 10 | חָלַף (H2498) | passer / changer / se renouveler | Hifil | וְהֶחֱלִף | et il a fait passer | q16h10p2 |
 | 9 | צָרַר (H6887) | serrer / opprimer / être à l'étroit | Hifil | וְהֵצַר | il fera serrer | q42h9P1 |
 | 9 | זָנָה (H2181) | se prostituer / commettre l'infidélité | Hifil | וַיֶזֶן | il fit prostituer | q79h9P1 |
 | 9 | כָּשַׁל (H3782) | trébucher / chanceler | Hifil | יַכְשִילְךָ | il te fera trébucher | q29N23h9H1 |
@@ -340,7 +350,7 @@ Total : 833 couples verbe + forme (table 95, causatif 231, passif 378, factitif 
 | 1 | אָחַר (H309) | tarder / s'attarder | Hifil | וַיוֹחֶר | il fit tarder | p15h1q1 |
 | 1 | צָלַל (H6750) | il a tinté / il a résonné | Hifil | תְצִלֶינָה | elles feront tinter | q3h1 |
 
-## Passif : « être » + participe (378)
+## Passif : « être » + participe (369)
 
 | Emplois | Verbe (Strong) | Dictionnaire | Forme | Exemple | Rendu français | Formes de ce verbe |
 |---|---|---|---|---|---|---|
@@ -355,19 +365,13 @@ Total : 833 couples verbe + forme (table 95, causatif 231, passif 378, factitif 
 | 39 | קָבַר (H6912) | enterrer | Nifal | וַיִקָבֵר | il fut enterré | q87N39p6P1 |
 | 36 | לָכַד (H3920) | prendre / capturer / saisir | Nifal | יִלָכֵד | il sera pris | q83N36t2 |
 | 35 | נָגַד (H5046) | annoncer / informer / raconter | Hofal | הֻגַד | il a été annoncé | h335H35 |
-| 31 | קָבַץ (H6908) | rassembler / réunir | Nifal | וְיִקָבְצו | et ils seront rassemblés | p49q38N31t8P1 |
 | 30 | בָּנָה (H1129) | bâtir / construire | Nifal | יִבָנֶה | il sera bâti | q346N30 |
-| 30 | סָתַר (H5641) | cacher / se cacher | Nifal | יִסָתֵר | il sera caché | h44N30t5P1p1 |
-| 22 | נָדַח (H5080) | pousser / chasser / disperser | Nifal | יִדַח | il sera poussé | h27N22H1P1q1 |
 | 21 | אָמַר (H559) | dire / parler | Nifal | נֶאֱמַר | il a été dit | q5284N21h2t1 |
 | 21 | יָשַׁע (H3467) | sauver / délivrer | Nifal | נוֹשַע | il a été sauvé | h184N21 |
-| 21 | פָּקַד (H6485) | visiter / inspecter / recenser | Nifal | יִפָקֵד | il sera visité | q234h29N21H8t4u4P2p1 |
 | 20 | שָׁדַד (H7703) | dévaster / piller / détruire | Pual | שֻדַד | il a été dévasté | q31P20Q2p2N1m1 |
-| 19 | קָהַל (H6950) | convoquer / rassembler | Nifal | וַיִקָהֵל | il fut convoqué | h20N19 |
 | 19 | מָכַר (H4376) | vendre | Nifal | יִמָכֵר | il sera vendu | q57N19t4 |
 | 18 | פָּתַח (H6605) | ouvrir | Nifal | וַיִפָתַח | il fut ouvert | q97p27N18P1t1 |
 | 17 | רָפָא (H7495) | guérir / soigner | Nifal | נִרְפָא | il a été guéri | q38N17p9t3 |
-| 17 | שָׁפַט (H8199) | juger / gouverner | Nifal | וְנִשְפַטְתִי | et j’ai été jugé | q184N17m1 |
 | 17 | כָּתַב (H3789) | écrire | Nifal | וַיִכָתֵב | il fut écrit | q204N17p2 |
 | 16 | נָכָה (H5221) | frapper / battre / tuer | Hofal | הֻכָה | il a été frappé | h481H16P2N1 |
 | 15 | נָצַל (H5337) | délivrer / sauver / arracher | Nifal | יִנָצֵל | il sera délivré | h191N15p4H2t1 |
@@ -378,11 +382,8 @@ Total : 833 couples verbe + forme (table 95, causatif 231, passif 378, factitif 
 | 13 | שָׁכַח (H7911) | oublier | Nifal | וְנִשְכַח | il sera oublié | q86N13h1p1t1 |
 | 13 | בָּרַךְ (H1288) | bénir / louer / s'agenouiller | Pual | יְבֹרָךְ | il sera béni | p233q73P13t7N3h1 |
 | 13 | סָלַח (H5545) | pardonner | Nifal | וְנִסְלַח | il sera pardonné | q33N13 |
-| 11 | לָוָה (H3867) | emprunter / s'attacher / se joindre | Nifal | יִלָוֶה | il sera emprunté | N11h9q6 |
-| 11 | כָּחַד (H3582) | cacher / détruire / faire disparaître | Nifal | נִכְחַד | il a été caché | p15N11h6 |
 | 11 | לָקַח (H3947) | prendre / saisir / recevoir | Nifal | נִלְקָח | il a été pris | q937N11P10Q5t2 |
 | 10 | עָצָר (H6113) | retenir / arrêter / empêcher | Nifal | בְהֵעָצֵר | en étant retenu | q36N10 |
-| 10 | בָּדַל (H914) | séparer / distinguer | Nifal | וַיִבָדֵל | il fut séparé | h32N10 |
 | 10 | שָׁלַח (H7971) | envoyer / étendre | Pual | שֻלָח | il a été envoyé | q563p268P10h5N1 |
 | 10 | הָרַס (H2040) | démolir / renverser | Nifal | יֵהָרֵס | il sera démoli | q30N10p3 |
 | 10 | בָּרָא (H1254) | créer | Nifal | נִבְרְאו | ils ont été créés | q38N10p5h1 |
@@ -723,11 +724,10 @@ Total : 833 couples verbe + forme (table 95, causatif 231, passif 378, factitif 
 | 1 | שָׂכַר (H7936) | louer / engager (à salaire) | Nifal | נִשְכָרו | ils ont été loués | q18t2N1 |
 | 1 | דִּין (H1777) | juger / plaider | Nifal | נָדוֹן | il est jugé | q23N1 |
 
-## Factitif : « rendre » + adjectif (36)
+## Factitif : « rendre » + adjectif (35)
 
 | Emplois | Verbe (Strong) | Dictionnaire | Forme | Exemple | Rendu français | Formes de ce verbe |
 |---|---|---|---|---|---|---|
-| 10 | שָׁקַט (H8252) | être tranquille / se calmer | Hifil | יַשְקִט | il rendra tranquille | q31h10 |
 | 9 | יָשַׁר (H3474) | être droit / être juste | Piel | וַיַישְרֵם | il les rendit droit | q14p9h2P1 |
 | 8 | תָּמַם (H8552) | être complet / s'achever / être intègre | Hifil | וְיַתֵם | et il rendra complet | q53h8t2 |
 | 5 | מָרַר (H4843) | être amer / rendre amer | Hifil | הֵמַר | il a rendu amer | h5q4p3f2 |
