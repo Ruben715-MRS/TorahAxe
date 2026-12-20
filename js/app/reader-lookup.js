@@ -98,6 +98,28 @@ function readerLookupCard(entry) {
     return card;
 }
 
+// La fiche d'une forme à suffixe (js/lexiconSuffixCore.js) : le mot tel qu'il est écrit, sa traduction entière (« sur nous »), puis le mot du dictionnaire dont il vient.
+function readerLookupFormCard(form) {
+    const card = readerLookupNode('article', 'tool-result lex-card');
+    const head = readerLookupNode('div', 'lex-head');
+    const he = readerLookupNode('strong', 'lex-he', form.form);
+    he.lang = 'he';
+    he.dir = 'rtl';
+    head.appendChild(he);
+    if (form.entry && form.entry.level > 0 && typeof lexiconLevelBadge === 'function') head.appendChild(lexiconLevelBadge(form.entry.level));
+    card.appendChild(head);
+    card.appendChild(readerLookupNode('p', 'lex-fr', form.fr));
+    const of = readerLookupNode('p', 'tool-small', t('tools.lexicon_form_of') + ' ');
+    const base = readerLookupNode('span', '', form.name);
+    base.lang = 'he';
+    base.dir = 'rtl';
+    of.appendChild(base);
+    of.appendChild(document.createTextNode((form.tr ? ' (' + form.tr + ')' : '') + ' · ' + t('tools.lexicon_form_' + (form.kind === 'preposition' ? 'prep' : form.kind))));
+    card.appendChild(of);
+    if (form.entry) card.appendChild(readerLookupNode('p', 'tool-small', form.entry.fr.join(', ')));
+    return card;
+}
+
 // Ouvre la fiche du mot touché en bas de l'écran.
 function readerLookupOpen(id, word, range) {
     const cfg = READER_LOOKUPS[id];
@@ -105,20 +127,24 @@ function readerLookupOpen(id, word, range) {
     const found = cfg.lookup ? cfg.lookup(word) : LexiconCore.lookup(word);
     if (!found) return;
     readerLookupState[id].word = word;
+    // Une préposition ou un nom avec suffixe (עָלֵינוּ « sur nous ») : la forme entière d'abord, à la place du mot de base seul ; le Siddour garde son glossaire.
+    const forms = !cfg.lookup && typeof LexiconSuffix !== 'undefined' ? LexiconSuffix.analyze(word) : null;
+    readerLookupState[id].dictWord = forms && forms[0].entry ? forms[0].entry.he : null;
     const sheet = toolEl(cfg.prefix + '-lookup');
     const body = toolEl(cfg.prefix + '-lookup-body');
     toolClear(body);
     toolEl(cfg.prefix + '-lookup-word').textContent = word;
-    found.direct.forEach(e => body.appendChild(readerLookupCard(e)));
-    if (found.moreDirect) body.appendChild(readerLookupNode('p', 'tool-small', t('tools.talmud_lookup_more', { n: found.moreDirect })));
-    if (!found.direct.length && found.near.length) {
+    if (forms) forms.forEach(f => body.appendChild(readerLookupFormCard(f)));
+    else found.direct.forEach(e => body.appendChild(readerLookupCard(e)));
+    if (found.moreDirect && !forms) body.appendChild(readerLookupNode('p', 'tool-small', t('tools.talmud_lookup_more', { n: found.moreDirect })));
+    if (!forms && !found.direct.length && found.near.length) {
         body.appendChild(readerLookupNode('p', 'tool-small', t('tools.talmud_lookup_near')));
         found.near.forEach(e => body.appendChild(readerLookupCard(e)));
     }
-    if (!found.direct.length && !found.near.length) body.appendChild(readerLookupNode('p', 'tool-small', t(cfg.noneKey)));
+    if (!forms && !found.direct.length && !found.near.length) body.appendChild(readerLookupNode('p', 'tool-small', t(cfg.noneKey)));
     // « Ouvrir dans le dictionnaire » mène au dictionnaire biblique : inutile pour un mot que seul le glossaire du Siddour connaît.
     const openBtn = sheet.querySelector('.action-btn-wide');
-    if (openBtn) openBtn.hidden = found.direct.length > 0 && found.direct.every(e => e.siddur);
+    if (openBtn) openBtn.hidden = forms ? !forms.some(f => f.entry) : found.direct.length > 0 && found.direct.every(e => e.siddur);
     motionEnter(sheet);
     sheet.hidden = false;
     sheet.scrollTop = 0;
@@ -143,6 +169,7 @@ function readerLookupClose(id) {
     const screen = toolEl(cfg.screen);
     if (screen) screen.classList.remove('talmud-lookup-open');
     state.word = null;
+    state.dictWord = null;
     readerLookupHighlight(id, null);
 }
 
@@ -179,7 +206,7 @@ function readerLookupClick(id, ev) {
 
 // « Ouvrir dans le dictionnaire » : l'écran « Hébreu », déjà sur ce mot ; « Retour » ramène au texte.
 function readerLookupOpenDictionary(id) {
-    const word = readerLookupState[id].word;
+    const word = readerLookupState[id].dictWord || readerLookupState[id].word;
     if (!word) return;
     readerLookupClose(id);
     openTool('lexicon', READER_LOOKUPS[id].screen);
