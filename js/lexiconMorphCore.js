@@ -10,9 +10,9 @@
 // (« Qal · récit (inaccompli consécutif) · 3e pers. masc. sing. »), jamais une conjugaison française devinée.
 
 (function (root, factory) {
-    if (typeof module === 'object' && typeof module.exports === 'object') module.exports = factory(require('./lexiconCore.js'), require('./lexiconSuffixCore.js'));
-    else root.LexiconMorph = factory(root.LexiconCore, root.LexiconSuffix);
-})(typeof self !== 'undefined' ? self : this, function (Lexicon, Suffix) {
+    if (typeof module === 'object' && typeof module.exports === 'object') module.exports = factory(require('./lexiconCore.js'), require('./lexiconSuffixCore.js'), require('./frenchVerbCore.js'));
+    else root.LexiconMorph = factory(root.LexiconCore, root.LexiconSuffix, root.FrenchVerb);
+})(typeof self !== 'undefined' ? self : this, function (Lexicon, Suffix, Verb) {
     'use strict';
 
     // La clé d'une forme : consonnes et voyelles, sans cantillation, daguesh ni points du chin (le texte de l'écran et celui d'OSHB ne les notent pas tout à fait pareil).
@@ -78,6 +78,139 @@
         return out;
     }
 
+    // --- La conjugaison française d'une forme verbale --------------------------------------------------------------------------------------------------------------------------------
+    // Les verbes français qui ne se mettent pas au passif ni au réfléchi (« il a été venu » n'existe pas).
+    var INTRANSITIVE = { aller: 1, venir: 1, arriver: 1, partir: 1, sortir: 1, entrer: 1, rentrer: 1, monter: 1, descendre: 1, tomber: 1, rester: 1, naître: 1, mourir: 1, vivre: 1, dormir: 1, marcher: 1, courir: 1,
+        pleurer: 1, rire: 1, crier: 1, trembler: 1, fuir: 1, habiter: 1, demeurer: 1, devenir: 1, revenir: 1, retourner: 1, sauter: 1, danser: 1, régner: 1, être: 1, exister: 1, périr: 1, tarder: 1,
+        jeûner: 1, languir: 1, fleurir: 1, germer: 1, jaillir: 1, briller: 1, gémir: 1, soupirer: 1, rugir: 1, hurler: 1, gronder: 1, pécher: 1, agir: 1, séjourner: 1, camper: 1, prospérer: 1,
+        avancer: 1, approcher: 1, répondre: 1, traverser: 1, passer: 1, croître: 1, grandir: 1, vieillir: 1, parler: 1, coucher: 1 };
+    // Les formes (binyanim) actives : le verbe français du dictionnaire se conjugue tel quel.
+    var ACTIVE_STEMS = { q: 1, p: 1, o: 1, m: 1, k: 1, l: 1, i: 1, c: 1 };
+    var PASSIVE_STEMS = { P: 1, H: 1, Q: 1, O: 1, M: 1, K: 1, L: 1, u: 1 };
+    var REFLEXIVE_STEMS = { t: 1, r: 1, f: 1, D: 1, z: 1, y: 1, w: 1 };
+
+    // Les formes d'un verbe dans le Tanakh : « N310q2 » → { N: 310, q: 2 } ; la forme principale (celle dont le dictionnaire donne le sens) : le qal s'il pèse au moins un cinquième, sinon la plus fréquente.
+    function stemCounts(text) {
+        var out = { total: 0, main: null, best: 0 };
+        String(text || '').replace(/([A-Za-z])(\d+)/g, function (all, letter, n) {
+            n = Number(n);
+            out[letter] = n;
+            out.total += n;
+            if (n > out.best) { out.best = n; out.main = letter; }
+            return all;
+        });
+        if (out.q && out.q * 5 >= out.total) out.main = 'q';
+        return out.total ? out : null;
+    }
+    // Un verbe d'état (« être grand ») rendu à une forme factitive : « rendre grand » (piel, hifil).
+    function causativeOf(base) {
+        return base.inf === 'être' && base.rest ? { inf: 'rendre', refl: false, rest: base.rest } : null;
+    }
+
+    // Le verbe français et sa voix pour une forme (binyan) d'un verbe du dictionnaire : { verb: { inf, refl, rest }, passive } ou null quand on ne sait pas. Le mot du dictionnaire dit le sens
+    // de la forme principale du verbe ; les autres formes s'en déduisent quand le verbe français s'y prête (passif d'un verbe transitif, « faire » + verbe, réfléchi).
+    function verbSpec(entry, stemCode, strong, ctx) {
+        if (!Verb) return null;
+        var parsed = (entry.fr || []).map(function (g) { return Verb.parse(stripNote(g)); }).filter(Boolean);
+        var base = parsed[0];
+        if (!base) return null;
+        var counts = ctx && ctx.stems ? stemCounts(ctx.stems[strong.replace(/^H/, '')]) : null;
+        var plain = { verb: base, passive: false };
+        if (!counts) return stemCode === 'q' ? plain : null;
+        var main = counts.main;
+        if (stemCode === main) return plain;
+        var transitive = !base.refl && !INTRANSITIVE[base.inf];
+        var mainActive = ACTIVE_STEMS[main] || main === 'h';
+        if (ACTIVE_STEMS[stemCode]) return ACTIVE_STEMS[main] || main === 'h' ? (stemCode !== 'q' && causativeOf(base) ? { verb: causativeOf(base), passive: false, how: 'factitif' } : plain) : null;
+        if (stemCode === 'h') {
+            if (!ACTIVE_STEMS[main]) return null;
+            var faire = parsed.filter(function (g) { return g.inf === 'faire' && g.rest && !g.refl; })[0];
+            if (faire) return { verb: faire, passive: false, how: 'causatif' };
+            var rendre = causativeOf(base);
+            if (rendre) return { verb: rendre, passive: false, how: 'factitif' };
+            return { verb: { inf: 'faire', refl: false, rest: (base.inf + (base.rest ? ' ' + base.rest : '')).trim() }, passive: false, how: 'causatif' };
+        }
+        if (stemCode === 'N' || PASSIVE_STEMS[stemCode]) return mainActive && transitive ? { verb: base, passive: true, how: 'passif' } : null;
+        if (REFLEXIVE_STEMS[stemCode]) return ACTIVE_STEMS[main] && transitive ? { verb: { inf: base.inf, refl: true, rest: base.rest }, passive: false, how: 'réfléchi' } : null;
+        return null;
+    }
+
+    var PERSON_INDEX = { '1s': 0, '2s': 1, '3s': 2, '1p': 3, '2p': 4, '3p': 5 };
+    function pgnOf(pgn) {
+        if (pgn.length !== 3) return null;
+        var i = PERSON_INDEX[pgn.charAt(0) + pgn.charAt(2)];
+        return i === undefined ? null : { person: i, gender: pgn.charAt(1) === 'f' ? 'f' : 'm' };
+    }
+
+    // « dans » ou « comme » + infinitif construit + suffixe : une proposition de temps (« quand ils sortent »), le suffixe étant le sujet.
+    var SUBJECT_OF = { s1: [0, 'm'], ms2: [1, 'm'], fs2: [1, 'f'], ms3: [2, 'm'], fs3: [2, 'f'], p1: [3, 'm'], mp2: [4, 'm'], fp2: [4, 'f'], mp3: [5, 'm'], fp3: [5, 'f'] };
+    function whenClause(spec, lead, who) {
+        var last = lead[lead.length - 1];
+        var sub = SUBJECT_OF[who];
+        if (!sub || (last !== 'dans' && last !== 'comme')) return null;
+        var out = Verb.finite({ verb: spec.verb, tense: 'pres', person: sub[0], gender: sub[1], passive: spec.passive });
+        return out ? lead.slice(0, -1).concat(['quand', out]) : null;
+    }
+
+    // La forme conjuguée en français, ou null. `lead` : les mots (« et », « pour ») qui précèdent ; `def` : la forme porte l'article (participe : « celui qui »).
+    function conjugateVerb(entry, code, strong, lead, def, objWho, ctx) {
+        var stemCode = code.charAt(1);
+        var tense = code.charAt(2);
+        var spec = verbSpec(entry, stemCode, strong, ctx);
+        if (!spec) return null;
+        var obj = objWho && Verb.OBJ[objWho] ? objWho : null;
+        if (objWho && !obj) return null;
+        if (obj && tense === 'c') return whenClause(spec, lead, objWho);   // le suffixe d'un infinitif construit est son sujet (בְּצֵאתָם « quand ils sortent »)
+        var head = lead.filter(Boolean);
+        var out = null;
+        if (/^[pqiwvhj]$/.test(tense)) {
+            var pg = pgnOf(code.slice(3));
+            if (!pg) return null;
+            var t = { p: 'pc', w: 'ps', i: 'fut', q: 'fut', v: 'imp', h: 'subj', j: 'subj' }[tense];
+            if (tense === 'v' && pg.person !== 1 && pg.person !== 4) return null;
+            if (tense === 'h' && pg.person !== 0 && pg.person !== 3) return null;
+            out = Verb.finite({ verb: spec.verb, tense: t, person: pg.person, gender: pg.gender, passive: spec.passive, obj: obj });
+            if (out && (tense === 'w' || tense === 'q')) head = [];
+        } else if (tense === 'r' || tense === 's') {
+            if (code.charAt(5) === 'c') return null;                       // état construit : « celui qui … de »
+            var gender = code.charAt(3) === 'f' ? 'f' : 'm';
+            var plural = code.charAt(4) === 'p';
+            if (tense === 's') {
+                if (spec.passive) return null;
+                if (def) {
+                    // « les taillées » : celles qui sont taillées (un verbe qui se met au passif seulement).
+                    if (spec.verb.refl || INTRANSITIVE[spec.verb.inf] || obj) return null;
+                    var whoS = plural ? (gender === 'f' ? 'celles' : 'ceux') : (gender === 'f' ? 'celle' : 'celui');
+                    out = Verb.finite({ verb: spec.verb, tense: 'pres', person: plural ? 5 : 2, gender: gender, passive: true, subject: whoS + ' qui' });
+                } else out = Verb.pastPart({ verb: spec.verb, obj: obj }, gender, plural);
+            } else if (def) {
+                var who = plural ? (gender === 'f' ? 'celles' : 'ceux') : (gender === 'f' ? 'celle' : 'celui');
+                out = Verb.finite({ verb: spec.verb, tense: 'pres', person: plural ? 5 : 2, gender: gender, passive: spec.passive, obj: obj, subject: who + ' qui' });
+                if (out) head = head.filter(function (x) { return x !== 'le/la'; });
+            } else {
+                out = Verb.finite({ verb: spec.verb, tense: 'pres', person: plural ? 5 : 2, gender: gender, passive: spec.passive, obj: obj });
+            }
+        } else if (tense === 'c' || tense === 'a') {
+            if (tense === 'a') { head = []; out = Verb.infinitive({ verb: spec.verb, passive: spec.passive, obj: obj }); }
+            else {
+                // « dans » + infinitif construit : « en disant » ; « à » : « pour dire » ; « de » : « de dire ».
+                var first = head[head.length - 1];
+                if (first === 'dans') {
+                    head = head.slice(0, -1).concat(['en']);
+                    out = Verb.presentPart({ verb: spec.verb, passive: spec.passive, obj: obj });
+                } else if (first === 'comme') return null;
+                else {
+                    head = head.map(function (x) { return x === '\u00e0' ? 'pour' : x; });
+                    out = Verb.infinitive({ verb: spec.verb, passive: spec.passive, obj: obj });
+                }
+            }
+        }
+        if (!out) return null;
+        var res = head.concat([out]);
+        res.how = spec.how || null;
+        return res;
+    }
+
     function verbLabel(code) {
         // V + binyan + temps + (personne genre nombre | genre nombre état)
         var b = BINYAN[code.charAt(1)] || '';
@@ -93,7 +226,7 @@
     }
 
     // Le sens d'une analyse, ou null quand on ne sait pas la dire.
-    function describe(analysis, form) {
+    function describe(analysis, form, ctx) {
         var a = parse(analysis);
         var stem = a.stem;
         var suffixWho = a.suffix && a.suffix.charAt(1) === 'p' ? WHO[a.suffix.slice(2)] : null;
@@ -173,8 +306,10 @@
         } else if (kind === 'V') {
             result.label = verbLabel(code);
             var tense = code.charAt(2);
-            words = (tense === 'w' || tense === 'q' ? [] : tense === 'c' ? lead.map(function (x) { return x === '\u00e0' ? 'pour' : x; }) : lead).concat([base]);
-            if (suffixWho) words.push('+ ' + Suffix.OBJECTS[suffixWho]);
+            var conj = conjugateVerb(entry, code, stem.strong, lead, def, suffixWho, ctx);
+            if (conj) { result.conjugated = true; result.voice = conj.how || null; words = conj; }
+            else words = (tense === 'w' || tense === 'q' ? [] : tense === 'c' ? lead.map(function (x) { return x === '\u00e0' ? 'pour' : x; }) : lead).concat([base]);
+            if (suffixWho && !conj) words.push('+ ' + Suffix.OBJECTS[suffixWho]);
         } else if (kind === 'N') {
             // noms propres : le nom lui-même, préfixé.
             words = lead.concat([base]);
@@ -232,13 +367,13 @@
         var list = raw.split(' ');
         var at = placed(data, place, key);
         if (at >= 0 && list[at]) {
-            var one = describe(list[at], form);
+            var one = describe(list[at], form, data);
             if (one) { one.placed = true; return [one]; }
         }
         var seen = {};
         var out = [];
         list.forEach(function (an) {
-            var d = describe(an, form);
+            var d = describe(an, form, data);
             if (!d) return;
             var k = d.fr + '|' + (d.label || '');
             if (seen[k]) return;

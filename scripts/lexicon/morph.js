@@ -54,6 +54,26 @@ function verseWords(xml) {
     return out;
 }
 
+// Les conjugaisons d'un verbe dépendent des formes (binyanim) où il apparaît dans tout le Tanakh, et de leur fréquence (« N310q2 » : 310 fois au nifal, 2 au qal) : le mot français du
+// dictionnaire est celui de la forme principale, les autres s'en déduisent (passif, causatif, réfléchi ; js/lexiconMorphCore.js). On les relève une fois pour tous les livres.
+const STEMS = {};
+GROUPS.forEach(function (group) {
+    group[1].forEach(function (file) {
+        const xml = fs.readFileSync(path.join(S.DIR, file + '.xml'), 'utf8');
+        const re = /<verse osisID="([^"]+)">([\s\S]*?)<\/verse>/g;
+        let vm;
+        while ((vm = re.exec(xml))) {
+            verseWords(vm[2]).forEach(function (w) {
+                if (!w) return;
+                w.an.split('/').forEach(function (seg) {
+                    const m = /^(\d+):V(.)/.exec(seg);
+                    if (m) { const st = STEMS[m[1]] = STEMS[m[1]] || {}; st[m[2]] = (st[m[2]] || 0) + 1; }
+                });
+            });
+        }
+    });
+});
+
 const total = { words: 0, aligned: 0, misaligned: 0, mismatch: 0, noted: 0, kb: 0, verses: 0 };
 GROUPS.forEach(function (group) {
     const id = group[0];
@@ -83,7 +103,16 @@ GROUPS.forEach(function (group) {
     Object.keys(forms).sort().forEach(function (k) {
         out[k] = Object.keys(forms[k]).sort(function (a, b) { return forms[k][b] - forms[k][a] || (a < b ? -1 : 1); }).slice(0, MAX_ANALYSES).join(' ');
     });
-    const data = { v: 3, source: 'Open Scriptures Hebrew Bible (morphhb), CC BY 4.0', book: id, forms: out, verses: {} };
+    const stems = {};
+    Object.keys(out).forEach(function (k) {
+        out[k].split(' ').forEach(function (an) {
+            an.split('/').forEach(function (seg) {
+                const m = /^(\d+):V/.exec(seg);
+                if (m && STEMS[m[1]]) stems[m[1]] = Object.keys(STEMS[m[1]]).sort(function (a, b) { return STEMS[m[1]][b] - STEMS[m[1]][a] || (a < b ? -1 : 1); }).map(function (x) { return x + STEMS[m[1]][x]; }).join('');
+            });
+        });
+    });
+    const data = { v: 5, source: 'Open Scriptures Hebrew Bible (morphhb), CC BY 4.0', book: id, forms: out, stems: stems, verses: {} };
 
     // Les places : le texte de l'écran est découpé comme à l'écran ; un verset dont le nombre de mots ne correspond pas à celui d'OSHB est laissé de côté.
     // On note un mot quand l'écran lui donnerait une autre lecture que la bonne : plusieurs sens affichés, ou une analyse qui n'est pas la première.

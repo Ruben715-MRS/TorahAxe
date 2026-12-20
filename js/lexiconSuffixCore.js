@@ -153,17 +153,69 @@
     var MASCULINE = ('droit pectoral chandelier jubilé puits déluge bassin voile turban serpent luminaire tas souvenir lobe lendemain fléau rêve siège sel reptile instant gage four buisson crâne refuge piège lit lin sable vol silex sabot pot-de-vin porc lièvre lion poisson seuil cordon cerf étendard prodige départ sacerdoce mal rivage chagrin mélange propitiatoire sein salaire compagnon rachat diadème nid dos reste ravage premier-né mâle socle sac mémorial gendre dépôt doigt biens adversaire homme froid genou péché toit filet quart ' +
         'manteau héritage décret cadre ventre travail tertre sommet orgueil goût conseil bras cou nez matin bétail char officier vêtement pied poids vin sang champ chemin fils frère père roi ' +
         'jour nom cœur peuple serviteur messager prêtre autel lieu feu temps vent souffle cri son fruit grain pays milieu seigneur ennemi sacrifice').split(' ').reduce(function (o, w) { o[w] = true; return o; }, {});
+    // Les finales : -tion, -té, -ée… féminines ; -ment, -age, -isme… masculines ; leurs exceptions (écrites en entier, une fois).
+    var END_F = /(?:tion|sion|xion|té|tié|ée|ure|ance|ence|esse|ette|ade|ie|ille|ise|aine|ière|ude)$/;
+    var END_M = /(?:ment|isme|oir|eau|ier|age|ail|ou|et|in)$/;
+    var wordSet = function (list) { return list.split(' ').reduce(function (o, w) { o[w] = true; return o; }, {}); };
+    // Les noms rares (moins de 40 occurrences) classés à la main, en une liste de plus : le genre du mot français.
+    var FEMININE_RARE = wordSet(
+        'absinthe affaire agate agnelle aide aire amende amertume améthyste angoisse antilope arche architrave argile aube auge autruche averse balle base ' +
+        'biche boisson borne botte boucle boue boule bourse branche brèche bribe bride brindille brique brume cabane campagne cannelle caravane caresse casse ' +
+        'catastrophe cause cellule cendre chose chute cible cigogne cime cire citadelle citerne coloquinte compagne complainte conduite contrainte corde course ' +
+        'crème cuirasse cymbale danse dartre dédicace défaite demande démangeaison dispute eaux échelle écuelle énigme entrailles épine épreuve exaction famine ' +
+        'farine femmes fenêtre fente fesses fève fièvre figue flamme flûte forge forme fortune foule fourche fourmi frange fronde fuite gale gazelle gomme ' +
+        'guérison guirlande hache halte hémorroïde herbe houe huile huppe idole île issue jambe jarre larme latrines lessive lettre limite lutte mâchoire ' +
+        'mandragore marchandise marche marmite matière meule mine mouche moustache mule musique myriade myrrhe nacre nageoire nigelle noces nouvelle nuque ' +
+        'opinion orge origine outre paire palme panique panse paroles pastèque pâte pelle pensée pente perle personne pince pistache plainte plante plume ' +
+        'pointe poix pomme poursuite pousse poutre prémices prunelle puce pustule racine rançon région reine réponse repousse réprimande résine retraite ronce ' +
+        'roue ruse salive sandale sangsue scorie seconde sorte souche source statue tache tante taxe tempe tempête terreur topaze torche tourterelle trahison ' +
+        'tringle troupe urine vasque vendange vente viande vipère voisine caresses bagages aromates cordes ' +
+        'concubine joue toison étincelle ronces mandragores troupes cymbales mâchoires scories grappe grappes belle-mère chauve-souris mangeoire étable serpe plate-bande lame rampe bouse pièce motte étoupe goutte masse massue fiole stalle écritoire mains graines fonte entrave entraves agrafe fiente hanche étreinte bave encre vague vue façon courbe bile narine paupières traîne plaque tourelles galettes poudre bosse ');
+    // Les noms rares (moins de 40 occurrences) classés à la main, en une liste de plus : le genre du mot français.
+    var MASCULINE_RARE = wordSet(
+        'abaddon abdomen abri acacia accès accident acte adultère âge aigle aiguillon aloès amas ami âne angle animal ânon appui arbuste archer aromate arrêt ' +
+        'artisan assaut avis bagage baiser balbuzard bâton baume bdellium bien bienfait bitume blé bouc bourg bourgeon bout bouton brasero bris buffle buis ' +
+        'cadavre calcul caleçon campagnard canal captif carcan carquois casque cercle chacal châle chant chardon chariot chef chêne cheveu chien ciel cinquième ' +
+        'commerce concombre contretemps cor cormoran corps cortège coup courroux crépuscule cristal cuivre cycle cyprès daim dais daman daric déchet défaut ' +
+        'dégoût délice démon désarroi désastre descendant désert désir désordre deuil dispositif district dix dixième don double échange échanson éclair éclat ' +
+        'écrit édifice effroi empan encens enclos enfant entrejambe entrepôt envoi épeautre épi espace essaim étang étoffe étranger être examen exposé faon fil ' +
+        'flanc fourré foyer fracas frelon front fugitif fuyard galbanum géant gecko gel gîte givre gouffre granule grillon gué gypaète hameçon harpon héron hîn ' +
+        'hiver hommes hysope incident indigène indigent insensé interdit intérêt intervalle jaspe javelot jeûne jonc joug juge jumeaux labour lait léopard ' +
+        'léviathan lézard lien lieux log luxe lys magicien maître mamzer manque marais marbre marché marchepied maskil massacre mât matelot médisant membre ' +
+        'mensonge mépris mets midi mikhtam milan modèle mois monde mot motif moût mur myrte nard natron navire nazir nécromancien noble nombre nombril notable ' +
+        'nourrisson obstacle œuf oignon oint oisillon omer onagre ongle onguent onyx opprobre or ordre os ouest ourim ours palais pan pannag parc pardon pas ' +
+        'pavillon pélican plaisir plan plant platane pleurs plomb poing port poste pouce pourtour préjudice préposé prépuce présent prêt prix produit propos ' +
+        'prostitué proverbe qav qippod qiqayon quota rapace rebut rein rejeton relief remède rempart renard renvoi répit repos rescapé résident rire roseau ' +
+        'royaume safran sanctuaire saphir saule savon sceptre scorpion séa séjour service sillon singe sol soleil sommeil sort soufre soupir stratagème suc sud ' +
+        'surplus survivant sycomore talon tamaris tamis tendon térébinthe tesson testicule testicules théraphim tison torrent trait treillis trésor trône ' +
+        'trouble utérus vallon vaurien vautour ver verger verre versant vertige vestibule vide vigneron vinaigre vivres voyant ' +
+        'bien-aimé forgeron ordres descendants reins beau-père beau-frère petit-fils roseaux délices monstre montant creux rayon lambris bois pendentif outil cours repli conduit endroit pivot cep charbon jabot moyeu registre ballot groupe tapis balai compas choc signe orbite vestiaire liquide excédent esprit tort pilon bas-ventre taon vase monticule bourrasque escargot retrait coq arrière-faix effort élève gardien oracle loup ');
+    var LEADING_ADJ = wordSet('jeune grand grande petit petite vieux vieille bon belle beau double demi premier première seul haut haute dernier long longue gros grosse');
+    // Exceptions des finales féminines (ce sont des masculins) et des finales masculines (ce sont des féminins).
+    var END_F_EXCEPT = wordSet('lycée musée mausolée trophée scarabée périgée apogée pygmée incendie génie parapluie foie stade jade grade trade gorille murmure augure sulfure azur silence vacarme caractère mystère cratère ulcère cimetière ' +
+        'sentier pied bétail pré café comté été lé degré côté traité clergé aîné décalogue prélude interlude intérieur extérieur supérieur inférieur honneur bonheur malheur labeur ' +
+        'cœur chœur sauveur seigneur empereur lieur docteur pasteur prêtre censeur emporté ' +
+        'prince parfum sacrifice abîme');
+    var END_M_EXCEPT = wordSet('peau eau image page plage cage nage rage chair main fin faim soif mer cour nuit fois paix jument souris brebis perdrix voix noix croix paroi loi foi');
+    // « eur » : masculin (agent, sentiment : empereur, sauveur…) sauf ces féminins : peur, sueur, valeur, couleur, odeur, douleur…
+    var EUR_F = wordSet('fleur peur sueur valeur couleur odeur douleur chaleur splendeur rancœur lueur vigueur clameur terreur fureur erreur horreur grandeur largeur longueur hauteur profondeur épaisseur lenteur laideur pâleur rougeur blancheur noirceur ardeur candeur stupeur torpeur tumeur ampleur candeur frayeur pudeur rigueur saveur senteur teneur vapeur lueur ligueur lourdeur maigreur moiteur pesanteur petitesse douceur puanteur langueur rondeur liqueur primeur');
     function genderOf(entry, noun) {
         var over = NOUN_FR[entry.strong];
         if (over && over.f) return 'f';
-        var first = String(noun).split(' ')[0];
+        var words = String(noun).split(' ');
+        var first = LEADING_ADJ[words[0].toLowerCase()] && words[1] ? words[1] : words[0];   // « jeune lion », « grand monstre marin » : le nom est le deuxième mot
         if (FEMININE[noun.toLowerCase()] || FEMININE[first.toLowerCase()]) return 'f';
         if (MASCULINE[noun.toLowerCase()] || MASCULINE[first.toLowerCase()]) return 'm';
-        if (!/^[a-zà-ÿœ]+(?: [a-zà-ÿœ]+)?$/i.test(noun)) return '?';
+        if (!/^[a-zà-ÿœ-]+$/i.test(first)) return '?';
         if (entry.occ >= 40) return 'm';
-        // Les mots moins courants : les finales qui ne trompent presque jamais.
-        if (/(?:tion|sion|té|tié|ée|ure|ance|ence|esse|ette|ade|ie|ille|ise|aine)$/.test(first)) return 'f';
-        if (/(?:ment|isme|oir|eur|eau|ier)$/.test(first) && !/^(?:fleur|peur|sueur|valeur|couleur|odeur|douleur|chaleur|splendeur|rancœur|lueur|vigueur|clameur|terreur|fureur|erreur|horreur|grandeur|largeur|longueur|hauteur|profondeur)$/.test(first)) return 'm';
+        if (FEMININE_RARE[first.toLowerCase()]) return 'f';
+        if (MASCULINE_RARE[first.toLowerCase()]) return 'm';
+        // Les mots moins courants : les finales qui ne trompent presque jamais, avec leurs exceptions.
+        if (END_F_EXCEPT[first.toLowerCase()]) return 'm';
+        if (END_M_EXCEPT[first.toLowerCase()]) return 'f';
+        if (/eur$/.test(first)) return EUR_F[first.toLowerCase()] ? 'f' : 'm';
+        if (END_F.test(first)) return 'f';
+        if (END_M.test(first)) return 'm';
         return '?';
     }
 
