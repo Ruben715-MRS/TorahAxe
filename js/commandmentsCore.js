@@ -412,7 +412,7 @@
     var APOS = "[’'‘]";
     var WORK_FORMS = [
         [new RegExp('^(?:Séfer |Sefer )?(?:ha-?)?' + APOS + '?Hinoukh,\\s*mitsva\\s+(\\d+)$', 'i'), 'hinoukh', 2, 1],
-        [new RegExp('^(?:Le )?Kitsour Choul' + APOS + '?han Arou' + APOS + '?(?:kh|h|k)(?:,\\s*chapitre)?\\s+(\\d+)(?:(?::|,?\\s*au paragraphe\\s+)(\\d+))?$', 'i'), 'kitsour', 0, 1],
+        [new RegExp('^(?:Le )?Kitsour Choul' + APOS + '?han Arou' + APOS + '?(?:kh|h|k)\\s+(\\d+)(?::(\\d+))?$', 'i'), 'kitsour', 0, 1],
         [/^Tanya \(Likoutei Amarim\),?\s*chapitre\s+(\d+)$/i, 'tanya', 3, 1],
         [/^Messilat Yecharim,?\s*chapitre\s+(\d+)$/i, 'messilat', 1, 1],
         [/^(?:Rabbi Yéhouda Halévi,\s*)?Kuzari,?\s*(I{1,3}|IV|V|[1-5])[:,]\s*(\d+)$/, 'kouzari', 0, 'maamar']

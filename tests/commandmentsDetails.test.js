@@ -177,7 +177,8 @@ test('sources des jeûnes : versets, Talmud et Michna sont des liens qui mènent
     // Kitsour : le siman est le chapitre, le se'if (« :9 ») le paragraphe ; le texte de l'application suit la numérotation de Sefaria.
     assert.deepStrictEqual(C.parseSources('Kitsour Choulhan Aroukh 28:9 et 28:12').filter(s => s.type).map(s => [s.chapter, s.para]), [[28, 8], [28, 11]]);
     assert.deepStrictEqual(C.parseSources('Kitsour Choulhan Aroukh 2').map(s => [s.chapter, s.para]), [[2, undefined]]);
-    assert.deepStrictEqual(C.parseSources('Kitsour Choul\'han Arou\'h, chapitre 49, au paragraphe 18').map(s => [s.chapter, s.para]), [[49, 17]]);
+    // La citation d'un commentateur (Rabbi 'Haïm Naé, « chapitre 49, au paragraphe 18 ») suit sa propre édition : le siman 49 du texte de l'application parle du vin. Pas de lien.
+    assert.deepStrictEqual(C.parseSources('Kitsour Choul\'han Arou\'h, chapitre 49, au paragraphe 18').filter(s => s.type), []);
     assert.strictEqual(C.parseSources('Zohar, Émor 103b')[0].para >= 0, true);
     assert.deepStrictEqual(rb('Rois 11:4'), []);   // sans « Rambam » ni « Lois », un nom seul ne suffit pas
     // Les autres ouvrages de la bibliothèque, cités par leur numéro (rang de la partie dans data/sefarim/index.json, chapitre depuis 1).
