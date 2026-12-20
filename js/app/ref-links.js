@@ -12,6 +12,9 @@ const REF_LINK_SKIP_SCREENS = [
 // Pas de lien dans un lien, un bouton, un champ, ni dans un élément qui réagit déjà au toucher (la ligne d'une liste, par exemple) ; `data-no-ref-links` l'interdit explicitement.
 const REF_LINK_SKIP_TAGS = /^(A|BUTTON|INPUT|TEXTAREA|SELECT|OPTION|SCRIPT|STYLE|SUMMARY|LABEL|CODE|PRE|TEXT|TSPAN|TITLE)$/;
 
+// Un texte vaut d'être lu s'il a un « 8:8 » ou le nom d'un ouvrage de la bibliothèque cité par son numéro.
+const REF_LINK_HINT = /\d+:\d+|\d|Hinoukh|Kitsour|Tanya|Messilat|Kuzari/;
+
 function refLinkScreenOf(node) {
     for (let e = node; e && e !== document.body; e = e.parentElement) if (e.id && e.id.indexOf('screen-') === 0) return e.id;
     const open = document.querySelector('.list-screen:not(.hidden)');
@@ -29,7 +32,7 @@ function refLinkAllowed(textNode) {
 
 function refLinkTextNode(node) {
     const text = node.nodeValue;
-    if (!/\d+:\d+/.test(text) || !node.parentNode || !refLinkAllowed(node)) return;
+    if (!REF_LINK_HINT.test(text) || !node.parentNode || !refLinkAllowed(node)) return;
     const frag = document.createDocumentFragment();
     appendLinkedText(frag, text, refLinkScreenOf(node));
     if (frag.querySelector('button')) node.parentNode.replaceChild(frag, node);
@@ -40,7 +43,7 @@ function refLinkScan(root) {
     if (root.nodeType !== Node.ELEMENT_NODE) return;
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const found = [];
-    for (let n = walker.nextNode(); n; n = walker.nextNode()) if (/\d+:\d+/.test(n.nodeValue)) found.push(n);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) if (REF_LINK_HINT.test(n.nodeValue)) found.push(n);
     found.forEach(refLinkTextNode);
 }
 

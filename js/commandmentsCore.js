@@ -406,15 +406,41 @@
         var key = s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’'‘`´ʼ\-\s.]/g, '').replace(/œ/g, 'oe');
         return Object.prototype.hasOwnProperty.call(RAMBAM_BY_NAME, key) ? RAMBAM_BY_NAME[key] : null;
     }
+    // Les autres ouvrages de la bibliothèque (data/sefarim/index.json) cités par leur numéro : { book, part (rang de la partie), chapter (depuis 1) } ou null.
+    // Kitsour Choulhan Aroukh (le siman), Séfer ha-'Hinoukh (la mitsva), Tanya (chapitre de Likoutei Amarim), Messilat Yecharim (chapitre), Kuzari (le maamar).
+    var APOS = "[’'‘]";
+    var WORK_FORMS = [
+        [new RegExp('^(?:Séfer |Sefer )?(?:ha-?)?' + APOS + '?Hinoukh,\\s*mitsva\\s+(\\d+)$', 'i'), 'hinoukh', 2, 1],
+        [new RegExp('^(?:Le )?Kitsour Choul' + APOS + '?han Arou' + APOS + '?(?:kh|h|k)(?:,\\s*chapitre)?\\s+(\\d+)(?::\\d+)?$', 'i'), 'kitsour', 0, 1],
+        [/^Tanya \(Likoutei Amarim\),?\s*chapitre\s+(\d+)$/i, 'tanya', 3, 1],
+        [/^Messilat Yecharim,?\s*chapitre\s+(\d+)$/i, 'messilat', 1, 1],
+        [/^(?:Rabbi Yéhouda Halévi,\s*)?Kuzari,?\s*(I{1,3}|IV|V|[1-5])[:,]\s*\d+$/, 'kouzari', 0, 'maamar']
+    ];
+    var ROMAN = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
+    function workRefOf(text) {
+        var s = String(text).trim();
+        for (var i = 0; i < WORK_FORMS.length; i++) {
+            var m = WORK_FORMS[i][0].exec(s);
+            if (!m) continue;
+            var n = WORK_FORMS[i][3] === 'maamar' ? (ROMAN[m[1]] || parseInt(m[1], 10)) : parseInt(m[1], 10);
+            return { book: WORK_FORMS[i][1], part: WORK_FORMS[i][2], chapter: n };
+        }
+        return null;
+    }
     // Une source qui mêle versets, Talmud et Michna (Zacharie 8:19 ; Jérémie 40-41 ; Roch Hachana 18b, Lévitique 16:31 et 23:28-32) → des morceaux dans l'ordre,
     // séparateurs compris : { text } (texte seul), { text, type: 'verse', book, chapter (1 = premier du livre), from?, to? } ou { text, type: 'source', source (parseSource) }.
     // Un morceau sans nom de livre (23:26-32) garde le livre du précédent ; Yoma 73b-74a mène à la première page.
     function parseSources(str) {
-        var book = null, rambam = null;
+        var book = null, rambam = null, lastWork = null;
         return String(str).split(/(\s*;\s*|\s+et\s+)/).filter(function (p) { return p !== ''; }).map(function (part) {
             if (/^\s*;\s*$|^\s+et\s+$/.test(part)) return { text: part };
             var m = /^(?:(.+?)\s+)?(\d+):(\d+)(?:[-–](?:(\d+):)?(\d+))?(?:,\d+)*$/.exec(part), c = /^(.+?)\s+(\d+)(?:-\d+)?$/.exec(part);
             var name = m ? m[1] : c ? c[1] : /^livre des Lamentations$/.test(part) ? part : null;
+            // Un autre ouvrage de la bibliothèque : { type: 'work', book, part, chapter } ; « 28:9 et 28:12 » : le second morceau garde l'ouvrage (Kitsour : le siman avant « : »).
+            var wk = workRefOf(part);
+            if (!wk && lastWork && lastWork.book === 'kitsour' && /^\d+:\d+$/.test(part)) wk = { book: 'kitsour', part: 0, chapter: parseInt(part, 10) };
+            if (wk) { book = null; rambam = null; lastWork = wk; return { text: part, type: 'work', book: wk.book, part: wk.part, chapter: wk.chapter }; }
+            lastWork = null;
             // Le Rambam (Michné Torah) : { type: 'rambam', part (rang), chapter (depuis 1), halakha } ; « 1:4 » après « Téchouva 8:1 et » garde la loi du précédent.
             var rp = m && m[1] ? rambamPartOf(m[1]) : null;
             if (m && !m[1] && rambam !== null) rp = rambam;
@@ -536,6 +562,6 @@
         getSet: getSet, itemsOf: itemsOf, itemKey: itemKey, fieldsOf: fieldsOf, neighbor: neighbor,
         kindsOf: kindsOf, list613: list613, groupOf: groupOf, search613: search613, normalize: normalize,
         SANCTION_CODES: SANCTION_CODES, SANCTION_FILTERS: SANCTION_FILTERS, sanctionOf: sanctionOf, matchesSanction: matchesSanction,
-        parseVerseRef: parseVerseRef, parseSources: parseSources, rambamPartOf: rambamPartOf, parseSource: parseSource, TRACTATE_IDS: TRACTATE_IDS
+        parseVerseRef: parseVerseRef, parseSources: parseSources, rambamPartOf: rambamPartOf, workRefOf: workRefOf, parseSource: parseSource, TRACTATE_IDS: TRACTATE_IDS
     };
 });

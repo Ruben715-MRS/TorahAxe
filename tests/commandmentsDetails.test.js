@@ -173,6 +173,14 @@ test('sources des jeûnes : versets, Talmud et Michna sont des liens qui mènent
     assert.deepStrictEqual(rb('Hilkhot Tum’at Tsaraat 1:1'), [[62, 1, 1]]);
     assert.deepStrictEqual(rb('Rambam, Guide des égarés 1:1'), []);
     assert.deepStrictEqual(rb('Rois 11:4'), []);   // sans « Rambam » ni « Lois », un nom seul ne suffit pas
+    // Les autres ouvrages de la bibliothèque, cités par leur numéro (rang de la partie dans data/sefarim/index.json, chapitre depuis 1).
+    const wk = src => C.parseSources(src).filter(s => s.type === 'work').map(s => [s.book, s.part, s.chapter]);
+    assert.deepStrictEqual(wk('Tanya (Likoutei Amarim), chapitre 33'), [['tanya', 3, 33]]);
+    assert.deepStrictEqual(wk('Séfer ha-‘Hinoukh, mitsva 16'), [['hinoukh', 2, 16]]);
+    assert.deepStrictEqual(wk('Kitsour Choulhan Aroukh 28:9 et 28:12'), [['kitsour', 0, 28], ['kitsour', 0, 28]]);
+    assert.deepStrictEqual(wk('Rabbi Yéhouda Halévi, Kuzari, II:36'), [['kouzari', 0, 2]]);
+    assert.deepStrictEqual(wk('Messilat Yecharim, chapitre 4'), [['messilat', 1, 4]]);
+    assert.deepStrictEqual(wk('Choulhan Aroukh, Ora’h ’Haïm 4'), []);   // le Choulhan Aroukh lui-même n'est pas dans l'application
     // Une référence sur deux chapitres : le premier chapitre, jusqu'à sa fin.
     const two = C.parseSources('Isaïe 55:6–56:8')[0];
     assert.deepStrictEqual([two.chapter, two.from, two.to > 1000], [55, 6, true]);
