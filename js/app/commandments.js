@@ -416,7 +416,7 @@ function sefariaLink(source) {
 function appendVerseLinks(parent, ref) {
     CommandmentsCore.parseVerseRef(ref).forEach((seg, i) => {
         if (i) parent.appendChild(document.createTextNode(' ; '));
-        if (!seg.book || typeof tanakhOpenAt !== 'function') { parent.appendChild(document.createTextNode(seg.text)); return; }
+        if (!seg.book || typeof tanakhOpenAt !== 'function') { appendSourceLinks(parent, seg.text, CMD_SCREEN); return; }   // un ouvrage de la bibliothèque (Tanya…) ou du texte
         parent.appendChild(cmdLink(seg.text, () => {
             toolReturns.tanakh = CMD_SCREEN;
             tanakhOpenAt(seg.book, seg.chapter - 1, undefined, [seg.from - 1, seg.to - 1]);
@@ -433,6 +433,8 @@ function appendSourceLinks(parent, str, screen) {
                 toolReturns.tanakh = screen;
                 tanakhOpenAt(seg.book, seg.chapter - 1, undefined, seg.from ? [seg.from - 1, seg.to - 1] : undefined);
             }));
+        } else if (seg.type === 'work' && typeof sefOpenChapter === 'function') {
+            parent.appendChild(cmdLink(seg.text, () => sefOpenChapter(seg.book, seg.part, seg.chapter - 1, screen)));
         } else if (seg.type === 'rambam' && typeof sefOpenChapter === 'function') {
             parent.appendChild(cmdLink(seg.text, () => sefOpenChapter('rambam', seg.part, seg.chapter - 1, screen)));
         } else if (seg.type === 'source') {
@@ -448,12 +450,14 @@ function appendSourceLinks(parent, str, screen) {
 const PROSE_REF = /((?:[12] )?[A-ZÉ][\p{L}']*(?: (?:de|des|du|d'|[A-ZÉ][\p{L}']*))* \d+:\d+(?:[-–]\d+(?::\d+)?)?(?:(?: ; | et )(?:(?:[12] )?[A-ZÉ][\p{L}']*(?: [A-ZÉ][\p{L}']*)* )?\d+:\d+(?:[-–]\d+(?::\d+)?)?)*)/gu;
 // Le Rambam : « Rambam, lois de la Méguila 2:17 », « Maïmonide, Lois des Rois 11:4 », « Hilkhot Melakhim 12:2 », « Rambam, Téchouva 8:1 et 1:4 ». Il faut « Rambam »/« Maïmonide » ou « Lois »/« Hilkhot » devant le nom.
 const RAMBAM_REF = /(?:(?:Rambam|Maïmonide)(?:,\s*|\s+)(?:(?:Mishné|Michné|Mishneh) Torah,\s*)?[^\d;:()«»,]{2,50}?|(?:Lois|Hilkhot|Hilchot)\s+[^\d;:()«»,]{2,50}?)\s+\d+:\d+(?:[-–]\d+)?(?:(?:\s+et\s+|\s*;\s*)\d+:\d+(?:[-–]\d+)?)*/gu;
+// Les autres ouvrages de la bibliothèque : Kitsour Choulhan Aroukh, Séfer ha-'Hinoukh, Tanya, Messilat Yecharim, Kuzari.
+const WORK_REF = /(?:Séfer |Sefer )?(?:ha-?)?[’'‘]?Hinoukh,\s*mitsva\s+\d+|(?:Le )?Kitsour Choul[’']?han Arou[’']?(?:kh|h|k)(?:,\s*chapitre)?\s+\d+(?::\d+)?(?:\s+et\s+\d+:\d+)?|Tanya \(Likoutei Amarim\),?\s*chapitre\s+\d+|Messilat Yecharim,?\s*chapitre\s+\d+|(?:Rabbi Yéhouda Halévi,\s*)?Kuzari,?\s*(?:I{1,3}|IV|V|[1-5])[:,]\s*\d+/gu;
+const LIBRARY_REF = new RegExp(RAMBAM_REF.source + '|' + WORK_REF.source, 'gu');
 function appendLinkedText(parent, text, screen) {
     let last = 0, m;
-    RAMBAM_REF.lastIndex = 0;
-    while ((m = RAMBAM_REF.exec(text))) {
-        const label = m[0].replace(/\s+\d+:\d+.*$/, '');
-        if (CommandmentsCore.rambamPartOf(label) === null) continue;
+    LIBRARY_REF.lastIndex = 0;
+    while ((m = LIBRARY_REF.exec(text))) {
+        if (!CommandmentsCore.parseSources(m[0])[0].type) continue;
         appendBibleLinks(parent, text.slice(last, m.index), screen);
         appendSourceLinks(parent, m[0], screen);
         last = m.index + m[0].length;
