@@ -114,7 +114,11 @@
         H4390p: 'remplir', H7200N: 'apparaître', H7311h: 'élever', H5975h: 'dresser', H622N: 'se rassembler', H5674h: 'faire passer', H3772h: 'retrancher', H5186h: 'incliner',
         H3772N: 'être retranché', H3190h: 'faire du bien', H7489h: 'faire du mal', H3423h: 'déposséder', H2388p: 'fortifier', H7200h: 'montrer', H2490h: 'commencer',
         H2930p: 'déclarer impur', H4427h: 'établir roi', H539N: 'être fidèle', H3212h: 'conduire', H3372N: 'être redoutable', H6942h: 'consacrer', H3045N: 'se faire connaître',
-        H2142h: 'rappeler', H2790h: 'se taire', H2891p: 'purifier', H5060h: 'atteindre', H1540h: 'déporter', H3205N: 'naître', H3427h: 'faire habiter', H8104N: 'se garder'
+        H2142h: 'rappeler', H2790h: 'se taire', H2891p: 'purifier', H5060h: 'atteindre', H1540h: 'déporter', H3205N: 'naître', H3427h: 'faire habiter', H8104N: 'se garder',
+        H995h: 'comprendre', H6743h: 'faire prospérer', H5066h: 'présenter', H5117h: 'laisser', H1431h: 'agrandir', H5437h: 'faire tourner', H3847h: 'habiller', H5375N: 'être élevé',
+        H5462h: 'livrer', H2803N: 'être considéré', H6485h: 'préposer', H3001h: 'couvrir de honte', H5148h: 'conduire', H6h: 'détruire', H3205P: 'naître', H7561h: 'condamner',
+        H1984t: 'se glorifier', H7368h: 'éloigner', H5062N: 'être battu', H4131N: 'chanceler', H3782N: 'trébucher', H7311o: 'exalter', H4784h: 'se rebeller', H3289N: 'se concerter',
+        H995N: 'être intelligent', H7503h: 'abandonner', H398h: 'nourrir', H8582h: 'égarer', H995r: 'considérer', H5437N: 'se tourner'
     };
 
     // Le verbe français et sa voix pour une forme (binyan) d'un verbe du dictionnaire : { verb: { inf, refl, rest }, passive } ou null quand on ne sait pas. Le mot du dictionnaire dit le sens
@@ -329,7 +333,7 @@
             words = lead.concat([base]);
         }
         if (directional) words.unshift('vers');
-        result.fr = words.filter(Boolean).join(' ').replace(/\s+/g, ' ').replace(/ ([\u2019])/g, '$1').replace(/(^|\s)de (?=[AEIOUYHÀÂÉÈÊÎÔÛaeiouyhàâéèêîôû])/g, '$1d\u2019').trim();
+        result.fr = words.filter(Boolean).join(' ').replace(/\s+/g, ' ').replace(/ ([\u2019])/g, '$1').replace(/(^|\s)de (?!h(?:onte|aut|asard|ache|aine|ardi|ameau|ar[cp]))(?=[AEIOUYHÀÂÉÈÊÎÔÛaeiouyhàâéèêîôû])/g, '$1d\u2019').trim();
         result.bare = bare && (
             /^N[cgp][bmf]sa$/.test(code) || /^Np/.test(code) || /^A[acoOg][bmf]sa$/.test(code) || kind === 'R' || kind === 'D' || kind === 'C' || kind === 'P' ||
             (kind === 'T' && code.charAt(1) !== 'o') || code === 'Vqp3ms'
