@@ -5,6 +5,9 @@
 d'abord, chacune « préfixe:lettre/…/Strong:code/…/:code du suffixe ». La lecture (sens français de la forme entière) est dans
 `js/lexiconMorphCore.js`, l'affichage dans `js/app/reader-lookup.js`.
 
+Le fichier note aussi, verset par verset (« genesis.0.5 » : chapitre et verset comptés depuis 0), la lecture exacte des mots que la liste laisse ambigus : « rang.empreinte.indice ».
+L'écran retrouve la place du mot touché (livre, chapitre, verset, rang) et l'empreinte vérifie que c'est bien ce mot ; sinon, lecture ordinaire.
+
 ```
 node scripts/lexicon/morph.js          # télécharge les cinq livres dans DICO_SOURCES (défaut : dossier temporaire), puis écrit le JSON
 ```

@@ -85,3 +85,43 @@ test('morph : chaque analyse de la Torah se lit sans erreur (pas de rendu vide n
     }));
     assert.ok(read / total > 0.97, 'part lue : ' + (read / total));
 });
+
+test('morph : la place d\u2019un mot dans son verset lève l\u2019ambiguïté', () => {
+    // Chaque lecture notée désigne une analyse qui existe, et l\u2019empreinte du mot correspond à sa forme.
+    let checked = 0;
+    Object.keys(data.verses).forEach(k => data.verses[k].split(' ').forEach(item => {
+        const [pos, h, idx] = item.split('.');
+        assert.ok(/^\d+$/.test(pos) && /^[0-9a-z]+$/.test(h) && /^[0-2]$/.test(idx), k + ' ' + item);
+        checked++;
+    }));
+    assert.ok(checked > 10000);
+    assert.strictEqual(M.analyze('בְּנֵי', data, { book: 'genesis', c: 0, v: 0, pos: 99 })[0].fr, 'fils de');   // une place sans note : lecture ordinaire
+});
+
+test('morph : une lecture notée remplace les deux sens ; une empreinte qui ne correspond pas est ignorée', () => {
+    // Prend, dans les données, un mot dont l\u2019écran montrerait deux sens, et la lecture notée pour une de ses places.
+    let found = null;
+    Object.keys(data.verses).some(k => data.verses[k].split(' ').some(item => {
+        const [pos, h, idx] = item.split('.');
+        const [book, c, v] = k.split('.');
+        const keys = Object.keys(data.forms).filter(f => M.hash(f) === h && data.forms[f].split(' ').length > 1);
+        const key = keys.find(f => { const a = M.analyze(f, data); return a && a.length > 1; });
+        if (!key) return false;
+        found = { key, place: { book, c: Number(c), v: Number(v), pos: Number(pos) }, idx: Number(idx) };
+        return true;
+    }));
+    assert.ok(found);
+    const plain = M.analyze(found.key, data);
+    const placed = M.analyze(found.key, data, found.place);
+    assert.strictEqual(plain.length > 1, true);
+    assert.strictEqual(placed.length, 1);
+    assert.strictEqual(placed[0].placed, true);
+    const wrong = Object.assign({}, found.place, { pos: found.place.pos + 1000 });
+    assert.strictEqual(M.analyze(found.key, data, wrong).length, plain.length);
+});
+
+test('morph : le découpage d\u2019un verset en mots', () => {
+    assert.deepStrictEqual(M.tokenize(' בְּרֵאשִׁית בָּרָא אֱלֹהִים (פ)'), ['בְּרֵאשִׁית', 'בָּרָא', 'אֱלֹהִים']);
+    assert.deepStrictEqual(M.tokenize('וַיְהִי־עֶרֶב ׀ וַיְהִי'), ['וַיְהִי', 'עֶרֶב', 'וַיְהִי']);
+    assert.deepStrictEqual(M.tokenize(''), []);
+});

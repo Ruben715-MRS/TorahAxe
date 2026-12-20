@@ -191,16 +191,53 @@
         return result.fr ? result : null;
     }
 
+    // Les mots d'un verset tels que l'écran les compte : séparés par une espace ou un maqaf, sans les marques de paracha (פ), (ס) ni le paseq. Le même découpage sert à générer
+    // les positions (scripts/lexicon/morph.js) et à retrouver la position d'un mot touché.
+    function tokenize(text) {
+        return String(text == null ? '' : text).replace(/\u05BE/g, ' ').split(/\s+/).filter(function (t) {
+            return /[א-ת]/.test(t) && !/^[({\[]?[פס][)}\]]?$/.test(t.replace(/[^א-ת(){}\[\]]/g, ''));
+        });
+    }
+
+    // Une petite empreinte d'une forme, pour s'assurer que la position d'un verset est bien celle de ce mot.
+    function hash(key) {
+        var x = 0;
+        for (var i = 0; i < key.length; i++) x = (x * 31 + key.charCodeAt(i)) % 46649;
+        return x.toString(36);
+    }
+
+    // La lecture notée pour ce mot à cette place : `place` = { book, c, v, pos } (livre, chapitre et verset comptés depuis 0, rang du mot dans le verset) ; l'indice de l'analyse
+    // dans la liste de la forme, ou -1 (rien de noté, ou la place ne correspond pas à ce mot).
+    function placed(data, place, key) {
+        var list = data.verses && place ? data.verses[place.book + '.' + place.c + '.' + place.v] : null;
+        if (!list) return -1;
+        var h = hash(key);
+        var found = -1;
+        list.split(' ').some(function (item) {
+            var p = item.split('.');
+            if (Number(p[0]) === place.pos && p[1] === h) { found = Number(p[2]); return true; }
+            return false;
+        });
+        return found;
+    }
+
     // Les sens d'une forme, la plus fréquente d'abord (au plus deux, s'ils diffèrent) : [{ form, fr, label, entry, name, tr, pos, bare }] ou null.
-    function analyze(word, data) {
+    // Avec `place`, la lecture notée pour ce mot dans ce verset passe seule : plus d'ambiguïté.
+    function analyze(word, data, place) {
         if (!data || !data.forms) return null;
         var key = formKey(String(word == null ? '' : word).split('\u05BE').pop());
         var raw = data.forms[key];
         if (!raw) return null;
         var form = Suffix.clean(String(word).split('\u05BE').pop());
+        var list = raw.split(' ');
+        var at = placed(data, place, key);
+        if (at >= 0 && list[at]) {
+            var one = describe(list[at], form);
+            if (one) { one.placed = true; return [one]; }
+        }
         var seen = {};
         var out = [];
-        raw.split(' ').forEach(function (an) {
+        list.forEach(function (an) {
             var d = describe(an, form);
             if (!d) return;
             var k = d.fr + '|' + (d.label || '');
@@ -213,5 +250,5 @@
         return out.length ? out : null;
     }
 
-    return { analyze: analyze, describe: describe, parse: parse, formKey: formKey, verbLabel: verbLabel };
+    return { analyze: analyze, describe: describe, parse: parse, formKey: formKey, verbLabel: verbLabel, tokenize: tokenize, hash: hash };
 });
