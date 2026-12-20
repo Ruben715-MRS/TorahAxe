@@ -238,8 +238,9 @@
         out.shemaNight = solarEvent(place, y, m, d, -7.083, false);
         // Fin des jeûnes dérabanan (sauf Kippour) : par défaut la nuit des Guéonim (20 minutes zmaniyot après le coucher) ; avec fastEnd = 'stars', la sortie des étoiles choisie.
         out.fastEnd = o.fastEnd === 'stars' ? out.tzeit : at(place, y, m, d, { zm: 20 }, false, seaRise, seaSet);
-        // Ticha Béav n'est pas un jeûne mineur : sa fin ne suit pas le réglage fastEnd (toujours la nuit des Guéonim).
-        out.fastEndAv = at(place, y, m, d, { zm: 20 }, false, seaRise, seaSet);
+        // Ticha Béav n'est pas un jeûne mineur (jeûne de 25 heures, qui commence au coucher) : on attend la sortie complète des étoiles, comme à la fin de Chabbat
+        // (réglage havdalah, 8,5° par défaut, environ 35 à 45 minutes après le coucher), et non la nuit des Guéonim. Ne suit pas le réglage fastEnd.
+        out.fastEndAv = at(place, y, m, d, havdalahRule, false, seaRise, seaSet);
         out.rabbenuTam = at(place, y, m, d, tam, false, seaRise, seaSet);
 
         if (seaRise !== null && seaSet !== null) {

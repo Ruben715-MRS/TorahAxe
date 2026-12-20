@@ -157,6 +157,9 @@ test('Ticha Béav : sa fin de jeûne ne suit pas le réglage des jeûnes mineurs
     const def = Z.zmanim(JLM, g.year, g.month, g.day);
     assert.strictEqual(z.fastEndAv, def.fastEndAv);
     assert.notStrictEqual(z.fastEnd, z.fastEndAv);
+    assert.strictEqual(z.fastEndAv, z.havdalah);   // sortie complète des étoiles
+    assert.ok(z.fastEndAv - z.shkia > 30 * 60000 && z.fastEndAv - z.shkia < 50 * 60000);
+    assert.strictEqual(Z.zmanim(JLM, g.year, g.month, g.day, { havdalah: 'min72' }).fastEndAv, Z.zmanim(JLM, g.year, g.month, g.day, { havdalah: 'min72' }).havdalah);
     const st = FastCore.state({ fixed: f.fixed, israel: false, now: 0, zmanimOf: () => ({ alot: 1, shkia: 2, fastEnd: 5, fastEndAv: 9 }) });
     assert.strictEqual(st.end, 9);
 });
