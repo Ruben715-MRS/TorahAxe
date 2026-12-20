@@ -61,16 +61,16 @@ Pas de compte, pas de publicité, aucune collecte : tout est gardé sur votre ap
 
 TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre rav.
 
-## Version 4.0.2 (build 8)
+## Version 4.1 (build 8)
 
-- Version : 4.0.2
+- Version : 4.1
 - Build : 8
 - Catégorie : Référence
 - Identifiant : com.torahaxe.app
 
-## Quoi de neuf dans la version 4.0.2 (4 000)
+## Quoi de neuf dans la version 4.1 (4 000)
 
-Nouveautés de la version 4.0.2
+Nouveautés de la version 4.1
 
 Un dictionnaire qui analyse chaque mot
 • Touchez un mot du Tanakh : l'application donne sa forme, sa racine, son temps, sa personne et sa voix, avec la traduction française conjuguée (« ils les prêtèrent », « il le fera rencontrer »…).
@@ -111,7 +111,7 @@ TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre r
 
 ## Notes pour l'équipe (à ne pas coller dans App Store Connect)
 
-- Dans la description, la rubrique WIDGETS mentionne encore « le prochain horaire », retiré en 4.0.2 : retirer ces trois mots.
+- Dans la description, la rubrique WIDGETS mentionne encore « le prochain horaire », retiré en 4.1 : retirer ces trois mots.
 - Ajouter dans LES TEXTES : « Touchez un mot du Tanakh pour son analyse grammaticale. »
 - Notes de version : « Quoi de neuf » est limité à 4 000 caractères ; le texte ci-dessus en fait moins de 3 000.
 
