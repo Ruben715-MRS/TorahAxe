@@ -14,7 +14,7 @@ Merci de relire la colonne « Rendu » et d’écrire dans « Verdict » : *
 6. חָלַל (H2490) au Nifal : « il a été profané » ; faut-il distinguer « commencer » ?
 7. Les Hitpael réciproques (« ils se concertèrent », « ils se dirent ») : faut-il un rendu réciproque systématique ?
 
-## Choisis à la main (table VOICES) (369)
+## Choisis à la main (table VOICES) (370)
 
 | Verbe | Forme | Exemple | Rendu | Verdict |
 |---|---|---|---|---|
@@ -134,6 +134,7 @@ Merci de relire la colonne « Rendu » et d’écrire dans « Verdict » : *
 | לָוָה (H3867) | Hifil | יַלְוְךָ | il te prêtera |  |
 | נָטַף (H5197) | Hifil | אַטִף | je ferai couler |  |
 | רָעַם (H7481) | Hifil | יַרְעֵם | il tonnera |  |
+| מָצָא (H4672) | Hifil | יַמְצִאֵהו | il le fera rencontrer |  |
 | חָפַשׂ (H2664) | Hitpael | הִתְחַפֵש | il s’est déguisé |  |
 | דָּקַק (H1854) | Hifil | וְהֵדַק | et il a réduit en poudre |  |
 | עָתַר (H6279) | Nifal | וַיֵעָתֶר | il se laissa fléchir |  |
@@ -234,7 +235,7 @@ Merci de relire la colonne « Rendu » et d’écrire dans « Verdict » : *
 | שָׁמַן (H8080) | Hifil | וַיַשְמִינו | ils engraissèrent |  |
 | חָסֵר (H2637) | Hifil | הֶחְסִיר | il a privé |  |
 | גָּבַל (H1379) | Hifil | הַגְבֵל | délimite |  |
-| שָׁאַל (H7592) | Hifil | וַיַשְאִלום | ils les accordèrent |  |
+| שָׁאַל (H7592) | Hifil | וַיַשְאִלום | ils les prêtèrent |  |
 | לָקַח (H3947) | Hitpael | מִתְלַקַחַת | elle flamboie |  |
 | קָבַל (H6901) | Hifil | מַקְבִילֹת | elles accueillent |  |
 | פָּקַד (H6485) | Pual | פֻקַד | il a été recensé |  |
@@ -363,7 +364,7 @@ Merci de relire la colonne « Rendu » et d’écrire dans « Verdict » : *
 | שָׂמַח (H8055) | Hifil | הִשְמַחְתָ | tu as réjoui |  |
 | שָׁעָה (H8159) | Hifil | הָשַע | tourne le regard |  |
 | יָעַץ (H3289) | Hitpael | וְיִתְיָעֲצו | et ils se concerteront |  |
-| אָמַר (H559) | Hitpael | יִתְאַמְרו | ils se vanteront |  |
+| אָמַר (H559) | Hitpael | יִתְאַמְרו | ils se diront |  |
 | עָרַם (H6191) | Hifil | יַעֲרִימו | ils agiront avec ruse |  |
 | פָּטַר (H6362) | Hifil | יַפְטִירו | ils transperceront |  |
 | נָשָׁא (H5378) | Hifil | יַשִא | il prêtera |  |
@@ -388,7 +389,7 @@ Merci de relire la colonne « Rendu » et d’écrire dans « Verdict » : *
 | כָּפַר (H3722) | Hitpael | יִתְכַפֵר | il se fera pardonner |  |
 | נָקַשׁ (H5367) | Hitpael | מִתְנַקֵש | il se piège |  |
 
-## Causatif : « faire » + verbe (37)
+## Causatif : « faire » + verbe (36)
 
 | Verbe | Forme | Exemple | Rendu | Verdict |
 |---|---|---|---|---|
@@ -404,7 +405,6 @@ Merci de relire la colonne « Rendu » et d’écrire dans « Verdict » : *
 | נָסַךְ (H5258) | Hifil | וַיַסֵךְ | il fit verser |  |
 | כָּשַׁל (H3782) | Hifil | יַכְשִילְךָ | il te fera trébucher |  |
 | חָשָׁה (H2814) | Hifil | מַחְשִים | ils font taire |  |
-| מָצָא (H4672) | Hifil | יַמְצִאֵהו | il le fera trouver |  |
 | טוֹב (H2895) | Hifil | הֱטִיבוֹתָ | tu as fait du bien |  |
 | נָסַע (H5265) | Hifil | וַיַסַע | il fit partir |  |
 | רָעַשׁ (H7493) | Hifil | וְהִרְעַשְתִי | et j’ai fait trembler |  |
