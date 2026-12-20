@@ -2,7 +2,7 @@
 
 Note pour le développeur : ces fiches ne s’affichent pas dans l’application. Pour chaque verbe, le mot français du dictionnaire est celui de la forme principale ; la forme listée ici en est déduite, ou son rendu a été choisi à la main (table `VOICES` de `js/lexiconMorphCore.js` : la corriger là). À vérifier : le français rend-il bien le sens de cette forme dans la Bible ? Trié par nombre d’emplois de la forme dans le Tanakh. « N310q2 » = 310 fois au nifal, 2 au qal. Régénéré par `node scripts/lexicon/voices.js`.
 
-Total : 824 couples verbe + forme (table 369, causatif 68, passif 355, réfléchi 6, factitif 26).
+Total : 793 couples verbe + forme (table 369, causatif 68, passif 324, réfléchi 6, factitif 26).
 
 ## Choisis à la main (table VOICES) (369)
 
@@ -451,7 +451,7 @@ Total : 824 couples verbe + forme (table 369, causatif 68, passif 355, réfléch
 | 1 | מוֹט (H4131) | chanceler / glisser / tomber | Hifil | יָמִיטו | ils feront chanceler | N23q13h1r1 |
 | 1 | צָלַל (H6750) | il a tinté / il a résonné | Hifil | תְצִלֶינָה | elles feront tinter | q3h1 |
 
-## Passif : « être » + participe (355)
+## Passif : « être » + participe (324)
 
 | Emplois | Verbe (Strong) | Dictionnaire | Forme | Exemple | Rendu français | Formes de ce verbe |
 |---|---|---|---|---|---|---|
@@ -547,14 +547,12 @@ Total : 824 couples verbe + forme (table 369, causatif 68, passif 355, réfléch
 | 4 | נָתַשׁ (H5428) | arracher / déraciner | Nifal | יִנָתֵש | il sera arraché | q16N4H1 |
 | 4 | רָאָה (H7200) | voir / regarder / apparaître | Hofal | וְהָרְאָה | il sera vu | q1127N101h62t5H4Q1 |
 | 4 | עָבַד (H5647) | servir / travailler / cultiver | Nifal | יֵעָבֵד | il sera servi | q270h8H4N4P2 |
-| 4 | יָקֹשׁ (H3369) | tendre un piège / être pris au piège | Nifal | תִוָקֵש | tu seras tendu un piège | N4q3P1 |
 | 4 | יָנַח (H3240) | poser / laisser / reposer | Hofal | וְהֻנִיחָה | elle sera posée | h71H4 |
 | 4 | כָּתַת (H3807) | piler / broyer | Hofal | יֻכַת | il sera pilé | p5q5H4h2P1 |
 | 4 | מָנַע (H4513) | retenir / refuser / empêcher | Nifal | נִמְנַע | il a été retenu | q25N4 |
 | 4 | גָּנַב (H1589) | voler (dérober) | Pual | וְגֻנַב | il sera volé | q31P4p2t2N1 |
 | 4 | סָקַל (H5619) | lapider | Nifal | יִסָקֵל | il sera lapidé | q12N4p4P2 |
 | 4 | עָנָה (H6031) | affliger / humilier / opprimer | Nifal | לֵעָנֹת | pour être affligé | p58q8t6N4P4h3 |
-| 4 | שָׁבַת (H7673) | cesser / se reposer | Nifal | וְנִשְבַת | il sera cessé | h40q27N4 |
 | 4 | חָמַד (H2530) | désirer / convoiter | Nifal | וְנֶחְמָד | et il est désiré | q16N4p1 |
 | 4 | יָרַשׁ (H3423) | posséder / hériter / déposséder | Nifal | יִוָרֵש | il sera possédé | q160h66N4p1 |
 | 4 | בָּרַר (H1305) | purifier / choisir / examiner | Nifal | הִבָרו | soyez purifiés | q7N4h2t2p1 |
@@ -569,13 +567,11 @@ Total : 824 couples verbe + forme (table 369, causatif 68, passif 355, réfléch
 | 4 | עָנָה (H6031) | affliger / humilier / opprimer | Pual | תְעֻנֶה | elle sera affligée | p58q8t6N4P4h3 |
 | 3 | יָסַד (H3245) | fonder / établir | Hofal | הוסַד | il a été fondé | q19p10P6N4H3 |
 | 3 | בָּעַת (H1204) | épouvanter / terrifier | Nifal | נִבְעַת | il a été épouvanté | p13N3 |
-| 3 | תַּעָב (H8581) | avoir en horreur / abhorrer | Nifal | נִתְעַב | il a été eu en horreur | p15h4N3 |
 | 3 | חָלַק (H2505) | partager / diviser | Pual | וְחֻלַק | il sera partagé | p26q21h8N6P3t1 |
 | 3 | גָּרַשׁ (H1644) | chasser / expulser / répudier | Nifal | וְנִגְרְשָה | elle sera chassée | p35q7N3P2 |
 | 3 | בָּזַז (H962) | piller / faire du butin | Nifal | וְנָבֹזו | ils seront pillés | q39N3P1 |
 | 3 | פָּרַר (H6565) | rompre / annuler / briser (une alliance) | Hofal | וַתֻפַר | elle fut rompue | h43H3l1m1q1r1 |
 | 3 | בָּקַע (H1234) | fendre / briser / percer | Pual | יְבֻקָעו | ils seront fendus | q17N14p12P3h2t2H1 |
-| 3 | רָחַם (H7355) | avoir pitié / aimer avec tendresse | Pual | יְרֻחַם | il sera eu pitié | p42P3q1 |
 | 3 | מָדַד (H4058) | mesurer | Nifal | יִמַד | il sera mesuré | q43p4N3r1 |
 | 3 | נָטָה (H5186) | étendre / tendre / incliner | Nifal | יִנָטֶה | il sera étendu | q136h75N3 |
 | 3 | תָּקַע (H8628) | sonner (du shofar) / planter (une tente) | Nifal | יִתָקַע | il sera sonné | q64N3 |
@@ -608,16 +604,12 @@ Total : 824 couples verbe + forme (table 369, causatif 68, passif 355, réfléch
 | 3 | אָפָה (H644) | cuire / faire cuire (du pain) | Nifal | תֵאָפֶה | elle sera cuite | q22N3 |
 | 3 | פָּגַשׁ (H6298) | rencontrer / tomber sur | Nifal | נִפְגָשו | ils ont été rencontrés | q10N3p1 |
 | 3 | בָּאַשׁ (H887) | sentir mauvais / se rendre odieux | Nifal | נִבְאַש | il a été senti mauvais | h8q5N3t1 |
-| 2 | דָּגַל (H1713) | il a déployé un étendard | Nifal | כַנִדְגָלוֹת | comme celles qui sont déployées un étendard | N2q2 |
 | 2 | רוּק (H7324) | vider / verser | Hofal | הורַק | il a été vidé | h17H2 |
 | 2 | דָּחַף (H1765) | il a pressé / il a fait sortir précipitamment | Nifal | נִדְחַף | il a été pressé | N2q2 |
-| 2 | רָגַן (H7279) | murmurer | Nifal | וַתֵרָגְנו | vous fûtes murmurés | N2q1 |
 | 2 | עָבַד (H5647) | servir / travailler / cultiver | Pual | עֻבַד | il a été servi | q270h8H4N4P2 |
 | 2 | גָּלַל (H1556) | rouler / faire rouler | Nifal | וְיִגַל | et il sera roulé | q10N2r2M1f1l1p1 |
 | 2 | שָׁסַס (H8155) | il a pillé / il a pris en butin | Nifal | וְנָשַסו | ils seront pillés | q3N2 |
 | 2 | שָׁפַךְ (H8210) | verser / répandre | Qal passif | וְשֻפַךְ | il sera versé | q101N8t3Q2P1 |
-| 2 | נוּעַ (H5128) | vaciller / errer / trembler | Nifal | יִנוֹעַ | il sera vacillé | q24h14N2 |
-| 2 | נָסַג (H5253) | reculer / déplacer (une borne) | Nifal | יִסַג | il sera reculé | h6N2H1 |
 | 2 | שָׁדַד (H7703) | dévaster / piller / détruire | Qal passif | יושַד | il sera dévasté | q31P20Q2p2N1m1 |
 | 2 | בָּלַע (H1104) | engloutir / avaler | Nifal | נִבְלַע | il a été englouti | p23q20P3N2t1 |
 | 2 | בָּעָה (H1158) | il a demandé / il a cherché à savoir | Nifal | נִבְעו | ils ont été demandés | q3N2 |
@@ -632,7 +624,6 @@ Total : 824 couples verbe + forme (table 369, causatif 68, passif 355, réfléch
 | 2 | נָסַךְ (H5258) | verser (une libation) / fondre (un métal) | Hofal | יֻסַךְ | il sera versé | h14q7H2N1p1 |
 | 2 | שִׁית (H7896) | placer / mettre | Hofal | יושַת | il sera placé | q81H2 |
 | 2 | נָכָה (H5221) | frapper / battre / tuer | Pual | נֻכָתָה | elle a été frappée | h481H16P2N1 |
-| 2 | אָנַק (H602) | il a gémi / il a poussé une plainte | Nifal | הֵאָנֵק | sois poussé une plainte | N2q2 |
 | 2 | מָלַח (H4414) | saler / assaisonner | Hofal | הֻמְלַחַתְ | tu as été salée | H2N1P1q1 |
 | 2 | זָרָה (H2219) | disperser / vanner | Nifal | וַיִזָרו | ils furent dispersés | p26q9N2P2 |
 | 2 | חָבַשׁ (H2280) | bander / panser / seller | Pual | חֻבְשָה | elle a été bandée | q29P2p2 |
@@ -643,12 +634,9 @@ Total : 824 couples verbe + forme (table 369, causatif 68, passif 355, réfléch
 | 2 | רָצַץ (H7533) | écraser / briser | Nifal | וְנָרֹץ | il sera écrasé | q11p3N2h1m1r1 |
 | 2 | כָּלָה (H3615) | achever / finir / être fini | Pual | וַיְכֻלו | ils furent achevés | p138q64P2 |
 | 2 | בָּצַר (H1219) | vendanger / fortifier | Nifal | יִבָצֵר | il sera vendangé | q8N2p2 |
-| 2 | קָוָה (H6960) | espérer / attendre | Nifal | יִקָוו | qu’ils soient espérés | p41q6N2 |
 | 2 | אָסַר (H631) | lier / attacher / enchaîner | Pual | אֻסְרו | ils ont été liés | q65N5P2 |
 | 2 | חָבַל (H2254) | lier / saisir en gage / détruire | Pual | וְחֻבַל | il sera lié | q15p9P2N1 |
 | 2 | דּוּשׁ (H1758) | fouler / battre (le grain) | Nifal | וְנָדוֹש | il sera foulé | q11N2H1 |
-| 2 | חָנַן (H2603) | faire grâce / avoir pitié | Hofal | יֻחַן | il sera fait grâce | q54t17H2m2p2N1 |
-| 2 | סָבַב (H5437) | faire le tour / entourer / se tourner | Hofal | יוסָב | il sera fait le tour | q90h32N20m12H2p1 |
 | 2 | בָּעַל (H1166) | posséder (comme maître) / épouser | Nifal | תִבָעֵל | elle sera possédée | q14N2 |
 | 2 | קָנָה (H7069) | acquérir / acheter / créer | Nifal | וְנִקְנָה | il sera acquis | q81N2h2 |
 | 2 | פָּתָה (H6601) | séduire / persuader / être naïf | Nifal | נִפְתָה | il a été séduit | p17q5P3N2h1 |
@@ -656,9 +644,7 @@ Total : 824 couples verbe + forme (table 369, causatif 68, passif 355, réfléch
 | 2 | זָרָה (H2219) | disperser / vanner | Pual | יְזֹרֶה | il sera dispersé | p26q9N2P2 |
 | 2 | לָפַת (H3943) | il a empoigné / il s’est tourné de côté | Nifal | וַיִלָפֵת | il fut empoigné | N2q1 |
 | 2 | חָשַׂךְ (H2820) | retenir / épargner / s'abstenir | Nifal | יֵחָשֵךְ | il sera retenu | q25N2 |
-| 2 | כָּזַב (H3576) | mentir / décevoir | Nifal | נִכְזָבָה | elle a été mentie | p12N2h1q1 |
 | 2 | צָמַת (H6789) | anéantir / faire taire | Nifal | נִצְמַתִי | j’ai été anéanti | h10N2l1p1q1 |
-| 2 | תָּעָה (H8582) | errer / s'égarer | Nifal | נִתְעָה | il a été erré | q27h21N2 |
 | 2 | סָלָה (H5541) | il a évalué / il a mis en balance | Pual | תְסֻלֶה | elle sera évaluée | P2p1q1 |
 | 2 | רָצַח (H7523) | assassiner / tuer | Nifal | הַנִרְצָחָה | celle qui est assassinée | q40p5N2 |
 | 2 | נָכַר (H5234) | reconnaître / distinguer / méconnaître | Nifal | יִנָכֵר | il sera reconnu | h38p5t4N2 |
@@ -666,7 +652,6 @@ Total : 824 couples verbe + forme (table 369, causatif 68, passif 355, réfléch
 | 2 | טוּחַ (H2902) | enduire | Nifal | הִטֹחַ | être enduit | q10N2 |
 | 2 | כָּבַס (H3526) | laver (des vêtements) / fouler | Pual | וְכֻבַס | il sera lavé | p44q3P2u2 |
 | 2 | מָרַט (H4803) | polir / arracher (les cheveux) | Nifal | יִמָרֵט | il sera poli | q7P3N2 |
-| 2 | קָטַר (H6999) | faire fumer / brûler de l'encens | Hofal | תָקְטָר | elle sera faite fumer | h70p42H2P1 |
 | 2 | זָרַק (H2236) | asperger / répandre | Qal passif | זֹרַק | il a été aspergé | q33Q2 |
 | 2 | פָּרָשׁ (H6567) | séparer / expliquer clairement | Pual | פֹרַש | il a été séparé | P2N1h1q1 |
 | 2 | חָפַשׂ (H2664) | fouiller / chercher / se déguiser | Pual | יְחֻפַש | il sera fouillé | p8t8q4P2N1 |
@@ -675,7 +660,6 @@ Total : 824 couples verbe + forme (table 369, causatif 68, passif 355, réfléch
 | 2 | סָקַל (H5619) | lapider | Pual | סֻקַל | il a été lapidé | q12N4p4P2 |
 | 1 | כָּתַת (H3807) | piler / broyer | Pual | וְכֻתְתו | et ils ont été pilés | p5q5H4h2P1 |
 | 1 | צָרַף (H6884) | fondre / affiner / éprouver | Nifal | וְיִצָרְפו | et ils seront fondus | q30p2N1 |
-| 1 | כָּחַשׁ (H3584) | mentir / nier / démentir | Nifal | וְיִכָחֲשו | et ils seront mentis | p19N1q1t1 |
 | 1 | נָסַח (H5255) | arracher / extirper | Nifal | וְנִסַחְתֶם | vous serez arrachés | q3N1 |
 | 1 | נָקַשׁ (H5367) | prendre au piège / s'empêtrer | Nifal | תִנָקֵש | tu seras pris au piège | p2N1q1t1 |
 | 1 | כָּפַף (H3721) | il a courbé / il s’est courbé | Nifal | אִכַף | je serai courbé | q4N1 |
@@ -685,7 +669,6 @@ Total : 824 couples verbe + forme (table 369, causatif 68, passif 355, réfléch
 | 1 | צָדָה (H6658) | guetter / pourchasser | Nifal | נִצְדו | ils ont été guettés | q2N1 |
 | 1 | חָפַשׂ (H2664) | fouiller / chercher / se déguiser | Nifal | נֶחְפְשו | ils ont été fouillés | p8t8q4P2N1 |
 | 1 | גָּזַז (H1494) | tondre / couper | Nifal | נָגֹזו | ils ont été tondus | q14N1 |
-| 1 | מָטַר (H4305) | faire pleuvoir / pleuvoir | Nifal | תִמָטֵר | elle sera faite pleuvoir | h16N1 |
 | 1 | עָקַר (H6131) | arracher / couper les jarrets | Nifal | תֵעָקֵר | elle sera arrachée | p5N1q1 |
 | 1 | סָתַם (H5640) | boucher / cacher | Nifal | לְהִסָתֵם | pour être bouché | q11p2N1 |
 | 1 | שָׁלַח (H7971) | envoyer / étendre | Nifal | וְנִשְלוֹחַ | être envoyé | q563p268P10h5N1 |
@@ -699,7 +682,6 @@ Total : 824 couples verbe + forme (table 369, causatif 68, passif 355, réfléch
 | 1 | נָתַשׁ (H5428) | arracher / déraciner | Hofal | וַתֻתַש | elle fut arrachée | q16N4H1 |
 | 1 | פָּרַשׂ (H6566) | étendre / déployer / disperser | Nifal | יִפָרֵשו | ils seront étendus | q57p9N1 |
 | 1 | מָעַךְ (H4600) | écraser / presser | Pual | מֹעֲכו | ils ont été écrasés | q2P1 |
-| 1 | דָּמָה (H1819) | ressembler / comparer / penser | Nifal | נִדְמֵיתָ | tu as été ressemblé | p14q13N1t1 |
 | 1 | אָצַל (H680) | réserver / retirer à l'écart | Nifal | נֶאֱצַל | il a été réservé | q4N1 |
 | 1 | נָתַךְ (H5413) | verser / couler / fondre | Hofal | תֻתְכו | vous serez versés | N8q7h5H1 |
 | 1 | שָׁנָה (H8138) | répéter / changer / faire une seconde fois | Nifal | הִשָנוֹת | être répété | q12p8N1t1 |
@@ -710,19 +692,15 @@ Total : 824 couples verbe + forme (table 369, causatif 68, passif 355, réfléch
 | 1 | קָבַר (H6912) | enterrer | Pual | קֻבַר | il a été enterré | q87N39p6P1 |
 | 1 | גָּדַע (H1438) | couper / abattre / briser | Pual | גֻדָעו | ils ont été coupés | p9N7q5P1 |
 | 1 | חוּל (H2342) | tourner / danser / trembler | Hofal | הֲיוחַל | il sera tourné | q37o8O5r3h2H1f1m1p1 |
-| 1 | חָמַם (H2552) | avoir chaud / s'échauffer | Nifal | הַנֵחָמִים | ceux qui sont eus chaud | q10N1p1t1 |
 | 1 | הָרַג (H2026) | tuer / massacrer | Pual | הֹרָג | il a été tué | q162N3P1Q1 |
 | 1 | הָתַל (H2048) | tromper / se moquer | Hofal | הותַל | il a été trompé | h8H1p1 |
 | 1 | טָמַן (H2934) | cacher / enfouir | Nifal | וְהִטָמֵן | et sois caché | q28h2N1 |
-| 1 | נָסַג (H5253) | reculer / déplacer (une borne) | Hofal | וְהֻסַג | il sera reculé | h6N2H1 |
 | 1 | רָדַף (H7291) | poursuivre / pourchasser | Pual | וְרֻדַף | il sera poursuivi | q130p9N2P1h1 |
 | 1 | זָרַע (H2232) | semer | Pual | זֹרָעו | ils ont été semés | q46N6h3P1 |
 | 1 | זוּר (H2115) | il a essoré / il a pressé | Qal passif | זֹרו | ils ont été essorés | q2Q1 |
 | 1 | חָצַב (H2672) | tailler / creuser / extraire | Pual | חֻצַבְתֶם | vous avez été taillés | q22N1P1h1 |
-| 1 | רוּעַ (H7321) | pousser des cris / sonner (de la trompette) | Polal | יְרֹעָע | il sera poussé des cris | h40r3O1 |
 | 1 | דָּקַר (H1856) | transpercer | Nifal | יִדָקֵר | il sera transpercé | q7P3N1 |
 | 1 | זָמַר (H2168) | tailler (la vigne) | Nifal | יִזָמֵר | il sera taillé | q2N1 |
-| 1 | אָצַר (H686) | il a amassé un trésor / il a mis en réserve | Nifal | יֵאָצֵר | il sera amassé un trésor | q3N1h1 |
 | 1 | חָבַט (H2251) | gauler / battre | Nifal | יֵחָבֶט | il sera gaulé | q4N1 |
 | 1 | עָרָה (H6168) | mettre à nu / vider | Nifal | יֵעָרֶה | il sera mis à nu | p9h3t2N1 |
 | 1 | דּוּשׁ (H1758) | fouler / battre (le grain) | Hofal | יודַש | il sera foulé | q11N2H1 |
@@ -743,8 +721,6 @@ Total : 824 couples verbe + forme (table 369, causatif 68, passif 355, réfléch
 | 1 | שָׁבַר (H7665) | briser / rompre | Hofal | הָשְבָרְתִי | j’ai été brisé | N57q52p36H1h1 |
 | 1 | בָּזַז (H962) | piller / faire du butin | Pual | ובֻזָזו | ils seront pillés | q39N3P1 |
 | 1 | סָחַף (H5502) | emporter en balayant / entraîner par les eaux | Nifal | נִסְחַף | il a été emporté en balayant | N1q1 |
-| 1 | חָנַן (H2603) | faire grâce / avoir pitié | Nifal | נֵחַנְתְ | tu as été faite grâce | q54t17H2m2p2N1 |
-| 1 | חָמַס (H2554) | faire violence / léser | Nifal | נֶחְמְסו | ils ont été faits violence | q7N1 |
 | 1 | מוּר (H4171) | échanger / changer | Nifal | נָמָר | il a été échangé | h14N1 |
 | 1 | עָזַב (H5800) | abandonner / laisser | Qal passif | עֻזְבָה | elle a été abandonnée | q204N9P1Q1 |
 | 1 | נָסָה (H5254) | mettre à l'épreuve / tenter | Nifal | הֲנִסָה | il a été mis à l’épreuve | p35N1 |
@@ -753,12 +729,9 @@ Total : 824 couples verbe + forme (table 369, causatif 68, passif 355, réfléch
 | 1 | יָכַח (H3198) | reprendre / juger / prouver | Hofal | וְהוכַח | il sera repris | h54N3H1t1 |
 | 1 | חָקַק (H2710) | graver / décréter / prescrire | Hofal | וְיֻחָקו | et ils seront gravés | q9m6p2H1P1 |
 | 1 | חָצַץ (H2686) | il a réparti / il a décoché | Pual | חֻצָצו | ils ont été décochés | P1p1q1 |
-| 1 | שָׁקָה (H8248) | faire boire / abreuver | Pual | יְשֻקֶה | il sera fait boire | h60P1 |
-| 1 | לָבַב (H3823) | il a préparé des galettes / il a captivé le cœur | Nifal | יִלָבֵב | il sera préparé des galettes | p4N1 |
 | 1 | קָטַף (H6998) | cueillir / arracher | Nifal | יִקָטֵף | il sera cueilli | q4N1 |
 | 1 | קָפַץ (H7092) | fermer (la main) / bondir | Nifal | יִקָפְצון | ils seront fermés | q5N1p1 |
 | 1 | חָצַב (H2672) | tailler / creuser / extraire | Nifal | יֵחָצְבון | ils seront taillés | q22N1P1h1 |
-| 1 | עָלַס (H5965) | bondir de joie / exulter | Nifal | נֶעֱלָסָה | elle a été bondie de joie | N1q1t1 |
 | 1 | נָפַח (H5301) | souffler / gonfler | Pual | נֻפָח | il a été soufflé | q9h2P1 |
 | 1 | קָרַץ (H7169) | il a pincé / il a détaché un morceau | Pual | קֹרַצְתִי | j’ai été pincé | q4P1 |
 | 1 | קָמַט (H7059) | saisir en faisant dépérir / se flétrir | Pual | קֻמְטו | ils ont été saisis en faisant dépérir | P1q1 |
@@ -767,12 +740,10 @@ Total : 824 couples verbe + forme (table 369, causatif 68, passif 355, réfléch
 | 1 | טָבַל (H2881) | tremper / plonger | Nifal | נִטְבְלו | ils ont été trempés | q15N1 |
 | 1 | נָתַק (H5423) | arracher / rompre / déchirer | Hofal | הָנְתְקו | ils ont été arrachés | p11N10q3h2H1 |
 | 1 | נָתַץ (H5422) | démolir / renverser | Pual | נֻתַץ | il a été démoli | q31p7N2H1P1 |
-| 1 | עָמַם (H6004) | perdre son éclat / se ternir | Hofal | יועַם | il sera perdu son éclat | q2H1 |
 | 1 | הָדַר (H1921) | honorer / embellir | Nifal | נֶהְדָרו | ils ont été honorés | q4N1t1 |
 | 1 | פָּדָה (H6299) | racheter / délivrer | Hofal | וְהָפְדֵה | être racheté | q54N3H1h1 |
 | 1 | מָרַק (H4838) | polir / récurer | Pual | ומֹרַק | il sera poli | q2P1 |
 | 1 | בָּכַר (H1069) | traiter en aîné / porter des fruits précoces | Pual | יְבֻכַר | il sera traité en aîné | p2P1h1 |
-| 1 | גָּרַר (H1641) | ruminer / traîner / arracher | Nifal | יִגָר | il sera ruminé | q2M1N1r1 |
 | 1 | שָׁתָה (H8354) | boire | Nifal | יִשָתֶה | il sera bu | q216N1 |
 | 1 | נָתַץ (H5422) | démolir / renverser | Hofal | יֻתָץ | il sera démoli | q31p7N2H1P1 |
 | 1 | חָרַף (H2778) | insulter / outrager | Nifal | נֶחֱרֶפֶת | elle est insultée | p35q5N1 |
@@ -797,7 +768,6 @@ Total : 824 couples verbe + forme (table 369, causatif 68, passif 355, réfléch
 | 1 | פָּזַר (H6340) | disperser / répandre | Nifal | נִפְזְרו | ils ont été dispersés | p7N1P1q1 |
 | 1 | קָלָה (H7033) | griller / rôtir | Nifal | נִקְלֶה | il est grillé | q3N1 |
 | 1 | שָׁמַט (H8058) | relâcher / laisser en jachère | Nifal | נִשְמְטו | ils ont été relâchés | q7N1h1 |
-| 1 | שָׂעַר (H8175) | frémir / avoir en horreur | Nifal | נִשְעֲרָה | elle a été frémie | q5N1p1t1 |
 | 1 | אָזַר (H247) | ceindre | Nifal | נֶאְזָר | il est ceint | p6q6t3N1 |
 | 1 | חָפָה (H2645) | couvrir / recouvrir | Nifal | נֶחְפָה | elle est couverte | q6p5N1 |
 | 1 | עָשָׂה (H6213) | faire / accomplir / agir | Pual | עֻשֵיתִי | j’ai été fait | q2527N99p2P1 |
@@ -807,7 +777,6 @@ Total : 824 couples verbe + forme (table 369, causatif 68, passif 355, réfléch
 | 1 | אָהַב (H157) | aimer | Nifal | הַנֶאֱהָבִים | ceux qui sont aimés | q191p16N1 |
 | 1 | נָכָה (H5221) | frapper / battre / tuer | Nifal | וְנִכָה | il sera frappé | h481H16P2N1 |
 | 1 | גָּעַל (H1602) | rejeter avec dégoût | Nifal | נִגְעַל | il a été rejeté avec dégoût | q8N1h1 |
-| 1 | פָּרַץ (H6555) | faire une brèche / se répandre | Nifal | נִפְרָץ | il est fait une brèche | q46N1P1t1 |
 | 1 | שָׂכַר (H7936) | louer / engager (à salaire) | Nifal | נִשְכָרו | ils ont été loués | q18t2N1 |
 | 1 | דִּין (H1777) | juger / plaider | Nifal | נָדוֹן | il est jugé | q23N1 |
 
