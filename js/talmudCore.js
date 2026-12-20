@@ -233,7 +233,55 @@
         return out;
     }
 
+    // --- La page de Vilna à l'identique (js/app/talmud.js, scripts/talmud-daf/analyze_page.py) -----------------------------------------------------
+    // Le plan d'une page (data/talmud/daf/<traité>/<amoud>.json) donne, pour la Guémara (G), Rachi (R) et Tossafot (T), les lignes imprimées et le rang du premier mot de chaque
+    // ligne. Ce rang compte les mots de NOS textes, découpés ainsi (le script Python fait exactement la même chose) : les chaînes du flux mises bout à bout, séparées par une
+    // espace, sans voyelles ni accents, coupées aux espaces. Chaque mot garde ses morceaux en gras (<b> : mot commenté, mots d'ouverture).
+    // `raw` : une chaîne ou des tableaux de chaînes imbriqués (une page de Guémara, ou de commentaire). Rend [ { t: texte du mot, b: gras ?, runs: [ [texte, gras] ] } ].
+    var NIKUD = /[\u0591-\u05C7]/g;
+    function dafTokens(raw) {
+        var chars = [];
+        (function walk(x) {
+            if (typeof x === 'string') {
+                if (chars.length) chars.push([' ', false]);
+                var bold = false;
+                x.split(/(<[^>]+>)/).forEach(function (part) {
+                    if (part.charAt(0) === '<' && part.charAt(part.length - 1) === '>') {
+                        if (part.replace(/^[<>\/ ]+|[<>\/ ]+$/g, '').toLowerCase() === 'b') bold = part.indexOf('</') !== 0;
+                    } else part.replace(NIKUD, '').split('').forEach(function (c) { chars.push([c, bold]); });
+                });
+            } else if (x) x.forEach(walk);
+        })(raw);
+        chars.push([' ', false]);
+        var tokens = [], cur = [];
+        chars.forEach(function (ch) {
+            if (/\s/.test(ch[0])) {
+                if (!cur.length) return;
+                var runs = [], boldCount = 0;
+                cur.forEach(function (c) {
+                    if (c[1]) boldCount++;
+                    var last = runs[runs.length - 1];
+                    if (last && last[1] === c[1]) last[0] += c[0]; else runs.push([c[0], c[1]]);
+                });
+                tokens.push({ t: cur.map(function (c) { return c[0]; }).join(''), b: boldCount * 2 > cur.length, runs: runs });
+                cur = [];
+            } else cur.push(ch);
+        });
+        return tokens;
+    }
+
+    // Les lignes d'un flux : pour chaque ligne du plan, ses mots (`words`) et ses bords ; null si le plan ne correspond pas aux textes (nombre de mots différent).
+    function dafLines(stream, tokens) {
+        if (!stream || !tokens || stream.n !== tokens.length) return null;
+        var lines = stream.lines;
+        return lines.map(function (l, k) {
+            var end = k + 1 < lines.length ? lines[k + 1][3] : tokens.length;
+            return { y: l[0], x0: l[1], x1: l[2], full: l[4] === 1, words: tokens.slice(l[3], Math.max(l[3], end)) };
+        });
+    }
+
     return {
+        dafTokens: dafTokens, dafLines: dafLines,
         tractates: tractates, find: find, rank: rank, amoudLabel: amoudLabel, pageOf: pageOf, hebrewAmoud: hebrewAmoud, dafOf: dafOf,
         chapterAt: chapterAt, chaptersStartingIn: chaptersStartingIn, step: step, isHadran: isHadran, dafYomiTarget: dafYomiTarget, DAF_YOMI: DAF_YOMI, wordAt: wordAt, lookup: lookup, summaryOf: summaryOf, refOf: refOf, sugyotIn: sugyotIn, michnaRefIn: michnaRefIn, talmudOfMishna: talmudOfMishna,
         hebrewNumber: M.hebrewNumber, maskIds: M.maskIds, parseComment: M.parseComment, stripMarks: M.stripMarks, splitLineParts: M.splitLineParts

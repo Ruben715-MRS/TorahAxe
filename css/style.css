@@ -20665,10 +20665,19 @@ input[type="date"][data-empty="true"]::-webkit-datetime-edit { opacity: 0; }
     .talmud-daf .tanakh-comm { font-size: calc(14px * var(--reader-scale, 1)); }
 }
 
-/* La page originale (js/app/talmud.js) : le scan de la page de Vilna, zoomable ; en thème sombre, les couleurs sont inversées (la mise en page ne change pas). */
+/* La page de Vilna à l'identique (js/app/talmud.js) : chaque ligne imprimée est une boîte placée comme sur l'imprimé (en % de la page, 968 px de large) ; les mots se répartissent
+   sur la largeur (lignes pleines) ou s'alignent au bord droit (fins de paragraphe). --daf-s : rapport entre la largeur affichée et la largeur imprimée. Zoom : boutons − et +. */
 .talmud-scan-bar { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 4px 0 8px; direction: ltr; }
 .talmud-scan-level { min-width: 80px; text-align: center; }
-.talmud-scan-frame { overflow: auto; touch-action: pan-x pan-y pinch-zoom; border-radius: 8px; border: 1px solid var(--border-soft, #c9ced8); background: #fff; direction: ltr; }
-.talmud-scan-img { display: block; max-width: none; height: auto; }
-:root[data-theme="dark"] .talmud-scan-img { filter: invert(1) brightness(0.9); }
-:root[data-theme="dark"] .talmud-scan-frame { background: #000; }
+#tool-talmud-text.talmud-daf-mode { width: 100%; align-self: stretch; box-sizing: border-box; }
+.talmud-xwrap { width: 100%; }
+.talmud-xframe { width: 100%; box-sizing: border-box; overflow: auto; touch-action: pan-x pan-y pinch-zoom; border-radius: 8px; border: 1px solid var(--border-soft, #c9ced8); background: var(--surface); direction: ltr; }
+.talmud-xpage { position: relative; direction: rtl; --daf-s: 0.4; color: var(--text-dark); }
+.talmud-xl { position: absolute; display: flex; align-items: center; justify-content: flex-start; column-gap: 0.2em; white-space: nowrap; line-height: 1; }
+.talmud-xl.is-full { justify-content: space-between; }
+.talmud-xl-G { font-family: 'HX Frank', 'Frank Ruhl Libre', 'SBL Hebrew', serif; }
+.talmud-xl-R, .talmud-xl-T { font-family: 'HX Rashi', 'HX Rashi Noto', serif; }
+.talmud-xl b { font-family: inherit; font-weight: 700; }
+.talmud-xw { flex: none; font-family: inherit; }
+.talmud-xl-R b, .talmud-xl-T b { font-family: 'HX Frank', 'Frank Ruhl Libre', 'SBL Hebrew', serif; font-weight: 700; font-size: 1.05em; }
+

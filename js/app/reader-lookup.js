@@ -12,7 +12,7 @@
 // (sdLookupWordAt : avec ses voyelles même quand elles sont masquées, et sans toucher au texte, gardé à part pour le réglage des voyelles ; sdLookupMark le surligne).
 
 const READER_LOOKUPS = {
-    tanakh: { screen: 'screen-tool-tanakh', text: 'tool-tanakh-text', prefix: 'tool-tanakh', textSelector: '.tanakh-verse', noneKey: 'tools.tanakh_lookup_none', storage: 'tanakhLookup' },
+    tanakh: { screen: 'screen-tool-tanakh', text: 'tool-tanakh-text', prefix: 'tool-tanakh', textSelector: '.tanakh-verse', noneKey: 'tools.tanakh_lookup_none', storage: 'tanakhLookup', morph: true },
     michna: { screen: 'screen-tool-michna', text: 'tool-michna-text', prefix: 'tool-michna', textSelector: '.michna-mishna', noneKey: 'tools.michna_lookup_none', storage: 'michnaLookup' },
     siddur: {
         screen: 'screen-tool-siddur', text: 'tool-siddur-body', prefix: 'tool-siddur', noneKey: 'tools.siddur_lookup_none', storage: 'siddurLookup', defaultOn: false,
@@ -20,7 +20,17 @@ const READER_LOOKUPS = {
         lookup: word => (typeof SiddurLexicon !== 'undefined' ? SiddurLexicon : LexiconCore).lookup(word)
     }
 };
-const readerLookupState = {};   // lecteur -> { on, word } : la case cochée, et le mot de la fiche ouverte
+const readerLookupState = {};
+// L'analyse grammaticale de la Torah (data/lexicon/morph-torah.json, js/lexiconMorphCore.js) : chargée au premier toucher, puis la fiche se met à jour. null : pas encore ; false : en cours ou indisponible.
+let readerLookupMorphData = null;
+function readerLookupLoadMorph() {
+    if (readerLookupMorphData) return Promise.resolve(readerLookupMorphData);
+    return fetch('data/lexicon/morph-torah.json')
+        .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+        .then(data => { readerLookupMorphData = data; return data; })
+        .catch(() => false);
+}
+let readerLookupMorphAsked = false;   // lecteur -> { on, word } : la case cochée, et le mot de la fiche ouverte
 
 function readerLookupStoredOn(cfg) {
     const fallback = cfg.defaultOn !== false;
@@ -56,7 +66,19 @@ function readerLookupWordAt(id, x, y) {
     const range = document.createRange();
     range.setStart(caret.node, hit.start);
     range.setEnd(caret.node, hit.end);
-    return { word: hit.word, range };
+    return { word: hit.word, range, place: id === 'tanakh' ? readerLookupPlace(caret.node, hit) : null };
+}
+
+// La place d'un mot touché dans le Tanakh : { book, c, v, pos } (chapitre et verset comptés depuis 0, rang du mot dans le verset), pour que l'analyse grammaticale choisisse la bonne
+// lecture d'un mot ambigu (js/lexiconMorphCore.js). Le verset est celui du bloc (un verset par bloc) ou du numéro qui précède le texte (texte continu).
+function readerLookupPlace(node, hit) {
+    if (typeof LexiconMorph === 'undefined' || typeof tanakhState === 'undefined' || !tanakhState.book) return null;
+    const prev = node.previousSibling;
+    const holder = prev && prev.dataset && prev.dataset.verse ? prev : node.parentElement.closest('.tanakh-block');
+    const m = holder && holder.dataset && holder.dataset.verse ? /^(\d+):(\d+)$/.exec(holder.dataset.verse) : null;
+    if (!m) return null;
+    const before = LexiconMorph.tokenize(node.data.slice(0, hit.start)).length;
+    return { book: tanakhState.book, c: Number(m[1]), v: Number(m[2]), pos: before + hit.word.split('\u05BE').length - 1 };
 }
 
 // Le mot touché reste marqué tant que la fiche est ouverte (lookupMarkWord, js/app/talmud.js).
@@ -98,27 +120,68 @@ function readerLookupCard(entry) {
     return card;
 }
 
+// La fiche d'une forme à suffixe (js/lexiconSuffixCore.js) : le mot tel qu'il est écrit, sa traduction entière (« sur nous »), puis le mot du dictionnaire dont il vient.
+function readerLookupFormCard(form) {
+    const card = readerLookupNode('article', 'tool-result lex-card');
+    const head = readerLookupNode('div', 'lex-head');
+    const he = readerLookupNode('strong', 'lex-he', form.form);
+    he.lang = 'he';
+    he.dir = 'rtl';
+    head.appendChild(he);
+    if (form.entry && form.entry.level > 0 && typeof lexiconLevelBadge === 'function') head.appendChild(lexiconLevelBadge(form.entry.level));
+    card.appendChild(head);
+    card.appendChild(readerLookupNode('p', 'lex-fr', form.fr));
+    const of = readerLookupNode('p', 'tool-small', t('tools.lexicon_form_of') + ' ');
+    const base = readerLookupNode('span', '', form.name);
+    base.lang = 'he';
+    base.dir = 'rtl';
+    of.appendChild(base);
+    const kindText = form.pos || t('tools.lexicon_form_' + (form.kind === 'preposition' ? 'prep' : form.kind));
+    of.appendChild(document.createTextNode((form.tr ? ' (' + form.tr + ')' : '') + ' \u00b7 ' + kindText));
+    card.appendChild(of);
+    if (form.label) card.appendChild(readerLookupNode('p', 'tool-small', form.label));
+    if (form.entry) card.appendChild(readerLookupNode('p', 'tool-small', form.entry.fr.join(', ')));
+    return card;
+}
+
 // Ouvre la fiche du mot touché en bas de l'écran.
-function readerLookupOpen(id, word, range) {
+function readerLookupOpen(id, word, range, place) {
     const cfg = READER_LOOKUPS[id];
     if (typeof LexiconCore === 'undefined') return;
     const found = cfg.lookup ? cfg.lookup(word) : LexiconCore.lookup(word);
     if (!found) return;
     readerLookupState[id].word = word;
+    // Une préposition ou un nom avec suffixe (עָלֵינוּ « sur nous ») : la forme entière d'abord, à la place du mot de base seul ; le Siddour garde son glossaire.
+    // Dans la Torah, l'analyse grammaticale d'abord ; sinon les règles des suffixes. Un mot tel qu'il est au dictionnaire garde sa fiche habituelle.
+    let forms = null;
+    if (!cfg.lookup) {
+        const morph = cfg.morph && readerLookupMorphData && typeof LexiconMorph !== 'undefined' ? LexiconMorph.analyze(word, readerLookupMorphData, place) : null;
+        if (morph) forms = morph[0].bare ? null : morph;
+        else if (typeof LexiconSuffix !== 'undefined') forms = LexiconSuffix.analyze(word);
+    }
+    if (cfg.morph && !readerLookupMorphData && !readerLookupMorphAsked) {
+        readerLookupMorphAsked = true;
+        readerLookupLoadMorph().then(data => {
+            readerLookupMorphAsked = !!data;
+            if (data && readerLookupState[id].word === word) readerLookupOpen(id, word, range, place);
+        });
+    }
+    readerLookupState[id].dictWord = forms && forms[0].entry ? forms[0].entry.he : null;
     const sheet = toolEl(cfg.prefix + '-lookup');
     const body = toolEl(cfg.prefix + '-lookup-body');
     toolClear(body);
     toolEl(cfg.prefix + '-lookup-word').textContent = word;
-    found.direct.forEach(e => body.appendChild(readerLookupCard(e)));
-    if (found.moreDirect) body.appendChild(readerLookupNode('p', 'tool-small', t('tools.talmud_lookup_more', { n: found.moreDirect })));
-    if (!found.direct.length && found.near.length) {
+    if (forms) forms.forEach(f => body.appendChild(readerLookupFormCard(f)));
+    else found.direct.forEach(e => body.appendChild(readerLookupCard(e)));
+    if (found.moreDirect && !forms) body.appendChild(readerLookupNode('p', 'tool-small', t('tools.talmud_lookup_more', { n: found.moreDirect })));
+    if (!forms && !found.direct.length && found.near.length) {
         body.appendChild(readerLookupNode('p', 'tool-small', t('tools.talmud_lookup_near')));
         found.near.forEach(e => body.appendChild(readerLookupCard(e)));
     }
-    if (!found.direct.length && !found.near.length) body.appendChild(readerLookupNode('p', 'tool-small', t(cfg.noneKey)));
+    if (!forms && !found.direct.length && !found.near.length) body.appendChild(readerLookupNode('p', 'tool-small', t(cfg.noneKey)));
     // « Ouvrir dans le dictionnaire » mène au dictionnaire biblique : inutile pour un mot que seul le glossaire du Siddour connaît.
     const openBtn = sheet.querySelector('.action-btn-wide');
-    if (openBtn) openBtn.hidden = found.direct.length > 0 && found.direct.every(e => e.siddur);
+    if (openBtn) openBtn.hidden = forms ? !forms.some(f => f.entry) : found.direct.length > 0 && found.direct.every(e => e.siddur);
     motionEnter(sheet);
     sheet.hidden = false;
     sheet.scrollTop = 0;
@@ -143,6 +206,7 @@ function readerLookupClose(id) {
     const screen = toolEl(cfg.screen);
     if (screen) screen.classList.remove('talmud-lookup-open');
     state.word = null;
+    state.dictWord = null;
     readerLookupHighlight(id, null);
 }
 
@@ -168,18 +232,18 @@ function readerLookupClick(id, ev) {
             const sel = window.getSelection && window.getSelection();
             if (sel && String(sel).length) return;
             const hit = readerLookupWordAt(id, x, y);
-            if (hit) readerLookupOpen(id, hit.word, hit.range);
+            if (hit) readerLookupOpen(id, hit.word, hit.range, hit.place);
         }, cfg.delay);
         return;
     }
     lookupUnmarkWord();   // d'abord retirer la marque du mot précédent (js/app/talmud.js)
     const hit = readerLookupWordAt(id, ev.clientX, ev.clientY);
-    if (hit) readerLookupOpen(id, hit.word, hit.range);
+    if (hit) readerLookupOpen(id, hit.word, hit.range, hit.place);
 }
 
 // « Ouvrir dans le dictionnaire » : l'écran « Hébreu », déjà sur ce mot ; « Retour » ramène au texte.
 function readerLookupOpenDictionary(id) {
-    const word = readerLookupState[id].word;
+    const word = readerLookupState[id].dictWord || readerLookupState[id].word;
     if (!word) return;
     readerLookupClose(id);
     openTool('lexicon', READER_LOOKUPS[id].screen);
