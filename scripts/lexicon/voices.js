@@ -41,3 +41,29 @@ const dest = path.join(__dirname, '../../docs/lexique/verbes-a-relire.md');
 fs.mkdirSync(path.dirname(dest), { recursive: true });
 fs.writeFileSync(dest, md);
 console.log(rows.length, 'couples :', Object.keys(groups).map(k => k + ' ' + groups[k].length).join(', '));
+
+// Le dossier à remettre au rabbin : court, sans jargon, une case « Verdict » à remplir. Les formes déduites à moins de 3 emplois n'y figurent pas.
+const QUESTIONS = [
+    'שָׁאַל (H7592) au Hifil, וַיַשְאִלום : « ils les accordèrent » ; faut-il « leur prêtèrent » ?',
+    'דָּבַר (H1696) au Hifil, וַיַדְבֵר : « il assujettit » ; sens rare, est-ce le bon ?',
+    'צָעַק (H6817) au Hifil, וַיַצְעֵק : « il convoqua » ; sens rare, est-ce le bon ?',
+    'מָצָא (H4672) au Hifil, יַמְצִאֵהו : « il le fera trouver » ; plutôt « lui fera rencontrer » ?',
+    'נָשָׂא (H5375) au Hitpael, וַיִנַשֵא : « il s\u2019éleva » ; sens exact ?',
+    'חָלַל (H2490) au Nifal : « il a été profané » ; faut-il distinguer « commencer » ?',
+    'Les Hitpael réciproques (« ils se concertèrent », « ils se dirent ») : faut-il un rendu réciproque systématique ?'
+];
+const shown = rows.filter(r => r.voice === 'table' || r.n >= 3);
+const he = r => (r.entry ? r.entry.he : '') + ' (H' + r.strong + ')';
+let rb = '# Relecture des voix verbales : dossier pour le rabbin\n\n';
+rb += 'Dans l\u2019application, quand on touche un verbe, la fiche indique la forme du mot et sa traduction française (« il a fait sortir », « il fut trouvé »). Le français est calculé à partir du sens du verbe au Qal et de la forme (Nifal, Hifil, Piel…). Pour les formes les plus fréquentes ou les moins évidentes, le français a été choisi à la main.\n\n';
+rb += 'Merci de relire la colonne « Rendu » et d\u2019écrire dans « Verdict » : **OK**, ou la correction proposée. Un rendu n\u2019a pas besoin d\u2019être littéraire, mais il doit être juste pour la forme donnée (le contexte du verset peut toujours nuancer).\n\n';
+rb += '## Questions précises\n\n' + QUESTIONS.map((q, i) => (i + 1) + '. ' + q).join('\n') + '\n';
+['table', 'causatif', 'passif', 'factitif', 'réfléchi'].forEach(v => {
+    const g = shown.filter(r => r.voice === v);
+    if (!g.length) return;
+    rb += '\n## ' + TITLE[v] + ' (' + g.length + ')\n\n| Verbe | Forme | Exemple | Rendu | Verdict |\n|---|---|---|---|---|\n';
+    g.forEach(r => { rb += '| ' + he(r) + ' | ' + BIN[r.stem] + ' | ' + r.ex[0] + ' | ' + r.ex[1] + ' |  |\n'; });
+});
+rb = rb.replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»');
+fs.writeFileSync(path.join(__dirname, '../../docs/lexique/relecture-rabbin.md'), rb);
+console.log('dossier rabbin :', shown.length, 'formes');
