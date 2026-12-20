@@ -9,8 +9,8 @@ const DIR = path.join(__dirname, '../data/lexicon');
 const books = {};
 fs.readdirSync(DIR).filter(f => /^morph-.+\.json$/.test(f)).forEach(f => { books[f.slice(6, -5)] = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')); });
 // Les formes de tous les livres, la première lecture rencontrée gardée (pour les tests d'un mot) ; les places se testent livre par livre.
-const data = { v: 3, source: books.genesis.source, forms: {}, verses: {} };
-Object.keys(books).forEach(id => Object.keys(books[id].forms).forEach(k => { if (!data.forms[k]) data.forms[k] = books[id].forms[k]; }));
+const data = { v: 4, source: books.genesis.source, forms: {}, stems: {}, verses: {} };
+Object.keys(books).forEach(id => { Object.keys(books[id].forms).forEach(k => { if (!data.forms[k]) data.forms[k] = books[id].forms[k]; }); Object.assign(data.stems, books[id].stems); });
 const versesOf = () => Object.keys(books).reduce((all, id) => all.concat(Object.keys(books[id].verses).map(k => ({ id, k, items: books[id].verses[k] }))), []);
 
 const fr = word => { const r = M.analyze(word, data); return r ? r.map(x => x.fr) : null; };
@@ -62,12 +62,18 @@ test('morph : les mots qu\u2019on ne lit pas mot à mot', () => {
     assert.deepStrictEqual(fr('הַשְּׁלָמִים'), ['les sacrifices de paix']);
 });
 
-test('morph : un verbe donne son infinitif et sa grammaire, jamais une conjugaison devinée', () => {
+test('morph : un verbe est conjugué en français, avec sa grammaire à côté', () => {
     const r = M.analyze('וַיֹּאמֶר', data)[0];
-    assert.strictEqual(r.fr, 'dire');
+    assert.strictEqual(r.fr, 'il dit');
     assert.strictEqual(r.label, 'Qal \u00b7 récit (inaccompli consécutif) \u00b7 3e pers. masc. sing.');
     assert.strictEqual(M.analyze('וַיְדַבֵּר', data)[0].label.split(' \u00b7 ')[0], 'Piel');
     assert.strictEqual(M.analyze('שָׁמְעוּ', data)[0].label, 'Qal \u00b7 accompli \u00b7 3e pers. com. plur.');
+    assert.strictEqual(fr('שָׁמְעוּ')[0], 'ils ont entendu');
+    assert.strictEqual(fr('וַיֵּלֶךְ')[0], 'il alla');
+    assert.strictEqual(fr('וַיִּשְׁמַע')[0], 'il entendit');
+    assert.strictEqual(fr('אֱמֹר')[0], 'dis');
+    assert.strictEqual(fr('וַיִּקְרָא')[0], 'il appela');
+    assert.strictEqual(fr('לֵאמֹר')[0], 'pour dire');
 });
 
 test('morph : un mot tel qu\u2019il est au dictionnaire est « bare » (la fiche habituelle reste)', () => {
