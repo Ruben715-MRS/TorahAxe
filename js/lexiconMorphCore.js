@@ -83,7 +83,13 @@
     var INTRANSITIVE = { aller: 1, venir: 1, arriver: 1, partir: 1, sortir: 1, entrer: 1, rentrer: 1, monter: 1, descendre: 1, tomber: 1, rester: 1, naître: 1, mourir: 1, vivre: 1, dormir: 1, marcher: 1, courir: 1,
         pleurer: 1, rire: 1, crier: 1, trembler: 1, fuir: 1, habiter: 1, demeurer: 1, devenir: 1, revenir: 1, retourner: 1, sauter: 1, danser: 1, régner: 1, être: 1, exister: 1, périr: 1, tarder: 1,
         jeûner: 1, languir: 1, fleurir: 1, germer: 1, jaillir: 1, briller: 1, gémir: 1, soupirer: 1, rugir: 1, hurler: 1, gronder: 1, pécher: 1, agir: 1, séjourner: 1, camper: 1, prospérer: 1,
-        avancer: 1, approcher: 1, répondre: 1, traverser: 1, passer: 1, croître: 1, grandir: 1, vieillir: 1, parler: 1, coucher: 1 };
+        avancer: 1, approcher: 1, répondre: 1, traverser: 1, passer: 1, croître: 1, grandir: 1, vieillir: 1, parler: 1, coucher: 1, errer: 1, murmurer: 1, mentir: 1, ressembler: 1, cesser: 1, 'frémir': 1, bondir: 1, vaciller: 1, reculer: 1, 'espérer': 1, ruminer: 1, chanceler: 1, 'trébucher': 1, 'exulter': 1 };
+    // Un passif ne se dit pas d'une locution (« avoir pitié », « faire grâce ») ni d'un complément précédé d'un article (« tendre un piège »).
+    function passivable(base) {
+        if (base.refl || INTRANSITIVE[base.inf]) return false;
+        if (base.rest && (base.inf === 'avoir' || base.inf === 'faire')) return false;
+        return !(base.rest && /^(?:un|une|des|ses|son|sa|ses|le|la|les|l’)(?:\s|$)/i.test(base.rest));
+    }
     // Les formes (binyanim) actives : le verbe français du dictionnaire se conjugue tel quel.
     var ACTIVE_STEMS = { q: 1, p: 1, o: 1, m: 1, k: 1, l: 1, i: 1, c: 1 };
     var PASSIVE_STEMS = { P: 1, H: 1, Q: 1, O: 1, M: 1, K: 1, L: 1, u: 1 };
@@ -194,7 +200,7 @@
         if (!counts) return stemCode === 'q' ? plain : null;
         var main = counts.main;
         if (stemCode === main) return plain;
-        var transitive = !base.refl && !INTRANSITIVE[base.inf];
+        var transitive = passivable(base);
         var mainActive = ACTIVE_STEMS[main] || main === 'h';
         if (ACTIVE_STEMS[stemCode]) return ACTIVE_STEMS[main] || main === 'h' ? (stemCode !== 'q' && causativeOf(base) ? { verb: causativeOf(base), passive: false, how: 'factitif' } : plain) : null;
         if (stemCode === 'h') {
