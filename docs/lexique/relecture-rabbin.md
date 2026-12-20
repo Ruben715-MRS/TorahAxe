@@ -14,7 +14,7 @@ Merci de relire la colonne « Rendu » et d’écrire dans « Verdict » : *
 6. חָלַל (H2490) au Nifal : « il a été profané » ; faut-il distinguer « commencer » ?
 7. Les Hitpael réciproques (« ils se concertèrent », « ils se dirent ») : faut-il un rendu réciproque systématique ?
 
-## Choisis à la main (table VOICES) (370)
+## Choisis à la main (table VOICES) (390)
 
 | Verbe | Forme | Exemple | Rendu | Verdict |
 |---|---|---|---|---|
@@ -45,6 +45,7 @@ Merci de relire la colonne « Rendu » et d’écrire dans « Verdict » : *
 | חָלַל (H2490) | Hifil | הֵחֵל | il a commencé |  |
 | טָמֵא (H2930) | Piel | טִמֵא | il a déclaré impur |  |
 | מָלַךְ (H4427) | Hifil | וַיַמְלֵךְ | il établit roi |  |
+| יָצַב (H3320) | Hitpael | יִתְיַצֵב | il se présentera |  |
 | אָמַן (H539) | Nifal | וְיֵאָמֵן | et il sera fidèle |  |
 | קָדַשׁ (H6942) | Hifil | הִקְדִיש | il a consacré |  |
 | יָרֵא (H3372) | Nifal | וְנֹרָאוֹת | et elles sont redoutables |  |
@@ -73,10 +74,12 @@ Merci de relire la colonne « Rendu » et d’écrire dans « Verdict » : *
 | פָּקַד (H6485) | Hifil | וְהִפְקִיד | et il a préposé |  |
 | יָבֵשׁ (H3001) | Hifil | הֹבִיש | il a couvert de honte |  |
 | נָחָה (H5148) | Hifil | יַנְחֶנו | il le conduira |  |
+| חָזַק (H2388) | Hitpael | הִתְחַזַק | il s’est fortifié |  |
 | אָבַד (H6) | Hifil | וְהֶאֱבִיד | il détruira |  |
 | רָשַׁע (H7561) | Hifil | הִרְשִיעַ | il a condamné |  |
 | הָלַל (H1984) | Hitpael | יִתְהַלֵל | qu’il se glorifie |  |
 | יָלַד (H3205) | Pual | יֻלַד | il est né |  |
+| קָדַשׁ (H6942) | Hitpael | הִתְקַדְשו | sanctifiez-vous |  |
 | רָחַק (H7368) | Hifil | הִרְחִיק | il a éloigné |  |
 | נָגַף (H5062) | Nifal | וַיִנָגֶף | il fut battu |  |
 | מוֹט (H4131) | Nifal | יִמוֹט | il chancellera |  |
@@ -92,6 +95,8 @@ Merci de relire la colonne « Rendu » et d’écrire dans « Verdict » : *
 | תָּעָה (H8582) | Hifil | וַיֶתַע | il égara |  |
 | פָּקַד (H6485) | Nifal | יִפָקֵד | il sera recensé |  |
 | בִּין (H995) | Hitpolel | הִתְבוֹנָן | il a considéré |  |
+| יָחַשׂ (H3187) | Hitpael | בְהִתְיַחֵש | en se faisant inscrire |  |
+| טָהֵר (H2891) | Hitpael | הִטֶהָרו | ils se sont purifiés |  |
 | סָבַב (H5437) | Nifal | וְנָסַב | il se tournera |  |
 | אָמַץ (H553) | Piel | וַיְאַמֵץ | il fortifia |  |
 | קָהַל (H6950) | Nifal | וַיִקָהֵל | il se rassembla |  |
@@ -108,6 +113,8 @@ Merci de relire la colonne « Rendu » et d’écrire dans « Verdict » : *
 | שָׂבַע (H7646) | Hifil | וְהִשְבִיעַ | il rassasiera |  |
 | פָּשַׁט (H6584) | Hifil | הִפְשִיט | il a dépouillé |  |
 | יָחַל (H3176) | Hifil | וַיוֹחֶל | il attendit |  |
+| טָמֵא (H2930) | Hitpael | יִטַמָא | il se rendra impur |  |
+| נָדַב (H5068) | Hitpael | הִתְנַדְבו | ils se sont portés volontaire |  |
 | נוּעַ (H5128) | Hifil | יָנִיעַ | il secouera |  |
 | צָמַח (H6779) | Hifil | וַיַצְמַח | il fit germer |  |
 | יָנָה (H3238) | Hifil | הוֹנָה | il a opprimé |  |
@@ -118,11 +125,13 @@ Merci de relire la colonne « Rendu » et d’écrire dans « Verdict » : *
 | מָעַט (H4591) | Hifil | יַמְעִיט | il diminuera |  |
 | דָּבַק (H1692) | Hifil | יַדְבֵק | il attachera |  |
 | צָדַק (H6663) | Hifil | יַצְדִיק | il justifiera |  |
+| חָתַן (H2859) | Hitpael | וַיִתְחַתֵן | il s’allia par mariage |  |
 | כּוּל (H3557) | Hifil | יָכִיל | il contiendra |  |
 | לָוָה (H3867) | Nifal | יִלָוֶה | il se joindra |  |
 | כָּחַד (H3582) | Nifal | נִכְחַד | il a été anéanti |  |
 | בָּדַל (H914) | Nifal | וַיִבָדֵל | il se sépara |  |
 | גָּבַהּ (H1361) | Hifil | וַיַגְבִיהֶהָ | il l’éleva |  |
+| חָבָא (H2244) | Hitpael | וַיִתְחַבֵא | il se cacha |  |
 | יָנַק (H3243) | Hifil | וַיֵנִקֵהו | il l’allaita |  |
 | שָׁקַט (H8252) | Hifil | יַשְקִט | il apaisera |  |
 | חָלַף (H2498) | Hifil | וְהֶחֱלִף | et il a fait changer |  |
@@ -132,6 +141,7 @@ Merci de relire la colonne « Rendu » et d’écrire dans « Verdict » : *
 | דָּרַשׁ (H1875) | Nifal | נִדְרָשו | ils se sont laissés consulter |  |
 | סָפָה (H5595) | Nifal | וְנִסְפָה | et il a été emporté |  |
 | לָוָה (H3867) | Hifil | יַלְוְךָ | il te prêtera |  |
+| עָנַג (H6026) | Hitpael | יִתְעַנָג | il se délectera |  |
 | נָטַף (H5197) | Hifil | אַטִף | je ferai couler |  |
 | רָעַם (H7481) | Hifil | יַרְעֵם | il tonnera |  |
 | מָצָא (H4672) | Hifil | יַמְצִאֵהו | il le fera rencontrer |  |
@@ -155,6 +165,7 @@ Merci de relire la colonne « Rendu » et d’écrire dans « Verdict » : *
 | לוּן (H3885) | Hifil | וַיָלֶן | il logea |  |
 | חָלַק (H2505) | Hifil | הֶחֱלִיק | il a flatté |  |
 | בָּרַךְ (H1288) | Hitpael | וְהִתְבָרֵךְ | il se bénira |  |
+| נָחַם (H5162) | Hitpael | יִתְנֶחָם | il se consolera |  |
 | גָּדַע (H1438) | Nifal | נִגְדַע | il a été abattu |  |
 | זָעַק (H2199) | Hifil | וַיַזְעֵק | il convoqua |  |
 | עָרַב (H6148) | Hitpael | יִתְעָרַב | il se portera garant |  |
@@ -172,6 +183,7 @@ Merci de relire la colonne « Rendu » et d’écrire dans « Verdict » : *
 | עָרַךְ (H6186) | Hifil | וְהֶעֱרִיךְ | il disposera |  |
 | רָאָה (H7200) | Hitpael | וַיִתְרָאו | ils se regardèrent |  |
 | לָעַג (H3932) | Hifil | וַיַלְעֵג | il railla |  |
+| שָׁמֵם (H8074) | Hitpolel | וַיִשְתוֹמֵם | il fut stupéfait |  |
 | קָצַף (H7107) | Hifil | הִקְצַפְתֶם | vous avez irrité |  |
 | רָנַן (H7442) | Hifil | הַרְנִינו | poussez des cris de joie |  |
 | שָׁבַר (H7666) | Hifil | תַשְבִרֵנִי | tu me vendras du grain |  |
@@ -181,7 +193,11 @@ Merci de relire la colonne « Rendu » et d’écrire dans « Verdict » : *
 | עָתַק (H6275) | Hifil | וַיַעְתֵק | il déplaça |  |
 | חוּשׁ (H2363) | Hifil | יָחִיש | il hâtera |  |
 | רָוָה (H7301) | Hifil | הִרְוָה | il a abreuvé |  |
+| עוּר (H5782) | Hitpolel | יִתְעֹרָר | il se réveillera |  |
 | בָּטַח (H982) | Hifil | יַבְטַח | qu’il rassure |  |
+| חָבַר (H2266) | Hitpael | אֶתְחַבַר | il s’est uni |  |
+| אָמַץ (H553) | Hitpael | הִתְאַמֵץ | il s’est fortifié |  |
+| גָּדַל (H1431) | Hitpael | וְיִתְגַדֵל | et il se magnifiera |  |
 | חָנֵף (H2610) | Hifil | יַחֲנִיף | il pervertira |  |
 | שָׁמֵם (H8074) | Poel | מְשֹמֵם | il dévaste |  |
 | שָׁכַר (H7937) | Hifil | אַשְכִיר | j’enivrerai |  |
@@ -194,6 +210,9 @@ Merci de relire la colonne « Rendu » et d’écrire dans « Verdict » : *
 | תַּעָב (H8581) | Hifil | וַיַתְעֵב | il rendit abominable |  |
 | חָפֵר (H2659) | Hifil | הֶחְפִיר | il a couvert de honte |  |
 | הָלַל (H1984) | Hifil | יָהֵל | il louera |  |
+| כּוּן (H3559) | Hitpolel | יִתְכוֹנָן | il se tiendra prêt |  |
+| פָּרַד (H6504) | Hitpael | יִתְפָרָדו | ils se sépareront |  |
+| קוּם (H6965) | Hitpolel | מִתְקוֹמָמָה | elle se dresse |  |
 | פָּקַד (H6485) | Hitpael | וַיִתְפָקֵד | il fut dénombré |  |
 | פָּקַד (H6485) | Hothpael | הָתְפָקְדו | ils ont été recensés |  |
 | קָשַׁר (H7194) | Hitpael | וַיִתְקַשֵר | il conspira |  |
@@ -207,6 +226,7 @@ Merci de relire la colonne « Rendu » et d’écrire dans « Verdict » : *
 | קָדַר (H6937) | Hifil | אַקְדִירֵם | je les plongerai dans le deuil |  |
 | עָרָה (H6168) | Hifil | הֶעֱרָה | il a mis à nu |  |
 | נוּד (H5110) | Hitpolel | וְהִתְנוֹדְדָה | elle errera |  |
+| גָּבַר (H1396) | Hitpael | יִתְגַבָר | il se montrera fort |  |
 | נָגַהּ (H5050) | Hifil | יַגִיהַ | il éclairera |  |
 | עָרַץ (H6206) | Hifil | יַעֲרִיצו | ils effraieront |  |
 | חוּל (H2342) | Hitpolel | מִתְחוֹלֵל | il se tord de douleur |  |
