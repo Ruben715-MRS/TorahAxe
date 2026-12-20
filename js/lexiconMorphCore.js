@@ -118,7 +118,11 @@
         H995h: 'comprendre', H6743h: 'faire prospérer', H5066h: 'présenter', H5117h: 'laisser', H1431h: 'agrandir', H5437h: 'faire tourner', H3847h: 'habiller', H5375N: 'être élevé',
         H5462h: 'livrer', H2803N: 'être considéré', H6485h: 'préposer', H3001h: 'couvrir de honte', H5148h: 'conduire', H6h: 'détruire', H3205P: 'naître', H7561h: 'condamner',
         H1984t: 'se glorifier', H7368h: 'éloigner', H5062N: 'être battu', H4131N: 'chanceler', H3782N: 'trébucher', H7311o: 'exalter', H4784h: 'se rebeller', H3289N: 'se concerter',
-        H995N: 'être intelligent', H7503h: 'abandonner', H398h: 'nourrir', H8582h: 'égarer', H995r: 'considérer', H5437N: 'se tourner'
+        H995N: 'être intelligent', H7503h: 'abandonner', H398h: 'nourrir', H8582h: 'égarer', H995r: 'considérer', H5437N: 'se tourner',
+        H8213h: 'humilier', H553p: 'fortifier', H56t: 'mener le deuil', H8074h: 'dévaster', H5157h: 'donner en héritage', H3513h: 'alourdir', H2470p: 'affaiblir',
+        H2603t: 'implorer', H2729h: 'épouvanter', H954h: 'couvrir de honte', H7646h: 'rassasier', H6584h: 'dépouiller', H3176h: 'attendre', H5128h: 'secouer',
+        H6779h: 'faire germer', H3238h: 'opprimer', H2421h: 'faire vivre', H7999h: 'payer', H7043h: 'alléger', H2717h: 'dévaster', H4591h: 'diminuer', H6663h: 'justifier',
+        H3243h: 'allaiter', H1869h: 'faire marcher', H1361h: 'élever', H3557h: 'contenir'
     };
 
     // Le verbe français et sa voix pour une forme (binyan) d'un verbe du dictionnaire : { verb: { inf, refl, rest }, passive } ou null quand on ne sait pas. Le mot du dictionnaire dit le sens
