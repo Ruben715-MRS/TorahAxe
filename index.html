@@ -3,6 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
+    <!-- Android WebView : on repère la plateforme tout de suite, pour que le CSS (css/home.css, classe platform-android) puisse désactiver les flous d'arrière-plan, qui laissent des cartes fantômes au défilement. -->
+    <script>try { var cap = window.Capacitor; if (cap && typeof cap.getPlatform === 'function' && cap.getPlatform() === 'android') document.documentElement.classList.add('platform-android'); } catch (e) { /* hors Capacitor : rien à faire */ }</script>
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>TorahAxe - La vie juive au quotidien</title>
