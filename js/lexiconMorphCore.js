@@ -127,7 +127,10 @@
         H3582N: 'être anéanti', H914N: 'se séparer', H8252h: 'apaiser', H2498h: 'faire changer', H5782h: 'réveiller', H8199N: 'être jugé',
         H6887h: 'opprimer', H2181h: 'prostituer', H3867h: 'prêter', H5197h: 'faire couler', H7481h: 'tonner', H1875N: 'se laisser consulter', H5595N: 'être emporté',
         H3474p: 'redresser', H1197h: 'allumer', H5647h: 'asservir', H7901h: 'coucher', H2102h: 'agir avec arrogance', H7280h: 'apaiser', H6437h: 'tourner',
-        H887h: 'rendre odieux', H3885h: 'loger', H2505h: 'flatter', H6279N: 'se laisser fléchir'
+        H887h: 'rendre odieux', H3885h: 'loger', H2505h: 'flatter', H6279N: 'se laisser fléchir',
+        H4127N: 'se liquéfier', H3341N: 'être incendié', H8552h: 'achever', H2664t: 'se déguiser', H5375t: 's’élever', H2199h: 'convoquer', H6279h: 'supplier',
+        H5526h: 'protéger', H6509h: 'rendre fécond', H7264h: 'irriter', H1438N: 'être abattu', H1854h: 'réduire en poudre', H7617N: 'être emmené captif',
+        H5413N: 'se déverser', H8210N: 'être répandu'
     };
 
     // Le verbe français et sa voix pour une forme (binyan) d'un verbe du dictionnaire : { verb: { inf, refl, rest }, passive } ou null quand on ne sait pas. Le mot du dictionnaire dit le sens
