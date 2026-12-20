@@ -387,6 +387,11 @@
             v = { inf: v.inf, refl: v.refl, rest: agreed };
             tail = agreed;
         }
+        // « il les rendra sages » : après « rendre », l'adjectif s'accorde avec le pronom complément.
+        if (v.inf === 'rendre' && obj && v.rest) {
+            var oAgreed = agreeRest(v.rest, /^f/.test(spec.obj) ? 'f' : 'm', /^(?:p|mp|fp)/.test(spec.obj));
+            if (oAgreed !== null) { v = { inf: v.inf, refl: v.refl, rest: oAgreed }; tail = oAgreed; }
+        }
         var parts;
         // Une forme composée : auxiliaire + participe.
         function compound(auxForms, ppForm, subj) {

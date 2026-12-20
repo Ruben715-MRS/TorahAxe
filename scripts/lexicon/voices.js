@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const M = require('../../js/lexiconMorphCore.js');
 const D = path.join(__dirname, '../../data/lexicon');
-const BIN = { q: 'Qal', N: 'Nifal', p: 'Piel', P: 'Pual', h: 'Hifil', H: 'Hofal', t: 'Hitpael', Q: 'Qal passif', o: 'Polel', O: 'Polal', r: 'Hitpolel', m: 'Poel', M: 'Poal', k: 'Palel', K: 'Pulal', l: 'Pilpel', L: 'Polpal', f: 'Hitpalpel', D: 'Nitpael' };
+const BIN = { q: 'Qal', N: 'Nifal', p: 'Piel', P: 'Pual', h: 'Hifil', H: 'Hofal', t: 'Hitpael', Q: 'Qal passif', o: 'Polel', O: 'Polal', r: 'Hitpolel', m: 'Poel', M: 'Poal', k: 'Palel', K: 'Pulal', l: 'Pilpel', L: 'Polpal', f: 'Hitpalpel', D: 'Nitpael', u: 'Hothpael' };
 const TITLE = { table: 'Choisis à la main (table VOICES)', causatif: 'Causatif : « faire » + verbe', passif: 'Passif : « être » + participe', factitif: 'Factitif : « rendre » + adjectif', 'réfléchi': 'Réfléchi : « se » + verbe' };
 const by = {};
 fs.readdirSync(D).filter(f => /^morph-.+\.json$/.test(f)).forEach(f => {

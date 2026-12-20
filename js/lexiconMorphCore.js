@@ -26,7 +26,7 @@
     var PREFIX_FR = { c: 'et', b: 'dans', k: 'comme', l: 'à', m: 'de', s: 'que', i: '' };
     var BINYAN = {
         q: 'Qal', N: 'Nifal', p: 'Piel', P: 'Pual', h: 'Hifil', H: 'Hofal', t: 'Hitpael', Q: 'Qal passif', o: 'Polel', O: 'Polal', r: 'Hitpolel', m: 'Poel', M: 'Poal',
-        k: 'Palel', K: 'Pulal', l: 'Pilpel', L: 'Polpal', f: 'Hitpalpel', D: 'Nitpael', j: 'Pealal', i: 'Pilel', u: 'Hotpaal', c: 'Tifil', v: 'Hichtafel', w: 'Nitpalel', y: 'Nitpoel', z: 'Hitpoel'
+        k: 'Palel', K: 'Pulal', l: 'Pilpel', L: 'Polpal', f: 'Hitpalpel', D: 'Nitpael', j: 'Pealal', i: 'Pilel', u: 'Hothpael', c: 'Tifil', v: 'Hichtafel', w: 'Nitpalel', y: 'Nitpoel', z: 'Hitpoel'
     };
     var TENSE = {
         p: 'accompli', q: 'accompli consécutif', i: 'inaccompli', w: 'récit (inaccompli consécutif)', h: 'cohortatif', j: 'jussif', v: 'impératif',
@@ -88,6 +88,8 @@
     var ACTIVE_STEMS = { q: 1, p: 1, o: 1, m: 1, k: 1, l: 1, i: 1, c: 1 };
     var PASSIVE_STEMS = { P: 1, H: 1, Q: 1, O: 1, M: 1, K: 1, L: 1, u: 1 };
     var REFLEXIVE_STEMS = { t: 1, r: 1, f: 1, D: 1, z: 1, y: 1, w: 1 };
+    // Les verbes dont le réfléchi (« se couvrir ») est naturel en français ; pour les autres, le Hitpael garde l'ancien affichage, sauf si la table VOICES propose un rendu.
+    var REFLEXIVE_OK = { couvrir: 1, ceindre: 1, raser: 1, laver: 1, cacher: 1, rassembler: 1, purifier: 1, sanctifier: 1, consacrer: 1, vendre: 1, 'séparer': 1, 'préparer': 1, 'ouvrir': 1, 'secouer': 1, 'partager': 1 };
 
     // Les formes d'un verbe dans le Tanakh : « N310q2 » → { N: 310, q: 2 } ; la forme principale (celle dont le dictionnaire donne le sens) : le qal s'il pèse au moins un cinquième, sinon la plus fréquente.
     function stemCounts(text) {
@@ -130,7 +132,52 @@
         H887h: 'rendre odieux', H3885h: 'loger', H2505h: 'flatter', H6279N: 'se laisser fléchir',
         H4127N: 'se liquéfier', H3341N: 'être incendié', H8552h: 'achever', H2664t: 'se déguiser', H5375t: 's’élever', H2199h: 'convoquer', H6279h: 'supplier',
         H5526h: 'protéger', H6509h: 'rendre fécond', H7264h: 'irriter', H1438N: 'être abattu', H1854h: 'réduire en poudre', H7617N: 'être emmené captif',
-        H5413N: 'se déverser', H8210N: 'être répandu'
+        H5413N: 'se déverser', H8210N: 'être répandu',
+        H6485u: 'être recensé', H6485H: 'être recensé', H6485P: 'être recensé', H6485t: 'être dénombré', H3526u: 'être lavé', H2865h: 'terrifier', H2865p: 'terrifier', H2470h: 'affaiblir', H1396p: 'fortifier', H1396h: 'fortifier',
+        H6663p: 'justifier', H8074m: 'dévaster', H887t: 'se rendre odieux', H3289t: 'se concerter', H1288t: 'se bénir', H6148t: 'se porter garant', H6286t: 'se glorifier',
+        H5157t: 'posséder', H6031t: 's’humilier', H1984r: 'se glorifier', H7194t: 'conspirer', H7495t: 'se faire soigner', H4127r: 'se liquéfier', H8104t: 'se garder',
+        H6561t: 'se détacher', H5110r: 'errer', H2342r: 'se tordre de douleur', H8210t: 'se répandre', H7503t: 'se relâcher', H7623t: 'se glorifier', H1305t: 'se purifier',
+        H1234t: 'se fendre', H3947t: 'flamboyer', H947r: 'être foulé', H3045t: 'se faire connaître', H7997r: 'être pillé', H1792t: 'être écrasé', H3920t: 'se saisir',
+        H6168t: 'se dénuder', H8323t: 'dominer', H1589t: 'se dérober', H8175t: 'frémir', H5055t: 'se heurter', H622t: 'se rassembler', H3722t: 'se faire pardonner',
+        H3722D: 'être expié', H7197r: 'se rassembler', H5774r: 'voler', H2342f: 'tournoyer', H5549r: 'se dresser', H3256D: 'se laisser corriger', H5095t: 'se conduire',
+        H954r: 'avoir honte', H1819t: 'ressembler', H4131r: 'chanceler', H6605t: 'se délier', H8311t: 's’étendre', H7751r: 'parcourir', H5062t: 'se heurter',
+        H995t: 'considérer', H2552t: 'se réchauffer', H6679t: 'se munir de provisions', H2790t: 'faire le sourd', H3950t: 'se rassembler', H3205t: 'se faire enregistrer',
+        H2803t: 'être compté', H7737D: 'être égal', H5965t: 'se réjouir', H1921t: 'se glorifier', H7462t: 'paître', H559t: 'se vanter', H1104t: 'être englouti',
+        H5445t: 'se traîner', H7911t: 'être oublié', H4058r: 'se mesurer', H6555t: 'se révolter', H6584t: 'se déployer', H3584t: 'feindre', H5367t: 'se piéger',
+        H7936t: 'se louer', H1556r: 'se rouler', H1556f: 'se rouler', H7364t: 'se laver', H6257t: 'se tenir prêt', H8150r: 'être aiguisé', H1101r: 'se mêler',
+        H4376t: 'se vendre', H7200t: 'se regarder',
+        H7257h: 'faire reposer', H2821h: 'obscurcir', H3766h: 'faire plier', H6186h: 'disposer', H3932h: 'railler', H7107h: 'irriter',
+        H7442h: 'pousser des cris de joie', H7666h: 'vendre du grain', H6275h: 'déplacer', H2363h: 'hâter', H7301h: 'abreuver', H982h: 'rassurer', H2610h: 'pervertir',
+        H7937h: 'enivrer', H7686h: 'égarer', H3021h: 'fatiguer', H3510h: 'faire souffrir', H8581h: 'rendre abominable', H2659h: 'couvrir de honte', H1984h: 'louer',
+        H6031h: 'affliger', H6937h: 'plonger dans le deuil', H6168h: 'mettre à nu', H6206h: 'effrayer', H7378h: 'plaider', H6544h: 'dénuder', H6006h: 'charger',
+        H5826h: 'secourir', H6696h: 'assiéger', H6059h: 'combler de cadeaux', H5050h: 'éclairer', H5132h: 'bourgeonner', H2502N: 'se mobiliser',
+        H7971h: 'envoyer', H5670h: 'prêter sur gage', H3807h: 'broyer', H7456h: 'affamer',
+        H5383h: 'prêter à intérêt', H622h: 'rassembler', H5301h: 'souffler', H6923h: 'devancer',
+        H6403h: 'sauver', H2734h: 'enflammer', H8080h: 'engraisser', H2637h: 'priver',
+        H1379h: 'délimiter', H7592h: 'accorder', H6901h: 'accueillir', H8257h: 'enfoncer',
+        H56h: 'plonger dans le deuil', H1814h: 'enflammer', H7760h: 'mettre', H5380h: 'souffler',
+        H213h: 'presser', H7817h: 'incliner', H857h: 'apporter', H1234h: 'fendre',
+        H7737h: 'égaler', H6979h: 'creuser', H6633h: 'faire la guerre', H5423h: 'arracher',
+        H1305h: 'purifier', H2204h: 'vieillir', H6845h: 'cacher', H8446h: 'explorer',
+        H7096h: 'couper', H5844h: 'envelopper', H1696h: 'assujettir', H4871h: 'tirer',
+        H2934h: 'cacher', H1262h: 'choisir', H422h: 'adjurer', H5274h: 'verrouiller',
+        H8058h: 'relâcher', H3256h: 'corriger', H8566h: 'acheter des faveurs', H7921h: 'priver d’enfants',
+        H686h: 'amasser', H959h: 'mépriser', H5736h: 'laisser en surplus', H5115h: 'glorifier',
+        H6299h: 'racheter', H4959h: 'tâter', H7139h: 'raser', H7543h: 'parfumer',
+        H6751h: 'assombrir', H5401h: 'embrasser', H1310h: 'cuire', H1288h: 'bénir',
+        H5848h: 'couvrir', H6601h: 'séduire', H7665h: 'briser', H2672h: 'tailler',
+        H5849h: 'entourer', H7491h: 'laisser couler', H1897h: 'méditer', H4911h: 'parler en proverbes',
+        H2502h: 'équiper', H6873h: 'pousser un cri guerrier', H7287h: 'dominer', H5606h: 'frapper dans ses mains',
+        H1069h: 'traiter en aîné', H2266h: 'unir', H6342h: 'effrayer', H7401h: 'amollir',
+        H2141h: 'purifier', H6140h: 'déformer', H5074h: 'chasser', H1602h: 'rejeter avec dégoût',
+        H3576h: 'décevoir', H7087h: 'faire cailler', H7554h: 'étendre en martelant', H7291h: 'poursuivre',
+        H7533h: 'écraser', H2107h: 'déverser à profusion', H1638h: 'consumer de désir', H2856h: 'sceller',
+        H7521h: 'agréer', H7250h: 'accoupler', H7918h: 'apaiser', H6638h: 'enfler',
+        H2963h: 'déchirer', H6567h: 'séparer', H7811h: 'baigner de larmes', H7685h: 'développer',
+        H8055h: 'réjouir', H8159h: 'tourner le regard', H6191h: 'agir avec ruse', H6362h: 'transpercer',
+        H5378h: 'prêter', H6670h: 'hennir', H7160h: 'rayonner', H7623h: 'louer',
+        H5006h: 'mépriser', H3874h: 'envelopper', H7286h: 'abaisser', H6484h: 'insister',
+        H6150h: 'assombrir', H6817h: 'convoquer', H2000h: 'mettre en déroute', H309h: 'tarder'
     };
 
     // Le verbe français et sa voix pour une forme (binyan) d'un verbe du dictionnaire : { verb: { inf, refl, rest }, passive } ou null quand on ne sait pas. Le mot du dictionnaire dit le sens
@@ -159,7 +206,7 @@
             return { verb: { inf: 'faire', refl: false, rest: (base.inf + (base.rest ? ' ' + base.rest : '')).trim() }, passive: false, how: 'causatif' };
         }
         if (stemCode === 'N' || PASSIVE_STEMS[stemCode]) return mainActive && transitive ? { verb: base, passive: true, how: 'passif' } : null;
-        if (REFLEXIVE_STEMS[stemCode]) return ACTIVE_STEMS[main] && transitive ? { verb: { inf: base.inf, refl: true, rest: base.rest }, passive: false, how: 'réfléchi' } : null;
+        if (REFLEXIVE_STEMS[stemCode]) return ACTIVE_STEMS[main] && transitive && REFLEXIVE_OK[base.inf] ? { verb: { inf: base.inf, refl: true, rest: base.rest }, passive: false, how: 'réfléchi' } : null;
         return null;
     }
 
