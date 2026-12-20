@@ -74,7 +74,7 @@ function bhmRender() {
         return;
     }
     const rite = typeof riteFull === 'function' ? riteFull() : 'sefarade';
-    const note = (key, params, cls) => body.appendChild(pourimEl('p', 'han-note' + (cls ? ' ' + cls : ''), t(key, params)));
+    const note = (key, params, cls) => body.appendChild(linkedEl('p', 'han-note' + (cls ? ' ' + cls : ''), t(key, params), 'screen-troissemaines'));
     body.appendChild(pourimEl('p', 'fast-phase', t(s.nine ? 'bhm.label_nine' : 'bhm.label', { n: s.day })));
     body.appendChild(bhmRing(s, false));
     note('bhm.intro');

@@ -278,10 +278,9 @@ function perRenderDetail(body) {
     body.appendChild(perNode('p', 'tool-small per-disclaimer', t('tools.per_disclaimer')));
 }
 
-// La ligne Source d'une règle ; pour les jeûnes (Yom Kippour, jeûnes mineurs, Ticha BéAv), les versets, le Talmud et la Michna sont des liens.
-const PER_LINKED_SOURCES = ['kippour', 'jeunes', 'tichabav'];
+// La ligne Source d'une règle : les versets, le Talmud et la Michna reconnus sont des liens.
 function perSrcEl(src) {
-    if (PER_LINKED_SOURCES.indexOf(perState.id) !== -1 && typeof sourceLine === 'function') return sourceLine('small', 'per-src', 'tools.per_src', src, 'screen-tool-periods');
+    if (typeof sourceLine === 'function') return sourceLine('small', 'per-src', 'tools.per_src', src, 'screen-tool-periods');
     return perNode('small', 'per-src', t('tools.per_src', { src: src }));
 }
 

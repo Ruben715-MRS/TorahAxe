@@ -441,6 +441,34 @@ function appendSourceLinks(parent, str, screen) {
         } else parent.appendChild(document.createTextNode(seg.text));
     });
 }
+// Un texte courant qui cite des versets, du Talmud ou de la Michna (« … (Deutéronome 8:8). ») : chaque référence reconnue devient un lien, le reste reste du texte.
+// Le nom du livre est cherché dans les mots qui précèdent le chapitre ; « Exode 32:11-14 et 34:1-10 » est lu d'un seul tenant.
+const PROSE_REF = /((?:[12] )?[A-ZÉ][\p{L}']*(?: (?:de|des|du|d'|[A-ZÉ][\p{L}']*))* \d+:\d+(?:-\d+)?(?:(?: ; | et )(?:(?:[12] )?[A-ZÉ][\p{L}']*(?: [A-ZÉ][\p{L}']*)* )?\d+:\d+(?:-\d+)?)*)/gu;
+function appendLinkedText(parent, text, screen) {
+    const known = ref => !!CommandmentsCore.parseSources(ref)[0].type;   // la première référence doit être reconnue
+    let last = 0, m;
+    PROSE_REF.lastIndex = 0;
+    while ((m = PROSE_REF.exec(text))) {
+        let ref = m[0], start = m.index;
+        while (ref && !known(ref)) {   // « Dans Exode 12:3 » : on écarte les mots d'avant jusqu'à une référence reconnue
+            const i = ref.indexOf(' ');
+            if (i < 0) { ref = ''; break; }
+            ref = ref.slice(i + 1);
+            start += i + 1;
+        }
+        if (!ref) continue;
+        parent.appendChild(document.createTextNode(text.slice(last, start)));
+        appendSourceLinks(parent, ref, screen);
+        last = start + ref.length;
+    }
+    parent.appendChild(document.createTextNode(text.slice(last)));
+}
+function linkedEl(tag, className, text, screen) {
+    const e = document.createElement(tag);
+    if (className) e.className = className;
+    appendLinkedText(e, text, screen);
+    return e;
+}
 // La ligne Source : (la phrase vient de la clé i18n, avec {src}) : un paragraphe dont les sources sont des liens.
 function sourceLine(tag, className, key, str, screen) {
     const p = document.createElement(tag);

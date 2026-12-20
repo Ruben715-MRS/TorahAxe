@@ -99,7 +99,7 @@ function hcalEventLabel(label, ids) {
 }
 
 function hcalPara(parent, text, className) {
-    const p = hcalEl('p', className || 'tool-small', text);
+    const p = linkedEl('p', className || 'tool-small', text, 'screen-tool-hebrew-calendar');
     parent.appendChild(p);
     return p;
 }

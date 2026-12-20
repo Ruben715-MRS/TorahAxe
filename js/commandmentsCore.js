@@ -366,7 +366,7 @@
     var OTHER_BOOKS = {
         '1 Rois': ['rois', 0], '2 Rois': ['rois', 22], 'Isaïe': ['isaie', 0], 'Jérémie': ['jeremie', 0], 'Ézéchiel': ['ezechiel', 0],
         'Zacharie': ['douze', 50], 'Esther': ['esther', 0], 'Lamentations': ['lamentations', 0], 'Daniel': ['daniel', 0], 'Ruth': ['ruth', 0], 'Psaumes': ['psaumes', 0],
-        'livre des Lamentations': ['lamentations', 0]
+        'livre des Lamentations': ['lamentations', 0], 'Eikha': ['lamentations', 0]
     };
     // Une source qui mêle versets, Talmud et Michna (Zacharie 8:19 ; Jérémie 40-41 ; Roch Hachana 18b, Lévitique 16:31 et 23:28-32) → des morceaux dans l'ordre,
     // séparateurs compris : { text } (texte seul), { text, type: 'verse', book, chapter (1 = premier du livre), from?, to? } ou { text, type: 'source', source (parseSource) }.
