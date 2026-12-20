@@ -160,5 +160,11 @@ test('sources des jeûnes : versets, Talmud et Michna sont des liens qui mènent
     assert.strictEqual(C.parseSources('Zacharie 8:19')[0].book, 'douze');
     assert.strictEqual(C.parseSources('Zacharie 8:19')[0].chapter, 58);
     assert.strictEqual(C.parseSources('2 Rois 25:1')[0].chapter, 47);
+    // Esdras et Néhémie : un seul livre (fichier esdras) ; Néhémie 6 est le chapitre 16 du fichier.
+    assert.deepStrictEqual([C.parseSources('Néhémie 6:15')[0].book, C.parseSources('Néhémie 6:15')[0].chapter], ['esdras', 16]);
+    assert.strictEqual(C.parseSources('Esdras 1:1')[0].chapter, 1);
+    // Une référence sur deux chapitres : le premier chapitre, jusqu'à sa fin.
+    const two = C.parseSources('Isaïe 55:6–56:8')[0];
+    assert.deepStrictEqual([two.chapter, two.from, two.to > 1000], [55, 6, true]);
     assert.strictEqual(C.parseSources('Choulhan Aroukh, Ora’h ’Haïm 549-550 et 566').filter(s => s.type).length, 0);
 });

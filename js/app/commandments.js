@@ -443,7 +443,7 @@ function appendSourceLinks(parent, str, screen) {
 }
 // Un texte courant qui cite des versets, du Talmud ou de la Michna (« … (Deutéronome 8:8). ») : chaque référence reconnue devient un lien, le reste reste du texte.
 // Le nom du livre est cherché dans les mots qui précèdent le chapitre ; « Exode 32:11-14 et 34:1-10 » est lu d'un seul tenant.
-const PROSE_REF = /((?:[12] )?[A-ZÉ][\p{L}']*(?: (?:de|des|du|d'|[A-ZÉ][\p{L}']*))* \d+:\d+(?:-\d+)?(?:(?: ; | et )(?:(?:[12] )?[A-ZÉ][\p{L}']*(?: [A-ZÉ][\p{L}']*)* )?\d+:\d+(?:-\d+)?)*)/gu;
+const PROSE_REF = /((?:[12] )?[A-ZÉ][\p{L}']*(?: (?:de|des|du|d'|[A-ZÉ][\p{L}']*))* \d+:\d+(?:[-–]\d+(?::\d+)?)?(?:(?: ; | et )(?:(?:[12] )?[A-ZÉ][\p{L}']*(?: [A-ZÉ][\p{L}']*)* )?\d+:\d+(?:[-–]\d+(?::\d+)?)?)*)/gu;
 function appendLinkedText(parent, text, screen) {
     const known = ref => !!CommandmentsCore.parseSources(ref)[0].type;   // la première référence doit être reconnue
     let last = 0, m;
