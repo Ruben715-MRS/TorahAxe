@@ -200,7 +200,7 @@ private struct LockEventsRectangular: View {
         } else if let event = events.first {
             GeometryReader { geometry in
                 let fast = currentFast?.id == event.id ? currentFast : nil
-                let size = max(18, min(geometry.size.width * (fast == nil ? 0.45 : 0.34), geometry.size.height - CGFloat(detailCount) * 14 - 2))
+                let size = max(18, min(geometry.size.width * (fast == nil ? 0.4 : 0.24), geometry.size.height - CGFloat(detailCount) * 14 - 2))
                 VStack(alignment: .leading, spacing: 1) {
                     HStack(spacing: 5) {
                         FestivalIcon(id: event.id)
@@ -208,7 +208,7 @@ private struct LockEventsRectangular: View {
                             .id("\(event.id)-\(event.days == 0)")
                             .transition(event.id == "roch-hodech" ? .scale(scale: 1.5).combined(with: .opacity) : .opacity)
                         VStack(alignment: .leading, spacing: 0) {
-                            Text(event.name).font(.caption.weight(.semibold)).lineLimit(detailCount < 2 ? 2 : 1).minimumScaleFactor(0.65)
+                            Text(shortName(event.name)).font(.caption.weight(.semibold)).lineLimit(detailCount < 2 ? 2 : 1).minimumScaleFactor(0.65)
                             Text(countdown(for: event)).font((detailCount == 2 ? Font.headline : .title3).weight(.bold).monospacedDigit())
                                 .lineLimit(1).minimumScaleFactor(0.7)
                             if let subtitle = fast?.subtitle(at: entry.date) {
@@ -237,6 +237,11 @@ private struct LockEventsRectangular: View {
                 .animation(.easeInOut(duration: 0.3), value: detailCount)
             }
         }
+    }
+
+    // « Jeûne du 10 Tévet » devient « Jeûne 10 Tévet » : une ligne de moins dans un rectangle étroit.
+    private func shortName(_ name: String) -> String {
+        name.replacingOccurrences(of: "Jeûne du ", with: "Jeûne ").replacingOccurrences(of: "Jeûne de ", with: "Jeûne ")
     }
 
     private func eventLine(_ event: TodayFile.LockEvent) -> some View {

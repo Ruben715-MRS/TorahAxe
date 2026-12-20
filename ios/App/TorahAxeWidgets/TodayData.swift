@@ -57,12 +57,12 @@ struct TodayFile: Decodable {
             let ms = date.timeIntervalSince1970 * 1000
             if let end, ms >= end { return "Terminé" }
             guard let endTime else { return "Aujourd’hui" }
-            return ms < dayStart ? endTime : "Fin \(endTime)"
+            return endTime
         }
 
         func subtitle(at date: Date) -> String? {
             guard endTime != nil else { return nil }
-            return date.timeIntervalSince1970 * 1000 < dayStart ? "Fin demain" : "Aujourd’hui"
+            return date.timeIntervalSince1970 * 1000 < dayStart ? "Fin demain" : "Fin du jeûne"
         }
     }
 

@@ -41,7 +41,7 @@ Couleurs de l'app (bleu nuit `#001a4b`, or `#d4a017`) ; en mode teinté ou trans
 
 - **« Aujourd'hui » (T1, T8)** : petit, moyen, écran verrouillé (une ligne, rectangle). Date hébraïque (elle change à la sortie des
   étoiles), paracha, Tahanoun, prochaine fête et prochains horaires du lieu choisi dans les Zmanim, avec les opinions des réglages.
-- **« Prochain horaire » (T8)** : écran verrouillé (rond qui se remplit jusqu'au prochain zman, rectangle avec le temps restant).
+- **« Prochain horaire » (T8)** : écran verrouillé (rond qui se remplit jusqu'au prochain zman, rectangle avec le temps restant). **Non enregistré** (`NextZmanWidget.swift`) : retiré du bundle pour rester à dix widgets ; le prochain horaire s'affiche dans « Aujourd'hui » et « Fin de la téfila ».
 - **« Fin de la téfila » (T10)** : petit, écran verrouillé (rond qui se vide, rectangle, une ligne) ; le temps qui reste (heures et
   minutes) pour la prière en cours : Chaharit jusqu'à la fin de la Téfila (4 heures zmaniot, Gra), Minha jusqu'au coucher du soleil,
   Arvit jusqu'à 'Hatsot laïla. Après le délai conseillé, le widget passe en « après-coup » (Chaharit jusqu'à midi solaire, Arvit jusqu'à
@@ -56,7 +56,7 @@ Couleurs de l'app (bleu nuit `#001a4b`, or `#d4a017`) ; en mode teinté ou trans
 - **« Citation du jour »** : petit, moyen, grand, écran verrouillé (rectangle) ; la citation de la carte de l'onglet Aujourd'hui (même choix,
   `js/quoteOfDayCore.js`), la même toute la journée civile, avec son auteur et sa source. L'app dépose la citation de chacun des 30 prochains
   jours dans le champ `quote` du jour civil ; toucher le widget ouvre la fiche de la citation (lien `torahaxe://widget/quote`). Fichier :
-  `ios/App/TorahAxeWidgets/QuoteWidget.swift`. Un bundle ne compte que dix widgets et ne peut pas en contenir un autre : le widget « Compte de l'Omer » (T5,
+  `ios/App/TorahAxeWidgets/QuoteWidget.swift`. Un bundle ne compte que dix widgets (l'activité en direct en est un) et ne peut pas en contenir un autre : le widget « Compte de l'Omer » (T5,
   `OmerWidget.swift`) n'est donc plus enregistré dans `TorahAxeWidgetsBundle.swift` ; pour le remettre, en retirer un autre.
 - **« Compte de l'Omer » (T5)** (écrit mais non enregistré dans le bundle, voir ci-dessus) : petit, écran verrouillé (jauge 23/49) ; le compte du jour hébraïque en cours, le reste de l'année le
   premier soir du compte. Pendant les 49 jours, « Aujourd'hui » (petit, moyen) affiche le jour du compte.
