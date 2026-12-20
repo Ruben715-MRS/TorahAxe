@@ -368,7 +368,9 @@
         'Zacharie': ['douze', 50], 'Esther': ['esther', 0], 'Lamentations': ['lamentations', 0], 'Daniel': ['daniel', 0], 'Ruth': ['ruth', 0], 'Psaumes': ['psaumes', 0],
         'livre des Lamentations': ['lamentations', 0], 'Eikha': ['lamentations', 0],
         // Esdras et Néhémie ne font qu'un livre dans le Tanakh (data/tanakh/esdras.json) : Néhémie en est la seconde partie, dès le chapitre 11 du fichier.
-        'Esdras': ['esdras', 0], 'Néhémie': ['esdras', 10]
+        'Esdras': ['esdras', 0], 'Néhémie': ['esdras', 10],
+        // Divré haYamim : un seul livre dans le Tanakh, coupé en deux par la Septante ; le fichier chroniques les numérote d'un seul tenant (II Chroniques : dès le chapitre 30).
+        '1 Chroniques': ['chroniques', 0], '2 Chroniques': ['chroniques', 29]
     };
     // Une source qui mêle versets, Talmud et Michna (Zacharie 8:19 ; Jérémie 40-41 ; Roch Hachana 18b, Lévitique 16:31 et 23:28-32) → des morceaux dans l'ordre,
     // séparateurs compris : { text } (texte seul), { text, type: 'verse', book, chapter (1 = premier du livre), from?, to? } ou { text, type: 'source', source (parseSource) }.
