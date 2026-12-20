@@ -93,7 +93,7 @@ function souccotRender() {
         return;
     }
     const rite = typeof riteFull === 'function' ? riteFull() : 'sefarade';
-    const note = (key, params, cls) => body.appendChild(pourimEl('p', 'han-note' + (cls ? ' ' + cls : ''), t(key, params)));
+    const note = (key, params, cls) => body.appendChild(linkedEl('p', 'han-note' + (cls ? ' ' + cls : ''), t(key, params), 'screen-souccot'));
     const label = s.phase === 'eve' ? t('souccot.label_eve') : t('souccot.label_day', { n: s.day, total: s.total, name: souccotCardValue(s) });
     body.appendChild(pourimEl('p', 'fast-phase', label));
     body.appendChild(souccotRing(s, false));

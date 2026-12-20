@@ -61,7 +61,7 @@ function tbvRender() {
     const done = tbvDone(s.year);
     body.appendChild(pourimEl('p', 'fast-phase', t(s.phase === 'eve' ? 'tbv.label_eve' : 'tbv.label_day')));
     body.appendChild(tbvRing(done, false));
-    body.appendChild(pourimEl('p', 'han-note', t('tbv.intro')));
+    body.appendChild(linkedEl('p', 'han-note', t('tbv.intro'), 'screen-toubichvat'));
 
     const list = pourimEl('div', 'pourim-list tbv-list');
     TouBichvatCore.SPECIES.forEach(sp => {

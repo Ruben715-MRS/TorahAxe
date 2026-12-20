@@ -701,7 +701,7 @@
         // Minha d'un jeûne public (MINHA_FAST_TORAH)
         'minha-achre@0-3': { fr: 'Achré', he: 'אשרי' },
         'minha-achre@4-': { fr: 'Demi-Kaddich', he: 'חצי קדיש' },
-        'chacharit-tora@1-10': { fr: 'Sortie du Séfer Torah', he: 'הוצאת ספר תורה' },
+        'chacharit-tora@1-10': { fr: 'Lecture de la Torah', he: 'קריאת התורה' },
         'tichabav-minha-haftara@0-8': { fr: 'Haftara', he: 'הפטרה' },
         'tichabav-minha-haftara@8-': { fr: 'Retour du Séfer Torah, Tikon téfilati', he: 'החזרת ספר תורה' },
         'minha-vidoui@0-21': { fr: 'Vidouï et Tahanoun', he: 'וידוי' },

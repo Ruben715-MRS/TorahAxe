@@ -216,7 +216,8 @@ function fastRender() {
     body.appendChild(fastEl('h3', 'han-h', t('fast.why')));
     // Comme l'étude du 'Hafets 'Haïm : « En bref » (l'essentiel), puis, pour les jeûnes qui en ont un, le développement.
     const brief = fastEl('p', 'han-fr fast-brief');
-    brief.append(fastEl('strong', '', t('fast.brief') + ' '), document.createTextNode(t('tools.hcal_f_' + s.id + '_what')));
+    brief.append(fastEl('strong', '', t('fast.brief') + ' '));
+    appendLinkedText(brief, t('tools.hcal_f_' + s.id + '_what'), 'screen-fast');
     body.appendChild(brief);
     fastMore(body, s.id);
     body.appendChild(sourceLine('p', 'han-note', 'tools.hcal_source', t('tools.hcal_f_' + s.id + '_src'), 'screen-fast'));
@@ -239,11 +240,12 @@ const FAST_MORE = {
 function fastMore(body, id) {
     (FAST_MORE[id] || []).forEach(part => {
         body.appendChild(fastEl('h4', 'fast-more-h', t(part.p + '_title')));
-        if (part.intro) body.appendChild(fastEl('p', 'han-fr', t(part.p + '_intro')));
+        if (part.intro) body.appendChild(linkedEl('p', 'han-fr', t(part.p + '_intro'), 'screen-fast'));
         const ul = fastEl('ul', 'fast-more');
         for (let i = 1; i <= part.n; i++) {
             const li = fastEl('li', '');
-            li.append(fastEl('strong', '', t(part.p + '_' + i + '_lead') + ' '), document.createTextNode(t(part.p + '_' + i)));
+            li.appendChild(fastEl('strong', '', t(part.p + '_' + i + '_lead') + ' '));
+            appendLinkedText(li, t(part.p + '_' + i), 'screen-fast');
             ul.appendChild(li);
         }
         body.appendChild(ul);
@@ -255,13 +257,13 @@ function fastTamouzExtra(body) {
     const rite = typeof riteFull === 'function' ? riteFull() : 'sefarade';
     body.appendChild(fastEl('h3', 'han-h', t('fast.tamouz_five_title')));
     const ol = fastEl('ol', 'fast-five');
-    for (let i = 1; i <= 5; i++) ol.appendChild(fastEl('li', '', t('fast.tamouz_five_' + i)));
+    for (let i = 1; i <= 5; i++) ol.appendChild(linkedEl('li', '', t('fast.tamouz_five_' + i), 'screen-fast'));
     body.appendChild(ol);
     body.appendChild(sourceLine('p', 'han-note', 'tools.hcal_source', t('fast.tamouz_five_src'), 'screen-fast'));
     const box = fastEl('div', 'fast-times chavouot-rite');
     box.appendChild(fastEl('p', 'pessah-times-title', t('fast.minor_prayer_title')));
-    box.appendChild(fastEl('p', '', t('fast.minor_prayer')));
-    box.appendChild(fastEl('p', '', t(rite === 'sefarade' ? 'fast.minor_prayer_sefarade' : 'fast.minor_prayer_ashkenaze')));
+    box.appendChild(linkedEl('p', '', t('fast.minor_prayer'), 'screen-fast'));
+    box.appendChild(linkedEl('p', '', t(rite === 'sefarade' ? 'fast.minor_prayer_sefarade' : 'fast.minor_prayer_ashkenaze'), 'screen-fast'));
     body.appendChild(box);
     body.appendChild(fastEl('p', 'han-note', t('fast.minor_who')));
     body.appendChild(fastEl('p', 'han-note', t('fast.tamouz_weeks')));

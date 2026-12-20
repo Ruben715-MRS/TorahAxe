@@ -188,6 +188,8 @@ function sdSliceSection(section, id, r) {
     const names = SiddurCore.RANGE_NAMES[id];
     if (names) { out.fr = names.fr; out.he = names.he; }
     if (r.from > 0) delete out.about;
+    // Le psaume de Minha d'un jeûne (Lamnatséa'h 'al ayélet hacha'har) : la consigne « on continue Hochi'énou » est celle de Chaharit, pas de Minha.
+    if (id === 'chacharit-chir-chel-yom@21-22') out.segments = out.segments.map(sg => sg.replace(/\s*<small>וממשיך הושיענו[^<]*<\/small>/, ''));
     return out;
 }
 function sdLoadSection(id) {
@@ -2348,7 +2350,9 @@ function sdRenderNodes(nodes, parent, skipMark) {
                 return;
             }
             const inlineFr = node.n === 'small' && !m && !sdPrefs.heRub && !SD_HAS_NIQQUD.test(SiddurCore.plain(node)) ? sdInlineRubricFr(SiddurCore.plain(node)) : null;
-            if (inlineFr) { const r = sdEl('span', 'sd-small sd-small-rub', inlineFr); r.lang = 'fr'; r.dir = 'ltr'; parent.appendChild(r); return; }
+            // La consigne des trois pas en arrière après le Kaddich : sur sa propre ligne, avant Ossé chalom (en ligne, il s'intercalait dans le texte hébreu).
+            const ownLine = inlineFr && /^האומרים קדיש פוסעים שלוש פסיעות לאחור$/.test(SiddurCore.plain(node).replace(/\s+/g, ' ').trim());
+            if (inlineFr) { const r = sdEl('span', 'sd-small sd-small-rub' + (ownLine ? ' sd-rub-line' : ''), inlineFr); r.lang = 'fr'; r.dir = 'ltr'; parent.appendChild(r); return; }
             const split = node.n === 'small' && !m && !sdPrefs.heRub ? sdSplitRubricFr(SiddurCore.plain(node)) : null;
             if (split) {
                 // split.fr finit déjà par deux-points quand la consigne le portait : on ne le double pas. Avec du texte hébreu derrière, la consigne a sa propre ligne, alignée à gauche.
@@ -3435,8 +3439,8 @@ function sdTahanounOff(id) {
     if (!sdCtx) return false;
     return base === 'minha-vidoui' ? sdMinhaNoTahanoun(sdCtx) : base === 'chacharit-vidoui' ? !!sdCtx.flags.noTachanun : false;
 }
-// Une section qui n'a ni onglet ni titre : elle se lit à la suite de la précédente, sous son titre. Dirchou suit Chouva Israël sous un seul titre « Haftara » (Minha des jeûnes).
-function sdUntitled(id) { return SiddurCore.parseRangeId(id).base === 'jeune-dirchou'; }
+// Une section qui n'a ni onglet ni titre : elle se lit à la suite de la précédente, sous son titre. Dirchou suit Chouva Israël sous un seul titre « Haftara » (Minha des jeûnes) ; le demi-Kaddich suit Achré, la lecture suit la sortie du rouleau sous « Lecture de la Torah ».
+function sdUntitled(id) { return id === 'minha-achre@4-' || (id === 'tichabav-minha-sefer-torah' && sdView.ids.indexOf('chacharit-tora@1-10') >= 0) || SiddurCore.parseRangeId(id).base === 'jeune-dirchou'; }
 function sdNoTab(id) { return sdTahanounOff(id) || sdUntitled(id); }
 function sdTabIds() { return sdView.ids.filter(id => !sdNoTab(id)); }
 function sdTabOf(id) {

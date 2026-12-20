@@ -366,7 +366,11 @@
     var OTHER_BOOKS = {
         '1 Rois': ['rois', 0], '2 Rois': ['rois', 22], 'Isaïe': ['isaie', 0], 'Jérémie': ['jeremie', 0], 'Ézéchiel': ['ezechiel', 0],
         'Zacharie': ['douze', 50], 'Esther': ['esther', 0], 'Lamentations': ['lamentations', 0], 'Daniel': ['daniel', 0], 'Ruth': ['ruth', 0], 'Psaumes': ['psaumes', 0],
-        'livre des Lamentations': ['lamentations', 0]
+        'livre des Lamentations': ['lamentations', 0], 'Eikha': ['lamentations', 0],
+        // Esdras et Néhémie ne font qu'un livre dans le Tanakh (data/tanakh/esdras.json) : Néhémie en est la seconde partie, dès le chapitre 11 du fichier.
+        'Esdras': ['esdras', 0], 'Néhémie': ['esdras', 10],
+        // Divré haYamim : un seul livre dans le Tanakh, coupé en deux par la Septante ; le fichier chroniques les numérote d'un seul tenant (II Chroniques : dès le chapitre 30).
+        '1 Chroniques': ['chroniques', 0], '2 Chroniques': ['chroniques', 29]
     };
     // Une source qui mêle versets, Talmud et Michna (Zacharie 8:19 ; Jérémie 40-41 ; Roch Hachana 18b, Lévitique 16:31 et 23:28-32) → des morceaux dans l'ordre,
     // séparateurs compris : { text } (texte seul), { text, type: 'verse', book, chapter (1 = premier du livre), from?, to? } ou { text, type: 'source', source (parseSource) }.
@@ -375,7 +379,7 @@
         var book = null;
         return String(str).split(/(\s*;\s*|\s+et\s+)/).filter(function (p) { return p !== ''; }).map(function (part) {
             if (/^\s*;\s*$|^\s+et\s+$/.test(part)) return { text: part };
-            var m = /^(?:(.+?)\s+)?(\d+):(\d+)(?:-(\d+))?(?:,\d+)*$/.exec(part), c = /^(.+?)\s+(\d+)(?:-\d+)?$/.exec(part);
+            var m = /^(?:(.+?)\s+)?(\d+):(\d+)(?:[-–](?:(\d+):)?(\d+))?(?:,\d+)*$/.exec(part), c = /^(.+?)\s+(\d+)(?:-\d+)?$/.exec(part);
             var name = m ? m[1] : c ? c[1] : /^livre des Lamentations$/.test(part) ? part : null;
             if (name) {
                 var place = BOOK_IDS[name] ? [BOOK_IDS[name], 0] : OTHER_BOOKS[name];
@@ -393,7 +397,8 @@
             if (!book) return { text: part };
             if (m) {
                 var from = parseInt(m[3], 10);
-                return { text: part, type: 'verse', book: book[0], chapter: book[1] + parseInt(m[2], 10), from: from, to: m[4] ? parseInt(m[4], 10) : from };
+                // « Isaïe 55:6–56:8 » (sur deux chapitres) : le lien ouvre le premier chapitre, du verset de départ jusqu'à sa fin (`to` très grand : le repère s'arrête au dernier verset).
+                return { text: part, type: 'verse', book: book[0], chapter: book[1] + parseInt(m[2], 10), from: from, to: m[4] ? 9999 : m[5] ? parseInt(m[5], 10) : from };
             }
             return { text: part, type: 'verse', book: book[0], chapter: book[1] + (c ? parseInt(c[2], 10) : 1) };
         });
