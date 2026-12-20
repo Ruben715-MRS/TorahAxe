@@ -372,15 +372,54 @@
         // Divré haYamim : un seul livre dans le Tanakh, coupé en deux par la Septante ; le fichier chroniques les numérote d'un seul tenant (II Chroniques : dès le chapitre 30).
         '1 Chroniques': ['chroniques', 0], '2 Chroniques': ['chroniques', 29]
     };
+    // Le Michné Torah du Rambam (data/sefarim/rambam) : une « loi » (Hilkhot X) → son rang dans les parties du livre (data/sefarim/index.json, `parts`, depuis 0).
+    // Les noms sont écrits sans accents, sans apostrophes, sans tirets ni espaces, en minuscules : les graphies de l'application varient (Téchouva, Teshouva, Techouva…).
+    var RAMBAM_PARTS = [
+        [4, 'yessodehatorah yesodeihatorah yesodeytorah yessodeitorah fondementsdelatorah'], [5, 'deot comportements traitsdecaractere'],
+        [6, 'talmoudtorah talmudtorah etudedelatorah'], [7, 'avodazara idolatrie'], [8, 'techouva teshouva teshuva repentir'], [9, 'chema shema lectureduchema'],
+        [10, 'tefila tefilah priere prieres'], [11, 'tefilin mezouza mezuza sefertorah teffilin'], [12, 'tsitsit tzitzit'], [13, 'benedictions berakhot brakhot'],
+        [14, 'mila circoncision'], [15, 'sedertefilot ordredesprieres'], [16, 'chabbat shabbat'], [17, 'erouvin eruvin'], [18, 'kippour yomkippour chevitatassor shevitatassor'],
+        [19, 'yomtov chevitatyomtov joursdefete'], [20, 'hamets hametsetmatsa matsa'], [21, 'chofar shofar soucca souccah succa loulav'], [22, 'chekalim shekalim sicles'],
+        [23, 'kiddouchhahodech kiddouchhachodech sanctificationdumois'], [24, 'jeunes taanit taaniot taaniyot'], [25, 'meguila megila hanouka chanouka meguilahanouka meguilaethanouka'],
+        [26, 'ichout ishut mariage'], [27, 'gerouchin gerushin divorce'], [28, 'yibboum yiboum levirat'], [29, 'naara'], [30, 'sota'], [31, 'issoureibia issureibia unionsinterdites'],
+        [32, 'maakhalotassourot maakhalotassurot alimentsinterdits'], [33, 'chehita shehita abattage'], [34, 'chevouot shevuot serments'], [35, 'nedarim voeux'], [36, 'nazir naziréat naziriat'],
+        [37, 'arakhin erkhin'], [38, 'kilayim melanges'], [39, 'matnotaniyim matnotaniim donsauxpauvres'], [40, 'terumot teroumot'], [41, 'maasrot maasserot'], [42, 'maasersheni'],
+        [43, 'bikourim bikurim'], [44, 'chemita shemita yovel'], [45, 'bethabehira bethabehirah'], [46, 'kleihamikdach kleihamikdash kelehamikdach kelehamikdash klehamikdash'],
+        [47, 'biathamikdach biathamikdash'], [48, 'issourmizbeach issuremizbeach'], [49, 'maasehakorbanot'], [50, 'temidimoumoussafin temidimoumusafim'], [51, 'pesoulemoukdachin'],
+        [52, 'avodatyomhakippourim'], [53, 'meila'], [54, 'korbanpessah korbanpesach'], [55, 'haguiga hagiga'], [56, 'bekhorot'], [57, 'chegagot shegagot'], [58, 'mehousserekapara'],
+        [59, 'temoura temura'], [60, 'tumatmet toumatmet'], [61, 'parahadouma paraaduma'], [62, 'tumattsaraat toumattsaraat tumatsaraat'], [63, 'metamemichkavoumoshav'],
+        [64, 'chearavotatouma'], [65, 'tumatokhlin'], [66, 'keilim kelim'], [67, 'mikvaot'], [68, 'nizkeimamon dommagesauxbiens'], [69, 'gneiva vol'], [70, 'gzelaveaveida brigandage objetsperdus'], [71, 'hovelumazik blessures degats'],
+        [72, 'rotseach rotsea meurtre'], [73, 'mekhira vente'], [74, 'zekhiaoumatana'], [75, 'chekhenim shekhenim voisins'], [76, 'sheluhinveshutafin'], [77, 'avadim esclaves'], [78, 'sekhirout sekhirut location salariat'],
+        [79, 'sheelaoupikadon'], [80, 'malveveloveh'], [81, 'toenvenitan'], [82, 'nahalot heritages'], [83, 'sanhedrin peines'], [84, 'edout edut temoignage'], [85, 'mamrim'], [86, 'avel deuil'],
+        [87, 'melakhim rois roisetguerres']
+    ];
+    var RAMBAM_BY_NAME = {};
+    RAMBAM_PARTS.forEach(function (p) { p[1].split(' ').forEach(function (n) { RAMBAM_BY_NAME[n] = p[0]; }); });
+    // « Rambam, lois de la Méguila », « Maïmonide, Lois des Rois », « Rambam, Mishné Torah, Hilkhot Teshouva », « Hilkhot Melakhim », « Rambam, Téchouva » → rang de la partie, ou null.
+    // Sans « Rambam »/« Maïmonide » devant, il faut « Lois » ou « Hilkhot » (un nom seul comme « Rois » ne dit rien).
+    function rambamPartOf(label) {
+        var s = String(label).trim(), prefixed = /^(?:Rambam|Maïmonide)\b[,\s]*/i.test(s);
+        s = s.replace(/^(?:Rambam|Maïmonide)\b[,\s]*/i, '').replace(/^(?:Mishné|Michné|Mishneh) Torah,?\s*/i, '');
+        var keyword = /^(?:lois|hilkhot|hilchot)\s+/i.test(s);
+        if (!prefixed && !keyword) return null;
+        s = s.replace(/^(?:lois|hilkhot|hilchot)\s+/i, '').replace(/^(?:de la|de l['’]|des|du|de|d['’]|sur l['’]|sur les|sur la|sur)\s*/i, '');
+        var key = s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’'‘`´ʼ\-\s.]/g, '').replace(/œ/g, 'oe');
+        return Object.prototype.hasOwnProperty.call(RAMBAM_BY_NAME, key) ? RAMBAM_BY_NAME[key] : null;
+    }
     // Une source qui mêle versets, Talmud et Michna (Zacharie 8:19 ; Jérémie 40-41 ; Roch Hachana 18b, Lévitique 16:31 et 23:28-32) → des morceaux dans l'ordre,
     // séparateurs compris : { text } (texte seul), { text, type: 'verse', book, chapter (1 = premier du livre), from?, to? } ou { text, type: 'source', source (parseSource) }.
     // Un morceau sans nom de livre (23:26-32) garde le livre du précédent ; Yoma 73b-74a mène à la première page.
     function parseSources(str) {
-        var book = null;
+        var book = null, rambam = null;
         return String(str).split(/(\s*;\s*|\s+et\s+)/).filter(function (p) { return p !== ''; }).map(function (part) {
             if (/^\s*;\s*$|^\s+et\s+$/.test(part)) return { text: part };
             var m = /^(?:(.+?)\s+)?(\d+):(\d+)(?:[-–](?:(\d+):)?(\d+))?(?:,\d+)*$/.exec(part), c = /^(.+?)\s+(\d+)(?:-\d+)?$/.exec(part);
             var name = m ? m[1] : c ? c[1] : /^livre des Lamentations$/.test(part) ? part : null;
+            // Le Rambam (Michné Torah) : { type: 'rambam', part (rang), chapter (depuis 1), halakha } ; « 1:4 » après « Téchouva 8:1 et » garde la loi du précédent.
+            var rp = m && m[1] ? rambamPartOf(m[1]) : null;
+            if (m && !m[1] && rambam !== null) rp = rambam;
+            if (rp !== null) { book = null; rambam = rp; return { text: part, type: 'rambam', part: rp, chapter: parseInt(m[2], 10), halakha: parseInt(m[3], 10) }; }
+            rambam = null;
             if (name) {
                 var place = BOOK_IDS[name] ? [BOOK_IDS[name], 0] : OTHER_BOOKS[name];
                 if (!place) {
@@ -497,6 +536,6 @@
         getSet: getSet, itemsOf: itemsOf, itemKey: itemKey, fieldsOf: fieldsOf, neighbor: neighbor,
         kindsOf: kindsOf, list613: list613, groupOf: groupOf, search613: search613, normalize: normalize,
         SANCTION_CODES: SANCTION_CODES, SANCTION_FILTERS: SANCTION_FILTERS, sanctionOf: sanctionOf, matchesSanction: matchesSanction,
-        parseVerseRef: parseVerseRef, parseSources: parseSources, parseSource: parseSource, TRACTATE_IDS: TRACTATE_IDS
+        parseVerseRef: parseVerseRef, parseSources: parseSources, rambamPartOf: rambamPartOf, parseSource: parseSource, TRACTATE_IDS: TRACTATE_IDS
     };
 });
