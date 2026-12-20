@@ -166,6 +166,8 @@ test('morph : la table des rendus choisis à la main passe avant la règle', () 
     assert.strictEqual(fr('הֶעֱמִיד')[0], 'il a dressé');
     assert.strictEqual(fr('יִכָּרֵת')[0], 'il sera retranché');
     assert.strictEqual(fr('וַיֵּרָא')[0], 'il apparut');
+    assert.strictEqual(fr('הֵבִין')[0], 'il a compris');
+    assert.strictEqual(fr('הִגְדִּיל')[0], 'il a agrandi');
     assert.strictEqual(M.analyze('הִקְרִיב', data)[0].voice, 'table');
     // Une forme absente de la table suit la règle : « faire » + verbe.
     assert.match(fr('הֵבִיא')[0], /^il a /);
