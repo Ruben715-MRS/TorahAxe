@@ -139,3 +139,17 @@ test('morph : le découpage d\u2019un verset en mots', () => {
     assert.deepStrictEqual(M.tokenize('וַיְהִי־עֶרֶב ׀ וַיְהִי'), ['וַיְהִי', 'עֶרֶב', 'וַיְהִי']);
     assert.deepStrictEqual(M.tokenize(''), []);
 });
+
+test('morph : hors de la Torah, le badge de fréquence compte sur tout le Tanakh', () => {
+    const L = require('../js/lexiconCore.js');
+    assert.strictEqual(L.tanakhLevelOf(400), 3);
+    assert.strictEqual(L.tanakhLevelOf(399), 2);
+    assert.strictEqual(L.tanakhLevelOf(80), 2);
+    assert.strictEqual(L.tanakhLevelOf(79), 1);
+    assert.strictEqual(L.tanakhLevelOf(0), 0);
+    // Un mot absent de la Torah mais présent ailleurs a un niveau (la Torah le marque 0).
+    const absent = L.ENTRIES.find(e => e.level === 0 && e.occ >= 80);
+    assert.ok(absent && L.tanakhLevelOf(absent.occ) >= 2);
+    const fr = require('../ui/fr.json').tools;
+    [1, 2, 3].forEach(n => assert.match(fr['lexicon_badge_tanakh_' + n], /Tanakh/));
+});

@@ -32,6 +32,14 @@
         var n = Number(torahCount) || 0;
         return n >= LEVEL_HIGH ? 3 : n >= LEVEL_MID ? 2 : n >= 1 ? 1 : 0;
     }
+    // Dans un livre hors de la Torah, le badge de la fiche d'un mot touché compte sur tout le Tanakh (`occ`), avec des seuils environ quatre fois plus hauts (le Tanakh a
+    // quatre fois plus de mots que la Torah) : ils donnent 126 mots au niveau 3 (56 % du texte), 374 au niveau 2 et 7 462 au niveau 1.
+    var TANAKH_HIGH = 400;
+    var TANAKH_MID = 80;
+    function tanakhLevelOf(count) {
+        var n = Number(count) || 0;
+        return n >= TANAKH_HIGH ? 3 : n >= TANAKH_MID ? 2 : n >= 1 ? 1 : 0;
+    }
     // Un niveau demandé : 'all' (ou rien) = tous ; sinon 0, 1, 2 ou 3.
     function wantsLevel(e, level) { return level === undefined || level === null || level === 'all' || e.level === level; }
 
@@ -259,7 +267,7 @@
 
     return {
         ENTRIES: ENTRIES, normalizeHebrew: normalizeHebrew, normalizeFrench: normalizeFrench, hasHebrew: hasHebrew,
-        LEVEL_HIGH: LEVEL_HIGH, LEVEL_MID: LEVEL_MID, levelOf: levelOf, filterByLevel: filterByLevel,
+        LEVEL_HIGH: LEVEL_HIGH, LEVEL_MID: LEVEL_MID, levelOf: levelOf, tanakhLevelOf: tanakhLevelOf, filterByLevel: filterByLevel,
         ALPHABET: ALPHABET, initialStats: initialStats, byInitial: byInitial, rootsOf: rootsOf,
         entryById: entryById, family: family, search: search, lookup: lookup, verseTarget: verseTarget, BOOK_PLACES: BOOK_PLACES
     };

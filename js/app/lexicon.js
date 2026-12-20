@@ -177,11 +177,12 @@ function lexiconHebrew(tag, text, className) {
 }
 
 // La pastille du niveau de fréquence dans la Torah : trois points (1, 2 ou 3 pleins), toujours avec un libellé écrit. Rien pour un mot absent de la Torah.
-function lexiconLevelBadge(level) {
+// scope : 'tanakh' pour un niveau compté sur tout le Tanakh (fiche d'un mot touché hors de la Torah) ; sinon, la fréquence dans la Torah.
+function lexiconLevelBadge(level, scope) {
     const badge = document.createElement('span');
     badge.className = 'lex-level lex-level-' + level;
     badge.appendChild(lexiconPipsDots());
-    badge.appendChild(document.createTextNode(t('tools.lexicon_badge_' + level)));
+    badge.appendChild(document.createTextNode(t('tools.lexicon_badge_' + (scope === 'tanakh' ? 'tanakh_' : '') + level)));
     return badge;
 }
 
