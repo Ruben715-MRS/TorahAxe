@@ -18910,6 +18910,7 @@ mark.lookup-word { background-color: rgba(212, 160, 23, 0.35); color: inherit; b
 /* Le français se lit de gauche à droite, aligné à gauche, même dans l'écran hébreu (.tanakh-text est en rtl) : sinon le point final passe en début de ligne. */
 .michna-fr, .michna-fr-none { direction: ltr; text-align: left; }
 .michna-block.is-flash { animation: michnaFlash 1.5s ease-out; border-radius: 12px; }
+.sef-para.is-flash { animation: michnaFlash 2.5s ease-out; border-radius: 12px; }
 @keyframes michnaFlash { 0% { background-color: rgba(212, 160, 23, 0.35); } 100% { background-color: transparent; } }
 @media (prefers-reduced-motion: reduce) { .michna-block.is-flash { animation: none; background-color: rgba(212, 160, 23, 0.2); } }
 

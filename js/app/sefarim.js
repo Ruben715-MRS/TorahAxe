@@ -90,10 +90,11 @@ function sefOpenShelf(shelf, back) {
     openTool('sefarim', back || 'screen-main');
 }
 // Ouvre un chapitre d'un livre (« Reprendre »).
-function sefOpenChapter(bookId, part, chapter, back) {
+// `para` (facultatif) : le rang (depuis 0) du paragraphe à montrer dans le chapitre, qui défile jusqu'à lui et s'allume un instant.
+function sefOpenChapter(bookId, part, chapter, back, para) {
     sefState.view = 'read';
     sefState.book = bookId;
-    sefState.read = { part: part, chapter: chapter };
+    sefState.read = { part: part, chapter: chapter, para: Number.isInteger(para) && para >= 0 ? para : undefined };
     sefState.pending = true;
     openTool('sefarim', back || 'screen-main');
 }
@@ -463,18 +464,31 @@ function sefDrawRead(book) {
             paras.forEach((text, i) => {
                 if (!text) return;
                 const block = sefEl('section', 'sef-para');
+                block.dataset.n = String(s.from + i);
                 block.appendChild(sefEl('span', 'chem-seif-n', String(s.from + i + 1)));
                 block.appendChild(sefHebrew('p', 'chem-he', text));
                 card.appendChild(block);
             });
         });
         body.appendChild(card);
+        sefShowPara(body, r);
         sefMarkStudy(book, slices[0]);
         if (r.planId && typeof plansDoneButton === 'function') plansDoneButton(body, r.planId, r);
         sefCredits(body, book);
         sefReadBar(book, r);
         if (typeof readerApplySize === 'function') readerApplySize();
     });
+}
+
+// Le paragraphe demandé par un lien (Zohar III 103b, Rambam 5:5…) : on défile jusqu'à lui et il s'allume un instant, une seule fois.
+function sefShowPara(body, r) {
+    if (r.para === undefined) return;
+    const block = body.querySelector('.sef-para[data-n="' + r.para + '"]');
+    r.para = undefined;
+    if (!block) return;
+    block.scrollIntoView({ block: 'center' });
+    block.classList.add('is-flash');
+    setTimeout(() => block.classList.remove('is-flash'), 2500);
 }
 
 // « Reprendre » (onglet Étude) : le chapitre qu'on vient d'ouvrir, et où il se trouve dans le livre.

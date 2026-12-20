@@ -172,6 +172,9 @@ test('sources des jeûnes : versets, Talmud et Michna sont des liens qui mènent
     assert.deepStrictEqual(rb('Rambam, Téchouva 8:1 et 1:4'), [[8, 8, 1], [8, 1, 4]]);
     assert.deepStrictEqual(rb('Hilkhot Tum’at Tsaraat 1:1'), [[62, 1, 1]]);
     assert.deepStrictEqual(rb('Rambam, Guide des égarés 1:1'), []);
+    assert.strictEqual(C.parseSources('Rambam, Téchouva 8:1')[0].para, 0);   // la halakha 1 est le paragraphe de rang 0
+    assert.strictEqual(C.parseSources('Kuzari 2:36')[0].para, 35);
+    assert.strictEqual(C.parseSources('Zohar, Émor 103b')[0].para >= 0, true);
     assert.deepStrictEqual(rb('Rois 11:4'), []);   // sans « Rambam » ni « Lois », un nom seul ne suffit pas
     // Les autres ouvrages de la bibliothèque, cités par leur numéro (rang de la partie dans data/sefarim/index.json, chapitre depuis 1).
     const wk = src => C.parseSources(src).filter(s => s.type === 'work').map(s => [s.book, s.part, s.chapter]);

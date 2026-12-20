@@ -434,9 +434,9 @@ function appendSourceLinks(parent, str, screen) {
                 tanakhOpenAt(seg.book, seg.chapter - 1, undefined, seg.from ? [seg.from - 1, seg.to - 1] : undefined);
             }));
         } else if (seg.type === 'work' && typeof sefOpenChapter === 'function') {
-            parent.appendChild(cmdLink(seg.text, () => sefOpenChapter(seg.book, seg.part, seg.chapter - 1, screen)));
+            parent.appendChild(cmdLink(seg.text, () => sefOpenChapter(seg.book, seg.part, seg.chapter - 1, screen, seg.para)));
         } else if (seg.type === 'rambam' && typeof sefOpenChapter === 'function') {
-            parent.appendChild(cmdLink(seg.text, () => sefOpenChapter('rambam', seg.part, seg.chapter - 1, screen)));
+            parent.appendChild(cmdLink(seg.text, () => sefOpenChapter('rambam', seg.part, seg.chapter - 1, screen, seg.para)));
         } else if (seg.type === 'source') {
             const s = seg.source;
             if (s.type === 'b' && typeof talmudOpenAt === 'function') parent.appendChild(cmdLink(seg.text, () => { openTool('talmud', screen); talmudOpenAt(s.id, s.label); }));

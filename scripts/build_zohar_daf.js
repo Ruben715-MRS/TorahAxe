@@ -24,15 +24,24 @@ index.alt_structs.Daf.nodes.forEach(vol => {
             const part = m ? partOfKey[m[1]] : undefined;
             if (part === undefined || !v) return;
             const skip = leaf.skipped_addresses || [];
-            const refs = leaf.refs.map(r => { const x = /(\d+):(\d+)/.exec(r); return [parseInt(x[1], 10), parseInt(x[2], 10)]; });
-            const chapters = book.parts[part].chapters.length;
-            if (refs.some(r => r[0] < 1 || r[0] > chapters)) throw new Error('chapitre hors partie : ' + leaf.wholeRef);
+            // Certaines parasha numérotent les paragraphes d'un seul tenant (« Emor 3:12 » : le 12e de la parasha, dans le chapitre 3), d'autres depuis 1 dans chaque chapitre ;
+            // le schéma de Sefaria donne alors le décalage de chaque chapitre (`index_offsets_by_depth`). Le lecteur numérote à partir de 1 dans chaque chapitre :
+            // on convertit en rang (depuis 0) dans le chapitre.
+            const counts = book.parts[part].chapters;
+            const offsets = (index.schema.nodes[part].index_offsets_by_depth || {})['2'] || [];
+            const refs = leaf.refs.map(r => {
+                const x = /(\d+):(\d+)/.exec(r), c = parseInt(x[1], 10), n = parseInt(x[2], 10);
+                if (c < 1 || c > counts.length) throw new Error('chapitre hors partie : ' + leaf.wholeRef);
+                const para = n - 1 - (offsets[c - 1] || 0);
+                if (para < 0 || para >= counts[c - 1]) throw new Error('paragraphe hors chapitre : ' + r + ' (' + book.parts[part].fr + ')');
+                return [c, para];
+            });
             out[part] = { v: v, s: addr(leaf.startingAddress), skip: skip, r: refs };
         });
     });
 });
 const text = '// Généré par scripts/build_zohar_daf.js : ne pas modifier à la main.\n' +
-    '// Par rang de partie du Zohar : v = tome (1 à 3), s = adresse du premier demi-feuillet (2 × numéro du daf, +1 pour la face b), skip = adresses sautées, r = [chapitre, paragraphe] où commence chaque demi-feuillet.\n' +
+    '// Par rang de partie du Zohar : v = tome (1 à 3), s = adresse du premier demi-feuillet (2 × numéro du daf, +1 pour la face b), skip = adresses sautées, r = [chapitre depuis 1, rang du paragraphe depuis 0 dans le chapitre] où commence chaque demi-feuillet.\n' +
     "(function (root, factory) {\n    if (typeof module === 'object' && module.exports) module.exports = factory(); else root.ZoharDafData = factory();\n}(typeof self !== 'undefined' ? self : this, function () {\n    return " + JSON.stringify(out) + ';\n}));\n';
 fs.writeFileSync(path.join(root, 'js/zoharDafData.js'), text);
 console.log(Object.keys(out).length + ' parties');

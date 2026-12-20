@@ -38,16 +38,16 @@
         var best = null;
         Object.keys(DAF).forEach(function (k) {
             var d = DAF[k], i = d.v === volume ? pagesOf(k).indexOf(address) : -1;
-            if (i >= 0 && (!best || d.s > DAF[best.part].s)) best = { part: parseInt(k, 10), chapter: d.r[i][0] };
+            if (i >= 0 && (!best || d.s > DAF[best.part].s)) best = { part: parseInt(k, 10), chapter: d.r[i][0], para: d.r[i][1] };
         });
         return best;
     }
     function locateInPart(part, address) {
         var i = DAF[part] ? pagesOf(part).indexOf(address) : -1;
-        return i >= 0 ? { part: part, chapter: DAF[part].r[i][0] } : null;
+        return i >= 0 ? { part: part, chapter: DAF[part].r[i][0], para: DAF[part].r[i][1] } : null;
     }
 
-    // « Zohar III 103b », « Zohar, Émor 103b », « Zohar, paracha Bo, p. 40b », « Zohar (Vayakhel, p. 206a », « Zohar sur l’honneur du Chabbat – Yitro 88a » → { part, chapter } ou null.
+    // « Zohar III 103b », « Zohar, Émor 103b », « Zohar, paracha Bo, p. 40b », « Zohar (Vayakhel, p. 206a », « Zohar sur l’honneur du Chabbat – Yitro 88a » → { part, chapter (depuis 1), para (rang depuis 0 dans le chapitre) } ou null.
     // Sans tome ni nom de parasha (« Zohar 17a »), on ne sait pas de quelle page il s'agit : null.
     function refOf(text) {
         var s = String(text).trim(), m = /^Zohar\s+(I{1,3}|[123])\b[,\s]*(?:p\.\s*)?(\d{1,3})([ab])\b/.exec(s);

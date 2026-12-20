@@ -415,19 +415,19 @@
         [new RegExp('^(?:Le )?Kitsour Choul' + APOS + '?han Arou' + APOS + '?(?:kh|h|k)(?:,\\s*chapitre)?\\s+(\\d+)(?::\\d+)?$', 'i'), 'kitsour', 0, 1],
         [/^Tanya \(Likoutei Amarim\),?\s*chapitre\s+(\d+)$/i, 'tanya', 3, 1],
         [/^Messilat Yecharim,?\s*chapitre\s+(\d+)$/i, 'messilat', 1, 1],
-        [/^(?:Rabbi Yéhouda Halévi,\s*)?Kuzari,?\s*(I{1,3}|IV|V|[1-5])[:,]\s*\d+$/, 'kouzari', 0, 'maamar']
+        [/^(?:Rabbi Yéhouda Halévi,\s*)?Kuzari,?\s*(I{1,3}|IV|V|[1-5])[:,]\s*(\d+)$/, 'kouzari', 0, 'maamar']
     ];
     var ROMAN = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
     function workRefOf(text) {
         var s = String(text).trim();
         // Le Zohar, par tome et page classique, ou par parasha et page (js/zoharCore.js) : le lien ouvre le chapitre où commence la page.
         var z = /^Zohar\b/.test(s) ? ZOHAR.refOf(s) : null;
-        if (z) return { book: 'zohar', part: z.part, chapter: z.chapter };
+        if (z) return { book: 'zohar', part: z.part, chapter: z.chapter, para: z.para };
         for (var i = 0; i < WORK_FORMS.length; i++) {
             var m = WORK_FORMS[i][0].exec(s);
             if (!m) continue;
             var n = WORK_FORMS[i][3] === 'maamar' ? (ROMAN[m[1]] || parseInt(m[1], 10)) : parseInt(m[1], 10);
-            return { book: WORK_FORMS[i][1], part: WORK_FORMS[i][2], chapter: n };
+            return { book: WORK_FORMS[i][1], part: WORK_FORMS[i][2], chapter: n, para: WORK_FORMS[i][3] === 'maamar' ? parseInt(m[2], 10) - 1 : undefined };
         }
         return null;
     }
@@ -443,12 +443,12 @@
             // Un autre ouvrage de la bibliothèque : { type: 'work', book, part, chapter } ; « 28:9 et 28:12 » : le second morceau garde l'ouvrage (Kitsour : le siman avant « : »).
             var wk = workRefOf(part);
             if (!wk && lastWork && lastWork.book === 'kitsour' && /^\d+:\d+$/.test(part)) wk = { book: 'kitsour', part: 0, chapter: parseInt(part, 10) };
-            if (wk) { book = null; rambam = null; lastWork = wk; return { text: part, type: 'work', book: wk.book, part: wk.part, chapter: wk.chapter }; }
+            if (wk) { book = null; rambam = null; lastWork = wk; return { text: part, type: 'work', book: wk.book, part: wk.part, chapter: wk.chapter, para: wk.para }; }
             lastWork = null;
             // Le Rambam (Michné Torah) : { type: 'rambam', part (rang), chapter (depuis 1), halakha } ; « 1:4 » après « Téchouva 8:1 et » garde la loi du précédent.
             var rp = m && m[1] ? rambamPartOf(m[1]) : null;
             if (m && !m[1] && rambam !== null) rp = rambam;
-            if (rp !== null) { book = null; rambam = rp; return { text: part, type: 'rambam', part: rp, chapter: parseInt(m[2], 10), halakha: parseInt(m[3], 10) }; }
+            if (rp !== null) { book = null; rambam = rp; return { text: part, type: 'rambam', part: rp, chapter: parseInt(m[2], 10), halakha: parseInt(m[3], 10), para: parseInt(m[3], 10) - 1 }; }
             rambam = null;
             if (name) {
                 var place = BOOK_IDS[name] ? [BOOK_IDS[name], 0] : OTHER_BOOKS[name];

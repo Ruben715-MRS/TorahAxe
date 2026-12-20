@@ -34,3 +34,11 @@ test('Zohar : chaque parasha a des pages, dans des chapitres qui existent', () =
         d.r.forEach(r => assert.ok(r[0] >= 1 && r[0] <= part.chapters.length, part.fr + ' chapitre ' + r[0]));
     });
 });
+
+test('Zohar : le rang du paragraphe où commence la page', () => {
+    const at = ref => { const r = Z.refOf(ref); return [r.chapter, r.para]; };
+    assert.deepStrictEqual(at('Zohar, Émor 88a'), [1, 0]);   // la première page commence au premier paragraphe
+    assert.deepStrictEqual(at('Zohar III 127b'), [1, 0]);     // Idra Rabba
+    // Chaque page tombe dans un paragraphe qui existe (l'ordre n'est pas toujours croissant : dans Pin'has, la structure de Sefaria revient en arrière).
+    book.parts.slice(0, 52).forEach((part, i) => DAF[i].r.forEach(r => assert.ok(r[1] >= 0 && r[1] < part.chapters[r[0] - 1], part.fr)));
+});
