@@ -2350,7 +2350,9 @@ function sdRenderNodes(nodes, parent, skipMark) {
                 return;
             }
             const inlineFr = node.n === 'small' && !m && !sdPrefs.heRub && !SD_HAS_NIQQUD.test(SiddurCore.plain(node)) ? sdInlineRubricFr(SiddurCore.plain(node)) : null;
-            if (inlineFr) { const r = sdEl('span', 'sd-small sd-small-rub', inlineFr); r.lang = 'fr'; r.dir = 'ltr'; parent.appendChild(r); return; }
+            // La consigne des trois pas en arrière après le Kaddich : sur sa propre ligne, avant Ossé chalom (en ligne, il s'intercalait dans le texte hébreu).
+            const ownLine = inlineFr && /^האומרים קדיש פוסעים שלוש פסיעות לאחור$/.test(SiddurCore.plain(node).replace(/\s+/g, ' ').trim());
+            if (inlineFr) { const r = sdEl('span', 'sd-small sd-small-rub' + (ownLine ? ' sd-rub-line' : ''), inlineFr); r.lang = 'fr'; r.dir = 'ltr'; parent.appendChild(r); return; }
             const split = node.n === 'small' && !m && !sdPrefs.heRub ? sdSplitRubricFr(SiddurCore.plain(node)) : null;
             if (split) {
                 // split.fr finit déjà par deux-points quand la consigne le portait : on ne le double pas. Avec du texte hébreu derrière, la consigne a sa propre ligne, alignée à gauche.
