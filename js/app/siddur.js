@@ -3437,8 +3437,8 @@ function sdTahanounOff(id) {
     if (!sdCtx) return false;
     return base === 'minha-vidoui' ? sdMinhaNoTahanoun(sdCtx) : base === 'chacharit-vidoui' ? !!sdCtx.flags.noTachanun : false;
 }
-// Une section qui n'a ni onglet ni titre : elle se lit à la suite de la précédente, sous son titre. Dirchou suit Chouva Israël sous un seul titre « Haftara » (Minha des jeûnes) ; le demi-Kaddich suit Achré.
-function sdUntitled(id) { return id === 'minha-achre@4-' || SiddurCore.parseRangeId(id).base === 'jeune-dirchou'; }
+// Une section qui n'a ni onglet ni titre : elle se lit à la suite de la précédente, sous son titre. Dirchou suit Chouva Israël sous un seul titre « Haftara » (Minha des jeûnes) ; le demi-Kaddich suit Achré, la lecture suit la sortie du rouleau sous « Lecture de la Torah ».
+function sdUntitled(id) { return id === 'minha-achre@4-' || (id === 'tichabav-minha-sefer-torah' && sdView.ids.indexOf('chacharit-tora@1-10') >= 0) || SiddurCore.parseRangeId(id).base === 'jeune-dirchou'; }
 function sdNoTab(id) { return sdTahanounOff(id) || sdUntitled(id); }
 function sdTabIds() { return sdView.ids.filter(id => !sdNoTab(id)); }
 function sdTabOf(id) {
