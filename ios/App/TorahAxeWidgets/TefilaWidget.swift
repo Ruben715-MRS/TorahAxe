@@ -158,6 +158,10 @@ struct TefilaPriorityRectangular: View {
                 } else {
                     Text(waiting ? prayer.startTime : prayer.endTime)
                         .font(.title2.weight(.bold).monospacedDigit())
+                    if waiting {
+                        (Text("dans ") + Text(prayer.startDate, style: .relative))
+                            .font(.caption2).lineLimit(2).minimumScaleFactor(0.7)
+                    }
                 }
             }
             .widgetAccentable()

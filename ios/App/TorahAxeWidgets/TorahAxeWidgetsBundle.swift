@@ -7,13 +7,13 @@ import WidgetKit
 // Lot 3 : « Compte de l'Omer » (T5), « Dates personnelles » (T6), « Hilloulot » (T7), « À venir » (T9 : fêtes, jeûnes, Birkat haLévana).
 // Lot 4 : « Fin de la téfila » (T10).
 // Lot 5 : « Citation du jour » (QuoteWidget).
-// Le constructeur limite les déclarations d'un bloc à dix. Le corps d'un second bundle regroupe les dernières déclarations.
-// OmerWidget n'est pas enregistré : le compte s'affiche dans Aujourd'hui et sur le rectangle À venir.
+// Un WidgetBundle compte au plus dix widgets (l'activité en direct en est un) et ne peut pas en contenir un autre : en voici dix.
+// OmerWidget et NextZmanWidget (leurs fichiers restent) ne sont pas enregistrés : le compte de l'Omer s'affiche dans « Aujourd'hui » et dans
+// le rectangle « À venir », le prochain horaire dans « Aujourd'hui » et « Fin de la téfila ». Pour en remettre un, l'ajouter ici et en retirer un autre.
 @main
 struct TorahAxeWidgetsBundle: WidgetBundle {
     var body: some Widget {
         TodayWidget()
-        NextZmanWidget()
         ZmanimWidget()
         ShabbatWidget()
         StudyWidget()
@@ -21,12 +21,6 @@ struct TorahAxeWidgetsBundle: WidgetBundle {
         DatesWidget()
         UpcomingWidget()
         TefilaWidget()
-        TorahAxeAdditionalWidgets().body
-    }
-}
-
-private struct TorahAxeAdditionalWidgets: WidgetBundle {
-    var body: some Widget {
         QuoteWidget()
         PrayerActivityWidget()
     }
