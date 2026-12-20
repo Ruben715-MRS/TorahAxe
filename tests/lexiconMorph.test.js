@@ -159,3 +159,14 @@ test('morph : hors de la Torah, le badge de fréquence compte sur tout le Tanakh
     const fr = require('../ui/fr.json').tools;
     [1, 2, 3].forEach(n => assert.match(fr['lexicon_badge_tanakh_' + n], /Tanakh/));
 });
+
+test('morph : la table des rendus choisis à la main passe avant la règle', () => {
+    assert.strictEqual(fr('הֱבִיאַנִי')[0], 'il m\u2019a amené');          // hifil de בּוֹא : « amener », pas « faire venir »
+    assert.strictEqual(fr('הִקְרִיב')[0], 'il a offert');
+    assert.strictEqual(fr('הֶעֱמִיד')[0], 'il a dressé');
+    assert.strictEqual(fr('יִכָּרֵת')[0], 'il sera retranché');
+    assert.strictEqual(fr('וַיֵּרָא')[0], 'il apparut');
+    assert.strictEqual(M.analyze('הִקְרִיב', data)[0].voice, 'table');
+    // Une forme absente de la table suit la règle : « faire » + verbe.
+    assert.match(fr('הֵבִיא')[0], /^il a /);
+});

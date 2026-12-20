@@ -1,61 +1,83 @@
 # Verbes dont la voix est déduite (à faire relire)
 
-Note pour le développeur : ces fiches ne s’affichent pas dans l’application. Pour chaque verbe, le mot français du dictionnaire est celui de la forme principale ; la forme listée ici en est **déduite** (passif, « faire » + verbe, « rendre » + adjectif, réfléchi). À vérifier : le français rend-il bien le sens de cette forme dans la Bible ? Trié par nombre d’emplois de la forme dans le Tanakh. « N310q2 » = 310 fois au nifal, 2 au qal.
+Note pour le développeur : ces fiches ne s’affichent pas dans l’application. Pour chaque verbe, le mot français du dictionnaire est celui de la forme principale ; la forme listée ici en est déduite, ou son rendu a été choisi à la main (table `VOICES` de `js/lexiconMorphCore.js` : la corriger là). À vérifier : le français rend-il bien le sens de cette forme dans la Bible ? Trié par nombre d’emplois de la forme dans le Tanakh. « N310q2 » = 310 fois au nifal, 2 au qal. Régénéré par `node scripts/lexicon/voices.js`.
 
-Total : 833 couples verbe + forme (causatif 284, passif 395, factitif 57, réfléchi 97).
+Total : 833 couples verbe + forme (table 39, causatif 262, passif 387, factitif 48, réfléchi 97).
 
-## causatif (284)
+## Choisis à la main (table VOICES) (39)
 
 | Emplois | Verbe (Strong) | Dictionnaire | Forme | Exemple | Rendu français | Formes de ce verbe |
 |---|---|---|---|---|---|---|
-| 549 | בּוֹא (H935) | venir / entrer / aller | Hifil | הֱבִיאַנִי | il m’a fait venir | q1986h549H24 |
-| 358 | שׁוּב (H7725) | revenir / retourner / se détourner | Hifil | הֵשִיב | il a fait revenir | q683h358o12H5 |
+| 549 | בּוֹא (H935) | venir / entrer / aller | Hifil | הֱבִיאַנִי | il m’a amené | q1986h549H24 |
+| 358 | שׁוּב (H7725) | revenir / retourner / se détourner | Hifil | הֵשִיב | il a ramené | q683h358o12H5 |
+| 177 | קָרַב (H7126) | s'approcher / offrir | Hifil | הִקְרִיב | il a offert | h177q93p7N2 |
+| 176 | יָלַד (H3205) | enfanter / engendrer | Hifil | הֹלִיד | il a engendré | q237h176N38P25p10H3Q2t1 |
+| 162 | רָבָה (H7235) | devenir nombreux / multiplier | Hifil | הִרְבָה | il a multiplié | h162q65p4 |
+| 146 | קוּם (H6965) | se lever / se tenir debout / s'établir | Hifil | וַיָקֶם | il établit | q459h146p11o4r4H3 |
+| 138 | מוּת (H4191) | mourir / faire mourir | Hifil | הֵמִית | il a mis à mort | q620h138H68o9 |
+| 133 | סוּר (H5493) | s'écarter / se détourner / ôter | Hifil | הֱסִירָה | il l’a ôtée | q161h133H5o1 |
+| 117 | חָזַק (H2388) | être fort / saisir / se fortifier | Hifil | הֶחֱזִיק | il a saisi | h117q82p64t27 |
+| 111 | מָלֵא (H4390) | être plein / remplir | Piel | מִלֵא | il a rempli | p111q100N36P1t1 |
+| 101 | רָאָה (H7200) | voir / regarder / apparaître | Nifal | וַיֵרָא | il apparut | q1127N101h62t5H4Q1 |
+| 89 | רוּם (H7311) | être haut / s'élever / élever | Hifil | הֵרִים | il a élevé | h89q69o23H3O2r2m1 |
+| 84 | עָמַד (H5975) | se tenir debout / s'arrêter / rester | Hifil | הֶעֱמִיד | il a dressé | q434h84H2 |
+| 81 | אָסַף (H622) | rassembler / recueillir | Nifal | וַיֵאָסֶף | il se rassembla | q105N81p8P5h2t1 |
+| 80 | עָבַר (H5674) | traverser / passer / transgresser | Hifil | הֶעֱבִיר | il a fait passer | q465h80t8p2N1 |
+| 77 | כָּרַת (H3772) | couper / conclure (une alliance) | Hifil | יַכְרִית | il retranchera | q135h77N73P2H1 |
+| 75 | נָטָה (H5186) | étendre / tendre / incliner | Hifil | וַיַטֵהו | il l’inclina | q136h75N3 |
+| 73 | כָּרַת (H3772) | couper / conclure (une alliance) | Nifal | יִכָרֵת | il sera retranché | q135h77N73P2H1 |
+| 69 | יָטַב (H3190) | être bon / être bien | Hifil | וְהֵיטִבְךָ | il te fera du bien | h69q43 |
+| 68 | רָעַע (H7489) | être mauvais / mal faire | Hifil | יָרֵעַ | il fera du mal | h68q29N2r2 |
+| 66 | יָרַשׁ (H3423) | posséder / hériter / déposséder | Hifil | הֹרִיש | il a dépossédé | q160h66N4p1 |
+| 64 | חָזַק (H2388) | être fort / saisir / se fortifier | Piel | וַיְחַזְקֵם | il les fortifia | h117q82p64t27 |
+| 62 | רָאָה (H7200) | voir / regarder / apparaître | Hifil | הֶרְאֲךָ | il t’a montré | q1127N101h62t5H4Q1 |
+| 56 | חָלַל (H2490) | profaner / souiller / commencer | Hifil | הֵחֵל | il a commencé | p68h56N10P2m2q2H1O1 |
+| 50 | טָמֵא (H2930) | être impur | Piel | טִמֵא | il a déclaré impur | q77p50N18t15P1u1 |
+| 49 | מָלַךְ (H4427) | régner / être roi | Hifil | וַיַמְלֵךְ | il établit roi | q297h49H1N1 |
+| 46 | אָמַן (H539) | croire / être fidèle / soutenir | Nifal | וְיֵאָמֵן | et il sera fidèle | h51N46q8 |
+| 45 | קָדַשׁ (H6942) | être saint / sanctifier / consacrer | Hifil | הִקְדִיש | il a consacré | p75h45t24N11q11P5 |
+| 45 | יָרֵא (H3372) | craindre / révérer | Nifal | וְנֹרָאוֹת | et elles sont redoutables | q268N45p5 |
+| 45 | יָלַךְ (H3212) | aller / marcher | Hifil | הֹלִיכֲךָ | il t’a conduit | q995h45 |
+| 41 | יָדַע (H3045) | connaître / savoir | Nifal | נוֹדַע | il s’est fait connaître | q819h71N41P6H3t2m1p1 |
+| 40 | זָכַר (H2142) | se souvenir / se rappeler | Hifil | הִזְכִיר | il a rappelé | q172h40N20 |
+| 40 | חָרַשׁ (H2790) | labourer / graver / façonner | Hifil | יַחֲרִיש | il se taira | h40q29N2t1 |
+| 39 | טָהֵר (H2891) | être pur / purifier | Piel | וַיְטַהֵר | il purifia | p39q34t20P1 |
+| 38 | נָגַע (H5060) | toucher / atteindre / frapper | Hifil | הִגִיעַ | il a atteint | q107h38p3N1P1 |
+| 38 | גָּלָה (H1540) | partir en exil / découvrir / révéler | Hifil | הֶגְלָה | il a déporté | p56q49h38N32H7P2t2 |
+| 38 | יָלַד (H3205) | enfanter / engendrer | Nifal | נוֹלַד | il est né | q237h176N38P25p10H3Q2t1 |
+| 37 | יָשַׁב (H3427) | s'asseoir / habiter / rester | Hifil | וַיוֹשֶב | il fit habiter | q1032h37N8H2p1 |
+| 37 | שָׁמַר (H8104) | garder / observer / surveiller | Nifal | נִשְמָר | il s’est gardé | q427N37t3p1 |
+
+## Causatif : « faire » + verbe (262)
+
+| Emplois | Verbe (Strong) | Dictionnaire | Forme | Exemple | Rendu français | Formes de ce verbe |
+|---|---|---|---|---|---|---|
 | 276 | יָצָא (H3318) | sortir / faire sortir | Hifil | הוֹצִיא | il a fait sortir | q786h276H5 |
 | 258 | עָלָה (H5927) | monter / s'élever / offrir (un sacrifice) | Hifil | הֶעֱלָה | il a fait monter | q609h258N18H3t1 |
-| 177 | קָרַב (H7126) | s'approcher / offrir | Hifil | הִקְרִיב | il a fait approcher | h177q93p7N2 |
-| 176 | יָלַד (H3205) | enfanter / engendrer | Hifil | הֹלִיד | il a fait enfanter | q237h176N38P25p10H3Q2t1 |
-| 162 | רָבָה (H7235) | devenir nombreux / multiplier | Hifil | הִרְבָה | il a fait devenir nombreux | h162q65p4 |
-| 146 | קוּם (H6965) | se lever / se tenir debout / s'établir | Hifil | יְקִימְךָ | il te fera lever | q459h146p11o4r4H3 |
-| 138 | מוּת (H4191) | mourir / faire mourir | Hifil | הֵמִית | il a fait mourir | q620h138H68o9 |
-| 133 | סוּר (H5493) | s'écarter / se détourner / ôter | Hifil | הֱסִירָה | il l’a fait écarter | q161h133H5o1 |
-| 84 | עָמַד (H5975) | se tenir debout / s'arrêter / rester | Hifil | הֶעֱמִיד | il a fait tenir debout | q434h84H2 |
-| 80 | עָבַר (H5674) | traverser / passer / transgresser | Hifil | הֶעֱבִיר | il a fait traverser | q465h80t8p2N1 |
-| 77 | כָּרַת (H3772) | couper / conclure (une alliance) | Hifil | יַכְרִית | il fera couper | q135h77N73P2H1 |
-| 75 | נָטָה (H5186) | étendre / tendre / incliner | Hifil | וַיַטֵהו | il le fit étendre | q136h75N3 |
 | 71 | יָדַע (H3045) | connaître / savoir | Hifil | יוֹדִיעֶנו | il le fera connaître | q819h71N41P6H3t2m1p1 |
 | 67 | יָרַד (H3381) | descendre | Hifil | וַיוֹרֶד | il fit descendre | q306h67H6 |
-| 66 | יָרַשׁ (H3423) | posséder / hériter / déposséder | Hifil | הֹרִיש | il a fait posséder | q160h66N4p1 |
 | 63 | שָׁמַע (H8085) | entendre / écouter / obéir | Hifil | הִשְמִיעֲךָ | il t’a fait entendre | q1050h63N43p2 |
-| 62 | רָאָה (H7200) | voir / regarder / apparaître | Hifil | הֶרְאֲךָ | il t’a fait voir | q1127N101h62t5H4Q1 |
 | 61 | נָפַל (H5307) | tomber / se jeter | Hifil | וְהִפִיל | et il a fait tomber | q367h61t5l1 |
 | 61 | בִּין (H995) | comprendre / discerner | Hifil | הֵבִין | il a fait comprendre | q64h61N22r21o1t1 |
-| 56 | חָלַל (H2490) | profaner / souiller / commencer | Hifil | הֵחֵל | il a fait profaner | p68h56N10P2m2q2H1O1 |
-| 49 | מָלַךְ (H4427) | régner / être roi | Hifil | הִמְלִיךְ | il a fait régner | q297h49H1N1 |
-| 45 | יָלַךְ (H3212) | aller / marcher | Hifil | הֹלִיכֲךָ | il t’a fait aller | q995h45 |
-| 40 | זָכַר (H2142) | se souvenir / se rappeler | Hifil | הִזְכִיר | il a fait souvenir | q172h40N20 |
 | 40 | שָׁבַת (H7673) | cesser / se reposer | Hifil | וַיַשְבֵת | il fit cesser | h40q27N4 |
-| 40 | חָרַשׁ (H2790) | labourer / graver / façonner | Hifil | יַחֲרִיש | il fera labourer | h40q29N2t1 |
 | 39 | צָלַח (H6743) | réussir / prospérer | Hifil | הִצְלִיחַ | il a fait réussir | h39q26 |
-| 38 | נָגַע (H5060) | toucher / atteindre / frapper | Hifil | הִגִיעַ | il a fait toucher | q107h38p3N1P1 |
-| 38 | גָּלָה (H1540) | partir en exil / découvrir / révéler | Hifil | הֶגְלָה | il a fait partir en exil | p56q49h38N32H7P2t2 |
-| 37 | נָגַשׁ (H5066) | s'approcher / avancer | Hifil | וַיַגִישו | ils firent approcher | q68h37N17H2t1 |
-| 37 | יָשַׁב (H3427) | s'asseoir / habiter / rester | Hifil | הַהֹשִיב | il a fait asseoir | q1032h37N8H2p1 |
+| 37 | נָגַשׁ (H5066) | s'approcher / avancer | Hifil | וְהִגִישוֹ | il le fera approcher | q68h37N17H2t1 |
 | 33 | עוּר (H5782) | se réveiller / éveiller | Hifil | הֵעִיר | il a fait réveiller | h33q21o14N7r5 |
 | 33 | נוּחַ (H5117) | se reposer / s'installer | Hifil | הֵנִיחַ | il a fait reposer | h33q32H1 |
 | 33 | גָּדַל (H1431) | grandir / devenir grand | Hifil | הִגְדִיל | il a fait grandir | q51h33p25t4P1 |
 | 32 | סָבַב (H5437) | faire le tour / entourer / se tourner | Hifil | הֵסֵב | il a fait le tour | q90h32N20m12H2p1 |
-| 32 | לָבַשׁ (H3847) | revêtir / s'habiller | Hifil | הִלְבִישַנִי | il m’a fait revêtir | q71h32P4 |
+| 32 | לָבַשׁ (H3847) | revêtir / s'habiller | Hifil | וַיַלְבֵש | il fit revêtir | q71h32P4 |
 | 32 | חָטָא (H2398) | pécher / commettre une faute | Hifil | יַחֲטִא | il fera pécher | q181h32p15t9 |
 | 30 | סָגַר (H5462) | fermer / enfermer / livrer | Hifil | הִסְגִירָם | il les a fait fermer | q36h30N8P5p4 |
 | 29 | פָּקַד (H6485) | visiter / inspecter / recenser | Hifil | וְהִפְקִיד | et il a fait visiter | q234h29N21H8t4u4P2p1 |
 | 29 | יָבֵשׁ (H3001) | se dessécher / être honteux | Hifil | הֹבִיש | il a fait dessécher | q40h29p3N1 |
 | 28 | נָחָה (H5148) | conduire / guider | Hifil | יַנְחֶנו | il le fera conduire | h28q11 |
-| 26 | אָבַד (H6) | périr / se perdre / détruire | Hifil | וְהַאֲבַדְתָ | tu feras périr | q117p41h26 |
+| 26 | אָבַד (H6) | périr / se perdre / détruire | Hifil | וְהֶאֱבִיד | il fera périr | q117p41h26 |
 | 24 | רָחַק (H7368) | s'éloigner / être loin | Hifil | הִרְחִיק | il a fait éloigner | q29h24p4 |
 | 23 | חָיָה (H2421) | vivre / rester en vie / faire vivre | Hifil | הֶחֱיָה | il a fait vivre | q183p56h23 |
 | 22 | מָרָה (H4784) | se rebeller / être amer | Hifil | יַמְרֶה | il fera rebeller | q23h22 |
 | 21 | רָפָה (H7503) | lâcher / relâcher / faiblir | Hifil | יַרְפְךָ | il te fera lâcher | h21q14p5N3t3 |
-| 21 | אָכַל (H398) | manger / dévorer | Hifil | יַאֲכִלֵנו | il nous fera manger | q739N45h21Q5p2 |
+| 21 | אָכַל (H398) | manger / dévorer | Hifil | וַיַאֲכִלְךָ | il te fit manger | q739N45h21Q5p2 |
 | 21 | תָּעָה (H8582) | errer / s'égarer | Hifil | וַיֶתַע | il fit errer | q27h21N2 |
 | 20 | רָכַב (H7392) | monter (à cheval, sur un char) | Hifil | יַרְכִבֵהו | il le fera monter | q58h20 |
 | 19 | שָׁפֵל (H8213) | s'abaisser / être humilié | Hifil | הִשְפִיל | il a fait abaisser | h19q10 |
@@ -63,18 +85,18 @@ Total : 833 couples verbe + forme (causatif 284, passif 395, factitif 57, réfl�
 | 16 | חָרַד (H2729) | trembler / s'effrayer | Hifil | הֶחֱרִיד | il a fait trembler | q23h16 |
 | 16 | בּוּשׁ (H954) | avoir honte | Hifil | הֹבִיש | il a fait avoir honte | q95h16o2r1 |
 | 15 | פָּשַׁט (H6584) | étendre / se déployer / dépouiller | Hifil | הִפְשִיט | il a fait étendre | q24h15p3t1 |
-| 15 | יָחַל (H3176) | attendre / espérer | Hifil | אוֹחִילָה | que je fasse attendre | p24h15N2 |
+| 15 | יָחַל (H3176) | attendre / espérer | Hifil | וַיוֹחֶל | il fit attendre | p24h15N2 |
 | 14 | נוּעַ (H5128) | vaciller / errer / trembler | Hifil | יָנִיעַ | il fera vaciller | q24h14N2 |
-| 14 | צָמַח (H6779) | germer / pousser | Hifil | יַצְמִיחַ | il fera germer | q15h14p4 |
+| 14 | צָמַח (H6779) | germer / pousser | Hifil | וַיַצְמַח | il fit germer | q15h14p4 |
 | 14 | יָנָה (H3238) | opprimer / maltraiter | Hifil | הוֹנָה | il a fait opprimer | h14q4 |
-| 14 | נָסַךְ (H5258) | verser (une libation) / fondre (un métal) | Hifil | וַיַסִיכו | ils firent verser | h14q7H2N1p1 |
+| 14 | נָסַךְ (H5258) | verser (une libation) / fondre (un métal) | Hifil | וַיַסֵךְ | il fit verser | h14q7H2N1p1 |
 | 13 | שָׁלַם (H7999) | payer / rendre / être complet | Hifil | יַשְלִים | il fera payer | p89h13q8P5H1 |
 | 13 | דָּרַךְ (H1869) | fouler / marcher / tendre (un arc) | Hifil | יַדְרִכֵנִי | il me fera fouler | q49h13 |
 | 12 | דָּבַק (H1692) | s'attacher / coller / s'unir | Hifil | יַדְבֵק | il fera attacher | q39h12P2H1 |
 | 11 | כּוּל (H3557) | contenir / mesurer / soutenir | Hifil | יָכִיל | il fera contenir | l23h11L1p1q1 |
 | 10 | יָנַק (H3243) | téter / allaiter | Hifil | וַיֵנִקֵהו | il le fit téter | q18h10 |
 | 10 | חָלַף (H2498) | passer / changer / se renouveler | Hifil | וְהֶחֱלִף | et il a fait passer | q16h10p2 |
-| 9 | צָרַר (H6887) | serrer / opprimer / être à l'étroit | Hifil | יָצַר | il fera serrer | q42h9P1 |
+| 9 | צָרַר (H6887) | serrer / opprimer / être à l'étroit | Hifil | וְהֵצַר | il fera serrer | q42h9P1 |
 | 9 | זָנָה (H2181) | se prostituer / commettre l'infidélité | Hifil | וַיֶזֶן | il fit prostituer | q79h9P1 |
 | 9 | כָּשַׁל (H3782) | trébucher / chanceler | Hifil | יַכְשִילְךָ | il te fera trébucher | q29N23h9H1 |
 | 9 | לָוָה (H3867) | emprunter / s'attacher / se joindre | Hifil | יַלְוְךָ | il te fera emprunter | N11h9q6 |
@@ -105,12 +127,12 @@ Total : 833 couples verbe + forme (causatif 284, passif 395, factitif 57, réfl�
 | 6 | כָּחַד (H3582) | cacher / détruire / faire disparaître | Hifil | וַיַכְחֵד | il fit disparaître | p15N11h6 |
 | 6 | רוּץ (H7323) | courir | Hifil | וַיָרִיצו | ils firent courir | q96h6o1 |
 | 6 | חָשַׁךְ (H2821) | s'obscurcir / être sombre | Hifil | הֶחְשִיךְ | il a fait obscurcir | q12h6 |
-| 6 | שָׁכַן (H7931) | habiter / demeurer | Hifil | וְהִשְכַנְתִי | je ferai habiter | q110p12h6 |
+| 6 | שָׁכַן (H7931) | habiter / demeurer | Hifil | וַיַשְכֵן | il fit habiter | q110p12h6 |
 | 6 | פָּגַע (H6293) | rencontrer / atteindre / intercéder | Hifil | הִפְגִיעַ | il a fait rencontrer | q40h6 |
 | 6 | כָּרַע (H3766) | s'agenouiller / ployer | Hifil | הִכְרִיעַ | il a fait agenouiller | q30h6 |
 | 6 | עָרַךְ (H6186) | disposer / arranger / mettre en ordre | Hifil | וְהֶעֱרִיךְ | il fera disposer | q70h6 |
 | 5 | נָתַךְ (H5413) | verser / couler / fondre | Hifil | וַיַתִיכו | ils firent verser | N8q7h5H1 |
-| 5 | לָעַג (H3932) | se moquer / railler | Hifil | ומַלְעִגִים | et ils font moquer | q12h5N1 |
+| 5 | לָעַג (H3932) | se moquer / railler | Hifil | וַיַלְעֵג | il fit moquer | q12h5N1 |
 | 5 | קָצַף (H7107) | s'irriter / être en colère | Hifil | הִקְצַפְתֶם | vous avez fait irriter | q28h5t1 |
 | 5 | רָנַן (H7442) | crier de joie / chanter | Hifil | הַרְנִינו | faites crier de joie | p27q19h5P1r1 |
 | 5 | שָׁבַר (H7666) | acheter du blé / vendre du grain | Hifil | תַשְבִרֵנִי | tu me feras acheter du blé | q16h5 |
@@ -127,7 +149,7 @@ Total : 833 couples verbe + forme (causatif 284, passif 395, factitif 57, réfl�
 | 4 | שָׁגָה (H7686) | errer / s'égarer / se tromper | Hifil | מַשְגֶה | il fait errer | q17h4 |
 | 4 | יָגַע (H3021) | se fatiguer / s'épuiser / travailler dur | Hifil | הוֹגַעְתֶם | vous avez fait fatiguer | q20h4p2 |
 | 4 | כָּאַב (H3510) | avoir mal / souffrir | Hifil | יַכְאִיב | il fera avoir mal | h4q4 |
-| 4 | תַּעָב (H8581) | avoir en horreur / abhorrer | Hifil | הִתְעַבְתְ | tu as fait avoir en horreur | p15h4N3 |
+| 4 | תַּעָב (H8581) | avoir en horreur / abhorrer | Hifil | וַיַתְעֵב | il fit avoir en horreur | p15h4N3 |
 | 4 | חָפֵר (H2659) | avoir honte / rougir | Hifil | הֶחְפִיר | il a fait avoir honte | q13h4 |
 | 4 | הָלַל (H1984) | louer / célébrer | Hifil | יָהֵל | il fera louer | p115t25P10h4q4r4M2m1 |
 | 3 | עָנָה (H6031) | affliger / humilier / opprimer | Hifil | תַעֲנֵם | tu les feras affliger | p58q8t6N4P4h3 |
@@ -174,7 +196,7 @@ Total : 833 couples verbe + forme (causatif 284, passif 395, factitif 57, réfl�
 | 2 | שָׁאַל (H7592) | demander / interroger | Hifil | וַיַשְאִלום | ils les firent demander | q162N5h2p2 |
 | 2 | קָבַל (H6901) | recevoir / accueillir | Hifil | מַקְבִילֹת | elles font recevoir | p11h2 |
 | 2 | שָׁקַע (H8257) | s'enfoncer / s'abaisser / s'apaiser | Hifil | אַשְקִיעַ | je ferai enfoncer | q3h2N1 |
-| 2 | אָבַל (H56) | faire le deuil / se lamenter | Hifil | הֶאֱבַלְתִי | j’ai fait le deuil | t19q18h2 |
+| 2 | אָבַל (H56) | faire le deuil / se lamenter | Hifil | וַיַאֲבֶל | il fit le deuil | t19q18h2 |
 | 2 | דָּלַק (H1814) | s'enflammer / poursuivre ardemment | Hifil | יַדְלִיקֵם | il les fera enflammer | q7h2 |
 | 2 | שׂוּם (H7760) | mettre / poser / établir | Hifil | הָשִימִי | fais mettre | q581h2H1 |
 | 2 | נָשַׁב (H5380) | souffler | Hifil | וַיַשֵב | il fit souffler | h2q1 |
@@ -293,72 +315,64 @@ Total : 833 couples verbe + forme (causatif 284, passif 395, factitif 57, réfl�
 | 1 | אָחַר (H309) | tarder / s'attarder | Hifil | וַיוֹחֶר | il fit tarder | p15h1q1 |
 | 1 | צָלַל (H6750) | il a tinté / il a résonné | Hifil | תְצִלֶינָה | elles feront tinter | q3h1 |
 
-## passif (395)
+## Passif : « être » + participe (387)
 
 | Emplois | Verbe (Strong) | Dictionnaire | Forme | Exemple | Rendu français | Formes de ce verbe |
 |---|---|---|---|---|---|---|
-| 140 | מָצָא (H4672) | trouver / atteindre | Nifal | יִמָצֵא | il sera trouvé | q307N140h8 |
-| 101 | רָאָה (H7200) | voir / regarder / apparaître | Nifal | נִרְאָה | il a été vu | q1127N101h62t5H4Q1 |
+| 140 | מָצָא (H4672) | trouver / atteindre | Nifal | וַיִמָצֵא | il fut trouvé | q307N140h8 |
 | 99 | עָשָׂה (H6213) | faire / accomplir / agir | Nifal | נַעֲשָה | il a été fait | q2527N99p2P1 |
 | 83 | נָתַן (H5414) | donner / mettre / placer | Nifal | יִנָתֶן | il sera donné | q1920N83H6Q2 |
-| 81 | אָסַף (H622) | rassembler / recueillir | Nifal | יֵאָסֵף | il sera rassemblé | q105N81p8P5h2t1 |
-| 73 | כָּרַת (H3772) | couper / conclure (une alliance) | Nifal | יִכָרֵת | il sera coupé | q135h77N73P2H1 |
 | 67 | כּוּן (H3559) | établir / préparer / être stable | Nifal | וְיִכוֹן | et il sera établi | h108N67o29H6r4O2 |
 | 63 | קָרָא (H7121) | appeler / crier / lire à haute voix | Nifal | נִקְרָא | il a été appelé | q664N63P7 |
 | 57 | שָׁבַר (H7665) | briser / rompre | Nifal | יִשָבֵר | il sera brisé | N57q52p36H1h1 |
-| 46 | אָמַן (H539) | croire / être fidèle / soutenir | Nifal | וְיֵאָמֵן | et il sera cru | h51N46q8 |
-| 45 | יָרֵא (H3372) | craindre / révérer | Nifal | וְנֹרָאוֹת | et elles sont craintes | q268N45p5 |
 | 45 | אָכַל (H398) | manger / dévorer | Nifal | יֵאָכֵל | il sera mangé | q739N45h21Q5p2 |
 | 43 | שָׁמַע (H8085) | entendre / écouter / obéir | Nifal | נִשְמַע | il a été entendu | q1050h63N43p2 |
-| 41 | יָדַע (H3045) | connaître / savoir | Nifal | נוֹדַע | il a été connu | q819h71N41P6H3t2m1p1 |
 | 39 | קָבַר (H6912) | enterrer | Nifal | וַיִקָבֵר | il fut enterré | q87N39p6P1 |
-| 38 | יָלַד (H3205) | enfanter / engendrer | Nifal | נוֹלַד | il a été enfanté | q237h176N38P25p10H3Q2t1 |
-| 37 | שָׁמַר (H8104) | garder / observer / surveiller | Nifal | נִשְמָר | il a été gardé | q427N37t3p1 |
 | 36 | לָכַד (H3920) | prendre / capturer / saisir | Nifal | יִלָכֵד | il sera pris | q83N36t2 |
 | 35 | נָגַד (H5046) | annoncer / informer / raconter | Hofal | הֻגַד | il a été annoncé | h335H35 |
-| 32 | נָשָׂא (H5375) | porter / lever / prendre | Nifal | יִנָשֵא | il sera porté | q597N32p12t8h2 |
+| 32 | נָשָׂא (H5375) | porter / lever / prendre | Nifal | וְנִשָא | il sera porté | q597N32p12t8h2 |
 | 31 | קָבַץ (H6908) | rassembler / réunir | Nifal | וְיִקָבְצו | et ils seront rassemblés | p49q38N31t8P1 |
 | 30 | חָשַׁב (H2803) | penser / compter / estimer | Nifal | יֵחָשֵב | il sera pensé | q77N30p16t1 |
 | 30 | בָּנָה (H1129) | bâtir / construire | Nifal | יִבָנֶה | il sera bâti | q346N30 |
 | 30 | סָתַר (H5641) | cacher / se cacher | Nifal | יִסָתֵר | il sera caché | h44N30t5P1p1 |
 | 25 | יָלַד (H3205) | enfanter / engendrer | Pual | יֻלַד | il a été enfanté | q237h176N38P25p10H3Q2t1 |
-| 23 | נָגַף (H5062) | frapper / heurter / battre | Nifal | יִנָגֵף | il sera frappé | q25N23t1 |
+| 23 | נָגַף (H5062) | frapper / heurter / battre | Nifal | וַיִנָגֶף | il fut frappé | q25N23t1 |
 | 23 | מוֹט (H4131) | chanceler / glisser / tomber | Nifal | יִמוֹט | il sera chancelé | N23q13h1r1 |
-| 23 | כָּשַׁל (H3782) | trébucher / chanceler | Nifal | יִכָשֶל | il sera trébuché | q29N23h9H1 |
-| 22 | יָעַץ (H3289) | conseiller / décider | Nifal | נוֹעָץ | il a été conseillé | q56N22t1 |
+| 23 | כָּשַׁל (H3782) | trébucher / chanceler | Nifal | וְנִכְשַל | il sera trébuché | q29N23h9H1 |
+| 22 | יָעַץ (H3289) | conseiller / décider | Nifal | וַיִוָעַץ | il fut conseillé | q56N22t1 |
 | 22 | נָדַח (H5080) | pousser / chasser / disperser | Nifal | יִדַח | il sera poussé | h27N22H1P1q1 |
 | 22 | בִּין (H995) | comprendre / discerner | Nifal | וְנָבוֹן | et il est compris | q64h61N22r21o1t1 |
 | 21 | אָמַר (H559) | dire / parler | Nifal | נֶאֱמַר | il a été dit | q5284N21h2t1 |
 | 21 | יָשַׁע (H3467) | sauver / délivrer | Nifal | נוֹשַע | il a été sauvé | h184N21 |
 | 21 | פָּקַד (H6485) | visiter / inspecter / recenser | Nifal | יִפָקֵד | il sera visité | q234h29N21H8t4u4P2p1 |
-| 20 | שָׁדַד (H7703) | dévaster / piller / détruire | Pual | שָדְדָה | elle a été dévastée | q31P20Q2p2N1m1 |
-| 20 | סָבַב (H5437) | faire le tour / entourer / se tourner | Nifal | וְנָסַב | et il a été fait le tour | q90h32N20m12H2p1 |
-| 19 | קָהַל (H6950) | convoquer / rassembler | Nifal | וַיִקָהֲלו | ils furent convoqués | h20N19 |
+| 20 | שָׁדַד (H7703) | dévaster / piller / détruire | Pual | שֻדַד | il a été dévasté | q31P20Q2p2N1m1 |
+| 20 | סָבַב (H5437) | faire le tour / entourer / se tourner | Nifal | וְנָסַב | il sera fait le tour | q90h32N20m12H2p1 |
+| 19 | קָהַל (H6950) | convoquer / rassembler | Nifal | וַיִקָהֵל | il fut convoqué | h20N19 |
 | 19 | מָכַר (H4376) | vendre | Nifal | יִמָכֵר | il sera vendu | q57N19t4 |
-| 18 | פָּתַח (H6605) | ouvrir | Nifal | יִפָתֵחַ | il sera ouvert | q97p27N18P1t1 |
+| 18 | פָּתַח (H6605) | ouvrir | Nifal | וַיִפָתַח | il fut ouvert | q97p27N18P1t1 |
 | 17 | רָפָא (H7495) | guérir / soigner | Nifal | נִרְפָא | il a été guéri | q38N17p9t3 |
 | 17 | שָׁפַט (H8199) | juger / gouverner | Nifal | וְנִשְפַטְתִי | et j’ai été jugé | q184N17m1 |
 | 17 | כָּתַב (H3789) | écrire | Nifal | וַיִכָתֵב | il fut écrit | q204N17p2 |
-| 16 | נָכָה (H5221) | frapper / battre / tuer | Hofal | הֻכֵיתִי | j’ai été frappé | h481H16P2N1 |
+| 16 | נָכָה (H5221) | frapper / battre / tuer | Hofal | הֻכָה | il a été frappé | h481H16P2N1 |
 | 15 | נָצַל (H5337) | délivrer / sauver / arracher | Nifal | יִנָצֵל | il sera délivré | h191N15p4H2t1 |
 | 15 | תָּפַשׂ (H8610) | saisir / prendre / manier | Nifal | וְנִתְפַש | il sera saisi | q49N15p1 |
 | 14 | שָׂרַף (H8313) | brûler / incendier | Nifal | יִשָרֵף | il sera brûlé | q102N14P1 |
-| 14 | בָּקַע (H1234) | fendre / briser / percer | Nifal | יִבָקַע | il sera fendu | q17N14p12P3h2t2H1 |
+| 14 | בָּקַע (H1234) | fendre / briser / percer | Nifal | וְנִבְקַע | il sera fendu | q17N14p12P3h2t2H1 |
 | 13 | שָׁלַךְ (H7993) | jeter / lancer | Hofal | וְהֻשְלַךְ | et il a été jeté | h112H13 |
-| 13 | שָׁכַח (H7911) | oublier | Nifal | יִשָכַח | il sera oublié | q86N13h1p1t1 |
-| 13 | בָּרַךְ (H1288) | bénir / louer / s'agenouiller | Pual | תְבֹרַךְ | elle sera bénie | p233q73P13t7N3h1 |
+| 13 | שָׁכַח (H7911) | oublier | Nifal | וְנִשְכַח | il sera oublié | q86N13h1p1t1 |
+| 13 | בָּרַךְ (H1288) | bénir / louer / s'agenouiller | Pual | יְבֹרָךְ | il sera béni | p233q73P13t7N3h1 |
 | 13 | סָלַח (H5545) | pardonner | Nifal | וְנִסְלַח | il sera pardonné | q33N13 |
 | 11 | לָוָה (H3867) | emprunter / s'attacher / se joindre | Nifal | יִלָוֶה | il sera emprunté | N11h9q6 |
 | 11 | כָּחַד (H3582) | cacher / détruire / faire disparaître | Nifal | נִכְחַד | il a été caché | p15N11h6 |
 | 11 | לָקַח (H3947) | prendre / saisir / recevoir | Nifal | נִלְקָח | il a été pris | q937N11P10Q5t2 |
 | 10 | עָצָר (H6113) | retenir / arrêter / empêcher | Nifal | בְהֵעָצֵר | en étant retenu | q36N10 |
 | 10 | בָּדַל (H914) | séparer / distinguer | Nifal | וַיִבָדֵל | il fut séparé | h32N10 |
-| 10 | שָׁלַח (H7971) | envoyer / étendre | Pual | שֻלַחְתִי | j’ai été envoyé | q563p268P10h5N1 |
+| 10 | שָׁלַח (H7971) | envoyer / étendre | Pual | שֻלָח | il a été envoyé | q563p268P10h5N1 |
 | 10 | הָרַס (H2040) | démolir / renverser | Nifal | יֵהָרֵס | il sera démoli | q30N10p3 |
 | 10 | בָּרָא (H1254) | créer | Nifal | נִבְרְאו | ils ont été créés | q38N10p5h1 |
 | 10 | חָלַל (H2490) | profaner / souiller / commencer | Nifal | נִחָל | il a été profané | p68h56N10P2m2q2H1O1 |
-| 10 | הָלַל (H1984) | louer / célébrer | Pual | הַהֻלָלָה | elle a été louée | p115t25P10h4q4r4M2m1 |
-| 10 | לָקַח (H3947) | prendre / saisir / recevoir | Pual | לֻקֳחָה | elle a été prise | q937N11P10Q5t2 |
+| 10 | הָלַל (H1984) | louer / célébrer | Pual | יְהֻלַל | il sera loué | p115t25P10h4q4r4M2m1 |
+| 10 | לָקַח (H3947) | prendre / saisir / recevoir | Pual | לֻקַח | il a été pris | q937N11P10Q5t2 |
 | 10 | נָתַק (H5423) | arracher / rompre / déchirer | Nifal | נִתַק | il a été arraché | p11N10q3h2H1 |
 | 9 | דָּרַשׁ (H1875) | chercher / consulter / s'enquérir | Nifal | נִדְרָשו | ils ont été cherchés | q155N9 |
 | 9 | סָפָה (H5595) | balayer / emporter / ajouter | Nifal | וְנִסְפָה | et il a été balayé | q10N9h1 |
@@ -366,7 +380,7 @@ Total : 833 couples verbe + forme (causatif 284, passif 395, factitif 57, réfl�
 | 9 | מָחָה (H4229) | effacer / essuyer | Nifal | יִמָחֶה | il sera effacé | q23N9h3P1 |
 | 9 | עָזַב (H5800) | abandonner / laisser | Nifal | נֶעֱזַב | il a été abandonné | q204N9P1Q1 |
 | 9 | צָוָה (H6680) | ordonner / commander | Pual | יְצֻוֶה | il sera ordonné | p484P9 |
-| 8 | עָתַר (H6279) | prier / supplier / implorer | Nifal | וְהֵעָתֶר | et être prié | N8h7q5 |
+| 8 | עָתַר (H6279) | prier / supplier / implorer | Nifal | וַיֵעָתֶר | il fut prié | N8h7q5 |
 | 8 | סָפַר (H5608) | compter / raconter | Nifal | יִסָפֵר | il sera compté | p67q27N8P5 |
 | 8 | שָׁבָה (H7617) | emmener en captivité | Nifal | נִשְבָה | il a été emmené en captivité | q39N8 |
 | 8 | נָתַךְ (H5413) | verser / couler / fondre | Nifal | נִתַךְ | il a été versé | N8q7h5H1 |
@@ -374,19 +388,19 @@ Total : 833 couples verbe + forme (causatif 284, passif 395, factitif 57, réfl�
 | 8 | מוּג (H4127) | fondre / défaillir | Nifal | נָמוֹג | il a été fondu | N8q4r3o2 |
 | 8 | סָגַר (H5462) | fermer / enfermer / livrer | Nifal | יִסָגֵר | il sera fermé | q36h30N8P5p4 |
 | 8 | יָצַת (H3341) | brûler / mettre le feu | Nifal | נִצְתו | ils ont été brûlés | h17N8q4 |
-| 8 | גָּאַל (H1350) | racheter / revendiquer (comme proche parent) | Nifal | יִגָאֵל | il sera racheté | q95N8 |
+| 8 | גָּאַל (H1350) | racheter / revendiquer (comme proche parent) | Nifal | וְנִגְאָל | il sera racheté | q95N8 |
 | 8 | פָּקַד (H6485) | visiter / inspecter / recenser | Hofal | הָפְקַד | il a été visité | q234h29N21H8t4u4P2p1 |
 | 8 | יָצַק (H3332) | verser / couler (un métal) | Hofal | יוצַק | il sera versé | q40H8h3 |
 | 7 | גָּדַע (H1438) | couper / abattre / briser | Nifal | נִגְדַע | il a été coupé | p9N7q5P1 |
 | 7 | כָּפַר (H3722) | expier / couvrir / apaiser | Pual | כֻפַר | il a été expié | p92P7D1q1t1 |
-| 7 | גָּרַע (H1639) | retrancher / diminuer / enlever | Nifal | יִגָרֵעַ | il sera retranché | q14N7p1 |
+| 7 | גָּרַע (H1639) | retrancher / diminuer / enlever | Nifal | וְנִגְרַע | il sera retranché | q14N7p1 |
 | 7 | קָרָא (H7121) | appeler / crier / lire à haute voix | Pual | קוֹרָא | il a été appelé | q664N63P7 |
 | 7 | אָחַז (H270) | saisir / prendre possession | Nifal | נֶאֱחַז | il a été saisi | q59N7H1p1 |
-| 7 | כָּסָה (H3680) | couvrir / cacher | Pual | וַיְכֻסו | ils furent couverts | p131t8P7N3q3 |
+| 7 | כָּסָה (H3680) | couvrir / cacher | Pual | יְכֻסֶה | il sera couvert | p131t8P7N3q3 |
 | 7 | רָצָה (H7521) | agréer / se plaire à / accepter | Nifal | נִרְצָה | il a été agréé | q46N7h1p1t1 |
 | 7 | בָּחַר (H977) | choisir / élire | Nifal | וְנִבְחַר | il sera choisi | q161N7Q1 |
 | 7 | חָלַץ (H2502) | retirer / délivrer / équiper pour la guerre | Nifal | הֵחָלְצו | soyez retirés | q22p14N7h1 |
-| 6 | חָרַר (H2787) | brûler / se dessécher | Nifal | נָחָר | il a été brûlé | N6q4l1 |
+| 6 | חָרַר (H2787) | brûler / se dessécher | Nifal | וַיֵחָר | il fut brûlé | N6q4l1 |
 | 6 | מָנָה (H4487) | compter / assigner / désigner | Nifal | יִמָנֶה | il sera compté | q12p9N6P1 |
 | 6 | גָּזַר (H1504) | couper / décréter | Nifal | נִגְזַר | il a été coupé | q7N6 |
 | 6 | נָקַב (H5344) | percer / désigner / maudire | Nifal | נִקְבו | ils ont été percés | q18N6 |
@@ -406,14 +420,14 @@ Total : 833 couples verbe + forme (causatif 284, passif 395, factitif 57, réfl�
 | 5 | אָרַשׂ (H781) | fiancer / promettre en mariage | Pual | אֹרָשָה | elle a été fiancée | p6P5 |
 | 5 | קָרָא (H7122) | rencontrer / arriver | Nifal | יִקָרֵא | il sera rencontré | q31N5h1 |
 | 5 | אָכַל (H398) | manger / dévorer | Qal passif | אֻכְלו | ils ont été mangés | q739N45h21Q5p2 |
-| 5 | אָסַף (H622) | rassembler / recueillir | Pual | וְאֻסְפו | ils seront rassemblés | q105N81p8P5h2t1 |
+| 5 | אָסַף (H622) | rassembler / recueillir | Pual | וְאֻסַף | il sera rassemblé | q105N81p8P5h2t1 |
 | 5 | סָפַר (H5608) | compter / raconter | Pual | יְסֻפָר | il sera compté | p67q27N8P5 |
 | 5 | שָׁאַל (H7592) | demander / interroger | Nifal | נִשְאַל | il a été demandé | q162N5h2p2 |
 | 5 | קָרַע (H7167) | déchirer | Nifal | יִקָרֵעַ | il sera déchiré | q58N5 |
 | 5 | לָקַח (H3947) | prendre / saisir / recevoir | Qal passif | הֲיֻקַח | il sera pris | q937N11P10Q5t2 |
 | 5 | אָסַר (H631) | lier / attacher / enchaîner | Nifal | יֵאָסֵר | il sera lié | q65N5P2 |
-| 5 | סָגַר (H5462) | fermer / enfermer / livrer | Pual | וְסֻגְרו | ils seront fermés | q36h30N8P5p4 |
-| 5 | מָאַס (H3988) | rejeter / mépriser | Nifal | תִמָאֵס | elle sera rejetée | q71N5 |
+| 5 | סָגַר (H5462) | fermer / enfermer / livrer | Pual | סֻגַר | il a été fermé | q36h30N8P5p4 |
+| 5 | מָאַס (H3988) | rejeter / mépriser | Nifal | וַיִמָאֵס | il fut rejeté | q71N5 |
 | 5 | יָסַר (H3256) | corriger / instruire / discipliner | Nifal | יִוָסֶר | il sera corrigé | p31N5q5D1h1 |
 | 5 | שָׁלַם (H7999) | payer / rendre / être complet | Pual | הַיְשֻלַם | il sera payé | p89h13q8P5H1 |
 | 5 | דָּחָה (H1760) | repousser / chasser / renverser | Nifal | יִדָחֶה | il sera repoussé | N5q5P1 |
@@ -424,16 +438,16 @@ Total : 833 couples verbe + forme (causatif 284, passif 395, factitif 57, réfl�
 | 4 | חָקַר (H2713) | sonder / examiner / explorer | Nifal | נֶחְקַר | il a été sondé | q22N4p1 |
 | 4 | חָצָה (H2673) | diviser en deux / partager | Nifal | וְתֵחָץ | et qu’elle soit divisée en deux | q11N4 |
 | 4 | נָתַשׁ (H5428) | arracher / déraciner | Nifal | יִנָתֵש | il sera arraché | q16N4H1 |
-| 4 | רָאָה (H7200) | voir / regarder / apparaître | Hofal | הָרְאֵתָ | tu as été vu | q1127N101h62t5H4Q1 |
+| 4 | רָאָה (H7200) | voir / regarder / apparaître | Hofal | וְהָרְאָה | il sera vu | q1127N101h62t5H4Q1 |
 | 4 | עָבַד (H5647) | servir / travailler / cultiver | Nifal | יֵעָבֵד | il sera servi | q270h8H4N4P2 |
 | 4 | יָקֹשׁ (H3369) | tendre un piège / être pris au piège | Nifal | תִוָקֵש | tu seras tendu un piège | N4q3P1 |
 | 4 | יָנַח (H3240) | poser / laisser / reposer | Hofal | וְהֻנִיחָה | elle sera posée | h71H4 |
-| 4 | כָּתַת (H3807) | piler / broyer | Hofal | יֻכַתו | ils seront pilés | p5q5H4h2P1 |
+| 4 | כָּתַת (H3807) | piler / broyer | Hofal | יֻכַת | il sera pilé | p5q5H4h2P1 |
 | 4 | מָנַע (H4513) | retenir / refuser / empêcher | Nifal | נִמְנַע | il a été retenu | q25N4 |
 | 4 | גָּנַב (H1589) | voler (dérober) | Pual | וְגֻנַב | il sera volé | q31P4p2t2N1 |
 | 4 | סָקַל (H5619) | lapider | Nifal | יִסָקֵל | il sera lapidé | q12N4p4P2 |
 | 4 | עָנָה (H6031) | affliger / humilier / opprimer | Nifal | לֵעָנֹת | pour être affligé | p58q8t6N4P4h3 |
-| 4 | שָׁבַת (H7673) | cesser / se reposer | Nifal | וְנִשְבְתו | ils seront cessés | h40q27N4 |
+| 4 | שָׁבַת (H7673) | cesser / se reposer | Nifal | וְנִשְבַת | il sera cessé | h40q27N4 |
 | 4 | חָמַד (H2530) | désirer / convoiter | Nifal | וְנֶחְמָד | et il est désiré | q16N4p1 |
 | 4 | יָרַשׁ (H3423) | posséder / hériter / déposséder | Nifal | יִוָרֵש | il sera possédé | q160h66N4p1 |
 | 4 | בָּרַר (H1305) | purifier / choisir / examiner | Nifal | הִבָרו | soyez purifiés | q7N4h2t2p1 |
@@ -441,8 +455,8 @@ Total : 833 couples verbe + forme (causatif 284, passif 395, factitif 57, réfl�
 | 4 | בָּעַר (H1197) | brûler / consumer / être stupide | Nifal | נִבְעַר | il a été brûlé | q41p40h8N4P1 |
 | 4 | עָוָה (H5753) | courber / commettre une faute | Nifal | נַעֲוֵיתִי | j’ai été courbé | h9N4p2q2 |
 | 4 | יָסַד (H3245) | fonder / établir | Nifal | תִוָסֵד | elle sera fondée | q19p10P6N4H3 |
-| 4 | דָּכָא (H1792) | écraser / briser / opprimer | Pual | דֻכְאו | ils ont été écrasés | p11P4t2N1 |
-| 4 | טוּל (H2904) | jeter / lancer / précipiter | Hofal | הוטֲלו | ils ont été jetés | h9H4l1 |
+| 4 | דָּכָא (H1792) | écraser / briser / opprimer | Pual | יְדֻכָא | il sera écrasé | p11P4t2N1 |
+| 4 | טוּל (H2904) | jeter / lancer / précipiter | Hofal | יֻטָל | il sera jeté | h9H4l1 |
 | 4 | נָגַר (H5064) | couler / verser | Nifal | נִגָרוֹת | elles sont coulées | h5N4H1 |
 | 4 | בָּשַׁל (H1310) | cuire / bouillir / mûrir | Pual | בֻשָלָה | elle a été cuite | p21P4q2h1 |
 | 4 | עָנָה (H6031) | affliger / humilier / opprimer | Pual | תְעֻנֶה | elle sera affligée | p58q8t6N4P4h3 |
@@ -471,7 +485,7 @@ Total : 833 couples verbe + forme (causatif 284, passif 395, factitif 57, réfl�
 | 3 | פָּתָה (H6601) | séduire / persuader / être naïf | Pual | יְפֻתֶה | il sera séduit | p17q5P3N2h1 |
 | 3 | מָרַט (H4803) | polir / arracher (les cheveux) | Pual | מֹרָטָה | elle a été polie | q7P3N2 |
 | 3 | מָשַׁךְ (H4900) | tirer / traîner / prolonger | Nifal | תִמָשֵךְ | elle sera tirée | q30N3P3 |
-| 3 | גָּמַל (H1580) | rendre (bien ou mal) / sevrer / mûrir | Nifal | יִגָמֵל | il sera rendu | q34N3 |
+| 3 | גָּמַל (H1580) | rendre (bien ou mal) / sevrer / mûrir | Nifal | וַיִגָמַל | il fut rendu | q34N3 |
 | 3 | בָּחַן (H974) | éprouver / mettre à l'épreuve | Nifal | יִבָחֵן | il sera éprouvé | q25N3P1 |
 | 3 | בָּרַךְ (H1288) | bénir / louer / s'agenouiller | Nifal | וְנִבְרְכו | et ils ont été bénis | p233q73P13t7N3h1 |
 | 3 | פָּקַח (H6491) | ouvrir (les yeux) / voir | Nifal | וְנִפְקְחו | ils seront ouverts | q17N3 |
@@ -481,7 +495,7 @@ Total : 833 couples verbe + forme (causatif 284, passif 395, factitif 57, réfl�
 | 3 | צָפַן (H6845) | cacher / mettre en réserve | Nifal | נִצְפַן | il a été caché | q27N3h2 |
 | 3 | נָעַר (H5287) | secouer / jeter à bas | Nifal | וְיִנָעֲרו | et ils seront secoués | q4N3p3t1 |
 | 3 | בָּלַע (H1104) | engloutir / avaler | Pual | יְבֻלָע | il sera englouti | p23q20P3N2t1 |
-| 3 | גָּלַח (H1548) | raser / se raser | Pual | גֻלַחְתִי | j’ai été rasé | p18P3t2 |
+| 3 | גָּלַח (H1548) | raser / se raser | Pual | גֻלָח | il a été rasé | p18P3t2 |
 | 3 | יָדַע (H3045) | connaître / savoir | Hofal | הוֹדַע | il a été connu | q819h71N41P6H3t2m1p1 |
 | 3 | מָצָה (H4680) | presser / faire s'écouler / sucer | Nifal | וְנִמְצָה | il sera pressé | q4N3 |
 | 3 | שָׁחַט (H7819) | égorger / abattre | Nifal | יִשָחֵט | il sera égorgé | q77N3 |
@@ -489,7 +503,7 @@ Total : 833 couples verbe + forme (causatif 284, passif 395, factitif 57, réfl�
 | 3 | פָּגַשׁ (H6298) | rencontrer / tomber sur | Nifal | נִפְגָשו | ils ont été rencontrés | q10N3p1 |
 | 3 | בָּאַשׁ (H887) | sentir mauvais / se rendre odieux | Nifal | נִבְאַש | il a été senti mauvais | h8q5N3t1 |
 | 2 | דָּגַל (H1713) | il a déployé un étendard | Nifal | כַנִדְגָלוֹת | comme celles qui sont déployées un étendard | N2q2 |
-| 2 | רוּק (H7324) | vider / verser | Hofal | תורַק | elle sera vidée | h17H2 |
+| 2 | רוּק (H7324) | vider / verser | Hofal | הורַק | il a été vidé | h17H2 |
 | 2 | דָּחַף (H1765) | il a pressé / il a fait sortir précipitamment | Nifal | נִדְחַף | il a été pressé | N2q2 |
 | 2 | רָגַן (H7279) | murmurer | Nifal | וַתֵרָגְנו | vous fûtes murmurés | N2q1 |
 | 2 | עָבַד (H5647) | servir / travailler / cultiver | Pual | עֻבַד | il a été servi | q270h8H4N4P2 |
@@ -519,9 +533,9 @@ Total : 833 couples verbe + forme (causatif 284, passif 395, factitif 57, réfl�
 | 2 | חָבַשׁ (H2280) | bander / panser / seller | Pual | חֻבְשָה | elle a été bandée | q29P2p2 |
 | 2 | כָּרַת (H3772) | couper / conclure (une alliance) | Pual | כָרַת | il a été coupé | q135h77N73P2H1 |
 | 2 | כּוּן (H3559) | établir / préparer / être stable | Polal | כוֹנָנו | ils ont été établis | h108N67o29H6r4O2 |
-| 2 | יָחַל (H3176) | attendre / espérer | Nifal | נוֹחֲלָה | elle a été attendue | p24h15N2 |
-| 2 | רָחַץ (H7364) | laver / se baigner | Pual | רֻחַצְתְ | tu as été lavée | q69P2t1 |
-| 2 | רָצַץ (H7533) | écraser / briser | Nifal | תֵרוֹץ | tu seras écrasé | q11p3N2h1m1r1 |
+| 2 | יָחַל (H3176) | attendre / espérer | Nifal | וַיִיָחֶל | il fut attendu | p24h15N2 |
+| 2 | רָחַץ (H7364) | laver / se baigner | Pual | רֻחָץ | il a été lavé | q69P2t1 |
+| 2 | רָצַץ (H7533) | écraser / briser | Nifal | וְנָרֹץ | il sera écrasé | q11p3N2h1m1r1 |
 | 2 | כָּלָה (H3615) | achever / finir / être fini | Pual | וַיְכֻלו | ils furent achevés | p138q64P2 |
 | 2 | בָּצַר (H1219) | vendanger / fortifier | Nifal | יִבָצֵר | il sera vendangé | q8N2p2 |
 | 2 | קָוָה (H6960) | espérer / attendre | Nifal | יִקָוו | qu’ils soient espérés | p41q6N2 |
@@ -535,7 +549,7 @@ Total : 833 couples verbe + forme (causatif 284, passif 395, factitif 57, réfl�
 | 2 | פָּתָה (H6601) | séduire / persuader / être naïf | Nifal | נִפְתָה | il a été séduit | p17q5P3N2h1 |
 | 2 | יָלַד (H3205) | enfanter / engendrer | Qal passif | יֻלַדְתִי | j’ai été enfanté | q237h176N38P25p10H3Q2t1 |
 | 2 | זָרָה (H2219) | disperser / vanner | Pual | יְזֹרֶה | il sera dispersé | p26q9N2P2 |
-| 2 | לָפַת (H3943) | il a empoigné / il s’est tourné de côté | Nifal | יִלָפְתו | ils seront empoignés | N2q1 |
+| 2 | לָפַת (H3943) | il a empoigné / il s’est tourné de côté | Nifal | וַיִלָפֵת | il fut empoigné | N2q1 |
 | 2 | חָשַׂךְ (H2820) | retenir / épargner / s'abstenir | Nifal | יֵחָשֵךְ | il sera retenu | q25N2 |
 | 2 | כָּזַב (H3576) | mentir / décevoir | Nifal | נִכְזָבָה | elle a été mentie | p12N2h1q1 |
 | 2 | צָמַת (H6789) | anéantir / faire taire | Nifal | נִצְמַתִי | j’ai été anéanti | h10N2l1p1q1 |
@@ -693,26 +707,17 @@ Total : 833 couples verbe + forme (causatif 284, passif 395, factitif 57, réfl�
 | 1 | שָׂכַר (H7936) | louer / engager (à salaire) | Nifal | נִשְכָרו | ils ont été loués | q18t2N1 |
 | 1 | דִּין (H1777) | juger / plaider | Nifal | נָדוֹן | il est jugé | q23N1 |
 
-## factitif (57)
+## Factitif : « rendre » + adjectif (48)
 
 | Emplois | Verbe (Strong) | Dictionnaire | Forme | Exemple | Rendu français | Formes de ce verbe |
 |---|---|---|---|---|---|---|
-| 117 | חָזַק (H2388) | être fort / saisir / se fortifier | Hifil | הֶחֱזִיק | il a rendu fort | h117q82p64t27 |
-| 111 | מָלֵא (H4390) | être plein / remplir | Piel | מִלֵא | il a rendu plein | p111q100N36P1t1 |
-| 89 | רוּם (H7311) | être haut / s'élever / élever | Hifil | הֵרִים | il a rendu haut | h89q69o23H3O2r2m1 |
-| 69 | יָטַב (H3190) | être bon / être bien | Hifil | יֵיטִיב | il rendra bon | h69q43 |
-| 68 | רָעַע (H7489) | être mauvais / mal faire | Hifil | יָרֵעַ | il rendra mauvais | h68q29N2r2 |
-| 64 | חָזַק (H2388) | être fort / saisir / se fortifier | Piel | וַיְחַזְקֵם | il les rendit fort | h117q82p64t27 |
-| 50 | טָמֵא (H2930) | être impur | Piel | טִמֵא | il a rendu impur | q77p50N18t15P1u1 |
-| 45 | קָדַשׁ (H6942) | être saint / sanctifier / consacrer | Hifil | הִקְדִיש | il a rendu saint | p75h45t24N11q11P5 |
-| 39 | טָהֵר (H2891) | être pur / purifier | Piel | וַיְטַהֵר | il rendit pur | p39q34t20P1 |
 | 25 | רָשַׁע (H7561) | être coupable / être méchant | Hifil | הִרְשִיעַ | il a rendu coupable | h25q9 |
 | 23 | רוּם (H7311) | être haut / s'élever / élever | Polel | יְרוֹמֵם | il rendra haut | h89q69o23H3O2r2m1 |
-| 19 | אָמַץ (H553) | être fort / être courageux | Piel | וְאִמֵץ | et il a rendu fort | p19q16t4h2 |
+| 19 | אָמַץ (H553) | être fort / être courageux | Piel | וַיְאַמֵץ | il rendit fort | p19q16t4h2 |
 | 18 | שָׁמֵם (H8074) | être dévasté / être stupéfait | Hifil | יַשִים | il rendra dévasté | q30N24h18r5H4m4 |
 | 17 | כָּבַד (H3513) | être lourd / honorer | Hifil | הִכְבִיד | il a rendu lourd | p38N30q22h17P3t3 |
 | 17 | חָלָה (H2470) | être malade / être faible | Piel | חִלָה | il a rendu malade | q37p17N10h4H3t3P1 |
-| 16 | שָׂבַע (H7646) | être rassasié / se rassasier | Hifil | יַשְבִעַנִי | il me rendra rassasié | q78h16p2N1 |
+| 16 | שָׂבַע (H7646) | être rassasié / se rassasier | Hifil | וְהִשְבִיעַ | il rendra rassasié | q78h16p2N1 |
 | 13 | קָלַל (H7043) | être léger / maudire | Hifil | הֵקַל | il a rendu léger | p40h13q12N11P3l2f1 |
 | 13 | חָרַב (H2717) | être desséché / être dévasté | Hifil | הֶחֱרִיב | il a rendu desséché | q19h13H3N3P2 |
 | 13 | מָעַט (H4591) | être peu nombreux / diminuer | Hifil | יַמְעִיט | il rendra peu nombreux | h13q8p1 |
@@ -755,33 +760,33 @@ Total : 833 couples verbe + forme (causatif 284, passif 395, factitif 57, réfl�
 | 1 | קָצַר (H7114) | être court / moissonner / être à bout | Piel | קִצַר | il a rendu court | q47h1p1 |
 | 1 | מָעַט (H4591) | être peu nombreux / diminuer | Piel | מִעֵטו | ils ont rendu peu nombreux | h13q8p1 |
 
-## réfléchi (97)
+## Réfléchi : « se » + verbe (97)
 
 | Emplois | Verbe (Strong) | Dictionnaire | Forme | Exemple | Rendu français | Formes de ce verbe |
 |---|---|---|---|---|---|---|
-| 25 | הָלַל (H1984) | louer / célébrer | Hitpael | הִתְהַלְלו | louez-vous | p115t25P10h4q4r4M2m1 |
+| 25 | הָלַל (H1984) | louer / célébrer | Hitpael | יִתְהַלֵל | qu’il se loue | p115t25P10h4q4r4M2m1 |
 | 21 | בִּין (H995) | comprendre / discerner | Hitpolel | הִתְבוֹנָן | il s’est compris | q64h61N22r21o1t1 |
 | 19 | אָבַל (H56) | faire le deuil / se lamenter | Hitpael | וַיִתְאַבֵל | il se fit le deuil | t19q18h2 |
-| 17 | חָנַן (H2603) | faire grâce / avoir pitié | Hitpael | וְהִתְחַנְנו | ils se feront grâce | q54t17H2m2p2N1 |
-| 8 | חָפַשׂ (H2664) | fouiller / chercher / se déguiser | Hitpael | הִתְחַפֵש | se fouiller | p8t8q4P2N1 |
+| 17 | חָנַן (H2603) | faire grâce / avoir pitié | Hitpael | וַיִתְחַנֶן | il se fit grâce | q54t17H2m2p2N1 |
+| 8 | חָפַשׂ (H2664) | fouiller / chercher / se déguiser | Hitpael | הִתְחַפֵש | il s’est fouillé | p8t8q4P2N1 |
 | 8 | נָשָׂא (H5375) | porter / lever / prendre | Hitpael | וַיִנַשֵא | il se porta | q597N32p12t8h2 |
-| 8 | כָּסָה (H3680) | couvrir / cacher | Hitpael | וְיִתְכַסו | et ils se couvriront | p131t8P7N3q3 |
+| 8 | כָּסָה (H3680) | couvrir / cacher | Hitpael | וַיִתְכַס | il se couvrit | p131t8P7N3q3 |
 | 8 | קָבַץ (H6908) | rassembler / réunir | Hitpael | יִתְקַבְצו | ils se rassembleront | p49q38N31t8P1 |
 | 7 | בָּרַךְ (H1288) | bénir / louer / s'agenouiller | Hitpael | וְהִתְבָרֵךְ | il se bénira | p233q73P13t7N3h1 |
-| 7 | עָרַב (H6148) | garantir / se porter garant / mêler | Hitpael | וְהִתְעָרְבו | et ils se sont garantis | q16t7 |
-| 7 | פָּאַר (H6286) | orner / glorifier | Hitpael | הִתְפָאֵר | orne-toi | p7t7 |
+| 7 | עָרַב (H6148) | garantir / se porter garant / mêler | Hitpael | יִתְעָרַב | il se garantira | q16t7 |
+| 7 | פָּאַר (H6286) | orner / glorifier | Hitpael | הֲיִתְפָאֵר | il s’ornera | p7t7 |
 | 7 | נָחַל (H5157) | recevoir en héritage / posséder | Hitpael | תִתְנַחֲלו | vous vous recevrez en héritage | q30h17t7p4H1 |
-| 6 | עָנָה (H6031) | affliger / humilier / opprimer | Hitpael | ולְהִתְעַנוֹת | et pour s’affliger | p58q8t6N4P4h3 |
+| 6 | עָנָה (H6031) | affliger / humilier / opprimer | Hitpael | הִתְעַנָה | il s’est affligé | p58q8t6N4P4h3 |
 | 5 | רָאָה (H7200) | voir / regarder / apparaître | Hitpael | וַיִתְרָאו | ils se virent | q1127N101h62t5H4Q1 |
-| 4 | מָכַר (H4376) | vendre | Hitpael | וְהִתְמַכַרְתֶם | vous vous vendrez | q57N19t4 |
-| 4 | הָלַל (H1984) | louer / célébrer | Hitpolel | יִתְהוֹלְלו | ils se loueront | p115t25P10h4q4r4M2m1 |
-| 4 | פָּקַד (H6485) | visiter / inspecter / recenser | Hitpael | הִתְפָקְדו | ils se sont visités | q234h29N21H8t4u4P2p1 |
-| 3 | קָשַׁר (H7194) | lier / conspirer | Hitpael | הִתְקַשְרו | ils se sont liés | q36t3N2p2P1 |
+| 4 | מָכַר (H4376) | vendre | Hitpael | הִתְמַכֵר | il s’est vendu | q57N19t4 |
+| 4 | הָלַל (H1984) | louer / célébrer | Hitpolel | וַיִתְהֹלֵל | il se loua | p115t25P10h4q4r4M2m1 |
+| 4 | פָּקַד (H6485) | visiter / inspecter / recenser | Hitpael | וַיִתְפָקֵד | il se visita | q234h29N21H8t4u4P2p1 |
+| 3 | קָשַׁר (H7194) | lier / conspirer | Hitpael | וַיִתְקַשֵר | il se lia | q36t3N2p2P1 |
 | 3 | רָפָא (H7495) | guérir / soigner | Hitpael | לְהִתְרַפֵא | pour se guérir | q38N17p9t3 |
 | 3 | מוּג (H4127) | fondre / défaillir | Hitpolel | הִתְמֹגָגו | ils se sont fondus | N8q4r3o2 |
 | 3 | שָׁמַר (H8104) | garder / observer / surveiller | Hitpael | וְיִשְתַמֵר | et il se gardera | q427N37t3p1 |
 | 3 | פָּרַק (H6561) | arracher / briser | Hitpael | הִתְפָרָקו | arrachez-vous | q4p3t3 |
-| 3 | אָזַר (H247) | ceindre | Hitpael | הִתְאַזְרו | ceignez-vous | p6q6t3N1 |
+| 3 | אָזַר (H247) | ceindre | Hitpael | הִתְאַזָר | il s’est ceint | p6q6t3N1 |
 | 3 | נוּד (H5110) | errer / s'enfuir / hocher la tête | Hitpolel | וְהִתְנוֹדְדָה | elle s’errera | q18h3r3 |
 | 3 | חוּל (H2342) | tourner / danser / trembler | Hitpolel | מִתְחוֹלֵל | il se tourne | q37o8O5r3h2H1f1m1p1 |
 | 3 | שָׁפַךְ (H8210) | verser / répandre | Hitpael | תִשְתַפֵךְ | elle se versera | q101N8t3Q2P1 |

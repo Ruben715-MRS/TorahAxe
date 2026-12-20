@@ -107,12 +107,24 @@
         return base.inf === 'être' && base.rest ? { inf: 'rendre', refl: false, rest: base.rest } : null;
     }
 
+    // Les rendus français choisis à la main pour une forme dérivée (« numéro de Strong + lettre de la forme » → verbe français) : ils passent avant la règle. Les formes les plus fréquentes
+    // dont la règle (« faire » + verbe, passif, réfléchi) ne dit pas le sens usuel. Propositions, à faire relire : docs/lexique/verbes-a-relire.md. Pour un passif, « être » + participe.
+    var VOICES = {
+        H935h: 'amener', H7725h: 'ramener', H7126h: 'offrir', H3205h: 'engendrer', H7235h: 'multiplier', H6965h: 'établir', H4191h: 'mettre à mort', H5493h: 'ôter', H2388h: 'saisir',
+        H4390p: 'remplir', H7200N: 'apparaître', H7311h: 'élever', H5975h: 'dresser', H622N: 'se rassembler', H5674h: 'faire passer', H3772h: 'retrancher', H5186h: 'incliner',
+        H3772N: 'être retranché', H3190h: 'faire du bien', H7489h: 'faire du mal', H3423h: 'déposséder', H2388p: 'fortifier', H7200h: 'montrer', H2490h: 'commencer',
+        H2930p: 'déclarer impur', H4427h: 'établir roi', H539N: 'être fidèle', H3212h: 'conduire', H3372N: 'être redoutable', H6942h: 'consacrer', H3045N: 'se faire connaître',
+        H2142h: 'rappeler', H2790h: 'se taire', H2891p: 'purifier', H5060h: 'atteindre', H1540h: 'déporter', H3205N: 'naître', H3427h: 'faire habiter', H8104N: 'se garder'
+    };
+
     // Le verbe français et sa voix pour une forme (binyan) d'un verbe du dictionnaire : { verb: { inf, refl, rest }, passive } ou null quand on ne sait pas. Le mot du dictionnaire dit le sens
     // de la forme principale du verbe ; les autres formes s'en déduisent quand le verbe français s'y prête (passif d'un verbe transitif, « faire » + verbe, réfléchi).
     function verbSpec(entry, stemCode, strong, ctx) {
         if (!Verb) return null;
         var parsed = (entry.fr || []).map(function (g) { return Verb.parse(stripNote(g)); }).filter(Boolean);
         var base = parsed[0];
+        var chosen = VOICES[strong + stemCode] ? Verb.parse(VOICES[strong + stemCode]) : null;
+        if (chosen) return { verb: chosen, passive: false, how: 'table' };
         if (!base) return null;
         var counts = ctx && ctx.stems ? stemCounts(ctx.stems[strong.replace(/^H/, '')]) : null;
         var plain = { verb: base, passive: false };
