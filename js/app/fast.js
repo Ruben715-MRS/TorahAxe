@@ -225,22 +225,27 @@ function fastRender() {
 
 // Le développement d'un jeûne, sous « En bref » : des parties (titre, introduction facultative, puis des points « titre en gras. texte »).
 // Les clés de ui/fr.json sont listées ici : un jeûne sans entrée n'a que son « En bref ».
+// Une partie : { p: préfixe des clés, n: nombre de points, intro: vrai s'il y a une phrase d'introduction } ; clés « <p>_title », « <p>_intro », « <p>_<n>_lead », « <p>_<n> ».
+const fastPart = (id, k, n, intro) => ({ p: 'fast.more_' + id + '_' + k, n: n, intro: !!intro });
+const FAST_FOUR = { p: 'fast.more_four', n: 1, intro: true };   // commun aux quatre jeûnes de Zacharie (8:19)
 const FAST_MORE = {
-    tevet10: [
-        { title: 'fast.more_tevet10_tri_title', intro: 'fast.more_tevet10_tri_intro', items: [1, 2, 3].map(n => ['fast.more_tevet10_tri_' + n + '_lead', 'fast.more_tevet10_tri_' + n]) },
-        { title: 'fast.more_tevet10_other_title', items: [['fast.more_tevet10_other_1_lead', 'fast.more_tevet10_other_1']] }
-    ]
+    guedalia: [fastPart('guedalia', 'story', 3), fastPart('guedalia', 'why', 2), FAST_FOUR],
+    tevet10: [fastPart('tevet10', 'tri', 3, true), fastPart('tevet10', 'other', 1), FAST_FOUR],
+    esther: [fastPart('esther', 'two', 2), fastPart('esther', 'custom', 3)],
+    tamouz17: [fastPart('tamouz17', 'breach', 2), fastPart('tamouz17', 'straits', 1), FAST_FOUR],
+    tichabav: [fastPart('tichabav', 'five', 5), fastPart('tichabav', 'later', 1), fastPart('tichabav', 'fire', 2), FAST_FOUR],
+    kippour: [fastPart('kippour', 'pardon', 2), fastPart('kippour', 'day', 3)]
 };
 function fastMore(body, id) {
     (FAST_MORE[id] || []).forEach(part => {
-        body.appendChild(fastEl('h4', 'fast-more-h', t(part.title)));
-        if (part.intro) body.appendChild(fastEl('p', 'han-fr', t(part.intro)));
+        body.appendChild(fastEl('h4', 'fast-more-h', t(part.p + '_title')));
+        if (part.intro) body.appendChild(fastEl('p', 'han-fr', t(part.p + '_intro')));
         const ul = fastEl('ul', 'fast-more');
-        part.items.forEach(([lead, text]) => {
+        for (let i = 1; i <= part.n; i++) {
             const li = fastEl('li', '');
-            li.append(fastEl('strong', '', t(lead) + ' '), document.createTextNode(t(text)));
+            li.append(fastEl('strong', '', t(part.p + '_' + i + '_lead') + ' '), document.createTextNode(t(part.p + '_' + i)));
             ul.appendChild(li);
-        });
+        }
         body.appendChild(ul);
     });
 }
