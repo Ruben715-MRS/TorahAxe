@@ -20664,3 +20664,11 @@ input[type="date"][data-empty="true"]::-webkit-datetime-edit { opacity: 0; }
     .talmud-daf .talmud-daf-seg { font-size: calc(19px * var(--reader-scale, 1)); }
     .talmud-daf .tanakh-comm { font-size: calc(14px * var(--reader-scale, 1)); }
 }
+
+/* La page originale (js/app/talmud.js) : le scan de la page de Vilna, zoomable ; en thème sombre, les couleurs sont inversées (la mise en page ne change pas). */
+.talmud-scan-bar { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 4px 0 8px; direction: ltr; }
+.talmud-scan-level { min-width: 80px; text-align: center; }
+.talmud-scan-frame { overflow: auto; touch-action: pan-x pan-y pinch-zoom; border-radius: 8px; border: 1px solid var(--border-soft, #c9ced8); background: #fff; direction: ltr; }
+.talmud-scan-img { display: block; max-width: none; height: auto; }
+:root[data-theme="dark"] .talmud-scan-img { filter: invert(1) brightness(0.9); }
+:root[data-theme="dark"] .talmud-scan-frame { background: #000; }

@@ -42,7 +42,7 @@ function talmudLoadPrefs() {
             if (Number.isInteger(p.page) && p.page >= 0) talmudState.page = p.page;
             if (p.vowels === 'consonants') talmudState.vowels = 'consonants';
             if (p.layout === 'lines') talmudState.layout = 'lines';
-            if (p.view === 'daf') talmudState.view = 'daf';
+            if (p.view === 'daf' || p.view === 'scan') talmudState.view = p.view;
             if (p.comm && typeof p.comm === 'object') talmudState.comm = p.comm;
             if (p.lookup === false) talmudState.lookup = false;
             if (typeof p.summary === 'boolean') talmudState.summary = p.summary;
@@ -238,6 +238,7 @@ function talmudOpen(id, page) {
     if (!tr) return;
     talmudState.id = id;
     talmudState.page = Math.min(Math.max(0, page || 0), tr.amudim - 1);
+    talmudScanZoom = 0;
     talmudLookupClose();
     talmudSavePrefs();
     talmudRender();
@@ -528,15 +529,15 @@ function talmudRender() {
     toolEl('tool-talmud-nav-label').textContent = '↑ ' + tr.he + ' ' + TalmudCore.hebrewAmoud(TalmudCore.amoudLabel(tr.start, page));
     talmudChips(toolEl('tool-talmud-vowels'), [['full', t('tools.tanakh_vowels_full'), readerVowelSample('מֵאֵימָתַי', t('tools.reader_vowels_vowels'))], ['consonants', t('tools.tanakh_vowels_consonants'), readerVowelSample('מאימתי', t('tools.reader_vowels_none'))]], talmudState.vowels,
         key => { talmudState.vowels = key; talmudSavePrefs(); talmudRender(); });
-    talmudChips(toolEl('tool-talmud-view'), [['segments', t('tools.talmud_view_segments')], ['daf', t('tools.talmud_view_daf')]], talmudState.view,
+    talmudChips(toolEl('tool-talmud-view'), [['segments', t('tools.talmud_view_segments')], ['daf', t('tools.talmud_view_daf')], ['scan', t('tools.talmud_view_scan')]], talmudState.view,
         key => { talmudState.view = key; talmudSavePrefs(); talmudRender(); if (key === 'daf') talmudLoadDafComments(talmudState.id); });
-    toolEl('tool-talmud-layout').hidden = talmudState.view === 'daf';
+    toolEl('tool-talmud-layout').hidden = talmudState.view !== 'segments';
     talmudChips(toolEl('tool-talmud-layout'), [['paragraph', t('tools.michna_layout_paragraph')], ['lines', t('tools.michna_layout_lines')]], talmudState.layout,
         key => { talmudState.layout = key; talmudSavePrefs(); talmudRender(); });
     toolEl('tool-talmud-lookup-on').checked = !!talmudState.lookup;
     toolEl('tool-talmud-sugyot-on').checked = !!talmudState.sugyot;
     talmudRenderCommPanel();
-    if (talmudState.view === 'daf') toolEl('tool-talmud-comm').hidden = true;   // la page de Vilna montre toujours Rachi et Tossafot
+    if (talmudState.view !== 'segments') toolEl('tool-talmud-comm').hidden = true;   // la page de Vilna montre toujours Rachi et Tossafot ; l'image n'a pas de réglage
     talmudRenderSummary(tr);
     talmudRenderText(tr);
     const label = TalmudCore.amoudLabel(tr.start, page);
@@ -590,7 +591,11 @@ function talmudRenderText(tr) {
         const title = talmudNode('h3', 'tanakh-chapter-title', tr.he + ' · ' + TalmudCore.hebrewAmoud(label) + ' · ' + tr.fr + ' ' + label);
         title.lang = 'he';
         box.appendChild(title);
-        box.classList.toggle('talmud-daf-mode', talmudState.view === 'daf');
+        box.classList.toggle('talmud-daf-mode', talmudState.view !== 'segments');
+        if (talmudState.view === 'scan') {
+            box.appendChild(talmudScanNode(tr, label));
+            return;
+        }
         if (talmudState.view === 'daf') {
             box.appendChild(talmudDafNode(tr, book, wanted.page));
             if (typeof savedTextsDecorate === 'function') savedTextsDecorate('talmud');
@@ -734,6 +739,47 @@ function talmudDafNode(tr, book, page) {
     };
     wrap.fillDaf = fill;
     requestAnimationFrame(() => { if (wrap.isConnected) fill(); });
+    return wrap;
+}
+
+// --- La page originale (image) : option « Page originale » du panneau Affichage ------------------------------------------------------------------
+// Le scan de la page de Vilna (data/talmud/scans/<traité>/<amoud>.png), tel quel : mots et colonnes exactement à leur place. Rien ne se règle sauf le zoom (boutons
+// − et +, ou pincement) ; la page défile dans son cadre quand elle est agrandie. Sans le fichier de la page, un message renvoie aux autres présentations.
+const TALMUD_SCAN_ZOOMS = [1, 1.5, 2, 3];
+let talmudScanZoom = 0;   // indice dans TALMUD_SCAN_ZOOMS ; remis à 100 % à chaque changement d'amoud
+
+function talmudScanNode(tr, label) {
+    const wrap = talmudNode('div', 'talmud-scan');
+    const bar = talmudNode('div', 'talmud-scan-bar');
+    const out = talmudNode('button', 'tool-history-chip', '−');
+    const level = talmudNode('span', 'tool-small talmud-scan-level');
+    const zin = talmudNode('button', 'tool-history-chip', '+');
+    [out, zin].forEach(b => { b.type = 'button'; });
+    out.setAttribute('aria-label', t('tools.talmud_scan_zoom_out'));
+    zin.setAttribute('aria-label', t('tools.talmud_scan_zoom_in'));
+    bar.appendChild(out);
+    bar.appendChild(level);
+    bar.appendChild(zin);
+    const frame = talmudNode('div', 'talmud-scan-frame');
+    const img = talmudNode('img', 'talmud-scan-img');
+    img.alt = t('tools.talmud_scan_alt', { label, tractate: tr.fr });
+    img.decoding = 'async';
+    const apply = () => {
+        img.style.width = (TALMUD_SCAN_ZOOMS[talmudScanZoom] * 100) + '%';
+        level.textContent = t('tools.talmud_scan_zoom') + ' ' + Math.round(TALMUD_SCAN_ZOOMS[talmudScanZoom] * 100) + ' %';
+        out.disabled = talmudScanZoom === 0;
+        zin.disabled = talmudScanZoom === TALMUD_SCAN_ZOOMS.length - 1;
+        frame.scrollLeft = frame.scrollWidth;   // une page hébraïque se lit depuis la droite : le zoom reste calé sur le bord droit
+    };
+    out.onclick = () => { talmudScanZoom = Math.max(0, talmudScanZoom - 1); apply(); };
+    zin.onclick = () => { talmudScanZoom = Math.min(TALMUD_SCAN_ZOOMS.length - 1, talmudScanZoom + 1); apply(); };
+    img.onerror = () => { wrap.textContent = ''; wrap.appendChild(talmudNode('p', 'tool-small', t('tools.talmud_scan_missing'))); };
+    img.onload = () => { frame.scrollLeft = frame.scrollWidth; };
+    img.src = 'data/talmud/scans/' + tr.id + '/' + label + '.png';
+    apply();
+    frame.appendChild(img);
+    wrap.appendChild(bar);
+    wrap.appendChild(frame);
     return wrap;
 }
 
