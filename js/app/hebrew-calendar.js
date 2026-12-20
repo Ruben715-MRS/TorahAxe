@@ -445,21 +445,17 @@ function hcalYearControls(parent, withZone) {
     hcalPara(parent, t('tools.hcal_from_to', { from: from, to: to }), 'tool-small hcal-year-line');
 
     if (withZone) {
-        const zone = hcalEl('div', 'tool-history-chips');
+        // Même composant que les onglets du haut (Convertir, Fêtes…), sur toute la largeur.
+        const zone = hcalEl('div', '');
         zone.setAttribute('role', 'group');
         zone.setAttribute('aria-label', t('tools.hcal_where_aria'));
-        [['diaspora', false], ['israel', true]].forEach(([id, israel]) => {
-            const btn = hcalEl('button', 'tool-history-chip', t('tools.hcal_where_' + id));
-            btn.type = 'button';
-            btn.id = 'tool-hcal-where-' + id;
-            btn.setAttribute('aria-pressed', hcalIsrael === israel ? 'true' : 'false');
-            btn.onclick = () => {
-                hcalIsrael = israel;
-                try { localStorage.setItem('hcalIsrael', israel ? '1' : '0'); } catch (e) { /* stockage indisponible */ }
+        toolTabs(zone, ['diaspora', 'israel'].map(id => ({ id: id, label: t('tools.hcal_where_' + id), btnId: 'tool-hcal-where-' + id })),
+            hcalIsrael ? 'israel' : 'diaspora',
+            id => {
+                hcalIsrael = id === 'israel';
+                try { localStorage.setItem('hcalIsrael', hcalIsrael ? '1' : '0'); } catch (e) { /* stockage indisponible */ }
                 hcalRender();
-            };
-            zone.appendChild(btn);
-        });
+            });
         parent.appendChild(zone);
         hcalPara(parent, t('tools.hcal_where_note'));
     }
