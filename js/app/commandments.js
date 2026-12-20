@@ -433,6 +433,8 @@ function appendSourceLinks(parent, str, screen) {
                 toolReturns.tanakh = screen;
                 tanakhOpenAt(seg.book, seg.chapter - 1, undefined, seg.from ? [seg.from - 1, seg.to - 1] : undefined);
             }));
+        } else if (seg.type === 'rambam' && typeof sefOpenChapter === 'function') {
+            parent.appendChild(cmdLink(seg.text, () => sefOpenChapter('rambam', seg.part, seg.chapter - 1, screen)));
         } else if (seg.type === 'source') {
             const s = seg.source;
             if (s.type === 'b' && typeof talmudOpenAt === 'function') parent.appendChild(cmdLink(seg.text, () => { openTool('talmud', screen); talmudOpenAt(s.id, s.label); }));
@@ -444,7 +446,21 @@ function appendSourceLinks(parent, str, screen) {
 // Un texte courant qui cite des versets, du Talmud ou de la Michna (« … (Deutéronome 8:8). ») : chaque référence reconnue devient un lien, le reste reste du texte.
 // Le nom du livre est cherché dans les mots qui précèdent le chapitre ; « Exode 32:11-14 et 34:1-10 » est lu d'un seul tenant.
 const PROSE_REF = /((?:[12] )?[A-ZÉ][\p{L}']*(?: (?:de|des|du|d'|[A-ZÉ][\p{L}']*))* \d+:\d+(?:[-–]\d+(?::\d+)?)?(?:(?: ; | et )(?:(?:[12] )?[A-ZÉ][\p{L}']*(?: [A-ZÉ][\p{L}']*)* )?\d+:\d+(?:[-–]\d+(?::\d+)?)?)*)/gu;
+// Le Rambam : « Rambam, lois de la Méguila 2:17 », « Maïmonide, Lois des Rois 11:4 », « Hilkhot Melakhim 12:2 », « Rambam, Téchouva 8:1 et 1:4 ». Il faut « Rambam »/« Maïmonide » ou « Lois »/« Hilkhot » devant le nom.
+const RAMBAM_REF = /(?:(?:Rambam|Maïmonide)(?:,\s*|\s+)(?:(?:Mishné|Michné|Mishneh) Torah,\s*)?[^\d;:()«»,]{2,50}?|(?:Lois|Hilkhot|Hilchot)\s+[^\d;:()«»,]{2,50}?)\s+\d+:\d+(?:[-–]\d+)?(?:(?:\s+et\s+|\s*;\s*)\d+:\d+(?:[-–]\d+)?)*/gu;
 function appendLinkedText(parent, text, screen) {
+    let last = 0, m;
+    RAMBAM_REF.lastIndex = 0;
+    while ((m = RAMBAM_REF.exec(text))) {
+        const label = m[0].replace(/\s+\d+:\d+.*$/, '');
+        if (CommandmentsCore.rambamPartOf(label) === null) continue;
+        appendBibleLinks(parent, text.slice(last, m.index), screen);
+        appendSourceLinks(parent, m[0], screen);
+        last = m.index + m[0].length;
+    }
+    appendBibleLinks(parent, text.slice(last), screen);
+}
+function appendBibleLinks(parent, text, screen) {
     const known = ref => !!CommandmentsCore.parseSources(ref)[0].type;   // la première référence doit être reconnue
     let last = 0, m;
     PROSE_REF.lastIndex = 0;

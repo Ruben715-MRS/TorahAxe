@@ -7,7 +7,7 @@
 // Les écrans où l'on ne lie rien : les lecteurs eux-mêmes (on y est déjà) et les jeux (un lien y gênerait la réponse).
 const REF_LINK_SKIP_SCREENS = [
     'screen-tool-tanakh', 'screen-torah-reader', 'screen-tool-michna', 'screen-tool-talmud', 'screen-tool-gemara', 'screen-tool-siddur', 'screen-tool-readings',
-    'screen-tool-commandments', 'screen-game', 'screen-lexgame', 'screen-review', 'screen-dailygame', 'screen-gemgame', 'screen-wheel'
+    'screen-tool-commandments', 'screen-tool-sefarim', 'screen-game', 'screen-lexgame', 'screen-review', 'screen-dailygame', 'screen-gemgame', 'screen-wheel'
 ];
 // Pas de lien dans un lien, un bouton, un champ, ni dans un élément qui réagit déjà au toucher (la ligne d'une liste, par exemple) ; `data-no-ref-links` l'interdit explicitement.
 const REF_LINK_SKIP_TAGS = /^(A|BUTTON|INPUT|TEXTAREA|SELECT|OPTION|SCRIPT|STYLE|SUMMARY|LABEL|CODE|PRE|TEXT|TSPAN|TITLE)$/;

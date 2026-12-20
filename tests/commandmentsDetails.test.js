@@ -165,6 +165,14 @@ test('sources des jeûnes : versets, Talmud et Michna sont des liens qui mènent
     assert.strictEqual(C.parseSources('Esdras 1:1')[0].chapter, 1);
     // Chroniques : un seul fichier ; 2 Chroniques 1 est le chapitre 30 du fichier.
     assert.deepStrictEqual([C.parseSources('1 Chroniques 29:1')[0].chapter, C.parseSources('2 Chroniques 36:22')[0].chapter], [29, 65]);
+    // Le Rambam : la partie du Michné Torah (rang dans data/sefarim/index.json), le chapitre et la halakha ; « Guide des égarés » n'est pas dans l'application.
+    const rb = src => C.parseSources(src).filter(s => s.type === 'rambam').map(s => [s.part, s.chapter, s.halakha]);
+    assert.deepStrictEqual(rb('Rambam, lois de ’Hanouka 3:1'), [[25, 3, 1]]);
+    assert.deepStrictEqual(rb('Maïmonide, Lois des Rois 11:4'), [[87, 11, 4]]);
+    assert.deepStrictEqual(rb('Rambam, Téchouva 8:1 et 1:4'), [[8, 8, 1], [8, 1, 4]]);
+    assert.deepStrictEqual(rb('Hilkhot Tum’at Tsaraat 1:1'), [[62, 1, 1]]);
+    assert.deepStrictEqual(rb('Rambam, Guide des égarés 1:1'), []);
+    assert.deepStrictEqual(rb('Rois 11:4'), []);   // sans « Rambam » ni « Lois », un nom seul ne suffit pas
     // Une référence sur deux chapitres : le premier chapitre, jusqu'à sa fin.
     const two = C.parseSources('Isaïe 55:6–56:8')[0];
     assert.deepStrictEqual([two.chapter, two.from, two.to > 1000], [55, 6, true]);
