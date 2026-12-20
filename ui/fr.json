@@ -9409,7 +9409,19 @@
     "minor_prayer_ashkenaze": "Usage ashkénaze : chacun ne dit 'Anénou qu'à Minha (Rema 565:3) ; à Minha, on lit aussi la haftara « Dirchou » (Isaïe 55:6–56:8).",
     "minor_who": "Le jeûne commence à l'aube : on peut manger avant, si l'on avait prévu en se couchant de se lever pour cela. Les femmes enceintes ou qui allaitent, les malades et les personnes âgées fragiles peuvent en être dispensés : demandez à votre rabbin. Les enfants ne jeûnent pas.",
     "tamouz_weeks": "Ce jeûne ouvre les Trois Semaines (Ben haMétsarim) : un deuil qui va en se renforçant jusqu'au 9 Av.",
-    "open_weeks": "Les règles des Trois Semaines ›"
+    "open_weeks": "Les règles des Trois Semaines ›",
+    "brief": "En bref :",
+    "more_tevet10_tri_title": "Les 8, 9 et 10 Tévet : trois « jours sombres »",
+    "more_tevet10_tri_intro": "La littérature rabbinique présente souvent ces trois dates comme une séquence de jours sombres.",
+    "more_tevet10_tri_1_lead": "8 Tévet · La Septante.",
+    "more_tevet10_tri_1": "Selon la tradition rabbinique (notamment la Meguilat Taanit et ses commentaires), c'est le jour où le roi ptolémaïque contraignit soixante-dix (ou soixante-douze) sages à traduire la Torah en grec. Même si la Septante est devenue un monument historique et culturel, la mémoire rabbinique y retient la crainte d'une altération du texte et de la précision de la Loi orale.",
+    "more_tevet10_tri_2_lead": "9 Tévet · Ezra le scribe.",
+    "more_tevet10_tri_2": "La tradition associe cette date à la disparition d'Ezra (Esdras) le scribe et, selon certaines sources, de Néhémie, figures majeures de la restauration religieuse et textuelle après l'exil de Babylone.",
+    "more_tevet10_tri_3_lead": "10 Tévet · Le siège de Jérusalem.",
+    "more_tevet10_tri_3": "Le point d'orgue historique et liturgique, qui ouvre l'engrenage vers la chute du premier Temple.",
+    "more_tevet10_other_title": "Autres mémoires rattachées au 10 Tévet",
+    "more_tevet10_other_1_lead": "Jour du Kaddish général (depuis 1949).",
+    "more_tevet10_other_1": "En Israël (et dans certaines communautés de la diaspora), la date est associée à la mémoire des victimes de la Shoah dont le jour exact du décès est inconnu, avec récitation du Kaddish et allumage de bougies commémoratives."
   },
   "hallah": {
     "title": "Calculer : faut-il prélever la hallah ?",

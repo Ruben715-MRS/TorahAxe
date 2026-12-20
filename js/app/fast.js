@@ -214,9 +214,35 @@ function fastRender() {
     }
 
     body.appendChild(fastEl('h3', 'han-h', t('fast.why')));
-    body.appendChild(fastEl('p', 'han-fr', t('tools.hcal_f_' + s.id + '_what')));
+    // Comme l'étude du 'Hafets 'Haïm : « En bref » (l'essentiel), puis, pour les jeûnes qui en ont un, le développement.
+    const brief = fastEl('p', 'han-fr fast-brief');
+    brief.append(fastEl('strong', '', t('fast.brief') + ' '), document.createTextNode(t('tools.hcal_f_' + s.id + '_what')));
+    body.appendChild(brief);
+    fastMore(body, s.id);
     body.appendChild(sourceLine('p', 'han-note', 'tools.hcal_source', t('tools.hcal_f_' + s.id + '_src'), 'screen-fast'));
     if (s.id === 'tamouz17') fastTamouzExtra(body);
+}
+
+// Le développement d'un jeûne, sous « En bref » : des parties (titre, introduction facultative, puis des points « titre en gras. texte »).
+// Les clés de ui/fr.json sont listées ici : un jeûne sans entrée n'a que son « En bref ».
+const FAST_MORE = {
+    tevet10: [
+        { title: 'fast.more_tevet10_tri_title', intro: 'fast.more_tevet10_tri_intro', items: [1, 2, 3].map(n => ['fast.more_tevet10_tri_' + n + '_lead', 'fast.more_tevet10_tri_' + n]) },
+        { title: 'fast.more_tevet10_other_title', items: [['fast.more_tevet10_other_1_lead', 'fast.more_tevet10_other_1']] }
+    ]
+};
+function fastMore(body, id) {
+    (FAST_MORE[id] || []).forEach(part => {
+        body.appendChild(fastEl('h4', 'fast-more-h', t(part.title)));
+        if (part.intro) body.appendChild(fastEl('p', 'han-fr', t(part.intro)));
+        const ul = fastEl('ul', 'fast-more');
+        part.items.forEach(([lead, text]) => {
+            const li = fastEl('li', '');
+            li.append(fastEl('strong', '', t(lead) + ' '), document.createTextNode(t(text)));
+            ul.appendChild(li);
+        });
+        body.appendChild(ul);
+    });
 }
 
 // Le 17 Tamouz : les cinq malheurs (Michna Taanit 4:6), ce qui change dans la prière selon le rite, qui jeûne, et l'entrée dans les Trois Semaines.
