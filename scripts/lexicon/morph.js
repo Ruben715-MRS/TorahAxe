@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// Génère data/lexicon/morph-torah.json : pour chaque mot écrit de la Torah, ses analyses grammaticales (Open Scriptures Hebrew Bible, morphhb, CC BY 4.0),
+// Génère data/lexicon/morph-<livre>.json (un fichier par livre de l'écran) : pour chaque mot écrit du livre, ses analyses grammaticales (Open Scriptures Hebrew Bible, morphhb, CC BY 4.0),
 // la plus fréquente d'abord ; et, pour les mots que cette liste laisse ambigus, la lecture notée à chaque place (verset, rang du mot). Format et lecture :
 // js/lexiconMorphCore.js. Les sources sont téléchargées une fois (scripts/dictionaries/lib/sources.js : DICO_SOURCES).
 //   node scripts/lexicon/morph.js
@@ -10,11 +10,19 @@ const S = require('../dictionaries/lib/sources');
 const M = require('../../js/lexiconMorphCore.js');
 const TorahCore = require('../../js/torahCore.js');
 
-const TORAH = S.BOOKS.slice(0, 5);
-const IDS = ['genesis', 'exode', 'levitique', 'nombres', 'deuteronome'];
+// Les livres comme l'écran les range (data/tanakh/<livre>.json) et leurs fichiers OSHB : Samuel, Rois, Chroniques, Esdras-Néhémie et les Douze sont en un seul livre à l'écran.
+const GROUPS = [
+    ['genesis', ['Gen']], ['exode', ['Exod']], ['levitique', ['Lev']], ['nombres', ['Num']], ['deuteronome', ['Deut']],
+    ['josue', ['Josh']], ['juges', ['Judg']], ['samuel', ['1Sam', '2Sam']], ['rois', ['1Kgs', '2Kgs']],
+    ['isaie', ['Isa']], ['jeremie', ['Jer']], ['ezechiel', ['Ezek']],
+    ['douze', ['Hos', 'Joel', 'Amos', 'Obad', 'Jonah', 'Mic', 'Nah', 'Hab', 'Zeph', 'Hag', 'Zech', 'Mal']],
+    ['psaumes', ['Ps']], ['proverbes', ['Prov']], ['job', ['Job']], ['cantique', ['Song']], ['ruth', ['Ruth']], ['lamentations', ['Lam']],
+    ['qohelet', ['Eccl']], ['esther', ['Esth']], ['daniel', ['Dan']], ['esdras', ['Ezra', 'Neh']], ['chroniques', ['1Chr', '2Chr']]
+];
 const MAX_ANALYSES = 3;
+const ONLY = process.argv.slice(2);   // pour n'en refaire que quelques-uns : node scripts/lexicon/morph.js genesis psaumes
 
-S.fetchSources(TORAH.length);
+S.fetchSources(S.BOOKS.length);
 
 // Un verset d'OSHB lu comme l'écran le lit : le qere à la place du ketiv.
 function verseWords(xml) {
@@ -46,46 +54,50 @@ function verseWords(xml) {
     return out;
 }
 
-const verses = {};   // 'genesis.0.0' → [{ key, an } | null]
-const forms = {};
-let words = 0, skipped = 0;
-TORAH.forEach(function (b, bi) {
-    const xml = fs.readFileSync(path.join(S.DIR, b[0] + '.xml'), 'utf8');
-    const re = /<verse osisID="([^"]+)">([\s\S]*?)<\/verse>/g;
-    let vm;
-    while ((vm = re.exec(xml))) {
-        const o = vm[1].split('.');
-        const list = verseWords(vm[2]);
-        verses[IDS[bi] + '.' + (Number(o[1]) - 1) + '.' + (Number(o[2]) - 1)] = list;
-        list.forEach(function (w) {
-            if (!w) { skipped++; return; }
-            words++;
-            const f = forms[w.key] || (forms[w.key] = {});
-            f[w.an] = (f[w.an] || 0) + 1;
-        });
-    }
-});
-const out = {};
-Object.keys(forms).sort().forEach(function (k) {
-    out[k] = Object.keys(forms[k]).sort(function (a, b) { return forms[k][b] - forms[k][a] || (a < b ? -1 : 1); }).slice(0, MAX_ANALYSES).join(' ');
-});
-const data = { v: 2, source: 'Open Scriptures Hebrew Bible (morphhb), CC BY 4.0', forms: out, verses: {} };
-
-// Les places : le texte de l'écran (data/tanakh/<livre>.json) est découpé comme à l'écran ; un verset dont le nombre de mots ne correspond pas à celui d'OSHB est laissé de côté.
-// On note un mot quand l'écran lui donnerait une autre lecture que la bonne : plusieurs sens affichés, ou une analyse qui n'est pas la première.
-let noted = 0, aligned = 0, misaligned = 0, mismatchWords = 0;
-IDS.forEach(function (id) {
+const total = { words: 0, aligned: 0, misaligned: 0, mismatch: 0, noted: 0, kb: 0, verses: 0 };
+GROUPS.forEach(function (group) {
+    const id = group[0];
+    if (ONLY.length && ONLY.indexOf(id) < 0) return;
     const book = JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/tanakh/' + id + '.json'), 'utf8'));
+    const verses = {};   // 'c.v' (depuis 0, chapitres de l'écran) → [{ key, an } | null]
+    const forms = {};
+    let words = 0, skipped = 0;
+    group[1].forEach(function (file, fi) {
+        const first = book.parts ? book.parts[fi].first : 0;
+        const xml = fs.readFileSync(path.join(S.DIR, file + '.xml'), 'utf8');
+        const re = /<verse osisID="([^"]+)">([\s\S]*?)<\/verse>/g;
+        let vm;
+        while ((vm = re.exec(xml))) {
+            const o = vm[1].split('.');
+            const list = verseWords(vm[2]);
+            verses[(first + Number(o[1]) - 1) + '.' + (Number(o[2]) - 1)] = list;
+            list.forEach(function (w) {
+                if (!w) { skipped++; return; }
+                words++;
+                const f = forms[w.key] || (forms[w.key] = {});
+                f[w.an] = (f[w.an] || 0) + 1;
+            });
+        }
+    });
+    const out = {};
+    Object.keys(forms).sort().forEach(function (k) {
+        out[k] = Object.keys(forms[k]).sort(function (a, b) { return forms[k][b] - forms[k][a] || (a < b ? -1 : 1); }).slice(0, MAX_ANALYSES).join(' ');
+    });
+    const data = { v: 3, source: 'Open Scriptures Hebrew Bible (morphhb), CC BY 4.0', book: id, forms: out, verses: {} };
+
+    // Les places : le texte de l'écran est découpé comme à l'écran ; un verset dont le nombre de mots ne correspond pas à celui d'OSHB est laissé de côté.
+    // On note un mot quand l'écran lui donnerait une autre lecture que la bonne : plusieurs sens affichés, ou une analyse qui n'est pas la première.
+    let noted = 0, aligned = 0, misaligned = 0, mismatchWords = 0;
     book.chapters.forEach(function (chapter, c) {
         chapter.forEach(function (verse, v) {
-            const osh = verses[id + '.' + c + '.' + v];
-            if (!osh) return;
+            const osh = verses[c + '.' + v];
+            if (!osh) { misaligned++; return; }
             const tokens = M.tokenize(TorahCore.ketivText(verse).replace(/[{}]/g, ''));
             if (tokens.length !== osh.length) { misaligned++; return; }
             aligned++;
             const items = [];
             tokens.forEach(function (tok, pos) {
-                const last = tok.split('־').pop();
+                const last = tok.split('\u05BE').pop();
                 const key = M.formKey(last);
                 const w = osh[pos];
                 if (!w || w.key !== key) { mismatchWords++; return; }
@@ -95,13 +107,14 @@ IDS.forEach(function (id) {
                 const shown = M.analyze(key, data);
                 if (idx !== 0 || (shown && shown.length > 1)) items.push(pos + '.' + M.hash(key) + '.' + idx);
             });
-            if (items.length) { data.verses[id + '.' + c + '.' + v] = items.join(' '); noted += items.length; }
+            if (items.length) { data.verses[c + '.' + v] = items.join(' '); noted += items.length; }
         });
     });
+    const dest = path.join(__dirname, '../../data/lexicon/morph-' + id + '.json');
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.writeFileSync(dest, JSON.stringify(data));
+    const kb = fs.statSync(dest).size / 1024;
+    console.log(id.padEnd(12), 'mots', String(words).padStart(6), 'formes', String(Object.keys(out).length).padStart(6), 'alignés', String(aligned).padStart(5) + '/' + (aligned + misaligned), 'mots différents', String(mismatchWords).padStart(4), 'notés', String(noted).padStart(5), Math.round(kb) + ' Ko');
+    total.words += words; total.aligned += aligned; total.misaligned += misaligned; total.mismatch += mismatchWords; total.noted += noted; total.kb += kb;
 });
-const dest = path.join(__dirname, '../../data/lexicon/morph-torah.json');
-fs.mkdirSync(path.dirname(dest), { recursive: true });
-fs.writeFileSync(dest, JSON.stringify(data));
-console.log('Mots analysés :', words, '; ignorés :', skipped, '; formes distinctes :', Object.keys(out).length);
-console.log('Versets alignés :', aligned, '; non alignés :', misaligned, '; mots différents dans un verset aligné :', mismatchWords, '; lectures notées :', noted);
-console.log('Fichier :', (fs.statSync(dest).size / 1024).toFixed(0), 'Ko');
+console.log('Total : mots', total.words, '; versets alignés', total.aligned, '/', total.aligned + total.misaligned, '; mots différents', total.mismatch, '; lectures notées', total.noted, ';', Math.round(total.kb), 'Ko');
