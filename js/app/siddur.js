@@ -3435,11 +3435,14 @@ function sdTahanounOff(id) {
     if (!sdCtx) return false;
     return base === 'minha-vidoui' ? sdMinhaNoTahanoun(sdCtx) : base === 'chacharit-vidoui' ? !!sdCtx.flags.noTachanun : false;
 }
-function sdTabIds() { return sdView.ids.filter(id => !sdTahanounOff(id)); }
+// Une section qui n'a ni onglet ni titre : elle se lit à la suite de la précédente, sous son titre. Dirchou suit Chouva Israël sous un seul titre « Haftara » (Minha des jeûnes).
+function sdUntitled(id) { return SiddurCore.parseRangeId(id).base === 'jeune-dirchou'; }
+function sdNoTab(id) { return sdTahanounOff(id) || sdUntitled(id); }
+function sdTabIds() { return sdView.ids.filter(id => !sdNoTab(id)); }
 function sdTabOf(id) {
     const at = sdView.ids.indexOf(id);
-    if (at < 0 || !sdTahanounOff(id)) return id;
-    for (let k = at - 1; k >= 0; k--) if (!sdTahanounOff(sdView.ids[k])) return sdView.ids[k];
+    if (at < 0 || !sdNoTab(id)) return id;
+    for (let k = at - 1; k >= 0; k--) if (!sdNoTab(sdView.ids[k])) return sdView.ids[k];
     return id;
 }
 // Minha sans Tahanoun : le jour est un jour sans Tahanoun, ou la veille d'un tel jour (le vendredi…) : le Tahanoun ne se dit alors que le matin.
@@ -4420,7 +4423,7 @@ function sdRenderSection(section) {
     }
     if (morning) box.dataset.weekdayReview = '';
     const banner = sdBannerFor(section.id);
-    if (sdView.ids.length > 1 && !banner && !sdTahanounOff(section.id)) {
+    if (sdView.ids.length > 1 && !banner && !sdNoTab(section.id)) {
         const head = sdEl('h4', 'sd-sec-head');
         head.appendChild(sdEl('span', '', section.fr));
         const he = sdEl('span', 'sd-sec-head-he', section.he);

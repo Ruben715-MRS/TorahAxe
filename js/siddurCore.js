@@ -576,7 +576,7 @@
     // Minha d'un jeûne public (séfarade) : Achré ; on sort le rouleau, lecture de Vayé'hal (sections de Minha de Ticha BéAv), les haftarot facultatives
     // (« Chouva Israël », repliée : l'usage séfarade est de ne pas la lire), on remet le rouleau, « Tikon téfilati », demi-Kaddich, l'Amida. Au jeûne d'Esther, après
     // la répétition, « Lamnatséa'h 'al ayélet hacha'har » avant le Kaddich « Yéhé chlama » (le reste est réglé dans l'affichage, d'après le jour).
-    var MINHA_FAST_TORAH = ['minha-achre@0-3', 'chacharit-tora@6-10', 'tichabav-minha-sefer-torah', 'tichabav-minha-haftara@0-8', 'jeune-dirchou', 'tichabav-minha-haftara@8-'];
+    var MINHA_FAST_TORAH = ['minha-achre@0-3', 'minha-achre@4-', 'chacharit-tora@1-10', 'tichabav-minha-sefer-torah', 'tichabav-minha-haftara@0-8', 'jeune-dirchou', 'tichabav-minha-haftara@8-'];
     function minhaFastFor(ids, occ, has, opts) {
         var fast = occ.filter(function (o) { return FAST_OCCASIONS.indexOf(o) >= 0; })[0];
         if (!fast || !opts || opts.rite !== 'sefarade') return null;
@@ -700,8 +700,9 @@
         'chacharit-vidoui@33-': { fr: 'Demi-Kaddich', he: 'חצי קדיש' },
         // Minha d'un jeûne public (MINHA_FAST_TORAH)
         'minha-achre@0-3': { fr: 'Achré', he: 'אשרי' },
-        'chacharit-tora@6-10': { fr: 'Sortie du Séfer Torah', he: 'הוצאת ספר תורה' },
-        'tichabav-minha-haftara@0-8': { fr: 'Haftara (selon l\'usage)', he: 'הפטרה' },
+        'minha-achre@4-': { fr: 'Demi-Kaddich', he: 'חצי קדיש' },
+        'chacharit-tora@1-10': { fr: 'Sortie du Séfer Torah', he: 'הוצאת ספר תורה' },
+        'tichabav-minha-haftara@0-8': { fr: 'Haftara', he: 'הפטרה' },
         'tichabav-minha-haftara@8-': { fr: 'Retour du Séfer Torah, Tikon téfilati', he: 'החזרת ספר תורה' },
         'minha-vidoui@0-21': { fr: 'Vidouï et Tahanoun', he: 'וידוי' },
         'chacharit-chir-chel-yom@21-22': { fr: 'Lamnatséa\'h \'al ayélet hacha\'har', he: 'למנצח על אילת השחר' },
