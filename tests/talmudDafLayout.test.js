@@ -37,15 +37,17 @@ plans.forEach(([tractate, label]) => {
         const page = T.pageOf(tr, label);
         assert.ok(page >= 0, 'amoud inconnu');
         ['G', 'R', 'T'].forEach(s => {
-            const flow = read(FILES[s] + tractate + '.json').pages[page];
-            const tokens = T.dafTokens(flow);
+            const pages = read(FILES[s] + tractate + '.json').pages;
+            const tok = pg => (pg >= 0 && pages[pg]) ? T.dafTokens(pages[pg]) : [];
+            const cur = tok(page), prev = tok(page - 1), next = tok(page + 1);
             const st = plan.streams[s];
-            assert.strictEqual(st.n, tokens.length, s + ' : nombre de mots du plan et des textes');
-            const lines = T.dafLines(st, tokens);
+            assert.strictEqual(st.n, cur.length, s + ' : nombre de mots du plan et des textes');
+            const lines = T.dafLines(st, prev.concat(cur, next), prev.length, cur.length);
             assert.ok(lines, s + ' : lignes');
-            let prev = 0;
-            st.lines.forEach(l => { assert.ok(l[3] >= prev && l[3] <= st.n, s + ' : rangs de premier mot croissants'); prev = l[3]; assert.ok(l[2] > l[1], s + ' : ligne de largeur positive'); });
-            assert.strictEqual(lines.reduce((n, l) => n + l.words.length, 0), st.n, s + ' : tous les mots sont placés');
+            let before = st.a;
+            st.lines.forEach(l => { assert.ok(l[3] >= before, s + ' : rangs de premier mot croissants'); before = l[3]; assert.ok(l[2] > l[1], s + ' : ligne de largeur positive'); });
+            assert.ok(st.e >= before, s + ' : fin de page après la dernière ligne');
+            assert.strictEqual(lines.reduce((n, l) => n + l.words.length, 0), st.e - st.a, s + ' : tous les mots de la page sont placés');
         });
     });
 });

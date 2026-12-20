@@ -270,13 +270,16 @@
         return tokens;
     }
 
-    // Les lignes d'un flux : pour chaque ligne du plan, ses mots (`words`) et ses bords ; null si le plan ne correspond pas aux textes (nombre de mots différent).
-    function dafLines(stream, tokens) {
-        if (!stream || !tokens || stream.n !== tokens.length) return null;
-        var lines = stream.lines;
+    // Les lignes d'un flux : pour chaque ligne du plan, ses mots (`words`) et ses bords. `ext` = les mots de l'amoud précédé de la fin de l'amoud précédent
+    // et suivi du début du suivant (Rachi et Tossafot débordent d'une page imprimée à l'autre) ; `base` = indice du premier mot de l'amoud dans `ext`, `n` = son nombre de mots.
+    // Les indices du plan sont relatifs au début de l'amoud (négatifs : mots de la page d'avant). null si le plan ne correspond pas aux textes.
+    function dafLines(stream, ext, base, n) {
+        if (!stream || !ext || stream.n !== n) return null;
+        var lines = stream.lines, a = stream.a || 0, e = stream.e == null ? n : stream.e;
+        if (base + a < 0 || base + e > ext.length) return null;
         return lines.map(function (l, k) {
-            var end = k + 1 < lines.length ? lines[k + 1][3] : tokens.length;
-            return { y: l[0], x0: l[1], x1: l[2], full: l[4] === 1, words: tokens.slice(l[3], Math.max(l[3], end)) };
+            var end = k + 1 < lines.length ? lines[k + 1][3] : e;
+            return { y: l[0], x0: l[1], x1: l[2], full: l[4] === 1, words: ext.slice(base + l[3], base + Math.max(l[3], end)) };
         });
     }
 

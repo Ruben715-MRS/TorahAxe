@@ -1,14 +1,24 @@
 'use strict';
-// L'analyse grammaticale de la Torah (data/lexicon/morph-torah.json, js/lexiconMorphCore.js) : le sens d'une forme entière, lu sur l'analyse d'OSHB.
+// L'analyse grammaticale du Tanakh (data/lexicon/morph-<livre>.json, js/lexiconMorphCore.js) : le sens d'une forme entière, lu sur l'analyse d'OSHB.
 const test = require('node:test');
 const assert = require('node:assert');
 const M = require('../js/lexiconMorphCore.js');
-const data = require('../data/lexicon/morph-torah.json');
+const fs = require('fs');
+const path = require('path');
+const DIR = path.join(__dirname, '../data/lexicon');
+const books = {};
+fs.readdirSync(DIR).filter(f => /^morph-.+\.json$/.test(f)).forEach(f => { books[f.slice(6, -5)] = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')); });
+// Les formes de tous les livres, la première lecture rencontrée gardée (pour les tests d'un mot) ; les places se testent livre par livre.
+const data = { v: 3, source: books.genesis.source, forms: {}, verses: {} };
+Object.keys(books).forEach(id => Object.keys(books[id].forms).forEach(k => { if (!data.forms[k]) data.forms[k] = books[id].forms[k]; }));
+const versesOf = () => Object.keys(books).reduce((all, id) => all.concat(Object.keys(books[id].verses).map(k => ({ id, k, items: books[id].verses[k] }))), []);
 
 const fr = word => { const r = M.analyze(word, data); return r ? r.map(x => x.fr) : null; };
 
 test('morph : les données sont complètes et citent leur source', () => {
+    assert.deepStrictEqual(Object.keys(books).length, 24);
     assert.ok(Object.keys(data.forms).length > 14000);
+    Object.keys(books).forEach(id => assert.strictEqual(books[id].book, id));
     assert.match(data.source, /CC BY 4\.0/);
     Object.keys(data.forms).forEach(k => assert.ok(/^[\u05B0-\u05BB\u05C7א-ת]+$/.test(k), k));
 });
@@ -76,7 +86,7 @@ test('morph : la cantillation, le maqaf et les mots inconnus', () => {
     assert.strictEqual(M.analyze('עָלֵינוּ', null), null);
 });
 
-test('morph : chaque analyse de la Torah se lit sans erreur (pas de rendu vide ni « undefined »)', () => {
+test('morph : chaque analyse du Tanakh se lit sans erreur (pas de rendu vide ni « undefined »)', () => {
     let read = 0, total = 0;
     Object.keys(data.forms).forEach(k => data.forms[k].split(' ').forEach(an => {
         total++;
@@ -89,39 +99,57 @@ test('morph : chaque analyse de la Torah se lit sans erreur (pas de rendu vide n
 test('morph : la place d\u2019un mot dans son verset lève l\u2019ambiguïté', () => {
     // Chaque lecture notée désigne une analyse qui existe, et l\u2019empreinte du mot correspond à sa forme.
     let checked = 0;
-    Object.keys(data.verses).forEach(k => data.verses[k].split(' ').forEach(item => {
+    versesOf().forEach(({ id, k, items }) => items.split(' ').forEach(item => {
         const [pos, h, idx] = item.split('.');
-        assert.ok(/^\d+$/.test(pos) && /^[0-9a-z]+$/.test(h) && /^[0-2]$/.test(idx), k + ' ' + item);
+        assert.ok(/^\d+\.\d+$/.test(k) && /^\d+$/.test(pos) && /^[0-9a-z]+$/.test(h) && /^[0-2]$/.test(idx), id + ' ' + k + ' ' + item);
         checked++;
     }));
-    assert.ok(checked > 10000);
-    assert.strictEqual(M.analyze('בְּנֵי', data, { book: 'genesis', c: 0, v: 0, pos: 99 })[0].fr, 'fils de');   // une place sans note : lecture ordinaire
+    assert.ok(checked > 25000);
+    assert.strictEqual(M.analyze('בְּנֵי', books.genesis, { book: 'genesis', c: 0, v: 0, pos: 99 })[0].fr, 'fils de');
+    // Le fichier d\u2019un livre ne répond pas pour une place d\u2019un autre livre.
+    const first = Object.keys(books.genesis.verses)[0].split('.');
+    assert.strictEqual(M.analyze('בְּנֵי', books.genesis, { book: 'exode', c: Number(first[0]), v: Number(first[1]), pos: 0 })[0].placed, undefined);   // une place sans note : lecture ordinaire
 });
 
 test('morph : une lecture notée remplace les deux sens ; une empreinte qui ne correspond pas est ignorée', () => {
     // Prend, dans les données, un mot dont l\u2019écran montrerait deux sens, et la lecture notée pour une de ses places.
     let found = null;
-    Object.keys(data.verses).some(k => data.verses[k].split(' ').some(item => {
+    const gen = books.genesis;
+    Object.keys(gen.verses).some(k => gen.verses[k].split(' ').some(item => {
         const [pos, h, idx] = item.split('.');
-        const [book, c, v] = k.split('.');
-        const keys = Object.keys(data.forms).filter(f => M.hash(f) === h && data.forms[f].split(' ').length > 1);
-        const key = keys.find(f => { const a = M.analyze(f, data); return a && a.length > 1; });
+        const [c, v] = k.split('.');
+        const keys = Object.keys(gen.forms).filter(f => M.hash(f) === h && gen.forms[f].split(' ').length > 1);
+        const key = keys.find(f => { const a = M.analyze(f, gen); return a && a.length > 1; });
         if (!key) return false;
-        found = { key, place: { book, c: Number(c), v: Number(v), pos: Number(pos) }, idx: Number(idx) };
+        found = { key, place: { book: 'genesis', c: Number(c), v: Number(v), pos: Number(pos) }, idx: Number(idx) };
         return true;
     }));
     assert.ok(found);
-    const plain = M.analyze(found.key, data);
-    const placed = M.analyze(found.key, data, found.place);
+    const plain = M.analyze(found.key, gen);
+    const placed = M.analyze(found.key, gen, found.place);
     assert.strictEqual(plain.length > 1, true);
     assert.strictEqual(placed.length, 1);
     assert.strictEqual(placed[0].placed, true);
     const wrong = Object.assign({}, found.place, { pos: found.place.pos + 1000 });
-    assert.strictEqual(M.analyze(found.key, data, wrong).length, plain.length);
+    assert.strictEqual(M.analyze(found.key, gen, wrong).length, plain.length);
 });
 
 test('morph : le découpage d\u2019un verset en mots', () => {
     assert.deepStrictEqual(M.tokenize(' בְּרֵאשִׁית בָּרָא אֱלֹהִים (פ)'), ['בְּרֵאשִׁית', 'בָּרָא', 'אֱלֹהִים']);
     assert.deepStrictEqual(M.tokenize('וַיְהִי־עֶרֶב ׀ וַיְהִי'), ['וַיְהִי', 'עֶרֶב', 'וַיְהִי']);
     assert.deepStrictEqual(M.tokenize(''), []);
+});
+
+test('morph : hors de la Torah, le badge de fréquence compte sur tout le Tanakh', () => {
+    const L = require('../js/lexiconCore.js');
+    assert.strictEqual(L.tanakhLevelOf(400), 3);
+    assert.strictEqual(L.tanakhLevelOf(399), 2);
+    assert.strictEqual(L.tanakhLevelOf(80), 2);
+    assert.strictEqual(L.tanakhLevelOf(79), 1);
+    assert.strictEqual(L.tanakhLevelOf(0), 0);
+    // Un mot absent de la Torah mais présent ailleurs a un niveau (la Torah le marque 0).
+    const absent = L.ENTRIES.find(e => e.level === 0 && e.occ >= 80);
+    assert.ok(absent && L.tanakhLevelOf(absent.occ) >= 2);
+    const fr = require('../ui/fr.json').tools;
+    [1, 2, 3].forEach(n => assert.match(fr['lexicon_badge_tanakh_' + n], /Tanakh/));
 });
