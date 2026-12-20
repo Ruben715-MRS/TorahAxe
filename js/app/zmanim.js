@@ -1150,6 +1150,7 @@ function zmDay(body) {
     const info = C.dayInfo(fixed, israel);
     const h = info.hebrew;
     const z = Z.zmanim(zmPlace, zmDate.year, zmDate.month, zmDate.day, zmOpts);
+    if (info.feasts.some(f => f.id === 'tichabav')) z.fastEnd = z.fastEndAv;   // Ticha Béav : pas le réglage des jeûnes mineurs
     const isToday = zmSameDay(zmDate, zmToday());
     const now = Clock.now();
     const fastDay = info.feasts.some(f => f.kind === 'fast');   // la fin des jeûnes ne s'affiche que les jours de jeûne

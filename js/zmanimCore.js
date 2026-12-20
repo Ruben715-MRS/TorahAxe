@@ -238,6 +238,8 @@
         out.shemaNight = solarEvent(place, y, m, d, -7.083, false);
         // Fin des jeûnes dérabanan (sauf Kippour) : par défaut la nuit des Guéonim (20 minutes zmaniyot après le coucher) ; avec fastEnd = 'stars', la sortie des étoiles choisie.
         out.fastEnd = o.fastEnd === 'stars' ? out.tzeit : at(place, y, m, d, { zm: 20 }, false, seaRise, seaSet);
+        // Ticha Béav n'est pas un jeûne mineur : sa fin ne suit pas le réglage fastEnd (toujours la nuit des Guéonim).
+        out.fastEndAv = at(place, y, m, d, { zm: 20 }, false, seaRise, seaSet);
         out.rabbenuTam = at(place, y, m, d, tam, false, seaRise, seaSet);
 
         if (seaRise !== null && seaSet !== null) {
@@ -307,7 +309,7 @@
     // Le sens d'arrondi de chaque horaire (voir l'en-tête) : prudence.
     var ROUNDING = {
         alot: 'ceil', misheyakir: 'ceil', netz: 'ceil', shemaMa: 'floor', shemaGra: 'floor', tefilaMa: 'floor', tefilaGra: 'floor',
-        chatzot: 'round', minchaGedola: 'ceil', minchaKetana: 'ceil', plag: 'ceil', plagMa: 'ceil', shemaNight: 'ceil', fastEnd: 'ceil', shkia: 'floor', minchaLate: 'floor', tzeit: 'ceil', rabbenuTam: 'ceil',
+        chatzot: 'round', minchaGedola: 'ceil', minchaKetana: 'ceil', plag: 'ceil', plagMa: 'ceil', shemaNight: 'ceil', fastEnd: 'ceil', fastEndAv: 'ceil', shkia: 'floor', minchaLate: 'floor', tzeit: 'ceil', rabbenuTam: 'ceil',
         chatzotLayla: 'round', candles: 'floor', havdalah: 'ceil'
     };
     function rounded(z, key) { return roundMinute(z[key], ROUNDING[key] || 'round'); }

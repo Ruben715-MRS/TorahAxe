@@ -30,7 +30,7 @@ function fastToday() {
             if (!place) return null;
             const g = CalendarYearCore.fixedToGregorian(f);
             const z = ZmanimCore.zmanim(place, g.year, g.month, g.day, opts);
-            return { alot: ZmanimCore.rounded(z, 'alot'), shkia: ZmanimCore.rounded(z, 'shkia'), fastEnd: ZmanimCore.rounded(z, 'fastEnd'), candles: ZmanimCore.rounded(z, 'candles'), havdalah: ZmanimCore.rounded(z, 'havdalah') };
+            return { alot: ZmanimCore.rounded(z, 'alot'), shkia: ZmanimCore.rounded(z, 'shkia'), fastEnd: ZmanimCore.rounded(z, 'fastEnd'), fastEndAv: ZmanimCore.rounded(z, 'fastEndAv'), candles: ZmanimCore.rounded(z, 'candles'), havdalah: ZmanimCore.rounded(z, 'havdalah') };
         };
         const s = FastCore.state({ fixed: fixed, israel: israel, now: now, zmanimOf: zmanimOf });
         return s ? Object.assign(s, { tz: place ? place.tz : null, now: now, today: fixed }) : null;

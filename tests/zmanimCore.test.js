@@ -148,3 +148,15 @@ test('fin des jeûnes mineurs : nuit des Guéonim par défaut, ou sortie des ét
     assert.strictEqual(stars.fastEnd, stars.tzeit);
     assert.strictEqual(stars.fastEnd, Z.zmanim(JLM, 2026, 3, 21).tzeit);
 });
+
+test('Ticha Béav : sa fin de jeûne ne suit pas le réglage des jeûnes mineurs', () => {
+    const FastCore = require('../js/fastCore.js'), C = require('../js/hebrewCalendarCore.js'), CY = require('../js/calendarYearCore.js');
+    const f = C.feastsOf(5786, false).find(x => x.id === 'tichabav');
+    const g = CY.fixedToGregorian(f.fixed);
+    const z = Z.zmanim(JLM, g.year, g.month, g.day, { fastEnd: 'stars' });
+    const def = Z.zmanim(JLM, g.year, g.month, g.day);
+    assert.strictEqual(z.fastEndAv, def.fastEndAv);
+    assert.notStrictEqual(z.fastEnd, z.fastEndAv);
+    const st = FastCore.state({ fixed: f.fixed, israel: false, now: 0, zmanimOf: () => ({ alot: 1, shkia: 2, fastEnd: 5, fastEndAv: 9 }) });
+    assert.strictEqual(st.end, 9);
+});

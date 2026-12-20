@@ -36,7 +36,7 @@
         var kippour = f.id === 'kippour', eveStart = kippour || f.id === 'tichabav';
         var zDay = zOf(f.fixed) || {}, zEve = eveStart ? (zOf(f.fixed - 1) || {}) : null;
         var start = kippour ? num(zEve.candles) : eveStart ? num(zEve.shkia) : num(zDay.alot);
-        var end = kippour ? num(zDay.havdalah) : num(zDay.fastEnd);
+        var end = kippour ? num(zDay.havdalah) : f.id === 'tichabav' && num(zDay.fastEndAv) !== null ? num(zDay.fastEndAv) : num(zDay.fastEnd);   // 9 Av : pas le réglage des jeûnes mineurs
         var now = o.now, phase;
         if (start === null || end === null) {
             start = end = null;

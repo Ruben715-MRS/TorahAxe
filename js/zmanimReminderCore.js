@@ -115,7 +115,7 @@
                 CUSTOM_KEYS.forEach(function (key) {
                     if (s.custom[key] === undefined) return;
                     if (key === 'fastEnd' && !ctxToday.fast) return;   // la fin du jeûne : seulement les jours de jeûne
-                    var time = Z.rounded(z, key);
+                    var time = Z.rounded(z, key === 'fastEnd' && ctxToday.fast === 'tichabav' ? 'fastEndAv' : key);   // 9 Av : pas le réglage des jeûnes mineurs
                     if (time === null) return;
                     push({ at: time - s.custom[key] * MIN, kind: 'custom', key: key, offset: s.custom[key], time: time });
                 });

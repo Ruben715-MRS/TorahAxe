@@ -402,10 +402,12 @@
             if (night === null) night = midnight + DAY_MS;
             bounds.push({ fixed: firstFixed + i + 1, start: night });
             if (i === 0 || i > days) continue;   // la veille et le lendemain du dernier jour ne servent qu'aux bornes
-            var fastDay = HC.dayInfo(firstFixed + i, israel).feasts.some(function (f) { return f.kind === 'fast'; });
+            var dayFeasts = HC.dayInfo(firstFixed + i, israel).feasts;
+            var fastDay = dayFeasts.some(function (f) { return f.kind === 'fast'; });
+            var tishaBav = dayFeasts.some(function (f) { return f.id === 'tichabav'; });   // 9 Av : pas le réglage des jeûnes mineurs
             ZMANIM.forEach(function (item) {
                 if (item.fastOnly && !fastDay) return;
-                var ms = Z.rounded(z, item.key);
+                var ms = Z.rounded(z, item.key === 'fastEnd' && tishaBav ? 'fastEndAv' : item.key);
                 if (ms === null || ms === undefined) return;
                 zmanim.push({ key: item.key, label: labels[item.key] || item.label, short: item.short, at: ms, time: Z.formatTime(ms, tz, 'fr'), day: dayKeyOf(civil) });
             });
