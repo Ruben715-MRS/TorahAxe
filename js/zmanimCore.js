@@ -148,7 +148,7 @@
     var MISHEYAKIR_OPINIONS = { deg11: 11, deg102: 10.2, alot6: 0 };   // alot6 : 6 minutes zmaniyot après l'aube (voir zmanim)
 
     // tzeit : la sortie des étoiles ; havdalah : la fin de Chabbat et des fêtes ; rabbenuTam : la nuit de Rabénou Tam.
-    var DEFAULTS = { elevation: 'yes', dawn: 'deg161', maBasis: 'deg161', tzeit: 'deg7083', havdalah: 'deg85', rabbenuTam: 'deg161', misheyakir: 'deg11', guedola: 'lahumra', chatzotLayla: 'chatzot12', candles: 'auto', minchaEnd: 'shkia' };
+    var DEFAULTS = { elevation: 'yes', dawn: 'deg161', maBasis: 'deg161', tzeit: 'deg7083', havdalah: 'deg85', fastEnd: 'gueonim', rabbenuTam: 'deg161', misheyakir: 'deg11', guedola: 'lahumra', chatzotLayla: 'chatzot12', candles: 'auto', minchaEnd: 'shkia' };
 
     // Les profils : un jeu d'opinions qui va ensemble, selon l'autorité suivie (fiche « Zmanim Diffusion », Siddour Maguen Avot).
     //  posen : les défauts (degrés sous l'horizon) ; ovadia : minutes zmaniyot (« proportionnelles ») et Minha Guedola une demi-heure zmanit après midi.
@@ -236,8 +236,8 @@
         out.tzeit = at(place, y, m, d, starsRule, false, seaRise, seaSet);
         // Début de la Chéma du soir : trois petites étoiles dispersées, 7,083° (fixe, comme sur la fiche Zmanim Diffusion). Même heure que `tzeit` au réglage par défaut.
         out.shemaNight = solarEvent(place, y, m, d, -7.083, false);
-        // Fin des jeûnes dérabanan (sauf Kippour) : 20 minutes zmaniyot après le coucher.
-        out.fastEnd = at(place, y, m, d, { zm: 20 }, false, seaRise, seaSet);
+        // Fin des jeûnes dérabanan (sauf Kippour) : par défaut la nuit des Guéonim (20 minutes zmaniyot après le coucher) ; avec fastEnd = 'stars', la sortie des étoiles choisie.
+        out.fastEnd = o.fastEnd === 'stars' ? out.tzeit : at(place, y, m, d, { zm: 20 }, false, seaRise, seaSet);
         out.rabbenuTam = at(place, y, m, d, tam, false, seaRise, seaSet);
 
         if (seaRise !== null && seaSet !== null) {

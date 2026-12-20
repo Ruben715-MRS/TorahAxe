@@ -139,3 +139,12 @@ test('Chéma du soir : null sans nuit (été à Tromsø)', () => {
     const tromso = { name: 'Tromsø', lat: 69.65, lon: 18.96, elevation: 0, tz: 'Europe/Oslo' };
     assert.strictEqual(Z.zmanim(tromso, 2026, 6, 21, {}).shemaNight, null);
 });
+
+test('fin des jeûnes mineurs : nuit des Guéonim par défaut, ou sortie des étoiles', () => {
+    const def = Z.zmanim(JLM, 2026, 3, 21);
+    const stars = Z.zmanim(JLM, 2026, 3, 21, { fastEnd: 'stars' });
+    assert.strictEqual(Z.DEFAULTS.fastEnd, 'gueonim');
+    assert.strictEqual(def.fastEnd, Z.zmanim(JLM, 2026, 3, 21, { fastEnd: 'gueonim' }).fastEnd);
+    assert.strictEqual(stars.fastEnd, stars.tzeit);
+    assert.strictEqual(stars.fastEnd, Z.zmanim(JLM, 2026, 3, 21).tzeit);
+});

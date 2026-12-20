@@ -72,6 +72,7 @@ const ZM_SETTINGS = [
     ['minchaEnd', ['shkia', 'zm135']],
     ['tzeit', ['deg7083', 'deg85', 'zm135', 'min30', 'min40', 'min42']],
     ['havdalah', ['deg85', 'deg7083', 'min30', 'min42', 'min50', 'min72']],
+    ['fastEnd', ['gueonim', 'stars']],
     ['rabbenuTam', ['deg161', 'prop72', 'min72']],
     ['chatzotLayla', ['chatzot12', 'stars6']],
     ['candles', ['auto', 15, 18, 20, 22, 30, 40]]
