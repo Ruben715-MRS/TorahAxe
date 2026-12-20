@@ -670,9 +670,13 @@ function talmudDafExactNode(tr, book, page, layout) {
         return talmudNode('p', 'tool-small', t('tools.torah_loading'));
     }
     const flows = { G: book.pages[page], R: comms[0].pages[page], T: comms[1].pages[page] };
+    const srcs = { G: book, R: comms[0], T: comms[1] };
     const lines = {};
     for (const s of ['G', 'R', 'T']) {
-        lines[s] = TalmudCore.dafLines(layout.streams[s], TalmudCore.dafTokens(flows[s]));
+        // mots de l'amoud, précédés de la page d'avant et suivis de la page d'après : la page imprimée déborde sur ses voisines
+        const take = pg => (pg >= 0 && srcs[s].pages[pg]) ? TalmudCore.dafTokens(srcs[s].pages[pg]) : [];
+        const cur = TalmudCore.dafTokens(flows[s]), prev = take(page - 1), next = take(page + 1);
+        lines[s] = TalmudCore.dafLines(layout.streams[s], prev.concat(cur, next), prev.length, cur.length);
         if (!lines[s]) return null;   // le plan ne correspond plus aux textes : on revient à la reconstruction
     }
     if (talmudDafZoom < 0) talmudDafZoom = window.innerWidth < 600 ? 2 : 0;
