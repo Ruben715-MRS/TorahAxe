@@ -1201,10 +1201,9 @@ div.home-card:active { background: var(--surface); }
 .quote-rem-time input[type=time] { min-height: 40px; padding: 4px 10px; border: 1px solid var(--border-soft); border-radius: 10px; background: var(--surface); color: var(--text-dark); font: inherit; }
 .quote-rem-time .settings-link-btn { width: auto; min-height: 40px; padding: 0 14px; }
 
-/* Android WebView : les flous d'arrière-plan (backdrop-filter) laissent des « tuiles fantômes » (cartes superposées, fragments de page) quand on défile, surtout dans Explorer.
-   On les retire sur Android et on rend les fonds en verre presque opaques pour que le texte en dessous ne transparaisse pas. */
-html.platform-android { --glass-bg: color-mix(in srgb, var(--surface) 96%, transparent); }
-html.platform-android *, html.platform-android *::before, html.platform-android *::after {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-}
+/* Android : les dessins vectoriels (SVG) des cartes d'Explorer (et de Jouer) laissaient des « tuiles fantômes » au défilement : titre absent, boutons ronds
+   recopiés au milieu de la page, cartes en double ou superposées. Mesuré sur l'émulateur Android (décembre 2026) : le défaut disparaît dès que ces SVG
+   sont masqués, et aussi quand chacun a sa propre couche de rendu (will-change) ; retirer les flous d'arrière-plan ou les ombres n'y
+   changeait rien. Chaque dessin a donc sa couche, sur Android seulement (classe posée par index.html) : l'apparence ne change pas. */
+html.platform-android .home-ex svg,
+html.platform-android .home-mini-ico svg { will-change: transform; }
