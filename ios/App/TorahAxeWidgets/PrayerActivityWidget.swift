@@ -104,12 +104,11 @@ private struct PrayerActivityTimer: View {
         Group {
             if context.isStale {
                 Text("00:00")
-            } else if context.state.urgent {
-                Text(timerInterval: context.attributes.countdownStart...context.attributes.deadline,
-                     pauseTime: context.attributes.deadline, countsDown: true, showsHours: false)
             } else {
+                // Un seul format pour tout le compte à rebours (minutes, puis secondes dans les dix dernières minutes) : il suit l'horloge
+                // de l'appareil de la même façon aux deux étapes. Text(timerInterval:) restait figé à « 60:00 » après le passage en alerte.
                 Text(.currentDate, format: .timer(countingDownIn: context.attributes.countdownStart..<context.attributes.deadline,
-                     showsHours: false, maxPrecision: .seconds(60)))
+                     showsHours: false, maxPrecision: context.state.urgent ? .seconds(1) : .seconds(60)))
             }
         }
         .foregroundStyle(Self.tint(context))

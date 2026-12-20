@@ -144,12 +144,8 @@ struct TefilaPriorityRectangular: View {
                 if counting {
                     if urgent { Image(systemName: "exclamationmark.circle").font(.caption.weight(.bold)) }
                     Group {
-                        if urgent {
-                            Text(timerInterval: range, pauseTime: prayer.endDate, countsDown: true, showsHours: false)
-                        } else {
-                            Text(.currentDate, format: .timer(countingDownIn: range.lowerBound..<range.upperBound,
-                                showsHours: false, maxPrecision: .seconds(60)))
-                        }
+                        Text(.currentDate, format: .timer(countingDownIn: range.lowerBound..<range.upperBound,
+                            showsHours: false, maxPrecision: urgent ? .seconds(1) : .seconds(60)))
                     }
                     .font(.title2.weight(.bold).monospacedDigit()).lineLimit(1).minimumScaleFactor(0.6)
                     .fixedSize(horizontal: true, vertical: false)
