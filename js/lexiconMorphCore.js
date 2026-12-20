@@ -121,17 +121,17 @@
         if (stemCode === main) return plain;
         var transitive = !base.refl && !INTRANSITIVE[base.inf];
         var mainActive = ACTIVE_STEMS[main] || main === 'h';
-        if (ACTIVE_STEMS[stemCode]) return ACTIVE_STEMS[main] || main === 'h' ? (stemCode !== 'q' && causativeOf(base) ? { verb: causativeOf(base), passive: false } : plain) : null;
+        if (ACTIVE_STEMS[stemCode]) return ACTIVE_STEMS[main] || main === 'h' ? (stemCode !== 'q' && causativeOf(base) ? { verb: causativeOf(base), passive: false, how: 'factitif' } : plain) : null;
         if (stemCode === 'h') {
             if (!ACTIVE_STEMS[main]) return null;
             var faire = parsed.filter(function (g) { return g.inf === 'faire' && g.rest && !g.refl; })[0];
-            if (faire) return { verb: faire, passive: false };
+            if (faire) return { verb: faire, passive: false, how: 'causatif' };
             var rendre = causativeOf(base);
-            if (rendre) return { verb: rendre, passive: false };
-            return { verb: { inf: 'faire', refl: false, rest: (base.inf + (base.rest ? ' ' + base.rest : '')).trim() }, passive: false };
+            if (rendre) return { verb: rendre, passive: false, how: 'factitif' };
+            return { verb: { inf: 'faire', refl: false, rest: (base.inf + (base.rest ? ' ' + base.rest : '')).trim() }, passive: false, how: 'causatif' };
         }
-        if (stemCode === 'N' || PASSIVE_STEMS[stemCode]) return mainActive && transitive ? { verb: base, passive: true } : null;
-        if (REFLEXIVE_STEMS[stemCode]) return ACTIVE_STEMS[main] && transitive ? { verb: { inf: base.inf, refl: true, rest: base.rest }, passive: false } : null;
+        if (stemCode === 'N' || PASSIVE_STEMS[stemCode]) return mainActive && transitive ? { verb: base, passive: true, how: 'passif' } : null;
+        if (REFLEXIVE_STEMS[stemCode]) return ACTIVE_STEMS[main] && transitive ? { verb: { inf: base.inf, refl: true, rest: base.rest }, passive: false, how: 'réfléchi' } : null;
         return null;
     }
 
@@ -206,7 +206,9 @@
             }
         }
         if (!out) return null;
-        return head.concat([out]);
+        var res = head.concat([out]);
+        res.how = spec.how || null;
+        return res;
     }
 
     function verbLabel(code) {
@@ -305,7 +307,7 @@
             result.label = verbLabel(code);
             var tense = code.charAt(2);
             var conj = conjugateVerb(entry, code, stem.strong, lead, def, suffixWho, ctx);
-            if (conj) { result.conjugated = true; words = conj; }
+            if (conj) { result.conjugated = true; result.voice = conj.how || null; words = conj; }
             else words = (tense === 'w' || tense === 'q' ? [] : tense === 'c' ? lead.map(function (x) { return x === '\u00e0' ? 'pour' : x; }) : lead).concat([base]);
             if (suffixWho && !conj) words.push('+ ' + Suffix.OBJECTS[suffixWho]);
         } else if (kind === 'N') {

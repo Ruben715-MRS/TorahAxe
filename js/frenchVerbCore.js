@@ -437,7 +437,7 @@
             var pp = f.pp;
             var ppForm = auxName === 'être' && !(v.refl && INVARIABLE_REFL[v.inf]) ? ppAgree(pp, gender, plural) : pp;
             // Avec « avoir », le participe s'accorde avec le complément qui le précède : « elle l'a donnée », « ils les ont achevés ».
-            if (auxName === 'avoir' && obj && OBJ_GN[spec.obj]) ppForm = ppAgree(pp, OBJ_GN[spec.obj][0], OBJ_GN[spec.obj][1]);
+            if (auxName === 'avoir' && obj && OBJ_GN[spec.obj] && !(v.inf === 'faire' && v.rest)) ppForm = ppAgree(pp, OBJ_GN[spec.obj][0], OBJ_GN[spec.obj][1]);
             var clitic = v.refl ? REFL[p] : obj;
             var c = clitic ? elide(clitic, a) : null;
             parts = [fixedSubject || elide(subj, c || a), c, a, ppForm, tail];
