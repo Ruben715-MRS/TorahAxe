@@ -19,6 +19,7 @@
     var DATA = typeof module === 'object' && typeof module.exports === 'object' ? require('./commandments613Data.js') : Commandments613Data;
     var DETAILS = typeof module === 'object' && typeof module.exports === 'object' ? require('./commandmentsDetailsData.js') : CommandmentsDetailsData;
     var SOURCES = typeof module === 'object' && typeof module.exports === 'object' ? require('./commandmentsSourcesData.js') : CommandmentsSourcesData;
+    var ZOHAR = typeof module === 'object' && typeof module.exports === 'object' ? require('./zoharCore.js') : ZoharCore;
     var SANCTIONS = typeof module === 'object' && typeof module.exports === 'object' ? require('./commandmentsSanctionsData.js') : CommandmentsSanctionsData;
 
     // Treize éléments, identifiants préfixés : f1…f13, i1…i13, m1…m13.
@@ -419,6 +420,9 @@
     var ROMAN = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
     function workRefOf(text) {
         var s = String(text).trim();
+        // Le Zohar, par tome et page classique, ou par parasha et page (js/zoharCore.js) : le lien ouvre le chapitre où commence la page.
+        var z = /^Zohar\b/.test(s) ? ZOHAR.refOf(s) : null;
+        if (z) return { book: 'zohar', part: z.part, chapter: z.chapter };
         for (var i = 0; i < WORK_FORMS.length; i++) {
             var m = WORK_FORMS[i][0].exec(s);
             if (!m) continue;
