@@ -104,3 +104,20 @@ test('suffixe : chaque forme rendue est complète', () => {
         });
     });
 });
+
+test('genre français des noms rares : peu de noms restent sans genre, et le genre est juste pour des mots sûrs', () => {
+    const L = require('../js/lexiconCore.js');
+    const S = require('../js/lexiconSuffixCore.js');
+    const isNoun = e => /^nom(?: (?:m\.|f\.|m\. pl\.|m\. ou f\.))?$/.test(e.pos);
+    let occ = 0, unknown = 0;
+    L.ENTRIES.filter(isNoun).forEach(e => {
+        const f = S.nounForm(e, false);
+        if (!f) return;
+        occ += e.occ;
+        if (S.genderOf(e, f.base) === '?') unknown += e.occ;
+    });
+    assert.ok(unknown / occ < 0.01, 'part des occurrences sans genre : ' + (unknown / occ));
+    const gender = noun => S.genderOf({ strong: 'H0', occ: 3 }, noun);
+    ['concubine', 'étincelle', 'toison', 'fureur', 'douceur', 'prostitution', 'ânesse', 'jeune brebis', 'peau', 'image'].forEach(w => assert.strictEqual(gender(w), 'f', w));
+    ['forgeron', 'serment', 'visage', 'loup', 'roi', 'jeune lion', 'grand monstre marin', 'pain sans levain', 'labeur', 'chérubin'].forEach(w => assert.strictEqual(gender(w), 'm', w));
+});
