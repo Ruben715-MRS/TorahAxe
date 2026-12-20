@@ -209,7 +209,7 @@
     // La lecture notée pour ce mot à cette place : `place` = { book, c, v, pos } (livre, chapitre et verset comptés depuis 0, rang du mot dans le verset) ; l'indice de l'analyse
     // dans la liste de la forme, ou -1 (rien de noté, ou la place ne correspond pas à ce mot).
     function placed(data, place, key) {
-        var list = data.verses && place ? data.verses[place.book + '.' + place.c + '.' + place.v] : null;
+        var list = data.verses && place && (!data.book || data.book === place.book) ? data.verses[place.c + '.' + place.v] : null;
         if (!list) return -1;
         var h = hash(key);
         var found = -1;

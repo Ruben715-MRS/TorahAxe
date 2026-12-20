@@ -21,16 +21,22 @@ const READER_LOOKUPS = {
     }
 };
 const readerLookupState = {};
-// L'analyse grammaticale de la Torah (data/lexicon/morph-torah.json, js/lexiconMorphCore.js) : chargée au premier toucher, puis la fiche se met à jour. null : pas encore ; false : en cours ou indisponible.
-let readerLookupMorphData = null;
-function readerLookupLoadMorph() {
-    if (readerLookupMorphData) return Promise.resolve(readerLookupMorphData);
-    return fetch('data/lexicon/morph-torah.json')
-        .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
-        .then(data => { readerLookupMorphData = data; return data; })
-        .catch(() => false);
+// L'analyse grammaticale du Tanakh (data/lexicon/morph-<livre>.json, js/lexiconMorphCore.js) : le fichier du livre ouvert est chargé au premier toucher, puis la fiche se met à jour.
+// livre -> données ; false : indisponible (le livre n'a pas d'analyse : les règles des suffixes prennent le relais).
+const readerLookupMorphData = {};
+const readerLookupMorphPending = {};
+function readerLookupMorphBook() {
+    return typeof tanakhState !== 'undefined' && tanakhState.book ? tanakhState.book : null;
 }
-let readerLookupMorphAsked = false;   // lecteur -> { on, word } : la case cochée, et le mot de la fiche ouverte
+function readerLookupLoadMorph(book) {
+    if (readerLookupMorphData[book] !== undefined) return Promise.resolve(readerLookupMorphData[book]);
+    if (readerLookupMorphPending[book]) return readerLookupMorphPending[book];
+    readerLookupMorphPending[book] = fetch('data/lexicon/morph-' + book + '.json')
+        .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+        .then(data => { readerLookupMorphData[book] = data; return data; })
+        .catch(() => { readerLookupMorphData[book] = false; return false; });
+    return readerLookupMorphPending[book];
+}
 
 function readerLookupStoredOn(cfg) {
     const fallback = cfg.defaultOn !== false;
@@ -154,16 +160,16 @@ function readerLookupOpen(id, word, range, place) {
     // Une préposition ou un nom avec suffixe (עָלֵינוּ « sur nous ») : la forme entière d'abord, à la place du mot de base seul ; le Siddour garde son glossaire.
     // Dans la Torah, l'analyse grammaticale d'abord ; sinon les règles des suffixes. Un mot tel qu'il est au dictionnaire garde sa fiche habituelle.
     let forms = null;
+    const morphBook = cfg.morph ? readerLookupMorphBook() : null;
     if (!cfg.lookup) {
-        const morph = cfg.morph && readerLookupMorphData && typeof LexiconMorph !== 'undefined' ? LexiconMorph.analyze(word, readerLookupMorphData, place) : null;
+        const morphData = cfg.morph && morphBook ? readerLookupMorphData[morphBook] : null;
+        const morph = morphData && typeof LexiconMorph !== 'undefined' ? LexiconMorph.analyze(word, morphData, place) : null;
         if (morph) forms = morph[0].bare ? null : morph;
         else if (typeof LexiconSuffix !== 'undefined') forms = LexiconSuffix.analyze(word);
     }
-    if (cfg.morph && !readerLookupMorphData && !readerLookupMorphAsked) {
-        readerLookupMorphAsked = true;
-        readerLookupLoadMorph().then(data => {
-            readerLookupMorphAsked = !!data;
-            if (data && readerLookupState[id].word === word) readerLookupOpen(id, word, range, place);
+    if (morphBook && readerLookupMorphData[morphBook] === undefined) {
+        readerLookupLoadMorph(morphBook).then(data => {
+            if (data && readerLookupState[id].word === word && readerLookupMorphBook() === morphBook) readerLookupOpen(id, word, range, place);
         });
     }
     readerLookupState[id].dictWord = forms && forms[0].entry ? forms[0].entry.he : null;
