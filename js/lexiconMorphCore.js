@@ -124,7 +124,10 @@
         H6779h: 'faire germer', H3238h: 'opprimer', H2421h: 'faire vivre', H7999h: 'payer', H7043h: 'alléger', H2717h: 'dévaster', H4591h: 'diminuer', H6663h: 'justifier',
         H3243h: 'allaiter', H1869h: 'faire marcher', H1361h: 'élever', H3557h: 'contenir',
         H6908N: 'se rassembler', H5641N: 'se cacher', H5080N: 'être dispersé', H6485N: 'être recensé', H6950N: 'se rassembler', H1692h: 'attacher', H3867N: 'se joindre',
-        H3582N: 'être anéanti', H914N: 'se séparer', H8252h: 'apaiser', H2498h: 'faire changer', H5782h: 'réveiller', H8199N: 'plaider'
+        H3582N: 'être anéanti', H914N: 'se séparer', H8252h: 'apaiser', H2498h: 'faire changer', H5782h: 'réveiller', H8199N: 'être jugé',
+        H6887h: 'opprimer', H2181h: 'prostituer', H3867h: 'prêter', H5197h: 'faire couler', H7481h: 'tonner', H1875N: 'se laisser consulter', H5595N: 'être emporté',
+        H3474p: 'redresser', H1197h: 'allumer', H5647h: 'asservir', H7901h: 'coucher', H2102h: 'agir avec arrogance', H7280h: 'apaiser', H6437h: 'tourner',
+        H887h: 'rendre odieux', H3885h: 'loger', H2505h: 'flatter', H6279N: 'se laisser fléchir'
     };
 
     // Le verbe français et sa voix pour une forme (binyan) d'un verbe du dictionnaire : { verb: { inf, refl, rest }, passive } ou null quand on ne sait pas. Le mot du dictionnaire dit le sens
