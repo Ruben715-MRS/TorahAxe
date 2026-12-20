@@ -17,7 +17,7 @@ let trZoomIdx = 3;
 let trBoxes = {};
 let trSelected = '';
 const TR_SCOPES = ['avot', 'tannaim', 'amoraim', 'moyenage', 'all'];
-let trScope = 'amoraim';
+let trScope = 'all';
 // La chaîne (Pirké Avot, Michna, amoraïm) et la Hassidout sont deux écrans séparés : chacun a ses identifiants (tr- ou hd-) et son domaine.
 let trDomain = 'sages';
 let trPrefix = 'tr-';
@@ -103,7 +103,7 @@ function trName(p) { return trLang === 'he' ? p.he : p.fr; }
 function toolTransmissionInit() {
     trDomain = 'sages';
     trPrefix = 'tr-';
-    try { const sv = localStorage.getItem('transmissionScope'); trScope = TR_SCOPES.includes(sv) ? sv : 'amoraim'; } catch (e) { trScope = 'amoraim'; }
+    try { const sv = localStorage.getItem('transmissionScope'); trScope = TR_SCOPES.includes(sv) ? sv : 'all'; } catch (e) { trScope = 'all'; }
     trBindOnce();
     trToggleHelp(false);
     trSelected = '';
