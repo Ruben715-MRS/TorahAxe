@@ -548,7 +548,7 @@ function hcalFeastRow(f, isNext, isNow) {
         hcalPara(content, t('tools.hcal_shifted', { date: ruleDate }), 'tool-small hcal-shifted');
     }
     hcalPara(content, t('tools.hcal_f_' + f.id + '_what'));
-    hcalPara(content, t('tools.hcal_source', { src: t('tools.hcal_f_' + f.id + '_src') }), 'tool-small hcal-source');
+    content.appendChild(sourceLine('p', 'tool-small hcal-source', 'tools.hcal_source', t('tools.hcal_f_' + f.id + '_src'), 'screen-tool-hebrew-calendar'));
     // L'événement que la fête rappelle (la sortie d'Égypte, le don de la Torah, la destruction du Temple…), sur la grande frise.
     const chr = hcalEl('div', 'gen-actions');
     content.appendChild(chr);

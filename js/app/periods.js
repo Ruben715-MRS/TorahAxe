@@ -270,12 +270,19 @@ function perRenderDetail(body) {
             const row = perNode('div', 'tool-row per-day');
             row.appendChild(perNode('strong', '', d.fr));
             row.appendChild(perNode('span', 'per-note', d.text));
-            if (d.src) row.appendChild(perNode('small', 'per-src', t('tools.per_src', { src: d.src })));
+            if (d.src) row.appendChild(perSrcEl(d.src));
             rows.appendChild(row);
         });
         body.appendChild(rows);
     }
     body.appendChild(perNode('p', 'tool-small per-disclaimer', t('tools.per_disclaimer')));
+}
+
+// La ligne Source d'une règle ; pour les jeûnes (Yom Kippour, jeûnes mineurs, Ticha BéAv), les versets, le Talmud et la Michna sont des liens.
+const PER_LINKED_SOURCES = ['kippour', 'jeunes', 'tichabav'];
+function perSrcEl(src) {
+    if (PER_LINKED_SOURCES.indexOf(perState.id) !== -1 && typeof sourceLine === 'function') return sourceLine('small', 'per-src', 'tools.per_src', src, 'screen-tool-periods');
+    return perNode('small', 'per-src', t('tools.per_src', { src: src }));
 }
 
 // Une règle : le statut (symbole et mot : jamais la couleur seule), l'énoncé, la précision, l'usage des autres rites, la source.
@@ -297,7 +304,7 @@ function perRule(item) {
         const line = perNode('small', 'per-others', t('tools.per_others') + ' — ' + t('tools.per_other_line', { rites: names, status: st ? st.fr.toLowerCase() : '' }) + (o.note ? ' (' + o.note + ')' : ''));
         row.appendChild(line);
     });
-    if (item.src) row.appendChild(perNode('small', 'per-src', t('tools.per_src', { src: item.src })));
+    if (item.src) row.appendChild(perSrcEl(item.src));
     return row;
 }
 

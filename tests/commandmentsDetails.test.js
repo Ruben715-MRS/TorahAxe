@@ -128,3 +128,37 @@ test('613 liens : le Talmud de Jérusalem renvoie vers Sefaria', () => {
     assert.strictEqual(n, 13);
     assert.ok(tools.cmd_sefaria_open);
 });
+
+test('sources des jeûnes : versets, Talmud et Michna sont des liens qui mènent à un texte qui existe', () => {
+    const fr = JSON.parse(fs.readFileSync(__dirname + '/../ui/fr.json', 'utf8'));
+    const tools = fr.tools || fr;
+    const srcs = Object.keys(tools).filter(k => /^hcal_f_(guedalia|tevet10|esther|tamouz17|tichabav|kippour)_src$/.test(k)).map(k => tools[k]);
+    srcs.push(fr.fast ? fr.fast.tamouz_five_src : 'Michna Taanit 4:6 ; Taanit 28b');
+    assert.ok(srcs.length >= 6);
+    let verses = 0, talmud = 0;
+    srcs.forEach(src => {
+        const segs = C.parseSources(src);
+        assert.strictEqual(segs.map(s => s.text).join(''), src, src);
+        segs.forEach(s => {
+            if (s.type === 'verse') {
+                verses++;
+                const book = JSON.parse(fs.readFileSync(__dirname + '/../data/tanakh/' + s.book + '.json', 'utf8'));
+                const ch = book.chapters[s.chapter - 1];
+                assert.ok(ch, src + ' : ' + s.text);
+                if (s.from) {
+                    const verses = ch.hebrew || ch.he || ch.verses || ch;
+                    assert.ok(Array.isArray(verses) && s.to <= verses.length, src + ' : ' + s.text);
+                }
+            } else if (s.type === 'source') {
+                talmud++;
+                const dir = s.source.type === 'm' ? 'michna' : 'talmud';
+                assert.ok(fs.existsSync(__dirname + '/../data/' + dir + '/' + s.source.id + '.json'), s.text);
+            }
+        });
+    });
+    assert.ok(verses >= 8 && talmud >= 4);
+    assert.strictEqual(C.parseSources('Zacharie 8:19')[0].book, 'douze');
+    assert.strictEqual(C.parseSources('Zacharie 8:19')[0].chapter, 58);
+    assert.strictEqual(C.parseSources('2 Rois 25:1')[0].chapter, 47);
+    assert.strictEqual(C.parseSources('Choulhan Aroukh, Ora’h ’Haïm 549-550 et 566').filter(s => s.type).length, 0);
+});

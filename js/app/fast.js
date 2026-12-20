@@ -215,7 +215,7 @@ function fastRender() {
 
     body.appendChild(fastEl('h3', 'han-h', t('fast.why')));
     body.appendChild(fastEl('p', 'han-fr', t('tools.hcal_f_' + s.id + '_what')));
-    body.appendChild(fastEl('p', 'han-note', t('tools.hcal_source', { src: t('tools.hcal_f_' + s.id + '_src') })));
+    body.appendChild(sourceLine('p', 'han-note', 'tools.hcal_source', t('tools.hcal_f_' + s.id + '_src'), 'screen-fast'));
     if (s.id === 'tamouz17') fastTamouzExtra(body);
 }
 
@@ -226,7 +226,7 @@ function fastTamouzExtra(body) {
     const ol = fastEl('ol', 'fast-five');
     for (let i = 1; i <= 5; i++) ol.appendChild(fastEl('li', '', t('fast.tamouz_five_' + i)));
     body.appendChild(ol);
-    body.appendChild(fastEl('p', 'han-note', t('tools.hcal_source', { src: t('fast.tamouz_five_src') })));
+    body.appendChild(sourceLine('p', 'han-note', 'tools.hcal_source', t('fast.tamouz_five_src'), 'screen-fast'));
     const box = fastEl('div', 'fast-times chavouot-rite');
     box.appendChild(fastEl('p', 'pessah-times-title', t('fast.minor_prayer_title')));
     box.appendChild(fastEl('p', '', t('fast.minor_prayer')));

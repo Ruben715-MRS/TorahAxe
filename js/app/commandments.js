@@ -424,6 +424,34 @@ function appendVerseLinks(parent, ref) {
     });
 }
 
+// Une ligne de sources (versets, Talmud, Michna) dont chaque morceau reconnu est un lien : le verset s'ouvre dans le Tanakh (chapitre, versets marqués), l'amoud dans
+// le Talmud, la michna dans la Michna. `screen` : l'écran où le retour ramène. Le reste (Choulhan Aroukh, Rema…) garde son texte.
+function appendSourceLinks(parent, str, screen) {
+    CommandmentsCore.parseSources(str).forEach(seg => {
+        if (seg.type === 'verse' && typeof tanakhOpenAt === 'function') {
+            parent.appendChild(cmdLink(seg.text, () => {
+                toolReturns.tanakh = screen;
+                tanakhOpenAt(seg.book, seg.chapter - 1, undefined, seg.from ? [seg.from - 1, seg.to - 1] : undefined);
+            }));
+        } else if (seg.type === 'source') {
+            const s = seg.source;
+            if (s.type === 'b' && typeof talmudOpenAt === 'function') parent.appendChild(cmdLink(seg.text, () => { openTool('talmud', screen); talmudOpenAt(s.id, s.label); }));
+            else if (s.type === 'm' && typeof michnaOpenAt === 'function') parent.appendChild(cmdLink(seg.text, () => michnaOpenAt(s.id, s.chapter, s.mishna, screen)));
+            else parent.appendChild(document.createTextNode(seg.text));
+        } else parent.appendChild(document.createTextNode(seg.text));
+    });
+}
+// La ligne Source : (la phrase vient de la clé i18n, avec {src}) : un paragraphe dont les sources sont des liens.
+function sourceLine(tag, className, key, str, screen) {
+    const p = document.createElement(tag);
+    if (className) p.className = className;
+    const [before, after] = t(key, { src: '\u0000' }).split('\u0000');
+    p.appendChild(document.createTextNode(before));
+    appendSourceLinks(p, str, screen);
+    p.appendChild(document.createTextNode(after || ''));
+    return p;
+}
+
 // Une source talmudique : l'amoud dans le Talmud (« Chabbat 21a ») ou le chapitre et la michna dans la Michna (« Michna Péa 7:2 »).
 function openSource(source) {
     if (source.type === 'b' && typeof talmudOpenAt === 'function') {

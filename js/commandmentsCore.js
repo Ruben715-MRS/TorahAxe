@@ -361,6 +361,44 @@
         });
     }
 
+    // Les autres livres du Tanakh cités dans les sources (jeûnes) : nom français → [identifiant du lecteur, décalage du chapitre]. Les livres en parties (Rois, les Douze)
+    // numérotent leurs chapitres d'un seul tenant : Zacharie 8 est le chapitre 50 + 8 du fichier douze (même décalage que `parts[].first` de data/tanakh/<id>.json).
+    var OTHER_BOOKS = {
+        '1 Rois': ['rois', 0], '2 Rois': ['rois', 22], 'Isaïe': ['isaie', 0], 'Jérémie': ['jeremie', 0], 'Ézéchiel': ['ezechiel', 0],
+        'Zacharie': ['douze', 50], 'Esther': ['esther', 0], 'Lamentations': ['lamentations', 0], 'Daniel': ['daniel', 0], 'Ruth': ['ruth', 0], 'Psaumes': ['psaumes', 0],
+        'livre des Lamentations': ['lamentations', 0]
+    };
+    // Une source qui mêle versets, Talmud et Michna (Zacharie 8:19 ; Jérémie 40-41 ; Roch Hachana 18b, Lévitique 16:31 et 23:28-32) → des morceaux dans l'ordre,
+    // séparateurs compris : { text } (texte seul), { text, type: 'verse', book, chapter (1 = premier du livre), from?, to? } ou { text, type: 'source', source (parseSource) }.
+    // Un morceau sans nom de livre (23:26-32) garde le livre du précédent ; Yoma 73b-74a mène à la première page.
+    function parseSources(str) {
+        var book = null;
+        return String(str).split(/(\s*;\s*|\s+et\s+)/).filter(function (p) { return p !== ''; }).map(function (part) {
+            if (/^\s*;\s*$|^\s+et\s+$/.test(part)) return { text: part };
+            var m = /^(?:(.+?)\s+)?(\d+):(\d+)(?:-(\d+))?(?:,\d+)*$/.exec(part), c = /^(.+?)\s+(\d+)(?:-\d+)?$/.exec(part);
+            var name = m ? m[1] : c ? c[1] : /^livre des Lamentations$/.test(part) ? part : null;
+            if (name) {
+                var place = BOOK_IDS[name] ? [BOOK_IDS[name], 0] : OTHER_BOOKS[name];
+                if (!place) {
+                    book = null;
+                    var src = parseSource(part.replace(/^(.+ \d+[ab])-\d+[ab]$/, '$1'));
+                    return src && src.type !== 'y' ? { text: part, type: 'source', source: src } : { text: part };
+                }
+                book = place;
+            } else if (!m) {
+                var s2 = parseSource(part.replace(/^(.+ \d+[ab])-\d+[ab]$/, '$1'));
+                if (s2 && s2.type !== 'y') { book = null; return { text: part, type: 'source', source: s2 }; }
+                return { text: part };
+            }
+            if (!book) return { text: part };
+            if (m) {
+                var from = parseInt(m[3], 10);
+                return { text: part, type: 'verse', book: book[0], chapter: book[1] + parseInt(m[2], 10), from: from, to: m[4] ? parseInt(m[4], 10) : from };
+            }
+            return { text: part, type: 'verse', book: book[0], chapter: book[1] + (c ? parseInt(c[2], 10) : 1) };
+        });
+    }
+
     // Le nom français d'un traité (tel qu'il est dans js/commandmentsSourcesData.js) → identifiant des lecteurs du Talmud et de la Michna.
     var TRACTATE_IDS = {
         "'Haguiga": 'chagigah',
@@ -369,6 +407,8 @@
         'Arakhin': 'arakhin',
         'Avoda Zara': 'avodah-zarah',
         'Avot': 'avot',
+        'Taanit': 'taanit',
+        'Rosh Hachana': 'rosh-hashanah',
         'Bava Batra': 'bava-batra',
         'Bava Kama': 'bava-kamma',
         'Bava Métsia': 'bava-metzia',
@@ -452,6 +492,6 @@
         getSet: getSet, itemsOf: itemsOf, itemKey: itemKey, fieldsOf: fieldsOf, neighbor: neighbor,
         kindsOf: kindsOf, list613: list613, groupOf: groupOf, search613: search613, normalize: normalize,
         SANCTION_CODES: SANCTION_CODES, SANCTION_FILTERS: SANCTION_FILTERS, sanctionOf: sanctionOf, matchesSanction: matchesSanction,
-        parseVerseRef: parseVerseRef, parseSource: parseSource, TRACTATE_IDS: TRACTATE_IDS
+        parseVerseRef: parseVerseRef, parseSources: parseSources, parseSource: parseSource, TRACTATE_IDS: TRACTATE_IDS
     };
 });
