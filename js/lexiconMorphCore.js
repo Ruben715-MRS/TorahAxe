@@ -114,7 +114,23 @@
         H4390p: 'remplir', H7200N: 'apparaître', H7311h: 'élever', H5975h: 'dresser', H622N: 'se rassembler', H5674h: 'faire passer', H3772h: 'retrancher', H5186h: 'incliner',
         H3772N: 'être retranché', H3190h: 'faire du bien', H7489h: 'faire du mal', H3423h: 'déposséder', H2388p: 'fortifier', H7200h: 'montrer', H2490h: 'commencer',
         H2930p: 'déclarer impur', H4427h: 'établir roi', H539N: 'être fidèle', H3212h: 'conduire', H3372N: 'être redoutable', H6942h: 'consacrer', H3045N: 'se faire connaître',
-        H2142h: 'rappeler', H2790h: 'se taire', H2891p: 'purifier', H5060h: 'atteindre', H1540h: 'déporter', H3205N: 'naître', H3427h: 'faire habiter', H8104N: 'se garder'
+        H2142h: 'rappeler', H2790h: 'se taire', H2891p: 'purifier', H5060h: 'atteindre', H1540h: 'déporter', H3205N: 'naître', H3427h: 'faire habiter', H8104N: 'se garder',
+        H995h: 'comprendre', H6743h: 'faire prospérer', H5066h: 'présenter', H5117h: 'laisser', H1431h: 'agrandir', H5437h: 'faire tourner', H3847h: 'habiller', H5375N: 'être élevé',
+        H5462h: 'livrer', H2803N: 'être considéré', H6485h: 'préposer', H3001h: 'couvrir de honte', H5148h: 'conduire', H6h: 'détruire', H3205P: 'naître', H7561h: 'condamner',
+        H1984t: 'se glorifier', H7368h: 'éloigner', H5062N: 'être battu', H4131N: 'chanceler', H3782N: 'trébucher', H7311o: 'exalter', H4784h: 'se rebeller', H3289N: 'se concerter',
+        H995N: 'être intelligent', H7503h: 'abandonner', H398h: 'nourrir', H8582h: 'égarer', H995r: 'considérer', H5437N: 'se tourner',
+        H8213h: 'humilier', H553p: 'fortifier', H56t: 'mener le deuil', H8074h: 'dévaster', H5157h: 'donner en héritage', H3513h: 'alourdir', H2470p: 'affaiblir',
+        H2603t: 'implorer', H2729h: 'épouvanter', H954h: 'couvrir de honte', H7646h: 'rassasier', H6584h: 'dépouiller', H3176h: 'attendre', H5128h: 'secouer',
+        H6779h: 'faire germer', H3238h: 'opprimer', H2421h: 'faire vivre', H7999h: 'payer', H7043h: 'alléger', H2717h: 'dévaster', H4591h: 'diminuer', H6663h: 'justifier',
+        H3243h: 'allaiter', H1869h: 'faire marcher', H1361h: 'élever', H3557h: 'contenir',
+        H6908N: 'se rassembler', H5641N: 'se cacher', H5080N: 'être dispersé', H6485N: 'être recensé', H6950N: 'se rassembler', H1692h: 'attacher', H3867N: 'se joindre',
+        H3582N: 'être anéanti', H914N: 'se séparer', H8252h: 'apaiser', H2498h: 'faire changer', H5782h: 'réveiller', H8199N: 'être jugé',
+        H6887h: 'opprimer', H2181h: 'prostituer', H3867h: 'prêter', H5197h: 'faire couler', H7481h: 'tonner', H1875N: 'se laisser consulter', H5595N: 'être emporté',
+        H3474p: 'redresser', H1197h: 'allumer', H5647h: 'asservir', H7901h: 'coucher', H2102h: 'agir avec arrogance', H7280h: 'apaiser', H6437h: 'tourner',
+        H887h: 'rendre odieux', H3885h: 'loger', H2505h: 'flatter', H6279N: 'se laisser fléchir',
+        H4127N: 'se liquéfier', H3341N: 'être incendié', H8552h: 'achever', H2664t: 'se déguiser', H5375t: 's’élever', H2199h: 'convoquer', H6279h: 'supplier',
+        H5526h: 'protéger', H6509h: 'rendre fécond', H7264h: 'irriter', H1438N: 'être abattu', H1854h: 'réduire en poudre', H7617N: 'être emmené captif',
+        H5413N: 'se déverser', H8210N: 'être répandu'
     };
 
     // Le verbe français et sa voix pour une forme (binyan) d'un verbe du dictionnaire : { verb: { inf, refl, rest }, passive } ou null quand on ne sait pas. Le mot du dictionnaire dit le sens
@@ -329,7 +345,7 @@
             words = lead.concat([base]);
         }
         if (directional) words.unshift('vers');
-        result.fr = words.filter(Boolean).join(' ').replace(/\s+/g, ' ').replace(/ ([\u2019])/g, '$1').replace(/(^|\s)de (?=[AEIOUYHÀÂÉÈÊÎÔÛaeiouyhàâéèêîôû])/g, '$1d\u2019').trim();
+        result.fr = words.filter(Boolean).join(' ').replace(/\s+/g, ' ').replace(/ ([\u2019])/g, '$1').replace(/(^|\s)de (?!h(?:onte|aut|asard|ache|aine|ardi|ameau|ar[cp]))(?=[AEIOUYHÀÂÉÈÊÎÔÛaeiouyhàâéèêîôû])/g, '$1d\u2019').trim();
         result.bare = bare && (
             /^N[cgp][bmf]sa$/.test(code) || /^Np/.test(code) || /^A[acoOg][bmf]sa$/.test(code) || kind === 'R' || kind === 'D' || kind === 'C' || kind === 'P' ||
             (kind === 'T' && code.charAt(1) !== 'o') || code === 'Vqp3ms'
