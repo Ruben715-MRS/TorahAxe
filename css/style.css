@@ -20646,3 +20646,21 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
    serait mis en page par WebKit à côté de la zone de valeur interne du champ, qui lui prend de la place et tronque le texte. */
 input[type="date"][data-empty="true"] { min-width: 14em; max-width: 100%; box-sizing: border-box; background-image: var(--date-placeholder); background-repeat: no-repeat; background-position: 12px center; background-size: auto; }
 input[type="date"][data-empty="true"]::-webkit-datetime-edit { opacity: 0; }
+
+/* La page de Vilna (tsourat ha-daf, js/app/talmud.js) : option « Page » du panneau Affichage. Guémara au centre, Rachi à la reliure, Tossafot au bord, le reste de leurs textes dessous en deux colonnes.
+   Texte serré comme l'imprimé (15 et 11 px sur téléphone, 19 et 14 px sur tablette), avant l'échelle de lecture. */
+.talmud-daf { direction: rtl; margin: 0 -8px; }
+.talmud-daf-top { display: grid; grid-template-columns: 27% 1fr 27%; gap: 6px; align-items: start; }
+.talmud-daf-below { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border-soft, #c9ced8); }
+.talmud-daf-below[hidden] { display: none; }
+.talmud-daf-center { min-width: 0; }
+.talmud-daf-col { min-width: 0; }
+.talmud-daf .talmud-daf-seg { display: inline; margin: 0; font-size: calc(15px * var(--reader-scale, 1)); line-height: 1.55; text-align: justify; }
+.talmud-daf .talmud-daf-seg b { font-weight: 700; }
+.talmud-daf .talmud-hadran { display: block; margin: 8px 0; text-align: center; }
+.talmud-daf .tanakh-comm { margin: 0 0 3px; padding-inline-start: 0; border-inline-start: 0; font-size: calc(11px * var(--reader-scale, 1)); line-height: 1.45; text-align: justify; }
+.talmud-daf .tanakh-comm-rashi { color: var(--text-dark); }
+@media (min-width: 700px) {
+    .talmud-daf .talmud-daf-seg { font-size: calc(19px * var(--reader-scale, 1)); }
+    .talmud-daf .tanakh-comm { font-size: calc(14px * var(--reader-scale, 1)); }
+}

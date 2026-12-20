@@ -29,7 +29,7 @@ const talmudLoaded = {};        // traité -> data/talmud/<traité>.json
 const talmudCommLoaded = {};    // commentateur -> traité -> { pages } : commentaire chargé
 const talmudCommPending = {};   // « commentateur/traité » -> promesse en cours, pour ne charger qu'une fois
 const talmudCounts = {};        // traité -> counts-<traité>.json : { order, pages[amoud][segment] = masque }
-let talmudState = { id: 'berakhot', page: 0, vowels: 'full', layout: 'paragraph', comm: { rashi: true }, seen: {}, lookup: true, summary: true, sugyot: true };
+let talmudState = { id: 'berakhot', page: 0, vowels: 'full', layout: 'paragraph', view: 'segments', comm: { rashi: true }, seen: {}, lookup: true, summary: true, sugyot: true };
 
 let talmudPrefsLoaded = false;
 function talmudLoadPrefs() {
@@ -42,6 +42,7 @@ function talmudLoadPrefs() {
             if (Number.isInteger(p.page) && p.page >= 0) talmudState.page = p.page;
             if (p.vowels === 'consonants') talmudState.vowels = 'consonants';
             if (p.layout === 'lines') talmudState.layout = 'lines';
+            if (p.view === 'daf') talmudState.view = 'daf';
             if (p.comm && typeof p.comm === 'object') talmudState.comm = p.comm;
             if (p.lookup === false) talmudState.lookup = false;
             if (typeof p.summary === 'boolean') talmudState.summary = p.summary;
@@ -51,7 +52,7 @@ function talmudLoadPrefs() {
 }
 
 function talmudSavePrefs() {
-    try { localStorage.setItem(TALMUD_KEY, JSON.stringify({ id: talmudState.id, page: talmudState.page, vowels: talmudState.vowels, layout: talmudState.layout, comm: talmudState.comm, lookup: talmudState.lookup, summary: talmudState.summary, sugyot: talmudState.sugyot })); } catch (e) {}
+    try { localStorage.setItem(TALMUD_KEY, JSON.stringify({ id: talmudState.id, page: talmudState.page, vowels: talmudState.vowels, layout: talmudState.layout, view: talmudState.view, comm: talmudState.comm, lookup: talmudState.lookup, summary: talmudState.summary, sugyot: talmudState.sugyot })); } catch (e) {}
 }
 
 function talmudNode(tag, cls, text) {
@@ -527,11 +528,15 @@ function talmudRender() {
     toolEl('tool-talmud-nav-label').textContent = '↑ ' + tr.he + ' ' + TalmudCore.hebrewAmoud(TalmudCore.amoudLabel(tr.start, page));
     talmudChips(toolEl('tool-talmud-vowels'), [['full', t('tools.tanakh_vowels_full'), readerVowelSample('מֵאֵימָתַי', t('tools.reader_vowels_vowels'))], ['consonants', t('tools.tanakh_vowels_consonants'), readerVowelSample('מאימתי', t('tools.reader_vowels_none'))]], talmudState.vowels,
         key => { talmudState.vowels = key; talmudSavePrefs(); talmudRender(); });
+    talmudChips(toolEl('tool-talmud-view'), [['segments', t('tools.talmud_view_segments')], ['daf', t('tools.talmud_view_daf')]], talmudState.view,
+        key => { talmudState.view = key; talmudSavePrefs(); talmudRender(); if (key === 'daf') talmudLoadDafComments(talmudState.id); });
+    toolEl('tool-talmud-layout').hidden = talmudState.view === 'daf';
     talmudChips(toolEl('tool-talmud-layout'), [['paragraph', t('tools.michna_layout_paragraph')], ['lines', t('tools.michna_layout_lines')]], talmudState.layout,
         key => { talmudState.layout = key; talmudSavePrefs(); talmudRender(); });
     toolEl('tool-talmud-lookup-on').checked = !!talmudState.lookup;
     toolEl('tool-talmud-sugyot-on').checked = !!talmudState.sugyot;
     talmudRenderCommPanel();
+    if (talmudState.view === 'daf') toolEl('tool-talmud-comm').hidden = true;   // la page de Vilna montre toujours Rachi et Tossafot
     talmudRenderSummary(tr);
     talmudRenderText(tr);
     const label = TalmudCore.amoudLabel(tr.start, page);
@@ -585,6 +590,12 @@ function talmudRenderText(tr) {
         const title = talmudNode('h3', 'tanakh-chapter-title', tr.he + ' · ' + TalmudCore.hebrewAmoud(label) + ' · ' + tr.fr + ' ' + label);
         title.lang = 'he';
         box.appendChild(title);
+        box.classList.toggle('talmud-daf-mode', talmudState.view === 'daf');
+        if (talmudState.view === 'daf') {
+            box.appendChild(talmudDafNode(tr, book, wanted.page));
+            if (typeof savedTextsDecorate === 'function') savedTextsDecorate('talmud');
+            return;
+        }
         // Un chapitre qui commence dans l'amoud : son titre se pose avant son premier segment. Sinon, un rappel du chapitre en cours en haut.
         const starts = {};
         TalmudCore.chaptersStartingIn(tr, wanted.page).forEach(c => { starts[c.seg] = c; });
@@ -630,6 +641,100 @@ function talmudRenderText(tr) {
         if (typeof savedTextsDecorate === 'function') savedTextsDecorate('talmud');   // marque-page doré, étoiles, arrivée à un passage (js/app/saved-texts.js)
         talmudRenderCommSheet();
     }).catch(e => { if (!stale()) packShowError(msg, e, t('tools.torah_error'), () => talmudRenderText(tr)); });
+}
+
+// --- La page de Vilna (tsourat ha-daf) : option « Page » du panneau Affichage ----------------------------------------------------------------
+// La Guémara au centre, Rachi du côté de la reliure (à droite sur une page a, à gauche sur une page b), Tossafot du côté du bord. Ce qui ne tient pas à côté
+// de la Guémara passe dessous, en deux colonnes, comme sur la page imprimée. Mêmes données que la présentation par segments (aucun fichier de plus) ;
+// le toucher d'un mot et l'écriture Rachi fonctionnent comme ailleurs. Les pastilles de commentaires ne servent pas ici : tout est déjà sur la page.
+const TALMUD_DAF_COMMS = ['rashi', 'tosafot'];
+
+function talmudDafComms() {
+    return talmudCommAvailable().filter(c => TALMUD_DAF_COMMS.includes(c.id));
+}
+
+function talmudLoadDafComments(id) {
+    talmudLoadComm(talmudDafComms(), id);
+}
+
+// Tous les passages d'un commentateur sur l'amoud, dans l'ordre, en paragraphes ; null tant que son fichier n'est pas chargé.
+function talmudDafParagraphs(comm, id, page) {
+    const data = (talmudCommLoaded[comm.id] || {})[id];
+    if (!data) return null;
+    const out = [];
+    (data.pages[page] || []).forEach(seg => (seg || []).forEach(raw => out.push(talmudComment(comm, raw))));
+    return out;
+}
+
+function talmudDafNode(tr, book, page) {
+    const wrap = talmudNode('div', 'talmud-daf');
+    const recto = TalmudCore.amoudLabel(tr.start, page).slice(-1) !== 'b';
+    wrap.dataset.side = recto ? 'a' : 'b';
+    const comms = talmudDafComms();
+    comms.forEach(c => { if (!(talmudCommLoaded[c.id] || {})[tr.id]) talmudLoadDafComments(tr.id); });
+    const top = talmudNode('div', 'talmud-daf-top');
+    const center = talmudNode('div', 'talmud-daf-center');
+    const gem = talmudNode('div', 'talmud-daf-gemara');
+    (book.pages[page] || []).forEach(raw => {
+        const p = talmudSegment(raw);
+        p.classList.add('talmud-daf-seg');
+        gem.appendChild(p);
+        gem.appendChild(document.createTextNode(' '));
+    });
+    center.appendChild(gem);
+    const side = id => {
+        const col = talmudNode('div', 'talmud-daf-col talmud-daf-' + id);
+        const comm = comms.find(c => c.id === id);
+        const list = comm ? talmudDafParagraphs(comm, tr.id, page) : [];
+        col.paras = list || [];
+        return col;
+    };
+    const rashi = side('rashi');
+    const tosafot = side('tosafot');
+    // Rachi à la reliure : à droite sur la page a (la reliure d'un livre hébreu est à droite), à gauche sur la page b. Le conteneur est en rtl : le premier est à droite.
+    const first = recto ? rashi : tosafot;
+    const last = recto ? tosafot : rashi;
+    top.appendChild(first);
+    top.appendChild(center);
+    top.appendChild(last);
+    // Largeurs selon la quantité de texte (comme sur la page imprimée, où la Guémara n'a pas la même place d'un amoud à l'autre) : la surface de chaque bloc
+    // est proportionnelle à son nombre de lettres fois la taille de police au carré (15 px la Guémara, 11 px les commentaires) ; le centre garde entre 34 % et 62 %.
+    const letters = nodes => nodes.reduce((n, el) => n + TalmudCore.stripMarks(el.textContent).length, 0);
+    const gemLetters = letters(Array.from(gem.querySelectorAll('.talmud-daf-seg')));
+    const rLetters = letters(rashi.paras), tLetters = letters(tosafot.paras);
+    const gemArea = gemLetters * 15 * 15, comArea = (rLetters + tLetters) * 11 * 11;
+    if (gemArea && comArea) {
+        const mid = Math.min(0.62, Math.max(0.34, gemArea / (gemArea + comArea)));
+        const sides = 1 - mid;
+        const share = rLetters + tLetters ? Math.min(0.75, Math.max(0.25, rLetters / (rLetters + tLetters))) : 0.5;
+        const rW = sides * share, tW = sides * (1 - share);
+        const widths = recto ? [rW, mid, tW] : [tW, mid, rW];
+        top.style.gridTemplateColumns = widths.map(w => (w * 100).toFixed(1) + 'fr').join(' ');
+    }
+    const below = talmudNode('div', 'talmud-daf-below');
+    const belowFirst = talmudNode('div', 'talmud-daf-col talmud-daf-' + (recto ? 'rashi' : 'tosafot'));
+    const belowLast = talmudNode('div', 'talmud-daf-col talmud-daf-' + (recto ? 'tosafot' : 'rashi'));
+    below.appendChild(belowFirst);
+    below.appendChild(belowLast);
+    wrap.appendChild(top);
+    wrap.appendChild(below);
+    // Remplir les colonnes, puis déplacer sous la Guémara les passages qui dépassent sa hauteur (mesurés une fois la page dans le document).
+    const fill = () => {
+        [[rashi, recto ? belowFirst : belowLast], [tosafot, recto ? belowLast : belowFirst]].forEach(([col, under]) => {
+            col.paras.forEach(p => col.appendChild(p));
+            const limit = center.getBoundingClientRect().bottom;   // la colonne ne dépasse pas le bas de la Guémara
+            const kids = Array.from(col.children);
+            let cut = kids.length;
+            for (let i = 0; i < kids.length; i++) {
+                if (kids[i].getBoundingClientRect().bottom > limit + 2) { cut = i; break; }
+            }
+            kids.slice(cut).forEach(p => under.appendChild(p));
+        });
+        below.hidden = !belowFirst.children.length && !belowLast.children.length;
+    };
+    wrap.fillDaf = fill;
+    requestAnimationFrame(() => { if (wrap.isConnected) fill(); });
+    return wrap;
 }
 
 // Un traité choisi dans la liste : au marque-page de ce traité s'il y en a un (js/app/saved-texts.js), sinon au premier amoud.
