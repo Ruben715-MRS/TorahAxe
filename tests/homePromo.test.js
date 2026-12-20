@@ -17,6 +17,11 @@ test('sur le site web, le lien mène au site d\'HistoriAxe', () => {
     assert.strictEqual(urlIn({ Capacitor: { isNativePlatform: () => false } }), 'https://histori-axe.vercel.app');
 });
 
+test('dans l\'application Android, le lien mène au site d\'HistoriAxe', () => {
+    assert.strictEqual(urlIn({ Capacitor: { isNativePlatform: () => true, getPlatform: () => 'android' } }), 'https://histori-axe.vercel.app');
+});
+
 test('dans l\'application iPhone, le lien reste la fiche App Store', () => {
+    assert.strictEqual(urlIn({ Capacitor: { isNativePlatform: () => true, getPlatform: () => 'ios' } }), 'https://apps.apple.com/fr/app/historiaxe/id6827736918');
     assert.strictEqual(urlIn({ Capacitor: { isNativePlatform: () => true } }), 'https://apps.apple.com/fr/app/historiaxe/id6827736918');
 });

@@ -9,7 +9,11 @@ const UPDATE_CHECK_EVERY = 6 * 3600000;
 let updateLastCheck = 0;
 
 function updateNative() {
-    try { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); } catch (e) { return false; }
+    // iPhone seulement : la version publiée est lue sur l'App Store, et la fiche ouverte est celle de l'App Store (pas de fenêtre sur Android).
+    try {
+        const c = window.Capacitor;
+        return !!(c && c.isNativePlatform && c.isNativePlatform() && !(typeof c.getPlatform === 'function' && c.getPlatform() !== 'ios'));
+    } catch (e) { return false; }
 }
 
 function updateDismissed() {
