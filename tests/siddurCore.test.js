@@ -190,6 +190,12 @@ test('Jeûnes publics : Chaharit avec Vidouï, Sélihot du jour, textes communs,
     // Minha : Achré, sortie du rouleau, Vayé'hal, haftara (repliée à l'affichage), retour du rouleau et Tikon téfilati, puis l'Amida
     const mi = S2.officeFor('minha', officeIds('minha'), ['tevet10'], OFFICE_ALL, SEF).ids;
     assert.deepStrictEqual(mi, ['minha-qorbanot', 'minha-achre@0-3', 'minha-achre@4-', 'chacharit-tora@1-10', 'tichabav-minha-sefer-torah', 'tichabav-minha-haftara@0-8', 'jeune-dirchou', 'tichabav-minha-haftara@8-', 'minha-amida', 'minha-vidoui', 'minha-alenou']);
+    // les quatre jeûnes mineurs : demi-Kaddich après Achré, puis « El érekh apayim » (dans la sortie du rouleau)
+    ['guedalia', 'tevet10', 'esther', 'tamouz17'].forEach(f => {
+        const ids = S2.officeFor('minha', officeIds('minha'), [f], OFFICE_ALL, SEF).ids;
+        const a = ids.indexOf('minha-achre@0-3');
+        assert.deepStrictEqual(ids.slice(a, a + 4), ['minha-achre@0-3', 'minha-achre@4-', 'chacharit-tora@1-10', 'tichabav-minha-sefer-torah'], f);
+    });
     const es = S2.officeFor('minha', officeIds('minha'), ['esther'], OFFICE_ALL, SEF).ids;
     assert.deepStrictEqual(es.slice(-4), ['minha-vidoui@0-21', 'chacharit-chir-chel-yom@21-22', 'minha-vidoui@21-', 'minha-alenou']);
     assert.match(bare('minha-achre', 3), /^תכון תפלתי/);
