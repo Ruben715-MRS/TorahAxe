@@ -64,6 +64,7 @@ final class PrayerActivityCoordinator {
 
     func setEnabled(_ enabled: Bool) async {
         PrayerActivityPreferences.enabled = enabled && supported
+        PrayerActivityPreferences.reset()
         await refresh()
     }
 

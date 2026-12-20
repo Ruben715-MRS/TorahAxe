@@ -32,6 +32,12 @@ enum PrayerActivityPreferences {
         return all.filter { $0.value > now.timeIntervalSince1970 }
     }
 
+    // Un nouveau départ : oublie les prières masquées (bouton « Terminé »). Appelé quand l'utilisateur change le réglage.
+    static func reset() {
+        defaults.removeObject(forKey: hiddenKey)
+        defaults.removeObject(forKey: "scheduledPrayerActivities")
+    }
+
     static func hide(_ attributes: PrayerActivityAttributes) {
         var values = hidden()
         // Conserve l'identifiant au-delà de la limite initiale si le lieu ou une opinion modifie l'heure de cette même prière.
