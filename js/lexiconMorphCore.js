@@ -145,7 +145,12 @@
         H2803t: 'être compté', H7737D: 'être égal', H5965t: 'se réjouir', H1921t: 'se glorifier', H7462t: 'paître', H559t: 'se vanter', H1104t: 'être englouti',
         H5445t: 'se traîner', H7911t: 'être oublié', H4058r: 'se mesurer', H6555t: 'se révolter', H6584t: 'se déployer', H3584t: 'feindre', H5367t: 'se piéger',
         H7936t: 'se louer', H1556r: 'se rouler', H1556f: 'se rouler', H7364t: 'se laver', H6257t: 'se tenir prêt', H8150r: 'être aiguisé', H1101r: 'se mêler',
-        H4376t: 'se vendre', H7200t: 'se regarder'
+        H4376t: 'se vendre', H7200t: 'se regarder',
+        H7257h: 'faire reposer', H2821h: 'obscurcir', H3766h: 'faire plier', H6186h: 'disposer', H3932h: 'railler', H7107h: 'irriter',
+        H7442h: 'pousser des cris de joie', H7666h: 'vendre du grain', H6275h: 'déplacer', H2363h: 'hâter', H7301h: 'abreuver', H982h: 'rassurer', H2610h: 'pervertir',
+        H7937h: 'enivrer', H7686h: 'égarer', H3021h: 'fatiguer', H3510h: 'faire souffrir', H8581h: 'rendre abominable', H2659h: 'couvrir de honte', H1984h: 'louer',
+        H6031h: 'affliger', H6937h: 'plonger dans le deuil', H6168h: 'mettre à nu', H6206h: 'effrayer', H7378h: 'plaider', H6544h: 'dénuder', H6006h: 'charger',
+        H5826h: 'secourir', H6696h: 'assiéger', H6059h: 'combler de cadeaux', H5050h: 'éclairer', H5132h: 'bourgeonner', H2502N: 'se mobiliser'
     };
 
     // Le verbe français et sa voix pour une forme (binyan) d'un verbe du dictionnaire : { verb: { inf, refl, rest }, passive } ou null quand on ne sait pas. Le mot du dictionnaire dit le sens
