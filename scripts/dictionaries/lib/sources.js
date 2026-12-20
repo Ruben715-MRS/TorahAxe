@@ -16,12 +16,13 @@ function download(url, dest) {
     execFileSync('curl', ['-sSfL', '--retry', '3', '-o', dest, url], { stdio: 'inherit' });
 }
 
-function fetchSources() {
+function fetchSources(limit) {
     fs.mkdirSync(DIR, { recursive: true });
-    BOOKS.forEach(function (b) {
+    BOOKS.slice(0, limit || BOOKS.length).forEach(function (b) {
         const dest = path.join(DIR, b[0] + '.xml');
         if (!fs.existsSync(dest) || fs.statSync(dest).size < 1000) download(OSHB_URL + b[0] + '.xml', dest);
     });
+    if (limit) return DIR;
     const sd = path.join(DIR, 'strongs.js');
     if (!fs.existsSync(sd) || fs.statSync(sd).size < 1000) download(STRONGS_URL, sd);
     return DIR;
