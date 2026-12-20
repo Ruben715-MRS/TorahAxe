@@ -188,6 +188,8 @@ function sdSliceSection(section, id, r) {
     const names = SiddurCore.RANGE_NAMES[id];
     if (names) { out.fr = names.fr; out.he = names.he; }
     if (r.from > 0) delete out.about;
+    // Le psaume de Minha d'un jeûne (Lamnatséa'h 'al ayélet hacha'har) : la consigne « on continue Hochi'énou » est celle de Chaharit, pas de Minha.
+    if (id === 'chacharit-chir-chel-yom@21-22') out.segments = out.segments.map(sg => sg.replace(/\s*<small>וממשיך הושיענו[^<]*<\/small>/, ''));
     return out;
 }
 function sdLoadSection(id) {
@@ -3435,8 +3437,8 @@ function sdTahanounOff(id) {
     if (!sdCtx) return false;
     return base === 'minha-vidoui' ? sdMinhaNoTahanoun(sdCtx) : base === 'chacharit-vidoui' ? !!sdCtx.flags.noTachanun : false;
 }
-// Une section qui n'a ni onglet ni titre : elle se lit à la suite de la précédente, sous son titre. Dirchou suit Chouva Israël sous un seul titre « Haftara » (Minha des jeûnes).
-function sdUntitled(id) { return SiddurCore.parseRangeId(id).base === 'jeune-dirchou'; }
+// Une section qui n'a ni onglet ni titre : elle se lit à la suite de la précédente, sous son titre. Dirchou suit Chouva Israël sous un seul titre « Haftara » (Minha des jeûnes) ; le demi-Kaddich suit Achré.
+function sdUntitled(id) { return id === 'minha-achre@4-' || SiddurCore.parseRangeId(id).base === 'jeune-dirchou'; }
 function sdNoTab(id) { return sdTahanounOff(id) || sdUntitled(id); }
 function sdTabIds() { return sdView.ids.filter(id => !sdNoTab(id)); }
 function sdTabOf(id) {
