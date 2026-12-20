@@ -89,7 +89,7 @@ function fastRing(s, forCard) {
 
 // Les deux boutons de l'heure de fin des jeûnes mineurs (le même réglage que Fin des jeûnes mineurs des Zmanim).
 function fastEndChoice() {
-    const current = (zmStoredOpts().fastEnd) === 'stars' ? 'stars' : 'gueonim';
+    const current = zmStoredOpts().fastEnd === 'gueonim' ? 'gueonim' : 'stars';
     const seg = fastEl('div', 'zm-seg fast-end-seg');
     seg.setAttribute('role', 'group');
     seg.setAttribute('aria-label', t('fast.end_choice'));

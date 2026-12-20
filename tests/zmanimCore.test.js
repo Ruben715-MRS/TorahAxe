@@ -103,8 +103,8 @@ test('le profil Rav Ovadia décale l\'aube plus tard en hiver qu\'en été par r
 
 DAYS.forEach(([y, m, d]) => {
     const label = y + '-' + m + '-' + d;
-    test('fiche, ' + label + ' : plag Magen Avraham = nuit F − 1,25 I ; fin des jeûnes = coucher + 20 min zmaniyot', () => {
-        [{}, Z.applyProfile({}, 'ovadia')].forEach(opts => {
+    test('fiche, ' + label + ' : plag Magen Avraham = nuit F − 1,25 I ; fin des jeûnes (nuit des Guéonim) = coucher + 20 min zmaniyot', () => {
+        [{ fastEnd: 'gueonim' }, Z.applyProfile({ fastEnd: 'gueonim' }, 'ovadia')].forEach(opts => {
             const z = Z.zmanim(JLM, y, m, d, opts);
             const I = (z.shkia - z.netz) / 12;
             assert.ok(Math.abs(z.plagMa - (z.tzeit - 1.25 * I)) < 1);
@@ -142,18 +142,19 @@ test('Chéma du soir : null sans nuit (été à Tromsø)', () => {
 
 test('fin des jeûnes mineurs : nuit des Guéonim par défaut, ou sortie des étoiles', () => {
     const def = Z.zmanim(JLM, 2026, 3, 21);
-    const stars = Z.zmanim(JLM, 2026, 3, 21, { fastEnd: 'stars' });
-    assert.strictEqual(Z.DEFAULTS.fastEnd, 'gueonim');
-    assert.strictEqual(def.fastEnd, Z.zmanim(JLM, 2026, 3, 21, { fastEnd: 'gueonim' }).fastEnd);
-    assert.strictEqual(stars.fastEnd, stars.tzeit);
-    assert.strictEqual(stars.fastEnd, Z.zmanim(JLM, 2026, 3, 21).tzeit);
+    const gueonim = Z.zmanim(JLM, 2026, 3, 21, { fastEnd: 'gueonim' });
+    assert.strictEqual(Z.DEFAULTS.fastEnd, 'stars');
+    assert.strictEqual(def.fastEnd, def.tzeit);
+    assert.strictEqual(def.fastEnd, Z.zmanim(JLM, 2026, 3, 21, { fastEnd: 'stars' }).fastEnd);
+    assert.ok(Math.abs(gueonim.fastEnd - (gueonim.shkia + (gueonim.shkia - gueonim.netz) / 12 / 60 * 20)) < 60000);
+    assert.ok(gueonim.fastEnd < def.fastEnd);
 });
 
 test('Ticha Béav : sa fin de jeûne ne suit pas le réglage des jeûnes mineurs', () => {
     const FastCore = require('../js/fastCore.js'), C = require('../js/hebrewCalendarCore.js'), CY = require('../js/calendarYearCore.js');
     const f = C.feastsOf(5786, false).find(x => x.id === 'tichabav');
     const g = CY.fixedToGregorian(f.fixed);
-    const z = Z.zmanim(JLM, g.year, g.month, g.day, { fastEnd: 'stars' });
+    const z = Z.zmanim(JLM, g.year, g.month, g.day, { fastEnd: 'gueonim' });
     const def = Z.zmanim(JLM, g.year, g.month, g.day);
     assert.strictEqual(z.fastEndAv, def.fastEndAv);
     assert.notStrictEqual(z.fastEnd, z.fastEndAv);
