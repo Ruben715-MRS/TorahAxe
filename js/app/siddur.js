@@ -3550,7 +3550,9 @@ function sdMinyanRange(bares, i) {
     if (mg) return mg;
     if (/ברכו את יהוה המברך$/.test(b)) {
         let j = i;
-        while (j + 1 < bares.length && /^\S+( \S+)? ברוך יהוה המברך לעולם ועד/.test(bares[j + 1])) j++;
+        while (j + 1 < bares.length && /^(\S+( \S+)? )?ברוך יהוה המברך לעולם ועד/.test(bares[j + 1])) j++;
+        // Lecture de la Torah : les deux bénédictions qui suivent (« asher bahar banou », « asher natan lanou ») restent dans le même encadré.
+        while (j + 1 < bares.length && j > i && /^ברוך אתה יהוה.{0,40}מלך העולם,? אשר (בחר בנו מכל העמים|נתן לנו את תורתו)/.test(bares[j + 1])) j++;
         return { from: i, to: j, name: 'Barékhou' };
     }
     if (/^מודים דרבנן/.test(b)) return { from: i, to: i, name: 'Modim dérabbanan' };
