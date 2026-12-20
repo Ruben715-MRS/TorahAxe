@@ -1,5 +1,5 @@
 'use strict';
-// Les formes à suffixe du dictionnaire au toucher (js/lexiconSuffixCore.js) : עָלֵינוּ est « sur nous », pas seulement « sur ».
+// Les formes à suffixe du dictionnaire au toucher (js/lexiconSuffixCore.js) : עָלֵינוּ est « sur nous », pas seulement « sur ».
 const test = require('node:test');
 const assert = require('node:assert');
 const S = require('../js/lexiconSuffixCore.js');
@@ -27,19 +27,19 @@ test('suffixe : לְ et בְּ n\u2019ont pas d\u2019entrée dans le dictionnair
     assert.strictEqual(first('לָנוּ').entry, null);
 });
 
-test('suffixe : מִן a des formes irrégulières, la première personne du pluriel s\u2019écrit comme « de lui »', () => {
+test('suffixe : מִן a des formes irrégulières, la première personne du pluriel s\u2019écrit comme « de lui »', () => {
     assert.deepStrictEqual(fr('מִמֶּנּוּ'), ['de lui / de nous']);
     assert.deepStrictEqual(fr('מִמְּךָ'), ['de toi']);
     assert.deepStrictEqual(fr('מֵהֶם'), ['d\u2019eux']);
     assert.deepStrictEqual(fr('מִכֶּם'), ['de vous']);
 });
 
-test('suffixe : la marque de l\u2019objet direct, אֹתוֹ, n\u2019est pas « avec lui » (אִתּוֹ)', () => {
+test('suffixe : la marque de l\u2019objet direct, אֹתוֹ, n\u2019est pas « avec lui » (אִתּוֹ)', () => {
     assert.deepStrictEqual(fr('אֹתוֹ'), ['le (objet direct)']);
     assert.deepStrictEqual(fr('אוֹתָם'), ['les (objet direct)']);
     assert.deepStrictEqual(fr('אִתּוֹ'), ['avec lui']);
     assert.deepStrictEqual(fr('עִמִּי'), ['avec moi']);
-    assert.deepStrictEqual(fr('עַמִּי'), ['mon peuple']);   // la voyelle distingue « avec moi » de « mon peuple »
+    assert.deepStrictEqual(fr('עַמִּי'), ['mon peuple']);   // la voyelle distingue « avec moi » de « mon peuple »
 });
 
 test('suffixe : un préfixe devant la forme (et, dans, à, de)', () => {
@@ -64,7 +64,7 @@ test('suffixe : un nom, au singulier ou au pluriel, avec son possessif', () => {
     assert.deepStrictEqual(fr('נַפְשִׁי'), ['mon âme']);          // féminin devant voyelle : mon âme
     assert.deepStrictEqual(fr('תּוֹרָתוֹ'), ['sa Torah']);
     assert.deepStrictEqual(fr('אִשְׁתּוֹ'), ['sa femme']);
-    assert.deepStrictEqual(fr('אֲבֹתָם'), ['leurs pères']);       // « ות » écrit sans vav
+    assert.deepStrictEqual(fr('אֲבֹתָם'), ['leurs pères']);       // « ות » écrit sans vav
     assert.deepStrictEqual(fr('יָמֶיךָ'), ['tes jours']);
     assert.deepStrictEqual(fr('כֻּלָּם'), ['eux tous']);
     assert.deepStrictEqual(fr('שְׁנֵיהֶם'), ['eux deux']);
@@ -75,12 +75,12 @@ test('suffixe : on ne devine pas — rien sans voyelles, rien pour un mot du dic
     assert.strictEqual(S.analyze('מֶלֶךְ'), null);              // un mot du dictionnaire tel quel
     assert.strictEqual(S.analyze('אַבְרָהָם'), null);          // un nom propre
     assert.strictEqual(S.analyze('וַיֹּאמֶר'), null);
-    assert.strictEqual(S.analyze('שָׁמַרְנוּ'), null);          // un verbe, pas « notre lie de vin »
+    assert.strictEqual(S.analyze('שָׁמַרְנוּ'), null);          // un verbe, pas « notre lie de vin »
     assert.strictEqual(S.analyze('אָמַרְתִּי'), null);
     assert.strictEqual(S.analyze('נָשָׂאתִי'), null);
     assert.strictEqual(S.analyze('הַיָּם'), null);              // l\u2019article, pas un suffixe
     assert.strictEqual(S.analyze('לָעָם'), null);
-    assert.strictEqual(S.analyze('לֵךְ'), null);                // « va ! », pas « à toi »
+    assert.strictEqual(S.analyze('לֵךְ'), null);                // « va ! », pas « à toi »
     assert.strictEqual(S.analyze(''), null);
 });
 

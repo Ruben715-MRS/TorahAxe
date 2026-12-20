@@ -35,6 +35,7 @@
     var PERSON = { 1: '1re pers.', 2: '2e pers.', 3: '3e pers.' };
     var GENDER = { m: 'masc.', f: 'fém.', c: 'com.', b: 'masc. ou fém.' };
     var NUMBER = { s: 'sing.', p: 'plur.', d: 'duel' };
+    var NO_DE = { H3605: true };             // כָּל « tout » n'est pas suivi de « de » à l'état construit
     var STATE = { a: '', c: ' (construit)', e: ' (emphatique)' };
 
     var byStrongCache = null;
@@ -47,16 +48,18 @@
 
     // « sa/son », « le/la » : le genre du mot FRANÇAIS (voir js/lexiconSuffixCore.js).
     // `def` : défini (le, la, les) ; `indef` : après une préposition sans article (« dans un commencement ») ; sinon rien.
-    function article(entry, base, plural, def, indef) {
+    function article(entry, base, plural, def, indef, prep, gender) {
         if (!def && !indef) return '';
-        var g = Suffix.genderOf(entry, base);
+        var g = gender || Suffix.genderOf(entry, base);
         if (plural) return def ? 'les ' : 'des ';
+        if (!def && prep === 'de') return g === 'f' ? "d\u2019une " : g === 'm' ? "d\u2019un " : "d\u2019un(e) ";
         if (def && /^[aeiouyhàâäéèêëîïôöùûüœ]/i.test(base)) return "l\u2019";
         if (def) return g === 'f' ? 'la ' : g === 'm' ? 'le ' : 'le/la ';
         return g === 'f' ? 'une ' : g === 'm' ? 'un ' : 'un(e) ';
     }
     // « à » + « le » → « au », « de » + « les » → « des » …
     function contract(prep, art) {
+        if (art === 'le/la ') return prep === 'à' ? 'au/à la ' : 'du/de la ';
         if (prep === 'à') { if (art === 'le ') return 'au '; if (art === 'les ') return 'aux '; }
         if (prep === 'de') { if (art === 'le ') return 'du '; if (art === 'les ') return 'des '; if (art === "l\u2019") return "de l\u2019"; }
         return null;
@@ -116,6 +119,8 @@
         if (!entry) return null;
         var code = stem.code;
         var kind = code.charAt(0);
+        // Un participe dont le mot du dictionnaire est un nom (אֹיֵב « ennemi ») se lit comme un nom : Vqrmpc → Ncmpc.
+        if (kind === 'V' && /^V.[rs]/.test(code) && /^nom/.test(entry.pos)) { code = 'Nc' + code.slice(3); kind = 'N'; }
         var base = stripNote(entry.fr[0]);
         result.entry = entry;
         result.name = entry.he;
@@ -123,7 +128,15 @@
         result.pos = entry.pos;
         var words;
 
-        if (kind === 'N' && code.charAt(1) !== 'p' && code.charAt(1) !== 'g' || kind === 'A') {
+        if (stem.strong === 'H7225' && last === 'dans' && !def && !suffixWho && /^Nc.sa$/.test(code)) {
+            words = lead.slice(0, -1).concat(['au commencement']);              // בְּרֵאשִׁית
+        } else if (stem.strong === 'H6440' && (last === '\u00e0' || last === 'de' || last === 'dans')) {
+            // פָּנִים sous une préposition : « devant » (לִפְנֵי), « de devant » (מִפְּנֵי), « devant lui ».
+            words = lead.slice(0, -1).concat([(last === 'de' ? 'de devant' : 'devant') + (suffixWho ? ' ' + Suffix.PRONOUNS[suffixWho] : '')]);
+        } else if (kind === 'A' && /^A[co]/.test(code)) {
+            // Les nombres : « sept », « vingt » (pas de pluriel ni de « de ») ; avec un suffixe : « eux deux ».
+            words = lead.concat([(suffixWho ? Suffix.PRONOUNS[suffixWho] + ' ' : '') + base]);
+        } else if (kind === 'N' && code.charAt(1) !== 'p' || kind === 'A') {
             var number = code.charAt(3), state = code.charAt(4);
             var plural = number === 'p' || number === 'd';
             var np;
@@ -132,12 +145,24 @@
                 var nf = Suffix.nounForm(entry, plural);
                 var shown = nf.noun;
                 plural = nf.plural;
-                var art = article(entry, nf.base, plural, def, !def && state !== 'c' && !!last && (last === 'dans' || last === '\u00e0' || last === 'de' || last === 'comme') && kind === 'N');
-                var merged = def && (last === '\u00e0' || last === 'de') ? contract(last, art) : null;
-                if (merged) { lead.pop(); np = merged + shown; } else np = art + shown;
-                if (state === 'c') np += ' de';
+                // Un « nom » du dictionnaire qui est en fait une locution (« à cause de », « à côté de ») se lit tel quel.
+                var prepLike = /^(?:à|de|d\u2019|en|pour|sans|avec|par|vers|sur|sous|selon|jusqu)(?:\s|\u2019|$)/.test(nf.base);
+                var prepLead = !!last && (last === 'dans' || last === '\u00e0' || last === 'de' || last === 'comme');
+                // Un nom construit après une préposition ouvre presque toujours un groupe défini (« aux fils d'Israël ») ; un nom seul reste indéfini (« dans un pays »).
+                var useDef = def || (state === 'c' && prepLead && kind === 'N');
+                var art = NO_DE[stem.strong] || prepLike ? '' : article(entry, nf.base, plural, useDef, !useDef && prepLead && kind === 'N', last, /^Ng/.test(code) ? code.charAt(2).replace('c', '').replace('b', '') : '');
+                var merged = useDef && art && (last === '\u00e0' || last === 'de') ? contract(last, art) : null;
+                if (art.indexOf("d\u2019un") === 0) { lead.pop(); np = art + shown; }
+                else if (merged) { lead.pop(); np = merged + shown; } else np = art + shown;
+                if (prepLike) lead = lead.filter(function (x) { return x === 'et'; });
+                if (NO_DE[stem.strong] || prepLike) np = prepLike ? nf.base : shown;                                   // « dans tout », pas « dans le tout de »
+                else if (state === 'c') np += ' de';
             }
             words = lead.concat([np]);
+        } else if (stem.strong === 'H834' && last === 'comme') {
+            words = lead.slice(0, -1).concat(['comme']);                    // כַּאֲשֶׁר
+        } else if (kind === 'P' && def && stem.strong === 'H1931') {
+            words = lead.concat([/f/.test(code.charAt(3) || '') || code.slice(2, 4) === 'xf' ? 'cette\u2026 l\u00e0' : 'ce\u2026 l\u00e0']);   // הַהוּא, הַהִיא
         } else if (kind === 'R') {
             var fr0 = (Suffix.PREP_FR[stem.strong] || [stripNote(entry.fr[0])])[0];
             var phrase = suffixWho ? fr0 + ' ' + Suffix.PRONOUNS[suffixWho] : fr0;
@@ -148,16 +173,16 @@
         } else if (kind === 'V') {
             result.label = verbLabel(code);
             var tense = code.charAt(2);
-            words = (tense === 'w' || tense === 'q' ? [] : lead).concat([base]);
+            words = (tense === 'w' || tense === 'q' ? [] : tense === 'c' ? lead.map(function (x) { return x === '\u00e0' ? 'pour' : x; }) : lead).concat([base]);
             if (suffixWho) words.push('+ ' + Suffix.OBJECTS[suffixWho]);
         } else if (kind === 'N') {
-            // noms propres et gentilés : le nom lui-même, préfixé.
+            // noms propres : le nom lui-même, préfixé.
             words = lead.concat([base]);
         } else {
             words = lead.concat([base]);
         }
         if (directional) words.unshift('vers');
-        result.fr = words.filter(Boolean).join(' ').replace(/\s+/g, ' ').replace(/ ([\u2019])/g, '$1').trim();
+        result.fr = words.filter(Boolean).join(' ').replace(/\s+/g, ' ').replace(/ ([\u2019])/g, '$1').replace(/(^|\s)de (?=[AEIOUYHÀÂÉÈÊÎÔÛaeiouyhàâéèêîôû])/g, '$1d\u2019').trim();
         result.bare = bare && (
             /^N[cgp][bmf]sa$/.test(code) || /^Np/.test(code) || /^A[acoOg][bmf]sa$/.test(code) || kind === 'R' || kind === 'D' || kind === 'C' || kind === 'P' ||
             (kind === 'T' && code.charAt(1) !== 'o') || code === 'Vqp3ms'

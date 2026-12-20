@@ -32,6 +32,26 @@ test('morph : l\u2019article et les prépositions se contractent comme en franç
     assert.deepStrictEqual(fr('בְּנֵי'), ['fils de']);               // état construit
 });
 
+test('morph : les mots qu\u2019on ne lit pas mot à mot', () => {
+    assert.deepStrictEqual(fr('בְּרֵאשִׁית'), ['au commencement']);
+    assert.deepStrictEqual(fr('לִפְנֵי'), ['devant']);
+    assert.deepStrictEqual(fr('מִפְּנֵי'), ['de devant']);
+    assert.deepStrictEqual(fr('כָּל'), ['tout']);
+    assert.deepStrictEqual(fr('בְּכָל'), ['dans tout']);
+    assert.deepStrictEqual(fr('מִכָּל'), ['de tout']);
+    assert.deepStrictEqual(fr('כַּאֲשֶׁר'), ['comme']);
+    assert.deepStrictEqual(fr('בַּעֲבוּר'), ['à cause de']);
+    assert.deepStrictEqual(fr('לֵאמֹר'), ['pour dire']);
+    assert.deepStrictEqual(fr('עֶשְׂרִים'), ['vingt']);
+    assert.deepStrictEqual(fr('שְׁנֵיהֶם'), ['eux deux']);
+    assert.deepStrictEqual(fr('מֵאֵת'), ['d\u2019avec']);
+    assert.deepStrictEqual(fr('מִמִּצְרַיִם'), ['d\u2019Égypte']);
+    assert.deepStrictEqual(fr('לִבְנֵי'), ['aux fils de']);       // construit après une préposition : défini
+    assert.deepStrictEqual(fr('הַלְוִיִּם'), ['les lévites']);
+    assert.deepStrictEqual(fr('אֹיְבֶיךָ'), ['tes ennemis']);     // un participe qui est un nom
+    assert.deepStrictEqual(fr('הַשְּׁלָמִים'), ['les sacrifices de paix']);
+});
+
 test('morph : un verbe donne son infinitif et sa grammaire, jamais une conjugaison devinée', () => {
     const r = M.analyze('וַיֹּאמֶר', data)[0];
     assert.strictEqual(r.fr, 'dire');

@@ -149,8 +149,8 @@
         'pensée servante veuve faveur peine dent mesure moisson nudité hauteur éternité planche splendeur vierge montée instruction tour ombre crainte peste fidélité lampe chambre lance jeunesse ' +
         'flèche nourriture jalousie action harpe sécurité ruine côte captivité caverne abondance mort mère sœur table colline détresse abomination longueur largeur faim extrémité peau rencontre ' +
         'bienveillance place récolte intelligence exil rive plaie garde salut prélèvement vanité honte gorge pluie rosée eau cuisse hanche rue route route ville tribu lune étoile ' +
-        'valeur épouse espèce olive belle-sœur arme matrice gerbe vigueur rébellion plénitude affliction mite jointure tige cité demeure nourrice louange puissance autorité colonne couronne fumée ceinture robe tunique natte cuve cruche coupe').split(' ').reduce(function (o, w) { o[w] = true; return o; }, {});
-    var MASCULINE = ('sein salaire compagnon rachat diadème nid dos reste ravage premier-né mâle socle sac mémorial gendre dépôt doigt biens adversaire homme froid genou péché toit filet quart ' +
+        'teigne lèpre grêle génisse colombe sauterelle poitrine prison manne chaîne brebis femelle queue barbe fleur hâte dîme stèle chasse barre erreur chaux neige pourpre épouvante rentrée valeur épouse espèce olive belle-sœur arme matrice gerbe vigueur rébellion plénitude affliction mite jointure tige cité demeure nourrice louange puissance autorité colonne couronne fumée ceinture robe tunique natte cuve cruche coupe').split(' ').reduce(function (o, w) { o[w] = true; return o; }, {});
+    var MASCULINE = ('droit pectoral chandelier jubilé puits déluge bassin voile turban serpent luminaire tas souvenir lobe lendemain fléau rêve siège sel reptile instant gage four buisson crâne refuge piège lit lin sable vol silex sabot pot-de-vin porc lièvre lion poisson seuil cordon cerf étendard prodige départ sacerdoce mal rivage chagrin mélange propitiatoire sein salaire compagnon rachat diadème nid dos reste ravage premier-né mâle socle sac mémorial gendre dépôt doigt biens adversaire homme froid genou péché toit filet quart ' +
         'manteau héritage décret cadre ventre travail tertre sommet orgueil goût conseil bras cou nez matin bétail char officier vêtement pied poids vin sang champ chemin fils frère père roi ' +
         'jour nom cœur peuple serviteur messager prêtre autel lieu feu temps vent souffle cri son fruit grain pays milieu seigneur ennemi sacrifice').split(' ').reduce(function (o, w) { o[w] = true; return o; }, {});
     function genderOf(entry, noun) {
@@ -203,6 +203,13 @@
         return skeletonCache[key] === true;
     }
 
+    // « sacrifice » → « sacrifices » ; « sacrifice de paix » → « sacrifices de paix » (le premier mot) ; une autre locution reste telle quelle, marquée « (pluriel) ».
+    function pluralOf(base) {
+        if (/^[a-zà-ÿœ]+$/i.test(base)) return pluralize(base);
+        var m = /^([a-zà-ÿœ]+) ((?:de|d\u2019|du|des|au|aux|à|en|sans|pour) .+)$/i.exec(base);
+        return m ? pluralize(m[1]) + ' ' + m[2] : base + ' (pluriel)';
+    }
+
     // Le nom français d'une entrée, au singulier ou au pluriel : { base, noun, plural }.
     function nounForm(entry, plural) {
         var over = NOUN_FR[entry.strong] || {};
@@ -210,7 +217,7 @@
         var base = over.sg || entry.fr[0].replace(/\s*\([^)]*\)/g, '');
         // Un nom toujours au pluriel en hébreu (פָּנִים, אֱלֹהִים) se dit au singulier en français, sauf les eaux et les cieux.
         var isPlural = plural && !over.plAsSg && (!plOnly || !!over.pl);
-        var noun = !isPlural ? base : (over.pl || (/^[a-zà-ÿœ]+$/i.test(base) ? pluralize(base) : base + ' (pluriel)'));
+        var noun = !isPlural ? base : (over.pl || pluralOf(base));
         return { base: base, noun: noun, plural: isPlural };
     }
 
