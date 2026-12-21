@@ -29,14 +29,16 @@
 מקבל מקבלת מקבלין מקבלים מקבלות מקבליהן מקבליהם מקבלו מקבלי | מְקַבֵּל | meqabel | participe | qui reçoit / qui contient | Un ustensile creux qui reçoit ce qu'on y met est susceptible d'impureté.
 פשוט פשוטה פשוטין פשוטים פשוטי פשוטיהן פשוטיהם | פָּשׁוּט | pachout | adjectif | simple / plat | « פְּשׁוּטֵי כֵלִים » : les ustensiles plats, sans creux.
 מוקף מוקפת מוקפין מוקפים מוקפות | מֻקָּף | mouqqaf | adjectif | entouré / cerné
-תפל תפלה תפלין תפלים תפלות הטפל וטפלה | טָפֵל | tafel | adjectif | accessoire / secondaire | Ce qui est joint à une chose principale et la suit.
+טפל טפלה טפלין טפלים טפלות | טָפֵל | tafel | adjectif | accessoire / secondaire | Ce qui est joint à une chose principale et la suit.
 # Mots courants de la Michna
 אמורים אמורות אמור | אָמוּר | amour | participe passif | dit / énoncé | « בַּמֶּה דְבָרִים אֲמוּרִים » : dans quel cas cela a-t-il été dit ?
 נתונה נתון נתונים נתונין נתונות | נָתוּן | natoun | adjectif | placé / posé / mis
 ביניהן ביניהם בינינו ביניה בינו בינך בינכם | בֵּין | bein | préposition | entre | « בֵּינֵיהֶן » : entre eux, entre elles.
 גבוה גבוהה גבוהות גבוהין גבוהים | גָּבוֹהַּ | gavoah | adjectif | haut / élevé
-מלמטן למטן מלמטה למטה | מִלְּמַטָּן | milmattan | adverbe | d'en bas / en dessous d'eux
-מלמעלן למעלן | מִלְּמַעְלָן | milma'lan | adverbe | d'en haut / au-dessus d'eux
+מלמטן מלמטה | מִלְּמַטָּן | milmattan | adverbe | d'en bas / d'en dessous d'eux
+למטן | לְמַטָּן | lematan | adverbe | en bas / en dessous d'eux
+מלמעלן | מִלְּמַעְלָן | milma'lan | adverbe | d'en haut / d'au-dessus d'eux
+למעלן | לְמַעְלָן | lema'lan | adverbe | en haut / au-dessus d'eux / au-dessus d'eux
 אחוריים אחוריהן אחוריהם אחוריו אחוריה אחורים | אֲחוֹרַיִם | akhorayim | nom (duel) | dos / côté arrière | Pour un ustensile : l'extérieur, opposé à son intérieur.
 נטל נטלה נטלו נטלים נטלין נטלות | נִטַּל | nittal | verbe | a été enlevé / retiré
 נוטל נוטלת נוטלין נוטלים נוטלות | נוֹטֵל | notél | participe | qui prend / qui enlève
@@ -66,7 +68,7 @@
 קדרה קדרות קדרתו קדרתה | קְדֵרָה | qedéra | nom | marmite / pot de cuisson
 מתכת מתכות מתכתן מתכתו מתכתה | מַתֶּכֶת | mattékhét | nom | métal
 אסקופה אסקופות | אַסְקֻפָּה | asqoufa | nom | seuil (de porte)
-קליפה קליפת קליפות | קְלִפָּה | qelipa | nom | écorce / pelure
+קליפה קליפת קליפות קליפי קליפים | קְלִפָּה | qelipa | nom | écorce / pelure
 נסר נסרים נסרין נסרי | נֶסֶר | néssér | nom | planche
 חליה חליות חוליה חוליות | חֻלְיָה | houlya | nom | maillon / segment | Maillon d'une chaîne, segment d'un objet.
 שפיתה שפיתות שפיתת | שְׁפִיתָה | chefita | nom | support de marmite (trépied du foyer)
@@ -184,7 +186,8 @@
 הזיק הזיקה הזיקו מזיק מזיקין מזיקים הוזק הוזקה | הִזִּיק | hizziq | verbe | il a causé un dommage | « הֻזַּק » : il a subi un dommage.
 גט גטה גטך גטו גטי גטין גיטה גיטך גיטו גיטין | גֵּט | guét | nom | acte de divorce | « גִּטָּהּ » : son acte de divorce.
 נתגרשה נתגרש נתגרשו נתגרשות נתגרשת | נִתְגָּרֵשׁ | nitgarech | verbe | a été divorcée / répudiée
-חליצה חליצתה חליצת חליצות חולץ חולצת חולצין חולצים חולצות | חֲלִיצָה | khalitsa | nom | halitsa (cérémonie du déchaussement de la veuve sans enfant) | « חוֹלֵץ » : celui qui accomplit la halitsa.
+חליצה חליצתה חליצת חליצות | חֲלִיצָה | khalitsa | nom | halitsa (cérémonie du déchaussement de la veuve sans enfant)
+חולץ חולצת חולצין חולצים חולצות חלץ חלצה | חוֹלֵץ | kholéts | participe | qui accomplit la halitsa / qui déchausse (la veuve)
 יבום מיבם מיבמין מיבמים מתיבמת מתיבמות תתיבם יתיבם | יִבּוּם | yibboum | nom | lévirat (mariage de la veuve avec le frère du défunt) | « מְיַבְּמִין » : ils accomplissent le lévirat.
 יבם יבמי יבמיהן יבמיהם יבמו | יָבָם | yavam | nom | beau-frère du défunt (le lévir)
 יבמה יבמות יבמתו יבמתה | יְבָמָה | yevama | nom | veuve en attente du lévirat / belle-sœur du lévir
@@ -214,7 +217,8 @@
 תקנה תקנת תקנות תקנתם תקנתי | תַּקָּנָה | taqqana | nom | institution rabbinique / mesure de réparation
 התקין התקינה התקינו התקינן התקינה מתקן מתקנין מתקנים מתקנת | הִתְקִין | hitqin | verbe | il a institué / il a réparé / il a arrangé | « מְתַקֵּן » : qui répare, qui arrange.
 קרובה קרובות קרובותיה קרובותיו קרובותיהן קרובותיהם | קְרוֹבָה | qerova | nom | parente (proche)
-חם חמיו חמיה חמיך חמותו חמותה חמות | חָם | kham | nom | beau-père | « חֲמוֹתוֹ » : sa belle-mère.
+חם חמיו חמיה חמיך | חָם | kham | nom | beau-père
+חמות חמותו חמותה חמותי | חָמוֹת | khamot | nom | belle-mère
 נזיר נזירה נזירים נזירות נזירין | נָזִיר | nazir | nom | nazir (celui qui a fait vœu d'abstinence)
 מדיר מדירה מדירין מדירים | מַדִּיר | madir | participe | qui interdit (à autrui) de profiter de ce qui est à lui, par un vœu
 הנאה הנאתו הנאתה הנאתן הנאות | הֲנָאָה | hana'a | nom | profit / jouissance / bénéfice
@@ -226,7 +230,8 @@
 מולק מולקת מולקין מולקים מליקה מליקת | מוֹלֵק | moleq | participe | qui pince la nuque de l'oiseau avec l'ongle (mélika) | Mode d'abattage des oiseaux offerts en sacrifice.
 תורם תורמת תורמין תורמים | תּוֹרֵם | torém | participe | qui prélève la teroumah
 תרומה תרומתן תרומתו תרומתה תרומתם תרומותיהן תרומותיהם | תְּרוּמָה | teroumah | nom | prélèvement sacré (teroumah) / part du prêtre
-פודה פודין פודים פודות נפדה נפדית נפדו נפדין נפדים | פּוֹדֶה | pode | participe | qui rachète | « נִפְדָּה » : a été racheté.
+פודה פודין פודים פודות | פּוֹדֶה | pode | participe | qui rachète
+נפדה נפדית נפדו נפדין נפדים נפדות | נִפְדָּה | nifda | verbe | a été racheté
 פדיון פדיונן פדיונו פדיונה | פִּדְיוֹן | pidyon | nom | rachat / prix du rachat
 כפרה כפרתן כפרתו כפרתה | כַּפָּרָה | kapara | nom | expiation
 זריקה זריקת זריקות | זְרִיקָה | zeriqa | nom | action de jeter / aspersion (du sang)
@@ -352,7 +357,8 @@
 עובר עוברת עוברין עוברים עוברות | עוֹבֵר | ovér | participe | qui passe / qui traverse / qui transgresse
 עובר עוברו עוברה עוברי עוברים עובריהן | עֻבָּר | oubbar | nom | fœtus / embryon
 נזון ניזון נזונת ניזונת נזונות ניזונות נזונים ניזונים יזונו | נִזּוֹן | nizon | verbe | est nourri / est entretenu (aux frais de)
-מעוברת מעוברות נתעברה נתעברו | מְעֻבֶּרֶת | me'oubérét | adjectif | enceinte | « נִתְעַבְּרָה » : elle est devenue enceinte.
+מעוברת מעוברות | מְעֻבֶּרֶת | me'oubérét | adjectif | enceinte
+נתעברה נתעברו נתעברת | נִתְעַבְּרָה | nit'abbera | verbe | elle est devenue enceinte
 אטל | אֶטֹּל | étol | verbe (futur) | je prendrai / que je prenne
 תטל | תִּטֹּל | titol | verbe (futur) | elle prendra / tu prendras / qu'elle prenne
 יטל | יִטֹּל | yitol | verbe (futur) | il prendra / qu'il prenne
@@ -386,8 +392,8 @@
 טפה טפות טפת טפין טפיו | טִפָּה | tippa | nom | goutte
 רשאי רשאין רשאים רשאית | רַשַּׁאי | rachaï | adjectif | qui a le droit / autorisé
 טעות | טָעוּת | ta'out | nom | erreur
-חזר חזרה חזרו חזרתי חזרת חזרנו | חָזַר | khazar | verbe | il est revenu / il s'est rétracté
-החזיר החזירה החזירו החזירן תחזיר יחזיר מחזיר מחזירין להחזיר | הֶחֱזִיר | hékhézir | verbe | il a rendu / il a restitué / il a ramené
+חזר חזרה חזרו חזרתי חזרת חזרנו לחזר | חָזַר | khazar | verbe | revenir / se rétracter | Selon la forme : il est revenu, pour revenir.
+החזיר החזירה החזירו החזירן תחזיר יחזיר מחזיר מחזירין להחזיר | הֶחֱזִיר | hékhézir | verbe | rendre / restituer / ramener | Selon la forme : il a rendu, il rendra, qui rend, pour rendre.
 סימן סימני סימנין סימנים סימניה סימנה סימנו | סִימָן | siman | nom | signe / indice
 רחל רחלות רחלים | רָחֵל | rakhél | nom | brebis
 עולמית | עוֹלָמִית | olamit | adverbe | pour toujours / à jamais
@@ -437,6 +443,121 @@
 אוגד אוגדין אוגדים אגד | אוֹגֵד | ogued | participe | qui lie ensemble / qui attache
 נודר נודרין נודרים נודרת | נוֹדֵר | noder | participe | qui fait un vœu
 הלוה הלויתי הלויתיך הלווהו מלוה מלוים | הִלְוָה | hilva | verbe | il a prêté | « הִלְוִיתִיךָ » : je t'ai prêté.
+# Faux amis corrigés : formes vocalisées et homographes
+קָרִינוּ | קָרִינוּ | qarinou | verbe | nous avons lu / nous avons récité (le Chema)
+זַכַּאי | זַכַּאי | zakkaï | nom propre / adjectif | Zakkaï (dans « בֶּן זַכַּאי » : Yohanan ben Zakkaï) / innocent, acquitté
+כנסת | כְּנֶסֶת | knésset | nom | assemblée | « בֵּית הַכְּנֶסֶת » : la synagogue.
+גריס גריסי גריסים גריסין | גְּרִיס | gris | nom | gruau / grain concassé (de fève)
+תְּפִלִּין | תְּפִלִּין | tefillin | nom | tefilin (phylactères)
+רֻבָּן | רֻבָּן | roubban | nom | leur majorité / la plus grande partie d'entre eux
+רוב רובו רובה רובן רובם רבו רבה | רֹב | rov | nom | majorité / la plus grande partie
+הכשר הוכשר הוכשרה הוכשרו הוכשרת הכשירו | הֻכְשַׁר | houkhchar | verbe | a été rendu apte (à contracter l'impureté, par un liquide)
+קִבְּלָהּ קִבְּלוֹ קִבְּלָן קבלו קבלתי קבלנו | קִבֵּל | qibbél | verbe | il a reçu / il a accepté
+נָטְלוּ נָטְלָה נְטָלָהּ נָטַל נטלתי נטלנו | נָטַל | natal | verbe | il a pris / il a enlevé
+שותה שותים שותין שותות | שׁוֹתֶה | choté | participe | qui boit
+זורק זורקת זורקין זורקים זורקות | זוֹרֵק | zoréq | participe | qui jette / qui lance (aussi : qui verse le sang du sacrifice)
+משמש משמשת משמשות משמשים משמשין | מְשַׁמֵּשׁ | méchammech | participe | qui sert / qui est utilisé
+# Mots très fréquents dont la fiche biblique était un faux ami (formes vocalisées : seul ce mot précis est visé)
+אֶלָּא | אֶלָּא | éla | conjonction | mais / sinon / seulement
+מֵאִיר | מֵאִיר | méïr | nom propre | Méïr (Rabbi Méïr, sage de la Michna) / qui éclaire
+שְׁתֵּי | שְׁתֵּי | chtéï | nombre (construit) | deux (devant un nom féminin)
+כְּדֵי | כְּדֵי | kedé | conjonction | afin de / pour / la mesure de (le temps de)
+מֻתָּר מֻתֶּרֶת מֻתָּרִים מֻתָּרִין מֻתָּרוֹת | מֻתָּר | moutar | adjectif | permis
+מַתִּיר מַתִּירִין מַתִּירִים מַתִּירָה הֻתַּר הֻתְּרָה הֻתְּרוּ הֶתֵּר | מַתִּיר | matir | participe | qui permet / qui délie | « הֻתַּר » : a été permis ; « הֶתֵּר » : permission.
+אוֹסֵר אוֹסְרִין אוֹסְרִים אוֹסֶרֶת | אוֹסֵר | osér | participe | qui interdit / qui rend interdit
+טֶפַח טְפָחִים | טֶפַח | téfakh | nom | palme (largeur de la main, mesure de longueur)
+לָאו | לָאו | lav | nom | non / interdit négatif (lav)
+מְשַׁלֵּם | מְשַׁלֵּם | mechallém | participe | qui paie / qui rembourse
+אֵלּוּ אֵלּו | אֵלּוּ | élou | pronom | ceux-ci / voici / ce sont
+חֻלִּין | חֻלִּין | houllin | nom | choses profanes (non consacrées)
+הַזֶּה | הַזֶּה | hazé | pronom | ce / celui-ci
+שֶׁמָּא | שֶׁמָּא | chéma | conjonction | de peur que / peut-être
+שֶׁל | שֶׁל | chél | particule | de / qui appartient à
+פָּחוֹת פָּחוּת | פָּחוֹת | pakhot | adjectif | moins / inférieur / diminué
+הֵימֶנּוּ | הֵימֶנּוּ | héménou | préposition | de lui / de cela
+הֵימֶנָּה | הֵימֶנָּה | héménna | préposition | d'elle / de celle-ci
+מֵי | מֵי | mé | nom (construit) | eau de / eaux de
+בַּמֶּה | בַּמֶּה | bamé | pronom interrogatif | en quoi ? / dans quel cas ? / avec quoi ?
+אָסוּר אֲסוּרִין אֲסוּרִים אֲסוּרָה אֲסוּרוֹת | אָסוּר | assour | adjectif | interdit
+פְּנִים בִּפְנִים לִפְנִים מִבִּפְנִים | פְּנִים | pnim | nom | intérieur | « בִּפְנִים » : à l'intérieur ; « לִפְנִים » : vers l'intérieur.
+שֶׁעַל | שֶׁעַל | chéal | locution | (ce) qui est sur / qui est au-dessus de
+גוֹ' | וְגוֹ' | vegomer | abréviation | et le reste (du verset) / etc.
+אַבָּא | אַבָּא | abba | nom | père / Abba (Rabbi Abba)
+פָּטוּר פְּטוּרִין פְּטוּרִים פְּטוּרָה פְּטוּרוֹת | פָּטוּר | patour | adjectif | exempt / quitte / dispensé
+פּוֹטֵר פּוֹטְרִין פּוֹטְרִים פּוֹטֶרֶת | פּוֹטֵר | potér | participe | qui exempte / qui acquitte
+פְּטוּר | פְּטוּר | petour | nom | exemption / dispense
+מֵת מֵתִים מֵתָה | מֵת | mét | nom | mort / défunt
+שֶׁהֵם שֶׁהֵן | שֶׁהֵם | chéhém | locution | qui sont / eux qui sont
+מָאתַיִם מָאתָיִם | מָאתַיִם | matayim | nombre | deux cents
+בִּשְׁבִיל | בִּשְׁבִיל | bichvil | préposition | pour / à cause de / en faveur de
+הֲרֵי | הֲרֵי | haré | particule | voici / or / certes
+יָדוֹ | יָדוֹ | yado | nom | sa main (à lui)
+יָדָהּ | יָדָהּ | yada | nom | sa main (à elle)
+תֵּן תֶּן | תֵּן | tén | verbe (impératif) | donne !
+לִתֵּן | לִתֵּן | litén | verbe (infinitif) | pour donner / donner
+אִילָן אִילָנוֹת | אִילָן | ilan | nom | arbre
+שַׁעַר | שַׁעַר | chaar | nom | porte
+בִּתּוֹ בִּתָּהּ | בִּתּוֹ | bito | nom | sa fille
+מוֹדֶה מוֹדִים מוֹדָה מוֹדִין | מוֹדֶה | modé | participe | qui reconnaît / qui admet
+כֵּיוָן | כֵּיוָן | kéyvan | conjonction | puisque / dès lors que
+אֵבָר אֵבָרִים אֵבָרֵי | אֵבָר | évar | nom | membre (d'un animal)
+שֶׁבַע | שֶׁבַע | chéva | nombre | sept
+הוֹאִיל | הוֹאִיל | hoïl | conjonction | puisque / du moment que
+לְשֵׁם | לְשֵׁם | lechém | locution | au nom de / à l'intention de / pour le compte de
+לְשָׁם | לְשָׁם | lecham | adverbe | là-bas / vers là
+מֵעֶרֶב | מֵעֶרֶב | mé'érév | locution | dès la veille au soir
+שׁוֹמֵעַ שׁוֹמְעִין שׁוֹמְעִים שׁוֹמַעַת | שׁוֹמֵעַ | choméa | participe | qui entend / qui écoute
+שׁוֹגֵג שׁוֹגְגִין שׁוֹגְגִים | שׁוֹגֵג | chogueg | participe | qui agit par inadvertance
+שֶׁחָל חָל | חָל | khal | verbe | qui tombe / qui échoit (un jour, une fête)
+הַשֵּׁם | הַשֵּׁם | hachém | nom | le Nom (divin)
+הַלָּה | הַלָּה | halla | pronom | l'autre / celui-là
+בָּא בָּאוּ בָּאָה בָּאִין בָּאִים בָּאוֹת | בָּא | ba | verbe | il est venu / il vient
+בִּיאָה בִּיאַת | בִּיאָה | bi'a | nom | venue / entrée / relation conjugale
+משֶׁה מֹשֶׁה | מֹשֶׁה | moché | nom propre | Moïse
+לִטֹּל | לִטֹּל | litol | verbe (infinitif) | pour prendre / prendre
+טֹל | טֹל | tol | verbe (impératif) | prends !
+מְזוֹן מְזוֹנוֹת | מְזוֹן | mezon | nom | nourriture / pension alimentaire
+מְקַדֵּשׁ | מְקַדֵּשׁ | meqaddéch | participe | qui consacre / qui fiance (une femme)
+מַקְדִּישׁ | מַקְדִּישׁ | maqdich | participe | qui consacre (un bien au Temple)
+בֵּן | בֵּן | bén | nom | fils
+בֶּן | בֶּן | bén | nom (construit) | fils de
+בָּנִים | בָּנִים | banim | nom | fils / enfants
+יָלְדָה יָלְדוּ | יָלְדָה | yalda | verbe | elle a accouché / elle a enfanté
+אָמְרָה | אָמְרָה | amra | verbe | elle a dit / elle dit
+מִזּוֹ | מִזּוֹ | mizo | locution | de celle-ci / de cette (autre)
+פֵּרַשְׁתִּי | פֵּרַשְׁתִּי | pérachti | verbe | j'ai précisé / j'ai spécifié
+הָלְכָה | הָלְכָה | halkha | verbe | elle est allée / elle est partie
+פִּקַּחַת פִּקֵּחַ | פִּקַּחַת | piqqakhat | adjectif | avisée / lucide (qui a toute sa raison)
+יָתֵר יְתֵרָה יְתֵרִים | יָתֵר | yatér | adjectif | en plus / excédentaire
+טֶבֶל | טֶבֶל | tével | nom | produit dont les prélèvements (téroumah, dîmes) n'ont pas été faits
+לַה' | לַה' | la-Hachem | locution | à l'Éternel
+הֱוֵי | הֱוֵי | hévé | verbe (impératif) | sois / sois donc
+דֶּרֶךְ | דֶּרֶךְ | dérékh | nom | chemin / manière / usage
+אֹנֶס | אֹנֶס | ones | nom | contrainte / force majeure
+נְבֵלָה נְבֵלוֹת | נְבֵלָה | nevéla | nom | cadavre d'une bête morte (non abattue rituellement)
+שְׁיָרֵי שְׁיָרִים | שְׁיָרִים | cheyarim | nom | restes / ce qui reste
+כְּלוּם | כְּלוּם | kelum | nom | rien / quoi que ce soit
+נוֹלַד נוֹלְדָה נוֹלְדוּ | נוֹלַד | nolad | verbe | est né
+לְהָפֵר | לְהָפֵר | lehafér | verbe (infinitif) | pour annuler / annuler
+מַדְלִיק מַדְלִיקִין מַדְלִיקִים | מַדְלִיק | madlik | participe | qui allume
+שֵׁנִי שְׁנִיּוֹת שְׁנִיָּה שֵׁנִית | שֵׁנִי | chéni | adjectif | deuxième / second
+עָשׂוּ | עָשׂוּ | assou | verbe | ils ont fait
+לוּלָב לוּלָבִים | לוּלָב | loulav | nom | loulav (branche de palmier)
+בִּעוּר | בִּעוּר | bi'our | nom | destruction / enlèvement (biour)
+הֶכְשֵׁר | הֶכְשֵׁר | hekhsher | nom | aptitude (à contracter l'impureté) / action de rendre apte
+שְׁטָר שְׁטָרוֹת | שְׁטָר | chetar | nom | acte (écrit) / document
+נִזָּק | נִזָּק | nizzaq | nom | la partie lésée / celui qui a subi le dommage
+מְמַשְׁכְּנִין מְמַשְׁכֵּן | מְמַשְׁכֵּן | memachkén | participe | qui saisit en gage
+עוֹנָה | עוֹנָה | ona | nom | période / moment fixé (cycle de la femme)
+תּוֹרֵם תּוֹרְמִין תּוֹרְמִים | תּוֹרֵם | torém | participe | qui prélève la teroumah
+מְגֹרֶשֶׁת | מְגֹרֶשֶׁת | megorachét | adjectif | femme répudiée
+חֵרֵשׁ חֵרֶשֶׁת חֵרְשִׁים | חֵרֵשׁ | khérech | nom | sourd(e)-muet(te)
+מוֹלִיךְ מוֹלִיכִין מוֹלִיכִים | מוֹלִיךְ | molikh | participe | qui emporte / qui mène
+מָכוּר מְכוּרִין מְכוּרִים | מָכוּר | makhour | adjectif | vendu
+שֶׁבַח | שֶׁבַח | chévakh | nom | plus-value / amélioration de valeur
+בּוֹנֶה בּוֹנִים | בּוֹנֶה | boné | participe | qui construit
+מְטַמֵּא מְטַמְּאִין מְטַמְּאִים מְטַמְּאָה | מְטַמֵּא | metamé | participe | qui rend impur / qui transmet l'impureté
+שֶׁיֵּשׁ שֶׁיֶּשׁ | יֵשׁ | yéch | locution | (ce) qui y a / qui existe
 `;
     return { TEXT: TEXT };
 }));
