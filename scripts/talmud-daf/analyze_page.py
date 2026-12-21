@@ -1,23 +1,31 @@
 #!/usr/bin/env python3
 """Plan de mise en page d'une page du Talmud (tsourat ha-daf) à partir de son scan.
 
-Usage : python3 scripts/talmud-daf/analyze_page.py <scan> <traité> <amoud, ex. 3a> [--out fichier.json] [--debug dossier]
+Usage : python3 scripts/talmud-daf/analyze_page.py <scan> <traité> <amoud, ex. 3a> [--out fichier.json] [--report détail.json] [--force]
 
 Le scan ne sert qu'ici, hors de l'application : on en tire, pour la Guémara (G), Rachi (R) et Tossafot (T), la liste des lignes imprimées
 (position verticale, bords gauche et droit) et, pour chaque ligne, l'indice du premier mot de NOS textes (data/talmud/) qui s'y trouve.
 L'application recompose alors la page avec ces textes, ligne par ligne : mêmes colonnes, mêmes fins de ligne, même longueur de ligne.
 Seul ce plan (quelques Ko par page) est livré, jamais l'image.
 
-Méthode : gouttières verticales (bandes blanches persistantes) -> colonnes ; pics du profil horizontal -> lignes ; découpage de chaque ligne
-en mots (blobs) ; alignement de la suite des largeurs de mots de l'image sur la suite des largeurs prédites de nos mots (police de la page) ;
-ajustement final des coupures sur la largeur de chaque ligne.
-Dépendances : numpy, scipy, opencv-python-headless, fonttools, brotli.
+Méthode :
+1. Géométrie : gouttières verticales -> colonnes ; lignes détectées colonne par colonne ; une ligne qui franchit une gouttière n'est gardée
+   entière que si l'écriture est la même des deux côtés et le blanc étroit ; sous la Guémara, deux demi-colonnes côte à côte restent séparées.
+2. Lecture (ocr_align.py) : chaque ligne est lue par Tesseract (modèle hébreu) ; l'écriture Rachi est lue avec des confusions régulières,
+   corrigées par la table ocr_equiv.json.
+3. Alignement lettre à lettre des lignes lues sur nos textes, avec sauts (un commentaire rangé ailleurs dans nos données que sur l'imprimé),
+   puis ajustement de chaque coupure sur les lettres lues et, en second, sur la largeur de la ligne.
+4. Contrôle : la part de lettres non concordantes, ligne par ligne, décide si le plan est livré (sinon, repli sur la reconstruction).
+Dépendances : tesseract avec le modèle heb (paquets tesseract-ocr, tesseract-ocr-heb), numpy, scipy, opencv-python-headless, fonttools,
+brotli, edlib.
 """
-import argparse, json, os, re, sys
+import argparse, json, os, re, subprocess, sys, tempfile
 import cv2, numpy as np
 from scipy.ndimage import gaussian_filter1d
 from scipy.signal import find_peaks
 from fontTools.ttLib import TTFont
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ocr_align
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 FONTDIR = os.path.join(ROOT, 'assets', 'fonts', 'torah')
@@ -226,6 +234,49 @@ def strip_lines(ink, x0, x1, y0, y1):
     pk, _ = find_peaks(sm, distance=11, prominence=0.18 * sm.max())
     return [y0 + int(q) for q in pk]
 
+_cc = {}
+def frag_height(ink, y, x0, x1):
+    """Hauteur médiane des lettres d'un fragment de ligne, mesurée sur les composantes entières (non tronquées par une fenêtre),
+    autour du pic d'encre propre au fragment (deux colonnes voisines n'ont pas le même pas de lignes)."""
+    if id(ink) not in _cc: _cc.clear(); _cc[id(ink)] = cv2.connectedComponentsWithStats(ink, connectivity=8)
+    n, lab, st, cen = _cc[id(ink)]
+    if x1 - x0 < 6: return None
+    p = ink[max(0, y - 6):y + 7, x0:x1].sum(1)
+    yc = max(0, y - 6) + int(np.argmax(p))
+    m = (np.abs(cen[:, 1] - yc) <= 5) & (cen[:, 0] >= x0) & (cen[:, 0] < x1) & (st[:, 4] > 6) & (st[:, 3] < 30); m[0] = False
+    hs = st[m, 3]
+    return float(np.median(hs)) if len(hs) >= 4 else None
+
+def cut_at_gutters(ink, y, sp, e, g, slot_open):
+    """Une ligne prolongée au-delà d'une gouttière (Guémara | commentaire) n'est gardée entière que si l'écriture est la même des deux côtés
+    (hauteur des lettres : ≈ 10 px pour la Guémara, ≈ 8 px pour Rachi et Tossafot). Sinon on coupe à la gouttière : ce sont deux lignes voisines,
+    l'une de Guémara, l'autre de commentaire. Si la hauteur ne peut pas être mesurée (fragment trop court), la gouttière coupe sauf si du texte
+    la traverse dans cette zone de la page."""
+    a, b = sp
+    for k in (1, 2):
+        s0, s1 = g[k]
+        if not (a < s0 and b > s1): continue
+        # le blanc réel de la ligne à l'endroit de la gouttière (le plus long, d'au moins 7 px) ; sans blanc, du texte traverse la gouttière
+        lo_, hi_ = max(a, s0 - 8), min(b, s1 + 8)
+        empty = ink[y - 5:y + 6, lo_:hi_].sum(0) == 0; best = (0, 0); st = None
+        for x, v in enumerate(list(empty) + [False]):
+            if v and st is None: st = x
+            if not v and st is not None:
+                if x - st > best[1] - best[0]: best = (st, x)
+                st = None
+        if best[1] - best[0] < 7: continue
+        c0, c1 = lo_ + best[0], lo_ + best[1]
+        mid = (e[0] + e[1]) / 2
+        own, other = ((c1, b), (a, c0)) if mid >= c1 else ((a, c0), (c1, b))
+        h1, h2 = frag_height(ink, y, *own), frag_height(ink, y, *other); gap = c1 - c0
+        if h1 is not None and h2 is not None:
+            same = abs(h1 - h2) < 1.5 and gap < 16       # un blanc de 16 px ou plus est la gouttière (les lignes justifiées s'étirent par les lettres)
+        else: same = gap < 16 and slot_open(k)
+        if not same: a, b = own
+    # bords réels : sans les blancs de la gouttière
+    cols = np.where(ink[max(0, y - 6):y + 7, a:b].sum(0) > 0)[0]
+    return (a + int(cols[0]), a + int(cols[-1]) + 1) if len(cols) else sp
+
 def two_means(vals):
     c0, c1 = min(vals), max(vals)
     for _ in range(20):
@@ -255,8 +306,11 @@ def extract_lines(ink, side):
         for y in strip_lines(ink, x0, x1, ya, yb):
             e = extent(ink, x0, x1, y, 7)
             if not e or e[1] - e[0] < 18: continue
-            sl = [slots[k] for k in (0, 1) if not slot_open(k, y)] + ([slots[2]] if y < y_g0 else [])     # une gouttière que du texte traverse dans cette zone ne coupe plus la ligne
-            sp = span_at(ink, y, e[0], e[1], lo, hi, sl)
+            if kind == 'top':
+                sp = span_at(ink, y, e[0], e[1], lo, hi, [slots[k] for k in (0, 1) if not slot_open(k, y)] + [slots[2]])
+            else:
+                sp = span_at(ink, y, e[0], e[1], lo, hi, [])
+                if sp: sp = cut_at_gutters(ink, y, sp, e, g, lambda k: slot_open(k, y))
             if sp: found.append([y, sp[0], sp[1], kind, 1 if x1 == mid - 8 else 0])
     found.sort()
     out = []
@@ -315,8 +369,25 @@ def extract_lines(ink, side):
     # lignes de commentaire larges : en deux moitiés (centre de la ligne d'un côté ou de l'autre de la gouttière centrale), sinon pleine largeur,
     # répartie selon le texte qui reste à placer dans chaque colonne (déficit de largeur)
     full = []
+    def center_gap(y, a, b):
+        """Sous (ou au-dessus de) la Guémara, les deux commentaires se continuent souvent en deux demi-colonnes côte à côte, à la même hauteur :
+        une ligne large n'est alors que deux demi-lignes. On le voit à un couloir blanc vertical au milieu de la page, sur cette ligne et ses voisines."""
+        x0, x1 = mid - 40, mid + 40
+        row = ink[y - 6:y + 7, x0:x1].sum(0) == 0; best = (0, 0); st = None
+        for x, v in enumerate(list(row) + [False]):
+            if v and st is None: st = x
+            if not v and st is not None:
+                if x - st > best[1] - best[0]: best = (st, x)
+                st = None
+        if best[1] - best[0] < 6: return None
+        c0, c1 = x0 + best[0] + 1, x0 + best[1] - 1
+        if ink[y - 26:y + 27, c0:c1].sum() > 3: return None
+        return x0 + best[0], x0 + best[1]
     for l in sorted(wide_c):
-        if l[2] - l[1] < 0.7 * (hi - lo): (left_c if (l[1] + l[2]) / 2 < mid else right_c).append(l)
+        if l[2] - l[1] < 0.7 * (hi - lo): (left_c if (l[1] + l[2]) / 2 < mid else right_c).append(l); continue
+        cg = center_gap(*l)
+        if cg:
+            left_c.append((l[0], l[1], cg[0])); right_c.append((l[0], cg[1], l[2]))
         else: full.append(l)
     # blocs de lignes pleine largeur : un bloc appartient tout entier à un seul commentaire. Par défaut : celui dont la colonne descendait le plus bas
     # au-dessus du bloc ; le choix est ensuite contrôlé par l'alignement (assemble / main).
@@ -337,8 +408,18 @@ def assemble(info, sides, side):
     left = list(info['left']); right = list(info['right'])
     for grp, sd in zip(info['groups'], sides): (left if sd == 'L' else right).extend(grp)
     T, R = (left, right) if side == 'a' else (right, left)
-    out = {'G': sorted(info['G']), 'R': sorted(R), 'T': sorted(T)}
-    return out
+    return {'G': merge_same_line(info['G']), 'R': merge_same_line(R), 'T': merge_same_line(T)}
+
+def merge_same_line(lines):
+    """Deux fragments d'un même flux, côte à côte à la même hauteur, sont une seule ligne (coupée à tort à une gouttière par un grand blanc).
+    Ordre de lecture : de haut en bas, et de droite à gauche à hauteur égale."""
+    out = []
+    for l in sorted(lines, key=lambda t: (t[0], -t[2])):
+        for o in out:
+            if abs(o[0] - l[0]) <= 3 and (0 <= o[1] - l[2] <= 40 or 0 <= l[1] - o[2] <= 40):
+                o[1], o[2] = min(o[1], l[1]), max(o[2], l[2]); break
+        else: out.append(list(l))
+    return [tuple(l) for l in out]
 
 # ------------------------------------------------------------------ alignement
 def image_tokens(ink, lines, stream):
@@ -347,119 +428,6 @@ def image_tokens(ink, lines, stream):
         for a, b in sorted(blobs(ink, x0, x1, y, HALF[stream], THR[stream]), key=lambda t: -t[0]):   # de droite à gauche
             toks.append((li, b - a, a, b))
     return toks
-
-def seq_align(pred, img, alpha, skip=0.55, free=False, prior=None, pw=0.0015):
-    """Alignement des largeurs de mots de l'image sur celles de nos mots. Avec `free`, le texte est plus long que l'image : début et fin libres
-    (la page imprimée est une tranche du flux du commentaire) ; `prior` = indice où la tranche commence le plus probablement (léger rappel)."""
-    N, M = len(pred), len(img); INF = 1e18
-    D = np.full((N + 1, M + 1), INF); P = np.zeros((N + 1, M + 1, 2), int)
-    if free:
-        for i in range(N + 1): D[i][0] = 0.0 if prior is None else pw * abs(i - prior)
-    else: D[0][0] = 0
-    def mc(pw, aw):
-        rel = abs(aw - alpha * pw) / max(aw, alpha * pw, 6.0)
-        return min(rel * rel * 6, 1.5)
-    for i in range(N + 1):
-        for j in range(M + 1):
-            d = D[i][j]
-            if d >= INF: continue
-            if i < N and j < M:
-                c = d + mc(pred[i], img[j][1])
-                if c < D[i + 1][j + 1]: D[i + 1][j + 1] = c; P[i + 1][j + 1] = (1, 1)
-            if i < N and d + skip < D[i + 1][j] and not (free and j == 0): D[i + 1][j] = d + skip; P[i + 1][j] = (1, 0)
-            if j < M and d + skip < D[i][j + 1]: D[i][j + 1] = d + skip; P[i][j + 1] = (0, 1)
-            if i + 1 < N and j < M:
-                c = d + mc(0.8 * (pred[i] + pred[i + 1]), img[j][1]) + 0.35
-                if c < D[i + 2][j + 1]: D[i + 2][j + 1] = c; P[i + 2][j + 1] = (2, 1)
-            if i < N and j + 1 < M:
-                c = d + mc(pred[i] * 1.1, img[j][1] + img[j + 1][1]) + 0.35
-                if c < D[i + 1][j + 2]: D[i + 1][j + 2] = c; P[i + 1][j + 2] = (1, 2)
-    i = int(np.argmin(D[:, M])) if free else N; j = M; path = []
-    cost = D[i][M]
-    while j > 0 or (not free and i > 0):
-        di, dj = P[i][j]; path.append((i - di, j - dj, di, dj)); i -= di; j -= dj
-    return path[::-1], cost
-
-def line_of_words(path, img, N):
-    line = [None] * N
-    for i, j, di, dj in path:
-        if di >= 1 and dj >= 1:
-            for t in range(di): line[i + t] = img[j][0]
-    last = None
-    for i in range(N):
-        if line[i] is None: line[i] = last
-        else: last = line[i]
-    nxt = None
-    for i in range(N - 1, -1, -1):
-        if line[i] is None: line[i] = nxt
-        else: nxt = line[i]
-    for i in range(1, N): line[i] = max(line[i], line[i - 1])
-    return line
-
-def refine(words, stream, widths, seq_cuts, alpha, window=3, lam=0.02):
-    """Coupures finales : chaque ligne doit tenir dans sa largeur (police de la page), au plus près de l'alignement des mots."""
-    N, K = len(words), len(widths)
-    pw = [pred_width(stream, w) * alpha * (1.05 if w[1] and stream != 'G' else 1) for w in words]
-    space = 0.26 * alpha
-    cum = np.concatenate([[0], np.cumsum(pw)])
-    INF = 1e18
-    cost = np.full((K + 1, N + 1), INF); back = np.zeros((K + 1, N + 1), int); cost[0][0] = 0
-    for k in range(1, K + 1):
-        W = widths[k - 1]; c0 = seq_cuts[k]
-        for j in range(max(k, c0 - window), min(N, c0 + window) + 1):
-            best = INF; bi = -1
-            for i in range(max(k - 1, seq_cuts[k - 1] - window), min(j, seq_cuts[k - 1] + window) + 1):
-                if cost[k - 1][i] >= INF or j <= i: continue
-                nat = cum[j] - cum[i] + (j - i - 1) * space
-                err = (nat - W) / W
-                c = cost[k - 1][i] + err * err + lam * (abs(j - c0))
-                if c < best: best = c; bi = i
-            cost[k][j] = best; back[k][j] = bi
-    if cost[K][N] >= INF: return seq_cuts
-    j = N; cuts = [N]
-    for k in range(K, 0, -1):
-        i = back[k][j]; cuts.append(i); j = i
-    return cuts[::-1]
-
-def align_stream(ink, stream, ext, base, ncur, lines, free):
-    pw = 0.06 if stream == 'G' else 0.0015
-    """Place les mots (`ext`, dont l'amoud occupe [base, base + ncur[) sur les lignes imprimées. Renvoie les indices (relatifs au début de l'amoud,
-    éventuellement négatifs ou ≥ ncur : débordement sur la page voisine) du premier mot de chaque ligne et de la fin de la page."""
-    pred = [pred_width(stream, w) * (1.05 if w[1] and stream != 'G' else 1) for w in ext]
-    img = image_tokens(ink, lines, stream)
-    alpha = 16.0
-    prior = base if free else None
-    for _ in range(3):
-        path, cost = seq_align(pred, img, alpha, free=free, prior=prior, pw=pw)
-        ratios = [img[j][1] / pred[i] for i, j, di, dj in path if di == 1 and dj == 1]
-        if ratios: alpha = float(np.median(ratios))
-    path, cost = seq_align(pred, img, alpha, free=free, prior=prior, pw=pw)
-    # premier mot de chaque ligne, d'après les mots mis en correspondance
-    first = {}; i_start = None; i_end = 0
-    for i, j, di, dj in path:
-        if di >= 1 and dj >= 1:
-            if i_start is None: i_start = i
-            i_end = max(i_end, i + di)
-            for t in range(di):
-                k = img[j][0]
-                if k not in first or i + t < first[k]: first[k] = i + t
-    if i_start is None: i_start = base
-    K = len(lines); cuts = [None] * (K + 1)
-    for k in range(K):
-        if k in first: cuts[k] = first[k]
-    cuts[0] = i_start if cuts[0] is None or cuts[0] > i_start else cuts[0]; cuts[0] = i_start
-    cuts[K] = i_end
-    last = cuts[0]
-    for k in range(1, K):
-        if cuts[k] is None: cuts[k] = last
-        cuts[k] = max(cuts[k], last); last = cuts[k]
-    cuts[K] = max(cuts[K], last)
-    words = ext[i_start:cuts[K]]
-    rel = [c - i_start for c in cuts]
-    rel = [int(c) for c in refine(words, stream, [x1 - x0 for y, x0, x1 in lines], rel, alpha)]
-    cuts = [int(c + i_start - base) for c in rel]
-    stats = {'cost': float(cost), 'alpha': round(alpha, 2), 'blobs': len(img), 'words': ncur, 'placed': len(words), 'start': cuts[0], 'end': cuts[K], 'matched': sum(1 for q in path if q[2] == 1 and q[3] == 1)}
-    return cuts, stats
 
 def justified(lines):
     """Une ligne est « pleine » (justifiée) si ses deux bords sont ceux d'autres lignes du flux ; sinon c'est une fin de paragraphe, alignée au bord droit."""
@@ -472,59 +440,174 @@ def justified(lines):
     e0 = peaks([l[1] for l in lines]); e1 = peaks([l[2] for l in lines])
     return [any(abs(l[1] - a) <= 3 for a in e0) and any(abs(l[2] - b) <= 3 for b in e1) for l in lines]
 
-def verdict(st, stream='R'):
-    """Contrôle de vraisemblance d'un flux : taille de lettre constante d'une page à l'autre (≈ 16 px/em), autant de mots placés que de blocs lus
-    (la Guémara a davantage de mots que de blocs : abréviations imprimées développées dans nos textes), et une bonne part de mots en correspondance directe.
-    Un flux qui échoue ne doit pas être livré (repli sur la reconstruction en colonnes). Renvoie (1 ou 0, raison)."""
-    b = max(st['blobs'], 1); r = st['placed'] / b; why = []
-    if not 15.3 <= st['alpha'] <= 17.0: why.append('lettres %.1f' % st['alpha'])
-    if not (0.9 <= r <= (1.25 if stream == 'G' else 1.1)) and abs(st['placed'] - st['blobs']) > 8: why.append('mots/blocs %.2f' % r)     # (tolérance absolue pour les flux très courts)
-    if st['matched'] / b < 0.55: why.append('correspondance %.2f' % (st['matched'] / b))
-    return (0 if why else 1), ' '.join(why)
+def find_frames(im, ink, g):
+    """Cadres décorés de la Guémara (premier mot d'un traité, « מאימתי » en Berakhot 2a) : une grande composante d'encre (la bordure) dans la
+    colonne de la Guémara. Renvoie [(x0, y0, x1, y1, texte lu à l'intérieur)]."""
+    n, lab, st, _ = cv2.connectedComponentsWithStats(ink, connectivity=8)
+    out = []
+    for i in range(1, n):
+        x, y, w, h = (int(v) for v in st[i, :4])
+        if not (100 <= w <= 450 and 50 <= h <= 220): continue
+        if x < g[1][0] - 40 or x + w > g[2][1] + 40: continue
+        reads = []                                  # lecture de l'intérieur du cadre, à plusieurs marges (la bordure gêne l'OCR)
+        for fy, fx in ((0.08, 0.04), (0.12, 0.08), (0.15, 0.1), (0.18, 0.12)):
+            dy, dx = int(h * fy), int(w * fx)
+            big = cv2.resize(im[y + dy:y + h - dy, x + dx:x + w - dx], None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
+            with tempfile.TemporaryDirectory() as td:
+                f = os.path.join(td, 'c.png'); cv2.imwrite(f, big)
+                txt = subprocess.run(['tesseract', f, '-', '-l', 'heb', '--psm', '7'], capture_output=True, text=True).stdout
+            if ocr_align.norm_ocr(txt, 'G'): reads.append(txt.strip())
+        out.append((x, y, x + w, y + h, reads))
+    return out
+
+def plan_stream(r, base):
+    """Alignement d'un flux -> champs du plan, indices relatifs au début de l'amoud.
+    Cas courant (une seule tranche : les lignes se suivent dans nos textes) : chaque ligne donne son premier mot, `a` et `e` le début et la fin de la page.
+    Sinon (nos données ne rangent pas un commentaire dans l'ordre de l'imprimé) : `o` = les tranches de nos mots dans l'ordre de l'imprimé, et le
+    premier mot de chaque ligne est compté dans la suite de ces tranches mises bout à bout. Renvoie aussi les trous entre tranches (mots imprimés ailleurs)."""
+    runs, pos = r['runs'], r['pos']
+    if len(runs) == 1:
+        a0, e0 = runs[0]
+        return {'a': a0 - base, 'e': e0 - base, 'first': [a0 + p - base for p in pos]}, []
+    covered = sorted((a, b) for a, b in runs)
+    holes = [(b0, a1) for (a0, b0), (a1, b1) in zip(covered, covered[1:]) if a1 > b0]
+    return {'a': 0, 'e': sum(b - a for a, b in runs), 'first': list(pos), 'o': [[a - base, b - base] for a, b in runs]}, [(x - base, y - base) for x, y in holes]
+
+def line_words(r):
+    """Pour chaque ligne, les indices (dans le flux étendu) des mots qu'elle porte."""
+    V = [w for a, b in r['runs'] for w in range(a, b)]; pos = r['pos']; ends = pos[1:] + [len(V)]
+    return [V[p:e] for p, e in zip(pos, ends)]
+
+def font_ratios(ink, stream, lines, ext, lw):
+    """Taille de lettre (px par em), ligne par ligne : largeur des mots imprimés rapportée à la largeur de nos mots dans la police de l'appli."""
+    img = image_tokens(ink, lines, stream); per = {}
+    for li, w, _, _ in img: per[li] = per.get(li, 0) + w
+    r = []
+    for k, ws in enumerate(lw):
+        pw = sum(pred_width(stream, ext[w]) * (1.05 if ext[w][1] and stream != 'G' else 1) for w in ws)
+        if len(ws) >= 3 and pw > 0 and k in per: r.append(per[k] / pw)
+    return r
+
+TOL = {'G': 0.3, 'R': 0.45, 'T': 0.45}      # part de lettres non concordantes au-delà de laquelle une ligne est jugée fausse
+
+def verdict(err, holes, fs, stream):
+    """Contrôle d'un flux par la lecture des lettres : au moins 90 % des lignes concordent avec les mots qu'on y place (une ligne fausse tolérée
+    pour un flux court), pas de petit trou entre les tranches de nos mots (un trou de 20 mots ou plus est un commentaire imprimé sur une autre page ;
+    à contrôler d'une page à l'autre), taille de lettre plausible. Un flux qui échoue ne doit pas être livré
+    (repli sur la reconstruction en colonnes). Renvoie (1 ou 0, raison)."""
+    why = []; K = len(err)
+    bad = sum(1 for e in err if e > TOL[stream])
+    if K and bad > max(1, 0.1 * K): why.append('%d lignes sur %d ne concordent pas' % (bad, K))
+    small = [h for h in holes if h[1] - h[0] < 20]
+    if small: why.append('mots sautés : ' + ', '.join('%d..%d' % h for h in small))
+    if not 13.5 <= fs <= 17.5: why.append('lettres %.1f' % fs)
+    return (0 if why else 1), ' ; '.join(why)
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('scan'); ap.add_argument('tractate'); ap.add_argument('amoud')
     ap.add_argument('--out'); ap.add_argument('--force', action='store_true', help='écrire le plan même si le contrôle échoue (essais)'); ap.add_argument('--start', default='2a', help="premier amoud du traité (index.json : start)")
+    ap.add_argument('--report', help='fichier JSON où écrire le détail du contrôle, ligne par ligne (texte lu, mots placés, écart)')
     a = ap.parse_args()
     side = a.amoud[-1]; num = int(a.amoud[:-1]); start_num = int(a.start[:-1])
     page = (num - start_num) * 2 + (0 if side == 'a' else 1) - (0 if a.start[-1] == 'a' else 1)
     im, ink = load(a.scan)
     lines, info = extract_lines(ink, side)
+    frames = find_frames(im, ink, info['g'])
+    def in_frame(l): return any(f[1] - 4 <= l[0] <= f[3] + 4 and l[1] >= f[0] - 10 and l[2] <= f[2] + 10 for f in frames)
+    info['G'] = [l for l in info['G'] if not in_frame(l)]
+    lines['G'] = [l for l in lines['G'] if not in_frame(l)]
     ext_cache = {x: ext_tokens(x, a.tractate, page, 40 if x == 'G' else 700) for x in 'GRT'}
+    # lecture des lignes : la Guémara d'un côté, toutes les lignes de commentaire de l'autre (lues une fois, quel que soit leur flux)
+    read = {}
+    def pitch_of(ls):
+        dy = np.diff(sorted(l[0] for l in ls)); dy = dy[dy > 6]
+        return float(np.median(dy)) if len(dy) >= 3 else None
+    cp = pitch_of(info['left']) or pitch_of(info['right']) or 16.0
+    for x, ls, pt in (('G', lines['G'], None), ('R', info['left'], cp), ('R', info['right'], cp), ('R', sorted({l for g in info['groups'] for l in g}), cp)):
+        ls = sorted(set(tuple(l) for l in ls))
+        for l, t in zip(ls, ocr_align.ocr_lines(im, ls, x, pitch=pt)): read[(x == 'G', l)] = t
+    equiv = ocr_align.load_equiv()
     memo = {}
     def run(x, ls):
         key = (x, tuple(tuple(l) for l in ls))
+        todo = sorted({tuple(l) for l in ls if (x == 'G', tuple(l)) not in read})     # lignes réunies après coup (merge_same_line) : lues maintenant
+        if todo:
+            for l, t in zip(todo, ocr_align.ocr_lines(im, todo, x, pitch=None if x == 'G' else cp)): read[(x == 'G', l)] = t
         if key not in memo:
-            e, bs, nc = ext_cache[x]
-            memo[key] = align_stream(ink, x, e, bs, nc, ls, True)
+            ext, base, n = ext_cache[x]
+            wp = [pred_width(x, w) * (1.05 if w[1] and x != 'G' else 1) for w in ext]
+            memo[key] = ocr_align.align([read[(x == 'G', tuple(l))] for l in ls], [w for w, _ in ext], x, equiv,
+                                        widths=[l[2] - l[1] for l in ls], wpred=wp, full=justified(ls)) if ls else None
         return memo[key]
-    # blocs pleine largeur : on garde l'attribution (gauche / droite) qui donne le meilleur alignement des deux commentaires
+    def cost(ls):
+        tot = 0.0
+        for x in 'RT':
+            r = run(x, ls[x])
+            if r: tot += sum(r['err'])
+        return tot
+    # blocs pleine largeur : on garde l'attribution (gauche / droite) dont les lignes concordent le mieux avec nos textes
     sides = list(info['defaults'])
     if info['groups']:
-        base_cost = sum(run(x, lines[x])[1]['cost'] for x in 'RT')
+        base_cost = cost(lines)
         for i in range(len(sides)):
             alt = list(sides); alt[i] = 'R' if sides[i] == 'L' else 'L'
-            ls2 = assemble(info, alt, side)
-            c2 = sum(run(x, ls2[x])[1]['cost'] for x in 'RT')
-            print('bloc', i, 'défaut', sides[i], 'coût %.1f' % base_cost, 'inversé %.1f' % c2, file=sys.stderr)
-            if c2 < base_cost - 1.0: sides, lines, base_cost = alt, ls2, c2
-    out = {'v': 2, 'w': int(ink.shape[1]), 'h': int(max(l[0] for s in 'GRT' for l in lines[s])) + 14, 'side': side, 'streams': {}}
+            ls2 = assemble(info, alt, side); c2 = cost(ls2)
+            print('bloc', i, 'défaut', sides[i], 'écart %.1f' % base_cost, 'inversé %.1f' % c2, file=sys.stderr)
+            if c2 < base_cost - 0.5: sides, lines, base_cost = alt, ls2, c2
+    out = {'v': 2, 'w': int(ink.shape[1]), 'h': int(max([l[0] for s in 'GRT' for l in lines[s]] + [0])) + 14, 'side': side, 'streams': {}}
+    report = {}
+    # taille de lettre : une pour la Guémara, une pour Rachi et Tossafot ensemble (même corps à l'imprimé ; un flux court la mesure mal)
+    res = {s: run(s, lines[s]) for s in 'GRT'}
+    ratios = {s: font_ratios(ink, s, lines[s], ext_cache[s][0], line_words(res[s])) if res[s] else [] for s in 'GRT'}
+    fsz = {'G': ratios['G'], 'R': ratios['R'] + ratios['T']}
+    fsz = {k: round(float(np.median(v)), 2) if v else 16.0 for k, v in fsz.items()}
     for s in 'GRT':
-        ncur = ext_cache[s][2]
-        cuts, st = run(s, lines[s])
+        ext, base, ncur = ext_cache[s]
+        r = run(s, lines[s])
+        if r is None:
+            out['streams'][s] = {'n': ncur, 'a': 0, 'e': 0, 'fs': 16.0, 'p': 16, 'lines': [], 'q': 1 if ncur == 0 else 0}
+            if ncur: print('  échec', s, 'aucune ligne pour %d mots' % ncur, file=sys.stderr)
+            continue
+        fields, holes = plan_stream(r, base)
+        lw = line_words(r)
+        fs = fsz['G' if s == 'G' else 'R']
         full = justified(lines[s])
-        ls = [[int(y), int(x0), int(x1), cuts[k], 1 if full[k] else 0] for k, (y, x0, x1) in enumerate(lines[s])]
-        ys = [l[0] for l in ls]
+        ls = [[int(y), int(x0), int(x1), int(fields['first'][k]), 1 if full[k] else 0] for k, (y, x0, x1) in enumerate(lines[s])]
+        frame_bad = []
+        if s == 'G' and frames:
+            # cadre : le ou les mots de nos textes juste avant la première ligne qui le suit, s'ils concordent avec le mot lu dans le cadre
+            for fx0, fy0, fx1, fy1, ftxt in frames:
+                k = next((i for i, l in enumerate(ls) if l[0] > fy1), None)
+                if k is None or k != 0 or 'o' in fields: frame_bad.append('cadre non placé'); continue
+                f0 = ls[0][3]; best = None
+                for kk in (1, 2, 3):
+                    if f0 - kk + base < 0: break
+                    t = ''.join(ocr_align.norm_text_word(w) for w, _ in ext[f0 - kk + base:f0 + base])
+                    for q in ftxt:
+                        d = ocr_align._dist(ocr_align.norm_ocr(q, 'G'), t, [])
+                        if best is None or d < best[0]: best = (d, kk)
+                if best and best[0] <= 0.25:
+                    ls.insert(0, [int((fy0 + fy1) / 2), int(fx0), int(fx1), int(f0 - best[1]), 2, int(fy1 - fy0)])
+                    fields['a'] = f0 - best[1]
+                    print('cadre', repr(ftxt), '->', ' '.join(w for w, _ in ext[f0 - best[1] + base:f0 + base]), file=sys.stderr)
+                else: frame_bad.append('cadre illisible ou sans correspondance : %r' % ftxt)
+        ys = [l[0] for l in ls if l[4] != 2]
         pitch = int(np.median(np.diff(ys))) if len(ys) > 1 else 16
-        out['streams'][s] = {'n': ncur, 'a': cuts[0], 'e': cuts[len(ls)], 'fs': st['alpha'], 'p': pitch, 'lines': ls}
-        print(s, st, 'lignes', len(ls), file=sys.stderr)
-        out['streams'][s]['q'], why = verdict(st, s)
+        st = {'n': ncur, 'a': int(fields['a']), 'e': int(fields['e']), 'fs': fs, 'p': pitch, 'lines': ls}
+        if 'o' in fields: st['o'] = [[int(x), int(y)] for x, y in fields['o']]
+        st['q'], why = verdict(r['err'], holes, fs, s)
+        if frame_bad: st['q'] = 0; why = ' ; '.join([why] + frame_bad if why else frame_bad)   # le mot du cadre manquerait à la page
+        out['streams'][s] = st
+        bad = sum(1 for e in r['err'] if e > TOL[s])
+        print(s, 'lignes', len(ls), 'concordantes', len(ls) - bad, 'mots', st.get('o', [[st['a'], st['e']]]), '/', ncur, 'imprimés ailleurs', [h for h in holes if h[1] - h[0] >= 20], 'lettres', fs, file=sys.stderr)
         if why: print('  échec', s, why, file=sys.stderr)
+        report[s] = [{'y': l[0], 'lu': r['qs'][k], 'mots': ' '.join(ext[w][0] for w in lw[k]), 'ecart': r['err'][k]} for k, l in enumerate(x for x in ls if x[4] != 2)]
     out['ok'] = int(all(v['q'] for v in out['streams'].values()))
     print('VERDICT', {k: v['q'] for k, v in out['streams'].items()}, file=sys.stderr)
+    if a.report: json.dump(report, open(a.report, 'w'), ensure_ascii=False, indent=1)
     if a.out and not out['ok'] and not a.force:
-        print('plan NON écrit : le contrôle de vraisemblance échoue (voir VERDICT) ; la page reste en reconstruction en colonnes', file=sys.stderr)
+        print('plan NON écrit : le contrôle échoue (voir VERDICT) ; la page reste en reconstruction en colonnes', file=sys.stderr)
     elif a.out:
         os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
         json.dump(out, open(a.out, 'w'), separators=(',', ':'))
