@@ -106,7 +106,7 @@ function quoteFeedPage(c, i) {
     page.dataset.index = String(i);
     page.dataset.id = c.id;
     const body = hEl('div', 'qf-body');
-    body.appendChild(hEl('p', 'qf-text ' + quoteFeedLen(c.fr), '« ' + c.fr + ' »'));
+    body.appendChild(hEl('p', 'qf-text ' + quoteFeedLen(c.fr), quoteQuoted(c.fr)));
     body.appendChild(hEl('p', 'qf-author', '— ' + c.auteur));
     let ref = c.sources && c.sources[0] ? c.sources[0].ref : '';
     if (ref.indexOf(c.auteur + ', ') === 0) ref = ref.slice(c.auteur.length + 2);
@@ -118,11 +118,11 @@ function quoteFeedPage(c, i) {
     quoteFeedHeart(heart, c);
     actions.appendChild(heart);
     const detail = hButton('qf-act', () => quoteOpenSheet(c, detail));
-    detail.textContent = '✎';
+    detail.textContent = '✎\uFE0E';
     detail.setAttribute('aria-label', t('quote.feed_detail'));
     actions.appendChild(detail);
     const img = hButton('qf-act', () => quoteShareImage(c, img, true));
-    img.textContent = '⤴';
+    img.textContent = '⤴\uFE0E';
     img.setAttribute('aria-label', t('quote.share_image'));
     actions.appendChild(img);
     page.appendChild(actions);

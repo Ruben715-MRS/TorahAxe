@@ -1183,6 +1183,7 @@ div.home-card:active { background: var(--surface); }
 .qf-text.qf-s { font-size: 32px; }
 .qf-text.qf-m { font-size: 26px; }
 .qf-text.qf-l { font-size: 20px; line-height: 1.45; }
+.qf-text .cmd-link { display: inline; -webkit-appearance: none; appearance: none; color: #d4a017; font-style: inherit; white-space: normal; text-align: start; text-decoration: underline dotted; }
 .qf-author { margin: 0; font-size: 17px; font-weight: 700; color: #d4a017; }
 .qf-ref { margin: 4px 0 0; font-size: 14px; color: rgba(246,241,227,0.75); }
 .qf-actions { position: absolute; right: 12px; bottom: 90px; display: flex; flex-direction: column; gap: 10px; padding: 8px 6px; border-radius: 30px; background: rgba(255,255,255,0.12); }

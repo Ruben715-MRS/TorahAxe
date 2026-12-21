@@ -571,14 +571,39 @@ def main():
             ls2 = assemble(info, alt, side); c2 = cost(ls2)
             print('bloc', i, 'défaut', sides[i], 'écart %.1f' % base_cost, 'inversé %.1f' % c2, file=sys.stderr)
             if c2 < base_cost - 0.5: sides, lines, base_cost = alt, ls2, c2
-    # en haut de page, les lignes larges de Rachi et de Tossafot (au-dessus de la Guémara) peuvent n'être séparées que par un blanc étroit : elles sont
-    # alors prises pour une ligne de Guémara, que la lecture ne reconnaît pas (ex. Berakhot 39a). Une telle ligne fausse en tête de la Guémara est
-    # recoupée à son plus grand blanc central, et ses deux moitiés rendues aux commentaires de leur côté (le contrôle de ces flux les juge ensuite).
-    moved = []
-    while lines['G']:
+    # lignes fausses en tête ou en queue de la Guémara. Trois cas :
+    # - une vraie ligne de Guémara mal lue (grand mot d'ouverture, ex. Berakhot 7a) : dans la colonne de la Guémara, à l'interligne de la Guémara,
+    #   avec des mots de la page et une lecture pas trop éloignée (écart ≤ 0,5) : gardée ;
+    # - une ligne de Rachi ou de Tossafot prise pour de la Guémara : au-dessus de la Guémara, les lignes larges des deux commentaires peuvent n'être
+    #   séparées que par un blanc étroit (ex. 39a) ; au-dessous, une ligne d'un commentaire peut courir sur toute la largeur (ex. 19a). Elle est
+    #   essayée entière pour Rachi, entière pour Tossafot, et coupée à son plus grand blanc central (chaque moitié au commentaire de son côté) ;
+    #   on retient l'essai qui n'ajoute pas de ligne fausse et accorde le mieux les deux commentaires ;
+    # - sinon (réclame, ligne d'un autre texte) : écartée.
+    ext_g, base_g, n_g = ext_cache['G']
+    def g_edge(end):
+        if not lines['G']: return None
         r = run('G', lines['G'])
-        if r['err'][0] <= TOL['G']: break
-        y, x0, x1 = (int(v) for v in lines['G'][0][:3]); lines['G'] = lines['G'][1:]
+        if r['err'][end] <= TOL['G']: return None
+        l = lines['G'][end]; ws = line_words(r)[end]
+        gx0 = float(np.median([x[1] for x in lines['G']])); gx1 = float(np.median([x[2] for x in lines['G']]))
+        wide = l[1] < gx0 - 30 or l[2] > gx1 + 30
+        ys = [x[0] for x in lines['G']]; pt = float(np.median(np.diff(ys))) if len(ys) > 2 else 18.0
+        nb = ys[1] - ys[0] if end == 0 and len(ys) > 1 else (ys[-1] - ys[-2] if len(ys) > 1 else 0)
+        if (ws and all(base_g <= w < base_g + n_g for w in ws) and not wide and r['err'][end] <= 0.5 and abs(nb - pt) <= 2): return None
+        return l
+    extra = []
+    for end in (0, -1):
+        while True:
+            l = g_edge(end)
+            if l is None: break
+            lines['G'] = lines['G'][1:] if end == 0 else lines['G'][:-1]; extra.append(tuple(int(v) for v in l[:3]))
+    lft, rgt = ('T', 'R') if side == 'a' else ('R', 'T')
+    key = lambda t: (t[0], -t[2])
+    def nbad0(x, ls):
+        r = run(x, ls)
+        return sum(1 for e in r['err'] if e > TOL[x]) if r else 0
+    for y, x0, x1 in extra:
+        tries = [[('R', (y, x0, x1))], [('T', (y, x0, x1))]]
         prof = ink[max(0, y - 6):y + 5, x0:x1].sum(0); w = x1 - x0; best = None; k = int(w * 0.25)
         while k < int(w * 0.75):
             if prof[k] == 0:
@@ -587,14 +612,20 @@ def main():
                 if best is None or j - k > best[1] - best[0]: best = (k, j)
                 k = j
             else: k += 1
-        if best and best[1] - best[0] >= 5:
-            moved.append(((y, x0, x0 + best[0]), (y, x0 + best[1], x1)))
-            print('ligne du haut prise pour la Guémara : rendue aux commentaires', file=sys.stderr)
-    if moved:
-        lft, rgt = ('T', 'R') if side == 'a' else ('R', 'T')
-        lines = dict(lines)
-        lines[lft] = sorted([list(a) for a, _ in moved] + [list(l) for l in lines[lft]], key=lambda t: (t[0], -t[2]))
-        lines[rgt] = sorted([list(b) for _, b in moved] + [list(l) for l in lines[rgt]], key=lambda t: (t[0], -t[2]))
+        if best and best[1] - best[0] >= 5: tries.append([(lft, (y, x0, x0 + best[0])), (rgt, (y, x0 + best[1], x1))])
+        def score(ls):
+            rs = [run(x, ls[x]) for x in 'RT']
+            return (sum(sum(1 for e in r['err'] if e > TOL[x]) for x, r in zip('RT', rs) if r), sum(sum(r['err']) for r in rs if r))
+        base_sc = score(lines); best_t = None
+        for t in tries:
+            cand = dict(lines)
+            for x in {xx for xx, _ in t}: cand[x] = sorted([list(l) for l in lines[x]] + [list(f) for xx, f in t if xx == x], key=key)
+            sc = score(cand)
+            if sc[0] <= base_sc[0] and (best_t is None or sc < best_t[0]): best_t = (sc, t, cand)
+        if best_t:
+            lines = best_t[2]
+            print('ligne prise pour la Guémara (y=%d) : rendue à' % y, '+'.join(x for x, _ in best_t[1]), file=sys.stderr)
+        else: print('ligne fausse en bord de Guémara écartée (y=%d)' % y, file=sys.stderr)
     # un seul commentaire sur les deux côtés : quand l'un est court, l'imprimé le range sur une page voisine et l'autre occupe toute la place
     # (ex. Berakhot 6b : Rachi des deux côtés, les Tossafot de 6b sont sur 6a). On essaie de donner les deux côtés au même flux, dans les deux
     # ordres de lecture ; c'est retenu si ses lignes concordent bien mieux. Le flux vidé ne montre rien ici : check_coverage.py vérifie que
@@ -617,7 +648,7 @@ def main():
     # une ligne fausse en tête ou en queue d'un flux est écartée (ex. Berakhot 38a : une ligne d'un autre texte en bas de page, où l'alignement
     # avait rangé les 9 premiers mots de 38b) : sinon elle prend des mots à la page voisine. Ses mots, s'il y en a, reviennent à la voisine,
     # et check_coverage.py rejette le plan si elle ne les montre pas.
-    for s in 'GRT':
+    for s in 'RT':
         while lines[s]:
             r = run(s, lines[s])
             if r['err'][-1] > TOL[s]: lines[s] = lines[s][:-1]
@@ -641,6 +672,11 @@ def main():
             elif ncur: print('  échec', s, 'aucune ligne pour %d mots' % ncur, file=sys.stderr)
             continue
         fields, holes = plan_stream(r, base)
+        if s == 'G' and 'o' not in fields and not frames:
+            # la Guémara de nos données est découpée comme les pages imprimées : 1 à 3 mots laissés au bord de la page (grand mot d'ouverture
+            # mal lu, ex. Berakhot 7a « א"ר ») vont à la ligne du bord
+            if 0 < fields['a'] <= 3: fields['a'] = 0; fields['first'][0] = 0
+            if ncur - 3 <= fields['e'] < ncur: fields['e'] = ncur
         lw = line_words(r)
         fs = fsz['G' if s == 'G' else 'R']
         full = justified(lines[s])
