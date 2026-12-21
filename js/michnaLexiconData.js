@@ -1226,6 +1226,195 @@
 מְטַמְּאֶיךָ | מְטַמְּאֶיךָ | metamméikha | participe + suffixe | ceux qui te rendent impur
 יִזְרָעֶנָּה | יִזְרָעֶנָּה | yizraennah | verbe + suffixe | il la sèmera
 קוֹרֵהוּ | קוֹרֵהוּ | korého | participe + suffixe | celui qui l'appelle / il l'appelle
+
+# Neuvième passe : mots restants sans fiche (formes vocalisées, contexte relu dans la Michna)
+אַנְטִיגְנוֹס | אַנְטִיגְנוֹס | antigonos | nom propre | Antigonos (nom grec porté par des sages)
+נְחוּנְיָא | נְחוּנְיָא | nehounya | nom propre | Nehounia (nom de sage)
+פַּפְּיַס | פַּפְּיַס | papyas | nom propre | Papias (nom propre)
+חִסְמָא | חִסְמָא | hisma | nom propre | Hisma (dans « אֶלְעָזָר בֶּן חִסְמָא »)
+בְּרוֹקָה | בְּרוֹקָה | beroka | nom propre | Beroka (dans « יוֹחָנָן בֶּן בְּרוֹקָה »)
+נִתַּאי | נִתַּאי | nittaï | nom propre | Nittaï (nom de sage)
+טַבַּאי | טַבַּאי | tabbaï | nom propre | Tabbaï (dans « יְהוּדָה בֶּן טַבַּאי »)
+יַנַּאי | יַנַּאי | yannaï | nom propre | Yannaï (nom de sage)
+חֲלַפְתָּא | חֲלַפְתָּא | halafta | nom propre | Halafta (nom de sage)
+אַבְטַלְיוֹן | אַבְטַלְיוֹן | avtalyon | nom propre | Avtalyon (sage de la Michna)
+סוּמְכוֹס | סוּמְכוֹס | soumkhos | nom propre | Soumkhos (nom de sage)
+אַפְרוֹדִיטִי | אַפְרוֹדִיטִי | afrodîti | nom propre | Aphrodite (déesse grecque)
+סְדוֹם | סְדוֹם | sedom | nom propre | Sodome
+טְבֶרְיָא | טְבֶרְיָא | tevérya | nom propre | Tibériade
+הָאַרְבֵּלִי | הָאַרְבֵּלִי | ha-arbéli | nom propre | d'Arbel (« הָאַרְבֵּלִי »)
+אֲלֶכְּסַנְדְּרִית | אֲלֶכְּסַנְדְּרִית | aleksandrit | adjectif | d'Alexandrie
+שֶׁיִּסְתָּאֵב | שֶׁיִּסְתָּאֵב | sistaév | verbe | qu'il devienne impur
+וְנִסְתָּאֵב | וְנִסְתָּאֵב | nistaév | verbe | il est devenu impur
+שֶׁיִּסְתָּאֲבוּ | שֶׁיִּסְתָּאֲבוּ | sistaavou | verbe | qu'ils deviennent impurs
+שֶׁתִּסְתָּאֵב | שֶׁתִּסְתָּאֵב | tistaév | verbe | qu'elle devienne impure
+מְסֹאָבוֹת | מְסֹאָבוֹת | mesoavot | participe | impures, souillées
+לִזְבֵּז | לִזְבֵּז | lizbéz | nom | rebord (d'un plateau)
+תּוֹלָה | תּוֹלָה | tola | participe | attribue (à une cause) / suspend
+תַרְוָד | תַרְוָד | tarvad | nom | grande cuillère / louche
+מִחוּ | מִחוּ | mahou | verbe | ils ont protesté
+וּתְעִידוּנִי | וּתְעִידוּנִי | outeidouni | verbe + suffixe | et vous témoignerez pour moi
+שֶׁיְּמָרֵחַ | שֶׁיְּמָרֵחַ | simaréah | verbe | qu'il étale / enduise
+שֶׁיְּמָרַח | שֶׁיְּמָרַח | simarah | verbe | qu'il étale / enduise
+הַלּוּף | הַלּוּף | halouf | nom | arum (plante à bulbe)
+מַעֲזִיבָה | מַעֲזִיבָה | maaziva | nom | couche d'argile ou de plâtre recouvrant les poutres d'un plafond
+יַנִּיחֶנָּה | יַנִּיחֶנָּה | yanihénna | verbe + suffixe | il la posera / il la laissera
+נִשְׂכָּר | נִשְׂכָּר | nisskar | verbe | est engagé (à gages)
+בִרְצוּעָה | בִרְצוּעָה | birtsoua | nom | avec une lanière
+רְצוּעוֹת | רְצוּעוֹת | retsouot | nom | lanières
+הַקָּלְבּוֹן | הַקָּלְבּוֹן | ha-qalbon | nom | le kalbon (frais de change du demi-chekel)
+בַּקָּלְבּוֹן | בַּקָּלְבּוֹן | ba-qalbon | nom | le kalbon (frais de change du demi-chekel)
+אוֹכְלֵי | אוֹכְלֵי | okhlé | participe | mangeurs de
+קִצְבָּה | קִצְבָּה | qitsba | nom | somme fixée / allocation
+קִצְבָה | קִצְבָה | qitsba | nom | somme fixée / allocation
+נִשְׁאֲלוּ | נִשְׁאֲלוּ | nishalou | verbe | ont été interrogés
+נִדּוֹנִין | נִדּוֹנִין | nidonin | participe | sont jugés
+יָצְתָה | יָצְתָה | yatseta | verbe | elle est sortie
+מַחֲרִימִין | מַחֲרִימִין | maharimin | participe | ils vouent au Temple (par hérem)
+וּסְלָתוֹת | וּסְלָתוֹת | ou-solot | nom | et farines fines (pluriel de סֹלֶת)
+שְׁפִיכוּת | שְׁפִיכוּת | shefikhout | nom | effusion (de sang)
+קַנְקַנִּים | קַנְקַנִּים | qanqanim | nom | jarres
+לַדִּיר | לַדִּיר | la-dir | nom | à l'enclos (des bêtes)
+אֲסִימוֹן | אֲסִימוֹן | asimon | nom | jeton (de métal sans empreinte)
+צְרוּרִין | צְרוּרִין | tserourin | participe | noués, attachés
+קַרְפֵּף | קַרְפֵּף | qarpef | nom | karpef (enclos à ciel ouvert près d'une ville, non destiné à l'habitation)
+טָווּי | טָווּי | tavouï | nom | fil / filature
+הַפַּרְפֶּרֶת | הַפַּרְפֶּרֶת | ha-parperet | nom | le mets d'accompagnement (le dessert)
+נָגָעְנוּ | נָגָעְנוּ | nagaanou | verbe | nous avons touché
+וּפְדָאָן | וּפְדָאָן | oufdaan | verbe + suffixe | et il les a rachetés
+קְרוּם | קְרוּם | qeroum | nom | membrane, peau fine
+קוֹבְרִין | קוֹבְרִין | qovrin | participe | ils enterrent
+וּמַפְרִיחֵי | וּמַפְרִיחֵי | oumafrihé | participe | et ceux qui font s'envoler (des pigeons)
+מַפְרִיחִין | מַפְרִיחִין | mafrihin | participe | ils font s'envoler
+סִיכַת | סִיכַת | sikhat | nom | onction / enduit de
+יִתְקַיֵּם | יִתְקַיֵּם | yitqayyem | verbe | il se maintient / il se réalise
+סַפְסָל | סַפְסָל | safsal | nom | banc
+הַסַּפְסָל | הַסַּפְסָל | ha-safsal | nom | le banc
+זִיבוֹת | זִיבוֹת | zivot | nom | écoulements impurs (du zav)
+לִטַּע | לִטַּע | litta | verbe | planter
+קָרְמוּ | קָרְמוּ | qarmou | verbe | ils se sont couverts d'une pellicule
+חֲבִתֵּי | חֲבִתֵּי | havitté | nom | gâteaux cuits sur la plaque (de…)
+סִתְוָנִיּוֹת | סִתְוָנִיּוֹת | sitvaniyot | adjectif | d'hiver / d'automne (fruits)
+יְבָמִין | יְבָמִין | yevamin | nom | beaux-frères (tenus au lévirat)
+הָאִצְטַבָּא | הָאִצְטַבָּא | ha-itstabba | nom | le portique
+פֵאוֹת | פֵאוֹת | péot | nom | coins (du champ) / péa
+וְהַנִּרְבָּע | וְהַנִּרְבָּע | ve-ha-nirba | participe | et (l'animal) qui a servi à un acte de bestialité
+לְגוֹזְלֵי | לְגוֹזְלֵי | le-gozlé | nom | aux oisillons de
+וּרְתִיחַת | וּרְתִיחַת | ou-retihat | nom | et l'ébullition de
+כְמַצְלִיף | כְמַצְלִיף | ke-matsliaf | participe | comme quelqu'un qui fouette
+שָׁוְיוֹ | שָׁוְיוֹ | shavyo | nom + suffixe | sa valeur
+וְהַמִּתְבַּיֵּשׁ | וְהַמִּתְבַּיֵּשׁ | ve-ha-mitbayyesh | participe | et celui qui a honte
+שֶׁחֲשׁוּדִין | שֶׁחֲשׁוּדִין | she-hashoudin | participe | qui sont soupçonnés
+חֲשׁוּדָה | חֲשׁוּדָה | hashouda | participe | soupçonnée
+נֶחְשְׁדוּ | נֶחְשְׁדוּ | nehshedou | verbe | ont été soupçonnés
+יִתְיַחֵד | יִתְיַחֵד | yityahéd | verbe | il s'isole (avec une femme)
+מִתְיַחֵד | מִתְיַחֵד | mityahéd | participe | s'isole (avec une femme)
+נוֹי | נוֹי | noï | nom | ornement, beauté
+שֶׁאִלְמָלֵא | שֶׁאִלְמָלֵא | she-ilmalé | conjonction | si ce n'était (que)
+חֲבִיבִין | חֲבִיבִין | havivin | adjectif | chers, aimés
+לִלְווֹת | לִלְווֹת | lilvot | verbe | emprunter
+סְחוֹרָה | סְחוֹרָה | sehora | nom | marchandise
+זִיזִין | זִיזִין | zizin | nom | saillies (corniches)
+אֶשְׁתָּקַד | אֶשְׁתָּקַד | echtaqad | adverbe | l'an dernier
+הִשְׁבִּיחוּ | הִשְׁבִּיחוּ | hishbihou | verbe | ont amélioré (la valeur)
+וְנִמְחַק | וְנִמְחַק | ve-nimhaq | verbe | et il a été effacé
+וְהַבַּרְדְּלָס | וְהַבַּרְדְּלָס | ve-ha-bardelas | nom | et le léopard
+הַחֲרָרָה | הַחֲרָרָה | ha-harara | nom | la galette cuite sous la cendre
+וְנִתְקַל | וְנִתְקַל | ve-nitqal | verbe | et il a trébuché
+לָקָה | לָקָה | laqa | verbe | il a été frappé (blessé, puni)
+וְנִתְנַבְּלָה | וְנִתְנַבְּלָה | ve-nitnabbela | verbe | et elle est devenue une charogne
+רִיס | רִיס | ris | nom | cil
+מִצְטַעֵר | מִצְטַעֵר | mitstaér | participe | s'afflige / regrette
+צְמָחִים | צְמָחִים | tsemahim | nom | plantes, pousses
+נִתְיָאֲשׁוּ | נִתְיָאֲשׁוּ | nityaashou | verbe | ont désespéré / ont renoncé
+מְפֻזָּרוֹת | מְפֻזָּרוֹת | mefouzarot | participe | éparpillées
+חֶסְרוֹנוֹת | חֶסְרוֹנוֹת | hesronot | nom | manques
+פֻנְדְּיוֹנוֹת | פֻנְדְּיוֹנוֹת | foundyonot | nom | pondions (monnaie)
+בְּפֻנְדְּיוֹן | בְּפֻנְדְּיוֹן | be-foundyon | nom | pour un pondion (monnaie)
+יַתְחִילוּ | יַתְחִילוּ | yathilou | verbe | ils commenceront
+לְנַכֵּשׁ | לְנַכֵּשׁ | lenakkésh | verbe | sarcler
+יְבַשֵּׁל | יְבַשֵּׁל | yevashél | verbe | il fera cuire
+גּוֹרְפִין | גּוֹרְפִין | gorfin | participe | ils balaient / ils curent
+בְּקוֹפִיץ | בְּקוֹפִיץ | be-qofits | nom | avec une hachette
+הַתּוֹלֵשׁ | הַתּוֹלֵשׁ | ha-tolésh | participe | celui qui arrache
+הַטְּחוֹל | הַטְּחוֹל | ha-tehol | nom | la rate
+הַקָּזָה | הַקָּזָה | haqaza | nom | saignée
+וְהַטְּלָפַיִם | וְהַטְּלָפַיִם | ve-ha-telafayim | nom | et les sabots
+נִתְיַבְּמוּ | נִתְיַבְּמוּ | nityabbemou | verbe | ont été pris en lévirat
+נִמְכֶּרֶת | נִמְכֶּרֶת | nimkéret | participe | est vendue
+שׁוֹפְכִין | שׁוֹפְכִין | shofekhin | participe | ils versent
+קוֹלֵט | קוֹלֵט | qolét | participe | absorbe / reçoit
+קוֹלֶטֶת | קוֹלֶטֶת | qolétet | participe | absorbe / reçoit
+תוֹבַעַת | תוֹבַעַת | tovaat | participe | réclame
+אֲמַתְלָא | אֲמַתְלָא | amatla | nom | excuse plausible
+נִתְמַנּוּ | נִתְמַנּוּ | nitmannou | verbe | ont été nommés
+גַּפַּיִם | גַּפַּיִם | gappayim | nom | ailes
+אַסְפַּקְלַרְיָא | אַסְפַּקְלַרְיָא | asfaqlarya | nom | miroir (verre transparent)
+וְהַמְפַטֵּם | וְהַמְפַטֵּם | ve-ha-mefattém | participe | et celui qui engraisse
+הִפְסִיק | הִפְסִיק | hifsiq | verbe | il a interrompu
+נִמְלְקָה | נִמְלְקָה | nimleqa | verbe | a eu la nuque pincée (mélika, pour un oiseau)
+מְלִיקָתָהּ | מְלִיקָתָהּ | melikata | nom + suffixe | son pincement (mélika)
+נֶעֶרְפָה | נֶעֶרְפָה | néerfa | verbe | a eu la nuque brisée (égla arouffa)
+יְדוּעִים | יְדוּעִים | yedouim | adjectif | connus
+אַפּוֹטְרוֹפָּא | אַפּוֹטְרוֹפָּא | apotropa | nom | tuteur, administrateur
+הִתְקַדְּשִׁי | הִתְקַדְּשִׁי | hitqaddeshi | verbe | sois mariée (à moi)
+וְהַתֻּרְמוֹס | וְהַתֻּרְמוֹס | ve-ha-turmos | nom | et le lupin
+הַטּוֹמֵן | הַטּוֹמֵן | ha-tomén | participe | celui qui cache
+אֲפוּנִים | אֲפוּנִים | afounim | nom | pois
+אֲפוּנִין | אֲפוּנִין | afounin | nom | pois
+יִתְחַלְּקוּ | יִתְחַלְּקוּ | yithallequ | verbe | ils se partageront
+יְצִיאוֹת | יְצִיאוֹת | yetsiot | nom | sorties (transport d'objets d'un domaine à l'autre)
+מִסְתַּכְּלִין | מִסְתַּכְּלִין | mistakkelin | participe | ils regardent
+נִתְמַלֵּא | נִתְמַלֵּא | nitmalé | verbe | s'est rempli
+מְפַגֵּל | מְפַגֵּל | mefaggél | participe | rend piggoul (offrande invalidée par l'intention de la manger hors du temps)
+מְפֻגָּל | מְפֻגָּל | mefouggal | participe | piggoul (offrande invalidée par l'intention de la manger hors du temps)
+נִקְמְצָה | נִקְמְצָה | niqmetsa | verbe | dont la poignée a été prélevée
+בְּפוֹשְׁרִין | בְּפוֹשְׁרִין | be-foshrin | nom | dans de l'eau tiède
+פְּתִיתָה | פְּתִיתָה | petita | nom | miette (de pain)
+הִתְלִיעָה | הִתְלִיעָה | hitliá | verbe | elle a des vers
+נִבְלָלִים | נִבְלָלִים | nivlalim | participe | mêlés
+הַתַּחְתּוֹנִים | הַתַּחְתּוֹנִים | ha-tahtonim | adjectif | ceux d'en bas
+הַפִּשְׁפָּשׁ | הַפִּשְׁפָּשׁ | ha-pishpash | nom | le guichet (petite porte)
+וְהַתֶּמֶד | וְהַתֶּמֶד | ve-ha-témed | nom | et la piquette (vin de marc)
+מַקְפִּיד | מַקְפִּיד | maqpid | participe | est pointilleux / y tient
+סוֹפֶגֶת | סוֹפֶגֶת | sofégét | participe | absorbe
+סוֹפְגִין | סוֹפְגִין | sofgin | participe | ils absorbent
+לְהִתְכַּסּוֹת | לְהִתְכַּסּוֹת | lehitkassot | verbe | se couvrir
+נְטוּלָה | נְטוּלָה | netoula | participe | enlevée
+נִסְמַךְ | נִסְמַךְ | nismakh | verbe | s'est appuyé
+יַחְלִיט | יַחְלִיט | yahlit | verbe | il ébouillantera
+תִּנָּטֵל | תִּנָּטֵל | tinnatél | verbe | sera prélevée
+נִזְרַעַת | נִזְרַעַת | nizraat | participe | est ensemencée
+שֶׁיְּרַסֵּס | שֶׁיְּרַסֵּס | she-yerassés | verbe | qu'il asperge
+הַפַּגִּים | הַפַּגִּים | ha-paggim | nom | les figues vertes
+בִּסְמַרְטוּט | בִּסְמַרְטוּט | bi-smartout | nom | avec un chiffon
+גִבְעוֹלִין | גִבְעוֹלִין | givolin | nom | tiges
+יִבְדֹּק | יִבְדֹּק | yivdoq | verbe | il vérifiera
+הֶחֱמִיצָה | הֶחֱמִיצָה | hehémitsa | verbe | elle a aigri / elle a levé
+בְּקֻבְיָא | בְּקֻבְיָא | be-qoubya | nom | aux dés
+וְסוֹחֲרֵי | וְסוֹחֲרֵי | ve-sokharé | participe | et marchands de
+רְגִילִין | רְגִילִין | regilin | adjectif | habituels
+עוֹשׂוֹת | עוֹשׂוֹת | osot | participe | font
+מַלְכוּיוֹת | מַלְכוּיוֹת | malkhouyot | nom | royaumes, puissances
+גּוֹמְרִין | גּוֹמְרִין | gomrin | participe | ils achèvent
+בְּכִנּוּי | בְּכִנּוּי | be-kinnouï | nom | par désignation indirecte (substitut)
+נִתְרְמָה | נִתְרְמָה | nitrema | verbe | a été prélevée comme terouma
+שֶׁיַּעֲמִיק | שֶׁיַּעֲמִיק | she-yamiq | verbe | qu'il approfondisse
+אֹכֲלֶנָּה | אֹכֲלֶנָּה | okhalénna | verbe + suffixe | je la mangerai
+נִמְחֲקָה | נִמְחֲקָה | nimhaqa | verbe | a été effacée
+וּפְרִישׁוּת | וּפְרִישׁוּת | ou-ferichout | nom | et abstinence
+בַּפֻּלְמוֹס | בַּפֻּלְמוֹס | ba-poulmos | nom | pendant la guerre
+מְפַקְפֵּק | מְפַקְפֵּק | mefaqpéq | participe | doute
+נַעֲנוּ | נַעֲנוּ | naanou | verbe | ils ont répondu
+אַחֲרוֹנוֹת | אַחֲרוֹנוֹת | aharonot | adjectif | dernières
+נוֹשְׁכוֹת | נוֹשְׁכוֹת | noshkhot | participe | mordent
+קַיָּמוֹת | קַיָּמוֹת | qayyamot | adjectif | valables, en vigueur
+הַנִּקְבָּרִים | הַנִּקְבָּרִים | ha-niqbarim | participe | ceux qui sont enterrés
+שֶׁנִּזְבְּחוּ | שֶׁנִּזְבְּחוּ | she-nizbehou | verbe | qui ont été sacrifiés
+יִתְאָרְסוּ | יִתְאָרְסוּ | yitarsou | verbe | ils se fianceront
+מְאֹרֶסֶת | מְאֹרֶסֶת | meorését | participe | fiancée
+נֶאֶסְרוּ | נֶאֶסְרוּ | néesrou | verbe | sont devenus interdits
+מְלָקָהּ | מְלָקָהּ | melaqah | verbe + suffixe | il l'a pincée (mélika, pour un oiseau offert)
 `;
     return { TEXT: TEXT };
 }));
