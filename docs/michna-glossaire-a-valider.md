@@ -123,3 +123,13 @@ Les dix formes laissées de côté ont reçu une fiche, glosée d'après leur co
 Reste sans fiche : בֵּרוּצֵיהֶן (Menahot 9:5 : « leur בֵּרוּצֵיהֶן est sacré / profane » ; le rabbin propose « fentes », sens incertain en contexte de mesures de liquide et de matières sèches).
 
 **Deuxième retour du rabbin (G, D/E/F, format)** : הַמַּעֲטָן, הִגִּיעָתְךָ, הַטָּיָתְךָ confirmés ; בֵּרוּצֵיהֶן reste sans fiche (« leurs fentes » douteux ; à vérifier sur une édition critique / dikdukei soferim). Doublons contrôlés : seule שְׁפִיר avait deux lignes (fusionnées) ; מַלְוֶה, מֻקְצֶה, מֵאוּן, מוֹכִין, כּוּר, דּוּכָן, וֶשֶׁט ont une seule entrée (les lignes multiples de מַלְוֶה portent des formes différentes). טִמְּאוּנִי / טִמֵּאתָנִי sont marquées « verbe + suffixe ». Format : on garde les lignes à 5-6 champs ; un champ optionnel (lemme, racine, note halakhique) pourra être ajouté pour les seules entrées ambiguës ou à suffixe, si le besoin se présente.
+
+## H. Neuvième passe : mots restants sans fiche (à valider)
+
+Reprise des mots sans fiche les plus fréquents (3 occurrences ou plus : 306 mots avant, 115 après ; couverture 96,7 % → 96,9 % des occurrences). Les 187 entrées ajoutées sont en formes vocalisées, regroupées en fin de glossaire sous « Neuvième passe ». Gloses à relire en priorité (sens déduit du contexte ou d'une racine connue, moins sûr) :
+- Kelim : לִזְבֵּז « rebord (d'un plateau) » (2:3), תַרְוָד « grande cuillère / louche » (17:12), מַעֲזִיבָה « couche d'argile ou de plâtre recouvrant les poutres ».
+- Niddah 8:2 : תּוֹלָה « attribue (à une cause) / suspend » ; Bekhorot 9:3 : הַקָּלְבּוֹן « frais de change du demi-chekel » ; Sanhedrin 3:3 : מַפְרִיחֵי « ceux qui font s'envoler (des pigeons) ».
+- הַלּוּף « arum », הַפַּרְפֶּרֶת « mets d'accompagnement », קַרְפֵּף « karpef », חֲבִתֵּי « gâteaux cuits sur la plaque », סִתְוָנִיּוֹת « d'hiver / d'automne », מְפַגֵּל / מְפֻגָּל (piggoul), נִמְלְקָה / נֶעֶרְפָה (mélika, égla arouffa).
+- Noms propres (sages et lieux) : sens sûr, mais la fiche ne donne que le nom.
+Corrections induites : שֶׁמְּלָקָהּ (Zevahim 6:7) « il l'a pincée » ; לָקָה « il a été frappé (blessé, puni) ».
+Laissés sans fiche volontairement : mots dont le sens reste douteux (par ex. מִשֶּׁיַּחְסֹם, וִיקַנֵּב, הָאוֹג, וּכְפִישָׁה, וְתִגֹּב, בַּרְתּוֹתָא, לִיכִי, סָגוֹס, חֲסִית, גְּרִיצִין, קְנָאוֹת, הַרְכִּינַס), formes araméennes d'actes (Ketouvot, Gittin) et chiffres hébraïques (כז, כט…).
