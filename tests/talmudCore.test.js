@@ -456,3 +456,27 @@ test('michnaRefIn et talmudOfMishna : la michna d\'un amoud, et où une michna e
     const meg = T.find(index, 'megillah');
     assert.ok(T.talmudOfMishna(refs, meg, 4, 1).page < T.talmudOfMishna(refs, meg, 3, 1).page);
 });
+
+test('lookup : un mot d\'une expression n\'est pas une fiche du mot ; le sens simple vient du dictionnaire hébreu', () => {
+    const S = require('../js/lexiconSuffixCore.js');
+    const M = require('../js/michnaLexiconCore.js');
+    const find = (w) => T.lookup(G, L.normalizeHebrew, w);
+    const plain = (w) => T.plainLookup(M.lookup, S.analyze, w);
+    // « יוֹם » n'est pas « jour de sonnerie » : l'expression passe parmi les mots proches, le sens simple est « jour ».
+    const yom = find('יוֹם');
+    assert.ok(!yom.direct.some(e => e.he === 'יוֹם תְּרוּעָה'));
+    assert.ok(yom.near.some(e => e.he === 'יוֹם תְּרוּעָה'));
+    assert.strictEqual(plain('יוֹם').entries[0].fr[0], 'jour');
+    // Des mots courants sans fiche propre dans la Guémara : plus d'expression hors sujet en guise de réponse.
+    ['זֶה', 'הֵם', 'עָלָיו'].forEach(w => assert.strictEqual(find(w).direct.length, 0, w));
+    assert.strictEqual(plain('זֶה').entries[0].fr[0], 'ce');
+    assert.strictEqual(plain('הֵם').entries[0].fr[0], 'eux');
+    assert.strictEqual(plain('עָלָיו').forms[0].fr, 'sur lui');
+    // Un mot qui a sa fiche dans la Guémara la garde ; une expression dont c'est le début aussi (מַאי חֲזֵית : « מַאי » reste d'abord « quoi ? »).
+    assert.strictEqual(find('מַאי').direct[0].he, 'מַאי');
+    assert.strictEqual(find('הוּא').direct[0].he, 'הוּא');
+    // Sans dictionnaire, rien ne casse.
+    assert.deepStrictEqual(T.plainLookup(null, null, 'זֶה'), { forms: [], entries: [] });
+    // Les fiches de la Guémara ne reviennent pas par le dictionnaire hébreu.
+    assert.ok(plain('מִינֵּיהּ').entries.every(e => !e.gemara));
+});

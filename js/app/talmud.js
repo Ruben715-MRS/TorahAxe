@@ -926,6 +926,7 @@ function talmudScrollTop() {
 
 let talmudLookupWord = null;        // le mot touché (tel qu'écrit dans le texte), pour « Ouvrir dans le dictionnaire »
 let talmudLookupAbbr = false;       // le mot touché est une abréviation connue : on ouvre l'onglet des abréviations
+let talmudLookupHebrew = null;      // le mot touché est expliqué par le dictionnaire hébreu : son mot de base (chaîne vide : forme sans base connue) ; null : fiche de la Guémara
 
 function talmudToggleLookup(checked) {
     talmudState.lookup = checked;
@@ -1036,12 +1037,21 @@ function talmudLookupOpen(word, range) {
     if (!found) return;
     talmudLookupWord = word;
     talmudLookupAbbr = found.abbr.length > 0 && found.direct.length === 0;
+    talmudLookupHebrew = null;
     const sheet = toolEl('tool-talmud-lookup');
     const body = toolEl('tool-talmud-lookup-body');
     toolClear(body);
     toolEl('tool-talmud-lookup-word').textContent = word;
     found.abbr.forEach(a => body.appendChild(talmudLookupAbbrCard(a)));
-    if (found.guess) {
+    // Pas de fiche propre dans la Guémara (זֶה, יוֹם, הֵם, עָלָיו…) : le sens simple d'abord, celui du dictionnaire hébreu, avant toute expression ou hypothèse.
+    const plain = !found.direct.length && !found.abbr.length && typeof LexiconCore !== 'undefined'
+        ? TalmudCore.plainLookup(typeof MichnaLexicon !== 'undefined' ? MichnaLexicon.lookup : LexiconCore.lookup, typeof LexiconSuffix !== 'undefined' ? LexiconSuffix.analyze : null, word)
+        : null;
+    if (plain && (plain.forms.length || plain.entries.length)) {
+        if (plain.forms.length) plain.forms.forEach(f => body.appendChild(readerLookupFormCard(f, null)));
+        else plain.entries.forEach(e => body.appendChild(readerLookupCard(e, null)));
+        talmudLookupHebrew = plain.forms.length ? (plain.forms[0].entry ? plain.forms[0].entry.he : '') : plain.entries[0].he;
+    } else if (found.guess) {
         body.appendChild(talmudNode('p', 'tool-small', t('tools.talmud_lookup_guess', { roots: found.guess.roots.join(', ') })));
         found.guess.results.forEach(e => body.appendChild(talmudLookupCard(e)));
     } else {
@@ -1053,6 +1063,9 @@ function talmudLookupOpen(word, range) {
         }
         if (!found.direct.length && !found.abbr.length && !found.near.length) body.appendChild(talmudNode('p', 'tool-small', t('tools.talmud_lookup_none')));
     }
+    // Sans mot du dictionnaire hébreu à ouvrir (une forme à suffixe dont la base est inconnue), le bouton n'a pas de destination.
+    const openBtn = sheet.querySelector('.action-btn-wide');
+    if (openBtn) openBtn.hidden = talmudLookupHebrew === '';
     motionEnter(sheet);
     sheet.hidden = false;
     sheet.scrollTop = 0;
@@ -1083,8 +1096,15 @@ function talmudLookupClose() {
 function talmudLookupOpenDictionary() {
     const word = talmudLookupWord;
     if (!word) return;
+    const hebrew = talmudLookupHebrew;
     const tab = talmudLookupAbbr ? 'abbr' : 'words';
     talmudLookupClose();
+    // Un mot expliqué par le dictionnaire hébreu : l'écran « Hébreu », déjà sur ce mot (comme dans la Michna) ; sinon le dictionnaire de la Guémara.
+    if (hebrew) {
+        openTool('lexicon', 'screen-tool-talmud');
+        toolLexiconSearch(hebrew);
+        return;
+    }
     openTool('gemara', 'screen-tool-talmud');
     toolGemaraShow(tab, word);
 }
