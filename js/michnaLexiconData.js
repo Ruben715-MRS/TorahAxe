@@ -1065,6 +1065,61 @@
 הַמְנֻגַּעַת | הַמְנֻגַּעַת | hamenouggaat | adjectif | la lépreuse / celle qui est atteinte d'une plaie
 מִנְחוֹת | מִנְחוֹת | minkhot | nom | offrandes de farine
 וְחָפַן | וְחָפַן | vekhafan | verbe | et il a pris une poignée (à deux mains)
+# Formes courantes que la comparaison des voyelles ne rattache plus à une fiche voisine (formes vocalisées)
+נוּרִי | נוּרִי | nouri | nom propre | Nouri (père de Rabbi Yohanan ben Nouri)
+אוֹמֶרֶת | אוֹמֶרֶת | oméret | participe | qui dit (féminin)
+פְּסוּלִים פְּסוּלִין | פָּסוּל | passoul | adjectif | invalide / inapte
+חַיֶּבֶת | חַיֶּבֶת | khayyévét | adjectif | tenue / redevable (féminin)
+פּוֹחֲתִין פּוֹחֲתִים | פּוֹחֵת | pokhét | participe | qui diminue / qui retire
+אוֹכֶלֶת אוֹכְלוֹת | אוֹכֶלֶת | okhélét | participe | qui mange (féminin)
+רְאוּיִין רְאוּיִים | רָאוּי | raouï | adjectif | apte / convenable
+הִסְפִּיק | הִסְפִּיק | hispik | verbe | il a eu le temps / il a suffi
+נְקֵבוֹת | נְקֵבוֹת | neqévot | nom | femelles
+סְעֻדּוֹת | סְעוּדוֹת | seoudot | nom | repas
+לְהַכְרִיז | לְהַכְרִיז | lehakhriz | verbe (infinitif) | proclamer / annoncer publiquement
+הַקּוֹרוֹת קוֹרוֹת | קוֹרָה | qora | nom | poutre
+מַקְרִיבִין מַקְרִיבִים | מַקְרִיב | maqriv | participe | qui offre (un sacrifice)
+עוֹנִין | עוֹנִין | onin | participe | qui répondent
+נוֹתְנוֹ וְנוֹתְנוֹ | נוֹתְנוֹ | notno | participe + suffixe | celui qui le donne
+נוֹתֶנֶת | נוֹתֶנֶת | notenét | participe | qui donne (féminin)
+מַעֲבִירִין מַעֲבִירִים | מַעֲבִיר | maavir | participe | qui fait passer / qui transfère
+גּוּפוֹ בְגוּפוֹ | גּוּפוֹ | gouf | nom + suffixe | son corps
+זֵיתֵי זֵיתָיו | זַיִת | zayit | nom | olivier
+כּוּתִים | כּוּתִים | koutim | nom | Samaritains
+טִמְּאוּנִי | טִמְּאוּנִי | timmeouni | verbe | ils m'ont rendu impur
+טִמֵּאתָנִי | טִמֵּאתָנִי | timméatani | verbe | tu m'as rendu impur
+מְעִידִים | מְעִידִים | meidim | participe | qui témoignent
+חָשׁוּד הֶחָשׁוּד | חָשׁוּד | khachoud | adjectif | suspect (de transgresser)
+שְׁזוּרִי | שְׁזוּרִי | chezouri | adjectif | tordu / retors (fils)
+תִּיק | תִּיק | tik | nom | étui / sac (pour objets)
+שְׁחוֹרוֹת | שְׁחוֹרוֹת | chekhorot | adjectif | noires
+לְקַדְּשָׁן | לְקַדְּשָׁן | lekaddéchan | verbe + suffixe | pour les consacrer / les fiancer
+הֶקְדֵּשָׁן לְהֶקְדֵּשָׁן | הֶקְדֵּשָׁן | hekdéchan | nom + suffixe | leur consécration
+חוֹרְשִׁין חוֹרְשִׁים | חוֹרֵשׁ | khorech | participe | qui laboure
+מְדִיחִין | מְדִיחִין | medikhin | participe | qui rincent
+מַעֲמִידִין | מַעֲמִידִין | maamidin | participe | qui font tenir / qui font cailler (le lait)
+חוֹפֵר | חוֹפֵר | khofér | participe | qui creuse
+קָשׁוּר | קָשׁוּר | qachour | adjectif | attaché / noué
+מַאֲמִינוֹ | מַאֲמִינוֹ | maamino | participe + suffixe | celui qui le croit
+נוֹפֶלֶת | נוֹפֶלֶת | nofélét | participe | qui tombe (féminin)
+חֲמוֹרוֹ | חֲמוֹרוֹ | khamoro | nom + suffixe | son âne
+הַקָּרוֹן | קָרוֹן | qaron | nom | voiture / chariot
+וְהֻזַּק | וְהֻזַּק | vehouzzaq | verbe | et a subi un dommage
+שְׂכוּרָה | שְׂכוּרָה | sekhoura | adjectif | louée
+הַפּוֹרֵט | הַפּוֹרֵט | haporet | participe | celui qui change en petite monnaie
+גּוֹלְלוֹ | גּוֹלְלוֹ | golelo | participe + suffixe | celui qui l'enroule
+זְכוּתוֹ | זְכוּתוֹ | zekhouto | nom + suffixe | son mérite / son droit
+גֶּמִי | גֶּמִי | gémi | nom | jonc / papyrus
+מַרְכִּיבִין | מַרְכִּיבִין | markivin | participe | qui greffent
+בְּנוּיוֹת | בְּנוּיוֹת | benouyot | adjectif | bâties
+מֵתוֹת | מֵתוֹת | métot | nom | mortes
+קוֹבְרֵי | קוֹבְרֵי | kovré | participe (construit) | qui enterrent
+מַתְרִיעוֹת | מַתְרִיעוֹת | matriot | participe | qui sonnent (de la trompette)
+פְּצוּעֵי | פְּצוּעֵי | petsoué | adjectif (construit) | blessés de
+תָּרְמוּ | תָּרְמוּ | tarmou | verbe | ils ont prélevé la téroumah
+דְּרִיסַת | דְּרִיסַת | derissat | nom (construit) | piétinement de / passage de
+קוֹרַת | קוֹרַת | qorat | nom (construit) | poutre de
+נִסּוּךְ | נִסּוּךְ | nissoukh | nom | libation (action de verser)
 `;
     return { TEXT: TEXT };
 }));

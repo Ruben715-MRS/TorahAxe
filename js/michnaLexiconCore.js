@@ -56,12 +56,14 @@
         });
         return out;
     }
-    // Une correspondance seulement approchée (squelette sans י ni ו) est gardée si la première voyelle de l'entrée se retrouve dans le mot touché
+    // Une correspondance seulement approchée (squelette sans י ni ו) est gardée si l'une des voyelles de l'entrée se retrouve dans le mot touché (la voyelle du radical peut se réduire : טָהוֹר, טְהוֹרוֹת)
     // (un mot sans voyelles, ou une entrée sans voyelles, ne permet pas de juger : on le garde).
     function sameVowels(word, he) {
         var ev = vowels(he);
         var wv = vowels(word);
-        return !ev.length || !wv.length || wv.indexOf(ev[0]) >= 0;
+        if (!ev.length || !wv.length) return true;
+        for (var i = 0; i < ev.length; i++) if (wv.indexOf(ev[i]) >= 0) return true;
+        return false;
     }
 
     // Les mots seuls de la Guémara (pas les expressions), indexés par écriture exacte et par squelette : { exact, bone }.
