@@ -20806,3 +20806,40 @@ input[type="date"][data-empty="true"]::-webkit-datetime-edit { opacity: 0; }
 .game-dock:not(:has(> .btn:not(.hidden))) { display: none; }
 :root[data-theme="dark"] .tool-tabs.game-mode > .tool-tab[aria-pressed="true"],
 :root[data-theme="dark"] .multi-count-btn[aria-pressed="true"] { background: var(--accent-hi); }
+
+/* L'écran de fin (refonte de décembre 2026) : la carte de résultat, les gains en lignes, le classement à plusieurs, la barre « Retour | Rejouer ». */
+.game-screen > .arcade-over.game-over:not(.hidden) { flex: 1 0 auto; display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 520px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; text-align: left; }
+.game-result { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 20px 18px 18px; border-radius: 18px; background: linear-gradient(150deg, var(--accent), var(--accent-hi)); color: #fff; text-align: center; box-shadow: var(--card-shadow); }
+.game-result h3 { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.game-result-score { margin: 2px 0 0; font-size: 16px; font-weight: 700; }
+.game-result-score b { font-size: 46px; line-height: 1; font-variant-numeric: tabular-nums; }
+.game-result > [id$="-over-text"] { margin: 0; font-size: 14px; line-height: 1.4; opacity: .95; }
+.game-result.is-multi > [id$="-over-text"] { font-size: 24px; font-weight: 800; line-height: 1.2; opacity: 1; }
+.game-result.is-multi > [id$="-over-text"]::before { content: '🏆 '; }
+.game-result-best { margin: 0; padding: 3px 10px; border-radius: 99px; background: rgba(255, 255, 255, .16); font-size: 12.5px; font-weight: 700; }
+.game-result.is-record .game-result-best { background: #ffd36b; color: #3a2a00; }
+.game-result-steps { align-self: stretch; margin-top: 8px; }
+.game-result-steps i { background: rgba(255, 255, 255, .25); }
+.game-result-steps i.is-right { background: #8fe3b0; }
+.game-result-steps i.is-wrong { background: #ff8a80; }
+
+/* Les gains : une ligne chacun, dans une liste. */
+.game-over > [id$="-over-progress"] { display: flex; flex-direction: column; margin: 0; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.game-over > [id$="-over-progress"]:empty { display: none; }
+.game-gain { display: block; padding: 11px 14px; border-top: 1px solid var(--border-soft); font-size: 14px; font-weight: 600; color: var(--text-dark); }
+.game-gain:first-child { border-top: 0; }
+
+/* Le classement à plusieurs : rang (coupe pour le premier), couleur, nom, points à droite. */
+.game-over > .multi-ranking { margin: 0; gap: 0; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.game-over > .multi-ranking li { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; border-top: 1px solid var(--border-soft); border-radius: 0; background: none; font-weight: 600; }
+.game-over > .multi-ranking li:first-child { border-top: 0; }
+.game-over > .multi-ranking li.is-first { background: var(--selected-tint); font-weight: 800; }
+.multi-rank { flex: none; width: 22px; text-align: center; color: var(--muted-text); font-weight: 800; }
+.multi-rank-name { flex: 1; min-width: 0; overflow-wrap: anywhere; color: var(--text-dark); }
+.multi-rank-score { flex: none; text-align: right; font-weight: 800; color: var(--text-dark); font-variant-numeric: tabular-nums; }
+.multi-rank-score small { display: block; font-size: 11.5px; font-weight: 500; color: var(--muted-text); }
+.game-dock > .btn.btn-secondary { background: var(--selected-tint); color: var(--primary-blue); }
+:root[data-theme="dark"] .game-dock > .btn.btn-secondary,
+:root[data-theme="dark"] .game-play .btn.btn-secondary,
+:root[data-theme="dark"] .game-play > .wheel-feedback .lexgame-actions > .btn:not([id$="-next"]),
+:root[data-theme="dark"] .quiz-letter { color: var(--accent-light); }

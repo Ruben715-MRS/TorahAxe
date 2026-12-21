@@ -149,6 +149,7 @@ const GameScreen = (function () {
             if (timer) hud.appendChild(timer);
             hud.appendChild(el('div', 'game-steps hidden', { id: p + '-steps', 'aria-hidden': 'true' }));
         }
+        dressOver(p, screen);
         const setup = $(p + '-setup');
         if (!setup || !setup.classList.contains('lexgame-setup')) return;
         setup.classList.add('game-setup');
@@ -182,6 +183,36 @@ const GameScreen = (function () {
             dock.appendChild(start);
             setup.appendChild(dock);
         }
+    }
+
+    // L'écran de fin (`-over`, sauf celui du Chemin, qui a le sien) : une carte de résultat (`-over-card`) qui reçoit le titre « Partie terminée », le score en grand
+    // (`-over-score`), la phrase du jeu (`-over-text`), le record (`-over-best`) et le rappel des réponses en segments (`-over-steps`), remplis par QuizUI.finish ;
+    // puis les gains (`-over-progress`, une ligne chacun) ; en bas, la barre d'action : « Retour » (la même fonction que le bouton Retour de l'écran) et « Rejouer ».
+    function dressOver(p, screen) {
+        const $ = id => document.getElementById(id);
+        const over = $(p + '-over');
+        const text = $(p + '-over-text');
+        if (!over || !text || over.classList.contains('path-over') || !over.classList.contains('arcade-over')) return;
+        over.classList.add('game-over');
+        const card = el('div', 'game-result', { id: p + '-over-card' });
+        const title = over.querySelector('h3');
+        if (title) card.appendChild(title);
+        const score = el('p', 'game-result-score hidden', { id: p + '-over-score' });
+        card.appendChild(score);
+        card.appendChild(text);
+        card.appendChild(el('p', 'game-result-best hidden', { id: p + '-over-best' }));
+        card.appendChild(el('div', 'game-steps game-result-steps hidden', { id: p + '-over-steps', 'aria-hidden': 'true' }));
+        over.insertBefore(card, over.firstChild);
+        // Les gains se rangent sous la carte : la ligne est créée ici quand l'écran n'en a pas.
+        const prog = $(p + '-over-progress') || el('p', '', { id: p + '-over-progress' });
+        card.insertAdjacentElement('afterend', prog);
+        const buttons = [...over.children].filter(n => n.matches('button.btn'));
+        const dock = el('div', 'game-dock', { id: p + '-over-dock' });
+        const backBtn = screen.querySelector('.back-btn');
+        const back = el('button', 'btn btn-secondary', { type: 'button', onclick: backBtn ? backBtn.getAttribute('onclick') : p + 'Back()', 'data-i18n': 'nav.back' }, t('nav.back'));
+        dock.appendChild(back);
+        buttons.forEach(b => { b.classList.add('over-replay'); dock.appendChild(b); });
+        over.appendChild(dock);
     }
 
     return { build: build, mountAll: mountAll, dress: dress };
