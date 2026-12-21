@@ -2076,7 +2076,7 @@
 תּוֹפְרִין | תּוֹפְרִין | tofrin | participe | ils cousent
 תּוֹפְרִים | תּוֹפְרִים | tofrim | participe | ils cousent
 מוֹלֵל | מוֹלֵל | molél | participe | frotte (des épis)
-תְּכִיפָה | תְּכִיפָה | tekhifah | nom | continuité immédiate
+תְּכִיפָה | תְּכִיפָה | tekhifah | nom | juxtaposition, contiguïté immédiate
 יְשַׁלֵּשׁ | יְשַׁלֵּשׁ | yechaléch | verbe | il divisera en trois
 מִתְחַלֶּקֶת | מִתְחַלֶּקֶת | mithaléqét | participe | se divise
 פְּרִידָה | פְּרִידָה | peridah | nom | séparation
@@ -2221,9 +2221,9 @@
 תִּדְּרִי | תִּדְּרִי | tidri | verbe | tu feras un vœu
 תַעְדִּיף | תַעְדִּיף | tadif | verbe | il l'emportera, il surpasse
 יְגָרְשֶׁנָּה | יְגָרְשֶׁנָּה | yegarchénah | verbe + suffixe | il la répudiera
-הִסְגִּירָהּ | הִסְגִּירָהּ | hisgirah | verbe + suffixe | il l'a enfermée
+הִסְגִּירָהּ | הִסְגִּירָהּ | hisgirah | verbe + suffixe | il l'a mise en quarantaine, isolée (lépreux)
 יִתְמַעֲטוּ | יִתְמַעֲטוּ | yitmaatou | verbe | ils diminueront
-כּוֹוֶה | כּוֹוֶה | kovéh | participe | qui cautérise
+כּוֹוֶה | כּוֹוֶה | kovéh | participe | qui cautérise, qui brûle
 הִתְחַלְתִּי | הִתְחַלְתִּי | hithalti | verbe | j'ai commencé
 נִקְצְצָה | נִקְצְצָה | niqtstsah | verbe | elle a été coupée
 קְצָצָהּ | קְצָצָהּ | qetsatsah | verbe + suffixe | il l'a coupée
