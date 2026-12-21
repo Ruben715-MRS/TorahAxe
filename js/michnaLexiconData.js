@@ -1249,8 +1249,7 @@
 שֶׁיִּסְתָּאֲבוּ | שֶׁיִּסְתָּאֲבוּ | sistaavou | verbe | qu'ils deviennent impurs
 שֶׁתִּסְתָּאֵב | שֶׁתִּסְתָּאֵב | tistaév | verbe | qu'elle devienne impure
 מְסֹאָבוֹת | מְסֹאָבוֹת | mesoavot | participe | impures, souillées
-לִזְבֵּז | לִזְבֵּז | lizbéz | nom | rebord (d'un plateau)
-תּוֹלָה | תּוֹלָה | tola | participe | attribue (à une cause) / suspend
+תּוֹלָה | תּוֹלָה | tola | participe | attribue (à une cause)
 תַרְוָד | תַרְוָד | tarvad | nom | grande cuillère / louche
 מִחוּ | מִחוּ | mahou | verbe | ils ont protesté
 וּתְעִידוּנִי | וּתְעִידוּנִי | outeidouni | verbe + suffixe | et vous témoignerez pour moi
@@ -1414,7 +1413,7 @@
 יִתְאָרְסוּ | יִתְאָרְסוּ | yitarsou | verbe | ils se fianceront
 מְאֹרֶסֶת | מְאֹרֶסֶת | meorését | participe | fiancée
 נֶאֶסְרוּ | נֶאֶסְרוּ | néesrou | verbe | sont devenus interdits
-מְלָקָהּ | מְלָקָהּ | melaqah | verbe + suffixe | il l'a pincée (mélika, pour un oiseau offert)
+מְלָקָהּ | מְלָקָהּ | melaqah | verbe + suffixe | (qu')il l'a pincée (mélika, pour un oiseau offert)
 `;
     return { TEXT: TEXT };
 }));
