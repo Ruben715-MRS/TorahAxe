@@ -176,6 +176,7 @@ function chlDrawRead(part) {
         const mb = mbFile ? ChoulhanCore.mbBySeif(mbFile.simanim[siman - mbFile.from], mbFile.map[siman - mbFile.from], seifim.length) : null;
         chlSavePrefs();
         toolClear(body);
+        body.appendChild(sefSizeButtons());
         chlOptions(body, part, !!(mb && mb.some(l => l.length)));
         const card = sefEl('article', 'chem-card sef-card chl-card' + (chlState.rema ? ' has-rema' : ''));
         card.appendChild(sefEl('h3', 'sef-chapter-title', part.fr + ' · ' + t('choulhan.siman', { n: siman })));

@@ -564,11 +564,8 @@ function sefMarkStudy(book, first) {
         ratio: total ? rank / total : null, ref: { book: book.id, part: first.part, chapter: first.chapter } });
 }
 
-function sefReadHeader(body, book, r, slices) {
-    if (r.title) body.appendChild(sefEl('p', 'sef-read-title', r.title));
-    if (r.from !== undefined && slices.length) {
-        body.appendChild(sefEl('p', 'tool-small', sefRange(book, r.from, r.to)));
-    }
+// Les boutons A− / A+ (taille du texte) d'une lecture : la Bibliothèque et le Choul'han Aroukh.
+function sefSizeButtons() {
     const size = sefEl('div', 'chem-size');
     size.setAttribute('role', 'group');
     size.setAttribute('aria-label', t('tools.reader_size'));
@@ -577,7 +574,15 @@ function sefReadHeader(body, book, r, slices) {
         b.dataset.step = String(step);
         size.appendChild(b);
     });
-    body.appendChild(size);
+    return size;
+}
+
+function sefReadHeader(body, book, r, slices) {
+    if (r.title) body.appendChild(sefEl('p', 'sef-read-title', r.title));
+    if (r.from !== undefined && slices.length) {
+        body.appendChild(sefEl('p', 'tool-small', sefRange(book, r.from, r.to)));
+    }
+    body.appendChild(sefSizeButtons());
 }
 
 // « Porte 4 · chapitre 3, § 5 » : un endroit du livre, en clair.
