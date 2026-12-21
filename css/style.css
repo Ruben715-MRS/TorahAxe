@@ -17383,7 +17383,8 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 /* Le bouton annotations, en bas à droite (tikkun.io : א sans voyelles, אֶ֨ avec) */
 .tk-toggle { position: fixed; right: 1.5em; bottom: 1.5em; z-index: 31; }
 .torah-reader:not(.tk-mode-button) .tk-toggle { display: none; }  /* mode « Toucher l'écran » (par défaut) : pas de bouton */
-.torah-vowel-mode { margin: 12px 0 16px; }
+.torah-vowel-mode-label { margin: 12px 0 0; font-weight: 600; }
+.torah-vowel-mode { margin: 8px 0 16px; }
 .tk-annotations-toggle { width: 4em; height: 4em; border: 0; border-radius: 50%; background: var(--tk-paper); box-shadow: 0 0 10px -5px hsla(0, 0%, 0%, 0.5); cursor: pointer; font-family: var(--torah-font); font-size: 1.5em; display: flex; align-items: center; justify-content: center; }
 .tk-toggle-off, .tk-toggle-on { color: var(--tk-toggle-inactive); }
 .torah-reader.tk-annotations-off .tk-toggle-off, .torah-reader.tk-annotations-on .tk-toggle-on { color: var(--tk-toggle-active); }
