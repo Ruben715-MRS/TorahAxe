@@ -1157,14 +1157,14 @@
 יַכְנִיסֶנּוּ | יַכְנִיסֶנּוּ | yakhnisénou | verbe + suffixe | qu'il le fasse entrer
 הִרְכִּינָהּ | הִרְכִּינָהּ | hirkina | verbe + suffixe | il l'a inclinée
 גְזָזָהּ | גְּזָזָהּ | gezaza | verbe + suffixe | il l'a tondue
-הוֹרָתָהּ הוֹרָתוֹ | הוֹרָתוֹ | harato | nom + suffixe | sa conception / sa grossesse
-קְלָטָהּ | קְלָטָהּ | qelata | verbe + suffixe | il l'a reçue / il l'a absorbée
+הוֹרָתָהּ הוֹרָתוֹ | הוֹרָתוֹ | harato | nom + suffixe | sa conception | « הוֹרָתָהּ וְלֵדָתָהּ » : sa conception et sa naissance. À ne pas confondre avec הוֹרָאָה, « décision rendue ».
+קְלָטָהּ | קְלָטָהּ | qelata | verbe + suffixe | il l'a reçue / il l'a recueillie
 זְקָפָהּ | זְקָפָהּ | zeqafa | verbe + suffixe | il l'a dressée
 הֱקִיאָהּ | הֱקִיאָהּ | hékia | verbe + suffixe | il l'a vomie
 פְּקָקָהּ | פְּקָקָהּ | peqaqa | verbe + suffixe | il l'a bouchée
 לְגָמְרָהּ | לְגָמְרָהּ | legamra | verbe + suffixe | pour l'achever
-מַכְשַׁרְתָּהּ | מַכְשַׁרְתָּהּ | makhchartah | nom + suffixe | ce qui la rend apte
-בְּלִילָתָהּ | בְּלִילָתָהּ | belilata | nom + suffixe | son pétrissage / son mélange
+מַכְשַׁרְתָּהּ | מַכְשַׁרְתָּהּ | makhchartah | nom + suffixe | ce qui la rend susceptible de contracter l'impureté (hekhsher) / ce qui la rend apte
+בְּלִילָתָהּ | בְּלִילָתָהּ | belilata | nom + suffixe | son mélange (de la farine à l'huile)
 רְחוֹבָהּ | רְחוֹבָהּ | rekhova | nom + suffixe | sa largeur / sa place
 וִסְתָּהּ | וִסְתָּהּ | vessta | nom + suffixe | sa période (menstruelle) habituelle
 קְנָסָהּ | קְנָסָהּ | qenassa | nom + suffixe | son amende
@@ -1217,6 +1217,16 @@
 לְאוֹכְלֵיהֶן | לְאוֹכְלֵיהֶן | leokhléhén | participe + suffixe | à ceux qui les mangent
 קַרְקְרוֹתֵיהֶן | קַרְקְרוֹתֵיהֶן | qarqerotéhén | nom + suffixe | leurs fonds
 דָּפְנוֹתֵיהֶן | דָּפְנוֹתֵיהֶן | dofnotéhén | nom + suffixe | leurs parois
+# Formes à suffixe, avec le contexte relu dans la Michna et la réponse du rabbin
+מַעֲטָן הַמַּעֲטָן | מַעֲטָן | maatan | nom | tas (d'olives mises à fermenter)
+מְטַהַרְתָּהּ | מְטַהַרְתָּהּ | metaharta | participe + suffixe | ce qui la purifie
+אוֹסַרְתָּהּ | אוֹסַרְתָּהּ | osarta | participe + suffixe | ce qui la rend interdite
+מְדַמַּעְתָּן | מְדַמַּעְתָּן | medamaatan | participe + suffixe | ce qui les rend interdits par mélange (dimoua)
+הַטָּיָתְךָ | הַטָּיָתְךָ | hatayatekha | nom + suffixe | ton inclinaison (ton vote pour acquitter ou condamner)
+הִגִּיעָתְךָ | הִגִּיעָתְךָ | higuiatekha | nom + suffixe | ce qui te revient / ta part
+מְטַמְּאֶיךָ | מְטַמְּאֶיךָ | metamméikha | participe + suffixe | ceux qui te rendent impur
+יִזְרָעֶנָּה | יִזְרָעֶנָּה | yizraennah | verbe + suffixe | il la sèmera
+קוֹרֵהוּ | קוֹרֵהוּ | korého | participe + suffixe | celui qui l'appelle / il l'appelle
 `;
     return { TEXT: TEXT };
 }));
