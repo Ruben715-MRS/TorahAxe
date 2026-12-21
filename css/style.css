@@ -20740,9 +20740,10 @@ input[type="date"][data-empty="true"]::-webkit-datetime-edit { opacity: 0; }
 .game-dock,
 .game-play > .lexgame-actions:not(.hidden),
 .game-play > .wheel-feedback {
-    /* bottom : -20px compense la marge intérieure de l'écran (.list-screen), dont le navigateur tient compte pour un élément collant. */
-    position: sticky; bottom: -20px; z-index: 5; box-sizing: border-box; width: auto; max-width: none;
-    margin: auto -20px -20px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+    /* La marge intérieure basse de l'écran (body > .list-screen : 20px plus la zone de sécurité du bas, --sab, ~34px sur iPhone) est compensée :
+       le navigateur arrête un élément collant à cette marge, et la barre doit toucher le bas de l'écran. La zone de sécurité passe dans son rembourrage. */
+    position: sticky; bottom: calc(-20px - var(--sab, 0px)); z-index: 5; box-sizing: border-box; width: auto; max-width: none;
+    margin: auto -20px calc(-20px - var(--sab, 0px)); padding: 12px 20px calc(12px + var(--sab, 0px));
     border: 0; border-top: 1px solid var(--border-soft); border-radius: 18px 18px 0 0;
     background: var(--surface); box-shadow: 0 -6px 18px rgba(var(--accent-rgb), .07);
 }
