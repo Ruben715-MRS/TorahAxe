@@ -4,7 +4,7 @@
 
 L'application iOS télécharge le Talmud, la Michna, les commentaires du Tanakh et la Bibliothèque (Choul'han Aroukh compris, sauf le Tanya) à la demande (voir `scripts/dataPacks.js`, `js/app/data-packs.js`).
 Par défaut, elle va les chercher sur le site Vercel (100 Go de transfert par mois sur le plan gratuit, puis mise en pause). Cloudflare R2 n'a **aucun frais de sortie**.
-Le palier gratuit (10 Go de stockage, 10 millions de lectures par mois) couvre largement les ~261 Mo de packs.
+Le palier gratuit (10 Go de stockage, 10 millions de lectures par mois) couvre largement les ~284 Mo de packs.
 
 ## Mise en place (une fois)
 

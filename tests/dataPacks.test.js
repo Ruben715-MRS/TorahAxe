@@ -23,7 +23,7 @@ test('packOf : le noyau reste embarqué (texte de base, Rachi, Onkelos, index, r
 });
 
 test('packOf : la Bibliothèque et le Choul’han Aroukh sortent du noyau, pas le Tanya ni les index', () => {
-    ['sefarim/rambam/p1.json', 'sefarim/rabba/p13.json', 'sefarim/tanhouma-buber/p59.json', 'sefarim/iggeret-haramban/p1.json', 'choulhan/orah-haim-12.json',
+    ['sefarim/rambam/p1.json', 'sefarim/yerouchalmi/p1.json', 'sefarim/yerouchalmi/fr-p39.json', 'sefarim/rabba/p13.json', 'sefarim/tanhouma-buber/p59.json', 'sefarim/iggeret-haramban/p1.json', 'choulhan/orah-haim-12.json',
         'choulhan/mb-34.json', 'choulhan/hochen-michpat-0.json'].forEach(rel => assert.strictEqual(P.packOf(rel), 'bibliotheque', rel));
     ['sefarim/index.json', 'sefarim/tanya/p1.json', 'sefarim/tanya/daily.json', 'sefarim/rambam/daily3.json', 'choulhan/index.json'].forEach(rel => assert.strictEqual(P.packOf(rel), null, rel));
 });

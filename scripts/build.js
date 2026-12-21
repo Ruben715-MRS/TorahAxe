@@ -68,7 +68,7 @@ itemsToCopy.forEach(item => {
 });
 
 if (NATIVE && !SLIM) {
-    console.log('⚠ BUILD COMPLET : le Talmud, la Michna, les commentaires et la Bibliothèque sont DANS l’app (+250 Mo, aucun téléchargement de textes). Pour l’app allégée : npm run cap:sync (ou build:native:slim).');
+    console.log('⚠ BUILD COMPLET : le Talmud, la Michna, les commentaires et la Bibliothèque sont DANS l’app (+280 Mo, aucun téléchargement de textes). Pour l’app allégée : npm run cap:sync (ou build:native:slim).');
 }
 
 if (SLIM) {

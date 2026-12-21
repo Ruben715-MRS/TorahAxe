@@ -17,12 +17,15 @@ const sefState = { view: 'shelf', book: null, read: null, open: {}, token: 0, sh
 
 // Les couleurs des couvertures (le dos du livre sur l'étagère) ; « @… » : les textes qui ont leur propre écran.
 const SEF_COLORS = { tanya: '#2f6b4f', rambam: '#7a4a1e', hovot: '#3f3f8f', messilat: '#6b3a6b', 'chaare-techouva': '#2d5a7b', orhot: '#5a6b2f',
-    hinoukh: '#8a3b2e', kitsour: '#35505f', kouzari: '#6b5a2f', nefesh: '#4b3a6b', tomer: '#2f6b6b', 'chemona-perakim': '#5f4b35', 'iggeret-haramban': '#4f5f2f', moharan: '#7a3550', zohar: '#3a2f6b', rabba: '#8a4b2e', tanhouma: '#2f5f7a', 'tanhouma-buber': '#5a4a7a',
+    hinoukh: '#8a3b2e', kitsour: '#35505f', kouzari: '#6b5a2f', nefesh: '#4b3a6b', tomer: '#2f6b6b', 'chemona-perakim': '#5f4b35', 'iggeret-haramban': '#4f5f2f', moharan: '#7a3550', zohar: '#3a2f6b', rabba: '#8a4b2e', tanhouma: '#2f5f7a', 'tanhouma-buber': '#5a4a7a', yerouchalmi: '#8a6a2a',
     '@tanakh': '#5a3590', '@michna': '#9b2c48', '@talmud': '#7d2038', '@avot': '#5f6b2f' };
 // Sous la couverture : l'auteur, en nom d'usage (la fiche du livre donne le nom complet).
 const SEF_BY = { tanya: 'Admour Hazaken', rambam: 'Rambam', hovot: 'Rabbénou Ba’hya', messilat: 'Ram’hal', 'chaare-techouva': 'Rabbénou Yona',
     orhot: 'Anonyme, XVe siècle', hinoukh: 'Attribué à R. Aharon HaLévi', kitsour: 'R. Chlomo Ganzfried', kouzari: 'R. Yehouda HaLévi',
-    nefesh: 'R. ’Haïm de Volozhin', tomer: 'Ramak', 'chemona-perakim': 'Rambam', 'iggeret-haramban': 'Ramban', moharan: 'Rabbi Na’hman de Breslev', zohar: 'Rabbi Chimon bar Yo’haï', rabba: 'Anonymes, Terre d’Israël', tanhouma: 'École de Rabbi Tan’houma', 'tanhouma-buber': 'Éd. Salomon Buber, 1885' };
+    nefesh: 'R. ’Haïm de Volozhin', tomer: 'Ramak', 'chemona-perakim': 'Rambam', 'iggeret-haramban': 'Ramban', moharan: 'Rabbi Na’hman de Breslev', zohar: 'Rabbi Chimon bar Yo’haï', rabba: 'Anonymes, Terre d’Israël', tanhouma: 'École de Rabbi Tan’houma', 'tanhouma-buber': 'Éd. Salomon Buber, 1885', yerouchalmi: '39 traités, avec le français' };
+// La traduction française d'un livre qui en a une (book.translation : data/sefarim/<livre>/fr-<partie>.json) : affichée sous chaque passage, si on le veut.
+const SEF_FR_KEY = 'sefarimFr';
+function sefWantsFr() { try { return localStorage.getItem(SEF_FR_KEY) !== '0'; } catch (e) { return true; } }
 // Un titre plus court sous la couverture.
 const SEF_SHORT = { rambam: 'Michné Torah' };
 
@@ -416,7 +419,7 @@ function sefPart(book, pi) {
 function sefCredits(body, book) {
     const list = book.sources && book.sources.length ? book.sources : [book.source];
     const text = list.map(s => s.name + ' (' + sefLicense(s.license) + ')').join(' ; ');
-    body.appendChild(sefEl('p', 'tool-small sef-credits', t('sefarim.credits', { source: text })));
+    body.appendChild(sefEl('p', 'tool-small sef-credits', t(book.translation ? 'sefarim.credits_fr' : 'sefarim.credits', { source: text })));
 }
 function sefLicense(l) {
     return l === 'Public Domain' ? t('sefarim.license_pd') : l === 'CC0' ? t('sefarim.license_cc0') : l === 'unknown' ? t('sefarim.license_unknown') : l;
@@ -461,13 +464,18 @@ function sefDrawRead(book) {
     const token = ++sefState.token;
     toolClear(body);
     body.appendChild(sefEl('p', 'tool-small', t('sefarim.loading')));
-    Promise.all(parts.map(pi => sefFetch(book.id + '/' + book.parts[pi].id))).then(files => {
+    const withFr = !!book.translation && sefWantsFr();
+    const names = parts.map(pi => book.id + '/' + book.parts[pi].id);
+    if (withFr) parts.forEach(pi => names.push(book.id + '/fr-' + book.parts[pi].id));
+    Promise.all(names.map(sefFetch)).then(files => {
         if (token !== sefState.token) return;
         if (files.some(f => !f)) { sefUnavailable(() => sefDrawRead(book)); return; }
         const byPart = {};
-        parts.forEach((pi, k) => { byPart[pi] = files[k]; });
+        const frByPart = {};
+        parts.forEach((pi, k) => { byPart[pi] = files[k]; if (withFr) frByPart[pi] = files[parts.length + k]; });
         toolClear(body);
         sefReadHeader(body, book, r, slices);
+        if (book.translation) body.appendChild(sefFrSwitch(book, withFr));
         const card = sefEl('article', 'chem-card sef-card');
         let lastPart = -1;
         slices.forEach(s => {
@@ -479,12 +487,17 @@ function sefDrawRead(book) {
             }
             lastPart = s.part;
             const paras = (byPart[s.part].chapters[s.chapter] || []).slice(s.from, s.to);
+            const heads = ((byPart[s.part].heads || [])[s.chapter]) || [];
+            const trans = frByPart[s.part] ? frByPart[s.part].chapters[s.chapter] || [] : [];
             paras.forEach((text, i) => {
                 if (!text) return;
+                const halakha = heads.lastIndexOf(s.from + i);
+                if (halakha >= 0) card.appendChild(sefEl('h4', 'sef-halakha', t('sefarim.halakha', { n: halakha + 1 })));
                 const block = sefEl('section', 'sef-para');
                 block.dataset.n = String(s.from + i);
                 block.appendChild(sefEl('span', 'chem-seif-n', String(s.from + i + 1)));
-                block.appendChild(sefHebrew('p', 'chem-he', text));
+                block.appendChild(sefText(text));
+                if (trans[s.from + i]) block.appendChild(sefEl('p', 'tanakh-fr sef-fr', trans[s.from + i]));
                 card.appendChild(block);
             });
         });
@@ -496,6 +509,33 @@ function sefDrawRead(book) {
         sefReadBar(book, r);
         if (typeof readerApplySize === 'function') readerApplySize();
     });
+}
+
+// Le passage en hébreu ; « ⟦2a⟧ » (Talmud de Jérusalem) devient le petit repère d'une page de l'édition de Vilna.
+function sefText(text) {
+    const el = sefHebrew('p', 'chem-he', '');
+    text.split(/⟦([^⟧]*)⟧/).forEach((piece, i) => {
+        if (!piece) return;
+        if (i % 2 === 0) { el.appendChild(document.createTextNode(piece)); return; }
+        const mark = sefEl('span', 'sef-daf', '[' + piece + ']');
+        mark.dir = 'ltr';
+        el.appendChild(mark);
+    });
+    return el;
+}
+
+function sefFrSwitch(book, checked) {
+    const label = sefEl('label', 'dict-toggle reader-switch sef-fr-switch');
+    const input = sefEl('input');
+    input.type = 'checkbox';
+    input.checked = checked;
+    input.onchange = () => {
+        try { localStorage.setItem(SEF_FR_KEY, input.checked ? '1' : '0'); } catch (e) {}
+        sefDrawRead(book);
+    };
+    label.appendChild(input);
+    label.appendChild(sefEl('span', 'reader-row-text', t('sefarim.translation')));
+    return label;
 }
 
 // Le paragraphe demandé par un lien (Zohar III 103b, Rambam 5:5…) : on défile jusqu'à lui et il s'allume un instant, une seule fois.
