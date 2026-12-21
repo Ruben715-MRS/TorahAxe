@@ -1,0 +1,81 @@
+# Noms communs de la Guémara absents du dictionnaire (21/12/2026), repérés par leur fréquence dans le texte des 37 traités (data/talmud).
+# Format : mot vocalisé|transcription|catégorie|traductions|racine|origine (a, h, c)|remarque|formes écrites|équivalent hébreu|palier
+# Importé par : node scripts/dictionaries/aramaic-import.js docs/dictionnaires/ajouts/noms-communs-2026-12-21.txt
+# Les formes ajoutées à des fiches déjà existantes sont dans scripts/dictionaries/add-forms-2026-12-21.js.
+בְּרֵיהּ|bréh|monde|son fils / fils de lui|בנה|a|Désigne un sage par son père : « רַב פְּלוֹנִי בְּרֵיהּ דְּרַב פְּלוֹנִי ». À ne pas confondre avec בְּרִיָּה, « créature ».|בריה בריה|בנו|2
+בְּרִיּוֹת|briyot|monde|les créatures / les gens|ברא|h|« כְּבוֹד הַבְּרִיּוֹת » : la dignité des êtres humains, qui peut écarter une interdiction rabbinique.|בריות הבריות בריה|null|2
+חֲבֵרוֹ|ḥavéro|droit|son prochain / l’autre personne|חבר|h|Dans les lois entre les hommes : « הַמַּזִּיק אֶת חֲבֵרוֹ » (celui qui cause un tort à autrui).|חבירו חברו|null|2
+יָחִיד|yaḥid|droit|un seul / particulier|יחד|h|« יָחִיד וְרַבִּים, הֲלָכָה כְּרַבִּים » : face à un seul sage contre plusieurs, on suit la majorité.|יחיד היחיד יחידי יחידים|null|2
+רַבִּים|rabim|droit|le public / la foule / nombreux|רבב|h|« רְשׁוּת הָרַבִּים » : le domaine public ; « רַבִּים » désigne aussi les sages en majorité, face à un seul.|רבים הרבים|null|2
+שׁוֹטֶה|choté|droit|dément / insensé|שטה|h|« חֵרֵשׁ, שׁוֹטֶה וְקָטָן » : ceux qui n’ont pas la capacité juridique.|שוטה שוטים|null|2
+קָטָן|qatan|droit|mineur / petit|קטן|h|Un garçon avant ses treize ans, une fille avant ses douze ans ; en général, « petit ».|קטן קטנים קטנה קטנות|null|1
+גָּדוֹל|gadol|droit|majeur / grand|גדל|h|Un garçon de treize ans révolus, une fille de douze ans ; en général, « grand ».|גדול גדולה גדולים גדולות|null|1
+לַיְלָה|laïla|monde|nuit|null|h|L’araméen dit לֵילְיָא. « הַלַּיְלָה » : cette nuit ; « בַּלַּיְלָה » : la nuit.|לילה בלילה הלילה לילות|null|2
+שָׁנָה|chana|monde|année|null|h|Pluriel שָׁנִים ; « שְׁנַת » : l’année de ; « רֹאשׁ הַשָּׁנָה » : le nouvel an.|שנה שנת שנים שנות השנה|null|2
+שָׁעָה|chaʿa|monde|heure / moment|null|h|« בִּשְׁעַת » : au moment de ; « שָׁעָה אַחַת » : une heure.|שעה שעת שעות השעה|null|2
+בֹּקֶר|boqér|monde|matin|בקר|h|L’araméen dit צַפְרָא ; « בַּבֹּקֶר » : le matin.|בוקר|null|2
+צָהֳרַיִם|tsohoraïm|monde|midi|צהר|h|Pour les prières et les repas, « חֲצוֹת » désigne le milieu du jour.|צהרים צהרימ|null|2
+אֶרֶץ|érets|monde|terre / pays|null|h|« אֶרֶץ יִשְׂרָאֵל » : la Terre d’Israël ; « חוּצָה לָאָרֶץ » : hors de la Terre.|ארץ הארץ ארצות בארץ|null|1
+עִיר|ʿir|monde|ville|null|h|Pluriel עָרִים ou עֲיָירוֹת (petites villes) ; « עִיר הַנִּדַּחַת » : la ville idolâtre qu’on détruit.|עיר העיר ערים עיירות|null|2
+כְּרַךְ|kérakh|monde|grande ville (fortifiée)|null|h|Opposée à la petite ville ou au village ; la Michna fixe des règles particulières pour une ville entourée de murailles.|כרך כרכים|null|3
+דֶּרֶךְ|dérékh|monde|chemin / manière|דרך|h|« דֶּרֶךְ אֶרֶץ » : la bienséance ; « בְּדֶרֶךְ » : en chemin, ou à la manière de.|דרך הדרך דרכים דרכו|null|1
+רְשׁוּת|rechout|droit|domaine / autorisation|רשה|h|« רְשׁוּת הָרַבִּים » et « רְשׁוּת הַיָּחִיד » : les domaines public et privé pour le port le Chabbat ; « רְשׁוּת » : permission.|רשות ברשות לרשות רשויות|null|1
+מָקוֹם|maqom|monde|lieu / endroit|קום|h|« הַמָּקוֹם » est aussi un nom de Dieu, « Celui qui est présent partout » ; « בִּמְקוֹם » : à la place de.|מקום המקום מקומו במקום מקומות|null|1
+צַד|tsad|monde|côté / aspect|צדד|h|« צַד הַשָּׁוֶה » : le point commun, dans un raisonnement par analogie ; « מִצַּד » : du côté de.|צד הצד צדדים|null|2
+תּוֹךְ|toukh|monde|intérieur / milieu|תוך|h|« מִתּוֹךְ » : à partir de, ou parce que ; « בְּתוֹךְ » : dans.|תוך תוכו מתוך בתוך לתוך|null|2
+חוּץ|ḥouts|connecteur|dehors / sauf|חוץ|h|« חוּץ מִן » : sauf ; « בַּחוּץ » : à l’extérieur.|חוץ בחוץ מחוץ לחוץ|null|1
+פָּנִים|panim|monde|visage / face / intérieur|פנה|h|« לִפְנֵי » : devant ; « פְּנִים » : l’intérieur, opposé à חוּץ.|פנים פני פניו לפני|null|2
+רֹאשׁ|roch|monde|tête / début|ראש|h|« רֹאשׁ הַשָּׁנָה » : le début de l’année ; « רֹאשׁוֹ » : sa tête.|ראש ראשו ראשי בראש|null|2
+יָד|yad|monde|main|ידד|h|« בְּיָדוֹ » : en son pouvoir ; « יָד » désigne aussi la partie du vêtement ou de l’objet qui sert à le tenir.|יד ידו ידיו ידים ידי בידו|null|2
+פֶּה|péh|monde|bouche|null|h|« מִפִּי » : de la bouche de ; « תּוֹרָה שֶׁבְּעַל פֶּה » : la Torah orale.|פה פי פיו בפיו מפי|null|2
+לֵב|lév|monde|cœur / esprit|לבב|h|« בְּלִבּוֹ » : dans son esprit, dans son intention.|לב לבו לבי|null|2
+שֵׁן|chén|quotidien|dent|שנן|h|« שֵׁן וָרֶגֶל » : les dégâts que l’animal cause en mangeant et en marchant.|שן שיניים שיני|null|2
+עוֹר|ʿor|quotidien|peau / cuir|עור|h|Le cuir des bêtes sacrifiées revient au prêtre (Lv 7:8).|עור עורות עורו|null|2
+בֶּגֶד|béged|quotidien|vêtement|בגד|h|« בִּגְדֵי כְהֻנָּה » : les vêtements des prêtres.|בגד בגדים בגדי|null|2
+עוֹף|ʿof|quotidien|oiseau / volaille|עוף|h|Le mot regroupe les oiseaux permis comme les oiseaux interdits ; la volaille se mange après abattage.|עוף העוף עופות|null|2
+דָּג|dag|quotidien|poisson|דגג|h|Les poissons à nageoires et à écailles sont permis, sans abattage préalable.|דג דגים דגי|null|2
+חֲמוֹר|ḥamor|quotidien|âne|חמר|h|« פֶּטֶר חֲמוֹר » : le premier-né de l’âne, qu’on rachète avec un agneau.|חמור חמורו חמורים|null|2
+בֵּיצָה|bétsa|quotidien|œuf|ביצ|h|« כְּבֵיצָה » : la taille d’un œuf, mesure de référence pour de nombreuses lois (aliments, impureté).|ביצה ביצים ביצת|null|2
+סֻלָּם|soulam|quotidien|échelle|סלם|h|Sert d’exemple dans les lois de l’extérieur et du toit (Chabbat, Soukka).|סולם סלם|null|3
+קַנְיָא|qanya|quotidien|roseau / tige|קנה|a|Équivalent araméen de l’hébreu קָנֶה.|קניא קני|קנה|3
+מוֹחַ|moaḥ|quotidien|cerveau|מוח|h|Dans les lois de l’abattage, la membrane du cerveau intervient pour les bêtes trouvées malades (Houlin).|מוח|null|3
+אֵבֶר|évér|quotidien|membre (du corps)|אבר|h|Pour les sacrifices, les membres de la bête à brûler sur l’autel.|אבר איברים אברים אבריו|null|2
+חַיִּים|ḥayim|monde|vie|חיה|h|Toujours au pluriel en hébreu ; « חַיֵּי » : la vie de.|חיים חיי חייו|null|1
+מָוֶת|mavét|monde|mort|מות|h|« חַיָּב מִיתָה » : passible de la peine de mort.|מות מותו|null|2
+נֵס|néss|monde|miracle|נסס|h|L’araméen dit נִיסָּא.|נס ניסא ניסים נסים|null|2
+כֹּחַ|koaḥ|monde|force / pouvoir|כוח|h|« בְּכֹחוֹ » : par sa force, ou en vertu de son droit.|כח כוח כחו כחה|null|2
+כָּבוֹד|kavod|monde|honneur / gloire|כבד|h|« כִּבּוּד אָב וָאֵם » : honorer son père et sa mère ; « כְּבוֹד שָׁמַיִם » : l’honneur de Dieu.|כבוד כבודו|null|2
+רָצוֹן|ratson|monde|volonté / faveur|רצה|h|« לְרָצוֹן » : de façon agréée, pour un sacrifice ; « רְצוֹנוֹ » : sa volonté.|רצון רצונו|null|2
+מַחֲשָׁבָה|maḥachava|monde|pensée / intention|חשב|h|Pour les sacrifices, l’intention de celui qui les offre peut les rendre invalides.|מחשבה מחשבת מחשבות מחשבתו|null|2
+דִּבּוּר|dibour|monde|parole / fait de parler|דבר|h|S’oppose au simple geste ou à la pensée.|דיבור דבור דיבורו|null|2
+עִנְיָן|ʿinyan|monde|sujet / affaire|ענה|h|« לְעִנְיַן » : au sujet de ; « עִנְיָנוֹ » : son sujet, son contexte.|עניין ענין עניינו לעניין ענייני|null|1
+טַעַם|taʿam|raisonnement|raison / goût|טעם|h|« מַאי טַעְמָא » : quelle en est la raison ? L’araméen dit טַעְמָא.|טעם טעמו טעמים|null|1
+חוֹמֶר|ḥomér|raisonnement|gravité / rigueur / matière|חמר|h|« קַל וָחֹמֶר » : le raisonnement du plus léger au plus grave.|חומר חמר|null|2
+חוּמְרָא|ḥoumra|droit|rigueur (position stricte)|חמר|a|« לְחוּמְרָא » : dans le sens strict ; s’oppose à קוּלָּא.|חומרא חומרה|null|2
+קוּלָּא|koula|droit|indulgence (position souple)|קלל|a|« לְקוּלָּא » : dans le sens indulgent ; s’oppose à חוּמְרָא.|קולא קולה|null|2
+תַּקָּנָה|taqana|droit|ordonnance rabbinique / remède|תקן|h|En araméen תַּקַּנְתָּא ; « מִפְּנֵי תַּקָּנַת » : pour le bien de ; « אֵין לוֹ תַּקָּנָה » : il n’y a pas de remède.|תקנה תקנת תקנתא תקנות|null|2
+הֶיזֵּק|hézék|kama|dommage / préjudice|נזק|h|« הֶיזֵּק רְאִיָּה » : le dommage causé par le regard d’un voisin (Bava Batra 2b).|היזק היזקא היזקות|null|2
+פִּיגּוּל|pigoul|kodachim|sacrifice invalidé par une intention interdite|פגל|h|Un sacrifice offert avec l’intention de le manger après le temps permis devient פִּיגּוּל : il n’est pas agréé.|פיגול פיגולו|null|2
+אֲכִילָה|akhila|monde|fait de manger / repas|אכל|h|« אֲכִילַת » : le fait de manger ; en matière de sacrifices et de prélèvements, ce qui compte est la consommation.|אכילה אכילת באכילה לאכילה|null|2
+זְבִיחָה|zviḥa|kodachim|abattage sacrificiel|זבח|h|Le mot désigne l’abattage d’un sacrifice, première des quatre services du sang.|זביחה|null|3
+כְּהֻנָּה|kéhouna|monde|prêtrise / sacerdoce|כהן|h|« מַתְּנוֹת כְּהֻנָּה » : les dons dus aux prêtres.|כהונה כהנה כהונת|null|2
+תּוֹדָה|toda|kodachim|sacrifice de reconnaissance|ידה|h|Sacrifice accompagné de pains (Lv 7:12-13) ; en hébreu moderne, « merci ».|תודה תודות|null|2
+שִׁירָה|chira|priere|chant / louange|שיר|h|« אָמַר שִׁירָה » : chanter la louange (par exemple à la sortie d’Égypte).|שירה שיר שירת|null|2
+חִלּוּל|ḥilloul|monde|profanation|חלל|h|« חִלּוּל הַשֵּׁם » : la profanation du Nom, le plus grave des torts.|חלול חילול|null|2
+תּוֹרָה|tora|source|Torah / enseignement|ירה|h|« תּוֹרָה שֶׁבִּכְתָב » : la Torah écrite ; « תּוֹרָה שֶׁבְּעַל פֶּה » : la Torah orale.|תורה התורה בתורה תורת תורתו|null|1
+פַּרְהֶסְיָא|parhésya|droit|en public / publiquement|פרהס|a|« בְּפַרְהֶסְיָא » : en public ; pour sanctifier le Nom, on s’expose à la mort devant dix Juifs (Sanhédrin 74b).|פרהסיא בפרהסיא|null|3
+כְּנִישְׁתָּא|knichta|monde|assemblée / synagogue|כנש|a|« בֵּי כְנִישְׁתָּא » : la synagogue.|כנישתא כנישתה|null|2
+זִימְנָא|zimna|monde|fois / occasion|זמן|a|« זִימְנָא חֲדָא » : une fois ; « זִימְנִין » : parfois.|זימנא זימנין זימני|פעם|2
+גִּיסָא|guissa|monde|côté / versant|גיס|a|« מֵהָאי גִּיסָא » : de ce côté-ci, d’une part.|גיסא גיסי|null|2
+רַוְוחָא|ravḥa|metsia|profit / marge|רוח|a|« רַוְוחָא » : le gain d’une affaire ; aussi l’espace, la marge disponible.|רווחא|null|3
+פְּסֵידָא|psséda|metsia|perte / dommage|פסד|a|S’oppose au gain רַוְוחָא ; « פְּסֵידָא » se dit de ce qu’on risque de perdre.|פסידא|null|2
+צַעֲרָא|tsaʿara|monde|peine / souffrance|צער|a|« צַעַר בַּעֲלֵי חַיִּים » : l’interdit de faire souffrir les animaux.|צערא צער|null|2
+צוּרְבָּא|tsourba|monde|jeune savant|צרב|a|« צוּרְבָּא מֵרַבָּנַן » : un jeune disciple des sages, vif et brillant.|צורבא|null|3
+בֶּן|bén|monde|fils / fils de|בנה|h|Pluriel בָּנִים ; « בֶּן » devant un nom : « בֶּן זַכַּאי ». L’araméen dit בַּר ou בְּרָא.|בן בנו בני בנים|null|1
+בַּת|bat|monde|fille / fille de|בנה|h|Pluriel בָּנוֹת ; « בַּת קוֹל » : voix céleste.|בת בתו בתה בנות|null|1
+אָח|aḥ|monde|frère|אחה|h|Pluriel אַחִים ; « אֶחָיו » : ses frères ; la sœur : אָחוֹת.|אח אחיו אחים אחי|null|1
+אִישׁ|ich|monde|homme / quelqu’un|null|h|Pluriel אֲנָשִׁים ; « אִישׁ פְּלוֹנִי » : un tel.|איש האיש אנשים אנשי|null|1
+שֵׁם|chém|monde|nom / là (שָׁם) / réputation|שמם|h|« הַשֵּׁם » : Dieu ; « שָׁם » (avec qamats) veut dire « là, là-bas » ; « בְּשֵׁם » : au nom de.|שם שמו שמי שמות בשם|null|1
+אֱלֹהִים|élohim|monde|Dieu / juges|אלה|h|Nom de Dieu au pluriel de majesté ; désigne aussi des juges (Ex 22:8).|אלהים אלהי|null|1
+חֲצִי|ḥatsi|monde|moitié|חצה|h|« חֲצִי נֶזֶק » : le demi-dommage.|חצי חציו|null|2
+חוֹדֶשׁ|ḥodéch|monde|mois|חדש|h|Pluriel חֳדָשִׁים ; « רֹאשׁ חֹדֶשׁ » : le début du mois.|חדש חדשים חודשים|null|1

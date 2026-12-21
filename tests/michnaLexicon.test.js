@@ -101,3 +101,26 @@ test('Michna : le glossaire passe avant la Bible pour une écriture exacte', () 
     assert.strictEqual(first('יִשְׂרָאֵל').fr[0], 'Israël');
     assert.strictEqual(first('לֶחֶם').fr[0], 'pain');
 });
+
+test('Michna : règles de recherche (ordre, écriture défective, préfixes, pluriel -ין)', () => {
+    // 1. forme vocalisée : lève un homographe
+    assert.strictEqual(first('רֻבָּן').fr[0].indexOf('Rabban') < 0, true);
+    assert.strictEqual(first('רַבָּן').fr[0].indexOf('Rabban') >= 0, true);
+    // écriture défective : un seul י (Michna) ou deux (Guémara) donnent la même fiche
+    assert.strictEqual(first('חַיָּבִין').he, first('חַיָּיבִין').he);
+    // préfixes collés : un ou deux sont retirés
+    assert.strictEqual(first('שֶׁחַיָּבִין').he, first('חַיָּבִין').he);
+    assert.strictEqual(first('וְשֶׁחַיָּבִין').he, first('חַיָּבִין').he);
+    // un radical de deux lettres ne se cherche pas après deux préfixes
+    assert.notStrictEqual(first('הַכְּנֶסֶת').fr[0], 'elle s\'est mariée');
+    // pluriel -ין lu comme -ים de la Bible
+    assert.ok(first('יוֹשְׁבִין'));
+    // pas étendu au glossaire : pas de faux ami
+    const sk = first('שְׁקוּלִין');
+    assert.ok(!sk || sk.he !== 'קָלִי');
+    // garde-fou des voyelles
+    assert.strictEqual(M.sameVowels('טְהוֹרוֹת', 'טָהוֹר'), true);
+    assert.strictEqual(M.sameVowels('קָרִינוּ', 'קֶרֶן'), false);
+    // mot sans voyelles : on ne juge pas
+    assert.strictEqual(M.sameVowels('קרינו', 'קֶרֶן'), true);
+});
