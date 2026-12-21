@@ -1,3 +1,6 @@
+// La parole entre guillemets français ; si elle en contient déjà, ceux de l'intérieur passent en guillemets anglais pour ne pas se doubler.
+function quoteQuoted(fr) { return '«\u00A0' + String(fr).replace(/«\s*/g, '\u201C').replace(/\s*»/g, '\u201D') + '\u00A0»'; }
+
 // =========================================================================
 // === LA CITATION DU JOUR (carte en bas de l'onglet Aujourd'hui, et sa fiche) ===
 // =========================================================================
@@ -64,7 +67,7 @@ function quoteHebrew(c) {
 function quoteCard(c) {
     const card = hButton('home-card home-quote', () => quoteOpenSheet(c, card));
     card.appendChild(hEl('small', '', t('quote.card_label')));
-    card.appendChild(hEl('strong', 'home-quote-text', '« ' + c.fr + ' »'));
+    card.appendChild(hEl('strong', 'home-quote-text', quoteQuoted(c.fr)));
     card.appendChild(hEl('em', '', '— ' + c.auteur + ' · ' + c.sources[0].ref));
     card.setAttribute('aria-haspopup', 'dialog');
     return card;
@@ -91,7 +94,7 @@ function quoteShareText(c) {
     const lines = [];
     if (c.he) lines.push(quoteHebrew(c));
     if (c.originale) lines.push('« ' + c.originale.texte + ' »');
-    lines.push('« ' + c.fr + ' »');
+    lines.push(quoteQuoted(c.fr));
     lines.push('— ' + c.auteur + ' (' + c.sources[0].ref + ')');
     if (c.fidelite === 'resume') lines.push(t('quote.resume_short'));
     lines.push('TorahAxe');
@@ -143,7 +146,7 @@ function quoteDrawImage(c) {
     // Ce qu'il y a à écrire.
     let ref = c.sources && c.sources[0] ? c.sources[0].ref : '';
     if (ref.indexOf(c.auteur + ', ') === 0) ref = ref.slice(c.auteur.length + 2);   // « Rabbi X, Titre » : l'auteur est déjà écrit au-dessus
-    const frText = '« ' + c.fr + ' »';
+    const frText = quoteQuoted(c.fr);
     const hebText = c.he ? quoteHebrew(c) : '';
     const heb = hebText ? QuoteImageCore.layout(hebText, { maxSize: 52, minSize: 34, maxWidth: maxW, maxHeight: 130, ratio: 1.5 }, measureWith(hebFont)) : null;
     const hebShown = heb && heb.lines.length <= 2 ? heb : null;   // un hébreu long alourdirait la carte : il reste dans la fiche
@@ -243,7 +246,7 @@ function quoteBuildSheet(c) {
         orig.lang = c.originale.langue;
         body.appendChild(orig);
     }
-    body.appendChild(hEl('p', 'quote-fr', '« ' + c.fr + ' »'));
+    body.appendChild(hEl('p', 'quote-fr', quoteQuoted(c.fr)));
     if (c.fidelite === 'resume') body.appendChild(hEl('p', 'quote-note', t('quote.resume_note')));
     body.appendChild(quoteSection(t('quote.context'), c.contexte));
     body.appendChild(quoteSection(t('quote.explanation'), c.explication));
