@@ -46,7 +46,7 @@ test('glossaire de la Michna : chaque entrée est complète et aucune forme n\'e
     assert.ok(M.ENTRIES.length >= 100);
     const by = {};
     M.ENTRIES.forEach(e => {
-        assert.ok(e.he && e.tr && e.pos && e.fr.length && e.forms.length, JSON.stringify(e));
+        assert.ok(e.he && e.tr && e.pos && e.fr.length && (e.forms.length || e.vocal.length), JSON.stringify(e));
         e.forms.forEach(f => {
             assert.match(f, /^[א-ת]{2,}$/, e.he + ' : forme « ' + f + ' »');
             (by[f] = by[f] || []).push(e.he);
@@ -68,4 +68,25 @@ test('Michna : le pluriel en -ין est lu comme le pluriel en -ים du dictionna
     const e = first('מַלְאָכִין');
     assert.ok(e, 'מַלְאָכִין');
     assert.ok(e.fr.join(' ').length > 0);
+});
+
+test('Michna : les faux amis corrigés (même squelette, autre mot)', () => {
+    const fr = word => { const r = M.lookup(word); return r && r.direct.length ? r.direct.map(e => e.fr[0]).join(' | ') : ''; };
+    assert.match(fr('קָרִינוּ'), /^nous avons lu/);
+    assert.match(fr('הַכְּנֶסֶת'), /assemblée/);
+    assert.match(fr('זַכַּאי'), /Zakkaï/);
+    assert.match(fr('רֻבָּן'), /majorité/);
+    assert.match(fr('בְּרֻבָּן'), /majorité/);
+    assert.doesNotMatch(fr('רַבָּן'), /majorité/);
+    assert.match(fr('תְּפִלִּין'), /tefilin/);
+    assert.match(fr('חֲמוֹתוֹ'), /belle-mère/);
+    assert.match(fr('כַּגְּרִיס'), /gruau/);
+    assert.match(fr('שֶׁנִּפְדּוּ'), /racheté/);
+    assert.match(fr('לְמַעְלָן'), /^en haut/);
+    assert.match(fr('הֻכְשְׁרוּ'), /apte/);
+});
+
+test('Michna : une correspondance approchée (sans י ni ו) exige la même voyelle de base', () => {
+    assert.strictEqual(M.sameVowels('קָרִינוּ', 'קֶרֶן'), false);
+    assert.strictEqual(M.sameVowels('חַיָּבִין', 'חַיָּיב'), true);
 });

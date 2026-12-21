@@ -31,6 +31,39 @@
 
     function skeleton(key) { return key.replace(/[יו]/g, ''); }
 
+    // L'écriture vocalisée d'un mot, sans accents, daguesh ni points du chin : la clé de comparaison des formes vocalisées du glossaire.
+    function vocKey(word) { return String(word).replace(/[\u0591-\u05AF\u05BC\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05F3\u05F4'"]/g, ''); }
+    // Les entrées dont une forme vocalisée est ce mot, avec un ou deux préfixes collés retirés (une lettre de וּבְהַלְכְּמְשֶׁד avec ses voyelles) ; [] sinon.
+    function vocalOwn(word) {
+        var rest = vocKey(word);
+        if (!/[\u05B0-\u05BB]/.test(rest)) return [];
+        for (var n = 0; n < 3; n++) {
+            if (GVOC[rest]) return GVOC[rest].slice();
+            var m = /^([א-ת])[\u05B0-\u05BB]*/.exec(rest);
+            if (!m || PREFIX_LETTERS.indexOf(m[1]) < 0) return [];
+            rest = rest.slice(m[0].length);
+            if (!rest) return [];
+        }
+        return [];
+    }
+
+    // Les voyelles d'un mot vocalisé (sans shva ni daguesh), les voyelles réduites comptant comme leur voyelle pleine. Sert à écarter un faux ami : קָרִינוּ (« nous avons lu »)
+    // a le même squelette consonantique que קֶרֶן (« capital, corne »), mais pas la même voyelle de base.
+    function vowels(word) {
+        var out = [];
+        String(word).replace(/[\u05B1-\u05BB\u05C7]/g, function (ch) {
+            out.push({ '\u05B1': '\u05B6', '\u05B2': '\u05B7', '\u05B3': '\u05B8', '\u05C7': '\u05B8' }[ch] || ch);
+        });
+        return out;
+    }
+    // Une correspondance seulement approchée (squelette sans י ni ו) est gardée si la première voyelle de l'entrée se retrouve dans le mot touché
+    // (un mot sans voyelles, ou une entrée sans voyelles, ne permet pas de juger : on le garde).
+    function sameVowels(word, he) {
+        var ev = vowels(he);
+        var wv = vowels(word);
+        return !ev.length || !wv.length || wv.indexOf(ev[0]) >= 0;
+    }
+
     // Les mots seuls de la Guémara (pas les expressions), indexés par écriture exacte et par squelette : { exact, bone }.
     var index = null;
     function build() {
@@ -59,13 +92,13 @@
     }
 
     // Les entrées de la Guémara pour un mot, dans l'ordre : écriture exacte, puis même squelette. Rend [] si le mot n'est connu d'aucune façon.
-    function gemaraOwn(key) {
+    function gemaraOwn(key, word) {
         if (!index) build();
         var vs = variants(key);
         for (var i = 0; i < vs.length; i++) {
             var exact = index.exact[vs[i]] || [];
             var b = vs[i].length >= 3 ? skeleton(vs[i]) : '';
-            var loose = (b.length >= 2 ? index.bone[b] || [] : []).filter(function (e) { return exact.indexOf(e) < 0; });
+            var loose = (b.length >= 2 ? index.bone[b] || [] : []).filter(function (e) { return exact.indexOf(e) < 0 && (!word || sameVowels(word, e.he)); });
             var all = exact.concat(loose);
             if (all.length) return all;
         }
@@ -80,6 +113,7 @@
     var ENTRIES = [];
     var GEXACT = {};
     var GBONE = {};
+    var GVOC = {};
     function addTo(map, k, e) { var list = map[k] = map[k] || []; if (list.indexOf(e) < 0) list.push(e); }
     String(Data.TEXT).split('\n').forEach(function (raw) {
         var line = raw.trim();
@@ -87,9 +121,14 @@
         var f = line.split('|').map(function (x) { return x.trim(); });
         if (f.length < 5) return;
         var e = {
-            id: 'm' + ENTRIES.length, michna: true, forms: f[0].split(/\s+/).map(norm).filter(function (k, i, all) { return k && all.indexOf(k) === i; }), he: f[1], tr: f[2], pos: f[3],
-            fr: f[4].split(' / ').map(function (x) { return x.trim(); }).filter(Boolean), note: f[5] || null, root: null, level: 0
+            id: 'm' + ENTRIES.length, michna: true, forms: f[0].split(/\s+/).filter(function (tok) { return !/[\u05B0-\u05BB]/.test(tok); }).map(norm).filter(function (k, i, all) { return k && all.indexOf(k) === i; }), he: f[1], tr: f[2], pos: f[3],
+            vocal: [], fr: f[4].split(' / ').map(function (x) { return x.trim(); }).filter(Boolean), note: f[5] || null, root: null, level: 0
         };
+        // Une forme écrite AVEC voyelles (קָרִינוּ, רֻבָּן) ne correspond qu'à ce mot précis : elle lève un homographe (רֻבָּן « leur majorité » et רַבָּן « Rabban »).
+        f[0].split(/\s+/).forEach(function (tok) {
+            if (/[\u05B0-\u05BB]/.test(tok)) { addTo(GVOC, vocKey(tok), e); e.vocal.push(tok); }
+        });
+        e.forms = e.forms.filter(function (k) { return /^[א-ת]+$/.test(k); });
         ENTRIES.push(e);
         e.forms.forEach(function (k) {
             addTo(GEXACT, k, e);
@@ -99,13 +138,17 @@
     });
 
     // Les entrées du glossaire pour un mot : écriture exacte, puis avec un ou deux préfixes retirés, puis même squelette (sans י ni ו).
-    function glossaryOwn(key) {
-        var vs = variants(key, 2);
+    function glossaryOwn(key, word) {
+        // Un radical de deux lettres (גֵּט, צָף) ne se cherche qu'après UN préfixe : après deux, הַכְּנֶסֶת deviendrait נסת.
+        var vs = variants(key, 2).filter(function (v, i) { return i < 2 || v.length >= 3; });
         var i, hit;
         for (i = 0; i < vs.length; i++) if ((hit = GEXACT[vs[i]])) return hit.slice();
         for (i = 0; i < vs.length; i++) {
             var b = vs[i].length >= 3 ? skeleton(vs[i]) : '';
-            if (b.length >= 3 && (hit = GBONE[b])) return hit.slice();
+            if (b.length >= 3 && (hit = GBONE[b])) {
+                hit = hit.filter(function (e) { return !word || sameVowels(word, e.he); });
+                if (hit.length) return hit.slice();
+            }
         }
         return [];
     }
@@ -137,20 +180,22 @@
     function lookup(word) {
         var key = norm(word);
         if (!key) return null;
+        var voc = vocalOwn(word);
+        if (voc.length) return { word: word, key: key, direct: voc.slice(0, MAX), moreDirect: Math.max(0, voc.length - MAX), near: [] };
         var bib = Lexicon.lookup(word);
         if (bib && bib.direct.length) return bib;
         var plural = pluralAsBiblical(word);
         if (plural) return { word: word, key: key, direct: plural.direct, moreDirect: plural.moreDirect, near: [] };
-        var mine = glossaryOwn(key);
+        var mine = glossaryOwn(key, word);
         if (mine.length) return { word: word, key: key, direct: mine.slice(0, MAX), moreDirect: Math.max(0, mine.length - MAX), near: [] };
         var bare = bareBiblical(word);
         if (bare) return { word: word, key: key, direct: bare.direct, moreDirect: bare.moreDirect, near: [] };
-        var own = gemaraOwn(key);
+        var own = gemaraOwn(key, word);
         if (own.length) return { word: word, key: key, direct: own.slice(0, MAX).map(asEntry), moreDirect: Math.max(0, own.length - MAX), near: [] };
         var sid = Siddur.own(word);
         if (sid.length) return { word: word, key: key, direct: sid.slice(0, MAX), moreDirect: Math.max(0, sid.length - MAX), near: [] };
         return bib;
     }
 
-    return { lookup: lookup, own: gemaraOwn, glossary: glossaryOwn, ENTRIES: ENTRIES, skeleton: skeleton };
+    return { lookup: lookup, own: gemaraOwn, glossary: glossaryOwn, sameVowels: sameVowels, ENTRIES: ENTRIES, skeleton: skeleton };
 });
