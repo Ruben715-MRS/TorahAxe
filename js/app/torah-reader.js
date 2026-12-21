@@ -131,26 +131,37 @@ function toolTorahReaderInit() {
     torahReaderToggleHelp(false);
     torahReaderApplyAnnotations(torahReaderRemembered());
     torahReaderApplyVowelMode(torahReaderVowelMode());
-    torahReaderSetFont(torahReaderFontId());
+    const fitted = torahReaderSetFont(torahReaderFontId());
     torahReaderSetTaamim(torahReaderTaamimId());
     const msg = toolEl('torah-reader-msg');
     msg.textContent = t('tools.torah_loading');
     toolEl('torah-reader-retry').classList.add('hidden');
-    if (torahReaderBlocks) { msg.textContent = ''; torahReaderOpenFirst(); return; }
+    if (torahReaderBlocks) {
+        // Rouvert avant la fin du premier réglage de taille : on l'attend, comme à la première ouverture.
+        if (torahReaderFit_ctx) { msg.textContent = ''; torahReaderOpenFirst(); } else fitted.then(torahReaderOpenFitted);
+        return;
+    }
     Promise.all([TorahCore.load(), torahReaderLoadParashot()]).then(([blocks, data]) => {
         torahReaderBlocks = blocks;
         torahReaderPages = blocks.pages;
         torahReaderData = data;
         torahReaderRanges = TorahCore.parashaRanges(blocks, data.parashot.map(p => ({ book: p.book, c: p.c, v: p.v })));
-        msg.textContent = '';
         torahReaderBuildList();
         torahReaderLoadWeek();
-        torahReaderFit();
-        torahReaderOpenFirst();
+        // Le texte n'est affiché qu'une fois la police chargée et la taille réglée : rendu avant, il apparaissait trop gros, avec
+        // des lignes coupées en deux, jusqu'à la fin du réglage.
+        return torahReaderFit().then(torahReaderOpenFitted);
     }).catch(() => {
         msg.textContent = t('tools.torah_error');
         toolEl('torah-reader-retry').classList.remove('hidden');
     });
+}
+
+// Première ouverture, taille réglée. Si l'écran a été quitté entre-temps, rien n'est rendu : la prochaine ouverture s'en charge.
+function torahReaderOpenFitted() {
+    if (!torahReaderFit_ctx) return;
+    toolEl('torah-reader-msg').textContent = '';
+    torahReaderOpenFirst();
 }
 
 // Mémoire de lecture : le bloc au centre de l'écran, gardé sur l'appareil. Rien n'est enregistré avant la restauration.
@@ -247,7 +258,7 @@ function torahReaderSetFont(id) {
     } else {
         torahReaderBuildFonts();
     }
-    torahReaderFit();
+    return torahReaderFit();
 }
 
 // Taille du texte pour que la ligne la plus longue tienne sur une seule ligne, dans la police choisie. Chaque ligne du
@@ -287,16 +298,30 @@ function torahReaderLineWidth(body, px) {
     return width;
 }
 
+// Largeur (em) sous laquelle tiennent 95 % des lignes, dans la police du canevas. Mesurer les 10 292 lignes prenait plusieurs
+// secondes sur un téléphone : une ligne sur 23 donne le même résultat à moins de 1 % près, et torahReaderFitPage contrôle
+// ensuite chaque ligne rendue. Gardée par police, sauf si la police n'a pas pu être chargée (la mesure serait celle d'une autre).
+const TORAH_READER_FIT_SAMPLE = 23;
+const torahReaderP95 = {};
+function torahReaderTypicalEm(family, loaded) {
+    if (torahReaderP95[family]) return torahReaderP95[family];
+    const sorted = torahReaderBlocks.filter((_, i) => i % TORAH_READER_FIT_SAMPLE === 0).map(torahReaderBlockEm).sort((a, b) => a - b);
+    const p95 = sorted[Math.floor(sorted.length * 0.95)] || 20;
+    if (loaded) torahReaderP95[family] = p95;
+    return p95;
+}
+
+// Rend une promesse, tenue une fois la taille réglée. Écran masqué : aucune largeur à mesurer, le réglage se fera à l'ouverture.
 function torahReaderFit() {
-    if (!torahReaderBlocks) return;
+    if (!torahReaderBlocks) return Promise.resolve();
     const body = torahReaderBody();
     const family = getComputedStyle(body).fontFamily;
-    document.fonts.load('100px ' + family, 'בְּרֵאשִׁית').catch(() => {}).then(() => {
+    return document.fonts.load('100px ' + family, 'בְּרֵאשִׁית').then(() => true, () => false).then(loaded => {
+        if (!body.clientWidth) return;
         torahReaderFit_ctx = document.createElement('canvas').getContext('2d');
         torahReaderFit_ctx.font = '100px ' + family;
         // La taille de base est celle qui fait tenir 95 % des lignes ; les quelques lignes plus longues seront réduites une à une.
-        const sorted = torahReaderBlocks.map(torahReaderBlockEm).sort((a, b) => a - b);
-        const p95 = sorted[Math.floor(sorted.length * 0.95)] || 20;
+        const p95 = torahReaderTypicalEm(family, loaded);
         // La largeur d'une ligne dépend de la taille (la marge des versets est en em) : quelques passes suffisent.
         let px = 16;
         for (let i = 0; i < 4; i++) {
