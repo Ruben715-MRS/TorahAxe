@@ -1,0 +1,70 @@
+'use strict';
+// Le dictionnaire au toucher de la Michna (js/michnaLexiconCore.js) : le dictionnaire biblique d'abord, puis celui de la Guémara et le glossaire du Siddour.
+const test = require('node:test');
+const assert = require('node:assert');
+const M = require('../js/michnaLexiconCore.js');
+const L = require('../js/lexiconCore.js');
+
+const first = word => { const r = M.lookup(word); return r && r.direct.length ? r.direct[0] : null; };
+
+test('Michna : חַיָּבִין (écriture défective de la Michna) est connu', () => {
+    const e = first('חַיָּבִין');
+    assert.ok(e, 'le mot doit avoir une fiche');
+    assert.ok(e.fr.indexOf('tenu') >= 0, e.fr.join(', '));
+    assert.strictEqual(e.gemara, true);
+    for (const w of ['חַיָּב', 'חַיָּבִים', 'וְחַיָּבִין', 'שֶׁחַיָּב']) assert.ok(first(w), w);
+});
+
+test('Michna : un mot que le dictionnaire biblique connaît garde sa fiche biblique', () => {
+    ['אֶת', 'עַד', 'אָמַר', 'בָּנָיו'].forEach(w => {
+        const bib = L.lookup(w);
+        assert.ok(bib.direct.length, w);
+        assert.deepStrictEqual(M.lookup(w).direct.map(e => e.he), bib.direct.map(e => e.he), w);
+    });
+});
+
+test('Michna : les entrées de la Guémara ont la forme d\'une fiche (he, tr, fr, cat)', () => {
+    ['חַיָּבִין', 'פָּטוּר', 'פְּטוּרִין'].forEach(w => {
+        const e = first(w);
+        if (!e) return;
+        assert.ok(e.he && e.tr && e.fr.length, w);
+        if (e.gemara) assert.ok(e.cat, w);
+    });
+});
+
+test('Michna : un mot inconnu partout garde la réponse du dictionnaire biblique (jamais de plantage)', () => {
+    assert.doesNotThrow(() => M.lookup('אבגדהוזחטי'));
+    assert.strictEqual(M.lookup(''), null);
+});
+
+test('Michna : le squelette ne sert que pour un mot d\'au moins trois lettres', () => {
+    assert.strictEqual(M.skeleton('חיבינ'), 'חבנ');
+    assert.deepStrictEqual(M.own('בו'), []);
+});
+
+test('glossaire de la Michna : chaque entrée est complète et aucune forme n\'est en double', () => {
+    assert.ok(M.ENTRIES.length >= 100);
+    const by = {};
+    M.ENTRIES.forEach(e => {
+        assert.ok(e.he && e.tr && e.pos && e.fr.length && e.forms.length, JSON.stringify(e));
+        e.forms.forEach(f => {
+            assert.match(f, /^[א-ת]{2,}$/, e.he + ' : forme « ' + f + ' »');
+            (by[f] = by[f] || []).push(e.he);
+        });
+    });
+    Object.keys(by).forEach(f => assert.strictEqual(new Set(by[f]).size, 1, 'forme ' + f + ' dans deux entrées : ' + by[f].join(' | ')));
+});
+
+test('glossaire de la Michna : sens donnés aux mots touchés', () => {
+    assert.strictEqual(first('מַאֲהִיל').michna, true);
+    assert.ok(first('וְהַקְּדֵרָה').fr.indexOf('marmite / pot de cuisson') < 0 && first('וְהַקְּדֵרָה').fr[0].startsWith('marmite'));
+    assert.ok(first('טֻמְאוֹת').fr[0].startsWith('impuretés'));
+    assert.ok(first('שִׁעוּרָן').fr[0].startsWith('mesure'));
+    assert.ok(first('הַצְּדָדִין').fr[0] === 'côté');
+});
+
+test('Michna : le pluriel en -ין est lu comme le pluriel en -ים du dictionnaire biblique', () => {
+    const e = first('מַלְאָכִין');
+    assert.ok(e, 'מַלְאָכִין');
+    assert.ok(e.fr.join(' ').length > 0);
+});

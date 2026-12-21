@@ -891,7 +891,8 @@
                 <button type="button" class="torah-picker-close" onclick="torahReaderToggleHelp(false)" aria-label="Fermer" data-i18n-attr="aria-label:tools.torah_reader_close">×</button>
             </div>
             <div class="torah-help-body">
-                <div class="torah-taamim-tabs torah-vowel-mode" id="torah-reader-vowel-mode" role="radiogroup" aria-label="Changer les voyelles" data-i18n-attr="aria-label:tools.torah_reader_mode_aria">
+                <p class="torah-vowel-mode-label" id="torah-reader-vowel-mode-label" data-i18n="tools.torah_reader_mode_label">Comment afficher ou masquer les voyelles&nbsp;?</p>
+                <div class="torah-taamim-tabs torah-vowel-mode" id="torah-reader-vowel-mode" role="radiogroup" aria-labelledby="torah-reader-vowel-mode-label">
                     <button type="button" role="radio" aria-checked="true" data-mode="tap" onclick="torahReaderSetVowelMode('tap')" data-i18n="tools.torah_reader_mode_tap">Toucher l'écran</button>
                     <button type="button" role="radio" aria-checked="false" data-mode="button" onclick="torahReaderSetVowelMode('button')" data-i18n="tools.torah_reader_mode_button">Bouton</button>
                 </div>
@@ -1385,6 +1386,8 @@
     <script src="js/app/metiers.js"></script>
     <script src="js/gemaraData.js"></script>
     <script src="js/gemaraCore.js"></script>
+    <script src="js/michnaLexiconData.js"></script>
+    <script src="js/michnaLexiconCore.js"></script>
     <script src="js/app/gemara.js"></script>
     <script src="js/escape.js"></script>
     <script src="js/a11y.js"></script>

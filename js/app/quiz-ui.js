@@ -23,6 +23,13 @@ const QuizUI = (function () {
             if (multiSetters[p]) multiSetters[p](false);
             coverBest(p);
         }
+        // La carte de résultat repart vide : QuizUI.finish la remplit ; une fin d'entraînement (sans score) n'y garde que sa phrase.
+        if (name === 'over') {
+            ['-over-score', '-over-best', '-over-steps'].forEach(id => { const n = $(p + id); if (n) n.classList.add('hidden'); });
+            const card = $(p + '-over-card');
+            if (card) card.classList.remove('is-multi', 'is-record');
+            $(p + '-over-dock') && [...$(p + '-over-dock').querySelectorAll('.over-replay')].forEach(b => b.classList.remove('hidden'));
+        }
     }
 
     // Le record du jeu, dans la carte de couverture des réglages (`-best`) : caché tant qu'aucune partie n'a rapporté de points. La clé du record est celle
@@ -31,11 +38,7 @@ const QuizUI = (function () {
     function coverBest(p) {
         const box = $(p + '-best');
         if (!box) return;
-        let best = 0;
-        try {
-            const raw = JSON.parse(localStorage.getItem('torahaxe_best_v1'));
-            best = raw && Number(raw[BEST_KEYS[p] || p]) || 0;
-        } catch (e) { best = 0; }
+        const best = bestOf(BEST_KEYS[p] || p);
         toolClear(box);
         box.classList.toggle('hidden', !(best > 0));
         if (!(best > 0)) return;
@@ -47,8 +50,9 @@ const QuizUI = (function () {
     }
 
     // La progression en segments (`-steps`) : un segment par question, vert ou rouge une fois répondue (`results`), bleu pour la question en cours.
-    function steps(p, g) {
-        const box = $(p + '-steps');
+    // `boxId` : un autre ruban (le rappel de l'écran de fin, `-over-steps`).
+    function steps(p, g, boxId) {
+        const box = $(boxId || p + '-steps');
         if (!box) return;
         const total = g && g.questions ? g.questions.length : 0;
         box.classList.toggle('hidden', !(total > 1 && total <= 40));
@@ -169,9 +173,31 @@ const QuizUI = (function () {
         if (replay) replay.classList.add('hidden');
         const ranking = $(p + '-over-ranking');
         if (ranking) ranking.classList.add('hidden');
+        const before = bestOf(bestKey);
         const best = arcadeRecord(bestKey, g.score);
         phase(p, 'over');
-        $(p + '-over-text').textContent = t(p + '.found', { found: g.found, total: g.questions.length, score: g.score }) + ' ' + t('arcade.best', { score: best[bestKey] });
+        const card = $(p + '-over-card');
+        if (card) {
+            // La carte de résultat : le score en grand, la phrase du jeu, le record (ou « Nouveau record ! »), le rappel des réponses.
+            const score = $(p + '-over-score');
+            toolClear(score);
+            const n = document.createElement('b');
+            n.textContent = String(g.score);
+            score.appendChild(n);
+            score.appendChild(document.createTextNode(' ' + t('arcade.points_label')));
+            score.classList.remove('hidden');
+            $(p + '-over-text').textContent = t(p + '.found', { found: g.found, total: g.questions.length, score: g.score });
+            const record = g.score > 0 && g.score > before;
+            card.classList.toggle('is-record', record);
+            const bestLine = $(p + '-over-best');
+            bestLine.textContent = record ? t('arcade.new_record') : t('arcade.best', { score: best[bestKey] });
+            bestLine.classList.remove('hidden');
+            steps(p, g, p + '-over-steps');
+            // `steps` allume la question « en cours » : la partie est finie, il n'y en a plus.
+            [...$(p + '-over-steps').children].forEach(seg => seg.classList.remove('is-current'));
+        } else {
+            $(p + '-over-text').textContent = t(p + '.found', { found: g.found, total: g.questions.length, score: g.score }) + ' ' + t('arcade.best', { score: best[bestKey] });
+        }
         // Le résumé de la progression (points d'expérience, série, badges) : js/app/progress.js enregistre la partie, qui est terminée. L'écran de fin de certains jeux n'a pas de ligne
         // pour lui : elle est créée. `g.maxScore` : le total possible quand les points varient (le Quiz de la paracha : 100, 200 ou 300 selon le niveau choisi).
         const gain = typeof progressRecord === 'function' ? progressRecord(p, g.score, g.maxScore || g.questions.length * 100) : '';
@@ -182,7 +208,25 @@ const QuizUI = (function () {
             $(p + '-over-text').insertAdjacentElement('afterend', prog);
         }
         // « Défi du jour enregistré. · +20 points » : le point final d'une phrase suivie du résumé est retiré.
-        prog.textContent = gain && progressText ? String(progressText).replace(/\.\s*$/, '') + ' · ' + gain : [progressText, gain].filter(Boolean).join(' · ');
+        const summary = gain && progressText ? String(progressText).replace(/\.\s*$/, '') + ' · ' + gain : [progressText, gain].filter(Boolean).join(' · ');
+        // Sur l'écran de fin refait, chaque gain (expérience, série, badge…) a sa ligne.
+        if (card) {
+            toolClear(prog);
+            summary.split(' · ').filter(Boolean).forEach(part => {
+                const line = document.createElement('span');
+                line.className = 'game-gain';
+                line.textContent = part;
+                prog.appendChild(line);
+            });
+        } else prog.textContent = summary;
+    }
+
+    // Le record enregistré d'un jeu (0 s'il n'y en a pas), lu sans rien écrire.
+    function bestOf(key) {
+        try {
+            const raw = JSON.parse(localStorage.getItem('torahaxe_best_v1'));
+            return raw && Number(raw[key]) || 0;
+        } catch (e) { return 0; }
     }
 
     // La barre de progression des jeux à mémoire (« 47 mots sur 107 maîtrisés »).
@@ -422,21 +466,40 @@ const QuizUI = (function () {
         const st = QuizCore.standings(g);
         phase(p, 'over');
         $(p + '-over-text').textContent = st.tie ? t('multi.tie', { names: st.winners.join(', ') }) : t('multi.winner', { name: st.winners[0] });
+        const card = $(p + '-over-card');
+        if (card) card.classList.add('is-multi');
         const prog = $(p + '-over-progress');
         if (prog) prog.textContent = '';
         const over = $(p + '-over');
         let list = $(p + '-over-ranking');
         if (!list) {
             list = multiNode('ol', 'multi-ranking', { id: p + '-over-ranking', 'aria-label': t('multi.ranking_aria') });
-            $(p + '-over-text').insertAdjacentElement('afterend', list);
+            (card || $(p + '-over-text')).insertAdjacentElement('afterend', list);
         }
         list.classList.remove('hidden');
         toolClear(list);
-        st.rows.forEach(r => list.appendChild(multiNode('li', r.rank === 1 ? 'is-first' : '', {}, t('multi.ranking_line', { rank: r.rank, name: r.name, score: r.score, found: t(r.found === 1 ? 'multi.found_one' : 'multi.found_many', { n: r.found }) }))));
+        // Une ligne par joueur : son rang, sa couleur, son nom, puis ses points et ses bonnes réponses à droite. Le texte entier reste lu d'un trait (aria-label).
+        st.rows.forEach(r => {
+            const found = t(r.found === 1 ? 'multi.found_one' : 'multi.found_many', { n: r.found });
+            const li = multiNode('li', r.rank === 1 ? 'is-first' : '', { 'aria-label': t('multi.ranking_line', { rank: r.rank, name: r.name, score: r.score, found: found }) });
+            li.appendChild(multiNode('span', 'multi-rank', { 'aria-hidden': 'true' }, r.rank === 1 ? '🏆' : String(r.rank)));
+            const dot = multiNode('span', 'multi-dot', { 'aria-hidden': 'true' });
+            const index = g.multi.players.findIndex(pl => pl.name === r.name);
+            dot.style.background = PLAYER_COLORS[Math.max(0, index) % PLAYER_COLORS.length];
+            li.appendChild(dot);
+            li.appendChild(multiNode('span', 'multi-rank-name', { 'aria-hidden': 'true' }, r.name));
+            const right = multiNode('span', 'multi-rank-score', { 'aria-hidden': 'true' }, t('multi.points', { score: r.score }));
+            right.appendChild(multiNode('small', '', {}, found));
+            li.appendChild(right);
+            list.appendChild(li);
+        });
+        // À plusieurs, la barre du bas propose « Rejouer à plusieurs » à la place du « Rejouer » d'une partie seul.
+        const dock = $(p + '-over-dock');
+        if (dock) [...dock.querySelectorAll('.over-replay')].forEach(b => b.classList.add('hidden'));
         let again = $(p + '-over-multi');
         if (!again) {
-            again = multiNode('button', 'btn btn-secondary', { type: 'button', id: p + '-over-multi' }, t('multi.replay'));
-            over.appendChild(again);
+            again = multiNode('button', dock ? 'btn' : 'btn btn-secondary', { type: 'button', id: p + '-over-multi' }, t('multi.replay'));
+            (dock || over).appendChild(again);
         }
         again.classList.remove('hidden');
         again.onclick = () => multiStartWith(p, multiLast[p] || g.multi.players.map(pl => pl.name));
