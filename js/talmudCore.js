@@ -238,7 +238,7 @@
     // ligne. Ce rang compte les mots de NOS textes, découpés ainsi (le script Python fait exactement la même chose) : les chaînes du flux mises bout à bout, séparées par une
     // espace, sans voyelles ni accents, coupées aux espaces. Chaque mot garde ses morceaux en gras (<b> : mot commenté, mots d'ouverture).
     // `raw` : une chaîne ou des tableaux de chaînes imbriqués (une page de Guémara, ou de commentaire). Rend [ { t: texte du mot, b: gras ?, runs: [ [texte, gras] ] } ].
-    var NIKUD = /[\u0591-\u05C7]/g;
+    var NIKUD = /[\u0591-\u05C7]/g, NIKUD1 = /[\u0591-\u05C7]/;
     function dafTokens(raw) {
         var chars = [];
         (function walk(x) {
@@ -296,8 +296,83 @@
         });
     }
 
+    // Les mots qu'un plan montre, en rangs relatifs à son amoud (négatifs : fin de l'amoud précédent ; n et au-delà : début du suivant).
+    function dafShown(stream) {
+        var out = [], rs = stream.o || [[stream.a || 0, stream.e == null ? stream.n : stream.e]];
+        rs.forEach(function (r) { for (var w = r[0]; w < r[1]; w++) out.push(w); });
+        return out;
+    }
+
+    // Une page SANS plan, dont une voisine en a un : l'imprimé fait déborder Rachi et Tossafot d'une page à l'autre, et un plan peut montrer la fin de l'amoud
+    // précédent ou le début du suivant, ou laisser à une voisine une partie de ses mots (ex. Berakhot : les Tossafot de 6b sont imprimées sur 6a). Pour que chaque
+    // mot soit affiché une fois et une seule, la reconstruction montre : la fin de l'amoud précédent que son plan ne montre pas, puis ses propres mots que ni
+    // l'un ni l'autre plan ne montre, puis le début du suivant que son plan ne montre pas. `prev` / `next` : le flux du plan voisin, ou null s'il n'y en a pas.
+    // Rend des tranches [décalage d'amoud (-1, 0 ou 1), premier mot, fin] dans l'ordre de lecture. Même calcul : scripts/talmud-daf/check_coverage.py.
+    function dafFallback(n, prev, next) {
+        var out = [], own = [], k;
+        for (k = 0; k < n; k++) own.push(true);
+        if (prev) {
+            var ps = dafShown(prev), last = -1;
+            ps.forEach(function (w) { if (w >= prev.n) { if (w - prev.n < n) own[w - prev.n] = false; } else if (w > last) last = w; });
+            if (last + 1 < prev.n) out.push([-1, last + 1, prev.n]);
+        }
+        var tail = null;
+        if (next) {
+            var ns = dafShown(next), first = next.n;
+            ns.forEach(function (w) { if (w < 0) { if (n + w >= 0) own[n + w] = false; } else if (w < first) first = w; });
+            if (first > 0) tail = [1, 0, first];
+        }
+        for (k = 0; k < n; k++) {
+            if (!own[k]) continue;
+            var r = out[out.length - 1];
+            if (r && r[0] === 0 && r[2] === k) r[2] = k + 1; else out.push([0, k, k + 1]);
+        }
+        if (tail) out.push(tail);
+        return out;
+    }
+
+    // Les chaînes d'un flux (`raw`, comme pour dafTokens) réduites aux mots de rang from..to-1, avec leurs voyelles et leur gras : une chaîne par chaîne
+    // d'origine qui garde au moins un mot (les autres sont omises). Le découpage en mots est celui de dafTokens.
+    function dafSlice(raw, from, to) {
+        var out = [], idx = 0;
+        (function walk(x) {
+            if (typeof x !== 'string') { if (x) x.forEach(walk); return; }
+            var s = '', bold = false, open = false, inWord = false, pend = '';
+            var emit = function (c) {
+                if (idx >= from && idx < to) {
+                    if (bold && !open) { s += '<b>'; open = true; }
+                    if (!bold && open) { s += '</b>'; open = false; }
+                    s += c;
+                }
+            };
+            x.split(/(<[^>]+>)/).forEach(function (part) {
+                if (part.charAt(0) === '<' && part.charAt(part.length - 1) === '>') {
+                    if (part.replace(/^[<>\/ ]+|[<>\/ ]+$/g, '').toLowerCase() === 'b') bold = part.indexOf('</') !== 0;
+                    return;
+                }
+                part.split('').forEach(function (c) {
+                    if (/\s/.test(c)) {
+                        if (inWord) { idx++; inWord = false; }
+                        if (open && !(idx >= from && idx < to)) { s += '</b>'; open = false; }
+                        if (s && idx > from && idx < to) s += c === ' ' ? ' ' : c;
+                    } else if (NIKUD1.test(c)) {
+                        if (inWord) emit(c); else pend += c;     // voyelle sans lettre devant : rattachée au mot qui suit
+                    } else {
+                        if (!inWord) { inWord = true; if (pend) { var p = pend; pend = ''; p.split('').forEach(emit); } }
+                        emit(c);
+                    }
+                });
+            });
+            if (inWord) idx++;
+            if (open) s += '</b>';
+            s = s.replace(/\s+$/, '');
+            if (s) out.push(s);
+        })(raw);
+        return out;
+    }
+
     return {
-        dafTokens: dafTokens, dafLines: dafLines,
+        dafTokens: dafTokens, dafLines: dafLines, dafShown: dafShown, dafFallback: dafFallback, dafSlice: dafSlice,
         tractates: tractates, find: find, rank: rank, amoudLabel: amoudLabel, pageOf: pageOf, hebrewAmoud: hebrewAmoud, dafOf: dafOf,
         chapterAt: chapterAt, chaptersStartingIn: chaptersStartingIn, step: step, isHadran: isHadran, dafYomiTarget: dafYomiTarget, DAF_YOMI: DAF_YOMI, wordAt: wordAt, lookup: lookup, summaryOf: summaryOf, refOf: refOf, sugyotIn: sugyotIn, michnaRefIn: michnaRefIn, talmudOfMishna: talmudOfMishna,
         hebrewNumber: M.hebrewNumber, maskIds: M.maskIds, parseComment: M.parseComment, stripMarks: M.stripMarks, splitLineParts: M.splitLineParts

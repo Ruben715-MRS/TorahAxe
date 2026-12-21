@@ -66,3 +66,53 @@ plans.forEach(([tractate, label]) => {
         });
     });
 });
+
+test('dafFallback : une page sans plan ne répète pas ce que ses voisines montrent, et reprend ce qu\'elles lui laissent', () => {
+    // sans voisine planifiée : tous ses mots
+    assert.deepStrictEqual(T.dafFallback(5, null, null), [[0, 0, 5]]);
+    // la voisine d'avant montre 2 mots de cette page (e = n + 2) ; celle d'après laisse ses 3 premiers mots (a = 3)
+    assert.deepStrictEqual(T.dafFallback(5, { n: 4, a: 0, e: 6 }, { n: 7, a: 3, e: 7 }), [[0, 2, 5], [1, 0, 3]]);
+    // la voisine d'avant s'arrête avant sa fin (e < n) ; celle d'après commence par la fin de cette page (a < 0)
+    assert.deepStrictEqual(T.dafFallback(5, { n: 4, a: 0, e: 3 }, { n: 7, a: -2, e: 7 }), [[-1, 3, 4], [0, 0, 3]]);
+    // tranches dans l'ordre de l'imprimé (champ o)
+    assert.deepStrictEqual(T.dafFallback(5, { n: 4, o: [[2, 6], [0, 2]], e: 6 }, null), [[0, 2, 5]]);
+});
+
+test('dafSlice : les mots d\'une tranche, avec voyelles et gras, au même découpage que dafTokens', () => {
+    const raw = ['<b>מֵאֵימָתַי</b> קוֹרִין אֶת <b>שְׁמַע</b>', 'בְּעַרְבִית'];
+    assert.deepStrictEqual(T.dafSlice(raw, 1, 5), ['קוֹרִין אֶת <b>שְׁמַע</b>', 'בְּעַרְבִית']);
+    assert.deepStrictEqual(T.dafSlice(raw, 1, 4), ['קוֹרִין אֶת <b>שְׁמַע</b>']);
+    assert.deepStrictEqual(T.dafSlice(raw, 0, 1), ['<b>מֵאֵימָתַי</b>']);
+    const all = T.dafTokens(raw);
+    for (let a = 0; a <= all.length; a++) for (let b = a; b <= all.length; b++) {
+        assert.deepStrictEqual(T.dafTokens(T.dafSlice(raw, a, b)).map(x => [x.t, x.b]), all.slice(a, b).map(x => [x.t, x.b]));
+    }
+});
+
+// D'une page à l'autre : avec les plans livrés, chaque mot est affiché une fois et une seule (les pages sans plan suivant TalmudCore.dafFallback).
+// Même contrôle que scripts/talmud-daf/check_coverage.py.
+[...new Set(plans.map(p => p[0]))].forEach(tractate => {
+    test('plans de ' + tractate + ' : chaque mot affiché une fois, d\'une page à l\'autre', () => {
+        const tr = T.find(index, tractate);
+        ['G', 'R', 'T'].forEach(s => {
+            const pages = read(FILES[s] + tractate + '.json').pages;
+            const n = pages.map(pg => T.dafTokens(pg || []).length);
+            const ok = {};
+            plans.filter(p => p[0] === tractate).forEach(([, label]) => {
+                const plan = read('daf/' + tractate + '/' + label + '.json');
+                ok[T.pageOf(tr, label)] = plan.streams[s];
+            });
+            const off = [0];
+            n.forEach(x => off.push(off[off.length - 1] + x));
+            const count = new Array(off[off.length - 1]).fill(0);
+            const mark = g => { if (g >= 0 && g < count.length) count[g]++; };
+            n.forEach((_, k) => {
+                if (ok[k]) T.dafShown(ok[k]).forEach(w => mark(off[k] + w));
+                else T.dafFallback(n[k], ok[k - 1] || null, ok[k + 1] || null).forEach(([d, a, e]) => { for (let w = a; w < e; w++) mark(off[k + d] + w); });
+            });
+            const bad = [];
+            count.forEach((c, g) => { if (c !== 1) { const k = off.findIndex(o => o > g) - 1; bad.push(T.amoudLabel(tr.start, k) + ' mot ' + (g - off[k]) + ' ×' + c); } });
+            assert.deepStrictEqual(bad.slice(0, 5), [], s + ' : ' + bad.length + ' mot(s) affiché(s) 0 ou 2 fois');
+        });
+    });
+});

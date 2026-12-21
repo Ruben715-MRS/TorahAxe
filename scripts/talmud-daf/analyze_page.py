@@ -16,6 +16,8 @@ Méthode :
 3. Alignement lettre à lettre des lignes lues sur nos textes, avec sauts (un commentaire rangé ailleurs dans nos données que sur l'imprimé),
    puis ajustement de chaque coupure sur les lettres lues et, en second, sur la largeur de la ligne.
 4. Contrôle : la part de lettres non concordantes, ligne par ligne, décide si le plan est livré (sinon, repli sur la reconstruction).
+5. D'une page à l'autre (check_coverage.py, sur tous les plans d'un traité) : chaque mot doit être affiché une fois et une seule.
+Chaîne complète pour un traité : fetch_scans.py (scans, hors dépôt), analyze_page.py sur chaque amoud, puis check_coverage.py --prune.
 Dépendances : tesseract avec le modèle heb (paquets tesseract-ocr, tesseract-ocr-heb), numpy, scipy, opencv-python-headless, fonttools,
 brotli, edlib.
 """
@@ -555,6 +557,35 @@ def main():
             ls2 = assemble(info, alt, side); c2 = cost(ls2)
             print('bloc', i, 'défaut', sides[i], 'écart %.1f' % base_cost, 'inversé %.1f' % c2, file=sys.stderr)
             if c2 < base_cost - 0.5: sides, lines, base_cost = alt, ls2, c2
+    # un seul commentaire sur les deux côtés : quand l'un est court, l'imprimé le range sur une page voisine et l'autre occupe toute la place
+    # (ex. Berakhot 6b : Rachi des deux côtés, les Tossafot de 6b sont sur 6a). On essaie de donner les deux côtés au même flux, dans les deux
+    # ordres de lecture ; c'est retenu si ses lignes concordent bien mieux. Le flux vidé ne montre rien ici : check_coverage.py vérifie que
+    # ses mots sont bien sur une page voisine.
+    def nbad(x, ls):
+        r = run(x, ls)
+        return sum(1 for e in r['err'] if e > TOL[x]) if r else 0
+    absent = None
+    base_bad = nbad('R', lines['R']) + nbad('T', lines['T'])
+    if base_bad > 3 and lines['R'] and lines['T']:
+        best = None
+        for x, y in (('R', 'T'), ('T', 'R')):
+            for ls in (lines[x] + lines[y], lines[y] + lines[x]):
+                b = nbad(x, ls)
+                if best is None or b < best[0]: best = (b, x, y, ls)
+        b, x, y, ls = best
+        print('un seul commentaire des deux côtés :', x, 'lignes fausses %d (au lieu de %d)' % (b, base_bad), file=sys.stderr)
+        if b <= max(1, 0.1 * len(ls)) and b < base_bad / 2:
+            lines = dict(lines); lines[x] = ls; lines[y] = []; absent = y
+    # une ligne fausse en tête ou en queue d'un flux est écartée (ex. Berakhot 38a : une ligne d'un autre texte en bas de page, où l'alignement
+    # avait rangé les 9 premiers mots de 38b) : sinon elle prend des mots à la page voisine. Ses mots, s'il y en a, reviennent à la voisine,
+    # et check_coverage.py rejette le plan si elle ne les montre pas.
+    for s in 'GRT':
+        while lines[s]:
+            r = run(s, lines[s])
+            if r['err'][-1] > TOL[s]: lines[s] = lines[s][:-1]
+            elif r['err'][0] > TOL[s]: lines[s] = lines[s][1:]
+            else: break
+            print(s, 'ligne fausse en bord de flux écartée', file=sys.stderr)
     out = {'v': 2, 'w': int(ink.shape[1]), 'h': int(max([l[0] for s in 'GRT' for l in lines[s]] + [0])) + 14, 'side': side, 'streams': {}}
     report = {}
     # taille de lettre : une pour la Guémara, une pour Rachi et Tossafot ensemble (même corps à l'imprimé ; un flux court la mesure mal)
@@ -566,8 +597,10 @@ def main():
         ext, base, ncur = ext_cache[s]
         r = run(s, lines[s])
         if r is None:
-            out['streams'][s] = {'n': ncur, 'a': 0, 'e': 0, 'fs': 16.0, 'p': 16, 'lines': [], 'q': 1 if ncur == 0 else 0}
-            if ncur: print('  échec', s, 'aucune ligne pour %d mots' % ncur, file=sys.stderr)
+            ok = ncur == 0 or s == absent
+            out['streams'][s] = {'n': ncur, 'a': 0, 'e': 0, 'fs': 16.0, 'p': 16, 'lines': [], 'q': 1 if ok else 0}
+            if s == absent: print(s, 'absent de la page : ses %d mots doivent être sur une page voisine (check_coverage.py)' % ncur, file=sys.stderr)
+            elif ncur: print('  échec', s, 'aucune ligne pour %d mots' % ncur, file=sys.stderr)
             continue
         fields, holes = plan_stream(r, base)
         lw = line_words(r)
