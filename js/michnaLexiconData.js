@@ -2415,13 +2415,13 @@
 נִתְגַּלְּתָה | נִתְגַּלְּתָה | nitgaltah | verbe | a été découverte
 מְנוֹרוֹת | מְנוֹרוֹת | menorot | nom | chandeliers
 סֻלָּמוֹת | סֻלָּמוֹת | soulamot | nom | échelles
-מַפְקִיעִין | מַפְקִיעִין | mafqiin | participe | ils font monter (les prix)
+מַפְקִיעִין | מַפְקִיעִין | mafqiin | participe | ils font monter (les prix) / ils soustraient (à un statut)
 מְרַקְּדִים | מְרַקְּדִים | meraqdim | participe | dansent
 מִתְעַכֵּב | מִתְעַכֵּב | mitakév | participe | tarde
 חוֹלֶקֶת | חוֹלֶקֶת | holéqét | participe | partage
 מַרְחֶשְׁוָן | מַרְחֶשְׁוָן | marhéchvan | nom propre | Marheshvan (mois)
 נְזוּפִין | נְזוּפִין | nezoufin | participe | réprimandés
-לְהַפְקִיעַ | לְהַפְקִיעַ | lehafqia | verbe | faire monter (les prix)
+לְהַפְקִיעַ | לְהַפְקִיעַ | lehafqia | verbe | faire monter (les prix) / soustraire (à un statut)
 אִלְמָלֵא | אִלְמָלֵא | ilmalé | conjonction | si ce n'était
 מִתְכַּנְּסִין | מִתְכַּנְּסִין | mitkansin | participe | se réunissent
 גוֹנְבֵי | גוֹנְבֵי | gonvéy | participe | ceux qui volent
@@ -2441,7 +2441,7 @@
 שְׁמִירַת | שְׁמִירַת | chemirat | nom | garde de
 רוֹצְצוֹת | רוֹצְצוֹת | rotstsot | participe | écrasent
 יַרְחִיקוּ | יַרְחִיקוּ | yarhiqou | verbe | ils éloigneront
-חוֹלְטָן | חוֹלְטָן | holtan | participe + suffixe | qui les ébouillante
+חוֹלְטָן | חוֹלְטָן | holtan | participe + suffixe | qui les échaude (les passe à l'eau bouillante)
 נִתְחַמֵּם | נִתְחַמֵּם | nithamém | verbe | s'est réchauffé
 מַגְרֵפוֹת | מַגְרֵפוֹת | magréfot | nom | râteaux
 נִתְעַצֵּל | נִתְעַצֵּל | nitatsél | verbe | s'est montré paresseux
@@ -2650,7 +2650,7 @@
 אֶזְרֹק | אֶזְרֹק | ézroq | verbe | je jetterai
 תְּבִיעַת | תְּבִיעַת | teviat | nom | réclamation de
 הַנִּגְזָל | הַנִּגְזָל | hanigzal | participe | le volé
-הַנֶּחְבָּל | הַנֶּחְבָּל | hanéhbal | participe | celui qui a été pris en gage
+הַנֶּחְבָּל | הַנֶּחְבָּל | hanéhbal | participe | celui qui a été blessé, frappé
 חֲשׁוּדִין | חֲשׁוּדִין | hachoudin | participe | soupçonnés
 סוֹטוֹת | סוֹטוֹת | sotot | participe | femmes soupçonnées d'adultère
 קִשְּׁטָה | קִשְּׁטָה | qichtah | verbe | il l'a parée
