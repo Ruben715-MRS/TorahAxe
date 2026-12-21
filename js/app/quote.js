@@ -246,7 +246,10 @@ function quoteBuildSheet(c) {
         orig.lang = c.originale.langue;
         body.appendChild(orig);
     }
-    body.appendChild(hEl('p', 'quote-fr', quoteQuoted(c.fr)));
+    const fr = hEl('p', 'quote-fr');
+    appendLinkedText(fr, quoteQuoted(c.fr), 'screen-main');   // le verset cité s'ouvre dans le Tanakh (la fiche est un voile cliquable, que l'analyse automatique des liens ignore)
+    fr.addEventListener('click', ev => { if (ev.target.closest('.cmd-link')) quoteCloseSheet(true); }, true);   // la fiche se ferme avant l'ouverture du lecteur
+    body.appendChild(fr);
     if (c.fidelite === 'resume') body.appendChild(hEl('p', 'quote-note', t('quote.resume_note')));
     body.appendChild(quoteSection(t('quote.context'), c.contexte));
     body.appendChild(quoteSection(t('quote.explanation'), c.explication));
