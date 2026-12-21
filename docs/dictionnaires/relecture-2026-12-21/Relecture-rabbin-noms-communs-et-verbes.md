@@ -22,7 +22,7 @@ Les remarques sont destinées à un lecteur francophone qui étudie. La **premi�
 2. **דָּבָר (« chose, parole ») remplace דֶּבֶר (« peste »)** : les deux s'écrivent avec les mêmes consonnes, la fiche était occupée par la peste. Nous gardons « peste » en troisième sens. Est-ce acceptable ?
 3. **שֵׁם / שָׁם** : une seule fiche (« nom / là / réputation »), le dictionnaire n'acceptant qu'une fiche par écriture consonantique. Faut-il quand même mettre « là » en tête de liste ?
 4. **קָטָן / גָּדוֹל** : « garçon avant 13 ans, fille avant 12 ans » ; « garçon de 13 ans révolus, fille de 12 ans ». Formulation exacte ?
-5. **הַמָּקוֹם** : « un nom de Dieu, Celui qui est présent partout » : le formuler ainsi est-il correct ?
+5. **הַמָּקוֹם** : « un nom traditionnel de Dieu (littéralement « le Lieu ») » (version corrigée suite à votre réponse).
 6. **לָקָה / לוֹקֶה** : « reçoit les coups quand il enfreint un interdit explicite de la Torah » : suffit-il, ou faut-il préciser (interdit sans peine de mort ni karet, après avertissement) ?
 7. **פִּיגּוּל** : « sacrifice offert avec l'intention de le manger après le temps permis : il n'est pas agréé ». Même question pour **נְבֵלָה** (ajoutée comme forme à la fiche existante).
 8. **שָׁנוּ** : « ils ont enseigné / répété (la Michna) » : bonne traduction pour « שָׁנוּ רַבּוֹתֵינוּ » ?
@@ -45,7 +45,7 @@ Les remarques sont destinées à un lecteur francophone qui étudie. La **premi�
 | 5 | **רַבִּים** | rabim | le public / la foule / nombreux | « רְשׁוּת הָרַבִּים » : le domaine public ; « רַבִּים » désigne aussi les sages en majorité, face à un seul. | רבב · hébreu |  |
 | 6 | **שׁוֹטֶה** | choté | dément / insensé | « חֵרֵשׁ, שׁוֹטֶה וְקָטָן » : ceux qui n’ont pas la capacité juridique. | שטה · hébreu |  |
 | 7 | **קָטָן** | qatan | mineur / petit | Un garçon avant ses treize ans, une fille avant ses douze ans ; en général, « petit ». | קטן · hébreu |  |
-| 8 | **גָּדוֹל** | gadol | majeur / grand | Un garçon de treize ans révolus, une fille de douze ans ; en général, « grand ». | גדל · hébreu |  |
+| 8 | **גָּדוֹל** | gadol | majeur / grand | Un garçon de treize ans révolus, une fille de douze ans révolus, à condition que les signes de maturité (simanim) soient apparus ; en général, « grand ». | גדל · hébreu |  |
 | 9 | **לַיְלָה** | laïla | nuit | L’araméen dit לֵילְיָא. « הַלַּיְלָה » : cette nuit ; « בַּלַּיְלָה » : la nuit. | — · hébreu |  |
 | 10 | **שָׁנָה** | chana | année | Pluriel שָׁנִים ; « שְׁנַת » : l’année de ; « רֹאשׁ הַשָּׁנָה » : le nouvel an. | — · hébreu |  |
 | 11 | **שָׁעָה** | chaʿa | heure / moment | « בִּשְׁעַת » : au moment de ; « שָׁעָה אַחַת » : une heure. | — · hébreu |  |
@@ -56,7 +56,7 @@ Les remarques sont destinées à un lecteur francophone qui étudie. La **premi�
 | 16 | **כְּרַךְ** | kérakh | grande ville (fortifiée) | Opposée à la petite ville ou au village ; la Michna fixe des règles particulières pour une ville entourée de murailles. | — · hébreu |  |
 | 17 | **דֶּרֶךְ** | dérékh | chemin / manière | « דֶּרֶךְ אֶרֶץ » : la bienséance ; « בְּדֶרֶךְ » : en chemin, ou à la manière de. | דרך · hébreu |  |
 | 18 | **רְשׁוּת** | rechout | domaine / autorisation | « רְשׁוּת הָרַבִּים » et « רְשׁוּת הַיָּחִיד » : les domaines public et privé pour le port le Chabbat ; « רְשׁוּת » : permission. | רשה · hébreu |  |
-| 19 | **מָקוֹם** | maqom | lieu / endroit | « הַמָּקוֹם » est aussi un nom de Dieu, « Celui qui est présent partout » ; « בִּמְקוֹם » : à la place de. | קום · hébreu |  |
+| 19 | **מָקוֹם** | maqom | lieu / endroit | « הַמָּקוֹם » est aussi un nom traditionnel de Dieu (littéralement « le Lieu ») ; « בִּמְקוֹם » : à la place de. | קום · hébreu |  |
 | 20 | **צַד** | tsad | côté / aspect | « צַד הַשָּׁוֶה » : le point commun, dans un raisonnement par analogie ; « מִצַּד » : du côté de. | צדד · hébreu |  |
 | 21 | **תּוֹךְ** | toukh | intérieur / milieu | « מִתּוֹךְ » : à partir de, ou parce que ; « בְּתוֹךְ » : dans. | תוך · hébreu |  |
 | 22 | **חוּץ** | ḥouts | dehors / sauf | « חוּץ מִן » : sauf ; « בַּחוּץ » : à l’extérieur. | חוץ · hébreu |  |
@@ -91,7 +91,7 @@ Les remarques sont destinées à un lecteur francophone qui étudie. La **premi�
 | 51 | **קוּלָּא** | koula | indulgence (position souple) | « לְקוּלָּא » : dans le sens indulgent ; s’oppose à חוּמְרָא. | קלל · araméen |  |
 | 52 | **תַּקָּנָה** | taqana | ordonnance rabbinique / remède | En araméen תַּקַּנְתָּא ; « מִפְּנֵי תַּקָּנַת » : pour le bien de ; « אֵין לוֹ תַּקָּנָה » : il n’y a pas de remède. | תקן · hébreu |  |
 | 53 | **הֶיזֵּק** | hézék | dommage / préjudice | « הֶיזֵּק רְאִיָּה » : le dommage causé par le regard d’un voisin (Bava Batra 2b). | נזק · hébreu |  |
-| 54 | **פִּיגּוּל** | pigoul | sacrifice invalidé par une intention interdite | Un sacrifice offert avec l’intention de le manger après le temps permis devient פִּיגּוּל : il n’est pas agréé. | פגל · hébreu |  |
+| 54 | **פִּיגּוּל** | pigoul | sacrifice invalidé par une intention interdite | Un sacrifice offert avec l’intention de le manger après le temps prescrit devient פִּיגּוּל : il n’est pas agréé. À distinguer de l’intention de le manger hors du lieu prescrit (חוּץ לִמְקוֹמוֹ). | פגל · hébreu |  |
 | 55 | **אֲכִילָה** | akhila | fait de manger / repas | « אֲכִילַת » : le fait de manger ; en matière de sacrifices et de prélèvements, ce qui compte est la consommation. | אכל · hébreu |  |
 | 56 | **זְבִיחָה** | zviḥa | abattage sacrificiel | Le mot désigne l’abattage d’un sacrifice, première des quatre services du sang. | זבח · hébreu |  |
 | 57 | **כְּהֻנָּה** | kéhouna | prêtrise / sacerdoce | « מַתְּנוֹת כְּהֻנָּה » : les dons dus aux prêtres. | כהן · hébreu |  |
@@ -104,9 +104,9 @@ Les remarques sont destinées à un lecteur francophone qui étudie. La **premi�
 | 64 | **זִימְנָא** | zimna | fois / occasion | « זִימְנָא חֲדָא » : une fois ; « זִימְנִין » : parfois. | זמן · araméen |  |
 | 65 | **גִּיסָא** | guissa | côté / versant | « מֵהָאי גִּיסָא » : de ce côté-ci, d’une part. | גיס · araméen |  |
 | 66 | **רַוְוחָא** | ravḥa | profit / marge | « רַוְוחָא » : le gain d’une affaire ; aussi l’espace, la marge disponible. | רוח · araméen |  |
-| 67 | **פְּסֵידָא** | psséda | perte / dommage | S’oppose au gain רַוְוחָא ; « פְּסֵידָא » se dit de ce qu’on risque de perdre. | פסד · araméen |  |
+| 67 | **פְּסֵידָא** | psséda | perte / préjudice | S’oppose au gain רַוְוחָא ; « פְּסֵידָא » se dit de ce qu’on risque de perdre. | פסד · araméen |  |
 | 68 | **צַעֲרָא** | tsaʿara | peine / souffrance | « צַעַר בַּעֲלֵי חַיִּים » : l’interdit de faire souffrir les animaux. | צער · araméen |  |
-| 69 | **צוּרְבָּא** | tsourba | jeune savant | « צוּרְבָּא מֵרַבָּנַן » : un jeune disciple des sages, vif et brillant. | צרב · araméen |  |
+| 69 | **צוּרְבָּא** | tsourba | jeune érudit / disciple vif | « צוּרְבָּא מֵרַבָּנַן » : un jeune disciple des sages, vif et brillant. | צרב · araméen |  |
 | 70 | **בֶּן** | bén | fils / fils de | Pluriel בָּנִים ; « בֶּן » devant un nom : « בֶּן זַכַּאי ». L’araméen dit בַּר ou בְּרָא. | — · hébreu |  |
 | 71 | **בַּת** | bat | fille / fille de | Pluriel בָּנוֹת ; « בַּת קוֹל » : voix céleste. | — · hébreu |  |
 | 72 | **אָח** | aḥ | frère | Pluriel אַחִים ; « אֶחָיו » : ses frères ; la sœur : אָחוֹת. | אחה · hébreu |  |
@@ -122,8 +122,8 @@ Les remarques sont destinées à un lecteur francophone qui étudie. La **premi�
 |---|---|---|---|---|---|---|
 | 78 | **עָסַק** | ʿasaq | il s’est occupé de / il a traité | « בְּמַאי עָסְקִינַן » : de quel cas traitons-nous ? (pour situer la règle d’une michna ou d’une baraïta) ; « עוֹסֵק בְּמִצְוָה » : occupé à une mitsva. | עסק · hébreu |  |
 | 79 | **שָׁנוּ** | chanou | ils ont enseigné / ils ont répété (la Michna) | « שָׁנוּ רַבּוֹתֵינוּ » : nos maîtres ont enseigné. Ce verbe a donné מִשְׁנָה, la Michna. | שנה · hébreu |  |
-| 80 | **עָלָה** | ʿala | il est monté | « עֲלָהּ » (« à son sujet, sur elle ») est la forme araméenne très employée ; « עוֹלֶה » : qui monte. | עלה · hébreu |  |
-| 81 | **לָקָה** | laqa | il a été frappé (flagellation) | « לוֹקֶה » : qui reçoit les coups quand il enfreint un interdit explicite de la Torah (Makot) ; araméen לָקֵי. | לקה · hébreu |  |
+| 80 | **עָלָה** | ʿala | il est monté | « עֲלָהּ » (« à son sujet, sur elle ») est un autre mot : la préposition עַל + pronom, très employée en araméen, qui s’écrit avec les mêmes consonnes ; « עוֹלֶה » : qui monte. | עלה · hébreu |  |
+| 81 | **לָקָה** | laqa | il a été frappé (flagellation) | « לוֹקֶה » : qui reçoit la flagellation pour un interdit explicite de la Torah, après avertissement préalable et sans peine de mort ni karet (Makot) ; araméen לָקֵי. | לקה · hébreu |  |
 | 82 | **פּוֹסֵל** | posél | il invalide / il disqualifie | Se dit d’un défaut qui rend une chose ou une personne inapte (offrande, témoin, juge). | פסל · hébreu |  |
 | 83 | **רָצָה** | ratsa | il a voulu / il a accepté | « רוֹצֶה » : il veut ; se dit aussi du sacrifice que Dieu agrée (רָצוֹן). | רצה · hébreu |  |
 | 84 | **הִגִּיעַ** | higuiʿa | il est arrivé / il est parvenu | « הִגִּיעַ זְמַנּוֹ » : son temps est arrivé ; aussi « il revient à (quelqu’un) ». | נגע · hébreu |  |
@@ -139,7 +139,7 @@ Les remarques sont destinées à un lecteur francophone qui étudie. La **premi�
 | 94 | **אִיקְּלַע** | iqla | il est arrivé (par hasard) / il s’est trouvé | « אִיקְּלַע לִ… » : il arriva à tel endroit, début fréquent d’un récit. | קלע · araméen |  |
 | 95 | **נִינְהוּ** | ninhou | ce sont (eux) / ils sont | Forme araméenne de « ils sont » ; le singulier est נִיהוּ. | — · araméen |  |
 | 96 | **נִיהוּ** | nihou | c’est lui / c’est cela | « נִיהוּ » : il est, c’est ; son pluriel est נִינְהוּ. | — · araméen |  |
-| 97 | **אֵינִי** | éni | est-ce bien ainsi ? / je ne suis pas | Marque l’étonnement : « אֵינִי ? וְהָאָמַר… » : est-ce bien le cas ? Mais on a dit… En hébreu, « אֵינִי » veut aussi dire « je ne suis pas ». | אין · araméen |  |
+| 97 | **אֵינִי** | éni | est-ce bien ainsi ? / je ne suis pas | Marque l’étonnement ou l’objection : « אֵינִי ? וְהָאָמַר… » : est-ce bien le cas ? Mais on a dit… Ne pas confondre avec la forme pronominale « אֵינִי » (hébreu : « je ne suis pas »). | אין · araméen |  |
 | 98 | **אֵינוֹ** | éno | il n’est pas / ce n’est pas | Formes : אֵינָהּ (elle n’est pas), אֵינָם et אֵינָן (ils, elles ne sont pas) ; « שֶׁאֵינוֹ » : qui n’est pas. | אין · hébreu |  |
 | 99 | **אַשְׁמְעִינַן** | achmeïnan | il nous fait entendre / il nous enseigne | « קָא מַשְׁמַע לַן » : il nous enseigne (que…) ; « לְאַשְׁמוֹעִינַן » : pour nous apprendre. | שמע · araméen |  |
 | 100 | **אִיבָּעֵית** | ibaït | si tu veux | « וְאִיבָּעֵית אֵימָא » : et si tu veux, dis… (ouvre une seconde réponse). | בעי · araméen |  |
@@ -213,7 +213,7 @@ Pour chaque fiche, les écritures (consonnes seules, comme dans le texte) qui re
 | **אוֹרְחָא** | chemin / habitude | אורח · אורחיה |  |
 | **אִינִישׁ** | homme / quelqu’un | אינש |  |
 | **אָמַר** | dire / il a dit | אומר · אומרים · אומרת · אומרות |  |
-| **עֶצֶם** | os / lui-même (עַצְמוֹ) | עצמו · עצמה · עצמן · עצמם · עצמי |  |
+| **עֶצֶם** | os / lui-même (עַצְמוֹ) ; note : « lui-même » s’écrit עַצְמוֹ, autre mot aux mêmes consonnes | עצמו · עצמה · עצמן · עצמם · עצמי |  |
 
 ## 6. Partie D : formes conjuguées ajoutées à des verbes existants
 
@@ -267,9 +267,9 @@ Pour chaque fiche, les écritures (consonnes seules, comme dans le texte) qui re
 
 ## 7. Partie E : autres modifications de fiches existantes
 
-- **עֲרַב** : traductions « il s'est porté garant / il a mélangé / (le soleil) s'est couché / le soir (עֶרֶב) ».
+- **עֲרַב** : traductions « (le soleil) s'est couché / il s'est porté garant / il a mélangé / le soir (עֶרֶב) ».
 - **דָּבָר** (ancien דֶּבֶר) : « chose / parole / peste (דֶּבֶר) ».
-- **עֶצֶם** : « os / lui-même (עַצְמוֹ) ».
+- **עֶצֶם** : « os / lui-même (עַצְמוֹ) », avec une note sur la distinction lexicale.
 - **קִדֵּשׁ** : troisième sens « (nom קֹדֶשׁ) le sacré » ; formes קדשי, קדשים, קודש ajoutées.
 
 ## 8. À savoir sur le comportement de l'application
