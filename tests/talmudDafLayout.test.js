@@ -24,6 +24,15 @@ test('dafTokens : coupe aux espaces, sans voyelles, garde le gras', () => {
     assert.deepStrictEqual(t.map(x => x.b), [true, false, false, true]);
 });
 
+test('dafLines : tranches dans l\'ordre de l\'imprimé (champ o)', () => {
+    const ext = 'א ב ג ד ה ו ז ח'.split(' ').map(t => ({ t }));
+    // amoud = 6 mots (indices 0..5) précédés de 2 mots ; l'imprimé lit 0..1, puis 4..5, puis 2..3
+    const st = { n: 6, a: 0, e: 6, o: [[0, 2], [4, 6], [2, 4]], lines: [[10, 0, 100, 0, 1], [20, 0, 100, 3, 1]] };
+    const lines = T.dafLines(st, ext, 2, 6);
+    assert.deepStrictEqual(lines.map(l => l.words.map(w => w.t).join('')), ['גדז', 'חהו']);
+    assert.strictEqual(T.dafLines(Object.assign({}, st, { o: [[0, 9]] }), ext, 2, 6), null, 'tranche hors des textes');
+});
+
 test('dafTokens : un mot dont seule une partie est en gras garde ses deux morceaux', () => {
     const t = T.dafTokens('<b>ד</b>בר');
     assert.strictEqual(t.length, 1);
@@ -48,6 +57,12 @@ plans.forEach(([tractate, label]) => {
             st.lines.forEach(l => { assert.ok(l[3] >= before, s + ' : rangs de premier mot croissants'); before = l[3]; assert.ok(l[2] > l[1], s + ' : ligne de largeur positive'); });
             assert.ok(st.e >= before, s + ' : fin de page après la dernière ligne');
             assert.strictEqual(lines.reduce((n, l) => n + l.words.length, 0), st.e - st.a, s + ' : tous les mots de la page sont placés');
+            if (st.o) {
+                // tranches dans l'ordre de l'imprimé : disjointes, et autant de mots que la page en place
+                const seen = new Set();
+                st.o.forEach(([x, y]) => { for (let w = x; w < y; w++) { assert.ok(!seen.has(w), s + ' : un mot dans deux tranches'); seen.add(w); } });
+                assert.strictEqual(seen.size, st.e, s + ' : tranches et fin de page');
+            }
         });
     });
 });

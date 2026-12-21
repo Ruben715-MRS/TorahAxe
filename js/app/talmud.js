@@ -695,13 +695,14 @@ function talmudDafExactNode(tr, book, page, layout) {
     for (const s of ['G', 'R', 'T']) {
         const st = layout.streams[s];
         lines[s].forEach(l => {
-            const el = talmudNode('div', 'talmud-xl talmud-xl-' + s + (l.full ? ' is-full' : ''));
+            const el = talmudNode('div', 'talmud-xl talmud-xl-' + s + (l.full ? ' is-full' : '') + (l.frame ? ' is-frame' : ''));
             el.lang = 'he';
+            const h = l.frame ? l.h : st.p;   // un cadre (premier mot du traité) garde la hauteur imprimée ; son mot y est en grand
             el.style.left = (l.x0 / layout.w * 100) + '%';
             el.style.width = ((l.x1 - l.x0) / layout.w * 100) + '%';
-            el.style.top = ((l.y - st.p / 2) / layout.h * 100) + '%';
-            el.style.height = (st.p / layout.h * 100) + '%';
-            el.style.fontSize = 'calc(var(--daf-s) * ' + st.fs + 'px)';
+            el.style.top = ((l.y - h / 2) / layout.h * 100) + '%';
+            el.style.height = (h / layout.h * 100) + '%';
+            el.style.fontSize = 'calc(var(--daf-s) * ' + (l.frame ? Math.round(h * 0.42) : st.fs) + 'px)';
             l.words.forEach(w => {
                 const sp = talmudNode('span', 'talmud-xw');
                 w.runs.forEach(r => sp.appendChild(r[1] ? talmudNode('b', '', r[0]) : document.createTextNode(r[0])));
@@ -715,7 +716,7 @@ function talmudDafExactNode(tr, book, page, layout) {
         if (!w) return;
         sheet.style.setProperty('--daf-s', String(w / layout.w));
         // Une ligne dont les mots, dans la police de l'application, dépassent la largeur imprimée est resserrée plutôt que de déborder.
-        sheet.querySelectorAll('.talmud-xl').forEach(el => {
+        sheet.querySelectorAll('.talmud-xl:not(.is-frame)').forEach(el => {
             el.style.transform = '';
             const kids = Array.from(el.children);
             const need = kids.reduce((n, k) => n + k.getBoundingClientRect().width, 0) + Math.max(0, kids.length - 1) * (parseFloat(getComputedStyle(el).columnGap) || 0);

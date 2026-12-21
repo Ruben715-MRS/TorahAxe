@@ -273,13 +273,26 @@
     // Les lignes d'un flux : pour chaque ligne du plan, ses mots (`words`) et ses bords. `ext` = les mots de l'amoud précédé de la fin de l'amoud précédent
     // et suivi du début du suivant (Rachi et Tossafot débordent d'une page imprimée à l'autre) ; `base` = indice du premier mot de l'amoud dans `ext`, `n` = son nombre de mots.
     // Les indices du plan sont relatifs au début de l'amoud (négatifs : mots de la page d'avant). null si le plan ne correspond pas aux textes.
+    // Quand nos données ne rangent pas un commentaire dans l'ordre de l'imprimé, `stream.o` donne les tranches [début, fin) de nos mots dans l'ordre
+    // de l'imprimé : les lignes découpent alors la suite de ces tranches mises bout à bout (premier mot de la ligne = rang dans cette suite).
     function dafLines(stream, ext, base, n) {
         if (!stream || !ext || stream.n !== n) return null;
-        var lines = stream.lines, a = stream.a || 0, e = stream.e == null ? n : stream.e;
-        if (base + a < 0 || base + e > ext.length) return null;
+        var seq = ext, off = base, a = stream.a || 0, e = stream.e == null ? n : stream.e;
+        if (stream.o) {
+            seq = [];
+            for (var i = 0; i < stream.o.length; i++) {
+                var r = stream.o[i];
+                if (base + r[0] < 0 || base + r[1] > ext.length || r[1] < r[0]) return null;
+                seq = seq.concat(ext.slice(base + r[0], base + r[1]));
+            }
+            off = 0; a = 0; e = seq.length;
+            if (stream.e != null && stream.e !== e) return null;
+        } else if (base + a < 0 || base + e > ext.length) return null;
+        var lines = stream.lines;
         return lines.map(function (l, k) {
             var end = k + 1 < lines.length ? lines[k + 1][3] : e;
-            return { y: l[0], x0: l[1], x1: l[2], full: l[4] === 1, words: ext.slice(base + l[3], base + Math.max(l[3], end)) };
+            // l[4] : 1 = ligne justifiée, 2 = cadre décoré (premier mot d'un traité), de hauteur l[5]
+            return { y: l[0], x0: l[1], x1: l[2], full: l[4] === 1, frame: l[4] === 2, h: l[4] === 2 ? l[5] : null, words: seq.slice(off + l[3], off + Math.max(l[3], end)) };
         });
     }
 
