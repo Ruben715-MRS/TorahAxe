@@ -650,7 +650,7 @@
 וְאַתֶּם | וְאַתֶּם | veatem | pronom | et vous
 כַּהֲלָכָה הֲלָכָה | הֲלָכָה | halakha | nom | loi / règle pratique / conformément à la loi
 דּוֹחוֹת דּוֹחֶה | דּוֹחֶה | dokhé | participe | qui repousse / qui l'emporte sur
-שְׁפִיר שְׁפִיר | שְׁפִיר | chefir | nom | placenta / enveloppe du fœtus
+שְׁפִיר וּשְׁפִיר | שְׁפִיר | chefir | nom | placenta / enveloppe du fœtus
 וַעֲדַיִן עֲדַיִן | עֲדַיִן | adayin | adverbe | encore / toujours
 בְּמֵעֶיהָ שֶׁבְּמֵעֶיהָ | מֵעֶיהָ | méeha | nom + suffixe | ses entrailles
 הָרַכָּה רַכָּה | רַכָּה | rakka | adjectif | tendre / molle
@@ -687,7 +687,6 @@
 חָסְרָה | חָסְרָה | khasra | verbe | elle a manqué / il en manquait
 שָׁקוּעַ | שָׁקוּעַ | chakoua | adjectif | enfoncé / immergé
 הַקֵּרֵחַ | קֵרֵחַ | kérékh | nom | chauve
-וּשְׁפִיר | שְׁפִיר | chefir | nom | placenta
 שֶׁמֵּאָה | שֶׁמֵּאָה | chémé'a | locution | qui (vaut) cent
 יְחַיֶּה | יְחַיֶּה | yekhayyé | verbe | il fera vivre / il sauvera
 מִדֵּי | מִדֵּי | midé | locution | chaque fois que / à chaque
@@ -1086,8 +1085,8 @@
 גּוּפוֹ בְגוּפוֹ | גּוּפוֹ | gouf | nom + suffixe | son corps
 זֵיתֵי זֵיתָיו | זַיִת | zayit | nom | olivier
 כּוּתִים | כּוּתִים | koutim | nom | Samaritains
-טִמְּאוּנִי | טִמְּאוּנִי | timmeouni | verbe | ils m'ont rendu impur
-טִמֵּאתָנִי | טִמֵּאתָנִי | timméatani | verbe | tu m'as rendu impur
+טִמְּאוּנִי | טִמְּאוּנִי | timmeouni | verbe + suffixe | ils m'ont rendu impur
+טִמֵּאתָנִי | טִמֵּאתָנִי | timméatani | verbe + suffixe | tu m'as rendu impur
 מְעִידִים | מְעִידִים | meidim | participe | qui témoignent
 חָשׁוּד הֶחָשׁוּד | חָשׁוּד | khachoud | adjectif | suspect (de transgresser)
 שְׁזוּרִי | שְׁזוּרִי | chezouri | adjectif | tordu / retors (fils)
@@ -1157,14 +1156,14 @@
 יַכְנִיסֶנּוּ | יַכְנִיסֶנּוּ | yakhnisénou | verbe + suffixe | qu'il le fasse entrer
 הִרְכִּינָהּ | הִרְכִּינָהּ | hirkina | verbe + suffixe | il l'a inclinée
 גְזָזָהּ | גְּזָזָהּ | gezaza | verbe + suffixe | il l'a tondue
-הוֹרָתָהּ הוֹרָתוֹ | הוֹרָתוֹ | harato | nom + suffixe | sa conception / sa grossesse
-קְלָטָהּ | קְלָטָהּ | qelata | verbe + suffixe | il l'a reçue / il l'a absorbée
+הוֹרָתָהּ הוֹרָתוֹ | הוֹרָתוֹ | harato | nom + suffixe | sa conception | « הוֹרָתָהּ וְלֵדָתָהּ » : sa conception et sa naissance. À ne pas confondre avec הוֹרָאָה, « décision rendue ».
+קְלָטָהּ | קְלָטָהּ | qelata | verbe + suffixe | il l'a reçue / il l'a recueillie
 זְקָפָהּ | זְקָפָהּ | zeqafa | verbe + suffixe | il l'a dressée
 הֱקִיאָהּ | הֱקִיאָהּ | hékia | verbe + suffixe | il l'a vomie
 פְּקָקָהּ | פְּקָקָהּ | peqaqa | verbe + suffixe | il l'a bouchée
 לְגָמְרָהּ | לְגָמְרָהּ | legamra | verbe + suffixe | pour l'achever
-מַכְשַׁרְתָּהּ | מַכְשַׁרְתָּהּ | makhchartah | nom + suffixe | ce qui la rend apte
-בְּלִילָתָהּ | בְּלִילָתָהּ | belilata | nom + suffixe | son pétrissage / son mélange
+מַכְשַׁרְתָּהּ | מַכְשַׁרְתָּהּ | makhchartah | nom + suffixe | ce qui la rend susceptible de contracter l'impureté (hekhsher) / ce qui la rend apte
+בְּלִילָתָהּ | בְּלִילָתָהּ | belilata | nom + suffixe | son mélange (de la farine à l'huile)
 רְחוֹבָהּ | רְחוֹבָהּ | rekhova | nom + suffixe | sa largeur / sa place
 וִסְתָּהּ | וִסְתָּהּ | vessta | nom + suffixe | sa période (menstruelle) habituelle
 קְנָסָהּ | קְנָסָהּ | qenassa | nom + suffixe | son amende
@@ -1217,6 +1216,16 @@
 לְאוֹכְלֵיהֶן | לְאוֹכְלֵיהֶן | leokhléhén | participe + suffixe | à ceux qui les mangent
 קַרְקְרוֹתֵיהֶן | קַרְקְרוֹתֵיהֶן | qarqerotéhén | nom + suffixe | leurs fonds
 דָּפְנוֹתֵיהֶן | דָּפְנוֹתֵיהֶן | dofnotéhén | nom + suffixe | leurs parois
+# Formes à suffixe, avec le contexte relu dans la Michna et la réponse du rabbin
+מַעֲטָן הַמַּעֲטָן | מַעֲטָן | maatan | nom | tas (d'olives mises à fermenter)
+מְטַהַרְתָּהּ | מְטַהַרְתָּהּ | metaharta | participe + suffixe | ce qui la purifie
+אוֹסַרְתָּהּ | אוֹסַרְתָּהּ | osarta | participe + suffixe | ce qui la rend interdite
+מְדַמַּעְתָּן | מְדַמַּעְתָּן | medamaatan | participe + suffixe | ce qui les rend interdits par mélange (dimoua)
+הַטָּיָתְךָ | הַטָּיָתְךָ | hatayatekha | nom + suffixe | ton inclinaison (ton vote pour acquitter ou condamner)
+הִגִּיעָתְךָ | הִגִּיעָתְךָ | higuiatekha | nom + suffixe | ce qui te revient / ta part
+מְטַמְּאֶיךָ | מְטַמְּאֶיךָ | metamméikha | participe + suffixe | ceux qui te rendent impur
+יִזְרָעֶנָּה | יִזְרָעֶנָּה | yizraennah | verbe + suffixe | il la sèmera
+קוֹרֵהוּ | קוֹרֵהוּ | korého | participe + suffixe | celui qui l'appelle / il l'appelle
 `;
     return { TEXT: TEXT };
 }));
