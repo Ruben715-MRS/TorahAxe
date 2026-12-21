@@ -32,8 +32,15 @@
         return root ? root.querySelector('.back-btn') : null;
     }
 
+    // Une fenêtre est « ouverte » seulement si elle est réellement affichée (certains [role="dialog"] sont dans un écran masqué).
     function overlayOpen() {
-        return !!document.querySelector('.reader-sheet:not([hidden]):not(.hidden), [role="dialog"]:not([hidden]):not(.hidden)');
+        var list = document.querySelectorAll('.reader-sheet, .modal-overlay, .torah-picker, .talmud-lookup, [role="dialog"]');
+        for (var i = 0; i < list.length; i++) {
+            var el = list[i];
+            if (el.hidden || el.classList.contains('hidden') || el.id === 'modal-settings') continue;
+            if (el.getClientRects().length > 0) return true;
+        }
+        return false;
     }
 
     document.addEventListener('touchstart', function (e) {
