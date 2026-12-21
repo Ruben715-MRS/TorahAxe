@@ -112,3 +112,8 @@ La comparaison des voyelles (une voyelle de l'entrée doit se retrouver dans le 
 Couverture mesurée sur toute la Michna : 96,5 % des occurrences (97,0 % avant ce durcissement, qui comptait comme « reconnus » des mots reliés à tort à une autre fiche).
 
 **Verdict du rabbin sur D, E et F** : tout est validé (vocalisation et sens). Le durcissement de la comparaison des voyelles est approuvé ; la baisse de couverture (97,0 % → 96,5 %) est jugée acceptable. Seul point restant : améliorer/documenter les règles d'écriture défective, de pluriels en -ין et de préfixes.
+
+## G. Formes à suffixe ajoutées (verbes, participes, noms) — à valider
+
+L'analyse des suffixes de l'écran ne traite que les noms et les prépositions de la Bible ; les verbes et participes à suffixe de la Michna (שְׁחָטָן « il les a abattus », רְאִינוּהוּ « nous l'avons vu », יִירָשֶׁנּוּ « il en héritera ») restaient sans fiche. Une généralisation automatique (retirer le suffixe puis chercher le radical) a été essayée : elle ne rattrape que 0,2 % des occurrences et crée des fiches fausses (הַמִּזְרָן → « couronne », וּמֻרְסָנָן → « bride »). J'ai donc ajouté à la main une centaine de formes fréquentes (section « Formes à suffixe » de `js/michnaLexiconData.js`). Quelques gloses sont à relire en priorité : הוֹרָתוֹ (sa conception), מַכְשַׁרְתָּהּ (ce qui la rend apte), בְּלִילָתָהּ (son pétrissage), רְחוֹבָהּ (sa largeur), קְלָטָהּ (il l'a absorbée), וִסְתָּהּ (sa période), לְעֻמָּתָן (en face d'elles), הַצָּדָן (celui qui les chasse).
+Ont été laissées sans fiche, faute de certitude : הַמַּעֲטָן, מְטַהַרְתָּהּ, אוֹסַרְתָּהּ, בֵּרוּצֵיהֶן, מְדַמַּעְתָּן, קוֹרֵהוּ, הַטָּיָתְךָ, הִגִּיעָתְךָ, מְטַמְּאֶיךָ, יִזְרָעֶנָּה (à expliquer par le rabbin).
