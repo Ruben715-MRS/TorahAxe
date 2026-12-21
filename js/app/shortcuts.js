@@ -49,6 +49,7 @@ function scName(text) { return String(text).replace(/ ([?!:;])/g, '\u00a0$1'); }
 function scWhere(id) {
     if (typeof HOME_LAYOUT === 'undefined') return null;
     if (id === 'tanakh') id = 'torah';   // le Tanakh n'a plus sa carte : les deux cartes Torah et Nakh l'ouvrent ; ses raccourcis restent à la place de la Torah
+    if (id === 'kotel') id = 'tsedaka';   // le Kotel n'a plus sa carte (il s'ouvre d'Aujourd'hui et du Siddour) ; un raccourci déjà épinglé reste, à la place de la Tsédaka
     for (const tab of Object.keys(SC_TABS)) {
         for (const section of HOME_LAYOUT[tab] || []) {
             if (section.ids && section.ids.indexOf(id) >= 0) return { tab: tab, sec: section.id, title: section.title };
