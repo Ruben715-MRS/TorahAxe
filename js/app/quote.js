@@ -426,7 +426,7 @@ function quoteBuildList(body, citations) {
         rows.forEach(r => {
             const li = hEl('li');
             const b = hButton('quote-fav-item', () => { quoteFromList = true; quoteBuildSheet(r.citation); const box = document.querySelector('#modal-quote .modal-content'); if (box) box.scrollTop = 0; });
-            b.appendChild(hEl('span', 'quote-fav-text', '« ' + r.citation.fr + ' »'));
+            b.appendChild(hEl('span', 'quote-fav-text', quoteQuoted(r.citation.fr)));
             b.appendChild(hEl('span', 'quote-fav-author', '— ' + r.citation.auteur));
             if (r.item.note) b.appendChild(hEl('span', 'quote-fav-note', r.item.note));
             li.appendChild(b);
