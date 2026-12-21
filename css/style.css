@@ -20374,7 +20374,7 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 
 /* --- Les 613 : liens vers le Tanakh, le Talmud et la Michna (mot souligné) --- */
 .cmd-link { display: inline; padding: 2px 0; border: 0; background: none; font: inherit; color: var(--primary-blue); text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; text-align: inherit; }
-.ref-nowrap { white-space: nowrap; }
+.ref-nowrap { white-space: nowrap; font: inherit; }   /* « * { font-family: var(--font-main) } » (plus haut) donnerait Inter à ce <span> : il reprend la police de son texte */
 .cmd-link:hover, .cmd-link:focus-visible { text-decoration-style: solid; }
 .cmd-link:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 2px; border-radius: 3px; }
 :root[data-theme="dark"] .cmd-link { color: var(--accent-soft); }

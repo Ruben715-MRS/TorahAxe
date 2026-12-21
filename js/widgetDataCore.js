@@ -226,7 +226,7 @@
         if (!c || typeof c.fr !== 'string' || !c.fr) return null;
         var ref = c.sources && c.sources[0] && typeof c.sources[0].ref === 'string' ? c.sources[0].ref : '';
         if (c.auteur && ref.indexOf(c.auteur + ', ') === 0) ref = ref.slice(c.auteur.length + 2);
-        return { fr: c.fr, auteur: c.auteur || '', ref: ref, resume: c.fidelite === 'resume' };
+        return { fr: c.fr.replace(/«\s*/g, '\u201C').replace(/\s*»/g, '\u201D'), auteur: c.auteur || '', ref: ref, resume: c.fidelite === 'resume' };
     }
 
     // Le nom d'un jour saint : la fête en cours, ou « Chabbat » et sa paracha.
