@@ -90,3 +90,14 @@ test('Michna : une correspondance approchée (sans י ni ו) exige la même voye
     assert.strictEqual(M.sameVowels('קָרִינוּ', 'קֶרֶן'), false);
     assert.strictEqual(M.sameVowels('חַיָּבִין', 'חַיָּיב'), true);
 });
+
+test('Michna : le glossaire passe avant la Bible pour une écriture exacte', () => {
+    assert.strictEqual(first('נוֹטֵל').fr[0], 'qui prend');
+    assert.strictEqual(first('מְקַבֵּל').fr[0], 'qui reçoit');
+    assert.strictEqual(first('רֻבּוֹ').fr[0], 'majorité');
+    assert.strictEqual(first('הִסְגִּיר').he, 'הִסְגִּיר');
+    // les mots bibliques que le glossaire ne contredit pas restent à la Bible
+    assert.strictEqual(first('אָמַר').fr[0], 'dire');
+    assert.strictEqual(first('יִשְׂרָאֵל').fr[0], 'Israël');
+    assert.strictEqual(first('לֶחֶם').fr[0], 'pain');
+});
