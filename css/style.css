@@ -18911,6 +18911,7 @@ mark.lookup-word { background-color: rgba(212, 160, 23, 0.35); color: inherit; b
 .michna-fr, .michna-fr-none { direction: ltr; text-align: left; }
 .michna-block.is-flash { animation: michnaFlash 1.5s ease-out; border-radius: 12px; }
 .sef-para.is-flash { animation: michnaFlash 2.5s ease-out; border-radius: 12px; }
+.chl-mb-text.is-flash { animation: michnaFlash 2.5s ease-out; border-radius: 8px; }
 @keyframes michnaFlash { 0% { background-color: rgba(212, 160, 23, 0.35); } 100% { background-color: transparent; } }
 @media (prefers-reduced-motion: reduce) { .michna-block.is-flash { animation: none; background-color: rgba(212, 160, 23, 0.2); } }
 

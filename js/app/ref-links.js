@@ -2,13 +2,15 @@
 // Les références bibliques, talmudiques et de la Michna écrites dans un texte (« Deutéronome 8:8 », « Michna Taanit 4:6 ») sont des liens partout dans l'application :
 // un verset s'ouvre dans le Tanakh, au chapitre et aux versets cités ; un amoud, dans le Talmud ; une michna, dans la Michna.
 // Plutôt que de câbler chaque écran, on regarde ce qui s'affiche : tout texte ajouté à la page est lu une fois, et ses références reconnues (appendLinkedText,
-// js/app/commandments.js) remplacent le texte simple. Une référence que le lecteur ne sait pas ouvrir (Choul'han Aroukh, Rema…) reste du texte.
+// js/app/commandments.js) remplacent le texte simple. Une référence que l'application ne sait pas ouvrir (Tour, Yalkout Yossef…) reste du texte.
 
 // Les écrans où l'on ne lie rien : les lecteurs eux-mêmes (on y est déjà) et les jeux (un lien y gênerait la réponse).
 const REF_LINK_SKIP_SCREENS = [
-    'screen-tool-tanakh', 'screen-torah-reader', 'screen-tool-michna', 'screen-tool-talmud', 'screen-tool-gemara', 'screen-tool-siddur', 'screen-tool-readings',
-    'screen-tool-commandments', 'screen-tool-sefarim', 'screen-game', 'screen-lexgame', 'screen-review', 'screen-dailygame', 'screen-gemgame', 'screen-wheel'
+    'screen-tool-tanakh', 'screen-torah-reader', 'screen-tool-michna', 'screen-tool-talmud', 'screen-tool-gemara', 'screen-tool-readings', 'screen-tool-choulhan',
+    'screen-game', 'screen-lexgame', 'screen-review', 'screen-dailygame', 'screen-gemgame', 'screen-wheel'
 ];
+// Ceux où l'on ne lie que les livres de loi (Choul'han Aroukh, Rema, Michna Broura, Kitsour) : le Siddour (ses encadrés de halakha), la Bibliothèque et les Commandements.
+const REF_LINK_LAW_SCREENS = ['screen-tool-siddur', 'screen-tool-commandments', 'screen-tool-sefarim'];
 // Pas de lien dans un lien, un bouton, un champ, ni dans un élément qui réagit déjà au toucher (la ligne d'une liste, par exemple) ; `data-no-ref-links` l'interdit explicitement.
 const REF_LINK_SKIP_TAGS = /^(A|BUTTON|INPUT|TEXTAREA|SELECT|OPTION|SCRIPT|STYLE|SUMMARY|LABEL|CODE|PRE|TEXT|TSPAN|TITLE)$/;
 
@@ -21,20 +23,22 @@ function refLinkScreenOf(node) {
     return open ? open.id : 'screen-main';
 }
 
-// Faux si le texte est dans un lien, un bouton, une zone tactile ou un écran exclu.
+// Faux si le texte est dans un lien, un bouton, une zone tactile ou un écran exclu ; 'law' : seulement les livres de loi.
 function refLinkAllowed(textNode) {
     for (let e = textNode.parentElement; e && e !== document.body; e = e.parentElement) {
         if (REF_LINK_SKIP_TAGS.test(e.nodeName.toUpperCase()) || e.onclick || e.isContentEditable || e.getAttribute('role') === 'button' || e.hasAttribute('data-no-ref-links')) return false;
-        if (e.id && e.id.indexOf('screen-') === 0) return REF_LINK_SKIP_SCREENS.indexOf(e.id) === -1;
+        if (e.id && e.id.indexOf('screen-') === 0) return REF_LINK_LAW_SCREENS.indexOf(e.id) >= 0 ? 'law' : REF_LINK_SKIP_SCREENS.indexOf(e.id) === -1;
     }
     return true;
 }
 
 function refLinkTextNode(node) {
     const text = node.nodeValue;
-    if (!REF_LINK_HINT.test(text) || !node.parentNode || !refLinkAllowed(node)) return;
+    if (!REF_LINK_HINT.test(text) || !node.parentNode) return;
+    const allowed = refLinkAllowed(node);
+    if (!allowed) return;
     const frag = document.createDocumentFragment();
-    appendLinkedText(frag, text, refLinkScreenOf(node));
+    (allowed === 'law' ? appendLawLinks : appendLinkedText)(frag, text, refLinkScreenOf(node));
     if (frag.querySelector('button')) node.parentNode.replaceChild(frag, node);
 }
 
