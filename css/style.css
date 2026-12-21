@@ -305,6 +305,10 @@ body {
 
 .list-screen > .modes-header-subtitle.is-foldable:not(.is-clamped) { margin-bottom: 0; }
 
+/* Un écran masque son introduction (attribut hidden : pendant la lecture d'un livre) : elle et son bouton disparaissent. */
+.list-screen > .modes-header-subtitle[hidden],
+.list-screen > .modes-header-subtitle[hidden] + .intro-toggle { display: none; }
+
 .ben-rite-info.is-clamped {
     flex-shrink: 0;
     display: -webkit-box;
