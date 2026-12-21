@@ -249,6 +249,12 @@ def frag_height(ink, y, x0, x1):
     hs = st[m, 3]
     return float(np.median(hs)) if len(hs) >= 4 else None
 
+def word_gap(ink, y, x0, x1):
+    """Espace médian entre les mots d'un fragment de ligne (blancs de plus de 8 px), 0 s'il n'y en a pas."""
+    xs = np.where(ink[y - 6:y + 7, x0:x1].sum(0) > 0)[0]
+    gaps = sorted(int(b - a) for a, b in zip(xs[:-1], xs[1:]) if b - a > 8)
+    return gaps[len(gaps) // 2] if gaps else 0
+
 def cut_at_gutters(ink, y, sp, e, g, slot_open):
     """Une ligne prolongée au-delà d'une gouttière (Guémara | commentaire) n'est gardée entière que si l'écriture est la même des deux côtés
     (hauteur des lettres : ≈ 10 px pour la Guémara, ≈ 8 px pour Rachi et Tossafot). Sinon on coupe à la gouttière : ce sont deux lignes voisines,
@@ -272,8 +278,11 @@ def cut_at_gutters(ink, y, sp, e, g, slot_open):
         own, other = ((c1, b), (a, c0)) if mid >= c1 else ((a, c0), (c1, b))
         h1, h2 = frag_height(ink, y, *own), frag_height(ink, y, *other); gap = c1 - c0
         if h1 is not None and h2 is not None:
-            same = abs(h1 - h2) < 1.5 and gap < 16       # un blanc de 16 px ou plus est la gouttière (les lignes justifiées s'étirent par les lettres)
-        else: same = gap < 16 and slot_open(k)
+            # un blanc de 16 px ou plus est la gouttière (les lignes justifiées s'étirent par les lettres), sauf dans une ligne dont les espaces
+            # entre mots sont aussi larges (dernière ligne très étirée qui passe sous un commentaire fini, ex. Chabbath 38b)
+            wg1, wg2 = word_gap(ink, y, *own), word_gap(ink, y, *other)
+            same = abs(h1 - h2) < 1.5 and (gap < 16 or min(h1, h2) >= 9.5 and min(wg1, wg2) >= 13 and abs(wg1 - wg2) <= 3 and gap <= max(wg1, wg2) + 3)
+        else: same = gap < 16 and slot_open(k - 1)    # slot_open compte les gouttières de commentaire à partir de 0
         if not same: a, b = own
     # bords réels : sans les blancs de la gouttière
     cols = np.where(ink[max(0, y - 6):y + 7, a:b].sum(0) > 0)[0]
@@ -289,6 +298,17 @@ def two_means(vals):
         c0, c1 = n0, n1
     return c0, c1
 
+def header_end(ink):
+    """Bas du titre courant (« יציאות השבת פרק ראשון שבת », numéro de page) : la première bande d'encre du haut de la colonne centrale, de 12 à
+    30 px de haut (au-delà, les jambages du titre touchent la première ligne de texte, ex. Chabbath 12a). 53 si on ne la trouve pas."""
+    prof = ink[0:120, 330:640].sum(1); top = None
+    for y in range(len(prof)):
+        if prof[y] and top is None: top = y
+        if not prof[y] and top is not None:
+            if y - top >= 12: return min(y, top + 30)
+            top = None
+    return 53
+
 def extract_lines(ink, side):
     """Toutes les lignes du corps de la page, sans supposer la forme de la page : lignes détectées colonne par colonne (gauche, centre, droite ;
     en haut, deux moitiés), étendue réelle de chaque ligne (une ligne peut franchir les gouttières), puis classement :
@@ -296,12 +316,13 @@ def extract_lines(ink, side):
     ligne qui franchit une gouttière = Guémara si ses lettres sont hautes (≈ 10 px), commentaire sinon (≈ 8 px)."""
     g = find_gutters(ink, side)
     lo, hi = g[0][1] + 1, g[3][0]; mid = (g[1][1] + g[2][0]) // 2; yfoot = 1290
-    ys = np.where(ink[56:400, mid - 6:mid + 6].sum(1) > 0)[0]
-    y_g0 = 56 + int(ys[0]) if len(ys) else 130
+    y0 = header_end(ink) + 3                     # sous le titre courant (sa hauteur varie d'un scan à l'autre)
+    ys = np.where(ink[y0:400, mid - 6:mid + 6].sum(1) > 0)[0]
+    y_g0 = y0 + int(ys[0]) if len(ys) else 130
     slots = [(g[1][0] - 3, g[1][1] + 3), (g[2][0] - 3, g[2][1] + 3), (mid - 9, mid + 9)]
     slot_ink = [ink[:, g[k][0] + 3:g[k][1] - 3].sum(1) >= 2 for k in (1, 2)]
     def slot_open(k, y): return int(slot_ink[k][max(0, y - 22):y + 23].sum()) >= 6
-    strips = [('top', (lo, mid - 8), 56, y_g0 - 4), ('top', (mid + 8, hi), 56, y_g0 - 4),
+    strips = [('top', (lo, mid - 8), y0, y_g0 - 4), ('top', (mid + 8, hi), y0, y_g0 - 4),
               ('L', (lo, g[1][0] + 2), y_g0 - 4, yfoot), ('C', (g[1][1] - 2, g[2][0] + 2), y_g0 - 4, yfoot), ('R', (g[2][1] - 2, hi), y_g0 - 4, yfoot)]
     found = []
     for kind, (x0, x1), ya, yb in strips:
@@ -334,8 +355,16 @@ def extract_lines(ink, side):
             if ys_k[i] - ys_k[i - 1] < 14.5 and ys_k[i + 1] - ys_k[i] < 14.5: end = ys_k[i - 1]; break
         yb = max(yb, end)
     hs_all = {id(l): comp_height(ink, l[0], l[1], l[2]) for l in out}
-    small = sorted(l[0] for l in out if l[0] > y_g0 + 300 and hs_all[id(l)] is not None and hs_all[id(l)] <= 6.2)
-    if len(small) >= 3: yb = min(yb, small[0] - 6)                       # petites notes de bas de page : lettres de ≈ 5 px
+    # petites notes de bas de page : lettres de ≈ 5 px (ou ≤ 6,2 px à interligne serré, < 14,5 px), jusqu'au bas de la colonne (au moins 3 lignes,
+    # dont 80 % petites à partir de la première). Une ligne de texte courant mesurée à 5,5-6 px garde son interligne de ≈ 16 px (ex. Chabbath 106b).
+    # Des lignes du texte courant mesurées petites ici et là (scan à l'encre pâle, ex. Chabbath 3b) ne marquent pas la fin du texte.
+    for kd in set(l[3] for l in out):
+        col = [(l[0], hs_all[id(l)]) for l in sorted(out) if l[3] == kd and l[0] > y_g0 + 300]
+        sm = [h is not None and (h <= 5.0 or h <= 6.2 and any(0 < abs(col[j][0] - y) < 14.5 for j in (i - 1, i + 1) if 0 <= j < len(col)))
+              for i, (y, h) in enumerate(col)]
+        for i in range(len(col)):
+            rest = sm[i:]
+            if sm[i] and len(rest) >= 3 and sum(rest) >= 0.8 * len(rest): yb = min(yb, col[i][0] - 6); break
     lines = [l for l in out if l[0] <= yb + 3 and l[2] - l[1] >= 18]
     hs = [hs_all[id(l)] for l in lines]
     known = [h for h in hs if h and h >= 6.5]
@@ -517,13 +546,8 @@ def main():
     lines, info = extract_lines(ink, side)
     # titre courant (« כיצד מברכין פרק ששי ברכות », numéro de page) : la première bande d'encre du haut, dont la hauteur varie d'un scan à l'autre.
     # Une ligne qui y tombe n'est pas du texte (ex. Berakhot 36b : une moitié du titre prise pour une ligne de Tossafot).
-    prof = ink[0:120, 330:640].sum(1); top = None
-    for y in range(len(prof)):
-        if prof[y] and top is None: top = y
-        if not prof[y] and top is not None:
-            if y - top >= 12: break
-            top = None
-    if top is not None and y - top >= 12:
+    y = header_end(ink)
+    if y != 53:
         def body(ls): return [l for l in ls if l[0] > y]
         info['G'], info['left'], info['right'] = body(info['G']), body(info['left']), body(info['right'])
         keep = [i for i, g in enumerate(info['groups']) if body(g)]
@@ -651,10 +675,17 @@ def main():
     for s in 'RT':
         while lines[s]:
             r = run(s, lines[s])
-            if r['err'][-1] > TOL[s]: lines[s] = lines[s][:-1]
-            elif r['err'][0] > TOL[s]: lines[s] = lines[s][1:]
-            else: break
-            print(s, 'ligne fausse en bord de flux écartée', file=sys.stderr)
+            if r is None: break
+            # les lignes fausses consécutives d'un bord d'un coup, sauf la plus intérieure, revue après réalignement (elle redevient souvent juste
+            # une fois ses voisines écartées, ex. Berakhot 43b, 61b) ; une seule ligne par passe ralentirait trop une page où tout est faux
+            e = r['err']; i = 0; j = len(e)
+            while i < j and e[i] > TOL[s]: i += 1
+            while j > i and e[j - 1] > TOL[s]: j -= 1
+            if i == 0 and j == len(e): break
+            i2, j2 = max(0, i - 1), min(len(e), j + 1)
+            if i2 == 0 and j2 == len(e): i2, j2 = (1, len(e)) if i else (0, len(e) - 1)
+            print(s, '%d ligne(s) fausse(s) en bord de flux écartée(s)' % (i2 + len(e) - j2), file=sys.stderr)
+            lines[s] = lines[s][i2:j2]
     out = {'v': 2, 'w': int(ink.shape[1]), 'h': int(max([l[0] for s in 'GRT' for l in lines[s]] + [0])) + 14, 'side': side, 'streams': {}}
     report = {}
     # taille de lettre : une pour la Guémara, une pour Rachi et Tossafot ensemble (même corps à l'imprimé ; un flux court la mesure mal)
