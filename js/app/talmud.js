@@ -663,22 +663,30 @@ function talmudDafLayout(tr, label) {
     return 'pending';
 }
 
-function talmudDafExactNode(tr, book, page, layout) {
+// Les lignes d'un plan pour l'amoud `page` ({ G, R, T }, voir TalmudCore.dafLines) ; null si le plan ne correspond plus à nos textes ;
+// undefined tant que Rachi et Tossafot ne sont pas chargés.
+function talmudDafPlanLines(tr, book, page, layout) {
     const comms = ['rashi', 'tosafot'].map(id => (talmudCommLoaded[id] || {})[tr.id]);
-    if (comms.some(c => !c)) {
-        talmudLoadDafComments(tr.id);
-        return talmudNode('p', 'tool-small', t('tools.torah_loading'));
-    }
-    const flows = { G: book.pages[page], R: comms[0].pages[page], T: comms[1].pages[page] };
+    if (comms.some(c => !c)) return undefined;
     const srcs = { G: book, R: comms[0], T: comms[1] };
     const lines = {};
     for (const s of ['G', 'R', 'T']) {
         // mots de l'amoud, précédés de la page d'avant et suivis de la page d'après : la page imprimée déborde sur ses voisines
         const take = pg => (pg >= 0 && srcs[s].pages[pg]) ? TalmudCore.dafTokens(srcs[s].pages[pg]) : [];
-        const cur = TalmudCore.dafTokens(flows[s]), prev = take(page - 1), next = take(page + 1);
+        const cur = take(page), prev = take(page - 1), next = take(page + 1);
         lines[s] = TalmudCore.dafLines(layout.streams[s], prev.concat(cur, next), prev.length, cur.length);
-        if (!lines[s]) return null;   // le plan ne correspond plus aux textes : on revient à la reconstruction
+        if (!lines[s]) return null;
     }
+    return lines;
+}
+
+function talmudDafExactNode(tr, book, page, layout) {
+    const lines = talmudDafPlanLines(tr, book, page, layout);
+    if (lines === undefined) {
+        talmudLoadDafComments(tr.id);
+        return talmudNode('p', 'tool-small', t('tools.torah_loading'));
+    }
+    if (!lines) return null;   // le plan ne correspond plus aux textes : on revient à la reconstruction
     if (talmudDafZoom < 0) talmudDafZoom = window.innerWidth < 600 ? 2 : 0;
     const wrap = talmudNode('div', 'talmud-xwrap');
     const bar = talmudNode('div', 'talmud-scan-bar');
@@ -762,12 +770,50 @@ function talmudLoadDafComments(id) {
     talmudLoadComm(talmudDafComms(), id);
 }
 
-// Tous les passages d'un commentateur sur l'amoud, dans l'ordre, en paragraphes ; null tant que son fichier n'est pas chargé.
-function talmudDafParagraphs(comm, id, page) {
-    const data = (talmudCommLoaded[comm.id] || {})[id];
-    if (!data) return null;
+// Les chaînes d'un flux (Guémara, ou passages d'un commentateur) réduites aux tranches de mots [décalage d'amoud, premier mot, fin] : une chaîne entière
+// reste telle quelle, une chaîne coupée ne garde que ses mots de la tranche (TalmudCore.dafSlice).
+function talmudDafPieces(pages, page, ranges) {
     const out = [];
-    (data.pages[page] || []).forEach(seg => (seg || []).forEach(raw => out.push(talmudComment(comm, raw))));
+    ranges.forEach(([d, a, e]) => {
+        const flat = [];
+        (function walk(x) { if (typeof x === 'string') flat.push(x); else if (x) x.forEach(walk); })(pages[page + d]);
+        let off = 0;
+        flat.forEach(raw => {
+            const n = TalmudCore.dafTokens(raw).length, lo = Math.max(a, off), hi = Math.min(e, off + n);
+            if (lo < hi) out.push(lo === off && hi === off + n ? raw : TalmudCore.dafSlice(raw, lo - off, hi - off).join(' '));
+            off += n;
+        });
+    });
+    return out;
+}
+
+// Une page SANS plan : ce qu'elle affiche de chaque flux ({ G, R, T } : listes de chaînes ; null pour un commentaire pas encore chargé), ou 'pending'.
+// Quand une voisine a un plan, les mots que ce plan montre ne sont pas répétés ici, et ceux qu'il laisse à cette page y sont ajoutés (TalmudCore.dafFallback) :
+// chaque mot est ainsi affiché une fois et une seule.
+function talmudDafFallbackRaws(tr, book, page) {
+    const comms = { R: (talmudCommLoaded.rashi || {})[tr.id], T: (talmudCommLoaded.tosafot || {})[tr.id] };
+    const near = {};
+    for (const d of [-1, 1]) {
+        const pg = page + d;
+        near[d] = null;
+        if (pg < 0 || pg >= tr.amudim) continue;
+        const lay = talmudDafLayout(tr, TalmudCore.amoudLabel(tr.start, pg));
+        if (lay === 'pending') return 'pending';
+        if (!lay) continue;
+        const ok = talmudDafPlanLines(tr, book, pg, lay);
+        if (ok === undefined) { talmudLoadDafComments(tr.id); return 'pending'; }
+        if (ok) near[d] = lay;
+    }
+    const srcs = { G: book, R: comms.R, T: comms.T };
+    const out = {};
+    ['G', 'R', 'T'].forEach(s => {
+        if (!srcs[s]) { out[s] = null; return; }
+        const n = TalmudCore.dafTokens(srcs[s].pages[page] || []).length;
+        const ranges = near[-1] || near[1]
+            ? TalmudCore.dafFallback(n, near[-1] && near[-1].streams[s], near[1] && near[1].streams[s])
+            : [[0, 0, n]];
+        out[s] = talmudDafPieces(srcs[s].pages, page, ranges);
+    });
     return out;
 }
 
@@ -779,6 +825,8 @@ function talmudDafNode(tr, book, page) {
         const exact = talmudDafExactNode(tr, book, page, layout);
         if (exact) return exact;
     }
+    const raws = talmudDafFallbackRaws(tr, book, page);
+    if (raws === 'pending') return talmudNode('p', 'tool-small', t('tools.torah_loading'));
     const wrap = talmudNode('div', 'talmud-daf');
     const recto = TalmudCore.amoudLabel(tr.start, page).slice(-1) !== 'b';
     wrap.dataset.side = recto ? 'a' : 'b';
@@ -787,7 +835,7 @@ function talmudDafNode(tr, book, page) {
     const top = talmudNode('div', 'talmud-daf-top');
     const center = talmudNode('div', 'talmud-daf-center');
     const gem = talmudNode('div', 'talmud-daf-gemara');
-    (book.pages[page] || []).forEach(raw => {
+    raws.G.forEach(raw => {
         const p = talmudSegment(raw);
         p.classList.add('talmud-daf-seg');
         gem.appendChild(p);
@@ -797,8 +845,8 @@ function talmudDafNode(tr, book, page) {
     const side = id => {
         const col = talmudNode('div', 'talmud-daf-col talmud-daf-' + id);
         const comm = comms.find(c => c.id === id);
-        const list = comm ? talmudDafParagraphs(comm, tr.id, page) : [];
-        col.paras = list || [];
+        const list = raws[id === 'rashi' ? 'R' : 'T'];
+        col.paras = comm && list ? list.map(raw => talmudComment(comm, raw)) : [];
         return col;
     };
     const rashi = side('rashi');
