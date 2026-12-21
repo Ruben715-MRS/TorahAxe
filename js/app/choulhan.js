@@ -51,9 +51,9 @@ function chlFetch(rel) {
 
 function toolChoulhanInit() {
     if (typeof packOffer === 'function') packOffer('tool-chl-msg', 'bibliotheque');
-    chlLoadPrefs();
-    // Une ouverture demandée par un autre écran (« Continuer » de l'accueil) a déjà rempli chlState.
-    if (!chlState.pending) { chlState.view = 'home'; chlState.seif = undefined; }
+    // Une ouverture demandée par un autre écran (« Continuer » de l'accueil, un lien) a déjà lu les préférences et rempli chlState.
+    if (!chlState.pending) chlLoadPrefs();
+    if (!chlState.pending) { chlState.view = 'home'; chlState.seif = undefined; chlState.katan = undefined; chlState.direct = false; }
     chlState.pending = false;
     chlLoadIndex().then(index => {
         if (!index) { chlMessage(t('choulhan.unavailable')); return; }
@@ -62,7 +62,11 @@ function toolChoulhanInit() {
 }
 
 // Ouvre un siman (et, facultatif, un se'if, rang depuis 0) : « Continuer » de l'accueil, ou un lien.
-function choulhanOpenAt(partId, siman, back, seif) {
+// `opts.direct` (un lien) : « Retour » ramène tout de suite à l'écran d'où l'on vient ; `opts.katan` : le se'if katan de la Michna Broura à montrer.
+function choulhanOpenAt(partId, siman, back, seif, opts) {
+    chlLoadPrefs();   // avant de poser la cible : les préférences gardent le dernier siman lu, qui l'écraserait
+    chlState.direct = !!(opts && opts.direct);
+    chlState.katan = opts && opts.katan;
     chlState.view = 'read';
     chlState.part = partId;
     chlState.siman = siman;
@@ -79,6 +83,8 @@ function chlMessage(text) {
 }
 
 function chlGo(view, patch) {
+    if (view !== 'read') chlState.direct = false;   // on a choisi le sommaire : « Retour » suit de nouveau les niveaux
+    chlState.katan = undefined;
     chlState.view = view;
     Object.assign(chlState, patch || {});
     chlRender();
@@ -88,6 +94,7 @@ function chlGo(view, patch) {
 
 // Le bouton « Retour » : lecture → partie → accueil → quitte.
 function choulhanBack() {
+    if (chlState.direct) { chlState.direct = false; toolBack('choulhan'); return; }
     if (chlState.view === 'read') { chlGo('part'); return; }
     if (chlState.view === 'part') { chlGo('home'); return; }
     toolBack('choulhan');
@@ -174,12 +181,18 @@ function chlDrawRead(part) {
         card.appendChild(sefEl('h3', 'sef-chapter-title', part.fr + ' · ' + t('choulhan.siman', { n: siman })));
         card.lastChild.appendChild(sefHebrew('span', 'chl-heb-n', ChoulhanCore.hebrewNumber(siman)));
         seifim.forEach((seif, i) => card.appendChild(chlSeif(seif, i, mb ? mb[i] : [])));
+        // Un lien vers un se'if katan : on montre le se'if qu'il commente.
+        const katan = chlState.katan;
+        chlState.katan = undefined;
+        const katanSeif = katan && mb ? mb.findIndex(l => l.some(item => item.n === katan)) : -1;
+        if (katanSeif >= 0) chlState.seif = katanSeif;
         body.appendChild(card);
         chlCredits(body, part);
         chlMark(part, siman);
         chlBar(part, siman);
         if (typeof readerApplySize === 'function') readerApplySize();
         chlShowSeif(card);
+        if (katanSeif >= 0) chlShowKatan(card, katanSeif, mb[katanSeif].findIndex(item => item.n === katan));
     });
 }
 
@@ -241,6 +254,18 @@ function chlShowSeif(card) {
     block.scrollIntoView({ block: 'center' });
     block.classList.add('is-flash');
     setTimeout(() => block.classList.remove('is-flash'), 2500);
+}
+
+// Déplie la Michna Broura du se'if et amène le se'if katan cité sous les yeux.
+function chlShowKatan(card, seif, rank) {
+    const box = card.querySelector('.chl-seif[data-n="' + seif + '"] .chl-mb');
+    if (!box) return;
+    chlSetMb(box, true);
+    const p = box.children[rank];
+    if (!p) return;
+    p.scrollIntoView({ block: 'center' });
+    p.classList.add('is-flash');
+    setTimeout(() => p.classList.remove('is-flash'), 2500);
 }
 
 function chlCredits(body, part) {
