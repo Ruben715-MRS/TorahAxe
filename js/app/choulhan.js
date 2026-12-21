@@ -10,6 +10,7 @@ const CHL_KEY = 'choulhanPrefs';
 let chlIndex = null;
 let chlIndexPromise = null;
 const chlFiles = {};   // « orah-haim-3 », « mb-3 » → promesse du fichier
+let chlLastError = null;   // le dernier échec de lecture (app allégée : un texte du pack de la Bibliothèque à télécharger)
 // view : 'home' | 'part' | 'read' ; rema : Rema en couleur ; mbOpen : toutes les Michna Broura dépliées ; seif : le se'if (rang depuis 0) à montrer à l'ouverture.
 const chlState = { view: 'home', part: 'orah-haim', siman: 1, rema: true, mbOpen: false, token: 0, seif: undefined, pending: false };
 
@@ -40,7 +41,7 @@ function chlLoadIndex() {
 }
 function chlFetch(rel) {
     if (!chlFiles[rel]) {
-        chlFiles[rel] = fetch('data/choulhan/' + rel + '.json').then(r => (r.ok ? r.json() : null)).catch(() => null).then(json => {
+        chlFiles[rel] = fetch('data/choulhan/' + rel + '.json').then(r => (r.ok ? r.json() : null)).catch(e => { chlLastError = e; return null; }).then(json => {
             if (!json) delete chlFiles[rel];
             return json;
         });
@@ -49,6 +50,7 @@ function chlFetch(rel) {
 }
 
 function toolChoulhanInit() {
+    if (typeof packOffer === 'function') packOffer('tool-chl-msg', 'bibliotheque');
     chlLoadPrefs();
     // Une ouverture demandée par un autre écran (« Continuer » de l'accueil) a déjà rempli chlState.
     if (!chlState.pending) { chlState.view = 'home'; chlState.seif = undefined; }
@@ -157,7 +159,11 @@ function chlDrawRead(part) {
     Promise.all(files).then(res => {
         if (token !== chlState.token) return;
         const sa = res[0];
-        if (!sa) { chlMessage(t('choulhan.unavailable')); return; }
+        if (!sa || (part.mb && !res[1])) {
+            chlMessage(t('choulhan.unavailable'));
+            if (typeof packShowError === 'function') packShowError(body.firstChild, chlLastError, t('choulhan.unavailable'), () => chlDrawRead(part));
+            return;
+        }
         const seifim = sa.simanim[siman - sa.from] || [];
         const mbFile = res[1];
         const mb = mbFile ? ChoulhanCore.mbBySeif(mbFile.simanim[siman - mbFile.from], mbFile.map[siman - mbFile.from], seifim.length) : null;

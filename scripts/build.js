@@ -8,7 +8,7 @@ const wwwDir = path.join(projectDir, 'www');
 const { writeVersionFile } = require('./swManifest');
 const DataPacks = require('./dataPacks');
 // Le binaire iOS/Android embarque TOUT data/ (promesse « tout est hors ligne »). --slim (npm run build:native:slim ; c’est ce que fait désormais npm run cap:sync, le build complet est npm run cap:sync:full) retire les gros textes
-// (Talmud, Michna, commentaires) du binaire : l'app les télécharge alors à la demande (scripts/dataPacks.js, docs/packs-r2.md).
+// (Talmud, Michna, commentaires, Bibliothèque sauf le Tanya) du binaire : l'app les télécharge alors à la demande (scripts/dataPacks.js, docs/packs-r2.md).
 const SLIM = process.argv.includes('--slim');
 const NATIVE = process.argv.includes('--native');
 
@@ -68,7 +68,7 @@ itemsToCopy.forEach(item => {
 });
 
 if (NATIVE && !SLIM) {
-    console.log('⚠ BUILD COMPLET : le Talmud, la Michna et les commentaires sont DANS l’app (+180 Mo, aucun téléchargement de textes). Pour l’app allégée : npm run cap:sync (ou build:native:slim).');
+    console.log('⚠ BUILD COMPLET : le Talmud, la Michna, les commentaires et la Bibliothèque sont DANS l’app (+250 Mo, aucun téléchargement de textes). Pour l’app allégée : npm run cap:sync (ou build:native:slim).');
 }
 
 if (SLIM) {

@@ -10,6 +10,7 @@
 let sefIndex = null;
 let sefIndexPromise = null;
 const sefFiles = {};   // « tanya/p4 » → promesse du fichier
+let sefLastError = null;   // le dernier échec de lecture (app allégée : un texte du pack de la Bibliothèque à télécharger)
 // view : 'shelf' | 'book' | 'read' ; read : { part, chapter } (un chapitre) ou { from, to, title, planId } (une part, en rangs depuis le début du livre).
 // shelf : le rayon affiché ('all', un rayon de SefarimCore.SHELVES, ou 'plans') ; query : la recherche ; shelfTop : où l'on était sur l'étagère.
 const sefState = { view: 'shelf', book: null, read: null, open: {}, token: 0, shelf: 'all', query: '', shelfTop: 0 };
@@ -56,7 +57,7 @@ function sefLoadIndex() {
 }
 function sefFetch(rel) {
     if (!sefFiles[rel]) {
-        sefFiles[rel] = fetch('data/sefarim/' + rel + '.json').then(r => (r.ok ? r.json() : null)).catch(() => null).then(json => {
+        sefFiles[rel] = fetch('data/sefarim/' + rel + '.json').then(r => (r.ok ? r.json() : null)).catch(e => { sefLastError = e; return null; }).then(json => {
             if (!json) delete sefFiles[rel];
             return json;
         });
@@ -66,6 +67,7 @@ function sefFetch(rel) {
 function sefBook(id) { return sefIndex ? SefarimCore.find(sefIndex, id) : null; }
 
 function toolSefarimInit() {
+    if (typeof packOffer === 'function') packOffer('tool-sef-msg', 'bibliotheque');
     // Une ouverture demandée par un autre écran (la carte d'un plan sur l'accueil) a déjà rempli sefState.
     if (!sefState.pending) { sefState.view = 'shelf'; sefState.book = null; sefState.read = null; sefState.shelf = 'all'; sefState.query = ''; sefState.shelfTop = 0; }
     sefState.pending = false;
@@ -129,6 +131,12 @@ function sefMessage(text) {
     toolClear(body);
     toolClear(toolEl('sef-bar'));
     body.appendChild(sefEl('p', 'tool-small', text));
+}
+
+// Un texte n'a pas pu être chargé : dans l'app allégée, on propose de télécharger le pack puis on redessine.
+function sefUnavailable(retry) {
+    sefMessage(t('sefarim.unavailable'));
+    if (typeof packShowError === 'function') packShowError(toolEl('sef-body').firstChild, sefLastError, t('sefarim.unavailable'), retry);
 }
 
 function sefTop() { const s = document.getElementById('screen-tool-sefarim'); if (s) s.scrollTop = 0; }
@@ -455,7 +463,7 @@ function sefDrawRead(book) {
     body.appendChild(sefEl('p', 'tool-small', t('sefarim.loading')));
     Promise.all(parts.map(pi => sefFetch(book.id + '/' + book.parts[pi].id))).then(files => {
         if (token !== sefState.token) return;
-        if (files.some(f => !f)) { sefMessage(t('sefarim.unavailable')); return; }
+        if (files.some(f => !f)) { sefUnavailable(() => sefDrawRead(book)); return; }
         const byPart = {};
         parts.forEach((pi, k) => { byPart[pi] = files[k]; });
         toolClear(body);

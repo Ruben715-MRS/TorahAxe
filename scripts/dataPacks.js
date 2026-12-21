@@ -20,6 +20,12 @@ const CORE_NAME = /^(index|resume|michna-ref)\.json$|^counts-/;
 const PACKS = [
     { id: 'talmud', label: 'Talmud', test: rel => /^talmud\/[^/]+\.json$/.test(rel) },
     { id: 'michna', label: 'Michna et commentaires', test: rel => /^michna\/[^/]+\.json$/.test(rel) },
+    // Les livres de la Bibliothèque et le Choul'han Aroukh. Le Tanya reste dans le noyau (la carte « Tanya du jour » doit marcher sans réseau), de même que les
+    // calendriers du jour (daily.json, daily3.json : lus par les widgets) ; les index restent aussi (CORE_NAME).
+    {
+        id: 'bibliotheque', label: 'Bibliothèque',
+        test: rel => /^sefarim\/(?!tanya\/)[a-z-]+\/p\d+\.json$/.test(rel) || /^choulhan\/[a-z-]+-\d+\.json$/.test(rel)
+    },
     {
         id: 'commentaires', label: 'Commentaires du Tanakh',
         test: rel => {

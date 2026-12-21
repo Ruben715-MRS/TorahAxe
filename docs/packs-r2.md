@@ -2,9 +2,9 @@
 
 > **Optionnel : désactivé par défaut.** Le binaire iOS embarque tout `data/` (tout est hors ligne). Ce guide ne sert que si l'on choisit un binaire allégé : `npm run build:native:slim`.
 
-L'application iOS télécharge le Talmud, la Michna et les commentaires du Tanakh à la demande (voir `scripts/dataPacks.js`, `js/app/data-packs.js`).
+L'application iOS télécharge le Talmud, la Michna, les commentaires du Tanakh et la Bibliothèque (Choul'han Aroukh compris, sauf le Tanya) à la demande (voir `scripts/dataPacks.js`, `js/app/data-packs.js`).
 Par défaut, elle va les chercher sur le site Vercel (100 Go de transfert par mois sur le plan gratuit, puis mise en pause). Cloudflare R2 n'a **aucun frais de sortie**.
-Le palier gratuit (10 Go de stockage, 10 millions de lectures par mois) couvre largement les ~182 Mo de packs.
+Le palier gratuit (10 Go de stockage, 10 millions de lectures par mois) couvre largement les ~261 Mo de packs.
 
 ## Mise en place (une fois)
 
