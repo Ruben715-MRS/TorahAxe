@@ -216,8 +216,7 @@ function openTool(id, from) {
 }
 
 function toolBack(id) {
-    const destination = toolReturns[id] || 'screen-main';
-    showScreen(destination, 'back');
+    const destination = showScreen(toolReturns[id] || 'screen-main', 'back');
     const again = toolReturnActions[id];
     delete toolReturnActions[id];
     if (again) again();
