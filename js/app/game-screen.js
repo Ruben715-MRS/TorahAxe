@@ -125,11 +125,116 @@ const GameScreen = (function () {
         });
     }
 
-    return { build: build, mountAll: mountAll };
+    // La mise en page commune (refonte de décembre 2026), posée sur tous les écrans de jeu, construits ici ou écrits à la main dans index.html :
+    //  - l'en-tête de la partie (`-hud`) : le bandeau d'état, le chrono (un anneau, js/app/quiz-ui.js) et la progression en segments (`-steps`) ;
+    //  - aux réglages, une carte de couverture (`.game-cover`) : le nom hébreu du jeu, sa phrase de présentation (ou la progression des jeux à mémoire) et le record (`-best`) ;
+    //  - les règles (paragraphes « Titre. Texte ») rangées en une liste de lignes (`.game-rules`) ;
+    //  - le bouton « Jouer » dans une barre d'action fixée en bas de l'écran (`-dock`), toujours au même endroit, sous le pouce.
+    // Seuls des éléments déjà là sont déplacés : leurs identifiants, leurs textes et leurs fonctions ne changent pas.
+    function dress(game) {
+        const p = game.id;
+        const $ = id => document.getElementById(id);
+        const screen = $('screen-' + p);
+        if (!screen || screen.dataset.dressed) return;
+        screen.dataset.dressed = '1';
+        screen.classList.add('game-screen');
+        const play = $(p + '-play');
+        if (play) play.classList.add('game-play');
+        const status = $(p + '-status');
+        if (status) {
+            const hud = el('div', 'game-hud hidden', { id: p + '-hud' });
+            status.parentNode.insertBefore(hud, status);
+            hud.appendChild(status);
+            const timer = $(p + '-timer');
+            if (timer) hud.appendChild(timer);
+            hud.appendChild(el('div', 'game-steps hidden', { id: p + '-steps', 'aria-hidden': 'true' }));
+        }
+        dressOver(p, screen);
+        watchDocks(screen);
+        const setup = $(p + '-setup');
+        if (!setup || !setup.classList.contains('lexgame-setup')) return;
+        setup.classList.add('game-setup');
+        // La couverture : ce qui présente le jeu (la phrase d'introduction, ou la barre de progression des jeux à mémoire) y passe ; sinon la description du catalogue.
+        const cover = el('div', 'game-cover');
+        if (game.he) cover.appendChild(el('p', 'game-cover-he', { lang: 'he', dir: 'rtl', 'aria-hidden': 'true' }, game.he));
+        const body = el('div', 'game-cover-body');
+        // La phrase d'introduction : `<p data-i18n="<id>.how">` (écrans écrits à la main) ou un paragraphe d'explication sans titre portant la clé `<id>.how` (écrans construits).
+        const isIntro = n => n.matches('p.tool-small') && (n.getAttribute('data-i18n') === p + '.how' || (!n.querySelector('.how-head') && !!n.querySelector('[data-i18n="' + p + '.how"]')));
+        [...setup.children].filter(n => n.matches('.lexgame-progress-text, .lexgame-bar') || isIntro(n)).forEach(n => { n.classList.remove('how-item'); body.appendChild(n); });
+        if (!body.children.length && game.desc) body.appendChild(el('p', 'game-cover-text', {}, game.desc));
+        cover.appendChild(body);
+        cover.appendChild(el('p', 'game-cover-best hidden', { id: p + '-best' }));
+        setup.insertBefore(cover, setup.firstChild);
+        // Les règles : chaque suite de paragraphes « Titre. Texte » devient une liste ; la dernière reçoit le titre « Règles ».
+        const groups = [];
+        [...setup.children].forEach(n => {
+            if (!n.classList.contains('how-item')) return;
+            const prev = n.previousElementSibling;
+            if (prev && prev.classList.contains('game-rules')) prev.appendChild(n);
+            else { const list = el('div', 'game-rules'); setup.insertBefore(list, n); list.appendChild(n); groups.push(list); }
+        });
+        if (groups.length) {
+            const last = groups[groups.length - 1];
+            setup.insertBefore(el('p', 'game-group', { 'data-i18n': 'arcade.rules' }, t('arcade.rules')), last);
+        }
+        // Le bouton « Jouer » descend dans la barre d'action.
+        const start = setup.querySelector('button[onclick^="' + p + 'Start"]');
+        if (start) {
+            const dock = el('div', 'game-dock', { id: p + '-dock' });
+            dock.appendChild(start);
+            setup.appendChild(dock);
+        }
+    }
+
+    // Les barres d'action sont fixées en bas de l'écran (css/style.css) : l'écran réserve en bas la hauteur de celle qui est visible (`--dock-h`), mesurée à chaque
+    // changement de taille (une barre qui apparaît, la fiche après la réponse qui s'allonge). Une barre cachée mesure 0.
+    function watchDocks(screen) {
+        if (typeof ResizeObserver !== 'function') return;
+        const docks = () => [...screen.querySelectorAll('.game-dock, .game-play > .lexgame-actions, .game-play > .wheel-feedback')];
+        const update = () => {
+            const h = Math.max(0, ...docks().map(d => (d.getClientRects().length ? d.getBoundingClientRect().height : 0)));
+            screen.style.setProperty('--dock-h', Math.round(h) + 'px');
+        };
+        const ro = new ResizeObserver(update);
+        // Les barres sont lues une fois l'écran entièrement monté (la bande « Seul | À plusieurs » ajoute son bouton à la barre après dress).
+        setTimeout(() => docks().forEach(d => ro.observe(d)), 0);
+    }
+
+    // L'écran de fin (`-over`, sauf celui du Chemin, qui a le sien) : une carte de résultat (`-over-card`) qui reçoit le titre « Partie terminée », le score en grand
+    // (`-over-score`), la phrase du jeu (`-over-text`), le record (`-over-best`) et le rappel des réponses en segments (`-over-steps`), remplis par QuizUI.finish ;
+    // puis les gains (`-over-progress`, une ligne chacun) ; en bas, la barre d'action : « Retour » (la même fonction que le bouton Retour de l'écran) et « Rejouer ».
+    function dressOver(p, screen) {
+        const $ = id => document.getElementById(id);
+        const over = $(p + '-over');
+        const text = $(p + '-over-text');
+        if (!over || !text || over.classList.contains('path-over') || !over.classList.contains('arcade-over')) return;
+        over.classList.add('game-over');
+        const card = el('div', 'game-result', { id: p + '-over-card' });
+        const title = over.querySelector('h3');
+        if (title) card.appendChild(title);
+        const score = el('p', 'game-result-score hidden', { id: p + '-over-score' });
+        card.appendChild(score);
+        card.appendChild(text);
+        card.appendChild(el('p', 'game-result-best hidden', { id: p + '-over-best' }));
+        card.appendChild(el('div', 'game-steps game-result-steps hidden', { id: p + '-over-steps', 'aria-hidden': 'true' }));
+        over.insertBefore(card, over.firstChild);
+        // Les gains se rangent sous la carte : la ligne est créée ici quand l'écran n'en a pas.
+        const prog = $(p + '-over-progress') || el('p', '', { id: p + '-over-progress' });
+        card.insertAdjacentElement('afterend', prog);
+        const buttons = [...over.children].filter(n => n.matches('button.btn'));
+        const dock = el('div', 'game-dock', { id: p + '-over-dock' });
+        const backBtn = screen.querySelector('.back-btn');
+        const back = el('button', 'btn btn-secondary', { type: 'button', onclick: backBtn ? backBtn.getAttribute('onclick') : p + 'Back()', 'data-i18n': 'nav.back' }, t('nav.back'));
+        dock.appendChild(back);
+        buttons.forEach(b => { b.classList.add('over-replay'); dock.appendChild(b); });
+        over.appendChild(dock);
+    }
+
+    return { build: build, mountAll: mountAll, dress: dress };
 })();
 GameScreen.mountAll(GamesCatalog.GAMES);
 // Les jeux jouables à plusieurs (catalogue : `multi: true`) reçoivent le bouton « Jouer à plusieurs » dans leurs réglages (écran généré ou écrit à la main).
 // Les écrans écrits à la main (Mots du Tanakh, Mots de la Guémara) sont dans le HTML qui suit les scripts : on attend que la page soit lue.
-const gameScreenMountMulti = () => GamesCatalog.GAMES.forEach(game => { if (game.multi) QuizUI.multiMount(game.id); });
+const gameScreenMountMulti = () => GamesCatalog.GAMES.forEach(game => { GameScreen.dress(game); if (game.multi) QuizUI.multiMount(game.id); });
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', gameScreenMountMulti);
 else gameScreenMountMulti();

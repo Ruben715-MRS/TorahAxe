@@ -10,15 +10,67 @@ const QuizUI = (function () {
     const $ = id => document.getElementById(id);
 
     // Montre une seule des trois phases : 'setup', 'play' ou 'over'. Le bandeau d'état se vide en dehors de la question.
+    // L'en-tête de la partie (`-hud`, posé par GameScreen.dress) et son chrono ne se montrent que pendant la question ; aux réglages, la bande revient sur « Seul »
+    // et la couverture affiche le record.
     function phase(p, name) {
         ['setup', 'play', 'over'].forEach(n => $(p + '-' + n).classList.toggle('hidden', n !== name));
         if (name !== 'play') $(p + '-status').textContent = '';
-        const multi = $(p + '-multi');
-        if (multi && name === 'setup') multi.classList.add('hidden');
+        const hud = $(p + '-hud');
+        if (hud) hud.classList.toggle('hidden', name !== 'play');
+        const timer = $(p + '-timer');
+        if (timer && name !== 'play') timer.classList.add('hidden');
+        if (name === 'setup') {
+            if (multiSetters[p]) multiSetters[p](false);
+            coverBest(p);
+        }
+        // La carte de résultat repart vide : QuizUI.finish la remplit ; une fin d'entraînement (sans score) n'y garde que sa phrase.
+        if (name === 'over') {
+            ['-over-score', '-over-best', '-over-steps'].forEach(id => { const n = $(p + id); if (n) n.classList.add('hidden'); });
+            const card = $(p + '-over-card');
+            if (card) card.classList.remove('is-multi', 'is-record');
+            $(p + '-over-dock') && [...$(p + '-over-dock').querySelectorAll('.over-replay')].forEach(b => b.classList.remove('hidden'));
+        }
+    }
+
+    // Le record du jeu, dans la carte de couverture des réglages (`-best`) : caché tant qu'aucune partie n'a rapporté de points. La clé du record est celle
+    // que le jeu passe à `finish` : son préfixe, sauf pour quatre jeux plus anciens.
+    const BEST_KEYS = { lexgame: 'lexicon', gemgame: 'gemara', trgame: 'transmission', dailygame: 'daily' };
+    function coverBest(p) {
+        const box = $(p + '-best');
+        if (!box) return;
+        const best = bestOf(BEST_KEYS[p] || p);
+        toolClear(box);
+        box.classList.toggle('hidden', !(best > 0));
+        if (!(best > 0)) return;
+        const n = document.createElement('b');
+        n.textContent = String(best);
+        box.appendChild(n);
+        box.appendChild(document.createTextNode(t('arcade.record_label')));
+        box.setAttribute('aria-label', t('arcade.best', { score: best }));
+    }
+
+    // La progression en segments (`-steps`) : un segment par question, vert ou rouge une fois répondue (`results`), bleu pour la question en cours.
+    // `boxId` : un autre ruban (le rappel de l'écran de fin, `-over-steps`).
+    function steps(p, g, boxId) {
+        const box = $(boxId || p + '-steps');
+        if (!box) return;
+        const total = g && g.questions ? g.questions.length : 0;
+        box.classList.toggle('hidden', !(total > 1 && total <= 40));
+        if (!(total > 1 && total <= 40)) return;
+        if (box.childElementCount !== total) {
+            toolClear(box);
+            for (let i = 0; i < total; i++) box.appendChild(document.createElement('i'));
+        }
+        const results = Array.isArray(g.results) ? g.results : [];
+        [...box.children].forEach((seg, i) => {
+            const r = results[i];
+            seg.className = r ? (r.right ? 'is-right' : 'is-wrong') : (i === g.index ? 'is-current' : '');
+        });
     }
 
     // « Question 3 sur 10 — 200 points ».
     function status(p, g) {
+        steps(p, g);
         if (g.practice) {
             // L'entraînement n'a pas de score : on compte les bonnes réponses du premier coup.
             $(p + '-status').textContent = t(p + '.practice_status', { n: g.index + 1, total: g.questions.length, found: g.found });
@@ -46,14 +98,28 @@ const QuizUI = (function () {
             if (d.lang === 'he') { btn.lang = 'he'; btn.dir = 'rtl'; btn.classList.add('lexgame-option-he'); }
             if (d.lang === 'num') btn.classList.add('lexgame-option-num');
             btn.dataset.choice = String(i);
-            btn.appendChild(document.createTextNode(d.label));
+            // Trois réponses ou plus, en français : une lettre devant chacune (A, B, C…), le texte aligné à gauche.
+            const lettered = q.options.length >= 3 && q.options.length <= 6 && d.lang !== 'he' && d.lang !== 'num';
+            let text = btn;
+            if (lettered) {
+                btn.classList.add('has-letter');
+                const letter = document.createElement('span');
+                letter.className = 'quiz-letter';
+                letter.setAttribute('aria-hidden', 'true');
+                letter.textContent = String.fromCharCode(65 + i);
+                btn.appendChild(letter);
+                text = document.createElement('span');
+                text.className = 'quiz-option-text';
+                btn.appendChild(text);
+            }
+            text.appendChild(document.createTextNode(d.label));
             // Le nom en lettres hébraïques sous le nom latin (quand la réponse en a un qui ne trahit pas la question).
             if (d.he) {
                 const he = document.createElement('span');
                 he.className = 'he';
                 he.lang = 'he'; he.dir = 'rtl';
                 he.textContent = d.he;
-                btn.appendChild(he);
+                text.appendChild(he);
             }
             btn.setAttribute('aria-label', t(p + '.option_aria', { n: i + 1, label: d.label }));
             btn.onclick = () => onPick(i);
@@ -107,9 +173,31 @@ const QuizUI = (function () {
         if (replay) replay.classList.add('hidden');
         const ranking = $(p + '-over-ranking');
         if (ranking) ranking.classList.add('hidden');
+        const before = bestOf(bestKey);
         const best = arcadeRecord(bestKey, g.score);
         phase(p, 'over');
-        $(p + '-over-text').textContent = t(p + '.found', { found: g.found, total: g.questions.length, score: g.score }) + ' ' + t('arcade.best', { score: best[bestKey] });
+        const card = $(p + '-over-card');
+        if (card) {
+            // La carte de résultat : le score en grand, la phrase du jeu, le record (ou « Nouveau record ! »), le rappel des réponses.
+            const score = $(p + '-over-score');
+            toolClear(score);
+            const n = document.createElement('b');
+            n.textContent = String(g.score);
+            score.appendChild(n);
+            score.appendChild(document.createTextNode(' ' + t('arcade.points_label')));
+            score.classList.remove('hidden');
+            $(p + '-over-text').textContent = t(p + '.found', { found: g.found, total: g.questions.length, score: g.score });
+            const record = g.score > 0 && g.score > before;
+            card.classList.toggle('is-record', record);
+            const bestLine = $(p + '-over-best');
+            bestLine.textContent = record ? t('arcade.new_record') : t('arcade.best', { score: best[bestKey] });
+            bestLine.classList.remove('hidden');
+            steps(p, g, p + '-over-steps');
+            // `steps` allume la question « en cours » : la partie est finie, il n'y en a plus.
+            [...$(p + '-over-steps').children].forEach(seg => seg.classList.remove('is-current'));
+        } else {
+            $(p + '-over-text').textContent = t(p + '.found', { found: g.found, total: g.questions.length, score: g.score }) + ' ' + t('arcade.best', { score: best[bestKey] });
+        }
         // Le résumé de la progression (points d'expérience, série, badges) : js/app/progress.js enregistre la partie, qui est terminée. L'écran de fin de certains jeux n'a pas de ligne
         // pour lui : elle est créée. `g.maxScore` : le total possible quand les points varient (le Quiz de la paracha : 100, 200 ou 300 selon le niveau choisi).
         const gain = typeof progressRecord === 'function' ? progressRecord(p, g.score, g.maxScore || g.questions.length * 100) : '';
@@ -120,7 +208,25 @@ const QuizUI = (function () {
             $(p + '-over-text').insertAdjacentElement('afterend', prog);
         }
         // « Défi du jour enregistré. · +20 points » : le point final d'une phrase suivie du résumé est retiré.
-        prog.textContent = gain && progressText ? String(progressText).replace(/\.\s*$/, '') + ' · ' + gain : [progressText, gain].filter(Boolean).join(' · ');
+        const summary = gain && progressText ? String(progressText).replace(/\.\s*$/, '') + ' · ' + gain : [progressText, gain].filter(Boolean).join(' · ');
+        // Sur l'écran de fin refait, chaque gain (expérience, série, badge…) a sa ligne.
+        if (card) {
+            toolClear(prog);
+            summary.split(' · ').filter(Boolean).forEach(part => {
+                const line = document.createElement('span');
+                line.className = 'game-gain';
+                line.textContent = part;
+                prog.appendChild(line);
+            });
+        } else prog.textContent = summary;
+    }
+
+    // Le record enregistré d'un jeu (0 s'il n'y en a pas), lu sans rien écrire.
+    function bestOf(key) {
+        try {
+            const raw = JSON.parse(localStorage.getItem('torahaxe_best_v1'));
+            return raw && Number(raw[key]) || 0;
+        } catch (e) { return 0; }
     }
 
     // La barre de progression des jeux à mémoire (« 47 mots sur 107 maîtrisés »).
@@ -165,6 +271,9 @@ const QuizUI = (function () {
         $(p + '-timer-fill').style.width = Math.round(100 * Math.max(0, left) / ms) + '%';
         bar.classList.toggle('is-low', left <= 2500);
         const seconds = Math.ceil(Math.max(0, left) / 1000);
+        // L'anneau du chrono (dans l'en-tête de la partie) : la part restante et le nombre de secondes, lus par le style.
+        bar.style.setProperty('--left', String(Math.max(0, left) / ms));
+        bar.dataset.s = String(seconds);
         bar.setAttribute('aria-valuemax', String(Math.ceil(ms / 1000)));
         bar.setAttribute('aria-valuenow', String(seconds));
         bar.setAttribute('aria-valuetext', t(p + '.time_left', { n: seconds }));
@@ -227,15 +336,24 @@ const QuizUI = (function () {
         if (set) multiLast[p] = set;
     }
 
+    // La couleur de chaque joueur (sa pastille dans les réglages, puis sur l'écran « passez le téléphone ») : six teintes bien distinctes, lisibles en clair et en sombre.
+    const PLAYER_COLORS = ['#2a5db0', '#c9732a', '#1e8e3e', '#9a2e64', '#6b4fb8', '#b8860b'];
+    const multiSetters = {};   // jeu → (à plusieurs ?) : bascule la bande « Seul | À plusieurs » des réglages
+
     function multiNamesDraw(p, count) {
         const box = $(p + '-multi-names');
         const saved = multiPrefs().names;
         const typed = [...box.querySelectorAll('input')].map(i => i.value);
         toolClear(box);
         for (let i = 0; i < count; i++) {
-            const input = multiNode('input', 'tool-input', { type: 'text', maxlength: String(20), autocomplete: 'off', placeholder: t('multi.name_placeholder', { n: i + 1 }), 'aria-label': t('multi.name_aria', { n: i + 1 }) });
+            const row = multiNode('label', 'multi-row');
+            const dot = multiNode('span', 'multi-dot', { 'aria-hidden': 'true' });
+            dot.style.background = PLAYER_COLORS[i % PLAYER_COLORS.length];
+            const input = multiNode('input', 'multi-name', { type: 'text', maxlength: String(20), autocomplete: 'off', placeholder: t('multi.name_placeholder', { n: i + 1 }), 'aria-label': t('multi.name_aria', { n: i + 1 }) });
             input.value = typed[i] !== undefined ? typed[i] : (saved[i] || '');
-            box.appendChild(input);
+            row.appendChild(dot);
+            row.appendChild(input);
+            box.appendChild(row);
         }
     }
 
@@ -243,6 +361,8 @@ const QuizUI = (function () {
         const holder = $(p + '-multi-count');
         [...holder.children].forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.count) === count ? 'true' : 'false'));
         multiNamesDraw(p, count);
+        const go = $(p + '-multi-go');
+        if (go) go.textContent = t('multi.go_n', { n: count });
     }
 
     function multiGo(p) {
@@ -251,37 +371,52 @@ const QuizUI = (function () {
         multiStartWith(p, names);
     }
 
-    // Ajoute aux réglages du jeu `p` le bouton « Jouer à plusieurs » et son panneau (nombre de joueurs, noms). Sans effet si le jeu n'a pas d'écran de réglages ou l'a déjà.
+    // Ajoute aux réglages du jeu `p` la bande « Seul | À plusieurs » (sous la couverture) et le panneau des joueurs : le nombre (2 à 6, sur une ligne) et un nom
+    // par joueur, chacun avec sa couleur. Dans la barre d'action, « Jouer » cède la place à « Commencer à N » quand « À plusieurs » est choisi. Sans effet si le
+    // jeu n'a pas d'écran de réglages ou l'a déjà.
     function multiMount(p) {
         const setup = $(p + '-setup');
         if (!setup || $(p + '-multi')) return;
-        const open = multiNode('button', 'btn btn-secondary', { type: 'button', id: p + '-multi-open' }, t('multi.button'));
-        open.setAttribute('data-i18n', 'multi.button');
+        const start = setup.querySelector('button[onclick^="' + p + 'Start"]');
+        const mode = multiNode('div', 'tool-tabs game-mode', { id: p + '-mode', role: 'group', 'data-n': '2', 'aria-label': t('multi.mode_aria'), 'data-i18n-attr': 'aria-label:multi.mode_aria' });
+        const solo = multiNode('button', 'tool-tab', { type: 'button', id: p + '-mode-solo', 'aria-pressed': 'true', 'data-i18n': 'multi.solo' }, t('multi.solo'));
+        const together = multiNode('button', 'tool-tab', { type: 'button', id: p + '-multi-open', 'aria-pressed': 'false', 'data-i18n': 'multi.together' }, t('multi.together'));
+        mode.appendChild(solo);
+        mode.appendChild(together);
         const panel = multiNode('div', 'multi-panel hidden', { id: p + '-multi' });
-        const help = multiNode('p', 'tool-small', { 'data-i18n': 'multi.help' }, t('multi.help'));
-        const count = multiNode('div', 'tool-tabs', { id: p + '-multi-count', role: 'group', 'data-n': String(QuizCore.MAX_PLAYERS - QuizCore.MIN_PLAYERS + 1), 'data-i18n-attr': 'aria-label:multi.count_aria' });
+        const list = multiNode('div', 'multi-list');
+        const head = multiNode('div', 'multi-row multi-row-head');
+        head.appendChild(multiNode('span', 'multi-label', { 'data-i18n': 'multi.players' }, t('multi.players')));
+        const count = multiNode('div', 'multi-count', { id: p + '-multi-count', role: 'group', 'aria-label': t('multi.count_aria'), 'data-i18n-attr': 'aria-label:multi.count_aria' });
         for (let n = QuizCore.MIN_PLAYERS; n <= QuizCore.MAX_PLAYERS; n++) {
-            const b = multiNode('button', 'tool-tab', { type: 'button', 'data-count': String(n), 'aria-pressed': 'false' }, String(n));
+            const b = multiNode('button', 'multi-count-btn', { type: 'button', 'data-count': String(n), 'aria-pressed': 'false' }, String(n));
             b.onclick = () => multiCountPick(p, n);
             count.appendChild(b);
         }
-        const names = multiNode('div', 'multi-names', { id: p + '-multi-names' });
-        const go = multiNode('button', 'btn', { type: 'button', id: p + '-multi-go', 'data-i18n': 'multi.go' }, t('multi.go'));
+        head.appendChild(count);
+        list.appendChild(head);
+        list.appendChild(multiNode('div', 'multi-names', { id: p + '-multi-names' }));
+        panel.appendChild(list);
+        panel.appendChild(multiNode('p', 'tool-small multi-help', { 'data-i18n': 'multi.help' }, t('multi.help')));
+        const go = multiNode('button', 'btn hidden', { type: 'button', id: p + '-multi-go' }, t('multi.go_n', { n: multiPrefs().count }));
         go.onclick = () => multiGo(p);
-        [help, count, names, go].forEach(n => panel.appendChild(n));
-        open.onclick = () => {
-            panel.classList.toggle('hidden');
-            if (!panel.classList.contains('hidden')) multiCountPick(p, multiPrefs().count);
+        const dock = $(p + '-dock');
+        if (dock) dock.appendChild(go); else panel.appendChild(go);
+        const set = on => {
+            solo.setAttribute('aria-pressed', on ? 'false' : 'true');
+            together.setAttribute('aria-pressed', on ? 'true' : 'false');
+            panel.classList.toggle('hidden', !on);
+            go.classList.toggle('hidden', !on);
+            if (start) start.classList.toggle('hidden', on);
+            if (on) multiCountPick(p, multiPrefs().count);
         };
-        const start = setup.querySelector('button[onclick^="' + p + 'Start"]');
-        // « Jouer » et « Jouer à plusieurs » côte à côte sur une même ligne ; le panneau s'ouvre dessous.
-        const row = multiNode('div', 'multi-actions');
-        if (start && start.parentNode === setup) {
-            setup.insertBefore(row, start);
-            row.appendChild(start);
-            row.appendChild(open);
-            setup.insertBefore(panel, row.nextSibling);
-        } else { setup.appendChild(open); setup.appendChild(panel); }
+        multiSetters[p] = set;
+        solo.onclick = () => set(false);
+        together.onclick = () => set(true);
+        const cover = setup.querySelector('.game-cover');
+        const after = cover && cover.parentNode === setup ? cover.nextSibling : setup.firstChild;
+        setup.insertBefore(mode, after);
+        setup.insertBefore(panel, mode.nextSibling);
     }
 
     // L'écran « passez le téléphone » : plein écran, le nom du joueur, les points de chacun, un bouton. Le chrono retenu repart à ce moment-là.
@@ -300,7 +435,11 @@ const QuizUI = (function () {
         const cur = QuizCore.currentPlayer(g);
         const card = multiNode('div', 'multi-gate-card');
         card.appendChild(multiNode('p', 'multi-gate-lead', {}, t('multi.pass_to')));
-        card.appendChild(multiNode('p', 'multi-gate-name', { id: 'multi-gate-name' }, cur.name));
+        const name = multiNode('p', 'multi-gate-name', { id: 'multi-gate-name' }, cur.name);
+        const dot = multiNode('span', 'multi-dot', { 'aria-hidden': 'true' });
+        dot.style.background = PLAYER_COLORS[Math.max(0, g.multi.players.indexOf(cur)) % PLAYER_COLORS.length];
+        name.insertBefore(dot, name.firstChild);
+        card.appendChild(name);
         card.appendChild(multiNode('p', 'tool-small', {}, t('multi.turn_info', { n: g.index + 1, total: g.questions.length })));
         card.appendChild(multiNode('p', 'multi-gate-scores', {}, g.multi.players.map(pl => t('multi.scoreboard', { name: pl.name, score: pl.score })).join(' · ')));
         const ready = multiNode('button', 'btn', { type: 'button', id: 'multi-gate-ready' }, t('multi.ready'));
@@ -327,21 +466,40 @@ const QuizUI = (function () {
         const st = QuizCore.standings(g);
         phase(p, 'over');
         $(p + '-over-text').textContent = st.tie ? t('multi.tie', { names: st.winners.join(', ') }) : t('multi.winner', { name: st.winners[0] });
+        const card = $(p + '-over-card');
+        if (card) card.classList.add('is-multi');
         const prog = $(p + '-over-progress');
         if (prog) prog.textContent = '';
         const over = $(p + '-over');
         let list = $(p + '-over-ranking');
         if (!list) {
             list = multiNode('ol', 'multi-ranking', { id: p + '-over-ranking', 'aria-label': t('multi.ranking_aria') });
-            $(p + '-over-text').insertAdjacentElement('afterend', list);
+            (card || $(p + '-over-text')).insertAdjacentElement('afterend', list);
         }
         list.classList.remove('hidden');
         toolClear(list);
-        st.rows.forEach(r => list.appendChild(multiNode('li', r.rank === 1 ? 'is-first' : '', {}, t('multi.ranking_line', { rank: r.rank, name: r.name, score: r.score, found: t(r.found === 1 ? 'multi.found_one' : 'multi.found_many', { n: r.found }) }))));
+        // Une ligne par joueur : son rang, sa couleur, son nom, puis ses points et ses bonnes réponses à droite. Le texte entier reste lu d'un trait (aria-label).
+        st.rows.forEach(r => {
+            const found = t(r.found === 1 ? 'multi.found_one' : 'multi.found_many', { n: r.found });
+            const li = multiNode('li', r.rank === 1 ? 'is-first' : '', { 'aria-label': t('multi.ranking_line', { rank: r.rank, name: r.name, score: r.score, found: found }) });
+            li.appendChild(multiNode('span', 'multi-rank', { 'aria-hidden': 'true' }, r.rank === 1 ? '🏆' : String(r.rank)));
+            const dot = multiNode('span', 'multi-dot', { 'aria-hidden': 'true' });
+            const index = g.multi.players.findIndex(pl => pl.name === r.name);
+            dot.style.background = PLAYER_COLORS[Math.max(0, index) % PLAYER_COLORS.length];
+            li.appendChild(dot);
+            li.appendChild(multiNode('span', 'multi-rank-name', { 'aria-hidden': 'true' }, r.name));
+            const right = multiNode('span', 'multi-rank-score', { 'aria-hidden': 'true' }, t('multi.points', { score: r.score }));
+            right.appendChild(multiNode('small', '', {}, found));
+            li.appendChild(right);
+            list.appendChild(li);
+        });
+        // À plusieurs, la barre du bas propose « Rejouer à plusieurs » à la place du « Rejouer » d'une partie seul.
+        const dock = $(p + '-over-dock');
+        if (dock) [...dock.querySelectorAll('.over-replay')].forEach(b => b.classList.add('hidden'));
         let again = $(p + '-over-multi');
         if (!again) {
-            again = multiNode('button', 'btn btn-secondary', { type: 'button', id: p + '-over-multi' }, t('multi.replay'));
-            over.appendChild(again);
+            again = multiNode('button', dock ? 'btn' : 'btn btn-secondary', { type: 'button', id: p + '-over-multi' }, t('multi.replay'));
+            (dock || over).appendChild(again);
         }
         again.classList.remove('hidden');
         again.onclick = () => multiStartWith(p, multiLast[p] || g.multi.players.map(pl => pl.name));
