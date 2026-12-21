@@ -96,3 +96,8 @@ Ordre de recherche (changé) : forme vocalisée → glossaire de la Michna en é
 3. Dictionnaire biblique ; puis pluriel -ין lu comme -ים.
 4. Reste du glossaire : préfixes retirés, puis squelette sans י/ו (voyelle de base exigée, radical d'au moins 3 lettres).
 5. Mot sans préfixes cherché dans la Bible ; puis Guémara, Siddour, mots voisins.
+
+## D. Faux amis, passes 3 et 4 (mots plus rares) — à valider
+
+Une centaine d'entrées vocalisées de plus (sections « troisième passe » et « quatrième passe » de `js/michnaLexiconData.js`). Mots les plus importants à relire : מִינִים (hérétiques), מֵחַם (bouilloire), מָשְׁכוּ (ils ont tiré : acquisition par meshikha), מָבוֹי (ruelle), שְׁפִיר (placenta), מַלְוֶה (prêteur), הֶבְקֵר (bien abandonné), הַוֶּשֶׁט (œsophage), מֵאוּן (refus), מוֹכִין (bourre), מַפְשִׁיטִין (qui écorchent), חֵרְשׁוֹת (sourdes-muettes), מֻקְצֶה, מֻדָּר / מוּפָר, כוֹר, דּוּכָן, מַחֲרִים, מַפְטִירִין.
+Les autres sont des formes grammaticales simples (ses frères, son père, ses voisins, etc.).
