@@ -248,7 +248,13 @@ function quoteBuildSheet(c) {
     }
     const fr = hEl('p', 'quote-fr');
     appendLinkedText(fr, quoteQuoted(c.fr), 'screen-main');   // le verset cité s'ouvre dans le Tanakh (la fiche est un voile cliquable, que l'analyse automatique des liens ignore)
-    fr.addEventListener('click', ev => { if (ev.target.closest('.cmd-link')) quoteCloseSheet(true); }, true);   // la fiche se ferme avant l'ouverture du lecteur
+    let fromList = false;
+    fr.addEventListener('click', ev => { if (ev.target.closest('.cmd-link')) { fromList = quoteFromList; quoteCloseSheet(true); } }, true);   // la fiche se ferme avant l'ouverture du lecteur…
+    fr.addEventListener('click', ev => {   // … et le retour du lecteur la rouvre (le lien a déjà ouvert l'outil : l'action est posée après)
+        if (!ev.target.closest('.cmd-link')) return;
+        const tool = ['tanakh', 'talmud', 'michna'].find(id => toolReturns[id] === 'screen-main' && !document.getElementById(TOOL_SCREENS[id]).classList.contains('hidden'));
+        if (tool) toolReturnActions[tool] = () => { quoteFromList = fromList; quoteBuildSheet(c); openModal('modal-quote'); const box = document.querySelector('#modal-quote .modal-content'); if (box) box.scrollTop = 0; };
+    });
     body.appendChild(fr);
     if (c.fidelite === 'resume') body.appendChild(hEl('p', 'quote-note', t('quote.resume_note')));
     body.appendChild(quoteSection(t('quote.context'), c.contexte));

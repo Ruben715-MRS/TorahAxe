@@ -16,6 +16,8 @@ const TOOL_SCREENS = {
     specialReadings: 'screen-tool-readings', messiah: 'screen-tool-messiah', kabbale: 'screen-tool-kabbale', chemirat: 'screen-tool-chemirat', sefarim: 'screen-tool-sefarim', saved: 'screen-tool-saved', shortcuts: 'screen-tool-shortcuts'
 };
 const toolReturns = {};
+// Une action à faire au retour d'un outil (rouvrir la fiche d'où l'on est parti, par exemple) ; elle ne vaut que pour le prochain retour, et l'ouverture suivante de l'outil l'annule.
+const toolReturnActions = {};
 
 function toolEl(id) { return document.getElementById(id); }
 
@@ -199,6 +201,7 @@ function toolResult(container, lines) {
 // Ouvre un outil. `from` : l'écran à retrouver au retour (toujours l'accueil, sauf si précisé autrement).
 function openTool(id, from) {
     toolReturns[id] = from || 'screen-main';
+    delete toolReturnActions[id];
     showScreen(TOOL_SCREENS[id], 'forward');
     const init = {
         biblical: toolBiblicalInit, measures: toolMeasuresInit, commandments: toolCommandmentsInit,
@@ -215,6 +218,9 @@ function openTool(id, from) {
 function toolBack(id) {
     const destination = toolReturns[id] || 'screen-main';
     showScreen(destination, 'back');
+    const again = toolReturnActions[id];
+    delete toolReturnActions[id];
+    if (again) again();
     if (destination === 'screen-tool-kotel') toolKotelInit();
     if (destination === 'screen-tool-tefilin') toolTefilinInit();    // revenu des Horaires ou du Siddour : la caméra s'est arrêtée en partant
     if (destination === 'screen-tool-saved') toolSavedInit();
