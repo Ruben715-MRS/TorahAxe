@@ -1,12 +1,17 @@
 // =========================================================================
 // === TORAHAXE — LE DICTIONNAIRE AU TOUCHER DE LA MICHNA (recherche, sans DOM) ===
 // =========================================================================
+// Le glossaire de la Michna (js/michnaLexiconData.js) donne le sens, DANS LA MICHNA, des mots techniques que ni la Bible ni la Guémara ne couvrent (ustensiles de Kelim, impuretés
+// de Oholot, travaux du Chabbat…). Format d'une ligne : formes | mot vocalisé | transcription | nature | sens (séparés par « / ») | remarque (facultative).
 // La Michna est écrite en hébreu rabbinique : le dictionnaire hébreu de la Bible (js/lexiconCore.js) ne connaît pas des mots aussi courants que חַיָּב (« tenu de, redevable »),
 // פָּטוּר (« exempt ») ou טָמֵא dans leur sens michnaïque. Le toucher d'un mot de la Michna (js/app/reader-lookup.js) cherche donc dans cet ordre :
 //   1. le dictionnaire biblique, comme avant : s'il connaît le mot (écriture exacte ou forme), sa fiche est inchangée ;
-//   2. sinon le dictionnaire de la Guémara (js/gemaraCore.js), qui compte les mots de l'hébreu rabbinique ;
-//   3. sinon le glossaire du Siddour (js/siddurLexiconCore.js), qui a aussi des mots de la Michna ;
-//   4. sinon ce que le dictionnaire biblique propose de plus proche (mots voisins), ou rien.
+//   2. sinon le pluriel en -ין (יוֹשְׁבִין) lu comme le pluriel en -ים (יוֹשְׁבִים) du dictionnaire biblique ;
+//   3. sinon le glossaire de la Michna (js/michnaLexiconData.js) ;
+//   3b. sinon le mot sans ses préfixes collés (וְהַ, מִבַּ…), cherché dans le dictionnaire biblique ;
+//   4. sinon le dictionnaire de la Guémara (js/gemaraCore.js), qui compte les mots de l'hébreu rabbinique ;
+//   5. sinon le glossaire du Siddour (js/siddurLexiconCore.js), qui a aussi des mots de la Michna ;
+//   6. sinon ce que le dictionnaire biblique propose de plus proche (mots voisins), ou rien.
 // Écriture défective : la Michna vocalisée écrit חַיָּבִין (un seul י) là où la Guémara écrit חַיָּיבִין. Les deux dictionnaires sont donc comparés SANS les lettres י et ו
 // (le squelette consonantique), l'écriture exacte passant toujours avant. Le squelette n'est utilisé que si le mot compte au moins trois lettres, et seulement quand le mot
 // n'est pas déjà connu tel quel : ainsi une collision (חוֹב « dette » et חַיָּב « tenu » ont le même squelette) montre les deux fiches, sans rien deviner de plus.
@@ -15,13 +20,14 @@
 // (he, tr, fr, note, root, level) marquée `gemara: true` et portant sa catégorie (`cat`) pour que l'écran l'étiquette.
 
 (function (root, factory) {
-    if (typeof module === 'object' && typeof module.exports === 'object') module.exports = factory(require('./gemaraCore.js'), require('./lexiconCore.js'), require('./siddurLexiconCore.js'));
-    else root.MichnaLexicon = factory(root.GemaraCore, root.LexiconCore, root.SiddurLexicon);
-})(typeof self !== 'undefined' ? self : this, function (Gemara, Lexicon, Siddur) {
+    if (typeof module === 'object' && typeof module.exports === 'object') module.exports = factory(require('./gemaraCore.js'), require('./lexiconCore.js'), require('./siddurLexiconCore.js'), require('./michnaLexiconData.js'));
+    else root.MichnaLexicon = factory(root.GemaraCore, root.LexiconCore, root.SiddurLexicon, root.MichnaLexiconData);
+})(typeof self !== 'undefined' ? self : this, function (Gemara, Lexicon, Siddur, Data) {
     'use strict';
 
     var norm = Lexicon.normalizeHebrew;
     var MAX = 4;
+    var PREFIX_LETTERS = 'ובהלכמשד';
 
     function skeleton(key) { return key.replace(/[יו]/g, ''); }
 
@@ -70,11 +76,75 @@
         return { id: 'g' + e.id, gemara: true, he: e.he, tr: e.tr, cat: e.cat, pos: null, fr: e.fr, note: e.note || null, root: e.root || null, level: 0, tier: e.tier };
     }
 
+    // --- Le glossaire de la Michna ---------------------------------------------------------------------------------------------------------------
+    var ENTRIES = [];
+    var GEXACT = {};
+    var GBONE = {};
+    function addTo(map, k, e) { var list = map[k] = map[k] || []; if (list.indexOf(e) < 0) list.push(e); }
+    String(Data.TEXT).split('\n').forEach(function (raw) {
+        var line = raw.trim();
+        if (!line || line.charAt(0) === '#') return;
+        var f = line.split('|').map(function (x) { return x.trim(); });
+        if (f.length < 5) return;
+        var e = {
+            id: 'm' + ENTRIES.length, michna: true, forms: f[0].split(/\s+/).map(norm).filter(Boolean), he: f[1], tr: f[2], pos: f[3],
+            fr: f[4].split(' / ').map(function (x) { return x.trim(); }).filter(Boolean), note: f[5] || null, root: null, level: 0
+        };
+        ENTRIES.push(e);
+        e.forms.forEach(function (k) {
+            addTo(GEXACT, k, e);
+            var b = skeleton(k);
+            if (b.length >= 3) addTo(GBONE, b, e);
+        });
+    });
+
+    // Les entrées du glossaire pour un mot : écriture exacte, puis avec un ou deux préfixes retirés, puis même squelette (sans י ni ו).
+    function glossaryOwn(key) {
+        var vs = variants(key);
+        var i, hit;
+        for (i = 0; i < vs.length; i++) if ((hit = GEXACT[vs[i]])) return hit.slice();
+        for (i = 0; i < vs.length; i++) {
+            var b = vs[i].length >= 3 ? skeleton(vs[i]) : '';
+            if (b.length >= 3 && (hit = GBONE[b])) return hit.slice();
+        }
+        return [];
+    }
+
+    // Le pluriel en -ין de l'hébreu rabbinique (יוֹשְׁבִין) est le pluriel en -ים de la Bible (יוֹשְׁבִים) : on cherche celui-ci si le mot tel quel n'a rien donné.
+    function pluralAsBiblical(word) {
+        var re = /(י[\u0591-\u05C7]*)ן([\u0591-\u05C7]*)$/;
+        if (!re.test(word)) return null;
+        var found = Lexicon.lookup(String(word).replace(re, '$1ם$2'));
+        return found && found.direct.length ? found : null;
+    }
+
+    // Le mot sans un ou deux préfixes collés (וּבַ, מִבַּ, שֶׁהַ…), cherché dans le dictionnaire biblique : seulement si le reste a au moins trois lettres.
+    function bareBiblical(word) {
+        var rest = String(word);
+        for (var n = 0; n < 2; n++) {
+            var m = /^[^א-ת]*([א-ת])[\u0591-\u05C7]*/.exec(rest);
+            if (!m || PREFIX_LETTERS.indexOf(m[1]) < 0) return null;
+            rest = rest.slice(m[0].length);
+            if (norm(rest).length < 3) return null;
+            var found = Lexicon.lookup(rest);
+            if (found && found.direct.length) return found;
+            var plural = pluralAsBiblical(rest);
+            if (plural) return plural;
+        }
+        return null;
+    }
+
     function lookup(word) {
         var key = norm(word);
         if (!key) return null;
         var bib = Lexicon.lookup(word);
         if (bib && bib.direct.length) return bib;
+        var plural = pluralAsBiblical(word);
+        if (plural) return { word: word, key: key, direct: plural.direct, moreDirect: plural.moreDirect, near: [] };
+        var mine = glossaryOwn(key);
+        if (mine.length) return { word: word, key: key, direct: mine.slice(0, MAX), moreDirect: Math.max(0, mine.length - MAX), near: [] };
+        var bare = bareBiblical(word);
+        if (bare) return { word: word, key: key, direct: bare.direct, moreDirect: bare.moreDirect, near: [] };
         var own = gemaraOwn(key);
         if (own.length) return { word: word, key: key, direct: own.slice(0, MAX).map(asEntry), moreDirect: Math.max(0, own.length - MAX), near: [] };
         var sid = Siddur.own(word);
@@ -82,5 +152,5 @@
         return bib;
     }
 
-    return { lookup: lookup, own: gemaraOwn, skeleton: skeleton };
+    return { lookup: lookup, own: gemaraOwn, glossary: glossaryOwn, ENTRIES: ENTRIES, skeleton: skeleton };
 });

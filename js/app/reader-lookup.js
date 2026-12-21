@@ -176,7 +176,7 @@ function readerLookupOpen(id, word, range, place) {
     const morphBook = cfg.morph ? readerLookupMorphBook() : null;
     const scope = morphBook && READER_LOOKUP_TORAH.indexOf(morphBook) < 0 ? 'tanakh' : null;
     // (La Michna a son propre `lookup` mais garde les règles des suffixes, sauf pour un mot que seuls la Guémara ou le Siddour connaissent.)
-    const ownOnly = found.direct.length > 0 && found.direct.every(e => e.siddur || e.gemara);
+    const ownOnly = found.direct.length > 0 && found.direct.every(e => e.siddur || e.gemara || e.michna);
     if (!cfg.lookup || (cfg.suffixes && !ownOnly)) {
         const morphData = cfg.morph && morphBook ? readerLookupMorphData[morphBook] : null;
         const morph = morphData && typeof LexiconMorph !== 'undefined' ? LexiconMorph.analyze(word, morphData, place) : null;
@@ -203,7 +203,7 @@ function readerLookupOpen(id, word, range, place) {
     if (!forms && !found.direct.length && !found.near.length) body.appendChild(readerLookupNode('p', 'tool-small', t(cfg.noneKey)));
     // « Ouvrir dans le dictionnaire » mène au dictionnaire biblique : inutile pour un mot que seul le glossaire du Siddour connaît.
     const openBtn = sheet.querySelector('.action-btn-wide');
-    if (openBtn) openBtn.hidden = forms ? !forms.some(f => f.entry) : found.direct.length > 0 && found.direct.every(e => e.siddur || e.gemara);
+    if (openBtn) openBtn.hidden = forms ? !forms.some(f => f.entry) : found.direct.length > 0 && found.direct.every(e => e.siddur || e.gemara || e.michna);
     motionEnter(sheet);
     sheet.hidden = false;
     sheet.scrollTop = 0;

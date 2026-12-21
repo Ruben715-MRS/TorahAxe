@@ -41,3 +41,30 @@ test('Michna : le squelette ne sert que pour un mot d\'au moins trois lettres', 
     assert.strictEqual(M.skeleton('חיבינ'), 'חבנ');
     assert.deepStrictEqual(M.own('בו'), []);
 });
+
+test('glossaire de la Michna : chaque entrée est complète et aucune forme n\'est en double', () => {
+    assert.ok(M.ENTRIES.length >= 100);
+    const by = {};
+    M.ENTRIES.forEach(e => {
+        assert.ok(e.he && e.tr && e.pos && e.fr.length && e.forms.length, JSON.stringify(e));
+        e.forms.forEach(f => {
+            assert.match(f, /^[א-ת]{2,}$/, e.he + ' : forme « ' + f + ' »');
+            (by[f] = by[f] || []).push(e.he);
+        });
+    });
+    Object.keys(by).forEach(f => assert.strictEqual(new Set(by[f]).size, 1, 'forme ' + f + ' dans deux entrées : ' + by[f].join(' | ')));
+});
+
+test('glossaire de la Michna : sens donnés aux mots touchés', () => {
+    assert.strictEqual(first('מַאֲהִיל').michna, true);
+    assert.ok(first('וְהַקְּדֵרָה').fr.indexOf('marmite / pot de cuisson') < 0 && first('וְהַקְּדֵרָה').fr[0].startsWith('marmite'));
+    assert.ok(first('טֻמְאוֹת').fr[0].startsWith('impuretés'));
+    assert.ok(first('שִׁעוּרָן').fr[0].startsWith('mesure'));
+    assert.ok(first('הַצְּדָדִין').fr[0] === 'côté');
+});
+
+test('Michna : le pluriel en -ין est lu comme le pluriel en -ים du dictionnaire biblique', () => {
+    const e = first('מַלְאָכִין');
+    assert.ok(e, 'מַלְאָכִין');
+    assert.ok(e.fr.join(' ').length > 0);
+});
