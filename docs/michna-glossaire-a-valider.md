@@ -77,3 +77,12 @@ Règles de recherche (risque de fausse piste) :
 - **Termes techniques** : תּוֹלָה / תּוֹלֶה (Sota, Nidda), מַפְסֶקֶת (Negaim), הַפּוֹרֵחַ (Houllin), כְּרִיכוֹת (Bava Batra), הַמַּעֲטָן (Maasrot), קְנָאוֹת (Menachot), בַּקָּלְבּוֹן (Shekalim), בְרוֹקָה (Bava Batra), מְסֹאָבוֹת (Tevoul Yom).
 - **Noms propres** : הַרְכִּינַס (Edouyot), אַנְטִיגְנוֹס (Bekhorot), נְחוּנְיָא (Edouyot), פַּפְּיַס (Edouyot), חִסְמָא (Negaim), חֲלַפְתָּא, חֲכִינַאי, דּוֹסְתַּאי, נִתַּאי, אַרְבֵּלִי (Avot).
 - **Références de citation** : des numéros de chapitre entre parenthèses, comme « (ויקרא כז) » ou « (דברי הימים א כט) », sont aussi touchables (« כז) », « כט) »…). Ce ne sont pas des mots : une idée serait de ne pas ouvrir de fiche sur un nombre hébraïque.
+
+## C. Faux amis corrigés par des formes vocalisées (à valider)
+
+Ces mots affichaient une fiche biblique sans rapport avec la Michna. Chacun est maintenant résolu par une forme vocalisée précise (le mot exact, avec ses voyelles). À relire : le sens donné, et le choix des voyelles.
+
+- **Très fréquents** : אֶלָּא (mais), מֵאִיר (Rabbi Méïr), מֻתָּר / מַתִּיר / הֻתַּר / הֶתֵּר (permis / qui permet), אוֹסֵר (qui interdit), שֶׁמָּא (de peur que), טֶפַח (palme), לָאו (non), שְׁתֵּי (deux de), אֵלּוּ (ceux-ci), חֻלִּין (profane), מְטַמֵּא (qui rend impur), מְשַׁלֵּם (qui paie), פָּטוּר / פּוֹטֵר (exempt / qui exempte), מֵת (mort), הוֹאִיל, כֵּיוָן (puisque), שׁוֹמֵעַ, שׁוֹגֵג, הַשֵּׁם, שֶׁבַע, וְגוֹ'…
+- **Moins fréquents** : עָלָי (sur moi), קִדּוּשִׁין (fiançailles), קִדֵּשׁ (il a consacré), הַפּוֹרֵשׁ (qui se sépare), הַגְּלִילִי (Galiléen), בִּטְבוּל (tevoul yom), חִבּוּר (jonction), אֵשֶׁת (épouse de), מוּעָד (bœuf averti), רֹבַע (quart), הַמִּשְׁתַּלֵּחַ (bouc émissaire), לְעוֹנַת, מְרַצֶּה, מֻעָטִין, מַזִּין, הֵפֵר, רִבִּית, בְּחֹל, אֻמָּנוּת, סְגַן, מוּסָף, מַקְדֵּחַ, מְדַלְּגִין, מָחוּק, etc. (liste complète : section « Faux amis, deuxième passe » de `js/michnaLexiconData.js`).
+
+Ordre de recherche (changé) : forme vocalisée → glossaire de la Michna en écriture exacte (voyelles compatibles) → dictionnaire biblique → reste du glossaire (préfixes, squelette) → Guémara → Siddour.

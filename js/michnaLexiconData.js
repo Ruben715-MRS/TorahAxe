@@ -558,6 +558,74 @@
 בּוֹנֶה בּוֹנִים | בּוֹנֶה | boné | participe | qui construit
 מְטַמֵּא מְטַמְּאִין מְטַמְּאִים מְטַמְּאָה | מְטַמֵּא | metamé | participe | qui rend impur / qui transmet l'impureté
 שֶׁיֵּשׁ שֶׁיֶּשׁ | יֵשׁ | yéch | locution | (ce) qui y a / qui existe
+# Faux amis, deuxième passe (formes vocalisées)
+עָלָי | עָלָי | alaï | préposition + suffixe | sur moi / à ma charge
+שֶׁבָּהֶן שֶׁבָּהֶם | שֶׁבָּהֶן | chébahén | locution | qui est en eux / ce qui est en elles
+קִדּוּשִׁין | קִדּוּשִׁין | qiddouchin | nom | fiançailles / acquisition de l'épouse (qiddouchin)
+קִדֵּשׁ קִדְּשָׁהּ קִדְּשׁוֹ קִדְּשׁוּ | קִדֵּשׁ | qiddéch | verbe | il a consacré / il a fiancé
+הַפּוֹרֵשׁ פּוֹרֵשׁ פּוֹרְשִׁין | פּוֹרֵשׁ | porech | participe | qui se sépare / qui s'écarte
+הַגְּלִילִי גְּלִילִי | גְּלִילִי | gelili | nom | Galiléen / de Galilée
+בִּטְבוּל טְבוּל | טְבוּל | tevoul | nom | état de celui qui s'est immergé le jour même (tevoul yom) / action de tremper
+חִבּוּר | חִבּוּר | khibbour | nom | jonction / contact (entre deux choses) / raccord
+אַחַד | אַחַד | akhad | nombre | un (forme liée : אַחַד מֵהֶם, « l'un d'entre eux »)
+אַחַת | אַחַת | akhat | nombre | une / une seule
+אֵשֶׁת | אֵשֶׁת | échet | nom (construit) | épouse de / femme de
+מוּעָד | מוּעָד | mou'ad | adjectif | (bœuf) averti, déjà connu pour frapper
+רֹבַע | רֹבַע | rova | nom | quart (mesure : un quart de qav)
+בְּנֵי בְּנוֹ בְּנִי | בֶּן | bén | nom | fils de / son fils / mon fils
+וּשְׁנֵי שְׁנֵי | שְׁנֵי | chné | nombre (construit) | deux de / les deux
+הַמִּשְׁתַּלֵּחַ | הַמִּשְׁתַּלֵּחַ | hamichtalléakh | participe | (le bouc) envoyé au désert / le bouc émissaire
+לְעוֹנַת עוֹנַת | עוֹנַת | onat | nom (construit) | période de / moment de
+מְרַצֶּה | מְרַצֶּה | meratsé | participe | qui rend agréé (un sacrifice) / qui apaise
+מֻעָטִין מֻעָט מֻעָטוֹת | מֻעָט | mou'at | adjectif | diminué / en petite quantité
+לָדוּן | לָדוּן | ladoun | verbe (infinitif) | juger / pour juger
+מַזִּין מַזֶּה | מַזֶּה | mazé | participe | qui asperge
+הֵפֵר מֵפֵר מְפֵרִין | הֵפֵר | héfér | verbe | il a annulé / qui annule (un vœu)
+רִבִּית | רִבִּית | ribbit | nom | intérêt (usuraire)
+בְּחֹל בַּחֹל | חֹל | khol | nom | jour ordinaire / profane (par opposition au chabbat et aux fêtes)
+הֵדִיחַ הֵדִיחוּ | הֵדִיחַ | hédiakh | verbe | il a rincé / il a lavé à l'eau
+אֻמָּנוּת | אֻמָּנוּת | oummanout | nom | métier / profession
+לִבְנוֹת | לִבְנוֹת | livnot | verbe (infinitif) | construire
+דּוֹמֶה | דּוֹמֶה | domé | participe | qui ressemble / semblable
+חֲמֵשׁ חֲמִשָּׁה | חֲמֵשׁ | khamésh | nombre | cinq
+הַכַּר | הַכַּר | hakar | nom | coussin / oreiller
+מַכִּיר מַכִּירִין | מַכִּיר | makir | participe | qui reconnaît
+לְקַיֵּם | לְקַיֵּם | lekayyém | verbe (infinitif) | accomplir / maintenir en vigueur
+מוּסָף | מוּסָף | moussaf | nom | office / sacrifice supplémentaire (moussaf) / ajouté
+מַקְדֵּחַ | מַקְדֵּחַ | maqdéakh | nom | vrille (outil pour percer)
+סָכִין | סַכִּין | sakin | nom | couteau
+תַּעֲלֶה | תַּעֲלֶה | ta'alé | verbe | elle montera / qu'elle monte
+מַהוּ | מַהוּ | mahou | locution | qu'en est-il ? / quel est son statut ?
+לְעַשֵּׂר | לְעַשֵּׂר | le'assér | verbe (infinitif) | prélever la dîme
+סְגַן | סְגַן | ségan | nom | adjoint (du grand prêtre) / segan
+מְדַבֵּר | מְדַבֵּר | medabbér | participe | qui parle
+הַמַּפְקִיד | מַפְקִיד | mafqid | participe | celui qui dépose (un objet en garde)
+עוֹרוֹת | עוֹרוֹת | orot | nom | peaux (d'animaux)
+מוֹדֵד | מוֹדֵד | modéd | participe | qui mesure
+שֶׁאַף | שֶׁאַף | chéaf | locution | que même / puisque aussi
+וְגֵרְשָׁהּ גֵּרְשָׁהּ | גֵּרַשׁ | gérach | verbe | il l'a répudiée
+הוֹדַע נוֹדַע | נוֹדַע | noda | verbe | a été connu / a été porté à la connaissance
+שֶׁאַתֶּם | אַתֶּם | atem | pronom | vous (pluriel)
+הַהַלֵּל | הַלֵּל | hallél | nom | le Hallel (psaumes de louange)
+לֵילֵד לָלֶדֶת | לֵילֵד | léiléd | verbe (infinitif) | accoucher / pour accoucher
+שְׁלשֶׁת שְׁלֹשֶׁת | שְׁלֹשֶׁת | chelochet | nombre (construit) | trois de
+הַחַמִּין חַמִּין | חַמִּין | khamin | nom | eaux chaudes / plats chauds
+מַצֶּלֶת | מַצֶּלֶת | matsélet | participe | qui sauve / qui préserve
+מִפִּיהָ מִפִּיו | מִפִּיו | mipiv | locution | de sa bouche
+מַשְׁבִּיעַ מַשְׁבִּיעִין | מַשְׁבִּיעַ | machbia | participe | qui fait jurer
+מְדַמַּעַת | מְדַמַּעַת | medamma'at | participe | qui rend interdit par mélange (démaï/teroumah)
+כְּתֻבַּת | כְּתֻבַּת | ketoubbat | nom (construit) | contrat de mariage de
+הָרַגְלַיִם רַגְלַיִם | רַגְלַיִם | raglayim | nom | pieds / les deux pieds
+שְׁטָרֵי | שְׁטָרֵי | chtaré | nom (construit) | actes de / documents de
+הַגֵּר גֵּר | גֵּר | guér | nom | converti / étranger résidant
+שְׁלוּחֵי שְׁלוּחַ | שָׁלִיחַ | chalia'h | nom | envoyé / mandataire
+מֻמְחֶה | מֻמְחֶה | moumkhé | adjectif | expert / spécialiste
+מָעָה מָעוֹת | מָעָה | ma'a | nom | maa (petite pièce de monnaie)
+מַשְׁלִימִין | מַשְׁלִים | machlim | participe | qui complète / qui achève
+בְּמֶה | בַּמֶּה | bamé | pronom interrogatif | en quoi ? / avec quoi ?
+עוֹנוֹת | עוֹנוֹת | onot | nom | périodes / saisons (de la femme)
+מְדַלְּגִין מְדַלֵּג | מְדַלֵּג | medalleg | participe | qui saute / qui passe par-dessus
+מָחוּק | מָחוּק | makhouq | adjectif | effacé / gratté
 `;
     return { TEXT: TEXT };
 }));
