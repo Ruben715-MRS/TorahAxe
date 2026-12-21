@@ -12,7 +12,7 @@ Siddour, Zmanim, étude et jeux
 
 ## Texte promotionnel (170)
 
-Touchez un mot de la Bible : analyse grammaticale et traduction. Sources cliquables, Talmud en page classique, jeûnes détaillés. Siddour, Zmanim, jeux.
+Nouveau : Choul'han Aroukh avec Michna Broura, Talmud de Jérusalem, Midrach, carte Tsédaka, jeux redessinés. Siddour, Zmanim et étude réunis.
 
 ## Description (4 000)
 
@@ -58,6 +58,51 @@ Hazkarot, anniversaires hébraïques, bar et bat-mitsva : l'application calcule 
 
 VOS DONNÉES RESTENT CHEZ VOUS
 Pas de compte, pas de publicité, aucune collecte : tout est gardé sur votre appareil, et presque tout fonctionne sans connexion.
+
+TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre rav.
+
+## Version 4.2 (build 9)
+
+- Version : 4.2
+- Build : 9
+- Catégorie : Référence
+- Identifiant : com.torahaxe.app
+
+## Quoi de neuf dans la version 4.2 (4 000)
+
+Nouveautés de la version 4.2
+
+Le Choul'han Aroukh
+• Les quatre parties, avec le Rema en couleur et la Michna Broura (simanim 1 à 697) reliée à chaque se'if.
+• Des titres et des blocs plus clairs, un réglage « Afficher le Rema » et des boutons A− / A+.
+• Les références citées dans l'application s'ouvrent d'un toucher.
+
+Une bibliothèque agrandie
+• Le Talmud de Jérusalem : 39 traités, en hébreu avec la traduction française de Schwab.
+• Un rayon Midrach : Midrach Rabba et Tan'houma, dont l'édition Buber.
+• Application plus légère : les livres et le Choul'han Aroukh se téléchargent à la demande (pack « Bibliothèque »).
+
+Explorer : la Tsédaka
+• Calcul du maasser, carnet des dons, questions et les huit degrés.
+
+Talmud et Michna
+• « Page (tsourat ha-daf) » : de nombreuses nouvelles pages de Berakhot et de Chabbat, disposées comme dans l'imprimé.
+• Touchez un mot : le sens simple s'affiche d'abord, avec un dictionnaire de la Guémara enrichi.
+• Michna : un nouveau glossaire de l'hébreu des Sages et bien moins de faux sens.
+
+Des jeux redessinés
+• Nouveaux écrans de réglage, de partie et de résultats.
+• À plusieurs sur le même téléphone : chaque joueur a sa couleur.
+
+Navigation et Tikkoun
+• Balayez de gauche à droite pour revenir en arrière.
+• Tikkoun : touchez le texte pour changer les voyelles (ou choisissez le bouton).
+• Tikkoun : ouverture plus rapide, barre de progression et lignes bien ajustées dès le premier affichage.
+
+Et aussi
+• Plus de boucles avec le bouton Retour entre deux écrans reliés.
+• Citations : la référence et le verset s'ouvrent d'un toucher.
+• Corrections et nombreuses améliorations.
 
 TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre rav.
 
