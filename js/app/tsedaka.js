@@ -360,7 +360,7 @@ function tsOpenText(x) {
     } else if (x.talmud) {
         openTool('talmud', TS_SCREEN);
         talmudOpenAt(x.talmud[0], x.talmud[1]);
-    } else if (x.choulhan) choulhanOpenAt('yoreh-deah', x.choulhan[0], TS_SCREEN, x.choulhan[1] - 1);
+    } else if (x.choulhan) choulhanOpenAt('yoreh-deah', x.choulhan[0], TS_SCREEN, x.choulhan[1] - 1, { direct: true });
     else if (x.rambam) sefOpenChapter('rambam', x.rambam[0], x.rambam[1] - 1, TS_SCREEN);
 }
 function tsRenderTsedaka(body) {

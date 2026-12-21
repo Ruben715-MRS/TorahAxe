@@ -371,7 +371,13 @@
         // Esdras et Néhémie ne font qu'un livre dans le Tanakh (data/tanakh/esdras.json) : Néhémie en est la seconde partie, dès le chapitre 11 du fichier.
         'Esdras': ['esdras', 0], 'Néhémie': ['esdras', 10],
         // Divré haYamim : un seul livre dans le Tanakh, coupé en deux par la Septante ; le fichier chroniques les numérote d'un seul tenant (II Chroniques : dès le chapitre 30).
-        '1 Chroniques': ['chroniques', 0], '2 Chroniques': ['chroniques', 29]
+        '1 Chroniques': ['chroniques', 0], '2 Chroniques': ['chroniques', 29],
+        'I Chroniques': ['chroniques', 0], 'II Chroniques': ['chroniques', 29], 'I Rois': ['rois', 0], 'II Rois': ['rois', 22],
+        'Josué': ['josue', 0], 'Juges': ['juges', 0], '1 Samuel': ['samuel', 0], '2 Samuel': ['samuel', 31], 'I Samuel': ['samuel', 0], 'II Samuel': ['samuel', 31],
+        'Proverbes': ['proverbes', 0], 'Job': ['job', 0], 'Cantique des Cantiques': ['cantique', 0], 'Qohélet': ['qohelet', 0], 'Ecclésiaste': ['qohelet', 0],
+        // Les douze petits prophètes : un seul fichier, chapitres numérotés d'un seul tenant (mêmes rangs que js/nakhRefs.js, `first`).
+        'Osée': ['douze', 0], 'Joël': ['douze', 14], 'Amos': ['douze', 18], 'Abdias': ['douze', 27], 'Jonas': ['douze', 28], 'Michée': ['douze', 32], 'Nahum': ['douze', 39],
+        'Habacuc': ['douze', 42], 'Sophonie': ['douze', 45], 'Aggée': ['douze', 48], 'Malachie': ['douze', 64]
     };
     // Le Michné Torah du Rambam (data/sefarim/rambam) : une « loi » (Hilkhot X) → son rang dans les parties du livre (data/sefarim/index.json, `parts`, depuis 0).
     // Les noms sont écrits sans accents, sans apostrophes, sans tirets ni espaces, en minuscules : les graphies de l'application varient (Téchouva, Teshouva, Techouva…).

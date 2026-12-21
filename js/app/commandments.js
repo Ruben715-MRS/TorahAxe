@@ -470,7 +470,17 @@ const RAMBAM_REF = /(?:(?:Rambam|Maïmonide)(?:,\s*|\s+)(?:(?:Mishné|Michné|Mi
 const WORK_REF = /Zohar(?:\s+(?:I{1,3}|[123])\b[,\s]*|[^\d;:)«»]{0,50}?[\s,]*)(?:p\.\s*)?\d{1,3}[ab](?:\s*[-–]\s*\d{1,3}[ab])?|(?:Séfer |Sefer )?(?:ha-?)?[’'‘]?Hinoukh,\s*mitsva\s+\d+|Abrégé du Choul[’']?han Arou[’']?(?:kh|h|k),\s+\d+|(?:Le )?Kitsour Choul[’']?han Arou[’']?(?:kh|h|k)\s+\d+(?::\d+)?(?:\s+et\s+\d+:\d+)?|Tanya \(Likoutei Amarim\),?\s*chapitre\s+\d+|Messilat Yecharim,?\s*chapitre\s+\d+|(?:Rabbi Yéhouda Halévi,\s*)?Kuzari,?\s*(?:I{1,3}|IV|V|[1-5])[:,]\s*\d+/gu;
 const LIBRARY_REF = new RegExp(RAMBAM_REF.source + '|' + WORK_REF.source, 'gu');
 function appendLinkedText(parent, text, screen) {
-    appendChoulhanLinks(parent, text, screen, part => appendWorkLinks(parent, part, screen));
+    appendChoulhanLinks(parent, text, screen, part => appendDafLinks(parent, part, screen));
+}
+// Les pages du Talmud (« Bava Batra 9a », js/dafRefsCore.js) ; ce qui les entoure passe aux autres ouvrages.
+function appendDafLinks(parent, text, screen) {
+    let last = 0;
+    if (typeof talmudOpenAt === 'function') DafRefsCore.find(text).forEach(r => {
+        if (r.start > last) appendWorkLinks(parent, text.slice(last, r.start), screen);
+        parent.appendChild(cmdLink(text.slice(r.start, r.end), () => { openTool('talmud', screen); talmudOpenAt(r.id, r.label); }));
+        last = r.end;
+    });
+    if (last < text.length) appendWorkLinks(parent, text.slice(last), screen);
 }
 // Les seuls livres de loi (Choul'han Aroukh, Rema, Michna Broura, Kitsour) : pour le Siddour et les lecteurs, où l'on ne lie pas le reste.
 const LAW_REF = /(?:Abrégé du |(?:Le )?Kitsour )Choul[’']?han Arou[’']?(?:kh|h|k),?\s+\d+(?::\d+)?/gu;
