@@ -2717,11 +2717,11 @@
 בִּימוֹס | בִּימוֹס | bimos | nom | tribune (bêma)
 פְּרוֹקְלוֹס | פְּרוֹקְלוֹס | peroqlos | nom propre | Proclus (Proklos fils de Philosophos)
 פִלוֹסְפוֹס | פִלוֹסְפוֹס | filosfos | nom propre | Philosophos (« le philosophe »)
-אַפּוֹתִיקִי | אַפּוֹתִיקִי | apotiqi | nom | hypothèque, garantie
+אַפּוֹתִיקִי | אַפּוֹתִיקִי | apotiqi | nom | hypothèque, gage (garantie sur un bien)
 אַנְגַּרְיָא | אַנְגַּרְיָא | angarya | nom | réquisition forcée (angaria)
 אִצְטָדִין | אִצְטָדִין | itstadin | nom | stades
-סִמְפּוֹנְיָה | סִמְפּוֹנְיָה | simponyah | nom | symphonia (instrument de musique)
-סִמְפּוֹנְיָא | סִמְפּוֹנְיָא | simponya | nom | symphonia (instrument de musique)
+סִמְפּוֹנְיָה | סִמְפּוֹנְיָה | simponyah | nom | symphonia (instrument de musique ; autre sens possible : accord écrit)
+סִמְפּוֹנְיָא | סִמְפּוֹנְיָא | simponya | nom | symphonia (instrument de musique ; autre sens possible : accord écrit)
 אַגְרִיפָּס | אַגְרִיפָּס | agripas | nom propre | Agrippa
 גְזֻזְטְרָאוֹת | גְזֻזְטְרָאוֹת | gezouztraot | nom | balcons
 קָלְבּוֹנוֹת | קָלְבּוֹנוֹת | qalbonot | nom | frais de change (pluriel)
@@ -2730,7 +2730,7 @@
 קוֹמוֹס | קוֹמוֹס | qomos | nom | gomme
 קַנְקַנְתּוֹם | קַנְקַנְתּוֹם | qanqantom | nom | vitriol (atrament)
 סַיִף | סַיִף | sayif | nom | épée
-חַרְטוֹם | חַרְטוֹם | hartom | nom | bec, museau
+חַרְטוֹם | חַרְטוֹם | hartom | nom | bec (d'un oiseau), museau | à ne pas confondre avec les devins d'Égypte (חַרְטֹם)
 צִפָּרְנַיִם | צִפָּרְנַיִם | tsiparnayim | nom | ongles
 אָנוּס | אָנוּס | anous | participe | contraint
 עָוִיתִי | עָוִיתִי | aviti | verbe | j'ai commis une faute
@@ -2771,7 +2771,7 @@
 כּוֹלֵל | כּוֹלֵל | kolél | participe | inclut
 חוֹנִי | חוֹנִי | honi | nom propre | Honi
 סְפָלִים | סְפָלִים | sefalim | nom | tasses
-חֲשַׁאי | חֲשַׁאי | hachay | nom | en secret
+חֲשַׁאי | חֲשַׁאי | hachay | nom | en secret (בַּחֲשַׁאי, Chekalim 5:6)
 גְּנַאי | גְּנַאי | genay | nom | honte, déshonneur
 גִּזְבָּרִין | גִּזְבָּרִין | gizbarin | nom | trésoriers
 תּוֹלֶה | תּוֹלֶה | toléh | participe | attribue (à une cause)
