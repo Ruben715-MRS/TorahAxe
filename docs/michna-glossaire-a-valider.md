@@ -101,3 +101,13 @@ Ordre de recherche (changé) : forme vocalisée → glossaire de la Michna en é
 
 Une centaine d'entrées vocalisées de plus (sections « troisième passe » et « quatrième passe » de `js/michnaLexiconData.js`). Mots les plus importants à relire : מִינִים (hérétiques), מֵחַם (bouilloire), מָשְׁכוּ (ils ont tiré : acquisition par meshikha), מָבוֹי (ruelle), שְׁפִיר (placenta), מַלְוֶה (prêteur), הֶבְקֵר (bien abandonné), הַוֶּשֶׁט (œsophage), מֵאוּן (refus), מוֹכִין (bourre), מַפְשִׁיטִין (qui écorchent), חֵרְשׁוֹת (sourdes-muettes), מֻקְצֶה, מֻדָּר / מוּפָר, כוֹר, דּוּכָן, מַחֲרִים, מַפְטִירִין.
 Les autres sont des formes grammaticales simples (ses frères, son père, ses voisins, etc.).
+
+## E. Faux amis, passes 5 à 8 (mots rares et isolés) — à valider
+
+Environ 280 entrées vocalisées de plus (sections « cinquième » à « huitième passe » de `js/michnaLexiconData.js`). À relire en priorité : דְּמָאי (demaï), מְיַלֶּדֶת (sage-femme), שָׁאוּב (eau puisée), מַמְזֵר, כּוּתִי (Samaritain), מַלְוֶה (prêteur), מְגוּפָה, מָרִישׁ, מַכְבֵּשׁ, מֻקְצֶה, מְדֻמָּע, הֶסְגֵּר / הֶחְלֵט, סְגַן, וֶשֶׁט, מֵאוּן, מוֹכִין, כּוּר, דּוּכָן, חֲבִתִּים, שִׁדָּפוֹן, מְפֻלָּשׁ, וִידּוּי, פְּרַס, שְׁפִיר.
+Les autres sont des formes grammaticales (pluriels, suffixes, participes) dont la fiche biblique était trompeuse.
+
+## F. Formes courantes ajoutées après le durcissement de la recherche (à valider)
+
+La comparaison des voyelles (une voyelle de l'entrée doit se retrouver dans le mot) supprime des rapprochements trompeurs (אוֹמֶרֶת → « dit », פְּסוּלִים → « qui invalide »). Une cinquantaine de formes fréquentes qui en dépendaient ont reçu une entrée vocalisée : נוּרִי, אוֹמֶרֶת, פְּסוּלִים, חַיֶּבֶת, פּוֹחֲתִין, אוֹכֶלֶת, רְאוּיִין, נְקֵבוֹת, סְעֻדּוֹת, מַקְרִיבִין, גּוּפוֹ, כּוּתִים, טִמְּאוּנִי / טִמֵּאתָנִי, מְעִידִים, חָשׁוּד, תִּיק, etc.
+Couverture mesurée sur toute la Michna : 96,5 % des occurrences (97,0 % avant ce durcissement, qui comptait comme « reconnus » des mots reliés à tort à une autre fiche).
