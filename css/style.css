@@ -16743,9 +16743,6 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 
 /* « Mots essentiels » (js/app/lexicon-game.js) : le mot hébreu à deviner, en grand */
 .lexgame-word { margin: 0 0 16px; text-align: center; font-size: 48px; line-height: 1.3; color: var(--text-dark); }
-#lexgame-play .wheel-feedback,
-#gemgame-play .wheel-feedback,
-#trgame-play .wheel-feedback { margin-top: 12px; }
 #lexgame-feedback strong,
 #gemgame-feedback strong,
 #trgame-feedback strong { display: block; margin-bottom: 4px; }
@@ -19752,7 +19749,6 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 #letgame-board { margin: 6px 0 14px; }
 @media (max-width: 380px) { .let-choices { gap: 6px; } .let-big { font-size: 80px; } }
 .let-grid.is-six { grid-template-columns: repeat(3, 1fr); }
-#letgame-play .wheel-feedback { margin-top: 12px; }
 #letgame-feedback strong { display: block; margin-bottom: 4px; }
 #letgame-feedback p { margin: 0 0 8px; }
 #letgame-feedback .lexgame-actions { margin-top: 12px; }
@@ -19885,7 +19881,6 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .path-word:empty, .path-he:empty { display: none; }
 .path-he { margin: 0 0 12px; text-align: center; font-size: 22px; color: var(--muted-text); }
 .path-order { margin-top: 4px; }
-#path-play .wheel-feedback { margin-top: 12px; }
 #path-feedback strong { display: block; margin-bottom: 4px; }
 #path-options .lexgame-option { text-align: left; line-height: 1.35; }
 
@@ -20690,3 +20685,124 @@ input[type="date"][data-empty="true"]::-webkit-datetime-edit { opacity: 0; }
 .talmud-xw { flex: none; font-family: inherit; }
 .talmud-xl-R b, .talmud-xl-T b { font-family: 'HX Frank', 'Frank Ruhl Libre', 'SBL Hebrew', serif; font-weight: 700; font-size: 1.05em; }
 
+
+/* =========================================================================
+   ÉCRANS DE JEU — MISE EN PAGE COMMUNE (refonte de décembre 2026)
+   Posée par GameScreen.dress (js/app/game-screen.js) et js/app/quiz-ui.js sur tous les écrans de jeu (classe .game-screen) :
+   en-tête de partie (état, anneau du chrono, progression en segments), carte de couverture, règles en liste de lignes, bande
+   « Seul | À plusieurs », réponses compactes avec une lettre, et une barre d'action fixée en bas (Jouer, Vérifier, la fiche après
+   la réponse). Rien ne passe à la ligne sans nécessité : les boutons d'une même rangée se partagent la largeur à parts égales.
+   ========================================================================= */
+.game-screen > .game-setup:not(.hidden),
+.game-screen > .game-play:not(.hidden) { flex: 1 0 auto; display: flex; flex-direction: column; width: 100%; max-width: 520px; }
+.game-screen > .game-setup { align-items: stretch; gap: 10px; text-align: left; }
+.game-screen > .game-play { gap: 0; }
+.game-screen > .game-play > .btn { align-self: center; }
+
+/* L'en-tête de la partie : « Question 3 sur 10 · 200 points », l'anneau du chrono à droite, les segments dessous. */
+.game-hud { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; width: 100%; max-width: 520px; margin: 0 0 12px; }
+.game-hud > .modes-header-subtitle { flex: 1 1 0; min-width: 0; margin: 0; padding: 0; text-align: left; font-size: 14px; font-weight: 600; }
+.game-steps { flex: 1 0 100%; display: flex; gap: 3px; }
+.game-steps i { flex: 1; height: 6px; border-radius: 99px; background: var(--border-soft); }
+.game-steps i.is-current { background: var(--accent-hi); }
+.game-steps i.is-right { background: var(--progress-green); }
+.game-steps i.is-wrong { background: var(--danger-red); }
+.game-hud > .quiz-timer { --left: 1; flex: none; position: relative; width: 44px; height: 44px; margin: 0; border: 0; border-radius: 50%; overflow: visible; background: conic-gradient(var(--progress-green) calc(var(--left) * 360deg), var(--border-soft) 0); }
+.game-hud > .quiz-timer.is-low { background: conic-gradient(var(--danger-red-text) calc(var(--left) * 360deg), var(--border-soft) 0); }
+.game-hud > .quiz-timer i { display: none; }
+.game-hud > .quiz-timer::after { content: attr(data-s); position: absolute; inset: 5px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--bg-color); color: var(--text-dark); font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.game-play .quiz-time { display: none; }
+
+/* La carte de couverture des réglages : le nom hébreu, la présentation (ou la progression), le record. */
+.game-cover { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; background: linear-gradient(150deg, var(--accent), var(--accent-hi)); color: #fff; box-shadow: var(--card-shadow); }
+.game-cover-he { flex: none; max-width: 34%; margin: 0; font-family: 'HX Frank', 'Frank Ruhl Libre', 'SBL Hebrew', serif; font-size: 30px; font-weight: 700; line-height: 1.1; text-align: center; overflow-wrap: anywhere; opacity: .95; }
+.game-cover-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.game-cover-body p, .game-cover-body .tool-small { margin: 0; color: inherit; font-size: 13px; line-height: 1.4; text-align: left; opacity: .95; }
+.game-cover .lexgame-progress-text { font-size: 15px; font-weight: 700; opacity: 1; }
+.game-cover .lexgame-bar { height: 8px; border: 0; background: rgba(255, 255, 255, .22); }
+.game-cover .lexgame-bar i { background: #8fe3b0; }
+.game-cover-best { flex: none; margin: 0; font-size: 11px; line-height: 1.2; text-align: center; opacity: .95; }
+.game-cover-best b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+
+/* Les bandes de choix des réglages : pleine largeur, sans marge propre ; la bande « Seul | À plusieurs » a son choix bien coloré. */
+.game-setup > .tool-tabs, .game-setup > .tool-subtabs { align-self: stretch; width: auto; margin: 0; }
+.tool-tabs.game-mode > .tool-tab[aria-pressed="true"] { background: var(--primary-blue); color: #fff; }
+.game-setup > .tool-small { margin: 0; text-align: left; }
+.game-setup > label { align-self: flex-start; }
+
+/* Les règles : une liste de lignes, « Titre. » en gras puis le texte. */
+.game-group { margin: 6px 2px -4px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-text); }
+.game-rules { border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.game-rules > .how-item { max-width: none; margin: 0; padding: 11px 14px; border-top: 1px solid var(--border-soft); text-align: left; }
+.game-rules > .how-item:first-child { border-top: 0; }
+
+/* La barre d'action, fixée en bas de l'écran : le bouton principal (et ses voisins à parts égales). */
+.game-dock,
+.game-play > .lexgame-actions:not(.hidden),
+.game-play > .wheel-feedback {
+    /* bottom : -20px compense la marge intérieure de l'écran (.list-screen), dont le navigateur tient compte pour un élément collant. */
+    position: sticky; bottom: -20px; z-index: 5; box-sizing: border-box; width: auto; max-width: none;
+    margin: auto -20px -20px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+    border: 0; border-top: 1px solid var(--border-soft); border-radius: 18px 18px 0 0;
+    background: var(--surface); box-shadow: 0 -6px 18px rgba(var(--accent-rgb), .07);
+}
+.game-dock, .game-play > .lexgame-actions { display: flex; flex-wrap: nowrap; gap: 8px; }
+.game-play > .lexgame-actions { margin-top: auto; }
+.game-dock > .btn, .game-play .lexgame-actions > .btn { flex: 1 1 0; min-width: 0; width: auto; min-height: 48px; margin: 0; padding: 10px 8px; font-size: 15px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.game-play > .lexgame-actions > .btn { font-size: 14px; }
+/* Vérifier (le bouton principal) à droite, les aides à gauche. */
+.game-play > .lexgame-actions > .btn:not(.btn-secondary) { order: 2; }
+.game-play > .lexgame-actions > .btn-secondary { background: var(--selected-tint); color: var(--primary-blue); }
+
+/* La fiche après la réponse, dans la barre du bas : un filet vert ou rouge, le verdict, puis deux boutons côte à côte. */
+.game-play > .wheel-feedback { margin-top: auto; border-top: 4px solid var(--progress-green); font-size: 14px; line-height: 1.4; }
+.game-play > .wheel-feedback.is-wrong { border-top-color: var(--danger-red); }
+.game-play > .wheel-feedback > strong { display: block; margin: 0 0 4px; font-size: 16px; }
+.game-play > .wheel-feedback.is-wrong > strong { color: var(--danger-red-text); }
+.game-play > .wheel-feedback:not(.is-wrong) > strong { color: var(--success-text); }
+.game-play > .wheel-feedback p { margin: 0 0 6px; }
+.game-play > .wheel-feedback .lexgame-actions { display: flex; flex-wrap: nowrap; gap: 8px; margin-top: 10px; }
+/* Dans la fiche, chaque bouton prend la place de son texte (« Voir dans le dictionnaire » est plus long que « Question suivante »), le reste à parts égales. */
+.game-play > .wheel-feedback .lexgame-actions > .btn { flex: 1 1 auto; }
+.game-play > .wheel-feedback .lexgame-actions > .btn:not([id$="-next"]) { background: var(--selected-tint); color: var(--primary-blue); }
+.game-play > .wheel-feedback .lexgame-actions > [id$="-next"] { order: 2; }
+
+/* La question et les réponses : compactes ; trois réponses ou plus en français portent une lettre, texte à gauche. */
+.game-play .cause-question { font-size: 17px; line-height: 1.35; }
+.game-play .cause-cards { gap: 8px; margin-bottom: 14px; }
+.game-play .quiz-option.lexgame-option { min-height: 52px; padding: 10px 14px; border-radius: 12px; font-size: 16px; line-height: 1.3; }
+.game-play .lexgame-option.has-letter { display: flex; align-items: center; gap: 12px; text-align: left; }
+.quiz-option-text { flex: 1; min-width: 0; }
+.quiz-option-text .he { text-align: left; }
+.quiz-letter { flex: none; display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 8px; background: var(--selected-tint); color: var(--primary-blue); font-size: 12.5px; font-weight: 800; }
+.quiz-option.correct .quiz-letter { background: #2CA85A; color: #fff; }
+.quiz-option.wrong .quiz-letter { background: var(--danger-red); color: #fff; }
+
+/* Les jeux à placer (Le verset en désordre, Le bon ordre) : la consigne passe sous les mots ; les places restent compactes. */
+.game-play > .ordergame-help, .game-play > .scrgame-refline { order: 1; }
+.game-play > .lexgame-actions, .game-play > .wheel-feedback { order: 2; }
+.game-play .scrgame-slots { gap: 5px; }
+.game-play .scrgame-slot:not(.is-filled) { min-width: 34px; min-height: 42px; padding: 4px 6px; }
+.game-play .scrgame-fr { font-style: italic; }
+
+/* À plusieurs : le nombre de joueurs sur une ligne, un nom par ligne avec sa couleur. */
+.game-setup > .multi-panel { margin: 0; padding: 0; border: 0; background: none; gap: 8px; }
+.multi-list { border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.multi-row { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 14px; border-top: 1px solid var(--border-soft); }
+.multi-list > .multi-row:first-child { border-top: 0; }
+.multi-label { font-weight: 700; color: var(--text-dark); }
+.multi-count { display: flex; gap: 4px; margin-left: auto; }
+.multi-count-btn { width: 36px; height: 34px; border: 0; border-radius: 9px; background: var(--surface-2); color: var(--text-dark); font: inherit; font-weight: 700; cursor: pointer; }
+.multi-count-btn[aria-pressed="true"] { background: var(--primary-blue); color: #fff; }
+.multi-names { display: flex; flex-direction: column; gap: 0; }
+.multi-dot { flex: none; display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+.multi-name { flex: 1; min-width: 0; padding: 8px 0; border: 0; background: transparent; color: var(--text-dark); font: inherit; font-size: 16px; outline: none; }
+.multi-name::placeholder { color: var(--muted-text); }
+.multi-help { margin: 0 2px; text-align: left; }
+.multi-gate-name .multi-dot { width: 18px; height: 18px; margin-right: 10px; vertical-align: middle; }
+/* Dans une partie, les boutons secondaires (un indice, « Voir… ») sont teintés plutôt que gris. */
+.game-play .btn.btn-secondary { background: var(--selected-tint); color: var(--primary-blue); }
+/* Une barre d'action sans bouton visible (rien à réviser, jeu encore en chargement) disparaît. */
+.game-dock:not(:has(> .btn:not(.hidden))) { display: none; }
+:root[data-theme="dark"] .tool-tabs.game-mode > .tool-tab[aria-pressed="true"],
+:root[data-theme="dark"] .multi-count-btn[aria-pressed="true"] { background: var(--accent-hi); }

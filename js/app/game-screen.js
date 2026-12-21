@@ -125,11 +125,70 @@ const GameScreen = (function () {
         });
     }
 
-    return { build: build, mountAll: mountAll };
+    // La mise en page commune (refonte de décembre 2026), posée sur tous les écrans de jeu, construits ici ou écrits à la main dans index.html :
+    //  - l'en-tête de la partie (`-hud`) : le bandeau d'état, le chrono (un anneau, js/app/quiz-ui.js) et la progression en segments (`-steps`) ;
+    //  - aux réglages, une carte de couverture (`.game-cover`) : le nom hébreu du jeu, sa phrase de présentation (ou la progression des jeux à mémoire) et le record (`-best`) ;
+    //  - les règles (paragraphes « Titre. Texte ») rangées en une liste de lignes (`.game-rules`) ;
+    //  - le bouton « Jouer » dans une barre d'action fixée en bas de l'écran (`-dock`), toujours au même endroit, sous le pouce.
+    // Seuls des éléments déjà là sont déplacés : leurs identifiants, leurs textes et leurs fonctions ne changent pas.
+    function dress(game) {
+        const p = game.id;
+        const $ = id => document.getElementById(id);
+        const screen = $('screen-' + p);
+        if (!screen || screen.dataset.dressed) return;
+        screen.dataset.dressed = '1';
+        screen.classList.add('game-screen');
+        const play = $(p + '-play');
+        if (play) play.classList.add('game-play');
+        const status = $(p + '-status');
+        if (status) {
+            const hud = el('div', 'game-hud hidden', { id: p + '-hud' });
+            status.parentNode.insertBefore(hud, status);
+            hud.appendChild(status);
+            const timer = $(p + '-timer');
+            if (timer) hud.appendChild(timer);
+            hud.appendChild(el('div', 'game-steps hidden', { id: p + '-steps', 'aria-hidden': 'true' }));
+        }
+        const setup = $(p + '-setup');
+        if (!setup || !setup.classList.contains('lexgame-setup')) return;
+        setup.classList.add('game-setup');
+        // La couverture : ce qui présente le jeu (la phrase d'introduction, ou la barre de progression des jeux à mémoire) y passe ; sinon la description du catalogue.
+        const cover = el('div', 'game-cover');
+        if (game.he) cover.appendChild(el('p', 'game-cover-he', { lang: 'he', dir: 'rtl', 'aria-hidden': 'true' }, game.he));
+        const body = el('div', 'game-cover-body');
+        // La phrase d'introduction : `<p data-i18n="<id>.how">` (écrans écrits à la main) ou un paragraphe d'explication sans titre portant la clé `<id>.how` (écrans construits).
+        const isIntro = n => n.matches('p.tool-small') && (n.getAttribute('data-i18n') === p + '.how' || (!n.querySelector('.how-head') && !!n.querySelector('[data-i18n="' + p + '.how"]')));
+        [...setup.children].filter(n => n.matches('.lexgame-progress-text, .lexgame-bar') || isIntro(n)).forEach(n => { n.classList.remove('how-item'); body.appendChild(n); });
+        if (!body.children.length && game.desc) body.appendChild(el('p', 'game-cover-text', {}, game.desc));
+        cover.appendChild(body);
+        cover.appendChild(el('p', 'game-cover-best hidden', { id: p + '-best' }));
+        setup.insertBefore(cover, setup.firstChild);
+        // Les règles : chaque suite de paragraphes « Titre. Texte » devient une liste ; la dernière reçoit le titre « Règles ».
+        const groups = [];
+        [...setup.children].forEach(n => {
+            if (!n.classList.contains('how-item')) return;
+            const prev = n.previousElementSibling;
+            if (prev && prev.classList.contains('game-rules')) prev.appendChild(n);
+            else { const list = el('div', 'game-rules'); setup.insertBefore(list, n); list.appendChild(n); groups.push(list); }
+        });
+        if (groups.length) {
+            const last = groups[groups.length - 1];
+            setup.insertBefore(el('p', 'game-group', { 'data-i18n': 'arcade.rules' }, t('arcade.rules')), last);
+        }
+        // Le bouton « Jouer » descend dans la barre d'action.
+        const start = setup.querySelector('button[onclick^="' + p + 'Start"]');
+        if (start) {
+            const dock = el('div', 'game-dock', { id: p + '-dock' });
+            dock.appendChild(start);
+            setup.appendChild(dock);
+        }
+    }
+
+    return { build: build, mountAll: mountAll, dress: dress };
 })();
 GameScreen.mountAll(GamesCatalog.GAMES);
 // Les jeux jouables à plusieurs (catalogue : `multi: true`) reçoivent le bouton « Jouer à plusieurs » dans leurs réglages (écran généré ou écrit à la main).
 // Les écrans écrits à la main (Mots du Tanakh, Mots de la Guémara) sont dans le HTML qui suit les scripts : on attend que la page soit lue.
-const gameScreenMountMulti = () => GamesCatalog.GAMES.forEach(game => { if (game.multi) QuizUI.multiMount(game.id); });
+const gameScreenMountMulti = () => GamesCatalog.GAMES.forEach(game => { GameScreen.dress(game); if (game.multi) QuizUI.multiMount(game.id); });
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', gameScreenMountMulti);
 else gameScreenMountMulti();
