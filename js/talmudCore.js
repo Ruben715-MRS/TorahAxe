@@ -238,14 +238,41 @@
     }
 
     // Le sens simple d'un mot que la Guémara n'a pas en fiche propre (זֶה, יוֹם, הֵם, עָלָיו…) : l'hébreu rabbinique reprend l'hébreu biblique, dont le dictionnaire connaît ces mots.
-    //  - forms : les formes à suffixe (עָלָיו « sur lui »), si le mot en est une ;
-    //  - entries : sinon les fiches du dictionnaire hébreu (au plus 2), sans celles de la Guémara (déjà cherchées).
+    // Ce dictionnaire cherche par les consonnes et propose donc des faux amis (אוֹמֵר → Omar, אֶחָד → rassembler ses forces, בְּרֵיהּ → son blé : en araméen « son fils »). On ne garde que le sûr :
+    //  - forms : les prépositions à suffixe (עָלָיו « sur lui », לוֹ, עִמּוֹ…) ; pas les noms à suffixe, dont le suffixe araméen (־ֵיהּ) change tout ;
+    //  - entries : les fiches du dictionnaire hébreu dont la vocalisation est exactement celle du mot touché (sans préfixe collé, accents ni daguesh), d'au moins 40 emplois dans la Bible (les mots plus rares sont presque toujours des faux amis), au plus 2, plus les fiches écrites
+    //    à la main du glossaire de la Michna ou du Siddour ; jamais celles de la Guémara (déjà cherchées). Un mot sans voyelles ne peut pas être jugé : rien.
+    // Les pluriels et les formes conjuguées (יָמִים, אוֹמֵר…) sont des formes écrites des fiches de la Guémara (js/gemaraData.js), pas du dictionnaire hébreu.
     // `lookup` : la recherche d'un mot du dictionnaire hébreu (LexiconCore.lookup ou MichnaLexicon.lookup) ; `analyze` : LexiconSuffix.analyze ; l'un ou l'autre peut manquer.
+    var PREFIX_LETTERS = 'ובהלכשד';   // pas מ : מֵאוֹת (« centaines ») n'est pas « de signe », מֵחֲמַת n'est pas « de Hamat »
+    function vocalSkeleton(s) {
+        return String(s).replace(/[\u0591-\u05AF\u05B0\u05BC\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05F3\u05F4'"]/g, '')
+            .replace(/[\u05B1\u05B2\u05B3\u05C7]/g, function (c) { return { '\u05B1': '\u05B6', '\u05B2': '\u05B7', '\u05B3': '\u05B8', '\u05C7': '\u05B8' }[c]; });
+    }
+    function vocalVariants(word) {
+        var rest = vocalSkeleton(word), out = [rest];
+        for (var n = 0; n < 2; n++) {
+            var m = /^([א-ת])[\u05B1-\u05BB\u05C7]*/.exec(rest);
+            if (!m || PREFIX_LETTERS.indexOf(m[1]) < 0) break;
+            rest = rest.slice(m[0].length);
+            if (rest.replace(/[^א-ת]/g, '').length < 2) break;
+            out.push(rest);
+        }
+        return out;
+    }
     function plainLookup(lookup, analyze, word) {
-        var forms = analyze ? analyze(word) : null;
+        var forms = (analyze ? analyze(word) : null) || [];
+        forms = forms.filter(function (f) { return f.kind === 'preposition'; });
         var found = lookup ? lookup(word) : null;
-        var entries = ((found && found.direct) || []).filter(function (e) { return !e.gemara; }).slice(0, 2);
-        return { forms: forms && forms.length ? forms : [], entries: entries };
+        var variants = vocalVariants(word);
+        var own = [], exact = [];
+        ((found && found.direct) || []).forEach(function (e) {
+            if (e.gemara) return;
+            if (typeof e.occ !== 'number' || e.siddur || e.michna) own.push(e);
+            else if (e.occ >= 40 && /[\u05B1-\u05BB\u05C7]/.test(word) && variants.indexOf(vocalSkeleton(e.he)) >= 0) exact.push(e);
+        });
+        exact.sort(function (a, b) { return b.occ - a.occ; });
+        return { forms: forms, entries: own.concat(exact).slice(0, 2) };
     }
 
     // --- La page de Vilna à l'identique (js/app/talmud.js, scripts/talmud-daf/analyze_page.py) -----------------------------------------------------
