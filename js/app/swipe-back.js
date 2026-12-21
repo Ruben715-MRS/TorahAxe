@@ -32,7 +32,7 @@
         return root ? root.querySelector('.back-btn') : null;
     }
 
-    // Une fenêtre est « ouverte » seulement si elle est réellement affichée (certains [role="dialog"] sont dans un écran masqué).
+    // Une fenêtre est « ouverte » seulement si elle est réellement affichée (certains [role="dialog"] sont dans un écran masqué).
     function overlayOpen() {
         var list = document.querySelectorAll('.reader-sheet, .modal-overlay, .torah-picker, .talmud-lookup, [role="dialog"]');
         for (var i = 0; i < list.length; i++) {
