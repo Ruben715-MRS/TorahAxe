@@ -650,7 +650,7 @@
 וְאַתֶּם | וְאַתֶּם | veatem | pronom | et vous
 כַּהֲלָכָה הֲלָכָה | הֲלָכָה | halakha | nom | loi / règle pratique / conformément à la loi
 דּוֹחוֹת דּוֹחֶה | דּוֹחֶה | dokhé | participe | qui repousse / qui l'emporte sur
-שְׁפִיר שְׁפִיר | שְׁפִיר | chefir | nom | placenta / enveloppe du fœtus
+שְׁפִיר וּשְׁפִיר | שְׁפִיר | chefir | nom | placenta / enveloppe du fœtus
 וַעֲדַיִן עֲדַיִן | עֲדַיִן | adayin | adverbe | encore / toujours
 בְּמֵעֶיהָ שֶׁבְּמֵעֶיהָ | מֵעֶיהָ | méeha | nom + suffixe | ses entrailles
 הָרַכָּה רַכָּה | רַכָּה | rakka | adjectif | tendre / molle
@@ -687,7 +687,6 @@
 חָסְרָה | חָסְרָה | khasra | verbe | elle a manqué / il en manquait
 שָׁקוּעַ | שָׁקוּעַ | chakoua | adjectif | enfoncé / immergé
 הַקֵּרֵחַ | קֵרֵחַ | kérékh | nom | chauve
-וּשְׁפִיר | שְׁפִיר | chefir | nom | placenta
 שֶׁמֵּאָה | שֶׁמֵּאָה | chémé'a | locution | qui (vaut) cent
 יְחַיֶּה | יְחַיֶּה | yekhayyé | verbe | il fera vivre / il sauvera
 מִדֵּי | מִדֵּי | midé | locution | chaque fois que / à chaque
@@ -1086,8 +1085,8 @@
 גּוּפוֹ בְגוּפוֹ | גּוּפוֹ | gouf | nom + suffixe | son corps
 זֵיתֵי זֵיתָיו | זַיִת | zayit | nom | olivier
 כּוּתִים | כּוּתִים | koutim | nom | Samaritains
-טִמְּאוּנִי | טִמְּאוּנִי | timmeouni | verbe | ils m'ont rendu impur
-טִמֵּאתָנִי | טִמֵּאתָנִי | timméatani | verbe | tu m'as rendu impur
+טִמְּאוּנִי | טִמְּאוּנִי | timmeouni | verbe + suffixe | ils m'ont rendu impur
+טִמֵּאתָנִי | טִמֵּאתָנִי | timméatani | verbe + suffixe | tu m'as rendu impur
 מְעִידִים | מְעִידִים | meidim | participe | qui témoignent
 חָשׁוּד הֶחָשׁוּד | חָשׁוּד | khachoud | adjectif | suspect (de transgresser)
 שְׁזוּרִי | שְׁזוּרִי | chezouri | adjectif | tordu / retors (fils)
