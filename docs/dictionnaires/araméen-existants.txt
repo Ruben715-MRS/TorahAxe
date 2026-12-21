@@ -1,4 +1,4 @@
-# Mots araméens / talmudiques DÉJÀ dans le dictionnaire (2737) : ne pas les redonner. Format : mot | catégorie | première traduction.
+# Mots araméens / talmudiques DÉJÀ dans le dictionnaire (2840) : ne pas les redonner. Format : mot | catégorie | première traduction.
 # Un mot est le même si ses consonnes (sans voyelles, lettres finales comptées comme ordinaires) sont les mêmes.
 מַאי | question | quoi ?
 מַאי טַעְמָא | question | quelle en est la raison ?
@@ -650,7 +650,7 @@
 תְּרוּעָה | taanit | sonnerie courte (du chofar)
 אֵפֶר | taanit | cendre
 תֵּבָה | taanit | coffre
-שִׁבְעָה עָשָׂר בְּתַמּוּז | taanit | le dix-sept de Tamouz
+שִׁבְעָה עָשָׂר בְּתַמּוּז | taanit | le 17 Tamouz
 תִּשְׁעָה בְּאָב | taanit | le neuf d’Av
 חֻרְבָּן | taanit | destruction (du Temple)
 מִשֶּׁנִּכְנַס אָב מְמַעֲטִין בְּשִׂמְחָה | taanit | dès que commence Av, on diminue la joie
@@ -1704,7 +1704,7 @@
 יֵרָקוֹן | taanit | jaunisse (des blés)
 חָסִיל | taanit | sauterelle (espèce dévoreuse)
 אַרְבֶּה | taanit | sauterelle (criquet)
-דֶּבֶר | taanit | peste
+דָּבָר | monde | chose
 חַיָּה רָעָה | taanit | bête féroce
 עִיר שֶׁהִקִּיפוּהָ נָכְרִים | taanit | ville encerclée par l’ennemi
 סְפִינָה הַמִּטָּרֶפֶת בַּיָּם | taanit | navire en perdition
@@ -1742,7 +1742,7 @@
 בֵּית אָב | taanit | famille sacerdotale (subdivision de la garde)
 מַעֲשֵׂה בְרֵאשִׁית | taanit | le récit de la Création
 נְעִילַת שְׁעָרִים | taanit | fermeture des portes (prière de clôture)
-עֲשָׂרָה בְּטֵבֵת | taanit | le dix Tévet
+עֲשָׂרָה בְּטֵבֵת | taanit | le 10 Tévet
 צוֹם גְּדַלְיָה | taanit | le jeûne de Guedalia
 מִטְרָא | taanit | pluie
 עֲנָנָא | taanit | nuage
@@ -2737,3 +2737,106 @@
 עַל שִׁשָּׁה חֳדָשִׁים הַשְּׁלוּחִין יוֹצְאִין | rosh | pour six mois, les envoyés partent
 בְּיַבְנֶה | rosh | à Yavné
 גְּזֵרָה שֶׁמָּא יַעֲבִירֶנּוּ | rosh | décret, de peur qu’il ne le transporte
+בְּרֵיהּ | monde | son fils
+בְּרִיּוֹת | monde | les créatures
+חֲבֵרוֹ | droit | son prochain
+יָחִיד | droit | un seul
+רַבִּים | droit | le public
+שׁוֹטֶה | droit | dément
+קָטָן | droit | mineur
+גָּדוֹל | droit | majeur
+לַיְלָה | monde | nuit
+שָׁנָה | monde | année
+שָׁעָה | monde | heure
+בֹּקֶר | monde | matin
+צָהֳרַיִם | monde | midi
+אֶרֶץ | monde | terre
+עִיר | monde | ville
+כְּרַךְ | monde | grande ville (fortifiée)
+דֶּרֶךְ | monde | chemin
+רְשׁוּת | droit | domaine
+מָקוֹם | monde | lieu
+צַד | monde | côté
+תּוֹךְ | monde | intérieur
+חוּץ | connecteur | dehors
+פָּנִים | monde | visage
+רֹאשׁ | monde | tête
+יָד | monde | main
+פֶּה | monde | bouche
+לֵב | monde | cœur
+שֵׁן | quotidien | dent
+עוֹר | quotidien | peau
+בֶּגֶד | quotidien | vêtement
+עוֹף | quotidien | oiseau
+דָּג | quotidien | poisson
+חֲמוֹר | quotidien | âne
+בֵּיצָה | quotidien | œuf
+סֻלָּם | quotidien | échelle
+קַנְיָא | quotidien | roseau
+מוֹחַ | quotidien | cerveau
+אֵבֶר | quotidien | membre (du corps)
+חַיִּים | monde | vie
+מָוֶת | monde | mort
+נֵס | monde | miracle
+כֹּחַ | monde | force
+כָּבוֹד | monde | honneur
+רָצוֹן | monde | volonté
+מַחֲשָׁבָה | monde | pensée
+דִּבּוּר | monde | parole
+עִנְיָן | monde | sujet
+טַעַם | raisonnement | raison
+חוֹמֶר | raisonnement | gravité
+חוּמְרָא | droit | rigueur (position stricte)
+קוּלָּא | droit | indulgence (position souple)
+תַּקָּנָה | droit | ordonnance rabbinique
+הֶיזֵּק | kama | dommage
+פִּיגּוּל | kodachim | sacrifice invalidé par une intention interdite
+אֲכִילָה | monde | fait de manger
+זְבִיחָה | kodachim | abattage sacrificiel
+כְּהֻנָּה | monde | prêtrise
+תּוֹדָה | kodachim | sacrifice de reconnaissance
+שִׁירָה | priere | chant
+חִלּוּל | monde | profanation
+תּוֹרָה | source | Torah
+פַּרְהֶסְיָא | droit | en public
+כְּנִישְׁתָּא | monde | assemblée
+זִימְנָא | monde | fois
+גִּיסָא | monde | côté
+רַוְוחָא | metsia | profit
+פְּסֵידָא | metsia | perte
+צַעֲרָא | monde | peine
+צוּרְבָּא | monde | jeune savant
+בֶּן | monde | fils
+בַּת | monde | fille
+אָח | monde | frère
+אִישׁ | monde | homme
+שֵׁם | monde | nom
+אֱלֹהִים | monde | Dieu
+חֲצִי | monde | moitié
+חוֹדֶשׁ | monde | mois
+עָסַק | verbe | il s’est occupé de
+שָׁנוּ | source | ils ont enseigné
+עָלָה | verbe | il est monté
+לָקָה | verbe | il a été frappé (flagellation)
+פּוֹסֵל | droit | il invalide
+רָצָה | verbe | il a voulu
+הִגִּיעַ | verbe | il est arrivé
+מָצָא | verbe | il a trouvé
+דָּחָה | verbe | il a repoussé
+מִצְטָרֵף | verbe | il s’additionne
+מְעַכֵּב | verbe | il retarde
+רַשַּׁאי | droit | autorisé
+נוֹהֵג | droit | il est en vigueur
+עָדִיף | raisonnement | préférable
+טְפֵי | connecteur | davantage
+מִיהַת | connecteur | en tout cas
+אִיקְּלַע | verbe | il est arrivé (par hasard)
+נִינְהוּ | connecteur | ce sont (eux)
+נִיהוּ | connecteur | c’est lui
+אֵינִי | question | est-ce bien ainsi ?
+אֵינוֹ | connecteur | il n’est pas
+אַשְׁמְעִינַן | reponse | il nous fait entendre
+אִיבָּעֵית | reponse | si tu veux
+אִיבַּעְיָא | question | question posée
+טָעוּן | droit | qui requiert
+יָרַד | verbe | il est descendu

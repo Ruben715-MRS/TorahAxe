@@ -1,0 +1,30 @@
+# Verbes et mots-verbes les plus fréquents de la Guémara, absents du dictionnaire (21/12/2026), repérés par leur fréquence dans le texte des 37 traités (data/talmud).
+# Format : mot vocalisé|transcription|catégorie|traductions|racine|origine (a, h, c)|remarque|formes écrites|équivalent hébreu|palier
+# Importé par : node scripts/dictionaries/aramaic-import.js docs/dictionnaires/ajouts/verbes-2026-12-21.txt
+# Les formes ajoutées à des verbes déjà présents sont dans scripts/dictionaries/add-forms-verbes-2026-12-21.js.
+עָסַק|ʿasaq|verbe|il s’est occupé de / il a traité|עסק|h|« בְּמַאי עָסְקִינַן » : de quel cas traitons-nous ? (pour situer la règle d’une michna ou d’une baraïta) ; « עוֹסֵק בְּמִצְוָה » : occupé à une mitsva.|עסק עסקינן עוסק עוסקת עוסקין עוסקים עסקו|null|1
+שָׁנוּ|chanou|source|ils ont enseigné / ils ont répété (la Michna)|שנה|h|« שָׁנוּ רַבּוֹתֵינוּ » : nos maîtres ont enseigné. Ce verbe a donné מִשְׁנָה, la Michna.|שנו שנינו|null|2
+עָלָה|ʿala|verbe|il est monté|עלה|h|« עֲלָהּ » (« à son sujet, sur elle ») est la forme araméenne très employée ; « עוֹלֶה » : qui monte.|עלה עלו עולה עולין עולים עלתה לעלות יעלה|null|2
+לָקָה|laqa|verbe|il a été frappé (flagellation)|לקה|h|« לוֹקֶה » : qui reçoit les coups quand il enfreint un interdit explicite de la Torah (Makot) ; araméen לָקֵי.|לקה לוקה לוקין לקו לקי|null|2
+פּוֹסֵל|posél|droit|il invalide / il disqualifie|פסל|h|Se dit d’un défaut qui rend une chose ou une personne inapte (offrande, témoin, juge).|פוסל פוסלין פוסלת פסלו פסלה נפסל נפסלה|null|2
+רָצָה|ratsa|verbe|il a voulu / il a accepté|רצה|h|« רוֹצֶה » : il veut ; se dit aussi du sacrifice que Dieu agrée (רָצוֹן).|רצה רוצה רוצים רוצין רצו ירצה תרצה|null|2
+הִגִּיעַ|higuiʿa|verbe|il est arrivé / il est parvenu|נגע|h|« הִגִּיעַ זְמַנּוֹ » : son temps est arrivé ; aussi « il revient à (quelqu’un) ».|הגיע הגיעו מגיע מגיעה להגיע יגיע|null|2
+מָצָא|matsa|verbe|il a trouvé|מצא|h|« נִמְצָא » : il se trouve, il en résulte ; « מָצִינוּ » : nous avons trouvé (nous connaissons un cas où…).|מצא מצאו מוצא מוצאין מוצאים נמצא נמצאת נמצאו תמצא ימצא למצוא מצינו|null|1
+דָּחָה|daḥa|verbe|il a repoussé / il a écarté|דחה|h|« דּוֹחֶה » : une règle en repousse une autre (par exemple, la circoncision repousse le Chabbat).|דחה דוחה דוחין דחו נדחה לדחות|null|2
+מִצְטָרֵף|mitstaref|verbe|il s’additionne / il se joint|צרף|h|Se dit de quantités ou de parties qui se complètent pour atteindre une mesure.|מצטרף מצטרפין מצטרפים מצטרפות נצטרף|null|2
+מְעַכֵּב|méʿakkév|verbe|il retarde / son absence invalide|עכב|h|« מְעַכֵּב » : ce qui est indispensable ; « אֵינוֹ מְעַכֵּב » : son absence n’invalide pas.|מעכב מעכבת מעכבין מעכבא|null|2
+רַשַּׁאי|rachaï|droit|autorisé / en droit de|רשה|h|« אֵינוֹ רַשַּׁאי » : il n’a pas le droit.|רשאי רשאים רשאין רשאית|null|2
+נוֹהֵג|noheg|droit|il est en vigueur / il se pratique|נהג|h|Se dit d’une loi qui s’applique, par exemple « נוֹהֵג בִּזְמַן הַזֶּה » : en vigueur de nos jours.|נוהג נוהגת נוהגין נוהגים נהגו|null|2
+עָדִיף|adif|raisonnement|préférable / l’emporte|עדף|a|Se dit d’un argument, d’une loi ou d’un sage qui l’emporte sur un autre.|עדיף עדיפא עדיפי|null|2
+טְפֵי|tfé|connecteur|davantage / plus|null|a|Adverbe araméen : plus, davantage.|טפי|null|2
+מִיהַת|mihat|connecteur|en tout cas / du moins|null|a|Marque ce qui reste vrai quoi qu’on pense du reste.|מיהת|null|2
+אִיקְּלַע|iqla|verbe|il est arrivé (par hasard) / il s’est trouvé|קלע|a|« אִיקְּלַע לִ… » : il arriva à tel endroit, début fréquent d’un récit.|איקלע איקלעו|null|2
+נִינְהוּ|ninhou|connecteur|ce sont (eux) / ils sont|null|a|Forme araméenne de « ils sont » ; le singulier est נִיהוּ.|נינהו|null|1
+נִיהוּ|nihou|connecteur|c’est lui / c’est cela|null|a|« נִיהוּ » : il est, c’est ; son pluriel est נִינְהוּ.|ניהו|null|1
+אֵינִי|éni|question|est-ce bien ainsi ? / je ne suis pas|אין|a|Marque l’étonnement : « אֵינִי ? וְהָאָמַר… » : est-ce bien le cas ? Mais on a dit… En hébreu, « אֵינִי » veut aussi dire « je ne suis pas ».|איני|null|2
+אֵינוֹ|éno|connecteur|il n’est pas / ce n’est pas|אין|h|Formes : אֵינָהּ (elle n’est pas), אֵינָם et אֵינָן (ils, elles ne sont pas) ; « שֶׁאֵינוֹ » : qui n’est pas.|אינו אינה אינם אינן אינני אינך אינכם|null|1
+אַשְׁמְעִינַן|achmeïnan|reponse|il nous fait entendre / il nous enseigne|שמע|a|« קָא מַשְׁמַע לַן » : il nous enseigne (que…) ; « לְאַשְׁמוֹעִינַן » : pour nous apprendre.|אשמעינן אשמועינן קמשמע לאשמועינן|null|1
+אִיבָּעֵית|ibaït|reponse|si tu veux|בעי|a|« וְאִיבָּעֵית אֵימָא » : et si tu veux, dis… (ouvre une seconde réponse).|איבעית|null|1
+אִיבַּעְיָא|ibaʿya|question|question posée / on a demandé|בעי|a|« אִיבַּעְיָא לְהוּ » : ils se sont demandé (début d’un problème non résolu).|איבעיא איבעי|null|1
+טָעוּן|taʿoun|droit|qui requiert / chargé de|טען|h|« טָעוּן בְּרָכָה » : qui demande une bénédiction.|טעון טעונה טעונין טעונות|null|2
+יָרַד|yarad|verbe|il est descendu|ירד|h|« יוֹרֵד » : qui descend ; « לָרֶדֶת » : descendre.|ירד ירדו יורד יורדין יורדים ירדה לרדת|null|2

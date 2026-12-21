@@ -305,6 +305,10 @@ body {
 
 .list-screen > .modes-header-subtitle.is-foldable:not(.is-clamped) { margin-bottom: 0; }
 
+/* Un écran masque son introduction (attribut hidden : pendant la lecture d'un livre) : elle et son bouton disparaissent. */
+.list-screen > .modes-header-subtitle[hidden],
+.list-screen > .modes-header-subtitle[hidden] + .intro-toggle { display: none; }
+
 .ben-rite-info.is-clamped {
     flex-shrink: 0;
     display: -webkit-box;
@@ -18911,6 +18915,7 @@ mark.lookup-word { background-color: rgba(212, 160, 23, 0.35); color: inherit; b
 .michna-fr, .michna-fr-none { direction: ltr; text-align: left; }
 .michna-block.is-flash { animation: michnaFlash 1.5s ease-out; border-radius: 12px; }
 .sef-para.is-flash { animation: michnaFlash 2.5s ease-out; border-radius: 12px; }
+.chl-mb-text.is-flash { animation: michnaFlash 2.5s ease-out; border-radius: 8px; }
 @keyframes michnaFlash { 0% { background-color: rgba(212, 160, 23, 0.35); } 100% { background-color: transparent; } }
 @media (prefers-reduced-motion: reduce) { .michna-block.is-flash { animation: none; background-color: rgba(212, 160, 23, 0.2); } }
 
@@ -20374,6 +20379,7 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 
 /* --- Les 613 : liens vers le Tanakh, le Talmud et la Michna (mot souligné) --- */
 .cmd-link { display: inline; padding: 2px 0; border: 0; background: none; font: inherit; color: var(--primary-blue); text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; text-align: inherit; }
+.ref-nowrap { white-space: nowrap; font: inherit; }   /* « * { font-family: var(--font-main) } » (plus haut) donnerait Inter à ce <span> : il reprend la police de son texte */
 .cmd-link:hover, .cmd-link:focus-visible { text-decoration-style: solid; }
 .cmd-link:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 2px; border-radius: 3px; }
 :root[data-theme="dark"] .cmd-link { color: var(--accent-soft); }
@@ -20602,6 +20608,55 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .mz-table table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.4; }
 .mz-table th, .mz-table td { padding: 7px 8px; border: 1px solid var(--border-soft); text-align: start; vertical-align: top; }
 .mz-table thead th { background: color-mix(in srgb, var(--primary-blue) 8%, var(--surface)); }
+
+/* Tsédaka et maasser (js/app/tsedaka.js) : listes de lignes, le résultat dans une carte pleine. */
+.ts-body { gap: 0; }
+.ts-body > .tf-card, .ts-body > .tf-card + div { margin-top: 14px; }
+.ts-month { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+.ts-month-name { font-size: 17px; color: var(--text-dark); }
+.ts-month-btn { width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--primary-blue); font-size: 26px; line-height: 1; cursor: pointer; }
+.ts-month-btn:disabled { opacity: .25; cursor: default; }
+:root[data-theme="dark"] .ts-month-btn { color: #9fc0ff; }
+.ts-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.ts-total { margin-inline-end: 4px; font-size: 13px; font-weight: 700; color: var(--text-dark); font-variant-numeric: tabular-nums; }
+.ts-head + .ui-list { margin-top: 0; }
+.ts-row { flex-wrap: wrap; gap: 0 8px; }
+.ts-row > .ui-row-text { flex: 1 1 0; }
+.ts-amount { flex: 0 0 auto; box-sizing: border-box; width: 92px; min-height: 36px; margin: 0; padding: 4px 8px; border: 1px solid var(--border-soft); border-radius: 10px; background: var(--surface-2); color: var(--text-dark); font: inherit; font-size: 16px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.ts-amount:focus { outline: 2px solid var(--primary-blue); outline-offset: 0; }
+.ts-unit { flex: 0 0 auto; min-width: 12px; font-size: 14px; color: var(--muted-text); }
+.ts-info { position: relative; flex: 0 0 auto; width: 22px; height: 22px; padding: 0; border: 1px solid var(--border-soft); border-radius: 50%; background: none; color: var(--muted-text); font: italic 700 13px Georgia, serif; line-height: 1; cursor: pointer; }
+.ts-info::before { content: ''; position: absolute; inset: -11px; }
+.ts-info[aria-expanded="true"] { background: var(--primary-blue); border-color: transparent; color: #fff; }
+.ts-row-note { flex: 1 0 100%; margin: 6px 0 2px; font-size: 13px; line-height: 1.45; color: var(--muted-text); }
+.ts-row-note[hidden] { display: none; }
+.ts-result { margin: 14px 0 6px; padding: 14px 16px; border-radius: 18px; background: linear-gradient(135deg, #0b1a4a, #1c2c6e); color: #fff; }
+.ts-result-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.ts-result-main { display: flex; flex-direction: column; min-width: 0; }
+.ts-result-label { font-size: 13px; opacity: .85; }
+.ts-result-due { font-size: 30px; line-height: 1.15; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ts-rates { flex: 0 0 auto; display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: rgba(255, 255, 255, .14); }
+.ts-rate { min-width: 54px; min-height: 40px; padding: 4px 8px; border: 0; border-radius: 9px; background: none; color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.ts-rate[aria-pressed="true"] { background: #fff; color: #0b1a4a; }
+.ts-line { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; font-size: 14px; }
+.ts-line-value { font-weight: 600; font-variant-numeric: tabular-nums; }
+.ts-line.is-strong { margin-top: 4px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .22); font-size: 16px; font-weight: 700; }
+.ts-result-note { margin: 4px 0 0; font-size: 14px; line-height: 1.4; }
+.ts-result-btn { display: block; width: 100%; min-height: 44px; margin-top: 10px; border: 0; border-radius: 9999px; background: #fff; color: #0b1a4a; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.ts-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.ts-form-amount { flex: 1 1 0; min-width: 0; }
+.ts-form-to { flex: 1.4 1 0; min-width: 0; }
+.ts-form .action-btn-wide { margin: 0; }
+.ts-balance { font-weight: 700; background: color-mix(in srgb, var(--primary-blue) 6%, var(--surface)); }
+.ts-q + .ts-q { border-top: 1px solid var(--border-soft); }
+.ts-q > summary { font-weight: 600; cursor: pointer; list-style: none; }
+.ts-q > summary::-webkit-details-marker { display: none; }
+.ts-q > summary::after { content: '⌄'; margin-inline-start: auto; color: var(--muted-text); font-size: 15px; line-height: 1; }
+.ts-q[open] > summary::after { transform: rotate(180deg); }
+.ts-a { margin: 0; padding: 0 14px 8px; font-size: 15px; line-height: 1.5; color: var(--text-dark); }
+.ts-src { margin: 0; padding: 0 14px 12px; }
+.ts-degrees { padding: 0; list-style: none; }
+.ts-story { margin-top: 8px; }
 
 /* Réglages › Apparence › Couleur : trois rangées de deux pastilles, le nom à droite ; la pastille choisie porte un anneau et une coche. */
 .ap-swatches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; }

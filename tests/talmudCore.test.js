@@ -456,3 +456,70 @@ test('michnaRefIn et talmudOfMishna : la michna d\'un amoud, et où une michna e
     const meg = T.find(index, 'megillah');
     assert.ok(T.talmudOfMishna(refs, meg, 4, 1).page < T.talmudOfMishna(refs, meg, 3, 1).page);
 });
+
+test('lookup : un mot d\'une expression n\'est pas une fiche du mot ; le sens simple vient du dictionnaire hébreu', () => {
+    const S = require('../js/lexiconSuffixCore.js');
+    const M = require('../js/michnaLexiconCore.js');
+    const find = (w) => T.lookup(G, L.normalizeHebrew, w);
+    const plain = (w) => T.plainLookup(M.lookup, S.analyze, w);
+    // « יוֹם » n'est pas « jour de sonnerie » : l'expression passe parmi les mots proches, le sens simple est « jour ».
+    const yom = find('יוֹם');
+    assert.ok(!yom.direct.some(e => e.he === 'יוֹם תְּרוּעָה'));
+    assert.ok(yom.near.some(e => e.he === 'יוֹם תְּרוּעָה'));
+    assert.strictEqual(plain('יוֹם').entries[0].fr[0], 'jour');
+    // Des mots courants sans fiche propre dans la Guémara : plus d'expression hors sujet en guise de réponse.
+    ['זֶה', 'הֵם', 'עָלָיו'].forEach(w => assert.strictEqual(find(w).direct.length, 0, w));
+    assert.strictEqual(plain('זֶה').entries[0].fr[0], 'ce');
+    assert.strictEqual(plain('הֵם').entries[0].fr[0], 'eux');
+    assert.strictEqual(plain('עָלָיו').forms[0].fr, 'sur lui');
+    // Un mot qui a sa fiche dans la Guémara la garde ; une expression dont c'est le début aussi (מַאי חֲזֵית : « מַאי » reste d'abord « quoi ? »).
+    assert.strictEqual(find('מַאי').direct[0].he, 'מַאי');
+    assert.strictEqual(find('הוּא').direct[0].he, 'הוּא');
+    // Sans dictionnaire, rien ne casse.
+    assert.deepStrictEqual(T.plainLookup(null, null, 'זֶה'), { forms: [], entries: [] });
+    // Les fiches de la Guémara ne reviennent pas par le dictionnaire hébreu.
+    assert.ok(plain('מִינֵּיהּ').entries.every(e => !e.gemara));
+});
+
+test('lookup : les noms communs ajoutés (21/12/2026) et leurs formes ont une fiche propre', () => {
+    const find = (w) => T.lookup(G, L.normalizeHebrew, w);
+    const first = (w) => find(w).direct.map(e => e.fr[0]);
+    // Le mot de Berakhot 2b « מִכִּי עָרְבָא שִׁמְשָׁא » : « le soleil s'est couché » (verbe), et le soir (עֶרֶב) s'écrit avec les mêmes consonnes.
+    const arva = find('עָרְבָא').direct[0];
+    assert.strictEqual(arva.key, 'ערב');
+    assert.ok(arva.fr.some(x => /soleil/.test(x)) && arva.fr.some(x => /soir/.test(x)));
+    // Des noms courants, avec leurs pluriels et leurs suffixes.
+    assert.ok(first('אִשְׁתּוֹ').includes('femme'));
+    assert.ok(first('אָבִיו').includes('père'));
+    assert.ok(first('יָמִים').includes('jour'));
+    assert.ok(first('דְּבָרִים').includes('chose'));
+    assert.ok(first('חֲבֵירוֹ').includes('son prochain'));
+    assert.ok(first('הַתּוֹרָה').includes('Torah'));
+    assert.ok(first('טוּמְאַת').length >= 1);
+    assert.ok(first('אוֹמֵר').includes('dire'));
+    // « בְּרֵיהּ » est « son fils » (araméen), pas « créature » (בְּרִיָּה).
+    assert.deepStrictEqual(find('בְּרֵיהּ').direct.map(e => e.fr[0]), ['son fils']);
+    // Aucune fiche n'est écrite deux fois.
+    const keys = G.ENTRIES.map(e => e.key);
+    assert.strictEqual(new Set(keys).size, keys.length);
+});
+
+test('lookup : les verbes conjugués les plus fréquents (21/12/2026) ont une fiche propre', () => {
+    const find = (w) => T.lookup(G, L.normalizeHebrew, w);
+    const he = (w) => find(w).direct.map(e => e.he);
+    assert.ok(he('קָאָמַר').includes('אָמַר'));         // « il dit » (קא + אמר)
+    assert.ok(he('תֵּימָא').includes('אָמַר'));         // « tu dis »
+    assert.ok(he('קָתָנֵי').includes('תָּנֵי'));        // « il enseigne »
+    assert.ok(he('עָסְקִינַן').includes('עָסַק'));      // « nous traitons »
+    assert.ok(he('מַשְׁכַּחַתְּ').includes('שְׁכַח'));  // « tu trouves (le cas) »
+    assert.ok(he('אוֹכֵל').includes('אֲכַל'));
+    assert.ok(he('אֵינוֹ').includes('אֵינוֹ'));
+    assert.ok(he('נִינְהוּ').includes('נִינְהוּ'));
+    assert.ok(he('אֵיתִיבֵיהּ').includes('מוֹתִיב'));
+    // Relecture du rabbin (21/12/2026) : un emprunt au grec et des rapprochements discutés n'ont pas de racine.
+    const root = (w) => G.ENTRIES.find(e => e.he === w).root;
+    assert.strictEqual(root('פַּרְהֶסְיָא'), null);
+    assert.strictEqual(root('בְּרֵיהּ'), null);
+    ['בֶּן', 'בַּת', 'יָד', 'שֵׁם'].forEach(w => assert.strictEqual(root(w), null, w));
+    assert.ok(!G.ENTRIES.some(e => e.forms.includes('צהרימ')), 'forme avec mem non final');
+});

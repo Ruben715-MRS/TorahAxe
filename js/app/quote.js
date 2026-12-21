@@ -1,3 +1,6 @@
+// La parole entre guillemets français ; si elle en contient déjà, ceux de l'intérieur passent en guillemets anglais pour ne pas se doubler.
+function quoteQuoted(fr) { return '«\u00A0' + String(fr).replace(/«\s*/g, '\u201C').replace(/\s*»/g, '\u201D') + '\u00A0»'; }
+
 // =========================================================================
 // === LA CITATION DU JOUR (carte en bas de l'onglet Aujourd'hui, et sa fiche) ===
 // =========================================================================
@@ -64,7 +67,7 @@ function quoteHebrew(c) {
 function quoteCard(c) {
     const card = hButton('home-card home-quote', () => quoteOpenSheet(c, card));
     card.appendChild(hEl('small', '', t('quote.card_label')));
-    card.appendChild(hEl('strong', 'home-quote-text', '« ' + c.fr + ' »'));
+    card.appendChild(hEl('strong', 'home-quote-text', quoteQuoted(c.fr)));
     card.appendChild(hEl('em', '', '— ' + c.auteur + ' · ' + c.sources[0].ref));
     card.setAttribute('aria-haspopup', 'dialog');
     return card;
@@ -79,7 +82,9 @@ function quoteSection(title, text) {
 
 function quoteOpenSource(s) {
     const o = s.open;
+    const law = !o && CommandmentsCore.parseChoulhan(s.ref).find(x => x.type === 'choulhan');
     quoteCloseSheet(true);
+    if (law) { choulhanOpenAt(law.part, law.siman, 'screen-main', law.seif ? law.seif - 1 : undefined, { direct: true }); return; }
     if (!o) return;
     if (s.type === 'michna' && typeof michnaOpenAt === 'function') michnaOpenAt(o.id, o.chapter, o.mishna, 'screen-main');
     else if (s.type === 'tanakh' && typeof tanakhOpenAt === 'function') { toolReturns.tanakh = 'screen-main'; tanakhOpenAt(o.book, o.chapter - 1, 'both'); }
@@ -91,7 +96,7 @@ function quoteShareText(c) {
     const lines = [];
     if (c.he) lines.push(quoteHebrew(c));
     if (c.originale) lines.push('« ' + c.originale.texte + ' »');
-    lines.push('« ' + c.fr + ' »');
+    lines.push(quoteQuoted(c.fr));
     lines.push('— ' + c.auteur + ' (' + c.sources[0].ref + ')');
     if (c.fidelite === 'resume') lines.push(t('quote.resume_short'));
     lines.push('TorahAxe');
@@ -143,7 +148,7 @@ function quoteDrawImage(c) {
     // Ce qu'il y a à écrire.
     let ref = c.sources && c.sources[0] ? c.sources[0].ref : '';
     if (ref.indexOf(c.auteur + ', ') === 0) ref = ref.slice(c.auteur.length + 2);   // « Rabbi X, Titre » : l'auteur est déjà écrit au-dessus
-    const frText = '« ' + c.fr + ' »';
+    const frText = quoteQuoted(c.fr);
     const hebText = c.he ? quoteHebrew(c) : '';
     const heb = hebText ? QuoteImageCore.layout(hebText, { maxSize: 52, minSize: 34, maxWidth: maxW, maxHeight: 130, ratio: 1.5 }, measureWith(hebFont)) : null;
     const hebShown = heb && heb.lines.length <= 2 ? heb : null;   // un hébreu long alourdirait la carte : il reste dans la fiche
@@ -243,7 +248,16 @@ function quoteBuildSheet(c) {
         orig.lang = c.originale.langue;
         body.appendChild(orig);
     }
-    body.appendChild(hEl('p', 'quote-fr', '« ' + c.fr + ' »'));
+    const fr = hEl('p', 'quote-fr');
+    appendLinkedText(fr, quoteQuoted(c.fr), 'screen-main');   // le verset cité s'ouvre dans le Tanakh (la fiche est un voile cliquable, que l'analyse automatique des liens ignore)
+    let fromList = false;
+    fr.addEventListener('click', ev => { if (ev.target.closest('.cmd-link')) { fromList = quoteFromList; quoteCloseSheet(true); } }, true);   // la fiche se ferme avant l'ouverture du lecteur…
+    fr.addEventListener('click', ev => {   // … et le retour du lecteur la rouvre (le lien a déjà ouvert l'outil : l'action est posée après)
+        if (!ev.target.closest('.cmd-link')) return;
+        const tool = ['tanakh', 'talmud', 'michna'].find(id => toolReturns[id] === 'screen-main' && !document.getElementById(TOOL_SCREENS[id]).classList.contains('hidden'));
+        if (tool) toolReturnActions[tool] = () => { quoteFromList = fromList; quoteBuildSheet(c); openModal('modal-quote'); const box = document.querySelector('#modal-quote .modal-content'); if (box) box.scrollTop = 0; };
+    });
+    body.appendChild(fr);
     if (c.fidelite === 'resume') body.appendChild(hEl('p', 'quote-note', t('quote.resume_note')));
     body.appendChild(quoteSection(t('quote.context'), c.contexte));
     body.appendChild(quoteSection(t('quote.explanation'), c.explication));
@@ -252,7 +266,8 @@ function quoteBuildSheet(c) {
     const list = hEl('ul', 'quote-sources');
     c.sources.forEach(s => {
         const li = hEl('li');
-        if (s.open) {
+        const law = !s.open && CommandmentsCore.parseChoulhan(s.ref).find(x => x.type === 'choulhan');   // le Choul'han Aroukh ou le Rema : le siman, dans l'application
+        if (s.open || law) {
             const b = hButton('quote-source-link', () => quoteOpenSource(s));
             b.textContent = s.ref;
             b.appendChild(hEl('span', 'quote-source-go', ' ›'));
@@ -423,7 +438,7 @@ function quoteBuildList(body, citations) {
         rows.forEach(r => {
             const li = hEl('li');
             const b = hButton('quote-fav-item', () => { quoteFromList = true; quoteBuildSheet(r.citation); const box = document.querySelector('#modal-quote .modal-content'); if (box) box.scrollTop = 0; });
-            b.appendChild(hEl('span', 'quote-fav-text', '« ' + r.citation.fr + ' »'));
+            b.appendChild(hEl('span', 'quote-fav-text', quoteQuoted(r.citation.fr)));
             b.appendChild(hEl('span', 'quote-fav-author', '— ' + r.citation.auteur));
             if (r.item.note) b.appendChild(hEl('span', 'quote-fav-note', r.item.note));
             li.appendChild(b);

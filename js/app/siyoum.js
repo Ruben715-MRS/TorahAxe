@@ -122,8 +122,7 @@ function openSiyoumOfPlan(planId) {
 }
 
 function siyoumBack() {
-    const dest = siyoumReturn;
-    showScreen(dest, 'back');
+    const dest = showScreen(siyoumReturn, 'back');
     // L'écran d'où l'on vient se redessine : la carte du plan montre maintenant son diplôme.
     if (dest === 'screen-progress' && typeof progressRender === 'function') progressRender();
 }

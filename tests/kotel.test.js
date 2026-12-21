@@ -104,7 +104,7 @@ test('passage 359° → 1° : animation par le chemin court et retrait des capte
 
 test('retour du choix de ville : recharge le lieu et la boussole', () => {
     const calls = [];
-    const ctx = { document: {}, showScreen: id => calls.push(id), toolKotelInit: () => calls.push('refresh') };
+    const ctx = { document: {}, showScreen: id => { calls.push(id); return id; }, toolKotelInit: () => calls.push('refresh') };
     vm.createContext(ctx);
     vm.runInContext(fs.readFileSync(path.join(__dirname,'../js/app/tools.js'),'utf8'),ctx);
     vm.runInContext("toolReturns.zmanim = 'screen-tool-kotel'; toolBack('zmanim')",ctx);

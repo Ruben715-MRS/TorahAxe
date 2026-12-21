@@ -8,14 +8,16 @@
 const TOOL_SCREENS = {
     biblical: 'screen-tool-biblical', measures: 'screen-tool-measures', commandments: 'screen-tool-commandments',
     korbanot: 'screen-tool-korbanot', hebrewCalendar: 'screen-tool-hebrew-calendar', zmanim: 'screen-tool-zmanim',
-    siddur: 'screen-tool-siddur', kotel: 'screen-tool-kotel', tefilin: 'screen-tool-tefilin', mezouza: 'screen-tool-mezouza', mishkan: 'screen-tool-mishkan',
+    siddur: 'screen-tool-siddur', kotel: 'screen-tool-kotel', tefilin: 'screen-tool-tefilin', mezouza: 'screen-tool-mezouza', tsedaka: 'screen-tool-tsedaka', mishkan: 'screen-tool-mishkan',
     statuts: 'screen-tool-statuts', tsaraat: 'screen-tool-tsaraat', gematria: 'screen-tool-gematria',
     tanakh: 'screen-tool-tanakh', michna: 'screen-tool-michna', talmud: 'screen-tool-talmud', lexicon: 'screen-tool-lexicon', letters: 'screen-tool-letters', glossary: 'screen-tool-glossary', gemara: 'screen-tool-gemara', metiers: 'screen-tool-metiers',
     genealogy: 'screen-tool-genealogy', transmission: 'screen-tool-transmission', hassidout: 'screen-tool-hassidout',
     library: 'screen-tool-library', kevarim: 'screen-tool-kevarim', chronologie: 'screen-tool-chronologie', foodlaws: 'screen-tool-foodlaws', benedictions: 'screen-tool-benedictions', periods: 'screen-tool-periods', torahReader: 'screen-torah-reader',
-    specialReadings: 'screen-tool-readings', messiah: 'screen-tool-messiah', kabbale: 'screen-tool-kabbale', chemirat: 'screen-tool-chemirat', sefarim: 'screen-tool-sefarim', saved: 'screen-tool-saved', shortcuts: 'screen-tool-shortcuts'
+    specialReadings: 'screen-tool-readings', messiah: 'screen-tool-messiah', kabbale: 'screen-tool-kabbale', chemirat: 'screen-tool-chemirat', sefarim: 'screen-tool-sefarim', choulhan: 'screen-tool-choulhan', saved: 'screen-tool-saved', shortcuts: 'screen-tool-shortcuts'
 };
 const toolReturns = {};
+// Une action à faire au retour d'un outil (rouvrir la fiche d'où l'on est parti, par exemple) ; elle ne vaut que pour le prochain retour, et l'ouverture suivante de l'outil l'annule.
+const toolReturnActions = {};
 
 function toolEl(id) { return document.getElementById(id); }
 
@@ -199,22 +201,25 @@ function toolResult(container, lines) {
 // Ouvre un outil. `from` : l'écran à retrouver au retour (toujours l'accueil, sauf si précisé autrement).
 function openTool(id, from) {
     toolReturns[id] = from || 'screen-main';
+    delete toolReturnActions[id];
     showScreen(TOOL_SCREENS[id], 'forward');
     const init = {
         biblical: toolBiblicalInit, measures: toolMeasuresInit, commandments: toolCommandmentsInit,
         korbanot: toolKorbanotInit, hebrewCalendar: toolHebrewCalendarInit, zmanim: toolZmanimInit,
-        siddur: toolSiddurInit, kotel: toolKotelInit, tefilin: () => toolTefilinInit(), mezouza: () => toolMezouzaInit(), mishkan: toolMishkanInit, statuts: toolStatutsInit,
+        siddur: toolSiddurInit, kotel: toolKotelInit, tefilin: () => toolTefilinInit(), mezouza: () => toolMezouzaInit(), tsedaka: () => toolTsedakaInit(), mishkan: toolMishkanInit, statuts: toolStatutsInit,
         tsaraat: toolTsaraatInit, gematria: toolGematriaInit, tanakh: toolTanakhInit, michna: toolMichnaInit, talmud: toolTalmudInit, lexicon: toolLexiconInit, letters: toolLettersInit, glossary: toolGlossaryInit, metiers: toolMetiersInit,
         gemara: toolGemaraInit, genealogy: toolGenealogyInit, transmission: toolTransmissionInit,
         hassidout: toolHassidoutInit, library: toolLibraryInit, kevarim: toolKevarimInit, chronologie: toolChronologieInit, foodlaws: toolFoodLawsInit, benedictions: toolBenedictionsInit, periods: toolPeriodsInit,
-        torahReader: toolTorahReaderInit, specialReadings: toolSpecialReadingsInit, messiah: toolMessiahInit, kabbale: toolKabbaleInit, chemirat: toolChemiratInit, sefarim: toolSefarimInit, saved: toolSavedInit, shortcuts: toolShortcutsInit
+        torahReader: toolTorahReaderInit, specialReadings: toolSpecialReadingsInit, messiah: toolMessiahInit, kabbale: toolKabbaleInit, chemirat: toolChemiratInit, sefarim: toolSefarimInit, choulhan: toolChoulhanInit, saved: toolSavedInit, shortcuts: toolShortcutsInit
     }[id];
     if (init) init();
 }
 
 function toolBack(id) {
-    const destination = toolReturns[id] || 'screen-main';
-    showScreen(destination, 'back');
+    const destination = showScreen(toolReturns[id] || 'screen-main', 'back');
+    const again = toolReturnActions[id];
+    delete toolReturnActions[id];
+    if (again) again();
     if (destination === 'screen-tool-kotel') toolKotelInit();
     if (destination === 'screen-tool-tefilin') toolTefilinInit();    // revenu des Horaires ou du Siddour : la caméra s'est arrêtée en partant
     if (destination === 'screen-tool-saved') toolSavedInit();

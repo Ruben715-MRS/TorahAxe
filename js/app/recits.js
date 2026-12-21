@@ -261,8 +261,7 @@ function recitBack() {
     autoScrollClose('recit');
     const screen = document.getElementById('screen-recit');
     if (screen) recitSavePosition(recitScrollRatio(screen));
-    const to = recitReaderReturn;
-    showScreen(to, 'back');
+    const to = showScreen(recitReaderReturn, 'back');
     if (to === 'screen-recits') renderRecitsList();
 }
 

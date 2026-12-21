@@ -81,14 +81,14 @@ test('Étude : les textes, la Bibliothèque (ses rayons), « Mon étude », puis
     // Les textes : la Torah écrite, puis la Torah orale. Le Tikkoun (une façon de lire le Houmach) ouvre « Lire les textes ».
     assert.match(etude, /title: 'Les textes', as: 'texts', ids: \['torah', 'nakh', 'michna', 'talmud'\]/);
     assert.match(etude, /title: 'Lire les textes', as: 'games', ids: \['torahReader', 'letters', 'lexicon', 'gemara', 'gematria'\]/);
-    assert.match(etude, /title: 'Bibliothèque', as: 'texts', ids: \['shelfHalakha', 'shelfMoussar', 'shelfPensee', 'sefarim'\]/);
-    assert.match(etude, /title: 'Mon étude', as: 'games', ids: \['plans', 'chemirat', 'tanyaToday', 'saved'\]/);
+    assert.match(etude, /title: 'Bibliothèque', as: 'texts', ids: \['shelfHalakha', 'shelfMoussar', 'shelfPensee', 'shelfMidrash'\]/);
+    assert.match(etude, /title: 'Mon étude', as: 'games', ids: \['plans', 'chemirat', 'tanyaToday', 'choulhan', 'saved'\]/);
 });
 
 test('les cartes des rayons mènent aux rayons de la Bibliothèque, avec leur couleur et leur ligne', () => {
     const S = require('../js/sefarimCore.js');
     const shelves = new Set(S.SHELVES.map(s => s.id).concat('all'));
-    ['shelfHalakha', 'shelfMoussar', 'shelfPensee', 'sefarim'].forEach(id => {
+    ['shelfHalakha', 'shelfMoussar', 'shelfPensee', 'shelfMidrash', 'sefarim'].forEach(id => {
         const line = entryLine(id);
         const shelf = (line.match(/\bshelf: '(\w+)'/) || [])[1];
         assert.ok(shelves.has(shelf), id + ' : rayon « ' + shelf + ' » inconnu');

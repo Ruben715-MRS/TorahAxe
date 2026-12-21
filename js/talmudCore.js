@@ -223,14 +223,56 @@
         var family = found.kind === 'root' ? found.family : [];
         // Le mot écrit exactement ainsi d'abord, puis ses formes et préfixes, puis le reste de la famille (le tri est stable : l'ordre du dictionnaire sinon).
         var rank = function (e) { return e.key === key ? 0 : (isDirect(e) ? 1 : 2); };
-        var direct = found.results.filter(function (e) { return isDirect(e) || family.indexOf(e) >= 0; })
+        // Une expression (מַאי טַעְמָא, יוֹם תְּרוּעָה…) range chacun de ses mots parmi ses formes pour qu'on la retrouve en cherchant l'un d'eux. Mais le mot touché n'y a pas
+        // son sens à lui : « יוֹם » n'y veut pas dire « jour de sonnerie ». Une telle expression n'est donc pas une fiche du mot : elle passe parmi les mots proches.
+        var isPhrase = function (e) { return e.wordKeys && e.wordKeys.length > 1 && variants.indexOf(e.key) < 0 && family.indexOf(e) < 0; };
+        var matched = found.results.filter(function (e) { return isDirect(e) || family.indexOf(e) >= 0; });
+        var direct = matched.filter(function (e) { return !isPhrase(e); })
             .map(function (e, i) { return { e: e, r: rank(e), i: i }; })
             .sort(function (a, b) { return a.r - b.r || a.i - b.i; })
             .map(function (x) { return x.e; });
         out.direct = direct.slice(0, 4);
         out.moreDirect = Math.max(0, direct.length - 4);
-        out.near = found.results.filter(function (e) { return direct.indexOf(e) < 0; }).slice(0, 2);
+        out.near = matched.filter(isPhrase).concat(found.results.filter(function (e) { return matched.indexOf(e) < 0; })).slice(0, 2);
         return out;
+    }
+
+    // Le sens simple d'un mot que la Guémara n'a pas en fiche propre (זֶה, יוֹם, הֵם, עָלָיו…) : l'hébreu rabbinique reprend l'hébreu biblique, dont le dictionnaire connaît ces mots.
+    // Ce dictionnaire cherche par les consonnes et propose donc des faux amis (אוֹמֵר → Omar, אֶחָד → rassembler ses forces, בְּרֵיהּ → son blé : en araméen « son fils »). On ne garde que le sûr :
+    //  - forms : les prépositions à suffixe (עָלָיו « sur lui », לוֹ, עִמּוֹ…) ; pas les noms à suffixe, dont le suffixe araméen (־ֵיהּ) change tout ;
+    //  - entries : les fiches du dictionnaire hébreu dont la vocalisation est exactement celle du mot touché (sans préfixe collé, accents ni daguesh), d'au moins 40 emplois dans la Bible (les mots plus rares sont presque toujours des faux amis), au plus 2, plus les fiches écrites
+    //    à la main du glossaire de la Michna ou du Siddour ; jamais celles de la Guémara (déjà cherchées). Un mot sans voyelles ne peut pas être jugé : rien.
+    // Les pluriels et les formes conjuguées (יָמִים, אוֹמֵר…) sont des formes écrites des fiches de la Guémara (js/gemaraData.js), pas du dictionnaire hébreu.
+    // `lookup` : la recherche d'un mot du dictionnaire hébreu (LexiconCore.lookup ou MichnaLexicon.lookup) ; `analyze` : LexiconSuffix.analyze ; l'un ou l'autre peut manquer.
+    var PREFIX_LETTERS = 'ובהלכשד';   // pas מ : מֵאוֹת (« centaines ») n'est pas « de signe », מֵחֲמַת n'est pas « de Hamat »
+    function vocalSkeleton(s) {
+        return String(s).replace(/[\u0591-\u05AF\u05B0\u05BC\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05F3\u05F4'"]/g, '')
+            .replace(/[\u05B1\u05B2\u05B3\u05C7]/g, function (c) { return { '\u05B1': '\u05B6', '\u05B2': '\u05B7', '\u05B3': '\u05B8', '\u05C7': '\u05B8' }[c]; });
+    }
+    function vocalVariants(word) {
+        var rest = vocalSkeleton(word), out = [rest];
+        for (var n = 0; n < 2; n++) {
+            var m = /^([א-ת])[\u05B1-\u05BB\u05C7]*/.exec(rest);
+            if (!m || PREFIX_LETTERS.indexOf(m[1]) < 0) break;
+            rest = rest.slice(m[0].length);
+            if (rest.replace(/[^א-ת]/g, '').length < 2) break;
+            out.push(rest);
+        }
+        return out;
+    }
+    function plainLookup(lookup, analyze, word) {
+        var forms = (analyze ? analyze(word) : null) || [];
+        forms = forms.filter(function (f) { return f.kind === 'preposition'; });
+        var found = lookup ? lookup(word) : null;
+        var variants = vocalVariants(word);
+        var own = [], exact = [];
+        ((found && found.direct) || []).forEach(function (e) {
+            if (e.gemara) return;
+            if (typeof e.occ !== 'number' || e.siddur || e.michna) own.push(e);
+            else if (e.occ >= 40 && /[\u05B1-\u05BB\u05C7]/.test(word) && variants.indexOf(vocalSkeleton(e.he)) >= 0) exact.push(e);
+        });
+        exact.sort(function (a, b) { return b.occ - a.occ; });
+        return { forms: forms, entries: own.concat(exact).slice(0, 2) };
     }
 
     // --- La page de Vilna à l'identique (js/app/talmud.js, scripts/talmud-daf/analyze_page.py) -----------------------------------------------------
@@ -374,7 +416,7 @@
     return {
         dafTokens: dafTokens, dafLines: dafLines, dafShown: dafShown, dafFallback: dafFallback, dafSlice: dafSlice,
         tractates: tractates, find: find, rank: rank, amoudLabel: amoudLabel, pageOf: pageOf, hebrewAmoud: hebrewAmoud, dafOf: dafOf,
-        chapterAt: chapterAt, chaptersStartingIn: chaptersStartingIn, step: step, isHadran: isHadran, dafYomiTarget: dafYomiTarget, DAF_YOMI: DAF_YOMI, wordAt: wordAt, lookup: lookup, summaryOf: summaryOf, refOf: refOf, sugyotIn: sugyotIn, michnaRefIn: michnaRefIn, talmudOfMishna: talmudOfMishna,
+        chapterAt: chapterAt, chaptersStartingIn: chaptersStartingIn, step: step, isHadran: isHadran, dafYomiTarget: dafYomiTarget, DAF_YOMI: DAF_YOMI, wordAt: wordAt, lookup: lookup, plainLookup: plainLookup, summaryOf: summaryOf, refOf: refOf, sugyotIn: sugyotIn, michnaRefIn: michnaRefIn, talmudOfMishna: talmudOfMishna,
         hebrewNumber: M.hebrewNumber, maskIds: M.maskIds, parseComment: M.parseComment, stripMarks: M.stripMarks, splitLineParts: M.splitLineParts
     };
 }));

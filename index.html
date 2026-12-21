@@ -444,11 +444,23 @@
 <div id="screen-tool-sefarim" class="list-screen hidden">
         <button class="back-btn" onclick="sefBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" id="sef-title" data-i18n="sefarim.title">Bibliothèque</h2>
-        <p class="modes-header-subtitle" data-i18n="sefarim.intro">Tous les textes de TorahAxe, rangés par rayon : le Tanakh, la Michna et le Talmud, puis les livres de Halakha, de Moussar, de pensée et de Hassidout. À lire chapitre par chapitre, ou à étudier chaque jour avec un plan.</p>
+        <p class="modes-header-subtitle" data-i18n="sefarim.intro">Tous les textes de TorahAxe, rangés par rayon : le Tanakh, la Michna et le Talmud, puis les livres de Halakha, de Moussar, de pensée, de Hassidout et de Midrach. À lire chapitre par chapitre, ou à étudier chaque jour avec un plan.</p>
         <div class="tool-panel chem-panel">
+            <p class="tool-msg" id="tool-sef-msg" role="status"></p>
             <div id="sef-body" class="chem-body sef-body"></div>
         </div>
         <nav class="han-bar" id="sef-bar" aria-label="Chapitres" data-i18n-attr="aria-label:sefarim.bar_aria"></nav>
+    </div>
+
+<div id="screen-tool-choulhan" class="list-screen hidden">
+        <button class="back-btn" onclick="choulhanBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" id="chl-title" data-i18n="choulhan.title">Choul'han Aroukh</h2>
+        <p class="modes-header-subtitle" data-i18n="choulhan.intro">Le code de la loi juive de Rabbi Yossef Caro, avec les gloses du Rema en couleur et, pour Ora'h 'Haïm, la Michna Broura sous chaque se'if.</p>
+        <div class="tool-panel chem-panel">
+            <p class="tool-msg" id="tool-chl-msg" role="status"></p>
+            <div id="chl-body" class="chem-body sef-body"></div>
+        </div>
+        <nav class="han-bar" id="chl-bar" aria-label="Simanim" data-i18n-attr="aria-label:choulhan.bar_aria"></nav>
     </div>
 
 <div id="screen-tool-benedictions" class="list-screen hidden">
@@ -621,6 +633,15 @@
         <p class="modes-header-subtitle">Où et comment la fixer selon votre rite, la bénédiction, et les halakhot.</p>
         <div class="tool-panel tf-panel">
             <div id="tool-mezouza-body" class="tf-body"></div>
+        </div>
+    </div>
+
+<div id="screen-tool-tsedaka" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('tsedaka')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title">Tsédaka et maasser</h2>
+        <p class="modes-header-subtitle">Combien donner, à qui et comment.</p>
+        <div class="tool-panel tf-panel">
+            <div id="tool-tsedaka-body" class="tf-body ts-body"></div>
         </div>
     </div>
 
@@ -1260,6 +1281,7 @@
     <script src="js/hallahCore.js"></script>
     <script src="js/tefilinCore.js"></script>
     <script src="js/mezouzaCore.js"></script>
+    <script src="js/tsedakaCore.js"></script>
     <script src="js/niddaCore.js"></script>
     <script src="js/interruptionsCore.js"></script>
     <script src="js/torahReadingCore.js"></script>
@@ -1293,6 +1315,7 @@
     <script src="js/app/kotel.js"></script>
     <script src="js/app/tefilin.js"></script>
     <script src="js/app/mezouza.js"></script>
+    <script src="js/app/tsedaka.js"></script>
     <script src="js/mishkanCore.js"></script>
     <script src="js/ketoretCore.js"></script>
     <script src="js/app/mishkan.js"></script>
@@ -1306,6 +1329,7 @@
     <script src="js/zoharDafData.js"></script>
     <script src="js/zoharCore.js"></script>
     <script src="js/commandmentsCore.js"></script>
+    <script src="js/dafRefsCore.js"></script>
     <script src="js/app/commandments.js"></script>
     <script src="js/app/ref-links.js"></script>
     <script src="js/korbanotData.js"></script>
@@ -1325,10 +1349,12 @@
     <script src="js/app/kabbale.js"></script>
     <script src="js/app/chemirat.js"></script>
     <script src="js/sefarimCore.js"></script>
+    <script src="js/choulhanCore.js"></script>
     <script src="js/shortcutsCore.js"></script>
     <script src="js/barMitsvaCore.js"></script>
     <script src="js/planCore.js"></script>
     <script src="js/app/sefarim.js"></script>
+    <script src="js/app/choulhan.js"></script>
     <script src="js/app/plans.js"></script>
     <script src="js/siyoumCore.js"></script>
     <script src="js/siyoumData.js"></script>

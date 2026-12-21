@@ -424,9 +424,25 @@ function appendVerseLinks(parent, ref) {
     });
 }
 
-// Une ligne de sources (versets, Talmud, Michna) dont chaque morceau reconnu est un lien : le verset s'ouvre dans le Tanakh (chapitre, versets marqués), l'amoud dans
-// le Talmud, la michna dans la Michna. `screen` : l'écran où le retour ramène. Le reste (Choulhan Aroukh, Rema…) garde son texte.
+// Un passage du Choul'han Aroukh, du Rema ou de la Michna Broura : un lien vers le siman (au se'if ou au se'if katan cité).
+function choulhanLink(seg, screen) {
+    return cmdLink(seg.text, () => choulhanOpenAt(seg.part, seg.siman, screen, seg.seif ? seg.seif - 1 : undefined, { direct: true, katan: seg.katan }));
+}
+// Met dans `parent` le texte dont les références au Choul'han Aroukh sont des liens ; `rest` s'occupe des autres morceaux.
+function appendChoulhanLinks(parent, str, screen, rest) {
+    if (typeof choulhanOpenAt !== 'function') { rest(str); return; }
+    CommandmentsCore.parseChoulhan(str).forEach(seg => {
+        if (seg.type === 'choulhan') parent.appendChild(choulhanLink(seg, screen));
+        else rest(seg.text);
+    });
+}
+
+// Une ligne de sources (versets, Talmud, Michna, Choul'han Aroukh) dont chaque morceau reconnu est un lien : le verset s'ouvre dans le Tanakh (chapitre, versets marqués),
+// l'amoud dans le Talmud, la michna dans la Michna, le siman dans le Choul'han Aroukh. `screen` : l'écran où le retour ramène. Le reste (Tour, Yalkout Yossef…) garde son texte.
 function appendSourceLinks(parent, str, screen) {
+    appendChoulhanLinks(parent, str, screen, text => appendOtherSourceLinks(parent, text, screen));
+}
+function appendOtherSourceLinks(parent, str, screen) {
     CommandmentsCore.parseSources(str).forEach(seg => {
         if (seg.type === 'verse' && typeof tanakhOpenAt === 'function') {
             parent.appendChild(cmdLink(seg.text, () => {
@@ -451,9 +467,37 @@ const PROSE_REF = /((?:[12] )?[A-ZÉ][\p{L}']*(?: (?:de|des|du|d'|[A-ZÉ][\p{L}'
 // Le Rambam : « Rambam, lois de la Méguila 2:17 », « Maïmonide, Lois des Rois 11:4 », « Hilkhot Melakhim 12:2 », « Rambam, Téchouva 8:1 et 1:4 ». Il faut « Rambam »/« Maïmonide » ou « Lois »/« Hilkhot » devant le nom.
 const RAMBAM_REF = /(?:(?:Rambam|Maïmonide)(?:,\s*|\s+)(?:(?:Mishné|Michné|Mishneh) Torah,\s*)?[^\d;:()«»,]{2,50}?|(?:Lois|Hilkhot|Hilchot)\s+[^\d;:()«»,]{2,50}?)\s+\d+:\d+(?:[-–]\d+)?(?:(?:\s+et\s+|\s*;\s*)\d+:\d+(?:[-–]\d+)?)*/gu;
 // Les autres ouvrages de la bibliothèque (pour le Kitsour : « siman:se'if » seulement ; « chapitre 49, au paragraphe 18 » d'un commentateur suit sa propre édition) : Zohar, Kitsour Choulhan Aroukh, Séfer ha-'Hinoukh, Tanya, Messilat Yecharim, Kuzari.
-const WORK_REF = /Zohar(?:\s+(?:I{1,3}|[123])\b[,\s]*|[^\d;:)«»]{0,50}?[\s,]*)(?:p\.\s*)?\d{1,3}[ab](?:\s*[-–]\s*\d{1,3}[ab])?|(?:Séfer |Sefer )?(?:ha-?)?[’'‘]?Hinoukh,\s*mitsva\s+\d+|(?:Le )?Kitsour Choul[’']?han Arou[’']?(?:kh|h|k)\s+\d+(?::\d+)?(?:\s+et\s+\d+:\d+)?|Tanya \(Likoutei Amarim\),?\s*chapitre\s+\d+|Messilat Yecharim,?\s*chapitre\s+\d+|(?:Rabbi Yéhouda Halévi,\s*)?Kuzari,?\s*(?:I{1,3}|IV|V|[1-5])[:,]\s*\d+/gu;
+const WORK_REF = /Zohar(?:\s+(?:I{1,3}|[123])\b[,\s]*|[^\d;:)«»]{0,50}?[\s,]*)(?:p\.\s*)?\d{1,3}[ab](?:\s*[-–]\s*\d{1,3}[ab])?|(?:Séfer |Sefer )?(?:ha-?)?[’'‘]?Hinoukh,\s*mitsva\s+\d+|Abrégé du Choul[’']?han Arou[’']?(?:kh|h|k),\s+\d+|(?:Le )?Kitsour Choul[’']?han Arou[’']?(?:kh|h|k)\s+\d+(?::\d+)?(?:\s+et\s+\d+:\d+)?|Tanya \(Likoutei Amarim\),?\s*chapitre\s+\d+|Messilat Yecharim,?\s*chapitre\s+\d+|(?:Rabbi Yéhouda Halévi,\s*)?Kuzari,?\s*(?:I{1,3}|IV|V|[1-5])[:,]\s*\d+/gu;
 const LIBRARY_REF = new RegExp(RAMBAM_REF.source + '|' + WORK_REF.source, 'gu');
 function appendLinkedText(parent, text, screen) {
+    appendChoulhanLinks(parent, text, screen, part => appendDafLinks(parent, part, screen));
+}
+// Les pages du Talmud (« Bava Batra 9a », js/dafRefsCore.js) ; ce qui les entoure passe aux autres ouvrages.
+function appendDafLinks(parent, text, screen) {
+    let last = 0;
+    if (typeof talmudOpenAt === 'function') DafRefsCore.find(text).forEach(r => {
+        if (r.start > last) appendWorkLinks(parent, text.slice(last, r.start), screen);
+        parent.appendChild(cmdLink(text.slice(r.start, r.end), () => { openTool('talmud', screen); talmudOpenAt(r.id, r.label); }));
+        last = r.end;
+    });
+    if (last < text.length) appendWorkLinks(parent, text.slice(last), screen);
+}
+// Les seuls livres de loi (Choul'han Aroukh, Rema, Michna Broura, Kitsour) : pour le Siddour et les lecteurs, où l'on ne lie pas le reste.
+const LAW_REF = /(?:Abrégé du |(?:Le )?Kitsour )Choul[’']?han Arou[’']?(?:kh|h|k),?\s+\d+(?::\d+)?/gu;
+function appendLawLinks(parent, text, screen) {
+    appendChoulhanLinks(parent, text, screen, part => {
+        let last = 0, m;
+        LAW_REF.lastIndex = 0;
+        while ((m = LAW_REF.exec(part))) {
+            if (!CommandmentsCore.parseSources(m[0])[0].type) continue;
+            parent.appendChild(document.createTextNode(part.slice(last, m.index)));
+            appendOtherSourceLinks(parent, m[0], screen);
+            last = m.index + m[0].length;
+        }
+        parent.appendChild(document.createTextNode(part.slice(last)));
+    });
+}
+function appendWorkLinks(parent, text, screen) {
     let last = 0, m;
     LIBRARY_REF.lastIndex = 0;
     while ((m = LIBRARY_REF.exec(text))) {
@@ -477,9 +521,20 @@ function appendBibleLinks(parent, text, screen) {
             start += i + 1;
         }
         if (!ref) continue;
-        parent.appendChild(document.createTextNode(text.slice(last, start)));
-        appendSourceLinks(parent, ref, screen);
-        last = start + ref.length;
+        let before = text.slice(last, start), end = start + ref.length;
+        if (before.slice(-1) === '(' && !/ ; | et /.test(ref)) {   // les parenthèses restent collées à la référence : jamais de parenthèse seule en bout de ligne
+            parent.appendChild(document.createTextNode(before.slice(0, -1)));
+            const unit = document.createElement('span');
+            unit.className = 'ref-nowrap';
+            unit.appendChild(document.createTextNode('('));
+            appendSourceLinks(unit, ref, screen);
+            if (text.charAt(end) === ')') { unit.appendChild(document.createTextNode(')')); end++; }
+            parent.appendChild(unit);
+        } else {
+            parent.appendChild(document.createTextNode(before));
+            appendSourceLinks(parent, ref, screen);
+        }
+        last = end;
     }
     parent.appendChild(document.createTextNode(text.slice(last)));
 }

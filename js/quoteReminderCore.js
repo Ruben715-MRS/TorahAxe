@@ -60,7 +60,7 @@
 
     // Le texte de la notification : `tr` traduit (injecté, pour rester testable).
     function describe(item, tr) {
-        return { title: tr('quote.rem_title'), body: '« ' + item.fr + ' » — ' + item.auteur };
+        return { title: tr('quote.rem_title'), body: '«\u00A0' + item.fr.replace(/«\s*/g, '\u201C').replace(/\s*»/g, '\u201D') + '\u00A0» — ' + item.auteur };
     }
 
     return { MAX_TIMES: MAX_TIMES, MAX_PENDING: MAX_PENDING, HORIZON_DAYS: HORIZON_DAYS, DEFAULT_TIME: DEFAULT_TIME, defaults: defaults, normalize: normalize, validTime: validTime, plan: plan, describe: describe };
