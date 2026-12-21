@@ -2,12 +2,13 @@
 // Les références bibliques, talmudiques et de la Michna écrites dans un texte (« Deutéronome 8:8 », « Michna Taanit 4:6 ») sont des liens partout dans l'application :
 // un verset s'ouvre dans le Tanakh, au chapitre et aux versets cités ; un amoud, dans le Talmud ; une michna, dans la Michna.
 // Plutôt que de câbler chaque écran, on regarde ce qui s'affiche : tout texte ajouté à la page est lu une fois, et ses références reconnues (appendLinkedText,
-// js/app/commandments.js) remplacent le texte simple. Une référence que le lecteur ne sait pas ouvrir (Choul'han Aroukh, Rema…) reste du texte.
+// js/app/commandments.js) remplacent le texte simple. Le Choul'han Aroukh, la Michna Beroura et les pages du Talmud : js/proseRefsCore.js.
+// Une référence que l'application ne sait pas ouvrir (Yabia Omer, Iguerot Moché…) reste du texte.
 
 // Les écrans où l'on ne lie rien : les lecteurs eux-mêmes (on y est déjà) et les jeux (un lien y gênerait la réponse).
 const REF_LINK_SKIP_SCREENS = [
     'screen-tool-tanakh', 'screen-torah-reader', 'screen-tool-michna', 'screen-tool-talmud', 'screen-tool-gemara', 'screen-tool-siddur', 'screen-tool-readings',
-    'screen-tool-commandments', 'screen-tool-sefarim', 'screen-game', 'screen-lexgame', 'screen-review', 'screen-dailygame', 'screen-gemgame', 'screen-wheel'
+    'screen-tool-commandments', 'screen-tool-sefarim', 'screen-tool-choulhan', 'screen-game', 'screen-lexgame', 'screen-review', 'screen-dailygame', 'screen-gemgame', 'screen-wheel'
 ];
 // Pas de lien dans un lien, un bouton, un champ, ni dans un élément qui réagit déjà au toucher (la ligne d'une liste, par exemple) ; `data-no-ref-links` l'interdit explicitement.
 const REF_LINK_SKIP_TAGS = /^(A|BUTTON|INPUT|TEXTAREA|SELECT|OPTION|SCRIPT|STYLE|SUMMARY|LABEL|CODE|PRE|TEXT|TSPAN|TITLE)$/;

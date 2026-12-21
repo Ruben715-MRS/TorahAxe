@@ -425,7 +425,7 @@ function appendVerseLinks(parent, ref) {
 }
 
 // Une ligne de sources (versets, Talmud, Michna) dont chaque morceau reconnu est un lien : le verset s'ouvre dans le Tanakh (chapitre, versets marqués), l'amoud dans
-// le Talmud, la michna dans la Michna. `screen` : l'écran où le retour ramène. Le reste (Choulhan Aroukh, Rema…) garde son texte.
+// le Talmud, la michna dans la Michna, le siman dans le Choul'han Aroukh. `screen` : l'écran où le retour ramène. Le reste garde son texte.
 function appendSourceLinks(parent, str, screen) {
     CommandmentsCore.parseSources(str).forEach(seg => {
         if (seg.type === 'verse' && typeof tanakhOpenAt === 'function') {
@@ -441,9 +441,23 @@ function appendSourceLinks(parent, str, screen) {
             const s = seg.source;
             if (s.type === 'b' && typeof talmudOpenAt === 'function') parent.appendChild(cmdLink(seg.text, () => { openTool('talmud', screen); talmudOpenAt(s.id, s.label); }));
             else if (s.type === 'm' && typeof michnaOpenAt === 'function') parent.appendChild(cmdLink(seg.text, () => michnaOpenAt(s.id, s.chapter, s.mishna, screen)));
-            else parent.appendChild(document.createTextNode(seg.text));
-        } else parent.appendChild(document.createTextNode(seg.text));
+            else appendProseRefs(parent, seg.text, screen, plainText);
+        } else appendProseRefs(parent, seg.text, screen, plainText);
     });
+}
+function plainText(parent, text) { parent.appendChild(document.createTextNode(text)); }
+// Le Choul'han Aroukh, la Michna Beroura et les pages du Talmud (js/proseRefsCore.js) deviennent des liens ; `rest(parent, texte, écran)` écrit ce qui les entoure.
+function appendProseRefs(parent, text, screen, rest) {
+    let last = 0;
+    ProseRefsCore.find(text).forEach(r => {
+        if (r.type === 'choulhan' ? typeof choulhanOpenAt !== 'function' : typeof talmudOpenAt !== 'function') return;
+        if (r.start > last) rest(parent, text.slice(last, r.start), screen);
+        parent.appendChild(cmdLink(text.slice(r.start, r.end), r.type === 'choulhan'
+            ? () => choulhanOpenAt(r.part, r.siman, screen, r.seif ? r.seif - 1 : undefined, r.katan)
+            : () => { openTool('talmud', screen); talmudOpenAt(r.id, r.label); }));
+        last = r.end;
+    });
+    if (last < text.length) rest(parent, text.slice(last), screen);
 }
 // Un texte courant qui cite des versets, du Talmud ou de la Michna (« … (Deutéronome 8:8). ») : chaque référence reconnue devient un lien, le reste reste du texte.
 // Le nom du livre est cherché dans les mots qui précèdent le chapitre ; « Exode 32:11-14 et 34:1-10 » est lu d'un seul tenant.
@@ -453,7 +467,8 @@ const RAMBAM_REF = /(?:(?:Rambam|Maïmonide)(?:,\s*|\s+)(?:(?:Mishné|Michné|Mi
 // Les autres ouvrages de la bibliothèque (pour le Kitsour : « siman:se'if » seulement ; « chapitre 49, au paragraphe 18 » d'un commentateur suit sa propre édition) : Zohar, Kitsour Choulhan Aroukh, Séfer ha-'Hinoukh, Tanya, Messilat Yecharim, Kuzari.
 const WORK_REF = /Zohar(?:\s+(?:I{1,3}|[123])\b[,\s]*|[^\d;:)«»]{0,50}?[\s,]*)(?:p\.\s*)?\d{1,3}[ab](?:\s*[-–]\s*\d{1,3}[ab])?|(?:Séfer |Sefer )?(?:ha-?)?[’'‘]?Hinoukh,\s*mitsva\s+\d+|(?:Le )?Kitsour Choul[’']?han Arou[’']?(?:kh|h|k)\s+\d+(?::\d+)?(?:\s+et\s+\d+:\d+)?|Tanya \(Likoutei Amarim\),?\s*chapitre\s+\d+|Messilat Yecharim,?\s*chapitre\s+\d+|(?:Rabbi Yéhouda Halévi,\s*)?Kuzari,?\s*(?:I{1,3}|IV|V|[1-5])[:,]\s*\d+/gu;
 const LIBRARY_REF = new RegExp(RAMBAM_REF.source + '|' + WORK_REF.source, 'gu');
-function appendLinkedText(parent, text, screen) {
+function appendLinkedText(parent, text, screen) { appendProseRefs(parent, text, screen, appendLibraryLinks); }
+function appendLibraryLinks(parent, text, screen) {
     let last = 0, m;
     LIBRARY_REF.lastIndex = 0;
     while ((m = LIBRARY_REF.exec(text))) {

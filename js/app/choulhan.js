@@ -18,8 +18,9 @@ function chlLoadPrefs() {
     try {
         const p = JSON.parse(localStorage.getItem(CHL_KEY) || 'null');
         if (p && typeof p === 'object') {
-            if (typeof p.part === 'string') chlState.part = p.part;
-            if (Number.isInteger(p.siman) && p.siman > 0) chlState.siman = p.siman;
+            // Un lien (choulhanOpenAt) a déjà choisi son siman : le dernier siman lu ne le remplace pas.
+            if (!chlState.pending && typeof p.part === 'string') chlState.part = p.part;
+            if (!chlState.pending && Number.isInteger(p.siman) && p.siman > 0) chlState.siman = p.siman;
             if (typeof p.rema === 'boolean') chlState.rema = p.rema;
             if (typeof p.mbOpen === 'boolean') chlState.mbOpen = p.mbOpen;
         }
@@ -53,7 +54,7 @@ function toolChoulhanInit() {
     if (typeof packOffer === 'function') packOffer('tool-chl-msg', 'bibliotheque');
     chlLoadPrefs();
     // Une ouverture demandée par un autre écran (« Continuer » de l'accueil) a déjà rempli chlState.
-    if (!chlState.pending) { chlState.view = 'home'; chlState.seif = undefined; }
+    if (!chlState.pending) { chlState.view = 'home'; chlState.direct = false; chlState.seif = undefined; chlState.katan = undefined; }
     chlState.pending = false;
     chlLoadIndex().then(index => {
         if (!index) { chlMessage(t('choulhan.unavailable')); return; }
@@ -62,7 +63,10 @@ function toolChoulhanInit() {
 }
 
 // Ouvre un siman (et, facultatif, un se'if, rang depuis 0) : « Continuer » de l'accueil, ou un lien.
-function choulhanOpenAt(partId, siman, back, seif) {
+// `katan` (facultatif, depuis 1) : un se'if katan de la Michna Broura, déplié et montré.
+function choulhanOpenAt(partId, siman, back, seif, katan) {
+    chlState.katan = katan;
+    chlState.direct = !!back && back !== 'screen-main';   // ouvert par un lien : « Retour » ramène tout de suite au texte qui le citait
     chlState.view = 'read';
     chlState.part = partId;
     chlState.siman = siman;
@@ -79,6 +83,7 @@ function chlMessage(text) {
 }
 
 function chlGo(view, patch) {
+    if (view !== 'read') chlState.direct = false;
     chlState.view = view;
     Object.assign(chlState, patch || {});
     chlRender();
@@ -88,6 +93,7 @@ function chlGo(view, patch) {
 
 // Le bouton « Retour » : lecture → partie → accueil → quitte.
 function choulhanBack() {
+    if (chlState.view === 'read' && chlState.direct) { chlState.direct = false; toolBack('choulhan'); return; }
     if (chlState.view === 'read') { chlGo('part'); return; }
     if (chlState.view === 'part') { chlGo('home'); return; }
     toolBack('choulhan');
@@ -218,7 +224,7 @@ function chlSeif(seif, i, mbList) {
     if (mbList && mbList.length) {
         const box = sefEl('div', 'chl-mb');
         box.hidden = true;
-        mbList.forEach(item => box.appendChild(sefHebrew('p', 'chem-he chl-mb-text', item.text)));
+        mbList.forEach(item => { const line = sefHebrew('p', 'chem-he chl-mb-text', item.text); line.dataset.k = String(item.n); box.appendChild(line); });
         const btn = sefButton('chl-mb-btn', t('choulhan.mb_btn', { n: mbList.length }), () => chlSetMb(box, box.hidden));
         btn.setAttribute('aria-expanded', 'false');
         box._btn = btn;
@@ -234,10 +240,12 @@ function chlSetMb(box, open) {
 }
 
 function chlShowSeif(card) {
-    if (chlState.seif === undefined) return;
-    const block = card.querySelector('.chl-seif[data-n="' + chlState.seif + '"]');
+    if (chlState.seif === undefined && !chlState.katan) return;
+    const block = chlState.katan ? card.querySelector('.chl-mb-text[data-k="' + chlState.katan + '"]') : card.querySelector('.chl-seif[data-n="' + chlState.seif + '"]');
     chlState.seif = undefined;
+    chlState.katan = undefined;
     if (!block) return;
+    if (block.classList.contains('chl-mb-text')) chlSetMb(block.parentNode, true);
     block.scrollIntoView({ block: 'center' });
     block.classList.add('is-flash');
     setTimeout(() => block.classList.remove('is-flash'), 2500);
