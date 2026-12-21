@@ -1202,6 +1202,23 @@ div.home-card:active { background: var(--surface); }
 .quote-rem-time input[type=time] { min-height: 40px; padding: 4px 10px; border: 1px solid var(--border-soft); border-radius: 10px; background: var(--surface); color: var(--text-dark); font: inherit; }
 .quote-rem-time .settings-link-btn { width: auto; min-height: 40px; padding: 0 14px; }
 
+/* === Le Choul'han Aroukh (js/app/choulhan.js) : les simanim, le Rema en couleur, la Michna Broura sous le se'if === */
+.chl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px; margin: 0 0 10px; }
+.chl-siman { min-height: 40px; padding: 6px 2px; border: 1px solid var(--border-soft); border-radius: 10px; background: var(--surface); color: var(--text-dark); font: inherit; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; }
+.chl-siman:active { opacity: .7; }
+.chl-siman.is-current { border-color: var(--home-gold); color: var(--home-gold); }
+.chl-options { margin: 0 0 10px; }
+.chl-heb-n { display: inline-block; margin-inline-start: 8px; unicode-bidi: isolate; font-family: var(--home-heb); color: var(--home-gold); }
+.chl-card .chl-seif { gap: 6px; margin-bottom: 10px; }
+.chl-card.has-rema .chl-rema { color: var(--home-gold); }
+.chl-mb-btn { align-self: flex-start; padding: 4px 12px; border: 1px solid var(--border-soft); border-radius: 999px; background: none; color: var(--muted-text); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.chl-mb-btn.is-open { border-color: var(--home-gold); color: var(--home-gold); }
+.chl-mb { margin: 2px 0 4px; padding: 4px 12px; border-right: 3px solid var(--home-gold); border-radius: 8px; background: rgba(150, 98, 26, 0.07); }
+.chl-mb[hidden] { display: none; }
+.chl-mb .chl-mb-text { margin: 6px 0; font-size: calc(17px * var(--reader-scale, 1)); line-height: 1.8; }
+.chl-mb .chl-mb-text { font-family: var(--home-heb); text-align: right; }
+
+
 /* Android : les dessins vectoriels (SVG) des cartes d'Explorer (et de Jouer) laissaient des « tuiles fantômes » au défilement : titre absent, boutons ronds
    recopiés au milieu de la page, cartes en double ou superposées. Mesuré sur l'émulateur Android (décembre 2026) : le défaut disparaît dès que ces SVG
    sont masqués, et aussi quand chacun a sa propre couche de rendu (will-change) ; retirer les flous d'arrière-plan ou les ombres n'y

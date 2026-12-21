@@ -40,6 +40,7 @@ const HOME_ENTRIES = {
     commandments: { he: 'מצוות', fr: 'Commandements et principes', desc: 'Lois de Noé, dix plaies, Décalogue, 613 mitsvot, principes de foi, avec leurs sources', kw: 'commandements 613 décalogue noah avot plaies égypte', ex: { kind: 'big', value: '613', chips: ['248 positifs', '365 négatifs'] }, run: homeTool('commandments') },
     messiah: { he: 'משיח', fr: 'Machiah', desc: 'Qui est-il, comment le reconnaître, les étapes de sa venue, la résurrection des morts', kw: 'messie machiah mashiach moshiach messianique rambam melakhim gog magog elie eliyahou résurrection techiyat hametim monde à venir olam haba treize principes foi david temple rédemption guéoula', ex: { kind: 'dots', n: 5, q: 'Les étapes de sa venue' }, run: homeTool('messiah') },
     chemirat: { he: 'שמירת הלשון', fr: '\'Hafets \'Haïm', desc: 'Un extrait par jour : les lois de la médisance (lachon hara) et du colportage (rekhilouth), en hébreu et en français', kw: 'hafets haim chafetz haïm sefer séfer lachon hara lashon harah médisance rekhilouth rechilout colportage calomnie parole langue loi du jour extrait quotidien', ex: { kind: 'word', he: 'נְצֹר לְשׁוֹנְךָ מֵרָע', q: 'Un extrait par jour' }, exLive: () => (typeof chemTodayLabel === 'function' ? chemTodayLabel() : ''), run: homeTool('chemirat') },
+    choulhan: { he: 'שולחן ערוך', fr: 'Choul\'han Aroukh', desc: 'Les quatre parties du code de la loi, avec le Rema en couleur et la Michna Broura sous chaque se\'if', kw: 'choulhan aroukh choul\'han shulchan aruch rema hagah michna broura mishna berura hafets haim loi halakha code caro yossef karo simanim seif orah haim yore deah even haezer hochen michpat', ex: { kind: 'word', he: 'שֻׁלְחָן עָרוּךְ', q: 'Avec le Rema et la Michna Broura' }, run: () => openTool('choulhan', 'screen-main') },
     saved: { he: 'שָׁמוּר', fr: 'Textes sauvegardés', desc: 'Les versets, michnayot et passages du Talmud que vous avez gardés, avec vos notes', kw: 'sauvegardés sauvegarde favoris marque-page marque page signet passages versets enregistrés gardés notes mes textes', ex: { kind: 'word', he: 'שָׁמוּר', q: 'Vos passages préférés, avec vos notes' }, run: homeTool('saved') },
     // La Bibliothèque (js/app/sefarim.js) : trois rayons et « Tous les livres », en grandes cartes ; `shelf` : le rayon (js/sefarimCore.js), dont les dos de livres font le dessin.
     sefarim: { he: 'ספרייה', fr: 'Bibliothèque', card: 'Tous les livres', desc: 'Tous les textes de TorahAxe, rangés par rayon : Tanakh, Michna, Talmud, Michné Torah, Tanya, Messilat Yecharim, Zohar…', stat: 'Tous les textes, du Tanakh au Zohar, avec une recherche', kw: 'bibliothèque livres étude textes intégraux tanya rambam michné torah mishneh hovot halevavot devoirs des coeurs messilat yecharim mesillat yesharim kitsour choulhan aroukh hinoukh kouzari orhot tsadikim chaaré techouva nefesh hahaim tomer devora chemona perakim iggeret ramban likoute likouté likoutei moharan breslev breslov rabbi nahman zohar kabbale', sec: 'hebreu', shelf: 'all', run: () => sefOpenShelf('all', 'screen-main') },
@@ -106,7 +107,7 @@ const HOME_LAYOUT = {
         { id: 'textes', title: 'Les textes', as: 'texts', ids: ['torah', 'nakh', 'michna', 'talmud'] },
         // La Bibliothèque : les rayons des livres (js/sefarimCore.js), et « Tous les livres ». Un livre de plus va dans un rayon, pas dans l'onglet.
         { id: 'textes', title: 'Bibliothèque', as: 'texts', ids: ['shelfHalakha', 'shelfMoussar', 'shelfPensee', 'sefarim'] },
-        { id: 'daily', title: 'Mon étude', as: 'games', ids: ['plans', 'chemirat', 'tanyaToday', 'saved'], subs: () => ({ plans: homePlansDesc(), saved: typeof savedHomeDesc === 'function' ? savedHomeDesc() : HOME_ENTRIES.saved.desc }) },
+        { id: 'daily', title: 'Mon étude', as: 'games', ids: ['plans', 'chemirat', 'tanyaToday', 'choulhan', 'saved'], subs: () => ({ plans: homePlansDesc(), saved: typeof savedHomeDesc === 'function' ? savedHomeDesc() : HOME_ENTRIES.saved.desc }) },
         // Lire les textes : le Tikkoun (s'entraîner à lire dans le rouleau) en tête, puis l'alphabet, le vocabulaire et la guématria.
         { id: 'hebreu', title: 'Lire les textes', as: 'games', ids: ['torahReader', 'letters', 'lexicon', 'gemara', 'gematria'] },
         { id: 'halakha', title: 'Repères', as: 'games', ids: ['commandments', 'messiah', 'library', 'glossary'] }
@@ -811,7 +812,7 @@ function homeBlueBanner(heText, fr, desc, go, onclick, ratio) {
 // « Reprendre » (Étude) : les lecteurs du Tikkoun, du Tanakh, de la Michna, du Talmud et des livres de la Bibliothèque notent ce qu'on lit (homeStudyMark, à chaque passage affiché) ;
 // le bandeau y ramène. Rien de noté : il propose d'ouvrir le Tanakh.
 const HOME_STUDY_KEY = 'torahaxe_last_study';
-const HOME_STUDY_TOOLS = { torahReader: 'Tikkoun', tanakh: 'Tanakh', michna: 'Michna', talmud: 'Talmud', sefarim: 'Bibliothèque' };
+const HOME_STUDY_TOOLS = { torahReader: 'Tikkoun', tanakh: 'Tanakh', michna: 'Michna', talmud: 'Talmud', sefarim: 'Bibliothèque', choulhan: 'Choul\'han Aroukh' };
 function homeStudyMark(rec) {
     if (!rec || !HOME_STUDY_TOOLS[rec.tool] || !rec.title) return;
     const ratio = typeof rec.ratio === 'number' && isFinite(rec.ratio) ? Math.max(0, Math.min(1, rec.ratio)) : null;
@@ -858,6 +859,7 @@ function homeStudyResume(r) {
         else sefOpenShelf('all', 'screen-main');
         return;
     }
+    if (r.tool === 'choulhan' && typeof ref.part === 'string' && Number.isInteger(ref.siman)) { choulhanOpenAt(ref.part, ref.siman, 'screen-main'); return; }
     openTool(r.tool, 'screen-main');   // le Tikkoun reprend de lui-même à la position gardée
 }
 

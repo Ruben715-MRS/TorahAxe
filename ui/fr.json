@@ -10036,6 +10036,27 @@
     "no_translation": "Traduction française en cours : pour l'instant, seul le texte hébreu est disponible.",
     "credits": "Texte hébreu : Séfer 'Hafets 'Haïm (1873), domaine public ; version numérique de Wikisource, via Sefaria, licence CC-BY-SA. Traduction et découpage en jours : TorahAxe."
   },
+  "choulhan": {
+    "title": "Choul'han Aroukh",
+    "title_part": "{part}",
+    "intro": "Le code de la loi juive de Rabbi Yossef Caro, avec les gloses du Rema en couleur et, pour Ora'h 'Haïm, la Michna Broura sous chaque se'if.",
+    "bar_aria": "Simanim",
+    "unavailable": "Ce texte n'a pas pu être chargé. Vérifiez votre connexion et réessayez.",
+    "resume": "Continuer",
+    "parts": "Les quatre parties",
+    "parts_foot": "Ora'h 'Haïm (la vie quotidienne, Chabbat et fêtes), Yoré Déa (cacherout, deuil, pureté…), Even HaEzer (le mariage et le divorce), 'Hochen Michpat (le droit civil). Les gloses du Rema, qui donne l'usage ashkénaze, sont en couleur.",
+    "group": "Simanim {from} à {to}",
+    "siman_aria": "Siman {n}",
+    "siman": "siman {n}",
+    "opt_rema": "Rema en couleur",
+    "opt_mb": "Michna Broura ouverte",
+    "mb_btn": "Michna Broura · {n}",
+    "credits": "Texte hébreu : {source}. Crédit et licence de chaque version : voir sefaria.org.",
+    "credit_mb": "Michna Broura (tora.ws, mishnaberura.eu5.org et Wikisource hébreu)",
+    "prev": "‹ Précédent",
+    "next": "Suivant ›",
+    "contents": "Simanim"
+  },
   "sefarim": {
     "title": "Bibliothèque",
     "intro": "Tous les textes de TorahAxe, rangés par rayon : le Tanakh, la Michna et le Talmud, puis les livres de Halakha, de Moussar, de pensée et de Hassidout. À lire chapitre par chapitre, ou à étudier chaque jour avec un plan.",
