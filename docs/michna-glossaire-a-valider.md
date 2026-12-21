@@ -1,0 +1,65 @@
+# Glossaire de la Michna : mots à valider
+
+Note pour le développeur : ce fichier ne s'affiche jamais dans l'application. Il liste les entrées de `js/michnaLexiconData.js` dont le sens n'a pas été relu par un spécialiste, et les mots volontairement laissés sans fiche.
+
+## A. Entrées ajoutées, mais dont le sens est à valider
+
+Sens possiblement trop large ou trop vague :
+
+- **טָעוּן** : « chargé / qui requiert (un rite) ». Deux sens possibles selon le contexte (Menachot, Zevachim).
+- **עוֹבֵר** : « qui passe / traverse / transgresse », avec la remarque « aussi : le fœtus ». Plusieurs sens réunis dans une même fiche.
+- **מַדִּיר** : « qui interdit (à autrui) de profiter de ce qui est à lui, par un vœu » (Ketoubot, Nedarim).
+- **הֶחְלִיט** : « il a déclaré définitivement impur (une tache de lèpre) » (Negaim). À distinguer de הִסְגִּיר (mise en quarantaine).
+- **נִזְקַק** : « a été astreint / a eu à faire (à) ». Définition vague (Negaim, Nazir).
+- **חֲבֵרָה** : « compagne / l'autre (celle qui lui correspond) » (Haguiga). Définition vague.
+- **הֶדְיוֹט** : « simple particulier (non-prêtre, non-spécialiste) ». Le sens varie selon le traité.
+- **גָּרַם** : « il a causé / il a provoqué » (Kiddouchin). Contexte à vérifier.
+- **חוֹתֶה** : « qui ratisse (les braises) / qui prélève » (Yoma).
+- **נִתַּז** : « a jailli / a été éclaboussé » (Makhchirin).
+- **גִּדּוּלֵי** : « produits venus de la croissance (de) » (Terouma).
+- **אוֹמֵד** : « qui estime / qui évalue » (Makkot).
+- **זוֹמֵם** : « témoin convaincu de faux témoignage (qui avait comploté) ».
+- **תַּשְׁמִישׁ** : « usage / emploi (aussi : relations conjugales) ».
+- **אוֹסֵר** : « qui interdit / qui rend interdit » (le verbe biblique אסר signifie « lier »).
+- **הֵסִיט** : « il a déplacé / il a remué ». Dans Kelim et Oholot, הֶסֵּט est un terme technique (déplacer une impureté en la touchant).
+- **נִפְחַת** : « a été diminué / réduit / entaillé » (Kelim).
+- **נִתְרוֹעֵעַ** : « est devenu branlant / s'est abîmé » (Kelim).
+- **מְקַבֵּל** : « qui reçoit / qui contient » (Kelim).
+- **פָּשׁוּט** : « simple / plat » (Kelim : פְּשׁוּטֵי כֵלִים).
+- **מַרְדַּעַת** : « housse / couverture d'âne » (Shabbat).
+- **חֻלְיָה, שְׁפִיתָה, גֶּפֶת, טֶנִי, סְבָכָה, טְלָיָה, חִפּוּי** : objets et matières de Kelim, sens courants mais non vérifiés.
+- **תַּבְלִין, סְפוֹג, פִּנְקָס, צְלוֹחִית, תּוּרְמִל, חַרְדָּל** : sens courants, non vérifiés contre la Michna.
+- **מַחְשִׁיךְ, מַצִּיעַ, מַלְעִיט, מוֹהֵל, מַטִּיל, מְקַנֵּחַ** : gestes du Chabbat, traduits au sens courant.
+- **מוֹלֵק** : « pince la nuque de l'oiseau avec l'ongle (mélika) ».
+- **בָּזִיךְ** : « bol (contenant l'encens du pain de proposition) ».
+- **כַּת** : « groupe / compagnie (de convives) » (Pessa'him).
+- **פּוֹשֶׂה, נִקְרַח** : termes de Negaim, sens courants.
+- **צָף** : « qui flotte » (Sota).
+- **נִמְנָה** : « a été compté / ont voté ».
+- **נִמְנַע** : « s'est abstenu / a été empêché » (Edouyot).
+- **פָּסַק** : « il a fixé / il a décidé / il a interrompu ». Trois sens réunis (Ketoubot).
+- **גֶּפֶת / חוֹצֵץ** : sens générique, la valeur technique dépend du traité.
+
+Noms propres (identité à vérifier) :
+
+- **אַדְמוֹן** : Admon, juge du tribunal de Jérusalem (Ketoubot 13).
+- **עֲקַבְיָא** : Akavya ben Mahalalel (Negaim).
+- **זוֹמָא** : Chimon ben Zoma (Nazir).
+- **אַבְטִינָס** : famille chargée de l'encens (Tamid, Yoma).
+- **חוֹנִיּוֹ** : Honio (Onias), fils de Chimon le Juste (Menachot).
+- **סוּרְיָא** : « la Syrie ».
+- **פָּרוּשׁ** : « Pharisien » (Yadayim).
+
+Règles de recherche (risque de fausse piste) :
+
+- La comparaison sans י ni ו (écriture défective) fait se rencontrer des mots différents ayant le même squelette (par exemple חוֹב « dette » et חַיָּב « tenu »). Les deux fiches sont alors affichées.
+- Un pluriel en -ין est lu comme un pluriel en -ים du dictionnaire biblique : la fiche montrée est celle du mot de base.
+- Les préfixes collés sont retirés avant de chercher dans la Bible (jusqu'à deux).
+
+## B. Mots volontairement laissés sans fiche (sens incertain)
+
+- **Ustensiles et matières (Kelim, Oholot)** : לִזְבֵּז, תַרְוָד, מִזְרָן, סְרֵידָה, כְּפִישָׁה, אֲפוּצָה, מַעֲזִיבָה, פְּקוּקָה, מַדָּף, אַסְפַּקְלַרְיָא, סָגוֹס, גִּסְטְרָא, הָאוֹג, עוּקָה.
+- **Verbes** : מִשֶּׁיַּחְסֹם, קִנֵּב, שֶׁיְּמָרַח, שֶׁיִּסְתָּאֵב / נִסְתָּאֵב, נִזְקַק (voir A), מִחוּ, הִתְקַבַּלְתִּי, יִזְרָעֶנָּה, נִשְׂכָּר, וּתְעִידוּנִי.
+- **Termes techniques** : תּוֹלָה / תּוֹלֶה (Sota, Nidda), מַפְסֶקֶת (Negaim), הַפּוֹרֵחַ (Houllin), כְּרִיכוֹת (Bava Batra), הַמַּעֲטָן (Maasrot), קְנָאוֹת (Menachot), בַּקָּלְבּוֹן (Shekalim), בְרוֹקָה (Bava Batra), מְסֹאָבוֹת (Tevoul Yom).
+- **Noms propres** : הַרְכִּינַס (Edouyot), אַנְטִיגְנוֹס (Bekhorot), נְחוּנְיָא (Edouyot), פַּפְּיַס (Edouyot), חִסְמָא (Negaim), חֲלַפְתָּא, חֲכִינַאי, דּוֹסְתַּאי, נִתַּאי, אַרְבֵּלִי (Avot).
+- **Références de citation** : des numéros de chapitre entre parenthèses, comme « (ויקרא כז) » ou « (דברי הימים א כט) », sont aussi touchables (« כז) », « כט) »…). Ce ne sont pas des mots : une idée serait de ne pas ouvrir de fiche sur un nombre hébraïque.

@@ -133,7 +133,7 @@
 נתקלפה נתקלף נתקלפו נתקלפות | נִתְקַלֵּף | nitqalef | verbe | s'est écaillé / s'est pelé
 נלוש נלושה נלושו נלושות שנלוש | נִלּוּשׁ | nilouch | verbe | a été pétri
 נתמעט נתמעטה נתמעטו נתמעטות | נִתְמַעֵט | nitma'ét | verbe | a diminué / s'est amoindri
-נשתמש נשתמשה נשתמשו נשתמשות משתמש משתמשת משתמשין משתמשים | נִשְׁתַּמֵּשׁ | nichtamméch | verbe | a été utilisé / s'est servi (de)
+נשתמש נשתמשה נשתמשו נשתמשות משתמש משתמשת משתמשין משתמשים ישתמש ישתמשו תשתמש להשתמש השתמש | נִשְׁתַּמֵּשׁ | nichtamméch | verbe | a été utilisé / s'est servi (de)
 נתגלגל נתגלגלה נתגלגלו נתגלגלות | נִתְגַּלְגֵּל | nitgalgel | verbe | a roulé
 נפסל נפסלה נפסלו נפסלות תפסל נפסלין | נִפְסַל | nifsal | verbe | a été invalidé / est devenu inapte
 הוחמו הוחם הוחמה הוחמות | הוּחַם | houkham | verbe | a été chauffé / réchauffé
@@ -169,7 +169,7 @@
 קומקום קמקום קומקומוס | קֻמְקוּם | qoumqoum | nom | bouilloire / chaudron
 חבילה חבילות | חֲבִילָה | khavila | nom | fagot / paquet
 חרס חרסים חרסין | חֶרֶס | khérés | nom | tesson / argile cuite / poterie
-אצבע אצבעים אצבעיים אצבעה אצבעו | אֶצְבַּע | etsba | nom | doigt
+אצבע אצבעים אצבעיים אצבעה אצבעו אצבעות אצבעותיו אצבעותיה אצבעותיהן אצבעותיהם | אֶצְבַּע | etsba | nom | doigt
 יתד יתדות יתדת | יָתֵד | yated | nom | piquet / cheville
 דף דפים דפין | דַּף | daf | nom | planche / feuille
 חתיכה חתיכות | חֲתִיכָה | khatikha | nom | morceau / tranche
@@ -178,6 +178,263 @@
 איזוהי איזהו איזו | אֵיזוֹהִי | eizohi | pronom interrogatif | quel(le) est / lequel
 עכשיו | עַכְשָׁיו | akhchav | adverbe | maintenant
 צונן צוננת צוננים | צוֹנֵן | tsonén | adjectif | froid / refroidi
+# Droit civil, mariage, divorce, serments
+תשלומי תשלומין תשלומים תשלומיהן תשלום | תַּשְׁלוּמִין | tachloumin | nom | paiement / remboursement / réparation
+נזק נזקי נזקין נזיקין | נֶזֶק | nézeq | nom | dommage / préjudice
+הזיק הזיקה הזיקו מזיק מזיקין מזיקים הוזק הוזקה | הִזִּיק | hizziq | verbe | il a causé un dommage | « הֻזַּק » : il a subi un dommage.
+גט גטה גטך גטו גטי גטין גיטה גיטך גיטו גיטין | גֵּט | guét | nom | acte de divorce | « גִּטָּהּ » : son acte de divorce.
+נתגרשה נתגרש נתגרשו נתגרשות נתגרשת | נִתְגָּרֵשׁ | nitgarech | verbe | a été divorcée / répudiée
+חליצה חליצתה חליצת חליצות חולץ חולצת חולצין חולצים חולצות | חֲלִיצָה | khalitsa | nom | halitsa (cérémonie du déchaussement de la veuve sans enfant) | « חוֹלֵץ » : celui qui accomplit la halitsa.
+יבום מיבם מיבמין מיבמים מתיבמת מתיבמות תתיבם יתיבם | יִבּוּם | yibboum | nom | lévirat (mariage de la veuve avec le frère du défunt) | « מְיַבְּמִין » : ils accomplissent le lévirat.
+יבם יבמי יבמיהן יבמיהם יבמו | יָבָם | yavam | nom | beau-frère du défunt (le lévir)
+יבמה יבמות יבמתו יבמתה | יְבָמָה | yevama | nom | veuve en attente du lévirat / belle-sœur du lévir
+נסת נסתה ניסת נישאת נישאה נישאו | נִסֵּת | nissét | verbe | elle s'est mariée / elle a été donnée en mariage
+קדשתי קדשתיה קדשתיו קדשה קדשו קדשת | קִדַּשְׁתִּיהָ | qiddachtiha | verbe | je l'ai consacrée (je l'ai épousée par fiançailles) | « קִדַּשְׁתִּיהָ » : je l'ai fiancée.
+נשבית נשביתי נשבתה נשבו | נִשְׁבֵּיתִי | nichbéti | verbe | j'ai été fait prisonnier / capturé
+כתובה כתובתן כתובתה כתובתו כתובתי כתובתנ כתובתיך | כְּתֻבָּה | ketouba | nom | contrat de mariage (somme due à l'épouse)
+נכסיו נכסיה נכסיהן נכסיהם נכסיך נכסינו נכסיכם נכסי | נְכָסִים | nekhassim | nom | biens / patrimoine
+אחריות אחריותן אחריותם אחריותה אחריותו | אַחֲרָיוּת | akharayout | nom | garantie / responsabilité
+אחראי אחראין אחראים אחראית | אַחֲרָאי | akhra'i | adjectif | garant / responsable
+נפרע נפרעת נפרעין נפרעים נפרעה נפרעו תפרע יפרע | נִפְרַע | nifra | verbe | s'est fait payer / est recouvré (une dette)
+נגבה נגבית נגבין נגבים נגבו נגבות | נִגְבֶּה | nigbé | verbe | est recouvré / est perçu (une dette)
+מעות מעותיו מעותיה מעותיהן מעותיהם מעותי | מָעוֹת | ma'ot | nom | argent / monnaie (pièces)
+דינר דינרין דינרים דינרי | דִּינָר | dinar | nom | denier (monnaie)
+פלוני פלונית פלוניות פלונים | פְּלוֹנִי | peloni | pronom | un tel / une telle
+חנווני חנוני חנוונים חנוונין | חֶנְוָנִי | khenvani | nom | épicier / commerçant
+מדינה מדינת מדינות | מְדִינָה | medina | nom | province / pays / ville
+חזקה חזקתן חזקתו חזקתה חזקת חזקות חזקתנ | חֶזְקָה | khézqa | nom | présomption (d'état) / possession établie
+ידיעה ידיעת ידיעות | יְדִיעָה | yedi'a | nom | connaissance / fait d'être informé
+ביטוי בטוי בטויי | בִּטּוּי | bittouï | nom | énoncé (d'un serment) / expression
+שגגה שגגתה שגגתו שגגתן שגגתם שגגות | שִׁגְגָה | chigga | nom | erreur / inadvertance
+זדון זדונה זדונו זדונן זדונם | זָדוֹן | zadon | nom | intention délibérée / faute volontaire
+עדות עדותן עדותו עדותה עדותם | עֵדוּת | edout | nom | témoignage
+זוממין זוממים זומם זוממת | זוֹמֵם | zomem | nom | témoin convaincu de faux témoignage (qui avait comploté)
+מזכין מזכים מזכה | מְזַכֶּה | mezakké | participe | qui acquitte / qui donne gain de cause
+זכתה זכה זכו זכית זכין | זָכָה | zakha | verbe | il a acquis / il a eu gain de cause
+תקנה תקנת תקנות תקנתם תקנתי | תַּקָּנָה | taqqana | nom | institution rabbinique / mesure de réparation
+התקין התקינה התקינו התקינן התקינה מתקן מתקנין מתקנים מתקנת | הִתְקִין | hitqin | verbe | il a institué / il a réparé / il a arrangé | « מְתַקֵּן » : qui répare, qui arrange.
+קרובה קרובות קרובותיה קרובותיו קרובותיהן קרובותיהם | קְרוֹבָה | qerova | nom | parente (proche)
+חם חמיו חמיה חמיך חמותו חמותה חמות | חָם | kham | nom | beau-père | « חֲמוֹתוֹ » : sa belle-mère.
+נזיר נזירה נזירים נזירות נזירין | נָזִיר | nazir | nom | nazir (celui qui a fait vœu d'abstinence)
+מדיר מדירה מדירין מדירים | מַדִּיר | madir | participe | qui interdit (à autrui) de profiter de ce qui est à lui, par un vœu
+הנאה הנאתו הנאתה הנאתן הנאות | הֲנָאָה | hana'a | nom | profit / jouissance / bénéfice
+נהנה נהנית נהנין נהנים נהנות נהנו נהנתה | נֶהֱנֶה | néhéné | verbe | il tire profit / il jouit (de)
+יהו יהא | יְהוּ | yehou | verbe (jussif) | qu'ils soient / qu'il soit
+# Sacrifices, Temple, fêtes
+נשחט נשחטה נשחטו נשחטות נשחטין נשחטים | נִשְׁחַט | nichkhat | verbe | a été abattu (rituellement)
+שחיטה שחיטתו שחיטתה שחיטתן שחיטת שחיטות | שְׁחִיטָה | chekhita | nom | abattage rituel
+מולק מולקת מולקין מולקים מליקה מליקת | מוֹלֵק | moleq | participe | qui pince la nuque de l'oiseau avec l'ongle (mélika) | Mode d'abattage des oiseaux offerts en sacrifice.
+תורם תורמת תורמין תורמים | תּוֹרֵם | torém | participe | qui prélève la teroumah
+תרומה תרומתן תרומתו תרומתה תרומתם תרומותיהן תרומותיהם | תְּרוּמָה | teroumah | nom | prélèvement sacré (teroumah) / part du prêtre
+פודה פודין פודים פודות נפדה נפדית נפדו נפדין נפדים | פּוֹדֶה | pode | participe | qui rachète | « נִפְדָּה » : a été racheté.
+פדיון פדיונן פדיונו פדיונה | פִּדְיוֹן | pidyon | nom | rachat / prix du rachat
+כפרה כפרתן כפרתו כפרתה | כַּפָּרָה | kapara | nom | expiation
+זריקה זריקת זריקות | זְרִיקָה | zeriqa | nom | action de jeter / aspersion (du sang)
+נזרק נזרקה נזרקו נזרקות | נִזְרַק | nizraq | verbe | a été jeté / a été aspergé
+נשרף נשרפת נשרפין נשרפים נשרפו נשרפות | נִשְׂרַף | nisraf | verbe | a été brûlé
+שורף שורפת שורפין שורפים | שׂוֹרֵף | soref | participe | qui brûle
+נסקל נסקלת נסקלין נסקלים נסקלו | נִסְקַל | nisqal | verbe | a été lapidé
+נהרג נהרגת נהרגין נהרגים נהרגו | נֶהֱרָג | néhérag | verbe | a été mis à mort / a été tué
+נתלה נתלו נתלות נתלים | נִתְלָה | nitla | verbe | a été pendu / suspendu
+לוקה לוקין לוקים | לוֹקֶה | loqé | participe | qui reçoit les coups (flagellation) / qui est puni
+בזיך בזיכין בזיכי בזיכים | בָּזִיךְ | bazikh | nom | bol (contenant l'encens du pain de proposition)
+עשרון עשרונים עשרונות | עִשָּׂרוֹן | issaron | nom | issaron (un dixième d'épha, mesure de farine)
+נסכיו נסכיה נסכיהן נסכיהם | נֶסֶךְ | néssékh | nom | libation
+קליות קלי קליים | קָלִי | qali | nom | grains grillés
+קבים קבין | קַב | qav | nom | qav (mesure de capacité)
+תוקע תוקעין תוקעים תוקעות | תּוֹקֵעַ | tôqéa | participe | qui sonne (du chofar)
+זכרונות זכרון | זִכְרוֹן | zikhron | nom | souvenir / mention (versets de souvenir de Roch Hachana)
+נעילה נעילת | נְעִילָה | ne'ila | nom | fermeture / dernière prière du jour (Neïla)
+לולב לולבו לולבי לולביהן לולביהם לולבים | לוּלָב | loulav | nom | loulav (branche de palmier)
+כת כתות | כַּת | kat | nom | groupe / compagnie (de convives)
+נזקק נזקקה נזקקו | נִזְקַק | nizqaq | verbe | a été astreint / a eu à faire (à)
+אבטינס | אַבְטִינָס | avtinas | nom propre | Avtinas (famille chargée de préparer l'encens du Temple)
+חוניו | חוֹנִיּוֹ | khoniyo | nom propre | Honio (Onias), fils de Chimon le Juste
+# Nourriture et agriculture
+עסה עסות עסתה עיסה עיסות עסתן | עִסָּה | issa | nom | pâte
+כרשינה כרשיני כרשינים | כַּרְשִׁינָה | karchina | nom | vesce (plante légumineuse)
+תלתן | תִּלְתָּן | tiltan | nom | fenugrec
+נאכל נאכלת נאכלים נאכלין נאכלות | נֶאֱכָל | né'ékhal | verbe | est mangé
+נתערב נתערבה נתערבו נתערבות | נִתְעָרֵב | nit'arév | verbe | s'est mélangé
+נתבשל נתבשלה נתבשלו נתבשלות | נִתְבַּשֵּׁל | nitbachel | verbe | a été cuit
+עציץ עציצים | עָצִיץ | atsits | nom | pot à plante
+סתום סתומה סתומים סתומות סתומין | סָתוּם | satoum | adjectif | fermé / bouché / non précisé
+צבוע צבועה צבועים צבועין | צָבוּעַ | tsavou'a | adjectif | teint / coloré
+רקיק רקיקין רקיקים | רָקִיק | raqiq | nom | galette fine
+קישוא קישואין קישואים קשואים | קִשּׁוּא | qichou | nom | concombre
+עריס | עָרִיס | aris | nom | treille / berceau de vigne
+סרק | סְרָק | sarak | adjectif | stérile (arbre qui ne donne pas de fruit)
+קלח קלחים קלחי | קֶלַח | qélakh | nom | tige (de légume)
+עוקץ עקץ עקצו עקצה עוקצי עוקצין | עֹקֶץ | oqets | nom | tige / pédoncule (de fruit)
+גדולי | גִּדּוּלֵי | guiddoulé | nom | produits venus de la croissance (de)
+שאוב שאובה שאובים שאובין שאובות | שָׁאוּב | cha'ouv | adjectif | puisé (par un récipient, par opposition à l'eau de source)
+נתז ניתז נתזין ניתזין נתזים ניתזים | נִתַּז | nittaz | verbe | a jailli / a été éclaboussé
+חיצון חיצונה חיצונים חיצונות חיצוני | חִיצוֹן | khitson | adjectif | extérieur
+גס גסה גסות גסים | גַּס | gass | adjectif | gros / grand | « בְּהֵמָה גַּסָּה » : gros bétail.
+סומא סומים סומין | סוּמָא | souma | nom | aveugle
+דרוסה דרוסת דרוסות | דְּרוּסָה | droussa | adjectif | griffée (par un fauve) / déchirée par une bête
+טרפה טרפתה טרפות | טְרֵפָה | tarefa | nom | bête déchirée (impropre à la consommation)
+עופות | עוֹפוֹת | ofot | nom | oiseaux
+# Statuts, mesures et notions
+צריך צריכה צריכין צריכים צריכות | צָרִיךְ | tsarikh | adjectif | qui a besoin / nécessaire / qui doit
+צרך צורך צרכה צרכו צרכן צרכם צרכי צורכי צרכיהם | צֹרֶךְ | tsorékh | nom | besoin / nécessité | « לְצָרְכָּהּ » : pour son besoin.
+נתכוון נתכוונה נתכוונו נתכוונת מתכוון מתכוונין מתכוונים מתכוונת | נִתְכַּוֵּן | nitkavén | verbe | il a eu l'intention de / il a visé
+נוהג נוהגת נוהגין נוהגים נוהגות | נוֹהֵג | noheg | participe | qui est en usage / qui s'applique / qui est pratiqué
+מעכב מעכבת מעכבין מעכבים מעכבות | מְעַכֵּב | me'akkév | participe | qui retient / qui empêche | Se dit de ce dont l'absence empêche l'accomplissement valide d'un rite.
+טעון טעונה טעונים טעונין טעונות | טָעוּן | ta'oun | adjectif | chargé / qui requiert (un rite)
+מצינו מצאנו | מָצִינוּ | matsinou | verbe | nous avons trouvé / nous trouvons que
+הדיוט הדיוטות | הֶדְיוֹט | hedyot | nom | simple particulier (non-prêtre, non-spécialiste)
+נעשה נעשית נעשים נעשין נעשו | נַעֲשֶׂה | na'assé | verbe | est fait / devient
+נמלך נמלכה נמלכו | נִמְלַךְ | nimlakh | verbe | il s'est ravisé / il a changé d'avis
+מקדים מקדימין מקדימה מקדימות | מַקְדִּים | maqdim | participe | qui devance / qui avance
+עומד עומדת עומדין עומדים עומדות | עוֹמֵד | omed | participe | qui se tient debout / qui reste
+שניהן שניהם שניכם שנינו | שְׁנֵיהֶן | chnéhén | nom (duel) | eux deux / tous les deux
+חברה חברתה חברתי חברתן חברתו חברות | חֲבֵרָה | khavéra | nom | compagne / l'autre (celle qui lui correspond)
+חומרה חומרי חמרי חומרות | חֻמְרָה | houmra | nom | rigueur / règle plus sévère
+חמורה חמורות | חֲמוּרָה | khamoura | adjectif | grave / sévère
+מחמיר מחמירין מחמירים מחמירה מחמירות | מַחְמִיר | makhmir | participe | qui est strict / qui aggrave
+עראי | עֲרַאי | araï | adjectif | occasionnel / provisoire / non permanent
+קבוע קבועה קבועין קבועים קבועות | קָבוּעַ | qavoua | adjectif | fixe / établi / permanent
+מיוחד מיוחדת מיוחדים מיוחדות | מְיֻחָד | meyoukhad | adjectif | réservé / destiné / particulier
+נוחל נוחלין נוחלים נוחלת | נוֹחֵל | nokhél | participe | qui hérite
+מנחיל מנחילין מנחילים | מַנְחִיל | mankhil | participe | qui lègue / qui transmet en héritage
+חובה חובתן חובתו חובתה חובתם חובות | חוֹבָה | khova | nom | obligation / dette
+פרצה פרצות | פִּרְצָה | pirtsa | nom | brèche
+פשיון פסיון | פִּשְׂיוֹן | pissyon | nom | extension / propagation (de la tache)
+החליט החליטו להחליט מחליט מחליטין | הֶחְלִיט | hekhlit | verbe | il a déclaré définitivement impur (une tache de lèpre)
+פושה פושין פושים | פּוֹשֶׂה | poché | participe | qui s'étend / qui se propage
+נקרח נקרחו נקרחה | נִקְרַח | niqrakh | verbe | est devenu chauve / dégarni
+וסת וסתות | וֶסֶת | vését | nom | cycle (menstruel) / période fixée
+זבה זבות | זָבָה | zava | nom | femme atteinte d'un flux (zava)
+דמיהן דמיהם דמיה דמיו דמינו | דְּמֵי | demé | nom | valeur / prix (de)
+מקומן מקומם | מָקוֹם | maqom | nom | lieu / place | « לִמְקוֹמָן » : à leur place.
+זמנה זמנו זמנם זמנינו | זְמַן | zeman | nom | temps / moment fixé
+ספקות ספיקות | סָפֵק | safeq | nom | doute
+מגען מגעם מגעו מגעה | מַגָּע | maggaa | nom | contact
+דרכן דרכם דרכה | דַּרְכָּן | darkan | nom | leur manière / leur habitude
+נגדן נגדם | נֶגֶד | néguéd | préposition | en face de / vis-à-vis | « כְּנֶגְדָּן » : en face d'eux.
+אילך | אֵילָךְ | eilakh | adverbe | au-delà / plus loin | « מִכָּאן וְאֵילָךְ » : à partir d'ici.
+זהו | זֶהוּ | zehou | pronom | c'est / voici
+איטלקי איטלקית | אִיטַלְקִי | itqalqi | adjectif | italien
+ישראלי ישראלים ישראלית | יִשְׂרְאֵלִי | yisre'éli | nom | Israélite (simple Juif, ni cohen ni lévite)
+חצאי חצאים חצייו חצייה | חֲצִי | khatsi | nom | moitié
+מקצת מקצתו מקצתן מקצתה מקצתם | מִקְצָת | miqtsat | nom | une partie / une portion
+ראשונות ראשונים | רִאשׁוֹן | richon | adjectif | premier
+לילי לילות | לַיְלָה | layla | nom | nuit | « בְּלֵילֵי » : dans les nuits de.
+שעתן שעתם שעתה שעתו | שָׁעָה | cha'a | nom | heure / moment
+רשות רשותה רשותו רשותן רשותם רשויות | רְשׁוּת | reshout | nom | autorisation / domaine / pouvoir
+מצותן מצותו מצותה מצותם מצוותן | מִצְוָה | mitsva | nom | commandement / précepte
+# Actions et gestes
+לוקח לוקחת לוקחין לוקחים לוקחות | לוֹקֵחַ | loqéakh | participe | qui prend / qui achète
+טועם טועמת טועמין טועמים | טוֹעֵם | to'ém | participe | qui goûte
+פותח פותחת פותחין פותחים | פּוֹתֵחַ | pote'akh | participe | qui ouvre
+אוסר אוסרת אוסרין אוסרים | אוֹסֵר | osér | participe | qui interdit / qui rend interdit
+מניח מניחה מניחין מניחים | מַנִּיחַ | mannia | participe | qui pose / qui dépose / qui laisse
+מאכיל מאכילה מאכילין מאכילים | מַאֲכִיל | ma'akhil | participe | qui fait manger / qui nourrit
+מרחיק מרחיקין מרחיקים מרחיקה | מַרְחִיק | markhiq | participe | qui éloigne
+חוזר חוזרת חוזרין חוזרים חוזרות | חוֹזֵר | khozér | participe | qui revient / qui se rétracte
+קוצץ קוצצת קוצצין קוצצים | קוֹצֵץ | qotsets | participe | qui coupe / qui abat (un arbre)
+חותך חותכת חותכין חותכים | חוֹתֵךְ | khotékh | participe | qui coupe / qui tranche
+כותש כותשת כותשין כותשים | כּוֹתֵשׁ | kotéch | participe | qui pile / qui écrase
+פורס פורסת פורסין פורסים | פּוֹרֵס | porés | participe | qui étend / qui déploie
+רוחץ רוחצת רוחצין רוחצים | רוֹחֵץ | rokhéts | participe | qui se lave
+זולף זולפת זולפין זולפים | זוֹלֵף | zolef | participe | qui verse goutte à goutte / qui asperge
+חותה חותין חותים | חוֹתֶה | khoté | participe | qui ratisse (les braises) / qui prélève
+עורף עורפין עורפים | עוֹרֵף | orèf | participe | qui rompt la nuque
+גוזר גוזרת גוזרין גוזרים | גּוֹזֵר | gozér | participe | qui décrète / qui coupe
+חותם חותמת חותמין חותמים חותמות | חוֹתֵם | khotém | participe | qui scelle / qui signe
+חושש חוששת חוששין חוששים | חוֹשֵׁשׁ | khochéch | participe | qui craint / qui tient compte d'un risque
+מבדיל מבדילין מבדילים מבדילה | מַבְדִּיל | mavdil | participe | qui sépare / qui distingue
+מגלגל מגלגלין מגלגלים מגלגלת | מְגַלְגֵּל | megalgél | participe | qui roule / qui fait rouler
+רוכב רוכבת רוכבין רוכבים | רוֹכֵב | rokhév | participe | qui monte (à cheval, sur une bête)
+רוצה רוצים רוצין רוצות | רוֹצֶה | rotsé | participe | qui veut / qui désire
+עובר עוברת עוברין עוברים עוברות | עוֹבֵר | ovér | participe | qui passe / qui traverse / qui transgresse | Aussi : le fœtus (עֻבָּר).
+נזון ניזון נזונת ניזונת נזונות ניזונות נזונים ניזונים יזונו | נִזּוֹן | nizon | verbe | est nourri / est entretenu (aux frais de)
+מעוברת מעוברות נתעברה נתעברו | מְעֻבֶּרֶת | me'oubérét | adjectif | enceinte | « נִתְעַבְּרָה » : elle est devenue enceinte.
+אטל | אֶטֹּל | étol | verbe (futur) | je prendrai / que je prenne
+תטל | תִּטֹּל | titol | verbe (futur) | elle prendra / tu prendras / qu'elle prenne
+יטל | יִטֹּל | yitol | verbe (futur) | il prendra / qu'il prenne
+נמנו נמנה נמנית נמנין | נִמְנָה | nimna | verbe | a été compté / ont voté
+נכנס נכנסה נכנסו נכנסות נכנסים נכנסין | נִכְנַס | nikhnas | verbe | il est entré
+הכניס הכניסה הכניסו מכניס מכניסין מכניסים | הִכְנִיס | hikhnis | verbe | il a fait entrer / il a introduit
+נראה נראית נראין נראים נראות נראו נראתה | נִרְאֶה | nir'é | verbe | est visible / apparaît / semble
+נקנה נקנית נקנין נקנים נקנו נקנות | נִקְנֶה | niqné | verbe | est acquis
+נמנע נמנעו נמנעת נמנעה | נִמְנַע | nimna | verbe | s'est abstenu / a été empêché
+הפסיד הפסידה הפסידו מפסיד מפסידין | הִפְסִיד | hifsid | verbe | il a perdu / il a causé une perte
+נסתפג נסתפגה נסתפגו | נִסְתַּפֵּג | nistapég | verbe | s'est essuyé / s'est séché
+נתלש נתלשה נתלשו | נִתְלַשׁ | nitlach | verbe | a été arraché
+מזג מזגו מזגה מזיגה | מָזַג | mazag | verbe | il a mélangé (du vin avec de l'eau)
+פסק פסקה פסקו פוסק פוסקין פוסקים | פָּסַק | pasaq | verbe | il a fixé / il a décidé / il a interrompu
+נפרד נפרדה נפרדו | נִפְרַד | nifrad | verbe | s'est séparé
+# Personnes nommées
+עקביא | עֲקַבְיָא | akavya | nom propre | Akavya (ben Mahalalel), sage de la Michna
+זומא | זוֹמָא | zoma | nom propre | Zoma (dans « בֶּן זוֹמָא », Chimon ben Zoma, sage de la Michna)
+סוריא | סוּרְיָא | souria | nom propre | la Syrie
+פרושים פרוש | פָּרוּשׁ | parouch | nom | Pharisien
+# Compléments (mots fréquents)
+לוג לוגין לוגים לגין לוגו | לֹג | log | nom | log (mesure de capacité pour les liquides)
+אדמון | אַדְמוֹן | admon | nom propre | Admon (un des juges du tribunal de Jérusalem, cité dans Ketoubot)
+כתף כתפו כתפה כתפי כתפיו כתפיהן כתפיהם כתפים | כָּתֵף | katef | nom | épaule
+זוג זוגות זוגו | זוּג | zoug | nom | paire / couple
+תור תורין | תּוֹר | tor | nom | tourterelle
+פרק פרקים פרקין פרקי | פֶּרֶק | pérék | nom | articulation (jointure) / chapitre / période
+רמש רמשים רמשי | רֶמֶשׂ | rémés | nom | bête rampante / reptile
+צעקה צעקתכם צעקתו צעקתן צעקות | צְעָקָה | tse'aqa | nom | cri / clameur
+תמורה תמורת תמורתו תמורתה | תְּמוּרָה | temoura | nom | échange / substitution
+טפה טפות טפת טפין טפיו | טִפָּה | tippa | nom | goutte
+רשאי רשאין רשאים רשאית | רַשַּׁאי | rachaï | adjectif | qui a le droit / autorisé
+טעות | טָעוּת | ta'out | nom | erreur
+חזר חזרה חזרו חזרתי חזרת חזרנו | חָזַר | khazar | verbe | il est revenu / il s'est rétracté
+החזיר החזירה החזירו החזירן תחזיר יחזיר מחזיר מחזירין להחזיר | הֶחֱזִיר | hékhézir | verbe | il a rendu / il a restitué / il a ramené
+סימן סימני סימנין סימנים סימניה סימנה סימנו | סִימָן | siman | nom | signe / indice
+רחל רחלות רחלים | רָחֵל | rakhél | nom | brebis
+עולמית | עוֹלָמִית | olamit | adverbe | pour toujours / à jamais
+מתעשר מתעשרין מתעשרים | מִתְעַשֵּׂר | mit'assér | verbe | est soumis à la dîme
+מפריש מפרישין מפרישים מפרישה | מַפְרִישׁ | mafrich | participe | qui prélève / qui met à part
+ספגנין ספגנים ספוגנין ספוגנים | סֻפְגָּן | soufgan | nom | beignet (pâte frite dans l'huile)
+חלה חלתה חלתו חלתן חלתם | חַלָּה | khalla | nom | halla (portion de pâte prélevée pour le prêtre)
+ארכובה ארכובתו ארכובות | אַרְכֻּבָּה | arkouba | nom | genou
+אפשי | אֶפְשִׁי | efchi | nom | gré / volonté | « אִי אֶפְשִׁי » : je ne veux pas.
+נדה נדות נדתה | נִדָּה | nidda | nom | femme en période de menstruation (nidda)
+שטיפה שטיפת | שְׁטִיפָה | chetifa | nom | rinçage / lavage
+קודם קודמת קודמין קודמים קודמות | קוֹדֵם | qodém | participe | qui précède / prioritaire
+אומד אומדין אומדים אומדת | אוֹמֵד | omed | participe | qui estime / qui évalue
+נפרץ נפרצה נפרצו נפרצות | נִפְרַץ | nifrats | verbe | a été brèché / s'est ouvert une brèche
+גיורת גיורות | גִּיּוֹרֶת | giyorét | nom | femme convertie au judaïsme
+עבודה עבודתה עבודתו עבודתן עבודתם | עֲבוֹדָה | avoda | nom | travail / service (du Temple)
+שתיקה שתיקת | שְׁתִיקָה | chetiqa | nom | silence
+צף צפה צפים צפין | צָף | tsaf | participe | qui flotte
+נולד נולדה נולדו נולדת נולדים נולדות | נוֹלַד | nolad | verbe | est né
+תפיסה תפיסת תפיסתו | תְּפִיסָה | tefissa | nom | saisie / prise (de possession)
+נתגייר נתגיירה נתגיירו נתגיירת | נִתְגַּיֵּר | nitgayér | verbe | s'est converti au judaïsme
+נשתחרר נשתחררה נשתחררו | נִשְׁתַּחְרַר | nichtakhrér | verbe | a été affranchi (un esclave)
+נתארמלה נתארמל נתארמלו | נִתְאַרְמְלָה | nit'armela | verbe | elle est devenue veuve
+טוחן טוחנת טוחנין טוחנים | טוֹחֵן | tokhén | participe | qui moud
+גרם גרמה גרמו גרמתה | גָּרַם | garam | verbe | il a causé / il a provoqué
+אסטיס | אִסְטִיס | istis | nom | guède (plante tinctoriale)
+זורע זורעת זורעין זורעים | זוֹרֵעַ | zoréa | participe | qui sème
+נטע נטעו נוטע נוטעין נוטעים נטוע | נָטַע | nata | verbe | il a planté
+נטיעה נטיעות | נְטִיעָה | netia | nom | plant / plantation
+זבל זבלים זבלין | זֶבֶל | zével | nom | fumier
+נקרע נקרעה נקרעו נקרעות | נִקְרַע | niqra | verbe | a été déchiré
+נפרם נפרמה נפרמו נפרמות | נִפְרַם | nifram | verbe | a été décousu
+אשורית | אַשּׁוּרִית | achourit | nom | écriture assyrienne (l'hébreu carré)
+טובל טובלין טובלים טובלת | טוֹבֵל | tovél | participe | qui s'immerge (dans le bain rituel)
+גרגיר גרגרים | גַּרְגִּיר | gargir | nom | grain
+לבונה לבונתה לבונתו לבונת | לְבוֹנָה | levona | nom | encens
+תשמיש תשמישו תשמישה תשמישי תשמישן | תַּשְׁמִישׁ | tachmich | nom | usage / emploi (aussi : relations conjugales)
+תקרה תקרות | תִּקְרָה | tiqra | nom | plafond / poutre de toit
+שטף שטפה שטפו | שָׁטַף | chataf | verbe | il a rincé / il a emporté (par un courant)
+הטביל הטבילה הטבילו מטביל מטבילן מטבילין מטבילים | הִטְבִּיל | hitbil | verbe | il a immergé
+גרושה גרושתו גרושות גרושתה | גְּרוּשָׁה | guerouscha | nom | femme divorcée
+חלוף חלופיהן חלופיהם חלופיה חלופיו חלופי חלופין | חִלּוּף | khilouf | nom | remplaçant / contrepartie / échange
+עיקר עיקרו עיקרה עיקרן עיקרם עקרן | עִקָּר | iqar | nom | principal / essentiel / base
+נעקר נעקרה נעקרו נעקרות | נֶעֱקַר | né'éqar | verbe | a été arraché / déraciné
+עוקר עוקרין עוקרים עוקרת | עוֹקֵר | oqér | participe | qui déracine / qui arrache
+משחיר משחירה | מַשְׁחִיר | machkhir | participe | qui noircit
+אוגד אוגדין אוגדים אגד | אוֹגֵד | ogued | participe | qui lie ensemble / qui attache
+נודר נודרין נודרים נודרת | נוֹדֵר | noder | participe | qui fait un vœu
+הלוה הלויתי הלויתיך הלווהו מלוה מלוים | הִלְוָה | hilva | verbe | il a prêté | « הִלְוִיתִיךָ » : je t'ai prêté.
 `;
     return { TEXT: TEXT };
 }));

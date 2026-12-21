@@ -49,10 +49,10 @@
     }
 
     // Les écritures à essayer : le mot tel quel, puis sans un ou deux préfixes collés.
-    function variants(key) {
+    function variants(key, minRest) {
         var out = [key];
         for (var n = 1; n <= 2; n++) {
-            if (key.length - n < 3 || Gemara.PREFIXES.indexOf(key.charAt(n - 1)) < 0) break;
+            if (key.length - n < (minRest || 3) || Gemara.PREFIXES.indexOf(key.charAt(n - 1)) < 0) break;
             out.push(key.slice(n));
         }
         return out;
@@ -100,7 +100,7 @@
 
     // Les entrées du glossaire pour un mot : écriture exacte, puis avec un ou deux préfixes retirés, puis même squelette (sans י ni ו).
     function glossaryOwn(key) {
-        var vs = variants(key);
+        var vs = variants(key, 2);
         var i, hit;
         for (i = 0; i < vs.length; i++) if ((hit = GEXACT[vs[i]])) return hit.slice();
         for (i = 0; i < vs.length; i++) {
