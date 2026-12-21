@@ -355,7 +355,7 @@
 רוכב רוכבת רוכבין רוכבים | רוֹכֵב | rokhév | participe | qui monte (à cheval, sur une bête)
 רוצה רוצים רוצין רוצות | רוֹצֶה | rotsé | participe | qui veut / qui désire
 עובר עוברת עוברין עוברים עוברות | עוֹבֵר | ovér | participe | qui passe / qui traverse / qui transgresse
-עובר עוברו עוברה עוברי עוברים עובריהן | עֻבָּר | oubbar | nom | fœtus / embryon
+עובר עוברו עוברה עוברי עוברים עובריהן עֻבָּרוֹ עֻבָּרָהּ עֻבָּרָהּ | עֻבָּר | oubbar | nom | fœtus / embryon
 נזון ניזון נזונת ניזונת נזונות ניזונות נזונים ניזונים יזונו | נִזּוֹן | nizon | verbe | est nourri / est entretenu (aux frais de)
 מעוברת מעוברות | מְעֻבֶּרֶת | me'oubérét | adjectif | enceinte
 נתעברה נתעברו נתעברת | נִתְעַבְּרָה | nit'abbera | verbe | elle est devenue enceinte
@@ -450,7 +450,7 @@
 גריס גריסי גריסים גריסין | גְּרִיס | gris | nom | gruau / grain concassé (de fève)
 תְּפִלִּין | תְּפִלִּין | tefillin | nom | tefilin (phylactères)
 רֻבָּן | רֻבָּן | roubban | nom | leur majorité / la plus grande partie d'entre eux
-רוב רובו רובה רובן רובם רבו רבה | רֹב | rov | nom | majorité / la plus grande partie
+רוב רובו רובה רובן רובם רֻבּוֹ רֻבָּהּ רֻבָּם בְּרֻבּוֹ | רֹב | rov | nom | majorité / la plus grande partie
 הכשר הוכשר הוכשרה הוכשרו הוכשרת הכשירו | הֻכְשַׁר | houkhchar | verbe | a été rendu apte (à contracter l'impureté, par un liquide)
 קִבְּלָהּ קִבְּלוֹ קִבְּלָן קבלו קבלתי קבלנו | קִבֵּל | qibbél | verbe | il a reçu / il a accepté
 נָטְלוּ נָטְלָה נְטָלָהּ נָטַל נטלתי נטלנו | נָטַל | natal | verbe | il a pris / il a enlevé

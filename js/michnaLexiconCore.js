@@ -182,6 +182,8 @@
         if (!key) return null;
         var voc = vocalOwn(word);
         if (voc.length) return { word: word, key: key, direct: voc.slice(0, MAX), moreDirect: Math.max(0, voc.length - MAX), near: [] };
+        var first = GEXACT[key] && GEXACT[key].filter(function (e) { return sameVowels(word, e.he); });
+        if (first && first.length) return { word: word, key: key, direct: first.slice(0, MAX), moreDirect: Math.max(0, first.length - MAX), near: [] };
         var bib = Lexicon.lookup(word);
         if (bib && bib.direct.length) return bib;
         var plural = pluralAsBiblical(word);
