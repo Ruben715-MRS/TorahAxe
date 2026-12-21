@@ -55,6 +55,46 @@
     function remaOf(seif) { return (seif || []).filter(function (x, i) { return i % 2 === 1 && x; }); }
     function hasRema(seif) { return remaOf(seif).length > 0; }
 
+    // --- La mise en page d'un se'if ------------------------------------------------------------------------------------------
+    var NIQQUD = '[\\u0591-\\u05C7]*';
+    var HAGAHA = new RegExp('(?=ה' + NIQQUD + 'ג' + NIQQUD + 'ה' + NIQQUD + ':)');   // « הגה: », vocalisé ou non
+
+    // Les blocs à afficher : [{ rema: false, text }] pour le Mehaber, [{ rema: true, paras }] pour le Rema (un alinéa à chaque « הגה: »).
+    // Sans le Rema (`showRema` faux), les morceaux du Mehaber qu'il séparait se rejoignent. Un morceau sans lettre (un point seul) reste avec le bloc d'avant.
+    function blocks(seif, showRema) {
+        var out = [];
+        (seif || []).forEach(function (piece, i) {
+            var rema = i % 2 === 1;
+            var text = String(piece || '').trim();
+            if (!text || (rema && !showRema)) return;
+            var last = out[out.length - 1];
+            if (last && !/[\u05D0-\u05EA]/.test(text)) {
+                if (last.rema) last.paras[last.paras.length - 1] += text;
+                else last.text += text;
+                return;
+            }
+            var paras = rema ? text.split(HAGAHA).map(function (x) { return x.trim(); }).filter(Boolean) : null;
+            if (last && last.rema === rema) {
+                if (rema) last.paras = last.paras.concat(paras);
+                else last.text += ' ' + text;
+                return;
+            }
+            out.push(rema ? { rema: true, paras: paras } : { rema: false, text: text });
+        });
+        return out;
+    }
+
+    // Un texte découpé en [{ text, source }] : les références entre parenthèses (« (טור) ») sont des sources.
+    function splitSources(text) {
+        return String(text || '').split(/(\([^()]*\))/).filter(Boolean).map(function (x) { return { text: x, source: /^\([^()]*\)$/.test(x) }; });
+    }
+
+    // Un se'if katan de la Michna Broura « (א) לאשפה - … » : sa lettre, les mots commentés et l'explication ; null s'il n'a pas cette forme.
+    function mbParts(text) {
+        var m = /^\(([^()]{1,8})\)\s*([^\-–]{1,60}?)\s+[\-–]\s+([\s\S]*)$/.exec(String(text || ''));
+        return m ? { letter: m[1], lemma: m[2], rest: m[3] } : null;
+    }
+
     // La Michna Broura d'un siman, rangée par se'if : [ se'if → [{ n (rang du se'if katan, depuis 1), text }] ].
     // `texts` : les se'ifim ketanim du siman ; `map` : pour chacun, le rang du se'if commenté ; `seifCount` : le nombre de se'ifim du siman.
     function mbBySeif(texts, map, seifCount) {
@@ -82,5 +122,5 @@
         return s;
     }
 
-    return { part: part, simanCount: simanCount, clampSiman: clampSiman, chunkOf: chunkOf, fileOf: fileOf, step: step, groups: groups, plain: plain, remaOf: remaOf, hasRema: hasRema, mbBySeif: mbBySeif, hebrewNumber: hebrewNumber };
+    return { part: part, simanCount: simanCount, clampSiman: clampSiman, chunkOf: chunkOf, fileOf: fileOf, step: step, groups: groups, plain: plain, remaOf: remaOf, hasRema: hasRema, blocks: blocks, splitSources: splitSources, mbParts: mbParts, mbBySeif: mbBySeif, hebrewNumber: hebrewNumber };
 }));

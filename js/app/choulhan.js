@@ -1,9 +1,9 @@
 // =========================================================================
 // === LE CHOUL'HAN AROUKH (écran : les quatre parties, les simanim, la lecture avec le Rema et la Michna Broura) ===
 // =========================================================================
-// Le Choul'han Aroukh de Rabbi Yossef Caro en hébreu vocalisé, avec les gloses du Rema (distinguées par leur couleur) et, pour Ora'h 'Haïm, la Michna Broura
-// du 'Hafets 'Haïm reliée à chaque se'if : un bouton « Michna Broura » sous le se'if déplie ses se'ifim ketanim (ou la case « Michna Broura ouverte »
-// les déplie tous). Les données : data/choulhan/ (scripts/build_choulhan.js, règles pures dans js/choulhanCore.js). Chaque paquet de 20 simanim est chargé
+// Le Choul'han Aroukh de Rabbi Yossef Caro en hébreu vocalisé, avec les gloses du Rema (dans un bloc à part, qu'on peut masquer) et, pour Ora'h 'Haïm, la
+// Michna Broura du 'Hafets 'Haïm reliée à chaque se'if : une ligne « Michna Broura » sous le se'if déplie ses se'ifim ketanim (ou la case « Michna Broura
+// ouverte » les déplie tous). Les données : data/choulhan/ (scripts/build_choulhan.js, règles pures dans js/choulhanCore.js). Chaque paquet de 20 simanim est chargé
 // à son ouverture, une seule fois. Vues : l'accueil (les parties), une partie (ses simanim), la lecture (un siman). Tout passe par textContent.
 
 const CHL_KEY = 'choulhanPrefs';
@@ -11,8 +11,8 @@ let chlIndex = null;
 let chlIndexPromise = null;
 const chlFiles = {};   // « orah-haim-3 », « mb-3 » → promesse du fichier
 let chlLastError = null;   // le dernier échec de lecture (app allégée : un texte du pack de la Bibliothèque à télécharger)
-// view : 'home' | 'part' | 'read' ; rema : Rema en couleur ; mbOpen : toutes les Michna Broura dépliées ; seif : le se'if (rang depuis 0) à montrer à l'ouverture.
-const chlState = { view: 'home', part: 'orah-haim', siman: 1, rema: true, mbOpen: false, token: 0, seif: undefined, pending: false };
+// view : 'home' | 'part' | 'read' ; remaShow : le Rema affiché ; rema : son bloc en couleur ; remaOnce : affiché pour un lien qui le cite ; mbOpen : toutes les Michna Broura dépliées ; seif : le se'if (rang depuis 0) à montrer à l'ouverture.
+const chlState = { view: 'home', part: 'orah-haim', siman: 1, remaShow: true, rema: true, remaOnce: false, mbOpen: false, token: 0, seif: undefined, pending: false };
 
 function chlLoadPrefs() {
     try {
@@ -20,13 +20,14 @@ function chlLoadPrefs() {
         if (p && typeof p === 'object') {
             if (typeof p.part === 'string') chlState.part = p.part;
             if (Number.isInteger(p.siman) && p.siman > 0) chlState.siman = p.siman;
+            if (typeof p.remaShow === 'boolean') chlState.remaShow = p.remaShow;
             if (typeof p.rema === 'boolean') chlState.rema = p.rema;
             if (typeof p.mbOpen === 'boolean') chlState.mbOpen = p.mbOpen;
         }
     } catch (e) { /* stockage refusé : les valeurs par défaut */ }
 }
 function chlSavePrefs() {
-    try { localStorage.setItem(CHL_KEY, JSON.stringify({ part: chlState.part, siman: chlState.siman, rema: chlState.rema, mbOpen: chlState.mbOpen })); } catch (e) { /* idem */ }
+    try { localStorage.setItem(CHL_KEY, JSON.stringify({ part: chlState.part, siman: chlState.siman, remaShow: chlState.remaShow, rema: chlState.rema, mbOpen: chlState.mbOpen })); } catch (e) { /* idem */ }
 }
 
 function chlLoadIndex() {
@@ -53,7 +54,7 @@ function toolChoulhanInit() {
     if (typeof packOffer === 'function') packOffer('tool-chl-msg', 'bibliotheque');
     // Une ouverture demandée par un autre écran (« Continuer » de l'accueil, un lien) a déjà lu les préférences et rempli chlState.
     if (!chlState.pending) chlLoadPrefs();
-    if (!chlState.pending) { chlState.view = 'home'; chlState.seif = undefined; chlState.katan = undefined; chlState.direct = false; }
+    if (!chlState.pending) { chlState.view = 'home'; chlState.seif = undefined; chlState.katan = undefined; chlState.direct = false; chlState.remaOnce = false; }
     chlState.pending = false;
     chlLoadIndex().then(index => {
         if (!index) { chlMessage(t('choulhan.unavailable')); return; }
@@ -62,11 +63,13 @@ function toolChoulhanInit() {
 }
 
 // Ouvre un siman (et, facultatif, un se'if, rang depuis 0) : « Continuer » de l'accueil, ou un lien.
-// `opts.direct` (un lien) : « Retour » ramène tout de suite à l'écran d'où l'on vient ; `opts.katan` : le se'if katan de la Michna Broura à montrer.
+// `opts.direct` (un lien) : « Retour » ramène tout de suite à l'écran d'où l'on vient ; `opts.katan` : le se'if katan de la Michna Broura à montrer ;
+// `opts.rema` : le lien cite le Rema, on le montre même s'il est masqué (sans changer le réglage).
 function choulhanOpenAt(partId, siman, back, seif, opts) {
     chlLoadPrefs();   // avant de poser la cible : les préférences gardent le dernier siman lu, qui l'écraserait
     chlState.direct = !!(opts && opts.direct);
     chlState.katan = opts && opts.katan;
+    chlState.remaOnce = !!(opts && opts.rema);
     chlState.view = 'read';
     chlState.part = partId;
     chlState.siman = siman;
@@ -85,6 +88,7 @@ function chlMessage(text) {
 function chlGo(view, patch) {
     if (view !== 'read') chlState.direct = false;   // on a choisi le sommaire : « Retour » suit de nouveau les niveaux
     chlState.katan = undefined;
+    chlState.remaOnce = false;
     chlState.view = view;
     Object.assign(chlState, patch || {});
     chlRender();
@@ -179,8 +183,10 @@ function chlDrawRead(part) {
         body.appendChild(sefSizeButtons());
         chlOptions(body, part, !!(mb && mb.some(l => l.length)));
         const card = sefEl('article', 'chem-card sef-card chl-card' + (chlState.rema ? ' has-rema' : ''));
-        card.appendChild(sefEl('h3', 'sef-chapter-title', part.fr + ' · ' + t('choulhan.siman', { n: siman })));
-        card.lastChild.appendChild(sefHebrew('span', 'chl-heb-n', ChoulhanCore.hebrewNumber(siman)));
+        const head = sefEl('div', 'chl-head');
+        head.appendChild(sefEl('h3', '', t('choulhan.siman_aria', { n: siman })));
+        head.appendChild(sefHebrew('span', 'chl-heb-n', 'סימן ' + ChoulhanCore.hebrewNumber(siman)));
+        card.appendChild(head);
         seifim.forEach((seif, i) => card.appendChild(chlSeif(seif, i, mb ? mb[i] : [])));
         // Un lien vers un se'if katan : on montre le se'if qu'il commente.
         const katan = chlState.katan;
@@ -197,15 +203,25 @@ function chlDrawRead(part) {
     });
 }
 
-// Les deux cases : le Rema en couleur ; la Michna Broura dépliée partout (seulement quand le siman en a une).
+// Les cases : le Rema affiché, puis son bloc en couleur ; la Michna Broura dépliée partout (seulement quand le siman en a une).
 function chlOptions(body, part, hasMb) {
     const list = uiList('chl-options');
-    list.appendChild(uiSwitchRow({ title: t('choulhan.opt_rema'), checked: chlState.rema, onChange: on => {
+    const shown = chlState.remaShow || chlState.remaOnce;
+    const color = uiSwitchRow({ title: t('choulhan.opt_rema'), checked: chlState.rema, onChange: on => {
         chlState.rema = on;
         chlSavePrefs();
         const card = body.querySelector('.chl-card');
         if (card) card.classList.toggle('has-rema', on);
+    } });
+    color.hidden = !shown;
+    list.appendChild(uiSwitchRow({ title: t('choulhan.opt_rema_show'), checked: shown, onChange: on => {
+        chlState.remaShow = on;
+        chlState.remaOnce = false;
+        chlSavePrefs();
+        color.hidden = !on;
+        body.querySelectorAll('.chl-text').forEach(box => chlDrawText(box));
     } }));
+    list.appendChild(color);
     if (hasMb) {
         list.appendChild(uiSwitchRow({ title: t('choulhan.opt_mb'), checked: chlState.mbOpen, onChange: on => {
             chlState.mbOpen = on;
@@ -216,24 +232,49 @@ function chlOptions(body, part, hasMb) {
     body.appendChild(list);
 }
 
-// Un se'if : son numéro en lettres, le texte (Mehaber, Rema en couleur), puis le bouton de la Michna Broura.
+// Un paragraphe en hébreu, ses références entre parenthèses en petit.
+function chlPara(cls, text) {
+    const p = sefHebrew('p', cls, '');
+    ChoulhanCore.splitSources(text).forEach(piece => p.appendChild(piece.source ? sefEl('span', 'chl-src', piece.text) : document.createTextNode(piece.text)));
+    return p;
+}
+
+// Le texte d'un se'if : le Mehaber, et le Rema dans son bloc (redessiné quand on l'affiche ou le masque).
+function chlDrawText(box) {
+    toolClear(box);
+    const blocks = ChoulhanCore.blocks(box._seif, chlState.remaShow || chlState.remaOnce);
+    blocks.forEach(block => {
+        if (!block.rema) { box.appendChild(chlPara('chem-he chl-main', block.text)); return; }
+        const rema = sefEl('div', 'chl-rema');
+        const label = sefEl('div', 'chl-label');
+        label.appendChild(sefEl('span', '', t('choulhan.rema')));
+        label.appendChild(sefHebrew('span', 'chl-label-he', 'רמ״א'));
+        rema.appendChild(label);
+        block.paras.forEach(text => rema.appendChild(chlPara('chem-he', text)));
+        box.appendChild(rema);
+    });
+    if (!blocks.length && ChoulhanCore.hasRema(box._seif)) box.appendChild(sefEl('p', 'tool-small', t('choulhan.rema_only')));
+}
+
+// Un se'if : son titre (numéro en chiffres et en lettres), le texte, puis la ligne de la Michna Broura et ses se'ifim ketanim.
 function chlSeif(seif, i, mbList) {
     const block = sefEl('section', 'sef-para chl-seif');
     block.dataset.n = String(i);
-    block.appendChild(sefEl('span', 'chem-seif-n', ChoulhanCore.hebrewNumber(i + 1)));
-    const p = sefHebrew('p', 'chem-he chl-text');
-    (seif || []).forEach((piece, k) => {
-        if (!piece) return;
-        if (p.childNodes.length) p.appendChild(document.createTextNode(' '));
-        if (k % 2 === 1) p.appendChild(sefEl('span', 'chl-rema', piece));
-        else p.appendChild(document.createTextNode(piece));
-    });
-    block.appendChild(p);
+    const head = sefEl('div', 'chl-seif-head');
+    head.appendChild(sefEl('h4', '', t('choulhan.seif', { n: i + 1 })));
+    head.appendChild(sefHebrew('span', 'chl-badge', ChoulhanCore.hebrewNumber(i + 1)));
+    block.appendChild(head);
+    const text = sefEl('div', 'chl-text');
+    text._seif = seif;
+    chlDrawText(text);
+    block.appendChild(text);
     if (mbList && mbList.length) {
         const box = sefEl('div', 'chl-mb');
         box.hidden = true;
-        mbList.forEach(item => box.appendChild(sefHebrew('p', 'chem-he chl-mb-text', item.text)));
-        const btn = sefButton('chl-mb-btn', t('choulhan.mb_btn', { n: mbList.length }), () => chlSetMb(box, box.hidden));
+        mbList.forEach(item => box.appendChild(chlMbText(item.text)));
+        const btn = sefButton('chl-mb-btn', '', () => chlSetMb(box, box.hidden));
+        btn.appendChild(sefEl('b', '', t('choulhan.mb')));
+        btn.appendChild(sefEl('small', '', t(mbList.length > 1 ? 'choulhan.mb_count' : 'choulhan.mb_count_one', { n: mbList.length })));
         btn.setAttribute('aria-expanded', 'false');
         box._btn = btn;
         block.appendChild(btn);
@@ -242,9 +283,19 @@ function chlSeif(seif, i, mbList) {
     }
     return block;
 }
+function chlMbText(text) {
+    const parts = ChoulhanCore.mbParts(text);
+    const p = sefHebrew('p', 'chem-he chl-mb-text', parts ? '' : text);
+    if (!parts) return p;
+    p.appendChild(sefEl('b', 'chl-mb-n', parts.letter));
+    p.appendChild(document.createTextNode(' '));
+    p.appendChild(sefEl('b', '', parts.lemma));
+    p.appendChild(document.createTextNode(' — ' + parts.rest));
+    return p;
+}
 function chlSetMb(box, open) {
     box.hidden = !open;
-    if (box._btn) { box._btn.setAttribute('aria-expanded', open ? 'true' : 'false'); box._btn.classList.toggle('is-open', open); }
+    if (box._btn) box._btn.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 
 function chlShowSeif(card) {
