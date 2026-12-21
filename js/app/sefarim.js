@@ -16,12 +16,12 @@ const sefState = { view: 'shelf', book: null, read: null, open: {}, token: 0, sh
 
 // Les couleurs des couvertures (le dos du livre sur l'étagère) ; « @… » : les textes qui ont leur propre écran.
 const SEF_COLORS = { tanya: '#2f6b4f', rambam: '#7a4a1e', hovot: '#3f3f8f', messilat: '#6b3a6b', 'chaare-techouva': '#2d5a7b', orhot: '#5a6b2f',
-    hinoukh: '#8a3b2e', kitsour: '#35505f', kouzari: '#6b5a2f', nefesh: '#4b3a6b', tomer: '#2f6b6b', 'chemona-perakim': '#5f4b35', 'iggeret-haramban': '#4f5f2f', moharan: '#7a3550', zohar: '#3a2f6b', rabba: '#8a4b2e', tanhouma: '#2f5f7a',
+    hinoukh: '#8a3b2e', kitsour: '#35505f', kouzari: '#6b5a2f', nefesh: '#4b3a6b', tomer: '#2f6b6b', 'chemona-perakim': '#5f4b35', 'iggeret-haramban': '#4f5f2f', moharan: '#7a3550', zohar: '#3a2f6b', rabba: '#8a4b2e', tanhouma: '#2f5f7a', 'tanhouma-buber': '#5a4a7a',
     '@tanakh': '#5a3590', '@michna': '#9b2c48', '@talmud': '#7d2038', '@avot': '#5f6b2f' };
 // Sous la couverture : l'auteur, en nom d'usage (la fiche du livre donne le nom complet).
 const SEF_BY = { tanya: 'Admour Hazaken', rambam: 'Rambam', hovot: 'Rabbénou Ba’hya', messilat: 'Ram’hal', 'chaare-techouva': 'Rabbénou Yona',
     orhot: 'Anonyme, XVe siècle', hinoukh: 'Attribué à R. Aharon HaLévi', kitsour: 'R. Chlomo Ganzfried', kouzari: 'R. Yehouda HaLévi',
-    nefesh: 'R. ’Haïm de Volozhin', tomer: 'Ramak', 'chemona-perakim': 'Rambam', 'iggeret-haramban': 'Ramban', moharan: 'Rabbi Na’hman de Breslev', zohar: 'Rabbi Chimon bar Yo’haï', rabba: 'Anonymes, Terre d’Israël', tanhouma: 'École de Rabbi Tan’houma' };
+    nefesh: 'R. ’Haïm de Volozhin', tomer: 'Ramak', 'chemona-perakim': 'Rambam', 'iggeret-haramban': 'Ramban', moharan: 'Rabbi Na’hman de Breslev', zohar: 'Rabbi Chimon bar Yo’haï', rabba: 'Anonymes, Terre d’Israël', tanhouma: 'École de Rabbi Tan’houma', 'tanhouma-buber': 'Éd. Salomon Buber, 1885' };
 // Un titre plus court sous la couverture.
 const SEF_SHORT = { rambam: 'Michné Torah' };
 

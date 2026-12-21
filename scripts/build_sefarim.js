@@ -73,6 +73,17 @@ const MT_PARTS = [
 // (clé : son titre anglais, ou sa clé quand il n'en a pas ; « default » : le corps du livre, sans titre).
 // `versions` (facultatif) : une autre version pour certaines parties de premier niveau (même clé que `names`), quand aucune version de Sefaria
 // n'a tout le livre ; `skip` : les parties de premier niveau laissées de côté.
+// Les noms français des parties du Tan'houma (clé : le titre anglais de Sefaria).
+const TANHOUMA_NAMES = Object.assign({ Bereshit: 'Béréchit', Noach: 'Noa’h', 'Lech Lecha': 'Lekh Lékha', Vayera: 'Vayéra', 'Chayei Sara': '’Hayé Sara', Toldot: 'Toldot', Vayetzei: 'Vayétsé', Vayishlach: 'Vayichla’h',
+          Vayeshev: 'Vayéchev', Miketz: 'Mikets', Vayigash: 'Vayigach', Vayechi: 'Vaye’hi', Shemot: 'Chémot', Vaera: 'Vaéra', Bo: 'Bo', Beshalach: 'Bechala’h', Yitro: 'Yitro',
+          Mishpatim: 'Michpatim', Terumah: 'Téroumah', Tetzaveh: 'Tétsavé', 'Ki Tisa': 'Ki Tissa', Vayakhel: 'Vayak’hel', Pekudei: 'Pékoudé', Vayikra: 'Vayikra', Tzav: 'Tsav',
+          Shmini: 'Chémini', Tazria: 'Tazria', Metzora: 'Metsora', 'Achrei Mot': 'A’haré Mot', Kedoshim: 'Kédochim', Emor: 'Émor', Behar: 'Béhar', Bechukotai: 'Be’houkotaï',
+          Bamidbar: 'Bamidbar', Nasso: 'Nasso', "Beha'alotcha": 'Behaalotékha', "Sh'lach": 'Chela’h', Korach: 'Kora’h', Chukat: '’Houkat', Balak: 'Balak', Pinchas: 'Pin’has',
+          Matot: 'Matot', Vaetchanan: 'Vaét’hanan', Eikev: 'Ékev', Shoftim: 'Chofetim', 'Ki Teitzei': 'Ki Tétsé', 'Ki Tavo': 'Ki Tavo', Nitzavim: 'Nitsavim', Vayeilech: 'Vayélekh',
+          "Ha'Azinu": 'Haazinou', "V'Zot HaBerachah": 'Vézot HaBéra’kha', Masei: 'Massé', Mattot: 'Matot', "Re'eh": 'Réé', Devarim: 'Devarim', Tavo: 'Ki Tavo' }, {
+    'Appendix to Sh\'lach': 'Ajout à Chela’h', 'Appendix to Korach': 'Ajout à Kora’h', 'Appendix to Chukat': 'Ajout à ’Houkat', 'Appendix to Devarim': 'Ajout à Devarim',
+    'Appendix to Vaetchanan': 'Ajout à Vaét’hanan', 'Appendix to Re\'eh': 'Ajout à Réé' });
+
 const BOOKS = [
     { id: 'tanya', title: 'Tanya', version: 'Kehot Publication Society', license: 'CC-BY-NC', fr: 'Tanya', he: 'תניא',
       author: 'Rabbi Chnéour Zalman de Liadi (l’Admour Hazaken), 1796', desc: 'Le livre fondateur de la ’Hassidout ’Habad : l’âme, le service de Dieu par l’intelligence et le cœur.',
@@ -147,17 +158,17 @@ const BOOKS = [
           { title: 'Shir HaShirim Rabbah', fr: 'Chir HaChirim Rabba', group: 1 }, { title: 'Ruth Rabbah', fr: 'Routh Rabba', group: 1 }, { title: 'Eikhah Rabbah', fr: 'Eikha Rabba', group: 1 },
           { title: 'Kohelet Rabbah', fr: 'Kohélet Rabba', group: 1 }, { title: 'Esther Rabbah', fr: 'Esther Rabba', group: 1 }] },
     // Le Midrach Tan'houma, édition courante (Torat Emet, domaine public) : une partie par paracha, rangées par livre de la Torah.
-    { id: 'tanhouma', title: 'Midrash Tanchuma', version: 'Midrash Tanchuma -- Torat Emet', license: 'Public Domain', fr: 'Midrach Tan’houma', he: 'מדרש תנחומא',
+    { id: 'tanhouma', title: 'Midrash Tanchuma', version: 'Midrash Tanchuma -- Torat Emet', license: 'Public Domain', fr: 'Tan’houma (édition courante)', he: 'מדרש תנחומא',
       author: 'École de Rabbi Tan’houma bar Aba, Terre d’Israël, entre le Ve et le IXe siècle',
       desc: 'Le midrach sur la Torah, paracha après paracha, en sermons (simanim), la leçon de chaque portion hebdomadaire, ouverte par une question de loi ou un verset.',
       sections: [{ fr: 'Béréchit', he: 'בראשית', n: 12 }, { fr: 'Chémot', he: 'שמות', n: 11 }, { fr: 'Vayikra', he: 'ויקרא', n: 10 }, { fr: 'Bamidbar', he: 'במדבר', n: 10 }, { fr: 'Devarim', he: 'דברים', n: 11 }],
-      names: { Bereshit: 'Béréchit', Noach: 'Noa’h', 'Lech Lecha': 'Lekh Lékha', Vayera: 'Vayéra', 'Chayei Sara': '’Hayé Sara', Toldot: 'Toldot', Vayetzei: 'Vayétsé', Vayishlach: 'Vayichla’h',
-          Vayeshev: 'Vayéchev', Miketz: 'Mikets', Vayigash: 'Vayigach', Vayechi: 'Vaye’hi', Shemot: 'Chémot', Vaera: 'Vaéra', Bo: 'Bo', Beshalach: 'Bechala’h', Yitro: 'Yitro',
-          Mishpatim: 'Michpatim', Terumah: 'Téroumah', Tetzaveh: 'Tétsavé', 'Ki Tisa': 'Ki Tissa', Vayakhel: 'Vayak’hel', Pekudei: 'Pékoudé', Vayikra: 'Vayikra', Tzav: 'Tsav',
-          Shmini: 'Chémini', Tazria: 'Tazria', Metzora: 'Metsora', 'Achrei Mot': 'A’haré Mot', Kedoshim: 'Kédochim', Emor: 'Émor', Behar: 'Béhar', Bechukotai: 'Be’houkotaï',
-          Bamidbar: 'Bamidbar', Nasso: 'Nasso', "Beha'alotcha": 'Behaalotékha', "Sh'lach": 'Chela’h', Korach: 'Kora’h', Chukat: '’Houkat', Balak: 'Balak', Pinchas: 'Pin’has',
-          Matot: 'Matot', Vaetchanan: 'Vaét’hanan', Eikev: 'Ékev', Shoftim: 'Chofetim', 'Ki Teitzei': 'Ki Tétsé', 'Ki Tavo': 'Ki Tavo', Nitzavim: 'Nitsavim', Vayeilech: 'Vayélekh',
-          "Ha'Azinu": 'Haazinou', "V'Zot HaBerachah": 'Vézot HaBéra’kha', Masei: 'Massé', Mattot: 'Matot', "Re'eh": 'Réé', Devarim: 'Devarim', Tavo: 'Ki Tavo' } },
+      names: TANHOUMA_NAMES },
+    // Le Tan'houma de Buber (1885, domaine public) : une partie par paracha, avec les « ajouts » (Hossafa) qui suivent certaines parachiot ; rangées par livre de la Torah.
+    { id: 'tanhouma-buber', title: 'Midrash Tanchuma Buber', version: 'Midrash Tanhuma haKadum veHaYashan, S. Buber, 1885', license: 'Public Domain', fr: 'Tan’houma (édition Buber)', he: 'מדרש תנחומא (בובר)',
+      author: 'École de Rabbi Tan’houma bar Aba, Terre d’Israël, entre le Ve et le IXe siècle, édition critique de Salomon Buber, Vilna, 1885',
+      desc: 'L’édition savante du Tan’houma, d’après d’anciens manuscrits, plus ancienne et plus courte que l’édition courante, avec ses ajouts (Hossafa) après certaines portions.',
+      sections: [{ fr: 'Béréchit', he: 'בראשית', n: 12 }, { fr: 'Chémot', he: 'שמות', n: 11 }, { fr: 'Vayikra', he: 'ויקרא', n: 10 }, { fr: 'Bamidbar', he: 'במדבר', n: 13 }, { fr: 'Devarim', he: 'דברים', n: 13 }],
+      names: TANHOUMA_NAMES },
     { id: 'iggeret-haramban', title: 'Iggeret HaRamban', version: 'HeWiki', license: 'CC-BY-SA', fr: 'Iguéret HaRamban', he: 'אגרת הרמב״ן',
       author: 'Rabbi Moché ben Na’hman (Nahmanide), XIIIe siècle', desc: 'La lettre du Ramban à son fils : parler avec douceur, fuir la colère, cultiver l’humilité.', names: {} }
 ];

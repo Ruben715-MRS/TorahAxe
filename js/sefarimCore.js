@@ -125,7 +125,7 @@
         { id: 'halakha', he: 'הלכה', items: ['rambam', 'kitsour', 'hinoukh'] },
         { id: 'moussar', he: 'מוסר', items: ['messilat', 'hovot', 'orhot', 'chaare-techouva', 'tomer', 'iggeret-haramban', '@avot'] },
         { id: 'pensee', he: 'מחשבה וחסידות', items: ['tanya', 'moharan', 'zohar', 'nefesh', 'kouzari', 'chemona-perakim'] },
-        { id: 'midrash', he: 'מדרש', items: ['rabba', 'tanhouma'] }
+        { id: 'midrash', he: 'מדרש', items: ['rabba', 'tanhouma', 'tanhouma-buber'] }
     ];
     var LINKS = ['@tanakh', '@michna', '@talmud', '@avot'];
 
