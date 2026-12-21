@@ -1120,6 +1120,103 @@
 דְּרִיסַת | דְּרִיסַת | derissat | nom (construit) | piétinement de / passage de
 קוֹרַת | קוֹרַת | qorat | nom (construit) | poutre de
 נִסּוּךְ | נִסּוּךְ | nissoukh | nom | libation (action de verser)
+
+# Formes à suffixe (verbes, participes et noms) que l'analyse des suffixes du dictionnaire biblique ne reconnaît pas
+שְׁחָטָן | שְׁחָטָן | chekhatan | verbe + suffixe | il les a abattus
+שׁוֹחֲטָן | שׁוֹחֲטָן | chokhatan | participe + suffixe | celui qui les abat
+מְצִיאָתָן מְצִיאָתָהּ | מְצִיאָתָן | metsiatan | nom + suffixe | leur trouvaille / sa trouvaille
+בִּיצִיאָתוֹ בִּיצִיאָתָהּ בְּיֵצִיאָתוֹ | יְצִיאָתוֹ | yetsiato | nom + suffixe | sa sortie / à sa sortie
+טַלִּיתוֹ | טַלִּיתוֹ | talito | nom + suffixe | son châle (talit)
+לְאוֹכְלָיו | לְאוֹכְלָיו | leokhlav | participe + suffixe | à ceux qui le mangent
+אוֹכְלָן | אוֹכְלָן | okhlan | participe + suffixe | ceux qui les mangent
+אוֹכְלוֹ הָאוֹכְלוֹ | אוֹכְלוֹ | okhlo | participe + suffixe | celui qui le mange
+לֻגְמָיו | לֻגְמָיו | lougmav | nom + suffixe | ses gorgées
+שֶׁטְּרָפָן טְרָפָן | טְרָפָן | terafan | verbe + suffixe | qui les a lacérées / qui les a blessées mortellement
+רוֹאֵהוּ | רוֹאֵהוּ | roéhou | participe + suffixe | celui qui le voit
+אֲמָדוּהוּ | אֲמָדוּהוּ | amadouhou | verbe + suffixe | ils l'ont estimé
+רְאִינוּהוּ | רְאִינוּהוּ | rinouhou | verbe + suffixe | nous l'avons vu
+עוֹשֵׂהוּ | עוֹשֵׂהוּ | osséhou | participe + suffixe | celui qui le fait
+הִקְדִּימוּהוּ | הִקְדִּימוּהוּ | hikdimouhou | verbe + suffixe | ils l'ont devancé
+הִכְשִׁירוּהוּ | הִכְשִׁירוּהוּ | hikhchirouhou | verbe + suffixe | ils l'ont déclaré apte
+טִמְּאוּהוּ | טִמְּאוּהוּ | timmeouhou | verbe + suffixe | ils l'ont rendu impur
+הֱעִידוּהוּ | הֱעִידוּהוּ | héidouhou | verbe + suffixe | ils ont témoigné à son sujet
+הֲרַגְנוּהוּ | הֲרַגְנוּהוּ | haragnouhou | verbe + suffixe | nous l'avons tué
+הֶעֱלוּהוּ | הֶעֱלוּהוּ | héalouhou | verbe + suffixe | ils l'ont fait monter
+יֹאכְלוּהוּ | יֹאכְלוּהוּ | yokhlouhou | verbe + suffixe | qu'ils le mangent
+יַקְרִיבוּהוּ | יַקְרִיבוּהוּ | yaqrivouhou | verbe + suffixe | qu'ils l'offrent
+טִהֲרוּהוּ | טִהֲרוּהוּ | tiharouhou | verbe + suffixe | ils l'ont déclaré pur
+הִטְעוּהוּ | הִטְעוּהוּ | hitouhou | verbe + suffixe | ils l'ont induit en erreur
+גִּלְּחוּהוּ | גִּלְּחוּהוּ | guilkhouhou | verbe + suffixe | ils l'ont rasé
+בְּדָקוּהוּ | בְּדָקוּהוּ | bedaqouhou | verbe + suffixe | ils l'ont examiné
+יְמַלְאֶנּוּ | יְמַלְאֶנּוּ | yemalénou | verbe + suffixe | il le remplira
+יוֹלִיכֶנּוּ | יוֹלִיכֶנּוּ | yolikhénou | verbe + suffixe | il l'emportera
+יִירָשֶׁנּוּ | יִירָשֶׁנּוּ | yirachénou | verbe + suffixe | il en héritera
+יַשְׁאִילֶנּוּ | יַשְׁאִילֶנּוּ | yachilénou | verbe + suffixe | il le prêtera
+יַנִּיחֶנּוּ | יַנִּיחֶנּוּ | yanninkhénou | verbe + suffixe | il le laissera / il le déposera
+אֲלַקְּטֶנּוּ | אֲלַקְּטֶנּוּ | aleqqetenou | verbe + suffixe | je le ramasserai
+יַכְנִיסֶנּוּ | יַכְנִיסֶנּוּ | yakhnisénou | verbe + suffixe | qu'il le fasse entrer
+הִרְכִּינָהּ | הִרְכִּינָהּ | hirkina | verbe + suffixe | il l'a inclinée
+גְזָזָהּ | גְּזָזָהּ | gezaza | verbe + suffixe | il l'a tondue
+הוֹרָתָהּ הוֹרָתוֹ | הוֹרָתוֹ | harato | nom + suffixe | sa conception / sa grossesse
+קְלָטָהּ | קְלָטָהּ | qelata | verbe + suffixe | il l'a reçue / il l'a absorbée
+זְקָפָהּ | זְקָפָהּ | zeqafa | verbe + suffixe | il l'a dressée
+הֱקִיאָהּ | הֱקִיאָהּ | hékia | verbe + suffixe | il l'a vomie
+פְּקָקָהּ | פְּקָקָהּ | peqaqa | verbe + suffixe | il l'a bouchée
+לְגָמְרָהּ | לְגָמְרָהּ | legamra | verbe + suffixe | pour l'achever
+מַכְשַׁרְתָּהּ | מַכְשַׁרְתָּהּ | makhchartah | nom + suffixe | ce qui la rend apte
+בְּלִילָתָהּ | בְּלִילָתָהּ | belilata | nom + suffixe | son pétrissage / son mélange
+רְחוֹבָהּ | רְחוֹבָהּ | rekhova | nom + suffixe | sa largeur / sa place
+וִסְתָּהּ | וִסְתָּהּ | vessta | nom + suffixe | sa période (menstruelle) habituelle
+קְנָסָהּ | קְנָסָהּ | qenassa | nom + suffixe | son amende
+פְּגָמָהּ | פְּגָמָהּ | pegama | nom + suffixe | sa dépréciation
+קַבָּלָתָהּ | קַבָּלָתָהּ | qabbalata | nom + suffixe | sa réception / son acceptation
+מִיתָתָהּ מִיתָתָן | מִיתָתָהּ | mitata | nom + suffixe | sa mort / leur mort
+מֵרָטְבּוֹ | מֵרָטְבּוֹ | merotbo | locution | de son humidité
+הֶפְסֵדוֹ | הֶפְסֵדוֹ | hefsédo | nom + suffixe | sa perte
+פִּשְׁתָּנוֹ | פִּשְׁתָּנוֹ | pichtano | nom + suffixe | son lin
+לִקְרוֹבוֹ | לִקְרוֹבוֹ | liqrovo | locution | à son proche
+תְּבָעוֹ | תְּבָעוֹ | tevao | verbe + suffixe | il l'a réclamé
+חָטְמוֹ | חָטְמוֹ | khotmo | nom + suffixe | son nez
+הַהוֹרְגוֹ | הוֹרְגוֹ | hargo | participe + suffixe | celui qui le tue
+מַבְלִיעוֹ | מַבְלִיעוֹ | mavlio | participe + suffixe | celui qui l'absorbe
+הוֹפְכוֹ | הוֹפְכוֹ | hofkho | participe + suffixe | celui qui le retourne
+מֵרְחוֹ | מֵרְחוֹ | mérkho | verbe + suffixe | il l'a étalé
+קוֹלְפוֹ | קוֹלְפוֹ | qolfo | participe + suffixe | celui qui l'épluche
+צוֹבְרוֹ | צוֹבְרוֹ | tsovro | participe + suffixe | celui qui l'entasse
+נוֹקְבוֹ | נוֹקְבוֹ | noqvo | participe + suffixe | celui qui le perce
+מוֹרְקוֹ | מוֹרְקוֹ | morqo | participe + suffixe | celui qui le frotte / le nettoie
+שׁוֹטְפוֹ | שׁוֹטְפוֹ | chotfo | participe + suffixe | celui qui le rince
+בְּמַרְפְּקוֹ | בְּמַרְפְּקוֹ | bemarpeqo | locution | avec son coude
+גַּרְעִינָתוֹ | גַּרְעִינָתוֹ | garinato | nom + suffixe | son noyau
+בְּפֻנְדָּתוֹ | בְּפֻנְדָּתוֹ | befoundato | locution | dans sa ceinture / sa bourse
+אֵרְעוֹ | אֵרְעוֹ | érao | verbe + suffixe | lui est arrivé
+שֶׁעֲנָפָיו עֲנָפָיו | עֲנָפָיו | anafav | nom + suffixe | ses branches
+נֵרוֹתֶיהָ | נֵרוֹתֶיהָ | nérotéha | nom + suffixe | ses lampes
+אֶצְלֵנוּ | אֶצְלֵנוּ | etsléno | locution | chez nous / auprès de nous
+מַכְרִיעוֹ | מַכְרִיעוֹ | makhrio | participe + suffixe | celui qui le fait pencher
+רִסְּקָן | רִסְּקָן | rissqan | verbe + suffixe | il les a broyés
+נוֹשְׂאָן | נוֹשְׂאָן | nosan | participe + suffixe | celui qui les porte
+זְרָקָן | זְרָקָן | zeraqan | verbe + suffixe | il les a jetés
+הִקְטִירָן | הִקְטִירָן | hiqtiran | verbe + suffixe | il les a brûlés (sur l'autel)
+הוֹצִיאָן | הוֹצִיאָן | hotsian | verbe + suffixe | il les a fait sortir
+לַהֲבִיאָן | לַהֲבִיאָן | lahavian | verbe + suffixe | pour les apporter
+מַתִּירָן | מַתִּירָן | mattiran | participe + suffixe | celui qui les permet
+גְּמָרָן | גְּמָרָן | gemaran | verbe + suffixe | il les a terminés
+לִישָׁתָן | לִישָׁתָן | lichatan | nom + suffixe | leur pétrissage
+עֲרִיכָתָן | עֲרִיכָתָן | arikhatan | nom + suffixe | leur arrangement
+אֲפִיָּתָן | אֲפִיָּתָן | afiyatan | nom + suffixe | leur cuisson
+לְעֻמָּתָן | לְעֻמָּתָן | leoummatan | locution | en face d'elles
+פְּגִיעָתָן | פְּגִיעָתָן | pegiatan | nom + suffixe | leur atteinte
+חִבּוּרָן | חִבּוּרָן | khibbouran | nom + suffixe | leur jonction
+הַצָּדָן | צָדָן | tsadan | participe + suffixe | celui qui les chasse
+קְמָצָן | קְמָצָן | qematsan | verbe + suffixe | il les a pris en poignée
+מְנַגְּבָן | מְנַגְּבָן | menagvan | participe + suffixe | celui qui les essuie
+וַדָּאָן | וַדָּאָן | vadaan | nom + suffixe | leur certitude
+בְּגִדּוּלֵיהֶן גִּדּוּלֵיהֶן | גִּדּוּלֵיהֶן | guiddoulehén | nom + suffixe | leur croissance / leurs produits
+אֵמוּרֵיהֶן | אֵמוּרֵיהֶן | émourehén | nom + suffixe | leurs graisses sacrificielles
+לְאוֹכְלֵיהֶן | לְאוֹכְלֵיהֶן | leokhléhén | participe + suffixe | à ceux qui les mangent
+קַרְקְרוֹתֵיהֶן | קַרְקְרוֹתֵיהֶן | qarqerotéhén | nom + suffixe | leurs fonds
+דָּפְנוֹתֵיהֶן | דָּפְנוֹתֵיהֶן | dofnotéhén | nom + suffixe | leurs parois
 `;
     return { TEXT: TEXT };
 }));
