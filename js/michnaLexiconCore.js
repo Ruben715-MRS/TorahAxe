@@ -87,7 +87,7 @@
         var f = line.split('|').map(function (x) { return x.trim(); });
         if (f.length < 5) return;
         var e = {
-            id: 'm' + ENTRIES.length, michna: true, forms: f[0].split(/\s+/).map(norm).filter(Boolean), he: f[1], tr: f[2], pos: f[3],
+            id: 'm' + ENTRIES.length, michna: true, forms: f[0].split(/\s+/).map(norm).filter(function (k, i, all) { return k && all.indexOf(k) === i; }), he: f[1], tr: f[2], pos: f[3],
             fr: f[4].split(' / ').map(function (x) { return x.trim(); }).filter(Boolean), note: f[5] || null, root: null, level: 0
         };
         ENTRIES.push(e);

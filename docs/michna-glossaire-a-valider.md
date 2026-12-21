@@ -1,5 +1,19 @@
 # Glossaire de la Michna : mots à valider
 
+**Retour du rabbin (21/12/2026) sur la section A :** tous les mots de la section A sont validés (exacts ou acceptables). Corrections demandées et faites :
+
+- **עוֹבֵר** scindé en deux entrées : עוֹבֵר (« qui passe / traverse / transgresse ») et עֻבָּר (« fœtus / embryon »).
+- **תַּשְׁמִישׁ** : les deux sens (usage ; relations conjugales) sont donnés clairement.
+- **פָּסַק** : trois sens listés, avec la remarque Ketoubot.
+- **נִזְקַק** : glose reformulée (« a été amené à / a eu affaire à / a été tenu de »).
+- **טָעוּן** : « qui requiert / soumis à (un rite) » passe en premier, « chargé » en second, avec l'exemple de Menachot et Zevachim.
+- **הֶחְלִיט** et **הֵסִיט** : glose courte avec le traité. Entrée **הִסְגִּיר** (mettre en quarantaine) ajoutée à côté de הֶחְלִיט.
+- Section B (mots sans fiche) : choix approuvé. Les « objets de Kelim » et « gestes du Chabbat » peuvent rester au sens courant.
+
+Reste à faire côté code (demande du rabbin) : documenter, voire améliorer, les règles de recherche de la section A (écriture défective, pluriels en -ין, préfixes) ; elles sont décrites dans l'en-tête de `js/michnaLexiconCore.js`.
+
+---
+
 Note pour le développeur : ce fichier ne s'affiche jamais dans l'application. Il liste les entrées de `js/michnaLexiconData.js` dont le sens n'a pas été relu par un spécialiste, et les mots volontairement laissés sans fiche.
 
 ## A. Entrées ajoutées, mais dont le sens est à valider

@@ -52,7 +52,8 @@ test('glossaire de la Michna : chaque entrée est complète et aucune forme n\'e
             (by[f] = by[f] || []).push(e.he);
         });
     });
-    Object.keys(by).forEach(f => assert.strictEqual(new Set(by[f]).size, 1, 'forme ' + f + ' dans deux entrées : ' + by[f].join(' | ')));
+    // Une forme peut être dans deux entrées seulement pour deux mots différents (homographes voulus : עוֹבֵר « qui passe » et עֻבָּר « fœtus »).
+    Object.keys(by).forEach(f => assert.strictEqual(new Set(by[f]).size, by[f].length, 'forme ' + f + ' dans deux entrées du même mot : ' + by[f].join(' | ')));
 });
 
 test('glossaire de la Michna : sens donnés aux mots touchés', () => {
