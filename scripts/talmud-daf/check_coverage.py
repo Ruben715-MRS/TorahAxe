@@ -7,6 +7,7 @@ Sur l'imprimé, Rachi et Tossafot débordent d'une page à l'autre : un plan peu
 (e > n), ou laisser une partie de ses propres mots à une voisine (e < n, flux vide). Une page sans plan est affichée en reconstruction, avec
 les mots que ses voisines planifiées ne montrent pas (dafFallback, js/talmudCore.js). Un mot affiché deux fois ou nulle part vient donc de
 deux plans voisins qui ne coupent pas au même endroit, ou d'un plan qui laisse des mots qu'aucune page ne montre.
+Avec --reconcile, deux plans voisins qui coupent à quelques mots d'écart sont d'abord accordés (sur la lecture de leurs lignes de bord).
 Avec --prune, les plans en cause sont retirés un à un (du dossier donné), jusqu'à ce qu'il n'y ait plus d'erreur : mieux vaut la reconstruction
 qu'un mot perdu ou montré deux fois. Sans --prune, la liste des erreurs est affichée et le code de sortie vaut 1 s'il y en a.
 Seuls les plans au contrôle réussi (ok = 1) sont pris en compte ; les autres ne seraient pas livrés.
@@ -14,6 +15,7 @@ Seuls les plans au contrôle réussi (ok = 1) sont pris en compte ; les autres n
 import argparse, glob, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from analyze_page import page_tokens, ROOT
+import ocr_align
 
 
 def label(i):
@@ -83,9 +85,58 @@ def problems(n, plans):
     return out
 
 
+def reconcile(tractate, n, plans, d, maxgap=3):
+    """Deux plans voisins qui ne coupent pas au même endroit (à `maxgap` mots près) : on choisit une seule coupure, celle qui accorde le mieux
+    la dernière ligne lue de l'un et la première de l'autre avec nos mots (rapports <amoud>.rep.json d'analyze_page.py, dans le même dossier).
+    Seulement pour un flux sans tranches (champ o). Rend la liste des coupures changées ; les plans changés sont réécrits."""
+    equiv = ocr_align.load_equiv(); done = []
+    toks = {}
+    def words(s, k):
+        if (s, k) not in toks: toks[s, k] = [ocr_align.norm_text_word(w) for w, _ in page_tokens(s, tractate, k)]
+        return toks[s, k]
+    for k in sorted(plans):
+        if k + 1 not in plans: continue
+        rk, r1 = (os.path.join(d, label(x) + '.rep.json') for x in (k, k + 1))
+        if not (os.path.exists(rk) and os.path.exists(r1)): continue
+        rk, r1 = json.load(open(rk, encoding='utf-8')), json.load(open(r1, encoding='utf-8'))
+        for s in 'GRT':
+            A, B = plans[k]['streams'][s], plans[k + 1]['streams'][s]
+            la = [l for l in A['lines'] if l[4] != 2]; lb = [l for l in B['lines'] if l[4] != 2]
+            if 'o' in A or 'o' in B or not la or not lb or s not in rk or s not in r1: continue
+            nk = n[s][k]; E = A['e'] - nk; S = B['a']
+            if E == S or abs(E - S) > maxgap: continue
+            # réclame : au bas de la page, l'imprimé répète seul le premier mot de la page suivante (ex. מדסיפא au bas de 15a, Rachi). La dernière
+            # ligne de k ne porte alors que ce mot, que k+1 montre aussi : la réclame n'est pas reproduite, le mot reste en tête de k+1.
+            if S <= E - 1 and la[-1][3] - nk == E - 1 and len(la) > 1:
+                A['lines'].remove(la[-1]); la = la[:-1]; E -= 1; A['e'] = E + nk
+                done.append('%s %s|%s : réclame écartée' % (s, label(k), label(k + 1)))
+                for x in (k, k + 1):
+                    json.dump(plans[x], open(os.path.join(d, label(x) + '.json'), 'w'), separators=(',', ':'))
+                if E == S: continue
+            # mots en rangs de l'amoud k+1 (négatifs : fin de l'amoud k)
+            wk, w1 = words(s, k), words(s, k + 1)
+            W = lambda i, j: [wk[nk + x] if x < 0 else w1[x] for x in range(i, j) if -nk <= x < len(w1)]
+            first_last = la[-1][3] - nk; end_first = lb[1][3] if len(lb) > 1 else B['e']
+            qa = ocr_align.norm_ocr(rk[s][len(la) - 1]['lu'], ocr_align.script_of(s)); qb = ocr_align.norm_ocr(r1[s][0]['lu'], ocr_align.script_of(s))
+            eq = equiv[ocr_align.script_of(s)]
+            best = None
+            for b in range(min(E, S), max(E, S) + 1):
+                if b <= first_last or b >= end_first: continue
+                c = ocr_align._adist(qa, W(first_last, b), eq) + ocr_align._adist(qb, W(b, end_first), eq)
+                if best is None or c < best[0]: best = (c, b)
+            if not best: continue
+            b = best[1]
+            A['e'] = b + nk; B['a'] = b; lb[0][3] = b
+            done.append('%s %s|%s : %d et %d -> %d' % (s, label(k), label(k + 1), E, S, b))
+            for x in (k, k + 1):
+                json.dump(plans[x], open(os.path.join(d, label(x) + '.json'), 'w'), separators=(',', ':'))
+    return done
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('tractate'); ap.add_argument('dir', nargs='?'); ap.add_argument('--prune', action='store_true')
+    ap.add_argument('--reconcile', action='store_true', help='accorder d\'abord les coupures voisines décalées de quelques mots (rapports .rep.json requis)')
     a = ap.parse_args()
     d = a.dir or os.path.join(ROOT, 'data', 'talmud', 'daf', a.tractate)
     idx = json.load(open(os.path.join(ROOT, 'data', 'talmud', 'index.json'), encoding='utf-8'))
@@ -102,6 +153,8 @@ def main():
         if any(p['streams'][s]['n'] != n[s][k] for s in 'GRT'):
             print(lb, ': le plan ne correspond plus à nos textes (n)', file=sys.stderr); continue
         plans[k] = p
+    if a.reconcile:
+        for x in reconcile(a.tractate, n, plans, d): print('coupure accordée :', x, file=sys.stderr)
     dropped = []
     while True:
         pb = problems(n, plans)

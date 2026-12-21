@@ -17,7 +17,7 @@ Méthode :
    puis ajustement de chaque coupure sur les lettres lues et, en second, sur la largeur de la ligne.
 4. Contrôle : la part de lettres non concordantes, ligne par ligne, décide si le plan est livré (sinon, repli sur la reconstruction).
 5. D'une page à l'autre (check_coverage.py, sur tous les plans d'un traité) : chaque mot doit être affiché une fois et une seule.
-Chaîne complète pour un traité : fetch_scans.py (scans, hors dépôt), analyze_page.py sur chaque amoud, puis check_coverage.py --prune.
+Chaîne complète pour un traité : fetch_scans.py (scans, hors dépôt), analyze_page.py sur chaque amoud, puis check_coverage.py --reconcile --prune (dans le dossier des plans et des rapports --report).
 Dépendances : tesseract avec le modèle heb (paquets tesseract-ocr, tesseract-ocr-heb), numpy, scipy, opencv-python-headless, fonttools,
 brotli, edlib.
 """
@@ -515,6 +515,20 @@ def main():
     page = (num - start_num) * 2 + (0 if side == 'a' else 1) - (0 if a.start[-1] == 'a' else 1)
     im, ink = load(a.scan)
     lines, info = extract_lines(ink, side)
+    # titre courant (« כיצד מברכין פרק ששי ברכות », numéro de page) : la première bande d'encre du haut, dont la hauteur varie d'un scan à l'autre.
+    # Une ligne qui y tombe n'est pas du texte (ex. Berakhot 36b : une moitié du titre prise pour une ligne de Tossafot).
+    prof = ink[0:120, 330:640].sum(1); top = None
+    for y in range(len(prof)):
+        if prof[y] and top is None: top = y
+        if not prof[y] and top is not None:
+            if y - top >= 12: break
+            top = None
+    if top is not None and y - top >= 12:
+        def body(ls): return [l for l in ls if l[0] > y]
+        info['G'], info['left'], info['right'] = body(info['G']), body(info['left']), body(info['right'])
+        keep = [i for i, g in enumerate(info['groups']) if body(g)]
+        info['groups'] = [body(info['groups'][i]) for i in keep]; info['defaults'] = [info['defaults'][i] for i in keep]
+        lines = assemble(info, info['defaults'], side)
     frames = find_frames(im, ink, info['g'])
     def in_frame(l): return any(f[1] - 4 <= l[0] <= f[3] + 4 and l[1] >= f[0] - 10 and l[2] <= f[2] + 10 for f in frames)
     info['G'] = [l for l in info['G'] if not in_frame(l)]
@@ -557,6 +571,30 @@ def main():
             ls2 = assemble(info, alt, side); c2 = cost(ls2)
             print('bloc', i, 'défaut', sides[i], 'écart %.1f' % base_cost, 'inversé %.1f' % c2, file=sys.stderr)
             if c2 < base_cost - 0.5: sides, lines, base_cost = alt, ls2, c2
+    # en haut de page, les lignes larges de Rachi et de Tossafot (au-dessus de la Guémara) peuvent n'être séparées que par un blanc étroit : elles sont
+    # alors prises pour une ligne de Guémara, que la lecture ne reconnaît pas (ex. Berakhot 39a). Une telle ligne fausse en tête de la Guémara est
+    # recoupée à son plus grand blanc central, et ses deux moitiés rendues aux commentaires de leur côté (le contrôle de ces flux les juge ensuite).
+    moved = []
+    while lines['G']:
+        r = run('G', lines['G'])
+        if r['err'][0] <= TOL['G']: break
+        y, x0, x1 = (int(v) for v in lines['G'][0][:3]); lines['G'] = lines['G'][1:]
+        prof = ink[max(0, y - 6):y + 5, x0:x1].sum(0); w = x1 - x0; best = None; k = int(w * 0.25)
+        while k < int(w * 0.75):
+            if prof[k] == 0:
+                j = k
+                while j < w and prof[j] == 0: j += 1
+                if best is None or j - k > best[1] - best[0]: best = (k, j)
+                k = j
+            else: k += 1
+        if best and best[1] - best[0] >= 5:
+            moved.append(((y, x0, x0 + best[0]), (y, x0 + best[1], x1)))
+            print('ligne du haut prise pour la Guémara : rendue aux commentaires', file=sys.stderr)
+    if moved:
+        lft, rgt = ('T', 'R') if side == 'a' else ('R', 'T')
+        lines = dict(lines)
+        lines[lft] = sorted([list(a) for a, _ in moved] + [list(l) for l in lines[lft]], key=lambda t: (t[0], -t[2]))
+        lines[rgt] = sorted([list(b) for _, b in moved] + [list(l) for l in lines[rgt]], key=lambda t: (t[0], -t[2]))
     # un seul commentaire sur les deux côtés : quand l'un est court, l'imprimé le range sur une page voisine et l'autre occupe toute la place
     # (ex. Berakhot 6b : Rachi des deux côtés, les Tossafot de 6b sont sur 6a). On essaie de donner les deux côtés au même flux, dans les deux
     # ordres de lecture ; c'est retenu si ses lignes concordent bien mieux. Le flux vidé ne montre rien ici : check_coverage.py vérifie que
