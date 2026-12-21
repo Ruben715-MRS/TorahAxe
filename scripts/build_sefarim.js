@@ -135,6 +135,29 @@ const BOOKS = [
           'Sh\'lach': 'Chela’h', Korach: 'Kora’h', Chukat: '’Houkat', Balak: 'Balak', Pinchas: 'Pin’has', Matot: 'Matot', Vaetchanan: 'Vaét’hanan', Eikev: 'Ékev', Shoftim: 'Chofetim',
           'Ki Teitzei': 'Ki Tétsé', Vayeilech: 'Vayélekh', 'Ha\'Azinu': 'Haazinou', 'Idra Zuta': 'Idra Zouta', Addenda: 'Ajouts (Tossafot)', 'Volume I': 'Tome 1', 'Volume II': 'Tome 2',
           'Volume III': 'Tome 3' } },
+    // Le Midrach Rabba : dix livres de Sefaria (un par livre de la Torah et des cinq Méguilot) réunis en un seul, une partie par livre (les Méguilot ont une ouverture, « Pétichta », en plus de leurs chapitres).
+    { id: 'rabba', version: 'Midrash Rabbah -- TE', license: 'CC-BY-NC', fr: 'Midrach Rabba', he: 'מדרש רבה',
+      author: 'Anonymes, écoles de Terre d’Israël, du Ve au XIIe siècle selon les livres',
+      desc: 'Le grand midrach sur la Torah et les cinq Méguilot, les versets expliqués par les récits et les enseignements des Sages. Béréchit Rabba et Vayikra Rabba sont les plus anciens, Chémot, Bamidbar et Devarim Rabba plus tardifs.',
+      groups: [{ fr: 'La Torah', he: 'תורה' }, { fr: 'Les cinq Méguilot', he: 'חמש מגילות' }],
+      names: { Petichta: 'Pétichta (ouverture)' },
+      series: [
+          { title: 'Bereshit Rabbah', fr: 'Béréchit Rabba', group: 0 }, { title: 'Shemot Rabbah', fr: 'Chémot Rabba', group: 0 }, { title: 'Vayikra Rabbah', fr: 'Vayikra Rabba', group: 0 },
+          { title: 'Bamidbar Rabbah', fr: 'Bamidbar Rabba', group: 0 }, { title: 'Devarim Rabbah', fr: 'Devarim Rabba', group: 0 },
+          { title: 'Shir HaShirim Rabbah', fr: 'Chir HaChirim Rabba', group: 1 }, { title: 'Ruth Rabbah', fr: 'Routh Rabba', group: 1 }, { title: 'Eikhah Rabbah', fr: 'Eikha Rabba', group: 1 },
+          { title: 'Kohelet Rabbah', fr: 'Kohélet Rabba', group: 1 }, { title: 'Esther Rabbah', fr: 'Esther Rabba', group: 1 }] },
+    // Le Midrach Tan'houma, édition courante (Torat Emet, domaine public) : une partie par paracha, rangées par livre de la Torah.
+    { id: 'tanhouma', title: 'Midrash Tanchuma', version: 'Midrash Tanchuma -- Torat Emet', license: 'Public Domain', fr: 'Midrach Tan’houma', he: 'מדרש תנחומא',
+      author: 'École de Rabbi Tan’houma bar Aba, Terre d’Israël, entre le Ve et le IXe siècle',
+      desc: 'Le midrach sur la Torah, paracha après paracha, en sermons (simanim), la leçon de chaque portion hebdomadaire, ouverte par une question de loi ou un verset.',
+      sections: [{ fr: 'Béréchit', he: 'בראשית', n: 12 }, { fr: 'Chémot', he: 'שמות', n: 11 }, { fr: 'Vayikra', he: 'ויקרא', n: 10 }, { fr: 'Bamidbar', he: 'במדבר', n: 10 }, { fr: 'Devarim', he: 'דברים', n: 11 }],
+      names: { Bereshit: 'Béréchit', Noach: 'Noa’h', 'Lech Lecha': 'Lekh Lékha', Vayera: 'Vayéra', 'Chayei Sara': '’Hayé Sara', Toldot: 'Toldot', Vayetzei: 'Vayétsé', Vayishlach: 'Vayichla’h',
+          Vayeshev: 'Vayéchev', Miketz: 'Mikets', Vayigash: 'Vayigach', Vayechi: 'Vaye’hi', Shemot: 'Chémot', Vaera: 'Vaéra', Bo: 'Bo', Beshalach: 'Bechala’h', Yitro: 'Yitro',
+          Mishpatim: 'Michpatim', Terumah: 'Téroumah', Tetzaveh: 'Tétsavé', 'Ki Tisa': 'Ki Tissa', Vayakhel: 'Vayak’hel', Pekudei: 'Pékoudé', Vayikra: 'Vayikra', Tzav: 'Tsav',
+          Shmini: 'Chémini', Tazria: 'Tazria', Metzora: 'Metsora', 'Achrei Mot': 'A’haré Mot', Kedoshim: 'Kédochim', Emor: 'Émor', Behar: 'Béhar', Bechukotai: 'Be’houkotaï',
+          Bamidbar: 'Bamidbar', Nasso: 'Nasso', "Beha'alotcha": 'Behaalotékha', "Sh'lach": 'Chela’h', Korach: 'Kora’h', Chukat: '’Houkat', Balak: 'Balak', Pinchas: 'Pin’has',
+          Matot: 'Matot', Vaetchanan: 'Vaét’hanan', Eikev: 'Ékev', Shoftim: 'Chofetim', 'Ki Teitzei': 'Ki Tétsé', 'Ki Tavo': 'Ki Tavo', Nitzavim: 'Nitsavim', Vayeilech: 'Vayélekh',
+          "Ha'Azinu": 'Haazinou', "V'Zot HaBerachah": 'Vézot HaBéra’kha', Masei: 'Massé', Mattot: 'Matot', "Re'eh": 'Réé', Devarim: 'Devarim', Tavo: 'Ki Tavo' } },
     { id: 'iggeret-haramban', title: 'Iggeret HaRamban', version: 'HeWiki', license: 'CC-BY-SA', fr: 'Iguéret HaRamban', he: 'אגרת הרמב״ן',
       author: 'Rabbi Moché ben Na’hman (Nahmanide), XIIIe siècle', desc: 'La lettre du Ramban à son fils : parler avec douceur, fuir la colère, cultiver l’humilité.', names: {} }
 ];
@@ -232,7 +255,7 @@ async function buildBook(book) {
         const want = (book.versions && book.versions[leaf.trail[0]]) || { version: book.version, license: book.license };
         if (!loaded[want.version]) loaded[want.version] = await loadVersion(book, want);
         const data = loaded[want.version];
-        const name = 'Sefaria : ' + data.versionTitle;
+        const name = 'Sefaria\u00a0: ' + data.versionTitle;
         let src = sources.findIndex(x => x.name === name);
         if (src < 0) { sources.push({ name: name, license: data.license, url: data.versionSource || '' }); src = sources.length - 1; }
         return { data: data, src: src };
@@ -247,7 +270,11 @@ async function buildBook(book) {
     fs.mkdirSync(dir, { recursive: true });
     list.forEach((leaf, k) => {
         let g = -1;
-        if (leaf.group) {
+        if (book.sections) {
+            let upto = 0;
+            g = book.sections.findIndex(x => k < (upto += x.n));
+            if (g < 0) throw new Error(book.id + ' : plus de parties que de sections.');
+        } else if (leaf.group) {
             g = groups.findIndex(x => x.node === leaf.group);
             if (g < 0) { groups.push({ node: leaf.group, fr: nameOf(book, leaf.group), he: heTitle(leaf.group) }); g = groups.length - 1; }
         }
@@ -276,7 +303,38 @@ async function buildBook(book) {
     if (Object.keys(daily.regular).length) fs.writeFileSync(path.join(dir, 'daily.json'), JSON.stringify(Object.assign({ v: 1 }, daily)));
     const out = { id: book.id, fr: book.fr, he: book.he, author: book.author, desc: book.desc, source: sources[0] };
     if (sources.length > 1) out.sources = sources;
-    return Object.assign(out, { groups: groups.map(x => ({ fr: x.fr, he: x.he })), parts: parts });
+    return Object.assign(out, { groups: book.sections ? book.sections.map(x => ({ fr: x.fr, he: x.he })) : groups.map(x => ({ fr: x.fr, he: x.he })), parts: parts });
+}
+
+// Un livre fait de plusieurs livres de Sefaria (le Midrach Rabba) : une partie par feuille de chacun, rangée dans le groupe de son livre.
+async function buildSeries(book) {
+    const dir = path.join(DIR, book.id);
+    fs.rmSync(dir, { recursive: true, force: true });
+    fs.mkdirSync(dir, { recursive: true });
+    const parts = [];
+    const sources = [];
+    for (const entry of book.series) {
+        const sub = { id: book.id, title: entry.title, version: book.version, license: book.license };
+        const data = await loadVersion(sub, sub);
+        const index = await getJson(API + '/api/v2/raw/index/' + encodeURIComponent(entry.title));
+        const name = 'Sefaria\u00a0: ' + data.versionTitle;
+        let src = sources.findIndex(x => x.name === name);
+        if (src < 0) { sources.push({ name: name, license: data.license, url: data.versionSource || '' }); src = sources.length - 1; }
+        leaves(index.schema, [], null, []).forEach(leaf => {
+            const raw = pick(data.text, leaf.trail, leaf.ranks);
+            if (raw === undefined) throw new Error(entry.title + ' : pas de texte pour « ' + leaf.trail.join(' › ') + ' ».');
+            const chapters = toChapters(raw, leaf.node.depth).map(ch => ch.map(clean));
+            const id = 'p' + (parts.length + 1);
+            const heBook = (index.heTitle || heTitle(index.schema));
+            const own = leaf.trail.length && !leaf.node.default ? nameOf(book, leaf.node) : '';
+            parts.push({ id: id, fr: own ? entry.fr + ' · ' + own : entry.fr, he: own ? heBook + ' · ' + heTitle(leaf.node) : heBook, group: entry.group,
+                unit: leaf.node.depth === 1 ? '' : (UNITS[(leaf.node.sectionNames || [])[0]] || 'chapitre'), chapters: chapters.map(ch => ch.length) });
+            fs.writeFileSync(path.join(dir, id + '.json'), JSON.stringify({ v: 1, book: book.id, part: id, chapters: chapters }));
+        });
+        process.stdout.write('.');
+    }
+    process.stdout.write('\n');
+    return { id: book.id, fr: book.fr, he: book.he, author: book.author, desc: book.desc, source: sources[0], sources: sources, groups: book.groups, parts: parts };
 }
 
 // Le Michné Torah : un livre par partie sur Sefaria, réunies ici en un seul, rangé en quinze groupes.
@@ -334,7 +392,7 @@ async function main() {
             continue;
         }
         process.stdout.write(book.id + ' ');
-        const built = book.mt ? await buildMishnehTorah(book) : await buildBook(book);
+        const built = book.mt ? await buildMishnehTorah(book) : book.series ? await buildSeries(book) : await buildBook(book);
         const n = built.parts.reduce((s, p) => s + p.chapters.reduce((a, b) => a + b, 0), 0);
         console.log(built.parts.length + ' parties, ' + n + ' paragraphes');
         out.push(built);

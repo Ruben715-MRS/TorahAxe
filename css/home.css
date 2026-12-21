@@ -943,7 +943,9 @@ div.home-card:active { background: var(--surface); }
 .sef-section { margin: 8px 0 0; font-size: 15px; font-weight: 700; color: var(--text-dark); }
 .sef-row-arrow { font-size: 22px; opacity: 0.6; }
 /* La Bibliothèque : recherche, pastilles des rayons, titres des rayons, couvertures en grille. */
-.sef-search { margin: 0; }
+.sef-search { display: flex; align-items: center; gap: 8px; margin: 0; max-width: none; }
+.sef-search .search-bar { flex: 1 1 0; min-width: 0; }
+.sef-all { min-height: 44px; padding-inline: 18px; box-shadow: var(--card-shadow); }
 .sef-shelves { display: flex; flex-direction: column; gap: 12px; }
 .sef-chips { display: flex; gap: 8px; overflow-x: auto; margin-inline: -16px; padding: 2px 16px 4px; scrollbar-width: none; }
 .sef-chips::-webkit-scrollbar { display: none; }
@@ -955,11 +957,13 @@ div.home-card:active { background: var(--surface); }
 .sef-shelf-head[data-shelf="halakha"] { --shelf: #3bb3a5; }
 .sef-shelf-head[data-shelf="moussar"] { --shelf: #e08a5f; }
 .sef-shelf-head[data-shelf="pensee"] { --shelf: #8fb0d0; }
+.sef-shelf-head[data-shelf="midrash"] { --shelf: #d98fb0; }
 :root:not([data-theme="dark"]) .sef-shelf-head { --shelf: #8a5a00; }
 :root:not([data-theme="dark"]) .sef-shelf-head[data-shelf="textes"] { --shelf: #6d3fa0; }
 :root:not([data-theme="dark"]) .sef-shelf-head[data-shelf="halakha"] { --shelf: #0f766e; }
 :root:not([data-theme="dark"]) .sef-shelf-head[data-shelf="moussar"] { --shelf: #b4532a; }
 :root:not([data-theme="dark"]) .sef-shelf-head[data-shelf="pensee"] { --shelf: #3f5f7f; }
+:root:not([data-theme="dark"]) .sef-shelf-head[data-shelf="midrash"] { --shelf: #9a3d68; }
 .sef-shelf-head h3 { margin: 0; font-size: 19px; font-weight: 800; color: var(--text-dark); }
 .sef-shelf-he { font-family: var(--home-heb); font-size: 18px; font-weight: 700; color: var(--shelf); }
 .sef-shelf-head small { margin-inline-start: auto; font-size: 12.5px; color: var(--muted-text); }
