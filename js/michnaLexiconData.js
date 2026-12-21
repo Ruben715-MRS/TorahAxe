@@ -151,7 +151,7 @@
 שפוע שיפוע | שִׁפּוּעַ | chippoua | nom | pente / inclinaison
 אויר אוירה אוירו | אֲוִיר | avir | nom | air / espace libre
 עדשה עדשות | עֲדָשָׁה | adacha | nom | lentille | Mesure de la Michna (la grosseur d'une lentille).
-הסיט הסיטו הסיטן להסיטן הסיטה מסיט | הֵסִיט | hessit | verbe | il a déplacé / il a remué
+הסיט הסיטו הסיטן להסיטן הסיטה מסיט | הֵסִיט | hessit | verbe | il a déplacé / il a remué | Kelim, Oholot : déplacer une impureté en la touchant ou en la remuant (terme technique).
 # Métiers et personnes
 נחתום נחתומים נחתומין | נַחְתּוֹם | nakhtom | nom | boulanger
 נפח נפחים נפחין | נַפָּח | naffakh | nom | forgeron
@@ -247,7 +247,7 @@
 נעילה נעילת | נְעִילָה | ne'ila | nom | fermeture / dernière prière du jour (Neïla)
 לולב לולבו לולבי לולביהן לולביהם לולבים | לוּלָב | loulav | nom | loulav (branche de palmier)
 כת כתות | כַּת | kat | nom | groupe / compagnie (de convives)
-נזקק נזקקה נזקקו | נִזְקַק | nizqaq | verbe | a été astreint / a eu à faire (à)
+נזקק נזקקה נזקקו | נִזְקַק | nizqaq | verbe | a été amené à / a eu affaire à / a été tenu de | Le sens exact dépend du contexte (Negaim, Nazir).
 אבטינס | אַבְטִינָס | avtinas | nom propre | Avtinas (famille chargée de préparer l'encens du Temple)
 חוניו | חוֹנִיּוֹ | khoniyo | nom propre | Honio (Onias), fils de Chimon le Juste
 # Nourriture et agriculture
@@ -281,7 +281,7 @@
 נתכוון נתכוונה נתכוונו נתכוונת מתכוון מתכוונין מתכוונים מתכוונת | נִתְכַּוֵּן | nitkavén | verbe | il a eu l'intention de / il a visé
 נוהג נוהגת נוהגין נוהגים נוהגות | נוֹהֵג | noheg | participe | qui est en usage / qui s'applique / qui est pratiqué
 מעכב מעכבת מעכבין מעכבים מעכבות | מְעַכֵּב | me'akkév | participe | qui retient / qui empêche | Se dit de ce dont l'absence empêche l'accomplissement valide d'un rite.
-טעון טעונה טעונים טעונין טעונות | טָעוּן | ta'oun | adjectif | chargé / qui requiert (un rite)
+טעון טעונה טעונים טעונין טעונות | טָעוּן | ta'oun | adjectif | qui requiert / soumis à (un rite) / chargé | Menachot, Zevachim : « טְעוּנָה הַגָּשָׁה » : qui requiert l'approche de l'autel.
 מצינו מצאנו | מָצִינוּ | matsinou | verbe | nous avons trouvé / nous trouvons que
 הדיוט הדיוטות | הֶדְיוֹט | hedyot | nom | simple particulier (non-prêtre, non-spécialiste)
 נעשה נעשית נעשים נעשין נעשו | נַעֲשֶׂה | na'assé | verbe | est fait / devient
@@ -301,7 +301,8 @@
 חובה חובתן חובתו חובתה חובתם חובות | חוֹבָה | khova | nom | obligation / dette
 פרצה פרצות | פִּרְצָה | pirtsa | nom | brèche
 פשיון פסיון | פִּשְׂיוֹן | pissyon | nom | extension / propagation (de la tache)
-החליט החליטו להחליט מחליט מחליטין | הֶחְלִיט | hekhlit | verbe | il a déclaré définitivement impur (une tache de lèpre)
+החליט החליטו להחליט מחליט מחליטין | הֶחְלִיט | hekhlit | verbe | il a déclaré définitivement impur (une tache de lèpre) | Negaim : le prêtre tranche. À distinguer de הִסְגִּיר, mettre en quarantaine.
+הסגיר הסגירו להסגיר מסגיר מסגירין | הִסְגִּיר | hisguir | verbe | il a mis en quarantaine / il a enfermé pour observation | Negaim : le prêtre isole la personne atteinte pendant sept jours.
 פושה פושין פושים | פּוֹשֶׂה | poché | participe | qui s'étend / qui se propage
 נקרח נקרחו נקרחה | נִקְרַח | niqrakh | verbe | est devenu chauve / dégarni
 וסת וסתות | וֶסֶת | vését | nom | cycle (menstruel) / période fixée
@@ -321,7 +322,7 @@
 מקצת מקצתו מקצתן מקצתה מקצתם | מִקְצָת | miqtsat | nom | une partie / une portion
 ראשונות ראשונים | רִאשׁוֹן | richon | adjectif | premier
 לילי לילות | לַיְלָה | layla | nom | nuit | « בְּלֵילֵי » : dans les nuits de.
-שעתן שעתם שעתה שעתו | שָׁעָה | cha'a | nom | heure / moment
+שעתן שעתם | שָׁעָה | cha'a | nom | heure / moment
 רשות רשותה רשותו רשותן רשותם רשויות | רְשׁוּת | reshout | nom | autorisation / domaine / pouvoir
 מצותן מצותו מצותה מצותם מצוותן | מִצְוָה | mitsva | nom | commandement / précepte
 # Actions et gestes
@@ -348,7 +349,8 @@
 מגלגל מגלגלין מגלגלים מגלגלת | מְגַלְגֵּל | megalgél | participe | qui roule / qui fait rouler
 רוכב רוכבת רוכבין רוכבים | רוֹכֵב | rokhév | participe | qui monte (à cheval, sur une bête)
 רוצה רוצים רוצין רוצות | רוֹצֶה | rotsé | participe | qui veut / qui désire
-עובר עוברת עוברין עוברים עוברות | עוֹבֵר | ovér | participe | qui passe / qui traverse / qui transgresse | Aussi : le fœtus (עֻבָּר).
+עובר עוברת עוברין עוברים עוברות | עוֹבֵר | ovér | participe | qui passe / qui traverse / qui transgresse
+עובר עוברו עוברה עוברי עוברים עובריהן | עֻבָּר | oubbar | nom | fœtus / embryon
 נזון ניזון נזונת ניזונת נזונות ניזונות נזונים ניזונים יזונו | נִזּוֹן | nizon | verbe | est nourri / est entretenu (aux frais de)
 מעוברת מעוברות נתעברה נתעברו | מְעֻבֶּרֶת | me'oubérét | adjectif | enceinte | « נִתְעַבְּרָה » : elle est devenue enceinte.
 אטל | אֶטֹּל | étol | verbe (futur) | je prendrai / que je prenne
@@ -364,7 +366,7 @@
 נסתפג נסתפגה נסתפגו | נִסְתַּפֵּג | nistapég | verbe | s'est essuyé / s'est séché
 נתלש נתלשה נתלשו | נִתְלַשׁ | nitlach | verbe | a été arraché
 מזג מזגו מזגה מזיגה | מָזַג | mazag | verbe | il a mélangé (du vin avec de l'eau)
-פסק פסקה פסקו פוסק פוסקין פוסקים | פָּסַק | pasaq | verbe | il a fixé / il a décidé / il a interrompu
+פסק פסקה פסקו פוסק פוסקין פוסקים | פָּסַק | pasaq | verbe | il a fixé (une somme) / il a décidé / il a interrompu | Trois sens selon le contexte (Ketoubot : fixer une somme).
 נפרד נפרדה נפרדו | נִפְרַד | nifrad | verbe | s'est séparé
 # Personnes nommées
 עקביא | עֲקַבְיָא | akavya | nom propre | Akavya (ben Mahalalel), sage de la Michna
@@ -422,7 +424,7 @@
 טובל טובלין טובלים טובלת | טוֹבֵל | tovél | participe | qui s'immerge (dans le bain rituel)
 גרגיר גרגרים | גַּרְגִּיר | gargir | nom | grain
 לבונה לבונתה לבונתו לבונת | לְבוֹנָה | levona | nom | encens
-תשמיש תשמישו תשמישה תשמישי תשמישן | תַּשְׁמִישׁ | tachmich | nom | usage / emploi (aussi : relations conjugales)
+תשמיש תשמישו תשמישה תשמישי תשמישן | תַּשְׁמִישׁ | tachmich | nom | usage / emploi / relations conjugales | Deux sens selon le contexte : l'usage d'un objet, ou les relations conjugales.
 תקרה תקרות | תִּקְרָה | tiqra | nom | plafond / poutre de toit
 שטף שטפה שטפו | שָׁטַף | chataf | verbe | il a rincé / il a emporté (par un courant)
 הטביל הטבילה הטבילו מטביל מטבילן מטבילין מטבילים | הִטְבִּיל | hitbil | verbe | il a immergé
