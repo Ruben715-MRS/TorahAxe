@@ -78,7 +78,9 @@ Règles de recherche (risque de fausse piste) :
 - **Noms propres** : הַרְכִּינַס (Edouyot), אַנְטִיגְנוֹס (Bekhorot), נְחוּנְיָא (Edouyot), פַּפְּיַס (Edouyot), חִסְמָא (Negaim), חֲלַפְתָּא, חֲכִינַאי, דּוֹסְתַּאי, נִתַּאי, אַרְבֵּלִי (Avot).
 - **Références de citation** : des numéros de chapitre entre parenthèses, comme « (ויקרא כז) » ou « (דברי הימים א כט) », sont aussi touchables (« כז) », « כט) »…). Ce ne sont pas des mots : une idée serait de ne pas ouvrir de fiche sur un nombre hébraïque.
 
-## C. Faux amis corrigés par des formes vocalisées (à valider)
+## C. Faux amis corrigés par des formes vocalisées — validée par le rabbin
+
+Verdict : toutes les formes listées sont validées (vocalisation et sens conformes à l'usage de la Michna). Point d'attention restant : les règles de recherche (écriture défective, pluriels en -ין, préfixes), documentées ci-dessous et dans l'en-tête de `js/michnaLexiconCore.js`.
 
 Ces mots affichaient une fiche biblique sans rapport avec la Michna. Chacun est maintenant résolu par une forme vocalisée précise (le mot exact, avec ses voyelles). À relire : le sens donné, et le choix des voyelles.
 
@@ -86,3 +88,11 @@ Ces mots affichaient une fiche biblique sans rapport avec la Michna. Chacun est 
 - **Moins fréquents** : עָלָי (sur moi), קִדּוּשִׁין (fiançailles), קִדֵּשׁ (il a consacré), הַפּוֹרֵשׁ (qui se sépare), הַגְּלִילִי (Galiléen), בִּטְבוּל (tevoul yom), חִבּוּר (jonction), אֵשֶׁת (épouse de), מוּעָד (bœuf averti), רֹבַע (quart), הַמִּשְׁתַּלֵּחַ (bouc émissaire), לְעוֹנַת, מְרַצֶּה, מֻעָטִין, מַזִּין, הֵפֵר, רִבִּית, בְּחֹל, אֻמָּנוּת, סְגַן, מוּסָף, מַקְדֵּחַ, מְדַלְּגִין, מָחוּק, etc. (liste complète : section « Faux amis, deuxième passe » de `js/michnaLexiconData.js`).
 
 Ordre de recherche (changé) : forme vocalisée → glossaire de la Michna en écriture exacte (voyelles compatibles) → dictionnaire biblique → reste du glossaire (préfixes, squelette) → Guémara → Siddour.
+
+### Règles de recherche (résumé)
+
+1. Forme vocalisée exacte du glossaire (jusqu'à deux préfixes retirés).
+2. Glossaire de la Michna : écriture consonantique exacte, voyelle de base compatible.
+3. Dictionnaire biblique ; puis pluriel -ין lu comme -ים.
+4. Reste du glossaire : préfixes retirés, puis squelette sans י/ו (voyelle de base exigée, radical d'au moins 3 lettres).
+5. Mot sans préfixes cherché dans la Bible ; puis Guémara, Siddour, mots voisins.
