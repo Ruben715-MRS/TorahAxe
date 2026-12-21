@@ -165,13 +165,16 @@ def main():
             print('%s %s : %d mot(s) (%d..%d) affiché(s) %d fois ; plans en cause : %s'
                   % (s, label(k), len(ii), min(ii), max(ii), c, ', '.join(label(x) for x in cause) or 'aucun'), file=sys.stderr)
         if not a.prune: sys.exit(1)
-        # un plan à la fois : celui qui est en cause dans le plus de mots fautifs ; la reconstruction de sa page s'adapte alors à ses voisines,
-        # ce qui suffit souvent à lever l'erreur sans retirer l'autre plan
-        blame = {}
-        for *_, cause in pb:
-            for x in cause: blame[x] = blame.get(x, 0) + 1
-        if not blame: sys.exit('erreurs sans plan en cause : textes à vérifier')
-        k = max(sorted(blame), key=lambda x: blame[x])
+        # un plan à la fois. Pour la première erreur, on essaie de retirer chacun des plans en cause, et on garde le retrait qui laisse le moins
+        # de mots fautifs en tout : la reconstruction de sa page s'adapte alors à ses voisines, ce qui suffit souvent à lever l'erreur sans retirer
+        # l'autre plan (qui, lui, était juste)
+        first = next((e for e in pb if e[4]), None)
+        cands = first[4] if first else None
+        if not cands: sys.exit('erreurs sans plan en cause : textes à vérifier')
+        def left_after(x):
+            rest = {y: v for y, v in plans.items() if y != x}
+            return len(problems(n, rest))
+        k = min(cands, key=lambda x: (left_after(x), x != first[1], x))     # à égalité : le plan de la page dont les mots sont en faute
         del plans[k]; dropped.append(label(k))
         os.remove(os.path.join(d, label(k) + '.json'))
     print('plans gardés : %d ; retirés : %s' % (len(plans), ', '.join(dropped) or 'aucun'))
