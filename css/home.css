@@ -946,6 +946,9 @@ div.home-card:active { background: var(--surface); }
 .sef-search { display: flex; align-items: center; gap: 8px; margin: 0; max-width: none; }
 .sef-search .search-bar { flex: 1 1 0; min-width: 0; }
 .sef-all { min-height: 44px; padding-inline: 18px; box-shadow: var(--card-shadow); }
+.sef-halakha { margin: 14px 0 4px; font-size: 13px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted-text); }
+.sef-daf { display: inline-block; font-size: 0.6em; color: var(--muted-text); unicode-bidi: isolate; }
+.sef-fr { direction: ltr; text-align: left; margin: 4px 0 12px; }
 .sef-shelves { display: flex; flex-direction: column; gap: 12px; }
 .sef-chips { display: flex; gap: 8px; overflow-x: auto; margin-inline: -16px; padding: 2px 16px 4px; scrollbar-width: none; }
 .sef-chips::-webkit-scrollbar { display: none; }

@@ -2,6 +2,703 @@
  "v": 1,
  "books": [
   {
+   "id": "yerouchalmi",
+   "fr": "Talmud de Jérusalem",
+   "he": "תלמוד ירושלמי",
+   "author": "Les amoraïm de Terre d’Israël, IVe siècle",
+   "desc": "Le Talmud Yerouchalmi : la Guémara de Terre d’Israël, sur 39 traités de la Michna, plus concise que celle de Babylone, avec la traduction française de Moïse Schwab (XIXe siècle).",
+   "source": {
+    "name": "Sefaria : The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+    "license": "CC-BY",
+    "url": "https://www.nli.org.il/he/books/NNL_ALEPH001901012/NLI"
+   },
+   "sources": [
+    {
+     "name": "Sefaria : The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+     "license": "CC-BY",
+     "url": "https://www.nli.org.il/he/books/NNL_ALEPH001901012/NLI"
+    },
+    {
+     "name": "Sefaria : Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890",
+     "license": "Public Domain",
+     "url": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI"
+    }
+   ],
+   "translation": true,
+   "groups": [
+    {
+     "fr": "Zeraïm",
+     "he": "סדר זרעים"
+    },
+    {
+     "fr": "Moëd",
+     "he": "סדר מועד"
+    },
+    {
+     "fr": "Nachim",
+     "he": "סדר נשים"
+    },
+    {
+     "fr": "Nezikin",
+     "he": "סדר נזיקין"
+    },
+    {
+     "fr": "Taharot",
+     "he": "סדר טהרות"
+    }
+   ],
+   "parts": [
+    {
+     "id": "p1",
+     "fr": "Berakhot",
+     "he": "ברכות",
+     "group": 0,
+     "unit": "chapitre",
+     "chapters": [
+      88,
+      94,
+      82,
+      83,
+      60,
+      53,
+      40,
+      61,
+      94
+     ]
+    },
+    {
+     "id": "p2",
+     "fr": "Péa",
+     "he": "פאה",
+     "group": 0,
+     "unit": "chapitre",
+     "chapters": [
+      80,
+      38,
+      46,
+      44,
+      34,
+      48,
+      58,
+      54
+     ]
+    },
+    {
+     "id": "p3",
+     "fr": "Demaï",
+     "he": "דמאי",
+     "group": 0,
+     "unit": "chapitre",
+     "chapters": [
+      55,
+      44,
+      38,
+      28,
+      43,
+      50,
+      42
+     ]
+    },
+    {
+     "id": "p4",
+     "fr": "Kilayim",
+     "he": "כלאים",
+     "group": 0,
+     "unit": "chapitre",
+     "chapters": [
+      42,
+      46,
+      33,
+      30,
+      32,
+      23,
+      31,
+      33,
+      52
+     ]
+    },
+    {
+     "id": "p5",
+     "fr": "Chevi’it",
+     "he": "שביעית",
+     "group": 0,
+     "unit": "chapitre",
+     "chapters": [
+      30,
+      45,
+      37,
+      46,
+      33,
+      41,
+      25,
+      43,
+      46,
+      44
+     ]
+    },
+    {
+     "id": "p6",
+     "fr": "Térouma",
+     "he": "תרומות",
+     "group": 0,
+     "unit": "chapitre",
+     "chapters": [
+      45,
+      32,
+      34,
+      48,
+      26,
+      21,
+      27,
+      70,
+      30,
+      41,
+      44
+     ]
+    },
+    {
+     "id": "p7",
+     "fr": "Maasserot",
+     "he": "מעשרות",
+     "group": 0,
+     "unit": "chapitre",
+     "chapters": [
+      49,
+      37,
+      41,
+      28,
+      31
+     ]
+    },
+    {
+     "id": "p8",
+     "fr": "Maasser Chéni",
+     "he": "מעשר שני",
+     "group": 0,
+     "unit": "chapitre",
+     "chapters": [
+      37,
+      39,
+      41,
+      52,
+      72
+     ]
+    },
+    {
+     "id": "p9",
+     "fr": "Halla",
+     "he": "חלה",
+     "group": 0,
+     "unit": "chapitre",
+     "chapters": [
+      69,
+      31,
+      34,
+      45
+     ]
+    },
+    {
+     "id": "p10",
+     "fr": "Orla",
+     "he": "ערלה",
+     "group": 0,
+     "unit": "chapitre",
+     "chapters": [
+      65,
+      62,
+      49
+     ]
+    },
+    {
+     "id": "p11",
+     "fr": "Bikourim",
+     "he": "ביכורים",
+     "group": 0,
+     "unit": "chapitre",
+     "chapters": [
+      47,
+      52,
+      44
+     ]
+    },
+    {
+     "id": "p12",
+     "fr": "Chabbat",
+     "he": "שבת",
+     "group": 1,
+     "unit": "chapitre",
+     "chapters": [
+      100,
+      65,
+      60,
+      24,
+      24,
+      62,
+      79,
+      43,
+      31,
+      18,
+      28,
+      26,
+      20,
+      32,
+      13,
+      40,
+      23,
+      18,
+      30,
+      17,
+      3,
+      6,
+      5,
+      5
+     ]
+    },
+    {
+     "id": "p13",
+     "fr": "Erouvin",
+     "he": "עירובין",
+     "group": 1,
+     "unit": "chapitre",
+     "chapters": [
+      69,
+      32,
+      45,
+      28,
+      44,
+      44,
+      34,
+      35,
+      24,
+      60
+     ]
+    },
+    {
+     "id": "p14",
+     "fr": "Pessahim",
+     "he": "פסחים",
+     "group": 1,
+     "unit": "chapitre",
+     "chapters": [
+      56,
+      65,
+      49,
+      46,
+      59,
+      43,
+      74,
+      39,
+      45,
+      39
+     ]
+    },
+    {
+     "id": "p15",
+     "fr": "Chekalim",
+     "he": "שקלים",
+     "group": 1,
+     "unit": "chapitre",
+     "chapters": [
+      35,
+      28,
+      20,
+      26,
+      42,
+      33,
+      25,
+      17
+     ]
+    },
+    {
+     "id": "p16",
+     "fr": "Yoma",
+     "he": "יומא",
+     "group": 1,
+     "unit": "chapitre",
+     "chapters": [
+      56,
+      35,
+      56,
+      42,
+      53,
+      43,
+      19,
+      58
+     ]
+    },
+    {
+     "id": "p17",
+     "fr": "Souccah",
+     "he": "סוכה",
+     "group": 1,
+     "unit": "chapitre",
+     "chapters": [
+      51,
+      34,
+      46,
+      33,
+      41
+     ]
+    },
+    {
+     "id": "p18",
+     "fr": "Bétsa",
+     "he": "ביצה",
+     "group": 1,
+     "unit": "chapitre",
+     "chapters": [
+      51,
+      40,
+      29,
+      37,
+      38
+     ]
+    },
+    {
+     "id": "p19",
+     "fr": "Roch Hachana",
+     "he": "ראש השנה",
+     "group": 1,
+     "unit": "chapitre",
+     "chapters": [
+      49,
+      37,
+      37,
+      37
+     ]
+    },
+    {
+     "id": "p20",
+     "fr": "Ta’anit",
+     "he": "תענית",
+     "group": 1,
+     "unit": "chapitre",
+     "chapters": [
+      59,
+      65,
+      48,
+      73
+     ]
+    },
+    {
+     "id": "p21",
+     "fr": "Méguila",
+     "he": "מגילה",
+     "group": 1,
+     "unit": "chapitre",
+     "chapters": [
+      101,
+      34,
+      37,
+      60
+     ]
+    },
+    {
+     "id": "p22",
+     "fr": "Moëd Katan",
+     "he": "מועד קטן",
+     "group": 1,
+     "unit": "chapitre",
+     "chapters": [
+      47,
+      23,
+      91
+     ]
+    },
+    {
+     "id": "p23",
+     "fr": "Haguiga",
+     "he": "חגיגה",
+     "group": 1,
+     "unit": "chapitre",
+     "chapters": [
+      55,
+      45,
+      49
+     ]
+    },
+    {
+     "id": "p24",
+     "fr": "Yevamot",
+     "he": "יבמות",
+     "group": 2,
+     "unit": "chapitre",
+     "chapters": [
+      54,
+      47,
+      42,
+      57,
+      26,
+      30,
+      31,
+      52,
+      25,
+      49,
+      42,
+      40,
+      54,
+      18,
+      38,
+      33
+     ]
+    },
+    {
+     "id": "p25",
+     "fr": "Ketoubot",
+     "he": "כתובות",
+     "group": 2,
+     "unit": "chapitre",
+     "chapters": [
+      56,
+      50,
+      45,
+      62,
+      45,
+      24,
+      34,
+      29,
+      48,
+      21,
+      31,
+      30,
+      41
+     ]
+    },
+    {
+     "id": "p26",
+     "fr": "Nedarim",
+     "he": "נדרים",
+     "group": 2,
+     "unit": "chapitre",
+     "chapters": [
+      34,
+      16,
+      35,
+      33,
+      22,
+      46,
+      30,
+      29,
+      28,
+      32,
+      41
+     ]
+    },
+    {
+     "id": "p27",
+     "fr": "Nazir",
+     "he": "נזיר",
+     "group": 2,
+     "unit": "chapitre",
+     "chapters": [
+      30,
+      33,
+      21,
+      34,
+      26,
+      59,
+      42,
+      25,
+      35
+     ]
+    },
+    {
+     "id": "p28",
+     "fr": "Sota",
+     "he": "סוטה",
+     "group": 2,
+     "unit": "chapitre",
+     "chapters": [
+      62,
+      39,
+      46,
+      19,
+      35,
+      15,
+      39,
+      41,
+      85
+     ]
+    },
+    {
+     "id": "p29",
+     "fr": "Guittin",
+     "he": "גיטין",
+     "group": 2,
+     "unit": "chapitre",
+     "chapters": [
+      36,
+      28,
+      34,
+      39,
+      62,
+      32,
+      40,
+      39,
+      39
+     ]
+    },
+    {
+     "id": "p30",
+     "fr": "Kidouchin",
+     "he": "קידושין",
+     "group": 2,
+     "unit": "chapitre",
+     "chapters": [
+      145,
+      54,
+      71,
+      59
+     ]
+    },
+    {
+     "id": "p31",
+     "fr": "Bava Kama",
+     "he": "בבא קמא",
+     "group": 3,
+     "unit": "chapitre",
+     "chapters": [
+      24,
+      22,
+      36,
+      34,
+      28,
+      27,
+      24,
+      24,
+      28,
+      28
+     ]
+    },
+    {
+     "id": "p32",
+     "fr": "Bava Metsia",
+     "he": "בבא מציעא",
+     "group": 3,
+     "unit": "chapitre",
+     "chapters": [
+      27,
+      39,
+      22,
+      25,
+      45,
+      23,
+      20,
+      21,
+      34,
+      17
+     ]
+    },
+    {
+     "id": "p33",
+     "fr": "Bava Batra",
+     "he": "בבא בתרא",
+     "group": 3,
+     "unit": "chapitre",
+     "chapters": [
+      16,
+      33,
+      43,
+      20,
+      16,
+      15,
+      9,
+      39,
+      35,
+      34
+     ]
+    },
+    {
+     "id": "p34",
+     "fr": "Sanhédrin",
+     "he": "סנהדרין",
+     "group": 3,
+     "unit": "chapitre",
+     "chapters": [
+      99,
+      47,
+      78,
+      33,
+      29,
+      38,
+      79,
+      40,
+      38,
+      75,
+      31
+     ]
+    },
+    {
+     "id": "p35",
+     "fr": "Makkot",
+     "he": "מכות",
+     "group": 3,
+     "unit": "chapitre",
+     "chapters": [
+      26,
+      32,
+      17
+     ]
+    },
+    {
+     "id": "p36",
+     "fr": "Chevouot",
+     "he": "שבועות",
+     "group": 3,
+     "unit": "chapitre",
+     "chapters": [
+      36,
+      23,
+      55,
+      52,
+      27,
+      33,
+      41,
+      24
+     ]
+    },
+    {
+     "id": "p37",
+     "fr": "Avoda Zara",
+     "he": "עבודה זרה",
+     "group": 3,
+     "unit": "chapitre",
+     "chapters": [
+      58,
+      100,
+      75,
+      55,
+      64
+     ]
+    },
+    {
+     "id": "p38",
+     "fr": "Horayot",
+     "he": "הוריות",
+     "group": 3,
+     "unit": "chapitre",
+     "chapters": [
+      34,
+      21,
+      67
+     ]
+    },
+    {
+     "id": "p39",
+     "fr": "Nidda",
+     "he": "נידה",
+     "group": 4,
+     "unit": "chapitre",
+     "chapters": [
+      36,
+      31,
+      29,
+      2
+     ]
+    }
+   ]
+  },
+  {
    "id": "tanya",
    "fr": "Tanya",
    "he": "תניא",

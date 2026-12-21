@@ -418,6 +418,7 @@
     var APOS = "[’'‘]";
     var WORK_FORMS = [
         [new RegExp('^(?:Séfer |Sefer )?(?:ha-?)?' + APOS + '?Hinoukh,\\s*mitsva\\s+(\\d+)$', 'i'), 'hinoukh', 2, 1],
+        [new RegExp('^Abrégé du Choul' + APOS + '?han Arou' + APOS + '?(?:kh|h|k),\\s+(\\d+)$', 'i'), 'kitsour', 0, 1],
         [new RegExp('^(?:Le )?Kitsour Choul' + APOS + '?han Arou' + APOS + '?(?:kh|h|k)\\s+(\\d+)(?::(\\d+))?$', 'i'), 'kitsour', 0, 1],
         [/^Tanya \(Likoutei Amarim\),?\s*chapitre\s+(\d+)$/i, 'tanya', 3, 1],
         [/^Messilat Yecharim,?\s*chapitre\s+(\d+)$/i, 'messilat', 1, 1],
@@ -557,6 +558,84 @@
     // Une source talmudique (« Chevou'ot 21a », « Michna Péa 7:2 », « Talmud de Jérusalem, Péa 8:1 ») :
     // { type: 'b', id, label } (Talmud de Babylone, label « 21a »), { type: 'm', id, chapter, mishna } (Michna) ou { type: 'y', id, text, url } (Talmud de Jérusalem : pas de lecteur dans l'app, un lien vers Sefaria).
     // null si le traité est inconnu.
+    // Le Choul'han Aroukh, le Rema et la Michna Broura cités dans un texte : « Choulhan Aroukh, Ora’h ’Haïm 493:2 », « Rema, Yoré Dé'a 376:4 », « (Choul'han 'Aroukh 168, 13) »,
+    // « Michna Beroura 4:10 » (siman et se'if katan), « Hochen Michpat § 388, seif 9 », « (Ora'h 'Haïm 686:2) ». Sans partie nommée : Ora'h 'Haïm.
+    // Les autres ouvrages qui citent les mêmes parties (Tour, Kaf Ha'haïm, Igrot Moshé, 'Aroukh haChoulhan, Choul'han Aroukh HaRav…) restent du texte, le Kitsour a son propre lien.
+    var SA_SIMANIM = { 'orah-haim': 697, 'yoreh-deah': 403, 'even-haezer': 178, 'hochen-michpat': 427 };   // vérifié contre data/choulhan/index.json
+    var SA_PART_RE = '(?:[’\'‘]?Ora[’\'‘]?h [’\'‘]?Ha[ïi](?:m|im)|Orah [’\'‘]?Ha(?:ïm|yim)|Yor[ée] D[ée](?:[’\'‘]?a)?|Even [Hh]a[’\'‘]?[ÉEé]zer|[’\'‘]?Hochen Michpat|(?:OH|YD|EH|HM)(?= \\d))';
+    var SA_NAME_RE = '(?:Choul[’\'‘]?h(?:[’\'‘])?an|Shoulhan|Shulchan) [’\'‘]?Arou(?:[’\'‘]?kh|[’\'‘]h|kh|k)(?![\\p{L}’\'‘]| [Hh]a ?Rav)';
+    var SA_ANCHOR = new RegExp(
+        '(?:(?<![\\p{L}])(?:Rema|Rama)(?: et (?:le )?(?:Chakh|Taz))?(?:,? glose sur| sur(?: le)?)?(?:\\s*\\(|,)?\\s*(?:(?:le )?' + SA_NAME_RE + ')?' +
+        '|' + SA_NAME_RE + '(?: et (?:le )?Rema)?' +
+        '|(?<![\\p{L}])(?<mb>Michna B(?:e|é)?roura|Michna Broura|Mishna Beroura)' +
+        '|(?=' + SA_PART_RE + '))' +
+        '(?:,?\\s*\\(?(?<part>' + SA_PART_RE + '))?', 'gu');
+    var SA_NUMBER = /^(?:,\s*chapitres?\s+|\s+chapitres?\s+|,\s*(?:§|section)\s*|\s*§\s*|\s*\(\s*§?\s*|,\s*|\s+)(\d{1,3})(?![\dab\p{L}])/u;
+    var SA_NEXT = new RegExp('^(\\s*;\\s*|\\s+et(?: au)?\\s+|\\s*,\\s*|\\s+à\\s+)(?:(' + SA_PART_RE + ')\\s+)?(?:§\\s*)?(\\d{1,3})(?![\\dab\\p{L}])(?!\\s+(?:Rois|Samuel|Chroniques|Maccabées))', 'u');
+    // Devant une partie citée seule, ces mots disent qu'il s'agit d'un autre livre.
+    var SA_OTHER_WORK = /(?:Tour|[Hh]a[’'‘]?[ïi]m|Moshé|Yossef|Toar|Choulhan|Omer [IVX]+|Da[’'‘]at [IVX]+|Kitsour)[\s,(]*$/u;
+    function saPartId(name) {
+        if (!name) return 'orah-haim';
+        return /Yor|YD/.test(name) ? 'yoreh-deah' : /Even|EH/.test(name) ? 'even-haezer' : /Hochen|HM/.test(name) ? 'hochen-michpat' : 'orah-haim';
+    }
+    // Ce qui suit un siman : « :2 », « :1-2 », « , 13 » (plus petit que le siman : un se'if ; plus grand : un autre siman), « , au paragraphe 12 », « , seif 7 ».
+    function saSeif(rest, siman) {
+        var m = /^(?::(\d{1,3})(?:[-–](\d{1,3}))?|,?\s*(?:au )?(?:paragraphe|par\.|seif|§)\s*(\d{1,3}))/.exec(rest);
+        if (m) return { seif: parseInt(m[1] || m[3], 10), length: m[0].length };
+        m = /^, (\d{1,3})(?![\d:]|\p{L})/u.exec(rest);
+        if (m && parseInt(m[1], 10) < siman) return { seif: parseInt(m[1], 10), length: m[0].length };
+        m = /^[-–](\d{1,3})(?![\d:])/.exec(rest);   // « 610-614 » : le lien ouvre le premier
+        return { seif: 0, length: m ? m[0].length : 0 };
+    }
+    // Le texte découpé : des morceaux { text } et { text, type: 'choulhan', part, siman, seif? (depuis 1), katan? (Michna Broura, depuis 1) }.
+    function parseChoulhan(str) {
+        str = String(str);
+        var out = [], done = 0, m;
+        SA_ANCHOR.lastIndex = 0;
+        while ((m = SA_ANCHOR.exec(str))) {
+            if (!m[0]) SA_ANCHOR.lastIndex = m.index + 1;
+            if (m.index < done) continue;
+            var head = m[0], mb = !!m.groups.mb, part = m.groups.part;
+            var before = str.slice(0, m.index);
+            var bare = !head || new RegExp('^' + SA_PART_RE, 'u').test(head);   // une partie citée seule
+            if (bare && (/[\p{L}]$/u.test(before) || SA_OTHER_WORK.test(before))) continue;
+            if (head && /(?:Kitsour|Abrégé du|[Hh]a ?)\s*$/.test(before) && !/^(?:Rema|Rama)/.test(head)) continue;
+            if (!head) {   // partie citée seule : on lit son nom
+                var alone = new RegExp('^' + SA_PART_RE, 'u').exec(str.slice(m.index));
+                if (!alone) continue;
+                part = head = alone[0];
+                SA_ANCHOR.lastIndex = m.index + head.length;
+            }
+            var at = m.index + head.length, n = SA_NUMBER.exec(str.slice(at));
+            if (!n && /[\s(]$/.test(head)) n = /^(\d{1,3})(?![\dab\p{L}])/u.exec(str.slice(at));   // « Rema 493:2 » : l'espace fait déjà partie de l'ancre
+            if (!n) continue;
+            var id = mb ? 'orah-haim' : saPartId(part), start = m.index, end = at + n[0].length, siman = parseInt(n[1], 10);
+            for (;;) {
+                var s = saSeif(str.slice(end), siman);
+                end += s.length;
+                var piece = str.slice(start, end);   // « Le Rema (181:10) » : la parenthèse fermante reste avec le lien
+                if (str.charAt(end) === ')' && piece.split('(').length > piece.split(')').length) end++;
+                if (siman >= 1 && siman <= SA_SIMANIM[id]) {
+                    if (start > done) out.push({ text: str.slice(done, start) });
+                    var seg = { text: str.slice(start, end), type: 'choulhan', part: id, siman: siman };
+                    if (s.seif) seg[mb ? 'katan' : 'seif'] = s.seif;
+                    if (mb) seg.mb = true;
+                    out.push(seg);
+                    done = end;
+                }
+                var next = SA_NEXT.exec(str.slice(end));
+                if (!next) break;
+                if (next[2]) id = saPartId(next[2]);
+                start = end + next[1].length;
+                end += next[0].length;
+                siman = parseInt(next[3], 10);
+            }
+            SA_ANCHOR.lastIndex = Math.max(SA_ANCHOR.lastIndex, end);
+        }
+        if (done < str.length || !out.length) out.push({ text: str.slice(done) });
+        return out;
+    }
+
     function parseSource(str) {
         var m = /^Talmud de Jérusalem, (.+) (\d+):(\d+)$/.exec(str);
         if (m) return TRACTATE_IDS[m[1]] ? { type: 'y', id: TRACTATE_IDS[m[1]], text: str, url: sefariaYerushalmiUrl(TRACTATE_IDS[m[1]], m[2], m[3]) } : null;
@@ -572,6 +651,6 @@
         getSet: getSet, itemsOf: itemsOf, itemKey: itemKey, fieldsOf: fieldsOf, neighbor: neighbor,
         kindsOf: kindsOf, list613: list613, groupOf: groupOf, search613: search613, normalize: normalize,
         SANCTION_CODES: SANCTION_CODES, SANCTION_FILTERS: SANCTION_FILTERS, sanctionOf: sanctionOf, matchesSanction: matchesSanction,
-        parseVerseRef: parseVerseRef, parseSources: parseSources, rambamPartOf: rambamPartOf, workRefOf: workRefOf, parseSource: parseSource, TRACTATE_IDS: TRACTATE_IDS
+        parseVerseRef: parseVerseRef, parseSources: parseSources, parseChoulhan: parseChoulhan, rambamPartOf: rambamPartOf, workRefOf: workRefOf, parseSource: parseSource, TRACTATE_IDS: TRACTATE_IDS
     };
 });

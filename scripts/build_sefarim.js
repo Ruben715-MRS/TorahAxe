@@ -84,7 +84,11 @@ const TANHOUMA_NAMES = Object.assign({ Bereshit: 'Béréchit', Noach: 'Noa’h',
     'Appendix to Sh\'lach': 'Ajout à Chela’h', 'Appendix to Korach': 'Ajout à Kora’h', 'Appendix to Chukat': 'Ajout à ’Houkat', 'Appendix to Devarim': 'Ajout à Devarim',
     'Appendix to Vaetchanan': 'Ajout à Vaét’hanan', 'Appendix to Re\'eh': 'Ajout à Réé' });
 
+const buildYerushalmi = require('./yerushalmiBook.js');
 const BOOKS = [
+    // Le Talmud de Jérusalem, hébreu et français (scripts/yerushalmiBook.js).
+    { id: 'yerouchalmi', yerushalmi: true, fr: 'Talmud de Jérusalem', he: 'תלמוד ירושלמי', author: 'Les amoraïm de Terre d’Israël, IVe siècle',
+      desc: 'Le Talmud Yerouchalmi : la Guémara de Terre d’Israël, sur 39 traités de la Michna, plus concise que celle de Babylone, avec la traduction française de Moïse Schwab (XIXe siècle).' },
     { id: 'tanya', title: 'Tanya', version: 'Kehot Publication Society', license: 'CC-BY-NC', fr: 'Tanya', he: 'תניא',
       author: 'Rabbi Chnéour Zalman de Liadi (l’Admour Hazaken), 1796', desc: 'Le livre fondateur de la ’Hassidout ’Habad : l’âme, le service de Dieu par l’intelligence et le cœur.',
       names: { 'Part I; Likkutei Amarim': 'Likoutei Amarim', 'Part II; Shaar HaYichud VehaEmunah': 'Chaar HaY’houd vehaEmouna', 'Part III; Iggeret HaTeshuvah': 'Iguéret HaTechouva',
@@ -403,7 +407,7 @@ async function main() {
             continue;
         }
         process.stdout.write(book.id + ' ');
-        const built = book.mt ? await buildMishnehTorah(book) : book.series ? await buildSeries(book) : await buildBook(book);
+        const built = book.yerushalmi ? await buildYerushalmi(book, { DIR, API, getJson }) : book.mt ? await buildMishnehTorah(book) : book.series ? await buildSeries(book) : await buildBook(book);
         const n = built.parts.reduce((s, p) => s + p.chapters.reduce((a, b) => a + b, 0), 0);
         console.log(built.parts.length + ' parties, ' + n + ' paragraphes');
         out.push(built);

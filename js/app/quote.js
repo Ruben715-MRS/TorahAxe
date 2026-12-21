@@ -82,7 +82,9 @@ function quoteSection(title, text) {
 
 function quoteOpenSource(s) {
     const o = s.open;
+    const law = !o && CommandmentsCore.parseChoulhan(s.ref).find(x => x.type === 'choulhan');
     quoteCloseSheet(true);
+    if (law) { choulhanOpenAt(law.part, law.siman, 'screen-main', law.seif ? law.seif - 1 : undefined, { direct: true }); return; }
     if (!o) return;
     if (s.type === 'michna' && typeof michnaOpenAt === 'function') michnaOpenAt(o.id, o.chapter, o.mishna, 'screen-main');
     else if (s.type === 'tanakh' && typeof tanakhOpenAt === 'function') { toolReturns.tanakh = 'screen-main'; tanakhOpenAt(o.book, o.chapter - 1, 'both'); }
@@ -264,7 +266,8 @@ function quoteBuildSheet(c) {
     const list = hEl('ul', 'quote-sources');
     c.sources.forEach(s => {
         const li = hEl('li');
-        if (s.open) {
+        const law = !s.open && CommandmentsCore.parseChoulhan(s.ref).find(x => x.type === 'choulhan');   // le Choul'han Aroukh ou le Rema : le siman, dans l'application
+        if (s.open || law) {
             const b = hButton('quote-source-link', () => quoteOpenSource(s));
             b.textContent = s.ref;
             b.appendChild(hEl('span', 'quote-source-go', ' ›'));

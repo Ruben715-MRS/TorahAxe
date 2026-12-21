@@ -14,7 +14,7 @@ test('ref-links.js est chargé après commandments.js, qui définit appendLinked
 });
 
 test('les écrans exclus des liens automatiques existent dans index.html', () => {
-    const list = /REF_LINK_SKIP_SCREENS = \[([\s\S]*?)\];/.exec(src)[1].match(/screen-[a-z-]+/g);
+    const list = [...src.matchAll(/REF_LINK_(?:SKIP|LAW)_SCREENS = \[([\s\S]*?)\];/g)].flatMap(m => m[1].match(/screen-[a-z-]+/g));
     assert.ok(list.length > 5);
     assert.deepStrictEqual(list.filter(id => html.indexOf('id="' + id + '"') < 0), []);
 });
