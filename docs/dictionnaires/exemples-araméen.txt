@@ -1,21 +1,21 @@
 # Exemples (araméen) : des lignes déjà dans le dictionnaire, au format attendu (dix champs séparés par « | »), une ou deux par catégorie.
 # mot vocalisé | transcription | catégorie | traductions (" / ") | racine | origine (a/h/c) | remarque | formes écrites | équivalent hébreu | palier
 מַאי טַעְמָא|maï taʿma|question|quelle en est la raison ? / pourquoi ?|טעם|a|On l’écrit souvent en abrégé : מ״ט. On demande ainsi à un maître de justifier son avis. Littéralement : « quel est le goût (le sens) ? ».|||1
-עַד כַּמָּה|ʿad kama|question|jusqu’à combien ? / jusqu’où ?||c|On demande la limite d’une règle : « עַד כַּמָּה ? ».|||2
+כְּמַאן|kéman|question|selon qui ?||a|« כְּמַאן ? כְּרַבִּי … » : selon quel maître l’enseignement est-il ?|||1
 קַשְׁיָא|kachya|reponse|c’est difficile / objection|קשי|a|Le mot de l’objection : « קַשְׁיָא » (« voilà qui pose difficulté »). Voisin de l’hébreu קָשֶׁה, « dur ».|קשיה ליה|קשה|1
-קוּשְׁיָא|qouchya|reponse|difficulté / question||a|La forme courante chez les commentateurs du mot « קַשְׁיָא » : une difficulté qui attend une réponse.|קושיא קושיות||2
+וְכִי תֵּימָא|vékhi téma|reponse|et si tu dis|אמר|a|On anticipe une réponse possible pour la rejeter aussitôt.|||1
 הָכָא|hakha|connecteur|ici / dans ce cas||a|« Ici » désigne le cas qu’on étudie. Il s’oppose à הָתָם : « ici… là-bas ».|והכא||1
-אֲחֵרִינָא|ahérina|connecteur|un autre / autre||a|Désigne une autre version, un autre cas.|אחריני אחרינתא||3
-אָמַר|amar|source|dire / il a dit|אמר|c|La formule la plus fréquente de la Guémara : « אָמַר רַב » (« Rav a dit »). Toute citation commence par elle.|אמרי אמרו אמרה אמרת אמרינן אמרינהו אמינא אימא|אמר|1
+הוֹאִיל|hoïl|connecteur|attendu que||h|Introduit la raison d’une règle ou d’un cas.|||2
+אָמַר|amar|source|dire / il a dit|אמר|c|La formule la plus fréquente de la Guémara : « אָמַר רַב » (« Rav a dit »). Toute citation commence par elle.|אמרי אמרו אמרה אמרת אמרינן אמרינהו אמינא אימא אומר אומרים אומרת אומרות תימא תימר תאמר תאמרו אימר יימר יאמר יאמרו נאמר נאמרה נאמרו אמרן אמרנא אמרתי אמרתם אמור אמורים אמורה אמורות קאמר קאמרי קאמרינן קאמרת קאמינא קאמרנא ויאמר ויאמרו|אמר|1
 כִּי אֲתָא|ki ata|source|quand (tel maître) est venu|אתה|a|« כִּי אֲתָא רַב דִּימִי אָמַר » : un maître arrivé de Terre d’Israël rapporte ce qu’on y enseigne.|||2
 קָסָבַר|kasavar|raisonnement|il est d’avis que / il pense que|סבר|a|On explique l’avis d’un maître en disant de quel principe il part.|סבר סברי||2
 סְפֵיקָא דְּרַבָּנַן לְקוּלָּא|sféqa dérabanan léqoula|raisonnement|un doute sur une règle rabbinique se tranche avec indulgence||a|Le pendant du principe précédent.|||2
 אָסוּר|assour|droit|interdit|אסר|h|Le contraire de מֻתָּר.|אסורין אסורה||1
-תַּשְׁלוּמֵי אַרְבָּעָה וַחֲמִשָּׁה|tachloumé arbaa vaḥamicha|droit|paiement du quadruple et du quintuple|שלם|h|Celui qui vole un mouton et l’abat ou le vend paie quatre fois ; un bœuf, cinq fois (Ex 21:37).|||2
+שׁוֹר מוּעָד|chor moʿad|droit|bœuf dangereux (déjà averti)|עוד|h|Un bœuf qui a encorné trois fois ; son propriétaire paie tout le dommage et, s’il tue, risque sa vie (Ex 21:29).|||2
 אֲתָא|ata|verbe|il est venu / il vient|אתי|a|« הָא אֲתָא » : « le voici qui vient ». Aussi : « אָתֵי » (il vient).|אתי אתו אתיא||1
-קִיֵּים|qiyyem|verbe|il a accompli / il a maintenu|קום|h|Accomplir un commandement ou maintenir une règle.|קיימו מקיים||3
+דָּמֵי|damé|verbe|il ressemble|דמי|a|Souvent dans « דָּמֵי לְ… » : « cela ressemble à… ». Voir aussi « הֵיכִי דָּמֵי ? ».|דמי דמיא דמו|דמה|2
 אִינִישׁ|inich|monde|homme / quelqu’un||a|« אִינִישׁ » : quelqu’un, un homme quelconque.|אינשי אינש|איש|1
-מַעֲלִיוּתָא|maaliouta|monde|supériorité / mérite||a|Ce qui rend un cas préférable.|||3
+פִּלְפּוּלָא|pilpoula|monde|discussion serrée||a|Un raisonnement subtil.|פלפול||3
 לַחְמָא|laḥma|quotidien|pain|לחם|a|Le pain, aliment de base, dans les lois de la bénédiction et du repas.|לחם|לחם|1
 גַּרְדִּיָּא|gardiya|quotidien|tisserand||a|Celui qui tisse les étoffes.|גרדי||3
 בְּרָכָה|bérakha|priere|bénédiction|ברך|h|Une bénédiction : ce que l’on dit avant ou après avoir joui d’un bien, ou à l’occasion d’un événement. Berakhot est le traité des bénédictions.|ברכות ברכת|ברכה|2

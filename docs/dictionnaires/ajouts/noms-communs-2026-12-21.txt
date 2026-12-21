@@ -2,7 +2,7 @@
 # Format : mot vocalisé|transcription|catégorie|traductions|racine|origine (a, h, c)|remarque|formes écrites|équivalent hébreu|palier
 # Importé par : node scripts/dictionaries/aramaic-import.js docs/dictionnaires/ajouts/noms-communs-2026-12-21.txt
 # Les formes ajoutées à des fiches déjà existantes sont dans scripts/dictionaries/add-forms-2026-12-21.js.
-בְּרֵיהּ|bréh|monde|son fils / fils de lui|בנה|a|Désigne un sage par son père : « רַב פְּלוֹנִי בְּרֵיהּ דְּרַב פְּלוֹנִי ». À ne pas confondre avec בְּרִיָּה, « créature ».|בריה בריה|בנו|2
+בְּרֵיהּ|bréh|monde|son fils / fils de lui||a|Désigne un sage par son père : « רַב פְּלוֹנִי בְּרֵיהּ דְּרַב פְּלוֹנִי ». À ne pas confondre avec בְּרִיָּה, « créature ».|בריה|בנו|2
 בְּרִיּוֹת|briyot|monde|les créatures / les gens|ברא|h|« כְּבוֹד הַבְּרִיּוֹת » : la dignité des êtres humains, qui peut écarter une interdiction rabbinique.|בריות הבריות בריה|null|2
 חֲבֵרוֹ|ḥavéro|droit|son prochain / l’autre personne|חבר|h|Dans les lois entre les hommes : « הַמַּזִּיק אֶת חֲבֵרוֹ » (celui qui cause un tort à autrui).|חבירו חברו|null|2
 יָחִיד|yaḥid|droit|un seul / particulier|יחד|h|« יָחִיד וְרַבִּים, הֲלָכָה כְּרַבִּים » : face à un seul sage contre plusieurs, on suit la majorité.|יחיד היחיד יחידי יחידים|null|2
@@ -14,7 +14,7 @@
 שָׁנָה|chana|monde|année|null|h|Pluriel שָׁנִים ; « שְׁנַת » : l’année de ; « רֹאשׁ הַשָּׁנָה » : le nouvel an.|שנה שנת שנים שנות השנה|null|2
 שָׁעָה|chaʿa|monde|heure / moment|null|h|« בִּשְׁעַת » : au moment de ; « שָׁעָה אַחַת » : une heure.|שעה שעת שעות השעה|null|2
 בֹּקֶר|boqér|monde|matin|בקר|h|L’araméen dit צַפְרָא ; « בַּבֹּקֶר » : le matin.|בוקר|null|2
-צָהֳרַיִם|tsohoraïm|monde|midi|צהר|h|Pour les prières et les repas, « חֲצוֹת » désigne le milieu du jour.|צהרים צהרימ|null|2
+צָהֳרַיִם|tsohoraïm|monde|midi|צהר|h|Pour les prières et les repas, « חֲצוֹת » désigne le milieu du jour.|צהרים|null|2
 אֶרֶץ|érets|monde|terre / pays|null|h|« אֶרֶץ יִשְׂרָאֵל » : la Terre d’Israël ; « חוּצָה לָאָרֶץ » : hors de la Terre.|ארץ הארץ ארצות בארץ|null|1
 עִיר|ʿir|monde|ville|null|h|Pluriel עָרִים ou עֲיָירוֹת (petites villes) ; « עִיר הַנִּדַּחַת » : la ville idolâtre qu’on détruit.|עיר העיר ערים עיירות|null|2
 כְּרַךְ|kérakh|monde|grande ville (fortifiée)|null|h|Opposée à la petite ville ou au village ; la Michna fixe des règles particulières pour une ville entourée de murailles.|כרך כרכים|null|3
@@ -26,7 +26,7 @@
 חוּץ|ḥouts|connecteur|dehors / sauf|חוץ|h|« חוּץ מִן » : sauf ; « בַּחוּץ » : à l’extérieur.|חוץ בחוץ מחוץ לחוץ|null|1
 פָּנִים|panim|monde|visage / face / intérieur|פנה|h|« לִפְנֵי » : devant ; « פְּנִים » : l’intérieur, opposé à חוּץ.|פנים פני פניו לפני|null|2
 רֹאשׁ|roch|monde|tête / début|ראש|h|« רֹאשׁ הַשָּׁנָה » : le début de l’année ; « רֹאשׁוֹ » : sa tête.|ראש ראשו ראשי בראש|null|2
-יָד|yad|monde|main|ידד|h|« בְּיָדוֹ » : en son pouvoir ; « יָד » désigne aussi la partie du vêtement ou de l’objet qui sert à le tenir.|יד ידו ידיו ידים ידי בידו|null|2
+יָד|yad|monde|main||h|« בְּיָדוֹ » : en son pouvoir ; « יָד » désigne aussi la partie du vêtement ou de l’objet qui sert à le tenir.|יד ידו ידיו ידים ידי בידו|null|2
 פֶּה|péh|monde|bouche|null|h|« מִפִּי » : de la bouche de ; « תּוֹרָה שֶׁבְּעַל פֶּה » : la Torah orale.|פה פי פיו בפיו מפי|null|2
 לֵב|lév|monde|cœur / esprit|לבב|h|« בְּלִבּוֹ » : dans son esprit, dans son intention.|לב לבו לבי|null|2
 שֵׁן|chén|quotidien|dent|שנן|h|« שֵׁן וָרֶגֶל » : les dégâts que l’animal cause en mangeant et en marchant.|שן שיניים שיני|null|2
@@ -63,19 +63,19 @@
 שִׁירָה|chira|priere|chant / louange|שיר|h|« אָמַר שִׁירָה » : chanter la louange (par exemple à la sortie d’Égypte).|שירה שיר שירת|null|2
 חִלּוּל|ḥilloul|monde|profanation|חלל|h|« חִלּוּל הַשֵּׁם » : la profanation du Nom, le plus grave des torts.|חלול חילול|null|2
 תּוֹרָה|tora|source|Torah / enseignement|ירה|h|« תּוֹרָה שֶׁבִּכְתָב » : la Torah écrite ; « תּוֹרָה שֶׁבְּעַל פֶּה » : la Torah orale.|תורה התורה בתורה תורת תורתו|null|1
-פַּרְהֶסְיָא|parhésya|droit|en public / publiquement|פרהס|a|« בְּפַרְהֶסְיָא » : en public ; pour sanctifier le Nom, on s’expose à la mort devant dix Juifs (Sanhédrin 74b).|פרהסיא בפרהסיא|null|3
-כְּנִישְׁתָּא|knichta|monde|assemblée / synagogue|כנש|a|« בֵּי כְנִישְׁתָּא » : la synagogue.|כנישתא כנישתה|null|2
+פַּרְהֶסְיָא|parhésya|droit|en public / publiquement||a|Emprunt au grec parrhēsia (« franchise, publicité »). « בְּפַרְהֶסְיָא » : en public ; pour sanctifier le Nom, on s’expose à la mort devant dix Juifs (Sanhédrin 74b).|פרהסיא בפרהסיא|null|3
+כְּנִישְׁתָּא|knichta|monde|assemblée / synagogue|כנש|a|« בֵּי כְנִישְׁתָּא » : la synagogue.|כנישתא|null|2
 זִימְנָא|zimna|monde|fois / occasion|זמן|a|« זִימְנָא חֲדָא » : une fois ; « זִימְנִין » : parfois.|זימנא זימנין זימני|פעם|2
 גִּיסָא|guissa|monde|côté / versant|גיס|a|« מֵהָאי גִּיסָא » : de ce côté-ci, d’une part.|גיסא גיסי|null|2
 רַוְוחָא|ravḥa|metsia|profit / marge|רוח|a|« רַוְוחָא » : le gain d’une affaire ; aussi l’espace, la marge disponible.|רווחא|null|3
 פְּסֵידָא|psséda|metsia|perte / dommage|פסד|a|S’oppose au gain רַוְוחָא ; « פְּסֵידָא » se dit de ce qu’on risque de perdre.|פסידא|null|2
 צַעֲרָא|tsaʿara|monde|peine / souffrance|צער|a|« צַעַר בַּעֲלֵי חַיִּים » : l’interdit de faire souffrir les animaux.|צערא צער|null|2
 צוּרְבָּא|tsourba|monde|jeune savant|צרב|a|« צוּרְבָּא מֵרַבָּנַן » : un jeune disciple des sages, vif et brillant.|צורבא|null|3
-בֶּן|bén|monde|fils / fils de|בנה|h|Pluriel בָּנִים ; « בֶּן » devant un nom : « בֶּן זַכַּאי ». L’araméen dit בַּר ou בְּרָא.|בן בנו בני בנים|null|1
-בַּת|bat|monde|fille / fille de|בנה|h|Pluriel בָּנוֹת ; « בַּת קוֹל » : voix céleste.|בת בתו בתה בנות|null|1
+בֶּן|bén|monde|fils / fils de||h|Pluriel בָּנִים ; « בֶּן » devant un nom : « בֶּן זַכַּאי ». L’araméen dit בַּר ou בְּרָא.|בן בנו בני בנים|null|1
+בַּת|bat|monde|fille / fille de||h|Pluriel בָּנוֹת ; « בַּת קוֹל » : voix céleste.|בת בתו בתה בנות|null|1
 אָח|aḥ|monde|frère|אחה|h|Pluriel אַחִים ; « אֶחָיו » : ses frères ; la sœur : אָחוֹת.|אח אחיו אחים אחי|null|1
 אִישׁ|ich|monde|homme / quelqu’un|null|h|Pluriel אֲנָשִׁים ; « אִישׁ פְּלוֹנִי » : un tel.|איש האיש אנשים אנשי|null|1
-שֵׁם|chém|monde|nom / là (שָׁם) / réputation|שמם|h|« הַשֵּׁם » : Dieu ; « שָׁם » (avec qamats) veut dire « là, là-bas » ; « בְּשֵׁם » : au nom de.|שם שמו שמי שמות בשם|null|1
+שֵׁם|chém|monde|nom / là (שָׁם) / réputation||h|« הַשֵּׁם » : Dieu ; « שָׁם » (avec qamats) veut dire « là, là-bas » ; « בְּשֵׁם » : au nom de.|שם שמו שמי שמות בשם|null|1
 אֱלֹהִים|élohim|monde|Dieu / juges|אלה|h|Nom de Dieu au pluriel de majesté ; désigne aussi des juges (Ex 22:8).|אלהים אלהי|null|1
 חֲצִי|ḥatsi|monde|moitié|חצה|h|« חֲצִי נֶזֶק » : le demi-dommage.|חצי חציו|null|2
 חוֹדֶשׁ|ḥodéch|monde|mois|חדש|h|Pluriel חֳדָשִׁים ; « רֹאשׁ חֹדֶשׁ » : le début du mois.|חדש חדשים חודשים|null|1
