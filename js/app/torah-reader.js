@@ -9,6 +9,7 @@
 // textContent (les accolades du qere sont traduites en éléments, jamais en HTML).
 
 const TORAH_READER_ANNOTATIONS_KEY = 'torahaxe_torah_reader_annotations';
+const TORAH_READER_VOWEL_MODE_KEY = 'torahaxe_torah_reader_vowel_mode';  // « tap » (par défaut : toucher le texte) ou « button »
 // Nouvelle clé : les choix mémorisés avant (essais) ne s'appliquent plus, Shlomo semiStam redevient la police par défaut.
 const TORAH_READER_FONT_KEY = 'torahaxe_torah_reader_font_v2';
 // Polices proposées. Shlomo semiStam est la police de tikkun.io (par défaut). Les autres reposent sur Noto Serif Hebrew
@@ -122,12 +123,14 @@ function toolTorahReaderInit() {
         torahReaderBody().addEventListener('touchmove', torahReaderTouchMove, { passive: true });
         torahReaderBody().addEventListener('touchend', torahReaderTouchEnd, { passive: true });
         torahReaderBody().addEventListener('touchcancel', torahReaderTouchEnd, { passive: true });
+        torahReaderBody().addEventListener('click', torahReaderTapToggle);
         document.addEventListener('keydown', torahReaderShiftKey);
         torahReaderScrollBound = true;
     }
     torahReaderTogglePicker(false);
     torahReaderToggleHelp(false);
     torahReaderApplyAnnotations(torahReaderRemembered());
+    torahReaderApplyVowelMode(torahReaderVowelMode());
     torahReaderSetFont(torahReaderFontId());
     torahReaderSetTaamim(torahReaderTaamimId());
     const msg = toolEl('torah-reader-msg');
@@ -503,6 +506,31 @@ function torahReaderToggleVowels() {
     torahReaderApplyAnnotations(next);
     const after = rowOf();
     if (after) body.scrollTop += after.getBoundingClientRect().top - offset;
+}
+
+// Comment on change les voyelles : en touchant le texte (par défaut) ou avec le bouton en bas à droite.
+function torahReaderVowelMode() {
+    try { return localStorage.getItem(TORAH_READER_VOWEL_MODE_KEY) === 'button' ? 'button' : 'tap'; } catch (e) { return 'tap'; }
+}
+
+function torahReaderApplyVowelMode(mode) {
+    toolEl('screen-torah-reader').classList.toggle('tk-mode-button', mode === 'button');
+    Array.from(toolEl('torah-reader-vowel-mode').children).forEach(btn => btn.setAttribute('aria-checked', btn.dataset.mode === mode ? 'true' : 'false'));
+}
+
+function torahReaderSetVowelMode(mode) {
+    const next = mode === 'button' ? 'button' : 'tap';
+    try { localStorage.setItem(TORAH_READER_VOWEL_MODE_KEY, next); } catch (e) { /* valable pour cette session */ }
+    torahReaderApplyVowelMode(next);
+}
+
+// Un toucher sur le texte bascule les voyelles. Un défilement ou un glissement ne produit pas de « click » ; on ignore
+// aussi le toucher qui termine une sélection de texte.
+function torahReaderTapToggle() {
+    if (torahReaderVowelMode() !== 'tap') return;
+    const sel = window.getSelection && window.getSelection();
+    if (sel && !sel.isCollapsed && String(sel).trim() !== '') return;
+    torahReaderToggleVowels();
 }
 
 // La touche Maj. bascule, comme dans tikkun.io, sauf quand on tape dans un champ.
