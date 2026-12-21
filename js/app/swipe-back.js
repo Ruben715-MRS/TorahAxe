@@ -1,4 +1,4 @@
-// Balayage du doigt vers la gauche = bouton « Retour » de l'écran affiché (le bouton reste en place).
+// Balayage du doigt de la gauche vers la droite = bouton « Retour » de l'écran affiché (le bouton reste en place).
 // On ne fait que déclencher le clic du `.back-btn` visible : chaque écran garde sa propre logique de retour
 // (toolBack, sefBack, closeSettings…). Ignoré sur les cartes, les champs, les curseurs et les zones qui défilent
 // horizontalement, et tant qu'une fenêtre (fiche, menu) est ouverte par-dessus.
@@ -47,7 +47,7 @@
         var s = start; start = null;
         var t = e.changedTouches[0];
         var dx = t.clientX - s.x, dy = t.clientY - s.y;
-        if (dx > -MIN_DX || Math.abs(dy) > Math.abs(dx) * MAX_RATIO || Date.now() - s.t > MAX_MS) return;
+        if (dx < MIN_DX || Math.abs(dy) > Math.abs(dx) * MAX_RATIO || Date.now() - s.t > MAX_MS) return;
         if (overlayOpen()) return;
         var btn = visibleBackButton();
         if (btn) btn.click();
