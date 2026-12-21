@@ -1661,7 +1661,7 @@
 מִתְרַפְּאִין | מִתְרַפְּאִין | mitrapin | participe | se soignent
 מִסְתַּפְּרִין | מִסְתַּפְּרִין | mistaprin | participe | se font couper les cheveux
 גְבִינוֹת | גְבִינוֹת | gevinot | nom | fromages
-קֹרֶט | קֹרֶט | qorét | nom | très petite quantité, un grain
+קֹרֶט | קֹרֶט | qorét | nom | grain, pincée (très petite quantité)
 הִסִּיק | הִסִּיק | hisiq | verbe | il a chauffé, il a allumé le feu
 פְּחָסָהּ | פְּחָסָהּ | pehasah | verbe + suffixe | il l'a aplatie
 עוֹבְדֵיהֶם | עוֹבְדֵיהֶם | ovdéyhém | participe + suffixe | ceux qui les servent (les adorent)
@@ -1801,7 +1801,7 @@
 תְּרִיסִין | תְּרִיסִין | terisin | nom | boucliers
 נִגְרֶרֶת | נִגְרֶרֶת | nigrérét | participe | est traînée
 נִגְרָרִין | נִגְרָרִין | nigrarin | participe | sont traînés
-שֶׁנִּצּוֹדוּ | שֶׁנִּצּוֹדוּ | chénitsodou | verbe | qui ont été capturés
+שֶׁנִּצּוֹדוּ | שֶׁנִּצּוֹדוּ | chénitsodou | verbe | qui ont été chassés, capturés
 יְזִיזֶנָּה | יְזִיזֶנָּה | yezizénah | verbe + suffixe | il la déplacera
 הַקּוֹפִיץ | הַקּוֹפִיץ | haqofits | nom | la hachette
 מַשְׁגִּיחִין | מַשְׁגִּיחִין | machgihin | participe | ils surveillent
@@ -1829,7 +1829,7 @@
 כָּרוּךְ | כָּרוּךְ | karoukh | participe | enveloppé, lié
 הַבְטָחָתוֹ | הַבְטָחָתוֹ | havtahato | nom + suffixe | sa promesse
 שֶׁיִּתְעַכֵּל | שֶׁיִּתְעַכֵּל | chéyitakél | verbe | qu'il soit digéré
-הַזִּיקִין | הַזִּיקִין | haziqin | nom | les éclairs
+הַזִּיקִין | הַזִּיקִין | haziqin | nom | les éclairs (météores)
 הַזְּוָעוֹת | הַזְּוָעוֹת | hazvaot | nom | les tremblements (de terre)
 הָרְעָמִים | הָרְעָמִים | haramim | nom | les tonnerres
 הַצּוֹעֵק | הַצּוֹעֵק | hatsoéq | participe | celui qui crie
@@ -1841,8 +1841,8 @@
 יְקַבְּלֶנָּה | יְקַבְּלֶנָּה | yeqablénah | verbe + suffixe | il la recevra
 פְּנוּיִין | פְּנוּיִין | penouyin | adjectif | libres, disponibles
 וּתְטַמְּאוּהוּ | וּתְטַמְּאוּהוּ | outtamouhou | verbe + suffixe | et vous le rendrez impur
-פְּרָגִים | פְּרָגִים | peragim | nom | jeunes poulets
-הַחֲלִיטָה | הַחֲלִיטָה | hahalitah | nom | l'ébouillantage
+פְּרָגִים | פְּרָגִים | peragim | nom | pavot (graines de pavot)
+הַחֲלִיטָה | הַחֲלִיטָה | hahalitah | nom | la pâte ébouillantée (cuite à l'eau bouillante)
 רְחִיצַת | רְחִיצַת | rehitsat | nom | lavage de
 מְסוֹאָבוֹת | מְסוֹאָבוֹת | mesoavot | adjectif | impures, souillées
 נִדְמְעָה | נִדְמְעָה | nidmah | verbe | est devenue dimoua (mêlée de terouma)
