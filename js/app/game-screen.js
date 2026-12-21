@@ -150,6 +150,7 @@ const GameScreen = (function () {
             hud.appendChild(el('div', 'game-steps hidden', { id: p + '-steps', 'aria-hidden': 'true' }));
         }
         dressOver(p, screen);
+        watchDocks(screen);
         const setup = $(p + '-setup');
         if (!setup || !setup.classList.contains('lexgame-setup')) return;
         setup.classList.add('game-setup');
@@ -183,6 +184,20 @@ const GameScreen = (function () {
             dock.appendChild(start);
             setup.appendChild(dock);
         }
+    }
+
+    // Les barres d'action sont fixées en bas de l'écran (css/style.css) : l'écran réserve en bas la hauteur de celle qui est visible (`--dock-h`), mesurée à chaque
+    // changement de taille (une barre qui apparaît, la fiche après la réponse qui s'allonge). Une barre cachée mesure 0.
+    function watchDocks(screen) {
+        if (typeof ResizeObserver !== 'function') return;
+        const docks = () => [...screen.querySelectorAll('.game-dock, .game-play > .lexgame-actions, .game-play > .wheel-feedback')];
+        const update = () => {
+            const h = Math.max(0, ...docks().map(d => (d.getClientRects().length ? d.getBoundingClientRect().height : 0)));
+            screen.style.setProperty('--dock-h', Math.round(h) + 'px');
+        };
+        const ro = new ResizeObserver(update);
+        // Les barres sont lues une fois l'écran entièrement monté (la bande « Seul | À plusieurs » ajoute son bouton à la barre après dress).
+        setTimeout(() => docks().forEach(d => ro.observe(d)), 0);
     }
 
     // L'écran de fin (`-over`, sauf celui du Chemin, qui a le sien) : une carte de résultat (`-over-card`) qui reçoit le titre « Partie terminée », le score en grand
