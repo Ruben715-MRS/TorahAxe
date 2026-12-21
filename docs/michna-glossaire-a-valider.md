@@ -89,25 +89,37 @@ Ces mots affichaient une fiche biblique sans rapport avec la Michna. Chacun est 
 
 Ordre de recherche (changé) : forme vocalisée → glossaire de la Michna en écriture exacte (voyelles compatibles) → dictionnaire biblique → reste du glossaire (préfixes, squelette) → Guémara → Siddour.
 
-### Règles de recherche (résumé)
+### Règles de recherche (résumé ; version complète dans l'en-tête de `js/michnaLexiconCore.js`)
 
-1. Forme vocalisée exacte du glossaire (jusqu'à deux préfixes retirés).
-2. Glossaire de la Michna : écriture consonantique exacte, voyelle de base compatible.
-3. Dictionnaire biblique ; puis pluriel -ין lu comme -ים.
-4. Reste du glossaire : préfixes retirés, puis squelette sans י/ו (voyelle de base exigée, radical d'au moins 3 lettres).
-5. Mot sans préfixes cherché dans la Bible ; puis Guémara, Siddour, mots voisins.
+0. Dans l'écran : analyse des suffixes (לָהּ, עָלָיו, אוֹתוֹ…), sauf pour une fiche propre (glossaire, Guémara, Siddour).
+1. Forme vocalisée du glossaire (mot exact avec voyelles ; jusqu'à deux préfixes retirés).
+2. Glossaire, écriture consonantique exacte, si une voyelle de l'entrée se retrouve dans le mot.
+3. Dictionnaire biblique.
+4. Pluriel -ין lu comme -ים de la Bible.
+5. Reste du glossaire : préfixes retirés, puis écriture défective (squelette sans י/ו, au moins 3 lettres, voyelle compatible exigée).
+6. Mot sans préfixes cherché dans la Bible ; 7. Guémara ; 8. Siddour ; 9. mots voisins.
 
-## D. Faux amis, passes 3 et 4 (mots plus rares) — à valider
+Garde-fous : au plus deux préfixes ; un radical de 2 lettres seulement après un préfixe ; le pluriel -ין n'est pas étendu au glossaire (essayé : il crée des faux amis comme שְׁקוּלִין → « grains grillés »). Sur toute la Michna, 3 % des occurrences (4 110 mots) restent sans fiche, surtout des formes à suffixe rares et des noms propres ; aucune règle générale ne les rattraperait sans fausses fiches.
 
-Une centaine d'entrées vocalisées de plus (sections « troisième passe » et « quatrième passe » de `js/michnaLexiconData.js`). Mots les plus importants à relire : מִינִים (hérétiques), מֵחַם (bouilloire), מָשְׁכוּ (ils ont tiré : acquisition par meshikha), מָבוֹי (ruelle), שְׁפִיר (placenta), מַלְוֶה (prêteur), הֶבְקֵר (bien abandonné), הַוֶּשֶׁט (œsophage), מֵאוּן (refus), מוֹכִין (bourre), מַפְשִׁיטִין (qui écorchent), חֵרְשׁוֹת (sourdes-muettes), מֻקְצֶה, מֻדָּר / מוּפָר, כוֹר, דּוּכָן, מַחֲרִים, מַפְטִירִין.
-Les autres sont des formes grammaticales simples (ses frères, son père, ses voisins, etc.).
-
-## E. Faux amis, passes 5 à 8 (mots rares et isolés) — à valider
+## E. Faux amis, passes 5 à 8 (mots rares et isolés) — validée par le rabbin
 
 Environ 280 entrées vocalisées de plus (sections « cinquième » à « huitième passe » de `js/michnaLexiconData.js`). À relire en priorité : דְּמָאי (demaï), מְיַלֶּדֶת (sage-femme), שָׁאוּב (eau puisée), מַמְזֵר, כּוּתִי (Samaritain), מַלְוֶה (prêteur), מְגוּפָה, מָרִישׁ, מַכְבֵּשׁ, מֻקְצֶה, מְדֻמָּע, הֶסְגֵּר / הֶחְלֵט, סְגַן, וֶשֶׁט, מֵאוּן, מוֹכִין, כּוּר, דּוּכָן, חֲבִתִּים, שִׁדָּפוֹן, מְפֻלָּשׁ, וִידּוּי, פְּרַס, שְׁפִיר.
 Les autres sont des formes grammaticales (pluriels, suffixes, participes) dont la fiche biblique était trompeuse.
 
-## F. Formes courantes ajoutées après le durcissement de la recherche (à valider)
+## F. Formes courantes ajoutées après le durcissement de la recherche — validée par le rabbin
 
 La comparaison des voyelles (une voyelle de l'entrée doit se retrouver dans le mot) supprime des rapprochements trompeurs (אוֹמֶרֶת → « dit », פְּסוּלִים → « qui invalide »). Une cinquantaine de formes fréquentes qui en dépendaient ont reçu une entrée vocalisée : נוּרִי, אוֹמֶרֶת, פְּסוּלִים, חַיֶּבֶת, פּוֹחֲתִין, אוֹכֶלֶת, רְאוּיִין, נְקֵבוֹת, סְעֻדּוֹת, מַקְרִיבִין, גּוּפוֹ, כּוּתִים, טִמְּאוּנִי / טִמֵּאתָנִי, מְעִידִים, חָשׁוּד, תִּיק, etc.
 Couverture mesurée sur toute la Michna : 96,5 % des occurrences (97,0 % avant ce durcissement, qui comptait comme « reconnus » des mots reliés à tort à une autre fiche).
+
+**Verdict du rabbin sur D, E et F** : tout est validé (vocalisation et sens). Le durcissement de la comparaison des voyelles est approuvé ; la baisse de couverture (97,0 % → 96,5 %) est jugée acceptable. Seul point restant : améliorer/documenter les règles d'écriture défective, de pluriels en -ין et de préfixes.
+
+## G. Formes à suffixe ajoutées (verbes, participes, noms) — validée par le rabbin, avec corrections
+
+L'analyse des suffixes de l'écran ne traite que les noms et les prépositions de la Bible ; les verbes et participes à suffixe de la Michna (שְׁחָטָן « il les a abattus », רְאִינוּהוּ « nous l'avons vu », יִירָשֶׁנּוּ « il en héritera ») restaient sans fiche. Une généralisation automatique (retirer le suffixe puis chercher le radical) a été essayée : elle ne rattrape que 0,2 % des occurrences et crée des fiches fausses (הַמִּזְרָן → « couronne », וּמֻרְסָנָן → « bride »). J'ai donc ajouté à la main une centaine de formes fréquentes (section « Formes à suffixe » de `js/michnaLexiconData.js`). Quelques gloses sont à relire en priorité : הוֹרָתוֹ (sa conception), מַכְשַׁרְתָּהּ (ce qui la rend apte), בְּלִילָתָהּ (son pétrissage), רְחוֹבָהּ (sa largeur), קְלָטָהּ (il l'a absorbée), וִסְתָּהּ (sa période), לְעֻמָּתָן (en face d'elles), הַצָּדָן (celui qui les chasse).
+Ont été laissées sans fiche, faute de certitude : הַמַּעֲטָן, מְטַהַרְתָּהּ, אוֹסַרְתָּהּ, בֵּרוּצֵיהֶן, מְדַמַּעְתָּן, קוֹרֵהוּ, הַטָּיָתְךָ, הִגִּיעָתְךָ, מְטַמְּאֶיךָ, יִזְרָעֶנָּה (à expliquer par le rabbin).
+
+**Retour du rabbin sur G** : le diagnostic (le -ן final n'est pas toujours un suffixe) est confirmé ; corrections appliquées : בְּלִילָתָהּ = « son mélange (à l'huile) » (pas un pétrissage), מַכְשַׁרְתָּהּ = « ce qui la rend susceptible de contracter l'impureté », קְלָטָהּ = « il l'a reçue / recueillie ». הוֹרָתוֹ garde « sa conception » : le contexte relu dans la Michna est הוֹרָתָהּ וְלֵדָתָהּ (conception et naissance) ; le sens « décision » est celui de הוֹרָאָה, un autre mot.
+Les dix formes laissées de côté ont reçu une fiche, glosée d'après leur contexte dans la Michna (Eruvin 6:9 אוֹסַרְתָּהּ « la rend interdite » ; Hullin 4:4 מְטַהַרְתָּהּ « la purifie » ; Terumot 3:2 מְדַמַּעְתָּן « les rend interdits par mélange » ; Sanhédrin 1:6 הַטָּיָתְךָ « ton inclinaison » ; Arakhin 8:1 הִגִּיעָתְךָ « ce qui te revient » ; Maasrot 4:3 הַמַּעֲטָן « le tas d'olives » ; Kelim 8:4 מְטַמְּאֶיךָ ; Bava Metsia 9:8 יִזְרָעֶנָּה ; קוֹרֵהוּ « il l'appelle »). Pour les glosses de הַמַּעֲטָן, הִגִּיעָתְךָ, הַטָּיָתְךָ, j'ai suivi le contexte plutôt que l'analyse proposée, qui donnait « enveloppe », « elle t'a atteint » : à confirmer.
+Reste sans fiche : בֵּרוּצֵיהֶן (Menahot 9:5 : « leur בֵּרוּצֵיהֶן est sacré / profane » ; le rabbin propose « fentes », sens incertain en contexte de mesures de liquide et de matières sèches).
+
+**Deuxième retour du rabbin (G, D/E/F, format)** : הַמַּעֲטָן, הִגִּיעָתְךָ, הַטָּיָתְךָ confirmés ; בֵּרוּצֵיהֶן reste sans fiche (« leurs fentes » douteux ; à vérifier sur une édition critique / dikdukei soferim). Doublons contrôlés : seule שְׁפִיר avait deux lignes (fusionnées) ; מַלְוֶה, מֻקְצֶה, מֵאוּן, מוֹכִין, כּוּר, דּוּכָן, וֶשֶׁט ont une seule entrée (les lignes multiples de מַלְוֶה portent des formes différentes). טִמְּאוּנִי / טִמֵּאתָנִי sont marquées « verbe + suffixe ». Format : on garde les lignes à 5-6 champs ; un champ optionnel (lemme, racine, note halakhique) pourra être ajouté pour les seules entrées ambiguës ou à suffixe, si le besoin se présente.

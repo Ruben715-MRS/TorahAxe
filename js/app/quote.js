@@ -246,7 +246,16 @@ function quoteBuildSheet(c) {
         orig.lang = c.originale.langue;
         body.appendChild(orig);
     }
-    body.appendChild(hEl('p', 'quote-fr', quoteQuoted(c.fr)));
+    const fr = hEl('p', 'quote-fr');
+    appendLinkedText(fr, quoteQuoted(c.fr), 'screen-main');   // le verset cité s'ouvre dans le Tanakh (la fiche est un voile cliquable, que l'analyse automatique des liens ignore)
+    let fromList = false;
+    fr.addEventListener('click', ev => { if (ev.target.closest('.cmd-link')) { fromList = quoteFromList; quoteCloseSheet(true); } }, true);   // la fiche se ferme avant l'ouverture du lecteur…
+    fr.addEventListener('click', ev => {   // … et le retour du lecteur la rouvre (le lien a déjà ouvert l'outil : l'action est posée après)
+        if (!ev.target.closest('.cmd-link')) return;
+        const tool = ['tanakh', 'talmud', 'michna'].find(id => toolReturns[id] === 'screen-main' && !document.getElementById(TOOL_SCREENS[id]).classList.contains('hidden'));
+        if (tool) toolReturnActions[tool] = () => { quoteFromList = fromList; quoteBuildSheet(c); openModal('modal-quote'); const box = document.querySelector('#modal-quote .modal-content'); if (box) box.scrollTop = 0; };
+    });
+    body.appendChild(fr);
     if (c.fidelite === 'resume') body.appendChild(hEl('p', 'quote-note', t('quote.resume_note')));
     body.appendChild(quoteSection(t('quote.context'), c.contexte));
     body.appendChild(quoteSection(t('quote.explanation'), c.explication));
@@ -426,7 +435,7 @@ function quoteBuildList(body, citations) {
         rows.forEach(r => {
             const li = hEl('li');
             const b = hButton('quote-fav-item', () => { quoteFromList = true; quoteBuildSheet(r.citation); const box = document.querySelector('#modal-quote .modal-content'); if (box) box.scrollTop = 0; });
-            b.appendChild(hEl('span', 'quote-fav-text', '« ' + r.citation.fr + ' »'));
+            b.appendChild(hEl('span', 'quote-fav-text', quoteQuoted(r.citation.fr)));
             b.appendChild(hEl('span', 'quote-fav-author', '— ' + r.citation.auteur));
             if (r.item.note) b.appendChild(hEl('span', 'quote-fav-note', r.item.note));
             li.appendChild(b);

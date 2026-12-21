@@ -477,9 +477,20 @@ function appendBibleLinks(parent, text, screen) {
             start += i + 1;
         }
         if (!ref) continue;
-        parent.appendChild(document.createTextNode(text.slice(last, start)));
-        appendSourceLinks(parent, ref, screen);
-        last = start + ref.length;
+        let before = text.slice(last, start), end = start + ref.length;
+        if (before.slice(-1) === '(' && !/ ; | et /.test(ref)) {   // les parenthèses restent collées à la référence : jamais de parenthèse seule en bout de ligne
+            parent.appendChild(document.createTextNode(before.slice(0, -1)));
+            const unit = document.createElement('span');
+            unit.className = 'ref-nowrap';
+            unit.appendChild(document.createTextNode('('));
+            appendSourceLinks(unit, ref, screen);
+            if (text.charAt(end) === ')') { unit.appendChild(document.createTextNode(')')); end++; }
+            parent.appendChild(unit);
+        } else {
+            parent.appendChild(document.createTextNode(before));
+            appendSourceLinks(parent, ref, screen);
+        }
+        last = end;
     }
     parent.appendChild(document.createTextNode(text.slice(last)));
 }
