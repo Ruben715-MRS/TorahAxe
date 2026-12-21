@@ -2684,7 +2684,7 @@
 
 # Quinzième passe : mots de moins de 4 consonnes sans fiche (formes vocalisées)
 זִקַּת | זִקַּת | ziqat | nom | lien (d'obligation, de lévirat)
-אֱהֵא | אֱהֵא | éhé | verbe | que je sois (formule de vœu de nazir)
+אֱהֵא | אֱהֵא | éhé | verbe | que je sois (nazir) : formule d'engagement du vœu de nazir
 נִכֵּשׁ | נִכֵּשׁ | nikéch | verbe | il a sarclé
 זָלַף | זָלַף | zalaf | verbe | il a aspergé
 פַּגָּה | פַּגָּה | pagah | nom | figue verte
@@ -2711,6 +2711,7 @@
 תִשֹּׁךְ | תִשֹּׁךְ | tichokh | verbe | elle mordra
 אֵרֵס | אֵרֵס | érés | verbe | il a fiancé
 כוי כּוֹי | כּוֹי | koy | nom | koy (animal de statut discuté, entre bête domestique et sauvage)
+כֻּתָּח | כֻּתָּח | koutah | nom | koutah (condiment à base de lait caillé)
 `;
     return { TEXT: TEXT };
 }));
