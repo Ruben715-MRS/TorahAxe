@@ -503,3 +503,23 @@ test('lookup : les noms communs ajoutés (21/12/2026) et leurs formes ont une fi
     const keys = G.ENTRIES.map(e => e.key);
     assert.strictEqual(new Set(keys).size, keys.length);
 });
+
+test('lookup : les verbes conjugués les plus fréquents (21/12/2026) ont une fiche propre', () => {
+    const find = (w) => T.lookup(G, L.normalizeHebrew, w);
+    const he = (w) => find(w).direct.map(e => e.he);
+    assert.ok(he('קָאָמַר').includes('אָמַר'));         // « il dit » (קא + אמר)
+    assert.ok(he('תֵּימָא').includes('אָמַר'));         // « tu dis »
+    assert.ok(he('קָתָנֵי').includes('תָּנֵי'));        // « il enseigne »
+    assert.ok(he('עָסְקִינַן').includes('עָסַק'));      // « nous traitons »
+    assert.ok(he('מַשְׁכַּחַתְּ').includes('שְׁכַח'));  // « tu trouves (le cas) »
+    assert.ok(he('אוֹכֵל').includes('אֲכַל'));
+    assert.ok(he('אֵינוֹ').includes('אֵינוֹ'));
+    assert.ok(he('נִינְהוּ').includes('נִינְהוּ'));
+    assert.ok(he('אֵיתִיבֵיהּ').includes('מוֹתִיב'));
+    // Relecture du rabbin (21/12/2026) : un emprunt au grec et des rapprochements discutés n'ont pas de racine.
+    const root = (w) => G.ENTRIES.find(e => e.he === w).root;
+    assert.strictEqual(root('פַּרְהֶסְיָא'), null);
+    assert.strictEqual(root('בְּרֵיהּ'), null);
+    ['בֶּן', 'בַּת', 'יָד', 'שֵׁם'].forEach(w => assert.strictEqual(root(w), null, w));
+    assert.ok(!G.ENTRIES.some(e => e.forms.includes('צהרימ')), 'forme avec mem non final');
+});

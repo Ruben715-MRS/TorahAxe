@@ -1,4 +1,4 @@
-# Mots araméens / talmudiques DÉJÀ dans le dictionnaire (2814) : ne pas les redonner. Format : mot | catégorie | première traduction.
+# Mots araméens / talmudiques DÉJÀ dans le dictionnaire (2840) : ne pas les redonner. Format : mot | catégorie | première traduction.
 # Un mot est le même si ses consonnes (sans voyelles, lettres finales comptées comme ordinaires) sont les mêmes.
 מַאי | question | quoi ?
 מַאי טַעְמָא | question | quelle en est la raison ?
@@ -1704,7 +1704,7 @@
 יֵרָקוֹן | taanit | jaunisse (des blés)
 חָסִיל | taanit | sauterelle (espèce dévoreuse)
 אַרְבֶּה | taanit | sauterelle (criquet)
-דָּבָר | monde | chose / parole
+דָּבָר | monde | chose
 חַיָּה רָעָה | taanit | bête féroce
 עִיר שֶׁהִקִּיפוּהָ נָכְרִים | taanit | ville encerclée par l’ennemi
 סְפִינָה הַמִּטָּרֶפֶת בַּיָּם | taanit | navire en perdition
@@ -2814,3 +2814,29 @@
 אֱלֹהִים | monde | Dieu
 חֲצִי | monde | moitié
 חוֹדֶשׁ | monde | mois
+עָסַק | verbe | il s’est occupé de
+שָׁנוּ | source | ils ont enseigné
+עָלָה | verbe | il est monté
+לָקָה | verbe | il a été frappé (flagellation)
+פּוֹסֵל | droit | il invalide
+רָצָה | verbe | il a voulu
+הִגִּיעַ | verbe | il est arrivé
+מָצָא | verbe | il a trouvé
+דָּחָה | verbe | il a repoussé
+מִצְטָרֵף | verbe | il s’additionne
+מְעַכֵּב | verbe | il retarde
+רַשַּׁאי | droit | autorisé
+נוֹהֵג | droit | il est en vigueur
+עָדִיף | raisonnement | préférable
+טְפֵי | connecteur | davantage
+מִיהַת | connecteur | en tout cas
+אִיקְּלַע | verbe | il est arrivé (par hasard)
+נִינְהוּ | connecteur | ce sont (eux)
+נִיהוּ | connecteur | c’est lui
+אֵינִי | question | est-ce bien ainsi ?
+אֵינוֹ | connecteur | il n’est pas
+אַשְׁמְעִינַן | reponse | il nous fait entendre
+אִיבָּעֵית | reponse | si tu veux
+אִיבַּעְיָא | question | question posée
+טָעוּן | droit | qui requiert
+יָרַד | verbe | il est descendu
