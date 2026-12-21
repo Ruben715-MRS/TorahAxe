@@ -134,11 +134,12 @@ function toolTorahReaderInit() {
     const fitted = torahReaderSetFont(torahReaderFontId());
     torahReaderSetTaamim(torahReaderTaamimId());
     const msg = toolEl('torah-reader-msg');
-    msg.textContent = t('tools.torah_loading');
+    msg.textContent = '';
+    if (!torahReaderBody().childElementCount) torahReaderLoading(torahReaderBlocks ? 0.35 : 0.1);
     toolEl('torah-reader-retry').classList.add('hidden');
     if (torahReaderBlocks) {
         // Rouvert avant la fin du premier réglage de taille : on l'attend, comme à la première ouverture.
-        if (torahReaderFit_ctx) { msg.textContent = ''; torahReaderOpenFirst(); } else fitted.then(torahReaderOpenFitted);
+        if (torahReaderFit_ctx) torahReaderOpenFirst(); else fitted.then(torahReaderOpenFitted);
         return;
     }
     Promise.all([TorahCore.load(), torahReaderLoadParashot()]).then(([blocks, data]) => {
@@ -146,22 +147,32 @@ function toolTorahReaderInit() {
         torahReaderPages = blocks.pages;
         torahReaderData = data;
         torahReaderRanges = TorahCore.parashaRanges(blocks, data.parashot.map(p => ({ book: p.book, c: p.c, v: p.v })));
+        torahReaderLoading(0.35);
         torahReaderBuildList();
         torahReaderLoadWeek();
         // Le texte n'est affiché qu'une fois la police chargée et la taille réglée : rendu avant, il apparaissait trop gros, avec
         // des lignes coupées en deux, jusqu'à la fin du réglage.
         return torahReaderFit().then(torahReaderOpenFitted);
     }).catch(() => {
+        torahReaderLoading(null);
         msg.textContent = t('tools.torah_error');
         toolEl('torah-reader-retry').classList.remove('hidden');
     });
 }
 
+// L'écran de chargement : `ratio` (0 à 1) est l'avancée réelle (texte lu, taille réglée, pages préparées) ; null le referme.
+function torahReaderLoading(ratio) {
+    toolEl('torah-reader-loading').classList.toggle('hidden', ratio === null);
+    if (ratio === null) return;
+    const bar = toolEl('torah-reader-loading-bar');
+    bar.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+    bar.firstElementChild.style.transform = 'scaleX(' + ratio + ')';
+}
+
 // Première ouverture, taille réglée. Si l'écran a été quitté entre-temps, rien n'est rendu : la prochaine ouverture s'en charge.
 function torahReaderOpenFitted() {
-    if (!torahReaderFit_ctx) return;
-    toolEl('torah-reader-msg').textContent = '';
-    torahReaderOpenFirst();
+    if (!torahReaderFit_ctx || !torahReaderBody().clientWidth) return;
+    return torahReaderOpenFirst();
 }
 
 // Mémoire de lecture : le bloc au centre de l'écran, gardé sur l'appareil. Rien n'est enregistré avant la restauration.
@@ -201,22 +212,29 @@ function openTikkounAtVerse(ref, from) {
     openTool('torahReader', from || 'screen-main');
 }
 
+// Rend une promesse à la première ouverture (les pages sont préparées une à une, derrière l'écran de chargement).
 function torahReaderOpenFirst() {
+    const first = !torahReaderBody().childElementCount;
     if (torahReaderBlocks && torahReaderPendingVerse) {
         const v = torahReaderPendingVerse;
         torahReaderPendingVerse = null;
         const block = TorahCore.verseBlockIndex(torahReaderBlocks)[v.book + ':' + v.chapter + ':' + v.verse];
-        if (block !== undefined) { torahReaderGoBlock(block); torahReaderSaveEnabled = false; return; }
+        if (block !== undefined) { torahReaderSaveEnabled = false; return first ? torahReaderGoBlockStaged(block) : torahReaderGoBlock(block); }
     }
     if (torahReaderRanges && torahReaderPending !== null) {
         const k = torahReaderPending;
         torahReaderPending = null;
+        if (torahReaderRanges[k] && first) {
+            torahReaderSavePosition(torahReaderRanges[k].start);
+            torahReaderSaveEnabled = false;
+            return torahReaderGoBlockStaged(torahReaderRanges[k].start);
+        }
         if (torahReaderRanges[k]) { torahReaderGo(k); torahReaderSaveEnabled = false; return; }
     }
-    if (!torahReaderRanges || torahReaderBody().childElementCount !== 0) return;
+    if (!torahReaderRanges || !first) return;
     const saved = torahReaderSavedBlock();
-    torahReaderGoBlock(saved !== null ? saved : torahReaderRanges[0].start);
     torahReaderSaveEnabled = false;
+    return torahReaderGoBlockStaged(saved !== null ? saved : torahReaderRanges[0].start);
 }
 
 // --- Annotations : avec voyelles (qere surligné) ou sans voyelles (ketiv) ----------------------
@@ -373,16 +391,19 @@ function torahReaderWrappedRows(rows, annotated) {
 // ligne tienne sur une seule ligne dans l'une comme dans l'autre : le texte reste identique en changeant de vue.
 // La taille d'une ligne est la même dans les deux vues (elle est portée par la cellule).
 function torahReaderFitPage(node) {
-    const root = toolEl('screen-torah-reader');
-    const startedOn = root.classList.contains('tk-annotations-on');
+    // La vue mesurée est imposée à cette page seule (.tk-measure-*) : la changer sur tout l'écran faisait recalculer aussi les
+    // pages déjà rendues, et l'ouverture prenait plusieurs secondes.
+    const show = annotated => {
+        node.classList.toggle('tk-measure-on', annotated);
+        node.classList.toggle('tk-measure-off', !annotated);
+    };
     const lines = Array.from(node.querySelectorAll('.tk-line'));
     let pending = lines;
     for (let pass = 0; pass < 16 && pending.length; pass++) {
         const wrapped = new Set();
         [true, false].forEach(annotated => {
             // Le changement de classe et les mesures se font sans rendu intermédiaire : l'utilisateur ne voit rien.
-            root.classList.toggle('tk-annotations-on', annotated);
-            root.classList.toggle('tk-annotations-off', !annotated);
+            show(annotated);
             torahReaderWrappedRows(pending, annotated).forEach(td => wrapped.add(td));
         });
         wrapped.forEach(td => {
@@ -397,14 +418,12 @@ function torahReaderFitPage(node) {
     if (table) {
         let widest = 0;
         [true, false].forEach(annotated => {
-            root.classList.toggle('tk-annotations-on', annotated);
-            root.classList.toggle('tk-annotations-off', !annotated);
+            show(annotated);
             widest = Math.max(widest, table.getBoundingClientRect().width);
         });
         table.style.minWidth = widest.toFixed(2) + 'px';
     }
-    root.classList.toggle('tk-annotations-on', startedOn);
-    root.classList.toggle('tk-annotations-off', !startedOn);
+    node.classList.remove('tk-measure-on', 'tk-measure-off');
 }
 
 // Après un changement de police ou de largeur, on rend de nouveau les pages affichées.
@@ -587,7 +606,35 @@ let torahReaderPinned = null;
 
 // Commence au bloc `startBlock` (une ligne du rouleau) et centre cette ligne à l'écran.
 function torahReaderGoBlock(startBlock) {
+    torahReaderGoPrepare(startBlock);
+    torahReaderGoFinish(startBlock);
+}
+
+// La même chose à la première ouverture, mais en rendant la main entre deux pages : la barre de chargement avance. Abandonnée si
+// une autre ligne est demandée entre-temps, ou si l'écran est quitté (le corps est alors vidé : la prochaine ouverture recommence).
+let torahReaderGoToken = 0;
+async function torahReaderGoBlockStaged(startBlock) {
+    torahReaderGoPrepare(startBlock);
+    const token = torahReaderGoToken;
     const body = torahReaderBody();
+    toolEl('torah-reader-he').textContent = torahReaderData.parashot[torahReaderParashaOf(startBlock)].he;
+    const page = torahReaderPageOf(startBlock);
+    const lo = Math.max(0, page - TORAH_READER_KEEP_BEFORE);
+    const hi = Math.min(torahReaderPages.length - 1, page + TORAH_READER_KEEP_AFTER);
+    for (let i = lo; i <= hi; i++) {
+        torahReaderLoading(0.45 + 0.55 * (i - lo) / (hi - lo + 1));
+        await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
+        if (token !== torahReaderGoToken) return;
+        if (!body.clientWidth) { toolClear(body); return; }
+        torahReaderRender(i);
+    }
+    torahReaderLoading(1);
+    torahReaderGoFinish(startBlock);
+}
+
+function torahReaderGoPrepare(startBlock) {
+    const body = torahReaderBody();
+    torahReaderGoToken++;
     toolClear(body);
     torahReaderPinned = startBlock;
     const page = torahReaderPageOf(startBlock);
@@ -595,7 +642,12 @@ function torahReaderGoBlock(startBlock) {
     torahReaderSlots = torahReaderPages.map((_, i) => torahReaderPlaceholder(i));
     torahReaderSlots.forEach(slot => body.appendChild(slot));
     torahReaderCurrent = page;
-    torahReaderUpdateWindow(page);
+}
+
+function torahReaderGoFinish(startBlock) {
+    const body = torahReaderBody();
+    torahReaderLoading(null);
+    torahReaderUpdateWindow(torahReaderPageOf(startBlock));
     const row = body.querySelector('tr[data-block="' + startBlock + '"]');
     if (row) row.scrollIntoView({ block: 'center' });
     else body.scrollTop = 0;

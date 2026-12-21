@@ -901,6 +901,10 @@
         </header>
         <p class="tool-msg torah-reader-msg" id="torah-reader-msg" role="status"></p>
         <button type="button" class="btn hidden torah-reader-retry" id="torah-reader-retry" onclick="toolTorahReaderInit()" data-i18n="tools.torah_retry">Réessayer</button>
+        <div class="tk-loading hidden" id="torah-reader-loading">
+            <p class="tk-loading-text" id="torah-reader-loading-text" role="status" data-i18n="tools.torah_loading">Chargement du texte…</p>
+            <div class="tk-loading-bar" id="torah-reader-loading-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="torah-reader-loading-text"><i></i></div>
+        </div>
         <div class="tk-book" id="torah-reader-body" aria-label="Texte de la Torah"></div>
         <div class="tk-toggle">
             <button type="button" class="tk-annotations-toggle" id="torah-reader-vowels" aria-pressed="true" onclick="torahReaderToggleVowels()"><span class="tk-toggle-off" lang="he" aria-hidden="true">א</span><span class="tk-toggle-on" lang="he" aria-hidden="true">אֶ֨</span></button>
