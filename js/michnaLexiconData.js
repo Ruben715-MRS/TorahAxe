@@ -2681,6 +2681,36 @@
 זְרִיזוּת | זְרִיזוּת | zerizout | nom | zèle
 חֻצְפָּא | חֻצְפָּא | houtspa | nom | insolence
 אַסְפַּסְיָנוּס | אַסְפַּסְיָנוּס | aspasyanous | nom propre | Vespasien
+
+# Quinzième passe : mots de moins de 4 consonnes sans fiche (formes vocalisées)
+זִקַּת | זִקַּת | ziqat | nom | lien (d'obligation, de lévirat)
+אֱהֵא | אֱהֵא | éhé | verbe | que je sois (formule de vœu de nazir)
+נִכֵּשׁ | נִכֵּשׁ | nikéch | verbe | il a sarclé
+זָלַף | זָלַף | zalaf | verbe | il a aspergé
+פַּגָּה | פַּגָּה | pagah | nom | figue verte
+פַּגֵּי | פַּגֵּי | pagéy | nom | figues vertes de
+סָח | סָח | sah | verbe | il a parlé, conversé
+סִמֵּא | סִמֵּא | simé | verbe | il a aveuglé
+סַמֵּא | סַמֵּא | samé | verbe | il a aveuglé
+צָרַם | צָרַם | tsaram | verbe | il a entaillé (l'oreille)
+פִּטָּם | פִּטָּם | pitam | verbe | il a engraissé
+שֶׁלֶק | שֶׁלֶק | chéléq | nom | légumes bouillis
+עָף | עָף | af | verbe | il vole
+פַּנָּס | פַּנָּס | panas | nom | lanterne
+זָזָה | זָזָה | zazah | verbe | elle a bougé
+זָז | זָז | zaz | verbe | il a bougé
+אֶטַּע | אֶטַּע | éta | verbe | je planterai
+פָּקַק | פָּקַק | paqaq | verbe | il a bouché
+פָּקָק | פָּקָק | paqaq | nom | bouchon
+טֹלוּ | טֹלוּ | tolou | verbe | prenez
+דֵּהָה | דֵּהָה | déhah | verbe | il a pâli
+דֵּהֶה | דֵּהֶה | déhéh | adjectif | pâle, décoloré
+קִפֵּל | קִפֵּל | qipél | verbe | il a plié
+קִנַּח | קִנַּח | qinah | verbe | il a essuyé
+קָמֵעַ | קָמֵעַ | qaméa | nom | amulette
+תִשֹּׁךְ | תִשֹּׁךְ | tichokh | verbe | elle mordra
+אֵרֵס | אֵרֵס | érés | verbe | il a fiancé
+כוי כּוֹי | כּוֹי | koy | nom | koy (animal de statut discuté, entre bête domestique et sauvage)
 `;
     return { TEXT: TEXT };
 }));

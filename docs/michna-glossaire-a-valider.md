@@ -176,3 +176,9 @@ Entrée retirée : פְּרִישָׁה (« séparation ») écrasait הִפְר
 Reste sans fiche : les emprunts grecs ou latins, l'araméen, les noms d'outils rares et les formes ambiguës (environ 1 640 mots à une occurrence).
 
 **Retour du rabbin sur L** : retrait, corrections de fiches et gloses prioritaires validés. Ajustements appliqués : הַנֶּחְבָּל « celui qui a été blessé, frappé » (ma glose « pris en gage » était fausse ; cf. « הַנִּגְזָל וְהַנֶּחְבָּל », Shevouot 7:1) ; חוֹלְטָן « qui les échaude (les passe à l'eau bouillante) » ; מַפְקִיעִין / לְהַפְקִיעַ « faire monter (les prix) / soustraire (à un statut) » (double lecture gardée). Ordre de grandeur final : environ 1 640 mots à une occurrence restent sans fiche.
+
+## M. Quinzième passe : mots de moins de 4 consonnes sans fiche (à valider)
+
+69 mots (120 occurrences) restaient sans fiche ; 28 fiches ajoutées sous « Quinzième passe » (formes vocalisées) : 41 mots (85 occurrences) restent. Couverture : 97,7 % des occurrences (inchangée à l'arrondi), 87,3 % des mots distincts. Aucune régression ; un mot change de fiche pour le mieux (הַכּוֹי, « le koy », et non « comment ? »).
+Ajouts à relire : זִקַּת (« lien d'obligation »), אֱהֵא (formule de vœu de nazir, Nazir 1:1), פַּגָּה / פַּגֵּי (figues vertes), שֶׁלֶק (légumes bouillis), פַּנָּס (lanterne), קָמֵעַ (amulette), כּוֹי (animal de statut discuté, entre bête domestique et sauvage), אֵרֵס (« il a fiancé »), טֹלוּ (« prenez »).
+Laissés sans fiche : les chiffres hébraïques (כז, כט, כו, פב, קיט, קכח, סו, עח, מב, לז, סח, סא, קכא, צג, ל"ז : numéros de psaumes ou de versets) ; נַכֵּשׁ et דִּיר (une fiche écrasait הַמְנַכֵּשׁ et הַמַּדִּיר, cf. section I) ; פִּקָּה (« פִּקָּה שֶׁל גַּרְגֶּרֶת », partie de la trachée, sens discuté) ; קִנֵּב, טָדִי, גֵּץ / וְגֵץ, דְּלֹא (araméen), יֻצַּן, לִגַּח, קְטַע, צִמֵּעַ, תָנֵץ, גַּאם, סֶרֶט, צֶמֶל, עֲדָל, כֻּתָּח, גִּדֵּם, קִיק, פְּקַק, צִנֵּי, חִבֵּץ, עָווּ (sens douteux ou hapax).
