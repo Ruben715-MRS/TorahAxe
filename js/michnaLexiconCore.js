@@ -4,18 +4,28 @@
 // Le glossaire de la Michna (js/michnaLexiconData.js) donne le sens, DANS LA MICHNA, des mots techniques que ni la Bible ni la Guémara ne couvrent (ustensiles de Kelim, impuretés
 // de Oholot, travaux du Chabbat…). Format d'une ligne : formes | mot vocalisé | transcription | nature | sens (séparés par « / ») | remarque (facultative).
 // La Michna est écrite en hébreu rabbinique : le dictionnaire hébreu de la Bible (js/lexiconCore.js) ne connaît pas des mots aussi courants que חַיָּב (« tenu de, redevable »),
-// פָּטוּר (« exempt ») ou טָמֵא dans leur sens michnaïque. Le toucher d'un mot de la Michna (js/app/reader-lookup.js) cherche donc dans cet ordre :
-//   1. le dictionnaire biblique, comme avant : s'il connaît le mot (écriture exacte ou forme), sa fiche est inchangée ;
-//   2. sinon le pluriel en -ין (יוֹשְׁבִין) lu comme le pluriel en -ים (יוֹשְׁבִים) du dictionnaire biblique ;
-//   3. sinon le glossaire de la Michna (js/michnaLexiconData.js) ;
-//   3b. sinon le mot sans ses préfixes collés (וְהַ, מִבַּ…), cherché dans le dictionnaire biblique ;
-//   4. sinon le dictionnaire de la Guémara (js/gemaraCore.js), qui compte les mots de l'hébreu rabbinique ;
-//   5. sinon le glossaire du Siddour (js/siddurLexiconCore.js), qui a aussi des mots de la Michna ;
-//   6. sinon ce que le dictionnaire biblique propose de plus proche (mots voisins), ou rien.
-// Écriture défective : la Michna vocalisée écrit חַיָּבִין (un seul י) là où la Guémara écrit חַיָּיבִין. Les deux dictionnaires sont donc comparés SANS les lettres י et ו
+// פָּטוּר (« exempt ») ou טָמֵא dans leur sens michnaïque, et il propose pour d'autres des « faux amis » (קָרִינוּ « nous avons lu » ressemblait à קֶרֶן « capital, corne »).
+// Le toucher d'un mot de la Michna (js/app/reader-lookup.js) cherche donc DANS CET ORDRE, et s'arrête à la première étape qui donne une fiche :
+//   0. (dans l'écran, avant tout) l'analyse des suffixes pronominaux (לָהּ, בָּהּ, עָלָיו, אוֹתוֹ…), sauf si la fiche trouvée est une fiche propre (glossaire, Guémara, Siddour) ;
+//   1. une FORME VOCALISÉE du glossaire : le mot exact, voyelles comprises, avec un ou deux préfixes collés retirés. C'est la seule étape qui voit les voyelles ;
+//      elle sert à corriger un homographe ou un faux ami sans toucher aux autres mots de même écriture (רֻבָּן « leur majorité » / רַבָּן « Rabban ») ;
+//   2. une forme du glossaire en écriture consonantique EXACTE (sans י/ו retirés, sans préfixes), si une voyelle de l'entrée se retrouve dans le mot ;
+//   3. le dictionnaire biblique, comme avant ;
+//   4. le pluriel en -ין (יוֹשְׁבִין) lu comme le pluriel en -ים (יוֹשְׁבִים) du dictionnaire biblique ;
+//   5. le reste du glossaire : préfixes retirés, puis écriture défective (voir plus bas) ;
+//   6. le mot sans ses préfixes collés (וְהַ, מִבַּ…), cherché dans le dictionnaire biblique ;
+//   7. le dictionnaire de la Guémara (js/gemaraCore.js), qui compte les mots de l'hébreu rabbinique ;
+//   8. le glossaire du Siddour (js/siddurLexiconCore.js), qui a aussi des mots de la Michna ;
+//   9. sinon ce que le dictionnaire biblique propose de plus proche (mots voisins), ou rien.
+// Écriture défective : la Michna vocalisée écrit חַיָּבִין (un seul י) là où la Guémara écrit חַיָּיבִין. Les entrées sont donc aussi comparées SANS les lettres י et ו
 // (le squelette consonantique), l'écriture exacte passant toujours avant. Le squelette n'est utilisé que si le mot compte au moins trois lettres, et seulement quand le mot
 // n'est pas déjà connu tel quel : ainsi une collision (חוֹב « dette » et חַיָּב « tenu » ont le même squelette) montre les deux fiches, sans rien deviner de plus.
-// Les préfixes collés (שֶׁחַיָּב, וְחַיָּב) ne sont retirés que si le mot entier n'a rien donné.
+// GARDE-FOU : une correspondance seulement approchée (squelette) n'est gardée que si l'une des voyelles de l'entrée se retrouve dans le mot touché (sameVowels). C'est ce qui
+// écarte קָרִינוּ de קֶרֶן. Un mot sans voyelles, ou une entrée sans voyelles, ne permet pas de juger : on le garde.
+// Préfixes collés (וְ, הַ, בְּ, לְ, כְּ, מִ, שֶׁ, דְּ) : au plus deux sont retirés, et seulement si le mot entier n'a rien donné. Un radical de deux lettres (גֵּט, צָף) ne se cherche
+// qu'après UN préfixe (après deux, הַכְּנֶסֶת deviendrait נסת « elle s'est mariée »). Le pluriel -ין n'est lu comme -ים que pour la Bible : l'étendre au glossaire a été essayé
+// et rejeté (il fait apparaître des faux amis : שְׁקוּלִין → קָלִי « grains grillés », לָאוִין → אִמָּא « mère »).
+// Un mot qui n'a PAS de fiche est préférable à une fiche fausse : toute entrée vocalisée ajoutée au glossaire doit passer par la validation du rabbin (docs/michna-glossaire-a-valider.md).
 // Même réponse que LexiconCore.lookup : { word, key, direct, moreDirect, near }. Une entrée de la Guémara y devient une entrée du dictionnaire biblique
 // (he, tr, fr, note, root, level) marquée `gemara: true` et portant sa catégorie (`cat`) pour que l'écran l'étiquette.
 

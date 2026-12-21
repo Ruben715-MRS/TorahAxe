@@ -89,18 +89,17 @@ Ces mots affichaient une fiche biblique sans rapport avec la Michna. Chacun est 
 
 Ordre de recherche (changé) : forme vocalisée → glossaire de la Michna en écriture exacte (voyelles compatibles) → dictionnaire biblique → reste du glossaire (préfixes, squelette) → Guémara → Siddour.
 
-### Règles de recherche (résumé)
+### Règles de recherche (résumé ; version complète dans l'en-tête de `js/michnaLexiconCore.js`)
 
-1. Forme vocalisée exacte du glossaire (jusqu'à deux préfixes retirés).
-2. Glossaire de la Michna : écriture consonantique exacte, voyelle de base compatible.
-3. Dictionnaire biblique ; puis pluriel -ין lu comme -ים.
-4. Reste du glossaire : préfixes retirés, puis squelette sans י/ו (voyelle de base exigée, radical d'au moins 3 lettres).
-5. Mot sans préfixes cherché dans la Bible ; puis Guémara, Siddour, mots voisins.
+0. Dans l'écran : analyse des suffixes (לָהּ, עָלָיו, אוֹתוֹ…), sauf pour une fiche propre (glossaire, Guémara, Siddour).
+1. Forme vocalisée du glossaire (mot exact avec voyelles ; jusqu'à deux préfixes retirés).
+2. Glossaire, écriture consonantique exacte, si une voyelle de l'entrée se retrouve dans le mot.
+3. Dictionnaire biblique.
+4. Pluriel -ין lu comme -ים de la Bible.
+5. Reste du glossaire : préfixes retirés, puis écriture défective (squelette sans י/ו, au moins 3 lettres, voyelle compatible exigée).
+6. Mot sans préfixes cherché dans la Bible ; 7. Guémara ; 8. Siddour ; 9. mots voisins.
 
-## D. Faux amis, passes 3 et 4 (mots plus rares) — validée par le rabbin
-
-Une centaine d'entrées vocalisées de plus (sections « troisième passe » et « quatrième passe » de `js/michnaLexiconData.js`). Mots les plus importants à relire : מִינִים (hérétiques), מֵחַם (bouilloire), מָשְׁכוּ (ils ont tiré : acquisition par meshikha), מָבוֹי (ruelle), שְׁפִיר (placenta), מַלְוֶה (prêteur), הֶבְקֵר (bien abandonné), הַוֶּשֶׁט (œsophage), מֵאוּן (refus), מוֹכִין (bourre), מַפְשִׁיטִין (qui écorchent), חֵרְשׁוֹת (sourdes-muettes), מֻקְצֶה, מֻדָּר / מוּפָר, כוֹר, דּוּכָן, מַחֲרִים, מַפְטִירִין.
-Les autres sont des formes grammaticales simples (ses frères, son père, ses voisins, etc.).
+Garde-fous : au plus deux préfixes ; un radical de 2 lettres seulement après un préfixe ; le pluriel -ין n'est pas étendu au glossaire (essayé : il crée des faux amis comme שְׁקוּלִין → « grains grillés »). Sur toute la Michna, 3 % des occurrences (4 110 mots) restent sans fiche, surtout des formes à suffixe rares et des noms propres ; aucune règle générale ne les rattraperait sans fausses fiches.
 
 ## E. Faux amis, passes 5 à 8 (mots rares et isolés) — validée par le rabbin
 
