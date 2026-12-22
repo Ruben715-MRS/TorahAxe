@@ -358,7 +358,7 @@ function tehilimRender() {
     openBtn.onclick = () => {
         if (typeof tanakhOpenAt === 'function') {
             toolReturns.tanakh = 'screen-tehilim';
-            tanakhOpenAt('psaumes', tehilimState.psalms[0].n - 1, 'he');
+            tanakhOpenAt('psaumes', tehilimState.psalms[0].n - 1, 'both');
         }
     };
     secEnd.appendChild(openBtn);
