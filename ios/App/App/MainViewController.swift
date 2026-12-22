@@ -8,6 +8,9 @@ class MainViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(CompassPlugin())
         bridge?.registerPluginInstance(CalendarExportPlugin())
         bridge?.registerPluginInstance(CloudBackupPlugin())
+        #if DEBUG
+        bridge?.registerPluginInstance(WakeTestPlugin())   // prototype du réveil de Chabbat : absent de la version publiée
+        #endif
     }
 
     // Apparence « Auto » : quand l'app passe en arrière-plan, iOS la photographie en clair puis en sombre pour le sélecteur

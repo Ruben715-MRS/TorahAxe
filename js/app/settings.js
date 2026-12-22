@@ -396,6 +396,7 @@ function rmRender(body) {
     zm.onclick = rdOpenZmanim;
     rdGroup(body, 'Zmanim', zm, 'Votre lieu, les opinions de calcul et les notifications (bougies, Omer, Roch \'Hodesh…).');
     if (typeof quoteReminderRender === 'function') quoteReminderRender(body);   // « Rappel de citation » (js/app/quote-reminder.js) : seulement dans l'app iPhone
+    if (typeof wakeTestRender === 'function') wakeTestRender(body);   // prototype du réveil de Chabbat (js/app/wake-alarm.js) : dans une version de débogage seulement
 }
 
 function apSet(key, value) {
