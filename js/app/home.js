@@ -1689,9 +1689,9 @@ function homeRenderToday(content) {
         firstRow[firstRow.length - 1].dataset.studyKind = 'daf';
     }
     const h = day.ctx.hebrew;
-    const tehilim = cardOn('tehilim') ? zmTehilimText(h) : null;
+    const tehilim = cardOn('tehilim') ? zmTehilimText(h, tehilimPlan()) : null;
     if (tehilim) {
-        firstRow.push(homeInfoCard('Téhilim du jour', tehilim, t('tools.zm_tehilim_day', { n: h.day }), () => openTehilim('screen-main')));
+        firstRow.push(homeInfoCard('Téhilim du jour', tehilim, tehilimPlan() === 'week' ? t('tehilim.week_sub', { day: t('tehilim.wd_' + day.ctx.weekday) }) : t('tools.zm_tehilim_day', { n: h.day }), () => openTehilim('screen-main')));
         firstRow[firstRow.length - 1].dataset.studyKind = 'tehilim';
     }
 

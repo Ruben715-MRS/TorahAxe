@@ -27,12 +27,15 @@ function openTechouva(fromScreen) {
 
 function tdBack() { gamesBackTo(tdReturn); }
 function tdOpenLaws() { if (typeof openPeriod === 'function') openPeriod('kippour', 'screen-techouva'); }
+// Le siddour ashkénaze n'a pas encore les Séli'hot des dix jours (data/siddur/ashkenaz) : sans texte à ouvrir, pas de bouton.
+function tdHasSelihot() { return (typeof riteFull === 'function' ? riteFull() : 'sefarade') !== 'ashkenaze'; }
 function tdOpenSelihot() { openSiddurSections(['selihot-generales'], t('td.selihot_title')); }
 function tdOpenSiddur() { openTool('siddur', 'screen-techouva'); }
 
 function tdRender() {
     const body = document.getElementById('techouva-body');
     body.textContent = '';
+    document.getElementById('td-bar-selihot').hidden = !tdHasSelihot();
     const s = tdToday();
     if (!s) {
         body.appendChild(pourimEl('p', 'han-note', t('td.none')));

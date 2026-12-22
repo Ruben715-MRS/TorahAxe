@@ -6,11 +6,13 @@
 // celle de la Bible du Rabbinat 1899, déjà dans data/tanakh/psaumes.json (domaine public). Pour une lecture (qeré / ketiv), on garde le mot lu (qeré).
 // Contenu halakhique **à relire par une personne compétente** (choix des psaumes et des strophes, usage selon les communautés).
 // Usage : node scripts/build_siddur_psaumes.js     puis : node scripts/merge_siddur_fallback.js   (reprend le nouveau groupe dans les siddourim 'Habad et ashkénaze)
+// Attention : les espaces insécables de la traduction ont été posées ensuite, directement dans les données ; relancer ce script les retirerait.
 // Idempotent : relancer réécrit les mêmes fichiers et ne duplique rien dans index.json.
 
 const fs = require('fs');
 const path = require('path');
 const S = require('../js/siddurCore.js');
+const TorahCore = require('../js/torahCore.js');
 const ROOT = path.resolve(__dirname, '..');
 const DIR = path.join(ROOT, 'data', 'siddur');
 const PSALMS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'tanakh', 'psaumes.json'), 'utf8'));
@@ -30,8 +32,8 @@ const LETTRES = ['אָלֶף', 'בֵּית', 'גִּימֶל', 'דָּלֶת', '
 
 // Nettoie un verset : lecture (qeré) au lieu de l'écriture (ketiv), plus de cantillation, de paseq ni de liant de largeur nulle ; ':' pour la fin du verset.
 function cleanVerse(v) {
-    return v
-        .replace(/[^\s\[\]#]+#\[([^\]]*)\]/g, '$1')
+    return TorahCore.dropKetiv(v)
+        .replace(/[\[\]]/g, '')
         .replace(/[֑-֯׀ׅׄ‍]/g, '')
         .replace(/׃/g, ':')
         .replace(/\s+/g, ' ')

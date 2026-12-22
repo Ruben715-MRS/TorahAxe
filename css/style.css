@@ -19222,7 +19222,10 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
    Les boutons Phonétique / Traduction réutilisent .han-toggle (Hanouka) ; seuls les masquages propres à cet écran sont redéfinis. */
 .teh-hide-tr .teh-tr, .teh-hide-fr .teh-fr { display: none; }
 .teh-subrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.teh-sub { color: var(--muted-text); font-size: 13px; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.teh-plan { margin: 0 0 10px; }
+.teh-day-arrow { flex: 0 0 auto; width: 40px; height: 44px; margin: -4px -8px; padding: 0; border: none; background: transparent; color: var(--accent); font-size: 24px; font-weight: 700; line-height: 1; }
+.teh-day-arrow:disabled { opacity: .35; }
+.teh-sub { flex: 1 1 auto; min-width: 0; color: var(--muted-text); font-size: 13px; line-height: 1.3; margin: 0; }
 .teh-range { flex: 0 0 auto; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
 .teh-seg { display: flex; margin: 12px 0 0; border: 1px solid var(--border-soft); border-radius: 12px; overflow: hidden; background: var(--surface); }
 .teh-seg-btn { flex: 1; padding: 9px 4px; border: none; background: transparent; color: var(--accent); font-weight: 700; font-size: 13px; }
@@ -20419,6 +20422,7 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 :root[data-theme="dark"] .team-versus-side.is-mine .team-versus-score,
 :root[data-theme="dark"] .teh-chip:not(.active),
 :root[data-theme="dark"] .teh-link,
+:root[data-theme="dark"] .teh-day-arrow,
 :root[data-theme="dark"] .teh-nav button,
 :root[data-theme="dark"] .teh-seg-btn:not(.active),
 :root[data-theme="dark"] .teh-tab:not(.active),

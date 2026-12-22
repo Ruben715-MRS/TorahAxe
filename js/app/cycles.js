@@ -176,7 +176,7 @@ function cyclesTodayNode(s, fixed, className, done, plain) {
 // Ce qu'ouvre une reliure : le livre du cycle, à l'endroit où l'on en est aujourd'hui quand c'est possible ; le retour ramène à cet écran. Null : rien à ouvrir.
 function cyclesOpener(s, fixed, israel) {
     const back = 'screen-progress';
-    if (s.id === 'tehilim' && typeof openTehilim === 'function') return () => openTehilim(back);
+    if (s.id === 'tehilim' && typeof openTehilim === 'function') return () => openTehilim(back, 'month');   // ce cycle est celui du mois, quel que soit le découpage choisi
     if (s.id === 'tanya' && typeof sefOpenTanya === 'function') return () => sefOpenTanya(back);
     if ((s.id === 'rambam3' || s.id === 'rambam1') && typeof sefOpenChapter === 'function' && typeof RambamYomiCore !== 'undefined') {
         // Le premier chapitre du jour ; « suivant » (en bas de la lecture) mène aux autres.

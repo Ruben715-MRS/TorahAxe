@@ -397,6 +397,14 @@
         if (monthDays === 29 && day === 29) return [TEHILIM_DAYS[28][0], TEHILIM_DAYS[29][1]];
         return TEHILIM_DAYS[day - 1] || null;
     }
+    // La division en 7 jours, imprimée dans les livres de Téhilim : dimanche (0) … Chabbat (6). Contenu à relire par une personne compétente.
+    var TEHILIM_WEEK = [[1, 29], [30, 50], [51, 72], [73, 89], [90, 106], [107, 119], [120, 150]];
+    // La part de Téhilim du jour hébraïque `h` ({ year, month, day }) : par mois (défaut), ou par semaine si `plan` vaut 'week'. Même forme que tehilimOfDay.
+    function tehilimPart(h, plan) {
+        if (plan === 'week') return TEHILIM_WEEK[HC.weekdayOf(CY.hebrewToFixed(h.year, h.month, h.day))];
+        var month = HC.monthsOf(h.year).filter(function (m) { return m.id === h.month; })[0];
+        return tehilimOfDay(h.day, month ? month.days : 30);
+    }
 
     // --- Tahanoun ------------------------------------------------------------------------------------------------------------------------
     // Vrai si l'on ne dit pas Tahanoun ce jour-là (Chaharit et Minha). `israel` : jours de fête d'Israël (un jour de moins en Tishri).
@@ -535,11 +543,11 @@
 
     return {
         DEFAULTS: DEFAULTS, PROFILES: PROFILES, PROFILE_KEYS: PROFILE_KEYS, profileOf: profileOf, applyProfile: applyProfile, DAWN_OPINIONS: DAWN_OPINIONS, NIGHT_OPINIONS: NIGHT_OPINIONS, GUEDOLA_OPINIONS: GUEDOLA_OPINIONS, MISHEYAKIR_OPINIONS: MISHEYAKIR_OPINIONS,
-        MASECHTOT: MASECHTOT, DAF_CYCLE_LENGTH: DAF_CYCLE_LENGTH, TEHILIM_DAYS: TEHILIM_DAYS,
+        MASECHTOT: MASECHTOT, DAF_CYCLE_LENGTH: DAF_CYCLE_LENGTH, TEHILIM_DAYS: TEHILIM_DAYS, TEHILIM_WEEK: TEHILIM_WEEK,
         isValidTimeZone: isValidTimeZone, tzOffsetMs: tzOffsetMs, localToUtc: localToUtc, civilDateOf: civilDateOf,
         solarEvent: solarEvent, solarNoon: solarNoon, inIsrael: inIsrael, candleMinutes: candleMinutes,
         zmanim: zmanim, hametsTimes: hametsTimes, roundMinute: roundMinute, rounded: rounded, formatTime: formatTime, formatSeconds: formatSeconds, formatDuration: formatDuration,
-        shabbatOf: shabbatOf, dafYomi: dafYomi, tehilimOfDay: tehilimOfDay, noTachanun: noTachanun, tachanunStatus: tachanunStatus,
+        shabbatOf: shabbatOf, dafYomi: dafYomi, tehilimOfDay: tehilimOfDay, tehilimPart: tehilimPart, noTachanun: noTachanun, tachanunStatus: tachanunStatus,
         moladOf: moladOf, levanaWindow: levanaWindow, levanaEvenings: levanaEvenings,
         hilloulotFor: hilloulotFor, normalizePlace: normalizePlace, parseGeocoding: parseGeocoding, parseReverseGeocoding: parseReverseGeocoding, sameSpot: sameSpot
     };
