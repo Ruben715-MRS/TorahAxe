@@ -807,6 +807,54 @@ def main():
             if others > sum(r0['err']) + 0.15: continue
             print(s, 'ligne %d écartée, reprise dans %s' % (l[0], o_), file=sys.stderr)
             lines[o_] = cand
+    # bout de Guémara pris pour un commentaire : quand la Guémara court à côté d'une colonne de commentaire, la fin d'une de ses lignes peut être
+    # rangée dans Rachi ou Tossafot (ex. Chabbath 138b « דבר ה' זו הלכה דבר ה' זה הקץ », 93b, 155a). Cette ligne du commentaire est fausse et
+    # prend des mots à la page voisine ; la ligne de Guémara, trop courte, tasse les siens. Une ligne fausse d'un commentaire, à la hauteur d'une
+    # ligne de Guémara et séparée d'elle par une gouttière étroite, est donc essayée comme prolongement de cette ligne : gardé si la ligne de
+    # Guémara entière concorde (et pas moins bien qu'avant), sans nouvelle ligne fausse dans la Guémara, avec moins de lignes fausses dans le
+    # commentaire (les mots que la ligne fausse s'attribuait y sont replacés : les autres lignes peuvent s'en trouver un peu moins bien accordées,
+    # d'où la marge). Si la ligne de Guémara n'est juste qu'avec ce bout mais que le commentaire refuse de le céder, le plan est rejeté.
+    bad = lambda x, r: sum(1 for e in r['err'] if e > TOL[x]) if r else 0
+    def g_pair(l):
+        # la ligne de Guémara voisine, à condition qu'une autre ligne de Guémara proche (à 60 px) ait déjà la largeur de la ligne prolongée : là où
+        # la Guémara occupe toute la largeur (bas de page). Le long d'une colonne de Guémara étroite, une ligne de Rachi mal lue n'est pas essayée
+        # (sans ce filtre, l'essai, qui réaligne toute la Guémara, coûte plusieurs minutes à certaines pages).
+        for j, g in enumerate(lines['G']):
+            if abs(g[0] - l[0]) <= 3 and (0 <= l[1] - g[2] <= 30 or 0 <= g[1] - l[2] <= 30):
+                m0, m1 = min(g[1], l[1]), max(g[2], l[2])
+                if any(h is not g and abs(h[0] - l[0]) <= 60 and h[1] <= m0 + 15 and h[2] >= m1 - 15 for h in lines['G']): return j
+                return None
+        return None
+    def give_to_g(s, ks):
+        """Rend à la Guémara les lignes ks du flux s (chacune prolonge sa ligne de Guémara) si le contrôle l'accepte."""
+        r0, rg0 = run(s, lines[s]), run('G', lines['G'])
+        ng = list(lines['G']); gis = []
+        for k in ks:
+            l = lines[s][k]; gi = g_pair(l); g = ng[gi]; gis.append(gi)
+            ng[gi] = type(g)([g[0], min(g[1], l[1]), max(g[2], l[2])] + list(g[3:]))
+        ns = [l for k, l in enumerate(lines[s]) if k not in ks]
+        rg1 = run('G', ng); r1 = run(s, ns) if ns else None
+        ok = (rg1 is not None and all(rg1['err'][gi] <= max(TOL['G'], rg0['err'][gi]) for gi in gis) and bad('G', rg1) <= bad('G', rg0)
+              and placed(rg1) >= placed(rg0) and (r1 is None or bad(s, r1) < bad(s, r0)
+                                                   and sum(r1['err']) <= sum(r0['err']) - sum(r0['err'][k] for k in ks) + 1.0 * len(ks)))
+        if not ok and rg1 is not None and all(rg0['err'][gi] > TOL['G'] >= rg1['err'][gi] for gi in gis):
+            g_frag.extend((s, tuple(lines[s][k])) for k in ks)     # la ligne de Guémara n'est juste qu'avec ce bout : le plan qui le laisse au commentaire est faux
+        if ok:
+            for k, gi in zip(ks, gis): print(s, 'ligne %d : bout de la ligne de Guémara %d, rendu à la Guémara' % (lines[s][k][0], ng[gi][0]), file=sys.stderr)
+            lines['G'] = ng; lines[s] = ns
+        return ok
+    g_frag = []
+    for s in 'RT':
+        if not lines['G'] or not lines[s]: continue
+        r0 = run(s, lines[s])
+        if r0 is None: continue
+        ks = [k for k, l in enumerate(lines[s]) if r0['err'][k] > TOL[s] and g_pair(l) is not None]
+        if len({g_pair(lines[s][k]) for k in ks}) < len(ks): continue          # deux lignes pour une seule ligne de Guémara : pas de choix sûr
+        # toutes ensemble d'abord (plusieurs bouts à la suite : déplacé seul, chacun laisse ses mots aux autres, ex. Chabbath 93b), puis une à une
+        if len(ks) > 1 and give_to_g(s, ks): continue
+        for l in [lines[s][k] for k in ks]:
+            if l in lines[s] and lines['G']: give_to_g(s, [lines[s].index(l)])
+    g_frag = sorted({l[0] for x, l in g_frag if l in map(tuple, lines[x])})         # seuls comptent les bouts restés au commentaire
     # une ligne coupée à une gouttière (en-tête en gras, hauteur mal mesurée : ex. Chabbath 104a « ליכסיף מיניה… », 35b) est
     # prolongée sur l'encre qui la continue à la même hauteur, tant qu'aucune autre ligne ne la couvre : sinon ses mots seraient tassés dans une
     # ligne trop courte (ou perdus). Le contrôle qui suit relit la ligne entière.
@@ -883,6 +931,9 @@ def main():
     unc = uncovered(ink, out, info, frames, header_end(ink) + 3)
     big = [u for u in unc if u[3] >= 15 and u[2] - u[1] >= 100]
     if unc: print('encre non couverte (y, x0, x1, lettres) :', unc, file=sys.stderr)
+    if g_frag:
+        out['ok'] = 0
+        print('  échec page : bout de Guémara laissé au commentaire (lignes %s)' % ', '.join(map(str, g_frag)), file=sys.stderr)
     if big:
         out['ok'] = 0
         print('  échec page : texte imprimé hors de toute ligne du plan', big, file=sys.stderr)

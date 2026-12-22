@@ -85,10 +85,10 @@ def problems(n, plans):
     return out
 
 
-def reconcile(tractate, n, plans, d, maxgap=3):
+def reconcile(tractate, n, plans, d, maxgap=3, rd=None):
     """Deux plans voisins qui ne coupent pas au même endroit (à `maxgap` mots près) : on choisit une seule coupure, celle qui accorde le mieux
-    la dernière ligne lue de l'un et la première de l'autre avec nos mots (rapports <amoud>.rep.json d'analyze_page.py, dans le même dossier).
-    Seulement pour un flux sans tranches (champ o). Rend la liste des coupures changées ; les plans changés sont réécrits."""
+    la dernière ligne lue de l'un et la première de l'autre avec nos mots (rapports <amoud>.rep.json d'analyze_page.py, dans le même dossier ou dans `rd`).
+    Rend la liste des coupures changées ; les plans changés sont réécrits."""
     equiv = ocr_align.load_equiv(); done = []
     toks = {}
     def words(s, k):
@@ -96,28 +96,39 @@ def reconcile(tractate, n, plans, d, maxgap=3):
         return toks[s, k]
     for k in sorted(plans):
         if k + 1 not in plans: continue
-        rk, r1 = (os.path.join(d, label(x) + '.rep.json') for x in (k, k + 1))
+        rk, r1 = (os.path.join(rd or d, label(x) + '.rep.json') for x in (k, k + 1))
         if not (os.path.exists(rk) and os.path.exists(r1)): continue
         rk, r1 = json.load(open(rk, encoding='utf-8')), json.load(open(r1, encoding='utf-8'))
         for s in 'GRT':
             A, B = plans[k]['streams'][s], plans[k + 1]['streams'][s]
             la = [l for l in A['lines'] if l[4] != 2]; lb = [l for l in B['lines'] if l[4] != 2]
-            if 'o' in A or 'o' in B or not la or not lb or s not in rk or s not in r1: continue
+            if not la or not lb or s not in rk or s not in r1: continue
             nk = n[s][k]; E = A['e'] - nk; S = B['a']
             if E == S or abs(E - S) > maxgap: continue
+            # ligne de bord de k : celle qui porte la fin de la tranche qui finit en A['e'] (la dernière ligne sans champ o) ; de k+1, celle qui
+            # commence en B['a'] (la première). Avec un champ o (sauts dans l'ordre imprimé), elles peuvent être au milieu de la page.
+            ra = next((r for r in A.get('o', [[A['a'], A['e']]]) if r[1] == A['e']), None)
+            rb = next((r for r in B.get('o', [[B['a'], B['e']]]) if r[0] == B['a']), None)
+            if ra is None or rb is None: continue
+            ia = max((x for x, l in enumerate(la) if ra[0] <= l[3] < ra[1]), key=lambda x: la[x][3], default=None)
+            ib = next((x for x, l in enumerate(lb) if l[3] == rb[0]), None)
+            if ia is None or ib is None: continue
             # réclame : au bas de la page, l'imprimé répète seul le premier mot de la page suivante (ex. מדסיפא au bas de 15a, Rachi). La dernière
             # ligne de k ne porte alors que ce mot, que k+1 montre aussi : la réclame n'est pas reproduite, le mot reste en tête de k+1.
-            if S <= E - 1 and la[-1][3] - nk == E - 1 and len(la) > 1:
+            if 'o' not in A and S <= E - 1 and la[-1][3] - nk == E - 1 and len(la) > 1:
                 A['lines'].remove(la[-1]); la = la[:-1]; E -= 1; A['e'] = E + nk
                 done.append('%s %s|%s : réclame écartée' % (s, label(k), label(k + 1)))
                 for x in (k, k + 1):
                     json.dump(plans[x], open(os.path.join(d, label(x) + '.json'), 'w'), separators=(',', ':'))
                 if E == S: continue
+                ia = len(la) - 1
             # mots en rangs de l'amoud k+1 (négatifs : fin de l'amoud k)
             wk, w1 = words(s, k), words(s, k + 1)
             W = lambda i, j: [wk[nk + x] if x < 0 else w1[x] for x in range(i, j) if -nk <= x < len(w1)]
-            first_last = la[-1][3] - nk; end_first = lb[1][3] if len(lb) > 1 else B['e']
-            qa = ocr_align.norm_ocr(rk[s][len(la) - 1]['lu'], ocr_align.script_of(s)); qb = ocr_align.norm_ocr(r1[s][0]['lu'], ocr_align.script_of(s))
+            first_last = la[ia][3] - nk
+            nxt = [l[3] for l in lb if rb[0] < l[3] < rb[1]]
+            end_first = min(nxt) if nxt else rb[1]
+            qa = ocr_align.norm_ocr(rk[s][ia]['lu'], ocr_align.script_of(s)); qb = ocr_align.norm_ocr(r1[s][ib]['lu'], ocr_align.script_of(s))
             eq = equiv[ocr_align.script_of(s)]
             best = None
             for b in range(min(E, S), max(E, S) + 1):
@@ -126,7 +137,7 @@ def reconcile(tractate, n, plans, d, maxgap=3):
                 if best is None or c < best[0]: best = (c, b)
             if not best: continue
             b = best[1]
-            A['e'] = b + nk; B['a'] = b; lb[0][3] = b
+            A['e'] = b + nk; ra[1] = b + nk; B['a'] = b; rb[0] = b; lb[ib][3] = b
             done.append('%s %s|%s : %d et %d -> %d' % (s, label(k), label(k + 1), E, S, b))
             for x in (k, k + 1):
                 json.dump(plans[x], open(os.path.join(d, label(x) + '.json'), 'w'), separators=(',', ':'))
@@ -137,6 +148,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('tractate'); ap.add_argument('dir', nargs='?'); ap.add_argument('--prune', action='store_true')
     ap.add_argument('--reconcile', action='store_true', help='accorder d\'abord les coupures voisines décalées de quelques mots (rapports .rep.json requis)')
+    ap.add_argument('--reports', help='dossier des rapports <amoud>.rep.json (défaut : celui des plans)')
     a = ap.parse_args()
     d = a.dir or os.path.join(ROOT, 'data', 'talmud', 'daf', a.tractate)
     idx = json.load(open(os.path.join(ROOT, 'data', 'talmud', 'index.json'), encoding='utf-8'))
@@ -154,7 +166,9 @@ def main():
             print(lb, ': le plan ne correspond plus à nos textes (n)', file=sys.stderr); continue
         plans[k] = p
     if a.reconcile:
-        for x in reconcile(a.tractate, n, plans, d): print('coupure accordée :', x, file=sys.stderr)
+        miss = [label(k) for k in plans if not os.path.exists(os.path.join(a.reports or d, label(k) + '.rep.json'))]
+        if miss: print('rapports .rep.json absents (coupures non accordées) :', ', '.join(miss), file=sys.stderr)
+        for x in reconcile(a.tractate, n, plans, d, rd=a.reports): print('coupure accordée :', x, file=sys.stderr)
     dropped = []
     while True:
         pb = problems(n, plans)
