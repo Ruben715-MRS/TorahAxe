@@ -338,6 +338,21 @@
         });
     }
 
+    // Hauteur de la page affichée : le scan est coupé au ras de la dernière ligne alors qu'il garde un blanc au-dessus de la première ;
+    // on prolonge la page pour que le blanc du bas soit au moins égal à celui du haut.
+    function dafHeight(layout) {
+        var top = Infinity, bottom = 0;
+        Object.keys(layout.streams).forEach(function (s) {
+            var st = layout.streams[s];
+            st.lines.forEach(function (l) {
+                var half = (l[4] === 2 ? l[5] : st.p) / 2;
+                top = Math.min(top, l[0] - half);
+                bottom = Math.max(bottom, l[0] + half);
+            });
+        });
+        return top === Infinity ? layout.h : Math.max(layout.h, bottom + Math.max(0, top));
+    }
+
     // Les mots qu'un plan montre, en rangs relatifs à son amoud (négatifs : fin de l'amoud précédent ; n et au-delà : début du suivant).
     function dafShown(stream) {
         var out = [], rs = stream.o || [[stream.a || 0, stream.e == null ? stream.n : stream.e]];
@@ -414,7 +429,7 @@
     }
 
     return {
-        dafTokens: dafTokens, dafLines: dafLines, dafShown: dafShown, dafFallback: dafFallback, dafSlice: dafSlice,
+        dafTokens: dafTokens, dafLines: dafLines, dafHeight: dafHeight, dafShown: dafShown, dafFallback: dafFallback, dafSlice: dafSlice,
         tractates: tractates, find: find, rank: rank, amoudLabel: amoudLabel, pageOf: pageOf, hebrewAmoud: hebrewAmoud, dafOf: dafOf,
         chapterAt: chapterAt, chaptersStartingIn: chaptersStartingIn, step: step, isHadran: isHadran, dafYomiTarget: dafYomiTarget, DAF_YOMI: DAF_YOMI, wordAt: wordAt, lookup: lookup, plainLookup: plainLookup, summaryOf: summaryOf, refOf: refOf, sugyotIn: sugyotIn, michnaRefIn: michnaRefIn, talmudOfMishna: talmudOfMishna,
         hebrewNumber: M.hebrewNumber, maskIds: M.maskIds, parseComment: M.parseComment, stripMarks: M.stripMarks, splitLineParts: M.splitLineParts

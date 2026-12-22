@@ -116,3 +116,12 @@ test('dafSlice : les mots d\'une tranche, avec voyelles et gras, au même décou
         });
     });
 });
+
+test('dafHeight : le blanc du bas de la page est au moins égal à celui du haut', () => {
+    const line = (y, extra) => [y, 0, 100, 0].concat(extra || [1]);
+    const page = (h, ...lines) => ({ w: 100, h, streams: { G: { p: 20, lines } } });
+    assert.strictEqual(T.dafHeight(page(505, line(60), line(490))), 550);       // haut 50, bas 5 -> 50
+    assert.strictEqual(T.dafHeight(page(900, line(60), line(490))), 900);       // déjà assez de blanc
+    assert.strictEqual(T.dafHeight(page(505, line(80, [2, 100]), line(490))), 530);   // un cadre compte avec sa propre hauteur
+    assert.strictEqual(T.dafHeight(page(505)), 505);
+});

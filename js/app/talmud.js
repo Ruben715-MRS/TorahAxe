@@ -699,7 +699,8 @@ function talmudDafExactNode(tr, book, page, layout) {
     bar.appendChild(out); bar.appendChild(level); bar.appendChild(zin);
     const frame = talmudNode('div', 'talmud-xframe');
     const sheet = talmudNode('div', 'talmud-xpage');
-    sheet.style.aspectRatio = layout.w + ' / ' + layout.h;
+    const pageH = TalmudCore.dafHeight(layout);   // même blanc en bas qu'en haut
+    sheet.style.aspectRatio = layout.w + ' / ' + pageH;
     for (const s of ['G', 'R', 'T']) {
         const st = layout.streams[s];
         lines[s].forEach(l => {
@@ -708,8 +709,8 @@ function talmudDafExactNode(tr, book, page, layout) {
             const h = l.frame ? l.h : st.p;   // un cadre (premier mot du traité) garde la hauteur imprimée ; son mot y est en grand
             el.style.left = (l.x0 / layout.w * 100) + '%';
             el.style.width = ((l.x1 - l.x0) / layout.w * 100) + '%';
-            el.style.top = ((l.y - h / 2) / layout.h * 100) + '%';
-            el.style.height = (h / layout.h * 100) + '%';
+            el.style.top = ((l.y - h / 2) / pageH * 100) + '%';
+            el.style.height = (h / pageH * 100) + '%';
             el.style.fontSize = 'calc(var(--daf-s) * ' + (l.frame ? Math.round(h * 0.42) : st.fs) + 'px)';
             l.words.forEach(w => {
                 const sp = talmudNode('span', 'talmud-xw');
