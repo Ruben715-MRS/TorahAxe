@@ -43,8 +43,6 @@ function datesShortLabel(type) { return t('dates.short_' + type, { term: datesTe
 function datesInText(n) { return n === 0 ? t('dates.in_days_0') : n === 1 ? t('dates.in_days_1') : t('dates.in_days_n', { n: n }); }
 function datesYearsText(item, n) { return t((item.type === 'hazkara' ? 'dates.years_hazkara' : 'dates.years_other') + (n === 1 ? '_1' : ''), { n: n }); }
 function datesTodayFixed() { return homeDay().fixed; }
-// « 18:00 » → « 18h », « 07:15 » → « 7h15 ».
-function datesHourText(hhmm) { const [h, m] = hhmm.split(':'); return Number(h) + 'h' + (m === '00' ? '' : m); }
 
 // --- L'accueil ----------------------------------------------------------------------------------------------------------------------------------------
 // Les dates des 7 prochains jours, pour les cartes de l'onglet « Aujourd'hui » : [{ label, value, sub }]. Une Hazkara de demain « commence ce soir » (le jour commence à la tombée de la nuit).
@@ -412,13 +410,19 @@ function datesRenderFormNow() {
             kaddishBox.appendChild(dSegment([['burial', t('dates.f_kaddish_burial')], ['death', t('dates.f_kaddish_death')]], f.kaddishFrom, v => { f.kaddishFrom = v; kaddishDraw(); datesRenderSteps(); }, t('dates.f_kaddish_from')));
             // Le rappel quotidien pour le minyan : une case, et l'heure à côté.
             const line = dEl('div', 'dates-kaddish-remind');
-            // Une liste, et non un champ d'heure du système : celui-ci suit la langue de l'appareil (« 6:00 PM ») ; ici on lit toujours « 18h ».
-            const times = Array.from({ length: 96 }, (_, i) => String(Math.floor(i / 4)).padStart(2, '0') + ':' + String((i % 4) * 15).padStart(2, '0'));
-            if (times.indexOf(f.kaddishAt) < 0) { times.push(f.kaddishAt); times.sort(); }
-            const time = dSelect(times.map(v => [v, datesHourText(v)]), f.kaddishAt, v => { f.kaddishAt = v; });
-            time.disabled = !f.kaddishOn;
-            time.setAttribute('aria-label', t('dates.f_kaddish_at'));
-            line.append(dCheck(t('dates.f_kaddish_remind'), f.kaddishOn, v => { f.kaddishOn = v; time.disabled = !v; }), time);
+            // Deux listes (heures, minutes), et non un champ d'heure du système : celui-ci suit la langue de l'appareil (« 6:00 PM ») ; ici on lit toujours l'heure sur 24 heures.
+            const two = n => Array.from({ length: n }, (_, i) => { const v = String(i).padStart(2, '0'); return [v, v]; });
+            const hm = f.kaddishAt.split(':');
+            const pick = (index, count, label) => {
+                const sel = dSelect(two(count), hm[index], v => { hm[index] = v; f.kaddishAt = hm.join(':'); });
+                sel.disabled = !f.kaddishOn;
+                sel.setAttribute('aria-label', t(label));
+                return sel;
+            };
+            const hours = pick(0, 24, 'dates.f_kaddish_hour'), minutes = pick(1, 60, 'dates.f_kaddish_minute');
+            const time = dEl('span', 'dates-kaddish-time');
+            time.append(hours, dEl('span', '', ':'), minutes);
+            line.append(dCheck(t('dates.f_kaddish_remind'), f.kaddishOn, v => { f.kaddishOn = v; hours.disabled = minutes.disabled = !v; }), time);
             kaddishBox.appendChild(line);
             kaddishBox.appendChild(dEl('p', 'tool-small', t(typeof TorahAxeNotifications !== 'undefined' && TorahAxeNotifications.isSupported()
                 ? (datesStoredPlace() ? 'dates.f_kaddish_remind_note' : 'dates.rem_need_place') : 'dates.rem_unsupported')));
