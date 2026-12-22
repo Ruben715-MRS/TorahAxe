@@ -30,6 +30,10 @@ Téléphone verrouillé, posé, sans y toucher. Noter l'heure de début, la dur�
   en boucle** : 14 reprises relevées, puis arrêt à la main après 6 min 45. Aucun arrêt automatique constaté ; on ignore si iOS finit par la couper.
   La baisse de son à chaque reprise vient de notre fichier, qui commence doucement.
 
+- **Essai 1 (22/12/2026)** : trois sonneries de 29 s, puis le silence. Sonnerie au maximum : trop fort ; environ 2/5 du volume convient à Ruben.
+- **Essai 3, notifications ordinaires (22/12/2026)** : Concentration « Repos » activée, rien ne sonne ; les notifications attendent dans le Centre de notifications.
+  D'où le passage aux notifications « urgentes » (`interruptionLevel = .timeSensitive`, capacité ajoutée à `App.entitlements`) : essai à refaire.
+
 ## Décision
 
 Pas d'AlarmKit pour le réveil de Chabbat : personne ne pourrait arrêter la sonnerie. Faire arrêter l'alarme par l'app demanderait qu'elle reste active toute

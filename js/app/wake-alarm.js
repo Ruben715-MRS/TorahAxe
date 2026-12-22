@@ -67,7 +67,7 @@ function wtFill(box, s) {
     else if (ios) list.appendChild(uiLinkRow({ id: 'wt-cancel', title: 'Arrêter la sonnerie', onClick: () => wtPlugin().cancel().then(wtRefresh) }));
     box.appendChild(list);
 
-    const state = ios ? ['Volume des médias ' + s.volume + ' % (celui de la sonnerie se règle à part)']
+    const state = ios ? ['Volume des médias ' + s.volume + ' % (celui de la sonnerie se règle à part)', { enabled: 'notifications urgentes autorisées', disabled: 'notifications urgentes refusées dans les réglages de l’iPhone' }[s.urgent] || 'notifications urgentes indisponibles']
         : ['Volume d’alarme ' + s.volume + ' %', s.exact ? 'alarmes exactes autorisées' : 'alarmes exactes à autoriser', s.battery ? 'batterie sans restriction' : 'économie de batterie active'];
     box.appendChild(uiListFoot(state.join(' · ')));
 

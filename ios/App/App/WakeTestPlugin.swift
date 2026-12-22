@@ -9,11 +9,11 @@ import UserNotifications
 
 // Prototype du réveil de Chabbat (écran : js/app/wake-alarm.js), dans les versions de débogage seulement. Deux méthodes à comparer sur un vrai iPhone :
 //  - « notifications » : une à trois notifications espacées d'une minute, avec un son de 29 s qui s'arrête forcément seul ;
-//    muettes en mode silencieux, et retenues par un mode Concentration ;
+//    « urgentes » (time-sensitive) pour passer outre une Concentration, mais muettes en mode Silence ;
 //  - « alarmkit » (iOS 26) : une vraie alarme, qui passe outre le silencieux et la Concentration. Apple ne documente pas ce qu'elle fait
 //    si personne n'y touche : c'est LA question de l'essai.
 // Même contrat que android/app/src/debug/java/com/torahaxe/app/WakeTestPlugin.java :
-//  - status : { platform, methods, at, volume, log: [{ at, event, detail }] } ; schedule({ at, method, rings }) : { ok, reason } ; cancel.
+//  - status : { platform, methods, at, volume, urgent, log: [{ at, event, detail }] } ; schedule({ at, method, rings }) : { ok, reason } ; cancel.
 @objc(WakeTestPlugin)
 public class WakeTestPlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "WakeTestPlugin"
@@ -59,11 +59,18 @@ public class WakeTestPlugin: CAPPlugin, CAPBridgedPlugin {
             }
             log.sort { ($0["at"] as? Double ?? 0) < ($1["at"] as? Double ?? 0) }
             let at = UserDefaults.standard.double(forKey: Self.atKey)
+            let urgent: String
+            switch await UNUserNotificationCenter.current().notificationSettings().timeSensitiveSetting {
+            case .enabled: urgent = "enabled"
+            case .disabled: urgent = "disabled"
+            default: urgent = "unsupported"     // la capacité manque dans la signature de l'app
+            }
             call.resolve([
                 "platform": "ios",
                 "methods": methods,
                 "at": at > Date().timeIntervalSince1970 * 1000 ? at : 0,
                 "volume": Int(AVAudioSession.sharedInstance().outputVolume * 100),
+                "urgent": urgent,
                 "log": log
             ])
         }
@@ -119,6 +126,7 @@ public class WakeTestPlugin: CAPPlugin, CAPBridgedPlugin {
             let content = UNMutableNotificationContent()
             content.title = "Réveil (essai)"
             content.body = "Sonnerie \(i + 1) sur \(rings), elle s'arrête toute seule."
+            content.interruptionLevel = .timeSensitive      // « urgente » : passe outre une Concentration, si l'utilisateur l'autorise ; jamais le mode Silence
             content.sound = UNNotificationSound(named: UNNotificationSoundName(soundName))
             let when = Calendar(identifier: .gregorian).dateComponents([.year, .month, .day, .hour, .minute, .second], from: date.addingTimeInterval(Double(i) * 60))
             try await center.add(UNNotificationRequest(identifier: requestIds[i], content: content, trigger: UNCalendarNotificationTrigger(dateMatching: when, repeats: false)))
