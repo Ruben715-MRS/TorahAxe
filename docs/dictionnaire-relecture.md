@@ -116,13 +116,15 @@ Chaque verbe a été relu dans ses passages, avec Rachi quand il l’explique. L
 | 76 | פַּשְׁטַהּ | Érouvin 102a : בּוּדְיָיא, וְשַׁיַּיר בַּהּ טֶפַח, לִמְחַר פַּשְׁטַהּ וּמוֹסִיף עַל אֹהֶל עֲרַאי הוּא, | il l’a résolue (la question) ; il l’a étendue | Avant : « il l’a résolue (la question) ». Le sens « il l’a étendue » est ajouté. Est-ce juste ? | |
 | 77 | מַחֲזִיק | Érouvin 88b : רַב נַחְמָן: בִּימוֹת הַגְּשָׁמִים, עוּקָה מַחֲזִיק סָאתַיִם — נוֹתְנִין לוֹ סָאתַיִם, | il tient, il possède ; il contient | Avant : « il tient, il possède ». Le sens « il contient » est ajouté. Est-ce juste ? | |
 
-## Retour reçu le 22 décembre 2026
+## Retour d’une IA, reçu le 22 décembre 2026
 
-Avis transmis par Ruben. L’auteur n’est pas nommé, et le texte dit lui-même que le document est « prêt pour une relecture rabbinique finale » : cette relecture finale reste à confirmer. Le tableau ci-dessus garde l’état des fiches avant ce retour.
+Ce retour a été écrit par une intelligence artificielle, et non par un rav (confirmé par Ruben). **Aucun rav n’a encore relu ces fiches : les 77 points restent à vérifier.** Le tableau ci-dessus garde l’état des fiches avant ce retour.
+
+Reposent surtout sur l’avis de cette IA, sans commentaire de Rachi à l’appui sur le passage : 19 (אַהֲלָא, « plante à soude » en premier) et le choix des mots français pour 31, 32 et 51.
 
 **Appliqué :** 2, 3, 4, 5-6, 9, 10, 13, 19, 22, 23, 26, 31, 32, 49, 51.
 
-**Confirmé sans changement :** 1, 7-8, 11, 12, 14-15, 17, 18, 20, 25, 33, 34, 37, 50, section 3 (38 à 47) et, en bloc, les verbes (52 à 77).
+**Approuvé par l’IA, sans changement :** 1, 7-8, 11, 12, 14-15, 17, 18, 20, 25, 33, 34, 37, 50, section 3 (38 à 47) et, en bloc, les verbes (52 à 77).
 
 **Non suivi, car les textes disent autre chose :**
 
