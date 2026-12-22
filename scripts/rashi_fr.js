@@ -1,4 +1,5 @@
 // Traduit Rachi sur la Torah en français, depuis l'hébreu, avec l'API Claude (mode « Batch » : -50 % et pas de limite de débit).
+// Les Psaumes (rashi-fr-psaumes.json) ont été traduits à part, sans l'API : seule la fusion (mergeBook) de ce script leur a servi.
 // Produit data/tanakh/rashi-fr-<livre>.json = { v, id, complete, source, chapters: [ chapitre → [ verset → [ traduction de chaque commentaire, '' si pas encore traduit ] ] ] }
 // (même forme que data/tanakh/rashi-<livre>.json ; un chapitre jamais traité vaut null). L'écran Tanakh (js/app/tanakh.js) ne charge ce fichier que si `rashiFr` vaut true dans
 // data/tanakh/index.json : `collect --publish` l'y met, livre par livre, quand tous les commentaires sont traduits.
@@ -31,6 +32,8 @@ const DEFAULT_MODEL = 'claude-sonnet-5-5';
 const DEFAULT_MAX_CHARS = 14000;
 const API = 'https://api.anthropic.com/v1/messages/batches';
 const SOURCE_NOTE = "Traduction française de Rachi faite directement depuis l'hébreu (édition Rosenbaum et Silbermann, domaine public), traduction automatique non relue";
+// Les Psaumes partent d'un autre texte hébreu (celui de rashi-psaumes.json).
+const SOURCE_NOTE_PSAUMES = "Traduction française de Rachi faite directement depuis l'hébreu (Sefaria, édition vocalisée, CC0), traduction automatique non relue";
 
 // ---------- Logique pure (testée dans tests/rashiFrScript.test.js) ----------
 
@@ -139,7 +142,7 @@ function mergeBook(bookId, rashi, existing, done) {
     });
     (done || []).forEach(d => { chapters[d.c - 1][d.v - 1][d.i] = d.fr; });
     const complete = (rashi.chapters || []).every((chap, ci) => (chap || []).every((verse, vi) => (verse || []).every((_, i) => !!(chapters[ci] && chapters[ci][vi][i]))));
-    return { v: 1, id: bookId, complete, source: SOURCE_NOTE, chapters };
+    return { v: 1, id: bookId, complete, source: bookId === 'psaumes' ? SOURCE_NOTE_PSAUMES : SOURCE_NOTE, chapters };
 }
 
 // ---------- Fichiers et plan ----------
