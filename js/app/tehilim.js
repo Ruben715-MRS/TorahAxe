@@ -10,8 +10,8 @@
 // en 30 jours, Psaume 119 coupé sur deux jours (versets 1-96 puis 97-176), jours 29 et 30 réunis quand
 // le mois en a 29. Textes hébreu + français : data/tanakh/psaumes.json (Bible du Rabbinat 1899) ;
 // phonétique : TranslitCore.transliterate (js/translitCore.js).
-// Les boutons Phonétique / Traduction réutilisent .han-toggle / .han-toggles (Hanouka, css/style.css) ;
-// la présentation du texte est celle de la maquette v2 (carte beige à bordure dorée, étiquette dorée,
+// L'écran ne montre que Introduction / Lecture / Conclusion ; tout le reste (phonétique, traduction, mise en page,
+// découpage, autre jour) est dans la feuille ouverte par le bouton « Aa », en haut à droite. La présentation du texte est celle de la maquette v2 (carte beige à bordure dorée, étiquette dorée,
 // hébreu large, phonétique italique olive, français gris foncé).
 // Réglages propres à cet écran, gardés sur l'appareil (localStorage, clé tehilimView — distincte de
 // hanoukaView et de tanakhFlow) : Phonétique et Traduction éteintes par défaut, texte continu par défaut.
@@ -80,19 +80,31 @@ function tehilimGo(offset, plan) {
     tehilimRender();
 }
 
-function tehilimBack() { gamesBackTo(tehilimReturn); }
+// Les psaumes d'une intention (« Lire pour », js/tehilimIntentionsData.js) à la place de ceux du jour, le temps de cette visite.
+function tehilimGoIntent(id) {
+    const l = TehilimIntentions.list(id);
+    if (!l) { tehilimGo(0, tehilimPlan()); return; }
+    const today = tehilimToday();
+    tehilimState = { fixed: today.fixed, hebrew: today.hebrew, plan: 'intent', intent: id, offset: 0, psalms: l.psalms.map(n => ({ n: n, from: 1, to: 0 })), idx: 0, section: 'read' };
+    tehilimRender();
+}
+
+function tehilimBack() { sdCloseSheet(); gamesBackTo(tehilimReturn); }
 
 // --- Réglages d'affichage (propres à cet écran) ------------------------------------------------------------------
 // Par défaut : hébreu seul (Phonétique et Traduction éteintes), texte continu.
 const TEHILIM_VIEW_KEY = 'tehilimView';
+// La taille de l'hébreu, en px (le reste du texte suit) ; 21 par défaut.
+const TEHILIM_SIZES = [18, 21, 24, 28, 32, 37];
+const TEHILIM_SIZE_DEFAULT = 1;
 function tehilimView() {
     try {
         const v = JSON.parse(localStorage.getItem(TEHILIM_VIEW_KEY) || 'null');
         if (v && typeof v === 'object') {
-            return { tr: v.tr === true, fr: v.fr === true, layout: v.layout === 'verses' ? 'verses' : 'text' };
+            return { tr: v.tr === true, fr: v.fr === true, int: v.int === true, layout: v.layout === 'verses' ? 'verses' : 'text', size: TEHILIM_SIZES[v.size] ? v.size : TEHILIM_SIZE_DEFAULT };
         }
     } catch (e) { /* valeurs par défaut */ }
-    return { tr: false, fr: false, layout: 'text' };
+    return { tr: false, fr: false, int: false, layout: 'text', size: TEHILIM_SIZE_DEFAULT };
 }
 function tehilimSaveView(v) {
     try { localStorage.setItem(TEHILIM_VIEW_KEY, JSON.stringify(v)); } catch (e) { /* valable pour cette visite */ }
@@ -111,14 +123,120 @@ function tehilimSetLayout(layout) {
     tehilimApplyView();
     tehilimRenderReading();
 }
+function tehilimResize(delta) {
+    const v = tehilimView();
+    v.size = Math.max(0, Math.min(TEHILIM_SIZES.length - 1, v.size + delta));
+    tehilimSaveView(v);
+    tehilimApplyView();
+}
 function tehilimApplyView() {
     if (!tehilimEls) return;
     const v = tehilimView();
+    tehilimEls.body.style.setProperty('--teh-k', String(TEHILIM_SIZES[v.size] / TEHILIM_SIZES[TEHILIM_SIZE_DEFAULT]));
     tehilimEls.body.classList.toggle('teh-hide-tr', !v.tr);
     tehilimEls.body.classList.toggle('teh-hide-fr', !v.fr);
-    tehilimEls.body.querySelectorAll('.han-toggle').forEach(b => { b.setAttribute('aria-pressed', v[b.dataset.key] ? 'true' : 'false'); });
-    tehilimEls.segText.classList.toggle('active', v.layout === 'text');
-    tehilimEls.segVerses.classList.toggle('active', v.layout === 'verses');
+    tehilimEls.body.classList.toggle('teh-hide-int', !v.int);
+}
+
+// Le jour montré et ses psaumes, en toutes lettres.
+function tehilimDateText() {
+    if (tehilimState.intent) return t('tehilim.for_' + tehilimState.intent);
+    const h = tehilimState.hebrew;
+    const text = typeof hcalHebrewText === 'function' ? hcalHebrewText(h) : h.day + ' ' + h.month + ' ' + h.year;
+    if (tehilimState.plan !== 'week') return text;
+    return t('tehilim.wd_' + HebrewCalendarCore.weekdayOf(CalendarYearCore.hebrewToFixed(h.year, h.month, h.day))) + ' ' + text;
+}
+function tehilimRangeText() {
+    const p = tehilimState.psalms;
+    if (tehilimState.intent) return t('tehilim.count', { n: p.length });
+    return p.length === 1 ? t('tehilim.range_one', { n: p[0].n, a: p[0].from, b: p[0].to }) : t('tehilim.range', { a: p[0].n, b: p[p.length - 1].n });
+}
+
+// La feuille « Aa » : la même que celle du Siddour (sdSheet, js/app/siddur.js). Chaque choix s'applique aussitôt, la feuille reste ouverte.
+function tehilimOpenDisplay() {
+    sdSheet(t('tehilim.display'), tehilimFillDisplay, document.getElementById('screen-tehilim'));
+}
+function tehilimFillDisplay(box) {
+    const st = tehilimState;
+    if (!st || !st.psalms.length) return;
+    // `focus` : le bouton touché, retrouvé après le nouveau dessin.
+    const redraw = focus => {
+        box.textContent = '';
+        tehilimFillDisplay(box);
+        const again = focus && box.querySelector('[data-key="' + focus + '"]');
+        if (again) again.focus({ preventScroll: true });
+    };
+    const segment = (label, items, current, pick) => {
+        const seg = tehilimEl('div', 'teh-seg');
+        seg.setAttribute('role', 'group');
+        seg.setAttribute('aria-label', t(label));
+        items.forEach(([id, text]) => {
+            const b = tehilimEl('button', 'teh-seg-btn' + (id === current ? ' active' : ''), t(text));
+            b.type = 'button';
+            b.dataset.key = id;
+            b.setAttribute('aria-pressed', id === current ? 'true' : 'false');
+            b.onclick = () => { pick(id); redraw(id); };
+            seg.appendChild(b);
+        });
+        box.appendChild(seg);
+    };
+    const v = tehilimView();
+    box.appendChild(tehilimEl('p', 'sd-sheet-sub', t('tehilim.sheet_text')));
+    const size = tehilimEl('div', 'sd-opt');
+    size.appendChild(tehilimEl('span', '', t('tehilim.size')));
+    const sizes = tehilimEl('div', 'sd-seg-btns');
+    [['A−', 'tools.sd_smaller', -1], ['A+', 'tools.sd_bigger', 1]].forEach(([sign, label, delta]) => {
+        const b = tehilimEl('button', '', sign);
+        b.type = 'button';
+        b.dataset.key = 'size' + delta;
+        b.setAttribute('aria-label', t(label));
+        b.disabled = !TEHILIM_SIZES[v.size + delta];
+        b.onclick = () => { tehilimResize(delta); redraw(b.dataset.key); };
+        sizes.appendChild(b);
+    });
+    size.appendChild(sizes);
+    box.appendChild(size);
+    box.appendChild(sdSwitch(t('hanouka.view_tr'), v.tr, () => tehilimToggle('tr')));
+    box.appendChild(sdSwitch(t('hanouka.view_fr'), v.fr, () => tehilimToggle('fr')));
+    box.appendChild(sdSwitch(t('tehilim.view_int'), v.int, () => { tehilimToggle('int'); note.hidden = !tehilimView().int; }));
+    const note = uiListFoot(t('tehilim.int_note'));
+    note.classList.add('teh-int-note');
+    note.hidden = !v.int;
+    box.appendChild(note);
+    segment('tehilim.layout_label', [['text', 'tehilim.layout_text'], ['verses', 'tehilim.layout_verses']], v.layout, tehilimSetLayout);
+
+    box.appendChild(tehilimEl('p', 'sd-sheet-sub', t('tehilim.sheet_psalms')));
+    segment('tehilim.plan_label', [['month', 'tehilim.plan_month'], ['week', 'tehilim.plan_week']], st.plan, tehilimSetPlan);
+    // « Lire pour » : les psaumes du jour, ou ceux d'une intention.
+    const pick = uiList();
+    pick.appendChild(uiSelectRow({
+        id: 'tehilim-for', title: t('tehilim.for_label'), value: st.intent || '',
+        options: [['', t('tehilim.for_day')]].concat(TehilimIntentions.LISTS.map(l => [l.id, t('tehilim.for_' + l.id)])),
+        onChange: id => { tehilimGoIntent(id); redraw(); const again = document.getElementById('tehilim-for'); if (again) again.focus({ preventScroll: true }); }
+    }));
+    box.appendChild(pick);
+    if (st.intent) return;      // une intention n'a ni jour ni flèches
+    const arrow = (step, sign, label) => {
+        const b = tehilimEl('button', 'teh-day-arrow', sign);
+        b.type = 'button';
+        b.dataset.key = 'day' + step;
+        b.setAttribute('aria-label', t(label));
+        b.disabled = Math.abs(st.offset + step) > TEHILIM_MAX_OFFSET;
+        b.onclick = () => { tehilimGo(st.offset + step, st.plan); redraw(b.dataset.key); };
+        return b;
+    };
+    const day = tehilimEl('div', 'sd-opt teh-day');
+    const label = tehilimEl('span', 'teh-day-text');
+    label.setAttribute('aria-live', 'polite');
+    label.append(tehilimEl('b', '', tehilimRangeText()), tehilimEl('small', '', tehilimDateText()));
+    day.append(arrow(-1, '‹', 'tehilim.day_prev'), label, arrow(1, '›', 'tehilim.day_next'));
+    box.appendChild(day);
+    if (st.offset) {
+        const back = tehilimEl('button', 'teh-link', t('tehilim.back_today'));
+        back.type = 'button';
+        back.onclick = () => { tehilimGo(0, st.plan); redraw('day1'); };
+        box.appendChild(back);
+    }
 }
 
 // --- Construction --------------------------------------------------------------------------------------------------
@@ -144,77 +262,12 @@ function tehilimRender() {
         body.appendChild(tehilimEl('p', 'omer-note', t('tools.torah_error')));
         return;
     }
-    const h = st.hebrew;
-    const range = st.psalms.length === 1
-        ? t('tehilim.range_one', { n: st.psalms[0].n, a: st.psalms[0].from, b: st.psalms[0].to })
-        : t('tehilim.range', { a: st.psalms[0].n, b: st.psalms[st.psalms.length - 1].n });
-    const hebrewText = typeof hcalHebrewText === 'function' ? hcalHebrewText(h) : h.day + ' ' + h.month + ' ' + h.year;
-    const weekday = HebrewCalendarCore.weekdayOf(CalendarYearCore.hebrewToFixed(h.year, h.month, h.day));
-    const dateText = st.plan === 'week' ? t('tehilim.wd_' + weekday) + ' · ' + hebrewText : hebrewText + ' · ' + t('tehilim.day_n', { n: h.day });
 
-    // Le découpage : Par mois à gauche, Par semaine à droite.
-    const plans = tehilimEl('div', 'teh-seg teh-plan');
-    plans.setAttribute('role', 'group');
-    plans.setAttribute('aria-label', t('tehilim.plan_label'));
-    ['month', 'week'].forEach(id => {
-        const b = tehilimEl('button', 'teh-seg-btn' + (st.plan === id ? ' active' : ''), t('tehilim.plan_' + id));
-        b.type = 'button';
-        b.setAttribute('aria-pressed', st.plan === id ? 'true' : 'false');
-        b.onclick = () => tehilimSetPlan(id);
-        plans.appendChild(b);
-    });
-    body.appendChild(plans);
-
-    const dayArrow = (step, sign, label) => {
-        const b = tehilimEl('button', 'teh-day-arrow', sign);
-        b.type = 'button';
-        b.setAttribute('aria-label', t(label));
-        b.disabled = Math.abs(st.offset + step) > TEHILIM_MAX_OFFSET;
-        b.onclick = () => {
-            tehilimGo(st.offset + step, st.plan);
-            const again = body.querySelectorAll('.teh-day-arrow')[step < 0 ? 0 : 1];
-            if (again) again.focus({ preventScroll: true });
-        };
-        return b;
-    };
-    const subrow = tehilimEl('div', 'teh-subrow');
-    subrow.appendChild(dayArrow(-1, '‹', 'tehilim.day_prev'));
-    subrow.appendChild(tehilimEl('p', 'teh-sub', dateText.replace(/ (?!·)/g, '\u00a0').replace(/·\u00a0/g, '· ')));
-    subrow.appendChild(tehilimEl('span', 'teh-range', range));
-    subrow.appendChild(dayArrow(1, '›', 'tehilim.day_next'));
-    body.appendChild(subrow);
-    if (st.offset) {
-        const back = tehilimEl('button', 'teh-link', t('tehilim.back_today'));
-        back.type = 'button';
-        back.onclick = () => tehilimGo(0, st.plan);
-        body.appendChild(back);
-    }
-
-    // Phonétique / Traduction : exactement les mêmes boutons que Hanouka (.han-toggle).
-    const toggles = tehilimEl('div', 'han-toggles');
-    toggles.setAttribute('role', 'group');
-    toggles.setAttribute('aria-label', t('hanouka.view_label'));
-    [['tr', 'hanouka.view_tr'], ['fr', 'hanouka.view_fr']].forEach(([key, label]) => {
-        const b = tehilimEl('button', 'han-toggle', t(label));
-        b.type = 'button';
-        b.dataset.key = key;
-        b.onclick = () => tehilimToggle(key);
-        toggles.appendChild(b);
-    });
-    body.appendChild(toggles);
-
-    // Mise en page : Texte continu à gauche, Verset par verset à droite.
-    const seg = tehilimEl('div', 'teh-seg');
-    seg.setAttribute('role', 'group');
-    seg.setAttribute('aria-label', t('tehilim.layout_label'));
-    const segText = tehilimEl('button', 'teh-seg-btn', t('tehilim.layout_text'));
-    segText.type = 'button';
-    segText.onclick = () => tehilimSetLayout('text');
-    const segVerses = tehilimEl('button', 'teh-seg-btn', t('tehilim.layout_verses'));
-    segVerses.type = 'button';
-    segVerses.onclick = () => tehilimSetLayout('verses');
-    seg.append(segText, segVerses);
-    body.appendChild(seg);
+    // Sous le titre : le jour et ses psaumes. Tous les réglages sont dans la feuille « Aa » (tehilimOpenDisplay).
+    const head = document.querySelector('#screen-tehilim .teh-head > span');
+    if (head) head.textContent = t(st.intent ? 'tehilim.title_intent' : 'tehilim.title');
+    const sub = document.getElementById('tehilim-sub');
+    if (sub) sub.textContent = tehilimDateText().replace(/ (?!·)/g, '\u00a0').replace(/·\u00a0/g, '· ') + ' · ' + tehilimRangeText().replace(/ (?!·)/g, '\u00a0').replace(/·\u00a0/g, '· ');
 
     const tabs = tehilimEl('div', 'teh-tabs');
     tabs.setAttribute('role', 'group');
@@ -230,17 +283,6 @@ function tehilimRender() {
     tabEnd.onclick = () => tehilimShow('end');
     tabs.append(tabIntro, tabRead, tabEnd);
     body.appendChild(tabs);
-
-    const prog = tehilimEl('div', 'teh-progress');
-    const bar = tehilimEl('div', 'teh-bar');
-    const fill = tehilimEl('div', 'teh-fill');
-    bar.appendChild(fill);
-    prog.appendChild(bar);
-    const progLabel = tehilimEl('div', 'teh-proglabel');
-    const progText = tehilimEl('span', '', '');
-    progLabel.appendChild(progText);
-    prog.appendChild(progLabel);
-    body.appendChild(prog);
 
     const secIntro = tehilimEl('section', 'teh-sec');
     const introCard = tehilimEl('div', 'teh-card teh-gold');
@@ -258,11 +300,13 @@ function tehilimRender() {
 
     const secRead = tehilimEl('section', 'teh-sec');
     const readCard = tehilimEl('div', 'teh-card');
-    readCard.appendChild(tehilimEl('span', 'teh-badge', t('tehilim.read_badge')));
+    readCard.appendChild(tehilimEl('span', 'teh-badge', st.intent ? t('tehilim.for_' + st.intent) : t('tehilim.read_badge')));
     const chips = tehilimEl('div', 'teh-chips');
     readCard.appendChild(chips);
     const ptitle = tehilimEl('div', 'teh-psalm-title', '');
     readCard.appendChild(ptitle);
+    const intents = tehilimEl('p', 'teh-int', '');
+    readCard.appendChild(intents);
     const verses = tehilimEl('div', '');
     readCard.appendChild(verses);
     secRead.appendChild(readCard);
@@ -289,7 +333,7 @@ function tehilimRender() {
         if (typeof studyToggle === 'function') studyToggle('tehilim', tehilimState.fixed);
         tehilimRenderDone(doneBtn);
     };
-    if (!st.offset) secEnd.appendChild(doneBtn);   // la case « étudié » est celle d'aujourd'hui : pas de bouton sur un autre jour
+    if (!st.offset && !st.intent) secEnd.appendChild(doneBtn);   // la case « étudié » est celle des psaumes d'aujourd'hui : pas de bouton sur un autre jour ni une intention
     const openBtn = tehilimEl('button', 'teh-link', t('tehilim.open_tanakh'));
     openBtn.type = 'button';
     openBtn.onclick = () => {
@@ -302,16 +346,13 @@ function tehilimRender() {
     body.appendChild(secEnd);
 
     tehilimEls = {
-        body: body, segText: segText, segVerses: segVerses,
+        body: body,
         tabIntro: tabIntro, tabRead: tabRead, tabEnd: tabEnd,
-        fill: fill, progText: progText, rangeText: range,
         secIntro: secIntro, secRead: secRead, secEnd: secEnd,
-        introBox: introBox, chips: chips, ptitle: ptitle, verses: verses,
+        introBox: introBox, chips: chips, ptitle: ptitle, intents: intents, verses: verses,
         prevBtn: prevBtn, nextBtn: nextBtn, doneBtn: doneBtn, conclBox: conclBox
     };
     tehilimApplyView();
-    tehilimEls.progText.textContent = t('tehilim.progress', { n: 1, total: st.psalms.length });
-    tehilimEls.fill.style.width = Math.round(1 / st.psalms.length * 100) + '%';
     tehilimShow(st.section);
     verses.appendChild(tehilimEl('p', 'omer-note', t('tools.torah_loading')));
     tehilimLoadBook().then(book => {
@@ -373,8 +414,7 @@ function tehilimRenderReading() {
     const to = cur.to || he.length;
 
     tehilimEls.ptitle.textContent = t('tehilim.psalm_n', { n: cur.n });
-    tehilimEls.progText.textContent = t('tehilim.progress', { n: st.idx + 1, total: total });
-    tehilimEls.fill.style.width = Math.round((st.idx + 1) / total * 100) + '%';
+    tehilimEls.intents.textContent = TehilimIntentions.of(cur.n).map(x => x.replace(/ (?=\S+$)/, '\u00a0')).join(' · ');
     tehilimEls.chips.textContent = '';
     st.psalms.forEach((p, i) => {
         const b = tehilimEl('button', 'teh-chip' + (i === st.idx ? ' active' : ''), String(p.n));
@@ -434,15 +474,7 @@ function tehilimShow(which) {
     tehilimEls.tabRead.classList.toggle('active', which === 'read');
     tehilimEls.tabEnd.classList.toggle('active', which === 'end');
     if (which === 'read') tehilimRenderReading();
-    if (which === 'end') {
-        tehilimEls.fill.style.width = '100%';
-        tehilimEls.progText.textContent = tehilimEls.rangeText;
-        tehilimRenderDone(tehilimEls.doneBtn);
-    }
-    if (which === 'intro') {
-        tehilimEls.fill.style.width = '0%';
-        tehilimEls.progText.textContent = tehilimEls.rangeText;
-    }
+    if (which === 'end') tehilimRenderDone(tehilimEls.doneBtn);
 }
 
 function tehilimMove(d) {
