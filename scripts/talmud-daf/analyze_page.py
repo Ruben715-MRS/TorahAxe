@@ -392,8 +392,11 @@ def extract_lines(ink, side):
     slots = [(g[1][0] - 3, g[1][1] + 3), (g[2][0] - 3, g[2][1] + 3), (mid - 9, mid + 9)]
     slot_ink = [ink[:, g[k][0] + 3:g[k][1] - 3].sum(1) >= 2 for k in (1, 2)]
     def slot_open(k, y): return int(slot_ink[k][max(0, y - 22):y + 23].sum()) >= 6
-    strips = [('top', (lo, mid - 8), y0, y_g0 - 4), ('top', (mid + 8, hi), y0, y_g0 - 4),
-              ('L', (lo, g[1][0] + 2), y_g0 - 4, yfoot), ('C', (g[1][1] - 2, g[2][0] + 2), y_g0 - 4, yfoot), ('R', (g[2][1] - 2, hi), y_g0 - 4, yfoot)]
+    # les bandes du haut et celles des colonnes se recouvrent de 10 px de part et d'autre de leur limite : une ligne centrée sur la limite n'était
+    # vue par aucune (un pic de profil au bord d'une bande n'est pas détecté), ex. Erouvin 17a « כל גגות (לקמן ד׳ צג:) ומיהו היכא », juste au-dessus
+    # de la première ligne de Guémara. Une ligne vue dans les deux bandes n'est gardée qu'une fois (doublons ci-dessous).
+    strips = [('top', (lo, mid - 8), y0, y_g0 + 6), ('top', (mid + 8, hi), y0, y_g0 + 6),
+              ('L', (lo, g[1][0] + 2), y_g0 - 14, yfoot), ('C', (g[1][1] - 2, g[2][0] + 2), y_g0 - 4, yfoot), ('R', (g[2][1] - 2, hi), y_g0 - 14, yfoot)]
     found = []
     for kind, (x0, x1), ya, yb in strips:
         for y in strip_lines(ink, x0, x1, ya, yb):
@@ -870,7 +873,7 @@ def main():
             if tuple(l0) != tuple(ext_ls[s][k]) and tuple(l1) == tuple(l0): print(s, 'prolongation de la ligne %d annulée' % l0[0], file=sys.stderr)
         lines[s] = keep
     out = {'v': 2, 'w': int(ink.shape[1]), 'h': int(max([l[0] for s in 'GRT' for l in lines[s]] + [0])) + 14, 'side': side, 'streams': {}}
-    report = {}
+    report = {}; empty_lines = []
     # taille de lettre : une pour la Guémara, une pour Rachi et Tossafot ensemble (même corps à l'imprimé ; un flux court la mesure mal)
     res = {s: run(s, lines[s]) for s in 'GRT'}
     ratios = {s: font_ratios(ink, s, lines[s], ext_cache[s][0], line_words(res[s])) if res[s] else [] for s in 'GRT'}
@@ -924,7 +927,14 @@ def main():
         print(s, 'lignes', len(ls), 'concordantes', len(ls) - bad, 'mots', st.get('o', [[st['a'], st['e']]]), '/', ncur, 'imprimés ailleurs', [h for h in holes if h[1] - h[0] >= 20], 'lettres', fs, file=sys.stderr)
         if why: print('  échec', s, why, file=sys.stderr)
         report[s] = [{'y': l[0], 'lu': r['qs'][k], 'mots': ' '.join(ext[w][0] for w in lw[k]), 'ecart': r['err'][k]} for k, l in enumerate(x for x in ls if x[4] != 2)]
+        # une ligne sans aucun mot serait un blanc dans la page recomposée, là où l'imprimé a du texte (passage que nos données n'ont pas ici :
+        # ex. Erouvin 17a, cinq lignes de Rachi « הוצרכו לשש והקיפו לשבע… ») : le plan est rejeté, même sous le seuil des lignes fausses
+        empty = [l[0] for k, l in enumerate(x for x in ls if x[4] != 2) if not lw[k]]
+        if empty:
+            empty_lines.extend((s, y) for y in empty)
+            print('  échec', s, 'ligne(s) sans aucun mot :', ', '.join(map(str, empty)), file=sys.stderr)
     out['ok'] = int(all(v['q'] for v in out['streams'].values()))
+    if empty_lines: out['ok'] = 0
     # contrôle de la page entière : du texte imprimé qu'aucune ligne du plan ne couvre (ligne manquée, ligne coupée à une gouttière, colonne
     # d'un commentaire que nos données rangent sur une autre page : ex. Berakhot 14b, 63b) laisserait un blanc dans la page recomposée,
     # ou des mots tassés dans les lignes voisines. Au-delà de quelques mots (15 lettres sur 100 px dans une rangée), le plan n'est pas livré.
