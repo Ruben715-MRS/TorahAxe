@@ -20522,7 +20522,7 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .dd-hide-level .lex-level { display: none; }
 .dd-hide-note .lex-note { display: none; }
 .dd-hide-ref .lex-ref, .dd-hide-origin .lex-origin { display: none; }
-.dd-hide-root .lex-chip-root, .dd-hide-gem .lex-chip-gem, .dd-hide-heb .lex-chip-heb, .dd-hide-alias .glo-aliases, .dd-hide-rel .glo-rel, .dd-hide-go .glo-go { display: none; }
+.dd-hide-root .lex-chip-root, .dd-hide-gem .lex-chip-gem, .dd-hide-heb .lex-chip-heb, .dd-hide-alias .glo-aliases, .dd-hide-rel .glo-rel, .dd-hide-go .glo-go, .dd-hide-french .glo-fr-word { display: none; }
 /* Plus rien dans le pied de la fiche : il disparaît (sinon son espace reste). */
 .dd-hide-ref.dd-hide-root.dd-hide-gem .lex-foot, .dd-hide-origin.dd-hide-root.dd-hide-heb .lex-foot { display: none; }
 /* Les sous-titres des interrupteurs des dictionnaires tiennent parfois sur deux lignes : un peu d'air avant le filet. */

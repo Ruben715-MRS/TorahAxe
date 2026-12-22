@@ -4782,6 +4782,8 @@
     "dd_glossary_translit_sub": "Le nom du mot en lettres latines",
     "dd_glossary_pos": "Catégorie",
     "dd_glossary_pos_sub": "Temps, prière, alimentation…",
+    "dd_glossary_french": "En français",
+    "dd_glossary_french_sub": "Le mot juste : prêtre, officiant, trésorier…",
     "dd_glossary_alias": "Autres écritures",
     "dd_glossary_alias_sub": "shabbos, shabbat…",
     "dd_glossary_rel": "Mots voisins",
