@@ -230,10 +230,17 @@
     // `G` : GemaraCore ; `norm` : la normalisation de LexiconCore (lettres seules, finales ordinaires).
     function lookup(G, norm, word, C, isWord) {
         // Une citation collée à son préfixe (בְּ״בַל תּוֹסִיף״) : ce guillemet n'est pas celui d'un sigle, le mot se lit sans lui.
+        // Le mot cité est cherché seul d'abord : בְּ״כִי est « avec (le mot) כִּי », pas בְּכִי (les pleurs).
+        var quoted = /^(?:[ודשהבלכמ][\u0591-\u05C7]+){1,2}["״](?=[א-ת][\u0591-\u05C7]*[א-ת])(?=.*[\u05B1-\u05BB])(.*)$/.exec(String(word));
+        if (quoted) {
+            var cited = lookup(G, norm, quoted[1], C, isWord);
+            if (cited && cited.direct.length && !cited.doubt) { cited.word = String(word); return cited; }
+        }
         word = String(word).replace(/^((?:[ודשהבלכמ][\u0591-\u05C7]+){1,2})["״](?=[א-ת][\u0591-\u05C7]*[א-ת])(?=.*[\u05B1-\u05BB])/, '$1');
         var key = norm(word);
         if (!key) return null;
         var out = { word: word, key: key, abbr: [], direct: [], moreDirect: 0, near: [], guess: null, doubt: false };
+        if (C && C.isHachem(word)) { out.direct = [C.HACHEM]; return out; }
         if (/[״"׳']/.test(word)) out.abbr = G.searchAbbreviations(word).results.filter(function (a) { return a.key === key; }).slice(0, 3);
         // Cette forme écrite du dictionnaire (חוּטֵי, מוּעָד…) est-elle le mot touché, voyelles comprises ? Sans quoi הַמּוֹעֵד (la fête) devenait un bœuf « averti ».
         var asForm = function (e, v, skip) { return e.forms.some(function (f) { return norm(f) === v && (!C || C.compare(word, v === e.key && !NIKUD1.test(f) ? e.he : f, skip) !== 'other'); }); };

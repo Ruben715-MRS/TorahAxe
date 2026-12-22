@@ -92,9 +92,26 @@ test('formes fréquentes relues : chacune a son sens, pas celui d\'un homographe
     const want = {
         'חָבִית': /tonneau/, 'כֶּלֶב': /chien/, 'מִלְחָמָה': /guerre/, 'אָבֵל': /endeuillé/, 'עֲבֵירָה': /transgression/, 'רֵיחַ': /odeur/, 'תְּלָתִין': /trente/, 'לִמְכּוֹר': /vendre/,
         'בִּפְנִים': /intérieur/, 'מֵתוּ': /morts/, 'בָּאוּ': /venus/, 'כָּתוּב': /écrit/, 'מַצּוֹת': /azymes/, 'קָמִיבַּעְיָא': /question/, 'מְנָהָנֵי': /d’où/, 'אַרֵישָׁא': /première partie/,
-        'שׁוֹק': /cuisse/, 'הַשּׁוּק': /marché/, 'לְשַׁלֵּם': /payer/, 'שָׁלֵם': /entier/, 'מִלְוָה': /prêt/, 'עָבְדִי': /ils font/, 'עַבְדִּי': /mon esclave/, 'וַה׳': /Hachem/, 'נָגַע': /touché/
+        'שׁוֹק': /cuisse/, 'הַשּׁוּק': /marché/, 'לְשַׁלֵּם': /payer/, 'שָׁלֵם': /entier/, 'מִלְוָה': /prêt/, 'עָבְדִי': /ils font/, 'עַבְדִּי': /mon esclave/, 'וַה׳': /Hachem/, 'נָגַע': /touché/,
+        'צוֹאָה': /excrément/, 'שֵׁכָר': /bière/, 'אִמָּהּ': /mère/, 'מִדְבָּר': /désert/, 'בָּנַי': /mes fils/, 'קֶשֶׁר': /nœud/, 'נֵפֶל': /avorton/, 'בְּשָׂמִים': /aromates/, 'הָאֵבֶל': /deuil/,
+        'מֵתוֹ': /son mort/, 'חָבִיּוֹת': /tonneaux/, 'מֵהַר': /montagne/, 'הַבָּמוֹת': /hauts lieux/, 'אָלָה': /serment/, 'כְּתַב': /il a écrit/, 'כְּתָב': /écriture/, 'בָּהּ': /en elle/, 'שְׁמִי': /mon nom/,
+        'הָוַיִין': /ils sont/, 'צְנוֹן': /radis/, 'שְׁפָחוֹת': /servantes/, 'לוּחוֹת': /tables/, 'אִתִּי': /avec moi/, 'עִוֵּר': /aveugle/, 'חֶרֶשׂ': /argile/, 'דְּמוּת': /ressemblance/, 'אִימָּא': /mère/,
+        'כְּפָרִים': /villages/, 'נַעֲלוֹ': /chaussure/, 'מִקֶּרֶב': /du milieu/, 'בַּת': /fille/, 'כְּדִי': /afin de/, 'קִבְרוֹ': /tombe/, 'הַצַּד': /côté/, 'יְרוּשָׁלִַם': /Jérusalem/, 'בְּ״כִי': /quand/,
+        'שָׁמֵן': /gras/, 'הֶפְרֵשׁ': /différence/, 'לִוְיָתָן': /Léviathan/, 'וְכָלֵב': /Caleb/, 'לְבַקְּרוֹ': /visite/, 'קְלָף': /parchemin/, 'נֶגֶר': /verrou/, 'נַגָּר': /menuisier/, 'שָׁכֵן': /voisin/,
+        'הָוְיִין': /ils sont/, 'מְכוֹר': /vends/, 'מֵילָת': /laine/, 'צֶבַע': /couleur/, 'תַּמָּן': /là-bas/, 'שָׂם': /il a mis/, 'שָׁם': /^là/, 'אַמָּה': /coudée/, 'רַק': /seulement/, 'הַיָּמִים': /jours/,
+        'לִשְׁקִיעַת': /coucher/, 'כַּלְכַּלָּה': /panier/, 'קַפֶּנְדַּרְיָא': /raccourci/, 'שְׂאֹר': /levain/, 'תַּרְבָּא': /graisse/, 'מִמָּךְ': /de toi/, 'וָי״ו': /vav/,
+        'מֵבִין': /comprend/, 'הֵפַר': /annulé/, 'עֹז': /force/, 'מִדְיָן': /Madian/, 'שָׂבֵעַ': /rassasié/, 'צוֹר': /Tyr/, 'הַנָּעַל': /chaussure/, 'בּוּשָׁה': /honte/, 'נֵזֶר': /couronne/,
+        'טָעֲמוּ': /goûté/, 'טָבַח': /abattu/, 'וְטָבַח': /abattu/, 'הַטַּבָּח': /boucher/, 'חָבַל': /blessé/, 'חֲבָל': /dommage/, 'כְּדַי': /afin de/, 'שׁוּדָא': /appréciation/, 'אַדְרַכְתָּא': /saisie/, 'כִּמְדוּמֶּה': /semble/, 'לְגַלּוֹת': /découvrir/,
+        // Sens contrôlés sur Rachi et le Rachbam.
+        'לֵירוֹת': /hérite/, 'מוּרְכָּב': /porté/, 'דָּרָא': /rangée/, 'בָּאוָת': /chouette/, 'קָפָא': /venin/, 'בָּלוּל': /mélangé/, 'מַחְווֹנִיתָא': /limites/, 'גַּמְדָּא': /dur/,
+        // Verbes contrôlés sur leurs passages et sur Rachi.
+        'תְּנוּ': /^donnez/, 'תָּנוּ': /enseigné/, 'הֲוַאי': /elle était/, 'מָרָה': /fiel/, 'מָרַהּ': /maître/, 'פְּלַח': /^sers/, 'פָּלַח': /il sert/, 'מִיתְנָא': /corde/, 'חָלִים': /sain/, 'כְּשׁוּתָא': /houblon/, 'מוּמָר': /^transgresseur/, 'אַהֲלָא': /^plante à soude/, 'הַרְסָנָא': /friture/, 'מְלוֹ': /accomplis/, 'דָּרֵי': /rangées/
     };
     Object.keys(want).forEach(w => assert.match(guemara(w)[0] || '', want[w], w));
+    [['נִשְׁאַל', /sage/], ['עֲלֵה', /feuille/], ['תְּהִי', /sois/], ['מַצְלֵי', /penché/], ['מְצַלֵּי', /^il prie/]].forEach(([w, r]) =>
+        assert.ok(T.lookup(G, L.normalizeHebrew, w, C).direct[0].fr.some(x => r.test(x)), w));   // sens secondaires
     assert.ok(!/averti/.test(guemara('הַמּוֹעֵד')[0]));   // הַמּוּעָד : le bœuf averti
+    ['ה׳', 'בַּה׳', 'לַה׳'].forEach(w => assert.match(guemara(w)[0], /Hachem/, w));   // le Nom divin, ni « en elle » ni l'école de Hillel
+    assert.match(T.lookup(G, L.normalizeHebrew, 'ב״ה', C).abbr[0].fr[0], /Hillel/);
     assert.match(guemara('בְּ״בַל')[0], /ne… pas/);   // une citation collée à son préfixe
 });

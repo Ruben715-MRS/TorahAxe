@@ -1,96 +1,182 @@
-// Prototype du réveil de Chabbat et de Yom Tov : un banc d'essai pour mesurer, téléphone verrouillé, si la sonnerie part à l'heure et s'arrête seule.
-// Dans Réglages › Lieu et rappels, et SEULEMENT dans une version de débogage : le plugin natif WakeTest n'est pas dans les versions publiées
-// (android/app/src/debug, `#if DEBUG` dans ios/App/App/WakeTestPlugin.swift). Sur le site et dans l'app publiée, rien ne s'affiche.
-// Textes en dur, exprès : cet écran sera remplacé par le vrai réglage. Mode d'emploi et grille d'essai : docs/reveil-chabbat.md.
+// =========================================================================
+// === RÉGLAGES › RÉVEIL DE CHABBAT ET DE YOM TOV ===
+// =========================================================================
+// Se lever pour Chaharit, et de la sieste pour Min'ha, les jours où l'on ne touche pas au téléphone : la sonnerie s'arrête seule. Éteint au départ.
+// Calcul : js/wakeAlarmCore.js ; programmation, avec les autres rappels : js/notifications.js. Le groupe n'apparaît que dans l'app (iPhone, Android).
 
-let wtForm = { delay: 2, method: 'notifications', rings: 3, seconds: 60 };
+let wakeStatus = null;   // Android : { exact, volume }, lu à chaque ouverture de la page
 
-function wtPlugin() {
+function wakeGet() {
+    try { return WakeAlarmCore.normalize(JSON.parse(localStorage.getItem(WakeAlarmCore.KEY) || 'null')); } catch (e) { return WakeAlarmCore.defaults(); }
+}
+
+function wakeSave(next) {
+    try { localStorage.setItem(WakeAlarmCore.KEY, JSON.stringify(WakeAlarmCore.normalize(next))); } catch (e) { /* valable pour cette séance */ }
+    TorahAxeNotifications.scheduleZmanim();
+    apRender();
+}
+
+function wakeAndroid() {
     const c = window.Capacitor;
-    return c && c.isNativePlatform && c.isNativePlatform() && c.isPluginAvailable && c.isPluginAvailable('WakeTest') && c.Plugins ? c.Plugins.WakeTest || null : null;
+    return c && c.Plugins && c.Plugins.WakeAlarm ? c.Plugins.WakeAlarm : null;
 }
 
-function wtClock(ms) {
-    return new Date(ms).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+function wakePlace() {
+    try { return ZmanimCore.normalizePlace(JSON.parse(localStorage.getItem('zmanimPlace') || 'null')); } catch (e) { return null; }
 }
 
-// Une ligne du journal en français.
-function wtDescribe(e) {
-    const d = e.detail;
-    switch (e.event) {
-        case 'scheduled': return 'Essai programmé' + (d === 'alarmkit' ? ' (alarme système)' : d === 'notifications' ? ' (notifications)' : ' (' + d + ' s)');
-        case 'fired': return 'Alarme reçue, ' + (Number(d) > 1 ? 'avec ' + d + ' s de retard' : 'à l’heure');
-        case 'ringing': return 'Sonnerie lancée, volume d’alarme à ' + d + ' %';
-        case 'stopped': return 'Arrêtée toute seule après ' + d + ' s';
-        case 'delivered': return 'Notification remise';
-        case 'alarm_state': return 'Alarme système : ' + ({ scheduled: 'en attente', alerting: 'sonne', none: 'terminée' }[d] || d);
-        case 'rearmed': return 'Téléphone redémarré : alarme reprogrammée';
-        case 'missed': return 'Téléphone éteint à l’heure prévue : alarme manquée';
-        case 'cancelled': return 'Essai annulé';
-        default: return 'Erreur : ' + d;
-    }
+function wakeToggle(on) {
+    const s = wakeGet();
+    s.on = on;
+    if (!on) { wakeSave(s); return; }
+    if (!wakePlace()) { showToast(t('wake.need_place'), 5000); apRender(); return; }
+    TorahAxeNotifications.enableZmanim().then(ok => {
+        if (!ok) { showToast(t('wake.denied'), 5000); apRender(); return; }
+        wakeSave(s);
+        wakeRefresh();
+    });
 }
 
-function wakeTestRender(body) {
-    const p = wtPlugin();
-    if (!p) return;
-    const box = uiNode('div', 'wake-test');
-    box.id = 'wake-test';
-    body.appendChild(box);
-    wtRefresh();
-}
-
-function wtRefresh() {
-    const p = wtPlugin();
-    if (!p) return Promise.resolve();
-    return p.status().then(s => {
-        const box = document.getElementById('wake-test');
-        if (box) wtFill(box, s);
+// Android : l'autorisation d'alarme exacte et le volume peuvent changer hors de l'app.
+function wakeRefresh() {
+    const w = wakeAndroid();
+    if (!w) return;
+    w.status().then(r => {
+        const changed = !wakeStatus || wakeStatus.exact !== r.exact || wakeStatus.volume !== r.volume;
+        const granted = wakeStatus && !wakeStatus.exact && r.exact;
+        wakeStatus = r;
+        if (granted) TorahAxeNotifications.scheduleZmanim();
+        if (changed && document.getElementById('wake-alarm')) apRender();
     }, () => {});
 }
 
-function wtFill(box, s) {
-    box.textContent = '';
-    const ios = s.platform === 'ios';
-    box.appendChild(uiListHead('Réveil de Chabbat (essai)'));
+function wakeTimeInput(id, value, label, onChange) {
+    const input = uiNode('input', 'ui-row-time');
+    input.type = 'time';
+    input.id = id;
+    input.value = value;
+    input.setAttribute('aria-label', label);
+    input.onchange = () => { if (WakeAlarmCore.validTime(input.value)) onChange(input.value); else apRender(); };
+    return input;
+}
+
+function wakeNext(s, place) {
+    if (!place) return [];
+    const israel = localStorage.getItem('torahaxe_domicile_v1');
+    return WakeAlarmCore.plan(s, place, zmStoredOpts(), Date.now(), israel === 'israel' ? true : israel === 'diaspora' ? false : undefined).alarms;
+}
+
+// L'air que l'on entendra : celui choisi ou, avec « Varier », celui du prochain réveil.
+function wakeTune(s) {
+    if (!WakeTunesCore.varies(s.tune)) return s.tune;
+    const next = wakeNext(s, wakePlace())[0];
+    return next ? next.tune : WakeTunesCore.pick(s.tune, 0, 'chaharit');
+}
+
+// « Écouter » : un passage de l'air, tout de suite, au volume du téléphone. Le même calcul que les fichiers de sonnerie.
+let wakePlayer = null;
+
+function wakeListenStop() {
+    const ctx = wakePlayer;
+    wakePlayer = null;
+    if (ctx) ctx.close();
+}
+
+function wakeListen(id) {
+    if (wakePlayer) { wakeListenStop(); apRender(); return; }
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = wakePlayer = new Ctx();
+    const samples = WakeTunesCore.render(id, id === 'reveil' ? 3 : 1, 0);
+    const buffer = ctx.createBuffer(1, samples.length, WakeTunesCore.RATE);
+    buffer.getChannelData(0).set(samples);
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.connect(ctx.destination);
+    source.onended = () => {
+        if (wakePlayer !== ctx) return;
+        wakeListenStop();
+        if (document.getElementById('wake-alarm')) apRender();
+    };
+    ctx.resume();
+    source.start();
+    apRender();
+}
+
+// Ouvert en touchant la notification de la veille : la page du réveil.
+function wakeAlarmOpen() {
+    openSettings();
+    settingsShow('rappels');
+    const el = document.getElementById('wake-alarm');
+    if (el) el.scrollIntoView({ block: 'start' });
+}
+
+function wakeAlarmRender(body) {
+    if (typeof TorahAxeNotifications === 'undefined' || !TorahAxeNotifications.isSupported()) return;
+    const s = wakeGet();
+    const android = !!wakeAndroid();
+    const set = change => { const next = wakeGet(); change(next); wakeSave(next); };
+    const group = uiNode('div', 'settings-group');
+    group.id = 'wake-alarm';
+    group.appendChild(uiListHead(t('wake.label')));
     const list = uiList();
-    const select = (id, title, key, options) => list.appendChild(uiSelectRow({
-        id: id, title: title, options: options, value: wtForm[key],
-        onChange: v => { wtForm[key] = key === 'method' ? v : Number(v); wtFill(box, s); }
-    }));
-    if (ios && s.methods.length > 1) select('wt-method', 'Méthode', 'method', [['notifications', 'Notifications'], ['alarmkit', 'Alarme système']]);
-    select('wt-delay', 'Sonner dans', 'delay', [[1, '1 min'], [2, '2 min'], [10, '10 min'], [60, '1 h'], [480, '8 h']]);
-    if (!ios) select('wt-seconds', 'Durée', 'seconds', [[30, '30 s'], [60, '1 min'], [120, '2 min']]);
-    else if (wtForm.method === 'notifications') select('wt-rings', 'Sonneries de 29 s', 'rings', [[1, '1'], [2, '2'], [3, '3']]);
-    list.appendChild(uiLinkRow({ id: 'wt-go', title: 'Programmer l’essai', sub: s.at ? 'Prévu à ' + wtClock(s.at) : 'Puis verrouillez le téléphone et n’y touchez plus', onClick: wtSchedule }));
-    if (s.at) list.appendChild(uiLinkRow({ id: 'wt-cancel', title: 'Annuler l’essai', onClick: () => wtPlugin().cancel().then(wtRefresh) }));
-    else if (ios) list.appendChild(uiLinkRow({ id: 'wt-cancel', title: 'Arrêter la sonnerie', onClick: () => wtPlugin().cancel().then(wtRefresh) }));
-    box.appendChild(list);
-
-    const state = ios ? ['Volume des médias ' + s.volume + ' % (celui de la sonnerie se règle à part)']
-        : ['Volume d’alarme ' + s.volume + ' %', s.exact ? 'alarmes exactes autorisées' : 'alarmes exactes à autoriser', s.battery ? 'batterie sans restriction' : 'économie de batterie active'];
-    box.appendChild(uiListFoot(state.join(' · ')));
-
-    box.appendChild(uiListHead('Journal'));
-    const log = uiList();
-    (s.log || []).slice(-12).reverse().forEach(e => {
-        const row = uiNode('div', 'ui-row');
-        row.appendChild(uiRowText(wtDescribe(e), new Date(e.at).toLocaleDateString('fr-FR') + ' à ' + wtClock(e.at)));
-        log.appendChild(row);
-    });
-    if (log.childElementCount) box.appendChild(log);
-    else box.appendChild(uiListFoot('Aucun essai pour l’instant.'));
-    if (ios) box.appendChild(uiListFoot('Sur iPhone, l’app ne voit pas toujours la fin d’une alarme système : notez vous-même combien de temps elle sonne.'));
+    list.appendChild(uiSwitchRow({ id: 'wake-on', title: t('wake.on'), checked: s.on, onChange: wakeToggle }));
+    if (s.on) {
+        // Chaharit : l'heure et l'interrupteur sur la même ligne.
+        const chaharit = uiSwitchRow({ id: 'wake-chaharit', title: t('wake.chaharit'), checked: s.chaharit.on, onChange: on => set(x => { x.chaharit.on = on; }) });
+        if (s.chaharit.on) chaharit.insertBefore(wakeTimeInput('wake-chaharit-time', s.chaharit.time, t('wake.chaharit'), v => set(x => { x.chaharit.time = v; })), chaharit.lastChild);
+        list.appendChild(chaharit);
+        // Min'ha : à heure fixe, ou avant la chkia.
+        list.appendChild(uiSelectRow({
+            id: 'wake-minha', title: t('wake.minha'),
+            options: [['off', t('wake.off')], ['time', t('wake.fixed')]].concat(WakeAlarmCore.BEFORE.map(n => [n, t('wake.before', { n: n })])),
+            value: !s.minha.on ? 'off' : s.minha.mode === 'time' ? 'time' : s.minha.before,
+            onChange: v => set(x => {
+                x.minha.on = v !== 'off';
+                if (v === 'time') x.minha.mode = 'time';
+                else if (v !== 'off') { x.minha.mode = 'shkia'; x.minha.before = Number(v); }
+            })
+        }));
+        if (s.minha.on && s.minha.mode === 'time') {
+            const row = uiNode('div', 'ui-row');
+            row.appendChild(uiRowText(t('wake.minha_time')));
+            row.appendChild(wakeTimeInput('wake-minha-time', s.minha.time, t('wake.minha'), v => set(x => { x.minha.time = v; })));
+            list.appendChild(row);
+        }
+        const name = id => t('wake.tune_' + id);
+        const tune = wakeTune(s);
+        list.appendChild(uiSelectRow({
+            id: 'wake-tune', title: t('wake.tune'), value: s.tune, onChange: v => { wakeListenStop(); set(x => { x.tune = v; }); },
+            options: [WakeTunesCore.VARY, WakeTunesCore.VARY_SEFARAD].map(v => [v, t('wake.tune_' + v)]).concat(['sefarad', 'shabbat', 'known', 'plain'].flatMap(g => WakeTunesCore.TUNES.filter(x => x.group === g).map(x => [x.id, name(x.id), t('wake.tunes_' + g)])))
+        }));
+        list.appendChild(uiLinkRow({
+            id: 'wake-listen', title: t(wakePlayer ? 'wake.listen_stop' : 'wake.listen'),
+            sub: WakeTunesCore.varies(s.tune) ? t('wake.listen_vary', { name: name(tune) }) : undefined, onClick: () => wakeListen(tune)
+        }));
+        list.appendChild(uiSelectRow({
+            id: 'wake-rings', title: t('wake.length'), value: s.rings, onChange: v => set(x => { x.rings = Number(v); }),
+            options: [1, 2, 3].map(n => [n, android ? t('wake.sec_' + WakeAlarmCore.ANDROID_SECONDS[n - 1]) : n === 1 ? t('wake.ring_1') : t('wake.ring_n', { n: n })])
+        }));
+        list.appendChild(uiSwitchRow({ id: 'wake-check', title: t('wake.check'), sub: t('wake.check_sub'), checked: s.check, onChange: on => set(x => { x.check = on; }) }));
+        if (wakeStatus && !wakeStatus.exact) list.appendChild(uiLinkRow({ id: 'wake-exact', title: t('wake.exact'), sub: t('wake.exact_sub'), onClick: () => wakeAndroid().askExact() }));
+        list.appendChild(uiLinkRow({
+            id: 'wake-test', title: t('wake.test'), sub: t('wake.test_sub'),
+            onClick: () => TorahAxeNotifications.testWake(10, WakeTunesCore.file(tune)).then(ok => showToast(t(ok ? 'wake.test_sent' : 'wake.denied'), 5000))
+        }));
+    }
+    group.appendChild(list);
+    if (s.on) {
+        const place = wakePlace();
+        const first = wakeNext(s, place).slice(0, 2);
+        const notes = [];
+        if (!place) notes.push(t('wake.need_place'));
+        else if (first.length) notes.push(t('wake.next', { hours: WakeAlarmCore.hours(first, place, 'fr') }));
+        if (wakeStatus && wakeStatus.volume === 0) notes.push(t('wake.muted'));
+        if (notes.length) group.appendChild(uiListFoot(notes.join(' ')));
+        group.appendChild(uiListFoot(t(android ? 'wake.note_android' : 'wake.note_ios') + ' ' + t('wake.note_rav')));
+    }
+    body.appendChild(group);
+    if (s.on && !wakeStatus) wakeRefresh();
 }
 
-function wtSchedule() {
-    const at = Date.now() + wtForm.delay * 60000;
-    return wtPlugin().schedule({ at: at, method: wtForm.method, rings: wtForm.rings, seconds: wtForm.seconds }).then(r => {
-        showToast(r.ok ? 'Réveil d’essai prévu à ' + wtClock(at)
-            : r.reason === 'exact' ? 'Autorisez « Alarmes et rappels », puis programmez de nouveau.'
-                : 'Autorisation refusée : ouvrez les réglages du téléphone, puis TorahAxe.');
-    }, e => showToast('Échec : ' + (e && e.message || e))).then(wtRefresh);
-}
-
-// Au retour dans l'app après la sonnerie, le journal se met à jour.
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && document.getElementById('wake-test')) wtRefresh(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') wakeListenStop(); else if (document.getElementById('wake-alarm')) wakeRefresh(); });
