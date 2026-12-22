@@ -16896,6 +16896,15 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 .dates-field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: var(--muted-text); }
 .dates-input { width: 100%; box-sizing: border-box; padding: 10px; border-radius: 10px; border: 1px solid var(--border-soft); background: var(--surface-2); color: var(--text-dark); font: inherit; font-weight: 400; }
 .dates-check { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.dates-kaddish-remind { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dates-kaddish-remind .dates-input { width: auto; flex-shrink: 0; padding: 6px 10px; }
+.dates-kaddish-remind .dates-input:disabled { opacity: 0.45; }
+.dates-kaddish { display: flex; flex-direction: column; gap: 5px; margin-top: 3px; }
+.dates-kaddish-text { font-weight: 700; color: var(--text-dark); }
+.dates-kaddish-bar { display: grid; grid-template-columns: repeat(11, 1fr); gap: 3px; }
+.dates-kaddish-bar span { height: 5px; border-radius: 3px; background: var(--border-soft); }
+.dates-kaddish-bar span.is-done { background: #d4a017; }
+.dates-kaddish-bar span.is-now { background: #d4a017; opacity: 0.55; }
 .dates-form { display: flex; flex-direction: column; gap: 12px; padding-bottom: 20px; }
 .dates-row3 { display: grid; grid-template-columns: 1fr 1.6fr 1.3fr; gap: 8px; }
 .dates-error { margin: 0; color: var(--danger-red-text); font-weight: 600; }
