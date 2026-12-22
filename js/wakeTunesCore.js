@@ -24,11 +24,13 @@
     var HAVA_A = 'D4:2 D4:3 F#4:1 Eb4:1 D4:1 F#4:2 F#4:3 A4:1 G4:1 F#4:1 G4:2 G4:3 Bb4:1 A4:1 G4:1 F#4:2 Eb4:.5 D4:.5 Eb4:1 ';
     var HAVA_B = 'F#4:1 F#4:2 Eb4:1 D4:1 D4:1 D4:2 Eb4:1 Eb4:2 D4:1 C4:1 C4:1 C4:2 C4:2 Eb4:1.5 D4:.5 C4:1 C4:1 G4:2 F#4:2 Eb4:.5 D4:.5 Eb4:1 ';
 
-    var RIBBON_A = 'B3:2 D#4:1 E4:1 F#4:2 F#4:2 G4:2 F#4:1 E4:1 F#4:4 ', RIBBON_B = 'G4:1.5 F#4:.5 E4:1 D#4:.5 E4:.5 F#4:4 ';
-    var RIBBON_END = 'F#4:1 E4:1 D#4:1 C4:1 E4:1 D#4:.5 C4:.5 B3:2 ';
+    var RIBBON =
+        'B3:7 D4:5 E4:4 F#4:7 B3:7 D4:5 E4:3 F#4:8 E4:11 B3:12 B3:21 G4:4 B4:8 B4:10 A4:9 G4:5 F#4:7 B4:6 F#4:15 r:8 F#4:6 G4:5 A4:8 G4:17 A4:13 B4:5 A4:4 G4:6 ' +
+        'F#4:6 E4:11 B3:4 r:5 D4:21 E4:12 D4:7 C#4:5 B3:16 ';
+    var KI_ECHMERA =
+        'A4:13 G4:9 F4:3 G4:4 A4:13 Bb4:4 A4:2 Bb4:2 G4:4 A4:8 r:5 A4:8 G4:8 F4:4 G4:4 F4:4 E4:3 F4:4 E4:5 F4:3 G4:5 F4:4 E4:3 r:2 E4:4 G4:14 F4:4 E4:4 F4:4 ' +
+        'D4:17 E4:4 F4:4 G4:4 A4:10 r:3 E4:2 F4:3 E4:4 F4:4 G4:7 A4:8 F4:2 E4:3 F4:2 G4:4 A4:8 ';
     var YOM_ZE = 'A4:3 A4:1 G4:2 Bb4:2 A4:1 Bb4:1 A4:1 G4:1 F4:1 E4:1 D4:2 E4:1 F4:1 G4:1 F4:3 E4:2 C#4:2 D4:4 ';
-    var LEKHA = 'G4:1 G4:2 Ab4:1 Bb4:1 Ab4:1 G4:1 F4:2 F4:1 F4:1 Eb4:2 D4:1 r:1 F4:1 F4:2 G4:1 Eb4:2 F4:1 D4:2 Eb4:1 C4:1 ';
-    var LEKHA2_A = 'C4:1 F4:4 G4:3 G4:1 Ab4:3 G4:1 F4:2 C5:2 Db5:4 Bb4:2 Db5:2 C5:4 r:3 ', LEKHA2_B = 'Db5:2 Db5:2 Bb4:2 Db5:2 C5:4 r:4 ';
     var YIGDAL2 = 'A3:1 D4:3 E4:1 F#4:2 E4:2 D4:2 A4:2 G4:1 F#4:1 E4:1 G4:1 F#4:3 ';
 
     var TUNES = [
@@ -36,16 +38,15 @@
         { id: 'tsour', group: 'sefarad', bpm: 80, unit: 2, notes:
             'E4:1 A4:3 B4:1 C5:1.5 B4:.5 A4:1 C5:1 B4:1.5 A4:.5 G#4:1 F4:1 E4:3 E4:1 A4:3 B4:1 C5:1.5 B4:.5 A4:1 C5:1 B4:4 r:2 ' +
             'B4:1 C5:1 D5:1.5 B4:.5 B4:1 D5:1 C5:1.5 B4:.5 A4:1 C5:1 B4:1 A4:1 G#4:1 F4:1 E4:3 E4:1 G#4:1 F4:2 E4:1 D4:1 E4:1 F4:1 G#4:1 E4:4' },
-        { id: 'ribbon', group: 'sefarad', bpm: 120, unit: 2, notes: RIBBON_A + RIBBON_A +
-            'B4:2 A4:1 G4:1 A4:2 G4:1 E4:1 G4:1 G4:1 G4:1 B4:1 A4:.5 B4:.5 G4:.5 A4:.5 F#4:1 E4:1 ' + RIBBON_END +
-            'E4:1.5 E4:.5 E4:1 E4:1 F#4:2 F#4:2 ' + RIBBON_B + 'B3:1.5 B3:.5 D#4:1 E4:1 F#4:2 F#4:2 ' + RIBBON_B +
-            'B4:2 A4:1 G4:1 A4:2 G4:1 E4:1 G4:2 F#4:.5 E4:1.5 ' + RIBBON_END },
+        // Yah Ribbon, Lekha Dodi et Ki Echmera : relevés d'une voix a cappella, avec son rythme libre ; une durée = 1/20 de seconde au tempo 60.
+        { id: 'ribbon', group: 'sefarad', bpm: 69, unit: 20, notes: RIBBON + 'r:8 ' + RIBBON },
         { id: 'yomze', group: 'sefarad', bpm: 66, unit: 4, notes:
             'D4:2 ' + YOM_ZE + 'D4:2 ' + YOM_ZE + 'E4:2 E4:3 F4:1 E4:1 D4:1 C#4:1 D4:1 E4:3 F4:1 E4:2 E4:1 F4:1 G4:3 A4:1 F4:2 E4:2 D4:4' },
-        { id: 'lekha', group: 'sefarad', bpm: 110, unit: 2, notes: LEKHA + 'r:1 ' + LEKHA + 'r:1 ' + LEKHA },
-        { id: 'lekha2', group: 'sefarad', bpm: 104, unit: 4, notes:
-            LEKHA2_A + LEKHA2_A + 'C4:1 F4:4 G4:3 G4:1 Ab4:3 G4:1 F4:4 ' + LEKHA2_B + 'F4:4 G4:4 Ab4:3 G4:1 F4:4 ' + LEKHA2_B +
-            'C5:2 C5:2 Eb5:2 Eb5:2 Db5:2 C5:2 Bb4:4 Ab4:3 G4:1 Ab4:2 Bb4:2 C5:2 Bb4:2 Ab4:2 C5:2 Eb5:4 Db5:2 C5:2 Bb4:4 Ab4:2 Ab4:2 G4:4 C5:4 F4:4' },
+        { id: 'lekha', group: 'sefarad', bpm: 60, unit: 20, notes:
+            'B3:8 E4:8 E4:6 D4:6 C4:5 B3:14 F#4:8 E4:5 D4:5 C4:4 B3:5 r:5 E4:10 F#4:11 G4:9 F#4:9 E4:6 B3:5 G4:5 F#4:4 E4:8 r:9 G4:14 G4:6 G4:8 G4:10 G4:7 B4:8 ' +
+            'A4:10 G4:5 F#4:6 r:5 A4:9 F#4:10 F#4:9 F#4:8 F#4:8 A4:7 F#4:7 G4:4 F#4:4 E4:6 r:4 G4:5 E4:5 E4:9 E4:8 E4:10 E4:4 G4:6 F#4:4 E4:6 D4:3 C4:4 B3:9 B3:3 ' +
+            'C4:4 C4:4 A3:5 B3:7 r:6 B3:5 F#4:10 G4:4 F#4:4 E4:11' },
+        { id: 'kiechmera', group: 'sefarad', bpm: 60, unit: 20, notes: KI_ECHMERA + 'r:8 ' + KI_ECHMERA },
         { id: 'yigdal2', group: 'sefarad', bpm: 100, unit: 2, notes: YIGDAL2 + YIGDAL2 +
             'E4:1 E4:3 F#4:1 G4:2 F#4:2 E4:2 D4:2 C#4:1 D4:1 E4:1 F#4:1 E4:3 E4:1 A4:3 G4:1 F#4:2 D4:2 G4:3 F#4:1 E4:1 D4:1 C#4:1 E4:1 D4:3' },
         { id: 'yigdal', group: 'shabbat', bpm: 150, unit: 1, notes:

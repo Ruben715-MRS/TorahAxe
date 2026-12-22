@@ -27,10 +27,10 @@ Notes écrites dans `js/wakeTunesCore.js`, jouées par un carillon calculé : au
 | Air | Source des notes |
 |---|---|
 | Tsour Michélo (séfarade) | Air judéo-espagnol « Los Bilbilicos » : recueil de Jack Campin |
-| Yah Ribbon (Tunisie) | NusachDB (offtonic.com), mélodie 36, chantée par R. Shimon Nataf et R. Eliyahu Gez, et par Eliezer Hagege |
+| Yah Ribbon (Tunisie) | Relevé d'un chant a cappella fourni par Ruben (décembre 2026) : hauteurs et rythme mesurés sur la voix |
 | Yom Zé leIsraël (Tunisie) | NusachDB, mélodie 12, chantée par David Mamo ; refrain |
-| Lekha Dodi 1 (Tunisie) | NusachDB, mélodie 34, chantée par Emanuel Tzarur et Chayim Badra |
-| Lekha Dodi 2 (Tunisie, Turquie, Bulgarie) | NusachDB, mélodie 47, chantée notamment par Refael Abuhab |
+| Lekha Dodi (Tunisie) | Relevé d'un chant a cappella fourni par Ruben (décembre 2026) : hauteurs et rythme mesurés sur la voix |
+| Ki Echmera (Tunisie) | Relevé d'un chant a cappella fourni par Ruben (décembre 2026) : hauteurs et rythme mesurés sur la voix |
 | Yigdal (Tunisie) | NusachDB, mélodie 25, chantée par Eliezer Hagege |
 | Yigdal (« Leoni ») | Wikipédia en anglais, « Yigdal » ; Goldfarb 1918, p. 80 (« Traditional ») |
 | Ménou'ha véSim'ha | Goldfarb, *Friday Evening Melodies*, 1918, p. 87-88 (« Traditional ») |
@@ -45,7 +45,7 @@ Notes écrites dans `js/wakeTunesCore.js`, jouées par un carillon calculé : au
 
 **Essayés puis retirés** (pas les airs attendus) : Yah Ribbon d'Orient, Lekha Dodi et Bar Yo'haï du Maroc (Idelsohn), Ki Echmera et Yom Zé de Londres (De Sola et Aguilar, 1857).
 
-**Manquent** : Bar Yo'haï et Ki Echmera tunisiens. Aucune partition trouvée ; un relevé automatique d'après des enregistrements n'est pas fiable (chant orné, quarts de ton).
+**Manque** : Bar Yo'haï tunisien. Aucune partition trouvée ; les enregistrements accompagnés et ornés ne se relèvent pas de façon fiable, une voix seule et simple, si.
 
 ## Reste à vérifier
 
