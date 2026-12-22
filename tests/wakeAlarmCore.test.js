@@ -97,7 +97,7 @@ test('Android : une vraie alarme par réveil, aucune notification sonore ; régl
 });
 
 test('airs : chaque note est lisible, et chaque air a la longueur de sa partition', () => {
-    const total = { yigdal: 64, menouha: 128, adon: 96, chir: 126, eliyahou: 96, hine: 96, hevenou: 64, hava: 128, haverim: 64 };
+    const total = { tsour: 61, ribbon: 112, kiechmera: 104, yomze: 160, lekha: 92, baryohai: 96, yigdal: 64, menouha: 128, adon: 96, chir: 126, eliyahou: 96, hine: 96, hevenou: 64, hava: 128, haverim: 64 };
     assert.deepEqual(Object.keys(total), T.MELODIES);
     T.MELODIES.forEach(id => {
         const tune = T.get(id), last = T.score(tune).pop();
@@ -113,8 +113,12 @@ test('airs : « Varier » change d\'air à chaque réveil, sans changer celui 
     assert.equal(new Set(a.map(x => x.sound)).size, a.length);
     assert.deepEqual(a.map(x => x.sound), b.map(x => x.sound));
     const heard = new Set();
-    for (let w = 0; w < 9; w++) heard.add(T.pick('vary', 740000 + 7 * w, 'chaharit'));
-    assert.equal(heard.size, 9);
+    for (let w = 0; w < 15; w++) heard.add(T.pick('vary', 740000 + 7 * w, 'chaharit'));
+    assert.equal(heard.size, 15);
+    const sefarad = new Set();
+    for (let w = 0; w < 3; w++) ['chaharit', 'minha'].forEach(k => sefarad.add(T.pick('vary_sefarad', 740000 + 7 * w, k)));
+    assert.deepEqual([...sefarad].sort(), [...T.SEFARAD].sort());
+    assert.equal(W.normalize({ tune: 'vary_sefarad' }).tune, 'vary_sefarad');
     assert.equal(W.normalize({ tune: 'x' }).tune, 'reveil');
     assert.equal(plan(Object.assign({}, ON, { tune: 'hava' }), '2026-12-22T10:00:00+01:00').alarms[0].sound, 'reveil_hava');
 });
@@ -124,7 +128,7 @@ test('sonneries en PCM, de moins de 30 s (au-delà, iOS joue le son du système)
     const texts = JSON.parse(fs.readFileSync(path.join(__dirname, '../ui/fr.json'), 'utf8')).wake;
     T.IDS.forEach(id => {
         const name = T.file(id) + '.wav';
-        [['ios/App/App/' + (id === 'reveil' ? '' : 'Sonneries/'), 23], ['android/app/src/main/res/raw/', 13]].forEach(([dir, min]) => {
+        [['ios/App/App/' + (id === 'reveil' ? '' : 'Sonneries/'), 22], ['android/app/src/main/res/raw/', 13]].forEach(([dir, min]) => {
             const b = fs.readFileSync(path.join(__dirname, '..', dir, name));
             assert.equal(b.readUInt16LE(20), 1);
             const seconds = b.readUInt32LE(40) / b.readUInt32LE(28);
