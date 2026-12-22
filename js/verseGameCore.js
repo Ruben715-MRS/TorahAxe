@@ -14,9 +14,9 @@
 // Mode « Contenu » (createContentGame) : au lieu d'un verset, le résumé de la paracha est affiché (tools.cmd_parachiot_*_text) ; il faut dire quelle paracha
 // il résume. Pas d'indice ; cinq essais, donc 100, 80, 60, 40 puis 20 points : le cinquième essai raté dévoile la paracha (0 point). Cinq paracha tirées au hasard, distinctes.
 (function (root, factory) {
-    if (typeof module === 'object' && module.exports) module.exports = factory(require('./quizCore.js'), require('./torahRefs.js'));
-    else root.VerseGameCore = factory(root.QuizCore, root.TorahRefs);
-}(typeof self !== 'undefined' ? self : this, function (Quiz, Refs) {
+    if (typeof module === 'object' && module.exports) module.exports = factory(require('./quizCore.js'), require('./torahRefs.js'), require('./torahCore.js'));
+    else root.VerseGameCore = factory(root.QuizCore, root.TorahRefs, root.TorahCore);
+}(typeof self !== 'undefined' ? self : this, function (Quiz, Refs, Torah) {
     'use strict';
 
     var ROUNDS = 5;           // versets par partie
@@ -32,9 +32,8 @@
     // Le verset tel qu'on le lit : sans les marques de paragraphe « (פ) » et « (ס) » (y compris au milieu d'un verset : Exode 20:13), avec le qere à la place du
     // ketiv (« ketiv#[qere] » dans la source, ou un simple « [mot] »), et le nun hafukha « (׆) » ramené à son caractère.
     function cleanVerse(text) {
-        return String(text || '')
+        return Torah.dropKetiv(String(text || ''))
             .replace(/\s*\((?:פ|ס)\)\s*/g, ' ')
-            .replace(/\S*#\[([^\]]*)\]/g, '$1')
             .replace(/\(׆\)/g, '׆')
             .replace(/[#{}\[\]]/g, '')
             .replace(/\s{2,}/g, ' ')

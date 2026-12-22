@@ -93,10 +93,23 @@
 
     // Ketiv / qere : dans la source, « mot écrit#[lecture] » (33 cas). Le qere est ce qu'on lit,
     // le ketiv ce qui est écrit. Le crochet remplace le mot qui le précède dans le même segment.
-    var KETIV_QERE = /\S*#\[([^\]]*)\]/g;
+    // Dans le Tanakh, le qere suit aussi un maqaf (« écrit־[lu־] »), et l'écrit peut compter plusieurs mots reliés (« מי־לי־[מַה־]#[לִּי־] »).
+    // Le mot écrit n'a jamais de voyelles : on retire les mots nus qui précèdent le crochet ; un mot vocalisé relié (« אֶת־ ») fait partie du verset et reste.
+    // Un qere fini par un maqaf se colle au mot suivant. Les crochets du qere restent.
+    function dropKetiv(text) {
+        return text.replace(/([^\s\[\]#]+)([#־])(?=\[)/g, function (all, before, sep) {
+            var words = before.split('־');
+            var n = words.length;
+            while (words.length && /^[א-ת]+$/.test(words[words.length - 1])) words.pop();
+            if (words.length === n && sep === '#') words.pop();
+            else if (words.length === n) return all;
+            return words.length ? words.join('־') + '־' : '';
+        }).replace(/־\]#?\s*/g, '־]').replace(/\]#\[/g, '] [');
+    }
+    var KETIV_QERE = /\[([^\]]*)\]/g;
     function applyReading(text, reading) {
         if (reading === 'ketiv') return text.replace(/(\S*)#\[[^\]]*\]/g, '$1');
-        if (reading === undefined || reading === 'qere') return text.replace(KETIV_QERE, '$1');
+        if (reading === undefined || reading === 'qere') return dropKetiv(text).replace(KETIV_QERE, '$1');
         throw new Error('Torah : lecture inconnue « ' + reading + ' »');
     }
 
@@ -182,7 +195,7 @@
         var t = text.replace('#(פ)', '')
             .replace('(' + NUN + ')#', NUN + ' ')
             .replace('#(' + NUN + ')', ' ' + NUN);
-        t = t.split(' ').map(function (mot) {
+        t = dropKetiv(t).split(' ').map(function (mot) {
             return mot.split('־').map(function (word) {
                 var parts = word.split('#');
                 return parts.length <= 1 ? parts[0] : parts.slice(1);
@@ -196,8 +209,8 @@
         return text.replace('#(פ)', '')
             .replace('(' + NUN + ')#', NUN + ' ')
             .replace('#(' + NUN + ')', ' ' + NUN)
+            .replace(/(^|[^>])#?\[[^\]]*\]/g, '$1 ')
             .replace(/־/g, ' ')
-            .replace(/#\[.+?\]/g, ' ')
             .replace(new RegExp('[^א-ת\\s' + NUN + ']', 'g'), '')
             .replace(/\s{2,}/g, ' ');
     }
@@ -330,7 +343,7 @@
         chapterIndex: chapterIndex,
         verseBlockIndex: verseBlockIndex,
         parashaForDate: parashaForDate,
-        ketivText: ketivText,
+        dropKetiv: dropKetiv, ketivText: ketivText,
         kriText: kriText,
         hebrewNumeral: hebrewNumeral,
         versesRangeLabel: versesRangeLabel,

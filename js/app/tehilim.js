@@ -358,7 +358,7 @@ function tehilimRenderTexts(book) {
 
 // Le verset tel qu'on le lit : le qere remplace le mot écrit, sans les signes de la source (un mot relié par un maqaf, « אֶת־ », reste ; « écrit#[lu] », et cinq versets en « écrit־[lu־] » ou « [lu] »).
 function tehilimQere(verse) {
-    return verse.replace(/[^\s\[\]#־]+(?:#|־)\[([^\]]*)\]/g, '$1').replace(/[\[\]]/g, '');
+    return TorahCore.ketivText(verse).replace(/[{}]/g, '');
 }
 
 function tehilimRenderReading() {
