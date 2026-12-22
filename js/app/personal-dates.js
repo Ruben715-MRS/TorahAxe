@@ -410,11 +410,19 @@ function datesRenderFormNow() {
             kaddishBox.appendChild(dSegment([['burial', t('dates.f_kaddish_burial')], ['death', t('dates.f_kaddish_death')]], f.kaddishFrom, v => { f.kaddishFrom = v; kaddishDraw(); datesRenderSteps(); }, t('dates.f_kaddish_from')));
             // Le rappel quotidien pour le minyan : une case, et l'heure à côté.
             const line = dEl('div', 'dates-kaddish-remind');
-            const time = document.createElement('input');
-            time.type = 'time'; time.className = 'dates-input'; time.value = f.kaddishAt; time.disabled = !f.kaddishOn;
-            time.setAttribute('aria-label', t('dates.f_kaddish_at'));
-            time.onchange = () => { if (time.value) f.kaddishAt = time.value; };
-            line.append(dCheck(t('dates.f_kaddish_remind'), f.kaddishOn, v => { f.kaddishOn = v; time.disabled = !v; }), time);
+            // Deux listes (heures, minutes), et non un champ d'heure du système : celui-ci suit la langue de l'appareil (« 6:00 PM ») ; ici on lit toujours l'heure sur 24 heures.
+            const two = n => Array.from({ length: n }, (_, i) => { const v = String(i).padStart(2, '0'); return [v, v]; });
+            const hm = f.kaddishAt.split(':');
+            const pick = (index, count, label) => {
+                const sel = dSelect(two(count), hm[index], v => { hm[index] = v; f.kaddishAt = hm.join(':'); });
+                sel.disabled = !f.kaddishOn;
+                sel.setAttribute('aria-label', t(label));
+                return sel;
+            };
+            const hours = pick(0, 24, 'dates.f_kaddish_hour'), minutes = pick(1, 60, 'dates.f_kaddish_minute');
+            const time = dEl('span', 'dates-kaddish-time');
+            time.append(hours, dEl('span', '', ':'), minutes);
+            line.append(dCheck(t('dates.f_kaddish_remind'), f.kaddishOn, v => { f.kaddishOn = v; hours.disabled = minutes.disabled = !v; }), time);
             kaddishBox.appendChild(line);
             kaddishBox.appendChild(dEl('p', 'tool-small', t(typeof TorahAxeNotifications !== 'undefined' && TorahAxeNotifications.isSupported()
                 ? (datesStoredPlace() ? 'dates.f_kaddish_remind_note' : 'dates.rem_need_place') : 'dates.rem_unsupported')));
