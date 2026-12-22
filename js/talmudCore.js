@@ -234,6 +234,7 @@
         var key = norm(word);
         if (!key) return null;
         var out = { word: word, key: key, abbr: [], direct: [], moreDirect: 0, near: [], guess: null, doubt: false };
+        if (C && C.isHachem(word)) { out.direct = [C.HACHEM]; return out; }
         if (/[״"׳']/.test(word)) out.abbr = G.searchAbbreviations(word).results.filter(function (a) { return a.key === key; }).slice(0, 3);
         // Cette forme écrite du dictionnaire (חוּטֵי, מוּעָד…) est-elle le mot touché, voyelles comprises ? Sans quoi הַמּוֹעֵד (la fête) devenait un bœuf « averti ».
         var asForm = function (e, v, skip) { return e.forms.some(function (f) { return norm(f) === v && (!C || C.compare(word, v === e.key && !NIKUD1.test(f) ? e.he : f, skip) !== 'other'); }); };
