@@ -30,7 +30,7 @@ function measuresHebrew(key) {
     const he = t('tools.' + key);
     return he !== 'tools.' + key ? he : null;
 }
-// Un titre du convertisseur, dans la langue choisie par A / א.
+// Un onglet ou un titre du convertisseur, dans la langue choisie par A / א.
 function measuresLabel(key) { return (measuresHe && measuresHebrew('measures_he_' + key)) || t('tools.measures_' + key); }
 function measuresName(id) { return (measuresHe && measuresHebrew('measures_he_u_' + id)) || t('tools.measures_u_' + id); }
 // Le nom sans son équivalent entre parenthèses : « Coudée (amah) » → « Coudée ».
@@ -42,7 +42,7 @@ function toolMeasuresInit() {
     if (fr && he) { fr.setAttribute('aria-pressed', measuresHe ? 'false' : 'true'); he.setAttribute('aria-pressed', measuresHe ? 'true' : 'false'); }
     const tabs = toolEl('tool-measures-tabs');
     toolClear(tabs);
-    toolTabs(tabs, MEASURES_TABS.map(tab => ({ id: tab.id, icon: tab.icon, label: t('tools.measures_tab_' + tab.id), btnId: 'tool-measures-tab-' + tab.id })), measuresTab, id => {
+    toolTabs(tabs, MEASURES_TABS.map(tab => ({ id: tab.id, icon: tab.icon, label: measuresLabel('tab_' + tab.id), btnId: 'tool-measures-tab-' + tab.id })), measuresTab, id => {
         measuresTab = id;
         // L'avis choisi reste le même d'une famille à l'autre, sauf s'il n'existe pas dans la nouvelle (ex. 'Hazon Ich pour les monnaies).
         const ops = MeasuresCore.CATEGORIES[id] ? MeasuresCore.CATEGORIES[id].opinions : [];
