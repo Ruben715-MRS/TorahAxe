@@ -182,3 +182,16 @@ test('formatSeconds : les secondes tronquées de l\'instant, rien s\'il n\'exist
     assert.strictEqual(Z.formatSeconds(Date.UTC(2026, 11, 22, 8, 36, 7)), ':07');
     assert.strictEqual(Z.formatSeconds(null), '');
 });
+
+test('jeûne du 17 Tamouz et Chabbat à Marseille, comme CalJ', () => {
+    const time = (m, d, key, year = 2027) => Z.formatTime(Z.rounded(Z.zmanim(MARSEILLE, year, m, d), key), MARSEILLE.tz);
+    assert.strictEqual(time(7, 22, 'alot'), '04:29');
+    assert.strictEqual(time(7, 22, 'fastEnd'), '21:52');
+    assert.strictEqual(time(7, 22, 'tzeit'), '21:52');
+    assert.strictEqual(time(12, 25, 'candles', 2026), '16:49');
+    assert.strictEqual(time(12, 26, 'havdalah', 2026), '17:57');
+    assert.strictEqual(time(6, 25, 'candles'), '21:04');
+    assert.strictEqual(time(6, 26, 'havdalah'), '22:17');
+    assert.strictEqual(time(7, 23, 'candles'), '20:52');
+    assert.strictEqual(time(7, 24, 'havdalah'), '22:00');
+});
