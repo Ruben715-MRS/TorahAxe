@@ -317,3 +317,12 @@ test('studyOf : les études quotidiennes de cyclesOf (Rambam, Tanya, Houmach, \
     assert.strictEqual(out.inconnu, undefined);
     assert.strictEqual(W.studyOf(740000, {}, text).rambam, undefined);
 });
+
+test('Widget « À venir » : le calendrier s\'ouvre sur la fête ou le jeûne en cours, sinon le prochain, même l\'année suivante', () => {
+    const HC = require('../js/hebrewCalendarCore.js');
+    const at = (y, m, d) => W.nextInCalendar(HC.fixedOfGregorian(y, m, d), false);
+    assert.deepStrictEqual(at(2026, 12, 22), { id: 'tubichvat', year: 5787 });
+    assert.deepStrictEqual(at(2026, 12, 20), { id: 'tevet10', year: 5787 });
+    assert.deepStrictEqual(at(2026, 12, 8), { id: 'hanouka', year: 5787 });
+    assert.deepStrictEqual(at(2027, 9, 25), { id: 'rosh', year: 5788 });
+});

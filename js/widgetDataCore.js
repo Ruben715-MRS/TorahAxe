@@ -99,6 +99,18 @@
         return { id: ongoing ? HC.feastNameId(f.id, fixed, israel) : f.id, ongoing: ongoing, days: ongoing ? 0 : f.fixed - fixed };
     }
 
+    // La fête ou le jeûne en cours, sinon le prochain, à montrer dans l'onglet « Fêtes » du calendrier : { id, year } (celui de feastsOf).
+    function nextInCalendar(fixed, israel) {
+        var h = HC.hebrewFromFixed(fixed);
+        for (var year = h.year; year <= h.year + 1; year++) {
+            var f = HC.feastsOf(year, israel).filter(function (x) {
+                return x.last >= fixed && ['moed', 'minor', 'fast'].indexOf(x.kind) !== -1;
+            }).sort(function (a, b) { return a.fixed - b.fixed; })[0];
+            if (f) return { id: f.id, year: year };
+        }
+        return null;
+    }
+
     function whenLabel(feast, text) {
         if (feast.ongoing) return text.today;
         if (feast.days === 1) return text.tomorrow;
@@ -489,7 +501,7 @@
     }
 
     return {
-        VERSION: VERSION, ZMANIM: ZMANIM, build: build, nextFeast: nextFeast, parashaOf: parashaOf, studyOf: studyOf, quoteItem: quoteItem, appearanceOf: appearanceOf, tefilotOf: tefilotOf,
+        VERSION: VERSION, ZMANIM: ZMANIM, build: build, nextFeast: nextFeast, nextInCalendar: nextInCalendar, parashaOf: parashaOf, studyOf: studyOf, quoteItem: quoteItem, appearanceOf: appearanceOf, tefilotOf: tefilotOf,
         omerStart: omerStart, upcomingFeasts: upcomingFeasts, levanaOf: levanaOf, upcomingHilloulot: upcomingHilloulot, upcomingDates: upcomingDates
     };
 }));

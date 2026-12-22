@@ -45,7 +45,8 @@ Couleurs de l'app (bleu nuit `#001a4b`, or `#d4a017`) ; en mode teinté ou trans
 - **« Fin de la téfila » (T10)** : petit, écran verrouillé (rond qui se vide, rectangle, une ligne) ; le temps qui reste (heures et
   minutes) pour la prière en cours : Chaharit jusqu'à la fin de la Téfila (4 heures zmaniot, Gra), Minha jusqu'au coucher du soleil,
   Arvit jusqu'à 'Hatsot laïla. Après le délai conseillé, le widget passe en « après-coup » (Chaharit jusqu'à midi solaire, Arvit jusqu'à
-  l'aube) puis annonce la prière suivante. Les horaires suivent le lieu et les opinions des Zmanim.
+  l'aube) puis annonce la prière suivante. Le rectangle affiche l'heure de fin, un compte à rebours pendant la
+  dernière heure, puis « Puis fin de Minha 17:06 » (l'heure de fin de la prière suivante). Les horaires suivent le lieu et les opinions des Zmanim.
 - **« Zmanim du jour » (T2)** : moyen et grand ; tous les horaires du jour, le prochain en or, ceux qui sont passés estompés.
 - **« Chabbat et fêtes » (T3)** : petit, moyen, écran verrouillé ; allumage, sortie, paracha et haftara du prochain Chabbat ou de la
   prochaine fête (une fête qui touche Chabbat forme une seule période).
@@ -75,7 +76,8 @@ change. Sans ouverture de l'app pendant 30 jours, le widget demande de l'ouvrir.
 
 **Toucher un widget** ouvre `torahaxe://widget/<écran>` : `today`, `zmanim`, `shabbat`, `daf`, `tehilim`, `mishna`, `mitsva`, `omer`, `dates`, `calendar` (schéma
 déclaré dans `Info.plist`). Le lien est reçu par `SceneDelegate`, gardé par le plugin `WidgetBridge` (`takeRoute`) et la page est prévenue
-par l'événement `axewidgetroute` ; il arrive aussi par le plugin App (`appUrlOpen`) : `js/app/widgets.js` n'ouvre l'écran qu'une fois.
+par l'événement `axewidgetroute` ; il arrive aussi par le plugin App (`appUrlOpen`) : `js/app/widgets.js` n'ouvre l'écran qu'une fois. `calendar` ouvre l'onglet Fêtes, placé sur la
+prochaine fête ou le prochain jeûne.
 
 Première compilation dans Xcode : choisir l'équipe de signature des cibles **App** et **TorahAxeWidgets** ; la capacité **App Groups**
 (`group.com.torahaxe.app`) est déjà dans `App/App.entitlements` et `TorahAxeWidgets/TorahAxeWidgets.entitlements`, la signature

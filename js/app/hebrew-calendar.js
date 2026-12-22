@@ -113,12 +113,15 @@ function hcalHebrewLine(parent, text, className) {
 }
 
 // Une fête ouverte depuis l'accueil (« Prochaine fête ») : l'onglet Fêtes, son année et sa zone, puis l'encadré de cette fête déplié.
+// `folded` (widget « À venir ») : la liste des fêtes placée sur cette fête, sans déplier son encadré.
 let hcalPendingFeast = null;
-function hcalOpenFeast(id, year, israel) {
+let hcalPendingFolded = false;
+function hcalOpenFeast(id, year, israel, folded) {
     hcalTab = 'feasts';
     hcalYear = year;
     hcalIsrael = !!israel;
     hcalPendingFeast = id;
+    hcalPendingFolded = !!folded;
     openTool('hebrewCalendar', 'screen-main');
 }
 
@@ -488,13 +491,13 @@ function hcalFeastsTab(body) {
     feasts.forEach((f, i) => list.appendChild(hcalFeastRow(f, i === nextIndex, inYear && f.fixed <= todayFixed && f.last >= todayFixed)));
     body.appendChild(list);
 
-    // Venue de l'accueil : on déplie l'encadré de la fête et on le fait voir.
+    // Venue de l'accueil ou du widget : on fait voir l'encadré de la fête (déplié depuis l'accueil).
     if (hcalPendingFeast) {
         const id = hcalPendingFeast;
         hcalPendingFeast = null;
         const target = list.querySelector('#hcal-feast-' + CSS.escape(id));
         if (target) {
-            target.open = true;
+            target.open = !hcalPendingFolded;
             setTimeout(() => target.scrollIntoView({ block: 'center', behavior: 'smooth' }), 0);
         }
     }
