@@ -555,6 +555,7 @@ function talmudRenderSource() {
 function talmudSegment(raw) {
     const p = talmudNode('p', 'tanakh-verse talmud-seg' + (TalmudCore.isHadran(raw) ? ' talmud-hadran' : ''));
     p.lang = 'he';
+    if (talmudState.vowels !== 'full') p.vocalText = raw;   // pour le dictionnaire au toucher (talmudVocalWord)
     const fill = (el, parts) => parts.forEach(part => {
         const text = talmudVow(part.s);
         if (part.k) el.appendChild(talmudNode('b', '', text));
@@ -714,6 +715,7 @@ function talmudDafExactNode(tr, book, page, layout) {
             el.style.fontSize = 'calc(var(--daf-s) * ' + (l.frame ? Math.round(h * 0.42) : st.fs) + 'px)';
             l.words.forEach(w => {
                 const sp = talmudNode('span', 'talmud-xw');
+                sp.vocalText = w.v;   // les voyelles, que la page n'affiche pas : le dictionnaire au toucher en a besoin
                 w.runs.forEach(r => sp.appendChild(r[1] ? talmudNode('b', '', r[0]) : document.createTextNode(r[0])));
                 el.appendChild(sp);
             });
@@ -959,7 +961,19 @@ function talmudWordAtPoint(x, y) {
     const range = document.createRange();
     range.setStart(caret.node, hit.start);
     range.setEnd(caret.node, hit.end);
-    return { word: hit.word, range };
+    return { word: talmudVocalWord(hit.word, parent, range), range };
+}
+
+// Le mot touché avec ses voyelles, même quand la page ne les montre pas : sans elles, אֶת et אַתְּ se confondent.
+function talmudVocalWord(word, parent, range) {
+    if (/[\u05B0-\u05BB\u05C7]/.test(word)) return word;
+    let host = parent;
+    while (host && !host.vocalText) host = host.parentElement;
+    if (!host) return word;
+    const before = document.createRange();
+    before.setStart(host, 0);
+    before.setEnd(range.startContainer, range.startOffset);
+    return TalmudCore.vocalWord(word, host.vocalText, TalmudCore.countWords(before.toString()));
 }
 
 // Le mot touché reste marqué tant que la fiche est ouverte : il est entouré d'un <mark class="lookup-word"> (fond doré et trait dessous, css/style.css),
@@ -1034,7 +1048,9 @@ function talmudLookupAbbrCard(abbr) {
 // Ouvre la fiche du mot touché en bas de l'écran. Tout ce qui s'affiche passe par textContent.
 function talmudLookupOpen(word, range) {
     if (typeof GemaraCore === 'undefined' || typeof LexiconCore === 'undefined') return;
-    const found = TalmudCore.lookup(GemaraCore, LexiconCore.normalizeHebrew, word);
+    const common = typeof CommonWords !== 'undefined' ? CommonWords : null;
+    const hebrewEntry = w => (common ? LexiconCore.ENTRIES.find(e => e.key === LexiconCore.normalizeHebrew(w) && common.compare(w, e.he) === 'same') : null);
+    const found = TalmudCore.lookup(GemaraCore, LexiconCore.normalizeHebrew, word, common, w => { const e = hebrewEntry(w); return !!e && e.occ >= 40; });
     if (!found) return;
     talmudLookupWord = word;
     talmudLookupAbbr = found.abbr.length > 0 && found.direct.length === 0;
@@ -1045,13 +1061,18 @@ function talmudLookupOpen(word, range) {
     toolEl('tool-talmud-lookup-word').textContent = word;
     found.abbr.forEach(a => body.appendChild(talmudLookupAbbrCard(a)));
     // Pas de fiche propre dans la Guémara (זֶה, יוֹם, הֵם, עָלָיו…) : le sens simple d'abord, celui du dictionnaire hébreu, avant toute expression ou hypothèse.
-    const plain = !found.direct.length && !found.abbr.length && typeof LexiconCore !== 'undefined'
+    const plain = (!found.direct.length || found.doubt) && !found.abbr.length && typeof LexiconCore !== 'undefined'
         ? TalmudCore.plainLookup(typeof MichnaLexicon !== 'undefined' ? MichnaLexicon.lookup : LexiconCore.lookup, typeof LexiconSuffix !== 'undefined' ? LexiconSuffix.analyze : null, word)
         : null;
     if (plain && (plain.forms.length || plain.entries.length)) {
         if (plain.forms.length) plain.forms.forEach(f => body.appendChild(readerLookupFormCard(f, null)));
         else plain.entries.forEach(e => body.appendChild(readerLookupCard(e, null)));
         talmudLookupHebrew = plain.forms.length ? (plain.forms[0].entry ? plain.forms[0].entry.he : '') : plain.entries[0].he;
+    } else if (found.direct.length && found.direct[0].common) {
+        found.direct.forEach(e => body.appendChild(e.common ? readerLookupCard(e, null) : talmudLookupCard(e)));
+        // Le bouton mène au dictionnaire qui a ce mot, avec ces voyelles : l'hébreu, sinon la Guémara, sinon aucun.
+        const he = found.direct[0].he, entry = hebrewEntry(he);
+        talmudLookupHebrew = entry ? entry.he : (GemaraCore.ENTRIES.some(e => common.compare(he, e.he) === 'same') ? null : '');
     } else if (found.guess) {
         body.appendChild(talmudNode('p', 'tool-small', t('tools.talmud_lookup_guess', { roots: found.guess.roots.join(', ') })));
         found.guess.results.forEach(e => body.appendChild(talmudLookupCard(e)));

@@ -217,6 +217,12 @@
     //  - direct : les mots dont c'est l'écriture ou une forme, avec ou sans préfixe collé (הַמֶּלֶךְ → מֶלֶךְ, וַיֹּאמֶר → אָמַר) ; l'écriture exacte d'abord, puis les formes,
     //    puis le reste de la famille quand le mot est une racine ; au plus 4, `moreDirect` compte le reste ;
     //  - near : quand rien ne correspond, des mots qui commencent de la même façon (au plus 2) : à lire avec prudence.
+    // Lettres et voyelles seules (ni accents, ni daguesh, ni chva ; voyelles réduites ramenées aux pleines) : deux homographes n'ont pas la même clé.
+    function vowelKey(word) {
+        return String(word).replace(/[^\u05D0-\u05EA\u05B1-\u05BB\u05C2\u05C7]/g, '')
+            .replace(/\u05B1/g, '\u05B6').replace(/\u05B2/g, '\u05B7').replace(/[\u05B3\u05C7]/g, '\u05B8')
+            .replace(/([\u05B4-\u05BB]+)\u05C2/g, '\u05C2$1');
+    }
     function lookup(word) {
         var key = normalizeHebrew(word);
         if (!key) return null;
@@ -228,9 +234,13 @@
             return variants.some(function (v) { return e.key === v || (index[v] || []).indexOf(e) >= 0; }) || family.indexOf(e) >= 0;
         };
         var rank = function (e) { return e.key === key ? 0 : (variants.indexOf(e.key) >= 0 || (index[key] || []).indexOf(e) >= 0 ? 1 : 2); };
+        // À rang égal, l'homographe qui a les voyelles du mot touché passe devant (אַל « ne… pas » avant אֵל « vers »).
+        // La préposition est rangée sous אֵל, mais les textes écrivent אֶל (« vers ») et réservent אֵל à Dieu.
+        var voc = vowelKey(word), voiced = /[\u05B4-\u05BB\u05C7]/.test(voc);
+        var other = function (e) { var h = vowelKey(e.he === 'אֵל' && e.fr[0] === 'vers' ? 'אֶל' : e.he); return voiced && voc.slice(-h.length) === h ? 0 : 1; };
         var direct = found.results.filter(isDirect)
-            .map(function (e, i) { return { e: e, r: rank(e), i: i }; })
-            .sort(function (a, b) { return a.r - b.r || a.i - b.i; })
+            .map(function (e, i) { return { e: e, r: rank(e), o: other(e), i: i }; })
+            .sort(function (a, b) { return a.r - b.r || a.o - b.o || a.i - b.i; })
             .map(function (x) { return x.e; });
         return {
             word: word, key: key, direct: direct.slice(0, 4), moreDirect: Math.max(0, direct.length - 4),

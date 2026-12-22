@@ -30,9 +30,9 @@
 // (he, tr, fr, note, root, level) marquée `gemara: true` et portant sa catégorie (`cat`) pour que l'écran l'étiquette.
 
 (function (root, factory) {
-    if (typeof module === 'object' && typeof module.exports === 'object') module.exports = factory(require('./gemaraCore.js'), require('./lexiconCore.js'), require('./siddurLexiconCore.js'), require('./michnaLexiconData.js'));
-    else root.MichnaLexicon = factory(root.GemaraCore, root.LexiconCore, root.SiddurLexicon, root.MichnaLexiconData);
-})(typeof self !== 'undefined' ? self : this, function (Gemara, Lexicon, Siddur, Data) {
+    if (typeof module === 'object' && typeof module.exports === 'object') module.exports = factory(require('./gemaraCore.js'), require('./lexiconCore.js'), require('./siddurLexiconCore.js'), require('./michnaLexiconData.js'), require('./commonWordsCore.js'));
+    else root.MichnaLexicon = factory(root.GemaraCore, root.LexiconCore, root.SiddurLexicon, root.MichnaLexiconData, root.CommonWords);
+})(typeof self !== 'undefined' ? self : this, function (Gemara, Lexicon, Siddur, Data, Common) {
     'use strict';
 
     var norm = Lexicon.normalizeHebrew;
@@ -192,11 +192,18 @@
     function lookup(word) {
         var key = norm(word);
         if (!key) return null;
+        // Les mots courants reconnus par leurs voyelles (js/commonWordsData.js) d'abord : רַבִּי n'est pas « mon abondance », ni אַף « nez ».
+        var usual = Common.whole(word);
+        if (usual.length) return { word: word, key: key, direct: usual, moreDirect: 0, near: [] };
         var voc = vocalOwn(word);
         if (voc.length) return { word: word, key: key, direct: voc.slice(0, MAX), moreDirect: Math.max(0, voc.length - MAX), near: [] };
         var first = GEXACT[key] && GEXACT[key].filter(function (e) { return sameVowels(word, e.he); });
         if (first && first.length) return { word: word, key: key, direct: first.slice(0, MAX), moreDirect: Math.max(0, first.length - MAX), near: [] };
         var bib = Lexicon.lookup(word);
+        if (!(bib && bib.direct.some(function (e) { return e.key === key && Common.compare(word, e.he) === 'same'; }))) {
+            usual = Common.peeled(word);
+            if (usual.length) return { word: word, key: key, direct: usual, moreDirect: 0, near: [] };
+        }
         if (bib && bib.direct.length) return bib;
         var plural = pluralAsBiblical(word);
         if (plural) return { word: word, key: key, direct: plural.direct, moreDirect: plural.moreDirect, near: [] };
