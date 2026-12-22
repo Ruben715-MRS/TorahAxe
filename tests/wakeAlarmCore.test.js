@@ -138,3 +138,20 @@ test('sonneries en PCM, de moins de 30 s (au-delà, iOS joue le son du système)
         assert.ok(texts['tune_' + id], id);
     });
 });
+
+test('airs : toujours le même son pour un même air, assez fort, sans saturer, et juste jusqu\'au quart de ton', () => {
+    T.MELODIES.forEach(id => {
+        const s = T.render(id, 1, 0);
+        let peak = 0, sum = 0;
+        s.forEach(v => { peak = Math.max(peak, Math.abs(v)); sum += v * v; });
+        assert.ok(peak > 0.85 && peak <= 0.95, id + ' crête ' + peak);
+        assert.ok(Math.sqrt(sum / s.length) > 0.2, id + ' niveau');
+        const long = T.score(T.get(id)).filter(n => n.f).sort((a, b) => b.len - a.len)[0];
+        // La force de la note écrite, face à un demi-quart de ton au-dessus et au-dessous.
+        const at = Math.round((long.at + 0.06) * T.RATE), n = Math.round(Math.min(0.4, long.len) * T.RATE);
+        const power = f => { let a = 0, b = 0; for (let i = 0; i < n; i++) { const w = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / n), x = 2 * Math.PI * f * i / T.RATE; a += w * s[at + i] * Math.cos(x); b += w * s[at + i] * Math.sin(x); } return a * a + b * b; };
+        const h = 2 * long.f;
+        assert.ok(power(h) > power(h * 1.0145) && power(h) > power(h / 1.0145), id + ' justesse');
+    });
+    assert.deepEqual(T.render('baryohai', 1, 0), T.render('baryohai', 1, 0));
+});

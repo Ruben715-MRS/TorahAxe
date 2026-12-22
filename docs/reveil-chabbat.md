@@ -22,7 +22,7 @@ Airs : `js/wakeTunesCore.js` ; fichiers : `scripts/build_wake_sound.js`.
 
 ## Airs
 
-Notes écrites dans `js/wakeTunesCore.js`, jouées par un carillon calculé : aucun enregistrement. Toutes les mélodies sont traditionnelles ou leur auteur est mort depuis plus de 70 ans.
+Notes écrites dans `js/wakeTunesCore.js`, jouées par un instrument calculé (qanoun pour les airs séfarades, piano pour les autres, choisis par Ruben ; flûte et ensemble essayés puis écartés) : aucun enregistrement. Toutes les mélodies sont traditionnelles ou leur auteur est mort depuis plus de 70 ans.
 
 | Air | Source des notes |
 |---|---|

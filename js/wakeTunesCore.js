@@ -1,7 +1,7 @@
 // =========================================================================
 // === RÉVEIL DE CHABBAT : LES SONNERIES (pur) ===
 // =========================================================================
-// Des airs juifs traditionnels, écrits note par note et joués par un timbre de carillon calculé ici : aucun enregistrement, aucun droit à payer.
+// Des airs juifs traditionnels, écrits note par note et joués par un instrument calculé ici (qanoun pour les airs séfarades, piano pour les autres) : aucun enregistrement, aucun droit à payer.
 // Le même calcul fabrique les fichiers des téléphones (scripts/build_wake_sound.js) et l'écoute dans les réglages (js/app/wake-alarm.js).
 // Sources des airs et raisons des absents (« Chalom Aleikhem »… : compositeurs morts depuis moins de 70 ans) : docs/reveil-chabbat.md.
 //
@@ -14,9 +14,10 @@
 }(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
 
-    var RATE = 16000;
+    var RATE = 22050;
     var MAX_SECONDS = 29;        // iOS remplace par le son du système tout son de 30 s ou plus
     var GAP = 0.7;               // la respiration entre deux passages : la dernière note s'éteint
+    var PEAK = 0.93;             // la crête des airs
     var PARTIALS = [[1, 1], [2, 0.6], [3, 0.35], [4, 0.15]];
 
     var HINE_A = 'D4:1 D4:1 D4:1 D4:1 C#4:1 D4:1 G4:3 F4:3 E4:1 D4:1 E4:1 F4:2 E4:1 D4:3 D4:3 ';
@@ -124,26 +125,112 @@
         return out;
     }
 
-    // Les échantillons (de -1 à 1, RATE par seconde) de `count` passages ; `ramp` : la montée du volume, en secondes.
-    function render(id, count, ramp) {
-        var tune = get(id), out, i;
-        if (!tune.notes) out = chime(Math.round(RATE * 2 * count));
-        else {
-            var pass = Math.ceil(passSeconds(id) * RATE), one = new Float64Array(pass);
-            score(tune).forEach(function (note) {
-                if (!note.f) return;
-                var from = Math.round(note.at * RATE), ring = note.len + 0.12, n = Math.min(Math.round(ring * RATE), pass - from);
-                for (var j = 0; j < n; j++) {
-                    var age = j / RATE;
-                    var env = Math.min(1, age / 0.005) * (0.35 + 0.65 * Math.exp(-age * 4)) * Math.min(1, (ring - age) / 0.12);
-                    for (var p = 0; p < PARTIALS.length; p++) {
-                        var f = note.f * PARTIALS[p][0];
-                        if (f < RATE / 2) one[from + j] += PARTIALS[p][1] * env * Math.sin(2 * Math.PI * f * age);
-                    }
+    // Un hasard toujours identique : le même air donne toujours le même fichier.
+    function dice() { var seed = 7; return function () { seed = seed * 16807 % 2147483647; return seed / 2147483647; }; }
+
+    // Les notes d'un air, jouées comme par une main : plus fort en montant, sur les notes longues et en début de phrase ; ni force ni départ tout à fait réguliers.
+    function phrase(tune, rnd) {
+        var notes = score(tune), pitch = notes.filter(function (n) { return n.f; }).map(function (n) { return Math.log(n.f); });
+        var low = Math.min.apply(null, pitch), span = Math.max.apply(null, pitch) - low + 0.01;
+        return notes.map(function (n, i) {
+            if (!n.f) return null;
+            var v = 0.62 + 0.2 * (Math.log(n.f) - low) / span + 0.12 * Math.min(1, n.len / 0.6) + (!i || !notes[i - 1].f ? 0.05 : 0) + (rnd() - 0.5) * 0.1;
+            return { at: Math.max(0, n.at + (rnd() - 0.5) * 0.016), len: n.len, f: n.f, v: v };
+        }).filter(Boolean);
+    }
+
+    // Une corde pincée (Karplus-Strong), doublée d'une seconde à peine désaccordée. `bright` : l'éclat de l'attaque ; `decay` : la résonance, en secondes.
+    function pluck(out, rnd, at, f, len, v, bright, decay) {
+        [-0.0011, 0.0009].forEach(function (detune, k) {
+            var ff = f * (1 + detune), period = RATE / ff, n = Math.floor(period - 0.6), frac = period - 0.5 - n, c = (1 - frac) / (1 + frac);
+            var raw = new Float64Array(n), string = new Float64Array(n), i, lp = 0, mean = 0, energy = 0, at17 = Math.max(2, Math.round(n * 0.17));
+            for (i = 0; i < n; i++) { lp += bright * (rnd() * 2 - 1 - lp); raw[i] = lp; }
+            for (i = 0; i < n; i++) { string[i] = raw[i] - raw[(i - at17 + n) % n]; mean += string[i] / n; }        // pincée au sixième de sa longueur
+            for (i = 0; i < n; i++) { string[i] -= mean; energy += string[i] * string[i]; }
+            var level = 0.22 * v / Math.sqrt(energy / n), loss = Math.pow(10, -3 / (ff * decay));
+            var from = Math.round((at + k * 0.004) * RATE), size = Math.min(out.length - from, Math.round(RATE * (len + 0.7))), hold = Math.round((len + 0.1) * RATE);
+            var mute = Math.exp(-6 / RATE), rel = 1, last = 0, ax = 0, ay = 0, j = 0;
+            for (i = 0; i < size; i++) {
+                var x = string[j], y = 0.5 * (x + last), a = c * y + ax - c * ay;       // passe-tout : l'accord fin, sous l'échantillon
+                last = x; ax = y; ay = a;
+                string[j] = a * loss;
+                if (++j === n) j = 0;
+                if (i > hold) rel *= mute;
+                out[from + i] += x * level * rel * Math.min(1, i / 20);
+            }
+        });
+    }
+
+    // Le qanoun : la corde et son octave ; une note longue est repincée doucement, comme sur l'instrument.
+    function qanun(out, notes, rnd) {
+        notes.forEach(function (n) {
+            pluck(out, rnd, n.at, n.f / 2, n.len, n.v, 0.55, 2.6);
+            pluck(out, rnd, n.at + 0.006, n.f, n.len, n.v * 0.35, 0.45, 1.6);
+            if (n.len > 0.85) for (var t = 0.42; t < n.len - 0.25; t += 0.42) pluck(out, rnd, n.at + t, n.f / 2, n.len - t, n.v * 0.45, 0.35, 2);
+        });
+    }
+
+    // Le piano : des harmoniques un peu trop hautes, comme sur une vraie corde, qui s'éteignent d'autant plus vite qu'elles sont aiguës, et le bruit feutré du marteau.
+    function piano(out, notes, rnd) {
+        notes.forEach(function (n) {
+            var from = Math.round(n.at * RATE), size = Math.min(out.length - from, Math.round((n.len + 0.6) * RATE)), hold = Math.round(n.len * RATE), i;
+            [[n.f / 2, 1], [n.f, 0.45]].forEach(function (string) {
+                for (var h = 1; h <= 12; h++) {
+                    var f = string[0] * h * Math.sqrt(1 + 4e-4 * h * h);
+                    if (f > RATE * 0.45) break;
+                    var amp = 0.275 * string[1] * n.v * Math.pow(h, -1.25) * Math.exp(-h * (1 - n.v) * 0.35) * (Math.abs(Math.sin(Math.PI * h / 7.3)) + 0.15);
+                    [-0.0004, 0.0005].forEach(function (detune) {
+                        var w = 2 * Math.PI * f * (1 + detune) / RATE, ph = rnd() * 6.28, turn = 2 * Math.cos(w), s1 = Math.sin(ph - w), s2 = Math.sin(ph - 2 * w);
+                        var fast = 0.7, slow = 0.3, df = Math.exp(-(1.6 + h * 0.55) / RATE), ds = Math.exp(-(0.5 + h * 0.15) / RATE), mute = Math.exp(-7 / RATE), rel = 1;
+                        for (i = 0; i < size; i++) {
+                            var s = turn * s1 - s2; s2 = s1; s1 = s;
+                            fast *= df; slow *= ds;
+                            if (i > hold) rel *= mute;
+                            out[from + i] += amp * (fast + slow) * rel * Math.min(1, i / 66) * s;
+                        }
+                    });
                 }
             });
+            for (var lp = 0, k = 0; k < RATE * 0.03 && k < size; k++) { lp += 0.12 * (rnd() * 2 - 1 - lp); out[from + k] += lp * 0.35 * n.v * Math.exp(-k / RATE * 120); }
+        });
+    }
+
+    // La résonance d'une petite pièce (six échos en boucle, puis trois diffuseurs).
+    function room(dry, mix) {
+        var size = dry.length, wet = new Float64Array(size), i;
+        [[0.0297, 0.80], [0.0371, 0.79], [0.0411, 0.78], [0.0437, 0.77], [0.0531, 0.76], [0.0613, 0.75]].forEach(function (echo) {
+            var n = Math.round(echo[0] * RATE), line = new Float64Array(n), lp = 0, j = 0;
+            for (i = 0; i < size; i++) { var y = line[j]; lp += 0.45 * (y - lp); line[j] = dry[i] + echo[1] * lp; wet[i] += y / 6; if (++j === n) j = 0; }
+        });
+        [0.005, 0.0017, 0.0113].forEach(function (d) {
+            var n = Math.round(d * RATE), line = new Float64Array(n), j = 0;
+            for (i = 0; i < size; i++) { var y = line[j], v = wet[i] + 0.6 * y; line[j] = v; wet[i] = y - 0.6 * v; if (++j === n) j = 0; }
+        });
+        for (i = 0; i < size; i++) wet[i] = dry[i] + mix * wet[i];
+        return wet;
+    }
+
+    // Le volume : monté au niveau d'un réveil, puis les pointes retenues en douceur (on baisse un instant avant, on remonte lentement) ; jamais de saturation.
+    function level(x, loud) {
+        var n = x.length, need = new Float64Array(n), i, e = 0, hp = 0, prev = 0, ahead = Math.exp(-1 / (0.002 * RATE)), back = Math.exp(-1 / (0.08 * RATE));
+        for (i = 0; i < n; i++) { hp = 0.985 * (hp + x[i] - prev); prev = x[i]; x[i] = hp; e += hp * hp; }     // les graves qu'un téléphone ne joue pas
+        var gain = loud / Math.sqrt(e / n);
+        for (i = n - 1; i >= 0; i--) { x[i] *= gain; need[i] = Math.max(Math.abs(x[i]), i + 1 < n ? need[i + 1] * ahead : 0); }
+        for (i = 0, e = 0; i < n; i++) { e = Math.max(need[i], e * back); if (e > PEAK) x[i] *= PEAK / e; }
+        return x;
+    }
+
+    // Les échantillons (de -1 à 1, RATE par seconde) de `count` passages ; `ramp` : la montée du volume, en secondes.
+    function render(id, count, ramp) {
+        var tune = get(id), oriental = tune.group === 'sefarad', out, i;
+        if (!tune.notes) out = chime(Math.round(RATE * 2 * count));
+        else {
+            var pass = Math.ceil(passSeconds(id) * RATE), one = new Float64Array(pass + RATE), rnd = dice();      // une seconde de plus : la résonance déborde sur le passage suivant
+            (oriental ? qanun : piano)(one, phrase(tune, rnd), rnd);
+            one = oriental ? level(room(one, 0.5), 0.42) : level(room(one, 0.6), 0.33);
             out = new Float64Array(pass * count);
-            for (i = 0; i < out.length; i++) out[i] = shape(one[i % pass]);
+            for (i = 0; i < out.length; i++) out[i] = Math.max(-1, Math.min(1, one[i % pass] + (i >= pass && i % pass < RATE ? one[pass + i % pass] : 0)));
+            for (i = 0; i < RATE * 0.05; i++) out[out.length - 1 - i] *= i / (RATE * 0.05);        // pas de clic à la fin
         }
         if (ramp) for (i = 0; i < out.length && i < ramp * RATE; i++) out[i] *= 0.25 + 0.75 * i / RATE / ramp;
         return out;
