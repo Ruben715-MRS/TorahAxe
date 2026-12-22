@@ -88,7 +88,8 @@ function tsCurrencyList() {
     list.appendChild(uiSelectRow({
         id: 'ts-currency', title: 'Monnaie', sub: others.length ? 'Gardé dans vos autres boîtes\u00a0: ' + others.join(', ') : '',
         options: TsedakaCore.CURRENCIES.map(c => [c[0], c[2]]), value: tsBook.currency,
-        onChange: v => { TsedakaCore.setCurrency(tsBook, v); tsSave(); tsRender(); const s = document.getElementById('ts-currency'); if (s) s.focus({ preventScroll: true }); }
+        // Ne pas redonner le focus à la liste après le nouveau dessin : sur iPhone, cela la rouvre aussitôt.
+        onChange: v => { TsedakaCore.setCurrency(tsBook, v); tsSave(); tsRender(); }
     }));
     return list;
 }

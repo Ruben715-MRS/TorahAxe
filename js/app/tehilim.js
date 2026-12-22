@@ -227,7 +227,8 @@ function tehilimFillDisplay(box) {
     pick.appendChild(uiSelectRow({
         id: 'tehilim-for', title: t('tehilim.for_label'), value: st.intent || '',
         options: [['', t('tehilim.for_day')]].concat(TehilimIntentions.LISTS.map(l => [l.id, t('tehilim.for_' + l.id)])),
-        onChange: id => { tehilimGoIntent(id); redraw(); const again = document.getElementById('tehilim-for'); if (again) again.focus({ preventScroll: true }); }
+        // Pas de focus redonné à la liste : sur iPhone, cela la rouvre aussitôt.
+        onChange: id => { tehilimGoIntent(id); redraw(); }
     }));
     pick.appendChild(uiSelectRow({
         id: 'tehilim-start', title: t('tehilim.start_label'), value: v.start,

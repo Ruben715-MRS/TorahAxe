@@ -149,3 +149,12 @@ test('la boîte s\'ouvre du Siddour et de l\'étoile', () => {
     assert.match(read('js/app/home.js'), /tsedaka: \{.*exLive: \(\) => tsBoxCaption\(\)/);
     assert.match(read('js/app/tsedaka.js'), /scPinSlot\(pin, 'tsedaka'\)/);
 });
+
+test('choisir dans une liste ne lui redonne pas le focus (sur iPhone, elle se rouvrirait)', () => {
+    const read = f => require('node:fs').readFileSync(require('node:path').join(__dirname, '../js/app', f), 'utf8');
+    [['tsedaka.js', 'ts-currency'], ['tehilim.js', 'tehilim-for']].forEach(([file, id]) => {
+        const src = read(file), at = src.indexOf("id: '" + id + "'");
+        assert.ok(at >= 0, id);
+        assert.doesNotMatch(src.slice(at, src.indexOf('}));', at)), /\.focus\(/, id);
+    });
+});
