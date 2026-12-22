@@ -52,7 +52,7 @@ const HOME_ENTRIES = {
     tanyaToday: { he: 'תניא יומי', fr: 'Tanya du jour', desc: 'La leçon quotidienne du Tanya, selon le cycle annuel \'Habad', kw: 'tanya yomi leçon du jour habad chabad loubavitch hitvaadout quotidien', ex: { kind: 'word', he: 'תַּנְיָא', q: 'La leçon d\'aujourd\'hui' }, run: () => sefOpenTanya('screen-main') },
     library: { he: 'מחברים', fr: 'Auteurs et œuvres', desc: 'Qui a écrit quoi, quand et où : Michna, Talmud, Midrach, Kabbale', kw: 'livres auteurs œuvres oeuvres qui a écrit dates talmud midrach bibliothèque juive', ex: { kind: 'art', art: 'spines', q: 'Auteurs et livres' }, run: homeTool('library') },
     metiers: { he: 'אומנות', fr: 'Torah et métier', desc: 'Bergers, médecins, scribes, marchands, hommes et femmes : de quoi vivaient nos maîtres, de la Bible à nos jours', kw: 'métier métiers travail profession gagne-pain parnassa berger médecin scribe marchand artisan banquier couturière rachi hillel rambam moïse jacob rachel ruth rabbi akiva femmes derekh eretz', ex: { kind: 'chain', items: ['Hillel', 'Journalier', 'Yoma 35b'] }, run: homeTool('metiers') },
-    kevarim: { he: 'קברים', fr: 'Tombeaux', desc: 'Les kevarim et hilloulot de 250 grands maîtres, sur un planisphère', kw: 'tombeau tombe kever kevarim hilloula tsadik tsadikim carte pèlerinage cimetière', ex: { kind: 'art', art: 'world', q: '250 maîtres' }, run: homeTool('kevarim') },
+    kevarim: { he: 'קברים', fr: 'Tombeaux', desc: 'Les kevarim et hilloulot de plus de 250 grands maîtres, sur un planisphère', kw: 'tombeau tombe kever kevarim hilloula tsadik tsadikim carte pèlerinage cimetière', ex: { kind: 'art', art: 'world', q: '263 maîtres' }, run: homeTool('kevarim') },
     letters: { he: 'אלף־בית', fr: 'Lire l\'hébreu', desc: 'Apprendre à lire pas à pas : l\'alphabet, les lettres qui se ressemblent, les voyelles, les premiers mots, l\'écriture Rachi', kw: 'rachi rashi écriture alphabet voyelles nekoudot nikoud kamats patah syllabes mots lettres alef bet lire lecture hébreu apprendre débutant néophyte débuter transcription prononciation lettres finales rachi écriture', ex: { kind: 'word', he: 'א ב ג', q: 'Alef, bet, guimel…' }, run: homeTool('letters') },
     lexicon: { he: 'עברית', fr: 'Hébreu', desc: '8 000 mots de la Bible, dans les deux sens, avec leur racine', kw: 'dictionnaire français hébreu vocabulaire racine', ex: { kind: 'word', he: 'מֶלֶךְ', q: 'roi · racine מ־ל־ך' }, run: homeTool('lexicon') },
     glossary: { he: 'מילון', fr: 'Glossaire', desc: 'Plus de 400 mots de la vie juive, et le mot juste en français : Décalogue, lévirat, mosaïque…', kw: 'mot juste français traduction dictionnaire inversé deutéronome décalogue lévirat pontife glossaire lexique vocabulaire mots définition termes vie juive chabbat rabbin hallel kaddich cacherout zimoun erets israel', ex: { kind: 'choice', q: 'Louange : Psaumes 113 à 118', chips: ['Hallel'], ok: 0 }, run: homeTool('glossary') },
@@ -211,7 +211,7 @@ const homePreciseTimes = new Set();    // les horaires de la frise touchés : mo
 let homeParasha = null;        // { calendar, parashot } une fois chargés
 let homeParashaLoading = false;
 let homeHil = null;            // les hilloulot, une fois chargées
-let homeHilLoading = false;
+let homeHilPromise = null;
 
 function hEl(tag, className, text) {
     const el = document.createElement(tag);
@@ -316,7 +316,7 @@ function homeRender(keepScroll) {
         if (b) b.setAttribute('aria-selected', tab.id === homeTab ? 'true' : 'false');
     });
     pane.setAttribute('aria-labelledby', 'home-tab-' + homeTab);
-    if (homeTab === 'today') { homeRenderToday(content); homeArrangeToday(content); homeFitTitle(content); }
+    if (homeTab === 'today') { homeRenderToday(content); homeArrangeToday(content); homeFitTitle(content); homeFitHilloulot(content); }
     else homeRenderBrowse(content);
     pane.scrollTop = top;
 }
@@ -1280,15 +1280,17 @@ function homeLoadParasha() {
     }).catch(() => { /* sans paracha : le reste fonctionne */ }).then(() => { homeParashaLoading = false; });
 }
 
+// Rend une promesse : la page des Hilloulot (js/app/hilloulot.js) attend le même chargement.
 function homeLoadHilloulot() {
-    if (homeHil || homeHilLoading) return;
-    homeHilLoading = true;
+    if (homeHilPromise) return homeHilPromise;
+    const redraw = () => { if (homeVisible() && homeTab === 'today') homeRender(true); };
     // Les maîtres de data/hilloulot/hilloulot.json (dates vérifiées), puis ceux du fichier des tombeaux qui ont un jour et un mois précis et n'y figurent pas.
-    fetch('data/hilloulot/hilloulot.json').then(r => (r.ok ? r.json() : null)).then(json => {
-        if (json && Array.isArray(json.entries)) { homeHil = json.entries; if (homeVisible() && homeTab === 'today') homeRender(true); }
+    homeHilPromise = fetch('data/hilloulot/hilloulot.json').then(r => (r.ok ? r.json() : null)).then(json => {
+        if (json && Array.isArray(json.entries)) { homeHil = json.entries; redraw(); }
     }).catch(() => { /* sans hilloulot : le reste fonctionne */ }).then(() => (typeof kevLoad === 'function' ? kevLoad() : null)).then(list => {
-        if (list) { homeHil = (homeHil || []).concat(KevarimCore.hilloulot(list)); if (homeVisible() && homeTab === 'today') homeRender(true); }
-    }).catch(() => { /* idem */ }).then(() => { homeHilLoading = false; });
+        if (list) { homeHil = (homeHil || []).concat(KevarimCore.hilloulot(list)); redraw(); }
+    }).catch(() => { /* idem */ }).then(() => { if (!homeHil) homeHilPromise = null; });
+    return homeHilPromise;
 }
 
 // Ouvre la liste des 613 à la mitsva donnée : on déplie ses ancêtres repliables, on la montre et on la fait clignoter un instant.
@@ -1512,36 +1514,42 @@ function homeActionCard(label, value, action, icon, onclick, count, parashaIndex
     return card;
 }
 
-function homeHilItem(e) {
-    const item = hEl('div', 'zm-hil-item');
-    item.appendChild(hEl('strong', '', e.fr));
-    const meta = e.kind === 'tradition' || !e.year ? t('tools.zm_hil_tradition') : t('tools.zm_hil_year', { heb: e.year, greg: e.gregYear });
-    item.appendChild(hEl('small', e.kind === 'tradition' || !e.year ? 'zm-hil-tradition' : '', meta));
-    item.appendChild(hEl('span', 'zm-hil-bio', e.bio));
-    return item;
+// Le bandeau des hilloulot : une ligne, qui ouvre leur page. Place réglable (Réglages › Accueil et étude) ; rien les jours sans hilloula.
+function homeHilloulot(content, day, position) {
+    if (!homeHil || homeHilPlace !== position) return;
+    const C = HebrewCalendarCore, Z = ZmanimCore;
+    let evening = false;
+    if (day.place && day.ctx.fixed === day.fixed) {
+        const shkia = Z.rounded(homeZmanimOf(day, 0), 'shkia');
+        evening = shkia !== null && day.now >= shkia;
+    }
+    const found = HilloulotCore.banner(Z.hilloulotFor(homeHil, day.ctx.hebrew), Z.hilloulotFor(homeHil, C.hebrewFromFixed(day.ctx.fixed + 1)), evening);
+    if (!found) return;
+    const row = hButton('home-hil', () => openTool('hilloulot', 'screen-main'));
+    row.id = 'home-hil';
+    const flame = hEl('span', 'home-hil-flame', '🕯️');
+    const arrow = hEl('span', 'home-hil-arrow', '›');
+    flame.setAttribute('aria-hidden', 'true');
+    arrow.setAttribute('aria-hidden', 'true');
+    const label = t('tools.hil_banner_' + found.when);
+    const names = hEl('span', 'home-hil-names');
+    names.homeHilEntries = found.entries;
+    const text = hEl('span', 'home-hil-text');
+    text.append(hEl('span', 'home-hil-label', label), names);
+    names.textContent = HilloulotCore.bannerNames(found.entries, found.entries.length);
+    row.append(flame, text, arrow);
+    row.setAttribute('aria-label', label + ' ' + found.entries.map(e => e.fr).join(', '));
+    content.appendChild(row);
 }
 
-// Les maîtres dont c'est la hilloula aujourd'hui (et ce soir) ; replié, un seul volet.
-function homeHilloulot(content, day) {
-    if (!homeHil) return;
-    const C = HebrewCalendarCore, Z = ZmanimCore;
-    const h = day.ctx.hebrew;
-    const today = Z.hilloulotFor(homeHil, h);
-    const tonight = Z.hilloulotFor(homeHil, C.hebrewFromFixed(day.ctx.fixed + 1));
-    if (!today.length && !tonight.length) return;
-    const card = hEl('details', 'zm-hil');
-    card.id = 'home-hil';
-    card.appendChild(hEl('summary', 'zm-hil-title', t('tools.zm_hil_summary')));
-    if (today.length) {
-        card.appendChild(hEl('h3', 'zm-hil-sub', t('tools.zm_hil_title')));
-        today.forEach(e => card.appendChild(homeHilItem(e)));
-    }
-    if (tonight.length) {
-        card.appendChild(hEl('p', 'zm-hil-tonight', t('tools.zm_hil_tonight')));
-        tonight.forEach(e => card.appendChild(homeHilItem(e)));
-    }
-    card.appendChild(hEl('p', 'tool-small', t('tools.zm_hil_note')));
-    content.appendChild(card);
+// Les noms qui ne tiennent pas sur la ligne deviennent « +2 » (appelé une fois le bandeau à l'écran, avec homeFitTitle).
+function homeFitHilloulot(content) {
+    const names = content.querySelector('.home-hil-names');
+    if (!names) return;
+    const entries = names.homeHilEntries;
+    let shown = entries.length;
+    names.textContent = HilloulotCore.bannerNames(entries, shown);
+    while (shown > 1 && names.scrollWidth > names.clientWidth + 0.5) names.textContent = HilloulotCore.bannerNames(entries, --shown);
 }
 
 function homeRenderToday(content) {
@@ -1553,6 +1561,7 @@ function homeRenderToday(content) {
     let kicker = '';
     try { kicker = new Intl.DateTimeFormat('fr', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(day.civil.year, day.civil.month - 1, day.civil.day))); } catch (e) { kicker = ''; }
     homeHeader(content, hcalHebrewText(day.ctx.hebrew), kicker, homeNightNote(day));
+    homeHilloulot(content, day, 'top');
     const travel = profileTravelNoteEl(day.place);   // domicile et lieu qui se contredisent : une mention discrète
     if (travel) content.appendChild(travel);
     homeCountdownState = homePrayerCountdown(day);
@@ -1804,7 +1813,7 @@ function homeRenderToday(content) {
         content.appendChild(review);
     }
 
-    homeHilloulot(content, day);
+    homeHilloulot(content, day, 'bottom');
 
     // La citation du jour (js/app/quote.js) : en conclusion de l'onglet, comme la perle qui clôt un magazine. Réglages › Cartes d'étude du jour pour la masquer.
     const quote = cardOn('quote') && typeof quoteToday === 'function' ? quoteToday(day.fixed, HebrewCalendarCore.hebrewFromFixed(day.fixed)) : null;

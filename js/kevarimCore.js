@@ -281,7 +281,7 @@
         'Jérusalem': 'ירושלים', 'Tibériade': 'טבריה', 'Pumbedita': 'פומבדיתא', 'Safed': 'צפת', 'Hébron': 'חברון', 'Paris': 'פריז', 'Soura': 'סורא',
         'Tolède': 'טולדו', 'Bnei Brak': 'בני ברק', 'Bagdad': 'בגדד', 'Barcelone': 'ברצלונה', 'Livourne': 'ליוורנו', 'Vilnius': 'וילנה',
         'Méron': 'מירון', 'Cracovie': 'קרקוב', 'Dvinsk': 'דווינסק', 'Kovno': 'קובנה', 'Lublin': 'לובלין', 'Lucena': 'אליסנה', 'Presbourg': 'פרשבורג',
-        'Przysucha': 'פשיסחא', 'Radin': 'ראדין', 'Ramerupt': 'רמרוג', 'Ramla': 'רמלה', 'Worms': 'ורמייזא', 'Al-Kifl': 'אל-כיפל', 'Beit She’arim': 'בית שערים',
+        'Przysucha': 'פשיסחא', 'Radin': 'ראדין', 'Ramerupt': 'רמרוג', 'Ramla': 'רמלה', 'Worms': 'ורמייזא', 'Al-Kifl': 'אל-כיפל', 'Altona': 'אלטונה', 'Fès': 'פאס', 'Francfort-sur-le-Main': 'פרנקפורט', 'Beit She’arim': 'בית שערים',
         'Berditchev': 'ברדיטשוב', 'Berejany': 'בריזשאן', 'Bethléem': 'בית לחם', 'Bobowa': 'באבוב', 'Brisk': 'בריסק', 'Damanhur': 'דמנהור', 'Gaza': 'עזה',
         'Góra Kalwaria': 'גור', 'Grodno': 'הורודנא', 'Hadiach': 'האדיטש', 'Hamadan': 'המדאן', 'Hannopil': 'אניפולי', 'Hnativka': 'הנטיבקה', 'Holešov': 'הולשוי',
         'Izmir': 'איזמיר', 'Kairouan': 'קירואן', 'Kamenitz': 'קמניץ', 'Kfar Cheres': 'כפר חרס', 'Kock': 'קוצק', 'Königsberg': 'קניגסברג', 'Kozienice': 'קוזניץ',

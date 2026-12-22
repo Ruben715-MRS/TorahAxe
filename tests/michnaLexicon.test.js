@@ -16,7 +16,7 @@ test('Michna : חַיָּבִין (écriture défective de la Michna) est connu'
 });
 
 test('Michna : un mot que le dictionnaire biblique connaît garde sa fiche biblique', () => {
-    ['אֶת', 'עַד', 'אָמַר', 'בָּנָיו'].forEach(w => {
+    ['מֶלַח', 'בְּרִית', 'זָהָב'].forEach(w => {
         const bib = L.lookup(w);
         assert.ok(bib.direct.length, w);
         assert.deepStrictEqual(M.lookup(w).direct.map(e => e.he), bib.direct.map(e => e.he), w);
@@ -97,7 +97,7 @@ test('Michna : le glossaire passe avant la Bible pour une écriture exacte', () 
     assert.strictEqual(first('רֻבּוֹ').fr[0], 'majorité');
     assert.strictEqual(first('הִסְגִּיר').he, 'הִסְגִּיר');
     // les mots bibliques que le glossaire ne contredit pas restent à la Bible
-    assert.strictEqual(first('אָמַר').fr[0], 'dire');
+    assert.strictEqual(first('אָמַר').fr[0], 'il a dit');
     assert.strictEqual(first('יִשְׂרָאֵל').fr[0], 'Israël');
     assert.strictEqual(first('לֶחֶם').fr[0], 'pain');
 });

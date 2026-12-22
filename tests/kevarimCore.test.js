@@ -11,8 +11,9 @@ const DATA = require('../data/kevarim/kevarim.json');
 const HIL = require('../data/hilloulot/hilloulot.json').entries;
 const E = DATA.entries;
 
-test('le fichier : 252 maîtres, des identifiants uniques, aucun maître vivant', () => {
-    assert.equal(E.length, 252);
+test('le fichier : 263 maîtres, des identifiants uniques, aucun maître vivant', () => {
+    assert.equal(E.length, 263);
+    assert.equal(E.filter(e => /Abir Yaakov/.test(e.fr)).length, 1);
     assert.equal(new Set(E.map(e => e.id)).size, E.length);
     assert.ok(!E.some(e => /baba baroukh|baba baruch/i.test(e.fr)), 'Baba Baroukh est vivant : exclu');
     E.forEach(e => {
@@ -91,6 +92,10 @@ test('les dates de data/hilloulot/hilloulot.json priment, et aucune n’est repr
     const all = HIL.concat(extra);
     const day = HC.hebrewFromFixed(CY.hebrewToFixed(5788, 'Adar', 21));   // 5788 : année ordinaire
     assert.ok(Z.hilloulotFor(all, day).some(e => /Elimelekh/.test(e.fr)));
+});
+
+test('une personne des deux fichiers est reliée : jamais deux fois le même jour dans le bandeau', () => {
+    ['maharal', 'akiva-eiger', 'divrei-haim'].forEach(id => assert.ok(E.some(e => e.hilId === id), id));
 });
 
 test('le tableur : la date de hilloula d’un jour « Lag BaOmer » est celle du 18 Iyar', () => {

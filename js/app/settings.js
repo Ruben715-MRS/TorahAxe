@@ -51,6 +51,7 @@ const SETTINGS_CATS = [
       },
       render: body => {
           homeCountdownSettingsRender(body);
+          homeHilSettingsRender(body);
           if (typeof stCardsRender === 'function') stCardsRender(body);
           if (typeof stRender === 'function') stRender(body);
           if (typeof cyclesSettingsRender === 'function') cyclesSettingsRender(body);
@@ -184,6 +185,27 @@ function apGroupsRender(body) {
         }
         body.appendChild(group);
     });
+}
+
+const HOME_HIL_KEY = 'torahaxe_home_hilloulot_v1';
+let homeHilPlace = (() => {
+    try { return HilloulotCore.place(localStorage.getItem(HOME_HIL_KEY)); } catch (e) { return 'top'; }
+})();
+
+function homeHilSettingsRender(body) {
+    const seg = document.createElement('div');
+    seg.className = 'segmented';
+    seg.setAttribute('role', 'group');
+    seg.setAttribute('aria-label', 'Bandeau des hilloulot');
+    [['top', 'En haut'], ['bottom', 'En bas'], ['hidden', 'Masqué']].forEach(([id, label]) => {
+        seg.appendChild(rdChip(label, homeHilPlace === id, () => {
+            homeHilPlace = id;
+            try { localStorage.setItem(HOME_HIL_KEY, id); } catch (e) { /* réglage non gardé */ }
+            apRender();
+            if (homeVisible() && homeTab === 'today') homeRender(true);
+        }));
+    });
+    rdGroup(body, 'Bandeau des hilloulot', seg, 'Les maîtres dont c\'est l\'anniversaire du décès00A0; absent les jours où il n\'y en a pas.');
 }
 
 const HOME_COUNTDOWN_KEY = 'torahaxe_home_countdown_v1';
