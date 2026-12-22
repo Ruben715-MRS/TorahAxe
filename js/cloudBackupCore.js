@@ -24,12 +24,14 @@
         'torahaxe_saved_texts', 'torahaxe_bookmarks', 'torahaxe_quote_favorites', 'torahaxe_torah_reader_annotations', 'torahaxe_torah_reader_position',
         // Dates personnelles
         'torahaxe_dates_v1',
+        // Pureté familiale et carnet du maasser
+        'torahaxe_nidda_v1', 'torahaxe_nidda_v2', 'maasserLedger',
         // Progression, révisions et jeux
         'torahaxe_progress_v1', 'torahaxe_path_v1', 'torahaxe_daily_v1', 'torahaxe_best_v1', 'torahaxe_wheel_v1', 'torahaxe_multi_v1', 'torahaxe_lexicon_v1', 'torahaxe_gemara_v1', 'torahaxe_letters_v1', 'torahaxe_authgame_prefs_v1', 'torahaxe_blessgame_prefs_v1', 'torahaxe_gemgame_prefs_v1', 'torahaxe_gimgame_prefs_v1', 'torahaxe_letgame_prefs_v1', 'torahaxe_lexgame_prefs_v1', 'torahaxe_mapgame_prefs_v1', 'torahaxe_metgame_prefs_v1', 'torahaxe_nakhgame_prefs_v1', 'torahaxe_ordergame_prefs_v1', 'torahaxe_pquiz_prefs_v1', 'torahaxe_purgame_prefs_v1', 'torahaxe_rootgame_prefs_v1', 'torahaxe_scrgame_prefs_v1', 'torahaxe_trgame_prefs_v1', 'torahaxe_versegame_prefs_v1', 'torahaxe_whogame_prefs_v1'
     ];
     var SAVED_PATTERNS = [/^cmd_.+_know_\d+$/];   // les mitsvot cochées « je sais »
-    // Restent sur l'appareil : la pureté familiale et le carnet du maasser (intimes), les livres téléchargés, la simulation, les bulles d'aide déjà vues, l'état de ces sauvegardes.
-    var EXCLUDED = ['torahaxe_nidda_v1', 'torahaxe_nidda_v2', 'maasserLedger', 'torahaxe_pack_hashes_v1', 'torahaxe_pack_dismissed_v1', 'torahaxe_sim_v1', 'torahaxe.update.dismissed', 'torahaxe_saved_hint',
+    // Restent sur l'appareil : les livres téléchargés, la simulation, les bulles d'aide déjà vues, l'état de ces sauvegardes.
+    var EXCLUDED = ['torahaxe_pack_hashes_v1', 'torahaxe_pack_dismissed_v1', 'torahaxe_sim_v1', 'torahaxe.update.dismissed', 'torahaxe_saved_hint',
         'torahaxe_shortcuts_hint_v1', 'transmissionHintSeen', 'zmanimNotifAsked', 'siddurOffline', STATE_KEY, 'torahaxe_android_backup_v1'];
 
     function isSaved(k) { return SAVED.indexOf(k) >= 0 || SAVED_PATTERNS.some(function (p) { return p.test(k); }); }

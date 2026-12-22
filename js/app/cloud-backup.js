@@ -71,7 +71,7 @@ function cbSection() {
         if (st.on && other) more.push(dtButton('Remplacer par cet appareil', () => cbSave(true).then(apRender)));
         box.appendChild(dtActionRow(more));
         line('Dernière sauvegarde iCloud : ' + cbDate(cbRemote.date) + (other ? ' (faite par un autre appareil ou avant une réinstallation ; rien n\'est écrasé sans votre accord).' : '.'));
-    } else line(st.on ? 'iCloud est activé.' : 'Sauvegarde automatique dans votre iCloud, sans compte dans TorahAxe. La pureté familiale et le carnet du maasser n\'y sont pas copiés.');
+    } else line(st.on ? 'iCloud est activé.' : 'Sauvegarde automatique dans votre iCloud, sans compte dans TorahAxe.');
     if (cbNote) line(cbNote);
     return box;
 }

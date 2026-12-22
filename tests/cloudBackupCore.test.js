@@ -2,9 +2,9 @@ const test = require('node:test');
 const assert = require('node:assert');
 const C = require('../js/cloudBackupCore.js');
 
-test('sauvegardes automatiques : la liste choisie ; ni la pureté familiale, ni le maasser, ni ce qui est propre à l\'appareil', () => {
+test('sauvegardes automatiques : la liste choisie, pureté familiale et maasser compris ; pas ce qui est propre à l\'appareil', () => {
     const out = C.filter({ torahaxe_dates_v1: 'd', torahaxe_path_v1: 'p', cmd_ase_know_3: '1', maasserLedger: 'm', torahaxe_nidda_v2: 'n', torahaxe_pack_hashes_v1: 'h', torahaxe_icloud_v1: 's', inconnue: 'x' });
-    assert.deepStrictEqual(Object.keys(out).sort(), ['cmd_ase_know_3', 'torahaxe_dates_v1', 'torahaxe_path_v1']);
+    assert.deepStrictEqual(Object.keys(out).sort(), ['cmd_ase_know_3', 'maasserLedger', 'torahaxe_dates_v1', 'torahaxe_nidda_v2', 'torahaxe_path_v1']);
     assert.strictEqual(C.isFresh({ torahaxeAppearance: 'x' }), true);
     assert.strictEqual(C.isFresh({ torahaxe_rite_v1: 'sefarade' }), false);
 });
