@@ -97,7 +97,7 @@ test('Android : une vraie alarme par réveil, aucune notification sonore ; régl
 });
 
 test('airs : chaque note est lisible, et chaque air a la longueur de sa partition', () => {
-    const total = { tsour: 61, ribbon: 112, kiechmera: 104, yomze: 160, lekha: 92, baryohai: 96, yigdal: 64, menouha: 128, adon: 96, chir: 126, eliyahou: 96, hine: 96, hevenou: 64, hava: 128, haverim: 64 };
+    const total = { tsour: 61, ribbon: 108, yomze: 94, lekha: 80, lekha2: 189, yigdal2: 80, yigdal: 64, menouha: 128, adon: 96, chir: 126, eliyahou: 96, hine: 96, hevenou: 64, hava: 128, haverim: 64 };
     assert.deepEqual(Object.keys(total), T.MELODIES);
     T.MELODIES.forEach(id => {
         const tune = T.get(id), last = T.score(tune).pop();
