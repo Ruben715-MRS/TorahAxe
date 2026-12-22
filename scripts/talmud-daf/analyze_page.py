@@ -298,6 +298,76 @@ def two_means(vals):
         c0, c1 = n0, n1
     return c0, c1
 
+def uncovered(ink, out, info, frames, y_top):
+    """Encre du corps de page qu'aucune ligne du plan ne couvre : lettres (composantes entières, pas de pixels : une hampe de ל qui dépasse de
+    sa ligne n'est pas comptée) dont le centre n'est dans aucune ligne, entre la première et la dernière ligne du plan, hors marges. Renvoie les
+    rangées de 14 px qui en ont au moins 8 sur au moins 60 px : (y, x0, x1, nombre)."""
+    g = info['g']
+    ally = [l[0] for s in 'GRT' for l in out['streams'][s]['lines']]
+    if not ally: return []
+    y0, y1 = max(y_top, min(ally) - 10), min(info['yb'] + 8, max(ally) + 10)
+    m = np.zeros(ink.shape, bool)
+    for s in 'GRT':
+        for l in out['streams'][s]['lines']:
+            y, a, b = l[:3]; h = l[5] if len(l) > 5 else 0
+            m[max(0, y - 9 - h):y + 10, max(0, a - 4):b + 5] = True
+    for f in frames: m[f[1] - 4:f[3] + 5, f[0] - 10:f[2] + 11] = True
+    n, lab, st, cen = cv2.connectedComponentsWithStats((ink > 0).astype(np.uint8), connectivity=8)
+    rows = {}
+    for i in range(1, n):
+        cx, cy = int(cen[i][0]), int(cen[i][1])
+        if st[i][4] < 8 or st[i][3] < 4 or not (y0 <= cy < y1 and g[0][1] < cx < g[3][0]) or m[cy, cx]: continue
+        rows.setdefault(cy // 14, []).append((int(st[i][0]), int(st[i][0] + st[i][2])))
+    return [(k * 14, min(a for a, _ in v), max(b for _, b in v), len(v)) for k, v in sorted(rows.items())
+            if len(v) >= 8 and max(b for _, b in v) - min(a for a, _ in v) >= 60]
+
+def extend_lines(ink, lines, g, frames, cls, maxgap=26):
+    """Prolonge chaque ligne (de chaque flux) à gauche et à droite sur l'encre contiguë de sa bande (blanc ≤ maxgap px), dans le corps de page,
+    sans entrer dans la boîte d'une autre ligne ni d'un cadre."""
+    boxes = [(l[0], l[1], l[2], s, k) for s in 'GRT' for k, l in enumerate(lines[s])]
+    lo, hi = g[0][1] + 1, g[3][0]
+    def blocked(y, x, me):
+        if any(f[1] - 4 <= y <= f[3] + 4 and f[0] - 10 <= x <= f[2] + 10 for f in frames): return True
+        return any(abs(by - y) <= 9 and a - 3 <= x <= b + 3 for by, a, b, s, k in boxes if (s, k) != me)
+    out = {s: [] for s in 'GRT'}
+    for s in 'GRT':
+        for k, (y, a, b) in enumerate(lines[s]):
+            col = ink[y - 5:y + 6].sum(0) > 0
+            na, nb = a, b
+            x = a - 1; gap = 0
+            while x > lo and not blocked(y, x, (s, k)):
+                if col[x]: na = x; gap = 0
+                else:
+                    gap += 1
+                    if gap > maxgap: break
+                x -= 1
+            x = b; gap = 0
+            while x < hi and not blocked(y, x, (s, k)):
+                if col[x]: nb = x + 1; gap = 0
+                else:
+                    gap += 1
+                    if gap > maxgap: break
+                x += 1
+            # assez d'encre pour être du texte (au moins un mot), pas une tache ni une lettre d'une ligne voisine
+            if a - na < 30: na = a
+            if nb - b < 30: nb = b
+            # et de la même écriture que le flux : lettres de Guémara pour la Guémara, de commentaire pour Rachi et Tossafot (ex. Chabbath 35b :
+            # sinon une ligne de Rachi s'étend sur la dernière ligne de la Guémara, à côté)
+            want = cls[1] if s == 'G' else cls[0]
+            for side_ in (0, 1):
+                fa, fb = (na, a) if side_ == 0 else (b, nb)
+                if fb - fa < 30: continue
+                h = frag_height(ink, y, fa, fb)
+                # la ligne du même flux juste au-dessus ou juste au-dessous couvre déjà ce morceau : c'est la suite de la ligne, quelle que soit la
+                # hauteur mesurée (encre pâle, lettres cassées en morceaux : ex. Chabbath 38b)
+                nb_ = [m for m in lines[s] if 0 < abs(m[0] - y) <= 25 and m[1] <= fa + 6 and m[2] >= fb - 6]
+                if (h is None or abs(h - want) > 1.0) and not nb_:
+                    if side_ == 0: na = a
+                    else: nb = b
+            if (na, nb) != (a, b): print(s, 'ligne %d prolongée : %d-%d -> %d-%d' % (y, a, b, na, nb), file=sys.stderr)
+            out[s].append((y, na, nb))
+    return out
+
 def header_end(ink):
     """Bas du titre courant (« יציאות השבת פרק ראשון שבת », numéro de page) : la première bande d'encre du haut de la colonne centrale, de 12 à
     30 px de haut (au-delà, les jambages du titre touchent la première ligne de texte, ex. Chabbath 12a). 53 si on ne la trouve pas."""
@@ -397,6 +467,32 @@ def extract_lines(ink, side):
             last_cls = cls
             (G if cls == 'G' else wide_c).append((y, a, b))
         else: (left_c if kind == 'L' else right_c).append((y, a, b))
+    # hors de la Guémara (au-dessus ou au-dessous), deux morceaux de commentaire à la même hauteur, séparés à une gouttière latérale par un blanc
+    # d'au plus 11 px, sont une seule ligne : la gouttière les a coupés parce qu'un en-tête en gras, haut comme la Guémara, faussait la hauteur
+    # mesurée (ex. Chabbath 35b : « והתניא שופר מטלטלין כו' - תימה » puis la suite de la ligne, 16 mots perdus sinon)
+    if sure_y:
+        pool = [('L', l) for l in left_c] + [('R', l) for l in right_c] + [('W', l) for l in wide_c]
+        pool.sort(key=lambda t: (t[1][0], t[1][1]))
+        def at_side_gutter(x0, x1): return any(x0 >= g[k][0] - 6 and x1 <= g[k][1] + 6 for k in (1, 2))
+        merged = True; any_merge = False
+        while merged:
+            merged = False
+            for i in range(len(pool)):
+                for j in range(len(pool)):
+                    if i == j: continue
+                    (ki, li), (kj, lj) = pool[i], pool[j]
+                    if abs(li[0] - lj[0]) > 3 or first_g - 5 <= li[0] <= last_g + 5: continue
+                    if not (0 < lj[1] - li[2] <= 11 and at_side_gutter(li[2], lj[1])): continue
+                    # seulement si la hauteur des lettres diffère (c'est ce qui a fait couper) : deux morceaux de même écriture séparés par la
+                    # gouttière sont deux colonnes voisines, Rachi d'un côté, Tossafot de l'autre (ex. Chabbath 51a)
+                    hi_, hj_ = frag_height(ink, li[0], li[1], li[2]), frag_height(ink, lj[0], lj[1], lj[2])
+                    if hi_ is None or hj_ is None or abs(hi_ - hj_) < 1.5: continue
+                    pool[i] = ('W', (min(li[0], lj[0]), li[1], lj[2])); del pool[j]; merged = any_merge = True; break
+                if merged: break
+        if any_merge:
+            keep = set(l for _, l in pool)
+            left_c = [l for l in left_c if l in keep]; right_c = [l for l in right_c if l in keep]
+            wide_c = sorted([l for l in wide_c if l in keep] + [l for k, l in pool if k == 'W' and l not in wide_c])
     # lignes de commentaire larges : en deux moitiés (centre de la ligne d'un côté ou de l'autre de la gouttière centrale), sinon pleine largeur,
     # répartie selon le texte qui reste à placer dans chaque colonne (déficit de largeur)
     full = []
@@ -564,6 +660,7 @@ def main():
         dy = np.diff(sorted(l[0] for l in ls)); dy = dy[dy > 6]
         return float(np.median(dy)) if len(dy) >= 3 else None
     cp = pitch_of(info['left']) or pitch_of(info['right']) or 16.0
+    gp = pitch_of(lines['G']) or 19.0            # interligne de la Guémara : pour relire après coup quelques lignes éparses (leur écart ne le donne pas)
     for x, ls, pt in (('G', lines['G'], None), ('R', info['left'], cp), ('R', info['right'], cp), ('R', sorted({l for g in info['groups'] for l in g}), cp)):
         ls = sorted(set(tuple(l) for l in ls))
         for l, t in zip(ls, ocr_align.ocr_lines(im, ls, x, pitch=pt)): read[(x == 'G', l)] = t
@@ -573,7 +670,7 @@ def main():
         key = (x, tuple(tuple(l) for l in ls))
         todo = sorted({tuple(l) for l in ls if (x == 'G', tuple(l)) not in read})     # lignes réunies après coup (merge_same_line) : lues maintenant
         if todo:
-            for l, t in zip(todo, ocr_align.ocr_lines(im, todo, x, pitch=None if x == 'G' else cp)): read[(x == 'G', l)] = t
+            for l, t in zip(todo, ocr_align.ocr_lines(im, todo, x, pitch=gp if x == 'G' else cp)): read[(x == 'G', l)] = t
         if key not in memo:
             ext, base, n = ext_cache[x]
             wp = [pred_width(x, w) * (1.05 if w[1] and x != 'G' else 1) for w in ext]
@@ -672,6 +769,7 @@ def main():
     # une ligne fausse en tête ou en queue d'un flux est écartée (ex. Berakhot 38a : une ligne d'un autre texte en bas de page, où l'alignement
     # avait rangé les 9 premiers mots de 38b) : sinon elle prend des mots à la page voisine. Ses mots, s'il y en a, reviennent à la voisine,
     # et check_coverage.py rejette le plan si elle ne les montre pas.
+    dropped = {'R': [], 'T': []}
     for s in 'RT':
         while lines[s]:
             r = run(s, lines[s])
@@ -685,7 +783,44 @@ def main():
             i2, j2 = max(0, i - 1), min(len(e), j + 1)
             if i2 == 0 and j2 == len(e): i2, j2 = (1, len(e)) if i else (0, len(e) - 1)
             print(s, '%d ligne(s) fausse(s) en bord de flux écartée(s)' % (i2 + len(e) - j2), file=sys.stderr)
+            dropped[s] += lines[s][:i2] + lines[s][j2:]
             lines[s] = lines[s][i2:j2]
+    # seconde chance : une ligne écartée d'un commentaire est essayée dans l'autre, à sa place dans la colonne (après la dernière ligne de
+    # l'autre flux au-dessus d'elle qui la recouvre en largeur). Gardée si elle y concorde, place plus de mots et ne dégrade pas les autres
+    # lignes (ex. Chabbath 39a : lignes de Tossafot du bas de page rangées d'abord dans Rachi)
+    def placed(r): return sum(b - a for a, b in r['runs']) if r else 0
+    for s in 'RT':
+        o_ = 'T' if s == 'R' else 'R'
+        for l in sorted(dropped[s]):
+            if not lines[o_]: continue
+            r0 = run(o_, lines[o_])
+            if r0 is None: continue
+            ov = [k for k, m in enumerate(lines[o_]) if min(m[2], l[2]) - max(m[1], l[1]) > 0.3 * (l[2] - l[1])]
+            above = [k for k in ov if lines[o_][k][0] < l[0]]
+            below = [k for k in ov if lines[o_][k][0] > l[0]]
+            at = above[-1] + 1 if above else (below[0] if below else None)
+            if at is None: continue
+            cand = lines[o_][:at] + [l] + lines[o_][at:]
+            r1 = run(o_, cand)
+            if r1 is None or r1['err'][at] > TOL[o_] or placed(r1) <= placed(r0): continue
+            others = sum(e for k, e in enumerate(r1['err']) if k != at)
+            if others > sum(r0['err']) + 0.15: continue
+            print(s, 'ligne %d écartée, reprise dans %s' % (l[0], o_), file=sys.stderr)
+            lines[o_] = cand
+    # une ligne coupée à une gouttière (en-tête en gras, hauteur mal mesurée : ex. Chabbath 104a « ליכסיף מיניה… », 35b) est
+    # prolongée sur l'encre qui la continue à la même hauteur, tant qu'aucune autre ligne ne la couvre : sinon ses mots seraient tassés dans une
+    # ligne trop courte (ou perdus). Le contrôle qui suit relit la ligne entière.
+    ext_ls = extend_lines(ink, lines, info['g'], frames, info['cls'])
+    for s in 'GRT':
+        if ext_ls[s] == list(map(tuple, lines[s])) or not lines[s]: continue
+        r0, r1 = run(s, lines[s]), run(s, ext_ls[s])
+        if r0 is None or r1 is None: continue
+        # une prolongation qui rend fausse une ligne juste (encre d'un autre texte, ligne voisine elle-même fausse : ex. Chabbath 35b) est annulée
+        keep = [tuple(l1) if (tuple(l0) == tuple(l1) or r1['err'][k] <= max(TOL[s], r0['err'][k])) else tuple(l0)
+                for k, (l0, l1) in enumerate(zip(lines[s], ext_ls[s]))]
+        for k, (l0, l1) in enumerate(zip(lines[s], keep)):
+            if tuple(l0) != tuple(ext_ls[s][k]) and tuple(l1) == tuple(l0): print(s, 'prolongation de la ligne %d annulée' % l0[0], file=sys.stderr)
+        lines[s] = keep
     out = {'v': 2, 'w': int(ink.shape[1]), 'h': int(max([l[0] for s in 'GRT' for l in lines[s]] + [0])) + 14, 'side': side, 'streams': {}}
     report = {}
     # taille de lettre : une pour la Guémara, une pour Rachi et Tossafot ensemble (même corps à l'imprimé ; un flux court la mesure mal)
@@ -742,6 +877,15 @@ def main():
         if why: print('  échec', s, why, file=sys.stderr)
         report[s] = [{'y': l[0], 'lu': r['qs'][k], 'mots': ' '.join(ext[w][0] for w in lw[k]), 'ecart': r['err'][k]} for k, l in enumerate(x for x in ls if x[4] != 2)]
     out['ok'] = int(all(v['q'] for v in out['streams'].values()))
+    # contrôle de la page entière : du texte imprimé qu'aucune ligne du plan ne couvre (ligne manquée, ligne coupée à une gouttière, colonne
+    # d'un commentaire que nos données rangent sur une autre page : ex. Berakhot 14b, 63b) laisserait un blanc dans la page recomposée,
+    # ou des mots tassés dans les lignes voisines. Au-delà de quelques mots (15 lettres sur 100 px dans une rangée), le plan n'est pas livré.
+    unc = uncovered(ink, out, info, frames, header_end(ink) + 3)
+    big = [u for u in unc if u[3] >= 15 and u[2] - u[1] >= 100]
+    if unc: print('encre non couverte (y, x0, x1, lettres) :', unc, file=sys.stderr)
+    if big:
+        out['ok'] = 0
+        print('  échec page : texte imprimé hors de toute ligne du plan', big, file=sys.stderr)
     print('VERDICT', {k: v['q'] for k, v in out['streams'].items()}, file=sys.stderr)
     if a.report: json.dump(report, open(a.report, 'w'), ensure_ascii=False, indent=1)
     if a.out and not out['ok'] and not a.force:
