@@ -2309,6 +2309,7 @@ function sdRenderReader(body) {
         if (sdHatsotView) content.appendChild(sdHatsotGuide(sdHatsotView));
         sections.forEach(section => {
             const sec = sdRenderSection(section);
+            sdFoldRubrics(sec, section.id);
             sdVowelTitles(sec);
             if (sdHatsotView && sections.length > 1) sdHatsotFold(sec, section.id, sdHatsotView);
             content.appendChild(sec);
@@ -3948,6 +3949,41 @@ function sdAboutCard(about) {
     btn.onclick = () => { sdPrefs.fr = !sdPrefs.fr; sdSavePrefs(); sdRerender(); };
     card.appendChild(btn);
     return card;
+}
+
+// Les longues consignes du livre, en français : des notes de halakha repliées (js/siddurRubricFold.js) ; celles qui se suivent n'en font qu'une.
+// Une consigne qui vaut aujourd'hui reste ouverte. Le guide de la 'halla et celui du Gomel sont des textes à lire : ils restent tels quels.
+function sdFoldRubrics(box, sectionId) {
+    if (sdPrefs.heRub || /^(hala|chabbat-ch-gomel)$/.test(SiddurCore.parseRangeId(sectionId).base)) return;
+    // une longue consigne au début d'une ligne de prière : on l'en sort, pour la replier comme les autres
+    box.querySelectorAll('.sd-seg > .sd-rub-long:first-child').forEach(r => {
+        const seg = r.parentNode, before = r.previousSibling;
+        if (r.textContent.length < SiddurRubricFold.LONG || (before && before.textContent.trim())) return;
+        const p = sdEl('p', 'sd-rub', r.textContent);
+        p.lang = 'fr';
+        seg.parentNode.insertBefore(p, seg);
+        while (r.nextSibling && (r.nextSibling.nodeName === 'BR' || !r.nextSibling.textContent.trim())) r.nextSibling.remove();
+        r.remove();
+        if (!seg.textContent.trim()) seg.remove();
+    });
+    const parents = new Set(Array.from(box.querySelectorAll('.sd-rub[lang="fr"]')).map(r => r.parentNode));
+    parents.forEach(parent => {
+        const kids = Array.from(parent.children);
+        const textOf = k => k.lastChild ? k.lastChild.nodeValue || '' : '';
+        const lengths = kids.map(k => k.classList.contains('sd-rub') && k.lang === 'fr' && !k.classList.contains('sd-rub-head') ? textOf(k).length : 0);
+        SiddurRubricFold.runs(lengths).forEach(([from, to]) => {
+            const group = kids.slice(from, to + 1);
+            const fold = sdEl('details', 'sd-about sd-halakha sd-rub-fold');
+            const sum = sdEl('summary');
+            if (group.some(k => k.classList.contains('is-on'))) { fold.open = true; sum.appendChild(sdEl('span', 'sd-chip', 'Aujourd\'hui')); }
+            sum.appendChild(document.createTextNode(SiddurRubricFold.title(textOf(group[0]))));
+            sum.lang = 'fr';
+            fold.appendChild(sum);
+            group.forEach(k => SiddurRubricFold.paragraphs(textOf(k)).forEach(t => { const p = sdEl('p', 'sd-about-row', t); p.lang = 'fr'; fold.appendChild(p); }));
+            parent.insertBefore(fold, group[0]);
+            group.forEach(k => k.remove());
+        });
+    });
 }
 
 // Les notes de halakha séfarade d'un texte (js/siddurHalakhaData.js) : un dépliant fermé sous le titre, avec ses rubriques, ses tableaux et ses sources.
