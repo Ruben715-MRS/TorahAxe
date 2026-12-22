@@ -20,6 +20,7 @@
 
     // Le mot en une suite de { c : lettre (שׂ distingué de שׁ), v : sa voyelle ou '' } ; daguesh, chva, accents et ponctuation ne comptent pas.
     function parse(word) {
+        word = String(word).replace(/ל(?:\u05B4([\u05B7\u05B8])|([\u05B7\u05B8])\u05B4)י?ם$/, 'ל\u05B7י\u05B4ם');   // יְרוּשָׁלִַם : deux voyelles sous le lamed, le youd est sous-entendu
         var out = [];
         String(word == null ? '' : word).split('').forEach(function (ch) {
             if (ch >= 'א' && ch <= 'ת') { out.push({ c: ch, v: '' }); return; }
@@ -71,10 +72,10 @@
         return [];
     }
 
-    // L'araméen contracte עַל (« sur ») en אַ, collé au mot suivant dont la première lettre prend un daguesh : אַקְּרָא = « sur le verset ». Rend le mot sans ce préfixe, ou null.
     // Le Nom divin abrégé (ה׳), seul ou après un préfixe vocalisé : וַה׳, בַּה׳, לַה׳. Le sigle ב״ה (l'école de Hillel) et le mot בָּהּ (« en elle ») sont autre chose.
     var HACHEM = { id: 'hachem', common: true, michna: true, he: 'ה׳', forms: ['ה׳'], tr: 'Hachem', pos: 'abréviation', fr: ['Hachem (l’Éternel)'], note: 'Le Nom divin, abrégé. Un préfixe peut le précéder : וַה׳, « et Hachem » ; לַה׳, « à Hachem ».', root: null, level: 0 };
     function isHachem(word) { return /^(?:[א-ת][\u0591-\u05C7]+)*ה[׳'’]$/.test(String(word)); }
+    // L'araméen contracte עַל (« sur ») en אַ, collé au mot suivant dont la première lettre prend un daguesh : אַקְּרָא = « sur le verset ». Rend le mot sans ce préfixe, ou null.
     var ON = { id: 'on', common: true, michna: true, he: 'אַ', forms: ['אַ'], tr: 'a', pos: 'préfixe araméen', fr: ['sur', 'à propos de'], note: 'Contraction de עַל, collée au mot qui suit.', root: null, level: 0 };
     function afterOn(word) {
         var m = /^א[\u05B0\u05BD]*\u05B7[\u05BD]*(([בגדוזטיכלמנספצקשת])([\u0591-\u05C7]*).*)$/.exec(String(word));

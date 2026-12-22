@@ -230,6 +230,12 @@
     // `G` : GemaraCore ; `norm` : la normalisation de LexiconCore (lettres seules, finales ordinaires).
     function lookup(G, norm, word, C, isWord) {
         // Une citation collée à son préfixe (בְּ״בַל תּוֹסִיף״) : ce guillemet n'est pas celui d'un sigle, le mot se lit sans lui.
+        // Le mot cité est cherché seul d'abord : בְּ״כִי est « avec (le mot) כִּי », pas בְּכִי (les pleurs).
+        var quoted = /^(?:[ודשהבלכמ][\u0591-\u05C7]+){1,2}["״](?=[א-ת][\u0591-\u05C7]*[א-ת])(?=.*[\u05B1-\u05BB])(.*)$/.exec(String(word));
+        if (quoted) {
+            var cited = lookup(G, norm, quoted[1], C, isWord);
+            if (cited && cited.direct.length && !cited.doubt) { cited.word = String(word); return cited; }
+        }
         word = String(word).replace(/^((?:[ודשהבלכמ][\u0591-\u05C7]+){1,2})["״](?=[א-ת][\u0591-\u05C7]*[א-ת])(?=.*[\u05B1-\u05BB])/, '$1');
         var key = norm(word);
         if (!key) return null;

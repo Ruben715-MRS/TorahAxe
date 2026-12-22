@@ -94,7 +94,9 @@ test('formes fréquentes relues : chacune a son sens, pas celui d\'un homographe
         'בִּפְנִים': /intérieur/, 'מֵתוּ': /morts/, 'בָּאוּ': /venus/, 'כָּתוּב': /écrit/, 'מַצּוֹת': /azymes/, 'קָמִיבַּעְיָא': /question/, 'מְנָהָנֵי': /d’où/, 'אַרֵישָׁא': /première partie/,
         'שׁוֹק': /cuisse/, 'הַשּׁוּק': /marché/, 'לְשַׁלֵּם': /payer/, 'שָׁלֵם': /entier/, 'מִלְוָה': /prêt/, 'עָבְדִי': /ils font/, 'עַבְדִּי': /mon esclave/, 'וַה׳': /Hachem/, 'נָגַע': /touché/,
         'צוֹאָה': /excrément/, 'שֵׁכָר': /bière/, 'אִמָּהּ': /mère/, 'מִדְבָּר': /désert/, 'בָּנַי': /mes fils/, 'קֶשֶׁר': /nœud/, 'נֵפֶל': /avorton/, 'בְּשָׂמִים': /aromates/, 'הָאֵבֶל': /deuil/,
-        'מֵתוֹ': /son mort/, 'חָבִיּוֹת': /tonneaux/, 'מֵהַר': /montagne/, 'הַבָּמוֹת': /hauts lieux/, 'אָלָה': /serment/, 'כְּתַב': /il a écrit/, 'כְּתָב': /écriture/, 'בָּהּ': /en elle/, 'שְׁמִי': /mon nom/
+        'מֵתוֹ': /son mort/, 'חָבִיּוֹת': /tonneaux/, 'מֵהַר': /montagne/, 'הַבָּמוֹת': /hauts lieux/, 'אָלָה': /serment/, 'כְּתַב': /il a écrit/, 'כְּתָב': /écriture/, 'בָּהּ': /en elle/, 'שְׁמִי': /mon nom/,
+        'הָוַיִין': /ils sont/, 'צְנוֹן': /radis/, 'שְׁפָחוֹת': /servantes/, 'לוּחוֹת': /tables/, 'אִתִּי': /avec moi/, 'עִוֵּר': /aveugle/, 'חֶרֶשׂ': /argile/, 'דְּמוּת': /ressemblance/, 'אִימָּא': /mère/,
+        'כְּפָרִים': /villages/, 'נַעֲלוֹ': /chaussure/, 'מִקֶּרֶב': /du milieu/, 'בַּת': /fille/, 'כְּדִי': /afin de/, 'קִבְרוֹ': /tombe/, 'הַצַּד': /côté/, 'יְרוּשָׁלִַם': /Jérusalem/, 'בְּ״כִי': /quand/
     };
     Object.keys(want).forEach(w => assert.match(guemara(w)[0] || '', want[w], w));
     assert.ok(!/averti/.test(guemara('הַמּוֹעֵד')[0]));   // הַמּוּעָד : le bœuf averti

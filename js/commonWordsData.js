@@ -218,7 +218,7 @@
 גַּב|gav|nom|dos, dessus|עַל גַּב : sur, par-dessus.
 אַפֵּי|apè|nom|la face|בְּאַפֵּי : en présence de ; אַאַפֵּי : sur, à propos de.
 יְמוֹת|yemot|nom|les jours de
-יָמוּת|yamout|verbe|il mourra
+יָמוּת יְמוּת|yamout|verbe|il mourra
 מִינֵי|minè|nom|les espèces de
 מְנָת|menat|nom|part / condition|עַל מְנָת : à condition que, en vue de.
 בְּהֵמָה|behèma|nom|animal domestique, bétail
@@ -1752,5 +1752,1276 @@
 כְּתַב|ketav|verbe|il a écrit
 מִכְתַּב|mikhtav|verbe|écrire / lettre, écrit
 בָּהּ|ba|pronom|en elle, avec elle / en lui (en araméen)
+# --- Formes de rang 7 000 à 11 000 (22/12/2026), relevées dans leur contexte
+חֲשִׁיבִי|hachivè|adjectif|importants, qui comptent
+עֵת|èt|nom|temps, moment
+מָשׁוּחַ|machouah|adjectif|oint (d’huile)|מְשׁוּחַ מִלְחָמָה : le Cohen oint pour accompagner l’armée.
+מְשׁוּחַ|mechouah|adjectif|oint pour|מְשׁוּחַ מִלְחָמָה : le Cohen oint pour accompagner l’armée.
+עַיֵּין|ayèn|verbe|il a examiné, il a étudié
+לְעַיּוֹנֵי|leayonè|verbe|examiner, étudier
+מַתְנֵינַן מַתְנִינַן|matnènan|verbe|nous enseignons
+שְׁוָורִים שְׁווֹרִים|chevarim|nom|bœufs
+לְסַפֵּר|lesapèr|verbe|raconter / se couper les cheveux
+שְׁלָחִין|chelahin|nom|terre irriguée|בֵּית הַשְּׁלָחִין : champ qu’il faut arroser.
+שִׁירַיִים|chirayim|nom|restes
+שְׁיָרֶיהָ|cheyaréha|nom|ses restes (à elle)
+מְתַקֵּן|metakèn|verbe|il répare, il arrange
+פָּסֵיל|passèl|verbe|il rend invalide
+מִתְקַיֵּים|mitkayèm|verbe|il se maintient, il s’accomplit
+מְקַיְּימִין|mekaïmin|verbe|ils accomplissent, ils maintiennent
+קׇרְבְּנוֹתָיו|korbenotav|nom|ses offrandes
+נְהָרוֹת|neharot|nom|fleuves
+שְׂעִירָה|seira|nom|chèvre
+סְמוּכָה|semoukha|adjectif|proche, attenante
+יְחַלֵּל|yehalèl|verbe|il profanera
+מְחַלְּלִינַן|mehalelinan|verbe|nous profanons (le chabbat)
+מְחוּלָּל|mehoulal|adjectif|racheté, profané
+שָׁוֵי|chavè|verbe|il vaut
+שָׁווֹת|chavot|adjectif|égales
+שָׁווּ|chavou|verbe|ils valent, ils sont égaux
+תֵּרֵד|tèrèd|verbe|elle descendra, tu descendras
+בֵּיתִי|bèti|nom|ma maison
+בֵּיתָהּ|bèta|nom|sa maison (à elle)
+תֵּיפוֹךְ|tèpokh|verbe|inverse !, tu inverseras
+נִגְנַב|nignav|verbe|il a été volé
+לְזַבּוֹנֵי|lezabonè|verbe|vendre
+מִזְדַּבַּן|mizdaban|verbe|il est vendu
+הוֹלִיד|holid|verbe|il a engendré
+מִדּוֹתָיו|midotav|nom|ses mesures / ses qualités
+מִדָּתוֹ|midato|nom|sa mesure / sa conduite
+מִדַּת|midat|nom|la mesure de, la qualité de|מִדַּת הָרַחֲמִים : l’attribut de miséricorde.
+לְאַפְנוֹיֵי|leafnoyè|verbe|rendre (un mot) disponible pour une déduction
+מוּפְנֵי|moufnè|adjectif|(mots) disponibles pour une déduction
+שְׂעָרוֹ|searo|nom|ses cheveux
+הַכָּאָה|hakaa|nom|coup, fait de frapper
+הִכָּהוּ|hikahou|verbe|il l’a frappé
+צִדְקִיָּהוּ|Tsidkiyahou|nom propre|Tsidkiyahou (Sédécias)
+תַּבְנִית|tavnit|nom|forme, modèle
+חֲצֵירוֹ חֲצֵרוֹ|hatsèro|nom|sa cour
+מְצִיאַת|metsiat|nom|la trouvaille de
+אִישִּׁים|ichim|nom|offrandes consumées par le feu
+נָזַר|nazar|verbe|il a fait vœu de naziréat
+בּוֹנִין|bonin|verbe|on construit
+יִבְנֶה|yivnè|verbe|il construira
+צִיפּוֹרִי|Tsipori|nom propre|Tsipori (Sepphoris)|Ville de Galilée.
+עֵינֵי|ènè|nom|les yeux de
+עֵינַי|ènaï|nom|mes yeux
+עֵינֵיהֶם|ènèhem|nom|leurs yeux
+עֵינֶיהָ|ènéha|nom|ses yeux (à elle)
+בְּעֵינַיְיהוּ|beènayehou|expression|en l’état, tels quels
+מַשָּׂאוֹ|massao|nom|sa charge
+מַשּׂאוֹי|massoï|nom|charge, fardeau
+רָמֵית|ramèt|verbe|tu opposes (deux textes), tu jettes
+תַּרְעוֹמֶת|taromèt|nom|reproche, plainte
+רְצוּעָה|retsoua|nom|lanière, bande
+יְרִידָה|yerida|nom|descente
+טְבָלִים|tevalim|nom|produits dont on n’a pas prélevé les dîmes
+שַׁבָּתוֹן|chabaton|nom|repos complet
+יָמִיר|yamir|verbe|il échangera, il substituera
+הֵמִית|hèmit|verbe|il a fait mourir
+לַהֲמִיתוֹ|lahamito|verbe|le faire mourir
+מְמִיתִין|memitin|verbe|ils mettent à mort
+שָׁיְימִינַן|chaïminan|verbe|nous évaluons
+עָבֵידְנָא|avèdna|verbe|je fais
+אֶעֱבֵיד|èèvèd|verbe|je ferai
+תַּעֲבֵיד|taavèd|verbe|tu feras
+נִיסּוּךְ|nissoukh|nom|libation, fait de verser
+נִסְכֵי|niskè|nom|les libations de
+נִסְכֵּיהֶם|niskèhem|nom|leurs libations
+יֵינוֹ|yèno|nom|son vin
+יֵינוֹת|yènot|nom|vins
+מוּעָדִין|mouadin|adjectif|(bœufs) avertis, réputés dangereux
+מוּעֶדֶת|mouèdet|adjectif|(bête) avertie, réputée dangereuse
+הַעֲדָאָה|haadaa|nom|avertissement devant témoins
+מִיעוּטֵי|mioutè|nom|exclusions, mots restrictifs
+רִיבּוּיֵי|ribouyè|nom|inclusions, mots qui étendent la règle
+רִיבּוּיָא|ribouya|nom|inclusion, mot qui étend la règle
+אַהֲבָה|ahava|nom|amour
+וְאָהַבְתָּ|veahavta|verbe|tu aimeras
+הַעֲרָאָה|haaraa|nom|début d’une relation conjugale
+שָׁמָּה|chama|adverbe|là-bas (avec mouvement)
+יִטַּמֵּא יִטַּמָּא|yitamè|verbe|il se rendra impur
+לִיטַמֵּא|litamè|verbe|se rendre impur
+תְּטַמֵּא|tetamè|verbe|elle rendra impur, tu rendras impur
+טִימֵּא|timè|verbe|il a rendu impur
+נִטְמֵאתִי|nitmèti|verbe|je suis devenue impure
+טוּמְאָתָן|toumatan|nom|leur impureté
+הֲדוּר|hadour|verbe|ils sont revenus
+אַהְדַּר|ahdar|verbe|il a rendu, il a répondu
+אַהְדְּרֵיהּ|ahderè|verbe|il l’a rendu, il l’a ramené
+אַהְדְּרִינְהוּ|ahderinhou|verbe|il les a rendus
+מַהְדְּרִינַן|mahderinan|verbe|nous rendons
+יוּכַל|youkhal|verbe|il pourra
+הוּתְּרוּ|houterou|verbe|ils ont été permis
+בְּכוּלֵּיהּ|bekhoulè|expression|dans tout
+לְכוּלֵּיהּ|lekhoulè|expression|à tout, tout entier
+לְהַכְשִׁיר|lehakhchir|verbe|rendre apte, rendre valable
+הֲרָגוֹ|harago|verbe|il l’a tué
+הָרְגוּ|hargou|verbe|ils ont tué
+לְהוֹרְגוֹ|lehorgo|verbe|le tuer
+הֲרוּגֵי|harouguè|nom|ceux qui ont été tués par
+הַהוֹרֵג|hahorèg|verbe|celui qui tue
+לֵיהָרֵג|lèharèg|verbe|être tué
+סָמְכִינַן|samkhinan|verbe|nous nous appuyons sur
+סָמְכָא|samkha|verbe|elle s’appuie|סָמְכָא דַּעְתֵּיהּ : il s’y fie, il compte dessus.
+סְמוֹךְ|semokh|verbe|appuie-toi ! / proche
+וַתְּהִי|vatehi|verbe|et elle fut
+יָדֶיךָ|yadékha|nom|tes mains
+יָדֶךָ|yadékha|nom|ta main
+יָדָם|yadam|nom|leur main|עַל יָדָם : par eux.
+יָדָן|yadan|nom|leur main|עַל יָדָן : par eux.
+יָדַי|yadaï|nom|mes mains
+יְדֵיהֶם|yedèhem|nom|leurs mains
+מִיָּדָם|miyadam|expression|de leur main
+בִּידָךְ|bidakh|expression|dans ta main
+בִּזָּיוֹן|bizayon|nom|mépris, honte
+בָּדֵיק|badèk|verbe|il vérifie, il examine
+לִבְדּוֹק|livdok|verbe|vérifier, examiner
+לָמַדְתָּ|lamadta|verbe|tu as appris
+יִלְמַד|yilmad|verbe|il apprendra, qu’il apprenne
+לְמֵידִין|lemèdin|verbe|on apprend, on déduit
+יְלַמְּדֵנוּ|yelamedènou|expression|que (notre maître) nous enseigne
+קְנָאוֹ|kanao|verbe|il l’a acquis
+לִיקְנֵי|liknè|verbe|qu’il acquière
+מַקְנֵי|maknè|verbe|il transmet la propriété
+לִקְנוֹת|liknot|verbe|acquérir, acheter
+שֵׁיזְבִי|Chèzvi|nom propre|Chèzvi|Rav Chèzvi, Sage de Babylonie.
+הִשָּׁמֶר|hichamèr|verbe|prends garde !
+אוֹנוֹ|Ono|nom propre|Ono
+כׇּרְחָהּ|korha|nom|sa contrainte (à elle)|בְּעַל כׇּרְחָהּ : malgré elle.
+רַמְיָא|ramya|verbe|elle incombe à, elle repose sur
+שׁוֹקֵל|chokèl|verbe|il pèse, il paie
+דּוֹרְשִׁין|dorchin|verbe|ils interprètent, on interprète
+נִדְרָשׁ|nidrach|verbe|il est interprété
+דְּרוּשׁ|derouch|verbe|interprète !
+אַלְפָּא|alpa|nombre|mille / de première qualité (« alpha ») / bateau
+אֲחָתֵיהּ|ahatè|nom|sa sœur
+אֲחוֹתִי|ahoti|nom|ma sœur
+בְּעִילַת|beilat|nom|la relation conjugale de|בְּעִילַת זְנוּת : relation hors du cadre conjugal.
+תַּלְמִידוֹ|talmido|nom|son disciple
+כָּכָה|kakha|adverbe|ainsi
+בְּהוֹן|behon|pronom|en eux
+רֶגַע|règa|nom|instant
+מַשְׁמָעוֹ|machmao|nom|son sens|כְּמַשְׁמָעוֹ : dans son sens littéral.
+מְשׁוּבָּח|mechoubah|adjectif|de qualité, excellent
+עָשָׁן|achan|nom|fumée
+פָּשׁוּ|pachou|verbe|il reste
+לַהֲדֵי|lahadè|préposition|vers, en face de
+אַחַאי|Ahaï|nom propre|Ahaï
+יוֹעֶזֶר|Yoèzèr|nom propre|Yoèzèr|יוֹסֵי בֶּן יוֹעֶזֶר : Yossé ben Yoèzèr.
+הִגְדִּילוּ|higdilou|verbe|ils ont grandi
+תִּיקֵּן|tikèn|verbe|il a institué, il a réparé
+תִּיקְּנוּ|tiknou|verbe|ils ont institué
+לְתַקּוֹנֵי|letakonè|verbe|réparer, arranger
+תַּקּוּן|takoun|verbe|ils ont institué
+לִיפְלוֹג|liflog|verbe|qu’il fasse la distinction, qu’il s’oppose
+מִיפְלָג|mifleg|verbe|s’opposer, être en désaccord
+תִּיקְרֵי|tikrè|verbe|tu lis|אַל תִּיקְרֵי : « ne lis pas… (mais…) ».
+אֶקְרָא|èkra|verbe|je lirai
+מִיקְּרֵי|mikrè|verbe|il est appelé
+קְרִיאָה|keria|nom|lecture
+מִקְרָאוֹת|mikraot|nom|versets
+נִקְרְאוּ|nikreou|verbe|ils ont été appelés
+מַקְרֵי|makrè|verbe|il fait lire|מַקְרֵי דַּרְדְּקֵי : maître d’école.
+קִיחָה|kiha|nom|fait de prendre|Le mot « prendre » (une femme), d’où l’on déduit les fiançailles.
+שִׁפְחָתוֹ|chifhato|nom|sa servante
+אֲבִינָא|Avina|nom propre|Avina
+נוֹדֵף|nodèf|verbe|(son odeur) se répand
+לְהַאֲכִילוֹ|lehaakhilo|verbe|lui faire manger
+וְאָזְדוּ|veazdou|verbe|ils suivent|וְאָזְדוּ לְטַעְמַיְיהוּ : ils suivent en cela leur propre raisonnement.
+אֲזוּל|azoul|verbe|ils sont allés
+אָזֵילְנָא|azèlna|verbe|je vais
+כִּיסּוּפָא|kissoufa|nom|honte
+מְשׁוּלָּם|Mechoulam|nom propre|Mechoulam
+יַעֲסוֹק|yaassok|verbe|il s’occupera de
+עָסֵיק|assèk|verbe|il s’occupe de
+הִשְׁתַּחֲוָה|hichtahava|verbe|il s’est prosterné
+אַפַּיִם|apayim|nom|visage / colère|אֶרֶךְ אַפַּיִם : lent à la colère.
+אֶרֶךְ|èrekh|adjectif|long|אֶרֶךְ אַפַּיִם : lent à la colère.
+מַהֲלַלְאֵל|Mahalalèl|nom propre|Mahalalèl
+כִּשְׂבָּה|kisba|nom|brebis
+כֶּשֶׂב|kèssèv|nom|mouton
+מִצְחוֹ|mitsho|nom|son front
+זָקָן|zakan|nom|barbe
+רְבוּתָא|revouta|nom|chose remarquable, nouveauté
+מוֹדָעָא|modaa|nom|déclaration de protestation (faite d’avance devant témoins)
+רְאִיָּיה רְאָיָיה|reaya|nom|preuve / vision, venue au Temple
+יִגָּאֵל|yigaèl|verbe|il sera racheté
+לִיגָּאֵל|ligaèl|verbe|être racheté
+נִגְאֶלֶת|nigèlet|verbe|elle est rachetée
+יִגְאַל|yigal|verbe|il rachètera
+דָּמֶיהָ|daméha|nom|sa valeur (à elle) / son sang
+נָדְרָה|nadra|verbe|elle a fait un vœu
+שֵׁינָה|chèna|nom|sommeil
+שֵׁינַת|chènat|nom|le sommeil de
+נִתְחַלְּקָה|nithalka|verbe|elle a été partagée
+יַחְלְקוּ|yahlekou|verbe|ils partageront
+תַּחְלוֹק|tahlok|verbe|tu partageras
+חֲלָקִים|halakim|nom|parts, parties
+חֶלְקִי|hèlki|nom|ma part
+חִילּוּק|hilouk|nom|différence, séparation
+זוֹל|zol|nom|bas prix
+זִילָא|zila|adjectif|de peu de valeur, déshonorant
+תַּלְמוּדָא|talmouda|nom|enseignement, étude
+תַּלְמוּדוֹ|talmoudo|nom|son étude
+מְשַׁעְבְּדִי|mechabedè|adjectif|engagés (biens garantissant une dette)
+מוֹעִיל|moïl|verbe|il est utile, il a un effet
+מָרְתָא|Marta|nom propre|Marta
+יֶפֶת|Yèfet|nom propre|Yèfet (Japhet)
+יְכַפֵּר|yekhapèr|verbe|il fera l’expiation
+מְכַפַּר|mekhapar|verbe|il est pardonné / il fait l’expiation
+בִּיכּוּרִים|bikourim|nom|prémices
+חִיטִּין|hitin|nom|blé
+פִּיהָ|piha|nom|sa bouche (à elle)
+פִּיךָ|pikha|nom|ta bouche
+פִּתְחָהּ|pit-ha|nom|son ouverture (à elle)
+פִּתְחָא|pit-ha|nom|porte, ouverture
+פְּתָחִים|petahim|nom|portes, ouvertures
+פְּתוּחָה|petouha|adjectif|ouverte
+פְּתוּחוֹת|petouhot|adjectif|ouvertes
+שִׁילֹה|Chilo|nom propre|Chilo|Lieu du sanctuaire avant Jérusalem.
+מְהֵימְנִי|mehèmnè|adjectif|dignes de foi
+הֵימְנֵיהּ|hèmnè|verbe|il l’a cru
+חַיִּין|hayin|adjectif|vivants / purs (non dilués)
+סְפֵקוֹ|sefèko|nom|son cas douteux
+סְפֵקָא|sefèka|nom|doute
+תְּחִלָּתוֹ תְּחִילָּתוֹ|tehilato|nom|son début
+מְסַיֵּים|messayèm|verbe|il conclut, il termine
+סִיֵּים|siyèm|verbe|il a conclu, il a terminé
+גַּנָּבֵי|ganavè|nom|voleurs
+גָּנַבְתִּי|ganavti|verbe|j’ai volé
+כַּנְפֵי|kanfè|nom|les ailes de, les coins de
+קַמַּיְיהוּ|kamayehou|préposition|devant eux
+לְקַמַּיְיהוּ|lekamayehou|préposition|devant eux
+קַמַּן|kaman|préposition|devant nous
+תּוּמִּים|toumim|nom|les Toumim (du pectoral)|אוּרִים וְתוּמִּים : par lesquels le Grand Prêtre interrogeait Dieu.
+מַלְכִיּוֹת|malkhiyot|nom|royaumes / versets sur la royauté de Dieu
+מַלְכוּתָא|malkhouta|nom|royauté, pouvoir
+מַלְכוּתוֹ|malkhouto|nom|son règne
+מַלְכָּה|malka|nom|reine
+קָרְבָה|karva|verbe|elle s’est approchée / elle a été offerte
+קְרֵבִין|kerèvin|verbe|ils sont offerts
+זָנָב|zanav|nom|queue
+גָּבוּ|gavou|verbe|ils ont perçu, ils se sont fait payer
+קוֹץ|kots|nom|épine
+קוֹצִים|kotsim|nom|épines
+נוֹטֶה|notè|verbe|il penche, il s’étend
+מָצֵינָא|matsèna|verbe|je peux
+טָבִי|Tavi|nom propre|Tavi|Serviteur de Rabban Gamliel ; aussi le nom de plusieurs Sages.
+צָיֵית|tsayèt|verbe|il obéit
+קוֹמָתוֹ|komato|nom|sa hauteur, sa taille
+חֲמֵשֶׁת|hamèchet|nombre|cinq (de)
+מוֹחֲלִין|mohalin|verbe|on pardonne, on renonce
+אַחוֹלֵי|aholè|verbe|renoncer, pardonner
+חַדְתָּא|hadta|adjectif|neuf, nouveau
+חֲדָשׁוֹת|hadachot|adjectif|nouvelles
+מוּעֶטֶת|mouètet|adjectif|petite, peu importante
+מוּעָטִים|mouatim|adjectif|peu nombreux
+יִגְמוֹר|yigmor|verbe|il terminera
+לִיגְמַר|ligmar|verbe|qu’il apprenne, qu’il déduise
+אַגְמְרֵיהּ|agmerè|verbe|il lui a enseigné
+נָכוֹן|nakhon|adjectif|convenable, juste
+מְלֵאִים מְלֵאִין|melèim|adjectif|pleins
+מְלֵיאָה|melèa|adjectif|pleine
+מְמַלְּאִין|memalin|verbe|on remplit, on puise
+מָלוּ|malou|verbe|ils ont été circoncis / ils ont rempli
+מִקְלָט|miklat|nom|refuge|עָרֵי מִקְלָט : les villes de refuge.
+עֲדַת|adat|nom|l’assemblée de
+מָצוּי|matsouï|adjectif|fréquent, présent
+מְצוּיוֹת|metsouyot|adjectif|fréquentes, présentes
+יַגִּיד|yaguid|verbe|il dira, il témoignera
+יִתְפַּלֵּל|yitpalèl|verbe|il priera
+הֵטִיל|hètil|verbe|il a jeté, il a mis
+אַשְׁפָּה|achpa|nom|tas d’ordures
+יְווֹנִית יְוָנִית|yevanit|nom|le grec, la langue grecque
+אוּרְתָּא|ourta|nom|soir
+בִּיזְנָא|Bizna|nom propre|Bizna|Rav Hana bar Bizna, Sage de Babylonie.
+טִיט|tit|nom|boue, argile
+תַּקְרִיב|takriv|verbe|tu offriras
+תַּקְרִיבוּ|takrivou|verbe|vous offrirez
+אַחָדְבוּי|Ahadvouï|nom propre|Ahadvouï|Rav Ahadvouï bar Ami, Sage de Babylonie.
+בִעֵר בִּעֵר|bièr|verbe|il a éliminé, il a fait paître
+בִּיעוּר|biour|nom|élimination, destruction
+רָצְתָה|ratsta|verbe|elle a voulu
+מִנְחָתָהּ|minhata|nom|son offrande de farine (à elle)
+כּוֹעֵס|koès|verbe|il se met en colère
+חִלּוּטוֹ|hilouto|nom|(les jours de) sa lèpre confirmée
+חָלוּט|halout|adjectif|définitif, irrévocable
+אִילְפָא|Ilfa|nom propre|Ilfa|Compagnon de Rabbi Yohanan.
+חִיזּוּק|hizouk|nom|renforcement
+לְחַזֵּק|lehazèk|verbe|renforcer
+שִׁיֵּיר|chiyèr|verbe|il a laissé un reste, il a excepté
+מְשׁוּיָּיר|mechouyar|adjectif|réservé, laissé de côté
+בְּיָדֶךָ|beyadékha|expression|dans ta main
+יְשָׁנָה|yechana|adjectif|ancienne
+יְשֵׁנִים|yechènim|adjectif|qui dorment / anciens
+שֵׁב|chèv|verbe|assieds-toi ! reste !
+תֵּשְׁבוּ|tèchevou|verbe|vous serez assis, vous habiterez
+וִישַׁבְתֶּם|vichavtem|verbe|vous habiterez
+יוֹשֶׁבֶת|yochèvet|verbe|elle est assise
+יָתֵיבְנָא|yatèvna|verbe|je suis assis
+מֵיסֵב|mèssèv|verbe|il s’attable, il s’accoude
+מְסוּבִּין|messoubin|adjectif|attablés, accoudés
+מוֹשָׁבוֹת|mochavot|nom|lieux d’habitation
+מִיחָה|miha|verbe|il a protesté
+דִּי|di|conjonction|que, qui, de (araméen biblique) / assez
+מָכְרָה|makhra|verbe|elle a vendu
+מְכָרָהּ|mekhara|verbe|il l’a vendue
+מוֹכְרָהּ|mokhera|verbe|il la vend
+מִכְרָן|mikhran|nom|leur vente
+נִמְכָּר|nimkar|verbe|il est vendu
+יִמָּכְרוּ|yimakherou|verbe|ils seront vendus
+לְמִיתְנָא|lemitna|verbe|enseigner
+אַתְנְיֵיהּ|atnyè|verbe|il lui a enseigné
+מַתְנִיתוּ|matnitou|verbe|vous enseignez
+שׁוֹנִין|chonin|verbe|ils étudient, ils enseignent
+שָׁמוֹעַ|chamoa|verbe|écouter (bien)
+תִּשְׁמַע|tichma|verbe|tu entendras
+יִשְׁמַע|yichma|verbe|il entendra, il obéira
+וַיִּשְׁמַע|vayichma|verbe|il entendit
+נִשְׁמַע|nichma|verbe|nous entendrons, nous déduirons / il a été entendu
+שָׁמְעִי|chamè|verbe|ils entendent
+שַׁמְעֵיהּ|chamè|verbe|il l’a entendu
+שַׁמְעַהּ|chama|verbe|il l’a entendue
+מַשְׁמִיעַ|machmia|verbe|il fait entendre
+נִרְאֶה|nirè|verbe|il paraît, il est vu
+חָשׁ|hach|verbe|il s’inquiète / il souffre de
+שְׂאֵת|seèt|nom|tache blanche (signe de lèpre) / élévation
+אֲרוּכָה אֲרוּכָּה|aroukha|adjectif|longue / guérison
+תָּבִיא|tavi|verbe|tu apporteras
+מְבִיאוֹת|meviot|verbe|elles apportent
+שָׁחוּט|chahout|adjectif|abattu (rituellement)
+שְׁחוּטָה|chehouta|adjectif|(bête) abattue rituellement
+שָׁחֵיט|chahèt|verbe|il abat (rituellement)
+יִשְׁחוֹט|yichhot|verbe|il abattra (rituellement)
+לִשְׁחוֹט|lichhot|verbe|abattre (rituellement)
+מַקְדִּישִׁין|makdichin|verbe|on consacre
+קָחָשֵׁיב|kahachèv|verbe|il compte, il considère
+חֶשְׁבּוֹן|hèchbon|nom|compte, calcul
+מְחַשֵּׁב|mehachèv|verbe|il calcule, il pense à
+מֵימָיו|mèmav|nom|ses eaux
+מֵימֵי|mèmè|nom|les eaux de
+דִּינֵיהּ|dinè|nom|son jugement, son procès
+דִּינָהּ|dina|nom|son jugement (à elle), sa règle
+נִדּוֹן|nidon|verbe|il est jugé
+נִידּוֹנִין|nidonin|verbe|ils sont jugés
+לִידּוֹן|lidon|verbe|être jugé
+לְגַלּוֹיֵי|legaloyè|verbe|révéler, préciser
+אִיגַּלַּאי|igalaï|verbe|il s’est révélé
+גָּלוּי|galouï|adjectif|découvert, connu
+תְגַלֵּה תְּגַלֵּה|tegalè|verbe|tu découvriras
+גָּלִיּוֹת|galouyot|nom|exils, diasporas
+לְבָרֵר|levarèr|verbe|trier / éclaircir
+בָּרוּר|barour|adjectif|clair, certain
+דְּלִי|deli|verbe|soulève ! / seau
+חֲשֵׁכָה|hachèkha|nom|tombée de la nuit, obscurité
+מָשׁוּךְ|machoukh|adjectif|étiré, tiré
+מוֹשֵׁךְ|mochèkh|verbe|il tire
+מְשִׁיחָה|mechiha|nom|onction / corde
+אִילָנֵי|ilanè|nom|arbres
+נָשׂוּי|nassouï|adjectif|marié
+מַשִּׂיא|massi|verbe|il marie (sa fille)|הַמַּשִּׂיא עֵצָה : celui qui donne un conseil.
+יִשָּׂאֶנָּה|yissaèna|verbe|il l’épousera
+מָצְאָה|matsa|verbe|elle a trouvé
+מְצָאתִיהָ|metsatiha|verbe|je l’ai trouvée
+תְּשִׁיעִי|techii|nombre|neuvième
+אִיכְפַּת|ikhpat|verbe|il importe|לָא אִיכְפַּת לַן : cela ne nous importe pas.
+מַשְׁכַּנְתָּא|machkanta|nom|gage, hypothèque
+שׁוֹלֵחַ|cholèah|verbe|il envoie
+מְשַׁלֵּחַ|mechalèah|verbe|il envoie, il renvoie
+מְשַׁלְּחִין|mechalhin|verbe|on envoie
+וַיִּשְׁלַח|vayichlah|verbe|il envoya
+שַׁדְּרֵיהּ|chaderè|verbe|il l’a envoyé
+שׁוּרוֹת|chourot|nom|rangées, lignes
+חַיִיס|hayès|verbe|il a pitié, il ménage
+חָסָה|hassa|verbe|elle a pitié, elle ménage
+הִזָּה|hiza|verbe|il a aspergé
+שְׁחוֹרִים|chehorim|adjectif|noirs
+הוֹלְכִין|holkhin|verbe|ils vont
+יְהַלֵּךְ|yehalèkh|verbe|il marchera
+אַפֵּיקְתֵּיהּ|apèktè|verbe|tu l’as fait sortir, tu l’as déduit
+מַפְּקָא|mapka|verbe|elle fait sortir, elle exclut
+יָבוֹאוּ|yavoou|verbe|ils viendront
+אָתֵינָא|atèna|verbe|je viens
+כִּסָּהוּ|kissahou|verbe|il l’a couvert
+מְמוּנֶּה|memounè|nom|préposé, responsable
+מָהוּל|mahoul|adjectif|circoncis
+מָל|mal|verbe|il a circoncis
+נִימּוֹל|nimol|verbe|il est circoncis
+בִּתְּךָ|bitekha|nom|ta fille
+יַעֲנֶה|yaanè|verbe|il répondra
+מָדִי|madi|nom|Mède
+שִׁינָּנָא|chinana|nom|esprit aiguisé|Nom affectueux donné par Chemouel à Rav Yehouda.
+מִתְנַדְּבִין|mitnadvin|verbe|on offre volontairement
+חַגָּא|Haga|nom propre|Haga / fête
+נִיהֲלַהּ|nihala|pronom|à elle
+נִיהֲלַן|nihalan|pronom|à nous
+יִרְבּוּ|yirbou|verbe|ils se multiplieront
+רִיבְּתָה|ribeta|verbe|elle a étendu, elle a inclus
+נִתְרַבָּה|nitraba|verbe|il a été inclus / il s’est accru
+אַרְיֵה|aryè|nom|lion
+כְּנַעֲנִית|kenaanit|adjectif|cananéenne|שִׁפְחָה כְּנַעֲנִית : servante non juive.
+מִשְׁתַּמֶּרֶת|michtamèret|verbe|elle est gardée
+יוֹצֵאת|yotsèt|verbe|elle sort
+יוֹצְאֵי|yotsè|nom|ceux qui sortent de|יוֹצְאֵי צָבָא : ceux qui partent à la guerre.
+לְהוֹצִיאָהּ|lehotsia|verbe|la faire sortir
+מוֹצִיאָה|motsia|verbe|elle fait sortir
+אוֹמְרָהּ|omera|verbe|il la dit
+אָמְרִין|amrin|verbe|ils disent
+קָאָמְרָה|kaamra|verbe|elle dit
+לֵימְרוּ|lèmrou|verbe|qu’ils disent
+צָפוֹנָה|tsafona|adverbe|vers le nord
+מוֹדְדִין|modedin|verbe|on mesure
+לְהִתְעַשֵּׂר|lehitassèr|verbe|être soumis à la dîme
+מְעַשֵּׂר|meassèr|verbe|il prélève la dîme
+עִישּׂוּר|issour|nom|dixième, prélèvement du dixième
+אַיְילוֹנִית|aylonit|nom|femme stérile de naissance (sans signes de puberté)
+לְהַעֲבִיר|lehaavir|verbe|faire passer, enlever
+הֶעֱבִיר|hèèvir|verbe|il a fait passer, il a enlevé
+יַעֲבֹר|yaavor|verbe|il passera
+עוֹבְרֵי|overè|nom|ceux qui transgressent, ceux qui passent
+וַלְדֵי|valdè|nom|les petits de
+תֵּלֵד|tèlèd|verbe|elle enfantera
+רֵיקָם|rèkam|adverbe|les mains vides
+וֶושֶׁט|vèchet|nom|œsophage
+עֲטָרָה|atara|nom|couronne / bordure
+מוֹסְרִין|mosrin|verbe|on remet, on confie
+חֲסִידִים|hassidim|nom|hommes pieux
+חַסְדּוֹ|hasdo|nom|sa bonté
+אוּמְצָא|oumtsa|nom|morceau de viande
+סוֹבֵב|sovèv|nom|rebord autour de l’autel / il entoure
+עֲוֹנוֹ|avono|nom|sa faute
+עֲוֹנוֹתָיו|avonotav|nom|ses fautes
+טָרְחִינַן|tarhinan|verbe|nous prenons la peine
+טִירְחָא|tirha|nom|peine, effort
+אַבְנֵט|avnèt|nom|ceinture (du Cohen)
+אַבְנֵטוֹ|avnèto|nom|sa ceinture (du Cohen)
+לֵיאָרֵס|lèarès|verbe|se fiancer
+מְאוֹרֶסֶת|meorèsset|adjectif|fiancée
+אָרוּס|arous|nom|fiancé
+נִכְרְתָה|nikhreta|verbe|elle sera retranchée
+חוֹמַת|homat|nom|la muraille de
+מֵיפַר|mèfar|verbe|annuler (un vœu)
+מַתְּנַת|matenat|nom|le don de
+קְהַל|kehal|nom|l’assemblée de
+זָכֵי|zakhè|verbe|il acquiert, il gagne
+זְכוּתָא|zekhouta|nom|mérite
+בְּחַיֶּיהָ|behayéha|expression|de son vivant (à elle)
+תִּקַּח|tikah|verbe|tu prendras
+יִקְחוּ|yikhou|verbe|ils prendront
+לְקָחָהּ|lekaha|verbe|il l’a achetée, il l’a prise
+מִקָּחוֹ|mikaho|nom|son achat
+בַּג|Bag|nom propre|Bag|בֶּן בַּג בַּג : Ben Bag Bag, Sage de la Michna.
+אִמֶּךָ|imékha|nom|ta mère
+וְשׁוּב|vechouv|adverbe|et encore, de nouveau
+יָשׁוּב|yachouv|verbe|il reviendra
+הָשֵׁב|hachèv|verbe|rends ! rendre
+תְּהִי|tehi|verbe|elle sera / vérifie !
+בִּילָּה|bila|nom|mélange (de la farine et de l’huile)
+מַחֲנֵה|mahanè|nom|le camp de
+בְּרִיתִי|beriti|nom|mon alliance
+יוֹרְשָׁהּ|yorecha|verbe|il hérite d’elle
+יוֹרְשָׁיו|yorchav|nom|ses héritiers
+יָרֵית|yarèt|verbe|il hérite
+תִּקְעוּ|tikou|verbe|sonnez !
+כַּרְעֵיהּ|karè|nom|ses jambes, ses pieds
+כַּרְעָא|kara|nom|patte, pied (d’un meuble)
+כַּרְעֵי|karè|nom|pieds, pattes
+שְׁמָרִים|chemarim|nom|lie (du vin)
+פְּרִיָּה|periya|nom|fécondité|פְּרִיָּה וּרְבִיָּה : le devoir d’avoir des enfants.
+פִּרְיוֹ|piryo|nom|son fruit
+נִשְׁבְּרָה|nichbera|verbe|elle s’est brisée
+נִשְׁבַּר|nichbar|verbe|il s’est brisé
+תְּבָרָא|tavra|nom|cassure, contradiction
+פְּלִשְׁתִּים|Pelichtim|nom propre|les Philistins
+רׇחְבּוֹ|rohbo|nom|sa largeur
+רוֹחַב|rohav|nom|largeur
+כֹּחָן|kohan|nom|leur force, leur droit
+טַיָּיעָא|tayaa|nom|marchand arabe
+יָאִיר|Yaïr|nom propre|Yaïr
+אַפּוֹתֵיקֵי|apotèkè|nom|bien désigné en garantie d’une dette, hypothèque
+רָמָה|rama|adjectif|haute, levée
+רָם|ram|adjectif|haut, élevé
+הוּרְמוּ|hourmou|verbe|ils ont été prélevés
+אֲחֻזָּתוֹ אֲחוּזָּתוֹ|ahouzato|nom|sa propriété de famille
+מְגָרֵשׁ|megarèch|verbe|il divorce, il renvoie
+לְגָרְשָׁהּ|legarcha|verbe|divorcer d’elle
+טָבְלָה|tavla|verbe|elle s’est immergée
+לִטְבּוֹל|litbol|verbe|s’immerger, tremper
+מְלֶאכֶת|melèkhet|nom|le travail de
+מְבַקְּשִׁין|mevakchin|verbe|ils demandent, ils cherchent
+מְטַלְטֵל|metaltèl|verbe|il déplace
+לְטַלְטְלוֹ|letaltelo|verbe|le déplacer
+לְטַלְטְלָהּ|letaltela|verbe|la déplacer
+לְטַלְטוֹלֵי|letaltolè|verbe|déplacer
+מִטַּלְטְלֵי|mitaltelè|nom|biens meubles
+מְקַרְקְעֵי|mekarkeè|nom|biens immobiliers, terres
+עֲשֶׂרֶת|assèret|nombre|dix (de)
+עָשׂוֹר|assor|nombre|le dixième jour
+סְנַפִּיר|senapir|nom|nageoire
+תַּשְׁמִישְׁתָּא|tachmichta|nom|usage, relation conjugale
+תּוּתֵי|toutè|préposition|sous
+בַּטּוֹלֵי|batolè|verbe|annuler
+מְבַטֵּיל|mevatèl|verbe|il annule
+בָּטְלִי|batlè|verbe|ils sont annulés
+בְּטֵלָה בְּטֵילָה|betèla|adjectif|annulée, nulle
+בִּטּוּל|bitoul|nom|annulation
+לְבַטָּלָה|levatala|expression|en vain, pour rien
+לְאִיחַלּוֹפֵי|leihalofè|verbe|être confondu avec
+מִיחַלַּף|mihalaf|verbe|il est confondu avec
+מוּחְלֶפֶת|mouhlèfet|adjectif|inversée|מוּחְלֶפֶת הַשִּׁיטָה : les avis sont à inverser.
+יַחֲלִיפֶנּוּ|yahalifènou|verbe|il l’échangera
+חוּלְשָׁא|houlcha|nom|faiblesse
+נְפִישִׁי|nefichè|adjectif|nombreux
+עֲגָלִים|agalim|nom|veaux
+עֲגָלָה|agala|nom|chariot
+זוּגָא|zouga|nom|paire, couple
+כַּסְפָּא|kaspa|nom|argent
+עַזָּה|Aza|nom propre|Aza (Gaza)
+סוֹלֶת|solet|nom|fleur de farine
+יִתְכַּוֵּין|yitkavèn|verbe|il aura l’intention
+כִּוֵּון|kivèn|verbe|il a visé, il a eu l’intention
+סוּסִים|soussim|nom|chevaux
+אֶשְׁתֶּה|èchtè|verbe|je boirai
+תִּשְׁתֶּה|tichtè|verbe|tu boiras
+שְׁתִיָּה|chetiya|nom|fait de boire, boisson
+מַעֲרִיכִין|maarikhin|verbe|on estime
+עֶרְכְּךָ|èrkekha|nom|ton estimation
+הִרְהוּר|hirhour|nom|pensée
+אֶמְשׁוֹל|èmchol|verbe|je donnerai une parabole
+צַמְרוֹ|tsamro|nom|sa laine
+נוֹעֵל|noèl|verbe|il ferme (à clé)
+חֲלָלִים|halalim|nom|morts, tués / prêtres disqualifiés par leur naissance
+נָעַץ|naats|verbe|il a planté, il a enfoncé
+חֲבִילֵי|havilè|nom|les paquets de
+טִבְעָא|tiva|nom|nature / pièce de monnaie
+לָסוּךְ|lassoukh|verbe|enduire (d’huile)
+נִיתּוּחַ|nitouah|nom|découpage (de l’offrande)
+מְצָרֵף|metsarèf|verbe|il réunit, il additionne
+הַתְרָאַת|hatraat|nom|l’avertissement de|הַתְרָאַת סָפֵק : avertissement donné dans le doute.
+חׇפְנָיו|hofnav|nom|ses deux poignées
+עֵירְבָה|èreva|verbe|elle a fait un érouv, elle a mêlé
+פְּרוֹסְבּוּל|prozboul|nom|acte de Hillel qui évite l’annulation des dettes la septième année
+קְרוֹבָיו|kerovav|nom|ses proches parents
+יֶשְׁנָהּ|yechna|expression|elle existe, elle est
+רַחֲבָה|Rahava|nom propre|Rahava|Sage de Poumbedita.
+שְׂעָרֵי|searè|nom|orge
+מַעְיָין|maayan|nom|source
+יִשָּׁפֵךְ|yichafèkh|verbe|il sera versé
+יִשְׁפּוֹךְ|yichpokh|verbe|il versera
+לֵיתָא|lèta|expression|il n’est pas, ce n’est pas exact
+גָּיֵיז|gayèz|verbe|il tond, il coupe
+גִּיזָּה|guiza|nom|tonte, laine tondue
+פַּשְׁטַהּ|pachta|verbe|il l’a résolue (la question)
+עָבָה|ava|adjectif|épaisse
+רַבָּךְ|rabakh|nom|ton maître
+הִקְדִּים|hikdim|verbe|il a devancé, il a fait passer avant
+לְהַקְדִּים|lehakdim|verbe|devancer, faire passer avant
+קֵדְמָה|kèdma|adverbe|vers l’est
+מַעֲשֶׂיהָ|maasséha|nom|ses actes (à elle)
+מַעֲשֵׂיהֶם|maassèhem|nom|leurs actes
+מַעֲשִׂים|maassim|nom|actes, faits
+תְּמִימָה|temima|adjectif|sans défaut, entière
+תְּמִימִין|temimin|adjectif|sans défaut
+תַּמָּה|tama|adjectif|sans défaut, inoffensive
+תּוּמּוֹ|toumo|nom|son innocence|לְפִי תּוּמּוֹ : en toute innocence, sans arrière-pensée.
+מוֹקְמַתְּ|mokmat|verbe|tu établis (que le cas est)
+אוֹקְמַהּ|okma|verbe|il l’a établie, il l’a expliquée
+לוֹקְמַהּ|lokma|verbe|qu’il l’explique
+וְאוֹקִימְנָא|veokimna|verbe|et nous avons établi (que le cas est)
+מְקוּשָּׁר|mekouchar|adjectif|noué, attaché
+קֵן|kèn|nom|nid / paire d’oiseaux (offrande)
+מוֹכְחָא|mokha|verbe|elle est évidente, elle prouve
+מוֹכִיחִין|mokhihin|verbe|ils prouvent
+וַיָּקׇם|vayakom|verbe|il se leva
+לְפוּם|lefoum|expression|selon, à la mesure de
+פּוּמֵּיהּ|poumè|nom|sa bouche
+מִשְׁפַּחַת|michpahat|nom|la famille de
+יִתְרוֹ|Yitro|nom propre|Yitro (Jéthro)
+לְבָבֶךָ|levavékha|nom|ton cœur
+לְבַבְכֶם|levavkhem|nom|votre cœur
+שׁוּמָּן|chouman|nom|graisse (permise)
+צוֹרִי|tsori|nom|de Tyr, tyrien
+יַנִּיחַ|yaniah|verbe|il posera, il laissera
+הִנִּיחוֹ|hiniho|verbe|il l’a posé, il l’a laissé
+הוּנְּחָה|hounha|verbe|elle a été posée
+מְנוּחָה|menouha|nom|repos
+לָבוּשׁ|lavouch|adjectif|habillé
+יִלְבַּשׁ|yilbach|verbe|il s’habillera de
+לְבַשֵּׁל|levachèl|verbe|cuire
+שְׁבָט|Chevat|nom|Chevat (mois)
+תַּמּוּז|Tamouz|nom|Tamouz (mois)
+יְבָרֵךְ|yevarèkh|verbe|il bénira
+מְבָרְכִינַן|mevarkhinan|verbe|nous bénissons
+דּוֹרוֹ|doro|nom|sa génération
+טָרֵיף|tarèf|adjectif|non cacher (pour cause de lésion) / il saisit
+מֵאֵלֶיהָ|mèèléha|expression|d’elle-même
+אֵלִי|èli|nom|mon Dieu
+קַפָּר|Kapar|nom propre|Kapar|רַבִּי אֶלְעָזָר הַקַּפָּר : Rabbi Elazar HaKapar.
+זוּטְרֵי|zoutrè|adjectif|petits
+זוּטֵי|zoutè|adjectif|petits
+קַשְׁיָין|kachyan|adjectif|difficiles, contradictoires
+קָשִׁין|kachin|adjectif|durs, difficiles
+קָשׁוּ|kachou|verbe|ils sont durs, mauvais (pour) / ils se contredisent
+הוֹגֶן|hoguèn|adjectif|convenable
+קַנְסוּהּ|kansouh|verbe|ils lui ont imposé une amende
+קְנַסוּ|kenassou|verbe|ils ont imposé une amende
+קָנְסִינַן|kansinan|verbe|nous imposons une amende
+עֲשִׁירִים|achirim|adjectif|riches
+יִפָּדוּ|yipadou|verbe|ils seront rachetés
+פָּדוּי|padouï|adjectif|racheté
+לִפְדּוֹתָהּ|lifdota|verbe|la racheter
+הׇפְדֵּה|hofdè|verbe|être rachetée
+שָׁגַג|chagag|verbe|il a agi par erreur
+שִׁגְגָתוֹ|chigagato|nom|son erreur, sa faute involontaire
+מְזִידִין|mezidin|verbe|ils agissent volontairement
+לִסְתּוֹר|listor|verbe|contredire / démolir
+נִסְתְּרָה|nistera|verbe|elle s’est isolée (avec un homme)
+סְתָרִים|setarim|nom|lieux cachés|בֵּית הַסְּתָרִים : replis cachés du corps.
+סֵתֶר|sètèr|nom|secret, cachette
+הִתְקַבַּלְתִּי|hitkabalti|verbe|j’ai reçu
+קַיבְּלַהּ|kaybela|verbe|il l’a reçue, il l’a acceptée
+מַחְזֶקֶת|mahzèket|verbe|elle contient / elle tient
+אַחְזֵיק|ahzèk|verbe|il a pris possession, il a tenu
+יִחְיֶה|yihyè|verbe|il vivra
+תְּחִיַּית|tehiyat|nom|la résurrection de|תְּחִיַּית הַמֵּתִים : la résurrection des morts.
+נְטָעוֹ|netao|verbe|il l’a planté
+אִשְׁתְּךָ|ichtekha|nom|ta femme
+נְשׁוֹתֵיהֶן|nechotèhen|nom|leurs femmes
+חֶפְצֵי|hèftsè|nom|les objets de
+יִצְרוֹ|yitsro|nom|son penchant (au mal)
+יְצִירָה|yetsira|nom|création, formation
+שְׁנוֹתָיו|chenotav|nom|ses années
+תַּרְתֵּין|tartèn|nombre|deux
+תּוֹפֵס|tofès|verbe|il saisit, il prend effet
+תָּפַשְׂתָּ|tafasta|verbe|tu as saisi|תָּפַשְׂתָּ מְרוּבָּה לֹא תָּפַשְׂתָּ : qui trop embrasse mal étreint.
+מַתְפֵּיס|matpis|verbe|il rattache (un vœu à un autre)
+כִּיתָּנָא|kitana|nom|lin
+בּוּכְרָא|boukhra|nom|premier-né
+נְפָשֹׁת|nefachot|nom|âmes, personnes
+נְחוֹשֶׁת|nehochet|nom|cuivre, bronze
+לִקְצוֹר|liktsor|verbe|moissonner
+מִגַּוַּאי|migavaï|adverbe|de l’intérieur
+מֵאַבָּרַאי|mèabaraï|adverbe|de l’extérieur
+אַבָּרַאי|abaraï|adverbe|dehors
+רַבּוֹת|rabot|adjectif|nombreuses
+כְּווֹתִי|kevati|préposition|comme moi
+כָּמוֹךָ|kamokha|préposition|comme toi
+כָּמוֹהוּ|kamohou|préposition|comme lui
+כְּמוֹתָהּ|kemota|préposition|comme elle
+מְסַלְּקִינַן|messalkinan|verbe|nous écartons, nous dédommageons
+מְסַלֵּק|messalèk|verbe|il écarte, il retire
+סִילּוּק|silouk|nom|retrait, fait d’enlever
+נְסָכָא|naskha|nom|lingot d’argent
+צִידֵּי|tsidè|nom|les côtés de
+דַּרְגֵּשׁ|dargèch|nom|petit lit, tabouret de lit
+בְּגַוַּיְיהוּ|begavayehou|expression|parmi eux, en eux
+בְּגַוַּהּ|begava|expression|en elle, à l’intérieur
+גּוּמּוֹת|goumot|nom|creux, trous
+גּוּמָּא|gouma|nom|creux, trou
+כְּרָמִים|keramim|nom|vignobles
+מַלְקִין|malkin|verbe|on donne les coups (de fouet)
+מִילְקָא|milka|verbe|recevoir les coups
+צִנְעָא|tsina|nom|discrétion|בְּצִנְעָא : en privé.
+בְּנוֹתָיו|benotav|nom|ses filles
+רָצִין|ratsin|verbe|ils courent
+שֻׁלְחָנוֹ שׁוּלְחָנוֹ|choulhano|nom|sa table
+יַרְקָא|yarka|nom|légume, verdure
+יָרוֹק|yarok|adjectif|vert, jaune
+דָּת|dat|nom|loi, religion
+יָמֶיךָ|yamékha|nom|tes jours
+עֲבִידְתָּא|avidta|nom|travail, affaire
+עוֹלָתוֹ|olato|nom|son holocauste
+עֹלֹתֶיךָ|olotékha|nom|tes holocaustes
+אוֹפִין|ofin|verbe|on cuit (au four)
+תֵאָפֶה תֵּאָפֶה|tèafè|verbe|elle sera cuite (au four)
+סוּכָּתוֹ|soukato|nom|sa souka
+לְמִינֵהוּ|leminèhou|expression|selon son espèce
+קוֹרְעוֹ|korèo|verbe|il le déchire
+לְחָיַיִן|lehayayin|nom|poteaux (à l’entrée d’une ruelle)
+פַּסֵּי|passè|nom|les planches de
+פַּסִּין|passin|nom|planches, pans de mur
+קְנָאוֹת|kenaot|nom|jalousies|מִנְחַת קְנָאוֹת : offrande de la femme soupçonnée.
+זְקֵנֶיךָ|zekènékha|nom|tes Anciens
+זִקְנָה|zikna|nom|vieillesse
+דֻּומְיָא|doumya|expression|semblable à|דֻּומְיָא דְּ : à l’image de.
+דּוֹמָה|doma|adjectif|semblable
+מֵתֵי|mètè|nom|les morts de
+לְהַחֲמִיר|lehahamir|verbe|être rigoureux
+חִסָּרוֹן|hissaron|nom|manque
+חֲסֵירָה|hassèra|verbe|il lui manque (à elle)
+לְשַׁקֵּר|lechakèr|verbe|mentir
+בָּתְרָיְיתָא|batrayeta|adjectif|dernière
+דְּלָתוֹת|delatot|nom|portes
+קְדוֹשִׁים|kedochim|adjectif|saints
+לְשַׁנּוֹיֵי|lechanoyè|verbe|répondre (à une objection) / modifier
+שָׁנֵי|chanè|verbe|il est différent / il a répondu
+שִׁינָּה|china|verbe|il a changé, il a modifié
+שִׁינָּיו|chinav|nom|ses dents
+מְשׁוּנֶּה|mechounè|adjectif|inhabituel, différent
+מְשׁוּנָּה|mechouna|adjectif|inhabituelle|מִיתָה מְשׁוּנָּה : mort violente.
+נֶאֱסָר|nèèssar|verbe|il est devenu interdit
+אָסְרִי|asrè|verbe|ils interdisent
+לְאוֹסְרָהּ|leossera|verbe|l’interdire
+מִיתַּסְרָא|mitasra|verbe|elle devient interdite
+פָּגוּם|pagoum|adjectif|abîmé, ébréché
+תִּתְּנוּ|titenou|verbe|vous donnerez
+תִּתְּנִי|titeni|verbe|tu donneras (à une femme)
+נָתַתָּ|natata|verbe|tu as donné
+נְתָנָהּ|netana|verbe|il l’a donnée
+יוּתַּן|youtan|verbe|il sera donné
+יַהֲבַהּ|yahava|verbe|il l’a donnée
+לַעֲשׂוֹתוֹ|laassoto|verbe|le faire
+לַעֲשׂוֹתָהּ|laassota|verbe|la faire
+תַּעֲשׂוּ|taassou|verbe|vous ferez
+וַעֲשִׂיתֶם|vaassitem|verbe|vous ferez
+חוּקָּה|houka|nom|loi, décret
+לְהוֹדִיעַ|lehodia|verbe|faire savoir
+חֲבֵירָיו|havèrav|nom|ses compagnons
+חֲבֵירַי|havèraï|nom|mes compagnons
+חַבְרִין|havrin|nom|notre compagnon
+יְמַעֵט|yemaèt|verbe|il diminuera
+מְמַעֲטִין|memaatin|verbe|ils diminuent, ils excluent
+נַפְשַׁיְיהוּ|nafchayehou|pronom|eux-mêmes
+אֲבוֹתֶיךָ|avotékha|nom|tes ancêtres
+רֵיחַיִם|rèhayim|nom|moulin, meules
+וַיִּבֶן|vayivèn|verbe|il construisit
+תַּעֲרוֹבֶת|taarovet|nom|mélange
+רְשָׁעָה|rechaa|adjectif|méchante
+חִלְקִיָּה|Hilkiya|nom propre|Hilkiya
+פְּנַאי|penaï|nom|temps libre, loisir
+פִּיקֵּחַ|pikèah|adjectif|qui entend et parle, sensé
+שׁוֹרְךָ|chorekha|nom|ton bœuf
+שִׂמְחַת|simhat|nom|la joie de
+שָׂמֵחַ|samèah|adjectif|joyeux
+שָׂשׂוֹן|sasson|nom|joie / Sasson (nom)
+שְׂחוֹק|sehok|nom|rire, jeu
+גּוּפִין|goufin|nom|corps, entités distinctes
+נָגְעוּ|nagou|verbe|ils ont touché
+הִזְהִיר|hizhir|verbe|il a averti, il a interdit
+תַּגָּר|tagar|nom|marchand
+קַשׁ|kach|nom|paille, chaume
+חֲצָאִין|hatsain|nom|moitiés
+רָאוּהוּ|raouhou|verbe|ils l’ont vu
+רְאִיתֶם|reitem|verbe|vous avez vu
+עֵדֶר|èdèr|nom|troupeau
+עֲדָרִים|adarim|nom|troupeaux
+תָּשִׂים|tassim|verbe|tu mettras
+מֵשִׂים|mèssim|verbe|il met, il fait
+יָקוֹץ|yakots|verbe|il coupera
+מִשֶּׁחָרַב|michéharav|expression|depuis que (le Temple) a été détruit
+דְּרוֹר|deror|nom|liberté
+וּשְׁמַרְתֶּם|ouchemartem|verbe|vous garderez
+עוֹבְדִין|ovdin|verbe|ils servent, ils travaillent
+נֶעֱבָד|nèèvad|adjectif|(animal) qui a été adoré
+עֲבָדָיו|avadav|nom|ses serviteurs, ses esclaves
+עַבְדֵּיהּ|avdè|nom|son esclave
+עַבְדְּךָ עַבְדֶּךָ|avdekha|nom|ton serviteur
+חֲמִירָא|hamira|adjectif|rigoureux, grave / levain
+קַטְלַהּ|katla|verbe|il l’a tuée
+מוּבְחָר|mouvhar|adjectif|choisi, le meilleur
+יִיבּוּם|yiboum|nom|lévirat (mariage avec la veuve du frère)
+סַנְחֵרִיב|Sanhèriv|nom propre|Sanhèriv (Sennachérib)
+יִסָּקֵל|yissakèl|verbe|il sera lapidé
+אֵיתָן|ètan|nom|puissant, ancien / Ètan (nom)
+תּוּנָא|touna|expression|notre (Tanna)|תַּנָּא תּוּנָא : notre Tanna a enseigné.
+מָמוֹנָן|mamonan|nom|leur argent, leurs biens
+נִתְיָיאֲשׁוּ|nityaachou|verbe|ils ont renoncé (à retrouver l’objet)
+עַצְמוֹתָיו|atsmotav|nom|ses os
+קַרְנַיִם|karnayim|nom|cornes
+חֲלָבִים|halavim|nom|graisses (interdites)
+יְמָנִית|yemanit|adjectif|droite
+פָּרוּץ|parouts|adjectif|ouvert, percé d’une brèche
+נִפְרְצָה|nifretsa|verbe|une brèche s’y est ouverte
+יֹאשִׁיָּהוּ|Yochiyahou|nom propre|Yochiyahou (Josias)
+יְשַׁעְיָהוּ|Yechayahou|nom propre|Yechayahou (Isaïe)
+אִישְׁתְּבַע|ichteva|verbe|il a juré
+נִשְׁבַּעְתִּי|nichbati|verbe|j’ai juré
+יִיחוּד|yihoud|nom|fait de s’isoler (homme et femme)
+מְיוּחָדִין|meyouhadin|adjectif|particuliers, réservés
+מִנְיָינָא מִנְיָנָא|minyana|nom|nombre, compte
+מְנוּיָו|menouyav|nom|ceux qui se sont inscrits pour lui (le sacrifice de Pessah)
+לֵיוַאי|Lèvaï|nom propre|Lèvaï
+וַיְצַו|vaytsav|verbe|il ordonna
+יְצַוֶּה|yetsavè|verbe|il ordonnera
+אָסוֹן|asson|nom|accident mortel
+לֵילַף|lèlaf|verbe|que l’on déduise, qu’il apprenne
+מוּל|moul|préposition|face à, en face de
+צוֹמֶת|tsomet|nom|jonction (des tendons)|צוֹמֶת הַגִּידִין : la jonction des tendons de la patte.
+חוּטֵי|houtè|nom|fils (à tisser)
+אָבִיב|aviv|nom|printemps, épis nouveaux
+כִּינּוּיֵי|kinouyè|nom|les formules de substitution de
+הַגְרָלָה|hagrala|nom|tirage au sort
+שְׁלֵמָה שְׁלֵימָה|chelèma|adjectif|entière, complète
+שְׁלָמָיו|chelamav|nom|ses sacrifices de paix
+מְעַלְּיָיתָא|mealyeta|adjectif|excellente, bonne
+מְעַלּוּ|mealou|adjectif|ils sont bons (pour)
+מְעוּלָּה|meoula|adjectif|excellente, de premier choix
+מִטּוֹת|mitot|nom|lits
+מַטֵּה|matè|nom|bâton de, tribu de / il fait pencher
+תָּלָה|tala|verbe|il a suspendu, il a fait dépendre
+לִתְלוֹת|litlot|verbe|suspendre, faire dépendre
+דָּרֵי|darè|verbe|ils habitent / aire de battage|בֵּי דָרֵי : l’aire de battage.
+דִּירַת|dirat|nom|l’habitation de
+פְּדָא|Peda|nom propre|Peda|בַּר פְּדָא : Bar Peda, Sage de la Guémara.
+מַכְרִיז|makhriz|verbe|il proclame
+הַכְרָזָה|hakhraza|nom|proclamation, annonce
+כָּלוּ|kalou|verbe|ils sont terminés, ils ont disparu
+חוֹלִי|holi|nom|maladie
+פְּרָטָא|perata|nom|cas particulier, détail
+פַּרְטָא|Parta|nom propre|Parta|רַבִּי אֶלְעָזָר בֶּן פַּרְטָא : Rabbi Elazar ben Parta.
+סְגָן|segan|nom|adjoint (du Grand Prêtre)
+גְפָנִים גְּפָנִים|guefanim|nom|vignes
+מַצִּיל|matsil|verbe|il sauve
+שָׁתוּ|chatou|verbe|ils ont bu
+יְרֵיכוֹ|yerèkho|nom|sa cuisse|יוֹצְאֵי יְרֵיכוֹ : ses descendants.
+פָּנֶיךָ|panékha|nom|ton visage
+מַעֲמִיד|maamid|verbe|il place, il fait tenir debout
+חַטֹּאתָם|hatotam|nom|leur faute
+פּוֹרֵעַ|porèa|verbe|il paie (une dette) / il laisse pousser ses cheveux
+פָּרַעְתִּי|parati|verbe|j’ai payé
+פְּרַעְתִּיךָ|peratikha|verbe|je t’ai payé
+שַׁלֵּים|chalèm|verbe|paie ! / il a payé
+מִשְׁתַּלֵּם|michtalèm|verbe|il est payé
+מְהֵרָה|mehèra|adverbe|vite, bientôt
+הוֹתִירוּ|hotirou|verbe|ils ont laissé un reste
+תָּפֵל|tafèl|adjectif|accessoire, fade
+קִיּוּם|kiyoum|nom|confirmation, maintien
+פְּנִימִיּוֹת|penimiyot|adjectif|intérieures
+יְבֵשִׁין|yevèchin|adjectif|secs
+נִשְׁבָּה|nichba|verbe|il a été fait prisonnier
+מְגַדְּלִין|megadlin|verbe|on élève (des bêtes)
+לְגַדֵּל|legadèl|verbe|élever, faire pousser
+מְקוֹרֶה|mekorè|adjectif|couvert d’un toit
+עָמוֹק|amok|adjectif|profond
+מְשַׁמְּתִינַן|mechamtinan|verbe|nous mettons au ban
+שְׂמֹאלוֹ|semolo|nom|sa gauche
+מְדַבֶּרֶת|medabèret|verbe|elle parle
+דִּבְּרוּ|diberou|verbe|ils ont parlé
+סַכַּנְתָּא|sakanta|nom|danger
+מְסוּכֶּנֶת|messoukènet|adjectif|en danger (bête mourante)
+יוֹמֵיהּ|yomè|nom|son jour
+יְתֵירוֹת|yetèrot|adjectif|en surplus, superflues
+מְשָׁשָׁא|mechacha|nom|consistance, réalité
+הִמָּצֵא|himatsè|verbe|être trouvé
+דֵּעוֹת|dèot|nom|avis, connaissances
+מִצְוָתוֹ|mitsvato|nom|sa règle, son commandement|כְּמִצְוָתוֹ : comme il doit être fait.
+מַרְאִית|marit|nom|apparence|מַרְאִית הָעַיִן : ce qui peut prêter à soupçon.
+מִינַּיְיכוּ|minayekhou|pronom|de vous
+זוּהֲמָא|zouhama|nom|saleté, souillure
+גּוּרְיוֹן|Gouryon|nom propre|Gouryon
+אַגּוּדָּא|agouda|nom|rive (du fleuve)
+מִנֵּיהּ|minè|pronom|de lui
+חוֹזָאֵי|Hozaè|nom propre|Bè Hozaè (Khouzistan)|Région à l’est de la Babylonie.
+חוֹזָאָה|hozaa|adjectif|originaire de Bè Hozaè
+מַגְבֵּי|magbè|verbe|il fait percevoir (un paiement)
+תּוֹסִיף|tossif|verbe|tu ajouteras
+פּוֹל|pol|nom|fève
+מוּפְלָא|moufla|adjectif|distingué, éminent / qui s’exprime clairement (dans un vœu)
+אִיתְחֲזִי|itehazi|verbe|il a été vu, il est devenu apte
+מִיחֲזֵי|mihzè|verbe|il paraît, il a l’air
+סְחוֹר|sehor|adverbe|fais le tour !|סְחוֹר סְחוֹר : « fais un détour » (n’approche pas de la vigne, dit-on au nazir).
+רִיפּוּי|ripouï|nom|soins, guérison
+אֲרָזִים|arazim|nom|cèdres
+חָב|hav|verbe|il doit, il est responsable
+אַזֵּיק|azèk|verbe|il a causé un dommage
+הֶזֵּיקָא|hèzèka|nom|dommage
+נְזָקָיו|nezakav|nom|les dommages qu’il cause
+לָאיֵי|laïè|expression|en vérité, certes
+פֵּיאָה|pèa|nom|perruque / coin (du champ, de la tête)
+לוֹט|Lot|nom propre|Lot
+לְכַבּוֹת|lekhabot|verbe|éteindre
+פְּרִישָׁה|pericha|nom|séparation
+מַאֲכִילָתָהּ|maakhilata|verbe|il lui donne le droit de manger (la terouma)
+מַאֲכִיל|maakhil|verbe|il donne à manger
+מַאֲכוֹלֶת|maakholet|nom|pou
+אָכֵילְנָא|akhèlna|verbe|je mange, je jouis (d’un champ)
+קָאָכֵיל|kaakhèl|verbe|il mange
+מִיכַל|Mikhal|nom propre|Mikhal|Fille du roi Saül.
+שֶׁבֵּינוֹ|chèbèno|expression|qui est entre lui et|שֶׁבֵּינוֹ לְבֵינָהּ : entre lui et elle.
+מַרְאֵה|marè|nom|l’aspect de
+כְּתוֹבוּ|ketovou|verbe|écrivez !
+יִכְתְּבוּ|yikhtevou|verbe|ils écriront
+כַּתְבֵיהּ|katvè|verbe|il l’a écrit
+כָּתְבִי|katvè|verbe|ils écrivent
+לִיכָּתֵב|likatèv|verbe|être écrit
+הִפִּילָה|hipila|verbe|elle a fait tomber / elle a fait une fausse couche
+יִפּוֹל|yipol|verbe|il tombera
+שִׁדְרָה|chidra|nom|colonne vertébrale
+רְצוּפִין|retsoufin|adjectif|consécutifs, à la suite
+לִישָּׁאֵל|lichaèl|verbe|être interrogé / demander l’annulation de son vœu
+יִשְׁאַל|yichal|verbe|il demandera
+שְׁאֵילַת|cheèlat|nom|la demande de|שְׁאֵילַת שָׁלוֹם : le fait de saluer.
+פְּלָנְיָא|pelanya|nom|un tel
+עַכְבָּר|akhbar|nom|souris
+שְׂפַת|sefat|nom|le bord de, la langue de
+הוֹלָכַת|holakhat|nom|le transport de, le fait de porter
+כְּשֵׁירִין|kechèrin|adjectif|aptes, valables
+לִשְׁעָתָהּ|lichata|expression|sur le moment, à son heure
+אוֹתְךָ|otekha|pronom|toi (complément)
+מוֹעֲדֵי|moadè|nom|les fêtes de
+מוֹעֲדוֹ|moado|nom|son temps fixé
+עִתּוֹ|ito|nom|son temps
+אֲדֹנִי|adoni|nom|mon maître
+שׁוֹבָךְ|chovakh|nom|colombier
+אֲשָׁמוֹת|achamot|nom|sacrifices de culpabilité
+מַפְקִיר|mafkir|verbe|il renonce à la propriété
+לֶתֶךְ|lètèkh|nom|lètekh (mesure de quinze séa)
+תִּימְנִי|Timni|nom propre|HaTimni|שִׁמְעוֹן הַתִּימְנִי : Chimon HaTimni, Sage de la Michna.
+יָתְהוֹן|yathon|pronom|eux (complément)
+בִּגְלַל|biglal|préposition|à cause de
+תְּנָאֵיהּ|tenaè|nom|sa condition
+עוֹנִי|oni|nom|pauvreté, misère
+בַּדִּים|badim|nom|poutres du pressoir / toiles de lin|בֵּית הַבַּדִּים : le pressoir à olives.
+שֵׁרֵבְיָא|Chèrèvya|nom propre|Chèrèvya
+נׇכְרִיּוֹת|nokhriyot|adjectif|étrangères, non-juives
+מֵיקֵל|mèkèl|verbe|il est indulgent
+קוֹלוֹת|kolot|nom|bruits, voix
+בְּאֵר|beèr|nom|puits
+מָאתַן|matan|nombre|deux cents
+הֶיכֵּר|hèkèr|nom|signe distinctif
+לַחְלוֹץ|lahlots|verbe|accomplir la halitsa
+חֲלוֹץ|halots|verbe|accomplis la halitsa !
+מַשְׂכִּיר|maskir|verbe|il donne en location
+יַעַמְדוּ|yaamdou|verbe|ils se tiendront debout
+וַיַּעֲמֹד|vayaamod|verbe|il se tint debout
+מוֹדֵינָא|modèna|verbe|je reconnais, j’admets
+עֵר|èr|adjectif|éveillé
+לְמִיגְזַר|lemigzar|verbe|décréter (une interdiction)
+נִגְזוֹר|nigzor|verbe|décrétons (une interdiction)
+אִיבּוּד|iboud|nom|perte, ruine
+גַּבָּךְ|gabakh|préposition|chez toi
+גַּבָּן|gaban|préposition|chez nous
+גַּבֵּיהֶן|gabèhen|nom|leur dos|עַל גַּבֵּיהֶן : sur eux.
+נְיָיר|neyar|nom|papier, papyrus
+אִלְעָא|Ila|nom propre|Ila
+יָפִין|yafin|adjectif|beaux, bons
+יָאֵי|yaè|adjectif|beau, belle
+יִפָּה|yipa|verbe|il a renforcé, il a avantagé
+נַסְבַהּ|nasva|verbe|il l’a prise, il l’a mentionnée
+מַמְרֵא|Mamrè|nom propre|Mamrè / rebelle (Sage)
+תִּשָּׂרֵף|tissarèf|verbe|elle sera brûlée
+שְׂרֵיפַת|serèfat|nom|le fait de brûler
+טְלָאִים|telaïm|nom|agneaux
+קָפַץ|kafats|verbe|il a sauté
+שׇׁפְכָה|chofkha|nom|canal du membre viril|כְּרוּת שׇׁפְכָה : homme mutilé (Dt 23, 2).
+חֲמוּהּ|hamouh|nom|son beau-père
+סִיכּוּךְ|sikoukh|nom|toiture de la souka
+חוּמְשָׁא|houmcha|nom|cinquième (ajouté au paiement)
+חֲמִישִׁית|hamichit|nombre|cinquième
+זוֹנוֹת|zonot|nom|prostituées
+גַּל|gal|nom|tas (de pierres) / vague
+אֶשְׁכּוֹל|èchkol|nom|grappe
+אוֹרֶז|orèz|nom|riz
+רְעָבוֹן|reavon|nom|famine
+הִלְכָתָן|hilkhatan|nom|leur règle|כְּהִלְכָתָן : selon leur règle.
+כּוֹנְסִין|konsin|verbe|on rassemble, on fait entrer
+גִּיסוֹ|guisso|nom|son beau-frère (mari de la sœur de sa femme)
+חִיגֵּר|higuèr|adjectif|boiteux
+אוֹיְבִים|oyevim|nom|ennemis
+מִתְיָירֵא|mityarè|verbe|il craint
+כְּסוּתוֹ|kessouto|nom|son vêtement
+יְחִיאֵל|Yehièl|nom propre|Yehièl
+שְׁלִיחוּתַיְיהוּ|chelihoutayehou|nom|leur mission|שְׁלִיחוּתַיְיהוּ קָא עָבְדִינַן : nous agissons en leur nom.
+הַלְוֵינִי|halvèni|verbe|prête-moi !
+הִלְוִיתַנִי|hilvitani|verbe|tu m’as prêté
+מוּמָר|moumar|nom|renégat, transgresseur habituel
+סְחִיטָה|sehita|nom|fait de presser, d’essorer
+אַגּוּמְרֵי|agoumrè|expression|sur des braises
+אוֹנְסוֹ|onso|nom|son cas de force majeure
+מוֹאָבִי|moavi|nom|Moabite
+עַמּוֹנִית|amonit|nom|Ammonite (femme)
+אַלְיָה|alya|nom|queue grasse (du mouton)
+מוּכַּת|moukat|adjectif|frappée de, blessée par|מוּכַּת עֵץ : femme blessée par un morceau de bois.
+אַלְמְנַת|almenat|nom|la veuve de
+מְשַׁהִין|machhin|verbe|on fait attendre, on garde
+לְשַׁהוֹת|lichehot|verbe|attendre, tarder
+שָׁהָה|chaha|verbe|il est resté, il a tardé
+זִכְרֵי|zikhrè|nom|les mâles de
+צְלָפְחָד|Tselofhad|nom propre|Tselofhad|Ses cinq filles obtinrent d’hériter (Nb 27).
+דִּיקְלֵי|diklè|nom|palmiers
+סִדְרָן|sidran|nom|leur ordre|כְּסִדְרָן : dans l’ordre.
+אֶרְחַץ|èrhats|verbe|je me laverai
+גְּרֵידָא|guerèda|adjectif|seul, simplement
+הֲוֵינָא|havèna|verbe|j’étais, je suis
+בְּרִיאָה|beria|adjectif|en bonne santé / création
+פָּרוֹת|parot|nom|vaches
+יִקָּבֵר|yikavèr|verbe|il sera enterré
+גַּמָּדָא|Gamda|nom propre|Gamda
+עָגוֹל|agol|adjectif|rond
+זָרִים|zarim|nom|non-prêtres, étrangers
+וְזָבַחְתָּ|vezavahta|verbe|tu abattras (rituellement)
+אַשְׁכְּחִינְהוּ|achkehinhou|verbe|il les a trouvés
+אִישְׁתְּכַח|ichtekah|verbe|il se trouve, il a été trouvé
+זִיז|ziz|nom|saillie, poutre qui dépasse
+דְּבֵילָה|devèla|nom|gâteau de figues sèches
+מִיפְּטַר|miftar|verbe|être dispensé, être quitte
+שְׁנִיָּיה|cheniya|nombre|deuxième
+עֲדָשִׁים|adachim|nom|lentilles
+מְסַיְּיעָא|messayea|verbe|elle appuie (son avis)
+אֶצְלִי|ètsli|préposition|chez moi
+בַּעְלִיךְ|balikh|nom|ton mari
+חָבוּשׁ|havouch|adjectif|emprisonné / bandé
+תִּרְעֶה|tirè|verbe|elle paîtra
+רוֹעֵי|roè|nom|les bergers de
+אֲלֶכְּסַנְדְּרִי|Alekhsandri|nom propre|Alekhsandri
+מַטְבְּחַיָּא|matbehaya|nom|abattoir|בֵּית מַטְבְּחַיָּא : l’abattoir.
+אִיקְּפַד|ikpad|verbe|il s’est fâché
+הָרוֹבֵעַ|harovèa|verbe|celui qui a une relation avec un animal
+לְכַתֵּף|lekhatèf|verbe|porter sur l’épaule
+תַּרְגִּימוּ|targuimou|verbe|ils ont interprété
+נַחְשׁוֹן|Nahchon|nom propre|Nahchon
+גִּידִין|guidin|nom|tendons, nerfs
+דּוֹרוֹן|doron|nom|cadeau
+חַסְפָּא|haspa|nom|tesson, argile
+נְגִיחָה|neguiha|nom|coup de corne
+קָמֵיעַ|kamèa|nom|amulette
+קַלְתָּהּ|kalta|nom|son panier (à elle)
+בְּנֵיכֶם|benèkhem|nom|vos fils
+מַפְקַע|mafka|verbe|il annule, il fait sortir (d’une obligation)
+אִיתְּרַע|itera|verbe|il a été affaibli, il lui est arrivé un défaut
+אֵירַע|èra|verbe|il est arrivé (un événement)
+קִימְעָא|kima|adverbe|un peu|קִימְעָא קִימְעָא : petit à petit.
+חוּרְבָּה|hourba|nom|ruine
+יֵיבָא|Yèva|nom propre|Yèva
+לִצְבּוֹעַ|litsboa|verbe|teindre
+בְּרוֹנָא|Berona|nom propre|Berona
+אוֹתְבֵיהּ|otvè|verbe|il lui a objecté
+מוֹתְבִינַן|motvinan|verbe|nous objectons, nous faisons asseoir
+נָיֵים|nayèm|verbe|il dort
+מוֹרִין|morin|verbe|on enseigne (la règle)
+הוֹרָאָה|horaa|nom|enseignement, décision de loi
+הוֹרָאַת|horaat|nom|l’enseignement de|הוֹרָאַת שָׁעָה : décision exceptionnelle, pour un temps.
+מֵעֶיהָ|mèéha|nom|ses entrailles (à elle)
+חָגָב|hagav|nom|sauterelle
+אַכְסַנְיָא|akhsanya|nom|auberge, hôte de passage
+לִפְנֵיהֶן|lifnèhen|préposition|devant eux
+שׁוּעָל|choual|nom|renard / Choual (nom)
+כַּפְרָן|kafran|nom|menteur, celui qui nie
+מַפְסֶקֶת|mafsèket|verbe|elle sépare, elle interrompt
+גָּזִית|gazit|nom|pierre de taille|לִשְׁכַּת הַגָּזִית : siège du Sanhédrin, au Temple.
+זָרְחָה|zarha|verbe|elle a brillé, elle est apparue
+אִילְמָלֵא|ilmalè|conjonction|si, si ce n’était
+רַעֲוָא|raava|nom|volonté|יְהֵא רַעֲוָא : que ce soit Sa volonté.
+קוֹרֶט|korèt|nom|goutte, grain
+הַגְרוֹנְיָא|Hagronya|nom propre|Hagronya|Ville de Babylonie.
+שְׁרוּיִין|cherouyin|adjectif|trempés / qui résident, plongés dans
+יִדְחֶה|yidhè|verbe|il repousse, il passe avant
+נִדְחִין|nidhin|verbe|ils sont repoussés
+דָּחוּי|dahouï|adjectif|repoussé, écarté
+קְלוּטָה|kelouta|adjectif|absorbée (par l’air), considérée comme posée
+הֲטָבָה|hatava|nom|arrangement, entretien (des lampes) / bienfait
+חוֹטֶם|hotèm|nom|nez
+הֵאִיר|hèir|verbe|il a éclairé, il a fait jour
+יֶחֱטָא|yèhèta|verbe|il péchera
+מַרְצֵעַ|martsèa|nom|poinçon (pour percer l’oreille de l’esclave)
+אֲבוּדִימִי|Avoudimi|nom propre|Avoudimi
+פְּדָרִים|pedarim|nom|graisses (des offrandes)
+שׁוֹמְרוֹ|chomero|nom|son gardien
+יְגַלֵּחוּ|yegalèhou|verbe|ils raseront
+חוֹרְגוֹ|horego|nom|son beau-fils (fils du conjoint)
+שִׁיטָה|chita|nom|ligne / avis, méthode
+מְעָרֶה|mearè|verbe|il verse, il transvase
+פִּטְרֵי|pitrè|nom|les premiers-nés de
+מוּטָּל|moutal|adjectif|posé, imposé
+פַּרְנָסָתוֹ|parnassato|nom|sa subsistance
+שַׁבּוּר|Chabour|nom propre|Chabour|שַׁבּוּר מַלְכָּא : le roi de Perse Chapour ; aussi un surnom de Chemouel.
+בָּאגֵי|baguè|nom|champs, vallées
+מַעֲרָבִי|maaravi|adjectif|occidental
+מְחִיצְתָּא|mehitsta|nom|cloison
+נִמְחָק|nimhak|verbe|il est effacé
+חוֹתֵם|hotèm|verbe|il conclut (la bénédiction), il scelle
+חָתֵים|hatèm|verbe|il signe
+בְּרִיבִּי|beribi|nom|fils de maître, grand Sage (titre)
+תַּחְזוֹר|tahzor|verbe|elle reviendra, tu reviendras
+תָּלִין|talin|verbe|tu garderas toute la nuit|בַּל תָּלִין : interdit de retarder le salaire de l’ouvrier.
+גֵּירֵי|guèrè|nom|convertis
+מַתֶּרֶת|matèret|verbe|elle rend permis
+נִיתָּר|nitar|verbe|il devient permis
+חַמִּימֵי|hamimè|adjectif|chauds
+אַסְבְּרַהּ|asbera|verbe|il l’a expliquée, je te l’expliquerai
+בִּקְעָה|bika|nom|vallée, plaine
+מִשְׁרָה|michra|nom|bassin où trempe le lin / trempage
+כִחֵשׁ כִּחֵשׁ|kihèch|verbe|il a nié, il a menti
+רָאשֵׁיהֶן|rachèhen|nom|leurs têtes
+רֵאשִׁית|rèchit|nom|commencement, prémices|רֵאשִׁית הַגֵּז : la première tonte, donnée au Cohen.
+קֹהֶלֶת|Kohèlet|nom propre|Kohèlet (l’Ecclésiaste)
+אַהַאי|ahaï|expression|sur ce… là, à propos de celui-ci
+מִיפָּרְשָׁא|mifarcha|verbe|elle est expliquée
+פֵּירְשׁוּ|pèrchou|verbe|ils ont expliqué / ils se sont séparés
+טִפְחַיִים|tif-hayim|nom|deux palmes (largeurs de main)
+פְּרִיטֵי|peritè|nom|petites pièces
+מְעוֹת|meot|nom|pièces, argent
+הִילֵּל|Hilèl|nom propre|Hilèl (Hillel)
+סוּמָּקָא|soumaka|adjectif|rouge
+אֶלְיָקִים|Èlyakim|nom propre|Èlyakim
+קַבָּא|kaba|nom|un kav (mesure)
+לֵאָה|Lèa|nom propre|Lèa
+הֲזָמָה|hazama|nom|démenti des témoins (absents au moment des faits)
+סוֹד|sod|nom|secret
+מִקְלֶה|miklè|expression|אֵפֶר מִקְלֶה : cendre de bois brûlé
+מְרִיבָה|meriva|nom|dispute
+מַרְגָּנִיתָא|marganita|nom|perle, pierre précieuse
+גַּגּוֹת|gagot|nom|toits
+רָתַח|ratah|verbe|il s’est mis en colère, il bout
+מָרָא|mara|nom|maître, propriétaire / houe
+גָּרָב|garav|nom|cruche / gale
+לִקְרָאתוֹ|likrato|préposition|à sa rencontre
+מְסָאנֵי|messanè|nom|chaussures
+מוֹרִיד|morid|verbe|il fait descendre
+אַזְמְנֵיהּ|azmenè|verbe|il l’a invité, il l’a préparé
+רַגְלָהּ|ragla|nom|son pied (à elle)
+יְשָׁרִים|yecharim|adjectif|droits, justes
+אַשְּׁאָרָא|acheara|expression|sur le reste
+יִדְבַּק|yidbak|verbe|il collera, il restera attaché
+זָרִיז|zariz|adjectif|empressé, zélé
+לִיקֵּט|likèt|verbe|il a cueilli, il a ramassé
+נַרְגָּא|narga|nom|hache
+קִלְלַת|kilelat|nom|la malédiction de
+גּוֹזָלוֹת|gozalot|nom|oisillons
+מַשְׁכִּים|machkim|verbe|il se lève tôt
+שִׁיתּוּף|chitouf|nom|association (des cours d’une ruelle)
+מְאַחֲרִין|meaharin|verbe|on retarde
+זְאֵב|zeèv|nom|loup
+זְבִידָא|Zevida|nom propre|Zevida
+חִיוְיָא|hivya|nom|serpent
+גְּרִיוָא|geriva|nom|geriva (mesure d’une séa)
+מְאִיס|meis|adjectif|repoussant, répugnant
+אָרִיחַ|ariah|nom|demi-brique
+צִיבֵי|tsivè|nom|morceaux de bois
+אִשּׁוֹ|icho|nom|son feu
+מוּמוֹ|moumo|nom|son défaut
+הֶעֱלָן|hèèlan|verbe|il les a fait monter
+נוֹד|nod|nom|outre (de peau)
+רְגִילָה|reguila|adjectif|habituée, habituelle
+נִיחֹחַ|nihoah|nom|(odeur) agréable
+בָּהוּל|bahoul|adjectif|affolé, pressé
+שְׁכִיבָה|chekhiva|nom|fait d’être couché
+מַקֵּישׁ|makèch|verbe|il compare (dans le même verset) / il frappe
+פָּרַס|Paras|nom propre|la Perse
+אַחֶיךָ|ahékha|nom|tes frères
+קוֹמֵץ|komèts|verbe|il prend une poignée (de l’offrande)
+שַׁמּוּעַ|Chamoua|nom propre|Chamoua|רַבִּי אֶלְעָזָר בֶּן שַׁמּוּעַ : Rabbi Elazar ben Chamoua.
+שְׁטָרוֹ|chetaro|nom|son acte, son contrat
+מִילְּתֵיהּ|miltè|nom|sa parole
+גְּבוּל|guevoul|nom|frontière, territoire
+כָּבֵד|kavèd|nom|foie / lourd
+בּוֹרֵחַ|borèah|verbe|il s’enfuit
+וַיַּעַל|vayaal|verbe|il monta
+נַעֲרוּת|naarout|nom|état de jeune fille (douze ans)
+לְהַחְמִיץ|lehahmits|verbe|laisser lever, fermenter
+תַּמְצִית|tamtsit|nom|sang qui suinte (après le jet)
+נִגְזָל|nigzal|nom|la victime du vol
+שַׁקְלֵיהּ|chaklè|verbe|il l’a pris
+דַּעְתִּין|datin|nom|notre avis|סָלְקָא דַּעְתִּין : il nous viendrait à l’idée.
+# --- Fiches fausses données par rapprochement, rangs 7 000 à 11 000
+עַרְבֵי|arvè|nom|les veilles de
+שִׂמְלַאי|Simlaï|nom propre|Simlaï
+עַוִּירָא|Avira|nom propre|Avira
+חֶרֶשׂ|hèrès|nom|argile, poterie
+אִמָּן|iman|nom|leur mère
+אִימָּא|ima|nom|mère
+אִמִּי|imi|nom|ma mère
+הָוַיִין|havyin|verbe|ils sont, ils font (au total)
+קְנֵי|kenè|verbe|il a acquis / roseaux
+בְּרִי|beri|nom|mon fils / certain
+לַחְמָהּ|lahma|nom|son pain
+חֲרוּפָה|haroufa|adjectif|promise (à un homme)|שִׁפְחָה חֲרוּפָה : servante fiancée (Lv 19, 20).
+עֵרֶב|èrèv|nom|fil de trame / mélange
+סוֹפָן|sofan|nom|leur fin
+שָׂרֵי|sarè|nom|les chefs de
+בִּשְׂרָא|bisra|nom|viande, chair
+לַעַז|laaz|nom|langue étrangère / médisance
+מִגְרָשׁ|migrach|nom|terrain libre autour d’une ville
+מֶחְצָה|mèhtsa|nom|moitié
+כַּפָּיו|kapav|nom|ses mains
+סוֹתֵם|sotèm|verbe|il bouche, il ferme
+עוֹרֶף|orèf|nom|nuque
+צְרָכָיו|tserakhav|nom|ses besoins
+מִקְפָּה|mikpa|nom|bouillie épaisse
+רָעָה|raa|adjectif|mauvaise / mal, malheur
+הַעֲבָרָה|haavara|nom|fait de faire passer, transport
+נִיר|nir|nom|terre labourée
+כְּנִיסָה|kenissa|nom|entrée
+בָּרָא|bara|verbe|il a créé
+דְּמוּת|demout|nom|ressemblance, image
+יֶשְׁנָן|yechnan|expression|ils sont, ils existent
+לַהֲרוֹג|laharog|verbe|tuer
+אֲרִיכָא|arikha|adjectif|long, grand
+וְלָדָן|veladan|nom|leurs petits
+שֶׁבֶת|chèvèt|nom|chômage (indemnité pour le travail perdu)
+עִוֵּר|ivèr|adjectif|aveugle
+כִּיתֵּי|kitè|nom|groupes
+קָנָה|kana|verbe|il a acquis, il a acheté
+מוֹסֵר|mossèr|verbe|il remet, il transmet
+חַמָּר|hamar|nom|ânier
+שְׁפָחוֹת|chefahot|nom|servantes
+קִלֵּל|kilèl|verbe|il a maudit
+צְנוֹן|tsenon|nom|radis
+בַּבְלִי|bavli|adjectif|babylonien
+לוּחוֹת|louhot|nom|tables (de la Loi), planches
+כְּפֵילָא|kefèla|nom|double (paiement du voleur)
+כְּפָרִים|kefarim|nom|villages
+אִתִּי|iti|préposition|avec moi
+אִתּוֹ|ito|préposition|avec lui
+מִקְנָה|mikna|nom|achat, acquisition
+פָּרַט|parat|verbe|il a détaillé, il a précisé
+עוֹקֵר|okèr|verbe|il arrache, il déracine
+שֶׁלֶמְיָא|Chèlemya|nom propre|Chèlemya
+קִבְרוֹ|kivro|nom|sa tombe
+דְּבָרֶיךָ|devarékha|nom|tes paroles
+דְּבָרֶיהָ|devaréha|nom|ses paroles (à elle)
+שַׁנִּין|chanin|verbe|nous avons répondu
+וַיַּעַן|vayaan|verbe|il répondit
+וָעֶד|vaèd|expression|et à jamais|לְעוֹלָם וָעֶד : pour toujours et à jamais.
+כָּפַר|kafar|verbe|il a nié
+בְּעַד|bead|préposition|pour, en faveur de
+חִזְקִיָּה|Hizkiya|nom propre|Hizkiya (le roi Ézéchias, ou un Sage de la Guémara)
+נְשִׂיאוּת|nessiout|nom|présidence / fait d’élever|נְשִׂיאוּת כַּפַּיִם : la bénédiction des Cohanim.
+חִילּוּף|hilouf|nom|échange, l’inverse
+רְאוּיוֹת|reouyot|adjectif|aptes, qui conviennent
+כָּבְתָה|kavta|verbe|elle s’est éteinte
+כְּפִירַת|kefirat|nom|la négation de, le fait de nier
+מְצוּוָּה מְצוֶּּוה|metsouvè|adjectif|commandé, tenu par le commandement
+בַּהֲדַן|bahadan|pronom|avec nous
+פָּסְקָה|paska|verbe|elle a cessé
+תִּבְּעֵי|tibaè|verbe|la question se pose|לָא תִּבְּעֵי לָךְ : là, ne pose pas la question (la réponse est claire).
+בָּאת|bat|verbe|tu es venue
+נוֹחַ|noah|adjectif|facile, agréable
+מָן|man|nom|manne / qui ?
+שִׁשִּׁית|chichit|nombre|sixième
+נַעֲלוֹ|naalo|nom|sa chaussure
+מִינִים|minim|nom|espèces / hérétiques
+רֶחֶם|rèhèm|nom|matrice, utérus
+נֶתֶר|nètèr|nom|natron (sorte de savon)
+גַּרְגֶּרֶת|garguèret|nom|trachée
+כּוֹפֶר|kofèr|nom|rançon
+אֲבָר|avar|nom|plomb
+הַבָּאָה הֲבָאָה|habaa, havaa|adjectif ou nom|qui vient, à venir (הַבָּאָה) / fait d’apporter (הֲבָאָה)
+אַחְוָה|ahva|nom|fraternité
+עֶבְרָה|èvra|nom|colère
+מִקְשָׁה|mikcha|nom|d’une seule pièce (la Ménora) / champ de courges
+מִקֶּרֶב|mikèrev|expression|du milieu de
+שַׁמֵּשׁ|chamèch|verbe|servir
+כְּלָלוֹת|kelalot|nom|règles générales
+כִּלְאֵי|kilè|nom|mélanges interdits de
+דַּעְתָּהּ|data|nom|son avis, sa pensée (à elle)
+רֹאשִׁי|rochi|nom|ma tête
+גֶּזֶל|guèzèl|nom|vol, objet volé
+צָרוֹתֵיהֶן|tsarotèhen|nom|leurs co-épouses
+פָּשַׁע|pacha|verbe|il a été négligent / il s’est révolté
+עוֹמֵד|omèd|adjectif|debout / il se tient
+אַבֵּי|abè|expression|sur, à (l’endroit de)
+סִיסִין|sissin|nom|sissin (plante médicinale)
+כְּדִי|kedi|expression|afin de / assez pour
+בִּכְדִי|bikhdi|expression|en vain, pour rien / dans le temps de
+שִׁשִּׁים|chichim|nombre|soixante
+אַאַרְעָא|aara|expression|sur la terre, par terre
+בְּרֵאשִׁית|berèchit|expression|au commencement / Berèchit (la Genèse)|מַעֲשֵׂה בְּרֵאשִׁית : l’œuvre de la Création.
+הַצַּד הַצָּד|hatsad|nom|le côté (הַצַּד) / celui qui capture un animal (הַצָּד)
+פֶּרַע|pèra|nom|chevelure qu’on laisse pousser (nazir)
+קֶרַע|kèra|nom|déchirure
+לִטְעוֹן|liton|verbe|réclamer, plaider
+הֶעֱרֵב|hèèrèv|nom|coucher (du soleil)|הֶעֱרֵב שֶׁמֶשׁ : le coucher du soleil, qui achève la purification.
 ` };
 });
