@@ -13,7 +13,7 @@
 //
 // Le jour est le jour CIVIL du lieu (minuit à minuit, dans son fuseau) ; le jour hébraïque commence au coucher la veille.
 // Arrondi à la minute : un moment « avant lequel il faut avoir fini » (fin de la Chéma, de la Tefila, bougies, coucher) est arrondi vers
-// le bas ; l'aube, la fin de Chabbat et Rabénou Tam sont arrondis vers le haut. Le Talit, le lever, Minha, le Plag, la fin des jeûnes et la
+// le bas ; l'aube et la fin de Chabbat sont arrondis vers le haut. Le Talit, le lever, Minha, le Plag, la fin des jeûnes, Rabénou Tam et la
 // sortie des étoiles sont arrondis à la minute la plus proche, comme dans CalJ, le calendrier de référence en France (relevés de Marseille,
 // 22 décembre, 21 juin et 22 juillet) : l'heure affichée peut alors précéder de 30 secondes au plus l'heure calculée (voir ROUNDING).
 // Contenu halakhique écrit à la main : **à relire par une personne compétente**. Testé dans tests/zmanimCore.test.js. Écran : js/app/zmanim.js.
@@ -313,7 +313,7 @@
     // Le sens d'arrondi de chaque horaire (voir l'en-tête) : prudence.
     var ROUNDING = {
         alot: 'ceil', misheyakir: 'round', netz: 'round', shemaMa: 'floor', shemaGra: 'floor', tefilaMa: 'floor', tefilaGra: 'floor',
-        chatzot: 'round', minchaGedola: 'round', minchaKetana: 'round', plag: 'round', plagMa: 'round', shemaNight: 'round', fastEnd: 'round', fastEndAv: 'ceil', shkia: 'floor', minchaLate: 'floor', tzeit: 'round', rabbenuTam: 'ceil',
+        chatzot: 'round', minchaGedola: 'round', minchaKetana: 'round', plag: 'round', plagMa: 'round', shemaNight: 'round', fastEnd: 'round', fastEndAv: 'ceil', shkia: 'floor', minchaLate: 'floor', tzeit: 'round', rabbenuTam: 'round',
         chatzotLayla: 'round', candles: 'floor', havdalah: 'ceil'
     };
     function rounded(z, key) { return roundMinute(z[key], ROUNDING[key] || 'round'); }

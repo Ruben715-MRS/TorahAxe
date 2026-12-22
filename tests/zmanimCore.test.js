@@ -195,3 +195,7 @@ test('jeûne du 17 Tamouz et Chabbat à Marseille, comme CalJ', () => {
     assert.strictEqual(time(7, 23, 'candles'), '20:52');
     assert.strictEqual(time(7, 24, 'havdalah'), '22:00');
 });
+
+test('Rabénou Tam du 26 décembre 2026 à Marseille, comme CalJ', () => {
+    assert.strictEqual(Z.formatTime(Z.rounded(Z.zmanim(MARSEILLE, 2026, 12, 26), 'rabbenuTam'), MARSEILLE.tz), '18:02');
+});
