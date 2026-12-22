@@ -157,6 +157,7 @@
     //    Chlochim, et toute autre combinaison de fêtes, ne sont pas calculés : l'application avertit (`moed`). À FAIRE RELIRE PAR UN RAV.
     //  - Le kaddich de onze mois se compte, au choix, depuis l'enterrement (par défaut) ou depuis le décès (`kaddishFrom`). La pose de la pierre tombale : la date est choisie par la personne
     //    (l'usage varie, souvent entre onze mois et un an) ; l'application ne fait que dire si le jour est un jour de cimetière.
+    var KADDISH_DAYS = 14;       // le rappel quotidien du kaddich est programmé sur deux semaines
     var MOED_IDS = ['rosh', 'kippour', 'souccot', 'chemini', 'pessah', 'chavouot'];
 
     // La date d'un jour fixe, n mois hébraïques plus tard (le même quantième ; le dernier jour du mois s'il n'existe pas). Les années embolismiques comptent leurs treize mois.
@@ -269,6 +270,49 @@
         return out.sort(function (a, b) { return a.fixed - b.fixed; });
     }
 
+    // --- Le kaddich en cours ------------------------------------------------------------------------------------------------------------------
+    // Où en est le kaddich d'un père ou d'une mère au jour fixe `today` : null (pas de kaddich : autre lien, avant l'enterrement, période finie), ou
+    //   { phase: 'kaddish', month (1 à 11), months: 11, end (dernier jour des onze mois), daysLeft }
+    //   { phase: 'pause', resume (jour de la reprise) }          la semaine sans kaddich (séfarades)
+    //   { phase: 'resume', end (la première Azkara), daysLeft }  la reprise jusqu'à la Azkara (séfarades)
+    // Le mois se compte comme la fin des onze mois : depuis l'enterrement, ou depuis le décès (`kaddishFrom`). Le kaddich ne commence jamais avant l'enterrement.
+    function kaddishStatus(item, today, o) {
+        if (!item || !item.parent) return null;
+        var m = mourning(item, o);
+        if (!m || today < m.burial) return null;
+        var step = {};
+        m.steps.forEach(function (s) { step[s.id] = s; });
+        if (!step.kaddish11) return null;
+        var end = step.kaddish11.fixed;
+        if (today <= end) {
+            var start = m.kaddishFrom === 'death' ? CY.hebrewToFixed(item.hebrew.year, item.hebrew.month, item.hebrew.day) : m.burial;
+            var month = 1;
+            while (month < 11 && addHebrewMonths(start, month) <= today) month++;
+            return { phase: 'kaddish', month: month, months: 11, end: end, daysLeft: end - today };
+        }
+        if (!step.pause || !step.azkara) return null;
+        if (today <= step.pause.end) return { phase: 'pause', resume: step.pause.end + 1 };
+        if (today <= step.azkara.fixed) return { phase: 'resume', end: step.azkara.fixed, daysLeft: step.azkara.fixed - today };
+        return null;
+    }
+
+    // L'instant du rappel quotidien du kaddich le jour civil `c`, à l'heure choisie (« HH:MM », heure du lieu) ; null s'il n'y en a pas ce jour-là. Jamais pendant Chabbat ni un jour de fête ;
+    // le vendredi et la veille d'une fête, une heure tombée après l'allumage est avancée à une heure avant le coucher du soleil. { at, fixed (le jour hébraïque du rappel) }.
+    function kaddishInstant(place, c, hhmm, zmanimOpts, israel) {
+        var hm = hhmm.split(':');
+        var at = Z.localToUtc(place.tz, c.year, c.month, c.day, Number(hm[0])) + Number(hm[1]) * 60000;
+        var fixed = fixedOfCivil(c);
+        var holy = function (f) { var r = cemeteryAvoid(f, israel); return r === 'shabbat' || r === 'yomtov'; };
+        var z = Z.zmanim(place, c.year, c.month, c.day, zmanimOpts);
+        var shkia = Z.rounded(z, 'shkia'), tzeit = Z.rounded(z, 'tzeit');
+        if (holy(fixed)) {
+            if (holy(fixed + 1) || tzeit === null || at < tzeit) return null;
+        } else if (holy(fixed + 1) && shkia !== null && at >= shkia - 30 * 60000) {
+            at = shkia - 60 * 60000;
+        }
+        return { at: at, fixed: shkia !== null && at >= shkia ? fixed + 1 : fixed };
+    }
+
     // --- Bar et bat-mitsva ---------------------------------------------------------------------------------------------------------------------
     // La bar-mitsva (13 ans) ou la bat-mitsva (12 ans) d'une naissance hébraïque `birth` : { age, year, fixed, civil, weekday, shabbat (le premier Chabbat à partir de ce jour, sans compter le jour si ce n'est pas un Chabbat) }.
     // `sex` : 'm' ou 'f'. Les mêmes règles que l'anniversaire de naissance (Adar, 30 'Hechvan, 30 Kislev).
@@ -291,7 +335,7 @@
     // --- Le registre ----------------------------------------------------------------------------------------------------------------------------
     // { v: 1, items: [{ id, type, name, hebrew: { day, month, year }, civil?: { year, month, day, after }, sex?, adar?, bothDays?, burial?: { year, month, day } (date civile de l'enterrement, Hazkara),
     //   parent? (un père ou une mère : kaddich et deuil de douze mois), kaddishFrom? ('death' : les onze mois de kaddich comptés depuis le décès ; sinon depuis l'enterrement),
-    //   stone? (date civile prévue pour la pose de la pierre tombale), remind: { eve, morning }, note? }], eveAt: 'shkia' | 'tzeit' }
+    //   stone? (date civile prévue pour la pose de la pierre tombale), kaddishAt? (« HH:MM » : le rappel quotidien du kaddich, pour un père ou une mère), remind: { eve, morning }, note? }], eveAt: 'shkia' | 'tzeit' }
     function emptyStore() { return { v: 1, items: [], eveAt: 'shkia' }; }
 
     function cleanItem(raw, i) {
@@ -308,7 +352,11 @@
         if (raw.type === 'hazkara') {
             var b = raw.burial;
             if (b && Number.isInteger(b.year) && Number.isInteger(b.month) && Number.isInteger(b.day) && HC.isSupportedGregorian(b.year, b.month, b.day)) item.burial = { year: b.year, month: b.month, day: b.day };
-            if (raw.parent === true) { item.parent = true; if (raw.kaddishFrom === 'death') item.kaddishFrom = 'death'; }
+            if (raw.parent === true) {
+                item.parent = true;
+                if (raw.kaddishFrom === 'death') item.kaddishFrom = 'death';
+                if (typeof raw.kaddishAt === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(raw.kaddishAt)) item.kaddishAt = raw.kaddishAt;
+            }
             var st = raw.stone;
             if (st && Number.isInteger(st.year) && Number.isInteger(st.month) && Number.isInteger(st.day) && HC.isSupportedGregorian(st.year, st.month, st.day)) item.stone = { year: st.year, month: st.month, day: st.day };
         }
@@ -395,11 +443,25 @@
                 if (t !== null && t > fromMs) out.push({ at: t, kind: 'personal', id: item.id, type: item.type, name: item.name, when: 'step', step: u.step.id, years: 0, time: t });
             });
         });
+        // Le rappel quotidien du kaddich, à l'heure choisie pour chaque père ou mère, sur 14 jours : un endeuillé qui n'ouvre pas l'application une semaine le reçoit encore.
+        var inIsrael = israel === undefined ? !!(Z.inIsrael && Z.inIsrael(place)) : !!israel;
+        s.items.forEach(function (item) {
+            if (!item.kaddishAt) return;
+            for (var n = 0; n <= KADDISH_DAYS; n++) {
+                var c = addDays(today, n);
+                var k = kaddishInstant(place, c, item.kaddishAt, zmanimOpts, inIsrael);
+                if (!k || k.at <= fromMs) continue;
+                var st = kaddishStatus(item, k.fixed, { rite: rite, israel: inIsrael });
+                if (!st || st.phase === 'pause') continue;
+                out.push({ at: k.at, kind: 'personal', id: item.id, type: item.type, name: item.name, when: 'kaddish', phase: st.phase, month: st.month, years: 0, time: k.at });
+            }
+        });
         return out.sort(function (a, b) { return a.at - b.at; });
     }
 
     // { title, body } d'un rappel. `tr(clé, params)` : la traduction (ui/fr.json, dates.rem_*) ; `term` : « Hazkara » ou « Yahrzeit » (le rite choisi).
     function describe(item, tr, term) {
+        if (item.when === 'kaddish') return { title: tr('dates.rem_kaddish_title', { name: item.name }), body: tr('dates.rem_kaddish_body_' + item.phase, { name: item.name, month: item.month, term: term }) };
         if (item.when === 'step') return { title: tr('dates.rem_step_' + item.step + '_title', { name: item.name }), body: tr('dates.rem_step_' + item.step + '_body', { name: item.name }) };
         var key = 'dates.rem_' + item.type + '_' + item.when;
         return { title: tr(key + '_title', { name: item.name, term: term }), body: tr(key + '_body', { name: item.name, years: item.years, term: term }) };
@@ -410,6 +472,6 @@
         hebrewOfCivil: hebrewOfCivil, monthDays: monthDays, isValidHebrew: isValidHebrew, resolve: resolve, daysIn: daysIn, occurrences: occurrences, next: next, upcoming: upcoming,
         barBatMitsva: barBatMitsva, parashaOfShabbat: parashaOfShabbat, emptyStore: emptyStore, normalizeStore: normalizeStore, addItem: addItem, updateItem: updateItem, removeItem: removeItem,
         plan: plan, describe: describe,
-        addHebrewMonths: addHebrewMonths, cemeteryAvoid: cemeteryAvoid, nextCemeteryDay: nextCemeteryDay, mourning: mourning, upcomingSteps: upcomingSteps
+        addHebrewMonths: addHebrewMonths, cemeteryAvoid: cemeteryAvoid, nextCemeteryDay: nextCemeteryDay, mourning: mourning, upcomingSteps: upcomingSteps, kaddishStatus: kaddishStatus
     };
 }));

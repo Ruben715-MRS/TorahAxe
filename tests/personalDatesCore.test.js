@@ -350,3 +350,61 @@ test('deuil : le kaddich depuis le décès ou l\'enterrement ; la pierre tombale
     assert.deepStrictEqual(stepOf(stone, 'stone').cemetery, { fixed: civ(2027, 7, 11), reason: 'shabbat', shifted: true });
     assert.strictEqual(P.mourning(mourner({ year: 2026, month: 12, day: 1 }, null, { stone: { year: 2027, month: 2, day: 31 } }), {}).steps.some(x => x.id === 'stone'), false);   // date impossible : écartée
 });
+
+// --- Le kaddich en cours et son rappel quotidien ------------------------------------------------------------------------------------------------
+const CIV = f => CY.fixedToGregorian(f);
+const parentOf = extra => mourner({ year: 2026, month: 2, day: 10 }, { year: 2026, month: 2, day: 12 }, Object.assign({ parent: true }, extra));
+
+test('kaddich en cours : le mois sur onze, la semaine sans kaddich, la reprise ; rien avant l\'enterrement, après, ni pour un autre lien', () => {
+    const item = parentOf(), o = { rite: 'sefarade' };
+    const m = P.mourning(item, o), end = stepOf(m, 'kaddish11').fixed, pause = stepOf(m, 'pause'), azkara = stepOf(m, 'azkara').fixed;
+    const at = f => P.kaddishStatus(item, f, o);
+    assert.strictEqual(at(m.burial - 1), null);
+    assert.deepStrictEqual(at(m.burial), { phase: 'kaddish', month: 1, months: 11, end: end, daysLeft: end - m.burial });
+    assert.strictEqual(at(P.addHebrewMonths(m.burial, 1) - 1).month, 1);
+    assert.strictEqual(at(P.addHebrewMonths(m.burial, 1)).month, 2);
+    assert.deepStrictEqual([at(end).month, at(end).daysLeft], [11, 0]);
+    assert.deepStrictEqual(at(end + 1), { phase: 'pause', resume: pause.end + 1 });
+    assert.deepStrictEqual(at(pause.end + 1), { phase: 'resume', end: azkara, daysLeft: azkara - pause.end - 1 });
+    assert.strictEqual(at(azkara).daysLeft, 0);
+    assert.strictEqual(at(azkara + 1), null);
+    assert.strictEqual(P.kaddishStatus(item, end + 1, { rite: 'ashkenaze' }), null);       // les ashkénazes s'arrêtent après onze mois
+    assert.strictEqual(P.kaddishStatus(mourner({ year: 2026, month: 2, day: 10 }, { year: 2026, month: 2, day: 12 }), m.burial, o), null);
+});
+
+test('rappel du kaddich : l\'heure n\'est gardée que pour un père ou une mère, et au bon format', () => {
+    assert.strictEqual(parentOf({ kaddishAt: '07:30' }).kaddishAt, '07:30');
+    assert.strictEqual(parentOf({ kaddishAt: '25:00' }).kaddishAt, undefined);
+    assert.strictEqual(mourner({ year: 2026, month: 2, day: 10 }, { year: 2026, month: 2, day: 12 }, { kaddishAt: '07:30' }).kaddishAt, undefined);
+});
+
+test('rappel du kaddich : chaque jour sur deux semaines, rien Chabbat, avancé le vendredi soir, indépendant des rappels de la date', () => {
+    // Mardi 15 décembre 2026, 8 h à Marseille ; les Chabbats sont les 19 et 26.
+    const item = mourner({ year: 2026, month: 12, day: 1 }, { year: 2026, month: 12, day: 2 }, { parent: true, kaddishAt: '18:00', remind: { eve: false, morning: false } });
+    const from = Date.parse('2026-12-15T08:00:00+01:00');
+    const list = P.plan({ items: [item] }, PLACE, {}, from, 7, 'sefarade', false).filter(r => r.when === 'kaddish');
+    const days = list.map(r => Z.civilDateOf(PLACE.tz, r.at).day);
+    assert.deepStrictEqual(days, [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]);   // le samedi à 18 h, Chabbat est sorti
+    // À 10 h, aucun rappel les Chabbats 19 et 26.
+    const morning = P.plan({ items: [Object.assign({}, item, { kaddishAt: '10:00' })] }, PLACE, {}, from, 7, 'sefarade', false);
+    assert.deepStrictEqual(morning.map(r => Z.civilDateOf(PLACE.tz, r.at).day), [15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 27, 28, 29]);
+    assert.strictEqual(list[0].at, Date.parse('2026-12-15T18:00:00+01:00'));
+    const friday = Z.zmanim(PLACE, 2026, 12, 18, {});
+    assert.strictEqual(list[3].at, Z.rounded(friday, 'shkia') - 60 * 60000);
+    assert.strictEqual(list[0].month, 1);
+    const text = P.describe(list[0], (k, p) => k + JSON.stringify(p), 'Hazkara');
+    assert.strictEqual(text.title, 'dates.rem_kaddish_title{"name":"X"}');
+    assert.match(text.body, /^dates\.rem_kaddish_body_kaddish.*"month":1/);
+});
+
+test('rappel du kaddich : le samedi soir après la sortie des étoiles, et rien pendant la semaine sans kaddich', () => {
+    const item = mourner({ year: 2026, month: 12, day: 1 }, { year: 2026, month: 12, day: 2 }, { parent: true, kaddishAt: '22:00', remind: { eve: false, morning: false } });
+    const list = P.plan({ items: [item] }, PLACE, {}, Date.parse('2026-12-18T08:00:00+01:00'), 7, 'sefarade', false);
+    const days = list.map(r => Z.civilDateOf(PLACE.tz, r.at).day);
+    assert.ok(days.includes(19));                         // Chabbat soir, après la sortie des étoiles
+    const m = P.mourning(item, { rite: 'sefarade' }), pause = stepOf(m, 'pause');
+    const c = CIV(pause.fixed + 1);
+    const during = P.plan({ items: [item] }, PLACE, {}, Date.UTC(c.year, c.month - 1, c.day, 6), 7, 'sefarade', false).filter(r => r.when === 'kaddish');
+    assert.ok(during.length > 0 && during.every(r => r.phase === 'resume' && r.at > Date.UTC(c.year, c.month - 1, c.day + 3)));
+});
+
