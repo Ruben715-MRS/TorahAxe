@@ -1,0 +1,84 @@
+# Dictionnaire du Talmud de TorahAxe : mots à vérifier
+
+> Document pour le développeur et le relecteur, jamais affiché dans l’application. État au 22 décembre 2026.
+
+Dans l’application, toucher un mot du Talmud ouvre une petite fiche avec sa traduction. Les fiches ont été rédigées par une intelligence artificielle, puis comparées en partie à Rachi, au Rachbam et au dictionnaire de Jastrow. Aucun rav ne les a encore relues.
+
+Pour chaque mot : la fiche est-elle juste ? Sinon, notez la traduction à mettre.
+
+## 1. Mots rares ou discutés
+
+Le sens dépend du commentateur, ou de l’identification d’une plante, d’un animal ou d’un objet.
+
+| N° | Mot | Passage | Fiche actuelle | Question | Réponse |
+|---:|---|---|---|---|---|
+| 1 | קָפָא | Pessahim 115b : צְרִיךְ לְשַׁקּוֹעֵיהּ בַּחֲרוֹסֶת, מִשּׁוּם קָפָא. דְּאִי סָלְקָא דַעְתָּךְ לָא צְרִיךְ | venin, substance nocive (de la laitue) ; ver (selon Rabbénou Hananel) | Rachi et le Rachbam : un venin (ארס) dans la sève. Rabbénou Hananel, cité par le Rachbam : un ver. Faut-il garder les deux ? | |
+| 2 | בָּאוָת | ‘Houlin 63a : תָּנוּ רַבָּנַן: ״תִּנְשֶׁמֶת״ בָּאוָת שֶׁבָּעוֹפוֹת. אַתָּה אוֹמֵר בָּאוָת שֶׁבָּעוֹפוֹת, | chouette (parmi les oiseaux) ; taupe (parmi les rampants) [Selon Rachi (‘Houlin 63a), pour le mot תִּנְשֶׁמֶת.] | Rachi : un oiseau qui crie la nuit (chouette) ; parmi les rampants, la taupe. Abbayé l’identifie au קִיפוֹף, que Rachi rapproche aussi de la chauve-souris. « Chouette » convient-il ? | |
+| 3 | רִיכְבָּא | Ketoubot 109b : הֲוָה עֲלַהּ רִיכְבָּא דְּדִיקְלֵי, אֲמַר לֵיהּ: אִי הֲוָה | rangée de palmiers entrelacés (araméen) | Rachi ici : une rangée de palmiers entés l’un sur l’autre. Rachi sur Bava Metsia 108b : des palmiers penchés et serrés, qui font clôture. Quelle formule retenir ? | |
+| 4 | מַחְווֹנִיתָא | Bava Batra 68a : מַאי ״סַנְטֵר״? הָכָא תַּרְגִּימוּ: בַּר מַחְווֹנִיתָא. שִׁמְעוֹן בֶּן אַבְטוּלְמוֹס אוֹמֵר: בָּאגֵי. | (l’homme) qui indique les limites des champs (araméen) [בַּר מַחְווֹנִיתָא : employé qui sait à qui appartient chaque champ (Rachbam, Bava Batra 68a).] | Rachbam : le serviteur qui indique les limites des champs. Rabbénou Hananel explique autrement סַנְטֵר : le garde de la ville. La fiche suit le Rachbam. | |
+| 5 | כֵּיפֵי | Horayot 12a : [דְּמָתָא מַחְסֵיָא לְמֵיכַל], מִכּוּתָּחָא דְּרָמֵי כֵּיפֵי. | pierres, rochers ; boucles d’oreilles, anneaux ; arches d’un pont (araméen) | Rachi : des pierres, que le koutah’ serait assez fort pour briser. Cette phrase est-elle bien rendue par « pierres » ? | |
+| 6 | כֵּיפֵי | Ketoubot 112a : רַבִּי אַבָּא מְנַשֵּׁק כֵּיפֵי דְעַכּוֹ. רַבִּי חֲנִינָא מְתַקֵּן מַתְקָלַיָּה. | pierres, rochers ; boucles d’oreilles, anneaux ; arches d’un pont (araméen) | Rachi donne deux avis : les coraux d’Acre, ou ses rochers. « Pierres, rochers » suffit-il ? | |
+| 7 | שׁוּתָא | Bava Kama 117a : הָהוּא שׁוּתָא דַּהֲווֹ מִנְּצוּ עֲלַהּ בֵּי תְרֵי. | parole, conversation ; vent du sud ; filet, piège ; jeunes pousses (araméen) | Rachi : un filet pour les poissons ou les bêtes. À confirmer face au sens courant, « parole ». | |
+| 8 | שׁוּתָא | Berakhot 36a : יִצְחָק: צָלָף נָטְעִי אִינָשֵׁי אַדַּעְתָּא דְשׁוּתָא, דִּקְלָא לָא נָטְעִי אִינָשֵׁי אַדַּעְתָּא | parole, conversation ; vent du sud ; filet, piège ; jeunes pousses (araméen) | Rachi : on plante le câprier pour ses feuilles et ses jeunes pousses. À confirmer. | |
+| 9 | כְּשׁוּתָא | Chabbat 139a : בְּנֵי בָּשְׁכָּר לְלֵוִי: כִּילָּה מַהוּ? כְּשׁוּתָא בְּכַרְמָא מַהוּ? מֵת בְּיוֹם טוֹב | cuscute ou houblon (plante à bière) (araméen) | Rachi : le houblon. Les dictionnaires disent plutôt la cuscute. Faut-il garder les deux ? | |
+| 10 | בַּרְקָא | Chabbat 67a : וְלִצְיְירִינְהוּ בַּחֲלָלָא דְבֵי צַוְּארָא בְּנִירָא בַּרְקָא. | éclair ; blanc, brillant ; taie sur l’œil (araméen) | Je lis « un fil blanc » (Jastrow). En Berakhot 59a, le même mot veut dire « éclair ». | |
+| 11 | בִּינִיתָא | Yoma 69b : בַּהֲדֵי דְּתַפְסוּהּ לֵיהּ אִשְׁתְּמִיט בִּינִיתָא מִמַּזְּיֵיא וּרְמָא קָלָא, וַאֲזַל קָלֵיהּ | petit poisson ; cheveu ; ver (araméen) | Rachi : un cheveu. Ailleurs, il traduit par « poisson » (Guittin 69b) et par « ver du chou » (Makot 16b). | |
+| 12 | סִיסִין | Guittin 69b : לְמֵיסַר – סִיסִין רַטִּיבָא בְּמַיָּא. לְמִישְׁרֵא – יַבִּישְׁתָּא | sissin (plante médicinale : le pouliot, selon Rachi) | Rachi : le pouliot (une menthe). L’identification est-elle sûre ? | |
+| 13 | הַרְסָנָא | Avoda Zara 38a : תַבְשִׁילִין, וְאִי עַבְדִינְהוּ גּוֹי כָּסָא דְּהַרְסָנָא — אָסוּר. | petits poissons frits à la farine (araméen) [כָּסָא דְּהַרְסָנָא : un plat de poissons hachés.] | Rachi : friture à la saumure, à la graisse de poisson et à la farine. La fiche doit-elle parler du poisson ou du plat ? | |
+| 14 | טַסְקָא | Guittin 78a : כְּקַלְתָּהּ״ – לְאֵיתוֹיֵי מַאי? לְאֵיתוֹיֵי טַסְקָא דְּאָכְלָה בַּהּ תַּמְרֵי. | impôt foncier ; panier ; convocation (טַסְקָא דְּהַזְמָנוּתָא) (araméen) | Je lis « un panier ». Rachi ne donne qu’un mot de vieux français (טשק"א). | |
+| 15 | טַסְקָא | Kidouchin 70b : שְׁיָאטֵיהּ דְּמָר הָכָא? אֲמַר לֵיהּ: טַסְקָא דְהַזְמָנוּתָא שַׁדַּר מָר אַבָּתְרַאי. אֲמַר | impôt foncier ; panier ; convocation (טַסְקָא דְּהַזְמָנוּתָא) (araméen) | Je lis « une convocation » au tribunal. Rachi ne commente pas le mot ici. | |
+| 16 | מַבָּרָא | ‘Houlin 95b : לְבֵי רַב חָנָן חַתְנֵיהּ, חֲזָא מַבָּרָא דְּקָאָתֵי לְאַפֵּיהּ, אֲמַר: מַבָּרָא קָאָתֵי | bac (pour traverser) ; passage, pont (araméen) | Rachi : le lieu où l’on traverse le fleuve. « Bac », « passage » ou « pont » ? | |
+| 17 | גַּמְדָּא | Beitsa 15a : בְּרֵיהּ דְּרַב יְהוֹשֻׁעַ: הַאי נַמְטָא גַּמְדָּא דְּנַרֶשׁ — שַׁרְיָא. | dur, raide (feutre) ; Gamda (nom d’un Sage ou d’un cours d’eau) | Rachi : un feutre raide. À distinguer du nom propre Gamda. | |
+| 18 | דָּרָא | Pessahim 56a : אָמַר רַב יְהוּדָה: מַיְיתֵי אָסָא דָּרָא וְשִׁיכְרָא דְּדַפְנָא וְקִימְחָא דִשְׂעָרֵי דִּרְמֵי | rangée, couche ; génération ; charge que porte un homme ; frais (myrte) (araméen) | Rachi : du myrte frais. Ailleurs, le mot veut dire « rangée » (Menahot 98b) ou « génération ». | |
+| 19 | אַהֲלָא | Nida 62a : בּוֹרִית. אָמַר רַב יְהוּדָה: זֶה אַהֲלָא. וְהָתַנְיָא: הַבּוֹרִית וְהָאָהָל! אֶלָּא מַאי | aloès ; plante à soude (araméen) | La baraïta parle de plantes à laver. L’aloès (sens donné par Rachi ailleurs) convient-il ici, ou plutôt une plante à soude ? | |
+| 20 | כּוּפְרָא | Bava Kama 59b : אֲמַר לְהוּ: הַאי מַאן דְּקַץ כּוּפְרָא, מַאי מְשַׁלֵּם? אֲמַרוּ לֵיהּ: מְשַׁלֵּם | rançon, dédommagement ; poix ; jeunes dattes (araméen) | Rachi, sur Pessahim 52b : les dattes encore petites. Est-ce aussi le sens ici (celui qui coupe un כּוּפְרָא) ? | |
+| 21 | פַּחִים | Bava Metsia 107b : הַכֹּל בִּידֵי שָׁמַיִם, חוּץ מִצִּנִּים פַּחִים. שֶׁנֶּאֱמַר: ״צִנִּים פַּחִים בְּדֶרֶךְ עִקֵּשׁ | pièges ; fièvres [צִנִּים פַּחִים : le froid et la chaleur (dont l’homme doit se garder).] | La fiche oppose le froid (צִנִּים) et la chaleur (פַּחִים). Rachi sur ce passage : « un froid qui souffle ». | |
+| 22 | לוּל | Pessahim 34a : רַבִּי יוֹחָנָן בֶּן בְּרוֹקָא אוֹמֵר: לוּל קָטָן הָיָה בֵּין כֶּבֶשׁ לַמִּזְבֵּחַ | lucarne d’escalier, puits (dans un étage) ; poulailler | Rachi : un creux ménagé dans le sol près de l’autel. La fiche dit « puits ». | |
+| 23 | אִיצְטְבָא | Chabbat 7a : רַבִּי זֵירָא אָמַר רַב יְהוּדָה: אִיצְטְבָא שֶׁלִּפְנֵי הָעַמּוּדִים נִידּוֹן כְּכַרְמְלִית. | banc, plate-forme, portique | Rachi parle d’une construction de pierre, ou de bois. « Banc », « plate-forme » ou « portique » ? | |
+
+## 2. Notions et formulations
+
+Le sens général est connu. C’est le choix des mots français qui est à valider.
+
+| N° | Mot | Passage | Fiche actuelle | Question | Réponse |
+|---:|---|---|---|---|---|
+| 24 | לְמֵיקַט | Nedarim 79a : מַאי לָאו בְּשׁוֹתֵק עַל מְנָת לְמֵיקַט? | taquiner, vexer (araméen) | Il se tait « pour la contrarier ». « Taquiner » est-il trop léger ? | |
+| 25 | שׁוּדָא | Ketoubot 85b : קְרוֹבִים, וּשְׁנֵיהֶם שְׁכֵנִים, וּשְׁנֵיהֶם חֲכָמִים? שׁוּדָא דְּדַיָּינֵי. | libre appréciation (araméen) [שׁוּדָא דְּדַיָּינֵי : à l’appréciation des juges.] | Rachi : le juge estime à qui le défunt voulait donner. D’autres comprennent un choix sans critère. « Libre appréciation » convient-il ? | |
+| 26 | דְּרָרָא | Bava Metsia 2b : אָמַר סוֹמְכוֹס – הֵיכָא דְּאִיכָּא דְּרָרָא דְמָמוֹנָא, אֲבָל הֵיכָא דְּלֵיכָּא דְּרָרָא | enjeu, lien (araméen) [דְּרָרָא דְמָמוֹנָא : un enjeu financier réel.] | Rachi : le risque d’une perte d’argent injuste. « Enjeu » est-il assez clair ? | |
+| 27 | סִימְפּוֹן | Ketoubot 57b : בַּר רַב יְהוּדָה אָמַר: מִשּׁוּם סִימְפּוֹן. | bronche, vaisseau ; clause d’annulation | Rachi : ce qui annule, donc un défaut découvert après coup, ou une quittance. La fiche dit « clause d’annulation ». | |
+| 28 | גִּילוֹ | Yevamot 120a : דְּאוֹרָיְיתָא. הָכָא, בְּשׁוּמָא מְצוּיָה בְּבֶן גִּילוֹ קָמִיפַּלְגִי. מָר סָבַר: שׁוּמָא מְצוּיָה | son âge, sa condition [בֶּן גִּילוֹ : né sous le même signe que lui.] | Rachi : né au même moment et sous le même astre. Ailleurs : de même âge. | |
+| 29 | עֶבְרָה | Bava Batra 10a : כְּתִיב: ״לֹא יוֹעִיל הוֹן בְּיוֹם עֶבְרָה, וּצְדָקָה תַּצִּיל מִמָּוֶת״, וּכְתִיב: ״לֹא | colère | Sens littéral : « colère ». La Guémara lit ici la Géhenne. Faut-il l’ajouter ? | |
+| 30 | תּוּרְפָּה | Pessahim 15a : אוֹמֵר: אִם הָיְתָה מוּנַּחַת בִּמְקוֹם הַתּוּרְפָּה, יַנִּיחֶנָּה בְּמָקוֹם הַמּוּצְנָע, וְאִם הָיְתָה | partie essentielle (du contrat) ; point faible, nudité | Un seul mot pour la partie essentielle d’un acte, le lieu exposé et la nudité. Les trois sens sont-ils bien rendus ? | |
+| 31 | מוּמָר | Érouvin 69a : אֵימָא, לָא קַשְׁיָא: כָּאן — בְּמוּמָר לְחַלֵּל שַׁבָּתוֹת בְּצִנְעָא, כָּאן — | renégat, transgresseur habituel ; échangé, mis à la place (offrande) | « Renégat » ou « transgresseur habituel » : lequel mettre en premier ? | |
+| 32 | מִינִים | Berakhot 12b : יְצִיאַת מִצְרַיִם, עוֹל מִצְוֹת, וְדַעַת מִינִים, הִרְהוּר עֲבֵירָה, וְהִרְהוּר עֲבוֹדָה זָרָה. | espèces ; hérétiques | « Hérétiques » : ce terme convient-il pour le grand public ? | |
+| 33 | בְּרֵירָה | Guittin 24b : קָא מַשְׁמַע לַן – דְּאֵין בְּרֵירָה. | choix [יֵשׁ בְּרֵירָה : principe selon lequel un choix ultérieur vaut rétroactivement.] | Vérifier la définition donnée du principe יֵשׁ בְּרֵירָה. | |
+| 34 | חִיבַּת | ‘Houlin 33a : דָּם לָא מִתַּכְשְׁרִי, (לִיתַּכְשְׁרִי) [לִיתַּכְשְׁרוּ] בְּחִיבַּת הַקֹּדֶשׁ! דְּקַיְימָא לַן חִיבַּת הַקֹּדֶשׁ | amour de, égards dus à [חִיבַּת הַקֹּדֶשׁ : la valeur accordée aux choses saintes.] | Vérifier l’explication de חִיבַּת הַקֹּדֶשׁ. | |
+| 35 | מוּפְלָא | Nida 46b : יַחֵל״ — מָה נַפְשָׁךְ: אִי מוּפְלָא סָמוּךְ לְאִישׁ דְּאוֹרָיְיתָא — מִילְקָא | distingué, éminent ; qui s’exprime clairement (dans un vœu) | « Distingué » ou « qui s’exprime clairement » (מוּפְלָא סָמוּךְ לְאִישׁ). | |
+| 36 | מִדְבָּרִיּוֹת | Beitsa 40a : הֵן בַּיָּיתוֹת — הַלָּנוֹת בָּעִיר. מִדְבָּרִיּוֹת — הַלָּנוֹת בָּאֲפָר. | (bêtes) du désert, qui restent dehors ; (mesures) du désert | Les Sages discutent de la définition : où ces bêtes passent la nuit, ou quand elles rentrent. | |
+| 37 | שִׁינָּנָא | Berakhot 36a : אֲמַר לֵיהּ שְׁמוּאֵל לְרַב יְהוּדָה: שִׁינָּנָא, כְּווֹתָךְ מִסְתַּבְּרָא, דְּהָא צְנוֹן סוֹפוֹ | esprit aiguisé [Nom affectueux donné par Chemouel à Rav Yehouda.] | « Esprit aiguisé ». On explique aussi ce surnom par de grandes dents. Le premier sens suffit-il ? | |
+
+## 3. Fiches corrigées, à confirmer
+
+Le sens de ce passage manquait, ou la fiche était fausse. Elle vient d’être corrigée.
+
+| N° | Mot | Passage | Fiche actuelle | Question | Réponse |
+|---:|---|---|---|---|---|
+| 38 | לֵירוֹת | Bava Batra 110a : אֵימָא: אִי אִיכָּא בֵּן – לֵירוֹת בֵּן, אִיכָּא בַּת – תֵּירוֹת | qu’il hérite (araméen) | Avant : tirer / éjaculer. | |
+| 39 | כִּילָּה | Zevahim 40a : אֶת הַקֹּדֶשׁ״ – אִם כִּיפֵּר כִּילָּה, וְאִם לֹא כִּיפֵּר לֹא כִּילָּה. | baldaquin, rideau de lit ; il a terminé (כִּלָּה) | Avant : seulement « baldaquin ». | |
+| 40 | מוּרְכָּב | Ketoubot 26a : תּוּמּוֹ, וְאָמַר: זְכוּרַנִי כְּשֶׁאֲנִי תִּינוֹק וּמוּרְכָּב עַל כְּתֵיפוֹ שֶׁל אַבָּא, וְהוֹצִיאוּנִי | porté (sur l’épaule) ; greffé | Avant : greffé, composé. | |
+| 41 | דָּרָא | Menahot 98b : אֶלָּא, מִי סָבְרַתְּ חַד דָּרָא הוּא?! תְּרֵי דָּרֵי נִינְהוּ! | rangée, couche ; génération ; charge que porte un homme ; frais (myrte) (araméen) | Avant : génération / charge. | |
+| 42 | סִימְטָא | Avoda Zara 28a : אָמַר רָבָא: הַאי סִימְטָא פַּרְוַונְקָא דְּאִשָּׁתָא הִיא, מַאי אָסוּתֵאּ? | ruelle, renfoncement ; abcès, furoncle (araméen) | Avant : seulement « ruelle ». | |
+| 43 | זוּגָא | Bava Batra 52a : לְהוּ אֲבוּהוֹן? וְהָא רָבָא אַפֵּיק זוּגָא דְסַרְבָּלָא וְסִפְרָא דְאַגָּדְתָּא מִיַּתְמֵי, בְּלֹא | paire, couple ; ciseaux (araméen) | Avant : seulement « paire ». | |
+| 44 | דְּרוֹר | Beitsa 24a : בַּר רַב הוּנָא: הָכָא בְּצִפּוֹר דְּרוֹר עָסְקִינַן, שֶׁאֵינָהּ מְקַבֶּלֶת מָרוּת. דְּתָנָא | liberté ; hirondelle (צִפּוֹר דְּרוֹר) ; pure (myrrhe : מָר דְּרוֹר) | Avant : seulement « liberté ». | |
+| 45 | מִדְבָּרִיּוֹת | Menahot 77a : חָמֵשׁ סְאִין יְרוּשַׁלְמִיּוֹת שֶׁהֵן שֵׁשׁ מִדְבָּרִיּוֹת, שְׁמַע מִינַּהּ. | (bêtes) du désert, qui restent dehors ; (mesures) du désert | Avant : seulement « bêtes du désert ». | |
+| 46 | שׁוּתָא | Érouvin 65a : יוֹרֶה״ כְּתִיב. מָר עוּקְבָא בְּיוֹמָא דְשׁוּתָא לָא הֲוָה נָפֵיק לְבֵי דִינָא. | parole, conversation ; vent du sud ; filet, piège ; jeunes pousses (araméen) | Avant : seulement « parole ». | |
+| 47 | בָּלוּל | Menahot 59a : הֲוָה לֵיהּ לְרַבּוֹיֵי, שֶׁכֵּן עִשָּׂרוֹן בָּלוּל בְּלוֹג. | mélangé, pétri (avec l’huile) | Avant : confondu avec לוּל, « puits ». | |
+
+## 4. Noms et titres
+
+| N° | Mot | Question | Réponse |
+|---:|---|---|---|
+| 48 | רָבָא / רַבָּה | La fiche fait de Rabba bar Nahmani le maître d’Abbayé et de Rava. Est-ce exact pour Rava ? | |
+| 49 | מַחְסֵיָא | Orthographe à fixer : « Mahassya » (nom) et « Mata Mehassya » (remarque) sur la même fiche. | |
+| 50 | מְרַע / שְׁכִיב מְרַע | « Malade alité, mourant » : la définition halakhique est-elle respectée ? | |
+| 51 | אֲרַמִּית | « Araméenne, non-juive » : vérifier le choix des mots. | |

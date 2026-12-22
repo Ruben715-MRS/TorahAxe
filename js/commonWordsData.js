@@ -2275,7 +2275,7 @@
 נְפִישִׁי|nefichè|adjectif|nombreux
 עֲגָלִים|agalim|nom|veaux
 עֲגָלָה|agala|nom|chariot
-זוּגָא|zouga|nom|paire, couple
+זוּגָא|zouga|nom|paire, couple / ciseaux (araméen)
 כַּסְפָּא|kaspa|nom|argent
 עַזָּה|Aza|nom propre|Aza (Gaza)
 סוֹלֶת|solet|nom|fleur de farine
@@ -2510,7 +2510,7 @@
 מֵשִׂים|mèssim|verbe|il met, il fait
 יָקוֹץ|yakots|verbe|il coupera
 מִשֶּׁחָרַב|michéharav|expression|depuis que (le Temple) a été détruit
-דְּרוֹר|deror|nom|liberté
+דְּרוֹר|deror|nom|liberté / hirondelle (צִפּוֹר דְּרוֹר) / pure (myrrhe : מָר דְּרוֹר)
 וּשְׁמַרְתֶּם|ouchemartem|verbe|vous garderez
 עוֹבְדִין|ovdin|verbe|ils servent, ils travaillent
 נֶעֱבָד|nèèvad|adjectif|(animal) qui a été adoré
@@ -2725,7 +2725,7 @@
 שְׁלִיחוּתַיְיהוּ|chelihoutayehou|nom|leur mission|שְׁלִיחוּתַיְיהוּ קָא עָבְדִינַן : nous agissons en leur nom.
 הַלְוֵינִי|halvèni|verbe|prête-moi !
 הִלְוִיתַנִי|hilvitani|verbe|tu m’as prêté
-מוּמָר|moumar|nom|renégat, transgresseur habituel
+מוּמָר|moumar|nom|renégat, transgresseur habituel / échangé, mis à la place (offrande)
 סְחִיטָה|sehita|nom|fait de presser, d’essorer
 אַגּוּמְרֵי|agoumrè|expression|sur des braises
 אוֹנְסוֹ|onso|nom|son cas de force majeure
@@ -3012,7 +3012,7 @@
 פָּשַׁע|pacha|verbe|il a été négligent / il s’est révolté
 עוֹמֵד|omèd|adjectif|debout / il se tient
 אַבֵּי|abè|expression|sur, à (l’endroit de)
-סִיסִין|sissin|nom|sissin (plante médicinale)
+סִיסִין|sissin|nom|sissin (plante médicinale : le pouliot, selon Rachi)
 כְּדִי|kedi|expression|afin de / assez pour
 בִּכְדִי|bikhdi|expression|en vain, pour rien / dans le temps de
 שִׁשִּׁים|chichim|nombre|soixante
@@ -3071,7 +3071,7 @@
 לְהֵיטִיב הֵיטִיב|(le)hètiv|verbe|faire du bien, améliorer
 מַקְטִיר|maktir|verbe|il fait fumer (sur l’autel)
 שִׁיְּירוֹ|chiyero|verbe|il l’a laissé en reste
-כּוּפְרָא|koufra|nom|rançon, dédommagement / poix (araméen)
+כּוּפְרָא|koufra|nom|rançon, dédommagement / poix / jeunes dattes (araméen)
 מַחְזְקִינַן|mahzekinan|verbe|nous présumons, nous tenons pour établi (araméen)
 אַשְׁרֶיךָ|achrèkha|expression|heureux es-tu
 יְבַקֵּשׁ|yevakèch|verbe|il cherchera, il demandera
@@ -3424,7 +3424,7 @@
 טוֹהַר|tohar|nom|pureté|דַּם טוֹהַר : le sang « pur » de l’accouchée.
 יִשְׂמַח|yismah|verbe|il se réjouira
 עָשִׂיתָ|assita|verbe|tu as fait
-דָּרָא|dara|nom|génération / ce que porte un homme, charge (araméen)
+דָּרָא|dara|nom|rangée, couche / génération / charge que porte un homme / frais (myrte) (araméen)
 זְבִינָא|zevina|nom|achat, vente / acheteur (araméen)
 אֲנִיס|anis|verbe|il est contraint, empêché / violé (araméen)
 יוֹנֵי|yonè|nom|colombes de
@@ -3538,7 +3538,7 @@
 מְזוֹנוֹתָיו|mezonotav|nom|sa nourriture, sa subsistance
 מִישְׁחָא|micha|nom|huile, graisse (araméen)
 קִיּוּמוֹ|kiyoumo|nom|son maintien, son existence
-עֲרֵיבָה|arèva|nom|cuve, pétrin
+עֲרֵיבָה|arèva|nom|cuve, pétrin / petite barque
 הֵיטֵב|hètèv|adverbe|bien, soigneusement
 אַרְזָא|arza|nom|cèdre (araméen)
 עָבְדִין|avdin|verbe|ils font (araméen)
@@ -3928,7 +3928,7 @@
 גָּזְרִי|gazri|verbe|ils décrètent (araméen)
 חַכִּים|hakim|adjectif|sage (araméen)
 טָעַן|taan|verbe|il a plaidé / il a chargé
-רִיכְבָּא|rikhba|nom|entrelacement, partie qui grimpe (araméen)
+רִיכְבָּא|rikhba|nom|rangée de palmiers entrelacés (araméen)
 נֶאֶנְסוּ|nèènsou|verbe|ils ont été victimes d’un cas de force majeure
 שְׂפָתֶיךָ|sefatèkha|nom|tes lèvres
 קָנָהוּ|kanahou|verbe|il l’a acheté, il l’a acquis
@@ -3937,7 +3937,7 @@
 חַדְתֵי|hadetè|adjectif|neufs, nouveaux (araméen)
 מְתוּקָּן|metoukan|adjectif|réparé, en règle / dont on a prélevé la dîme
 אֶצְלְךָ|ètslekha|préposition|chez toi
-טַסְקָא|taska|nom|impôt foncier (araméen)
+טַסְקָא|taska|nom|impôt foncier / panier / convocation (טַסְקָא דְּהַזְמָנוּתָא) (araméen)
 כְּמוֹתְךָ|kemotkha|préposition|comme toi
 הִשְׁכִּים|hichkim|verbe|il s’est levé tôt
 רְבוּתֵיהּ|revoutè|nom|ce qu’il a de remarquable, sa grandeur (araméen)
@@ -4026,7 +4026,7 @@
 שׁוּמְשְׁמֵי|choumchemè|nom|sésame (araméen)
 יִכָּשְׁלוּ|yikachlou|verbe|ils trébucheront
 לֵידָתָהּ|lèdata|nom|sa naissance / son accouchement
-בִּינִיתָא|binita|nom|petit poisson (araméen)
+בִּינִיתָא|binita|nom|petit poisson / cheveu / ver (araméen)
 תּוֹקֵעַ|tokèa|verbe|celui qui sonne (du chofar) / celui qui frappe, gifle
 תְּלוּשִׁין|telouchin|adjectif|détachés (du sol)
 גִּילוֹ|guilo|nom|son âge, sa condition|בֶּן גִּילוֹ : né sous le même signe que lui.
@@ -4118,7 +4118,7 @@
 בַּבְלָאֵי|Bavlaè|nom|Babyloniens (araméen)
 חִיסֵּר|hissèr|verbe|il a retranché, il a fait manquer
 עִילָּאָה|ilaa|adjectif|supérieur, d’en haut (araméen)
-גַּלְגַּל|galgal|nom|roue, sphère (céleste)
+גַּלְגַּל|galgal|nom|roue, sphère (céleste) / globe (de l’œil)
 שְׁכוּנַת|chekhounat|nom|quartier de|שְׁכוּנַת קְבָרוֹת : un cimetière reconnu.
 חָלִים|halim|verbe|ils s’appliquent, ils prennent effet
 נִיוּוּל נִוּוּל|nivoul|nom|avilissement, laideur
@@ -4259,7 +4259,7 @@
 מְצַעַר|metsaèr|verbe|il fait souffrir
 אִבְּדָה|ibeda|verbe|elle a perdu
 הָרוּג|haroug|adjectif|tué
-מִדְבָּרִיּוֹת|midbariyot|adjectif|(bêtes) du désert, qui restent dehors
+מִדְבָּרִיּוֹת|midbariyot|adjectif|(bêtes) du désert, qui restent dehors / (mesures) du désert
 פְּקִידָה|pekida|nom|examen (de la femme) / souvenir (divin)|מִפְּקִידָה לִפְקִידָה : d’un examen à l’autre.
 נִימִין|nimin|nom|cordes (de harpe) / fils, cheveux
 סִימוֹן|Simon|nom propre|Rabbi Simon
@@ -4292,7 +4292,7 @@
 קָצַר|katsar|verbe|il a moissonné
 נֶגֶר|nèguèr|nom|verrou (de porte)
 מֵילָת|mèlat|nom|laine fine
-כִּילָּה|kila|nom|baldaquin, rideau de lit
+כִּילָּה|kila|nom ou verbe|baldaquin, rideau de lit / il a terminé (כִּלָּה)
 לְכַסּוֹת|lekhassot|verbe|couvrir
 מְזִיגַת|meziguat|nom|le mélange (vin et eau) de, la température de
 לְהַשְׂכִּיר|lehaskir|verbe|louer, donner en location
@@ -4387,7 +4387,7 @@
 אִישְׁתְּרִי אִישְׁתְּרַי|ichteri|verbe|il a été permis (araméen)
 עִילָּאֵי|ilaè|adjectif|supérieurs, d’en haut (araméen)
 מְכוּסָּה|mekhoussa|adjectif|couverte
-כֵּיפֵי|kèfè|nom|pierres précieuses, anneaux (araméen)
+כֵּיפֵי|kèfè|nom|pierres, rochers / boucles d’oreilles, anneaux / arches d’un pont (araméen)
 בְּעוֹדָן|beodan|expression|tant qu’ils sont encore
 עוֹדָהּ|oda|expression|elle est encore
 עוֹדָן|odan|expression|ils sont encore
@@ -4429,7 +4429,7 @@
 דַּרְכֵּיהּ|darkè|nom|son habitude, sa manière (araméen)
 מְרוּבִּים|meroubim|adjectif|nombreux
 שְׁטָרָךְ|chetarakh|nom|ton contrat (araméen)
-שׁוּתָא|chouta|nom|parole, conversation / Chouta (araméen)
+שׁוּתָא|chouta|nom|parole, conversation / vent du sud / filet, piège / jeunes pousses (araméen)
 חוֹרוֹן|Horon|nom propre|Horon (Bèt Horon, ville)
 שַׁוִּינְהוּ|chavinhou|verbe|il les a rendus (tels), il les a assimilés (araméen)
 תַּעֲמוֹד|taamod|verbe|tu te tiendras / elle se tiendra
@@ -4504,7 +4504,7 @@
 יוֹמַיִם|yomayim|nom|deux jours
 לִקְנוֹתוֹ|liknoto|verbe|l’acquérir, l’acheter
 תָּאנֵי|tanè|verbe|il enseigne (araméen)
-לֵירוֹת|lèrot|verbe|tirer / arroser (ici : éjaculer)
+לֵירוֹת|lèrot|verbe|qu’il hérite (araméen)
 מִסְתַּפְּקָא|mistapka|verbe|c’est douteux pour lui (araméen)
 נְתוּנִין|netounin|adjectif|donnés, placés
 פְּסָלַתּוּ|pessalato|verbe|elle l’a rendu inapte
@@ -4523,9 +4523,9 @@
 כְּנָפֶיהָ|kenafèha|nom|ses ailes (à elle)
 כְּנָפָיו|kenafav|nom|ses ailes
 הַרְסָנָא|harsana|nom|petits poissons frits à la farine (araméen)|כָּסָא דְּהַרְסָנָא : un plat de poissons hachés.
-בַּרְקָא|barka|adjectif|blanc, brillant (araméen) / taie sur l’œil
+בַּרְקָא|barka|adjectif|éclair / blanc, brillant / taie sur l’œil (araméen)
 מַעֲמִידָהּ|maamida|verbe|il la place, il la maintient
-מַחְווֹנִיתָא|Mahvonita|nom propre|Mahvonita (nom)
+מַחְווֹנִיתָא|mahvonita|nom|(l’homme) qui indique les limites des champs (araméen)|בַּר מַחְווֹנִיתָא : employé qui sait à qui appartient chaque champ (Rachbam, Bava Batra 68a).
 יָדֵינוּ|yadènou|nom|nos mains
 נִסְתַּלְּקָה|nistalka|verbe|elle a été enlevée, elle s’est retirée
 לְּחָיַיִם לְחָיַיִם|lehayayim|nom|mâchoires (part du cohen)
@@ -4570,14 +4570,14 @@
 תִּזָּרַע|tizara|verbe|elle sera ensemencée
 דַּוְוקָא|davka|adverbe|précisément, exactement
 אַסָּא|assa|nom|myrte (araméen) / Assa (roi)
-גַּמְדָּא|Gamda|nom propre|Gamda (nom d’un Sage ou d’un cours d’eau)
+גַּמְדָּא|Gamda|adjectif ou nom|dur, raide (feutre) / Gamda (nom d’un Sage ou d’un cours d’eau)
 גָּמְרָה|gamra|verbe|elle a terminé
 מְלוֹ|melo|nom ou verbe|plein de / ils ont rempli
 מִישְׁרֵא|michrè|verbe|permettre (araméen, forme d’insistance)
 מָעֵי|maè|nom|maot (petites pièces d’argent) (araméen)
 לְבַעֲלֵיהֶן בַּעֲלֵיהֶן|(le)vaalèhèn|nom|(à) leurs propriétaires
 נְדַרְתְּ|nadart|verbe|tu as fait un vœu
-מוּרְכָּב|mourkav|adjectif|greffé, composé
+מוּרְכָּב|mourkav|adjectif|porté (sur l’épaule) / greffé
 חֲסֵרָה|hassèra|adjectif|manquante, incomplète
 מַפָּה|mapa|nom|nappe, serviette
 יֵאָכְלוּ|yèakhlou|verbe|ils seront mangés
@@ -4602,7 +4602,7 @@
 קוֹלִי|koli|nom|ma voix
 לָצוֹר|latsor|verbe|assiéger / nouer, envelopper
 שָׂרִים|sarim|nom|princes, ministres
-סִימְטָא|simta|nom|ruelle, renfoncement (araméen)
+סִימְטָא|simta|nom|ruelle, renfoncement / abcès, furoncle (araméen)
 כוּלֵּיהּ כּוּלֵּיהּ|koulè|expression|tout entier, tout (araméen)
 נִפְתַּח|niftah|verbe|il a été ouvert
 שֶׁיִּדּוֹר|chèyidor|expression|qu’il fasse un vœu
@@ -4742,7 +4742,7 @@
 זִבְחִי|zivhi|nom|mon sacrifice
 דַּי|daï|adverbe|assez, il suffit
 כְּדַי|kedaï|expression|afin de, assez pour / digne (qu’on s’appuie sur lui)
-בָּאוָת|baot|nom|chauve-souris (parmi les oiseaux) / taupe (parmi les rampants)|Identification selon Rachi (‘Houlin 63a), pour le mot תִּנְשֶׁמֶת.
+בָּאוָת|baot|nom|chouette (parmi les oiseaux) / taupe (parmi les rampants)|Selon Rachi (‘Houlin 63a), pour le mot תִּנְשֶׁמֶת.
 מִכְרָהּ|mikhra|nom|sa vente (à elle)
 שְׂעֹרִים|seorim|nom|orge
 זַכִּי|zaki|verbe|il a donné le droit, il a fait acquérir (araméen)
@@ -4798,7 +4798,7 @@
 אַתְנִי|atni|verbe|il a posé une condition (araméen)
 סְפָרוֹ|sefaro|nom|le temps de le compter
 שֶׁעָלָיו|chèalav|expression|qui est sur lui, à sa charge
-מַבָּרָא|mabara|nom|bac, gué (araméen)
+מַבָּרָא|mabara|nom|bac (pour traverser) / passage, pont (araméen)
 יִוָּלֵד|yivalèd|verbe|il naîtra
 מוֹלֵיד|molèd|verbe|il produit, il engendre (araméen)
 עָב|av|nom|nuage / épais
@@ -4807,7 +4807,7 @@
 אוּנְסִין|ounsin|nom|cas de force majeure, accidents
 יוֹרְדֵי|yordè|verbe|ceux qui descendent
 לְהַבְדִּיל|lehavdil|verbe|séparer, distinguer
-קָפָא|kafa|nom|amertume, substance nocive (de la laitue)
+קָפָא|kafa|nom|venin, substance nocive (de la laitue) / ver (selon Rabbénou Hananel)
 מְשַׁהֵי|mechahè|verbe|il retarde, il fait attendre (araméen)
 שָׁלֵיט|chalèt|verbe|il domine, il a prise (araméen)
 גַּנּוֹת|ganot|nom|jardins
@@ -4953,5 +4953,7 @@
 הַנַּחַל|hanahal|nom|le torrent, la vallée
 חֲזָרַת|hazarat|nom|le retour de
 בְּצוּרַת|betsourat|expression|par la forme de|צוּרַת הַפֶּתַח : la « forme d’une porte ».
+כְּשׁוּתָא|kechouta|nom|cuscute ou houblon (plante à bière) (araméen)
+בָּלוּל|baloul|adjectif|mélangé, pétri (avec l’huile)
 ` };
 });
