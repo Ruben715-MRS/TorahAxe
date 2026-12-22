@@ -212,7 +212,7 @@
                 ['Besoin corporel urgent', 'Si un besoin pressant survient pendant la Amida, il faut se retenir jusqu\'à la fin de la prière ; si cela est impossible, on s\'interrompt, on se rend aux toilettes, on se lave les mains et l\'on reprend la prière depuis le début (si l\'interruption a duré le temps de réciter toute la Amida) ou à l\'endroit où l\'on s\'était arrêté.']
             ] }
         ],
-        source: 'Source : Choul\'han Aroukh, Ora\'h \'Haïm 101 ; Yalkout Yossef (Rav Ovadia Yossef). En cas de doute, demandez à votre rav : les usages varient selon les communautés.'
+        source: 'Sources : Choul\'han Aroukh, Ora\'h \'Haïm 101 et 108 ; Yalkout Yossef (Rav Ovadia Yossef). En cas de doute, demandez à votre rav : les usages varient selon les communautés.'
     };
     ['arvit-amida', 'chacharit-amida', 'minha-amida', 'chabbat-ch-amida', 'chabbat-mi-amida', 'chabbat-mo-amida', 'regalim-amida', 'regalim-moussaf', 'hm-moussaf', 'rh-moussaf'].forEach(function (id) { SECTIONS[id] = AMIDA; });
 
@@ -297,7 +297,7 @@
         ]
     };
 
-    // Les notes des trois rites (Omer, lune, Havdala, Gomel, Birkat haMazon, bougies). Un texte qui change selon le rite est une table { sefarade, ashkenaze, habad } ;
+    // Les notes des trois rites (Omer, lune, Havdala, Gomel, Birkat haMazon, bougies, puis Méeïn chalosh, bénédictions de la Torah, deuil, Amida manquée). Un texte qui change selon le rite est une table { sefarade, ashkenaze, habad } ;
     // un rite absent de la table n'a pas la ligne. forSection(id, rite) rend la note du rite, prête à afficher.
     // À RELIRE PAR UN RAV : rédigées pour l'application d'après le Choul'han Aroukh, le Rema et la Michna Beroura (lus sur Sefaria) et des résumés des avis du Rav Ovadia Yossef
     // (Hidabroot, Kikar haChabbat) ; les ouvrages du Rav Ovadia n'ont pas été lus directement, et l'usage 'Habad est à confirmer (marqueur pour le développeur : jamais affiché).
@@ -414,6 +414,125 @@
         ],
         source: { sefarade: 'Sources : Choul\'han Aroukh, Ora\'h \'Haïm 261 et 263 ; Rav Ovadia Yossef. En cas de doute, demandez à votre rav : les usages varient selon les communautés.', ashkenaze: 'Sources : Choul\'han Aroukh et Rema, Ora\'h \'Haïm 261 et 263 ; Michna Beroura. En cas de doute, demandez à votre rav : les usages varient selon les communautés.', habad: 'Sources : Choul\'han Aroukh et Rema, Ora\'h \'Haïm 261 et 263. En cas de doute, demandez à votre rav : les usages varient selon les communautés.' }
     };
+    // Méeïn chalosh, bénédictions de la Torah, deuil et Amida manquée. `rites` : la note ne vaut que pour ces rites (la page existe aussi dans un autre, sous une autre note).
+    // À RELIRE PAR UN RAV : mêmes sources que ci-dessus ; à confirmer surtout : les mesures, le kaddich séfarade (semaine d'arrêt), la nuit blanche et le deuil chez 'Habad (jamais affiché).
+    var MIHYA = {
+        summary: 'Halakha : quand dire cette bénédiction',
+        blocks: [
+            { h: 'Quand la dire', items: [
+                ['Après quoi', 'Après un plat ou un gâteau à base de blé, d\'orge, d\'épeautre, de seigle ou d\'avoine ; après le vin et le jus de raisin ; après le raisin, la figue, la grenade, l\'olive et la datte (208, 1-2).'],
+                ['La quantité à manger', { sefarade: 'Un kazaït (environ 30 g), mangé en 7 minutes et demie environ. En dessous, aucune bénédiction finale (210, 1).', ashkenaze: 'Un kazaït (une trentaine de grammes), mangé en peu de temps. En dessous, aucune bénédiction finale (210, 1).', habad: 'Un kazaït (une trentaine de grammes), mangé en six minutes environ. En dessous, aucune bénédiction finale (210, 1).' }],
+                ['La quantité à boire', { sefarade: 'Une revi\'it de vin (environ 86 ml), bue d\'un trait ou presque. Mieux vaut boire nettement moins ou au moins cette mesure, pour éviter le doute (210, 1).', ashkenaze: 'Une revi\'it de vin (au moins 86 ml), bue d\'un trait ou presque. Mieux vaut boire nettement moins ou au moins cette mesure, pour éviter le doute (210, 1).', habad: 'Une revi\'it de vin (environ 86 ml), bue d\'un trait ou presque. Mieux vaut boire nettement moins ou au moins cette mesure, pour éviter le doute (210, 1).' }],
+                ['Un gâteau en guise de repas', 'Si l\'on en mange autant qu\'à un vrai repas, on le traite comme du pain : Hamotsi avant, Birkat haMazon après (168, 6).']
+            ] },
+            { h: 'Quand dire plutôt « Boré néfachot »', items: [
+                ['Après tout le reste', 'Les autres fruits, les légumes, la viande, le poisson, les œufs, le lait, les boissons autres que le vin (207, 1).'],
+                ['Le riz', 'Mézonot avant, mais « Boré néfachot » après (208, 7).'],
+                ['Les grains entiers', 'Du blé cuit dont les grains sont restés entiers : « Boré néfachot » (208, 4).']
+            ] },
+            { h: 'Quand on a mangé plusieurs choses', items: [
+                ['Gâteau, vin et fruits des sept espèces', 'Une seule bénédiction, dans cet ordre : la nourriture, la vigne, l\'arbre (208, 12).'],
+                ['Raisin et pommes', 'La bénédiction dite pour le raisin couvre aussi les pommes, fruits de l\'arbre elles aussi (208, 13).'],
+                ['Vin et autres boissons', 'La bénédiction du vin couvre aussi l\'eau et les autres boissons (208, 16).'],
+                ['Gâteau et viande, ou vin et pommes', 'Deux bénédictions : celle-ci, puis « Boré néfachot » (208, 13).']
+            ] },
+            { h: 'Oublis', items: [
+                ['On ne sait plus si on l\'a dite', 'On ne la redit pas (209, 3).'],
+                ['La mention du jour', 'On ajoute le Chabbat, la fête ou Roch \'Hodech, mais pas \'Hanouka ni Pourim (208, 12). Si on l\'a oubliée, on ne recommence pas (Michna Beroura).']
+            ] }
+        ],
+        source: { sefarade: 'Sources : Choul\'han Aroukh, Ora\'h \'Haïm 168, 207, 208, 209 et 210 ; Michna Beroura. Les mesures en grammes varient selon les avis. En cas de doute, demandez à votre rav : les usages varient selon les communautés.', ashkenaze: 'Sources : Choul\'han Aroukh, Ora\'h \'Haïm 168, 207, 208, 209 et 210 ; Michna Beroura. Les mesures en grammes varient selon les avis. En cas de doute, demandez à votre rav : les usages varient selon les communautés.', habad: 'Sources : Choul\'han Aroukh, Ora\'h \'Haïm 168, 207, 208, 209 et 210 ; guide du Beth Loubavitch pour les mesures. En cas de doute, demandez à votre rav : les usages varient selon les communautés.' }
+    };
+    RITE_NOTES['al-hamihya'] = MIHYA;
+    RITE_NOTES['al-hamihya-ashkenaze'] = MIHYA;
+    var TORAH = {
+        summary: 'Halakha : les bénédictions de la Torah',
+        blocks: [
+            { h: 'Avant d\'étudier', items: [
+                ['La règle', 'On ne lit, ne dit et n\'enseigne rien de la Torah avant ces bénédictions, que ce soit la Bible, la Michna, le Talmud ou le Midrach (47, 1-2).'],
+                ['Penser sans parler', { sefarade: 'Réfléchir à des paroles de Torah, sans les prononcer, est permis (47, 4).', ashkenaze: 'Réfléchir sans prononcer est permis (47, 4) ; le Gaon de Vilna le déconseille.', habad: 'Réfléchir à des paroles de Torah, sans les prononcer, est permis (47, 4).' }],
+                ['Les versets des prières', { sefarade: 'Mieux vaut ne pas dire de versets avant, même comme une prière (46, 9).', ashkenaze: 'L\'usage permet d\'en dire avant, comme prière ou supplication, par exemple aux Séli\'hot (Rema 46, 9).', habad: 'L\'usage permet d\'en dire avant, comme prière ou supplication, par exemple aux Séli\'hot (Rema 46, 9).' }],
+                ['Juste après', 'On enchaîne avec les versets de la bénédiction des Cohanim, pour étudier aussitôt (47, 9).'],
+                ['Les femmes', 'Elles les disent aussi (47, 14).']
+            ] },
+            { h: 'Une fois par jour', items: [
+                ['Après une interruption', 'Le travail, le bain ou les toilettes n\'obligent pas à les redire (47, 10).'],
+                ['Après une sieste', { sefarade: 'L\'usage est de ne pas les redire (47, 11).', ashkenaze: 'L\'usage est de ne pas les redire (47, 11) ; qui les redit après un vrai sommeil au lit a sur qui s\'appuyer (Michna Beroura).', habad: 'L\'usage est de ne pas les redire (47, 11).' }],
+                ['Levé avant l\'aube', 'On les dit dès le lever si l\'on veut étudier, et on ne les répète pas à la synagogue (47, 13).']
+            ] },
+            { h: 'Une nuit blanche', items: [
+                ['Pendant la nuit', 'Tant qu\'on n\'a pas dormi, celles de la veille suffisent (47, 12). Si l\'on s\'est endormi au lit, même peu de temps, on les redit avant d\'étudier.'],
+                ['Au matin', { sefarade: 'Dès l\'aube, chacun les dit lui-même (Rav Ovadia Yossef).', ashkenaze: 'On les écoute de quelqu\'un qui a dormi, en pensant à s\'acquitter, et on répond « Amen ». Si l\'on avait vraiment dormi la veille dans la journée, on les dit soi-même (Michna Beroura).', habad: 'Dès l\'aube, on les écoute de quelqu\'un d\'autre si c\'est possible ; sinon, on les dit soi-même (Choul\'han Aroukh HaRav 47, 7).' }]
+            ] },
+            { h: 'Oubli', items: [
+                ['On s\'en aperçoit après la prière', 'La bénédiction qui précède le Chéma en tient lieu, si l\'on étudie un peu aussitôt après la prière (47, 7).']
+            ] }
+        ],
+        source: { sefarade: 'Sources : Choul\'han Aroukh, Ora\'h \'Haïm 46 et 47 ; Rav Ovadia Yossef. En cas de doute, demandez à votre rav : les usages varient selon les communautés.', ashkenaze: 'Sources : Choul\'han Aroukh et Rema, Ora\'h \'Haïm 46 et 47 ; Michna Beroura. En cas de doute, demandez à votre rav : les usages varient selon les communautés.', habad: 'Sources : Choul\'han Aroukh et Rema, Ora\'h \'Haïm 46 et 47 ; Choul\'han Aroukh HaRav. En cas de doute, demandez à votre rav : les usages varient selon les communautés.' }
+    };
+    RITE_NOTES['birkhot-hatorah'] = TORAH;
+    RITE_NOTES['reveil-debut'] = TORAH;
+    RITE_NOTES['birkhot-hachahar'] = Object.assign({ rites: ['habad'] }, TORAH);      // la page séfarade du même nom n'a pas ces bénédictions
+    RITE_NOTES['deuil'] = {
+        summary: 'Halakha : le deuil',
+        blocks: [
+            { h: 'Avant l\'enterrement', items: [
+                ['Pour qui l\'on prend le deuil', 'Le père et la mère, le fils et la fille, le frère et la sœur, le mari et la femme (374, 4).'],
+                ['Jusqu\'à l\'enterrement', 'On se consacre au défunt. On est dispensé des prières et des bénédictions, et on ne prend ni viande ni vin. Le Chabbat, on prie et on mange comme d\'habitude (341, 1).'],
+                ['Déchirer son vêtement', 'Debout, devant, au col, sur une longueur d\'environ 8 cm (340, 1-3). Pour un père ou une mère, on déchire plus : jusqu\'à découvrir la place du cœur (340, 9). Une femme le fait en gardant sa pudeur (340, 11). Celui qui conduit l\'enterrement vous guide.'],
+                ['Recoudre ensuite', 'Après trente jours. Pour un père ou une mère, jamais tout à fait : seulement à gros points (340, 15).']
+            ] },
+            { h: 'Les sept jours (chiva)', items: [
+                ['Quand ils commencent et finissent', { sefarade: 'Dès l\'enterrement, qui compte comme premier jour (375, 1). Ils finissent le septième jour au matin, quand les visiteurs se retirent (395, 1).', ashkenaze: 'Dès l\'enterrement, qui compte comme premier jour (375, 1). Ils finissent le septième jour, après l\'office du matin (Rema, Yoré Déa 395, 1).', habad: 'Dès l\'enterrement, qui compte comme premier jour (375, 1). Ils finissent le septième jour, après l\'office du matin (Rema, Yoré Déa 395, 1).' }],
+                ['Ce dont on s\'abstient', 'Travailler, se laver pour le plaisir, porter des chaussures de cuir, avoir des relations conjugales, étudier la Torah, saluer (380, 1). On peut lire Job, les Lamentations et les lois du deuil (384, 4).'],
+                ['S\'il faut travailler', 'Après les trois premiers jours, celui qui n\'a pas de quoi vivre peut travailler discrètement chez lui (380, 2). Pour une perte importante, interrogez un rav.'],
+                ['Les téfilines', { sefarade: 'On ne les met pas le premier jour (380, 1).', ashkenaze: 'On ne les met pas le premier jour (380, 1).', habad: 'L\'usage du premier jour est particulier : demandez à votre rav.' }],
+                ['Le Chabbat', 'Il compte dans les sept jours, mais on ne montre pas son deuil : on remet ses chaussures et un vêtement non déchiré (400, 1).']
+            ] },
+            { h: 'Rendre visite', items: [
+                ['Que dire', 'On laisse l\'endeuillé parler le premier. S\'il fait comprendre qu\'il veut être seul, on se retire (376, 1). Une présence silencieuse console aussi.']
+            ] },
+            { h: 'Les trente jours (chelochim)', items: [
+                ['Ce qui reste interdit', { sefarade: 'Se couper les cheveux, se raser, aller aux fêtes et aux mariages (390, 1 ; 391, 2). Ils finissent le trentième jour au matin (395, 1).', ashkenaze: 'Se couper les cheveux, se raser, porter des vêtements neufs, aller aux fêtes et aux mariages (390, 1 ; 391, 2). Ils finissent le trentième jour au matin (395, 1).', habad: 'Se couper les cheveux, se raser, porter des vêtements neufs, aller aux fêtes et aux mariages (390, 1 ; 391, 2). Ils finissent le trentième jour au matin (395, 1).' }],
+                ['Si une fête arrive', 'Elle met fin aux sept jours si le deuil a commencé avant elle ; s\'ils sont déjà finis, elle met fin aux trente jours (399, 1 et 3). Le calcul dépend de la fête : demandez à votre rav.']
+            ] },
+            { h: 'L\'année, pour un père ou une mère', items: [
+                ['Durée', 'Douze mois, même si l\'année en a treize. On ne va pas aux repas de fête ni aux mariages (391, 2).'],
+                ['Les cheveux', { sefarade: 'Après trente jours, dès que l\'entourage trouve qu\'ils sont trop longs (390, 4).', ashkenaze: 'Après trente jours, quand l\'entourage trouve qu\'ils sont trop longs ; l\'usage est d\'attendre trois mois, et certains attendent l\'année (Rema, Yoré Déa 390, 4).', habad: 'Après trente jours, quand l\'entourage trouve qu\'ils sont trop longs ; certains attendent davantage (Rema, Yoré Déa 390, 4).' }],
+                ['Le Kaddich', { sefarade: 'Onze mois, puis une semaine d\'arrêt au début du douzième, puis on reprend jusqu\'à la fin de l\'année (Rav Ovadia Yossef).', ashkenaze: 'Onze mois, puis on s\'arrête.', habad: 'Onze mois, puis on s\'arrête.' }],
+                ['Les autres proches', 'Pour un enfant, un frère, une sœur ou un conjoint, le deuil s\'arrête après trente jours.'],
+                ['Les dates', 'L\'écran « Dates personnelles » calcule ces étapes et l\'anniversaire du décès.']
+            ] },
+            { h: 'La nouvelle apprise plus tard', items: [
+                ['Dans les trente jours', 'On garde les sept jours et les trente jours à partir de la nouvelle (402, 1).'],
+                ['Après trente jours', 'Une heure de deuil suffit. Pour un père ou une mère, on garde aussi l\'année, comptée depuis le décès (402, 1).']
+            ] }
+        ],
+        source: { sefarade: 'Sources : Choul\'han Aroukh, Yoré Déa 340, 341, 374 à 402 ; Rav Ovadia Yossef, \'Hazon Ovadia. En cas de doute, demandez à votre rav : les usages varient selon les communautés.', ashkenaze: 'Sources : Choul\'han Aroukh et Rema, Yoré Déa 340, 341, 374 à 402. En cas de doute, demandez à votre rav : les usages varient selon les communautés.', habad: 'Sources : Choul\'han Aroukh et Rema, Yoré Déa 340, 341, 374 à 402. En cas de doute, demandez à votre rav : les usages varient selon les communautés.' }
+    };
+    // La Amida manquée : un bloc de plus dans la note séfarade de la Amida ; chez les autres, qui n'ont pas cette note, une note à elle seule.
+    var MISSED = {
+        summary: 'Halakha : la Amida manquée',
+        rites: ['ashkenaze', 'habad'],
+        blocks: [
+            { h: 'Une Amida manquée', items: [
+                ['Oubli ou empêchement', 'À la prière suivante, on dit la Amida deux fois : la première pour la prière du moment, la seconde pour celle qu\'on a manquée. Dans l\'ordre inverse, la seconde est à refaire (108, 1).'],
+                ['Laquelle compense laquelle', 'Arvit manquée : deux fois à Cha\'harit. Cha\'harit : deux fois à Min\'ha. Min\'ha : deux fois à Arvit. On ne rattrape que la prière juste avant, pas les plus anciennes (108, 4).'],
+                ['Entre les deux', 'On enchaîne sans se laisser distraire. Le matin, on finit le Ta\'hanoun, on dit Achré, puis la seconde Amida (108, 2).'],
+                ['On croyait avoir le temps', 'Pris par une affaire ou un travail, on a laissé passer l\'heure : c\'est un empêchement, on rattrape (108, 8).'],
+                ['Manquée exprès', 'Il n\'y a pas de rattrapage (108, 7).'],
+                ['Moussaf', 'Il ne se rattrape pas, une fois la journée passée (108, 6).']
+            ] },
+            { h: 'Autour de Chabbat et de Roch \'Hodech', items: [
+                ['Min\'ha manquée le vendredi', 'Le soir, on dit deux fois la Amida de Chabbat (108, 9).'],
+                ['Min\'ha manquée le Chabbat', 'À la sortie, on dit deux fois la Amida de semaine, avec « Ata \'honantanou » dans la première seulement (108, 10).'],
+                ['Min\'ha manquée la veille de Roch \'Hodech', 'Le soir, on dit « Yaalé véyavo » dans les deux (Rema 108, 9).']
+            ] }
+        ],
+        source: { ashkenaze: 'Sources : Choul\'han Aroukh et Rema, Ora\'h \'Haïm 108 ; Michna Beroura. En cas de doute, demandez à votre rav : les usages varient selon les communautés.', habad: 'Source : Choul\'han Aroukh et Rema, Ora\'h \'Haïm 108. En cas de doute, demandez à votre rav : les usages varient selon les communautés.' }
+    };
+    AMIDA.blocks = AMIDA.blocks.concat(MISSED.blocks);
+    ['chacharit-amida', 'minha-amida', 'arvit-amida', 'chabbat-ch-amida', 'chabbat-mi-amida', 'chabbat-mo-amida', 'regalim-amida'].forEach(function (id) { RITE_NOTES[id] = MISSED; });
 
     function pick(v, rite) { return v && typeof v === 'object' ? v[rite] : v; }
     function forRite(n, rite) {
@@ -429,7 +548,8 @@
     // La note d'un texte pour un rite (séfarade par défaut) : celles de SECTIONS sont séfarades seulement.
     function forSection(id, rite) {
         var r = rite || 'sefarade';
-        if (has(RITE_NOTES, id)) return forRite(RITE_NOTES[id], r);
+        var n = has(RITE_NOTES, id) ? RITE_NOTES[id] : null;
+        if (n && (!n.rites || n.rites.indexOf(r) >= 0)) return forRite(n, r);
         return r === 'sefarade' && has(SECTIONS, id) ? SECTIONS[id] : null;
     }
 

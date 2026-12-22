@@ -71,12 +71,14 @@ test('Amida : la prière personnelle (Chéma Kolénou) : astérisque séfarade a
     });
 });
 
-test('halakha : les six notes des trois rites, complètes pour chaque rite', () => {
-    const ids = ['omer', 'birkat-halevana', 'chabbat-havdala', 'chabbat-ch-gomel', 'chabbat-bougies', 'birkat-hamazon', 'birkat-hamazon-ashkenaze', 'birkat-hamazon-habad'];
+test('halakha : les notes des trois rites, complètes pour chaque rite', () => {
+    const ids = ['omer', 'birkat-halevana', 'chabbat-havdala', 'chabbat-ch-gomel', 'chabbat-bougies', 'birkat-hamazon', 'birkat-hamazon-ashkenaze', 'birkat-hamazon-habad',
+        'al-hamihya', 'al-hamihya-ashkenaze', 'birkhot-hatorah', 'reveil-debut', 'birkhot-hachahar', 'deuil',
+        'chacharit-amida', 'minha-amida', 'arvit-amida', 'chabbat-ch-amida', 'chabbat-mi-amida', 'chabbat-mo-amida', 'regalim-amida'];
     assert.deepStrictEqual(Object.keys(D.RITE_NOTES).sort(), ids.slice().sort());
     ids.forEach(id => {
-        assert.ok(fs.existsSync(path.join(root, 'data/siddur', id + '.json')), id);
-        ['sefarade', 'ashkenaze', 'habad'].forEach(rite => {
+        assert.ok(['', 'habad', 'ashkenaz'].some(d => fs.existsSync(path.join(root, 'data/siddur', d, id + '.json'))), id);
+        (D.RITE_NOTES[id].rites || ['sefarade', 'ashkenaze', 'habad']).forEach(rite => {
             const n = D.forSection(id, rite);
             assert.ok(n.summary && typeof n.source === 'string' && n.blocks.length >= 2, id + ' ' + rite);
             n.blocks.forEach(b => b.items.forEach(it => assert.ok(typeof it[1] === 'string' && it[1].length > 20, id + ' ' + rite + ' ' + it[0])));
@@ -96,4 +98,19 @@ test('halakha : ce qui diffère entre les rites', () => {
     assert.strictEqual(D.forSection('brit-mila', 'ashkenaze'), null);
     const ui = JSON.parse(fs.readFileSync(path.join(root, 'ui/fr.json'), 'utf8')).omer;
     [ui.note_evening, ui.note_morning].forEach(t => assert.match(t, /toute une journée[^.]*sans bénédiction/));
+});
+
+test('halakha : la Amida manquée, les bénédictions de la Torah et le deuil, selon le rite', () => {
+    const heads = (id, rite) => D.forSection(id, rite).blocks.map(b => b.h);
+    // la note séfarade de la Amida garde ses règles et gagne la Amida manquée ; les autres rites n'ont que la seconde
+    assert.deepStrictEqual(heads('minha-amida', 'sefarade').slice(0, 2), ['Les règles essentielles', 'Une Amida manquée']);
+    assert.strictEqual(heads('minha-amida', 'ashkenaze')[0], 'Une Amida manquée');
+    // les bénédictions de la Torah sont sur la page des bénédictions du matin chez 'Habad seulement
+    assert.strictEqual(D.forSection('birkhot-hachahar', 'sefarade'), null);
+    assert.strictEqual(D.forSection('birkhot-hachahar', 'habad').summary, D.forSection('birkhot-hatorah', 'sefarade').summary);
+    const line = (id, rite, label) => D.forSection(id, rite).blocks.flatMap(b => b.items).find(it => it[0] === label)[1];
+    assert.match(line('birkhot-hatorah', 'sefarade', 'Au matin'), /chacun les dit lui-même/);
+    assert.match(line('reveil-debut', 'ashkenaze', 'Au matin'), /^On les écoute/);
+    assert.match(line('deuil', 'sefarade', 'Le Kaddich'), /semaine d'arrêt/);
+    assert.strictEqual(line('deuil', 'ashkenaze', 'Le Kaddich'), 'Onze mois, puis on s\'arrête.');
 });
