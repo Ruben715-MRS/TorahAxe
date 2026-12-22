@@ -26,6 +26,12 @@ Notes écrites dans `js/wakeTunesCore.js`, jouées par un carillon calculé : au
 
 | Air | Source des notes |
 |---|---|
+| Tsour Michélo (séfarade) | Air judéo-espagnol « Los Bilbilicos » / « La rosa enflorece » : recueil de Jack Campin (« Sephardic song from Istanbul ») ; emploi pour Tsour Michélo : NusachDB |
+| Yah Ribbon (séfarade) | Idelsohn, *Hebräisch-orientalischer Melodienschatz*, vol. 4 (Séfarades d'Orient), n° 374 ; première strophe |
+| Ki Echmera (séfarade) | De Sola et Aguilar, *The Ancient Melodies of the Liturgy of the Spanish and Portuguese Jews*, Londres, 1857, n° 19 ; première phrase |
+| Yom Zé leIsraël (séfarade) | De Sola et Aguilar 1857, n° 20 ; refrain, deux fois |
+| Lekha Dodi (séfarade) | Idelsohn, vol. 5 (Juifs du Maroc), n° 59 ; refrain et première strophe |
+| Bar Yo'haï (séfarade) | Idelsohn, vol. 5 (Juifs du Maroc), n° 70 |
 | Yigdal (« Leoni ») | Wikipédia en anglais, « Yigdal » ; Goldfarb 1918, p. 80 (« Traditional ») |
 | Ménou'ha véSim'ha | Goldfarb, *Friday Evening Melodies*, 1918, p. 87-88 (« Traditional ») |
 | Adon Olam | Goldfarb 1918, p. 76-77 (« Traditional ») |
@@ -35,7 +41,9 @@ Notes écrites dans `js/wakeTunesCore.js`, jouées par un carillon calculé : au
 | Hévénou Chalom Aleikhem, Chalom 'Haverim | Wikipédia en anglais |
 | Hava Naguila | Wikipédia en anglais et John Chambers ; air hassidique, arrangé par A. Z. Idelsohn (mort en 1938) |
 
-**Écartés, car encore protégés en France** : « Chalom Aleikhem » (Israel Goldfarb, mort en 1967) ; « Yah Ribbon » et « Tsour Michélo » dans leurs versions de ces recueils (signées des frères Goldfarb).
+**Écartés, car encore protégés en France** : « Chalom Aleikhem » (Israel Goldfarb, mort en 1967) ; « Yah Ribbon » et « Tsour Michélo » dans leurs versions de ces recueils (signées des frères Goldfarb) : ce sont les airs séfarades ci-dessus qui servent.
+
+**À confirmer** : Ruben doit dire si ces airs séfarades sont ceux de sa communauté ; ils changent d'un pays à l'autre (Maroc, Tunisie, Algérie, Orient).
 
 ## Reste à vérifier
 

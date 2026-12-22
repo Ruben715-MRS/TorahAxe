@@ -3,7 +3,7 @@
 // =========================================================================
 // Des airs juifs traditionnels, écrits note par note et joués par un timbre de carillon calculé ici : aucun enregistrement, aucun droit à payer.
 // Le même calcul fabrique les fichiers des téléphones (scripts/build_wake_sound.js) et l'écoute dans les réglages (js/app/wake-alarm.js).
-// Sources des airs et raisons des absents (« Chalom Aleikhem », « Tsour Michélo »… : compositeurs morts depuis moins de 70 ans) : docs/reveil-chabbat.md.
+// Sources des airs et raisons des absents (« Chalom Aleikhem »… : compositeurs morts depuis moins de 70 ans) : docs/reveil-chabbat.md.
 //
 // Un air : `bpm` (noires par minute), `unit` (durées par noire) et `notes`, « nom + octave : durée » ; b = bémol, # = dièse, r = silence.
 // Les notes sont écrites à la hauteur de la partition ; elles sonnent une octave plus haut, où l'oreille et le haut-parleur sont meilleurs.
@@ -24,8 +24,27 @@
     var HAVA_A = 'D4:2 D4:3 F#4:1 Eb4:1 D4:1 F#4:2 F#4:3 A4:1 G4:1 F#4:1 G4:2 G4:3 Bb4:1 A4:1 G4:1 F#4:2 Eb4:.5 D4:.5 Eb4:1 ';
     var HAVA_B = 'F#4:1 F#4:2 Eb4:1 D4:1 D4:1 D4:2 Eb4:1 Eb4:2 D4:1 C4:1 C4:1 C4:2 C4:2 Eb4:1.5 D4:.5 C4:1 C4:1 G4:2 F#4:2 Eb4:.5 D4:.5 Eb4:1 ';
 
+    var YOM_ZE = 'Bb4:4 Bb4:4 C5:2 Db5:2 C5:4 C5:3 Bb4:1 Bb4:6 Ab4:2 G4:4 Bb4:4 Bb4:4 C5:2 Bb4:2 Ab4:2 G4:2 F4:2 Eb4:2 F4:4 G4:3 Ab4:1 Bb4:3 Ab4:1 G4:3 Ab4:1 G4:4 F4:4 Eb4:4 ';
+    var BAR_YOHAI = 'F4:1 E4:1 F4:1 G4:1 G4:3 G4:1 A4:2 G4:1 E4:1 F4:2 E4:2 ';
+
     var TUNES = [
         { id: 'reveil', group: 'plain' },     // la ritournelle de quatre notes, voir chime()
+        { id: 'tsour', group: 'sefarad', bpm: 80, unit: 2, notes:
+            'E4:1 A4:3 B4:1 C5:1.5 B4:.5 A4:1 C5:1 B4:1.5 A4:.5 G#4:1 F4:1 E4:3 E4:1 A4:3 B4:1 C5:1.5 B4:.5 A4:1 C5:1 B4:4 r:2 ' +
+            'B4:1 C5:1 D5:1.5 B4:.5 B4:1 D5:1 C5:1.5 B4:.5 A4:1 C5:1 B4:1 A4:1 G#4:1 F4:1 E4:3 E4:1 G#4:1 F4:2 E4:1 D4:1 E4:1 F4:1 G#4:1 E4:4' },
+        { id: 'ribbon', group: 'sefarad', bpm: 126, unit: 2, notes:
+            'F4:2 G4:.7 F4:.6 E4:.7 F4:2 G4:2 A4:3 Bb4:1 G4:4 C5:2 D5:.7 C5:.6 Bb4:.7 A4:2 Bb4:2 A4:3 Bb4:1 A4:2 G4:2 ' +
+            'F4:2 G4:.7 F4:.6 E4:.7 F4:2 G4:2 A4:3 Bb4:1 G4:4 C5:3 Bb4:1 A4:2 Bb4:2 A4:4 r:4 C5:3 D5:1 C5:2 Bb4:2 A4:2 Bb4:.7 A4:.6 G4:.7 F4:4 ' +
+            'A4:1 A4:2 G4:1 G4:1 A4:1 A4:1 G4:1 F4:3 G4:1 A4:2 Bb4:1 A4:1 G4:4 C5:2 C5:2 C5:3 D5:1 C5:4' },
+        { id: 'kiechmera', group: 'sefarad', bpm: 72, unit: 4, notes:
+            'E4:3 F#4:1 G4:4 G4:4 A4:4 B4:2 C5:2 B4:4 B4:2 C5:2 D5:6 E5:.7 D5:.6 C5:.7 B4:3 D5:.5 C5:.5 B4:4 A4:4 ' +
+            'G4:4 G4:3 A4:1 B4:6 B4:2 C5:2 B4:2 A4:2 G4:2 F#4:4 B4:4 D5:2 C5:2 B4:4 A4:2 B4:2 G4:4 F#4:3 E4:1 E4:4' },
+        { id: 'yomze', group: 'sefarad', bpm: 100, unit: 4, notes: YOM_ZE + YOM_ZE },
+        { id: 'lekha', group: 'sefarad', bpm: 108, unit: 2, notes:
+            'F4:1 A4:3 G4:1 A4:2 G4:1 G4:1 G4:3 G4:1 F4:3 G4:1 A4:3 G4:1 A4:2 G4:1 A4:1 G4:3 G4:1 F4:2 ' +
+            'F4:1 A4:2 A4:1 G4:1 G4:3 F4:1 A4:2 A4:1 G4:1 G4:2 G4:2 G4:1 G4:1 F4:3 G4:1 A4:2 A4:1 A4:1 G4:3 G4:1 ' +
+            'G4:2 G4:1 G4:1 G4:2 A4:1 A4:1 A4:3 G4:1 G4:3 G4:1 G4:2 G4:1 G4:1 G4:2 G4:1 G4:1 A4:3 G4:1 F4:2' },
+        { id: 'baryohai', group: 'sefarad', bpm: 112, unit: 2, notes: BAR_YOHAI + BAR_YOHAI + BAR_YOHAI + BAR_YOHAI + (BAR_YOHAI + BAR_YOHAI).replace(/E4:1 F4:2/g, 'F4:1 F4:2') },
         { id: 'yigdal', group: 'shabbat', bpm: 150, unit: 1, notes:
             'C4:1 F4:1 G4:1 Ab4:1 Bb4:1 C5:3 Ab4:1 Bb4:1 C5:1 Db5:1 Eb5:1 C5:3 G4:1 Ab4:1 Bb4:1 C5:1 Db5:1 Eb5:1 G4:1 Ab4:1 Db5:1 C5:2 Bb4:2 Ab4:3 ' +
             'Ab4:.5 Bb4:.5 C5:1 C5:1 C5:1 C5:1 Bb4:3 Ab4:.5 G4:.5 F4:.5 G4:.5 Ab4:.5 Bb4:.5 C5:1 F4:1 E4:3 C4:1 F4:1 G4:1 Ab4:1 Bb4:1 C5:1 Bb4:.5 C5:.5 Db5:1 C5:.5 Bb4:.5 Ab4:2 G4:2 F4:3' },
@@ -122,20 +141,25 @@
     }
 
     var IDS = TUNES.map(function (t) { return t.id; });
-    var VARY = 'vary';
+    var VARY = 'vary', VARY_SEFARAD = 'vary_sefarad';
     var MELODIES = TUNES.filter(function (t) { return t.notes; }).map(function (t) { return t.id; });
+    var SEFARAD = TUNES.filter(function (t) { return t.group === 'sefarad'; }).map(function (t) { return t.id; });
 
-    // L'air d'un réveil. « Varier » : un autre air à chaque réveil, toujours le même pour un réveil donné, même reprogrammé.
+    function varies(choice) { return choice === VARY || choice === VARY_SEFARAD; }
+
+    // L'air d'un réveil. « Varier » (tous les airs, ou les séfarades) : un autre air à chaque réveil, toujours le même pour un réveil donné, même reprogrammé.
     function pick(choice, day, kind) {
-        if (choice !== VARY) return get(choice).id;
-        return MELODIES[(day * 2 + (kind === 'minha' ? 1 : 0)) % MELODIES.length];
+        if (!varies(choice)) return get(choice).id;
+        var list = choice === VARY ? MELODIES : SEFARAD;
+        // Pas de 4 par jour : d'un Chabbat au suivant, avec 15 airs comme avec 6, tous passent avant qu'un air revienne.
+        return list[(day * 4 + (kind === 'minha' ? 1 : 0)) % list.length];
     }
 
     // Le nom du fichier, sans extension : ios/App/App/…wav et android/…/res/raw/….wav.
     function file(id) { return get(id).id === 'reveil' ? 'reveil' : 'reveil_' + get(id).id; }
 
     return {
-        RATE: RATE, MAX_SECONDS: MAX_SECONDS, TUNES: TUNES, IDS: IDS, VARY: VARY, MELODIES: MELODIES,
+        RATE: RATE, MAX_SECONDS: MAX_SECONDS, TUNES: TUNES, IDS: IDS, VARY: VARY, VARY_SEFARAD: VARY_SEFARAD, MELODIES: MELODIES, SEFARAD: SEFARAD, varies: varies,
         get: get, score: score, passSeconds: passSeconds, passes: passes, render: render, pick: pick, file: file
     };
 }));

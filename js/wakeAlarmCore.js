@@ -48,7 +48,7 @@
             if (BEFORE.indexOf(m.before) !== -1) out.minha.before = m.before;
         }
         if (Number.isInteger(raw.rings) && raw.rings >= 1 && raw.rings <= MAX_RINGS) out.rings = raw.rings;
-        if (raw.tune === T.VARY || T.IDS.indexOf(raw.tune) !== -1) out.tune = raw.tune;
+        if (T.varies(raw.tune) || T.IDS.indexOf(raw.tune) !== -1) out.tune = raw.tune;
         out.check = raw.check !== false;
         return out;
     }

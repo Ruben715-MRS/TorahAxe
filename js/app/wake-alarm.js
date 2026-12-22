@@ -68,9 +68,9 @@ function wakeNext(s, place) {
 
 // L'air que l'on entendra : celui choisi ou, avec « Varier », celui du prochain réveil.
 function wakeTune(s) {
-    if (s.tune !== WakeTunesCore.VARY) return s.tune;
+    if (!WakeTunesCore.varies(s.tune)) return s.tune;
     const next = wakeNext(s, wakePlace())[0];
-    return next ? next.tune : WakeTunesCore.MELODIES[0];
+    return next ? next.tune : WakeTunesCore.pick(s.tune, 0, 'chaharit');
 }
 
 // « Écouter » : un passage de l'air, tout de suite, au volume du téléphone. Le même calcul que les fichiers de sonnerie.
@@ -147,11 +147,11 @@ function wakeAlarmRender(body) {
         const tune = wakeTune(s);
         list.appendChild(uiSelectRow({
             id: 'wake-tune', title: t('wake.tune'), value: s.tune, onChange: v => { wakeListenStop(); set(x => { x.tune = v; }); },
-            options: [[WakeTunesCore.VARY, t('wake.tune_vary')]].concat(['shabbat', 'known', 'plain'].flatMap(g => WakeTunesCore.TUNES.filter(x => x.group === g).map(x => [x.id, name(x.id), t('wake.tunes_' + g)])))
+            options: [WakeTunesCore.VARY, WakeTunesCore.VARY_SEFARAD].map(v => [v, t('wake.tune_' + v)]).concat(['sefarad', 'shabbat', 'known', 'plain'].flatMap(g => WakeTunesCore.TUNES.filter(x => x.group === g).map(x => [x.id, name(x.id), t('wake.tunes_' + g)])))
         }));
         list.appendChild(uiLinkRow({
             id: 'wake-listen', title: t(wakePlayer ? 'wake.listen_stop' : 'wake.listen'),
-            sub: s.tune === WakeTunesCore.VARY ? t('wake.listen_vary', { name: name(tune) }) : undefined, onClick: () => wakeListen(tune)
+            sub: WakeTunesCore.varies(s.tune) ? t('wake.listen_vary', { name: name(tune) }) : undefined, onClick: () => wakeListen(tune)
         }));
         list.appendChild(uiSelectRow({
             id: 'wake-rings', title: t('wake.length'), value: s.rings, onChange: v => set(x => { x.rings = Number(v); }),
