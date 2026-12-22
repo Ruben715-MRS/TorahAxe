@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const H = require('../js/halakhaCore.js');
 const D = require('../js/siddurHalakhaData.js');
+const M = require('../js/siddurHalakhaMore.js');
 const F = require('../js/siddurRubricFold.js');
 const root = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
@@ -20,8 +21,7 @@ H.RITES.forEach(rite => {
 // Les titres des notes d'une section, comme le lecteur les pose.
 function headings(section, rite) {
     const out = [];
-    const d = D.forSection(section, rite);
-    if (d) out.push(d.summary);
+    M.all(section, rite).forEach(d => out.push(d.summary));
     if (rite === 'sefarade' && /-chema$/.test(section)) out.push(D.CHEMA.summary);
     const f = 'data/siddur/' + books[rite][section] + 'fr/' + section + '.json';
     if (fs.existsSync(path.join(root, f))) Object.values(JSON.parse(read(f)).t).forEach(v => out.push(F.title(v[1].replace(/<[^>]+>/g, '').trim())));
@@ -44,7 +44,7 @@ test('chaque note du catalogue existe dans le Siddour de son rite', () => {
 test('les notes écrites à la main sont toutes au catalogue', () => {
     H.RITES.forEach(rite => {
         const have = new Set(H.notes(rite).map(n => H.key(n.heading)));
-        Object.keys(books[rite]).forEach(id => { const d = D.forSection(id, rite); if (d) assert.ok(have.has(H.key(d.summary)), rite + ' / ' + id + ' : « ' + d.summary + ' » manque'); });
+        Object.keys(books[rite]).forEach(id => { M.all(id, rite).forEach(d => assert.ok(have.has(H.key(d.summary)), rite + ' / ' + id + ' : « ' + d.summary + ' » manque')); });
     });
 });
 
@@ -56,11 +56,12 @@ test('chaque situation mène à un paragraphe qui existe', () => {
         assert.ok(n, rite + ' / ' + i.title);
         if (!i.target) return;
         if (n.made) { assert.ok(read('js/app/siddur.js').includes("['" + i.target + "', '"), i.title); return; }
-        const d = D.forSection(n.section, rite);
+        const d = M.all(n.section, rite).find(x => H.key(x.summary) === H.key(n.heading));
+        assert.ok(d, rite + ' / ' + i.title);
         const labels = d.blocks.flatMap(b => [b.h].concat((b.items || []).filter(Array.isArray).map(x => x[0]))).map(H.key);
         assert.ok(labels.indexOf(H.key(i.target)) >= 0, rite + ' / ' + i.title + ' : « ' + i.target + ' » introuvable');
     })));
-    assert.ok(seen.sefarade >= 20 && seen.ashkenaze >= 12 && seen.habad >= 14, JSON.stringify(seen));
+    assert.ok(seen.sefarade >= 26 && seen.ashkenaze >= 28 && seen.habad >= 26, JSON.stringify(seen));
     // toutes les situations écrites servent à au moins un rite, et citent une note connue
     H.SITUATIONS.forEach(g => g.items.forEach(i => H.RITES.forEach(r => { if (i.to[r]) assert.ok(H.note(i.to[r][0], r), i.title + ' (' + r + ')'); })));
 });
