@@ -973,11 +973,11 @@ function homeShiftCivil(civil, days) {
 function homeZmanOpts() { return zmStoredOpts(); }
 
 const HOME_ZMAN_NAMES = {
-    alot: 'Aube', misheyakir: 'Talit & Téfilines', netz: 'Lever', shemaGra: 'Fin du Chéma', tefilaGra: 'Fin de la Téfila', chatzot: 'Midi solaire', minchaGedola: 'Minha Guédola',
+    alot: 'Aube', misheyakir: 'Talit & Téfilines', netz: 'Lever', shemaMa: 'Fin du Chéma (Maguen Avraham)', shemaGra: 'Fin du Chéma (Gra)', tefilaMa: 'Fin de la Téfila (Maguen Avraham)', tefilaGra: 'Fin de la Téfila (Gra)', chatzot: 'Midi solaire', minchaGedola: 'Minha Guédola',
     minchaKetana: 'Minha Kétana', plag: 'Plag haMinha', shkia: 'Coucher', tzeit: 'Sortie des étoiles', chatzotLayla: 'Minuit'
 };
 const HOME_ZMAN_SHORT = {
-    alot: 'Aube', misheyakir: 'Talit & Téfilines', netz: 'Lever', shemaGra: 'Fin Chéma', tefilaGra: 'Fin Téfila', chatzot: 'Midi', minchaGedola: 'Début Minha',
+    alot: 'Aube', misheyakir: 'Talit & Téfilines', netz: 'Lever', shemaMa: 'Chéma M"A', shemaGra: 'Chéma Gra', tefilaMa: 'Téfila M"A', tefilaGra: 'Téfila Gra', chatzot: 'Midi', minchaGedola: 'Début Minha',
     minchaKetana: 'Minha kétana', plag: 'Plag', shkia: 'Coucher', tzeit: 'Étoiles', chatzotLayla: 'Minuit'
 };
 

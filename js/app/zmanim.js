@@ -2081,7 +2081,7 @@ function zmReminders(body) {
     body.appendChild(details);
 }
 
-// Le choix du profil (Rav Posen / Rav Ovadia Yossef) : règle d'un coup les six opinions de ZmanimCore.PROFILE_KEYS. Une ligne dans sa propre liste (js/app/ui-rows.js),
+// Le choix du profil (usage courant / Rav Posen / Rav Ovadia Yossef) : règle d'un coup les six opinions de ZmanimCore.PROFILE_KEYS. Une ligne dans sa propre liste (js/app/ui-rows.js),
 // avec sa note dessous.
 function zmProfileField(parent) {
     const current = ZmanimCore.profileOf(zmOpts);

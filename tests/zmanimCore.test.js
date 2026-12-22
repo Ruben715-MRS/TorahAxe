@@ -8,9 +8,9 @@ const MIN = 60000;
 const JLM = { name: 'Jérusalem', lat: 31.778, lon: 35.235, elevation: 0, tz: 'Asia/Jerusalem' };
 const DAYS = [[2026, 1, 15], [2026, 3, 20], [2026, 6, 21], [2026, 9, 22], [2026, 12, 21]];
 
-test('profileOf : les défauts sont le profil Rav Posen', () => {
-    assert.strictEqual(Z.profileOf({}), 'posen');
-    assert.strictEqual(Z.profileOf(undefined), 'posen');
+test('profileOf : les défauts sont le profil « usage courant »', () => {
+    assert.strictEqual(Z.profileOf({}), 'usage');
+    assert.strictEqual(Z.profileOf(undefined), 'usage');
 });
 
 test('profileOf : le profil Rav Ovadia, et « personnalisé » dès qu\'une clé s\'en écarte', () => {
@@ -51,7 +51,7 @@ test('chaque valeur d\'un profil est une opinion connue du moteur', () => {
 DAYS.forEach(([y, m, d]) => {
     const label = y + '-' + m + '-' + d;
     const ov = () => Z.zmanim(JLM, y, m, d, Z.applyProfile({}, 'ovadia'));
-    const po = () => Z.zmanim(JLM, y, m, d, {});
+    const po = () => Z.zmanim(JLM, y, m, d, Z.applyProfile({}, 'posen'));
 
     test('fiche, Rav Ovadia, ' + label + ' : aube B = lever − 72 min zmaniyot, heure zmanit I = (coucher − lever) / 12', () => {
         const z = ov();
@@ -163,4 +163,16 @@ test('Ticha Béav : sa fin de jeûne ne suit pas le réglage des jeûnes mineurs
     assert.strictEqual(Z.zmanim(JLM, g.year, g.month, g.day, { havdalah: 'min72' }).fastEndAv, Z.zmanim(JLM, g.year, g.month, g.day, { havdalah: 'min72' }).havdalah);
     const st = FastCore.state({ fixed: f.fixed, israel: false, now: 0, zmanimOf: () => ({ alot: 1, shkia: 2, fastEnd: 5, fastEndAv: 9 }) });
     assert.strictEqual(st.end, 9);
+});
+
+// Relevés de CalJ à Marseille (niveau de la mer). L'aube du 22 décembre et Rabénou Tam du 21 juin, arrondis vers le haut, ont une minute de plus que CalJ.
+const MARSEILLE = { name: 'Marseille', lat: 43.29695, lon: 5.38107, elevation: 0, tz: 'Europe/Paris' };
+[
+    [2026, 12, 22, { alot: '06:36', misheyakir: '07:05', netz: '08:08', shemaMa: '09:36', shemaGra: '10:22', tefilaMa: '10:36', tefilaGra: '11:07', chatzot: '12:37', minchaGedola: '13:07', minchaKetana: '15:14', plag: '16:10', shkia: '17:06', tzeit: '17:45', rabbenuTam: '18:00', chatzotLayla: '00:37' }],
+    [2026, 6, 21, { alot: '03:59', misheyakir: '04:44', netz: '05:58', shemaMa: '08:49', shemaGra: '09:49', tefilaMa: '10:26', tefilaGra: '11:06', chatzot: '13:40', minchaGedola: '14:19', minchaKetana: '18:10', plag: '19:46', shkia: '21:22', tzeit: '22:06', rabbenuTam: '22:55', chatzotLayla: '01:40' }]
+].forEach(([y, m, d, expected]) => {
+    test('horaires par défaut à Marseille, comme CalJ, ' + y + '-' + m + '-' + d, () => {
+        const z = Z.zmanim(MARSEILLE, y, m, d);
+        Object.keys(expected).forEach(k => assert.strictEqual(Z.formatTime(Z.rounded(z, k), MARSEILLE.tz), expected[k], k));
+    });
 });
