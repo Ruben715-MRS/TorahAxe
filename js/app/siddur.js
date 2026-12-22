@@ -2466,14 +2466,17 @@ function sdRenderNodes(nodes, parent, skipMark) {
                 parent.appendChild(r);
                 return;
             }
-            const inlineFr = node.n === 'small' && !m && !sdPrefs.heRub && !SD_HAS_NIQQUD.test(SiddurCore.plain(node)) ? sdInlineRubricFr(SiddurCore.plain(node)) : null;
+            // Une consigne liée au jour (« בעשרת ימי תשובה מוסיפים: ») se traduit comme les autres ; elle garde la couleur de son état.
+            const rub = !m || m.role === 'rubric';
+            const inlineFr = node.n === 'small' && rub && !sdPrefs.heRub && !SD_HAS_NIQQUD.test(SiddurCore.plain(node)) ? sdInlineRubricFr(SiddurCore.plain(node)) : null;
             // La consigne des trois pas en arrière après le Kaddich : sur sa propre ligne, avant Ossé chalom (en ligne, il s'intercalait dans le texte hébreu).
-            const ownLine = inlineFr && /^האומרים קדיש פוסעים שלוש פסיעות לאחור$/.test(SiddurCore.plain(node).replace(/\s+/g, ' ').trim());
-            if (inlineFr) { const r = sdEl('span', 'sd-small sd-small-rub' + (ownLine ? ' sd-rub-line' : ''), inlineFr); r.lang = 'fr'; r.dir = 'ltr'; parent.appendChild(r); return; }
+            // Une longue consigne aussi : en ligne, elle s'étirait sur la largeur du texte justifié.
+            const ownLine = inlineFr && (inlineFr.length > 90 || /^האומרים קדיש פוסעים שלוש פסיעות לאחור$/.test(SiddurCore.plain(node).replace(/\s+/g, ' ').trim()));
+            if (inlineFr) { const r = sdEl('span', 'sd-small sd-small-rub' + (ownLine ? ' sd-rub-line' : '') + (inlineFr.length > 90 ? ' sd-rub-long' : '') + (m ? ' ' + sdVariantClass(m) : ''), inlineFr); r.lang = 'fr'; r.dir = 'ltr'; parent.appendChild(r); return; }
             const split = node.n === 'small' && !m && !sdPrefs.heRub ? sdSplitRubricFr(SiddurCore.plain(node)) : null;
             if (split) {
                 // split.fr finit déjà par deux-points quand la consigne le portait : on ne le double pas. Avec du texte hébreu derrière, la consigne a sa propre ligne, alignée à gauche.
-                const r = sdEl('span', 'sd-small sd-small-rub' + (split.rest ? ' sd-rub-line' : ''), split.fr + (split.rest && !/:\s*\)?$/.test(split.fr) ? ' :' : '')); r.lang = 'fr'; r.dir = 'ltr'; parent.appendChild(r);
+                const r = sdEl('span', 'sd-small sd-small-rub' + (split.rest || split.fr.length > 90 ? ' sd-rub-line' : '') + (split.fr.length > 90 ? ' sd-rub-long' : ''), split.fr + (split.rest && !/:\s*\)?$/.test(split.fr) ? ' :' : '')); r.lang = 'fr'; r.dir = 'ltr'; parent.appendChild(r);
                 if (split.rest) { const h = sdEl('strong', 'sd-small sd-small-text'); h.lang = 'he'; h.dir = 'rtl'; h.appendChild(sdTextNode(' ' + split.rest)); parent.appendChild(h); }
                 if (split.tail) parent.appendChild(document.createTextNode(split.tail));
                 return;
@@ -2599,6 +2602,21 @@ const SD_INLINE_RUBRICS = {
 // Consignes ajoutées après un tour complet du Siddour (Roch Hachana, Haggada de Pessah, Chabbat, Hanouka…) : celles qui restaient en hébreu.
 // Même clé que ci-dessus. Traductions à relire par un rav (note pour le développeur : elle ne s'affiche pas dans l'application).
 Object.assign(SD_INLINE_RUBRICS, {
+    'כשאומר "עננו" יזהר מאד שלא להדגיש הנו"ן, שלא ישמע מלשון עינוי חלילה': 'En disant « Anénou », bien veiller à ne pas appuyer sur le noun : on y entendrait le mot « souffrance », à D. ne plaise',
+    'בשבת כשאומר איה, יכוון לקבל תוספת נשמה יתירה': 'Le Chabbat, en disant « Ayé », on pense à recevoir l\'âme supplémentaire',
+    'בתיבת אחד יכוון שהוא מוכן למסור נפשו על קידוש השם': 'Au mot « É\'had », on pense que l\'on est prêt à donner sa vie pour sanctifier le Nom',
+    'בשבת יום טוב אין אומרים פסוק זה': 'Le Chabbat et les jours de fête, on ne dit pas ce verset',
+    'בשבת תשובה': 'Le Chabbat Chouva',
+    'עמידה לליל שבת': 'Amida du vendredi soir',
+    'יניח הכוס מידו ויגלה את המצות.': 'On repose la coupe et l\'on découvre les matsot.',
+    'מחזיר את הקערה אל השולחן. המצות תהיינה מגלות בשעת אמירת ההגדה.': 'On remet le plateau sur la table. Les matsot restent découvertes pendant la lecture de la Haggada.',
+    'מוזגים כוס שלישי ומברכים ברכת המזון.': 'On verse la troisième coupe et l\'on dit le Birkat hamazon.',
+    'שלשה שאכלו כאחד חיבים לזמן והמזמן פותח': 'Trois personnes qui ont mangé ensemble doivent faire le Zimoun ; celui qui le conduit commence',
+    'ושותה בהסיבת שמאל.': 'On boit accoudé à gauche.',
+    'כל אחד מהמסבים לוקח כזית מן המצה השלישית עם כזית מרור, כורכים יחד, אוכלים בהסבה ובלי ברכה. לפני אכלו אומר.': 'Chaque convive prend un kazaït de la troisième matsa avec un kazaït de maror ; on les réunit et on les mange accoudé, sans bénédiction. Avant de manger, on dit :',
+    'כל אחד מהמסבים לוקח כזית מרור, מטבלו בחרוסת, מנער החרוסת, מברך ואוכל בלי הסבה.': 'Chaque convive prend un kazaït de maror, le trempe dans le \'harosset, secoue le \'harosset, dit la bénédiction et mange sans s\'accouder.',
+    'יקח המצות בסדר שהניחן, הפרוסה בין שתי השלמות, יאחז שלשתן בידו ויברך "המוציא" בכוונה על העליונה, ו"על אכילת מצה" בכוונה על הפרוסה. אחר כך יבצע כזית מן העליונה השלמה וכזית שני מן הפרוסה, ויטבלם במלח, ויאכל בהסבה שני הזיתים': 'On prend les matsot dans l\'ordre où on les a posées, la matsa brisée entre les deux entières. On les tient toutes les trois et l\'on dit « Hamotsi » en pensant à celle du haut, puis « Al akhilat matsa » en pensant à la matsa brisée. On prend ensuite un kazaït de celle du haut et un second de la brisée, on les trempe dans le sel et on mange les deux accoudé',
+    'בליל ראשון אומרים': 'Le premier soir, on dit',
     'בחלק מהמהדורות': 'Dans certaines éditions',
     'בתענית ציבור אומר כאן הש"ץ': 'Les jours de jeûne public, l\'officiant dit ici',
     'אוחז המצה בידו ומראה אותה למסובין': 'On tient la matsa à la main et on la montre aux convives',
