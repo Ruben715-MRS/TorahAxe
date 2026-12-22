@@ -2079,9 +2079,6 @@ function sdOpenDisplay() {
             (on) => { if (typeof readerLookupToggle === 'function') readerLookupToggle('siddur', on); });
         lk.querySelector('button').id = 'sd-lookup';
         body.appendChild(lk);
-        const nm = sdSwitch('Nom divin écrit יְהֹוָה avec « אדני »', sdPrefs.name !== 'source', (on) => { sdPrefs.name = on ? 'adonai' : 'source'; sdSavePrefs(); sdRerender(); });
-        nm.querySelector('button').id = 'sd-name';
-        body.appendChild(nm);
         const fabSw = sdSwitch('Bouton « Puis-je répondre ? »', sdPrefs.fab, (on) => {
             sdPrefs.fab = on;
             sdSavePrefs();
@@ -2093,6 +2090,27 @@ function sdOpenDisplay() {
         fabSw.querySelector('button').id = 'sd-fab-pref';
         body.appendChild(fabSw);
         body.appendChild(sdEl('p', 'sd-sheet-note sd-opt-hint', 'Masqué, le tableau des interruptions reste dans l\'accueil du Siddour, rubrique « Outils ».'));
+        // « Tout afficher » / « Tout masquer » : les aides à la lecture seulement. Les voyelles, l'écriture du Nom, la langue des consignes et les circonstances (deuil, minyan) sont
+        // des choix, pas des éléments à montrer : ces deux boutons n'y touchent pas.
+        const aids = [[sounds, 'sounds'], [fr, 'fr'], [ph, 'phon'], [jx, 'jx'], [fabSw, 'fab']];
+        const setAids = on => {
+            aids.forEach(([, key]) => { sdPrefs[key] = on; });
+            if (typeof readerLookupToggle === 'function') readerLookupToggle('siddur', on);
+            sdSavePrefs();
+            aids.map(([row]) => row).concat(lk).forEach(row => {
+                const sw = row.querySelector('button');
+                sw.classList.toggle('is-on', on);
+                sw.setAttribute('aria-checked', on ? 'true' : 'false');
+            });
+            const fab = toolEl('sd-fab');
+            if (!on && fab) fab.remove();
+            if (on && !fab && toolEl('sd-reader')) sdAddInterFab(toolEl('sd-reader'));
+            sdRerender();
+        };
+        body.appendChild(uiShowHideButtons(() => setAids(true), () => setAids(false)));
+        const nm = sdSwitch('Nom divin écrit יְהֹוָה avec « אדני »', sdPrefs.name !== 'source', (on) => { sdPrefs.name = on ? 'adonai' : 'source'; sdSavePrefs(); sdRerender(); });
+        nm.querySelector('button').id = 'sd-name';
+        body.appendChild(nm);
         const heRub = sdSwitch('Consignes en hébreu (comme le livre)', sdPrefs.heRub, (on) => { sdPrefs.heRub = on; sdSavePrefs(); sdRerender(); });
         heRub.querySelector('button').id = 'sd-herub';
         body.appendChild(heRub);

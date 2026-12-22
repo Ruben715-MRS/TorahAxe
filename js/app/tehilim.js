@@ -213,6 +213,12 @@ function tehilimFillDisplay(box) {
     segment('tehilim.layout_label', [['text', 'tehilim.layout_text'], ['verses', 'tehilim.layout_verses']], v.layout, tehilimSetLayout);
     // Les numéros n'existent que dans le texte continu : « Verset par verset » n'en a pas besoin.
     if (v.layout === 'text') box.appendChild(sdSwitch(t('tehilim.view_num'), v.num, () => tehilimToggle('num')));
+    // « Tout afficher » / « Tout masquer » : les interrupteurs ci-dessus (les numéros seulement quand leur ligne est proposée).
+    const setAll = on => {
+        ['tr', 'fr', 'int'].concat(v.layout === 'text' ? ['num'] : []).forEach(key => { if (!!tehilimView()[key] !== on) tehilimToggle(key); });
+        redraw();
+    };
+    box.appendChild(uiShowHideButtons(() => setAll(true), () => setAll(false)));
 
     box.appendChild(tehilimEl('p', 'sd-sheet-sub', t('tehilim.sheet_psalms')));
     segment('tehilim.plan_label', [['month', 'tehilim.plan_month'], ['week', 'tehilim.plan_week']], st.plan, tehilimSetPlan);

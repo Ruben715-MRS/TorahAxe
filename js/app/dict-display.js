@@ -145,18 +145,7 @@ function dictDisplayInit(id) {
         note.className = 'tool-small';
         note.textContent = t('tools.dd_always');
         panel.appendChild(note);
-        // « Tout afficher » et « Tout masquer », côte à côte à parts égales.
-        const actions = document.createElement('div');
-        actions.className = 'dd-actions';
-        [['tools.dd_reset', dictDisplayReset], ['tools.dd_none', dictDisplayHideAll]].forEach(([labelKey, action]) => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'reader-sheet-done';
-            btn.textContent = t(labelKey);
-            btn.onclick = () => action(id);
-            actions.appendChild(btn);
-        });
-        panel.appendChild(actions);
+        panel.appendChild(uiShowHideButtons(() => dictDisplayReset(id), () => dictDisplayHideAll(id)));
         sheet.append(backdrop, panel);
         screen.appendChild(sheet);
     }
