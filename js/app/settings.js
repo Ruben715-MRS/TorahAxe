@@ -703,6 +703,8 @@ function dtRender(body) {
         row.appendChild(cancel);
     }
     wrap.appendChild(row);
+    const cloud = typeof cbSection === 'function' ? cbSection() : null;
+    if (cloud) wrap.appendChild(cloud);
     if (dtTransfer) wrap.appendChild(dtTransferPanel());
     if (dtReceive) wrap.appendChild(dtReceivePanel());
     if (dtMsg) {

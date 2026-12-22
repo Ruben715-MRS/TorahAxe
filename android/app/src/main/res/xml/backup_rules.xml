@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Les livres téléchargés (dossier packs/, des centaines de Mo) sont exclus : au-delà de 25 Mo, Android ne sauvegarde plus rien. Ils se retéléchargent. -->
+<full-backup-content>
+    <exclude domain="file" path="packs/" />
+</full-backup-content>

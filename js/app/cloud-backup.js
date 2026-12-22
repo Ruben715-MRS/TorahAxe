@@ -1,0 +1,81 @@
+// Sauvegarde iCloud (Réglages › Mes données), iPhone et iPad seulement : éteinte au départ. Les règles sont dans js/cloudBackupCore.js, le plugin natif dans
+// ios/App/App/CloudBackupPlugin.swift. Elle est écrite à l'ouverture de l'application et quand elle passe en arrière-plan.
+function cbPlugin() {
+    const c = window.Capacitor;
+    return c && c.isNativePlatform && c.isNativePlatform() && c.getPlatform && c.getPlatform() === 'ios' && c.Plugins && c.Plugins.CloudBackup ? c.Plugins.CloudBackup : null;
+}
+let cbRemote;          // undefined : pas encore lue ; null : aucune ; { date, code }
+let cbAvailable = true;
+let cbAsk = '';        // 'restore' | 'delete' : le geste attend une seconde pression
+let cbNote = '';
+let cbChain = Promise.resolve();
+function cbState() { try { return CloudBackupCore.state(localStorage.getItem(CloudBackupCore.STATE_KEY)); } catch (e) { return { on: false, seen: '' }; } }
+function cbSetState(st) { try { localStorage.setItem(CloudBackupCore.STATE_KEY, JSON.stringify(st)); } catch (e) { /* stockage indisponible */ } }
+async function cbRead() {
+    const r = await cbPlugin().read();
+    cbAvailable = r.available !== false;
+    cbRemote = r.value ? CloudBackupCore.parse(r.value) : null;
+    return cbRemote;
+}
+// Écrit la sauvegarde si elle est activée ; `force` : remplacer celle d'un autre appareil (la personne l'a demandé).
+function cbSave(force) {
+    const run = async () => {
+        if (!cbPlugin() || !cbState().on) return;
+        await cbRead();
+        const todo = CloudBackupCore.decide(cbRemote, cbState());
+        if (!cbAvailable || (todo !== 'write' && !force)) return;
+        const code = await trMakeCode(CloudBackupCore.filter(dtEntries()));
+        if (code.length > CloudBackupCore.MAX_CHARS) { cbNote = 'La sauvegarde dépasse la place disponible dans iCloud : utilisez « Sauvegarder ».'; return; }
+        const value = { date: new Date().toISOString(), code: code };
+        await cbPlugin().write({ value: JSON.stringify(value) });
+        cbRemote = value;
+        cbSetState({ on: true, seen: value.date });
+    };
+    cbChain = cbChain.then(run).catch(() => { /* iCloud indisponible : on réessaiera */ });
+    return cbChain;
+}
+async function cbRestore() {
+    const r = await trReadCode(cbRemote.code);
+    if (!r.ok) { cbNote = r.error; apRender(); return; }
+    cbSetState({ on: true, seen: cbRemote.date });
+    dtApply(r.data);
+}
+function cbDate(iso) { return new Date(iso).toLocaleString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+// Le bloc de « Mes données » ; null hors de l'application iPhone.
+function cbSection() {
+    if (!cbPlugin()) return null;
+    const box = document.createElement('div');
+    const line = text => { const p = document.createElement('p'); p.className = 'modal-desc'; p.textContent = text; box.appendChild(p); };
+    if (cbRemote === undefined) { cbRead().then(apRender, () => { cbRemote = null; cbAvailable = false; apRender(); }); return box; }
+    const st = cbState();
+    if (!cbAvailable) { line('Sauvegarde iCloud : connectez-vous à iCloud dans les réglages de l\'iPhone.'); return box; }
+    const other = !!cbRemote && cbRemote.date !== st.seen;
+    const buttons = [dtButton(st.on ? 'Désactiver iCloud' : 'Sauvegarder dans iCloud', () => {
+        cbSetState({ on: !st.on, seen: st.seen });
+        cbAsk = ''; cbNote = '';
+        if (st.on) apRender(); else cbSave(false).then(apRender);
+    })];
+    if (cbRemote) buttons.push(dtButton(cbAsk === 'delete' ? 'Confirmer la suppression' : 'Supprimer d\'iCloud', () => {
+        if (cbAsk !== 'delete') { cbAsk = 'delete'; apRender(); return; }
+        cbAsk = '';
+        cbSetState({ on: false, seen: '' });
+        cbPlugin().remove().then(() => { cbRemote = null; apRender(); });
+    }));
+    box.appendChild(dtActionRow(buttons));
+    if (cbRemote) {
+        const more = [dtButton(cbAsk === 'restore' ? 'Confirmer la restauration' : 'Restaurer depuis iCloud', () => {
+            if (cbAsk !== 'restore') { cbAsk = 'restore'; apRender(); return; }
+            cbAsk = '';
+            cbRestore();
+        })];
+        if (st.on && other) more.push(dtButton('Remplacer par cet appareil', () => cbSave(true).then(apRender)));
+        box.appendChild(dtActionRow(more));
+        line('Dernière sauvegarde iCloud : ' + cbDate(cbRemote.date) + (other ? ' (faite par un autre appareil ou avant une réinstallation ; rien n\'est écrasé sans votre accord).' : '.'));
+    } else line(st.on ? 'iCloud est activé.' : 'Sauvegarde automatique dans votre iCloud, sans compte dans TorahAxe. La pureté familiale n\'y est pas copiée.');
+    if (cbNote) line(cbNote);
+    return box;
+}
+if (typeof window !== 'undefined') {
+    window.addEventListener('load', () => setTimeout(() => cbSave(false), 3000));
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') cbSave(false); });
+}
