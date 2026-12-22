@@ -52,7 +52,7 @@ public class WakeAlarmService extends Service {
             ServiceCompat.startForeground(this, NOTIFICATION_ID, notification(),
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q ? ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK : 0);
             silence();   // une sonnerie déjà en cours est remplacée
-            play();
+            play(soundId(intent == null ? null : intent.getStringExtra("sound")));
             handler.postDelayed(this::finish, seconds * 1000L);
         } catch (Exception e) {
             Log.e("WakeAlarm", "sonnerie impossible", e);
@@ -61,13 +61,19 @@ public class WakeAlarmService extends Service {
         return START_NOT_STICKY;
     }
 
-    private void play() throws java.io.IOException {
+    // L'air choisi (res/raw, voir js/wakeTunesCore.js) ; la sonnerie d'origine s'il n'existe pas ou plus.
+    private int soundId(String name) {
+        int id = name != null && name.matches("reveil[a-z_]*") ? getResources().getIdentifier(name, "raw", getPackageName()) : 0;
+        return id != 0 ? id : R.raw.reveil;
+    }
+
+    private void play(int sound) throws java.io.IOException {
         player = new MediaPlayer();
         player.setAudioAttributes(new AudioAttributes.Builder()
             .setUsage(AudioAttributes.USAGE_ALARM)
             .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
             .build());
-        player.setDataSource(this, Uri.parse("android.resource://" + getPackageName() + "/" + R.raw.reveil));
+        player.setDataSource(this, Uri.parse("android.resource://" + getPackageName() + "/" + sound));
         player.setLooping(true);
         player.setOnErrorListener((mp, what, extra) -> {
             finish();

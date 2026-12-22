@@ -32,6 +32,15 @@
 		C0A55B11D0E1F2A3B4C5D6E7 /* CompassPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A55F11D0E1F2A3B4C5D6E7 /* CompassPlugin.swift */; };
 		C0A55B13D0E1F2A3B4C5D6E7 /* CloudBackupPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A55F13D0E1F2A3B4C5D6E7 /* CloudBackupPlugin.swift */; };
 		C0A55B15D0E1F2A3B4C5D6E7 /* reveil.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0A55F15D0E1F2A3B4C5D6E7 /* reveil.wav */; };
+		C0A55B20D0E1F2A3B4C5D6E7 /* reveil_yigdal.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0A55F20D0E1F2A3B4C5D6E7 /* reveil_yigdal.wav */; };
+		C0A55B21D0E1F2A3B4C5D6E7 /* reveil_menouha.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0A55F21D0E1F2A3B4C5D6E7 /* reveil_menouha.wav */; };
+		C0A55B22D0E1F2A3B4C5D6E7 /* reveil_adon.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0A55F22D0E1F2A3B4C5D6E7 /* reveil_adon.wav */; };
+		C0A55B23D0E1F2A3B4C5D6E7 /* reveil_chir.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0A55F23D0E1F2A3B4C5D6E7 /* reveil_chir.wav */; };
+		C0A55B24D0E1F2A3B4C5D6E7 /* reveil_eliyahou.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0A55F24D0E1F2A3B4C5D6E7 /* reveil_eliyahou.wav */; };
+		C0A55B25D0E1F2A3B4C5D6E7 /* reveil_hine.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0A55F25D0E1F2A3B4C5D6E7 /* reveil_hine.wav */; };
+		C0A55B26D0E1F2A3B4C5D6E7 /* reveil_hevenou.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0A55F26D0E1F2A3B4C5D6E7 /* reveil_hevenou.wav */; };
+		C0A55B27D0E1F2A3B4C5D6E7 /* reveil_hava.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0A55F27D0E1F2A3B4C5D6E7 /* reveil_hava.wav */; };
+		C0A55B28D0E1F2A3B4C5D6E7 /* reveil_haverim.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0A55F28D0E1F2A3B4C5D6E7 /* reveil_haverim.wav */; };
 		C0A55B12D0E1F2A3B4C5D6E7 /* CalendarExportPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A55F12D0E1F2A3B4C5D6E7 /* CalendarExportPlugin.swift */; };
 		844F44F2478BA2F355CF293C /* TorahAxeWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A8DD99332D7C6E731DF26CE5 /* TorahAxeWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		0FD8EFF9CAAFE5C098C33CAE /* ZmanimWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 894D187EEB1C24EA48FD6DC5 /* ZmanimWidget.swift */; };
@@ -99,6 +108,15 @@
 		C0A55F11D0E1F2A3B4C5D6E7 /* CompassPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassPlugin.swift; sourceTree = "<group>"; };
 		C0A55F13D0E1F2A3B4C5D6E7 /* CloudBackupPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudBackupPlugin.swift; sourceTree = "<group>"; };
 		C0A55F15D0E1F2A3B4C5D6E7 /* reveil.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = reveil.wav; sourceTree = "<group>"; };
+		C0A55F20D0E1F2A3B4C5D6E7 /* reveil_yigdal.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = reveil_yigdal.wav; path = Sonneries/reveil_yigdal.wav; sourceTree = "<group>"; };
+		C0A55F21D0E1F2A3B4C5D6E7 /* reveil_menouha.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = reveil_menouha.wav; path = Sonneries/reveil_menouha.wav; sourceTree = "<group>"; };
+		C0A55F22D0E1F2A3B4C5D6E7 /* reveil_adon.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = reveil_adon.wav; path = Sonneries/reveil_adon.wav; sourceTree = "<group>"; };
+		C0A55F23D0E1F2A3B4C5D6E7 /* reveil_chir.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = reveil_chir.wav; path = Sonneries/reveil_chir.wav; sourceTree = "<group>"; };
+		C0A55F24D0E1F2A3B4C5D6E7 /* reveil_eliyahou.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = reveil_eliyahou.wav; path = Sonneries/reveil_eliyahou.wav; sourceTree = "<group>"; };
+		C0A55F25D0E1F2A3B4C5D6E7 /* reveil_hine.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = reveil_hine.wav; path = Sonneries/reveil_hine.wav; sourceTree = "<group>"; };
+		C0A55F26D0E1F2A3B4C5D6E7 /* reveil_hevenou.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = reveil_hevenou.wav; path = Sonneries/reveil_hevenou.wav; sourceTree = "<group>"; };
+		C0A55F27D0E1F2A3B4C5D6E7 /* reveil_hava.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = reveil_hava.wav; path = Sonneries/reveil_hava.wav; sourceTree = "<group>"; };
+		C0A55F28D0E1F2A3B4C5D6E7 /* reveil_haverim.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = reveil_haverim.wav; path = Sonneries/reveil_haverim.wav; sourceTree = "<group>"; };
 		C0A55F12D0E1F2A3B4C5D6E7 /* CalendarExportPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarExportPlugin.swift; sourceTree = "<group>"; };
 		D7C447E2D18FDC9FFCDAA1C6 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
 		894D187EEB1C24EA48FD6DC5 /* ZmanimWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZmanimWidget.swift; sourceTree = "<group>"; };
@@ -169,6 +187,15 @@
 				C0A55F11D0E1F2A3B4C5D6E7 /* CompassPlugin.swift */,
 				C0A55F13D0E1F2A3B4C5D6E7 /* CloudBackupPlugin.swift */,
 				C0A55F15D0E1F2A3B4C5D6E7 /* reveil.wav */,
+				C0A55F20D0E1F2A3B4C5D6E7 /* reveil_yigdal.wav */,
+				C0A55F21D0E1F2A3B4C5D6E7 /* reveil_menouha.wav */,
+				C0A55F22D0E1F2A3B4C5D6E7 /* reveil_adon.wav */,
+				C0A55F23D0E1F2A3B4C5D6E7 /* reveil_chir.wav */,
+				C0A55F24D0E1F2A3B4C5D6E7 /* reveil_eliyahou.wav */,
+				C0A55F25D0E1F2A3B4C5D6E7 /* reveil_hine.wav */,
+				C0A55F26D0E1F2A3B4C5D6E7 /* reveil_hevenou.wav */,
+				C0A55F27D0E1F2A3B4C5D6E7 /* reveil_hava.wav */,
+				C0A55F28D0E1F2A3B4C5D6E7 /* reveil_haverim.wav */,
 				C0A55F12D0E1F2A3B4C5D6E7 /* CalendarExportPlugin.swift */,
 				D7C447E2D18FDC9FFCDAA1C6 /* App.entitlements */,
 			);
@@ -294,6 +321,15 @@
 				50B271D11FEDC1A000F3C39B /* public in Resources */,
 				504EC30F1FED79650016851F /* Assets.xcassets in Resources */,
 				C0A55B15D0E1F2A3B4C5D6E7 /* reveil.wav in Resources */,
+				C0A55B20D0E1F2A3B4C5D6E7 /* reveil_yigdal.wav in Resources */,
+				C0A55B21D0E1F2A3B4C5D6E7 /* reveil_menouha.wav in Resources */,
+				C0A55B22D0E1F2A3B4C5D6E7 /* reveil_adon.wav in Resources */,
+				C0A55B23D0E1F2A3B4C5D6E7 /* reveil_chir.wav in Resources */,
+				C0A55B24D0E1F2A3B4C5D6E7 /* reveil_eliyahou.wav in Resources */,
+				C0A55B25D0E1F2A3B4C5D6E7 /* reveil_hine.wav in Resources */,
+				C0A55B26D0E1F2A3B4C5D6E7 /* reveil_hevenou.wav in Resources */,
+				C0A55B27D0E1F2A3B4C5D6E7 /* reveil_hava.wav in Resources */,
+				C0A55B28D0E1F2A3B4C5D6E7 /* reveil_haverim.wav in Resources */,
 				50379B232058CBB4000EE86E /* capacitor.config.json in Resources */,
 				504EC30D1FED79650016851F /* Main.storyboard in Resources */,
 				2FAD9763203C412B000D30F8 /* config.xml in Resources */,

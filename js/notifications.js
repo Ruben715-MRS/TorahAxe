@@ -56,7 +56,6 @@
     var WAKE_ID_BASE = QUOTE_ID_BASE + QUOTE_ID_SPAN;   // le réveil de Chabbat : WAKE_ID_BASE … + WAKE_ID_SPAN - 1
     var WAKE_ID_SPAN = 100;
     var WAKE_TEST_ID = WAKE_ID_BASE + WAKE_ID_SPAN - 1;
-    var WAKE_SOUND = 'reveil.wav';
     var IOS_MAX = 63;            // iOS garde 64 notifications en attente ; une place reste libre pour un rappel d'essai
     var HORIZON_DAYS = 7;
     var HANOUKA_HORIZON_DAYS = 10;
@@ -88,8 +87,8 @@
     }
 
     // Une sonnerie de l'iPhone : notification « urgente » (elle passe outre une Concentration, si l'utilisateur l'autorise), son de 29 s qui s'arrête seul.
-    function ringNote(at, title, body) {
-        return { title: title, body: body, sound: WAKE_SOUND, interruptionLevel: 'timeSensitive', schedule: { at: new Date(at), allowWhileIdle: true }, extra: { route: 'wake' } };
+    function ringNote(at, sound, title, body) {
+        return { title: title, body: body, sound: sound + '.wav', interruptionLevel: 'timeSensitive', schedule: { at: new Date(at), allowWhileIdle: true }, extra: { route: 'wake' } };
     }
 
     // Le réveil de Chabbat et de Yom Tov : { alarms, seconds, notes }. `notes` : les notifications (la vérification de la veille et, sur iPhone, les sonneries).
@@ -106,7 +105,7 @@
             };
         });
         if (!android) {
-            core.rings(plan.alarms, s.rings).forEach(function (r) { notes.push(ringNote(r.at, deps.tr('wake.ring_' + r.kind), deps.tr('wake.ring_body', { n: r.n, total: s.rings }))); });
+            core.rings(plan.alarms, s.rings).forEach(function (r) { notes.push(ringNote(r.at, r.sound, deps.tr('wake.ring_' + r.kind), deps.tr('wake.ring_body', { n: r.n, total: s.rings }))); });
         }
         return { alarms: plan.alarms, seconds: core.ANDROID_SECONDS[s.rings - 1], notes: notes };
     }
@@ -115,19 +114,19 @@
     function setAndroidAlarms(wake) {
         var w = deps.wakePlugin ? deps.wakePlugin() : null;
         if (!w) return Promise.resolve();
-        return w.set({ alarms: wake.alarms.map(function (a) { return { at: a.at, seconds: wake.seconds }; }) }).catch(function () {});
+        return w.set({ alarms: wake.alarms.map(function (a) { return { at: a.at, seconds: wake.seconds, sound: a.sound }; }) }).catch(function () {});
     }
 
-    // « Essayer la sonnerie », dans `seconds` secondes : le temps de verrouiller le téléphone. Une seule sonnerie.
-    function testWake(seconds) {
+    // « Essayer la sonnerie », dans `seconds` secondes : le temps de verrouiller le téléphone. Une seule sonnerie ; `sound` : le fichier de l'air, sans extension.
+    function testWake(seconds, sound) {
         var p = deps.plugin();
         if (!p) return Promise.resolve(false);
         var at = deps.now() + seconds * 1000;
         var w = deps.wakePlugin();
-        if (w) return w.test({ at: at, seconds: 30 }).then(function (r) { return !!r.ok; }).catch(function () { return false; });
+        if (w) return w.test({ at: at, seconds: 30, sound: sound }).then(function (r) { return !!r.ok; }).catch(function () { return false; });
         return p.requestPermissions().then(function (r) {
             if (r.display !== 'granted') return false;
-            return p.schedule({ notifications: [Object.assign({ id: WAKE_TEST_ID }, ringNote(at, deps.tr('wake.test_title'), deps.tr('wake.test_body')))] }).then(function () { return true; });
+            return p.schedule({ notifications: [Object.assign({ id: WAKE_TEST_ID }, ringNote(at, sound, deps.tr('wake.test_title'), deps.tr('wake.test_body')))] }).then(function () { return true; });
         }).catch(function () { return false; });
     }
 

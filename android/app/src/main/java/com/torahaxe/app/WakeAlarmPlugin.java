@@ -15,8 +15,8 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
 // Réveil de Chabbat et de Yom Tov sur Android (js/notifications.js, js/app/wake-alarm.js). Sur iPhone, ce sont des notifications : pas d'équivalent Swift.
-//  - set({ alarms: [{ at, seconds }] }) : remplace toutes les alarmes (liste vide : aucune) ; { ok } faux si l'autorisation manque ;
-//  - test({ at, seconds }) : une sonnerie d'essai, à part ; { ok } ;
+//  - set({ alarms: [{ at, seconds, sound }] }) : remplace toutes les alarmes (liste vide : aucune) ; { ok } faux si l'autorisation manque ;
+//  - test({ at, seconds, sound }) : une sonnerie d'essai, à part ; { ok } ;
 //  - status : { exact, volume } : l'autorisation « Alarmes et rappels », et le volume d'alarme en % ;
 //  - askExact : ouvre l'écran d'Android qui donne cette autorisation.
 @CapacitorPlugin(name = "WakeAlarm")
@@ -40,7 +40,7 @@ public class WakeAlarmPlugin extends Plugin {
             call.resolve(ok(false));
             return;
         }
-        WakeAlarmStore.armTest(getContext(), at.longValue(), call.getInt("seconds", 30));
+        WakeAlarmStore.armTest(getContext(), at.longValue(), call.getInt("seconds", 30), call.getString("sound"));
         call.resolve(ok(true));
     }
 

@@ -5,6 +5,7 @@ const path = require('node:path');
 const W = require('../js/wakeAlarmCore.js');
 const Z = require('../js/zmanimCore.js');
 const Reminder = require('../js/zmanimReminderCore.js');
+const T = require('../js/wakeTunesCore.js');
 const { create } = require('../js/notifications.js');
 
 const place = Z.normalizePlace({ name: 'Marseille', lat: 43.2965, lon: 5.3698, elevation: 0, tz: 'Europe/Paris' });
@@ -88,18 +89,48 @@ test('Android : une vraie alarme par réveil, aucune notification sonore ; régl
     await api.scheduleZmanim();
     assert.equal(sets[0].length, W.MAX_ALARMS);
     assert.equal(sets[0][0].seconds, 120);
+    assert.equal(sets[0][0].sound, 'reveil');
     assert.equal(calls.schedule.filter(n => n.sound).length, 0);
     assert.ok(calls.schedule.some(n => /check_title/.test(n.title)));
     await build({ wakePlugin, wake: () => ({ on: false }) }).api.scheduleZmanim();
     assert.deepEqual(sets[1], []);
 });
 
-test('sonneries en PCM, de moins de 30 s : au-delà, iOS joue le son du système', () => {
-    ['ios/App/App/reveil.wav', 'android/app/src/main/res/raw/reveil.wav'].forEach(f => {
-        const b = fs.readFileSync(path.join(__dirname, '..', f));
-        assert.equal(b.readUInt16LE(20), 1);
-        const seconds = b.readUInt32LE(40) / b.readUInt32LE(28);
-        assert.ok(seconds > 25 && seconds < 30, f + ' : ' + seconds + ' s');
+test('airs : chaque note est lisible, et chaque air a la longueur de sa partition', () => {
+    const total = { yigdal: 64, menouha: 128, adon: 96, chir: 126, eliyahou: 96, hine: 96, hevenou: 64, hava: 128, haverim: 64 };
+    assert.deepEqual(Object.keys(total), T.MELODIES);
+    T.MELODIES.forEach(id => {
+        const tune = T.get(id), last = T.score(tune).pop();
+        const units = Math.round((last.at + last.len) * tune.bpm / 60 * tune.unit * 100) / 100;
+        assert.ok(units === total[id], id + ' : ' + units);
+        assert.ok(T.score(tune).every(n => n.f === null || (n.f > 400 && n.f < 1500)), id);
     });
-    assert.match(fs.readFileSync(path.join(__dirname, '../ios/App/App.xcodeproj/project.pbxproj'), 'utf8'), /reveil\.wav in Resources \*\/,/);
+});
+
+test('airs : « Varier » change d\'air à chaque réveil, sans changer celui d\'un réveil déjà prévu ; un air inconnu revient au carillon', () => {
+    const vary = Object.assign({}, ON, { tune: 'vary' });
+    const a = plan(vary, '2026-12-22T10:00:00+01:00').alarms, b = plan(vary, '2026-12-23T10:00:00+01:00').alarms;
+    assert.equal(new Set(a.map(x => x.sound)).size, a.length);
+    assert.deepEqual(a.map(x => x.sound), b.map(x => x.sound));
+    const heard = new Set();
+    for (let w = 0; w < 9; w++) heard.add(T.pick('vary', 740000 + 7 * w, 'chaharit'));
+    assert.equal(heard.size, 9);
+    assert.equal(W.normalize({ tune: 'x' }).tune, 'reveil');
+    assert.equal(plan(Object.assign({}, ON, { tune: 'hava' }), '2026-12-22T10:00:00+01:00').alarms[0].sound, 'reveil_hava');
+});
+
+test('sonneries en PCM, de moins de 30 s (au-delà, iOS joue le son du système), un fichier par air, dans le projet Xcode et sur Android, avec son nom affiché', () => {
+    const project = fs.readFileSync(path.join(__dirname, '../ios/App/App.xcodeproj/project.pbxproj'), 'utf8');
+    const texts = JSON.parse(fs.readFileSync(path.join(__dirname, '../ui/fr.json'), 'utf8')).wake;
+    T.IDS.forEach(id => {
+        const name = T.file(id) + '.wav';
+        [['ios/App/App/' + (id === 'reveil' ? '' : 'Sonneries/'), 23], ['android/app/src/main/res/raw/', 13]].forEach(([dir, min]) => {
+            const b = fs.readFileSync(path.join(__dirname, '..', dir, name));
+            assert.equal(b.readUInt16LE(20), 1);
+            const seconds = b.readUInt32LE(40) / b.readUInt32LE(28);
+            assert.ok(seconds > min && seconds < 29.5, dir + name + ' : ' + seconds + ' s');
+        });
+        assert.ok(project.includes('/* ' + name + ' in Resources */,'), name);
+        assert.ok(texts['tune_' + id], id);
+    });
 });

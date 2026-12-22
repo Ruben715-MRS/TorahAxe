@@ -89,11 +89,19 @@ function uiSelectRow(o) {
     row.appendChild(label);
     const select = uiNode('select', 'ui-row-select');
     select.id = o.id;
-    o.options.forEach(([value, txt]) => {
+    // Un troisième élément nomme un groupe : les options qui se suivent sous le même nom sont réunies.
+    let set = null;
+    o.options.forEach(([value, txt, group]) => {
+        if (!group) set = null;
+        else if (!set || set.label !== group) {
+            set = document.createElement('optgroup');
+            set.label = group;
+            select.appendChild(set);
+        }
         const opt = document.createElement('option');
         opt.value = String(value);
         opt.textContent = txt;
-        select.appendChild(opt);
+        (set || select).appendChild(opt);
     });
     select.value = String(o.value);
     select.onchange = () => o.onChange(select.value);
