@@ -13,10 +13,10 @@
 })(typeof self !== 'undefined' ? self : this, function (Data) {
     'use strict';
 
-    var A = '\u05B7', Q = '\u05B8', E = '\u05B6', TS = '\u05B5', I = '\u05B4', O = '\u05B9';
+    var A = '\u05B7', Q = '\u05B8', E = '\u05B6', TS = '\u05B5', I = '\u05B4', O = '\u05B9', U = '\u05BC';
     var VOWEL = { '\u05B1': E, '\u05B2': A, '\u05B3': Q, '\u05C7': Q, '\u05BA': O };
     // Les voyelles possibles d'un préfixe collé ('' : chva, ou וּ).
-    var PREFIX_VOWELS = { 'ו': ['', A, Q, I, E, TS], 'ד': ['', A, I, E], 'ש': [E], 'ה': [A, Q, E], 'ב': ['', A, Q, I, E, TS], 'ל': ['', A, Q, I, E, TS], 'כ': ['', A, Q, I, E, TS], 'מ': [I, TS] };
+    var PREFIX_VOWELS = { 'ו': ['', U, A, Q, I, E, TS], 'ד': ['', A, I, E], 'ש': [E], 'ה': [A, Q, E], 'ב': ['', A, Q, I, E, TS], 'ל': ['', A, Q, I, E, TS], 'כ': ['', A, Q, I, E, TS], 'מ': [I, TS] };
 
     // Le mot en une suite de { c : lettre (שׂ distingué de שׁ), v : sa voyelle ou '' } ; daguesh, chva, accents et ponctuation ne comptent pas.
     function parse(word) {
@@ -27,6 +27,7 @@
             if (!last) return;
             if (ch === '\u05C2') last.c = 'שׂ';
             else if ((ch >= '\u05B1' && ch <= '\u05BB') || ch === '\u05C7') last.v = VOWEL[ch] || ch;
+            else if (ch === U && last.c === 'ו' && !last.v) last.v = U;   // וּ se lit « ou » : שׁוּק (marché) n'est pas שׁוֹק (cuisse)
         });
         return out;
     }
@@ -64,13 +65,16 @@
             var allowed = p.length >= 3 && PREFIX_VOWELS[p[0].c];
             if (!allowed || (!bare && allowed.indexOf(p[0].v) < 0)) return [];
             p = p.slice(1);
-            var hit = find(p);
+            var hit = !bare && !hasVowels(p) ? [] : find(p).filter(function (e) { return e.pos !== 'sigle'; });   // un sigle (וַה׳) n'a pas de préfixe à retirer
             if (hit.length) return hit;
         }
         return [];
     }
 
     // L'araméen contracte עַל (« sur ») en אַ, collé au mot suivant dont la première lettre prend un daguesh : אַקְּרָא = « sur le verset ». Rend le mot sans ce préfixe, ou null.
+    // Le Nom divin abrégé (ה׳), seul ou après un préfixe vocalisé : וַה׳, בַּה׳, לַה׳. Le sigle ב״ה (l'école de Hillel) et le mot בָּהּ (« en elle ») sont autre chose.
+    var HACHEM = { id: 'hachem', common: true, michna: true, he: 'ה׳', forms: ['ה׳'], tr: 'Hachem', pos: 'abréviation', fr: ['Hachem (l’Éternel)'], note: 'Le Nom divin, abrégé. Un préfixe peut le précéder : וַה׳, « et Hachem » ; לַה׳, « à Hachem ».', root: null, level: 0 };
+    function isHachem(word) { return /^(?:[א-ת][\u0591-\u05C7]+)*ה[׳'’]$/.test(String(word)); }
     var ON = { id: 'on', common: true, michna: true, he: 'אַ', forms: ['אַ'], tr: 'a', pos: 'préfixe araméen', fr: ['sur', 'à propos de'], note: 'Contraction de עַל, collée au mot qui suit.', root: null, level: 0 };
     function afterOn(word) {
         var m = /^א[\u05B0\u05BD]*\u05B7[\u05BD]*(([בגדוזטיכלמנספצקשת])([\u0591-\u05C7]*).*)$/.exec(String(word));
@@ -97,5 +101,5 @@
         return 'same';
     }
 
-    return { ENTRIES: ENTRIES, whole: whole, peeled: peeled, ON: ON, afterOn: afterOn, prefixOk: prefixOk, compare: compare };
+    return { ENTRIES: ENTRIES, whole: whole, peeled: peeled, ON: ON, HACHEM: HACHEM, isHachem: isHachem, afterOn: afterOn, prefixOk: prefixOk, compare: compare };
 });

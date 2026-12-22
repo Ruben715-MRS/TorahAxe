@@ -229,10 +229,17 @@
     //  - doubt : vrai si la seule fiche trouvée a d'autres voyelles que le mot (עַד n'est pas עֵד) : l'écran préfère alors le dictionnaire hébreu s'il connaît ce mot.
     // `G` : GemaraCore ; `norm` : la normalisation de LexiconCore (lettres seules, finales ordinaires).
     function lookup(G, norm, word, C, isWord) {
+        // Une citation collée à son préfixe (בְּ״בַל תּוֹסִיף״) : ce guillemet n'est pas celui d'un sigle, le mot se lit sans lui.
+        word = String(word).replace(/^((?:[ודשהבלכמ][\u0591-\u05C7]+){1,2})["״](?=[א-ת][\u0591-\u05C7]*[א-ת])(?=.*[\u05B1-\u05BB])/, '$1');
         var key = norm(word);
         if (!key) return null;
         var out = { word: word, key: key, abbr: [], direct: [], moreDirect: 0, near: [], guess: null, doubt: false };
+        if (C && C.isHachem(word)) { out.direct = [C.HACHEM]; return out; }
         if (/[״"׳']/.test(word)) out.abbr = G.searchAbbreviations(word).results.filter(function (a) { return a.key === key; }).slice(0, 3);
+        // Cette forme écrite du dictionnaire (חוּטֵי, מוּעָד…) est-elle le mot touché, voyelles comprises ? Sans quoi הַמּוֹעֵד (la fête) devenait un bœuf « averti ».
+        var asForm = function (e, v, skip) { return e.forms.some(function (f) { return norm(f) === v && (!C || C.compare(word, v === e.key && !NIKUD1.test(f) ? e.he : f, skip) !== 'other'); }); };
+        // Une expression (חֹל הַמּוֹעֵד) range chacun de ses mots parmi ses formes : elle ne compte pas comme fiche du mot.
+        var single = function (e) { return !e.wordKeys || e.wordKeys.length < 2; };
         var common = C ? C.whole(word) : [];
         if (C && !common.length && !out.abbr.length && !(isWord && isWord(word))) {
             // Le mot que le dictionnaire de la Guémara trouve en retirant le moins de lettres l'emporte : וְהָכִי est וְ + הָכִי, pas וְהָ + כִּי.
@@ -240,7 +247,7 @@
             for (; depth < 3; depth++) {
                 var v0 = key.slice(depth);
                 if (v0.length < 2 || !C.prefixOk(word, depth)) { depth = 3; break; }
-                if (G.ENTRIES.some(function (e) { return e.key === v0 ? C.compare(word, e.he, depth) !== 'other' : e.forms.some(function (f) { return norm(f) === v0; }); })) break;
+                if (G.ENTRIES.some(function (e) { return e.key === v0 ? C.compare(word, e.he, depth) !== 'other' : single(e) && asForm(e, v0, depth); })) break;
             }
             if (depth) common = C.peeled(word, depth);
         }
@@ -252,7 +259,7 @@
         }
         // אַקְּרָא, אַסֵּיפָא : le préfixe אַ (« sur »), si le mot entier n'est pas lui-même une fiche ; `prefix` est sa fiche, `rest` le mot qui suit, déjà cherché.
         var rest = C && C.afterOn(word);
-        var spelled = function (e) { return e.key === key ? C.compare(word, e.he) !== 'other' : e.forms.some(function (f) { return norm(f) === key; }); };
+        var spelled = function (e) { return e.key === key ? C.compare(word, e.he) !== 'other' : asForm(e, key, 0); };
         if (rest && !out.abbr.length && !G.ENTRIES.some(spelled) && !(isWord && isWord(word))) {
             var sub = lookup(G, norm, rest, C, isWord);
             if ((sub && sub.direct.length && !sub.doubt) || (isWord && isWord(rest))) {
@@ -298,7 +305,7 @@
                 variants.forEach(function (v, skip) {
                     var byForm = e.forms.some(function (f) { return norm(f) === v; });
                     if ((e.key !== v && !byForm) || (skip && !C.prefixOk(word, skip))) return;
-                    worst = Math.min(worst, !byForm && C.compare(word, e.he, skip) === 'other' ? 1 : 0);
+                    worst = Math.min(worst, asForm(e, v, skip) || (e.key === v && C.compare(word, e.he, skip) !== 'other') ? 0 : 1);
                 });
                 return worst;
             };

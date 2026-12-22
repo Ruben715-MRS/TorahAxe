@@ -87,3 +87,18 @@ test('une hypothèse par la racine : jamais une expression, ni une racine à let
         if (g) { assert.ok(g.results.every(e => e.wordKeys.length === 1), w); assert.ok(g.roots.every(x => !/[ויהאנן]/.test(x)), w); }
     });
 });
+
+test('formes fréquentes relues : chacune a son sens, pas celui d\'un homographe', () => {
+    const want = {
+        'חָבִית': /tonneau/, 'כֶּלֶב': /chien/, 'מִלְחָמָה': /guerre/, 'אָבֵל': /endeuillé/, 'עֲבֵירָה': /transgression/, 'רֵיחַ': /odeur/, 'תְּלָתִין': /trente/, 'לִמְכּוֹר': /vendre/,
+        'בִּפְנִים': /intérieur/, 'מֵתוּ': /morts/, 'בָּאוּ': /venus/, 'כָּתוּב': /écrit/, 'מַצּוֹת': /azymes/, 'קָמִיבַּעְיָא': /question/, 'מְנָהָנֵי': /d’où/, 'אַרֵישָׁא': /première partie/,
+        'שׁוֹק': /cuisse/, 'הַשּׁוּק': /marché/, 'לְשַׁלֵּם': /payer/, 'שָׁלֵם': /entier/, 'מִלְוָה': /prêt/, 'עָבְדִי': /ils font/, 'עַבְדִּי': /mon esclave/, 'וַה׳': /Hachem/, 'נָגַע': /touché/,
+        'צוֹאָה': /excrément/, 'שֵׁכָר': /bière/, 'אִמָּהּ': /mère/, 'מִדְבָּר': /désert/, 'בָּנַי': /mes fils/, 'קֶשֶׁר': /nœud/, 'נֵפֶל': /avorton/, 'בְּשָׂמִים': /aromates/, 'הָאֵבֶל': /deuil/,
+        'מֵתוֹ': /son mort/, 'חָבִיּוֹת': /tonneaux/, 'מֵהַר': /montagne/, 'הַבָּמוֹת': /hauts lieux/, 'אָלָה': /serment/, 'כְּתַב': /il a écrit/, 'כְּתָב': /écriture/, 'בָּהּ': /en elle/, 'שְׁמִי': /mon nom/
+    };
+    Object.keys(want).forEach(w => assert.match(guemara(w)[0] || '', want[w], w));
+    assert.ok(!/averti/.test(guemara('הַמּוֹעֵד')[0]));   // הַמּוּעָד : le bœuf averti
+    ['ה׳', 'בַּה׳', 'לַה׳'].forEach(w => assert.match(guemara(w)[0], /Hachem/, w));   // le Nom divin, ni « en elle » ni l'école de Hillel
+    assert.match(T.lookup(G, L.normalizeHebrew, 'ב״ה', C).abbr[0].fr[0], /Hillel/);
+    assert.match(guemara('בְּ״בַל')[0], /ne… pas/);   // une citation collée à son préfixe
+});
