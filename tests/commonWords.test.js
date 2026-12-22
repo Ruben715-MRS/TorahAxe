@@ -68,3 +68,22 @@ test('dictionnaire hébreu : à rang égal, les voyelles du mot touché déciden
     assert.match(L.lookup('עִם').direct[0].fr[0], /avec/);
     assert.match(L.lookup('עַם').direct[0].fr[0], /peuple/);
 });
+
+test('le préfixe araméen אַ (contraction de עַל) : « sur » + le mot qui suit', () => {
+    const find = w => T.lookup(G, L.normalizeHebrew, w, C);
+    assert.match(guemara('אַקְּרָא')[0], /sur le verset/);
+    const r = find('אַסֵּיפָא');
+    assert.strictEqual(r.prefix.fr[0], 'sur');
+    assert.strictEqual(r.rest, 'סֵּיפָא');
+    assert.strictEqual(r.direct[0].fr[0], 'fin');
+    // Un mot qui commence par אַ sans être composé garde sa fiche.
+    ['אַבָּא', 'אַתָּה', 'אַמָּה', 'אַבָּיֵי', 'אַלִּיבָּא', 'אַדְּרַבָּה', 'אַלִּימָא'].forEach(w => assert.ok(!find(w).prefix && find(w).direct.length, w));
+});
+
+test('une hypothèse par la racine : jamais une expression, ni une racine à lettre faible', () => {
+    const find = w => T.lookup(G, L.normalizeHebrew, w, C);
+    ['בַּעֲרָבִין', 'זְנָאי', 'שֵׁכְבַּת', 'מִתְכַּפְּרִים'].forEach(w => {
+        const g = find(w).guess;
+        if (g) { assert.ok(g.results.every(e => e.wordKeys.length === 1), w); assert.ok(g.roots.every(x => !/[ויהאנן]/.test(x)), w); }
+    });
+});

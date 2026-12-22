@@ -250,9 +250,27 @@
             out.direct = common.concat(others).slice(0, 4);
             return out;
         }
+        // אַקְּרָא, אַסֵּיפָא : le préfixe אַ (« sur »), si le mot entier n'est pas lui-même une fiche ; `prefix` est sa fiche, `rest` le mot qui suit, déjà cherché.
+        var rest = C && C.afterOn(word);
+        var spelled = function (e) { return e.key === key ? C.compare(word, e.he) !== 'other' : e.forms.some(function (f) { return norm(f) === key; }); };
+        if (rest && !out.abbr.length && !G.ENTRIES.some(spelled) && !(isWord && isWord(word))) {
+            var sub = lookup(G, norm, rest, C, isWord);
+            if ((sub && sub.direct.length && !sub.doubt) || (isWord && isWord(rest))) {
+                out.prefix = C.ON; out.rest = rest;
+                out.direct = sub.direct; out.moreDirect = sub.moreDirect; out.doubt = sub.doubt;
+                return out;
+            }
+        }
         var found = G.search(word);
         if (found.kind === 'guess') {
-            out.guess = { roots: found.roots, results: found.results.slice(0, 3) };
+            // Une hypothèse n'est proposée que si la racine se lit en entier dans le mot, sans lettre faible (ו י ה א נ) : sinon elle trompe plus qu'elle n'aide
+            // (זוֹנָה donnait « nourriture »). Et jamais une expression toute faite (« la lecture de la Torah » pour un mot de la racine קרא).
+            var roots = found.roots.filter(function (r) {
+                var k = norm(r);
+                return !C || (!/[ויהאנ]/.test(k) && new RegExp(k.split('').join('[וי]?')).test(key));
+            });
+            var likely = found.results.filter(function (e) { return !C || (roots.some(function (r) { return norm(r) === e.rootKey; }) && e.wordKeys.length === 1); });
+            if (likely.length) out.guess = { roots: roots, results: likely.slice(0, 3) };
             return out;
         }
         var variants = [key];

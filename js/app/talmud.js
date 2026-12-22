@@ -1052,17 +1052,19 @@ function talmudLookupOpen(word, range) {
     const hebrewEntry = w => (common ? LexiconCore.ENTRIES.find(e => e.key === LexiconCore.normalizeHebrew(w) && common.compare(w, e.he) === 'same') : null);
     const found = TalmudCore.lookup(GemaraCore, LexiconCore.normalizeHebrew, word, common, w => { const e = hebrewEntry(w); return !!e && e.occ >= 40; });
     if (!found) return;
-    talmudLookupWord = word;
+    const main = found.rest || word;   // אַקְּרָא : la fiche et le dictionnaire portent sur קְרָא, précédé de la fiche du préfixe
+    talmudLookupWord = main;
     talmudLookupAbbr = found.abbr.length > 0 && found.direct.length === 0;
     talmudLookupHebrew = null;
     const sheet = toolEl('tool-talmud-lookup');
     const body = toolEl('tool-talmud-lookup-body');
     toolClear(body);
     toolEl('tool-talmud-lookup-word').textContent = word;
+    if (found.prefix) body.appendChild(readerLookupCard(found.prefix, null));
     found.abbr.forEach(a => body.appendChild(talmudLookupAbbrCard(a)));
     // Pas de fiche propre dans la Guémara (זֶה, יוֹם, הֵם, עָלָיו…) : le sens simple d'abord, celui du dictionnaire hébreu, avant toute expression ou hypothèse.
     const plain = (!found.direct.length || found.doubt) && !found.abbr.length && typeof LexiconCore !== 'undefined'
-        ? TalmudCore.plainLookup(typeof MichnaLexicon !== 'undefined' ? MichnaLexicon.lookup : LexiconCore.lookup, typeof LexiconSuffix !== 'undefined' ? LexiconSuffix.analyze : null, word)
+        ? TalmudCore.plainLookup(typeof MichnaLexicon !== 'undefined' ? MichnaLexicon.lookup : LexiconCore.lookup, typeof LexiconSuffix !== 'undefined' ? LexiconSuffix.analyze : null, main)
         : null;
     if (plain && (plain.forms.length || plain.entries.length)) {
         if (plain.forms.length) plain.forms.forEach(f => body.appendChild(readerLookupFormCard(f, null)));

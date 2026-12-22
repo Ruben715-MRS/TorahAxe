@@ -70,6 +70,13 @@
         return [];
     }
 
+    // L'araméen contracte עַל (« sur ») en אַ, collé au mot suivant dont la première lettre prend un daguesh : אַקְּרָא = « sur le verset ». Rend le mot sans ce préfixe, ou null.
+    var ON = { id: 'on', common: true, michna: true, he: 'אַ', forms: ['אַ'], tr: 'a', pos: 'préfixe araméen', fr: ['sur', 'à propos de'], note: 'Contraction de עַל, collée au mot qui suit.', root: null, level: 0 };
+    function afterOn(word) {
+        var m = /^א[\u05B0\u05BD]*\u05B7[\u05BD]*(([בגדוזטיכלמנספצקשת])([\u0591-\u05C7]*).*)$/.exec(String(word));
+        return m && m[3].indexOf('\u05BC') >= 0 && parse(m[1]).length >= 3 ? m[1] : null;
+    }
+
     // La première lettre de ce mot peut-elle être un préfixe collé ? (oui si le mot n'a pas de voyelles : on ne peut pas juger)
     function prefixOk(word, count) {
         var p = parse(word);
@@ -90,5 +97,5 @@
         return 'same';
     }
 
-    return { ENTRIES: ENTRIES, whole: whole, peeled: peeled, prefixOk: prefixOk, compare: compare };
+    return { ENTRIES: ENTRIES, whole: whole, peeled: peeled, ON: ON, afterOn: afterOn, prefixOk: prefixOk, compare: compare };
 });

@@ -426,5 +426,205 @@
 עוֹלָה|ola|nom|holocauste / elle monte
 נָשִׁים|nachim|nom|femmes
 יָצָא|yatsa|verbe|il est sorti / il est quitte de son obligation
+# --- Mots fréquents qui n'avaient pas de fiche, ou seulement une hypothèse trompeuse (22/12/2026)
+אַקְּרָא|akra|expression|sur le verset / à propos du verset|אַ (contraction de עַל, « sur ») + קְרָא (« verset »). תַּנָּא אַקְּרָא קָאֵי : « le Tanna se réfère au verset ».
+הֲדָדֵי|hadadè|pronom|l’un l’autre, mutuellement
+אַהֲדָדֵי|ahadadè|expression|l’un sur l’autre, l’un contre l’autre|קַשְׁיָא אַהֲדָדֵי : « ils se contredisent l’un l’autre ».
+אִירְיָא|irya|nom|preuve / cas précis|מַאי אִירְיָא : pourquoi parler précisément de ce cas ?
+עֲלַיְיהוּ|alayehou|pronom|sur eux / à leur sujet
+עִילָּוֵיהּ|ilavè|pronom|sur lui, au-dessus de lui
+בַּהֲדֵיהּ|bahadè|pronom|avec lui
+בַּהֲדַיְיהוּ|bahadayehou|pronom|avec eux
+אִיתֵיהּ|itè|expression|il est, il existe
+לֵיתֵיהּ|lètè|expression|il n’est pas, il n’existe pas / ce n’est pas exact
+לְהוֹן|lehon|pronom|à eux
+דִּידַן|didan|pronom|le nôtre, de nous
+דִּידַהּ|dida|pronom|le sien, d’elle
+מִינַּאי|minaï|pronom|de moi
+בְּתַחִלָּה בַּתְּחִלָּה בַּתְּחִילָּה|batehila|adverbe|au début, d’abord
+תְּחִלָּה תְּחִילָּה|tehila|nom|début / d’abord
+מִנַּיִין מִנַּיִן|minaïn|adverbe|d’où (l’apprend-on) ?
+הֵי|hè|pronom|lequel ? laquelle ?
+אַהֵיָיא|ahèya|expression|sur quoi, sur lequel (porte ce propos) ?
+אַהָא|aha|expression|sur ceci
+אַמַּאן|aman|expression|sur qui, contre qui ?
+הָאִידָּנָא|haïdana|adverbe|maintenant, de nos jours
+לְמַפְרֵעַ|lemafrèa|adverbe|rétroactivement / à rebours
+וּרְמִינְהִי|ouremin-hi|expression|et l’on oppose (un texte qui contredit)
+אַגַּב|agav|préposition|par l’intermédiaire de, en même temps que
+אַכַּתִּי|akati|adverbe|encore, toujours / malgré tout
+אַדְּהָכִי|adehakhi|expression|entre-temps, sur ces entrefaites
+פּוּרְתָּא|pourta|adverbe|un peu
+לְחוֹדֵיהּ|lehodè|adverbe|seul, à lui seul
+לְחוּד|lehoud|adverbe|seulement, à part
+עֲדַיִין|adaïn|adverbe|encore
+מוּטָב|moutav|adverbe|il vaut mieux
+מִיגּוֹ|migo|conjonction|puisque, du fait que
+מִקַּמֵּי|mikamè|préposition|avant
+קַמֵּי|kamè|préposition|devant
+בֵּינֵי|bènè|préposition|entre
+בָּתְרֵיהּ|batrè|pronom|après lui
+אַבָּתְרֵיהּ|abatrè|expression|derrière lui, à sa suite
+כְּנֶגְדּוֹ|kenegdo|préposition|en face de lui / qui lui correspond
+שֶׁבּוֹ|chebo|expression|qui est en lui
+וּלְטַעְמָיךְ וְלִיטַעְמָיךְ|velitaamaïkh|expression|et selon ton propre raisonnement ?
+מְעַלְּיָא|mealya|adjectif|bon, excellent
+שְׁכִיחָא|chekhiha|adjectif|fréquente, courante
+שְׁכִיחִי|chekhihi|adjectif|fréquents, courants
+נְפִישׁ|nefich|adjectif|nombreux, abondant
+קַמַּיְיתָא|kamaïta|adjectif|première
+חַסּוֹרֵי|hassorè|expression|il manque (quelque chose au texte)|חַסּוֹרֵי מְחַסְּרָא וְהָכִי קָתָנֵי : « il manque des mots, et il faut lire ainsi ».
+וְתִיפּוֹק תִּיפּוֹק|tipok|expression|qu’on le déduise plutôt de|וְתִיפּוֹק לֵיהּ : pourquoi ne pas l’apprendre plutôt de… ?
+נֵילַף|nèlaf|verbe|apprenons, déduisons
+תֵּיתֵי|tètè|verbe|qu’elle vienne / d’où cela vient-il ?
+מַקִּישׁ|makich|verbe|il compare (deux lois du même verset)
+מְהֵימַן|mehèman|adjectif|digne de foi
+עָתִיד|atid|adjectif|futur, destiné à
+לֶעָתִיד|leatid|expression|dans l’avenir
+נִידּוֹן|nidon|verbe|jugé / le cas en question
+רְאוּיָה|reouya|adjectif|apte, qui convient (féminin)
+קָשֶׁה|kachè|adjectif|difficile, dur
+יָפָה|yafa|adjectif|belle, bonne
+טוֹבָה|tova|adjectif|bonne / un bienfait
+טוֹבִים|tovim|adjectif|bons
+נָאֶה|naè|adjectif|beau, convenable
+יָשֵׁן|yachèn|verbe|il dort, endormi
+יָשָׁן|yachan|adjectif|ancien
+אָדוֹם|adom|adjectif|rouge
+חָשׁוּב|hachouv|adjectif|important
+גָּמוּר|gamour|adjectif|complet, achevé
+רָגִיל|raguil|adjectif|habitué
+פָּתוּחַ|patouah|adjectif|ouvert
+מוּכָן|moukhan|adjectif|prêt, préparé
+עָרוֹם|arom|adjectif|nu
+קַלָּה|kala|adjectif|légère
+עֶלְיוֹן עֶלְיוֹנָה|èlyon|adjectif|supérieur(e)
+תַּחְתּוֹנָה|tahtona|adjectif|inférieure
+שְׁמִינִי|chemini|nombre|huitième
+שְׁלִישִׁית|chelichit|nombre|troisième / un tiers
+רְבִיעִית|reviit|nombre|quatrième / un quart (mesure de liquide)
+עֲשִׂירִי|assiri|nombre|dixième
+שְׁמוֹנִים שְׁמֹנִים|chemonim|nombre|quatre-vingts
+אַלְפַּיִם|alpaïm|nombre|deux mille
+אֲלָפִים|alafim|nombre|milliers
+סָאתַיִם|satayim|nom|deux séa (mesure)
+שְׁתֵּיהֶן|chetèhen|pronom|toutes les deux
+רִאשׁוֹנִים|richonim|adjectif|premiers
+זְכָרִים|zekharim|nom|mâles
+נְקֵבָה|nekèva|nom|femelle
+וָלָד וְלַד|valad|nom|enfant, petit / embryon
+בְּהֶמְתּוֹ|behemto|nom|son animal
+אִשְׁתִּי|ichti|nom|ma femme
+אֲבִיהֶן אֲבִיהֶם|avihen|nom|leur père
+אָבִינוּ|avinou|nom|notre père
+אָבִיךָ|avikha|nom|ton père
+אָחִיךָ|ahikha|nom|ton frère
+אַחִין|ahin|nom|frères
+זוֹנָה|zona|nom|prostituée
+אֲחוּזָּה|ahouza|nom|possession, terre héritée
+עֵינָיו|ènav|nom|ses yeux
+עֵינוֹ|èno|nom|son œil
+יָמָיו|yamav|nom|ses jours
+דָּמָיו|damav|nom|sa valeur, son prix / son sang
+עֵדָיו|èdav|nom|ses témoins
+מִטָּה|mita|nom|lit
+מִטָּתוֹ|mitato|nom|son lit
+צֶמֶר|tsèmer|nom|laine
+קוֹרָה|kora|nom|poutre
+סְלָעִים|selaïm|nom|séla (pièces de monnaie) / rochers
+זֵיתִים|zètim|nom|olives
+תְּאֵנִים|teènim|nom|figues
+שְׂעוֹרִין שְׂעוֹרִים|seorim|nom|orge
+תֶּבֶן|tèven|nom|paille
+טָלֶה|talè|nom|agneau
+חֲזִיר|hazir|nom|porc
+נָחָשׁ|nahach|nom|serpent
+עֶגְלָה|egla|nom|génisse
+קוֹמֶץ|komets|nom|poignée (prélevée sur l’offrande de farine)
+חַלּוֹת|halot|nom|pains, gâteaux (de l’offrande)
+חֲצוֹת|hatsot|nom|minuit / midi
+עֲצֶרֶת|atsèret|nom|Chavouot / jour de clôture (Chemini Atsèret)
+יְסוֹד|yessod|nom|base (de l’autel), fondement
+מָשָׁל|machal|nom|parabole, exemple
+קׇרְחָה|korha|nom|calvitie, tonsure de deuil
+תּוֹשָׁב|tochav|nom|résident
+עָרֵל|arèl|nom|incirconcis
+זְקֵנִים|zekènim|nom|anciens, Sages
+דּוֹרוֹת|dorot|nom|générations
+אוּמּוֹת|oumot|nom|nations
+רַחֲמִים|rahamim|nom|miséricorde
+רַחֲמֵי|rahamè|nom|miséricorde, prière
+שָׁרֵת|charèt|nom|service|כְּלֵי שָׁרֵת : ustensiles du service du Temple ; מַלְאֲכֵי הַשָּׁרֵת : anges de service.
+נְשָׁמָה|nechama|nom|âme, souffle
+לֵידָה|lèda|nom|naissance, accouchement
+נְפִילָה|nefila|nom|chute
+דִּירָה|dira|nom|habitation
+מֶרְחָץ|merhats|nom|bain public
+טַעֲנַת|taanat|nom|l’argument de, la revendication de
+טַעְמֵיהּ|taamè|nom|sa raison, son avis
+רוּחוֹת|rouhot|nom|vents, points cardinaux / esprits
+הֶעְלֵם|hèlèm|nom|oubli, inadvertance
+זְנוּת|zenout|nom|débauche, relations interdites
+קֵיסָר|kèssar|nom|César, empereur
+עִבְרִי|ivri|adjectif|hébreu
+אֱלֹהֶיךָ|Èlohékha|nom|ton Dieu
+אֱלֹהֵינוּ|Èlohènou|nom|notre Dieu
+לְפָנֶיךָ|lefanékha|préposition|devant toi
+לְפָנֶיהָ|lefanéha|préposition|devant elle
+אוֹתִי|oti|pronom|moi, me
+אֶצְלוֹ|etslo|préposition|chez lui, auprès de lui
+לְבַדּוֹ|levado|adverbe|lui seul
+גַּבָּיו|gabav|nom|son dos|עַל גַּבָּיו : sur lui.
+בְּתוֹכָהּ|betokha|préposition|en elle, à l’intérieur
+בְּמִינוֹ|bemino|expression|avec son espèce, avec un semblable
+שׁוֹחֲטִין|chohatin|verbe|on abat (rituellement)
+מוֹסִיפִין|mossifin|verbe|on ajoute
+יוֹרְשִׁין|yorechin|verbe|ils héritent
+מוֹכְרִין|mokherin|verbe|on vend
+יוֹדְעִין|yodeïn|verbe|ils savent
+מַעֲלִין|maalin|verbe|on fait monter, on élève
+מְעִידִין|meïdin|verbe|ils témoignent
+מְעָרְבִין|mearevin|verbe|on fait un érouv
+מְכַפֵּר|mekhapèr|verbe|il procure l’expiation
+מְהַלֵּךְ|mehalèkh|verbe|il marche
+גּוֹרֵם|gorèm|verbe|il cause
+בּוֹרֵא|borè|verbe|il crée, Créateur
+מַכֶּה מַכֵּה|makè|verbe|il frappe
+לֵךְ|lèkh|verbe|va !
+לִקְרוֹת|likrot|verbe|lire, réciter / appeler
+לִלְמוֹד|lilmod|verbe|apprendre
+נִבְרָא|nivra|verbe|il a été créé
+חֲנַנְיָה|Hanania|nom propre|Hanania|Nom de plusieurs Sages.
+נַחְמָנִי|Nahmani|nom propre|Nahmani|Surnom d’Abbayé, ou nom du père de Rabbi Chemouel bar Nahmani.
+הַמְנוּנָא|Hamnouna|nom propre|Hamnouna|Rav Hamnouna, Sage de Babylonie.
+רָבִין|Ravin|nom propre|Ravin|Sage qui rapportait en Babylonie les enseignements d’Israël.
+זְבִיד|Zevid|nom propre|Zevid|Rav Zevid, Sage de Babylonie.
+אַמֵּימָר|Amèmar|nom propre|Amèmar|Sage de Babylonie.
+אֵלִיָּהוּ|Èliyahou|nom propre|Èliyahou (Élie)|Le prophète Élie.
+יוֹחַי יוֹחַאי|Yohaï|nom propre|Yohaï|רַבִּי שִׁמְעוֹן בֶּן יוֹחַאי : Rabbi Chimon bar Yohaï.
+זְעֵירִי|Zeïri|nom propre|Zeïri|Sage de l’époque de la Guémara.
+סִינַי|Sinaï|nom propre|le Sinaï
+פִּנְחָס|Pinhas|nom propre|Pinhas
+חֶלְבּוֹ|Helbo|nom propre|Helbo / sa graisse|Rabbi Helbo, Sage de la Guémara, ou « sa graisse ».
+סוֹמְכוֹס|Soumkhos|nom propre|Soumkhos|Sage de la Michna, disciple de Rabbi Méïr.
+אֲדָר|Adar|nom propre|Adar (mois)
+אַלִּימָא|alima|adjectif|fort, plus fort
+אַמְּתָא|amta|nom|coudée, avant-bras / servante
+אַמְּטוּ|amtou|expression|à cause de|אַמְּטוּ לְהָכִי : c’est pour cela que.
+אַכָּסָא|akassa|expression|sur la coupe
+עֵירְבוּ|èrvou|verbe|ils ont fait un érouv / ils ont mélangé
+עֵירַב|èrav|verbe|il a fait un érouv / il a mélangé
+עֶשְׂרִין|esrin|nombre|vingt
+אַרְבְּעִין|arbeïn|nombre|quarante
+חֲדָשָׁה|hadacha|adjectif|nouvelle
+חֲסָדִים|hassadim|nom|bontés, bienfaits
+תַּלְמִידָיו|talmidav|nom|ses disciples
+לְהַחְמִיר|lehahmir|verbe|être plus strict
+לְהָקֵל|lehakèl|verbe|être plus souple, alléger
+מְחוּבָּר|mehoubar|adjectif|attaché (au sol), relié
+מִתְכַּפֵּר|mitkapèr|verbe|il obtient l’expiation
+כִּיפֵּר|kipèr|verbe|il a fait l’expiation
+מְסַפְּקָא|mesapka|expression|(la question) reste dans le doute
+תַּחְלִיפָא|Tahlifa|nom propre|Tahlifa|Nom de plusieurs Sages.
 ` };
 });
