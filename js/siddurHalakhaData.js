@@ -2,7 +2,7 @@
 // === SIDDOUR : NOTES DE HALAKHA SÉFARADE (Brit Mila, Chéva Brakhot, Téfilat Haderekh, Pidyon haBen, Éliyahou Hanavi) ===
 // =========================================================================
 // Textes fournis par Ruben (usage séfarade : Choul'han Aroukh, Ben Ich 'Haï, Kaf Ha'Haïm, Rav Ovadia Yossef / Yalkout Yossef), mis en forme pour l'application.
-// Affichés en dépliant sous le titre du texte, seulement pour le rite séfarade (js/app/siddur.js : sdHalakhaCard).
+// Affichés en dépliant sous le titre du texte, seulement pour le rite séfarade, sauf RITE_NOTES, pour les trois rites (js/app/siddur.js : sdHalakhaCard).
 // Structure d'une entrée : { summary, intro?, blocks: [ { h, items: [ [libellé, texte] | texte ], table?: { head: [...], rows: [[...]] } } ], source }.
 // À RELIRE PAR UN RAV : la note « zem-eliyahou-hanavi » a été rédigée sans texte fourni (marqueur pour le développeur : jamais affiché dans l'application).
 // Outil d'étude, pas une décision de halakha. Testé dans tests/siddurHalakhaData.test.js.
@@ -297,7 +297,141 @@
         ]
     };
 
-    function forSection(id) { return Object.prototype.hasOwnProperty.call(SECTIONS, id) ? SECTIONS[id] : null; }
+    // Les notes des trois rites (Omer, lune, Havdala, Gomel, Birkat haMazon, bougies). Un texte qui change selon le rite est une table { sefarade, ashkenaze, habad } ;
+    // un rite absent de la table n'a pas la ligne. forSection(id, rite) rend la note du rite, prête à afficher.
+    // À RELIRE PAR UN RAV : rédigées pour l'application d'après le Choul'han Aroukh, le Rema et la Michna Beroura (lus sur Sefaria) et des résumés des avis du Rav Ovadia Yossef
+    // (Hidabroot, Kikar haChabbat) ; les ouvrages du Rav Ovadia n'ont pas été lus directement, et l'usage 'Habad est à confirmer (marqueur pour le développeur : jamais affiché).
+    var RITE_NOTES = {};
+    var BIRKAT_HAMAZON = {
+        summary: 'Halakha : quand dire Birkat haMazon',
+        blocks: [
+            { h: 'Quand elle est obligatoire', items: [
+                ['La quantité', 'Dès un kazaït de pain, une trentaine de grammes (184, 6).'],
+                ['Jusqu\'à quand', 'Tant qu\'on n\'a pas de nouveau faim. Après un petit repas qui n\'a pas rassasié, on compte 72 minutes au plus (184, 5 ; Michna Beroura).'],
+                ['Où', 'À l\'endroit où l\'on a mangé, et assis. Si l\'on est parti en oubliant, il est préférable de revenir ; si l\'on a encore du pain, on peut en manger un peu là où l\'on est et y bénir (184, 1-2).']
+            ] },
+            { h: 'Doutes et oublis', items: [
+                ['On ne sait plus si on l\'a dite', 'Si l\'on a mangé à sa faim, on la redit, car elle est une obligation de la Torah (184, 4).'],
+                ['« Retsé » oublié le Chabbat', { sefarade: 'Tant qu\'on n\'a pas commencé « Hatov véhamétiv », on dit la formule indiquée dans le texte. Si on l\'a déjà commencée, on reprend Birkat haMazon au début aux deux premiers repas ; au troisième repas, on ne reprend pas (188, 6-8).' }],
+                ['« Yaalé véyavo » oublié à Roch \'Hodech ou à \'Hol haMoed', { sefarade: 'Si l\'on a déjà commencé « Hatov véhamétiv », on ne reprend pas (188, 7).' }]
+            ] }
+        ],
+        source: { sefarade: 'Sources : Choul\'han Aroukh, Ora\'h \'Haïm 183, 184 et 188 ; Michna Beroura. En cas de doute, demandez à votre rav : les usages varient selon les communautés.', ashkenaze: 'Sources : Choul\'han Aroukh, Ora\'h \'Haïm 183 et 184 ; Michna Beroura. En cas de doute, demandez à votre rav : les usages varient selon les communautés.', habad: 'Sources : Choul\'han Aroukh, Ora\'h \'Haïm 183 et 184 ; Michna Beroura. En cas de doute, demandez à votre rav : les usages varient selon les communautés.' }
+    };
+    RITE_NOTES['omer'] = {
+        summary: 'Halakha : compter l\'Omer, et si l\'on oublie',
+        blocks: [
+            { h: 'Si l\'on a oublié', items: [
+                ['Un soir, mais on s\'en souvient dans la journée', 'On compte de jour, sans bénédiction. Le soir même, on reprend avec la bénédiction (489, 7).'],
+                ['Toute une journée, du soir jusqu\'au coucher du soleil', 'On continue de compter chaque soir jusqu\'à la fin, mais sans bénédiction (489, 8). On peut écouter la bénédiction d\'une personne qui compte, en ayant l\'intention de s\'acquitter.'],
+                ['On ne sait plus si l\'on a compté un jour', 'Un simple doute ne fait pas perdre la bénédiction : on continue avec elle les soirs suivants (489, 8).']
+            ] },
+            { h: 'Comment compter', items: [
+                ['Quand', 'À la sortie des étoiles, et toute la nuit si l\'on a tardé (489, 1-2).'],
+                ['De quelle façon', 'Debout, la bénédiction d\'abord, puis les jours et les semaines. Il faut savoir quel jour on va compter avant de commencer la bénédiction.'],
+                ['Le piège à éviter', 'Si l\'on vous demande le compte du soir avant que vous ayez compté, répondez « hier, c\'était tant ». Dire « aujourd\'hui, c\'est tant » compte déjà, et l\'on ne pourrait plus bénir (489, 4).'],
+                ['Les femmes', { sefarade: 'Elles n\'y sont pas tenues. Celles qui le veulent comptent sans bénédiction (Rav Ovadia Yossef).', ashkenaze: 'Elles n\'y sont pas tenues. Beaucoup comptent ; pour la bénédiction, chacune suit l\'usage de sa famille.', habad: 'Elles n\'y sont pas tenues. Beaucoup comptent ; pour la bénédiction, chacune suit l\'usage de sa famille.' }]
+            ] }
+        ],
+        source: { sefarade: 'Sources : Choul\'han Aroukh, Ora\'h \'Haïm 489 ; Rav Ovadia Yossef. En cas de doute, demandez à votre rav : les usages varient selon les communautés.', ashkenaze: 'Sources : Choul\'han Aroukh et Rema, Ora\'h \'Haïm 489 ; Michna Beroura. En cas de doute, demandez à votre rav : les usages varient selon les communautés.', habad: 'Source : Choul\'han Aroukh, Ora\'h \'Haïm 489. En cas de doute, demandez à votre rav : les usages varient selon les communautés.' }
+    };
+    RITE_NOTES['birkat-halevana'] = {
+        summary: 'Halakha : quand et comment bénir la lune',
+        blocks: [
+            { h: 'Le bon moment', items: [
+                ['À partir de quand', { sefarade: 'Sept jours complets après le molad (la nouvelle lune). Là où l\'hiver est très nuageux, si l\'on craint de manquer la bénédiction, on peut la dire dès trois jours.', ashkenaze: 'Trois jours complets après le molad (la nouvelle lune) ; certains attendent sept jours (Michna Beroura 426, 20).', habad: 'Sept jours complets après le molad (la nouvelle lune).' }],
+                ['Jusqu\'à quand', { sefarade: 'Jusqu\'à la fin de la nuit du 15 du mois. Passé ce moment, on ne dit plus la bénédiction.', ashkenaze: 'Jusqu\'à la moitié du mois lunaire, environ quatorze jours et dix-huit heures après le molad (Rema 426, 3). Passé ce moment, on ne dit plus la bénédiction.', habad: 'Jusqu\'au milieu du mois lunaire. Passé ce moment, on ne dit plus la bénédiction.' }],
+                ['Le meilleur soir', 'La sortie de Chabbat, en beaux habits, si l\'on ne risque pas de manquer la date. On évite le soir de Chabbat et de fête, sauf si c\'est la dernière occasion.'],
+                ['En Av et en Tichri', 'En Av, on attend la sortie du 9 Av. En Tichri, beaucoup attendent la sortie de Kippour ; d\'autres la disent avant.']
+            ] },
+            { h: 'Les conditions', items: [
+                ['Voir la lune', 'De nuit, quand elle éclaire vraiment. Un nuage fin ne gêne pas ; un nuage épais empêche de bénir. Si elle se couvre après le début de la bénédiction, on termine.'],
+                ['Où', 'Dehors, à ciel ouvert. Si l\'on ne peut pas sortir, on bénit d\'une fenêtre d\'où l\'on voit la lune.'],
+                ['Avec qui', 'De préférence à plusieurs, mais on peut la dire seul : il ne faut pas laisser passer la date faute de minyan.'],
+                ['Les femmes', { sefarade: 'L\'usage est qu\'elles ne la disent pas. Il est bon qu\'elles l\'écoutent de quelqu\'un qui bénit (Kaf Ha\'Haïm).', ashkenaze: 'L\'usage est qu\'elles ne la disent pas.', habad: 'L\'usage est qu\'elles ne la disent pas.' }]
+            ] }
+        ],
+        source: { sefarade: 'Sources : Choul\'han Aroukh, Ora\'h \'Haïm 426 ; Rav Ovadia Yossef ; Kaf Ha\'Haïm. En cas de doute, demandez à votre rav : les usages varient selon les communautés.', ashkenaze: 'Sources : Choul\'han Aroukh et Rema, Ora\'h \'Haïm 426 ; Michna Beroura. En cas de doute, demandez à votre rav : les usages varient selon les communautés.', habad: 'Sources : Choul\'han Aroukh, Ora\'h \'Haïm 426 ; usage \'Habad. En cas de doute, demandez à votre rav : les usages varient selon les communautés.' }
+    };
+    RITE_NOTES['chabbat-havdala'] = {
+        summary: 'Halakha : la Havdala, et si on l\'a oubliée',
+        blocks: [
+            { h: 'Avant la Havdala', items: [
+                ['Ne pas manger ni boire', 'Dès la nuit, on ne mange ni ne boit rien avant la Havdala, sauf de l\'eau. Si l\'on était déjà en plein repas avant la nuit, on peut le finir (299, 1).'],
+                ['Si l\'on a mangé par erreur', 'On fait quand même la Havdala le soir même (299, 5).'],
+                ['Reprendre les travaux', 'Avant tout travail interdit le Chabbat, il faut avoir dit Ata \'honantanou dans la Amida d\'Arvit, ou simplement « Baroukh hamavdil bein kodech lé\'hol » (299, 10).']
+            ] },
+            { h: 'Si l\'on a oublié le samedi soir', items: [
+                ['Jusqu\'à quand', { sefarade: 'Le Choul\'han Aroukh permet jusqu\'à la fin du mardi et cite un avis qui s\'arrête au dimanche (299, 6). Le Rav Ovadia Yossef retient le plus strict : jusqu\'au dimanche avant le coucher du soleil, et seulement si l\'on n\'a encore rien mangé (\'Hazon Ovadia, Chabbat). Il faut donc la faire dès qu\'on s\'en souvient, avant de manger.', ashkenaze: 'Jusqu\'au mardi avant le coucher du soleil, même si l\'on a déjà mangé (Rema 299, 6). Mais on la fait dès qu\'on s\'en souvient, avant de manger.', habad: 'Jusqu\'au mardi avant le coucher du soleil (299, 6). Mais on la fait dès qu\'on s\'en souvient, avant de manger.' }],
+                ['Ce que l\'on dit', 'Seulement la bénédiction du vin et celle de la séparation (Hamavdil). Les aromates et la flamme ne se disent que le samedi soir.']
+            ] },
+            { h: 'La boisson et les personnes', items: [
+                ['Sur quoi', 'Du vin, dans une coupe pleine. À défaut, une boisson appréciée dans le pays (la bière, par exemple), mais ni eau ni pain (296, 2).'],
+                ['Les femmes', { sefarade: 'Elles y sont tenues comme au Kiddouch (296, 8). Le mieux est de l\'écouter ; une femme seule la fait elle-même.', ashkenaze: 'Elles l\'écoutent d\'un homme (Rema 296, 8). Une femme qui n\'a personne pour la faire peut la dire elle-même.', habad: 'Elles l\'écoutent en général d\'un homme. Une femme qui n\'a personne pour la faire peut la dire elle-même.' }]
+            ] }
+        ],
+        source: { sefarade: 'Sources : Choul\'han Aroukh, Ora\'h \'Haïm 296-299 ; Rav Ovadia Yossef, \'Hazon Ovadia. En cas de doute, demandez à votre rav : les usages varient selon les communautés.', ashkenaze: 'Sources : Choul\'han Aroukh et Rema, Ora\'h \'Haïm 296-299 ; Michna Beroura. En cas de doute, demandez à votre rav : les usages varient selon les communautés.', habad: 'Source : Choul\'han Aroukh, Ora\'h \'Haïm 296-299. En cas de doute, demandez à votre rav : les usages varient selon les communautés.' }
+    };
+    RITE_NOTES['chabbat-ch-gomel'] = {
+        summary: 'Halakha : qui dit Birkat haGomel, et quand',
+        blocks: [
+            { h: 'Qui doit la dire', items: [
+                ['Les quatre cas', 'Celui qui a traversé la mer, celui qui a traversé un désert, celui qui a guéri d\'une maladie et celui qui sort de prison (219, 1). S\'y ajoute celui qui a été sauvé d\'un danger de mort (219, 9).'],
+                ['Après une maladie', { sefarade: 'Le Choul\'han Aroukh la demande dès qu\'on a dû s\'aliter (219, 8). Pour une maladie sans gravité, l\'usage varie : demandez à votre rav.', ashkenaze: 'Seulement après une maladie dangereuse (Rema 219, 8).', habad: 'Seulement après une maladie dangereuse (219, 8).' }],
+                ['Après un trajet', { sefarade: 'Un trajet entre deux villes d\'au moins 72 minutes (219, 7 ; Rav Ovadia Yossef). Qui voyage chaque jour la dit une fois par semaine, le Chabbat.', ashkenaze: 'On ne la dit pas pour un simple trajet d\'une ville à l\'autre (219, 7).', habad: 'On ne la dit pas pour un simple trajet d\'une ville à l\'autre (219, 7).' }],
+                ['Après un vol', { sefarade: 'Beaucoup la disent. Les avis diffèrent pour un vol qui ne passe pas au-dessus de la mer.', ashkenaze: 'Beaucoup la disent, surtout après avoir traversé une mer. Les avis diffèrent : suivez votre communauté.', habad: 'Beaucoup la disent, surtout après avoir traversé une mer. Les avis diffèrent : suivez votre communauté.' }],
+                ['Après un accouchement', { sefarade: 'Au moins sept jours après la naissance, devant dix hommes, pas forcément à la synagogue (Rav Ovadia Yossef).', ashkenaze: 'L\'usage varie : elle la dit devant dix hommes, ou répond « Amen » à son mari qui bénit pour elle.', habad: 'L\'usage varie : elle la dit devant dix hommes, ou répond « Amen » à son mari qui bénit pour elle.' }]
+            ] },
+            { h: 'Quand et devant qui', items: [
+                ['Le délai', 'De préférence dans les trois jours. Si l\'on a tardé, on peut encore la dire (219, 6).'],
+                ['Le minyan', 'Devant dix hommes, en général après la lecture de la Torah (219, 3). Il n\'est pas nécessaire d\'être appelé à la Torah.'],
+                ['Plusieurs raisons à la fois', 'Une seule bénédiction suffit.']
+            ] }
+        ],
+        source: { sefarade: 'Sources : Choul\'han Aroukh, Ora\'h \'Haïm 219 ; Rav Ovadia Yossef, \'Hazon Ovadia et Yé\'havé Daat 4, 15. En cas de doute, demandez à votre rav : les usages varient selon les communautés.', ashkenaze: 'Sources : Choul\'han Aroukh et Rema, Ora\'h \'Haïm 219 ; Michna Beroura. En cas de doute, demandez à votre rav : les usages varient selon les communautés.', habad: 'Source : Choul\'han Aroukh et Rema, Ora\'h \'Haïm 219. En cas de doute, demandez à votre rav : les usages varient selon les communautés.' }
+    };
+    RITE_NOTES['birkat-hamazon'] = BIRKAT_HAMAZON;
+    RITE_NOTES['birkat-hamazon-ashkenaze'] = BIRKAT_HAMAZON;
+    RITE_NOTES['birkat-hamazon-habad'] = BIRKAT_HAMAZON;
+    RITE_NOTES['chabbat-bougies'] = {
+        summary: 'Halakha : allumer les bougies de Chabbat',
+        blocks: [
+            { h: 'L\'heure', items: [
+                ['La limite', 'Avant le coucher du soleil. Après, il est interdit d\'allumer, même avec quelques minutes de retard : mieux vaut ne pas avoir de bougies que profaner le Chabbat.'],
+                ['L\'heure habituelle', '18 minutes avant le coucher du soleil dans la plupart des villes ; 20 en Israël, 30 à \'Haïfa, 40 à Jérusalem. L\'écran Zmanim donne l\'heure de votre ville.'],
+                ['Pas trop tôt', 'Pas avant le plag haMin\'ha, et en recevant alors le Chabbat aussitôt (263, 4).']
+            ] },
+            { h: 'Bénir et allumer', items: [
+                ['L\'ordre', { sefarade: 'On bénit d\'abord, puis on allume aussitôt, l\'allumette déjà en main (Rav Ovadia Yossef). On ne parle pas entre les deux.', ashkenaze: 'On allume d\'abord, on cache la flamme avec les mains (ou l\'on se couvre les yeux), on bénit, puis on regarde les bougies (Rema 263, 5).', habad: 'On allume d\'abord, on cache la flamme avec les mains (ou l\'on se couvre les yeux), on bénit, puis on regarde les bougies (Rema 263, 5).' }],
+                ['Le début du Chabbat', { sefarade: 'Selon le Choul\'han Aroukh tel que le lit le Rav Ovadia Yossef, allumer ne fait pas à soi seul entrer le Chabbat. L\'usage de beaucoup est pourtant de cesser tout travail aussitôt ; sinon, il est bon de préciser avant, en pensée, qu\'on ne reçoit pas encore le Chabbat (263, 10).', ashkenaze: 'En allumant, la femme reçoit le Chabbat et cesse tout travail. En cas de besoin, elle précise avant, même en pensée, qu\'elle ne le reçoit pas encore (Rema 263, 10).', habad: 'En allumant, la femme reçoit le Chabbat et cesse tout travail. En cas de besoin, elle précise avant, même en pensée, qu\'elle ne le reçoit pas encore (Rema 263, 10).' }]
+            ] },
+            { h: 'Qui, où, combien', items: [
+                ['Qui', 'Hommes et femmes y sont tenus. La maîtresse de maison a la priorité et acquitte tout le foyer ; un homme seul allume et bénit lui-même (263, 2-6).'],
+                ['Combien', 'L\'usage est d\'au moins deux bougies ; une seule suffit si l\'on n\'a pas plus (263, 1).'],
+                ['Où', 'Là où l\'on mange. Elles doivent brûler jusqu\'à la nuit et servir au repas (263, 9).'],
+                ['Chez des hôtes', { sefarade: 'Si la maîtresse de maison allume et que l\'on n\'a pas de chambre à soi, on n\'ajoute pas de bénédiction : elle acquitte tout le monde (263, 7-8).', ashkenaze: 'Chacune peut allumer et bénir, même sur la même table (Rema 263, 8).', habad: 'Chacune peut allumer et bénir, même sur la même table (Rema 263, 8).' }]
+            ] }
+        ],
+        source: { sefarade: 'Sources : Choul\'han Aroukh, Ora\'h \'Haïm 261 et 263 ; Rav Ovadia Yossef. En cas de doute, demandez à votre rav : les usages varient selon les communautés.', ashkenaze: 'Sources : Choul\'han Aroukh et Rema, Ora\'h \'Haïm 261 et 263 ; Michna Beroura. En cas de doute, demandez à votre rav : les usages varient selon les communautés.', habad: 'Sources : Choul\'han Aroukh et Rema, Ora\'h \'Haïm 261 et 263. En cas de doute, demandez à votre rav : les usages varient selon les communautés.' }
+    };
 
-    return { SECTIONS: SECTIONS, CHEMA: CHEMA, WOMEN: WOMEN, PERSO: PERSO, PERSO_INTRO: PERSO_INTRO, PERSO_PARNASSA: PERSO_PARNASSA, forSection: forSection };
+    function pick(v, rite) { return v && typeof v === 'object' ? v[rite] : v; }
+    function forRite(n, rite) {
+        return {
+            summary: n.summary,
+            blocks: n.blocks.map(function (b) {
+                return { h: b.h, items: b.items.map(function (it) { return [it[0], pick(it[1], rite)]; }).filter(function (it) { return it[1]; }) };
+            }).filter(function (b) { return b.items.length; }),
+            source: pick(n.source, rite)
+        };
+    }
+    var has = function (o, id) { return Object.prototype.hasOwnProperty.call(o, id); };
+    // La note d'un texte pour un rite (séfarade par défaut) : celles de SECTIONS sont séfarades seulement.
+    function forSection(id, rite) {
+        var r = rite || 'sefarade';
+        if (has(RITE_NOTES, id)) return forRite(RITE_NOTES[id], r);
+        return r === 'sefarade' && has(SECTIONS, id) ? SECTIONS[id] : null;
+    }
+
+    return { SECTIONS: SECTIONS, RITE_NOTES: RITE_NOTES, CHEMA: CHEMA, WOMEN: WOMEN, PERSO: PERSO, PERSO_INTRO: PERSO_INTRO, PERSO_PARNASSA: PERSO_PARNASSA, forSection: forSection };
 }));

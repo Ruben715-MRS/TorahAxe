@@ -4608,7 +4608,7 @@ function sdRenderSection(section) {
     }
     if (section.about) box.appendChild(sdAboutCard(section.about));
     if (sdPrefs.alone && SiddurMinyanCore.isTorahReadingSection(section.id)) { const tn = sdEl('p', 'sd-alone-note', SiddurMinyanCore.TORAH_NOTE); tn.lang = 'fr'; box.appendChild(tn); }
-    const halakha = typeof SiddurHalakhaData !== 'undefined' && sdRite() === 'sefarade' ? SiddurHalakhaData.forSection(section.id) : null;       // la halakha séfarade, pour le rite séfarade seulement
+    const halakha = typeof SiddurHalakhaData !== 'undefined' ? SiddurHalakhaData.forSection(section.id, sdRite()) : null;       // les notes séfarades pour le rite séfarade seulement ; celles de RITE_NOTES selon le rite
     if (halakha) box.appendChild(sdHalakhaCard(halakha));
     // La mise des téfilines (les trois rites), profil « Homme » seulement : le guide pas à pas, les halakhot et le miroir (js/app/tefilin.js) ; le retour ramène ici.
     if (typeof openTefilinGuide === 'function' && typeof profileGender === 'function' && profileGender() === 'm' && typeof TefilinCore !== 'undefined' && TefilinCore.SIDDUR_SECTIONS.indexOf(section.id) >= 0) {

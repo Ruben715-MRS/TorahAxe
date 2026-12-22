@@ -30,7 +30,7 @@ test('halakha : chaque note a un titre, des rubriques non vides, des sources, et
 test('halakha : le siddour charge le fichier et le branche à l\'affichage', () => {
     assert.ok(fs.readFileSync(path.join(root, 'index.html'), 'utf8').includes('js/siddurHalakhaData.js'));
     const src = fs.readFileSync(path.join(root, 'js/app/siddur.js'), 'utf8');
-    assert.ok(/SiddurHalakhaData\.forSection\(section\.id\)/.test(src));
+    assert.ok(/SiddurHalakhaData\.forSection\(section\.id, sdRite\(\)\)/.test(src));
 });
 
 test('consignes : celles du milieu des textes ont une traduction française', () => {
@@ -69,4 +69,31 @@ test('Amida : la prière personnelle (Chéma Kolénou) : astérisque séfarade a
         const d = JSON.parse(fs.readFileSync(path.join(root, 'data/siddur', id + '.json'), 'utf8'));
         assert.ok(d.segments.some(s => { const b = s.replace(/<[^>]+>|[\u0591-\u05c7]/g, ''); return /^שמע קולנו/.test(b) && /תחנונים אתה/.test(b); }), id);
     });
+});
+
+test('halakha : les six notes des trois rites, complètes pour chaque rite', () => {
+    const ids = ['omer', 'birkat-halevana', 'chabbat-havdala', 'chabbat-ch-gomel', 'chabbat-bougies', 'birkat-hamazon', 'birkat-hamazon-ashkenaze', 'birkat-hamazon-habad'];
+    assert.deepStrictEqual(Object.keys(D.RITE_NOTES).sort(), ids.slice().sort());
+    ids.forEach(id => {
+        assert.ok(fs.existsSync(path.join(root, 'data/siddur', id + '.json')), id);
+        ['sefarade', 'ashkenaze', 'habad'].forEach(rite => {
+            const n = D.forSection(id, rite);
+            assert.ok(n.summary && typeof n.source === 'string' && n.blocks.length >= 2, id + ' ' + rite);
+            n.blocks.forEach(b => b.items.forEach(it => assert.ok(typeof it[1] === 'string' && it[1].length > 20, id + ' ' + rite + ' ' + it[0])));
+        });
+    });
+    // les textes qui changent selon le rite ne citent que des rites connus
+    ids.forEach(id => D.RITE_NOTES[id].blocks.forEach(b => b.items.forEach(it => { if (typeof it[1] === 'object') Object.keys(it[1]).forEach(r => assert.ok(['sefarade', 'ashkenaze', 'habad'].includes(r))); })));
+});
+
+test('halakha : ce qui diffère entre les rites', () => {
+    const line = (id, rite, label) => D.forSection(id, rite).blocks.flatMap(b => b.items).find(it => it[0] === label)[1];
+    assert.match(line('birkat-halevana', 'sefarade', 'À partir de quand'), /^Sept jours/);
+    assert.match(line('birkat-halevana', 'ashkenaze', 'À partir de quand'), /^Trois jours/);
+    assert.match(line('chabbat-bougies', 'sefarade', 'L\'ordre'), /^On bénit d'abord/);
+    assert.match(line('chabbat-bougies', 'ashkenaze', 'L\'ordre'), /^On allume d'abord/);
+    assert.match(line('chabbat-havdala', 'sefarade', 'Jusqu\'à quand'), /dimanche/);
+    assert.strictEqual(D.forSection('brit-mila', 'ashkenaze'), null);
+    const ui = JSON.parse(fs.readFileSync(path.join(root, 'ui/fr.json'), 'utf8')).omer;
+    [ui.note_evening, ui.note_morning].forEach(t => assert.match(t, /toute une journée[^.]*sans bénédiction/));
 });
