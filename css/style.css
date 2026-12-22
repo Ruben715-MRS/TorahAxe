@@ -19085,7 +19085,11 @@ mark.lookup-word { background-color: rgba(212, 160, 23, 0.35); color: inherit; b
 .chr-seg { display: flex; flex: none; border: 1px solid var(--border-soft); border-radius: 18px; background: var(--surface-2); overflow: hidden; }
 .chr-bar .chr-seg .tool-history-chip { min-height: 34px; min-width: 34px; padding: 2px 9px; border: 0; border-radius: 0; background: transparent; font-size: 13px; box-shadow: none; }
 .chr-bar .chr-seg .tool-history-chip + .tool-history-chip { border-left: 1px solid var(--border-soft); }
-.chr-bar .chr-seg .tool-history-chip[aria-pressed="true"] { background: var(--seg-on); color: var(--seg-on-text); border-radius: 17px; font-weight: 800; }
+.chr-bar .chr-seg .tool-history-chip[aria-pressed="true"] { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); font-weight: 800; }
+/* Héb. | Civ. : une bande de choix comme les autres, la case choisie posée dans la bande, sans trait de séparation. − | + : deux boutons, blancs comme leurs voisins. */
+#tool-chr-modes { gap: 2px; padding: 2px; }
+.chr-bar #tool-chr-modes .tool-history-chip { min-height: 30px; border: 0; border-radius: 15px; }
+#tool-chr-zoom { background: var(--surface); }
 .chr-bar .chr-seg .tool-history-chip.is-date { font-size: 18px; padding: 0 10px; }
 .chr-bar .chr-seg .tool-history-chip:disabled { opacity: 0.35; }
 .chr-bar .chr-tb-search { flex: none; min-width: 40px; min-height: 36px; padding: 0 8px; font-size: 16px; }
