@@ -45,6 +45,7 @@ function cbDate(iso) { return new Date(iso).toLocaleString('fr-FR', { day: 'nume
 function cbSection() {
     if (!cbPlugin()) return null;
     const box = document.createElement('div');
+    box.className = 'settings-actions';     // le même espace entre les boutons que dans le reste de « Mes données »
     const line = text => { const p = document.createElement('p'); p.className = 'modal-desc'; p.textContent = text; box.appendChild(p); };
     if (cbRemote === undefined) { cbRead().then(apRender, () => { cbRemote = null; cbAvailable = false; apRender(); }); return box; }
     const st = cbState();

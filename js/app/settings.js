@@ -703,9 +703,10 @@ function dtRender(body) {
         cancel.onclick = function () { dtConfirm = false; apRender(); };
         row.appendChild(cancel);
     }
-    wrap.appendChild(row);
+    // iCloud (iPhone) se range avec les autres sauvegardes, avant le bouton qui efface.
     const cloud = typeof cbSection === 'function' ? cbSection() : null;
-    if (cloud) wrap.appendChild(cloud);
+    if (cloud) row.insertBefore(cloud, rst);
+    wrap.appendChild(row);
     if (dtTransfer) wrap.appendChild(dtTransferPanel());
     if (dtReceive) wrap.appendChild(dtReceivePanel());
     if (dtMsg) {
