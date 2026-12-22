@@ -4018,6 +4018,45 @@ function sdHalakhaCard(data) {
     return fold;
 }
 
+// Les notes que le Siddour affiche autrement (Tahanoun, Zimoun, eaux finales, et deux autres), en un encadré pour « Halakha pratique » : les femmes et la prière (profil femme, à Modé ani) et les règles « si l'on s'est
+// trompé » des ajouts de la Amida (sous chaque ajout, SD_ERR_NOTES et SD_TEXT_NOTES). Les textes sont les mêmes, pas des copies.
+function sdHalakhaMade(kind) {
+    const own = { femmes: () => sdHalakhaCard(SiddurHalakhaData.WOMEN), tahanoun: sdTahanounHalakha, mayim: sdMayimHalakha, zimoun: sdZimounHalakha }[kind];
+    if (own) return own();
+    const of = (word) => (SD_TEXT_NOTES.find(n => n.re.test(word)) || {}).t;
+    return sdHalakhaCard({
+        summary: 'Un ajout oublié, ou dit par erreur',
+        blocks: [
+            { h: 'La pluie et la rosée', items: [['En hiver', SD_ERR_NOTES.dewWinter], ['En été', SD_ERR_NOTES.dewSummer]] },
+            { h: 'La bénédiction des années', items: [['En hiver', SD_ERR_NOTES.barechWinter], ['En été', SD_ERR_NOTES.barechSummer]] },
+            { h: 'Les dix jours de pénitence', items: [['« Zokhrénou »', of('זכרנו לחיים')], ['« Mi kamokha », « Oukhtov », « Béséfer \'haïm »', of('וכתוב לחיים')], ['« Hamélekh hakadoch »', of('המלך הקדוש')], ['« Hamélekh hamichpat »', of('המלך המשפט')]] },
+            { h: 'Roch \'Hodech, fêtes et jeûnes', items: [['« Yaalé véyavo »', of('יעלה ויבא')], ['« Al hanissim »', of('על הנסים')], ['« Anénou »', of('עננו')], ['« Na\'hem »', of('נחם')]] }
+        ]
+    });
+}
+
+// Les notes de halakha d'un texte, telles que le lecteur les affiche (celles de js/siddurHalakhaData.js et les longues consignes repliées) : l'écran « Halakha pratique »
+// (js/app/halakha.js) les montre sans les recopier. Le texte est rendu hors de la page, avec des réglages neutres, et seules ses notes sont rendues : [<details>, …].
+function sdHalakhaNotesOf(id) {
+    sdLoadPrefs();
+    return sdLoadIndex().then(() => Promise.all([sdLoadSection(id), sdLoadFr(id), sdLoadMourning()])).then(([section, fr]) => {
+        const keep = { view: sdView, prefs: sdPrefs, ctx: sdCtx, day: sdDayCtx, place: sdPlace, cur: sdCurSection };
+        section.fr_t = fr;
+        try {
+            sdView = { mode: 'reader', ids: [id], title: '', trim: {}, rayon: null };
+            sdPrefs = Object.assign({}, sdPrefs, { heRub: false, fr: false, all: false, hideOff: false });
+            sdComputeContext();
+            // Un jour sans Tahanoun, le Siddour retire le Vidouï et ses notes : ici on les veut toujours.
+            sdCtx = sdDayCtx = Object.assign({}, sdCtx, { flags: Object.assign({}, sdCtx.flags, { noTachanun: false, noTachanunCal: false, tachanunMorning: false }) });
+            const box = sdRenderSection(section);
+            sdFoldRubrics(box, id);
+            return Array.from(box.querySelectorAll('.sd-halakha'));
+        } finally {
+            sdView = keep.view; sdPrefs = keep.prefs; sdCtx = keep.ctx; sdDayCtx = keep.day; sdPlace = keep.place; sdCurSection = keep.cur;
+        }
+    });
+}
+
 // « Chéma Kolénou » : la prière personnelle. Rien dans le texte de la prière sauf l'astérisque (séfarade) : un dépliant fermé, dont l'introduction est le petit texte, puis la halakha.
 // Les autres rites n'ont que l'introduction, avant la conclusion « Ki Ata choméa ».
 function sdPersoCard(id) {

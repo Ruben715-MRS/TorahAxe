@@ -637,6 +637,18 @@
         </div>
     </div>
 
+<div id="screen-tool-halakha" class="list-screen hidden">
+        <button class="back-btn" onclick="hlBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <div class="hl-topbtns">
+            <button type="button" class="sd-round" id="hl-search" aria-label="Rechercher une note de halakha" aria-expanded="false" onclick="hlToggleSearch()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+        </div>
+        <h2 class="header-title" id="hl-title">Halakha pratique</h2>
+        <p class="modes-header-subtitle" id="hl-sub"></p>
+        <div class="tool-panel hl-panel">
+            <div id="tool-halakha-body"></div>
+        </div>
+    </div>
+
 <div id="screen-tool-tsedaka" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('tsedaka')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title">Tsédaka et maasser</h2>
@@ -1280,6 +1292,7 @@
     <script src="js/siddurCore.js"></script>
     <script src="js/siddurOutlineData.js"></script>
     <script src="js/siddurRubricFold.js"></script>
+    <script src="js/halakhaCore.js"></script>
     <script src="js/tehilimIntentionsData.js"></script>
     <script src="js/hatsotCore.js"></script>
     <script src="js/searchCore.js"></script>
@@ -1321,6 +1334,7 @@
     <script src="assets/siddur/chaharit-reperes.js"></script>
     <script src="assets/siddur/minha-arvit-reperes.js"></script>
     <script src="js/app/siddur.js"></script>
+    <script src="js/app/halakha.js"></script>
     <script src="js/app/kotel.js"></script>
     <script src="js/app/tefilin.js"></script>
     <script src="js/app/mezouza.js"></script>
