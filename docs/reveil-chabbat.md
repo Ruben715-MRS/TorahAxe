@@ -31,6 +31,7 @@ Notes écrites dans `js/wakeTunesCore.js`, jouées par un carillon calculé : au
 | Yom Zé leIsraël (Tunisie) | NusachDB, mélodie 12, chantée par David Mamo ; refrain |
 | Lekha Dodi (Tunisie) | Relevé d'un chant a cappella fourni par Ruben (décembre 2026) : hauteurs et rythme mesurés sur la voix |
 | Ki Echmera (Tunisie) | Relevé d'un chant a cappella fourni par Ruben (décembre 2026) : hauteurs et rythme mesurés sur la voix |
+| Bar Yo'haï (Tunisie) | Même relevé, sur un autre enregistrement de Ruben ; mode de type bayat, avec quarts de ton (« d » dans les notes) |
 | Yigdal (Tunisie) | NusachDB, mélodie 25, chantée par Eliezer Hagege |
 | Yigdal (« Leoni ») | Wikipédia en anglais, « Yigdal » ; Goldfarb 1918, p. 80 (« Traditional ») |
 | Ménou'ha véSim'ha | Goldfarb, *Friday Evening Melodies*, 1918, p. 87-88 (« Traditional ») |
@@ -45,7 +46,6 @@ Notes écrites dans `js/wakeTunesCore.js`, jouées par un carillon calculé : au
 
 **Essayés puis retirés** (pas les airs attendus) : Yah Ribbon d'Orient, Lekha Dodi et Bar Yo'haï du Maroc (Idelsohn), Ki Echmera et Yom Zé de Londres (De Sola et Aguilar, 1857).
 
-**Manque** : Bar Yo'haï tunisien. Aucune partition trouvée ; les enregistrements accompagnés et ornés ne se relèvent pas de façon fiable, une voix seule et simple, si.
 
 ## Reste à vérifier
 

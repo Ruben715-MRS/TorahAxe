@@ -97,7 +97,7 @@ test('Android : une vraie alarme par réveil, aucune notification sonore ; régl
 });
 
 test('airs : chaque note est lisible, et chaque air a la longueur de sa partition', () => {
-    const total = { tsour: 61, ribbon: 634, yomze: 94, lekha: 446, kiechmera: 494, yigdal2: 80, yigdal: 64, menouha: 128, adon: 96, chir: 126, eliyahou: 96, hine: 96, hevenou: 64, hava: 128, haverim: 64 };
+    const total = { tsour: 61, ribbon: 634, yomze: 94, lekha: 446, kiechmera: 494, baryohai: 610, yigdal2: 80, yigdal: 64, menouha: 128, adon: 96, chir: 126, eliyahou: 96, hine: 96, hevenou: 64, hava: 128, haverim: 64 };
     assert.deepEqual(Object.keys(total), T.MELODIES);
     T.MELODIES.forEach(id => {
         const tune = T.get(id), last = T.score(tune).pop();
@@ -113,10 +113,10 @@ test('airs : « Varier » change d\'air à chaque réveil, sans changer celui 
     assert.equal(new Set(a.map(x => x.sound)).size, a.length);
     assert.deepEqual(a.map(x => x.sound), b.map(x => x.sound));
     const heard = new Set();
-    for (let w = 0; w < 15; w++) heard.add(T.pick('vary', 740000 + 7 * w, 'chaharit'));
-    assert.equal(heard.size, 15);
+    for (let w = 0; w < 8; w++) ['chaharit', 'minha'].forEach(k => heard.add(T.pick('vary', 740000 + 7 * w, k)));
+    assert.equal(heard.size, 16);
     const sefarad = new Set();
-    for (let w = 0; w < 3; w++) ['chaharit', 'minha'].forEach(k => sefarad.add(T.pick('vary_sefarad', 740000 + 7 * w, k)));
+    for (let w = 0; w < 4; w++) ['chaharit', 'minha'].forEach(k => sefarad.add(T.pick('vary_sefarad', 740000 + 7 * w, k)));
     assert.deepEqual([...sefarad].sort(), [...T.SEFARAD].sort());
     assert.equal(W.normalize({ tune: 'vary_sefarad' }).tune, 'vary_sefarad');
     assert.equal(W.normalize({ tune: 'x' }).tune, 'reveil');
