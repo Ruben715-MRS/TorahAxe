@@ -4313,5 +4313,645 @@
 אַמָּה אָמָה|ama|nom|coudée (mesure) / servante (אָמָה)
 פַּסְקָא|paska|expression|elle est tranchée (araméen)|מַאי פַּסְקָא : pourquoi le poser comme une règle générale ?
 בְּאֵשׁ|beèch|expression|par le feu
+# Formes de 8 à 10 occurrences (rangs 15 000 à 17 462)
+תַּרְנְגוֹלְתָּא|tarnegolta|nom|poule (araméen)
+הֲווֹת|havot|verbe|elle était (araméen)
+פַּצִּימִין|patsimin|nom|montants (de porte)
+נָפָה|nafa|nom|tamis, crible
+מִתַּרְגֵּם|mitarguèm|verbe|on le traduit
+מִיקְדָּשׁ|mikdach|verbe|devenir saint ; consacrer (araméen)
+מִכְשֹׁל|mikhchol|nom|obstacle, piège
+מַרְוַוח|marvah|verbe|il gagne, il fait un bénéfice (araméen)
+חִיוָּרֵי|hivarè|adjectif|blancs (araméen)
+חִיוָּרְתָּא|hivarta|adjectif|blanche (araméen)
+מַשְׂכִּירִין|maskirin|verbe|on donne en location
+אִשְׁתְּבַע|ichteva|verbe|il a juré ; jure ! (araméen)
+הִשְׁלִימוֹ|hichlimo|verbe|il l’a complété
+רְקִיעָא|rekia|nom|ciel, firmament (araméen)
+פִּיסַּת|pissat|nom|paume de|פִּיסַּת יָד : la paume, la main.
+מְיַיעֵד|meyaèd|verbe|il destine (la servante au mariage)
+וְצַרְתָּ|vetsarta|verbe|et tu lieras, tu noueras (l’argent)
+מַרְחֶשְׁוָן מְרַחְשְׁוָן|Marhèchvan|nom propre|Marhechvan (mois de Hechvan)
+מָאוֹר מְאוֹר|maor|nom|luminaire, lumière|מְאוֹר עֵינָיו : la lumière de ses yeux.
+דָּחֲיָא|dahaya|verbe|elle repousse (araméen)
+טוּמְאָתָהּ|toumata|nom|son impureté (à elle)
+הָלוֹךְ|halokh|verbe|aller, marcher
+פִּקְחִין|pik’hin|adjectif|avisés, sains d’esprit (ni sourds ni insensés)
+בְּחִירָה|behira|nom|choix|בֵּית הַבְּחִירָה : le Temple.
+עֶרְכּוֹ|èrko|nom|sa valeur (vœu d’estimation)
+מְשַׁלְּשִׁין|mechalechin|verbe|on partage (le paiement) entre eux / on fait trois fois
+חֲרוֹן|haron|nom|ardeur (de la colère)|חֲרוֹן אַף : colère ardente.
+מִתְחֲזֵי|mithazè|verbe|il semble, il a l’air (araméen)
+כַּרְיָא|karya|nom|tas (de grain) (araméen)
+אוּשְׁפִּיזָא|ouchpiza|nom|hôte, auberge (araméen)
+לִגְדּוֹר|ligdor|verbe|clôturer
+קָאָתֵינָא|kaatèna|verbe|je viens (araméen)
+מְלָא|mela|verbe|il est plein, il a rempli
+הִי|hi|expression|hélas ! (plainte) / lequel ? (araméen)
+שָׁבוּ|chavou|verbe|ils sont revenus
+מִתָה מִיתָה|mita|nom ou verbe|mort / elle est morte
+יְטַמֵּא|yetamè|verbe|il rendra impur
+חֲכָמָה|hakhama|adjectif|sage, savante (femme)
+כִּיפָּר|Kipar|nom propre|Kipar (nom)
+עוּבַּד|oubad|verbe|il a été travaillé, on y a fait un culte
+מְחוֹל|mehol|verbe|pardonne !, renonce !
+רֵעִים|rèïm|nom|amis
+גִידּוּלִין גִּידּוּלִין|guidoulin|nom|ce qui a poussé, pousses
+גִּידּוּלֵיהֶן|guidoulèhèn|nom|ce qui a poussé d’eux
+יִשְׁפֹּךְ|yichpokh|verbe|il versera, il répandra
+דִּכְוָותַהּ|dikhvata|expression|semblable à elle, dans le même cas (araméen)
+כְּווֹתָךְ|kevatakh|expression|comme toi, selon ton avis (araméen)
+כְּווֹתַיְיהוּ|kevatayehou|expression|comme eux, selon leur avis (araméen)
+קַרְנוֹת|karnot|nom|cornes de, coins de
+קַרְנֵי|karnè|nom|cornes de
+שַׁלְחַהּ|chalha|verbe|il l’a envoyée (araméen)
+שָׁלְחָה|chalha|verbe|elle a envoyé
+מְעַרְעַר|mearèr|verbe|celui qui conteste
+וִיתֵּר|vitèr|verbe|il a renoncé, il a cédé
+תִרְאֶה תִּרְאֶה|tirè|verbe|tu verras, elle verra
+מַחְזִיקִין|mahzikin|verbe|ils tiennent, on prend possession
+זַבְנַהּ זַבְּנַהּ|zavna|verbe|il l’a achetée / il l’a vendue (araméen)
+מְגוּלָּה|megoula|adjectif|découverte, à nu
+כֻּרְחַהּ|korha|nom|contrainte|בְּעַל כֻּרְחַהּ : malgré elle.
+מְעָרְבִי|mearvi|verbe|ils mélangent (araméen)
+חֲרֵבָה|harèva|adjectif|sèche / en ruine
+תִזְרַע תִּזְרַע|tizra|verbe|tu sèmeras
+עָבְדָה|avda|verbe|elle fait (araméen)
+אוֹקִי|oki|verbe|place !, établis ! (araméen)
+מֵיכַל|mèkhal|verbe|manger (araméen)
+שָׁנִיתָ|chanita|verbe|tu as enseigné
+הֶקְדֵּישָׁן הִקְדִּישָׁן|hikdichan|verbe|il les a consacrés
+מִיתְנָא|mitna|verbe|poser une condition / enseigner (araméen)
+עָלַי|alaï|préposition|sur moi, à ma charge
+שֶׁנִּיתָּק שֶׁנִּיתַּק|chènitak|expression|détaché de, remplacé par|לָאו שֶׁנִּיתַּק לַעֲשֵׂה : interdit réparé par un commandement positif.
+אִישְׁתְּרִי אִישְׁתְּרַי|ichteri|verbe|il a été permis (araméen)
+עִילָּאֵי|ilaè|adjectif|supérieurs, d’en haut (araméen)
+מְכוּסָּה|mekhoussa|adjectif|couverte
+כֵּיפֵי|kèfè|nom|pierres précieuses, anneaux (araméen)
+בְּעוֹדָן|beodan|expression|tant qu’ils sont encore
+עוֹדָהּ|oda|expression|elle est encore
+עוֹדָן|odan|expression|ils sont encore
+שִׂנְאָה|sina|nom|haine
+זַרְעֲךָ זַרְעֶךָ|zar’akha|nom|ta descendance, ta semence
+טִיב|tiv|nom|nature, caractère|בְּטִיב גִּיטִּין : (il connaît) la nature des actes de divorce.
+תֵּלֵךְ|tèlèkh|verbe|tu iras / elle ira
+שִׁיבָה|chiva|nom|retour
+חֶפְצָא|hèftsa|nom|objet (araméen)
+מְעַבַּר|meabar|verbe|il fait passer, il enlève (araméen)
+אֶתְנַנָּה|ètnana|nom|son salaire de prostitution (interdit à l’autel)
+חוּמָּשִׁין|houmachin|nom|livres de la Torah, houmachim
+אֲדוּמָּה|adouma|adjectif|rousse, rouge|פָּרָה אֲדוּמָּה : la vache rousse.
+בִינָה בִּינָה|bina|nom|intelligence, discernement
+שִׁדְיֵיהּ|chadyè|verbe|il l’a jeté (araméen)
+לְמַחוֹיֵי|lemahovè|verbe|montrer (araméen)
+הוֹתִיר|hotir|verbe|il a laissé en reste / il a eu un surplus
+צָוַוח|tsavah|verbe|il a crié, il a protesté
+צָוְוחָה|tsavha|verbe|elle a crié
+שַׁחַת|chahat|nom|fourrage vert / fosse
+חִלַּקְתָּ|hilakta|verbe|tu as distingué, tu as partagé
+יֵרָאוּ|yèraou|verbe|ils seront vus, ils paraîtront
+יֵהָנֶה|yèhanè|verbe|il profitera
+הַתָּרַת הַתָּרָה|hatarat|nom|le fait de permettre, l’annulation de (vœux)
+שֶׁאֲחָזוֹ|chèahazo|expression|qui l’a saisi|בְּכוֹר שֶׁאֲחָזוֹ דָּם : premier-né atteint d’un afflux de sang.
+פִּיסּוּק|pissouk|nom|écartement (des jambes) / ponctuation
+שַׁיּוֹרֵי|chayorè|verbe|laisser un reste (araméen)
+כְּרוּת|kerout|adjectif|coupé de|כְּרוּת שָׁפְכָה : homme mutilé.
+לָשֵׂאת|lassèt|verbe|porter|לָשֵׂאת וְלָתֵת : commercer ; négocier, débattre.
+הוֹצֵא|hotsè|verbe|fais sortir !, retire !
+הַפְלָאָה|haflaa|nom|vœu exprimé clairement
+שִׁיקְרָא|chikra|nom|mensonge (araméen)
+מָיְיתָא|mayta|verbe|elle meurt (araméen)
+מַאֲפֵה מַאֲפֶה|maafè|nom|fournée, cuisson au four
+תִּתְמַהּ|titmah|verbe|tu t’étonneras
+פְּדִיָּיה|pediya|nom|rachat
+לְהַקְשׁוֹת|lehakchot|verbe|objecter / durcir
+מַחֲרֵישָׁה|maharècha|nom|charrue
+דַּרְכֵּיהּ|darkè|nom|son habitude, sa manière (araméen)
+מְרוּבִּים|meroubim|adjectif|nombreux
+שְׁטָרָךְ|chetarakh|nom|ton contrat (araméen)
+שׁוּתָא|chouta|nom|parole, conversation / Chouta (araméen)
+חוֹרוֹן|Horon|nom propre|Horon (Bèt Horon, ville)
+שַׁוִּינְהוּ|chavinhou|verbe|il les a rendus (tels), il les a assimilés (araméen)
+תַּעֲמוֹד|taamod|verbe|tu te tiendras / elle se tiendra
+קְרָיִין|kerayin|nom|émissions séminales (impureté)
+מְבַטְּלִי|mevatli|verbe|ils annulent (araméen)
+רֵיעוּתָא|rèouta|nom|défaut, point faible (araméen)|תַּרְתֵּי לְרֵיעוּתָא : deux éléments défavorables.
+מֶיעְבַּד|mèbad|verbe|faire (araméen)
+שֶׁקֶץ|chèkèts|nom|abomination, bête répugnante
+הַגָּדֹל|hagadol|adjectif|le grand
+אִלֵּין|ilèn|pronom|ceux-ci, ces (araméen)
+חֲמוֹרְךָ|hamorkha|nom|ton âne
+שֵׁד|chèd|nom|démon
+יָבְשׁוּ|yavchou|verbe|ils ont séché
+דַּנְקָא|danka|nom|danka (petite pièce, un sixième de denier)
+אַעֲלֶה|aalè|verbe|je ferai monter / je monterai
+יְפֵרֶנּוּ|yefèrènou|verbe|il l’annulera (le vœu)
+בֵּיבָר בִּיבָר|bèvar, bivar|nom|enclos, vivier
+פִּינְחָס|Pinhas|nom propre|Pinhas
+תַּקְטִירוּ|taktirou|verbe|vous ferez fumer (sur l’autel)
+חוּרְבָּא|hourba|nom|dommage, conséquence fâcheuse / ruine (araméen)
+הוּקַם|houkam|verbe|il a été dressé
+מֵימֶיךָ|mèmèkha|nom|tes eaux
+פְּטִירָתוֹ|petirato|nom|son décès, son départ
+שְׁמָם|chemam|nom|leur nom
+בְּנָן|benan|nom|leur fils
+לְנַסֵּךְ|lenassèkh|verbe|faire une libation
+מִמִּזְרָח|mimizrah|expression|de l’est
+חַרְבּוֹ|harbo|nom|son épée
+עַתִּיר|atir|adjectif|riche (araméen)
+שֶׁאֶרְצֶה|chèèrtsè|expression|que je voudrai
+אֲזַלָה|azala|verbe|elle est allée (araméen)
+חֲמִיר|hamir|adjectif|grave, plus strict (araméen)
+נִדְמֶה|nidmè|adjectif ou verbe|qui ressemble à une autre espèce / il a paru
+שְׁחוּטִין|chehoutin|adjectif|abattus (rituellement)
+חָטָאתִי|hatati|verbe|j’ai fauté
+וְנִקָּה נִקָּה|(ve)nika|verbe|(et) il sera acquitté / il a nettoyé
+הָוְויָין|havyan|verbe|ils sont, elles sont (araméen)
+מִשְׁתַּבַּח|michtabah|verbe|il vante, il fait l’éloge (araméen)
+אַהֲלָא|ahala|nom|aloès ; plante à soude (araméen)
+בִּיסְנָא|Bisna|nom propre|Bisna
+חֲבִיל חָבִיל|havil|verbe|il endommage (araméen)
+פִּילֵי|pilè|nom|fentes, fissures (araméen)
+צַוָּארוֹ|tsavaro|nom|son cou
+אוֹרוֹ|oro|verbe|ils ont enseigné, ils ont tranché (araméen)
+מְשַׁלְּמִי|mechalmi|verbe|ils paient (araméen)
+מְגָרֵר|megarèr|verbe|il traîne / il gratte
+יַתִּיר|yatir|adverbe ou adjectif|en plus, superflu, davantage
+נְפָלִים|nefalim|nom|avortons, enfants non viables
+וְאֶשְׂמַח אֶשְׂמַח|(ve)èsmah|verbe|(et) je me réjouirai
+מְבִיאוֹ|mevio|verbe|il l’amène, il l’apporte
+מַשִּׁילִין|machilin|verbe|on fait descendre (par une ouverture)
+מִמָּחֳרַת מָחֳרָת|mimohorat|expression|le lendemain de
+פֵּירוּרִין|pèrourin|nom|miettes
+עֲרוּמִּים|aroumim|adjectif|nus
+יְחַלְּלוּ|yehalelou|verbe|ils profaneront
+שַׂמְתָּ|samta|verbe|tu mettras, tu as mis
+הֶנֶף|hènèf|nom|balancement|יוֹם הֶנֶף : le jour de l’offrande de l’Omer (16 Nissan).
+לַעֲבוֹד|laavod|verbe|servir, travailler
+אַקְרַאי|akraï|expression|par hasard, occasionnel (araméen)
+לְכַוֵּין|lekhavèn|verbe|diriger, avoir l’intention
+עֲמוּקִּים|amoukim|adjectif|profonds
+פַּחִים|pahim|nom|pièges / fièvres|צִנִּים פַּחִים : le froid et la chaleur (dont l’homme doit se garder).
+חֲלִילָה|halila|expression|loin de là !, quelle horreur !|חוֹזֵר חֲלִילָה : et ainsi de suite, en recommençant.
+יָשְׁבָה|yachva|verbe|elle s’est assise, elle est restée
+גִּירָא|guira|nom|flèche (araméen)
+גִּירֵי|guirè|nom|flèches (araméen)|גִּירֵי דִידֵיהּ : ses propres flèches (un dommage qu’il cause directement).
+זַיִין|zayin|nom|arme / la lettre zayin
+חֲבִיבִי|Havivi|nom propre|Rav Havivi
+שְׁמַיְיהוּ|chemayehou|nom|leur nom (araméen)
+נְגַהּ|negah|verbe|la nuit est tombée, il s’est fait tard (araméen)
+אַפְּקוּהּ|apkouh|verbe|on l’a fait sortir (araméen)
+יוֹמַיִם|yomayim|nom|deux jours
+לִקְנוֹתוֹ|liknoto|verbe|l’acquérir, l’acheter
+תָּאנֵי|tanè|verbe|il enseigne (araméen)
+לֵירוֹת|lèrot|verbe|tirer / arroser (ici : éjaculer)
+מִסְתַּפְּקָא|mistapka|verbe|c’est douteux pour lui (araméen)
+נְתוּנִין|netounin|adjectif|donnés, placés
+פְּסָלַתּוּ|pessalato|verbe|elle l’a rendu inapte
+מַשְׁמָעוּת|machmaout|nom|sens, déduction|מַשְׁמָעוּת דּוֹרְשִׁין : ils ne diffèrent que par la façon de le déduire.
+מְקַנֵּא|mekanè|verbe|il met en garde (sa femme) / il est jaloux, zélé
+זַרְעָהּ|zar’a|nom|sa descendance, sa semence (à elle)
+מַכְתֶּשֶׁת|makhtèchèt|nom|mortier (pour piler)
+סִכְּכָהּ|sikekha|verbe|il l’a couverte (la souca)
+וְיוֹשְׁבִין יוֹשְׁבִין|(ve)yochvin|verbe|(et) ils sont assis, ils habitent
+יִפָּדֶה|yipadè|verbe|il sera racheté
+שֶׁחִילְּלוֹ|chèhilelo|expression|qu’il a profané, dont il a transféré la sainteté
+נוֹשֶׁה|nochè|verbe|créancier, il a une créance
+מִלְחֶמֶת|milhèmèt|nom|guerre de
+בֵּיצֵי|bètsè|nom|œufs de
+אִיגַּרְתָּא|igarta|nom|lettre (araméen)
+כְּנָפֶיהָ|kenafèha|nom|ses ailes (à elle)
+כְּנָפָיו|kenafav|nom|ses ailes
+הַרְסָנָא|harsana|nom|petits poissons frits à la farine (araméen)|כָּסָא דְּהַרְסָנָא : un plat de poissons hachés.
+בַּרְקָא|barka|adjectif|blanc, brillant (araméen) / taie sur l’œil
+מַעֲמִידָהּ|maamida|verbe|il la place, il la maintient
+מַחְווֹנִיתָא|Mahvonita|nom propre|Mahvonita (nom)
+יָדֵינוּ|yadènou|nom|nos mains
+נִסְתַּלְּקָה|nistalka|verbe|elle a été enlevée, elle s’est retirée
+לְּחָיַיִם לְחָיַיִם|lehayayim|nom|mâchoires (part du cohen)
+אֲמַלֵּא|amalè|verbe|je remplirai
+שְׂמֵחִים|semèhim|adjectif|joyeux
+כַּדּוֹ|kado|nom|sa cruche
+אַשְׁכַּחְתִּינְהוּ|achkahtinhou|verbe|je les ai trouvés (araméen)
+נָיַיח|nayah|verbe|il repose (araméen)
+לְמַשְׁמֵשׁ|lemachmèch|verbe|tâter, palper
+מָשֵׁי|machè|verbe|il lave (araméen)
+הֲוָיָיתָן|havayatan|nom|leur état, leur manière d’être
+נְפִישָׁא|neficha|adjectif|nombreuse, abondante (araméen)
+שֶׁיִּכְלוּ|chèyikhlou|expression|qu’ils s’achèvent, qu’ils soient épuisés
+קִישּׁוּת|kichout|nom|courgette, concombre
+פִּיתָּא|pita|nom|pain (araméen)
+אָמַרְנוּ|amarnou|verbe|nous avons dit
+מְסָרָהּ|messara|verbe|il l’a remise, confiée
+מְסָרוֹ|messaro|verbe|il l’a remis, confié
+שֶׁמָּסְרוּ מָסְרוּ|(chè)masserou|verbe|(qu’)ils ont remis, confié
+כְּשׁוּרָא|kachora|nom|poutre (araméen)
+זֹה|zo|pronom|celle-ci
+אֶלְיעָזָר|Èlièzèr|nom propre|(Rabbi) Eliézer
+הַלְלוּ|halelou|verbe|louez !
+מַקְדֵּישׁ|makdèch|verbe|il consacre (araméen)
+זַבֵּינִי|zabèni|verbe|vends ! / j’ai vendu (araméen)
+עָסְקִי|aski|verbe|ils s’occupent, ils étudient (araméen)
+הַזָּאַת|hazaat|nom|l’aspersion de
+מַרְאָה|marè|nom|miroir / vision
+פֹּרָת|porat|adjectif|fertile, plein de grâce (Joseph)
+עֲרָךְ|Arakh|nom propre|Arakh (Rabbi Elazar ben Arakh)
+בָּתְרָיָיתָא|batrayata|adjectif|les dernières (araméen)
+מִזְרַח|mizrah|nom|est de, orient
+מִשֵּׁבֶט|michèvèt|expression|d’une tribu
+אַיְירִי|ayri|verbe|il parle de, il s’agit de (araméen)
+יָמוּל|yamoul|verbe|il circoncira
+לִישָּׁנֵי|lichanè|nom|langages, formulations (araméen)
+חֲתִימַת|hatimat|nom|signature de / clôture de
+יִבָּנֶה|yibanè|verbe|il sera construit
+מַלְוֵי|malvè|nom|ceux qui prêtent
+נְשׂוּי|nessouy|adjectif|marié / (faute) pardonnée
+טוֹרַח|torah|nom|peine, dérangement
+תִּזָּרַע|tizara|verbe|elle sera ensemencée
+דַּוְוקָא|davka|adverbe|précisément, exactement
+אַסָּא|assa|nom|myrte (araméen) / Assa (roi)
+גַּמְדָּא|Gamda|nom propre|Gamda (nom d’un Sage ou d’un cours d’eau)
+גָּמְרָה|gamra|verbe|elle a terminé
+מְלוֹ|melo|nom ou verbe|plein de / ils ont rempli
+מִישְׁרֵא|michrè|verbe|permettre (araméen, forme d’insistance)
+מָעֵי|maè|nom|maot (petites pièces d’argent) (araméen)
+לְבַעֲלֵיהֶן בַּעֲלֵיהֶן|(le)vaalèhèn|nom|(à) leurs propriétaires
+נְדַרְתְּ|nadart|verbe|tu as fait un vœu
+מוּרְכָּב|mourkav|adjectif|greffé, composé
+חֲסֵרָה|hassèra|adjectif|manquante, incomplète
+מַפָּה|mapa|nom|nappe, serviette
+יֵאָכְלוּ|yèakhlou|verbe|ils seront mangés
+שֶׁטֶף|chètèf|nom|flot, lavage|כְּלִי שֶׁטֶף : ustensile qui se lave (se purifie).
+מְזוּמָּן|mezouman|adjectif|prêt, préparé, désigné
+תִשְׁמֹר תִּשְׁמֹר|tichmor|verbe|tu garderas
+תִּשְׁמֹרוּ|tichmorou|verbe|vous garderez
+כַּוֶּורֶת|kavèrèt|nom|ruche
+אֶגּוּד אִגּוּד|igoud|nom|lien, attache
+תַּרְבֶּה|tarbè|verbe|tu augmenteras, elle augmentera
+פְּלוּג|peloug|verbe|ils ont fait une distinction (araméen)|לָא פְּלוּג רַבָּנַן : les Sages n’ont pas fait de distinction.
+שֶׁיִּרְאוּ|chèyirou|expression|qu’ils voient
+רִדְיָא|ridya|nom|labour (araméen)
+הַנְחִילוֹ|hanhilo|verbe|faire hériter (ses fils)
+פֵּירוֹתֶיהָ|pèrotèha|nom|ses fruits (à elle)
+כָּלְתָה|kalta|verbe|elle s’est achevée
+מְחַיֵּה|mehayè|verbe|il fait vivre, il ressuscite
+יִשָּׂרְפוּ|yissarfou|verbe|ils seront brûlés
+לִיתְּסַר|litsar|verbe|que ce soit interdit (araméen)
+לִפְתּוֹחַ|liftoah|verbe|ouvrir, commencer
+תְּאוֹמִים|teomim|nom|jumeaux
+קוֹלִי|koli|nom|ma voix
+לָצוֹר|latsor|verbe|assiéger / nouer, envelopper
+שָׂרִים|sarim|nom|princes, ministres
+סִימְטָא|simta|nom|ruelle, renfoncement (araméen)
+כוּלֵּיהּ כּוּלֵּיהּ|koulè|expression|tout entier, tout (araméen)
+נִפְתַּח|niftah|verbe|il a été ouvert
+שֶׁיִּדּוֹר|chèyidor|expression|qu’il fasse un vœu
+אִקְּרִי|ikri|verbe|il lui est arrivé / il a été appelé (araméen)
+דּוֹדִי|dodi|nom|mon bien-aimé / mon oncle
+הוֹצִיאָה|hotsia|verbe|elle a sorti, elle a produit
+לִשְׂרוֹף|lisrof|verbe|brûler
+לְמִיטְעֵי|lemitè|verbe|se tromper (araméen)
+טָרְפָא|tarfa|verbe|elle saisit (un bien vendu) (araméen)
+סִפְרוֹ|sifro|nom|son livre
+שׁוּדָא|chouda|nom|libre appréciation (araméen)|שׁוּדָא דְּדַיָּינֵי : à l’appréciation des juges.
+מוֹדִיעִין|modiïn|verbe|ils informent, ils font savoir / Modiïn (ville)
+וְהֵבֵאתָ הֵבֵאתָ|(ve)hèvèta|verbe|(et) tu apporteras / tu as apporté
+מִתְלוֹנְנִים|mitlonenim|verbe|ceux qui se plaignent (génération du désert)
+אַסֵּיק|assèk|verbe|il a fait monter / il a conclu (araméen)|לָא אַסֵּיק אַדַּעְתֵּיהּ : il n’y a pas pensé.
+תְּאַוֶּה|teavè|verbe|elle désirera
+חֲפָצָיו|hafatsav|nom|ses objets, ses affaires
+חֲשׁוּבִין|hachouvin|adjectif|considérés, importants
+מְיוּשָּׁב|meyouchav|adjectif|assis / posé, réfléchi
+נִתְרַצָּה|nitratsa|verbe|il a accepté, il a consenti
+בְּלוּלָה|beloula|adjectif|mélangée (à l’huile)
+נָדַרְתִּי|nadarti|verbe|j’ai fait un vœu
+כָּלְיָא כָלְיָא|kalya|verbe|elle s’achève / elle empêche, elle retient|אַמָּה כָּלְיָא עוֹרֵב : la coudée (de pointes) qui éloigne les corbeaux.
+שֵׁירוּת|chèrout|nom|service
+פַּלְגֵיהּ|palguè|nom|sa moitié (araméen)
+דוּקִּין דּוּקִּין|doukin|nom|taies (membranes sur l’œil)
+קִינִּין|kinin|nom|paires d’oiseaux (offrandes) / Kinin (traité)
+קִינֵּי|kinè|nom|paires d’oiseaux de (offrandes)
+נִמְשָׁכִין|nimchakhin|verbe|ils sont tirés, ils s’étendent
+בֵּירַר|bèrar|verbe|il a trié, il a choisi / il a clarifié
+בְּהֶמְתָּהּ|behèmta|nom|son bétail (à elle)
+בְּהֶמְתָּן|behèmtan|nom|leur bétail
+נְקָעִים|nekaïm|nom|crevasses, creux
+רִשְׁעָה|richa|nom|méchanceté
+תְּשַׁלַּח|techalah|verbe|tu renverras
+וְהוֹרִישׁ הוֹרִישׁ|(ve)horich|verbe|il a transmis en héritage / il a dépossédé
+גֵּרָה|guèra|nom|guéra (petite pièce) / rumination|מַעֲלֶה גֵרָה : ruminant.
+מְעוֹרָב|meorav|adjectif|mélangé
+וְנִקְרַב נִקְרַב|(ve)nikrav|verbe|(et) il s’approchera
+עֹלַת|olat|nom|holocauste de
+סָמְכִי|samkhi|verbe|ils s’appuient, ils comptent sur (araméen)
+כְּנֶגְדָּהּ|kenègda|préposition|en face d’elle, correspondant à elle
+לָמַדְתִּי|lamadti|verbe|j’ai appris
+וַיְבָרֶךְ|vayevarèkh|verbe|il bénit
+שִׂיאוּר|sior|nom|pâte qui commence à lever
+מַרְאֵהוּ|marèhou|nom|son aspect
+וַדָּאִית|vadaït|adjectif|certaine
+פָּרְסִיִּים|parsiyim|nom|Perses
+קָרוֹן|karon|nom|chariot
+שַׁרְיֵיהּ|charyè|verbe|il l’a délié, il l’a permis (araméen)
+תְּבוּאָתוֹ|tevouato|nom|sa récolte
+רְבִיתָא|revita|nom|jeune fille (araméen)
+טַבָּחֵי|tabahè|nom|bouchers (araméen)
+טַבָּחִים|tabahim|nom|bouchers
+טַבָּח|tabah|nom|boucher
+טָבַח|tavah|verbe|il a abattu une bête
+שְׁבִיל|chevil|nom|sentier
+צְנִיעוּת|tseniout|nom|pudeur, discrétion
+פְּסוּלָא|pessoula|nom|inaptitude, défaut qui invalide (araméen)
+דְּנַן|denan|pronom|celui-ci, ce (araméen)
+תִקְחוּ תִּקְחוּ|tikhou|verbe|vous prendrez
+לִימִין|limin|expression|à droite de
+תְּעַשֵּׂר|teassèr|verbe|tu prélèveras la dîme
+בִּקְעַת|bik’at|nom|vallée de
+מִתְעַבֶּרֶת|mitabèrèt|verbe|elle devient enceinte
+שִׁמְשׁוֹ|chimcho|nom|son soleil|בִּיאַת שִׁמְשׁוֹ : le coucher du soleil qui achève sa purification.
+דָּמָם|damam|nom|leur sang
+הִפְרִישָׁה|hifricha|verbe|elle a prélevé, elle a mis à part
+לְתֵיאָבוֹן|letèavon|expression|par envie|מוּמָר לְתֵיאָבוֹן : celui qui transgresse par gourmandise.
+תִּקְרוֹבֶת|tikrovèt|nom|offrande (à une idole)
+שִׁמְשֵׁי|chimchè|nom|soleil, crépuscule (araméen)|בֵּי שִׁמְשֵׁי : au crépuscule.
+טָבְלוּ|tavlou|verbe|ils se sont immergés / ils ont trempé
+שָׁוִים|chavim|adjectif|égaux
+חֲטַפִי|hatafi|verbe|j’ai saisi, j’ai arraché (araméen)
+מָאוּס|maous|adjectif|répugnant
+וַאֲכַלְתֶּם אֲכַלְתֶּם|(va)akhaltèm|verbe|(et) vous mangerez / vous avez mangé
+קָבוּר|kavour|adjectif|enterré
+תֵּלְכִי|tèlkhi|verbe|tu iras (à une femme)
+חֲזַנְהוּ|hazanhou|verbe|il les a vus (araméen)
+תִּקָּבֵר|tikavèr|verbe|elle sera enterrée
+הַיָּרֵךְ יָרֵךְ|(ha)yarèkh|nom|(la) cuisse
+לְוִיָּיה|leviya|nom|fille de Lévi / fait d’accompagner
+יֵרָצוּ|yèratsou|verbe|ils seront agréés
+לַעֲנוֹת|laanot|verbe|répondre
+תֵעָשֶׂינָה תֵּעָשֶׂינָה|tèassèna|verbe|elles seront faites
+תִּידּוֹן|tidon|verbe|elle sera jugée, considérée
+תְּטַהֵר|tetahèr|verbe|elle purifiera
+שֶׁיְּקַדֵּשׁ|chèyekadèch|expression|qu’il sanctifie, qu’il consacre
+מְבַקֵּר|mevakèr|verbe|il visite (un malade) / il examine
+נָבָל|naval|adjectif|vil, infâme / Naval (nom propre)
+יִקְדְּשׁוּ|yikdechou|verbe|ils deviendront saints
+סָתְרִי|satri|verbe|ils contredisent / ils démolissent (araméen)
+זָעַם|zaam|verbe ou nom|il s’est irrité / colère
+חֶלְבָּהּ|hèlba|nom|sa graisse (à elle)
+שָׁקֵילְנָא|chakèlna|verbe|je prends (araméen)
+תִּיחוּחַ|tihouah|adjectif|(terre) meuble
+אַחֵיל|ahèl|verbe|il a renoncé, il a pardonné (araméen)
+אׇרְכָּהּ|orka|nom|sa longueur
+נִקְצַץ|niktsats|verbe|il a été coupé
+בְּרוּתָא|barouta|expression|enseignement erroné, à rejeter (araméen)
+אַהִלְכְתָא|ahilkheta|expression|sur la halakha (araméen)|הִלְכְתָא אַהִלְכְתָא : la règle contredit la règle !
+קָרַחַת|karahat|nom|clairière, partie dégarnie / calvitie
+אַדְרַכְתָּא|adrakhta|nom|autorisation de saisie (acte du tribunal) (araméen)
+מְטַהֶרֶת|metahèrèt|verbe|elle purifie
+אוֹרְחַהּ|orha|nom|son habitude (à elle) (araméen)
+זְרוֹעוֹת|zeroot|nom|bras|בַּעֲלֵי זְרוֹעוֹת : hommes violents.
+נִגְזֶלֶת|nigzèlèt|verbe|elle est volée
+יוֹצִיאוּ|yotsiou|verbe|ils feront sortir / qu’ils divorcent
+לִימָּנוֹת|limanot|verbe|être compté
+כּוֹרֵת|korèt|verbe|il coupe
+תִּזְבַּח|tizbah|verbe|tu abattras, tu sacrifieras
+קְרוֹבִין|kerovin|adjectif|proches
+שָׁתֵינָא|chatèna|verbe|je bois (araméen)
+רוּחִי|rouhi|nom|mon esprit
+נוֹשְׂאֵי|nossè|nom|ceux qui portent
+יִתְקַע|yitka|verbe|il sonnera / il plantera
+נָאִים|naïm|adjectif|beaux
+סִימְפּוֹן|simpon|nom|bronche, vaisseau / clause d’annulation
+לִיטָּהֵר|litahèr|verbe|se purifier, devenir pur
+מַעְיָנוֹת|maayanot|nom|sources
+אֲמָרוּהוּ|amarouhou|verbe|ils l’ont dit
+זֶמֶר|zèmèr|nom|chant, musique / espèce de chèvre sauvage
+מְשַׁלְּחֵי|mechalhè|verbe|ceux qui envoient
+לְהִתְלַמֵּד|lehitlamèd|verbe|s’exercer
+בִּיאָתוֹ|biato|nom|sa venue, son entrée
+מַלְכִּיָּא|Malkiya|nom propre|Rav Malkiya
+אָנָה|ana|adverbe|où ?, vers où ?
+שַׁיִשׁ|chayich|nom|marbre
+שְׁנִי|cheni|nom|écarlate|שְׁנִי תוֹלַעַת : la laine teinte en écarlate.
+אֵילוֹ|èlo|nom|son bélier
+נַפְשֶׁךָ|nafchèkha|nom|ton âme, ta vie, toi-même
+אֵלָי|èlaï|préposition|vers moi, à moi
+שָׁיֵיךְ|chayèkh|verbe|il se rapporte à, il est soumis à (araméen)
+מְגַלַּח|megalah|verbe|il rase, il se rase (araméen)
+נֶחְתָּם|nèhtam|verbe|il est scellé, signé
+יְדָךְ|yedakh|nom|ta main (araméen)
+זִבְחִי|zivhi|nom|mon sacrifice
+דַּי|daï|adverbe|assez, il suffit
+כְּדַי|kedaï|expression|afin de, assez pour / digne (qu’on s’appuie sur lui)
+בָּאוָת|baot|nom|chauve-souris (parmi les oiseaux) / taupe (parmi les rampants)|Identification selon Rachi (‘Houlin 63a), pour le mot תִּנְשֶׁמֶת.
+מִכְרָהּ|mikhra|nom|sa vente (à elle)
+שְׂעֹרִים|seorim|nom|orge
+זַכִּי|zaki|verbe|il a donné le droit, il a fait acquérir (araméen)
+נִהְיָה|nihya|verbe|il a existé, il est devenu|שֶׁהַכֹּל נִהְיָה בִּדְבָרוֹ : par la parole de qui tout existe.
+תָּהֵי|tahè|verbe|il s’étonne, il s’interroge (araméen)
+יִקְנֶה|yiknè|verbe|il acquerra
+כְּנָעַן|Kenaan|nom propre|Canaan
+בִּזְיוֹן|bizyon|nom|mépris, avilissement
+וְהֶחֱזִיק הֶחֱזִיק|(ve)hèhzik|verbe|il a tenu, il a pris possession
+דִיר דִּיר|dir|nom|enclos, étable
+הִנִּיחוּ|hinihou|verbe|ils ont laissé, ils ont posé
+תִּטַּמֵּא|titamè|verbe|tu te rendras impur, elle deviendra impure
+חָשְׁכָה|hachkha|verbe|la nuit est tombée
+יַבְנֶה|Yavnè|nom propre|Yavné (ville) / il construira
+סְעוּדָּתוֹ|seoudato|nom|son repas
+מֶיחְזֵי|mihzè|verbe|sembler, avoir l’air (araméen)
+קְרֵבָה|kerèva|verbe|elle est offerte
+קְפִידָא קְפֵידָא|kefida|nom|exigence, point auquel on tient (araméen)
+חָיֵיס|hayès|verbe|il a pitié, il épargne (araméen)
+וַיִּרְאוּ|vayirou|verbe|ils virent
+מְשַׁמְּנִין|mechamnin|verbe|on évalue, on partage|מְשַׁמְּנִין בֵּינֵיהֶן : on compense la différence entre eux.
+קַנְסוּהָ|kansouha|verbe|ils lui ont infligé une pénalité (à elle)
+וְהַעֲבַרְתֶּם הַעֲבַרְתֶּם|(ve)haavartèm|verbe|(et) vous ferez passer
+חָיְילִי|haïli|verbe|ils prennent effet, ils s’appliquent (araméen)
+שַׁוְּיוּהּ שַׁוְּיֵהּ|chavyouh|verbe|on l’a rendu (tel), il l’a désigné (araméen)
+תָּחוּל|tahoul|verbe|elle s’appliquera, elle prendra effet
+תֶּחֱטָא|tèhèta|verbe|elle péchera / tu pécheras
+פָּרַח|parah|verbe|il s’est envolé / il a fleuri
+יוֹקֶר|yokèr|nom|cherté, prix élevé
+מְהַלְּכוֹת|mehalkhot|verbe|elles marchent
+לָחוֹשׁ|lahoch|verbe|craindre, tenir compte de
+יָרְתִי|yarti|verbe|ils héritent (araméen)
+מֵעֵיז|mèèz|verbe|il est effronté, il ose
+שֶׁלְּאַחֲרָיו לְאַחֲרָיו|(chèle)aharav|expression|(ce qui est) après lui, derrière lui
+חִיּוּבֵי|hiyouvè|nom|obligations de
+סַבְרַהּ|savra|verbe|il l’a pensé, il l’a compris (araméen)
+מְחוּבָּרִין|mehoubarin|adjectif|attachés (au sol)
+עָקְרָה|akra|verbe|elle a arraché, elle a déplacé
+טְלִי|teli|verbe|prends ! (à une femme)
+שָׁרִיר|charir|adjectif|ferme, valide (araméen)|שָׁרִיר וְקַיָּים : ferme et valable (fin des contrats).
+יִשְּׂאוּ|yissou|verbe|ils épouseront / ils porteront
+יַקְדִּישׁ|yakdich|verbe|il consacrera
+מָנִינַן|maninan|verbe|nous comptons (araméen)
+תֹּאכְלֶנּוּ תֹאכְלֶנּוּ|tokhelènou|verbe|tu le mangeras
+הִתַּרְתָּ|hitarta|verbe|tu as permis, tu as délié
+תַּפּוּחַ תָּפוּחַ|tapouah|nom ou adjectif|pomme / tas de cendres de l’autel / gonflé
+יְשַׁהֶה|yechahè|verbe|il retardera, il laissera attendre
+זְכוּתֵיהּ|zekhoutè|nom|son mérite, son droit (araméen)
+נַקְטֵיהּ|naktè|verbe|il l’a saisi (araméen)
+קָארֵי|karè|verbe|il lit / il appelle (araméen)
+הַגֶּזַע גֶּזַע|(ha)guèza|nom|(le) tronc
+נִתְאַנָּה|nitana|verbe|il a été lésé (sur le prix)
+אַתְנִי|atni|verbe|il a posé une condition (araméen)
+סְפָרוֹ|sefaro|nom|le temps de le compter
+שֶׁעָלָיו|chèalav|expression|qui est sur lui, à sa charge
+מַבָּרָא|mabara|nom|bac, gué (araméen)
+יִוָּלֵד|yivalèd|verbe|il naîtra
+מוֹלֵיד|molèd|verbe|il produit, il engendre (araméen)
+עָב|av|nom|nuage / épais
+בְּעָבִים בֶּעָבִים עָבִים|avim|nom|nuages
+תַּקְדִּישׁ|takdich|verbe|tu consacreras
+אוּנְסִין|ounsin|nom|cas de force majeure, accidents
+יוֹרְדֵי|yordè|verbe|ceux qui descendent
+לְהַבְדִּיל|lehavdil|verbe|séparer, distinguer
+קָפָא|kafa|nom|amertume, substance nocive (de la laitue)
+מְשַׁהֵי|mechahè|verbe|il retarde, il fait attendre (araméen)
+שָׁלֵיט|chalèt|verbe|il domine, il a prise (araméen)
+גַּנּוֹת|ganot|nom|jardins
+מִשְׁנָתֵינוּ|michnatènou|nom|notre Michna
+לְהַטִּיל|lehatil|verbe|jeter, imposer / pondre
+הֶקְדֵּשׁוֹת|hèkdèchot|nom|biens consacrés
+מֵטִיל|mètil|verbe|il jette, il impose / il pond
+תָּרַם|taram|verbe|il a prélevé (la terouma)
+עִירָהּ|ira|nom|sa ville (à elle)
+בְּשֵׁלָה|bechèla|adjectif|cuite
+שָׁדוּ|chadou|verbe|ils jettent (araméen)
+שַׁדַּרוּ|chadarou|verbe|ils ont envoyé (araméen)
+חַשּׁוּ|hachou|verbe|ils ont craint, ils ont tenu compte de
+צְבָא|tseva|nom|armée de, troupe de
+פִּסְקֵי|piskè|nom|coupes de, morceaux de / décisions de
+מַשְׁאִיל|machil|verbe|il prête (un objet)
+יִמָּחֶה|yimahè|verbe|il sera effacé
+חָתְמוּ|hatmou|verbe|ils ont signé / ils ont conclu
+יְגַדֵּל|yegadèl|verbe|il élèvera, il fera pousser
+הַמְרָאָה|hamraa|nom|rébellion (contre le tribunal)
+מַכְשַׁר|makhchar|verbe|il déclare valable (araméen)
+אַכְשַׁר|akhchar|verbe|il a déclaré valable (araméen)
+תְּכַסֶּה|tekhassè|verbe|tu couvriras / elle couvrira
+חֶרְמֵי|hèrmè|nom|biens voués (hèrèm) de
+כּוֹלָּא|kola|expression|tout (araméen)
+הַרְשָׁאָה|harchaa|nom|procuration
+הַרְכִּינָס|Harkinas|nom propre|Harkinas (père de Rabbi Dossa)
+פָּרָתוֹ|parato|nom|sa vache
+וּכְתַבְתָּם כְּתַבְתָּם|(ou)khetavtam|verbe|(et) tu les écriras
+אֶרְאֶה|èrè|verbe|je verrai|אֶרְאֶה בְנֶחָמָה : que je voie la consolation ! (serment).
+יִזָּרֵעַ|yizarèa|verbe|il sera semé
+זְקוּקָה|zekouka|adjectif|liée au lévirat / qui a besoin de
+שִׂפְתֵי|siftè|nom|lèvres de
+הוֹשִׁיט|hochit|verbe|il a tendu
+מִיגְמָר|migmar|verbe|apprendre, déduire (araméen, forme d’insistance)
+סַכָּנַת|sakanat|nom|danger de
+בִּשּׁוּלֵי|bichoulè|nom|plats cuits de
+בִּשּׁוּלוֹ|bichoulo|nom|sa cuisson
+דִּיחוּי דִּחוּי|dihouy|nom|mise à l’écart (définitive), report
+פָּלֵט|palèt|verbe|il réchappe, il est sauvé
+בְלִיַּעַל בְּלִיַּעַל|beliyaal|nom|vaurien, infamie|בְּנֵי בְלִיַּעַל : des hommes sans foi ni loi.
+צִפּוֹרִי|Tsipori|nom propre|Séphoris (ville de Galilée)
+חַבָּלָה|habala|nom|blessure, destruction|מַלְאֲכֵי חַבָּלָה : les anges destructeurs.
+תּוֹנוּ|tonou|verbe|vous léserez
+לְאַקּוֹשֵׁי|leakochè|verbe|comparer (deux sujets du verset) (araméen)
+וּמִינּוּ מִינּוּ|(ou)minou|verbe|(et) ils ont nommé
+יְשָׁרָה|yechara|adjectif|droite
+הֶחֱמִירוּ|hèhmirou|verbe|ils ont été stricts
+תַּרְווֹד|tarvad|nom|grande cuiller
+כְּתִיקְנָן|ketiknan|expression|selon leur règle, comme il convient
+לְבִישָׁה|levicha|nom|fait de s’habiller
+מְשַׁקַּר|mechakar|verbe|il ment (araméen)
+דָּיַיר|dayar|verbe|il habite (araméen)
+רְבִיעֵתָא|reviata|nom|quarts (mesure) (araméen)
+עָבַרְתָּ|avarta|verbe|tu as transgressé, tu as passé
+לֵיעָבֵד|lèavèd|verbe|qu’il fasse / être travaillé
+רַחְמָהּ|rahma|nom|sa matrice
+רֵיקָנִין|rèkanin|adjectif|vides
+עָרֵיב|arèv|adjectif ou verbe|garant, il se porte garant (araméen)
+צַדּוּקִין|tsedoukin|nom|Sadducéens
+קַבְּלָנוּת|kablanout|nom|travail à forfait / caution principale
+לִיגָּזֵז|ligazèz|verbe|être tondu
+כִּמְדוּמֶּה|kimdoumè|expression|il semble, je crois|כִּמְדוּמֶּה לִי : il me semble.
+תּוּרְפָּה|tourpa|nom|partie essentielle (du contrat) / point faible, nudité
+רֹאשְׁךָ|rochkha|nom|ta tête|חַיֵּי רֹאשְׁךָ : sur ta vie !
+בָּרְכִי|barkhi|verbe|bénis (ô mon âme)
+מְנוּגָּע|menouga|adjectif|atteint de lèpre
+יִטָּמְאוּ|yitameou|verbe|ils deviendront impurs
+חִיבַּת|hibat|nom|amour de, égards dus à|חִיבַּת הַקֹּדֶשׁ : la valeur accordée aux choses saintes.
+פְּקִיד|pekid|verbe|il a ordonné (araméen)
+לְהוֹרוֹת|lehorot|verbe|enseigner, décider de la loi
+צְדָקוֹת|tsedakot|nom|actes de charité, de justice
+לְהוֹשִׁיב|lehochiv|verbe|faire asseoir, installer
+אֶיעְבֵּיד|èbèd|verbe|je ferai (araméen)
+אַרְבָּא|arba|nom|bateau (araméen)
+זַכְרוּת|zakhrout|nom|organe masculin
+אֵיכָה|èkha|adverbe|comment ?, hélas ! / les Lamentations
+מַשְׁבַּח|machbah|verbe|il s’améliore, il améliore (araméen)
+שֶׁהוּ|chèhou|expression|qu’il soit|בְּכׇל שֶׁהוּ : si peu que ce soit.
+לְמֵיקַט|lemèkat|verbe|taquiner, vexer (araméen)
+# Fiches trouvées par rapprochement, mais fausses ou trop vagues : corrigées
+בְּקִרְבּוֹ|bekirbo|expression|en son sein, au milieu de lui
+שָׂרַי|Saraï|nom propre|Saraï (Sara)
+עֲבָדַי|avadaï|nom|mes serviteurs
+קָדְשִׁי קׇדְשִׁי|kodchi|nom|ma sainteté, mes choses saintes
+שְׁבָא|Cheva|nom propre|Cheva (le royaume de Saba)
+מְשַׁנֶּה|mechanè|verbe|il change, il s’écarte (des consignes)
+מֵבִין|mèvin|verbe|il comprend
+מִקְדָּשִׁי|mikdachi|nom|mon sanctuaire
+שָׁמוּר|chamour|adjectif|gardé
+גִּלָּה|guila|verbe|il a découvert, il a révélé
+לְגַלּוֹת|legalot|verbe|découvrir, révéler
+וְיָרַשׁ יָרַשׁ|(ve)yarach|verbe|(et) il a hérité
+הַנָּחַת|hanahat|nom|le fait de poser
+קְצֵה|ketsè|nom|bout, extrémité
+זֵרְעוֹנֵי|zèronè|nom|graines de, semences de
+מֵיצֵר|mètsèr|verbe ou nom|il s’afflige / limite (d’un champ)
+כְּחָל|kehal|nom|pis (mamelle de la vache)
+עוֹבַדְיָה|Ovadya|nom propre|Ovadya (Abdias)
+עִיבְּרָה|ibra|verbe|elle est devenue enceinte
+מְפוֹרָשִׁין|meforachin|adjectif|explicites, précisés
+בַּטְּלֵיהּ|batlè|verbe|il l’a annulé (araméen)
+לִחְיוֹת|lihyot|verbe|vivre
+בִּירָאָה|Biraa|nom propre|Biraa (Rabbi Yirmeya de Bira)
+לְקַיּוֹמֵי|lekayomè|verbe|accomplir, valider (araméen)
+הַנָּעַל|hanaal|nom|la chaussure
+שָׂבֵעַ|savèa|adjectif|rassasié
+חָבַל|haval|verbe|il a blessé
+חֲבָל|haval|expression|quel dommage !, hélas
+גַּדֵּל|gadèl|verbe|laisser pousser, élever
+מִדְיָן|Midyan|nom propre|Madian
+כְּתָבָהּ|ketava|verbe|il l’a écrite
+שְׁלַחָה|chelaha|verbe|elle a envoyé (araméen)
+אִינָךְ|inakh|pronom|les autres (araméen)
+בּוּשָׁה|boucha|nom|honte
+מִשְׁנַת|michnat|nom|la Michna de, l’enseignement de / de l’année (de)
+פְתָחוֹ פְּתָחוֹ|petaho|nom ou verbe|sa porte / il l’a ouvert
+לֵידוֹת|lèdot|nom|naissances, accouchements
+הָקֵם|hakèm|verbe|dresser, confirmer (un vœu)
+עֲלֵהּ עֲלֵה|alè|préposition ou verbe|sur elle, à ce sujet (araméen) / monte ! (עֲלֵה)
+מִידִּי|midi|nom|quelque chose, rien (araméen)|תּוּ לָא מִידִּי : et rien de plus (la question est close).
+מְצַוֶּה|metsavè|verbe|il ordonne
+אִבָּא|iba|nom|bois, forêt (araméen)
+הֵפַר|hèpar|verbe|il a annulé (un vœu)
+כֻּפַּר|koupar|verbe|il a été expié
+הֶרְגֵּל|hèrguèl|nom|habitude
+וּכְתוֹב כְּתוֹב|(ou)khetov|verbe|(et) écris !
+עֹז|oz|nom|force
+עָוֶל|avèl|nom|injustice
+דְּקַנִּי|dekani|expression|qui acquiert, qui possède (araméen)
+יוֹרֶשֶׁת|yorèchèt|verbe|elle hérite
+טָעֲמוּ|taamou|verbe|ils ont goûté
+טַעְמֵי טַעֲמֵי|taamè|nom|raisons de / signes de cantillation
+צוֹר|Tsor|nom propre|Tyr (ville) / silex
+לְבָאֵי בָּאֵי|(le)vaè|verbe|(à) ceux qui viennent, qui entrent
+לְרָמֵי|leRami|nom propre|à Rami (Rami bar Hama)
+נֵזֶר|nèzèr|nom|couronne, consécration
+תְּנָה|tena|verbe|donne !
+הֶנְפֵּק|hènpèk|nom|attestation du tribunal (sur un acte)
+כִּפָּה|kipa|nom|coiffe / voûte, cellule
+גּוֹבַהּ|govah|nom|hauteur
+הַדָּחָה|hadaha|nom|rinçage
+הַנַּחַל|hanahal|nom|le torrent, la vallée
+חֲזָרַת|hazarat|nom|le retour de
+בְּצוּרַת|betsourat|expression|par la forme de|צוּרַת הַפֶּתַח : la « forme d’une porte ».
 ` };
 });

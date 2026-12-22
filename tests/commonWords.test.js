@@ -99,7 +99,9 @@ test('formes fréquentes relues : chacune a son sens, pas celui d\'un homographe
         'כְּפָרִים': /villages/, 'נַעֲלוֹ': /chaussure/, 'מִקֶּרֶב': /du milieu/, 'בַּת': /fille/, 'כְּדִי': /afin de/, 'קִבְרוֹ': /tombe/, 'הַצַּד': /côté/, 'יְרוּשָׁלִַם': /Jérusalem/, 'בְּ״כִי': /quand/,
         'שָׁמֵן': /gras/, 'הֶפְרֵשׁ': /différence/, 'לִוְיָתָן': /Léviathan/, 'וְכָלֵב': /Caleb/, 'לְבַקְּרוֹ': /visite/, 'קְלָף': /parchemin/, 'נֶגֶר': /verrou/, 'נַגָּר': /menuisier/, 'שָׁכֵן': /voisin/,
         'הָוְיִין': /ils sont/, 'מְכוֹר': /vends/, 'מֵילָת': /laine/, 'צֶבַע': /couleur/, 'תַּמָּן': /là-bas/, 'שָׂם': /il a mis/, 'שָׁם': /^là/, 'אַמָּה': /coudée/, 'רַק': /seulement/, 'הַיָּמִים': /jours/,
-        'לִשְׁקִיעַת': /coucher/, 'כַּלְכַּלָּה': /panier/, 'קַפֶּנְדַּרְיָא': /raccourci/, 'שְׂאֹר': /levain/, 'תַּרְבָּא': /graisse/, 'מִמָּךְ': /de toi/, 'וָי״ו': /vav/
+        'לִשְׁקִיעַת': /coucher/, 'כַּלְכַּלָּה': /panier/, 'קַפֶּנְדַּרְיָא': /raccourci/, 'שְׂאֹר': /levain/, 'תַּרְבָּא': /graisse/, 'מִמָּךְ': /de toi/, 'וָי״ו': /vav/,
+        'מֵבִין': /comprend/, 'הֵפַר': /annulé/, 'עֹז': /force/, 'מִדְיָן': /Madian/, 'שָׂבֵעַ': /rassasié/, 'צוֹר': /Tyr/, 'הַנָּעַל': /chaussure/, 'בּוּשָׁה': /honte/, 'נֵזֶר': /couronne/,
+        'טָעֲמוּ': /goûté/, 'טָבַח': /abattu/, 'וְטָבַח': /abattu/, 'הַטַּבָּח': /boucher/, 'חָבַל': /blessé/, 'חֲבָל': /dommage/, 'כְּדַי': /afin de/, 'שׁוּדָא': /appréciation/, 'אַדְרַכְתָּא': /saisie/, 'כִּמְדוּמֶּה': /semble/, 'לְגַלּוֹת': /découvrir/
     };
     Object.keys(want).forEach(w => assert.match(guemara(w)[0] || '', want[w], w));
     assert.ok(!/averti/.test(guemara('הַמּוֹעֵד')[0]));   // הַמּוּעָד : le bœuf averti
