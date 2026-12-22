@@ -1,4 +1,4 @@
-// Sauvegarde iCloud (Réglages › Mes données), iPhone et iPad seulement : éteinte au départ. Les règles sont dans js/cloudBackupCore.js, le plugin natif dans
+// Sauvegardes automatiques. iCloud (Réglages › Mes données), iPhone et iPad : éteinte au départ. Android : plus bas. Les règles sont dans js/cloudBackupCore.js, le plugin natif dans
 // ios/App/App/CloudBackupPlugin.swift. Elle est écrite à l'ouverture de l'application et quand elle passe en arrière-plan.
 function cbPlugin() {
     const c = window.Capacitor;
@@ -71,11 +71,44 @@ function cbSection() {
         if (st.on && other) more.push(dtButton('Remplacer par cet appareil', () => cbSave(true).then(apRender)));
         box.appendChild(dtActionRow(more));
         line('Dernière sauvegarde iCloud : ' + cbDate(cbRemote.date) + (other ? ' (faite par un autre appareil ou avant une réinstallation ; rien n\'est écrasé sans votre accord).' : '.'));
-    } else line(st.on ? 'iCloud est activé.' : 'Sauvegarde automatique dans votre iCloud, sans compte dans TorahAxe. La pureté familiale n\'y est pas copiée.');
+    } else line(st.on ? 'iCloud est activé.' : 'Sauvegarde automatique dans votre iCloud, sans compte dans TorahAxe. La pureté familiale et le carnet du maasser n\'y sont pas copiés.');
     if (cbNote) line(cbNote);
     return box;
 }
+// --- Android ------------------------------------------------------------------------------------------------------------------------------
+// La sauvegarde Google d'Android copie des fichiers, pas des rubriques : l'application écrit donc la liste choisie dans un fichier, seul sauvegardé
+// (android/app/src/main/res/xml). Après une réinstallation, Android le remet en place et l'application le relit au premier lancement.
+const CB_ANDROID_MARK = 'torahaxe_android_backup_v1';   // posée une fois la relecture faite : avant cela, on n'écrit pas par-dessus le fichier
+const CB_FILE = { path: 'backup/torahaxe.json', directory: 'LIBRARY' };
+function cbFiles() {
+    const c = window.Capacitor;
+    return c && c.isNativePlatform && c.isNativePlatform() && c.getPlatform && c.getPlatform() === 'android' && c.Plugins && c.Plugins.Filesystem ? c.Plugins.Filesystem : null;
+}
+function cbAndroidSave() {
+    const files = cbFiles();
+    if (!files || !localStorage.getItem(CB_ANDROID_MARK)) return Promise.resolve();
+    const data = JSON.stringify(DataCore.buildExport(CloudBackupCore.filter(dtEntries())));
+    return files.writeFile(Object.assign({ data: data, encoding: 'utf8', recursive: true }, CB_FILE)).catch(() => { /* on réessaiera */ });
+}
+async function cbAndroidStart() {
+    const files = cbFiles();
+    if (!files) return;
+    if (!localStorage.getItem(CB_ANDROID_MARK)) {
+        let found = null;
+        if (CloudBackupCore.isFresh(dtEntries())) {
+            try { found = DataCore.parseImport((await files.readFile(Object.assign({ encoding: 'utf8' }, CB_FILE))).data); } catch (e) { /* pas de sauvegarde */ }
+        }
+        localStorage.setItem(CB_ANDROID_MARK, '1');
+        if (found && found.ok) { dtApply(found.data); return; }
+    }
+    await cbAndroidSave();
+}
+// « Effacer mes données » : la copie part aussi, sinon elle reviendrait au lancement suivant.
+function cbAndroidForget() {
+    const files = cbFiles();
+    return files ? files.deleteFile(CB_FILE).catch(() => { /* pas de copie */ }) : Promise.resolve();
+}
 if (typeof window !== 'undefined') {
-    window.addEventListener('load', () => setTimeout(() => cbSave(false), 3000));
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') cbSave(false); });
+    window.addEventListener('load', () => { cbAndroidStart(); setTimeout(() => cbSave(false), 3000); });
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { cbSave(false); cbAndroidSave(); } });
 }

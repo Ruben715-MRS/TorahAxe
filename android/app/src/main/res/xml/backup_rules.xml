@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Les livres téléchargés (dossier packs/, des centaines de Mo) sont exclus : au-delà de 25 Mo, Android ne sauvegarde plus rien. Ils se retéléchargent. -->
+<!-- Seule la liste choisie est sauvegardée : le fichier que l'application écrit dans backup/ (js/app/cloud-backup.js). Ni le stockage de la WebView, ni les livres téléchargés. -->
 <full-backup-content>
-    <exclude domain="file" path="packs/" />
+    <include domain="file" path="backup/" />
 </full-backup-content>
