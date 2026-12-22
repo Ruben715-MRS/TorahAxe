@@ -28,7 +28,7 @@ final class WakeAlarmStore {
         return Build.VERSION.SDK_INT < Build.VERSION_CODES.S || c.getSystemService(AlarmManager.class).canScheduleExactAlarms();
     }
 
-    // La liste [{ at, seconds }] remplace la précédente. Faux si l'autorisation « Alarmes et rappels » manque (la liste est gardée quand même).
+    // La liste [{ at, seconds, sound }] remplace la précédente. Faux si l'autorisation « Alarmes et rappels » manque (la liste est gardée quand même).
     static boolean set(Context c, JSONArray alarms) {
         prefs(c).edit().putString("alarms", alarms.toString()).commit();
         return armAll(c);
@@ -36,13 +36,13 @@ final class WakeAlarmStore {
 
     static boolean armAll(Context c) {
         AlarmManager manager = c.getSystemService(AlarmManager.class);
-        for (int i = 0; i < MAX; i++) manager.cancel(ring(c, REQUEST_BASE + i, 0));
+        for (int i = 0; i < MAX; i++) manager.cancel(ring(c, REQUEST_BASE + i, 0, null));
         if (!canExact(c)) return false;
         try {
             JSONArray alarms = new JSONArray(prefs(c).getString("alarms", "[]"));
             for (int i = 0; i < Math.min(alarms.length(), MAX); i++) {
                 JSONObject a = alarms.getJSONObject(i);
-                if (a.getLong("at") > System.currentTimeMillis()) arm(c, REQUEST_BASE + i, a.getLong("at"), a.getInt("seconds"));
+                if (a.getLong("at") > System.currentTimeMillis()) arm(c, REQUEST_BASE + i, a.getLong("at"), a.getInt("seconds"), a.optString("sound"));
             }
             return true;
         } catch (JSONException e) {
@@ -50,18 +50,18 @@ final class WakeAlarmStore {
         }
     }
 
-    static void armTest(Context c, long at, int seconds) {
-        arm(c, REQUEST_TEST, at, seconds);
+    static void armTest(Context c, long at, int seconds, String sound) {
+        arm(c, REQUEST_TEST, at, seconds, sound);
     }
 
     // setAlarmClock : la fonction des applications de réveil ; Android sort le téléphone de la veille profonde à l'heure dite.
-    private static void arm(Context c, int request, long at, int seconds) {
+    private static void arm(Context c, int request, long at, int seconds, String sound) {
         PendingIntent show = PendingIntent.getActivity(c, REQUEST_SHOW, new Intent(c, MainActivity.class), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        c.getSystemService(AlarmManager.class).setAlarmClock(new AlarmManager.AlarmClockInfo(at, show), ring(c, request, seconds));
+        c.getSystemService(AlarmManager.class).setAlarmClock(new AlarmManager.AlarmClockInfo(at, show), ring(c, request, seconds, sound));
     }
 
-    private static PendingIntent ring(Context c, int request, int seconds) {
-        Intent i = new Intent(c, WakeAlarmReceiver.class).setAction(WakeAlarmReceiver.RING).putExtra("seconds", seconds);
+    private static PendingIntent ring(Context c, int request, int seconds, String sound) {
+        Intent i = new Intent(c, WakeAlarmReceiver.class).setAction(WakeAlarmReceiver.RING).putExtra("seconds", seconds).putExtra("sound", sound);
         return PendingIntent.getBroadcast(c, request, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 }

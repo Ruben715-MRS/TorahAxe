@@ -22,7 +22,7 @@ public class WakeAlarmReceiver extends BroadcastReceiver {
         int seconds = Math.max(5, Math.min(intent.getIntExtra("seconds", 60), 300));
         WakeAlarmService.keepAwake(context, seconds);   // avant la fin de onReceive : ensuite le téléphone peut se rendormir
         try {
-            ContextCompat.startForegroundService(context, new Intent(context, WakeAlarmService.class).putExtra("seconds", seconds));
+            ContextCompat.startForegroundService(context, new Intent(context, WakeAlarmService.class).putExtra("seconds", seconds).putExtra("sound", intent.getStringExtra("sound")));
         } catch (RuntimeException e) {
             WakeAlarmService.release();
             Log.e("WakeAlarm", "sonnerie impossible", e);

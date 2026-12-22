@@ -60,6 +60,49 @@ function wakeTimeInput(id, value, label, onChange) {
     return input;
 }
 
+function wakeNext(s, place) {
+    if (!place) return [];
+    const israel = localStorage.getItem('torahaxe_domicile_v1');
+    return WakeAlarmCore.plan(s, place, zmStoredOpts(), Date.now(), israel === 'israel' ? true : israel === 'diaspora' ? false : undefined).alarms;
+}
+
+// L'air que l'on entendra : celui choisi ou, avec « Varier », celui du prochain réveil.
+function wakeTune(s) {
+    if (s.tune !== WakeTunesCore.VARY) return s.tune;
+    const next = wakeNext(s, wakePlace())[0];
+    return next ? next.tune : WakeTunesCore.MELODIES[0];
+}
+
+// « Écouter » : un passage de l'air, tout de suite, au volume du téléphone. Le même calcul que les fichiers de sonnerie.
+let wakePlayer = null;
+
+function wakeListenStop() {
+    const ctx = wakePlayer;
+    wakePlayer = null;
+    if (ctx) ctx.close();
+}
+
+function wakeListen(id) {
+    if (wakePlayer) { wakeListenStop(); apRender(); return; }
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = wakePlayer = new Ctx();
+    const samples = WakeTunesCore.render(id, id === 'reveil' ? 3 : 1, 0);
+    const buffer = ctx.createBuffer(1, samples.length, WakeTunesCore.RATE);
+    buffer.getChannelData(0).set(samples);
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.connect(ctx.destination);
+    source.onended = () => {
+        if (wakePlayer !== ctx) return;
+        wakeListenStop();
+        if (document.getElementById('wake-alarm')) apRender();
+    };
+    ctx.resume();
+    source.start();
+    apRender();
+}
+
 // Ouvert en touchant la notification de la veille : la page du réveil.
 function wakeAlarmOpen() {
     openSettings();
@@ -100,6 +143,16 @@ function wakeAlarmRender(body) {
             row.appendChild(wakeTimeInput('wake-minha-time', s.minha.time, t('wake.minha'), v => set(x => { x.minha.time = v; })));
             list.appendChild(row);
         }
+        const name = id => t('wake.tune_' + id);
+        const tune = wakeTune(s);
+        list.appendChild(uiSelectRow({
+            id: 'wake-tune', title: t('wake.tune'), value: s.tune, onChange: v => { wakeListenStop(); set(x => { x.tune = v; }); },
+            options: [[WakeTunesCore.VARY, t('wake.tune_vary')]].concat(['shabbat', 'known', 'plain'].flatMap(g => WakeTunesCore.TUNES.filter(x => x.group === g).map(x => [x.id, name(x.id), t('wake.tunes_' + g)])))
+        }));
+        list.appendChild(uiLinkRow({
+            id: 'wake-listen', title: t(wakePlayer ? 'wake.listen_stop' : 'wake.listen'),
+            sub: s.tune === WakeTunesCore.VARY ? t('wake.listen_vary', { name: name(tune) }) : undefined, onClick: () => wakeListen(tune)
+        }));
         list.appendChild(uiSelectRow({
             id: 'wake-rings', title: t('wake.length'), value: s.rings, onChange: v => set(x => { x.rings = Number(v); }),
             options: [1, 2, 3].map(n => [n, android ? t('wake.sec_' + WakeAlarmCore.ANDROID_SECONDS[n - 1]) : n === 1 ? t('wake.ring_1') : t('wake.ring_n', { n: n })])
@@ -108,15 +161,13 @@ function wakeAlarmRender(body) {
         if (wakeStatus && !wakeStatus.exact) list.appendChild(uiLinkRow({ id: 'wake-exact', title: t('wake.exact'), sub: t('wake.exact_sub'), onClick: () => wakeAndroid().askExact() }));
         list.appendChild(uiLinkRow({
             id: 'wake-test', title: t('wake.test'), sub: t('wake.test_sub'),
-            onClick: () => TorahAxeNotifications.testWake(10).then(ok => showToast(t(ok ? 'wake.test_sent' : 'wake.denied'), 5000))
+            onClick: () => TorahAxeNotifications.testWake(10, WakeTunesCore.file(tune)).then(ok => showToast(t(ok ? 'wake.test_sent' : 'wake.denied'), 5000))
         }));
     }
     group.appendChild(list);
     if (s.on) {
         const place = wakePlace();
-        const israel = localStorage.getItem('torahaxe_domicile_v1');
-        const next = place ? WakeAlarmCore.plan(s, place, zmStoredOpts(), Date.now(), israel === 'israel' ? true : israel === 'diaspora' ? false : undefined).alarms : [];
-        const first = next.slice(0, 2);
+        const first = wakeNext(s, place).slice(0, 2);
         const notes = [];
         if (!place) notes.push(t('wake.need_place'));
         else if (first.length) notes.push(t('wake.next', { hours: WakeAlarmCore.hours(first, place, 'fr') }));
@@ -128,4 +179,4 @@ function wakeAlarmRender(body) {
     if (s.on && !wakeStatus) wakeRefresh();
 }
 
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && document.getElementById('wake-alarm')) wakeRefresh(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') wakeListenStop(); else if (document.getElementById('wake-alarm')) wakeRefresh(); });

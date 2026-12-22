@@ -3,16 +3,16 @@
 // =========================================================================
 // Deux réveils au plus par jour de Chabbat ou de fête : avant Chaharit (heure fixe) et avant Min'ha (heure fixe, ou tant de minutes avant la chkia).
 // Chacun sonne puis S'ARRÊTE SEUL : ces jours-là, personne ne touche au téléphone.
-//  - iPhone : une à trois notifications « urgentes », une par minute, avec un son de 29 s (assets : ios/App/App/reveil.wav). Pas AlarmKit : son alarme
+//  - iPhone : une à trois notifications « urgentes », une par minute, avec un son de 29 s au plus (airs : js/wakeTunesCore.js). Pas AlarmKit : son alarme
 //    sonne en boucle tant qu'on ne l'arrête pas (essai du 22/12/2026, docs/reveil-chabbat.md) ;
 //  - Android : une vraie alarme (android/…/WakeAlarmPlugin.java), de 30 s à 2 min.
 // La veille, une heure avant l'allumage, une notification donne les heures prévues et rappelle quoi vérifier : après, il sera trop tard.
 // La programmation est dans js/notifications.js, l'écran dans js/app/wake-alarm.js. Testé dans tests/wakeAlarmCore.test.js.
 
 (function (root, factory) {
-    if (typeof module === 'object' && module.exports) module.exports = factory(require('./calendarYearCore.js'), require('./zmanimCore.js'), require('./siddurCore.js'));
-    else root.WakeAlarmCore = factory(root.CalendarYearCore, root.ZmanimCore, root.SiddurCore);
-}(typeof self !== 'undefined' ? self : this, function (CY, Z, S) {
+    if (typeof module === 'object' && module.exports) module.exports = factory(require('./calendarYearCore.js'), require('./zmanimCore.js'), require('./siddurCore.js'), require('./wakeTunesCore.js'));
+    else root.WakeAlarmCore = factory(root.CalendarYearCore, root.ZmanimCore, root.SiddurCore, root.WakeTunesCore);
+}(typeof self !== 'undefined' ? self : this, function (CY, Z, S, T) {
     'use strict';
 
     var MIN = 60000, DAY = 86400000;
@@ -28,7 +28,7 @@
     function validTime(s) { return typeof s === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(s); }
 
     function defaults() {
-        return { on: false, chaharit: { on: true, time: '08:00' }, minha: { on: true, mode: 'shkia', time: '16:30', before: 60 }, rings: 3, check: true };
+        return { on: false, chaharit: { on: true, time: '08:00' }, minha: { on: true, mode: 'shkia', time: '16:30', before: 60 }, tune: 'reveil', rings: 3, check: true };
     }
 
     // Des réglages sûrs, quoi qu'on ait enregistré.
@@ -48,6 +48,7 @@
             if (BEFORE.indexOf(m.before) !== -1) out.minha.before = m.before;
         }
         if (Number.isInteger(raw.rings) && raw.rings >= 1 && raw.rings <= MAX_RINGS) out.rings = raw.rings;
+        if (raw.tune === T.VARY || T.IDS.indexOf(raw.tune) !== -1) out.tune = raw.tune;
         out.check = raw.check !== false;
         return out;
     }
@@ -57,7 +58,7 @@
         return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() };
     }
 
-    // { alarms: [{ at, kind: 'chaharit' | 'minha', day }], checks: [{ at, alarms }] }, à partir de `fromMs`. `day` numérote les jours civils du lieu.
+    // { alarms: [{ at, kind: 'chaharit' | 'minha', day, sound }], checks: [{ at, alarms }] }, à partir de `fromMs`. `day` numérote les jours civils du lieu ; `sound` : le fichier de l'air, sans extension.
     // Un jour dont l'heure est déjà passée n'est pas compté ; au plus MAX_ALARMS réveils, les plus proches, jamais une partie d'un réveil.
     function plan(raw, place, zmanimOpts, fromMs, israelOpt) {
         var s = normalize(raw);
@@ -89,6 +90,7 @@
             }
         });
         alarms = alarms.filter(function (a) { return a.at > fromMs; }).sort(function (a, b) { return a.at - b.at; }).slice(0, MAX_ALARMS);
+        alarms.forEach(function (a) { a.tune = T.pick(s.tune, a.day, a.kind); a.sound = T.file(a.tune); });
         // La vérification : la veille du premier jour d'une série (Yom Tov de deux jours, fête collée à Chabbat), pour toute la série.
         if (s.check) {
             days.forEach(function (d, i) {
@@ -117,10 +119,10 @@
         return out.join(' ; ');
     }
 
-    // Les notifications de l'iPhone pour ces réveils : [{ at, kind, n }], une par sonnerie.
+    // Les notifications de l'iPhone pour ces réveils : [{ at, kind, n, sound }], une par sonnerie.
     function rings(alarms, count) {
         var out = [];
-        alarms.forEach(function (a) { for (var n = 0; n < count; n++) out.push({ at: a.at + n * RING_GAP, kind: a.kind, n: n + 1 }); });
+        alarms.forEach(function (a) { for (var n = 0; n < count; n++) out.push({ at: a.at + n * RING_GAP, kind: a.kind, n: n + 1, sound: a.sound }); });
         return out;
     }
 

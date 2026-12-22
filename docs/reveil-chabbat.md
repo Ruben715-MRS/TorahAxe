@@ -1,7 +1,7 @@
 # Réveil de Chabbat et de Yom Tov
 
 Écran : Réglages › Lieu et rappels (`js/app/wake-alarm.js`). Calcul : `js/wakeAlarmCore.js`. Programmation : `js/notifications.js`.
-Sonnerie : `scripts/build_wake_sound.js`.
+Airs : `js/wakeTunesCore.js` ; fichiers : `scripts/build_wake_sound.js`.
 
 ## Choix techniques
 
@@ -19,6 +19,23 @@ Sonnerie : `scripts/build_wake_sound.js`.
 | Notifications ordinaires, Concentration « Repos » | Affichées, muettes |
 | Notifications urgentes, Concentration « Repos », volume à 2/5 | Trois sonneries, puis le silence ; un peu fort, supportable |
 | Notifications urgentes, mode Silence | Affichées, vibration seulement |
+
+## Airs
+
+Notes écrites dans `js/wakeTunesCore.js`, jouées par un carillon calculé : aucun enregistrement. Toutes les mélodies sont traditionnelles ou leur auteur est mort depuis plus de 70 ans.
+
+| Air | Source des notes |
+|---|---|
+| Yigdal (« Leoni ») | Wikipédia en anglais, « Yigdal » ; Goldfarb 1918, p. 80 (« Traditional ») |
+| Ménou'ha véSim'ha | Goldfarb, *Friday Evening Melodies*, 1918, p. 87-88 (« Traditional ») |
+| Adon Olam | Goldfarb 1918, p. 76-77 (« Traditional ») |
+| Chir HaMaalot | Goldfarb, *Sabbath in the Home*, 1953, p. 38 (« Traditional ») |
+| Eliyahou HaNavi | Goldfarb 1953, p. 97 (« Folk Melody ») |
+| Hiné Ma Tov | Recueil Klezmer de John Chambers (« Trad Jewish ») ; Goldfarb 1953, p. 65 (« Folk Melody ») |
+| Hévénou Chalom Aleikhem, Chalom 'Haverim | Wikipédia en anglais |
+| Hava Naguila | Wikipédia en anglais et John Chambers ; air hassidique, arrangé par A. Z. Idelsohn (mort en 1938) |
+
+**Écartés, car encore protégés en France** : « Chalom Aleikhem » (Israel Goldfarb, mort en 1967) ; « Yah Ribbon » et « Tsour Michélo » dans leurs versions de ces recueils (signées des frères Goldfarb).
 
 ## Reste à vérifier
 
