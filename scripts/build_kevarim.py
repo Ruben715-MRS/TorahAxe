@@ -154,6 +154,7 @@ PLACES = {
     # Marseille : la section juive du cimetière Saint-Pierre (dite cimetière israélite de la Timone), coordonnées du cimetière (precision « site »).
     'altona': ('Altona (Hambourg)', 53.5500, 9.9350, 'ville'),
     'francfort': ('Francfort-sur-le-Main', 50.1109, 8.6821, 'ville'),
+    'fes': ('Fès', 34.0605, -4.9950, 'ville'),
     'timone': ('Cimetière israélite de la Timone, Marseille', 43.2844, 5.4065, 'site'),
 }
 
@@ -196,6 +197,8 @@ put('breslev', 245); put('loubavitch', 246, 247); put('rostov', 248); put('tiber
 put('timone', 251, 252)
 # Ajouts (lignes 253 à 261 du tableur, décembre 2026). La ligne 253 (Rabbi Yaakov Culi) n'a pas de point : sépulture non retrouvée.
 put('altona', 254); put('cracovie', 255, 256, 260); put('hannopil', 257); put('lublin', 258); put('francfort', 259); put('har_hamenuhot', 261)
+# Lignes 262 à 264 : Rav Dessler, Rabbi Yéhouda Ben Attar, Kli Yakar.
+put('bnei_brak', 262); put('fes', 263); put('prague', 264)
 # Les lignes 131 (maître vivant, exclu) ne figurent pas ici ; les indices de PLACE_OF suivent le tableur, 131 compris (décalage géré plus bas).
 
 # Ligne -> identifiant dans la chaîne de transmission (js/transmissionCore.js) ; vérifié par tests/kevarimCore.test.js.
