@@ -16411,6 +16411,8 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 .measures-converter.is-he .tool-small,
 .measures-converter.is-he .tool-field label,
 .measures-converter.is-he .tool-msg { text-align: right; }
+/* Les notes restées en français gardent leur ponctuation à sa place. */
+.measures-converter.is-he :is(.tool-small, .tool-msg, .tool-row-note) { unicode-bidi: plaintext; }
 .measures-converter.is-he #tool-measures-value { direction: ltr; text-align: left; }
 .measures-body { display: flex; flex-direction: column; gap: 22px; margin-top: 14px; }
 .measures-lesson { border-top: 1px solid var(--border-soft); padding-top: 16px; }
