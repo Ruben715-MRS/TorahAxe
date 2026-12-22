@@ -24,9 +24,16 @@ Téléphone verrouillé, posé, sans y toucher. Noter l'heure de début, la dur�
 | 8 | Android | 10 min, téléphone redémarré puis déverrouillé entre-temps | Sonne-t-elle ? |
 | 9 | Les deux | 8 h, toute une nuit, débranché | À l'heure ? |
 
-## Décision attendue
+## Résultats
 
-Si l'essai 4 s'arrête seul au bout d'un temps raisonnable, AlarmKit devient la méthode de l'iPhone sur iOS 26 ; sinon, les notifications en série.
+- **Essai 4 (iPhone de Ruben, 22/12/2026)** : l'alarme système (AlarmKit) sonne bien en mode silencieux, à un bon niveau, mais elle **rejoue le fichier de 29 s
+  en boucle** : 14 reprises relevées, puis arrêt à la main après 6 min 45. Aucun arrêt automatique constaté ; on ignore si iOS finit par la couper.
+  La baisse de son à chaque reprise vient de notre fichier, qui commence doucement.
+
+## Décision
+
+Pas d'AlarmKit pour le réveil de Chabbat : personne ne pourrait arrêter la sonnerie. Faire arrêter l'alarme par l'app demanderait qu'elle reste active toute
+la nuit ; si iOS la fermait, la sonnerie ne s'arrêterait plus. Sur iPhone, on garde donc les **notifications en série**, à valider par les essais 1 à 3.
 
 ## Avant une vraie version
 
