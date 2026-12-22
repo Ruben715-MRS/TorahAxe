@@ -28,9 +28,10 @@ test('halakha : chaque note a un titre, des rubriques non vides, des sources, et
 });
 
 test('halakha : le siddour charge le fichier et le branche à l\'affichage', () => {
-    assert.ok(fs.readFileSync(path.join(root, 'index.html'), 'utf8').includes('js/siddurHalakhaData.js'));
+    const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    assert.ok(html.indexOf('js/siddurHalakhaData.js') > 0 && html.indexOf('js/siddurHalakhaData.js') < html.indexOf('js/siddurHalakhaMore.js'));
     const src = fs.readFileSync(path.join(root, 'js/app/siddur.js'), 'utf8');
-    assert.ok(/SiddurHalakhaData\.forSection\(section\.id, sdRite\(\)\)/.test(src));
+    assert.ok(/SiddurHalakhaMore\.all\(section\.id, sdRite\(\)\)/.test(src));
 });
 
 test('consignes : celles du milieu des textes ont une traduction française', () => {
@@ -57,7 +58,7 @@ test('halakha : la note des femmes (profil femme) est au début du siddour séfa
     assert.ok(D.WOMEN && D.WOMEN.blocks.length && D.WOMEN.source);
     assert.strictEqual(D.forSection('modeh-ani'), null);
     const src = fs.readFileSync(path.join(root, 'js/app/siddur.js'), 'utf8');
-    assert.ok(/section\.id === 'modeh-ani'[^\n]*profileGender\(\) === 'f'[^\n]*SiddurHalakhaData\.WOMEN/.test(src));
+    assert.ok(/sefarade: 'modeh-ani'/.test(src) && /section\.id === womenAt[^\n]*profileGender\(\) === 'f'[^\n]*sdHalakhaWomen\(\)/.test(src));
 });
 
 test('Amida : la prière personnelle (Chéma Kolénou) : astérisque séfarade après « Ata » et avant « Oumilfanékha », note juste après', () => {

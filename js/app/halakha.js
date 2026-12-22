@@ -128,9 +128,10 @@ function hlSearchBar(body) {
     hlResults(out);
 }
 function hlFullText(n, rite) {
-    if (n.made === 'femmes') return JSON.stringify(SiddurHalakhaData.WOMEN.blocks);
-    const d = n.section && SiddurHalakhaData.forSection(n.section, rite);
-    return d && HalakhaCore.key(d.summary) === HalakhaCore.key(n.heading) ? JSON.stringify(d.blocks) : '';
+    if (n.made === 'femmes') return JSON.stringify(sdHalakhaWomen().blocks);
+    if (n.made === 'kaparot') return JSON.stringify(SiddurHalakhaMore.note('kaparot', rite).blocks);
+    const d = n.section && SiddurHalakhaMore.all(n.section, rite).find(x => HalakhaCore.key(x.summary) === HalakhaCore.key(n.heading));
+    return d ? JSON.stringify(d.blocks) : '';
 }
 // [{ note, title, sub, target }] : les notes et les situations qui répondent à `query` ; d'abord les titres, puis le texte.
 function hlFind(query) {

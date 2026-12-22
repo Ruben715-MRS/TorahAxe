@@ -4018,10 +4018,13 @@ function sdHalakhaCard(data) {
     return fold;
 }
 
+// Les femmes et la prière : le texte séfarade, ou celui des deux autres rites.
+function sdHalakhaWomen() { return SiddurHalakhaMore.note('femmes', sdRite()) || SiddurHalakhaData.WOMEN; }
+
 // Les notes que le Siddour affiche autrement (Tahanoun, Zimoun, eaux finales, et deux autres), en un encadré pour « Halakha pratique » : les femmes et la prière (profil femme, à Modé ani) et les règles « si l'on s'est
 // trompé » des ajouts de la Amida (sous chaque ajout, SD_ERR_NOTES et SD_TEXT_NOTES). Les textes sont les mêmes, pas des copies.
 function sdHalakhaMade(kind) {
-    const own = { femmes: () => sdHalakhaCard(SiddurHalakhaData.WOMEN), tahanoun: sdTahanounHalakha, mayim: sdMayimHalakha, zimoun: sdZimounHalakha }[kind];
+    const own = { femmes: () => sdHalakhaCard(sdHalakhaWomen()), kaparot: () => sdHalakhaCard(SiddurHalakhaMore.note('kaparot', sdRite())), tahanoun: sdTahanounHalakha, mayim: sdMayimHalakha, zimoun: sdZimounHalakha }[kind];
     if (own) return own();
     const of = (word) => (SD_TEXT_NOTES.find(n => n.re.test(word)) || {}).t;
     return sdHalakhaCard({
@@ -4647,8 +4650,8 @@ function sdRenderSection(section) {
     }
     if (section.about) box.appendChild(sdAboutCard(section.about));
     if (sdPrefs.alone && SiddurMinyanCore.isTorahReadingSection(section.id)) { const tn = sdEl('p', 'sd-alone-note', SiddurMinyanCore.TORAH_NOTE); tn.lang = 'fr'; box.appendChild(tn); }
-    const halakha = typeof SiddurHalakhaData !== 'undefined' ? SiddurHalakhaData.forSection(section.id, sdRite()) : null;       // les notes séfarades pour le rite séfarade seulement ; celles de RITE_NOTES selon le rite
-    if (halakha) box.appendChild(sdHalakhaCard(halakha));
+    // Les notes de halakha de la page dans ce rite (js/siddurHalakhaData.js, puis js/siddurHalakhaMore.js).
+    if (typeof SiddurHalakhaMore !== 'undefined') SiddurHalakhaMore.all(section.id, sdRite()).forEach(h => box.appendChild(sdHalakhaCard(h)));
     // La mise des téfilines (les trois rites), profil « Homme » seulement : le guide pas à pas, les halakhot et le miroir (js/app/tefilin.js) ; le retour ramène ici.
     if (typeof openTefilinGuide === 'function' && typeof profileGender === 'function' && profileGender() === 'm' && typeof TefilinCore !== 'undefined' && TefilinCore.SIDDUR_SECTIONS.indexOf(section.id) >= 0) {
         const guide = sdEl('button', 'sd-tefilin-guide');
@@ -4659,8 +4662,9 @@ function sdRenderSection(section) {
         guide.onclick = () => openTefilinGuide('screen-tool-siddur');
         box.appendChild(guide);
     }
-    // Profil femme : les lois de la prière des femmes, tout au début du siddour séfarade (Modé Ani).
-    if (typeof SiddurHalakhaData !== 'undefined' && sdRite() === 'sefarade' && section.id === 'modeh-ani' && typeof profileGender === 'function' && profileGender() === 'f') box.appendChild(sdHalakhaCard(SiddurHalakhaData.WOMEN));
+    // Profil femme : les lois de la prière des femmes, tout au début du siddour (Modé Ani).
+    const womenAt = { sefarade: 'modeh-ani', ashkenaze: 'reveil-debut', habad: 'birkhot-hachahar' }[sdRite()];
+    if (typeof SiddurHalakhaMore !== 'undefined' && section.id === womenAt && typeof profileGender === 'function' && profileGender() === 'f') box.appendChild(sdHalakhaCard(sdHalakhaWomen()));
     const counter = { n: 1 };
     // Le profil (homme / femme, js/app/first-profile.js) : la version du texte qui le concerne ; les indices restent ceux du livre.
     const gender = typeof profileGender === 'function' ? profileGender() : null;
