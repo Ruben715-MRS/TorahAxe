@@ -24,27 +24,30 @@
     var HAVA_A = 'D4:2 D4:3 F#4:1 Eb4:1 D4:1 F#4:2 F#4:3 A4:1 G4:1 F#4:1 G4:2 G4:3 Bb4:1 A4:1 G4:1 F#4:2 Eb4:.5 D4:.5 Eb4:1 ';
     var HAVA_B = 'F#4:1 F#4:2 Eb4:1 D4:1 D4:1 D4:2 Eb4:1 Eb4:2 D4:1 C4:1 C4:1 C4:2 C4:2 Eb4:1.5 D4:.5 C4:1 C4:1 G4:2 F#4:2 Eb4:.5 D4:.5 Eb4:1 ';
 
-    var YOM_ZE = 'Bb4:4 Bb4:4 C5:2 Db5:2 C5:4 C5:3 Bb4:1 Bb4:6 Ab4:2 G4:4 Bb4:4 Bb4:4 C5:2 Bb4:2 Ab4:2 G4:2 F4:2 Eb4:2 F4:4 G4:3 Ab4:1 Bb4:3 Ab4:1 G4:3 Ab4:1 G4:4 F4:4 Eb4:4 ';
-    var BAR_YOHAI = 'F4:1 E4:1 F4:1 G4:1 G4:3 G4:1 A4:2 G4:1 E4:1 F4:2 E4:2 ';
+    var RIBBON_A = 'B3:2 D#4:1 E4:1 F#4:2 F#4:2 G4:2 F#4:1 E4:1 F#4:4 ', RIBBON_B = 'G4:1.5 F#4:.5 E4:1 D#4:.5 E4:.5 F#4:4 ';
+    var RIBBON_END = 'F#4:1 E4:1 D#4:1 C4:1 E4:1 D#4:.5 C4:.5 B3:2 ';
+    var YOM_ZE = 'A4:3 A4:1 G4:2 Bb4:2 A4:1 Bb4:1 A4:1 G4:1 F4:1 E4:1 D4:2 E4:1 F4:1 G4:1 F4:3 E4:2 C#4:2 D4:4 ';
+    var LEKHA = 'G4:1 G4:2 Ab4:1 Bb4:1 Ab4:1 G4:1 F4:2 F4:1 F4:1 Eb4:2 D4:1 r:1 F4:1 F4:2 G4:1 Eb4:2 F4:1 D4:2 Eb4:1 C4:1 ';
+    var LEKHA2_A = 'C4:1 F4:4 G4:3 G4:1 Ab4:3 G4:1 F4:2 C5:2 Db5:4 Bb4:2 Db5:2 C5:4 r:3 ', LEKHA2_B = 'Db5:2 Db5:2 Bb4:2 Db5:2 C5:4 r:4 ';
+    var YIGDAL2 = 'A3:1 D4:3 E4:1 F#4:2 E4:2 D4:2 A4:2 G4:1 F#4:1 E4:1 G4:1 F#4:3 ';
 
     var TUNES = [
         { id: 'reveil', group: 'plain' },     // la ritournelle de quatre notes, voir chime()
         { id: 'tsour', group: 'sefarad', bpm: 80, unit: 2, notes:
             'E4:1 A4:3 B4:1 C5:1.5 B4:.5 A4:1 C5:1 B4:1.5 A4:.5 G#4:1 F4:1 E4:3 E4:1 A4:3 B4:1 C5:1.5 B4:.5 A4:1 C5:1 B4:4 r:2 ' +
             'B4:1 C5:1 D5:1.5 B4:.5 B4:1 D5:1 C5:1.5 B4:.5 A4:1 C5:1 B4:1 A4:1 G#4:1 F4:1 E4:3 E4:1 G#4:1 F4:2 E4:1 D4:1 E4:1 F4:1 G#4:1 E4:4' },
-        { id: 'ribbon', group: 'sefarad', bpm: 126, unit: 2, notes:
-            'F4:2 G4:.7 F4:.6 E4:.7 F4:2 G4:2 A4:3 Bb4:1 G4:4 C5:2 D5:.7 C5:.6 Bb4:.7 A4:2 Bb4:2 A4:3 Bb4:1 A4:2 G4:2 ' +
-            'F4:2 G4:.7 F4:.6 E4:.7 F4:2 G4:2 A4:3 Bb4:1 G4:4 C5:3 Bb4:1 A4:2 Bb4:2 A4:4 r:4 C5:3 D5:1 C5:2 Bb4:2 A4:2 Bb4:.7 A4:.6 G4:.7 F4:4 ' +
-            'A4:1 A4:2 G4:1 G4:1 A4:1 A4:1 G4:1 F4:3 G4:1 A4:2 Bb4:1 A4:1 G4:4 C5:2 C5:2 C5:3 D5:1 C5:4' },
-        { id: 'kiechmera', group: 'sefarad', bpm: 72, unit: 4, notes:
-            'E4:3 F#4:1 G4:4 G4:4 A4:4 B4:2 C5:2 B4:4 B4:2 C5:2 D5:6 E5:.7 D5:.6 C5:.7 B4:3 D5:.5 C5:.5 B4:4 A4:4 ' +
-            'G4:4 G4:3 A4:1 B4:6 B4:2 C5:2 B4:2 A4:2 G4:2 F#4:4 B4:4 D5:2 C5:2 B4:4 A4:2 B4:2 G4:4 F#4:3 E4:1 E4:4' },
-        { id: 'yomze', group: 'sefarad', bpm: 100, unit: 4, notes: YOM_ZE + YOM_ZE },
-        { id: 'lekha', group: 'sefarad', bpm: 108, unit: 2, notes:
-            'F4:1 A4:3 G4:1 A4:2 G4:1 G4:1 G4:3 G4:1 F4:3 G4:1 A4:3 G4:1 A4:2 G4:1 A4:1 G4:3 G4:1 F4:2 ' +
-            'F4:1 A4:2 A4:1 G4:1 G4:3 F4:1 A4:2 A4:1 G4:1 G4:2 G4:2 G4:1 G4:1 F4:3 G4:1 A4:2 A4:1 A4:1 G4:3 G4:1 ' +
-            'G4:2 G4:1 G4:1 G4:2 A4:1 A4:1 A4:3 G4:1 G4:3 G4:1 G4:2 G4:1 G4:1 G4:2 G4:1 G4:1 A4:3 G4:1 F4:2' },
-        { id: 'baryohai', group: 'sefarad', bpm: 112, unit: 2, notes: BAR_YOHAI + BAR_YOHAI + BAR_YOHAI + BAR_YOHAI + (BAR_YOHAI + BAR_YOHAI).replace(/E4:1 F4:2/g, 'F4:1 F4:2') },
+        { id: 'ribbon', group: 'sefarad', bpm: 120, unit: 2, notes: RIBBON_A + RIBBON_A +
+            'B4:2 A4:1 G4:1 A4:2 G4:1 E4:1 G4:1 G4:1 G4:1 B4:1 A4:.5 B4:.5 G4:.5 A4:.5 F#4:1 E4:1 ' + RIBBON_END +
+            'E4:1.5 E4:.5 E4:1 E4:1 F#4:2 F#4:2 ' + RIBBON_B + 'B3:1.5 B3:.5 D#4:1 E4:1 F#4:2 F#4:2 ' + RIBBON_B +
+            'B4:2 A4:1 G4:1 A4:2 G4:1 E4:1 G4:2 F#4:.5 E4:1.5 ' + RIBBON_END },
+        { id: 'yomze', group: 'sefarad', bpm: 66, unit: 4, notes:
+            'D4:2 ' + YOM_ZE + 'D4:2 ' + YOM_ZE + 'E4:2 E4:3 F4:1 E4:1 D4:1 C#4:1 D4:1 E4:3 F4:1 E4:2 E4:1 F4:1 G4:3 A4:1 F4:2 E4:2 D4:4' },
+        { id: 'lekha', group: 'sefarad', bpm: 110, unit: 2, notes: LEKHA + 'r:1 ' + LEKHA + 'r:1 ' + LEKHA },
+        { id: 'lekha2', group: 'sefarad', bpm: 104, unit: 4, notes:
+            LEKHA2_A + LEKHA2_A + 'C4:1 F4:4 G4:3 G4:1 Ab4:3 G4:1 F4:4 ' + LEKHA2_B + 'F4:4 G4:4 Ab4:3 G4:1 F4:4 ' + LEKHA2_B +
+            'C5:2 C5:2 Eb5:2 Eb5:2 Db5:2 C5:2 Bb4:4 Ab4:3 G4:1 Ab4:2 Bb4:2 C5:2 Bb4:2 Ab4:2 C5:2 Eb5:4 Db5:2 C5:2 Bb4:4 Ab4:2 Ab4:2 G4:4 C5:4 F4:4' },
+        { id: 'yigdal2', group: 'sefarad', bpm: 100, unit: 2, notes: YIGDAL2 + YIGDAL2 +
+            'E4:1 E4:3 F#4:1 G4:2 F#4:2 E4:2 D4:2 C#4:1 D4:1 E4:1 F#4:1 E4:3 E4:1 A4:3 G4:1 F#4:2 D4:2 G4:3 F#4:1 E4:1 D4:1 C#4:1 E4:1 D4:3' },
         { id: 'yigdal', group: 'shabbat', bpm: 150, unit: 1, notes:
             'C4:1 F4:1 G4:1 Ab4:1 Bb4:1 C5:3 Ab4:1 Bb4:1 C5:1 Db5:1 Eb5:1 C5:3 G4:1 Ab4:1 Bb4:1 C5:1 Db5:1 Eb5:1 G4:1 Ab4:1 Db5:1 C5:2 Bb4:2 Ab4:3 ' +
             'Ab4:.5 Bb4:.5 C5:1 C5:1 C5:1 C5:1 Bb4:3 Ab4:.5 G4:.5 F4:.5 G4:.5 Ab4:.5 Bb4:.5 C5:1 F4:1 E4:3 C4:1 F4:1 G4:1 Ab4:1 Bb4:1 C5:1 Bb4:.5 C5:.5 Db5:1 C5:.5 Bb4:.5 Ab4:2 G4:2 F4:3' },

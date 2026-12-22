@@ -26,12 +26,12 @@ Notes écrites dans `js/wakeTunesCore.js`, jouées par un carillon calculé : au
 
 | Air | Source des notes |
 |---|---|
-| Tsour Michélo (séfarade) | Air judéo-espagnol « Los Bilbilicos » / « La rosa enflorece » : recueil de Jack Campin (« Sephardic song from Istanbul ») ; emploi pour Tsour Michélo : NusachDB |
-| Yah Ribbon (séfarade) | Idelsohn, *Hebräisch-orientalischer Melodienschatz*, vol. 4 (Séfarades d'Orient), n° 374 ; première strophe |
-| Ki Echmera (séfarade) | De Sola et Aguilar, *The Ancient Melodies of the Liturgy of the Spanish and Portuguese Jews*, Londres, 1857, n° 19 ; première phrase |
-| Yom Zé leIsraël (séfarade) | De Sola et Aguilar 1857, n° 20 ; refrain, deux fois |
-| Lekha Dodi (séfarade) | Idelsohn, vol. 5 (Juifs du Maroc), n° 59 ; refrain et première strophe |
-| Bar Yo'haï (séfarade) | Idelsohn, vol. 5 (Juifs du Maroc), n° 70 |
+| Tsour Michélo (séfarade) | Air judéo-espagnol « Los Bilbilicos » : recueil de Jack Campin |
+| Yah Ribbon (Tunisie) | NusachDB (offtonic.com), mélodie 36, chantée par R. Shimon Nataf et R. Eliyahu Gez, et par Eliezer Hagege |
+| Yom Zé leIsraël (Tunisie) | NusachDB, mélodie 12, chantée par David Mamo ; refrain |
+| Lekha Dodi 1 (Tunisie) | NusachDB, mélodie 34, chantée par Emanuel Tzarur et Chayim Badra |
+| Lekha Dodi 2 (Tunisie, Turquie, Bulgarie) | NusachDB, mélodie 47, chantée notamment par Refael Abuhab |
+| Yigdal (Tunisie) | NusachDB, mélodie 25, chantée par Eliezer Hagege |
 | Yigdal (« Leoni ») | Wikipédia en anglais, « Yigdal » ; Goldfarb 1918, p. 80 (« Traditional ») |
 | Ménou'ha véSim'ha | Goldfarb, *Friday Evening Melodies*, 1918, p. 87-88 (« Traditional ») |
 | Adon Olam | Goldfarb 1918, p. 76-77 (« Traditional ») |
@@ -43,7 +43,9 @@ Notes écrites dans `js/wakeTunesCore.js`, jouées par un carillon calculé : au
 
 **Écartés, car encore protégés en France** : « Chalom Aleikhem » (Israel Goldfarb, mort en 1967) ; « Yah Ribbon » et « Tsour Michélo » dans leurs versions de ces recueils (signées des frères Goldfarb) : ce sont les airs séfarades ci-dessus qui servent.
 
-**À confirmer** : Ruben doit dire si ces airs séfarades sont ceux de sa communauté ; ils changent d'un pays à l'autre (Maroc, Tunisie, Algérie, Orient).
+**Essayés puis retirés** (pas les airs attendus) : Yah Ribbon d'Orient, Lekha Dodi et Bar Yo'haï du Maroc (Idelsohn), Ki Echmera et Yom Zé de Londres (De Sola et Aguilar, 1857).
+
+**Manquent** : Bar Yo'haï et Ki Echmera tunisiens. Aucune partition trouvée ; un relevé automatique d'après des enregistrements n'est pas fiable (chant orné, quarts de ton).
 
 ## Reste à vérifier
 
