@@ -230,7 +230,8 @@
 דִּבְרֵי|divrè|nom|les paroles de, selon l’avis de
 תַּנָּא|tana|nom|le Tanna (Sage de l’époque de la Michna)
 תָּנָא תְּנָא|tana|verbe|il a enseigné
-תָּנוּ תְּנוּ|tanou|verbe|ils ont enseigné|תָּנוּ רַבָּנַן : « nos maîtres ont enseigné » (annonce une braïta).
+תָּנוּ|tanou|verbe|ils ont enseigné|תָּנוּ רַבָּנַן : « nos maîtres ont enseigné » (annonce une braïta).
+תְּנוּ|tenou|verbe|donnez !
 שְׁמַע|chema|verbe|écoute ! apprends ! / le Chéma (la prière)|קוֹרִין אֶת שְׁמַע : on récite le Chéma. שְׁמַע מִינַּהּ : apprends-en.
 תָּא|ta|verbe|viens !|תָּא שְׁמַע : « viens, écoute » (annonce une preuve).
 שְׁנָא|chena|verbe|c’est différent|מַאי שְׁנָא : en quoi est-ce différent ?
@@ -963,7 +964,7 @@
 # --- Fiches fausses données par rapprochement, relues le 22/12/2026
 לְשׁוּם|lechoum|préposition|au titre de, en l’honneur de
 חַי|haï|adjectif|vivant / cru
-הֲוַאי|havaï|verbe|j’étais
+הֲוַאי|havaï|verbe|elle était, elle a été, ce fut / j’étais (araméen)
 מִנְחַת|minhat|nom|l’offrande de farine de
 בְּנִי|beni|nom|mon fils
 בִּתִּי|biti|nom|ma fille
@@ -1157,7 +1158,7 @@
 קָשָׁה|kacha|adjectif|difficile, dure
 מִיכָּן|mikan|adverbe|d’ici|מִיכָּן אָמְרוּ : c’est de là que l’on a dit.
 הֶחְזִיק|hèhezik|verbe|il a tenu, il a pris possession
-מַחֲזִיק|mahazik|verbe|il tient, il possède
+מַחֲזִיק|mahazik|verbe|il tient, il possède / il contient
 הוּחְזַק|houhzak|verbe|il est présumé, il est reconnu comme
 תַּלְיָא|talya|verbe|elle dépend de
 תְּלָא|tela|verbe|il a fait dépendre, il a suspendu
@@ -1568,7 +1569,7 @@
 לְהַשְׁלִים|lehachlim|verbe|compléter, achever
 שְׂעוֹרָה|seora|nom|orge, grain d’orge
 תַעֲשׂוּן תַּעֲשׂוּן|taassoun|verbe|vous ferez
-מְצַלֵּי|metsalè|verbe|il prie
+מְצַלֵּי|metsalè|verbe|il prie / il est couché, penché sur le côté (araméen)
 יְשִׁיבָה|yechiva|nom|académie, école / fait de s’asseoir
 בִּגְדוֹ|bigdo|nom|son vêtement
 בְּגָדָיו|begadav|nom|ses vêtements
@@ -1757,7 +1758,7 @@
 עֵת|èt|nom|temps, moment
 מָשׁוּחַ|machouah|adjectif|oint (d’huile)|מְשׁוּחַ מִלְחָמָה : le Cohen oint pour accompagner l’armée.
 מְשׁוּחַ|mechouah|adjectif|oint pour|מְשׁוּחַ מִלְחָמָה : le Cohen oint pour accompagner l’armée.
-עַיֵּין|ayèn|verbe|il a examiné, il a étudié
+עַיֵּין|ayèn|verbe|il a examiné, il a étudié / examine !
 לְעַיּוֹנֵי|leayonè|verbe|examiner, étudier
 מַתְנֵינַן מַתְנִינַן|matnènan|verbe|nous enseignons
 שְׁוָורִים שְׁווֹרִים|chevarim|nom|bœufs
@@ -1847,7 +1848,7 @@
 נִטְמֵאתִי|nitmèti|verbe|je suis devenue impure
 טוּמְאָתָן|toumatan|nom|leur impureté
 הֲדוּר|hadour|verbe|ils sont revenus
-אַהְדַּר|ahdar|verbe|il a rendu, il a répondu
+אַהְדַּר|ahdar|verbe|il a rendu, il a répondu / rends ! (araméen)|אַהְדַּר בָּךְ : rétracte-toi.
 אַהְדְּרֵיהּ|ahderè|verbe|il l’a rendu, il l’a ramené
 אַהְדְּרִינְהוּ|ahderinhou|verbe|il les a rendus
 מַהְדְּרִינַן|mahderinan|verbe|nous rendons
@@ -1875,7 +1876,7 @@
 מִיָּדָם|miyadam|expression|de leur main
 בִּידָךְ|bidakh|expression|dans ta main
 בִּזָּיוֹן|bizayon|nom|mépris, honte
-בָּדֵיק|badèk|verbe|il vérifie, il examine
+בָּדֵיק|badèk|verbe|il vérifie, il examine / il met à l’épreuve
 לִבְדּוֹק|livdok|verbe|vérifier, examiner
 לָמַדְתָּ|lamadta|verbe|tu as appris
 יִלְמַד|yilmad|verbe|il apprendra, qu’il apprenne
@@ -2216,7 +2217,7 @@
 וְשׁוּב|vechouv|adverbe|et encore, de nouveau
 יָשׁוּב|yachouv|verbe|il reviendra
 הָשֵׁב|hachèv|verbe|rends ! rendre
-תְּהִי|tehi|verbe|elle sera / vérifie !
+תְּהִי|tehi|verbe|elle sera / sois ! / flaire !, vérifie ! (araméen)
 בִּילָּה|bila|nom|mélange (de la farine et de l’huile)
 מַחֲנֵה|mahanè|nom|le camp de
 בְּרִיתִי|beriti|nom|mon alliance
@@ -2290,7 +2291,7 @@
 הִרְהוּר|hirhour|nom|pensée
 אֶמְשׁוֹל|èmchol|verbe|je donnerai une parabole
 צַמְרוֹ|tsamro|nom|sa laine
-נוֹעֵל|noèl|verbe|il ferme (à clé)
+נוֹעֵל|noèl|verbe|il ferme (à clé) / il met (ses chaussures)
 חֲלָלִים|halalim|nom|morts, tués / prêtres disqualifiés par leur naissance
 נָעַץ|naats|verbe|il a planté, il a enfoncé
 חֲבִילֵי|havilè|nom|les paquets de
@@ -2312,7 +2313,7 @@
 לֵיתָא|lèta|expression|il n’est pas, ce n’est pas exact
 גָּיֵיז|gayèz|verbe|il tond, il coupe
 גִּיזָּה|guiza|nom|tonte, laine tondue
-פַּשְׁטַהּ|pachta|verbe|il l’a résolue (la question)
+פַּשְׁטַהּ|pachta|verbe|il l’a résolue (la question) / il l’a étendue
 עָבָה|ava|adjectif|épaisse
 רַבָּךְ|rabakh|nom|ton maître
 הִקְדִּים|hikdim|verbe|il a devancé, il a fait passer avant
@@ -2561,7 +2562,7 @@
 מַטֵּה|matè|nom|bâton de, tribu de / il fait pencher
 תָּלָה|tala|verbe|il a suspendu, il a fait dépendre
 לִתְלוֹת|litlot|verbe|suspendre, faire dépendre
-דָּרֵי|darè|verbe|ils habitent / aire de battage|בֵּי דָרֵי : l’aire de battage.
+דָּרֵי|darè|verbe|rangées / il porte (une charge) / générations / ils habitent / aire de battage (araméen)|בֵּי דָרֵי : l’aire de battage.
 דִּירַת|dirat|nom|l’habitation de
 פְּדָא|Peda|nom propre|Peda|בַּר פְּדָא : Bar Peda, Sage de la Guémara.
 מַכְרִיז|makhriz|verbe|il proclame
@@ -2681,7 +2682,7 @@
 מָאתַן|matan|nombre|deux cents
 הֶיכֵּר|hèkèr|nom|signe distinctif
 לַחְלוֹץ|lahlots|verbe|accomplir la halitsa
-חֲלוֹץ|halots|verbe|accomplis la halitsa !
+חֲלוֹץ|halots|verbe|accomplis la halitsa ! / déchausse, retire !
 מַשְׂכִּיר|maskir|verbe|il donne en location
 יַעַמְדוּ|yaamdou|verbe|ils se tiendront debout
 וַיַּעֲמֹד|vayaamod|verbe|il se tint debout
@@ -3212,7 +3213,7 @@
 תַּכָּא|taka|nom|table, plateau (araméen)
 בֵּיעֵי|bè’è|nom|œufs (araméen)
 חַיּוֹבֵי|hayovè|verbe|rendre redevable, obliger (araméen)
-מוֹקְמִי|mokmi|verbe|ils établissent, ils interprètent (araméen)
+מוֹקְמִי|mokmi|verbe|ils établissent, ils interprètent / ils placent, ils nomment (araméen)
 מִיכָה|Mikha|nom propre|Mikha (Michée)
 כָּרִים|karim|nom|coussins / agneaux gras
 כְּתִיבָן|ketivan|verbe|elles sont écrites (araméen)
@@ -3405,7 +3406,7 @@
 קְנָאָהּ|kenaa|verbe|il l’a acquise
 שִׁבְעִין|chivin|nombre|soixante-dix (araméen)
 שְׁמֶךָ שִׁמְךָ|chemèkha, chimkha|nom|ton nom
-נִשְׁאַל|nichal|verbe|on lui a demandé
+נִשְׁאַל|nichal|verbe|on lui a demandé, on lui a emprunté / il a consulté un sage (pour annuler son vœu)
 וּשְׁתוּ שְׁתוּ|(ou)chetou|verbe|(et) buvez
 קַן|kan|nom|nid / paire d’oiseaux (offrande)
 מִיתְּסַר|mitsar|verbe|il devient interdit (araméen)
@@ -3443,7 +3444,8 @@
 לִישַׁן|lichan|verbe|dormir
 רִצְפָּה|ritspa|nom|sol dallé, pavement
 הָדְרָה|hadra|verbe|elle revient, elle est rendue (araméen)
-פָּלַח פְּלַח|palah|verbe|il sert, il rend un culte / il fend (araméen)
+פָּלַח|palah|verbe|il sert, il rend un culte / il fend (araméen)
+פְּלַח|pelah|verbe|sers !, rends un culte ! / soudoie, gagne par un présent (araméen)
 הֶיכֵּירָא|hèkèra|nom|signe distinctif, rappel (araméen)
 הִכָּרֵת|hikarèt|verbe|être retranché (karèt)
 כֻּרְחֵיהּ כּוּרְחֵיהּ|korhè|nom|contrainte|בְּעַל כֻּרְחֵיהּ : malgré lui.
@@ -3580,7 +3582,7 @@
 קָאָזְלִי|kaazli|verbe|ils vont, ils marchaient (araméen)
 צִבְעוֹנִין|tsivonin|adjectif|colorés, teints
 חַוָּה|Hava|nom propre|Hava (Ève)
-אַסּוֹקֵי|assokè|verbe|faire monter / conclure (araméen)
+אַסּוֹקֵי|assokè|verbe|faire monter / conclure (araméen)|אַסּוֹקֵי אַדַּעְתֵּיהּ : y penser, envisager.
 אֵימְתָא|èmta|nom|crainte (araméen)
 מִתְיַיחֵד|mityahèd|verbe|il s’isole (avec)
 צְרֵידָה|Tserèda|nom propre|Tseréda (lieu d’origine de Yossé ben Yoèzer)
@@ -3637,7 +3639,7 @@
 בֵּיתְךָ|bètkha|nom|ta maison
 קְדֵים|kedèm|verbe|il est venu en premier (araméen)
 קֵרֵחַ|kèrèah|adjectif|chauve|קֵרֵחַ מִכָּאן וּמִכָּאן : chauve des deux côtés (il perd tout).
-פְּסוֹק|pessok|verbe|cite (un verset) !, dis !
+פְּסוֹק|pessok|verbe|cite (un verset) !, dis ! / fixe (un montant) !
 מֵעַיִין|mèayin|nom|intestins, entrailles
 מְכָרָן|mekharan|verbe|il les a vendus
 מְחַיְּיבִי|mehayevi|verbe|ils rendent passible, ils obligent (araméen)
@@ -3650,7 +3652,8 @@
 מָעֲלוּ|maalou|verbe|ils ont commis un détournement de biens sacrés
 כִּתְבֵי|kitvè|nom|écrits de|כִּתְבֵי הַקֹּדֶשׁ : les Écritures saintes.
 טוֹרֵחַ|torèah|verbe|il se donne de la peine
-מָרַהּ מָרָה|mara|nom ou verbe|son propriétaire, son maître (araméen) / il s’est rebellé (מָרָה)
+מָרַהּ|mara|nom|son propriétaire, son maître (araméen)
+מָרָה|mara|nom ou adjectif|vésicule biliaire, fiel, bile / amère / Mara (lieu du désert) / il s’est rebellé
 תִּפּוֹל|tipol|verbe|elle tombera
 אִיקְנֵי|iknè|verbe|(ce que) j’acquerrai (araméen)|דְּאִיקְנֵי : les biens que j’acquerrai plus tard.
 אֲמִירָה|amira|nom|parole, fait de dire
@@ -3874,7 +3877,7 @@
 שַׁוְּיוּהָ|chavyouha|verbe|ils l’ont rendue, ils lui ont donné le statut de (araméen)
 לְבַעְלֵיהֶן בַּעְלֵיהֶן|baalèhèn|nom|leurs maris, leurs propriétaires
 כַּפּוֹת|kapot|nom|paumes / cuillers / plantes (des pieds)
-לְאוֹקוֹמֵי|leokomè|verbe|établir, interpréter (araméen)
+לְאוֹקוֹמֵי|leokomè|verbe|établir, interpréter / placer, maintenir / arrêter (une enflure) (araméen)
 שֵׂיעָר|sèar|nom|cheveux, poils
 כְּנָפַיִם|kenafayim|nom|ailes
 תֶּחְטָא|tèhta|verbe|elle péchera / tu pécheras
@@ -4004,7 +4007,7 @@
 יַקְדִּים|yakdim|verbe|il devancera, il fera passer avant
 מִשְׁפַּחְתּוֹ|michpahto|nom|sa famille
 מַסֵּי|massè|verbe|il guérit (araméen)
-תִּנְעוֹל|tinol|verbe|tu fermeras|שֶׁלֹּא תִּנְעוֹל דֶּלֶת בִּפְנֵי לֹוִין : pour ne pas fermer la porte aux emprunteurs.
+תִּנְעוֹל|tinol|verbe|tu fermeras / elle mettra (ses chaussures)|שֶׁלֹּא תִּנְעוֹל דֶּלֶת בִּפְנֵי לֹוִין : pour ne pas fermer la porte aux emprunteurs.
 תְּפִלָּתִי|tefilati|nom|ma prière
 מַחֲרִיב|mahariv|verbe|il détruit
 מֵמִיר|mèmir|verbe|il échange (une bête consacrée contre une autre)
@@ -4120,7 +4123,7 @@
 עִילָּאָה|ilaa|adjectif|supérieur, d’en haut (araméen)
 גַּלְגַּל|galgal|nom|roue, sphère (céleste) / globe (de l’œil)
 שְׁכוּנַת|chekhounat|nom|quartier de|שְׁכוּנַת קְבָרוֹת : un cimetière reconnu.
-חָלִים|halim|verbe|ils s’appliquent, ils prennent effet
+חָלִים|halim|verbe|bien portant, sain d’esprit / ils s’appliquent, ils prennent effet
 נִיוּוּל נִוּוּל|nivoul|nom|avilissement, laideur
 אוֹצְרוֹת|otsrot|nom|trésors
 כְּחוּשָׁה|kehoucha|adjectif|maigre
@@ -4381,7 +4384,7 @@
 מֵיכַל|mèkhal|verbe|manger (araméen)
 שָׁנִיתָ|chanita|verbe|tu as enseigné
 הֶקְדֵּישָׁן הִקְדִּישָׁן|hikdichan|verbe|il les a consacrés
-מִיתְנָא|mitna|verbe|poser une condition / enseigner (araméen)
+מִיתְנָא|mitna|nom ou verbe|corde / enseigner / poser une condition (araméen)
 עָלַי|alaï|préposition|sur moi, à ma charge
 שֶׁנִּיתָּק שֶׁנִּיתַּק|chènitak|expression|détaché de, remplacé par|לָאו שֶׁנִּיתַּק לַעֲשֵׂה : interdit réparé par un commandement positif.
 אִישְׁתְּרִי אִישְׁתְּרַי|ichteri|verbe|il a été permis (araméen)
@@ -4533,7 +4536,7 @@
 שְׂמֵחִים|semèhim|adjectif|joyeux
 כַּדּוֹ|kado|nom|sa cruche
 אַשְׁכַּחְתִּינְהוּ|achkahtinhou|verbe|je les ai trouvés (araméen)
-נָיַיח|nayah|verbe|il repose (araméen)
+נָיַיח|nayah|verbe|il repose, il est posé / il s’apaise (araméen)
 לְמַשְׁמֵשׁ|lemachmèch|verbe|tâter, palper
 מָשֵׁי|machè|verbe|il lave (araméen)
 הֲוָיָיתָן|havayatan|nom|leur état, leur manière d’être
@@ -4572,7 +4575,7 @@
 אַסָּא|assa|nom|myrte (araméen) / Assa (roi)
 גַּמְדָּא|Gamda|adjectif ou nom|dur, raide (feutre) / Gamda (nom d’un Sage ou d’un cours d’eau)
 גָּמְרָה|gamra|verbe|elle a terminé
-מְלוֹ|melo|nom ou verbe|plein de / ils ont rempli
+מְלוֹ|melo|nom ou verbe|ils se sont accomplis, ils sont complets (jours) / ils ont rempli / remplissez ! / plein de
 מִישְׁרֵא|michrè|verbe|permettre (araméen, forme d’insistance)
 מָעֵי|maè|nom|maot (petites pièces d’argent) (araméen)
 לְבַעֲלֵיהֶן בַּעֲלֵיהֶן|(le)vaalèhèn|nom|(à) leurs propriétaires
@@ -4747,7 +4750,7 @@
 שְׂעֹרִים|seorim|nom|orge
 זַכִּי|zaki|verbe|il a donné le droit, il a fait acquérir (araméen)
 נִהְיָה|nihya|verbe|il a existé, il est devenu|שֶׁהַכֹּל נִהְיָה בִּדְבָרוֹ : par la parole de qui tout existe.
-תָּהֵי|tahè|verbe|il s’étonne, il s’interroge (araméen)
+תָּהֵי|tahè|verbe|il s’étonne, il s’interroge / il flaire (le vin) (araméen)
 יִקְנֶה|yiknè|verbe|il acquerra
 כְּנָעַן|Kenaan|nom propre|Canaan
 בִּזְיוֹן|bizyon|nom|mépris, avilissement
@@ -4887,7 +4890,7 @@
 אֵיכָה|èkha|adverbe|comment ?, hélas ! / les Lamentations
 מַשְׁבַּח|machbah|verbe|il s’améliore, il améliore (araméen)
 שֶׁהוּ|chèhou|expression|qu’il soit|בְּכׇל שֶׁהוּ : si peu que ce soit.
-לְמֵיקַט|lemèkat|verbe|taquiner, vexer (araméen)
+לְמֵיקַט|lemèkat|verbe|vexer, contrarier (araméen)
 # Fiches trouvées par rapprochement, mais fausses ou trop vagues : corrigées
 בְּקִרְבּוֹ|bekirbo|expression|en son sein, au milieu de lui
 שָׂרַי|Saraï|nom propre|Saraï (Sara)
@@ -4927,7 +4930,7 @@
 פְתָחוֹ פְּתָחוֹ|petaho|nom ou verbe|sa porte / il l’a ouvert
 לֵידוֹת|lèdot|nom|naissances, accouchements
 הָקֵם|hakèm|verbe|dresser, confirmer (un vœu)
-עֲלֵהּ עֲלֵה|alè|préposition ou verbe|sur elle, à ce sujet (araméen) / monte ! (עֲלֵה)
+עֲלֵהּ עֲלֵה|alè|préposition, verbe ou nom|sur elle, à ce sujet (araméen) / monte ! (עֲלֵה) / feuille de… (עֲלֵה)
 מִידִּי|midi|nom|quelque chose, rien (araméen)|תּוּ לָא מִידִּי : et rien de plus (la question est close).
 מְצַוֶּה|metsavè|verbe|il ordonne
 אִבָּא|iba|nom|bois, forêt (araméen)
