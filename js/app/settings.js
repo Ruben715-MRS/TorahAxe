@@ -1,4 +1,4 @@
-// Réglages › Apparence : thème, fond d'écran, motif. Les choix sont gardés dans localStorage (AppearanceCore.KEY).
+// Réglages : le sommaire, ses catégories (SETTINGS_CATS) et leurs pages. Apparence : thème, couleur, fond d'écran, motif. Les choix sont gardés dans localStorage (AppearanceCore.KEY).
 // L'application des attributs se fait aussi très tôt, depuis <head> (voir index.html), pour éviter un flash de thème.
 
 let apPrefs = AppearanceCore.normalize(null);
@@ -21,26 +21,128 @@ function apApply() {
 }
 
 const AP_GROUPS = [
-    { key: 'theme', label: 'Apparence', options: [['auto', 'Auto'], ['light', 'Clair'], ['dark', 'Sombre']],
-      note: '« Auto » suit le réglage clair/sombre programmé sur votre système. L\'icône de l\'app (claire ou sombre) se règle depuis l\'écran d\'accueil de l\'iPhone : appui long sur le fond, puis Modifier > Personnaliser (iOS 18 ou plus).' },
+    { key: 'theme', label: 'Thème', options: [['auto', 'Auto'], ['light', 'Clair'], ['dark', 'Sombre']],
+      note: '« Auto » suit le mode clair ou sombre du téléphone. L\'icône de l\'app se règle depuis l\'écran d\'accueil de l\'iPhone : appui long sur le fond, puis Modifier › Personnaliser (iOS 18 ou plus).' },
     // Une pastille par teinte (la 3e valeur : sa couleur, la même que --accent dans css/style.css).
     { key: 'accent', label: 'Couleur', swatches: true,
       options: [['blue', 'Bleu nuit', '#001a4b'], ['green', 'Vert sapin', '#0f3d2e'], ['burgundy', 'Bordeaux', '#5c1424'],
                 ['terracotta', 'Terracotta', '#8a3214'], ['raspberry', 'Framboise', '#7a1a4a'], ['walnut', 'Noyer', '#3e2a1e']],
-      note: 'La couleur des cartes, des titres et des liens. Les tuiles d\'Étude, d\'Explorer et de Jouer gardent leurs couleurs.' },
-    { key: 'wallpaper', label: 'Fond d\'écran', options: [['none', 'Aucun'], ['sand', 'Sable'], ['sky', 'Ciel'], ['sage', 'Sauge'], ['slate', 'Ardoise']],
-      note: 'Un fond de couleur douce, visible derrière les écrans. Il s\'adapte au mode clair ou sombre.' },
-    { key: 'motif', label: 'Motif', options: [['none', 'Aucun'], ['dots', 'Points'], ['grid', 'Quadrillage'], ['meander', 'Frise']],
-      note: 'Un tracé discret répété sur le fond, sous les cartes et les frises.' },
+      note: 'Pour les cartes, les titres et les liens ; les tuiles gardent leurs couleurs.' },
+    { key: 'wallpaper', label: 'Fond d\'écran', options: [['none', 'Aucun'], ['sand', 'Sable'], ['sky', 'Ciel'], ['sage', 'Sauge'], ['slate', 'Ardoise']] },
+    { key: 'motif', label: 'Motif', options: [['none', 'Aucun'], ['dots', 'Points'], ['grid', 'Quadrillage'], ['meander', 'Frise']] },
     { key: 'intensity', label: 'Intensité du motif', options: [['low', 'Faible'], ['medium', 'Moyenne'], ['high', 'Forte']],
-      note: 'La visibilité du motif.', onlyWithMotif: true }
+      onlyWithMotif: true }
 ];
 
+// --- Le sommaire et ses catégories -----------------------------------------------------------------------------------------------------------------
+// Les Réglages s'ouvrent sur un sommaire d'un écran : une ligne par catégorie, la valeur actuelle à droite. Chaque ligne ouvre sa page dans la même
+// fenêtre ; ‹ ramène au sommaire, puis ferme. Un nouveau réglage se range dans le `render` d'une catégorie. `icon` : tracé SVG dans un carré de 24.
+const SETTINGS_CATS = [
+    { id: 'apparence', name: 'Apparence', icon: 'M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18',
+      value: () => apOptionName('theme') + ' · ' + apOptionName('accent'),
+      render: body => { apGroupsRender(body); if (typeof widgetThemeRender === 'function') widgetThemeRender(body); } },
+    { id: 'profil', name: 'Profil et rite', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+      value: () => t(RITE_NAMES[riteFull()]),
+      render: body => { ritRender(body); profileRender(body); } },
+    { id: 'accueil', name: 'Accueil et étude', icon: 'M3 11l9-8 9 8M5 10v10h14V10',
+      value: () => {
+          const n = StudyCore.KINDS.filter(kind => studyCardOn(kind)).length;
+          return n ? n + (n > 1 ? ' cartes' : ' carte') : 'Aucune carte';
+      },
+      render: body => {
+          homeCountdownSettingsRender(body);
+          if (typeof stCardsRender === 'function') stCardsRender(body);
+          if (typeof stRender === 'function') stRender(body);
+          if (typeof cyclesSettingsRender === 'function') cyclesSettingsRender(body);
+      } },
+    { id: 'lecture', name: 'Lecture', icon: 'M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14',
+      value: () => { const f = rdFonts().find(x => x.id === rdFontId()); return f ? f.label : ''; },
+      render: body => rdRender(body) },
+    { id: 'rappels', name: 'Lieu et rappels', icon: 'M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9M10 20a2.2 2.2 0 0 0 4 0',
+      value: () => { const p = typeof sdReadPlace === 'function' ? sdReadPlace() : null; return p && p.name ? p.name : ''; },
+      render: body => rmRender(body) },
+    { id: 'sons', name: 'Sons et vibrations', icon: 'M4 10v4h4l5 4V6L8 10zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11',
+      value: () => {
+          const n = ['sound', 'haptics'].filter(k => appSettings[k] !== false).length;
+          return ['Coupés', 'En partie', 'Activés'][n];
+      },
+      render: body => fbRender(body) },
+    { id: 'donnees', name: 'Mes données', icon: 'M12 3v12M7 8l5-5 5 5M4 15v5h16v-5',
+      render: body => { dtRender(body); plRender(body); } },
+    { id: 'apropos', name: 'À propos', icon: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 7.8v.1',
+      value: () => AB_VERSION,
+      render: body => abRender(body) }
+];
+let settingsCat = '';   // la catégorie ouverte, ou '' pour le sommaire
+
+function apOptionName(key) {
+    const o = AP_GROUPS.find(g => g.key === key).options.find(x => x[0] === apPrefs[key]);
+    return o ? o[1] : '';
+}
+
+// Ouvre une catégorie ('' : le sommaire), en haut de page.
+function settingsShow(id) {
+    const from = settingsCat;
+    settingsCat = SETTINGS_CATS.some(c => c.id === id) ? id : '';
+    // Quitter Mes données ferme la caméra, les codes affichés et la demande de confirmation.
+    if (from === 'donnees' && settingsCat !== 'donnees') { dtStopScan(); dtTransfer = null; dtReceive = null; dtConfirm = false; dtMsg = ''; plConfirmId = ''; }
+    apRender();
+    const body = document.getElementById('settings-body');
+    if (body) body.scrollTop = 0;
+}
+
+// Le bouton ‹ : d'une catégorie au sommaire (le clavier retrouve la ligne quittée), du sommaire à l'app.
+function settingsBack() {
+    if (!settingsCat) { closeSettings(); return; }
+    const from = settingsCat;
+    settingsShow('');
+    const row = document.getElementById('settings-cat-' + from);
+    if (row) row.focus({ preventScroll: true });
+}
+
+function settingsIcon(d) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('class', 'settings-cat-icon');
+    svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', d);
+    svg.appendChild(path);
+    return svg;
+}
+
+function settingsHomeRender(body) {
+    if (typeof simShortcutRender === 'function') simShortcutRender(body);   // Simulation de moment : ouvre sa feuille (js/app/simulation.js)
+    const list = uiList('settings-cats');
+    SETTINGS_CATS.forEach(c => {
+        const row = uiLinkRow({ title: c.name, id: 'settings-cat-' + c.id, onClick: () => {
+            settingsShow(c.id);
+            const back = document.getElementById('settings-back');
+            if (back) back.focus({ preventScroll: true });
+        } });
+        row.prepend(settingsIcon(c.icon));
+        const value = c.value ? c.value() : '';
+        if (value) row.appendChild(uiNode('span', 'settings-cat-value', value));
+        list.appendChild(row);
+    });
+    body.appendChild(list);
+}
+
+// Redessine la page ouverte des Réglages (sommaire ou catégorie) : appelé après chaque changement.
 function apRender() {
     const body = document.getElementById('settings-body');
     if (!body) return;
+    const cat = SETTINGS_CATS.find(c => c.id === settingsCat);
+    const title = document.getElementById('settings-title');
+    if (title) title.textContent = cat ? cat.name : 'Réglages';
+    const back = document.getElementById('settings-back');
+    if (back) back.setAttribute('aria-label', cat ? 'Retour aux réglages' : 'Fermer');
     body.textContent = '';
-    if (typeof simShortcutRender === 'function') simShortcutRender(body);   // Simulation de moment : ouvre sa feuille (js/app/simulation.js)
+    if (cat) cat.render(body); else settingsHomeRender(body);
+}
+
+function apGroupsRender(body) {
     AP_GROUPS.forEach(function (g) {
         if (g.onlyWithMotif && apPrefs.motif === 'none') return;
         const group = document.createElement('div');
@@ -73,24 +175,15 @@ function apRender() {
             b.onclick = function () { apSet(g.key, o[0]); };
             seg.appendChild(b);
         });
-        const note = document.createElement('p');
-        note.className = 'modal-desc';
-        note.textContent = g.note;
-        group.append(label, seg, note);
+        group.append(label, seg);
+        if (g.note) {
+            const note = document.createElement('p');
+            note.className = 'modal-desc';
+            note.textContent = g.note;
+            group.appendChild(note);
+        }
         body.appendChild(group);
     });
-    if (typeof widgetThemeRender === 'function') widgetThemeRender(body);
-    profileRender(body);
-    ritRender(body);
-    homeCountdownSettingsRender(body);
-    if (typeof stCardsRender === 'function') stCardsRender(body);
-    if (typeof stRender === 'function') stRender(body);
-    if (typeof cyclesSettingsRender === 'function') cyclesSettingsRender(body);
-    rdRender(body);
-    fbRender(body);
-    plRender(body);
-    dtRender(body);
-    abRender(body);
 }
 
 const HOME_COUNTDOWN_KEY = 'torahaxe_home_countdown_v1';
@@ -241,10 +334,12 @@ function rdChip(text, on, onclick) {
 function rdGroup(body, labelText, control, noteText) {
     const group = document.createElement('div');
     group.className = 'settings-group';
-    const label = document.createElement('div');
-    label.className = 'settings-label';
-    label.textContent = labelText;
-    group.appendChild(label);
+    if (labelText) {   // sans libellé quand le titre de la page le dit déjà
+        const label = document.createElement('div');
+        label.className = 'settings-label';
+        label.textContent = labelText;
+        group.appendChild(label);
+    }
     group.appendChild(control);
     if (noteText) {
         const note = document.createElement('p');
@@ -256,11 +351,6 @@ function rdGroup(body, labelText, control, noteText) {
 }
 
 function rdRender(body) {
-    const title = document.createElement('h3');
-    title.className = 'settings-section';
-    title.textContent = 'Lecture et étude';
-    body.appendChild(title);
-
     const fonts = rdFonts();
     if (fonts.length) {
         const cur = rdFontId();
@@ -295,13 +385,16 @@ function rdRender(body) {
     spd.setAttribute('aria-label', 'Vitesse du défilement automatique');
     for (let i = 0; i < RD_SPEED_COUNT; i++) (function (k) { spd.appendChild(rdChip(String(k + 1), k === sp, function () { rdSetSpeed(k); })); })(i);
     rdGroup(body, 'Défilement automatique', spd, 'Vitesse de départ, de 1 (lente) à 7 (rapide). Elle suit la dernière vitesse que vous avez réglée dans un texte.');
+}
 
+// Lieu et rappels : le lien vers les réglages des Zmanim, puis le rappel de citation.
+function rmRender(body) {
     const zm = document.createElement('button');
     zm.type = 'button';
     zm.className = 'settings-link-btn';
-    zm.textContent = 'Lieu, opinions et rappels (Zmanim) ›';
+    zm.textContent = 'Lieu, opinions et rappels ›';
     zm.onclick = rdOpenZmanim;
-    rdGroup(body, 'Lieu et rappels', zm, 'Votre lieu, les opinions de calcul et les notifications (bougies, Omer, Roch \'Hodesh…).');
+    rdGroup(body, 'Zmanim', zm, 'Votre lieu, les opinions de calcul et les notifications (bougies, Omer, Roch \'Hodesh…).');
     if (typeof quoteReminderRender === 'function') quoteReminderRender(body);   // « Rappel de citation » (js/app/quote-reminder.js) : seulement dans l'app iPhone
 }
 
@@ -357,10 +450,6 @@ function fbSet(key, on) {
 }
 function fbRender(body) {
     if (typeof appSettings === 'undefined') return;
-    const title = document.createElement('h3');
-    title.className = 'settings-section';
-    title.textContent = 'Application';
-    body.appendChild(title);
     [['sound', 'Sons', 'Les petits sons des jeux (frise, roue…).'], ['haptics', 'Vibrations', 'Le retour tactile des jeux et du Kotel.']].forEach(function (d) {
         const on = appSettings[d[0]] !== false;
         const seg = document.createElement('div');
@@ -716,7 +805,7 @@ function dtRender(body) {
         m.textContent = dtMsg;
         wrap.appendChild(m);
     }
-    rdGroup(body, 'Mes données', wrap, 'Réglages, lieu, favoris, positions de lecture et progression des jeux, gardés sur cet appareil. « Sauvegarder » crée un fichier à conserver ; « Envoyer un code » fabrique un texte (et un QR code) à lire sur l\'autre appareil, sans serveur. « Effacer » remet l\'application à zéro et ne se défait pas.');
+    rdGroup(body, '', wrap, 'Réglages, lieu, favoris, positions de lecture et progression des jeux, gardés sur cet appareil. « Sauvegarder » crée un fichier à conserver ; « Envoyer un code » fabrique un texte (et un QR code) à lire sur l\'autre appareil, sans serveur. « Effacer » remet l\'application à zéro et ne se défait pas.');
 }
 
 // --- À propos ----------------------------------------------------------------------------------------------------------------------------------
@@ -745,7 +834,7 @@ function abRender(body) {
     pv.rel = 'noopener';
     pv.textContent = 'Règles de confidentialité ›';
     box.appendChild(pv);
-    rdGroup(body, 'À propos', box);
+    rdGroup(body, '', box);
     contactRender(body);
 }
 /* Message de contact en pied de réglages : même texte que sur HistoriAxe. */

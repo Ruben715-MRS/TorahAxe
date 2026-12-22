@@ -6932,7 +6932,20 @@ textarea {
 /* Réglages : le bouton retour est sur la même ligne que le titre, à gauche (il reste dans la carte, pas dans la fenêtre). */
 #modal-settings .settings-head { display: grid; grid-template-columns: 42px 1fr 42px; align-items: center; }
 #modal-settings .settings-head > .back-btn { position: static !important; top: auto !important; left: auto; margin: 0; transform: none; grid-column: 1; grid-row: 1; }
-#modal-settings .settings-head > .header-title { grid-column: 2; grid-row: 1; margin: 20px 0; padding: 0; }
+#modal-settings .settings-head > .header-title { grid-column: 2; grid-row: 1; margin: 0; padding: 0; }
+/* L'en-tête reste en place, seule la page défile ; hauteur constante, pour que la fenêtre ne saute pas d'une catégorie à l'autre. */
+#modal-settings > .modal-content { display: flex; flex-direction: column; box-sizing: border-box; height: min(740px, calc(88vh - var(--sat) - var(--sab))); padding: 0; overflow: hidden; }
+#modal-settings .settings-head { flex: none; padding: 16px 20px 12px; }
+#settings-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 4px 20px 24px; }
+#settings-body > .settings-group:first-child > .ui-list-head { margin-top: 0; }
+#settings-body > .settings-group:has(> .sim-shortcut) { margin-bottom: 14px; }
+/* Le sommaire : une ligne par catégorie, icône à gauche, valeur actuelle et chevron à droite. */
+.settings-cats .ui-row { min-height: 52px; gap: 11px; }
+.settings-cats .ui-row-text { flex: 1 0 auto; }
+.settings-cat-icon { flex: none; width: 21px; height: 21px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+:root[data-theme="dark"] .settings-cat-icon { stroke: #9cc0e0; }
+.settings-cat-value { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; color: var(--muted-text); }
+@media (max-width: 350px) { .settings-cat-value { display: none; } }   /* très petit écran : le nom entier plutôt qu'une valeur coupée */
 
 .modal-content {
     max-height: calc(88vh - var(--sat) - var(--sab)) !important;

@@ -50,7 +50,7 @@ function mzRender() {
         : 'Selon l\'usage ' + (mzTradition() === 'ashkenaze' ? 'ashkénaze' : 'séfarade') + '. '));
     const change = mzEl('button', 'tf-link', 'Changer de rite');
     change.type = 'button';
-    change.onclick = () => { if (typeof openSettings === 'function') openSettings(); };
+    change.onclick = () => { if (typeof openSettings === 'function') openSettings('profil'); };
     rite.appendChild(change);
     body.appendChild(rite);
 

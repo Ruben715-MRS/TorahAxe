@@ -106,8 +106,8 @@
     <div class="modal-overlay hidden" id="modal-settings" onclick="if (event.target === this) closeSettings()">
         <div class="modal-content">
             <div class="settings-head">
-                <button class="back-btn" onclick="closeSettings()" aria-label="Fermer">‹</button>
-                <h2 class="header-title">Réglages</h2>
+                <button class="back-btn" id="settings-back" onclick="settingsBack()" aria-label="Fermer">‹</button>
+                <h2 class="header-title" id="settings-title">Réglages</h2>
             </div>
             <div id="settings-body"></div>
         </div>

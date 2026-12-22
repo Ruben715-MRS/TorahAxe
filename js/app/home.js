@@ -1815,12 +1815,14 @@ function homeRenderToday(content) {
 }
 
 // --- Réglages --------------------------------------------------------------------------------------------------------------------------------------
-function openSettings() {
-    if (typeof apRender === 'function') apRender();
+// `cat` : ouvre directement une catégorie (SETTINGS_CATS, js/app/settings.js) ; sinon le sommaire.
+function openSettings(cat) {
+    if (typeof settingsShow === 'function') settingsShow(cat);
     openModal('modal-settings');
 }
 
 function closeSettings() {
+    if (typeof dtStopScan === 'function') dtStopScan();   // la caméra ne reste pas ouverte derrière
     closeModal('modal-settings');
 }
 
