@@ -30,7 +30,7 @@ Notes écrites dans `js/wakeTunesCore.js`, jouées par un instrument calculé (q
 | Yah Ribbon (Tunisie) | Relevé d'un chant a cappella fourni par Ruben (décembre 2026) : hauteurs et rythme mesurés sur la voix |
 | Yom Zé leIsraël (Tunisie) | NusachDB, mélodie 12, chantée par David Mamo ; refrain |
 | Lekha Dodi (Tunisie) | Relevé d'un chant a cappella fourni par Ruben (décembre 2026) : hauteurs et rythme mesurés sur la voix |
-| Ki Echmera (Tunisie) | Relevé d'un chant a cappella fourni par Ruben (décembre 2026) : hauteurs et rythme mesurés sur la voix |
+| Ki Echmera (Tunisie) | Relevé d'un chant a cappella fourni par Ruben (décembre 2026) : hauteurs et rythme mesurés sur la voix (second enregistrement, plus net) ; refrain, un couplet et la conclusion, l'air entier dépassant les 29 s |
 | Bar Yo'haï (Tunisie) | Même relevé, sur un autre enregistrement de Ruben ; mode de type bayat, avec quarts de ton (« d » dans les notes) |
 | Yigdal (Tunisie) | NusachDB, mélodie 25, chantée par Eliezer Hagege |
 | Yigdal (« Leoni ») | Wikipédia en anglais, « Yigdal » ; Goldfarb 1918, p. 80 (« Traditional ») |
