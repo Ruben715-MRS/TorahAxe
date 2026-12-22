@@ -81,6 +81,11 @@
     --btn-secondary-bg: #CCCCCC;
     --btn-secondary-text: #333333;
     --selected-tint: var(--accent-tint);
+    /* La case choisie d'une bande de choix (onglets, filtres, réglages) : blanche sur le fond pâle --surface-2, partout. En sombre, où le blanc
+       éblouirait, elle prend la couleur de l'app. Toute nouvelle bande lit ces trois jetons (tests/segmentedChoice.test.js). */
+    --seg-on: var(--surface);
+    --seg-on-text: var(--text-dark);
+    --seg-on-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
     --modal-overlay-bg: rgba(0, 0, 0, 0.5);
     --locked-bg: #9AA4AD;
     /* Glassmorphisme (design "Tailored Executive") : verre dépoli utilisé sur les
@@ -5945,57 +5950,60 @@ textarea.form-input {
 .segmented {
     display: flex;
     flex-shrink: 0;
+    gap: 2px;
+    padding: 3px;
     border: 1px solid var(--rule);
-    border-radius: 9999px;
-    overflow: hidden;
+    border-radius: 22px;
+    background: var(--surface-2);
 }
 
 .segmented button {
     flex: 1;
-    background: var(--surface);
+    background: transparent;
     border: none;
-    border-right: 1px solid var(--rule);
-    padding: 10px 6px;
+    border-radius: 18px;
+    padding: 8px 6px;
     font-size: 13px;
     font-weight: 600;
-    color: var(--ink-soft);
+    color: var(--text-dark);
     cursor: pointer;
-    transition: background 0.15s, color 0.15s;
-}
-
-.segmented button:last-child {
-    border-right: none;
+    transition: background 0.15s ease, color 0.15s ease;
 }
 
 .segmented button.active {
-    background: var(--primary-blue);
-    color: #fff;
+    background: var(--seg-on);
+    color: var(--seg-on-text);
+    box-shadow: var(--seg-on-shadow);
 }
 
 /* Le choix du profil d'accueil : quatre cases en rectangle, un profil par coin (haut gauche, haut droit, bas gauche,
-   bas droit). Même habillage que .segmented : la case active est en bleu. */
+   bas droit). Même habillage que .segmented. */
 .profile-choices {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--rule);
+    border-radius: 18px;
+    background: var(--surface-2);
 }
 
 .profile-choices button {
-    background: var(--surface);
-    border: 1px solid var(--rule);
+    background: transparent;
+    border: none;
     border-radius: 14px;
     padding: 14px 8px;
     font-size: 14px;
     font-weight: 600;
-    color: var(--ink-soft);
+    color: var(--text-dark);
     cursor: pointer;
-    transition: background 0.15s, color 0.15s;
+    transition: background 0.15s ease, color 0.15s ease;
 }
 
 .profile-choices button.active {
-    background: var(--primary-blue);
-    border-color: var(--primary-blue);
-    color: #fff;
+    background: var(--seg-on);
+    color: var(--seg-on-text);
+    box-shadow: var(--seg-on-shadow);
 }
 
 /* Premier lancement : le choix du profil d'accueil (js/app/first-profile.js), avant le tutoriel. */
@@ -6154,6 +6162,8 @@ textarea.form-input {
     --btn-secondary-bg: #2B323D;
     --btn-secondary-text: #E7E9EC;
     --selected-tint: var(--accent-tint-dark);
+    --seg-on: var(--accent-fill);
+    --seg-on-text: #fff;
     --modal-overlay-bg: rgba(0, 0, 0, 0.7);
     --locked-bg: #3B4350;
     /* Verre plus discret en thème sombre : un liseré clair trop marqué
@@ -13992,9 +14002,13 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
     font-size: 13px;
 }
 
+.tool-history-chip[aria-pressed="false"] {
+    background: var(--surface-2);
+}
+
 .tool-history-chip[aria-pressed="true"] {
     border-color: var(--text-dark);
-    background: var(--surface-2);
+    background: var(--surface);
     font-weight: 700;
     box-shadow: var(--card-shadow);
 }
@@ -14096,8 +14110,9 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 }
 
 .tool-history-modes .tool-history-chip[aria-pressed="true"] {
-    background: var(--surface);
-    box-shadow: var(--card-shadow);
+    background: var(--seg-on);
+    color: var(--seg-on-text);
+    box-shadow: var(--seg-on-shadow);
 }
 
 /* --- Écusson d'équipe (js/teamBadge.js, éditeur dans js/app/team.js) --- */
@@ -15644,21 +15659,23 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
     height: 42px;
     border: 1px solid var(--glass-border);
     border-radius: 21px;
-    overflow: hidden;
-    background: var(--glass-bg);
+    box-sizing: border-box;
+    gap: 2px;
+    padding: 3px;
+    background: var(--surface-2);
     box-shadow: var(--card-shadow);
 }
 .gen-lang-btn {
     min-width: 44px;
     border: 0;
+    border-radius: 18px;
     background: transparent;
     color: var(--text-dark);
     font-size: 20px;
     font-weight: bold;
     cursor: pointer;
 }
-.gen-lang-btn + .gen-lang-btn { border-left: 1px solid var(--glass-border); }
-.gen-lang-btn[aria-pressed="true"] { background: var(--accent-fill); color: #fff; }
+.gen-lang-btn[aria-pressed="true"] { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); }
 .gen-bar { width: 100%; max-width: 720px; padding: 0 16px; box-sizing: border-box; }
 .gen-results { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .gen-result { border: 1px solid #94a3b8; border-radius: 14px; padding: 4px 10px; color: #0f172a; cursor: pointer; }
@@ -17589,7 +17606,7 @@ body > .list-screen.reader-screen { padding-top: 0; }
 /* Michna et Talmud : leurs choix « Voyelles » et « Disposition » prennent l'habillage en bande du Tanakh (.ben-rites). */
 .reader-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 4px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface-2); }
 .reader-seg .tool-history-chip { min-height: 40px; padding: 6px 4px; border: 0; border-radius: 10px; background: transparent; font-size: 14px; font-weight: 600; }
-.reader-seg .tool-history-chip[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); font-weight: 800; }
+.reader-seg .tool-history-chip[aria-pressed="true"] { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); font-weight: 800; }
 .reader-size-row { display: flex; align-items: center; gap: 12px; min-height: 48px; }
 .reader-size-row .reader-size-btn { flex: none; width: 44px; height: 44px; min-width: 44px; padding: 0; border: 1px solid var(--border-soft); border-radius: 50%; background: var(--surface); color: var(--primary-blue); font: 700 13px var(--font-main); cursor: pointer; }
 .reader-size-row .reader-size-big { font-size: 20px; }
@@ -18092,7 +18109,7 @@ body > .list-screen.reader-screen { padding-top: 0; }
    prend la couleur du badge de son niveau, la même que sur les fiches. */
 .ui-seg { display: flex; gap: 2px; margin: 8px 0; padding: 3px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface-2); }
 .ui-seg-btn { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 0; min-height: 38px; margin: 0; padding: 4px 6px; border: 0; border-radius: 9px; background: transparent; color: var(--text-dark); font: inherit; font-size: 13.5px; font-weight: 600; line-height: 1.15; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.ui-seg-btn[aria-pressed="true"] .ui-seg-dot { display: none; }
+:root[data-theme="dark"] .ui-seg-btn[aria-pressed="true"] .ui-seg-dot { display: none; }
 .ui-seg-btn.is-stacked { flex: 1 1 0; flex-direction: column; gap: 1px; }
 .ui-seg-btn.is-stacked .ui-seg-label { white-space: normal; overflow-wrap: anywhere; }
 .ui-seg-sub { font-size: 11.5px; font-weight: 500; opacity: 0.8; white-space: nowrap; }
@@ -18104,21 +18121,7 @@ body > .list-screen.reader-screen { padding-top: 0; }
 .ui-seg-btn[data-level="no"] .ui-seg-dot { background: #ef4444; }
 .ui-seg-btn[data-level="ok"] .ui-seg-dot { background: #22c55e; }
 .ui-seg-btn[data-level="must"] .ui-seg-dot { background: #eab308; }
-.ui-seg-btn[aria-pressed="true"] { font-weight: 800; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); }
-.ui-seg-btn[aria-pressed="true"][data-level="all"] { background: var(--primary-blue); color: #fff; }
-.ui-seg-btn[aria-pressed="true"][data-level="consensus"] { background: #dcfce7; color: #14532d; }
-.ui-seg-btn[aria-pressed="true"][data-level="opinion"] { background: #fef3c7; color: #78350f; }
-.ui-seg-btn[aria-pressed="true"][data-level="tradition"] { background: #e0e7ff; color: #312e81; }
-.ui-seg-btn[aria-pressed="true"][data-level="no"] { background: #fee2e2; color: #7f1d1d; }
-.ui-seg-btn[aria-pressed="true"][data-level="ok"] { background: #dcfce7; color: #14532d; }
-.ui-seg-btn[aria-pressed="true"][data-level="must"] { background: #fef9c3; color: #713f12; }
-:root[data-theme="dark"] .ui-seg-btn[aria-pressed="true"][data-level="all"] { background: var(--accent-fill); }
-:root[data-theme="dark"] .ui-seg-btn[aria-pressed="true"][data-level="consensus"] { background: #14532d; color: #dcfce7; }
-:root[data-theme="dark"] .ui-seg-btn[aria-pressed="true"][data-level="opinion"] { background: #78350f; color: #fef3c7; }
-:root[data-theme="dark"] .ui-seg-btn[aria-pressed="true"][data-level="tradition"] { background: #312e81; color: #e0e7ff; }
-:root[data-theme="dark"] .ui-seg-btn[aria-pressed="true"][data-level="no"] { background: #7f1d1d; color: #fee2e2; }
-:root[data-theme="dark"] .ui-seg-btn[aria-pressed="true"][data-level="ok"] { background: #14532d; color: #dcfce7; }
-:root[data-theme="dark"] .ui-seg-btn[aria-pressed="true"][data-level="must"] { background: #713f12; color: #fef9c3; }
+.ui-seg-btn[aria-pressed="true"] { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); font-weight: 800; }
 .ui-list { margin: 8px 0; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); overflow: hidden; }
 .ui-list-head + .ui-list { margin-top: 0; }
 .ui-list-foot { margin: 6px 4px 0; font-size: 12.5px; line-height: 1.45; color: var(--muted-text); }
@@ -18846,17 +18849,11 @@ body > #screen-tool-kotel { padding: var(--sat) 0 var(--sab); align-items: stret
     font-weight: 600;
 }
 
-/* Réglages › Apparence : notes alignées à gauche sous chaque contrôle ; en sombre, la case active prend
-   un bleu plus clair, au texte blanc lisible (le bleu de marque foncé se fond dans le fond sombre). */
+/* Réglages › Apparence : notes alignées à gauche sous chaque contrôle . */
 .settings-group .modal-desc {
     text-align: left;
     font-size: 14px;
     margin: 10px 0 0;
-}
-
-:root[data-theme="dark"] .segmented button.active {
-    background: var(--accent-fill);
-    color: #fff;
 }
 
 /* Réglages › Lecture et étude : titre de section et bouton-lien vers les réglages Zmanim. */
@@ -18880,12 +18877,6 @@ body > #screen-tool-kotel { padding: var(--sat) 0 var(--sab); align-items: stret
     font-weight: 600;
     color: var(--text-dark);
     cursor: pointer;
-}
-
-:root[data-theme="dark"] .profile-choices button.active {
-    background: var(--accent-fill);
-    border-color: var(--accent-fill);
-    color: #fff;
 }
 
 /* Réglages › Données et À propos. */
@@ -19008,7 +18999,7 @@ mark.lookup-word { background-color: rgba(212, 160, 23, 0.35); color: inherit; b
 .ben-source { margin-top: 4px; }
 .ben-rites { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface-2); }
 .ben-rite { min-height: 40px; padding: 6px 4px; border: 0; border-radius: 10px; background: transparent; font: inherit; font-size: 14px; font-weight: 600; color: var(--text-dark); cursor: pointer; }
-.ben-rite[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); font-weight: 800; }
+.ben-rite[aria-pressed="true"] { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); font-weight: 800; }
 .ben-rite-info { margin: 0; }
 /* La halakha générale : un dépliant en carte, des rubriques à liseré, l'ordre Maga Esh en pastilles colorées, des points à puces, des sources en étiquettes. */
 .ben-halakha { margin: 0; padding: 4px 14px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); box-shadow: var(--card-shadow); font-size: 14px; line-height: 1.5; color: var(--text-dark); }
@@ -19091,10 +19082,10 @@ mark.lookup-word { background-color: rgba(212, 160, 23, 0.35); color: inherit; b
 .chr-toolbar { display: flex; align-items: center; gap: 6px; min-height: 42px; }
 @media (max-width: 560px) { .chr-toolbar, .chr-searchrow { margin-left: 50px; } }
 .chr-toolbar.hidden, .chr-searchrow.hidden { display: none; }
-.chr-seg { display: flex; flex: none; border: 1px solid var(--border-soft); border-radius: 18px; background: var(--surface); overflow: hidden; }
-.chr-bar .chr-seg .tool-history-chip { min-height: 34px; min-width: 34px; padding: 2px 9px; border: 0; border-radius: 0; font-size: 13px; box-shadow: none; }
+.chr-seg { display: flex; flex: none; border: 1px solid var(--border-soft); border-radius: 18px; background: var(--surface-2); overflow: hidden; }
+.chr-bar .chr-seg .tool-history-chip { min-height: 34px; min-width: 34px; padding: 2px 9px; border: 0; border-radius: 0; background: transparent; font-size: 13px; box-shadow: none; }
 .chr-bar .chr-seg .tool-history-chip + .tool-history-chip { border-left: 1px solid var(--border-soft); }
-.chr-bar .chr-seg .tool-history-chip[aria-pressed="true"] { background: var(--selected-tint); font-weight: 800; }
+.chr-bar .chr-seg .tool-history-chip[aria-pressed="true"] { background: var(--seg-on); color: var(--seg-on-text); border-radius: 17px; font-weight: 800; }
 .chr-bar .chr-seg .tool-history-chip.is-date { font-size: 18px; padding: 0 10px; }
 .chr-bar .chr-seg .tool-history-chip:disabled { opacity: 0.35; }
 .chr-bar .chr-tb-search { flex: none; min-width: 40px; min-height: 36px; padding: 0 8px; font-size: 16px; }
@@ -19238,9 +19229,9 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 /* Compte de l'Omer */
 .omer-body { display: flex; flex-direction: column; gap: 12px; padding-bottom: 28px; align-items: stretch; }
 .omer-count-fr { text-align: center; margin: 0; opacity: .85; }
-.omer-modes { display: flex; gap: 8px; }
-.omer-mode { flex: 1; padding: 10px 8px; border-radius: 12px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; opacity: .6; }
-.omer-mode.is-on { opacity: 1; font-weight: 700; background: rgba(127,127,127,.18); }
+.omer-modes { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface-2); }
+.omer-mode { flex: 1; padding: 10px 8px; border-radius: 10px; border: 0; background: transparent; color: var(--text-dark); font: inherit; }
+.omer-mode.is-on { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); font-weight: 700; }
 .omer-text { display: flex; flex-direction: column; gap: 8px; }
 .omer-he { font-size: 1.5rem; line-height: 1.9; margin: 0; }
 .omer-he-count { font-size: 1.8rem; font-weight: 700; text-align: center; }
@@ -19285,12 +19276,12 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .teh-day-text small { font-size: 13px; font-weight: 400; color: var(--muted-text); }
 .teh-day-arrow { flex: 0 0 auto; width: 40px; height: 44px; margin: -4px -8px; padding: 0; border: none; background: transparent; color: var(--accent); font-size: 24px; font-weight: 700; line-height: 1; }
 .teh-day-arrow:disabled { opacity: .35; }
-.teh-seg { display: flex; margin: 0; border: 1px solid var(--border-soft); border-radius: 12px; overflow: hidden; background: var(--surface); }
-.teh-seg-btn { flex: 1; min-height: 44px; padding: 9px 4px; border: none; background: transparent; color: var(--accent); font-weight: 700; font-size: 13px; }
-.teh-seg-btn.active { background: var(--accent); color: #fff; }
-.teh-tabs { display: flex; gap: 6px; }
-.teh-tab { flex: 1; padding: 9px 4px; border-radius: 999px; border: 1px solid var(--border-soft); background: var(--surface); color: var(--accent); font-weight: 700; font-size: 13px; }
-.teh-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.teh-seg { display: flex; gap: 2px; margin: 0; padding: 3px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface-2); }
+.teh-seg-btn { flex: 1; min-height: 44px; padding: 9px 4px; border: none; border-radius: 9px; background: transparent; color: var(--text-dark); font-weight: 700; font-size: 13px; }
+.teh-seg-btn.active { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); }
+.teh-tabs { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--border-soft); border-radius: 999px; background: var(--surface-2); }
+.teh-tab { flex: 1; padding: 9px 4px; border-radius: 999px; border: 0; background: transparent; color: var(--text-dark); font-weight: 700; font-size: 13px; }
+.teh-tab.active { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); }
 .teh-sec { display: flex; flex-direction: column; gap: 12px; }
 .teh-card { background: var(--surface); border-radius: 16px; padding: 16px; box-shadow: 0 1px 3px rgba(0, 0, 0, .06); }
 .teh-card.teh-gold { border: 1px solid #e6c87a; background: #fffaf0; }
@@ -19300,8 +19291,8 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .teh-fr { font-size: calc(14px * var(--teh-k, 1)); line-height: 1.5; color: #444; margin: 2px 0 10px; }
 .teh-psalm-title { color: var(--accent-fill); text-align: center; font-size: 22px; font-weight: 800; margin: 6px 0 10px; font-family: Georgia, serif; }
 .teh-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
-.teh-chip { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border-soft); background: var(--surface); font-weight: 700; color: var(--accent); }
-.teh-chip.active { background: var(--accent); color: #fff; }
+.teh-chip { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border-soft); background: var(--surface-2); font-weight: 700; color: var(--accent); }
+.teh-chip.active { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); border-color: var(--text-dark); }
 .teh-vnum { display: inline-block; min-width: 20px; height: 20px; border-radius: 50%; background: var(--surface-2); color: #666; font-size: 11px; text-align: center; line-height: 20px; margin: 0 2px; vertical-align: middle; }
 .teh-nav { display: flex; gap: 8px; }
 .teh-nav button { flex: 1; padding: 12px; border-radius: 12px; border: 1px solid var(--border-soft); background: var(--surface); font-weight: 700; color: var(--accent); }
@@ -19399,10 +19390,9 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .han-bar button:active { opacity: .7; }
 
 /* --- Généalogie biblique : les trois présentations (Fiche · Lignées · Arbre), voir js/app/genealogy.js --- */
-.gen-views { display: inline-flex; margin-top: 8px; padding: 3px; gap: 2px; border: 1px solid var(--border-soft); border-radius: 999px; background: var(--surface); }
+.gen-views { display: inline-flex; margin-top: 8px; padding: 3px; gap: 2px; border: 1px solid var(--border-soft); border-radius: 999px; background: var(--surface-2); }
 .gen-view-btn { min-height: 34px; padding: 4px 16px; border: 0; border-radius: 999px; background: transparent; color: var(--text-dark); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
-.gen-view-btn[aria-pressed="true"] { background: var(--primary-blue); color: #fff; }
-:root[data-theme="dark"] .gen-view-btn[aria-pressed="true"] { background: var(--text-dark); color: var(--bg-color); }
+.gen-view-btn[aria-pressed="true"] { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); }
 #screen-tool-genealogy:not([data-view="tree"]) .gen-tree-only,
 #screen-tool-genealogy:not([data-view="tree"]) .gen-dir-btn,
 #screen-tool-genealogy[data-view="family"] .gen-actions { display: none; }
@@ -19671,8 +19661,6 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .ben-rites[hidden] { display: none; }
 #screen-tool-tanakh .ben-rites { margin: 10px 0; }
 #screen-tool-tanakh .ben-rite { white-space: nowrap; font-size: 13.5px; }
-/* En sombre, la case active prend le bleu des contrôles segmentés des réglages (sinon elle se fond dans la bande). */
-:root[data-theme="dark"] .ben-rite[aria-pressed="true"] { background: var(--accent-fill); color: #fff; }
 .lib-modes .ben-rite { padding-inline: 2px; white-space: nowrap; }
 
 /* Glossaire de la vie juive : la catégorie sous le nom (étiquette discrète), les autres écritures, et les renvois */
@@ -19735,12 +19723,12 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .kev-map-wrap { position: relative; }
 /* La vue et les frontières : une rangée juste au-dessus de la carte, pour que rien ne cache un point (ni le bouton retour de l'écran, ni les commandes). */
 .kev-map-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
-.kev-map-views { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--border-soft); border-radius: 999px; background: var(--surface); }
+.kev-map-views { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--border-soft); border-radius: 999px; background: var(--surface-2); }
 .kev-map-pill { min-height: 38px; padding: 4px 14px; border: 0; border-radius: 999px; background: transparent; color: var(--text-dark); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
-.kev-map-views .kev-map-pill[aria-pressed="true"] { background: var(--text-dark); color: var(--surface); }
-.kev-map-tools > .kev-map-pill { min-height: 46px; border: 1px solid var(--border-soft); background: var(--surface); }
+.kev-map-views .kev-map-pill[aria-pressed="true"] { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); }
+.kev-map-tools > .kev-map-pill { min-height: 46px; border: 1px solid var(--border-soft); background: var(--surface-2); }
 .kev-map-tools > .kev-map-pill::before { content: '▢ '; }
-.kev-map-tools > .kev-map-pill[aria-pressed="true"] { background: var(--text-dark); color: var(--surface); border-color: var(--text-dark); }
+.kev-map-tools > .kev-map-pill[aria-pressed="true"] { background: var(--surface); color: var(--text-dark); border-color: var(--text-dark); }
 .kev-map-tools > .kev-map-pill[aria-pressed="true"]::before { content: '✓ '; }
 .kev-legend { position: absolute; left: 8px; bottom: 8px; right: 8px; width: fit-content; max-width: calc(100% - 16px); display: flex; flex-wrap: wrap; gap: 2px 10px; padding: 4px 10px; border-radius: 10px; background: color-mix(in srgb, var(--surface) 92%, transparent); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); color: var(--text-dark); font-size: 12px; font-weight: 600; z-index: 3; pointer-events: none; }
 .kev-legend-item { display: flex; align-items: center; gap: 5px; }
@@ -19757,10 +19745,10 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .kev-label.is-country.is-he { font-size: 12.5px; font-weight: 700; }
 .kev-label.is-sea.is-he { font-size: 13px; font-style: normal; }
 /* Le bouton A / א, au bout de la ligne des filtres : même hauteur et même bord que les filtres. */
-.kev-lang { display: flex; gap: 2px; margin-left: auto; padding: 3px; min-height: 44px; box-sizing: border-box; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); }
+.kev-lang { display: flex; gap: 2px; margin-left: auto; padding: 3px; min-height: 44px; box-sizing: border-box; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface-2); }
 .kev-lang-btn { min-width: 34px; padding: 0 8px; border: 0; border-radius: 9px; background: transparent; color: var(--text-dark); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
 .kev-lang-btn.is-he { font-family: 'Frank Ruhl Libre', 'David Libre', serif; font-size: 18px; line-height: 1; }
-.kev-lang-btn[aria-pressed="true"] { background: var(--text-dark); color: var(--surface); }
+.kev-lang-btn[aria-pressed="true"] { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); }
 .kev-list-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 16px; }
 .kev-list-title { margin: 0; font-size: 17px; color: var(--text-dark); }
 .kev-sort { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--muted-text); }
@@ -20089,11 +20077,10 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .tool-tabs.is-menu { display: block; padding: 0; border: 0; background: none; }
 .tool-tabs-select { width: 100%; font-weight: 600; }
 .tool-tab { display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 0; min-height: 44px; padding: 6px 4px; border: 0; border-radius: 10px; background: transparent; color: var(--text-dark); font: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; cursor: pointer; }
-.tool-tab[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); font-weight: 800; }
+.tool-tab[aria-pressed="true"] { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); font-weight: 800; }
 .tool-tab-icon { flex: none; line-height: 1; }
 .tool-tabs.is-stack .tool-tab { flex-direction: column; gap: 2px; min-height: 54px; font-size: 13px; }
 .tool-tabs.is-stack .tool-tab-icon { font-size: 18px; }
-:root[data-theme="dark"] .tool-tab[aria-pressed="true"] { background: var(--accent-fill); color: #fff; }
 
 .tool-subtabs { display: flex; margin: 2px 0 12px; border-bottom: 1px solid var(--border-soft); }
 .tool-subtab { flex: 1 1 0; min-width: 0; min-height: 44px; margin-bottom: -1px; padding: 8px 4px; border: 0; border-bottom: 2.5px solid transparent; background: none; color: var(--muted-text); font: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; cursor: pointer; }
@@ -20214,7 +20201,8 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 
 /* L'écran « Textes sauvegardés ». */
 .saved-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
-.saved-filters .tool-history-chip.is-on { background: var(--primary-blue); border-color: var(--primary-blue); color: #fff; }
+.saved-filters .tool-history-chip:not(.is-on) { background: var(--surface-2); }
+.saved-filters .tool-history-chip.is-on { background: var(--surface); border-color: var(--text-dark); color: var(--text-dark); font-weight: 700; }
 :root[data-theme="dark"] .saved-filters .tool-history-chip.is-on { background: var(--surface-2); border-color: var(--saved-gold); color: var(--text-dark); }
 .saved-empty { padding: 18px 4px; text-align: center; }
 .saved-empty-title { font-weight: 700; margin: 0 0 6px; }
@@ -20480,8 +20468,6 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 :root[data-theme="dark"] .teh-link,
 :root[data-theme="dark"] .teh-day-arrow,
 :root[data-theme="dark"] .teh-nav button,
-:root[data-theme="dark"] .teh-seg-btn:not(.active),
-:root[data-theme="dark"] .teh-tab:not(.active),
 :root[data-theme="dark"] .zm-cal-back,
 :root[data-theme="dark"] .zm-time.is-next .zm-time-value,
 :root[data-theme="dark"] .zm-today { color: var(--accent-soft); }
@@ -20912,9 +20898,8 @@ input[type="date"][data-empty="true"]::-webkit-datetime-edit { opacity: 0; }
 .game-cover-best { flex: none; margin: 0; font-size: 11px; line-height: 1.2; text-align: center; opacity: .95; }
 .game-cover-best b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
 
-/* Les bandes de choix des réglages : pleine largeur, sans marge propre ; la bande « Seul | À plusieurs » a son choix bien coloré. */
+/* Les bandes de choix des réglages : pleine largeur, sans marge propre. */
 .game-setup > .tool-tabs, .game-setup > .tool-subtabs { align-self: stretch; width: auto; margin: 0; }
-.tool-tabs.game-mode > .tool-tab[aria-pressed="true"] { background: var(--primary-blue); color: #fff; }
 .game-setup > .tool-small { margin: 0; text-align: left; }
 .game-setup > label { align-self: flex-start; }
 
@@ -20981,9 +20966,9 @@ body > .list-screen.game-screen { padding-bottom: max(calc(var(--sab, 0px) + 20p
 .multi-row { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 14px; border-top: 1px solid var(--border-soft); }
 .multi-list > .multi-row:first-child { border-top: 0; }
 .multi-label { font-weight: 700; color: var(--text-dark); }
-.multi-count { display: flex; gap: 4px; margin-left: auto; }
-.multi-count-btn { width: 36px; height: 34px; border: 0; border-radius: 9px; background: var(--surface-2); color: var(--text-dark); font: inherit; font-weight: 700; cursor: pointer; }
-.multi-count-btn[aria-pressed="true"] { background: var(--primary-blue); color: #fff; }
+.multi-count { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface-2); margin-left: auto; }
+.multi-count-btn { width: 36px; height: 34px; border: 0; border-radius: 9px; background: transparent; color: var(--text-dark); font: inherit; font-weight: 700; cursor: pointer; }
+.multi-count-btn[aria-pressed="true"] { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); }
 .multi-names { display: flex; flex-direction: column; gap: 0; }
 .multi-dot { flex: none; display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
 .multi-name { flex: 1; min-width: 0; padding: 8px 0; border: 0; background: transparent; color: var(--text-dark); font: inherit; font-size: 16px; outline: none; }
@@ -20994,8 +20979,6 @@ body > .list-screen.game-screen { padding-bottom: max(calc(var(--sab, 0px) + 20p
 .game-play .btn.btn-secondary { background: var(--selected-tint); color: var(--primary-blue); }
 /* Une barre d'action sans bouton visible (rien à réviser, jeu encore en chargement) disparaît. */
 .game-dock:not(:has(> .btn:not(.hidden))) { display: none; }
-:root[data-theme="dark"] .tool-tabs.game-mode > .tool-tab[aria-pressed="true"],
-:root[data-theme="dark"] .multi-count-btn[aria-pressed="true"] { background: var(--accent-hi); }
 
 /* L'écran de fin (refonte de décembre 2026) : la carte de résultat, les gains en lignes, le classement à plusieurs, la barre « Retour | Rejouer ». */
 .game-screen > .arcade-over.game-over:not(.hidden) { flex: 1 0 auto; display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 520px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; text-align: left; }

@@ -27,7 +27,7 @@ const AP_GROUPS = [
     { key: 'accent', label: 'Couleur', swatches: true,
       options: [['blue', 'Bleu nuit', '#001a4b'], ['green', 'Vert sapin', '#0f3d2e'], ['burgundy', 'Bordeaux', '#5c1424'],
                 ['terracotta', 'Terracotta', '#8a3214'], ['raspberry', 'Framboise', '#7a1a4a'], ['walnut', 'Noyer', '#3e2a1e']],
-      note: 'Pour les cartes, les titres et les liens ; les tuiles gardent leurs couleurs.' },
+      note: 'Pour les fonds, les cartes, les titres et les liens ; les tuiles gardent leurs couleurs.' },
     { key: 'wallpaper', label: 'Fond d\'écran', options: [['none', 'Aucun'], ['sand', 'Sable'], ['sky', 'Ciel'], ['sage', 'Sauge'], ['slate', 'Ardoise']] },
     { key: 'motif', label: 'Motif', options: [['none', 'Aucun'], ['dots', 'Points'], ['grid', 'Quadrillage'], ['meander', 'Frise']] },
     { key: 'intensity', label: 'Intensité du motif', options: [['low', 'Faible'], ['medium', 'Moyenne'], ['high', 'Forte']],
@@ -205,7 +205,7 @@ function homeHilSettingsRender(body) {
             if (homeVisible() && homeTab === 'today') homeRender(true);
         }));
     });
-    rdGroup(body, 'Bandeau des hilloulot', seg, 'Les maîtres dont c\'est l\'anniversaire du décès00A0; absent les jours où il n\'y en a pas.');
+    rdGroup(body, 'Bandeau des hilloulot', seg, 'Les maîtres dont c\'est l\'anniversaire du décès\u00A0; absent les jours où il n\'y en a pas.');
 }
 
 const HOME_COUNTDOWN_KEY = 'torahaxe_home_countdown_v1';

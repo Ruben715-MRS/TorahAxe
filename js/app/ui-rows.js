@@ -123,7 +123,7 @@ function uiSelectRow(o) {
 
 // Filtre par niveau (Consensus, Opinion, Tradition) : une seule bande de cases égales,
 // chaque niveau précédé d'une pastille de la couleur de son badge ; la case choisie
-// prend cette couleur (bleu pour « Tous »). items : [{ id, label }].
+// est blanche, comme dans les autres bandes (jetons --seg-on* de css/style.css). items : [{ id, label }].
 function uiLevelFilter({ items, current, onPick, prefix, aria }) {
     const bar = uiNode('div', 'ui-seg ui-level-filter');
     bar.setAttribute('role', 'group');
