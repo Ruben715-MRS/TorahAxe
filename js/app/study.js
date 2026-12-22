@@ -117,6 +117,13 @@ function stCardsRender(body) {
         list.appendChild(uiSwitchRow({ title: label.title, sub: label.sub, checked: studyCardOn(kind), onChange: on => studySetCard(kind, on) }));
     });
     group.appendChild(list);
+    // « Tout afficher » / « Tout masquer » : toutes les cartes d'un coup, l'accueil n'est redessiné qu'une fois.
+    const setAll = on => {
+        StudyCore.KINDS.forEach(kind => studySave(StudyCore.setCard(studyStore(), kind, on)));
+        list.querySelectorAll('input[type="checkbox"]').forEach(box => { box.checked = on; });
+        if (typeof apRender === 'function') apRender();
+    };
+    group.appendChild(uiShowHideButtons(() => setAll(true), () => setAll(false)));
     group.appendChild(uiListFoot(t('study.cards_note')));
     body.appendChild(group);
 }

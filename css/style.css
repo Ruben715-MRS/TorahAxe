@@ -6932,7 +6932,20 @@ textarea {
 /* Réglages : le bouton retour est sur la même ligne que le titre, à gauche (il reste dans la carte, pas dans la fenêtre). */
 #modal-settings .settings-head { display: grid; grid-template-columns: 42px 1fr 42px; align-items: center; }
 #modal-settings .settings-head > .back-btn { position: static !important; top: auto !important; left: auto; margin: 0; transform: none; grid-column: 1; grid-row: 1; }
-#modal-settings .settings-head > .header-title { grid-column: 2; grid-row: 1; margin: 20px 0; padding: 0; }
+#modal-settings .settings-head > .header-title { grid-column: 2; grid-row: 1; margin: 0; padding: 0; }
+/* L'en-tête reste en place, seule la page défile ; hauteur constante, pour que la fenêtre ne saute pas d'une catégorie à l'autre. */
+#modal-settings > .modal-content { display: flex; flex-direction: column; box-sizing: border-box; height: min(740px, calc(88vh - var(--sat) - var(--sab))); padding: 0; overflow: hidden; }
+#modal-settings .settings-head { flex: none; padding: 16px 20px 12px; }
+#settings-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 4px 20px 24px; }
+#settings-body > .settings-group:first-child > .ui-list-head { margin-top: 0; }
+#settings-body > .settings-group:has(> .sim-shortcut) { margin-bottom: 14px; }
+/* Le sommaire : une ligne par catégorie, icône à gauche, valeur actuelle et chevron à droite. */
+.settings-cats .ui-row { min-height: 52px; gap: 11px; }
+.settings-cats .ui-row-text { flex: 1 0 auto; }
+.settings-cat-icon { flex: none; width: 21px; height: 21px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+:root[data-theme="dark"] .settings-cat-icon { stroke: #9cc0e0; }
+.settings-cat-value { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; color: var(--muted-text); }
+@media (max-width: 350px) { .settings-cat-value { display: none; } }   /* très petit écran : le nom entier plutôt qu'une valeur coupée */
 
 .modal-content {
     max-height: calc(88vh - var(--sat) - var(--sab)) !important;
@@ -18914,6 +18927,7 @@ body:has(#screen-recit:not(.hidden))::after {
 /* Bouton d'action principal, seul en bas d'un panneau (« Ouvrir dans le dictionnaire » des fiches au toucher, « Ouvrir dans le Siddour » des Bénédictions) :
    sur toute la largeur, centré, plein, en pilule comme .btn (bleu marine ; bleu clair en mode sombre). */
 .action-btn-wide { display: block; width: 100%; min-height: 48px; margin: 10px 0 2px; padding: 12px 16px; border: 0; border-radius: 9999px; background: var(--primary-blue, var(--accent)); color: #fff; font: inherit; font-size: 15px; font-weight: 600; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.action-btn-wide[hidden] { display: none; }
 .action-btn-wide:active { opacity: 0.85; }
 :root[data-theme="dark"] .action-btn-wide { background: var(--accent-soft); color: #0b1220; }
 #screen-tool-talmud.talmud-lookup-open #tool-talmud-source, #screen-tool-tanakh.talmud-lookup-open #tool-tanakh-source, #screen-tool-michna.talmud-lookup-open #tool-michna-source { margin-bottom: 48vh; }   /* de la place pour faire défiler le texte au-dessus de la fiche */
@@ -20527,6 +20541,9 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .dd-hide-ref.dd-hide-root.dd-hide-gem .lex-foot, .dd-hide-origin.dd-hide-root.dd-hide-heb .lex-foot { display: none; }
 /* Les sous-titres des interrupteurs des dictionnaires tiennent parfois sur deux lignes : un peu d'air avant le filet. */
 #tool-lexicon-display .reader-switch, #tool-gemara-display .reader-switch, #tool-glossary-display .reader-switch { flex: none; padding: 9px 0; }
+/* « Tout afficher » / « Tout masquer » : deux boutons de même largeur. */
+.dd-actions { display: flex; flex: none; gap: 10px; }
+.dd-actions > button { flex: 1 1 0; min-width: 0; }
 
 /* Affichage compact (plus aucun élément de fiche affiché, js/app/dict-display.js) : une ligne par mot, le sens à gauche et le mot hébreu ou araméen à droite, comme les
    suggestions pendant la frappe. Seules les fiches de mots sont concernées (pas les abréviations ni les sages, qui ont d'autres contenus). */
@@ -20729,6 +20746,7 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .tr-qr { width: min(100%, 260px); margin: 0 auto; border-radius: 12px; overflow: hidden; line-height: 0; background: #fff; }
 .tr-qr svg { width: 100%; height: auto; display: block; }
 .settings-actions-row { display: flex; gap: 8px; }
+.cb-section { border-top: 1px solid var(--border-soft); padding-top: 10px; }   /* iCloud, à part des sauvegardes faites par l'application */
 .settings-actions-row .settings-link-btn { flex: 1 1 0; width: auto; min-width: 0; text-align: center; padding: 12px 8px; }
 .tr-scan { position: relative; width: min(100%, 320px); aspect-ratio: 1; margin: 0 auto; border-radius: 12px; overflow: hidden; background: #000; }
 .tr-scan video { width: 100%; height: 100%; object-fit: cover; display: block; }

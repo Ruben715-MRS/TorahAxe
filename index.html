@@ -106,8 +106,8 @@
     <div class="modal-overlay hidden" id="modal-settings" onclick="if (event.target === this) closeSettings()">
         <div class="modal-content">
             <div class="settings-head">
-                <button class="back-btn" onclick="closeSettings()" aria-label="Fermer">‹</button>
-                <h2 class="header-title">Réglages</h2>
+                <button class="back-btn" id="settings-back" onclick="settingsBack()" aria-label="Fermer">‹</button>
+                <h2 class="header-title" id="settings-title">Réglages</h2>
             </div>
             <div id="settings-body"></div>
         </div>
@@ -307,7 +307,7 @@
 <div id="screen-tool-kevarim" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('kevarim')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="tools.kevarim_title">Tombeaux des maîtres</h2>
-        <p class="modes-header-subtitle" data-i18n="tools.kevarim_intro">Les tombeaux de 250 grands maîtres, de la Bible à nos jours, de tous les rites et de tous les pays. Touchez un point ou un nom pour sa fiche : hilloula, statut du tombeau, œuvres.</p>
+        <p class="modes-header-subtitle" data-i18n="tools.kevarim_intro">Les tombeaux de plus de 250 grands maîtres, de la Bible à nos jours, de tous les rites et de tous les pays. Touchez un point ou un nom pour sa fiche : hilloula, statut du tombeau, œuvres.</p>
         <div class="tool-panel">
             <input type="search" id="tool-kev-search" class="tool-input" autocomplete="off" placeholder="Chercher un maître, une ville, un livre" aria-label="Chercher un maître, une ville, un livre" data-i18n-attr="placeholder:tools.kevarim_search;aria-label:tools.kevarim_search">
             <div id="tool-kev-filters" class="kev-filters" role="group" aria-label="Filtrer les maîtres" data-i18n-attr="aria-label:tools.kevarim_filters_aria"></div>
@@ -410,6 +410,15 @@
         </div>
         <nav class="han-bar" id="chem-bar" aria-label="Lois du 'Hafets 'Haïm" data-i18n-attr="aria-label:chemirat.bar_aria"></nav>
     </div>
+
+<!-- Les Hilloulot : la page du bandeau d'Aujourd'hui (js/app/hilloulot.js). -->
+<div id="screen-tool-hilloulot" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('hilloulot')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tools.zm_hil_summary">Hilloulot</h2>
+        <div class="tool-panel chem-panel">
+            <div id="tool-hil-body" class="chem-body hil-body"></div>
+        </div>
+</div>
 
 <!-- Mes raccourcis : la page de l'étoile, en haut des quatre onglets (js/app/shortcuts.js). -->
 <div id="screen-tool-shortcuts" class="list-screen hidden">
@@ -1044,9 +1053,11 @@
                 <label class="dict-toggle reader-switch" data-i18n-attr="title:tools.michna_summary_help" title="Une phrase pour l'ordre, une pour le traité et une pour le chapitre"><input type="checkbox" id="tool-michna-summary-on" checked onchange="michnaToggleSummary(this.checked)"> <span class="reader-row-text"><span data-i18n="tools.tanakh_summary_toggle">Résumé</span><small data-i18n="tools.reader_summary_sub">Une ligne repliable au-dessus du texte</small></span></label>
                 <label class="dict-toggle reader-switch" data-i18n-attr="title:tools.michna_fr_help" title="La traduction française de Moïse Schwab sous chaque michna, quand elle existe"><input type="checkbox" id="tool-michna-fr-on" checked onchange="michnaToggleFr(this.checked)"> <span class="reader-row-text"><span data-i18n="tools.michna_fr_toggle">Traduction française</span><small data-i18n="tools.michna_fr_sub">Sous chaque michna (Schwab), si elle existe</small></span></label>
                 <label class="dict-toggle reader-switch" data-i18n-attr="title:tools.michna_lookup_help" title="Touchez un mot du texte pour voir sa fiche dans le dictionnaire hébreu"><input type="checkbox" id="tool-michna-lookup-on" checked onchange="readerLookupToggle('michna', this.checked)"> <span class="reader-row-text"><span data-i18n="tools.talmud_lookup_toggle">Dictionnaire au toucher</span><small data-i18n="tools.reader_lookup_sub">Touchez un mot pour voir sa fiche</small></span></label>
+                <div class="dd-actions"><button type="button" class="reader-sheet-done" onclick="readerSheetSetAll('tool-michna-display', '.reader-switch', true)" data-i18n="tools.dd_reset">Tout afficher</button><button type="button" class="reader-sheet-done" onclick="readerSheetSetAll('tool-michna-display', '.reader-switch', false)" data-i18n="tools.dd_none">Tout masquer</button></div>
                 <details class="tanakh-comm-panel" id="tool-michna-comm" hidden>
                     <summary><span class="reader-row-text"><span data-i18n="tools.tanakh_comm_title">Commentateurs</span><small id="tool-michna-comm-summary"></small></span><span class="reader-comm-dots" id="tool-michna-comm-dots" aria-hidden="true"></span></summary>
                     <p class="tool-small" data-i18n="tools.reader_comm_inline_michna">Les commentateurs cochés s'affichent sous chaque michna. Les autres restent à portée de main : touchez la pastille d'une michna.</p>
+                    <div class="dd-actions"><button type="button" class="reader-sheet-done" onclick="readerSheetSetAll('tool-michna-display', '.tanakh-comm-list', true)" data-i18n="tools.dd_reset">Tout afficher</button><button type="button" class="reader-sheet-done" onclick="readerSheetSetAll('tool-michna-display', '.tanakh-comm-list', false)" data-i18n="tools.dd_none">Tout masquer</button></div>
                     <div class="tanakh-comm-list" id="tool-michna-comm-list" role="group" aria-label="Commentateurs" data-i18n-attr="aria-label:tools.tanakh_comm_title"></div>
                     <div class="rashiscript-box" id="tool-michna-rashiscript"></div>
                 </details>
@@ -1136,9 +1147,11 @@
                 <label class="dict-toggle reader-switch" data-i18n-attr="title:tools.talmud_summary_help" title="Une phrase pour l'ordre, une pour le traité et une pour le chapitre"><input type="checkbox" id="tool-talmud-summary-on" checked onchange="talmudToggleSummary(this.checked)"> <span class="reader-row-text"><span data-i18n="tools.tanakh_summary_toggle">Résumé</span><small data-i18n="tools.reader_summary_sub">Une ligne repliable au-dessus du texte</small></span></label>
                 <label class="dict-toggle reader-switch" data-i18n-attr="title:tools.talmud_sugyot_help" title="Un titre devant chaque développement (sugya) là où il est écrit, et la michna citée avec un lien vers l'écran de la Michna"><input type="checkbox" id="tool-talmud-sugyot-on" checked onchange="talmudToggleSugyot(this.checked)"> <span class="reader-row-text"><span data-i18n="tools.talmud_sugyot_toggle">Repères : sugya et michna</span><small data-i18n="tools.reader_sugyot_sub">Titres des sugyot et michnayot citées</small></span></label>
                 <label class="dict-toggle reader-switch" data-i18n-attr="title:tools.talmud_lookup_help" title="Touchez un mot du texte pour voir sa fiche dans le dictionnaire de la Guémara"><input type="checkbox" id="tool-talmud-lookup-on" checked onchange="talmudToggleLookup(this.checked)"> <span class="reader-row-text"><span data-i18n="tools.talmud_lookup_toggle">Dictionnaire au toucher</span><small data-i18n="tools.reader_lookup_sub">Touchez un mot pour voir sa fiche</small></span></label>
+                <div class="dd-actions"><button type="button" class="reader-sheet-done" onclick="readerSheetSetAll('tool-talmud-display', '.reader-switch', true)" data-i18n="tools.dd_reset">Tout afficher</button><button type="button" class="reader-sheet-done" onclick="readerSheetSetAll('tool-talmud-display', '.reader-switch', false)" data-i18n="tools.dd_none">Tout masquer</button></div>
                 <details class="tanakh-comm-panel" id="tool-talmud-comm" hidden>
                     <summary><span class="reader-row-text"><span data-i18n="tools.tanakh_comm_title">Commentateurs</span><small id="tool-talmud-comm-summary"></small></span><span class="reader-comm-dots" id="tool-talmud-comm-dots" aria-hidden="true"></span></summary>
                     <p class="tool-small" data-i18n="tools.reader_comm_inline_talmud">Les commentateurs cochés s'affichent sous chaque passage. Les autres restent à portée de main : touchez la pastille d'un passage.</p>
+                    <div class="dd-actions"><button type="button" class="reader-sheet-done" onclick="readerSheetSetAll('tool-talmud-display', '.tanakh-comm-list', true)" data-i18n="tools.dd_reset">Tout afficher</button><button type="button" class="reader-sheet-done" onclick="readerSheetSetAll('tool-talmud-display', '.tanakh-comm-list', false)" data-i18n="tools.dd_none">Tout masquer</button></div>
                     <div class="tanakh-comm-list" id="tool-talmud-comm-list" role="group" aria-label="Commentateurs" data-i18n-attr="aria-label:tools.tanakh_comm_title"></div>
                     <div class="rashiscript-box" id="tool-talmud-rashiscript"></div>
                 </details>
@@ -1231,9 +1244,11 @@
                 <label class="dict-toggle reader-switch" id="tool-tanakh-summary-label" data-i18n-attr="title:tools.tanakh_summary_help" title="Une phrase pour le livre et une pour chaque chapitre"><input type="checkbox" id="tool-tanakh-summary-on" onchange="tanakhToggleSummary(this.checked)"> <span class="reader-row-text"><span data-i18n="tools.tanakh_summary_toggle">Résumé</span><small data-i18n="tools.reader_summary_sub">Une ligne repliable au-dessus du texte</small></span></label>
                 <label class="dict-toggle reader-switch" id="tool-tanakh-chne-label" hidden data-i18n-attr="title:tools.tanakh_chne_help" title="Chaque verset deux fois, puis sa traduction araméenne (Targoum Onkelos)"><input type="checkbox" id="tool-tanakh-chne" onchange="tanakhToggleChne(this.checked)"> <span class="reader-row-text"><span data-i18n="tools.tanakh_chne">Chné Mikra</span><small data-i18n="tools.reader_chne_sub">Deux fois le texte, une fois le Targoum</small></span></label>
                 <label class="dict-toggle reader-switch" data-i18n-attr="title:tools.tanakh_lookup_help" title="Touchez un mot du texte pour voir sa fiche dans le dictionnaire hébreu"><input type="checkbox" id="tool-tanakh-lookup-on" checked onchange="readerLookupToggle('tanakh', this.checked)"> <span class="reader-row-text"><span data-i18n="tools.talmud_lookup_toggle">Dictionnaire au toucher</span><small data-i18n="tools.reader_lookup_sub">Touchez un mot pour voir sa fiche</small></span></label>
+                <div class="dd-actions"><button type="button" class="reader-sheet-done" onclick="readerSheetSetAll('tool-tanakh-display', '.reader-switch', true)" data-i18n="tools.dd_reset">Tout afficher</button><button type="button" class="reader-sheet-done" onclick="readerSheetSetAll('tool-tanakh-display', '.reader-switch', false)" data-i18n="tools.dd_none">Tout masquer</button></div>
                 <details class="tanakh-comm-panel" id="tool-tanakh-comm" hidden>
                     <summary><span class="reader-row-text"><span data-i18n="tools.tanakh_comm_title">Commentateurs</span><small id="tool-tanakh-comm-summary"></small></span><span class="reader-comm-dots" id="tool-tanakh-comm-dots" aria-hidden="true"></span></summary>
                     <p class="tool-small" data-i18n="tools.reader_comm_inline">Les commentateurs cochés s'affichent sous chaque verset. Les autres restent à portée de main : touchez la pastille d'un verset.</p>
+                    <div class="dd-actions"><button type="button" class="reader-sheet-done" onclick="readerSheetSetAll('tool-tanakh-display', '.tanakh-comm-list', true)" data-i18n="tools.dd_reset">Tout afficher</button><button type="button" class="reader-sheet-done" onclick="readerSheetSetAll('tool-tanakh-display', '.tanakh-comm-list', false)" data-i18n="tools.dd_none">Tout masquer</button></div>
                     <div class="tanakh-comm-list" id="tool-tanakh-comm-list" role="group" aria-label="Commentateurs" data-i18n-attr="aria-label:tools.tanakh_comm_title"></div>
                     <div class="rashiscript-box" id="tool-tanakh-rashiscript"></div>
                 </details>
@@ -1332,7 +1347,9 @@
     <script src="js/app/transmission.js"></script>
     <script src="js/app/library.js"></script>
     <script src="js/kevarimCore.js"></script>
+    <script src="js/hilloulotCore.js"></script>
     <script src="js/app/kevarim.js"></script>
+    <script src="js/app/hilloulot.js"></script>
     <script src="js/measuresCore.js"></script>
     <script src="js/app/biblical-measures.js"></script>
     <script src="js/app/hebrew-calendar.js"></script>
@@ -1391,6 +1408,7 @@
     <script src="js/app/quote.js"></script>
     <script src="js/app/quote-feed.js"></script>
     <script src="js/app/quote-reminder.js"></script>
+    <script src="js/app/wake-alarm.js"></script>
     <script src="js/benedictionsData.js"></script>
     <script src="js/benedictionsCore.js"></script>
     <script src="js/app/benedictions.js"></script>
@@ -1443,6 +1461,8 @@
     <script src="js/app/metiers.js"></script>
     <script src="js/gemaraData.js"></script>
     <script src="js/gemaraCore.js"></script>
+    <script src="js/commonWordsData.js"></script>
+    <script src="js/commonWordsCore.js"></script>
     <script src="js/michnaLexiconData.js"></script>
     <script src="js/michnaLexiconCore.js"></script>
     <script src="js/app/gemara.js"></script>

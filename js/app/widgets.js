@@ -350,7 +350,7 @@ const WIDGET_ROUTES = {
         const day = widgetToday();
         if (!day || typeof zmTehilimStart !== 'function') return false;
         toolReturns.tanakh = 'screen-main';
-        tanakhOpenAt('psaumes', zmTehilimStart(day.ctx.hebrew, tehilimPlan()) - 1, 'he');
+        tanakhOpenAt('psaumes', zmTehilimStart(day.ctx.hebrew, tehilimPlan()) - 1, 'both');
     },
     mishna: () => {
         const day = widgetToday();

@@ -325,7 +325,21 @@ div.home-card:active { background: var(--surface); }
 .home-row .chev { color: var(--muted-text); font-size: 18px; }
 
 /* --- Hilloulot (repris des Zmanim) --- */
-.home-content .zm-hil { margin: 0; }
+.home-content .home-hil { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; margin: 0; padding: 8px 14px; border: 0; border-radius: 14px; background: #fbeecb; color: #5f4305; font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.home-hil-flame, .home-hil-arrow { flex: none; }
+.home-hil-arrow { font-size: 20px; line-height: 1; }
+.home-hil-text { flex: 1; min-width: 0; display: flex; gap: 4px; white-space: nowrap; }
+.home-hil-label { flex: none; font-weight: 700; }
+.home-hil-names { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+:root[data-theme="dark"] .home-content .home-hil { background: rgba(224, 169, 46, 0.18); color: var(--text-dark); }
+#tool-kev-fiche .kev-card { scroll-margin-top: 80px; }
+.hil-body { display: flex; flex-direction: column; gap: 12px; }
+.hil-body section.zm-hil { padding: 14px; gap: 12px; }
+.hil-body .hil-row + .hil-row { padding-top: 12px; border-top: 1px solid var(--border-soft); border-radius: 0; }
+.hil-body .hil-row { flex-direction: row; align-items: center; gap: 10px; width: 100%; padding: 0; border: 0; background: none; font: inherit; text-align: left; }
+.hil-body .hil-row.is-link { cursor: pointer; }
+.hil-row-text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.hil-row-arrow { flex: none; font-size: 22px; color: var(--muted-text); }
 
 /* --- Encart HistoriAxe --- */
 .home-content .promo-card { margin: 0; }

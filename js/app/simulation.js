@@ -608,7 +608,7 @@ function simShortcutRender(body) {
     btn.onclick = () => simOpen(btn);
     const text = simEl('span', 'sim-shortcut-text');
     text.appendChild(simEl('strong', '', 'Simulation de moment'));
-    text.appendChild(simEl('span', 'sim-shortcut-sub', Clock.isOn() ? 'Simulation activée : toucher pour la modifier' : 'Voir l\u2019application un autre jour, à une autre heure'));
+    if (Clock.isOn()) text.appendChild(simEl('span', 'sim-shortcut-sub', 'Simulation activée : toucher pour la modifier'));
     btn.appendChild(text);
     btn.appendChild(simEl('span', 'sim-shortcut-chevron', '›'));
     btn.lastChild.setAttribute('aria-hidden', 'true');

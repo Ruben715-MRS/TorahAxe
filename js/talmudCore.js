@@ -198,20 +198,85 @@
         return /[א-ת]/.test(word) ? { start: start, end: end, word: word } : null;
     }
 
+    // La page peut être affichée sans voyelles (page de Vilna, réglage « consonnes ») alors que nos données les ont : le mot vocalisé de `raw` (texte d'origine, balises
+    // permises) qui a les mêmes lettres que `word` et dont le rang est le plus proche de `index` ; `word` lui-même s'il n'y en a pas.
+    function vocalWord(word, raw, index) {
+        var bare = String(word).replace(NIKUD, ''), text = String(raw == null ? '' : raw).replace(/<[^>]+>/g, ''), best = null, gap = Infinity;
+        for (var i = 0, n = 0; i < text.length;) {
+            if (!inWord(text, i)) { i++; continue; }
+            var end = i + 1;
+            while (end < text.length && inWord(text, end)) end++;
+            var w = text.slice(i, end);
+            if (w.replace(NIKUD, '') === bare && Math.abs(n - (index || 0)) < gap) { best = w; gap = Math.abs(n - (index || 0)); }
+            i = end; n++;
+        }
+        return best || word;
+    }
+    // Le nombre de mots d'un texte, au même découpage.
+    function countWords(text) {
+        var n = 0;
+        for (var i = 0; i < text.length; i++) if (inWord(text, i) && (i === 0 || !inWord(text, i - 1))) n++;
+        return n;
+    }
+
     // Ce que le dictionnaire sait d'un mot touché : { word, key, abbr, direct, moreDirect, near, guess }.
     //  - abbr : les abréviations qui s'écrivent ainsi (מ״ט), si le mot porte un guillemet ou un geresh ;
     //  - direct : les mots du dictionnaire dont c'est l'écriture ou une forme, avec ou sans préfixe collé (דהכא → הכא) ; au plus 4, `moreDirect` en compte le reste ;
     //  - near : des mots qui commencent comme lui ou qui l'ont dans une expression (au plus 2) : plus loin, à lire avec prudence ;
     //  - guess : { roots, results } quand rien ne correspond mais qu'une racine est possible (une hypothèse, jamais une certitude).
+    // `C` (CommonWords, facultatif) : les mots courants reconnus par leurs voyelles, qui passent en premier (אֶת n'est pas אַתְּ), et la comparaison des voyelles qui écarte les
+    // homographes ; `isWord` (facultatif) : ce mot vocalisé est-il un mot entier du dictionnaire hébreu ? (on n'en retire alors pas de préfixe).
+    //  - doubt : vrai si la seule fiche trouvée a d'autres voyelles que le mot (עַד n'est pas עֵד) : l'écran préfère alors le dictionnaire hébreu s'il connaît ce mot.
     // `G` : GemaraCore ; `norm` : la normalisation de LexiconCore (lettres seules, finales ordinaires).
-    function lookup(G, norm, word) {
+    function lookup(G, norm, word, C, isWord) {
+        // Une citation collée à son préfixe (בְּ״בַל תּוֹסִיף״) : ce guillemet n'est pas celui d'un sigle, le mot se lit sans lui.
+        word = String(word).replace(/^((?:[ודשהבלכמ][\u0591-\u05C7]+){1,2})["״](?=[א-ת][\u0591-\u05C7]*[א-ת])(?=.*[\u05B1-\u05BB])/, '$1');
         var key = norm(word);
         if (!key) return null;
-        var out = { word: word, key: key, abbr: [], direct: [], moreDirect: 0, near: [], guess: null };
+        var out = { word: word, key: key, abbr: [], direct: [], moreDirect: 0, near: [], guess: null, doubt: false };
         if (/[״"׳']/.test(word)) out.abbr = G.searchAbbreviations(word).results.filter(function (a) { return a.key === key; }).slice(0, 3);
+        // Cette forme écrite du dictionnaire (חוּטֵי, מוּעָד…) est-elle le mot touché, voyelles comprises ? Sans quoi הַמּוֹעֵד (la fête) devenait un bœuf « averti ».
+        var asForm = function (e, v, skip) { return e.forms.some(function (f) { return norm(f) === v && (!C || C.compare(word, v === e.key && !NIKUD1.test(f) ? e.he : f, skip) !== 'other'); }); };
+        // Une expression (חֹל הַמּוֹעֵד) range chacun de ses mots parmi ses formes : elle ne compte pas comme fiche du mot.
+        var single = function (e) { return !e.wordKeys || e.wordKeys.length < 2; };
+        var common = C ? C.whole(word) : [];
+        if (C && !common.length && !out.abbr.length && !(isWord && isWord(word))) {
+            // Le mot que le dictionnaire de la Guémara trouve en retirant le moins de lettres l'emporte : וְהָכִי est וְ + הָכִי, pas וְהָ + כִּי.
+            var depth = 0;
+            for (; depth < 3; depth++) {
+                var v0 = key.slice(depth);
+                if (v0.length < 2 || !C.prefixOk(word, depth)) { depth = 3; break; }
+                if (G.ENTRIES.some(function (e) { return e.key === v0 ? C.compare(word, e.he, depth) !== 'other' : single(e) && asForm(e, v0, depth); })) break;
+            }
+            if (depth) common = C.peeled(word, depth);
+        }
+        if (common.length) {
+            // Un mot sans voyelles garde aussi les autres lectures du dictionnaire (על : « sur », puis « joug »).
+            var others = NIKUD1.test(word) ? [] : G.ENTRIES.filter(function (e) { return e.key === key && !common.some(function (c) { return C.compare(c.he, e.he) === 'same'; }); });
+            out.direct = common.concat(others).slice(0, 4);
+            return out;
+        }
+        // אַקְּרָא, אַסֵּיפָא : le préfixe אַ (« sur »), si le mot entier n'est pas lui-même une fiche ; `prefix` est sa fiche, `rest` le mot qui suit, déjà cherché.
+        var rest = C && C.afterOn(word);
+        var spelled = function (e) { return e.key === key ? C.compare(word, e.he) !== 'other' : asForm(e, key, 0); };
+        if (rest && !out.abbr.length && !G.ENTRIES.some(spelled) && !(isWord && isWord(word))) {
+            var sub = lookup(G, norm, rest, C, isWord);
+            if ((sub && sub.direct.length && !sub.doubt) || (isWord && isWord(rest))) {
+                out.prefix = C.ON; out.rest = rest;
+                out.direct = sub.direct; out.moreDirect = sub.moreDirect; out.doubt = sub.doubt;
+                return out;
+            }
+        }
         var found = G.search(word);
         if (found.kind === 'guess') {
-            out.guess = { roots: found.roots, results: found.results.slice(0, 3) };
+            // Une hypothèse n'est proposée que si la racine se lit en entier dans le mot, sans lettre faible (ו י ה א נ) : sinon elle trompe plus qu'elle n'aide
+            // (זוֹנָה donnait « nourriture »). Et jamais une expression toute faite (« la lecture de la Torah » pour un mot de la racine קרא).
+            var roots = found.roots.filter(function (r) {
+                var k = norm(r);
+                return !C || (!/[ויהאנ]/.test(k) && new RegExp(k.split('').join('[וי]?')).test(key));
+            });
+            var likely = found.results.filter(function (e) { return !C || (roots.some(function (r) { return norm(r) === e.rootKey; }) && e.wordKeys.length === 1); });
+            if (likely.length) out.guess = { roots: roots, results: likely.slice(0, 3) };
             return out;
         }
         var variants = [key];
@@ -231,6 +296,22 @@
             .map(function (e, i) { return { e: e, r: rank(e), i: i }; })
             .sort(function (a, b) { return a.r - b.r || a.i - b.i; })
             .map(function (x) { return x.e; });
+        if (C) {
+            // 0 : les voyelles s'accordent (ou on ne peut pas juger) ; 1 : homographe (mêmes lettres, autres voyelles) ; 2 : la lettre retirée n'est pas un préfixe.
+            var clash = function (e) {
+                if (family.indexOf(e) >= 0 && variants.indexOf(e.key) < 0) return 0;
+                var worst = 2;
+                variants.forEach(function (v, skip) {
+                    var byForm = e.forms.some(function (f) { return norm(f) === v; });
+                    if ((e.key !== v && !byForm) || (skip && !C.prefixOk(word, skip))) return;
+                    worst = Math.min(worst, asForm(e, v, skip) || (e.key === v && C.compare(word, e.he, skip) !== 'other') ? 0 : 1);
+                });
+                return worst;
+            };
+            var sure = direct.filter(function (e) { return clash(e) === 0; });
+            if (sure.some(function (e) { return rank(e) < 2; })) direct = sure;
+            else { out.doubt = direct.length > 0; direct = direct.filter(function (e) { return clash(e) < 2; }); }
+        }
         out.direct = direct.slice(0, 4);
         out.moreDirect = Math.max(0, direct.length - 4);
         out.near = matched.filter(isPhrase).concat(found.results.filter(function (e) { return matched.indexOf(e) < 0; })).slice(0, 2);
@@ -278,7 +359,7 @@
     // --- La page de Vilna à l'identique (js/app/talmud.js, scripts/talmud-daf/analyze_page.py) -----------------------------------------------------
     // Le plan d'une page (data/talmud/daf/<traité>/<amoud>.json) donne, pour la Guémara (G), Rachi (R) et Tossafot (T), les lignes imprimées et le rang du premier mot de chaque
     // ligne. Ce rang compte les mots de NOS textes, découpés ainsi (le script Python fait exactement la même chose) : les chaînes du flux mises bout à bout, séparées par une
-    // espace, sans voyelles ni accents, coupées aux espaces. Chaque mot garde ses morceaux en gras (<b> : mot commenté, mots d'ouverture).
+    // espace, sans voyelles ni accents, coupées aux espaces (`v` : le mot avec ses voyelles, pour le dictionnaire au toucher). Chaque mot garde ses morceaux en gras (<b> : mot commenté, mots d'ouverture).
     // `raw` : une chaîne ou des tableaux de chaînes imbriqués (une page de Guémara, ou de commentaire). Rend [ { t: texte du mot, b: gras ?, runs: [ [texte, gras] ] } ].
     var NIKUD = /[\u0591-\u05C7]/g, NIKUD1 = /[\u0591-\u05C7]/;
     function dafTokens(raw) {
@@ -290,7 +371,7 @@
                 x.split(/(<[^>]+>)/).forEach(function (part) {
                     if (part.charAt(0) === '<' && part.charAt(part.length - 1) === '>') {
                         if (part.replace(/^[<>\/ ]+|[<>\/ ]+$/g, '').toLowerCase() === 'b') bold = part.indexOf('</') !== 0;
-                    } else part.replace(NIKUD, '').split('').forEach(function (c) { chars.push([c, bold]); });
+                    } else part.split('').forEach(function (c) { chars.push([c, bold]); });
                 });
             } else if (x) x.forEach(walk);
         })(raw);
@@ -298,6 +379,8 @@
         var tokens = [], cur = [];
         chars.forEach(function (ch) {
             if (/\s/.test(ch[0])) {
+                var voc = cur.map(function (c) { return c[0]; }).join('');
+                cur = cur.filter(function (c) { return !NIKUD1.test(c[0]); });
                 if (!cur.length) return;
                 var runs = [], boldCount = 0;
                 cur.forEach(function (c) {
@@ -305,7 +388,7 @@
                     var last = runs[runs.length - 1];
                     if (last && last[1] === c[1]) last[0] += c[0]; else runs.push([c[0], c[1]]);
                 });
-                tokens.push({ t: cur.map(function (c) { return c[0]; }).join(''), b: boldCount * 2 > cur.length, runs: runs });
+                tokens.push({ t: cur.map(function (c) { return c[0]; }).join(''), b: boldCount * 2 > cur.length, runs: runs, v: voc });
                 cur = [];
             } else cur.push(ch);
         });
@@ -336,6 +419,21 @@
             // l[4] : 1 = ligne justifiée, 2 = cadre décoré (premier mot d'un traité), de hauteur l[5]
             return { y: l[0], x0: l[1], x1: l[2], full: l[4] === 1, frame: l[4] === 2, h: l[4] === 2 ? l[5] : null, words: seq.slice(off + l[3], off + Math.max(l[3], end)) };
         });
+    }
+
+    // Hauteur de la page affichée : le scan est coupé au ras de la dernière ligne alors qu'il garde un blanc au-dessus de la première ;
+    // on prolonge la page pour que le blanc du bas soit au moins égal à celui du haut.
+    function dafHeight(layout) {
+        var top = Infinity, bottom = 0;
+        Object.keys(layout.streams).forEach(function (s) {
+            var st = layout.streams[s];
+            st.lines.forEach(function (l) {
+                var half = (l[4] === 2 ? l[5] : st.p) / 2;
+                top = Math.min(top, l[0] - half);
+                bottom = Math.max(bottom, l[0] + half);
+            });
+        });
+        return top === Infinity ? layout.h : Math.max(layout.h, bottom + Math.max(0, top));
     }
 
     // Les mots qu'un plan montre, en rangs relatifs à son amoud (négatifs : fin de l'amoud précédent ; n et au-delà : début du suivant).
@@ -414,7 +512,8 @@
     }
 
     return {
-        dafTokens: dafTokens, dafLines: dafLines, dafShown: dafShown, dafFallback: dafFallback, dafSlice: dafSlice,
+        vocalWord: vocalWord, countWords: countWords,
+        dafTokens: dafTokens, dafLines: dafLines, dafHeight: dafHeight, dafShown: dafShown, dafFallback: dafFallback, dafSlice: dafSlice,
         tractates: tractates, find: find, rank: rank, amoudLabel: amoudLabel, pageOf: pageOf, hebrewAmoud: hebrewAmoud, dafOf: dafOf,
         chapterAt: chapterAt, chaptersStartingIn: chaptersStartingIn, step: step, isHadran: isHadran, dafYomiTarget: dafYomiTarget, DAF_YOMI: DAF_YOMI, wordAt: wordAt, lookup: lookup, plainLookup: plainLookup, summaryOf: summaryOf, refOf: refOf, sugyotIn: sugyotIn, michnaRefIn: michnaRefIn, talmudOfMishna: talmudOfMishna,
         hebrewNumber: M.hebrewNumber, maskIds: M.maskIds, parseComment: M.parseComment, stripMarks: M.stripMarks, splitLineParts: M.splitLineParts

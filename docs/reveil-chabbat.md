@@ -1,0 +1,35 @@
+# Réveil de Chabbat et de Yom Tov : prototype
+
+Banc d'essai, dans les versions de **débogage** seulement (absent de l'App Store, de TestFlight, de Google Play et du site).
+Écran : Réglages › Lieu et rappels › « Réveil de Chabbat (essai) » (`js/app/wake-alarm.js`).
+
+- iPhone : `ios/App/App/WakeTestPlugin.swift`, sous `#if DEBUG` ; à lancer depuis Xcode 26.1 ou plus récent (AlarmKit).
+  **Product › Scheme › Edit Scheme… › Run › Info › Build Configuration : Debug** (en Release, l'essai est absent), à remettre sur Release ensuite.
+- Android : `android/app/src/debug/` ; `npm run android:debug`.
+- Sonnerie : `scripts/build_wake_sound.js`.
+
+## Grille d'essai
+
+Téléphone verrouillé, posé, sans y toucher. Noter l'heure de début, la durée, le volume ressenti, puis lire le journal.
+
+| N° | Téléphone | Réglage | Question |
+|---|---|---|---|
+| 1 | iPhone | Notifications, 3 sonneries, sonnerie active | Trois fois 29 s, puis le silence ? Assez fort ? |
+| 2 | iPhone | Notifications, mode silencieux | Attendu : muet |
+| 3 | iPhone | Notifications, Concentration « Sommeil » | Attendu : muet |
+| 4 | iPhone, iOS 26 | Alarme système, mode silencieux | **S'arrête-t-elle seule ? Après combien de temps ?** |
+| 5 | iPhone, iOS 26 | Alarme système, app fermée (balayée) | Même durée ? |
+| 6 | Android | 1 min, écran verrouillé | À l'heure, montée progressive, arrêt à 60 s ? |
+| 7 | Android | 1 min, Ne pas déranger | Sonne-t-elle ? |
+| 8 | Android | 10 min, téléphone redémarré puis déverrouillé entre-temps | Sonne-t-elle ? |
+| 9 | Les deux | 8 h, toute une nuit, débranché | À l'heure ? |
+
+## Décision attendue
+
+Si l'essai 4 s'arrête seul au bout d'un temps raisonnable, AlarmKit devient la méthode de l'iPhone sur iOS 26 ; sinon, les notifications en série.
+
+## Avant une vraie version
+
+- Réserver des places au réveil parmi les 64 notifications en attente d'iOS (les Zmanim en prennent 40 et les citations 21).
+- Android : déclarer les services au premier plan dans la Play Console.
+- Points de halakha à soumettre à un rav : la sonnerie programmée d'avance, l'écran qui s'allume.

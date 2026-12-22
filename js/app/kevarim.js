@@ -107,12 +107,15 @@ function toolKevarimInit() {
     kevLoad().then(list => {
         if (!list) { status.textContent = t('tools.kevarim_error'); return null; }
         status.textContent = '';
+        const asked = !!kevPendingId;
         if (kevPendingId) {
             const e = KevarimCore.byId(list, kevPendingId);
             if (e) { kevSelectedId = e.id; kevSelectedKey = e.place ? e.place.key : ''; }
             kevPendingId = '';
         }
         kevRender();
+        // Un maître demandé (bandeau des hilloulot, bibliothèque) : on arrive sur sa fiche, sous la carte.
+        if (asked) requestAnimationFrame(() => { const card = toolEl('tool-kev-fiche').querySelector('.kev-card'); if (card) card.scrollIntoView({ block: 'start' }); });
         return kevLoadLand().then(ok => (typeof countriesLoad === 'function' ? countriesLoad().then(() => ok, () => ok) : ok));
     }).then(ok => {
         if (ok === null || ok === undefined) return;
