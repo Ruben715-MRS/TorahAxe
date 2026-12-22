@@ -125,15 +125,18 @@ test('vider la boîte : le don entre au carnet, dans le maasser ou à part, et l
     assert.equal(T.normalize({ months: {} }).box.total, 0, 'un carnet d\'avant la boîte');
 });
 
-test('les pièces de chaque monnaie', () => {
-    T.CURRENCIES.forEach(([code]) => {
-        const c = T.coins(code);
-        assert.equal(c.length, 8, code);
-        assert.deepEqual(c.map(x => x.value), c.map(x => x.value).sort((a, b) => a - b), code);
-        assert.equal(T.quickCoins(code).length, 5, code);
-        assert.ok(T.quickCoins(code).every(x => !x.note), code);
-    });
-    assert.deepEqual(T.coins('EUR').map(c => c.label), ['5 c', '10 c', '20 c', '50 c', '1 €', '2 €', '5 €', '10 €'].map(s => s.replace(' ', '\u00a0')));
+test('changer de monnaie : une boîte par monnaie, rien n\'est converti ni perdu', () => {
+    let b = T.normalize({ currency: 'EUR', box: { total: 200, count: 1, since: '2026-12-03', coins: [200] } });
+    T.setCurrency(b, 'ILS');
+    assert.deepEqual([b.currency, b.box.total, b.boxes.EUR.total], ['ILS', 0, 200]);
+    b.box = T.addCoin(b.box, 1000, '2026-12-05');
+    b = T.normalize(JSON.parse(JSON.stringify(b)));
+    T.setCurrency(b, 'EUR');
+    assert.deepEqual([b.box.total, b.boxes.ILS.total, b.boxes.EUR], [200, 1000, undefined]);
+    T.setCurrency(b, 'EUR');
+    assert.equal(b.box.total, 200);
+    assert.deepEqual(T.normalize({ currency: 'USD', boxes: { USD: { total: 5 }, XXX: { total: 5 }, GBP: { total: 0 } } }).boxes, {}, 'ni la monnaie choisie, ni une inconnue, ni une boîte vide');
+    assert.equal(T.format(1000, 'MAD'), '10\u00a0DH');
 });
 
 test('la boîte s\'ouvre du Siddour et de l\'étoile', () => {

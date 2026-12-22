@@ -20723,29 +20723,22 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .ts-box-glass { position: relative; box-sizing: border-box; height: 196px; margin: 0 16px; overflow: hidden; border: 4px solid var(--ts-metal); border-width: 0 4px; background: var(--ts-glass); }
 .ts-box-he { position: absolute; inset: 20px 0 auto; font-family: 'Frank Ruhl Libre', 'David Libre', serif; font-size: 44px; line-height: 1; font-weight: 700; text-align: center; color: var(--ts-he); }
 .ts-box-foot { height: 18px; border-radius: 5px; background: var(--ts-metal); }
-.ts-coin, .ts-pile-coin { box-sizing: border-box; padding: 0; border: 0; border-radius: 50%; font-weight: 800; color: #4d3703; white-space: nowrap; }
-.ts-coin { width: 58px; height: 58px; font: inherit; font-size: 15px; font-weight: 800; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .45), inset 0 0 0 3px rgba(0, 0, 0, .12), 0 3px 0 rgba(20, 29, 35, .22); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-.ts-coin:active { transform: translateY(2px); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .45), inset 0 0 0 3px rgba(0, 0, 0, .12), 0 1px 0 rgba(20, 29, 35, .22); }
-.ts-coin:focus-visible { outline: 3px solid var(--primary-blue); outline-offset: 3px; }
+.ts-coin { display: flex; align-items: center; justify-content: center; max-width: 100%; min-height: 48px; padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.ts-coin svg, .ts-pile-coin svg { display: block; width: 100%; height: auto; overflow: visible; font-family: Inter, sans-serif; }
+.ts-coin svg { filter: drop-shadow(0 2px 1px rgba(20, 29, 35, .3)); }
+.ts-coin:active svg { transform: translateY(2px); filter: none; }
+.ts-coin:focus-visible { outline: 3px solid var(--primary-blue); outline-offset: 2px; border-radius: 12px; }
 :root[data-theme="dark"] .ts-coin:focus-visible { outline-color: #9fc0ff; }
-.ts-pile-coin { position: absolute; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 11px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .28); }
-.ts-coin.is-copper, .ts-pile-coin.is-copper { background: #c98a63; color: #41200c; }
-.ts-coin.is-gold, .ts-pile-coin.is-gold { background: #e3bd57; }
-.ts-coin.is-silver, .ts-pile-coin.is-silver { background: #cfd4da; color: #2a2f36; }
-.ts-coin.is-bi, .ts-pile-coin.is-bi { background: radial-gradient(circle, #e4e7eb 0 56%, #d9ae48 58%); color: #2a2f36; }
-.ts-coin.is-ib, .ts-pile-coin.is-ib { background: radial-gradient(circle, #e3bd57 0 56%, #cfd4da 58%); }
-.ts-coin.is-note, .ts-pile-coin.is-note { background: #b9c9c2; color: #1f2f28; }
-.ts-coin.is-note { width: 76px; max-width: 100%; height: 46px; border-radius: 6px; }
-.ts-pile-coin.is-note { width: 42px; height: 26px; border-radius: 4px; }
+.ts-pile-coin { position: absolute; }
 .ts-coins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 8px; place-items: center; }
 .ts-coins.is-quick { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-.ts-coins.is-quick .ts-coin { width: min(100%, 58px); height: auto; aspect-ratio: 1; }
 .ts-box-undo { display: block; min-height: 44px; margin: 0 auto; padding: 0 14px; border: 0; background: none; color: var(--primary-blue); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
 .ts-box-undo[hidden] { display: none; }
 :root[data-theme="dark"] .ts-box-undo { color: #9fc0ff; }
 .ts-coins + .ts-box-undo { margin-top: 12px; }
 .ts-box-undo:disabled, #ts-box-give:disabled { opacity: .4; cursor: default; }
-.ts-box-pin { margin-top: 14px; }
+.ts-box-pin { margin-top: 10px; }
+#ts-box-give + .ui-list { margin-top: 14px; }
 .ts-give { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
 .ts-give-label { margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--text-dark); }
 .ts-give .tool-input { width: 100%; box-sizing: border-box; margin: 0; }

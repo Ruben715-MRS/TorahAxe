@@ -9,9 +9,9 @@
 // Chévet Haké'hati, Min'hat Yits'hak, Beora'h Tsédaka…) sont cités d'après maasser.com, sans avoir été vérifiés dans les livres.
 // À RELIRE PAR UN RAV aussi : mettre une pièce dans la boîte virtuelle avec l'intention de donner engage-t-il comme une promesse (Yoré Dé'a 257:3-4) ? D'où BOX_NOTE (« bli néder »).
 (function (root, factory) {
-    if (typeof module === 'object' && module.exports) module.exports = factory();
-    else root.TsedakaCore = factory();
-}(typeof self !== 'undefined' ? self : this, function () {
+    if (typeof module === 'object' && module.exports) module.exports = factory(require('./tsedakaCoins.js'));
+    else root.TsedakaCore = factory(root.TsedakaCoins);
+}(typeof self !== 'undefined' ? self : this, function (Coins) {
     // Typographie française : insécable avant « : », fine insécable avant « ; ? ! », insécable avant « % » (celles des guillemets sont écrites dans les textes).
     function fr(x) {
         if (typeof x === 'string') return x.replace(/ (:)/g, '\u00a0$1').replace(/ ([;?!])/g, '\u202f$1').replace(/(\d) (%|€)/g, '$1\u00a0$2');
@@ -21,7 +21,8 @@
     }
 
     // --- Le calcul -------------------------------------------------------------------------------------------------------------------------------
-    var CURRENCIES = [['EUR', '€'], ['USD', '$'], ['ILS', '₪'], ['CHF', 'CHF'], ['GBP', '£'], ['CAD', '$ CA']];
+    var CURRENCIES = [['EUR', '€', 'Euro'], ['ILS', '₪', 'Shekel israélien (NIS)'], ['USD', '$', 'Dollar américain'], ['CAD', '$ CA', 'Dollar canadien'], ['GBP', '£', 'Livre sterling'],
+        ['MAD', 'DH', 'Dirham marocain'], ['CHF', 'CHF', 'Franc suisse']];
     var RATES = [10, 20];
 
     var INCOME = fr([
@@ -80,7 +81,8 @@
     function currency(code) { return CURRENCIES.some(function (c) { return c[0] === code; }) ? code : 'EUR'; }
     function format(cents, code) {
         var whole = cents % 100 === 0;
-        return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: currency(code), currencyDisplay: 'narrowSymbol', minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 }).format(cents / 100);
+        var text = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: currency(code), currencyDisplay: 'narrowSymbol', minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 }).format(cents / 100);
+        return text.replace('MAD', 'DH');   // comme on l'écrit au Maroc
     }
     // La valeur d'un champ de saisie : « 1234,5 », sans symbole ; vide pour zéro.
     function inputValue(cents) { return cents ? (cents % 100 ? (cents / 100).toFixed(2).replace('.', ',') : String(cents / 100)) : ''; }
@@ -126,7 +128,7 @@
     function normalize(raw) {
         var r = raw && typeof raw === 'object' ? raw : {}, months = {};
         Object.keys(r.months && typeof r.months === 'object' ? r.months : {}).forEach(function (k) { if (/^\d{4}-(0[1-9]|1[0-2])$/.test(k)) months[k] = normalizeMonth(r.months[k]); });
-        return { v: 1, currency: currency(r.currency), rate: r.rate === 20 ? 20 : 10, months: months, box: normalizeBox(r.box) };
+        return { v: 1, currency: currency(r.currency), rate: r.rate === 20 ? 20 : 10, months: months, box: normalizeBox(r.box), boxes: normalizeBoxes(r.boxes, currency(r.currency)) };
     }
     function isEmpty(m) { return !m || (!Object.keys(m.in).length && !Object.keys(m.out).length && !m.gifts.length); }
     function monthOf(book, key) { return book.months[key] || normalizeMonth({ rate: book.rate }); }
@@ -149,25 +151,27 @@
     // { total: centimes, count: pièces mises, since: jour de la première, coins: les dernières pièces (celles que l'on dessine et que l'on peut reprendre) }.
     // Rien de la boîte ne compte dans le maasser tant que l'argent n'est pas donné (giveBox).
     var BOX_SHOWN = 56;
-    // Par monnaie : l'unité des petites pièces et son nom, le symbole, puis [valeur, matière] ; « bi » et « ib » : deux métaux, « note » : un billet.
-    var COINS = {
-        EUR: { minor: 'c', name: 'centimes', symbol: '€', list: [[5, 'copper'], [10, 'gold'], [20, 'gold'], [50, 'gold'], [100, 'bi'], [200, 'ib'], [500, 'note'], [1000, 'note']] },
-        USD: { minor: '¢', name: 'cents', symbol: '$', list: [[5, 'silver'], [10, 'silver'], [25, 'silver'], [50, 'silver'], [100, 'gold'], [500, 'note'], [1000, 'note'], [2000, 'note']] },
-        ILS: { minor: 'ag', name: 'agorot', symbol: '₪', list: [[10, 'gold'], [50, 'gold'], [100, 'silver'], [200, 'silver'], [500, 'silver'], [1000, 'ib'], [2000, 'note'], [5000, 'note']] },
-        CHF: { minor: 'ct', name: 'centimes', symbol: 'Fr', list: [[5, 'gold'], [10, 'silver'], [20, 'silver'], [50, 'silver'], [100, 'silver'], [200, 'silver'], [500, 'silver'], [1000, 'note']] },
-        GBP: { minor: 'p', name: 'pence', symbol: '£', list: [[5, 'silver'], [10, 'silver'], [20, 'silver'], [50, 'silver'], [100, 'bi'], [200, 'ib'], [500, 'note'], [1000, 'note']] },
-        CAD: { minor: '¢', name: 'cents', symbol: '$', list: [[5, 'silver'], [10, 'silver'], [25, 'silver'], [100, 'gold'], [200, 'ib'], [500, 'note'], [1000, 'note'], [2000, 'note']] }
-    };
-    // Les pièces d'une monnaie : { value, metal, label (« 10 c »), name (« 10 centimes »), note }.
+    // Les pièces d'une monnaie (js/tsedakaCoins.js), avec leur nom lu à voix haute ; `quickCoins` : les cinq de la feuille du Siddour.
     function coins(code) {
-        var set = COINS[currency(code)];
-        return set.list.map(function (c) {
-            var major = c[0] >= 100;
-            return { value: c[0], metal: c[1], note: c[1] === 'note', label: (major ? c[0] / 100 + '\u00a0' + set.symbol : c[0] + '\u00a0' + set.minor), name: major ? format(c[0], code) : c[0] + '\u00a0' + set.name };
-        });
+        var cur = currency(code);
+        return Coins.list(cur).map(function (c) { c.name = c.value >= 100 ? format(c.value, cur) : c.value + '\u00a0' + c.minorName; return c; });
     }
-    // Pour la feuille du Siddour : les cinq plus grosses pièces, sans billet.
-    function quickCoins(code) { return coins(code).filter(function (c) { return !c.note; }).slice(-5); }
+    function quickCoins(code) { var q = Coins.quick(currency(code)); return coins(code).filter(function (c) { return q.indexOf(c.value) >= 0; }); }
+    // Une boîte par monnaie : des pièces ne changent pas de valeur parce qu'on change de monnaie. `box` est celle de la monnaie choisie, `boxes` garde les autres.
+    function setCurrency(book, code) {
+        var next = currency(code);
+        if (next === book.currency) return book;
+        if (book.box.total) book.boxes[book.currency] = book.box;
+        book.currency = next;
+        book.box = book.boxes[next] || emptyBox();
+        delete book.boxes[next];
+        return book;
+    }
+    function normalizeBoxes(raw, current) {
+        var out = {};
+        CURRENCIES.forEach(function (c) { var b = c[0] !== current && raw && typeof raw === 'object' ? normalizeBox(raw[c[0]]) : null; if (b && b.total) out[c[0]] = b; });
+        return out;
+    }
     function emptyBox() { return { total: 0, count: 0, since: '', coins: [] }; }
     function normalizeBox(raw) {
         var b = raw && typeof raw === 'object' ? raw : {};
@@ -303,6 +307,6 @@
         fr: fr, CURRENCIES: CURRENCIES, RATES: RATES, INCOME: INCOME, COSTS: COSTS, HOME: HOME, parseAmount: parseAmount, format: format, inputValue: inputValue, compute: compute,
         monthKey: monthKey, shiftMonth: shiftMonth, monthLabel: monthLabel, normalize: normalize, normalizeMonth: normalizeMonth, isEmpty: isEmpty, monthOf: monthOf,
         previousFilled: previousFilled, copyFrom: copyFrom, summary: summary,
-        BOX_SHOWN: BOX_SHOWN, BOX_NOTE: BOX_NOTE, coins: coins, quickCoins: quickCoins, normalizeBox: normalizeBox, addCoin: addCoin, takeCoin: takeCoin, change: change, giveBox: giveBox, QUESTIONS: QUESTIONS, INTRO: INTRO, DEGREES: DEGREES, CARDS: CARDS, TEXTS: TEXTS
+        BOX_SHOWN: BOX_SHOWN, BOX_NOTE: BOX_NOTE, setCurrency: setCurrency, coins: coins, quickCoins: quickCoins, normalizeBox: normalizeBox, addCoin: addCoin, takeCoin: takeCoin, change: change, giveBox: giveBox, QUESTIONS: QUESTIONS, INTRO: INTRO, DEGREES: DEGREES, CARDS: CARDS, TEXTS: TEXTS
     };
 }));

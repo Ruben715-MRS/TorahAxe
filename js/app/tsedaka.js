@@ -66,16 +66,37 @@ function tsGo(tab) {
 }
 
 // --- Ma boîte --------------------------------------------------------------------------------------------------------------------------------------
-function tsCoinFace(el, coin) {
-    el.classList.add('is-' + coin.metal);
-    el.textContent = coin.label;
+// Le dessin de la pièce (js/tsedakaCoins.js), posé forme par forme.
+function tsCoinFace(el, coin, width) {
+    const NS = 'http://www.w3.org/2000/svg', art = TsedakaCoins.draw(coin);
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + art.box.join(' '));
+    svg.setAttribute('aria-hidden', 'true');
+    art.nodes.forEach(([tag, attrs, text]) => {
+        const e = document.createElementNS(NS, tag);
+        Object.keys(attrs).forEach(k => { if (attrs[k] !== undefined) e.setAttribute(k, attrs[k]); });
+        if (text) e.textContent = text;
+        svg.appendChild(e);
+    });
+    el.style.width = Math.round(width) + 'px';
+    el.appendChild(svg);
     return el;
+}
+// Le réglage de la monnaie, dans « Ma boîte » et dans « Calcul ».
+function tsCurrencyList() {
+    const list = uiList(), others = Object.keys(tsBook.boxes).map(c => TsedakaCore.format(tsBook.boxes[c].total, c) + (/^(USD|CAD)$/.test(c) ? ' (' + c + ')' : ''));
+    list.appendChild(uiSelectRow({
+        id: 'ts-currency', title: 'Monnaie', sub: others.length ? 'Gardé dans vos autres boîtes\u00a0: ' + others.join(', ') : '',
+        options: TsedakaCore.CURRENCIES.map(c => [c[0], c[2]]), value: tsBook.currency,
+        onChange: v => { TsedakaCore.setCurrency(tsBook, v); tsSave(); tsRender(); const s = document.getElementById('ts-currency'); if (s) s.focus({ preventScroll: true }); }
+    }));
+    return list;
 }
 // Les pièces à toucher ; `onAdd(pièce)` après chaque ajout. La vibration partout, le son seulement dans la boîte (pas pendant la prière).
 function tsCoinGrid(coins, onAdd) {
     const grid = uiNode('div', 'ts-coins');
     coins.forEach(coin => {
-        const b = tsCoinFace(uiNode('button', 'ts-coin'), coin);
+        const b = tsCoinFace(uiNode('button', 'ts-coin'), coin, coin.width);
         b.type = 'button';
         b.setAttribute('aria-label', 'Mettre ' + coin.name + ' dans la boîte');
         b.onclick = () => {
@@ -103,9 +124,9 @@ function tsDrawPile(pile, dropLast) {
     toolClear(pile);
     const box = tsBook.box, known = TsedakaCore.coins(tsBook.currency);
     box.coins.forEach((value, i) => {
-        const coin = known.find(c => c.value === value) || { metal: 'silver', label: '' };   // une pièce d'une autre monnaie, choisie avant
+        const coin = known.find(c => c.value === value) || { metal: 'silver', label: '', width: 54 };   // une pièce retirée de la liste depuis
         const slot = (box.count - box.coins.length + i) % TsedakaCore.BOX_SHOWN, row = Math.floor(slot / 7);
-        const el = tsCoinFace(uiNode('span', 'ts-pile-coin' + (dropLast && i === box.coins.length - 1 ? ' is-new' : '')), coin);
+        const el = tsCoinFace(uiNode('span', 'ts-pile-coin' + (dropLast && i === box.coins.length - 1 ? ' is-new' : '')), coin, coin.width * (coin.note ? 0.55 : 0.62));
         el.style.left = (4 + (slot % 7) * 31 + (row % 2) * 5) + 'px';
         el.style.bottom = (5 + row * 20 + (slot * 5) % 4) + 'px';
         pile.appendChild(el);
@@ -143,6 +164,7 @@ function tsRenderBox(body) {
     undo.onclick = () => { tsUndoCoin(); update(false); };
     give.onclick = () => { tsGiving = true; tsRender(); const s = document.getElementById(TS_SCREEN); if (s) s.scrollTop = 0; };
     body.append(sum, box, tsCoinGrid(TsedakaCore.coins(tsBook.currency), () => { update(true); if (typeof playCoinSound === 'function') playCoinSound(); }), undo, give);
+    body.appendChild(tsCurrencyList());
     // L'accès rapide : le raccourci « Tsédaka » de l'étoile ouvre cet écran.
     const pin = uiNode('div', 'ts-box-pin');
     pin.id = 'ts-box-pin';
@@ -350,11 +372,7 @@ function tsRenderCalc(body) {
     body.appendChild(result);
     tsUpdateResult();
 
-    const more = uiList();
-    more.appendChild(uiSelectRow({
-        id: 'ts-currency', title: 'Monnaie', options: TsedakaCore.CURRENCIES.map(c => [c[0], c[0] === c[1] ? c[0] : c[1] + ' · ' + c[0]]), value: tsBook.currency,
-        onChange: v => { tsBook.currency = v; tsSave(); tsRender(); }
-    }));
+    const more = tsCurrencyList();
     const clear = uiNode('button', 'ui-row is-action');
     clear.type = 'button';
     clear.id = 'ts-clear';
