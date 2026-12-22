@@ -20527,6 +20527,9 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .dd-hide-ref.dd-hide-root.dd-hide-gem .lex-foot, .dd-hide-origin.dd-hide-root.dd-hide-heb .lex-foot { display: none; }
 /* Les sous-titres des interrupteurs des dictionnaires tiennent parfois sur deux lignes : un peu d'air avant le filet. */
 #tool-lexicon-display .reader-switch, #tool-gemara-display .reader-switch, #tool-glossary-display .reader-switch { flex: none; padding: 9px 0; }
+/* « Tout afficher » / « Tout masquer » : deux boutons de même largeur. */
+.dd-actions { display: flex; flex: none; gap: 10px; }
+.dd-actions > button { flex: 1 1 0; min-width: 0; }
 
 /* Affichage compact (plus aucun élément de fiche affiché, js/app/dict-display.js) : une ligne par mot, le sens à gauche et le mot hébreu ou araméen à droite, comme les
    suggestions pendant la frappe. Seules les fiches de mots sont concernées (pas les abréviations ni les sages, qui ont d'autres contenus). */

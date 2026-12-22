@@ -45,3 +45,11 @@ test('les clés inconnues sont ignorées, et une clé ajoutée plus tard est aff
     assert.deepStrictEqual(D.parse('{"pos":false}', KEYS.concat('nouvelle')), { train: true, pos: false, level: true, ref: true, nouvelle: true });
     assert.strictEqual(D.serialize(D.defaults(KEYS), KEYS), '{}');
 });
+
+test('« Tout masquer » : chaque clé est cachée, l\'affichage devient compact et se relit tel quel', () => {
+    const keys = ['filters', 'translit', 'pos'];
+    const state = D.none(keys);
+    assert.deepStrictEqual(D.hiddenKeys(state, keys), keys);
+    assert.strictEqual(D.isCompact(state, ['translit', 'pos']), true);
+    assert.deepStrictEqual(D.parse(D.serialize(state, keys), keys), state);
+});

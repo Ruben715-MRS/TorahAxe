@@ -18,6 +18,13 @@
         return state;
     }
 
+    // Tout caché : { clé: false }.
+    function none(keys) {
+        var state = {};
+        keys.forEach(function (k) { state[k] = false; });
+        return state;
+    }
+
     // Les réglages gardés (texte JSON, ou rien) → { clé: vrai (affiché) ou faux (caché) } pour les seules `keys` connues.
     function parse(raw, keys) {
         var state = defaults(keys);
@@ -46,5 +53,5 @@
         return JSON.stringify(out);
     }
 
-    return { defaults: defaults, parse: parse, hiddenKeys: hiddenKeys, isCompact: isCompact, serialize: serialize };
+    return { defaults: defaults, none: none, parse: parse, hiddenKeys: hiddenKeys, isCompact: isCompact, serialize: serialize };
 });
