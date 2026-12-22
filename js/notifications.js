@@ -38,6 +38,10 @@
                 return list ? core.plan(s, list, now).map(function (x) { var d = core.describe(x, function (k, p) { return t(k, p); }); return { at: x.at, id: x.id, title: d.title, body: d.body }; }) : [];
             }, function () { return []; });
         },
+        // Le réveil de Chabbat et de Yom Tov (js/wakeAlarmCore.js). `wakePlugin` : la vraie alarme d'Android ; null sur iPhone, où ce sont des notifications.
+        wakeCore: function () { return root.WakeAlarmCore; },
+        wake: function () { try { return JSON.parse(root.localStorage.getItem('torahaxe_wake_alarm_v1') || 'null'); } catch (e) { return null; } },
+        wakePlugin: function () { var c = root.Capacitor; return c && c.Plugins && c.Plugins.WakeAlarm ? c.Plugins.WakeAlarm : null; },
         tr: function (key, params) { return t(key, params); },   // t : constante globale de js/i18n.js (pas une propriété de window)
         now: function () { return Date.now(); },
         locale: 'fr'
@@ -49,6 +53,11 @@
     var ID_SPAN = 1000;
     var QUOTE_ID_BASE = ID_BASE + ID_SPAN;   // les rappels de citation : QUOTE_ID_BASE … + QUOTE_ID_SPAN - 1
     var QUOTE_ID_SPAN = 100;
+    var WAKE_ID_BASE = QUOTE_ID_BASE + QUOTE_ID_SPAN;   // le réveil de Chabbat : WAKE_ID_BASE … + WAKE_ID_SPAN - 1
+    var WAKE_ID_SPAN = 100;
+    var WAKE_TEST_ID = WAKE_ID_BASE + WAKE_ID_SPAN - 1;
+    var WAKE_SOUND = 'reveil.wav';
+    var IOS_MAX = 63;            // iOS garde 64 notifications en attente ; une place reste libre pour un rappel d'essai
     var HORIZON_DAYS = 7;
     var HANOUKA_HORIZON_DAYS = 10;
     var chain = Promise.resolve();   // les programmations se suivent : jamais deux à la fois
@@ -74,8 +83,52 @@
 
     function pendingOurs(p) {
         return p.getPending().then(function (r) {
-            return (r.notifications || []).filter(function (n) { return n.id >= ID_BASE && n.id < QUOTE_ID_BASE + QUOTE_ID_SPAN; }).map(function (n) { return { id: n.id }; });
+            return (r.notifications || []).filter(function (n) { return n.id >= ID_BASE && n.id < WAKE_TEST_ID; }).map(function (n) { return { id: n.id }; });
         });
+    }
+
+    // Une sonnerie de l'iPhone : notification « urgente » (elle passe outre une Concentration, si l'utilisateur l'autorise), son de 29 s qui s'arrête seul.
+    function ringNote(at, title, body) {
+        return { title: title, body: body, sound: WAKE_SOUND, interruptionLevel: 'timeSensitive', schedule: { at: new Date(at), allowWhileIdle: true }, extra: { route: 'wake' } };
+    }
+
+    // Le réveil de Chabbat et de Yom Tov : { alarms, seconds, notes }. `notes` : les notifications (la vérification de la veille et, sur iPhone, les sonneries).
+    function wakePlan(place, israel) {
+        var core = deps.wakeCore ? deps.wakeCore() : null;
+        if (!core || !place) return { alarms: [], seconds: 60, notes: [] };
+        var s = core.normalize(deps.wake());
+        var plan = core.plan(s, place, deps.opts(), deps.now(), israel);
+        var android = !!deps.wakePlugin();
+        var notes = plan.checks.map(function (c) {
+            return {
+                title: deps.tr('wake.check_title', { hours: core.hours(c.alarms, place, deps.locale) }), body: deps.tr(android ? 'wake.check_body_android' : 'wake.check_body_ios'),
+                schedule: { at: new Date(c.at), allowWhileIdle: true }, extra: { route: 'wake' }
+            };
+        });
+        if (!android) {
+            core.rings(plan.alarms, s.rings).forEach(function (r) { notes.push(ringNote(r.at, deps.tr('wake.ring_' + r.kind), deps.tr('wake.ring_body', { n: r.n, total: s.rings }))); });
+        }
+        return { alarms: plan.alarms, seconds: core.ANDROID_SECONDS[s.rings - 1], notes: notes };
+    }
+
+    // Android : toutes les alarmes d'un coup (la liste remplace la précédente ; vide, elle les retire). Un échec ne bloque pas les autres rappels.
+    function setAndroidAlarms(wake) {
+        var w = deps.wakePlugin ? deps.wakePlugin() : null;
+        if (!w) return Promise.resolve();
+        return w.set({ alarms: wake.alarms.map(function (a) { return { at: a.at, seconds: wake.seconds }; }) }).catch(function () {});
+    }
+
+    // « Essayer la sonnerie », dans `seconds` secondes : le temps de verrouiller le téléphone. Une seule sonnerie.
+    function testWake(seconds) {
+        var p = deps.plugin();
+        if (!p) return Promise.resolve(false);
+        var at = deps.now() + seconds * 1000;
+        var w = deps.wakePlugin();
+        if (w) return w.test({ at: at, seconds: 30 }).then(function (r) { return !!r.ok; }).catch(function () { return false; });
+        return p.requestPermissions().then(function (r) {
+            if (r.display !== 'granted') return false;
+            return p.schedule({ notifications: [Object.assign({ id: WAKE_TEST_ID }, ringNote(at, deps.tr('wake.test_title'), deps.tr('wake.test_body')))] }).then(function () { return true; });
+        }).catch(function () { return false; });
     }
 
     function run() {
@@ -98,13 +151,16 @@
         var dates = deps.datesCore ? deps.datesCore() : null;
         var rite = deps.rite ? deps.rite() : 'sefarade';
         var personalItems = dates && place && deps.dates ? dates.plan(deps.dates(), place, deps.opts(), deps.now(), HORIZON_DAYS, rite, israelNow) : [];
-        var items = zmanimItems.concat(personalItems).sort(function (a, b) { return a.at - b.at; }).slice(0, core.MAX_PENDING);
+        var allItems = zmanimItems.concat(personalItems).sort(function (a, b) { return a.at - b.at; });
+        var wake = wakePlan(place, israelNow);
         var term = deps.tr(rite === 'ashkenaze' ? 'dates.term_yahrzeit' : 'dates.term_hazkara');
         var quoteP = deps.quoteItems ? deps.quoteItems(deps.now()) : Promise.resolve([]);
-        return Promise.all([pendingOurs(p), quoteP]).then(function (r) {
-            var old = r[0], quotes = r[1] || [];
+        return Promise.all([pendingOurs(p), quoteP, setAndroidAlarms(wake)]).then(function (r) {
+            var old = r[0], quotes = (r[1] || []).slice(0, QUOTE_ID_SPAN);
+            // Le réveil passe avant tout le reste : les rappels se partagent les places qu'il laisse.
+            var items = allItems.slice(0, Math.max(0, Math.min(core.MAX_PENDING, IOS_MAX - wake.notes.length - quotes.length)));
             return Promise.resolve(old.length ? p.cancel({ notifications: old }) : null).then(function () {
-                if (!items.length && !quotes.length) return 0;
+                if (!items.length && !quotes.length && !wake.notes.length) return 0;
                 return permission().then(function (state) {
                     if (state !== 'granted') return 0;
                     var list = items.map(function (item, i) {
@@ -116,9 +172,10 @@
                         else if (item.kind === 'personal') n.extra = { route: 'dates' };
                         return n;
                     });
-                    quotes.slice(0, QUOTE_ID_SPAN).forEach(function (q, i) {
+                    quotes.forEach(function (q, i) {
                         list.push({ id: QUOTE_ID_BASE + i, title: q.title, body: q.body, schedule: { at: new Date(q.at), allowWhileIdle: true }, extra: { route: 'quote', id: q.id } });
                     });
+                    wake.notes.forEach(function (n, i) { list.push(Object.assign({ id: WAKE_ID_BASE + i }, n)); });
                     return p.schedule({ notifications: list }).then(function () { return list.length; });
                 });
             });
@@ -154,5 +211,5 @@
         }).catch(function () { return false; });
     }
 
-    return { ID_BASE: ID_BASE, isSupported: isSupported, permission: permission, enableZmanim: enableZmanim, scheduleZmanim: scheduleZmanim, onOpen: onOpen, sendTest: sendTest };
+    return { ID_BASE: ID_BASE, isSupported: isSupported, permission: permission, enableZmanim: enableZmanim, scheduleZmanim: scheduleZmanim, onOpen: onOpen, sendTest: sendTest, testWake: testWake };
 }));

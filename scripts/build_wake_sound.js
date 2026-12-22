@@ -1,8 +1,8 @@
-// Fabrique la sonnerie du réveil de Chabbat (prototype) : une ritournelle de quatre notes, sans droits d'auteur à gérer.
+// Fabrique la sonnerie du réveil de Chabbat : une ritournelle de quatre notes, sans droits d'auteur à gérer.
 //   node scripts/build_wake_sound.js
 // 29 s et en PCM : iOS remplace par le son du système tout son de notification de 30 s ou plus, et ne lit pas le MP3.
 //  - iPhone : le son monte pendant les 10 premières secondes (iOS ne permet pas de régler le volume d'une notification) ;
-//  - Android : volume constant, car le fichier tourne en boucle ; c'est WakeTestService qui fait la montée.
+//  - Android : volume constant, car le fichier tourne en boucle ; c'est WakeAlarmService qui fait la montée.
 // Des harmoniques entre 2 et 4 kHz, où l'oreille est la plus sensible : le son porte plus, à volume de téléphone égal.
 const fs = require('fs');
 const path = require('path');
@@ -40,7 +40,7 @@ function build(rampSeconds) {
 }
 
 const ROOT = path.join(__dirname, '..');
-[['ios/App/App/reveil.wav', 10], ['android/app/src/debug/res/raw/reveil.wav', 0]].forEach(([file, ramp]) => {
+[['ios/App/App/reveil.wav', 10], ['android/app/src/main/res/raw/reveil.wav', 0]].forEach(([file, ramp]) => {
     const dest = path.join(ROOT, file);
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     fs.writeFileSync(dest, build(ramp));

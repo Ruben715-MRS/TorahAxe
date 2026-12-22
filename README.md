@@ -34,6 +34,11 @@ Pessah, Chavouot, Souccot, Chémini Atséret et Sim'hat Torah ont leur office en
 
 Réglages › « Rappel de citation » (app iPhone seulement) : une à trois heures par jour, à chacune une notification locale avec une citation (la première heure : la citation du jour, celle de la carte et du widget ; les suivantes : d'autres citations du fil du jour). Éteint au départ ; la fenêtre d'autorisation d'iOS n'apparaît qu'à l'activation, et un refus recoupe le rappel. Toucher la notification ouvre la fiche de la citation. Calcul : `js/quoteReminderCore.js` (testé) ; programmation, avec les autres rappels et dans leur propre plage d'identifiants (7341000…) : `js/notifications.js` ; écran : `js/app/quote-reminder.js`. 7 jours au plus sont programmés (21 notifications), renouvelés à chaque ouverture de l'app ; avec les 40 des Zmanim, on reste sous les 64 d'iOS.
 
+## Réveil de Chabbat et de Yom Tov
+
+Réglages › Lieu et rappels (app seulement) : un réveil avant Chaharit et un avant Min'ha, qui s'arrêtent seuls. Calcul : `js/wakeAlarmCore.js` ; programmation : `js/notifications.js`
+(identifiants 7341100…, prioritaires sur les autres rappels dans les 64 places d'iOS) ; écran : `js/app/wake-alarm.js`. Essais, choix techniques et reste à vérifier : `docs/reveil-chabbat.md`.
+
 ## Widgets de l'iPhone et de l'iPad (WidgetKit)
 
 Une extension WidgetKit, `ios/App/TorahAxeWidgets` (Swift, SwiftUI), pour iOS 18 et suivants, comme l'app (version minimale : iOS 18.0).

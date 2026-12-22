@@ -29,6 +29,9 @@ npm run android:bundle        # android/app/build/outputs/bundle/release/app-rel
 | `Compass` | `android/app/src/main/java/com/torahaxe/app/CompassPlugin.java` | `CompassPlugin.swift` (capteur de rotation, cap magnétique) |
 | `CalendarExport` | `android/app/src/main/java/com/torahaxe/app/CalendarExportPlugin.java` | `CalendarExportPlugin.swift` (calendrier local « TorahAxe ») |
 
+`WakeAlarm` (réveil de Chabbat, `WakeAlarmPlugin.java`) n'existe que sur Android : sur iPhone, ce sont des notifications. À l'envoi du bundle, la Play Console
+demandera de **déclarer le service au premier plan « mediaPlayback »** (il joue la sonnerie du réveil choisi par l'utilisateur, 2 minutes au plus).
+
 Pas encore d'équivalent Android pour `WidgetBridge` (widgets) ni pour les Live Activities : le JS ignore un plugin absent.
 
 ## Signature (une seule fois)
