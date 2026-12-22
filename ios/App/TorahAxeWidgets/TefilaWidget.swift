@@ -40,7 +40,7 @@ struct TefilaDisplay {
             name = t.name; caption = "Après-coup · jusqu'à \(l?.label ?? t.endLabel)"; prefix = "Reste"; time = l?.time ?? t.endTime
             from = t.endDate; until = l?.endDate ?? t.endDate; late = true
         case .waiting(let t):
-            name = t.name; caption = "Début de \(t.name)"; prefix = "Dans"; time = t.startTime
+            name = t.name; caption = "Début \(t.ofName)"; prefix = "Dans"; time = t.startTime
             from = t.startDate.addingTimeInterval(-1800); until = t.startDate; late = false
         }
     }
@@ -130,12 +130,11 @@ struct TefilaPriorityRectangular: View {
     private var remaining: TimeInterval { prayer.endDate.timeIntervalSince(date) }
     private var counting: Bool { !waiting && remaining <= 3600 && remaining > 0 }
     private var urgent: Bool { counting && remaining <= 600 }
-    private var range: ClosedRange<Date> { max(prayer.startDate, prayer.endDate.addingTimeInterval(-3600))...prayer.endDate }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(spacing: 3) {
-                Text(waiting ? "\(prayer.name) dès" : "Fin \(prayer.name)")
+                Text(waiting ? "\(prayer.name) dès" : "Fin \(prayer.ofName)")
                     .font(.caption.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
                 Spacer(minLength: 0)
                 if counting { Text(prayer.endTime).font(.caption.weight(.semibold).monospacedDigit()) }
@@ -143,17 +142,17 @@ struct TefilaPriorityRectangular: View {
             HStack(spacing: 4) {
                 if counting {
                     if urgent { Image(systemName: "exclamationmark.circle").font(.caption.weight(.bold)) }
-                    Group {
-                        Text(.currentDate, format: .timer(countingDownIn: range.lowerBound..<range.upperBound,
-                            showsHours: false, maxPrecision: urgent ? .seconds(1) : .seconds(60)))
-                    }
-                    .font(.title2.weight(.bold).monospacedDigit()).lineLimit(1).minimumScaleFactor(0.6)
-                    .fixedSize(horizontal: true, vertical: false)
-                    ProgressView(timerInterval: range, countsDown: true) { EmptyView() } currentValueLabel: { EmptyView() }
-                        .progressViewStyle(.linear)
+                    // Seul dans sa ligne : un texte animé par iOS prend toute la largeur. Garder Text(_:style:) : avec
+                    // Text(.currentDate, format: .timer(…)), .fixedSize et une jauge, le rectangle restait gris (contenu jamais affiché)
+                    // sur un iPhone pendant la dernière heure d'Arvit, alors que la phase d'attente (.relative) s'affichait.
+                    Text(prayer.endDate, style: .timer)
+                        .font(.title2.weight(.bold).monospacedDigit()).lineLimit(1).minimumScaleFactor(0.6)
+                        .multilineTextAlignment(.leading)
                 } else {
+                    // L'heure garde sa largeur : sans cela, « dans 47 min 52 s » la réduisait à « 0… ».
                     Text(waiting ? prayer.startTime : prayer.endTime)
                         .font(.title2.weight(.bold).monospacedDigit())
+                        .lineLimit(1).fixedSize().layoutPriority(1)
                     if waiting {
                         (Text("dans ") + Text(prayer.startDate, style: .relative))
                             .font(.caption2).lineLimit(2).minimumScaleFactor(0.7)
@@ -167,7 +166,7 @@ struct TefilaPriorityRectangular: View {
                     Spacer(minLength: 0)
                     Text(prayer.endTime)
                 } else if let following {
-                    Text("Puis \(following.name)")
+                    Text("Puis fin \(following.ofName)")
                     Spacer(minLength: 0)
                     Text(following.endTime)
                 }

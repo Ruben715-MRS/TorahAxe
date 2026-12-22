@@ -15,7 +15,7 @@ test('les horaires de Marseille, le 19 novembre 2026, arrondis comme dans l\'app
     const mis = r.zmanim.find(z => z.key === 'misheyakir' && Z.civilDateOf('Europe/Paris', z.at).day === 19);
     assert.ok(mis && mis.label === 'Talit & Téfilines', 'Talit & Téfilines figure dans la liste');
     assert.ok(mis.at > r.zmanim.find(z => z.key === 'alot').at && mis.at < r.zmanim.find(z => z.key === 'netz').at);
-    assert.ok(times.includes('tzeit 17:49'));
+    assert.ok(times.includes('tzeit 17:48'));
     // le minuit halakhique tombe après minuit civil : il appartient à la liste, trié à sa place
     assert.ok(r.zmanim.some(z => z.key === 'chatzotLayla' && z.time === '00:24'));
     for (let i = 1; i < r.zmanim.length; i++) assert.ok(r.zmanim[i - 1].at <= r.zmanim[i].at);
@@ -316,4 +316,20 @@ test('studyOf : les études quotidiennes de cyclesOf (Rambam, Tanya, Houmach, \
     assert.strictEqual(out.houmach, undefined);
     assert.strictEqual(out.inconnu, undefined);
     assert.strictEqual(W.studyOf(740000, {}, text).rambam, undefined);
+});
+
+test('Widget « À venir » : le calendrier s\'ouvre sur la fête ou le jeûne en cours, sinon le prochain, même l\'année suivante', () => {
+    const HC = require('../js/hebrewCalendarCore.js');
+    const at = (y, m, d) => W.nextInCalendar(HC.fixedOfGregorian(y, m, d), false);
+    assert.deepStrictEqual(at(2026, 12, 22), { id: 'tubichvat', year: 5787 });
+    assert.deepStrictEqual(at(2026, 12, 20), { id: 'tevet10', year: 5787 });
+    assert.deepStrictEqual(at(2026, 12, 8), { id: 'hanouka', year: 5787 });
+    assert.deepStrictEqual(at(2027, 9, 25), { id: 'rosh', year: 5788 });
+});
+
+test('Widget : les Téhilim suivent le découpage choisi (par semaine)', () => {
+    const HC = require('../js/hebrewCalendarCore.js');
+    const text = { dafSiyum: () => '', tehilimDay: () => 'mois', tehilimWeekday: wd => 'jour ' + wd };
+    const out = W.studyOf(HC.fixedOfGregorian(2026, 12, 22), { tehilimPlan: 'week' }, text);
+    assert.deepStrictEqual(out.tehilim, { text: '51–72', sub: 'jour 2' });
 });

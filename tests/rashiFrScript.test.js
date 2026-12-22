@@ -61,8 +61,19 @@ test('mergeBook : garde l\'existant, remplit les trous, null pour un chapitre no
 });
 
 test('le fichier français existant garde la mention « traduction automatique non relue » (on ne la retire pas sans relecture humaine)', () => {
-    for (const b of ['genesis', 'exode', 'levitique', 'nombres', 'deuteronome']) {
+    for (const b of ['genesis', 'exode', 'levitique', 'nombres', 'deuteronome', 'psaumes']) {
         const f = path.join(__dirname, '..', 'data', 'tanakh', 'rashi-fr-' + b + '.json');
         if (fs.existsSync(f)) assert.match(JSON.parse(fs.readFileSync(f, 'utf8')).source, /traduction automatique non relue/);
     }
+});
+
+test('les Psaumes français sont complets, alignés sur l\'hébreu, avec les mêmes balises <b>', () => {
+    const read = (f) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'tanakh', f), 'utf8'));
+    const he = read('rashi-psaumes.json'), fr = read('rashi-fr-psaumes.json');
+    assert.strictEqual(fr.complete, true);
+    R.flatten(he).forEach(x => {
+        const t = fr.chapters[x.c - 1][x.v - 1][x.i];
+        assert.ok(t, x.c + ':' + x.v + ':' + x.i);
+        assert.strictEqual((t.match(/<b>/g) || []).length, (x.he.match(/<b>/g) || []).length, x.c + ':' + x.v + ':' + x.i);
+    });
 });

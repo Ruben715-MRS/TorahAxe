@@ -55,7 +55,7 @@ const HOME_ENTRIES = {
     kevarim: { he: 'קברים', fr: 'Tombeaux', desc: 'Les kevarim et hilloulot de 250 grands maîtres, sur un planisphère', kw: 'tombeau tombe kever kevarim hilloula tsadik tsadikim carte pèlerinage cimetière', ex: { kind: 'art', art: 'world', q: '250 maîtres' }, run: homeTool('kevarim') },
     letters: { he: 'אלף־בית', fr: 'Lire l\'hébreu', desc: 'Apprendre à lire pas à pas : l\'alphabet, les lettres qui se ressemblent, les voyelles, les premiers mots, l\'écriture Rachi', kw: 'rachi rashi écriture alphabet voyelles nekoudot nikoud kamats patah syllabes mots lettres alef bet lire lecture hébreu apprendre débutant néophyte débuter transcription prononciation lettres finales rachi écriture', ex: { kind: 'word', he: 'א ב ג', q: 'Alef, bet, guimel…' }, run: homeTool('letters') },
     lexicon: { he: 'עברית', fr: 'Hébreu', desc: '8 000 mots de la Bible, dans les deux sens, avec leur racine', kw: 'dictionnaire français hébreu vocabulaire racine', ex: { kind: 'word', he: 'מֶלֶךְ', q: 'roi · racine מ־ל־ך' }, run: homeTool('lexicon') },
-    glossary: { he: 'מילון', fr: 'Glossaire', desc: 'Chabbat, rabbin, Hallel, karet… : plus de 400 mots de la vie juive, avec leurs liens vers l\'app', kw: 'glossaire lexique vocabulaire mots définition termes vie juive chabbat rabbin hallel kaddich cacherout zimoun erets israel', ex: { kind: 'choice', q: 'Louange : Psaumes 113 à 118', chips: ['Hallel'], ok: 0 }, run: homeTool('glossary') },
+    glossary: { he: 'מילון', fr: 'Glossaire', desc: 'Plus de 400 mots de la vie juive, et le mot juste en français : Décalogue, lévirat, mosaïque…', kw: 'mot juste français traduction dictionnaire inversé deutéronome décalogue lévirat pontife glossaire lexique vocabulaire mots définition termes vie juive chabbat rabbin hallel kaddich cacherout zimoun erets israel', ex: { kind: 'choice', q: 'Louange : Psaumes 113 à 118', chips: ['Hallel'], ok: 0 }, run: homeTool('glossary') },
     gemara: { he: 'ארמית', fr: 'Araméen', desc: 'Le vocabulaire de la Guémara, ses abréviations et ses sages', kw: 'dictionnaire guemara talmud vocabulaire', ex: { kind: 'word', he: 'תָּא חֲזֵי', q: '« viens, vois »' }, run: homeTool('gemara') },
     gematria: { he: 'גימטריה', fr: 'Guématria', desc: 'La valeur des lettres d\'un mot, en quatre modes de calcul', kw: 'valeur lettres nombres', ex: { kind: 'equation', he: 'שלום', value: '376', q: 'Valeur standard' }, run: homeTool('gematria') },
     genealogy: { he: 'תולדות', fr: 'Généalogie', desc: 'D\'Adam aux rois et aux prophètes, dans un seul arbre', kw: 'arbre adam abraham rois juges prophètes nations', ex: { kind: 'chain', items: ['Avraham', 'Yits\'hak', 'Yaakov'] }, run: homeTool('genealogy') },
@@ -73,6 +73,7 @@ const HOME_ENTRIES = {
     benedictions: { he: 'ברכות', fr: 'Bénédictions', desc: 'Quelle bénédiction dire sur quel aliment : 605 aliments, avec les notes (Beth Loubavitch)', kw: 'bracha berakha brakha berakhot aliment manger boire haets haadama mezonot chehakol hamotsi haguafen fruit légume pain vin birkhot hanehenin', ico: 'benedictions', short: '605 aliments', run: homeTool('benedictions') },
     tefilin: { he: 'תפילין', fr: 'Téfilines', desc: 'Les mettre pas à pas selon votre rite, les halakhot, et un miroir (la caméra du téléphone) pour placer celle de la tête', kw: 'tefilin tefillin tfilin téfilin tephilines phylactères phylacteres chel yad chel roch rosh bras tête poser mettre mise pose caméra miroir selfie bar mitsva hanahat', ico: 'tefilin', short: 'Les mettre pas à pas', run: homeTool('tefilin') },
     tsedaka: { he: 'צדקה', fr: 'Tsédaka', desc: 'Calculer son maasser (10 ou 20 %), noter ses dons mois par mois, les questions pratiques et les huit degrés du Rambam', kw: 'tsedaka tsédaka tzedaka tzedakah maasser maaser maasser kessafim dîme dime don dons donner charité pauvre pauvres argent salaire revenu calcul calculateur calculatrice pourcentage boîte poutchka', ico: 'tsedaka', short: 'Calculer son maasser', run: homeTool('tsedaka') },
+    halakha: { he: 'הלכה למעשה', fr: 'Halakha pratique', desc: 'Les règles à connaître, par thème ou par situation, selon votre rite', kw: 'halakha halacha halakhot loi lois règles note notes pratique oubli oublié amida omer havdala deuil chiva bougies gomel birkat hamazon', ex: { kind: 'word', he: 'שָׁכַחְתִּי', q: '« J\'ai oublié… »' }, run: homeTool('halakha') },
     mezouza: { he: 'מזוזה', fr: 'Mezouza', desc: 'Où et comment la fixer selon votre rite (montant, hauteur, inclinaison), la bénédiction, les pièces concernées et les halakhot', kw: 'mezouza mezuza mezuzah mézouza mezouzot porte portes maison montant linteau chambre klaf parchemin sofer bénédiction likboa location déménagement inclinée verticale', ico: 'mezouza', short: 'Où et comment la fixer', run: homeTool('mezouza') },
     specialReadings: { he: 'קריאות', fr: 'Lectures', desc: 'Torah, maftir et haftara des fêtes, des jeûnes et des Chabbatot spéciaux, avec le découpage en montées', kw: 'lectures spéciales lecture torah maftir haftara haftarot montées aliyot aliyah roch hodech roch hachana kippour souccot hol hamoed hochaana rabba chemini atseret simhat torah hanouca dix tevet chekalim zakhor para hahodech hagadol pourim jeûne guedalia esther pessah chavouot tamouz ticha beav tikkoun', ico: 'lectures', short: 'Torah et haftara des fêtes', run: homeTool('specialReadings') },
     periods: { he: 'זמנים', fr: 'Périodes', desc: 'Chabbat, fêtes, Omer, Trois Semaines, jeûnes : ce qui est interdit, permis ou obligatoire, selon votre rite', kw: 'chabbat chabbath shabbat roch hodech rosh chodesh pessah pessah souccot chavouot hanouka pourim roch hachana kippour omer ben hametsarim trois semaines tamouz av tisha tichabav jeune interdit permis deuil coutumes musique coiffure cheveux barbe mariage viande vin hamets kitniyot rite', ico: 'periods', short: 'Interdit, permis, obligatoire', run: homeTool('periods') },
@@ -118,7 +119,8 @@ const HOME_LAYOUT = {
         { banner: 'season' },
         { id: 'sages', title: 'Maîtres et lignées', as: 'games', ids: ['genealogy', 'transmission', 'kabbale', 'hassidout', 'kevarim', 'metiers'] },
         { id: 'geographie', title: 'Lieux et temps', as: 'games', ids: ['chronologie', 'biblical', 'mishkan', 'hebrewCalendar'] },
-        { id: 'halakha', title: 'Lois et pratique', as: 'mini', ids: ['korbanot', 'tsaraat', 'statuts', 'foodlaws', 'benedictions', 'tefilin', 'mezouza', 'periods', 'specialReadings', 'measures', 'tsedaka', 'personalDates'] },
+        { id: 'halakha', title: 'Lois et pratique', as: 'games', ids: ['halakha'] },
+        { id: 'halakha', title: 'Lois et pratique', as: 'mini', ids: ['korbanot', 'tsaraat', 'statuts', 'foodlaws', 'benedictions', 'tefilin', 'mezouza', 'periods', 'specialReadings', 'measures', 'tsedaka', 'personalDates'], untitled: true },
         { promo: 'tools' }
     ],
     // Les jeux sont rangés par thème (Hébreu, Tanakh, Sages, Halakha, Histoire) : un jeu de plus = un id dans la bonne section. Une section sans jeu n'est
@@ -205,6 +207,7 @@ function homeColumnsCount() {
 }
 let homeCountdownState = null;
 let homeSchedulePosition = null;
+const homePreciseTimes = new Set();    // les horaires de la frise touchés : montrés à la seconde (gardés quand l'accueil se rafraîchit)
 let homeParasha = null;        // { calendar, parashot } une fois chargés
 let homeParashaLoading = false;
 let homeHil = null;            // les hilloulot, une fois chargées
@@ -748,11 +751,12 @@ function homeSection(content, section) {
         content.appendChild(details);
         return;
     }
-    content.appendChild(hEl('h2', 'home-section-title', section.title));
+    if (!section.untitled) content.appendChild(hEl('h2', 'home-section-title', section.title));   // `untitled` : la suite de la section précédente
     if (section.as === 'rows') { content.appendChild(homeRows(entries, section.subs && section.subs())); return; }
     if (section.as === 'games') {
         const cards = homeGameCards(entries, section.subs && section.subs(), section.id);
         if (homeTab !== 'jouer') cards.classList.add('is-tools');   // Étude, Explorer : quatre cartes par section, quatre colonnes sur iPad
+        if (entries.length === 1) cards.classList.add('is-single');   // une seule carte (Halakha pratique) : toute la largeur
         if (homeTab !== 'jouer' && entries.length === 5) cards.classList.add('is-five');   // cinq cartes (Lire les textes) : cinq colonnes
         content.appendChild(cards);
         return;
@@ -973,11 +977,11 @@ function homeShiftCivil(civil, days) {
 function homeZmanOpts() { return zmStoredOpts(); }
 
 const HOME_ZMAN_NAMES = {
-    alot: 'Aube', misheyakir: 'Talit & Téfilines', netz: 'Lever', shemaGra: 'Fin du Chéma', tefilaGra: 'Fin de la Téfila', chatzot: 'Midi solaire', minchaGedola: 'Minha Guédola',
+    alot: 'Aube', misheyakir: 'Talit & Téfilines', netz: 'Lever', shemaMa: 'Fin du Chéma (Maguen Avraham)', shemaGra: 'Fin du Chéma (Gra)', tefilaMa: 'Fin de la Téfila (Maguen Avraham)', tefilaGra: 'Fin de la Téfila (Gra)', chatzot: 'Midi solaire', minchaGedola: 'Minha Guédola',
     minchaKetana: 'Minha Kétana', plag: 'Plag haMinha', shkia: 'Coucher', tzeit: 'Sortie des étoiles', chatzotLayla: 'Minuit'
 };
 const HOME_ZMAN_SHORT = {
-    alot: 'Aube', misheyakir: 'Talit & Téfilines', netz: 'Lever', shemaGra: 'Fin Chéma', tefilaGra: 'Fin Téfila', chatzot: 'Midi', minchaGedola: 'Début Minha',
+    alot: 'Aube', misheyakir: 'Talit & Téfilines', netz: 'Lever', shemaMa: 'Chéma M"A', shemaGra: 'Chéma Gra', tefilaMa: 'Téfila M"A', tefilaGra: 'Téfila Gra', chatzot: 'Midi', minchaGedola: 'Début Minha',
     minchaKetana: 'Minha kétana', plag: 'Plag', shkia: 'Coucher', tzeit: 'Étoiles', chatzotLayla: 'Minuit'
 };
 
@@ -1139,6 +1143,14 @@ function homeHero(content, day, countdown) {
         bed.textContent = t('welcome.bedtime');
         hero.appendChild(bed);
     }
+    // De 'Hatsot laïla à l'aube : le Tikoun 'Hatsot, avec ce qui s'en dit cette nuit.
+    const hz = service.base === 'arvit' ? sdHatsotNow() : null;
+    if (hz) {
+        const b = hButton('home-hero-btn secondary home-hero-bed', () => openSiddurPrayer('hatsot'));
+        b.id = 'home-hatsot';
+        b.textContent = t('tools.sd_hz_home', { what: sdHatsotName(hz) });
+        hero.appendChild(b);
+    }
     content.appendChild(hero);
     return service;
 }
@@ -1181,10 +1193,26 @@ function homeSchedule(content, day, service, countdown) {
         const passed = entry.at <= day.now;
         const label = HOME_ZMAN_NAMES[entry.key] + (entry.tomorrow ? ' du lendemain' : '');
         const cell = hEl('div', 'home-time' + (passed ? ' is-past' : '') + (i === next ? ' is-next' : ''));
-        const accessible = label + ' : ' + homeTime(day, entry.at) + (passed ? ', passé' : i === next ? ', prochain horaire' : ', à venir');
-        cell.setAttribute('aria-label', accessible);
-        cell.title = accessible;
-        cell.appendChild(hEl('b', '', homeTime(day, entry.at)));
+        const status = passed ? ', passé' : i === next ? ', prochain horaire' : ', à venir';
+        const value = hEl('b');
+        // `entry.at` est arrondi ; l'instant exact est dans les horaires du même jour civil.
+        const exact = (entry.tomorrow ? homeZmanimOf(day, offset + 1) : z)[entry.key];
+        const id = entry.key + (entry.tomorrow ? '+1' : '');
+        const show = () => {
+            const precise = homePreciseTimes.has(id);
+            zmShowTime(value, entry.at, exact, day.place.tz, precise, 'fr');
+            const accessible = label + ' : ' + value.textContent + status;
+            cell.setAttribute('aria-label', accessible);
+            cell.setAttribute('aria-pressed', precise ? 'true' : 'false');
+            cell.title = accessible;
+        };
+        const toggle = () => { if (!homePreciseTimes.delete(id)) homePreciseTimes.add(id); show(); };
+        cell.setAttribute('role', 'button');
+        cell.tabIndex = 0;
+        cell.onclick = toggle;
+        cell.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
+        cell.appendChild(value);
+        show();
         cell.appendChild(hEl('span', 'home-time-label', HOME_ZMAN_SHORT[entry.key] + (entry.tomorrow ? ' +1j' : '')));
         times.appendChild(cell);
     });
@@ -1672,9 +1700,9 @@ function homeRenderToday(content) {
         firstRow[firstRow.length - 1].dataset.studyKind = 'daf';
     }
     const h = day.ctx.hebrew;
-    const tehilim = cardOn('tehilim') ? zmTehilimText(h) : null;
+    const tehilim = cardOn('tehilim') ? zmTehilimText(h, tehilimPlan()) : null;
     if (tehilim) {
-        firstRow.push(homeInfoCard('Téhilim du jour', tehilim, t('tools.zm_tehilim_day', { n: h.day }), () => openTehilim('screen-main')));
+        firstRow.push(homeInfoCard('Téhilim du jour', tehilim, tehilimPlan() === 'week' ? t('tehilim.week_sub', { day: t('tehilim.wd_' + day.ctx.weekday) }) : t('tools.zm_tehilim_day', { n: h.day }), () => openTehilim('screen-main')));
         firstRow[firstRow.length - 1].dataset.studyKind = 'tehilim';
     }
 

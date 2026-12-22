@@ -71,6 +71,7 @@
             today: 'Aujourd\'hui', tomorrow: 'Demain', inDays: 'Dans {n} jours',
             shabbat: 'Chabbat',
             dafSiyum: function (n) { return n === 0 ? 'Dernier jour du traité : siyoum !' : 'Jours restants dans le traité : ' + n; },
+            tehilimWeekday: function (wd) { return ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Chabbat'][wd] + ' · cycle de la semaine'; },
             tehilimDay: function (n) { return 'Jour ' + n + ' du mois hébraïque'; },
             omerCount: function (n) { return n + (n === 1 ? ' jour' : ' jours') + ' du Omer'; },
             dateShort: function (type) { return type === 'hazkara' ? 'Hazkara' : 'Anniversaire'; },
@@ -97,6 +98,18 @@
         var f = list[0];
         var ongoing = f.fixed <= fixed;
         return { id: ongoing ? HC.feastNameId(f.id, fixed, israel) : f.id, ongoing: ongoing, days: ongoing ? 0 : f.fixed - fixed };
+    }
+
+    // La fête ou le jeûne en cours, sinon le prochain, à montrer dans l'onglet « Fêtes » du calendrier : { id, year } (celui de feastsOf).
+    function nextInCalendar(fixed, israel) {
+        var h = HC.hebrewFromFixed(fixed);
+        for (var year = h.year; year <= h.year + 1; year++) {
+            var f = HC.feastsOf(year, israel).filter(function (x) {
+                return x.last >= fixed && ['moed', 'minor', 'fast'].indexOf(x.kind) !== -1;
+            }).sort(function (a, b) { return a.fixed - b.fixed; })[0];
+            if (f) return { id: f.id, year: year };
+        }
+        return null;
     }
 
     function whenLabel(feast, text) {
@@ -207,9 +220,9 @@
         var daf = Z.dafYomi(fixed);
         if (daf) out.daf = { text: daf.masechet + ' ' + daf.daf, he: daf.he + ' ' + HC.hebrewNumeral(daf.daf), sub: text.dafSiyum(daf.daysLeft) };
         var h = HC.hebrewFromFixed(fixed);
-        var month = HC.monthsOf(h.year).filter(function (m) { return m.id === h.month; })[0];
-        var r = Z.tehilimOfDay(h.day, month ? month.days : 30);
-        if (r) out.tehilim = { text: r.length === 3 ? r[0] + ' (' + r[1] + '–' + r[2] + ')' : r[0] + '–' + r[1], sub: text.tehilimDay(h.day) };
+        var week = input.tehilimPlan === 'week';   // le découpage choisi dans l'écran Téhilim : par mois (défaut) ou par semaine
+        var r = Z.tehilimPart(h, week ? 'week' : 'month');
+        if (r) out.tehilim = { text: r.length === 3 ? r[0] + ' (' + r[1] + '–' + r[2] + ')' : r[0] + '–' + r[1], sub: week ? text.tehilimWeekday(HC.weekdayOf(fixed)) : text.tehilimDay(h.day) };
         var mishna = input.mishnaOf ? input.mishnaOf(fixed) : null;
         if (mishna) out.mishna = mishna;
         var mitsva = input.mitsvaOf ? input.mitsvaOf(fixed) : null;
@@ -489,7 +502,7 @@
     }
 
     return {
-        VERSION: VERSION, ZMANIM: ZMANIM, build: build, nextFeast: nextFeast, parashaOf: parashaOf, studyOf: studyOf, quoteItem: quoteItem, appearanceOf: appearanceOf, tefilotOf: tefilotOf,
+        VERSION: VERSION, ZMANIM: ZMANIM, build: build, nextFeast: nextFeast, nextInCalendar: nextInCalendar, parashaOf: parashaOf, studyOf: studyOf, quoteItem: quoteItem, appearanceOf: appearanceOf, tefilotOf: tefilotOf,
         omerStart: omerStart, upcomingFeasts: upcomingFeasts, levanaOf: levanaOf, upcomingHilloulot: upcomingHilloulot, upcomingDates: upcomingDates
     };
 }));

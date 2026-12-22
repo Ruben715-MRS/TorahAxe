@@ -41,7 +41,7 @@ function datesFixedCivil(fixed) { return CalendarYearCore.fixedToGregorian(fixed
 function datesTypeLabel(type) { return t('dates.type_' + type, { term: datesTerm() }); }
 function datesShortLabel(type) { return t('dates.short_' + type, { term: datesTerm() }); }
 function datesInText(n) { return n === 0 ? t('dates.in_days_0') : n === 1 ? t('dates.in_days_1') : t('dates.in_days_n', { n: n }); }
-function datesYearsText(item, n) { return t(item.type === 'hazkara' ? 'dates.years_hazkara' : 'dates.years_other', { n: n }); }
+function datesYearsText(item, n) { return t((item.type === 'hazkara' ? 'dates.years_hazkara' : 'dates.years_other') + (n === 1 ? '_1' : ''), { n: n }); }
 function datesTodayFixed() { return homeDay().fixed; }
 
 // --- L'accueil ----------------------------------------------------------------------------------------------------------------------------------------
@@ -134,7 +134,27 @@ function datesRow(item, occ, compact) {
         row.appendChild(dEl('small', 'dates-card-meta', t('dates.next_none')));
     }
     if (compact) row.appendChild(dEl('small', 'dates-card-meta', t(item.type === 'hazkara' ? 'dates.death_line' : 'dates.born_line', { hebrew: datesHebrewText(item.hebrew) })));
+    if (compact) { const k = datesKaddishNode(item); if (k) row.appendChild(k); }
     return row;
+}
+
+// Le kaddich en cours d'un père ou d'une mère : une ligne (« mois 4 sur 11 · encore 230 jours ») et, pendant les onze mois, onze cases. null hors de la période.
+function datesKaddishNode(item) {
+    const s = PersonalDatesCore.kaddishStatus(item, datesTodayFixed(), { rite: riteGet(), israel: datesIsrael() });
+    if (!s) return null;
+    const box = dEl('span', 'dates-kaddish');
+    const left = s.daysLeft === 0 ? t('dates.kaddish_last_day') : s.daysLeft === 1 ? t('dates.kaddish_left_1') : t('dates.kaddish_left_n', { n: s.daysLeft });
+    const text = s.phase === 'kaddish' ? t('dates.kaddish_month', { month: s.month }) + ' · ' + left
+        : s.phase === 'pause' ? t('dates.kaddish_pause', { date: datesDayMonth(s.resume) })
+        : t('dates.kaddish_resume', { term: datesTerm() }) + ' · ' + left;
+    box.appendChild(dEl('small', 'dates-kaddish-text', text));
+    if (s.phase === 'kaddish') {
+        const bar = dEl('span', 'dates-kaddish-bar');
+        bar.setAttribute('aria-hidden', 'true');
+        for (let i = 1; i <= s.months; i++) bar.appendChild(dEl('span', i < s.month ? 'is-done' : i === s.month ? 'is-now' : ''));
+        box.appendChild(bar);
+    }
+    return box;
 }
 
 // Une étape du deuil à venir (le 7e jour, le 30e, la fin des onze mois…) : le nom, l'étape, le jour (celui du cimetière s'il y a une visite) ; un appui ouvre le formulaire et ses étapes.
@@ -271,6 +291,7 @@ function datesNewForm(item, prefill) {
         sex: item && item.sex ? item.sex : (p.sex || ''), adar: item && item.adar ? item.adar : 'rite', bothDays: !!(item && item.bothDays),
         stone: item && item.stone ? item.stone.year + '-' + String(item.stone.month).padStart(2, '0') + '-' + String(item.stone.day).padStart(2, '0') : '', kaddishFrom: item && item.kaddishFrom === 'death' ? 'death' : 'burial',
         burial: item && item.burial ? item.burial.year + '-' + String(item.burial.month).padStart(2, '0') + '-' + String(item.burial.day).padStart(2, '0') : '', parent: !!(item && item.parent),
+        kaddishOn: !!(item && item.kaddishAt), kaddishAt: item && item.kaddishAt ? item.kaddishAt : '18:00',
         eve: item ? item.remind.eve : type === 'hazkara', morning: item ? item.remind.morning : type !== 'hazkara', note: item && item.note ? item.note : '', error: ''
     };
     const c = item ? item.civil : p.civil;
@@ -387,6 +408,17 @@ function datesRenderFormNow() {
             if (!f.parent) return;
             kaddishBox.appendChild(dEl('div', 'settings-label', t('dates.f_kaddish_from')));
             kaddishBox.appendChild(dSegment([['burial', t('dates.f_kaddish_burial')], ['death', t('dates.f_kaddish_death')]], f.kaddishFrom, v => { f.kaddishFrom = v; kaddishDraw(); datesRenderSteps(); }, t('dates.f_kaddish_from')));
+            // Le rappel quotidien pour le minyan : une case, et l'heure à côté.
+            const line = dEl('div', 'dates-kaddish-remind');
+            // Le champ d'heure du système : sur iPhone, ses molettes (heures et minutes), au format réglé sur l'appareil.
+            const time = document.createElement('input');
+            time.type = 'time'; time.className = 'dates-input'; time.value = f.kaddishAt; time.disabled = !f.kaddishOn;
+            time.setAttribute('aria-label', t('dates.f_kaddish_at'));
+            time.onchange = () => { if (time.value) f.kaddishAt = time.value; };
+            line.append(dCheck(t('dates.f_kaddish_remind'), f.kaddishOn, v => { f.kaddishOn = v; time.disabled = !v; }), time);
+            kaddishBox.appendChild(line);
+            kaddishBox.appendChild(dEl('p', 'tool-small', t(typeof TorahAxeNotifications !== 'undefined' && TorahAxeNotifications.isSupported()
+                ? (datesStoredPlace() ? 'dates.f_kaddish_remind_note' : 'dates.rem_need_place') : 'dates.rem_unsupported')));
         };
         body.appendChild(dCheck(t('dates.f_parent'), f.parent, v => { f.parent = v; kaddishDraw(); datesRenderSteps(); }));
         kaddishDraw();
@@ -605,13 +637,17 @@ function datesSubmitForm() {
         if (f.bothDays && h.day === 30) raw.bothDays = true;
         const b = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f.burial);
         if (b) raw.burial = { year: Number(b[1]), month: Number(b[2]), day: Number(b[3]) };
-        if (f.parent) { raw.parent = true; if (f.kaddishFrom === 'death') raw.kaddishFrom = 'death'; }
+        if (f.parent) { raw.parent = true; if (f.kaddishFrom === 'death') raw.kaddishFrom = 'death'; if (f.kaddishOn) raw.kaddishAt = f.kaddishAt; }
         const sm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f.stone);
         if (sm) raw.stone = { year: Number(sm[1]), month: Number(sm[2]), day: Number(sm[3]) };
     }
     const store = datesStore();
     if (!f.id && store.items.length >= PersonalDatesCore.MAX_ITEMS) { f.error = t('dates.err_full'); datesRenderForm(); return; }
     datesSave(f.id ? PersonalDatesCore.updateItem(store, f.id, raw) : PersonalDatesCore.addItem(store, raw));
+    // Un rappel du kaddich demande l'autorisation des notifications (la fenêtre du système n'apparaît qu'une fois).
+    if (raw.kaddishAt && typeof TorahAxeNotifications !== 'undefined' && TorahAxeNotifications.isSupported()) {
+        TorahAxeNotifications.enableZmanim().then(ok => { if (!ok) { datesReminderMsg = t('dates.rem_denied'); datesRender(); } });
+    }
     datesCloseForm();
     datesRender();
 }

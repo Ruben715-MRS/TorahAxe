@@ -3,7 +3,7 @@
 // =========================================================================
 // Quatre onglets : « Calcul » (les revenus, les frais, 10 ou 20 %), « Dons » (ce qu'on a donné, ce qu'il reste, mois par mois), « Questions » et « Tsédaka ».
 // Le contenu et les calculs viennent de js/tsedakaCore.js ; l'apparence, des listes de lignes (js/app/ui-rows.js) et des cartes des Téfilines (tf-*).
-// Les montants restent sur l'appareil (TS_KEY). Tout ce qui s'affiche passe par textContent, jamais par du HTML.
+// Les montants sont gardés sur l'appareil (TS_KEY) et dans les sauvegardes de la personne. Tout ce qui s'affiche passe par textContent, jamais par du HTML.
 
 const TS_KEY = 'maasserLedger';
 const TS_SCREEN = 'screen-tool-tsedaka';
@@ -179,7 +179,7 @@ function tsRenderCalc(body) {
     };
     more.appendChild(clear);
     body.appendChild(more);
-    body.appendChild(uiListFoot('Vos montants restent sur cet appareil. Changer de monnaie ne convertit pas les sommes. Postes du calcul d\'après maasser.com (Torah-Box). Pour un cas particulier, demandez à votre rabbin.'));
+    body.appendChild(uiListFoot('Vos montants ne nous sont jamais envoyés : ils restent sur cet appareil et dans vos propres sauvegardes (iCloud si vous l\'activez, ou Google sur Android). Changer de monnaie ne convertit pas les sommes. Postes du calcul d\'après maasser.com (Torah-Box). Pour un cas particulier, demandez à votre rabbin.'));
 }
 
 function tsResultLine(label, value, strong) {

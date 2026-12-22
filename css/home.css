@@ -516,6 +516,8 @@ div.home-card:active { background: var(--surface); }
 .home-schedule .home-time { flex: 0 0 88px; box-sizing: border-box; padding: 0 8px; text-align: center; color: var(--muted-text); opacity: 1; }
 .home-schedule .home-time + .home-time { border-inline-start: 1px solid var(--border-soft); }
 .home-time-label { display: block; margin-top: 3px; white-space: nowrap; }
+.home-schedule .home-time { cursor: pointer; }
+.home-schedule .home-time[aria-pressed="true"] { background: var(--selected-tint); border-radius: 10px; }
 .home-schedule .home-times b { color: var(--text-dark); }
 .home-schedule .home-time.is-past b { color: var(--muted-text); }
 .home-schedule .home-time.is-next b { color: var(--primary-blue); }
@@ -1247,6 +1249,11 @@ div.home-card:active { background: var(--surface); }
 .chl-mb .chl-mb-text + .chl-mb-text { border-top: 1px solid var(--border-soft); }
 .chl-mb-n { margin-left: 4px; color: var(--chl-mb); }
 
+/* Une section d'une seule carte (Halakha pratique, en tête de « Lois et pratique ») : toute la largeur, à toutes les tailles d'écran. */
+.home-games.is-tools.is-single { grid-template-columns: minmax(0, 1fr); margin-bottom: 10px; }
+.home-games.is-single .home-game { min-height: 96px; }
+@media (min-width: 700px) { .home-games.is-single .home-game { grid-template-columns: minmax(0, 1fr) 240px; grid-template-areas: "he ex" "text ex"; grid-template-rows: auto 1fr; } }
+.home-ex.is-word .home-ex-q { text-align: center; }
 
 /* Android : les dessins vectoriels (SVG) des cartes d'Explorer (et de Jouer) laissaient des « tuiles fantômes » au défilement : titre absent, boutons ronds
    recopiés au milieu de la page, cartes en double ou superposées. Mesuré sur l'émulateur Android (décembre 2026) : le défaut disparaît dès que ces SVG

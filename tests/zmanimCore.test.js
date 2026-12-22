@@ -8,9 +8,9 @@ const MIN = 60000;
 const JLM = { name: 'Jérusalem', lat: 31.778, lon: 35.235, elevation: 0, tz: 'Asia/Jerusalem' };
 const DAYS = [[2026, 1, 15], [2026, 3, 20], [2026, 6, 21], [2026, 9, 22], [2026, 12, 21]];
 
-test('profileOf : les défauts sont le profil Rav Posen', () => {
-    assert.strictEqual(Z.profileOf({}), 'posen');
-    assert.strictEqual(Z.profileOf(undefined), 'posen');
+test('profileOf : les défauts sont le profil « usage courant »', () => {
+    assert.strictEqual(Z.profileOf({}), 'usage');
+    assert.strictEqual(Z.profileOf(undefined), 'usage');
 });
 
 test('profileOf : le profil Rav Ovadia, et « personnalisé » dès qu\'une clé s\'en écarte', () => {
@@ -51,7 +51,7 @@ test('chaque valeur d\'un profil est une opinion connue du moteur', () => {
 DAYS.forEach(([y, m, d]) => {
     const label = y + '-' + m + '-' + d;
     const ov = () => Z.zmanim(JLM, y, m, d, Z.applyProfile({}, 'ovadia'));
-    const po = () => Z.zmanim(JLM, y, m, d, {});
+    const po = () => Z.zmanim(JLM, y, m, d, Z.applyProfile({}, 'posen'));
 
     test('fiche, Rav Ovadia, ' + label + ' : aube B = lever − 72 min zmaniyot, heure zmanit I = (coucher − lever) / 12', () => {
         const z = ov();
@@ -163,4 +163,58 @@ test('Ticha Béav : sa fin de jeûne ne suit pas le réglage des jeûnes mineurs
     assert.strictEqual(Z.zmanim(JLM, g.year, g.month, g.day, { havdalah: 'min72' }).fastEndAv, Z.zmanim(JLM, g.year, g.month, g.day, { havdalah: 'min72' }).havdalah);
     const st = FastCore.state({ fixed: f.fixed, israel: false, now: 0, zmanimOf: () => ({ alot: 1, shkia: 2, fastEnd: 5, fastEndAv: 9 }) });
     assert.strictEqual(st.end, 9);
+});
+
+// Relevés de CalJ à Marseille (niveau de la mer). L'aube du 22 décembre et Rabénou Tam du 21 juin, arrondis vers le haut, ont une minute de plus que CalJ.
+const MARSEILLE = { name: 'Marseille', lat: 43.29695, lon: 5.38107, elevation: 0, tz: 'Europe/Paris' };
+[
+    [2026, 12, 22, { alot: '06:36', misheyakir: '07:05', netz: '08:08', shemaMa: '09:36', shemaGra: '10:22', tefilaMa: '10:36', tefilaGra: '11:07', chatzot: '12:37', minchaGedola: '13:07', minchaKetana: '15:14', plag: '16:10', shkia: '17:06', tzeit: '17:45', rabbenuTam: '18:00', chatzotLayla: '00:37' }],
+    [2026, 6, 21, { alot: '03:59', misheyakir: '04:44', netz: '05:58', shemaMa: '08:49', shemaGra: '09:49', tefilaMa: '10:26', tefilaGra: '11:06', chatzot: '13:40', minchaGedola: '14:19', minchaKetana: '18:10', plag: '19:46', shkia: '21:22', tzeit: '22:06', rabbenuTam: '22:55', chatzotLayla: '01:40' }]
+].forEach(([y, m, d, expected]) => {
+    test('horaires par défaut à Marseille, comme CalJ, ' + y + '-' + m + '-' + d, () => {
+        const z = Z.zmanim(MARSEILLE, y, m, d);
+        Object.keys(expected).forEach(k => assert.strictEqual(Z.formatTime(Z.rounded(z, k), MARSEILLE.tz), expected[k], k));
+    });
+});
+
+test('formatSeconds : les secondes tronquées de l\'instant, rien s\'il n\'existe pas', () => {
+    assert.strictEqual(Z.formatSeconds(Date.UTC(2026, 11, 22, 8, 36, 12, 900)), ':12');
+    assert.strictEqual(Z.formatSeconds(Date.UTC(2026, 11, 22, 8, 36, 7)), ':07');
+    assert.strictEqual(Z.formatSeconds(null), '');
+});
+
+test('jeûne du 17 Tamouz et Chabbat à Marseille, comme CalJ', () => {
+    const time = (m, d, key, year = 2027) => Z.formatTime(Z.rounded(Z.zmanim(MARSEILLE, year, m, d), key), MARSEILLE.tz);
+    assert.strictEqual(time(7, 22, 'alot'), '04:29');
+    assert.strictEqual(time(7, 22, 'fastEnd'), '21:52');
+    assert.strictEqual(time(7, 22, 'tzeit'), '21:52');
+    assert.strictEqual(time(12, 25, 'candles', 2026), '16:49');
+    assert.strictEqual(time(12, 26, 'havdalah', 2026), '17:57');
+    assert.strictEqual(time(6, 25, 'candles'), '21:04');
+    assert.strictEqual(time(6, 26, 'havdalah'), '22:17');
+    assert.strictEqual(time(7, 23, 'candles'), '20:52');
+    assert.strictEqual(time(7, 24, 'havdalah'), '22:00');
+});
+
+test('Rabénou Tam du 26 décembre 2026 à Marseille, comme CalJ', () => {
+    assert.strictEqual(Z.formatTime(Z.rounded(Z.zmanim(MARSEILLE, 2026, 12, 26), 'rabbenuTam'), MARSEILLE.tz), '18:02');
+});
+
+test('Téhilim par semaine : tout le livre, sans trou, du dimanche au Chabbat ; par mois, rien ne change', () => {
+    const H = require('../js/hebrewCalendarCore.js');
+    const Zm = require('../js/zmanimCore.js');
+    let next = 1;
+    Zm.TEHILIM_WEEK.forEach(([a, b]) => { assert.strictEqual(a, next); assert.ok(b >= a); next = b + 1; });
+    assert.strictEqual(Zm.TEHILIM_WEEK.length, 7);
+    assert.strictEqual(next, 151);
+    const at = (y, m, d, plan) => Zm.tehilimPart(H.hebrewFromFixed(H.fixedOfGregorian(y, m, d)), plan);
+    assert.deepStrictEqual(at(2026, 12, 20, 'week'), [1, 29]);      // dimanche
+    assert.deepStrictEqual(at(2026, 12, 22, 'week'), [51, 72]);     // mardi
+    assert.deepStrictEqual(at(2026, 12, 26, 'week'), [120, 150]);   // Chabbat
+    for (let i = 0; i < 400; i++) {                                 // tous les mois, Adar I et II compris
+        const h = H.hebrewFromFixed(H.fixedOfGregorian(2026, 12, 20) + i);
+        assert.deepStrictEqual(Zm.tehilimPart(h, 'week'), Zm.TEHILIM_WEEK[i % 7]);
+        const days = H.monthsOf(h.year).find(m => m.id === h.month).days;
+        assert.deepStrictEqual(Zm.tehilimPart(h, 'month'), Zm.tehilimOfDay(h.day, days));
+    }
 });

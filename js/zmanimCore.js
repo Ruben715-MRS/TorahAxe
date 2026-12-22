@@ -13,8 +13,9 @@
 //
 // Le jour est le jour CIVIL du lieu (minuit à minuit, dans son fuseau) ; le jour hébraïque commence au coucher la veille.
 // Arrondi à la minute : un moment « avant lequel il faut avoir fini » (fin de la Chéma, de la Tefila, bougies, coucher) est arrondi vers
-// le bas ; un moment « à partir duquel c'est permis » (aube, lever, sortie des étoiles) est arrondi vers le haut : on ne se trompe ainsi
-// que dans le sens de la prudence (voir roundMinute).
+// le bas ; l'aube et la fin de Chabbat sont arrondis vers le haut. Le Talit, le lever, Minha, le Plag, la fin des jeûnes, Rabénou Tam et la
+// sortie des étoiles sont arrondis à la minute la plus proche, comme dans CalJ, le calendrier de référence en France (relevés de Marseille,
+// 22 décembre, 21 juin et 22 juillet) : l'heure affichée peut alors précéder de 30 secondes au plus l'heure calculée (voir ROUNDING).
 // Contenu halakhique écrit à la main : **à relire par une personne compétente**. Testé dans tests/zmanimCore.test.js. Écran : js/app/zmanim.js.
 
 (function (root, factory) {
@@ -148,17 +149,19 @@
     var MISHEYAKIR_OPINIONS = { deg11: 11, deg102: 10.2, alot6: 0 };   // alot6 : 6 minutes zmaniyot après l'aube (voir zmanim)
 
     // tzeit : la sortie des étoiles ; havdalah : la fin de Chabbat et des fêtes ; rabbenuTam : la nuit de Rabénou Tam.
-    var DEFAULTS = { elevation: 'yes', dawn: 'deg161', maBasis: 'deg161', tzeit: 'deg7083', havdalah: 'deg85', fastEnd: 'stars', rabbenuTam: 'deg161', misheyakir: 'deg11', guedola: 'lahumra', chatzotLayla: 'chatzot12', candles: 'auto', minchaEnd: 'shkia' };
+    var DEFAULTS = { elevation: 'yes', dawn: 'deg161', maBasis: 'deg161', tzeit: 'deg7083', havdalah: 'deg85', fastEnd: 'stars', rabbenuTam: 'prop72', misheyakir: 'deg11', guedola: 'lahumra', chatzotLayla: 'chatzot12', candles: 'auto', minchaEnd: 'shkia' };
 
     // Les profils : un jeu d'opinions qui va ensemble, selon l'autorité suivie (fiche « Zmanim Diffusion », Siddour Maguen Avot).
-    //  posen : les défauts (degrés sous l'horizon) ; ovadia : minutes zmaniyot (« proportionnelles ») et Minha Guedola une demi-heure zmanit après midi.
+    //  usage : les défauts (ceux de CalJ : degrés sous l'horizon, Rabénou Tam à 72 minutes zmaniyot) ;
+    //  posen : tout en degrés sous l'horizon ; ovadia : minutes zmaniyot (« proportionnelles ») et Minha Guedola une demi-heure zmanit après midi.
     // Ne touchent que ces six clés : l'altitude, les bougies, la fin de Chabbat et 'Hatsot laïla restent ceux de l'utilisateur.
     var PROFILE_KEYS = ['dawn', 'maBasis', 'misheyakir', 'tzeit', 'rabbenuTam', 'guedola'];
     var PROFILES = {
+        usage: { dawn: 'deg161', maBasis: 'deg161', misheyakir: 'deg11', tzeit: 'deg7083', rabbenuTam: 'prop72', guedola: 'lahumra' },
         posen: { dawn: 'deg161', maBasis: 'deg161', misheyakir: 'deg11', tzeit: 'deg7083', rabbenuTam: 'deg161', guedola: 'lahumra' },
         ovadia: { dawn: 'prop72', maBasis: 'prop72', misheyakir: 'alot6', tzeit: 'zm135', rabbenuTam: 'prop72', guedola: 'halfHour' }
     };
-    // Le profil que décrivent les opinions (réglages partiels complétés par les défauts) : 'posen', 'ovadia' ou 'custom'.
+    // Le profil que décrivent les opinions (réglages partiels complétés par les défauts) : 'usage', 'posen', 'ovadia' ou 'custom'.
     function profileOf(opts) {
         var o = Object.assign({}, DEFAULTS, opts || {});
         var ids = Object.keys(PROFILES);
@@ -309,8 +312,8 @@
     }
     // Le sens d'arrondi de chaque horaire (voir l'en-tête) : prudence.
     var ROUNDING = {
-        alot: 'ceil', misheyakir: 'ceil', netz: 'ceil', shemaMa: 'floor', shemaGra: 'floor', tefilaMa: 'floor', tefilaGra: 'floor',
-        chatzot: 'round', minchaGedola: 'ceil', minchaKetana: 'ceil', plag: 'ceil', plagMa: 'ceil', shemaNight: 'ceil', fastEnd: 'ceil', fastEndAv: 'ceil', shkia: 'floor', minchaLate: 'floor', tzeit: 'ceil', rabbenuTam: 'ceil',
+        alot: 'ceil', misheyakir: 'round', netz: 'round', shemaMa: 'floor', shemaGra: 'floor', tefilaMa: 'floor', tefilaGra: 'floor',
+        chatzot: 'round', minchaGedola: 'round', minchaKetana: 'round', plag: 'round', plagMa: 'round', shemaNight: 'round', fastEnd: 'round', fastEndAv: 'ceil', shkia: 'floor', minchaLate: 'floor', tzeit: 'round', rabbenuTam: 'round',
         chatzotLayla: 'round', candles: 'floor', havdalah: 'ceil'
     };
     function rounded(z, key) { return roundMinute(z[key], ROUNDING[key] || 'round'); }
@@ -320,7 +323,12 @@
         if (ms === null || ms === undefined) return '—';
         return new Intl.DateTimeFormat(locale || 'fr-FR', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ms));
     }
-    // Une durée en minutes : « 0:49 ».
+    // Les secondes d'un instant, « :07 » (tronquées, comme les minutes de formatTime) : l'horaire précis montré au toucher.
+    function formatSeconds(ms) {
+        if (ms === null || ms === undefined) return '';
+        return ':' + String(Math.floor(ms / 1000) % 60).padStart(2, '0');
+    }
+    // Une durée en minutes : « 0:49 ».
     function formatDuration(minutes) {
         if (minutes === null || minutes === undefined) return '—';
         var total = Math.floor(minutes + 1e-9);
@@ -388,6 +396,14 @@
     function tehilimOfDay(day, monthDays) {
         if (monthDays === 29 && day === 29) return [TEHILIM_DAYS[28][0], TEHILIM_DAYS[29][1]];
         return TEHILIM_DAYS[day - 1] || null;
+    }
+    // La division en 7 jours, imprimée dans les livres de Téhilim : dimanche (0) … Chabbat (6). Contenu à relire par une personne compétente.
+    var TEHILIM_WEEK = [[1, 29], [30, 50], [51, 72], [73, 89], [90, 106], [107, 119], [120, 150]];
+    // La part de Téhilim du jour hébraïque `h` ({ year, month, day }) : par mois (défaut), ou par semaine si `plan` vaut 'week'. Même forme que tehilimOfDay.
+    function tehilimPart(h, plan) {
+        if (plan === 'week') return TEHILIM_WEEK[HC.weekdayOf(CY.hebrewToFixed(h.year, h.month, h.day))];
+        var month = HC.monthsOf(h.year).filter(function (m) { return m.id === h.month; })[0];
+        return tehilimOfDay(h.day, month ? month.days : 30);
     }
 
     // --- Tahanoun ------------------------------------------------------------------------------------------------------------------------
@@ -527,11 +543,11 @@
 
     return {
         DEFAULTS: DEFAULTS, PROFILES: PROFILES, PROFILE_KEYS: PROFILE_KEYS, profileOf: profileOf, applyProfile: applyProfile, DAWN_OPINIONS: DAWN_OPINIONS, NIGHT_OPINIONS: NIGHT_OPINIONS, GUEDOLA_OPINIONS: GUEDOLA_OPINIONS, MISHEYAKIR_OPINIONS: MISHEYAKIR_OPINIONS,
-        MASECHTOT: MASECHTOT, DAF_CYCLE_LENGTH: DAF_CYCLE_LENGTH, TEHILIM_DAYS: TEHILIM_DAYS,
+        MASECHTOT: MASECHTOT, DAF_CYCLE_LENGTH: DAF_CYCLE_LENGTH, TEHILIM_DAYS: TEHILIM_DAYS, TEHILIM_WEEK: TEHILIM_WEEK,
         isValidTimeZone: isValidTimeZone, tzOffsetMs: tzOffsetMs, localToUtc: localToUtc, civilDateOf: civilDateOf,
         solarEvent: solarEvent, solarNoon: solarNoon, inIsrael: inIsrael, candleMinutes: candleMinutes,
-        zmanim: zmanim, hametsTimes: hametsTimes, roundMinute: roundMinute, rounded: rounded, formatTime: formatTime, formatDuration: formatDuration,
-        shabbatOf: shabbatOf, dafYomi: dafYomi, tehilimOfDay: tehilimOfDay, noTachanun: noTachanun, tachanunStatus: tachanunStatus,
+        zmanim: zmanim, hametsTimes: hametsTimes, roundMinute: roundMinute, rounded: rounded, formatTime: formatTime, formatSeconds: formatSeconds, formatDuration: formatDuration,
+        shabbatOf: shabbatOf, dafYomi: dafYomi, tehilimOfDay: tehilimOfDay, tehilimPart: tehilimPart, noTachanun: noTachanun, tachanunStatus: tachanunStatus,
         moladOf: moladOf, levanaWindow: levanaWindow, levanaEvenings: levanaEvenings,
         hilloulotFor: hilloulotFor, normalizePlace: normalizePlace, parseGeocoding: parseGeocoding, parseReverseGeocoding: parseReverseGeocoding, sameSpot: sameSpot
     };

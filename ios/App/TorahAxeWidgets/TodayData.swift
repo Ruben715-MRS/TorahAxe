@@ -215,6 +215,8 @@ struct TodayFile: Decodable {
         let endTime: String           // « 10:47 », dans le fuseau du lieu
         let late: Late?
 
+        // « de Chaharit », « de Minha », « d'Arvit »
+        var ofName: String { key == "arvit" ? "d'\(name)" : "de \(name)" }
         var startDate: Date { Date(timeIntervalSince1970: start / 1000) }
         var endDate: Date { Date(timeIntervalSince1970: end / 1000) }
     }

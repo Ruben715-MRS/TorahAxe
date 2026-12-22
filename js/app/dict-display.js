@@ -6,7 +6,7 @@
 // interrupteur par élément : ceux de l'écran (le bouton « S'entraîner », les filtres) et ceux des fiches (transcription, nature, fréquence…). Le mot et sa
 // traduction restent toujours affichés. Tout est affiché par défaut ; ce qu'on cache est gardé sur l'appareil (js/dictDisplayCore.js).
 // Cacher, c'est une classe `dd-hide-<clé>` sur l'écran (css/style.css) : rien n'est recalculé, et la recherche ne change pas. Les cartes portent des classes
-// (`lex-tr`, `lex-pos` ou `glo-cat`, `lex-level`, `lex-note`, `lex-ref`, `lex-origin`, `glo-aliases`, `glo-rel`, `glo-go`, `lex-chip-root`, `lex-chip-gem`, `lex-chip-heb`) que ces règles visent.
+// (`lex-tr`, `lex-pos` ou `glo-cat`, `lex-level`, `lex-note`, `lex-ref`, `lex-origin`, `glo-fr-word`, `glo-aliases`, `glo-rel`, `glo-go`, `lex-chip-root`, `lex-chip-gem`, `lex-chip-heb`) que ces règles visent.
 // Quand plus aucun élément de fiche n'est affiché, le mot et sa traduction passent sur une seule ligne (classe `dd-compact`).
 // Cacher les filtres les remet à zéro (un filtre caché qui continuerait d'agir ferait croire à une liste incomplète).
 // Les textes sont sous `tools.dd_*` de ui/fr.json. Le panneau est construit ici, une fois par écran, sans innerHTML.
@@ -21,7 +21,7 @@ const DICT_DISPLAY = {
     glossary: {
         storage: 'glossaryDisplay', screen: 'screen-tool-glossary', button: 'tool-glossary-display-btn',
         screenKeys: ['filters'],
-        cardKeys: ['translit', 'pos', 'alias', 'rel', 'go'],
+        cardKeys: ['translit', 'pos', 'french', 'alias', 'rel', 'go'],
         onHide: key => { if (key === 'filters' && typeof glossaryDisplayFiltersOff === 'function') glossaryDisplayFiltersOff(); }
     },
     gemara: {

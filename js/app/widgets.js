@@ -270,6 +270,7 @@ function widgetBuild() {
         days: WIDGET_DAYS,
         deviceTz: widgetDeviceTz(),
         parashot: widgetParashot,
+        tehilimPlan: tehilimPlan(),
         mishnaOf: widgetMishnaOf,
         mitsvaOf: widgetMitsvaOf,
         cyclesOf: fixed => widgetCyclesOf(fixed, israelOpt),
@@ -284,6 +285,7 @@ function widgetBuild() {
             roshChodesh: t('tools.hcal_roch_hodesh'),
             tachanun: { yes: t('tools.zm_tachanun'), morning: t('tools.zm_tachanun_morning'), no: t('tools.zm_no_tachanun') },
             dafSiyum: n => (n === 0 ? t('tools.zm_daf_siyum_today') : t('tools.zm_daf_siyum', { n: n })),
+            tehilimWeekday: wd => t('tehilim.week_sub', { day: t('tehilim.wd_' + wd) }),
             tehilimDay: n => t('tools.zm_tehilim_day', { n: n }),
             omerCount: n => (typeof ZmanimReminderCore !== 'undefined' ? ZmanimReminderCore.omerCount(n, (k, p) => t(k, p)) : n + ' jours'),
             dateShort: type => t('dates.short_' + type, { term: typeof datesTerm === 'function' ? datesTerm() : 'Hazkara' }),
@@ -348,7 +350,7 @@ const WIDGET_ROUTES = {
         const day = widgetToday();
         if (!day || typeof zmTehilimStart !== 'function') return false;
         toolReturns.tanakh = 'screen-main';
-        tanakhOpenAt('psaumes', zmTehilimStart(day.ctx.hebrew) - 1, 'he');
+        tanakhOpenAt('psaumes', zmTehilimStart(day.ctx.hebrew, tehilimPlan()) - 1, 'he');
     },
     mishna: () => {
         const day = widgetToday();
@@ -378,7 +380,13 @@ const WIDGET_ROUTES = {
     },
     omer: () => { if (typeof openOmer !== 'function') return false; openOmer('screen-main'); },
     dates: () => { if (typeof openDates !== 'function') return false; openDates('screen-main'); },
-    calendar: () => openTool('hebrewCalendar', 'screen-main'),
+    // Le widget « À venir » : l'onglet Fêtes, placé sur la fête ou le jeûne en cours, sinon le prochain.
+    calendar: () => {
+        const day = widgetToday();
+        const next = day ? WidgetDataCore.nextInCalendar(day.ctx.fixed, day.israel) : null;
+        if (!next) return false;
+        hcalOpenFeast(next.id, next.year, day.israel, true);
+    },
     mitsva: () => {
         const day = widgetToday();
         const items = day ? widgetMitsvaItems(day.fixed) : null;

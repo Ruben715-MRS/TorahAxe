@@ -232,6 +232,8 @@
 .sd-rub.is-off { opacity: 0.6; }
 /* Dans le texte : une consigne en petit passe en police d'interface ; un texte de prière en petit garde presque sa taille et sa couleur. */
 .sd-seg .sd-small-rub.sd-rub-line { display: block; text-align: left; text-align-last: left; direction: ltr; margin-bottom: 4px; }
+.sd-seg .sd-small-rub.sd-rub-long { line-height: 1.45; margin-bottom: 8px; }
+.sd-rub-long + br { display: none; }
 .sd-seg .sd-small-rub { font-family: var(--font-main); font-size: 0.56em; color: var(--muted-text); }
 .sd-seg .sd-small-text { font-size: 0.9em; color: var(--text-dark); line-height: inherit; }
 .sd-seg .sd-small-text .sd-small-text { font-size: 1em; }
@@ -576,3 +578,32 @@
 .sd-lookup-mark { position: absolute; pointer-events: none; border-radius: 4px; background: rgba(212, 160, 23, 0.32); box-shadow: 0 2px 0 var(--accent, #d4a017); mix-blend-mode: multiply; }
 :root[data-theme="dark"] .sd-lookup-mark { mix-blend-mode: normal; background: rgba(212, 160, 23, 0.28); }
 #screen-tool-siddur.talmud-lookup-open .sd-content { margin-bottom: 48vh; }   /* de la place pour faire défiler le texte au-dessus de la fiche */
+
+/* --- Halakha pratique (js/app/halakha.js) : les notes de halakha du Siddour, par thème et par situation. --- */
+.hl-panel { max-width: 640px; }
+.hl-topbtns { position: fixed; top: calc(var(--sat-fixed) + 20px); right: 16px; z-index: 60; }   /* comme .sd-topbtns */
+.hl-topbtns .hidden { display: none; }
+.hl-seg .ui-seg-btn { flex: 1 1 0; font-weight: 600; }
+.hl-seg .ui-seg-dot { display: none; }
+.hl-seg .ui-seg-btn[aria-pressed="true"] { background: var(--primary-blue); color: #fff; }
+:root[data-theme="dark"] .hl-seg .ui-seg-btn[aria-pressed="true"] { background: #2F5BC4; }
+.hl-now { display: flex; align-items: center; gap: 12px; width: 100%; margin: 12px 0 4px; padding: 12px 16px; border: 0; border-radius: 14px; background: #001a4b; color: #fff; font: inherit; text-align: start; cursor: pointer; }
+:root[data-theme="dark"] .hl-now { background: #1b3a7a; }
+.hl-now::after { content: '›'; font-size: 22px; line-height: 1; }
+.hl-now-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; line-height: 1.3; }
+.hl-now-head { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #a9c8ff; }
+.hl-now-title { font-size: 16.5px; font-weight: 700; }
+.hl-now-sub { font-size: 13px; opacity: 0.88; }
+.hl-bar { margin: 8px 0 12px; padding: 8px 16px; }
+.hl-bar .search-bar-input, .hl-bar .search-bar-input:focus { padding: 4px 0; border: 0; outline: none; box-shadow: none; background: transparent; }
+.hl-note { margin: 8px 0 0; padding: 12px 16px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); box-shadow: var(--card-shadow); color: var(--text-dark); font-size: 15px; line-height: 1.5; text-align: start; }
+.hl-note > .sd-halakha-h:first-child { margin-top: 0; }
+.hl-hit { animation: hl-hit 2.4s ease-out; border-radius: 8px; }
+@keyframes hl-hit { 0%, 45% { background: var(--selected-tint); box-shadow: 0 0 0 6px var(--selected-tint); } 100% { background: transparent; box-shadow: 0 0 0 6px transparent; } }
+@media (prefers-reduced-motion: reduce) { .hl-hit { animation: none; } }
+.hl-actions { position: sticky; bottom: -20px; z-index: 5; display: flex; gap: 10px; margin-top: 12px; padding: 10px 0 calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--bg-color); }
+.hl-btn { flex: 1 1 0; min-height: 46px; margin: 0; padding: 10px 12px; border: 1.5px solid var(--primary-blue); border-radius: 9999px; background: var(--surface); color: var(--primary-blue); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.hl-btn.is-main { background: var(--primary-blue); color: #fff; }
+:root[data-theme="dark"] .hl-btn { border-color: var(--accent-soft); color: var(--accent-light); }
+:root[data-theme="dark"] .hl-btn.is-main { background: var(--accent-soft); color: #0b1220; }
+.hl-btn:focus-visible, .hl-now:focus-visible { outline: 2px solid var(--home-gold, #96621a); outline-offset: 2px; }

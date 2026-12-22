@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Seule la liste choisie est sauvegardée : le fichier que l'application écrit dans backup/ (js/app/cloud-backup.js). Ni le stockage de la WebView, ni les livres téléchargés. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="file" path="backup/" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="backup/" />
+    </device-transfer>
+</data-extraction-rules>

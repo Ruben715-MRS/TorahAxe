@@ -20,7 +20,7 @@ const sections = [...layout.matchAll(/as: '(\w+)', ids: (\[[^\]]*\])/g)].map(m =
 const entryLine = (id) => home.split('\n').find(l => new RegExp('^\\s*' + id + ': \\{').test(l));
 
 test('Étude et Explorer : les sections attendues', () => {
-    assert.deepStrictEqual(sections.map(s => s.as), ['texts', 'texts', 'games', 'games', 'games', 'games', 'games', 'mini']);   // les textes, la Bibliothèque (ses rayons), « Mon étude », puis les rayons d'Étude et d'Explorer
+    assert.deepStrictEqual(sections.map(s => s.as), ['texts', 'texts', 'games', 'games', 'games', 'games', 'games', 'games', 'mini']);   // les textes, la Bibliothèque (ses rayons), « Mon étude », puis les rayons d'Étude et d'Explorer
     const all = sections.flatMap(s => s.ids);
     assert.strictEqual(new Set(all).size, all.length, 'un outil en double');
     all.forEach(id => assert.ok(entryLine(id), id + ' : absent de HOME_ENTRIES'));
