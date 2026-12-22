@@ -378,7 +378,13 @@ const WIDGET_ROUTES = {
     },
     omer: () => { if (typeof openOmer !== 'function') return false; openOmer('screen-main'); },
     dates: () => { if (typeof openDates !== 'function') return false; openDates('screen-main'); },
-    calendar: () => openTool('hebrewCalendar', 'screen-main'),
+    // Le widget « À venir » : l'onglet Fêtes, placé sur la fête ou le jeûne en cours, sinon le prochain.
+    calendar: () => {
+        const day = widgetToday();
+        const next = day ? WidgetDataCore.nextInCalendar(day.ctx.fixed, day.israel) : null;
+        if (!next) return false;
+        hcalOpenFeast(next.id, next.year, day.israel, true);
+    },
     mitsva: () => {
         const day = widgetToday();
         const items = day ? widgetMitsvaItems(day.fixed) : null;
