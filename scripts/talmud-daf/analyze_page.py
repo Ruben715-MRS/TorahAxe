@@ -21,7 +21,7 @@ Chaîne complète pour un traité : fetch_scans.py (scans, hors dépôt), analyz
 Dépendances : tesseract avec le modèle heb (paquets tesseract-ocr, tesseract-ocr-heb), numpy, scipy, opencv-python-headless, fonttools,
 brotli, edlib.
 """
-import argparse, json, os, re, subprocess, sys, tempfile
+import argparse, copy, json, os, re, subprocess, sys, tempfile
 import cv2, numpy as np
 from scipy.ndimage import gaussian_filter1d
 from scipy.signal import find_peaks
@@ -321,6 +321,38 @@ def uncovered(ink, out, info, frames, y_top):
     return [(k * 14, min(a for a, _ in v), max(b for _, b in v), len(v)) for k, v in sorted(rows.items())
             if len(v) >= 8 and max(b for _, b in v) - min(a for a, _ in v) >= 60]
 
+def split_groups(ink, info):
+    """Une ligne d'un bloc pleine largeur qui porte en fait les deux commentaires côte à côte, séparés par un blanc trop étroit pour une gouttière
+    (ex. Pessa'him 40a, 32a : première ligne, Tossafot à gauche et Rachi à droite, 18 px entre les deux, rangée entière dans Tossafot) : si les
+    lignes des deux colonnes juste au-dessous ou au-dessus (25 px) laissent entre elles un couloir, et que la ligne y a un blanc d'au moins
+    12 px (plus qu'entre deux mots), elle est coupée là ; chaque moitié rejoint sa colonne. Rend le nombre de lignes coupées."""
+    cut = 0
+    for gi, grp in enumerate(info['groups']):
+        keep = []
+        for l in grp:
+            y, a, b = l[0], l[1], l[2]
+            L = [m for m in info['left'] if 0 < abs(m[0] - y) <= 25]; R = [m for m in info['right'] if 0 < abs(m[0] - y) <= 25]
+            if not L or not R: keep.append(l); continue
+            xe, xs = max(m[2] for m in L), min(m[1] for m in R)
+            if xs - xe < 8 or not (a < xe - 40 and b > xs + 40): keep.append(l); continue
+            prof = ink[max(0, y - 6):y + 5, xe - 6:xs + 6].sum(0); best = None; k = 0
+            while k < len(prof):
+                if prof[k] == 0:
+                    j = k
+                    while j < len(prof) and prof[j] == 0: j += 1
+                    if best is None or j - k > best[1] - best[0]: best = (k, j)
+                    k = j
+                else: k += 1
+            if not best or best[1] - best[0] < 12: keep.append(l); continue
+            x0, x1 = xe - 6 + best[0], xe - 6 + best[1]
+            lw, rw = type(l)([y, a, x0] + list(l[3:])), type(l)([y, x1, b] + list(l[3:]))
+            info['left'].append(lw); info['right'].append(rw); info.setdefault('cuts', []).append((l, lw, rw)); cut += 1
+        info['groups'][gi] = keep
+    info['left'].sort(); info['right'].sort()
+    keep = [i for i, g in enumerate(info['groups']) if g]
+    info['groups'] = [info['groups'][i] for i in keep]; info['defaults'] = [info['defaults'][i] for i in keep]
+    return cut
+
 def extend_lines(ink, lines, g, frames, cls, maxgap=26):
     """Prolonge chaque ligne (de chaque flux) à gauche et à droite sur l'encre contiguë de sa bande (blanc ≤ maxgap px), dans le corps de page,
     sans entrer dans la boîte d'une autre ligne ni d'un cadre."""
@@ -378,6 +410,10 @@ def header_end(ink):
             if y - top >= 12: return min(y, top + 30)
             top = None
     return 53
+
+class Abandon(Exception):
+    """Page dont le plan ne peut pas être juste, reconnue tôt : on s'arrête sans écrire de plan (la page reste en reconstruction)."""
+
 
 def extract_lines(ink, side):
     """Toutes les lignes du corps de la page, sans supposer la forme de la page : lignes détectées colonne par colonne (gauche, centre, droite ;
@@ -652,6 +688,7 @@ def main():
         keep = [i for i, g in enumerate(info['groups']) if body(g)]
         info['groups'] = [body(info['groups'][i]) for i in keep]; info['defaults'] = [info['defaults'][i] for i in keep]
         lines = assemble(info, info['defaults'], side)
+    info_split = copy.deepcopy(info); nc = split_groups(ink, info_split)       # essayé plus bas : gardé si chaque moitié concorde mieux
     frames = find_frames(im, ink, info['g'])
     def in_frame(l): return any(f[1] - 4 <= l[0] <= f[3] + 4 and l[1] >= f[0] - 10 and l[2] <= f[2] + 10 for f in frames)
     info['G'] = [l for l in info['G'] if not in_frame(l)]
@@ -687,6 +724,26 @@ def main():
             if r: tot += sum(r['err'])
         return tot
     # blocs pleine largeur : on garde l'attribution (gauche / droite) dont les lignes concordent le mieux avec nos textes
+    # ligne pleine largeur coupée entre les deux commentaires (split_groups) : gardé seulement si chacune de ses moitiés concorde dans son
+    # commentaire, nettement mieux que la ligne entière (une ligne de Guémara pleine largeur prise pour un bloc de commentaire n'y gagne rien :
+    # ex. Berakhot 11a)
+    # (une ligne de Guémara pleine largeur prise pour un bloc de commentaire n'y gagne rien : ex. Berakhot 11a)
+    if nc:
+        ls2 = assemble(info_split, info_split['defaults'], side)
+        def err_of(ls, x, l):
+            r = run(x, ls[x]); k = next((k for k, m in enumerate(ls[x]) if tuple(m[:3]) == tuple(l[:3])), None)
+            return r['err'][k] if r is not None and k is not None else None
+        cuts = info_split['cuts']; ok = bool(cuts)
+        for whole, left, right in cuts:
+            xw = next((x for x in 'RT' if any(tuple(m[:3]) == tuple(whole[:3]) for m in lines[x])), None)
+            xl, xr = ('T', 'R') if side == 'a' else ('R', 'T')
+            ew, el, er = (err_of(lines, xw, whole) if xw else None), err_of(ls2, xl, left), err_of(ls2, xr, right)
+            if ew is None or el is None or er is None or not (el <= TOL[xl] and er <= TOL[xr] and max(el, er) < ew - 0.1): ok = False
+            print('ligne pleine largeur y=%d : entière %s, coupée %s + %s' % (whole[0], ew if ew is None else round(ew, 2), el if el is None else round(el, 2),
+                                                                             er if er is None else round(er, 2)), file=sys.stderr)
+        if ok:
+            info, lines = info_split, ls2
+            print('%d ligne(s) pleine largeur coupée(s) entre les deux commentaires' % nc, file=sys.stderr)
     sides = list(info['defaults'])
     if info['groups']:
         base_cost = cost(lines)
@@ -715,9 +772,12 @@ def main():
         nb = ys[1] - ys[0] if end == 0 and len(ys) > 1 else (ys[-1] - ys[-2] if len(ys) > 1 else 0)
         if (ws and all(base_g <= w < base_g + n_g for w in ws) and not wide and r['err'][end] <= 0.5 and abs(nb - pt) <= 2): return None
         return l
-    extra = []
+    extra = []; ng0 = len(lines['G'])
     for end in (0, -1):
         while True:
+            # plus d'un quart des lignes de Guémara (et au moins 8) fausses en bord : la Guémara est mal délimitée, le plan ne peut pas être juste ;
+            # chaque retrait réalignant la page, le poursuivre coûterait de longues minutes (ex. Chabbath 44b, plus de 50 lignes)
+            if len(extra) >= max(8, ng0 // 4): raise Abandon('Guémara mal délimitée : %d lignes fausses en bord' % len(extra))
             l = g_edge(end)
             if l is None: break
             lines['G'] = lines['G'][1:] if end == 0 else lines['G'][:-1]; extra.append(tuple(int(v) for v in l[:3]))
@@ -772,6 +832,12 @@ def main():
     # une ligne fausse en tête ou en queue d'un flux est écartée (ex. Berakhot 38a : une ligne d'un autre texte en bas de page, où l'alignement
     # avait rangé les 9 premiers mots de 38b) : sinon elle prend des mots à la page voisine. Ses mots, s'il y en a, reviennent à la voisine,
     # et check_coverage.py rejette le plan si elle ne les montre pas.
+    for x in 'RT':
+        r = run(x, lines[x])
+        if r and len(r['err']) >= 20 and nbad(x, lines[x]) > 0.4 * len(r['err']):
+            # plus de 40 % des lignes d'un commentaire fausses (ex. Erouvin 101a, 71 sur 72) : le plan ne peut pas passer le contrôle (10 % au plus),
+            # et l'élagage ligne par ligne qui suit prendrait de longues minutes
+            raise Abandon('%s : %d lignes fausses sur %d' % (x, nbad(x, lines[x]), len(r['err'])))
     dropped = {'R': [], 'T': []}
     for s in 'RT':
         while lines[s]:
@@ -958,4 +1024,8 @@ def main():
     return out
 
 if __name__ == '__main__':
-    main()
+    try: main()
+    except Abandon as e:
+        print('  échec page :', e, file=sys.stderr)
+        print('VERDICT abandon', file=sys.stderr)
+        print('plan NON écrit : le contrôle échoue (voir VERDICT) ; la page reste en reconstruction en colonnes', file=sys.stderr)
