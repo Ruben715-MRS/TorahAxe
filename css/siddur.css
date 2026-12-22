@@ -29,7 +29,7 @@
     cursor: pointer;
     padding: 0;
 }
-:root[data-theme="dark"] .sd-round { background: #1B212B; }
+:root[data-theme="dark"] .sd-round { background: var(--surface); }
 .sd-round svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .sd-round:focus-visible, .sd-read-title:focus-visible, .sd-read-aa:focus-visible, .sd-sw:focus-visible, .sd-sheet-close:focus-visible { outline: 2px solid var(--home-gold, #96621a); outline-offset: 2px; }
 #screen-tool-siddur.is-reading .sd-topbtns,
@@ -110,7 +110,7 @@
 .sd-nav-btn:active { background: var(--surface-2); }
 .sd-nav-btn.sd-next { grid-column: 2; text-align: end; }
 .sd-nav-dir { font-size: 12px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--primary-blue, #1d3566); }
-:root[data-theme="dark"] .sd-nav-dir { color: #9cc0e0; }
+:root[data-theme="dark"] .sd-nav-dir { color: var(--accent-light); }
 .sd-nav-name { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
 .sd-nav-sub { font-size: 12.5px; color: var(--muted-text); }
 .sd-section-box { scroll-margin-top: calc(var(--sat) + 70px); }
@@ -191,7 +191,7 @@
 .sd-sw { width: 46px; height: 28px; border-radius: 99px; border: 0; background: var(--border-soft); position: relative; cursor: pointer; flex: none; padding: 0; }
 .sd-sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); transition: left 0.15s; }
 .sd-sw.is-on { background: var(--primary-blue); }
-:root[data-theme="dark"] .sd-sw.is-on { background: #2475ab; }
+:root[data-theme="dark"] .sd-sw.is-on { background: var(--accent-fill); }
 .sd-sw.is-on::after { left: 21px; }
 @media (prefers-reduced-motion: reduce) { .sd-sw::after { transition: none; } }
 
@@ -441,7 +441,7 @@
 .sd-role::before { content: ""; width: 14px; height: 2px; border-radius: 2px; background: currentColor; }
 .sd-role.is-resp, .sd-role.is-fast { color: var(--primary-blue, #1d3566); }
 :root[data-theme="dark"] .sd-role { color: #dcaa4c; }
-:root[data-theme="dark"] .sd-role.is-resp, :root[data-theme="dark"] .sd-role.is-fast { color: #8fb4f0; }
+:root[data-theme="dark"] .sd-role.is-resp, :root[data-theme="dark"] .sd-role.is-fast { color: var(--accent-light); }
 .sd-role + .sd-seg { margin-top: 2px; padding-inline-start: 10px; border-inline-start: 3px solid color-mix(in srgb, var(--home-gold, #96621a) 55%, transparent); }
 .sd-role.is-resp + .sd-seg, .sd-role.is-fast + .sd-seg { border-inline-start-color: color-mix(in srgb, var(--primary-blue, #1d3566) 45%, transparent); }
 
@@ -586,12 +586,12 @@
 .hl-seg .ui-seg-btn { flex: 1 1 0; font-weight: 600; }
 .hl-seg .ui-seg-dot { display: none; }
 .hl-seg .ui-seg-btn[aria-pressed="true"] { background: var(--primary-blue); color: #fff; }
-:root[data-theme="dark"] .hl-seg .ui-seg-btn[aria-pressed="true"] { background: #2F5BC4; }
-.hl-now { display: flex; align-items: center; gap: 12px; width: 100%; margin: 12px 0 4px; padding: 12px 16px; border: 0; border-radius: 14px; background: #001a4b; color: #fff; font: inherit; text-align: start; cursor: pointer; }
-:root[data-theme="dark"] .hl-now { background: #1b3a7a; }
+:root[data-theme="dark"] .hl-seg .ui-seg-btn[aria-pressed="true"] { background: var(--accent-fill); }
+.hl-now { display: flex; align-items: center; gap: 12px; width: 100%; margin: 12px 0 4px; padding: 12px 16px; border: 0; border-radius: 14px; background: var(--accent); color: #fff; font: inherit; text-align: start; cursor: pointer; }
+:root[data-theme="dark"] .hl-now { background: var(--accent-dark); }
 .hl-now::after { content: '›'; font-size: 22px; line-height: 1; }
 .hl-now-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; line-height: 1.3; }
-.hl-now-head { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #a9c8ff; }
+.hl-now-head { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-pale); }
 .hl-now-title { font-size: 16.5px; font-weight: 700; }
 .hl-now-sub { font-size: 13px; opacity: 0.88; }
 .hl-bar { margin: 8px 0 12px; padding: 8px 16px; }

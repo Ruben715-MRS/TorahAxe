@@ -156,5 +156,5 @@ html.sim-on .sim-shortcut { background: color-mix(in srgb, #b45309 12%, var(--su
 /* La ligne du lieu : toute la largeur, comme une ligne de réglage. */
 .sim-place-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 0 14px; box-sizing: border-box; border: 1px solid var(--rule); border-radius: 14px; background: var(--surface); color: var(--text-dark); font: inherit; font-size: 14px; cursor: pointer; }
 .sim-place-row strong { font-weight: 700; color: var(--primary-blue); text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-:root[data-theme="dark"] .sim-place-row strong { color: #9cc0e0; }
+:root[data-theme="dark"] .sim-place-row strong { color: var(--accent-light); }
 .sim-seg { width: 100%; }

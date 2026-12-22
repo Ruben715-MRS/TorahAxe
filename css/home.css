@@ -92,7 +92,7 @@ body > #screen-main {
     font-size: 12px;
     font-weight: 600;
     color: var(--primary-blue);
-    background: rgba(10, 31, 92, 0.08);
+    background: rgba(var(--accent-rgb), 0.08);
 }
 :root[data-theme="dark"] .home-night { color: var(--text-dark); background: rgba(255, 255, 255, 0.12); }
 
