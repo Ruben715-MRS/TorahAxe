@@ -59,7 +59,8 @@
         return hit && hit.length === 1 ? hit.slice() : [];
     }
     function usable(word) { return !/[א-ת][\u0591-\u05C7]*["״'׳’][א-ת]/.test(String(word)); }   // un sigle (מ״ט) n'est pas un mot
-    function whole(word) { return usable(word) ? find(parse(word)) : []; }
+    // Le nom de la lettre vav s'écrit parfois avec des guillemets (וָי״ו) sans être un sigle.
+    function whole(word) { word = String(word).replace(/^וָי[״"]ו$/, 'וָיו'); return usable(word) ? find(parse(word)) : []; }
     function peeled(word, max) {
         var p = usable(word) ? parse(word) : [], bare = !hasVowels(p);
         for (var n = 0; n < (max || 3); n++) {
