@@ -7,6 +7,7 @@ class MainViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(WidgetBridgePlugin())
         bridge?.registerPluginInstance(CompassPlugin())
         bridge?.registerPluginInstance(CalendarExportPlugin())
+        bridge?.registerPluginInstance(CloudBackupPlugin())
     }
 
     // Apparence « Auto » : quand l'app passe en arrière-plan, iOS la photographie en clair puis en sombre pour le sélecteur

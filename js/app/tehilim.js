@@ -94,14 +94,17 @@ function tehilimBack() { sdCloseSheet(); gamesBackTo(tehilimReturn); }
 // --- Réglages d'affichage (propres à cet écran) ------------------------------------------------------------------
 // Par défaut : hébreu seul (Phonétique et Traduction éteintes), texte continu.
 const TEHILIM_VIEW_KEY = 'tehilimView';
+// La taille de l'hébreu, en px (le reste du texte suit) ; 21 par défaut.
+const TEHILIM_SIZES = [18, 21, 24, 28, 32, 37];
+const TEHILIM_SIZE_DEFAULT = 1;
 function tehilimView() {
     try {
         const v = JSON.parse(localStorage.getItem(TEHILIM_VIEW_KEY) || 'null');
         if (v && typeof v === 'object') {
-            return { tr: v.tr === true, fr: v.fr === true, int: v.int === true, layout: v.layout === 'verses' ? 'verses' : 'text' };
+            return { tr: v.tr === true, fr: v.fr === true, int: v.int === true, layout: v.layout === 'verses' ? 'verses' : 'text', size: TEHILIM_SIZES[v.size] ? v.size : TEHILIM_SIZE_DEFAULT };
         }
     } catch (e) { /* valeurs par défaut */ }
-    return { tr: false, fr: false, int: false, layout: 'text' };
+    return { tr: false, fr: false, int: false, layout: 'text', size: TEHILIM_SIZE_DEFAULT };
 }
 function tehilimSaveView(v) {
     try { localStorage.setItem(TEHILIM_VIEW_KEY, JSON.stringify(v)); } catch (e) { /* valable pour cette visite */ }
@@ -120,9 +123,16 @@ function tehilimSetLayout(layout) {
     tehilimApplyView();
     tehilimRenderReading();
 }
+function tehilimResize(delta) {
+    const v = tehilimView();
+    v.size = Math.max(0, Math.min(TEHILIM_SIZES.length - 1, v.size + delta));
+    tehilimSaveView(v);
+    tehilimApplyView();
+}
 function tehilimApplyView() {
     if (!tehilimEls) return;
     const v = tehilimView();
+    tehilimEls.body.style.setProperty('--teh-k', String(TEHILIM_SIZES[v.size] / TEHILIM_SIZES[TEHILIM_SIZE_DEFAULT]));
     tehilimEls.body.classList.toggle('teh-hide-tr', !v.tr);
     tehilimEls.body.classList.toggle('teh-hide-fr', !v.fr);
     tehilimEls.body.classList.toggle('teh-hide-int', !v.int);
@@ -172,6 +182,20 @@ function tehilimFillDisplay(box) {
     };
     const v = tehilimView();
     box.appendChild(tehilimEl('p', 'sd-sheet-sub', t('tehilim.sheet_text')));
+    const size = tehilimEl('div', 'sd-opt');
+    size.appendChild(tehilimEl('span', '', t('tehilim.size')));
+    const sizes = tehilimEl('div', 'sd-seg-btns');
+    [['A−', 'tools.sd_smaller', -1], ['A+', 'tools.sd_bigger', 1]].forEach(([sign, label, delta]) => {
+        const b = tehilimEl('button', '', sign);
+        b.type = 'button';
+        b.dataset.key = 'size' + delta;
+        b.setAttribute('aria-label', t(label));
+        b.disabled = !TEHILIM_SIZES[v.size + delta];
+        b.onclick = () => { tehilimResize(delta); redraw(b.dataset.key); };
+        sizes.appendChild(b);
+    });
+    size.appendChild(sizes);
+    box.appendChild(size);
     box.appendChild(sdSwitch(t('hanouka.view_tr'), v.tr, () => tehilimToggle('tr')));
     box.appendChild(sdSwitch(t('hanouka.view_fr'), v.fr, () => tehilimToggle('fr')));
     box.appendChild(sdSwitch(t('tehilim.view_int'), v.int, () => { tehilimToggle('int'); note.hidden = !tehilimView().int; }));

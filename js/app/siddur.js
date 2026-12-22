@@ -1352,6 +1352,17 @@ function sdUpdateReadBar() {
     const found = sdFindSection(id);
     const name = toolEl('sd-read-name'), sub = toolEl('sd-read-sub');
     if (!found || !name || !sub) return;
+    const outline = sdOutline();
+    if (outline) {
+        // la partie du texte qu'on lit : son nom, et son rang
+        let at = 0;
+        outline.forEach((p, k) => { const h = document.getElementById('sd-out-' + p.at); if (h && h.getBoundingClientRect().top <= limit + 8) at = k; });
+        name.textContent = outline[at].fr;
+        sub.textContent = sdCleanTitle(found.section.fr).replace(/\s*\([^)]*\)\s*$/, '') + ' · ' + (at + 1) + ' sur ' + outline.length;
+        const nav = toolEl('sd-parts'), cur = String(outline[at].at);
+        if (nav && nav.dataset.cur !== cur) { nav.dataset.cur = cur; sdShowPart(nav, cur); }
+        return;
+    }
     name.textContent = found.section.fr;
     if (sdView.ids.length > 1) sub.textContent = sdView.title + ' · ' + (sdTabIds().indexOf(id) + 1) + ' sur ' + sdTabIds().length;
     else {
@@ -1370,8 +1381,19 @@ function sdSingleParts(found) {
     return SiddurCore.partsFor(found.section.id, sdView.rayon && sdView.rayon.ids, found.group.sections, sid => { const f = sdFindSection(sid); return f ? { fr: f.section.fr, he: f.section.he } : null; });
 }
 function sdInRayon(found) { return !!(sdView.rayon && sdView.rayon.ids.indexOf(found.section.id) !== -1 && sdView.rayon.ids.length > 1); }
+// Un long texte lu seul (Séli'hot séfarades) : ses parties, d'après les titres posés dans le texte (js/siddurOutlineData.js) ; null pour les autres.
+let sdOutlineOpen = null;
+function sdOutline() {
+    return sdView.ids.length === 1 && sdOutlineOpen && sdOutlineOpen.id === sdView.ids[0] && sdOutlineOpen.parts.length ? sdOutlineOpen.parts : null;
+}
+function sdOutlineGo(at) {
+    const target = document.getElementById('sd-out-' + at);
+    if (target) target.scrollIntoView({ block: 'start' });
+}
 function sdPartsList() {
     if (!sdIndex) return null;
+    if (sdOutline()) return sdOutline().map(p => ({ id: String(p.at), fr: p.fr }));
+    if (sdView.ids.length === 1 && SiddurOutline.has(sdView.ids[0])) return null;      // pas encore chargé
     if (sdView.ids.length > 1) return sdTabIds().map(id => { const f = sdFindSection(id); return { id, fr: f ? f.section.fr : id }; });
     const found = sdFindSection(sdView.ids[0]);
     if (!found || found.group.id === 'zemirot-chabbat') return null;
@@ -1384,14 +1406,17 @@ function sdPartsNav() {
     const nav = sdEl('nav', 'sd-parts');
     nav.id = 'sd-parts';
     nav.setAttribute('aria-label', 'Parties de l\'office');
-    const multi = sdView.ids.length > 1;
+    const outline = !!sdOutline();
+    const multi = outline || sdView.ids.length > 1;
+    if (outline) nav.setAttribute('aria-label', 'Parties du texte');
     list.forEach(it => {
         const b = sdEl('button', 'sd-part', sdShortName(it.fr));
         b.type = 'button';
         b.dataset.id = it.id;
         if (!multi && it.id === sdView.ids[0]) b.setAttribute('aria-current', 'true');
         b.onclick = () => {
-            if (multi) { const target = document.getElementById('sd-sec-' + it.id); if (target) target.scrollIntoView({ block: 'start' }); }
+            if (outline) sdOutlineGo(it.id);
+            else if (multi) { const target = document.getElementById('sd-sec-' + it.id); if (target) target.scrollIntoView({ block: 'start' }); }
             else if (it.id !== sdView.ids[0]) sdOpen([it.id], it.fr, null, sdView.rayon);
         };
         nav.appendChild(b);
@@ -2199,6 +2224,20 @@ function sdOpenToc() {
     const found = sdFindSection(sdView.ids[0]);
     if (single && found && found.group.id === 'zemirot-chabbat') { sdOpenZemirot(found.section.tab || 'soir', found.section.id); return; }
     const current = toolEl('sd-read-name') ? toolEl('sd-read-name').textContent : '';
+    const outline = sdOutline();
+    if (outline) {
+        sdSheet(sdShortName(found ? found.section.fr : sdView.title), (body) => {
+            const list = sdEl('div', 'home-rows sd-outline');
+            outline.forEach(p => {
+                const isCurrent = p.fr === current;
+                const b = sdRowButton({ he: p.he, title: p.fr, desc: [p.note, isCurrent ? 'En cours de lecture' : ''].filter(Boolean).join(' · ') }, () => { sdCloseSheet(); sdOutlineGo(p.at); });
+                if (isCurrent) b.setAttribute('aria-current', 'true');
+                list.appendChild(b);
+            });
+            body.appendChild(list);
+        });
+        return;
+    }
     sdSheet(single && found ? (sdInRayon(found) ? sdView.rayon.title : sdCleanTitle(found.group.fr)) : sdView.title, (body) => {
         const list = sdEl('div', 'home-rows');
         let items;
@@ -2270,6 +2309,7 @@ function sdRenderReader(body) {
         if (sdHatsotView) content.appendChild(sdHatsotGuide(sdHatsotView));
         sections.forEach(section => {
             const sec = sdRenderSection(section);
+            sdFoldRubrics(sec, section.id);
             sdVowelTitles(sec);
             if (sdHatsotView && sections.length > 1) sdHatsotFold(sec, section.id, sdHatsotView);
             content.appendChild(sec);
@@ -2427,14 +2467,17 @@ function sdRenderNodes(nodes, parent, skipMark) {
                 parent.appendChild(r);
                 return;
             }
-            const inlineFr = node.n === 'small' && !m && !sdPrefs.heRub && !SD_HAS_NIQQUD.test(SiddurCore.plain(node)) ? sdInlineRubricFr(SiddurCore.plain(node)) : null;
+            // Une consigne liée au jour (« בעשרת ימי תשובה מוסיפים: ») se traduit comme les autres ; elle garde la couleur de son état.
+            const rub = !m || m.role === 'rubric';
+            const inlineFr = node.n === 'small' && rub && !sdPrefs.heRub && !SD_HAS_NIQQUD.test(SiddurCore.plain(node)) ? sdInlineRubricFr(SiddurCore.plain(node)) : null;
             // La consigne des trois pas en arrière après le Kaddich : sur sa propre ligne, avant Ossé chalom (en ligne, il s'intercalait dans le texte hébreu).
-            const ownLine = inlineFr && /^האומרים קדיש פוסעים שלוש פסיעות לאחור$/.test(SiddurCore.plain(node).replace(/\s+/g, ' ').trim());
-            if (inlineFr) { const r = sdEl('span', 'sd-small sd-small-rub' + (ownLine ? ' sd-rub-line' : ''), inlineFr); r.lang = 'fr'; r.dir = 'ltr'; parent.appendChild(r); return; }
+            // Une longue consigne aussi : en ligne, elle s'étirait sur la largeur du texte justifié.
+            const ownLine = inlineFr && (inlineFr.length > 90 || /^האומרים קדיש פוסעים שלוש פסיעות לאחור$/.test(SiddurCore.plain(node).replace(/\s+/g, ' ').trim()));
+            if (inlineFr) { const r = sdEl('span', 'sd-small sd-small-rub' + (ownLine ? ' sd-rub-line' : '') + (inlineFr.length > 90 ? ' sd-rub-long' : '') + (m ? ' ' + sdVariantClass(m) : ''), inlineFr); r.lang = 'fr'; r.dir = 'ltr'; parent.appendChild(r); return; }
             const split = node.n === 'small' && !m && !sdPrefs.heRub ? sdSplitRubricFr(SiddurCore.plain(node)) : null;
             if (split) {
                 // split.fr finit déjà par deux-points quand la consigne le portait : on ne le double pas. Avec du texte hébreu derrière, la consigne a sa propre ligne, alignée à gauche.
-                const r = sdEl('span', 'sd-small sd-small-rub' + (split.rest ? ' sd-rub-line' : ''), split.fr + (split.rest && !/:\s*\)?$/.test(split.fr) ? ' :' : '')); r.lang = 'fr'; r.dir = 'ltr'; parent.appendChild(r);
+                const r = sdEl('span', 'sd-small sd-small-rub' + (split.rest || split.fr.length > 90 ? ' sd-rub-line' : '') + (split.fr.length > 90 ? ' sd-rub-long' : ''), split.fr + (split.rest && !/:\s*\)?$/.test(split.fr) ? ' :' : '')); r.lang = 'fr'; r.dir = 'ltr'; parent.appendChild(r);
                 if (split.rest) { const h = sdEl('strong', 'sd-small sd-small-text'); h.lang = 'he'; h.dir = 'rtl'; h.appendChild(sdTextNode(' ' + split.rest)); parent.appendChild(h); }
                 if (split.tail) parent.appendChild(document.createTextNode(split.tail));
                 return;
@@ -2560,6 +2603,21 @@ const SD_INLINE_RUBRICS = {
 // Consignes ajoutées après un tour complet du Siddour (Roch Hachana, Haggada de Pessah, Chabbat, Hanouka…) : celles qui restaient en hébreu.
 // Même clé que ci-dessus. Traductions à relire par un rav (note pour le développeur : elle ne s'affiche pas dans l'application).
 Object.assign(SD_INLINE_RUBRICS, {
+    'כשאומר "עננו" יזהר מאד שלא להדגיש הנו"ן, שלא ישמע מלשון עינוי חלילה': 'En disant « Anénou », bien veiller à ne pas appuyer sur le noun : on y entendrait le mot « souffrance », à D. ne plaise',
+    'בשבת כשאומר איה, יכוון לקבל תוספת נשמה יתירה': 'Le Chabbat, en disant « Ayé », on pense à recevoir l\'âme supplémentaire',
+    'בתיבת אחד יכוון שהוא מוכן למסור נפשו על קידוש השם': 'Au mot « É\'had », on pense que l\'on est prêt à donner sa vie pour sanctifier le Nom',
+    'בשבת יום טוב אין אומרים פסוק זה': 'Le Chabbat et les jours de fête, on ne dit pas ce verset',
+    'בשבת תשובה': 'Le Chabbat Chouva',
+    'עמידה לליל שבת': 'Amida du vendredi soir',
+    'יניח הכוס מידו ויגלה את המצות.': 'On repose la coupe et l\'on découvre les matsot.',
+    'מחזיר את הקערה אל השולחן. המצות תהיינה מגלות בשעת אמירת ההגדה.': 'On remet le plateau sur la table. Les matsot restent découvertes pendant la lecture de la Haggada.',
+    'מוזגים כוס שלישי ומברכים ברכת המזון.': 'On verse la troisième coupe et l\'on dit le Birkat hamazon.',
+    'שלשה שאכלו כאחד חיבים לזמן והמזמן פותח': 'Trois personnes qui ont mangé ensemble doivent faire le Zimoun ; celui qui le conduit commence',
+    'ושותה בהסיבת שמאל.': 'On boit accoudé à gauche.',
+    'כל אחד מהמסבים לוקח כזית מן המצה השלישית עם כזית מרור, כורכים יחד, אוכלים בהסבה ובלי ברכה. לפני אכלו אומר.': 'Chaque convive prend un kazaït de la troisième matsa avec un kazaït de maror ; on les réunit et on les mange accoudé, sans bénédiction. Avant de manger, on dit :',
+    'כל אחד מהמסבים לוקח כזית מרור, מטבלו בחרוסת, מנער החרוסת, מברך ואוכל בלי הסבה.': 'Chaque convive prend un kazaït de maror, le trempe dans le \'harosset, secoue le \'harosset, dit la bénédiction et mange sans s\'accouder.',
+    'יקח המצות בסדר שהניחן, הפרוסה בין שתי השלמות, יאחז שלשתן בידו ויברך "המוציא" בכוונה על העליונה, ו"על אכילת מצה" בכוונה על הפרוסה. אחר כך יבצע כזית מן העליונה השלמה וכזית שני מן הפרוסה, ויטבלם במלח, ויאכל בהסבה שני הזיתים': 'On prend les matsot dans l\'ordre où on les a posées, la matsa brisée entre les deux entières. On les tient toutes les trois et l\'on dit « Hamotsi » en pensant à celle du haut, puis « Al akhilat matsa » en pensant à la matsa brisée. On prend ensuite un kazaït de celle du haut et un second de la brisée, on les trempe dans le sel et on mange les deux accoudé',
+    'בליל ראשון אומרים': 'Le premier soir, on dit',
     'בחלק מהמהדורות': 'Dans certaines éditions',
     'בתענית ציבור אומר כאן הש"ץ': 'Les jours de jeûne public, l\'officiant dit ici',
     'אוחז המצה בידו ומראה אותה למסובין': 'On tient la matsa à la main et on la montre aux convives',
@@ -3893,6 +3951,41 @@ function sdAboutCard(about) {
     return card;
 }
 
+// Les longues consignes du livre, en français : des notes de halakha repliées (js/siddurRubricFold.js) ; celles qui se suivent n'en font qu'une.
+// Une consigne qui vaut aujourd'hui reste ouverte. Le guide de la 'halla et celui du Gomel sont des textes à lire : ils restent tels quels.
+function sdFoldRubrics(box, sectionId) {
+    if (sdPrefs.heRub || /^(hala|chabbat-ch-gomel)$/.test(SiddurCore.parseRangeId(sectionId).base)) return;
+    // une longue consigne au début d'une ligne de prière : on l'en sort, pour la replier comme les autres
+    box.querySelectorAll('.sd-seg > .sd-rub-long:first-child').forEach(r => {
+        const seg = r.parentNode, before = r.previousSibling;
+        if (r.textContent.length < SiddurRubricFold.LONG || (before && before.textContent.trim())) return;
+        const p = sdEl('p', 'sd-rub', r.textContent);
+        p.lang = 'fr';
+        seg.parentNode.insertBefore(p, seg);
+        while (r.nextSibling && (r.nextSibling.nodeName === 'BR' || !r.nextSibling.textContent.trim())) r.nextSibling.remove();
+        r.remove();
+        if (!seg.textContent.trim()) seg.remove();
+    });
+    const parents = new Set(Array.from(box.querySelectorAll('.sd-rub[lang="fr"]')).map(r => r.parentNode));
+    parents.forEach(parent => {
+        const kids = Array.from(parent.children);
+        const textOf = k => k.lastChild ? k.lastChild.nodeValue || '' : '';
+        const lengths = kids.map(k => k.classList.contains('sd-rub') && k.lang === 'fr' && !k.classList.contains('sd-rub-head') ? textOf(k).length : 0);
+        SiddurRubricFold.runs(lengths).forEach(([from, to]) => {
+            const group = kids.slice(from, to + 1);
+            const fold = sdEl('details', 'sd-about sd-halakha sd-rub-fold');
+            const sum = sdEl('summary');
+            if (group.some(k => k.classList.contains('is-on'))) { fold.open = true; sum.appendChild(sdEl('span', 'sd-chip', 'Aujourd\'hui')); }
+            sum.appendChild(document.createTextNode(SiddurRubricFold.title(textOf(group[0]))));
+            sum.lang = 'fr';
+            fold.appendChild(sum);
+            group.forEach(k => SiddurRubricFold.paragraphs(textOf(k)).forEach(t => { const p = sdEl('p', 'sd-about-row', t); p.lang = 'fr'; fold.appendChild(p); }));
+            parent.insertBefore(fold, group[0]);
+            group.forEach(k => k.remove());
+        });
+    });
+}
+
 // Les notes de halakha séfarade d'un texte (js/siddurHalakhaData.js) : un dépliant fermé sous le titre, avec ses rubriques, ses tableaux et ses sources.
 function sdHalakhaCard(data) {
     const fold = sdEl('details', 'sd-about sd-halakha');
@@ -4722,10 +4815,23 @@ function sdRenderSection(section) {
     let i = 0;
     // Le Chéma (séfarade) : la longue consigne d'intention est remplacée par un dépliant de halakha, à la même place.
     const chemaAt = sdRite() === 'sefarade' && typeof SiddurHalakhaData !== 'undefined' && /^(arvit-chema|chabbat-arvit-chema|chabbat-ch-chema|chacharit-chema)$/.test(section.id) ? bares.findIndex(b => /^יאמר הקריאת שמע באימה/.test(b)) : -1;
+    const outline = SiddurOutline.of(section.id, section.segments), outlineAt = {};
+    outline.forEach(p => { outlineAt[p.at] = p; });
+    if (outline.length) sdOutlineOpen = { id: section.id, parts: [] };       // rempli à mesure que les titres sont posés
     while (i < trees.length) {
         if (i === chemaAt) { out.appendChild(sdHalakhaCard(SiddurHalakhaData.CHEMA)); i++; continue; }
         if (i < tahanEnd) { i++; continue; }             // Minha sans Tahanoun : pas de Vidouï ni de Tahanoun
         if (prof.hidden.has(i)) { i++; continue; }       // la version de l'autre profil
+        const part = outlineAt[i];
+        if (part) {
+            const h = sdEl('h4', 'sd-sec-head sd-out-head');
+            h.id = 'sd-out-' + part.at;
+            const name = sdEl('span', '', part.fr);
+            if (part.note) name.appendChild(sdEl('small', '', part.note));
+            h.appendChild(name);
+            out.appendChild(h);
+            sdOutlineOpen.parts.push(part);
+        }
         if (i === dreamAt) { dreamAt = -1; out.appendChild(sdDreamBlock()); }
         if (i === 0 && banner) { box.appendChild(sdBannerEl(banner)); i++; continue; }
         if (tahan && !tahanCtrl && tahanFirst && !(section.id === 'minha-vidoui' && sdMinhaNoTahanoun(sdCtx))) { tahanCtrl = true; box.appendChild(sdTahanounControls()); }

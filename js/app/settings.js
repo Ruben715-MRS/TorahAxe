@@ -659,7 +659,8 @@ function dtReset() {
     if (!dtConfirm) { dtConfirm = true; dtMsg = ''; apRender(); return; }
     try { localStorage.clear(); } catch (e) { /* rien à effacer */ }
     // Les réglages de rappels reviennent à zéro : on reprogramme (donc on annule) les notifications de l'iPhone.
-    const done = function () { location.reload(); };
+    const reload = function () { location.reload(); };
+    const done = function () { if (typeof cbAndroidForget === 'function') cbAndroidForget().then(reload, reload); else reload(); };
     try {
         const n = typeof TorahAxeNotifications !== 'undefined' ? TorahAxeNotifications.scheduleZmanim() : null;
         if (n && n.then) n.then(done, done); else done();
@@ -703,6 +704,8 @@ function dtRender(body) {
         row.appendChild(cancel);
     }
     wrap.appendChild(row);
+    const cloud = typeof cbSection === 'function' ? cbSection() : null;
+    if (cloud) wrap.appendChild(cloud);
     if (dtTransfer) wrap.appendChild(dtTransferPanel());
     if (dtReceive) wrap.appendChild(dtReceivePanel());
     if (dtMsg) {

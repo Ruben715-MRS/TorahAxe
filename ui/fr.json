@@ -1500,6 +1500,7 @@
     "read_badge": "Psaumes du jour",
     "psalm_n": "Psaume {n}",
     "display": "Réglages de la lecture",
+    "size": "Taille du texte",
     "view_int": "Intentions",
     "int_note": "Pour quoi l'on a coutume de lire chaque psaume, d'après le recueil traditionnel « Chimouch Téhilim ». C'est une prière : elle ne remplace pas un médecin.",
     "title_intent": "Téhilim par intention",
@@ -9914,7 +9915,7 @@
     "rem_moch": "Le moch dachuk est un usage fortement recommandé (surtout dans les communautés ashkénazes), mais n'est pas strictement obligatoire.",
     "rem_ketem": "La taille approximative d'une tache qui rend niddah est celle d'un kegris (environ 19–20 mm de diamètre). En cas de doute, montrer à un rabbin.",
     "rem_zavah": "En raison de la stringence acceptée des filles d'Israël, on traite aujourd'hui pratiquement tout saignement utérin comme exigeant sept jours propres.",
-    "note": "Calcul indicatif, à vérifier avec un rabbin ou une yoetzet : les usages diffèrent. Ne sont pas calculés : le veset kavua, les jours de pureté au-delà des sept jours blancs, les taches et les saignements hors cycle. Les dates restent sur cet appareil uniquement, elles ne sont jamais envoyées."
+    "note": "Calcul indicatif, à vérifier avec un rabbin ou une yoetzet : les usages diffèrent. Ne sont pas calculés : le veset kavua, les jours de pureté au-delà des sept jours blancs, les taches et les saignements hors cycle. Les dates ne nous sont jamais envoyées : elles restent sur cet appareil et dans vos propres sauvegardes (iCloud si vous l'activez, ou Google sur Android)."
   },
   "letters": {
     "title": "Lire l'hébreu",

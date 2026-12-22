@@ -30,7 +30,9 @@ function reindex() {
 }
 const hasHebrew = s => /[א-ת]/.test(s);
 const plainOf = seg => S.plain(S.parse(seg)).replace(/\s+/g, ' ').trim();
-const needs = (seg, i) => i > 0 && hasHebrew(plainOf(seg)) && !/^<big>/.test(seg.trim());
+// Le segment 0 est un titre, sauf quand le texte s'ouvre par une consigne (tout en <small>, siddour 'Habad).
+const isTitle = (seg, i) => i === 0 && !/^(<b>)*<small>/.test(seg.trim());
+const needs = (seg, i) => !isTitle(seg, i) && hasHebrew(plainOf(seg)) && !/^<big>/.test(seg.trim());
 
 const FR_OMER = { zmr_omer_1: 'un jour', zmr_omer_days: '{n} jours', zmr_omer_week_1: 'une semaine', zmr_omer_weeks: '{n} semaines', zmr_omer_day_1: 'un jour', zmr_omer_days_n: '{n} jours', zmr_omer_exact: '{n} jours, soit {weeks}', zmr_omer_full: '{n} jours, soit {weeks} et {days}' };
 const cmd = process.argv[2];
@@ -47,7 +49,7 @@ if (cmd === 'reindex') { reindex(); console.log('index reconstruit'); } else if 
     let n = 0;
     Object.keys(data).forEach(k => {
         const i = Number(k), text = typeof data[k] === 'string' ? data[k].trim() : '';
-        if (!(i >= 1 && i < s.segments.length)) throw new Error(id + ' : indice inconnu ' + k);
+        if (!(i >= 0 && i < s.segments.length) || isTitle(s.segments[i], i)) throw new Error(id + ' : indice inconnu ' + k);
         if (!text) throw new Error(id + ' : texte vide pour ' + k);
         t[i] = [S.fingerprint(s.segments[i]), text]; n++;
     });
