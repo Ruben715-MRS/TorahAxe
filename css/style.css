@@ -20936,3 +20936,22 @@ body > .list-screen.game-screen { padding-bottom: max(calc(var(--sab, 0px) + 20p
 :root[data-theme="dark"] .game-play .btn.btn-secondary,
 :root[data-theme="dark"] .game-play > .wheel-feedback .lexgame-actions > .btn:not([id$="-next"]),
 :root[data-theme="dark"] .quiz-letter { color: var(--accent-light); }
+
+/* === Glossaire : « Mot juste », le dictionnaire inversé (js/app/glossary.js). Des lignes groupées : le mot français à gauche, l'hébreu à droite, un chevron quand une fiche existe. === */
+.glo-mode { margin: 0; }
+.glo-fr-word { margin: 0; font-size: 15px; }
+.glo-fr-word > span { color: var(--muted-text); }
+.mot-results { display: flex; flex-direction: column; gap: 10px; }
+.mot-title { margin: 0 0 4px 4px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-text); text-align: left; }
+.mot-list { border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.mot-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; margin: 0; padding: 8px 8px 8px 14px; border: 0; border-bottom: 1px solid var(--border-soft); background: none; font: inherit; color: var(--text-dark); text-align: left; }
+.mot-row:last-child { border-bottom: 0; }
+button.mot-row { cursor: pointer; }
+button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2); }
+.mot-fr { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.mot-fr strong { font-size: 15px; }
+.mot-also { font-size: 13.5px; }
+.mot-fr small, .mot-he small { font-size: 12.5px; color: var(--muted-text); }
+.mot-he { flex: 0 1 auto; max-width: 45%; display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.mot-he-word { font-size: 21px; line-height: 1.25; }
+.mot-chevron { flex: none; width: 10px; font-size: 20px; color: var(--muted-text); text-align: center; }

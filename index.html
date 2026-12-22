@@ -729,6 +729,10 @@
         <h2 class="header-title" data-i18n="tools.glossary_title">Glossaire de la vie juive</h2>
         <p class="modes-header-subtitle" data-i18n="tools.glossary_intro">Tapez un mot sous l'écriture qui vous vient : « shabbat », « shabbos » et « Chabbat » mènent au même mot. On cherche aussi en hébreu, ou dans les définitions.</p>
         <div class="tool-panel">
+            <div class="ui-seg ui-level-filter glo-mode" id="tool-glossary-mode" role="group" aria-label="Sens de la recherche" data-i18n-attr="aria-label:tools.glossary_mode_aria">
+                <button type="button" class="ui-seg-btn" data-level="all" data-mode="he" aria-pressed="true" onclick="toolGlossaryMode('he')"><span class="ui-seg-label" data-i18n="tools.glossary_mode_he">Mot hébreu</span></button>
+                <button type="button" class="ui-seg-btn" data-level="all" data-mode="fr" aria-pressed="false" onclick="toolGlossaryMode('fr')"><span class="ui-seg-label" data-i18n="tools.glossary_mode_fr">Mot juste</span></button>
+            </div>
             <div class="tool-field">
                 <label for="tool-glossary-input" data-i18n="tools.glossary_label">Un mot de la vie juive</label>
                 <div class="lex-search-row"><input type="text" id="tool-glossary-input" class="tool-input" enterkeyhint="search" aria-controls="tool-glossary-suggest" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Chabbat, Hallel, שבת…" data-i18n-attr="placeholder:tools.glossary_placeholder" oninput="toolGlossaryUpdate()"><button type="button" class="reader-aa lex-display-btn" id="tool-glossary-display-btn" onclick="dictDisplayOpen('glossary', this)" aria-haspopup="dialog" aria-label="Affichage des fiches" data-i18n-attr="aria-label:tools.dd_open;title:tools.dd_open" title="Affichage des fiches"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button></div>
@@ -738,9 +742,10 @@
             <button type="button" class="lex-index-row" id="tool-glossary-index-btn" aria-expanded="false" aria-controls="tool-glossary-index" onclick="toolGlossaryIndexToggle()"><span class="lex-index-label" id="tool-glossary-index-btn-label" data-i18n="tools.glossary_index_btn">Index alphabétique</span><span class="lex-index-preview" aria-hidden="true">A B C D E F G H I J K L M N O P Q R S T U V Y Z</span><span class="lex-chevron" aria-hidden="true">▾</span></button>
             <div class="lex-index hidden" id="tool-glossary-index" role="group" aria-label="Index alphabétique : choisir une initiale" data-i18n-attr="aria-label:tools.glossary_index_aria"></div>
             <p class="tool-msg" id="tool-glossary-msg" role="status"></p>
+            <div class="mot-results hidden" id="tool-glossary-mot"></div>
             <div class="lex-list" id="tool-glossary-list"></div>
             <button type="button" class="btn hidden" id="tool-glossary-more" onclick="toolGlossaryMore()"></button>
-            <p class="tool-small" data-i18n="tools.glossary_caveat">Définitions courtes, à titre d'information. Les usages varient d'une communauté à l'autre ; pour une question pratique, on s'adresse à un rabbin.</p>
+            <p class="tool-small" id="tool-glossary-caveat" data-i18n="tools.glossary_caveat">Définitions courtes, à titre d'information. Les usages varient d'une communauté à l'autre ; pour une question pratique, on s'adresse à un rabbin.</p>
         </div>
     </div>
 
@@ -1429,6 +1434,8 @@
     <script src="js/app/dict-display.js"></script>
     <script src="js/glossaryData.js"></script>
     <script src="js/glossaryCore.js"></script>
+    <script src="js/motJusteData.js"></script>
+    <script src="js/motJusteCore.js"></script>
     <script src="js/app/glossary.js"></script>
     <script src="js/metiersData.js"></script>
     <script src="js/metiersCore.js"></script>

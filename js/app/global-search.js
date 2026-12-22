@@ -5,7 +5,7 @@ let gsEl = null;
 let gsToken = 0;
 const GS_MAX = 6;          // résultats montrés par type
 const GS_LIST = 40;         // résultats demandés à chaque source (pour dire combien on en laisse de côté)
-const GS_TITLES = { prieres: 'Prières', outils: 'Outils', halakha: 'Halakha pratique', chrono: 'Chronologie', glossaire: 'Glossaire', recent: 'Reprendre', pins: 'Prières épinglées' };
+const GS_TITLES = { prieres: 'Prières', outils: 'Outils', halakha: 'Halakha pratique', chrono: 'Chronologie', glossaire: 'Glossaire', motjuste: 'Mot juste', recent: 'Reprendre', pins: 'Prières épinglées' };
 
 function gsNode(tag, cls, text) {
     const el = document.createElement(tag);
@@ -62,6 +62,13 @@ function gsGlossary(query) {
         run: () => { openTool('glossary', 'screen-main'); toolGlossaryOpenWord(e.id); }
     }));
 }
+function gsMotJuste(query) {
+    if (typeof MotJusteCore === 'undefined') return [];
+    return SearchCore.searchAll(query, q => MotJusteCore.search(q, 'all', { namesOnly: true }), e => e.index).slice(0, GS_LIST).map(e => ({
+        he: e.he, fr: glossaryCapital(e.fr.join(', ')), desc: e.tr,
+        run: () => { openTool('glossary', 'screen-main'); toolGlossaryOpenMot(e.fr[0]); }
+    }));
+}
 function gsHalakha(query) {
     if (typeof hlFind !== 'function') return [];
     return hlFind(query).slice(0, GS_LIST).map(r => ({ he: '', fr: r.title, desc: r.sub, run: () => openHalakhaNote(r.note.id, r.target) }));
@@ -115,9 +122,10 @@ function gsSearch(raw) {
     const sync = [
         { id: 'outils', title: GS_TITLES.outils, items: gsTools(query) },
         { id: 'halakha', title: GS_TITLES.halakha, items: gsHalakha(query) },
-        { id: 'glossaire', title: GS_TITLES.glossaire, items: gsGlossary(query) }
+        { id: 'glossaire', title: GS_TITLES.glossaire, items: gsGlossary(query) },
+        { id: 'motjuste', title: GS_TITLES.motjuste, items: gsMotJuste(query) }
     ];
-    // les résultats immédiats d'abord, puis tout dans l'ordre : Prières, Outils, Halakha pratique, Chronologie, Glossaire
+    // les résultats immédiats d'abord, puis tout dans l'ordre : Prières, Outils, Halakha pratique, Chronologie, Glossaire, Mot juste
     gsPaint(sync, query, '');
     Promise.all([gsPrayers(query), gsChrono(query)]).then(([prayers, chrono]) => {
         if (token !== gsToken) return;
@@ -126,7 +134,8 @@ function gsSearch(raw) {
             sync[0],
             sync[1],
             { id: 'chrono', title: GS_TITLES.chrono, items: chrono },
-            sync[2]
+            sync[2],
+            sync[3]
         ], query, 'Aucun résultat pour « ' + query + ' ».');
     });
 }

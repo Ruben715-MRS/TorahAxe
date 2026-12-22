@@ -64,6 +64,7 @@ function toolSuggestFill(box, opts) {
         row.onclick = item.onPick;
         box.appendChild(row);
     });
+    if (!opts.allLabel) return;                 // rien d'autre à montrer : pas de dernière ligne
     const all = document.createElement('button');
     all.type = 'button';
     all.className = 'lex-sugg-row lex-sugg-all';
