@@ -214,7 +214,7 @@ AUTHOR_OF = {
 HIL_OF = {
     55: 'rashi', 61: 'rambam', 57: 'rabbenou-tam', 79: 'mechaber', 152: 'rema', 80: 'ari', 82: 'remak', 125: 'ramhal', 123: 'or-hahaim', 89: 'baal-chem-tov',
     90: 'maggid', 149: 'gaon-vilna', 126: 'chida', 94: 'levi-yitshak', 92: 'rabbi-nahman', 91: 'baal-hatanya', 178: 'hatam-sofer',
-    197: 'amitsi', 98: 'rabbi-menahem-mendel-kotzk', 99: 'gour', 113: 'ben-ish-haï', 150: 'haffetz-haim', 151: 'rav-kook', 107: 'rabbi-yossef-yitshak', 160: 'rav-feinstein',
+    197: 'amitsi', 103: 'divrei-haim', 183: 'maharal', 187: 'akiva-eiger', 98: 'rabbi-menahem-mendel-kotzk', 99: 'gour', 113: 'ben-ish-haï', 150: 'haffetz-haim', 151: 'rav-kook', 107: 'rabbi-yossef-yitshak', 160: 'rav-feinstein',
     111: 'baba-sali', 114: 'rav-ovadia', 106: 'rebbe', 7: 'moche', 8: 'aharon', 9: 'myriam', 12: 'shmouel', 10: 'david', 3: 'rachel', 27: 'rabbi-meir',
     26: 'rachbi', 156: 'yisrael-salanter', 207: 'satmar', 246: 'tsemah-tsedek', 247: 'maharach', 248: 'rachab',
 }
@@ -222,10 +222,17 @@ HIL_OF = {
 MONTHS = {'Adar II': 'AdarII', 'Nissan': 'Nisan', 'Iyar': 'Iyar', 'Sivan': 'Sivan', 'Tamouz': 'Tamuz', 'Av': 'Av', 'Eloul': 'Elul', 'Tichri': 'Tishri', "'Hechvan": 'Heshvan',
           'Hechvan': 'Heshvan', 'Kislev': 'Kislev', 'Tevet': 'Tevet', 'Chevat': 'Shevat', 'Adar': 'Adar'}
 MONTH_RE = re.compile(r"(\d{1,2})\s+(" + '|'.join(re.escape(m) for m in MONTHS) + r")(?![\w'])")
-EXCLUDED = {131}   # Baba Baroukh : vivant (la note du tableur demande de ne pas l'inclure comme décédé)
+# 131 : Baba Baroukh, vivant (la note du tableur demande de ne pas l'inclure comme décédé).
+# 239 : « Rabbi Yaakov Abuhatzeira (Abir Yaakov) », déjà à la ligne 109 « Abir Yaakov » (qui a en plus l'année 5640).
+EXCLUDED = {131, 239}
+
+def typo(s):
+    """Espaces insécables de la typographie française (tests/guillemetsInsecables.test.js et voisins)."""
+    s = re.sub(r' ([:»])', '\u00a0\\1', s).replace('« ', '«\u00a0')
+    return re.sub(r' ([;?!])', '\u202f\\1', s)
 
 def clean(s):
-    return re.sub(r'\s+', ' ', str(s)).strip() if s is not None else ''
+    return typo(re.sub(r'\s+', ' ', str(s)).strip()) if s is not None else ''
 
 def parse_hilloula(text):
     """(mois, jour) si la colonne 3 donne UN jour et un mois hébraïques sans ambiguïté, sinon None."""
@@ -300,7 +307,7 @@ def main():
              'place': {'key': PLACE_OF[i], 'name': p[0], 'lat': p[1], 'lon': p[2], 'precision': p[3]} if p else None,
              'tombText': tomb, 'status': st, 'statusText': status, 'bio': bio, 'groupText': group, 'era': era, 'rite': rite_of(group), 'born': born, 'works': works}
         entries.append(e)
-    out = {'v': 1, 'source': 'Fichier de Ruben (Hiloulot majeures, 200 lignes) ; points de la carte approximatifs ; dates de hilloula vérifiées contre data/hilloulot/hilloulot.json quand la personne y figure', 'entries': entries}
+    out = {'v': 1, 'source': typo('Fichier de Ruben (Hiloulot majeures, 200 lignes) ; points de la carte approximatifs ; dates de hilloula vérifiées contre data/hilloulot/hilloulot.json quand la personne y figure'), 'entries': entries}
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
     placed = sum(1 for e in entries if e['place'])
