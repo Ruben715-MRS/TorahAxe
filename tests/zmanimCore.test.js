@@ -176,3 +176,9 @@ const MARSEILLE = { name: 'Marseille', lat: 43.29695, lon: 5.38107, elevation: 0
         Object.keys(expected).forEach(k => assert.strictEqual(Z.formatTime(Z.rounded(z, k), MARSEILLE.tz), expected[k], k));
     });
 });
+
+test('formatSeconds : les secondes tronquées de l\'instant, rien s\'il n\'existe pas', () => {
+    assert.strictEqual(Z.formatSeconds(Date.UTC(2026, 11, 22, 8, 36, 12, 900)), ':12');
+    assert.strictEqual(Z.formatSeconds(Date.UTC(2026, 11, 22, 8, 36, 7)), ':07');
+    assert.strictEqual(Z.formatSeconds(null), '');
+});

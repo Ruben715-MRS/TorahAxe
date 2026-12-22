@@ -323,7 +323,12 @@
         if (ms === null || ms === undefined) return '—';
         return new Intl.DateTimeFormat(locale || 'fr-FR', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ms));
     }
-    // Une durée en minutes : « 0:49 ».
+    // Les secondes d'un instant, « :07 » (tronquées, comme les minutes de formatTime) : l'horaire précis montré au toucher.
+    function formatSeconds(ms) {
+        if (ms === null || ms === undefined) return '';
+        return ':' + String(Math.floor(ms / 1000) % 60).padStart(2, '0');
+    }
+    // Une durée en minutes : « 0:49 ».
     function formatDuration(minutes) {
         if (minutes === null || minutes === undefined) return '—';
         var total = Math.floor(minutes + 1e-9);
@@ -533,7 +538,7 @@
         MASECHTOT: MASECHTOT, DAF_CYCLE_LENGTH: DAF_CYCLE_LENGTH, TEHILIM_DAYS: TEHILIM_DAYS,
         isValidTimeZone: isValidTimeZone, tzOffsetMs: tzOffsetMs, localToUtc: localToUtc, civilDateOf: civilDateOf,
         solarEvent: solarEvent, solarNoon: solarNoon, inIsrael: inIsrael, candleMinutes: candleMinutes,
-        zmanim: zmanim, hametsTimes: hametsTimes, roundMinute: roundMinute, rounded: rounded, formatTime: formatTime, formatDuration: formatDuration,
+        zmanim: zmanim, hametsTimes: hametsTimes, roundMinute: roundMinute, rounded: rounded, formatTime: formatTime, formatSeconds: formatSeconds, formatDuration: formatDuration,
         shabbatOf: shabbatOf, dafYomi: dafYomi, tehilimOfDay: tehilimOfDay, noTachanun: noTachanun, tachanunStatus: tachanunStatus,
         moladOf: moladOf, levanaWindow: levanaWindow, levanaEvenings: levanaEvenings,
         hilloulotFor: hilloulotFor, normalizePlace: normalizePlace, parseGeocoding: parseGeocoding, parseReverseGeocoding: parseReverseGeocoding, sameSpot: sameSpot

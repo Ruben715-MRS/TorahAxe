@@ -163,6 +163,14 @@ function zmLocale() { return (typeof i18n !== 'undefined' && i18n.currentLang) |
 function zmTime(ms) { return ZmanimCore.formatTime(ms, zmPlace.tz, zmLocale()); }
 function zmEl(tag, className, text) { return hcalEl(tag, className, text); }
 
+// Écrit une heure dans `el` : l'horaire affiché (arrondi), ou, au toucher (`precise`), l'instant calculé avec ses secondes en petit.
+// Sert à la liste du jour et à la frise de l'accueil.
+function zmShowTime(el, shownMs, exactMs, tz, precise, locale) {
+    const on = precise && exactMs !== null && exactMs !== undefined;
+    el.textContent = ZmanimCore.formatTime(on ? exactMs : shownMs, tz, locale);
+    if (on) el.appendChild(zmEl('span', 'zm-sec', ZmanimCore.formatSeconds(exactMs)));
+}
+
 // « dans 1 h 12 » / « dans 8 min »
 function zmIn(ms) {
     const minutes = Math.max(0, Math.round(ms / 60000));
@@ -1279,6 +1287,7 @@ function zmTimesList(body, z, state) {
             if (zmHe) name.lang = 'he';
             r.appendChild(name);
             const times = zmEl('div', 'zm-r-times');
+            const values = [];
             row.forEach(key => {
                 const cell = zmEl('span', 'zm-r-time');
                 if (row.length === 2) {
@@ -1292,6 +1301,7 @@ function zmTimesList(body, z, state) {
                 if (ZmanimCore.rounded(z, key) === null) value.title = t('tools.zm_none_title');
                 cell.appendChild(value);
                 times.appendChild(cell);
+                values.push({ el: value, key: key });
             });
             r.appendChild(times);
             if (!zmHe) {
@@ -1299,8 +1309,17 @@ function zmTimesList(body, z, state) {
                 const use = zmUseEl(ZM_LABEL[row[0]], state.show);
                 if (use) r.appendChild(use);
                 r.setAttribute('aria-expanded', zmExplain ? 'true' : 'false');
-                r.onclick = () => { const open = r.classList.toggle('is-open'); r.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+                r.appendChild(zmEl('p', 'zm-r-precision', t('tools.zm_precision')));
             }
+            // Un appui ouvre l'explication et montre les secondes ; un second referme. Si les explications restent affichées (réglage), il ne change que les secondes.
+            r.onclick = () => {
+                const precise = r.classList.toggle('is-precise');
+                values.forEach(v => zmShowTime(v.el, ZmanimCore.rounded(z, v.key), z[v.key], zmPlace.tz, precise, zmLocale()));
+                if (zmHe) return;
+                const open = zmExplain || precise;
+                r.classList.toggle('is-open', open);
+                r.setAttribute('aria-expanded', open ? 'true' : 'false');
+            };
             card.appendChild(r);
         });
     });

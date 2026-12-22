@@ -3277,6 +3277,7 @@
     "zm_use_tam": "Il est bon d'être strict comme Rabénou Tam pour la fin de Chabbat et de Kippour, car telle est l'opinion de Maran. Dans les pays d'Europe, quand le crépuscule est long, on peut calculer cet horaire à la montre.",
     "zm_use_begin": "Début de :",
     "zm_use_end": "Fin de :",
+    "zm_precision": "Calcul à la seconde ; gardez une marge.",
     "zm_use_note": "Usages d'après les enseignements du Rav Ovadia Yossef, selon la fiche de calcul de Zmanim Diffusion.",
     "zm_s_profile": "Profil",
     "zm_o_profile_usage": "Usage courant : Rabénou Tam à 72 min. proportionnelles (défaut)",

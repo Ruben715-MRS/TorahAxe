@@ -205,6 +205,7 @@ function homeColumnsCount() {
 }
 let homeCountdownState = null;
 let homeSchedulePosition = null;
+const homePreciseTimes = new Set();    // les horaires de la frise touchés : montrés à la seconde (gardés quand l'accueil se rafraîchit)
 let homeParasha = null;        // { calendar, parashot } une fois chargés
 let homeParashaLoading = false;
 let homeHil = null;            // les hilloulot, une fois chargées
@@ -1181,10 +1182,26 @@ function homeSchedule(content, day, service, countdown) {
         const passed = entry.at <= day.now;
         const label = HOME_ZMAN_NAMES[entry.key] + (entry.tomorrow ? ' du lendemain' : '');
         const cell = hEl('div', 'home-time' + (passed ? ' is-past' : '') + (i === next ? ' is-next' : ''));
-        const accessible = label + ' : ' + homeTime(day, entry.at) + (passed ? ', passé' : i === next ? ', prochain horaire' : ', à venir');
-        cell.setAttribute('aria-label', accessible);
-        cell.title = accessible;
-        cell.appendChild(hEl('b', '', homeTime(day, entry.at)));
+        const status = passed ? ', passé' : i === next ? ', prochain horaire' : ', à venir';
+        const value = hEl('b');
+        // `entry.at` est arrondi ; l'instant exact est dans les horaires du même jour civil.
+        const exact = (entry.tomorrow ? homeZmanimOf(day, offset + 1) : z)[entry.key];
+        const id = entry.key + (entry.tomorrow ? '+1' : '');
+        const show = () => {
+            const precise = homePreciseTimes.has(id);
+            zmShowTime(value, entry.at, exact, day.place.tz, precise, 'fr');
+            const accessible = label + ' : ' + value.textContent + status;
+            cell.setAttribute('aria-label', accessible);
+            cell.setAttribute('aria-pressed', precise ? 'true' : 'false');
+            cell.title = accessible;
+        };
+        const toggle = () => { if (!homePreciseTimes.delete(id)) homePreciseTimes.add(id); show(); };
+        cell.setAttribute('role', 'button');
+        cell.tabIndex = 0;
+        cell.onclick = toggle;
+        cell.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
+        cell.appendChild(value);
+        show();
         cell.appendChild(hEl('span', 'home-time-label', HOME_ZMAN_SHORT[entry.key] + (entry.tomorrow ? ' +1j' : '')));
         times.appendChild(cell);
     });

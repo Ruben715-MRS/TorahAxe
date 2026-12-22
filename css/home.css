@@ -516,6 +516,8 @@ div.home-card:active { background: var(--surface); }
 .home-schedule .home-time { flex: 0 0 88px; box-sizing: border-box; padding: 0 8px; text-align: center; color: var(--muted-text); opacity: 1; }
 .home-schedule .home-time + .home-time { border-inline-start: 1px solid var(--border-soft); }
 .home-time-label { display: block; margin-top: 3px; white-space: nowrap; }
+.home-schedule .home-time { cursor: pointer; }
+.home-schedule .home-time[aria-pressed="true"] { background: var(--selected-tint); border-radius: 10px; }
 .home-schedule .home-times b { color: var(--text-dark); }
 .home-schedule .home-time.is-past b { color: var(--muted-text); }
 .home-schedule .home-time.is-next b { color: var(--primary-blue); }

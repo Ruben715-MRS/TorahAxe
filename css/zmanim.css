@@ -64,6 +64,9 @@
 .zm-r.is-open .zm-r-desc { display: block; }
 .zm-r-use { grid-column: 1 / -1; display: none; font-size: 12.5px; line-height: 1.4; color: var(--muted-text); }
 .zm-r.is-open .zm-r-use { display: block; }
+.zm-sec { font-size: .66em; opacity: .65; }
+.zm-r-precision { grid-column: 1 / -1; display: none; margin: 0; font-size: 11.5px; color: var(--muted-text); }
+.zm-r.is-precise .zm-r-precision { display: block; }
 .zm-r-use p { margin: 4px 0 0; }
 .zm-r-use strong { color: var(--home-gold, #96621a); font-weight: 700; }
 .zm-use-note { margin: 6px 16px 8px; padding-top: 10px; border-top: 1px solid var(--border-soft); font-size: 11.5px; line-height: 1.45; }
