@@ -19220,7 +19220,9 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 /* Téhilim du jour (écran dédié, js/app/tehilim.js) : présentation de la maquette v2 — carte beige à bordure dorée,
    étiquette dorée en majuscules, hébreu large, phonétique italique olive, français gris foncé.
    Les réglages (texte, découpage, jour) sont dans la feuille « Aa » (.sd-sheet, css/siddur.css). */
-.teh-hide-tr .teh-tr, .teh-hide-fr .teh-fr { display: none; }
+.teh-hide-tr .teh-tr, .teh-hide-fr .teh-fr, .teh-hide-int .teh-int { display: none; }
+.teh-int { margin: -4px 0 10px; text-align: center; font-size: 14px; line-height: 1.45; color: var(--muted-text); }
+.sd-sheet-body > .teh-int-note { margin: -4px 4px 0; }
 .list-screen > .header-title.teh-head:not(.sr-only):not(#zm-title):not(#sd-title) { flex-direction: column; align-items: flex-start; justify-content: center; padding-right: 54px; }
 .teh-head small { font-size: 13px; font-weight: 500; line-height: 1.3; color: var(--muted-text); }
 .teh-day-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; text-align: center; line-height: 1.3; }
